@@ -524,7 +524,7 @@ public class PowerView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			slider.SetValue(num, true);
 		}
-		Log.Instance.Info((ELogModule)97, (ELogAuthor)50, $"补充时打印体力{PowerModel.Instance.PowerCount}/{PowerNaturalLimit}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)99, (ELogAuthor)50, $"补充时打印体力{PowerModel.Instance.PowerCount}/{PowerNaturalLimit}", default(ReadOnlySpan<(string, object)>));
 		PowerItemInfos = GetPowerRecoverItem();
 		PowerPropScrollView?.RefreshByData(PowerItemInfos);
 		if (PowerConfirmBoxData == null)

@@ -12,23 +12,23 @@ public sealed class PinballInGameStateChangeNotify : IMessage<PinballInGameState
 	public enum StateInfoPbOneofCase
 	{
 		None = 0,
-		InProgressPb = 12,
-		SettlePreSubmitPb = 11
+		InProgressPb = 5,
+		SettlePreSubmitPb = 6
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int InGameStateFieldNumber = 7;
+	public const int InGameStateFieldNumber = 10;
 
 	private PinballInGameStatePb inGameState_;
 
-	public const int ChangeReasonFieldNumber = 14;
+	public const int ChangeReasonFieldNumber = 15;
 
 	private PinballStateChangeReasonPb changeReason_;
 
-	public const int InProgressPbFieldNumber = 12;
+	public const int InProgressPbFieldNumber = 5;
 
-	public const int SettlePreSubmitPbFieldNumber = 11;
+	public const int SettlePreSubmitPbFieldNumber = 6;
 
 	private object stateInfoPb_;
 
@@ -246,24 +246,24 @@ public sealed class PinballInGameStateChangeNotify : IMessage<PinballInGameState
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InGameState != PinballInGameStatePb.NotInitiated)
+		if (stateInfoPbCase_ == StateInfoPbOneofCase.InProgressPb)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)InGameState);
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)InProgressPb);
 		}
 		if (stateInfoPbCase_ == StateInfoPbOneofCase.SettlePreSubmitPb)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)SettlePreSubmitPb);
 		}
-		if (stateInfoPbCase_ == StateInfoPbOneofCase.InProgressPb)
+		if (InGameState != PinballInGameStatePb.NotInitiated)
 		{
-			output.WriteRawTag((byte)98);
-			output.WriteMessage((IMessage)(object)InProgressPb);
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)InGameState);
 		}
 		if (ChangeReason != PinballStateChangeReasonPb.SettlePreSubmitAllTeamDeadNoRevive)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ChangeReason);
 		}
 		if (_unknownFields != null)
@@ -355,21 +355,7 @@ public sealed class PinballInGameStateChangeNotify : IMessage<PinballInGameState
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				InGameState = (PinballInGameStatePb)input.ReadEnum();
-				break;
-			case 90u:
-			{
-				PinballSettlePreSubmitPb pinballSettlePreSubmitPb = new PinballSettlePreSubmitPb();
-				if (stateInfoPbCase_ == StateInfoPbOneofCase.SettlePreSubmitPb)
-				{
-					pinballSettlePreSubmitPb.MergeFrom(SettlePreSubmitPb);
-				}
-				input.ReadMessage((IMessage)(object)pinballSettlePreSubmitPb);
-				SettlePreSubmitPb = pinballSettlePreSubmitPb;
-				break;
-			}
-			case 98u:
+			case 42u:
 			{
 				PinballInProgressPb pinballInProgressPb = new PinballInProgressPb();
 				if (stateInfoPbCase_ == StateInfoPbOneofCase.InProgressPb)
@@ -380,7 +366,21 @@ public sealed class PinballInGameStateChangeNotify : IMessage<PinballInGameState
 				InProgressPb = pinballInProgressPb;
 				break;
 			}
-			case 112u:
+			case 50u:
+			{
+				PinballSettlePreSubmitPb pinballSettlePreSubmitPb = new PinballSettlePreSubmitPb();
+				if (stateInfoPbCase_ == StateInfoPbOneofCase.SettlePreSubmitPb)
+				{
+					pinballSettlePreSubmitPb.MergeFrom(SettlePreSubmitPb);
+				}
+				input.ReadMessage((IMessage)(object)pinballSettlePreSubmitPb);
+				SettlePreSubmitPb = pinballSettlePreSubmitPb;
+				break;
+			}
+			case 80u:
+				InGameState = (PinballInGameStatePb)input.ReadEnum();
+				break;
+			case 120u:
 				ChangeReason = (PinballStateChangeReasonPb)input.ReadEnum();
 				break;
 			}

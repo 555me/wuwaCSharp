@@ -20,7 +20,7 @@ public class ActorUtils
 		FName assetPathName = ((FSoftObjectPtr)modelConfig.蓝图).GetAssetPathName();
 		if (assetPathName == FName.NAME_None)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[ActorUtils.LoadActorByModelConfig] 加载Actor失败，因为模型的蓝图没有设置。", new ReadOnlySpan<(string, object)>(("ModelId", (object)modelConfig.ID)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[ActorUtils.LoadActorByModelConfig] 加载Actor失败，因为模型的蓝图没有设置。", new ReadOnlySpan<(string, object)>(("ModelId", (object)modelConfig.ID)));
 			return null;
 		}
 		UClass loadedAsset = ResourceSystem.Instance.GetLoadedAsset<UClass>(((object)assetPathName/*cast due to constrained. prefix*/).ToString());
@@ -51,7 +51,7 @@ public class ActorUtils
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Path", assetPathName);
 			buffer[1] = ("EntityConfigId", PbDataId);
-			instance.Error((ELogModule)81, (ELogAuthor)7, "[ActorUtils.LoadActorByPath] 加载Actor失败，因为模型的蓝图没有设置。", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)7, "[ActorUtils.LoadActorByPath] 加载Actor失败，因为模型的蓝图没有设置。", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		UClass loadedAsset = ResourceSystem.Instance.GetLoadedAsset<UClass>(assetPathName);
@@ -102,7 +102,7 @@ public class ActorUtils
 		{
 			if (showLog)
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)4, "[WorldBridge.GetEntityByActor] Actor未实现接口CreatureInterface", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)4, "[WorldBridge.GetEntityByActor] Actor未实现接口CreatureInterface", default(ReadOnlySpan<(string, object)>));
 			}
 			return null;
 		}

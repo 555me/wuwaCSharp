@@ -144,14 +144,14 @@ public class VillageInfrNewTipsView : UiTickViewBase
 		}
 		if (num == 0)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品id!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品id!", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 			return;
 		}
 		CSharpScript.Game.Module.Inventory.ItemConfig itemConfigData = InventoryConfig.Instance.GetItemConfigData(num);
 		if (itemConfigData == null)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)num)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)num)));
 			CloseMe();
 			return;
 		}

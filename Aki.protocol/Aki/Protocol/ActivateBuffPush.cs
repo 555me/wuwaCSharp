@@ -11,7 +11,7 @@ public sealed class ActivateBuffPush : IMessage<ActivateBuffPush>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleFieldNumber = 13;
+	public const int HandleFieldNumber = 12;
 
 	private int handle_;
 
@@ -153,7 +153,7 @@ public sealed class ActivateBuffPush : IMessage<ActivateBuffPush>, IMessage, IEq
 	{
 		if (Handle != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Handle);
 		}
 		if (On)
@@ -224,7 +224,7 @@ public sealed class ActivateBuffPush : IMessage<ActivateBuffPush>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
+			case 96u:
 				Handle = input.ReadInt32();
 				break;
 			case 120u:

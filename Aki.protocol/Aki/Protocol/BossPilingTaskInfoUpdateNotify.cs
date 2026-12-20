@@ -13,9 +13,9 @@ public sealed class BossPilingTaskInfoUpdateNotify : IMessage<BossPilingTaskInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConditionTasksFieldNumber = 7;
+	public const int ConditionTasksFieldNumber = 5;
 
-	private static readonly FieldCodec<ConditionTask> _repeated_conditionTasks_codec = FieldCodec.ForMessage<ConditionTask>(58u, ConditionTask.Parser);
+	private static readonly FieldCodec<ConditionTask> _repeated_conditionTasks_codec = FieldCodec.ForMessage<ConditionTask>(42u, ConditionTask.Parser);
 
 	private readonly RepeatedField<ConditionTask> conditionTasks_ = new RepeatedField<ConditionTask>();
 
@@ -160,7 +160,7 @@ public sealed class BossPilingTaskInfoUpdateNotify : IMessage<BossPilingTaskInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

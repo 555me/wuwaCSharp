@@ -11,7 +11,7 @@ public sealed class MotorFightKillRequest : IMessage<MotorFightKillRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WaveGroupIndexFieldNumber = 1;
+	public const int WaveGroupIndexFieldNumber = 12;
 
 	private int waveGroupIndex_;
 
@@ -19,11 +19,11 @@ public sealed class MotorFightKillRequest : IMessage<MotorFightKillRequest>, IMe
 
 	private int entityId_;
 
-	public const int IsBossFieldNumber = 14;
+	public const int IsBossFieldNumber = 2;
 
 	private bool isBoss_;
 
-	public const int IsKilledFieldNumber = 2;
+	public const int IsKilledFieldNumber = 15;
 
 	private bool isKilled_;
 
@@ -205,25 +205,25 @@ public sealed class MotorFightKillRequest : IMessage<MotorFightKillRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (WaveGroupIndex != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(WaveGroupIndex);
-		}
-		if (IsKilled)
+		if (IsBoss)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteBool(IsKilled);
+			output.WriteBool(IsBoss);
 		}
 		if (EntityId != 0)
 		{
 			output.WriteRawTag((byte)88);
 			output.WriteInt32(EntityId);
 		}
-		if (IsBoss)
+		if (WaveGroupIndex != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(IsBoss);
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(WaveGroupIndex);
+		}
+		if (IsKilled)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(IsKilled);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class MotorFightKillRequest : IMessage<MotorFightKillRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				WaveGroupIndex = input.ReadInt32();
-				break;
 			case 16u:
-				IsKilled = input.ReadBool();
+				IsBoss = input.ReadBool();
 				break;
 			case 88u:
 				EntityId = input.ReadInt32();
 				break;
-			case 112u:
-				IsBoss = input.ReadBool();
+			case 96u:
+				WaveGroupIndex = input.ReadInt32();
+				break;
+			case 120u:
+				IsKilled = input.ReadBool();
 				break;
 			}
 		}

@@ -14,6 +14,10 @@ public class BeginFlowTemplate : ActionParams
 
 	private bool _ActorsInited;
 
+	private IFaceShadowRangeLock _FaceShadowRangeLockCache;
+
+	private bool _FaceShadowRangeLockInited;
+
 	public virtual bool? _Folded
 	{
 		get
@@ -96,6 +100,32 @@ public class BeginFlowTemplate : ActionParams
 		}
 	}
 
+	public virtual IFaceShadowRangeLock? FaceShadowRangeLock
+	{
+		get
+		{
+			if (_FaceShadowRangeLockInited)
+			{
+				return _FaceShadowRangeLockCache;
+			}
+			_FaceShadowRangeLockInited = true;
+			if (FbInstance != null)
+			{
+				_FaceShadowRangeLockCache = IFaceShadowRangeLock.Create(FbInstance.FaceShadowRangeLock);
+			}
+			else
+			{
+				_FaceShadowRangeLockCache = PocoInterface?.FaceShadowRangeLock;
+			}
+			return _FaceShadowRangeLockCache;
+		}
+		set
+		{
+			GetOrCreatePoco().FaceShadowRangeLock = value;
+			_FaceShadowRangeLockInited = false;
+		}
+	}
+
 	public virtual bool? IsSwitchMainRole
 	{
 		get
@@ -132,7 +162,7 @@ public class BeginFlowTemplate : ActionParams
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("BeginFlowTemplate 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new BeginFlowTemplate_SetValue());
 	}
@@ -169,6 +199,7 @@ public class BeginFlowTemplate : ActionParams
 			Actors = Actors,
 			MontageIds = MontageIds,
 			UseFreeCamera = UseFreeCamera,
+			FaceShadowRangeLock = FaceShadowRangeLock,
 			IsSwitchMainRole = IsSwitchMainRole,
 			IsUseSeqFace = IsUseSeqFace
 		};

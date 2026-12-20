@@ -11,7 +11,7 @@ public sealed class RogueInstExtraInfoUpdateNotify : IMessage<RogueInstExtraInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RogueInstExtraInfoFieldNumber = 10;
+	public const int RogueInstExtraInfoFieldNumber = 12;
 
 	private RogueInstExtraInfo rogueInstExtraInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RogueInstExtraInfoUpdateNotify : IMessage<RogueInstExtraInfo
 	{
 		if (rogueInstExtraInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)RogueInstExtraInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RogueInstExtraInfoUpdateNotify : IMessage<RogueInstExtraInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

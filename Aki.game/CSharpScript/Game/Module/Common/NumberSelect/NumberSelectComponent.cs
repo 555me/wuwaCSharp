@@ -42,9 +42,12 @@ public class NumberSelectComponent : UiPanelBase
 
 	private bool UseCustomMinValue;
 
-	public NumberSelectComponent(UUIItem uiItem)
+	public NumberSelectComponent(UUIItem? uiItem = null)
 	{
-		CreateThenShowByActor(((UActorComponent)uiItem).GetOwner());
+		if (uiItem != null)
+		{
+			CreateThenShowByActor(((UActorComponent)uiItem).GetOwner());
+		}
 	}
 
 	protected override void OnRegisterComponent()

@@ -13,13 +13,13 @@ public sealed class PlayerVoiceLanguageResponse : IMessage<PlayerVoiceLanguageRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int RoleVoicesFieldNumber = 12;
+	public const int RoleVoicesFieldNumber = 9;
 
-	private static readonly FieldCodec<RoleVoice> _repeated_roleVoices_codec = FieldCodec.ForMessage<RoleVoice>(98u, RoleVoice.Parser);
+	private static readonly FieldCodec<RoleVoice> _repeated_roleVoices_codec = FieldCodec.ForMessage<RoleVoice>(74u, RoleVoice.Parser);
 
 	private readonly RepeatedField<RoleVoice> roleVoices_ = new RepeatedField<RoleVoice>();
 
@@ -142,12 +142,12 @@ public sealed class PlayerVoiceLanguageResponse : IMessage<PlayerVoiceLanguageRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		roleVoices_.WriteTo(ref output, _repeated_roleVoices_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
-		roleVoices_.WriteTo(ref output, _repeated_roleVoices_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PlayerVoiceLanguageResponse : IMessage<PlayerVoiceLanguageRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 98u:
+			case 74u:
 				roleVoices_.AddEntriesFrom(ref input, _repeated_roleVoices_codec);
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

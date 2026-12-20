@@ -65,10 +65,10 @@ public class LevelPickInteractItem : IStaticVariableResetter
 	{
 		if (Owner == null)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "[LevelPick]Owner is undefined when pick", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "[LevelPick]Owner is undefined when pick", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "Pick Item", new ReadOnlySpan<(string, object)>(("actorName", (object)Owner)));
+		Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "Pick Item", new ReadOnlySpan<(string, object)>(("actorName", (object)Owner)));
 		if (OnPickCallback != null)
 		{
 			OnPickCallback(Owner);
@@ -79,10 +79,10 @@ public class LevelPickInteractItem : IStaticVariableResetter
 	{
 		if (Owner == null)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "[LevelPick]Owner is undefined when click", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "[LevelPick]Owner is undefined when click", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "Click Item", new ReadOnlySpan<(string, object)>(("actorName", (object)Owner)));
+		Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "Click Item", new ReadOnlySpan<(string, object)>(("actorName", (object)Owner)));
 		if (OnClickCallback != null)
 		{
 			OnClickCallback(Owner);

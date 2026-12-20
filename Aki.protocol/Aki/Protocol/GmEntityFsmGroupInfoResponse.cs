@@ -13,13 +13,13 @@ public sealed class GmEntityFsmGroupInfoResponse : IMessage<GmEntityFsmGroupInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int GmEntityFsmMachineInfosFieldNumber = 9;
+	public const int GmEntityFsmMachineInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<GmEntityFsmMachineInfo> _repeated_gmEntityFsmMachineInfos_codec = FieldCodec.ForMessage<GmEntityFsmMachineInfo>(74u, GmEntityFsmMachineInfo.Parser);
+	private static readonly FieldCodec<GmEntityFsmMachineInfo> _repeated_gmEntityFsmMachineInfos_codec = FieldCodec.ForMessage<GmEntityFsmMachineInfo>(98u, GmEntityFsmMachineInfo.Parser);
 
 	private readonly RepeatedField<GmEntityFsmMachineInfo> gmEntityFsmMachineInfos_ = new RepeatedField<GmEntityFsmMachineInfo>();
 
@@ -144,7 +144,7 @@ public sealed class GmEntityFsmGroupInfoResponse : IMessage<GmEntityFsmGroupInfo
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(EntityId);
 		}
 		gmEntityFsmMachineInfos_.WriteTo(ref output, _repeated_gmEntityFsmMachineInfos_codec);
@@ -205,10 +205,10 @@ public sealed class GmEntityFsmGroupInfoResponse : IMessage<GmEntityFsmGroupInfo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 72u:
 				EntityId = input.ReadInt64();
 				break;
-			case 74u:
+			case 98u:
 				gmEntityFsmMachineInfos_.AddEntriesFrom(ref input, _repeated_gmEntityFsmMachineInfos_codec);
 				break;
 			}

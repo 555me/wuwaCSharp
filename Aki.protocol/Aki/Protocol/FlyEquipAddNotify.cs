@@ -13,9 +13,9 @@ public sealed class FlyEquipAddNotify : IMessage<FlyEquipAddNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlySkinsFieldNumber = 15;
+	public const int FlySkinsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_flySkins_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_flySkins_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> flySkins_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class FlyEquipAddNotify : IMessage<FlyEquipAddNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120 && num != 122)
+			if (num != 80 && num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

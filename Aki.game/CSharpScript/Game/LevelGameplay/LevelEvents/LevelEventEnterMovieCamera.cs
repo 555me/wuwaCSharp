@@ -18,10 +18,10 @@ public class LevelEventEnterMovieCamera : LevelEventBase
 	{
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00df: Invalid comparison between Unknown and I4
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0145: Invalid comparison between Unknown and I4
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e0: Invalid comparison between Unknown and I4
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Invalid comparison between Unknown and I4
 		EnterMovieCamera val = (EnterMovieCamera)(object)((inParams is EnterMovieCamera) ? inParams : null);
 		if (val == null)
 		{

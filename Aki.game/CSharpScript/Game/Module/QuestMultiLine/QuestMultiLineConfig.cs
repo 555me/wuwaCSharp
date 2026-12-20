@@ -26,7 +26,7 @@ public class QuestMultiLineConfig : ConfigBase
 		Nullable config = ConfigQuestTimePointConfigById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)341, (ELogAuthor)106, "QuestTimePointConfig表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)344, (ELogAuthor)106, "QuestTimePointConfig表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -36,7 +36,7 @@ public class QuestMultiLineConfig : ConfigBase
 		Nullable config = ConfigQuestTimeComponentConfigById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)341, (ELogAuthor)106, "QuestTimeComponentConfig表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)344, (ELogAuthor)106, "QuestTimeComponentConfig表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -46,7 +46,7 @@ public class QuestMultiLineConfig : ConfigBase
 		Nullable config = ConfigQuestComponentStatusTypeById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)341, (ELogAuthor)106, "QuestComponentStatusType表 无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)344, (ELogAuthor)106, "QuestComponentStatusType表 无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -56,7 +56,7 @@ public class QuestMultiLineConfig : ConfigBase
 		Nullable config = ConfigQuestBranchPageConfigById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)341, (ELogAuthor)106, "QuestBranchPageConfig表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)344, (ELogAuthor)106, "QuestBranchPageConfig表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -66,7 +66,7 @@ public class QuestMultiLineConfig : ConfigBase
 		Nullable config = ConfigQuestBranchConfigById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)341, (ELogAuthor)106, "QuestBranchConfig表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)344, (ELogAuthor)106, "QuestBranchConfig表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -76,7 +76,7 @@ public class QuestMultiLineConfig : ConfigBase
 		IReadOnlyList<QuestTimePointConfig> configList = ConfigQuestTimePointConfigAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)341, (ELogAuthor)106, "QuestTimePointConfig表无数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)344, (ELogAuthor)106, "QuestTimePointConfig表无数据", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -86,7 +86,7 @@ public class QuestMultiLineConfig : ConfigBase
 		Nullable config = ConfigQuestBranchComponentGroupById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)341, (ELogAuthor)106, "QuestBranchComponentGroup表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)344, (ELogAuthor)106, "QuestBranchComponentGroup表 无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}

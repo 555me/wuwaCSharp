@@ -141,7 +141,7 @@ public class ElevatorNormalMoveStrategy : ElevatorMoveStrategyBase
 				buffer[5] = ("StartOffset", StartOffset);
 				buffer[6] = ("EndOffset", EndOffset);
 				buffer[7] = ("MoveLength", MoveVector.Size());
-				instance.Error((ELogModule)74, (ELogAuthor)80, "传送电梯位置偏移配置非法, 偏移超过移动距离的一半", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)80, "传送电梯位置偏移配置非法, 偏移超过移动距离的一半", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			MoveVector.Multiply((double)StartOffset / num, TeleportStartPosition).AdditionEqual(StartPosition);

@@ -21,11 +21,6 @@ public struct ITransitionPopupArtTextTypeBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITransitionPopupArtTextTypeBase GetRootAsITransitionPopupArtTextTypeBase(ByteBuffer _bb)
 	{
 		return GetRootAsITransitionPopupArtTextTypeBase(_bb, default);
@@ -47,53 +42,5 @@ public struct ITransitionPopupArtTextTypeBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITransitionPopupArtTextTypeBase> CreateITransitionPopupArtTextTypeBase(FlatBufferBuilder builder, ETransitionPopupArtTextType Type = ETransitionPopupArtTextType.YuanCheng)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITransitionPopupArtTextTypeBase(builder);
-	}
-
-	public static void StartITransitionPopupArtTextTypeBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETransitionPopupArtTextType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITransitionPopupArtTextTypeBase> EndITransitionPopupArtTextTypeBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITransitionPopupArtTextTypeBase>(builder.EndTable());
-	}
-
-	public ITransitionPopupArtTextTypeBaseT UnPack()
-	{
-		ITransitionPopupArtTextTypeBaseT transitionPopupArtTextTypeBaseT = new ITransitionPopupArtTextTypeBaseT();
-		UnPackTo(transitionPopupArtTextTypeBaseT);
-		return transitionPopupArtTextTypeBaseT;
-	}
-
-	public void UnPackTo(ITransitionPopupArtTextTypeBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITransitionPopupArtTextTypeBase> Pack(FlatBufferBuilder builder, ITransitionPopupArtTextTypeBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITransitionPopupArtTextTypeBase(builder, _o.Type);
 	}
 }

@@ -59,6 +59,7 @@ public static class IMatchDefine
 		[EControlMatchType.OilPainting] = true,
 		[EControlMatchType.Keystone] = true,
 		[EControlMatchType.StainedGlass] = true,
-		[EControlMatchType.Radio] = true
+		[EControlMatchType.Radio] = true,
+		[EControlMatchType.Mascot] = true
 	};
 }

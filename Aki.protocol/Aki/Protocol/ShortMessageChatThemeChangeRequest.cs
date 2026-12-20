@@ -11,7 +11,7 @@ public sealed class ShortMessageChatThemeChangeRequest : IMessage<ShortMessageCh
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChatThemeIdFieldNumber = 1;
+	public const int ChatThemeIdFieldNumber = 6;
 
 	private int chatThemeId_;
 
@@ -126,7 +126,7 @@ public sealed class ShortMessageChatThemeChangeRequest : IMessage<ShortMessageCh
 	{
 		if (ChatThemeId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ChatThemeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ShortMessageChatThemeChangeRequest : IMessage<ShortMessageCh
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

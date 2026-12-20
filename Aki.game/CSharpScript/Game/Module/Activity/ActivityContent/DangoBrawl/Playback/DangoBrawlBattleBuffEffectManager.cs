@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using CSharpScript.Game.Effect;
 using CSharpScript.Game.Module.Activity.ActivityContent.DangoBrawl.Entity.Component;
@@ -40,7 +39,7 @@ public class DangoBrawlBattleBuffEffectManager
 
 	public void ClearAllEffects()
 	{
-		BuffEffectHandle[] array = EffectMap.Values.ToArray();
+		BuffEffectHandle[] array = NoLinq.ToArray<BuffEffectHandle>((IEnumerable<BuffEffectHandle>)EffectMap.Values);
 		foreach (BuffEffectHandle buffEffectHandle in array)
 		{
 			RemoveBuffEffect(buffEffectHandle.ConfigId);
@@ -76,7 +75,7 @@ public class DangoBrawlBattleBuffEffectManager
 			buffer[0] = ("TargetFighterUId", delta.TargetFighterUId);
 			buffer[1] = ("BuffUId", delta.BuffUId);
 			buffer[2] = ("BuffConfigId", delta.BuffConfigId);
-			instance.Warn((ELogModule)345, (ELogAuthor)78, "[BuffEffectManager] SpawnBuffEffect 目标 Actor 未就绪, 跳过挂接", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)348, (ELogAuthor)78, "[BuffEffectManager] SpawnBuffEffect 目标 Actor 未就绪, 跳过挂接", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		int num = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, (Nullable)null, effectDA, "DangoBrawlBuff", new EffectContext());

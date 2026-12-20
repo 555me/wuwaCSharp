@@ -13,9 +13,9 @@ public sealed class RoleTowerUnlockTokenUpdateNotify : IMessage<RoleTowerUnlockT
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockTokensFieldNumber = 3;
+	public const int UnlockTokensFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_unlockTokens_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_unlockTokens_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> unlockTokens_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RoleTowerUnlockTokenUpdateNotify : IMessage<RoleTowerUnlockT
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24 && num != 26)
+			if (num != 72 && num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

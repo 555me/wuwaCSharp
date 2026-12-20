@@ -640,14 +640,14 @@ public class PhantomTipsView : UiViewBase
 		int? num = OpenParam as int?;
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)59, "PhantomTipsView无效输入", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)59, "PhantomTipsView无效输入", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 			return;
 		}
 		PhantomDataBase phantomDataBase = PhantomBattleModel.Instance.GetPhantomDataBase(num.Value);
 		if (phantomDataBase == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)59, "PhantomTipsView无效uniqueId", new ReadOnlySpan<(string, object)>(("uniqueId", (object)num.Value)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)59, "PhantomTipsView无效uniqueId", new ReadOnlySpan<(string, object)>(("uniqueId", (object)num.Value)));
 			CloseMe();
 			return;
 		}

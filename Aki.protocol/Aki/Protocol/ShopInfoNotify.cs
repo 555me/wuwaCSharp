@@ -13,13 +13,13 @@ public sealed class ShopInfoNotify : IMessage<ShopInfoNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VersionStrFieldNumber = 15;
+	public const int VersionStrFieldNumber = 2;
 
 	private string versionStr_ = "";
 
-	public const int ShopListFieldNumber = 12;
+	public const int ShopListFieldNumber = 11;
 
-	private static readonly FieldCodec<ShopInfo> _repeated_shopList_codec = FieldCodec.ForMessage<ShopInfo>(98u, ShopInfo.Parser);
+	private static readonly FieldCodec<ShopInfo> _repeated_shopList_codec = FieldCodec.ForMessage<ShopInfo>(90u, ShopInfo.Parser);
 
 	private readonly RepeatedField<ShopInfo> shopList_ = new RepeatedField<ShopInfo>();
 
@@ -142,12 +142,12 @@ public sealed class ShopInfoNotify : IMessage<ShopInfoNotify>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		shopList_.WriteTo(ref output, _repeated_shopList_codec);
 		if (VersionStr.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)18);
 			output.WriteString(VersionStr);
 		}
+		shopList_.WriteTo(ref output, _repeated_shopList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ShopInfoNotify : IMessage<ShopInfoNotify>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
-				shopList_.AddEntriesFrom(ref input, _repeated_shopList_codec);
-				break;
-			case 122u:
+			case 18u:
 				VersionStr = input.ReadString();
+				break;
+			case 90u:
+				shopList_.AddEntriesFrom(ref input, _repeated_shopList_codec);
 				break;
 			}
 		}

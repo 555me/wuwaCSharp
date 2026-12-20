@@ -21,11 +21,6 @@ public struct IArcadeGameplayBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IArcadeGameplayBase GetRootAsIArcadeGameplayBase(ByteBuffer _bb)
 	{
 		return GetRootAsIArcadeGameplayBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IArcadeGameplayBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IArcadeGameplayBase> CreateIArcadeGameplayBase(FlatBufferBuilder builder, EArcadeGameplayType Type = EArcadeGameplayType.DropCatch)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIArcadeGameplayBase(builder);
-	}
-
-	public static void StartIArcadeGameplayBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EArcadeGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IArcadeGameplayBase> EndIArcadeGameplayBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IArcadeGameplayBase>(builder.EndTable());
-	}
-
-	public IArcadeGameplayBaseT UnPack()
-	{
-		IArcadeGameplayBaseT arcadeGameplayBaseT = new IArcadeGameplayBaseT();
-		UnPackTo(arcadeGameplayBaseT);
-		return arcadeGameplayBaseT;
-	}
-
-	public void UnPackTo(IArcadeGameplayBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IArcadeGameplayBase> Pack(FlatBufferBuilder builder, IArcadeGameplayBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIArcadeGameplayBase(builder, _o.Type);
 	}
 }

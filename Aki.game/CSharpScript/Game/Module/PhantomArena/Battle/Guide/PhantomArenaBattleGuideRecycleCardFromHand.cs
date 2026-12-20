@@ -20,7 +20,7 @@ public class PhantomArenaBattleGuideRecycleCardFromHand : PhantomArenaBattleGuid
 		int num = (int)params_[0];
 		if (num == -1)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "PhantomArenaBattleGuideRecycleCardFromHand invalid value", new ReadOnlySpan<(string, object)>(("battleIndex", (object)num)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "PhantomArenaBattleGuideRecycleCardFromHand invalid value", new ReadOnlySpan<(string, object)>(("battleIndex", (object)num)));
 		}
 		if (Data.HandCardIndex.HasValue && Data.HandCardIndex.Value - 1 != num)
 		{

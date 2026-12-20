@@ -42,7 +42,7 @@ public class SceneItemQuantumDoorComponent : EntityComponent
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		if (!(EntityComponent)(object)RangeComp || !(EntityComponent)(object)ActorComp)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)94, "[QuantumDoorComp] 组件缺失", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)94, "[QuantumDoorComp] 组件缺失", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		PassableParamName = FNameUtil.GetDynamicFName("Passable");
@@ -182,7 +182,7 @@ public class SceneItemQuantumDoorComponent : EntityComponent
 				}
 			}
 		}
-		Log.Instance.Error((ELogModule)74, (ELogAuthor)94, "[QuantumDoorComp] 静态网格体组件缺失", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)76, (ELogAuthor)94, "[QuantumDoorComp] 静态网格体组件缺失", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void OnPlayerFollowerEnableChange(bool isEnable)

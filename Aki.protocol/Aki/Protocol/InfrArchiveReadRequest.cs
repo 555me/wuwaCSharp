@@ -13,9 +13,9 @@ public sealed class InfrArchiveReadRequest : IMessage<InfrArchiveReadRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ArchiveIdFieldNumber = 12;
+	public const int ArchiveIdFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_archiveId_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_archiveId_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> archiveId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class InfrArchiveReadRequest : IMessage<InfrArchiveReadRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96 && num != 98)
+			if (num != 24 && num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

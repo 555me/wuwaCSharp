@@ -16,7 +16,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffAnomalyById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffAnomaly数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffAnomaly数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -26,7 +26,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffClueById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffClue数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffClue数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -36,7 +36,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffAnomalyByQuestionId.GetConfig(questionId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffAnomaly数据无效", new ReadOnlySpan<(string, object)>(("QuestionId", (object)questionId)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffAnomaly数据无效", new ReadOnlySpan<(string, object)>(("QuestionId", (object)questionId)));
 		}
 		return config;
 	}
@@ -46,7 +46,7 @@ public class SheriffConfig : ConfigBase
 		IReadOnlyList<SheriffClue> configList = ConfigSheriffClueAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffClue数据无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffClue数据无效", default(ReadOnlySpan<(string, object)>));
 		}
 		IReadOnlyList<SheriffClue> readOnlyList = configList;
 		return readOnlyList ?? new List<SheriffClue>();
@@ -57,7 +57,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffCriminalById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffCriminal数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffCriminal数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -69,7 +69,7 @@ public class SheriffConfig : ConfigBase
 		Nullable result = ((configList != null && configList.Count > 0) ? new Nullable(configList[0]) : ((Nullable)null));
 		if (!result.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffCriminal数据无效", new ReadOnlySpan<(string, object)>(("IdentityId", (object)identityId)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffCriminal数据无效", new ReadOnlySpan<(string, object)>(("IdentityId", (object)identityId)));
 		}
 		return result;
 	}
@@ -79,7 +79,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffEndingById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffEnding数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffEnding数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -89,7 +89,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffIdentityById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffIdentity数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffIdentity数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -99,7 +99,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffProgressById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffProgress数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffProgress数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -109,7 +109,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffZoneById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffZone数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffZone数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -119,7 +119,7 @@ public class SheriffConfig : ConfigBase
 		IReadOnlyList<SheriffZone> configList = ConfigSheriffZoneAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffZone数据无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffZone数据无效", default(ReadOnlySpan<(string, object)>));
 		}
 		IReadOnlyList<SheriffZone> readOnlyList = configList;
 		return readOnlyList ?? new List<SheriffZone>();
@@ -130,7 +130,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffQuestionMainCsvById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffQuestionMain数据无效", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffQuestionMain数据无效", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -140,7 +140,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffQuestionCsvById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffQuestion数据无效", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffQuestion数据无效", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -150,7 +150,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffMapById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)88, "SheriffMap数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)88, "SheriffMap数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -160,7 +160,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffAnomalyByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)88, "SheriffAnomaly数据无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)88, "SheriffAnomaly数据无效", default(ReadOnlySpan<(string, object)>));
 		}
 		return config;
 	}
@@ -170,7 +170,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffQuestByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)88, "SheriffQuest数据无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)88, "SheriffQuest数据无效", default(ReadOnlySpan<(string, object)>));
 		}
 		return config;
 	}
@@ -180,7 +180,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffQuestByQuestId.GetConfig(questId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)88, "SheriffQuest数据无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)88, "SheriffQuest数据无效", default(ReadOnlySpan<(string, object)>));
 		}
 		return config;
 	}
@@ -190,7 +190,7 @@ public class SheriffConfig : ConfigBase
 		IReadOnlyList<SheriffQuest> configList = ConfigSheriffQuestByZoneId.GetConfigList(zoneId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)88, "SheriffQuest数据无效", new ReadOnlySpan<(string, object)>(("ZoneId", (object)zoneId)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)88, "SheriffQuest数据无效", new ReadOnlySpan<(string, object)>(("ZoneId", (object)zoneId)));
 		}
 		return configList;
 	}
@@ -200,7 +200,7 @@ public class SheriffConfig : ConfigBase
 		Nullable config = ConfigSheriffAnomalyByCriminalId.GetConfig(criminalId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)88, "SheriffAnomaly数据无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)88, "SheriffAnomaly数据无效", default(ReadOnlySpan<(string, object)>));
 		}
 		return config;
 	}
@@ -210,7 +210,7 @@ public class SheriffConfig : ConfigBase
 		IReadOnlyList<SheriffProgress> configList = ConfigSheriffProgressBySheriffAnomalyId.GetConfigList(anomalyId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)88, "SheriffProgress数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)anomalyId)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)88, "SheriffProgress数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)anomalyId)));
 		}
 		IReadOnlyList<SheriffProgress> readOnlyList = configList;
 		return readOnlyList ?? new List<SheriffProgress>();

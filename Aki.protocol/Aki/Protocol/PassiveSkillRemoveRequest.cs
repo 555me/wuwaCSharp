@@ -11,11 +11,11 @@ public sealed class PassiveSkillRemoveRequest : IMessage<PassiveSkillRemoveReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PassiveSkillIdFieldNumber = 5;
+	public const int PassiveSkillIdFieldNumber = 9;
 
 	private long passiveSkillId_;
 
-	public const int TargetEntityIdFieldNumber = 8;
+	public const int TargetEntityIdFieldNumber = 1;
 
 	private long targetEntityId_;
 
@@ -151,15 +151,15 @@ public sealed class PassiveSkillRemoveRequest : IMessage<PassiveSkillRemoveReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PassiveSkillId != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(PassiveSkillId);
-		}
 		if (TargetEntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(TargetEntityId);
+		}
+		if (PassiveSkillId != 0L)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt64(PassiveSkillId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PassiveSkillRemoveRequest : IMessage<PassiveSkillRemoveReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				PassiveSkillId = input.ReadInt64();
-				break;
-			case 64u:
+			case 8u:
 				TargetEntityId = input.ReadInt64();
+				break;
+			case 72u:
+				PassiveSkillId = input.ReadInt64();
 				break;
 			}
 		}

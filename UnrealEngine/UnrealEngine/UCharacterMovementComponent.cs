@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.CharacterMovementComponent")]
-[UnrealStructLayout(3680, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3680)]
+[UnrealStructLayout(3712, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3712)]
 public class UCharacterMovementComponent : UPawnMovementComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.CharacterMovementComponent";

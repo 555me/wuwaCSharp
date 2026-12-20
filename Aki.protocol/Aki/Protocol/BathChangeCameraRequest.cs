@@ -11,7 +11,7 @@ public sealed class BathChangeCameraRequest : IMessage<BathChangeCameraRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CameraFieldNumber = 15;
+	public const int CameraFieldNumber = 6;
 
 	private BathCameraType camera_;
 
@@ -126,7 +126,7 @@ public sealed class BathChangeCameraRequest : IMessage<BathChangeCameraRequest>,
 	{
 		if (Camera != BathCameraType.Third)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Camera);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BathChangeCameraRequest : IMessage<BathChangeCameraRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

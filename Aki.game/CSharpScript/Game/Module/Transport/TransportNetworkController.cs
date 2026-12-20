@@ -37,16 +37,16 @@ public class TransportNetworkController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)21251, (Action<IMessage, CallbackStatus>)ChangeSceneRoadNotify);
-		Net.Instance.Register((ENotifyMessageId)17096, (Action<IMessage, CallbackStatus>)InitRoadway);
+		Net.Instance.Register((ENotifyMessageId)20635, (Action<IMessage, CallbackStatus>)ChangeSceneRoadNotify);
+		Net.Instance.Register((ENotifyMessageId)28598, (Action<IMessage, CallbackStatus>)InitRoadway);
 		EventSystem.Instance.Add<SceneInformation>(EEventName.InitStaticEntity, OnJoinSceneDone);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21251);
-		Net.Instance.UnRegister((ENotifyMessageId)17096);
+		Net.Instance.UnRegister((ENotifyMessageId)20635);
+		Net.Instance.UnRegister((ENotifyMessageId)28598);
 		EventSystem.Instance.Remove<SceneInformation>(EEventName.InitStaticEntity, OnJoinSceneDone);
 		return true;
 	}

@@ -11,7 +11,7 @@ public class FlowActionPhoneSystemInteract : FlowActionLevelAsyncAction
 		EPlotLevel? plotLevel = PlotModel.Instance.PlotConfig.PlotLevel;
 		if (plotLevel != EPlotLevel.LevelA && plotLevel != EPlotLevel.LevelB && plotLevel != EPlotLevel.LevelC)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "PhoneSystemInteract只允许在剧情A/B/C级别中执行", new ReadOnlySpan<(string, object)>(("PlotLevel", (object)plotLevel)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "PhoneSystemInteract只允许在剧情A/B/C级别中执行", new ReadOnlySpan<(string, object)>(("PlotLevel", (object)plotLevel)));
 			FinishExecute(isSuccess: false);
 			return;
 		}

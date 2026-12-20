@@ -21,11 +21,6 @@ public struct ITriggerTipShape : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITriggerTipShape GetRootAsITriggerTipShape(ByteBuffer _bb)
 	{
 		return GetRootAsITriggerTipShape(_bb, default);
@@ -47,53 +42,5 @@ public struct ITriggerTipShape : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITriggerTipShape> CreateITriggerTipShape(FlatBufferBuilder builder, ETriggerTipShape Type = ETriggerTipShape.Box)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITriggerTipShape(builder);
-	}
-
-	public static void StartITriggerTipShape(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETriggerTipShape type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITriggerTipShape> EndITriggerTipShape(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITriggerTipShape>(builder.EndTable());
-	}
-
-	public ITriggerTipShapeT UnPack()
-	{
-		ITriggerTipShapeT triggerTipShapeT = new ITriggerTipShapeT();
-		UnPackTo(triggerTipShapeT);
-		return triggerTipShapeT;
-	}
-
-	public void UnPackTo(ITriggerTipShapeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITriggerTipShape> Pack(FlatBufferBuilder builder, ITriggerTipShapeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITriggerTipShape(builder, _o.Type);
 	}
 }

@@ -20,6 +20,7 @@ public class SpecialGameplayCamera : IStaticVariableResetter
 		GameplayMap.Add(2, () => new RhythmGameCamera());
 		GameplayMap.Add(3, () => new ZoneFollowCamera());
 		GameplayMap.Add(4, () => new PhotoCamera());
+		GameplayMap.Add(5, () => new DynamicCamera());
 	}
 
 	public static void ResetStaticDefaultValue()

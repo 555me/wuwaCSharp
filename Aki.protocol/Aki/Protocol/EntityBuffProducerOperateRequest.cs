@@ -11,11 +11,11 @@ public sealed class EntityBuffProducerOperateRequest : IMessage<EntityBuffProduc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OpTypeFieldNumber = 9;
+	public const int OpTypeFieldNumber = 14;
 
 	private BuffOperateType opType_;
 
-	public const int OpEntityIdFieldNumber = 4;
+	public const int OpEntityIdFieldNumber = 8;
 
 	private long opEntityId_;
 
@@ -153,12 +153,12 @@ public sealed class EntityBuffProducerOperateRequest : IMessage<EntityBuffProduc
 	{
 		if (OpEntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(OpEntityId);
 		}
 		if (OpType != BuffOperateType.AddBuff)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)OpType);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EntityBuffProducerOperateRequest : IMessage<EntityBuffProduc
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 64u:
 				OpEntityId = input.ReadInt64();
 				break;
-			case 72u:
+			case 112u:
 				OpType = (BuffOperateType)input.ReadEnum();
 				break;
 			}

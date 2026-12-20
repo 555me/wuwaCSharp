@@ -11,27 +11,27 @@ public sealed class RiskHarvestEndNotify : IMessage<RiskHarvestEndNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 12;
+	public const int IdFieldNumber = 9;
 
 	private int id_;
 
-	public const int TotalScoreFieldNumber = 10;
+	public const int TotalScoreFieldNumber = 2;
 
 	private int totalScore_;
 
-	public const int TimeScoreFieldNumber = 7;
+	public const int TimeScoreFieldNumber = 15;
 
 	private int timeScore_;
 
-	public const int MonsterScoreFieldNumber = 2;
+	public const int MonsterScoreFieldNumber = 1;
 
 	private int monsterScore_;
 
-	public const int PassFieldNumber = 5;
+	public const int PassFieldNumber = 13;
 
 	private bool pass_;
 
-	public const int InstScoreFieldNumber = 15;
+	public const int InstScoreFieldNumber = 10;
 
 	private int instScore_;
 
@@ -261,33 +261,33 @@ public sealed class RiskHarvestEndNotify : IMessage<RiskHarvestEndNotify>, IMess
 	{
 		if (MonsterScore != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(MonsterScore);
-		}
-		if (Pass)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteBool(Pass);
-		}
-		if (TimeScore != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(TimeScore);
 		}
 		if (TotalScore != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TotalScore);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(Id);
 		}
 		if (InstScore != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(InstScore);
+		}
+		if (Pass)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(Pass);
+		}
+		if (TimeScore != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(TimeScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,23 +384,23 @@ public sealed class RiskHarvestEndNotify : IMessage<RiskHarvestEndNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				MonsterScore = input.ReadInt32();
 				break;
-			case 40u:
-				Pass = input.ReadBool();
-				break;
-			case 56u:
-				TimeScore = input.ReadInt32();
-				break;
-			case 80u:
+			case 16u:
 				TotalScore = input.ReadInt32();
 				break;
-			case 96u:
+			case 72u:
 				Id = input.ReadInt32();
 				break;
-			case 120u:
+			case 80u:
 				InstScore = input.ReadInt32();
+				break;
+			case 104u:
+				Pass = input.ReadBool();
+				break;
+			case 120u:
+				TimeScore = input.ReadInt32();
 				break;
 			}
 		}

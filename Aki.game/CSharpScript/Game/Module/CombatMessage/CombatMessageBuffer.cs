@@ -48,7 +48,7 @@ public class CombatMessageBuffer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureDataId", CreatureDataId);
 			buffer[1] = ("id", id);
-			instance.Error((ELogModule)143, (ELogAuthor)20, "[CombatMessageModel.Push]失败, entity非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)146, (ELogAuthor)20, "[CombatMessageModel.Push]失败, entity非法", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CharacterCombatMessageComponent characterCombatMessageComponent = ((entity != null) ? entity.GetComponent<CharacterCombatMessageComponent>() : null);
@@ -63,7 +63,7 @@ public class CombatMessageBuffer
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("CreatureDataId", CreatureDataId);
 			buffer2[1] = ("id", id);
-			instance2.Error((ELogModule)143, (ELogAuthor)14, "[CombatMessageModel.Push]失败, id非法", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)146, (ELogAuthor)14, "[CombatMessageModel.Push]失败, id非法", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		float timeStamp = combatCommon.TimeStamp;
@@ -74,7 +74,7 @@ public class CombatMessageBuffer
 			buffer3[0] = ("CreatureDataId", CreatureDataId);
 			buffer3[1] = ("id", id);
 			buffer3[2] = ("messageTime", timeStamp);
-			instance3.Warn((ELogModule)143, (ELogAuthor)14, "[CombatMessageModel.Push]失败, messageTime非法", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)146, (ELogAuthor)14, "[CombatMessageModel.Push]失败, messageTime非法", (ReadOnlySpan<(string, object)>)buffer3);
 			CombatMessageController.Instance.Process(id, entity, message, combatCommon);
 		}
 		else

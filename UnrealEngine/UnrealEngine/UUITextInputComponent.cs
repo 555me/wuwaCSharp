@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UITextInputComponent")]
-[UnrealStructLayout(1808, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1808)]
+[UnrealStructLayout(1816, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1816)]
 public class UUITextInputComponent : UUISelectableComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UITextInputComponent";

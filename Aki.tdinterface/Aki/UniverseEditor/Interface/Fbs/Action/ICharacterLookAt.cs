@@ -34,11 +34,6 @@ public struct ICharacterLookAt : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICharacterLookAt GetRootAsICharacterLookAt(ByteBuffer _bb)
 	{
 		return GetRootAsICharacterLookAt(_bb, default);
@@ -95,87 +90,5 @@ public struct ICharacterLookAt : IFlatbufferObject
 	public ICharacterLookAtUnlockData TargetAsICharacterLookAtUnlockData()
 	{
 		return this.Target<ICharacterLookAtUnlockData>().Value;
-	}
-
-	public static Offset<ICharacterLookAt> CreateICharacterLookAt(FlatBufferBuilder builder, int CharEntityId = 0, TCharacterLookAtData Target_type = TCharacterLookAtData.NONE, int TargetOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTarget(builder, TargetOffset);
-		AddCharEntityId(builder, CharEntityId);
-		AddTargetType(builder, Target_type);
-		return EndICharacterLookAt(builder);
-	}
-
-	public static void StartICharacterLookAt(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddCharEntityId(FlatBufferBuilder builder, int charEntityId)
-	{
-		builder.AddInt(0, charEntityId, 0);
-	}
-
-	public static void AddTargetType(FlatBufferBuilder builder, TCharacterLookAtData targetType)
-	{
-		builder.AddByte(1, (byte)targetType, (byte)0);
-	}
-
-	public static void AddTarget(FlatBufferBuilder builder, int targetOffset)
-	{
-		builder.AddOffset(2, targetOffset, 0);
-	}
-
-	public static Offset<ICharacterLookAt> EndICharacterLookAt(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICharacterLookAt>(builder.EndTable());
-	}
-
-	public ICharacterLookAtT UnPack()
-	{
-		ICharacterLookAtT characterLookAtT = new ICharacterLookAtT();
-		UnPackTo(characterLookAtT);
-		return characterLookAtT;
-	}
-
-	public void UnPackTo(ICharacterLookAtT _o)
-	{
-		_o.CharEntityId = CharEntityId;
-		_o.Target = new TCharacterLookAtDataUnion();
-		_o.Target.Type = TargetType;
-		switch (TargetType)
-		{
-		case TCharacterLookAtData.ICharacterLookAtEmptyData:
-			_o.Target.Value = (this.Target<ICharacterLookAtEmptyData>().HasValue ? this.Target<ICharacterLookAtEmptyData>().Value.UnPack() : null);
-			break;
-		case TCharacterLookAtData.ICharacterLookAtEntityData:
-			_o.Target.Value = (this.Target<ICharacterLookAtEntityData>().HasValue ? this.Target<ICharacterLookAtEntityData>().Value.UnPack() : null);
-			break;
-		case TCharacterLookAtData.ICharacterLookAtPlayerData:
-			_o.Target.Value = (this.Target<ICharacterLookAtPlayerData>().HasValue ? this.Target<ICharacterLookAtPlayerData>().Value.UnPack() : null);
-			break;
-		case TCharacterLookAtData.ICharacterLookAtPositionData:
-			_o.Target.Value = (this.Target<ICharacterLookAtPositionData>().HasValue ? this.Target<ICharacterLookAtPositionData>().Value.UnPack() : null);
-			break;
-		case TCharacterLookAtData.ICharacterLookAtUnlockData:
-			_o.Target.Value = (this.Target<ICharacterLookAtUnlockData>().HasValue ? this.Target<ICharacterLookAtUnlockData>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ICharacterLookAt> Pack(FlatBufferBuilder builder, ICharacterLookAtT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TCharacterLookAtData target_type = ((_o.Target != null) ? _o.Target.Type : TCharacterLookAtData.NONE);
-		int targetOffset = ((_o.Target != null) ? TCharacterLookAtDataUnion.Pack(builder, _o.Target) : 0);
-		return CreateICharacterLookAt(builder, _o.CharEntityId, target_type, targetOffset);
 	}
 }

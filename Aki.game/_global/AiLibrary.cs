@@ -1,6 +1,5 @@
 using System;
 using Aki.Config;
-using CSharpScript.Game;
 using UnrealEngine;
 
 public class AiLibrary
@@ -15,13 +14,13 @@ public class AiLibrary
 
 	private static readonly FLinearColor TRACE_COLOR_HIT = new FLinearColor(1f, 0.33f, 0.5f, 1f);
 
-	public static bool IsSkillAvailable(AiController aiController, int skillInfoId, CharacterSkillComponent skillComp, BaseTagComponent tagComp, int ignoreSkillType, double targetAngle, double height, double distance, double angle, bool checkDistanceAndAngle, bool debugLog = false)
+	public static bool IsSkillAvailable(AiController aiController, int skillInfoId, CharacterSkillComponent skillComp, BaseTagComponent tagComp, int ignoreSkillType, double targetAngle, double height, double distance, double angle, bool checkDistanceAndAngle, bool debugLog = false, bool checkHeight = true)
 	{
 		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0213: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0238: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0256: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025a: Unknown result type (might be due to invalid IL or missing references)
 		if (!aiController.AiSkill.SkillInfos.TryGetValue(skillInfoId, out var value))
 		{
 			return false;
@@ -37,13 +36,13 @@ public class AiLibrary
 		bool flag = !debugLog && false;
 		if (flag)
 		{
-			Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "Detect Skill", new ReadOnlySpan<(string, object)>(("SkillInfoId", (object)skillInfoId)));
+			Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "Detect Skill", new ReadOnlySpan<(string, object)>(("SkillInfoId", (object)skillInfoId)));
 		}
 		if (ignoreSkillType >= 0 && value.SkillType != ignoreSkillType)
 		{
 			if (flag)
 			{
-				Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "FailType", new ReadOnlySpan<(string, object)>(("Type", (object)ignoreSkillType)));
+				Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "FailType", new ReadOnlySpan<(string, object)>(("Type", (object)ignoreSkillType)));
 			}
 			return false;
 		}
@@ -52,7 +51,7 @@ public class AiLibrary
 		{
 			if (flag)
 			{
-				Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "FailCD", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "FailCD", default(ReadOnlySpan<(string, object)>));
 			}
 			return false;
 		}
@@ -61,11 +60,11 @@ public class AiLibrary
 		{
 			if (flag)
 			{
-				Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "FailTag", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "FailTag", default(ReadOnlySpan<(string, object)>));
 			}
 			return false;
 		}
-		if (!value2.TargetAngleRange.HasValue || !value2.HeightRange.HasValue || !value2.DistanceRange.HasValue || !value2.AngleRange.HasValue || !MathUtils.Instance.InRangeAngle(targetAngle, value2.TargetAngleRange.Value) || !MathUtils.Instance.InRange(height, value2.HeightRange.Value) || (checkDistanceAndAngle && (!MathUtils.Instance.InRange(distance, value2.DistanceRange.Value) || !MathUtils.Instance.InRangeAngle(angle, value2.AngleRange.Value))))
+		if (!value2.TargetAngleRange.HasValue || !value2.HeightRange.HasValue || !value2.DistanceRange.HasValue || !value2.AngleRange.HasValue || !MathUtils.Instance.InRangeAngle(targetAngle, value2.TargetAngleRange.Value) || (checkHeight && !MathUtils.Instance.InRange(height, value2.HeightRange.Value)) || (checkDistanceAndAngle && (!MathUtils.Instance.InRange(distance, value2.DistanceRange.Value) || !MathUtils.Instance.InRangeAngle(angle, value2.AngleRange.Value))))
 		{
 			if (flag)
 			{
@@ -75,7 +74,7 @@ public class AiLibrary
 				buffer[1] = ("Distance", distance);
 				buffer[2] = ("Angle", angle);
 				buffer[3] = ("Height", height);
-				instance.Info((ELogModule)95, (ELogAuthor)6, "FailLocation", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)97, (ELogAuthor)6, "FailLocation", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return false;
 		}
@@ -100,7 +99,7 @@ public class AiLibrary
 		int num2 = 0;
 		if (debug)
 		{
-			Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "SelectSkillWithTarget", new ReadOnlySpan<(string, object)>(("Owner", (object)((UnrealUObject)aiController.CharActorComp.Actor).GetName())));
+			Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "SelectSkillWithTarget", new ReadOnlySpan<(string, object)>(("Owner", (object)((UnrealUObject)aiController.CharActorComp.Actor).GetName())));
 		}
 		foreach (int item in aiController.AiSkill.ActiveSkillGroup)
 		{
@@ -127,7 +126,7 @@ public class AiLibrary
 		}
 		if (debug)
 		{
-			Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "SelectSkillWithTarget Success", new ReadOnlySpan<(string, object)>(("SkillId", (object)num2)));
+			Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "SelectSkillWithTarget Success", new ReadOnlySpan<(string, object)>(("SkillId", (object)num2)));
 		}
 		if (num2 != 0)
 		{
@@ -193,20 +192,34 @@ public class AiLibrary
 		return false;
 	}
 
+	public static bool IsFlightPathClear(CharacterActorComponent character, in FVectorDouble target)
+	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		UTraceSphereElement traceTypeElement = TraceElementModel.Instance.GetTraceTypeElement<UTraceSphereElement>(KuroTraceTypeQuery.IkGround, (UObject)(object)character.Actor, true, true);
+		SetupStandPointTraceElement(traceTypeElement, character, character.ScaledRadius, TraceElementModel.Instance.ShowDebugTrace);
+		FVectorDouble actorLocation = character.ActorLocation;
+		((UTraceBaseElement)traceTypeElement).SetStartLocation(actorLocation.X, actorLocation.Y, actorLocation.Z);
+		((UTraceBaseElement)traceTypeElement).SetEndLocation(target.X, target.Y, target.Z);
+		TraceElementCommon.Instance.SphereTrace(traceTypeElement, "AiFlightPath");
+		if (!((UTraceBaseElement)traceTypeElement).HitResult.bBlockingHit)
+		{
+			return !((UTraceBaseElement)traceTypeElement).HitResult.bStartPenetrating;
+		}
+		return false;
+	}
+
 	public static void SetupStandPointTraceElement(UTraceSphereElement element, CharacterActorComponent character, float radius, bool debugDraw)
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		((UTraceBaseElement)element).WorldContextObject = (UObject)(object)character.Actor;
 		element.Radius = radius;
 		((UTraceBaseElement)element).bIsSingle = true;
 		((UTraceBaseElement)element).bIgnoreSelf = true;
-		((UTraceBaseElement)element).SetTraceTypeQuery(KuroTraceTypeQuery.IkGround);
 		((UTraceBaseElement)element).ActorsToIgnore.Empty(true);
-		TsBaseCharacter tsBaseCharacter = Global.BaseCharacter?.CharacterActorComponent?.Actor;
-		if (tsBaseCharacter != null)
-		{
-			((UTraceBaseElement)element).ActorsToIgnore.Add((AActor)(object)tsBaseCharacter);
-		}
 		foreach (AActor item in WorldModel.Instance.ActorsToIgnoreSet)
 		{
 			((UTraceBaseElement)element).ActorsToIgnore.Add(item);
@@ -214,16 +227,32 @@ public class AiLibrary
 		((UTraceBaseElement)element).SetDrawDebugTrace((EDrawDebugTrace)(debugDraw ? 2 : 0));
 	}
 
-	public static bool TryValidateStandPoint(CharacterActorComponent character, UTraceSphereElement element, Vector candidate, Vector outCenter, double playerFloorZ, float floorDetectRange, float obstacleHeight, float maxHeightDiff, bool checkHeightDiff, bool debugDraw, string profileKey, Vector ResultCenterLocation, Vector tmpStart, Vector tmpEnd)
+	public static bool TryValidateStandPoint(CharacterActorComponent character, UTraceSphereElement element, Vector candidate, Vector outCenter, float floorDetectRange, float obstacleHeight, bool debugDraw, string profileKey, Vector tmpStart, Vector tmpEnd)
 	{
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
-		UCapsuleComponent capsuleComponent = ((ACharacter)character.Actor).CapsuleComponent;
+		return TryValidateStandPointInternal(character, element, candidate, outCenter, floorDetectRange, obstacleHeight, debugDraw, profileKey, tmpStart, tmpEnd, null, null, 0f);
+	}
+
+	public static bool TryValidateStandPointWithHeightDiff(CharacterActorComponent character, UTraceSphereElement element, Vector candidate, Vector outCenter, double referenceFloorZ, float maxHeightDiff, float floorDetectRange, float obstacleHeight, bool debugDraw, string profileKey, Vector tmpStart, Vector tmpEnd)
+	{
+		return TryValidateStandPointInternal(character, element, candidate, outCenter, floorDetectRange, obstacleHeight, debugDraw, profileKey, tmpStart, tmpEnd, null, referenceFloorZ, maxHeightDiff);
+	}
+
+	public static bool TryValidateWalkableStandPoint(CharacterActorComponent character, UTraceSphereElement element, Vector candidate, Vector outCenter, float floorDetectRange, float obstacleHeight, bool debugDraw, string profileKey, Vector tmpStart, Vector tmpEnd)
+	{
+		UCharacterMovementComponent characterMovement = ((ACharacter)character.Actor).CharacterMovement;
+		float value = ((characterMovement != null) ? characterMovement.K2_GetWalkableFloorZ() : 0.7f);
+		return TryValidateStandPointInternal(character, element, candidate, outCenter, floorDetectRange, obstacleHeight, debugDraw, profileKey, tmpStart, tmpEnd, value, null, 0f);
+	}
+
+	private static bool TryValidateStandPointInternal(CharacterActorComponent character, UTraceSphereElement element, Vector candidate, Vector outCenter, float floorDetectRange, float obstacleHeight, bool debugDraw, string profileKey, Vector tmpStart, Vector tmpEnd, float? walkableFloorZ, double? referenceFloorZ, float maxHeightDiff)
+	{
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
 		tmpStart.DeepCopy(candidate);
 		GravityUtils.Instance.AddZnInGravityForActor(character, tmpStart, floorDetectRange + element.Radius - 2f);
 		TraceElementCommon.Instance.SetStartLocation((UTraceBaseElement)(object)element, (IVector)(object)tmpStart);
@@ -232,39 +261,48 @@ public class AiLibrary
 		TraceElementCommon.Instance.SetEndLocation((UTraceBaseElement)(object)element, (IVector)(object)tmpEnd);
 		TraceElementCommon.Instance.SetTraceColor((UTraceBaseElement)(object)element, TRACE_COLOR_FLOOR);
 		TraceElementCommon.Instance.SetTraceHitColor((UTraceBaseElement)(object)element, TRACE_COLOR_HIT);
-		bool flag = TraceElementCommon.Instance.ShapeTrace((UShapeComponent)(object)capsuleComponent, (UTraceBaseElement)(object)element, profileKey, profileKey);
+		bool flag = TraceElementCommon.Instance.SphereTrace(element, profileKey);
 		UKuroHitResult hitResult = ((UTraceBaseElement)element).HitResult;
 		bool? flag2 = ((hitResult != null) ? new bool?(hitResult.bStartPenetrating) : ((bool?)null));
 		if (!flag || flag2 == true)
 		{
 			return false;
 		}
-		TraceElementCommon.Instance.GetHitLocation(((UTraceBaseElement)element).HitResult, 0, (IVector)(object)ResultCenterLocation);
-		double num = Math.Abs(ResultCenterLocation.Z - playerFloorZ);
-		if (debugDraw)
-		{
-			tmpStart.DeepCopy(ResultCenterLocation);
-			tmpEnd.DeepCopy(ResultCenterLocation);
-			GravityUtils.Instance.SetZnInGravityForActor(character, tmpEnd, playerFloorZ);
-			UKismetSystemLibrary.D_DrawDebugLine((UObject)(object)GlobalData.World, tmpStart.ToUeVector(false), tmpEnd.ToUeVector(false), TRACE_COLOR_HEIGHT, 12f, 3f);
-		}
-		if (checkHeightDiff && num > (double)maxHeightDiff)
+		if (walkableFloorZ.HasValue && ((UTraceBaseElement)element).HitResult.ImpactNormalZ_Array.Get(0) < walkableFloorZ.Value)
 		{
 			return false;
 		}
-		tmpStart.DeepCopy(ResultCenterLocation);
+		TraceElementCommon.Instance.GetHitLocation(((UTraceBaseElement)element).HitResult, 0, (IVector)(object)tmpEnd);
+		double x = tmpEnd.X;
+		double y = tmpEnd.Y;
+		double z = tmpEnd.Z;
+		if (referenceFloorZ.HasValue)
+		{
+			double num = Math.Abs(z - referenceFloorZ.Value);
+			if (debugDraw)
+			{
+				tmpStart.DeepCopy(tmpEnd);
+				GravityUtils.Instance.SetZnInGravityForActor(character, tmpEnd, referenceFloorZ.Value);
+				UKismetSystemLibrary.D_DrawDebugLine((UObject)(object)GlobalData.World, tmpStart.ToUeVector(false), tmpEnd.ToUeVector(false), TRACE_COLOR_HEIGHT, 12f, 3f);
+			}
+			if (num > (double)maxHeightDiff)
+			{
+				return false;
+			}
+		}
+		tmpStart.Set(x, y, z);
 		GravityUtils.Instance.AddZnInGravityForActor(character, tmpStart, obstacleHeight + 2f);
 		TraceElementCommon.Instance.SetStartLocation((UTraceBaseElement)(object)element, (IVector)(object)tmpStart);
-		tmpEnd.DeepCopy(ResultCenterLocation);
+		tmpEnd.Set(x, y, z);
 		GravityUtils.Instance.AddZnInGravityForActor(character, tmpEnd, 2.0);
 		TraceElementCommon.Instance.SetEndLocation((UTraceBaseElement)(object)element, (IVector)(object)tmpEnd);
 		TraceElementCommon.Instance.SetTraceColor((UTraceBaseElement)(object)element, TRACE_COLOR_STAND);
 		TraceElementCommon.Instance.SetTraceHitColor((UTraceBaseElement)(object)element, TRACE_COLOR_HIT);
-		if (TraceElementCommon.Instance.ShapeTrace((UShapeComponent)(object)capsuleComponent, (UTraceBaseElement)(object)element, profileKey, profileKey))
+		if (TraceElementCommon.Instance.SphereTrace(element, profileKey))
 		{
 			return false;
 		}
-		outCenter.Set(candidate.X, candidate.Y, ResultCenterLocation.Z);
+		outCenter.Set(candidate.X, candidate.Y, z);
 		GravityUtils.Instance.AddZnInGravityForActor(character, outCenter, 0f - element.Radius + character.ScaledHalfHeight);
 		return true;
 	}

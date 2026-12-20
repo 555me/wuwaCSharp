@@ -39,7 +39,7 @@ public class TuningStandModel : ModelBase
 		ResetTimes = 0;
 		InitGridData();
 		InitTalkBubble();
-		Log.Instance.Info((ELogModule)107, (ELogAuthor)78, "调律台资源开始加载", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)109, (ELogAuthor)78, "调律台资源开始加载", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public bool GetIsPressing()
@@ -464,7 +464,7 @@ public class TuningStandModel : ModelBase
 				return item.Key;
 			}
 		}
-		Log.Instance.Error((ELogModule)107, (ELogAuthor)78, "Check Recover Leading Error", new ReadOnlySpan<(string, object)>(("RecoverList", (object)recoverList)));
+		Log.Instance.Error((ELogModule)109, (ELogAuthor)78, "Check Recover Leading Error", new ReadOnlySpan<(string, object)>(("RecoverList", (object)recoverList)));
 		return -1;
 	}
 

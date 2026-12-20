@@ -60,11 +60,6 @@ public struct IBattleSettlement : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBattleSettlement GetRootAsIBattleSettlement(ByteBuffer _bb)
 	{
 		return GetRootAsIBattleSettlement(_bb, default);
@@ -86,74 +81,5 @@ public struct IBattleSettlement : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBattleSettlement> CreateIBattleSettlement(FlatBufferBuilder builder, EDynamicSettlementType Type = EDynamicSettlementType.Battle, int GamePlayCue = 0, EBattleSettlementBgmType BgmType = EBattleSettlementBgmType.BattleSoundWave, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddGamePlayCue(builder, GamePlayCue);
-		AddNullMask(builder, NullMask);
-		AddBgmType(builder, BgmType);
-		AddType(builder, Type);
-		return EndIBattleSettlement(builder);
-	}
-
-	public static void StartIBattleSettlement(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDynamicSettlementType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddGamePlayCue(FlatBufferBuilder builder, int gamePlayCue)
-	{
-		builder.AddInt(1, gamePlayCue, 0);
-	}
-
-	public static void AddBgmType(FlatBufferBuilder builder, EBattleSettlementBgmType bgmType)
-	{
-		builder.AddByte(2, (byte)bgmType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IBattleSettlement> EndIBattleSettlement(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBattleSettlement>(builder.EndTable());
-	}
-
-	public IBattleSettlementT UnPack()
-	{
-		IBattleSettlementT battleSettlementT = new IBattleSettlementT();
-		UnPackTo(battleSettlementT);
-		return battleSettlementT;
-	}
-
-	public void UnPackTo(IBattleSettlementT _o)
-	{
-		_o.Type = Type;
-		_o.GamePlayCue = GamePlayCue;
-		_o.BgmType = BgmType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IBattleSettlement> Pack(FlatBufferBuilder builder, IBattleSettlementT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBattleSettlement(builder, _o.Type, _o.GamePlayCue, _o.BgmType, _o.NullMask);
 	}
 }

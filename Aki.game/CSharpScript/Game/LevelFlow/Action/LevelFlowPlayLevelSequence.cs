@@ -17,13 +17,13 @@ public class LevelFlowPlayLevelSequence : LevelFlowActionBase
 	{
 		if (Params == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "参数类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "参数类型错误", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		if (string.IsNullOrEmpty(Params.LevelSequencePath))
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "LevelSequence路径为空", new ReadOnlySpan<(string, object)>(("Context", (object)null)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "LevelSequence路径为空", new ReadOnlySpan<(string, object)>(("Context", (object)null)));
 			FinishExecute(isSuccess: false);
 		}
 		LevelFlowResourceManager.HandleSequence(Params);
@@ -42,6 +42,6 @@ public class LevelFlowPlayLevelSequence : LevelFlowActionBase
 		ref(string, object) reference2 = ref buffer[3];
 		PlayLevelSequence? val2 = Params;
 		reference2 = ("Mark", (val2 != null) ? val2.Mark : null);
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

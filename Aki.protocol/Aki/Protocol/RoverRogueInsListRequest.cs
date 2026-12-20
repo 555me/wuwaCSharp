@@ -11,7 +11,7 @@ public sealed class RoverRogueInsListRequest : IMessage<RoverRogueInsListRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 4;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class RoverRogueInsListRequest : IMessage<RoverRogueInsListRequest
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoverRogueInsListRequest : IMessage<RoverRogueInsListRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

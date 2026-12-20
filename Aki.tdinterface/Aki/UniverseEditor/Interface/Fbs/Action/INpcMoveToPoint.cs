@@ -48,11 +48,6 @@ public struct INpcMoveToPoint : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INpcMoveToPoint GetRootAsINpcMoveToPoint(ByteBuffer _bb)
 	{
 		return GetRootAsINpcMoveToPoint(_bb, default);
@@ -74,75 +69,5 @@ public struct INpcMoveToPoint : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<INpcMoveToPoint> CreateINpcMoveToPoint(FlatBufferBuilder builder, int Target = 0, Offset<IVectorInfo> PosOffset = default(Offset<IVectorInfo>), EMoveToPointType MoveType = EMoveToPointType.Straight)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddPos(builder, PosOffset);
-		AddTarget(builder, Target);
-		AddMoveType(builder, MoveType);
-		return EndINpcMoveToPoint(builder);
-	}
-
-	public static void StartINpcMoveToPoint(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddTarget(FlatBufferBuilder builder, int target)
-	{
-		builder.AddInt(0, target, 0);
-	}
-
-	public static void AddPos(FlatBufferBuilder builder, Offset<IVectorInfo> posOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, posOffset.Value, 0);
-	}
-
-	public static void AddMoveType(FlatBufferBuilder builder, EMoveToPointType moveType)
-	{
-		builder.AddByte(2, (byte)moveType, (byte)0);
-	}
-
-	public static Offset<INpcMoveToPoint> EndINpcMoveToPoint(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INpcMoveToPoint>(builder.EndTable());
-	}
-
-	public INpcMoveToPointT UnPack()
-	{
-		INpcMoveToPointT npcMoveToPointT = new INpcMoveToPointT();
-		UnPackTo(npcMoveToPointT);
-		return npcMoveToPointT;
-	}
-
-	public void UnPackTo(INpcMoveToPointT _o)
-	{
-		_o.Target = Target;
-		_o.Pos = (Pos.HasValue ? Pos.Value.UnPack() : null);
-		_o.MoveType = MoveType;
-	}
-
-	public static Offset<INpcMoveToPoint> Pack(FlatBufferBuilder builder, INpcMoveToPointT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> posOffset = ((_o.Pos == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Pos));
-		return CreateINpcMoveToPoint(builder, _o.Target, posOffset, _o.MoveType);
 	}
 }

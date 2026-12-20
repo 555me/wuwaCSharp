@@ -13,9 +13,9 @@ public sealed class TemporaryTeleportAllInfoNotify : IMessage<TemporaryTeleportA
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AllTemporaryTeleportInfoFieldNumber = 11;
+	public const int AllTemporaryTeleportInfoFieldNumber = 5;
 
-	private static readonly FieldCodec<TemporaryTeleportInfo> _repeated_allTemporaryTeleportInfo_codec = FieldCodec.ForMessage<TemporaryTeleportInfo>(90u, TemporaryTeleportInfo.Parser);
+	private static readonly FieldCodec<TemporaryTeleportInfo> _repeated_allTemporaryTeleportInfo_codec = FieldCodec.ForMessage<TemporaryTeleportInfo>(42u, TemporaryTeleportInfo.Parser);
 
 	private readonly RepeatedField<TemporaryTeleportInfo> allTemporaryTeleportInfo_ = new RepeatedField<TemporaryTeleportInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TemporaryTeleportAllInfoNotify : IMessage<TemporaryTeleportA
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

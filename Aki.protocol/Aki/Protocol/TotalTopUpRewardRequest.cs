@@ -13,13 +13,13 @@ public sealed class TotalTopUpRewardRequest : IMessage<TotalTopUpRewardRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TotalTopUpRewardIdFieldNumber = 8;
+	public const int TotalTopUpRewardIdFieldNumber = 6;
 
 	private int totalTopUpRewardId_;
 
-	public const int SelectedIdFieldNumber = 13;
+	public const int SelectedIdFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_selectedId_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_selectedId_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> selectedId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class TotalTopUpRewardRequest : IMessage<TotalTopUpRewardRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		selectedId_.WriteTo(ref output, _repeated_selectedId_codec);
 		if (TotalTopUpRewardId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TotalTopUpRewardId);
 		}
-		selectedId_.WriteTo(ref output, _repeated_selectedId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class TotalTopUpRewardRequest : IMessage<TotalTopUpRewardRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				TotalTopUpRewardId = input.ReadInt32();
-				break;
-			case 104u:
-			case 106u:
+			case 24u:
+			case 26u:
 				selectedId_.AddEntriesFrom(ref input, _repeated_selectedId_codec);
+				break;
+			case 48u:
+				TotalTopUpRewardId = input.ReadInt32();
 				break;
 			}
 		}

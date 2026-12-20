@@ -11,6 +11,10 @@ public class SlideRailComponent : IComponentBase
 
 	private bool _ExchangeRailConfigsInited;
 
+	private List<int>? _OwnedEntityIdsCache;
+
+	private bool _OwnedEntityIdsInited;
+
 	public override bool? Disabled
 	{
 		get
@@ -83,6 +87,29 @@ public class SlideRailComponent : IComponentBase
 				_ExchangeRailConfigsCache.Add(IExchangeSlideRailConfig.Create(Instance.ExchangeRailConfigs(i)));
 			}
 			return _ExchangeRailConfigsCache;
+		}
+	}
+
+	public virtual List<int>? OwnedEntityIds
+	{
+		get
+		{
+			if (_OwnedEntityIdsInited)
+			{
+				return _OwnedEntityIdsCache;
+			}
+			_OwnedEntityIdsInited = true;
+			if ((Instance.NullMask & 0x20) == 0)
+			{
+				return null;
+			}
+			int ownedEntityIdsLength = Instance.OwnedEntityIdsLength;
+			_OwnedEntityIdsCache = new List<int>(ownedEntityIdsLength);
+			for (int i = 0; i < ownedEntityIdsLength; i++)
+			{
+				_OwnedEntityIdsCache.Add(Instance.OwnedEntityIds(i));
+			}
+			return _OwnedEntityIdsCache;
 		}
 	}
 

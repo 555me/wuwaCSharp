@@ -11,11 +11,11 @@ public sealed class ExchangeRewardInfoNotify : IMessage<ExchangeRewardInfoNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ExchangeRewardIdFieldNumber = 13;
+	public const int ExchangeRewardIdFieldNumber = 15;
 
 	private int exchangeRewardId_;
 
-	public const int CountFieldNumber = 8;
+	public const int CountFieldNumber = 12;
 
 	private int count_;
 
@@ -153,12 +153,12 @@ public sealed class ExchangeRewardInfoNotify : IMessage<ExchangeRewardInfoNotify
 	{
 		if (Count != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Count);
 		}
 		if (ExchangeRewardId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ExchangeRewardId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ExchangeRewardInfoNotify : IMessage<ExchangeRewardInfoNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 96u:
 				Count = input.ReadInt32();
 				break;
-			case 104u:
+			case 120u:
 				ExchangeRewardId = input.ReadInt32();
 				break;
 			}

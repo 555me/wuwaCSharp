@@ -176,12 +176,12 @@ public class RoverlikeActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23286, (Action<IMessage, CallbackStatus>)OnRoverRogueTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)21563, (Action<IMessage, CallbackStatus>)OnRoverRogueTaskUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23286);
+		Net.Instance.UnRegister((ENotifyMessageId)21563);
 	}
 
 	private void OnRoverRogueTaskUpdateNotify(IMessage? msg, CallbackStatus? status)

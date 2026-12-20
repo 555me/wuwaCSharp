@@ -183,7 +183,7 @@ public class PowerModel : ModelBase
 	{
 		if (data != null)
 		{
-			Log.Instance.Info((ELogModule)97, (ELogAuthor)28, "当前体力数据", new ReadOnlySpan<(string, object)>(("data", (object)data)));
+			Log.Instance.Info((ELogModule)99, (ELogAuthor)28, "当前体力数据", new ReadOnlySpan<(string, object)>(("data", (object)data)));
 			foreach (EnergyInfo data2 in data)
 			{
 				RefreshPowerInfos(data2);
@@ -225,7 +225,7 @@ public class PowerModel : ModelBase
 		List<ShopItemFullInfo> shopItemList = ShopModel.Instance.GetShopItemList(shopId);
 		if (shopItemList.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)97, (ELogAuthor)50, "体力系统获取商店数据失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)99, (ELogAuthor)50, "体力系统获取商店数据失败", default(ReadOnlySpan<(string, object)>));
 			return shopItemList;
 		}
 		shopItemList.Sort((ShopItemFullInfo info1, ShopItemFullInfo info2) => info1.Id - info2.Id);

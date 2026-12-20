@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -35,11 +34,6 @@ public struct IDaNpcModel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDaNpcModel GetRootAsIDaNpcModel(ByteBuffer _bb)
 	{
 		return GetRootAsIDaNpcModel(_bb, default);
@@ -61,78 +55,5 @@ public struct IDaNpcModel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetDaBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetDaArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<IDaNpcModel> CreateIDaNpcModel(FlatBufferBuilder builder, ENpcModelType Type = ENpcModelType.Mesh, StringOffset DaOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDa(builder, DaOffset);
-		AddType(builder, Type);
-		return EndIDaNpcModel(builder);
-	}
-
-	public static void StartIDaNpcModel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENpcModelType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDa(FlatBufferBuilder builder, StringOffset daOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, daOffset.Value, 0);
-	}
-
-	public static Offset<IDaNpcModel> EndIDaNpcModel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDaNpcModel>(builder.EndTable());
-	}
-
-	public IDaNpcModelT UnPack()
-	{
-		IDaNpcModelT daNpcModelT = new IDaNpcModelT();
-		UnPackTo(daNpcModelT);
-		return daNpcModelT;
-	}
-
-	public void UnPackTo(IDaNpcModelT _o)
-	{
-		_o.Type = Type;
-		_o.Da = Da;
-	}
-
-	public static Offset<IDaNpcModel> Pack(FlatBufferBuilder builder, IDaNpcModelT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset daOffset = ((_o.Da == null) ? default(StringOffset) : builder.CreateString(_o.Da));
-		return CreateIDaNpcModel(builder, _o.Type, daOffset);
 	}
 }

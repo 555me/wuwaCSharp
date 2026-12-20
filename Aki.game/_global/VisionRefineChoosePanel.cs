@@ -204,7 +204,7 @@ public class VisionRefineChoosePanel : UiPanelBase
 		{
 			if (CurrentRefineType == EVisionRefineRefineType.Main)
 			{
-				Log.Instance.Error((ELogModule)158, (ELogAuthor)65, "主音洗练时不应该使用单选逻辑", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)161, (ELogAuthor)65, "主音洗练时不应该使用单选逻辑", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			return SelectedDataInternal;
@@ -239,12 +239,12 @@ public class VisionRefineChoosePanel : UiPanelBase
 		{
 			if (CurrentRefineType != EVisionRefineRefineType.Main)
 			{
-				Log.Instance.Error((ELogModule)158, (ELogAuthor)65, "辅音洗练时不应该使用多选逻辑", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)161, (ELogAuthor)65, "辅音洗练时不应该使用多选逻辑", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			if (!CurrentCostType.HasValue)
 			{
-				Log.Instance.Error((ELogModule)158, (ELogAuthor)65, "主音洗练时尚未选择cost，检查调用时机", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)161, (ELogAuthor)65, "主音洗练时尚未选择cost，检查调用时机", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			if (MultiSelectedData.TryGetValue(CurrentCostType.Value, out List<ISelectedData> value))
@@ -278,7 +278,7 @@ public class VisionRefineChoosePanel : UiPanelBase
 		{
 			if (CurrentRefineType == EVisionRefineRefineType.Sub)
 			{
-				Log.Instance.Error((ELogModule)158, (ELogAuthor)65, "辅音洗练时不应该使用Cost逻辑", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)161, (ELogAuthor)65, "辅音洗练时不应该使用Cost逻辑", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			return CurrentCostTypeInternal;
@@ -845,6 +845,7 @@ public class VisionRefineChoosePanel : UiPanelBase
 				RefreshGridByData(InventoryModel.Instance.GetPhantomItemData(focusedIncId));
 			}
 			RefreshGridByData(data);
+			ShowTipsComponent(data);
 		}
 	}
 

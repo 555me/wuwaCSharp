@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct RogueResGridMapType : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, int>? DecorationPathCache;
+	private Dictionary<string, int>? DecorationPathCache;
 
-	private FrozenDictionary<string, int>? GroundPathCache;
+	private Dictionary<string, int>? GroundPathCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -274,7 +273,7 @@ public struct RogueResGridMapType : IFlatbufferObject
 	{
 		if (DecorationPathCache == null)
 		{
-			DecorationPathCache = DecorationPathIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			DecorationPathCache = DecorationPathIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
 	}
 
@@ -282,19 +281,7 @@ public struct RogueResGridMapType : IFlatbufferObject
 	{
 		if (GroundPathCache == null)
 		{
-			GroundPathCache = GroundPathIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			GroundPathCache = GroundPathIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, int> GetDecorationPathFrozenDict()
-	{
-		EnsureDecorationPathCacheIfNeeded();
-		return DecorationPathCache;
-	}
-
-	public FrozenDictionary<string, int> GetGroundPathFrozenDict()
-	{
-		EnsureGroundPathCacheIfNeeded();
-		return GroundPathCache;
 	}
 }

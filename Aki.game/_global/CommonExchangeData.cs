@@ -36,7 +36,7 @@ public class CommonExchangeData : UiPopViewData, IViewOpenParamMultipleView
 		}
 		if (value.Consume().Count > 1)
 		{
-			Log.Instance.Error((ELogModule)159, (ELogAuthor)8, "暂不支持消耗数量为1以上的道具兑换, 需要扩展!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)162, (ELogAuthor)8, "暂不支持消耗数量为1以上的道具兑换, 需要扩展!", default(ReadOnlySpan<(string, object)>));
 		}
 		if (value.Consume().Count > 0)
 		{

@@ -21,11 +21,6 @@ public struct IEnterMovieCameraType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnterMovieCameraType GetRootAsIEnterMovieCameraType(ByteBuffer _bb)
 	{
 		return GetRootAsIEnterMovieCameraType(_bb, default);
@@ -47,53 +42,5 @@ public struct IEnterMovieCameraType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnterMovieCameraType> CreateIEnterMovieCameraType(FlatBufferBuilder builder, EMovieCameraType Type = EMovieCameraType.Common)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIEnterMovieCameraType(builder);
-	}
-
-	public static void StartIEnterMovieCameraType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMovieCameraType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IEnterMovieCameraType> EndIEnterMovieCameraType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnterMovieCameraType>(builder.EndTable());
-	}
-
-	public IEnterMovieCameraTypeT UnPack()
-	{
-		IEnterMovieCameraTypeT enterMovieCameraTypeT = new IEnterMovieCameraTypeT();
-		UnPackTo(enterMovieCameraTypeT);
-		return enterMovieCameraTypeT;
-	}
-
-	public void UnPackTo(IEnterMovieCameraTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IEnterMovieCameraType> Pack(FlatBufferBuilder builder, IEnterMovieCameraTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEnterMovieCameraType(builder, _o.Type);
 	}
 }

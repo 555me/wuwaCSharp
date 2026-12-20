@@ -51,27 +51,20 @@ public class MotorcycleMusicSortItem : DragSortGridAbstract<int>
 	{
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
 		Nullable val = PhonographConfig.Instance?.GetMusicById(data);
-		if (!val.HasValue)
+		if (val.HasValue)
 		{
-			return;
-		}
-		UUIText? text = GetText(2);
-		PhonographMusic value;
-		if (text != null)
-		{
-			value = val.Value;
-			text.ShowTextNew(value.Title);
-		}
-		value = val.Value;
-		if (value.GetAlbumArray().Length != 0)
-		{
+			UUIText? text = GetText(2);
+			PhonographMusic value;
+			if (text != null)
+			{
+				value = val.Value;
+				text.ShowTextNew(value.Title);
+			}
 			PhonographConfig instance = PhonographConfig.Instance;
 			Nullable val2;
 			if (instance == null)
@@ -81,7 +74,7 @@ public class MotorcycleMusicSortItem : DragSortGridAbstract<int>
 			else
 			{
 				value = val.Value;
-				val2 = instance.GetMusicAlbumById(value.GetAlbumArray()[0]);
+				val2 = instance.GetMusicAlbumById(value.AlbumId);
 			}
 			Nullable val3 = val2;
 			if (val3.HasValue)

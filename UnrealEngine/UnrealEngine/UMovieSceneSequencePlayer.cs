@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/MovieScene.MovieSceneSequencePlayer")]
-[UnrealStructLayout(1816, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1816)]
+[UnrealStructLayout(1832, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1832)]
 public abstract class UMovieSceneSequencePlayer : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/MovieScene.MovieSceneSequencePlayer";

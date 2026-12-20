@@ -13,9 +13,9 @@ public sealed class AbyssPluginSynthesisRequest : IMessage<AbyssPluginSynthesisR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PluginItemIncrIdFieldNumber = 9;
+	public const int PluginItemIncrIdFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_pluginItemIncrId_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_pluginItemIncrId_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> pluginItemIncrId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class AbyssPluginSynthesisRequest : IMessage<AbyssPluginSynthesisR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 104 && num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

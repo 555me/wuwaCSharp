@@ -11,7 +11,7 @@ public sealed class PrivateChatResponse : IMessage<PrivateChatResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetUIDFieldNumber = 5;
+	public const int TargetUIDFieldNumber = 12;
 
 	private int targetUID_;
 
@@ -19,15 +19,15 @@ public sealed class PrivateChatResponse : IMessage<PrivateChatResponse>, IMessag
 
 	private ErrorCode errorCode_;
 
-	public const int MsgIdFieldNumber = 10;
+	public const int MsgIdFieldNumber = 6;
 
 	private string msgId_ = "";
 
-	public const int FilterMsgFieldNumber = 9;
+	public const int FilterMsgFieldNumber = 5;
 
 	private string filterMsg_ = "";
 
-	public const int BanEndTimeFieldNumber = 1;
+	public const int BanEndTimeFieldNumber = 9;
 
 	private long banEndTime_;
 
@@ -232,25 +232,25 @@ public sealed class PrivateChatResponse : IMessage<PrivateChatResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BanEndTime != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(BanEndTime);
-		}
-		if (TargetUID != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(TargetUID);
-		}
 		if (FilterMsg.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)42);
 			output.WriteString(FilterMsg);
 		}
 		if (MsgId.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteString(MsgId);
+		}
+		if (BanEndTime != 0L)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt64(BanEndTime);
+		}
+		if (TargetUID != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(TargetUID);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
@@ -344,17 +344,17 @@ public sealed class PrivateChatResponse : IMessage<PrivateChatResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				BanEndTime = input.ReadInt64();
-				break;
-			case 40u:
-				TargetUID = input.ReadInt32();
-				break;
-			case 74u:
+			case 42u:
 				FilterMsg = input.ReadString();
 				break;
-			case 82u:
+			case 50u:
 				MsgId = input.ReadString();
+				break;
+			case 72u:
+				BanEndTime = input.ReadInt64();
+				break;
+			case 96u:
+				TargetUID = input.ReadInt32();
 				break;
 			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();

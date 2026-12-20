@@ -11,11 +11,11 @@ public sealed class FlagChallengeTempRoleLevelNotify : IMessage<FlagChallengeTem
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeLevelIdFieldNumber = 14;
+	public const int ChallengeLevelIdFieldNumber = 12;
 
 	private int challengeLevelId_;
 
-	public const int FlagChallengeRoleLevelInfoFieldNumber = 8;
+	public const int FlagChallengeRoleLevelInfoFieldNumber = 5;
 
 	private FlagChallengeRoleLevelInfo flagChallengeRoleLevelInfo_;
 
@@ -153,12 +153,12 @@ public sealed class FlagChallengeTempRoleLevelNotify : IMessage<FlagChallengeTem
 	{
 		if (flagChallengeRoleLevelInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)FlagChallengeRoleLevelInfo);
 		}
 		if (ChallengeLevelId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ChallengeLevelId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class FlagChallengeTempRoleLevelNotify : IMessage<FlagChallengeTem
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 42u:
 				if (flagChallengeRoleLevelInfo_ == null)
 				{
 					FlagChallengeRoleLevelInfo = new FlagChallengeRoleLevelInfo();
 				}
 				input.ReadMessage((IMessage)(object)FlagChallengeRoleLevelInfo);
 				break;
-			case 112u:
+			case 96u:
 				ChallengeLevelId = input.ReadInt32();
 				break;
 			}

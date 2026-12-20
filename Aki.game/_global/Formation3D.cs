@@ -6,6 +6,8 @@ using System.Runtime.InteropServices;
 using Aki.Config;
 using Aki.Protocol;
 using AkiClient.Game.Aki.Character.Role.Common.Data.Enum;
+using AkiClient.Game.Aki.Data.UiCameraAnimation.Enum;
+using AkiClient.Game.Aki.Data.UiCameraAnimation.Struct;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.RoleUi;
 using CSharpScript.Game.Module.UiCamera;
@@ -37,7 +39,7 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateAllSlotsAsync_003Ed__29 : IAsyncStateMachine
+	private struct _003CCreateAllSlotsAsync_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -49,9 +51,9 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 
 		private void MoveNext()
 		{
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
@@ -59,27 +61,27 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			Formation3D CS_0024_003C_003E8__locals5 = _003C_003E4__this;
+			Formation3D CS_0024_003C_003E8__locals6 = _003C_003E4__this;
 			try
 			{
 				Awaiter val2;
 				if (num != 0)
 				{
-					UniTask val = CS_0024_003C_003E8__locals5.Presenter.CreateAllAsync(new ISlotPresenterCreateConfig
+					UniTask val = CS_0024_003C_003E8__locals6.Presenter.CreateAllAsync(new ISlotPresenterCreateConfig
 					{
-						GetItem = (int k) => CS_0024_003C_003E8__locals5.GetItem(k),
+						GetItem = (int k) => CS_0024_003C_003E8__locals6.GetItem(k),
 						SlotKeys = new int[3] { 7, 8, 9 },
 						DragRoleItemKey = 14,
-						OnAddRole = CS_0024_003C_003E8__locals5.OnAddRoleButtonClicked,
-						ExchangeCallback = CS_0024_003C_003E8__locals5.ExchangeRoleCallBack,
-						Provider = CS_0024_003C_003E8__locals5.Provider
+						OnAddRole = CS_0024_003C_003E8__locals6.OnAddRoleButtonClicked,
+						ExchangeCallback = CS_0024_003C_003E8__locals6.ExchangeRoleCallBack,
+						Provider = CS_0024_003C_003E8__locals6.Provider
 					});
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateAllSlotsAsync_003Ed__29>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateAllSlotsAsync_003Ed__34>(ref val2, ref this);
 						return;
 					}
 				}
@@ -90,6 +92,21 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
+				List<FormationRoleItem>.Enumerator enumerator = CS_0024_003C_003E8__locals6.Presenter.RoleItems.GetEnumerator();
+				try
+				{
+					while (enumerator.MoveNext())
+					{
+						enumerator.Current.SetFormation3DViewActive(active: true);
+					}
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+					}
+				}
 			}
 			catch (Exception exception)
 			{
@@ -122,7 +139,7 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshAllRoleViewAsync_003Ed__31 : IAsyncStateMachine
+	private struct _003CRefreshAllRoleViewAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -187,7 +204,7 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<long?[]>, _003CRefreshAllRoleViewAsync_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<long?[]>, _003CRefreshAllRoleViewAsync_003Ed__36>(ref val, ref this);
 						return;
 					}
 					goto IL_011f;
@@ -262,6 +279,16 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 
 	private int RoleSelectDeployEffectPosition;
 
+	private readonly Formation3DResourcePreload BackgroundResources = new Formation3DResourcePreload();
+
+	private bool IsBackgroundPreloadActive;
+
+	private Formation3DNearMipPreload? NearMipPreload;
+
+	private TimerHandle? NearMipPreloadTimer;
+
+	private bool AllowNearMipBackground;
+
 	protected override SlotPresenter3D Presenter { get; } = new SlotPresenter3D();
 
 	protected override EUiViewName RoleSelectViewName { get; } = EUiViewName.TeamSceneRoleSelectView;
@@ -282,6 +309,8 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 		ConfirmText = 2,
 		DescToggleItem = 6
 	};
+
+	private bool IsNearMipPreloadPending => NearMipPreload?.IsLoading ?? false;
 
 	protected override void OnRegisterComponent()
 	{
@@ -342,13 +371,22 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 		return new Formation3DTabComponent(uiItem, data, IsCurrentTab);
 	}
 
-	public override string GetBlackScreenStyleOnOpen()
+	protected override UniTask OnPlayingStartSequenceAsync()
 	{
-		return "Formation3D";
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		if (Formation3DLoadSettings.IsOptimizationEnabled())
+		{
+			UiViewSequence?.StopSequenceByKey(UiViewSequence.StartSequenceName.ToString(), needEvent: true, toLastFrame: true);
+		}
+		return base.OnPlayingStartSequenceAsync();
 	}
 
 	protected override void OnBeforeShow()
 	{
+		foreach (FormationRoleItem roleItem in Presenter.RoleItems)
+		{
+			roleItem.SetFormation3DViewActive(active: true);
+		}
 		base.OnBeforeShow();
 		if (!GameModeModel.Instance.IsMulti)
 		{
@@ -360,8 +398,63 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 
 	protected override void OnBeforeHide()
 	{
+		IsBackgroundPreloadActive = false;
+		BackgroundResources.Clear();
+		AllowNearMipBackground = false;
 		FinishCameraResetForRoleItems();
 		base.OnBeforeHide();
+	}
+
+	protected override void OnAfterShow()
+	{
+		base.OnAfterShow();
+		AllowNearMipBackground = true;
+		StartNearMipPreload();
+		if (Formation3DLoadSettings.IsBackgroundPreloadEnabled())
+		{
+			IsBackgroundPreloadActive = true;
+			BackgroundResources.Start(EditFormationId);
+		}
+	}
+
+	protected override void OnTick(float delta)
+	{
+		base.OnTick(delta);
+		if (!IsBackgroundPreloadActive)
+		{
+			return;
+		}
+		if (!Formation3DLoadSettings.IsBackgroundPreloadEnabled())
+		{
+			IsBackgroundPreloadActive = false;
+			BackgroundResources.Clear();
+			return;
+		}
+		bool flag = WaitingClose || UiSceneManager.Instance.SelectFormationPosition != -1;
+		if (!flag)
+		{
+			foreach (FormationRoleItem roleItem in Presenter.RoleItems)
+			{
+				if (roleItem.IsModelLoading)
+				{
+					flag = true;
+					break;
+				}
+			}
+		}
+		BackgroundResources.Tick(delta, flag || IsNearMipPreloadPending);
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		StopNearMipPreload();
+		IsBackgroundPreloadActive = false;
+		BackgroundResources.Clear();
+		foreach (FormationRoleItem roleItem in Presenter.RoleItems)
+		{
+			roleItem.SetFormation3DViewActive(active: false);
+		}
+		base.OnBeforeDestroy();
 	}
 
 	protected override void OnFormationEditViewOpenChanged(bool isOpen)
@@ -424,17 +517,17 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 		OnRefreshRoleView(new int[2] { dropPosition, fromPosition });
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateAllSlotsAsync_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CCreateAllSlotsAsync_003Ed__34))]
 	protected override UniTask CreateAllSlotsAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateAllSlotsAsync_003Ed__29 obj = default;
+		_003CCreateAllSlotsAsync_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateAllSlotsAsync_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateAllSlotsAsync_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -450,19 +543,19 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 		base.RefreshAllRoleView(formationId, needRefreshPosition);
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshAllRoleViewAsync_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CRefreshAllRoleViewAsync_003Ed__36))]
 	protected override UniTask<long?> RefreshAllRoleViewAsync(int formationId, int[]? needRefreshPosition = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshAllRoleViewAsync_003Ed__31 obj = default;
+		_003CRefreshAllRoleViewAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<long?>.Create();
 		obj._003C_003E4__this = this;
 		obj.formationId = formationId;
 		obj.needRefreshPosition = needRefreshPosition;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshAllRoleViewAsync_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshAllRoleViewAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -560,6 +653,7 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 			int editPosition = EditPosition;
 			byPosition.Refresh(data);
 			AdaptRoleSelectCameraToPreview(editPosition, roleId, roleSkinId);
+			RequestNearMipPreload(editPosition);
 		}
 	}
 
@@ -595,6 +689,7 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 		Nullable transform = ((roleSlotDisplayData.ConfigId != 0) ? BuildRoleFocusTransform(position, roleSlotDisplayData.ConfigId, roleSlotDisplayData.SkinId) : ((Nullable)null));
 		SkipNextCameraAdapt = transform.HasValue;
 		UiCameraModel.Instance.PushTransformCameraHandleByViewName(viewName, transform);
+		RequestNearMipPreload(position);
 	}
 
 	private Nullable BuildRoleFocusTransform(int position, int roleId, int skinId)
@@ -898,5 +993,206 @@ public class Formation3D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 		{
 			roleItem.SetSlotVisibleWithSequence(visible, immediateHide: true);
 		}
+	}
+
+	private void StartNearMipPreload()
+	{
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Expected Obj, but got Unknown
+		if (!Formation3DLoadSettings.IsMipRequestEnabled())
+		{
+			return;
+		}
+		if (NearMipPreload == null)
+		{
+			NearMipPreload = new Formation3DNearMipPreload(CreateNearMipPreloadRequest);
+		}
+		foreach (FormationRoleItem roleItem in Presenter.RoleItems)
+		{
+			roleItem.SetNearMipPreloadCallbacks(RequestNearMipPreload, InvalidateNearMipPreload);
+		}
+		if (NearMipPreloadTimer == null)
+		{
+			NearMipPreloadTimer = TimerSystem.RealTimeInstance.Forever((TTimerAction)TickNearMipPreload, 100f, 1f, (Stat)null, "Formation3DNearMipPreload", true);
+		}
+	}
+
+	private void RequestNearMipPreload(int position)
+	{
+		if (Formation3DLoadSettings.IsMipRequestEnabled())
+		{
+			StartNearMipPreload();
+			NearMipPreload?.Request(position);
+			TickNearMipPreload(0f);
+		}
+	}
+
+	private void InvalidateNearMipPreload(int position)
+	{
+		NearMipPreload?.Reset(position);
+	}
+
+	private void TickNearMipPreload(float deltaMs)
+	{
+		if (IsDestroyOrDestroying || !Formation3DLoadSettings.IsMipRequestEnabled() || UKismetSystemLibrary.GetConsoleVariableIntValue("r.Streaming.KuroMipStreamer") == 0 || UKismetSystemLibrary.GetConsoleVariableIntValue("r.TextureStreaming") == 0)
+		{
+			StopNearMipPreload();
+			return;
+		}
+		int selectFormationPosition = UiSceneManager.Instance.SelectFormationPosition;
+		string text = UiCameraModel.Instance.CurrentHandle?.GetViewName();
+		bool flag = text == EUiViewName.Formation3DView.ToString();
+		bool flag2 = FormationDefine.FormationPositionToCameraRecord.TryGetValue(selectFormationPosition, out string value) && text == value;
+		UiCameraNormalMode uiCameraNormalMode = UiCameraModel.Instance.UiCamera?.GetMode<UiCameraNormalMode>();
+		bool flag3 = WaitingClose || (!flag && !flag2) || (uiCameraNormalMode != null && uiCameraNormalMode.IsPlayingSequence) || (uiCameraNormalMode != null && uiCameraNormalMode.IsPlayingBlendInSequence) || (uiCameraNormalMode?.IsCameraOutputTakenOverBySequence() ?? false);
+		foreach (FormationRoleItem roleItem in Presenter.RoleItems)
+		{
+			flag3 |= roleItem.IsModelLoading;
+		}
+		NearMipPreload?.Tick(deltaMs, flag3, AllowNearMipBackground && Formation3DLoadSettings.IsBackgroundPreloadEnabled(), selectFormationPosition);
+	}
+
+	private TargetMipRequest? CreateNearMipPreloadRequest(int position)
+	{
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		FormationRoleItem byPosition = Presenter.GetByPosition(position);
+		if (byPosition != null && !byPosition.IsModelLoading)
+		{
+			int? configId = byPosition.GetConfigId();
+			if (configId.HasValue && configId.GetValueOrDefault() > 0)
+			{
+				UiCameraModel instance = UiCameraModel.Instance;
+				UCineCameraComponent val = instance.UiCamera?.CineCameraComponent;
+				string text = FormationDefine.FormationPositionToCameraRecord[position];
+				if (val == null || !((UnrealObject)val).IsValid())
+				{
+					return null;
+				}
+				UiCameraHandleData uiCameraHandleData = instance.CurrentHandle;
+				if (uiCameraHandleData?.GetViewName() != text)
+				{
+					string nearMipHandleName = GetNearMipHandleName(text, byPosition);
+					if (string.IsNullOrEmpty(nearMipHandleName))
+					{
+						return null;
+					}
+					SUiCameraAnimationSettings? uiCameraAnimationConfig = UiCameraConfig.Instance.GetUiCameraAnimationConfig(nearMipHandleName);
+					if (uiCameraAnimationConfig != null && uiCameraAnimationConfig.bTargetActorAsCenter)
+					{
+						return null;
+					}
+					IRoleSlotDisplayData roleSlotDisplayData = Provider.BuildSlotDisplayData(EditFormationId, position);
+					if (roleSlotDisplayData.ConfigId <= 0 || roleSlotDisplayData.ConfigId != byPosition.GetConfigId())
+					{
+						return null;
+					}
+					CacheRoleSelectInitialCameraLocation();
+					Nullable val2 = BuildRoleFocusTransform(position, roleSlotDisplayData.ConfigId, roleSlotDisplayData.SkinId);
+					if (!val2.HasValue)
+					{
+						return null;
+					}
+					uiCameraHandleData = UiCameraUtil.CreateTransformHandleData(nearMipHandleName, val2.Value, text);
+					if (uiCameraHandleData == null || !uiCameraHandleData.Refresh(instance))
+					{
+						return null;
+					}
+				}
+				if (!Formation3DNearMipPreload.IsTargetCameraVerified(uiCameraHandleData))
+				{
+					return null;
+				}
+				FVectorDouble targetLocation = uiCameraHandleData.GetTargetLocation();
+				FVectorDouble targetArmOffsetLocation = uiCameraHandleData.GetTargetArmOffsetLocation();
+				float targetFieldOfView = uiCameraHandleData.GetTargetFieldOfView();
+				float targetArmLength = uiCameraHandleData.GetTargetArmLength();
+				if (!float.IsFinite(targetFieldOfView) || targetFieldOfView <= 1f || targetFieldOfView >= 179f || !float.IsFinite(targetArmLength) || targetArmLength < 0f)
+				{
+					return null;
+				}
+				TargetMipRequestView view = new TargetMipRequestView
+				{
+					Camera = (UCameraComponent)(object)val,
+					Root = new FVector((float)targetLocation.X, (float)targetLocation.Y, (float)targetLocation.Z),
+					Rotation = uiCameraHandleData.GetTargetRotation(),
+					ArmOffset = new FVector((float)targetArmOffsetLocation.X, (float)targetArmOffsetLocation.Y, (float)targetArmOffsetLocation.Z),
+					ArmRotation = uiCameraHandleData.GetTargetArmOffsetRotation(),
+					ArmLength = targetArmLength,
+					FieldOfView = targetFieldOfView,
+					DisplayStateVerified = true
+				};
+				return byPosition.CreateNearMipPreloadRequest(view);
+			}
+		}
+		return null;
+	}
+
+	private static string? GetNearMipHandleName(string viewName, FormationRoleItem item)
+	{
+		UiCameraConfig instance = UiCameraConfig.Instance;
+		string defaultHandleName = instance.GetDefaultHandleName(viewName);
+		if (string.IsNullOrEmpty(defaultHandleName) || defaultHandleName == "None")
+		{
+			return null;
+		}
+		switch (instance.GetBodyTargetType(viewName))
+		{
+		case EUiCameraAnimationTargetType.None:
+			return defaultHandleName;
+		default:
+			return null;
+		case EUiCameraAnimationTargetType.UiSceneFormationRole:
+		{
+			string nearMipBodyKey = item.GetNearMipBodyKey();
+			string text = (string.IsNullOrEmpty(nearMipBodyKey) ? null : instance.GetBodyHandleName(viewName, nearMipBodyKey));
+			if (!string.IsNullOrEmpty(text) && !(text == "None"))
+			{
+				return text;
+			}
+			return defaultHandleName;
+		}
+		}
+	}
+
+	private void StopNearMipPreload()
+	{
+		TimerHandle? nearMipPreloadTimer = NearMipPreloadTimer;
+		if (nearMipPreloadTimer != null)
+		{
+			nearMipPreloadTimer.Remove();
+		}
+		NearMipPreloadTimer = null;
+		NearMipPreload?.Clear();
+		NearMipPreload = null;
+		AllowNearMipBackground = false;
+		foreach (FormationRoleItem roleItem in Presenter.RoleItems)
+		{
+			roleItem.SetNearMipPreloadCallbacks(null, null);
+		}
+	}
+
+	protected override void OnHandleReleaseScene()
+	{
+		StopNearMipPreload();
+		InitialCameraLocation = null;
+		base.OnHandleReleaseScene();
 	}
 }

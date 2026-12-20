@@ -21,7 +21,7 @@ public class LevelEventSwitchDataLayers : LevelEventBase
 		SwitchDataLayers val = (SwitchDataLayers)(object)((inParams is SwitchDataLayers) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventSwitchDataLayers失败，参数错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventSwitchDataLayers失败，参数错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		List<string> unloads = new List<string>();
@@ -52,7 +52,7 @@ public class LevelEventSwitchDataLayers : LevelEventBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("unloads", string.Join(",", unloads));
 				buffer[1] = ("newLoads", string.Join(",", newLoads));
-				instance2.Error((ELogModule)103, (ELogAuthor)19, "切换DataLayer失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)105, (ELogAuthor)19, "切换DataLayer失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		};
 		ISwitchDataLayersTransitionWithSequence transitionOption = val.TransitionOption;

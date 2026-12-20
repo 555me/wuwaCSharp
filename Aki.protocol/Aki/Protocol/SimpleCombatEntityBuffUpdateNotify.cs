@@ -11,15 +11,15 @@ public sealed class SimpleCombatEntityBuffUpdateNotify : IMessage<SimpleCombatEn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int IsBuffAddFieldNumber = 3;
+	public const int IsBuffAddFieldNumber = 11;
 
 	private bool isBuffAdd_;
 
-	public const int BuffIdFieldNumber = 11;
+	public const int BuffIdFieldNumber = 4;
 
 	private int buffId_;
 
@@ -178,19 +178,19 @@ public sealed class SimpleCombatEntityBuffUpdateNotify : IMessage<SimpleCombatEn
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsBuffAdd)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(IsBuffAdd);
-		}
 		if (BuffId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(BuffId);
+		}
+		if (IsBuffAdd)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(IsBuffAdd);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class SimpleCombatEntityBuffUpdateNotify : IMessage<SimpleCombatEn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				IsBuffAdd = input.ReadBool();
-				break;
-			case 88u:
+			case 32u:
 				BuffId = input.ReadInt32();
 				break;
-			case 120u:
+			case 88u:
+				IsBuffAdd = input.ReadBool();
+				break;
+			case 104u:
 				EntityId = input.ReadInt64();
 				break;
 			}

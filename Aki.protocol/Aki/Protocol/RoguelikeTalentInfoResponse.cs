@@ -13,13 +13,13 @@ public sealed class RoguelikeTalentInfoResponse : IMessage<RoguelikeTalentInfoRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int TalentSkillDictFieldNumber = 15;
+	public const int TalentSkillDictFieldNumber = 11;
 
-	private static readonly Codec<int, int> _map_talentSkillDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 122u);
+	private static readonly Codec<int, int> _map_talentSkillDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 90u);
 
 	private readonly MapField<int, int> talentSkillDict_ = new MapField<int, int>();
 
@@ -144,7 +144,7 @@ public sealed class RoguelikeTalentInfoResponse : IMessage<RoguelikeTalentInfoRe
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		talentSkillDict_.WriteTo(ref output, _map_talentSkillDict_codec);
@@ -205,10 +205,10 @@ public sealed class RoguelikeTalentInfoResponse : IMessage<RoguelikeTalentInfoRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 122u:
+			case 90u:
 				talentSkillDict_.AddEntriesFrom(ref input, _map_talentSkillDict_codec);
 				break;
 			}

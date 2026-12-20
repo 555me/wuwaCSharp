@@ -56,7 +56,7 @@ public class PinballWeaponData
 		Nullable pinballWeaponConfigById = PinballConfig.Instance.GetPinballWeaponConfigById(Id);
 		if (!pinballWeaponConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "武器配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)Id)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "武器配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)Id)));
 			return;
 		}
 		PinballWeaponConfig value = pinballWeaponConfigById.Value;

@@ -24,7 +24,7 @@ public class DropCatchGameplayInputMgr(IGameplayLogicContext context) : DropCatc
 	{
 		if (!Channels.TryGetValue(channel, out DropCatchGameplayInput<EDropCatchRoleDirection> value2))
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "InputChannel未注册", new ReadOnlySpan<(string, object)>(("channel:", (object)channel)));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "InputChannel未注册", new ReadOnlySpan<(string, object)>(("channel:", (object)channel)));
 		}
 		else
 		{
@@ -36,7 +36,7 @@ public class DropCatchGameplayInputMgr(IGameplayLogicContext context) : DropCatc
 	{
 		if (!Channels.TryGetValue(channel, out DropCatchGameplayInput<EDropCatchRoleDirection> value))
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "InputChannel未注册", new ReadOnlySpan<(string, object)>(("channel:", (object)channel)));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "InputChannel未注册", new ReadOnlySpan<(string, object)>(("channel:", (object)channel)));
 			return fallback;
 		}
 		return value.Get(fallback);
@@ -46,7 +46,7 @@ public class DropCatchGameplayInputMgr(IGameplayLogicContext context) : DropCatc
 	{
 		if (!Channels.TryGetValue(channel, out DropCatchGameplayInput<EDropCatchRoleDirection> value))
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "InputChannel未注册", new ReadOnlySpan<(string, object)>(("channel:", (object)channel)));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "InputChannel未注册", new ReadOnlySpan<(string, object)>(("channel:", (object)channel)));
 		}
 		else
 		{

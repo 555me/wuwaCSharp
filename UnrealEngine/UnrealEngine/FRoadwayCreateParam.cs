@@ -172,7 +172,7 @@ public class FRoadwayCreateParam : UnrealScriptStructProxy, IUnrealScriptStructP
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/KuroGameplay.RoadwayCreateParam", ref _ScriptStructPtr);
 	}
@@ -196,12 +196,12 @@ public class FRoadwayCreateParam : UnrealScriptStructProxy, IUnrealScriptStructP
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FRoadwayCreateParam(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FRoadwayCreateParam(Pointer, MemoryOwner);
 	}

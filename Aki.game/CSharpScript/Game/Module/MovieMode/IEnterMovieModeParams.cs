@@ -9,6 +9,8 @@ public interface IEnterMovieModeParams
 
 	IMovieCameraConfig? MovieCameraConfig { get; set; }
 
+	EntityHandle? FollowTarget { get; set; }
+
 	float? DelayDuration { get; set; }
 
 	bool? IsEnableEsc { get; set; }

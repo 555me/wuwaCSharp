@@ -22,7 +22,7 @@ public class GuessJokerRoundStartTask : GuessJokerTaskBase
 			FinishTask();
 			return;
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, $"回合开始：{RoundNumber} 白板变化：{BlankCardChangeId}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, $"回合开始：{RoundNumber} 白板变化：{BlankCardChangeId}", default(ReadOnlySpan<(string, object)>));
 		bool hasBlankCard = GuessJokerGamePlayModel.Instance.GetBlankCardData() != null;
 		GuessJokerGamePlayModel.Instance.NextRound();
 		if ((BlankCardChangeId > 0) & hasBlankCard)

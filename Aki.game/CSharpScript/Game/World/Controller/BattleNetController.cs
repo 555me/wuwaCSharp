@@ -74,7 +74,7 @@ public class BattleNetController : IStaticVariableResetter
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("CreatureDataId", creatureDataId);
 								buffer[1] = ("entityIds", entityIds);
-								instance.Error((ELogModule)81, (ELogAuthor)97, "[CreatureController.RequestBatchCaptureEntity] 客户端 请求幻象收复失败, Entity为空。", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)83, (ELogAuthor)97, "[CreatureController.RequestBatchCaptureEntity] 客户端 请求幻象收复失败, Entity为空。", (ReadOnlySpan<(string, object)>)buffer);
 							}
 							else
 							{
@@ -90,7 +90,7 @@ public class BattleNetController : IStaticVariableResetter
 							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 						}
 					}
-					val = Net.Instance.CallAsync((ERequestMessageId)28951, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)24816, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -112,7 +112,7 @@ public class BattleNetController : IStaticVariableResetter
 					buffer2[0] = ("ErrCode", (val3 != null) ? new Nullable(val3.ErrCode) : ((Nullable)null));
 					buffer2[1] = ("upIds", entityIds);
 					buffer2[2] = ("downIds", (val3 != null) ? val3.Ids : null);
-					instance2.Warn((ELogModule)81, (ELogAuthor)97, "[CreatureController.RequestBatchCaptureEntity] 服务端 判定批量幻象收复失败", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Warn((ELogModule)83, (ELogAuthor)97, "[CreatureController.RequestBatchCaptureEntity] 服务端 判定批量幻象收复失败", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				else
 				{
@@ -133,7 +133,7 @@ public class BattleNetController : IStaticVariableResetter
 									buffer3[1] = ("upIds", entityIds);
 									buffer3[2] = ("downIds", (val3 != null) ? val3.Ids : null);
 									buffer3[3] = ("creatureDataId", current2);
-									instance3.Warn((ELogModule)81, (ELogAuthor)97, "[CreatureController.RequestBatchCaptureEntity] 没找到幻象实体Id", (ReadOnlySpan<(string, object)>)buffer3);
+									instance3.Warn((ELogModule)83, (ELogAuthor)97, "[CreatureController.RequestBatchCaptureEntity] 没找到幻象实体Id", (ReadOnlySpan<(string, object)>)buffer3);
 								}
 								else
 								{
@@ -244,7 +244,7 @@ public class BattleNetController : IStaticVariableResetter
 							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 						}
 					}
-					val = Net.Instance.CallAsync((ERequestMessageId)20492, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25923, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -266,7 +266,7 @@ public class BattleNetController : IStaticVariableResetter
 					buffer[0] = ("ErrCode", (val3 != null) ? new Nullable(val3.ErrCode) : ((Nullable)null));
 					buffer[1] = ("upIds", entityCreatureIds);
 					buffer[2] = ("downIds", (val3 != null) ? val3.EntityIds : null);
-					instance.Warn((ELogModule)81, (ELogAuthor)97, "[RequestBatchCollect] 服务端 判定批量收集失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)83, (ELogAuthor)97, "[RequestBatchCollect] 服务端 判定批量收集失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -371,7 +371,7 @@ public class BattleNetController : IStaticVariableResetter
 					{
 						CaptureEntityRequest val2 = CaptureEntityRequest.Create();
 						val2.Id = creatureDataId;
-						val = Net.Instance.CallAsync((ERequestMessageId)15300, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)23856, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -385,7 +385,7 @@ public class BattleNetController : IStaticVariableResetter
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("CreatureDataId", creatureDataId);
 					buffer[1] = ("EntityId", entityId);
-					instance.Error((ELogModule)81, (ELogAuthor)30, "[CreatureController.RequestCaptureEntity] 请求幻象收复失败, Entity为空。", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)83, (ELogAuthor)30, "[CreatureController.RequestCaptureEntity] 请求幻象收复失败, Entity为空。", (ReadOnlySpan<(string, object)>)buffer);
 					result = false;
 				}
 				goto end_IL_0007;

@@ -11,7 +11,7 @@ public sealed class NewTowerLevelUnlockNotify : IMessage<NewTowerLevelUnlockNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecordFieldNumber = 13;
+	public const int RecordFieldNumber = 4;
 
 	private NewTowerClimbingLevelRecord record_;
 
@@ -126,7 +126,7 @@ public sealed class NewTowerLevelUnlockNotify : IMessage<NewTowerLevelUnlockNoti
 	{
 		if (record_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Record);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class NewTowerLevelUnlockNotify : IMessage<NewTowerLevelUnlockNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

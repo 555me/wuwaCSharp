@@ -13,9 +13,9 @@ public sealed class PreAiControlSwitchNotify : IMessage<PreAiControlSwitchNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdsFieldNumber = 1;
+	public const int EntityIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(10u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(74u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class PreAiControlSwitchNotify : IMessage<PreAiControlSwitchNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8 && num != 10)
+			if (num != 72 && num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

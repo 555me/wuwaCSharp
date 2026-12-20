@@ -220,7 +220,7 @@ public class FindSunSpiritController : ControllerBase
 		{
 			model.CurrentCameraActor = val;
 			UKuroGameBudgetAllocatorCSharpInterface.AddAssistantActor(val);
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)49, "虚影找日灵，添加当前相机为辅助Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)49, "虚影找日灵，添加当前相机为辅助Actor", default(ReadOnlySpan<(string, object)>));
 		}
 		Vector val2 = Vector.Create();
 		val2.FromConfigVector(config.Pos);
@@ -265,7 +265,7 @@ public class FindSunSpiritController : ControllerBase
 		int playerId = CreatureModel.Instance.GetPlayerId();
 		FormationDataController.Instance.AddPlayerTag(playerId, GameplayTagDefine.EGameplayTagId["系统.功能.休闲待机.禁用休闲待机"]);
 		int levelId = config.Id;
-		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)18), (Action)(() =>
+		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)21), (Action)(() =>
 		{
 			ResourceSystem.Instance.LoadAsync<BP_FindSunSpiritGlobalConfig_C>("/Game/Aki/GamePlay/FindSunSpirit/DA_FindSunSpiritGlobalConfig.DA_FindSunSpiritGlobalConfig", (Action<BP_FindSunSpiritGlobalConfig_C, string>)((BP_FindSunSpiritGlobalConfig_C? globalConfig, string _) =>
 			{
@@ -373,14 +373,14 @@ public class FindSunSpiritController : ControllerBase
 		BP_FindSunSpiritGlobalConfig_C globalConfig = FindSunSpiritModel.Instance.GlobalConfig;
 		if (globalConfig == null || !((UnrealObject)globalConfig).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "虚影找日灵全局配置缺失", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "虚影找日灵全局配置缺失", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		FindSunSpiritLevelConfig findSunSpiritLevelConfig = new FindSunSpiritLevelConfig();
 		FindSunSpiritModel.Instance.LevelConfig = findSunSpiritLevelConfig;
 		if (!ConfigFindSunSpiritById.GetConfig(levelId, true).HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "虚影找日灵配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)levelId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "虚影找日灵配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)levelId)));
 			return;
 		}
 		try
@@ -395,7 +395,7 @@ public class FindSunSpiritController : ControllerBase
 			float levelWidth = ((boardSize != null) ? boardSize.X : ((float?)null)).GetValueOrDefault();
 			if (valueOrDefault <= 0f || levelWidth <= 0f)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "虚影找日灵配置关卡大小异常", new ReadOnlySpan<(string, object)>(("Id", (object)levelId)));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "虚影找日灵配置关卡大小异常", new ReadOnlySpan<(string, object)>(("Id", (object)levelId)));
 				return;
 			}
 			findSunSpiritLevelConfig.LevelWidth = (int)levelWidth;
@@ -500,7 +500,7 @@ public class FindSunSpiritController : ControllerBase
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.ErrorWithStack((ELogModule)107, (ELogAuthor)49, "虚影找日灵配置异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.ErrorWithStack((ELogModule)109, (ELogAuthor)49, "虚影找日灵配置异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 		}
 	}
 
@@ -527,7 +527,7 @@ public class FindSunSpiritController : ControllerBase
 			buffer[1] = ("modifierLength", num2);
 			buffer[2] = ("Width", levelWidth);
 			buffer[3] = ("Height", levelHeight);
-			instance2.Error((ELogModule)107, (ELogAuthor)49, "虚影找日灵配置异常", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)109, (ELogAuthor)49, "虚影找日灵配置异常", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		FindSunSpiritLevelPlay findSunSpiritLevelPlay = instance.LevelPlay;
 		if (findSunSpiritLevelPlay == null)
@@ -586,7 +586,7 @@ public class FindSunSpiritController : ControllerBase
 		{
 			UKuroGameBudgetAllocatorCSharpInterface.RemoveAssistantActor(currentCameraActor);
 			instance.CurrentCameraActor = null;
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)49, "虚影找日灵，移除辅助Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)49, "虚影找日灵，移除辅助Actor", default(ReadOnlySpan<(string, object)>));
 		}
 		int playerId = CreatureModel.Instance.GetPlayerId();
 		FormationDataController.Instance.RemovePlayerTag(playerId, GameplayTagDefine.EGameplayTagId["系统.功能.休闲待机.禁用休闲待机"]);

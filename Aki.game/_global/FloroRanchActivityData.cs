@@ -79,7 +79,7 @@ public class FloroRanchActivityData : ActivityBaseData
 		FloroRanchActivityData floroRanchActivityData = data.FloroRanchActivityData;
 		if (floroRanchActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchActivityData初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchActivityData初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (floroRanchActivityData.PlayerInfo != null)
 		{
@@ -114,7 +114,7 @@ public class FloroRanchActivityData : ActivityBaseData
 		FloroRanchActivityData floroRanchActivityData = data.FloroRanchActivityData;
 		if (floroRanchActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchActivityData刷新 无效activityInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchActivityData刷新 无效activityInfo", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (floroRanchActivityData.PlayerInfo != null)
 		{
@@ -258,7 +258,7 @@ public class FloroRanchActivityData : ActivityBaseData
 		List<FloroRanchCardData> floroRanchCardDataListByRace = FloroRanchModel.Instance.GetFloroRanchCardDataListByRace(race);
 		if (floroRanchCardDataListByRace == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)72, "FloroRanchRaceId 无效", new ReadOnlySpan<(string, object)>(("Id", (object)race)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)72, "FloroRanchRaceId 无效", new ReadOnlySpan<(string, object)>(("Id", (object)race)));
 			return null;
 		}
 		List<FloroRanchCardData> list = new List<FloroRanchCardData>(floroRanchCardDataListByRace);
@@ -708,7 +708,7 @@ public class FloroRanchActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchDungeonData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchDungeonData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -718,7 +718,7 @@ public class FloroRanchActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchSubDungeonData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchSubDungeonData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -836,7 +836,7 @@ public class FloroRanchActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchTechnologyData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchTechnologyData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -976,7 +976,7 @@ public class FloroRanchActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)72, "FloroRanchTaskData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)72, "FloroRanchTaskData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -1148,7 +1148,7 @@ public class FloroRanchActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)72, "FloroRanchMilestoneData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)72, "FloroRanchMilestoneData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -1324,7 +1324,7 @@ public class FloroRanchActivityData : ActivityBaseData
 	{
 		if (UnFinishedSubDungeonId == 0)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)72, "不存在未完成的关卡", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)72, "不存在未完成的关卡", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return GetFloroRanchSubDungeonData(UnFinishedSubDungeonId);

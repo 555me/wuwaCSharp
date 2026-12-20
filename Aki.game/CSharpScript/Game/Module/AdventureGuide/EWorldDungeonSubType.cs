@@ -4,5 +4,6 @@ public enum EWorldDungeonSubType
 {
 	Default,
 	DangoSmallWorld,
-	SpringManorWorld
+	SpringManorWorld,
+	DarkTide
 }

@@ -507,7 +507,7 @@ public class ResourceDiffUpdaterFactory
 					}
 					else
 					{
-						Log.Instance.Warn((ELogModule)301, (ELogAuthor)71, "角色语音包未找到: " + text, default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)304, (ELogAuthor)71, "角色语音包未找到: " + text, default(ReadOnlySpan<(string, object)>));
 					}
 				}
 				if (list.Count != 0)
@@ -789,7 +789,7 @@ public class ResourceDiffUpdaterFactory
 		{
 			return videoIds;
 		}
-		Log.Instance.Info((ELogModule)301, (ELogAuthor)71, "热更阶段已下载视频列表", new ReadOnlySpan<(string, object)>(("finishedVideoList", (object)global)));
+		Log.Instance.Info((ELogModule)304, (ELogAuthor)71, "热更阶段已下载视频列表", new ReadOnlySpan<(string, object)>(("finishedVideoList", (object)global)));
 		List<int> list = new List<int>();
 		foreach (int videoId in videoIds)
 		{

@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroFloatingStaticMesh")]
-[UnrealStructLayout(2448, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2448)]
+[UnrealStructLayout(2656, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2656)]
 public class AKuroFloatingStaticMesh : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRenderingRuntimeBPPlugin.KuroFloatingStaticMesh";

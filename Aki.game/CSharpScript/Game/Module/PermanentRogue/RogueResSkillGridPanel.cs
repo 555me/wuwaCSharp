@@ -8,7 +8,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.PermanentRogue;
 
-public class RogueResSkillGridPanel : UiPanelBase, IGridProxy<List<RogueResTalentTree>>
+public class RogueResSkillGridPanel : UiPanelBase, IGridProxy<List<RogueResTalentTree>>, IGridProxy
 {
 	public List<RogueResSkillNode> NodeMap = new List<RogueResSkillNode>();
 
@@ -16,7 +16,7 @@ public class RogueResSkillGridPanel : UiPanelBase, IGridProxy<List<RogueResTalen
 
 	private IGridProxy<List<RogueResTalentTree>> GridProxyImplementation;
 
-	public IScrollViewDelegate<IGridProxy<List<RogueResTalentTree>>, List<RogueResTalentTree>>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

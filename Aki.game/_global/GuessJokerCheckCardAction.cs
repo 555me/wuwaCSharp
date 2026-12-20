@@ -33,7 +33,7 @@ public class GuessJokerCheckCardAction : GuessJokerActionBase
 			Done = true;
 			return;
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "check card id list: " + string.Join(",", CardIdList), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "check card id list: " + string.Join(",", CardIdList), default(ReadOnlySpan<(string, object)>));
 		int currentIndex = 0;
 		Action processNext = null;
 		processNext = () =>

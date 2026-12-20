@@ -20,7 +20,7 @@ public class RewardExploreScore : UiPanelBase
 		public const int NewRecordItem = 1;
 	}
 
-	public class ScoreItem : UiPanelBase, IGridProxy<IRewardExploreTargetReached>
+	public class ScoreItem : UiPanelBase, IGridProxy<IRewardExploreTargetReached>, IGridProxy
 	{
 		private class EScoreItemComponent
 		{
@@ -31,7 +31,7 @@ public class RewardExploreScore : UiPanelBase
 			public const int DescText = 2;
 		}
 
-		public IScrollViewDelegate<IGridProxy<IRewardExploreTargetReached>, IRewardExploreTargetReached>? ScrollViewDelegate { get; set; }
+		public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 		public int GridIndex { get; set; }
 

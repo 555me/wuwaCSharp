@@ -15,19 +15,19 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 
 	private CombatCommon combatCommon_;
 
-	public const int HandleFieldNumber = 2;
+	public const int HandleFieldNumber = 11;
 
 	private ActiveBulletHandle handle_;
 
-	public const int OwnerEntityIdFieldNumber = 14;
+	public const int OwnerEntityIdFieldNumber = 10;
 
 	private long ownerEntityId_;
 
-	public const int BulletIdFieldNumber = 12;
+	public const int BulletIdFieldNumber = 7;
 
 	private long bulletId_;
 
-	public const int SkillIdFieldNumber = 15;
+	public const int SkillIdFieldNumber = 4;
 
 	private long skillId_;
 
@@ -35,7 +35,7 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 
 	private Vector location_;
 
-	public const int RotationFieldNumber = 11;
+	public const int RotationFieldNumber = 13;
 
 	private Rotator rotation_;
 
@@ -43,7 +43,7 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 
 	private ActiveBulletHandle parentHandle_;
 
-	public const int TargetIdFieldNumber = 4;
+	public const int TargetIdFieldNumber = 15;
 
 	private long targetId_;
 
@@ -51,15 +51,15 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 
 	private long spawnEntityId_;
 
-	public const int SpawnVelocityEntityIdFieldNumber = 10;
+	public const int SpawnVelocityEntityIdFieldNumber = 5;
 
 	private long spawnVelocityEntityId_;
 
-	public const int IsLocalFieldNumber = 7;
+	public const int IsLocalFieldNumber = 14;
 
 	private bool isLocal_;
 
-	public const int DtTypeFieldNumber = 5;
+	public const int DtTypeFieldNumber = 2;
 
 	private int dtType_;
 
@@ -67,7 +67,7 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 
 	private Vector randomInitPosOffset_;
 
-	public const int RandomInitSpeedFieldNumber = 13;
+	public const int RandomInitSpeedFieldNumber = 12;
 
 	private Vector randomInitSpeed_;
 
@@ -507,35 +507,35 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)ParentHandle);
 		}
-		if (handle_ != null)
+		if (DtType != 0)
 		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)Handle);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(DtType);
 		}
 		if (combatCommon_ != null)
 		{
 			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
-		if (TargetId != 0L)
+		if (SkillId != 0L)
 		{
 			output.WriteRawTag((byte)32);
-			output.WriteInt64(TargetId);
+			output.WriteInt64(SkillId);
 		}
-		if (DtType != 0)
+		if (SpawnVelocityEntityId != 0L)
 		{
 			output.WriteRawTag((byte)40);
-			output.WriteInt32(DtType);
+			output.WriteInt64(SpawnVelocityEntityId);
 		}
 		if (location_ != null)
 		{
 			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)Location);
 		}
-		if (IsLocal)
+		if (BulletId != 0L)
 		{
 			output.WriteRawTag((byte)56);
-			output.WriteBool(IsLocal);
+			output.WriteInt64(BulletId);
 		}
 		if (SpawnEntityId != 0L)
 		{
@@ -547,35 +547,35 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)RandomInitPosOffset);
 		}
-		if (SpawnVelocityEntityId != 0L)
+		if (OwnerEntityId != 0L)
 		{
 			output.WriteRawTag((byte)80);
-			output.WriteInt64(SpawnVelocityEntityId);
+			output.WriteInt64(OwnerEntityId);
 		}
-		if (rotation_ != null)
+		if (handle_ != null)
 		{
 			output.WriteRawTag((byte)90);
-			output.WriteMessage((IMessage)(object)Rotation);
-		}
-		if (BulletId != 0L)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(BulletId);
+			output.WriteMessage((IMessage)(object)Handle);
 		}
 		if (randomInitSpeed_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)RandomInitSpeed);
 		}
-		if (OwnerEntityId != 0L)
+		if (rotation_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)Rotation);
+		}
+		if (IsLocal)
 		{
 			output.WriteRawTag((byte)112);
-			output.WriteInt64(OwnerEntityId);
+			output.WriteBool(IsLocal);
 		}
-		if (SkillId != 0L)
+		if (TargetId != 0L)
 		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt64(SkillId);
+			output.WriteInt64(TargetId);
 		}
 		if (_unknownFields != null)
 		{
@@ -780,12 +780,8 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 				}
 				input.ReadMessage((IMessage)(object)ParentHandle);
 				break;
-			case 18u:
-				if (handle_ == null)
-				{
-					Handle = new ActiveBulletHandle();
-				}
-				input.ReadMessage((IMessage)(object)Handle);
+			case 16u:
+				DtType = input.ReadInt32();
 				break;
 			case 26u:
 				if (combatCommon_ == null)
@@ -795,10 +791,10 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
 			case 32u:
-				TargetId = input.ReadInt64();
+				SkillId = input.ReadInt64();
 				break;
 			case 40u:
-				DtType = input.ReadInt32();
+				SpawnVelocityEntityId = input.ReadInt64();
 				break;
 			case 50u:
 				if (location_ == null)
@@ -808,7 +804,7 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 				input.ReadMessage((IMessage)(object)Location);
 				break;
 			case 56u:
-				IsLocal = input.ReadBool();
+				BulletId = input.ReadInt64();
 				break;
 			case 64u:
 				SpawnEntityId = input.ReadInt64();
@@ -821,30 +817,34 @@ public sealed class CreateBulletRequest : IMessage<CreateBulletRequest>, IMessag
 				input.ReadMessage((IMessage)(object)RandomInitPosOffset);
 				break;
 			case 80u:
-				SpawnVelocityEntityId = input.ReadInt64();
+				OwnerEntityId = input.ReadInt64();
 				break;
 			case 90u:
-				if (rotation_ == null)
+				if (handle_ == null)
 				{
-					Rotation = new Rotator();
+					Handle = new ActiveBulletHandle();
 				}
-				input.ReadMessage((IMessage)(object)Rotation);
+				input.ReadMessage((IMessage)(object)Handle);
 				break;
-			case 96u:
-				BulletId = input.ReadInt64();
-				break;
-			case 106u:
+			case 98u:
 				if (randomInitSpeed_ == null)
 				{
 					RandomInitSpeed = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)RandomInitSpeed);
 				break;
+			case 106u:
+				if (rotation_ == null)
+				{
+					Rotation = new Rotator();
+				}
+				input.ReadMessage((IMessage)(object)Rotation);
+				break;
 			case 112u:
-				OwnerEntityId = input.ReadInt64();
+				IsLocal = input.ReadBool();
 				break;
 			case 120u:
-				SkillId = input.ReadInt64();
+				TargetId = input.ReadInt64();
 				break;
 			}
 		}

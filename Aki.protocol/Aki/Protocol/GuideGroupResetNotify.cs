@@ -13,9 +13,9 @@ public sealed class GuideGroupResetNotify : IMessage<GuideGroupResetNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GroupIdsFieldNumber = 8;
+	public const int GroupIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_groupIds_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_groupIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> groupIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class GuideGroupResetNotify : IMessage<GuideGroupResetNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64 && num != 66)
+			if (num != 48 && num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

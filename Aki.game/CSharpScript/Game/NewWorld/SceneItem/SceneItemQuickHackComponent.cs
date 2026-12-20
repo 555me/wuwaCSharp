@@ -66,13 +66,13 @@ public class SceneItemQuickHackComponent : EntityComponent
 		IEntityData pbEntityInitData = component.GetPbEntityInitData();
 		if (pbEntityInitData == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)49, "SceneItem PbInitData获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)49, "SceneItem PbInitData获取失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		QuickHackComponent component2 = TdUtils.GetComponent<QuickHackComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)187);
 		if (component2 == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)49, "SceneItem QuickHack组件获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)49, "SceneItem QuickHack组件获取失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CreatureDataId = component.GetCreatureDataId();
@@ -100,7 +100,7 @@ public class SceneItemQuickHackComponent : EntityComponent
 				}
 				foreach (ActionInfo item2 in actions)
 				{
-					if ((int)item2.Name == 153)
+					if ((int)item2.Name == 157)
 					{
 						ActionParams val = item2.Params;
 						HackCameraParams = (OpenQuickHackSystem?)(object)((val is OpenQuickHackSystem) ? val : null);
@@ -322,7 +322,7 @@ public class SceneItemQuickHackComponent : EntityComponent
 		QuickHackSkillRequest val = new QuickHackSkillRequest();
 		val.EntityId = CreatureDataId;
 		val.SkillId = skillId;
-		Net.Instance.Call((ERequestMessageId)23390, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21655, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 			IsHacking = false;
 			EventSystem.Instance.Emit(EEventName.OnQuickHackSceneItemStateChange);
@@ -439,7 +439,7 @@ public class SceneItemQuickHackComponent : EntityComponent
 			AActor val2 = ActorSystem.Instance.Get(BP_BasePathLine_C.StaticClass(), val.ToUeTransform(), (AActor)null, true);
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)49, "快速破解SpawnGuideLineActor失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)49, "快速破解SpawnGuideLineActor失败", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			SplineActor = val2;
@@ -456,7 +456,7 @@ public class SceneItemQuickHackComponent : EntityComponent
 		int num = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, new Nullable(MathUtils.Instance.DefaultTransformDouble), effectPath, "[QuickHack.SpawnGuideLineEffect]", new EffectContext(null, (UObject?)(object)SplineActor));
 		if (!EffectSystem.Instance.IsValid(num))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)49, "快速破解SpawnGuideLine失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)49, "快速破解SpawnGuideLine失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EffectHandle = num;
@@ -577,7 +577,7 @@ public class SceneItemQuickHackComponent : EntityComponent
 		{
 			SplinePoints = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<FVectorDouble>(SplinePoints), "SplinePoints"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)SplinePoints), "SplinePoints"))
 		{
 			return false;
 		}

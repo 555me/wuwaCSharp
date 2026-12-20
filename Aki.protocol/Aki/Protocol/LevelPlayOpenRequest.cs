@@ -11,11 +11,11 @@ public sealed class LevelPlayOpenRequest : IMessage<LevelPlayOpenRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 7;
+	public const int InstIdFieldNumber = 3;
 
 	private int instId_;
 
-	public const int LevelPlayIdFieldNumber = 13;
+	public const int LevelPlayIdFieldNumber = 5;
 
 	private int levelPlayId_;
 
@@ -153,12 +153,12 @@ public sealed class LevelPlayOpenRequest : IMessage<LevelPlayOpenRequest>, IMess
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(InstId);
 		}
 		if (LevelPlayId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(LevelPlayId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class LevelPlayOpenRequest : IMessage<LevelPlayOpenRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 24u:
 				InstId = input.ReadInt32();
 				break;
-			case 104u:
+			case 40u:
 				LevelPlayId = input.ReadInt32();
 				break;
 			}

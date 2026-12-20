@@ -73,11 +73,6 @@ public struct IConeTipsActor : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IConeTipsActor GetRootAsIConeTipsActor(ByteBuffer _bb)
 	{
 		return GetRootAsIConeTipsActor(_bb, default);
@@ -99,81 +94,5 @@ public struct IConeTipsActor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IConeTipsActor> CreateIConeTipsActor(FlatBufferBuilder builder, ETipsActorType Type = ETipsActorType.Sphere, ETipsActorColorType ColorType = ETipsActorColorType.Inner, float Radius = 0f, float Height = 0f, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddHeight(builder, Height);
-		AddRadius(builder, Radius);
-		AddNullMask(builder, NullMask);
-		AddColorType(builder, ColorType);
-		AddType(builder, Type);
-		return EndIConeTipsActor(builder);
-	}
-
-	public static void StartIConeTipsActor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETipsActorType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddColorType(FlatBufferBuilder builder, ETipsActorColorType colorType)
-	{
-		builder.AddByte(1, (byte)colorType, (byte)0);
-	}
-
-	public static void AddRadius(FlatBufferBuilder builder, float radius)
-	{
-		builder.AddFloat(2, radius, 0.0);
-	}
-
-	public static void AddHeight(FlatBufferBuilder builder, float height)
-	{
-		builder.AddFloat(3, height, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IConeTipsActor> EndIConeTipsActor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IConeTipsActor>(builder.EndTable());
-	}
-
-	public IConeTipsActorT UnPack()
-	{
-		IConeTipsActorT coneTipsActorT = new IConeTipsActorT();
-		UnPackTo(coneTipsActorT);
-		return coneTipsActorT;
-	}
-
-	public void UnPackTo(IConeTipsActorT _o)
-	{
-		_o.Type = Type;
-		_o.ColorType = ColorType;
-		_o.Radius = Radius;
-		_o.Height = Height;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IConeTipsActor> Pack(FlatBufferBuilder builder, IConeTipsActorT _o)
-	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIConeTipsActor(builder, _o.Type, _o.ColorType, _o.Radius, _o.Height, _o.NullMask);
 	}
 }

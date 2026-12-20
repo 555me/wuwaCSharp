@@ -407,7 +407,7 @@ public class NetworkDetectionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("isGlobalPlayer", flag);
 		buffer[1] = ("needSelectServer", flag2);
-		instance.Info((ELogModule)55, (ELogAuthor)64, "网络检测->Login阶段初始化", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)64, "网络检测->Login阶段初始化", (ReadOnlySpan<(string, object)>)buffer);
 		if (!flag2)
 		{
 			List<ILoginServersData> loginServersByClientRegion = LoginServerModel.Instance.GetLoginServersByClientRegion();
@@ -418,7 +418,7 @@ public class NetworkDetectionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)55, (ELogAuthor)64, "网络检测->初始化服务器数据失败，服务器列表为空", new ReadOnlySpan<(string, object)>(("serverList", (object)loginServersByClientRegion)));
+				Log.Instance.Error((ELogModule)57, (ELogAuthor)64, "网络检测->初始化服务器数据失败，服务器列表为空", new ReadOnlySpan<(string, object)>(("serverList", (object)loginServersByClientRegion)));
 			}
 		}
 	}
@@ -536,7 +536,7 @@ public class NetworkDetectionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			string text = (TraceId = LauncherNetworkDetectionModel.GenerateTraceCode());
 			DetectionTraceText = multiTextByKey + " " + text;
 			GetText(8).SetText(DetectionTraceText, true);
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)64, "网络检测->开始检测", new ReadOnlySpan<(string, object)>(("检测编码:(traceId)", (object)text)));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)64, "网络检测->开始检测", new ReadOnlySpan<(string, object)>(("检测编码:(traceId)", (object)text)));
 			RightButtonItem.SetLocalTextNew("NetworkDetection_Submit");
 			break;
 		}

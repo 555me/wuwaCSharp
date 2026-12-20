@@ -11,11 +11,11 @@ public sealed class SwitchRoleResponse : IMessage<SwitchRoleResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int RoleIdFieldNumber = 3;
+	public const int RoleIdFieldNumber = 15;
 
 	private int roleId_;
 
@@ -153,12 +153,12 @@ public sealed class SwitchRoleResponse : IMessage<SwitchRoleResponse>, IMessage,
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SwitchRoleResponse : IMessage<SwitchRoleResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 24u:
+			case 120u:
 				RoleId = input.ReadInt32();
 				break;
 			}

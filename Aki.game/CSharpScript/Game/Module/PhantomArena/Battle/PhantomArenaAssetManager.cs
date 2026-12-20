@@ -133,7 +133,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 				{
 					_003C_003E8__1 = new _003C_003Ec__DisplayClass9_0();
 					_003C_003E8__1.modelId = modelId;
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 开始预加载", new ReadOnlySpan<(string, object)>(("modelId", (object)_003C_003E8__1.modelId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 开始预加载", new ReadOnlySpan<(string, object)>(("modelId", (object)_003C_003E8__1.modelId)));
 					_003C_003E8__1.preloadModel = PreloadModelNew.Instance;
 					_003Cpromise_003E5__2 = new CustomPromise<ELoadResultType>();
 					_003CpreloadAssetStat_003E5__3 = StatSecondsAccumulator.Create($"modelId:{_003C_003E8__1.modelId}", "", "");
@@ -149,7 +149,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 					_003C_003E8__1.modelAssetElement = GetPreloadAssetElement(_003C_003E8__1.modelId);
 					if (_003C_003E8__1.modelAssetElement != null)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 重复预加载", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 重复预加载", default(ReadOnlySpan<(string, object)>));
 						callback?.Invoke(ELoadResultType.Fail);
 						LogProfiler val6 = _003CpreloadAssetProfiler_003E5__4;
 						if (val6 != null)
@@ -193,7 +193,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 							}
 							goto IL_03b6;
 						}
-						Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "[预加载]预加载收集模型资源失败", new ReadOnlySpan<(string, object)>(("modelId", (object)_003C_003E8__1.modelId)));
+						Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "[预加载]预加载收集模型资源失败", new ReadOnlySpan<(string, object)>(("modelId", (object)_003C_003E8__1.modelId)));
 						callback?.Invoke(ELoadResultType.Fail);
 						LogProfiler val8 = _003CpreloadAssetProfiler_003E5__4;
 						if (val8 != null)
@@ -231,7 +231,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 					result2 = val2.GetResult();
 					if (_003C_003E8__1.modelAssetElement.IsDestroy)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 资源已卸载", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 资源已卸载", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.modelAssetElement.DoCallback(ELoadResultType.Destroy);
 						callback?.Invoke(ELoadResultType.Destroy);
 						LogProfiler val9 = _003CpreloadAssetProfiler_003E5__4;
@@ -263,7 +263,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 								val10.Stop();
 							}
 							_003CpreloadAssetStat_003E5__3.Stop();
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 预加载完成", new ReadOnlySpan<(string, object)>(("modelId", (object)_003C_003E8__1.modelId)));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 预加载完成", new ReadOnlySpan<(string, object)>(("modelId", (object)_003C_003E8__1.modelId)));
 							val = _003Cpromise_003E5__2.Promise.GetAwaiter();
 							if (!val.IsCompleted)
 							{
@@ -274,7 +274,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 							}
 							break;
 						}
-						Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "[预加载] 预加载其他资源失败", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "[预加载] 预加载其他资源失败", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.modelAssetElement.DoCallback(ELoadResultType.Fail);
 						callback?.Invoke(ELoadResultType.Fail);
 						LogProfiler val11 = _003CpreloadAssetProfiler_003E5__4;
@@ -360,7 +360,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 										_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 										buffer[0] = ("modelId", obj.modelId);
 										buffer[1] = ("id", id);
-										instance.Error((ELogModule)269, (ELogAuthor)10, "[预加载] 预加载其他资源失败", (ReadOnlySpan<(string, object)>)buffer);
+										instance.Error((ELogModule)272, (ELogAuthor)10, "[预加载] 预加载其他资源失败", (ReadOnlySpan<(string, object)>)buffer);
 									}
 								});
 								_003Cpromises_003E5__6.Add(gameModePromise2.Promise);
@@ -383,7 +383,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 						}
 						goto IL_0813;
 					}
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 资源已卸载", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 资源已卸载", default(ReadOnlySpan<(string, object)>));
 					_003C_003E8__1.modelAssetElement.DoCallback(ELoadResultType.Destroy);
 					callback?.Invoke(ELoadResultType.Destroy);
 					val12 = _003CpreloadAssetProfiler_003E5__4;
@@ -403,7 +403,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 					}
 					if (!result3)
 					{
-						Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "[预加载] 预加载主要资源失败", new ReadOnlySpan<(string, object)>(("modelId", (object)_003C_003E8__1.modelId)));
+						Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "[预加载] 预加载主要资源失败", new ReadOnlySpan<(string, object)>(("modelId", (object)_003C_003E8__1.modelId)));
 						_003C_003E8__1.modelAssetElement.DoCallback(ELoadResultType.Fail);
 						callback?.Invoke(ELoadResultType.Fail);
 						LogProfiler val14 = _003CpreloadAssetProfiler_003E5__4;
@@ -439,7 +439,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 							}
 							goto IL_0580;
 						}
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 资源已卸载", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 资源已卸载", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.modelAssetElement.DoCallback(ELoadResultType.Destroy);
 						callback?.Invoke(ELoadResultType.Destroy);
 						LogProfiler val17 = _003CpreloadAssetProfiler_003E5__4;
@@ -570,17 +570,17 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 		ModelAssetElement preloadAssetElement = GetPreloadAssetElement(modelId);
 		if (preloadAssetElement == null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 重复卸载", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 重复卸载", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
 		}
 		else if (preloadAssetElement.LoadState != ELoadResultType.Destroy)
 		{
 			preloadAssetElement.LoadState = ELoadResultType.Destroy;
 			if (!instance.HoldPreloadObject.RemoveEntityAssets(modelId))
 			{
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 卸载模型还未加载完成", new ReadOnlySpan<(string, object)>(("Key", (object)modelId)));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 卸载模型还未加载完成", new ReadOnlySpan<(string, object)>(("Key", (object)modelId)));
 			}
 			DestroyPreloadAssetElement(modelId);
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载]卸载完成", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载]卸载完成", new ReadOnlySpan<(string, object)>(("modelId", (object)modelId)));
 		}
 	}
 
@@ -595,13 +595,13 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 		IEntityTemplate entityTemplate = CreatureModel.Instance.GetEntityTemplate(OneOf<string, int>.op_Implicit(entityConfigId));
 		if (entityTemplate == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "[Preload]模型ID不存在", new ReadOnlySpan<(string, object)>(("entityConfigId", (object)entityConfigId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "[Preload]模型ID不存在", new ReadOnlySpan<(string, object)>(("entityConfigId", (object)entityConfigId)));
 			return;
 		}
 		IBlueprintItem entityModel = CreatureModel.Instance.GetEntityModel(((IEntityBase)entityTemplate).BlueprintType);
 		if (entityModel == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "[Preload]蓝图ID不存在", new ReadOnlySpan<(string, object)>(("BlueprintType", (object)((IEntityBase)entityTemplate).BlueprintType)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "[Preload]蓝图ID不存在", new ReadOnlySpan<(string, object)>(("BlueprintType", (object)((IEntityBase)entityTemplate).BlueprintType)));
 			return;
 		}
 		int modelId = entityModel.ModelId;
@@ -627,13 +627,13 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 		IEntityTemplate entityTemplate = CreatureModel.Instance.GetEntityTemplate(OneOf<string, int>.op_Implicit(entityConfigId));
 		if (entityTemplate == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "[Remove]模型ID不存在", new ReadOnlySpan<(string, object)>(("entityConfigId", (object)entityConfigId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "[Remove]模型ID不存在", new ReadOnlySpan<(string, object)>(("entityConfigId", (object)entityConfigId)));
 			return;
 		}
 		IBlueprintItem entityModel = CreatureModel.Instance.GetEntityModel(((IEntityBase)entityTemplate).BlueprintType);
 		if (entityModel == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "[Remove]蓝图ID不存在", new ReadOnlySpan<(string, object)>(("BlueprintType", (object)((IEntityBase)entityTemplate).BlueprintType)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "[Remove]蓝图ID不存在", new ReadOnlySpan<(string, object)>(("BlueprintType", (object)((IEntityBase)entityTemplate).BlueprintType)));
 			return;
 		}
 		int modelId = entityModel.ModelId;
@@ -652,7 +652,7 @@ public class PhantomArenaAssetManager : IStaticVariableResetter
 
 	public static void Clear()
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[预加载] 清理", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[预加载] 清理", default(ReadOnlySpan<(string, object)>));
 		foreach (int item in new List<int>(IdAssetElementMap.Keys))
 		{
 			RemovePhantomArenaAsset(item);

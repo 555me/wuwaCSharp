@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Aki.Config;
 using UnrealEngine;
 
@@ -8,7 +9,8 @@ public class LevelConditionCheckPositionRolePhantomSkillEquip : LevelConditionBa
 	public override bool Check(Condition inConditionInfo, AActor? inTrigger, params object[] eventArgs)
 	{
 		int num = int.Parse(inConditionInfo.GetLimitParams("Pos"));
-		SceneTeamItem sceneTeamItem = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true)[num - 1];
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
+		SceneTeamItem sceneTeamItem = ((num > 0 && num <= teamNormalRoleItems.Count) ? teamNormalRoleItems[num - 1] : null);
 		if (sceneTeamItem == null || !sceneTeamItem.IsMyRole())
 		{
 			return false;

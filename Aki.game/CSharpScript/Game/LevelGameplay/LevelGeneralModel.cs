@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Aki.Game.LevelGamePlay.SceneInteract;
+using Aki.Game.LevelGamePlay.SceneInteract.SearchStrategy;
 using CSharpScript.Game.LevelEntityAbility;
 using CSharpScript.Game.LevelGamePlay.Guarantee;
 using CSharpScript.Game.LevelGamePlay.LevelConditions;
 using CSharpScript.Game.LevelGamePlay.LevelEvents;
 using CSharpScript.Game.LevelGamePlay.LevelListeners;
-using CSharpScript.Game.LevelGamePlay.SceneInteract;
 
 namespace CSharpScript.Game.LevelGamePlay;
 
@@ -37,6 +38,7 @@ public class LevelGeneralModel : ModelBase
 		LevelConditionCenter.Instance.RegistConditions();
 		GuaranteeActionCenter.Instance.RegGuaranteeActions();
 		LevelListenerCenter.Init();
+		SceneInteractSearchStrategyRegistry.Instance.Init();
 		LevelEntityAbilityCenter.Instance.Init();
 		return true;
 	}

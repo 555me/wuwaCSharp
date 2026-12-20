@@ -45,15 +45,15 @@ public class NewItemTipsView : UiTickViewBase
 
 		private void MoveNext()
 		{
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			NewItemTipsView newItemTipsView = _003C_003E4__this;
 			try
@@ -61,7 +61,10 @@ public class NewItemTipsView : UiTickViewBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					newItemTipsView.GridItem = new SmallItemGrid();
+					newItemTipsView.GridItem = new SmallItemGrid
+					{
+						SkipDestroyActor = true
+					};
 					UniTask val = newItemTipsView.GridItem.CreateThenShowByActorAsync(((UActorComponent)newItemTipsView.GetItem(2)).GetOwner());
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
@@ -152,7 +155,7 @@ public class NewItemTipsView : UiTickViewBase
 				int num2 = ((newItemTipsView.OpenParam is int num3) ? num3 : 0);
 				if (num2 == 0)
 				{
-					Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品id!", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品id!", default(ReadOnlySpan<(string, object)>));
 					newItemTipsView.CloseMe();
 				}
 				else
@@ -167,15 +170,21 @@ public class NewItemTipsView : UiTickViewBase
 						CustomPromise customPromise = new CustomPromise();
 						ResourceSystem.Instance.LoadAsync<UNiagaraSystem>(resourcePath, (Action<UNiagaraSystem, string>)((UNiagaraSystem? niagaraSystem, string _1) =>
 						{
-							//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-							UUINiagara uiNiagara = newItemTipsView2.GetUiNiagara(5);
-							uiNiagara.SetNiagaraSystem(niagaraSystem);
-							if (!newItemTipsView2.IsGolden)
+							//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+							if (!newItemTipsView2.IsDestroyOrDestroying && niagaraSystem != null)
 							{
-								FKuroCurveLinearColor val2 = uiNiagara.ColorParameter.Get("Color");
-								if ((UnrealScriptStructProxy)(object)val2 != (UnrealScriptStructProxy)null)
+								UUINiagara uiNiagara = newItemTipsView2.GetUiNiagara(5);
+								if (uiNiagara != null)
 								{
-									val2.Constant = FLinearColor.FromSRGBColor(ref color);
+									uiNiagara.SetNiagaraSystem(niagaraSystem);
+									if (!newItemTipsView2.IsGolden)
+									{
+										FKuroCurveLinearColor val2 = uiNiagara.ColorParameter.Get("Color");
+										if ((UnrealScriptStructProxy)(object)val2 != (UnrealScriptStructProxy)null)
+										{
+											val2.Constant = FLinearColor.FromSRGBColor(ref color);
+										}
+									}
 								}
 							}
 							customPromise.SetResult();
@@ -191,7 +200,7 @@ public class NewItemTipsView : UiTickViewBase
 						}
 						goto IL_01ac;
 					}
-					Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)num2)));
+					Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)num2)));
 					newItemTipsView.CloseMe();
 				}
 				goto end_IL_000e;
@@ -394,21 +403,21 @@ public class NewItemTipsView : UiTickViewBase
 
 	protected override void OnStart()
 	{
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
 		int num = ((OpenParam is int num2) ? num2 : 0);
 		if (num == 0)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品id!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品id!", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 			return;
 		}
 		CSharpScript.Game.Module.Inventory.ItemConfig itemConfigData = InventoryConfig.Instance.GetItemConfigData(num);
 		if (itemConfigData == null)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)num)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)8, "新物品提示错误, 没有物品配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)num)));
 			CloseMe();
 			return;
 		}
@@ -425,14 +434,27 @@ public class NewItemTipsView : UiTickViewBase
 			}
 		});
 		Nullable mainTypeConfig = ItemConfig.Instance.GetMainTypeConfig((int)itemConfigData.MainTypeId);
+		UUITexture texture = GetTexture(0);
+		ItemMainType value;
+		int num3;
 		if (mainTypeConfig.HasValue)
 		{
-			ItemMainType value = mainTypeConfig.Value;
-			if (!string.IsNullOrEmpty(value.IconFirstAchieve))
-			{
-				value = mainTypeConfig.Value;
-				SetTextureByPath(value.IconFirstAchieve, GetTexture(0));
-			}
+			value = mainTypeConfig.Value;
+			num3 = ((!string.IsNullOrEmpty(value.IconFirstAchieve)) ? 1 : 0);
+		}
+		else
+		{
+			num3 = 0;
+		}
+		bool flag = (byte)num3 != 0;
+		if (texture != null)
+		{
+			((UUIItem)texture).SetUIActive(flag);
+		}
+		if (flag && texture != null)
+		{
+			value = mainTypeConfig.Value;
+			SetTextureByPath(value.IconFirstAchieve, texture);
 		}
 		ApplyGridItem(num);
 	}
@@ -450,6 +472,17 @@ public class NewItemTipsView : UiTickViewBase
 
 	protected override void OnBeforeDestroy()
 	{
+		if (LevelSequencePlayer != null)
+		{
+			LevelSequencePlayer.StopCurrentSequence();
+			LevelSequencePlayer.Clear();
+			LevelSequencePlayer = null;
+		}
+		if (GridItem != null)
+		{
+			GridItem.Destroy();
+			GridItem = null;
+		}
 		ItemModel.Instance.LastCloseTimeStamp = TimeUtil.Instance.GetServerTimeStamp();
 	}
 }

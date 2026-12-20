@@ -28,15 +28,6 @@ public class SceneItemElementalWellComponent : EntityComponent
 		StreamingFail
 	}
 
-	private class PendingEffectTexParam(BP_EffectActor_C effectActor, string paramName, UTexture texture)
-	{
-		public BP_EffectActor_C EffectActor = effectActor;
-
-		public string ParamName = paramName;
-
-		public UTexture Texture = texture;
-	}
-
 	private const string WELL_RENDER_TEXTURE_PARAM = "Texture";
 
 	private const string WELL_FALLBACK_CUBE_MAP_PARAM = "Texture";
@@ -102,7 +93,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 
 	private readonly HashSet<string> ForceShowActorPaths = new HashSet<string>();
 
-	private readonly Dictionary<string, PendingEffectTexParam> PendingEffectTexMap = new Dictionary<string, PendingEffectTexParam>();
+	private UTextureCube? FallbackCubeMap;
 
 	private bool IsMyPlayerInRange;
 
@@ -111,8 +102,6 @@ public class SceneItemElementalWellComponent : EntityComponent
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedEndInternal => true;
-
-	public override bool NeedTickInternal => true;
 
 	protected override bool OnInitData(IEntityArgs? args = null)
 	{
@@ -129,7 +118,40 @@ public class SceneItemElementalWellComponent : EntityComponent
 	{
 		RefreshWellPerform(EWellPerformState.Common);
 		EventSystem.Instance.OnceWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, new Action(OnSceneInteractionShowCompleted));
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, RebindTexturesOnShowCompleted);
 		return true;
+	}
+
+	private void RebindTexturesOnShowCompleted()
+	{
+		ElementalWellComponent? config = Config;
+		IWellStreamingRenderSelfConfig val = ((config != null) ? config.StreamingRenderConfig.SelfConfig : null);
+		(string, UTexture) tuple;
+		switch (PerformState)
+		{
+		case EWellPerformState.StreamingSuccess:
+		{
+			string item = ((val != null) ? val.RtActorRefKey : null);
+			USceneCaptureComponent2D? renderCaptureComp = RenderCaptureComp;
+			tuple = (item, (UTexture)(object)((renderCaptureComp != null && ((UnrealObject)renderCaptureComp).IsValid()) ? RenderCaptureComp.TextureTarget : null));
+			break;
+		}
+		case EWellPerformState.StreamingFail:
+			tuple = ((val != null) ? val.FallbackCubeMapKey : null, (UTexture)(object)FallbackCubeMap);
+			break;
+		default:
+			tuple = (null, null);
+			break;
+		}
+		(string, UTexture) tuple2 = tuple;
+		if (!string.IsNullOrEmpty(tuple2.Item1))
+		{
+			UTexture item2 = tuple2.Item2;
+			if (item2 != null && ((UnrealObject)item2).IsValid())
+			{
+				ApplyTextureToRefActor(tuple2.Item1, "Texture", tuple2.Item2);
+			}
+		}
 	}
 
 	private void OnSceneInteractionShowCompleted()
@@ -142,17 +164,23 @@ public class SceneItemElementalWellComponent : EntityComponent
 		}
 	}
 
-	protected override void OnTick(float delta)
-	{
-		TickPendingEffectTexture();
-	}
-
 	protected override bool OnEnd()
 	{
+		EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, RebindTexturesOnShowCompleted);
 		StopWaitStreaming();
 		DisableRenderingTarget();
 		CancelFallbackCubeMapLoad();
-		PendingEffectTexMap.Clear();
+		SceneInteractionActor sceneInteractionActor = GetSceneInteractionActor();
+		ElementalWellComponent? config = Config;
+		IWellStreamingRenderSelfConfig val = ((config != null) ? config.StreamingRenderConfig.SelfConfig : null);
+		if (sceneInteractionActor != null && ((UnrealObject)sceneInteractionActor).IsValid() && val != null)
+		{
+			sceneInteractionActor.UnbindEffectParameter(val.RtActorRefKey, "Texture", clearAppliedParameter: false);
+			sceneInteractionActor.UnbindMeshParameter(val.RtActorRefKey, "Texture");
+			sceneInteractionActor.UnbindEffectParameter(val.FallbackCubeMapKey, "Texture", clearAppliedParameter: false);
+			sceneInteractionActor.UnbindMeshParameter(val.FallbackCubeMapKey, "Texture");
+		}
+		FallbackCubeMap = null;
 		if (EventSystem.Instance.HasWithTarget<bool>(((EntityComponent)this).Entity, EEventName.OnMyPlayerInOutRangeLocal, OnMyPlayerInOutRange))
 		{
 			EventSystem.Instance.RemoveWithTarget<bool>(((EntityComponent)this).Entity, EEventName.OnMyPlayerInOutRangeLocal, OnMyPlayerInOutRange);
@@ -290,7 +318,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		SceneItemActorComponent component = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		if (component?.Owner == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "心玥井Actor无效，无法注册安全位置", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "心玥井Actor无效，无法注册安全位置", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return null;
 		}
 		Vector actorLocationProxy = component.ActorLocationProxy;
@@ -519,7 +547,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 
 	private void OnStreamingSuccess()
 	{
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)49, "心玥井流送等待条件已满足", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)49, "心玥井流送等待条件已满足", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		RefreshWellPerform(EWellPerformState.StreamingSuccess);
 		OnStreamingFinish();
 		EnableRenderingTarget();
@@ -527,7 +555,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 
 	private void OnStreamingFail()
 	{
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)49, "心玥井流送等待失败或无需等待", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)49, "心玥井流送等待失败或无需等待", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		RefreshWellPerform(EWellPerformState.StreamingFail);
 		OnStreamingFinish();
 		EnableFallbackRenderingTarget();
@@ -565,7 +593,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		CreatureDataComponent component = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
 		WellStreamingFinisRequest val = WellStreamingFinisRequest.Create();
 		val.EntityIncId = MathUtils.Instance.NumberToLong(component.GetCreatureDataId());
-		Net.Instance.Call((ERequestMessageId)20746, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25356, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -574,7 +602,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 			WellStreamingFinisResponse val2 = (WellStreamingFinisResponse)msg;
 			if ((int)val2 == 0 || (int)val2.ErrorCode > 0)
 			{
-				Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "心玥井等待结束上报请求失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "心玥井等待结束上报请求失败", default(ReadOnlySpan<(string, object)>));
 			}
 		}), 0);
 	}
@@ -588,6 +616,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		if (state != EWellPerformState.StreamingSuccess)
 		{
 			DisableRenderingTarget();
+			SceneInteractionActor sceneInteractionActor = GetSceneInteractionActor();
 			ElementalWellComponent? config = Config;
 			object obj;
 			if (config == null)
@@ -600,14 +629,17 @@ public class SceneItemElementalWellComponent : EntityComponent
 				obj = ((selfConfig != null) ? selfConfig.RtActorRefKey : null);
 			}
 			string text = (string)obj;
-			if (!string.IsNullOrEmpty(text))
+			if (!string.IsNullOrEmpty(text) && sceneInteractionActor != null && ((UnrealObject)sceneInteractionActor).IsValid())
 			{
-				PendingEffectTexMap.Remove(text);
+				sceneInteractionActor.UnbindEffectParameter(text, "Texture", clearAppliedParameter: false);
+				sceneInteractionActor.UnbindMeshParameter(text, "Texture");
 			}
 		}
 		if (state != EWellPerformState.StreamingFail)
 		{
 			CancelFallbackCubeMapLoad();
+			FallbackCubeMap = null;
+			SceneInteractionActor sceneInteractionActor2 = GetSceneInteractionActor();
 			ElementalWellComponent? config2 = Config;
 			object obj2;
 			if (config2 == null)
@@ -620,9 +652,10 @@ public class SceneItemElementalWellComponent : EntityComponent
 				obj2 = ((selfConfig2 != null) ? selfConfig2.FallbackCubeMapKey : null);
 			}
 			string text2 = (string)obj2;
-			if (!string.IsNullOrEmpty(text2))
+			if (!string.IsNullOrEmpty(text2) && sceneInteractionActor2 != null && ((UnrealObject)sceneInteractionActor2).IsValid())
 			{
-				PendingEffectTexMap.Remove(text2);
+				sceneInteractionActor2.UnbindEffectParameter(text2, "Texture", clearAppliedParameter: false);
+				sceneInteractionActor2.UnbindMeshParameter(text2, "Texture");
 			}
 		}
 		PerformState = state;
@@ -630,7 +663,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("State", state);
-		instance.Info((ELogModule)74, (ELogAuthor)49, "心玥井表现态切换", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)49, "心玥井表现态切换", (ReadOnlySpan<(string, object)>)buffer);
 		BaseTagComponent component = ((EntityComponent)this).Entity.GetComponent<BaseTagComponent>();
 		if (component == null)
 		{
@@ -770,13 +803,13 @@ public class SceneItemElementalWellComponent : EntityComponent
 		IWellStreamingRenderPointConfig val2 = ((config2 != null) ? config2.StreamingRenderConfig.AsStreamPointConfig : null);
 		if (connectedTargetStreamPointConfig == null || val2 == null || val == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)49, "心玥井缺少流送渲染配置，回落保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)49, "心玥井缺少流送渲染配置，回落保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			EnableFallbackRenderingTarget();
 			return;
 		}
 		if (string.IsNullOrEmpty(val.RtActorRefKey))
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)49, "心玥井未配置RT表现，使用保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)49, "心玥井未配置RT表现，使用保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			EnableFallbackRenderingTarget();
 			return;
 		}
@@ -788,7 +821,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("RtActorRefKey", val.RtActorRefKey);
-			instance.Warn((ELogModule)74, (ELogAuthor)49, "心玥井取不到RT承载Actor，回落保底CubeMap", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)49, "心玥井取不到RT承载Actor，回落保底CubeMap", (ReadOnlySpan<(string, object)>)buffer);
 			EnableFallbackRenderingTarget();
 			return;
 		}
@@ -796,14 +829,14 @@ public class SceneItemElementalWellComponent : EntityComponent
 		Nullable connectedTargetPortalWorld = GetConnectedTargetPortalWorld();
 		if (!connectedTargetPortalWorld.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)49, "心玥井取不到对端门世界变换，回落保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)49, "心玥井取不到对端门世界变换，回落保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			EnableFallbackRenderingTarget();
 			return;
 		}
 		USceneCaptureComponent2D orCreateRenderCapture = GetOrCreateRenderCapture(val5, connectedTargetStreamPointConfig.TargetConfig);
 		if (orCreateRenderCapture == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)49, "心玥井创建捕获组件失败，回落保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)49, "心玥井创建捕获组件失败，回落保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			EnableFallbackRenderingTarget();
 			return;
 		}
@@ -817,7 +850,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		int num = PortalRenderController.Instance.RegisterCapture(new PortalRenderCaptureParams(orCreateRenderCapture, val5, connectedTargetPortalWorld.Value, renderPlaneBounds), ((ObjectBase)((EntityComponent)this).Entity).Id);
 		if (num == -1)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)49, "心玥井注册RT捕获失败，回落保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)49, "心玥井注册RT捕获失败，回落保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			ClearRenderCapture();
 			EnableFallbackRenderingTarget();
 			return;
@@ -829,7 +862,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer2[1] = ("Handle", num);
-		instance2.Info((ELogModule)74, (ELogAuthor)49, "心玥井启用RT捕获", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)76, (ELogAuthor)49, "心玥井启用RT捕获", (ReadOnlySpan<(string, object)>)buffer2);
 		UTextureRenderTarget2D textureTarget = orCreateRenderCapture.TextureTarget;
 		if (textureTarget != null)
 		{
@@ -868,7 +901,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		TArray<AActor> val = (TArray<AActor>)obj;
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)49, "心玥井取不到对端预制体Actor，捕获未排除对门", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)49, "心玥井取不到对端预制体Actor，捕获未排除对门", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return;
 		}
 		for (int i = 0; i < val.Num(); i++)
@@ -925,7 +958,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 	private void EnableFallbackRenderingTarget()
 	{
 		RefreshWellPerform(EWellPerformState.StreamingFail);
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)49, "心玥井启用保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)49, "心玥井启用保底CubeMap", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		ElementalWellComponent? config = Config;
 		IWellStreamingRenderSelfConfig selfConfig = ((config != null) ? config.StreamingRenderConfig.SelfConfig : null);
 		IWellStreamingRenderPointConfig? connectedTargetStreamPointConfig = GetConnectedTargetStreamPointConfig();
@@ -947,10 +980,11 @@ public class SceneItemElementalWellComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer[1] = ("Path", cubeMapPath);
-				instance.Warn((ELogModule)74, (ELogAuthor)49, "心玥井保底CubeMap加载失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)49, "心玥井保底CubeMap加载失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
+				FallbackCubeMap = cubeMap;
 				ApplyTextureToRefActor(selfConfig.FallbackCubeMapKey, "Texture", (UTexture)(object)cubeMap);
 			}
 		}), 100, "js_undefined");
@@ -972,79 +1006,19 @@ public class SceneItemElementalWellComponent : EntityComponent
 	private void ApplyTextureToRefActor(string actorKey, string paramName, UTexture texture)
 	{
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		SceneInteractionActor sceneInteractionActor = GetSceneInteractionActor();
 		AActor val = sceneInteractionActor?.GetActorByKey(actorKey);
-		if (sceneInteractionActor == null || val == null || !((UnrealObject)val).IsValid())
+		if (sceneInteractionActor != null && val != null && ((UnrealObject)val).IsValid())
 		{
-			return;
-		}
-		if (((UnrealUObject)val).IsA(BP_EffectActor_C.StaticClass()))
-		{
-			BP_EffectActor_C effectActor = val as BP_EffectActor_C;
-			PendingEffectTexMap[actorKey] = new PendingEffectTexParam(effectActor, paramName, texture);
-			if (!TryApplyEffectTexture(actorKey))
+			if (((UnrealUObject)val).IsA(BP_EffectActor_C.StaticClass()))
 			{
-				Log instance = Log.Instance;
-				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-				buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-				buffer[1] = ("ActorKey", actorKey);
-				buffer[2] = ("ParamName", paramName);
-				instance.Info((ELogModule)74, (ELogAuthor)40, "心玥井特效未播,贴图替换失败", (ReadOnlySpan<(string, object)>)buffer);
+				sceneInteractionActor.BindEffectObjectParameter(actorKey, paramName, UTexture.StaticClass(), (UObject?)(object)texture);
 			}
-		}
-		else
-		{
-			PortalRenderController.Instance.SwitchMeshMaterialTexture(sceneInteractionActor, actorKey, paramName, texture);
-		}
-	}
-
-	private bool TryApplyEffectTexture(string actorKey)
-	{
-		if (!PendingEffectTexMap.TryGetValue(actorKey, out PendingEffectTexParam value))
-		{
-			return false;
-		}
-		BP_EffectActor_C effectActor = value.EffectActor;
-		string paramName = value.ParamName;
-		UTexture texture = value.Texture;
-		if (!((UnrealObject)effectActor).IsValid() || !((UnrealObject)texture).IsValid())
-		{
-			return false;
-		}
-		int Handle = 0;
-		effectActor.GetHandle(ref Handle);
-		if (Handle == 0 || !EffectSystem.Instance.IsValid(Handle))
-		{
-			return false;
-		}
-		SceneInteractionActor sceneInteractionActor = GetSceneInteractionActor();
-		if (sceneInteractionActor == null)
-		{
-			return false;
-		}
-		bool flag = PortalRenderController.Instance.SwitchEffectNiagaraTexture(sceneInteractionActor, actorKey, paramName, texture);
-		if (flag)
-		{
-			PendingEffectTexMap.Remove(actorKey);
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-			buffer[1] = ("ActorKey", actorKey);
-			buffer[2] = ("ParamName", paramName);
-			instance.Info((ELogModule)74, (ELogAuthor)40, "心玥井特效替换Texture成功", (ReadOnlySpan<(string, object)>)buffer);
-		}
-		return flag;
-	}
-
-	private void TickPendingEffectTexture()
-	{
-		if (PendingEffectTexMap.Count == 0)
-		{
-			return;
-		}
-		foreach (string item in new List<string>(PendingEffectTexMap.Keys))
-		{
-			TryApplyEffectTexture(item);
+			else
+			{
+				sceneInteractionActor.BindMeshTextureParameter(actorKey, paramName, texture);
+			}
 		}
 	}
 
@@ -1172,7 +1146,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("TargetEntityId", ((ObjectBase)worldEntity).Id);
 		buffer[2] = ("RtRenderRefPosActorKey", text);
-		instance.Warn((ELogModule)74, (ELogAuthor)49, "心玥井取不到对端渲染点位Actor，回退对端RT承载Actor", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)76, (ELogAuthor)49, "心玥井取不到对端渲染点位Actor，回退对端RT承载Actor", (ReadOnlySpan<(string, object)>)buffer);
 		object obj3;
 		if (val == null)
 		{
@@ -1194,7 +1168,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer2[1] = ("TargetEntityId", ((ObjectBase)worldEntity).Id);
 		buffer2[2] = ("RtActorRefKey", text2);
-		instance2.Warn((ELogModule)74, (ELogAuthor)49, "心玥井取不到对端RT承载Actor，回退对端保底CubeMapActor", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Warn((ELogModule)76, (ELogAuthor)49, "心玥井取不到对端RT承载Actor，回退对端保底CubeMapActor", (ReadOnlySpan<(string, object)>)buffer2);
 		object obj4;
 		if (val == null)
 		{
@@ -1216,7 +1190,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer3[1] = ("TargetEntityId", ((ObjectBase)worldEntity).Id);
 		buffer3[2] = ("FallbackCubeMapKey", text3);
-		instance3.Warn((ELogModule)74, (ELogAuthor)49, "心玥井取不到对端保底CubeMapActor，回退对端实体根变换", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Warn((ELogModule)76, (ELogAuthor)49, "心玥井取不到对端保底CubeMapActor，回退对端实体根变换", (ReadOnlySpan<(string, object)>)buffer3);
 		BaseActorComponent component2 = ((Entity)worldEntity).GetComponent<BaseActorComponent>();
 		if (component2 == null || !((EntityComponent)component2).Valid)
 		{
@@ -1322,7 +1296,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 					buffer[1] = ("PathName", item.PathName);
-					instance.Error((ELogModule)74, (ELogAuthor)49, "心玥井强制渲染Actor路径解析错误", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)76, (ELogAuthor)49, "心玥井强制渲染Actor路径解析错误", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -1484,7 +1458,7 @@ public class SceneItemElementalWellComponent : EntityComponent
 		{
 			WaitStreamingDataLayers = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<FName>(WaitStreamingDataLayers), "WaitStreamingDataLayers"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)WaitStreamingDataLayers), "WaitStreamingDataLayers"))
 		{
 			return false;
 		}
@@ -1520,7 +1494,11 @@ public class SceneItemElementalWellComponent : EntityComponent
 		{
 			return false;
 		}
-		if (sceneItemElementalWellComponent.PendingEffectTexMap != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PendingEffectTexMap), "PendingEffectTexMap"))
+		if (sceneItemElementalWellComponent.FallbackCubeMap == null)
+		{
+			FallbackCubeMap = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FallbackCubeMap), "FallbackCubeMap"))
 		{
 			return false;
 		}

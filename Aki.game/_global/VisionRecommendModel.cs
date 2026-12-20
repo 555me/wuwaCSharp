@@ -104,7 +104,7 @@ public class VisionRecommendModel : ModelBase
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("errorCode", data.ErrorCode);
 			buffer[2] = ("count", data.PhantomFetterRecommendInfos.Count);
-			instance.Info((ELogModule)289, (ELogAuthor)88, "声骸推荐回包异常", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)292, (ELogAuthor)88, "声骸推荐回包异常", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		List<VisionFetterRecommendInfo> list = new List<VisionFetterRecommendInfo>();
 		foreach (PhantomFetterRecommendInfo phantomFetterRecommendInfo in data.PhantomFetterRecommendInfos)
@@ -638,21 +638,22 @@ public class VisionRecommendModel : ModelBase
 
 	private int SortBySubPropRecommendCount(PhantomBattleData a, PhantomBattleData b, int roleId, int fetterGroupId, IReadOnlyList<int> equipIdNow, int? subGroupId)
 	{
-		List<AttrRecommendInfo> subRecommend = Instance.GetRoleCostAttrRecommendInfo(roleId, a.GetCost())?.GetSubAttrRecommendInfo();
+		PhantomSortMetric phantomSortMetric = SortMetricCache[a.GetUniqueId()];
+		List<AttrRecommendInfo> subRecommend = Instance.GetRoleCostAttrRecommendInfo(roleId, phantomSortMetric.Cost)?.GetSubAttrRecommendInfo();
 		if (subRecommend == null || subRecommend.Count == 0)
 		{
 			return 0;
 		}
-		int num = CountMatch(SortMetricCache[a.GetUniqueId()].SubPropConfigs);
+		int num = CountMatch(phantomSortMetric.SubPropConfigs);
 		return CountMatch(SortMetricCache[b.GetUniqueId()].SubPropConfigs) - num;
-		int CountMatch(List<(int AddType, int PropId)> configs)
+		int CountMatch(List<PhantomSortStruct> configs)
 		{
 			int num2 = 0;
-			foreach (var config in configs)
+			foreach (PhantomSortStruct config in configs)
 			{
 				foreach (AttrRecommendInfo item in subRecommend)
 				{
-					if (config.AddType == item.GetAddType() && config.PropId == item.GetAttrId())
+					if (config.AddType == item.GetAddType() && config.PhantomPropId == item.GetAttrId())
 					{
 						num2++;
 						break;
@@ -728,8 +729,8 @@ public class VisionRecommendModel : ModelBase
 
 	private int SortByCost(PhantomBattleData a, PhantomBattleData b, int roleId, int fetterGroupId, IReadOnlyList<int> equipIdNow, int? subGroupId)
 	{
-		int cost = a.GetCost();
-		return b.GetCost() - cost;
+		int cost = SortMetricCache[a.GetUniqueId()].Cost;
+		return SortMetricCache[b.GetUniqueId()].Cost - cost;
 	}
 
 	private int SortByGetTime(PhantomBattleData a, PhantomBattleData b, int roleId, int fetterGroupId, IReadOnlyList<int> equipIdNow, int? subGroupId)
@@ -795,7 +796,7 @@ public class VisionRecommendModel : ModelBase
 				PhantomMainPropItem phantomMainPropertyItemId = PhantomBattleConfig.Instance.GetPhantomMainPropertyItemId(phantomPropId);
 				if (phantomMainPropertyItemId.PropId == 0)
 				{
-					Log.Instance.Error((ELogModule)59, (ELogAuthor)91, "获取幻象主属性配置失败，请检查配置表", new ReadOnlySpan<(string, object)>(("mainPropId", (object)phantomPropId)));
+					Log.Instance.Error((ELogModule)61, (ELogAuthor)91, "获取幻象主属性配置失败，请检查配置表", new ReadOnlySpan<(string, object)>(("mainPropId", (object)phantomPropId)));
 				}
 				else
 				{
@@ -848,30 +849,21 @@ public class VisionRecommendModel : ModelBase
 
 	private void BuildSortMetricCache(List<PhantomBattleData> dataList, int roleId)
 	{
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
 		SortMetricCache.Clear();
 		foreach (PhantomBattleData data in dataList)
 		{
-			VisionAttrRecommendInfo? roleCostAttrRecommendInfo = GetRoleCostAttrRecommendInfo(roleId, data.GetCost());
+			int cost = data.GetCost();
+			VisionAttrRecommendInfo? roleCostAttrRecommendInfo = GetRoleCostAttrRecommendInfo(roleId, cost);
 			List<AttrRecommendInfo> list = roleCostAttrRecommendInfo?.GetMainAttrRecommendInfo() ?? new List<AttrRecommendInfo>();
 			List<AttrRecommendInfo> list2 = roleCostAttrRecommendInfo?.GetSubAttrRecommendInfo() ?? new List<AttrRecommendInfo>();
-			List<(int, int)> list3 = new List<(int, int)>();
-			foreach (PhantomPropInfo item in data.GetPhantomSubProp())
-			{
-				PhantomSubProperty phantomSubPropertyById = PhantomBattleConfig.Instance.GetPhantomSubPropertyById(item.PhantomPropId);
-				list3.Add((phantomSubPropertyById.AddType, phantomSubPropertyById.PropId));
-			}
+			List<PhantomSortStruct> subPropArray = data.GetSubPropArray();
 			bool hasRecommendMainProp = false;
-			foreach (PhantomPropInfo item2 in data.GetPhantomMainProp())
+			foreach (PhantomSortStruct item in data.GetMainPropArray())
 			{
-				PhantomMainPropItem phantomMainPropertyItemId = PhantomBattleConfig.Instance.GetPhantomMainPropertyItemId(item2.PhantomPropId);
 				bool flag = false;
-				foreach (AttrRecommendInfo item3 in list)
+				foreach (AttrRecommendInfo item2 in list)
 				{
-					if (phantomMainPropertyItemId.AddType == item3.GetAddType() && phantomMainPropertyItemId.PropId == item3.GetAttrId())
+					if (item.AddType == item2.GetAddType() && item.PhantomPropId == item2.GetAttrId())
 					{
 						flag = true;
 						break;
@@ -884,11 +876,11 @@ public class VisionRecommendModel : ModelBase
 				}
 			}
 			bool flag2 = false;
-			foreach (var item4 in list3)
+			foreach (PhantomSortStruct item3 in subPropArray)
 			{
-				foreach (AttrRecommendInfo item5 in list2)
+				foreach (AttrRecommendInfo item4 in list2)
 				{
-					if (item4.Item1 == item5.GetAddType() && item4.Item2 == item5.GetAttrId())
+					if (item3.AddType == item4.GetAddType() && item3.PhantomPropId == item4.GetAttrId())
 					{
 						flag2 = true;
 						break;
@@ -907,7 +899,8 @@ public class VisionRecommendModel : ModelBase
 				HasRecommendSubProp = flag2,
 				MainPropUsage = mainPropUsage,
 				SubPropUsage = subPropUsage,
-				SubPropConfigs = list3
+				SubPropConfigs = subPropArray,
+				Cost = cost
 			};
 		}
 	}
@@ -1148,20 +1141,17 @@ public class VisionRecommendModel : ModelBase
 
 	private int GetPhantomSubPropRecommendHitCount(PhantomBattleData data, int roleId)
 	{
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		List<AttrRecommendInfo> list = GetRoleCostAttrRecommendInfo(roleId, data.GetCost())?.GetSubAttrRecommendInfo();
 		if (list == null || list.Count == 0)
 		{
 			return 0;
 		}
 		int num = 0;
-		foreach (PhantomPropInfo item in data.GetPhantomSubProp())
+		foreach (PhantomSortStruct item in data.GetSubPropArray())
 		{
-			PhantomSubProperty phantomSubPropertyById = PhantomBattleConfig.Instance.GetPhantomSubPropertyById(item.PhantomPropId);
 			foreach (AttrRecommendInfo item2 in list)
 			{
-				if (phantomSubPropertyById.AddType == item2.GetAddType() && phantomSubPropertyById.PropId == item2.GetAttrId())
+				if (item.AddType == item2.GetAddType() && item.PhantomPropId == item2.GetAttrId())
 				{
 					num++;
 					break;

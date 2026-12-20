@@ -11,7 +11,7 @@ public sealed class HeadIdUpdateNotify : IMessage<HeadIdUpdateNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HeadIdFieldNumber = 5;
+	public const int HeadIdFieldNumber = 2;
 
 	private int headId_;
 
@@ -126,7 +126,7 @@ public sealed class HeadIdUpdateNotify : IMessage<HeadIdUpdateNotify>, IMessage,
 	{
 		if (HeadId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(HeadId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class HeadIdUpdateNotify : IMessage<HeadIdUpdateNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

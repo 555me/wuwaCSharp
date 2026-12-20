@@ -72,7 +72,7 @@ public class RogueBattleMapRoleAttributeNameItem : UiPanelBase
 			Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
 			if (!roleConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)218, (ELogAuthor)78, "没有角色数据", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+				Log.Instance.Error((ELogModule)221, (ELogAuthor)78, "没有角色数据", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 				return;
 			}
 			UUIText? text = GetText(0);

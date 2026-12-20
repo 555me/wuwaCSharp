@@ -21,11 +21,6 @@ public struct IGroupAiModeDefault : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGroupAiModeDefault GetRootAsIGroupAiModeDefault(ByteBuffer _bb)
 	{
 		return GetRootAsIGroupAiModeDefault(_bb, default);
@@ -47,53 +42,5 @@ public struct IGroupAiModeDefault : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGroupAiModeDefault> CreateIGroupAiModeDefault(FlatBufferBuilder builder, EGroupAiMode Type = EGroupAiMode.Default)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIGroupAiModeDefault(builder);
-	}
-
-	public static void StartIGroupAiModeDefault(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGroupAiMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IGroupAiModeDefault> EndIGroupAiModeDefault(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGroupAiModeDefault>(builder.EndTable());
-	}
-
-	public IGroupAiModeDefaultT UnPack()
-	{
-		IGroupAiModeDefaultT groupAiModeDefaultT = new IGroupAiModeDefaultT();
-		UnPackTo(groupAiModeDefaultT);
-		return groupAiModeDefaultT;
-	}
-
-	public void UnPackTo(IGroupAiModeDefaultT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IGroupAiModeDefault> Pack(FlatBufferBuilder builder, IGroupAiModeDefaultT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGroupAiModeDefault(builder, _o.Type);
 	}
 }

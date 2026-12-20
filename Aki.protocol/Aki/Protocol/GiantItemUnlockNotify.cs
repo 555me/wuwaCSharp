@@ -13,9 +13,9 @@ public sealed class GiantItemUnlockNotify : IMessage<GiantItemUnlockNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockItemIdsFieldNumber = 10;
+	public const int UnlockItemIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_unlockItemIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_unlockItemIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> unlockItemIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class GiantItemUnlockNotify : IMessage<GiantItemUnlockNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80 && num != 82)
+			if (num != 8 && num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -47,7 +47,6 @@ public class SkillButtonUiController : UiControllerBase
 		EventSystem.Instance.Add(EEventName.CharSkillCountChanged, (Delegate)new Action<GroupSkillCdInfo>(OnSkillCountChanged));
 		EventSystem.Instance.Add(EEventName.CharSkillRemainCdChanged, (Delegate)new Action<GroupSkillCdInfo>(OnSkillRemainCdChanged));
 		EventSystem.Instance.Add(EEventName.OnAimStateChanged, (Action)OnAimStateChanged);
-		EventSystem.Instance.Add<bool, bool>(EEventName.BattleUiFollowerAimStateChanged, OnBattleUiFollowerAimStateChanged);
 		EventSystem.Instance.Add(EEventName.OnActionKeyChanged, (Delegate)new Action<string>(OnActionKeyChanged));
 		EventSystem.Instance.Add<EInputAction, bool>(EEventName.BattleInputEnableChanged, OnInputEnableChanged);
 		EventSystem.Instance.Add<EInputAction, bool>(EEventName.BattleInputVisibleChanged, OnInputVisibleChanged);
@@ -77,7 +76,6 @@ public class SkillButtonUiController : UiControllerBase
 		EventSystem.Instance.Remove(EEventName.CharSkillCountChanged, (Delegate)new Action<GroupSkillCdInfo>(OnSkillCountChanged));
 		EventSystem.Instance.Remove(EEventName.CharSkillRemainCdChanged, (Delegate)new Action<GroupSkillCdInfo>(OnSkillRemainCdChanged));
 		EventSystem.Instance.Remove(EEventName.OnAimStateChanged, (Action)OnAimStateChanged);
-		EventSystem.Instance.Remove(EEventName.BattleUiFollowerAimStateChanged, (Delegate)new Action<bool, bool>(OnBattleUiFollowerAimStateChanged));
 		EventSystem.Instance.Remove(EEventName.OnActionKeyChanged, (Delegate)new Action<string>(OnActionKeyChanged));
 		EventSystem.Instance.Remove(EEventName.BattleInputEnableChanged, (Delegate)new Action<EInputAction, bool>(OnInputEnableChanged));
 		EventSystem.Instance.Remove(EEventName.BattleInputVisibleChanged, (Delegate)new Action<EInputAction, bool>(OnInputVisibleChanged));
@@ -207,11 +205,6 @@ public class SkillButtonUiController : UiControllerBase
 		}
 	}
 
-	private static void OnBattleUiFollowerAimStateChanged(bool b, bool b1)
-	{
-		OnAimStateChanged();
-	}
-
 	private static void OnAimStateChanged()
 	{
 		SkillButtonUiModel.Instance.OnAimStateChanged();
@@ -230,6 +223,7 @@ public class SkillButtonUiController : UiControllerBase
 	private static void OnFollowerAimStateChanged(bool isAiming, bool b)
 	{
 		SkillButtonUiModel.Instance.SkillButtonFormationData?.RefreshOnFollowerAimStateChange(isAiming);
+		OnAimStateChanged();
 	}
 
 	private static void OnInputVisibleChanged(EInputAction inputAction, bool visible)

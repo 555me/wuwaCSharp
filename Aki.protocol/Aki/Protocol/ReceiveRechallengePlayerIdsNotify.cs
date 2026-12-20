@@ -13,9 +13,9 @@ public sealed class ReceiveRechallengePlayerIdsNotify : IMessage<ReceiveRechalle
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdsFieldNumber = 1;
+	public const int PlayerIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_playerIds_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_playerIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> playerIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class ReceiveRechallengePlayerIdsNotify : IMessage<ReceiveRechalle
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8 && num != 10)
+			if (num != 16 && num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

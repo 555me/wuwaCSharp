@@ -75,7 +75,7 @@ public class TsTaskAnimalStopBornPerformance : TsTaskAbortImmediatelyBase, IUnre
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Tree", ((UBTNode)this).TreeAsset);
 			buffer[1] = ("CurrentState", component.CurrentState());
-			instance2.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug StopBornPerformance1", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug StopBornPerformance1", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (AnimalStateMachineComponent.GetTsState(component.CurrentState()) != EAnimalPerformState.Born)
 		{
@@ -134,7 +134,7 @@ public class TsTaskAnimalStopBornPerformance : TsTaskAbortImmediatelyBase, IUnre
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Tree", ((UBTNode)this).TreeAsset);
 				buffer[1] = ("CurrentState", component.CurrentState());
-				instance2.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug StopBornPerformance3", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug StopBornPerformance3", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 		}

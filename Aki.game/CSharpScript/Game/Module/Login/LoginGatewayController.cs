@@ -98,7 +98,7 @@ public class LoginGatewayController : UiControllerBase
 				buffer[1] = ("HostCount", hostInfos.Count);
 				buffer[2] = ("GatewayLatencyConfig", gatewayLatencyConfig);
 				buffer[3] = ("网络环境是否支持IPv6地址", loginGatewayController.SupportIpv6Address());
-				instance.Info((ELogModule)55, (ELogAuthor)64, "LoginProcedure-登录网关", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)57, (ELogAuthor)64, "LoginProcedure-登录网关", (ReadOnlySpan<(string, object)>)buffer);
 				if (flag)
 				{
 					val2 = ConnectGateWayWithDetection(token, hostInfos, gatewayLatencyConfig).GetAwaiter();
@@ -223,7 +223,7 @@ public class LoginGatewayController : UiControllerBase
 					buffer[0] = ("host", host);
 					buffer[1] = ("port", port);
 					buffer[2] = ("LoginTraceId", LoginModel.Instance.LoginTraceId);
-					instance.Info((ELogModule)55, (ELogAuthor)8, "LoginProcedure-登录网关", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)57, (ELogAuthor)8, "LoginProcedure-登录网关", (ReadOnlySpan<(string, object)>)buffer);
 					val2 = Net.Instance.ConnectAsync(host, port, 3000, 1).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -267,7 +267,7 @@ public class LoginGatewayController : UiControllerBase
 				buffer2[1] = ("token", token);
 				buffer2[2] = ("host", host);
 				buffer2[3] = ("port", port);
-				instance2.Info((ELogModule)55, (ELogAuthor)31, "LoginProcedure-登录网关失败！", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)57, (ELogAuthor)31, "LoginProcedure-登录网关失败！", (ReadOnlySpan<(string, object)>)buffer2);
 				LoginController.Instance.LogLoginProcessLink(LoginDefine.ELoginStatus.ConvRet, (ErrorCode)1100063);
 				result2 = false;
 				goto end_IL_0007;
@@ -495,7 +495,7 @@ public class LoginGatewayController : UiControllerBase
 						buffer[4] = ("port", port);
 						buffer[5] = ("hasHttp", item);
 						buffer[6] = ("showConfirmBox", flag);
-						instance.Info((ELogModule)55, (ELogAuthor)64, "LoginProcedure-连接网关(开启测速)", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)57, (ELogAuthor)64, "LoginProcedure-连接网关(开启测速)", (ReadOnlySpan<(string, object)>)buffer);
 						val = ConnectGateWayInternal(token, host, port, flag, pickByDetection: true, _003Cdetections_003E5__3).GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -522,7 +522,7 @@ public class LoginGatewayController : UiControllerBase
 					val2.GetResult();
 					if (_003CbatchDetection_003E5__7.IsTimeOut())
 					{
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)64, "LoginProcedure-登录网关,延时检测超时,将进行无检测登录", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)64, "LoginProcedure-登录网关,延时检测超时,将进行无检测登录", default(ReadOnlySpan<(string, object)>));
 						val = ConnectGatewayWithoutDetection(token, hostInfos).GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -637,7 +637,7 @@ public class LoginGatewayController : UiControllerBase
 					buffer[3] = ("port", val2.port);
 					buffer[4] = ("hasHttp", item);
 					buffer[5] = ("showConfirmBox", flag2);
-					instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-连接网关(不开启测速)", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-连接网关(不开启测速)", (ReadOnlySpan<(string, object)>)buffer);
 					val = ConnectGateWayInternal(token, host, val2.port, flag2, pickByDetection: false).GetAwaiter();
 					if (!val.IsCompleted)
 					{

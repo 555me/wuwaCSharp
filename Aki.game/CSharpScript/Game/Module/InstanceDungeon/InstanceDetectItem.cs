@@ -531,7 +531,7 @@ public class InstanceDetectItem : UiPanelBase, IDynamicScrollItem<InstanceDetect
 	{
 		if (!InstanceItem.GetActive())
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "聚焦引导索引到了副本标题, 检查extraParam字段是否配置错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "聚焦引导索引到了副本标题, 检查extraParam字段是否配置错误", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return InstanceItem.ExtendToggle;

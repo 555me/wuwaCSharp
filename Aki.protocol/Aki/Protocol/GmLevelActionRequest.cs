@@ -11,7 +11,7 @@ public sealed class GmLevelActionRequest : IMessage<GmLevelActionRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int JsonStrFieldNumber = 7;
+	public const int JsonStrFieldNumber = 2;
 
 	private string jsonStr_ = "";
 
@@ -126,7 +126,7 @@ public sealed class GmLevelActionRequest : IMessage<GmLevelActionRequest>, IMess
 	{
 		if (JsonStr.Length != 0)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)18);
 			output.WriteString(JsonStr);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GmLevelActionRequest : IMessage<GmLevelActionRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

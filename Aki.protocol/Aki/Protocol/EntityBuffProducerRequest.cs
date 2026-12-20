@@ -11,7 +11,7 @@ public sealed class EntityBuffProducerRequest : IMessage<EntityBuffProducerReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuffConsumerIdFieldNumber = 2;
+	public const int BuffConsumerIdFieldNumber = 12;
 
 	private long buffConsumerId_;
 
@@ -126,7 +126,7 @@ public sealed class EntityBuffProducerRequest : IMessage<EntityBuffProducerReque
 	{
 		if (BuffConsumerId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(BuffConsumerId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EntityBuffProducerRequest : IMessage<EntityBuffProducerReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

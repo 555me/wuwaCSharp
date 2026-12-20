@@ -89,13 +89,17 @@ public enum EExtraEffectId
 	RemoveBuffByFilter = 104,
 	BuffMapper = 106,
 	DynamicModifyBuffStack = 108,
+	ConvertBuffByGroup = 111,
+	StartCd = 122,
 	AdjacentBuffStackToEffect = 123,
 	ReplaceBuffOnAdd = 129,
 	SyncMaxStackFromAnotherBuff = 130,
 	ReplaceAbnormalCue = 131,
 	ModifyPassiveSkillProbability = 132,
 	RecordAndRestoreState = 134,
+	RecordAndReplayExitSkill = 135,
 	BindBuffStackToProp = 137,
+	AddBuffToTarget = 139,
 	AbnormalWind = 1001,
 	AbnormalThunder = 1002,
 	AbnormalIce = 1003,
@@ -103,5 +107,6 @@ public enum EExtraEffectId
 	AbnormalLight = 1005,
 	AbnormalDark = 1006,
 	PreventReduceStack = 1101,
-	ConvertAbnormalLight = 1102
+	ConvertAbnormalLight = 1102,
+	ModifyCapsuleSize = 1103
 }

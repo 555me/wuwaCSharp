@@ -50,7 +50,7 @@ public class RoleResonanceTabViewNew : UiTabViewBase
 		RoleViewAgent = OpenParam as RoleViewAgent;
 		if (RoleViewAgent == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleResonanceTabViewNew")));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleResonanceTabViewNew")));
 			return;
 		}
 		RoleInstance = RoleViewAgent.GetCurSelectRoleData();

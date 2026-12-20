@@ -13,17 +13,17 @@ public sealed class BlackSwordChallengeMarkItemPanelInfoResponse : IMessage<Blac
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 14;
+	public const int ChallengeIdFieldNumber = 8;
 
 	private int challengeId_;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int LevelPlayUiInfoListFieldNumber = 2;
+	public const int LevelPlayUiInfoListFieldNumber = 10;
 
-	private static readonly FieldCodec<BlackSwordChallengeInfo> _repeated_levelPlayUiInfoList_codec = FieldCodec.ForMessage<BlackSwordChallengeInfo>(18u, BlackSwordChallengeInfo.Parser);
+	private static readonly FieldCodec<BlackSwordChallengeInfo> _repeated_levelPlayUiInfoList_codec = FieldCodec.ForMessage<BlackSwordChallengeInfo>(82u, BlackSwordChallengeInfo.Parser);
 
 	private readonly RepeatedField<BlackSwordChallengeInfo> levelPlayUiInfoList_ = new RepeatedField<BlackSwordChallengeInfo>();
 
@@ -169,16 +169,16 @@ public sealed class BlackSwordChallengeMarkItemPanelInfoResponse : IMessage<Blac
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ChallengeId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(ChallengeId);
+		}
 		levelPlayUiInfoList_.WriteTo(ref output, _repeated_levelPlayUiInfoList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (ChallengeId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(ChallengeId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class BlackSwordChallengeMarkItemPanelInfoResponse : IMessage<Blac
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 64u:
+				ChallengeId = input.ReadInt32();
+				break;
+			case 82u:
 				levelPlayUiInfoList_.AddEntriesFrom(ref input, _repeated_levelPlayUiInfoList_codec);
 				break;
-			case 32u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 112u:
-				ChallengeId = input.ReadInt32();
 				break;
 			}
 		}

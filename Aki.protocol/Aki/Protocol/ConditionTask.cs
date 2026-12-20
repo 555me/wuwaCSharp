@@ -28,6 +28,14 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 
 	private ConditionTaskState status_;
 
+	public const int FinishTimesFieldNumber = 5;
+
+	private int finishTimes_;
+
+	public const int TotalFinishTimesFieldNumber = 6;
+
+	private int totalFinishTimes_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<ConditionTask> Parser => _parser;
@@ -96,6 +104,34 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int FinishTimes
+	{
+		get
+		{
+			return finishTimes_;
+		}
+		set
+		{
+			finishTimes_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int TotalFinishTimes
+	{
+		get
+		{
+			return totalFinishTimes_;
+		}
+		set
+		{
+			totalFinishTimes_ = value;
+		}
+	}
+
 	public static ConditionTask Create()
 	{
 		return new ConditionTask();
@@ -116,6 +152,8 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 		current_ = other.current_;
 		target_ = other.target_;
 		status_ = other.status_;
+		finishTimes_ = other.finishTimes_;
+		totalFinishTimes_ = other.totalFinishTimes_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -161,6 +199,14 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 		{
 			return false;
 		}
+		if (FinishTimes != other.FinishTimes)
+		{
+			return false;
+		}
+		if (TotalFinishTimes != other.TotalFinishTimes)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -184,6 +230,14 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 		if (Status != ConditionTaskState.ConditionTaskRunning)
 		{
 			num ^= Status.GetHashCode();
+		}
+		if (FinishTimes != 0)
+		{
+			num ^= FinishTimes.GetHashCode();
+		}
+		if (TotalFinishTimes != 0)
+		{
+			num ^= TotalFinishTimes.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -230,6 +284,16 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)Status);
 		}
+		if (FinishTimes != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(FinishTimes);
+		}
+		if (TotalFinishTimes != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(TotalFinishTimes);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -256,6 +320,14 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 		if (Status != ConditionTaskState.ConditionTaskRunning)
 		{
 			num += 1 + CodedOutputStream.ComputeEnumSize((int)Status);
+		}
+		if (FinishTimes != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(FinishTimes);
+		}
+		if (TotalFinishTimes != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(TotalFinishTimes);
 		}
 		if (_unknownFields != null)
 		{
@@ -285,6 +357,14 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 			if (other.Status != ConditionTaskState.ConditionTaskRunning)
 			{
 				Status = other.Status;
+			}
+			if (other.FinishTimes != 0)
+			{
+				FinishTimes = other.FinishTimes;
+			}
+			if (other.TotalFinishTimes != 0)
+			{
+				TotalFinishTimes = other.TotalFinishTimes;
 			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
@@ -320,6 +400,12 @@ public sealed class ConditionTask : IMessage<ConditionTask>, IMessage, IEquatabl
 				break;
 			case 32u:
 				Status = (ConditionTaskState)input.ReadEnum();
+				break;
+			case 40u:
+				FinishTimes = input.ReadInt32();
+				break;
+			case 48u:
+				TotalFinishTimes = input.ReadInt32();
 				break;
 			}
 		}

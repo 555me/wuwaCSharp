@@ -123,26 +123,21 @@ public class InputDevice : Singleton
 		{
 			return null;
 		}
-		for (int i = 0; i < registeredDevices.Num(); i++)
+		FRegisteredDeviceInfo val = registeredDevices.Get(0);
+		string text = $"{val.VendorID}_{val.ProductID}";
+		if (deviceIdMap.TryGetValue(text, out var value))
 		{
-			FRegisteredDeviceInfo val = registeredDevices.Get(i);
-			int vendorID = val.VendorID;
-			int productID = val.ProductID;
-			string text = $"{vendorID}_{productID}";
-			if (deviceIdMap.TryGetValue(text, out var value))
+			return value;
+		}
+		foreach (KeyValuePair<string, EInputControllerType> item in deviceIdMap)
+		{
+			int num = item.Key.IndexOf("_*", StringComparison.Ordinal);
+			if (num > 0 && num == item.Key.Length - 2)
 			{
-				return value;
-			}
-			foreach (KeyValuePair<string, EInputControllerType> item in deviceIdMap)
-			{
-				int num = item.Key.IndexOf("_*", StringComparison.Ordinal);
-				if (num > 0 && num == item.Key.Length - 2)
+				string value2 = item.Key.Substring(0, num);
+				if (text.StartsWith(value2))
 				{
-					string value2 = item.Key.Substring(0, num);
-					if (text.StartsWith(value2))
-					{
-						return item.Value;
-					}
+					return item.Value;
 				}
 			}
 		}

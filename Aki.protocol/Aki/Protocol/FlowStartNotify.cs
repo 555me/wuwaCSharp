@@ -11,43 +11,43 @@ public sealed class FlowStartNotify : IMessage<FlowStartNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowIncIdFieldNumber = 6;
+	public const int FlowIncIdFieldNumber = 11;
 
 	private long flowIncId_;
 
-	public const int FlowListNameFieldNumber = 8;
+	public const int FlowListNameFieldNumber = 7;
 
 	private string flowListName_ = "";
 
-	public const int FlowIdFieldNumber = 12;
+	public const int FlowIdFieldNumber = 14;
 
 	private int flowId_;
 
-	public const int StateIdFieldNumber = 4;
+	public const int StateIdFieldNumber = 5;
 
 	private int stateId_;
 
-	public const int GameCtxFieldNumber = 14;
+	public const int GameCtxFieldNumber = 10;
 
 	private GameCtxPb gameCtx_;
 
-	public const int PlotModeFieldNumber = 9;
+	public const int PlotModeFieldNumber = 15;
 
 	private string plotMode_ = "";
 
-	public const int AsyncFieldNumber = 10;
+	public const int AsyncFieldNumber = 8;
 
 	private bool async_;
 
-	public const int IsSkipFieldNumber = 15;
+	public const int IsSkipFieldNumber = 6;
 
 	private bool isSkip_;
 
-	public const int HasPlotPosFieldNumber = 3;
+	public const int HasPlotPosFieldNumber = 1;
 
 	private bool hasPlotPos_;
 
-	public const int PlotPosFieldNumber = 5;
+	public const int PlotPosFieldNumber = 13;
 
 	private Vector plotPos_;
 
@@ -369,53 +369,53 @@ public sealed class FlowStartNotify : IMessage<FlowStartNotify>, IMessage, IEqua
 	{
 		if (HasPlotPos)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(HasPlotPos);
 		}
 		if (StateId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(StateId);
-		}
-		if (plotPos_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)PlotPos);
-		}
-		if (FlowIncId != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(FlowIncId);
-		}
-		if (FlowListName.Length != 0)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteString(FlowListName);
-		}
-		if (PlotMode.Length != 0)
-		{
-			output.WriteRawTag((byte)74);
-			output.WriteString(PlotMode);
-		}
-		if (Async)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteBool(Async);
-		}
-		if (FlowId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(FlowId);
-		}
-		if (gameCtx_ != null)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)GameCtx);
 		}
 		if (IsSkip)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(IsSkip);
+		}
+		if (FlowListName.Length != 0)
+		{
+			output.WriteRawTag((byte)58);
+			output.WriteString(FlowListName);
+		}
+		if (Async)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(Async);
+		}
+		if (gameCtx_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)GameCtx);
+		}
+		if (FlowIncId != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(FlowIncId);
+		}
+		if (plotPos_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)PlotPos);
+		}
+		if (FlowId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(FlowId);
+		}
+		if (PlotMode.Length != 0)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteString(PlotMode);
 		}
 		if (_unknownFields != null)
 		{
@@ -553,43 +553,43 @@ public sealed class FlowStartNotify : IMessage<FlowStartNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				HasPlotPos = input.ReadBool();
 				break;
-			case 32u:
+			case 40u:
 				StateId = input.ReadInt32();
 				break;
-			case 42u:
-				if (plotPos_ == null)
-				{
-					PlotPos = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)PlotPos);
-				break;
 			case 48u:
-				FlowIncId = input.ReadInt64();
+				IsSkip = input.ReadBool();
 				break;
-			case 66u:
+			case 58u:
 				FlowListName = input.ReadString();
 				break;
-			case 74u:
-				PlotMode = input.ReadString();
-				break;
-			case 80u:
+			case 64u:
 				Async = input.ReadBool();
 				break;
-			case 96u:
-				FlowId = input.ReadInt32();
-				break;
-			case 114u:
+			case 82u:
 				if (gameCtx_ == null)
 				{
 					GameCtx = new GameCtxPb();
 				}
 				input.ReadMessage((IMessage)(object)GameCtx);
 				break;
-			case 120u:
-				IsSkip = input.ReadBool();
+			case 88u:
+				FlowIncId = input.ReadInt64();
+				break;
+			case 106u:
+				if (plotPos_ == null)
+				{
+					PlotPos = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)PlotPos);
+				break;
+			case 112u:
+				FlowId = input.ReadInt32();
+				break;
+			case 122u:
+				PlotMode = input.ReadString();
 				break;
 			}
 		}

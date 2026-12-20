@@ -11,7 +11,7 @@ public sealed class SceneItemSequenceFrameStartRequest : IMessage<SceneItemSeque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 4;
+	public const int HostPlayerIdFieldNumber = 15;
 
 	private int hostPlayerId_;
 
@@ -19,11 +19,11 @@ public sealed class SceneItemSequenceFrameStartRequest : IMessage<SceneItemSeque
 
 	private long entityId_;
 
-	public const int SeqGuidFieldNumber = 1;
+	public const int SeqGuidFieldNumber = 13;
 
 	private string seqGuid_ = "";
 
-	public const int EventNameFieldNumber = 3;
+	public const int EventNameFieldNumber = 2;
 
 	private string eventName_ = "";
 
@@ -205,25 +205,25 @@ public sealed class SceneItemSequenceFrameStartRequest : IMessage<SceneItemSeque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SeqGuid.Length != 0)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteString(SeqGuid);
-		}
 		if (EventName.Length != 0)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)18);
 			output.WriteString(EventName);
-		}
-		if (HostPlayerId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(HostPlayerId);
 		}
 		if (EntityId != 0L)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteInt64(EntityId);
+		}
+		if (SeqGuid.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(SeqGuid);
+		}
+		if (HostPlayerId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(HostPlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class SceneItemSequenceFrameStartRequest : IMessage<SceneItemSeque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				SeqGuid = input.ReadString();
-				break;
-			case 26u:
+			case 18u:
 				EventName = input.ReadString();
-				break;
-			case 32u:
-				HostPlayerId = input.ReadInt32();
 				break;
 			case 72u:
 				EntityId = input.ReadInt64();
+				break;
+			case 106u:
+				SeqGuid = input.ReadString();
+				break;
+			case 120u:
+				HostPlayerId = input.ReadInt32();
 				break;
 			}
 		}

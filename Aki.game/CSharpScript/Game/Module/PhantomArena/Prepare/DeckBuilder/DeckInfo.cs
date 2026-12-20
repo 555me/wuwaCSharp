@@ -96,7 +96,7 @@ public class DeckInfo
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Result", eAddCardResult);
 				buffer[1] = ("CardId", cardSlot.CardId);
-				instance.Error((ELogModule)269, (ELogAuthor)44, "卡组信息深拷贝失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)272, (ELogAuthor)44, "卡组信息深拷贝失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		return deckInfo;

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Aki.Game.NewWorld.Character.Common.Component.Skill.SpecialSkill;
+using AkiClient.Game.Aki.Character.BaseCharacter;
 using UnrealEngine;
 
 public abstract class SpecialSkillBase
@@ -38,7 +40,13 @@ public abstract class SpecialSkillBase
 	{
 	}
 
-	public virtual void OnTick(float delta)
+	public void Tick(float delta)
+	{
+		TickCodeSkill(delta);
+		OnTick(delta);
+	}
+
+	protected void TickCodeSkill(float delta)
 	{
 		if (ActiveCodeSkills.Count == 0)
 		{
@@ -56,6 +64,10 @@ public abstract class SpecialSkillBase
 				codeSkillBase2.OnTick(delta, skill);
 			}
 		}
+	}
+
+	public virtual void OnTick(float delta)
+	{
 	}
 
 	public virtual void OnEnable()
@@ -201,6 +213,37 @@ public abstract class SpecialSkillBase
 	protected void RegisterCodeSkill(int skillId, CodeSkillBase codeSkill)
 	{
 		CodeSkills[skillId] = codeSkill;
+	}
+
+	public void RegisterCodeSkillsFromSkillTable()
+	{
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		BaseSkillComponent component = ((EntityComponent)SpecialSkillComponent).Entity.GetComponent<BaseSkillComponent>();
+		if (component == null)
+		{
+			return;
+		}
+		foreach (int item in component.GetAllSkillId())
+		{
+			SSkillInfo skillInfo = component.GetSkillInfo(item);
+			if ((UnrealScriptStructProxy)(object)skillInfo == (UnrealScriptStructProxy)null || skillInfo.SkillMode != TEnumAsByte<ESkillMode>.op_Implicit(ESkillMode.Code))
+			{
+				continue;
+			}
+			FName codeId = skillInfo.CodeId;
+			if (!codeId.IsNone())
+			{
+				Func<SpecialSkillBase, CodeSkillBase> codeSkillConstructor = CodeSkillDefine.GetCodeSkillConstructor(codeId);
+				if (codeSkillConstructor != null)
+				{
+					RegisterCodeSkill(item, codeSkillConstructor(this));
+				}
+			}
+		}
 	}
 
 	public bool OnCodeSkillBegin(Skill skill)

@@ -11,15 +11,15 @@ public sealed class FloroRanchSettleDataResponse : IMessage<FloroRanchSettleData
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int SettleDataFieldNumber = 4;
+	public const int SettleDataFieldNumber = 5;
 
 	private FloroRanchPlaySettleData settleData_;
 
-	public const int ShowMvpFieldNumber = 13;
+	public const int ShowMvpFieldNumber = 10;
 
 	private bool showMvp_;
 
@@ -180,18 +180,18 @@ public sealed class FloroRanchSettleDataResponse : IMessage<FloroRanchSettleData
 	{
 		if (settleData_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)SettleData);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (ShowMvp)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(ShowMvp);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,7 +269,7 @@ public sealed class FloroRanchSettleDataResponse : IMessage<FloroRanchSettleData
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 42u:
 				if (settleData_ == null)
 				{
 					SettleData = new FloroRanchPlaySettleData();
@@ -277,10 +277,10 @@ public sealed class FloroRanchSettleDataResponse : IMessage<FloroRanchSettleData
 				input.ReadMessage((IMessage)(object)SettleData);
 				break;
 			case 80u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
 				ShowMvp = input.ReadBool();
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

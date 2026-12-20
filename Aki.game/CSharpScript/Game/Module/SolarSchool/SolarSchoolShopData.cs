@@ -354,7 +354,7 @@ public sealed class SolarSchoolShopData : SolarSchoolRecordBase
 		buffer[3] = ("groupId", num);
 		buffer[4] = ("goodsIds", string.Join(",", list5));
 		buffer[5] = ("randomSeed", randomSeed);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 商店刷新", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 商店刷新", (ReadOnlySpan<(string, object)>)buffer);
 		return list4;
 	}
 

@@ -21,11 +21,6 @@ public struct ISetAlertValueType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetAlertValueType GetRootAsISetAlertValueType(ByteBuffer _bb)
 	{
 		return GetRootAsISetAlertValueType(_bb, default);
@@ -47,53 +42,5 @@ public struct ISetAlertValueType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetAlertValueType> CreateISetAlertValueType(FlatBufferBuilder builder, EValueChangeType Type = EValueChangeType.AddOrSub)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISetAlertValueType(builder);
-	}
-
-	public static void StartISetAlertValueType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EValueChangeType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISetAlertValueType> EndISetAlertValueType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetAlertValueType>(builder.EndTable());
-	}
-
-	public ISetAlertValueTypeT UnPack()
-	{
-		ISetAlertValueTypeT setAlertValueTypeT = new ISetAlertValueTypeT();
-		UnPackTo(setAlertValueTypeT);
-		return setAlertValueTypeT;
-	}
-
-	public void UnPackTo(ISetAlertValueTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISetAlertValueType> Pack(FlatBufferBuilder builder, ISetAlertValueTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetAlertValueType(builder, _o.Type);
 	}
 }

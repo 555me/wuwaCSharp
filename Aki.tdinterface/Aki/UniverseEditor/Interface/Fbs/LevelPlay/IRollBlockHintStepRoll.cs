@@ -47,11 +47,6 @@ public struct IRollBlockHintStepRoll : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRollBlockHintStepRoll GetRootAsIRollBlockHintStepRoll(ByteBuffer _bb)
 	{
 		return GetRootAsIRollBlockHintStepRoll(_bb, default);
@@ -73,67 +68,5 @@ public struct IRollBlockHintStepRoll : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRollBlockHintStepRoll> CreateIRollBlockHintStepRoll(FlatBufferBuilder builder, ERollBlockHintStepType Type = ERollBlockHintStepType.Roll, int BlockId = 0, ERollBlockLayType Direction = ERollBlockLayType.Left)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddBlockId(builder, BlockId);
-		AddDirection(builder, Direction);
-		AddType(builder, Type);
-		return EndIRollBlockHintStepRoll(builder);
-	}
-
-	public static void StartIRollBlockHintStepRoll(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERollBlockHintStepType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBlockId(FlatBufferBuilder builder, int blockId)
-	{
-		builder.AddInt(1, blockId, 0);
-	}
-
-	public static void AddDirection(FlatBufferBuilder builder, ERollBlockLayType direction)
-	{
-		builder.AddByte(2, (byte)direction, (byte)0);
-	}
-
-	public static Offset<IRollBlockHintStepRoll> EndIRollBlockHintStepRoll(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRollBlockHintStepRoll>(builder.EndTable());
-	}
-
-	public IRollBlockHintStepRollT UnPack()
-	{
-		IRollBlockHintStepRollT rollBlockHintStepRollT = new IRollBlockHintStepRollT();
-		UnPackTo(rollBlockHintStepRollT);
-		return rollBlockHintStepRollT;
-	}
-
-	public void UnPackTo(IRollBlockHintStepRollT _o)
-	{
-		_o.Type = Type;
-		_o.BlockId = BlockId;
-		_o.Direction = Direction;
-	}
-
-	public static Offset<IRollBlockHintStepRoll> Pack(FlatBufferBuilder builder, IRollBlockHintStepRollT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRollBlockHintStepRoll(builder, _o.Type, _o.BlockId, _o.Direction);
 	}
 }

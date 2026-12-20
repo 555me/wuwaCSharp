@@ -21,11 +21,6 @@ public struct IMonsterShowOnDeathConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterShowOnDeathConfig GetRootAsIMonsterShowOnDeathConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterShowOnDeathConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IMonsterShowOnDeathConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterShowOnDeathConfig> CreateIMonsterShowOnDeathConfig(FlatBufferBuilder builder, EMonsterShowOnDeathType Type = EMonsterShowOnDeathType.Effect)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMonsterShowOnDeathConfig(builder);
-	}
-
-	public static void StartIMonsterShowOnDeathConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMonsterShowOnDeathType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMonsterShowOnDeathConfig> EndIMonsterShowOnDeathConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterShowOnDeathConfig>(builder.EndTable());
-	}
-
-	public IMonsterShowOnDeathConfigT UnPack()
-	{
-		IMonsterShowOnDeathConfigT monsterShowOnDeathConfigT = new IMonsterShowOnDeathConfigT();
-		UnPackTo(monsterShowOnDeathConfigT);
-		return monsterShowOnDeathConfigT;
-	}
-
-	public void UnPackTo(IMonsterShowOnDeathConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMonsterShowOnDeathConfig> Pack(FlatBufferBuilder builder, IMonsterShowOnDeathConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterShowOnDeathConfig(builder, _o.Type);
 	}
 }

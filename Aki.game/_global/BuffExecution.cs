@@ -147,7 +147,7 @@ public abstract class BuffExecution : BuffEffectBase
 		BuffEffectExecutePush val = new BuffEffectExecutePush();
 		val.HandleId = Buff.Handle;
 		val.Index = Index;
-		CombatNet.Instance.Send((EPushMessageId)18599, exactOwnerEntity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)22857, exactOwnerEntity, (IMessage)(object)val);
 	}
 
 	protected void PostExecuted()

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Aki.Protocol;
 using Aki.TDConfigMgr.Action;
@@ -28,6 +29,10 @@ public class CharacterFlowComponent : EntityComponent
 	protected FlowTriggerRange FlowRange = new FlowTriggerRange();
 
 	protected readonly Vector StaticFlowRangePosition = Vector.Create();
+
+	internal CharacterFlowLogic? MultiFlowMasterLogic;
+
+	public bool IsInsertPlaying => FlowLogic?.IsInsertPlaying ?? false;
 
 	public override bool NeedClearInternal => true;
 
@@ -156,7 +161,7 @@ public class CharacterFlowComponent : EntityComponent
 		}
 	}
 
-	protected virtual bool CheckCondition()
+	protected virtual bool CheckCondition(bool ignoreFlowSource = false)
 	{
 		if (FlowData == null)
 		{
@@ -166,7 +171,7 @@ public class CharacterFlowComponent : EntityComponent
 		{
 			return false;
 		}
-		if (!FlowLogic.HasValidFlow() && !IsPlayDynamicFlow)
+		if (!ignoreFlowSource && !FlowLogic.HasValidFlow() && !IsPlayDynamicFlow && !FlowLogic.IsInsertPlaying)
 		{
 			return false;
 		}
@@ -232,6 +237,7 @@ public class CharacterFlowComponent : EntityComponent
 	public virtual void RemoveFlowActions()
 	{
 		FlowLogic?.HideDialogueText();
+		FlowLogic?.ClearAudio();
 	}
 
 	public void ResetFlowPlayCoolDownTime()
@@ -260,9 +266,57 @@ public class CharacterFlowComponent : EntityComponent
 		return FlowLogic?.IsShowDialogue() ?? false;
 	}
 
+	public bool PlayInsertBubble(string textKey)
+	{
+		int num = ActorComp?.CreatureData.GetPbDataId() ?? 0;
+		if (FlowLogic == null)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("PbDataId", num);
+			buffer[1] = ("TextKey", textKey);
+			instance.Warn((ELogModule)189, (ELogAuthor)27, "[插播冒泡] 实体未配置冒泡组件 BubbleComponent，无法播放", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		if (!CheckCondition(ignoreFlowSource: true))
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("PbDataId", num);
+			buffer2[1] = ("TextKey", textKey);
+			instance2.Info((ELogModule)189, (ELogAuthor)27, "[插播冒泡] 实体当前不满足冒泡播放条件，丢弃", (ReadOnlySpan<(string, object)>)buffer2);
+			return false;
+		}
+		if (IsRangeFollowEntity)
+		{
+			FlowRange.UpdatePosition(ActorComp.ActorLocationProxy);
+		}
+		Vector actorLocationProxy = Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy;
+		if (!FlowRange.IsInRangeOuter(actorLocationProxy))
+		{
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+			buffer3[0] = ("PbDataId", num);
+			buffer3[1] = ("TextKey", textKey);
+			instance3.Info((ELogModule)189, (ELogAuthor)27, "[插播冒泡] 玩家不在冒泡触发范围内，丢弃", (ReadOnlySpan<(string, object)>)buffer3);
+			return false;
+		}
+		FlowLogic.PlayInsertTalk(textKey);
+		Log instance4 = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
+		buffer4[0] = ("PbDataId", num);
+		buffer4[1] = ("TextKey", textKey);
+		instance4.Info((ELogModule)189, (ELogAuthor)27, "[插播冒泡] 播放", (ReadOnlySpan<(string, object)>)buffer4);
+		return true;
+	}
+
 	public void PlayDynamicFlowBegin(CharacterDynamicFlowData flowData)
 	{
-		ForceStopFlow();
+		bool isInsertPlaying = IsInsertPlaying;
+		if (!isInsertPlaying)
+		{
+			ForceStopFlow();
+		}
 		IsPlayDynamicFlow = true;
 		AddPlayBubble? bubbleData = flowData.BubbleData;
 		IsRangeFollowEntity = ((bubbleData != null) ? bubbleData.IsRangeFollowEntity : ((bool?)null)) == true;
@@ -273,14 +327,20 @@ public class CharacterFlowComponent : EntityComponent
 		float? leaveRange = ((bubbleData3 != null) ? bubbleData3.LeaveRadius : ((float?)null));
 		AddPlayBubble? bubbleData4 = flowData.BubbleData;
 		InitFlowLogicRange(enterRange, leaveRange, (bubbleData4 != null) ? bubbleData4.TriggerCylinderConfig : null);
-		ResetFlowPlayCoolDownTime();
+		if (!isInsertPlaying)
+		{
+			ResetFlowPlayCoolDownTime();
+		}
 	}
 
 	public void PlayDynamicFlowEnd()
 	{
 		if (IsPlayDynamicFlow)
 		{
-			ForceStopFlow();
+			if (!IsInsertPlaying)
+			{
+				ForceStopFlow();
+			}
 			IsPlayDynamicFlow = false;
 			BubbleComponent? flowData = FlowData;
 			IsRangeFollowEntity = ((flowData != null) ? flowData.IsRangeFollowEntity : ((bool?)null)) == true;
@@ -346,6 +406,14 @@ public class CharacterFlowComponent : EntityComponent
 			return false;
 		}
 		if (characterFlowComponent.StaticFlowRangePosition != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)StaticFlowRangePosition), "StaticFlowRangePosition"))
+		{
+			return false;
+		}
+		if (characterFlowComponent.MultiFlowMasterLogic == null)
+		{
+			MultiFlowMasterLogic = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)MultiFlowMasterLogic), "MultiFlowMasterLogic"))
 		{
 			return false;
 		}

@@ -11,7 +11,7 @@ public sealed class CombatMessagePostInfoRequest : IMessage<CombatMessagePostInf
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PostIdFieldNumber = 15;
+	public const int PostIdFieldNumber = 11;
 
 	private ByteString postId_ = ByteString.Empty;
 
@@ -126,7 +126,7 @@ public sealed class CombatMessagePostInfoRequest : IMessage<CombatMessagePostInf
 	{
 		if (PostId.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)90);
 			output.WriteBytes(PostId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CombatMessagePostInfoRequest : IMessage<CombatMessagePostInf
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

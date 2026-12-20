@@ -13,13 +13,13 @@ public sealed class FormationResponse : IMessage<FormationResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FormationFieldNumber = 4;
+	public const int FormationFieldNumber = 6;
 
-	private static readonly FieldCodec<Formation> _repeated_formation_codec = FieldCodec.ForMessage<Formation>(34u, Aki.Protocol.Formation.Parser);
+	private static readonly FieldCodec<Formation> _repeated_formation_codec = FieldCodec.ForMessage<Formation>(50u, Aki.Protocol.Formation.Parser);
 
 	private readonly RepeatedField<Formation> formation_ = new RepeatedField<Formation>();
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
@@ -142,12 +142,12 @@ public sealed class FormationResponse : IMessage<FormationResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		formation_.WriteTo(ref output, _repeated_formation_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
-		formation_.WriteTo(ref output, _repeated_formation_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class FormationResponse : IMessage<FormationResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 34u:
+			case 50u:
 				formation_.AddEntriesFrom(ref input, _repeated_formation_codec);
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

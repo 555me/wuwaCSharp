@@ -34,11 +34,6 @@ public struct IBuyGoods : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBuyGoods GetRootAsIBuyGoods(ByteBuffer _bb)
 	{
 		return GetRootAsIBuyGoods(_bb, default);
@@ -60,60 +55,5 @@ public struct IBuyGoods : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBuyGoods> CreateIBuyGoods(FlatBufferBuilder builder, ESystemFunction Type = ESystemFunction.BuyGoods, int GoodsId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddGoodsId(builder, GoodsId);
-		AddType(builder, Type);
-		return EndIBuyGoods(builder);
-	}
-
-	public static void StartIBuyGoods(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemFunction type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddGoodsId(FlatBufferBuilder builder, int goodsId)
-	{
-		builder.AddInt(1, goodsId, 0);
-	}
-
-	public static Offset<IBuyGoods> EndIBuyGoods(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBuyGoods>(builder.EndTable());
-	}
-
-	public IBuyGoodsT UnPack()
-	{
-		IBuyGoodsT buyGoodsT = new IBuyGoodsT();
-		UnPackTo(buyGoodsT);
-		return buyGoodsT;
-	}
-
-	public void UnPackTo(IBuyGoodsT _o)
-	{
-		_o.Type = Type;
-		_o.GoodsId = GoodsId;
-	}
-
-	public static Offset<IBuyGoods> Pack(FlatBufferBuilder builder, IBuyGoodsT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBuyGoods(builder, _o.Type, _o.GoodsId);
 	}
 }

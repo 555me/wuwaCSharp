@@ -11,15 +11,15 @@ public sealed class RoverRogueLootChangeRequest : IMessage<RoverRogueLootChangeR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int IncIdFieldNumber = 15;
+	public const int IncIdFieldNumber = 9;
 
 	private int incId_;
 
-	public const int LootIdFieldNumber = 13;
+	public const int LootIdFieldNumber = 4;
 
 	private int lootId_;
 
@@ -178,20 +178,20 @@ public sealed class RoverRogueLootChangeRequest : IMessage<RoverRogueLootChangeR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ActivityId);
-		}
 		if (LootId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(LootId);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(IncId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoverRogueLootChangeRequest : IMessage<RoverRogueLootChangeR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 104u:
+			case 32u:
 				LootId = input.ReadInt32();
 				break;
-			case 120u:
+			case 72u:
 				IncId = input.ReadInt32();
+				break;
+			case 96u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

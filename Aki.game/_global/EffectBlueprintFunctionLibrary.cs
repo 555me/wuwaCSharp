@@ -269,7 +269,7 @@ public class EffectBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		val.MaterialInfo = new MaterialInfo();
 		val.MaterialInfo.AssetName = materialDataPath;
 		val.MaterialInfo.IsGroup = isGroup;
-		CombatNet.Instance.Send((EPushMessageId)27552, (Entity)(object)worldEntity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)21370, (Entity)(object)worldEntity, (IMessage)(object)val);
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -396,7 +396,7 @@ public class EffectBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Path", assetPath);
 				buffer[1] = ("actor", actor);
-				instance.Error((ELogModule)75, (ELogAuthor)26, "ChangeMaterialTextures失败，因为asset无效", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)26, "ChangeMaterialTextures失败，因为asset无效", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

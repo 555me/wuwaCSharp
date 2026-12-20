@@ -9,6 +9,8 @@ public class EnterMovieModeParams : IEnterMovieModeParams
 
 	public IMovieCameraConfig? MovieCameraConfig { get; set; }
 
+	public EntityHandle? FollowTarget { get; set; }
+
 	public float? DelayDuration { get; set; }
 
 	public bool? IsEnableEsc { get; set; }

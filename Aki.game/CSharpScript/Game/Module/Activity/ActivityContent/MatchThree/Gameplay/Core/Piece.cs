@@ -32,7 +32,7 @@ public class Piece
 				return ref States[i];
 			}
 		}
-		Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "StateOf: 组件不在本棋子上", new ReadOnlySpan<(string, object)>(("Type", (object)(int)Type)));
+		Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "StateOf: 组件不在本棋子上", new ReadOnlySpan<(string, object)>(("Type", (object)(int)Type)));
 		Missing = default;
 		return ref Missing;
 	}

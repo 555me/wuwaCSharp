@@ -13,9 +13,9 @@ public sealed class PayShopConditionFinishNotify : IMessage<PayShopConditionFini
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemsFieldNumber = 5;
+	public const int ItemsFieldNumber = 1;
 
-	private static readonly FieldCodec<PayShopItem> _repeated_items_codec = FieldCodec.ForMessage<PayShopItem>(42u, PayShopItem.Parser);
+	private static readonly FieldCodec<PayShopItem> _repeated_items_codec = FieldCodec.ForMessage<PayShopItem>(10u, PayShopItem.Parser);
 
 	private readonly RepeatedField<PayShopItem> items_ = new RepeatedField<PayShopItem>();
 
@@ -160,7 +160,7 @@ public sealed class PayShopConditionFinishNotify : IMessage<PayShopConditionFini
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

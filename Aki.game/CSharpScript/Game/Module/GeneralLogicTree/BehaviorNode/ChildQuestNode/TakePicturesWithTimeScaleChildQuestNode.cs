@@ -34,6 +34,8 @@ public class TakePicturesWithTimeScaleChildQuestNode : TickBehaviorNode
 
 	private bool IsPhotographViewOpen;
 
+	private ExploreHighlightRequestHandle HighlightRequestHandle;
+
 	public TakePicturesWithTimeScaleChildQuestNode(int nodeId)
 		: base(nodeId)
 	{
@@ -169,11 +171,12 @@ public class TakePicturesWithTimeScaleChildQuestNode : TickBehaviorNode
 		{
 			if (isHighLight)
 			{
-				characterExploreComponent.ShowHighlightExploreSkill(1029, -1f, false, "系统.活动.拍照活动.时停技能高亮");
+				HighlightRequestHandle = characterExploreComponent.RequestExploreSkillHighlight(ExploreHighlightRequestSourceContext.Gameplay(), 1029, -1f, needRevertSkill: false, "系统.活动.拍照活动.时停技能高亮");
 			}
-			else
+			else if (HighlightRequestHandle.IsValid)
 			{
-				characterExploreComponent.HideHighlightExploreSkill();
+				characterExploreComponent.CancelExploreHighlightRequest(HighlightRequestHandle);
+				HighlightRequestHandle = ExploreHighlightRequestHandle.Invalid;
 			}
 		}
 	}

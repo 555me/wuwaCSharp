@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct PropRewardConf : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, int>? TipsCache;
+	private Dictionary<string, int>? TipsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -163,13 +162,7 @@ public struct PropRewardConf : IFlatbufferObject
 	{
 		if (TipsCache == null)
 		{
-			TipsCache = TipsIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			TipsCache = TipsIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, int> GetTipsFrozenDict()
-	{
-		EnsureTipsCacheIfNeeded();
-		return TipsCache;
 	}
 }

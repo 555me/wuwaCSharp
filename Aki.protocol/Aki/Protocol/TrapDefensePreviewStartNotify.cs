@@ -13,19 +13,19 @@ public sealed class TrapDefensePreviewStartNotify : IMessage<TrapDefensePreviewS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsShopAppearFieldNumber = 10;
+	public const int IsShopAppearFieldNumber = 1;
 
 	private bool isShopAppear_;
 
-	public const int MonsterEnhancedTipTextFieldNumber = 1;
+	public const int MonsterEnhancedTipTextFieldNumber = 14;
 
 	private static readonly string MonsterEnhancedTipTextDefaultValue = "";
 
 	private string monsterEnhancedTipText_;
 
-	public const int MonsterRoutesPreviewInfoFieldNumber = 7;
+	public const int MonsterRoutesPreviewInfoFieldNumber = 3;
 
-	private static readonly Codec<int, TrapDefenseMonsterPbGroup> _map_monsterRoutesPreviewInfo_codec = new Codec<int, TrapDefenseMonsterPbGroup>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<TrapDefenseMonsterPbGroup>(18u, TrapDefenseMonsterPbGroup.Parser), 58u);
+	private static readonly Codec<int, TrapDefenseMonsterPbGroup> _map_monsterRoutesPreviewInfo_codec = new Codec<int, TrapDefenseMonsterPbGroup>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<TrapDefenseMonsterPbGroup>(18u, TrapDefenseMonsterPbGroup.Parser), 26u);
 
 	private readonly MapField<int, TrapDefenseMonsterPbGroup> monsterRoutesPreviewInfo_ = new MapField<int, TrapDefenseMonsterPbGroup>();
 
@@ -182,16 +182,16 @@ public sealed class TrapDefensePreviewStartNotify : IMessage<TrapDefensePreviewS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HasMonsterEnhancedTipText)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteString(MonsterEnhancedTipText);
-		}
-		monsterRoutesPreviewInfo_.WriteTo(ref output, _map_monsterRoutesPreviewInfo_codec);
 		if (IsShopAppear)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsShopAppear);
+		}
+		monsterRoutesPreviewInfo_.WriteTo(ref output, _map_monsterRoutesPreviewInfo_codec);
+		if (HasMonsterEnhancedTipText)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteString(MonsterEnhancedTipText);
 		}
 		if (_unknownFields != null)
 		{
@@ -258,14 +258,14 @@ public sealed class TrapDefensePreviewStartNotify : IMessage<TrapDefensePreviewS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				MonsterEnhancedTipText = input.ReadString();
+			case 8u:
+				IsShopAppear = input.ReadBool();
 				break;
-			case 58u:
+			case 26u:
 				monsterRoutesPreviewInfo_.AddEntriesFrom(ref input, _map_monsterRoutesPreviewInfo_codec);
 				break;
-			case 80u:
-				IsShopAppear = input.ReadBool();
+			case 114u:
+				MonsterEnhancedTipText = input.ReadString();
 				break;
 			}
 		}

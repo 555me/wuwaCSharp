@@ -13,13 +13,13 @@ public sealed class SummonEntityNotify : IMessage<SummonEntityNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SummonerIdFieldNumber = 3;
+	public const int SummonerIdFieldNumber = 14;
 
 	private long summonerId_;
 
-	public const int SummonIdsFieldNumber = 14;
+	public const int SummonIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<long> _repeated_summonIds_codec = FieldCodec.ForInt64(114u);
+	private static readonly FieldCodec<long> _repeated_summonIds_codec = FieldCodec.ForInt64(42u);
 
 	private readonly RepeatedField<long> summonIds_ = new RepeatedField<long>();
 
@@ -142,12 +142,12 @@ public sealed class SummonEntityNotify : IMessage<SummonEntityNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		summonIds_.WriteTo(ref output, _repeated_summonIds_codec);
 		if (SummonerId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(SummonerId);
 		}
-		summonIds_.WriteTo(ref output, _repeated_summonIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class SummonEntityNotify : IMessage<SummonEntityNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SummonerId = input.ReadInt64();
+			case 40u:
+			case 42u:
+				summonIds_.AddEntriesFrom(ref input, _repeated_summonIds_codec);
 				break;
 			case 112u:
-			case 114u:
-				summonIds_.AddEntriesFrom(ref input, _repeated_summonIds_codec);
+				SummonerId = input.ReadInt64();
 				break;
 			}
 		}

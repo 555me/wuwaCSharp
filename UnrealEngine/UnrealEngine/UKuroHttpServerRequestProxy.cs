@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -10,47 +9,11 @@ namespace UnrealEngine;
 [UnrealStructLayout(256, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 256)]
 public class UKuroHttpServerRequestProxy : UObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 24)]
-	protected ref struct __Response_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FString Json;
-
-		[FieldOffset(16)]
-		public bool bSuccess;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetRequest_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FString __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 40)]
-	protected ref struct __GetHeader_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FString Key;
-
-		[FieldOffset(16)]
-		public byte OutHeader;
-
-		[FieldOffset(32)]
-		public bool __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroNetwork.KuroHttpServerRequestProxy";
 
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
-
-	private static nint __Response_NativeFunctionPtr;
-
-	private static nint __GetRequest_NativeFunctionPtr;
-
-	private static nint __GetHeader_NativeFunctionPtr;
 
 	public new static UClassStackOnlyPtr StaticClass()
 	{
@@ -67,45 +30,34 @@ public class UKuroHttpServerRequestProxy : UObject, IUnrealUObject, IUnrealObjec
 	{
 	}
 
-	[SkipLocalsInit]
 	public unsafe void Response(string Json, bool bSuccess = true)
 	{
-		__Response_FunctionParams* ptr = (__Response_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Response_NativeFunctionPtr, ptr);
-		FString.CopyFrom(&ptr->Json, Json);
-		ptr->bSuccess = bSuccess;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Response_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.DestroyStruct(__Response_NativeFunctionPtr, ptr);
+		FString Json2 = FString.AllocTemp(Json);
+		__Response_Internal(NativePtr, in Json2, bSuccess);
+		FString.NativeDestruct(&Json2);
 	}
 
-	[SkipLocalsInit]
 	public unsafe string GetRequest()
 	{
-		__GetRequest_FunctionParams* ptr = (__GetRequest_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetRequest_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetRequest_NativeFunctionPtr, ptr);
-		string result = FString.ToString(&ptr->__Result);
-		UnrealReflectionUtils.DestroyStruct(__GetRequest_NativeFunctionPtr, ptr);
+		return FString.ToStringAndDeleteNativePtr(__GetRequest_Internal(NativePtr));
+	}
+
+	public unsafe bool GetHeader(string Key, ref TArray<string>? OutHeader)
+	{
+		FString Key2 = FString.AllocTemp(Key);
+		bool result = __GetHeader_Internal(NativePtr, in Key2, (OutHeader ?? new TArray<string>()).NativePtr);
+		FString.NativeDestruct(&Key2);
 		return result;
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool GetHeader(string Key, ref TArray<string>? OutHeader)
-	{
-		__GetHeader_FunctionParams* ptr = (__GetHeader_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetHeader_NativeFunctionPtr, ptr);
-		FString.CopyFrom(&ptr->Key, Key);
-		TArray<string>? obj = OutHeader;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->OutHeader));
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetHeader_NativeFunctionPtr, ptr);
-		OutHeader?.MoveAssign((nint)(&ptr->OutHeader));
-		bool _Result = ptr->__Result;
-		UnrealReflectionUtils.DestroyStruct(__GetHeader_NativeFunctionPtr, ptr);
-		return _Result;
-	}
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Response_Internal(nint @this, in FString Json, bool bSuccess);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private unsafe static extern FString* __GetRequest_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetHeader_Internal(nint @this, in FString Key, nint OutHeader);
 
 	static UKuroHttpServerRequestProxy()
 	{

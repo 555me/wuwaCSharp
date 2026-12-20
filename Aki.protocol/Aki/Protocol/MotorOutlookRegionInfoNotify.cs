@@ -11,7 +11,7 @@ public sealed class MotorOutlookRegionInfoNotify : IMessage<MotorOutlookRegionIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorOutlookRegionFieldNumber = 5;
+	public const int MotorOutlookRegionFieldNumber = 13;
 
 	private MotorOutlookRegionPb motorOutlookRegion_;
 
@@ -126,7 +126,7 @@ public sealed class MotorOutlookRegionInfoNotify : IMessage<MotorOutlookRegionIn
 	{
 		if (motorOutlookRegion_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)MotorOutlookRegion);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MotorOutlookRegionInfoNotify : IMessage<MotorOutlookRegionIn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

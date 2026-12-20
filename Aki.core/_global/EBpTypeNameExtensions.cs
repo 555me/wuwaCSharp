@@ -18,6 +18,9 @@ public static class EBpTypeNameExtensions
 			EBpTypeName.BP_KuroDestructibleActor_Stone_C => "BP_KuroDestructibleActor_Stone_C", 
 			EBpTypeName.BP_KuroTrackTargetWhileRotate_C => "BP_KuroTrackTargetWhileRotate_C", 
 			EBpTypeName.BP_FollowShooterDeadEyeConfig_C => "BP_FollowShooterDeadEyeConfig_C", 
+			EBpTypeName.PDA_JellyfishReturnLevelConfigData_C => "PDA_JellyfishReturnLevelConfigData_C", 
+			EBpTypeName.PDA_FlowerSeaEscapeConfigData_C => "PDA_FlowerSeaEscapeConfigData_C", 
+			EBpTypeName.PDA_BubbleBarrierConfig_C => "PDA_BubbleBarrierConfig_C", 
 			EBpTypeName.BP_PhotoCameraConfig_C => "BP_PhotoCameraConfig_C", 
 			EBpTypeName.BP_KuroMotorcycleFreezeWaterComponent_C => "BP_KuroMotorcycleFreezeWaterComponent_C", 
 			EBpTypeName.BP_KuroMasterSeqEvent_C => "BP_KuroMasterSeqEvent_C", 
@@ -31,6 +34,7 @@ public static class EBpTypeNameExtensions
 			EBpTypeName.BP_WuWaGo_LandBox_C => "BP_WuWaGo_LandBox_C", 
 			EBpTypeName.BP_WuWaGo_WallBox_C => "BP_WuWaGo_WallBox_C", 
 			EBpTypeName.BP_DollGrabMachineGlobalConfig_C => "BP_DollGrabMachineGlobalConfig_C", 
+			EBpTypeName.BP_DartsGameplayConfig_C => "BP_DartsGameplayConfig_C", 
 			EBpTypeName.BP_ZoneFollowCameraController_C => "BP_ZoneFollowCameraController_C", 
 			EBpTypeName.BP_PlayerElementalCasketConfig_C => "BP_PlayerElementalCasketConfig_C", 
 			EBpTypeName.BP_GiantSystem_C => "BP_GiantSystem_C", 
@@ -97,6 +101,15 @@ public static class EBpTypeNameExtensions
 		case "BP_FollowShooterDeadEyeConfig_C":
 			value = EBpTypeName.BP_FollowShooterDeadEyeConfig_C;
 			return true;
+		case "PDA_JellyfishReturnLevelConfigData_C":
+			value = EBpTypeName.PDA_JellyfishReturnLevelConfigData_C;
+			return true;
+		case "PDA_FlowerSeaEscapeConfigData_C":
+			value = EBpTypeName.PDA_FlowerSeaEscapeConfigData_C;
+			return true;
+		case "PDA_BubbleBarrierConfig_C":
+			value = EBpTypeName.PDA_BubbleBarrierConfig_C;
+			return true;
 		case "BP_PhotoCameraConfig_C":
 			value = EBpTypeName.BP_PhotoCameraConfig_C;
 			return true;
@@ -136,6 +149,9 @@ public static class EBpTypeNameExtensions
 		case "BP_DollGrabMachineGlobalConfig_C":
 			value = EBpTypeName.BP_DollGrabMachineGlobalConfig_C;
 			return true;
+		case "BP_DartsGameplayConfig_C":
+			value = EBpTypeName.BP_DartsGameplayConfig_C;
+			return true;
 		case "BP_ZoneFollowCameraController_C":
 			value = EBpTypeName.BP_ZoneFollowCameraController_C;
 			return true;
@@ -168,18 +184,18 @@ public static class EBpTypeNameExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[33]
+		return new string[37]
 		{
 			"DataTableUtil_C", "BP_SequenceData_C", "BP_EventManager_C", "BP_GlobalGI_C", "NinjaLive_C", "SModelConfig", "BP_Fx_WayFinding_C", "BP_CloudFuBen_C", "BPL_BulletPreview_C", "BP_KuroDestructibleActor_Stone_C",
-			"BP_KuroTrackTargetWhileRotate_C", "BP_FollowShooterDeadEyeConfig_C", "BP_PhotoCameraConfig_C", "BP_KuroMotorcycleFreezeWaterComponent_C", "BP_KuroMasterSeqEvent_C", "EffectModelPostProcess_C", "PD_CharacterControllerData_C", "Bp_Tetris_C", "BP_FindSunSpiritGlobalConfig_C", "BP_Fever_Bar_C",
-			"MediaPlayForModel_Special_C", "BP_WuWaGo_C", "BP_WuWaGo_LandBox_C", "BP_WuWaGo_WallBox_C", "BP_DollGrabMachineGlobalConfig_C", "BP_ZoneFollowCameraController_C", "BP_PlayerElementalCasketConfig_C", "BP_GiantSystem_C", "ABP_GhostTitan_C", "BP_PianoGameplaySetting_C",
-			"BP_SplineScatter_C", "BP_SceneUiAnchor_C", "BP_PlayerFollowerChairConfig_C"
+			"BP_KuroTrackTargetWhileRotate_C", "BP_FollowShooterDeadEyeConfig_C", "PDA_JellyfishReturnLevelConfigData_C", "PDA_FlowerSeaEscapeConfigData_C", "PDA_BubbleBarrierConfig_C", "BP_PhotoCameraConfig_C", "BP_KuroMotorcycleFreezeWaterComponent_C", "BP_KuroMasterSeqEvent_C", "EffectModelPostProcess_C", "PD_CharacterControllerData_C",
+			"Bp_Tetris_C", "BP_FindSunSpiritGlobalConfig_C", "BP_Fever_Bar_C", "MediaPlayForModel_Special_C", "BP_WuWaGo_C", "BP_WuWaGo_LandBox_C", "BP_WuWaGo_WallBox_C", "BP_DollGrabMachineGlobalConfig_C", "BP_DartsGameplayConfig_C", "BP_ZoneFollowCameraController_C",
+			"BP_PlayerElementalCasketConfig_C", "BP_GiantSystem_C", "ABP_GhostTitan_C", "BP_PianoGameplaySetting_C", "BP_SplineScatter_C", "BP_SceneUiAnchor_C", "BP_PlayerFollowerChairConfig_C"
 		};
 	}
 
 	public static EBpTypeName[] GetValues()
 	{
-		return new EBpTypeName[33]
+		return new EBpTypeName[37]
 		{
 			EBpTypeName.DataTableUtil_C,
 			EBpTypeName.BP_SequenceData_C,
@@ -193,6 +209,9 @@ public static class EBpTypeNameExtensions
 			EBpTypeName.BP_KuroDestructibleActor_Stone_C,
 			EBpTypeName.BP_KuroTrackTargetWhileRotate_C,
 			EBpTypeName.BP_FollowShooterDeadEyeConfig_C,
+			EBpTypeName.PDA_JellyfishReturnLevelConfigData_C,
+			EBpTypeName.PDA_FlowerSeaEscapeConfigData_C,
+			EBpTypeName.PDA_BubbleBarrierConfig_C,
 			EBpTypeName.BP_PhotoCameraConfig_C,
 			EBpTypeName.BP_KuroMotorcycleFreezeWaterComponent_C,
 			EBpTypeName.BP_KuroMasterSeqEvent_C,
@@ -206,6 +225,7 @@ public static class EBpTypeNameExtensions
 			EBpTypeName.BP_WuWaGo_LandBox_C,
 			EBpTypeName.BP_WuWaGo_WallBox_C,
 			EBpTypeName.BP_DollGrabMachineGlobalConfig_C,
+			EBpTypeName.BP_DartsGameplayConfig_C,
 			EBpTypeName.BP_ZoneFollowCameraController_C,
 			EBpTypeName.BP_PlayerElementalCasketConfig_C,
 			EBpTypeName.BP_GiantSystem_C,
@@ -219,12 +239,12 @@ public static class EBpTypeNameExtensions
 
 	public static string[] GetNames()
 	{
-		return new string[33]
+		return new string[37]
 		{
 			"DataTableUtil_C", "BP_SequenceData_C", "BP_EventManager_C", "BP_GlobalGI_C", "NinjaLive_C", "SModelConfig", "BP_Fx_WayFinding_C", "BP_CloudFuBen_C", "BPL_BulletPreview", "BP_KuroDestructibleActor_Stone_C",
-			"BP_KuroTrackTargetWhileRotate_C", "BP_FollowShooterDeadEyeConfig_C", "BP_PhotoCameraConfig_C", "BP_KuroMotorcycleFreezeWaterComponent_C", "BP_KuroMasterSeqEvent_C", "EffectModelPostProcess_C", "PD_CharacterControllerData_C", "Bp_Tetris_C", "BP_FindSunSpiritGlobalConfig_C", "BP_Fever_Bar_C",
-			"MediaPlayForModel_Special_C", "BP_WuWaGo_C", "BP_WuWaGo_LandBox_C", "BP_WuWaGo_WallBox_C", "BP_DollGrabMachineGlobalConfig_C", "BP_ZoneFollowCameraController_C", "BP_PlayerElementalCasketConfig_C", "BP_GiantSystem_C", "ABP_GhostTitan_C", "BP_PianoGameplaySetting_C",
-			"BP_SplineScatter_C", "BP_SceneUiAnchor_C", "BP_PlayerFollowerChairConfig_C"
+			"BP_KuroTrackTargetWhileRotate_C", "BP_FollowShooterDeadEyeConfig_C", "PDA_JellyfishReturnLevelConfigData_C", "PDA_FlowerSeaEscapeConfigData_C", "PDA_BubbleBarrierConfig_C", "BP_PhotoCameraConfig_C", "BP_KuroMotorcycleFreezeWaterComponent_C", "BP_KuroMasterSeqEvent_C", "EffectModelPostProcess_C", "PD_CharacterControllerData_C",
+			"Bp_Tetris_C", "BP_FindSunSpiritGlobalConfig_C", "BP_Fever_Bar_C", "MediaPlayForModel_Special_C", "BP_WuWaGo_C", "BP_WuWaGo_LandBox_C", "BP_WuWaGo_WallBox_C", "BP_DollGrabMachineGlobalConfig_C", "BP_DartsGameplayConfig_C", "BP_ZoneFollowCameraController_C",
+			"BP_PlayerElementalCasketConfig_C", "BP_GiantSystem_C", "ABP_GhostTitan_C", "BP_PianoGameplaySetting_C", "BP_SplineScatter_C", "BP_SceneUiAnchor_C", "BP_PlayerFollowerChairConfig_C"
 		};
 	}
 }

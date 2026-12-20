@@ -13,37 +13,37 @@ public sealed class SlashAndTowerInfoResponse : IMessage<SlashAndTowerInfoRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int SlashLevelPlayInfosFieldNumber = 8;
+	public const int SlashLevelPlayInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<SlashLevelPlayInfo> _repeated_slashLevelPlayInfos_codec = FieldCodec.ForMessage<SlashLevelPlayInfo>(66u, SlashLevelPlayInfo.Parser);
+	private static readonly FieldCodec<SlashLevelPlayInfo> _repeated_slashLevelPlayInfos_codec = FieldCodec.ForMessage<SlashLevelPlayInfo>(26u, SlashLevelPlayInfo.Parser);
 
 	private readonly RepeatedField<SlashLevelPlayInfo> slashLevelPlayInfos_ = new RepeatedField<SlashLevelPlayInfo>();
 
-	public const int ReceivedAwardFieldNumber = 14;
+	public const int ReceivedAwardFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_receivedAward_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_receivedAward_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> receivedAward_ = new RepeatedField<int>();
 
-	public const int SeasonEndTimeFieldNumber = 12;
+	public const int SeasonEndTimeFieldNumber = 6;
 
 	private long seasonEndTime_;
 
-	public const int UpdateSeasonFieldNumber = 11;
+	public const int UpdateSeasonFieldNumber = 12;
 
 	private bool updateSeason_;
 
-	public const int ExistEndlessRecordFieldNumber = 1;
+	public const int ExistEndlessRecordFieldNumber = 7;
 
 	private bool existEndlessRecord_;
 
-	public const int BuffCacheFieldNumber = 10;
+	public const int BuffCacheFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_buffCache_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_buffCache_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> buffCache_ = new RepeatedField<int>();
 
@@ -255,29 +255,29 @@ public sealed class SlashAndTowerInfoResponse : IMessage<SlashAndTowerInfoRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		slashLevelPlayInfos_.WriteTo(ref output, _repeated_slashLevelPlayInfos_codec);
+		if (SeasonEndTime != 0L)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(SeasonEndTime);
+		}
 		if (ExistEndlessRecord)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(ExistEndlessRecord);
 		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ErrorCode);
-		}
-		slashLevelPlayInfos_.WriteTo(ref output, _repeated_slashLevelPlayInfos_codec);
+		receivedAward_.WriteTo(ref output, _repeated_receivedAward_codec);
 		buffCache_.WriteTo(ref output, _repeated_buffCache_codec);
 		if (UpdateSeason)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(UpdateSeason);
 		}
-		if (SeasonEndTime != 0L)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(SeasonEndTime);
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
 		}
-		receivedAward_.WriteTo(ref output, _repeated_receivedAward_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -363,28 +363,28 @@ public sealed class SlashAndTowerInfoResponse : IMessage<SlashAndTowerInfoRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ExistEndlessRecord = input.ReadBool();
-				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 66u:
+			case 26u:
 				slashLevelPlayInfos_.AddEntriesFrom(ref input, _repeated_slashLevelPlayInfos_codec);
 				break;
-			case 80u:
-			case 82u:
-				buffCache_.AddEntriesFrom(ref input, _repeated_buffCache_codec);
-				break;
-			case 88u:
-				UpdateSeason = input.ReadBool();
-				break;
-			case 96u:
+			case 48u:
 				SeasonEndTime = input.ReadInt64();
 				break;
-			case 112u:
-			case 114u:
+			case 56u:
+				ExistEndlessRecord = input.ReadBool();
+				break;
+			case 64u:
+			case 66u:
 				receivedAward_.AddEntriesFrom(ref input, _repeated_receivedAward_codec);
+				break;
+			case 88u:
+			case 90u:
+				buffCache_.AddEntriesFrom(ref input, _repeated_buffCache_codec);
+				break;
+			case 96u:
+				UpdateSeason = input.ReadBool();
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -44,7 +44,7 @@ public class GuessJokerAiCheckCardTask : GuessJokerTaskBase
 		}
 		if (num == -1)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, $"检查卡牌：{cardId}不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, $"检查卡牌：{cardId}不存在", default(ReadOnlySpan<(string, object)>));
 			return new List<int>();
 		}
 		int count = handCardsByPlayer.Count;
@@ -96,7 +96,7 @@ public class GuessJokerAiCheckCardTask : GuessJokerTaskBase
 				list2.Add(handCardsByPlayer[num8].Id);
 			}
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "Ai检查卡牌：" + string.Join(",", list2), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "Ai检查卡牌：" + string.Join(",", list2), default(ReadOnlySpan<(string, object)>));
 		return list2;
 	}
 }

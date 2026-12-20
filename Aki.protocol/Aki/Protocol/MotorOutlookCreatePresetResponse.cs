@@ -11,11 +11,11 @@ public sealed class MotorOutlookCreatePresetResponse : IMessage<MotorOutlookCrea
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int MotorOutlookPresetFieldNumber = 9;
+	public const int MotorOutlookPresetFieldNumber = 11;
 
 	private MotorOutlookPlayerPresetPb motorOutlookPreset_;
 
@@ -151,15 +151,15 @@ public sealed class MotorOutlookCreatePresetResponse : IMessage<MotorOutlookCrea
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (motorOutlookPreset_ != null)
-		{
-			output.WriteRawTag((byte)74);
-			output.WriteMessage((IMessage)(object)MotorOutlookPreset);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (motorOutlookPreset_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)MotorOutlookPreset);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class MotorOutlookCreatePresetResponse : IMessage<MotorOutlookCrea
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 90u:
 				if (motorOutlookPreset_ == null)
 				{
 					MotorOutlookPreset = new MotorOutlookPlayerPresetPb();
 				}
 				input.ReadMessage((IMessage)(object)MotorOutlookPreset);
-				break;
-			case 96u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

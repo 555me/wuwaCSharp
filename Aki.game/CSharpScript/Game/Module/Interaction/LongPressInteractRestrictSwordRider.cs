@@ -23,7 +23,7 @@ public static class LongPressInteractRestrictSwordRider
 		{
 			if (!IsPressingRestrictApplied)
 			{
-				Log.Instance.Info((ELogModule)130, (ELogAuthor)101, "[LongPress] 御剑长按交互-锁定玩家操作", new ReadOnlySpan<(string, object)>(("触发键", (object)triggerAction)));
+				Log.Instance.Info((ELogModule)133, (ELogAuthor)101, "[LongPress] 御剑长按交互-锁定玩家操作", new ReadOnlySpan<(string, object)>(("触发键", (object)triggerAction)));
 				OperationRestrictUtils.Instance.SetOperationRestrictByOption((SetPlayerOperationRestriction)(object)BuildPressingRestrict(triggerAction));
 				IsPressingRestrictApplied = true;
 			}
@@ -34,7 +34,7 @@ public static class LongPressInteractRestrictSwordRider
 			if (IsPressingRestrictApplied)
 			{
 				IsPressingRestrictApplied = false;
-				Log.Instance.Info((ELogModule)130, (ELogAuthor)101, "[LongPress] 御剑长按交互-解锁玩家操作", new ReadOnlySpan<(string, object)>(("触发键", (object)triggerAction)));
+				Log.Instance.Info((ELogModule)133, (ELogAuthor)101, "[LongPress] 御剑长按交互-解锁玩家操作", new ReadOnlySpan<(string, object)>(("触发键", (object)triggerAction)));
 				OperationRestrictUtils.Instance.SetOperationRestrictEnableAll();
 			}
 		}

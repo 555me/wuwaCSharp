@@ -13,9 +13,9 @@ public sealed class ForgeItemInfoUpdateNotify : IMessage<ForgeItemInfoUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ForgeInfoListFieldNumber = 13;
+	public const int ForgeInfoListFieldNumber = 6;
 
-	private static readonly FieldCodec<OneForgeInfo> _repeated_forgeInfoList_codec = FieldCodec.ForMessage<OneForgeInfo>(106u, OneForgeInfo.Parser);
+	private static readonly FieldCodec<OneForgeInfo> _repeated_forgeInfoList_codec = FieldCodec.ForMessage<OneForgeInfo>(50u, OneForgeInfo.Parser);
 
 	private readonly RepeatedField<OneForgeInfo> forgeInfoList_ = new RepeatedField<OneForgeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class ForgeItemInfoUpdateNotify : IMessage<ForgeItemInfoUpdateNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

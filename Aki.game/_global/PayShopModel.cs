@@ -134,6 +134,12 @@ public class PayShopModel : ModelBase
 				return false;
 			}
 			return Instance.GetPayShopGoods(boughtParam)?.IsSoldOut() ?? false;
+		case 5:
+			if (boughtParam < 0)
+			{
+				return false;
+			}
+			return PayGiftModel.Instance.GetPayShopGoodsById(boughtParam)?.IsSoldOut() ?? false;
 		default:
 			return false;
 		}
@@ -216,7 +222,15 @@ public class PayShopModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ShopId", id);
 		buffer[1] = ("goodsLength", hashSet.Count);
-		instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 刷新商城数据", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 刷新商城数据", (ReadOnlySpan<(string, object)>)buffer);
+	}
+
+	public void RefreshPayShopGoodsList(IEnumerable<PayShopItem> goodsInfoList)
+	{
+		foreach (PayShopItem goodsInfo in goodsInfoList)
+		{
+			RefreshPayShopGoods(goodsInfo);
+		}
 	}
 
 	protected void RefreshPayShopGoods(PayShopItem goodsInfo)
@@ -956,13 +970,13 @@ public class PayShopModel : ModelBase
 		PayPackageData payGiftDataById = PayGiftModel.Instance.GetPayGiftDataById(consoleExtraPerformancePayGiftId);
 		if (payGiftDataById == null)
 		{
-			Log.Instance.Error((ELogModule)65, (ELogAuthor)28, "[ConsoleExtraPayGift] payGiftData missing, fallback to normal flow", new ReadOnlySpan<(string, object)>(("payGiftId", (object)consoleExtraPerformancePayGiftId)));
+			Log.Instance.Error((ELogModule)67, (ELogAuthor)28, "[ConsoleExtraPayGift] payGiftData missing, fallback to normal flow", new ReadOnlySpan<(string, object)>(("payGiftId", (object)consoleExtraPerformancePayGiftId)));
 			return null;
 		}
 		List<RewardItemData> list = BuildPayGiftPreviewItemList(payGiftDataById);
 		if (list.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)65, (ELogAuthor)28, "[ConsoleExtraPayGift] preview items empty, fallback", new ReadOnlySpan<(string, object)>(("payGiftId", (object)consoleExtraPerformancePayGiftId)));
+			Log.Instance.Warn((ELogModule)67, (ELogAuthor)28, "[ConsoleExtraPayGift] preview items empty, fallback", new ReadOnlySpan<(string, object)>(("payGiftId", (object)consoleExtraPerformancePayGiftId)));
 			return null;
 		}
 		int configId = list[0].ConfigId;

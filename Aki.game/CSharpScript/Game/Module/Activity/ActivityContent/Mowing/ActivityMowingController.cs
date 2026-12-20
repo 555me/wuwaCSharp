@@ -23,16 +23,16 @@ public class ActivityMowingController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23843, (Action<IMessage, CallbackStatus>)OnHarvestActivityPointNotify);
-		Net.Instance.Register((ENotifyMessageId)22145, (Action<IMessage, CallbackStatus>)OnHarvestActivityLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)22031, (Action<IMessage, CallbackStatus>)OnHarvestActivityResultNotify);
+		Net.Instance.Register((ENotifyMessageId)26324, (Action<IMessage, CallbackStatus>)OnHarvestActivityPointNotify);
+		Net.Instance.Register((ENotifyMessageId)27539, (Action<IMessage, CallbackStatus>)OnHarvestActivityLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)19102, (Action<IMessage, CallbackStatus>)OnHarvestActivityResultNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23843);
-		Net.Instance.UnRegister((ENotifyMessageId)22145);
-		Net.Instance.UnRegister((ENotifyMessageId)22031);
+		Net.Instance.UnRegister((ENotifyMessageId)26324);
+		Net.Instance.UnRegister((ENotifyMessageId)27539);
+		Net.Instance.UnRegister((ENotifyMessageId)19102);
 	}
 
 	protected override void OnAddEvents()
@@ -115,7 +115,7 @@ public class ActivityMowingController : ActivityControllerBase
 		HarvestActivityPointRequest val = HarvestActivityPointRequest.Create();
 		val.ActivityId = activityId;
 		val.Id = rewardUid;
-		Net.Instance.Call((ERequestMessageId)15260, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16276, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -124,7 +124,7 @@ public class ActivityMowingController : ActivityControllerBase
 			HarvestActivityPointResponse val2 = (HarvestActivityPointResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26658);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15984);
 			}
 			else
 			{
@@ -145,7 +145,7 @@ public class ActivityMowingController : ActivityControllerBase
 		HarvestActivityLevelRequest val = HarvestActivityLevelRequest.Create();
 		val.ActivityId = activityId;
 		val.InstId = instanceId;
-		Net.Instance.Call((ERequestMessageId)27602, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21824, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -154,7 +154,7 @@ public class ActivityMowingController : ActivityControllerBase
 			HarvestActivityLevelResponse val2 = (HarvestActivityLevelResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23959);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17307);
 			}
 			else
 			{
@@ -175,7 +175,7 @@ public class ActivityMowingController : ActivityControllerBase
 		HarvestActivityLevelDiffRequest val = HarvestActivityLevelDiffRequest.Create();
 		val.ActivityId = activityId;
 		val.Diff = diff;
-		Net.Instance.Call((ERequestMessageId)16220, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19270, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -184,7 +184,7 @@ public class ActivityMowingController : ActivityControllerBase
 			HarvestActivityLevelDiffResponse val2 = (HarvestActivityLevelDiffResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28299);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20441);
 			}
 			ActivityMowingData activityMowingData = ActivityModel.Instance.GetActivityById(activityId) as ActivityMowingData;
 			if (activityMowingData?.MowingLevelInfoDict != null)
@@ -237,7 +237,7 @@ public class ActivityMowingController : ActivityControllerBase
 		bool flag = (int)val.ErrorCode > 0;
 		if (flag)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 22031);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 19102);
 		}
 		RewardExploreConfirmButtonData item = new RewardExploreConfirmButtonData
 		{
@@ -284,7 +284,7 @@ public class ActivityMowingController : ActivityControllerBase
 	public void RequestExitDungeon()
 	{
 		HarvestActivityResultRequest val = HarvestActivityResultRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22854, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27735, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)

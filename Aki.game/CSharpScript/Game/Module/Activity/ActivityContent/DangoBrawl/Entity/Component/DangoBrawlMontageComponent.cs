@@ -138,7 +138,7 @@ public class DangoBrawlMontageComponent : ActivityGameplayComponentBase<IDangoBr
 		//IL_0302: Unknown result type (might be due to invalid IL or missing references)
 		if (IsDisposed)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlMontageComponent 已 End，禁止 LoadAsync", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlMontageComponent 已 End，禁止 LoadAsync", default(ReadOnlySpan<(string, object)>));
 			return UniTask.CompletedTask;
 		}
 		if (LoadSource != null)
@@ -243,7 +243,7 @@ public class DangoBrawlMontageComponent : ActivityGameplayComponentBase<IDangoBr
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("state", state);
 						buffer[1] = ("path", path);
-						instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlMontageComponent 加载蒙太奇失败", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlMontageComponent 加载蒙太奇失败", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{
@@ -281,7 +281,7 @@ public class DangoBrawlMontageComponent : ActivityGameplayComponentBase<IDangoBr
 		}
 		if (!MontageMap.TryGetValue(state, out UAnimMontage value))
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlMontageComponent 播放失败：未加载该状态的蒙太奇", new ReadOnlySpan<(string, object)>(("state", (object)state)));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlMontageComponent 播放失败：未加载该状态的蒙太奇", new ReadOnlySpan<(string, object)>(("state", (object)state)));
 			return;
 		}
 		if (state == EDangoBrawlMontageState.AttackStart)

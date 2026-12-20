@@ -11,15 +11,15 @@ public sealed class TetrisFinishRequest : IMessage<TetrisFinishRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 9;
+	public const int HostPlayerIdFieldNumber = 10;
 
 	private int hostPlayerId_;
 
-	public const int EntityIdFieldNumber = 7;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int ScoreFieldNumber = 10;
+	public const int ScoreFieldNumber = 12;
 
 	private int score_;
 
@@ -180,17 +180,17 @@ public sealed class TetrisFinishRequest : IMessage<TetrisFinishRequest>, IMessag
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
 		}
 		if (HostPlayerId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(HostPlayerId);
 		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Score);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class TetrisFinishRequest : IMessage<TetrisFinishRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				EntityId = input.ReadInt64();
 				break;
-			case 72u:
+			case 80u:
 				HostPlayerId = input.ReadInt32();
 				break;
-			case 80u:
+			case 96u:
 				Score = input.ReadInt32();
 				break;
 			}

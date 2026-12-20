@@ -11,11 +11,11 @@ public sealed class EntityEquipChangeNotify : IMessage<EntityEquipChangeNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int EquipComponentFieldNumber = 7;
+	public const int EquipComponentFieldNumber = 3;
 
 	private EquipComponentPb equipComponent_;
 
@@ -153,12 +153,12 @@ public sealed class EntityEquipChangeNotify : IMessage<EntityEquipChangeNotify>,
 	{
 		if (equipComponent_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)EquipComponent);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class EntityEquipChangeNotify : IMessage<EntityEquipChangeNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 26u:
 				if (equipComponent_ == null)
 				{
 					EquipComponent = new EquipComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)EquipComponent);
 				break;
-			case 88u:
+			case 56u:
 				EntityId = input.ReadInt64();
 				break;
 			}

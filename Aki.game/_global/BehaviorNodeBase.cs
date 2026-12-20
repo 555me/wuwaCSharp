@@ -165,12 +165,16 @@ public abstract class BehaviorNodeBase(int nodeId) : BehaviorTreeTagContainer
 		}
 	}
 
-	public void UpdateProgress(ChildQuestNodeProgress? progress)
+	public void UpdateProgress(ChildQuestNodeProgress? progress, ENodeStatusUpdateReason reason = ENodeStatusUpdateReason.ServerUpdateNodeStatus)
 	{
 		if (progress != null && OnUpdateProgress(progress))
 		{
 			EventSystem.Instance.Emit<GeneralContext, ChildQuestNodeProgress>(EEventName.OnLogicTreeNodeProgressChange, Context, progress);
 			EventSystem.Instance.EmitWithTarget<GeneralContext, ChildQuestNodeProgress>(Blackboard, EEventName.OnLogicTreeNodeProgressChange, Context, progress);
+			if (reason == ENodeStatusUpdateReason.ServerUpdateNodeStatus)
+			{
+				EventSystem.Instance.Emit<GeneralContext, ChildQuestNodeProgress>(EEventName.OnLogicTreeNodeProgressServerUpdate, Context, progress);
+			}
 		}
 	}
 

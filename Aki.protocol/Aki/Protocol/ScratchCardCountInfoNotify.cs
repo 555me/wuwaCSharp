@@ -13,9 +13,9 @@ public sealed class ScratchCardCountInfoNotify : IMessage<ScratchCardCountInfoNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ScratchTimeInfosFieldNumber = 11;
+	public const int ScratchTimeInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<ScratchCardTimeInfo> _repeated_scratchTimeInfos_codec = FieldCodec.ForMessage<ScratchCardTimeInfo>(90u, ScratchCardTimeInfo.Parser);
+	private static readonly FieldCodec<ScratchCardTimeInfo> _repeated_scratchTimeInfos_codec = FieldCodec.ForMessage<ScratchCardTimeInfo>(74u, ScratchCardTimeInfo.Parser);
 
 	private readonly RepeatedField<ScratchCardTimeInfo> scratchTimeInfos_ = new RepeatedField<ScratchCardTimeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class ScratchCardCountInfoNotify : IMessage<ScratchCardCountInfoNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

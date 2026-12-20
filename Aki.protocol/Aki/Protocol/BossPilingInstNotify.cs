@@ -13,13 +13,13 @@ public sealed class BossPilingInstNotify : IMessage<BossPilingInstNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BossPilingLevelIdFieldNumber = 12;
+	public const int BossPilingLevelIdFieldNumber = 8;
 
 	private int bossPilingLevelId_;
 
-	public const int BossPilingBuffsFieldNumber = 1;
+	public const int BossPilingBuffsFieldNumber = 4;
 
-	private static readonly Codec<int, int> _map_bossPilingBuffs_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
+	private static readonly Codec<int, int> _map_bossPilingBuffs_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 34u);
 
 	private readonly MapField<int, int> bossPilingBuffs_ = new MapField<int, int>();
 
@@ -145,7 +145,7 @@ public sealed class BossPilingInstNotify : IMessage<BossPilingInstNotify>, IMess
 		bossPilingBuffs_.WriteTo(ref output, _map_bossPilingBuffs_codec);
 		if (BossPilingLevelId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(BossPilingLevelId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class BossPilingInstNotify : IMessage<BossPilingInstNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 34u:
 				bossPilingBuffs_.AddEntriesFrom(ref input, _map_bossPilingBuffs_codec);
 				break;
-			case 96u:
+			case 64u:
 				BossPilingLevelId = input.ReadInt32();
 				break;
 			}

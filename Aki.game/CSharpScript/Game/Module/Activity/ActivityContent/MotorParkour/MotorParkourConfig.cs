@@ -36,7 +36,7 @@ public class MotorParkourConfig : ConfigBase
 		Nullable config = ConfigMotorParkourRecordById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "摩托跑酷记录配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "摩托跑酷记录配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -47,7 +47,7 @@ public class MotorParkourConfig : ConfigBase
 		Nullable config = ConfigMotorParkourNPCById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "摩托跑酷npc配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "摩托跑酷npc配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -58,7 +58,7 @@ public class MotorParkourConfig : ConfigBase
 		Nullable config = ConfigMotorParkourRankById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "摩托跑酷排名配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "摩托跑酷排名配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;

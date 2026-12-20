@@ -31,25 +31,35 @@ public class ItemMaterialActorController : ItemMaterialControllerBase
 		return false;
 	}
 
-	public ItemMaterialActorController(AActor actor, ItemMaterialControllerActorData data)
+	public ItemMaterialActorController(AActor actor, ItemMaterialControllerActorData data, UPrimitiveComponent? targetComponent = null)
 	{
 		LifeTimeController = new EffectLifeTimeController(data.StartTime, data.LoopTime, data.EndTime, EEffectLifeTimeType.Auto, Destroy);
 		Actor = actor;
 		Data = data;
-		ForEachComponent(Actor, (UPrimitiveComponent component) =>
+		if (targetComponent != null)
 		{
-			if (CheckMaterial(component))
+			if (CheckMaterial(targetComponent))
 			{
-				CachedComponentMaterials(component);
+				CachedComponentMaterials(targetComponent);
 			}
-		});
-		ForEachDecalComponent(Actor, (UDecalComponent decalcomponent) =>
+		}
+		else
 		{
-			if (CheckDecalMaterial(decalcomponent))
+			ForEachComponent(Actor, (UPrimitiveComponent component) =>
 			{
-				CachedDecalComponentMaterials(decalcomponent);
-			}
-		});
+				if (CheckMaterial(component))
+				{
+					CachedComponentMaterials(component);
+				}
+			});
+			ForEachDecalComponent(Actor, (UDecalComponent decalcomponent) =>
+			{
+				if (CheckDecalMaterial(decalcomponent))
+				{
+					CachedDecalComponentMaterials(decalcomponent);
+				}
+			});
+		}
 		CollectParameter();
 		Play();
 	}

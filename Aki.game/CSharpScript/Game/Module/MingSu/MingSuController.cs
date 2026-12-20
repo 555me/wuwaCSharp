@@ -50,7 +50,7 @@ public class MingSuController : UiControllerBase
 				{
 					DarkCoastInfoRequest val = DarkCoastInfoRequest.Create();
 					val.DragonPoolId = 3;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20643, (IMessage)(object)val, UiDefine.UI_REQUEST_TIMEOUT).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20529, (IMessage)(object)val, UiDefine.UI_REQUEST_TIMEOUT).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -134,7 +134,7 @@ public class MingSuController : UiControllerBase
 
 	private static void OnAntiqueShopUpgradeSequenceFinished()
 	{
-		Log.Instance.Info((ELogModule)58, (ELogAuthor)59, "[CollectionItemDisplay]当提交物品等级提升时,开始打开结算界面", new ReadOnlySpan<(string, object)>(("CurrentDragonPoolId", (object)MingSuModel.Instance.GetCurrentDragonPoolId())));
+		Log.Instance.Info((ELogModule)60, (ELogAuthor)59, "[CollectionItemDisplay]当提交物品等级提升时,开始打开结算界面", new ReadOnlySpan<(string, object)>(("CurrentDragonPoolId", (object)MingSuModel.Instance.GetCurrentDragonPoolId())));
 		switch (MingSuModel.Instance.GetCurrentDragonPoolId())
 		{
 		case 1:
@@ -163,7 +163,7 @@ public class MingSuController : UiControllerBase
 
 	private static void OnAntiqueShopLevelMaxSequenceFinished()
 	{
-		Log.Instance.Info((ELogModule)58, (ELogAuthor)59, "[CollectionItemDisplay]当提交物品等级升至满级时,开始打开结算界面", new ReadOnlySpan<(string, object)>(("CurrentDragonPoolId", (object)MingSuModel.Instance.GetCurrentDragonPoolId())));
+		Log.Instance.Info((ELogModule)60, (ELogAuthor)59, "[CollectionItemDisplay]当提交物品等级升至满级时,开始打开结算界面", new ReadOnlySpan<(string, object)>(("CurrentDragonPoolId", (object)MingSuModel.Instance.GetCurrentDragonPoolId())));
 		switch (MingSuModel.Instance.GetCurrentDragonPoolId())
 		{
 		case 1:
@@ -250,7 +250,7 @@ public class MingSuController : UiControllerBase
 	{
 		DragonPoolConfRequest val = DragonPoolConfRequest.Create();
 		val.DragonPoolId = dragonPoolId;
-		Net.Instance.Call((ERequestMessageId)18045, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16391, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -266,7 +266,7 @@ public class MingSuController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16385);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16770);
 				}
 			}
 		}), 0);
@@ -276,7 +276,7 @@ public class MingSuController : UiControllerBase
 	{
 		DarkCoastInfoRequest val = DarkCoastInfoRequest.Create();
 		val.DragonPoolId = dragonPoolId;
-		Net.Instance.Call((ERequestMessageId)20643, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20529, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -294,7 +294,7 @@ public class MingSuController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20081);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21349);
 				}
 			}
 		}), 0);
@@ -315,11 +315,11 @@ public class MingSuController : UiControllerBase
 
 	public static void SendHandInMingSuRequest(int dragonPoolId)
 	{
-		Log.Instance.Info((ELogModule)58, (ELogAuthor)59, "HandInMingSuRequest", new ReadOnlySpan<(string, object)>(("dragonPoolId", (object)dragonPoolId)));
+		Log.Instance.Info((ELogModule)60, (ELogAuthor)59, "HandInMingSuRequest", new ReadOnlySpan<(string, object)>(("dragonPoolId", (object)dragonPoolId)));
 		HandInMingSuRequest val = HandInMingSuRequest.Create();
 		val.DragonPoolId = dragonPoolId;
 		val.InteractEntityId = MingSuModel.Instance.CurrentInteractCreatureDataLongId.Value;
-		Net.Instance.Call((ERequestMessageId)20726, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15590, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -334,7 +334,7 @@ public class MingSuController : UiControllerBase
 				buffer[1] = ("提交数量", val2.InjectedCoreItemCount);
 				buffer[2] = ("提交后的等级", val2.Level);
 				buffer[3] = ("提交后已领取的等级", val2.LevelGains);
-				instance.Info((ELogModule)58, (ELogAuthor)59, "[CollectionItemDisplay]HandInMingSuResponse", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)60, (ELogAuthor)59, "[CollectionItemDisplay]HandInMingSuResponse", (ReadOnlySpan<(string, object)>)buffer);
 				if ((int)val2.ErrorCode == 0)
 				{
 					MingSuInstance dragonPoolInstanceById = MingSuModel.Instance.GetDragonPoolInstanceById(val2.DragonPoolId);
@@ -349,7 +349,7 @@ public class MingSuController : UiControllerBase
 						buffer2[1] = ("currentLevel", dragonPoolLevel);
 						buffer2[2] = ("newLevel", level);
 						buffer2[3] = ("maxLevel", dragonPoolMaxLevel);
-						instance2.Info((ELogModule)58, (ELogAuthor)59, "[CollectionItemDisplay]广播等级提升事件", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)60, (ELogAuthor)59, "[CollectionItemDisplay]广播等级提升事件", (ReadOnlySpan<(string, object)>)buffer2);
 						if (level >= dragonPoolMaxLevel)
 						{
 							EventSystem.Instance.Emit(EEventName.OnSubmitItemLevelMax);
@@ -370,7 +370,7 @@ public class MingSuController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25984);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29624);
 					ItemRewardController.Instance.Close();
 				}
 			}
@@ -382,7 +382,7 @@ public class MingSuController : UiControllerBase
 		MingSuHandRewardRequest val = MingSuHandRewardRequest.Create();
 		val.DragonPoolId = dragonPoolId;
 		val.InteractEntityId = MingSuModel.Instance.CurrentInteractCreatureDataLongId.Value;
-		Net.Instance.Call((ERequestMessageId)28370, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24571, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -399,7 +399,7 @@ public class MingSuController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22679);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23523);
 				}
 			}
 		}), 0);

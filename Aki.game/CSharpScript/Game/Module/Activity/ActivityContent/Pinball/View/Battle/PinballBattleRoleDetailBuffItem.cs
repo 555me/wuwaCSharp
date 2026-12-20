@@ -50,7 +50,7 @@ public class PinballBattleRoleDetailBuffItem : GridProxyAbstract<BuffView>
 		Nullable pinballBuffConfigById = PinballConfig.Instance.GetPinballBuffConfigById(data.BuffId);
 		if (!pinballBuffConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "Buff配置不存在", new ReadOnlySpan<(string, object)>(("buffId", (object)data.BuffId)));
+			Log.Instance.Error((ELogModule)330, (ELogAuthor)88, "Buff配置不存在", new ReadOnlySpan<(string, object)>(("buffId", (object)data.BuffId)));
 			return;
 		}
 		LguiUtil instance = LguiUtil.Instance;

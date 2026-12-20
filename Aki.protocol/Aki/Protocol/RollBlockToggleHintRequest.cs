@@ -11,11 +11,11 @@ public sealed class RollBlockToggleHintRequest : IMessage<RollBlockToggleHintReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 3;
+	public const int IncIdFieldNumber = 2;
 
 	private int incId_;
 
-	public const int IsOpenFieldNumber = 13;
+	public const int IsOpenFieldNumber = 1;
 
 	private bool isOpen_;
 
@@ -151,15 +151,15 @@ public sealed class RollBlockToggleHintRequest : IMessage<RollBlockToggleHintReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(IncId);
-		}
 		if (IsOpen)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsOpen);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RollBlockToggleHintRequest : IMessage<RollBlockToggleHintReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				IncId = input.ReadInt32();
-				break;
-			case 104u:
+			case 8u:
 				IsOpen = input.ReadBool();
+				break;
+			case 16u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

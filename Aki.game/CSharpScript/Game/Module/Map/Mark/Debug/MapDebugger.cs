@@ -101,9 +101,9 @@ public static class MapDebugger
 		stringBuilder14.AppendLine(ref handler);
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder15 = stringBuilder2;
-		handler = new StringBuilder.AppendInterpolatedStringHandler(11, 1, stringBuilder2);
-		handler.AppendLiteral("PrefabPath:");
-		handler.AppendFormatted(data.PrefabPath);
+		handler = new StringBuilder.AppendInterpolatedStringHandler(15, 1, stringBuilder2);
+		handler.AppendLiteral("MarkViewConfig:");
+		handler.AppendFormatted(data.MarkViewConfig);
 		stringBuilder15.AppendLine(ref handler);
 		stringBuilder2 = stringBuilder;
 		StringBuilder stringBuilder16 = stringBuilder2;

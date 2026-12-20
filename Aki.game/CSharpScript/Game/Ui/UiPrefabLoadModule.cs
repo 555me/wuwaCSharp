@@ -19,29 +19,29 @@ public class UiPrefabLoadModule
 
 		public AsyncUniTaskMethodBuilder<AActor> _003C_003Et__builder;
 
+		public string path;
+
 		public UUIItem parent;
 
 		public string memoryTag;
 
-		public string path;
-
 		public UiPrefabLoadModule _003C_003E4__this;
 
-		private int _003CresourceId_003E5__2;
+		private int _003ChandleId_003E5__2;
 
 		private Awaiter<AActor?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiPrefabLoadModule uiPrefabLoadModule = _003C_003E4__this;
 			AActor result;
@@ -53,26 +53,20 @@ public class UiPrefabLoadModule
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0102;
+					goto IL_00f0;
 				}
-				UUIItem parent = this.parent;
 				if (GlobalData.World != null)
 				{
-					string realMemoryTag = LguiUtil.Instance.GetRootActorMemoryTag(parent, memoryTag);
 					CustomPromise<AActor?> promise = new CustomPromise<AActor>();
-					_003CresourceId_003E5__2 = ResourceSystem.Instance.LoadAsync<UPrefabAsset>(path, (Action<UPrefabAsset, string>)((UPrefabAsset? val3, string loadedPath) =>
+					bool isCompleted = false;
+					_003ChandleId_003E5__2 = LguiPrefabManager.Instance.LoadPrefabAsync(path, parent, (AActor? actor, string loadedPath, ELguiLoadResultType _) =>
 					{
-						AActor val2 = ULGUIBPLibrary.LoadPrefabWithAsset((UObject)(object)GlobalData.World, val3, (USceneComponent)(object)parent);
-						LguiUtil.SetRootActorMemoryTag(val2, realMemoryTag);
-						promise.SetResult(val2);
-						if (parent != null && !((UnrealObject)parent).IsValid())
-						{
-							Log.Instance.Error((ELogModule)207, (ELogAuthor)10, "资源加载完成，父节点之前存在但现在已无效", new ReadOnlySpan<(string, object)>(("路径", (object)loadedPath)));
-						}
-					}), 102, realMemoryTag);
-					if (_003CresourceId_003E5__2 != -1)
+						isCompleted = true;
+						promise.SetResult(actor);
+					}, memoryTag, (EResourceLoadPriority)102);
+					if (!isCompleted && _003ChandleId_003E5__2 != -1)
 					{
-						uiPrefabLoadModule.PrefabIdSet[_003CresourceId_003E5__2] = path;
+						uiPrefabLoadModule.PrefabIdSet[_003ChandleId_003E5__2] = path;
 					}
 					val = promise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
@@ -82,13 +76,13 @@ public class UiPrefabLoadModule
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadPrefabAsync_003Ed__1>(ref val, ref this);
 						return;
 					}
-					goto IL_0102;
+					goto IL_00f0;
 				}
 				result = null;
 				goto end_IL_000e;
-				IL_0102:
+				IL_00f0:
 				AActor result2 = val.GetResult();
-				uiPrefabLoadModule.PrefabIdSet.Remove(_003CresourceId_003E5__2);
+				uiPrefabLoadModule.PrefabIdSet.Remove(_003ChandleId_003E5__2);
 				result = result2;
 				end_IL_000e:;
 			}
@@ -146,7 +140,7 @@ public class UiPrefabLoadModule
 		{
 			int key = item.Key;
 			_ = item.Value;
-			ResourceSystem.Instance.CancelAsyncLoad(key);
+			LguiPrefabManager.Instance.CancelAsyncLoad(key);
 		}
 		PrefabIdSet.Clear();
 	}

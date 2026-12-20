@@ -11,11 +11,11 @@ public sealed class MingSuHandRewardRequest : IMessage<MingSuHandRewardRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DragonPoolIdFieldNumber = 2;
+	public const int DragonPoolIdFieldNumber = 9;
 
 	private int dragonPoolId_;
 
-	public const int InteractEntityIdFieldNumber = 12;
+	public const int InteractEntityIdFieldNumber = 13;
 
 	private long interactEntityId_;
 
@@ -153,12 +153,12 @@ public sealed class MingSuHandRewardRequest : IMessage<MingSuHandRewardRequest>,
 	{
 		if (DragonPoolId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(DragonPoolId);
 		}
 		if (InteractEntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(InteractEntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MingSuHandRewardRequest : IMessage<MingSuHandRewardRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 72u:
 				DragonPoolId = input.ReadInt32();
 				break;
-			case 96u:
+			case 104u:
 				InteractEntityId = input.ReadInt64();
 				break;
 			}

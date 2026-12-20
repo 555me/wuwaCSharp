@@ -16,12 +16,12 @@ public class ActivityTurntableController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20220, (Action<IMessage, CallbackStatus>)OnTurntableTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29792, (Action<IMessage, CallbackStatus>)OnTurntableTaskUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20220);
+		Net.Instance.UnRegister((ENotifyMessageId)29792);
 	}
 
 	protected override void OnAddEvents()
@@ -104,7 +104,7 @@ public class ActivityTurntableController : ActivityControllerBase
 	{
 		RunTurntableActivityRequest val = RunTurntableActivityRequest.Create();
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)15007, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25871, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -115,7 +115,7 @@ public class ActivityTurntableController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15518);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24699);
 				}
 				if (ActivityModel.Instance.GetActivityById(activityId) is ActivityTurntableData activityTurntableData)
 				{

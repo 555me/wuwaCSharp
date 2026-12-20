@@ -47,11 +47,6 @@ public struct IConstraintValueClamp : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IConstraintValueClamp GetRootAsIConstraintValueClamp(ByteBuffer _bb)
 	{
 		return GetRootAsIConstraintValueClamp(_bb, default);
@@ -73,67 +68,5 @@ public struct IConstraintValueClamp : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IConstraintValueClamp> CreateIConstraintValueClamp(FlatBufferBuilder builder, EConstraintValueType Type = EConstraintValueType.Max, float MinValue = 0f, float MaxValue = 0f)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddMaxValue(builder, MaxValue);
-		AddMinValue(builder, MinValue);
-		AddType(builder, Type);
-		return EndIConstraintValueClamp(builder);
-	}
-
-	public static void StartIConstraintValueClamp(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EConstraintValueType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMinValue(FlatBufferBuilder builder, float minValue)
-	{
-		builder.AddFloat(1, minValue, 0.0);
-	}
-
-	public static void AddMaxValue(FlatBufferBuilder builder, float maxValue)
-	{
-		builder.AddFloat(2, maxValue, 0.0);
-	}
-
-	public static Offset<IConstraintValueClamp> EndIConstraintValueClamp(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IConstraintValueClamp>(builder.EndTable());
-	}
-
-	public IConstraintValueClampT UnPack()
-	{
-		IConstraintValueClampT constraintValueClampT = new IConstraintValueClampT();
-		UnPackTo(constraintValueClampT);
-		return constraintValueClampT;
-	}
-
-	public void UnPackTo(IConstraintValueClampT _o)
-	{
-		_o.Type = Type;
-		_o.MinValue = MinValue;
-		_o.MaxValue = MaxValue;
-	}
-
-	public static Offset<IConstraintValueClamp> Pack(FlatBufferBuilder builder, IConstraintValueClampT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIConstraintValueClamp(builder, _o.Type, _o.MinValue, _o.MaxValue);
 	}
 }

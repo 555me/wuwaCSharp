@@ -24,7 +24,7 @@ public class WorldMapSecondaryUiComponent(OneOf<MapComponent, MapComponentContai
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenUi_003Ed__21 : IAsyncStateMachine
+	private struct _003COpenUi_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -97,7 +97,7 @@ public class WorldMapSecondaryUiComponent(OneOf<MapComponent, MapComponentContai
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenUi_003Ed__21>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenUi_003Ed__22>(ref val, ref this);
 						return;
 					}
 				}
@@ -120,7 +120,7 @@ public class WorldMapSecondaryUiComponent(OneOf<MapComponent, MapComponentContai
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenUi_003Ed__21>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenUi_003Ed__22>(ref val, ref this);
 					return;
 				}
 				goto IL_0185;
@@ -260,26 +260,32 @@ public class WorldMapSecondaryUiComponent(OneOf<MapComponent, MapComponentContai
 		OpenUi(ESecondaryPanel.ActivityListPanel, parent);
 	}
 
+	public void ShowAberrantWeatherPanel(UUIItem parent)
+	{
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		OpenUi(ESecondaryPanel.AberrantWeatherPanel, parent);
+	}
+
 	public void ShowQuickNavigate(UUIItem parent, List<MarkItem> navigateMarkItems)
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		UniTaskExtensions.Forget(OpenUi(ESecondaryPanel.QuickNavigatePanel, parent, navigateMarkItems));
 	}
 
-	[AsyncStateMachine(typeof(_003COpenUi_003Ed__21))]
+	[AsyncStateMachine(typeof(_003COpenUi_003Ed__22))]
 	public UniTask OpenUi(ESecondaryPanel type, UUIItem parent, params object[] parameters)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenUi_003Ed__21 obj = default;
+		_003COpenUi_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.type = type;
 		obj.parent = parent;
 		obj.parameters = parameters;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenUi_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenUi_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

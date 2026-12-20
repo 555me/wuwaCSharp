@@ -13,9 +13,9 @@ public sealed class RoleShowListUpdateRequest : IMessage<RoleShowListUpdateReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleListFieldNumber = 7;
+	public const int RoleListFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_roleList_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_roleList_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> roleList_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RoleShowListUpdateRequest : IMessage<RoleShowListUpdateReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56 && num != 58)
+			if (num != 40 && num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

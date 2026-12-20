@@ -12,21 +12,21 @@ public sealed class SpringFestivalUpdateNotify : IMessage<SpringFestivalUpdateNo
 	public enum DataOneofCase
 	{
 		None = 0,
-		FunctionId = 9,
-		Task = 2,
+		FunctionId = 2,
+		Task = 15,
 		SkipEntry = 6,
-		JokerLevelInfos = 7
+		JokerLevelInfos = 9
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int FunctionIdFieldNumber = 9;
+	public const int FunctionIdFieldNumber = 2;
 
-	public const int TaskFieldNumber = 2;
+	public const int TaskFieldNumber = 15;
 
 	public const int SkipEntryFieldNumber = 6;
 
-	public const int JokerLevelInfosFieldNumber = 7;
+	public const int JokerLevelInfosFieldNumber = 9;
 
 	private object data_;
 
@@ -272,10 +272,10 @@ public sealed class SpringFestivalUpdateNotify : IMessage<SpringFestivalUpdateNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (dataCase_ == DataOneofCase.Task)
+		if (HasFunctionId)
 		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)Task);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(FunctionId);
 		}
 		if (dataCase_ == DataOneofCase.SkipEntry)
 		{
@@ -284,13 +284,13 @@ public sealed class SpringFestivalUpdateNotify : IMessage<SpringFestivalUpdateNo
 		}
 		if (dataCase_ == DataOneofCase.JokerLevelInfos)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)JokerLevelInfos);
 		}
-		if (HasFunctionId)
+		if (dataCase_ == DataOneofCase.Task)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(FunctionId);
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)Task);
 		}
 		if (_unknownFields != null)
 		{
@@ -383,17 +383,9 @@ public sealed class SpringFestivalUpdateNotify : IMessage<SpringFestivalUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-			{
-				ConditionTask conditionTask = new ConditionTask();
-				if (dataCase_ == DataOneofCase.Task)
-				{
-					conditionTask.MergeFrom(Task);
-				}
-				input.ReadMessage((IMessage)(object)conditionTask);
-				Task = conditionTask;
+			case 16u:
+				FunctionId = input.ReadInt32();
 				break;
-			}
 			case 50u:
 			{
 				SpringSkipEntry springSkipEntry = new SpringSkipEntry();
@@ -405,7 +397,7 @@ public sealed class SpringFestivalUpdateNotify : IMessage<SpringFestivalUpdateNo
 				SkipEntry = springSkipEntry;
 				break;
 			}
-			case 58u:
+			case 74u:
 			{
 				GuessJokerLevelInfoArray guessJokerLevelInfoArray = new GuessJokerLevelInfoArray();
 				if (dataCase_ == DataOneofCase.JokerLevelInfos)
@@ -416,9 +408,17 @@ public sealed class SpringFestivalUpdateNotify : IMessage<SpringFestivalUpdateNo
 				JokerLevelInfos = guessJokerLevelInfoArray;
 				break;
 			}
-			case 72u:
-				FunctionId = input.ReadInt32();
+			case 122u:
+			{
+				ConditionTask conditionTask = new ConditionTask();
+				if (dataCase_ == DataOneofCase.Task)
+				{
+					conditionTask.MergeFrom(Task);
+				}
+				input.ReadMessage((IMessage)(object)conditionTask);
+				Task = conditionTask;
 				break;
+			}
 			}
 		}
 	}

@@ -11,7 +11,7 @@ public sealed class MapOpenPush : IMessage<MapOpenPush>, IMessage, IEquatable<Ma
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OpenTypeFieldNumber = 13;
+	public const int OpenTypeFieldNumber = 4;
 
 	private MapOpenType openType_;
 
@@ -126,7 +126,7 @@ public sealed class MapOpenPush : IMessage<MapOpenPush>, IMessage, IEquatable<Ma
 	{
 		if (OpenType != MapOpenType.HotKey)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)OpenType);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MapOpenPush : IMessage<MapOpenPush>, IMessage, IEquatable<Ma
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

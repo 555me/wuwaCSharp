@@ -11,11 +11,11 @@ public sealed class FishingSceneFishCageInfoUpdateNotify : IMessage<FishingScene
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SceneConfigIdFieldNumber = 11;
+	public const int SceneConfigIdFieldNumber = 1;
 
 	private int sceneConfigId_;
 
-	public const int CageFieldNumber = 13;
+	public const int CageFieldNumber = 2;
 
 	private OneFishCage cage_;
 
@@ -153,12 +153,12 @@ public sealed class FishingSceneFishCageInfoUpdateNotify : IMessage<FishingScene
 	{
 		if (SceneConfigId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SceneConfigId);
 		}
 		if (cage_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Cage);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class FishingSceneFishCageInfoUpdateNotify : IMessage<FishingScene
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 8u:
 				SceneConfigId = input.ReadInt32();
 				break;
-			case 106u:
+			case 18u:
 				if (cage_ == null)
 				{
 					Cage = new OneFishCage();

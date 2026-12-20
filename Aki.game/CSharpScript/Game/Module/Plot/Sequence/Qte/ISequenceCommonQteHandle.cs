@@ -13,6 +13,8 @@ public interface ISequenceCommonQteHandle
 
 	bool IsUpdateWithProgress { get; set; }
 
+	bool NeedPauseSequence { get; set; }
+
 	FFrameTime? SequenceQteStartRange { get; set; }
 
 	FFrameTime? SequenceQteEndRange { get; set; }

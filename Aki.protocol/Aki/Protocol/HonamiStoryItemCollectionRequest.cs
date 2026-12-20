@@ -13,13 +13,13 @@ public sealed class HonamiStoryItemCollectionRequest : IMessage<HonamiStoryItemC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HonamiStoryItemCollectionIdFieldNumber = 9;
+	public const int HonamiStoryItemCollectionIdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_honamiStoryItemCollectionId_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_honamiStoryItemCollectionId_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> honamiStoryItemCollectionId_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class HonamiStoryItemCollectionRequest : IMessage<HonamiStoryItemC
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		honamiStoryItemCollectionId_.WriteTo(ref output, _repeated_honamiStoryItemCollectionId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
 		}
+		honamiStoryItemCollectionId_.WriteTo(ref output, _repeated_honamiStoryItemCollectionId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class HonamiStoryItemCollectionRequest : IMessage<HonamiStoryItemC
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-			case 74u:
-				honamiStoryItemCollectionId_.AddEntriesFrom(ref input, _repeated_honamiStoryItemCollectionId_codec);
-				break;
-			case 112u:
+			case 64u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 80u:
+			case 82u:
+				honamiStoryItemCollectionId_.AddEntriesFrom(ref input, _repeated_honamiStoryItemCollectionId_codec);
 				break;
 			}
 		}

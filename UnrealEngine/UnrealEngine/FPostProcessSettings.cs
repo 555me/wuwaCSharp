@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.PostProcessSettings")]
-[UnrealStructLayout(2640, 16, UnrealReflectionPropertyTypeCode.UnrealScriptStructProxy, PropertiesSize = 2640)]
+[UnrealStructLayout(2656, 16, UnrealReflectionPropertyTypeCode.UnrealScriptStructProxy, PropertiesSize = 2656)]
 public class FPostProcessSettings : UnrealScriptStructProxy, IUnrealScriptStructProxy, IUnrealScriptStruct, IUnrealObject
 {
 	public const string __ObjectPath = "/Script/Engine.PostProcessSettings";
@@ -540,6 +540,10 @@ public class FPostProcessSettings : UnrealScriptStructProxy, IUnrealScriptStruct
 	internal static int __PropertyOffset_bOverride_ScreenLeakTexture;
 
 	internal static byte __PropertyMask_bOverride_ScreenLeakTexture;
+
+	internal static int __PropertyOffset_bOverride_KuroLightShaftMaskTexture;
+
+	internal static byte __PropertyMask_bOverride_KuroLightShaftMaskTexture;
 
 	internal static int __PropertyOffset_bOverride_ScreenLeakTextureIntensity;
 
@@ -1980,6 +1984,8 @@ public class FPostProcessSettings : UnrealScriptStructProxy, IUnrealScriptStruct
 	internal static int __PropertyOffset_MobileScreenSoftDistance;
 
 	internal static int __PropertyOffset_ScreenLeakTexture;
+
+	internal static int __PropertyOffset_KuroLightShaftMaskTexture;
 
 	internal static int __PropertyOffset_ScreenLeakTextureIntensity;
 
@@ -4142,6 +4148,18 @@ public class FPostProcessSettings : UnrealScriptStructProxy, IUnrealScriptStruct
 		set
 		{
 			*(byte*)(_NativePtr + __PropertyOffset_bOverride_ScreenLeakTexture) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_ScreenLeakTexture) & ~__PropertyMask_bOverride_ScreenLeakTexture) | (value ? __PropertyMask_bOverride_ScreenLeakTexture : 0));
+		}
+	}
+
+	public unsafe bool bOverride_KuroLightShaftMaskTexture
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroLightShaftMaskTexture) & __PropertyMask_bOverride_KuroLightShaftMaskTexture) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bOverride_KuroLightShaftMaskTexture) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bOverride_KuroLightShaftMaskTexture) & ~__PropertyMask_bOverride_KuroLightShaftMaskTexture) | (value ? __PropertyMask_bOverride_KuroLightShaftMaskTexture : 0));
 		}
 	}
 
@@ -9257,6 +9275,18 @@ public class FPostProcessSettings : UnrealScriptStructProxy, IUnrealScriptStruct
 		}
 	}
 
+	public unsafe UTexture2D? KuroLightShaftMaskTexture
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture2D>((void**)(NativePtr + __PropertyOffset_KuroLightShaftMaskTexture));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_KuroLightShaftMaskTexture), value);
+		}
+	}
+
 	public unsafe float ScreenLeakTextureIntensity
 	{
 		get
@@ -12558,7 +12588,7 @@ public class FPostProcessSettings : UnrealScriptStructProxy, IUnrealScriptStruct
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/Engine.PostProcessSettings", ref _ScriptStructPtr);
 	}
@@ -12582,12 +12612,12 @@ public class FPostProcessSettings : UnrealScriptStructProxy, IUnrealScriptStruct
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FPostProcessSettings(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FPostProcessSettings(Pointer, MemoryOwner);
 	}

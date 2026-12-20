@@ -16,19 +16,19 @@ public class RoleSceneInteractController : ControllerBase
 	public static void OnHookMoveNotify(Entity? entity, EntityStaticHookMoveNotify? notify, CombatCommon? combatCommon = null)
 	{
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Invalid comparison between Unknown and I4
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Invalid comparison between Unknown and I4
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Invalid comparison between Unknown and I4
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Invalid comparison between Unknown and I4
-		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Invalid comparison between Unknown and I4
+		//IL_0025: Invalid comparison between Unknown and I4
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Invalid comparison between Unknown and I4
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Invalid comparison between Unknown and I4
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Invalid comparison between Unknown and I4
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Invalid comparison between Unknown and I4
 		RoleSceneInteractComponent roleSceneInteractComponent = ((entity != null) ? entity.GetComponent<RoleSceneInteractComponent>() : null);
 		if (roleSceneInteractComponent != null && ((EntityComponent)roleSceneInteractComponent).Valid)
 		{
-			if ((int)notify.TargetCase == 10)
+			if ((int)notify.TargetCase == 8)
 			{
 				roleSceneInteractComponent.SimulateHookTargetEntity = null;
 				if (roleSceneInteractComponent.SimulateHookTargetLocation == null)
@@ -39,7 +39,7 @@ public class RoleSceneInteractController : ControllerBase
 				roleSceneInteractComponent.SimulateHookTargetLocation.Y = notify.TargetPos.Y;
 				roleSceneInteractComponent.SimulateHookTargetLocation.Z = notify.TargetPos.Z;
 			}
-			else if ((int)notify.TargetCase == 14)
+			else if ((int)notify.TargetCase == 5)
 			{
 				roleSceneInteractComponent.SimulateHookTargetLocation = null;
 				EntityHandle entity2 = CreatureModel.Instance.GetEntity(notify.TargetEntityId);
@@ -52,7 +52,7 @@ public class RoleSceneInteractController : ControllerBase
 		{
 			return;
 		}
-		if ((int)notify.TargetCase == 10)
+		if ((int)notify.TargetCase == 8)
 		{
 			baseExploreComponent.SimulateInteractingTarget = null;
 			if (baseExploreComponent.SimulateInteractingTargetLocation == null)
@@ -65,7 +65,7 @@ public class RoleSceneInteractController : ControllerBase
 		}
 		else
 		{
-			if ((int)notify.TargetCase != 14)
+			if ((int)notify.TargetCase != 5)
 			{
 				return;
 			}
@@ -121,7 +121,7 @@ public class RoleSceneInteractController : ControllerBase
 				val.TargetPos.Y = (float)targetPoint.HookLocation.Y;
 				val.TargetPos.Z = (float)targetPoint.HookLocation.Z;
 			}
-			CombatNet.Instance.Send((EPushMessageId)20537, entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)26810, entity, (IMessage)(object)val);
 		}
 	}
 
@@ -133,7 +133,7 @@ public class RoleSceneInteractController : ControllerBase
 			val.EntityId = entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 			val.HookMoveType = (StaticHookMoveType)1;
 			val.TargetEntityId = ((EntityComponent)targetPoint).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
-			CombatNet.Instance.Send((EPushMessageId)20537, entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)26810, entity, (IMessage)(object)val);
 		}
 	}
 

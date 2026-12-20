@@ -1023,7 +1023,7 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Npc,
 			EntityType = "Npc"
 		};
-		num2 = 9;
+		num2 = 10;
 		List<EConfigComponent> list40 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list40, num2);
 		span = CollectionsMarshal.AsSpan(list40);
@@ -1045,6 +1045,8 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.BubbleComponent;
 		num++;
 		span[num] = EConfigComponent.VarComponent;
+		num++;
+		span[num] = EConfigComponent.SceneRadioEmitComponent;
 		entityDetail39.Components = list40;
 		dictionary2["Npc"] = entityDetail39;
 		IEntityDetail entityDetail40 = new IEntityDetail
@@ -1302,69 +1304,17 @@ public static class IEntityDefine
 		dictionary2["MonsterWithInhalation"] = entityDetail47;
 		IEntityDetail entityDetail48 = new IEntityDetail
 		{
-			Category = "怪物&生物&NPC类",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "配置群组的AI行为",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "群组AI(GroupAi)"
+			Category = "带交互组件怪物",
+			Owner = ETdDeveloper.OZH,
+			Status = "开发中",
+			Description = "带交互组件的怪物，限定场合下可以有交互选项功能",
+			EntityLogic = EEntityLogic.Monster,
+			EntityType = "怪物带交互组件(InteractMonster)"
 		};
-		num2 = 4;
+		num2 = 13;
 		List<EConfigComponent> list50 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list50, num2);
 		span = CollectionsMarshal.AsSpan(list50);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.GroupAiComponent;
-		num++;
-		span[num] = EConfigComponent.RefreshGroupComponent;
-		entityDetail48.Components = list50;
-		dictionary2["GroupAi"] = entityDetail48;
-		IEntityDetail entityDetail49 = new IEntityDetail
-		{
-			Category = "辅助机类",
-			Owner = ETdDeveloper.ZW,
-			Status = "开发中",
-			Description = "1.2版本新增的射击辅助机角色类型专用组件",
-			EntityLogic = EEntityLogic.Monster,
-			EntityType = "射击辅助机(FollowShooter)"
-		};
-		num = 7;
-		List<EConfigComponent> list51 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list51, num);
-		span = CollectionsMarshal.AsSpan(list51);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.AiComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.MonsterComponent;
-		num2++;
-		span[num2] = EConfigComponent.CombatComponent;
-		num2++;
-		span[num2] = EConfigComponent.FollowShooterComponent;
-		entityDetail49.Components = list51;
-		dictionary2["FollowShooter"] = entityDetail49;
-		IEntityDetail entityDetail50 = new IEntityDetail
-		{
-			Category = "辅助机类",
-			Owner = ETdDeveloper.ZW,
-			Status = "开发中",
-			Description = "1.2版本新增的射击辅助机角色类型专用组件",
-			EntityLogic = EEntityLogic.Monster,
-			EntityType = "射击辅助机2(FollowShooter2)"
-		};
-		num2 = 8;
-		List<EConfigComponent> list52 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list52, num2);
-		span = CollectionsMarshal.AsSpan(list52);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1374,25 +1324,65 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.AttributeComponent;
 		num++;
+		span[num] = EConfigComponent.RewardComponent;
+		num++;
+		span[num] = EConfigComponent.VisionCaptureComponent;
+		num++;
 		span[num] = EConfigComponent.MonsterComponent;
 		num++;
 		span[num] = EConfigComponent.CombatComponent;
 		num++;
-		span[num] = EConfigComponent.FollowShooterComponent;
+		span[num] = EConfigComponent.RefreshComponent;
 		num++;
-		span[num] = EConfigComponent.CharacterConnectorComponent;
-		entityDetail50.Components = list52;
-		dictionary2["FollowShooter2"] = entityDetail50;
-		IEntityDetail entityDetail51 = new IEntityDetail
+		span[num] = EConfigComponent.EntityVisibleComponent;
+		num++;
+		span[num] = EConfigComponent.BubbleComponent;
+		num++;
+		span[num] = EConfigComponent.IndependentSystemRewardComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		entityDetail48.Components = list50;
+		num = 1;
+		List<string> list51 = new List<string>(num);
+		CollectionsMarshal.SetCount(list51, num);
+		Span<string> span2 = CollectionsMarshal.AsSpan(list51);
+		num2 = 0;
+		span2[num2] = "Monster_Branch_4.3_002";
+		entityDetail48.AllowedTemplateBpTypes = list51;
+		dictionary2["InteractMonster"] = entityDetail48;
+		IEntityDetail entityDetail49 = new IEntityDetail
+		{
+			Category = "怪物&生物&NPC类",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "配置群组的AI行为",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "群组AI(GroupAi)"
+		};
+		num2 = 4;
+		List<EConfigComponent> list52 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list52, num2);
+		span = CollectionsMarshal.AsSpan(list52);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.GroupAiComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshGroupComponent;
+		entityDetail49.Components = list52;
+		dictionary2["GroupAi"] = entityDetail49;
+		IEntityDetail entityDetail50 = new IEntityDetail
 		{
 			Category = "辅助机类",
-			Owner = ETdDeveloper.HZW,
+			Owner = ETdDeveloper.ZW,
 			Status = "开发中",
-			Description = "2.1版本新增的骇入型辅助机，在FollowShooter基础上新增骇入管理组件",
+			Description = "1.2版本新增的射击辅助机角色类型专用组件",
 			EntityLogic = EEntityLogic.Monster,
-			EntityType = "骇入型辅助机(HackingTypeFollowShooter)"
+			EntityType = "射击辅助机(FollowShooter)"
 		};
-		num = 8;
+		num = 7;
 		List<EConfigComponent> list53 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list53, num);
 		span = CollectionsMarshal.AsSpan(list53);
@@ -1410,11 +1400,71 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.CombatComponent;
 		num2++;
 		span[num2] = EConfigComponent.FollowShooterComponent;
+		entityDetail50.Components = list53;
+		dictionary2["FollowShooter"] = entityDetail50;
+		IEntityDetail entityDetail51 = new IEntityDetail
+		{
+			Category = "辅助机类",
+			Owner = ETdDeveloper.ZW,
+			Status = "开发中",
+			Description = "1.2版本新增的射击辅助机角色类型专用组件",
+			EntityLogic = EEntityLogic.Monster,
+			EntityType = "射击辅助机2(FollowShooter2)"
+		};
+		num2 = 8;
+		List<EConfigComponent> list54 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list54, num2);
+		span = CollectionsMarshal.AsSpan(list54);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.AiComponent;
+		num++;
+		span[num] = EConfigComponent.AttributeComponent;
+		num++;
+		span[num] = EConfigComponent.MonsterComponent;
+		num++;
+		span[num] = EConfigComponent.CombatComponent;
+		num++;
+		span[num] = EConfigComponent.FollowShooterComponent;
+		num++;
+		span[num] = EConfigComponent.CharacterConnectorComponent;
+		entityDetail51.Components = list54;
+		dictionary2["FollowShooter2"] = entityDetail51;
+		IEntityDetail entityDetail52 = new IEntityDetail
+		{
+			Category = "辅助机类",
+			Owner = ETdDeveloper.HZW,
+			Status = "开发中",
+			Description = "2.1版本新增的骇入型辅助机，在FollowShooter基础上新增骇入管理组件",
+			EntityLogic = EEntityLogic.Monster,
+			EntityType = "骇入型辅助机(HackingTypeFollowShooter)"
+		};
+		num = 8;
+		List<EConfigComponent> list55 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list55, num);
+		span = CollectionsMarshal.AsSpan(list55);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.AiComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttributeComponent;
+		num2++;
+		span[num2] = EConfigComponent.MonsterComponent;
+		num2++;
+		span[num2] = EConfigComponent.CombatComponent;
+		num2++;
+		span[num2] = EConfigComponent.FollowShooterComponent;
 		num2++;
 		span[num2] = EConfigComponent.HackManagementComponent;
-		entityDetail51.Components = list53;
-		dictionary2["HackingTypeFollowShooter"] = entityDetail51;
-		IEntityDetail entityDetail52 = new IEntityDetail
+		entityDetail52.Components = list55;
+		dictionary2["HackingTypeFollowShooter"] = entityDetail52;
+		IEntityDetail entityDetail53 = new IEntityDetail
 		{
 			Category = "怪物&生物&NPC类",
 			Owner = ETdDeveloper.HWC,
@@ -1424,9 +1474,9 @@ public static class IEntityDefine
 			EntityType = "Npc怪物(NpcMonster)"
 		};
 		num2 = 12;
-		List<EConfigComponent> list54 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list54, num2);
-		span = CollectionsMarshal.AsSpan(list54);
+		List<EConfigComponent> list56 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list56, num2);
+		span = CollectionsMarshal.AsSpan(list56);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1451,9 +1501,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.RefreshComponent;
 		num++;
 		span[num] = EConfigComponent.EntityVisibleComponent;
-		entityDetail52.Components = list54;
-		dictionary2["NpcMonster"] = entityDetail52;
-		IEntityDetail entityDetail53 = new IEntityDetail
+		entityDetail53.Components = list56;
+		dictionary2["NpcMonster"] = entityDetail53;
+		IEntityDetail entityDetail54 = new IEntityDetail
 		{
 			Category = "",
 			Owner = ETdDeveloper.None,
@@ -1463,9 +1513,9 @@ public static class IEntityDefine
 			EntityType = "战斗幻象(Vision)"
 		};
 		num = 6;
-		List<EConfigComponent> list55 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list55, num);
-		span = CollectionsMarshal.AsSpan(list55);
+		List<EConfigComponent> list57 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list57, num);
+		span = CollectionsMarshal.AsSpan(list57);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -1478,9 +1528,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.VisionComponent;
 		num2++;
 		span[num2] = EConfigComponent.CombatComponent;
-		entityDetail53.Components = list55;
-		dictionary2["Vision"] = entityDetail53;
-		IEntityDetail entityDetail54 = new IEntityDetail
+		entityDetail54.Components = list57;
+		dictionary2["Vision"] = entityDetail54;
+		IEntityDetail entityDetail55 = new IEntityDetail
 		{
 			Category = "组功能类",
 			Owner = ETdDeveloper.HWC,
@@ -1490,9 +1540,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 5;
-		List<EConfigComponent> list56 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list56, num2);
-		span = CollectionsMarshal.AsSpan(list56);
+		List<EConfigComponent> list58 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list58, num2);
+		span = CollectionsMarshal.AsSpan(list58);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1503,9 +1553,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.RefreshGroupComponent;
 		num++;
 		span[num] = EConfigComponent.VarComponent;
-		entityDetail54.Components = list56;
-		dictionary2["RefreshGroup"] = entityDetail54;
-		IEntityDetail entityDetail55 = new IEntityDetail
+		entityDetail55.Components = list58;
+		dictionary2["RefreshGroup"] = entityDetail55;
+		IEntityDetail entityDetail56 = new IEntityDetail
 		{
 			Category = "组功能类",
 			Owner = ETdDeveloper.OZH,
@@ -1515,9 +1565,9 @@ public static class IEntityDefine
 			EntityType = "实体批次刷新器(EntityBatchRefresh)"
 		};
 		num = 6;
-		List<EConfigComponent> list57 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list57, num);
-		span = CollectionsMarshal.AsSpan(list57);
+		List<EConfigComponent> list59 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list59, num);
+		span = CollectionsMarshal.AsSpan(list59);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -1530,16 +1580,16 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.EntityBatchRefreshComponent;
 		num2++;
 		span[num2] = EConfigComponent.ConditionListenerComponent;
-		entityDetail55.Components = list57;
+		entityDetail56.Components = list59;
 		num2 = 1;
-		List<EConfigComponent> list58 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list58, num2);
-		span = CollectionsMarshal.AsSpan(list58);
+		List<EConfigComponent> list60 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list60, num2);
+		span = CollectionsMarshal.AsSpan(list60);
 		num = 0;
 		span[num] = EConfigComponent.VarComponent;
-		entityDetail55.DefaultDisabledComponents = list58;
-		dictionary2["EntityBatchRefresh"] = entityDetail55;
-		IEntityDetail entityDetail56 = new IEntityDetail
+		entityDetail56.DefaultDisabledComponents = list60;
+		dictionary2["EntityBatchRefresh"] = entityDetail56;
+		IEntityDetail entityDetail57 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HWC,
@@ -1549,9 +1599,9 @@ public static class IEntityDefine
 			EntityType = "简单交互物(SimpleInteract)"
 		};
 		num = 6;
-		List<EConfigComponent> list59 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list59, num);
-		span = CollectionsMarshal.AsSpan(list59);
+		List<EConfigComponent> list61 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list61, num);
+		span = CollectionsMarshal.AsSpan(list61);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -1564,9 +1614,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.EntityVisibleComponent;
 		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail56.Components = list59;
-		dictionary2["SimpleInteract"] = entityDetail56;
-		IEntityDetail entityDetail57 = new IEntityDetail
+		entityDetail57.Components = list61;
+		dictionary2["SimpleInteract"] = entityDetail57;
+		IEntityDetail entityDetail58 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HWC,
@@ -1576,9 +1626,9 @@ public static class IEntityDefine
 			EntityType = "采集物(Collect)"
 		};
 		num2 = 10;
-		List<EConfigComponent> list60 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list60, num2);
-		span = CollectionsMarshal.AsSpan(list60);
+		List<EConfigComponent> list62 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list62, num2);
+		span = CollectionsMarshal.AsSpan(list62);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1599,9 +1649,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
 		span[num] = EConfigComponent.InteractAudioComponent;
-		entityDetail57.Components = list60;
-		dictionary2["Collect"] = entityDetail57;
-		IEntityDetail entityDetail58 = new IEntityDetail
+		entityDetail58.Components = list62;
+		dictionary2["Collect"] = entityDetail58;
+		IEntityDetail entityDetail59 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HWC,
@@ -1611,9 +1661,9 @@ public static class IEntityDefine
 			EntityType = "采集物(Collect2)"
 		};
 		num = 11;
-		List<EConfigComponent> list61 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list61, num);
-		span = CollectionsMarshal.AsSpan(list61);
+		List<EConfigComponent> list63 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list63, num);
+		span = CollectionsMarshal.AsSpan(list63);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -1636,9 +1686,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.InteractAudioComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail58.Components = list61;
-		dictionary2["Collect2"] = entityDetail58;
-		IEntityDetail entityDetail59 = new IEntityDetail
+		entityDetail59.Components = list63;
+		dictionary2["Collect2"] = entityDetail59;
+		IEntityDetail entityDetail60 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.ZW2,
@@ -1648,9 +1698,9 @@ public static class IEntityDefine
 			EntityType = "采集物(Collect3)"
 		};
 		num2 = 12;
-		List<EConfigComponent> list62 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list62, num2);
-		span = CollectionsMarshal.AsSpan(list62);
+		List<EConfigComponent> list64 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list64, num2);
+		span = CollectionsMarshal.AsSpan(list64);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1675,9 +1725,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
 		span[num] = EConfigComponent.InteractAudioComponent;
-		entityDetail59.Components = list62;
-		dictionary2["Collect3"] = entityDetail59;
-		IEntityDetail entityDetail60 = new IEntityDetail
+		entityDetail60.Components = list64;
+		dictionary2["Collect3"] = entityDetail60;
+		IEntityDetail entityDetail61 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.WS,
@@ -1687,9 +1737,9 @@ public static class IEntityDefine
 			EntityType = "采集物带监听(CollectWithListener)"
 		};
 		num = 13;
-		List<EConfigComponent> list63 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list63, num);
-		span = CollectionsMarshal.AsSpan(list63);
+		List<EConfigComponent> list65 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list65, num);
+		span = CollectionsMarshal.AsSpan(list65);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -1716,9 +1766,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.InteractAudioComponent;
 		num2++;
 		span[num2] = EConfigComponent.ConditionListenerComponent;
-		entityDetail60.Components = list63;
-		dictionary2["CollectWithListener"] = entityDetail60;
-		IEntityDetail entityDetail61 = new IEntityDetail
+		entityDetail61.Components = list65;
+		dictionary2["CollectWithListener"] = entityDetail61;
+		IEntityDetail entityDetail62 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.WS,
@@ -1728,9 +1778,9 @@ public static class IEntityDefine
 			EntityType = "采集物带钩锁(CollectWithHook)"
 		};
 		num2 = 16;
-		List<EConfigComponent> list64 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list64, num2);
-		span = CollectionsMarshal.AsSpan(list64);
+		List<EConfigComponent> list66 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list66, num2);
+		span = CollectionsMarshal.AsSpan(list66);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1763,16 +1813,16 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.SceneItemMovementComponent;
 		num++;
 		span[num] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail61.Components = list64;
+		entityDetail62.Components = list66;
 		num = 1;
-		List<EConfigComponent> list65 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list65, num);
-		span = CollectionsMarshal.AsSpan(list65);
+		List<EConfigComponent> list67 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list67, num);
+		span = CollectionsMarshal.AsSpan(list67);
 		num2 = 0;
 		span[num2] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail61.DefaultDisabledComponents = list65;
-		dictionary2["CollectWithHook"] = entityDetail61;
-		IEntityDetail entityDetail62 = new IEntityDetail
+		entityDetail62.DefaultDisabledComponents = list67;
+		dictionary2["CollectWithHook"] = entityDetail62;
+		IEntityDetail entityDetail63 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HWC,
@@ -1782,9 +1832,9 @@ public static class IEntityDefine
 			EntityType = "物资箱(TreasureBox)"
 		};
 		num2 = 10;
-		List<EConfigComponent> list66 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list66, num2);
-		span = CollectionsMarshal.AsSpan(list66);
+		List<EConfigComponent> list68 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list68, num2);
+		span = CollectionsMarshal.AsSpan(list68);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1805,16 +1855,16 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail62.Components = list66;
+		entityDetail63.Components = list68;
 		num = 1;
-		List<EConfigComponent> list67 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list67, num);
-		span = CollectionsMarshal.AsSpan(list67);
+		List<EConfigComponent> list69 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list69, num);
+		span = CollectionsMarshal.AsSpan(list69);
 		num2 = 0;
 		span[num2] = EConfigComponent.IndependentSystemRewardComponent;
-		entityDetail62.DefaultDisabledComponents = list67;
-		dictionary2["TreasureBox"] = entityDetail62;
-		IEntityDetail entityDetail63 = new IEntityDetail
+		entityDetail63.DefaultDisabledComponents = list69;
+		dictionary2["TreasureBox"] = entityDetail63;
+		IEntityDetail entityDetail64 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.WS,
@@ -1824,9 +1874,9 @@ public static class IEntityDefine
 			EntityType = "带钩锁物资箱(HookTreasureBox)"
 		};
 		num2 = 12;
-		List<EConfigComponent> list68 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list68, num2);
-		span = CollectionsMarshal.AsSpan(list68);
+		List<EConfigComponent> list70 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list70, num2);
+		span = CollectionsMarshal.AsSpan(list70);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1851,16 +1901,16 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
 		span[num] = EConfigComponent.CollectComponent;
-		entityDetail63.Components = list68;
+		entityDetail64.Components = list70;
 		num = 1;
-		List<EConfigComponent> list69 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list69, num);
-		span = CollectionsMarshal.AsSpan(list69);
+		List<EConfigComponent> list71 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list71, num);
+		span = CollectionsMarshal.AsSpan(list71);
 		num2 = 0;
 		span[num2] = EConfigComponent.CollectComponent;
-		entityDetail63.DefaultDisabledComponents = list69;
-		dictionary2["HookTreasureBox"] = entityDetail63;
-		IEntityDetail entityDetail64 = new IEntityDetail
+		entityDetail64.DefaultDisabledComponents = list71;
+		dictionary2["HookTreasureBox"] = entityDetail64;
+		IEntityDetail entityDetail65 = new IEntityDetail
 		{
 			Category = "幻象宝箱专用",
 			Owner = ETdDeveloper.ZW,
@@ -1870,9 +1920,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 12;
-		List<EConfigComponent> list70 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list70, num2);
-		span = CollectionsMarshal.AsSpan(list70);
+		List<EConfigComponent> list72 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list72, num2);
+		span = CollectionsMarshal.AsSpan(list72);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1897,16 +1947,16 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail64.Components = list70;
+		entityDetail65.Components = list72;
 		num = 1;
-		List<EConfigComponent> list71 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list71, num);
-		span = CollectionsMarshal.AsSpan(list71);
+		List<EConfigComponent> list73 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list73, num);
+		span = CollectionsMarshal.AsSpan(list73);
 		num2 = 0;
 		span[num2] = EConfigComponent.IndependentSystemRewardComponent;
-		entityDetail64.DefaultDisabledComponents = list71;
-		dictionary2["VisionTreasureBox"] = entityDetail64;
-		IEntityDetail entityDetail65 = new IEntityDetail
+		entityDetail65.DefaultDisabledComponents = list73;
+		dictionary2["VisionTreasureBox"] = entityDetail65;
+		IEntityDetail entityDetail66 = new IEntityDetail
 		{
 			Category = "触发器类",
 			Owner = ETdDeveloper.GBL,
@@ -1916,9 +1966,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 5;
-		List<EConfigComponent> list72 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list72, num2);
-		span = CollectionsMarshal.AsSpan(list72);
+		List<EConfigComponent> list74 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list74, num2);
+		span = CollectionsMarshal.AsSpan(list74);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1929,9 +1979,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
 		span[num] = EConfigComponent.VarComponent;
-		entityDetail65.Components = list72;
-		dictionary2["Trigger"] = entityDetail65;
-		IEntityDetail entityDetail66 = new IEntityDetail
+		entityDetail66.Components = list74;
+		dictionary2["Trigger"] = entityDetail66;
+		IEntityDetail entityDetail67 = new IEntityDetail
 		{
 			Category = "触发器类",
 			Owner = ETdDeveloper.ZW,
@@ -1941,9 +1991,9 @@ public static class IEntityDefine
 			EntityType = "客户端触发器(ClientTrigger)"
 		};
 		num = 5;
-		List<EConfigComponent> list73 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list73, num);
-		span = CollectionsMarshal.AsSpan(list73);
+		List<EConfigComponent> list75 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list75, num);
+		span = CollectionsMarshal.AsSpan(list75);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -1954,9 +2004,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.VarComponent;
 		num2++;
 		span[num2] = EConfigComponent.ClientTriggerComponent;
-		entityDetail66.Components = list73;
-		dictionary2["ClientTrigger"] = entityDetail66;
-		IEntityDetail entityDetail67 = new IEntityDetail
+		entityDetail67.Components = list75;
+		dictionary2["ClientTrigger"] = entityDetail67;
+		IEntityDetail entityDetail68 = new IEntityDetail
 		{
 			Category = "触发器类",
 			Owner = ETdDeveloper.ZW,
@@ -1966,9 +2016,9 @@ public static class IEntityDefine
 			EntityType = "关卡Qte触发器(LevelQteTrigger)"
 		};
 		num2 = 8;
-		List<EConfigComponent> list74 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list74, num2);
-		span = CollectionsMarshal.AsSpan(list74);
+		List<EConfigComponent> list76 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list76, num2);
+		span = CollectionsMarshal.AsSpan(list76);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -1985,9 +2035,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.LevelQteComponent;
 		num++;
 		span[num] = EConfigComponent.ConditionListenerComponent;
-		entityDetail67.Components = list74;
-		dictionary2["LevelQteTrigger"] = entityDetail67;
-		IEntityDetail entityDetail68 = new IEntityDetail
+		entityDetail68.Components = list76;
+		dictionary2["LevelQteTrigger"] = entityDetail68;
+		IEntityDetail entityDetail69 = new IEntityDetail
 		{
 			Category = "触发器类",
 			Owner = ETdDeveloper.ZW,
@@ -1997,9 +2047,9 @@ public static class IEntityDefine
 			EntityType = "关卡Seq触发器(LevelSeqTrigger)"
 		};
 		num = 9;
-		List<EConfigComponent> list75 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list75, num);
-		span = CollectionsMarshal.AsSpan(list75);
+		List<EConfigComponent> list77 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list77, num);
+		span = CollectionsMarshal.AsSpan(list77);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2018,9 +2068,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.ClientConditionListenerComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneActorRefComponent;
-		entityDetail68.Components = list75;
-		dictionary2["LevelSeqTrigger"] = entityDetail68;
-		IEntityDetail entityDetail69 = new IEntityDetail
+		entityDetail69.Components = list77;
+		dictionary2["LevelSeqTrigger"] = entityDetail69;
+		IEntityDetail entityDetail70 = new IEntityDetail
 		{
 			Category = "触发器类",
 			Owner = ETdDeveloper.JLF,
@@ -2030,9 +2080,9 @@ public static class IEntityDefine
 			EntityType = "VisibleTrigger"
 		};
 		num2 = 5;
-		List<EConfigComponent> list76 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list76, num2);
-		span = CollectionsMarshal.AsSpan(list76);
+		List<EConfigComponent> list78 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list78, num2);
+		span = CollectionsMarshal.AsSpan(list78);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2043,9 +2093,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail69.Components = list76;
-		dictionary2["VisibleTrigger"] = entityDetail69;
-		IEntityDetail entityDetail70 = new IEntityDetail
+		entityDetail70.Components = list78;
+		dictionary2["VisibleTrigger"] = entityDetail70;
+		IEntityDetail entityDetail71 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HWC,
@@ -2055,9 +2105,9 @@ public static class IEntityDefine
 			EntityType = "定点钩锁(HookLockPoint)"
 		};
 		num = 6;
-		List<EConfigComponent> list77 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list77, num);
-		span = CollectionsMarshal.AsSpan(list77);
+		List<EConfigComponent> list79 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list79, num);
+		span = CollectionsMarshal.AsSpan(list79);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2070,18 +2120,18 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.SceneItemAttributeComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail70.Components = list77;
+		entityDetail71.Components = list79;
 		num2 = 2;
-		List<EConfigComponent> list78 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list78, num2);
-		span = CollectionsMarshal.AsSpan(list78);
+		List<EConfigComponent> list80 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list80, num2);
+		span = CollectionsMarshal.AsSpan(list80);
 		num = 0;
 		span[num] = EConfigComponent.SceneItemAttributeComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail70.DefaultDisabledComponents = list78;
-		dictionary2["HookLockPoint"] = entityDetail70;
-		IEntityDetail entityDetail71 = new IEntityDetail
+		entityDetail71.DefaultDisabledComponents = list80;
+		dictionary2["HookLockPoint"] = entityDetail71;
+		IEntityDetail entityDetail72 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.OZH,
@@ -2091,9 +2141,9 @@ public static class IEntityDefine
 			EntityType = "角色运动交互点(RoleMotionInteractPoint)"
 		};
 		num = 4;
-		List<EConfigComponent> list79 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list79, num);
-		span = CollectionsMarshal.AsSpan(list79);
+		List<EConfigComponent> list81 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list81, num);
+		span = CollectionsMarshal.AsSpan(list81);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2102,9 +2152,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
 		span[num2] = EConfigComponent.RoleMotionInteractComponent;
-		entityDetail71.Components = list79;
-		dictionary2["RoleMotionInteractPoint"] = entityDetail71;
-		IEntityDetail entityDetail72 = new IEntityDetail
+		entityDetail72.Components = list81;
+		dictionary2["RoleMotionInteractPoint"] = entityDetail72;
+		IEntityDetail entityDetail73 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HZW,
@@ -2114,9 +2164,9 @@ public static class IEntityDefine
 			EntityType = "风筝钩锁(KiteHook)"
 		};
 		num2 = 11;
-		List<EConfigComponent> list80 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list80, num2);
-		span = CollectionsMarshal.AsSpan(list80);
+		List<EConfigComponent> list82 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list82, num2);
+		span = CollectionsMarshal.AsSpan(list82);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2139,9 +2189,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.RefreshComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail72.Components = list80;
-		dictionary2["KiteHook"] = entityDetail72;
-		IEntityDetail entityDetail73 = new IEntityDetail
+		entityDetail73.Components = list82;
+		dictionary2["KiteHook"] = entityDetail73;
+		IEntityDetail entityDetail74 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HWC,
@@ -2151,9 +2201,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 6;
-		List<EConfigComponent> list81 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list81, num);
-		span = CollectionsMarshal.AsSpan(list81);
+		List<EConfigComponent> list83 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list83, num);
+		span = CollectionsMarshal.AsSpan(list83);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2166,9 +2216,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail73.Components = list81;
-		dictionary2["SuiGuangHook"] = entityDetail73;
-		IEntityDetail entityDetail74 = new IEntityDetail
+		entityDetail74.Components = list83;
+		dictionary2["SuiGuangHook"] = entityDetail74;
+		IEntityDetail entityDetail75 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HWC,
@@ -2178,9 +2228,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 9;
-		List<EConfigComponent> list82 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list82, num2);
-		span = CollectionsMarshal.AsSpan(list82);
+		List<EConfigComponent> list84 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list84, num2);
+		span = CollectionsMarshal.AsSpan(list84);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2199,18 +2249,18 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
 		span[num] = EConfigComponent.RotatorComponent2;
-		entityDetail74.Components = list82;
+		entityDetail75.Components = list84;
 		num = 2;
-		List<EConfigComponent> list83 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list83, num);
-		span = CollectionsMarshal.AsSpan(list83);
+		List<EConfigComponent> list85 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list85, num);
+		span = CollectionsMarshal.AsSpan(list85);
 		num2 = 0;
 		span[num2] = EConfigComponent.ProceduralVisualComponent;
 		num2++;
 		span[num2] = EConfigComponent.RotatorComponent2;
-		entityDetail74.DefaultDisabledComponents = list83;
-		dictionary2["HookWithRange"] = entityDetail74;
-		IEntityDetail entityDetail75 = new IEntityDetail
+		entityDetail75.DefaultDisabledComponents = list85;
+		dictionary2["HookWithRange"] = entityDetail75;
+		IEntityDetail entityDetail76 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HZW,
@@ -2220,9 +2270,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 8;
-		List<EConfigComponent> list84 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list84, num2);
-		span = CollectionsMarshal.AsSpan(list84);
+		List<EConfigComponent> list86 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list86, num2);
+		span = CollectionsMarshal.AsSpan(list86);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2239,9 +2289,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.ClientConditionListenerComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail75.Components = list84;
-		dictionary2["TimeScaledHook"] = entityDetail75;
-		IEntityDetail entityDetail76 = new IEntityDetail
+		entityDetail76.Components = list86;
+		dictionary2["TimeScaledHook"] = entityDetail76;
+		IEntityDetail entityDetail77 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.WS,
@@ -2251,9 +2301,9 @@ public static class IEntityDefine
 			EntityType = "索道钩锁(CableWayHook)"
 		};
 		num = 7;
-		List<EConfigComponent> list85 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list85, num);
-		span = CollectionsMarshal.AsSpan(list85);
+		List<EConfigComponent> list87 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list87, num);
+		span = CollectionsMarshal.AsSpan(list87);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2268,9 +2318,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
 		span[num2] = EConfigComponent.TriggerComponent;
-		entityDetail76.Components = list85;
-		dictionary2["CableWayHook"] = entityDetail76;
-		IEntityDetail entityDetail77 = new IEntityDetail
+		entityDetail77.Components = list87;
+		dictionary2["CableWayHook"] = entityDetail77;
+		IEntityDetail entityDetail78 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.WS,
@@ -2280,9 +2330,9 @@ public static class IEntityDefine
 			EntityType = "钩锁拉取声匣(HookPullSoundBox)"
 		};
 		num2 = 9;
-		List<EConfigComponent> list86 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list86, num2);
-		span = CollectionsMarshal.AsSpan(list86);
+		List<EConfigComponent> list88 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list88, num2);
+		span = CollectionsMarshal.AsSpan(list88);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2301,9 +2351,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.RewardComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail77.Components = list86;
-		dictionary2["HookPullSoundBox"] = entityDetail77;
-		IEntityDetail entityDetail78 = new IEntityDetail
+		entityDetail78.Components = list88;
+		dictionary2["HookPullSoundBox"] = entityDetail78;
+		IEntityDetail entityDetail79 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.LYW,
@@ -2313,9 +2363,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 10;
-		List<EConfigComponent> list87 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list87, num);
-		span = CollectionsMarshal.AsSpan(list87);
+		List<EConfigComponent> list89 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list89, num);
+		span = CollectionsMarshal.AsSpan(list89);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2336,9 +2386,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail78.Components = list87;
-		dictionary2["HookPullSoundBoxWithSplineMove"] = entityDetail78;
-		IEntityDetail entityDetail79 = new IEntityDetail
+		entityDetail79.Components = list89;
+		dictionary2["HookPullSoundBoxWithSplineMove"] = entityDetail79;
+		IEntityDetail entityDetail80 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW,
@@ -2348,9 +2398,9 @@ public static class IEntityDefine
 			EntityType = "控物底座(ItemFoundation)"
 		};
 		num2 = 4;
-		List<EConfigComponent> list88 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list88, num2);
-		span = CollectionsMarshal.AsSpan(list88);
+		List<EConfigComponent> list90 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list90, num2);
+		span = CollectionsMarshal.AsSpan(list90);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2359,9 +2409,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.ItemFoundation2;
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
-		entityDetail79.Components = list88;
-		dictionary2["ItemFoundation"] = entityDetail79;
-		IEntityDetail entityDetail80 = new IEntityDetail
+		entityDetail80.Components = list90;
+		dictionary2["ItemFoundation"] = entityDetail80;
+		IEntityDetail entityDetail81 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HWC,
@@ -2371,9 +2421,9 @@ public static class IEntityDefine
 			EntityType = "雕像底座(StatueFoundation)"
 		};
 		num = 4;
-		List<EConfigComponent> list89 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list89, num);
-		span = CollectionsMarshal.AsSpan(list89);
+		List<EConfigComponent> list91 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list91, num);
+		span = CollectionsMarshal.AsSpan(list91);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2382,9 +2432,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.PullingObjectFoundation;
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
-		entityDetail80.Components = list89;
-		dictionary2["StatueFoundation"] = entityDetail80;
-		IEntityDetail entityDetail81 = new IEntityDetail
+		entityDetail81.Components = list91;
+		dictionary2["StatueFoundation"] = entityDetail81;
+		IEntityDetail entityDetail82 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
@@ -2394,9 +2444,9 @@ public static class IEntityDefine
 			EntityType = "带场景物件属性的可交互控物底座(InteractFoundationWithSceneItemAttribute)"
 		};
 		num2 = 6;
-		List<EConfigComponent> list90 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list90, num2);
-		span = CollectionsMarshal.AsSpan(list90);
+		List<EConfigComponent> list92 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list92, num2);
+		span = CollectionsMarshal.AsSpan(list92);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2409,9 +2459,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail81.Components = list90;
-		dictionary2["InteractFoundationWithSceneItemAttribute"] = entityDetail81;
-		IEntityDetail entityDetail82 = new IEntityDetail
+		entityDetail82.Components = list92;
+		dictionary2["InteractFoundationWithSceneItemAttribute"] = entityDetail82;
+		IEntityDetail entityDetail83 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW,
@@ -2421,9 +2471,9 @@ public static class IEntityDefine
 			EntityType = "控物吸附底座(AdsorptionFoundation)"
 		};
 		num = 9;
-		List<EConfigComponent> list91 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list91, num);
-		span = CollectionsMarshal.AsSpan(list91);
+		List<EConfigComponent> list93 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list93, num);
+		span = CollectionsMarshal.AsSpan(list93);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2442,18 +2492,18 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.ConditionListenerComponent;
 		num2++;
 		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		entityDetail82.Components = list91;
+		entityDetail83.Components = list93;
 		num2 = 2;
-		List<EConfigComponent> list92 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list92, num2);
-		span = CollectionsMarshal.AsSpan(list92);
+		List<EConfigComponent> list94 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list94, num2);
+		span = CollectionsMarshal.AsSpan(list94);
 		num = 0;
 		span[num] = EConfigComponent.ConditionListenerComponent;
 		num++;
 		span[num] = EConfigComponent.ClientConditionListenerComponent;
-		entityDetail82.DefaultDisabledComponents = list92;
-		dictionary2["AdsorptionFoundation"] = entityDetail82;
-		IEntityDetail entityDetail83 = new IEntityDetail
+		entityDetail83.DefaultDisabledComponents = list94;
+		dictionary2["AdsorptionFoundation"] = entityDetail83;
+		IEntityDetail entityDetail84 = new IEntityDetail
 		{
 			Category = "",
 			Owner = ETdDeveloper.None,
@@ -2461,54 +2511,6 @@ public static class IEntityDefine
 			Description = "",
 			EntityType = "可交互控物底座(InteractFoundation)",
 			EntityLogic = EEntityLogic.Item
-		};
-		num = 5;
-		List<EConfigComponent> list93 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list93, num);
-		span = CollectionsMarshal.AsSpan(list93);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.ItemFoundation2;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		entityDetail83.Components = list93;
-		dictionary2["InteractFoundation"] = entityDetail83;
-		IEntityDetail entityDetail84 = new IEntityDetail
-		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "匹配机关(MatchGear)"
-		};
-		num2 = 4;
-		List<EConfigComponent> list94 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list94, num2);
-		span = CollectionsMarshal.AsSpan(list94);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		entityDetail84.Components = list94;
-		dictionary2["MatchGear"] = entityDetail84;
-		IEntityDetail entityDetail85 = new IEntityDetail
-		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityLogic = EEntityLogic.Custom,
-			EntityType = "机关组(MatchGroup)"
 		};
 		num = 5;
 		List<EConfigComponent> list95 = new List<EConfigComponent>(num);
@@ -2519,14 +2521,62 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.ItemFoundation2;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		entityDetail84.Components = list95;
+		dictionary2["InteractFoundation"] = entityDetail84;
+		IEntityDetail entityDetail85 = new IEntityDetail
+		{
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "匹配机关(MatchGear)"
+		};
+		num2 = 4;
+		List<EConfigComponent> list96 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list96, num2);
+		span = CollectionsMarshal.AsSpan(list96);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		entityDetail85.Components = list96;
+		dictionary2["MatchGear"] = entityDetail85;
+		IEntityDetail entityDetail86 = new IEntityDetail
+		{
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityLogic = EEntityLogic.Custom,
+			EntityType = "机关组(MatchGroup)"
+		};
+		num = 5;
+		List<EConfigComponent> list97 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list97, num);
+		span = CollectionsMarshal.AsSpan(list97);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
 		span[num2] = EConfigComponent.EntityGroupComponent;
 		num2++;
 		span[num2] = EConfigComponent.RewardComponent;
 		num2++;
 		span[num2] = EConfigComponent.VarComponent;
-		entityDetail85.Components = list95;
-		dictionary2["MatchGroup"] = entityDetail85;
-		IEntityDetail entityDetail86 = new IEntityDetail
+		entityDetail86.Components = list97;
+		dictionary2["MatchGroup"] = entityDetail86;
+		IEntityDetail entityDetail87 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.None,
@@ -2536,9 +2586,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 8;
-		List<EConfigComponent> list96 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list96, num2);
-		span = CollectionsMarshal.AsSpan(list96);
+		List<EConfigComponent> list98 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list98, num2);
+		span = CollectionsMarshal.AsSpan(list98);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2555,9 +2605,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
 		span[num] = EConfigComponent.VarComponent;
-		entityDetail86.Components = list96;
-		dictionary2["InteractGearGroup"] = entityDetail86;
-		IEntityDetail entityDetail87 = new IEntityDetail
+		entityDetail87.Components = list98;
+		dictionary2["InteractGearGroup"] = entityDetail87;
+		IEntityDetail entityDetail88 = new IEntityDetail
 		{
 			Category = "触发器类",
 			Owner = ETdDeveloper.ZW,
@@ -2567,9 +2617,9 @@ public static class IEntityDefine
 			EntityType = "被控物(TeleControl)"
 		};
 		num = 9;
-		List<EConfigComponent> list97 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list97, num);
-		span = CollectionsMarshal.AsSpan(list97);
+		List<EConfigComponent> list99 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list99, num);
+		span = CollectionsMarshal.AsSpan(list99);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2588,9 +2638,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.ResetSelfPosComponent;
 		num2++;
 		span[num2] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail87.Components = list97;
-		dictionary2["TeleControl"] = entityDetail87;
-		IEntityDetail entityDetail88 = new IEntityDetail
+		entityDetail88.Components = list99;
+		dictionary2["TeleControl"] = entityDetail88;
+		IEntityDetail entityDetail89 = new IEntityDetail
 		{
 			Category = "触发器类",
 			Owner = ETdDeveloper.HZW,
@@ -2600,9 +2650,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 10;
-		List<EConfigComponent> list98 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list98, num2);
-		span = CollectionsMarshal.AsSpan(list98);
+		List<EConfigComponent> list100 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list100, num2);
+		span = CollectionsMarshal.AsSpan(list100);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2623,9 +2673,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.NearbyTrackingComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail88.Components = list98;
-		dictionary2["TeleControl2"] = entityDetail88;
-		IEntityDetail entityDetail89 = new IEntityDetail
+		entityDetail89.Components = list100;
+		dictionary2["TeleControl2"] = entityDetail89;
+		IEntityDetail entityDetail90 = new IEntityDetail
 		{
 			Category = "控物类",
 			Owner = ETdDeveloper.ZW,
@@ -2635,9 +2685,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 11;
-		List<EConfigComponent> list99 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list99, num);
-		span = CollectionsMarshal.AsSpan(list99);
+		List<EConfigComponent> list101 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list101, num);
+		span = CollectionsMarshal.AsSpan(list101);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -2660,9 +2710,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.SceneItemAttributeComponent;
 		num2++;
 		span[num2] = EConfigComponent.RenderSpecifiedRangeComponent;
-		entityDetail89.Components = list99;
-		dictionary2["TeleControl3"] = entityDetail89;
-		IEntityDetail entityDetail90 = new IEntityDetail
+		entityDetail90.Components = list101;
+		dictionary2["TeleControl3"] = entityDetail90;
+		IEntityDetail entityDetail91 = new IEntityDetail
 		{
 			Category = "触发器类",
 			Owner = ETdDeveloper.ZW,
@@ -2671,10 +2721,10 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item,
 			EntityType = "培养皿(TeleControl4)"
 		};
-		num2 = 11;
-		List<EConfigComponent> list100 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list100, num2);
-		span = CollectionsMarshal.AsSpan(list100);
+		num2 = 12;
+		List<EConfigComponent> list102 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list102, num2);
+		span = CollectionsMarshal.AsSpan(list102);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -2690,6 +2740,8 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.DestructibleItem;
 		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
 		span[num] = EConfigComponent.FightInteractComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
@@ -2697,9 +2749,16 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
 		span[num] = EConfigComponent.TriggerComponent;
-		entityDetail90.Components = list100;
-		dictionary2["TeleControl4"] = entityDetail90;
-		IEntityDetail entityDetail91 = new IEntityDetail
+		entityDetail91.Components = list102;
+		num = 1;
+		List<EConfigComponent> list103 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list103, num);
+		span = CollectionsMarshal.AsSpan(list103);
+		num2 = 0;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		entityDetail91.DefaultDisabledComponents = list103;
+		dictionary2["TeleControl4"] = entityDetail91;
+		IEntityDetail entityDetail92 = new IEntityDetail
 		{
 			Category = "组功能类",
 			Owner = ETdDeveloper.HWC,
@@ -2708,104 +2767,7 @@ public static class IEntityDefine
 			EntityType = "控物组(TeleControlGroup)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
-		List<EConfigComponent> list101 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list101, num);
-		span = CollectionsMarshal.AsSpan(list101);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.ResetEntitiesPosComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityGroupComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail91.Components = list101;
-		dictionary2["TeleControlGroup"] = entityDetail91;
-		IEntityDetail entityDetail92 = new IEntityDetail
-		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n该类型的实体是一种特殊的被控物，用于机械变种Boss生成的垃圾球的功能实现，与被控物的区别在于增加了[DestructibleItem](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-CWQsdjzKToiTQrxxeRMcurmunZk)组件，可被玩家攻击破坏。",
-			EntityType = "可被破坏被控物(DestructibleControl)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 9;
-		List<EConfigComponent> list102 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list102, num2);
-		span = CollectionsMarshal.AsSpan(list102);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.DestructibleItem;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.RewardComponent;
-		num++;
-		span[num] = EConfigComponent.TeleControl2;
-		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.InteractAudioComponent;
-		entityDetail92.Components = list102;
-		dictionary2["DestructibleControl"] = entityDetail92;
-		IEntityDetail entityDetail93 = new IEntityDetail
-		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityType = "可被破坏触发器(DestructibleTrigger)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 10;
-		List<EConfigComponent> list103 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list103, num);
-		span = CollectionsMarshal.AsSpan(list103);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.DestructibleItem;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.RefreshComponent;
-		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail93.Components = list103;
-		dictionary2["DestructibleTrigger"] = entityDetail93;
-		IEntityDetail entityDetail94 = new IEntityDetail
-		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityType = "可被破坏场景子弹(DestructibleSceneBullet)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 10;
+		num2 = 7;
 		List<EConfigComponent> list104 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list104, num2);
 		span = CollectionsMarshal.AsSpan(list104);
@@ -2814,33 +2776,27 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
+		span[num] = EConfigComponent.ResetEntitiesPosComponent;
+		num++;
+		span[num] = EConfigComponent.EntityGroupComponent;
+		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.DestructibleItem;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
-		num++;
-		span[num] = EConfigComponent.RefreshComponent;
-		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail94.Components = list104;
-		dictionary2["DestructibleSceneBullet"] = entityDetail94;
-		IEntityDetail entityDetail95 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		entityDetail92.Components = list104;
+		dictionary2["TeleControlGroup"] = entityDetail92;
+		IEntityDetail entityDetail93 = new IEntityDetail
 		{
 			Category = "场景交互物类",
-			Owner = ETdDeveloper.HWC,
-			Status = "开发中",
-			Description = "\r\n该类型的实体是一种特殊的被控物，玩家可以瞄准可破坏物后使用特定探索技能。",
-			EntityType = "可被破坏探索交互物(DestructibleExploreInteractor)",
+			Owner = ETdDeveloper.ZW,
+			Status = "可使用",
+			Description = "\r\n该类型的实体是一种特殊的被控物，用于机械变种Boss生成的垃圾球的功能实现，与被控物的区别在于增加了[DestructibleItem](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-CWQsdjzKToiTQrxxeRMcurmunZk)组件，可被玩家攻击破坏。",
+			EntityType = "可被破坏被控物(DestructibleControl)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 13;
+		num = 9;
 		List<EConfigComponent> list105 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list105, num);
 		span = CollectionsMarshal.AsSpan(list105);
@@ -2857,31 +2813,23 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.RewardComponent;
 		num2++;
-		span[num2] = EConfigComponent.ExploreSkillInteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
+		span[num2] = EConfigComponent.TeleControl2;
 		num2++;
 		span[num2] = EConfigComponent.FightInteractComponent;
 		num2++;
 		span[num2] = EConfigComponent.InteractAudioComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
-		span[num2] = EConfigComponent.RefreshComponent;
-		entityDetail95.Components = list105;
-		dictionary2["DestructibleExploreInteractor"] = entityDetail95;
-		IEntityDetail entityDetail96 = new IEntityDetail
+		entityDetail93.Components = list105;
+		dictionary2["DestructibleControl"] = entityDetail93;
+		IEntityDetail entityDetail94 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "可以通过攻击改变其状态的探索交互物",
-			EntityType = "可打击的探索交互物(TargetGearExploreInteractor)",
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityType = "可被破坏触发器(DestructibleTrigger)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 11;
+		num2 = 10;
 		List<EConfigComponent> list106 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list106, num2);
 		span = CollectionsMarshal.AsSpan(list106);
@@ -2896,29 +2844,27 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
-		span[num] = EConfigComponent.ExploreSkillInteractComponent;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
-		num++;
-		span[num] = EConfigComponent.InteractAudioComponent;
-		entityDetail96.Components = list106;
-		dictionary2["TargetGearExploreInteractor"] = entityDetail96;
-		IEntityDetail entityDetail97 = new IEntityDetail
+		entityDetail94.Components = list106;
+		dictionary2["DestructibleTrigger"] = entityDetail94;
+		IEntityDetail entityDetail95 = new IEntityDetail
 		{
 			Category = "",
 			Owner = ETdDeveloper.None,
 			Status = "",
 			Description = "",
-			EntityType = "滚动火球(RollingFireball)",
+			EntityType = "可被破坏场景子弹(DestructibleSceneBullet)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 9;
+		num = 10;
 		List<EConfigComponent> list107 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list107, num);
 		span = CollectionsMarshal.AsSpan(list107);
@@ -2929,29 +2875,31 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
+		span[num2] = EConfigComponent.DestructibleItem;
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		span[num2] = EConfigComponent.SceneBulletComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		span[num2] = EConfigComponent.RefreshComponent;
 		num2++;
 		span[num2] = EConfigComponent.FightInteractComponent;
-		entityDetail97.Components = list107;
-		dictionary2["RollingFireball"] = entityDetail97;
-		IEntityDetail entityDetail98 = new IEntityDetail
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail95.Components = list107;
+		dictionary2["DestructibleSceneBullet"] = entityDetail95;
+		IEntityDetail entityDetail96 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "",
-			EntityType = "水龙卷(WaterSpout)",
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.HWC,
+			Status = "开发中",
+			Description = "\r\n该类型的实体是一种特殊的被控物，玩家可以瞄准可破坏物后使用特定探索技能。",
+			EntityType = "可被破坏探索交互物(DestructibleExploreInteractor)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 10;
+		num2 = 13;
 		List<EConfigComponent> list108 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list108, num2);
 		span = CollectionsMarshal.AsSpan(list108);
@@ -2962,29 +2910,35 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
+		span[num] = EConfigComponent.DestructibleItem;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
+		span[num] = EConfigComponent.RewardComponent;
+		num++;
+		span[num] = EConfigComponent.ExploreSkillInteractComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
 		span[num] = EConfigComponent.FightInteractComponent;
-		entityDetail98.Components = list108;
-		dictionary2["WaterSpout"] = entityDetail98;
-		IEntityDetail entityDetail99 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.InteractAudioComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshComponent;
+		entityDetail96.Components = list108;
+		dictionary2["DestructibleExploreInteractor"] = entityDetail96;
+		IEntityDetail entityDetail97 = new IEntityDetail
 		{
 			Category = "场景交互物类",
-			Owner = ETdDeveloper.HWC,
+			Owner = ETdDeveloper.ZW2,
 			Status = "可使用",
-			Description = "\r\n该类型的实体为可破坏的场景物件\r\n- 通过[DestructibleItem](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-CWQsdjzKToiTQrxxeRMcurmunZk)组件来配置场景可破坏物功能与参数。\r\n- 通过[RewardComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-VWxHd2cFXouLIoxYYY6cVk0Ynmb)组件来配置实体被摧毁后生成的掉落组ID。\r\n- 通过[RefreshComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-KB6EdFv2voDYuEx53XDcuAoPnDg)组件来配置实体被摧毁后的刷新规则。\r\n- 通过[SceneItemLifeCycleComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-PQdydwA0XoLWVZxb3aGcXt9PnXf)组件来配置实体出生以及被摧毁时的表现与出发逻辑。",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "场景可被破坏物(Destructible)"
+			Description = "可以通过攻击改变其状态的探索交互物",
+			EntityType = "可打击的探索交互物(TargetGearExploreInteractor)",
+			EntityLogic = EEntityLogic.Item
 		};
 		num = 11;
 		List<EConfigComponent> list109 = new List<EConfigComponent>(num);
@@ -2999,38 +2953,62 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.DestructibleItem;
 		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.ExploreSkillInteractComponent;
+		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
-		span[num2] = EConfigComponent.RefreshComponent;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
 		num2++;
-		span[num2] = EConfigComponent.RewardComponent;
+		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
+		span[num2] = EConfigComponent.SceneBulletComponent;
 		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.CollectComponent;
-		num2++;
-		span[num2] = EConfigComponent.IndependentSystemRewardComponent;
-		entityDetail99.Components = list109;
-		num2 = 2;
+		span[num2] = EConfigComponent.InteractAudioComponent;
+		entityDetail97.Components = list109;
+		dictionary2["TargetGearExploreInteractor"] = entityDetail97;
+		IEntityDetail entityDetail98 = new IEntityDetail
+		{
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityType = "滚动火球(RollingFireball)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 9;
 		List<EConfigComponent> list110 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list110, num2);
 		span = CollectionsMarshal.AsSpan(list110);
 		num = 0;
-		span[num] = EConfigComponent.CollectComponent;
+		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
-		span[num] = EConfigComponent.IndependentSystemRewardComponent;
-		entityDetail99.DefaultDisabledComponents = list110;
-		dictionary2["Destructible"] = entityDetail99;
-		IEntityDetail entityDetail100 = new IEntityDetail
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		entityDetail98.Components = list110;
+		dictionary2["RollingFireball"] = entityDetail98;
+		IEntityDetail entityDetail99 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.HZW,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "功能同Destructible，在其基础上新增SceneItemAttributeComponent",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "带场景物件属性的可被破坏物(DestructibleWithSceneItemAttribute)"
+			Description = "",
+			EntityType = "水龙卷(WaterSpout)",
+			EntityLogic = EEntityLogic.Item
 		};
 		num = 10;
 		List<EConfigComponent> list111 = new List<EConfigComponent>(num);
@@ -3043,69 +3021,77 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
-		span[num2] = EConfigComponent.DestructibleItem;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneBulletComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
-		span[num2] = EConfigComponent.RefreshComponent;
-		num2++;
-		span[num2] = EConfigComponent.RewardComponent;
-		num2++;
 		span[num2] = EConfigComponent.FightInteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail100.Components = list111;
-		dictionary2["DestructibleWithSceneItemAttribute"] = entityDetail100;
-		IEntityDetail entityDetail101 = new IEntityDetail
+		entityDetail99.Components = list111;
+		dictionary2["WaterSpout"] = entityDetail99;
+		IEntityDetail entityDetail100 = new IEntityDetail
 		{
-			Category = "其他类型",
-			Owner = ETdDeveloper.ZW,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.HWC,
 			Status = "可使用",
-			Description = "\r\n这个类型下仅有一种实体——玩法中心实体。这种实体的作用充当玩法中心实体，用于定位玩法的坐标。\r\n- 通过[LevelPlayComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-BQ68dKxU3onkRBxCeHGc9SqSngf)组件标识玩法中心实体。",
-			EntityLogic = EEntityLogic.ClientOnly,
-			EntityType = "玩法中心实体(LevelPlay)"
+			Description = "\r\n该类型的实体为可破坏的场景物件\r\n- 通过[DestructibleItem](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-CWQsdjzKToiTQrxxeRMcurmunZk)组件来配置场景可破坏物功能与参数。\r\n- 通过[RewardComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-VWxHd2cFXouLIoxYYY6cVk0Ynmb)组件来配置实体被摧毁后生成的掉落组ID。\r\n- 通过[RefreshComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-KB6EdFv2voDYuEx53XDcuAoPnDg)组件来配置实体被摧毁后的刷新规则。\r\n- 通过[SceneItemLifeCycleComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-PQdydwA0XoLWVZxb3aGcXt9PnXf)组件来配置实体出生以及被摧毁时的表现与出发逻辑。",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "场景可被破坏物(Destructible)"
 		};
-		num2 = 2;
+		num2 = 11;
 		List<EConfigComponent> list112 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list112, num2);
 		span = CollectionsMarshal.AsSpan(list112);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
-		span[num] = EConfigComponent.LevelPlayComponent;
-		entityDetail101.Components = list112;
-		dictionary2["LevelPlay"] = entityDetail101;
-		IEntityDetail entityDetail102 = new IEntityDetail
-		{
-			Category = "其他类型",
-			Owner = ETdDeveloper.JLF,
-			Status = "开发中",
-			Description = "\r\n这个类型下仅有一种实体——玩法中心实体。这种实体的作用充当玩法中心实体，用于定位玩法的坐标。\r\n- 通过[LevelPlayComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-BQ68dKxU3onkRBxCeHGc9SqSngf)组件标识玩法中心实体。",
-			EntityLogic = EEntityLogic.ServerOnly,
-			EntityType = "玩法中心实体(LevelPlay2)"
-		};
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.DestructibleItem;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshComponent;
+		num++;
+		span[num] = EConfigComponent.RewardComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.CollectComponent;
+		num++;
+		span[num] = EConfigComponent.IndependentSystemRewardComponent;
+		entityDetail100.Components = list112;
 		num = 2;
 		List<EConfigComponent> list113 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list113, num);
 		span = CollectionsMarshal.AsSpan(list113);
 		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
+		span[num2] = EConfigComponent.CollectComponent;
 		num2++;
-		span[num2] = EConfigComponent.LevelPlayComponent;
-		entityDetail102.Components = list113;
-		dictionary2["LevelPlay2"] = entityDetail102;
-		IEntityDetail entityDetail103 = new IEntityDetail
+		span[num2] = EConfigComponent.IndependentSystemRewardComponent;
+		entityDetail100.DefaultDisabledComponents = list113;
+		dictionary2["Destructible"] = entityDetail100;
+		IEntityDetail entityDetail101 = new IEntityDetail
 		{
-			Category = "其他类型",
-			Owner = ETdDeveloper.GBL,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "\r\n这个类型下仅有一种实体——动态玩法中心实体，投放在动态实体包内，充当动态玩法的中心实体。\r\n- 通过DynamicLevelPlayComponent组件标识动态玩法中心实体，组件内配置对应的动态玩法Id。\r\n- 服务器投放实体包后，按中心实体上的动态玩法Id驱动对应玩法的行为树。",
+			Description = "功能同Destructible，在其基础上新增SceneItemAttributeComponent",
 			EntityLogic = EEntityLogic.Item,
-			EntityType = "动态玩法中心实体(DynamicLevelPlay)"
+			EntityType = "带场景物件属性的可被破坏物(DestructibleWithSceneItemAttribute)"
 		};
-		num2 = 3;
+		num2 = 10;
 		List<EConfigComponent> list114 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list114, num2);
 		span = CollectionsMarshal.AsSpan(list114);
@@ -3114,9 +3100,61 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.DynamicLevelPlayComponent;
-		entityDetail103.Components = list114;
-		dictionary2["DynamicLevelPlay"] = entityDetail103;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
+		span[num] = EConfigComponent.DestructibleItem;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshComponent;
+		num++;
+		span[num] = EConfigComponent.RewardComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		entityDetail101.Components = list114;
+		dictionary2["DestructibleWithSceneItemAttribute"] = entityDetail101;
+		IEntityDetail entityDetail102 = new IEntityDetail
+		{
+			Category = "其他类型",
+			Owner = ETdDeveloper.ZW,
+			Status = "可使用",
+			Description = "\r\n这个类型下仅有一种实体——玩法中心实体。这种实体的作用充当玩法中心实体，用于定位玩法的坐标。\r\n- 通过[LevelPlayComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-BQ68dKxU3onkRBxCeHGc9SqSngf)组件标识玩法中心实体。",
+			EntityLogic = EEntityLogic.ClientOnly,
+			EntityType = "玩法中心实体(LevelPlay)"
+		};
+		num = 2;
+		List<EConfigComponent> list115 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list115, num);
+		span = CollectionsMarshal.AsSpan(list115);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.LevelPlayComponent;
+		entityDetail102.Components = list115;
+		dictionary2["LevelPlay"] = entityDetail102;
+		IEntityDetail entityDetail103 = new IEntityDetail
+		{
+			Category = "其他类型",
+			Owner = ETdDeveloper.JLF,
+			Status = "开发中",
+			Description = "\r\n这个类型下仅有一种实体——玩法中心实体。这种实体的作用充当玩法中心实体，用于定位玩法的坐标。\r\n- 通过[LevelPlayComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-BQ68dKxU3onkRBxCeHGc9SqSngf)组件标识玩法中心实体。",
+			EntityLogic = EEntityLogic.ServerOnly,
+			EntityType = "玩法中心实体(LevelPlay2)"
+		};
+		num2 = 2;
+		List<EConfigComponent> list116 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list116, num2);
+		span = CollectionsMarshal.AsSpan(list116);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.LevelPlayComponent;
+		entityDetail103.Components = list116;
+		dictionary2["LevelPlay2"] = entityDetail103;
 		IEntityDetail entityDetail104 = new IEntityDetail
 		{
 			Category = "场景交互物类",
@@ -3127,9 +3165,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 5;
-		List<EConfigComponent> list115 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list115, num);
-		span = CollectionsMarshal.AsSpan(list115);
+		List<EConfigComponent> list117 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list117, num);
+		span = CollectionsMarshal.AsSpan(list117);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -3140,7 +3178,7 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
 		span[num2] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail104.Components = list115;
+		entityDetail104.Components = list117;
 		dictionary2["LevelPlayReward"] = entityDetail104;
 		IEntityDetail entityDetail105 = new IEntityDetail
 		{
@@ -3152,64 +3190,6 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 6;
-		List<EConfigComponent> list116 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list116, num2);
-		span = CollectionsMarshal.AsSpan(list116);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.TeleportComponent;
-		num++;
-		span[num] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail105.Components = list116;
-		dictionary2["Teleporter"] = entityDetail105;
-		IEntityDetail entityDetail106 = new IEntityDetail
-		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.WS,
-			Status = "可使用",
-			Description = "带触发器的传送点",
-			EntityType = "带触发器的传送点(TriggerTeleporter)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 8;
-		List<EConfigComponent> list117 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list117, num);
-		span = CollectionsMarshal.AsSpan(list117);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TeleportComponent;
-		num2++;
-		span[num2] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail106.Components = list117;
-		dictionary2["TriggerTeleporter"] = entityDetail106;
-		IEntityDetail entityDetail107 = new IEntityDetail
-		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.GBL,
-			Status = "可使用",
-			Description = "",
-			EntityType = "副本传送点(DungeonTeleporter)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 5;
 		List<EConfigComponent> list118 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list118, num2);
 		span = CollectionsMarshal.AsSpan(list118);
@@ -3222,16 +3202,18 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
+		span[num] = EConfigComponent.TeleportComponent;
+		num++;
 		span[num] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail107.Components = list118;
-		dictionary2["DungeonTeleporter"] = entityDetail107;
-		IEntityDetail entityDetail108 = new IEntityDetail
+		entityDetail105.Components = list118;
+		dictionary2["Teleporter"] = entityDetail105;
+		IEntityDetail entityDetail106 = new IEntityDetail
 		{
 			Category = "场景交互物类",
-			Owner = ETdDeveloper.GBL,
+			Owner = ETdDeveloper.WS,
 			Status = "可使用",
-			Description = "\r\n        该类型的实体是副本入口，玩家靠近后点击交互按钮可以呼出副本选择界面，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/I4VCwNRJSiLRqAk2UgHccPASnDc 。",
-			EntityType = "副本入口(DungeonEntry)",
+			Description = "带触发器的传送点",
+			EntityType = "带触发器的传送点(TriggerTeleporter)",
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 10;
@@ -3245,66 +3227,40 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
+		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.ItemFoundation2;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
 		span[num2] = EConfigComponent.TeleportComponent;
 		num2++;
 		span[num2] = EConfigComponent.NearbyTrackingComponent;
 		num2++;
-		span[num2] = EConfigComponent.DungeonEntryComponent;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityVisibleComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		entityDetail108.Components = list119;
-		dictionary2["DungeonEntry"] = entityDetail108;
-		IEntityDetail entityDetail109 = new IEntityDetail
-		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.LYW,
-			Status = "开发中",
-			Description = "\r\n        该类型的实体是副本入口，玩家靠近后点击交互按钮可以呼出副本选择界面，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/I4VCwNRJSiLRqAk2UgHccPASnDc 。",
-			EntityType = "带触发器的副本入口(DungeonEntryWithTrigger)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 10;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail106.Components = list119;
+		num2 = 2;
 		List<EConfigComponent> list120 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list120, num2);
 		span = CollectionsMarshal.AsSpan(list120);
 		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TeleportComponent;
-		num++;
-		span[num] = EConfigComponent.DungeonEntryComponent;
+		span[num] = EConfigComponent.ConditionListenerComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		num++;
-		span[num] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail109.Components = list120;
-		dictionary2["DungeonEntryWithTrigger"] = entityDetail109;
-		IEntityDetail entityDetail110 = new IEntityDetail
+		entityDetail106.DefaultDisabledComponents = list120;
+		dictionary2["TriggerTeleporter"] = entityDetail106;
+		IEntityDetail entityDetail107 = new IEntityDetail
 		{
-			Category = "触发器类",
-			Owner = ETdDeveloper.HWC,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.GBL,
 			Status = "可使用",
-			Description = "\r\n该类型的实体被视为关卡中的检查点，玩家死亡时会在上一个激活的检查点位置复活。\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/IejbwWTGXieuESktU07clXEYnDg#part-HKFNdwkUpo9Be0xJwUVcOGUfnlb)组件来控制实体状态：常态&激活。\r\n- 通过[Range](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Uxu9dEsPYoRGOKxlzCrcnkWtnId)组件设置触发区域。\r\n- 通过[Trigger](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-QjUadwQL2o8DhFxgr03cvjw4nyb)组件设置，玩家进入Range范围内后将实体状态改成激活态。\r\n- 通过[ResurrectionComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GHHodcPloosyh7x7dC7cclAonDb)组件，配置复活后传送到的基于复活点实体的相对位置。",
-			EntityType = "复活点(Resurrection)",
+			Description = "",
+			EntityType = "副本传送点(DungeonTeleporter)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
+		num = 5;
 		List<EConfigComponent> list121 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list121, num);
 		span = CollectionsMarshal.AsSpan(list121);
@@ -3315,14 +3271,109 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.NearbyTrackingComponent;
+		entityDetail107.Components = list121;
+		dictionary2["DungeonTeleporter"] = entityDetail107;
+		IEntityDetail entityDetail108 = new IEntityDetail
+		{
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.GBL,
+			Status = "可使用",
+			Description = "\r\n        该类型的实体是副本入口，玩家靠近后点击交互按钮可以呼出副本选择界面，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/I4VCwNRJSiLRqAk2UgHccPASnDc 。",
+			EntityType = "副本入口(DungeonEntry)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 10;
+		List<EConfigComponent> list122 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list122, num2);
+		span = CollectionsMarshal.AsSpan(list122);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.ItemFoundation2;
+		num++;
+		span[num] = EConfigComponent.TeleportComponent;
+		num++;
+		span[num] = EConfigComponent.NearbyTrackingComponent;
+		num++;
+		span[num] = EConfigComponent.DungeonEntryComponent;
+		num++;
+		span[num] = EConfigComponent.EntityVisibleComponent;
+		num++;
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		entityDetail108.Components = list122;
+		dictionary2["DungeonEntry"] = entityDetail108;
+		IEntityDetail entityDetail109 = new IEntityDetail
+		{
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.LYW,
+			Status = "开发中",
+			Description = "\r\n        该类型的实体是副本入口，玩家靠近后点击交互按钮可以呼出副本选择界面，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/I4VCwNRJSiLRqAk2UgHccPASnDc 。",
+			EntityType = "带触发器的副本入口(DungeonEntryWithTrigger)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 10;
+		List<EConfigComponent> list123 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list123, num);
+		span = CollectionsMarshal.AsSpan(list123);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
 		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
+		span[num2] = EConfigComponent.TeleportComponent;
 		num2++;
-		span[num2] = EConfigComponent.ResurrectionComponent;
-		entityDetail110.Components = list121;
+		span[num2] = EConfigComponent.DungeonEntryComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		num2++;
+		span[num2] = EConfigComponent.NearbyTrackingComponent;
+		entityDetail109.Components = list123;
+		dictionary2["DungeonEntryWithTrigger"] = entityDetail109;
+		IEntityDetail entityDetail110 = new IEntityDetail
+		{
+			Category = "触发器类",
+			Owner = ETdDeveloper.HWC,
+			Status = "可使用",
+			Description = "\r\n该类型的实体被视为关卡中的检查点，玩家死亡时会在上一个激活的检查点位置复活。\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/IejbwWTGXieuESktU07clXEYnDg#part-HKFNdwkUpo9Be0xJwUVcOGUfnlb)组件来控制实体状态：常态&激活。\r\n- 通过[Range](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Uxu9dEsPYoRGOKxlzCrcnkWtnId)组件设置触发区域。\r\n- 通过[Trigger](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-QjUadwQL2o8DhFxgr03cvjw4nyb)组件设置，玩家进入Range范围内后将实体状态改成激活态。\r\n- 通过[ResurrectionComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GHHodcPloosyh7x7dC7cclAonDb)组件，配置复活后传送到的基于复活点实体的相对位置。",
+			EntityType = "复活点(Resurrection)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 7;
+		List<EConfigComponent> list124 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list124, num2);
+		span = CollectionsMarshal.AsSpan(list124);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.ResurrectionComponent;
+		entityDetail110.Components = list124;
 		dictionary2["Resurrection"] = entityDetail110;
 		IEntityDetail entityDetail111 = new IEntityDetail
 		{
@@ -3333,94 +3384,7 @@ public static class IEntityDefine
 			EntityType = "踩踏机关(Trample)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
-		List<EConfigComponent> list122 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list122, num2);
-		span = CollectionsMarshal.AsSpan(list122);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TrampleComponent;
-		entityDetail111.Components = list122;
-		dictionary2["Trample"] = entityDetail111;
-		IEntityDetail entityDetail112 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n该类型的实体用于踩踏机关机关的功能实现，详情点击跳转\ud83d\udc49[踩踏机关组件](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GjvFds0ctoi8m4xzXTUcNCyrnVe)。",
-			EntityType = "踩踏机关2(Trample2)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 8;
-		List<EConfigComponent> list123 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list123, num);
-		span = CollectionsMarshal.AsSpan(list123);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TrampleComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail112.Components = list123;
-		dictionary2["Trample2"] = entityDetail112;
-		IEntityDetail entityDetail113 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n    型的实体用于踩踏机关机关的功能实现，详情点击跳转\ud83d\udc49[踩踏机关组件](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GjvFds0ctoi8m4xzXTUcNCyrnVe)。",
-			EntityType = "踩踏机关3(Trample3)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 8;
-		List<EConfigComponent> list124 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list124, num2);
-		span = CollectionsMarshal.AsSpan(list124);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TrampleComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.HitComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail113.Components = list124;
-		dictionary2["Trample3"] = entityDetail113;
-		IEntityDetail entityDetail114 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.GBL,
-			Status = "可使用",
-			Description = "进入区域上Buff，利用TrampleComponent控制一段时间后触发传送等效果，期间离开触发区域可打断效果触发",
-			EntityType = "可打断式效果触发区域(EffectTrampleArea)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 7;
+		num = 5;
 		List<EConfigComponent> list125 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list125, num);
 		span = CollectionsMarshal.AsSpan(list125);
@@ -3433,23 +3397,19 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.EffectAreaComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
 		span[num2] = EConfigComponent.TrampleComponent;
-		entityDetail114.Components = list125;
-		dictionary2["EffectTrampleArea"] = entityDetail114;
-		IEntityDetail entityDetail115 = new IEntityDetail
+		entityDetail111.Components = list125;
+		dictionary2["Trample"] = entityDetail111;
+		IEntityDetail entityDetail112 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "功能同Trample2，在其基础上新增SceneItemAttributeComponent",
-			EntityType = "带场景物件属性的踩踏机关(TrampleWithSceneItemAttribute)",
+			Description = "\r\n该类型的实体用于踩踏机关机关的功能实现，详情点击跳转\ud83d\udc49[踩踏机关组件](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GjvFds0ctoi8m4xzXTUcNCyrnVe)。",
+			EntityType = "踩踏机关2(Trample2)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 7;
+		num2 = 8;
 		List<EConfigComponent> list126 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list126, num2);
 		span = CollectionsMarshal.AsSpan(list126);
@@ -3460,25 +3420,27 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		num++;
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
 		span[num] = EConfigComponent.TrampleComponent;
 		num++;
 		span[num] = EConfigComponent.TriggerComponent;
-		entityDetail115.Components = list126;
-		dictionary2["TrampleWithSceneItemAttribute"] = entityDetail115;
-		IEntityDetail entityDetail116 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		entityDetail112.Components = list126;
+		dictionary2["Trample2"] = entityDetail112;
+		IEntityDetail entityDetail113 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.JLF,
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体被视为交互机关，玩家可通过点击交互键进行交互改变其状态，并触发某些Action。\r\n- 通过[Interact](https://kurogame.feishu.cn/wiki/MAmbwtWWWis2ihkchLZcH9SanHe)组件设置交互。\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-WFAhdyaAgovZ8txawWLcg0qQnmh)组件设置机关状态，以及状态改变后触发的Action。\r\n- 通过[InteractGearComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-HHjCdQJJgoC0P4xIM2Xcrk1vnof)组件设置机关状态改变时Action触发的延时。",
-			EntityType = "交互机关(InteractGear)",
+			Description = "\r\n    型的实体用于踩踏机关机关的功能实现，详情点击跳转\ud83d\udc49[踩踏机关组件](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GjvFds0ctoi8m4xzXTUcNCyrnVe)。",
+			EntityType = "踩踏机关3(Trample3)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 10;
+		num = 8;
 		List<EConfigComponent> list127 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list127, num);
 		span = CollectionsMarshal.AsSpan(list127);
@@ -3489,38 +3451,56 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
+		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		span[num2] = EConfigComponent.TrampleComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractGearComponent;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.HitComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemEventListenerComponent;
-		entityDetail116.Components = list127;
-		num2 = 1;
+		entityDetail113.Components = list127;
+		dictionary2["Trample3"] = entityDetail113;
+		IEntityDetail entityDetail114 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.GBL,
+			Status = "可使用",
+			Description = "进入区域上Buff，利用TrampleComponent控制一段时间后触发传送等效果，期间离开触发区域可打断效果触发",
+			EntityType = "可打断式效果触发区域(EffectTrampleArea)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 7;
 		List<EConfigComponent> list128 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list128, num2);
 		span = CollectionsMarshal.AsSpan(list128);
 		num = 0;
-		span[num] = EConfigComponent.SceneItemEventListenerComponent;
-		entityDetail116.DefaultDisabledComponents = list128;
-		dictionary2["InteractGear"] = entityDetail116;
-		IEntityDetail entityDetail117 = new IEntityDetail
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.EffectAreaComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.TrampleComponent;
+		entityDetail114.Components = list128;
+		dictionary2["EffectTrampleArea"] = entityDetail114;
+		IEntityDetail entityDetail115 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "在交互机关基础上支持旋转",
-			EntityType = "交互机关2(InteractGear2)",
+			Description = "功能同Trample2，在其基础上新增SceneItemAttributeComponent",
+			EntityType = "带场景物件属性的踩踏机关(TrampleWithSceneItemAttribute)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 12;
+		num = 7;
 		List<EConfigComponent> list129 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list129, num);
 		span = CollectionsMarshal.AsSpan(list129);
@@ -3531,31 +3511,102 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.RotatorComponent2;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemEventListenerComponent;
-		num2++;
 		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail117.Components = list129;
-		num2 = 1;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TrampleComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		entityDetail115.Components = list129;
+		dictionary2["TrampleWithSceneItemAttribute"] = entityDetail115;
+		IEntityDetail entityDetail116 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.JLF,
+			Status = "可使用",
+			Description = "\r\n该类型的实体被视为交互机关，玩家可通过点击交互键进行交互改变其状态，并触发某些Action。\r\n- 通过[Interact](https://kurogame.feishu.cn/wiki/MAmbwtWWWis2ihkchLZcH9SanHe)组件设置交互。\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-WFAhdyaAgovZ8txawWLcg0qQnmh)组件设置机关状态，以及状态改变后触发的Action。\r\n- 通过[InteractGearComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-HHjCdQJJgoC0P4xIM2Xcrk1vnof)组件设置机关状态改变时Action触发的延时。",
+			EntityType = "交互机关(InteractGear)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 10;
 		List<EConfigComponent> list130 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list130, num2);
 		span = CollectionsMarshal.AsSpan(list130);
 		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.InteractGearComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
 		span[num] = EConfigComponent.SceneItemEventListenerComponent;
-		entityDetail117.DefaultDisabledComponents = list130;
+		entityDetail116.Components = list130;
+		num = 1;
+		List<EConfigComponent> list131 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list131, num);
+		span = CollectionsMarshal.AsSpan(list131);
+		num2 = 0;
+		span[num2] = EConfigComponent.SceneItemEventListenerComponent;
+		entityDetail116.DefaultDisabledComponents = list131;
+		dictionary2["InteractGear"] = entityDetail116;
+		IEntityDetail entityDetail117 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
+			Status = "可使用",
+			Description = "在交互机关基础上支持旋转",
+			EntityType = "交互机关2(InteractGear2)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 12;
+		List<EConfigComponent> list132 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list132, num2);
+		span = CollectionsMarshal.AsSpan(list132);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.InteractGearComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.RotatorComponent2;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemEventListenerComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail117.Components = list132;
+		num = 1;
+		List<EConfigComponent> list133 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list133, num);
+		span = CollectionsMarshal.AsSpan(list133);
+		num2 = 0;
+		span[num2] = EConfigComponent.SceneItemEventListenerComponent;
+		entityDetail117.DefaultDisabledComponents = list133;
 		dictionary2["InteractGear2"] = entityDetail117;
 		IEntityDetail entityDetail118 = new IEntityDetail
 		{
@@ -3566,96 +3617,7 @@ public static class IEntityDefine
 			EntityType = "可打击交互机关(InteractGearCanHit)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 13;
-		List<EConfigComponent> list131 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list131, num);
-		span = CollectionsMarshal.AsSpan(list131);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.RotatorComponent2;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemEventListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail118.Components = list131;
-		num2 = 1;
-		List<EConfigComponent> list132 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list132, num2);
-		span = CollectionsMarshal.AsSpan(list132);
-		num = 0;
-		span[num] = EConfigComponent.SceneItemEventListenerComponent;
-		entityDetail118.DefaultDisabledComponents = list132;
-		dictionary2["InteractGearCanHit"] = entityDetail118;
-		IEntityDetail entityDetail119 = new IEntityDetail
-		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.WS,
-			Status = "开发中",
-			Description = "带触发器和场景物件属性的交互机关",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "交互机关带触发器(InteractGearTrigger)"
-		};
-		num = 13;
-		List<EConfigComponent> list133 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list133, num);
-		span = CollectionsMarshal.AsSpan(list133);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemEventListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail119.Components = list133;
-		dictionary2["InteractGearTrigger"] = entityDetail119;
-		IEntityDetail entityDetail120 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.GBL,
-			Status = "可使用",
-			Description = "含有玩法数据持久化组件和机关预制体表现组件，可保存界面玩法等类型玩法的数据，并在机关预制体上表现",
-			EntityType = "玩法交互机关(GameplayInteractGear)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 9;
+		num2 = 13;
 		List<EConfigComponent> list134 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list134, num2);
 		span = CollectionsMarshal.AsSpan(list134);
@@ -3668,66 +3630,80 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.InteractComponent;
 		num++;
-		span[num] = EConfigComponent.InteractGearComponent;
-		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
-		span[num] = EConfigComponent.GameplayDataPersistenceComponent;
+		span[num] = EConfigComponent.InteractGearComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.RotatorComponent2;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
 		span[num] = EConfigComponent.VarComponent;
 		num++;
-		span[num] = EConfigComponent.LevelPrefabPerformComponent;
-		entityDetail120.Components = list134;
-		dictionary2["GameplayInteractGear"] = entityDetail120;
-		IEntityDetail entityDetail121 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HWC,
-			Status = "可使用",
-			Description = "\r\n该类型的实体被视为电梯，可通过交互使其在不同坐标点之间来回移动。\r\n- 通过[LiftComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GutVdntk0oFq8oxZrVWcELM8nah)组件设置电梯每个停靠点的位置、以及在停靠点之间的移动速度等参数。\r\n- 通过[InteractComponent](https://kurogame.feishu.cn/wiki/MAmbwtWWWis2ihkchLZcH9SanHe)组件设置交互，可通过交互使电梯在停靠点之间移动。",
-			EntityType = "电梯(Lift)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 9;
+		span[num] = EConfigComponent.SceneItemEventListenerComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail118.Components = list134;
+		num = 1;
 		List<EConfigComponent> list135 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list135, num);
 		span = CollectionsMarshal.AsSpan(list135);
 		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.LiftComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.ExtraRangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail121.Components = list135;
-		num2 = 2;
+		span[num2] = EConfigComponent.SceneItemEventListenerComponent;
+		entityDetail118.DefaultDisabledComponents = list135;
+		dictionary2["InteractGearCanHit"] = entityDetail118;
+		IEntityDetail entityDetail119 = new IEntityDetail
+		{
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.WS,
+			Status = "开发中",
+			Description = "带触发器和场景物件属性的交互机关",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "交互机关带触发器(InteractGearTrigger)"
+		};
+		num2 = 13;
 		List<EConfigComponent> list136 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list136, num2);
 		span = CollectionsMarshal.AsSpan(list136);
 		num = 0;
-		span[num] = EConfigComponent.ExtraRangeComponent;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.InteractGearComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemEventListenerComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail121.DefaultDisabledComponents = list136;
-		dictionary2["Lift"] = entityDetail121;
-		IEntityDetail entityDetail122 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail119.Components = list136;
+		dictionary2["InteractGearTrigger"] = entityDetail119;
+		IEntityDetail entityDetail120 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
+			Owner = ETdDeveloper.GBL,
 			Status = "可使用",
-			Description = "在原电梯基础上新增监听组件",
-			EntityType = "电梯2(Lift2)",
+			Description = "含有玩法数据持久化组件和机关预制体表现组件，可保存界面玩法等类型玩法的数据，并在机关预制体上表现",
+			EntityType = "玩法交互机关(GameplayInteractGear)",
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 9;
@@ -3743,16 +3719,91 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
-		span[num2] = EConfigComponent.LiftComponent;
+		span[num2] = EConfigComponent.InteractGearComponent;
 		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
+		span[num2] = EConfigComponent.GameplayDataPersistenceComponent;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
+		span[num2] = EConfigComponent.VarComponent;
 		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		entityDetail122.Components = list137;
+		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
+		entityDetail120.Components = list137;
+		dictionary2["GameplayInteractGear"] = entityDetail120;
+		IEntityDetail entityDetail121 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HWC,
+			Status = "可使用",
+			Description = "\r\n该类型的实体被视为电梯，可通过交互使其在不同坐标点之间来回移动。\r\n- 通过[LiftComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GutVdntk0oFq8oxZrVWcELM8nah)组件设置电梯每个停靠点的位置、以及在停靠点之间的移动速度等参数。\r\n- 通过[InteractComponent](https://kurogame.feishu.cn/wiki/MAmbwtWWWis2ihkchLZcH9SanHe)组件设置交互，可通过交互使电梯在停靠点之间移动。",
+			EntityType = "电梯(Lift)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 9;
+		List<EConfigComponent> list138 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list138, num2);
+		span = CollectionsMarshal.AsSpan(list138);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.LiftComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.ExtraRangeComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail121.Components = list138;
+		num = 2;
+		List<EConfigComponent> list139 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list139, num);
+		span = CollectionsMarshal.AsSpan(list139);
+		num2 = 0;
+		span[num2] = EConfigComponent.ExtraRangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail121.DefaultDisabledComponents = list139;
+		dictionary2["Lift"] = entityDetail121;
+		IEntityDetail entityDetail122 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
+			Status = "可使用",
+			Description = "在原电梯基础上新增监听组件",
+			EntityType = "电梯2(Lift2)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 9;
+		List<EConfigComponent> list140 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list140, num2);
+		span = CollectionsMarshal.AsSpan(list140);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.LiftComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.ClientConditionListenerComponent;
+		entityDetail122.Components = list140;
 		dictionary2["Lift2"] = entityDetail122;
 		IEntityDetail entityDetail123 = new IEntityDetail
 		{
@@ -3763,10 +3814,49 @@ public static class IEntityDefine
 			EntityType = "Sequence电梯(SequenceLift)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 12;
-		List<EConfigComponent> list138 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list138, num2);
-		span = CollectionsMarshal.AsSpan(list138);
+		num = 12;
+		List<EConfigComponent> list141 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list141, num);
+		span = CollectionsMarshal.AsSpan(list141);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		num2++;
+		span[num2] = EConfigComponent.LevelSequenceFrameEventComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.LiftComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.VarComponent;
+		entityDetail123.Components = list141;
+		dictionary2["SequenceLift"] = entityDetail123;
+		IEntityDetail entityDetail124 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.LYW,
+			Status = "开发中",
+			Description = "Sequence电梯，在其基础上增加SceneItemAttributeComponent",
+			EntityType = "带场景物件属性的Sequence电梯(SequenceLiftWithSceneItemAttribute)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 13;
+		List<EConfigComponent> list142 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list142, num2);
+		span = CollectionsMarshal.AsSpan(list142);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -3790,49 +3880,10 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.SceneItemMovementComponent;
 		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
 		span[num] = EConfigComponent.VarComponent;
-		entityDetail123.Components = list138;
-		dictionary2["SequenceLift"] = entityDetail123;
-		IEntityDetail entityDetail124 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.LYW,
-			Status = "开发中",
-			Description = "Sequence电梯，在其基础上增加SceneItemAttributeComponent",
-			EntityType = "带场景物件属性的Sequence电梯(SequenceLiftWithSceneItemAttribute)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 13;
-		List<EConfigComponent> list139 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list139, num);
-		span = CollectionsMarshal.AsSpan(list139);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		num2++;
-		span[num2] = EConfigComponent.LevelSequenceFrameEventComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.LiftComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail124.Components = list139;
+		entityDetail124.Components = list142;
 		dictionary2["SequenceLiftWithSceneItemAttribute"] = entityDetail124;
 		IEntityDetail entityDetail125 = new IEntityDetail
 		{
@@ -3843,17 +3894,17 @@ public static class IEntityDefine
 			EntityType = "刷怪器实体(SpawnMonster)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 3;
-		List<EConfigComponent> list140 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list140, num2);
-		span = CollectionsMarshal.AsSpan(list140);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.SpawnMonsterComponent;
-		entityDetail125.Components = list140;
+		num = 3;
+		List<EConfigComponent> list143 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list143, num);
+		span = CollectionsMarshal.AsSpan(list143);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.SpawnMonsterComponent;
+		entityDetail125.Components = list143;
 		dictionary2["SpawnMonster"] = entityDetail125;
 		IEntityDetail entityDetail126 = new IEntityDetail
 		{
@@ -3864,15 +3915,15 @@ public static class IEntityDefine
 			EntityType = "动态刷怪点(DynamicSpawnMonsterPoint)",
 			EntityLogic = EEntityLogic.ClientOnly
 		};
-		num = 2;
-		List<EConfigComponent> list141 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list141, num);
-		span = CollectionsMarshal.AsSpan(list141);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.DynamicSpawnMonsterPointComponent;
-		entityDetail126.Components = list141;
+		num2 = 2;
+		List<EConfigComponent> list144 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list144, num2);
+		span = CollectionsMarshal.AsSpan(list144);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.DynamicSpawnMonsterPointComponent;
+		entityDetail126.Components = list144;
 		dictionary2["DynamicSpawnMonsterPoint"] = entityDetail126;
 		IEntityDetail entityDetail127 = new IEntityDetail
 		{
@@ -3883,17 +3934,17 @@ public static class IEntityDefine
 			EntityType = "动态刷怪器(DynamicSpawnMonster)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 3;
-		List<EConfigComponent> list142 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list142, num2);
-		span = CollectionsMarshal.AsSpan(list142);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.DynamicSpawnMonsterComponent;
-		entityDetail127.Components = list142;
+		num = 3;
+		List<EConfigComponent> list145 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list145, num);
+		span = CollectionsMarshal.AsSpan(list145);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.DynamicSpawnMonsterComponent;
+		entityDetail127.Components = list145;
 		dictionary2["DynamicSpawnMonster"] = entityDetail127;
 		IEntityDetail entityDetail128 = new IEntityDetail
 		{
@@ -3904,41 +3955,10 @@ public static class IEntityDefine
 			EntityType = "打击机关(TargetGear)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 8;
-		List<EConfigComponent> list143 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list143, num);
-		span = CollectionsMarshal.AsSpan(list143);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail128.Components = list143;
-		dictionary2["TargetGear"] = entityDetail128;
-		IEntityDetail entityDetail129 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n该类型的实体为打击机关，可通过攻击使其状态发生变化\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Q0ZVdEDKloUC7gxs0fOckFQpn3g)组件定义状态类型、以及不同状态下、以及状态切换过程中的美术表现。\r\n- 通过[TargetGearComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-WKfedHvaEobcrUxYZRlc4MbonUh)设置受击后的逻辑。",
-			EntityType = "打击机关2(TargetGear2)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 9;
-		List<EConfigComponent> list144 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list144, num2);
-		span = CollectionsMarshal.AsSpan(list144);
+		num2 = 8;
+		List<EConfigComponent> list146 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list146, num2);
+		span = CollectionsMarshal.AsSpan(list146);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -3950,14 +3970,45 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.FightInteractComponent;
 		num++;
-		span[num] = EConfigComponent.CollectComponent;
-		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemMovementComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail129.Components = list144;
+		entityDetail128.Components = list146;
+		dictionary2["TargetGear"] = entityDetail128;
+		IEntityDetail entityDetail129 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
+			Status = "可使用",
+			Description = "\r\n该类型的实体为打击机关，可通过攻击使其状态发生变化\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Q0ZVdEDKloUC7gxs0fOckFQpn3g)组件定义状态类型、以及不同状态下、以及状态切换过程中的美术表现。\r\n- 通过[TargetGearComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-WKfedHvaEobcrUxYZRlc4MbonUh)设置受击后的逻辑。",
+			EntityType = "打击机关2(TargetGear2)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 9;
+		List<EConfigComponent> list147 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list147, num);
+		span = CollectionsMarshal.AsSpan(list147);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.CollectComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		entityDetail129.Components = list147;
 		dictionary2["TargetGear2"] = entityDetail129;
 		IEntityDetail entityDetail130 = new IEntityDetail
 		{
@@ -3968,88 +4019,7 @@ public static class IEntityDefine
 			EntityType = "带变量控制的打击机关(TargetGearWithVariable)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 11;
-		List<EConfigComponent> list145 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list145, num);
-		span = CollectionsMarshal.AsSpan(list145);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail130.Components = list145;
-		num2 = 1;
-		List<EConfigComponent> list146 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list146, num2);
-		span = CollectionsMarshal.AsSpan(list146);
-		num = 0;
-		span[num] = EConfigComponent.SceneActorRefComponent;
-		entityDetail130.DefaultDisabledComponents = list146;
-		dictionary2["TargetGearWithVariable"] = entityDetail130;
-		IEntityDetail entityDetail131 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "可使用",
-			Description = "在打击机关的基础上新增LevelPrefabPerform",
-			EntityType = "带运行时预制体改变的打击机关(TargetGearWithLevelPrefabPerform)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 11;
-		List<EConfigComponent> list147 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list147, num);
-		span = CollectionsMarshal.AsSpan(list147);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneBulletComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail131.Components = list147;
-		dictionary2["TargetGearWithLevelPrefabPerform"] = entityDetail131;
-		IEntityDetail entityDetail132 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "可使用",
-			Description = "带条件监听的打击机关",
-			EntityType = "带条件监听的打击机关(TargetGearWithConditionListener)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 8;
+		num2 = 11;
 		List<EConfigComponent> list148 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list148, num2);
 		span = CollectionsMarshal.AsSpan(list148);
@@ -4064,26 +4034,76 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.FightInteractComponent;
 		num++;
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
 		span[num] = EConfigComponent.ConditionListenerComponent;
 		num++;
-		span[num] = EConfigComponent.ClientConditionListenerComponent;
-		entityDetail132.Components = list148;
-		dictionary2["TargetGearWithConditionListener"] = entityDetail132;
-		IEntityDetail entityDetail133 = new IEntityDetail
+		span[num] = EConfigComponent.VarComponent;
+		entityDetail130.Components = list148;
+		num = 1;
+		List<EConfigComponent> list149 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list149, num);
+		span = CollectionsMarshal.AsSpan(list149);
+		num2 = 0;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		entityDetail130.DefaultDisabledComponents = list149;
+		dictionary2["TargetGearWithVariable"] = entityDetail130;
+		IEntityDetail entityDetail131 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体为打击机关，可通过攻击使其状态发生变化\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Q0ZVdEDKloUC7gxs0fOckFQpn3g)组件定义状态类型、以及不同状态下、以及状态切换过程中的美术表现。\r\n- 通过[TargetGearComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-WKfedHvaEobcrUxYZRlc4MbonUh)设置受击后的逻辑。\r\n- 基本功能等同于TargetGear，额外支持引用和修改Actor",
-			EntityType = "打击机关加强版(TargetGearPro)",
+			Description = "在打击机关的基础上新增LevelPrefabPerform",
+			EntityType = "带运行时预制体改变的打击机关(TargetGearWithLevelPrefabPerform)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 9;
-		List<EConfigComponent> list149 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list149, num);
-		span = CollectionsMarshal.AsSpan(list149);
+		num2 = 11;
+		List<EConfigComponent> list150 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list150, num2);
+		span = CollectionsMarshal.AsSpan(list150);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.LevelPrefabPerformComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.SceneBulletComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail131.Components = list150;
+		dictionary2["TargetGearWithLevelPrefabPerform"] = entityDetail131;
+		IEntityDetail entityDetail132 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.OZH,
+			Status = "可使用",
+			Description = "带条件监听的打击机关",
+			EntityType = "带条件监听的打击机关(TargetGearWithConditionListener)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 8;
+		List<EConfigComponent> list151 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list151, num);
+		span = CollectionsMarshal.AsSpan(list151);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -4097,26 +4117,24 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
 		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		entityDetail133.Components = list149;
-		dictionary2["TargetGearPro"] = entityDetail133;
-		IEntityDetail entityDetail134 = new IEntityDetail
+		span[num2] = EConfigComponent.ClientConditionListenerComponent;
+		entityDetail132.Components = list151;
+		dictionary2["TargetGearWithConditionListener"] = entityDetail132;
+		IEntityDetail entityDetail133 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体为打击机关，可通过攻击使其状态发生变化\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Q0ZVdEDKloUC7gxs0fOckFQpn3g)组件定义状态类型、以及不同状态下、以及状态切换过程中的美术表现。\r\n- 通过[TargetGearComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-WKfedHvaEobcrUxYZRlc4MbonUh)设置受击后的逻辑。\r\n- 基本功能等同于TargetGear，额外支持范围检测和触发",
-			EntityType = "带范围触发的打击机关(RangeTriggerTargetGear)",
+			Description = "\r\n该类型的实体为打击机关，可通过攻击使其状态发生变化\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Q0ZVdEDKloUC7gxs0fOckFQpn3g)组件定义状态类型、以及不同状态下、以及状态切换过程中的美术表现。\r\n- 通过[TargetGearComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-WKfedHvaEobcrUxYZRlc4MbonUh)设置受击后的逻辑。\r\n- 基本功能等同于TargetGear，额外支持引用和修改Actor",
+			EntityType = "打击机关加强版(TargetGearPro)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 10;
-		List<EConfigComponent> list150 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list150, num2);
-		span = CollectionsMarshal.AsSpan(list150);
+		num2 = 9;
+		List<EConfigComponent> list152 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list152, num2);
+		span = CollectionsMarshal.AsSpan(list152);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -4134,10 +4152,43 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		entityDetail134.Components = list150;
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		entityDetail133.Components = list152;
+		dictionary2["TargetGearPro"] = entityDetail133;
+		IEntityDetail entityDetail134 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
+			Status = "可使用",
+			Description = "\r\n该类型的实体为打击机关，可通过攻击使其状态发生变化\r\n- 通过[EntityStateComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Q0ZVdEDKloUC7gxs0fOckFQpn3g)组件定义状态类型、以及不同状态下、以及状态切换过程中的美术表现。\r\n- 通过[TargetGearComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-WKfedHvaEobcrUxYZRlc4MbonUh)设置受击后的逻辑。\r\n- 基本功能等同于TargetGear，额外支持范围检测和触发",
+			EntityType = "带范围触发的打击机关(RangeTriggerTargetGear)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 10;
+		List<EConfigComponent> list153 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list153, num);
+		span = CollectionsMarshal.AsSpan(list153);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		entityDetail134.Components = list153;
 		dictionary2["RangeTriggerTargetGear"] = entityDetail134;
 		IEntityDetail entityDetail135 = new IEntityDetail
 		{
@@ -4148,37 +4199,10 @@ public static class IEntityDefine
 			EntityType = "打击机关组(TargetGearGroup)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 6;
-		List<EConfigComponent> list151 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list151, num);
-		span = CollectionsMarshal.AsSpan(list151);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearGroupComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail135.Components = list151;
-		dictionary2["TargetGearGroup"] = entityDetail135;
-		IEntityDetail entityDetail136 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n该类型的实体用于统一管理一批打击机关实体的完成逻辑。\r\n- 通过[TargetGearGroupComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-K9FPdg60IoujBgx5P1qcjf7vnhg)组件来配置组内的机关实体列表，并设置该组机关的完成条件。",
-			EntityType = "打击机关组(TargetGearGroup2)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 8;
-		List<EConfigComponent> list152 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list152, num2);
-		span = CollectionsMarshal.AsSpan(list152);
+		num2 = 6;
+		List<EConfigComponent> list154 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list154, num2);
+		span = CollectionsMarshal.AsSpan(list154);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -4191,11 +4215,38 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.TargetGearGroupComponent;
 		num++;
 		span[num] = EConfigComponent.VarComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		entityDetail136.Components = list152;
+		entityDetail135.Components = list154;
+		dictionary2["TargetGearGroup"] = entityDetail135;
+		IEntityDetail entityDetail136 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
+			Status = "可使用",
+			Description = "\r\n该类型的实体用于统一管理一批打击机关实体的完成逻辑。\r\n- 通过[TargetGearGroupComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-K9FPdg60IoujBgx5P1qcjf7vnhg)组件来配置组内的机关实体列表，并设置该组机关的完成条件。",
+			EntityType = "打击机关组(TargetGearGroup2)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 8;
+		List<EConfigComponent> list155 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list155, num);
+		span = CollectionsMarshal.AsSpan(list155);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearGroupComponent;
+		num2++;
+		span[num2] = EConfigComponent.VarComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		entityDetail136.Components = list155;
 		dictionary2["TargetGearGroup2"] = entityDetail136;
 		IEntityDetail entityDetail137 = new IEntityDetail
 		{
@@ -4206,92 +4257,7 @@ public static class IEntityDefine
 			EntityType = "禁锢陷阱(BondageTrap)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
-		List<EConfigComponent> list153 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list153, num);
-		span = CollectionsMarshal.AsSpan(list153);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail137.Components = list153;
-		dictionary2["BondageTrap"] = entityDetail137;
-		IEntityDetail entityDetail138 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n该类型的实体是一种特殊的[组刷新器](https://kurogame.feishu.cn/wiki/IejbwWTGXieuESktU07clXEYnDg#part-GKCvdaIkpottVGxQ8MYcO4FMnje)，所属实体的类型是被控物",
-			EntityType = "爆裂鸣晶底座(BurstCrystalFoundation)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 6;
-		List<EConfigComponent> list154 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list154, num2);
-		span = CollectionsMarshal.AsSpan(list154);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.ItemFoundation2;
-		num++;
-		span[num] = EConfigComponent.RefreshGroupComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail138.Components = list154;
-		dictionary2["BurstCrystalFoundation"] = entityDetail138;
-		IEntityDetail entityDetail139 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "可使用",
-			Description = "功能同BurstCrystalFoundation，在其基础上新增SceneItemAttributeComponent",
-			EntityType = "爆裂鸣晶底座2(BurstCrystalFoundation2)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 7;
-		List<EConfigComponent> list155 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list155, num);
-		span = CollectionsMarshal.AsSpan(list155);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.ItemFoundation2;
-		num2++;
-		span[num2] = EConfigComponent.RefreshGroupComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail139.Components = list155;
-		dictionary2["BurstCrystalFoundation2"] = entityDetail139;
-		IEntityDetail entityDetail140 = new IEntityDetail
-		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityType = "挑战守护目标物(GuardTarget)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 4;
+		num2 = 7;
 		List<EConfigComponent> list156 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list156, num2);
 		span = CollectionsMarshal.AsSpan(list156);
@@ -4300,18 +4266,24 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.AiComponent;
+		span[num] = EConfigComponent.TriggerComponent;
 		num++;
-		span[num] = EConfigComponent.AttributeComponent;
-		entityDetail140.Components = list156;
-		dictionary2["GuardTarget"] = entityDetail140;
-		IEntityDetail entityDetail141 = new IEntityDetail
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail137.Components = list156;
+		dictionary2["BondageTrap"] = entityDetail137;
+		IEntityDetail entityDetail138 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体被用于交互开启挑战玩法。",
-			EntityType = "挑战开启交互物(ChallengeInteract)",
+			Description = "\r\n该类型的实体是一种特殊的[组刷新器](https://kurogame.feishu.cn/wiki/IejbwWTGXieuESktU07clXEYnDg#part-GKCvdaIkpottVGxQ8MYcO4FMnje)，所属实体的类型是被控物",
+			EntityType = "爆裂鸣晶底座(BurstCrystalFoundation)",
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 6;
@@ -4325,23 +4297,23 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
+		span[num2] = EConfigComponent.ItemFoundation2;
 		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
+		span[num2] = EConfigComponent.RefreshGroupComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityVisibleComponent;
-		entityDetail141.Components = list157;
-		dictionary2["ChallengeInteract"] = entityDetail141;
-		IEntityDetail entityDetail142 = new IEntityDetail
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail138.Components = list157;
+		dictionary2["BurstCrystalFoundation"] = entityDetail138;
+		IEntityDetail entityDetail139 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于谜题进度提示装置的功能实现，详情点击跳转\ud83d\udc49[StateHintComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-DJIFdOBiooyMDAxbNK3cSKgOnBv)。",
-			EntityType = "谜题进度提示装置(SceneItemStateHint)",
+			Description = "功能同BurstCrystalFoundation，在其基础上新增SceneItemAttributeComponent",
+			EntityType = "爆裂鸣晶底座2(BurstCrystalFoundation2)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 4;
+		num2 = 7;
 		List<EConfigComponent> list158 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list158, num2);
 		span = CollectionsMarshal.AsSpan(list158);
@@ -4352,19 +4324,25 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.StateHintComponent;
-		entityDetail142.Components = list158;
-		dictionary2["SceneItemStateHint"] = entityDetail142;
-		IEntityDetail entityDetail143 = new IEntityDetail
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
+		span[num] = EConfigComponent.ItemFoundation2;
+		num++;
+		span[num] = EConfigComponent.RefreshGroupComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail139.Components = list158;
+		dictionary2["BurstCrystalFoundation2"] = entityDetail139;
+		IEntityDetail entityDetail140 = new IEntityDetail
 		{
 			Category = "",
 			Owner = ETdDeveloper.None,
 			Status = "",
 			Description = "",
-			EntityType = "实体投放组(EntityPackage)",
+			EntityType = "挑战守护目标物(GuardTarget)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 3;
+		num = 4;
 		List<EConfigComponent> list159 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list159, num);
 		span = CollectionsMarshal.AsSpan(list159);
@@ -4373,19 +4351,21 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityPackageComponent;
-		entityDetail143.Components = list159;
-		dictionary2["EntityPackage"] = entityDetail143;
-		IEntityDetail entityDetail144 = new IEntityDetail
+		span[num2] = EConfigComponent.AiComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttributeComponent;
+		entityDetail140.Components = list159;
+		dictionary2["GuardTarget"] = entityDetail140;
+		IEntityDetail entityDetail141 = new IEntityDetail
 		{
-			Category = "触发器类",
-			Owner = ETdDeveloper.ZHX,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体为任务用天空盒，用于控制剧情中的事件&天气变化，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/wikcnPl42GOzoNzXLWUCC9YzrDh 。",
-			EntityType = "范围触发天空盒(SkyboxTrigger)",
+			Description = "\r\n该类型的实体被用于交互开启挑战玩法。",
+			EntityType = "挑战开启交互物(ChallengeInteract)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
+		num2 = 6;
 		List<EConfigComponent> list160 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list160, num2);
 		span = CollectionsMarshal.AsSpan(list160);
@@ -4394,23 +4374,25 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.TriggerComponent;
+		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
+		span[num] = EConfigComponent.InteractComponent;
 		num++;
-		span[num] = EConfigComponent.SkyboxComponent;
-		entityDetail144.Components = list160;
-		dictionary2["SkyboxTrigger"] = entityDetail144;
-		IEntityDetail entityDetail145 = new IEntityDetail
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.EntityVisibleComponent;
+		entityDetail141.Components = list160;
+		dictionary2["ChallengeInteract"] = entityDetail141;
+		IEntityDetail entityDetail142 = new IEntityDetail
 		{
-			Category = "其他类型",
-			Owner = ETdDeveloper.GBL,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于进行与美术资源相关的场景设置，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/wikcn5MkdNv2wAUZyhnZ1UbELhy ",
-			EntityType = "场景气氛(SceneAura)",
+			Description = "\r\n该类型的实体用于谜题进度提示装置的功能实现，详情点击跳转\ud83d\udc49[StateHintComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-DJIFdOBiooyMDAxbNK3cSKgOnBv)。",
+			EntityType = "谜题进度提示装置(SceneItemStateHint)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
+		num = 4;
 		List<EConfigComponent> list161 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list161, num);
 		span = CollectionsMarshal.AsSpan(list161);
@@ -4421,14 +4403,83 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
+		span[num2] = EConfigComponent.StateHintComponent;
+		entityDetail142.Components = list161;
+		dictionary2["SceneItemStateHint"] = entityDetail142;
+		IEntityDetail entityDetail143 = new IEntityDetail
+		{
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityType = "实体投放组(EntityPackage)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 3;
+		List<EConfigComponent> list162 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list162, num2);
+		span = CollectionsMarshal.AsSpan(list162);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityPackageComponent;
+		entityDetail143.Components = list162;
+		dictionary2["EntityPackage"] = entityDetail143;
+		IEntityDetail entityDetail144 = new IEntityDetail
+		{
+			Category = "触发器类",
+			Owner = ETdDeveloper.ZHX,
+			Status = "可使用",
+			Description = "\r\n该类型的实体为任务用天空盒，用于控制剧情中的事件&天气变化，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/wikcnPl42GOzoNzXLWUCC9YzrDh 。",
+			EntityType = "范围触发天空盒(SkyboxTrigger)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 5;
+		List<EConfigComponent> list163 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list163, num);
+		span = CollectionsMarshal.AsSpan(list163);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
-		span[num2] = EConfigComponent.LevelSequenceFrameEventComponent;
+		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.AirWallSpawnerComponent;
+		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail145.Components = list161;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.SkyboxComponent;
+		entityDetail144.Components = list163;
+		dictionary2["SkyboxTrigger"] = entityDetail144;
+		IEntityDetail entityDetail145 = new IEntityDetail
+		{
+			Category = "其他类型",
+			Owner = ETdDeveloper.GBL,
+			Status = "可使用",
+			Description = "\r\n该类型的实体用于进行与美术资源相关的场景设置，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/wikcn5MkdNv2wAUZyhnZ1UbELhy ",
+			EntityType = "场景气氛(SceneAura)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 7;
+		List<EConfigComponent> list164 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list164, num2);
+		span = CollectionsMarshal.AsSpan(list164);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		num++;
+		span[num] = EConfigComponent.LevelSequenceFrameEventComponent;
+		num++;
+		span[num] = EConfigComponent.AirWallSpawnerComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		entityDetail145.Components = list164;
 		dictionary2["SceneAura"] = entityDetail145;
 		IEntityDetail entityDetail146 = new IEntityDetail
 		{
@@ -4439,19 +4490,19 @@ public static class IEntityDefine
 			EntityType = "烹饪工具(CookTool)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 4;
-		List<EConfigComponent> list162 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list162, num2);
-		span = CollectionsMarshal.AsSpan(list162);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		entityDetail146.Components = list162;
+		num = 4;
+		List<EConfigComponent> list165 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list165, num);
+		span = CollectionsMarshal.AsSpan(list165);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		entityDetail146.Components = list165;
 		dictionary2["CookTool"] = entityDetail146;
 		IEntityDetail entityDetail147 = new IEntityDetail
 		{
@@ -4462,39 +4513,10 @@ public static class IEntityDefine
 			EntityType = "生产Buff的机关(BuffProducer)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
-		List<EConfigComponent> list163 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list163, num);
-		span = CollectionsMarshal.AsSpan(list163);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.BuffProducerComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		entityDetail147.Components = list163;
-		dictionary2["BuffProducer"] = entityDetail147;
-		IEntityDetail entityDetail148 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n该类型的实体用于设置玩家引入某块区域时移除指定Buff，详情点击跳转\ud83d\udc49[BuffConsumerComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-LRAId7bSNoQpX3xBhpfcCwoNnWg)。",
-			EntityType = "消费Buff的机关(BuffConsumer)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 6;
-		List<EConfigComponent> list164 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list164, num2);
-		span = CollectionsMarshal.AsSpan(list164);
+		num2 = 7;
+		List<EConfigComponent> list166 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list166, num2);
+		span = CollectionsMarshal.AsSpan(list166);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -4506,71 +4528,21 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
-		span[num] = EConfigComponent.BuffConsumerComponent;
-		entityDetail148.Components = list164;
-		dictionary2["BuffConsumer"] = entityDetail148;
-		IEntityDetail entityDetail149 = new IEntityDetail
-		{
-			Category = "触发器类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n该类型的实体是一种特殊的范围触发器，可在触发事件的同时改变自身状态。",
-			EntityType = "状态触发器(StateTrigger)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 7;
-		List<EConfigComponent> list165 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list165, num);
-		span = CollectionsMarshal.AsSpan(list165);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail149.Components = list165;
-		dictionary2["StateTrigger"] = entityDetail149;
-		IEntityDetail entityDetail150 = new IEntityDetail
-		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityType = "指引线创造器(GuideLineCreator)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 4;
-		List<EConfigComponent> list166 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list166, num2);
-		span = CollectionsMarshal.AsSpan(list166);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
+		span[num] = EConfigComponent.BuffProducerComponent;
 		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.GuideLineCreatorComponent;
-		entityDetail150.Components = list166;
-		dictionary2["GuideLineCreator"] = entityDetail150;
-		IEntityDetail entityDetail151 = new IEntityDetail
+		span[num] = EConfigComponent.InteractComponent;
+		entityDetail147.Components = list166;
+		dictionary2["BuffProducer"] = entityDetail147;
+		IEntityDetail entityDetail148 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体是可通过外部事件触发状态改变的场景实体。",
-			EntityType = "有状态的场景实体(StateSceneItem)",
+			Description = "\r\n该类型的实体用于设置玩家引入某块区域时移除指定Buff，详情点击跳转\ud83d\udc49[BuffConsumerComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-LRAId7bSNoQpX3xBhpfcCwoNnWg)。",
+			EntityType = "消费Buff的机关(BuffConsumer)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 5;
+		num = 6;
 		List<EConfigComponent> list167 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list167, num);
 		span = CollectionsMarshal.AsSpan(list167);
@@ -4581,21 +4553,23 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail151.Components = list167;
-		dictionary2["StateSceneItem"] = entityDetail151;
-		IEntityDetail entityDetail152 = new IEntityDetail
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.BuffConsumerComponent;
+		entityDetail148.Components = list167;
+		dictionary2["BuffConsumer"] = entityDetail148;
+		IEntityDetail entityDetail149 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
+			Category = "触发器类",
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n带有冒泡组件和状态组件的场景实体。",
-			EntityType = "能冒泡的场景实体(BubbleSceneItem)",
+			Description = "\r\n该类型的实体是一种特殊的范围触发器，可在触发事件的同时改变自身状态。",
+			EntityType = "状态触发器(StateTrigger)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 8;
+		num2 = 7;
 		List<EConfigComponent> list168 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list168, num2);
 		span = CollectionsMarshal.AsSpan(list168);
@@ -4606,27 +4580,25 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.BubbleComponent;
+		span[num] = EConfigComponent.TriggerComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		span[num] = EConfigComponent.RangeComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
-		span[num] = EConfigComponent.ProceduralVisualComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail152.Components = list168;
-		dictionary2["BubbleSceneItem"] = entityDetail152;
-		IEntityDetail entityDetail153 = new IEntityDetail
+		span[num] = EConfigComponent.VarComponent;
+		entityDetail149.Components = list168;
+		dictionary2["StateTrigger"] = entityDetail149;
+		IEntityDetail entityDetail150 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
-			Status = "可使用",
-			Description = "带钩锁和冒泡的场景组件",
-			EntityType = "铁驭投掷泰坦(PilotThrowTitan)",
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityType = "指引线创造器(GuideLineCreator)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 12;
+		num = 4;
 		List<EConfigComponent> list169 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list169, num);
 		span = CollectionsMarshal.AsSpan(list169);
@@ -4637,35 +4609,19 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.HookLockPoint;
-		num2++;
-		span[num2] = EConfigComponent.BubbleComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.ProceduralVisualComponent;
-		num2++;
-		span[num2] = EConfigComponent.TeleportComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail153.Components = list169;
-		dictionary2["PilotThrowTitan"] = entityDetail153;
-		IEntityDetail entityDetail154 = new IEntityDetail
+		span[num2] = EConfigComponent.GuideLineCreatorComponent;
+		entityDetail150.Components = list169;
+		dictionary2["GuideLineCreator"] = entityDetail150;
+		IEntityDetail entityDetail151 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "死眼钩锁",
-			EntityType = "死眼钩锁触发器(DeadeyeHookTrigger)",
+			Description = "\r\n该类型的实体是可通过外部事件触发状态改变的场景实体。",
+			EntityType = "有状态的场景实体(StateSceneItem)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 8;
+		num2 = 5;
 		List<EConfigComponent> list170 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list170, num2);
 		span = CollectionsMarshal.AsSpan(list170);
@@ -4676,27 +4632,21 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.HookLockPoint;
-		num++;
-		span[num] = EConfigComponent.ClientTriggerComponent;
-		num++;
-		span[num] = EConfigComponent.ProceduralVisualComponent;
-		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail154.Components = list170;
-		dictionary2["DeadeyeHookTrigger"] = entityDetail154;
-		IEntityDetail entityDetail155 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		entityDetail151.Components = list170;
+		dictionary2["StateSceneItem"] = entityDetail151;
+		IEntityDetail entityDetail152 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.HWC,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
 			Status = "可使用",
-			Description = "\r\n该类型的实体是声匣。",
-			EntityType = "声匣(SoundBox)",
+			Description = "\r\n带有冒泡组件和状态组件的场景实体。",
+			EntityType = "能冒泡的场景实体(BubbleSceneItem)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 10;
+		num = 8;
 		List<EConfigComponent> list171 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list171, num);
 		span = CollectionsMarshal.AsSpan(list171);
@@ -4705,33 +4655,29 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.CollectComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.AdsorbComponent;
-		num2++;
-		span[num2] = EConfigComponent.RefreshComponent;
-		num2++;
-		span[num2] = EConfigComponent.RewardComponent;
+		span[num2] = EConfigComponent.BubbleComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractAudioComponent;
-		entityDetail155.Components = list171;
-		dictionary2["SoundBox"] = entityDetail155;
-		IEntityDetail entityDetail156 = new IEntityDetail
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.ProceduralVisualComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail152.Components = list171;
+		dictionary2["BubbleSceneItem"] = entityDetail152;
+		IEntityDetail entityDetail153 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.ZW2,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
 			Status = "可使用",
-			Description = "\r\n融了和钩锁行为的声匣。",
-			EntityType = "钩锁声匣(HookSoundBox)",
+			Description = "带钩锁和冒泡的场景组件",
+			EntityType = "铁驭投掷泰坦(PilotThrowTitan)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 9;
+		num2 = 12;
 		List<EConfigComponent> list172 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list172, num2);
 		span = CollectionsMarshal.AsSpan(list172);
@@ -4740,28 +4686,34 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.CollectComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.RewardComponent;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.HookLockPoint;
+		num++;
+		span[num] = EConfigComponent.BubbleComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
-		span[num] = EConfigComponent.InteractAudioComponent;
+		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
-		span[num] = EConfigComponent.HookLockPoint;
-		entityDetail156.Components = list172;
-		dictionary2["HookSoundBox"] = entityDetail156;
-		IEntityDetail entityDetail157 = new IEntityDetail
+		span[num] = EConfigComponent.ProceduralVisualComponent;
+		num++;
+		span[num] = EConfigComponent.TeleportComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail153.Components = list172;
+		dictionary2["PilotThrowTitan"] = entityDetail153;
+		IEntityDetail entityDetail154 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.JLF,
+			Owner = ETdDeveloper.OZH,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于信号器中枢实体的功能实现。",
-			EntityType = "信号器中枢(AnnunciatorCenter)",
+			Description = "死眼钩锁",
+			EntityType = "死眼钩锁触发器(DeadeyeHookTrigger)",
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 8;
@@ -4775,27 +4727,27 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
+		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
+		span[num2] = EConfigComponent.HookLockPoint;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
+		span[num2] = EConfigComponent.ClientTriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
+		span[num2] = EConfigComponent.ProceduralVisualComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail157.Components = list173;
-		dictionary2["AnnunciatorCenter"] = entityDetail157;
-		IEntityDetail entityDetail158 = new IEntityDetail
+		entityDetail154.Components = list173;
+		dictionary2["DeadeyeHookTrigger"] = entityDetail154;
+		IEntityDetail entityDetail155 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW2,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.HWC,
 			Status = "可使用",
-			Description = "生命点UI玩法的终端，用于开启玩法，执行胜利表现",
-			EntityType = "生命点终端(LifePointCenter)",
+			Description = "\r\n该类型的实体是声匣。",
+			EntityType = "声匣(SoundBox)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 11;
+		num2 = 10;
 		List<EConfigComponent> list174 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list174, num2);
 		span = CollectionsMarshal.AsSpan(list174);
@@ -4804,32 +4756,30 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
+		span[num] = EConfigComponent.CollectComponent;
 		num++;
 		span[num] = EConfigComponent.InteractComponent;
 		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
+		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
+		span[num] = EConfigComponent.AdsorbComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshComponent;
+		num++;
+		span[num] = EConfigComponent.RewardComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
-		span[num] = EConfigComponent.SceneActorRefComponent;
-		num++;
-		span[num] = EConfigComponent.VarComponent;
-		num++;
-		span[num] = EConfigComponent.LifePointCenterComponent;
-		num++;
-		span[num] = EConfigComponent.RewardComponent;
-		entityDetail158.Components = list174;
-		dictionary2["LifePointCenter"] = entityDetail158;
-		IEntityDetail entityDetail159 = new IEntityDetail
+		span[num] = EConfigComponent.InteractAudioComponent;
+		entityDetail155.Components = list174;
+		dictionary2["SoundBox"] = entityDetail155;
+		IEntityDetail entityDetail156 = new IEntityDetail
 		{
-			Category = "机关玩法类",
+			Category = "场景交互物类",
 			Owner = ETdDeveloper.ZW2,
 			Status = "可使用",
-			Description = "魔偶骇入，交互后打开魔偶骇入玩法界面",
-			EntityType = "魔偶骇入(DaemonHack)",
+			Description = "\r\n融了和钩锁行为的声匣。",
+			EntityType = "钩锁声匣(HookSoundBox)",
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 9;
@@ -4841,31 +4791,31 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
+		span[num2] = EConfigComponent.CollectComponent;
 		num2++;
 		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
+		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
 		span[num2] = EConfigComponent.RewardComponent;
 		num2++;
-		span[num2] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail159.Components = list175;
-		dictionary2["DaemonHack"] = entityDetail159;
-		IEntityDetail entityDetail160 = new IEntityDetail
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractAudioComponent;
+		num2++;
+		span[num2] = EConfigComponent.HookLockPoint;
+		entityDetail156.Components = list175;
+		dictionary2["HookSoundBox"] = entityDetail156;
+		IEntityDetail entityDetail157 = new IEntityDetail
 		{
-			Category = "场景交互物类",
+			Category = "机关玩法类",
 			Owner = ETdDeveloper.JLF,
 			Status = "可使用",
-			Description = "\r\n该类型的实体是椅子，可以交互坐上去。",
-			EntityType = "椅子(Chair)",
+			Description = "\r\n该类型的实体用于信号器中枢实体的功能实现。",
+			EntityType = "信号器中枢(AnnunciatorCenter)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
+		num2 = 8;
 		List<EConfigComponent> list176 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list176, num2);
 		span = CollectionsMarshal.AsSpan(list176);
@@ -4878,26 +4828,62 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.InteractComponent;
 		num++;
-		span[num] = EConfigComponent.ProceduralMaterialComponent;
-		entityDetail160.Components = list176;
-		num = 1;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail157.Components = list176;
+		dictionary2["AnnunciatorCenter"] = entityDetail157;
+		IEntityDetail entityDetail158 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "生命点UI玩法的终端，用于开启玩法，执行胜利表现",
+			EntityType = "生命点终端(LifePointCenter)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 11;
 		List<EConfigComponent> list177 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list177, num);
 		span = CollectionsMarshal.AsSpan(list177);
 		num2 = 0;
-		span[num2] = EConfigComponent.ProceduralMaterialComponent;
-		entityDetail160.DefaultDisabledComponents = list177;
-		dictionary2["Chair"] = entityDetail160;
-		IEntityDetail entityDetail161 = new IEntityDetail
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		num2++;
+		span[num2] = EConfigComponent.VarComponent;
+		num2++;
+		span[num2] = EConfigComponent.LifePointCenterComponent;
+		num2++;
+		span[num2] = EConfigComponent.RewardComponent;
+		entityDetail158.Components = list177;
+		dictionary2["LifePointCenter"] = entityDetail158;
+		IEntityDetail entityDetail159 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.JLF,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW2,
 			Status = "可使用",
-			Description = "\r\n该类型的实体是椅子，可以交互坐上去。",
-			EntityType = "椅子2(Chair2)",
+			Description = "魔偶骇入，交互后打开魔偶骇入玩法界面",
+			EntityType = "魔偶骇入(DaemonHack)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
+		num2 = 9;
 		List<EConfigComponent> list178 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list178, num2);
 		span = CollectionsMarshal.AsSpan(list178);
@@ -4910,19 +4896,27 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.InteractComponent;
 		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail161.Components = list178;
-		dictionary2["Chair2"] = entityDetail161;
-		IEntityDetail entityDetail162 = new IEntityDetail
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
+		span[num] = EConfigComponent.RewardComponent;
+		num++;
+		span[num] = EConfigComponent.NearbyTrackingComponent;
+		entityDetail159.Components = list178;
+		dictionary2["DaemonHack"] = entityDetail159;
+		IEntityDetail entityDetail160 = new IEntityDetail
 		{
-			Category = "跟随交互物椅子",
-			Owner = ETdDeveloper.OZH,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.JLF,
 			Status = "可使用",
-			Description = "跟随玩家的装饰物椅子，可以交互坐上去",
-			EntityType = "跟随装饰物椅子(FollowDecorationChair)",
+			Description = "\r\n该类型的实体是椅子，可以交互坐上去。",
+			EntityType = "椅子(Chair)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 6;
+		num = 5;
 		List<EConfigComponent> list179 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list179, num);
 		span = CollectionsMarshal.AsSpan(list179);
@@ -4935,28 +4929,26 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
-		span[num2] = EConfigComponent.FollowDecorationComponent;
-		num2++;
 		span[num2] = EConfigComponent.ProceduralMaterialComponent;
-		entityDetail162.Components = list179;
+		entityDetail160.Components = list179;
 		num2 = 1;
 		List<EConfigComponent> list180 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list180, num2);
 		span = CollectionsMarshal.AsSpan(list180);
 		num = 0;
 		span[num] = EConfigComponent.ProceduralMaterialComponent;
-		entityDetail162.DefaultDisabledComponents = list180;
-		dictionary2["FollowDecorationChair"] = entityDetail162;
-		IEntityDetail entityDetail163 = new IEntityDetail
+		entityDetail160.DefaultDisabledComponents = list180;
+		dictionary2["Chair"] = entityDetail160;
+		IEntityDetail entityDetail161 = new IEntityDetail
 		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityType = "旋转机关(Rotator)",
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.JLF,
+			Status = "可使用",
+			Description = "\r\n该类型的实体是椅子，可以交互坐上去。",
+			EntityType = "椅子2(Chair2)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 6;
+		num = 5;
 		List<EConfigComponent> list181 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list181, num);
 		span = CollectionsMarshal.AsSpan(list181);
@@ -4967,26 +4959,58 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.RotatorComponent2;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail163.Components = list181;
-		dictionary2["Rotator"] = entityDetail163;
-		IEntityDetail entityDetail164 = new IEntityDetail
+		entityDetail161.Components = list181;
+		dictionary2["Chair2"] = entityDetail161;
+		IEntityDetail entityDetail162 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
+			Category = "跟随交互物椅子",
+			Owner = ETdDeveloper.OZH,
 			Status = "可使用",
-			Description = "在旋转机关(Rotator)的基础上新增范围和触发器组件",
-			EntityType = "带范围检测的旋转机关(RangeTriggerRotator)",
+			Description = "跟随玩家的装饰物椅子，可以交互坐上去",
+			EntityType = "跟随装饰物椅子(FollowDecorationChair)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 8;
+		num2 = 6;
 		List<EConfigComponent> list182 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list182, num2);
 		span = CollectionsMarshal.AsSpan(list182);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.FollowDecorationComponent;
+		num++;
+		span[num] = EConfigComponent.ProceduralMaterialComponent;
+		entityDetail162.Components = list182;
+		num = 1;
+		List<EConfigComponent> list183 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list183, num);
+		span = CollectionsMarshal.AsSpan(list183);
+		num2 = 0;
+		span[num2] = EConfigComponent.ProceduralMaterialComponent;
+		entityDetail162.DefaultDisabledComponents = list183;
+		dictionary2["FollowDecorationChair"] = entityDetail162;
+		IEntityDetail entityDetail163 = new IEntityDetail
+		{
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityType = "旋转机关(Rotator)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 6;
+		List<EConfigComponent> list184 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list184, num2);
+		span = CollectionsMarshal.AsSpan(list184);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -4999,63 +5023,15 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		entityDetail164.Components = list182;
-		dictionary2["RangeTriggerRotator"] = entityDetail164;
-		IEntityDetail entityDetail165 = new IEntityDetail
+		entityDetail163.Components = list184;
+		dictionary2["Rotator"] = entityDetail163;
+		IEntityDetail entityDetail164 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.JLF,
+			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于信号器电线实体的功能实现。",
-			EntityType = "信号器电线(AnnunciatorWire)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 4;
-		List<EConfigComponent> list183 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list183, num);
-		span = CollectionsMarshal.AsSpan(list183);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.GuideLineCreatorComponent;
-		entityDetail165.Components = list183;
-		dictionary2["AnnunciatorWire"] = entityDetail165;
-		IEntityDetail entityDetail166 = new IEntityDetail
-		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityType = "实体列表(EntityList)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 3;
-		List<EConfigComponent> list184 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list184, num2);
-		span = CollectionsMarshal.AsSpan(list184);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityListComponent;
-		entityDetail166.Components = list184;
-		dictionary2["EntityList"] = entityDetail166;
-		IEntityDetail entityDetail167 = new IEntityDetail
-		{
-			Category = "其他类型",
-			Owner = ETdDeveloper.HWC,
-			Status = "可使用",
-			Description = "\r\n该类型的实体为音频实体，用于控制音频播放，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/F71zwR37SiuoOokpLQccsjhBn2g 。",
-			EntityType = "音频实体(Audio)",
+			Description = "在旋转机关(Rotator)的基础上新增范围和触发器组件",
+			EntityType = "带范围检测的旋转机关(RangeTriggerRotator)",
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 8;
@@ -5067,18 +5043,93 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityStateAudioComponent;
-		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityGroupComponent;
+		span[num2] = EConfigComponent.RotatorComponent2;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.NearbyTrackingComponent;
+		span[num2] = EConfigComponent.TriggerComponent;
+		entityDetail164.Components = list185;
+		dictionary2["RangeTriggerRotator"] = entityDetail164;
+		IEntityDetail entityDetail165 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.JLF,
+			Status = "可使用",
+			Description = "\r\n该类型的实体用于信号器电线实体的功能实现。",
+			EntityType = "信号器电线(AnnunciatorWire)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 4;
+		List<EConfigComponent> list186 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list186, num2);
+		span = CollectionsMarshal.AsSpan(list186);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.GuideLineCreatorComponent;
+		entityDetail165.Components = list186;
+		dictionary2["AnnunciatorWire"] = entityDetail165;
+		IEntityDetail entityDetail166 = new IEntityDetail
+		{
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityType = "实体列表(EntityList)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 3;
+		List<EConfigComponent> list187 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list187, num);
+		span = CollectionsMarshal.AsSpan(list187);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityVisibleComponent;
-		entityDetail167.Components = list185;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityListComponent;
+		entityDetail166.Components = list187;
+		dictionary2["EntityList"] = entityDetail166;
+		IEntityDetail entityDetail167 = new IEntityDetail
+		{
+			Category = "其他类型",
+			Owner = ETdDeveloper.HWC,
+			Status = "可使用",
+			Description = "\r\n该类型的实体为音频实体，用于控制音频播放，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/F71zwR37SiuoOokpLQccsjhBn2g 。",
+			EntityType = "音频实体(Audio)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 8;
+		List<EConfigComponent> list188 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list188, num2);
+		span = CollectionsMarshal.AsSpan(list188);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateAudioComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.EntityGroupComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.NearbyTrackingComponent;
+		num++;
+		span[num] = EConfigComponent.EntityVisibleComponent;
+		entityDetail167.Components = list188;
 		dictionary2["Audio"] = entityDetail167;
 		IEntityDetail entityDetail168 = new IEntityDetail
 		{
@@ -5089,23 +5140,23 @@ public static class IEntityDefine
 			EntityType = "音频盒子实体(AudioBox)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
-		List<EConfigComponent> list186 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list186, num2);
-		span = CollectionsMarshal.AsSpan(list186);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateAudioComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.SceneActorRefComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		entityDetail168.Components = list186;
+		num = 6;
+		List<EConfigComponent> list189 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list189, num);
+		span = CollectionsMarshal.AsSpan(list189);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateAudioComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		entityDetail168.Components = list189;
 		dictionary2["AudioBox"] = entityDetail168;
 		IEntityDetail entityDetail169 = new IEntityDetail
 		{
@@ -5116,19 +5167,19 @@ public static class IEntityDefine
 			EntityType = "留声机(Gramophone)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 4;
-		List<EConfigComponent> list187 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list187, num);
-		span = CollectionsMarshal.AsSpan(list187);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityCustomAudioComponent;
-		entityDetail169.Components = list187;
+		num2 = 4;
+		List<EConfigComponent> list190 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list190, num2);
+		span = CollectionsMarshal.AsSpan(list190);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.EntityCustomAudioComponent;
+		entityDetail169.Components = list190;
 		dictionary2["Gramophone"] = entityDetail169;
 		IEntityDetail entityDetail170 = new IEntityDetail
 		{
@@ -5139,41 +5190,41 @@ public static class IEntityDefine
 			EntityType = "唱片(Disc)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 15;
-		List<EConfigComponent> list188 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list188, num2);
-		span = CollectionsMarshal.AsSpan(list188);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.CollectComponent;
-		num++;
-		span[num] = EConfigComponent.RewardComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateAudioComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.FollowTrackComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.ClientTriggerComponent;
-		entityDetail170.Components = list188;
+		num = 15;
+		List<EConfigComponent> list191 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list191, num);
+		span = CollectionsMarshal.AsSpan(list191);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.CollectComponent;
+		num2++;
+		span[num2] = EConfigComponent.RewardComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateAudioComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.FollowTrackComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.ClientTriggerComponent;
+		entityDetail170.Components = list191;
 		dictionary2["Disc"] = entityDetail170;
 		IEntityDetail entityDetail171 = new IEntityDetail
 		{
@@ -5184,17 +5235,17 @@ public static class IEntityDefine
 			EntityType = "场地(AreaOccupation)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 3;
-		List<EConfigComponent> list189 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list189, num);
-		span = CollectionsMarshal.AsSpan(list189);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		entityDetail171.Components = list189;
+		num2 = 3;
+		List<EConfigComponent> list192 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list192, num2);
+		span = CollectionsMarshal.AsSpan(list192);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		entityDetail171.Components = list192;
 		dictionary2["AreaOccupation"] = entityDetail171;
 		IEntityDetail entityDetail172 = new IEntityDetail
 		{
@@ -5205,27 +5256,27 @@ public static class IEntityDefine
 			EntityType = "时间回放控制器(TimelineTrackController)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 8;
-		List<EConfigComponent> list190 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list190, num2);
-		span = CollectionsMarshal.AsSpan(list190);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.TimelineTrackControlComponent;
-		entityDetail172.Components = list190;
+		num = 8;
+		List<EConfigComponent> list193 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list193, num);
+		span = CollectionsMarshal.AsSpan(list193);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.TimelineTrackControlComponent;
+		entityDetail172.Components = list193;
 		dictionary2["TimelineTrackController"] = entityDetail172;
 		IEntityDetail entityDetail173 = new IEntityDetail
 		{
@@ -5236,15 +5287,15 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.ClientOnly,
 			EntityType = "样条实体(Spline)"
 		};
-		num = 2;
-		List<EConfigComponent> list191 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list191, num);
-		span = CollectionsMarshal.AsSpan(list191);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.SplineComponent;
-		entityDetail173.Components = list191;
+		num2 = 2;
+		List<EConfigComponent> list194 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list194, num2);
+		span = CollectionsMarshal.AsSpan(list194);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.SplineComponent;
+		entityDetail173.Components = list194;
 		dictionary2["Spline"] = entityDetail173;
 		IEntityDetail entityDetail174 = new IEntityDetail
 		{
@@ -5255,80 +5306,7 @@ public static class IEntityDefine
 			EntityType = "可移动触发器(MoveableTrigger)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 8;
-		List<EConfigComponent> list192 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list192, num2);
-		span = CollectionsMarshal.AsSpan(list192);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.VarComponent;
-		entityDetail174.Components = list192;
-		dictionary2["MoveableTrigger"] = entityDetail174;
-		IEntityDetail entityDetail175 = new IEntityDetail
-		{
-			Category = "其他类型",
-			Owner = ETdDeveloper.OZH,
-			Status = "可使用",
-			EntityLogic = EEntityLogic.ClientOnly,
-			Description = "\r\n该类型的实体用于便捷配置实体的AoiZ数值，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/DYLOwjtgliYYbzkEkYzcmL9vn7f",
-			EntityType = "自定义AOI编辑(CustomAoiEditor)"
-		};
-		num = 2;
-		List<EConfigComponent> list193 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list193, num);
-		span = CollectionsMarshal.AsSpan(list193);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.EditCustomAoiComponent;
-		entityDetail175.Components = list193;
-		dictionary2["CustomAoiEditor"] = entityDetail175;
-		IEntityDetail entityDetail176 = new IEntityDetail
-		{
-			Category = "",
-			Owner = ETdDeveloper.None,
-			Status = "",
-			Description = "",
-			EntityLogic = EEntityLogic.Custom,
-			EntityType = "协同显示组(CombinedVisibleGroup)"
-		};
-		num2 = 4;
-		List<EConfigComponent> list194 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list194, num2);
-		span = CollectionsMarshal.AsSpan(list194);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.CombinedVisibleGroupComponent;
-		entityDetail176.Components = list194;
-		dictionary2["CombinedVisibleGroup"] = entityDetail176;
-		IEntityDetail entityDetail177 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HWC,
-			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现在场景GamePlay中控制子弹的发射与销毁，从而实现场景机制的击飞、造成伤害等效果。详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/TdgZwLMJHiNeQQkZ3pYcVqCGnhc 。",
-			EntityType = "场景子弹(SceneBullet)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 5;
+		num = 8;
 		List<EConfigComponent> list195 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list195, num);
 		span = CollectionsMarshal.AsSpan(list195);
@@ -5339,52 +5317,46 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneBulletComponent;
-		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
-		entityDetail177.Components = list195;
-		dictionary2["SceneBullet"] = entityDetail177;
-		IEntityDetail entityDetail178 = new IEntityDetail
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.VarComponent;
+		entityDetail174.Components = list195;
+		dictionary2["MoveableTrigger"] = entityDetail174;
+		IEntityDetail entityDetail175 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
+			Category = "其他类型",
+			Owner = ETdDeveloper.OZH,
 			Status = "可使用",
-			Description = "在SceneBullet基础上扩展移动能力",
-			EntityType = "带移动的场景子弹(SceneBulletWithMovement)",
-			EntityLogic = EEntityLogic.Item
+			EntityLogic = EEntityLogic.ClientOnly,
+			Description = "\r\n该类型的实体用于便捷配置实体的AoiZ数值，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/DYLOwjtgliYYbzkEkYzcmL9vn7f",
+			EntityType = "自定义AOI编辑(CustomAoiEditor)"
 		};
-		num2 = 8;
+		num2 = 2;
 		List<EConfigComponent> list196 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list196, num2);
 		span = CollectionsMarshal.AsSpan(list196);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.RotatorComponent2;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail178.Components = list196;
-		dictionary2["SceneBulletWithMovement"] = entityDetail178;
-		IEntityDetail entityDetail179 = new IEntityDetail
+		span[num] = EConfigComponent.EditCustomAoiComponent;
+		entityDetail175.Components = list196;
+		dictionary2["CustomAoiEditor"] = entityDetail175;
+		IEntityDetail entityDetail176 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "附带击中效果的的场景子弹",
-			EntityType = "可被击中的场景子弹(SceneBulletCanHit)",
-			EntityLogic = EEntityLogic.Item
+			Category = "",
+			Owner = ETdDeveloper.None,
+			Status = "",
+			Description = "",
+			EntityLogic = EEntityLogic.Custom,
+			EntityType = "协同显示组(CombinedVisibleGroup)"
 		};
-		num = 12;
+		num = 4;
 		List<EConfigComponent> list197 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list197, num);
 		span = CollectionsMarshal.AsSpan(list197);
@@ -5395,42 +5367,44 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ClientTriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneBulletComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail179.Components = list197;
-		num2 = 1;
+		span[num2] = EConfigComponent.CombinedVisibleGroupComponent;
+		entityDetail176.Components = list197;
+		dictionary2["CombinedVisibleGroup"] = entityDetail176;
+		IEntityDetail entityDetail177 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HWC,
+			Status = "可使用",
+			Description = "\r\n该类型的实体用于实现在场景GamePlay中控制子弹的发射与销毁，从而实现场景机制的击飞、造成伤害等效果。详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/TdgZwLMJHiNeQQkZ3pYcVqCGnhc 。",
+			EntityType = "场景子弹(SceneBullet)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 5;
 		List<EConfigComponent> list198 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list198, num2);
 		span = CollectionsMarshal.AsSpan(list198);
 		num = 0;
-		span[num] = EConfigComponent.ClientTriggerComponent;
-		entityDetail179.DefaultDisabledComponents = list198;
-		dictionary2["SceneBulletCanHit"] = entityDetail179;
-		IEntityDetail entityDetail180 = new IEntityDetail
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.SceneBulletComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		entityDetail177.Components = list198;
+		dictionary2["SceneBullet"] = entityDetail177;
+		IEntityDetail entityDetail178 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "带触发器的场景子弹，支持移动旋转",
-			EntityType = "场景子弹触发器(SceneBulletTrigger)",
+			Description = "在SceneBullet基础上扩展移动能力",
+			EntityType = "带移动的场景子弹(SceneBulletWithMovement)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 16;
+		num = 8;
 		List<EConfigComponent> list199 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list199, num);
 		span = CollectionsMarshal.AsSpan(list199);
@@ -5441,13 +5415,7 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.DestructibleItem;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ClientTriggerComponent;
+		span[num2] = EConfigComponent.SceneBulletComponent;
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
@@ -5455,79 +5423,65 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.RotatorComponent2;
 		num2++;
-		span[num2] = EConfigComponent.SceneBulletComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.HitComponent;
-		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail180.Components = list199;
-		num2 = 2;
+		entityDetail178.Components = list199;
+		dictionary2["SceneBulletWithMovement"] = entityDetail178;
+		IEntityDetail entityDetail179 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "附带击中效果的的场景子弹",
+			EntityType = "可被击中的场景子弹(SceneBulletCanHit)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 12;
 		List<EConfigComponent> list200 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list200, num2);
 		span = CollectionsMarshal.AsSpan(list200);
 		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
 		span[num] = EConfigComponent.ClientTriggerComponent;
 		num++;
-		span[num] = EConfigComponent.DestructibleItem;
-		entityDetail180.DefaultDisabledComponents = list200;
-		dictionary2["SceneBulletTrigger"] = entityDetail180;
-		IEntityDetail entityDetail181 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "可使用",
-			Description = "带监听器和触发器的场景子弹，支持破坏",
-			EntityType = "可破坏监听器场景子弹(DestructibleListenerSceneBullet)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 13;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.SceneBulletComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
+		span[num] = EConfigComponent.LevelPrefabPerformComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail179.Components = list200;
+		num = 1;
 		List<EConfigComponent> list201 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list201, num);
 		span = CollectionsMarshal.AsSpan(list201);
 		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.DestructibleItem;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
 		span[num2] = EConfigComponent.ClientTriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneBulletComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		entityDetail181.Components = list201;
-		dictionary2["DestructibleListenerSceneBullet"] = entityDetail181;
-		IEntityDetail entityDetail182 = new IEntityDetail
+		entityDetail179.DefaultDisabledComponents = list201;
+		dictionary2["SceneBulletCanHit"] = entityDetail179;
+		IEntityDetail entityDetail180 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现稷廷开门装置的功能，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/BjuGwBQcEiYHRskEJsscZeYdnKb。",
-			EntityType = "转盘控制机关(TurntableController)",
+			Description = "带触发器的场景子弹，支持移动旋转",
+			EntityType = "场景子弹触发器(SceneBulletTrigger)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
+		num2 = 16;
 		List<EConfigComponent> list202 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list202, num2);
 		span = CollectionsMarshal.AsSpan(list202);
@@ -5538,54 +5492,52 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.InteractComponent;
+		span[num] = EConfigComponent.DestructibleItem;
 		num++;
-		span[num] = EConfigComponent.TurntableControlComponent;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.ClientTriggerComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.RotatorComponent2;
+		num++;
+		span[num] = EConfigComponent.SceneBulletComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.ClientConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.HitComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail182.Components = list202;
-		dictionary2["TurntableController"] = entityDetail182;
-		IEntityDetail entityDetail183 = new IEntityDetail
-		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.GBL,
-			Status = "可使用",
-			Description = "\r\n该类型的实体用于监听外部事件并触发对应Action，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Qy4wwVEL0iY3V5kUvVkc2Ksgnqb。",
-			EntityType = "可交互条件监听器(InteractiveConditionListener)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 8;
+		entityDetail180.Components = list202;
+		num = 2;
 		List<EConfigComponent> list203 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list203, num);
 		span = CollectionsMarshal.AsSpan(list203);
 		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
+		span[num2] = EConfigComponent.ClientTriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail183.Components = list203;
-		dictionary2["InteractiveConditionListener"] = entityDetail183;
-		IEntityDetail entityDetail184 = new IEntityDetail
+		span[num2] = EConfigComponent.DestructibleItem;
+		entityDetail180.DefaultDisabledComponents = list203;
+		dictionary2["SceneBulletTrigger"] = entityDetail180;
+		IEntityDetail entityDetail181 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.GBL,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于监听外部事件并触发对应Action，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Qy4wwVEL0iY3V5kUvVkc2Ksgnqb。",
-			EntityType = "带触发器的条件监听器(TriggerConditionListener)",
+			Description = "带监听器和触发器的场景子弹，支持破坏",
+			EntityType = "可破坏监听器场景子弹(DestructibleListenerSceneBullet)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 9;
+		num2 = 13;
 		List<EConfigComponent> list204 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list204, num2);
 		span = CollectionsMarshal.AsSpan(list204);
@@ -5596,29 +5548,37 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.InteractComponent;
+		span[num] = EConfigComponent.DestructibleItem;
 		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
 		num++;
 		span[num] = EConfigComponent.TriggerComponent;
 		num++;
-		span[num] = EConfigComponent.VarComponent;
+		span[num] = EConfigComponent.ClientTriggerComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.SceneBulletComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail184.Components = list204;
-		dictionary2["TriggerConditionListener"] = entityDetail184;
-		IEntityDetail entityDetail185 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.ClientConditionListenerComponent;
+		entityDetail181.Components = list204;
+		dictionary2["DestructibleListenerSceneBullet"] = entityDetail181;
+		IEntityDetail entityDetail182 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.HZW,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于监听外部事件并触发对应Action，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Qy4wwVEL0iY3V5kUvVkc2Ksgnqb。",
-			EntityType = "受击条件监听器(HitConditionListener)",
+			Description = "\r\n该类型的实体用于实现稷廷开门装置的功能，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/BjuGwBQcEiYHRskEJsscZeYdnKb。",
+			EntityType = "转盘控制机关(TurntableController)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 10;
+		num = 6;
 		List<EConfigComponent> list205 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list205, num);
 		span = CollectionsMarshal.AsSpan(list205);
@@ -5631,29 +5591,21 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
+		span[num2] = EConfigComponent.TurntableControlComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.HitComponent;
-		entityDetail185.Components = list205;
-		dictionary2["HitConditionListener"] = entityDetail185;
-		IEntityDetail entityDetail186 = new IEntityDetail
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		entityDetail182.Components = list205;
+		dictionary2["TurntableController"] = entityDetail182;
+		IEntityDetail entityDetail183 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.JLF,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.GBL,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现无光之森反弹板机关玩法。\r\n- 通过[ReboundComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GMwzd1sxdoylG4xJuVgckyQEnWc)组件设置反弹的子弹。",
-			EntityType = "反弹板机关(ReboundPlateGear)",
+			Description = "\r\n该类型的实体用于监听外部事件并触发对应Action，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Qy4wwVEL0iY3V5kUvVkc2Ksgnqb。",
+			EntityType = "可交互条件监听器(InteractiveConditionListener)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 9;
+		num2 = 8;
 		List<EConfigComponent> list206 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list206, num2);
 		span = CollectionsMarshal.AsSpan(list206);
@@ -5664,29 +5616,27 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
+		span[num] = EConfigComponent.InteractComponent;
 		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.ClientConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.ReboundComponent;
-		num++;
-		span[num] = EConfigComponent.FanComponent;
-		entityDetail186.Components = list206;
-		dictionary2["ReboundPlateGear"] = entityDetail186;
-		IEntityDetail entityDetail187 = new IEntityDetail
+		entityDetail183.Components = list206;
+		dictionary2["InteractiveConditionListener"] = entityDetail183;
+		IEntityDetail entityDetail184 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.GBL,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现控物拼图玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/JwAXwdlGKicIoaknhb6cM0Iynn6 。",
-			EntityType = "拼图物件机关(JigsawItem)",
+			Description = "\r\n该类型的实体用于监听外部事件并触发对应Action，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Qy4wwVEL0iY3V5kUvVkc2Ksgnqb。",
+			EntityType = "带触发器的条件监听器(TriggerConditionListener)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 8;
+		num = 9;
 		List<EConfigComponent> list207 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list207, num);
 		span = CollectionsMarshal.AsSpan(list207);
@@ -5697,27 +5647,29 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.TeleControl2;
+		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
-		span[num2] = EConfigComponent.JigsawItem;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
 		num2++;
-		span[num2] = EConfigComponent.ResetSelfPosComponent;
+		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractAudioComponent;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.VarComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail187.Components = list207;
-		dictionary2["JigsawItem"] = entityDetail187;
-		IEntityDetail entityDetail188 = new IEntityDetail
+		entityDetail184.Components = list207;
+		dictionary2["TriggerConditionListener"] = entityDetail184;
+		IEntityDetail entityDetail185 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.HZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现控物拼图玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/TlEgwszhxiooG5kHRxjcF00anVc",
-			EntityType = "拼图底座机关(JigsawFoundation)",
+			Description = "\r\n该类型的实体用于监听外部事件并触发对应Action，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Qy4wwVEL0iY3V5kUvVkc2Ksgnqb。",
+			EntityType = "受击条件监听器(HitConditionListener)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
+		num2 = 10;
 		List<EConfigComponent> list208 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list208, num2);
 		span = CollectionsMarshal.AsSpan(list208);
@@ -5726,25 +5678,33 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.ItemFoundation2;
-		num++;
-		span[num] = EConfigComponent.JigsawFoundation;
-		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail188.Components = list208;
-		dictionary2["JigsawFoundation"] = entityDetail188;
-		IEntityDetail entityDetail189 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.HitComponent;
+		entityDetail185.Components = list208;
+		dictionary2["HitConditionListener"] = entityDetail185;
+		IEntityDetail entityDetail186 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Owner = ETdDeveloper.JLF,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现控物拼图玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/TlEgwszhxiooG5kHRxjcF00anVc",
-			EntityType = "悬浮磁石(LevitateMagnet)",
+			Description = "\r\n该类型的实体用于实现无光之森反弹板机关玩法。\r\n- 通过[ReboundComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-GMwzd1sxdoylG4xJuVgckyQEnWc)组件设置反弹的子弹。",
+			EntityType = "反弹板机关(ReboundPlateGear)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 6;
+		num = 9;
 		List<EConfigComponent> list209 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list209, num);
 		span = CollectionsMarshal.AsSpan(list209);
@@ -5755,23 +5715,29 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.JigsawItem;
-		num2++;
-		span[num2] = EConfigComponent.LevitateMagnetComponent;
+		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
 		span[num2] = EConfigComponent.FightInteractComponent;
-		entityDetail189.Components = list209;
-		dictionary2["LevitateMagnet"] = entityDetail189;
-		IEntityDetail entityDetail190 = new IEntityDetail
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.ReboundComponent;
+		num2++;
+		span[num2] = EConfigComponent.FanComponent;
+		entityDetail186.Components = list209;
+		dictionary2["ReboundPlateGear"] = entityDetail186;
+		IEntityDetail entityDetail187 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于传音装置机关的功能实现。",
-			EntityType = "传音装置(SoundTransmitter)",
+			Description = "\r\n该类型的实体用于实现控物拼图玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/JwAXwdlGKicIoaknhb6cM0Iynn6 。",
+			EntityType = "拼图物件机关(JigsawItem)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 9;
+		num2 = 8;
 		List<EConfigComponent> list210 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list210, num2);
 		span = CollectionsMarshal.AsSpan(list210);
@@ -5782,29 +5748,27 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
 		span[num] = EConfigComponent.TeleControl2;
+		num++;
+		span[num] = EConfigComponent.JigsawItem;
+		num++;
+		span[num] = EConfigComponent.ResetSelfPosComponent;
 		num++;
 		span[num] = EConfigComponent.InteractAudioComponent;
 		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail190.Components = list210;
-		dictionary2["SoundTransmitter"] = entityDetail190;
-		IEntityDetail entityDetail191 = new IEntityDetail
+		entityDetail187.Components = list210;
+		dictionary2["JigsawItem"] = entityDetail187;
+		IEntityDetail entityDetail188 = new IEntityDetail
 		{
-			Category = "其他类型",
-			Owner = ETdDeveloper.ZHX,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现拍照玩法，作为拍照目标点存在，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/TnFhwqRN5ipHNekCLJZcf5Qpnjg 。\r\n- 通过[PhotoTargetComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Kr2XdoYLco3ZUTxwpLCcLWnJngc)组件设置拍照的目标点。",
-			EntityType = "拍照目标(PhotoTarget)",
+			Description = "\r\n该类型的实体用于实现控物拼图玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/TlEgwszhxiooG5kHRxjcF00anVc",
+			EntityType = "拼图底座机关(JigsawFoundation)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 3;
+		num = 6;
 		List<EConfigComponent> list211 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list211, num);
 		span = CollectionsMarshal.AsSpan(list211);
@@ -5813,19 +5777,25 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.PhotoTargetComponent;
-		entityDetail191.Components = list211;
-		dictionary2["PhotoTarget"] = entityDetail191;
-		IEntityDetail entityDetail192 = new IEntityDetail
+		span[num2] = EConfigComponent.ItemFoundation2;
+		num2++;
+		span[num2] = EConfigComponent.JigsawFoundation;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail188.Components = list211;
+		dictionary2["JigsawFoundation"] = entityDetail188;
+		IEntityDetail entityDetail189 = new IEntityDetail
 		{
-			Category = "触发器类",
-			Owner = ETdDeveloper.OZH,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体通过[AiAlertNotifyComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-DmwHditesoTb1gxZ9TTcG3i8nge)组件实现潜行玩法中的敌人警戒值计算。",
-			EntityType = "Ai警戒通知器(AiAlertNotifier)",
+			Description = "\r\n该类型的实体用于实现控物拼图玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/TlEgwszhxiooG5kHRxjcF00anVc",
+			EntityType = "悬浮磁石(LevitateMagnet)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 7;
+		num2 = 6;
 		List<EConfigComponent> list212 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list212, num2);
 		span = CollectionsMarshal.AsSpan(list212);
@@ -5836,34 +5806,56 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.TriggerComponent;
+		span[num] = EConfigComponent.JigsawItem;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
+		span[num] = EConfigComponent.LevitateMagnetComponent;
 		num++;
-		span[num] = EConfigComponent.AiAlertNotifyComponent;
-		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		entityDetail192.Components = list212;
-		num = 2;
-		List<EConfigComponent> list213 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list213, num);
-		span = CollectionsMarshal.AsSpan(list213);
-		num2 = 0;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		entityDetail192.DefaultDisabledComponents = list213;
-		dictionary2["AiAlertNotifier"] = entityDetail192;
-		IEntityDetail entityDetail193 = new IEntityDetail
+		span[num] = EConfigComponent.FightInteractComponent;
+		entityDetail189.Components = list212;
+		dictionary2["LevitateMagnet"] = entityDetail189;
+		IEntityDetail entityDetail190 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现怪物扭蛋玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Ls4dwXwzGi6liCknirZcsRLUngB ",
-			EntityType = "怪物扭蛋(MonsterGachaItem)",
+			Description = "\r\n该类型的实体用于传音装置机关的功能实现。",
+			EntityType = "传音装置(SoundTransmitter)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
+		num = 9;
+		List<EConfigComponent> list213 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list213, num);
+		span = CollectionsMarshal.AsSpan(list213);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.TeleControl2;
+		num2++;
+		span[num2] = EConfigComponent.InteractAudioComponent;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail190.Components = list213;
+		dictionary2["SoundTransmitter"] = entityDetail190;
+		IEntityDetail entityDetail191 = new IEntityDetail
+		{
+			Category = "其他类型",
+			Owner = ETdDeveloper.ZHX,
+			Status = "可使用",
+			Description = "\r\n该类型的实体用于实现拍照玩法，作为拍照目标点存在，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/TnFhwqRN5ipHNekCLJZcf5Qpnjg 。\r\n- 通过[PhotoTargetComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-Kr2XdoYLco3ZUTxwpLCcLWnJngc)组件设置拍照的目标点。",
+			EntityType = "拍照目标(PhotoTarget)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 3;
 		List<EConfigComponent> list214 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list214, num2);
 		span = CollectionsMarshal.AsSpan(list214);
@@ -5872,25 +5864,19 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.TeleControl2;
-		num++;
-		span[num] = EConfigComponent.MonsterGachaItemComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail193.Components = list214;
-		dictionary2["MonsterGachaItem"] = entityDetail193;
-		IEntityDetail entityDetail194 = new IEntityDetail
+		span[num] = EConfigComponent.PhotoTargetComponent;
+		entityDetail191.Components = list214;
+		dictionary2["PhotoTarget"] = entityDetail191;
+		IEntityDetail entityDetail192 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Category = "触发器类",
+			Owner = ETdDeveloper.OZH,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现怪物扭蛋玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Ls4dwXwzGi6liCknirZcsRLUngB",
-			EntityType = "怪物扭蛋底座(MonsterGachaBase)",
+			Description = "\r\n该类型的实体通过[AiAlertNotifyComponent](https://kurogame.feishu.cn/wiki/GSYbwSgJOiu02GkZag2cRT0XnRc#part-DmwHditesoTb1gxZ9TTcG3i8nge)组件实现潜行玩法中的敌人警戒值计算。",
+			EntityType = "Ai警戒通知器(AiAlertNotifier)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 8;
+		num = 7;
 		List<EConfigComponent> list215 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list215, num);
 		span = CollectionsMarshal.AsSpan(list215);
@@ -5901,54 +5887,34 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.ItemFoundation2;
+		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.MonsterGachaBaseComponent;
+		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.RefreshComponent;
+		span[num2] = EConfigComponent.AiAlertNotifyComponent;
 		num2++;
-		span[num2] = EConfigComponent.RefreshGroupComponent;
-		num2++;
-		span[num2] = EConfigComponent.ResetEntitiesPosComponent;
-		entityDetail194.Components = list215;
-		dictionary2["MonsterGachaBase"] = entityDetail194;
-		IEntityDetail entityDetail195 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
-			Status = "可使用",
-			Description = "\r\n该类型的实体用于进度条类玩法机关的功能实现，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/CSFCwRw7TiOOaLkmWEJcgAKJnZg 。",
-			EntityType = "读条机关(ProgressBarController)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 6;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		entityDetail192.Components = list215;
+		num2 = 2;
 		List<EConfigComponent> list216 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list216, num2);
 		span = CollectionsMarshal.AsSpan(list216);
 		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.ProgressBarControlComponent;
-		entityDetail195.Components = list216;
-		dictionary2["ProgressBarController"] = entityDetail195;
-		IEntityDetail entityDetail196 = new IEntityDetail
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		entityDetail192.DefaultDisabledComponents = list216;
+		dictionary2["AiAlertNotifier"] = entityDetail192;
+		IEntityDetail entityDetail193 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于进度条类玩法机关的功能实现，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/CSFCwRw7TiOOaLkmWEJcgAKJnZg 。",
-			EntityType = "带场景物件属性的读条机关(ProgressBarControllerWithAttribute)",
+			Description = "\r\n该类型的实体用于实现怪物扭蛋玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Ls4dwXwzGi6liCknirZcsRLUngB ",
+			EntityType = "怪物扭蛋(MonsterGachaItem)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
+		num = 6;
 		List<EConfigComponent> list217 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list217, num);
 		span = CollectionsMarshal.AsSpan(list217);
@@ -5959,25 +5925,23 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		span[num2] = EConfigComponent.TeleControl2;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
+		span[num2] = EConfigComponent.MonsterGachaItemComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.ProgressBarControlComponent;
-		entityDetail196.Components = list217;
-		dictionary2["ProgressBarControllerWithAttribute"] = entityDetail196;
-		IEntityDetail entityDetail197 = new IEntityDetail
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail193.Components = list217;
+		dictionary2["MonsterGachaItem"] = entityDetail193;
+		IEntityDetail entityDetail194 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.HWC,
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于传动带机关的功能实现，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/AdLcwJK1xiFxoTko52pcFAjNnKf 。",
-			EntityType = "传送带(ConveyorBelt)",
+			Description = "\r\n该类型的实体用于实现怪物扭蛋玩法，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/Ls4dwXwzGi6liCknirZcsRLUngB",
+			EntityType = "怪物扭蛋底座(MonsterGachaBase)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
+		num2 = 8;
 		List<EConfigComponent> list218 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list218, num2);
 		span = CollectionsMarshal.AsSpan(list218);
@@ -5988,21 +5952,27 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.ConveyorBeltComponent;
+		span[num] = EConfigComponent.ItemFoundation2;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		entityDetail197.Components = list218;
-		dictionary2["ConveyorBelt"] = entityDetail197;
-		IEntityDetail entityDetail198 = new IEntityDetail
+		span[num] = EConfigComponent.MonsterGachaBaseComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshGroupComponent;
+		num++;
+		span[num] = EConfigComponent.ResetEntitiesPosComponent;
+		entityDetail194.Components = list218;
+		dictionary2["MonsterGachaBase"] = entityDetail194;
+		IEntityDetail entityDetail195 = new IEntityDetail
 		{
-			Category = "其他类型",
-			Owner = ETdDeveloper.HJJ,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
 			Status = "可使用",
-			Description = "\r\n该类型的实体用于实现玩家通过探索道具生成的临时传送点的功能，不能投放在地图上！！！",
-			EntityType = "临时传送门(TemporaryTeleporter)",
+			Description = "\r\n该类型的实体用于进度条类玩法机关的功能实现，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/CSFCwRw7TiOOaLkmWEJcgAKJnZg 。",
+			EntityType = "读条机关(ProgressBarController)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 3;
+		num = 6;
 		List<EConfigComponent> list219 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list219, num);
 		span = CollectionsMarshal.AsSpan(list219);
@@ -6011,19 +5981,25 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.DynamicTeleportComponent;
-		entityDetail198.Components = list219;
-		dictionary2["TemporaryTeleporter"] = entityDetail198;
-		IEntityDetail entityDetail199 = new IEntityDetail
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.ProgressBarControlComponent;
+		entityDetail195.Components = list219;
+		dictionary2["ProgressBarController"] = entityDetail195;
+		IEntityDetail entityDetail196 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.GBL,
-			Status = "开发中",
-			Description = "\r\n该类型的实体可使用探索技能进行交互，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/FqEKwqThziWMtrkidXcclEqMnbh。",
-			EntityType = "探索技能交互物(ExploreSkillInteractor)",
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
+			Status = "可使用",
+			Description = "\r\n该类型的实体用于进度条类玩法机关的功能实现，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/CSFCwRw7TiOOaLkmWEJcgAKJnZg 。",
+			EntityType = "带场景物件属性的读条机关(ProgressBarControllerWithAttribute)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
+		num2 = 7;
 		List<EConfigComponent> list220 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list220, num2);
 		span = CollectionsMarshal.AsSpan(list220);
@@ -6034,23 +6010,25 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
-		span[num] = EConfigComponent.ExploreSkillInteractComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail199.Components = list220;
-		dictionary2["ExploreSkillInteractor"] = entityDetail199;
-		IEntityDetail entityDetail200 = new IEntityDetail
+		span[num] = EConfigComponent.ProgressBarControlComponent;
+		entityDetail196.Components = list220;
+		dictionary2["ProgressBarControllerWithAttribute"] = entityDetail196;
+		IEntityDetail entityDetail197 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.HZW,
-			Status = "开发中",
-			Description = "\r\n该类型的实体可使用探索技能进行交互，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/FqEKwqThziWMtrkidXcclEqMnbh。",
-			EntityType = "探索技能组交互物(ExploreSkillGroupInteractor)",
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HWC,
+			Status = "可使用",
+			Description = "\r\n该类型的实体用于传动带机关的功能实现，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/AdLcwJK1xiFxoTko52pcFAjNnKf 。",
+			EntityType = "传送带(ConveyorBelt)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 8;
+		num = 5;
 		List<EConfigComponent> list221 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list221, num);
 		span = CollectionsMarshal.AsSpan(list221);
@@ -6061,36 +6039,42 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
+		span[num2] = EConfigComponent.ConveyorBeltComponent;
+		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.ExploreSkillInteractGroupComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneBulletComponent;
-		entityDetail200.Components = list221;
-		num2 = 2;
+		entityDetail197.Components = list221;
+		dictionary2["ConveyorBelt"] = entityDetail197;
+		IEntityDetail entityDetail198 = new IEntityDetail
+		{
+			Category = "其他类型",
+			Owner = ETdDeveloper.HJJ,
+			Status = "可使用",
+			Description = "\r\n该类型的实体用于实现玩家通过探索道具生成的临时传送点的功能，不能投放在地图上！！！",
+			EntityType = "临时传送门(TemporaryTeleporter)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 3;
 		List<EConfigComponent> list222 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list222, num2);
 		span = CollectionsMarshal.AsSpan(list222);
 		num = 0;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
-		entityDetail200.DefaultDisabledComponents = list222;
-		dictionary2["ExploreSkillGroupInteractor"] = entityDetail200;
-		IEntityDetail entityDetail201 = new IEntityDetail
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.DynamicTeleportComponent;
+		entityDetail198.Components = list222;
+		dictionary2["TemporaryTeleporter"] = entityDetail198;
+		IEntityDetail entityDetail199 = new IEntityDetail
 		{
 			Category = "场景交互物类",
-			Owner = ETdDeveloper.HWC,
+			Owner = ETdDeveloper.GBL,
 			Status = "开发中",
-			Description = "\r\n被拉取物，通过T键交互拉取，自身可以跟随拉取运动",
-			EntityType = "被拉取物(PullingObject)",
+			Description = "\r\n该类型的实体可使用探索技能进行交互，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/FqEKwqThziWMtrkidXcclEqMnbh。",
+			EntityType = "探索技能交互物(ExploreSkillInteractor)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 9;
+		num = 6;
 		List<EConfigComponent> list223 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list223, num);
 		span = CollectionsMarshal.AsSpan(list223);
@@ -6106,24 +6090,18 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.ExploreSkillInteractComponent;
 		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail201.Components = list223;
-		dictionary2["PullingObject"] = entityDetail201;
-		IEntityDetail entityDetail202 = new IEntityDetail
+		entityDetail199.Components = list223;
+		dictionary2["ExploreSkillInteractor"] = entityDetail199;
+		IEntityDetail entityDetail200 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.None,
-			Status = "可使用",
-			Description = "",
-			EntityType = "行人NPC生成器(SpawnPasserbyNpc)",
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.HZW,
+			Status = "开发中",
+			Description = "\r\n该类型的实体可使用探索技能进行交互，详情点击跳转\ud83d\udc49https://kurogame.feishu.cn/wiki/FqEKwqThziWMtrkidXcclEqMnbh。",
+			EntityType = "探索技能组交互物(ExploreSkillGroupInteractor)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 3;
+		num2 = 8;
 		List<EConfigComponent> list224 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list224, num2);
 		span = CollectionsMarshal.AsSpan(list224);
@@ -6132,42 +6110,38 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.PasserbyNpcSpawnComponent;
-		entityDetail202.Components = list224;
-		dictionary2["SpawnPasserbyNpc"] = entityDetail202;
-		IEntityDetail entityDetail203 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.LYW,
-			Status = "开发中",
-			Description = "",
-			EntityType = "电梯行人NPC生成器(SpawnLiftPasserbyNpc)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 4;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.ExploreSkillInteractGroupComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
+		span[num] = EConfigComponent.SceneBulletComponent;
+		entityDetail200.Components = list224;
+		num = 2;
 		List<EConfigComponent> list225 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list225, num);
 		span = CollectionsMarshal.AsSpan(list225);
 		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
 		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.PasserbyNpcSpawnComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail203.Components = list225;
-		dictionary2["SpawnLiftPasserbyNpc"] = entityDetail203;
-		IEntityDetail entityDetail204 = new IEntityDetail
+		span[num2] = EConfigComponent.SceneBulletComponent;
+		entityDetail200.DefaultDisabledComponents = list225;
+		dictionary2["ExploreSkillGroupInteractor"] = entityDetail200;
+		IEntityDetail entityDetail201 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.GBL,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.HWC,
 			Status = "开发中",
-			Description = "",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "光线传导机关(LightDeliver)"
+			Description = "\r\n被拉取物，通过T键交互拉取，自身可以跟随拉取运动",
+			EntityType = "被拉取物(PullingObject)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
+		num2 = 9;
 		List<EConfigComponent> list226 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list226, num2);
 		span = CollectionsMarshal.AsSpan(list226);
@@ -6178,10 +6152,87 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.FanComponent;
+		span[num] = EConfigComponent.RangeComponent;
 		num++;
-		span[num] = EConfigComponent.ItemFoundation2;
-		entityDetail204.Components = list226;
+		span[num] = EConfigComponent.ExploreSkillInteractComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail201.Components = list226;
+		dictionary2["PullingObject"] = entityDetail201;
+		IEntityDetail entityDetail202 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.None,
+			Status = "可使用",
+			Description = "",
+			EntityType = "行人NPC生成器(SpawnPasserbyNpc)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 3;
+		List<EConfigComponent> list227 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list227, num);
+		span = CollectionsMarshal.AsSpan(list227);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.PasserbyNpcSpawnComponent;
+		entityDetail202.Components = list227;
+		dictionary2["SpawnPasserbyNpc"] = entityDetail202;
+		IEntityDetail entityDetail203 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.LYW,
+			Status = "开发中",
+			Description = "",
+			EntityType = "电梯行人NPC生成器(SpawnLiftPasserbyNpc)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 4;
+		List<EConfigComponent> list228 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list228, num2);
+		span = CollectionsMarshal.AsSpan(list228);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.PasserbyNpcSpawnComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		entityDetail203.Components = list228;
+		dictionary2["SpawnLiftPasserbyNpc"] = entityDetail203;
+		IEntityDetail entityDetail204 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.GBL,
+			Status = "开发中",
+			Description = "",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "光线传导机关(LightDeliver)"
+		};
+		num = 5;
+		List<EConfigComponent> list229 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list229, num);
+		span = CollectionsMarshal.AsSpan(list229);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.FanComponent;
+		num2++;
+		span[num2] = EConfigComponent.ItemFoundation2;
+		entityDetail204.Components = list229;
 		dictionary2["LightDeliver"] = entityDetail204;
 		IEntityDetail entityDetail205 = new IEntityDetail
 		{
@@ -6192,96 +6243,7 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item,
 			EntityType = "光线发射机关(BeamCaster)"
 		};
-		num = 7;
-		List<EConfigComponent> list227 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list227, num);
-		span = CollectionsMarshal.AsSpan(list227);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.BeamCastComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		entityDetail205.Components = list227;
-		dictionary2["BeamCaster"] = entityDetail205;
-		IEntityDetail entityDetail206 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "开发中",
-			Description = "",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "光线子弹(BeamCastBullet)"
-		};
-		num2 = 8;
-		List<EConfigComponent> list228 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list228, num2);
-		span = CollectionsMarshal.AsSpan(list228);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.RotatorComponent2;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
-		num++;
-		span[num] = EConfigComponent.BeamCastComponent;
-		entityDetail206.Components = list228;
-		dictionary2["BeamCastBullet"] = entityDetail206;
-		IEntityDetail entityDetail207 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "开发中",
-			Description = "",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "光线接收机关(BeamReceiver)"
-		};
-		num = 7;
-		List<EConfigComponent> list229 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list229, num);
-		span = CollectionsMarshal.AsSpan(list229);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.BeamReceiveComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		entityDetail207.Components = list229;
-		dictionary2["BeamReceiver"] = entityDetail207;
-		IEntityDetail entityDetail208 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "开发中",
-			Description = "",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "光线传递机关(BeamDeliver)"
-		};
-		num2 = 8;
+		num2 = 7;
 		List<EConfigComponent> list230 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list230, num2);
 		span = CollectionsMarshal.AsSpan(list230);
@@ -6294,25 +6256,23 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
 		span[num] = EConfigComponent.BeamCastComponent;
 		num++;
-		span[num] = EConfigComponent.BeamReceiveComponent;
-		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail208.Components = list230;
-		dictionary2["BeamDeliver"] = entityDetail208;
-		IEntityDetail entityDetail209 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		entityDetail205.Components = list230;
+		dictionary2["BeamCaster"] = entityDetail205;
+		IEntityDetail entityDetail206 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
 			Description = "",
 			EntityLogic = EEntityLogic.Item,
-			EntityType = "光线机关水晶(BeamCrystal)"
+			EntityType = "光线子弹(BeamCastBullet)"
 		};
-		num = 10;
+		num = 8;
 		List<EConfigComponent> list231 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list231, num);
 		span = CollectionsMarshal.AsSpan(list231);
@@ -6323,31 +6283,27 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
 		num2++;
-		span[num2] = EConfigComponent.TeleControl2;
+		span[num2] = EConfigComponent.RotatorComponent2;
 		num2++;
-		span[num2] = EConfigComponent.InteractAudioComponent;
+		span[num2] = EConfigComponent.AttachTargetComponent;
 		num2++;
-		span[num2] = EConfigComponent.ResetSelfPosComponent;
-		num2++;
-		span[num2] = EConfigComponent.NearbyTrackingComponent;
+		span[num2] = EConfigComponent.SceneBulletComponent;
 		num2++;
 		span[num2] = EConfigComponent.BeamCastComponent;
-		num2++;
-		span[num2] = EConfigComponent.BeamReceiveComponent;
-		entityDetail209.Components = list231;
-		dictionary2["BeamCrystal"] = entityDetail209;
-		IEntityDetail entityDetail210 = new IEntityDetail
+		entityDetail206.Components = list231;
+		dictionary2["BeamCastBullet"] = entityDetail206;
+		IEntityDetail entityDetail207 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
 			Description = "",
 			EntityLogic = EEntityLogic.Item,
-			EntityType = "镜子(Mirror)"
+			EntityType = "光线接收机关(BeamReceiver)"
 		};
-		num2 = 12;
+		num2 = 7;
 		List<EConfigComponent> list232 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list232, num2);
 		span = CollectionsMarshal.AsSpan(list232);
@@ -6356,35 +6312,25 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.BeamCastComponent;
 		num++;
 		span[num] = EConfigComponent.BeamReceiveComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.RotatorComponent2;
-		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail210.Components = list232;
-		dictionary2["Mirror"] = entityDetail210;
-		IEntityDetail entityDetail211 = new IEntityDetail
+		span[num] = EConfigComponent.InteractComponent;
+		entityDetail207.Components = list232;
+		dictionary2["BeamReceiver"] = entityDetail207;
+		IEntityDetail entityDetail208 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
 			Description = "",
 			EntityLogic = EEntityLogic.Item,
-			EntityType = "时停机关(TimeStop)"
+			EntityType = "光线传递机关(BeamDeliver)"
 		};
 		num = 8;
 		List<EConfigComponent> list233 = new List<EConfigComponent>(num);
@@ -6393,31 +6339,31 @@ public static class IEntityDefine
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.TimeStopComponent;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
 		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
+		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.BeamCastComponent;
+		num2++;
+		span[num2] = EConfigComponent.BeamReceiveComponent;
 		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail211.Components = list233;
-		dictionary2["TimeStop"] = entityDetail211;
-		IEntityDetail entityDetail212 = new IEntityDetail
+		entityDetail208.Components = list233;
+		dictionary2["BeamDeliver"] = entityDetail208;
+		IEntityDetail entityDetail209 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
 			Description = "",
 			EntityLogic = EEntityLogic.Item,
-			EntityType = "传送门机关(Portal)"
+			EntityType = "光线机关水晶(BeamCrystal)"
 		};
-		num2 = 7;
+		num2 = 10;
 		List<EConfigComponent> list234 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list234, num2);
 		span = CollectionsMarshal.AsSpan(list234);
@@ -6428,25 +6374,31 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
+		span[num] = EConfigComponent.InteractComponent;
 		num++;
-		span[num] = EConfigComponent.PortalComponent;
+		span[num] = EConfigComponent.TeleControl2;
 		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
+		span[num] = EConfigComponent.InteractAudioComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail212.Components = list234;
-		dictionary2["Portal"] = entityDetail212;
-		IEntityDetail entityDetail213 = new IEntityDetail
+		span[num] = EConfigComponent.ResetSelfPosComponent;
+		num++;
+		span[num] = EConfigComponent.NearbyTrackingComponent;
+		num++;
+		span[num] = EConfigComponent.BeamCastComponent;
+		num++;
+		span[num] = EConfigComponent.BeamReceiveComponent;
+		entityDetail209.Components = list234;
+		dictionary2["BeamCrystal"] = entityDetail209;
+		IEntityDetail entityDetail210 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
 			Description = "",
 			EntityLogic = EEntityLogic.Item,
-			EntityType = "动态传送门创建器(DynamicPortalCreater)"
+			EntityType = "镜子(Mirror)"
 		};
-		num = 8;
+		num = 12;
 		List<EConfigComponent> list235 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list235, num);
 		span = CollectionsMarshal.AsSpan(list235);
@@ -6457,16 +6409,115 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.HitComponent;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.BeamCastComponent;
+		num2++;
+		span[num2] = EConfigComponent.BeamReceiveComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.RotatorComponent2;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail210.Components = list235;
+		dictionary2["Mirror"] = entityDetail210;
+		IEntityDetail entityDetail211 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
+			Status = "开发中",
+			Description = "",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "时停机关(TimeStop)"
+		};
+		num2 = 8;
+		List<EConfigComponent> list236 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list236, num2);
+		span = CollectionsMarshal.AsSpan(list236);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.TimeStopComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		entityDetail211.Components = list236;
+		dictionary2["TimeStop"] = entityDetail211;
+		IEntityDetail entityDetail212 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
+			Status = "开发中",
+			Description = "",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "传送门机关(Portal)"
+		};
+		num = 7;
+		List<EConfigComponent> list237 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list237, num);
+		span = CollectionsMarshal.AsSpan(list237);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.DynamicPortalCreatorComponent;
+		span[num2] = EConfigComponent.PortalComponent;
 		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail213.Components = list235;
+		entityDetail212.Components = list237;
+		dictionary2["Portal"] = entityDetail212;
+		IEntityDetail entityDetail213 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
+			Status = "开发中",
+			Description = "",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "动态传送门创建器(DynamicPortalCreater)"
+		};
+		num2 = 8;
+		List<EConfigComponent> list238 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list238, num2);
+		span = CollectionsMarshal.AsSpan(list238);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.HitComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.DynamicPortalCreatorComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail213.Components = list238;
 		dictionary2["DynamicPortalCreater"] = entityDetail213;
 		IEntityDetail entityDetail214 = new IEntityDetail
 		{
@@ -6477,41 +6528,10 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item,
 			EntityType = "无渲染传送门机关(Portal)"
 		};
-		num2 = 8;
-		List<EConfigComponent> list236 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list236, num2);
-		span = CollectionsMarshal.AsSpan(list236);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.NoRenderPortalComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail214.Components = list236;
-		dictionary2["NoRenderPortal"] = entityDetail214;
-		IEntityDetail entityDetail215 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.LWT,
-			Status = "开发中",
-			Description = "可移动的无渲染传送门",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "可移动无渲染传送门机关(Portal)"
-		};
-		num = 10;
-		List<EConfigComponent> list237 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list237, num);
-		span = CollectionsMarshal.AsSpan(list237);
+		num = 8;
+		List<EConfigComponent> list239 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list239, num);
+		span = CollectionsMarshal.AsSpan(list239);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -6525,28 +6545,24 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.NoRenderPortalComponent;
 		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail215.Components = list237;
-		dictionary2["MoveNoRenderPortal"] = entityDetail215;
-		IEntityDetail entityDetail216 = new IEntityDetail
+		entityDetail214.Components = list239;
+		dictionary2["NoRenderPortal"] = entityDetail214;
+		IEntityDetail entityDetail215 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
+			Owner = ETdDeveloper.LWT,
 			Status = "开发中",
-			Description = "",
+			Description = "可移动的无渲染传送门",
 			EntityLogic = EEntityLogic.Item,
-			EntityType = "带交互的无渲染传送门机关(NoRenderPortalWithInteract)"
+			EntityType = "可移动无渲染传送门机关(Portal)"
 		};
 		num2 = 10;
-		List<EConfigComponent> list238 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list238, num2);
-		span = CollectionsMarshal.AsSpan(list238);
+		List<EConfigComponent> list240 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list240, num2);
+		span = CollectionsMarshal.AsSpan(list240);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -6560,77 +6576,23 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.NoRenderPortalComponent;
 		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
 		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail216.Components = list238;
-		dictionary2["NoRenderPortalWithInteract"] = entityDetail216;
-		IEntityDetail entityDetail217 = new IEntityDetail
+		entityDetail215.Components = list240;
+		dictionary2["MoveNoRenderPortal"] = entityDetail215;
+		IEntityDetail entityDetail216 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.HWC,
-			Status = "可使用",
-			EntityLogic = EEntityLogic.Item,
-			Description = "效果区域实体，用于毒区，焚炎海",
-			EntityType = "效果区域(EffectArea)"
-		};
-		num = 6;
-		List<EConfigComponent> list239 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list239, num);
-		span = CollectionsMarshal.AsSpan(list239);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.EffectAreaComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		entityDetail217.Components = list239;
-		dictionary2["EffectArea"] = entityDetail217;
-		IEntityDetail entityDetail218 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HWC,
-			Status = "可使用",
-			EntityLogic = EEntityLogic.Item,
-			Description = "用于实现新版的效果区域，通过给触发器配置进出行为配置效果，用于毒区，焚炎海",
-			EntityType = "ActorRefVolume触发器(ActorRefVolumeTrigger)"
-		};
-		num2 = 6;
-		List<EConfigComponent> list240 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list240, num2);
-		span = CollectionsMarshal.AsSpan(list240);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.SceneActorRefComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		entityDetail218.Components = list240;
-		dictionary2["ActorRefVolumeTrigger"] = entityDetail218;
-		IEntityDetail entityDetail219 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW,
+			Owner = ETdDeveloper.WS,
 			Status = "开发中",
+			Description = "",
 			EntityLogic = EEntityLogic.Item,
-			Description = "物理摆荡效果的打击机关",
-			EntityType = "物理摆荡物件(PhysicsSwing)"
+			EntityType = "带交互的无渲染传送门机关(NoRenderPortalWithInteract)"
 		};
 		num = 10;
 		List<EConfigComponent> list241 = new List<EConfigComponent>(num);
@@ -6643,20 +6605,109 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
+		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.DestructibleItem;
+		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.RewardComponent;
+		span[num2] = EConfigComponent.NoRenderPortalComponent;
 		num2++;
-		span[num2] = EConfigComponent.PhysicsConstraintComponent;
-		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
+		span[num2] = EConfigComponent.AttachTargetComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail219.Components = list241;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail216.Components = list241;
+		dictionary2["NoRenderPortalWithInteract"] = entityDetail216;
+		IEntityDetail entityDetail217 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HWC,
+			Status = "可使用",
+			EntityLogic = EEntityLogic.Item,
+			Description = "效果区域实体，用于毒区，焚炎海",
+			EntityType = "效果区域(EffectArea)"
+		};
+		num2 = 6;
+		List<EConfigComponent> list242 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list242, num2);
+		span = CollectionsMarshal.AsSpan(list242);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.EffectAreaComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		entityDetail217.Components = list242;
+		dictionary2["EffectArea"] = entityDetail217;
+		IEntityDetail entityDetail218 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HWC,
+			Status = "可使用",
+			EntityLogic = EEntityLogic.Item,
+			Description = "用于实现新版的效果区域，通过给触发器配置进出行为配置效果，用于毒区，焚炎海",
+			EntityType = "ActorRefVolume触发器(ActorRefVolumeTrigger)"
+		};
+		num = 6;
+		List<EConfigComponent> list243 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list243, num);
+		span = CollectionsMarshal.AsSpan(list243);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		entityDetail218.Components = list243;
+		dictionary2["ActorRefVolumeTrigger"] = entityDetail218;
+		IEntityDetail entityDetail219 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW,
+			Status = "开发中",
+			EntityLogic = EEntityLogic.Item,
+			Description = "物理摆荡效果的打击机关",
+			EntityType = "物理摆荡物件(PhysicsSwing)"
+		};
+		num2 = 10;
+		List<EConfigComponent> list244 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list244, num2);
+		span = CollectionsMarshal.AsSpan(list244);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.DestructibleItem;
+		num++;
+		span[num] = EConfigComponent.RewardComponent;
+		num++;
+		span[num] = EConfigComponent.PhysicsConstraintComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		entityDetail219.Components = list244;
 		dictionary2["PhysicsSwing"] = entityDetail219;
 		IEntityDetail entityDetail220 = new IEntityDetail
 		{
@@ -6667,94 +6718,7 @@ public static class IEntityDefine
 			Description = "变量管理器",
 			EntityType = "变量管理器(VarManager)"
 		};
-		num2 = 4;
-		List<EConfigComponent> list242 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list242, num2);
-		span = CollectionsMarshal.AsSpan(list242);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.VarComponent;
-		entityDetail220.Components = list242;
-		dictionary2["VarManager"] = entityDetail220;
-		IEntityDetail entityDetail221 = new IEntityDetail
-		{
-			Category = "可被控连线机关",
-			Owner = ETdDeveloper.ZW,
-			Status = "开发中",
-			EntityLogic = EEntityLogic.Item,
-			Description = "可被控、可连接的机关",
-			EntityType = "可被控连线机关(ControlConnector)"
-		};
-		num = 14;
-		List<EConfigComponent> list243 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list243, num);
-		span = CollectionsMarshal.AsSpan(list243);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TeleControl2;
-		num2++;
-		span[num2] = EConfigComponent.InteractAudioComponent;
-		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.ResetSelfPosComponent;
-		num2++;
-		span[num2] = EConfigComponent.NearbyTrackingComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.HitComponent;
-		num2++;
-		span[num2] = EConfigComponent.ProgressBarControlComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConnectorComponent;
-		entityDetail221.Components = list243;
-		dictionary2["ControlConnector"] = entityDetail221;
-		IEntityDetail entityDetail222 = new IEntityDetail
-		{
-			Category = "实体包",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			EntityLogic = EEntityLogic.ServerOnly,
-			Description = "静态投放的实体包",
-			EntityType = "实体包(EntityBundle)"
-		};
-		num2 = 3;
-		List<EConfigComponent> list244 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list244, num2);
-		span = CollectionsMarshal.AsSpan(list244);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.EntityBundleComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail222.Components = list244;
-		dictionary2["EntityBundle"] = entityDetail222;
-		IEntityDetail entityDetail223 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "开发中",
-			EntityLogic = EEntityLogic.Item,
-			Description = "棋盘形式的拼图底座机关，用于连珠棋或其他棋形式的玩法",
-			EntityType = "棋盘(Chessboard)"
-		};
-		num = 6;
+		num = 4;
 		List<EConfigComponent> list245 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list245, num);
 		span = CollectionsMarshal.AsSpan(list245);
@@ -6765,23 +6729,19 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.ItemFoundation2;
-		num2++;
-		span[num2] = EConfigComponent.JigsawFoundation;
-		entityDetail223.Components = list245;
-		dictionary2["Chessboard"] = entityDetail223;
-		IEntityDetail entityDetail224 = new IEntityDetail
+		span[num2] = EConfigComponent.VarComponent;
+		entityDetail220.Components = list245;
+		dictionary2["VarManager"] = entityDetail220;
+		IEntityDetail entityDetail221 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
+			Category = "可被控连线机关",
+			Owner = ETdDeveloper.ZW,
 			Status = "开发中",
 			EntityLogic = EEntityLogic.Item,
-			Description = "该类型用于实现下棋类玩法",
-			EntityType = "棋子(Chessman)"
+			Description = "可被控、可连接的机关",
+			EntityType = "可被控连线机关(ControlConnector)"
 		};
-		num2 = 8;
+		num2 = 14;
 		List<EConfigComponent> list246 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list246, num2);
 		span = CollectionsMarshal.AsSpan(list246);
@@ -6792,16 +6752,107 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
+		span[num] = EConfigComponent.TeleControl2;
 		num++;
-		span[num] = EConfigComponent.JigsawItem;
+		span[num] = EConfigComponent.InteractAudioComponent;
 		num++;
-		span[num] = EConfigComponent.PickInteractComponent;
-		num++;
-		span[num] = EConfigComponent.ChessmanComponent;
+		span[num] = EConfigComponent.FightInteractComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail224.Components = list246;
+		num++;
+		span[num] = EConfigComponent.ResetSelfPosComponent;
+		num++;
+		span[num] = EConfigComponent.NearbyTrackingComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.HitComponent;
+		num++;
+		span[num] = EConfigComponent.ProgressBarControlComponent;
+		num++;
+		span[num] = EConfigComponent.ConnectorComponent;
+		entityDetail221.Components = list246;
+		dictionary2["ControlConnector"] = entityDetail221;
+		IEntityDetail entityDetail222 = new IEntityDetail
+		{
+			Category = "实体包",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			EntityLogic = EEntityLogic.ServerOnly,
+			Description = "静态投放的实体包",
+			EntityType = "实体包(EntityBundle)"
+		};
+		num = 3;
+		List<EConfigComponent> list247 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list247, num);
+		span = CollectionsMarshal.AsSpan(list247);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityBundleComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail222.Components = list247;
+		dictionary2["EntityBundle"] = entityDetail222;
+		IEntityDetail entityDetail223 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
+			Status = "开发中",
+			EntityLogic = EEntityLogic.Item,
+			Description = "棋盘形式的拼图底座机关，用于连珠棋或其他棋形式的玩法",
+			EntityType = "棋盘(Chessboard)"
+		};
+		num2 = 6;
+		List<EConfigComponent> list248 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list248, num2);
+		span = CollectionsMarshal.AsSpan(list248);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.ItemFoundation2;
+		num++;
+		span[num] = EConfigComponent.JigsawFoundation;
+		entityDetail223.Components = list248;
+		dictionary2["Chessboard"] = entityDetail223;
+		IEntityDetail entityDetail224 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
+			Status = "开发中",
+			EntityLogic = EEntityLogic.Item,
+			Description = "该类型用于实现下棋类玩法",
+			EntityType = "棋子(Chessman)"
+		};
+		num = 8;
+		List<EConfigComponent> list249 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list249, num);
+		span = CollectionsMarshal.AsSpan(list249);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.JigsawItem;
+		num2++;
+		span[num2] = EConfigComponent.PickInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.ChessmanComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail224.Components = list249;
 		dictionary2["Chessman"] = entityDetail224;
 		IEntityDetail entityDetail225 = new IEntityDetail
 		{
@@ -6812,17 +6863,17 @@ public static class IEntityDefine
 			Description = "该类型用于实现AI控制机关",
 			EntityType = "AI机关控制器(AiGearController)"
 		};
-		num = 3;
-		List<EConfigComponent> list247 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list247, num);
-		span = CollectionsMarshal.AsSpan(list247);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.AiGearStrategyComponent;
-		entityDetail225.Components = list247;
+		num2 = 3;
+		List<EConfigComponent> list250 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list250, num2);
+		span = CollectionsMarshal.AsSpan(list250);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.AiGearStrategyComponent;
+		entityDetail225.Components = list250;
 		dictionary2["AiGearController"] = entityDetail225;
 		IEntityDetail entityDetail226 = new IEntityDetail
 		{
@@ -6833,16 +6884,55 @@ public static class IEntityDefine
 			Description = "该类型用于实现AI控制机关自身移动",
 			EntityType = "AI移动机关(AiMovementGear)"
 		};
-		num2 = 11;
-		List<EConfigComponent> list248 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list248, num2);
-		span = CollectionsMarshal.AsSpan(list248);
+		num = 11;
+		List<EConfigComponent> list251 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list251, num);
+		span = CollectionsMarshal.AsSpan(list251);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.AiGearStrategyComponent;
+		num2++;
+		span[num2] = EConfigComponent.CollectComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.ClientTriggerComponent;
+		entityDetail226.Components = list251;
+		dictionary2["AiMovementGear"] = entityDetail226;
+		IEntityDetail entityDetail227 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.LWT,
+			Status = "开发中",
+			EntityLogic = EEntityLogic.Item,
+			Description = "该类型用于实现AI控制机关自身移动，且可被破坏",
+			EntityType = "AI移动可破坏机关(DestructibleAiMovementGear)"
+		};
+		num2 = 12;
+		List<EConfigComponent> list252 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list252, num2);
+		span = CollectionsMarshal.AsSpan(list252);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.DestructibleItem;
 		num++;
 		span[num] = EConfigComponent.AiGearStrategyComponent;
 		num++;
@@ -6859,21 +6949,21 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.TriggerComponent;
 		num++;
 		span[num] = EConfigComponent.ClientTriggerComponent;
-		entityDetail226.Components = list248;
-		dictionary2["AiMovementGear"] = entityDetail226;
-		IEntityDetail entityDetail227 = new IEntityDetail
+		entityDetail227.Components = list252;
+		dictionary2["DestructibleAiMovementGear"] = entityDetail227;
+		IEntityDetail entityDetail228 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.LWT,
 			Status = "开发中",
 			EntityLogic = EEntityLogic.Item,
-			Description = "该类型用于实现AI控制机关自身移动，且可被破坏",
-			EntityType = "AI移动可破坏机关(DestructibleAiMovementGear)"
+			Description = "该类型用于实现AI控制机关自身移动，且可被破坏，并带有钩锁组件",
+			EntityType = "AI移动可破坏钩锁机关(DestructibleAiMovementHookGear)"
 		};
-		num = 12;
-		List<EConfigComponent> list249 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list249, num);
-		span = CollectionsMarshal.AsSpan(list249);
+		num = 13;
+		List<EConfigComponent> list253 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list253, num);
+		span = CollectionsMarshal.AsSpan(list253);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -6898,9 +6988,11 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
 		span[num2] = EConfigComponent.ClientTriggerComponent;
-		entityDetail227.Components = list249;
-		dictionary2["DestructibleAiMovementGear"] = entityDetail227;
-		IEntityDetail entityDetail228 = new IEntityDetail
+		num2++;
+		span[num2] = EConfigComponent.HookLockPoint;
+		entityDetail228.Components = list253;
+		dictionary2["DestructibleAiMovementHookGear"] = entityDetail228;
+		IEntityDetail entityDetail229 = new IEntityDetail
 		{
 			Category = "其他类型",
 			Owner = ETdDeveloper.ZW,
@@ -6910,9 +7002,9 @@ public static class IEntityDefine
 			EntityType = "安全位置检测器(LocationSafety)"
 		};
 		num2 = 4;
-		List<EConfigComponent> list250 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list250, num2);
-		span = CollectionsMarshal.AsSpan(list250);
+		List<EConfigComponent> list254 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list254, num2);
+		span = CollectionsMarshal.AsSpan(list254);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -6921,9 +7013,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
 		span[num] = EConfigComponent.LocationSafetyComponent;
-		entityDetail228.Components = list250;
-		dictionary2["LocationSafety"] = entityDetail228;
-		IEntityDetail entityDetail229 = new IEntityDetail
+		entityDetail229.Components = list254;
+		dictionary2["LocationSafety"] = entityDetail229;
+		IEntityDetail entityDetail230 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW2,
@@ -6933,9 +7025,9 @@ public static class IEntityDefine
 			EntityType = "批次子弹发射器(CollisionController)"
 		};
 		num = 4;
-		List<EConfigComponent> list251 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list251, num);
-		span = CollectionsMarshal.AsSpan(list251);
+		List<EConfigComponent> list255 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list255, num);
+		span = CollectionsMarshal.AsSpan(list255);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -6944,9 +7036,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
 		span[num2] = EConfigComponent.BatchBulletCasterComponent;
-		entityDetail229.Components = list251;
-		dictionary2["BatchBulletCaster"] = entityDetail229;
-		IEntityDetail entityDetail230 = new IEntityDetail
+		entityDetail230.Components = list255;
+		dictionary2["BatchBulletCaster"] = entityDetail230;
+		IEntityDetail entityDetail231 = new IEntityDetail
 		{
 			Category = "载具类",
 			Owner = ETdDeveloper.HZW,
@@ -6956,9 +7048,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Vehicle
 		};
 		num2 = 4;
-		List<EConfigComponent> list252 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list252, num2);
-		span = CollectionsMarshal.AsSpan(list252);
+		List<EConfigComponent> list256 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list256, num2);
+		span = CollectionsMarshal.AsSpan(list256);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -6967,9 +7059,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.InteractComponent;
 		num++;
 		span[num] = EConfigComponent.VehicleComponent;
-		entityDetail230.Components = list252;
-		dictionary2["Vehicle"] = entityDetail230;
-		IEntityDetail entityDetail231 = new IEntityDetail
+		entityDetail231.Components = list256;
+		dictionary2["Vehicle"] = entityDetail231;
+		IEntityDetail entityDetail232 = new IEntityDetail
 		{
 			Category = "载具类",
 			Owner = ETdDeveloper.HZW,
@@ -6979,9 +7071,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Vehicle
 		};
 		num = 5;
-		List<EConfigComponent> list253 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list253, num);
-		span = CollectionsMarshal.AsSpan(list253);
+		List<EConfigComponent> list257 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list257, num);
+		span = CollectionsMarshal.AsSpan(list257);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -6992,9 +7084,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.VehicleComponent;
 		num2++;
 		span[num2] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail231.Components = list253;
-		dictionary2["Vehicle2"] = entityDetail231;
-		IEntityDetail entityDetail232 = new IEntityDetail
+		entityDetail232.Components = list257;
+		dictionary2["Vehicle2"] = entityDetail232;
+		IEntityDetail entityDetail233 = new IEntityDetail
 		{
 			Category = "怪物&生物&NPC类",
 			Owner = ETdDeveloper.HZW,
@@ -7004,9 +7096,9 @@ public static class IEntityDefine
 			EntityType = "载具NPC(VehicleNpc)"
 		};
 		num2 = 10;
-		List<EConfigComponent> list254 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list254, num2);
-		span = CollectionsMarshal.AsSpan(list254);
+		List<EConfigComponent> list258 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list258, num2);
+		span = CollectionsMarshal.AsSpan(list258);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7027,9 +7119,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.VarComponent;
 		num++;
 		span[num] = EConfigComponent.VehicleComponent;
-		entityDetail232.Components = list254;
-		dictionary2["VehicleNpc"] = entityDetail232;
-		IEntityDetail entityDetail233 = new IEntityDetail
+		entityDetail233.Components = list258;
+		dictionary2["VehicleNpc"] = entityDetail233;
+		IEntityDetail entityDetail234 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
@@ -7038,10 +7130,10 @@ public static class IEntityDefine
 			Description = "该类型在场景物件的基础上支持部分载具功能",
 			EntityType = "载具场景物件(VehicleSceneItem)"
 		};
-		num = 9;
-		List<EConfigComponent> list255 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list255, num);
-		span = CollectionsMarshal.AsSpan(list255);
+		num = 10;
+		List<EConfigComponent> list259 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list259, num);
+		span = CollectionsMarshal.AsSpan(list259);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -7060,18 +7152,22 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.ClientTriggerComponent;
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
-		entityDetail233.Components = list255;
-		num2 = 2;
-		List<EConfigComponent> list256 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list256, num2);
-		span = CollectionsMarshal.AsSpan(list256);
+		num2++;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail234.Components = list259;
+		num2 = 3;
+		List<EConfigComponent> list260 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list260, num2);
+		span = CollectionsMarshal.AsSpan(list260);
 		num = 0;
 		span[num] = EConfigComponent.ClientTriggerComponent;
 		num++;
 		span[num] = EConfigComponent.RangeComponent;
-		entityDetail233.DefaultDisabledComponents = list256;
-		dictionary2["VehicleSceneItem"] = entityDetail233;
-		IEntityDetail entityDetail234 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail234.DefaultDisabledComponents = list260;
+		dictionary2["VehicleSceneItem"] = entityDetail234;
+		IEntityDetail entityDetail235 = new IEntityDetail
 		{
 			Category = "载具类",
 			Owner = ETdDeveloper.OZH,
@@ -7081,9 +7177,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Vehicle
 		};
 		num = 5;
-		List<EConfigComponent> list257 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list257, num);
-		span = CollectionsMarshal.AsSpan(list257);
+		List<EConfigComponent> list261 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list261, num);
+		span = CollectionsMarshal.AsSpan(list261);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -7094,9 +7190,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
 		span[num2] = EConfigComponent.VehicleComponent;
-		entityDetail234.Components = list257;
-		dictionary2["FishingBoat"] = entityDetail234;
-		IEntityDetail entityDetail235 = new IEntityDetail
+		entityDetail235.Components = list261;
+		dictionary2["FishingBoat"] = entityDetail235;
+		IEntityDetail entityDetail236 = new IEntityDetail
 		{
 			Category = "载具类",
 			Owner = ETdDeveloper.HZW,
@@ -7106,9 +7202,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Vehicle
 		};
 		num2 = 5;
-		List<EConfigComponent> list258 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list258, num2);
-		span = CollectionsMarshal.AsSpan(list258);
+		List<EConfigComponent> list262 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list262, num2);
+		span = CollectionsMarshal.AsSpan(list262);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7119,9 +7215,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.AttributeComponent;
 		num++;
 		span[num] = EConfigComponent.VehicleComponent;
-		entityDetail235.Components = list258;
-		dictionary2["BattleVehicle"] = entityDetail235;
-		IEntityDetail entityDetail236 = new IEntityDetail
+		entityDetail236.Components = list262;
+		dictionary2["BattleVehicle"] = entityDetail236;
+		IEntityDetail entityDetail237 = new IEntityDetail
 		{
 			Category = "富集区",
 			Owner = ETdDeveloper.HWC,
@@ -7131,16 +7227,16 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Custom
 		};
 		num = 2;
-		List<EConfigComponent> list259 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list259, num);
-		span = CollectionsMarshal.AsSpan(list259);
+		List<EConfigComponent> list263 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list263, num);
+		span = CollectionsMarshal.AsSpan(list263);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
 		span[num2] = EConfigComponent.EnrichmentAreaComponent;
-		entityDetail236.Components = list259;
-		dictionary2["EnrichmentArea"] = entityDetail236;
-		IEntityDetail entityDetail237 = new IEntityDetail
+		entityDetail237.Components = list263;
+		dictionary2["EnrichmentArea"] = entityDetail237;
+		IEntityDetail entityDetail238 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW2,
@@ -7150,9 +7246,9 @@ public static class IEntityDefine
 			EntityType = "风道(AirPassage)"
 		};
 		num2 = 8;
-		List<EConfigComponent> list260 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list260, num2);
-		span = CollectionsMarshal.AsSpan(list260);
+		List<EConfigComponent> list264 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list264, num2);
+		span = CollectionsMarshal.AsSpan(list264);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7169,9 +7265,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.ClientTriggerComponent;
 		num++;
 		span[num] = EConfigComponent.TriggerComponent;
-		entityDetail237.Components = list260;
-		dictionary2["AirPassage"] = entityDetail237;
-		IEntityDetail entityDetail238 = new IEntityDetail
+		entityDetail238.Components = list264;
+		dictionary2["AirPassage"] = entityDetail238;
+		IEntityDetail entityDetail239 = new IEntityDetail
 		{
 			Category = "限时连击装置",
 			Owner = ETdDeveloper.ZW2,
@@ -7181,9 +7277,9 @@ public static class IEntityDefine
 			EntityType = "限时连击装置(TimedStrikeDevice)"
 		};
 		num = 13;
-		List<EConfigComponent> list261 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list261, num);
-		span = CollectionsMarshal.AsSpan(list261);
+		List<EConfigComponent> list265 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list265, num);
+		span = CollectionsMarshal.AsSpan(list265);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -7210,9 +7306,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.AttachTargetComponent;
 		num2++;
 		span[num2] = EConfigComponent.FightInteractComponent;
-		entityDetail238.Components = list261;
-		dictionary2["TimedStrikeDevice"] = entityDetail238;
-		IEntityDetail entityDetail239 = new IEntityDetail
+		entityDetail239.Components = list265;
+		dictionary2["TimedStrikeDevice"] = entityDetail239;
+		IEntityDetail entityDetail240 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.HZW,
@@ -7222,9 +7318,9 @@ public static class IEntityDefine
 			EntityType = "监控摄像头(Monitor)"
 		};
 		num2 = 15;
-		List<EConfigComponent> list262 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list262, num2);
-		span = CollectionsMarshal.AsSpan(list262);
+		List<EConfigComponent> list266 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list266, num2);
+		span = CollectionsMarshal.AsSpan(list266);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7255,11 +7351,11 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.ConditionListenerComponent;
 		num++;
 		span[num] = EConfigComponent.ClientConditionListenerComponent;
-		entityDetail239.Components = list262;
+		entityDetail240.Components = list266;
 		num = 4;
-		List<EConfigComponent> list263 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list263, num);
-		span = CollectionsMarshal.AsSpan(list263);
+		List<EConfigComponent> list267 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list267, num);
+		span = CollectionsMarshal.AsSpan(list267);
 		num2 = 0;
 		span[num2] = EConfigComponent.ProceduralVisualComponent;
 		num2++;
@@ -7268,9 +7364,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.ConditionListenerComponent;
 		num2++;
 		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		entityDetail239.DefaultDisabledComponents = list263;
-		dictionary2["Monitor"] = entityDetail239;
-		IEntityDetail entityDetail240 = new IEntityDetail
+		entityDetail240.DefaultDisabledComponents = list267;
+		dictionary2["Monitor"] = entityDetail240;
+		IEntityDetail entityDetail241 = new IEntityDetail
 		{
 			Category = "场景交互类",
 			Owner = ETdDeveloper.HZW,
@@ -7280,9 +7376,9 @@ public static class IEntityDefine
 			EntityType = "水上收集品(WaterCollection)"
 		};
 		num2 = 14;
-		List<EConfigComponent> list264 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list264, num2);
-		span = CollectionsMarshal.AsSpan(list264);
+		List<EConfigComponent> list268 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list268, num2);
+		span = CollectionsMarshal.AsSpan(list268);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7311,9 +7407,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.DestructibleItem;
 		num++;
 		span[num] = EConfigComponent.FightInteractComponent;
-		entityDetail240.Components = list264;
-		dictionary2["WaterCollection"] = entityDetail240;
-		IEntityDetail entityDetail241 = new IEntityDetail
+		entityDetail241.Components = list268;
+		dictionary2["WaterCollection"] = entityDetail241;
+		IEntityDetail entityDetail242 = new IEntityDetail
 		{
 			Category = "可吸入物体",
 			Owner = ETdDeveloper.HWC,
@@ -7323,9 +7419,9 @@ public static class IEntityDefine
 			EntityType = "可吸入物体(InhaledItem)"
 		};
 		num = 12;
-		List<EConfigComponent> list265 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list265, num);
-		span = CollectionsMarshal.AsSpan(list265);
+		List<EConfigComponent> list269 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list269, num);
+		span = CollectionsMarshal.AsSpan(list269);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -7350,9 +7446,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.AttachTargetComponent;
 		num2++;
 		span[num2] = EConfigComponent.CollectComponent;
-		entityDetail241.Components = list265;
-		dictionary2["InhaledItem"] = entityDetail241;
-		IEntityDetail entityDetail242 = new IEntityDetail
+		entityDetail242.Components = list269;
+		dictionary2["InhaledItem"] = entityDetail242;
+		IEntityDetail entityDetail243 = new IEntityDetail
 		{
 			Category = "吸尘器",
 			Owner = ETdDeveloper.HWC,
@@ -7362,9 +7458,9 @@ public static class IEntityDefine
 			EntityType = "吸尘器(VacuumCleaner)"
 		};
 		num2 = 7;
-		List<EConfigComponent> list266 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list266, num2);
-		span = CollectionsMarshal.AsSpan(list266);
+		List<EConfigComponent> list270 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list270, num2);
+		span = CollectionsMarshal.AsSpan(list270);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7379,9 +7475,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.SceneItemMovementComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail242.Components = list266;
-		dictionary2["VacuumCleaner"] = entityDetail242;
-		IEntityDetail entityDetail243 = new IEntityDetail
+		entityDetail243.Components = list270;
+		dictionary2["VacuumCleaner"] = entityDetail243;
+		IEntityDetail entityDetail244 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HZW,
@@ -7390,10 +7486,10 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item,
 			EntityType = "带AI的场景物件(AiSceneItem)"
 		};
-		num = 5;
-		List<EConfigComponent> list267 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list267, num);
-		span = CollectionsMarshal.AsSpan(list267);
+		num = 6;
+		List<EConfigComponent> list271 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list271, num);
+		span = CollectionsMarshal.AsSpan(list271);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -7401,12 +7497,14 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
 		span[num2] = EConfigComponent.SceneItemAiComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail243.Components = list267;
-		dictionary2["AiSceneItem"] = entityDetail243;
-		IEntityDetail entityDetail244 = new IEntityDetail
+		entityDetail244.Components = list271;
+		dictionary2["AiSceneItem"] = entityDetail244;
+		IEntityDetail entityDetail245 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.ZW,
@@ -7416,9 +7514,9 @@ public static class IEntityDefine
 			EntityType = "重力翻转机关(GravityFlip)"
 		};
 		num2 = 9;
-		List<EConfigComponent> list268 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list268, num2);
-		span = CollectionsMarshal.AsSpan(list268);
+		List<EConfigComponent> list272 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list272, num2);
+		span = CollectionsMarshal.AsSpan(list272);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7437,9 +7535,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.SceneItemAttributeComponent;
 		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail244.Components = list268;
-		dictionary2["GravityFlip"] = entityDetail244;
-		IEntityDetail entityDetail245 = new IEntityDetail
+		entityDetail245.Components = list272;
+		dictionary2["GravityFlip"] = entityDetail245;
+		IEntityDetail entityDetail246 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.HZW,
@@ -7449,18 +7547,18 @@ public static class IEntityDefine
 			EntityType = "采集动物部位(CollectAnimalPart)"
 		};
 		num = 3;
-		List<EConfigComponent> list269 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list269, num);
-		span = CollectionsMarshal.AsSpan(list269);
+		List<EConfigComponent> list273 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list273, num);
+		span = CollectionsMarshal.AsSpan(list273);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
 		span[num2] = EConfigComponent.CollectComponent;
 		num2++;
 		span[num2] = EConfigComponent.RewardComponent;
-		entityDetail245.Components = list269;
-		dictionary2["CollectAnimalPart"] = entityDetail245;
-		IEntityDetail entityDetail246 = new IEntityDetail
+		entityDetail246.Components = list273;
+		dictionary2["CollectAnimalPart"] = entityDetail246;
+		IEntityDetail entityDetail247 = new IEntityDetail
 		{
 			Category = "场景交互物类",
 			Owner = ETdDeveloper.ZW,
@@ -7470,9 +7568,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 7;
-		List<EConfigComponent> list270 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list270, num2);
-		span = CollectionsMarshal.AsSpan(list270);
+		List<EConfigComponent> list274 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list274, num2);
+		span = CollectionsMarshal.AsSpan(list274);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7487,9 +7585,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.SceneItemMovementComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail246.Components = list270;
-		dictionary2["RenderSpecifiedRange"] = entityDetail246;
-		IEntityDetail entityDetail247 = new IEntityDetail
+		entityDetail247.Components = list274;
+		dictionary2["RenderSpecifiedRange"] = entityDetail247;
+		IEntityDetail entityDetail248 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW2,
@@ -7499,9 +7597,9 @@ public static class IEntityDefine
 			EntityLogic = EEntityLogic.Item
 		};
 		num = 8;
-		List<EConfigComponent> list271 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list271, num);
-		span = CollectionsMarshal.AsSpan(list271);
+		List<EConfigComponent> list275 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list275, num);
+		span = CollectionsMarshal.AsSpan(list275);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
@@ -7518,9 +7616,9 @@ public static class IEntityDefine
 		span[num2] = EConfigComponent.RenderSpecifiedRangeComponent;
 		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail247.Components = list271;
-		dictionary2["RenderSpecifiedRange2"] = entityDetail247;
-		IEntityDetail entityDetail248 = new IEntityDetail
+		entityDetail248.Components = list275;
+		dictionary2["RenderSpecifiedRange2"] = entityDetail248;
+		IEntityDetail entityDetail249 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.JLF,
@@ -7530,9 +7628,9 @@ public static class IEntityDefine
 			EntityType = "走图案玩法控制器(WalkingPatternController)"
 		};
 		num2 = 5;
-		List<EConfigComponent> list272 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list272, num2);
-		span = CollectionsMarshal.AsSpan(list272);
+		List<EConfigComponent> list276 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list276, num2);
+		span = CollectionsMarshal.AsSpan(list276);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7543,9 +7641,9 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.WalkingPatternComponent;
 		num++;
 		span[num] = EConfigComponent.VarComponent;
-		entityDetail248.Components = list272;
-		dictionary2["WalkingPatternController"] = entityDetail248;
-		IEntityDetail entityDetail249 = new IEntityDetail
+		entityDetail249.Components = list276;
+		dictionary2["WalkingPatternController"] = entityDetail249;
+		IEntityDetail entityDetail250 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.JLF,
@@ -7555,16 +7653,16 @@ public static class IEntityDefine
 			EntityType = "全服赌马活动团子(HorseBettingTuanzi)"
 		};
 		num = 2;
-		List<EConfigComponent> list273 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list273, num);
-		span = CollectionsMarshal.AsSpan(list273);
+		List<EConfigComponent> list277 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list277, num);
+		span = CollectionsMarshal.AsSpan(list277);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
-		entityDetail249.Components = list273;
-		dictionary2["HorseBettingTuanzi"] = entityDetail249;
-		IEntityDetail entityDetail250 = new IEntityDetail
+		entityDetail250.Components = list277;
+		dictionary2["HorseBettingTuanzi"] = entityDetail250;
+		IEntityDetail entityDetail251 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.ZW2,
@@ -7574,94 +7672,6 @@ public static class IEntityDefine
 			EntityType = "风源实体(WindSource)"
 		};
 		num2 = 4;
-		List<EConfigComponent> list274 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list274, num2);
-		span = CollectionsMarshal.AsSpan(list274);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.WindSourceComponent;
-		entityDetail250.Components = list274;
-		dictionary2["WindSource"] = entityDetail250;
-		IEntityDetail entityDetail251 = new IEntityDetail
-		{
-			Category = "模板实体生成器",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "模板实体生成器(TemplateEntitySpawner)",
-			Description = "用于按规则生成模板实体"
-		};
-		num = 4;
-		List<EConfigComponent> list275 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list275, num);
-		span = CollectionsMarshal.AsSpan(list275);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.TemplateEntitySpawnerComponent;
-		entityDetail251.Components = list275;
-		dictionary2["TemplateEntitySpawner"] = entityDetail251;
-		IEntityDetail entityDetail252 = new IEntityDetail
-		{
-			Category = "跑酷滑轨",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			Description = "跑酷滑轨，用于实现滑轨跑酷玩法",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "跑酷滑轨(SlideRail)"
-		};
-		num2 = 3;
-		List<EConfigComponent> list276 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list276, num2);
-		span = CollectionsMarshal.AsSpan(list276);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.SlideRailComponent;
-		entityDetail252.Components = list276;
-		dictionary2["SlideRail"] = entityDetail252;
-		IEntityDetail entityDetail253 = new IEntityDetail
-		{
-			Category = "轨道滑行轨道",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			Description = "轨道滑行轨道，用于实现轨道滑行相关玩法",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "轨道滑行轨道(SlidePerformRail)"
-		};
-		num = 3;
-		List<EConfigComponent> list277 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list277, num);
-		span = CollectionsMarshal.AsSpan(list277);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.SlidePerformComponent;
-		entityDetail253.Components = list277;
-		dictionary2["SlidePerformRail"] = entityDetail253;
-		IEntityDetail entityDetail254 = new IEntityDetail
-		{
-			Category = "可被曲线控制的可破坏物",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			Description = "可被曲线控制的可破坏物，可通过曲线配置进行控制控制",
-			EntityType = "可被曲线控制的可破坏物(CurveControlDestructible)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 10;
 		List<EConfigComponent> list278 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list278, num2);
 		span = CollectionsMarshal.AsSpan(list278);
@@ -7672,29 +7682,17 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.DestructibleItem;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.RefreshComponent;
-		num++;
-		span[num] = EConfigComponent.RewardComponent;
-		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.CurveControlComponent;
-		entityDetail254.Components = list278;
-		dictionary2["CurveControlDestructible"] = entityDetail254;
-		IEntityDetail entityDetail255 = new IEntityDetail
+		span[num] = EConfigComponent.WindSourceComponent;
+		entityDetail251.Components = list278;
+		dictionary2["WindSource"] = entityDetail251;
+		IEntityDetail entityDetail252 = new IEntityDetail
 		{
-			Category = "样条范围",
-			Owner = ETdDeveloper.JRY,
+			Category = "模板实体生成器",
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "用样条生成不规则Actor碰撞体范围",
-			EntityType = "样条范围(SplineRange)",
-			EntityLogic = EEntityLogic.Item
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "模板实体生成器(TemplateEntitySpawner)",
+			Description = "用于按规则生成模板实体"
 		};
 		num = 4;
 		List<EConfigComponent> list279 = new List<EConfigComponent>(num);
@@ -7705,21 +7703,21 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.SplineComponent;
+		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		entityDetail255.Components = list279;
-		dictionary2["SplineRange"] = entityDetail255;
-		IEntityDetail entityDetail256 = new IEntityDetail
+		span[num2] = EConfigComponent.TemplateEntitySpawnerComponent;
+		entityDetail252.Components = list279;
+		dictionary2["TemplateEntitySpawner"] = entityDetail252;
+		IEntityDetail entityDetail253 = new IEntityDetail
 		{
-			Category = "老虎机",
-			Owner = ETdDeveloper.HZW,
+			Category = "跑酷滑轨",
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "宝箱，当转到指定图案时解锁",
-			EntityType = "老虎机(Slots)",
-			EntityLogic = EEntityLogic.Item
+			Description = "跑酷滑轨，用于实现滑轨跑酷玩法",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "跑酷滑轨(SlideRail)"
 		};
-		num2 = 9;
+		num2 = 3;
 		List<EConfigComponent> list280 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list280, num2);
 		span = CollectionsMarshal.AsSpan(list280);
@@ -7728,31 +7726,19 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.RotatorComponent2;
-		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.ClientConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail256.Components = list280;
-		dictionary2["Slots"] = entityDetail256;
-		IEntityDetail entityDetail257 = new IEntityDetail
+		span[num] = EConfigComponent.SlideRailComponent;
+		entityDetail253.Components = list280;
+		dictionary2["SlideRail"] = entityDetail253;
+		IEntityDetail entityDetail254 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
+			Category = "轨道滑行轨道",
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "调律台UI玩法的终端，用于开启玩法，执行胜利表现",
-			EntityType = "调律台(TuningStand)",
-			EntityLogic = EEntityLogic.Item
+			Description = "轨道滑行轨道，用于实现轨道滑行相关玩法",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "轨道滑行轨道(SlidePerformRail)"
 		};
-		num = 7;
+		num = 3;
 		List<EConfigComponent> list281 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list281, num);
 		span = CollectionsMarshal.AsSpan(list281);
@@ -7761,25 +7747,17 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		num2++;
-		span[num2] = EConfigComponent.RewardComponent;
-		entityDetail257.Components = list281;
-		dictionary2["TuningStand"] = entityDetail257;
-		IEntityDetail entityDetail258 = new IEntityDetail
+		span[num2] = EConfigComponent.SlidePerformComponent;
+		entityDetail254.Components = list281;
+		dictionary2["SlidePerformRail"] = entityDetail254;
+		IEntityDetail entityDetail255 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
+			Category = "跑酷样条轨道",
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "调律台对应的乐谱架，交付乐谱后解锁调律台",
-			EntityType = "乐谱架(MusicStand)",
-			EntityLogic = EEntityLogic.Item
+			Description = "跑酷样条轨道，用于配置轨道滑行玩法及对应样条",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "跑酷样条轨道(ParkourSplineRail)"
 		};
 		num2 = 4;
 		List<EConfigComponent> list282 = new List<EConfigComponent>(num2);
@@ -7790,61 +7768,79 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
+		span[num] = EConfigComponent.SlidePerformComponent;
 		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		entityDetail258.Components = list282;
-		dictionary2["MusicStand"] = entityDetail258;
-		IEntityDetail entityDetail259 = new IEntityDetail
+		span[num] = EConfigComponent.SplineComponent;
+		entityDetail255.Components = list282;
+		dictionary2["ParkourSplineRail"] = entityDetail255;
+		IEntityDetail entityDetail256 = new IEntityDetail
 		{
-			Category = "塔防陷阱",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "塔防玩法中，由玩家建造的陷阱",
-			EntityType = "塔防陷阱(TowerDefenseTrap)",
-			EntityLogic = EEntityLogic.SimpleCombat
+			Category = "可被曲线控制的可破坏物",
+			Owner = ETdDeveloper.OZH,
+			Status = "开发中",
+			Description = "可被曲线控制的可破坏物，可通过曲线配置进行控制控制",
+			EntityType = "可被曲线控制的可破坏物(CurveControlDestructible)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num = 3;
+		num = 10;
 		List<EConfigComponent> list283 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list283, num);
 		span = CollectionsMarshal.AsSpan(list283);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
-		span[num2] = EConfigComponent.SimpleCombatComponent;
+		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.GridObjectComponent;
-		entityDetail259.Components = list283;
-		dictionary2["TowerDefenseTrap"] = entityDetail259;
-		IEntityDetail entityDetail260 = new IEntityDetail
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.DestructibleItem;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.RefreshComponent;
+		num2++;
+		span[num2] = EConfigComponent.RewardComponent;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.CurveControlComponent;
+		entityDetail256.Components = list283;
+		dictionary2["CurveControlDestructible"] = entityDetail256;
+		IEntityDetail entityDetail257 = new IEntityDetail
 		{
-			Category = "塔防怪物",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "塔防玩法中怪物",
-			EntityType = "塔防怪物(TowerDefenseMonster)",
-			EntityLogic = EEntityLogic.SimpleCombat
+			Category = "样条范围",
+			Owner = ETdDeveloper.JRY,
+			Status = "开发中",
+			Description = "用样条生成不规则Actor碰撞体范围",
+			EntityType = "样条范围(SplineRange)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 2;
+		num2 = 4;
 		List<EConfigComponent> list284 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list284, num2);
 		span = CollectionsMarshal.AsSpan(list284);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
-		span[num] = EConfigComponent.SimpleCombatComponent;
-		entityDetail260.Components = list284;
-		dictionary2["TowerDefenseMonster"] = entityDetail260;
-		IEntityDetail entityDetail261 = new IEntityDetail
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.SplineComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		entityDetail257.Components = list284;
+		dictionary2["SplineRange"] = entityDetail257;
+		IEntityDetail entityDetail258 = new IEntityDetail
 		{
-			Category = "辅助机类",
-			Owner = ETdDeveloper.JLF,
+			Category = "老虎机",
+			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
-			Description = "塔防辅助机",
-			EntityLogic = EEntityLogic.Monster,
-			EntityType = "塔防辅助机(FollowShooter)"
+			Description = "宝箱，当转到指定图案时解锁",
+			EntityType = "老虎机(Slots)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num = 8;
+		num = 9;
 		List<EConfigComponent> list285 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list285, num);
 		span = CollectionsMarshal.AsSpan(list285);
@@ -7853,32 +7849,126 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.AiComponent;
+		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.AttributeComponent;
+		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
-		span[num2] = EConfigComponent.MonsterComponent;
+		span[num2] = EConfigComponent.RotatorComponent2;
 		num2++;
-		span[num2] = EConfigComponent.CombatComponent;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
 		num2++;
-		span[num2] = EConfigComponent.FollowShooterComponent;
+		span[num2] = EConfigComponent.ClientConditionListenerComponent;
 		num2++;
-		span[num2] = EConfigComponent.SimpleCombatComponent;
-		entityDetail261.Components = list285;
-		dictionary2["TowerDefenseFollowShooter"] = entityDetail261;
-		IEntityDetail entityDetail262 = new IEntityDetail
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail258.Components = list285;
+		dictionary2["Slots"] = entityDetail258;
+		IEntityDetail entityDetail259 = new IEntityDetail
 		{
-			Category = "辅助机类",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "3.1范围渲染辅助机，在 FollowShooter 基础上新增范围渲染组件",
-			EntityLogic = EEntityLogic.Monster,
-			EntityType = "范围渲染辅助机(RenderSpecifiedFollowShooter)"
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
+			Status = "开发中",
+			Description = "调律台UI玩法的终端，用于开启玩法，执行胜利表现",
+			EntityType = "调律台(TuningStand)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 8;
+		num2 = 7;
 		List<EConfigComponent> list286 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list286, num2);
 		span = CollectionsMarshal.AsSpan(list286);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
+		span[num] = EConfigComponent.RewardComponent;
+		entityDetail259.Components = list286;
+		dictionary2["TuningStand"] = entityDetail259;
+		IEntityDetail entityDetail260 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
+			Status = "开发中",
+			Description = "调律台对应的乐谱架，交付乐谱后解锁调律台",
+			EntityType = "乐谱架(MusicStand)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 4;
+		List<EConfigComponent> list287 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list287, num);
+		span = CollectionsMarshal.AsSpan(list287);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		entityDetail260.Components = list287;
+		dictionary2["MusicStand"] = entityDetail260;
+		IEntityDetail entityDetail261 = new IEntityDetail
+		{
+			Category = "塔防陷阱",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "塔防玩法中，由玩家建造的陷阱",
+			EntityType = "塔防陷阱(TowerDefenseTrap)",
+			EntityLogic = EEntityLogic.SimpleCombat
+		};
+		num2 = 3;
+		List<EConfigComponent> list288 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list288, num2);
+		span = CollectionsMarshal.AsSpan(list288);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.SimpleCombatComponent;
+		num++;
+		span[num] = EConfigComponent.GridObjectComponent;
+		entityDetail261.Components = list288;
+		dictionary2["TowerDefenseTrap"] = entityDetail261;
+		IEntityDetail entityDetail262 = new IEntityDetail
+		{
+			Category = "塔防怪物",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "塔防玩法中怪物",
+			EntityType = "塔防怪物(TowerDefenseMonster)",
+			EntityLogic = EEntityLogic.SimpleCombat
+		};
+		num = 2;
+		List<EConfigComponent> list289 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list289, num);
+		span = CollectionsMarshal.AsSpan(list289);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.SimpleCombatComponent;
+		entityDetail262.Components = list289;
+		dictionary2["TowerDefenseMonster"] = entityDetail262;
+		IEntityDetail entityDetail263 = new IEntityDetail
+		{
+			Category = "辅助机类",
+			Owner = ETdDeveloper.JLF,
+			Status = "开发中",
+			Description = "塔防辅助机",
+			EntityLogic = EEntityLogic.Monster,
+			EntityType = "塔防辅助机(FollowShooter)"
+		};
+		num2 = 8;
+		List<EConfigComponent> list290 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list290, num2);
+		span = CollectionsMarshal.AsSpan(list290);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -7894,121 +7984,19 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.FollowShooterComponent;
 		num++;
-		span[num] = EConfigComponent.RenderSpecifiedRangeComponent;
-		entityDetail262.Components = list286;
-		dictionary2["RenderSpecifiedFollowShooter"] = entityDetail262;
-		IEntityDetail entityDetail263 = new IEntityDetail
-		{
-			Category = "神王频率玩法控制器",
-			Owner = ETdDeveloper.JLF,
-			Status = "开发中",
-			Description = "神王频率玩法控制器",
-			EntityType = "神王频率玩法控制器(GodKingFrequencyController)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 4;
-		List<EConfigComponent> list287 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list287, num);
-		span = CollectionsMarshal.AsSpan(list287);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.GodKingFrequencyControllerComponent;
-		entityDetail263.Components = list287;
-		dictionary2["GodKingFrequencyController"] = entityDetail263;
+		span[num] = EConfigComponent.SimpleCombatComponent;
+		entityDetail263.Components = list290;
+		dictionary2["TowerDefenseFollowShooter"] = entityDetail263;
 		IEntityDetail entityDetail264 = new IEntityDetail
 		{
-			Category = "触发器类",
-			Owner = ETdDeveloper.HZW,
-			Status = "开发中",
-			Description = "目标对象进入实体范围后开启特定优化",
-			EntityType = "范围优化实体(PerformanceOptimizer)",
-			EntityLogic = EEntityLogic.Custom
+			Category = "辅助机类",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "3.1范围渲染辅助机，在 FollowShooter 基础上新增范围渲染组件",
+			EntityLogic = EEntityLogic.Monster,
+			EntityType = "范围渲染辅助机(RenderSpecifiedFollowShooter)"
 		};
-		num2 = 3;
-		List<EConfigComponent> list288 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list288, num2);
-		span = CollectionsMarshal.AsSpan(list288);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.PerformanceOptimizationComponent;
-		entityDetail264.Components = list288;
-		dictionary2["PerformanceOptimizer"] = entityDetail264;
-		IEntityDetail entityDetail265 = new IEntityDetail
-		{
-			Category = "寻痕玩法脚印",
-			Owner = ETdDeveloper.JLF,
-			Status = "开发中",
-			Description = "寻痕玩法脚印",
-			EntityType = "寻痕玩法脚印(TraceTrackingFootPrint)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 9;
-		List<EConfigComponent> list289 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list289, num);
-		span = CollectionsMarshal.AsSpan(list289);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail265.Components = list289;
-		dictionary2["TraceTrackingFootPrint"] = entityDetail265;
-		IEntityDetail entityDetail266 = new IEntityDetail
-		{
-			Category = "音乐监听机关",
-			Owner = ETdDeveloper.LWT,
-			Status = "开发中",
-			Description = "监听音乐节拍事件触发行为动作",
-			EntityType = "音乐监听机关(MusicListener)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 5;
-		List<EConfigComponent> list290 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list290, num2);
-		span = CollectionsMarshal.AsSpan(list290);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.ClientConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail266.Components = list290;
-		dictionary2["MusicListener"] = entityDetail266;
-		IEntityDetail entityDetail267 = new IEntityDetail
-		{
-			Category = "音乐触发监听机关",
-			Owner = ETdDeveloper.LWT,
-			Status = "开发中",
-			Description = "带有多个客户端组件的音乐机关",
-			EntityType = "音乐触发监听机关(MusicTriggerListener)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 10;
+		num = 8;
 		List<EConfigComponent> list291 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list291, num);
 		span = CollectionsMarshal.AsSpan(list291);
@@ -8017,80 +8005,106 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
+		span[num2] = EConfigComponent.AiComponent;
 		num2++;
-		span[num2] = EConfigComponent.VarComponent;
+		span[num2] = EConfigComponent.AttributeComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		span[num2] = EConfigComponent.MonsterComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
+		span[num2] = EConfigComponent.CombatComponent;
 		num2++;
-		span[num2] = EConfigComponent.ClientTriggerComponent;
+		span[num2] = EConfigComponent.FollowShooterComponent;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ExtraRangeComponent;
-		entityDetail267.Components = list291;
-		num2 = 1;
+		span[num2] = EConfigComponent.RenderSpecifiedRangeComponent;
+		entityDetail264.Components = list291;
+		dictionary2["RenderSpecifiedFollowShooter"] = entityDetail264;
+		IEntityDetail entityDetail265 = new IEntityDetail
+		{
+			Category = "神王频率玩法控制器",
+			Owner = ETdDeveloper.JLF,
+			Status = "开发中",
+			Description = "神王频率玩法控制器",
+			EntityType = "神王频率玩法控制器(GodKingFrequencyController)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 4;
 		List<EConfigComponent> list292 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list292, num2);
 		span = CollectionsMarshal.AsSpan(list292);
 		num = 0;
-		span[num] = EConfigComponent.ExtraRangeComponent;
-		entityDetail267.DefaultDisabledComponents = list292;
-		dictionary2["MusicTriggerListener"] = entityDetail267;
-		IEntityDetail entityDetail268 = new IEntityDetail
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.GodKingFrequencyControllerComponent;
+		entityDetail265.Components = list292;
+		dictionary2["GodKingFrequencyController"] = entityDetail265;
+		IEntityDetail entityDetail266 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
+			Category = "触发器类",
+			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
-			Description = "客户端触发器机关",
-			EntityType = "客户端触发器机关(ClientTriggerGear)",
-			EntityLogic = EEntityLogic.Item
+			Description = "目标对象进入实体范围后开启特定优化",
+			EntityType = "范围优化实体(PerformanceOptimizer)",
+			EntityLogic = EEntityLogic.Custom
 		};
-		num = 8;
+		num = 3;
 		List<EConfigComponent> list293 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list293, num);
 		span = CollectionsMarshal.AsSpan(list293);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.ClientTriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail268.Components = list293;
-		num2 = 2;
+		span[num2] = EConfigComponent.PerformanceOptimizationComponent;
+		entityDetail266.Components = list293;
+		dictionary2["PerformanceOptimizer"] = entityDetail266;
+		IEntityDetail entityDetail267 = new IEntityDetail
+		{
+			Category = "寻痕玩法脚印",
+			Owner = ETdDeveloper.JLF,
+			Status = "开发中",
+			Description = "寻痕玩法脚印",
+			EntityType = "寻痕玩法脚印(TraceTrackingFootPrint)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 9;
 		List<EConfigComponent> list294 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list294, num2);
 		span = CollectionsMarshal.AsSpan(list294);
 		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.LevelPrefabPerformComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
 		span[num] = EConfigComponent.ClientConditionListenerComponent;
 		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail268.DefaultDisabledComponents = list294;
-		dictionary2["ClientTriggerGear"] = entityDetail268;
-		IEntityDetail entityDetail269 = new IEntityDetail
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		entityDetail267.Components = list294;
+		dictionary2["TraceTrackingFootPrint"] = entityDetail267;
+		IEntityDetail entityDetail268 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
-			Status = "可使用",
-			Description = "滚方块玩法中的方块实体类型，含有一个滚方块组件",
-			EntityType = "滚方块实体(RollBlock)",
+			Category = "音乐监听机关",
+			Owner = ETdDeveloper.LWT,
+			Status = "开发中",
+			Description = "监听音乐节拍事件触发行为动作",
+			EntityType = "音乐监听机关(MusicListener)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
+		num = 5;
 		List<EConfigComponent> list295 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list295, num);
 		span = CollectionsMarshal.AsSpan(list295);
@@ -8101,59 +8115,63 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		span[num2] = EConfigComponent.ClientConditionListenerComponent;
 		num2++;
-		span[num2] = EConfigComponent.RollBlockComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		entityDetail269.Components = list295;
-		num2 = 2;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail268.Components = list295;
+		dictionary2["MusicListener"] = entityDetail268;
+		IEntityDetail entityDetail269 = new IEntityDetail
+		{
+			Category = "音乐触发监听机关",
+			Owner = ETdDeveloper.LWT,
+			Status = "开发中",
+			Description = "带有多个客户端组件的音乐机关",
+			EntityType = "音乐触发监听机关(MusicTriggerListener)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 10;
 		List<EConfigComponent> list296 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list296, num2);
 		span = CollectionsMarshal.AsSpan(list296);
 		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		entityDetail269.DefaultDisabledComponents = list296;
-		dictionary2["RollBlock"] = entityDetail269;
-		IEntityDetail entityDetail270 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
-			Status = "可使用",
-			Description = "滚方块玩法中的地板实体类型，含有一个滚方块地板组件",
-			EntityType = "滚方块地板实体(RollBlockFloor)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 5;
+		span[num] = EConfigComponent.ClientTriggerComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.ClientConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.ExtraRangeComponent;
+		entityDetail269.Components = list296;
+		num = 1;
 		List<EConfigComponent> list297 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list297, num);
 		span = CollectionsMarshal.AsSpan(list297);
 		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.RollBlockFloorComponent;
-		entityDetail270.Components = list297;
-		dictionary2["RollBlockFloor"] = entityDetail270;
-		IEntityDetail entityDetail271 = new IEntityDetail
+		span[num2] = EConfigComponent.ExtraRangeComponent;
+		entityDetail269.DefaultDisabledComponents = list297;
+		dictionary2["MusicTriggerListener"] = entityDetail269;
+		IEntityDetail entityDetail270 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
-			Status = "可使用",
-			Description = "滚方块玩法中的物品实体类型，含有一个滚方块物品组件",
-			EntityType = "滚方块物品(RollBlockItem)",
+			Owner = ETdDeveloper.OZH,
+			Status = "开发中",
+			Description = "客户端触发器机关",
+			EntityType = "客户端触发器机关(ClientTriggerGear)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
+		num2 = 8;
 		List<EConfigComponent> list298 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list298, num2);
 		span = CollectionsMarshal.AsSpan(list298);
@@ -8164,30 +8182,36 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.ClientTriggerComponent;
+		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
-		span[num] = EConfigComponent.RollBlockItemComponent;
+		span[num] = EConfigComponent.ConditionListenerComponent;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		entityDetail271.Components = list298;
-		num = 1;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		entityDetail270.Components = list298;
+		num = 2;
 		List<EConfigComponent> list299 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list299, num);
 		span = CollectionsMarshal.AsSpan(list299);
 		num2 = 0;
-		span[num2] = EConfigComponent.RangeComponent;
-		entityDetail271.DefaultDisabledComponents = list299;
-		dictionary2["RollBlockItem"] = entityDetail271;
-		IEntityDetail entityDetail272 = new IEntityDetail
+		span[num2] = EConfigComponent.ClientConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		entityDetail270.DefaultDisabledComponents = list299;
+		dictionary2["ClientTriggerGear"] = entityDetail270;
+		IEntityDetail entityDetail271 = new IEntityDetail
 		{
-			Category = "日灵玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			Description = "日灵采集单元",
-			EntityType = "日灵采集单元(SunSpiritCollectUnit)",
-			EntityLogic = EEntityLogic.Npc
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
+			Status = "可使用",
+			Description = "滚方块玩法中的方块实体类型，含有一个滚方块组件",
+			EntityType = "滚方块实体(RollBlock)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 9;
+		num2 = 7;
 		List<EConfigComponent> list300 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list300, num2);
 		span = CollectionsMarshal.AsSpan(list300);
@@ -8196,35 +8220,33 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.NpcPerformComponent;
+		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.EntityVisibleComponent;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
-		span[num] = EConfigComponent.InteractComponent;
+		span[num] = EConfigComponent.RollBlockComponent;
 		num++;
-		span[num] = EConfigComponent.LevelAiComponent;
+		span[num] = EConfigComponent.RangeComponent;
 		num++;
-		span[num] = EConfigComponent.BubbleComponent;
-		num++;
-		span[num] = EConfigComponent.SunSpiritCollectComponent;
-		num++;
-		span[num] = EConfigComponent.VarComponent;
-		entityDetail272.Components = list300;
-		num = 1;
+		span[num] = EConfigComponent.TriggerComponent;
+		entityDetail271.Components = list300;
+		num = 2;
 		List<EConfigComponent> list301 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list301, num);
 		span = CollectionsMarshal.AsSpan(list301);
 		num2 = 0;
-		span[num2] = EConfigComponent.EntityVisibleComponent;
-		entityDetail272.DefaultDisabledComponents = list301;
-		dictionary2["SunSpiritCollectUnit"] = entityDetail272;
-		IEntityDetail entityDetail273 = new IEntityDetail
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		entityDetail271.DefaultDisabledComponents = list301;
+		dictionary2["RollBlock"] = entityDetail271;
+		IEntityDetail entityDetail272 = new IEntityDetail
 		{
-			Category = "日灵玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			Description = "日灵机关启动器",
-			EntityType = "日灵机关启动器(SunSpiritGearLauncher)",
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
+			Status = "可使用",
+			Description = "滚方块玩法中的地板实体类型，含有一个滚方块地板组件",
+			EntityType = "滚方块地板实体(RollBlockFloor)",
 			EntityLogic = EEntityLogic.Item
 		};
 		num2 = 5;
@@ -8238,21 +8260,21 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.HookLockPoint;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
 		num++;
-		span[num] = EConfigComponent.SunSpiritLauncherComponent;
-		entityDetail273.Components = list302;
-		dictionary2["SunSpiritGearLauncher"] = entityDetail273;
-		IEntityDetail entityDetail274 = new IEntityDetail
+		span[num] = EConfigComponent.RollBlockFloorComponent;
+		entityDetail272.Components = list302;
+		dictionary2["RollBlockFloor"] = entityDetail272;
+		IEntityDetail entityDetail273 = new IEntityDetail
 		{
-			Category = "日灵玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			Description = "日灵机关",
-			EntityType = "日灵机关(SunSpiritGear)",
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
+			Status = "可使用",
+			Description = "滚方块玩法中的物品实体类型，含有一个滚方块物品组件",
+			EntityType = "滚方块物品(RollBlockItem)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 4;
+		num = 6;
 		List<EConfigComponent> list303 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list303, num);
 		span = CollectionsMarshal.AsSpan(list303);
@@ -8263,78 +8285,70 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SunSpiritGearComponent;
-		entityDetail274.Components = list303;
-		dictionary2["SunSpiritGear"] = entityDetail274;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.RollBlockItemComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		entityDetail273.Components = list303;
+		num2 = 1;
+		List<EConfigComponent> list304 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list304, num2);
+		span = CollectionsMarshal.AsSpan(list304);
+		num = 0;
+		span[num] = EConfigComponent.RangeComponent;
+		entityDetail273.DefaultDisabledComponents = list304;
+		dictionary2["RollBlockItem"] = entityDetail273;
+		IEntityDetail entityDetail274 = new IEntityDetail
+		{
+			Category = "日灵玩法类",
+			Owner = ETdDeveloper.OZH,
+			Status = "开发中",
+			Description = "日灵采集单元",
+			EntityType = "日灵采集单元(SunSpiritCollectUnit)",
+			EntityLogic = EEntityLogic.Npc
+		};
+		num = 9;
+		List<EConfigComponent> list305 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list305, num);
+		span = CollectionsMarshal.AsSpan(list305);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.NpcPerformComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityVisibleComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.LevelAiComponent;
+		num2++;
+		span[num2] = EConfigComponent.BubbleComponent;
+		num2++;
+		span[num2] = EConfigComponent.SunSpiritCollectComponent;
+		num2++;
+		span[num2] = EConfigComponent.VarComponent;
+		entityDetail274.Components = list305;
+		num2 = 1;
+		List<EConfigComponent> list306 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list306, num2);
+		span = CollectionsMarshal.AsSpan(list306);
+		num = 0;
+		span[num] = EConfigComponent.EntityVisibleComponent;
+		entityDetail274.DefaultDisabledComponents = list306;
+		dictionary2["SunSpiritCollectUnit"] = entityDetail274;
 		IEntityDetail entityDetail275 = new IEntityDetail
 		{
 			Category = "日灵玩法类",
 			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "日灵机关平台",
-			EntityType = "日灵机关平台(SunSpiritPlatform)",
+			Description = "日灵机关启动器",
+			EntityType = "日灵机关启动器(SunSpiritGearLauncher)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
-		List<EConfigComponent> list304 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list304, num2);
-		span = CollectionsMarshal.AsSpan(list304);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.SunSpiritGearComponent;
-		num++;
-		span[num] = EConfigComponent.LiftComponent;
-		num++;
-		span[num] = EConfigComponent.ExtraRangeComponent;
-		entityDetail275.Components = list304;
-		num = 1;
-		List<EConfigComponent> list305 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list305, num);
-		span = CollectionsMarshal.AsSpan(list305);
-		num2 = 0;
-		span[num2] = EConfigComponent.ExtraRangeComponent;
-		entityDetail275.DefaultDisabledComponents = list305;
-		dictionary2["SunSpiritPlatform"] = entityDetail275;
-		IEntityDetail entityDetail276 = new IEntityDetail
-		{
-			Category = "日灵玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			Description = "日灵合成机关",
-			EntityType = "日灵合成机关(SunSpiritCombiner)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 5;
-		List<EConfigComponent> list306 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list306, num2);
-		span = CollectionsMarshal.AsSpan(list306);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.SunSpiritGearComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail276.Components = list306;
-		dictionary2["SunSpiritCombiner"] = entityDetail276;
-		IEntityDetail entityDetail277 = new IEntityDetail
-		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.WS,
-			Status = "开发中",
-			Description = "摩托滑轨",
-			EntityType = "摩托滑轨(MotorSlide)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 6;
+		num = 5;
 		List<EConfigComponent> list307 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list307, num);
 		span = CollectionsMarshal.AsSpan(list307);
@@ -8345,23 +8359,21 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
+		span[num2] = EConfigComponent.HookLockPoint;
 		num2++;
-		span[num2] = EConfigComponent.MotorSlideComponent;
-		num2++;
-		span[num2] = EConfigComponent.SplineComponent;
-		entityDetail277.Components = list307;
-		dictionary2["MotorSlide"] = entityDetail277;
-		IEntityDetail entityDetail278 = new IEntityDetail
+		span[num2] = EConfigComponent.SunSpiritLauncherComponent;
+		entityDetail275.Components = list307;
+		dictionary2["SunSpiritGearLauncher"] = entityDetail275;
+		IEntityDetail entityDetail276 = new IEntityDetail
 		{
-			Category = "穗波奇妙物语",
-			Owner = ETdDeveloper.GBL,
+			Category = "日灵玩法类",
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "穗波奇妙物语",
-			EntityType = "穗波奇妙物语污染区(HonamiStoryCorruptedArea)",
+			Description = "日灵机关",
+			EntityType = "日灵机关(SunSpiritGear)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
+		num2 = 4;
 		List<EConfigComponent> list308 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list308, num2);
 		span = CollectionsMarshal.AsSpan(list308);
@@ -8372,21 +8384,19 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.LevelPrefabPerformComponent;
-		entityDetail278.Components = list308;
-		dictionary2["HonamiStoryCorruptedArea"] = entityDetail278;
-		IEntityDetail entityDetail279 = new IEntityDetail
+		span[num] = EConfigComponent.SunSpiritGearComponent;
+		entityDetail276.Components = list308;
+		dictionary2["SunSpiritGear"] = entityDetail276;
+		IEntityDetail entityDetail277 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.RDW,
+			Category = "日灵玩法类",
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "特效样条实体",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "特效样条(SplineFX)"
+			Description = "日灵机关平台",
+			EntityType = "日灵机关平台(SunSpiritPlatform)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num = 5;
+		num = 6;
 		List<EConfigComponent> list309 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list309, num);
 		span = CollectionsMarshal.AsSpan(list309);
@@ -8397,70 +8407,30 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.GuideLineCreatorComponent;
+		span[num2] = EConfigComponent.SunSpiritGearComponent;
 		num2++;
-		span[num2] = EConfigComponent.SplineComponent;
-		entityDetail279.Components = list309;
-		dictionary2["SplineFX"] = entityDetail279;
-		IEntityDetail entityDetail280 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "开发中",
-			Description = "具备路网导航功能的场景物件",
-			EntityType = "车流(TrafficSceneItem)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 17;
+		span[num2] = EConfigComponent.LiftComponent;
+		num2++;
+		span[num2] = EConfigComponent.ExtraRangeComponent;
+		entityDetail277.Components = list309;
+		num2 = 1;
 		List<EConfigComponent> list310 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list310, num2);
 		span = CollectionsMarshal.AsSpan(list310);
 		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.HookLockPoint;
-		num++;
-		span[num] = EConfigComponent.DynamicEntityRewardComponent;
-		num++;
-		span[num] = EConfigComponent.RoadNetworkNavigationComponent;
-		num++;
-		span[num] = EConfigComponent.BubbleComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.ClientTriggerComponent;
-		num++;
-		span[num] = EConfigComponent.EntityCustomAudioComponent;
-		num++;
-		span[num] = EConfigComponent.InteractAudioComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
-		entityDetail280.Components = list310;
-		dictionary2["TrafficSceneItem"] = entityDetail280;
-		IEntityDetail entityDetail281 = new IEntityDetail
+		span[num] = EConfigComponent.ExtraRangeComponent;
+		entityDetail277.DefaultDisabledComponents = list310;
+		dictionary2["SunSpiritPlatform"] = entityDetail277;
+		IEntityDetail entityDetail278 = new IEntityDetail
 		{
-			Category = "量子污染模块",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "量子污染模块",
-			EntityType = "量子污染模块(QuantumPolluted)",
+			Category = "日灵玩法类",
+			Owner = ETdDeveloper.OZH,
+			Status = "开发中",
+			Description = "日灵合成机关",
+			EntityType = "日灵合成机关(SunSpiritCombiner)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 9;
+		num = 5;
 		List<EConfigComponent> list311 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list311, num);
 		span = CollectionsMarshal.AsSpan(list311);
@@ -8471,48 +8441,48 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.ExploreSkillInteractComponent;
+		span[num2] = EConfigComponent.SunSpiritGearComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneBulletComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail281.Components = list311;
-		dictionary2["QuantumPolluted"] = entityDetail281;
-		IEntityDetail entityDetail282 = new IEntityDetail
+		entityDetail278.Components = list311;
+		dictionary2["SunSpiritCombiner"] = entityDetail278;
+		IEntityDetail entityDetail279 = new IEntityDetail
 		{
-			Category = "家具",
-			Owner = ETdDeveloper.GBL,
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.WS,
 			Status = "开发中",
-			Description = "家具槽位",
-			EntityType = "家具槽位(FurnitureSlot)",
-			EntityLogic = EEntityLogic.ClientOnly
+			Description = "摩托滑轨",
+			EntityType = "摩托滑轨(MotorSlide)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 2;
+		num2 = 6;
 		List<EConfigComponent> list312 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list312, num2);
 		span = CollectionsMarshal.AsSpan(list312);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
-		span[num] = EConfigComponent.FurnitureSlotComponent;
-		entityDetail282.Components = list312;
-		dictionary2["FurnitureSlot"] = entityDetail282;
-		IEntityDetail entityDetail283 = new IEntityDetail
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.MotorSlideComponent;
+		num++;
+		span[num] = EConfigComponent.SplineComponent;
+		entityDetail279.Components = list312;
+		dictionary2["MotorSlide"] = entityDetail279;
+		IEntityDetail entityDetail280 = new IEntityDetail
 		{
-			Category = "家具",
+			Category = "穗波奇妙物语",
 			Owner = ETdDeveloper.GBL,
 			Status = "开发中",
-			Description = "家具",
-			EntityType = "家具(Furniture)",
+			Description = "穗波奇妙物语",
+			EntityType = "穗波奇妙物语污染区(HonamiStoryCorruptedArea)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 3;
+		num = 5;
 		List<EConfigComponent> list313 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list313, num);
 		span = CollectionsMarshal.AsSpan(list313);
@@ -8521,19 +8491,23 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.FurnitureSlotComponent;
-		entityDetail283.Components = list313;
-		dictionary2["Furniture"] = entityDetail283;
-		IEntityDetail entityDetail284 = new IEntityDetail
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
+		entityDetail280.Components = list313;
+		dictionary2["HonamiStoryCorruptedArea"] = entityDetail280;
+		IEntityDetail entityDetail281 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.LWT,
+			Owner = ETdDeveloper.RDW,
 			Status = "开发中",
-			Description = "声骸显像识别实体",
-			EntityType = "声骸显像识别实体(VisionDisplayItem)",
-			EntityLogic = EEntityLogic.Item
+			Description = "特效样条实体",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "特效样条(SplineFX)"
 		};
-		num2 = 12;
+		num2 = 5;
 		List<EConfigComponent> list314 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list314, num2);
 		span = CollectionsMarshal.AsSpan(list314);
@@ -8544,35 +8518,21 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
+		span[num] = EConfigComponent.GuideLineCreatorComponent;
 		num++;
-		span[num] = EConfigComponent.VisionDisplayComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.DestructibleItem;
-		num++;
-		span[num] = EConfigComponent.RefreshComponent;
-		num++;
-		span[num] = EConfigComponent.RewardComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail284.Components = list314;
-		dictionary2["VisionDisplayItem"] = entityDetail284;
-		IEntityDetail entityDetail285 = new IEntityDetail
+		span[num] = EConfigComponent.SplineComponent;
+		entityDetail281.Components = list314;
+		dictionary2["SplineFX"] = entityDetail281;
+		IEntityDetail entityDetail282 = new IEntityDetail
 		{
-			Category = "触发器类",
-			Owner = ETdDeveloper.OZH,
-			Status = "可使用",
-			Description = "使用空气墙效果作为范围的触发器",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "空气墙效果范围触发器(AirWallEffectTrigger)"
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
+			Status = "开发中",
+			Description = "具备路网导航功能的场景物件",
+			EntityType = "车流(TrafficSceneItem)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num = 10;
+		num = 17;
 		List<EConfigComponent> list315 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list315, num);
 		span = CollectionsMarshal.AsSpan(list315);
@@ -8583,69 +8543,97 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.HookLockPoint;
+		num2++;
+		span[num2] = EConfigComponent.DynamicEntityRewardComponent;
+		num2++;
+		span[num2] = EConfigComponent.RoadNetworkNavigationComponent;
+		num2++;
+		span[num2] = EConfigComponent.BubbleComponent;
+		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
 		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
 		span[num2] = EConfigComponent.ClientTriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
+		span[num2] = EConfigComponent.EntityCustomAudioComponent;
 		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
+		span[num2] = EConfigComponent.InteractAudioComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
 		num2++;
-		span[num2] = EConfigComponent.SplineComponent;
-		entityDetail285.Components = list315;
-		num2 = 4;
+		span[num2] = EConfigComponent.SceneBulletComponent;
+		entityDetail282.Components = list315;
+		dictionary2["TrafficSceneItem"] = entityDetail282;
+		IEntityDetail entityDetail283 = new IEntityDetail
+		{
+			Category = "量子污染模块",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "量子污染模块",
+			EntityType = "量子污染模块(QuantumPolluted)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 9;
 		List<EConfigComponent> list316 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list316, num2);
 		span = CollectionsMarshal.AsSpan(list316);
 		num = 0;
-		span[num] = EConfigComponent.ClientTriggerComponent;
+		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
-		span[num] = EConfigComponent.ClientConditionListenerComponent;
+		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.SceneActorRefComponent;
+		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.SplineComponent;
-		entityDetail285.DefaultDisabledComponents = list316;
-		dictionary2["AirWallEffectTrigger"] = entityDetail285;
-		IEntityDetail entityDetail286 = new IEntityDetail
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.ExploreSkillInteractComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.SceneBulletComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail283.Components = list316;
+		dictionary2["QuantumPolluted"] = entityDetail283;
+		IEntityDetail entityDetail284 = new IEntityDetail
 		{
-			Category = "怪物&生物&NPC类",
-			Owner = ETdDeveloper.OZH,
+			Category = "家具",
+			Owner = ETdDeveloper.GBL,
 			Status = "开发中",
-			Description = "受击点怪物",
-			EntityType = "受击点怪物(HitTargetMonster)",
-			EntityLogic = EEntityLogic.Monster
+			Description = "家具槽位",
+			EntityType = "家具槽位(FurnitureSlot)",
+			EntityLogic = EEntityLogic.ClientOnly
 		};
-		num = 5;
+		num = 2;
 		List<EConfigComponent> list317 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list317, num);
 		span = CollectionsMarshal.AsSpan(list317);
 		num2 = 0;
 		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.MonsterComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail286.Components = list317;
-		dictionary2["HitTargetMonster"] = entityDetail286;
-		IEntityDetail entityDetail287 = new IEntityDetail
+		span[num2] = EConfigComponent.FurnitureSlotComponent;
+		entityDetail284.Components = list317;
+		dictionary2["FurnitureSlot"] = entityDetail284;
+		IEntityDetail entityDetail285 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
+			Category = "家具",
+			Owner = ETdDeveloper.GBL,
 			Status = "开发中",
-			Description = "系统模块变量同步器",
-			EntityType = "系统模块变量同步器(SystemModuleVarSynchronizer)",
+			Description = "家具",
+			EntityType = "家具(Furniture)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
+		num2 = 3;
 		List<EConfigComponent> list318 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list318, num2);
 		span = CollectionsMarshal.AsSpan(list318);
@@ -8654,25 +8642,19 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.SystemModuleDataSyncComponent;
-		num++;
-		span[num] = EConfigComponent.VarComponent;
-		num++;
-		span[num] = EConfigComponent.LevelPrefabPerformComponent;
-		entityDetail287.Components = list318;
-		dictionary2["SystemModuleVarSynchronizer"] = entityDetail287;
-		IEntityDetail entityDetail288 = new IEntityDetail
+		span[num] = EConfigComponent.FurnitureSlotComponent;
+		entityDetail285.Components = list318;
+		dictionary2["Furniture"] = entityDetail285;
+		IEntityDetail entityDetail286 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
+			Owner = ETdDeveloper.LWT,
 			Status = "开发中",
-			Description = "3.0铺路机",
-			EntityType = "铺路机(Paver)",
+			Description = "声骸显像识别实体",
+			EntityType = "声骸显像识别实体(VisionDisplayItem)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 8;
+		num = 12;
 		List<EConfigComponent> list319 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list319, num);
 		span = CollectionsMarshal.AsSpan(list319);
@@ -8683,27 +8665,35 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
+		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.VarComponent;
+		span[num2] = EConfigComponent.VisionDisplayComponent;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
+		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
+		span[num2] = EConfigComponent.DestructibleItem;
 		num2++;
-		span[num2] = EConfigComponent.NearbyTrackingComponent;
-		entityDetail288.Components = list319;
-		dictionary2["Paver"] = entityDetail288;
-		IEntityDetail entityDetail289 = new IEntityDetail
+		span[num2] = EConfigComponent.RefreshComponent;
+		num2++;
+		span[num2] = EConfigComponent.RewardComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail286.Components = list319;
+		dictionary2["VisionDisplayItem"] = entityDetail286;
+		IEntityDetail entityDetail287 = new IEntityDetail
 		{
-			Category = "场景交互类",
-			Owner = ETdDeveloper.WS,
+			Category = "触发器类",
+			Owner = ETdDeveloper.OZH,
 			Status = "可使用",
-			Description = "支持通过按钮或碰撞交互后发放奖励",
+			Description = "使用空气墙效果作为范围的触发器",
 			EntityLogic = EEntityLogic.Item,
-			EntityType = "可破坏物带钩锁(DestructibleWithHook)"
+			EntityType = "空气墙效果范围触发器(AirWallEffectTrigger)"
 		};
-		num2 = 17;
+		num2 = 10;
 		List<EConfigComponent> list320 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list320, num2);
 		span = CollectionsMarshal.AsSpan(list320);
@@ -8714,52 +8704,44 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.CollectComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
 		span[num] = EConfigComponent.TriggerComponent;
 		num++;
 		span[num] = EConfigComponent.ClientTriggerComponent;
 		num++;
-		span[num] = EConfigComponent.HookLockPoint;
+		span[num] = EConfigComponent.ConditionListenerComponent;
 		num++;
-		span[num] = EConfigComponent.RefreshComponent;
+		span[num] = EConfigComponent.ClientConditionListenerComponent;
 		num++;
-		span[num] = EConfigComponent.RewardComponent;
+		span[num] = EConfigComponent.SceneActorRefComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.InteractAudioComponent;
-		num++;
-		span[num] = EConfigComponent.NearbyTrackingComponent;
-		num++;
-		span[num] = EConfigComponent.DestructibleItem;
-		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail289.Components = list320;
-		num = 1;
+		span[num] = EConfigComponent.SplineComponent;
+		entityDetail287.Components = list320;
+		num = 4;
 		List<EConfigComponent> list321 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list321, num);
 		span = CollectionsMarshal.AsSpan(list321);
 		num2 = 0;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail289.DefaultDisabledComponents = list321;
-		dictionary2["DestructibleWithHook"] = entityDetail289;
-		IEntityDetail entityDetail290 = new IEntityDetail
+		span[num2] = EConfigComponent.ClientTriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.ClientConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		num2++;
+		span[num2] = EConfigComponent.SplineComponent;
+		entityDetail287.DefaultDisabledComponents = list321;
+		dictionary2["AirWallEffectTrigger"] = entityDetail287;
+		IEntityDetail entityDetail288 = new IEntityDetail
 		{
-			Category = "场景交互类",
-			Owner = ETdDeveloper.WS,
-			Status = "可使用",
-			Description = "可Attach移动的可破坏物",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "可Attach破坏物(AttachableDestructible)"
+			Category = "怪物&生物&NPC类",
+			Owner = ETdDeveloper.OZH,
+			Status = "开发中",
+			Description = "受击点怪物",
+			EntityType = "受击点怪物(HitTargetMonster)",
+			EntityLogic = EEntityLogic.Monster
 		};
-		num2 = 11;
+		num2 = 5;
 		List<EConfigComponent> list322 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list322, num2);
 		span = CollectionsMarshal.AsSpan(list322);
@@ -8768,35 +8750,23 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
+		span[num] = EConfigComponent.AttributeComponent;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.InteractAudioComponent;
-		num++;
-		span[num] = EConfigComponent.DestructibleItem;
-		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
+		span[num] = EConfigComponent.MonsterComponent;
 		num++;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail290.Components = list322;
-		dictionary2["AttachableDestructible"] = entityDetail290;
-		IEntityDetail entityDetail291 = new IEntityDetail
+		entityDetail288.Components = list322;
+		dictionary2["HitTargetMonster"] = entityDetail288;
+		IEntityDetail entityDetail289 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.RDW,
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "可在站台上创建并展示声骸、武器模型",
-			EntityType = "展台底座(ExhibitBase)",
+			Description = "系统模块变量同步器",
+			EntityType = "系统模块变量同步器(SystemModuleVarSynchronizer)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 5;
+		num = 6;
 		List<EConfigComponent> list323 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list323, num);
 		span = CollectionsMarshal.AsSpan(list323);
@@ -8807,40 +8777,54 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.ExhibitComponent;
+		span[num2] = EConfigComponent.SystemModuleDataSyncComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		entityDetail291.Components = list323;
-		dictionary2["ExhibitBase"] = entityDetail291;
-		IEntityDetail entityDetail292 = new IEntityDetail
+		span[num2] = EConfigComponent.VarComponent;
+		num2++;
+		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
+		entityDetail289.Components = list323;
+		dictionary2["SystemModuleVarSynchronizer"] = entityDetail289;
+		IEntityDetail entityDetail290 = new IEntityDetail
 		{
-			Category = "日程表管理器",
-			Owner = ETdDeveloper.SZY,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
-			Description = "该类型的实体用于管理一组实体的日程信息。",
-			EntityLogic = EEntityLogic.Custom,
-			EntityType = "日程表管理器实体(TimeScheduleManagerEntity)"
+			Description = "3.0铺路机",
+			EntityType = "铺路机(Paver)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 2;
+		num2 = 8;
 		List<EConfigComponent> list324 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list324, num2);
 		span = CollectionsMarshal.AsSpan(list324);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
-		span[num] = EConfigComponent.TimeScheduleComponent;
-		entityDetail292.Components = list324;
-		dictionary2["TimeScheduleManagerEntity"] = entityDetail292;
-		IEntityDetail entityDetail293 = new IEntityDetail
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.VarComponent;
+		num++;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.ClientConditionListenerComponent;
+		num++;
+		span[num] = EConfigComponent.NearbyTrackingComponent;
+		entityDetail290.Components = list324;
+		dictionary2["Paver"] = entityDetail290;
+		IEntityDetail entityDetail291 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.QZH,
-			Status = "开发中",
-			Description = "3.3投影仪玩法的启动机关，会射出聚光来投影其携带的投影物件",
-			EntityType = "投影仪(Projector)",
-			EntityLogic = EEntityLogic.Item
+			Category = "场景交互类",
+			Owner = ETdDeveloper.WS,
+			Status = "可使用",
+			Description = "支持通过按钮或碰撞交互后发放奖励",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "可破坏物带钩锁(DestructibleWithHook)"
 		};
-		num = 6;
+		num = 17;
 		List<EConfigComponent> list325 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list325, num);
 		span = CollectionsMarshal.AsSpan(list325);
@@ -8851,56 +8835,52 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.ProjectorComponent;
+		span[num2] = EConfigComponent.CollectComponent;
 		num2++;
 		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		entityDetail293.Components = list325;
-		dictionary2["Projector"] = entityDetail293;
-		IEntityDetail entityDetail294 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.QZH,
-			Status = "开发中",
-			Description = "3.3解冻玩法的雕像机关，根据镜像旋转的朝向解冻",
-			EntityType = "解冻玩法雕像(OrientationUnlockStatue)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 9;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.ClientTriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.HookLockPoint;
+		num2++;
+		span[num2] = EConfigComponent.RefreshComponent;
+		num2++;
+		span[num2] = EConfigComponent.RewardComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractAudioComponent;
+		num2++;
+		span[num2] = EConfigComponent.NearbyTrackingComponent;
+		num2++;
+		span[num2] = EConfigComponent.DestructibleItem;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		entityDetail291.Components = list325;
+		num2 = 1;
 		List<EConfigComponent> list326 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list326, num2);
 		span = CollectionsMarshal.AsSpan(list326);
 		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.ProceduralVisualComponent;
-		num++;
-		span[num] = EConfigComponent.RotatorComponent2;
-		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.ClientConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
 		span[num] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail294.Components = list326;
-		dictionary2["OrientationUnlockStatue"] = entityDetail294;
-		IEntityDetail entityDetail295 = new IEntityDetail
+		entityDetail291.DefaultDisabledComponents = list326;
+		dictionary2["DestructibleWithHook"] = entityDetail291;
+		IEntityDetail entityDetail292 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
-			Status = "开发中",
-			Description = "3.3污染植物玩法用",
-			EntityType = "污染植物中心管理器(FlowerPollutionManager)",
-			EntityLogic = EEntityLogic.Item
+			Category = "场景交互类",
+			Owner = ETdDeveloper.WS,
+			Status = "可使用",
+			Description = "可Attach移动的可破坏物",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "可Attach破坏物(AttachableDestructible)"
 		};
-		num = 4;
+		num = 11;
 		List<EConfigComponent> list327 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list327, num);
 		span = CollectionsMarshal.AsSpan(list327);
@@ -8911,19 +8891,33 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.FlowerPollutionComponent;
-		entityDetail295.Components = list327;
-		dictionary2["FlowerPollutionManager"] = entityDetail295;
-		IEntityDetail entityDetail296 = new IEntityDetail
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractAudioComponent;
+		num2++;
+		span[num2] = EConfigComponent.DestructibleItem;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		entityDetail292.Components = list327;
+		dictionary2["AttachableDestructible"] = entityDetail292;
+		IEntityDetail entityDetail293 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "3.4快速骇入机关，骇入成功后执行相应行为",
-			EntityType = "快速骇入机关(QuickHack)",
+			Owner = ETdDeveloper.RDW,
+			Status = "开发中",
+			Description = "可在站台上创建并展示声骸、武器模型",
+			EntityType = "展台底座(ExhibitBase)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 6;
+		num2 = 5;
 		List<EConfigComponent> list328 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list328, num2);
 		span = CollectionsMarshal.AsSpan(list328);
@@ -8934,32 +8928,40 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.QuickHackComponent;
+		span[num] = EConfigComponent.ExhibitComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
-		entityDetail296.Components = list328;
+		span[num] = EConfigComponent.InteractComponent;
+		entityDetail293.Components = list328;
+		dictionary2["ExhibitBase"] = entityDetail293;
+		IEntityDetail entityDetail294 = new IEntityDetail
+		{
+			Category = "日程表管理器",
+			Owner = ETdDeveloper.SZY,
+			Status = "开发中",
+			Description = "该类型的实体用于管理一组实体的日程信息。",
+			EntityLogic = EEntityLogic.Custom,
+			EntityType = "日程表管理器实体(TimeScheduleManagerEntity)"
+		};
 		num = 2;
 		List<EConfigComponent> list329 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list329, num);
 		span = CollectionsMarshal.AsSpan(list329);
 		num2 = 0;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneBulletComponent;
-		entityDetail296.DefaultDisabledComponents = list329;
-		dictionary2["QuickHack"] = entityDetail296;
-		IEntityDetail entityDetail297 = new IEntityDetail
+		span[num2] = EConfigComponent.TimeScheduleComponent;
+		entityDetail294.Components = list329;
+		dictionary2["TimeScheduleManagerEntity"] = entityDetail294;
+		IEntityDetail entityDetail295 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
+			Owner = ETdDeveloper.QZH,
 			Status = "开发中",
-			Description = "3.5夹娃娃机功能",
-			EntityType = "夹娃娃机(DollGrabMachine)",
+			Description = "3.3投影仪玩法的启动机关，会射出聚光来投影其携带的投影物件",
+			EntityType = "投影仪(Projector)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
+		num2 = 6;
 		List<EConfigComponent> list330 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list330, num2);
 		span = CollectionsMarshal.AsSpan(list330);
@@ -8970,21 +8972,23 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.DollGrabMachineComponent;
+		span[num] = EConfigComponent.ProjectorComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
 		num++;
 		span[num] = EConfigComponent.ConditionListenerComponent;
-		entityDetail297.Components = list330;
-		dictionary2["DollGrabMachine"] = entityDetail297;
-		IEntityDetail entityDetail298 = new IEntityDetail
+		entityDetail295.Components = list330;
+		dictionary2["Projector"] = entityDetail295;
+		IEntityDetail entityDetail296 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
+			Owner = ETdDeveloper.QZH,
 			Status = "开发中",
-			Description = "3.5娃娃机展示柜功能",
-			EntityType = "娃娃机展示柜(DollGrabShowcase)",
+			Description = "3.3解冻玩法的雕像机关，根据镜像旋转的朝向解冻",
+			EntityType = "解冻玩法雕像(OrientationUnlockStatue)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 4;
+		num = 9;
 		List<EConfigComponent> list331 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list331, num);
 		span = CollectionsMarshal.AsSpan(list331);
@@ -8995,19 +8999,29 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.DollGrabShowcaseComponent;
-		entityDetail298.Components = list331;
-		dictionary2["DollGrabShowcase"] = entityDetail298;
-		IEntityDetail entityDetail299 = new IEntityDetail
+		span[num2] = EConfigComponent.ProceduralVisualComponent;
+		num2++;
+		span[num2] = EConfigComponent.RotatorComponent2;
+		num2++;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.ClientConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		entityDetail296.Components = list331;
+		dictionary2["OrientationUnlockStatue"] = entityDetail296;
+		IEntityDetail entityDetail297 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.LWT,
+			Owner = ETdDeveloper.HZW,
 			Status = "开发中",
-			Description = "3.5鸣潮Go机关",
-			EntityType = "鸣潮Go机关(WuWaGoEntity)",
+			Description = "3.3污染植物玩法用",
+			EntityType = "污染植物中心管理器(FlowerPollutionManager)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 8;
+		num2 = 4;
 		List<EConfigComponent> list332 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list332, num2);
 		span = CollectionsMarshal.AsSpan(list332);
@@ -9018,27 +9032,19 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.WuWaGoComponent;
-		num++;
-		span[num] = EConfigComponent.InteractComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		entityDetail299.Components = list332;
-		dictionary2["WuWaGoEntity"] = entityDetail299;
-		IEntityDetail entityDetail300 = new IEntityDetail
+		span[num] = EConfigComponent.FlowerPollutionComponent;
+		entityDetail297.Components = list332;
+		dictionary2["FlowerPollutionManager"] = entityDetail297;
+		IEntityDetail entityDetail298 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
-			Status = "开发中",
-			Description = "3.5拖动场景物件玩法机关",
-			EntityType = "拖动场景物件机关(DragActorPlayEntity)",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "3.4快速骇入机关，骇入成功后执行相应行为",
+			EntityType = "快速骇入机关(QuickHack)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 9;
+		num = 6;
 		List<EConfigComponent> list333 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list333, num);
 		span = CollectionsMarshal.AsSpan(list333);
@@ -9049,36 +9055,32 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
+		span[num2] = EConfigComponent.QuickHackComponent;
 		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
 		num2++;
-		span[num2] = EConfigComponent.ClientConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		num2++;
-		span[num2] = EConfigComponent.DragActorPlayComponent;
-		num2++;
-		span[num2] = EConfigComponent.VarComponent;
-		entityDetail300.Components = list333;
-		num2 = 1;
+		span[num2] = EConfigComponent.SceneBulletComponent;
+		entityDetail298.Components = list333;
+		num2 = 2;
 		List<EConfigComponent> list334 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list334, num2);
 		span = CollectionsMarshal.AsSpan(list334);
 		num = 0;
-		span[num] = EConfigComponent.SceneActorRefComponent;
-		entityDetail300.DefaultDisabledComponents = list334;
-		dictionary2["DragActorPlayEntity"] = entityDetail300;
-		IEntityDetail entityDetail301 = new IEntityDetail
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.SceneBulletComponent;
+		entityDetail298.DefaultDisabledComponents = list334;
+		dictionary2["QuickHack"] = entityDetail298;
+		IEntityDetail entityDetail299 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.QZH,
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "动态生成Actor，并按照预设模式移动",
-			EntityType = "路径驱动Actor生成器(PathDrivenActorSpawner)",
+			Description = "3.5夹娃娃机功能",
+			EntityType = "夹娃娃机(DollGrabMachine)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 4;
+		num = 5;
 		List<EConfigComponent> list335 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list335, num);
 		span = CollectionsMarshal.AsSpan(list335);
@@ -9089,19 +9091,21 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.PathDrivenActorSpawnerComponent;
-		entityDetail301.Components = list335;
-		dictionary2["PathDrivenActorSpawner"] = entityDetail301;
-		IEntityDetail entityDetail302 = new IEntityDetail
+		span[num2] = EConfigComponent.DollGrabMachineComponent;
+		num2++;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		entityDetail299.Components = list335;
+		dictionary2["DollGrabMachine"] = entityDetail299;
+		IEntityDetail entityDetail300 = new IEntityDetail
 		{
-			Category = "御剑飞行滑轨",
-			Owner = ETdDeveloper.ZZYY,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "御剑飞行滑轨，用于实现御剑飞行玩法",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "御剑飞行滑轨(SwordRiderRail)"
+			Description = "3.5娃娃机展示柜功能",
+			EntityType = "娃娃机展示柜(DollGrabShowcase)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 3;
+		num2 = 4;
 		List<EConfigComponent> list336 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list336, num2);
 		span = CollectionsMarshal.AsSpan(list336);
@@ -9110,19 +9114,21 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.SlideRailComponent;
-		entityDetail302.Components = list336;
-		dictionary2["SwordRiderRail"] = entityDetail302;
-		IEntityDetail entityDetail303 = new IEntityDetail
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.DollGrabShowcaseComponent;
+		entityDetail300.Components = list336;
+		dictionary2["DollGrabShowcase"] = entityDetail300;
+		IEntityDetail entityDetail301 = new IEntityDetail
 		{
-			Category = "场景交互物类",
-			Owner = ETdDeveloper.ZZYY,
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.LWT,
 			Status = "开发中",
-			Description = "Sequence驱动的带有钩锁的Actor",
-			EntityType = "Sequence驱动的钩锁(SequenceDrivenHook)",
+			Description = "3.5鸣潮Go机关",
+			EntityType = "鸣潮Go机关(WuWaGoEntity)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
+		num = 8;
 		List<EConfigComponent> list337 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list337, num);
 		span = CollectionsMarshal.AsSpan(list337);
@@ -9131,27 +9137,29 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
+		span[num2] = EConfigComponent.WuWaGoComponent;
 		num2++;
-		span[num2] = EConfigComponent.HookLockPoint;
+		span[num2] = EConfigComponent.InteractComponent;
 		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail303.Components = list337;
-		dictionary2["SequenceDrivenHook"] = entityDetail303;
-		IEntityDetail entityDetail304 = new IEntityDetail
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		entityDetail301.Components = list337;
+		dictionary2["WuWaGoEntity"] = entityDetail301;
+		IEntityDetail entityDetail302 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZZYY,
-			Status = "可使用",
-			Description = "",
-			EntityType = "活字陨石(LivingCharMeteor)",
+			Owner = ETdDeveloper.WS,
+			Status = "开发中",
+			Description = "3.5拖动场景物件玩法机关",
+			EntityType = "拖动场景物件机关(DragActorPlayEntity)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 13;
+		num2 = 9;
 		List<EConfigComponent> list338 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list338, num2);
 		span = CollectionsMarshal.AsSpan(list338);
@@ -9162,60 +9170,36 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
+		span[num] = EConfigComponent.InteractComponent;
 		num++;
-		span[num] = EConfigComponent.TriggerComponent;
+		span[num] = EConfigComponent.ConditionListenerComponent;
 		num++;
-		span[num] = EConfigComponent.RangeComponent;
+		span[num] = EConfigComponent.ClientConditionListenerComponent;
 		num++;
-		span[num] = EConfigComponent.SceneBulletComponent;
+		span[num] = EConfigComponent.SceneActorRefComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
+		span[num] = EConfigComponent.DragActorPlayComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.RotatorComponent2;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		entityDetail304.Components = list338;
-		dictionary2["LivingCharMeteor"] = entityDetail304;
-		IEntityDetail entityDetail305 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "可使用",
-			Description = "",
-			EntityType = "匣子能力持有机关(ElementalHolder)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 4;
+		span[num] = EConfigComponent.VarComponent;
+		entityDetail302.Components = list338;
+		num = 1;
 		List<EConfigComponent> list339 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list339, num);
 		span = CollectionsMarshal.AsSpan(list339);
 		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.ElementalHolderComponent;
-		entityDetail305.Components = list339;
-		dictionary2["ElementalHolder"] = entityDetail305;
-		IEntityDetail entityDetail306 = new IEntityDetail
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		entityDetail302.DefaultDisabledComponents = list339;
+		dictionary2["DragActorPlayEntity"] = entityDetail302;
+		IEntityDetail entityDetail303 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "可使用",
-			Description = "",
-			EntityType = "匣子能力响应机关(ElementalResponse)",
+			Owner = ETdDeveloper.QZH,
+			Status = "开发中",
+			Description = "动态生成Actor，并按照预设模式移动",
+			EntityType = "路径驱动Actor生成器(PathDrivenActorSpawner)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 7;
+		num2 = 4;
 		List<EConfigComponent> list340 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list340, num2);
 		span = CollectionsMarshal.AsSpan(list340);
@@ -9226,36 +9210,40 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.ElementalEffectComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.SceneActorRefComponent;
-		entityDetail306.Components = list340;
+		span[num] = EConfigComponent.PathDrivenActorSpawnerComponent;
+		entityDetail303.Components = list340;
+		dictionary2["PathDrivenActorSpawner"] = entityDetail303;
+		IEntityDetail entityDetail304 = new IEntityDetail
+		{
+			Category = "御剑飞行滑轨",
+			Owner = ETdDeveloper.ZZYY,
+			Status = "开发中",
+			Description = "御剑飞行滑轨，用于实现御剑飞行玩法",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "御剑飞行滑轨(SwordRiderRail)"
+		};
 		num = 3;
 		List<EConfigComponent> list341 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list341, num);
 		span = CollectionsMarshal.AsSpan(list341);
 		num2 = 0;
-		span[num2] = EConfigComponent.AttachTargetComponent;
+		span[num2] = EConfigComponent.BaseInfoComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
+		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		entityDetail306.DefaultDisabledComponents = list341;
-		dictionary2["ElementalResponse"] = entityDetail306;
-		IEntityDetail entityDetail307 = new IEntityDetail
+		span[num2] = EConfigComponent.SlideRailComponent;
+		entityDetail304.Components = list341;
+		dictionary2["SwordRiderRail"] = entityDetail304;
+		IEntityDetail entityDetail305 = new IEntityDetail
 		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.LWT,
-			Status = "可使用",
-			Description = "",
-			EntityType = "匣子能力响应复合机关(ElementalResponseComposite)",
+			Category = "场景交互物类",
+			Owner = ETdDeveloper.ZZYY,
+			Status = "开发中",
+			Description = "Sequence驱动的带有钩锁的Actor",
+			EntityType = "Sequence驱动的钩锁(SequenceDrivenHook)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 14;
+		num2 = 7;
 		List<EConfigComponent> list342 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list342, num2);
 		span = CollectionsMarshal.AsSpan(list342);
@@ -9264,48 +9252,68 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.ElementalEffectComponent;
-		num++;
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.HitComponent;
-		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.DestructibleItem;
+		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
 		span[num] = EConfigComponent.SceneActorRefComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
+		span[num] = EConfigComponent.HookLockPoint;
 		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail307.Components = list342;
-		num = 1;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		entityDetail305.Components = list342;
+		dictionary2["SequenceDrivenHook"] = entityDetail305;
+		IEntityDetail entityDetail306 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZZYY,
+			Status = "可使用",
+			Description = "",
+			EntityType = "活字陨石(LivingCharMeteor)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 13;
 		List<EConfigComponent> list343 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list343, num);
 		span = CollectionsMarshal.AsSpan(list343);
 		num2 = 0;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		entityDetail307.DefaultDisabledComponents = list343;
-		dictionary2["ElementalResponseComposite"] = entityDetail307;
-		IEntityDetail entityDetail308 = new IEntityDetail
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneBulletComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.RotatorComponent2;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail306.Components = list343;
+		dictionary2["LivingCharMeteor"] = entityDetail306;
+		IEntityDetail entityDetail307 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.LWT,
+			Owner = ETdDeveloper.OZH,
 			Status = "可使用",
 			Description = "",
-			EntityType = "匣子能力响应Actor机关(ElementalResponseActorEntity)",
+			EntityType = "匣子能力持有机关(ElementalHolder)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 10;
+		num2 = 4;
 		List<EConfigComponent> list344 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list344, num2);
 		span = CollectionsMarshal.AsSpan(list344);
@@ -9316,31 +9324,19 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.SceneActorRefComponent;
-		num++;
-		span[num] = EConfigComponent.ElementalEffectComponent;
-		num++;
-		span[num] = EConfigComponent.PathDrivenActorSpawnerComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.HitComponent;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.ExploreSkillInteractGroupComponent;
-		entityDetail308.Components = list344;
-		dictionary2["ElementalResponseActorEntity"] = entityDetail308;
-		IEntityDetail entityDetail309 = new IEntityDetail
+		span[num] = EConfigComponent.ElementalHolderComponent;
+		entityDetail307.Components = list344;
+		dictionary2["ElementalHolder"] = entityDetail307;
+		IEntityDetail entityDetail308 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
+			Owner = ETdDeveloper.OZH,
 			Status = "可使用",
 			Description = "",
-			EntityType = "火匣灯笼(FireBoxLamp)",
+			EntityType = "匣子能力响应机关(ElementalResponse)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 10;
+		num = 7;
 		List<EConfigComponent> list345 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list345, num);
 		span = CollectionsMarshal.AsSpan(list345);
@@ -9351,38 +9347,36 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.ElementalHolderComponent;
+		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
 		span[num2] = EConfigComponent.ElementalEffectComponent;
 		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
 		span[num2] = EConfigComponent.AttachTargetComponent;
-		entityDetail309.Components = list345;
-		num2 = 1;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		entityDetail308.Components = list345;
+		num2 = 3;
 		List<EConfigComponent> list346 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list346, num2);
 		span = CollectionsMarshal.AsSpan(list346);
 		num = 0;
 		span[num] = EConfigComponent.AttachTargetComponent;
-		entityDetail309.DefaultDisabledComponents = list346;
-		dictionary2["FireBoxLamp"] = entityDetail309;
-		IEntityDetail entityDetail310 = new IEntityDetail
+		num++;
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		entityDetail308.DefaultDisabledComponents = list346;
+		dictionary2["ElementalResponse"] = entityDetail308;
+		IEntityDetail entityDetail309 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
+			Owner = ETdDeveloper.LWT,
 			Status = "可使用",
 			Description = "",
-			EntityType = "火匣探照灯(FireBoxSearchlight)",
+			EntityType = "匣子能力响应复合机关(ElementalResponseComposite)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 13;
+		num = 14;
 		List<EConfigComponent> list347 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list347, num);
 		span = CollectionsMarshal.AsSpan(list347);
@@ -9393,40 +9387,126 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.ElementalHolderComponent;
-		num2++;
 		span[num2] = EConfigComponent.ElementalEffectComponent;
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
 		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
-		span[num2] = EConfigComponent.ProceduralVisualComponent;
-		num2++;
 		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
-		span[num2] = EConfigComponent.FightInteractComponent;
+		span[num2] = EConfigComponent.HitComponent;
+		num2++;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.DestructibleItem;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemAttributeComponent;
 		num2++;
-		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
-		entityDetail310.Components = list347;
-		dictionary2["FireBoxSearchlight"] = entityDetail310;
-		IEntityDetail entityDetail311 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.QZH,
-			Status = "开发中",
-			Description = "",
-			EntityType = "木匣玉石树(WoodenBoxJadeTree)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 9;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail309.Components = list347;
+		num2 = 1;
 		List<EConfigComponent> list348 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list348, num2);
 		span = CollectionsMarshal.AsSpan(list348);
+		num = 0;
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		entityDetail309.DefaultDisabledComponents = list348;
+		dictionary2["ElementalResponseComposite"] = entityDetail309;
+		IEntityDetail entityDetail310 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.LWT,
+			Status = "可使用",
+			Description = "",
+			EntityType = "匣子能力响应Actor机关(ElementalResponseActorEntity)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 10;
+		List<EConfigComponent> list349 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list349, num);
+		span = CollectionsMarshal.AsSpan(list349);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
+		num2++;
+		span[num2] = EConfigComponent.ElementalEffectComponent;
+		num2++;
+		span[num2] = EConfigComponent.PathDrivenActorSpawnerComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.HitComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.ExploreSkillInteractGroupComponent;
+		entityDetail310.Components = list349;
+		dictionary2["ElementalResponseActorEntity"] = entityDetail310;
+		IEntityDetail entityDetail311 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
+			Status = "可使用",
+			Description = "",
+			EntityType = "火匣灯笼(FireBoxLamp)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 10;
+		List<EConfigComponent> list350 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list350, num2);
+		span = CollectionsMarshal.AsSpan(list350);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.ElementalHolderComponent;
+		num++;
+		span[num] = EConfigComponent.ElementalEffectComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.LevelPrefabPerformComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		entityDetail311.Components = list350;
+		num = 1;
+		List<EConfigComponent> list351 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list351, num);
+		span = CollectionsMarshal.AsSpan(list351);
+		num2 = 0;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		entityDetail311.DefaultDisabledComponents = list351;
+		dictionary2["FireBoxLamp"] = entityDetail311;
+		IEntityDetail entityDetail312 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
+			Status = "可使用",
+			Description = "",
+			EntityType = "火匣探照灯(FireBoxSearchlight)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 13;
+		List<EConfigComponent> list352 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list352, num2);
+		span = CollectionsMarshal.AsSpan(list352);
 		num = 0;
 		span[num] = EConfigComponent.BaseInfoComponent;
 		num++;
@@ -9445,134 +9525,26 @@ public static class IEntityDefine
 		span[num] = EConfigComponent.InteractComponent;
 		num++;
 		span[num] = EConfigComponent.ProceduralVisualComponent;
-		entityDetail311.Components = list348;
-		dictionary2["WoodenBoxJadeTree"] = entityDetail311;
-		IEntityDetail entityDetail312 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.QZH,
-			Status = "可使用",
-			Description = "",
-			EntityType = "木匣花瓶(WoodenBoxVase)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 12;
-		List<EConfigComponent> list349 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list349, num);
-		span = CollectionsMarshal.AsSpan(list349);
-		num2 = 0;
-		span[num2] = EConfigComponent.BaseInfoComponent;
-		num2++;
-		span[num2] = EConfigComponent.ModelComponent;
-		num2++;
-		span[num2] = EConfigComponent.EntityStateComponent;
-		num2++;
-		span[num2] = EConfigComponent.ElementalEffectComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConnectorComponent;
-		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		num2++;
-		span[num2] = EConfigComponent.TargetGearComponent;
-		num2++;
-		span[num2] = EConfigComponent.AttachTargetComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemAttributeComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail312.Components = list349;
-		dictionary2["WoodenBoxVase"] = entityDetail312;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.FightInteractComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
+		span[num] = EConfigComponent.LevelPrefabPerformComponent;
+		entityDetail312.Components = list352;
+		dictionary2["FireBoxSearchlight"] = entityDetail312;
 		IEntityDetail entityDetail313 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.QZH,
 			Status = "开发中",
 			Description = "",
-			EntityType = "木匣增生玉石块(WoodenBoxRegenerativeJade)",
+			EntityType = "木匣玉石树(WoodenBoxJadeTree)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 11;
-		List<EConfigComponent> list350 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list350, num2);
-		span = CollectionsMarshal.AsSpan(list350);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.ElementalEffectComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.FightInteractComponent;
-		num++;
-		span[num] = EConfigComponent.SceneActorRefComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.VarComponent;
-		entityDetail313.Components = list350;
-		num = 1;
-		List<EConfigComponent> list351 = new List<EConfigComponent>(num);
-		CollectionsMarshal.SetCount(list351, num);
-		span = CollectionsMarshal.AsSpan(list351);
-		num2 = 0;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		entityDetail313.DefaultDisabledComponents = list351;
-		dictionary2["WoodenBoxRegenerativeJade"] = entityDetail313;
-		IEntityDetail entityDetail314 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.LYW,
-			Status = "开发中",
-			Description = "",
-			EntityType = "匣子能力响应钩锁(ElementalResponseHook)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 9;
-		List<EConfigComponent> list352 = new List<EConfigComponent>(num2);
-		CollectionsMarshal.SetCount(list352, num2);
-		span = CollectionsMarshal.AsSpan(list352);
-		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.ElementalEffectComponent;
-		num++;
-		span[num] = EConfigComponent.HookLockPoint;
-		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail314.Components = list352;
-		dictionary2["ElementalResponseHook"] = entityDetail314;
-		IEntityDetail entityDetail315 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.WS,
-			Status = "开发中",
-			Description = "用于定义一个3d空间的3D图结构，用于各种玩法",
-			EntityType = "3D图实体(Graph3d)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num = 4;
+		num = 9;
 		List<EConfigComponent> list353 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list353, num);
 		span = CollectionsMarshal.AsSpan(list353);
@@ -9581,21 +9553,31 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.Graph3dComponent;
+		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.Graph3dEffectComponent;
-		entityDetail315.Components = list353;
-		dictionary2["Graph3d"] = entityDetail315;
-		IEntityDetail entityDetail316 = new IEntityDetail
+		span[num2] = EConfigComponent.ElementalHolderComponent;
+		num2++;
+		span[num2] = EConfigComponent.ElementalEffectComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.ProceduralVisualComponent;
+		entityDetail313.Components = list353;
+		dictionary2["WoodenBoxJadeTree"] = entityDetail313;
+		IEntityDetail entityDetail314 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
+			Owner = ETdDeveloper.QZH,
+			Status = "可使用",
 			Description = "",
-			EntityType = "匣子核心底座(ElementalBoxFoundation)",
+			EntityType = "木匣花瓶(WoodenBoxVase)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 8;
+		num2 = 12;
 		List<EConfigComponent> list354 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list354, num2);
 		span = CollectionsMarshal.AsSpan(list354);
@@ -9606,27 +9588,35 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
+		span[num] = EConfigComponent.ElementalEffectComponent;
+		num++;
+		span[num] = EConfigComponent.ConnectorComponent;
+		num++;
 		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.ElementalBoxFoundationComponent;
-		num++;
-		span[num] = EConfigComponent.ExploreSkillInteractComponent;
 		num++;
 		span[num] = EConfigComponent.ConditionListenerComponent;
 		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		num++;
+		span[num] = EConfigComponent.AttachTargetComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		num++;
 		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail316.Components = list354;
-		dictionary2["ElementalBoxFoundation"] = entityDetail316;
-		IEntityDetail entityDetail317 = new IEntityDetail
+		entityDetail314.Components = list354;
+		dictionary2["WoodenBoxVase"] = entityDetail314;
+		IEntityDetail entityDetail315 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
+			Owner = ETdDeveloper.QZH,
 			Status = "开发中",
 			Description = "",
-			EntityType = "心玥井(ElementalWell)",
+			EntityType = "木匣增生玉石块(WoodenBoxRegenerativeJade)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 8;
+		num = 11;
 		List<EConfigComponent> list355 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list355, num);
 		span = CollectionsMarshal.AsSpan(list355);
@@ -9635,60 +9625,42 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.ModelComponent;
 		num2++;
-		span[num2] = EConfigComponent.InteractComponent;
-		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
+		span[num2] = EConfigComponent.ElementalEffectComponent;
 		num2++;
-		span[num2] = EConfigComponent.StreamingSourceTriggerPointComponent;
+		span[num2] = EConfigComponent.TargetGearComponent;
 		num2++;
-		span[num2] = EConfigComponent.ElementalWellComponent;
+		span[num2] = EConfigComponent.FightInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneActorRefComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail317.Components = list355;
-		dictionary2["ElementalWell"] = entityDetail317;
-		IEntityDetail entityDetail318 = new IEntityDetail
-		{
-			Category = "机关玩法类",
-			Owner = ETdDeveloper.OZH,
-			Status = "开发中",
-			Description = "带表现属性条件监听触发器",
-			EntityType = "带表现属性条件监听触发器(AttributeConditionListenerTrigger)",
-			EntityLogic = EEntityLogic.Item
-		};
-		num2 = 8;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.VarComponent;
+		entityDetail315.Components = list355;
+		num2 = 1;
 		List<EConfigComponent> list356 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list356, num2);
 		span = CollectionsMarshal.AsSpan(list356);
 		num = 0;
-		span[num] = EConfigComponent.BaseInfoComponent;
-		num++;
-		span[num] = EConfigComponent.ModelComponent;
-		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.TriggerComponent;
-		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemAttributeComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail318.Components = list356;
-		dictionary2["AttributeConditionListenerTrigger"] = entityDetail318;
-		IEntityDetail entityDetail319 = new IEntityDetail
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		entityDetail315.DefaultDisabledComponents = list356;
+		dictionary2["WoodenBoxRegenerativeJade"] = entityDetail315;
+		IEntityDetail entityDetail316 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZZYY,
+			Owner = ETdDeveloper.LYW,
 			Status = "开发中",
-			Description = "3.7主线推箱子",
-			EntityLogic = EEntityLogic.Item,
-			EntityType = "小狐狸推箱子(FoxPushBox)"
+			Description = "",
+			EntityType = "匣子能力响应钩锁(ElementalResponseHook)",
+			EntityLogic = EEntityLogic.Item
 		};
-		num = 7;
+		num = 9;
 		List<EConfigComponent> list357 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list357, num);
 		span = CollectionsMarshal.AsSpan(list357);
@@ -9699,25 +9671,29 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
+		span[num2] = EConfigComponent.ElementalEffectComponent;
+		num2++;
+		span[num2] = EConfigComponent.HookLockPoint;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
+		num2++;
 		span[num2] = EConfigComponent.SceneItemMovementComponent;
 		num2++;
-		span[num2] = EConfigComponent.RangeComponent;
-		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
-		num2++;
-		span[num2] = EConfigComponent.ConditionListenerComponent;
-		entityDetail319.Components = list357;
-		dictionary2["FoxPushBox"] = entityDetail319;
-		IEntityDetail entityDetail320 = new IEntityDetail
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail316.Components = list357;
+		dictionary2["ElementalResponseHook"] = entityDetail316;
+		IEntityDetail entityDetail317 = new IEntityDetail
 		{
 			Category = "机关玩法类",
 			Owner = ETdDeveloper.WS,
 			Status = "开发中",
-			Description = "",
-			EntityType = "杂色消除玩法实体(NoiseRemoval)",
+			Description = "用于定义一个3d空间的3D图结构，用于各种玩法",
+			EntityType = "3D图实体(Graph3d)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 9;
+		num2 = 4;
 		List<EConfigComponent> list358 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list358, num2);
 		span = CollectionsMarshal.AsSpan(list358);
@@ -9726,31 +9702,21 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
-		span[num] = EConfigComponent.EntityStateComponent;
+		span[num] = EConfigComponent.Graph3dComponent;
 		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.RangeComponent;
-		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		num++;
-		span[num] = EConfigComponent.TargetGearComponent;
-		num++;
-		span[num] = EConfigComponent.NoiseRemovalComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		entityDetail320.Components = list358;
-		dictionary2["NoiseRemoval"] = entityDetail320;
-		IEntityDetail entityDetail321 = new IEntityDetail
+		span[num] = EConfigComponent.Graph3dEffectComponent;
+		entityDetail317.Components = list358;
+		dictionary2["Graph3d"] = entityDetail317;
+		IEntityDetail entityDetail318 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW2,
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "场景字实体",
-			EntityType = "场景字实体(SceneText)",
+			Description = "",
+			EntityType = "匣子核心底座(ElementalBoxFoundation)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 6;
+		num = 8;
 		List<EConfigComponent> list359 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list359, num);
 		span = CollectionsMarshal.AsSpan(list359);
@@ -9763,21 +9729,25 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.RangeComponent;
 		num2++;
-		span[num2] = EConfigComponent.TriggerComponent;
+		span[num2] = EConfigComponent.ElementalBoxFoundationComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneTextComponent;
-		entityDetail321.Components = list359;
-		dictionary2["SceneText"] = entityDetail321;
-		IEntityDetail entityDetail322 = new IEntityDetail
+		span[num2] = EConfigComponent.ExploreSkillInteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail318.Components = list359;
+		dictionary2["ElementalBoxFoundation"] = entityDetail318;
+		IEntityDetail entityDetail319 = new IEntityDetail
 		{
-			Category = "场景类",
-			Owner = ETdDeveloper.GBL,
-			Status = "可使用",
-			Description = "场景建筑实体",
-			EntityType = "场景建筑(SceneBuilding)",
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.OZH,
+			Status = "开发中",
+			Description = "",
+			EntityType = "心玥井(ElementalWell)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 4;
+		num2 = 8;
 		List<EConfigComponent> list360 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list360, num2);
 		span = CollectionsMarshal.AsSpan(list360);
@@ -9786,21 +9756,29 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.ModelComponent;
 		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.NavMeshComponent;
-		entityDetail322.Components = list360;
-		dictionary2["SceneBuilding"] = entityDetail322;
-		IEntityDetail entityDetail323 = new IEntityDetail
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.StreamingSourceTriggerPointComponent;
+		num++;
+		span[num] = EConfigComponent.ElementalWellComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		entityDetail319.Components = list360;
+		dictionary2["ElementalWell"] = entityDetail319;
+		IEntityDetail entityDetail320 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.HZW,
+			Owner = ETdDeveloper.OZH,
 			Status = "开发中",
-			Description = "",
-			EntityType = "电流(Electricity)",
+			Description = "带表现属性条件监听触发器",
+			EntityType = "带表现属性条件监听触发器(AttributeConditionListenerTrigger)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num = 9;
+		num = 8;
 		List<EConfigComponent> list361 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list361, num);
 		span = CollectionsMarshal.AsSpan(list361);
@@ -9815,25 +9793,23 @@ public static class IEntityDefine
 		num2++;
 		span[num2] = EConfigComponent.TriggerComponent;
 		num2++;
-		span[num2] = EConfigComponent.ClientTriggerComponent;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
 		num2++;
-		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		span[num2] = EConfigComponent.SceneItemAttributeComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.SceneActorRefComponent;
-		entityDetail323.Components = list361;
-		dictionary2["Electricity"] = entityDetail323;
-		IEntityDetail entityDetail324 = new IEntityDetail
+		entityDetail320.Components = list361;
+		dictionary2["AttributeConditionListenerTrigger"] = entityDetail320;
+		IEntityDetail entityDetail321 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.ZW2,
-			Status = "可使用",
-			Description = "4.1频率透视玩法机关",
-			EntityType = "频率透视机关(FrequencyPaint)",
-			EntityLogic = EEntityLogic.Item
+			Owner = ETdDeveloper.ZZYY,
+			Status = "开发中",
+			Description = "3.7主线推箱子",
+			EntityLogic = EEntityLogic.Item,
+			EntityType = "小狐狸推箱子(FoxPushBox)"
 		};
-		num2 = 13;
+		num2 = 7;
 		List<EConfigComponent> list362 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list362, num2);
 		span = CollectionsMarshal.AsSpan(list362);
@@ -9844,56 +9820,58 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.FrequencyPaintComponent;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
 		num++;
 		span[num] = EConfigComponent.RangeComponent;
 		num++;
 		span[num] = EConfigComponent.TriggerComponent;
 		num++;
-		span[num] = EConfigComponent.AttachTargetComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemMovementComponent;
-		num++;
-		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
-		num++;
-		span[num] = EConfigComponent.DestructibleItem;
-		num++;
-		span[num] = EConfigComponent.TeleControl2;
-		num++;
-		span[num] = EConfigComponent.ResetSelfPosComponent;
-		num++;
-		span[num] = EConfigComponent.LevelPrefabPerformComponent;
-		entityDetail324.Components = list362;
-		num = 7;
+		span[num] = EConfigComponent.ConditionListenerComponent;
+		entityDetail321.Components = list362;
+		dictionary2["FoxPushBox"] = entityDetail321;
+		IEntityDetail entityDetail322 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.WS,
+			Status = "开发中",
+			Description = "",
+			EntityType = "杂色消除玩法实体(NoiseRemoval)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 9;
 		List<EConfigComponent> list363 = new List<EConfigComponent>(num);
 		CollectionsMarshal.SetCount(list363, num);
 		span = CollectionsMarshal.AsSpan(list363);
 		num2 = 0;
-		span[num2] = EConfigComponent.TriggerComponent;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
 		num2++;
 		span[num2] = EConfigComponent.SceneItemMovementComponent;
 		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		num2++;
+		span[num2] = EConfigComponent.NoiseRemovalComponent;
+		num2++;
 		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
-		num2++;
-		span[num2] = EConfigComponent.DestructibleItem;
-		num2++;
-		span[num2] = EConfigComponent.TeleControl2;
-		num2++;
-		span[num2] = EConfigComponent.ResetSelfPosComponent;
-		num2++;
-		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
-		entityDetail324.DefaultDisabledComponents = list363;
-		dictionary2["FrequencyPaint"] = entityDetail324;
-		IEntityDetail entityDetail325 = new IEntityDetail
+		entityDetail322.Components = list363;
+		dictionary2["NoiseRemoval"] = entityDetail322;
+		IEntityDetail entityDetail323 = new IEntityDetail
 		{
 			Category = "机关玩法类",
-			Owner = ETdDeveloper.LYW,
+			Owner = ETdDeveloper.ZW2,
 			Status = "开发中",
-			Description = "4.2转盘连线机关",
-			EntityType = "转盘连线机关(TurntableConnectorGear)",
+			Description = "场景字实体",
+			EntityType = "场景字实体(SceneText)",
 			EntityLogic = EEntityLogic.Item
 		};
-		num2 = 5;
+		num2 = 6;
 		List<EConfigComponent> list364 = new List<EConfigComponent>(num2);
 		CollectionsMarshal.SetCount(list364, num2);
 		span = CollectionsMarshal.AsSpan(list364);
@@ -9904,11 +9882,199 @@ public static class IEntityDefine
 		num++;
 		span[num] = EConfigComponent.EntityStateComponent;
 		num++;
-		span[num] = EConfigComponent.TurntableConnectorComponent;
+		span[num] = EConfigComponent.RangeComponent;
 		num++;
-		span[num] = EConfigComponent.ConditionListenerComponent;
-		entityDetail325.Components = list364;
-		dictionary2["TurntableConnectorGear"] = entityDetail325;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.SceneTextComponent;
+		entityDetail323.Components = list364;
+		dictionary2["SceneText"] = entityDetail323;
+		IEntityDetail entityDetail324 = new IEntityDetail
+		{
+			Category = "场景类",
+			Owner = ETdDeveloper.GBL,
+			Status = "可使用",
+			Description = "场景建筑实体",
+			EntityType = "场景建筑(SceneBuilding)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 4;
+		List<EConfigComponent> list365 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list365, num);
+		span = CollectionsMarshal.AsSpan(list365);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.NavMeshComponent;
+		entityDetail324.Components = list365;
+		dictionary2["SceneBuilding"] = entityDetail324;
+		IEntityDetail entityDetail325 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.HZW,
+			Status = "开发中",
+			Description = "",
+			EntityType = "电流(Electricity)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 9;
+		List<EConfigComponent> list366 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list366, num2);
+		span = CollectionsMarshal.AsSpan(list366);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.ClientTriggerComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.SceneActorRefComponent;
+		entityDetail325.Components = list366;
+		dictionary2["Electricity"] = entityDetail325;
+		IEntityDetail entityDetail326 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZW2,
+			Status = "可使用",
+			Description = "4.1频率透视玩法机关",
+			EntityType = "频率透视机关(FrequencyPaint)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 16;
+		List<EConfigComponent> list367 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list367, num);
+		span = CollectionsMarshal.AsSpan(list367);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.FrequencyPaintComponent;
+		num2++;
+		span[num2] = EConfigComponent.RangeComponent;
+		num2++;
+		span[num2] = EConfigComponent.TriggerComponent;
+		num2++;
+		span[num2] = EConfigComponent.AttachTargetComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemMovementComponent;
+		num2++;
+		span[num2] = EConfigComponent.SceneItemLifeCycleComponent;
+		num2++;
+		span[num2] = EConfigComponent.RefreshComponent;
+		num2++;
+		span[num2] = EConfigComponent.DestructibleItem;
+		num2++;
+		span[num2] = EConfigComponent.TeleControl2;
+		num2++;
+		span[num2] = EConfigComponent.ResetSelfPosComponent;
+		num2++;
+		span[num2] = EConfigComponent.LevelPrefabPerformComponent;
+		num2++;
+		span[num2] = EConfigComponent.InteractComponent;
+		num2++;
+		span[num2] = EConfigComponent.TargetGearComponent;
+		entityDetail326.Components = list367;
+		num2 = 10;
+		List<EConfigComponent> list368 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list368, num2);
+		span = CollectionsMarshal.AsSpan(list368);
+		num = 0;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemLifeCycleComponent;
+		num++;
+		span[num] = EConfigComponent.RefreshComponent;
+		num++;
+		span[num] = EConfigComponent.DestructibleItem;
+		num++;
+		span[num] = EConfigComponent.TeleControl2;
+		num++;
+		span[num] = EConfigComponent.ResetSelfPosComponent;
+		num++;
+		span[num] = EConfigComponent.LevelPrefabPerformComponent;
+		num++;
+		span[num] = EConfigComponent.InteractComponent;
+		num++;
+		span[num] = EConfigComponent.TargetGearComponent;
+		entityDetail326.DefaultDisabledComponents = list368;
+		dictionary2["FrequencyPaint"] = entityDetail326;
+		IEntityDetail entityDetail327 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.LYW,
+			Status = "开发中",
+			Description = "4.2转盘连线机关",
+			EntityType = "转盘连线机关(TurntableConnectorGear)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num = 5;
+		List<EConfigComponent> list369 = new List<EConfigComponent>(num);
+		CollectionsMarshal.SetCount(list369, num);
+		span = CollectionsMarshal.AsSpan(list369);
+		num2 = 0;
+		span[num2] = EConfigComponent.BaseInfoComponent;
+		num2++;
+		span[num2] = EConfigComponent.ModelComponent;
+		num2++;
+		span[num2] = EConfigComponent.EntityStateComponent;
+		num2++;
+		span[num2] = EConfigComponent.TurntableConnectorComponent;
+		num2++;
+		span[num2] = EConfigComponent.ConditionListenerComponent;
+		entityDetail327.Components = list369;
+		dictionary2["TurntableConnectorGear"] = entityDetail327;
+		IEntityDetail entityDetail328 = new IEntityDetail
+		{
+			Category = "机关玩法类",
+			Owner = ETdDeveloper.ZZYY,
+			Status = "开发中",
+			Description = "能力参数传递机关",
+			EntityType = "能力参数传递机关(AbilityTransferTarget)",
+			EntityLogic = EEntityLogic.Item
+		};
+		num2 = 9;
+		List<EConfigComponent> list370 = new List<EConfigComponent>(num2);
+		CollectionsMarshal.SetCount(list370, num2);
+		span = CollectionsMarshal.AsSpan(list370);
+		num = 0;
+		span[num] = EConfigComponent.BaseInfoComponent;
+		num++;
+		span[num] = EConfigComponent.ModelComponent;
+		num++;
+		span[num] = EConfigComponent.EntityStateComponent;
+		num++;
+		span[num] = EConfigComponent.RotatorComponent2;
+		num++;
+		span[num] = EConfigComponent.RangeComponent;
+		num++;
+		span[num] = EConfigComponent.TriggerComponent;
+		num++;
+		span[num] = EConfigComponent.AbilityTransferComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemMovementComponent;
+		num++;
+		span[num] = EConfigComponent.SceneItemAttributeComponent;
+		entityDetail328.Components = list370;
+		dictionary2["AbilityTransferTarget"] = entityDetail328;
 		EntityDetailsAki = dictionary2;
 	}
 }

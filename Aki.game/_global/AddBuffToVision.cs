@@ -40,7 +40,7 @@ public class AddBuffToVision(int activeHandleId, int index, RequireAndLimits req
 		long? preMessageId = Buff?.MessageId;
 		if (!preMessageId.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)110, (ELogAuthor)36, "没有父Buff的上下文信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)113, (ELogAuthor)36, "没有父Buff的上下文信息", default(ReadOnlySpan<(string, object)>));
 		}
 		CharacterBuffComponent characterBuffComponent = ((worldEntity != null) ? ((Entity)worldEntity).GetComponent<CharacterBuffComponent>() : null);
 		if (characterBuffComponent != null)

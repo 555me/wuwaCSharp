@@ -83,7 +83,7 @@ public class BattleQteModel : ModelBase
 		SBattleQte? dataTableRow = DataTableUtil.GetDataTableRow<SBattleQte>(BattleQteDt, battleQteId.ToString());
 		if ((UnrealScriptStructProxy)(object)dataTableRow == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "找不到战斗QTE配置", new ReadOnlySpan<(string, object)>(("BattleQteId", (object)battleQteId)));
+			Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "找不到战斗QTE配置", new ReadOnlySpan<(string, object)>(("BattleQteId", (object)battleQteId)));
 		}
 		return dataTableRow;
 	}

@@ -67,7 +67,7 @@ public class GachaConfig : ConfigBase
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		if (!GachaDefine.textKeyMap.TryGetValue(awardType, out string value))
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)8, "无法找到此奖品的文本Id", new ReadOnlySpan<(string, object)>(("awardType", (object)awardType)));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)8, "无法找到此奖品的文本Id", new ReadOnlySpan<(string, object)>(("awardType", (object)awardType)));
 			return null;
 		}
 		Nullable config = ConfigTextById.GetConfig(value, true);
@@ -123,7 +123,7 @@ public class GachaConfig : ConfigBase
 		Nullable gachaViewInfo = GetGachaViewInfo(gachaPoolId);
 		if (!gachaViewInfo.HasValue)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)44, "奖池界面信息配置为空", new ReadOnlySpan<(string, object)>(("gachaPoolId", (object)gachaPoolId)));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)44, "奖池界面信息配置为空", new ReadOnlySpan<(string, object)>(("gachaPoolId", (object)gachaPoolId)));
 			return null;
 		}
 		GachaViewInfo value = gachaViewInfo.Value;
@@ -135,7 +135,7 @@ public class GachaConfig : ConfigBase
 		Nullable config = ConfigGachaViewInfoById.GetConfig(gachaPoolId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)44, "奖池界面信息配置为空", new ReadOnlySpan<(string, object)>(("gachaPoolId", (object)gachaPoolId)));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)44, "奖池界面信息配置为空", new ReadOnlySpan<(string, object)>(("gachaPoolId", (object)gachaPoolId)));
 		}
 		return config;
 	}
@@ -145,7 +145,7 @@ public class GachaConfig : ConfigBase
 		Nullable config = ConfigGachaTextureInfoById.GetConfig(itemId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)44, "抽卡贴图信息表没有配置", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)44, "抽卡贴图信息表没有配置", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 		}
 		return config;
 	}
@@ -201,7 +201,7 @@ public class GachaConfig : ConfigBase
 		IReadOnlyList<int> intArrayConfig = ConfigCommonParamById.GetIntArrayConfig("GachaItemIdToShopId");
 		if (intArrayConfig == null || intArrayConfig.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)44, "GachaItemIdToShopId配置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)44, "GachaItemIdToShopId配置为空", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		for (int i = 0; i < intArrayConfig.Count; i += 2)

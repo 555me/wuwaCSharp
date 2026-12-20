@@ -47,11 +47,6 @@ public struct IFireBullet : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFireBullet GetRootAsIFireBullet(ByteBuffer _bb)
 	{
 		return GetRootAsIFireBullet(_bb, default);
@@ -98,88 +93,5 @@ public struct IFireBullet : IFlatbufferObject
 	public IFireBulletTrackTarget TypeAsIFireBulletTrackTarget()
 	{
 		return this.Type<IFireBulletTrackTarget>().Value;
-	}
-
-	public static Offset<IFireBullet> CreateIFireBullet(FlatBufferBuilder builder, TFireBullet Type_type = TFireBullet.NONE, int TypeOffset = 0, EBulletLauncher Launcher = EBulletLauncher.Player, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddType(builder, TypeOffset);
-		AddNullMask(builder, NullMask);
-		AddLauncher(builder, Launcher);
-		AddTypeType(builder, Type_type);
-		return EndIFireBullet(builder);
-	}
-
-	public static void StartIFireBullet(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddTypeType(FlatBufferBuilder builder, TFireBullet typeType)
-	{
-		builder.AddByte(0, (byte)typeType, (byte)0);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, int typeOffset)
-	{
-		builder.AddOffset(1, typeOffset, 0);
-	}
-
-	public static void AddLauncher(FlatBufferBuilder builder, EBulletLauncher launcher)
-	{
-		builder.AddByte(2, (byte)launcher, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IFireBullet> EndIFireBullet(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFireBullet>(builder.EndTable());
-	}
-
-	public IFireBulletT UnPack()
-	{
-		IFireBulletT fireBulletT = new IFireBulletT();
-		UnPackTo(fireBulletT);
-		return fireBulletT;
-	}
-
-	public void UnPackTo(IFireBulletT _o)
-	{
-		_o.Type = new TFireBulletUnion();
-		_o.Type.Type = TypeType;
-		switch (TypeType)
-		{
-		case TFireBullet.IFireBulletForwardFront:
-			_o.Type.Value = (this.Type<IFireBulletForwardFront>().HasValue ? this.Type<IFireBulletForwardFront>().Value.UnPack() : null);
-			break;
-		case TFireBullet.IFireBulletTrackPosition:
-			_o.Type.Value = (this.Type<IFireBulletTrackPosition>().HasValue ? this.Type<IFireBulletTrackPosition>().Value.UnPack() : null);
-			break;
-		case TFireBullet.IFireBulletTrackTarget:
-			_o.Type.Value = (this.Type<IFireBulletTrackTarget>().HasValue ? this.Type<IFireBulletTrackTarget>().Value.UnPack() : null);
-			break;
-		}
-		_o.Launcher = Launcher;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IFireBullet> Pack(FlatBufferBuilder builder, IFireBulletT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TFireBullet type_type = ((_o.Type != null) ? _o.Type.Type : TFireBullet.NONE);
-		int typeOffset = ((_o.Type != null) ? TFireBulletUnion.Pack(builder, _o.Type) : 0);
-		return CreateIFireBullet(builder, type_type, typeOffset, _o.Launcher, _o.NullMask);
 	}
 }

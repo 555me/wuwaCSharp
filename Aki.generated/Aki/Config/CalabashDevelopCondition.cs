@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct CalabashDevelopCondition : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RewardExpCache;
+	private Dictionary<int, int>? RewardExpCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -193,13 +192,7 @@ public struct CalabashDevelopCondition : IFlatbufferObject
 	{
 		if (RewardExpCache == null)
 		{
-			RewardExpCache = RewardExpIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RewardExpCache = RewardExpIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRewardExpFrozenDict()
-	{
-		EnsureRewardExpCacheIfNeeded();
-		return RewardExpCache;
 	}
 }

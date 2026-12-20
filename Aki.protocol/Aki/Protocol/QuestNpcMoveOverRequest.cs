@@ -11,7 +11,7 @@ public sealed class QuestNpcMoveOverRequest : IMessage<QuestNpcMoveOverRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class QuestNpcMoveOverRequest : IMessage<QuestNpcMoveOverRequest>,
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class QuestNpcMoveOverRequest : IMessage<QuestNpcMoveOverRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

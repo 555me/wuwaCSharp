@@ -21,11 +21,6 @@ public struct ISpecialGamePlayConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISpecialGamePlayConfig GetRootAsISpecialGamePlayConfig(ByteBuffer _bb)
 	{
 		return GetRootAsISpecialGamePlayConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct ISpecialGamePlayConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISpecialGamePlayConfig> CreateISpecialGamePlayConfig(FlatBufferBuilder builder, ESpecialGamePlayConfigType Type = ESpecialGamePlayConfigType.Stalking)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISpecialGamePlayConfig(builder);
-	}
-
-	public static void StartISpecialGamePlayConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpecialGamePlayConfigType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISpecialGamePlayConfig> EndISpecialGamePlayConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISpecialGamePlayConfig>(builder.EndTable());
-	}
-
-	public ISpecialGamePlayConfigT UnPack()
-	{
-		ISpecialGamePlayConfigT specialGamePlayConfigT = new ISpecialGamePlayConfigT();
-		UnPackTo(specialGamePlayConfigT);
-		return specialGamePlayConfigT;
-	}
-
-	public void UnPackTo(ISpecialGamePlayConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISpecialGamePlayConfig> Pack(FlatBufferBuilder builder, ISpecialGamePlayConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISpecialGamePlayConfig(builder, _o.Type);
 	}
 }

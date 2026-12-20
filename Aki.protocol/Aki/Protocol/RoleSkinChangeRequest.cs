@@ -11,15 +11,15 @@ public sealed class RoleSkinChangeRequest : IMessage<RoleSkinChangeRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 9;
+	public const int RoleIdFieldNumber = 2;
 
 	private int roleId_;
 
-	public const int SkinIdFieldNumber = 8;
+	public const int SkinIdFieldNumber = 11;
 
 	private int skinId_;
 
-	public const int SignatureWeaponFieldNumber = 4;
+	public const int SignatureWeaponFieldNumber = 15;
 
 	private bool signatureWeapon_;
 
@@ -178,20 +178,20 @@ public sealed class RoleSkinChangeRequest : IMessage<RoleSkinChangeRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SignatureWeapon)
+		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(SignatureWeapon);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(RoleId);
 		}
 		if (SkinId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(SkinId);
 		}
-		if (RoleId != 0)
+		if (SignatureWeapon)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(RoleId);
+			output.WriteRawTag((byte)120);
+			output.WriteBool(SignatureWeapon);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoleSkinChangeRequest : IMessage<RoleSkinChangeRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				SignatureWeapon = input.ReadBool();
+			case 16u:
+				RoleId = input.ReadInt32();
 				break;
-			case 64u:
+			case 88u:
 				SkinId = input.ReadInt32();
 				break;
-			case 72u:
-				RoleId = input.ReadInt32();
+			case 120u:
+				SignatureWeapon = input.ReadBool();
 				break;
 			}
 		}

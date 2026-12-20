@@ -137,6 +137,13 @@ public static class ESystemTypeExtensions
 			ESystemType.HandBookTips => "HandBookTips", 
 			ESystemType.DiceNpcBattlePreparation => "DiceNpcBattlePreparation", 
 			ESystemType.DiceBattle => "DiceBattle", 
+			ESystemType.Newspaper => "Newspaper", 
+			ESystemType.PoolPartyWaterGunChooseLevel => "PoolPartyWaterGunChooseLevel", 
+			ESystemType.PoolPartySurfChooseLevel => "PoolPartySurfChooseLevel", 
+			ESystemType.PoolPartyWoodenManChooseLevel => "PoolPartyWoodenManChooseLevel", 
+			ESystemType.PoolPartyMatch3ChooseLevel => "PoolPartyMatch3ChooseLevel", 
+			ESystemType.MechaUpgrade => "MechaUpgrade", 
+			ESystemType.MonsterSettlementPhantomSuitSelect => "MonsterSettlementPhantomSuitSelect", 
 			_ => value.ToString(), 
 		};
 	}
@@ -546,6 +553,27 @@ public static class ESystemTypeExtensions
 		case "DiceBattle":
 			value = ESystemType.DiceBattle;
 			return true;
+		case "Newspaper":
+			value = ESystemType.Newspaper;
+			return true;
+		case "PoolPartyWaterGunChooseLevel":
+			value = ESystemType.PoolPartyWaterGunChooseLevel;
+			return true;
+		case "PoolPartySurfChooseLevel":
+			value = ESystemType.PoolPartySurfChooseLevel;
+			return true;
+		case "PoolPartyWoodenManChooseLevel":
+			value = ESystemType.PoolPartyWoodenManChooseLevel;
+			return true;
+		case "PoolPartyMatch3ChooseLevel":
+			value = ESystemType.PoolPartyMatch3ChooseLevel;
+			return true;
+		case "MechaUpgrade":
+			value = ESystemType.MechaUpgrade;
+			return true;
+		case "MonsterSettlementPhantomSuitSelect":
+			value = ESystemType.MonsterSettlementPhantomSuitSelect;
+			return true;
 		default:
 			value = ESystemType.Shop;
 			return false;
@@ -554,7 +582,7 @@ public static class ESystemTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[129]
+		return new string[136]
 		{
 			"Shop", "RegionQuest", "ContributionLevel", "InstanceEntrance", "MingSuTi", "InformationView", "DailyQuest", "Cook", "FixCook", "Synthetic",
 			"Forging", "Expostulation", "RoleDescription", "TrialRoleDescription", "RogueAbilitySelect", "RogueShop", "RogueRandomEvent", "RogueActivityIntroduce", "RogueSettlement", "RogueTowerTrial",
@@ -568,13 +596,14 @@ public static class ESystemTypeExtensions
 			"GuessJokerSelectRoleView", "ChangePhantomExhibitView", "ChangeWeaponExhibitView", "DrinksMixDrinksView", "DrinksSelectRoleView", "FurnitureDiyShop", "TakePhoto", "SpringFestivalBrochure", "SpringFestivalPictureAlbum", "PictureCaption",
 			"Coop", "RhythmSpaceshipInMainStory", "DropCatchInMainStory", "TetrisBoardGameEndlessLevel", "VillageInfrMainView", "VillageInfrDelivery", "VillageInfrFinishConstruction", "InteractiveComic", "CyberpunkCollaborationVehicleShare", "CyberpunkCollaborationVehicleShareInProgress",
 			"QuestBranch", "QuestBranchTips", "SheriffCriminalIdentityConfirmed", "SheriffAnomaly", "SheriffMainStoryError", "DollGrabDelivery", "WriteLetter", "MechascoutMindSpaceDungeon", "RoverRogueTrophy", "FoxFailureTips",
-			"GiantDelivery", "DangoBrawlVictorySettlement", "DangoBrawlFailureSettlement", "InformationViewPopup", "DeliverItemProbeCollectibles", "HandBookPage", "HandBookTips", "DiceNpcBattlePreparation", "DiceBattle"
+			"GiantDelivery", "DangoBrawlVictorySettlement", "DangoBrawlFailureSettlement", "InformationViewPopup", "DeliverItemProbeCollectibles", "HandBookPage", "HandBookTips", "DiceNpcBattlePreparation", "DiceBattle", "Newspaper",
+			"PoolPartyWaterGunChooseLevel", "PoolPartySurfChooseLevel", "PoolPartyWoodenManChooseLevel", "PoolPartyMatch3ChooseLevel", "MechaUpgrade", "MonsterSettlementPhantomSuitSelect"
 		};
 	}
 
 	public static ESystemType[] GetValues()
 	{
-		return new ESystemType[129]
+		return new ESystemType[136]
 		{
 			ESystemType.Shop,
 			ESystemType.RegionQuest,
@@ -704,13 +733,20 @@ public static class ESystemTypeExtensions
 			ESystemType.HandBookPage,
 			ESystemType.HandBookTips,
 			ESystemType.DiceNpcBattlePreparation,
-			ESystemType.DiceBattle
+			ESystemType.DiceBattle,
+			ESystemType.Newspaper,
+			ESystemType.PoolPartyWaterGunChooseLevel,
+			ESystemType.PoolPartySurfChooseLevel,
+			ESystemType.PoolPartyWoodenManChooseLevel,
+			ESystemType.PoolPartyMatch3ChooseLevel,
+			ESystemType.MechaUpgrade,
+			ESystemType.MonsterSettlementPhantomSuitSelect
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[129]
+		return new string[136]
 		{
 			"Shop", "RegionQuest", "ContributionLevel", "InstanceEntrance", "MingSuTi", "InformationView", "DailyQuest", "Cook", "FixCook", "Synthetic",
 			"Forging", "Expostulation", "RoleDescription", "TrialRoleDescription", "RogueAbilitySelect", "RogueShop", "RogueRandomEvent", "RogueActivityIntroduce", "RogueSettlement", "RogueTowerTrial",
@@ -724,7 +760,8 @@ public static class ESystemTypeExtensions
 			"GuessJokerSelectRoleView", "ChangePhantomExhibitView", "ChangeWeaponExhibitView", "DrinksMixDrinksView", "DrinksSelectRoleView", "FurnitureDiyShop", "TakePhoto", "SpringFestivalBrochure", "SpringFestivalPictureAlbum", "PictureCaption",
 			"Coop", "RhythmSpaceshipInMainStory", "DropCatchInMainStory", "TetrisBoardGameEndlessLevel", "VillageInfrMainView", "VillageInfrDelivery", "VillageInfrFinishConstruction", "InteractiveComic", "CyberpunkCollaborationVehicleShare", "CyberpunkCollaborationVehicleShareInProgress",
 			"QuestBranch", "QuestBranchTips", "SheriffCriminalIdentityConfirmed", "SheriffAnomaly", "SheriffMainStoryError", "DollGrabDelivery", "WriteLetter", "MechascoutMindSpaceDungeon", "RoverRogueTrophy", "FoxFailureTips",
-			"GiantDelivery", "DangoBrawlVictorySettlement", "DangoBrawlFailureSettlement", "InformationViewPopup", "DeliverItemProbeCollectibles", "HandBookPage", "HandBookTips", "DiceNpcBattlePreparation", "DiceBattle"
+			"GiantDelivery", "DangoBrawlVictorySettlement", "DangoBrawlFailureSettlement", "InformationViewPopup", "DeliverItemProbeCollectibles", "HandBookPage", "HandBookTips", "DiceNpcBattlePreparation", "DiceBattle", "Newspaper",
+			"PoolPartyWaterGunChooseLevel", "PoolPartySurfChooseLevel", "PoolPartyWoodenManChooseLevel", "PoolPartyMatch3ChooseLevel", "MechaUpgrade", "MonsterSettlementPhantomSuitSelect"
 		};
 	}
 }

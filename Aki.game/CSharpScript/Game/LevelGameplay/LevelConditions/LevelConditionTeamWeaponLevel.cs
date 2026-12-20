@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Aki.Config;
 using UnrealEngine;
 
@@ -17,7 +18,8 @@ public class LevelConditionTeamWeaponLevel : LevelConditionBase
 			return false;
 		}
 		int num = int.Parse(inConditionInfo.GetLimitParams("Position"));
-		SceneTeamItem sceneTeamItem = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true)[num - 1];
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
+		SceneTeamItem sceneTeamItem = ((num > 0 && num <= teamNormalRoleItems.Count) ? teamNormalRoleItems[num - 1] : null);
 		if (sceneTeamItem == null || !sceneTeamItem.IsMyRole())
 		{
 			return false;

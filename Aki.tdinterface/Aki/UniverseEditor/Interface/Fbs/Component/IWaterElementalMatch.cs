@@ -74,11 +74,6 @@ public struct IWaterElementalMatch : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWaterElementalMatch GetRootAsIWaterElementalMatch(ByteBuffer _bb)
 	{
 		return GetRootAsIWaterElementalMatch(_bb, default);
@@ -100,89 +95,5 @@ public struct IWaterElementalMatch : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWaterElementalMatch> CreateIWaterElementalMatch(FlatBufferBuilder builder, EElementalType Type = EElementalType.Fire, bool CanStagnate = false, Offset<IWaterStagnationActorConfig> StagnationActorConfigOffset = default(Offset<IWaterStagnationActorConfig>), float StagnationImmuneDurationAfterHit = 0f, byte NullMask = 0)
-	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddStagnationImmuneDurationAfterHit(builder, StagnationImmuneDurationAfterHit);
-		AddStagnationActorConfig(builder, StagnationActorConfigOffset);
-		AddNullMask(builder, NullMask);
-		AddCanStagnate(builder, CanStagnate);
-		AddType(builder, Type);
-		return EndIWaterElementalMatch(builder);
-	}
-
-	public static void StartIWaterElementalMatch(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EElementalType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCanStagnate(FlatBufferBuilder builder, bool canStagnate)
-	{
-		builder.AddBool(1, canStagnate, false);
-	}
-
-	public static void AddStagnationActorConfig(FlatBufferBuilder builder, Offset<IWaterStagnationActorConfig> stagnationActorConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, stagnationActorConfigOffset.Value, 0);
-	}
-
-	public static void AddStagnationImmuneDurationAfterHit(FlatBufferBuilder builder, float stagnationImmuneDurationAfterHit)
-	{
-		builder.AddFloat(3, stagnationImmuneDurationAfterHit, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IWaterElementalMatch> EndIWaterElementalMatch(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWaterElementalMatch>(builder.EndTable());
-	}
-
-	public IWaterElementalMatchT UnPack()
-	{
-		IWaterElementalMatchT waterElementalMatchT = new IWaterElementalMatchT();
-		UnPackTo(waterElementalMatchT);
-		return waterElementalMatchT;
-	}
-
-	public void UnPackTo(IWaterElementalMatchT _o)
-	{
-		_o.Type = Type;
-		_o.CanStagnate = CanStagnate;
-		_o.StagnationActorConfig = (StagnationActorConfig.HasValue ? StagnationActorConfig.Value.UnPack() : null);
-		_o.StagnationImmuneDurationAfterHit = StagnationImmuneDurationAfterHit;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IWaterElementalMatch> Pack(FlatBufferBuilder builder, IWaterElementalMatchT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IWaterStagnationActorConfig> stagnationActorConfigOffset = ((_o.StagnationActorConfig == null) ? default(Offset<IWaterStagnationActorConfig>) : IWaterStagnationActorConfig.Pack(builder, _o.StagnationActorConfig));
-		return CreateIWaterElementalMatch(builder, _o.Type, _o.CanStagnate, stagnationActorConfigOffset, _o.StagnationImmuneDurationAfterHit, _o.NullMask);
 	}
 }

@@ -8,11 +8,6 @@ public struct ICollectSunSpirit : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICollectSunSpirit GetRootAsICollectSunSpirit(ByteBuffer _bb)
 	{
 		return GetRootAsICollectSunSpirit(_bb, default);
@@ -34,40 +29,5 @@ public struct ICollectSunSpirit : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartICollectSunSpirit(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<ICollectSunSpirit> EndICollectSunSpirit(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICollectSunSpirit>(builder.EndTable());
-	}
-
-	public ICollectSunSpiritT UnPack()
-	{
-		ICollectSunSpiritT collectSunSpiritT = new ICollectSunSpiritT();
-		UnPackTo(collectSunSpiritT);
-		return collectSunSpiritT;
-	}
-
-	public void UnPackTo(ICollectSunSpiritT _o)
-	{
-	}
-
-	public static Offset<ICollectSunSpirit> Pack(FlatBufferBuilder builder, ICollectSunSpiritT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartICollectSunSpirit(builder);
-		return EndICollectSunSpirit(builder);
 	}
 }

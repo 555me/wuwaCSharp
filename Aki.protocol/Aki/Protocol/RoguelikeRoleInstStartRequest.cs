@@ -11,11 +11,11 @@ public sealed class RoguelikeRoleInstStartRequest : IMessage<RoguelikeRoleInstSt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int IndexFieldNumber = 7;
+	public const int IndexFieldNumber = 8;
 
 	private int index_;
 
@@ -151,15 +151,15 @@ public sealed class RoguelikeRoleInstStartRequest : IMessage<RoguelikeRoleInstSt
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ActivityId);
-		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Index);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoguelikeRoleInstStartRequest : IMessage<RoguelikeRoleInstSt
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 56u:
+			case 64u:
 				Index = input.ReadInt32();
+				break;
+			case 96u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

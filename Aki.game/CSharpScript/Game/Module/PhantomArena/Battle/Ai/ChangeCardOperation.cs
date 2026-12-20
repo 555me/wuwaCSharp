@@ -45,7 +45,7 @@ public class ChangeCardOperation : NpcAiOperation
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "测试代码，执行交互卡牌操作", new ReadOnlySpan<(string, object)>(("交换索引", (object)new List<int>
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "测试代码，执行交互卡牌操作", new ReadOnlySpan<(string, object)>(("交换索引", (object)new List<int>
 					{
 						changeCardOperation.Info.SlotIndexA,
 						changeCardOperation.Info.SlotIndexB

@@ -11,19 +11,19 @@ public sealed class WorldLevelDownResponse : IMessage<WorldLevelDownResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int OriginWorldLevelFieldNumber = 15;
+	public const int OriginWorldLevelFieldNumber = 14;
 
 	private int originWorldLevel_;
 
-	public const int CurWorldLevelFieldNumber = 1;
+	public const int CurWorldLevelFieldNumber = 2;
 
 	private int curWorldLevel_;
 
-	public const int WorldLevelTimeStampFieldNumber = 11;
+	public const int WorldLevelTimeStampFieldNumber = 13;
 
 	private int worldLevelTimeStamp_;
 
@@ -207,22 +207,22 @@ public sealed class WorldLevelDownResponse : IMessage<WorldLevelDownResponse>, I
 	{
 		if (CurWorldLevel != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(CurWorldLevel);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (WorldLevelTimeStamp != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(WorldLevelTimeStamp);
 		}
 		if (OriginWorldLevel != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(OriginWorldLevel);
 		}
 		if (_unknownFields != null)
@@ -304,16 +304,16 @@ public sealed class WorldLevelDownResponse : IMessage<WorldLevelDownResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				CurWorldLevel = input.ReadInt32();
 				break;
-			case 24u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 88u:
+			case 104u:
 				WorldLevelTimeStamp = input.ReadInt32();
 				break;
-			case 120u:
+			case 112u:
 				OriginWorldLevel = input.ReadInt32();
 				break;
 			}

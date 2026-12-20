@@ -11,11 +11,11 @@ public sealed class SheriffZoneItemUpdateNotify : IMessage<SheriffZoneItemUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ZoneIdFieldNumber = 4;
+	public const int ZoneIdFieldNumber = 15;
 
 	private int zoneId_;
 
-	public const int ItemCountFieldNumber = 1;
+	public const int ItemCountFieldNumber = 13;
 
 	private long itemCount_;
 
@@ -153,12 +153,12 @@ public sealed class SheriffZoneItemUpdateNotify : IMessage<SheriffZoneItemUpdate
 	{
 		if (ItemCount != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(ItemCount);
 		}
 		if (ZoneId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ZoneId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SheriffZoneItemUpdateNotify : IMessage<SheriffZoneItemUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 104u:
 				ItemCount = input.ReadInt64();
 				break;
-			case 32u:
+			case 120u:
 				ZoneId = input.ReadInt32();
 				break;
 			}

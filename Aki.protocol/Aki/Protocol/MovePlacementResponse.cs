@@ -11,7 +11,7 @@ public sealed class MovePlacementResponse : IMessage<MovePlacementResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 1;
+	public const int ErrCodeFieldNumber = 15;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class MovePlacementResponse : IMessage<MovePlacementResponse>, IMe
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MovePlacementResponse : IMessage<MovePlacementResponse>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

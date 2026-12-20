@@ -90,7 +90,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 			buffer[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 			buffer[1] = ("OldRailSplineId", CurrentRailComp?.GetRailSplineId());
 			buffer[2] = ("NewRailSplineId", newRailComp?.GetRailSplineId());
-			instance.Info((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 更新当前轨道", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 更新当前轨道", (ReadOnlySpan<(string, object)>)buffer);
 			if (CurrentRailComp != null)
 			{
 				OnLeaveRail();
@@ -197,7 +197,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		MotorSliderRequest val = MotorSliderRequest.Create();
 		val.EntityId = oldRailCreatureDataId;
 		val.InteractType = (MotorSliderInteractType)1;
-		Net.Instance.Call((ERequestMessageId)22317, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19278, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -211,7 +211,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 				buffer[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer[1] = ("OldRailCreatureDataId", oldRailCreatureDataId);
 				buffer[2] = ("ErrorCode", (val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null));
-				instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 请求退出旧轨道失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 请求退出旧轨道失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}
@@ -221,7 +221,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		MotorSliderRequest val = MotorSliderRequest.Create();
 		val.EntityId = newRailCreatureDataId;
 		val.InteractType = (MotorSliderInteractType)0;
-		Net.Instance.Call((ERequestMessageId)22317, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19278, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -235,7 +235,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 				buffer[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer[1] = ("NewRailCreatureDataId", newRailCreatureDataId);
 				buffer[2] = ("ErrorCode", (val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null));
-				instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 请求进入新轨道失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 请求进入新轨道失败", (ReadOnlySpan<(string, object)>)buffer);
 				MotorcycleRailComponent? currentRailComp = CurrentRailComp;
 				if (currentRailComp != null && currentRailComp.GetRailCreatureDataId() == newRailCreatureDataId)
 				{
@@ -328,7 +328,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer[1] = ("RowName", rowName);
-				instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 查询摩托滑轨配置失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 查询摩托滑轨配置失败", (ReadOnlySpan<(string, object)>)buffer);
 				return null;
 			}
 			RailMoveConfigUeDataCacheMap[rowName] = value;
@@ -365,7 +365,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 					buffer2[1] = ("DtPath", dtPath);
-					instance2.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 加载轨道移动配置DT表失败", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 加载轨道移动配置DT表失败", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				else
 				{
@@ -391,7 +391,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer[1] = ("DtPath", dtPath);
-				instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 加载轨道移动配置DT表失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 加载轨道移动配置DT表失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -473,7 +473,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer[1] = ("SkillId", skillId);
-				instance.Info((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 尝试使用滑轨中不允许的技能，自动退出摩托滑轨", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 尝试使用滑轨中不允许的技能，自动退出摩托滑轨", (ReadOnlySpan<(string, object)>)buffer);
 				SetClearAllRailMoveAndTickImmediately();
 			}
 		}
@@ -568,7 +568,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		{
 			if (CurrentRailMoveData.IsFinishMoveOnFailure)
 			{
-				Log.Instance.Info((ELogModule)314, (ELogAuthor)40, "VehicleRailMoveData因失败而结束，清除后续滑轨移动", new ReadOnlySpan<(string, object)>(("Type", (object)CurrentRailMoveData.Type)));
+				Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "VehicleRailMoveData因失败而结束，清除后续滑轨移动", new ReadOnlySpan<(string, object)>(("Type", (object)CurrentRailMoveData.Type)));
 				PendingRailMoveDataQueue.Clear();
 			}
 			CurrentRailMoveData.Exit();
@@ -583,7 +583,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer[1] = ("RailMoveDataType", CurrentRailMoveData.Type);
-				instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 尝试进入目标MoveData失败，自动退出，并清除后续滑轨移动", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 尝试进入目标MoveData失败，自动退出，并清除后续滑轨移动", (ReadOnlySpan<(string, object)>)buffer);
 				PendingRailMoveDataQueue.Clear();
 				CurrentRailMoveData.Exit();
 				CurrentRailMoveData = null;
@@ -615,7 +615,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer2[1] = ("deltaSeconds", deltaSeconds);
-				instance2.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] Delta time too big!", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] Delta time too big!", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -623,7 +623,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 				buffer3[1] = ("deltaSeconds", deltaSeconds);
-				instance3.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] Delta time too big!", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] Delta time too big!", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 		}
 		CurrentRailMoveData.Tick(deltaSeconds);
@@ -647,7 +647,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 			ref(string, object) reference = ref buffer[2];
 			Transform? vehicleRailMoveTransform = VehicleRailMoveTransform;
 			reference = ("Dist", (((vehicleRailMoveTransform != null) ? vehicleRailMoveTransform.GetLocation() : null) != null && ActorComp.Owner != null) ? ((object)Vector.Dist(VehicleRailMoveTransform.GetLocation(), ActorComp.ActorLocationProxy)) : null);
-			instance.Info((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] ApplyRailMove", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] ApplyRailMove", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		UKuroVehicleMovementComponent vehicleMovement = vehicleMoveComp.VehicleMovement;
 		if (VehicleRailMoveVelocity != null)
@@ -951,7 +951,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 检测到使用滑轨中不允许的技能，自动退出摩托滑轨", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] 检测到使用滑轨中不允许的技能，自动退出摩托滑轨", new ReadOnlySpan<(string, object)>(in reference));
 			SetClearAllRailMove();
 		}
 	}
@@ -1137,7 +1137,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddJumpToTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddJumpToTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		MotorcycleJumpToRailMoveData motorcycleJumpToRailMoveData = new MotorcycleJumpToRailMoveData(((EntityComponent)this).Entity, railComp);
@@ -1171,7 +1171,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		MotorcycleSimpleMoveToRailMoveData motorcycleSimpleMoveToRailMoveData = new MotorcycleSimpleMoveToRailMoveData(((EntityComponent)this).Entity, railComp);
@@ -1204,7 +1204,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddSwitchTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddSwitchTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		MotorcycleSwitchRailMoveData motorcycleSwitchRailMoveData = new MotorcycleSwitchRailMoveData(((EntityComponent)this).Entity, CurrentRailComp);
@@ -1238,7 +1238,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		MotorcycleJumpFromRailMoveData motorcycleJumpFromRailMoveData = new MotorcycleJumpFromRailMoveData(((EntityComponent)this).Entity, railComp);
@@ -1267,7 +1267,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] AddDirectlyEnterTargetRailMove失败", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		MotorcycleJumpAlongRailMoveData motorcycleJumpAlongRailMoveData = new MotorcycleJumpAlongRailMoveData(((EntityComponent)this).Entity, railComp);
@@ -1383,7 +1383,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 					buffer[1] = ("OldLoc", val);
 					buffer[2] = ("NewLoc", loc);
 					buffer[3] = ("Dist", Vector.Dist(val, loc));
-					instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] VehicleRailMove too far!", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] VehicleRailMove too far!", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -1393,7 +1393,7 @@ public class MotorcycleRailMoveComponent : EntityComponent
 					buffer2[1] = ("OldLoc", val);
 					buffer2[2] = ("NewLoc", loc);
 					buffer2[3] = ("Dist", Vector.Dist(val, loc));
-					instance2.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveComponent] VehicleRailMove too far!", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveComponent] VehicleRailMove too far!", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 			}
 			if (loc != null)

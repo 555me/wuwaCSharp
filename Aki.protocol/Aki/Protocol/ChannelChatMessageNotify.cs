@@ -11,15 +11,15 @@ public sealed class ChannelChatMessageNotify : IMessage<ChannelChatMessageNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChannelTypeFieldNumber = 2;
+	public const int ChannelTypeFieldNumber = 15;
 
 	private ChatChannelType channelType_;
 
-	public const int SubChannelTypeFieldNumber = 1;
+	public const int SubChannelTypeFieldNumber = 4;
 
 	private SubChatChannelType subChannelType_;
 
-	public const int MessageInfoFieldNumber = 15;
+	public const int MessageInfoFieldNumber = 3;
 
 	private ChannelChatMessageInfo messageInfo_;
 
@@ -178,20 +178,20 @@ public sealed class ChannelChatMessageNotify : IMessage<ChannelChatMessageNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (messageInfo_ != null)
+		{
+			output.WriteRawTag((byte)26);
+			output.WriteMessage((IMessage)(object)MessageInfo);
+		}
 		if (SubChannelType != SubChatChannelType.WorldTeam)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)SubChannelType);
 		}
 		if (ChannelType != ChatChannelType.Default)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ChannelType);
-		}
-		if (messageInfo_ != null)
-		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)MessageInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class ChannelChatMessageNotify : IMessage<ChannelChatMessageNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SubChannelType = (SubChatChannelType)input.ReadEnum();
-				break;
-			case 16u:
-				ChannelType = (ChatChannelType)input.ReadEnum();
-				break;
-			case 122u:
+			case 26u:
 				if (messageInfo_ == null)
 				{
 					MessageInfo = new ChannelChatMessageInfo();
 				}
 				input.ReadMessage((IMessage)(object)MessageInfo);
+				break;
+			case 32u:
+				SubChannelType = (SubChatChannelType)input.ReadEnum();
+				break;
+			case 120u:
+				ChannelType = (ChatChannelType)input.ReadEnum();
 				break;
 			}
 		}

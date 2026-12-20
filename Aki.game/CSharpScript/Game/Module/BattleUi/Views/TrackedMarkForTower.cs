@@ -105,11 +105,11 @@ public class TrackedMarkForTower(ITrackData trackData) : TrackedMark(trackData)
 	{
 		if (GlobalData.World == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)50, "【疑难杂症】标记固定在屏幕中心，GameWorld为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)50, "【疑难杂症】标记固定在屏幕中心，GameWorld为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (UiLayer.Instance.UiRootItem == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)50, "【疑难杂症】标记固定在屏幕中心，RootItem为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)50, "【疑难杂症】标记固定在屏幕中心，RootItem为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (RootItem != null)
 		{

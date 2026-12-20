@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Game.Common;
+using CSharpScript.Game.Module.RecallQuest.Model;
 
 public class QuestReviewModel : ModelBase
 {
@@ -292,19 +293,293 @@ public class QuestReviewModel : ModelBase
 		return true;
 	}
 
+	private static bool IsInRecallMode()
+	{
+		return RecallQuestModel.Instance.IsInRecallInstance();
+	}
+
+	private static QuestReviewRecallLocalState GetOrCreateRecallLocalState()
+	{
+		QuestReviewRecallLocalState questReviewRecallLocalState = LocalStorage.GetPlayer<QuestReviewRecallLocalState>(ELocalStoragePlayerKey.QuestReviewRecallState);
+		if (questReviewRecallLocalState == null)
+		{
+			questReviewRecallLocalState = new QuestReviewRecallLocalState();
+		}
+		QuestReviewRecallLocalState questReviewRecallLocalState2 = questReviewRecallLocalState;
+		if (questReviewRecallLocalState2.NodeRedDot == null)
+		{
+			questReviewRecallLocalState2.NodeRedDot = new Dictionary<int, bool>();
+		}
+		questReviewRecallLocalState2 = questReviewRecallLocalState;
+		if (questReviewRecallLocalState2.NodeUnlockAnim == null)
+		{
+			questReviewRecallLocalState2.NodeUnlockAnim = new Dictionary<int, bool>();
+		}
+		questReviewRecallLocalState2 = questReviewRecallLocalState;
+		if (questReviewRecallLocalState2.LineUnlockAnim == null)
+		{
+			questReviewRecallLocalState2.LineUnlockAnim = new Dictionary<int, bool>();
+		}
+		questReviewRecallLocalState2 = questReviewRecallLocalState;
+		if (questReviewRecallLocalState2.LineDestroyAnim == null)
+		{
+			questReviewRecallLocalState2.LineDestroyAnim = new Dictionary<int, bool>();
+		}
+		questReviewRecallLocalState2 = questReviewRecallLocalState;
+		if (questReviewRecallLocalState2.TabUnlockAnim == null)
+		{
+			questReviewRecallLocalState2.TabUnlockAnim = new Dictionary<int, bool>();
+		}
+		return questReviewRecallLocalState;
+	}
+
+	private static void SaveRecallLocalState(QuestReviewRecallLocalState state)
+	{
+		LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewRecallState, state);
+	}
+
+	public void ClearRecallLocalState()
+	{
+		LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewRecallState, new QuestReviewRecallLocalState());
+	}
+
+	public bool GetNodeFirstTimeShow(int nodeId)
+	{
+		if (IsInRecallMode())
+		{
+			if (!GetOrCreateRecallLocalState().NodeUnlockAnim.TryGetValue(nodeId, out var value))
+			{
+				return true;
+			}
+			return value;
+		}
+		Dictionary<int, bool> player = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim);
+		if (player != null && player.TryGetValue(nodeId, out var value2))
+		{
+			return value2;
+		}
+		return true;
+	}
+
+	public void SetNodeFirstTimeShow(int nodeId, bool value)
+	{
+		if (IsInRecallMode())
+		{
+			QuestReviewRecallLocalState orCreateRecallLocalState = GetOrCreateRecallLocalState();
+			orCreateRecallLocalState.NodeUnlockAnim[nodeId] = value;
+			SaveRecallLocalState(orCreateRecallLocalState);
+		}
+		else
+		{
+			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim) ?? new Dictionary<int, bool>();
+			dictionary[nodeId] = value;
+			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim, dictionary);
+		}
+	}
+
+	public bool GetNodeRedDot(int nodeId)
+	{
+		if (IsInRecallMode())
+		{
+			if (!GetOrCreateRecallLocalState().NodeRedDot.TryGetValue(nodeId, out var value))
+			{
+				return true;
+			}
+			return value;
+		}
+		Dictionary<int, bool> player = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewNodeRedDot);
+		if (player != null && player.TryGetValue(nodeId, out var value2))
+		{
+			return value2;
+		}
+		return true;
+	}
+
+	public void SetNodeRedDot(int nodeId, bool value)
+	{
+		if (IsInRecallMode())
+		{
+			QuestReviewRecallLocalState orCreateRecallLocalState = GetOrCreateRecallLocalState();
+			orCreateRecallLocalState.NodeRedDot[nodeId] = value;
+			SaveRecallLocalState(orCreateRecallLocalState);
+		}
+		else
+		{
+			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewNodeRedDot) ?? new Dictionary<int, bool>();
+			dictionary[nodeId] = value;
+			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewNodeRedDot, dictionary);
+		}
+	}
+
+	public bool GetLineFirstTimeShow(int lineId)
+	{
+		if (IsInRecallMode())
+		{
+			if (!GetOrCreateRecallLocalState().LineUnlockAnim.TryGetValue(lineId, out var value))
+			{
+				return true;
+			}
+			return value;
+		}
+		Dictionary<int, bool> player = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewLineUnlockAnim);
+		if (player != null && player.TryGetValue(lineId, out var value2))
+		{
+			return value2;
+		}
+		return true;
+	}
+
+	public void SetLineFirstTimeShow(int lineId, bool value)
+	{
+		if (IsInRecallMode())
+		{
+			QuestReviewRecallLocalState orCreateRecallLocalState = GetOrCreateRecallLocalState();
+			orCreateRecallLocalState.LineUnlockAnim[lineId] = value;
+			SaveRecallLocalState(orCreateRecallLocalState);
+		}
+		else
+		{
+			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewLineUnlockAnim) ?? new Dictionary<int, bool>();
+			dictionary[lineId] = value;
+			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewLineUnlockAnim, dictionary);
+		}
+	}
+
+	public bool GetLineFirstTimeDestroy(int lineId)
+	{
+		if (IsInRecallMode())
+		{
+			if (!GetOrCreateRecallLocalState().LineDestroyAnim.TryGetValue(lineId, out var value))
+			{
+				return true;
+			}
+			return value;
+		}
+		Dictionary<int, bool> player = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewLineDestroyAnim);
+		if (player != null && player.TryGetValue(lineId, out var value2))
+		{
+			return value2;
+		}
+		return true;
+	}
+
+	public void SetLineFirstTimeDestroy(int lineId, bool value)
+	{
+		if (IsInRecallMode())
+		{
+			QuestReviewRecallLocalState orCreateRecallLocalState = GetOrCreateRecallLocalState();
+			orCreateRecallLocalState.LineDestroyAnim[lineId] = value;
+			SaveRecallLocalState(orCreateRecallLocalState);
+		}
+		else
+		{
+			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewLineDestroyAnim) ?? new Dictionary<int, bool>();
+			dictionary[lineId] = value;
+			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewLineDestroyAnim, dictionary);
+		}
+	}
+
+	public bool GetLineHasFused()
+	{
+		if (IsInRecallMode())
+		{
+			return GetOrCreateRecallLocalState().NewLineHasFused;
+		}
+		return LocalStorage.GetPlayer(ELocalStoragePlayerKey.QuestReviewNewLineHasFused, defaultValue: false);
+	}
+
+	public void SetLineHasFused(bool value)
+	{
+		if (IsInRecallMode())
+		{
+			QuestReviewRecallLocalState orCreateRecallLocalState = GetOrCreateRecallLocalState();
+			orCreateRecallLocalState.NewLineHasFused = value;
+			SaveRecallLocalState(orCreateRecallLocalState);
+		}
+		else
+		{
+			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewNewLineHasFused, value);
+		}
+	}
+
+	public bool GetTabFirstTimeShow(int tabId)
+	{
+		if (IsInRecallMode())
+		{
+			if (!GetOrCreateRecallLocalState().TabUnlockAnim.TryGetValue(tabId, out var value))
+			{
+				return true;
+			}
+			return value;
+		}
+		Dictionary<int, bool> player = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewTabUnlockAnim);
+		if (player != null && player.TryGetValue(tabId, out var value2))
+		{
+			return value2;
+		}
+		return true;
+	}
+
+	public void SetTabFirstTimeShow(int tabId, bool value)
+	{
+		if (IsInRecallMode())
+		{
+			QuestReviewRecallLocalState orCreateRecallLocalState = GetOrCreateRecallLocalState();
+			orCreateRecallLocalState.TabUnlockAnim[tabId] = value;
+			SaveRecallLocalState(orCreateRecallLocalState);
+		}
+		else
+		{
+			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewTabUnlockAnim) ?? new Dictionary<int, bool>();
+			dictionary[tabId] = value;
+			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewTabUnlockAnim, dictionary);
+		}
+	}
+
 	public bool HasQuestLineFused()
 	{
+		if (IsInRecallMode())
+		{
+			return GetOrCreateRecallLocalState().HasFused;
+		}
 		return LocalStorage.GetPlayer(ELocalStoragePlayerKey.QuestReviewHasFused, defaultValue: false);
 	}
 
-	public void SetQuestLineFused()
+	public void SetQuestLineFused(bool value = true)
 	{
-		LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewHasFused, value: true);
+		if (IsInRecallMode())
+		{
+			QuestReviewRecallLocalState orCreateRecallLocalState = GetOrCreateRecallLocalState();
+			orCreateRecallLocalState.HasFused = value;
+			SaveRecallLocalState(orCreateRecallLocalState);
+		}
+		else
+		{
+			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewHasFused, value);
+		}
 	}
 
 	public bool IsFirstEntry()
 	{
+		if (IsInRecallMode())
+		{
+			return GetOrCreateRecallLocalState().MainViewEntryAnim;
+		}
 		return LocalStorage.GetPlayer<bool?>(ELocalStoragePlayerKey.QuestReviewMainViewEntryAnim) ?? true;
+	}
+
+	public void SetFirstEntry(bool value)
+	{
+		if (IsInRecallMode())
+		{
+			QuestReviewRecallLocalState orCreateRecallLocalState = GetOrCreateRecallLocalState();
+			orCreateRecallLocalState.MainViewEntryAnim = value;
+			SaveRecallLocalState(orCreateRecallLocalState);
+		}
+		else
+		{
+			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewMainViewEntryAnim, value);
+		}
 	}
 
 	public void UpdateAllQuestReviewEntryData(IEnumerable<QuestReviewEntryInfo> dataList)

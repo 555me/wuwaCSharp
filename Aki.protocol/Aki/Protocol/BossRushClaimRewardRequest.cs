@@ -11,15 +11,15 @@ public sealed class BossRushClaimRewardRequest : IMessage<BossRushClaimRewardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
-	public const int RewardIdFieldNumber = 14;
+	public const int RewardIdFieldNumber = 15;
 
 	private int rewardId_;
 
-	public const int RewardTypeFieldNumber = 3;
+	public const int RewardTypeFieldNumber = 14;
 
 	private BossRushRewardType rewardType_;
 
@@ -178,19 +178,19 @@ public sealed class BossRushClaimRewardRequest : IMessage<BossRushClaimRewardReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RewardType != BossRushRewardType.Level)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)RewardType);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
+		}
+		if (RewardType != BossRushRewardType.Level)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)RewardType);
 		}
 		if (RewardId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(RewardId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class BossRushClaimRewardRequest : IMessage<BossRushClaimRewardReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				RewardType = (BossRushRewardType)input.ReadEnum();
-				break;
-			case 104u:
+			case 64u:
 				ActivityId = input.ReadInt32();
 				break;
 			case 112u:
+				RewardType = (BossRushRewardType)input.ReadEnum();
+				break;
+			case 120u:
 				RewardId = input.ReadInt32();
 				break;
 			}

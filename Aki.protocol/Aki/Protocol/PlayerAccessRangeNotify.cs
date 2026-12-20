@@ -11,11 +11,11 @@ public sealed class PlayerAccessRangeNotify : IMessage<PlayerAccessRangeNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RangeEntiyIdFieldNumber = 6;
+	public const int RangeEntiyIdFieldNumber = 1;
 
 	private long rangeEntiyId_;
 
-	public const int AccessPlayerIdFieldNumber = 12;
+	public const int AccessPlayerIdFieldNumber = 14;
 
 	private int accessPlayerId_;
 
@@ -180,7 +180,7 @@ public sealed class PlayerAccessRangeNotify : IMessage<PlayerAccessRangeNotify>,
 	{
 		if (RangeEntiyId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(RangeEntiyId);
 		}
 		if (AccessRangeType != AccessRangeType.RangeEnter)
@@ -190,7 +190,7 @@ public sealed class PlayerAccessRangeNotify : IMessage<PlayerAccessRangeNotify>,
 		}
 		if (AccessPlayerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(AccessPlayerId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class PlayerAccessRangeNotify : IMessage<PlayerAccessRangeNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 8u:
 				RangeEntiyId = input.ReadInt64();
 				break;
 			case 88u:
 				AccessRangeType = (AccessRangeType)input.ReadEnum();
 				break;
-			case 96u:
+			case 112u:
 				AccessPlayerId = input.ReadInt32();
 				break;
 			}

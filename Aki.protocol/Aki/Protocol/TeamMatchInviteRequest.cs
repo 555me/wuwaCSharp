@@ -11,7 +11,7 @@ public sealed class TeamMatchInviteRequest : IMessage<TeamMatchInviteRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 15;
+	public const int InstIdFieldNumber = 4;
 
 	private int instId_;
 
@@ -126,7 +126,7 @@ public sealed class TeamMatchInviteRequest : IMessage<TeamMatchInviteRequest>, I
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TeamMatchInviteRequest : IMessage<TeamMatchInviteRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

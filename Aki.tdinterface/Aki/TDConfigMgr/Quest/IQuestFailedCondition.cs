@@ -71,6 +71,10 @@ public class IQuestFailedCondition
 
 	private bool _RecallVehicleInited;
 
+	private IExternalNotifyFailureSurfingActivityGiveUp _ExternalNotifyFailureCache;
+
+	private bool _ExternalNotifyFailureInited;
+
 	public virtual ITimerConfig? Timer
 	{
 		get
@@ -200,6 +204,22 @@ public class IQuestFailedCondition
 		set
 		{
 			GetOrCreatePoco().IsTeamDeathFailure = value;
+		}
+	}
+
+	public virtual bool? IsDisconnectFailure
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.IsDisconnectFailure;
+			}
+			return PocoInterface?.IsDisconnectFailure;
+		}
+		set
+		{
+			GetOrCreatePoco().IsDisconnectFailure = value;
 		}
 	}
 
@@ -605,6 +625,48 @@ public class IQuestFailedCondition
 		}
 	}
 
+	public virtual bool? SwitchHardBattleMode
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.SwitchHardBattleMode;
+			}
+			return PocoInterface?.SwitchHardBattleMode;
+		}
+		set
+		{
+			GetOrCreatePoco().SwitchHardBattleMode = value;
+		}
+	}
+
+	public virtual IExternalNotifyFailureSurfingActivityGiveUp? ExternalNotifyFailure
+	{
+		get
+		{
+			if (_ExternalNotifyFailureInited)
+			{
+				return _ExternalNotifyFailureCache;
+			}
+			_ExternalNotifyFailureInited = true;
+			if (FbInstance != null)
+			{
+				_ExternalNotifyFailureCache = IExternalNotifyFailureSurfingActivityGiveUp.Create(FbInstance.ExternalNotifyFailure);
+			}
+			else
+			{
+				_ExternalNotifyFailureCache = PocoInterface?.ExternalNotifyFailure;
+			}
+			return _ExternalNotifyFailureCache;
+		}
+		set
+		{
+			GetOrCreatePoco().ExternalNotifyFailure = value;
+			_ExternalNotifyFailureInited = false;
+		}
+	}
+
 	public virtual string? EdTidGiveUpText
 	{
 		get
@@ -641,7 +703,7 @@ public class IQuestFailedCondition
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IQuestFailedCondition 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IQuestFailedCondition_SetValue());
 	}
@@ -681,6 +743,7 @@ public class IQuestFailedCondition
 			TidGiveUpConfirmText = TidGiveUpConfirmText,
 			IsTransferFailure = IsTransferFailure,
 			IsTeamDeathFailure = IsTeamDeathFailure,
+			IsDisconnectFailure = IsDisconnectFailure,
 			IsNonAiTeamDeathFailure = IsNonAiTeamDeathFailure,
 			IsLeaveDungeonFailure = IsLeaveDungeonFailure,
 			CheckDungeonFailure = CheckDungeonFailure,
@@ -698,6 +761,8 @@ public class IQuestFailedCondition
 			CompareVar = CompareVar,
 			RecallVehicle = RecallVehicle,
 			SwitchGameDifficulty = SwitchGameDifficulty,
+			SwitchHardBattleMode = SwitchHardBattleMode,
+			ExternalNotifyFailure = ExternalNotifyFailure,
 			EdTidGiveUpText = EdTidGiveUpText,
 			EdTidGiveUpConfirmText = EdTidGiveUpConfirmText
 		};

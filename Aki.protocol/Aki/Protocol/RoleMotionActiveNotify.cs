@@ -11,7 +11,7 @@ public sealed class RoleMotionActiveNotify : IMessage<RoleMotionActiveNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleMotionInfoFieldNumber = 5;
+	public const int RoleMotionInfoFieldNumber = 11;
 
 	private RoleMotion roleMotionInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RoleMotionActiveNotify : IMessage<RoleMotionActiveNotify>, I
 	{
 		if (roleMotionInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)RoleMotionInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoleMotionActiveNotify : IMessage<RoleMotionActiveNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

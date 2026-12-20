@@ -1,9 +1,9 @@
 using System.Collections.Generic;
+using Aki.Game.LevelGamePlay.SceneInteract;
+using Aki.Game.LevelGamePlay.SceneInteract.Point;
+using Aki.Game.LevelGamePlay.SceneInteractExplore;
+using Aki.Game.LevelGamePlay.SceneInteractExplorePlaced;
 using Aki.TDConfigMgr.Component;
-using CSharpScript.Game.LevelGamePlay.SceneInteract;
-using CSharpScript.Game.LevelGamePlay.SceneInteract.Point;
-using CSharpScript.Game.LevelGamePlay.SceneInteractExplore;
-using CSharpScript.Game.LevelGamePlay.SceneInteractExplorePlaced;
 
 namespace CSharpScript.Game.NewWorld.SceneItem.Common.Component;
 

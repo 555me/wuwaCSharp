@@ -20,7 +20,7 @@ public class LevelEventTriggerGamepadShake(int id) : LevelEventBase(id)
 		TriggerGamepadShake val = (TriggerGamepadShake)(object)((inParams is TriggerGamepadShake) ? inParams : null);
 		if (val == null || StringUtils.IsBlank(val.KuroForceFeedbackEffect))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，参数错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，参数错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GamepadController.Instance.TriggerGamepadShakeEvent(new IGamepadShakeOptions

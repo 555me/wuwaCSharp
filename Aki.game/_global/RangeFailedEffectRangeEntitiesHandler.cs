@@ -335,7 +335,7 @@ public class RangeFailedEffectRangeEntitiesHandler : RangeFailedEffectHandler
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("context", _003C_003E8__1.context);
 					buffer[1] = ("shape", shape);
-					instance.ErrorWithStack((ELogModule)154, (ELogAuthor)73, "WaitVolumeAndSpawnEffectThenSetParam执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+					instance.ErrorWithStack((ELogModule)157, (ELogAuthor)73, "WaitVolumeAndSpawnEffectThenSetParam执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			catch (Exception exception)
@@ -451,19 +451,19 @@ public class RangeFailedEffectRangeEntitiesHandler : RangeFailedEffectHandler
 			IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(rangeEntity);
 			if (completeEntityData == null)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 本地无法找到实体数据", new ReadOnlySpan<(string, object)>(("rangeEntityPbDataId", (object)rangeEntity)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 本地无法找到实体数据", new ReadOnlySpan<(string, object)>(("rangeEntityPbDataId", (object)rangeEntity)));
 				break;
 			}
 			SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)98);
 			if (component == null)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 无法找到样条组件配置", new ReadOnlySpan<(string, object)>(("rangeEntityPbDataId", (object)rangeEntity)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 无法找到样条组件配置", new ReadOnlySpan<(string, object)>(("rangeEntityPbDataId", (object)rangeEntity)));
 				break;
 			}
 			RangeComponent component2 = TdUtils.GetComponent<RangeComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)95);
 			if (component2 == null)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 无法找到范围组件配置", new ReadOnlySpan<(string, object)>(("rangeEntityPbDataId", (object)rangeEntity)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 无法找到范围组件配置", new ReadOnlySpan<(string, object)>(("rangeEntityPbDataId", (object)rangeEntity)));
 				break;
 			}
 			if ((int)component2.Shape.Type == 6)
@@ -477,7 +477,7 @@ public class RangeFailedEffectRangeEntitiesHandler : RangeFailedEffectHandler
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ESplineType", component.Option.Type);
 				buffer[1] = ("rangeEntityPbDataId", rangeEntity);
-				instance.Error((ELogModule)154, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 配置的样条类型未支持", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)157, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 配置的样条类型未支持", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -485,7 +485,7 @@ public class RangeFailedEffectRangeEntitiesHandler : RangeFailedEffectHandler
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("shape.Type", component2.Shape.Type);
 				buffer2[1] = ("rangeEntityPbDataId", rangeEntity);
-				instance2.Error((ELogModule)154, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 配置的Range未支持", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)157, (ELogAuthor)73, "[RangeFailedEffectRangeEntitiesHandler.ExecuteProcessing] 配置的Range未支持", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 	}

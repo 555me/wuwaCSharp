@@ -11,7 +11,7 @@ public sealed class RhythmChangePartnerRoleRequest : IMessage<RhythmChangePartne
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RhythmRoleIdFieldNumber = 6;
+	public const int RhythmRoleIdFieldNumber = 5;
 
 	private int rhythmRoleId_;
 
@@ -126,7 +126,7 @@ public sealed class RhythmChangePartnerRoleRequest : IMessage<RhythmChangePartne
 	{
 		if (RhythmRoleId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(RhythmRoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RhythmChangePartnerRoleRequest : IMessage<RhythmChangePartne
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

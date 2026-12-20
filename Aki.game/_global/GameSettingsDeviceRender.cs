@@ -143,7 +143,7 @@ public class GameSettingsDeviceRender : Singleton
 				IReadOnlyList<DeviceRenderFeature> deviceRenderFeatureConfigListByDeviceId = GameSettingsConfig.Instance.GetDeviceRenderFeatureConfigListByDeviceId((int)DeviceType);
 				if (deviceRenderFeatureConfigListByDeviceId == null)
 				{
-					Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "当前机型未定义RenderFeature", new ReadOnlySpan<(string, object)>(("deviceType", (object)DeviceType.ToString())));
+					Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "当前机型未定义RenderFeature", new ReadOnlySpan<(string, object)>(("deviceType", (object)DeviceType.ToString())));
 					return null;
 				}
 				DeviceRenderFeatureCfgMapInternal = new Dictionary<int, DeviceRenderFeature>();
@@ -168,7 +168,7 @@ public class GameSettingsDeviceRender : Singleton
 				IReadOnlyList<DeviceRenderFeature> deviceRenderFeatureConfigListByDeviceId = GameSettingsConfig.Instance.GetDeviceRenderFeatureConfigListByDeviceId((int)DeviceType);
 				if (deviceRenderFeatureConfigListByDeviceId == null)
 				{
-					Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "当前机型未定义RenderFeature", new ReadOnlySpan<(string, object)>(("deviceType", (object)DeviceType.ToString())));
+					Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "当前机型未定义RenderFeature", new ReadOnlySpan<(string, object)>(("deviceType", (object)DeviceType.ToString())));
 					return null;
 				}
 				foreach (DeviceRenderFeature item in deviceRenderFeatureConfigListByDeviceId)
@@ -209,6 +209,8 @@ public class GameSettingsDeviceRender : Singleton
 
 	public float FrameSeconds => FrameSecondsInternal;
 
+	public bool IsFrameRateTemporaryLocked => FrameRateTemploary > 0;
+
 	public static GameSettingsDeviceRender Instance
 	{
 		get
@@ -247,10 +249,10 @@ public class GameSettingsDeviceRender : Singleton
 	public void InitializeBaseInfo()
 	{
 		//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_054e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0554: Expected I4, but got Unknown
-		//IL_07ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0559: Unknown result type (might be due to invalid IL or missing references)
+		//IL_055f: Expected I4, but got Unknown
+		//IL_07c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07ca: Unknown result type (might be due to invalid IL or missing references)
 		DevicePhysicalGbRam = UKuroRenderingRuntimeBPPluginBPLibrary.GetPhysicalGBRam();
 		DeviceVideoGbRam = ((UKuroStaticLibrary.GetVideoMemoryGB() > 0) ? (UKuroStaticLibrary.GetVideoMemoryGB() + 1) : 0);
 		VendorName = UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIVendorName();
@@ -351,7 +353,7 @@ public class GameSettingsDeviceRender : Singleton
 			{
 				DeviceType = EGameDeviceType.ANDROID_LOW;
 			}
-			if (!IsHuaweiAndroid() && !IsMaliNewSocOrXclipseOrPowerVR())
+			if (!IsHuaweiAndroid() && !IsMaliNewSocOrXclipseOrPowerVR() && IsVulkanRHI() == 0)
 			{
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.HZBOcclusion 2", (APlayerController)null);
 			}
@@ -469,7 +471,14 @@ public class GameSettingsDeviceRender : Singleton
 	{
 		string pattern = "(\\d{1,2})-(\\d{1,2})-(\\d{4})";
 		Match match = Regex.Match(DriverDate, pattern);
-		if (match.Success && int.Parse(match.Groups[3].Value) < 2023)
+		if (IsNvidiaGPU() && GetRTXSeriesNumber(DeviceName) >= 3000)
+		{
+			if (match.Success && new DateTime(int.Parse(match.Groups[3].Value), int.Parse(match.Groups[1].Value), int.Parse(match.Groups[2].Value)) < DateTimeOffset.FromUnixTimeMilliseconds((long)TimeUtil.Instance.GetServerTimeStamp()).LocalDateTime.AddMonths(-6))
+			{
+				return true;
+			}
+		}
+		else if (match.Success && int.Parse(match.Groups[3].Value) < 2023)
 		{
 			return true;
 		}
@@ -563,6 +572,7 @@ public class GameSettingsDeviceRender : Singleton
 			QualityRange = EGameQualityRange.One2Three;
 			break;
 		case EGameDeviceType.PS:
+		case EGameDeviceType.XBox:
 			QualityRange = EGameQualityRange.Zero2One;
 			break;
 		case EGameDeviceType.CLOUD_GAME:
@@ -577,7 +587,6 @@ public class GameSettingsDeviceRender : Singleton
 		case EGameDeviceType.ANDROID_LOW:
 		case EGameDeviceType.IOS_LOWEST:
 		case EGameDeviceType.IOS_LOW:
-		case EGameDeviceType.XBox:
 			break;
 		}
 	}
@@ -839,7 +848,7 @@ public class GameSettingsDeviceRender : Singleton
 			IReadOnlyList<DeviceRenderFeature> deviceRenderFeatureConfigListByDeviceId = GameSettingsConfig.Instance.GetDeviceRenderFeatureConfigListByDeviceId((int)DeviceType);
 			if (deviceRenderFeatureConfigListByDeviceId == null || deviceRenderFeatureConfigListByDeviceId.Count == 0)
 			{
-				Log.Instance.Error((ELogModule)247, (ELogAuthor)120, "渲染距离机型配置查询失败或无配置行", new ReadOnlySpan<(string, object)>(("deviceType", (object)DeviceType.ToString())));
+				Log.Instance.Error((ELogModule)250, (ELogAuthor)126, "渲染距离机型配置查询失败或无配置行", new ReadOnlySpan<(string, object)>(("deviceType", (object)DeviceType.ToString())));
 				return null;
 			}
 			List<DeviceRenderFeature> list = new List<DeviceRenderFeature>(deviceRenderFeatureConfigListByDeviceId);
@@ -1336,6 +1345,20 @@ public class GameSettingsDeviceRender : Singleton
 		return UKismetSystemLibrary.GetConsoleVariableIntValue("r.NGX.Enable") == 1;
 	}
 
+	public static bool IsDlssBlueprintModuleLoaded()
+	{
+		return UKuroStaticLibrary.IsModuleLoaded("DLSSBlueprint");
+	}
+
+	public bool IsStreamlineDlssgPluginLoaded()
+	{
+		if (UKuroStaticLibrary.IsModuleLoaded("StreamlineDLSSGBlueprint"))
+		{
+			return IsNvidiaStreamlinePluginLoaded();
+		}
+		return false;
+	}
+
 	public bool IsDlssGpuDevice()
 	{
 		if (string.IsNullOrEmpty(VendorName))
@@ -1511,7 +1534,7 @@ public class GameSettingsDeviceRender : Singleton
 			Log.Instance.Error((ELogModule)24, (ELogAuthor)41, "GameSettingsManager尚未初始化", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
-		if (!IsNvidiaDlssPluginLoaded() || !IsNvidiaStreamlinePluginLoaded())
+		if (!IsNvidiaDlssPluginLoaded() || !IsStreamlineDlssgPluginLoaded())
 		{
 			Log.Instance.Error((ELogModule)24, (ELogAuthor)74, "DlSS or Streamline尚未加载", default(ReadOnlySpan<(string, object)>));
 			return false;
@@ -1521,7 +1544,7 @@ public class GameSettingsDeviceRender : Singleton
 
 	public bool IsDlssSupported()
 	{
-		if (IsNvidiaDlssPluginLoaded())
+		if (IsDlssBlueprintModuleLoaded() && IsNvidiaDlssPluginLoaded())
 		{
 			return UDLSSLibrary.IsDLSSSupported();
 		}
@@ -1697,8 +1720,8 @@ public class GameSettingsDeviceRender : Singleton
 
 	public List<FIntPoint> GetResolutionList()
 	{
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
@@ -1718,7 +1741,7 @@ public class GameSettingsDeviceRender : Singleton
 			if (list.Count == 0)
 			{
 				list.Add(UGameUserSettings.GetGameUserSettings().GetDesktopResolution());
-				Log.Instance.Warn((ELogModule)126, (ELogAuthor)41, "获取分辨率列表失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)129, (ELogAuthor)41, "获取分辨率列表失败", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -1846,17 +1869,17 @@ public class GameSettingsDeviceRender : Singleton
 		//IL_000c: Invalid comparison between Unknown and I4
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Invalid comparison between Unknown and I4
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Invalid comparison between Unknown and I4
-		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0173: Invalid comparison between Unknown and I4
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Invalid comparison between Unknown and I4
+		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0170: Invalid comparison between Unknown and I4
 		if ((int)Info.Instance.PlatformType == 9)
 		{
 			return 0;
 		}
 		if ((int)Info.Instance.PlatformType == 1)
 		{
-			if (Array.IndexOf(GameSettingsDeviceRenderDefine.FrameRateListIos, frameRate) >= 0)
+			if (NoLinq.Contains<int>(GameSettingsDeviceRenderDefine.FrameRateListIos, frameRate))
 			{
 				return Array.IndexOf(GameSettingsDeviceRenderDefine.FrameRateListIos, frameRate);
 			}
@@ -1864,16 +1887,16 @@ public class GameSettingsDeviceRender : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("frameRate", frameRate.ToString());
 			buffer[1] = ("list", string.Join(",", GameSettingsDeviceRenderDefine.FrameRateListIos));
-			instance.Error((ELogModule)247, (ELogAuthor)65, "[ios]当前帧数不在帧数列表中，返回0", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)250, (ELogAuthor)65, "[ios]当前帧数不在帧数列表中，返回0", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		if ((int)Info.Instance.PlatformType == 2)
 		{
-			if (Array.IndexOf(FrameRateListAndroid, frameRate) >= 0)
+			if (NoLinq.Contains<int>(FrameRateListAndroid, frameRate))
 			{
 				return Array.IndexOf(FrameRateListAndroid, frameRate);
 			}
-			if (frameRate >= 40 && frameRate <= 45 && Array.IndexOf(FrameRateListAndroid, 40) >= 0)
+			if (frameRate >= 40 && frameRate <= 45 && NoLinq.Contains<int>(FrameRateListAndroid, 40))
 			{
 				return Array.IndexOf(FrameRateListAndroid, 40);
 			}
@@ -1881,12 +1904,12 @@ public class GameSettingsDeviceRender : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("frameRate", frameRate.ToString());
 			buffer2[1] = ("list", string.Join(",", FrameRateListAndroid));
-			instance2.Error((ELogModule)247, (ELogAuthor)65, "[android]当前帧数不在帧数列表中，返回0", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)250, (ELogAuthor)65, "[android]当前帧数不在帧数列表中，返回0", (ReadOnlySpan<(string, object)>)buffer2);
 			return 0;
 		}
 		if ((int)Info.Instance.PlatformType == 10)
 		{
-			if (Array.IndexOf(GameSettingsDeviceRenderDefine.FrameRateListOpenHarmony, frameRate) >= 0)
+			if (NoLinq.Contains<int>(GameSettingsDeviceRenderDefine.FrameRateListOpenHarmony, frameRate))
 			{
 				return Array.IndexOf(GameSettingsDeviceRenderDefine.FrameRateListOpenHarmony, frameRate);
 			}
@@ -1894,10 +1917,10 @@ public class GameSettingsDeviceRender : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("frameRate", frameRate.ToString());
 			buffer3[1] = ("list", string.Join(",", GameSettingsDeviceRenderDefine.FrameRateListOpenHarmony));
-			instance3.Error((ELogModule)247, (ELogAuthor)65, "[openharmony]当前帧数不在帧数列表中，返回0", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)250, (ELogAuthor)65, "[openharmony]当前帧数不在帧数列表中，返回0", (ReadOnlySpan<(string, object)>)buffer3);
 			return 0;
 		}
-		if (Array.IndexOf(GameSettingsDeviceRenderDefine.FrameRateListPc, frameRate) >= 0)
+		if (NoLinq.Contains<int>(GameSettingsDeviceRenderDefine.FrameRateListPc, frameRate))
 		{
 			return Array.IndexOf(GameSettingsDeviceRenderDefine.FrameRateListPc, frameRate);
 		}
@@ -1905,7 +1928,7 @@ public class GameSettingsDeviceRender : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 		buffer4[0] = ("frameRate", frameRate.ToString());
 		buffer4[1] = ("list", string.Join(",", GameSettingsDeviceRenderDefine.FrameRateListAndroid));
-		instance4.Error((ELogModule)247, (ELogAuthor)65, "[pc]当前帧数不在帧数列表中，返回0", (ReadOnlySpan<(string, object)>)buffer4);
+		instance4.Error((ELogModule)250, (ELogAuthor)65, "[pc]当前帧数不在帧数列表中，返回0", (ReadOnlySpan<(string, object)>)buffer4);
 		return 0;
 	}
 
@@ -1945,6 +1968,10 @@ public class GameSettingsDeviceRender : Singleton
 
 	public void ApplyDLSSG(int value)
 	{
+		if (!IsStreamlineDlssgPluginLoaded())
+		{
+			return;
+		}
 		try
 		{
 			if (value == 0)
@@ -1991,18 +2018,25 @@ public class GameSettingsDeviceRender : Singleton
 
 	public void EnableDLSSG(int value)
 	{
+		if (!IsStreamlineDlssgPluginLoaded())
+		{
+			return;
+		}
 		DLSSGEnable = value != 0;
 		DLSSGMode = value;
 		SetDLSSGRetainResourcesWhenOff(DLSSGEnable);
-		if (value == 0)
+		if (UKuroStaticLibrary.IsModuleLoaded("StreamlineReflexBlueprint"))
 		{
-			UStreamlineLibraryReflex.SetReflexMode((EStreamlineReflexMode)0);
-			Log.Instance.Info((ELogModule)23, (ELogAuthor)48, "SetReflexMode 0", default(ReadOnlySpan<(string, object)>));
-		}
-		else
-		{
-			UStreamlineLibraryReflex.SetReflexMode((EStreamlineReflexMode)3);
-			Log.Instance.Info((ELogModule)23, (ELogAuthor)48, "SetReflexMode 3", default(ReadOnlySpan<(string, object)>));
+			if (value == 0)
+			{
+				UStreamlineLibraryReflex.SetReflexMode((EStreamlineReflexMode)0);
+				Log.Instance.Info((ELogModule)23, (ELogAuthor)48, "SetReflexMode 0", default(ReadOnlySpan<(string, object)>));
+			}
+			else
+			{
+				UStreamlineLibraryReflex.SetReflexMode((EStreamlineReflexMode)3);
+				Log.Instance.Info((ELogModule)23, (ELogAuthor)48, "SetReflexMode 3", default(ReadOnlySpan<(string, object)>));
+			}
 		}
 		ApplyUnlimitedFrameRate(DLSSGEnable);
 		if (DLSSGDisalbeTemporaryKeys.Count == 0)
@@ -2041,7 +2075,7 @@ public class GameSettingsDeviceRender : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", key);
 			buffer[1] = ("num", DLSSGDisalbeTemporaryKeys.Count.ToString());
-			instance.Info((ELogModule)48, (ELogAuthor)48, "disable DLSSG temploary", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)50, (ELogAuthor)48, "disable DLSSG temploary", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2058,7 +2092,7 @@ public class GameSettingsDeviceRender : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", key);
 			buffer[1] = ("num", DLSSGDisalbeTemporaryKeys.Count.ToString());
-			instance.Info((ELogModule)48, (ELogAuthor)48, "recover DLSSG", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)50, (ELogAuthor)48, "recover DLSSG", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2110,7 +2144,7 @@ public class GameSettingsDeviceRender : Singleton
 			buffer[0] = ("key", key);
 			buffer[1] = ("num", AFMEDisalbeTemporaryKeys.Count.ToString());
 			buffer[2] = ("ApplyAFME", flag.ToString());
-			instance.Info((ELogModule)48, (ELogAuthor)41, "disable AFME temploary", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)50, (ELogAuthor)41, "disable AFME temploary", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2129,7 +2163,7 @@ public class GameSettingsDeviceRender : Singleton
 			buffer[0] = ("key", key);
 			buffer[1] = ("num", AFMEDisalbeTemporaryKeys.Count.ToString());
 			buffer[2] = ("ApplyAFME", flag.ToString());
-			instance.Info((ELogModule)48, (ELogAuthor)41, "recover AFME", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)50, (ELogAuthor)41, "recover AFME", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2210,7 +2244,7 @@ public class GameSettingsDeviceRender : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", key);
 			buffer[1] = ("num", XefgDisableTemporaryKeys.Count.ToString());
-			instance.Info((ELogModule)48, (ELogAuthor)48, "disable Xefg temporary", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)50, (ELogAuthor)48, "disable Xefg temporary", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2228,7 +2262,7 @@ public class GameSettingsDeviceRender : Singleton
 			buffer[0] = ("key", key);
 			buffer[1] = ("value", XefgMode.ToString());
 			buffer[2] = ("num", XefgDisableTemporaryKeys.Count.ToString());
-			instance.Info((ELogModule)48, (ELogAuthor)48, "enable Xefg temporary", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)50, (ELogAuthor)48, "enable Xefg temporary", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2333,6 +2367,8 @@ public class GameSettingsDeviceRender : Singleton
 
 	public void ApplyFrameRate(int value)
 	{
+		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d1: Invalid comparison between Unknown and I4
 		int num = 0;
 		int num2 = 0;
 		if (value > 0)
@@ -2388,11 +2424,11 @@ public class GameSettingsDeviceRender : Singleton
 		{
 			num = 60;
 			num2 = 30;
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "节能插帧-锁定帧数为30", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "节能插帧-锁定帧数为30", default(ReadOnlySpan<(string, object)>));
 		}
 		UGameUserSettings gameUserSettings = UGameUserSettings.GetGameUserSettings();
 		gameUserSettings.SetFrameRateLimit((float)num2);
-		if (Info.Instance.IsAndroidPlatform() || Info.Instance.IsOpenHarmonyPlatform())
+		if (Info.Instance.IsAndroidPlatform() || Info.Instance.IsOpenHarmonyPlatform() || (int)Info.Instance.PlatformType == 1)
 		{
 			gameUserSettings.SetFramePace(num);
 		}

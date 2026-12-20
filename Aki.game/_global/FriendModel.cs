@@ -309,7 +309,7 @@ public class FriendModel : ModelBase
 	{
 		if (!LocalStorage.HasPlayerId())
 		{
-			Log.Instance.Warn((ELogModule)147, (ELogAuthor)91, "尚未获取到playerId，跳过好友申请本地缓存", new ReadOnlySpan<(string, object)>(("申请数", (object)MyFriendApplyList.Count)));
+			Log.Instance.Warn((ELogModule)150, (ELogAuthor)91, "尚未获取到playerId，跳过好友申请本地缓存", new ReadOnlySpan<(string, object)>(("申请数", (object)MyFriendApplyList.Count)));
 			return;
 		}
 		Dictionary<int, LocalFriendApplication> dictionary = new Dictionary<int, LocalFriendApplication>();
@@ -414,7 +414,7 @@ public class FriendModel : ModelBase
 			}
 			return MyFriends[friendId];
 		}
-		Log.Instance.Error((ELogModule)147, (ELogAuthor)28, "获取选中玩家时id不存在", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)150, (ELogAuthor)28, "获取选中玩家时id不存在", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
@@ -553,7 +553,7 @@ public class FriendModel : ModelBase
 			{
 				return GetRecentlyTeamData(num.Value).PlayerData;
 			}
-			Log.Instance.Error((ELogModule)147, (ELogAuthor)28, "所属页签错误！", new ReadOnlySpan<(string, object)>(("页签filter", (object)FilterState)));
+			Log.Instance.Error((ELogModule)150, (ELogAuthor)28, "所属页签错误！", new ReadOnlySpan<(string, object)>(("页签filter", (object)FilterState)));
 			return null;
 		}
 		if (eUiViewName == EUiViewName.FriendSearchView)
@@ -572,7 +572,7 @@ public class FriendModel : ModelBase
 		{
 			return GetFriendById(num.Value);
 		}
-		Log.Instance.Error((ELogModule)147, (ELogAuthor)28, "当前展示View错误！", new ReadOnlySpan<(string, object)>(("view名", (object)eUiViewName)));
+		Log.Instance.Error((ELogModule)150, (ELogAuthor)28, "当前展示View错误！", new ReadOnlySpan<(string, object)>(("view名", (object)eUiViewName)));
 		return null;
 	}
 

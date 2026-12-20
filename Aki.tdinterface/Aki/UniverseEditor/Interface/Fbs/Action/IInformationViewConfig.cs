@@ -34,11 +34,6 @@ public struct IInformationViewConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInformationViewConfig GetRootAsIInformationViewConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIInformationViewConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IInformationViewConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInformationViewConfig> CreateIInformationViewConfig(FlatBufferBuilder builder, int InfoDisplayGroup = 0, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddInfoDisplayGroup(builder, InfoDisplayGroup);
-		AddNullMask(builder, NullMask);
-		return EndIInformationViewConfig(builder);
-	}
-
-	public static void StartIInformationViewConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddInfoDisplayGroup(FlatBufferBuilder builder, int infoDisplayGroup)
-	{
-		builder.AddInt(0, infoDisplayGroup, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IInformationViewConfig> EndIInformationViewConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInformationViewConfig>(builder.EndTable());
-	}
-
-	public IInformationViewConfigT UnPack()
-	{
-		IInformationViewConfigT informationViewConfigT = new IInformationViewConfigT();
-		UnPackTo(informationViewConfigT);
-		return informationViewConfigT;
-	}
-
-	public void UnPackTo(IInformationViewConfigT _o)
-	{
-		_o.InfoDisplayGroup = InfoDisplayGroup;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IInformationViewConfig> Pack(FlatBufferBuilder builder, IInformationViewConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInformationViewConfig(builder, _o.InfoDisplayGroup, _o.NullMask);
 	}
 }

@@ -431,7 +431,7 @@ public class PlayerElementalCasketComponent : EntityComponent
 		Nullable coreTransform = foundationComponent.GetCoreTransform();
 		if (!coreTransform.HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "底座交互物位置获取失败", new ReadOnlySpan<(string, object)>(("底座", (object)entityByPbDataId.CreatureDataId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "底座交互物位置获取失败", new ReadOnlySpan<(string, object)>(("底座", (object)entityByPbDataId.CreatureDataId)));
 			return;
 		}
 		ElementalCoreState = initState;

@@ -15,7 +15,7 @@ public sealed class ExploreScoreRewardRequest : IMessage<ExploreScoreRewardReque
 
 	private int areaId_;
 
-	public const int ExploreProgressFieldNumber = 15;
+	public const int ExploreProgressFieldNumber = 9;
 
 	private int exploreProgress_;
 
@@ -151,15 +151,15 @@ public sealed class ExploreScoreRewardRequest : IMessage<ExploreScoreRewardReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ExploreProgress != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(ExploreProgress);
+		}
 		if (AreaId != 0)
 		{
 			output.WriteRawTag((byte)104);
 			output.WriteInt32(AreaId);
-		}
-		if (ExploreProgress != 0)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(ExploreProgress);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ExploreScoreRewardRequest : IMessage<ExploreScoreRewardReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 72u:
+				ExploreProgress = input.ReadInt32();
+				break;
 			case 104u:
 				AreaId = input.ReadInt32();
-				break;
-			case 120u:
-				ExploreProgress = input.ReadInt32();
 				break;
 			}
 		}

@@ -454,7 +454,7 @@ public class RoverlikeMainView : UiViewBase
 		{
 			if (!success)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)100, "RoverlikeMainView 续档进入失败", new ReadOnlySpan<(string, object)>(("InstId", (object)saveInsId)));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)100, "RoverlikeMainView 续档进入失败", new ReadOnlySpan<(string, object)>(("InstId", (object)saveInsId)));
 			}
 		});
 	}
@@ -464,7 +464,7 @@ public class RoverlikeMainView : UiViewBase
 		int? currentActivityId = RoverlikeActivityController.Instance.GetCurrentActivityId();
 		if (!currentActivityId.HasValue || currentActivityId == 0)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)100, "RoverlikeMainView 存档结算失败:无活动Id", new ReadOnlySpan<(string, object)>(("InstId", (object)saveInsId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)100, "RoverlikeMainView 存档结算失败:无活动Id", new ReadOnlySpan<(string, object)>(("InstId", (object)saveInsId)));
 			return;
 		}
 		RoverlikeController.Instance.RoverRogueResultRequest(currentActivityId.Value, saveInsId, (bool success) =>

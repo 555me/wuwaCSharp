@@ -8,7 +8,7 @@ public class SolarSchoolShopAction : SolarSchoolActionBase
 	{
 		if (!SolarSchoolGamePlayModel.Instance.TryOpenAvailableShop())
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 当前没有可用商店", new ReadOnlySpan<(string, object)>(("actionId", (object)ActionId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 当前没有可用商店", new ReadOnlySpan<(string, object)>(("actionId", (object)ActionId)));
 			MarkFailed();
 		}
 		else

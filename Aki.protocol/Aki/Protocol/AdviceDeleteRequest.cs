@@ -11,7 +11,7 @@ public sealed class AdviceDeleteRequest : IMessage<AdviceDeleteRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 4;
+	public const int IdFieldNumber = 12;
 
 	private long id_;
 
@@ -126,7 +126,7 @@ public sealed class AdviceDeleteRequest : IMessage<AdviceDeleteRequest>, IMessag
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AdviceDeleteRequest : IMessage<AdviceDeleteRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

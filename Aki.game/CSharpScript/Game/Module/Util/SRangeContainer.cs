@@ -50,7 +50,7 @@ public class SRangeContainer
 		RangeComponent component = TdUtils.GetComponent<RangeComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)95);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)73, $"[RangeCheck] MakeRange 但是 entityPbId:{entityId}, 没有RangeComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)73, $"[RangeCheck] MakeRange 但是 entityPbId:{entityId}, 没有RangeComponent", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		RangeComponentShape = component.Shape;

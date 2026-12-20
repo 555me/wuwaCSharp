@@ -6,5 +6,6 @@ public enum EBossStateAreaType
 	MergeHeadState,
 	MotorcycleControlTop,
 	TowerMergeHeadState,
+	MechaMusicPlayer,
 	Max
 }

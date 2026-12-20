@@ -406,7 +406,7 @@ public class TrapDefenseBuildingDevelopItemData
 				ref(string, object) reference = ref buffer[1];
 				value = buildingTypeConfig.Value;
 				reference = ("模板ID", value.TemplateId);
-				instance.Error((ELogModule)172, (ELogAuthor)78, "无法获得Buff模板", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)175, (ELogAuthor)78, "无法获得Buff模板", (ReadOnlySpan<(string, object)>)buffer);
 				return AttrItems;
 			}
 			KSCBaseProperty valueOrDefault = buffData.GetValueOrDefault();
@@ -417,7 +417,7 @@ public class TrapDefenseBuildingDevelopItemData
 				Nullable attrShow = TrapDefenseConfig.Instance.GetAttrShow(item5);
 				if (!attrShow.HasValue)
 				{
-					Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "缺少属性字段配置", new ReadOnlySpan<(string, object)>(("属性ID", (object)item5)));
+					Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "缺少属性字段配置", new ReadOnlySpan<(string, object)>(("属性ID", (object)item5)));
 					continue;
 				}
 				value3 = attrShow.Value;
@@ -452,7 +452,7 @@ public class TrapDefenseBuildingDevelopItemData
 			Dictionary<EKSC_AttrType, float> followerAttrsByProxy = KscUtil.GetFollowerAttrsByProxy(Id);
 			if (followerAttrsByProxy == null)
 			{
-				Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "无法读取辅助机属性", new ReadOnlySpan<(string, object)>(("AttrID", (object)Id)));
+				Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "无法读取辅助机属性", new ReadOnlySpan<(string, object)>(("AttrID", (object)Id)));
 				return AttrItems;
 			}
 			TrapDefenseAuxiliaryType value4 = auxiliaryTypeConfig.Value;
@@ -461,12 +461,12 @@ public class TrapDefenseBuildingDevelopItemData
 				Nullable attrShow2 = TrapDefenseConfig.Instance.GetAttrShow(item6);
 				if (!attrShow2.HasValue)
 				{
-					Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "数据库未找到属性键", new ReadOnlySpan<(string, object)>(("AttrID", (object)item6)));
+					Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "数据库未找到属性键", new ReadOnlySpan<(string, object)>(("AttrID", (object)item6)));
 					continue;
 				}
 				if (!followerAttrsByProxy.TryGetValue((EKSC_AttrType)(byte)item6, out var _))
 				{
-					Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "属性值Map未找到键", new ReadOnlySpan<(string, object)>(("AttrID", (object)item6)));
+					Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "属性值Map未找到键", new ReadOnlySpan<(string, object)>(("AttrID", (object)item6)));
 					continue;
 				}
 				float num3 = followerAttrsByProxy[(EKSC_AttrType)(byte)item6];

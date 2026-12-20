@@ -35,7 +35,7 @@ public class GuaranteeActionRestorePlayerCameraAdjustment : GuaranteeActionBase,
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("subScreenKey", text);
 		buffer[1] = ("targetCamera", text2);
-		instance.Info((ELogModule)119, (ELogAuthor)58, "保底相机调整", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)122, (ELogAuthor)58, "保底相机调整", (ReadOnlySpan<(string, object)>)buffer);
 		CameraModelInstance separateCameraModel = CameraModel.Instance.GetSeparateCameraModel(text2);
 		if (separateCameraModel == null)
 		{
@@ -48,5 +48,10 @@ public class GuaranteeActionRestorePlayerCameraAdjustment : GuaranteeActionBase,
 		{
 			PanoramicController.Instance.EnterPanoramic(value: false, null);
 		}
+	}
+
+	protected override void OnUnregister(ActionParams? @params = null, GeneralContext? instigatorContext = null)
+	{
+		GeneralLogicTreeModel.Instance.AddGuaranteeActionsWhenLogicTreeRemove(EGuaranteeAction.RestorePlayerCameraAdjustment, @params, instigatorContext);
 	}
 }

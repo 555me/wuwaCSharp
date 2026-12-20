@@ -28,6 +28,8 @@ public class LogicDataShakeScreen : LogicDataBase, IUnrealUObject, IUnrealObject
 
 	private static int __PropertyOffset_OuterRadius;
 
+	private static int __PropertyOffset_AiControlEffective;
+
 	private static int __PropertyOffset_Shake;
 
 	private TSoftClassPtr<UMatineeCameraShake>? _Shake;
@@ -120,6 +122,19 @@ public class LogicDataShakeScreen : LogicDataBase, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_OuterRadius) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool AiControlEffective
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_AiControlEffective);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_AiControlEffective) = value;
 		}
 	}
 

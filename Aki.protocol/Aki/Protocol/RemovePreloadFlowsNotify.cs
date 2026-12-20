@@ -11,19 +11,19 @@ public sealed class RemovePreloadFlowsNotify : IMessage<RemovePreloadFlowsNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowIdFieldNumber = 13;
+	public const int FlowIdFieldNumber = 4;
 
 	private int flowId_;
 
-	public const int StateIdFieldNumber = 7;
+	public const int StateIdFieldNumber = 9;
 
 	private int stateId_;
 
-	public const int FlowListNameFieldNumber = 6;
+	public const int FlowListNameFieldNumber = 3;
 
 	private string flowListName_ = "";
 
-	public const int FlowGuidFieldNumber = 11;
+	public const int FlowGuidFieldNumber = 1;
 
 	private string flowGuid_ = "";
 
@@ -205,25 +205,25 @@ public sealed class RemovePreloadFlowsNotify : IMessage<RemovePreloadFlowsNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (FlowListName.Length != 0)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteString(FlowListName);
-		}
-		if (StateId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(StateId);
-		}
 		if (FlowGuid.Length != 0)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)10);
 			output.WriteString(FlowGuid);
+		}
+		if (FlowListName.Length != 0)
+		{
+			output.WriteRawTag((byte)26);
+			output.WriteString(FlowListName);
 		}
 		if (FlowId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(FlowId);
+		}
+		if (StateId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(StateId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RemovePreloadFlowsNotify : IMessage<RemovePreloadFlowsNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				FlowListName = input.ReadString();
-				break;
-			case 56u:
-				StateId = input.ReadInt32();
-				break;
-			case 90u:
+			case 10u:
 				FlowGuid = input.ReadString();
 				break;
-			case 104u:
+			case 26u:
+				FlowListName = input.ReadString();
+				break;
+			case 32u:
 				FlowId = input.ReadInt32();
+				break;
+			case 72u:
+				StateId = input.ReadInt32();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class RoleTowerStageRetryRequest : IMessage<RoleTowerStageRetryReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 4;
+	public const int ChallengeIdFieldNumber = 13;
 
 	private int challengeId_;
 
-	public const int SelectionFieldNumber = 1;
+	public const int SelectionFieldNumber = 7;
 
 	private RoleTowerPrepareSelection selection_;
 
@@ -153,12 +153,12 @@ public sealed class RoleTowerStageRetryRequest : IMessage<RoleTowerStageRetryReq
 	{
 		if (selection_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)Selection);
 		}
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ChallengeId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RoleTowerStageRetryRequest : IMessage<RoleTowerStageRetryReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 58u:
 				if (selection_ == null)
 				{
 					Selection = new RoleTowerPrepareSelection();
 				}
 				input.ReadMessage((IMessage)(object)Selection);
 				break;
-			case 32u:
+			case 104u:
 				ChallengeId = input.ReadInt32();
 				break;
 			}

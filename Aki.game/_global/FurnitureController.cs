@@ -327,7 +327,7 @@ public class FurnitureController : UiControllerBase
 							enumerator?.Dispose();
 						}
 					}
-					val3 = Net.Instance.CallAsync((ERequestMessageId)21389, (IMessage)(object)val, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)28828, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -355,7 +355,7 @@ public class FurnitureController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrCode, 25998);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrCode, 26143);
 					result = false;
 				}
 			}
@@ -1316,14 +1316,14 @@ public class FurnitureController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16024, (Action<IMessage, CallbackStatus>)OnUnlockAreaNotify);
-		Net.Instance.Register((ENotifyMessageId)29232, (Action<IMessage, CallbackStatus>)OnFurnitureUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)22848, (Action<IMessage, CallbackStatus>)OnUnlockAreaNotify);
+		Net.Instance.Register((ENotifyMessageId)17976, (Action<IMessage, CallbackStatus>)OnFurnitureUnlockNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16024);
-		Net.Instance.UnRegister((ENotifyMessageId)29232);
+		Net.Instance.UnRegister((ENotifyMessageId)22848);
+		Net.Instance.UnRegister((ENotifyMessageId)17976);
 	}
 
 	public void UpdateData(int protoHandleId, int mapId, AreaInfo[] areaInfos, int[] unlockFurnitureIds)

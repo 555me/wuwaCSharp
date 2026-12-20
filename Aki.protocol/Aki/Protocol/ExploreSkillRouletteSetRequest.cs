@@ -13,17 +13,17 @@ public sealed class ExploreSkillRouletteSetRequest : IMessage<ExploreSkillRoulet
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillRouletteFieldNumber = 6;
+	public const int SkillRouletteFieldNumber = 12;
 
 	private ExploreSkillRoulette skillRoulette_;
 
-	public const int RouletteTypeFieldNumber = 9;
+	public const int RouletteTypeFieldNumber = 3;
 
 	private RouletteType rouletteType_;
 
-	public const int SkillRoulettesFieldNumber = 3;
+	public const int SkillRoulettesFieldNumber = 2;
 
-	private static readonly FieldCodec<ExploreSkillRoulette> _repeated_skillRoulettes_codec = FieldCodec.ForMessage<ExploreSkillRoulette>(26u, ExploreSkillRoulette.Parser);
+	private static readonly FieldCodec<ExploreSkillRoulette> _repeated_skillRoulettes_codec = FieldCodec.ForMessage<ExploreSkillRoulette>(18u, ExploreSkillRoulette.Parser);
 
 	private readonly RepeatedField<ExploreSkillRoulette> skillRoulettes_ = new RepeatedField<ExploreSkillRoulette>();
 
@@ -170,15 +170,15 @@ public sealed class ExploreSkillRouletteSetRequest : IMessage<ExploreSkillRoulet
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		skillRoulettes_.WriteTo(ref output, _repeated_skillRoulettes_codec);
-		if (skillRoulette_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)SkillRoulette);
-		}
 		if (RouletteType != RouletteType.Explore)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)RouletteType);
+		}
+		if (skillRoulette_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)SkillRoulette);
 		}
 		if (_unknownFields != null)
 		{
@@ -250,18 +250,18 @@ public sealed class ExploreSkillRouletteSetRequest : IMessage<ExploreSkillRoulet
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 18u:
 				skillRoulettes_.AddEntriesFrom(ref input, _repeated_skillRoulettes_codec);
 				break;
-			case 50u:
+			case 24u:
+				RouletteType = (RouletteType)input.ReadEnum();
+				break;
+			case 98u:
 				if (skillRoulette_ == null)
 				{
 					SkillRoulette = new ExploreSkillRoulette();
 				}
 				input.ReadMessage((IMessage)(object)SkillRoulette);
-				break;
-			case 72u:
-				RouletteType = (RouletteType)input.ReadEnum();
 				break;
 			}
 		}

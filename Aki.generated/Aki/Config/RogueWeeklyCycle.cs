@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct RogueWeeklyCycle : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, long>? BattleBuffIdMapCache;
+	private Dictionary<int, long>? BattleBuffIdMapCache;
 
-	private FrozenDictionary<int, int>? BlackFlowerCostCache;
+	private Dictionary<int, int>? BlackFlowerCostCache;
 
-	private FrozenDictionary<int, int>? DiffCache;
+	private Dictionary<int, int>? DiffCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -636,7 +635,7 @@ public struct RogueWeeklyCycle : IFlatbufferObject
 	{
 		if (BattleBuffIdMapCache == null)
 		{
-			BattleBuffIdMapCache = BattleBuffIdMapIter().ToFrozenDictionary((DicIntLong54 kvp) => kvp.Key, (DicIntLong54 kvp) => kvp.Value);
+			BattleBuffIdMapCache = BattleBuffIdMapIter().ToDictionary((DicIntLong54 kvp) => kvp.Key, (DicIntLong54 kvp) => kvp.Value);
 		}
 	}
 
@@ -644,7 +643,7 @@ public struct RogueWeeklyCycle : IFlatbufferObject
 	{
 		if (BlackFlowerCostCache == null)
 		{
-			BlackFlowerCostCache = BlackFlowerCostIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BlackFlowerCostCache = BlackFlowerCostIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -652,25 +651,7 @@ public struct RogueWeeklyCycle : IFlatbufferObject
 	{
 		if (DiffCache == null)
 		{
-			DiffCache = DiffIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DiffCache = DiffIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, long> GetBattleBuffIdMapFrozenDict()
-	{
-		EnsureBattleBuffIdMapCacheIfNeeded();
-		return BattleBuffIdMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetBlackFlowerCostFrozenDict()
-	{
-		EnsureBlackFlowerCostCacheIfNeeded();
-		return BlackFlowerCostCache;
-	}
-
-	public FrozenDictionary<int, int> GetDiffFrozenDict()
-	{
-		EnsureDiffCacheIfNeeded();
-		return DiffCache;
 	}
 }

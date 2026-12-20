@@ -13,9 +13,9 @@ public sealed class QuestListNotify : IMessage<QuestListNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestsFieldNumber = 14;
+	public const int QuestsFieldNumber = 5;
 
-	private static readonly FieldCodec<QuestInfo> _repeated_quests_codec = FieldCodec.ForMessage<QuestInfo>(114u, QuestInfo.Parser);
+	private static readonly FieldCodec<QuestInfo> _repeated_quests_codec = FieldCodec.ForMessage<QuestInfo>(42u, QuestInfo.Parser);
 
 	private readonly RepeatedField<QuestInfo> quests_ = new RepeatedField<QuestInfo>();
 
@@ -160,7 +160,7 @@ public sealed class QuestListNotify : IMessage<QuestListNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

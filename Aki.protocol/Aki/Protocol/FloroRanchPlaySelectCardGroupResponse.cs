@@ -13,13 +13,13 @@ public sealed class FloroRanchPlaySelectCardGroupResponse : IMessage<FloroRanchP
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int NewPhantomsFieldNumber = 4;
+	public const int NewPhantomsFieldNumber = 5;
 
-	private static readonly FieldCodec<FloroRanchPlayUnit> _repeated_newPhantoms_codec = FieldCodec.ForMessage<FloroRanchPlayUnit>(34u, FloroRanchPlayUnit.Parser);
+	private static readonly FieldCodec<FloroRanchPlayUnit> _repeated_newPhantoms_codec = FieldCodec.ForMessage<FloroRanchPlayUnit>(42u, FloroRanchPlayUnit.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayUnit> newPhantoms_ = new RepeatedField<FloroRanchPlayUnit>();
 
@@ -145,7 +145,7 @@ public sealed class FloroRanchPlaySelectCardGroupResponse : IMessage<FloroRanchP
 		newPhantoms_.WriteTo(ref output, _repeated_newPhantoms_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class FloroRanchPlaySelectCardGroupResponse : IMessage<FloroRanchP
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 42u:
 				newPhantoms_.AddEntriesFrom(ref input, _repeated_newPhantoms_codec);
 				break;
-			case 112u:
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

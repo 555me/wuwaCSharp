@@ -13,17 +13,17 @@ public sealed class KurotatoRoleRecordNotify : IMessage<KurotatoRoleRecordNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int KurotatoRoleSaveStateFieldNumber = 4;
+	public const int KurotatoRoleSaveStateFieldNumber = 1;
 
 	private KurotatoRoleSaveState kurotatoRoleSaveState_;
 
-	public const int IsPopViewFieldNumber = 2;
+	public const int IsPopViewFieldNumber = 10;
 
 	private bool isPopView_;
 
-	public const int InstInfosFieldNumber = 1;
+	public const int InstInfosFieldNumber = 5;
 
-	private static readonly FieldCodec<KurotatoInstInfo> _repeated_instInfos_codec = FieldCodec.ForMessage<KurotatoInstInfo>(10u, KurotatoInstInfo.Parser);
+	private static readonly FieldCodec<KurotatoInstInfo> _repeated_instInfos_codec = FieldCodec.ForMessage<KurotatoInstInfo>(42u, KurotatoInstInfo.Parser);
 
 	private readonly RepeatedField<KurotatoInstInfo> instInfos_ = new RepeatedField<KurotatoInstInfo>();
 
@@ -169,16 +169,16 @@ public sealed class KurotatoRoleRecordNotify : IMessage<KurotatoRoleRecordNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (KurotatoRoleSaveState != KurotatoRoleSaveState.Undefine)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteEnum((int)KurotatoRoleSaveState);
+		}
 		instInfos_.WriteTo(ref output, _repeated_instInfos_codec);
 		if (IsPopView)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(IsPopView);
-		}
-		if (KurotatoRoleSaveState != KurotatoRoleSaveState.Undefine)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)KurotatoRoleSaveState);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class KurotatoRoleRecordNotify : IMessage<KurotatoRoleRecordNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 8u:
+				KurotatoRoleSaveState = (KurotatoRoleSaveState)input.ReadEnum();
+				break;
+			case 42u:
 				instInfos_.AddEntriesFrom(ref input, _repeated_instInfos_codec);
 				break;
-			case 16u:
+			case 80u:
 				IsPopView = input.ReadBool();
-				break;
-			case 32u:
-				KurotatoRoleSaveState = (KurotatoRoleSaveState)input.ReadEnum();
 				break;
 			}
 		}

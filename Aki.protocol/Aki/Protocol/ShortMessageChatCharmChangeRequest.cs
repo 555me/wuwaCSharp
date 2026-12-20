@@ -11,7 +11,7 @@ public sealed class ShortMessageChatCharmChangeRequest : IMessage<ShortMessageCh
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChatCharmIdFieldNumber = 10;
+	public const int ChatCharmIdFieldNumber = 7;
 
 	private int chatCharmId_;
 
@@ -126,7 +126,7 @@ public sealed class ShortMessageChatCharmChangeRequest : IMessage<ShortMessageCh
 	{
 		if (ChatCharmId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ChatCharmId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ShortMessageChatCharmChangeRequest : IMessage<ShortMessageCh
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

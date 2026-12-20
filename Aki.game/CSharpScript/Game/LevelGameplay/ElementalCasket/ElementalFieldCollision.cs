@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using CSharpScript.Game.LevelGamePlay.ElementalCasket.ElementalField;
 using UnrealEngine;
 using UnrealEngine.Extension;
@@ -135,7 +134,7 @@ public class ElementalFieldCollision
 						new ElementalFieldTarget
 						{
 							Detectable = value.Owner,
-							Shapes = value2.ToList()
+							Shapes = NoLinq.ToList<UObject>((IEnumerable<UObject>)value2)
 						}
 					});
 				}
@@ -218,14 +217,14 @@ public class ElementalFieldCollision
 		{
 			yield break;
 		}
-		foreach (var (entityHandle2, source) in value.Overlaps)
+		foreach (var (entityHandle2, hashSet2) in value.Overlaps)
 		{
 			if (entityHandle2.Valid)
 			{
 				yield return new ElementalFieldTarget
 				{
 					Detectable = entityHandle2,
-					Shapes = source.ToList()
+					Shapes = NoLinq.ToList<UObject>((IEnumerable<UObject>)hashSet2)
 				};
 			}
 		}
@@ -239,14 +238,14 @@ public class ElementalFieldCollision
 			{
 				continue;
 			}
-			foreach (var (entityHandle2, source) in entry.Overlaps)
+			foreach (var (entityHandle2, hashSet2) in entry.Overlaps)
 			{
 				if (entityHandle2.Id == detectableId && entityHandle2.Valid)
 				{
 					yield return (Detector: entry.Owner, Target: new ElementalFieldTarget
 					{
 						Detectable = entityHandle2,
-						Shapes = source.ToList()
+						Shapes = NoLinq.ToList<UObject>((IEnumerable<UObject>)hashSet2)
 					});
 				}
 			}
@@ -332,7 +331,7 @@ public class ElementalFieldCollision
 		}
 		if (dictionary.Count > 0)
 		{
-			OnEnter(owner, dictionary.Values.ToList());
+			OnEnter(owner, NoLinq.ToList<ElementalFieldTarget>((IEnumerable<ElementalFieldTarget>)dictionary.Values));
 		}
 	}
 
@@ -372,7 +371,7 @@ public class ElementalFieldCollision
 		}
 		if (dictionary.Count > 0 && owner.Valid)
 		{
-			OnLeave(owner, dictionary.Values.ToList());
+			OnLeave(owner, NoLinq.ToList<ElementalFieldTarget>((IEnumerable<ElementalFieldTarget>)dictionary.Values));
 		}
 	}
 

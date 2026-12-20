@@ -11,11 +11,11 @@ public sealed class ElementalAbilityUpdateNotify : IMessage<ElementalAbilityUpda
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIncIdFieldNumber = 3;
+	public const int EntityIncIdFieldNumber = 13;
 
 	private long entityIncId_;
 
-	public const int ElementalTypeFieldNumber = 5;
+	public const int ElementalTypeFieldNumber = 11;
 
 	private string elementalType_ = "";
 
@@ -151,15 +151,15 @@ public sealed class ElementalAbilityUpdateNotify : IMessage<ElementalAbilityUpda
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityIncId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(EntityIncId);
-		}
 		if (ElementalType.Length != 0)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)90);
 			output.WriteString(ElementalType);
+		}
+		if (EntityIncId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(EntityIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ElementalAbilityUpdateNotify : IMessage<ElementalAbilityUpda
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				EntityIncId = input.ReadInt64();
-				break;
-			case 42u:
+			case 90u:
 				ElementalType = input.ReadString();
+				break;
+			case 104u:
+				EntityIncId = input.ReadInt64();
 				break;
 			}
 		}

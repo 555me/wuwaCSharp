@@ -47,11 +47,6 @@ public struct ITripleScoreZone : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITripleScoreZone GetRootAsITripleScoreZone(ByteBuffer _bb)
 	{
 		return GetRootAsITripleScoreZone(_bb, default);
@@ -73,67 +68,5 @@ public struct ITripleScoreZone : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITripleScoreZone> CreateITripleScoreZone(FlatBufferBuilder builder, EDartboardZoneType Type = EDartboardZoneType.CenterBull, int Score = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddScore(builder, Score);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndITripleScoreZone(builder);
-	}
-
-	public static void StartITripleScoreZone(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartboardZoneType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddScore(FlatBufferBuilder builder, int score)
-	{
-		builder.AddInt(1, score, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ITripleScoreZone> EndITripleScoreZone(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITripleScoreZone>(builder.EndTable());
-	}
-
-	public ITripleScoreZoneT UnPack()
-	{
-		ITripleScoreZoneT tripleScoreZoneT = new ITripleScoreZoneT();
-		UnPackTo(tripleScoreZoneT);
-		return tripleScoreZoneT;
-	}
-
-	public void UnPackTo(ITripleScoreZoneT _o)
-	{
-		_o.Type = Type;
-		_o.Score = Score;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ITripleScoreZone> Pack(FlatBufferBuilder builder, ITripleScoreZoneT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITripleScoreZone(builder, _o.Type, _o.Score, _o.NullMask);
 	}
 }

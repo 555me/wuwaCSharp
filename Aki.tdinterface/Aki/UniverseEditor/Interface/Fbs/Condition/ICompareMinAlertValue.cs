@@ -21,11 +21,6 @@ public struct ICompareMinAlertValue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICompareMinAlertValue GetRootAsICompareMinAlertValue(ByteBuffer _bb)
 	{
 		return GetRootAsICompareMinAlertValue(_bb, default);
@@ -47,53 +42,5 @@ public struct ICompareMinAlertValue : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICompareMinAlertValue> CreateICompareMinAlertValue(FlatBufferBuilder builder, EComparedAlertValueType Type = EComparedAlertValueType.Min)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICompareMinAlertValue(builder);
-	}
-
-	public static void StartICompareMinAlertValue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EComparedAlertValueType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICompareMinAlertValue> EndICompareMinAlertValue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICompareMinAlertValue>(builder.EndTable());
-	}
-
-	public ICompareMinAlertValueT UnPack()
-	{
-		ICompareMinAlertValueT compareMinAlertValueT = new ICompareMinAlertValueT();
-		UnPackTo(compareMinAlertValueT);
-		return compareMinAlertValueT;
-	}
-
-	public void UnPackTo(ICompareMinAlertValueT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICompareMinAlertValue> Pack(FlatBufferBuilder builder, ICompareMinAlertValueT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICompareMinAlertValue(builder, _o.Type);
 	}
 }

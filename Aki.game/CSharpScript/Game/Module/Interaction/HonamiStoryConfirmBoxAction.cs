@@ -52,7 +52,7 @@ public class HonamiStoryConfirmBoxAction : InteractConfirmBoxActionBase
 		{
 			foreach (ActionInfo action in val.Actions)
 			{
-				if ((int)action.Name == 332)
+				if ((int)action.Name == 337)
 				{
 					ActionParams val2 = action.Params;
 					HonamiStoryReceiveCorruptedChestReward val3 = (HonamiStoryReceiveCorruptedChestReward)(object)((val2 is HonamiStoryReceiveCorruptedChestReward) ? val2 : null);

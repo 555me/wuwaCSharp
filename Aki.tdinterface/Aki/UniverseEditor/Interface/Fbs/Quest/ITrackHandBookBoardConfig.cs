@@ -21,11 +21,6 @@ public struct ITrackHandBookBoardConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITrackHandBookBoardConfig GetRootAsITrackHandBookBoardConfig(ByteBuffer _bb)
 	{
 		return GetRootAsITrackHandBookBoardConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct ITrackHandBookBoardConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITrackHandBookBoardConfig> CreateITrackHandBookBoardConfig(FlatBufferBuilder builder, int Id = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddId(builder, Id);
-		return EndITrackHandBookBoardConfig(builder);
-	}
-
-	public static void StartITrackHandBookBoardConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(0, id, 0);
-	}
-
-	public static Offset<ITrackHandBookBoardConfig> EndITrackHandBookBoardConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITrackHandBookBoardConfig>(builder.EndTable());
-	}
-
-	public ITrackHandBookBoardConfigT UnPack()
-	{
-		ITrackHandBookBoardConfigT trackHandBookBoardConfigT = new ITrackHandBookBoardConfigT();
-		UnPackTo(trackHandBookBoardConfigT);
-		return trackHandBookBoardConfigT;
-	}
-
-	public void UnPackTo(ITrackHandBookBoardConfigT _o)
-	{
-		_o.Id = Id;
-	}
-
-	public static Offset<ITrackHandBookBoardConfig> Pack(FlatBufferBuilder builder, ITrackHandBookBoardConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITrackHandBookBoardConfig(builder, _o.Id);
 	}
 }

@@ -13,17 +13,17 @@ public sealed class UseDetectionSkillResponse : IMessage<UseDetectionSkillRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 2;
+	public const int CodeFieldNumber = 1;
 
 	private ErrorCode code_;
 
-	public const int DetectionEntityPosInfoFieldNumber = 11;
+	public const int DetectionEntityPosInfoFieldNumber = 12;
 
-	private static readonly FieldCodec<DetectionEntityPosInfo> _repeated_detectionEntityPosInfo_codec = FieldCodec.ForMessage<DetectionEntityPosInfo>(90u, Aki.Protocol.DetectionEntityPosInfo.Parser);
+	private static readonly FieldCodec<DetectionEntityPosInfo> _repeated_detectionEntityPosInfo_codec = FieldCodec.ForMessage<DetectionEntityPosInfo>(98u, Aki.Protocol.DetectionEntityPosInfo.Parser);
 
 	private readonly RepeatedField<DetectionEntityPosInfo> detectionEntityPosInfo_ = new RepeatedField<DetectionEntityPosInfo>();
 
-	public const int DetectionSlotIdFieldNumber = 3;
+	public const int DetectionSlotIdFieldNumber = 14;
 
 	private long detectionSlotId_;
 
@@ -171,15 +171,15 @@ public sealed class UseDetectionSkillResponse : IMessage<UseDetectionSkillRespon
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)Code);
 		}
+		detectionEntityPosInfo_.WriteTo(ref output, _repeated_detectionEntityPosInfo_codec);
 		if (DetectionSlotId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(DetectionSlotId);
 		}
-		detectionEntityPosInfo_.WriteTo(ref output, _repeated_detectionEntityPosInfo_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class UseDetectionSkillResponse : IMessage<UseDetectionSkillRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 24u:
-				DetectionSlotId = input.ReadInt64();
-				break;
-			case 90u:
+			case 98u:
 				detectionEntityPosInfo_.AddEntriesFrom(ref input, _repeated_detectionEntityPosInfo_codec);
+				break;
+			case 112u:
+				DetectionSlotId = input.ReadInt64();
 				break;
 			}
 		}

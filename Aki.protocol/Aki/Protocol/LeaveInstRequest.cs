@@ -11,11 +11,11 @@ public sealed class LeaveInstRequest : IMessage<LeaveInstRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PosEntityIdFieldNumber = 4;
+	public const int PosEntityIdFieldNumber = 3;
 
 	private int posEntityId_;
 
-	public const int WayFieldNumber = 15;
+	public const int WayFieldNumber = 11;
 
 	private LeaveInstWay way_;
 
@@ -153,12 +153,12 @@ public sealed class LeaveInstRequest : IMessage<LeaveInstRequest>, IMessage, IEq
 	{
 		if (PosEntityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(PosEntityId);
 		}
 		if (Way != LeaveInstWay.Default)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)Way);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class LeaveInstRequest : IMessage<LeaveInstRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 24u:
 				PosEntityId = input.ReadInt32();
 				break;
-			case 120u:
+			case 88u:
 				Way = (LeaveInstWay)input.ReadEnum();
 				break;
 			}

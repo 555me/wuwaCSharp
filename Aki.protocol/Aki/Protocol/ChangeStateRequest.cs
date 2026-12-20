@@ -15,11 +15,11 @@ public sealed class ChangeStateRequest : IMessage<ChangeStateRequest>, IMessage,
 
 	private int fsmId_;
 
-	public const int FromStateFieldNumber = 2;
+	public const int FromStateFieldNumber = 3;
 
 	private int fromState_;
 
-	public const int ToStateFieldNumber = 14;
+	public const int ToStateFieldNumber = 9;
 
 	private int toState_;
 
@@ -180,12 +180,12 @@ public sealed class ChangeStateRequest : IMessage<ChangeStateRequest>, IMessage,
 	{
 		if (FromState != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(FromState);
 		}
 		if (ToState != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ToState);
 		}
 		if (FsmId != 0)
@@ -264,10 +264,10 @@ public sealed class ChangeStateRequest : IMessage<ChangeStateRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				FromState = input.ReadInt32();
 				break;
-			case 112u:
+			case 72u:
 				ToState = input.ReadInt32();
 				break;
 			case 120u:

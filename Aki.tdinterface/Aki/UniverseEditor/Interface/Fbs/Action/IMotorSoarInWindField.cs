@@ -21,11 +21,6 @@ public struct IMotorSoarInWindField : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMotorSoarInWindField GetRootAsIMotorSoarInWindField(ByteBuffer _bb)
 	{
 		return GetRootAsIMotorSoarInWindField(_bb, default);
@@ -67,71 +62,5 @@ public struct IMotorSoarInWindField : IFlatbufferObject
 	public IMotorSoarInWindFieldExitWindField ControlTypeAsIMotorSoarInWindFieldExitWindField()
 	{
 		return this.ControlType<IMotorSoarInWindFieldExitWindField>().Value;
-	}
-
-	public static Offset<IMotorSoarInWindField> CreateIMotorSoarInWindField(FlatBufferBuilder builder, TMotorSoarInWindFieldControlType ControlType_type = TMotorSoarInWindFieldControlType.NONE, int ControlTypeOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddControlType(builder, ControlTypeOffset);
-		AddControlTypeType(builder, ControlType_type);
-		return EndIMotorSoarInWindField(builder);
-	}
-
-	public static void StartIMotorSoarInWindField(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddControlTypeType(FlatBufferBuilder builder, TMotorSoarInWindFieldControlType controlTypeType)
-	{
-		builder.AddByte(0, (byte)controlTypeType, (byte)0);
-	}
-
-	public static void AddControlType(FlatBufferBuilder builder, int controlTypeOffset)
-	{
-		builder.AddOffset(1, controlTypeOffset, 0);
-	}
-
-	public static Offset<IMotorSoarInWindField> EndIMotorSoarInWindField(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMotorSoarInWindField>(builder.EndTable());
-	}
-
-	public IMotorSoarInWindFieldT UnPack()
-	{
-		IMotorSoarInWindFieldT motorSoarInWindFieldT = new IMotorSoarInWindFieldT();
-		UnPackTo(motorSoarInWindFieldT);
-		return motorSoarInWindFieldT;
-	}
-
-	public void UnPackTo(IMotorSoarInWindFieldT _o)
-	{
-		_o.ControlType = new TMotorSoarInWindFieldControlTypeUnion();
-		_o.ControlType.Type = ControlTypeType;
-		switch (ControlTypeType)
-		{
-		case TMotorSoarInWindFieldControlType.IMotorSoarInWindFieldEnterWindField:
-			_o.ControlType.Value = (this.ControlType<IMotorSoarInWindFieldEnterWindField>().HasValue ? this.ControlType<IMotorSoarInWindFieldEnterWindField>().Value.UnPack() : null);
-			break;
-		case TMotorSoarInWindFieldControlType.IMotorSoarInWindFieldExitWindField:
-			_o.ControlType.Value = (this.ControlType<IMotorSoarInWindFieldExitWindField>().HasValue ? this.ControlType<IMotorSoarInWindFieldExitWindField>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IMotorSoarInWindField> Pack(FlatBufferBuilder builder, IMotorSoarInWindFieldT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TMotorSoarInWindFieldControlType controlType_type = ((_o.ControlType != null) ? _o.ControlType.Type : TMotorSoarInWindFieldControlType.NONE);
-		int controlTypeOffset = ((_o.ControlType != null) ? TMotorSoarInWindFieldControlTypeUnion.Pack(builder, _o.ControlType) : 0);
-		return CreateIMotorSoarInWindField(builder, controlType_type, controlTypeOffset);
 	}
 }

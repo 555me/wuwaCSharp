@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct Damage : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? ConstVariablesCache;
+	private Dictionary<string, string>? ConstVariablesCache;
 
-	private FrozenDictionary<int, int>? WeaknessRatioCache;
+	private Dictionary<int, int>? WeaknessRatioCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -1663,7 +1662,7 @@ public struct Damage : IFlatbufferObject
 	{
 		if (ConstVariablesCache == null)
 		{
-			ConstVariablesCache = ConstVariablesIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			ConstVariablesCache = ConstVariablesIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1671,19 +1670,7 @@ public struct Damage : IFlatbufferObject
 	{
 		if (WeaknessRatioCache == null)
 		{
-			WeaknessRatioCache = WeaknessRatioIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WeaknessRatioCache = WeaknessRatioIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetConstVariablesFrozenDict()
-	{
-		EnsureConstVariablesCacheIfNeeded();
-		return ConstVariablesCache;
-	}
-
-	public FrozenDictionary<int, int> GetWeaknessRatioFrozenDict()
-	{
-		EnsureWeaknessRatioCacheIfNeeded();
-		return WeaknessRatioCache;
 	}
 }

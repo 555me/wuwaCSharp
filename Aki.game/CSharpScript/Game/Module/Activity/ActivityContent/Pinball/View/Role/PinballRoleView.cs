@@ -206,7 +206,7 @@ public class PinballRoleView(UiViewInfo info) : UiViewBase(info)
 					}
 					goto IL_01dc;
 				}
-				Log.Instance.Error((ELogModule)327, (ELogAuthor)44, "[PinballRoleView] 不存在的活动数据", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)330, (ELogAuthor)44, "[PinballRoleView] 不存在的活动数据", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0274:
 				val.GetResult();

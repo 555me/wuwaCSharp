@@ -20,13 +20,13 @@ public class FadeBackgroundController : ControllerBase
 		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)fadeBackground.Type != 2)
 		{
-			Log.Instance.Error((ELogModule)215, (ELogAuthor)46, "[黑幕]不支持的FadeBackground类型", new ReadOnlySpan<(string, object)>(("type", (object)fadeBackground.Type)));
+			Log.Instance.Error((ELogModule)218, (ELogAuthor)46, "[黑幕]不支持的FadeBackground类型", new ReadOnlySpan<(string, object)>(("type", (object)fadeBackground.Type)));
 			return;
 		}
 		IFadeBackgroundUiPrefab val = (IFadeBackgroundUiPrefab)fadeBackground;
 		if ((int)((IFadeBackgroundUiPrefabType)val.PrefabType).Type != 0)
 		{
-			Log.Instance.Error((ELogModule)215, (ELogAuthor)46, "[黑幕]不支持的FadeBackground预制体类型", new ReadOnlySpan<(string, object)>(("type", (object)((IFadeBackgroundUiPrefabType)val.PrefabType).Type)));
+			Log.Instance.Error((ELogModule)218, (ELogAuthor)46, "[黑幕]不支持的FadeBackground预制体类型", new ReadOnlySpan<(string, object)>(("type", (object)((IFadeBackgroundUiPrefabType)val.PrefabType).Type)));
 			return;
 		}
 		if (UiManager.Instance.IsViewOpen(EUiViewName.BlackScreenTextView))

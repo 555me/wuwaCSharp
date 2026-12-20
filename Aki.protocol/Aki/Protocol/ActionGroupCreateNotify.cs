@@ -11,15 +11,15 @@ public sealed class ActionGroupCreateNotify : IMessage<ActionGroupCreateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 11;
+	public const int PlayerIdFieldNumber = 15;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 14;
+	public const int IncIdFieldNumber = 11;
 
 	private int incId_;
 
-	public const int GameCtxFieldNumber = 2;
+	public const int GameCtxFieldNumber = 8;
 
 	private GameCtxPb gameCtx_;
 
@@ -180,18 +180,18 @@ public sealed class ActionGroupCreateNotify : IMessage<ActionGroupCreateNotify>,
 	{
 		if (gameCtx_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)GameCtx);
-		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(PlayerId);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(IncId);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,7 +269,7 @@ public sealed class ActionGroupCreateNotify : IMessage<ActionGroupCreateNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 66u:
 				if (gameCtx_ == null)
 				{
 					GameCtx = new GameCtxPb();
@@ -277,10 +277,10 @@ public sealed class ActionGroupCreateNotify : IMessage<ActionGroupCreateNotify>,
 				input.ReadMessage((IMessage)(object)GameCtx);
 				break;
 			case 88u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 112u:
 				IncId = input.ReadInt32();
+				break;
+			case 120u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

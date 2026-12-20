@@ -11,7 +11,7 @@ public sealed class UpdateMonsterUnlockNotify : IMessage<UpdateMonsterUnlockNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DetectionUnlocksFieldNumber = 12;
+	public const int DetectionUnlocksFieldNumber = 7;
 
 	private DetectionUnlock detectionUnlocks_;
 
@@ -126,7 +126,7 @@ public sealed class UpdateMonsterUnlockNotify : IMessage<UpdateMonsterUnlockNoti
 	{
 		if (detectionUnlocks_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)DetectionUnlocks);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class UpdateMonsterUnlockNotify : IMessage<UpdateMonsterUnlockNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -11,11 +11,11 @@ public sealed class RoleSkillBranchModifyRequest : IMessage<RoleSkillBranchModif
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 14;
+	public const int RoleIdFieldNumber = 6;
 
 	private int roleId_;
 
-	public const int SkillBranchFieldNumber = 15;
+	public const int SkillBranchFieldNumber = 9;
 
 	private int skillBranch_;
 
@@ -153,12 +153,12 @@ public sealed class RoleSkillBranchModifyRequest : IMessage<RoleSkillBranchModif
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(RoleId);
 		}
 		if (SkillBranch != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(SkillBranch);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoleSkillBranchModifyRequest : IMessage<RoleSkillBranchModif
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
+			case 48u:
 				RoleId = input.ReadInt32();
 				break;
-			case 120u:
+			case 72u:
 				SkillBranch = input.ReadInt32();
 				break;
 			}

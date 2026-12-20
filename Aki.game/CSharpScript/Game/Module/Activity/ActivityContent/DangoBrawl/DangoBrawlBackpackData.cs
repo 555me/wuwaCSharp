@@ -84,14 +84,14 @@ public class DangoBrawlBackpackData
 		List<DangoBrawlBackpackGridData> occupyGridList = GetOccupyGridList(data);
 		if (occupyGridList == null)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[AddItemData] : 物品占位格越级！", new ReadOnlySpan<(string, object)>(("data", (object)data)));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[AddItemData] : 物品占位格越级！", new ReadOnlySpan<(string, object)>(("data", (object)data)));
 			return false;
 		}
 		foreach (DangoBrawlBackpackGridData item in occupyGridList)
 		{
 			if (!item.IsCanEquipBagPackItem(data.MyTemplateType))
 			{
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[AddItemData] : 物品校验不规范！", new ReadOnlySpan<(string, object)>(("data", (object)data)));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[AddItemData] : 物品校验不规范！", new ReadOnlySpan<(string, object)>(("data", (object)data)));
 				return false;
 			}
 		}

@@ -22,36 +22,4 @@ public struct IChangeTimerUiConfig : IFlatbufferObject
 		__init(_i, _bb);
 		return this;
 	}
-
-	public static Offset<IChangeTimerUiConfig> CreateIChangeTimerUiConfig(FlatBufferBuilder builder, EChangeTimerUiType UiType)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		builder.Prep(1, 1);
-		builder.PutByte((byte)UiType);
-		return new Offset<IChangeTimerUiConfig>(builder.Offset);
-	}
-
-	public IChangeTimerUiConfigT UnPack()
-	{
-		IChangeTimerUiConfigT changeTimerUiConfigT = new IChangeTimerUiConfigT();
-		UnPackTo(changeTimerUiConfigT);
-		return changeTimerUiConfigT;
-	}
-
-	public void UnPackTo(IChangeTimerUiConfigT _o)
-	{
-		_o.UiType = UiType;
-	}
-
-	public static Offset<IChangeTimerUiConfig> Pack(FlatBufferBuilder builder, IChangeTimerUiConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIChangeTimerUiConfig(builder, _o.UiType);
-	}
 }

@@ -11,11 +11,11 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class NpcIconComponent : IGameBudgetManagedObject
+public class NpcIconComponent : IGameBudgetManagedObject, IStaticVariableResetter
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAddNpcIconAsync_003Ed__51 : IAsyncStateMachine
+	private struct _003CAddNpcIconAsync_003Ed__62 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -76,7 +76,7 @@ public class NpcIconComponent : IGameBudgetManagedObject
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAddNpcIconAsync_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAddNpcIconAsync_003Ed__62>(ref val, ref this);
 						return;
 					}
 				}
@@ -97,7 +97,7 @@ public class NpcIconComponent : IGameBudgetManagedObject
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAddNpcIconAsync_003Ed__51>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAddNpcIconAsync_003Ed__62>(ref val, ref this);
 					return;
 				}
 				goto IL_0114;
@@ -134,7 +134,7 @@ public class NpcIconComponent : IGameBudgetManagedObject
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateNpcIcon_003Ed__52 : IAsyncStateMachine
+	private struct _003CCreateNpcIcon_003Ed__63 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -142,31 +142,125 @@ public class NpcIconComponent : IGameBudgetManagedObject
 
 		public NpcIconComponent _003C_003E4__this;
 
+		private Awaiter<bool> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			NpcIconComponent npcIconComponent = _003C_003E4__this;
+			bool result;
+			try
+			{
+				if (num != 0)
+				{
+					npcIconComponent.Path = UiResourceConfig.Instance.GetResourcePath("UiItem_NPCIcon_Prefab");
+					npcIconComponent.IsCreating = true;
+				}
+				try
+				{
+					Awaiter<bool> val;
+					if (num != 0)
+					{
+						val = npcIconComponent.DoCreateNpcIcon().GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateNpcIcon_003Ed__63>(ref val, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					result = val.GetResult();
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						npcIconComponent.IsCreating = false;
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CDoCreateNpcIcon_003Ed__64 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
+
+		public NpcIconComponent _003C_003E4__this;
+
+		private UiPoolActor _003CpoolActor_003E5__2;
+
 		private Awaiter<UiPoolActor?> _003C_003Eu__1;
 
 		private Awaiter _003C_003Eu__2;
 
 		private void MoveNext()
 		{
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
 			//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0184: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0199: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			NpcIconComponent npcIconComponent = _003C_003E4__this;
 			bool result2;
@@ -181,15 +275,14 @@ public class NpcIconComponent : IGameBudgetManagedObject
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0192;
+						goto IL_01d0;
 					}
-					npcIconComponent.Path = UiResourceConfig.Instance.GetResourcePath("UiItem_NPCIcon_Prefab");
 					val2 = UiActorPool.Instance.GetAsync(npcIconComponent.Path, UiLayer.Instance.WorldSpaceUiRootItem).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UiPoolActor>, _003CCreateNpcIcon_003Ed__52>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UiPoolActor>, _003CDoCreateNpcIcon_003Ed__64>(ref val2, ref this);
 						return;
 					}
 				}
@@ -200,36 +293,50 @@ public class NpcIconComponent : IGameBudgetManagedObject
 					num = (_003C_003E1__state = -1);
 				}
 				UiPoolActor result = val2.GetResult();
-				npcIconComponent.UiPoolActor = result;
-				if (!npcIconComponent.IsDestroy)
-				{
-					UPrimitiveComponent attachToMeshComponent = npcIconComponent.Data.GetAttachToMeshComponent();
-					npcIconComponent.UiPoolActor.Actor.K2_AttachToComponent((USceneComponent)(object)attachToMeshComponent, FName.NAME_None, (EAttachmentRule)2, (EAttachmentRule)0, (EAttachmentRule)1, false, true);
-					npcIconComponent.UiPoolActor.Actor.SetActorHiddenInGame(false);
-					npcIconComponent.HeadView = new NpcIconComponentView();
-					UiModel.Instance.AddNpcIconViewUnit(npcIconComponent.HeadView);
-					UniTask val3 = npcIconComponent.HeadView.CreateByActorAsync(npcIconComponent.UiPoolActor.Actor);
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 1);
-						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateNpcIcon_003Ed__52>(ref val, ref this);
-						return;
-					}
-					goto IL_0192;
-				}
-				UiActorPool.Instance.RecycleAsync(npcIconComponent.UiPoolActor, npcIconComponent.Path);
-				result2 = false;
-				goto end_IL_000e;
-				IL_0192:
-				val.GetResult();
-				if (npcIconComponent.IsDestroy)
+				_003CpoolActor_003E5__2 = result;
+				if (_003CpoolActor_003E5__2?.Actor == null)
 				{
 					result2 = false;
 				}
 				else
 				{
+					npcIconComponent.UiPoolActor = _003CpoolActor_003E5__2;
+					if (!npcIconComponent.IsDestroy)
+					{
+						UPrimitiveComponent attachToMeshComponent = npcIconComponent.Data.GetAttachToMeshComponent();
+						UKuroAttachLibrary.SetSkipParentTransformUpdate(npcIconComponent.UiPoolActor.Actor.RootComponent, false, false);
+						npcIconComponent.IsSkippingParentTransform = false;
+						npcIconComponent.IsTransformSuspended = false;
+						npcIconComponent.UiPoolActor.Actor.K2_AttachToComponent((USceneComponent)(object)attachToMeshComponent, FName.NAME_None, (EAttachmentRule)2, (EAttachmentRule)0, (EAttachmentRule)1, false, true);
+						npcIconComponent.UiPoolActor.Actor.SetActorHiddenInGame(false);
+						npcIconComponent.HeadView = new NpcIconComponentView();
+						UiModel.Instance.AddNpcIconViewUnit(npcIconComponent.HeadView);
+						UniTask val3 = npcIconComponent.HeadView.CreateByActorAsync(npcIconComponent.UiPoolActor.Actor);
+						val = val3.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 1);
+							_003C_003Eu__2 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoCreateNpcIcon_003Ed__64>(ref val, ref this);
+							return;
+						}
+						goto IL_01d0;
+					}
+					npcIconComponent.UiPoolActor = null;
+					UiActorPool.Instance.RecycleAsync(_003CpoolActor_003E5__2, npcIconComponent.Path);
+					result2 = false;
+				}
+				goto end_IL_000e;
+				IL_01d0:
+				val.GetResult();
+				if (npcIconComponent.IsDestroy)
+				{
+					npcIconComponent.DestroyHeadView(_003CpoolActor_003E5__2);
+					result2 = false;
+				}
+				else
+				{
+					npcIconComponent.HeadView.BeforeShowContentCallback = npcIconComponent.ResumeTransformUpdates;
 					npcIconComponent.HeadView.SetHeadInfoNameState(bState: false);
 					npcIconComponent.HeadView.SetDialogueActive(bActive: false);
 					npcIconComponent.HeadView.SetDialogWorldScale3D(npcIconComponent.Data.GetDialogWorldScale3D());
@@ -243,10 +350,12 @@ public class NpcIconComponent : IGameBudgetManagedObject
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
+				_003CpoolActor_003E5__2 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003CpoolActor_003E5__2 = null;
 			_003C_003Et__builder.SetResult(result2);
 		}
 
@@ -311,6 +420,22 @@ public class NpcIconComponent : IGameBudgetManagedObject
 
 	private bool IsFollowingHeadState;
 
+	private bool IsTransformSuspended;
+
+	private bool IsCreating;
+
+	private bool IsSkippingParentTransform;
+
+	private float NoContentMillSeconds;
+
+	private const float SUSPEND_DELAY_MILLSECONDS = 300f;
+
+	private const float HEAD_INFO_FORCE_REFRESH_MILLSECONDS = 200f;
+
+	private float HeadInfoRefreshCountdown;
+
+	private bool IsBudgetEnabled = true;
+
 	private bool IsSelfVisibleInner;
 
 	private bool IsNpcVisibleInner = true;
@@ -320,6 +445,8 @@ public class NpcIconComponent : IGameBudgetManagedObject
 	private bool IsInteractionSpotVisible;
 
 	private GCHandle GameBudgetGCHandle;
+
+	public static bool IsPoolEnabled;
 
 	private bool IsSelfVisible
 	{
@@ -363,6 +490,21 @@ public class NpcIconComponent : IGameBudgetManagedObject
 
 	public bool HasOnWasRecentlyRenderedOnScreenChange => true;
 
+	static NpcIconComponent()
+	{
+		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+
+	public static void CreateStaticDefaultValue()
+	{
+		IsPoolEnabled = true;
+	}
+
+	public static void ResetStaticDefaultValue()
+	{
+		IsPoolEnabled = true;
+	}
+
 	public NpcIconComponent(INpcIconFunction data)
 	{
 		Data = data;
@@ -379,7 +521,7 @@ public class NpcIconComponent : IGameBudgetManagedObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcIconComponent", GetType().Name);
 			buffer[1] = ("Path", Path);
-			instance.Warn((ELogModule)170, (ELogAuthor)37, "NpcIconComponent RegisterTick: 重复注册Tick", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)173, (ELogAuthor)37, "NpcIconComponent RegisterTick: 重复注册Tick", (ReadOnlySpan<(string, object)>)buffer);
 			UnregisterTick();
 		}
 		if (!GameBudgetGCHandle.IsAllocated)
@@ -387,7 +529,15 @@ public class NpcIconComponent : IGameBudgetManagedObject
 			GameBudgetGCHandle = GCHandle.Alloc(this, GCHandleType.Normal);
 		}
 		TsGameBudgetGroupConfigCache tsHUDTickConfig = GameBudgetAllocatorConfigCreator.Instance.TsHUDTickConfig;
-		GameBudgetManagedTokenInternal = GameBudgetInterfaceController.Instance.RegisterTick(((TsGameBudgetGroupConfig)tsHUDTickConfig).GroupName, ((TsGameBudgetGroupConfig)tsHUDTickConfig).SignificanceGroup, (IGameBudgetManagedObject)(object)this, UiPoolActor?.Actor, true, true, true, true);
+		GameBudgetInterfaceController instance2 = GameBudgetInterfaceController.Instance;
+		FName groupName = ((TsGameBudgetGroupConfig)tsHUDTickConfig).GroupName;
+		ESignificanceGroup significanceGroup = ((TsGameBudgetGroupConfig)tsHUDTickConfig).SignificanceGroup;
+		UPrimitiveComponent? attachToMeshComponent = Data.GetAttachToMeshComponent();
+		GameBudgetManagedTokenInternal = instance2.RegisterTick(groupName, significanceGroup, (IGameBudgetManagedObject)(object)this, ((attachToMeshComponent != null) ? ((UActorComponent)attachToMeshComponent).GetOwner() : null) ?? UiPoolActor?.Actor, true, true, true, true);
+		if (GameBudgetManagedTokenInternal != 0)
+		{
+			UKuroGameBudgetAllocatorCSharpInterface.UpdatePerformanceActor(ref ((TsGameBudgetGroupConfig)tsHUDTickConfig).GroupName, GameBudgetManagedTokenInternal.Value, UiPoolActor?.Actor);
+		}
 	}
 
 	public void UnregisterTick()
@@ -414,11 +564,27 @@ public class NpcIconComponent : IGameBudgetManagedObject
 
 	public void OnEnabledChange(bool enable, float distance)
 	{
+		IsBudgetEnabled = enable;
 		SetRootItemState(enable);
+		if (!enable)
+		{
+			SuspendTransformUpdates();
+			return;
+		}
+		MarkHeadInfoDirty();
+		NpcIconComponentView? headView = HeadView;
+		if (headView != null && headView.HasVisibleContent())
+		{
+			ResumeTransformUpdates();
+		}
 	}
 
 	public void SetInteractionSpotVisible(bool isVisible)
 	{
+		if (IsInteractionSpotVisible != isVisible)
+		{
+			MarkHeadInfoDirty();
+		}
 		IsInteractionSpotVisible = isVisible;
 	}
 
@@ -440,33 +606,48 @@ public class NpcIconComponent : IGameBudgetManagedObject
 	public void SetupCheckRange(double maxDisSquared)
 	{
 		MaxShowRangeDisSquared = maxDisSquared;
+		MarkHeadInfoDirty();
 	}
 
-	[AsyncStateMachine(typeof(_003CAddNpcIconAsync_003Ed__51))]
+	[AsyncStateMachine(typeof(_003CAddNpcIconAsync_003Ed__62))]
 	public UniTask<bool> AddNpcIconAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CAddNpcIconAsync_003Ed__51 obj = default;
+		_003CAddNpcIconAsync_003Ed__62 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAddNpcIconAsync_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAddNpcIconAsync_003Ed__62>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateNpcIcon_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CCreateNpcIcon_003Ed__63))]
 	protected UniTask<bool> CreateNpcIcon()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateNpcIcon_003Ed__52 obj = default;
+		_003CCreateNpcIcon_003Ed__63 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateNpcIcon_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateNpcIcon_003Ed__63>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CDoCreateNpcIcon_003Ed__64))]
+	private UniTask<bool> DoCreateNpcIcon()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CDoCreateNpcIcon_003Ed__64 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CDoCreateNpcIcon_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -477,23 +658,26 @@ public class NpcIconComponent : IGameBudgetManagedObject
 
 	public void SetCharacterIconLocation()
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		UPrimitiveComponent attachToMeshComponent = Data.GetAttachToMeshComponent();
-		if (attachToMeshComponent is UStaticMeshComponent)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsTransformSuspended)
 		{
-			Vector tmpVector = TmpVector;
-			FVectorDouble val = ((USceneComponent)attachToMeshComponent).D_K2_GetComponentLocation();
-			tmpVector.FromUeVector(ref val);
+			UPrimitiveComponent attachToMeshComponent = Data.GetAttachToMeshComponent();
+			if (attachToMeshComponent is UStaticMeshComponent)
+			{
+				Vector tmpVector = TmpVector;
+				FVectorDouble val = ((USceneComponent)attachToMeshComponent).D_K2_GetComponentLocation();
+				tmpVector.FromUeVector(ref val);
+			}
+			else
+			{
+				Data.GetAttachToLocation(TmpVector);
+			}
+			double addOffsetZ = Data.GetAddOffsetZ();
+			double offsetZ = (double)(Data.IsShowPlayerInfo() ? NpcIconConfig.Instance.GetPlayerInfoIconLocationOffsetZ() : NpcIconConfig.Instance.GetNpcIconLocationOffsetZ()) + addOffsetZ;
+			HeadView.InitItemLocation(TmpVector.ToUeVector(false), offsetZ);
 		}
-		else
-		{
-			Data.GetAttachToLocation(TmpVector);
-		}
-		double addOffsetZ = Data.GetAddOffsetZ();
-		double offsetZ = (double)(Data.IsShowPlayerInfo() ? NpcIconConfig.Instance.GetPlayerInfoIconLocationOffsetZ() : NpcIconConfig.Instance.GetNpcIconLocationOffsetZ()) + addOffsetZ;
-		HeadView.InitItemLocation(TmpVector.ToUeVector(false), offsetZ);
 	}
 
 	public void SetCharacterName(string? headName)
@@ -623,15 +807,136 @@ public class NpcIconComponent : IGameBudgetManagedObject
 
 	public void Tick(float deltaTime, bool isForce = false)
 	{
-		if (Data.CanTick(deltaTime) && (isForce || IsVisible))
+		if (IsDestroy || HeadView == null)
+		{
+			return;
+		}
+		if (!IsBudgetEnabled || !Data.CanTick(deltaTime))
+		{
+			SuspendTransformUpdates();
+			return;
+		}
+		int num;
+		if (!isForce)
+		{
+			num = (IsVisible ? 1 : 0);
+			if (num == 0)
+			{
+				goto IL_0044;
+			}
+		}
+		else
+		{
+			num = 1;
+		}
+		TickDialogueText(deltaTime);
+		goto IL_0044;
+		IL_0044:
+		float cameraDistanceSquared = GetCameraDistanceSquared();
+		TickHeadInfo(cameraDistanceSquared, deltaTime);
+		if (num == 0 || !HeadView.HasVisibleContent())
+		{
+			NoContentMillSeconds += deltaTime;
+			if (NoContentMillSeconds >= 300f)
+			{
+				SuspendTransformUpdates();
+			}
+			return;
+		}
+		NoContentMillSeconds = 0f;
+		ResumeTransformUpdates();
+		if (!IsTransformSuspended)
 		{
 			RefreshHeadStateFollow();
-			UpdateHeadInfoRotationAndScale();
-			TickDialogueText(deltaTime);
 			if (IsFollowingHeadState)
 			{
 				FollowHeadStateHook();
 			}
+			else
+			{
+				SetHeadWorldScale3D(cameraDistanceSquared);
+			}
+			UpdateCharacterIconRotation();
+		}
+	}
+
+	private float GetCameraDistanceSquared()
+	{
+		return (float)Vector.DistSquared(CameraModel.Instance.MainModel.CameraLocation, Data.GetSelfLocation());
+	}
+
+	private void SetSkipParentTransform(bool skip, bool syncOnRestore = false)
+	{
+		if (IsSkippingParentTransform != skip)
+		{
+			UiPoolActor? uiPoolActor = UiPoolActor;
+			object obj;
+			if (uiPoolActor == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				AActor? actor = uiPoolActor.Actor;
+				obj = ((actor != null) ? actor.RootComponent : null);
+			}
+			USceneComponent val = (USceneComponent)obj;
+			if (val != null)
+			{
+				IsSkippingParentTransform = skip;
+				UKuroAttachLibrary.SetSkipParentTransformUpdate(val, skip, syncOnRestore);
+				HeadView?.InvalidateRotationCache();
+			}
+		}
+	}
+
+	private void SuspendTransformUpdates()
+	{
+		if (!IsTransformSuspended && UiPoolActor?.Actor != null)
+		{
+			IsTransformSuspended = true;
+			SetSkipParentTransform(skip: true);
+		}
+	}
+
+	private void ResumeTransformUpdates()
+	{
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsTransformSuspended || !IsBudgetEnabled || IsDestroy || HeadView == null)
+		{
+			return;
+		}
+		UiPoolActor? uiPoolActor = UiPoolActor;
+		object obj;
+		if (uiPoolActor == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			AActor? actor = uiPoolActor.Actor;
+			obj = ((actor != null) ? actor.RootComponent : null);
+		}
+		if (obj != null)
+		{
+			IsTransformSuspended = false;
+			NoContentMillSeconds = 0f;
+			DistanceSquare = -1f;
+			MarkHeadInfoDirty();
+			IsFollowingHeadState = Data.TryGetHeadStateFollowData(HeadStateFollowData);
+			if (IsFollowingHeadState)
+			{
+				HeadView.InitItemLocation(HeadStateFollowData.Location.ToUeVector(false), 60.0);
+				HeadView.SetHeadWorldScale3D(HeadStateFollowData.Scale, force: true);
+			}
+			else
+			{
+				SetSkipParentTransform(skip: false, syncOnRestore: true);
+				SetCharacterIconLocation();
+				HeadView.SetHeadWorldScale3D(NpcIconConfig.Instance.GetHeadStateScaleValue(GetCameraDistanceSquared()), force: true);
+			}
+			HeadView.SetDialogWorldScale3D(Data.GetDialogWorldScale3D());
+			UpdateCharacterIconRotation();
 		}
 	}
 
@@ -646,6 +951,7 @@ public class NpcIconComponent : IGameBudgetManagedObject
 		{
 			IsFollowingHeadState = false;
 		}
+		SetSkipParentTransform(IsFollowingHeadState);
 		if (isFollowingHeadState && !IsFollowingHeadState)
 		{
 			SetCharacterIconLocation();
@@ -660,34 +966,23 @@ public class NpcIconComponent : IGameBudgetManagedObject
 		HeadView.SetHeadWorldScale3D(HeadStateFollowData.Scale);
 	}
 
-	private void UpdateHeadInfoRotationAndScale()
-	{
-		double num = Vector.DistSquared(CameraModel.Instance.MainModel.CameraLocation, Data.GetSelfLocation());
-		TickHeadInfo((float)num);
-		UpdateCharacterIconRotation();
-	}
-
 	private void UpdateCharacterIconRotation()
 	{
 		if (HeadView != null)
 		{
 			Rotator cameraRotator = CameraController.Instance.MainModel.CameraRotator;
-			HeadView.UpdateRotation(cameraRotator.Yaw, cameraRotator.Pitch);
+			HeadView.UpdateRotation(cameraRotator.Yaw, cameraRotator.Pitch, IsSkippingParentTransform);
 		}
 	}
 
 	private void TickHeadItem(float cameraDistanceSquare)
 	{
-		bool flag = Data.IsInHeadItemShowRange(cameraDistanceSquare, MaxShowRangeDisSquared, NpcIconConfig.Instance.NpcIconHeadInfoLimitMinDistanceSquared) && !IsInteractionSpotVisible;
-		SetHeadItemState(flag);
+		bool headItemState = Data.IsInHeadItemShowRange(cameraDistanceSquare, MaxShowRangeDisSquared, NpcIconConfig.Instance.NpcIconHeadInfoLimitMinDistanceSquared) && !IsInteractionSpotVisible;
+		SetHeadItemState(headItemState);
 		TickQuestTrackCellState();
 		if (RemoveMillSeconds > 0f && (DistanceSquare < (float)NpcIconConfig.Instance.NpcIconHeadInfoLimitMinDistanceSquared || (double)DistanceSquare > MaxShowRangeDisSquared))
 		{
 			HideDialogueText();
-		}
-		if (flag)
-		{
-			SetHeadWorldScale3D(cameraDistanceSquare);
 		}
 	}
 
@@ -767,6 +1062,7 @@ public class NpcIconComponent : IGameBudgetManagedObject
 			}
 			else
 			{
+				PendingShowHeadInfoName = false;
 				SetHeadInfoNameState(flag);
 			}
 		}
@@ -801,15 +1097,22 @@ public class NpcIconComponent : IGameBudgetManagedObject
 		}
 	}
 
-	private void TickHeadInfo(float cameraDistanceSquare)
+	private void TickHeadInfo(float cameraDistanceSquare, float deltaTime)
 	{
-		if (DistanceSquare != cameraDistanceSquare)
+		HeadInfoRefreshCountdown -= deltaTime;
+		if (!MathUtils.Instance.IsNearlyEqual((double)DistanceSquare, (double)cameraDistanceSquare, (double?)null) || !(HeadInfoRefreshCountdown > 0f))
 		{
+			HeadInfoRefreshCountdown = 200f;
 			DistanceSquare = cameraDistanceSquare;
 			TickHeadItem(cameraDistanceSquare);
 			TickHeadItemName(cameraDistanceSquare);
 			TickHeadQuestInfo(cameraDistanceSquare);
 		}
+	}
+
+	public void MarkHeadInfoDirty()
+	{
+		HeadInfoRefreshCountdown = 0f;
 	}
 
 	private void SetHeadWorldScale3D(float cameraDistance)
@@ -843,28 +1146,52 @@ public class NpcIconComponent : IGameBudgetManagedObject
 	public void Destroy()
 	{
 		IsDestroy = true;
-		bool flag = false;
-		if (HeadView != null)
+		PendingShowHeadInfoName = false;
+		SetSkipParentTransform(skip: false);
+		IsTransformSuspended = false;
+		if (IsCreating)
 		{
-			flag = true;
-			UiModel.Instance.RemoveNpcIconViewUnit(HeadView);
-			HeadView.Destroy();
-			HeadView = null;
+			UnregisterTick();
+			return;
 		}
-		if (UiPoolActor != null)
+		UiPoolActor uiPoolActor = UiPoolActor;
+		UiPoolActor = null;
+		Data = null;
+		if (uiPoolActor != null)
 		{
-			AActor? actor = UiPoolActor.Actor;
+			AActor? actor = uiPoolActor.Actor;
 			if (actor != null)
 			{
 				actor.DetachRootComponentFromParent(true);
 			}
-			if (!flag)
-			{
-				UiActorPool.Instance.RecycleAsync(UiPoolActor, Path);
-			}
-			UiPoolActor = null;
-			Data = null;
 		}
+		DestroyHeadView(uiPoolActor);
 		UnregisterTick();
+	}
+
+	private void DestroyHeadView(UiPoolActor? poolActor)
+	{
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		string path = Path;
+		NpcIconComponentView headView = HeadView;
+		HeadView = null;
+		if (headView != null)
+		{
+			UiModel.Instance.RemoveNpcIconViewUnit(headView);
+			bool flag = (headView.KeepActorOnDestroy = IsPoolEnabled && poolActor != null);
+			headView.Destroy();
+			if (flag)
+			{
+				UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(headView.DeadPromise.Promise, (Action)(() =>
+				{
+					UiActorPool.Instance.RecycleAsync(poolActor, path);
+				})));
+			}
+		}
+		else if (poolActor != null)
+		{
+			UiActorPool.Instance.RecycleAsync(poolActor, path);
+		}
 	}
 }

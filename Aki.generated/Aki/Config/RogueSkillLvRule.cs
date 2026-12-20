@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct RogueSkillLvRule : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? SkillLevelCache;
+	private Dictionary<int, int>? SkillLevelCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -109,13 +108,7 @@ public struct RogueSkillLvRule : IFlatbufferObject
 	{
 		if (SkillLevelCache == null)
 		{
-			SkillLevelCache = SkillLevelIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SkillLevelCache = SkillLevelIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetSkillLevelFrozenDict()
-	{
-		EnsureSkillLevelCacheIfNeeded();
-		return SkillLevelCache;
 	}
 }

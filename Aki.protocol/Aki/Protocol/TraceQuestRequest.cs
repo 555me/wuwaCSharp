@@ -11,15 +11,15 @@ public sealed class TraceQuestRequest : IMessage<TraceQuestRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TraceTypeFieldNumber = 13;
+	public const int TraceTypeFieldNumber = 6;
 
 	private int traceType_;
 
-	public const int QuestIdFieldNumber = 10;
+	public const int QuestIdFieldNumber = 9;
 
 	private int questId_;
 
-	public const int OperateFieldNumber = 5;
+	public const int OperateFieldNumber = 2;
 
 	private int operate_;
 
@@ -180,18 +180,18 @@ public sealed class TraceQuestRequest : IMessage<TraceQuestRequest>, IMessage, I
 	{
 		if (Operate != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Operate);
-		}
-		if (QuestId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(QuestId);
 		}
 		if (TraceType != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TraceType);
+		}
+		if (QuestId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(QuestId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class TraceQuestRequest : IMessage<TraceQuestRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 16u:
 				Operate = input.ReadInt32();
 				break;
-			case 80u:
-				QuestId = input.ReadInt32();
-				break;
-			case 104u:
+			case 48u:
 				TraceType = input.ReadInt32();
+				break;
+			case 72u:
+				QuestId = input.ReadInt32();
 				break;
 			}
 		}

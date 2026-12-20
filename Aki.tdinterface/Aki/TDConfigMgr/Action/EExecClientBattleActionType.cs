@@ -13,7 +13,6 @@ public enum EExecClientBattleActionType
 	ChangeAnimalEmotionBubble,
 	MonsterNpcInteract,
 	RoboSoldierSpecialHookSkill,
-	AssistCharacterMoveToPoint,
-	AssistCharacterStopMoveToPoint,
+	SetMonsterMoveWithSpline,
 	MechExecute
 }

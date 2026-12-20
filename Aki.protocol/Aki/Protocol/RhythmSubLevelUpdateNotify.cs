@@ -13,9 +13,9 @@ public sealed class RhythmSubLevelUpdateNotify : IMessage<RhythmSubLevelUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UpdateSubLevelPbFieldNumber = 14;
+	public const int UpdateSubLevelPbFieldNumber = 5;
 
-	private static readonly FieldCodec<RhythmSubLevelPb> _repeated_updateSubLevelPb_codec = FieldCodec.ForMessage<RhythmSubLevelPb>(114u, RhythmSubLevelPb.Parser);
+	private static readonly FieldCodec<RhythmSubLevelPb> _repeated_updateSubLevelPb_codec = FieldCodec.ForMessage<RhythmSubLevelPb>(42u, RhythmSubLevelPb.Parser);
 
 	private readonly RepeatedField<RhythmSubLevelPb> updateSubLevelPb_ = new RepeatedField<RhythmSubLevelPb>();
 
@@ -160,7 +160,7 @@ public sealed class RhythmSubLevelUpdateNotify : IMessage<RhythmSubLevelUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

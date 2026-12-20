@@ -354,7 +354,7 @@ public class AiScheduleGroup : IStaticVariableResetter
 					ref(string, object) reference2 = ref buffer[1];
 					value = current5.AiBase.Value;
 					reference2 = ("CharType", value.MonsterType);
-					instance.Warn((ELogModule)95, (ELogAuthor)6, "NotDistributeAi", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)97, (ELogAuthor)6, "NotDistributeAi", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			foreach (AiController item2 in NotDistributeAi)

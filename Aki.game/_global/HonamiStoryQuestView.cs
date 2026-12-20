@@ -480,7 +480,7 @@ public class HonamiStoryQuestView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 		if (TaskChildItemList.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryQuestView 没有任务子item", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryQuestView 没有任务子item", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (CurSelectChildItem == null)
@@ -495,13 +495,13 @@ public class HonamiStoryQuestView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
 		if (CurSelectChildItem == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryQuestView 没有当前选中任务item", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryQuestView 没有当前选中任务item", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		HonamiStoryQuestDataBase data = CurSelectChildItem.Data;
 		if (data == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryQuestView 没有任务数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryQuestView 没有任务数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool isInDungeon = data.IsInDungeon;

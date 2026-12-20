@@ -33,7 +33,7 @@ public class ItemExchangeController : UiControllerBase
 		LoginDefine.ELoginStatus loginStatus = LoginModel.Instance.GetLoginStatus();
 		if (loginStatus < LoginDefine.ELoginStatus.EnterGameRet)
 		{
-			Log.Instance.Warn((ELogModule)159, (ELogAuthor)8, "登录状态错误, 无法请求物品兑换数据", new ReadOnlySpan<(string, object)>(("loginStatus", (object)loginStatus)));
+			Log.Instance.Warn((ELogModule)162, (ELogAuthor)8, "登录状态错误, 无法请求物品兑换数据", new ReadOnlySpan<(string, object)>(("loginStatus", (object)loginStatus)));
 		}
 		else
 		{
@@ -44,7 +44,7 @@ public class ItemExchangeController : UiControllerBase
 	private void ItemExchangeInfoRequest()
 	{
 		ItemExchangeInfoRequest val = ItemExchangeInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)16256, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19316, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -68,7 +68,7 @@ public class ItemExchangeController : UiControllerBase
 		ItemExchangeRequest val = ItemExchangeRequest.Create();
 		val.ItemId = itemId;
 		val.ExchangeTimes = exchangeTimes;
-		Net.Instance.Call((ERequestMessageId)16929, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25066, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -80,7 +80,7 @@ public class ItemExchangeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24645);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23721);
 				}
 				else
 				{

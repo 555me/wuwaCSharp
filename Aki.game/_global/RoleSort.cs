@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using CSharpScript.Game.Module.AdventureGuide;
 using CSharpScript.Module.InstanceDungeon;
 
 public class RoleSort : CommonSort<ERoleSortWayType>
@@ -47,10 +48,10 @@ public class RoleSort : CommonSort<ERoleSortWayType>
 		RoleDataBase roleDataBase2 = b as RoleDataBase;
 		int num = -1;
 		int num2 = -1;
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		for (int i = 0; i < teamItems.Count; i++)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
+		for (int i = 0; i < teamNormalRoleItems.Count; i++)
 		{
-			SceneTeamItem sceneTeamItem = teamItems[i];
+			SceneTeamItem sceneTeamItem = teamNormalRoleItems[i];
 			if (roleDataBase.GetDataId() == sceneTeamItem.GetConfigId)
 			{
 				num = i;
@@ -359,6 +360,29 @@ public class RoleSort : CommonSort<ERoleSortWayType>
 		return 0;
 	}
 
+	private int SortTeachingComplete(object a, object b, bool isAscending, object[]? param = null)
+	{
+		if (param == null || param.Length == 0 || !(param[0] is IReadOnlyDictionary<int, RoleTeachingData> readOnlyDictionary) || !readOnlyDictionary.TryGetValue(((RoleDataBase)a).GetRoleId(), out var value) || !readOnlyDictionary.TryGetValue(((RoleDataBase)b).GetRoleId(), out var value2))
+		{
+			return 0;
+		}
+		return value.IsComplete.CompareTo(value2.IsComplete) * ((!isAscending) ? 1 : (-1));
+	}
+
+	private int SortTeachingPriority(object a, object b, bool isAscending, object[]? param = null)
+	{
+		if (param == null || param.Length == 0 || !(param[0] is IReadOnlyDictionary<int, RoleTeachingData> readOnlyDictionary) || !readOnlyDictionary.TryGetValue(((RoleDataBase)a).GetRoleId(), out var value) || !readOnlyDictionary.TryGetValue(((RoleDataBase)b).GetRoleId(), out var value2))
+		{
+			return 0;
+		}
+		int num = value2.Config.SortNumber.CompareTo(value.Config.SortNumber);
+		if (num == 0)
+		{
+			num = value.RoleInfo.Id.CompareTo(value2.RoleInfo.Id);
+		}
+		return num * ((!isAscending) ? 1 : (-1));
+	}
+
 	protected override void OnInitSortMap()
 	{
 		SortMap.Add(ERoleSortWayType.Level, SortLevel);
@@ -380,6 +404,8 @@ public class RoleSort : CommonSort<ERoleSortWayType>
 		SortMap.Add(ERoleSortWayType.RoguelikeDefault, SortRoguelikeDefault);
 		SortMap.Add(ERoleSortWayType.WeeklyRogueRecommend, SortWeeklyRogueRecommend);
 		SortMap.Add(ERoleSortWayType.IsRecommend, SortRecommendRole);
+		SortMap.Add(ERoleSortWayType.TeachingComplete, SortTeachingComplete);
+		SortMap.Add(ERoleSortWayType.TeachingPriority, SortTeachingPriority);
 	}
 
 	private int SortTowerCost(object a, object b, bool isAscending, object[]? param = null)

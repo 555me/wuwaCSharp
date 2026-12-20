@@ -99,6 +99,10 @@ public class FilterLogic
 		{
 			EFilterDataType.PinballRoleSelect,
 			new PinballRoleSelectFilter()
+		},
+		{
+			EFilterDataType.DiceGameAssembly,
+			new DiceGameAssemblyItemFilter()
 		}
 	};
 
@@ -279,6 +283,10 @@ public class FilterLogic
 		{
 			FilterDefine.EFilterType.RoleLangCustomType,
 			FilterTypeFunctionLibrary.GetRoleLangCustomData
+		},
+		{
+			FilterDefine.EFilterType.DiceGameRarity,
+			FilterTypeFunctionLibrary.GetDiceGameRarityData
 		}
 	};
 
@@ -288,7 +296,7 @@ public class FilterLogic
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)210, (ELogAuthor)76, $"GetDataFuncByType not found {type}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)213, (ELogAuthor)76, $"GetDataFuncByType not found {type}", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
@@ -308,7 +316,7 @@ public class FilterLogic
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("数据类型", dataType);
 			buffer[1] = ("筛选表格类型", filterType);
-			instance.Error((ELogModule)210, (ELogAuthor)10, "传入的筛选项id查找不到对应方法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)213, (ELogAuthor)10, "传入的筛选项id查找不到对应方法", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return filterFunction;
@@ -478,7 +486,7 @@ public class FilterLogic
 		FilterDefine.EFilterType filterType = (FilterDefine.EFilterType)value.FilterType;
 		if (!FilterTypeMapInternal.TryGetValue(filterType, out Func<int[], FilterItemData[]> value2))
 		{
-			Log.Instance.Error((ELogModule)210, (ELogAuthor)10, "传入的筛选表格类型未进行枚举定义以及方法实现", new ReadOnlySpan<(string, object)>(("FilterDefine.EFilterType", (object)filterType)));
+			Log.Instance.Error((ELogModule)213, (ELogAuthor)10, "传入的筛选表格类型未进行枚举定义以及方法实现", new ReadOnlySpan<(string, object)>(("FilterDefine.EFilterType", (object)filterType)));
 			return null;
 		}
 		Filter value3 = FilterConfig.Instance.GetFilterConfig(configId).Value;

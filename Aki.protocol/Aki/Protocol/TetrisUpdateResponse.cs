@@ -13,13 +13,13 @@ public sealed class TetrisUpdateResponse : IMessage<TetrisUpdateResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 12;
+	public const int ErrCodeFieldNumber = 13;
 
 	private ErrorCode errCode_;
 
-	public const int ItemsFieldNumber = 2;
+	public const int ItemsFieldNumber = 1;
 
-	private static readonly Codec<int, int> _map_items_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 18u);
+	private static readonly Codec<int, int> _map_items_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
 
 	private readonly MapField<int, int> items_ = new MapField<int, int>();
 
@@ -145,7 +145,7 @@ public sealed class TetrisUpdateResponse : IMessage<TetrisUpdateResponse>, IMess
 		items_.WriteTo(ref output, _map_items_codec);
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class TetrisUpdateResponse : IMessage<TetrisUpdateResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 10u:
 				items_.AddEntriesFrom(ref input, _map_items_codec);
 				break;
-			case 96u:
+			case 104u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

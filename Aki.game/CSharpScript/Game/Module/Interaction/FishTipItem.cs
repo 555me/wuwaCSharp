@@ -48,7 +48,7 @@ public class FishTipItem : UiPanelBase
 		Nullable fishingPointConfigByEntityId = FishingConfig.Instance.GetFishingPointConfigByEntityId(pbDataId);
 		if (!fishingPointConfigByEntityId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)19, "找不到捕捞点配置", new ReadOnlySpan<(string, object)>(("实体配置Id", (object)pbDataId)));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)19, "找不到捕捞点配置", new ReadOnlySpan<(string, object)>(("实体配置Id", (object)pbDataId)));
 			return;
 		}
 		FishingPointData fishingPointDataByPbEntityId = FishingModel.Instance.GetFishingPointDataByPbEntityId(pbDataId);
@@ -77,7 +77,7 @@ public class FishTipItem : UiPanelBase
 		TempFishingPointData tempFishingPointDataByCreatureDataId = FishingModel.Instance.GetTempFishingPointDataByCreatureDataId(creatureDataId);
 		if (tempFishingPointDataByCreatureDataId == null)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)49, "找不到临时捕捞点配置", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)49, "找不到临时捕捞点配置", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 		}
 		else
 		{

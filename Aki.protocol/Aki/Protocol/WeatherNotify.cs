@@ -11,11 +11,11 @@ public sealed class WeatherNotify : IMessage<WeatherNotify>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeatherIdFieldNumber = 9;
+	public const int WeatherIdFieldNumber = 2;
 
 	private int weatherId_;
 
-	public const int IsClientFieldNumber = 13;
+	public const int IsClientFieldNumber = 7;
 
 	private bool isClient_;
 
@@ -153,12 +153,12 @@ public sealed class WeatherNotify : IMessage<WeatherNotify>, IMessage, IEquatabl
 	{
 		if (WeatherId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(WeatherId);
 		}
 		if (IsClient)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(IsClient);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class WeatherNotify : IMessage<WeatherNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 16u:
 				WeatherId = input.ReadInt32();
 				break;
-			case 104u:
+			case 56u:
 				IsClient = input.ReadBool();
 				break;
 			}

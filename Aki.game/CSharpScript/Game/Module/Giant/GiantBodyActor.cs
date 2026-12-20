@@ -101,7 +101,7 @@ public class GiantBodyActor : IStaticVariableResetter
 				UAnimMontage result2 = val.GetResult();
 				if (result2 == null)
 				{
-					Log.Instance.Error((ELogModule)347, (ELogAuthor)19, "[GiantBodyActor] AnimMontage 加载失败", new ReadOnlySpan<(string, object)>(("path", (object)montagePath)));
+					Log.Instance.Error((ELogModule)350, (ELogAuthor)19, "[GiantBodyActor] AnimMontage 加载失败", new ReadOnlySpan<(string, object)>(("path", (object)montagePath)));
 					result = new GiantMontagePlayHandle
 					{
 						IsHoldAtEnd = false,
@@ -218,7 +218,7 @@ public class GiantBodyActor : IStaticVariableResetter
 		{
 			return;
 		}
-		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)28), (Action)(() =>
+		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)32), (Action)(() =>
 		{
 			ResourceSystem.Instance.LoadAsync<UClass>(path, (Action<UClass, string>)((UClass? actorClass, string _) =>
 			{
@@ -232,7 +232,7 @@ public class GiantBodyActor : IStaticVariableResetter
 				//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 				if (actorClass == null)
 				{
-					Log.Instance.Error((ELogModule)347, (ELogAuthor)19, "[GiantBodyActor] 巨人本体蓝图类加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+					Log.Instance.Error((ELogModule)350, (ELogAuthor)19, "[GiantBodyActor] 巨人本体蓝图类加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 				}
 				else
 				{

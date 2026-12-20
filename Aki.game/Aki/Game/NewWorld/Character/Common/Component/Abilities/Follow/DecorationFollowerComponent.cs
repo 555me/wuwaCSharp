@@ -158,7 +158,7 @@ public class DecorationFollowerComponent : EntityComponent
 		{
 			if (num3 <= 0)
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 放弃: 椅子无召唤者归属信息(服务端未下发)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 放弃: 椅子无召唤者归属信息(服务端未下发)", default(ReadOnlySpan<(string, object)>));
 				ClearChairBindingRetry();
 			}
 			else
@@ -170,7 +170,7 @@ public class DecorationFollowerComponent : EntityComponent
 		Entity entity2 = ((EntityComponent)this).Entity;
 		if (entity2 == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 跳过: 椅子实体为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 跳过: 椅子实体为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IPlayerFollowerChairHandler playerFollowHandler = FollowUtils.GetPlayerFollowHandler<IPlayerFollowerChairHandler>(num);

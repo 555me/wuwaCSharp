@@ -10,16 +10,16 @@ public class FlowNetworks
 {
 	public static void Register()
 	{
-		Net.Instance.Register((ENotifyMessageId)25049, (Action<IMessage, CallbackStatus>)HandleFlowStartNotify);
-		Net.Instance.Register((ENotifyMessageId)29697, (Action<IMessage, CallbackStatus>)HandleFlowEndNotify);
-		Net.Instance.Register((ENotifyMessageId)21217, (Action<IMessage, CallbackStatus>)HandleFlowSkipBlackScreenNotify);
+		Net.Instance.Register((ENotifyMessageId)22773, (Action<IMessage, CallbackStatus>)HandleFlowStartNotify);
+		Net.Instance.Register((ENotifyMessageId)16290, (Action<IMessage, CallbackStatus>)HandleFlowEndNotify);
+		Net.Instance.Register((ENotifyMessageId)26833, (Action<IMessage, CallbackStatus>)HandleFlowSkipBlackScreenNotify);
 	}
 
 	public static void UnRegister()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25049);
-		Net.Instance.UnRegister((ENotifyMessageId)29697);
-		Net.Instance.UnRegister((ENotifyMessageId)21217);
+		Net.Instance.UnRegister((ENotifyMessageId)22773);
+		Net.Instance.UnRegister((ENotifyMessageId)16290);
+		Net.Instance.UnRegister((ENotifyMessageId)26833);
 	}
 
 	private static void HandleFlowStartNotify(IMessage? msg, CallbackStatus? _)
@@ -51,7 +51,7 @@ public class FlowNetworks
 		ChatRequest val = ChatRequest.Create();
 		val.ChannelId = 0;
 		val.Content = "@skipflow";
-		Net.Instance.Call((ERequestMessageId)28634, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25459, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -61,7 +61,7 @@ public class FlowNetworks
 		FlowActionRequest val = FlowActionRequest.Create();
 		val.FlowIncId = flowIncId;
 		val.ActionId = actionId;
-		Net.Instance.Call((ERequestMessageId)22962, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24426, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -72,7 +72,7 @@ public class FlowNetworks
 			{
 				callback(val2.Code);
 			}
-			HandleErrorCode(val2.Code, 29872);
+			HandleErrorCode(val2.Code, 15097);
 		}), 0);
 	}
 
@@ -105,7 +105,7 @@ public class FlowNetworks
 			val.OptionInfos.Add(item, val2);
 		}
 		val.ClientError = clientError;
-		Net.Instance.Call((ERequestMessageId)26672, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17396, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -119,7 +119,7 @@ public class FlowNetworks
 			}
 			else
 			{
-				HandleErrorCode(val4.Code, 29872);
+				HandleErrorCode(val4.Code, 15097);
 				callback?.Invoke(flowIncId, val4.Code);
 			}
 		}), 0);
@@ -129,7 +129,7 @@ public class FlowNetworks
 	{
 		FlowRestartRequest val = FlowRestartRequest.Create();
 		val.FlowIncId = flowIncId;
-		Net.Instance.Call((ERequestMessageId)24285, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26679, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -161,7 +161,7 @@ public class FlowNetworks
 		val.Z = (float)location.Z;
 		val.A = rotation.Yaw;
 		long incId = context.FlowIncId;
-		Net.Instance.Call((ERequestMessageId)29398, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23337, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -200,7 +200,7 @@ public class FlowNetworks
 	{
 		FlowTeleportToPlotPosRequest val = FlowTeleportToPlotPosRequest.Create();
 		val.FlowIncId = flowIncId;
-		Net.Instance.Call((ERequestMessageId)20939, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18397, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

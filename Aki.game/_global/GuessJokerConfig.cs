@@ -16,7 +16,7 @@ public class GuessJokerConfig : ConfigBase
 		Nullable config = ConfigGuessJokerLevelById.GetConfig(levelId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerLevel表无效id", new ReadOnlySpan<(string, object)>(("id", (object)levelId)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerLevel表无效id", new ReadOnlySpan<(string, object)>(("id", (object)levelId)));
 			return null;
 		}
 		return config;
@@ -64,7 +64,7 @@ public class GuessJokerConfig : ConfigBase
 		Nullable config = ConfigJokerDeckById.GetConfig(cardId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "JokerDeck表无效id", new ReadOnlySpan<(string, object)>(("id", (object)cardId)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "JokerDeck表无效id", new ReadOnlySpan<(string, object)>(("id", (object)cardId)));
 			return null;
 		}
 		return config;
@@ -104,7 +104,7 @@ public class GuessJokerConfig : ConfigBase
 		Nullable config = ConfigJokerSkillById.GetConfig(skillId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "JokerSkill表无效id", new ReadOnlySpan<(string, object)>(("id", (object)skillId)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "JokerSkill表无效id", new ReadOnlySpan<(string, object)>(("id", (object)skillId)));
 			return null;
 		}
 		return config;
@@ -115,7 +115,7 @@ public class GuessJokerConfig : ConfigBase
 		Nullable config = ConfigGuessJokerAiConfigById.GetConfig(roleId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerAiConfig表无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerAiConfig表无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return config;
@@ -126,7 +126,7 @@ public class GuessJokerConfig : ConfigBase
 		Nullable config = ConfigGuessJokerAiConfigByNpcId.GetConfig(entityId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerAiConfig表无效entityId", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerAiConfig表无效entityId", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			return null;
 		}
 		return config;
@@ -159,7 +159,7 @@ public class GuessJokerConfig : ConfigBase
 		Nullable config = ConfigGuessJokerPlotConfigById.GetConfig(plotId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerPlotConfig表无效id", new ReadOnlySpan<(string, object)>(("id", (object)plotId)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerPlotConfig表无效id", new ReadOnlySpan<(string, object)>(("id", (object)plotId)));
 			return null;
 		}
 		return config;
@@ -170,7 +170,7 @@ public class GuessJokerConfig : ConfigBase
 		Nullable config = ConfigGuessJokerParamByKey.GetConfig(key, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerParam表无效key", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerParam表无效key", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return null;
 		}
 		return config;

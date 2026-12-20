@@ -11,7 +11,7 @@ public sealed class MonsterGachaDataChangeNotify : IMessage<MonsterGachaDataChan
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MonsterGachaDataPbFieldNumber = 8;
+	public const int MonsterGachaDataPbFieldNumber = 13;
 
 	private MonsterGachaDataPb monsterGachaDataPb_;
 
@@ -126,7 +126,7 @@ public sealed class MonsterGachaDataChangeNotify : IMessage<MonsterGachaDataChan
 	{
 		if (monsterGachaDataPb_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)MonsterGachaDataPb);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MonsterGachaDataChangeNotify : IMessage<MonsterGachaDataChan
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

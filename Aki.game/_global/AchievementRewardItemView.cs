@@ -139,7 +139,7 @@ public class AchievementRewardItemView(UiViewInfo viewInfo) : UiTickViewBase(vie
 			value = DropShowPlan.Value;
 			reference = ("DropGroupId", value.Id);
 			buffer[1] = ("ShowTime", showTime);
-			instance.Error((ELogModule)53, (ELogAuthor)5, "AchievementRewardItemView ShowTime 小于100", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)55, (ELogAuthor)5, "AchievementRewardItemView ShowTime 小于100", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

@@ -56,9 +56,6 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 	[StaticVariableRuleIgnore]
 	private static readonly Quat TmpFacingQuat = Quat.Create(0.0, 0.0, 0.0, 1.0);
 
-	[StaticVariableRuleIgnore]
-	private static readonly Rotator TmpFacingRotator = Rotator.Create();
-
 	public bool EnableVelocityInfoCache;
 
 	public List<VelocityCacheInfo> VelocityInfoCacheArray = new List<VelocityCacheInfo>();
@@ -191,10 +188,10 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 		((UActorComponent)MoveComponent).SetKuroOnlyTickOutside(true);
 		((UActorComponent)MoveComponent).SetComponentTickEnabled(false);
 		AnimComp = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
-		ForbiddenTickPose = ((EntityComponent)this).Entity.GetTickInterval() > 1 || UeTickManageDefine.EnabledNewSkelTickTiming;
+		ForbiddenTickPose = ((EntityComponent)this).Entity.GetTickInterval() > 1 || UeSkeletalTickController.EnabledNewSkelTickTiming;
 		DebugLastTickFrame = Time.Instance.Frame;
 		TeleportLockInternal = false;
-		TickMode = (UeTickManageDefine.EnabledMovementParallel ? EMovementTickMode.TsProxy : EMovementTickMode.TsTakeOver);
+		TickMode = (UeMovementTickController.EnabledMovementParallel ? EMovementTickMode.TsProxy : EMovementTickMode.TsTakeOver);
 		if (SundryModel.Instance.RoleFallingDebugLogOn && ActorComp.IsRoleAndCtrlByMe)
 		{
 			SetVelocityInfoCacheEnable(enable: true);
@@ -223,7 +220,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Entity", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("DisableInfo", ((EntityComponent)this).DumpDisableInfo());
-			instance.Info((ELogModule)83, (ELogAuthor)6, "UeMovementTickManageComponent Disable", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)6, "UeMovementTickManageComponent Disable", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -232,7 +229,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 		CharacterActorComponent? actorComp = ActorComp;
 		if (actorComp != null && actorComp.IsRoleAndCtrlByMe)
 		{
-			Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "UeMovementTickManageComponent Enable", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)6, "UeMovementTickManageComponent Enable", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		}
 		DebugLastTickFrame = Time.Instance.Frame;
 		AnimComp?.ConsumeRootMotion();
@@ -246,7 +243,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 		}
 		TickMovement(delta);
 		ResetCachedTransformAndSetModelBuffer();
-		if (!UeTickManageDefine.EnabledMovementParallel)
+		if (!UeMovementTickController.EnabledMovementParallel)
 		{
 			return;
 		}
@@ -299,7 +296,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 			ProxyTickCount = 0;
 			ProxyTickDelta = 0f;
 		}
-		if (!UeTickManageDefine.EnabledMovementParallel)
+		if (!UeMovementTickController.EnabledMovementParallel)
 		{
 			TickMode = EMovementTickMode.TsTakeOver;
 			return;
@@ -321,13 +318,31 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 	{
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0232: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0238: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0250: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0295: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0438: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0280: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_046f: Unknown result type (might be due to invalid IL or missing references)
 		HasMove = false;
 		CharacterActorComponent? actorComp = ActorComp;
 		if (actorComp != null)
@@ -373,39 +388,55 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 			BaseMoveComponent? characterMoveComp3 = CharacterMoveComp;
 			if (characterMoveComp3 != null && characterMoveComp3.IsSpecialMove)
 			{
-				goto IL_0492;
+				goto IL_04c9;
 			}
 		}
 		if (CharacterMoveComp != null)
 		{
+			CharacterMoveComp.GetAndConsumeAddMove(delta * 0.001f * num, TmpVector, TmpRotator);
+			FVectorDouble val = TmpVector.ToUeVector(false);
+			FQuat val3;
+			if (!TmpRotator.IsNearlyZero())
+			{
+				FRotator val2 = TmpRotator.ToUeRotator();
+				val3 = val2.Quaternion();
+			}
+			else
+			{
+				val3 = FQuat.Identity;
+			}
+			FQuat val4 = val3;
 			if (UeTickManageDefine.EnabledFacingUpdateOnAddMove && CharacterMoveComp is CharacterMoveComponent characterMoveComponent)
 			{
 				characterMoveComponent.GetUpdateFacingOffset(delta * 0.001f * num, TmpFacingQuat);
-				Rotator val = TmpFacingQuat.Rotator(TmpFacingRotator);
-				if (!val.IsNearlyZero())
-				{
-					characterMoveComponent.SetAddMoveRotation(val.ToUeRotator());
-				}
+				FQuat val5 = TmpFacingQuat.ToUeQuat();
+				val4 = (ref val5) * (ref val4);
 			}
-			CharacterMoveComp.GetAndConsumeAddMove(delta * 0.001f * num, TmpVector, TmpRotator);
-			if (!TmpVector.IsNearlyZero(9.999999747378752E-05))
+			if (!val.IsNearlyZero(9.999999747378752E-05))
 			{
 				if (MoveComponent.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)3))
 				{
-					ActorComp.AddActorWorldOffset(TmpVector.ToUeVector(false), "AddMove");
+					ActorComp.AddActorWorldOffset(val, "AddMove");
 				}
 				else
 				{
-					MoveComponent.SetAddMove(TmpVector.ToUeVector(false));
+					MoveComponent.SetAddMove(val);
 				}
 			}
-			if (!TmpRotator.IsNearlyZero())
+			if (!val4.IsIdentity(1E-08f))
 			{
-				ActorComp?.AddActorLocalRotation(TmpRotator.ToUeRotator(), "叠加旋转");
+				FQuat actorQuat = ActorComp.ActorQuat;
+				FQuat val5 = (ref actorQuat) * (ref val4);
+				FQuat val6 = actorQuat.Inverse();
+				FQuat addRotation = (ref val5) * (ref val6);
+				if (!addRotation.IsIdentity(1E-08f))
+				{
+					MoveComponent.SetAddRotation(addRotation);
+				}
 			}
 		}
 		bool flag = ((EntityComponent)this).Entity.GetTickInterval() > 1;
-		ForbiddenTickPose = flag || Frozen || UeTickManageDefine.EnabledNewSkelTickTiming;
+		ForbiddenTickPose = flag || Frozen || UeSkeletalTickController.EnabledNewSkelTickTiming;
 		ModelBufferTimeLength = 0f;
 		CharacterAnimationComponent? animComp = AnimComp;
 		object obj;
@@ -418,8 +449,8 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 			TsBaseCharacter? actor = animComp.Actor;
 			obj = ((actor != null) ? ((ACharacter)actor).Mesh : null);
 		}
-		USkeletalMeshComponent val2 = (USkeletalMeshComponent)obj;
-		if (val2 != null && ((USkinnedMeshComponent)val2).bEnableUpdateRateOptimizations)
+		USkeletalMeshComponent val7 = (USkeletalMeshComponent)obj;
+		if (val7 != null && ((USkinnedMeshComponent)val7).bEnableUpdateRateOptimizations)
 		{
 			CharacterAnimationComponent? animComp2 = AnimComp;
 			if (animComp2 != null)
@@ -427,7 +458,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 				UAnimInstance? mainAnimInstance = animComp2.MainAnimInstance;
 				if (((mainAnimInstance != null) ? new bool?(mainAnimInstance.HasKuroRootMotionAnim()) : ((bool?)null)) == true && CharacterMoveComp?.BasePlatform == null)
 				{
-					((USkinnedMeshComponent)val2).GetAnimUpdateRateParameters(ref UroParams);
+					((USkinnedMeshComponent)val7).GetAnimUpdateRateParameters(ref UroParams);
 					if (!UroParams.bSkipUpdate && UroParams.UpdateRate > ((EntityComponent)this).Entity.GetTickInterval())
 					{
 						ModelBufferTimeLength = (float)UroParams.UpdateRate * delta * CharacterModel.Instance.InverseSelfCenteredTimeDilation / (float)Math.Max(1, ((EntityComponent)this).Entity.GetTickInterval());
@@ -455,8 +486,8 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 			((UActorComponent)MoveComponent).KuroTickComponentOutside(delta * 0.001f * num);
 			ActorComp.ResetAllCachedTime();
 		}
-		goto IL_0492;
-		IL_0492:
+		goto IL_04c9;
+		IL_04c9:
 		HasMove = true;
 	}
 
@@ -517,7 +548,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("DebugLastTickFrame", DebugLastTickFrame);
 			buffer[1] = ("Current", Time.Instance.Frame);
-			instance.Warn((ELogModule)83, (ELogAuthor)6, "[b1057126] 角色更新异常", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)85, (ELogAuthor)6, "[b1057126] 角色更新异常", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		DebugLastTickFrame = Time.Instance.Frame;
 	}
@@ -630,7 +661,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 			}
 			reference = ("Name", item);
 			buffer[3] = ("Reason", reason);
-			instance.Info((ELogModule)84, (ELogAuthor)51, "[b1123700] Cannot dump velocity infos for empty cache", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)86, (ELogAuthor)51, "[b1123700] Cannot dump velocity infos for empty cache", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		Log instance2 = Log.Instance;
@@ -641,7 +672,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 		buffer2[3] = ("Size", VelocityInfoCacheArray.Count);
 		buffer2[4] = ("OnlyLast", onlyLast);
 		buffer2[5] = ("Reason", reason);
-		instance2.Info((ELogModule)84, (ELogAuthor)51, "[b1123700] Dump cached velocity infos", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)86, (ELogAuthor)51, "[b1123700] Dump cached velocity infos", (ReadOnlySpan<(string, object)>)buffer2);
 		string text = "";
 		if (onlyLast)
 		{
@@ -655,7 +686,7 @@ public class UeMovementTickManageComponent : EntityComponent, IUeMovementComp
 				text += item2.Dump();
 			}
 		}
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)51, "[b1123700] DumpInfos", new ReadOnlySpan<(string, object)>(("Info", (object)text)));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)51, "[b1123700] DumpInfos", new ReadOnlySpan<(string, object)>(("Info", (object)text)));
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)

@@ -13,31 +13,31 @@ public sealed class SynthesisItemResponse : IMessage<SynthesisItemResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 14;
+	public const int CodeFieldNumber = 13;
 
 	private ErrorCode code_;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 5;
 
 	private int id_;
 
-	public const int ItemInfosFieldNumber = 10;
+	public const int ItemInfosFieldNumber = 11;
 
-	private static readonly FieldCodec<SingleItemInfo> _repeated_itemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(82u, SingleItemInfo.Parser);
+	private static readonly FieldCodec<SingleItemInfo> _repeated_itemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(90u, SingleItemInfo.Parser);
 
 	private readonly RepeatedField<SingleItemInfo> itemInfos_ = new RepeatedField<SingleItemInfo>();
 
-	public const int ActiveSkillTypeFieldNumber = 1;
+	public const int ActiveSkillTypeFieldNumber = 7;
 
 	private int activeSkillType_;
 
-	public const int ExtraItemInfosFieldNumber = 8;
+	public const int ExtraItemInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<SingleItemInfo> _repeated_extraItemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(66u, SingleItemInfo.Parser);
+	private static readonly FieldCodec<SingleItemInfo> _repeated_extraItemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(50u, SingleItemInfo.Parser);
 
 	private readonly RepeatedField<SingleItemInfo> extraItemInfos_ = new RepeatedField<SingleItemInfo>();
 
-	public const int RoleIdFieldNumber = 5;
+	public const int RoleIdFieldNumber = 12;
 
 	private int roleId_;
 
@@ -239,26 +239,26 @@ public sealed class SynthesisItemResponse : IMessage<SynthesisItemResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActiveSkillType != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ActiveSkillType);
-		}
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(RoleId);
-		}
-		extraItemInfos_.WriteTo(ref output, _repeated_extraItemInfos_codec);
-		itemInfos_.WriteTo(ref output, _repeated_itemInfos_codec);
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Id);
+		}
+		extraItemInfos_.WriteTo(ref output, _repeated_extraItemInfos_codec);
+		if (ActiveSkillType != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(ActiveSkillType);
+		}
+		itemInfos_.WriteTo(ref output, _repeated_itemInfos_codec);
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(RoleId);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -344,22 +344,22 @@ public sealed class SynthesisItemResponse : IMessage<SynthesisItemResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ActiveSkillType = input.ReadInt32();
-				break;
 			case 40u:
-				RoleId = input.ReadInt32();
-				break;
-			case 66u:
-				extraItemInfos_.AddEntriesFrom(ref input, _repeated_extraItemInfos_codec);
-				break;
-			case 82u:
-				itemInfos_.AddEntriesFrom(ref input, _repeated_itemInfos_codec);
-				break;
-			case 88u:
 				Id = input.ReadInt32();
 				break;
-			case 112u:
+			case 50u:
+				extraItemInfos_.AddEntriesFrom(ref input, _repeated_extraItemInfos_codec);
+				break;
+			case 56u:
+				ActiveSkillType = input.ReadInt32();
+				break;
+			case 90u:
+				itemInfos_.AddEntriesFrom(ref input, _repeated_itemInfos_codec);
+				break;
+			case 96u:
+				RoleId = input.ReadInt32();
+				break;
+			case 104u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

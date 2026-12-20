@@ -17,15 +17,15 @@ public sealed class RoverRogueRoomInfoNotify : IMessage<RoverRogueRoomInfoNotify
 
 	private int curLayer_;
 
-	public const int MaxLayerFieldNumber = 8;
+	public const int MaxLayerFieldNumber = 12;
 
 	private int maxLayer_;
 
-	public const int RoomTypeIdFieldNumber = 13;
+	public const int RoomTypeIdFieldNumber = 3;
 
 	private int roomTypeId_;
 
-	public const int RoomIdFieldNumber = 6;
+	public const int RoomIdFieldNumber = 11;
 
 	private int roomId_;
 
@@ -35,7 +35,7 @@ public sealed class RoverRogueRoomInfoNotify : IMessage<RoverRogueRoomInfoNotify
 
 	private readonly RepeatedField<RoverRogueNextRoomEntry> nextRoomEntries_ = new RepeatedField<RoverRogueNextRoomEntry>();
 
-	public const int ShopEntityIncIdFieldNumber = 4;
+	public const int ShopEntityIncIdFieldNumber = 2;
 
 	private int shopEntityIncId_;
 
@@ -252,24 +252,24 @@ public sealed class RoverRogueRoomInfoNotify : IMessage<RoverRogueRoomInfoNotify
 	{
 		if (ShopEntityIncId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ShopEntityIncId);
-		}
-		if (RoomId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(RoomId);
-		}
-		nextRoomEntries_.WriteTo(ref output, _repeated_nextRoomEntries_codec);
-		if (MaxLayer != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(MaxLayer);
 		}
 		if (RoomTypeId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoomTypeId);
+		}
+		nextRoomEntries_.WriteTo(ref output, _repeated_nextRoomEntries_codec);
+		if (RoomId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(RoomId);
+		}
+		if (MaxLayer != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(MaxLayer);
 		}
 		if (CurLayer != 0)
 		{
@@ -365,20 +365,20 @@ public sealed class RoverRogueRoomInfoNotify : IMessage<RoverRogueRoomInfoNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				ShopEntityIncId = input.ReadInt32();
 				break;
-			case 48u:
-				RoomId = input.ReadInt32();
+			case 24u:
+				RoomTypeId = input.ReadInt32();
 				break;
 			case 58u:
 				nextRoomEntries_.AddEntriesFrom(ref input, _repeated_nextRoomEntries_codec);
 				break;
-			case 64u:
-				MaxLayer = input.ReadInt32();
+			case 88u:
+				RoomId = input.ReadInt32();
 				break;
-			case 104u:
-				RoomTypeId = input.ReadInt32();
+			case 96u:
+				MaxLayer = input.ReadInt32();
 				break;
 			case 120u:
 				CurLayer = input.ReadInt32();

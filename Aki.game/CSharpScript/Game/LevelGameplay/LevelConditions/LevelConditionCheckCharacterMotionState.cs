@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
@@ -47,8 +46,7 @@ public class LevelConditionCheckCharacterMotionState : LevelConditionBase, IStat
 		{
 			return new List<string>();
 		}
-		return raw.TrimStart('[').TrimEnd(']').Split(',')
-			.ToList();
+		return NoLinq.ToList<string>((IEnumerable<string>)raw.TrimStart('[').TrimEnd(']').Split(','));
 	}
 
 	private List<string> GetModes(Condition inConditionInfo)
@@ -67,13 +65,13 @@ public class LevelConditionCheckCharacterMotionState : LevelConditionBase, IStat
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)88, "[CheckPlayerMotionState]无法获取当前角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)88, "[CheckPlayerMotionState]无法获取当前角色", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CharacterUnifiedStateComponent component = ((Entity)getCurrentEntity.Entity).GetComponent<CharacterUnifiedStateComponent>();
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)88, "[CheckPlayerMotionState]无法获取当前角色UnifiedState组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)88, "[CheckPlayerMotionState]无法获取当前角色UnifiedState组件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		List<string> modes = GetModes(inConditionInfo);
@@ -126,7 +124,7 @@ public class LevelConditionCheckCharacterMotionState : LevelConditionBase, IStat
 				BaseTagComponent component2 = ((Entity)getCurrentEntity.Entity).GetComponent<BaseTagComponent>();
 				if (component2 == null)
 				{
-					Log.Instance.Warn((ELogModule)120, (ELogAuthor)88, "[CheckPlayerMotionState]无法获取当前角色CharacterGameplayTag组件", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)123, (ELogAuthor)88, "[CheckPlayerMotionState]无法获取当前角色CharacterGameplayTag组件", default(ReadOnlySpan<(string, object)>));
 					return false;
 				}
 				switch (item)

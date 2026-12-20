@@ -11,7 +11,7 @@ public sealed class SceneLoadingFinishRequest : IMessage<SceneLoadingFinishReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SceneIdFieldNumber = 2;
+	public const int SceneIdFieldNumber = 7;
 
 	private string sceneId_ = "";
 
@@ -126,7 +126,7 @@ public sealed class SceneLoadingFinishRequest : IMessage<SceneLoadingFinishReque
 	{
 		if (SceneId.Length != 0)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)58);
 			output.WriteString(SceneId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SceneLoadingFinishRequest : IMessage<SceneLoadingFinishReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

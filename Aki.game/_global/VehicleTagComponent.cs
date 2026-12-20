@@ -206,7 +206,7 @@ public class VehicleTagComponent : BaseTagComponent
 			buffer[0] = ("VehiclePbDataId", BaseActorComp?.CreatureData.GetPbDataId());
 			buffer[1] = ("PassengerId", num);
 			buffer[2] = ("Tags", PassengerTagMap[info.PassengerEntity]);
-			instance.Error((ELogModule)243, (ELogAuthor)51, "上次离开载具时Tag未清理", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)51, "上次离开载具时Tag未清理", (ReadOnlySpan<(string, object)>)buffer);
 			RemoveAllTagsForPassenger(info.PassengerEntity);
 			return;
 		}
@@ -494,7 +494,7 @@ public class VehicleTagComponent : BaseTagComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("tagId", tagId);
 			buffer[1] = ("tagExist", tagExist);
-			instance.Error((ELogModule)243, (ELogAuthor)86, "在驾驶员传递Tag到载具tag循环", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)86, "在驾驶员传递Tag到载具tag循环", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		DriverListenLoopLock = Time.Instance.Frame;

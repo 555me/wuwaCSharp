@@ -21,11 +21,6 @@ public struct IActorTurnToEmptyData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorTurnToEmptyData GetRootAsIActorTurnToEmptyData(ByteBuffer _bb)
 	{
 		return GetRootAsIActorTurnToEmptyData(_bb, default);
@@ -47,53 +42,5 @@ public struct IActorTurnToEmptyData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorTurnToEmptyData> CreateIActorTurnToEmptyData(FlatBufferBuilder builder, EActorTurnToMode Type = EActorTurnToMode.Talker)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIActorTurnToEmptyData(builder);
-	}
-
-	public static void StartIActorTurnToEmptyData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorTurnToMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IActorTurnToEmptyData> EndIActorTurnToEmptyData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorTurnToEmptyData>(builder.EndTable());
-	}
-
-	public IActorTurnToEmptyDataT UnPack()
-	{
-		IActorTurnToEmptyDataT actorTurnToEmptyDataT = new IActorTurnToEmptyDataT();
-		UnPackTo(actorTurnToEmptyDataT);
-		return actorTurnToEmptyDataT;
-	}
-
-	public void UnPackTo(IActorTurnToEmptyDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IActorTurnToEmptyData> Pack(FlatBufferBuilder builder, IActorTurnToEmptyDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActorTurnToEmptyData(builder, _o.Type);
 	}
 }

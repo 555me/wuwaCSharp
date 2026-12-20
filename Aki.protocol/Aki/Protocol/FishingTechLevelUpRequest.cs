@@ -11,7 +11,7 @@ public sealed class FishingTechLevelUpRequest : IMessage<FishingTechLevelUpReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NodeIdFieldNumber = 11;
+	public const int NodeIdFieldNumber = 15;
 
 	private int nodeId_;
 
@@ -126,7 +126,7 @@ public sealed class FishingTechLevelUpRequest : IMessage<FishingTechLevelUpReque
 	{
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(NodeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FishingTechLevelUpRequest : IMessage<FishingTechLevelUpReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/ProceduralMeshComponent.ProceduralMeshComponent")]
-[UnrealStructLayout(1728, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1728)]
+[UnrealStructLayout(1808, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1808)]
 public class UProceduralMeshComponent : UMeshComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/ProceduralMeshComponent.ProceduralMeshComponent";

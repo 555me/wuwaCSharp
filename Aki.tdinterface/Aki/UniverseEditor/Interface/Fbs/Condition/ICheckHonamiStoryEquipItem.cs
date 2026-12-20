@@ -47,11 +47,6 @@ public struct ICheckHonamiStoryEquipItem : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckHonamiStoryEquipItem GetRootAsICheckHonamiStoryEquipItem(ByteBuffer _bb)
 	{
 		return GetRootAsICheckHonamiStoryEquipItem(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckHonamiStoryEquipItem : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckHonamiStoryEquipItem> CreateICheckHonamiStoryEquipItem(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int ItemId = 0, int Count = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCount(builder, Count);
-		AddItemId(builder, ItemId);
-		AddType(builder, Type);
-		return EndICheckHonamiStoryEquipItem(builder);
-	}
-
-	public static void StartICheckHonamiStoryEquipItem(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddItemId(FlatBufferBuilder builder, int itemId)
-	{
-		builder.AddInt(1, itemId, 0);
-	}
-
-	public static void AddCount(FlatBufferBuilder builder, int count)
-	{
-		builder.AddInt(2, count, 0);
-	}
-
-	public static Offset<ICheckHonamiStoryEquipItem> EndICheckHonamiStoryEquipItem(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckHonamiStoryEquipItem>(builder.EndTable());
-	}
-
-	public ICheckHonamiStoryEquipItemT UnPack()
-	{
-		ICheckHonamiStoryEquipItemT checkHonamiStoryEquipItemT = new ICheckHonamiStoryEquipItemT();
-		UnPackTo(checkHonamiStoryEquipItemT);
-		return checkHonamiStoryEquipItemT;
-	}
-
-	public void UnPackTo(ICheckHonamiStoryEquipItemT _o)
-	{
-		_o.Type = Type;
-		_o.ItemId = ItemId;
-		_o.Count = Count;
-	}
-
-	public static Offset<ICheckHonamiStoryEquipItem> Pack(FlatBufferBuilder builder, ICheckHonamiStoryEquipItemT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckHonamiStoryEquipItem(builder, _o.Type, _o.ItemId, _o.Count);
 	}
 }

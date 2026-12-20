@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Quest;
@@ -36,11 +34,6 @@ public struct ISurvivorsRougeSystemConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISurvivorsRougeSystemConfig GetRootAsISurvivorsRougeSystemConfig(ByteBuffer _bb)
 	{
 		return GetRootAsISurvivorsRougeSystemConfig(_bb, default);
@@ -72,122 +65,5 @@ public struct ISurvivorsRougeSystemConfig : IFlatbufferObject
 			return null;
 		}
 		return default(ISurvivorsRougeSystemVar).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<ISurvivorsRougeSystemConfig> CreateISurvivorsRougeSystemConfig(FlatBufferBuilder builder, EEnableSystemType Type = EEnableSystemType.GradingSystem, VectorOffset VarsOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddVars(builder, VarsOffset);
-		AddType(builder, Type);
-		return EndISurvivorsRougeSystemConfig(builder);
-	}
-
-	public static void StartISurvivorsRougeSystemConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEnableSystemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddVars(FlatBufferBuilder builder, VectorOffset varsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, varsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateVarsVector(FlatBufferBuilder builder, Offset<ISurvivorsRougeSystemVar>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateVarsVectorBlock(FlatBufferBuilder builder, Offset<ISurvivorsRougeSystemVar>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<ISurvivorsRougeSystemVar>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateVarsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<ISurvivorsRougeSystemVar>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<ISurvivorsRougeSystemVar>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateVarsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<ISurvivorsRougeSystemVar>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartVarsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<ISurvivorsRougeSystemConfig> EndISurvivorsRougeSystemConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISurvivorsRougeSystemConfig>(builder.EndTable());
-	}
-
-	public ISurvivorsRougeSystemConfigT UnPack()
-	{
-		ISurvivorsRougeSystemConfigT survivorsRougeSystemConfigT = new ISurvivorsRougeSystemConfigT();
-		UnPackTo(survivorsRougeSystemConfigT);
-		return survivorsRougeSystemConfigT;
-	}
-
-	public void UnPackTo(ISurvivorsRougeSystemConfigT _o)
-	{
-		_o.Type = Type;
-		_o.Vars = new List<ISurvivorsRougeSystemVarT>();
-		for (int i = 0; i < VarsLength; i++)
-		{
-			_o.Vars.Add(Vars(i).HasValue ? Vars(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<ISurvivorsRougeSystemConfig> Pack(FlatBufferBuilder builder, ISurvivorsRougeSystemConfigT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset varsOffset = default;
-		if (_o.Vars != null)
-		{
-			Offset<ISurvivorsRougeSystemVar>[] array = new Offset<ISurvivorsRougeSystemVar>[_o.Vars.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = ISurvivorsRougeSystemVar.Pack(builder, _o.Vars[i]);
-			}
-			varsOffset = CreateVarsVector(builder, array);
-		}
-		return CreateISurvivorsRougeSystemConfig(builder, _o.Type, varsOffset);
 	}
 }

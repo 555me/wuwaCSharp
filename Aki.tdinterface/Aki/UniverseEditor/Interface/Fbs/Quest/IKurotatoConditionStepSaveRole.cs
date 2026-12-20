@@ -21,11 +21,6 @@ public struct IKurotatoConditionStepSaveRole : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IKurotatoConditionStepSaveRole GetRootAsIKurotatoConditionStepSaveRole(ByteBuffer _bb)
 	{
 		return GetRootAsIKurotatoConditionStepSaveRole(_bb, default);
@@ -47,53 +42,5 @@ public struct IKurotatoConditionStepSaveRole : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IKurotatoConditionStepSaveRole> CreateIKurotatoConditionStepSaveRole(FlatBufferBuilder builder, EKurotatoConditionStep Type = EKurotatoConditionStep.Prepare)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIKurotatoConditionStepSaveRole(builder);
-	}
-
-	public static void StartIKurotatoConditionStepSaveRole(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EKurotatoConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IKurotatoConditionStepSaveRole> EndIKurotatoConditionStepSaveRole(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IKurotatoConditionStepSaveRole>(builder.EndTable());
-	}
-
-	public IKurotatoConditionStepSaveRoleT UnPack()
-	{
-		IKurotatoConditionStepSaveRoleT kurotatoConditionStepSaveRoleT = new IKurotatoConditionStepSaveRoleT();
-		UnPackTo(kurotatoConditionStepSaveRoleT);
-		return kurotatoConditionStepSaveRoleT;
-	}
-
-	public void UnPackTo(IKurotatoConditionStepSaveRoleT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IKurotatoConditionStepSaveRole> Pack(FlatBufferBuilder builder, IKurotatoConditionStepSaveRoleT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIKurotatoConditionStepSaveRole(builder, _o.Type);
 	}
 }

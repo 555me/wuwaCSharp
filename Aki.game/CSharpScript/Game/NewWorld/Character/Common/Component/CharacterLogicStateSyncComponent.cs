@@ -92,7 +92,7 @@ public class CharacterLogicStateSyncComponent : EntityComponent
 		val.InitData.MoveState = (int)UnifiedStateComp.MoveState;
 		val.InitData.DirectionState = (int)UnifiedStateComp.DirectionState;
 		val.InitData.PositionSubState = (int)UnifiedStateComp.PositionSubState;
-		CombatNet.Instance.Send((EPushMessageId)16642, ((EntityComponent)this).Entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)21794, ((EntityComponent)this).Entity, (IMessage)(object)val);
 	}
 
 	private void InitWithPb(LogicStateComponentPb data)
@@ -192,7 +192,7 @@ public class CharacterLogicStateSyncComponent : EntityComponent
 			int[] lastLogicStates4 = LastLogicStates;
 			num = (val.States.PositionSubState = (int)unifiedStateComp.PositionSubState);
 			lastLogicStates4[3] = num;
-			CombatNet.Instance.Send((EPushMessageId)18461, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)25995, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 

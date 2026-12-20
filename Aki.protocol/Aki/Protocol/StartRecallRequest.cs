@@ -11,11 +11,11 @@ public sealed class StartRecallRequest : IMessage<StartRecallRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallIdFieldNumber = 2;
+	public const int RecallIdFieldNumber = 6;
 
 	private int recallId_;
 
-	public const int ContinueFieldNumber = 7;
+	public const int ContinueFieldNumber = 15;
 
 	private bool continue_;
 
@@ -153,12 +153,12 @@ public sealed class StartRecallRequest : IMessage<StartRecallRequest>, IMessage,
 	{
 		if (RecallId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(RecallId);
 		}
 		if (Continue)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(Continue);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class StartRecallRequest : IMessage<StartRecallRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 48u:
 				RecallId = input.ReadInt32();
 				break;
-			case 56u:
+			case 120u:
 				Continue = input.ReadBool();
 				break;
 			}

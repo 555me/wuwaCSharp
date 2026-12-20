@@ -13,15 +13,15 @@ public sealed class SceneSubLevelsRequest : IMessage<SceneSubLevelsRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ShowSubLevelsFieldNumber = 9;
+	public const int ShowSubLevelsFieldNumber = 15;
 
-	private static readonly FieldCodec<string> _repeated_showSubLevels_codec = FieldCodec.ForString(74u);
+	private static readonly FieldCodec<string> _repeated_showSubLevels_codec = FieldCodec.ForString(122u);
 
 	private readonly RepeatedField<string> showSubLevels_ = new RepeatedField<string>();
 
-	public const int HideSubLevelsFieldNumber = 8;
+	public const int HideSubLevelsFieldNumber = 9;
 
-	private static readonly FieldCodec<string> _repeated_hideSubLevels_codec = FieldCodec.ForString(66u);
+	private static readonly FieldCodec<string> _repeated_hideSubLevels_codec = FieldCodec.ForString(74u);
 
 	private readonly RepeatedField<string> hideSubLevels_ = new RepeatedField<string>();
 
@@ -184,10 +184,10 @@ public sealed class SceneSubLevelsRequest : IMessage<SceneSubLevelsRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 74u:
 				hideSubLevels_.AddEntriesFrom(ref input, _repeated_hideSubLevels_codec);
 				break;
-			case 74u:
+			case 122u:
 				showSubLevels_.AddEntriesFrom(ref input, _repeated_showSubLevels_codec);
 				break;
 			}

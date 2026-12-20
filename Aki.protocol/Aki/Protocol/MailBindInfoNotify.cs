@@ -11,7 +11,7 @@ public sealed class MailBindInfoNotify : IMessage<MailBindInfoNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MailBindInfoFieldNumber = 15;
+	public const int MailBindInfoFieldNumber = 5;
 
 	private MailBindInfo mailBindInfo_;
 
@@ -126,7 +126,7 @@ public sealed class MailBindInfoNotify : IMessage<MailBindInfoNotify>, IMessage,
 	{
 		if (mailBindInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)MailBindInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MailBindInfoNotify : IMessage<MailBindInfoNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

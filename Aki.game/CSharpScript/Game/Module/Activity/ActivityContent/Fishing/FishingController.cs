@@ -139,7 +139,7 @@ public class FishingController : UiControllerBase
 				{
 					FishingPointInfoRequest val = FishingPointInfoRequest.Create();
 					val.Id = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22194, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29338, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -159,7 +159,7 @@ public class FishingController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19378);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15931);
 					}
 					else if (val3.FishPointInfo != null)
 					{
@@ -359,10 +359,10 @@ public class FishingController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)19875, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)25690, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}));
-		Net.Instance.Register((ENotifyMessageId)16082, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)16813, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			FishingShipInfo shipInfo = ((FishingShipInfoUpdateNotify)msg).ShipInfo;
@@ -376,21 +376,21 @@ public class FishingController : UiControllerBase
 				}
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)20945, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20407, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			FishingNetCabinUpdateNotify val = (FishingNetCabinUpdateNotify)msg;
 			DockyardModel.Instance.SetTrawlDataListFromServer((IEnumerable<FishingItemInfo>)val.NetCabinItems);
 		}));
-		Net.Instance.Register((ENotifyMessageId)29078, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)21365, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			FishingTechInfoUpdateNotify val = (FishingTechInfoUpdateNotify)msg;
 			FishingModel.Instance.UpdateFishingTechData(val.TechInfo);
 		}));
-		Net.Instance.Register((ENotifyMessageId)28244, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)19834, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -398,21 +398,21 @@ public class FishingController : UiControllerBase
 			FishingModel.Instance.RefreshHandBookData(val.IllustratedInfo);
 			FishingModel.Instance.FishingItemHandBookUnlockTraceList.AddRange((IEnumerable<int>)val.UnlockDetections);
 		}));
-		Net.Instance.Register((ENotifyMessageId)26235, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20821, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			FishingIllustratedRewardInfoUpdateNotify val = (FishingIllustratedRewardInfoUpdateNotify)msg;
 			FishingModel.Instance.RefreshHandBookDataReward(val.RewardInfo);
 		}));
-		Net.Instance.Register((ENotifyMessageId)25515, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)17082, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			FishingSceneFishCageInfoUpdateNotify val = (FishingSceneFishCageInfoUpdateNotify)msg;
 			FishingModel.Instance.AddCageDataFromServer(val.SceneConfigId, val.Cage);
 		}));
-		Net.Instance.Register((ENotifyMessageId)17940, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)29504, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -429,7 +429,7 @@ public class FishingController : UiControllerBase
 				}
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)16073, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20305, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -447,10 +447,10 @@ public class FishingController : UiControllerBase
 				EventSystem.Instance.Emit(EEventName.OnRefreshTempFishingPointNum);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)28002, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)16054, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}));
-		Net.Instance.Register((ENotifyMessageId)22817, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)26488, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -464,21 +464,21 @@ public class FishingController : UiControllerBase
 				DockyardModel.Instance.SetWareHouseData(item2);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)15366, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)16456, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			FishingNoticeUpdateNotify val = (FishingNoticeUpdateNotify)msg;
 			FishingModel.Instance.RoleTalkIds = new List<int>((IEnumerable<int>)val.NoticeIds);
 		}));
-		Net.Instance.Register((ENotifyMessageId)25098, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)19574, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			HandInInfoUpdateNotify val = (HandInInfoUpdateNotify)msg;
 			FishingModel.Instance.UpdateInteractData(val.HandInInfo);
 		}));
-		Net.Instance.Register((ENotifyMessageId)28710, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)23147, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -491,23 +491,23 @@ public class FishingController : UiControllerBase
 			FishingQuestModel.Instance.EntrustRefreshCostRatio = val.EntrustRefreshRatio;
 			FishingQuestModel.Instance.UpdateEntrusts(new Dictionary<int, FishingEntrustStatus>((IDictionary<int, FishingEntrustStatus>)val.Entrusts));
 		}));
-		Net.Instance.Register((ENotifyMessageId)19589, (Action<IMessage, CallbackStatus>)FishingBoatDieNotify);
-		Net.Instance.Register((ENotifyMessageId)23503, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)28885, (Action<IMessage, CallbackStatus>)FishingBoatDieNotify);
+		Net.Instance.Register((ENotifyMessageId)23114, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			FishingPortUnlockNotify val = (FishingPortUnlockNotify)msg;
 			FishingModel.Instance.UnlockPort.AddRange((IEnumerable<int>)val.UnlockPortId);
 		}));
-		Net.Instance.Register((ENotifyMessageId)15355, (Action<IMessage, CallbackStatus>)FishingGhostStateNotify);
-		Net.Instance.Register((ENotifyMessageId)18702, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)17480, (Action<IMessage, CallbackStatus>)FishingGhostStateNotify);
+		Net.Instance.Register((ENotifyMessageId)18812, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			FishingSkinUnlockNotify val = (FishingSkinUnlockNotify)msg;
 			FishingModel.Instance.UnlockShipSkin.AddRange((IEnumerable<int>)val.UnlockSkins);
 		}));
-		Net.Instance.Register((ENotifyMessageId)17589, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)24474, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -520,23 +520,23 @@ public class FishingController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19875);
-		Net.Instance.UnRegister((ENotifyMessageId)16082);
-		Net.Instance.UnRegister((ENotifyMessageId)20945);
-		Net.Instance.UnRegister((ENotifyMessageId)29078);
-		Net.Instance.UnRegister((ENotifyMessageId)28244);
-		Net.Instance.UnRegister((ENotifyMessageId)26235);
-		Net.Instance.UnRegister((ENotifyMessageId)25515);
-		Net.Instance.UnRegister((ENotifyMessageId)17940);
-		Net.Instance.UnRegister((ENotifyMessageId)28002);
-		Net.Instance.UnRegister((ENotifyMessageId)22817);
-		Net.Instance.UnRegister((ENotifyMessageId)15366);
-		Net.Instance.UnRegister((ENotifyMessageId)25098);
-		Net.Instance.UnRegister((ENotifyMessageId)28710);
-		Net.Instance.UnRegister((ENotifyMessageId)19589);
-		Net.Instance.UnRegister((ENotifyMessageId)23503);
-		Net.Instance.UnRegister((ENotifyMessageId)15355);
-		Net.Instance.UnRegister((ENotifyMessageId)18702);
+		Net.Instance.UnRegister((ENotifyMessageId)25690);
+		Net.Instance.UnRegister((ENotifyMessageId)16813);
+		Net.Instance.UnRegister((ENotifyMessageId)20407);
+		Net.Instance.UnRegister((ENotifyMessageId)21365);
+		Net.Instance.UnRegister((ENotifyMessageId)19834);
+		Net.Instance.UnRegister((ENotifyMessageId)20821);
+		Net.Instance.UnRegister((ENotifyMessageId)17082);
+		Net.Instance.UnRegister((ENotifyMessageId)29504);
+		Net.Instance.UnRegister((ENotifyMessageId)16054);
+		Net.Instance.UnRegister((ENotifyMessageId)26488);
+		Net.Instance.UnRegister((ENotifyMessageId)16456);
+		Net.Instance.UnRegister((ENotifyMessageId)19574);
+		Net.Instance.UnRegister((ENotifyMessageId)23147);
+		Net.Instance.UnRegister((ENotifyMessageId)28885);
+		Net.Instance.UnRegister((ENotifyMessageId)23114);
+		Net.Instance.UnRegister((ENotifyMessageId)17480);
+		Net.Instance.UnRegister((ENotifyMessageId)18812);
 	}
 
 	private void FishingGhostStateNotify(IMessage? msg, CallbackStatus? _)
@@ -544,7 +544,7 @@ public class FishingController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		FishingGhostStateNotify val = (FishingGhostStateNotify)msg;
-		Log.Instance.Info((ELogModule)259, (ELogAuthor)10, "幽灵船玩法状态通知", new ReadOnlySpan<(string, object)>(("是否开启", (object)val.Open)));
+		Log.Instance.Info((ELogModule)262, (ELogAuthor)10, "幽灵船玩法状态通知", new ReadOnlySpan<(string, object)>(("是否开启", (object)val.Open)));
 		if (val.Open)
 		{
 			UiManager.Instance.OpenView(EUiViewName.FishingWarningTips);
@@ -566,7 +566,7 @@ public class FishingController : UiControllerBase
 		Vector position = ((val != null) ? val.Pos : null);
 		if (position == null)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)49, "捕鱼船死亡时目标位置错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)49, "捕鱼船死亡时目标位置错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float num3) =>
@@ -636,7 +636,7 @@ public class FishingController : UiControllerBase
 			return;
 		}
 		FishingInfoRequest val = FishingInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)18438, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21431, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -712,7 +712,7 @@ public class FishingController : UiControllerBase
 	{
 		MulFishingIllustratedRewardRequest val = MulFishingIllustratedRewardRequest.Create();
 		val.RewardId.AddRange((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)25002, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18171, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -721,7 +721,7 @@ public class FishingController : UiControllerBase
 			MulFishingIllustratedRewardResponse val2 = (MulFishingIllustratedRewardResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28177);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27658);
 			}
 		}), 0);
 	}
@@ -756,7 +756,7 @@ public class FishingController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("请求类型", type);
 		buffer[1] = ("背包道具信息", stringBuilder.ToString());
-		instance.Info((ELogModule)253, (ELogAuthor)10, "输出请求前的背包数据信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)256, (ELogAuthor)10, "输出请求前的背包数据信息", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void RequestFishingCabinPut(IRequestCabinPut requestData)
@@ -770,7 +770,7 @@ public class FishingController : UiControllerBase
 		val.RightFishingItems.AddRange((IEnumerable<FishingItemInfo>)requestData.RightDataList);
 		val.RemoveIncrId = requestData.RemoveIncId.GetValueOrDefault();
 		PrintRequestRightFishingDataListLog(requestData.RightDataList, requestData.Type);
-		Net.Instance.Call((ERequestMessageId)27290, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24502, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -783,7 +783,7 @@ public class FishingController : UiControllerBase
 				bool flag = (int)val2.ErrorCode == 0;
 				if (!flag)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27309);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25042);
 				}
 				requestData.Callback?.Invoke(flag);
 			}
@@ -793,7 +793,7 @@ public class FishingController : UiControllerBase
 	public void RequestFishingQuickSell(Action<bool> callback)
 	{
 		FishingQuickSellRequest val = FishingQuickSellRequest.Create();
-		Net.Instance.Call((ERequestMessageId)19986, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27316, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -806,7 +806,7 @@ public class FishingController : UiControllerBase
 				bool flag = (int)val2.ErrorCode == 0;
 				if (!flag)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24478);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17887);
 				}
 				callback(flag);
 			}
@@ -828,7 +828,7 @@ public class FishingController : UiControllerBase
 	{
 		FishingSellRequest val = FishingSellRequest.Create();
 		val.IncrIds.AddRange((IEnumerable<int>)incIdList);
-		Net.Instance.Call((ERequestMessageId)18289, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28742, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -841,7 +841,7 @@ public class FishingController : UiControllerBase
 				bool flag = (int)val2.ErrorCode == 0;
 				if (!flag)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23025);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29053);
 				}
 				callback(flag);
 			}
@@ -853,7 +853,7 @@ public class FishingController : UiControllerBase
 		FishingSailingRequest val = FishingSailingRequest.Create();
 		val.Fix = fix;
 		val.PortId = portId;
-		Net.Instance.Call((ERequestMessageId)21616, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16476, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -864,7 +864,7 @@ public class FishingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20883);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22038);
 				}
 				else
 				{
@@ -888,7 +888,7 @@ public class FishingController : UiControllerBase
 	public void RequestFishingShipFixRequest()
 	{
 		FishingShipFixRequest val = FishingShipFixRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15255, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22315, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -897,7 +897,7 @@ public class FishingController : UiControllerBase
 			FishingShipFixResponse val2 = (FishingShipFixResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21934);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22930);
 			}
 		}), 0);
 	}
@@ -907,7 +907,7 @@ public class FishingController : UiControllerBase
 		FishingEntrustHandInRequest val = FishingEntrustHandInRequest.Create();
 		val.EntrustId = entrustId;
 		val.HandInItem.AddRange((IEnumerable<FishingHandInItem>)itemList);
-		Net.Instance.Call((ERequestMessageId)19706, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15448, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -918,7 +918,7 @@ public class FishingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28305);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20251);
 				}
 				else
 				{
@@ -933,7 +933,7 @@ public class FishingController : UiControllerBase
 	{
 		FishingEntrustTraceRequest val = FishingEntrustTraceRequest.Create();
 		val.EntrustId = entrustId;
-		Net.Instance.Call((ERequestMessageId)21717, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27919, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -944,7 +944,7 @@ public class FishingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29628);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17853);
 					FishingQuestModel.Instance.TraceFormClick = false;
 				}
 				else
@@ -959,7 +959,7 @@ public class FishingController : UiControllerBase
 	{
 		FishingEntrustRefreshRequest val = FishingEntrustRefreshRequest.Create();
 		val.EntrustId = entrustId;
-		Net.Instance.Call((ERequestMessageId)22223, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24047, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -970,7 +970,7 @@ public class FishingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16187);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22874);
 				}
 				else
 				{
@@ -986,7 +986,7 @@ public class FishingController : UiControllerBase
 		FishingEntrustAcceptRequest val = FishingEntrustAcceptRequest.Create();
 		val.EntrustId = entrustId;
 		val.Accept = isAccept;
-		Net.Instance.Call((ERequestMessageId)28651, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25143, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -997,7 +997,7 @@ public class FishingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18952);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17170);
 				}
 				else
 				{
@@ -1012,7 +1012,7 @@ public class FishingController : UiControllerBase
 	{
 		FishingTechLevelUpRequest val = FishingTechLevelUpRequest.Create();
 		val.NodeId = nodeId;
-		Net.Instance.Call((ERequestMessageId)18947, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17030, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1027,7 +1027,7 @@ public class FishingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24459);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26445);
 				}
 				else
 				{
@@ -1076,7 +1076,7 @@ public class FishingController : UiControllerBase
 		FishingShipSkinChangeRequest val = FishingShipSkinChangeRequest.Create();
 		val.SkinId = skinId;
 		val.PortId = FishingModel.Instance.DockId;
-		Net.Instance.Call((ERequestMessageId)17127, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18613, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1087,7 +1087,7 @@ public class FishingController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21884);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16361);
 				}
 				else
 				{
@@ -1137,7 +1137,7 @@ public class FishingController : UiControllerBase
 	public void RequestFishingExit(Action<bool>? callback = null)
 	{
 		FishingExitRequest val = FishingExitRequest.Create();
-		Net.Instance.Call((ERequestMessageId)16269, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25608, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			if ((int)(FishingExitResponse)msg == 0)
@@ -1207,7 +1207,7 @@ public class FishingController : UiControllerBase
 		val.RightFishingItems.AddRange((IEnumerable<FishingItemInfo>)requestData.RightDataList);
 		val.RemoveIncrId = requestData.RemoveIncId.GetValueOrDefault();
 		val.ActionIncrId = requestData.ActionIncId;
-		Net.Instance.Call((ERequestMessageId)17299, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16881, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1220,7 +1220,7 @@ public class FishingController : UiControllerBase
 				bool flag = (int)val2.ErrorCode == 0;
 				if (!flag)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18677);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22880);
 				}
 				requestData.Callback?.Invoke(flag, val2.HandInComplete);
 			}
@@ -1295,7 +1295,7 @@ public class FishingController : UiControllerBase
 	private void RequestFishingSkillTeleport()
 	{
 		FishingSkillTeleportRequest val = FishingSkillTeleportRequest.Create();
-		Net.Instance.Call((ERequestMessageId)18398, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18251, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -1309,7 +1309,7 @@ public class FishingController : UiControllerBase
 		}
 		FishingSkillBombRequest val = FishingSkillBombRequest.Create();
 		val.ItemId = fishingSkillCostId;
-		Net.Instance.Call((ERequestMessageId)23767, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25355, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1338,7 +1338,7 @@ public class FishingController : UiControllerBase
 		}
 		FishingSkillBaitRequest val = FishingSkillBaitRequest.Create();
 		val.ItemId = fishingSkillCostId;
-		Net.Instance.Call((ERequestMessageId)28647, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15781, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1405,7 +1405,7 @@ public class FishingController : UiControllerBase
 	{
 		GameModeModel.Instance.IsTeleport = true;
 		FishingTeleportToBoatRequest val = FishingTeleportToBoatRequest.Create();
-		Net.Instance.Call((ERequestMessageId)23911, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19821, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1414,7 +1414,7 @@ public class FishingController : UiControllerBase
 			FishingTeleportToBoatResponse val2 = (FishingTeleportToBoatResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21519);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24541);
 			}
 			GameModeModel.Instance.IsTeleport = false;
 		}), 0);

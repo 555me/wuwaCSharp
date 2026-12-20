@@ -11,7 +11,7 @@ public sealed class PhantomAttrRecommendRequest : IMessage<PhantomAttrRecommendR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 9;
+	public const int RoleIdFieldNumber = 2;
 
 	private int roleId_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomAttrRecommendRequest : IMessage<PhantomAttrRecommendR
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomAttrRecommendRequest : IMessage<PhantomAttrRecommendR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

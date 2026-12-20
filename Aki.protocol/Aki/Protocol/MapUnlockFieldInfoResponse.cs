@@ -13,13 +13,13 @@ public sealed class MapUnlockFieldInfoResponse : IMessage<MapUnlockFieldInfoResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int FieldIdFieldNumber = 10;
+	public const int FieldIdFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_fieldId_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_fieldId_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> fieldId_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class MapUnlockFieldInfoResponse : IMessage<MapUnlockFieldInfoResp
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		fieldId_.WriteTo(ref output, _repeated_fieldId_codec);
@@ -205,11 +205,11 @@ public sealed class MapUnlockFieldInfoResponse : IMessage<MapUnlockFieldInfoResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 80u:
-			case 82u:
+			case 88u:
+			case 90u:
 				fieldId_.AddEntriesFrom(ref input, _repeated_fieldId_codec);
 				break;
 			}

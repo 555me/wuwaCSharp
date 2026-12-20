@@ -31,7 +31,7 @@ public class InstanceDungeonEntranceFlowBase
 		CurrentStep++;
 		if (CurrentStep < 0 || CurrentStep >= StepArray.Count)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "副本进入流程执行失败，当前步数与总步数不匹配！", new ReadOnlySpan<(string, object)>(("CurrentStep", (object)CurrentStep)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "副本进入流程执行失败，当前步数与总步数不匹配！", new ReadOnlySpan<(string, object)>(("CurrentStep", (object)CurrentStep)));
 		}
 		else
 		{

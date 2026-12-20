@@ -13,9 +13,9 @@ public sealed class RogueResElementUpdateNotify : IMessage<RogueResElementUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ElementUnitsFieldNumber = 13;
+	public const int ElementUnitsFieldNumber = 6;
 
-	private static readonly FieldCodec<ElementUnit> _repeated_elementUnits_codec = FieldCodec.ForMessage<ElementUnit>(106u, ElementUnit.Parser);
+	private static readonly FieldCodec<ElementUnit> _repeated_elementUnits_codec = FieldCodec.ForMessage<ElementUnit>(50u, ElementUnit.Parser);
 
 	private readonly RepeatedField<ElementUnit> elementUnits_ = new RepeatedField<ElementUnit>();
 
@@ -160,7 +160,7 @@ public sealed class RogueResElementUpdateNotify : IMessage<RogueResElementUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

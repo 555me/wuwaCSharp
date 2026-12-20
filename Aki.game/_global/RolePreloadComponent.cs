@@ -13,17 +13,77 @@ using AkiClient.Game.Aki.Data.Entity.Struct;
 using AkiClient.Game.Aki.Data.Fight.Struct;
 using CSharpScript.Game.Camera;
 using CSharpScript.Game.Module.Battle;
+using CSharpScript.Game.NewWorld.Character.Common.Controller;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Typing;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
+using UnrealEngine.Extension;
 
 public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 {
+	private sealed class PreloadQueue<T> : IClearable
+	{
+		private readonly Queue<T> Items = new Queue<T>();
+
+		private readonly HashSet<T> PendingIds = new HashSet<T>();
+
+		public int Count => Items.Count;
+
+		public bool TryEnqueue(T id)
+		{
+			if (!PendingIds.Add(id))
+			{
+				return false;
+			}
+			Items.Enqueue(id);
+			return true;
+		}
+
+		public T Dequeue()
+		{
+			T val = Items.Dequeue();
+			PendingIds.Remove(val);
+			return val;
+		}
+
+		public void RemoveRange(IReadOnlyList<T> ids)
+		{
+			if (ids.Count == 0 || Items.Count == 0)
+			{
+				return;
+			}
+			bool flag = false;
+			for (int i = 0; i < ids.Count; i++)
+			{
+				flag |= PendingIds.Remove(ids[i]);
+			}
+			if (!flag)
+			{
+				return;
+			}
+			int count = Items.Count;
+			for (int j = 0; j < count; j++)
+			{
+				T item = Items.Dequeue();
+				if (PendingIds.Contains(item))
+				{
+					Items.Enqueue(item);
+				}
+			}
+		}
+
+		public void Clear()
+		{
+			Items.Clear();
+			PendingIds.Clear();
+		}
+	}
+
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitMorph_003Ed__72 : IAsyncStateMachine
+	private struct _003CInitMorph_003Ed__86 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -134,7 +194,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CInitMorph_003Ed__72>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CInitMorph_003Ed__86>(ref val, ref this);
 							return;
 						}
 						goto IL_0236;
@@ -176,7 +236,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadSkillAsync_003Ed__30 : IAsyncStateMachine
+	private struct _003CLoadSkillAsync_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -245,7 +305,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CLoadSkillAsync_003Ed__30>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CLoadSkillAsync_003Ed__44>(ref val, ref this);
 							return;
 						}
 						goto IL_00cd;
@@ -270,7 +330,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CLoadSkillAsync_003Ed__30>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CLoadSkillAsync_003Ed__44>(ref val, ref this);
 							return;
 						}
 						goto IL_0199;
@@ -317,7 +377,12 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 	[StaticVariableRuleIgnore]
 	private static readonly HashSet<int> characterCommonSkillSet;
 
-	private const long TIME_LIMIT_MICRO_SECOND = 5000L;
+	[StaticVariableRuleIgnore]
+	private static readonly Dictionary<int, int[]> CharacterSkillPreloadByTag;
+
+	private const long TOTAL_TIME_LIMIT_MICRO_SECOND = 5000L;
+
+	private const long MONSTER_TIME_LIMIT_MICRO_SECOND = 2000L;
 
 	private CreatureDataComponent? CreatureDataComponent;
 
@@ -331,9 +396,9 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 
 	private readonly List<ECharacterLoadType> CharacterLoadTypeList = new List<ECharacterLoadType>();
 
-	private readonly List<int> WaitLoadSkillList = new List<int>();
+	private readonly PreloadQueue<int> WaitLoadSkillQueue = new PreloadQueue<int>();
 
-	private readonly List<long> WaitLoadBulletList = new List<long>();
+	private readonly PreloadQueue<long> WaitLoadBulletQueue = new PreloadQueue<long>();
 
 	private readonly HashSet<FightDataTableLoadRecord> PreparedDynamicFightDataTableRecords = new HashSet<FightDataTableLoadRecord>();
 
@@ -343,11 +408,17 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 
 	private readonly Dictionary<long, DynamicResourceReference> DynamicBulletReferences = new Dictionary<long, DynamicResourceReference>();
 
-	private static TimeLimit? _timeLimit;
+	private static TimeLimit? _totalTimeLimit;
+
+	private static TimeLimit? _monsterTimeLimit;
 
 	private static int _lastResetFrame;
 
+	private bool IsMonsterEntity;
+
 	private bool IsInDungeon;
+
+	private readonly List<int> LevelSeqPrewarmHandleIds = new List<int>();
 
 	[StaticVariableRuleIgnore]
 	private static readonly Stat PreloadInit;
@@ -388,17 +459,24 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 	[StaticVariableRuleIgnore]
 	private static readonly Stat PreloadMorphLoadAssetAsync;
 
-	private static TimeLimit TimeLimit => _timeLimit;
+	private static TimeLimit TotalTimeLimit => _totalTimeLimit;
+
+	private static TimeLimit MonsterTimeLimit => _monsterTimeLimit;
+
+	public override bool NeedEndInternal => true;
 
 	public override bool NeedTickInternal => true;
+
+	public override bool NeedAfterTickInternal => true;
 
 	static RolePreloadComponent()
 	{
 		characterCommonSkillSet = new HashSet<int>
 		{
 			100001, 100002, 100003, 100004, 100005, 100006, 100007, 210001, 200001, 200002,
-			210030
+			210030, 800079
 		};
+		CharacterSkillPreloadByTag = new Dictionary<int, int[]> { [GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.准用机甲"]] = new int[2] { 800071, 800075 } };
 		PreloadInit = Stat.Create("Preload.InitPreload", "", "");
 		PreloadSkill = Stat.Create("Preload.PreloadSkill", "", "");
 		PreloadBullet1 = Stat.Create("Preload.PreloadBullet1", "", "");
@@ -423,36 +501,132 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		}
 		SkillComponent = ((EntityComponent)this).Entity.GetComponent<BaseSkillComponent>();
 		CreatureDataComponent = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
-		((EntityComponent)this).Entity.GetComponent<BaseTagComponent>().ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"], OnMonsterBeginFight);
+		IsMonsterEntity = CreatureDataComponent.IsMonster();
+		BaseTagComponent component = ((EntityComponent)this).Entity.GetComponent<BaseTagComponent>();
+		component.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"], OnMonsterBeginFight);
+		if (CreatureDataComponent.IsRole())
+		{
+			foreach (int key in CharacterSkillPreloadByTag.Keys)
+			{
+				component.ListenForTagAddOrRemove(key, OnSkillPreloadTagChanged);
+			}
+		}
 		return true;
+	}
+
+	protected override bool OnEnd()
+	{
+		CancelPrewarmLevelSeq();
+		return true;
+	}
+
+	private void PrewarmLevelSeq()
+	{
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		if (!CharacterLevelSeqController.Instance.IsEnablePrewarm)
+		{
+			return;
+		}
+		CancelPrewarmLevelSeq();
+		CreatureDataComponent component = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
+		if (component == null || (int)component.GetEntityType() != 0)
+		{
+			return;
+		}
+		int modelId = component.GetModelId();
+		if (modelId == 0)
+		{
+			return;
+		}
+		CharacterLevelSeqController instance = CharacterLevelSeqController.Instance;
+		foreach (string item in instance.FindLevelSeqPaths(modelId))
+		{
+			int num = instance.Prewarm(item);
+			if (num != 0)
+			{
+				LevelSeqPrewarmHandleIds.Add(num);
+			}
+		}
+	}
+
+	private void CancelPrewarmLevelSeq()
+	{
+		if (LevelSeqPrewarmHandleIds.Count == 0)
+		{
+			return;
+		}
+		CharacterLevelSeqController instance = CharacterLevelSeqController.Instance;
+		foreach (int levelSeqPrewarmHandleId in LevelSeqPrewarmHandleIds)
+		{
+			instance.CancelPrewarm(levelSeqPrewarmHandleId);
+		}
+		LevelSeqPrewarmHandleIds.Clear();
 	}
 
 	protected override void OnTick(float delta)
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		int frame = Time.Instance.Frame;
-		if (frame != _lastResetFrame)
+		if (!IsMonsterEntity)
 		{
-			TimeLimit.ResetCost();
-			_lastResetFrame = frame;
+			ProcessPreloadQueues();
 		}
-		while (WaitLoadSkillList.Count > 0 && !TimeLimit.IsTimeLimitExceeded())
+	}
+
+	protected override void OnAfterTick(float delta)
+	{
+		if (IsMonsterEntity)
 		{
-			double microseconds = KuroTime.GetMicroseconds64();
-			int skillId = WaitLoadSkillList[0];
-			WaitLoadSkillList.RemoveAt(0);
-			LoadSkillAsync(skillId);
-			double microseconds2 = KuroTime.GetMicroseconds64();
-			TimeLimit.AddCost(microseconds2 - microseconds);
+			ProcessPreloadQueues();
 		}
-		while (WaitLoadBulletList.Count > 0 && !TimeLimit.IsTimeLimitExceeded())
+	}
+
+	private void ProcessPreloadQueues()
+	{
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		if (WaitLoadSkillQueue.Count != 0 || WaitLoadBulletQueue.Count != 0)
 		{
-			double microseconds3 = KuroTime.GetMicroseconds64();
-			long bulletId = WaitLoadBulletList[0];
-			WaitLoadBulletList.RemoveAt(0);
-			LoadBulletAsync(bulletId);
-			double microseconds4 = KuroTime.GetMicroseconds64();
-			TimeLimit.AddCost(microseconds4 - microseconds3);
+			int frame = Time.Instance.Frame;
+			if (frame != _lastResetFrame)
+			{
+				TotalTimeLimit.ResetCost();
+				MonsterTimeLimit.ResetCost();
+				_lastResetFrame = frame;
+			}
+			while (WaitLoadSkillQueue.Count > 0 && !IsPreloadBudgetExceeded())
+			{
+				double microseconds = KuroTime.GetMicroseconds64();
+				int skillId = WaitLoadSkillQueue.Dequeue();
+				LoadSkillAsync(skillId);
+				AddPreloadCost(KuroTime.GetMicroseconds64() - microseconds);
+			}
+			while (WaitLoadBulletQueue.Count > 0 && !IsPreloadBudgetExceeded())
+			{
+				double microseconds2 = KuroTime.GetMicroseconds64();
+				long bulletId = WaitLoadBulletQueue.Dequeue();
+				LoadBulletAsync(bulletId);
+				AddPreloadCost(KuroTime.GetMicroseconds64() - microseconds2);
+			}
+		}
+	}
+
+	private bool IsPreloadBudgetExceeded()
+	{
+		if (TotalTimeLimit.IsTimeLimitExceeded())
+		{
+			return true;
+		}
+		if (IsMonsterEntity)
+		{
+			return MonsterTimeLimit.IsTimeLimitExceeded();
+		}
+		return false;
+	}
+
+	private void AddPreloadCost(double costMicroSecond)
+	{
+		TotalTimeLimit.AddCost(costMicroSecond);
+		if (IsMonsterEntity)
+		{
+			MonsterTimeLimit.AddCost(costMicroSecond);
 		}
 	}
 
@@ -473,18 +647,12 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 
 	public void QueueSkillLoadDebug(int skillId)
 	{
-		if (EntityAssetElement.FightAssetManager.SkillAssetManager.GetSkill(skillId) == null && !WaitLoadSkillList.Contains(skillId))
-		{
-			WaitLoadSkillList.Add(skillId);
-		}
+		QueueSkillLoad(skillId);
 	}
 
 	public void QueueBulletLoadDebug(long bulletId)
 	{
-		if (EntityAssetElement.FightAssetManager.BulletAssetManager.GetBullet(bulletId) == null && !WaitLoadBulletList.Contains(bulletId))
-		{
-			WaitLoadBulletList.Add(bulletId);
-		}
+		QueueBulletLoad(bulletId);
 	}
 
 	public SCharacterFightInfo? GetFightInfo()
@@ -569,14 +737,14 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022d: Invalid comparison between Unknown and I4
-		//IL_0243: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0249: Invalid comparison between Unknown and I4
-		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0256: Invalid comparison between Unknown and I4
-		//IL_025f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0262: Invalid comparison between Unknown and I4
+		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0233: Invalid comparison between Unknown and I4
+		//IL_0249: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024f: Invalid comparison between Unknown and I4
+		//IL_025a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025c: Invalid comparison between Unknown and I4
+		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0268: Invalid comparison between Unknown and I4
 		EntityAssetElement entityAssetElement = EntityAssetElement;
 		SCharacterFightInfo? fightInfo = FightInfo;
 		string text = ((fightInfo != null) ? ((FSoftObjectPtr)fightInfo.SkillDataTable).ToAssetPathName() : null);
@@ -624,6 +792,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		if ((int)entityType == 0)
 		{
 			InitPlayerSkill();
+			PrewarmLevelSeq();
 			return;
 		}
 		if ((int)entityType == 7)
@@ -663,19 +832,19 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadSkillAsync_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CLoadSkillAsync_003Ed__44))]
 	public UniTask<ELoadResultType> LoadSkillAsync(int skillId, Nullable priority = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadSkillAsync_003Ed__30 obj = default;
+		_003CLoadSkillAsync_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ELoadResultType>.Create();
 		obj._003C_003E4__this = this;
 		obj.skillId = skillId;
 		obj.priority = priority;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadSkillAsync_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadSkillAsync_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -810,7 +979,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 					list.Add(skillId);
 				}
 			}
-			RemoveQueuedLoads(list, WaitLoadSkillList);
+			WaitLoadSkillQueue.RemoveRange(list);
 			List<long> list2 = new List<long>();
 			foreach (long bulletId in record.BulletIds)
 			{
@@ -822,7 +991,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 					list2.Add(bulletId);
 				}
 			}
-			RemoveQueuedLoads(list2, WaitLoadBulletList);
+			WaitLoadBulletQueue.RemoveRange(list2);
 		}
 		finally
 		{
@@ -906,38 +1075,20 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 
 	private bool QueueSkillLoad(int skillId)
 	{
-		return QueueResourceLoad(skillId, WaitLoadSkillList, (int id) => EntityAssetElement.FightAssetManager.SkillAssetManager.GetSkill(id) != null);
+		if (EntityAssetElement.FightAssetManager.SkillAssetManager.GetSkill(skillId) == null)
+		{
+			return WaitLoadSkillQueue.TryEnqueue(skillId);
+		}
+		return false;
 	}
 
 	private bool QueueBulletLoad(long bulletId)
 	{
-		return QueueResourceLoad(bulletId, WaitLoadBulletList, (long id) => EntityAssetElement.FightAssetManager.BulletAssetManager.GetBullet(id) != null);
-	}
-
-	private bool QueueResourceLoad<T>(T id, List<T> waitLoadList, Func<T, bool> isLoaded)
-	{
-		if (isLoaded(id) || waitLoadList.Contains(id))
+		if (EntityAssetElement.FightAssetManager.BulletAssetManager.GetBullet(bulletId) == null)
 		{
-			return false;
+			return WaitLoadBulletQueue.TryEnqueue(bulletId);
 		}
-		waitLoadList.Add(id);
-		return true;
-	}
-
-	private void RemoveQueuedLoads<T>(IReadOnlyList<T> ids, List<T> waitLoadList)
-	{
-		if (ids.Count <= 0 || waitLoadList.Count <= 0)
-		{
-			return;
-		}
-		HashSet<T> hashSet = new HashSet<T>(ids);
-		for (int num = waitLoadList.Count - 1; num >= 0; num--)
-		{
-			if (hashSet.Contains(waitLoadList[num]))
-			{
-				waitLoadList.RemoveAt(num);
-			}
-		}
+		return false;
 	}
 
 	private List<T> CollectIdsFromTable<T>(UDataTable? dataTable, string idType, Func<string, T> convert, Func<T, bool>? isValid = null) where T : notnull
@@ -1091,7 +1242,7 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		{
 			if (!long.TryParse(item, out var result))
 			{
-				Log.Instance.Error((ELogModule)94, (ELogAuthor)4, "子弹ID不合法", new ReadOnlySpan<(string, object)>(("子弹Id", (object)item)));
+				Log.Instance.Error((ELogModule)96, (ELogAuthor)4, "子弹ID不合法", new ReadOnlySpan<(string, object)>(("子弹Id", (object)item)));
 			}
 			else
 			{
@@ -1287,6 +1438,22 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		}
 	}
 
+	private void OnSkillPreloadTagChanged(int tagId, bool tagExists)
+	{
+		if (!tagExists || EntityAssetElement == null || !CharacterSkillPreloadByTag.TryGetValue(tagId, out int[] value))
+		{
+			return;
+		}
+		int[] array = value;
+		foreach (int skillId in array)
+		{
+			if (QueueSkillLoad(skillId))
+			{
+				_ = PreloadModelNew.Instance?.EnablePreloadLog ?? false;
+			}
+		}
+	}
+
 	private void OnMonsterBeginFight(int tagId, bool tagExists)
 	{
 		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
@@ -1310,17 +1477,17 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitMorph_003Ed__72))]
+	[AsyncStateMachine(typeof(_003CInitMorph_003Ed__86))]
 	public UniTask InitMorph()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitMorph_003Ed__72 obj = default;
+		_003CInitMorph_003Ed__86 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitMorph_003Ed__72>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitMorph_003Ed__86>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1354,13 +1521,17 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 	{
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0015: Expected Obj, but got Unknown
-		_timeLimit = new TimeLimit((long?)5000L);
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Expected Obj, but got Unknown
+		_totalTimeLimit = new TimeLimit((long?)5000L);
+		_monsterTimeLimit = new TimeLimit((long?)2000L);
 		_lastResetFrame = -1;
 	}
 
 	public static void ResetStaticDefaultValue()
 	{
-		_timeLimit = null;
+		_totalTimeLimit = null;
+		_monsterTimeLimit = null;
 		_lastResetFrame = -1;
 	}
 
@@ -1408,11 +1579,11 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		{
 			return false;
 		}
-		if (rolePreloadComponent.WaitLoadSkillList != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)WaitLoadSkillList), "WaitLoadSkillList"))
+		if (rolePreloadComponent.WaitLoadSkillQueue != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)WaitLoadSkillQueue), "WaitLoadSkillQueue"))
 		{
 			return false;
 		}
-		if (rolePreloadComponent.WaitLoadBulletList != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)WaitLoadBulletList), "WaitLoadBulletList"))
+		if (rolePreloadComponent.WaitLoadBulletQueue != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)WaitLoadBulletQueue), "WaitLoadBulletQueue"))
 		{
 			return false;
 		}
@@ -1432,7 +1603,12 @@ public class RolePreloadComponent : EntityComponent, IStaticVariableResetter
 		{
 			return false;
 		}
+		IsMonsterEntity = rolePreloadComponent.IsMonsterEntity;
 		IsInDungeon = rolePreloadComponent.IsInDungeon;
+		if (rolePreloadComponent.LevelSeqPrewarmHandleIds != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LevelSeqPrewarmHandleIds), "LevelSeqPrewarmHandleIds"))
+		{
+			return false;
+		}
 		return true;
 	}
 }

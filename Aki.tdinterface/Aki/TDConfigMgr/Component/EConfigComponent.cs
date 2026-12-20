@@ -209,7 +209,8 @@ public enum EConfigComponent
 	NoiseRemovalComponent,
 	SceneTextComponent,
 	NavMeshComponent,
-	DynamicLevelPlayComponent,
 	FrequencyPaintComponent,
-	TurntableConnectorComponent
+	TurntableConnectorComponent,
+	AbilityTransferComponent,
+	SceneRadioEmitComponent
 }

@@ -11,11 +11,11 @@ public sealed class SecRoleFightFlowResponse : IMessage<SecRoleFightFlowResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogIdFieldNumber = 14;
+	public const int LogIdFieldNumber = 7;
 
 	private long logId_;
 
-	public const int ErrorFieldNumber = 5;
+	public const int ErrorFieldNumber = 4;
 
 	private DErrorResult error_;
 
@@ -153,12 +153,12 @@ public sealed class SecRoleFightFlowResponse : IMessage<SecRoleFightFlowResponse
 	{
 		if (error_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Error);
 		}
 		if (LogId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(LogId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class SecRoleFightFlowResponse : IMessage<SecRoleFightFlowResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 34u:
 				if (error_ == null)
 				{
 					Error = new DErrorResult();
 				}
 				input.ReadMessage((IMessage)(object)Error);
 				break;
-			case 112u:
+			case 56u:
 				LogId = input.ReadInt64();
 				break;
 			}

@@ -56,8 +56,35 @@ public class BoxPanel : WorldMapSecondaryUiLayoutA
 		if (parameters.Length != 0 && parameters[0] is MarkItem markItem)
 		{
 			LayoutContext.MarkItem = markItem;
-			WorldMapSecondaryUiLayoutHelper.UpdateIconAndTitle(LayoutContext);
-			WorldMapSecondaryUiLayoutHelper.UpdateBoxDesc(LayoutContext);
+			WorldMapSecondaryUiLayoutHelper.UpdateIcon(LayoutContext);
+			UUIText title = LayoutContext.Title;
+			if (title != null)
+			{
+				string text;
+				if (markItem is TreasureBoxMarkItem treasureBoxMarkItem)
+				{
+					text = treasureBoxMarkItem.GetTitleText() ?? "";
+				}
+				else
+				{
+					text = ((!(markItem is SoundBoxMarkItem soundBoxMarkItem)) ? "" : (soundBoxMarkItem.GetTitleText() ?? ""));
+				}
+				title.SetText(text, true);
+			}
+			title = LayoutContext.DescriptionText;
+			if (title != null)
+			{
+				string text;
+				if (markItem is TreasureBoxMarkItem treasureBoxMarkItem2)
+				{
+					text = treasureBoxMarkItem2.GetDescText() ?? "";
+				}
+				else
+				{
+					text = ((!(markItem is SoundBoxMarkItem soundBoxMarkItem2)) ? "" : (soundBoxMarkItem2.GetDescText() ?? ""));
+				}
+				title.SetText(text, true);
+			}
 		}
 	}
 }

@@ -13,13 +13,13 @@ public sealed class FishingEntrustHandInRequest : IMessage<FishingEntrustHandInR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntrustIdFieldNumber = 10;
+	public const int EntrustIdFieldNumber = 3;
 
 	private int entrustId_;
 
-	public const int HandInItemFieldNumber = 7;
+	public const int HandInItemFieldNumber = 2;
 
-	private static readonly FieldCodec<FishingHandInItem> _repeated_handInItem_codec = FieldCodec.ForMessage<FishingHandInItem>(58u, FishingHandInItem.Parser);
+	private static readonly FieldCodec<FishingHandInItem> _repeated_handInItem_codec = FieldCodec.ForMessage<FishingHandInItem>(18u, FishingHandInItem.Parser);
 
 	private readonly RepeatedField<FishingHandInItem> handInItem_ = new RepeatedField<FishingHandInItem>();
 
@@ -145,7 +145,7 @@ public sealed class FishingEntrustHandInRequest : IMessage<FishingEntrustHandInR
 		handInItem_.WriteTo(ref output, _repeated_handInItem_codec);
 		if (EntrustId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(EntrustId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class FishingEntrustHandInRequest : IMessage<FishingEntrustHandInR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 18u:
 				handInItem_.AddEntriesFrom(ref input, _repeated_handInItem_codec);
 				break;
-			case 80u:
+			case 24u:
 				EntrustId = input.ReadInt32();
 				break;
 			}

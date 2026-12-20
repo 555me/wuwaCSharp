@@ -17,9 +17,9 @@ public sealed class SignActivityResponse : IMessage<SignActivityResponse>, IMess
 
 	private ErrorCode errorCode_;
 
-	public const int ItemMapFieldNumber = 10;
+	public const int ItemMapFieldNumber = 3;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 82u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 26u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -208,7 +208,7 @@ public sealed class SignActivityResponse : IMessage<SignActivityResponse>, IMess
 			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 26u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
 			}

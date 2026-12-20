@@ -11,7 +11,7 @@ public sealed class RollBlockOpenGamePlayNotify : IMessage<RollBlockOpenGamePlay
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 1;
+	public const int InfoFieldNumber = 7;
 
 	private RollBlockGamePlayPbInfo info_;
 
@@ -126,7 +126,7 @@ public sealed class RollBlockOpenGamePlayNotify : IMessage<RollBlockOpenGamePlay
 	{
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RollBlockOpenGamePlayNotify : IMessage<RollBlockOpenGamePlay
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

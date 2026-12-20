@@ -13,9 +13,9 @@ public sealed class PayShopUnlockNotify : IMessage<PayShopUnlockNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockListFieldNumber = 6;
+	public const int UnlockListFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_unlockList_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_unlockList_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> unlockList_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PayShopUnlockNotify : IMessage<PayShopUnlockNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48 && num != 50)
+			if (num != 24 && num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

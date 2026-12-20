@@ -11,7 +11,7 @@ public sealed class ModifySignatureRequest : IMessage<ModifySignatureRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SignatureFieldNumber = 14;
+	public const int SignatureFieldNumber = 3;
 
 	private string signature_ = "";
 
@@ -126,7 +126,7 @@ public sealed class ModifySignatureRequest : IMessage<ModifySignatureRequest>, I
 	{
 		if (Signature.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)26);
 			output.WriteString(Signature);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ModifySignatureRequest : IMessage<ModifySignatureRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

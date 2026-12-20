@@ -19,15 +19,15 @@ public sealed class NewTowerSeasonTaskDataUpdateNotify : IMessage<NewTowerSeason
 
 	private readonly RepeatedField<ActivityTask> seasonTasks_ = new RepeatedField<ActivityTask>();
 
-	public const int AddsFieldNumber = 14;
+	public const int AddsFieldNumber = 5;
 
-	private static readonly FieldCodec<ActivityTask> _repeated_adds_codec = FieldCodec.ForMessage<ActivityTask>(114u, ActivityTask.Parser);
+	private static readonly FieldCodec<ActivityTask> _repeated_adds_codec = FieldCodec.ForMessage<ActivityTask>(42u, ActivityTask.Parser);
 
 	private readonly RepeatedField<ActivityTask> adds_ = new RepeatedField<ActivityTask>();
 
-	public const int RemovesFieldNumber = 9;
+	public const int RemovesFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> removes_ = new RepeatedField<int>();
 
@@ -147,9 +147,9 @@ public sealed class NewTowerSeasonTaskDataUpdateNotify : IMessage<NewTowerSeason
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		seasonTasks_.WriteTo(ref output, _repeated_seasonTasks_codec);
 		removes_.WriteTo(ref output, _repeated_removes_codec);
 		adds_.WriteTo(ref output, _repeated_adds_codec);
+		seasonTasks_.WriteTo(ref output, _repeated_seasonTasks_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -203,15 +203,15 @@ public sealed class NewTowerSeasonTaskDataUpdateNotify : IMessage<NewTowerSeason
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
-				seasonTasks_.AddEntriesFrom(ref input, _repeated_seasonTasks_codec);
-				break;
-			case 72u:
-			case 74u:
+			case 16u:
+			case 18u:
 				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
 				break;
-			case 114u:
+			case 42u:
 				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
+				break;
+			case 58u:
+				seasonTasks_.AddEntriesFrom(ref input, _repeated_seasonTasks_codec);
 				break;
 			}
 		}

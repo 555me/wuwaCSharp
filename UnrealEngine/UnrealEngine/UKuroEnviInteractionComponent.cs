@@ -31,6 +31,8 @@ public class UKuroEnviInteractionComponent : UActorComponent, IUnrealUObject, IU
 
 	internal static int __PropertyOffset_bUpdateRainOcclusion;
 
+	internal static int __PropertyOffset_bFlyWaterEffectActive;
+
 	internal static int __PropertyOffset_bUseSPModelCharacterData;
 
 	internal static int __PropertyOffset_ModelConfigId;
@@ -118,6 +120,18 @@ public class UKuroEnviInteractionComponent : UActorComponent, IUnrealUObject, IU
 		set
 		{
 			*(bool*)(NativePtr + __PropertyOffset_bUpdateRainOcclusion) = value;
+		}
+	}
+
+	public unsafe bool bFlyWaterEffectActive
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bFlyWaterEffectActive);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bFlyWaterEffectActive) = value;
 		}
 	}
 
@@ -253,6 +267,11 @@ public class UKuroEnviInteractionComponent : UActorComponent, IUnrealUObject, IU
 		__SetNiagaraCompShiftColor_Internal(NativePtr, NiagaraComponent?.NativePtr ?? IntPtr.Zero);
 	}
 
+	public void SetFlyWaterEffectActive(bool bActive)
+	{
+		__SetFlyWaterEffectActive_Internal(NativePtr, bActive);
+	}
+
 	public void SetDecalCompShiftColor(UDecalComponent? DecalComponent)
 	{
 		__SetDecalCompShiftColor_Internal(NativePtr, DecalComponent?.NativePtr ?? IntPtr.Zero);
@@ -291,6 +310,9 @@ public class UKuroEnviInteractionComponent : UActorComponent, IUnrealUObject, IU
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetNiagaraCompShiftColor_Internal(nint @this, nint NiagaraComponent);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetFlyWaterEffectActive_Internal(nint @this, bool bActive);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetDecalCompShiftColor_Internal(nint @this, nint DecalComponent);

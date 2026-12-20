@@ -11,7 +11,7 @@ public sealed class PlayerVoxelEnvRequest : IMessage<PlayerVoxelEnvRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VoxelEnvFieldNumber = 10;
+	public const int VoxelEnvFieldNumber = 8;
 
 	private int voxelEnv_;
 
@@ -126,7 +126,7 @@ public sealed class PlayerVoxelEnvRequest : IMessage<PlayerVoxelEnvRequest>, IMe
 	{
 		if (VoxelEnv != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(VoxelEnv);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerVoxelEnvRequest : IMessage<PlayerVoxelEnvRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

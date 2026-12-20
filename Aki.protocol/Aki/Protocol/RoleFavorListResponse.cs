@@ -13,13 +13,13 @@ public sealed class RoleFavorListResponse : IMessage<RoleFavorListResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 14;
+	public const int ErrCodeFieldNumber = 15;
 
 	private ErrorCode errCode_;
 
-	public const int FavorListFieldNumber = 2;
+	public const int FavorListFieldNumber = 12;
 
-	private static readonly FieldCodec<RoleFavor> _repeated_favorList_codec = FieldCodec.ForMessage<RoleFavor>(18u, RoleFavor.Parser);
+	private static readonly FieldCodec<RoleFavor> _repeated_favorList_codec = FieldCodec.ForMessage<RoleFavor>(98u, RoleFavor.Parser);
 
 	private readonly RepeatedField<RoleFavor> favorList_ = new RepeatedField<RoleFavor>();
 
@@ -145,7 +145,7 @@ public sealed class RoleFavorListResponse : IMessage<RoleFavorListResponse>, IMe
 		favorList_.WriteTo(ref output, _repeated_favorList_codec);
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class RoleFavorListResponse : IMessage<RoleFavorListResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 98u:
 				favorList_.AddEntriesFrom(ref input, _repeated_favorList_codec);
 				break;
-			case 112u:
+			case 120u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

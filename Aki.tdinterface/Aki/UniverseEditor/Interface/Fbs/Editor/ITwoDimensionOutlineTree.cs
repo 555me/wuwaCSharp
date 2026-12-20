@@ -34,11 +34,6 @@ public struct ITwoDimensionOutlineTree : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITwoDimensionOutlineTree GetRootAsITwoDimensionOutlineTree(ByteBuffer _bb)
 	{
 		return GetRootAsITwoDimensionOutlineTree(_bb, default);
@@ -60,68 +55,5 @@ public struct ITwoDimensionOutlineTree : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITwoDimensionOutlineTree> CreateITwoDimensionOutlineTree(FlatBufferBuilder builder, Offset<ITwoDimensionOutlineFolderNode> RootOffset = default(Offset<ITwoDimensionOutlineFolderNode>), int NextFolderIndex = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNextFolderIndex(builder, NextFolderIndex);
-		AddRoot(builder, RootOffset);
-		return EndITwoDimensionOutlineTree(builder);
-	}
-
-	public static void StartITwoDimensionOutlineTree(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddRoot(FlatBufferBuilder builder, Offset<ITwoDimensionOutlineFolderNode> rootOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, rootOffset.Value, 0);
-	}
-
-	public static void AddNextFolderIndex(FlatBufferBuilder builder, int nextFolderIndex)
-	{
-		builder.AddInt(1, nextFolderIndex, 0);
-	}
-
-	public static Offset<ITwoDimensionOutlineTree> EndITwoDimensionOutlineTree(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITwoDimensionOutlineTree>(builder.EndTable());
-	}
-
-	public ITwoDimensionOutlineTreeT UnPack()
-	{
-		ITwoDimensionOutlineTreeT twoDimensionOutlineTreeT = new ITwoDimensionOutlineTreeT();
-		UnPackTo(twoDimensionOutlineTreeT);
-		return twoDimensionOutlineTreeT;
-	}
-
-	public void UnPackTo(ITwoDimensionOutlineTreeT _o)
-	{
-		_o.Root = (Root.HasValue ? Root.Value.UnPack() : null);
-		_o.NextFolderIndex = NextFolderIndex;
-	}
-
-	public static Offset<ITwoDimensionOutlineTree> Pack(FlatBufferBuilder builder, ITwoDimensionOutlineTreeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<ITwoDimensionOutlineFolderNode> rootOffset = ((_o.Root == null) ? default(Offset<ITwoDimensionOutlineFolderNode>) : ITwoDimensionOutlineFolderNode.Pack(builder, _o.Root));
-		return CreateITwoDimensionOutlineTree(builder, rootOffset, _o.NextFolderIndex);
 	}
 }

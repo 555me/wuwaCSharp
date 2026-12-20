@@ -11,11 +11,11 @@ public sealed class PhantomBattleMasterInfoNotify : IMessage<PhantomBattleMaster
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleMasterInfoFieldNumber = 8;
+	public const int PhantomBattleMasterInfoFieldNumber = 5;
 
 	private PhantomBattleMasterInfo phantomBattleMasterInfo_;
 
-	public const int ActivityIdFieldNumber = 12;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
@@ -153,12 +153,12 @@ public sealed class PhantomBattleMasterInfoNotify : IMessage<PhantomBattleMaster
 	{
 		if (phantomBattleMasterInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)PhantomBattleMasterInfo);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class PhantomBattleMasterInfoNotify : IMessage<PhantomBattleMaster
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 42u:
 				if (phantomBattleMasterInfo_ == null)
 				{
 					PhantomBattleMasterInfo = new PhantomBattleMasterInfo();
 				}
 				input.ReadMessage((IMessage)(object)PhantomBattleMasterInfo);
 				break;
-			case 96u:
+			case 64u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

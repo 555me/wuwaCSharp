@@ -62,7 +62,7 @@ public class GeneralContext : IStaticVariableResetter
 
 	public static GeneralContext? Copy(GeneralContext obj)
 	{
-		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
 		if (obj == null)
 		{
 			return null;
@@ -124,6 +124,9 @@ public class GeneralContext : IStaticVariableResetter
 			result = SplinePointArrivalContext.Create(splinePointArrivalContext.EntityId, splinePointArrivalContext.SplineId, splinePointArrivalContext.PointIndex);
 			break;
 		}
+		case EGeneralContextType.CollectiblesDetection:
+			result = CollectiblesDetectionContext.Create(obj.SubType);
+			break;
 		}
 		return result;
 	}

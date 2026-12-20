@@ -13,9 +13,9 @@ public sealed class SceneStepGroupInfoNotify : IMessage<SceneStepGroupInfoNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StepGroupInfoFieldNumber = 13;
+	public const int StepGroupInfoFieldNumber = 2;
 
-	private static readonly FieldCodec<SceneStepGroupInfo> _repeated_stepGroupInfo_codec = FieldCodec.ForMessage<SceneStepGroupInfo>(106u, SceneStepGroupInfo.Parser);
+	private static readonly FieldCodec<SceneStepGroupInfo> _repeated_stepGroupInfo_codec = FieldCodec.ForMessage<SceneStepGroupInfo>(18u, SceneStepGroupInfo.Parser);
 
 	private readonly RepeatedField<SceneStepGroupInfo> stepGroupInfo_ = new RepeatedField<SceneStepGroupInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SceneStepGroupInfoNotify : IMessage<SceneStepGroupInfoNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

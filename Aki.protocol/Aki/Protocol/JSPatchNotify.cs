@@ -11,7 +11,7 @@ public sealed class JSPatchNotify : IMessage<JSPatchNotify>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ContentFieldNumber = 5;
+	public const int ContentFieldNumber = 4;
 
 	private string content_ = "";
 
@@ -126,7 +126,7 @@ public sealed class JSPatchNotify : IMessage<JSPatchNotify>, IMessage, IEquatabl
 	{
 		if (Content.Length != 0)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)34);
 			output.WriteString(Content);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class JSPatchNotify : IMessage<JSPatchNotify>, IMessage, IEquatabl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

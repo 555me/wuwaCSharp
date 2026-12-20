@@ -34,11 +34,6 @@ public struct TCsvFindSunSpiritLevelData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static TCsvFindSunSpiritLevelData GetRootAsTCsvFindSunSpiritLevelData(ByteBuffer _bb)
 	{
 		return GetRootAsTCsvFindSunSpiritLevelData(_bb, default);
@@ -60,68 +55,5 @@ public struct TCsvFindSunSpiritLevelData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<TCsvFindSunSpiritLevelData> CreateTCsvFindSunSpiritLevelData(FlatBufferBuilder builder, int Id = 0, Offset<IFindSunSpiritLevelConfig> DataOffset = default(Offset<IFindSunSpiritLevelConfig>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddData(builder, DataOffset);
-		AddId(builder, Id);
-		return EndTCsvFindSunSpiritLevelData(builder);
-	}
-
-	public static void StartTCsvFindSunSpiritLevelData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(0, id, 0);
-	}
-
-	public static void AddData(FlatBufferBuilder builder, Offset<IFindSunSpiritLevelConfig> dataOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, dataOffset.Value, 0);
-	}
-
-	public static Offset<TCsvFindSunSpiritLevelData> EndTCsvFindSunSpiritLevelData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<TCsvFindSunSpiritLevelData>(builder.EndTable());
-	}
-
-	public TCsvFindSunSpiritLevelDataT UnPack()
-	{
-		TCsvFindSunSpiritLevelDataT tCsvFindSunSpiritLevelDataT = new TCsvFindSunSpiritLevelDataT();
-		UnPackTo(tCsvFindSunSpiritLevelDataT);
-		return tCsvFindSunSpiritLevelDataT;
-	}
-
-	public void UnPackTo(TCsvFindSunSpiritLevelDataT _o)
-	{
-		_o.Id = Id;
-		_o.Data = (Data.HasValue ? Data.Value.UnPack() : null);
-	}
-
-	public static Offset<TCsvFindSunSpiritLevelData> Pack(FlatBufferBuilder builder, TCsvFindSunSpiritLevelDataT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IFindSunSpiritLevelConfig> dataOffset = ((_o.Data == null) ? default(Offset<IFindSunSpiritLevelConfig>) : IFindSunSpiritLevelConfig.Pack(builder, _o.Data));
-		return CreateTCsvFindSunSpiritLevelData(builder, _o.Id, dataOffset);
 	}
 }

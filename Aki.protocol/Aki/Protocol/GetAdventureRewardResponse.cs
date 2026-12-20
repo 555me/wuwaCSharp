@@ -11,11 +11,11 @@ public sealed class GetAdventureRewardResponse : IMessage<GetAdventureRewardResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 12;
+	public const int CodeFieldNumber = 1;
 
 	private ErrorCode code_;
 
-	public const int IdFieldNumber = 9;
+	public const int IdFieldNumber = 8;
 
 	private int id_;
 
@@ -151,15 +151,15 @@ public sealed class GetAdventureRewardResponse : IMessage<GetAdventureRewardResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(Id);
-		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)Code);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GetAdventureRewardResponse : IMessage<GetAdventureRewardResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				Id = input.ReadInt32();
-				break;
-			case 96u:
+			case 8u:
 				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 64u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

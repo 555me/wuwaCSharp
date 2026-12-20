@@ -21,11 +21,6 @@ public struct IResumeSystemRewardPopupType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IResumeSystemRewardPopupType GetRootAsIResumeSystemRewardPopupType(ByteBuffer _bb)
 	{
 		return GetRootAsIResumeSystemRewardPopupType(_bb, default);
@@ -47,53 +42,5 @@ public struct IResumeSystemRewardPopupType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IResumeSystemRewardPopupType> CreateIResumeSystemRewardPopupType(FlatBufferBuilder builder, ESystemType Type = ESystemType.Shop)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIResumeSystemRewardPopupType(builder);
-	}
-
-	public static void StartIResumeSystemRewardPopupType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IResumeSystemRewardPopupType> EndIResumeSystemRewardPopupType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IResumeSystemRewardPopupType>(builder.EndTable());
-	}
-
-	public IResumeSystemRewardPopupTypeT UnPack()
-	{
-		IResumeSystemRewardPopupTypeT resumeSystemRewardPopupTypeT = new IResumeSystemRewardPopupTypeT();
-		UnPackTo(resumeSystemRewardPopupTypeT);
-		return resumeSystemRewardPopupTypeT;
-	}
-
-	public void UnPackTo(IResumeSystemRewardPopupTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IResumeSystemRewardPopupType> Pack(FlatBufferBuilder builder, IResumeSystemRewardPopupTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIResumeSystemRewardPopupType(builder, _o.Type);
 	}
 }

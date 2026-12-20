@@ -13,9 +13,9 @@ public sealed class PhantomItemRemoveNotify : IMessage<PhantomItemRemoveNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomItemIncrIdListFieldNumber = 11;
+	public const int PhantomItemIncrIdListFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_phantomItemIncrIdList_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_phantomItemIncrIdList_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> phantomItemIncrIdList_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomItemRemoveNotify : IMessage<PhantomItemRemoveNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88 && num != 90)
+			if (num != 104 && num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

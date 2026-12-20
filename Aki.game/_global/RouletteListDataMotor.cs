@@ -53,14 +53,14 @@ public class RouletteListDataMotor : RouletteListDataBase
 
 	private void Activate()
 	{
-		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "[RouletteMotor] 激活", new ReadOnlySpan<(string, object)>(("EquipSkillId", (object)EquipExploreSkillIdServer)));
+		Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "[RouletteMotor] 激活", new ReadOnlySpan<(string, object)>(("EquipSkillId", (object)EquipExploreSkillIdServer)));
 		CharacterExploreModel.Instance.SetExploreSkillId(EquipExploreSkillIdServer, EExploreSkillLayer.Roulette, "摩托轮盘激活");
 		RouletteController.Instance.ExploreSkillSetRequest(EquipExploreSkillIdServer);
 	}
 
 	private void Deactivate()
 	{
-		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "[RouletteMotor] 取消激活", new ReadOnlySpan<(string, object)>(("EquipSkillId", (object)EquipExploreSkillIdServer)));
+		Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "[RouletteMotor] 取消激活", new ReadOnlySpan<(string, object)>(("EquipSkillId", (object)EquipExploreSkillIdServer)));
 		RouletteModel.Instance.RecoverEquipExploreSkillId();
 	}
 

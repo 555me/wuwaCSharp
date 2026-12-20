@@ -21,11 +21,6 @@ public struct IMonsterNpcInteractionConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterNpcInteractionConfig GetRootAsIMonsterNpcInteractionConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterNpcInteractionConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IMonsterNpcInteractionConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterNpcInteractionConfig> CreateIMonsterNpcInteractionConfig(FlatBufferBuilder builder, EMonsterNpcInteractionType Type = EMonsterNpcInteractionType.WallRun)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMonsterNpcInteractionConfig(builder);
-	}
-
-	public static void StartIMonsterNpcInteractionConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMonsterNpcInteractionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMonsterNpcInteractionConfig> EndIMonsterNpcInteractionConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterNpcInteractionConfig>(builder.EndTable());
-	}
-
-	public IMonsterNpcInteractionConfigT UnPack()
-	{
-		IMonsterNpcInteractionConfigT monsterNpcInteractionConfigT = new IMonsterNpcInteractionConfigT();
-		UnPackTo(monsterNpcInteractionConfigT);
-		return monsterNpcInteractionConfigT;
-	}
-
-	public void UnPackTo(IMonsterNpcInteractionConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMonsterNpcInteractionConfig> Pack(FlatBufferBuilder builder, IMonsterNpcInteractionConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterNpcInteractionConfig(builder, _o.Type);
 	}
 }

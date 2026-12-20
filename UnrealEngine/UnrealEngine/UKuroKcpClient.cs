@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroNetwork.KuroKcpClient")]
-[UnrealStructLayout(984, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 984)]
+[UnrealStructLayout(904, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 904)]
 public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroNetwork.KuroKcpClient";
@@ -32,10 +32,6 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 
 	private FOnReceivedPushDelegate? _OnRecPush;
 
-	internal static int __PropertyOffset_OnRecTcpException;
-
-	private FOnReceivedTcpExceptionDelegate? _OnRecTcpException;
-
 	internal static int __PropertyOffset_OnError;
 
 	private FOnError? _OnError;
@@ -49,14 +45,6 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_IsTickDrivenOutside;
 
 	internal static int __PropertyOffset_OpenSendVerify;
-
-	internal static int __PropertyOffset_OnTcpConnected;
-
-	private FOnKcpConnectTcpSuccessDelegate? _OnTcpConnected;
-
-	internal static int __PropertyOffset_OnTcpConnectFailed;
-
-	private FOnKcpConnectTcpFailedDelegate? _OnTcpConnectFailed;
 
 	public FOnKcpConnectSuccessDelegate OnConnectSuccess
 	{
@@ -107,19 +95,6 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 		set
 		{
 			FScriptDelegate.NativeCopy(NativePtr + __PropertyOffset_OnRecPush, value?.NativePtr ?? 0);
-		}
-	}
-
-	public FOnReceivedTcpExceptionDelegate OnRecTcpException
-	{
-		get
-		{
-			FastCheckIsValid();
-			return _OnRecTcpException ?? (_OnRecTcpException = new FOnReceivedTcpExceptionDelegate(NativePtr + __PropertyOffset_OnRecTcpException, this));
-		}
-		set
-		{
-			FScriptDelegate.NativeCopy(NativePtr + __PropertyOffset_OnRecTcpException, value?.NativePtr ?? 0);
 		}
 	}
 
@@ -196,32 +171,6 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 		}
 	}
 
-	public FOnKcpConnectTcpSuccessDelegate OnTcpConnected
-	{
-		get
-		{
-			FastCheckIsValid();
-			return _OnTcpConnected ?? (_OnTcpConnected = new FOnKcpConnectTcpSuccessDelegate(NativePtr + __PropertyOffset_OnTcpConnected, this));
-		}
-		set
-		{
-			FMulticastScriptDelegate.NativeCopy(NativePtr + __PropertyOffset_OnTcpConnected, value?.NativePtr ?? 0);
-		}
-	}
-
-	public FOnKcpConnectTcpFailedDelegate OnTcpConnectFailed
-	{
-		get
-		{
-			FastCheckIsValid();
-			return _OnTcpConnectFailed ?? (_OnTcpConnectFailed = new FOnKcpConnectTcpFailedDelegate(NativePtr + __PropertyOffset_OnTcpConnectFailed, this));
-		}
-		set
-		{
-			FMulticastScriptDelegate.NativeCopy(NativePtr + __PropertyOffset_OnTcpConnectFailed, value?.NativePtr ?? 0);
-		}
-	}
-
 	public new static UClassStackOnlyPtr StaticClass()
 	{
 		return _ClassPtr;
@@ -240,13 +189,6 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 	public void TickOutside(float DeltaSeconds)
 	{
 		__TickOutside_Internal(NativePtr, DeltaSeconds);
-	}
-
-	public unsafe void StartTcpConnect(string Addr, int Port)
-	{
-		FString Addr2 = FString.AllocTemp(Addr);
-		__StartTcpConnect_Internal(NativePtr, in Addr2, Port);
-		FString.NativeDestruct(&Addr2);
 	}
 
 	public void SetKcpWndSize(int SndWnd, int RcvWnd)
@@ -284,29 +226,9 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 		__SetEnType_Internal(NativePtr, Type, MsgId);
 	}
 
-	public void SendTcpMessage(short RpcId, short MsgId, in FArrayBuffer ArrayBuffer)
-	{
-		__SendTcpMessage_Internal(NativePtr, RpcId, MsgId, in ArrayBuffer);
-	}
-
 	public bool SendM(sbyte MsgType, int SeqNo, short RpcId, short MsgId, in FArrayBuffer ArrayBuffer, bool UseKcp)
 	{
 		return __SendM_Internal(NativePtr, MsgType, SeqNo, RpcId, MsgId, in ArrayBuffer, UseKcp);
-	}
-
-	public bool IsTcpConnectStart()
-	{
-		return __IsTcpConnectStart_Internal(NativePtr);
-	}
-
-	public void HandleTcpConnectFailed()
-	{
-		__HandleTcpConnectFailed_Internal(NativePtr);
-	}
-
-	public void HandleTcpConnected()
-	{
-		__HandleTcpConnected_Internal(NativePtr);
 	}
 
 	public void HandleKcpConnect(uint NeedCrcCheck, uint Conv)
@@ -322,10 +244,10 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 		return result;
 	}
 
-	public unsafe bool DoConnect(string Addr, int Port, bool CrcCheckDisable, bool bAddTraceId)
+	public unsafe bool DoConnect(string Addr, int Port, bool CrcCheckDisable)
 	{
 		FString Addr2 = FString.AllocTemp(Addr);
-		bool result = __DoConnect_Internal(NativePtr, in Addr2, Port, CrcCheckDisable, bAddTraceId);
+		bool result = __DoConnect_Internal(NativePtr, in Addr2, Port, CrcCheckDisable);
 		FString.NativeDestruct(&Addr2);
 		return result;
 	}
@@ -343,16 +265,8 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 		return result;
 	}
 
-	public void CloseTcpConnect()
-	{
-		__CloseTcpConnect_Internal(NativePtr);
-	}
-
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __TickOutside_Internal(nint @this, float DeltaSeconds);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern void __StartTcpConnect_Internal(nint @this, in FString Addr, int Port);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetKcpWndSize_Internal(nint @this, int SndWnd, int RcvWnd);
@@ -376,19 +290,7 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 	private static extern void __SetEnType_Internal(nint @this, byte Type, short MsgId);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern void __SendTcpMessage_Internal(nint @this, short RpcId, short MsgId, in FArrayBuffer ArrayBuffer);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __SendM_Internal(nint @this, sbyte MsgType, int SeqNo, short RpcId, short MsgId, in FArrayBuffer ArrayBuffer, bool UseKcp);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern bool __IsTcpConnectStart_Internal(nint @this);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern void __HandleTcpConnectFailed_Internal(nint @this);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern void __HandleTcpConnected_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __HandleKcpConnect_Internal(nint @this, uint NeedCrcCheck, uint Conv);
@@ -397,16 +299,13 @@ public class UKuroKcpClient : UObject, IUnrealUObject, IUnrealObject
 	private unsafe static extern FString* __GetDebugString_Internal(nint @this, in FArrayBuffer ArrayBuffer, in FString Separator, short MsgId, int SeqNo);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern bool __DoConnect_Internal(nint @this, in FString Addr, int Port, bool CrcCheckDisable, bool bAddTraceId);
+	private static extern bool __DoConnect_Internal(nint @this, in FString Addr, int Port, bool CrcCheckDisable);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __Disconnect_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __Connect_Internal(nint @this, in FString Addr, int Port, bool CrcCheckDisable);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern void __CloseTcpConnect_Internal(nint @this);
 
 	static UKuroKcpClient()
 	{

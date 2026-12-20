@@ -295,7 +295,7 @@ public class CharacterInteractivePerformComponent : EntityComponent
 				buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 				buffer[1] = ("Signal", config.Id);
 				buffer[2] = ("Path", path);
-				instance.Error((ELogModule)187, (ELogAuthor)51, "[InteractivePerform] 加载响应Montage失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)190, (ELogAuthor)51, "[InteractivePerform] 加载响应Montage失败", (ReadOnlySpan<(string, object)>)buffer);
 				FinishRequest();
 			}
 			else

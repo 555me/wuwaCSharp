@@ -1,11 +1,9 @@
 using System;
-using System.Collections.Generic;
-using UnrealEngine.Extension;
 
 [Model(0)]
 public class WaitEntityTaskModel : ModelBase
 {
-	private Dictionary<int, WaitEntityTask>? TaskMap;
+	private OrderedMap<int, WaitEntityTask>? TaskMap;
 
 	private const int MaxTraversingMapScale = 10000;
 
@@ -25,7 +23,7 @@ public class WaitEntityTaskModel : ModelBase
 
 	protected override bool OnInit()
 	{
-		TaskMap = new Dictionary<int, WaitEntityTask>();
+		TaskMap = new OrderedMap<int, WaitEntityTask>();
 		return true;
 	}
 
@@ -37,8 +35,8 @@ public class WaitEntityTaskModel : ModelBase
 
 	public void AddTask(int taskId, WaitEntityTask task)
 	{
-		Dictionary<int, WaitEntityTask>? taskMap = TaskMap;
-		if (taskMap == null || !taskMap.TryAdd(taskId, task))
+		OrderedMap<int, WaitEntityTask>? taskMap = TaskMap;
+		if (taskMap == null || !taskMap.Add(taskId, task))
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
@@ -56,52 +54,44 @@ public class WaitEntityTaskModel : ModelBase
 
 	private void EntityEventHandler(long creatureDataId, int pbDataId, bool isAdd)
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		if (TaskMap == null)
 		{
 			return;
 		}
 		int count = TaskMap.Count;
-		PoolArray<WaitEntityTask> val = PoolArrayExtensions.ToPoolArray<WaitEntityTask>((IEnumerable<WaitEntityTask>)TaskMap.Values);
+		int num = 0;
+		Enumerator<int, WaitEntityTask> enumerator = TaskMap.GetEnumerator();
 		try
 		{
-			PoolArrayEnumerator<WaitEntityTask> enumerator = val.GetEnumerator();
-			try
+			while (enumerator.MoveNext())
 			{
-				while (enumerator.MoveNext())
+				WaitEntityTask value = enumerator.Current.Value;
+				if (isAdd)
 				{
-					WaitEntityTask current = enumerator.Current;
-					if (isAdd)
-					{
-						current.OnAddEntity(creatureDataId, pbDataId);
-					}
-					else
-					{
-						current.OnRemoveEntity(creatureDataId, pbDataId);
-					}
-					if (TaskMap.Count - count >= 10000)
-					{
-						Log instance = Log.Instance;
-						_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-						buffer[0] = ("creatureDataId", creatureDataId);
-						buffer[1] = ("pbDataId", pbDataId);
-						buffer[2] = ("task", current);
-						instance.Error((ELogModule)9, (ELogAuthor)73, "[WaitEntityTaskModel] 可能是WaitEntityTask的Callback中又创建了WaitEntityTask，导致死循环, 请检查", (ReadOnlySpan<(string, object)>)buffer);
-						break;
-					}
+					value.OnAddEntity(creatureDataId, pbDataId);
 				}
-			}
-			finally
-			{
-				((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+				else
+				{
+					value.OnRemoveEntity(creatureDataId, pbDataId);
+				}
+				num++;
+				if (num - count >= 10000)
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+					buffer[0] = ("creatureDataId", creatureDataId);
+					buffer[1] = ("pbDataId", pbDataId);
+					buffer[2] = ("task", value);
+					instance.Error((ELogModule)9, (ELogAuthor)73, "[WaitEntityTaskModel] 可能是WaitEntityTask的Callback中又创建了WaitEntityTask，导致死循环, 请检查", (ReadOnlySpan<(string, object)>)buffer);
+					break;
+				}
 			}
 		}
 		finally
 		{
-			((IDisposable)val/*cast due to constrained. prefix*/).Dispose();
+			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 		}
 	}
 

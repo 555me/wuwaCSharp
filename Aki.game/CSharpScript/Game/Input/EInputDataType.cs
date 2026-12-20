@@ -9,5 +9,9 @@ public enum EInputDataType
 	SpringManor,
 	MotorcycleArrow,
 	PinballBattle,
-	Kurotato
+	Kurotato,
+	DarkTide,
+	DarkTideHub,
+	MeleeMecha,
+	RemoteMecha
 }

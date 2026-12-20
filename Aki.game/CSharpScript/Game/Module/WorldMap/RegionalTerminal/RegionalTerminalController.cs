@@ -25,12 +25,12 @@ public class RegionalTerminalController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)19616, (Action<IMessage, CallbackStatus>)OnAreaTerminalInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)19051, (Action<IMessage, CallbackStatus>)OnAreaTerminalInfoNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19616);
+		Net.Instance.UnRegister((ENotifyMessageId)19051);
 	}
 
 	private void OnAreaTerminalInfoNotify(IMessage? msg, CallbackStatus? callbackStatus)
@@ -51,7 +51,7 @@ public class RegionalTerminalController : ControllerBase
 		{
 			RegionalTerminalModel.Instance.SetUnlockAreaMapGroupId(item);
 		}
-		Log.Instance.Info((ELogModule)57, (ELogAuthor)38, "[RegionalTerminal] UnlockAreaMapGroup", new ReadOnlySpan<(string, object)>(("Ids", (object)val.AreaMapGroup)));
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "[RegionalTerminal] UnlockAreaMapGroup", new ReadOnlySpan<(string, object)>(("Ids", (object)val.AreaMapGroup)));
 	}
 
 	public void RequestTerminalPinOperation(int gameplayId, bool isPin, Action<bool>? callback = null)
@@ -61,7 +61,7 @@ public class RegionalTerminalController : ControllerBase
 		AreaTerminalPinOperationRequest val = new AreaTerminalPinOperationRequest();
 		val.Id = gameplayId;
 		val.OpType = isPin;
-		Net.Instance.Call((ERequestMessageId)21848, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24018, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -74,7 +74,7 @@ public class RegionalTerminalController : ControllerBase
 			}
 			else if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)27615);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)24996);
 				callback?.Invoke(obj: false);
 			}
 			else

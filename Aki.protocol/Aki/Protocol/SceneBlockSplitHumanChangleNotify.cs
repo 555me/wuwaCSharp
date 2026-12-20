@@ -13,19 +13,19 @@ public sealed class SceneBlockSplitHumanChangleNotify : IMessage<SceneBlockSplit
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 8;
+	public const int PlayerIdFieldNumber = 14;
 
 	private int playerId_;
 
-	public const int DownloadBlockIdFieldNumber = 6;
+	public const int DownloadBlockIdFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_downloadBlockId_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_downloadBlockId_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> downloadBlockId_ = new RepeatedField<int>();
 
-	public const int DeleteBlockIdFieldNumber = 7;
+	public const int DeleteBlockIdFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_deleteBlockId_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_deleteBlockId_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> deleteBlockId_ = new RepeatedField<int>();
 
@@ -158,11 +158,11 @@ public sealed class SceneBlockSplitHumanChangleNotify : IMessage<SceneBlockSplit
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		downloadBlockId_.WriteTo(ref output, _repeated_downloadBlockId_codec);
 		deleteBlockId_.WriteTo(ref output, _repeated_deleteBlockId_codec);
+		downloadBlockId_.WriteTo(ref output, _repeated_downloadBlockId_codec);
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -224,15 +224,15 @@ public sealed class SceneBlockSplitHumanChangleNotify : IMessage<SceneBlockSplit
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-			case 50u:
-				downloadBlockId_.AddEntriesFrom(ref input, _repeated_downloadBlockId_codec);
-				break;
-			case 56u:
-			case 58u:
+			case 24u:
+			case 26u:
 				deleteBlockId_.AddEntriesFrom(ref input, _repeated_deleteBlockId_codec);
 				break;
-			case 64u:
+			case 104u:
+			case 106u:
+				downloadBlockId_.AddEntriesFrom(ref input, _repeated_downloadBlockId_codec);
+				break;
+			case 112u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

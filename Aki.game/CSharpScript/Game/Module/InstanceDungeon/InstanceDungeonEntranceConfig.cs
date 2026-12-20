@@ -58,6 +58,8 @@ public class InstanceDungeonEntranceConfig : ConfigBase
 		FlowMap[EInstanceEntranceFlowType.LordGymFirst] = new InstanceDungeonEntranceFlowLordGymFirst();
 		FlowMap[EInstanceEntranceFlowType.LordGymSecond] = new InstanceDungeonEntranceFlowLordGymSecond();
 		FlowMap[EInstanceEntranceFlowType.LordGymThird5] = new InstanceDungeonEntranceFlowLordGymThird5();
+		FlowMap[EInstanceEntranceFlowType.RedNameMonster] = new InstanceDungeonEntranceFlowRedNameMonster();
+		FlowMap[EInstanceEntranceFlowType.LordGymFourth] = new InstanceDungeonEntranceFlowLordGymFourth();
 		return true;
 	}
 
@@ -66,7 +68,7 @@ public class InstanceDungeonEntranceConfig : ConfigBase
 		Nullable config = ConfigInstanceDungeonEntranceById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "获取副本入口配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "获取副本入口配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -86,7 +88,7 @@ public class InstanceDungeonEntranceConfig : ConfigBase
 			InstanceDungeonEntrance value = config.Value;
 			return value.MapBgPath;
 		}
-		Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
+		Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
 		return null;
 	}
 
@@ -108,7 +110,7 @@ public class InstanceDungeonEntranceConfig : ConfigBase
 		int? num2 = num;
 		if ((!num2.HasValue || num2.GetValueOrDefault() == 0) ? true : false)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "获取副本入口流程错误", new ReadOnlySpan<(string, object)>(("flowId", (object)num2)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "获取副本入口流程错误", new ReadOnlySpan<(string, object)>(("flowId", (object)num2)));
 			num2 = 1;
 		}
 		return num2.Value;
@@ -132,7 +134,7 @@ public class InstanceDungeonEntranceConfig : ConfigBase
 		int? num2 = num;
 		if ((!num2.HasValue || num2.GetValueOrDefault() == 0) ? true : false)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "获取副本入口流程错误", new ReadOnlySpan<(string, object)>(("flowId", (object)num2)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "获取副本入口流程错误", new ReadOnlySpan<(string, object)>(("flowId", (object)num2)));
 			num2 = 1;
 		}
 		return FlowMap.GetValueOrDefault((EInstanceEntranceFlowType)num2.Value);
@@ -281,7 +283,7 @@ public class InstanceDungeonEntranceConfig : ConfigBase
 	{
 		if (!InstanceId2EntranceCfg.TryGetValue(instanceId, out var value))
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)65, $"未找到副本入口，请检查副本表配置，instanceId: {instanceId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)65, $"未找到副本入口，请检查副本表配置，instanceId: {instanceId}", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		return value.Id;

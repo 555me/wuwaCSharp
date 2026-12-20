@@ -28,8 +28,6 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 
 	private const int TRACE_ERROR_THRESHOLD = 3;
 
-	private const string DEFAULT_DA_PATH = "/Game/Aki/Character/Role/FemaleZ2/AimisiGD/Data/DA_FloatingMovementConfig.DA_FloatingMovementConfig";
-
 	[StaticVariableRuleIgnore]
 	public static readonly List<int> EmptyArray;
 
@@ -83,6 +81,12 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 	public bool WasOnGround;
 
 	public FloatingMovementConfig? Config;
+
+	public UKuroCustomMovementFloating? FloatingConfigHolder;
+
+	private bool FloatingConfigLoaded;
+
+	private bool UsingDefaultConfig;
 
 	public BaseTagComponent? TagComp;
 
@@ -159,6 +163,8 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 
 	public override bool NeedStartInternal => true;
 
+	public override bool NeedActivateInternal => true;
+
 	public override bool NeedEndInternal => true;
 
 	public override bool NeedEnableInternal => true;
@@ -213,6 +219,14 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		return true;
 	}
 
+	protected override void OnActivate()
+	{
+		if (StateMachine != null)
+		{
+			RegisterFloatingConfig();
+		}
+	}
+
 	protected override void OnEnable()
 	{
 		_ = Debug;
@@ -237,6 +251,7 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 
 	protected override bool OnEnd()
 	{
+		FloatingConfigHolder = null;
 		CharacterActorComponent? actorComp = ActorComp;
 		if (actorComp == null || !actorComp.IsAutonomousProxy)
 		{
@@ -255,16 +270,16 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		return true;
 	}
 
-	public void EnableFloating(string daPath)
+	public void EnableFloating()
 	{
 		if (InFloatingState)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)58, "[悬浮模式]重复进入", new ReadOnlySpan<(string, object)>(("daPath", (object)daPath)));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)58, "[悬浮模式]重复进入", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		InFloatingState = true;
-		Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[悬浮模式][总开关]进入悬浮模式", new ReadOnlySpan<(string, object)>(("daPath", (object)daPath)));
-		InitConfig(daPath, EnterFloatingInternal);
+		Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[悬浮模式][总开关]进入悬浮模式", default(ReadOnlySpan<(string, object)>));
+		InitConfig(EnterFloatingInternal);
 	}
 
 	public void DisableFloating()
@@ -272,7 +287,7 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		if (InFloatingState)
 		{
 			InFloatingState = false;
-			Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[悬浮模式][总开关]离开悬浮模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[悬浮模式][总开关]离开悬浮模式", default(ReadOnlySpan<(string, object)>));
 			LeaveFloatingInternal();
 		}
 	}
@@ -1013,7 +1028,7 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		{
 			if (tagExists)
 			{
-				EnableFloating("/Game/Aki/Character/Role/FemaleZ2/AimisiGD/Data/DA_FloatingMovementConfig.DA_FloatingMovementConfig");
+				EnableFloating();
 			}
 			else
 			{
@@ -1030,18 +1045,81 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		});
 	}
 
-	private void InitConfig(string daPath, Action callback)
+	private void RegisterFloatingConfig()
+	{
+		CharacterConfigComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterConfigComponent>();
+		if (component == null)
+		{
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)58, "[悬浮模式]缺少 CharacterConfigComponent，跳过配置注册", default(ReadOnlySpan<(string, object)>));
+			return;
+		}
+		string customMovementDataTablePath = CharacterConfigComponent.GetCustomMovementDataTablePath(MoveComp, (EKuroCustomMovementMode)15);
+		if (!string.IsNullOrEmpty(customMovementDataTablePath))
+		{
+			if (FloatingConfigHolder == null)
+			{
+				FloatingConfigHolder = UE.NewObject<UKuroCustomMovementFloating>((UnrealUObject)null, (string)null, (EObjectFlags)0);
+			}
+			FloatingConfigLoaded = false;
+			component.RegisterConfig(FloatingConfigHolder.FloatingConfigHelper, (UObject?)(object)FloatingConfigHolder, customMovementDataTablePath, null, OnFloatingConfigLoaded);
+		}
+	}
+
+	private void OnFloatingConfigLoaded(bool success)
+	{
+		if (FloatingConfigHolder == null)
+		{
+			return;
+		}
+		FloatingConfigLoaded = true;
+		if (!success)
+		{
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)58, "[悬浮模式]配置表注册失败，使用默认参数", default(ReadOnlySpan<(string, object)>));
+		}
+		else if (InFloatingState && UsingDefaultConfig)
+		{
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[悬浮模式]配置表加载完成，悬浮中补刷新配置", default(ReadOnlySpan<(string, object)>));
+			ApplyFloatingConfig();
+			EFloatingMovementType? eFloatingMovementType = StateMachine?.CurrentState;
+			if (eFloatingMovementType.HasValue)
+			{
+				StateMachine.Switch(eFloatingMovementType.Value);
+			}
+		}
+	}
+
+	private void InitConfig(Action callback)
+	{
+		UsingDefaultConfig = false;
+		if (!FloatingConfigLoaded && FloatingConfigHolder != null)
+		{
+			((EntityComponent)this).Entity.GetComponent<CharacterConfigComponent>()?.LoadPendingConfigTableSync(FloatingConfigHolder.FloatingConfigHelper);
+		}
+		ApplyFloatingConfig();
+		callback();
+	}
+
+	private void ApplyFloatingConfig()
 	{
 		if (Config == null)
 		{
 			Config = new FloatingMovementConfig();
 		}
-		BP_FloatingMovementConfig_C bP_FloatingMovementConfig_C = ResourceSystem.Instance.Load<BP_FloatingMovementConfig_C>(daPath, "js_undefined");
-		if (bP_FloatingMovementConfig_C != null && ((UnrealObject)bP_FloatingMovementConfig_C).IsValid())
+		UKuroCustomMovementFloating? floatingConfigHolder = FloatingConfigHolder;
+		BP_FloatingMovementConfig_C bP_FloatingMovementConfig_C = ((floatingConfigHolder != null) ? floatingConfigHolder.FloatingMovementConfig : null) as BP_FloatingMovementConfig_C;
+		UsingDefaultConfig = bP_FloatingMovementConfig_C == null || !((UnrealObject)bP_FloatingMovementConfig_C).IsValid();
+		if (!UsingDefaultConfig)
 		{
 			Config.Init(bP_FloatingMovementConfig_C);
 		}
-		callback();
+		else if (FloatingConfigLoaded)
+		{
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)58, "[悬浮模式]DataBag 未提供悬浮配置 DA，使用默认参数", default(ReadOnlySpan<(string, object)>));
+		}
+		else
+		{
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)58, "[悬浮模式]配置表尚未加载完成，暂用默认参数", default(ReadOnlySpan<(string, object)>));
+		}
 	}
 
 	private void InitFloatingStateMachine()
@@ -1129,6 +1207,16 @@ public class CharacterFloatingComponent : EntityComponent, IStaticVariableResett
 		{
 			return false;
 		}
+		if (characterFloatingComponent.FloatingConfigHolder == null)
+		{
+			FloatingConfigHolder = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FloatingConfigHolder), "FloatingConfigHolder"))
+		{
+			return false;
+		}
+		FloatingConfigLoaded = characterFloatingComponent.FloatingConfigLoaded;
+		UsingDefaultConfig = characterFloatingComponent.UsingDefaultConfig;
 		if (characterFloatingComponent.TagComp == null)
 		{
 			TagComp = null;

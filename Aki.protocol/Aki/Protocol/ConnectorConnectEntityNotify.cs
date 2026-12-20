@@ -13,9 +13,9 @@ public sealed class ConnectorConnectEntityNotify : IMessage<ConnectorConnectEnti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConnectEntityInfosFieldNumber = 11;
+	public const int ConnectEntityInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<ConnectEntityInfo> _repeated_connectEntityInfos_codec = FieldCodec.ForMessage<ConnectEntityInfo>(90u, ConnectEntityInfo.Parser);
+	private static readonly FieldCodec<ConnectEntityInfo> _repeated_connectEntityInfos_codec = FieldCodec.ForMessage<ConnectEntityInfo>(50u, ConnectEntityInfo.Parser);
 
 	private readonly RepeatedField<ConnectEntityInfo> connectEntityInfos_ = new RepeatedField<ConnectEntityInfo>();
 
@@ -160,7 +160,7 @@ public sealed class ConnectorConnectEntityNotify : IMessage<ConnectorConnectEnti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

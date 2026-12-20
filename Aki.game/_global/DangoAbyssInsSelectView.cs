@@ -511,7 +511,7 @@ public class DangoAbyssInsSelectView : UiViewBase
 		InstanceDungeonEntranceModel.Instance.EntranceId = instEntranceId;
 		if (!GameModeModel.Instance.IsMulti)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)28, "非联机下无法进行组队挑战，请联系程序查BUG", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)28, "非联机下无法进行组队挑战，请联系程序查BUG", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BattleTeamModel.Instance.Context.SetMultiEntry(value: true);

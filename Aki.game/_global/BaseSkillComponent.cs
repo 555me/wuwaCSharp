@@ -25,7 +25,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBeginSkillAsync_003Ed__180 : IAsyncStateMachine
+	private struct _003CBeginSkillAsync_003Ed__181 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -70,7 +70,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Skill>, _003CBeginSkillAsync_003Ed__180>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Skill>, _003CBeginSkillAsync_003Ed__181>(ref val, ref this);
 						return;
 					}
 				}
@@ -122,7 +122,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTryGetSkillAsync_003Ed__178 : IAsyncStateMachine
+	private struct _003CTryGetSkillAsync_003Ed__179 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -166,7 +166,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CTryGetSkillAsync_003Ed__178>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CTryGetSkillAsync_003Ed__179>(ref val, ref this);
 						return;
 					}
 				}
@@ -310,6 +310,8 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 	private static readonly int interruptTag = GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.可被技能打断"];
 
 	private bool IsLoaded;
+
+	private bool IsAutonomousProxy;
 
 	public readonly Dictionary<int, Skill> LoadedSkills = new Dictionary<int, Skill>();
 
@@ -513,13 +515,14 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0033: Invalid comparison between Unknown and I4
 		CreatureDataComponent creatureDataComp = CreatureDataComp;
-		if (Math.Abs(strengthCost) > 0f && !creatureDataComp.IsAutoRole())
+		if (Math.Abs(strengthCost) > 0f && !creatureDataComp.IsAutoRole() && (!creatureDataComp.IsMonster() || (int)creatureDataComp.GetMonsterMatchType().GetValueOrDefault() != 4))
 		{
-			if (creatureDataComp.IsMonster())
+			BaseTagComponent? tagComp = TagComp;
+			if (tagComp == null)
 			{
-				return (int)creatureDataComp.GetMonsterMatchType().GetValueOrDefault() != 4;
+				return true;
 			}
-			return true;
+			return !tagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]);
 		}
 		return false;
 	}
@@ -853,6 +856,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 	{
 		GiveSkills();
 		IsLoaded = true;
+		IsAutonomousProxy = ActorComp?.IsAutonomousProxy ?? false;
 		EventSystem.Instance.Add(EEventName.CharOnEndPlay, (Delegate)new Action<Entity>(OnCharacterEndPlay));
 		EventSystem.Instance.Add(EEventName.CharOnRoleDead, (Delegate)new Action<int>(CharOnRoleDead));
 		EventSystem.Instance.Add<ERemoveEntityType, EntityHandle>(EEventName.RemoveEntity, OnRemoveEntity);
@@ -956,6 +960,12 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 
 	public void OnSwitchControl(bool control)
 	{
+		CreatureDataComponent? creatureDataComp = CreatureDataComp;
+		if (creatureDataComp != null && creatureDataComp.IsRole() && ActorComp?.IsAutonomousProxy == IsAutonomousProxy)
+		{
+			return;
+		}
+		IsAutonomousProxy = ActorComp?.IsAutonomousProxy ?? false;
 		foreach (var (num2, skill2) in LoadedSkills)
 		{
 			if (skill2.Active)
@@ -1896,19 +1906,19 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 		return LoadedSkills[skillId];
 	}
 
-	[AsyncStateMachine(typeof(_003CTryGetSkillAsync_003Ed__178))]
+	[AsyncStateMachine(typeof(_003CTryGetSkillAsync_003Ed__179))]
 	private UniTask<Skill?> TryGetSkillAsync(int skillId, ISkillParam? skillParam = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CTryGetSkillAsync_003Ed__178 obj = default;
+		_003CTryGetSkillAsync_003Ed__179 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<Skill>.Create();
 		obj._003C_003E4__this = this;
 		obj.skillId = skillId;
 		obj.skillParam = skillParam;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTryGetSkillAsync_003Ed__178>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTryGetSkillAsync_003Ed__179>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1923,19 +1933,19 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 		SkillWaitingBeginList.Add(skillParam);
 	}
 
-	[AsyncStateMachine(typeof(_003CBeginSkillAsync_003Ed__180))]
+	[AsyncStateMachine(typeof(_003CBeginSkillAsync_003Ed__181))]
 	public UniTask<bool> BeginSkillAsync(int skillId, ISkillParam? skillParam = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CBeginSkillAsync_003Ed__180 obj = default;
+		_003CBeginSkillAsync_003Ed__181 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.skillId = skillId;
 		obj.skillParam = skillParam;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBeginSkillAsync_003Ed__180>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBeginSkillAsync_003Ed__181>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1961,10 +1971,10 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_055c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_059d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_070a: Expected Obj, but got Unknown
+		//IL_056d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_070f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_071b: Expected Obj, but got Unknown
 		if (!CheckIsLoaded())
 		{
 			return false;
@@ -2019,17 +2029,20 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 			SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.Skill, entity3, "BaseSkillComponent.CheckSkillCanBegin条件不满足", buffer3);
 			return false;
 		}
-		ESkillBeginReplaceResult eSkillBeginReplaceResult = TryReplaceSkillBegin(new SkillBeginReplaceContext
+		if (skillParam.SkipReplaceSkill != true)
 		{
-			SourceSkill = skill,
-			SourceSkillInfo = skillInfo,
-			SkillParam = skillParam,
-			SkillsToInterrupt = skillsToInterrupt,
-			InterruptSourceSkillTargets = interruptSourceSkillTargets
-		});
-		if (eSkillBeginReplaceResult != ESkillBeginReplaceResult.NotHandled)
-		{
-			return eSkillBeginReplaceResult == ESkillBeginReplaceResult.ReplacedSuccess;
+			ESkillBeginReplaceResult eSkillBeginReplaceResult = TryReplaceSkillBegin(new SkillBeginReplaceContext
+			{
+				SourceSkill = skill,
+				SourceSkillInfo = skillInfo,
+				SkillParam = skillParam,
+				SkillsToInterrupt = skillsToInterrupt,
+				InterruptSourceSkillTargets = interruptSourceSkillTargets
+			});
+			if (eSkillBeginReplaceResult != ESkillBeginReplaceResult.NotHandled)
+			{
+				return eSkillBeginReplaceResult == ESkillBeginReplaceResult.ReplacedSuccess;
+			}
 		}
 		interruptSourceSkillTargets();
 		bool flag2 = ActorComp?.IsAutonomousProxy ?? false;
@@ -2869,6 +2882,7 @@ public class BaseSkillComponent : EntityComponent, ISkillTableChangeListener
 			return false;
 		}
 		IsLoaded = baseSkillComponent.IsLoaded;
+		IsAutonomousProxy = baseSkillComponent.IsAutonomousProxy;
 		if (baseSkillComponent.LoadedSkills != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LoadedSkills), "LoadedSkills"))
 		{
 			return false;

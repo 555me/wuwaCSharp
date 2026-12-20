@@ -1025,7 +1025,7 @@ public class ShipTowerView : UiViewBase
 		{
 			ShipTowerModel.Instance.ClearChallengeStageData();
 		}
-		Log.Instance.Info((ELogModule)260, (ELogAuthor)70, "", new ReadOnlySpan<(string, object)>(("DataParam", (object)OpenParam)));
+		Log.Instance.Info((ELogModule)263, (ELogAuthor)70, "", new ReadOnlySpan<(string, object)>(("DataParam", (object)OpenParam)));
 	}
 
 	[AsyncStateMachine(typeof(_003CCheckShowWelcomeView_003Ed__41))]

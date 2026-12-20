@@ -313,6 +313,11 @@ public class BattleTeamModel : ModelBase
 		return Initializer.CreateRoleDataFromInstance(roleInstance);
 	}
 
+	public BattleRoleData CreateRoleDataFromPrewar(PrewarFormationData prewar)
+	{
+		return Initializer.CreateRoleDataFromPrewar(prewar);
+	}
+
 	public BattleRoleData CreateEmptyRoleData(int roleConfigId)
 	{
 		//IL_003a: Unknown result type (might be due to invalid IL or missing references)

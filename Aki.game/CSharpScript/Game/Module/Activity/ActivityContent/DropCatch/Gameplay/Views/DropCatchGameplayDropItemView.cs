@@ -32,7 +32,7 @@ public class DropCatchGameplayDropItemView : UiPanelBase
 		Nullable dropCatchDropItemById = DropCatchConfig.Instance.GetDropCatchDropItemById(num);
 		if (!dropCatchDropItemById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "找不到掉落物配置", new ReadOnlySpan<(string, object)>(("itemId", (object)num)));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "找不到掉落物配置", new ReadOnlySpan<(string, object)>(("itemId", (object)num)));
 			return;
 		}
 		DropCatchDropItem value = dropCatchDropItemById.Value;

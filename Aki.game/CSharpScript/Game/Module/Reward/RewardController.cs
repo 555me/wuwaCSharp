@@ -24,24 +24,24 @@ public class RewardController : UiControllerBase
 	protected override bool OnInit()
 	{
 		Model = RewardModel.Instance;
-		Log.Instance.Info((ELogModule)61, (ELogAuthor)8, "初始化", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)63, (ELogAuthor)8, "初始化", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Log.Instance.Info((ELogModule)61, (ELogAuthor)8, "初始化", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)63, (ELogAuthor)8, "初始化", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28463, (Action<IMessage, CallbackStatus>)DropInBagNotify);
+		Net.Instance.Register((ENotifyMessageId)15438, (Action<IMessage, CallbackStatus>)DropInBagNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28463);
+		Net.Instance.UnRegister((ENotifyMessageId)15438);
 	}
 
 	private void DropInBagNotify(IMessage? msg, CallbackStatus? _)
@@ -65,7 +65,7 @@ public class RewardController : UiControllerBase
 		PickUpDropItemRequest val = PickUpDropItemRequest.Create();
 		val.DropEntityId = creatureDataId;
 		WaitResponseDropSet.Add(creatureDataId);
-		Net.Instance.Call((ERequestMessageId)29110, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21337, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -91,7 +91,7 @@ public class RewardController : UiControllerBase
 				{
 					responseCallback(obj: false);
 				}
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)24726);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)22147);
 				if ((int)val2.ErrorCode == 200108)
 				{
 					AudioSystem.Instance.PostEvent("ui_pickup_capacity_full");

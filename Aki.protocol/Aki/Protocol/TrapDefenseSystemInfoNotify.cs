@@ -15,9 +15,9 @@ public sealed class TrapDefenseSystemInfoNotify : IMessage<TrapDefenseSystemInfo
 
 	private int _hasBits0;
 
-	public const int VariableKeyNamesFieldNumber = 7;
+	public const int VariableKeyNamesFieldNumber = 5;
 
-	private static readonly Codec<string, string> _map_variableKeyNames_codec = new Codec<string, string>(FieldCodec.ForString(10u, ""), FieldCodec.ForString(18u, ""), 58u);
+	private static readonly Codec<string, string> _map_variableKeyNames_codec = new Codec<string, string>(FieldCodec.ForString(10u, ""), FieldCodec.ForString(18u, ""), 42u);
 
 	private readonly MapField<string, string> variableKeyNames_ = new MapField<string, string>();
 
@@ -27,29 +27,29 @@ public sealed class TrapDefenseSystemInfoNotify : IMessage<TrapDefenseSystemInfo
 
 	private readonly RepeatedField<TrapDefenseSlot> slots_ = new RepeatedField<TrapDefenseSlot>();
 
-	public const int AuxiliariesFieldNumber = 8;
+	public const int AuxiliariesFieldNumber = 13;
 
-	private static readonly FieldCodec<TrapDefenseAuxiliaryInfo> _repeated_auxiliaries_codec = FieldCodec.ForMessage<TrapDefenseAuxiliaryInfo>(66u, TrapDefenseAuxiliaryInfo.Parser);
+	private static readonly FieldCodec<TrapDefenseAuxiliaryInfo> _repeated_auxiliaries_codec = FieldCodec.ForMessage<TrapDefenseAuxiliaryInfo>(106u, TrapDefenseAuxiliaryInfo.Parser);
 
 	private readonly RepeatedField<TrapDefenseAuxiliaryInfo> auxiliaries_ = new RepeatedField<TrapDefenseAuxiliaryInfo>();
 
-	public const int BuildingsFieldNumber = 3;
+	public const int BuildingsFieldNumber = 15;
 
-	private static readonly FieldCodec<TrapDefenseBuildingInfo> _repeated_buildings_codec = FieldCodec.ForMessage<TrapDefenseBuildingInfo>(26u, TrapDefenseBuildingInfo.Parser);
+	private static readonly FieldCodec<TrapDefenseBuildingInfo> _repeated_buildings_codec = FieldCodec.ForMessage<TrapDefenseBuildingInfo>(122u, TrapDefenseBuildingInfo.Parser);
 
 	private readonly RepeatedField<TrapDefenseBuildingInfo> buildings_ = new RepeatedField<TrapDefenseBuildingInfo>();
 
-	public const int TechParamsFieldNumber = 2;
+	public const int TechParamsFieldNumber = 14;
 
 	private TrapDefenseTechParam techParams_;
 
-	public const int ItemDatasFieldNumber = 9;
+	public const int ItemDatasFieldNumber = 8;
 
-	private static readonly FieldCodec<TrapDefenseItemPbData> _repeated_itemDatas_codec = FieldCodec.ForMessage<TrapDefenseItemPbData>(74u, TrapDefenseItemPbData.Parser);
+	private static readonly FieldCodec<TrapDefenseItemPbData> _repeated_itemDatas_codec = FieldCodec.ForMessage<TrapDefenseItemPbData>(66u, TrapDefenseItemPbData.Parser);
 
 	private readonly RepeatedField<TrapDefenseItemPbData> itemDatas_ = new RepeatedField<TrapDefenseItemPbData>();
 
-	public const int ChangedMiniMapFieldNumber = 15;
+	public const int ChangedMiniMapFieldNumber = 9;
 
 	private static readonly int ChangedMiniMapDefaultValue = 0;
 
@@ -254,21 +254,21 @@ public sealed class TrapDefenseSystemInfoNotify : IMessage<TrapDefenseSystemInfo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (techParams_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)TechParams);
-		}
-		buildings_.WriteTo(ref output, _repeated_buildings_codec);
 		slots_.WriteTo(ref output, _repeated_slots_codec);
 		variableKeyNames_.WriteTo(ref output, _map_variableKeyNames_codec);
-		auxiliaries_.WriteTo(ref output, _repeated_auxiliaries_codec);
 		itemDatas_.WriteTo(ref output, _repeated_itemDatas_codec);
 		if (HasChangedMiniMap)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ChangedMiniMap);
 		}
+		auxiliaries_.WriteTo(ref output, _repeated_auxiliaries_codec);
+		if (techParams_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)TechParams);
+		}
+		buildings_.WriteTo(ref output, _repeated_buildings_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -347,30 +347,30 @@ public sealed class TrapDefenseSystemInfoNotify : IMessage<TrapDefenseSystemInfo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 34u:
+				slots_.AddEntriesFrom(ref input, _repeated_slots_codec);
+				break;
+			case 42u:
+				variableKeyNames_.AddEntriesFrom(ref input, _map_variableKeyNames_codec);
+				break;
+			case 66u:
+				itemDatas_.AddEntriesFrom(ref input, _repeated_itemDatas_codec);
+				break;
+			case 72u:
+				ChangedMiniMap = input.ReadInt32();
+				break;
+			case 106u:
+				auxiliaries_.AddEntriesFrom(ref input, _repeated_auxiliaries_codec);
+				break;
+			case 114u:
 				if (techParams_ == null)
 				{
 					TechParams = new TrapDefenseTechParam();
 				}
 				input.ReadMessage((IMessage)(object)TechParams);
 				break;
-			case 26u:
+			case 122u:
 				buildings_.AddEntriesFrom(ref input, _repeated_buildings_codec);
-				break;
-			case 34u:
-				slots_.AddEntriesFrom(ref input, _repeated_slots_codec);
-				break;
-			case 58u:
-				variableKeyNames_.AddEntriesFrom(ref input, _map_variableKeyNames_codec);
-				break;
-			case 66u:
-				auxiliaries_.AddEntriesFrom(ref input, _repeated_auxiliaries_codec);
-				break;
-			case 74u:
-				itemDatas_.AddEntriesFrom(ref input, _repeated_itemDatas_codec);
-				break;
-			case 120u:
-				ChangedMiniMap = input.ReadInt32();
 				break;
 			}
 		}

@@ -152,7 +152,7 @@ public class PlatformSdkOpenHarmony : PlatformSdkBase
 			SdkParamCache = Json.Parse<OpenHarmonySdkParam>(sdkParams, (JsonSerializerOptions)null);
 			if (SdkParamCache == null)
 			{
-				Log.Instance.Error((ELogModule)113, (ELogAuthor)28, "GetSdkParamData parse failed", new ReadOnlySpan<(string, object)>(("data", (object)sdkParams)));
+				Log.Instance.Error((ELogModule)116, (ELogAuthor)28, "GetSdkParamData parse failed", new ReadOnlySpan<(string, object)>(("data", (object)sdkParams)));
 			}
 		}
 		return SdkParamCache;
@@ -206,7 +206,7 @@ public class PlatformSdkOpenHarmony : PlatformSdkBase
 		setFontParamOpenHarmony.fontName = currentFontName;
 		setFontParamOpenHarmony.fontPath = fontPath;
 		string text = JsonSerializer.Serialize(setFontParamOpenHarmony, KuroSdkJsonOptions.Unescaped);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("json", (object)text)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("json", (object)text)));
 		UKuroSDKManager.SetFont(text);
 	}
 
@@ -216,7 +216,11 @@ public class PlatformSdkOpenHarmony : PlatformSdkBase
 		openCustomerServiceExtendsInfoData.key = "version";
 		openCustomerServiceExtendsInfoData.label = "version";
 		openCustomerServiceExtendsInfoData.value = BaseConfigController.Instance.GetP4Version();
-		return JsonSerializer.Serialize(new OpenCustomerServiceExtendsInfoData[1] { openCustomerServiceExtendsInfoData }, KuroSdkJsonOptions.Unescaped);
+		return JsonSerializer.Serialize(new OpenCustomerServiceExtendsInfoData[2]
+		{
+			openCustomerServiceExtendsInfoData,
+			GetCustomServerDeviceInfo()
+		}, KuroSdkJsonOptions.Unescaped);
 	}
 
 	public override void OpenCustomerService(EKuroSdkOpenCustomerServerType fromType)
@@ -250,7 +254,7 @@ public class PlatformSdkOpenHarmony : PlatformSdkBase
 	public override void SdkCreateRole()
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报创建新角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报创建新角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string createRoleInfo = GetCreateRoleInfo();
@@ -322,7 +326,7 @@ public class PlatformSdkOpenHarmony : PlatformSdkBase
 		text += "}";
 		string text2 = JsonSerializer.Serialize(roleInfo, KuroSdkJsonOptions.Unescaped);
 		string text3 = StringUtils.Format("{\"RoleInfo\":{0},\"OrderInfo\":{1}}", new string[2] { text2, text });
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(("sdkJson", (object)text3)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(("sdkJson", (object)text3)));
 		return text3 ?? "";
 	}
 

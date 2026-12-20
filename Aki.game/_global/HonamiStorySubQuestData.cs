@@ -37,7 +37,7 @@ public class HonamiStorySubQuestData : HonamiStoryQuestDataBase
 		buffer[1] = ("status", StatusInternal);
 		buffer[2] = ("current", Current);
 		buffer[3] = ("target", Target);
-		instance.Info((ELogModule)284, (ELogAuthor)79, "HonamiStoryLimitTaskData UpdateData", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)287, (ELogAuthor)79, "HonamiStoryLimitTaskData UpdateData", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public override string GetNameKey()
@@ -103,7 +103,7 @@ public class HonamiStorySubQuestData : HonamiStoryQuestDataBase
 		{
 			if (levelPlayInfo.CanTrack)
 			{
-				Log.Instance.Info((ELogModule)284, (ELogAuthor)79, "支线任务追踪 - " + levelPlayInfo.Name, new ReadOnlySpan<(string, object)>(("isTrack", (object)isTrack)));
+				Log.Instance.Info((ELogModule)287, (ELogAuthor)79, "支线任务追踪 - " + levelPlayInfo.Name, new ReadOnlySpan<(string, object)>(("isTrack", (object)isTrack)));
 				if (isTrack)
 				{
 					levelPlayInfo.SetTrackPriorityOverride(0);

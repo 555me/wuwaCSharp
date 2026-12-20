@@ -269,12 +269,12 @@ public class CommonQteSingleClickView : CommonQteViewBase<CommonQteSingleClickCo
 		KeyItem?.Show();
 	}
 
-	protected override void OnRefreshIcon(ULGUITexturePackerSpriteData sprite)
+	protected override void OnRefreshIcon(ULGUISpriteData_BaseObject sprite)
 	{
 		UUISprite? iconItem = IconItem;
 		if (iconItem != null)
 		{
-			((UUISpriteBase)iconItem).SetSprite((ULGUISpriteData_BaseObject)(object)sprite, false);
+			((UUISpriteBase)iconItem).SetSprite(sprite, false);
 		}
 		UUISprite? iconItem2 = IconItem;
 		if (iconItem2 != null)

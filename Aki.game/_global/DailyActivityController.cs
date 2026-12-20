@@ -45,7 +45,7 @@ public class DailyActivityController : UiControllerBase
 				if (num != 0)
 				{
 					LivenessRequest val = LivenessRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19066, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20713, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -136,7 +136,7 @@ public class DailyActivityController : UiControllerBase
 				{
 					LivenessTaskTakeRequest val = LivenessTaskTakeRequest.Create();
 					val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29864, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18666, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -162,7 +162,7 @@ public class DailyActivityController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23181);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17331);
 					result = false;
 				}
 			}
@@ -206,16 +206,16 @@ public class DailyActivityController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20096, (Action<IMessage, CallbackStatus>)OnReceiveDailyActivityUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17669, (Action<IMessage, CallbackStatus>)OnReceiveDailyActivityRefreshNotify);
-		Net.Instance.Register((ENotifyMessageId)22746, (Action<IMessage, CallbackStatus>)OnReceiveDailyActivityValueNotify);
+		Net.Instance.Register((ENotifyMessageId)28216, (Action<IMessage, CallbackStatus>)OnReceiveDailyActivityUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15025, (Action<IMessage, CallbackStatus>)OnReceiveDailyActivityRefreshNotify);
+		Net.Instance.Register((ENotifyMessageId)17062, (Action<IMessage, CallbackStatus>)OnReceiveDailyActivityValueNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20096);
-		Net.Instance.UnRegister((ENotifyMessageId)17669);
-		Net.Instance.UnRegister((ENotifyMessageId)22746);
+		Net.Instance.UnRegister((ENotifyMessageId)28216);
+		Net.Instance.UnRegister((ENotifyMessageId)15025);
+		Net.Instance.UnRegister((ENotifyMessageId)17062);
 	}
 
 	protected override void OnAddEvents()
@@ -278,12 +278,12 @@ public class DailyActivityController : UiControllerBase
 	{
 		if (goalIds.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)288, (ELogAuthor)38, "RequestDailyActivityReward GoalIds is empty", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)291, (ELogAuthor)38, "RequestDailyActivityReward GoalIds is empty", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LivenessTakeRequest val = LivenessTakeRequest.Create();
 		val.Ids.AddRange((IEnumerable<int>)goalIds);
-		Net.Instance.Call((ERequestMessageId)24082, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)responseAction, 0);
+		Net.Instance.Call((ERequestMessageId)20597, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)responseAction, 0);
 		void responseAction(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -309,7 +309,7 @@ public class DailyActivityController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15626);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19798);
 				}
 			}
 		}

@@ -120,7 +120,7 @@ public class TsTaskNpcMoveToVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 		buffer[0] = ("NpcEntityId", NpcEntityId);
 		buffer[1] = ("VehicleEntityId", VehicleEntityId);
 		buffer[2] = ("Result", result);
-		instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:移动到载具上车点失败(路径中断/不可达)", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:移动到载具上车点失败(路径中断/不可达)", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void DrawDebugWaypoints(Vector start)
@@ -243,7 +243,7 @@ public class TsTaskNpcMoveToVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 		int? ridingVehicle = NpcVehicleRiderController.Instance.GetRidingVehicle(NpcEntityId);
 		if (!ridingVehicle.HasValue)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:NPC未绑定任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:NPC未绑定任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
 			Finish(bSuccess: false);
 			return;
 		}
@@ -255,7 +255,7 @@ public class TsTaskNpcMoveToVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", NpcEntityId);
 			buffer[1] = ("VehicleEntityId", ridingVehicle);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
 			NpcVehicleRiderController.Instance.NotifyRideEntityInvalid(VehicleEntityId);
 			Finish(bSuccess: false);
 			return;
@@ -266,7 +266,7 @@ public class TsTaskNpcMoveToVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("NpcEntityId", NpcEntityId);
 			buffer2[1] = ("VehicleEntityId", ridingVehicle);
-			instance3.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:载具上车点不可达", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:载具上车点不可达", (ReadOnlySpan<(string, object)>)buffer2);
 			NpcVehicleRiderController.Instance.ReleaseVehicle(NpcEntityId);
 			Finish(bSuccess: false);
 			return;
@@ -319,7 +319,7 @@ public class TsTaskNpcMoveToVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 		buffer3[2] = ("PathPointCount", list.Count);
 		buffer3[3] = ("MoveState", TsMoveState);
 		buffer3[4] = ("EndDistance", TsEndDistance);
-		instance4.Info((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 开始移动到载具上车点", (ReadOnlySpan<(string, object)>)buffer3);
+		instance4.Info((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 开始移动到载具上车点", (ReadOnlySpan<(string, object)>)buffer3);
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -355,7 +355,7 @@ public class TsTaskNpcMoveToVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 		Entity val = EntitySystem.Instance.Get(NpcEntityId);
 		if (val == null || !val.Active)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:NPC实体失效", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:NPC实体失效", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
 			NpcVehicleRiderController.Instance.ReleaseVehicle(NpcEntityId);
 			Finish(bSuccess: false);
 			return;
@@ -367,7 +367,7 @@ public class TsTaskNpcMoveToVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", NpcEntityId);
 			buffer[1] = ("VehicleEntityId", VehicleEntityId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcMoveToVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
 			NpcVehicleRiderController.Instance.NotifyRideEntityInvalid(VehicleEntityId);
 			Finish(bSuccess: false);
 		}

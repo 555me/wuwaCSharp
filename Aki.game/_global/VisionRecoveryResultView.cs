@@ -107,7 +107,7 @@ public class VisionRecoveryResultView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 						}
 						goto IL_015c;
 					}
-					Log.Instance.Info((ELogModule)158, (ELogAuthor)59, "VisionRecoveryResultView responseData为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)161, (ELogAuthor)59, "VisionRecoveryResultView responseData为空", default(ReadOnlySpan<(string, object)>));
 					break;
 				case 0:
 					val = _003C_003Eu__1;
@@ -285,7 +285,7 @@ public class VisionRecoveryResultView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 						}
 						goto IL_0184;
 					}
-					Log.Instance.Info((ELogModule)158, (ELogAuthor)59, "VisionRecoveryResultView 次奖励转换失败，返回空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)161, (ELogAuthor)59, "VisionRecoveryResultView 次奖励转换失败，返回空", default(ReadOnlySpan<(string, object)>));
 					item.SetUIActive(false);
 				}
 				goto end_IL_000e;
@@ -394,7 +394,7 @@ public class VisionRecoveryResultView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 		List<PhantomItemData> phantomItemDataListByAddCountItemInfo = InventoryModel.Instance.GetPhantomItemDataListByAddCountItemInfo(items);
 		if (phantomItemDataListByAddCountItemInfo.Count <= 0)
 		{
-			Log.Instance.Info((ELogModule)158, (ELogAuthor)59, "VisionRecoveryResultView 主奖励为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)161, (ELogAuthor)59, "VisionRecoveryResultView 主奖励为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

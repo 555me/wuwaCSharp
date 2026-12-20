@@ -34,11 +34,6 @@ public struct IVisualNovelDisplayItemImage : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelDisplayItemImage GetRootAsIVisualNovelDisplayItemImage(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelDisplayItemImage(_bb, default);
@@ -60,60 +55,5 @@ public struct IVisualNovelDisplayItemImage : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelDisplayItemImage> CreateIVisualNovelDisplayItemImage(FlatBufferBuilder builder, EVisualNovelDisplayItemType Type = EVisualNovelDisplayItemType.Image, int DisplayImageId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDisplayImageId(builder, DisplayImageId);
-		AddType(builder, Type);
-		return EndIVisualNovelDisplayItemImage(builder);
-	}
-
-	public static void StartIVisualNovelDisplayItemImage(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelDisplayItemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDisplayImageId(FlatBufferBuilder builder, int displayImageId)
-	{
-		builder.AddInt(1, displayImageId, 0);
-	}
-
-	public static Offset<IVisualNovelDisplayItemImage> EndIVisualNovelDisplayItemImage(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelDisplayItemImage>(builder.EndTable());
-	}
-
-	public IVisualNovelDisplayItemImageT UnPack()
-	{
-		IVisualNovelDisplayItemImageT visualNovelDisplayItemImageT = new IVisualNovelDisplayItemImageT();
-		UnPackTo(visualNovelDisplayItemImageT);
-		return visualNovelDisplayItemImageT;
-	}
-
-	public void UnPackTo(IVisualNovelDisplayItemImageT _o)
-	{
-		_o.Type = Type;
-		_o.DisplayImageId = DisplayImageId;
-	}
-
-	public static Offset<IVisualNovelDisplayItemImage> Pack(FlatBufferBuilder builder, IVisualNovelDisplayItemImageT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisualNovelDisplayItemImage(builder, _o.Type, _o.DisplayImageId);
 	}
 }

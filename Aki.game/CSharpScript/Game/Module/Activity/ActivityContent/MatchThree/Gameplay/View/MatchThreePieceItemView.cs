@@ -200,7 +200,7 @@ public class MatchThreePieceItemView : UiPanelBase
 		AUIBaseActor? rootActor = RootActor;
 		if (((rootActor != null) ? rootActor.GetSequencePlayContextOfKey(text) : null) == null)
 		{
-			Log.Instance.Error((ELogModule)346, (ELogAuthor)118, "[PlayBoardRefreshAsync] 棋子缺少 Born 动效", new ReadOnlySpan<(string, object)>(("Type", (object)Type)));
+			Log.Instance.Error((ELogModule)349, (ELogAuthor)118, "[PlayBoardRefreshAsync] 棋子缺少 Born 动效", new ReadOnlySpan<(string, object)>(("Type", (object)Type)));
 			return UniTask.CompletedTask;
 		}
 		return PlayAnimAsync(text);

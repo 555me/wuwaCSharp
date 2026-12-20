@@ -11,7 +11,7 @@ public sealed class PhBaPlanSetFiveStarSwitchResponse : IMessage<PhBaPlanSetFive
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 13;
+	public const int CodeFieldNumber = 9;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class PhBaPlanSetFiveStarSwitchResponse : IMessage<PhBaPlanSetFive
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhBaPlanSetFiveStarSwitchResponse : IMessage<PhBaPlanSetFive
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

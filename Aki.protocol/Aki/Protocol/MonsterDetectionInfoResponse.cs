@@ -13,9 +13,9 @@ public sealed class MonsterDetectionInfoResponse : IMessage<MonsterDetectionInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DetectionTargetFieldNumber = 4;
+	public const int DetectionTargetFieldNumber = 5;
 
-	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(34u, Aki.Protocol.DetectionTarget.Parser);
+	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(42u, Aki.Protocol.DetectionTarget.Parser);
 
 	private readonly RepeatedField<DetectionTarget> detectionTarget_ = new RepeatedField<DetectionTarget>();
 
@@ -160,7 +160,7 @@ public sealed class MonsterDetectionInfoResponse : IMessage<MonsterDetectionInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -82,7 +82,7 @@ public class SceneItemDamageComponent : EntityComponent
 
 	private void OnHit(HitInformation hitData)
 	{
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
 		if (Config.MatchRoleOption != null && Config.MatchRoleOption.Count > 0)
 		{
 			if (!SceneTeamController.Instance.IsMatchRoleOption(Config.MatchRoleOption))

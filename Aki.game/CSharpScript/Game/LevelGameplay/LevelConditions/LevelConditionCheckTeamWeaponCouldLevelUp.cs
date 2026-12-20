@@ -8,9 +8,9 @@ public class LevelConditionCheckTeamWeaponCouldLevelUp : LevelConditionBase
 {
 	public override bool Check(Condition inConditionInfo, AActor? inTrigger, params object[] eventArgs)
 	{
-		foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true))
+		foreach (SceneTeamItem teamNormalRoleItem in SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true))
 		{
-			int getConfigId = teamItem.GetConfigId;
+			int getConfigId = teamNormalRoleItem.GetConfigId;
 			if (!(WeaponModel.Instance.GetWeaponDataByRoleDataId(getConfigId) is WeaponInstance weaponInstance) || weaponInstance == null)
 			{
 				continue;

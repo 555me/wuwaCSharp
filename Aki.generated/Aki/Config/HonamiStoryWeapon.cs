@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct HonamiStoryWeapon : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ExtraSuitAddEnhanceLevelCache;
+	private Dictionary<int, int>? ExtraSuitAddEnhanceLevelCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -595,13 +594,7 @@ public struct HonamiStoryWeapon : IFlatbufferObject
 	{
 		if (ExtraSuitAddEnhanceLevelCache == null)
 		{
-			ExtraSuitAddEnhanceLevelCache = ExtraSuitAddEnhanceLevelIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ExtraSuitAddEnhanceLevelCache = ExtraSuitAddEnhanceLevelIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetExtraSuitAddEnhanceLevelFrozenDict()
-	{
-		EnsureExtraSuitAddEnhanceLevelCacheIfNeeded();
-		return ExtraSuitAddEnhanceLevelCache;
 	}
 }

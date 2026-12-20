@@ -53,7 +53,7 @@ public class MotorSkinRecommendView : UiTabViewBase
 					motorSkinRecommendView.RecommendData = PayShopModel.Instance.GetRecommendDataById(num2);
 					if (PayGiftModel.Instance.GetPayShopGoodsById(motorSkinRecommendView.RecommendData.RecommendId) == null)
 					{
-						Log.Instance.Error((ELogModule)65, (ELogAuthor)5, "PayGiftData is null", new ReadOnlySpan<(string, object)>(("id", (object)num2)));
+						Log.Instance.Error((ELogModule)67, (ELogAuthor)5, "PayGiftData is null", new ReadOnlySpan<(string, object)>(("id", (object)num2)));
 					}
 					string prefabPath = motorSkinRecommendView.RecommendData.PrefabPath;
 					List<UniTask> list = new List<UniTask>();

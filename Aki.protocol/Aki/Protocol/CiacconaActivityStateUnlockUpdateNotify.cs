@@ -11,15 +11,15 @@ public sealed class CiacconaActivityStateUnlockUpdateNotify : IMessage<CiacconaA
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
-	public const int State1UnlockFieldNumber = 2;
+	public const int State1UnlockFieldNumber = 10;
 
 	private bool state1Unlock_;
 
-	public const int State2UnlockFieldNumber = 14;
+	public const int State2UnlockFieldNumber = 1;
 
 	private bool state2Unlock_;
 
@@ -178,20 +178,20 @@ public sealed class CiacconaActivityStateUnlockUpdateNotify : IMessage<CiacconaA
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (State1Unlock)
+		if (State2Unlock)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(State1Unlock);
+			output.WriteRawTag((byte)8);
+			output.WriteBool(State2Unlock);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ActivityId);
 		}
-		if (State2Unlock)
+		if (State1Unlock)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(State2Unlock);
+			output.WriteRawTag((byte)80);
+			output.WriteBool(State1Unlock);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class CiacconaActivityStateUnlockUpdateNotify : IMessage<CiacconaA
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				State1Unlock = input.ReadBool();
+			case 8u:
+				State2Unlock = input.ReadBool();
 				break;
-			case 88u:
+			case 72u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 112u:
-				State2Unlock = input.ReadBool();
+			case 80u:
+				State1Unlock = input.ReadBool();
 				break;
 			}
 		}

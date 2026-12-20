@@ -14,7 +14,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchActivityById.GetConfig(activityId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchActivity表无效id", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchActivity表无效id", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return null;
 		}
 		return config;
@@ -25,7 +25,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchIns> configList = ConfigFloroRanchInsByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchIns表 无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchIns表 无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<FloroRanchIns>();
 		}
 		return configList;
@@ -36,7 +36,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchSubInsById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchSubIns表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchSubIns表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -47,7 +47,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchRarity> configList = ConfigFloroRanchRarityAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchRarity表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchRarity表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchRarity>();
 		}
 		return configList;
@@ -58,7 +58,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchRaceById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchRace表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchRace表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -69,7 +69,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchRace> configList = ConfigFloroRanchRaceAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchRace表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchRace表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchRace>();
 		}
 		return configList;
@@ -80,7 +80,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchCardById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchCard表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchCard表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -91,7 +91,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchCard> configList = ConfigFloroRanchCardAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchCard表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchCard表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchCard>();
 		}
 		return configList;
@@ -102,7 +102,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchToyById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchToy表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchToy表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -113,7 +113,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchToy> configList = ConfigFloroRanchToyAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchToy表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchToy表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchToy>();
 		}
 		return configList;
@@ -124,7 +124,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchTerrain> configList = ConfigFloroRanchTerrainAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchTerrain表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchTerrain表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchTerrain>();
 		}
 		return configList;
@@ -135,7 +135,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchSkillById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchSkill表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchSkill表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -146,7 +146,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchSkill> configList = ConfigFloroRanchSkillAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchSkill表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchSkill表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchSkill>();
 		}
 		return configList;
@@ -157,7 +157,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchTech> configList = ConfigFloroRanchTechByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchTech表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchTech表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<FloroRanchTech>();
 		}
 		return configList;
@@ -168,7 +168,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchTask> configList = ConfigFloroRanchTaskByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchTask表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchTask表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<FloroRanchTask>();
 		}
 		return configList;
@@ -179,7 +179,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchReward> configList = ConfigFloroRanchRewardByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchReward表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchReward表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<FloroRanchReward>();
 		}
 		return configList;
@@ -190,7 +190,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchFilterType> configList = ConfigFloroRanchFilterTypeAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchFilterType表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchFilterType表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchFilterType>();
 		}
 		return configList;
@@ -201,7 +201,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchCardGroup> configList = ConfigFloroRanchCardGroupAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchCardGroup表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchCardGroup表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchCardGroup>();
 		}
 		return configList;
@@ -212,7 +212,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchCurrency> configList = ConfigFloroRanchCurrencyAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchCurrency表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchCurrency表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchCurrency>();
 		}
 		return configList;
@@ -223,7 +223,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchBuffById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchBuff表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchBuff表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -234,7 +234,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchWeeklyEventById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchWeeklyEvent表获取失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchWeeklyEvent表获取失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -245,7 +245,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchWeeklyChoiceById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "FloroRanchWeeklyChoice表获取失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "FloroRanchWeeklyChoice表获取失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -256,7 +256,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchAudio> configList = ConfigFloroRanchAudioAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchAudio表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchAudio表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchAudio>();
 		}
 		return configList;
@@ -267,7 +267,7 @@ public class FloroRanchConfig : ConfigBase
 		IReadOnlyList<FloroRanchTaskTab> configList = ConfigFloroRanchTaskTabAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)72, "FloroRanchTaskTab表获取失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)72, "FloroRanchTaskTab表获取失败", default(ReadOnlySpan<(string, object)>));
 			return new List<FloroRanchTaskTab>();
 		}
 		return configList;
@@ -278,7 +278,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchTagById.GetConfig(tagId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchTag表无效tagId", new ReadOnlySpan<(string, object)>(("tagId", (object)tagId)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchTag表无效tagId", new ReadOnlySpan<(string, object)>(("tagId", (object)tagId)));
 			return null;
 		}
 		return config;
@@ -289,7 +289,7 @@ public class FloroRanchConfig : ConfigBase
 		Nullable config = ConfigFloroRanchActionById.GetConfig(actionId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchAction表无效actionId", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchAction表无效actionId", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
 			return null;
 		}
 		return config;

@@ -16,6 +16,7 @@ using CSharpScript.Game.Module.InstanceDungeon;
 using CSharpScript.Game.Module.InstanceDungeon.ExchangeReward;
 using CSharpScript.Game.Module.Map;
 using CSharpScript.Game.Module.Map.MapDefine;
+using CSharpScript.Game.Module.RoleUi;
 using CSharpScript.Game.ServerStorage;
 using CSharpScript.Game.ServerStorage.Container;
 using CSharpScript.Game.Ui;
@@ -52,6 +53,10 @@ public class AdventureGuideModel : ModelBase
 	private const int ENERGYCOST_ID = 5;
 
 	private bool HasInitDataInternal;
+
+	private readonly Dictionary<int, int> TeachingDungeonRoleIds = new Dictionary<int, int>();
+
+	private bool HasBuiltTeachingDungeonRoleIds;
 
 	private readonly Dictionary<int, SlientFirstAwardState> SilentFirstAwardsMap = new Dictionary<int, SlientFirstAwardState>();
 
@@ -293,7 +298,7 @@ public class AdventureGuideModel : ModelBase
 		AdventureTaskRecord taskRecordById = GetTaskRecordById(id);
 		if (taskRecordById == null)
 		{
-			Log.Instance.Error((ELogModule)160, (ELogAuthor)5, "开拓任务id不存在", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)163, (ELogAuthor)5, "开拓任务id不存在", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			return;
 		}
 		taskRecordById.Status = state;
@@ -487,7 +492,7 @@ public class AdventureGuideModel : ModelBase
 			IEntityData entityData = CreatureModel.Instance.GetEntityData(item);
 			if (entityData == null)
 			{
-				Log.Instance.Warn((ELogModule)160, (ELogAuthor)9, "玩法关联实体丢失", new ReadOnlySpan<(string, object)>(("entity ", (object)item)));
+				Log.Instance.Warn((ELogModule)163, (ELogAuthor)9, "玩法关联实体丢失", new ReadOnlySpan<(string, object)>(("entity ", (object)item)));
 				continue;
 			}
 			AttributeComponent component = TdUtils.GetComponent<AttributeComponent>(((IEntityBase)entityData).ComponentsData, (EConfigComponent)35);
@@ -948,6 +953,395 @@ public class AdventureGuideModel : ModelBase
 		return ((byte)item != 0, list);
 	}
 
+	public int GetTeachingRoleIdByDungeonId(int dungeonId)
+	{
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		if (!HasBuiltTeachingDungeonRoleIds)
+		{
+			IReadOnlyList<RoleInfo> roleList = RoleConfig.Instance.GetRoleList();
+			if (roleList == null)
+			{
+				return 0;
+			}
+			foreach (RoleInfo item in roleList)
+			{
+				RoleInfo current = item;
+				Nullable config = ConfigRoleTeachingTabByRoleId.GetConfig(current.Id, true);
+				if (!config.HasValue)
+				{
+					continue;
+				}
+				int num = 0;
+				while (true)
+				{
+					int num2 = num;
+					RoleTeachingTab value = config.Value;
+					if (num2 >= value.DungeonDetectionIdsLength)
+					{
+						break;
+					}
+					AdventureGuideConfig instance = AdventureGuideConfig.Instance;
+					value = config.Value;
+					Nullable dungeonDetectionConfById = instance.GetDungeonDetectionConfById(value.DungeonDetectionIds(num));
+					if (dungeonDetectionConfById.HasValue)
+					{
+						DungeonDetection value2 = dungeonDetectionConfById.Value;
+						if (value2.SubDungeonId > 0)
+						{
+							value2 = dungeonDetectionConfById.Value;
+							int subDungeonId = value2.SubDungeonId;
+							if (!TeachingDungeonRoleIds.TryAdd(subDungeonId, current.Id))
+							{
+								Log instance2 = Log.Instance;
+								_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+								buffer[0] = ("DungeonId", subDungeonId);
+								buffer[1] = ("RoleId", current.Id);
+								buffer[2] = ("RetainedRoleId", TeachingDungeonRoleIds[subDungeonId]);
+								instance2.Info((ELogModule)163, (ELogAuthor)96, "角色教学副本重复归属，忽略后加入的配置", (ReadOnlySpan<(string, object)>)buffer);
+							}
+						}
+					}
+					num++;
+				}
+			}
+			HasBuiltTeachingDungeonRoleIds = true;
+		}
+		return TeachingDungeonRoleIds.GetValueOrDefault(dungeonId, 0);
+	}
+
+	public Nullable GetNextTeachingDungeon(int currentDungeonId)
+	{
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		int teachingRoleIdByDungeonId = GetTeachingRoleIdByDungeonId(currentDungeonId);
+		Nullable val = ((teachingRoleIdByDungeonId > 0) ? ConfigRoleTeachingTabByRoleId.GetConfig(teachingRoleIdByDungeonId, true) : ((Nullable)null));
+		if (!val.HasValue)
+		{
+			return null;
+		}
+		int num = 0;
+		while (true)
+		{
+			int num2 = num;
+			RoleTeachingTab value = val.Value;
+			if (num2 >= value.DungeonDetectionIdsLength - 1)
+			{
+				break;
+			}
+			AdventureGuideConfig instance = AdventureGuideConfig.Instance;
+			value = val.Value;
+			Nullable dungeonDetectionConfById = instance.GetDungeonDetectionConfById(value.DungeonDetectionIds(num));
+			if (dungeonDetectionConfById.HasValue)
+			{
+				DungeonDetection valueOrDefault = dungeonDetectionConfById.GetValueOrDefault();
+				if (valueOrDefault.SubDungeonId == currentDungeonId)
+				{
+					AdventureGuideConfig instance2 = AdventureGuideConfig.Instance;
+					value = val.Value;
+					return instance2.GetDungeonDetectionConfById(value.DungeonDetectionIds(num + 1));
+				}
+			}
+			num++;
+		}
+		return null;
+	}
+
+	public bool IsSameRoleTeachingDungeon(int currentDungeonId, int targetDungeonId)
+	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		Nullable config = InstanceDungeonConfig.Instance.GetConfig(currentDungeonId);
+		Nullable config2 = InstanceDungeonConfig.Instance.GetConfig(targetDungeonId);
+		if (config.HasValue)
+		{
+			InstanceDungeon valueOrDefault = config.GetValueOrDefault();
+			if (valueOrDefault.InstSubType == 7 && config2.HasValue)
+			{
+				valueOrDefault = config2.GetValueOrDefault();
+				if (valueOrDefault.InstSubType == 7)
+				{
+					int teachingRoleIdByDungeonId = GetTeachingRoleIdByDungeonId(currentDungeonId);
+					if (teachingRoleIdByDungeonId > 0)
+					{
+						return teachingRoleIdByDungeonId == GetTeachingRoleIdByDungeonId(targetDungeonId);
+					}
+					return false;
+				}
+			}
+		}
+		return false;
+	}
+
+	public List<DungeonDetection> GetTeachingPopupDungeonList(int currentDungeonId)
+	{
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		List<DungeonDetection> list = new List<DungeonDetection>();
+		int teachingRoleIdByDungeonId = GetTeachingRoleIdByDungeonId(currentDungeonId);
+		if (teachingRoleIdByDungeonId <= 0)
+		{
+			return list;
+		}
+		Nullable config = ConfigRoleTeachingTabByRoleId.GetConfig(teachingRoleIdByDungeonId, true);
+		if (!config.HasValue)
+		{
+			return list;
+		}
+		int num = 0;
+		while (true)
+		{
+			int num2 = num;
+			RoleTeachingTab value = config.Value;
+			if (num2 >= value.DungeonDetectionIdsLength)
+			{
+				break;
+			}
+			value = config.Value;
+			DungeonDetectionRecord unlockedRoleTeachingDungeonRecord = GetUnlockedRoleTeachingDungeonRecord(value.DungeonDetectionIds(num));
+			if (unlockedRoleTeachingDungeonRecord != null)
+			{
+				list.Add(unlockedRoleTeachingDungeonRecord.Conf);
+			}
+			num++;
+		}
+		return list;
+	}
+
+	public List<RoleTeachingData> GetRoleTeachingDataList()
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		List<RoleTeachingData> list = new List<RoleTeachingData>();
+		RoleModel instance = RoleModel.Instance;
+		List<RoleDataBase> list2 = new List<RoleDataBase>(instance.GetOfficialRoleList());
+		int roleSkinId = instance.GetCurSelectMainRoleInstance()?.GetRoleSkinId() ?? 0;
+		foreach (MainRoleConfig item in RoleConfig.Instance.GetMainRoleByGender((LoginDefine.ELoginSex)WorldLevelModel.Instance.Sex))
+		{
+			MainRoleConfig current = item;
+			if (instance.GetRoleInstanceById(current.Id) == null && MainRoleController.Instance.IsCanChangeRole(current.Id))
+			{
+				RoleDataBase roleDataByIdOrCreateDefault = instance.GetRoleDataByIdOrCreateDefault(current.Id);
+				roleDataByIdOrCreateDefault.SetRoleSkinId(roleSkinId);
+				list2.Add(roleDataByIdOrCreateDefault);
+			}
+		}
+		for (int i = 0; i < list2.Count; i++)
+		{
+			RoleInfo roleConfig = list2[i].GetRoleConfig();
+			Nullable config = ConfigRoleTeachingTabByRoleId.GetConfig(roleConfig.Id, true);
+			if (config.HasValue)
+			{
+				RoleTeachingTab config2 = config.Value;
+				if (HasUnlockedRoleTeachingDungeon(in config2))
+				{
+					list.Add(new RoleTeachingData(list2[i], in config2)
+					{
+						IsComplete = IsRoleTeachingComplete(in config2)
+					});
+				}
+			}
+		}
+		list.Sort((RoleTeachingData a, RoleTeachingData b) =>
+		{
+			if (a.IsComplete != b.IsComplete)
+			{
+				return a.IsComplete.CompareTo(b.IsComplete);
+			}
+			if (a.RoleInfo.QualityId != b.RoleInfo.QualityId)
+			{
+				return b.RoleInfo.QualityId.CompareTo(a.RoleInfo.QualityId);
+			}
+			return (a.Config.SortNumber != b.Config.SortNumber) ? b.Config.SortNumber.CompareTo(a.Config.SortNumber) : a.Config.RoleId.CompareTo(b.Config.RoleId);
+		});
+		return list;
+	}
+
+	private DungeonDetectionRecord? GetUnlockedRoleTeachingDungeonRecord(int detectionId)
+	{
+		DungeonDetectionRecord soundAreaDetectData = GetSoundAreaDetectData(detectionId);
+		if (soundAreaDetectData == null || soundAreaDetectData.IsLock)
+		{
+			return null;
+		}
+		return soundAreaDetectData;
+	}
+
+	private bool HasUnlockedRoleTeachingDungeon(in RoleTeachingTab config)
+	{
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		int num = 0;
+		while (true)
+		{
+			int num2 = num;
+			RoleTeachingTab val = config;
+			if (num2 >= val.DungeonDetectionIdsLength)
+			{
+				break;
+			}
+			val = config;
+			if (GetUnlockedRoleTeachingDungeonRecord(val.DungeonDetectionIds(num)) != null)
+			{
+				return true;
+			}
+			num++;
+		}
+		return false;
+	}
+
+	public bool IsRoleTeachingComplete(in RoleTeachingTab config)
+	{
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		bool result = false;
+		int num = 0;
+		while (true)
+		{
+			int num2 = num;
+			RoleTeachingTab val = config;
+			if (num2 >= val.DungeonDetectionIdsLength)
+			{
+				break;
+			}
+			val = config;
+			DungeonDetectionRecord unlockedRoleTeachingDungeonRecord = GetUnlockedRoleTeachingDungeonRecord(val.DungeonDetectionIds(num));
+			if (unlockedRoleTeachingDungeonRecord != null)
+			{
+				result = true;
+				ExchangeRewardModel instance = ExchangeRewardModel.Instance;
+				DungeonDetection conf = unlockedRoleTeachingDungeonRecord.Conf;
+				if (!instance.IsFinishInstance(conf.SubDungeonId))
+				{
+					return false;
+				}
+			}
+			num++;
+		}
+		return result;
+	}
+
+	public List<SoundAreaDetectionRecord> GetRoleTeachingDungeonRecords(in RoleTeachingTab config)
+	{
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		List<SoundAreaDetectionRecord> list = new List<SoundAreaDetectionRecord>();
+		int num = 0;
+		while (true)
+		{
+			int num2 = num;
+			RoleTeachingTab val = config;
+			if (num2 >= val.DungeonDetectionIdsLength)
+			{
+				break;
+			}
+			val = config;
+			DungeonDetectionRecord unlockedRoleTeachingDungeonRecord = GetUnlockedRoleTeachingDungeonRecord(val.DungeonDetectionIds(num));
+			if (unlockedRoleTeachingDungeonRecord != null)
+			{
+				list.Add(new SoundAreaDetectionRecord(ESoundAreaDataType.Dungeon, unlockedRoleTeachingDungeonRecord));
+			}
+			num++;
+		}
+		return list;
+	}
+
+	public List<SoundAreaDetectionRecord> GetBasicTrainingDungeonRecords()
+	{
+		List<SoundAreaDetectionRecord> list = new List<SoundAreaDetectionRecord>();
+		if (!TypeToRecordsMap.TryGetValue(EDungeonType.SkillTeach, out List<SoundAreaDetectionRecord> value))
+		{
+			return list;
+		}
+		for (int i = 0; i < value.Count; i++)
+		{
+			SoundAreaDetectionRecord soundAreaDetectionRecord = value[i];
+			if (GetIsDetectionPreOpenByData(soundAreaDetectionRecord) || soundAreaDetectionRecord.IsLock == false)
+			{
+				list.Add(soundAreaDetectionRecord);
+			}
+		}
+		SortTeachingDungeonRecords(list);
+		return list;
+	}
+
+	private void SortTeachingDungeonRecords(List<SoundAreaDetectionRecord> records)
+	{
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		for (int i = 0; i < records.Count; i++)
+		{
+			DungeonDetection val = (DungeonDetection)records[i].Conf.Value;
+			int subDungeonId = val.SubDungeonId;
+			if (ExchangeRewardModel.Instance.IsFinishInstance(subDungeonId))
+			{
+				SetRoleTutorialNew(records[i].Id);
+			}
+		}
+		records.Sort((SoundAreaDetectionRecord a, SoundAreaDetectionRecord b) =>
+		{
+			//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			DungeonDetection val2 = (DungeonDetection)a.Conf.Value;
+			int subDungeonId2 = val2.SubDungeonId;
+			val2 = (DungeonDetection)b.Conf.Value;
+			int subDungeonId3 = val2.SubDungeonId;
+			int num = (ExchangeRewardModel.Instance.IsFinishInstance(subDungeonId2) ? 1 : 0);
+			int num2 = (ExchangeRewardModel.Instance.IsFinishInstance(subDungeonId3) ? 1 : 0);
+			if (num != num2)
+			{
+				return num.CompareTo(num2);
+			}
+			bool flag = IsRoleTutorialNew(a.Id);
+			bool flag2 = IsRoleTutorialNew(b.Id);
+			if (flag != flag2)
+			{
+				if (!flag)
+				{
+					return 1;
+				}
+				return -1;
+			}
+			return (a.SortId != b.SortId) ? b.SortId.CompareTo(a.SortId) : a.Id.CompareTo(b.Id);
+		});
+	}
+
 	public Dictionary<int, SilentAreaDetectionRecord> GetAllDetectSilentAreas()
 	{
 		return AllSilentAreaDetectionRecord;
@@ -1076,6 +1470,13 @@ public class AdventureGuideModel : ModelBase
 		return false;
 	}
 
+	protected override bool OnClear()
+	{
+		TeachingDungeonRoleIds.Clear();
+		HasBuiltTeachingDungeonRoleIds = false;
+		return true;
+	}
+
 	protected override bool OnInit()
 	{
 		InitAdventureTaskConfig();
@@ -1175,7 +1576,7 @@ public class AdventureGuideModel : ModelBase
 		//IL_0292: Invalid comparison between Unknown and I4
 		if (response == null || (int)response.Code > 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(response.Code, 19686);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(response.Code, 20244);
 			return;
 		}
 		HasInitDataInternal = true;
@@ -1352,7 +1753,7 @@ public class AdventureGuideModel : ModelBase
 		Nullable adventureTaskConfig = AdventureGuideConfig.Instance.GetAdventureTaskConfig(task.Id);
 		if (!adventureTaskConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)160, (ELogAuthor)5, "找不到id为的开拓任务", new ReadOnlySpan<(string, object)>(("task.Id", (object)task.Id)));
+			Log.Instance.Error((ELogModule)163, (ELogAuthor)5, "找不到id为的开拓任务", new ReadOnlySpan<(string, object)>(("task.Id", (object)task.Id)));
 			return;
 		}
 		AdventureTask value = adventureTaskConfig.Value;
@@ -1646,7 +2047,7 @@ public class AdventureGuideModel : ModelBase
 		int num = 0;
 		if (allEntityIdOfBlueprintType.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)160, (ELogAuthor)9, "未找到实体配置", new ReadOnlySpan<(string, object)>(("type ", (object)type)));
+			Log.Instance.Warn((ELogModule)163, (ELogAuthor)9, "未找到实体配置", new ReadOnlySpan<(string, object)>(("type ", (object)type)));
 		}
 		foreach (int item in allEntityIdOfBlueprintType)
 		{
@@ -2302,6 +2703,10 @@ public class AdventureGuideModel : ModelBase
 
 	public bool CheckRedDotPeriodicityTab()
 	{
+		if (GetAllCanShowDungeonTypeList(EUiTabViewName.PeriodicityChallengeView).Contains(61) && CheckRedDotSecondary(EDungeonType.LordGym))
+		{
+			return true;
+		}
 		if (GetPeriodicityRedDot(EPeriodicityChallengeType.TowerVariation, TowerModel.Instance.CurrentSeason))
 		{
 			return true;

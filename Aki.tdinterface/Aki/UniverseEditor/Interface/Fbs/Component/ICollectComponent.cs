@@ -47,11 +47,6 @@ public struct ICollectComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICollectComponent GetRootAsICollectComponent(ByteBuffer _bb)
 	{
 		return GetRootAsICollectComponent(_bb, default);
@@ -73,67 +68,5 @@ public struct ICollectComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICollectComponent> CreateICollectComponent(FlatBufferBuilder builder, bool Disabled = false, bool IsDisableOneClickCollection = false, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddIsDisableOneClickCollection(builder, IsDisableOneClickCollection);
-		AddDisabled(builder, Disabled);
-		return EndICollectComponent(builder);
-	}
-
-	public static void StartICollectComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddIsDisableOneClickCollection(FlatBufferBuilder builder, bool isDisableOneClickCollection)
-	{
-		builder.AddBool(1, isDisableOneClickCollection, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ICollectComponent> EndICollectComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICollectComponent>(builder.EndTable());
-	}
-
-	public ICollectComponentT UnPack()
-	{
-		ICollectComponentT collectComponentT = new ICollectComponentT();
-		UnPackTo(collectComponentT);
-		return collectComponentT;
-	}
-
-	public void UnPackTo(ICollectComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.IsDisableOneClickCollection = IsDisableOneClickCollection;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICollectComponent> Pack(FlatBufferBuilder builder, ICollectComponentT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICollectComponent(builder, _o.Disabled, _o.IsDisableOneClickCollection, _o.NullMask);
 	}
 }

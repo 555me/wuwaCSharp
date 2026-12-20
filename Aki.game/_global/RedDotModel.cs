@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Aki.Game.RedDot.RedDots.MechaSystem;
+using Aki.Game.RedDot.RedDots.VehicleSystem;
 using CSharpScript.Game.Module.Activity.ActivityContent.FunPlay;
 using CSharpScript.Game.Module.Activity.ActivityContent.LineCross;
 using CSharpScript.Game.Module.Sheriff;
@@ -253,7 +255,10 @@ public class RedDotModel : ModelBase
 		Add(ERedDotName.RedDotWeaponResonanceTab, new RedDotWeaponResonanceTab());
 		Add(ERedDotName.FunctionPhoneMsg, new RedDotPhoneMsgEntrance());
 		Add(ERedDotName.FunctionWeatherCentral, new RedDotWeatherCentral());
+		Add(ERedDotName.FunctionVehicle, new RedDotFunctionVehicle());
+		Add(ERedDotName.VehicleSwitch, new RedDotVehicleSwitch());
 		Add(ERedDotName.FunctionMotorDevelop, new RedDotMotorcycleDevelop());
+		Add(ERedDotName.FunctionMechaDevelop, new RedDotMechaDevelop());
 		Add(ERedDotName.InfrShop, new RedDotInfrShop());
 		Add(ERedDotName.InfrLimitedTask, new RedDotInfrLimitedTask());
 		Add(ERedDotName.InfrArchive, new RedDotInfrArchive());
@@ -326,6 +331,23 @@ public class RedDotModel : ModelBase
 		Add(ERedDotName.GiantCommission, new RedDotGiantCommission());
 		Add(ERedDotName.RedDotSolarSchoolQuest, new RedDotSolarSchoolQuest());
 		Add(ERedDotName.RedDotSolarSchoolQuestItem, new RedDotSolarSchoolQuestItem());
+		Add(ERedDotName.FunctionChronicle, new RedDotFunctionChronicle());
+		Add(ERedDotName.ChronicleFirstOpen, new RedDotChronicleFirstOpen());
+		Add(ERedDotName.ChronicleNewZone, new RedDotChronicleNewZone());
+		Add(ERedDotName.ChronicleNewZoneItem, new RedDotChronicleNewZoneItem());
+		Add(ERedDotName.FunctionMainLineProgress, new RedDotMainLineProgress());
+		Add(ERedDotName.MechaModel, new RedDotMechaModel());
+		Add(ERedDotName.MechaAttributeTab, new RedDotMechaAttributeTab());
+		Add(ERedDotName.MechaLevelUp, new RedDotMechaLevelUp());
+		Add(ERedDotName.MechaDiyTab, new RedDotMechaDiyTab());
+		Add(ERedDotName.MechaSkillTab, new RedDotMechaSkillTab());
+		Add(ERedDotName.MechaSkillItem, new RedDotMechaSkillItem());
+		Add(ERedDotName.MechaStuntTab, new RedDotMechaStuntTab());
+		Add(ERedDotName.MechaFreeStunt, new RedDotMechaFreeStunt());
+		Add(ERedDotName.MechaFreeStuntItem, new RedDotMechaFreeStuntItem());
+		Add(ERedDotName.MechaDynamicStunt, new RedDotMechaDynamicStunt());
+		Add(ERedDotName.MechaDynamicStuntItem, new RedDotMechaDynamicStuntItem());
+		Add(ERedDotName.MechaSceneButton, new RedDotMechaSceneButton());
 		ConstructRelationships();
 		return true;
 	}
@@ -365,7 +387,7 @@ public class RedDotModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)116, (ELogAuthor)16, "获取红点树失败，当前红点未注册！", new ReadOnlySpan<(string, object)>(("红点名称", (object)name)));
+		Log.Instance.Error((ELogModule)119, (ELogAuthor)16, "获取红点树失败，当前红点未注册！", new ReadOnlySpan<(string, object)>(("红点名称", (object)name)));
 		return null;
 	}
 
@@ -375,7 +397,7 @@ public class RedDotModel : ModelBase
 		{
 			return value.Element;
 		}
-		Log.Instance.Error((ELogModule)116, (ELogAuthor)16, "获取红点失败，当前红点未注册！", new ReadOnlySpan<(string, object)>(("红点名称", (object)name)));
+		Log.Instance.Error((ELogModule)119, (ELogAuthor)16, "获取红点失败，当前红点未注册！", new ReadOnlySpan<(string, object)>(("红点名称", (object)name)));
 		return null;
 	}
 
@@ -407,7 +429,7 @@ public class RedDotModel : ModelBase
 		{
 			stringBuilder.Append(item.ToRedDotString());
 		}
-		Log.Instance.Info((ELogModule)116, (ELogAuthor)10, stringBuilder.ToString(), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)119, (ELogAuthor)10, stringBuilder.ToString(), default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void LogAllRedDotState(ERedDotName name)
@@ -419,12 +441,12 @@ public class RedDotModel : ModelBase
 		}
 		HashSet<RedDotBase> hashSet = new HashSet<RedDotBase>();
 		GetAllRedDot(redDot, hashSet);
-		Log.Instance.Info((ELogModule)116, (ELogAuthor)70, "===========开始打印红点状态===========", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
+		Log.Instance.Info((ELogModule)119, (ELogAuthor)70, "===========开始打印红点状态===========", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
 		foreach (RedDotBase item in hashSet)
 		{
 			item.PrintStateDebugString();
 		}
-		Log.Instance.Info((ELogModule)116, (ELogAuthor)70, "===========结束打印红点状态===========", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
+		Log.Instance.Info((ELogModule)119, (ELogAuthor)70, "===========结束打印红点状态===========", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
 	}
 
 	public void SwitchAllRedDot(bool bShow)

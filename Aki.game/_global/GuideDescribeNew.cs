@@ -41,7 +41,7 @@ public class GuideDescribeNew
 			buffer[0] = ("出错的文本", localTextNew);
 			buffer[1] = ("通配符数量", count);
 			buffer[2] = ("按钮数量", actionNames.Length);
-			instance.Error((ELogModule)50, (ELogAuthor)16, "按钮的数量与通配符的数量不一致！", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)52, (ELogAuthor)16, "按钮的数量与通配符的数量不一致！", (ReadOnlySpan<(string, object)>)buffer);
 			LguiUtil.Instance.SetLocalTextNew(guideDescribe, descTextId);
 			return;
 		}

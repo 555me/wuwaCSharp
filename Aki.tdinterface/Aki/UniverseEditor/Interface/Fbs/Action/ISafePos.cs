@@ -47,11 +47,6 @@ public struct ISafePos : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISafePos GetRootAsISafePos(ByteBuffer _bb)
 	{
 		return GetRootAsISafePos(_bb, default);
@@ -73,67 +68,5 @@ public struct ISafePos : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISafePos> CreateISafePos(FlatBufferBuilder builder, ETeleportType Type = ETeleportType.FixedPos, int FinalSafePosEntityId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddFinalSafePosEntityId(builder, FinalSafePosEntityId);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndISafePos(builder);
-	}
-
-	public static void StartISafePos(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeleportType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddFinalSafePosEntityId(FlatBufferBuilder builder, int finalSafePosEntityId)
-	{
-		builder.AddInt(1, finalSafePosEntityId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ISafePos> EndISafePos(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISafePos>(builder.EndTable());
-	}
-
-	public ISafePosT UnPack()
-	{
-		ISafePosT safePosT = new ISafePosT();
-		UnPackTo(safePosT);
-		return safePosT;
-	}
-
-	public void UnPackTo(ISafePosT _o)
-	{
-		_o.Type = Type;
-		_o.FinalSafePosEntityId = FinalSafePosEntityId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ISafePos> Pack(FlatBufferBuilder builder, ISafePosT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISafePos(builder, _o.Type, _o.FinalSafePosEntityId, _o.NullMask);
 	}
 }

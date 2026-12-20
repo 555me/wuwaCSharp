@@ -53,7 +53,7 @@ public sealed class SolarSchoolVisualNovelTransitionAction : VisualNovelAction
 					_003Ctransition_003E5__2.SetPaused(solarSchoolVisualNovelTransitionAction.IsPaused);
 					goto IL_0097;
 				}
-				Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "第二索拉学院视觉小说转场缺少 RootView", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "第二索拉学院视觉小说转场缺少 RootView", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0097:
 				try

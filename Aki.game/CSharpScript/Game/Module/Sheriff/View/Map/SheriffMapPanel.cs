@@ -1192,7 +1192,7 @@ public class SheriffMapPanel : WorldMapExtraUiPanel
 		MarkItem markItem = ExtraUiPanelComponent.WorldMapUiComponent.Map.GetMarkItem(EMarkType.SheriffAnomaly, markId);
 		if (markItem == null)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)88, "获取不到异常事件标记", new ReadOnlySpan<(string, object)>(("MarkId", (object)markId)));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)88, "获取不到异常事件标记", new ReadOnlySpan<(string, object)>(("MarkId", (object)markId)));
 			return;
 		}
 		if (SheriffModel.Instance.CheckInBehaviorTreeRange(anomalyId))

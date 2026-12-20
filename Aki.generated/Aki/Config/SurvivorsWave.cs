@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct SurvivorsWave : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, int>? TreasurePoolCache;
+	private Dictionary<string, int>? TreasurePoolCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -316,13 +315,7 @@ public struct SurvivorsWave : IFlatbufferObject
 	{
 		if (TreasurePoolCache == null)
 		{
-			TreasurePoolCache = TreasurePoolIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			TreasurePoolCache = TreasurePoolIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, int> GetTreasurePoolFrozenDict()
-	{
-		EnsureTreasurePoolCacheIfNeeded();
-		return TreasurePoolCache;
 	}
 }

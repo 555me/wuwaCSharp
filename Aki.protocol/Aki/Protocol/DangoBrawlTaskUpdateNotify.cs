@@ -13,9 +13,9 @@ public sealed class DangoBrawlTaskUpdateNotify : IMessage<DangoBrawlTaskUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TasksFieldNumber = 12;
+	public const int TasksFieldNumber = 6;
 
-	private static readonly FieldCodec<ConditionTask> _repeated_tasks_codec = FieldCodec.ForMessage<ConditionTask>(98u, ConditionTask.Parser);
+	private static readonly FieldCodec<ConditionTask> _repeated_tasks_codec = FieldCodec.ForMessage<ConditionTask>(50u, ConditionTask.Parser);
 
 	private readonly RepeatedField<ConditionTask> tasks_ = new RepeatedField<ConditionTask>();
 
@@ -160,7 +160,7 @@ public sealed class DangoBrawlTaskUpdateNotify : IMessage<DangoBrawlTaskUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

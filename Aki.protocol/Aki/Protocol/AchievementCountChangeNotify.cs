@@ -11,11 +11,11 @@ public sealed class AchievementCountChangeNotify : IMessage<AchievementCountChan
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StarCountFieldNumber = 5;
+	public const int StarCountFieldNumber = 8;
 
 	private int starCount_;
 
-	public const int FinishCountFieldNumber = 8;
+	public const int FinishCountFieldNumber = 12;
 
 	private int finishCount_;
 
@@ -153,12 +153,12 @@ public sealed class AchievementCountChangeNotify : IMessage<AchievementCountChan
 	{
 		if (StarCount != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(StarCount);
 		}
 		if (FinishCount != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(FinishCount);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class AchievementCountChangeNotify : IMessage<AchievementCountChan
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 64u:
 				StarCount = input.ReadInt32();
 				break;
-			case 64u:
+			case 96u:
 				FinishCount = input.ReadInt32();
 				break;
 			}

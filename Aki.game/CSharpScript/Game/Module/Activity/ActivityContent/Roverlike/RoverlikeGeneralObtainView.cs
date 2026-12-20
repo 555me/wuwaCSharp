@@ -190,7 +190,7 @@ public class RoverlikeGeneralObtainView(UiViewInfo info) : RoverlikeActionViewBa
 				break;
 			}
 			default:
-				Log.Instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 通用获得界面不支持该类型Entry", new ReadOnlySpan<(string, object)>(("Type", (object)entry.Type)));
+				Log.Instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 通用获得界面不支持该类型Entry", new ReadOnlySpan<(string, object)>(("Type", (object)entry.Type)));
 				break;
 			}
 		}

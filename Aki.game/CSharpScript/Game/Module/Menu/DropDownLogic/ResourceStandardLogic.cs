@@ -31,7 +31,10 @@ public class ResourceStandardLogic : DropDownLogicBase
 
 	public override TableTextArgNew GetDataTextId(object data, MenuData menuData)
 	{
-		return new TableTextArgNew(((ResourceStandardDropDownData)data).TextId);
+		ResourceStandardDropDownData resourceStandardDropDownData = (ResourceStandardDropDownData)data;
+		IReadOnlyList<string> optionsNameList = menuData.OptionsNameList;
+		int index = resourceStandardDropDownData.Index;
+		return new TableTextArgNew((index >= 0 && index < optionsNameList.Count) ? optionsNameList[index] : resourceStandardDropDownData.TextId);
 	}
 
 	public override void TriggerSelectChange(object data, MenuData menuData)

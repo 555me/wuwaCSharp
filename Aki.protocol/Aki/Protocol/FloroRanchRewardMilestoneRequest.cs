@@ -13,13 +13,13 @@ public sealed class FloroRanchRewardMilestoneRequest : IMessage<FloroRanchReward
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
-	public const int MilestoneIdsFieldNumber = 13;
+	public const int MilestoneIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_milestoneIds_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_milestoneIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> milestoneIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class FloroRanchRewardMilestoneRequest : IMessage<FloroRanchReward
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ActivityId);
 		}
 		milestoneIds_.WriteTo(ref output, _repeated_milestoneIds_codec);
@@ -205,11 +205,11 @@ public sealed class FloroRanchRewardMilestoneRequest : IMessage<FloroRanchReward
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 72u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 104u:
-			case 106u:
+			case 112u:
+			case 114u:
 				milestoneIds_.AddEntriesFrom(ref input, _repeated_milestoneIds_codec);
 				break;
 			}

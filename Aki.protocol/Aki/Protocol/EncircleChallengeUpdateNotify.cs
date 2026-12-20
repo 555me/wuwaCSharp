@@ -13,9 +13,9 @@ public sealed class EncircleChallengeUpdateNotify : IMessage<EncircleChallengeUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengesFieldNumber = 4;
+	public const int ChallengesFieldNumber = 2;
 
-	private static readonly FieldCodec<EncircleChallengePb> _repeated_challenges_codec = FieldCodec.ForMessage<EncircleChallengePb>(34u, EncircleChallengePb.Parser);
+	private static readonly FieldCodec<EncircleChallengePb> _repeated_challenges_codec = FieldCodec.ForMessage<EncircleChallengePb>(18u, EncircleChallengePb.Parser);
 
 	private readonly RepeatedField<EncircleChallengePb> challenges_ = new RepeatedField<EncircleChallengePb>();
 
@@ -160,7 +160,7 @@ public sealed class EncircleChallengeUpdateNotify : IMessage<EncircleChallengeUp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

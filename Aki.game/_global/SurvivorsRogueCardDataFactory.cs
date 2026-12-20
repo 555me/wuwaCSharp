@@ -14,7 +14,7 @@ public class SurvivorsRogueCardDataFactory
 		Nullable survivorsItem = SurvivorsRogueConfig.Instance.GetSurvivorsItem(itemId);
 		if (!survivorsItem.HasValue)
 		{
-			Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,无道具配置", new ReadOnlySpan<(string, object)>(("Id", (object)itemId)));
+			Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,无道具配置", new ReadOnlySpan<(string, object)>(("Id", (object)itemId)));
 			return null;
 		}
 		SurvivorsRogueItemCard survivorsRogueItemCard = new SurvivorsRogueItemCard
@@ -43,7 +43,7 @@ public class SurvivorsRogueCardDataFactory
 		Nullable survivorsRole = SurvivorsRogueConfig.Instance.GetSurvivorsRole(roleId);
 		if (!survivorsRole.HasValue)
 		{
-			Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,无角色配置", new ReadOnlySpan<(string, object)>(("Id", (object)roleId)));
+			Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,无角色配置", new ReadOnlySpan<(string, object)>(("Id", (object)roleId)));
 			return null;
 		}
 		RoleModel instance = RoleModel.Instance;
@@ -51,13 +51,13 @@ public class SurvivorsRogueCardDataFactory
 		RoleDataBase roleDataById = instance.GetRoleDataById(value.TrialRoleId);
 		if (roleDataById == null)
 		{
-			Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,无试用角色数据", new ReadOnlySpan<(string, object)>(("Id", (object)roleId)));
+			Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,无试用角色数据", new ReadOnlySpan<(string, object)>(("Id", (object)roleId)));
 			return null;
 		}
 		Nullable survivorsRoleDefaultEvolve = SurvivorsRogueConfig.Instance.GetSurvivorsRoleDefaultEvolve(roleId);
 		if (!survivorsRoleDefaultEvolve.HasValue)
 		{
-			Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,查找不到角色默认进化id", new ReadOnlySpan<(string, object)>(("Id", (object)roleId)));
+			Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,查找不到角色默认进化id", new ReadOnlySpan<(string, object)>(("Id", (object)roleId)));
 			return null;
 		}
 		SurvivorsRogueCharacterCard survivorsRogueCharacterCard = new SurvivorsRogueCharacterCard
@@ -85,13 +85,13 @@ public class SurvivorsRogueCardDataFactory
 		Nullable survivorsWeapon = SurvivorsRogueConfig.Instance.GetSurvivorsWeapon(weaponId);
 		if (!survivorsWeapon.HasValue)
 		{
-			Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,无武器配置", new ReadOnlySpan<(string, object)>(("Id", (object)weaponId)));
+			Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,无武器配置", new ReadOnlySpan<(string, object)>(("Id", (object)weaponId)));
 			return null;
 		}
 		Nullable survivorsWeaponDefaultEvolve = SurvivorsRogueConfig.Instance.GetSurvivorsWeaponDefaultEvolve(weaponId);
 		if (!survivorsWeaponDefaultEvolve.HasValue)
 		{
-			Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,查找不到武器默认进化id", new ReadOnlySpan<(string, object)>(("Id", (object)weaponId)));
+			Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 无法创建对应卡片数据类,查找不到武器默认进化id", new ReadOnlySpan<(string, object)>(("Id", (object)weaponId)));
 			return null;
 		}
 		SurvivorsRogueWeaponCard survivorsRogueWeaponCard = new SurvivorsRogueWeaponCard

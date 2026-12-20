@@ -54,23 +54,23 @@ public class MultiTemplateScrollView
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemCreate] 无效的Actor", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemCreate] 无效的Actor", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		if (gridIndex < 0 || gridIndex >= DataList.Count)
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemCreate] 无效的gridIndex", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemCreate] 无效的gridIndex", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		UUIItem uIItem = actor.GetUIItem();
 		if (uIItem == null || !((UnrealObject)uIItem).IsValid())
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemCreate] 无效的item", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemCreate] 无效的item", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		if (ProxyItems.ContainsKey(uIItem))
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemCreate] 重复触发Proxy的创建", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemCreate] 重复触发Proxy的创建", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		ISyncGridProxy syncGridProxy = DataList[gridIndex].CreateProxy();
@@ -83,18 +83,18 @@ public class MultiTemplateScrollView
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemRefresh] 无效的Actor", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemRefresh] 无效的Actor", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		UUIItem uIItem = actor.GetUIItem();
 		if (uIItem == null || !((UnrealObject)uIItem).IsValid())
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemRefresh] 无效的item", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemRefresh] 无效的item", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		if (!ProxyItems.TryGetValue(uIItem, out ISyncGridProxy value))
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemRefresh] proxy未创建", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemRefresh] proxy未创建", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		IMultiTemplateGridData multiTemplateGridData = DataList[gridIndex];
@@ -106,18 +106,18 @@ public class MultiTemplateScrollView
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemClear] 无效的Actor", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemClear] 无效的Actor", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		UUIItem uIItem = actor.GetUIItem();
 		if (uIItem == null || !((UnrealObject)uIItem).IsValid())
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemClear] 无效的item", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemClear] 无效的item", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		if (!ProxyItems.TryGetValue(uIItem, out ISyncGridProxy value))
 		{
-			Log.Instance.Error((ELogModule)298, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemClear] proxy未创建", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
+			Log.Instance.Error((ELogModule)301, (ELogAuthor)44, "[MultiTemplateScrollView] [OnItemClear] proxy未创建", new ReadOnlySpan<(string, object)>(("gridIndex", (object)gridIndex)));
 			return;
 		}
 		value.GridIndex = gridIndex;

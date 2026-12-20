@@ -1753,7 +1753,7 @@ public class PhantomArenaFunctionalArea : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("LastProxyIndex", LastProxyIndex);
 			buffer[1] = ("CurrentProxyIndex", num);
-			instance.Info((ELogModule)269, (ELogAuthor)10, "找到放置区的位置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)272, (ELogAuthor)10, "找到放置区的位置", (ReadOnlySpan<(string, object)>)buffer);
 			LastProxyIndex = num;
 		}
 	}
@@ -1787,7 +1787,7 @@ public class PhantomArenaFunctionalArea : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("LastProxyIndex", LastProxyIndex);
 			buffer[1] = ("CurrentProxyIndex", num);
-			instance.Info((ELogModule)269, (ELogAuthor)10, "找到放置区的位置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)272, (ELogAuthor)10, "找到放置区的位置", (ReadOnlySpan<(string, object)>)buffer);
 			LastProxyIndex = num;
 		}
 	}
@@ -1926,7 +1926,7 @@ public class PhantomArenaFunctionalArea : UiPanelBase
 		{
 			if (value.Card != null)
 			{
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "RefreshAllBattleCard", new ReadOnlySpan<(string, object)>(("CardId", (object)value.Card.Data.CardId)));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "RefreshAllBattleCard", new ReadOnlySpan<(string, object)>(("CardId", (object)value.Card.Data.CardId)));
 				UniTaskExtensions.Forget(value.Card.RefreshSelfAsync());
 			}
 		}

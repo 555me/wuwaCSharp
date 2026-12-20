@@ -76,7 +76,7 @@ public class PhantomBattleFettersView : UiViewBase
 					}
 					goto IL_0145;
 				}
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)59, "PhantomBattleFettersView无效输入", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)59, "PhantomBattleFettersView无效输入", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0145:
 				val.GetResult();

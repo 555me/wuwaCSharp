@@ -11,7 +11,7 @@ public sealed class PlayerRecallInfoNotify : IMessage<PlayerRecallInfoNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurRecallIdFieldNumber = 6;
+	public const int CurRecallIdFieldNumber = 13;
 
 	private int curRecallId_;
 
@@ -126,7 +126,7 @@ public sealed class PlayerRecallInfoNotify : IMessage<PlayerRecallInfoNotify>, I
 	{
 		if (CurRecallId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(CurRecallId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerRecallInfoNotify : IMessage<PlayerRecallInfoNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

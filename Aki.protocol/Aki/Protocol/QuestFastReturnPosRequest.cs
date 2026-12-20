@@ -11,15 +11,15 @@ public sealed class QuestFastReturnPosRequest : IMessage<QuestFastReturnPosReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 5;
+	public const int TreeOwnerIdFieldNumber = 7;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 14;
+	public const int TreeIncIdFieldNumber = 12;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 6;
+	public const int NodeIdFieldNumber = 10;
 
 	private int nodeId_;
 
@@ -180,17 +180,17 @@ public sealed class QuestFastReturnPosRequest : IMessage<QuestFastReturnPosReque
 	{
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(TreeOwnerId);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(NodeId);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class QuestFastReturnPosRequest : IMessage<QuestFastReturnPosReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 56u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 48u:
+			case 80u:
 				NodeId = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
 				TreeIncId = input.ReadInt64();
 				break;
 			}

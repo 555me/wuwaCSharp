@@ -58,7 +58,7 @@ public class UiRoleCameraConfig : ConfigBase
 					buffer[0] = ("皮肤Id", skinId);
 					buffer[1] = ("原配置行", rowName);
 					buffer[2] = ("替换为", value3);
-					instance.Info((ELogModule)67, (ELogAuthor)98, "相机配置按皮肤替换", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)69, (ELogAuthor)98, "相机配置按皮肤替换", (ReadOnlySpan<(string, object)>)buffer);
 					return value3;
 				}
 			}

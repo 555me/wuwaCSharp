@@ -11,11 +11,11 @@ public sealed class RemoveInstanceTimerResponse : IMessage<RemoveInstanceTimerRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int TimerIdFieldNumber = 12;
+	public const int TimerIdFieldNumber = 1;
 
 	private int timerId_;
 
@@ -151,15 +151,15 @@ public sealed class RemoveInstanceTimerResponse : IMessage<RemoveInstanceTimerRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (TimerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(TimerId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RemoveInstanceTimerResponse : IMessage<RemoveInstanceTimerRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
+			case 8u:
 				TimerId = input.ReadInt32();
+				break;
+			case 88u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

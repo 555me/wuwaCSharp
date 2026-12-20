@@ -742,6 +742,8 @@ public class EUiSequenceTypeDefine
 
 	public const string InverTower = "InverTower";
 
+	public const string Switch01 = "Switch01";
+
 	public const string Switch02 = "Switch02";
 
 	public const string PreLeft = "PreLeft";
@@ -1579,4 +1581,30 @@ public class EUiSequenceTypeDefine
 	public const string SolarSchoolValueShow = "ValueShow";
 
 	public const string SolarSchoolStartSchedule = "StartSchedule";
+
+	public const string MechaDiyPresetSwitch1 = "Switch_1";
+
+	public const string MechaDiyPresetSwitch2 = "Switch_2";
+
+	public const string MechaDiyPartEntranceStart = "Start_2";
+
+	public const string MechaDiyPartEntranceBgStart = "Start_3";
+
+	public const string MechaDiyDyePreviewSelect = "Sel";
+
+	public const string MechaDiyObtainButtonIn = "Shop_In";
+
+	public const string MechaDiyObtainButtonOut = "Shop_Out";
+
+	public const string MechaHideTabUi = "UI_Hide";
+
+	public const string MechaShowTabUi = "UI_Show";
+
+	public const string MechaDiyResetShow = "Reset_Show";
+
+	public const string MechaDiyResetHide = "Reset_Hide";
+
+	public const string MechaSkillNextLevelStart = "Tip_Start";
+
+	public const string MechaSkillNextLevelClose = "Tip_Close";
 }

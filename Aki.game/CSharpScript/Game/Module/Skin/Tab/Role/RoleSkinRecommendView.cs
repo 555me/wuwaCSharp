@@ -53,7 +53,7 @@ public class RoleSkinRecommendView : UiTabViewBase
 					roleSkinRecommendView.RecommendData = PayShopModel.Instance.GetRecommendDataById(num2);
 					if (PayShopModel.Instance.GetPayShopGoods(roleSkinRecommendView.RecommendData.RecommendId) == null)
 					{
-						Log.Instance.Error((ELogModule)65, (ELogAuthor)28, "PayShopData is null", new ReadOnlySpan<(string, object)>(("id", (object)num2)));
+						Log.Instance.Error((ELogModule)67, (ELogAuthor)28, "PayShopData is null", new ReadOnlySpan<(string, object)>(("id", (object)num2)));
 					}
 					string prefabPath = roleSkinRecommendView.RecommendData.PrefabPath;
 					List<UniTask> list = new List<UniTask>();

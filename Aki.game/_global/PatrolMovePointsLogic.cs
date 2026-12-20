@@ -84,7 +84,7 @@ public class PatrolMovePointsLogic
 			buffer[0] = ("实体ID", ActorComp.CreatureData.GetPbDataId());
 			buffer[1] = ("初始点Index", config.StartIndex);
 			buffer[2] = ("TargetIndex", TargetIndex);
-			instance.Info((ELogModule)95, (ELogAuthor)51, "使用起始点移动", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)97, (ELogAuthor)51, "使用起始点移动", (ReadOnlySpan<(string, object)>)buffer);
 			UpdateMoveTarget(config.StartIndex.Value);
 		}
 		else if (config.UsePreviousIndex == true && PreviousIndex >= 0 && PreviousIndex < MovePoint.Count)
@@ -133,13 +133,13 @@ public class PatrolMovePointsLogic
 				{
 					InversePath = false;
 					num = 0;
-					Log.Instance.Info((ELogModule)95, (ELogAuthor)51, "往返式巡逻：回到起点", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ActorComp.CreatureData.GetPbDataId())));
+					Log.Instance.Info((ELogModule)97, (ELogAuthor)51, "往返式巡逻：回到起点", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ActorComp.CreatureData.GetPbDataId())));
 					EntityPatrolChangeDirRequest val = new EntityPatrolChangeDirRequest
 					{
 						EntityId = MathUtils.Instance.NumberToLong(ActorComp.CreatureData.GetCreatureDataId()),
 						Dir = true
 					};
-					Net.Instance.Call((ERequestMessageId)16389, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)22094, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 					{
 					}), 0);
 				}
@@ -152,13 +152,13 @@ public class PatrolMovePointsLogic
 			{
 				InversePath = true;
 				num = MovePoint.Count - 2;
-				Log.Instance.Info((ELogModule)95, (ELogAuthor)51, "往返式巡逻：走到终点", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ActorComp.CreatureData.GetPbDataId())));
+				Log.Instance.Info((ELogModule)97, (ELogAuthor)51, "往返式巡逻：走到终点", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ActorComp.CreatureData.GetPbDataId())));
 				EntityPatrolChangeDirRequest val2 = new EntityPatrolChangeDirRequest
 				{
 					EntityId = MathUtils.Instance.NumberToLong(ActorComp.CreatureData.GetCreatureDataId()),
 					Dir = false
 				};
-				Net.Instance.Call((ERequestMessageId)16389, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+				Net.Instance.Call((ERequestMessageId)22094, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 				{
 				}), 0);
 			}

@@ -11,11 +11,11 @@ public sealed class RogueWeeklyInteractionResultNotify : IMessage<RogueWeeklyInt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurScoreFieldNumber = 1;
+	public const int CurScoreFieldNumber = 9;
 
 	private int curScore_;
 
-	public const int MaxScoreFieldNumber = 12;
+	public const int MaxScoreFieldNumber = 10;
 
 	private int maxScore_;
 
@@ -153,12 +153,12 @@ public sealed class RogueWeeklyInteractionResultNotify : IMessage<RogueWeeklyInt
 	{
 		if (CurScore != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CurScore);
 		}
 		if (MaxScore != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(MaxScore);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RogueWeeklyInteractionResultNotify : IMessage<RogueWeeklyInt
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				CurScore = input.ReadInt32();
 				break;
-			case 96u:
+			case 80u:
 				MaxScore = input.ReadInt32();
 				break;
 			}

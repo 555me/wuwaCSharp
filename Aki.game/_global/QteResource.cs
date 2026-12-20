@@ -3,7 +3,7 @@ using UnrealEngine;
 
 public class QteResource : IQteResource
 {
-	public ULGUITexturePackerSpriteData? Icon { get; set; }
+	public ULGUISpriteData_BaseObject? Icon { get; set; }
 
 	public EffectScreenPlayData_C? ScreenEffect1 { get; set; }
 

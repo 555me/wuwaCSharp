@@ -2118,7 +2118,7 @@ public class QuestMultiLineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			return curShowTimePoint;
 		}
-		Log.Instance.Error((ELogModule)341, (ELogAuthor)106, "没有解锁的时间点", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)344, (ELogAuthor)106, "没有解锁的时间点", default(ReadOnlySpan<(string, object)>));
 		if (TimePoints == null || TimePoints.Count <= 0)
 		{
 			return null;
@@ -2487,19 +2487,19 @@ public class QuestMultiLineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		if (configParams.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "QuestMultiLineView 引导 ExtraParam 不能为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "QuestMultiLineView 引导 ExtraParam 不能为空", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (configParams[0] == "TimePoint")
 		{
 			if (configParams.Length < 2)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "QuestMultiLineView TimePoint 引导参数缺失", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "QuestMultiLineView TimePoint 引导参数缺失", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			if (!int.TryParse(configParams[1], out var result) || result <= 0)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "QuestMultiLineView TimePoint 引导参数非法", new ReadOnlySpan<(string, object)>(("param", (object)configParams[1])));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "QuestMultiLineView TimePoint 引导参数非法", new ReadOnlySpan<(string, object)>(("param", (object)configParams[1])));
 				return null;
 			}
 			UUIItem val = TimeLinePanel?.GetGuideTimePointUiItem(result - 1);
@@ -2513,12 +2513,12 @@ public class QuestMultiLineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			if (configParams.Length < 2)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "QuestMultiLineView Component 引导参数缺失", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "QuestMultiLineView Component 引导参数缺失", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			if (!int.TryParse(configParams[1], out var result2) || result2 <= 0)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "QuestMultiLineView Component 引导参数非法", new ReadOnlySpan<(string, object)>(("param", (object)configParams[1])));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "QuestMultiLineView Component 引导参数非法", new ReadOnlySpan<(string, object)>(("param", (object)configParams[1])));
 				return null;
 			}
 			UUIItem val2 = MapPanel?.GetGuideComponentUiItem(result2);
@@ -2528,7 +2528,7 @@ public class QuestMultiLineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			}
 			return new UUIItem[2] { val2, val2 };
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "QuestMultiLineView 引导 ExtraParam 类型未知", new ReadOnlySpan<(string, object)>(("key", (object)configParams[0])));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "QuestMultiLineView 引导 ExtraParam 类型未知", new ReadOnlySpan<(string, object)>(("key", (object)configParams[0])));
 		return null;
 	}
 }

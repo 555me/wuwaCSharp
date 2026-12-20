@@ -32,7 +32,7 @@ public class TuningStandConfig : ConfigBase
 		}
 		if (!CacheMap.TryGetValue(node, out string value))
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)78, "No TuningNode Config", new ReadOnlySpan<(string, object)>(("TuningNode", (object)node)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)78, "No TuningNode Config", new ReadOnlySpan<(string, object)>(("TuningNode", (object)node)));
 			return null;
 		}
 		return value;

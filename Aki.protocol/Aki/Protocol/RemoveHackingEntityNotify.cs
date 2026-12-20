@@ -11,11 +11,11 @@ public sealed class RemoveHackingEntityNotify : IMessage<RemoveHackingEntityNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AuxiliaryMachineEntityIdFieldNumber = 8;
+	public const int AuxiliaryMachineEntityIdFieldNumber = 1;
 
 	private long auxiliaryMachineEntityId_;
 
-	public const int HackingEntityIdFieldNumber = 12;
+	public const int HackingEntityIdFieldNumber = 9;
 
 	private long hackingEntityId_;
 
@@ -153,12 +153,12 @@ public sealed class RemoveHackingEntityNotify : IMessage<RemoveHackingEntityNoti
 	{
 		if (AuxiliaryMachineEntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(AuxiliaryMachineEntityId);
 		}
 		if (HackingEntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(HackingEntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RemoveHackingEntityNotify : IMessage<RemoveHackingEntityNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 8u:
 				AuxiliaryMachineEntityId = input.ReadInt64();
 				break;
-			case 96u:
+			case 72u:
 				HackingEntityId = input.ReadInt64();
 				break;
 			}

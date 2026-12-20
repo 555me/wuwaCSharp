@@ -13,13 +13,13 @@ public sealed class PhantomReturnResponse : IMessage<PhantomReturnResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemMapFieldNumber = 6;
+	public const int ItemMapFieldNumber = 4;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 50u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 34u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -145,7 +145,7 @@ public sealed class PhantomReturnResponse : IMessage<PhantomReturnResponse>, IMe
 		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class PhantomReturnResponse : IMessage<PhantomReturnResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 34u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
-			case 56u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

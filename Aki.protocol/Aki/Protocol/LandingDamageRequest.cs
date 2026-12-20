@@ -12,11 +12,11 @@ public sealed class LandingDamageRequest : IMessage<LandingDamageRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
-	public const int SpeedZFieldNumber = 11;
+	public const int SpeedZFieldNumber = 6;
 
 	private float speedZ_;
 
@@ -179,6 +179,11 @@ public sealed class LandingDamageRequest : IMessage<LandingDamageRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (SpeedZ != 0f)
+		{
+			output.WriteRawTag((byte)53);
+			output.WriteFloat(SpeedZ);
+		}
 		if (TimeExceeding != 0)
 		{
 			output.WriteRawTag((byte)56);
@@ -186,13 +191,8 @@ public sealed class LandingDamageRequest : IMessage<LandingDamageRequest>, IMess
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(EntityId);
-		}
-		if (SpeedZ != 0f)
-		{
-			output.WriteRawTag((byte)93);
-			output.WriteFloat(SpeedZ);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,14 +265,14 @@ public sealed class LandingDamageRequest : IMessage<LandingDamageRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 53u:
+				SpeedZ = input.ReadFloat();
+				break;
 			case 56u:
 				TimeExceeding = input.ReadInt32();
 				break;
-			case 64u:
+			case 120u:
 				EntityId = input.ReadInt64();
-				break;
-			case 93u:
-				SpeedZ = input.ReadFloat();
 				break;
 			}
 		}

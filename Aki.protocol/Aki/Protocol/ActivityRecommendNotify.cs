@@ -13,13 +13,13 @@ public sealed class ActivityRecommendNotify : IMessage<ActivityRecommendNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecommendsFieldNumber = 10;
+	public const int RecommendsFieldNumber = 11;
 
-	private static readonly FieldCodec<ActivityRecommendOnePb> _repeated_recommends_codec = FieldCodec.ForMessage<ActivityRecommendOnePb>(82u, ActivityRecommendOnePb.Parser);
+	private static readonly FieldCodec<ActivityRecommendOnePb> _repeated_recommends_codec = FieldCodec.ForMessage<ActivityRecommendOnePb>(90u, ActivityRecommendOnePb.Parser);
 
 	private readonly RepeatedField<ActivityRecommendOnePb> recommends_ = new RepeatedField<ActivityRecommendOnePb>();
 
-	public const int RedDotStartTimeLatestFieldNumber = 6;
+	public const int RedDotStartTimeLatestFieldNumber = 15;
 
 	private long redDotStartTimeLatest_;
 
@@ -142,12 +142,12 @@ public sealed class ActivityRecommendNotify : IMessage<ActivityRecommendNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		recommends_.WriteTo(ref output, _repeated_recommends_codec);
 		if (RedDotStartTimeLatest != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(RedDotStartTimeLatest);
 		}
-		recommends_.WriteTo(ref output, _repeated_recommends_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ActivityRecommendNotify : IMessage<ActivityRecommendNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				RedDotStartTimeLatest = input.ReadInt64();
-				break;
-			case 82u:
+			case 90u:
 				recommends_.AddEntriesFrom(ref input, _repeated_recommends_codec);
+				break;
+			case 120u:
+				RedDotStartTimeLatest = input.ReadInt64();
 				break;
 			}
 		}

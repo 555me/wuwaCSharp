@@ -76,7 +76,7 @@ public class AnniversaryActivityController : ActivityControllerBase
 		{
 			val.Ids.Add(item);
 		}
-		Net.Instance.Call((ERequestMessageId)20050, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25280, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -87,7 +87,7 @@ public class AnniversaryActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)18903);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)27232);
 				}
 				else
 				{
@@ -111,7 +111,7 @@ public class AnniversaryActivityController : ActivityControllerBase
 		{
 			val.Ids.Add(item);
 		}
-		Net.Instance.Call((ERequestMessageId)27224, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22305, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -122,7 +122,7 @@ public class AnniversaryActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29997);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)16665);
 				}
 				else
 				{

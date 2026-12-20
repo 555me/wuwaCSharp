@@ -27,5 +27,6 @@ public enum EKuroCustomMovementMode : byte
 	MechJetFlight,
 	Diving,
 	FlowerFlying,
+	BudClimbing,
 	EKuroCustomMovementMode_MAX
 }

@@ -13,61 +13,61 @@ public sealed class AdventureManualResponse : IMessage<AdventureManualResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 7;
+	public const int CodeFieldNumber = 3;
 
 	private ErrorCode code_;
 
-	public const int AdventureManualDataFieldNumber = 14;
+	public const int AdventureManualDataFieldNumber = 9;
 
 	private AdventureManualData adventureManualData_;
 
-	public const int DetectionTargetFieldNumber = 15;
+	public const int DetectionTargetFieldNumber = 1;
 
-	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(122u, Aki.Protocol.DetectionTarget.Parser);
+	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(10u, Aki.Protocol.DetectionTarget.Parser);
 
 	private readonly RepeatedField<DetectionTarget> detectionTarget_ = new RepeatedField<DetectionTarget>();
 
-	public const int AdventureRewardDataFieldNumber = 4;
+	public const int AdventureRewardDataFieldNumber = 7;
 
-	private static readonly FieldCodec<AdventureRewardData> _repeated_adventureRewardData_codec = FieldCodec.ForMessage<AdventureRewardData>(34u, Aki.Protocol.AdventureRewardData.Parser);
+	private static readonly FieldCodec<AdventureRewardData> _repeated_adventureRewardData_codec = FieldCodec.ForMessage<AdventureRewardData>(58u, Aki.Protocol.AdventureRewardData.Parser);
 
 	private readonly RepeatedField<AdventureRewardData> adventureRewardData_ = new RepeatedField<AdventureRewardData>();
 
-	public const int DetectionUnlocksFieldNumber = 2;
+	public const int DetectionUnlocksFieldNumber = 8;
 
 	private DetectionUnlock detectionUnlocks_;
 
-	public const int NowSelectDetectionTargetFieldNumber = 12;
+	public const int NowSelectDetectionTargetFieldNumber = 15;
 
 	private SelectDetectionTarget nowSelectDetectionTarget_;
 
-	public const int SlientFirstAwardMapFieldNumber = 8;
+	public const int SlientFirstAwardMapFieldNumber = 10;
 
-	private static readonly Codec<int, SlientFirstAwardState> _map_slientFirstAwardMap_codec = new Codec<int, SlientFirstAwardState>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<SlientFirstAwardState>(16u, (Func<SlientFirstAwardState, int>)((SlientFirstAwardState x) => (int)x), (Func<int, SlientFirstAwardState>)((int x) => (SlientFirstAwardState)x), SlientFirstAwardState.NotUnlock), 66u);
+	private static readonly Codec<int, SlientFirstAwardState> _map_slientFirstAwardMap_codec = new Codec<int, SlientFirstAwardState>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<SlientFirstAwardState>(16u, (Func<SlientFirstAwardState, int>)((SlientFirstAwardState x) => (int)x), (Func<int, SlientFirstAwardState>)((int x) => (SlientFirstAwardState)x), SlientFirstAwardState.NotUnlock), 82u);
 
 	private readonly MapField<int, SlientFirstAwardState> slientFirstAwardMap_ = new MapField<int, SlientFirstAwardState>();
 
-	public const int SilenceAreaConfigsFieldNumber = 11;
+	public const int SilenceAreaConfigsFieldNumber = 2;
 
-	private static readonly FieldCodec<AdventureDetectionConfig> _repeated_silenceAreaConfigs_codec = FieldCodec.ForMessage<AdventureDetectionConfig>(90u, AdventureDetectionConfig.Parser);
+	private static readonly FieldCodec<AdventureDetectionConfig> _repeated_silenceAreaConfigs_codec = FieldCodec.ForMessage<AdventureDetectionConfig>(18u, AdventureDetectionConfig.Parser);
 
 	private readonly RepeatedField<AdventureDetectionConfig> silenceAreaConfigs_ = new RepeatedField<AdventureDetectionConfig>();
 
-	public const int DungeonDetectionConfigsFieldNumber = 6;
+	public const int DungeonDetectionConfigsFieldNumber = 5;
 
-	private static readonly FieldCodec<AdventureDetectionConfig> _repeated_dungeonDetectionConfigs_codec = FieldCodec.ForMessage<AdventureDetectionConfig>(50u, AdventureDetectionConfig.Parser);
+	private static readonly FieldCodec<AdventureDetectionConfig> _repeated_dungeonDetectionConfigs_codec = FieldCodec.ForMessage<AdventureDetectionConfig>(42u, AdventureDetectionConfig.Parser);
 
 	private readonly RepeatedField<AdventureDetectionConfig> dungeonDetectionConfigs_ = new RepeatedField<AdventureDetectionConfig>();
 
-	public const int PreOpenDungeonDetectionsFieldNumber = 10;
+	public const int PreOpenDungeonDetectionsFieldNumber = 14;
 
-	private static readonly FieldCodec<PreOpenDetections> _repeated_preOpenDungeonDetections_codec = FieldCodec.ForMessage<PreOpenDetections>(82u, PreOpenDetections.Parser);
+	private static readonly FieldCodec<PreOpenDetections> _repeated_preOpenDungeonDetections_codec = FieldCodec.ForMessage<PreOpenDetections>(114u, PreOpenDetections.Parser);
 
 	private readonly RepeatedField<PreOpenDetections> preOpenDungeonDetections_ = new RepeatedField<PreOpenDetections>();
 
-	public const int PreOpenSilenceAreaDetectionsFieldNumber = 5;
+	public const int PreOpenSilenceAreaDetectionsFieldNumber = 12;
 
-	private static readonly FieldCodec<PreOpenDetections> _repeated_preOpenSilenceAreaDetections_codec = FieldCodec.ForMessage<PreOpenDetections>(42u, PreOpenDetections.Parser);
+	private static readonly FieldCodec<PreOpenDetections> _repeated_preOpenSilenceAreaDetections_codec = FieldCodec.ForMessage<PreOpenDetections>(98u, PreOpenDetections.Parser);
 
 	private readonly RepeatedField<PreOpenDetections> preOpenSilenceAreaDetections_ = new RepeatedField<PreOpenDetections>();
 
@@ -319,33 +319,33 @@ public sealed class AdventureManualResponse : IMessage<AdventureManualResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (detectionUnlocks_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)DetectionUnlocks);
-		}
-		adventureRewardData_.WriteTo(ref output, _repeated_adventureRewardData_codec);
-		preOpenSilenceAreaDetections_.WriteTo(ref output, _repeated_preOpenSilenceAreaDetections_codec);
-		dungeonDetectionConfigs_.WriteTo(ref output, _repeated_dungeonDetectionConfigs_codec);
+		detectionTarget_.WriteTo(ref output, _repeated_detectionTarget_codec);
+		silenceAreaConfigs_.WriteTo(ref output, _repeated_silenceAreaConfigs_codec);
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)Code);
 		}
-		slientFirstAwardMap_.WriteTo(ref output, _map_slientFirstAwardMap_codec);
-		preOpenDungeonDetections_.WriteTo(ref output, _repeated_preOpenDungeonDetections_codec);
-		silenceAreaConfigs_.WriteTo(ref output, _repeated_silenceAreaConfigs_codec);
-		if (nowSelectDetectionTarget_ != null)
+		dungeonDetectionConfigs_.WriteTo(ref output, _repeated_dungeonDetectionConfigs_codec);
+		adventureRewardData_.WriteTo(ref output, _repeated_adventureRewardData_codec);
+		if (detectionUnlocks_ != null)
 		{
-			output.WriteRawTag((byte)98);
-			output.WriteMessage((IMessage)(object)NowSelectDetectionTarget);
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)DetectionUnlocks);
 		}
 		if (adventureManualData_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)AdventureManualData);
 		}
-		detectionTarget_.WriteTo(ref output, _repeated_detectionTarget_codec);
+		slientFirstAwardMap_.WriteTo(ref output, _map_slientFirstAwardMap_codec);
+		preOpenSilenceAreaDetections_.WriteTo(ref output, _repeated_preOpenSilenceAreaDetections_codec);
+		preOpenDungeonDetections_.WriteTo(ref output, _repeated_preOpenDungeonDetections_codec);
+		if (nowSelectDetectionTarget_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)NowSelectDetectionTarget);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -452,50 +452,50 @@ public sealed class AdventureManualResponse : IMessage<AdventureManualResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 10u:
+				detectionTarget_.AddEntriesFrom(ref input, _repeated_detectionTarget_codec);
+				break;
 			case 18u:
+				silenceAreaConfigs_.AddEntriesFrom(ref input, _repeated_silenceAreaConfigs_codec);
+				break;
+			case 24u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 42u:
+				dungeonDetectionConfigs_.AddEntriesFrom(ref input, _repeated_dungeonDetectionConfigs_codec);
+				break;
+			case 58u:
+				adventureRewardData_.AddEntriesFrom(ref input, _repeated_adventureRewardData_codec);
+				break;
+			case 66u:
 				if (detectionUnlocks_ == null)
 				{
 					DetectionUnlocks = new DetectionUnlock();
 				}
 				input.ReadMessage((IMessage)(object)DetectionUnlocks);
 				break;
-			case 34u:
-				adventureRewardData_.AddEntriesFrom(ref input, _repeated_adventureRewardData_codec);
-				break;
-			case 42u:
-				preOpenSilenceAreaDetections_.AddEntriesFrom(ref input, _repeated_preOpenSilenceAreaDetections_codec);
-				break;
-			case 50u:
-				dungeonDetectionConfigs_.AddEntriesFrom(ref input, _repeated_dungeonDetectionConfigs_codec);
-				break;
-			case 56u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 66u:
-				slientFirstAwardMap_.AddEntriesFrom(ref input, _map_slientFirstAwardMap_codec);
-				break;
-			case 82u:
-				preOpenDungeonDetections_.AddEntriesFrom(ref input, _repeated_preOpenDungeonDetections_codec);
-				break;
-			case 90u:
-				silenceAreaConfigs_.AddEntriesFrom(ref input, _repeated_silenceAreaConfigs_codec);
-				break;
-			case 98u:
-				if (nowSelectDetectionTarget_ == null)
-				{
-					NowSelectDetectionTarget = new SelectDetectionTarget();
-				}
-				input.ReadMessage((IMessage)(object)NowSelectDetectionTarget);
-				break;
-			case 114u:
+			case 74u:
 				if (adventureManualData_ == null)
 				{
 					AdventureManualData = new AdventureManualData();
 				}
 				input.ReadMessage((IMessage)(object)AdventureManualData);
 				break;
+			case 82u:
+				slientFirstAwardMap_.AddEntriesFrom(ref input, _map_slientFirstAwardMap_codec);
+				break;
+			case 98u:
+				preOpenSilenceAreaDetections_.AddEntriesFrom(ref input, _repeated_preOpenSilenceAreaDetections_codec);
+				break;
+			case 114u:
+				preOpenDungeonDetections_.AddEntriesFrom(ref input, _repeated_preOpenDungeonDetections_codec);
+				break;
 			case 122u:
-				detectionTarget_.AddEntriesFrom(ref input, _repeated_detectionTarget_codec);
+				if (nowSelectDetectionTarget_ == null)
+				{
+					NowSelectDetectionTarget = new SelectDetectionTarget();
+				}
+				input.ReadMessage((IMessage)(object)NowSelectDetectionTarget);
 				break;
 			}
 		}

@@ -47,6 +47,7 @@ public static class EEntityExtensions
 			EEntity.Monster => "Monster", 
 			EEntity.NpcMonster => "NpcMonster", 
 			EEntity.MonsterWithInhalation => "MonsterWithInhalation", 
+			EEntity.InteractMonster => "InteractMonster", 
 			EEntity.GroupAi => "GroupAi", 
 			EEntity.FollowShooter => "FollowShooter", 
 			EEntity.FollowShooter2 => "FollowShooter2", 
@@ -108,7 +109,6 @@ public static class EEntityExtensions
 			EEntity.CurveControlDestructible => "CurveControlDestructible", 
 			EEntity.LevelPlay => "LevelPlay", 
 			EEntity.LevelPlay2 => "LevelPlay2", 
-			EEntity.DynamicLevelPlay => "DynamicLevelPlay", 
 			EEntity.LevelPlayReward => "LevelPlayReward", 
 			EEntity.Teleporter => "Teleporter", 
 			EEntity.TriggerTeleporter => "TriggerTeleporter", 
@@ -226,6 +226,7 @@ public static class EEntityExtensions
 			EEntity.AiMovementGear => "AiMovementGear", 
 			EEntity.AiGearController => "AiGearController", 
 			EEntity.DestructibleAiMovementGear => "DestructibleAiMovementGear", 
+			EEntity.DestructibleAiMovementHookGear => "DestructibleAiMovementHookGear", 
 			EEntity.LocationSafety => "LocationSafety", 
 			EEntity.BatchBulletCaster => "BatchBulletCaster", 
 			EEntity.Vehicle => "Vehicle", 
@@ -255,6 +256,7 @@ public static class EEntityExtensions
 			EEntity.RewardNpc => "RewardNpc", 
 			EEntity.SlideRail => "SlideRail", 
 			EEntity.SlidePerformRail => "SlidePerformRail", 
+			EEntity.ParkourSplineRail => "ParkourSplineRail", 
 			EEntity.TuanziNpc => "TuanziNpc", 
 			EEntity.SplineRange => "SplineRange", 
 			EEntity.Slots => "Slots", 
@@ -331,6 +333,7 @@ public static class EEntityExtensions
 			EEntity.Electricity => "Electricity", 
 			EEntity.FrequencyPaint => "FrequencyPaint", 
 			EEntity.TurntableConnectorGear => "TurntableConnectorGear", 
+			EEntity.AbilityTransferTarget => "AbilityTransferTarget", 
 			_ => value.ToString(), 
 		};
 	}
@@ -469,6 +472,9 @@ public static class EEntityExtensions
 			return true;
 		case "MonsterWithInhalation":
 			value = EEntity.MonsterWithInhalation;
+			return true;
+		case "InteractMonster":
+			value = EEntity.InteractMonster;
 			return true;
 		case "GroupAi":
 			value = EEntity.GroupAi;
@@ -652,9 +658,6 @@ public static class EEntityExtensions
 			return true;
 		case "LevelPlay2":
 			value = EEntity.LevelPlay2;
-			return true;
-		case "DynamicLevelPlay":
-			value = EEntity.DynamicLevelPlay;
 			return true;
 		case "LevelPlayReward":
 			value = EEntity.LevelPlayReward;
@@ -1007,6 +1010,9 @@ public static class EEntityExtensions
 		case "DestructibleAiMovementGear":
 			value = EEntity.DestructibleAiMovementGear;
 			return true;
+		case "DestructibleAiMovementHookGear":
+			value = EEntity.DestructibleAiMovementHookGear;
+			return true;
 		case "LocationSafety":
 			value = EEntity.LocationSafety;
 			return true;
@@ -1093,6 +1099,9 @@ public static class EEntityExtensions
 			return true;
 		case "SlidePerformRail":
 			value = EEntity.SlidePerformRail;
+			return true;
+		case "ParkourSplineRail":
+			value = EEntity.ParkourSplineRail;
 			return true;
 		case "TuanziNpc":
 			value = EEntity.TuanziNpc;
@@ -1322,6 +1331,9 @@ public static class EEntityExtensions
 		case "TurntableConnectorGear":
 			value = EEntity.TurntableConnectorGear;
 			return true;
+		case "AbilityTransferTarget":
+			value = EEntity.AbilityTransferTarget;
+			return true;
 		default:
 			value = EEntity.CharacterEntity;
 			return false;
@@ -1330,19 +1342,19 @@ public static class EEntityExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[323]
+		return new string[326]
 		{
 			"CharacterEntity", "Npc", "Npc2", "Trample", "Trample2", "Trample3", "TrampleWithSceneItemAttribute", "EntityPackage", "EntityList", "Player",
 			"AiNpc", "Entity", "Lamp", "RefreshSingle", "RefreshEntity", "Rotator", "SphereActor", "SphereFactory", "Spring", "SpringBoard",
 			"StateEntity", "Switcher", "TriggerUe5", "Underground", "UndergroundComponent", "RefreshComponent", "Item", "Gear", "FollowTrack", "FollowTrackFoundation",
-			"Animal", "Animal2", "CombatAnimal", "CombatAnimal2", "CombatAnimal3", "CollectAnimal", "Monster", "NpcMonster", "MonsterWithInhalation", "GroupAi",
-			"FollowShooter", "FollowShooter2", "HackingTypeFollowShooter", "SimpleInteract", "Collect", "Collect2", "Collect3", "CollectWithListener", "CollectWithHook", "TreasureBox",
-			"VisionTreasureBox", "HookTreasureBox", "Trigger", "ClientTrigger", "VisibleTrigger", "LevelQteTrigger", "LevelSeqTrigger", "HookLockPoint", "RoleMotionInteractPoint", "KiteHook",
-			"SuiGuangHook", "HookWithRange", "TimeScaledHook", "CableWayHook", "HookPullSoundBox", "HookPullSoundBoxWithSplineMove", "ItemFoundation", "StatueFoundation", "AdsorptionFoundation", "InteractFoundation",
-			"InteractFoundationWithSceneItemAttribute", "MatchGear", "MatchGroup", "InteractGearGroup", "RefreshGroup", "EntityBatchRefresh", "TeleControl", "TeleControl2", "TeleControl3", "TeleControl4",
-			"TeleControlGroup", "TargetGear", "TargetGear2", "TargetGearPro", "RangeTriggerTargetGear", "TargetGearWithVariable", "TargetGearWithLevelPrefabPerform", "TargetGearWithConditionListener", "TargetGearGroup", "TargetGearGroup2",
-			"Destructible", "DestructibleWithSceneItemAttribute", "DestructibleControl", "DestructibleTrigger", "DestructibleSceneBullet", "DestructibleExploreInteractor", "TargetGearExploreInteractor", "CurveControlDestructible", "LevelPlay", "LevelPlay2",
-			"DynamicLevelPlay", "LevelPlayReward", "Teleporter", "TriggerTeleporter", "DungeonTeleporter", "InteractGear", "InteractGear2", "InteractGearCanHit", "InteractGearTrigger", "GameplayInteractGear",
+			"Animal", "Animal2", "CombatAnimal", "CombatAnimal2", "CombatAnimal3", "CollectAnimal", "Monster", "NpcMonster", "MonsterWithInhalation", "InteractMonster",
+			"GroupAi", "FollowShooter", "FollowShooter2", "HackingTypeFollowShooter", "SimpleInteract", "Collect", "Collect2", "Collect3", "CollectWithListener", "CollectWithHook",
+			"TreasureBox", "VisionTreasureBox", "HookTreasureBox", "Trigger", "ClientTrigger", "VisibleTrigger", "LevelQteTrigger", "LevelSeqTrigger", "HookLockPoint", "RoleMotionInteractPoint",
+			"KiteHook", "SuiGuangHook", "HookWithRange", "TimeScaledHook", "CableWayHook", "HookPullSoundBox", "HookPullSoundBoxWithSplineMove", "ItemFoundation", "StatueFoundation", "AdsorptionFoundation",
+			"InteractFoundation", "InteractFoundationWithSceneItemAttribute", "MatchGear", "MatchGroup", "InteractGearGroup", "RefreshGroup", "EntityBatchRefresh", "TeleControl", "TeleControl2", "TeleControl3",
+			"TeleControl4", "TeleControlGroup", "TargetGear", "TargetGear2", "TargetGearPro", "RangeTriggerTargetGear", "TargetGearWithVariable", "TargetGearWithLevelPrefabPerform", "TargetGearWithConditionListener", "TargetGearGroup",
+			"TargetGearGroup2", "Destructible", "DestructibleWithSceneItemAttribute", "DestructibleControl", "DestructibleTrigger", "DestructibleSceneBullet", "DestructibleExploreInteractor", "TargetGearExploreInteractor", "CurveControlDestructible", "LevelPlay",
+			"LevelPlay2", "LevelPlayReward", "Teleporter", "TriggerTeleporter", "DungeonTeleporter", "InteractGear", "InteractGear2", "InteractGearCanHit", "InteractGearTrigger", "GameplayInteractGear",
 			"SpawnMonster", "BondageTrap", "RollingFireball", "Lift", "Lift2", "SequenceLift", "SequenceLiftWithSceneItemAttribute", "BurstCrystalFoundation", "BurstCrystalFoundation2", "GuardTarget",
 			"ChallengeInteract", "SkyboxTrigger", "SceneItemStateHint", "SceneAura", "StateSceneItem", "BubbleSceneItem", "Weapon", "CookTool", "DungeonEntry", "DungeonEntryWithTrigger",
 			"Resurrection", "BuffProducer", "BuffConsumer", "StateTrigger", "GuideLineCreator", "Vision", "Drop", "DropItem", "VisionItem", "AdviseItem",
@@ -1353,24 +1365,24 @@ public static class EEntityExtensions
 			"ProgressBarController", "ProgressBarControllerWithAttribute", "ConveyorBelt", "TemporaryTeleporter", "ExploreSkillInteractor", "ExploreSkillGroupInteractor", "PullingObject", "WaterSpout", "PasserbyNpc", "ElementalNpc",
 			"SpawnPasserbyNpc", "SpawnLiftPasserbyNpc", "LightDeliver", "BeamCaster", "BeamReceiver", "BeamDeliver", "BeamCrystal", "BeamCastBullet", "Mirror", "TimeStop",
 			"Portal", "NoRenderPortal", "MoveNoRenderPortal", "NoRenderPortalWithInteract", "DynamicPortalCreater", "EffectArea", "EffectTrampleArea", "ActorRefVolumeTrigger", "PhysicsSwing", "VarManager",
-			"ControlConnector", "RangeTriggerRotator", "EntityBundle", "Chessboard", "Chessman", "AiMovementGear", "AiGearController", "DestructibleAiMovementGear", "LocationSafety", "BatchBulletCaster",
-			"Vehicle", "Vehicle2", "VehicleNpc", "VehicleSceneItem", "FishingBoat", "BattleVehicle", "EnrichmentArea", "AirPassage", "TimedStrikeDevice", "Monitor",
-			"WaterCollection", "InhaledItem", "VacuumCleaner", "AiSceneItem", "GravityFlip", "CollectAnimalPart", "RenderSpecifiedRange", "RenderSpecifiedRange2", "WalkingPatternController", "SummonGongduolaPoint",
-			"SummonGondolaSpline", "HorseBettingTuanzi", "WindSource", "TemplateEntitySpawner", "RewardNpc", "SlideRail", "SlidePerformRail", "TuanziNpc", "SplineRange", "Slots",
-			"TuningStand", "MusicStand", "TowerDefenseTrap", "TowerDefenseMonster", "TowerDefenseFollowShooter", "RenderSpecifiedFollowShooter", "GodKingFrequencyController", "PerformanceOptimizer", "DynamicSpawnMonsterPoint", "DynamicSpawnMonster",
-			"TraceTrackingFootPrint", "MusicListener", "MusicTriggerListener", "ClientTriggerGear", "RollBlock", "RollBlockFloor", "RollBlockItem", "SunSpiritCollectUnit", "SunSpiritGearLauncher", "SunSpiritGear",
-			"SunSpiritPlatform", "SunSpiritCombiner", "DeadeyeHookTrigger", "MotorSlide", "HonamiStoryCorruptedArea", "SplineFX", "TrafficSceneItem", "QuantumPolluted", "FurnitureSlot", "Furniture",
-			"VisionDisplayItem", "AirWallEffectTrigger", "HitTargetMonster", "SystemModuleVarSynchronizer", "Paver", "DestructibleWithHook", "AttachableDestructible", "PilotThrowTitan", "ExhibitBase", "TimeScheduleManagerEntity",
-			"Projector", "OrientationUnlockStatue", "FlowerPollutionManager", "QuickHack", "DollGrabMachine", "DollGrabShowcase", "WuWaGoEntity", "DragActorPlayEntity", "PathDrivenActorSpawner", "SwordRiderRail",
-			"SequenceDrivenHook", "LivingCharMeteor", "ElementalHolder", "ElementalResponse", "ElementalResponseComposite", "ElementalResponseActorEntity", "FireBoxLamp", "FireBoxSearchlight", "WoodenBoxJadeTree", "WoodenBoxVase",
-			"WoodenBoxRegenerativeJade", "ElementalResponseHook", "Graph3d", "ElementalBoxFoundation", "ElementalWell", "AttributeConditionListenerTrigger", "FoxPushBox", "NoiseRemoval", "SceneText", "SceneBuilding",
-			"Electricity", "FrequencyPaint", "TurntableConnectorGear"
+			"ControlConnector", "RangeTriggerRotator", "EntityBundle", "Chessboard", "Chessman", "AiMovementGear", "AiGearController", "DestructibleAiMovementGear", "DestructibleAiMovementHookGear", "LocationSafety",
+			"BatchBulletCaster", "Vehicle", "Vehicle2", "VehicleNpc", "VehicleSceneItem", "FishingBoat", "BattleVehicle", "EnrichmentArea", "AirPassage", "TimedStrikeDevice",
+			"Monitor", "WaterCollection", "InhaledItem", "VacuumCleaner", "AiSceneItem", "GravityFlip", "CollectAnimalPart", "RenderSpecifiedRange", "RenderSpecifiedRange2", "WalkingPatternController",
+			"SummonGongduolaPoint", "SummonGondolaSpline", "HorseBettingTuanzi", "WindSource", "TemplateEntitySpawner", "RewardNpc", "SlideRail", "SlidePerformRail", "ParkourSplineRail", "TuanziNpc",
+			"SplineRange", "Slots", "TuningStand", "MusicStand", "TowerDefenseTrap", "TowerDefenseMonster", "TowerDefenseFollowShooter", "RenderSpecifiedFollowShooter", "GodKingFrequencyController", "PerformanceOptimizer",
+			"DynamicSpawnMonsterPoint", "DynamicSpawnMonster", "TraceTrackingFootPrint", "MusicListener", "MusicTriggerListener", "ClientTriggerGear", "RollBlock", "RollBlockFloor", "RollBlockItem", "SunSpiritCollectUnit",
+			"SunSpiritGearLauncher", "SunSpiritGear", "SunSpiritPlatform", "SunSpiritCombiner", "DeadeyeHookTrigger", "MotorSlide", "HonamiStoryCorruptedArea", "SplineFX", "TrafficSceneItem", "QuantumPolluted",
+			"FurnitureSlot", "Furniture", "VisionDisplayItem", "AirWallEffectTrigger", "HitTargetMonster", "SystemModuleVarSynchronizer", "Paver", "DestructibleWithHook", "AttachableDestructible", "PilotThrowTitan",
+			"ExhibitBase", "TimeScheduleManagerEntity", "Projector", "OrientationUnlockStatue", "FlowerPollutionManager", "QuickHack", "DollGrabMachine", "DollGrabShowcase", "WuWaGoEntity", "DragActorPlayEntity",
+			"PathDrivenActorSpawner", "SwordRiderRail", "SequenceDrivenHook", "LivingCharMeteor", "ElementalHolder", "ElementalResponse", "ElementalResponseComposite", "ElementalResponseActorEntity", "FireBoxLamp", "FireBoxSearchlight",
+			"WoodenBoxJadeTree", "WoodenBoxVase", "WoodenBoxRegenerativeJade", "ElementalResponseHook", "Graph3d", "ElementalBoxFoundation", "ElementalWell", "AttributeConditionListenerTrigger", "FoxPushBox", "NoiseRemoval",
+			"SceneText", "SceneBuilding", "Electricity", "FrequencyPaint", "TurntableConnectorGear", "AbilityTransferTarget"
 		};
 	}
 
 	public static EEntity[] GetValues()
 	{
-		return new EEntity[323]
+		return new EEntity[326]
 		{
 			EEntity.CharacterEntity,
 			EEntity.Npc,
@@ -1411,6 +1423,7 @@ public static class EEntityExtensions
 			EEntity.Monster,
 			EEntity.NpcMonster,
 			EEntity.MonsterWithInhalation,
+			EEntity.InteractMonster,
 			EEntity.GroupAi,
 			EEntity.FollowShooter,
 			EEntity.FollowShooter2,
@@ -1472,7 +1485,6 @@ public static class EEntityExtensions
 			EEntity.CurveControlDestructible,
 			EEntity.LevelPlay,
 			EEntity.LevelPlay2,
-			EEntity.DynamicLevelPlay,
 			EEntity.LevelPlayReward,
 			EEntity.Teleporter,
 			EEntity.TriggerTeleporter,
@@ -1590,6 +1602,7 @@ public static class EEntityExtensions
 			EEntity.AiMovementGear,
 			EEntity.AiGearController,
 			EEntity.DestructibleAiMovementGear,
+			EEntity.DestructibleAiMovementHookGear,
 			EEntity.LocationSafety,
 			EEntity.BatchBulletCaster,
 			EEntity.Vehicle,
@@ -1619,6 +1632,7 @@ public static class EEntityExtensions
 			EEntity.RewardNpc,
 			EEntity.SlideRail,
 			EEntity.SlidePerformRail,
+			EEntity.ParkourSplineRail,
 			EEntity.TuanziNpc,
 			EEntity.SplineRange,
 			EEntity.Slots,
@@ -1694,25 +1708,26 @@ public static class EEntityExtensions
 			EEntity.SceneBuilding,
 			EEntity.Electricity,
 			EEntity.FrequencyPaint,
-			EEntity.TurntableConnectorGear
+			EEntity.TurntableConnectorGear,
+			EEntity.AbilityTransferTarget
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[323]
+		return new string[326]
 		{
 			"CharacterEntity", "Npc", "Npc2", "Trample", "Trample2", "Trample3", "TrampleWithSceneItemAttribute", "EntityPackage", "EntityList", "Player",
 			"AiNpc", "Entity", "Lamp", "RefreshSingle", "RefreshEntity", "Rotator", "SphereActor", "SphereFactory", "Spring", "SpringBoard",
 			"StateEntity", "Switcher", "TriggerUe5", "Underground", "UndergroundComponent", "RefreshComponent", "Item", "Gear", "FollowTrack", "FollowTrackFoundation",
-			"Animal", "Animal2", "CombatAnimal", "CombatAnimal2", "CombatAnimal3", "CollectAnimal", "Monster", "NpcMonster", "MonsterWithInhalation", "GroupAi",
-			"FollowShooter", "FollowShooter2", "HackingTypeFollowShooter", "SimpleInteract", "Collect", "Collect2", "Collect3", "CollectWithListener", "CollectWithHook", "TreasureBox",
-			"VisionTreasureBox", "HookTreasureBox", "Trigger", "ClientTrigger", "VisibleTrigger", "LevelQteTrigger", "LevelSeqTrigger", "HookLockPoint", "RoleMotionInteractPoint", "KiteHook",
-			"SuiGuangHook", "HookWithRange", "TimeScaledHook", "CableWayHook", "HookPullSoundBox", "HookPullSoundBoxWithSplineMove", "ItemFoundation", "StatueFoundation", "AdsorptionFoundation", "InteractFoundation",
-			"InteractFoundationWithSceneItemAttribute", "MatchGear", "MatchGroup", "InteractGearGroup", "RefreshGroup", "EntityBatchRefresh", "TeleControl", "TeleControl2", "TeleControl3", "TeleControl4",
-			"TeleControlGroup", "TargetGear", "TargetGear2", "TargetGearPro", "RangeTriggerTargetGear", "TargetGearWithVariable", "TargetGearWithLevelPrefabPerform", "TargetGearWithConditionListener", "TargetGearGroup", "TargetGearGroup2",
-			"Destructible", "DestructibleWithSceneItemAttribute", "DestructibleControl", "DestructibleTrigger", "DestructibleSceneBullet", "DestructibleExploreInteractor", "TargetGearExploreInteractor", "CurveControlDestructible", "LevelPlay", "LevelPlay2",
-			"DynamicLevelPlay", "LevelPlayReward", "Teleporter", "TriggerTeleporter", "DungeonTeleporter", "InteractGear", "InteractGear2", "InteractGearCanHit", "InteractGearTrigger", "GameplayInteractGear",
+			"Animal", "Animal2", "CombatAnimal", "CombatAnimal2", "CombatAnimal3", "CollectAnimal", "Monster", "NpcMonster", "MonsterWithInhalation", "InteractMonster",
+			"GroupAi", "FollowShooter", "FollowShooter2", "HackingTypeFollowShooter", "SimpleInteract", "Collect", "Collect2", "Collect3", "CollectWithListener", "CollectWithHook",
+			"TreasureBox", "VisionTreasureBox", "HookTreasureBox", "Trigger", "ClientTrigger", "VisibleTrigger", "LevelQteTrigger", "LevelSeqTrigger", "HookLockPoint", "RoleMotionInteractPoint",
+			"KiteHook", "SuiGuangHook", "HookWithRange", "TimeScaledHook", "CableWayHook", "HookPullSoundBox", "HookPullSoundBoxWithSplineMove", "ItemFoundation", "StatueFoundation", "AdsorptionFoundation",
+			"InteractFoundation", "InteractFoundationWithSceneItemAttribute", "MatchGear", "MatchGroup", "InteractGearGroup", "RefreshGroup", "EntityBatchRefresh", "TeleControl", "TeleControl2", "TeleControl3",
+			"TeleControl4", "TeleControlGroup", "TargetGear", "TargetGear2", "TargetGearPro", "RangeTriggerTargetGear", "TargetGearWithVariable", "TargetGearWithLevelPrefabPerform", "TargetGearWithConditionListener", "TargetGearGroup",
+			"TargetGearGroup2", "Destructible", "DestructibleWithSceneItemAttribute", "DestructibleControl", "DestructibleTrigger", "DestructibleSceneBullet", "DestructibleExploreInteractor", "TargetGearExploreInteractor", "CurveControlDestructible", "LevelPlay",
+			"LevelPlay2", "LevelPlayReward", "Teleporter", "TriggerTeleporter", "DungeonTeleporter", "InteractGear", "InteractGear2", "InteractGearCanHit", "InteractGearTrigger", "GameplayInteractGear",
 			"SpawnMonster", "BondageTrap", "RollingFireball", "Lift", "Lift2", "SequenceLift", "SequenceLiftWithSceneItemAttribute", "BurstCrystalFoundation", "BurstCrystalFoundation2", "GuardTarget",
 			"ChallengeInteract", "SkyboxTrigger", "SceneItemStateHint", "SceneAura", "StateSceneItem", "BubbleSceneItem", "Weapon", "CookTool", "DungeonEntry", "DungeonEntryWithTrigger",
 			"Resurrection", "BuffProducer", "BuffConsumer", "StateTrigger", "GuideLineCreator", "Vision", "Drop", "DropItem", "VisionItem", "AdviseItem",
@@ -1723,18 +1738,18 @@ public static class EEntityExtensions
 			"ProgressBarController", "ProgressBarControllerWithAttribute", "ConveyorBelt", "TemporaryTeleporter", "ExploreSkillInteractor", "ExploreSkillGroupInteractor", "PullingObject", "WaterSpout", "PasserbyNpc", "ElementalNpc",
 			"SpawnPasserbyNpc", "SpawnLiftPasserbyNpc", "LightDeliver", "BeamCaster", "BeamReceiver", "BeamDeliver", "BeamCrystal", "BeamCastBullet", "Mirror", "TimeStop",
 			"Portal", "NoRenderPortal", "MoveNoRenderPortal", "NoRenderPortalWithInteract", "DynamicPortalCreater", "EffectArea", "EffectTrampleArea", "ActorRefVolumeTrigger", "PhysicsSwing", "VarManager",
-			"ControlConnector", "RangeTriggerRotator", "EntityBundle", "Chessboard", "Chessman", "AiMovementGear", "AiGearController", "DestructibleAiMovementGear", "LocationSafety", "BatchBulletCaster",
-			"Vehicle", "Vehicle2", "VehicleNpc", "VehicleSceneItem", "FishingBoat", "BattleVehicle", "EnrichmentArea", "AirPassage", "TimedStrikeDevice", "Monitor",
-			"WaterCollection", "InhaledItem", "VacuumCleaner", "AiSceneItem", "GravityFlip", "CollectAnimalPart", "RenderSpecifiedRange", "RenderSpecifiedRange2", "WalkingPatternController", "SummonGongduolaPoint",
-			"SummonGondolaSpline", "HorseBettingTuanzi", "WindSource", "TemplateEntitySpawner", "RewardNpc", "SlideRail", "SlidePerformRail", "TuanziNpc", "SplineRange", "Slots",
-			"TuningStand", "MusicStand", "TowerDefenseTrap", "TowerDefenseMonster", "TowerDefenseFollowShooter", "RenderSpecifiedFollowShooter", "GodKingFrequencyController", "PerformanceOptimizer", "DynamicSpawnMonsterPoint", "DynamicSpawnMonster",
-			"TraceTrackingFootPrint", "MusicListener", "MusicTriggerListener", "ClientTriggerGear", "RollBlock", "RollBlockFloor", "RollBlockItem", "SunSpiritCollectUnit", "SunSpiritGearLauncher", "SunSpiritGear",
-			"SunSpiritPlatform", "SunSpiritCombiner", "DeadeyeHookTrigger", "MotorSlide", "HonamiStoryCorruptedArea", "SplineFX", "TrafficSceneItem", "QuantumPolluted", "FurnitureSlot", "Furniture",
-			"VisionDisplayItem", "AirWallEffectTrigger", "HitTargetMonster", "SystemModuleVarSynchronizer", "Paver", "DestructibleWithHook", "AttachableDestructible", "PilotThrowTitan", "ExhibitBase", "TimeScheduleManagerEntity",
-			"Projector", "OrientationUnlockStatue", "FlowerPollutionManager", "QuickHack", "DollGrabMachine", "DollGrabShowcase", "WuWaGoEntity", "DragActorPlayEntity", "PathDrivenActorSpawner", "SwordRiderRail",
-			"SequenceDrivenHook", "LivingCharMeteor", "ElementalHolder", "ElementalResponse", "ElementalResponseComposite", "ElementalResponseActorEntity", "FireBoxLamp", "FireBoxSearchlight", "WoodenBoxJadeTree", "WoodenBoxVase",
-			"WoodenBoxRegenerativeJade", "ElementalResponseHook", "Graph3d", "ElementalBoxFoundation", "ElementalWell", "AttributeConditionListenerTrigger", "FoxPushBox", "NoiseRemoval", "SceneText", "SceneBuilding",
-			"Electricity", "FrequencyPaint", "TurntableConnectorGear"
+			"ControlConnector", "RangeTriggerRotator", "EntityBundle", "Chessboard", "Chessman", "AiMovementGear", "AiGearController", "DestructibleAiMovementGear", "DestructibleAiMovementHookGear", "LocationSafety",
+			"BatchBulletCaster", "Vehicle", "Vehicle2", "VehicleNpc", "VehicleSceneItem", "FishingBoat", "BattleVehicle", "EnrichmentArea", "AirPassage", "TimedStrikeDevice",
+			"Monitor", "WaterCollection", "InhaledItem", "VacuumCleaner", "AiSceneItem", "GravityFlip", "CollectAnimalPart", "RenderSpecifiedRange", "RenderSpecifiedRange2", "WalkingPatternController",
+			"SummonGongduolaPoint", "SummonGondolaSpline", "HorseBettingTuanzi", "WindSource", "TemplateEntitySpawner", "RewardNpc", "SlideRail", "SlidePerformRail", "ParkourSplineRail", "TuanziNpc",
+			"SplineRange", "Slots", "TuningStand", "MusicStand", "TowerDefenseTrap", "TowerDefenseMonster", "TowerDefenseFollowShooter", "RenderSpecifiedFollowShooter", "GodKingFrequencyController", "PerformanceOptimizer",
+			"DynamicSpawnMonsterPoint", "DynamicSpawnMonster", "TraceTrackingFootPrint", "MusicListener", "MusicTriggerListener", "ClientTriggerGear", "RollBlock", "RollBlockFloor", "RollBlockItem", "SunSpiritCollectUnit",
+			"SunSpiritGearLauncher", "SunSpiritGear", "SunSpiritPlatform", "SunSpiritCombiner", "DeadeyeHookTrigger", "MotorSlide", "HonamiStoryCorruptedArea", "SplineFX", "TrafficSceneItem", "QuantumPolluted",
+			"FurnitureSlot", "Furniture", "VisionDisplayItem", "AirWallEffectTrigger", "HitTargetMonster", "SystemModuleVarSynchronizer", "Paver", "DestructibleWithHook", "AttachableDestructible", "PilotThrowTitan",
+			"ExhibitBase", "TimeScheduleManagerEntity", "Projector", "OrientationUnlockStatue", "FlowerPollutionManager", "QuickHack", "DollGrabMachine", "DollGrabShowcase", "WuWaGoEntity", "DragActorPlayEntity",
+			"PathDrivenActorSpawner", "SwordRiderRail", "SequenceDrivenHook", "LivingCharMeteor", "ElementalHolder", "ElementalResponse", "ElementalResponseComposite", "ElementalResponseActorEntity", "FireBoxLamp", "FireBoxSearchlight",
+			"WoodenBoxJadeTree", "WoodenBoxVase", "WoodenBoxRegenerativeJade", "ElementalResponseHook", "Graph3d", "ElementalBoxFoundation", "ElementalWell", "AttributeConditionListenerTrigger", "FoxPushBox", "NoiseRemoval",
+			"SceneText", "SceneBuilding", "Electricity", "FrequencyPaint", "TurntableConnectorGear", "AbilityTransferTarget"
 		};
 	}
 }

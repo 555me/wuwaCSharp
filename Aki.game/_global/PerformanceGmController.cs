@@ -82,7 +82,7 @@ public class PerformanceGmController : Singleton
 				_003CentityLogic_003E5__2 = ChooseEntityType(testMode);
 				if (!performanceGmController.IgnoreBattle())
 				{
-					Log.Instance.Info((ELogModule)153, (ELogAuthor)36, "忽略战斗失效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)156, (ELogAuthor)36, "忽略战斗失效", default(ReadOnlySpan<(string, object)>));
 				}
 				UKuroGameBudgetAllocatorCSharpInterface.SetUpdateCompensateEnable(false);
 				PerformanceController.Instance.SetEntityTickPerformanceTest(true);
@@ -130,7 +130,7 @@ public class PerformanceGmController : Singleton
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("CId", entity.Id);
 						buffer[1] = ("Name", ((IEntityBase)entity).Name);
-						instance.Info((ELogModule)153, (ELogAuthor)36, "EntityPerformanceTestAll Born", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)156, (ELogAuthor)36, "EntityPerformanceTestAll Born", (ReadOnlySpan<(string, object)>)buffer);
 						int num2 = 5 * TimeUtil.Instance.InverseMillisecond;
 						TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 						{
@@ -141,7 +141,7 @@ public class PerformanceGmController : Singleton
 								_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 								buffer2[0] = ("CId", entity.Id);
 								buffer2[1] = ("Name", ((IEntityBase)entity).Name);
-								instance2.Warn((ELogModule)153, (ELogAuthor)36, "EntityPerformanceTestAll ClearEntityButRole Error", (ReadOnlySpan<(string, object)>)buffer2);
+								instance2.Warn((ELogModule)156, (ELogAuthor)36, "EntityPerformanceTestAll ClearEntityButRole Error", (ReadOnlySpan<(string, object)>)buffer2);
 								obj._003C_003E4__this.EntityPerformanceTestPromise.SetResult(false);
 							}
 							else
@@ -151,7 +151,7 @@ public class PerformanceGmController : Singleton
 								buffer3[0] = ("CId", entity.Id);
 								buffer3[1] = ("Name", ((IEntityBase)entity).Name);
 								buffer3[2] = ("EntityTickTime(ms)", tickTimeAndClearEntityButRole.ToString("F3"));
-								instance3.Info((ELogModule)153, (ELogAuthor)36, "EntityPerformanceTestAll", (ReadOnlySpan<(string, object)>)buffer3);
+								instance3.Info((ELogModule)156, (ELogAuthor)36, "EntityPerformanceTestAll", (ReadOnlySpan<(string, object)>)buffer3);
 								EntityPerformanceResult item = new EntityPerformanceResult
 								{
 									BlueprintType = ((IEntityBase)entity).BlueprintType,
@@ -185,8 +185,8 @@ public class PerformanceGmController : Singleton
 				_003C_003E8__1.entityPerformanceResult.Sort((EntityPerformanceResult a, EntityPerformanceResult b) => a.Score.CompareTo(b.Score));
 				UKuroGameBudgetAllocatorCSharpInterface.SetUpdateCompensateEnable(true);
 				EventSystem.Instance.Emit(EEventName.TestManuallyGarbageCollection);
-				Log.Instance.Info((ELogModule)153, (ELogAuthor)36, Json.Stringify((object)_003C_003E8__1.entityPerformanceResult, (JsonSerializerOptions)null) ?? "", default(ReadOnlySpan<(string, object)>));
-				Log.Instance.Info((ELogModule)153, (ELogAuthor)36, "EntityPerformanceTestAll Finish", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)156, (ELogAuthor)36, Json.Stringify((object)_003C_003E8__1.entityPerformanceResult, (JsonSerializerOptions)null) ?? "", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)156, (ELogAuthor)36, "EntityPerformanceTestAll Finish", default(ReadOnlySpan<(string, object)>));
 				result = true;
 				end_IL_000e:;
 			}
@@ -294,7 +294,7 @@ public class PerformanceGmController : Singleton
 					ChatRequest val = ChatRequest.Create();
 					val.ChannelId = 0;
 					val.Content = $"@GmRemoveMonster {num2.Value}";
-					Net.Instance.Call((ERequestMessageId)28634, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+					Net.Instance.Call((ERequestMessageId)25459, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 				}
 			}
 		}
@@ -353,7 +353,7 @@ public class PerformanceGmController : Singleton
 	public void OpenWorldEntityCatchMode(IReadOnlyList<string> args)
 	{
 		PerformanceController.Instance.IsOpenCatchWorldEntity = args.Count <= 0 || args[0] != "0";
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)36, "捕捉WorldEntityName " + PerformanceController.Instance.IsOpenCatchWorldEntity, default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)36, "捕捉WorldEntityName " + PerformanceController.Instance.IsOpenCatchWorldEntity, default(ReadOnlySpan<(string, object)>));
 	}
 
 	public bool EntityPerformanceTestSingle(IReadOnlyList<string> args)
@@ -369,7 +369,7 @@ public class PerformanceGmController : Singleton
 		//IL_00e5: Expected Obj, but got Unknown
 		if (!IgnoreBattle())
 		{
-			Log.Instance.Info((ELogModule)153, (ELogAuthor)36, "忽略战斗失效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)156, (ELogAuthor)36, "忽略战斗失效", default(ReadOnlySpan<(string, object)>));
 		}
 		FTransformDouble val = ((AActor)Global.BaseCharacter).D_GetTransform();
 		IEntityTemplate entityConfig = CreatureModel.Instance.GetEntityTemplate(OneOf<string, int>.op_Implicit(int.Parse(args[0])));
@@ -394,7 +394,7 @@ public class PerformanceGmController : Singleton
 			buffer[0] = ("CId", entityConfig.Id);
 			buffer[1] = ("Name", ((IEntityBase)entityConfig).Name);
 			buffer[2] = ("Score", tickTimeAndClearEntityButRole * 100.0);
-			instance.Info((ELogModule)153, (ELogAuthor)36, "EntityPerformanceTestSingle", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)156, (ELogAuthor)36, "EntityPerformanceTestSingle", (ReadOnlySpan<(string, object)>)buffer);
 			PerformanceController.Instance.SetEntityTickPerformanceTest(false);
 			UKuroGameBudgetAllocatorCSharpInterface.SetUpdateCompensateEnable(true);
 		}), (float)num, (Stat)null, (string)null, true, 1f);

@@ -13,9 +13,9 @@ public sealed class RoleFlyEquipChangeNotify : IMessage<RoleFlyEquipChangeNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinChangesFieldNumber = 12;
+	public const int SkinChangesFieldNumber = 10;
 
-	private static readonly FieldCodec<RoleFlySkinChange> _repeated_skinChanges_codec = FieldCodec.ForMessage<RoleFlySkinChange>(98u, RoleFlySkinChange.Parser);
+	private static readonly FieldCodec<RoleFlySkinChange> _repeated_skinChanges_codec = FieldCodec.ForMessage<RoleFlySkinChange>(82u, RoleFlySkinChange.Parser);
 
 	private readonly RepeatedField<RoleFlySkinChange> skinChanges_ = new RepeatedField<RoleFlySkinChange>();
 
@@ -160,7 +160,7 @@ public sealed class RoleFlyEquipChangeNotify : IMessage<RoleFlyEquipChangeNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

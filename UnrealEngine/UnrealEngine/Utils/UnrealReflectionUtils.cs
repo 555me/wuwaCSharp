@@ -23,6 +23,12 @@ public class UnrealReflectionUtils
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern nint GetDefaultObject(UClassStackOnlyPtr Class, bool bCreateIfNeeded = true);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern nint GetUFunctionPtrForClass(UClassStackOnlyPtr Class, FName FunctionName, out int ParamSize);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern nint GetUFunctionPtr(nint NativeObjectPtr, FName FunctionName);
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -79,6 +85,9 @@ public class UnrealReflectionUtils
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern nint GetUFunctionPtrAndSizeAndParamSize(nint NativeObjectPtr, FName FunctionName, out int PropertySize, out int ParamSize);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	public unsafe static extern void CallUFunction_Fast(nint NativeObjectPtr, nint NativeUFunctionPtr, void* ParamsBuffer);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -116,4 +125,7 @@ public class UnrealReflectionUtils
 		GetUScriptStructProps(staticStruct, out var _, out var minAlignment, out var _);
 		return minAlignment;
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public unsafe static extern bool GetUFunctionReflection(UScriptStructStackOnlyPtr Function, FScriptArray* OutParameterTypes);
 }

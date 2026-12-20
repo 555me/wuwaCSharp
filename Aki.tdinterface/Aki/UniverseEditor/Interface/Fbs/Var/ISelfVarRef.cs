@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Var;
@@ -48,11 +47,6 @@ public struct ISelfVarRef : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISelfVarRef GetRootAsISelfVarRef(ByteBuffer _bb)
 	{
 		return GetRootAsISelfVarRef(_bb, default);
@@ -74,85 +68,5 @@ public struct ISelfVarRef : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetNameBytes()
-	{
-		return __p.__vector_as_span<byte>(8, 1);
-	}
-
-	public byte[] GetNameArray()
-	{
-		return __p.__vector_as_array<byte>(8);
-	}
-
-	public static Offset<ISelfVarRef> CreateISelfVarRef(FlatBufferBuilder builder, EVar Type = EVar.Boolean, EVarRefSource Source = EVarRefSource.Constant, StringOffset NameOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddName(builder, NameOffset);
-		AddSource(builder, Source);
-		AddType(builder, Type);
-		return EndISelfVarRef(builder);
-	}
-
-	public static void StartISelfVarRef(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVar type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSource(FlatBufferBuilder builder, EVarRefSource source)
-	{
-		builder.AddByte(1, (byte)source, (byte)0);
-	}
-
-	public static void AddName(FlatBufferBuilder builder, StringOffset nameOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, nameOffset.Value, 0);
-	}
-
-	public static Offset<ISelfVarRef> EndISelfVarRef(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISelfVarRef>(builder.EndTable());
-	}
-
-	public ISelfVarRefT UnPack()
-	{
-		ISelfVarRefT selfVarRefT = new ISelfVarRefT();
-		UnPackTo(selfVarRefT);
-		return selfVarRefT;
-	}
-
-	public void UnPackTo(ISelfVarRefT _o)
-	{
-		_o.Type = Type;
-		_o.Source = Source;
-		_o.Name = Name;
-	}
-
-	public static Offset<ISelfVarRef> Pack(FlatBufferBuilder builder, ISelfVarRefT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset nameOffset = ((_o.Name == null) ? default(StringOffset) : builder.CreateString(_o.Name));
-		return CreateISelfVarRef(builder, _o.Type, _o.Source, nameOffset);
 	}
 }

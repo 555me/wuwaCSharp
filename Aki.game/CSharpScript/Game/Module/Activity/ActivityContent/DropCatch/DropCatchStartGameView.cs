@@ -154,7 +154,7 @@ public class DropCatchStartGameView : UiViewBase
 					}
 					goto IL_010f;
 				}
-				Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "DropCatchStartGameView Gameplay config not found", new ReadOnlySpan<(string, object)>(("GameplayId", (object)dropCatchStartGameView.OpenParam.GameplayId)));
+				Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "DropCatchStartGameView Gameplay config not found", new ReadOnlySpan<(string, object)>(("GameplayId", (object)dropCatchStartGameView.OpenParam.GameplayId)));
 				goto end_IL_000e;
 				IL_010f:
 				val.GetResult();
@@ -350,7 +350,7 @@ public class DropCatchStartGameView : UiViewBase
 		Nullable dropCatchGameplayById = DropCatchConfig.Instance.GetDropCatchGameplayById(OpenParam.GameplayId);
 		if (!dropCatchGameplayById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "DropCatchStartGameView Gameplay config not found", new ReadOnlySpan<(string, object)>(("GameplayId", (object)OpenParam.GameplayId)));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "DropCatchStartGameView Gameplay config not found", new ReadOnlySpan<(string, object)>(("GameplayId", (object)OpenParam.GameplayId)));
 			return;
 		}
 		LguiUtil instance = LguiUtil.Instance;

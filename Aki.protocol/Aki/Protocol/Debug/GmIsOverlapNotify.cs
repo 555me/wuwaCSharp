@@ -12,7 +12,7 @@ public sealed class GmIsOverlapNotify : IMessage<GmIsOverlapNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CellSizeFieldNumber = 1;
+	public const int CellSizeFieldNumber = 12;
 
 	private float cellSize_;
 
@@ -20,7 +20,7 @@ public sealed class GmIsOverlapNotify : IMessage<GmIsOverlapNotify>, IMessage, I
 
 	private VoxelSpan box_;
 
-	public const int IsOverlapFieldNumber = 11;
+	public const int IsOverlapFieldNumber = 8;
 
 	private bool isOverlap_;
 
@@ -179,15 +179,15 @@ public sealed class GmIsOverlapNotify : IMessage<GmIsOverlapNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CellSize != 0f)
-		{
-			output.WriteRawTag((byte)13);
-			output.WriteFloat(CellSize);
-		}
 		if (IsOverlap)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(IsOverlap);
+		}
+		if (CellSize != 0f)
+		{
+			output.WriteRawTag((byte)101);
+			output.WriteFloat(CellSize);
 		}
 		if (box_ != null)
 		{
@@ -270,11 +270,11 @@ public sealed class GmIsOverlapNotify : IMessage<GmIsOverlapNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 13u:
-				CellSize = input.ReadFloat();
-				break;
-			case 88u:
+			case 64u:
 				IsOverlap = input.ReadBool();
+				break;
+			case 101u:
+				CellSize = input.ReadFloat();
 				break;
 			case 122u:
 				if (box_ == null)

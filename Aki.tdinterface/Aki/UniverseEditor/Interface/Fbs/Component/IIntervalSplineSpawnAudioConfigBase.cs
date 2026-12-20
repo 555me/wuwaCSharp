@@ -21,11 +21,6 @@ public struct IIntervalSplineSpawnAudioConfigBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IIntervalSplineSpawnAudioConfigBase GetRootAsIIntervalSplineSpawnAudioConfigBase(ByteBuffer _bb)
 	{
 		return GetRootAsIIntervalSplineSpawnAudioConfigBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IIntervalSplineSpawnAudioConfigBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IIntervalSplineSpawnAudioConfigBase> CreateIIntervalSplineSpawnAudioConfigBase(FlatBufferBuilder builder, EIntervalSplineSpawnAudioConfigType Type = EIntervalSplineSpawnAudioConfigType.AllActorAddAudio)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIIntervalSplineSpawnAudioConfigBase(builder);
-	}
-
-	public static void StartIIntervalSplineSpawnAudioConfigBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EIntervalSplineSpawnAudioConfigType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IIntervalSplineSpawnAudioConfigBase> EndIIntervalSplineSpawnAudioConfigBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IIntervalSplineSpawnAudioConfigBase>(builder.EndTable());
-	}
-
-	public IIntervalSplineSpawnAudioConfigBaseT UnPack()
-	{
-		IIntervalSplineSpawnAudioConfigBaseT intervalSplineSpawnAudioConfigBaseT = new IIntervalSplineSpawnAudioConfigBaseT();
-		UnPackTo(intervalSplineSpawnAudioConfigBaseT);
-		return intervalSplineSpawnAudioConfigBaseT;
-	}
-
-	public void UnPackTo(IIntervalSplineSpawnAudioConfigBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IIntervalSplineSpawnAudioConfigBase> Pack(FlatBufferBuilder builder, IIntervalSplineSpawnAudioConfigBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIIntervalSplineSpawnAudioConfigBase(builder, _o.Type);
 	}
 }

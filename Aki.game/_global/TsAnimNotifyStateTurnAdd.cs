@@ -254,7 +254,7 @@ public class TsAnimNotifyStateTurnAdd : TsAnimNotifyStateBase, IStaticVariableRe
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)characterActorComponent).Entity).Id);
 		buffer[1] = ("Current", characterActorComponent.ActorRotationProxy);
 		buffer[2] = ("Input", characterActorComponent.InputRotatorProxy);
-		instance.Info((ELogModule)84, (ELogAuthor)6, "TurnAdd End", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)86, (ELogAuthor)6, "TurnAdd End", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 

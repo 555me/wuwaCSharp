@@ -4,25 +4,13 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Activity.ActivityContent.Roverlike;
 
-public abstract class RoverlikeMultiUseGridProxyAbstract<TData> : UiPanelBase, IGridProxy<TData>, ISyncGridProxy<TData>, ISyncGridProxy
+public abstract class RoverlikeMultiUseGridProxyAbstract<TData> : UiPanelBase, IGridProxy<TData>, IGridProxy, ISyncGridProxy<TData>, ISyncGridProxy
 {
-	public ScrollViewDelegate<IGridProxy<TData>, TData>? ScrollViewDelegate;
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 
 	public int DisplayIndex { get; set; }
-
-	IScrollViewDelegate<IGridProxy<TData>, TData>? IGridProxy<TData>.ScrollViewDelegate
-	{
-		get
-		{
-			return ScrollViewDelegate;
-		}
-		set
-		{
-			ScrollViewDelegate = value as ScrollViewDelegate<IGridProxy<TData>, TData>;
-		}
-	}
 
 	public virtual void Refresh(TData data, bool isSelected, int gridIndex)
 	{

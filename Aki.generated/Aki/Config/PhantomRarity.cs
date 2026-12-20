@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct PhantomRarity : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? PolishCostCache;
+	private Dictionary<int, int>? PolishCostCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -146,13 +145,7 @@ public struct PhantomRarity : IFlatbufferObject
 	{
 		if (PolishCostCache == null)
 		{
-			PolishCostCache = PolishCostIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PolishCostCache = PolishCostIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetPolishCostFrozenDict()
-	{
-		EnsurePolishCostCacheIfNeeded();
-		return PolishCostCache;
 	}
 }

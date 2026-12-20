@@ -45,12 +45,12 @@ public class ItemHintController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22096, (Action<IMessage, CallbackStatus>)HandleItemRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)29445, (Action<IMessage, CallbackStatus>)HandleItemRewardNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22096);
+		Net.Instance.UnRegister((ENotifyMessageId)29445);
 	}
 
 	private void TryOpenItemReward(AddCountItemInfo[] addCountItemInfoList)
@@ -142,7 +142,7 @@ public class ItemHintController : UiControllerBase
 					Nullable dropShowPlan = RewardConfig.Instance.GetDropShowPlan(showPlanId);
 					if (!dropShowPlan.HasValue)
 					{
-						Log.Instance.Error((ELogModule)53, (ELogAuthor)17, "缺少showPlan配置", new ReadOnlySpan<(string, object)>(("showPlanId", (object)showPlanId)));
+						Log.Instance.Error((ELogModule)55, (ELogAuthor)17, "缺少showPlan配置", new ReadOnlySpan<(string, object)>(("showPlanId", (object)showPlanId)));
 						continue;
 					}
 					DropShowPlan value2 = dropShowPlan.Value;
@@ -160,7 +160,7 @@ public class ItemHintController : UiControllerBase
 					value2 = dropShowPlan.Value;
 					if (value3 != (EShowBgType)value2.ShowBg)
 					{
-						Log.Instance.Error((ELogModule)53, (ELogAuthor)17, "一次掉落有多个不同背景的掉落组，请检查配置", new ReadOnlySpan<(string, object)>(("dropId", (object)val.DropId)));
+						Log.Instance.Error((ELogModule)55, (ELogAuthor)17, "一次掉落有多个不同背景的掉落组，请检查配置", new ReadOnlySpan<(string, object)>(("dropId", (object)val.DropId)));
 					}
 				}
 			}
@@ -213,7 +213,7 @@ public class ItemHintController : UiControllerBase
 				Nullable dropShowPlan = RewardConfig.Instance.GetDropShowPlan(item.ShowPlanId);
 				if (!dropShowPlan.HasValue)
 				{
-					Log.Instance.Error((ELogModule)53, (ELogAuthor)17, "缺少ShowPlan配置", new ReadOnlySpan<(string, object)>(("showPlanId", (object)item.ShowPlanId)));
+					Log.Instance.Error((ELogModule)55, (ELogAuthor)17, "缺少ShowPlan配置", new ReadOnlySpan<(string, object)>(("showPlanId", (object)item.ShowPlanId)));
 					continue;
 				}
 				DropShowPlan value = dropShowPlan.Value;
@@ -282,7 +282,7 @@ public class ItemHintController : UiControllerBase
 				Nullable dropShowPlan = RewardConfig.Instance.GetDropShowPlan(showPlanId);
 				if (!dropShowPlan.HasValue)
 				{
-					Log.Instance.Error((ELogModule)53, (ELogAuthor)17, "缺少ShowPlan配置", new ReadOnlySpan<(string, object)>(("showPlanId", (object)item.ShowPlanId)));
+					Log.Instance.Error((ELogModule)55, (ELogAuthor)17, "缺少ShowPlan配置", new ReadOnlySpan<(string, object)>(("showPlanId", (object)item.ShowPlanId)));
 					continue;
 				}
 				DropShowPlan value = dropShowPlan.Value;
@@ -560,7 +560,7 @@ public class ItemHintController : UiControllerBase
 		if (flag != visibility)
 		{
 			ItemHintModel.Instance.Visibility = flag;
-			Log.Instance.Info((ELogModule)53, (ELogAuthor)10, "奖励可视化状态改变", new ReadOnlySpan<(string, object)>(("Visibility", (object)flag)));
+			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "奖励可视化状态改变", new ReadOnlySpan<(string, object)>(("Visibility", (object)flag)));
 			EventSystem.Instance.Emit(EEventName.ItemHintVisibilityChange, flag);
 		}
 	}
@@ -636,7 +636,7 @@ public class ItemHintController : UiControllerBase
 				Nullable dropShowPlan = RewardConfig.Instance.GetDropShowPlan(showPlanId);
 				if (!dropShowPlan.HasValue)
 				{
-					Log.Instance.Error((ELogModule)53, (ELogAuthor)17, "缺少showPlan配置", new ReadOnlySpan<(string, object)>(("showPlanId", (object)showPlanId)));
+					Log.Instance.Error((ELogModule)55, (ELogAuthor)17, "缺少showPlan配置", new ReadOnlySpan<(string, object)>(("showPlanId", (object)showPlanId)));
 					continue;
 				}
 				DropShowPlan value = dropShowPlan.Value;

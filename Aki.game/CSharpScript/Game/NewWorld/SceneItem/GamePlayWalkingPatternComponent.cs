@@ -120,18 +120,18 @@ public class GamePlayWalkingPatternComponent : EntityComponent
 		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(Config.SplineEntityId);
 		if (completeEntityData == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[GamePlayWalkingPatternComponent]找不到entityData", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)Config.SplineEntityId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[GamePlayWalkingPatternComponent]找不到entityData", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)Config.SplineEntityId)));
 			return;
 		}
 		SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)98);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[GamePlayWalkingPatternComponent]找不到SplineComponent", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)Config.SplineEntityId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[GamePlayWalkingPatternComponent]找不到SplineComponent", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)Config.SplineEntityId)));
 			return;
 		}
 		if ((int)component.Option.Type != 3)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[GamePlayWalkingPatternComponent]引用的样条不是Effect类型", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)Config.SplineEntityId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[GamePlayWalkingPatternComponent]引用的样条不是Effect类型", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)Config.SplineEntityId)));
 			return;
 		}
 		ISplineType option = component.Option;
@@ -501,7 +501,7 @@ public class GamePlayWalkingPatternComponent : EntityComponent
 		val.HostPlayerId = CreatureModel.Instance.GetWorldOwner();
 		val.EntityId = ActorComp.CreatureData.GetCreatureDataId();
 		val.Point = (int)(score ?? FinalScore);
-		Net.Instance.Call((ERequestMessageId)29045, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24271, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -511,7 +511,7 @@ public class GamePlayWalkingPatternComponent : EntityComponent
 			EntityWalkingPatternFinishResponse val2 = (EntityWalkingPatternFinishResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23002);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)17085);
 			}
 		}), 0);
 		if (!SelfDisableHandle.HasValue)

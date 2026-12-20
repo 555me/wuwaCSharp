@@ -19,7 +19,7 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitMobileJoystick_003Ed__33 : IAsyncStateMachine
+	private struct _003CInitMobileJoystick_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -55,7 +55,7 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitMobileJoystick_003Ed__33>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitMobileJoystick_003Ed__36>(ref val2, ref this);
 						return;
 					}
 				}
@@ -100,7 +100,7 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadTexture_003Ed__61 : IAsyncStateMachine
+	private struct _003CLoadTexture_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -157,7 +157,7 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadTexture_003Ed__61>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadTexture_003Ed__64>(ref val, ref this);
 						return;
 					}
 					goto IL_00ce;
@@ -198,7 +198,7 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeShowAsyncImplementImplement_003Ed__29 : IAsyncStateMachine
+	private struct _003COnBeforeShowAsyncImplementImplement_003Ed__31 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -206,39 +206,51 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 		public DollGrabMachineView _003C_003E4__this;
 
-		private Awaiter<UniTaskVoid> _003C_003Eu__1;
+		private DollGrabMachineController _003Ccontroller_003E5__2;
+
+		private int _003CentryId_003E5__3;
+
+		private Awaiter<bool> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0267: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0270: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0275: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0278: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0292: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0294: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DollGrabMachineView dollGrabMachineView = _003C_003E4__this;
 			try
 			{
-				Awaiter<UniTaskVoid> val;
+				Awaiter<bool> val2;
 				if (num != 0)
 				{
 					dollGrabMachineView.AddEventListener();
 					dollGrabMachineView.ClawBtnText = dollGrabMachineView.GetText(2);
 					dollGrabMachineView.ClawBtn = dollGrabMachineView.GetButton(1);
+					UUIButtonComponent? clawBtn = dollGrabMachineView.ClawBtn;
+					if (clawBtn != null)
+					{
+						((UUISelectableComponent)clawBtn).SetSelfInteractive(false);
+					}
+					_003Ccontroller_003E5__2 = DollGrabMachineController.Instance;
+					_003CentryId_003E5__3 = _003Ccontroller_003E5__2.BeginDollGrabMachineEntry(dollGrabMachineView.GetViewId());
+					dollGrabMachineView.DollGrabMachineEntryId = _003CentryId_003E5__3;
+					dollGrabMachineView.DollGrabMachineEntryPrepared = false;
+					UniTask<bool> val = _003Ccontroller_003E5__2.PrepareDollGrabMachineEntryAsync(_003CentryId_003E5__3);
 					dollGrabMachineView.TexClaw = dollGrabMachineView.GetTexture(18);
 					dollGrabMachineView.PnlCost = dollGrabMachineView.GetItem(3);
 					UActorComponent componentByClass = ((UActorComponent)dollGrabMachineView.TexClaw).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUITextureTransitionComponent.StaticClass()));
 					dollGrabMachineView.ClawTextureTransitionComp = (UUITextureTransitionComponent?)(object)((componentByClass is UUITextureTransitionComponent) ? componentByClass : null);
-					dollGrabMachineView.MissionPanel?.RefreshPanel();
 					if (!DollGrabMachineController.Instance.IsEndlessMode)
 					{
 						dollGrabMachineView.GetItem(9).SetUIActive(false);
@@ -285,10 +297,10 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 							((UUIItem)clawBtnText2).SetUIActive(true);
 						}
 						dollGrabMachineView.SwitchClawButtonState(EClawButtonState.Grab);
-						UUIButtonComponent? clawBtn = dollGrabMachineView.ClawBtn;
-						if (clawBtn != null)
+						UUIButtonComponent? clawBtn2 = dollGrabMachineView.ClawBtn;
+						if (clawBtn2 != null)
 						{
-							((UUISelectableComponent)clawBtn).SetSelfInteractive(false);
+							((UUISelectableComponent)clawBtn2).SetSelfInteractive(false);
 						}
 						dollGrabMachineView.SwitchClawButtonState(EClawButtonState.Grab);
 						UUIItem? pnlCost2 = dollGrabMachineView.PnlCost;
@@ -296,7 +308,6 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						{
 							pnlCost2.SetUIActive(false);
 						}
-						UiManager.Instance.OpenView(EUiViewName.DollGrabEndlessStartView);
 					}
 					dollGrabMachineView.SequencePlayer = new LevelSequencePlayer(dollGrabMachineView.RootItem);
 					dollGrabMachineView.SequencePlayer?.BindSequenceCloseEvent(dollGrabMachineView.OnSequenceClose);
@@ -315,37 +326,50 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 							item.SetUIActive(false);
 						}
 					}
-					CustomPromise<UniTaskVoid> customPromise = new CustomPromise<UniTaskVoid>();
-					dollGrabMachineView.OpenViewCamera(() =>
-					{
-						//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-						//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-						customPromise.SetResult(default(UniTaskVoid));
-					});
-					val = customPromise.Promise.GetAwaiter();
-					if (!val.IsCompleted)
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UniTaskVoid>, _003COnBeforeShowAsyncImplementImplement_003Ed__29>(ref val, ref this);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBeforeShowAsyncImplementImplement_003Ed__31>(ref val2, ref this);
 						return;
 					}
 				}
 				else
 				{
-					val = _003C_003Eu__1;
+					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val.GetResult();
+				bool result = val2.GetResult();
+				bool flag = _003Ccontroller_003E5__2.IsDollGrabMachineEntryPrepared(_003CentryId_003E5__3);
+				if (((dollGrabMachineView.DollGrabMachineEntryId == _003CentryId_003E5__3) & result & flag) && !dollGrabMachineView.WaitToDestroy && dollGrabMachineView.ClosePromise == null)
+				{
+					dollGrabMachineView.MissionPanel?.RefreshPanel();
+					dollGrabMachineView.DollGrabMachineEntryPrepared = true;
+					if (_003Ccontroller_003E5__2.IsEndlessMode)
+					{
+						UiManager.Instance.OpenView(EUiViewName.DollGrabEndlessStartView);
+					}
+					else
+					{
+						UUIButtonComponent? clawBtn3 = dollGrabMachineView.ClawBtn;
+						if (clawBtn3 != null)
+						{
+							((UUISelectableComponent)clawBtn3).SetSelfInteractive(true);
+						}
+					}
+				}
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
+				_003Ccontroller_003E5__2 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003Ccontroller_003E5__2 = null;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -370,7 +394,7 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__28 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -425,7 +449,7 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__28>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val2, ref this);
 						return;
 					}
 				}
@@ -518,6 +542,10 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private LevelSequencePlayer? SequencePlayer;
 
+	private int DollGrabMachineEntryId;
+
+	private bool DollGrabMachineEntryPrepared;
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 19;
@@ -572,32 +600,41 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__28))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__30))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__28 obj = default;
+		_003COnBeforeStartAsync_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeShowAsyncImplementImplement_003Ed__29))]
+	[AsyncStateMachine(typeof(_003COnBeforeShowAsyncImplementImplement_003Ed__31))]
 	protected override UniTask OnBeforeShowAsyncImplementImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeShowAsyncImplementImplement_003Ed__29 obj = default;
+		_003COnBeforeShowAsyncImplementImplement_003Ed__31 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeShowAsyncImplementImplement_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeShowAsyncImplementImplement_003Ed__31>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnAfterShow()
+	{
+		bool canContinue = DollGrabMachineEntryPrepared && !WaitToDestroy && ClosePromise == null;
+		if (!DollGrabMachineController.Instance.CompleteDollGrabMachineEntry(DollGrabMachineEntryId, canContinue) && !WaitToDestroy && ClosePromise == null)
+		{
+			CloseMe();
+		}
 	}
 
 	private void InitTimeBar()
@@ -635,6 +672,10 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnBeforeHide()
 	{
+		int dollGrabMachineEntryId = DollGrabMachineEntryId;
+		DollGrabMachineEntryId = 0;
+		DollGrabMachineEntryPrepared = false;
+		DollGrabMachineController.Instance.CancelDollGrabMachineEntry(dollGrabMachineEntryId);
 		RemoveEventListener();
 		if (UiManager.Instance.IsViewOpen(EUiViewName.DollGrabFloatCountDownView))
 		{
@@ -653,40 +694,25 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	private void OpenViewCamera(Action finishCallback)
+	protected override void OnBeforeDestroy()
 	{
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		Vector commonTempVector = MathUtils.Instance.CommonTempVector;
-		FVector 相机位置 = DollGrabModel.Instance.DollGrabMachineGlobalConfig.相机位置;
-		commonTempVector.FromUeVector(ref 相机位置);
-		Rotator commonTempRotator = MathUtils.Instance.CommonTempRotator;
-		FRotator 相机旋转 = DollGrabModel.Instance.DollGrabMachineGlobalConfig.相机旋转;
-		commonTempRotator.FromUeRotator(ref 相机旋转);
-		DollGrabCameraConfig cameraInfo = new DollGrabCameraConfig(MathUtils.Instance.CommonTempVector, MathUtils.Instance.CommonTempRotator, DollGrabModel.Instance.DollGrabMachineGlobalConfig.淡入时间, DollGrabModel.Instance.DollGrabMachineGlobalConfig.淡出时间, DollGrabModel.Instance.DollGrabMachineGlobalConfig.关闭镜头碰撞, DollGrabModel.Instance.DollGrabMachineGlobalConfig.关闭镜头虚化, DollGrabModel.Instance.DollGrabMachineGlobalConfig.Fov);
-		SceneItemActorComponent component = ((EntityComponent)DollGrabMachineController.Instance.CurrentDollGrabMachineComponent).Entity.GetComponent<SceneItemActorComponent>();
-		DollGrabModel.Instance.ExecuteAdjustPlayerCamera(component, cameraInfo, "DollGrabMachineFixCamera", (ELevelEventState result) =>
-		{
-			if (result == ELevelEventState.Success)
-			{
-				finishCallback();
-			}
-		});
+		int dollGrabMachineEntryId = DollGrabMachineEntryId;
+		DollGrabMachineEntryId = 0;
+		DollGrabMachineEntryPrepared = false;
+		DollGrabMachineController.Instance.CancelDollGrabMachineEntry(dollGrabMachineEntryId);
 	}
 
-	[AsyncStateMachine(typeof(_003CInitMobileJoystick_003Ed__33))]
+	[AsyncStateMachine(typeof(_003CInitMobileJoystick_003Ed__36))]
 	private UniTask InitMobileJoystick()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitMobileJoystick_003Ed__33 obj = default;
+		_003CInitMobileJoystick_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitMobileJoystick_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitMobileJoystick_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -976,7 +1002,7 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ActionName", actionName);
 		buffer[1] = ("ActionType", actionType.ToString());
-		instance.Info((ELogModule)338, (ELogAuthor)94, "[input] OnInput", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)341, (ELogAuthor)94, "[input] OnInput", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void OnClawButtonClick()
@@ -1238,20 +1264,20 @@ public class DollGrabMachineView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadTexture_003Ed__61))]
+	[AsyncStateMachine(typeof(_003CLoadTexture_003Ed__64))]
 	private UniTask LoadTexture(string? path, Dictionary<EClawButtonState, UTexture> container, EClawButtonState key)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadTexture_003Ed__61 obj = default;
+		_003CLoadTexture_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.container = container;
 		obj.key = key;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadTexture_003Ed__61>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadTexture_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

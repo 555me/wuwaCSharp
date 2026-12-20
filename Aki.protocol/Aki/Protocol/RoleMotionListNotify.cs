@@ -13,9 +13,9 @@ public sealed class RoleMotionListNotify : IMessage<RoleMotionListNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotionListFieldNumber = 2;
+	public const int MotionListFieldNumber = 12;
 
-	private static readonly FieldCodec<RoleMotion> _repeated_motionList_codec = FieldCodec.ForMessage<RoleMotion>(18u, RoleMotion.Parser);
+	private static readonly FieldCodec<RoleMotion> _repeated_motionList_codec = FieldCodec.ForMessage<RoleMotion>(98u, RoleMotion.Parser);
 
 	private readonly RepeatedField<RoleMotion> motionList_ = new RepeatedField<RoleMotion>();
 
@@ -131,8 +131,8 @@ public sealed class RoleMotionListNotify : IMessage<RoleMotionListNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		motionList_.WriteTo(ref output, _repeated_motionList_codec);
 		roleConditionInfoMap_.WriteTo(ref output, _map_roleConditionInfoMap_codec);
+		motionList_.WriteTo(ref output, _repeated_motionList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class RoleMotionListNotify : IMessage<RoleMotionListNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				motionList_.AddEntriesFrom(ref input, _repeated_motionList_codec);
-				break;
 			case 58u:
 				roleConditionInfoMap_.AddEntriesFrom(ref input, _map_roleConditionInfoMap_codec);
+				break;
+			case 98u:
+				motionList_.AddEntriesFrom(ref input, _repeated_motionList_codec);
 				break;
 			}
 		}

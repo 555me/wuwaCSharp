@@ -44,9 +44,9 @@ public class CharacterAttributeComponent : BaseAttributeComponent
 
 	private void InitFromPbData()
 	{
-		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
 		CreatureDataComponent creatureDataComponent = ((EntityComponent)this).Entity.CheckGetComponent<CreatureDataComponent>();
 		object obj;
 		if (creatureDataComponent == null || !creatureDataComponent.ComponentDataMap.TryGetValue("AttributeComponent", out EntityComponentPb value))
@@ -75,16 +75,15 @@ public class CharacterAttributeComponent : BaseAttributeComponent
 			int whiteValue = item.WhiteValue;
 			int greenValue = item.GreenValue;
 			int currentValue = item.CurrentValue;
-			if (attributeType < 0 || attributeType >= 143)
+			if (!CharacterAttributeTypes.IsValidAttributeId((EAttributeType)attributeType))
 			{
 				Log instance = Log.Instance;
-				_003C_003Ey__InlineArray6<(string, object)> buffer = default;
+				_003C_003Ey__InlineArray5<(string, object)> buffer = default;
 				buffer[0] = ("CreatureDataId", creatureDataComponent?.GetCreatureDataId());
 				buffer[1] = ("PbDataId", creatureDataComponent?.GetPbDataId());
 				buffer[2] = ("AttributeType", attributeType);
 				buffer[3] = ("WhiteValue", whiteValue);
 				buffer[4] = ("GreenValue", greenValue);
-				buffer[5] = ("Max", 143);
 				instance.Warn((ELogModule)35, (ELogAuthor)36, "[属性初始化]服务端下发越界属性Id，已跳过", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
@@ -93,8 +92,8 @@ public class CharacterAttributeComponent : BaseAttributeComponent
 				{
 					list.Add((EAttributeType)attributeType);
 				}
-				BaseValues[attributeType] = whiteValue;
-				CurrentValues[attributeType] = currentValue;
+				SetBaseRaw((EAttributeType)attributeType, whiteValue);
+				SetCurrentRaw((EAttributeType)attributeType, currentValue);
 			}
 		}
 		if (!flag)
@@ -204,16 +203,16 @@ public class CharacterAttributeComponent : BaseAttributeComponent
 
 	protected override bool OnStart()
 	{
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Expected I4, but got Unknown
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Expected I4, but got Unknown
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Expected I4, but got Unknown
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Expected I4, but got Unknown
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
 		InitFromPbData();
 		AActor? obj = ((EntityComponent)this).Entity.CheckGetComponent<BaseActorComponent>()?.Owner;
 		ABaseCharacter val = (ABaseCharacter)(object)((obj is ABaseCharacter) ? obj : null);
@@ -222,13 +221,21 @@ public class CharacterAttributeComponent : BaseAttributeComponent
 			TsAbilitySystemComponent = val.AbilitySystemComponent;
 			InitializeGASAttributes = val.bInitializeAttributes;
 		}
-		foreach (EAttributeType value in CharacterAttributeTypes.attributeIdsWithMax.Values)
+		if (InitializeGASAttributes && TsAbilitySystemComponent != null)
 		{
-			ApplyModToAttributeToAbilitySystem((int)value, (EGameplayModOp)3, GetCurrentValue(value));
-		}
-		foreach (EAttributeType stateAttributeId in CharacterAttributeTypes.stateAttributeIds)
-		{
-			ApplyModToAttributeToAbilitySystem((int)stateAttributeId, (EGameplayModOp)3, GetCurrentValue(stateAttributeId));
+			TArray<int> val2 = new TArray<int>();
+			TArray<float> val3 = new TArray<float>();
+			foreach (EAttributeType value in CharacterAttributeTypes.attributeIdsWithMax.Values)
+			{
+				val2.Add((int)value);
+				val3.Add(GetCurrentValue(value));
+			}
+			foreach (EAttributeType stateAttributeId in CharacterAttributeTypes.stateAttributeIds)
+			{
+				val2.Add((int)stateAttributeId);
+				val3.Add(GetCurrentValue(stateAttributeId));
+			}
+			TsAbilitySystemComponent.InternalApplyModToAttributeMulti(ref val2, (EGameplayModOp)3, ref val3);
 		}
 		return true;
 	}

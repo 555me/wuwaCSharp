@@ -145,14 +145,14 @@ public class RhythmGameShipController : ControllerBase
 		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 		if (ShipActor == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RhythmGameSpeedLevelConfig? currentSpeedLevelConfig = RhythmGameModel.Instance.GetCurrentSpeedLevelConfig();
 		string text = ((currentSpeedLevelConfig != null) ? ((FSoftObjectPtr)currentSpeedLevelConfig.FireEffectDa).ToAssetPathName() : null);
 		if (text == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] FireEffectPath is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] FireEffectPath is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		StopEffect(FireEffectHandle, "[RhythmGameShipController] Play New Fire Effect");
@@ -180,7 +180,7 @@ public class RhythmGameShipController : ControllerBase
 	{
 		if (ShipActor == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -208,7 +208,7 @@ public class RhythmGameShipController : ControllerBase
 	{
 		if (ShipActor == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -247,14 +247,14 @@ public class RhythmGameShipController : ControllerBase
 		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
 		if (ShipActor == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (FireworksEffectHandle == -1)
 		{
 			TsGameSplineActor splineActor = RhythmGameController.Instance.GetSplineActor();
 			if (splineActor == null)
 			{
-				Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] SplineActor is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] SplineActor is null", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			USplineComponent? curSplineComponent = RhythmGameModel.Instance.CurSplineComponent;
@@ -295,14 +295,14 @@ public class RhythmGameShipController : ControllerBase
 		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
 		if (ShipActor == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (SparksLineEffectHandle == -1)
 		{
 			TsGameSplineActor splineActor = RhythmGameController.Instance.GetSplineActor();
 			if (splineActor == null)
 			{
-				Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] SplineActor is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] SplineActor is null", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			USplineComponent? curSplineComponent = RhythmGameModel.Instance.CurSplineComponent;
@@ -403,18 +403,18 @@ public class RhythmGameShipController : ControllerBase
 		//IL_011b: Expected Obj, but got Unknown
 		if (ShipActor == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (LockIconEffectHandles.Count == 0)
 		{
-			Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] LockIconEffectHandles is empty, no need to trigger hit lock effect", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] LockIconEffectHandles is empty, no need to trigger hit lock effect", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		string text = RhythmGameModelDefine.RhythmGameLockIconEffect[2];
 		if (text == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] HitLockEffect is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] HitLockEffect is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (DestroyHitLockEffectHandle != null)
@@ -581,14 +581,14 @@ public class RhythmGameShipController : ControllerBase
 		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
 		if (ShipActor == null)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] ShipActor is null", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (SparksLineEffectHandle == -1)
 		{
 			TsGameSplineActor splineActor = RhythmGameController.Instance.GetSplineActor();
 			if (splineActor == null)
 			{
-				Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "[RhythmGameShipController] SplineActor is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "[RhythmGameShipController] SplineActor is null", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			USplineComponent? curSplineComponent = RhythmGameModel.Instance.CurSplineComponent;

@@ -11,19 +11,19 @@ public sealed class SynthesisItemRequest : IMessage<SynthesisItemRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 14;
+	public const int IdFieldNumber = 6;
 
 	private int id_;
 
-	public const int RoleIdFieldNumber = 11;
+	public const int RoleIdFieldNumber = 7;
 
 	private int roleId_;
 
-	public const int CountFieldNumber = 12;
+	public const int CountFieldNumber = 15;
 
 	private int count_;
 
-	public const int InteractEntityIdFieldNumber = 13;
+	public const int InteractEntityIdFieldNumber = 8;
 
 	private long interactEntityId_;
 
@@ -205,25 +205,25 @@ public sealed class SynthesisItemRequest : IMessage<SynthesisItemRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Id);
+		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RoleId);
-		}
-		if (Count != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(Count);
 		}
 		if (InteractEntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(InteractEntityId);
 		}
-		if (Id != 0)
+		if (Count != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(Id);
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(Count);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class SynthesisItemRequest : IMessage<SynthesisItemRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 48u:
+				Id = input.ReadInt32();
+				break;
+			case 56u:
 				RoleId = input.ReadInt32();
 				break;
-			case 96u:
-				Count = input.ReadInt32();
-				break;
-			case 104u:
+			case 64u:
 				InteractEntityId = input.ReadInt64();
 				break;
-			case 112u:
-				Id = input.ReadInt32();
+			case 120u:
+				Count = input.ReadInt32();
 				break;
 			}
 		}

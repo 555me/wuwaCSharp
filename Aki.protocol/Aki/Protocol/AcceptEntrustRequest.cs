@@ -13,7 +13,7 @@ public sealed class AcceptEntrustRequest : IMessage<AcceptEntrustRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntrustIdFieldNumber = 14;
+	public const int EntrustIdFieldNumber = 10;
 
 	private int entrustId_;
 
@@ -145,7 +145,7 @@ public sealed class AcceptEntrustRequest : IMessage<AcceptEntrustRequest>, IMess
 		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (EntrustId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(EntrustId);
 		}
 		if (_unknownFields != null)
@@ -209,7 +209,7 @@ public sealed class AcceptEntrustRequest : IMessage<AcceptEntrustRequest>, IMess
 			case 34u:
 				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
 				break;
-			case 112u:
+			case 80u:
 				EntrustId = input.ReadInt32();
 				break;
 			}

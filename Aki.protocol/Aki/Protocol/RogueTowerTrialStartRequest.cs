@@ -11,11 +11,11 @@ public sealed class RogueTowerTrialStartRequest : IMessage<RogueTowerTrialStartR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 3;
+	public const int InstIdFieldNumber = 15;
 
 	private int instId_;
 
-	public const int SlotIdFieldNumber = 11;
+	public const int SlotIdFieldNumber = 8;
 
 	private int slotId_;
 
@@ -151,15 +151,15 @@ public sealed class RogueTowerTrialStartRequest : IMessage<RogueTowerTrialStartR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InstId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(InstId);
-		}
 		if (SlotId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(SlotId);
+		}
+		if (InstId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueTowerTrialStartRequest : IMessage<RogueTowerTrialStartR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				InstId = input.ReadInt32();
-				break;
-			case 88u:
+			case 64u:
 				SlotId = input.ReadInt32();
+				break;
+			case 120u:
+				InstId = input.ReadInt32();
 				break;
 			}
 		}

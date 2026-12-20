@@ -34,11 +34,6 @@ public struct IBehindScoreGeCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBehindScoreGeCondition GetRootAsIBehindScoreGeCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIBehindScoreGeCondition(_bb, default);
@@ -60,60 +55,5 @@ public struct IBehindScoreGeCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBehindScoreGeCondition> CreateIBehindScoreGeCondition(FlatBufferBuilder builder, EDartSkillConditionType Type = EDartSkillConditionType.RemainScoreGe, int Score = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddScore(builder, Score);
-		AddType(builder, Type);
-		return EndIBehindScoreGeCondition(builder);
-	}
-
-	public static void StartIBehindScoreGeCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartSkillConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddScore(FlatBufferBuilder builder, int score)
-	{
-		builder.AddInt(1, score, 0);
-	}
-
-	public static Offset<IBehindScoreGeCondition> EndIBehindScoreGeCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBehindScoreGeCondition>(builder.EndTable());
-	}
-
-	public IBehindScoreGeConditionT UnPack()
-	{
-		IBehindScoreGeConditionT behindScoreGeConditionT = new IBehindScoreGeConditionT();
-		UnPackTo(behindScoreGeConditionT);
-		return behindScoreGeConditionT;
-	}
-
-	public void UnPackTo(IBehindScoreGeConditionT _o)
-	{
-		_o.Type = Type;
-		_o.Score = Score;
-	}
-
-	public static Offset<IBehindScoreGeCondition> Pack(FlatBufferBuilder builder, IBehindScoreGeConditionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBehindScoreGeCondition(builder, _o.Type, _o.Score);
 	}
 }

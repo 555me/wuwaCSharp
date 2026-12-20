@@ -177,7 +177,7 @@ public class FSharpherealTestStruct_Enum : UnrealScriptStructProxy, IUnrealScrip
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/SharpherealTest.SharpherealTestStruct_Enum", ref _ScriptStructPtr);
 	}
@@ -201,12 +201,12 @@ public class FSharpherealTestStruct_Enum : UnrealScriptStructProxy, IUnrealScrip
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FSharpherealTestStruct_Enum(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FSharpherealTestStruct_Enum(Pointer, MemoryOwner);
 	}

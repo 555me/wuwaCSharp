@@ -46,5 +46,10 @@ public enum ESecondaryPanel
 	VillageInfrTreePanel,
 	SheriffCriminalPanel,
 	SheriffQuestPanel,
-	DollGrabMachinePanel
+	DollGrabMachinePanel,
+	RedNameMonsterPanel,
+	DartsPanel,
+	AberrantWeatherPanel,
+	GeographAnswerPanel,
+	WantedCriminalPanel
 }

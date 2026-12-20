@@ -5,7 +5,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroWeatherDataAsset")]
-[UnrealStructLayout(5264, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 5264)]
+[UnrealStructLayout(6544, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 6544)]
 public class UKuroWeatherDataAsset : UDataAsset, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRenderingRuntimeBPPlugin.KuroWeatherDataAsset";

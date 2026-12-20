@@ -470,7 +470,7 @@ public class DangoMonopolyRollDiceView : DangoMonopolyViewBase
 				{
 				default:
 				{
-					Log.Instance.Info((ELogModule)266, (ELogAuthor)70, "RollDice=>展示特性效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)269, (ELogAuthor)70, "RollDice=>展示特性效果", default(ReadOnlySpan<(string, object)>));
 					Nullable val2 = ActivityDangoMonopolyConfig.Instance?.GetProperty(buffId);
 					if (val2.HasValue)
 					{
@@ -1305,13 +1305,13 @@ public class DangoMonopolyRollDiceView : DangoMonopolyViewBase
 
 	public void DiceAnimStart()
 	{
-		Log.Instance.Info((ELogModule)266, (ELogAuthor)70, "RollDice=>掷骰子动画开始", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)269, (ELogAuthor)70, "RollDice=>掷骰子动画开始", default(ReadOnlySpan<(string, object)>));
 		SetDiceVisible(visible: true);
 	}
 
 	public void DiceAnimEnd()
 	{
-		Log.Instance.Info((ELogModule)266, (ELogAuthor)70, "RollDice=>掷骰子动画结束", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)269, (ELogAuthor)70, "RollDice=>掷骰子动画结束", default(ReadOnlySpan<(string, object)>));
 		IsRollDiceFinish = true;
 		BP_DiceOL_C? diceOutlineBp = ActivityData.RollDice.DiceOutlineBp;
 		if (diceOutlineBp != null)

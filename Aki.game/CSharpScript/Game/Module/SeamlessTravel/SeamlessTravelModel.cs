@@ -93,7 +93,7 @@ public class SeamlessTravelModel : ModelBase
 		{
 			if (InSeamlessTraveling)
 			{
-				Log.Instance.Error((ELogModule)209, (ELogAuthor)30, "无缝加载中，禁止修改是否无缝加载", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)212, (ELogAuthor)30, "无缝加载中，禁止修改是否无缝加载", default(ReadOnlySpan<(string, object)>));
 			}
 			IsSeamlessTravelInternal = value;
 		}
@@ -111,7 +111,7 @@ public class SeamlessTravelModel : ModelBase
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)209, (ELogAuthor)30, "[AddSeamlessTravelActor] Actor Invalid", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)212, (ELogAuthor)30, "[AddSeamlessTravelActor] Actor Invalid", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SeamlessTravelActorList.Add(actor);
@@ -123,7 +123,7 @@ public class SeamlessTravelModel : ModelBase
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)209, (ELogAuthor)30, "[RemoveSeamlessTravelActor] Actor Invalid", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)212, (ELogAuthor)30, "[RemoveSeamlessTravelActor] Actor Invalid", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		int num = SeamlessTravelActorList.IndexOf(actor);
@@ -139,7 +139,7 @@ public class SeamlessTravelModel : ModelBase
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)209, (ELogAuthor)30, "[IsSeamlessTravelActor] Actor Invalid", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)212, (ELogAuthor)30, "[IsSeamlessTravelActor] Actor Invalid", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return SeamlessTravelActorList.IndexOf(actor) >= 0;

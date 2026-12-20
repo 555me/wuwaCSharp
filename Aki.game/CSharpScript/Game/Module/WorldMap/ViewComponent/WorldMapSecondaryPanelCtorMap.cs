@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Aki.Game.Module.Activity.ActivityContent.RedNameMonster.Views;
+using Aki.Game.Module.WorldMap.SubViews.AberrantWeather;
+using CSharpScript.Game.Module.Activity.ActivityContent.Geograph;
 using CSharpScript.Game.Module.PermanentRogue;
 using CSharpScript.Game.Module.WorldMap.SubViews.ActivityListPanel;
 using CSharpScript.Game.Module.WorldMap.SubViews.ActivityPanel;
@@ -8,6 +11,7 @@ using CSharpScript.Game.Module.WorldMap.SubViews.CaveHole;
 using CSharpScript.Game.Module.WorldMap.SubViews.CommonGamePlay;
 using CSharpScript.Game.Module.WorldMap.SubViews.CorniceMeeting;
 using CSharpScript.Game.Module.WorldMap.SubViews.CustomMarkPanel;
+using CSharpScript.Game.Module.WorldMap.SubViews.Darts;
 using CSharpScript.Game.Module.WorldMap.SubViews.DectetorPanel;
 using CSharpScript.Game.Module.WorldMap.SubViews.DollGrabMachine;
 using CSharpScript.Game.Module.WorldMap.SubViews.Enrichment;
@@ -31,6 +35,7 @@ using CSharpScript.Game.Module.WorldMap.SubViews.TemporaryTeleportPanel;
 using CSharpScript.Game.Module.WorldMap.SubViews.TraceExploreEntityPanel;
 using CSharpScript.Game.Module.WorldMap.SubViews.TrackMenu;
 using CSharpScript.Game.Module.WorldMap.SubViews.VillageInfrPanel;
+using CSharpScript.Game.Module.WorldMap.SubViews.WantedCriminal;
 using CSharpScript.Game.Module.WorldMap.SubViews.WorldMapNote;
 using CSharpScript.Game.Module.WorldMap.SubViews.WorldMapQuickNavigate;
 using CSharpScript.Game.Ui;
@@ -86,6 +91,11 @@ public static class WorldMapSecondaryPanelCtorMap
 		[ESecondaryPanel.VillageInfrTreePanel] = () => new VillageInfrTreePanel(),
 		[ESecondaryPanel.SheriffCriminalPanel] = () => new SheriffCriminalPanel(),
 		[ESecondaryPanel.SheriffQuestPanel] = () => new SheriffQuestPanel(),
-		[ESecondaryPanel.DollGrabMachinePanel] = () => new DollGrabMachinePanel()
+		[ESecondaryPanel.DollGrabMachinePanel] = () => new DollGrabMachinePanel(),
+		[ESecondaryPanel.RedNameMonsterPanel] = () => new RedNameMonsterMarkPanel(),
+		[ESecondaryPanel.AberrantWeatherPanel] = () => new AberrantWeatherSwitchPanel(),
+		[ESecondaryPanel.DartsPanel] = () => new DartsPanel(),
+		[ESecondaryPanel.GeographAnswerPanel] = () => new GeographAnswerPanel(),
+		[ESecondaryPanel.WantedCriminalPanel] = () => new WantedCriminalPanel()
 	};
 }

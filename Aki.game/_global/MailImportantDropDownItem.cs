@@ -15,7 +15,7 @@ public class MailImportantDropDownItem : MailDropDownItem
 		List<MailData> importantMails = MailModel.Instance.GetImportantMails();
 		Log instance = Log.Instance;
 		(string, object) reference = ("length", importantMails?.Count);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：获取重要邮件", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：获取重要邮件", new ReadOnlySpan<(string, object)>(in reference));
 		return importantMails.ToArray();
 	}
 

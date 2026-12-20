@@ -240,11 +240,27 @@ public class PasserbyNpcSpawnComponent : IComponentBase
 		}
 	}
 
+	public virtual bool? DestroyImmediatelyOutOfAoi
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.DestroyImmediatelyOutOfAoi;
+			}
+			return PocoInterface?.DestroyImmediatelyOutOfAoi;
+		}
+		set
+		{
+			GetOrCreatePoco().DestroyImmediatelyOutOfAoi = value;
+		}
+	}
+
 	private PasserbyNpcSpawnComponent_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("PasserbyNpcSpawnComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new PasserbyNpcSpawnComponent_SetValue());
 	}
@@ -286,7 +302,8 @@ public class PasserbyNpcSpawnComponent : IComponentBase
 			BornPerformance = BornPerformance,
 			DestroyPerformance = DestroyPerformance,
 			DeviceGradeConfig = DeviceGradeConfig,
-			VisibleConditions = VisibleConditions
+			VisibleConditions = VisibleConditions,
+			DestroyImmediatelyOutOfAoi = DestroyImmediatelyOutOfAoi
 		};
 	}
 }

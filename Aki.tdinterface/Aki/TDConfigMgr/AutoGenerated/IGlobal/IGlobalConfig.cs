@@ -449,26 +449,6 @@ public class IGlobalConfig
 		}
 	}
 
-	public virtual string DynamicLevelPlayListExportDir
-	{
-		get
-		{
-			if (FbInstance != null)
-			{
-				return FbInstance.DynamicLevelPlayListExportDir;
-			}
-			if (PocoInterface == null)
-			{
-				return null;
-			}
-			return PocoInterface.DynamicLevelPlayListExportDir;
-		}
-		set
-		{
-			GetOrCreatePoco().DynamicLevelPlayListExportDir = value;
-		}
-	}
-
 	public virtual string TwoDimensionLevelListDir
 	{
 		get
@@ -1465,6 +1445,26 @@ public class IGlobalConfig
 		}
 	}
 
+	public virtual string AudioRefDataPath
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.AudioRefDataPath;
+			}
+			if (PocoInterface == null)
+			{
+				return null;
+			}
+			return PocoInterface.AudioRefDataPath;
+		}
+		set
+		{
+			GetOrCreatePoco().AudioRefDataPath = value;
+		}
+	}
+
 	public virtual string? BehaviorTreeFragmentDir
 	{
 		get
@@ -1570,6 +1570,26 @@ public class IGlobalConfig
 		set
 		{
 			GetOrCreatePoco().AreaFunctionConfigPath = value;
+		}
+	}
+
+	public virtual string GridPaintingLevelConfigPath
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.GridPaintingLevelConfigPath;
+			}
+			if (PocoInterface == null)
+			{
+				return null;
+			}
+			return PocoInterface.GridPaintingLevelConfigPath;
+		}
+		set
+		{
+			GetOrCreatePoco().GridPaintingLevelConfigPath = value;
 		}
 	}
 
@@ -1877,7 +1897,7 @@ public class IGlobalConfig
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IGlobalConfig 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IGlobalConfig_SetValue());
 	}
@@ -1932,7 +1952,6 @@ public class IGlobalConfig
 			AlwaysLoadEntityConfigPath = AlwaysLoadEntityConfigPath,
 			LevelPlayListDir = LevelPlayListDir,
 			LevelPlayListExportDir = LevelPlayListExportDir,
-			DynamicLevelPlayListExportDir = DynamicLevelPlayListExportDir,
 			TwoDimensionLevelListDir = TwoDimensionLevelListDir,
 			DangoBrawlObjectTemplateDir = DangoBrawlObjectTemplateDir,
 			MarbleLevelConfigPath = MarbleLevelConfigPath,
@@ -1985,12 +2004,14 @@ public class IGlobalConfig
 			ActorRefComponentsConfigPath = ActorRefComponentsConfigPath,
 			SeqRefComponentsConfigPath = SeqRefComponentsConfigPath,
 			QuestRefMp4Path = QuestRefMp4Path,
+			AudioRefDataPath = AudioRefDataPath,
 			BehaviorTreeFragmentDir = BehaviorTreeFragmentDir,
 			CommonBtDir = CommonBtDir,
 			CommonBtExportDir = CommonBtExportDir,
 			LevelBuildingGrids = LevelBuildingGrids,
 			GlobalFixConfigPath = GlobalFixConfigPath,
 			AreaFunctionConfigPath = AreaFunctionConfigPath,
+			GridPaintingLevelConfigPath = GridPaintingLevelConfigPath,
 			DynamicSpawnMonsterRandomPoolConfigPath = DynamicSpawnMonsterRandomPoolConfigPath,
 			EntityCustomPrimitiveData = EntityCustomPrimitiveData,
 			AnimalStandbyTagPath = AnimalStandbyTagPath,

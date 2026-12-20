@@ -180,7 +180,7 @@ public class VoiceLanguageToggle : LanguageToggleBase, IResourceUpdateView
 			buffer[2] = ("languageCode", LanguageCode ?? "");
 			buffer[3] = ("updaterStatus", Updater.Status);
 			buffer[4] = ("isInUse", flag);
-			instance2.Info((ELogModule)247, (ELogAuthor)96, "[语音下载] VoiceLanguageToggle.RefreshUi", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)250, (ELogAuthor)96, "[语音下载] VoiceLanguageToggle.RefreshUi", (ReadOnlySpan<(string, object)>)buffer);
 			if (flag)
 			{
 				value = TextConfig.Instance.GetTextById("InUse");

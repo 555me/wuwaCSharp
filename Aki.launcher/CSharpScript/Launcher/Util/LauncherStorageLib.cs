@@ -245,6 +245,43 @@ public class LauncherStorageLib : Singleton
 		return SetValue(key, text, bIsDeviceDb: true);
 	}
 
+	public List<string> GetDeviceSavedKeysEndingWith(string suffix)
+	{
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Expected Obj, but got Unknown
+		if (string.IsNullOrEmpty(suffix) || suffix.IndexOfAny(new char[3] { '\'', '%', '_' }) >= 0)
+		{
+			throw new ArgumentException("非法存储键后缀", "suffix");
+		}
+		List<string> list = new List<string>();
+		UKuroSqliteResultSet val = new UKuroSqliteResultSet();
+		if (!UKuroSqliteLibrary.Query(DeviceDbPath, $"SELECT key FROM {"LocalStorage"} WHERE key LIKE '%{suffix}'", val))
+		{
+			throw new InvalidOperationException("读取 Patch 任务索引失败");
+		}
+		try
+		{
+			while (val.HasValue())
+			{
+				string item = "";
+				if (!val.GetString("key", ref item))
+				{
+					throw new InvalidOperationException("读取 Patch 任务 key 失败");
+				}
+				list.Add(item);
+				if (!val.MoveToNext())
+				{
+					break;
+				}
+			}
+		}
+		finally
+		{
+			val.Release();
+		}
+		return list;
+	}
+
 	public bool DeleteDeviceSavedString(string key)
 	{
 		if (string.IsNullOrEmpty(key))

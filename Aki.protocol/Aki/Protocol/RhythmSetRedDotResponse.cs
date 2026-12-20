@@ -11,11 +11,11 @@ public sealed class RhythmSetRedDotResponse : IMessage<RhythmSetRedDotResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int RedDotFieldNumber = 12;
+	public const int RedDotFieldNumber = 15;
 
 	private RhythmRedDotPb redDot_;
 
@@ -153,12 +153,12 @@ public sealed class RhythmSetRedDotResponse : IMessage<RhythmSetRedDotResponse>,
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (redDot_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)RedDot);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class RhythmSetRedDotResponse : IMessage<RhythmSetRedDotResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 122u:
 				if (redDot_ == null)
 				{
 					RedDot = new RhythmRedDotPb();

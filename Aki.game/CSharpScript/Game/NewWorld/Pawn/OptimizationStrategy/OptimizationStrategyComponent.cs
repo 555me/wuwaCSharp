@@ -25,13 +25,13 @@ public class OptimizationStrategyComponent : EntityComponent
 		object param = args.GetP1<CreateEntityData>().GetParam<OptimizationStrategyComponent>();
 		if (param == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)58, "[OptimizationStrategyComponent] 初始化基础数据失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)58, "[OptimizationStrategyComponent] 初始化基础数据失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		PerformanceOptimizationComponent val = (PerformanceOptimizationComponent)((param is PerformanceOptimizationComponent) ? param : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)58, "[OptimizationStrategyComponent] 初始化数据失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)58, "[OptimizationStrategyComponent] 初始化数据失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		OptimizationTypeList = val.PerformanceOptimizationList;
@@ -43,7 +43,7 @@ public class OptimizationStrategyComponent : EntityComponent
 		RangeComp = ((EntityComponent)this).Entity.GetComponent<RangeComponent>();
 		if (RangeComp == null)
 		{
-			Log.Instance.Error((ELogModule)258, (ELogAuthor)58, "[OptimizationStrategyComponent] 组件缺失", new ReadOnlySpan<(string, object)>(("RangeComponent", (object)(RangeComp != null))));
+			Log.Instance.Error((ELogModule)261, (ELogAuthor)58, "[OptimizationStrategyComponent] 组件缺失", new ReadOnlySpan<(string, object)>(("RangeComponent", (object)(RangeComp != null))));
 			return false;
 		}
 		BaseOptimizationStrategyList = new List<BaseOptimizationStrategy>();
@@ -58,7 +58,7 @@ public class OptimizationStrategyComponent : EntityComponent
 			EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.OnEntityInOutRangeLocal, (Delegate)new Action<bool, EntityHandle>(OnEntityInOutRangeLocal));
 		}
 		OnSceneInteractionLoadCompleted();
-		Log.Instance.Info((ELogModule)258, (ELogAuthor)58, "[OptimizationStrategyComponent] OnStart", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)261, (ELogAuthor)58, "[OptimizationStrategyComponent] OnStart", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
@@ -84,12 +84,12 @@ public class OptimizationStrategyComponent : EntityComponent
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		if (!EPerformanceOptimizationMap.Map.TryGetValue(type, out Type value))
 		{
-			Log.Instance.Error((ELogModule)258, (ELogAuthor)58, "[OptimizationStrategyComponent] 未找到对应的Profile", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)261, (ELogAuthor)58, "[OptimizationStrategyComponent] 未找到对应的Profile", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return;
 		}
 		BaseOptimizationStrategy item = (BaseOptimizationStrategy)Activator.CreateInstance(value);
 		BaseOptimizationStrategyList.Add(item);
-		Log.Instance.Info((ELogModule)258, (ELogAuthor)58, "[OptimizationStrategyComponent] AddOptimizationStrategy", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+		Log.Instance.Info((ELogModule)261, (ELogAuthor)58, "[OptimizationStrategyComponent] AddOptimizationStrategy", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 	}
 
 	private void EnableOptimizationStrategy()
@@ -162,7 +162,7 @@ public class OptimizationStrategyComponent : EntityComponent
 		{
 			EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionLoadCompleted, OnSceneInteractionLoadCompleted);
 		}
-		Log.Instance.Info((ELogModule)258, (ELogAuthor)58, "[OptimizationStrategyComponent] OnEnd", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)261, (ELogAuthor)58, "[OptimizationStrategyComponent] OnEnd", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 

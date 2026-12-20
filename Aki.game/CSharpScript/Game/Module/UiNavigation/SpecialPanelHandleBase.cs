@@ -30,7 +30,7 @@ public abstract class SpecialPanelHandleBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("导航组名字", listener.GroupName);
 			buffer[1] = ("导航监听对象", ((ULGUIBehaviour)listener).RootUIComp.Get().displayName);
-			instance.Error((ELogModule)149, (ELogAuthor)10, "找不到导航组信息", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)152, (ELogAuthor)10, "找不到导航组信息", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if ((navigationGroup.DefaultListener == null) | isForce)
 		{

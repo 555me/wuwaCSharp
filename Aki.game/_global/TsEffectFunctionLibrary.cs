@@ -450,7 +450,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Path", path);
 			buffer[1] = ("Reason", reason);
-			instance.Error((ELogModule)77, (ELogAuthor)3, "TsEffectFunctionLibrary.SpawnEffect失败，因为CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)3, "TsEffectFunctionLibrary.SpawnEffect失败，因为CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		if (string.IsNullOrEmpty(reason))
@@ -492,7 +492,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Path", path);
 			buffer[1] = ("Reason", reason);
-			instance.Error((ELogModule)77, (ELogAuthor)104, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为SkeletalMeshComponent无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)104, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为SkeletalMeshComponent无效", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		if (!((USceneComponent)skeletalMeshComponent).DoesSocketExist(socketName) && ((USkinnedMeshComponent)skeletalMeshComponent).GetBoneIndex(socketName) < 0)
@@ -502,7 +502,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			buffer2[0] = ("Path", path);
 			buffer2[1] = ("SocketName", socketName);
 			buffer2[2] = ("Reason", reason);
-			instance2.Error((ELogModule)77, (ELogAuthor)104, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为SocketName无效", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)79, (ELogAuthor)104, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为SocketName无效", (ReadOnlySpan<(string, object)>)buffer2);
 			return 0;
 		}
 		if (callObject == null || !((UnrealObject)callObject).IsValid())
@@ -511,7 +511,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("Path", path);
 			buffer3[1] = ("Reason", reason);
-			instance3.Error((ELogModule)77, (ELogAuthor)104, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为CallObject无效", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)79, (ELogAuthor)104, "TsEffectFunctionLibrary.SpawnEffectAttachToBone失败，因为CallObject无效", (ReadOnlySpan<(string, object)>)buffer3);
 			return 0;
 		}
 		if (string.IsNullOrEmpty(reason))
@@ -553,7 +553,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Path", path);
 			buffer[1] = ("Reason", reason);
-			instance.Error((ELogModule)77, (ELogAuthor)3, "TsEffectFunctionLibrary.SpawnEffectUI失败，因为CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)3, "TsEffectFunctionLibrary.SpawnEffectUI失败，因为CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		if (string.IsNullOrEmpty(reason))
@@ -596,12 +596,12 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Path", path);
 			buffer[1] = ("Reason", reason);
-			instance.Error((ELogModule)77, (ELogAuthor)30, "TsEffectFunctionLibrary.SpawnEffectWithActor仅能于编辑时调用", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)30, "TsEffectFunctionLibrary.SpawnEffectWithActor仅能于编辑时调用", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		if (effectActor == null || !((UnrealObject)effectActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)3, "TsEffectFunctionLibrary.SpawnEffectWithActor失败，因为effectActor参数无效", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)3, "TsEffectFunctionLibrary.SpawnEffectWithActor失败，因为effectActor参数无效", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
 			return 0;
 		}
 		if (callObject == null || !((UnrealObject)callObject).IsValid())
@@ -610,7 +610,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Actor", ((UnrealUObject)effectActor).GetName());
 			buffer2[1] = ("Reason", reason);
-			instance2.Error((ELogModule)77, (ELogAuthor)3, "SpawnEffectWithActor失败，因为CallObject无效", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)79, (ELogAuthor)3, "SpawnEffectWithActor失败，因为CallObject无效", (ReadOnlySpan<(string, object)>)buffer2);
 			return 0;
 		}
 		if (string.IsNullOrEmpty(reason))
@@ -657,7 +657,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Reason", reason);
 			buffer[1] = ("Handle", handle);
-			instance.Error((ELogModule)77, (ELogAuthor)3, "CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)3, "CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (string.IsNullOrEmpty(reason))
@@ -687,7 +687,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			buffer4[0] = ("CallObject", ((UnrealUObject)callObject).GetName());
 			buffer4[1] = ("Reason", reason);
 			buffer4[2] = ("Handle", handle);
-			instance4.Error((ELogModule)77, (ELogAuthor)3, "特效句柄无效", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)79, (ELogAuthor)3, "特效句柄无效", (ReadOnlySpan<(string, object)>)buffer4);
 			return false;
 		}
 		string reason2 = "[蓝图:" + ((UnrealUObject)callObject).GetName() + "] " + reason;
@@ -703,7 +703,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Reason", reason);
 			buffer[1] = ("Handle", handle);
-			instance.Error((ELogModule)77, (ELogAuthor)3, "CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)3, "CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (string.IsNullOrEmpty(reason))
@@ -733,7 +733,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			buffer4[0] = ("CallObject", ((UnrealUObject)callObject).GetName());
 			buffer4[1] = ("Reason", reason);
 			buffer4[2] = ("Handle", handle);
-			instance4.Error((ELogModule)77, (ELogAuthor)81, "特效句柄无效", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)79, (ELogAuthor)81, "特效句柄无效", (ReadOnlySpan<(string, object)>)buffer4);
 			return false;
 		}
 		string reason2 = "[蓝图:" + ((UnrealUObject)callObject).GetName() + "] " + reason;
@@ -749,7 +749,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Reason", reason);
 			buffer[1] = ("Handle", handle);
-			instance.Error((ELogModule)77, (ELogAuthor)3, "CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)3, "CallObject无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (string.IsNullOrEmpty(reason))
@@ -779,7 +779,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 			buffer4[0] = ("CallObject", ((UnrealUObject)callObject).GetName());
 			buffer4[1] = ("Reason", reason);
 			buffer4[2] = ("Handle", handle);
-			instance4.Error((ELogModule)77, (ELogAuthor)3, "特效句柄无效", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)79, (ELogAuthor)3, "特效句柄无效", (ReadOnlySpan<(string, object)>)buffer4);
 			return false;
 		}
 		return true;
@@ -798,7 +798,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
 		if (handle == 0)
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "特效句柄无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)26, "特效句柄无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EffectParameterNiagara effectParameterNiagara = new EffectParameterNiagara();
@@ -949,7 +949,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 	{
 		if (!EffectSystem.Instance.IsValid(handle))
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)37, "设置EffectIgnoreVisibilityOptimize，句柄失效", new ReadOnlySpan<(string, object)>(("handle", (object)handle)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)37, "设置EffectIgnoreVisibilityOptimize，句柄失效", new ReadOnlySpan<(string, object)>(("handle", (object)handle)));
 		}
 		else
 		{
@@ -962,7 +962,7 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 	{
 		if (!EffectSystem.Instance.IsValid(handle))
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)37, "设置EffectStoppingTime，句柄失效", new ReadOnlySpan<(string, object)>(("handle", (object)handle)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)37, "设置EffectStoppingTime，句柄失效", new ReadOnlySpan<(string, object)>(("handle", (object)handle)));
 		}
 		else
 		{
@@ -1098,16 +1098,6 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 
 	protected unsafe static void __CPPCALL_SetEffectParameterNiagara_Implementation(__SetEffectParameterNiagara_FunctionParams* __Params)
 	{
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
 		TArray<SEffectFloatParameter> userParameterFloat = new TArray<SEffectFloatParameter>((nint)(&__Params->userParameterFloat), true, true);
 		TArray<SEffectColorParameter> userParameterColor = new TArray<SEffectColorParameter>((nint)(&__Params->userParameterColor), true, true);
 		TArray<SEffectVectorParameter> userParameterVector = new TArray<SEffectVectorParameter>((nint)(&__Params->userParameterVector), true, true);
@@ -1116,23 +1106,23 @@ public class TsEffectFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 		SetEffectParameterNiagara(__Params->handle, ref userParameterFloat, ref userParameterColor, ref userParameterVector, ref materialParameterFloat, ref materialParameterColor);
 		if (userParameterFloat != null)
 		{
-			((UnrealProxyObject)userParameterFloat).CopyTo((nint)(&__Params->userParameterFloat), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)userParameterFloat).CopyTo((nint)(&__Params->userParameterFloat));
 		}
 		if (userParameterColor != null)
 		{
-			((UnrealProxyObject)userParameterColor).CopyTo((nint)(&__Params->userParameterColor), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)userParameterColor).CopyTo((nint)(&__Params->userParameterColor));
 		}
 		if (userParameterVector != null)
 		{
-			((UnrealProxyObject)userParameterVector).CopyTo((nint)(&__Params->userParameterVector), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)userParameterVector).CopyTo((nint)(&__Params->userParameterVector));
 		}
 		if (materialParameterFloat != null)
 		{
-			((UnrealProxyObject)materialParameterFloat).CopyTo((nint)(&__Params->materialParameterFloat), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)materialParameterFloat).CopyTo((nint)(&__Params->materialParameterFloat));
 		}
 		if (materialParameterColor != null)
 		{
-			((UnrealProxyObject)materialParameterColor).CopyTo((nint)(&__Params->materialParameterColor), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)materialParameterColor).CopyTo((nint)(&__Params->materialParameterColor));
 		}
 	}
 

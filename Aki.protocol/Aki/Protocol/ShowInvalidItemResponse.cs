@@ -13,15 +13,15 @@ public sealed class ShowInvalidItemResponse : IMessage<ShowInvalidItemResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InvalidItemListFieldNumber = 1;
+	public const int InvalidItemListFieldNumber = 10;
 
-	private static readonly FieldCodec<InvalidItem> _repeated_invalidItemList_codec = FieldCodec.ForMessage<InvalidItem>(10u, InvalidItem.Parser);
+	private static readonly FieldCodec<InvalidItem> _repeated_invalidItemList_codec = FieldCodec.ForMessage<InvalidItem>(82u, InvalidItem.Parser);
 
 	private readonly RepeatedField<InvalidItem> invalidItemList_ = new RepeatedField<InvalidItem>();
 
-	public const int ExpireConvertItemInfoListFieldNumber = 13;
+	public const int ExpireConvertItemInfoListFieldNumber = 6;
 
-	private static readonly FieldCodec<ExpireConvertItemInfo> _repeated_expireConvertItemInfoList_codec = FieldCodec.ForMessage<ExpireConvertItemInfo>(106u, ExpireConvertItemInfo.Parser);
+	private static readonly FieldCodec<ExpireConvertItemInfo> _repeated_expireConvertItemInfoList_codec = FieldCodec.ForMessage<ExpireConvertItemInfo>(50u, ExpireConvertItemInfo.Parser);
 
 	private readonly RepeatedField<ExpireConvertItemInfo> expireConvertItemInfoList_ = new RepeatedField<ExpireConvertItemInfo>();
 
@@ -131,8 +131,8 @@ public sealed class ShowInvalidItemResponse : IMessage<ShowInvalidItemResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		invalidItemList_.WriteTo(ref output, _repeated_invalidItemList_codec);
 		expireConvertItemInfoList_.WriteTo(ref output, _repeated_expireConvertItemInfoList_codec);
+		invalidItemList_.WriteTo(ref output, _repeated_invalidItemList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class ShowInvalidItemResponse : IMessage<ShowInvalidItemResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				invalidItemList_.AddEntriesFrom(ref input, _repeated_invalidItemList_codec);
-				break;
-			case 106u:
+			case 50u:
 				expireConvertItemInfoList_.AddEntriesFrom(ref input, _repeated_expireConvertItemInfoList_codec);
+				break;
+			case 82u:
+				invalidItemList_.AddEntriesFrom(ref input, _repeated_invalidItemList_codec);
 				break;
 			}
 		}

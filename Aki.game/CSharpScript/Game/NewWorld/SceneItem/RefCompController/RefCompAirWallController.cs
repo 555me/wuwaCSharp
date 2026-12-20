@@ -8,6 +8,7 @@ using CSharpScript.Core.Extension;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Effect;
 using CSharpScript.Game.LevelGamePlay;
+using CSharpScript.Game.LevelGamePlay.Common;
 using CSharpScript.Game.Module.Teleport;
 using CSharpScript.Game.Utils;
 using CSharpScript.Game.Utils.LevelRangeDebug;
@@ -18,7 +19,7 @@ namespace CSharpScript.Game.NewWorld.SceneItem.RefCompController;
 
 public class RefCompAirWallController(Entity entity, long creatureDataId, int pbDataId) : RefCompControllerBase(entity, creatureDataId, pbDataId), IStaticVariableResetter
 {
-	public class AirWallEffectParameterContext(string actorRef, ABrush airWall, IOpenAirWall config, FTransformDouble transform, Dictionary<string, int> airWallEffectViewHandles, List<FName> airWallRefs, int entityId, int pbDataId) : IParameterContext
+	public class AirWallEffectParameterContext(string actorRef, ABrush airWall, IOpenAirWall config, FTransformDouble transform, Dictionary<string, int> airWallEffectViewHandles, Dictionary<string, int> airWallEffectSplineIds, List<FName> airWallRefs, int entityId, int pbDataId) : IParameterContext
 	{
 		public string ActorRef = actorRef;
 
@@ -29,6 +30,8 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 		public FTransformDouble Transform = transform;
 
 		public Dictionary<string, int> AirWallEffectViewHandles = airWallEffectViewHandles;
+
+		public Dictionary<string, int> AirWallEffectSplineIds = airWallEffectSplineIds;
 
 		public List<FName> AirWallRefs = airWallRefs;
 
@@ -84,7 +87,7 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Result", result);
 				buffer[1] = ("PbDataId", context.PbDataId);
-				instance.Error((ELogModule)119, (ELogAuthor)7, "[ReferenceComponent:SpawnAirWallEffect]生成空气墙特效失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)7, "[ReferenceComponent:SpawnAirWallEffect]生成空气墙特效失败", (ReadOnlySpan<(string, object)>)buffer);
 				break;
 			}
 			case ELoadEffectResult.Cancel:
@@ -155,6 +158,7 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 			Dictionary<string, int> effectHandleMap = GetEffectHandleMap(context);
 			string effectHandleKey = GetEffectHandleKey(context);
 			int? valueOrNull = DictionaryExtension.GetValueOrNull<string, int>((IReadOnlyDictionary<string, int>)effectHandleMap, effectHandleKey);
+			ReleaseAirWallEffectSpline(context.AirWallEffectSplineIds, effectHandleKey, valueOrNull, context.EntityId);
 			if (valueOrNull.HasValue && EffectSystem.Instance.IsValid(valueOrNull.Value))
 			{
 				EffectSystem.Instance.StopEffectById(valueOrNull.Value, "[AirWallEffectHandler.ExecuteStopping]", immediately: false);
@@ -240,21 +244,84 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 
 		protected override void SetNiagaraParam(AirWallEffectParameterContext context, int effectHandle)
 		{
-			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-			IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(context.PbDataId);
+			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+			int? airWallEffectSplineEntityId = context.Config.AirWallEffectSplineEntityId;
+			if (airWallEffectSplineEntityId.HasValue)
+			{
+				int valueOrDefault = airWallEffectSplineEntityId.GetValueOrDefault();
+				TsGameSplineActor tsGameSplineActor = AttachToSplineActor(context, effectHandle, valueOrDefault);
+				if (tsGameSplineActor != null)
+				{
+					SetVectorArrayParam(context, effectHandle, valueOrDefault, ((AActor)tsGameSplineActor).GetTransform());
+				}
+			}
+			else
+			{
+				SetVectorArrayParam(context, effectHandle, context.PbDataId, ((AActor)context.AirWall).GetTransform());
+				AttachToSplineActor(context, effectHandle, context.PbDataId);
+			}
+		}
+
+		private static void SetVectorArrayParam(AirWallEffectParameterContext context, int effectHandle, int splineEntityId, FTransform transform)
+		{
+			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(splineEntityId);
 			if (completeEntityData == null)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)73, "[AirWallEffectSplineHandler.SetNiagaraParam] 本地无法找到实体数据", new ReadOnlySpan<(string, object)>(("PbDataId", (object)context.PbDataId)));
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("PbDataId", context.PbDataId);
+				buffer[1] = ("SplineEntityId", splineEntityId);
+				instance.Error((ELogModule)157, (ELogAuthor)73, "[AirWallEffectSplineHandler.SetNiagaraParam] 本地无法找到实体数据", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)98);
 			if (component == null)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)73, "[AirWallEffectSplineHandler.SetNiagaraParam] 无法找到样条组件配置", new ReadOnlySpan<(string, object)>(("PbDataId", (object)context.PbDataId)));
-				return;
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+				buffer2[0] = ("PbDataId", context.PbDataId);
+				buffer2[1] = ("SplineEntityId", splineEntityId);
+				instance2.Error((ELogModule)157, (ELogAuthor)73, "[AirWallEffectSplineHandler.SetNiagaraParam] 无法找到样条组件配置", (ReadOnlySpan<(string, object)>)buffer2);
 			}
-			IReadOnlyList<IBaseSplinePointType> points = ISplineTypeExtensions.GetPoints(component.Option);
-			LevelGamePlayUtils.SetSplinePointEffectParam(effectHandle, ((AActor)context.AirWall).GetTransform(), points);
+			else
+			{
+				IReadOnlyList<IBaseSplinePointType> points = ISplineTypeExtensions.GetPoints(component.Option);
+				LevelGamePlayUtils.SetSplinePointEffectParam(effectHandle, transform, points);
+			}
+		}
+
+		private TsGameSplineActor? AttachToSplineActor(AirWallEffectParameterContext context, int effectHandle, int splineEntityId)
+		{
+			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+			Dictionary<string, int> airWallEffectSplineIds = context.AirWallEffectSplineIds;
+			string effectHandleKey = GetEffectHandleKey(context);
+			ReleaseAirWallEffectSpline(airWallEffectSplineIds, effectHandleKey, null, context.EntityId);
+			USplineComponent val = GameSplineModel.Instance.LoadAndGetSplineComponent(splineEntityId, context.EntityId, EIdType.EntityId);
+			airWallEffectSplineIds[effectHandleKey] = splineEntityId;
+			TsGameSplineActor splineActorBySplineId = GameSplineModel.Instance.GetSplineActorBySplineId(splineEntityId);
+			if (!((UnrealObject)val).IsValid() || splineActorBySplineId == null || !((UnrealObject)splineActorBySplineId).IsValid())
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("PbDataId", context.PbDataId);
+				buffer[1] = ("SplineEntityId", splineEntityId);
+				instance.Error((ELogModule)157, (ELogAuthor)73, "[AirWallEffectSplineHandler.AttachToSplineActor] 获取样条Actor或样条组件失败", (ReadOnlySpan<(string, object)>)buffer);
+				return null;
+			}
+			AActor sureEffectActor = EffectSystem.Instance.GetSureEffectActor(effectHandle);
+			if (sureEffectActor == null || !((UnrealObject)sureEffectActor).IsValid())
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+				buffer2[0] = ("PbDataId", context.PbDataId);
+				buffer2[1] = ("SplineEntityId", splineEntityId);
+				instance2.Error((ELogModule)157, (ELogAuthor)73, "[AirWallEffectSplineHandler.AttachToSplineActor] 无法获取特效Actor", (ReadOnlySpan<(string, object)>)buffer2);
+				return splineActorBySplineId;
+			}
+			sureEffectActor.K2_AttachToActor((AActor)(object)splineActorBySplineId, FName.NAME_None, (EAttachmentRule)1, (EAttachmentRule)1, (EAttachmentRule)1, false, true);
+			return splineActorBySplineId;
 		}
 	}
 
@@ -295,6 +362,8 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 
 	private Dictionary<string, int>? AirWallEffectViewHandlesInternal;
 
+	private Dictionary<string, int>? AirWallEffectSplineIdsInternal;
+
 	private List<FName>? AirWallRefsInternal;
 
 	private readonly Dictionary<string, float> AirWallHitCd = new Dictionary<string, float>();
@@ -325,6 +394,18 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 		}
 	}
 
+	public Dictionary<string, int> AirWallEffectSplineIds
+	{
+		get
+		{
+			if (AirWallEffectSplineIdsInternal == null)
+			{
+				AirWallEffectSplineIdsInternal = new Dictionary<string, int>();
+			}
+			return AirWallEffectSplineIdsInternal;
+		}
+	}
+
 	public List<FName> AirWallRefs
 	{
 		get
@@ -349,6 +430,26 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 				AirWallEffectChainInternal = airWallEffectSplineHandler;
 			}
 			return AirWallEffectChainInternal;
+		}
+	}
+
+	private static void ReleaseAirWallEffectSpline(Dictionary<string, int> splineIds, string key, int? effectHandle, int entityId)
+	{
+		if (!splineIds.Remove(key, out var value))
+		{
+			return;
+		}
+		if (effectHandle.HasValue && EffectSystem.Instance.IsValid(effectHandle.Value))
+		{
+			AActor sureEffectActor = EffectSystem.Instance.GetSureEffectActor(effectHandle.Value);
+			if (sureEffectActor != null && ((UnrealObject)sureEffectActor).IsValid())
+			{
+				sureEffectActor.K2_DetachFromActor((EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
+			}
+		}
+		if (!splineIds.ContainsValue(value))
+		{
+			GameSplineModel.Instance.ReleaseSpline(value, entityId, EIdType.EntityId);
 		}
 	}
 
@@ -457,6 +558,12 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 	public override void OnEnd()
 	{
 		ClearAirWall();
+		List<string> list = new List<string>(AirWallEffectSplineIds.Count);
+		list.AddRange(AirWallEffectSplineIds.Keys);
+		foreach (string item in list)
+		{
+			ReleaseAirWallEffectSpline(AirWallEffectSplineIds, item, DictionaryExtension.GetValueOrNull<string, int>((IReadOnlyDictionary<string, int>)AirWallEffectViewHandles, item), ((ObjectBase)Entity).Id);
+		}
 		if (AirWallEffectViewHandles != null)
 		{
 			foreach (int value in AirWallEffectViewHandles.Values)
@@ -625,19 +732,19 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 	{
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
 		if (!bounds.HasValue)
 		{
 			return;
@@ -678,33 +785,60 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 				return;
 			}
 			val2 = baseActorComponent.ActorLocationProxy;
+			int tagId = GameplayTagDefine.EGameplayTagId["角色.Common.Ai角色.AI角色豁免.空气墙隔绝时不下场"];
+			bool flag = false;
+			foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true))
 			{
-				foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true))
+				if (teamItem.IsControl())
 				{
-					if (teamItem.IsControl())
+					continue;
+				}
+				WorldEntity worldEntity = teamItem.EntityHandle?.Entity;
+				if (worldEntity == null)
+				{
+					continue;
+				}
+				RoleTeamComponent component = ((Entity)worldEntity).GetComponent<RoleTeamComponent>();
+				if (component == null)
+				{
+					continue;
+				}
+				ETeamState? teamState = component.GetTeamState();
+				bool flag2 = teamState == ETeamState.OnStageWithAi;
+				if (flag2)
+				{
+					BaseTagComponent component2 = ((Entity)worldEntity).GetComponent<BaseTagComponent>();
+					if (component2 != null && component2.HasTag(tagId))
 					{
 						continue;
-					}
-					WorldEntity worldEntity = teamItem.EntityHandle?.Entity;
-					if (worldEntity == null)
-					{
-						continue;
-					}
-					RoleTeamComponent component = ((Entity)worldEntity).GetComponent<RoleTeamComponent>();
-					if (component != null && component.GetTeamState() == ETeamState.OnStageWithoutControl)
-					{
-						Vector actorLocationProxy = ((Entity)worldEntity).GetComponent<BaseActorComponent>().ActorLocationProxy;
-						if (!MathUtils.Instance.IsInsideBoxSphereBounds(bounds.Value, actorLocationProxy.ToUeVectorOld()) || CheckNoAirWallBetweenSceneTeamItemAndManager(val2, actorLocationProxy))
-						{
-							EventSystem.Instance.Emit<ELevelEnvChangeType, Nullable, float?>(EEventName.OnLevelEnvChange, ELevelEnvChangeType.AirWall, null, null);
-							break;
-						}
 					}
 				}
-				return;
+				else if (flag || teamState != ETeamState.OnStageWithoutControl)
+				{
+					continue;
+				}
+				Vector actorLocationProxy = ((Entity)worldEntity).GetComponent<BaseActorComponent>().ActorLocationProxy;
+				if (!MathUtils.Instance.IsInsideBoxSphereBounds(bounds.Value, actorLocationProxy.ToUeVectorOld()) || CheckNoAirWallBetweenSceneTeamItemAndManager(val2, actorLocationProxy))
+				{
+					if (flag2)
+					{
+						component.ForceGoDownFromAi("空气墙隔绝", needEffect: false);
+					}
+					else
+					{
+						flag = true;
+					}
+				}
+			}
+			if (flag)
+			{
+				EventSystem.Instance.Emit<ELevelEnvChangeType, Nullable, float?>(EEventName.OnLevelEnvChange, ELevelEnvChangeType.AirWall, null, null);
 			}
 		}
-		Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[LevelEventToggleAirWall] 应该只配置在空气墙管理器实体中", new ReadOnlySpan<(string, object)>(("context", (object)context)));
+		else
+		{
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[LevelEventToggleAirWall] 应该只配置在空气墙管理器实体中", new ReadOnlySpan<(string, object)>(("context", (object)context)));
+		}
 	}
 
 	public void HandleAirWall(ToggleAirWall config, GeneralContext context)
@@ -749,7 +883,7 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 			string[] array = actorRef.PathName.Split('.');
 			if (array.Length < 3)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "[ReferenceComponent:ChangeMaterial]actor路径错误", new ReadOnlySpan<(string, object)>(("RefPath", (object)actorRef)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "[ReferenceComponent:ChangeMaterial]actor路径错误", new ReadOnlySpan<(string, object)>(("RefPath", (object)actorRef)));
 				continue;
 			}
 			string text = array[1] + "." + array[2];
@@ -794,7 +928,7 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)73, $"空气墙配置{val.CollisionPreset}对应物理预设不存在", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)73, $"空气墙配置{val.CollisionPreset}对应物理预设不存在", default(ReadOnlySpan<(string, object)>));
 				}
 				if (!AirWallRefs.Contains(val2))
 				{
@@ -812,15 +946,16 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 
 	private void ClearOneAirWall(AActor wall, string sPath, FName path)
 	{
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		ClearHitDelegate(wall);
 		ClearOverlapDelegate(wall);
 		Dictionary<string, int> airWallEffectViewHandles = AirWallEffectViewHandles;
-		int? num = ((airWallEffectViewHandles != null) ? DictionaryExtension.GetValueOrNull<string, int>((IReadOnlyDictionary<string, int>)airWallEffectViewHandles, sPath) : ((int?)null));
-		if (EffectSystem.Instance.IsValid(num.GetValueOrDefault()))
+		int? effectHandle = ((airWallEffectViewHandles != null) ? DictionaryExtension.GetValueOrNull<string, int>((IReadOnlyDictionary<string, int>)airWallEffectViewHandles, sPath) : ((int?)null));
+		ReleaseAirWallEffectSpline(AirWallEffectSplineIds, sPath, effectHandle, ((ObjectBase)Entity).Id);
+		if (EffectSystem.Instance.IsValid(effectHandle.GetValueOrDefault()))
 		{
-			EffectSystem.Instance.StopEffectById(num.Value, "[SceneItemReferenceComponent.HandleAirWall]", immediately: false);
+			EffectSystem.Instance.StopEffectById(effectHandle.Value, "[SceneItemReferenceComponent.HandleAirWall]", immediately: false);
 		}
 		if (AirWallRefs != null)
 		{
@@ -848,12 +983,12 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Invalid comparison between Unknown and I4
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Invalid comparison between Unknown and I4
 		string name = ((UnrealUObject)inAirWall).GetName();
 		FTransformDouble transform = ((AActor)inAirWall).D_GetTransform();
 		transform.SetScale3D(ref Vector.OneVectorDouble);
-		AirWallEffectParameterContext context = new AirWallEffectParameterContext(inActorRef, inAirWall, config, transform, AirWallEffectViewHandles, AirWallRefs, ((ObjectBase)Entity).Id, PbDataId);
+		AirWallEffectParameterContext context = new AirWallEffectParameterContext(inActorRef, inAirWall, config, transform, AirWallEffectViewHandles, AirWallEffectSplineIds, AirWallRefs, ((ObjectBase)Entity).Id, PbDataId);
 		AirWallEffectChain.Stop(context);
 		AirWallEffectChain.Handle(context);
 		string value = config.HitEffectData ?? "";
@@ -905,7 +1040,7 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 		}
 		if (valueOrNull <= 0f)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -954,7 +1089,7 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 		}
 		if (num <= 0.0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		double serverTime = TimeUtil.Instance.GetServerTime();
@@ -1015,7 +1150,7 @@ public class RefCompAirWallController(Entity entity, long creatureDataId, int pb
 		}
 		if (valueOrNull <= 0f)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)7, "[AirWall]hitCd小于0, 短时间内会多次触发，不允许往下执行", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CharacterActorComponent characterActorComponent = (otherActor as TsBaseCharacter).CharacterActorComponent;

@@ -34,11 +34,6 @@ public struct IUnlockPhotoMemoryCollectSystemItem : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUnlockPhotoMemoryCollectSystemItem GetRootAsIUnlockPhotoMemoryCollectSystemItem(ByteBuffer _bb)
 	{
 		return GetRootAsIUnlockPhotoMemoryCollectSystemItem(_bb, default);
@@ -60,60 +55,5 @@ public struct IUnlockPhotoMemoryCollectSystemItem : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUnlockPhotoMemoryCollectSystemItem> CreateIUnlockPhotoMemoryCollectSystemItem(FlatBufferBuilder builder, EUnlockSystemItemType Type = EUnlockSystemItemType.CookSystem, int Id = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddId(builder, Id);
-		AddType(builder, Type);
-		return EndIUnlockPhotoMemoryCollectSystemItem(builder);
-	}
-
-	public static void StartIUnlockPhotoMemoryCollectSystemItem(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EUnlockSystemItemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static Offset<IUnlockPhotoMemoryCollectSystemItem> EndIUnlockPhotoMemoryCollectSystemItem(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUnlockPhotoMemoryCollectSystemItem>(builder.EndTable());
-	}
-
-	public IUnlockPhotoMemoryCollectSystemItemT UnPack()
-	{
-		IUnlockPhotoMemoryCollectSystemItemT unlockPhotoMemoryCollectSystemItemT = new IUnlockPhotoMemoryCollectSystemItemT();
-		UnPackTo(unlockPhotoMemoryCollectSystemItemT);
-		return unlockPhotoMemoryCollectSystemItemT;
-	}
-
-	public void UnPackTo(IUnlockPhotoMemoryCollectSystemItemT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-	}
-
-	public static Offset<IUnlockPhotoMemoryCollectSystemItem> Pack(FlatBufferBuilder builder, IUnlockPhotoMemoryCollectSystemItemT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUnlockPhotoMemoryCollectSystemItem(builder, _o.Type, _o.Id);
 	}
 }

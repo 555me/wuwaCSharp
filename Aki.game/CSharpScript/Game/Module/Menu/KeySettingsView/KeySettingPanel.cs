@@ -23,7 +23,7 @@ public class KeySettingPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__12 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__13 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -59,7 +59,7 @@ public class KeySettingPanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__12>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__13>(ref val2, ref this);
 						return;
 					}
 				}
@@ -116,6 +116,8 @@ public class KeySettingPanel : UiPanelBase
 
 	private KeySettingRowContainerItem? SelectedKeySettingRow;
 
+	private EInputControllerType InputControllerType;
+
 	private List<KeySettingRowData> KeySettingRowDataList = new List<KeySettingRowData>();
 
 	private int KeySettingScrollingFlag;
@@ -129,17 +131,17 @@ public class KeySettingPanel : UiPanelBase
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__12))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__13))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__12 obj = default;
+		_003COnBeforeStartAsync_003Ed__13 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__12>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__13>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -194,11 +196,11 @@ public class KeySettingPanel : UiPanelBase
 		OnWaitInput?.Invoke(keySettingRowData, keySettingRowKeyItem, keySettingRowContainerItem);
 	}
 
-	public void SelectKeySettingRow(KeySettingRowContainerItem? keySettingRowContainerItem = null)
+	public void SelectKeySettingRow(KeySettingRowContainerItem? keySettingRowContainerItem = null, KeySettingRowData? selectedData = null)
 	{
 		SelectedKeySettingRow?.SetSelected(bSelected: false);
 		SelectedKeySettingRow = keySettingRowContainerItem;
-		SelectedKeySettingRow?.SetSelected(bSelected: true);
+		SelectedKeySettingRow?.SetSelected(bSelected: true, selectedData);
 	}
 
 	public void BindOnWaitInput(Action<KeySettingRowData, KeySettingRowKeyItem, KeySettingRowContainerItem> onWaitInput)
@@ -218,6 +220,8 @@ public class KeySettingPanel : UiPanelBase
 
 	public void Refresh(List<KeySettingRowData> keySettingRowDataList, EInputControllerType inputControllerType)
 	{
+		SelectKeySettingRow();
+		InputControllerType = inputControllerType;
 		foreach (KeySettingRowData keySettingRowData in keySettingRowDataList)
 		{
 			keySettingRowData.IsExpandDetail = false;
@@ -230,15 +234,35 @@ public class KeySettingPanel : UiPanelBase
 
 	public void RefreshRow(KeySettingRowData keySettingRowData)
 	{
-		int index = KeySettingRowDataList.IndexOf(keySettingRowData);
-		(DynamicScrollView?.GetScrollItemFromIndex(index))?.Update(keySettingRowData, index);
+		int num = FindDisplayRowIndex(keySettingRowData);
+		if (num >= 0)
+		{
+			(DynamicScrollView?.GetScrollItemFromIndex(num))?.Update(KeySettingRowDataList[num], num);
+		}
+	}
+
+	private int FindDisplayRowIndex(KeySettingRowData data)
+	{
+		for (int i = 0; i < KeySettingRowDataList.Count; i++)
+		{
+			KeySettingRowData keySettingRowData = KeySettingRowDataList[i];
+			if (keySettingRowData == data || (InputControllerType == EInputControllerType.Gamepad && keySettingRowData.SubRowData == data))
+			{
+				return i;
+			}
+		}
+		return -1;
 	}
 
 	public KeySettingRowContainerItem? GetRowByData(KeySettingRowData data, bool needScrollTo = false)
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		int num = KeySettingRowDataList.IndexOf(data);
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		int num = FindDisplayRowIndex(data);
+		if (num < 0)
+		{
+			return null;
+		}
 		DynamicScrollView<KeySettingRowContainerItem, KeySettingRowBaseItem, KeySettingRowData> dynamicScrollView = DynamicScrollView;
 		if (dynamicScrollView != null)
 		{

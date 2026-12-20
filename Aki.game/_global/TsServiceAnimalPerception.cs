@@ -166,7 +166,7 @@ public class TsServiceAnimalPerception : UBTService_BlueprintBase, IUnrealUObjec
 				buffer[3] = ("VectorCache", VectorCache != null);
 				buffer[4] = ("charEntityId", baseCharacter.EntityId);
 				buffer[5] = ("IsInitTsVariables", IsInitTsVariables);
-				instance.Error((ELogModule)95, (ELogAuthor)43, "[AnimalPerception] HandlePerception null detected", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)97, (ELogAuthor)43, "[AnimalPerception] HandlePerception null detected", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			val.Subtraction(actorComp.ActorLocationProxy, VectorCache);

@@ -956,7 +956,7 @@ public class RoverlikeLevelSelectView : UiViewBase
 		{
 			if (!success)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)100, "RoverlikeLevelSelectView 前往失败", new ReadOnlySpan<(string, object)>(("InstId", (object)itemData.InstId)));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)100, "RoverlikeLevelSelectView 前往失败", new ReadOnlySpan<(string, object)>(("InstId", (object)itemData.InstId)));
 			}
 			else
 			{

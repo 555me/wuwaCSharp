@@ -268,7 +268,7 @@ public class MagneticDragModeStrategy : BaseDragModeStrategy
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("requiredSize", requiredSize);
 			buffer[1] = ("Host", Host);
-			instance.Error((ELogModule)107, (ELogAuthor)73, "EnsureSampleBufferCapacity 过大", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)73, "EnsureSampleBufferCapacity 过大", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -450,7 +450,7 @@ public class MagneticDragModeStrategy : BaseDragModeStrategy
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("reason", reason);
 			buffer[1] = ("actorKey", Host?.GetActor());
-			instance.Info((ELogModule)107, (ELogAuthor)73, "[MagneticDrag] degenerate frame — algorithm returned current distance (no update)", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)109, (ELogAuthor)73, "[MagneticDrag] degenerate frame — algorithm returned current distance (no update)", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

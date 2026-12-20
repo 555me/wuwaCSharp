@@ -121,7 +121,7 @@ public class SolarSchoolAvgAction : SolarSchoolActionBase
 		string flowListName = value.FlowListName;
 		if (string.IsNullOrEmpty(flowListName))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] AvgAction Flow 配置缺少 FlowListName", new ReadOnlySpan<(string, object)>(("flowId", (object)FlowId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] AvgAction Flow 配置缺少 FlowListName", new ReadOnlySpan<(string, object)>(("flowId", (object)FlowId)));
 			MarkFailed();
 			return;
 		}
@@ -131,7 +131,7 @@ public class SolarSchoolAvgAction : SolarSchoolActionBase
 		buffer[1] = ("flowListName", flowListName);
 		buffer[2] = ("innerFlowId", value.FlowId);
 		buffer[3] = ("stateId", value.StateId);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] AvgAction 播放", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] AvgAction 播放", (ReadOnlySpan<(string, object)>)buffer);
 		UniTaskExtensions.Forget(PlayAsync(flowListName, value.FlowId, value.StateId, FlowId));
 	}
 

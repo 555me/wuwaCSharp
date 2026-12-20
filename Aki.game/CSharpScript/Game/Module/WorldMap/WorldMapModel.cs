@@ -48,6 +48,12 @@ public class WorldMapModel : ModelBase
 
 	public bool IsCanAutoPilotTrack = true;
 
+	public bool CanShowTrackedOutOfBound = true;
+
+	public bool CanShowTrackedMark = true;
+
+	public EWorldMapMarkDisplayStyle MarkDisplayStyle;
+
 	public bool IsMapRangeVisible = true;
 
 	public bool IsMultiMapVisible = true;
@@ -242,6 +248,9 @@ public class WorldMapModel : ModelBase
 		SoundMarkBanSfxRecord.Clear();
 		WorldExtraUiCount = 0;
 		IsCanAutoPilotTrack = true;
+		CanShowTrackedOutOfBound = true;
+		CanShowTrackedMark = true;
+		MarkDisplayStyle = EWorldMapMarkDisplayStyle.Normal;
 		IsMapRangeVisible = true;
 		IsMultiMapVisible = true;
 		MapLogger.Clear();

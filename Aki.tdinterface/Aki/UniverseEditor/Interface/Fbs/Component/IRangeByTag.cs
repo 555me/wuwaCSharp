@@ -60,11 +60,6 @@ public struct IRangeByTag : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRangeByTag GetRootAsIRangeByTag(ByteBuffer _bb)
 	{
 		return GetRootAsIRangeByTag(_bb, default);
@@ -86,74 +81,5 @@ public struct IRangeByTag : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRangeByTag> CreateIRangeByTag(FlatBufferBuilder builder, int Tag = 0, float Range = 0f, float ExitRange = 0f, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddExitRange(builder, ExitRange);
-		AddRange(builder, Range);
-		AddTag(builder, Tag);
-		AddNullMask(builder, NullMask);
-		return EndIRangeByTag(builder);
-	}
-
-	public static void StartIRangeByTag(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddTag(FlatBufferBuilder builder, int tag)
-	{
-		builder.AddInt(0, tag, 0);
-	}
-
-	public static void AddRange(FlatBufferBuilder builder, float range)
-	{
-		builder.AddFloat(1, range, 0.0);
-	}
-
-	public static void AddExitRange(FlatBufferBuilder builder, float exitRange)
-	{
-		builder.AddFloat(2, exitRange, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IRangeByTag> EndIRangeByTag(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRangeByTag>(builder.EndTable());
-	}
-
-	public IRangeByTagT UnPack()
-	{
-		IRangeByTagT rangeByTagT = new IRangeByTagT();
-		UnPackTo(rangeByTagT);
-		return rangeByTagT;
-	}
-
-	public void UnPackTo(IRangeByTagT _o)
-	{
-		_o.Tag = Tag;
-		_o.Range = Range;
-		_o.ExitRange = ExitRange;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IRangeByTag> Pack(FlatBufferBuilder builder, IRangeByTagT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRangeByTag(builder, _o.Tag, _o.Range, _o.ExitRange, _o.NullMask);
 	}
 }

@@ -73,11 +73,6 @@ public struct IMoveSceneItem : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMoveSceneItem GetRootAsIMoveSceneItem(ByteBuffer _bb)
 	{
 		return GetRootAsIMoveSceneItem(_bb, default);
@@ -116,6 +111,11 @@ public struct IMoveSceneItem : IFlatbufferObject
 		return this.MoveConfig<ICycleMoveToPoints>().Value;
 	}
 
+	public IMoveLimitedByDirection MoveConfigAsIMoveLimitedByDirection()
+	{
+		return this.MoveConfig<IMoveLimitedByDirection>().Value;
+	}
+
 	public IMoveToEntity MoveConfigAsIMoveToEntity()
 	{
 		return this.MoveConfig<IMoveToEntity>().Value;
@@ -129,105 +129,5 @@ public struct IMoveSceneItem : IFlatbufferObject
 	public IMoveToRelativePosition MoveConfigAsIMoveToRelativePosition()
 	{
 		return this.MoveConfig<IMoveToRelativePosition>().Value;
-	}
-
-	public static Offset<IMoveSceneItem> CreateIMoveSceneItem(FlatBufferBuilder builder, int EntityId = 0, bool StopBeforeMove = false, TMoveSceneItem MoveConfig_type = TMoveSceneItem.NONE, int MoveConfigOffset = 0, bool BypassClientResponse = false, byte NullMask = 0)
-	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(6);
-		AddMoveConfig(builder, MoveConfigOffset);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		AddBypassClientResponse(builder, BypassClientResponse);
-		AddMoveConfigType(builder, MoveConfig_type);
-		AddStopBeforeMove(builder, StopBeforeMove);
-		return EndIMoveSceneItem(builder);
-	}
-
-	public static void StartIMoveSceneItem(FlatBufferBuilder builder)
-	{
-		builder.StartTable(6);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddStopBeforeMove(FlatBufferBuilder builder, bool stopBeforeMove)
-	{
-		builder.AddBool(1, stopBeforeMove, false);
-	}
-
-	public static void AddMoveConfigType(FlatBufferBuilder builder, TMoveSceneItem moveConfigType)
-	{
-		builder.AddByte(2, (byte)moveConfigType, (byte)0);
-	}
-
-	public static void AddMoveConfig(FlatBufferBuilder builder, int moveConfigOffset)
-	{
-		builder.AddOffset(3, moveConfigOffset, 0);
-	}
-
-	public static void AddBypassClientResponse(FlatBufferBuilder builder, bool bypassClientResponse)
-	{
-		builder.AddBool(4, bypassClientResponse, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(5, nullMask, (byte)0);
-	}
-
-	public static Offset<IMoveSceneItem> EndIMoveSceneItem(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMoveSceneItem>(builder.EndTable());
-	}
-
-	public IMoveSceneItemT UnPack()
-	{
-		IMoveSceneItemT moveSceneItemT = new IMoveSceneItemT();
-		UnPackTo(moveSceneItemT);
-		return moveSceneItemT;
-	}
-
-	public void UnPackTo(IMoveSceneItemT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.StopBeforeMove = StopBeforeMove;
-		_o.MoveConfig = new TMoveSceneItemUnion();
-		_o.MoveConfig.Type = MoveConfigType;
-		switch (MoveConfigType)
-		{
-		case TMoveSceneItem.ICycleMoveToPoints:
-			_o.MoveConfig.Value = (this.MoveConfig<ICycleMoveToPoints>().HasValue ? this.MoveConfig<ICycleMoveToPoints>().Value.UnPack() : null);
-			break;
-		case TMoveSceneItem.IMoveToEntity:
-			_o.MoveConfig.Value = (this.MoveConfig<IMoveToEntity>().HasValue ? this.MoveConfig<IMoveToEntity>().Value.UnPack() : null);
-			break;
-		case TMoveSceneItem.IMoveToPoint:
-			_o.MoveConfig.Value = (this.MoveConfig<IMoveToPoint>().HasValue ? this.MoveConfig<IMoveToPoint>().Value.UnPack() : null);
-			break;
-		case TMoveSceneItem.IMoveToRelativePosition:
-			_o.MoveConfig.Value = (this.MoveConfig<IMoveToRelativePosition>().HasValue ? this.MoveConfig<IMoveToRelativePosition>().Value.UnPack() : null);
-			break;
-		}
-		_o.BypassClientResponse = BypassClientResponse;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IMoveSceneItem> Pack(FlatBufferBuilder builder, IMoveSceneItemT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TMoveSceneItem moveConfig_type = ((_o.MoveConfig != null) ? _o.MoveConfig.Type : TMoveSceneItem.NONE);
-		int moveConfigOffset = ((_o.MoveConfig != null) ? TMoveSceneItemUnion.Pack(builder, _o.MoveConfig) : 0);
-		return CreateIMoveSceneItem(builder, _o.EntityId, _o.StopBeforeMove, moveConfig_type, moveConfigOffset, _o.BypassClientResponse, _o.NullMask);
 	}
 }

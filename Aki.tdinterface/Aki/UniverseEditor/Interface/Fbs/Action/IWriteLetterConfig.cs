@@ -21,11 +21,6 @@ public struct IWriteLetterConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWriteLetterConfig GetRootAsIWriteLetterConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIWriteLetterConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IWriteLetterConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWriteLetterConfig> CreateIWriteLetterConfig(FlatBufferBuilder builder, int LetterId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddLetterId(builder, LetterId);
-		return EndIWriteLetterConfig(builder);
-	}
-
-	public static void StartIWriteLetterConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddLetterId(FlatBufferBuilder builder, int letterId)
-	{
-		builder.AddInt(0, letterId, 0);
-	}
-
-	public static Offset<IWriteLetterConfig> EndIWriteLetterConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWriteLetterConfig>(builder.EndTable());
-	}
-
-	public IWriteLetterConfigT UnPack()
-	{
-		IWriteLetterConfigT writeLetterConfigT = new IWriteLetterConfigT();
-		UnPackTo(writeLetterConfigT);
-		return writeLetterConfigT;
-	}
-
-	public void UnPackTo(IWriteLetterConfigT _o)
-	{
-		_o.LetterId = LetterId;
-	}
-
-	public static Offset<IWriteLetterConfig> Pack(FlatBufferBuilder builder, IWriteLetterConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWriteLetterConfig(builder, _o.LetterId);
 	}
 }

@@ -434,7 +434,7 @@ public class CharacterWeaponComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Mesh", SoarWing);
 				buffer[1] = ("NewClass", newClass);
-				instance.Error((ELogModule)84, (ELogAuthor)6, "SetNewSoarWing Error!", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)86, (ELogAuthor)6, "SetNewSoarWing Error!", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 100, "js_undefined");
 	}
@@ -1029,7 +1029,7 @@ public class CharacterWeaponComponent : EntityComponent
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Mesh", baseMesh);
 					buffer[1] = ("NewClass", newClass);
-					instance.Error((ELogModule)84, (ELogAuthor)6, "SetNewSoarWing Error!", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)86, (ELogAuthor)6, "SetNewSoarWing Error!", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}), 100, "js_undefined");
 		}), 100, "js_undefined");
@@ -1094,7 +1094,7 @@ public class CharacterWeaponComponent : EntityComponent
 			reference2 = ("BindSocket", val3);
 			buffer[2] = ("ParaglidingMesh", ((USceneComponent)Paragliding).K2_GetComponentScale());
 			buffer[3] = ("ParaglidingRoot", socketTransform.GetScale3D());
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "1136590 Paragliding scale error.", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "1136590 Paragliding scale error.", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		ParaglidingIsOpen = !bHidden;
 		TimerSystem.Instance.Next((TTimerAction)((float delta) =>
@@ -1149,12 +1149,12 @@ public class CharacterWeaponComponent : EntityComponent
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Mesh", baseMesh);
 					buffer[1] = ("NewClass", newClass);
-					instance.Error((ELogModule)84, (ELogAuthor)6, "SetNewParagliding Error!", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)86, (ELogAuthor)6, "SetNewParagliding Error!", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
 					string text = (animInstance.DebugDestructText = $"Owner: {ActorComp?.Owner}, Self: {Paragliding} entityId: {((ObjectBase)((EntityComponent)this).Entity).Id} pbDataId: {ActorComp?.CreatureData.GetPbDataId()}");
-					Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, text, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, text, default(ReadOnlySpan<(string, object)>));
 				}
 			}), 100, "js_undefined");
 		}), 100, "js_undefined");

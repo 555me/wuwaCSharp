@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using Aki.Config;
 using Aki.Protocol;
-using CSharpScript.Game.Common;
 
 public class QuestReviewTabData(QuestReviewTab config)
 {
@@ -50,30 +48,16 @@ public class QuestReviewTabData(QuestReviewTab config)
 	{
 		get
 		{
-			Dictionary<int, bool> player = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewTabUnlockAnim);
-			if (player != null && player.TryGetValue(Id, out var value))
-			{
-				return value;
-			}
-			return true;
+			return QuestReviewModel.Instance.GetTabFirstTimeShow(Id);
 		}
 		set
 		{
-			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewTabUnlockAnim);
-			if (dictionary == null)
-			{
-				dictionary = new Dictionary<int, bool>();
-			}
-			dictionary[Id] = value;
-			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewTabUnlockAnim, dictionary);
+			QuestReviewModel.Instance.SetTabFirstTimeShow(Id, value);
 		}
 	}
 
 	public void UpdateByServerData(QuestReviewTabInfo data)
 	{
-		if (data.UnlockCondition)
-		{
-			IsUnlockedInternal = true;
-		}
+		IsUnlockedInternal = data.UnlockCondition;
 	}
 }

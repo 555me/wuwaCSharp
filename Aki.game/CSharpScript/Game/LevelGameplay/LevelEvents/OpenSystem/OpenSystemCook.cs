@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.TDConfigMgr.Action;
+using CSharpScript.Game.Module.Cook;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -28,15 +29,15 @@ public class OpenSystemCook(LevelEventOpenSystem eventBase) : OpenSystemBase(eve
 
 		private void MoveNext()
 		{
-			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			OpenSystemCook openSystemCook = _003C_003E4__this;
 			bool result;
@@ -48,11 +49,15 @@ public class OpenSystemCook(LevelEventOpenSystem eventBase) : OpenSystemBase(eve
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_009a;
+					goto IL_00b6;
 				}
 				if (openSystemCook.CookViewMap.TryGetValue(inParams.BoardId, out var value))
 				{
-					val = UiManager.Instance.OpenViewAsync(value).GetAwaiter();
+					CookOpenParam param = new CookOpenParam
+					{
+						UiCameraName = inParams.UiCameraName
+					};
+					val = UiManager.Instance.OpenViewAsync(value, param).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -60,11 +65,11 @@ public class OpenSystemCook(LevelEventOpenSystem eventBase) : OpenSystemBase(eve
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CExecuteOpenView_003Ed__2>(ref val, ref this);
 						return;
 					}
-					goto IL_009a;
+					goto IL_00b6;
 				}
 				result = false;
 				goto end_IL_000e;
-				IL_009a:
+				IL_00b6:
 				result = val.GetResult().HasValue;
 				end_IL_000e:;
 			}

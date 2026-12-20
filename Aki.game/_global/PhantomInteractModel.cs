@@ -202,7 +202,7 @@ public class PhantomInteractModel : ModelBase
 				{
 					break;
 				}
-				Log.Instance.Warn((ELogModule)315, (ELogAuthor)96, "声骸装配推荐替换-未解锁", new ReadOnlySpan<(string, object)>(("input id", (object)num)));
+				Log.Instance.Warn((ELogModule)318, (ELogAuthor)96, "声骸装配推荐替换-未解锁", new ReadOnlySpan<(string, object)>(("input id", (object)num)));
 				num = 0;
 			}
 			SetEquippedPhantom(j, num);

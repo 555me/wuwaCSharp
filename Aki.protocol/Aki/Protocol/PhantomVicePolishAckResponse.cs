@@ -11,11 +11,11 @@ public sealed class PhantomVicePolishAckResponse : IMessage<PhantomVicePolishAck
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int UpdateInfoFieldNumber = 12;
+	public const int UpdateInfoFieldNumber = 10;
 
 	private PhantomItem updateInfo_;
 
@@ -153,12 +153,12 @@ public sealed class PhantomVicePolishAckResponse : IMessage<PhantomVicePolishAck
 	{
 		if (updateInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)UpdateInfo);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class PhantomVicePolishAckResponse : IMessage<PhantomVicePolishAck
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
+			case 82u:
 				if (updateInfo_ == null)
 				{
 					UpdateInfo = new PhantomItem();
 				}
 				input.ReadMessage((IMessage)(object)UpdateInfo);
 				break;
-			case 112u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

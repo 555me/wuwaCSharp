@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using CSharpScript.Core.Common;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
@@ -223,15 +224,15 @@ public class UiActorPool : Singleton
 
 		private void MoveNext()
 		{
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiPoolActor result;
 			try
@@ -240,7 +241,7 @@ public class UiActorPool : Singleton
 				if (num != 0)
 				{
 					CustomPromise<UiPoolActor?> customPromise = new CustomPromise<UiPoolActor>();
-					LguiResourceManager.Instance.LoadPrefab(path, parent, (AActor? actor, string path, ELguiLoadResultType resultType) =>
+					LguiPrefabManager.Instance.LoadPrefabAsync(path, parent, (AActor? actor, string path, ELguiLoadResultType resultType) =>
 					{
 						UiPoolActor result2 = new UiPoolActor(path)
 						{
@@ -248,7 +249,7 @@ public class UiActorPool : Singleton
 							Actor = actor
 						};
 						customPromise.SetResult(result2);
-					});
+					}, "js_undefined", (EResourceLoadPriority)100);
 					val = customPromise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -469,11 +470,17 @@ public class UiActorPool : Singleton
 
 	public void ClearPool()
 	{
+		bool flag = !Info.Instance.IsLowMemoryDevice;
 		List<string> list = new List<string>();
 		foreach (KeyValuePair<string, UiActorFactory> item in FactoryMap)
 		{
 			if (!item.Value.IsKeepWhileCleaning)
 			{
+				if (flag && item.Value.HasPreloadCache)
+				{
+					item.Value.TrimToCacheCount();
+					continue;
+				}
 				item.Value.Clear();
 				list.Add(item.Key);
 			}

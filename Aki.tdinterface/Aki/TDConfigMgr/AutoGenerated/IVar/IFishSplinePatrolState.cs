@@ -29,6 +29,22 @@ public class IFishSplinePatrolState : IFishState
 		}
 	}
 
+	public override int? FishCount
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.FishCount;
+			}
+			return PocoInterface?.FishCount;
+		}
+		set
+		{
+			GetOrCreatePoco().FishCount = value;
+		}
+	}
+
 	public virtual int SplineId
 	{
 		get
@@ -137,7 +153,7 @@ public class IFishSplinePatrolState : IFishState
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IFishSplinePatrolState 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IFishSplinePatrolState_SetValue());
 	}
@@ -171,6 +187,7 @@ public class IFishSplinePatrolState : IFishState
 		return new IFishSplinePatrolState_SetValue
 		{
 			Type = Type,
+			FishCount = FishCount,
 			SplineId = SplineId,
 			NiagaraOrbitSpeed = NiagaraOrbitSpeed,
 			NiagaraOrbitDirection = NiagaraOrbitDirection,

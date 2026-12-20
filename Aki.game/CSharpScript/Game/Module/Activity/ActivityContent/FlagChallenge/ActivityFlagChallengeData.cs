@@ -19,7 +19,7 @@ public class ActivityFlagChallengeData : ActivityBaseData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("id", data.Id);
 			buffer[1] = ("data", flagChallengeActivityInfo);
-			instance.Info((ELogModule)330, (ELogAuthor)98, "Activity Data PhraseEx", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)333, (ELogAuthor)98, "Activity Data PhraseEx", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

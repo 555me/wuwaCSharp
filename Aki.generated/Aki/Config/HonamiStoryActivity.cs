@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct HonamiStoryActivity : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? MainLineInstIdUnlockCache;
+	private Dictionary<int, int>? MainLineInstIdUnlockCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -697,13 +696,7 @@ public struct HonamiStoryActivity : IFlatbufferObject
 	{
 		if (MainLineInstIdUnlockCache == null)
 		{
-			MainLineInstIdUnlockCache = MainLineInstIdUnlockIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MainLineInstIdUnlockCache = MainLineInstIdUnlockIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetMainLineInstIdUnlockFrozenDict()
-	{
-		EnsureMainLineInstIdUnlockCacheIfNeeded();
-		return MainLineInstIdUnlockCache;
 	}
 }

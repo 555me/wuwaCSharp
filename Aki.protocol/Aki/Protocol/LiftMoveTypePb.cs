@@ -13,7 +13,8 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 		None = 0,
 		MoveDefault = 2,
 		MoveTeleport = 3,
-		CustomSpeed = 4
+		CustomSpeed = 4,
+		Circular = 5
 	}
 
 	private UnknownFieldSet _unknownFields;
@@ -27,6 +28,8 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 	public const int MoveTeleportFieldNumber = 3;
 
 	public const int CustomSpeedFieldNumber = 4;
+
+	public const int CircularFieldNumber = 5;
 
 	private object option_;
 
@@ -113,6 +116,25 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public LiftMoveTypeCircularPb Circular
+	{
+		get
+		{
+			if (optionCase_ != OptionOneofCase.Circular)
+			{
+				return null;
+			}
+			return (LiftMoveTypeCircularPb)option_;
+		}
+		set
+		{
+			option_ = value;
+			optionCase_ = ((value != null) ? OptionOneofCase.Circular : OptionOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public OptionOneofCase OptionCase => optionCase_;
 
 	public static LiftMoveTypePb Create()
@@ -142,6 +164,9 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 			break;
 		case OptionOneofCase.CustomSpeed:
 			CustomSpeed = other.CustomSpeed.Clone();
+			break;
+		case OptionOneofCase.Circular:
+			Circular = other.Circular.Clone();
 			break;
 		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
@@ -197,6 +222,10 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 		{
 			return false;
 		}
+		if (!object.Equals(Circular, other.Circular))
+		{
+			return false;
+		}
 		if (OptionCase != other.OptionCase)
 		{
 			return false;
@@ -224,6 +253,10 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 		if (optionCase_ == OptionOneofCase.CustomSpeed)
 		{
 			num ^= CustomSpeed.GetHashCode();
+		}
+		if (optionCase_ == OptionOneofCase.Circular)
+		{
+			num ^= Circular.GetHashCode();
 		}
 		num ^= (int)optionCase_;
 		if (_unknownFields != null)
@@ -271,6 +304,11 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)CustomSpeed);
 		}
+		if (optionCase_ == OptionOneofCase.Circular)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)Circular);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -297,6 +335,10 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 		if (optionCase_ == OptionOneofCase.CustomSpeed)
 		{
 			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)CustomSpeed);
+		}
+		if (optionCase_ == OptionOneofCase.Circular)
+		{
+			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)Circular);
 		}
 		if (_unknownFields != null)
 		{
@@ -339,6 +381,13 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 				CustomSpeed = new LiftMoveTypeCustomSpeedPb();
 			}
 			CustomSpeed.MergeFrom(other.CustomSpeed);
+			break;
+		case OptionOneofCase.Circular:
+			if (Circular == null)
+			{
+				Circular = new LiftMoveTypeCircularPb();
+			}
+			Circular.MergeFrom(other.Circular);
 			break;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -397,6 +446,17 @@ public sealed class LiftMoveTypePb : IMessage<LiftMoveTypePb>, IMessage, IEquata
 				}
 				input.ReadMessage((IMessage)(object)liftMoveTypeCustomSpeedPb);
 				CustomSpeed = liftMoveTypeCustomSpeedPb;
+				break;
+			}
+			case 42u:
+			{
+				LiftMoveTypeCircularPb liftMoveTypeCircularPb = new LiftMoveTypeCircularPb();
+				if (optionCase_ == OptionOneofCase.Circular)
+				{
+					liftMoveTypeCircularPb.MergeFrom(Circular);
+				}
+				input.ReadMessage((IMessage)(object)liftMoveTypeCircularPb);
+				Circular = liftMoveTypeCircularPb;
 				break;
 			}
 			}

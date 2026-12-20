@@ -11,7 +11,7 @@ public sealed class MapUnlockFieldNotify : IMessage<MapUnlockFieldNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FieldIdFieldNumber = 10;
+	public const int FieldIdFieldNumber = 8;
 
 	private int fieldId_;
 
@@ -126,7 +126,7 @@ public sealed class MapUnlockFieldNotify : IMessage<MapUnlockFieldNotify>, IMess
 	{
 		if (FieldId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(FieldId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MapUnlockFieldNotify : IMessage<MapUnlockFieldNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

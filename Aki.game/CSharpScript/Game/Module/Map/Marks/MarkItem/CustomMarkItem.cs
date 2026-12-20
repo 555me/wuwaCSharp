@@ -64,7 +64,7 @@ public class CustomMarkItem : ServerMarkItem
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)50, "未定义的类型", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)50, "未定义的类型", default(ReadOnlySpan<(string, object)>));
 		}
 		SetConfigId(ConfigId);
 		Nullable config = ConfigCustomMarkByMarkId.GetConfig(ConfigId, true);

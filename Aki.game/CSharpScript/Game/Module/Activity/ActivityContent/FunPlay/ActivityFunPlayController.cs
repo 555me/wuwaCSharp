@@ -138,19 +138,19 @@ public class ActivityFunPlayController : ActivityControllerBase
 
 		private void MoveNext()
 		{
-			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ActivityFunPlayController activityFunPlayController = _003C_003E4__this;
 			try
@@ -161,7 +161,7 @@ public class ActivityFunPlayController : ActivityControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0133;
+					goto IL_0135;
 				}
 				Nullable funPlayActivityChallenge = ActivityFunPlayConfig.Instance.GetFunPlayActivityChallenge(challengeId);
 				if (funPlayActivityChallenge.HasValue)
@@ -170,7 +170,7 @@ public class ActivityFunPlayController : ActivityControllerBase
 					val2.ChallengeId = challengeId;
 					FunPlayActivityChallenge value = funPlayActivityChallenge.Value;
 					List<int> enterChallengeRoleIds = activityFunPlayController.GetEnterChallengeRoleIds(value.InstId);
-					Log.Instance.Info((ELogModule)286, (ELogAuthor)88, "进入趣味活动副本", new ReadOnlySpan<(string, object)>(("挑战id", (object)challengeId)));
+					Log.Instance.Info((ELogModule)289, (ELogAuthor)88, "进入趣味活动副本", new ReadOnlySpan<(string, object)>(("挑战id", (object)challengeId)));
 					InstanceDungeonModel.Instance.InstanceEnterContentText.FunPlayCtx = val2;
 					InstanceDungeonController instance = InstanceDungeonController.Instance;
 					value = funPlayActivityChallenge.Value;
@@ -182,11 +182,11 @@ public class ActivityFunPlayController : ActivityControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestEnterChallengeAsync_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_0133;
+					goto IL_0135;
 				}
-				Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
-				IL_0133:
+				IL_0135:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -252,7 +252,7 @@ public class ActivityFunPlayController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28208, (Action<IMessage, CallbackStatus>)OnFunPlayChallengeInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26927, (Action<IMessage, CallbackStatus>)OnFunPlayChallengeInfoUpdateNotify);
 	}
 
 	private void OnFunPlayChallengeInfoUpdateNotify(IMessage? msg, CallbackStatus? _)
@@ -267,14 +267,14 @@ public class ActivityFunPlayController : ActivityControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28208);
+		Net.Instance.UnRegister((ENotifyMessageId)26927);
 	}
 
 	public void ChallengeAwardRequest(int challengeId)
 	{
 		FunPlayChallengeAwardRequest val = FunPlayChallengeAwardRequest.Create();
 		val.ChallengeId = challengeId;
-		Net.Instance.Call((ERequestMessageId)25841, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19969, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -283,11 +283,11 @@ public class ActivityFunPlayController : ActivityControllerBase
 			FunPlayChallengeAwardResponse val2 = (FunPlayChallengeAwardResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "领取奖励回包为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "领取奖励回包为空", default(ReadOnlySpan<(string, object)>));
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25841);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19969);
 			}
 		}), 0);
 	}

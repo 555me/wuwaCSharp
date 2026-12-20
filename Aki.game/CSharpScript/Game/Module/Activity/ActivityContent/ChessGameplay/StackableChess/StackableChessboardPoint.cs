@@ -36,7 +36,7 @@ public class StackableChessboardPoint : ChessboardPoint
 		{
 			if (hashSet.Contains(nextItem.GetId()))
 			{
-				Log.Instance.Error((ELogModule)263, (ELogAuthor)49, "ItemEnter 发生循环，数据错误", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)266, (ELogAuthor)49, "ItemEnter 发生循环，数据错误", default(ReadOnlySpan<(string, object)>));
 				break;
 			}
 			num++;

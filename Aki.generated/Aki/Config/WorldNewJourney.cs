@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct WorldNewJourney : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? JumpToCache;
+	private Dictionary<int, string>? JumpToCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -208,13 +207,7 @@ public struct WorldNewJourney : IFlatbufferObject
 	{
 		if (JumpToCache == null)
 		{
-			JumpToCache = JumpToIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			JumpToCache = JumpToIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetJumpToFrozenDict()
-	{
-		EnsureJumpToCacheIfNeeded();
-		return JumpToCache;
 	}
 }

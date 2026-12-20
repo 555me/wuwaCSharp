@@ -11,11 +11,11 @@ public sealed class VisionExploreSkillSetResponse : IMessage<VisionExploreSkillS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 8;
+	public const int ErrCodeFieldNumber = 1;
 
 	private ErrorCode errCode_;
 
-	public const int SkillIdFieldNumber = 7;
+	public const int SkillIdFieldNumber = 13;
 
 	private int skillId_;
 
@@ -151,15 +151,15 @@ public sealed class VisionExploreSkillSetResponse : IMessage<VisionExploreSkillS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkillId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(SkillId);
-		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrCode);
+		}
+		if (SkillId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class VisionExploreSkillSetResponse : IMessage<VisionExploreSkillS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				SkillId = input.ReadInt32();
-				break;
-			case 64u:
+			case 8u:
 				ErrCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 104u:
+				SkillId = input.ReadInt32();
 				break;
 			}
 		}

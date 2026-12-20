@@ -13,9 +13,9 @@ public sealed class NewTowerMonsterHpInfoNotify : IMessage<NewTowerMonsterHpInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MonsterHpInfosFieldNumber = 3;
+	public const int MonsterHpInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<NewTowerMonsterHpInfo> _repeated_monsterHpInfos_codec = FieldCodec.ForMessage<NewTowerMonsterHpInfo>(26u, NewTowerMonsterHpInfo.Parser);
+	private static readonly FieldCodec<NewTowerMonsterHpInfo> _repeated_monsterHpInfos_codec = FieldCodec.ForMessage<NewTowerMonsterHpInfo>(98u, NewTowerMonsterHpInfo.Parser);
 
 	private readonly RepeatedField<NewTowerMonsterHpInfo> monsterHpInfos_ = new RepeatedField<NewTowerMonsterHpInfo>();
 
@@ -160,7 +160,7 @@ public sealed class NewTowerMonsterHpInfoNotify : IMessage<NewTowerMonsterHpInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

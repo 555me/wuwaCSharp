@@ -10,6 +10,4 @@ public class IBehaviorTree_SetValue
 	public IStartBtNode Root;
 
 	public List<int>? _selectedNodeIds;
-
-	public List<IFavoriteBtNodeInfo>? _favoriteNodes;
 }

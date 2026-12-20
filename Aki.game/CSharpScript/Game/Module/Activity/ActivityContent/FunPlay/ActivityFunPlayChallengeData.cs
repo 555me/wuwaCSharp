@@ -66,7 +66,7 @@ public class ActivityFunPlayChallengeData(int id) : ActivityExData(id)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		if (!Config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
+			Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
 			return string.Empty;
 		}
 		FunPlayActivityChallenge value = Config.Value;
@@ -79,7 +79,7 @@ public class ActivityFunPlayChallengeData(int id) : ActivityExData(id)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		if (!Config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
+			Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
 			return string.Empty;
 		}
 		FunPlayActivityChallenge value = Config.Value;
@@ -92,7 +92,7 @@ public class ActivityFunPlayChallengeData(int id) : ActivityExData(id)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		if (!Config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
+			Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
 			return string.Empty;
 		}
 		FunPlayActivityChallenge value = Config.Value;
@@ -105,7 +105,7 @@ public class ActivityFunPlayChallengeData(int id) : ActivityExData(id)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		if (!Config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
+			Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
 			return string.Empty;
 		}
 		FunPlayActivityChallenge value = Config.Value;
@@ -160,7 +160,7 @@ public class ActivityFunPlayChallengeData(int id) : ActivityExData(id)
 		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 		if (!Config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
+			Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "找不到对应的趣味活动挑战配置", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)ChallengeId)));
 			return null;
 		}
 		FunPlayActivityChallenge value = Config.Value;

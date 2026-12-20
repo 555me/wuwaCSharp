@@ -78,7 +78,7 @@ public class LevelEventAddInputTag(int id) : LevelEventBase(id)
 			text = "BlockAllInputTag";
 			break;
 		default:
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)25, "没有定义ELimitPlayOperation对应什么InputTag!", new ReadOnlySpan<(string, object)>(("ELimitPlayOperation", (object)val.Type)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)25, "没有定义ELimitPlayOperation对应什么InputTag!", new ReadOnlySpan<(string, object)>(("ELimitPlayOperation", (object)val.Type)));
 			return;
 		}
 		if (LevelEventLockInputState.Instance.IsLockInput())

@@ -63,7 +63,7 @@ public class BaseHitComponent : EntityComponent
 			val2.SkillMessageId = bulletInfo.BulletInitParams.SkillContextId.Value;
 		}
 		CompressData(val2);
-		CombatNet.Instance.Call((ERequestMessageId)17489, ((EntityComponent)this).Entity, (IMessage)(object)val2, (IMessage? msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)26651, ((EntityComponent)this).Entity, (IMessage)(object)val2, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -94,7 +94,7 @@ public class BaseHitComponent : EntityComponent
 	public static void HitEndRequest(Entity entity)
 	{
 		HitEndPush message = HitEndPush.Create();
-		CombatNet.Instance.Send((EPushMessageId)15924, entity, (IMessage)(object)message);
+		CombatNet.Instance.Send((EPushMessageId)23825, entity, (IMessage)(object)message);
 	}
 
 	[CombatPreprocess(/*Could not decode attribute arguments.*/)]
@@ -123,7 +123,7 @@ public class BaseHitComponent : EntityComponent
 		EntityHandle entity2 = CreatureModel.Instance.GetEntity(id);
 		if (entity2 == null || !entity2.Valid)
 		{
-			Log.Instance.Warn((ELogModule)81, (ELogAuthor)14, $"[ControllerHolder.CreatureController.HitNotify] 攻击者为空，不存在动态实体:{id}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)83, (ELogAuthor)14, $"[ControllerHolder.CreatureController.HitNotify] 攻击者为空，不存在动态实体:{id}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		WorldEntity entity3 = entity2.Entity;
@@ -131,7 +131,7 @@ public class BaseHitComponent : EntityComponent
 		BulletDataMain bulletData = BulletConfig.Instance.GetBulletData((Entity)(object)entity3, text);
 		if (bulletData == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)14, "[ControllerHolder.CreatureController.HitNotify] 子弹数据不存在;" + text + "。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)14, "[ControllerHolder.CreatureController.HitNotify] 子弹数据不存在;" + text + "。", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		HitInformation hitInformation = new HitInformation((Entity)(object)entity3, entity, null, 0L, null, notify.HitInfo.IsShake, null, null, 0, bulletData, text, bulletData.Base.DamageId, null, 0, 0, ShouldOptimize: false);

@@ -11,7 +11,7 @@ public sealed class RegressQuestionOpenRequest : IMessage<RegressQuestionOpenReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestionIdFieldNumber = 4;
+	public const int QuestionIdFieldNumber = 9;
 
 	private int questionId_;
 
@@ -126,7 +126,7 @@ public sealed class RegressQuestionOpenRequest : IMessage<RegressQuestionOpenReq
 	{
 		if (QuestionId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(QuestionId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RegressQuestionOpenRequest : IMessage<RegressQuestionOpenReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

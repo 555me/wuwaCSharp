@@ -11,15 +11,15 @@ public sealed class ShortMessageUpdateRequest : IMessage<ShortMessageUpdateReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigIdFieldNumber = 8;
+	public const int ConfigIdFieldNumber = 9;
 
 	private int configId_;
 
-	public const int LastConfigIdFieldNumber = 9;
+	public const int LastConfigIdFieldNumber = 8;
 
 	private int lastConfigId_;
 
-	public const int IsFinishFieldNumber = 15;
+	public const int IsFinishFieldNumber = 3;
 
 	private bool isFinish_;
 
@@ -178,20 +178,20 @@ public sealed class ShortMessageUpdateRequest : IMessage<ShortMessageUpdateReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ConfigId != 0)
+		if (IsFinish)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(ConfigId);
+			output.WriteRawTag((byte)24);
+			output.WriteBool(IsFinish);
 		}
 		if (LastConfigId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(LastConfigId);
 		}
-		if (IsFinish)
+		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteBool(IsFinish);
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(ConfigId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ShortMessageUpdateRequest : IMessage<ShortMessageUpdateReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				ConfigId = input.ReadInt32();
+			case 24u:
+				IsFinish = input.ReadBool();
 				break;
-			case 72u:
+			case 64u:
 				LastConfigId = input.ReadInt32();
 				break;
-			case 120u:
-				IsFinish = input.ReadBool();
+			case 72u:
+				ConfigId = input.ReadInt32();
 				break;
 			}
 		}

@@ -13,25 +13,25 @@ public sealed class FastReturnDungeonRequest : IMessage<FastReturnDungeonRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 15;
+	public const int TreeOwnerIdFieldNumber = 5;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 14;
+	public const int TreeIncIdFieldNumber = 15;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 10;
+	public const int NodeIdFieldNumber = 9;
 
 	private int nodeId_;
 
-	public const int RoleIdsFieldNumber = 12;
+	public const int RoleIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
-	public const int ContinueInstFieldNumber = 6;
+	public const int ContinueInstFieldNumber = 2;
 
 	private bool continueInst_;
 
@@ -225,24 +225,24 @@ public sealed class FastReturnDungeonRequest : IMessage<FastReturnDungeonRequest
 	{
 		if (ContinueInst)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(ContinueInst);
+		}
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(NodeId);
 		}
 		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(TreeIncId);
-		}
-		if (TreeOwnerId != 0)
-		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt32(TreeOwnerId);
+			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -325,21 +325,21 @@ public sealed class FastReturnDungeonRequest : IMessage<FastReturnDungeonRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 16u:
 				ContinueInst = input.ReadBool();
 				break;
-			case 80u:
+			case 40u:
+				TreeOwnerId = input.ReadInt32();
+				break;
+			case 72u:
 				NodeId = input.ReadInt32();
 				break;
-			case 96u:
-			case 98u:
+			case 112u:
+			case 114u:
 				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
 				break;
-			case 112u:
-				TreeIncId = input.ReadInt64();
-				break;
 			case 120u:
-				TreeOwnerId = input.ReadInt32();
+				TreeIncId = input.ReadInt64();
 				break;
 			}
 		}

@@ -22,7 +22,7 @@ public static class ModelUtil
 		{
 			return modelConfig.网格体;
 		}
-		Log.Instance.Error((ELogModule)93, (ELogAuthor)10, "加载模型配置数据失败", new ReadOnlySpan<(string, object)>(("ModelId", (object)modelId)));
+		Log.Instance.Error((ELogModule)95, (ELogAuthor)10, "加载模型配置数据失败", new ReadOnlySpan<(string, object)>(("ModelId", (object)modelId)));
 		return null;
 	}
 }

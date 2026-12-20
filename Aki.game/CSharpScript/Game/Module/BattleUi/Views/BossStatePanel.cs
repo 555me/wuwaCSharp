@@ -22,7 +22,7 @@ public class BossStatePanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CActivateBossStateView_003Ed__20 : IAsyncStateMachine
+	private struct _003CActivateBossStateView_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -90,7 +90,7 @@ public class BossStatePanel : BattleChildViewPanel
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CActivateBossStateView_003Ed__20>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CActivateBossStateView_003Ed__21>(ref val, ref this);
 								return;
 							}
 							goto IL_0121;
@@ -157,7 +157,7 @@ public class BossStatePanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitAllBossStateViewAsync_003Ed__18 : IAsyncStateMachine
+	private struct _003CInitAllBossStateViewAsync_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -223,7 +223,7 @@ public class BossStatePanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitAllBossStateViewAsync_003Ed__18>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitAllBossStateViewAsync_003Ed__19>(ref val2, ref this);
 						return;
 					}
 				}
@@ -266,7 +266,7 @@ public class BossStatePanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__15 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -300,7 +300,7 @@ public class BossStatePanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__15>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__16>(ref val2, ref this);
 						return;
 					}
 				}
@@ -382,6 +382,11 @@ public class BossStatePanel : BattleChildViewPanel
 
 	private readonly List<int> TwinEntityIds = new List<int>();
 
+	protected override void OnStart()
+	{
+		UseRenderableOnStart();
+	}
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 1;
@@ -399,17 +404,17 @@ public class BossStatePanel : BattleChildViewPanel
 		StateViewDisplayMaxDistance = ConfigCommonParamById.GetIntConfig("BossStateShowMaxDistance").Value;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__15))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__16))]
 	public override UniTask InitializeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__15 obj = default;
+		_003CInitializeAsync_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__15>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -441,17 +446,17 @@ public class BossStatePanel : BattleChildViewPanel
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInitAllBossStateViewAsync_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CInitAllBossStateViewAsync_003Ed__19))]
 	private UniTask InitAllBossStateViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitAllBossStateViewAsync_003Ed__18 obj = default;
+		_003CInitAllBossStateViewAsync_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitAllBossStateViewAsync_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitAllBossStateViewAsync_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -468,20 +473,20 @@ public class BossStatePanel : BattleChildViewPanel
 		BossStateViewMap = null;
 	}
 
-	[AsyncStateMachine(typeof(_003CActivateBossStateView_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CActivateBossStateView_003Ed__21))]
 	private UniTask ActivateBossStateView(Entity bossEntity, EBossStateViewType bossStateViewType, IDoubleViewBossStateViewStyle? bossStateViewStyle = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CActivateBossStateView_003Ed__20 obj = default;
+		_003CActivateBossStateView_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.bossEntity = bossEntity;
 		obj.bossStateViewType = bossStateViewType;
 		obj.bossStateViewStyle = bossStateViewStyle;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CActivateBossStateView_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CActivateBossStateView_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

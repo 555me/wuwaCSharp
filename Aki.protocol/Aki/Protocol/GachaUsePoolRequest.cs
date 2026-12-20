@@ -11,11 +11,11 @@ public sealed class GachaUsePoolRequest : IMessage<GachaUsePoolRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GachaIdFieldNumber = 9;
+	public const int GachaIdFieldNumber = 2;
 
 	private int gachaId_;
 
-	public const int PoolIdFieldNumber = 1;
+	public const int PoolIdFieldNumber = 8;
 
 	private int poolId_;
 
@@ -151,15 +151,15 @@ public sealed class GachaUsePoolRequest : IMessage<GachaUsePoolRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PoolId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(PoolId);
-		}
 		if (GachaId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(GachaId);
+		}
+		if (PoolId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(PoolId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GachaUsePoolRequest : IMessage<GachaUsePoolRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				PoolId = input.ReadInt32();
-				break;
-			case 72u:
+			case 16u:
 				GachaId = input.ReadInt32();
+				break;
+			case 64u:
+				PoolId = input.ReadInt32();
 				break;
 			}
 		}

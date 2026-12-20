@@ -17,5 +17,6 @@
     <Reference Include="Google.FlatBuffers" />
     <Reference Include="UnrealEngine" />
     <Reference Include="UniTask" />
+    <Reference Include="Aki.Common" />
   </ItemGroup>
 </Project>

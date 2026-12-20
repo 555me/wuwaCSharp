@@ -11,7 +11,7 @@ public sealed class PayInfoRequest : IMessage<PayInfoRequest>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VersionFieldNumber = 10;
+	public const int VersionFieldNumber = 5;
 
 	private string version_ = "";
 
@@ -126,7 +126,7 @@ public sealed class PayInfoRequest : IMessage<PayInfoRequest>, IMessage, IEquata
 	{
 		if (Version.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)42);
 			output.WriteString(Version);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PayInfoRequest : IMessage<PayInfoRequest>, IMessage, IEquata
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

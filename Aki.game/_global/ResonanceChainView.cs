@@ -176,7 +176,7 @@ public class ResonanceChainView : UiTabViewBase
 					}
 					goto IL_0111;
 				}
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"ResonanceChainView")));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"ResonanceChainView")));
 				goto end_IL_000e;
 				IL_0111:
 				val.GetResult();
@@ -540,13 +540,13 @@ public class ResonanceChainView : UiTabViewBase
 	{
 		if (configParams.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "共鸣链聚焦引导extraParam字段配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "共鸣链聚焦引导extraParam字段配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		UUIItem val = FindGuideUiItem(configParams[0]);
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "共鸣链聚焦引导extraParam字段配置错误, 找不到对应的共鸣链界面UI节点", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "共鸣链聚焦引导extraParam字段配置错误, 找不到对应的共鸣链界面UI节点", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		return new UUIItem[2] { val, val };

@@ -79,8 +79,8 @@ public class AudioDefine
 		MotorControlRtpcs = new HashSet<string> { "motor_air_land_time_seconds", "motor_crash_strength", "motor_engine_speed", "motor_nos_energe_percent", "motor_nos_energe", "motor_speed" };
 		OtherEntityControlRtpcs = new HashSet<string>
 		{
-			"amb_water_depth", "effect_count", "entity_time_scale_combat", "level_spline_drag_progress", "level_spline_drag_speed_ratio", "perform_qte_progress_default", "phonograph_switch_to_2d", "role_priority", "role_skill_music_volume", "vehicle_speed",
-			"projectorpuzzle_rotation"
+			"amb_water_depth", "role_underwater", "effect_count", "entity_time_scale_combat", "level_spline_drag_progress", "level_spline_drag_speed_ratio", "perform_qte_progress_default", "phonograph_switch_to_2d", "role_priority", "role_skill_music_volume",
+			"vehicle_speed", "projectorpuzzle_rotation"
 		};
 		HashSet<string> hashSet = new HashSet<string>();
 		foreach (string globalRtpc in GlobalRtpcs)
@@ -354,12 +354,24 @@ public class AudioDefine
 				new HashSet<string> { "stage1", "stage2", "stage3" }
 			},
 			{
+				"music_zhuxian_jindu",
+				new HashSet<string> { "zhuxian_select", "mengzhou_incomplete", "mengzhou_complete", "xlb_incomplete" }
+			},
+			{
 				"instrument_game_mode",
 				new HashSet<string> { "mute_other_bgm", "none" }
 			},
 			{
 				"ui_video_volume",
 				new HashSet<string> { "mute", "normal", "none" }
+			},
+			{
+				"game_scene_4_0_weather",
+				new HashSet<string> { "dry", "wet", "storm" }
+			},
+			{
+				"underwater",
+				new HashSet<string> { "true", "none" }
 			}
 		};
 	}

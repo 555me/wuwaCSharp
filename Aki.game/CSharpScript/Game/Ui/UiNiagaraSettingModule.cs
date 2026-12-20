@@ -28,15 +28,15 @@ public class UiNiagaraSettingModule : UiResourceLoadModule
 
 		private void MoveNext()
 		{
-			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiNiagaraSettingModule uiNiagaraSettingModule = _003C_003E4__this;
 			try
@@ -47,7 +47,7 @@ public class UiNiagaraSettingModule : UiResourceLoadModule
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0109;
+					goto IL_010a;
 				}
 				UiNiagaraSettingModule uiNiagaraSettingModule2 = _003C_003E4__this;
 				UUINiagara uiNiagara = this.uiNiagara;
@@ -64,7 +64,7 @@ public class UiNiagaraSettingModule : UiResourceLoadModule
 						{
 							if (niagara == null || !((UnrealObject)niagara).IsValid())
 							{
-								Log.Instance.Error((ELogModule)206, (ELogAuthor)38, "设置NiagaraSystem失败，Niagara资源加载失败，资源路径：" + path, default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)209, (ELogAuthor)38, "设置NiagaraSystem失败，Niagara资源加载失败，资源路径：" + path, default(ReadOnlySpan<(string, object)>));
 							}
 							else
 							{
@@ -81,10 +81,10 @@ public class UiNiagaraSettingModule : UiResourceLoadModule
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSetNiagaraByPathAsync_003Ed__1>(ref val, ref this);
 						return;
 					}
-					goto IL_0109;
+					goto IL_010a;
 				}
 				goto end_IL_000e;
-				IL_0109:
+				IL_010a:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -131,7 +131,7 @@ public class UiNiagaraSettingModule : UiResourceLoadModule
 			{
 				if (niagara == null || !((UnrealObject)niagara).IsValid())
 				{
-					Log.Instance.Error((ELogModule)206, (ELogAuthor)38, "设置NiagaraSystem失败，Niagara资源加载失败，资源路径：" + path, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)209, (ELogAuthor)38, "设置NiagaraSystem失败，Niagara资源加载失败，资源路径：" + path, default(ReadOnlySpan<(string, object)>));
 					callback?.Invoke(obj: false);
 				}
 				else

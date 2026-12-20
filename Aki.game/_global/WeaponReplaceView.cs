@@ -674,7 +674,7 @@ public class WeaponReplaceView : UiViewBase
 		}
 		if (InventoryModel.Instance.GetWeaponItemData(incId) == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "选中武器失败，背包不存在该武器", new ReadOnlySpan<(string, object)>(("incId", (object)incId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "选中武器失败，背包不存在该武器", new ReadOnlySpan<(string, object)>(("incId", (object)incId)));
 			return;
 		}
 		UpdateSelectedTips(incId);
@@ -725,7 +725,7 @@ public class WeaponReplaceView : UiViewBase
 	{
 		if (configParams.Length != 1 || !int.TryParse(configParams[0], out var result))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "武器替换界面聚焦引导ExtraParam参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "武器替换界面聚焦引导ExtraParam参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		int? num = null;
@@ -748,7 +748,7 @@ public class WeaponReplaceView : UiViewBase
 		UUIItem grid = LoopScrollView.GetGrid(num.Value);
 		if (grid == null || !num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "武器替换界面聚焦引导ExtraParam参数配置错误, 找不到道具", new ReadOnlySpan<(string, object)>(("itemId", (object)result)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "武器替换界面聚焦引导ExtraParam参数配置错误, 找不到道具", new ReadOnlySpan<(string, object)>(("itemId", (object)result)));
 			return null;
 		}
 		return new UUIItem[2] { grid, grid };

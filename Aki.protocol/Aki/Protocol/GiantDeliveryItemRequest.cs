@@ -13,13 +13,13 @@ public sealed class GiantDeliveryItemRequest : IMessage<GiantDeliveryItemRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GiantEcoTypeFieldNumber = 7;
+	public const int GiantEcoTypeFieldNumber = 4;
 
 	private GiantEcoNetType giantEcoType_;
 
-	public const int ItemInfosFieldNumber = 15;
+	public const int ItemInfosFieldNumber = 14;
 
-	private static readonly Codec<int, int> _map_itemInfos_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 122u);
+	private static readonly Codec<int, int> _map_itemInfos_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 114u);
 
 	private readonly MapField<int, int> itemInfos_ = new MapField<int, int>();
 
@@ -144,7 +144,7 @@ public sealed class GiantDeliveryItemRequest : IMessage<GiantDeliveryItemRequest
 	{
 		if (GiantEcoType != GiantEcoNetType.Fire)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)GiantEcoType);
 		}
 		itemInfos_.WriteTo(ref output, _map_itemInfos_codec);
@@ -205,10 +205,10 @@ public sealed class GiantDeliveryItemRequest : IMessage<GiantDeliveryItemRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 32u:
 				GiantEcoType = (GiantEcoNetType)input.ReadEnum();
 				break;
-			case 122u:
+			case 114u:
 				itemInfos_.AddEntriesFrom(ref input, _map_itemInfos_codec);
 				break;
 			}

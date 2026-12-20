@@ -118,7 +118,7 @@ public class LevelGamePlayUtils : IStaticVariableResetter
 
 	public static void ReleaseOperationRestriction()
 	{
-		Log.Instance.Info((ELogModule)119, (ELogAuthor)40, "关卡事件-设置玩家操作限制: 全部解除", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)122, (ELogAuthor)40, "关卡事件-设置玩家操作限制: 全部解除", default(ReadOnlySpan<(string, object)>));
 		OperationRestrictUtils.Instance.SetOperationRestrictEnableAll();
 	}
 
@@ -126,7 +126,7 @@ public class LevelGamePlayUtils : IStaticVariableResetter
 	{
 		SetPlayerOperationRestriction val = Json.Parse<SetPlayerOperationRestriction>(inParam, (JsonSerializerOptions)null);
 		EventSystem.Instance.Emit(EEventName.ForceReleaseInput, "Set Player Operation Action");
-		Log.Instance.Info((ELogModule)119, (ELogAuthor)5, "关卡事件-设置玩家操作限制", new ReadOnlySpan<(string, object)>(("配置param:", (object)val)));
+		Log.Instance.Info((ELogModule)122, (ELogAuthor)5, "关卡事件-设置玩家操作限制", new ReadOnlySpan<(string, object)>(("配置param:", (object)val)));
 		OperationRestrictUtils.Instance.SetOperationRestrictByOption(val);
 	}
 
@@ -587,7 +587,7 @@ public class LevelGamePlayUtils : IStaticVariableResetter
 			EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 			if (getCurrentEntity == null || !getCurrentEntity.Valid)
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[GetCheckTargetConditionEntityHandles] 玩家实体无效", new ReadOnlySpan<(string, object)>(("PlayerId", (object)CreatureModel.Instance.GetPlayerId())));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[GetCheckTargetConditionEntityHandles] 玩家实体无效", new ReadOnlySpan<(string, object)>(("PlayerId", (object)CreatureModel.Instance.GetPlayerId())));
 			}
 			else
 			{
@@ -617,15 +617,15 @@ public class LevelGamePlayUtils : IStaticVariableResetter
 			break;
 		}
 		case 2:
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[GetCheckTargetConditionEntityHandles] 指定实体为触发者未实现", new ReadOnlySpan<(string, object)>(("TargetEntity.Type", (object)(ETargetEntityType)2)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[GetCheckTargetConditionEntityHandles] 指定实体为触发者未实现", new ReadOnlySpan<(string, object)>(("TargetEntity.Type", (object)(ETargetEntityType)2)));
 			break;
 		case 3:
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[GetCheckTargetConditionEntityHandles] 指定实体为某个特定玩家未实现", new ReadOnlySpan<(string, object)>(("TargetEntity.Type", (object)(ETargetEntityType)3)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[GetCheckTargetConditionEntityHandles] 指定实体为某个特定玩家未实现", new ReadOnlySpan<(string, object)>(("TargetEntity.Type", (object)(ETargetEntityType)3)));
 			break;
 		}
 		if (entityHandle == null || !entityHandle.Valid)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[GetCheckTargetConditionEntityHandles] 指定实体无效", new ReadOnlySpan<(string, object)>(("TargetEntity.Type", (object)config.Type)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[GetCheckTargetConditionEntityHandles] 指定实体无效", new ReadOnlySpan<(string, object)>(("TargetEntity.Type", (object)config.Type)));
 		}
 		return entityHandle;
 	}

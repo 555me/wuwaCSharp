@@ -15,7 +15,7 @@ public sealed class WeatherControlResponse : IMessage<WeatherControlResponse>, I
 
 	private ErrorCode errorCode_;
 
-	public const int WeatherIdFieldNumber = 11;
+	public const int WeatherIdFieldNumber = 6;
 
 	private int weatherId_;
 
@@ -151,15 +151,15 @@ public sealed class WeatherControlResponse : IMessage<WeatherControlResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (WeatherId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(WeatherId);
+		}
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (WeatherId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(WeatherId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class WeatherControlResponse : IMessage<WeatherControlResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 48u:
+				WeatherId = input.ReadInt32();
+				break;
 			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 88u:
-				WeatherId = input.ReadInt32();
 				break;
 			}
 		}

@@ -13,9 +13,9 @@ public sealed class MonsterLevelArrayNotify : IMessage<MonsterLevelArrayNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MonstersFieldNumber = 5;
+	public const int MonstersFieldNumber = 8;
 
-	private static readonly FieldCodec<MonsterLevelNotify> _repeated_monsters_codec = FieldCodec.ForMessage<MonsterLevelNotify>(42u, MonsterLevelNotify.Parser);
+	private static readonly FieldCodec<MonsterLevelNotify> _repeated_monsters_codec = FieldCodec.ForMessage<MonsterLevelNotify>(66u, MonsterLevelNotify.Parser);
 
 	private readonly RepeatedField<MonsterLevelNotify> monsters_ = new RepeatedField<MonsterLevelNotify>();
 
@@ -160,7 +160,7 @@ public sealed class MonsterLevelArrayNotify : IMessage<MonsterLevelArrayNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

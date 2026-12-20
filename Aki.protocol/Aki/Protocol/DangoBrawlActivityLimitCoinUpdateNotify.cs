@@ -11,11 +11,11 @@ public sealed class DangoBrawlActivityLimitCoinUpdateNotify : IMessage<DangoBraw
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int LimitCoinCostFieldNumber = 11;
+	public const int LimitCoinCostFieldNumber = 6;
 
 	private int limitCoinCost_;
 
@@ -151,15 +151,15 @@ public sealed class DangoBrawlActivityLimitCoinUpdateNotify : IMessage<DangoBraw
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (LimitCoinCost != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(LimitCoinCost);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
+		}
+		if (LimitCoinCost != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(LimitCoinCost);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DangoBrawlActivityLimitCoinUpdateNotify : IMessage<DangoBraw
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				LimitCoinCost = input.ReadInt32();
-				break;
-			case 112u:
+			case 8u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 48u:
+				LimitCoinCost = input.ReadInt32();
 				break;
 			}
 		}

@@ -20,7 +20,7 @@ public class __TsBpFxEffect_InheritProxy : TsBpFxEffect
 
 	protected override void __CPPCALL_ReceiveBeginPlay_Implementation()
 	{
-		ReceiveBeginPlay_Implementation();
+		base.ReceiveBeginPlay_Implementation();
 	}
 
 	protected unsafe override void __CPPCALL_ReceiveEndPlay_Implementation(__ReceiveEndPlay_FunctionParams* __Params)

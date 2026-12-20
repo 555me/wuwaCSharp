@@ -11,11 +11,11 @@ public sealed class FishingShipSkinChangeRequest : IMessage<FishingShipSkinChang
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdFieldNumber = 1;
+	public const int SkinIdFieldNumber = 8;
 
 	private int skinId_;
 
-	public const int PortIdFieldNumber = 5;
+	public const int PortIdFieldNumber = 6;
 
 	private int portId_;
 
@@ -151,15 +151,15 @@ public sealed class FishingShipSkinChangeRequest : IMessage<FishingShipSkinChang
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkinId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SkinId);
-		}
 		if (PortId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(PortId);
+		}
+		if (SkinId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(SkinId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FishingShipSkinChangeRequest : IMessage<FishingShipSkinChang
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SkinId = input.ReadInt32();
-				break;
-			case 40u:
+			case 48u:
 				PortId = input.ReadInt32();
+				break;
+			case 64u:
+				SkinId = input.ReadInt32();
 				break;
 			}
 		}

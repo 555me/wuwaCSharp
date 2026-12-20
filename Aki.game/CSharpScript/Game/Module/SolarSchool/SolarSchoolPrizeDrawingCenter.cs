@@ -347,7 +347,7 @@ public class SolarSchoolPrizeDrawingCenter : Singleton
 		}
 		if (IsAllFinished(kujiId))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 一番赏已抽空，无法继续", new ReadOnlySpan<(string, object)>(("kujiId", (object)kujiId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 一番赏已抽空，无法继续", new ReadOnlySpan<(string, object)>(("kujiId", (object)kujiId)));
 			return null;
 		}
 		if (!HasEnough(cost))
@@ -358,7 +358,7 @@ public class SolarSchoolPrizeDrawingCenter : Singleton
 			buffer[1] = ("costId", cost.Id);
 			buffer[2] = ("need", cost.Num);
 			buffer[3] = ("have", GetCurrencyCount(cost));
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 一番赏货币不足", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 一番赏货币不足", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		EDrawFilter eDrawFilter = ResolveDrawFilter(kujiId);

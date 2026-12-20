@@ -32,25 +32,25 @@ public class LevelConditionCheckPlayerRelativeAngle : LevelConditionBase
 		{
 			if (!(generalContext is EntityContext entityContext))
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)80, "上下文不合法", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)80, "上下文不合法", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 			if (!entityContext.EntityId.HasValue)
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: entityId为空", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: entityId为空", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
 				return false;
 			}
 			worldEntity = CreatureModel.Instance.GetEntityById(entityContext.EntityId.Value)?.Entity;
 		}
 		if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: 未找到目标实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: 未找到目标实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
 			return false;
 		}
 		BaseActorComponent component = ((Entity)worldEntity).GetComponent<BaseActorComponent>();
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: 目标实体缺少BaseActorComponent组件", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: 目标实体缺少BaseActorComponent组件", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
 			return false;
 		}
 		Vector val2 = Vector.Create();
@@ -67,13 +67,13 @@ public class LevelConditionCheckPlayerRelativeAngle : LevelConditionBase
 		WorldEntity worldEntity2 = SceneTeamModel.Instance?.GetCurrentEntity?.Entity;
 		if (worldEntity2 == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: 未找到当前角色实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: 未找到当前角色实体", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		BaseActorComponent component2 = ((Entity)worldEntity2).GetComponent<BaseActorComponent>();
 		if (component2 == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: 当前角色实体缺少BaseActorComponent组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeAngle: 当前角色实体缺少BaseActorComponent组件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		val5.DeepCopy(component2.ActorLocationProxy);

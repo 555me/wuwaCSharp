@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using CSharpScript.Game.Module.Util;
@@ -44,7 +43,7 @@ public class RogueInfoSpecialView : UiPanelBase
 
 	public void Refresh(List<RogueGainEntry> specialDataList)
 	{
-		List<RogueGainEntry> list = specialDataList.ToList();
+		List<RogueGainEntry> list = NoLinq.ToList<RogueGainEntry>((IEnumerable<RogueGainEntry>)specialDataList);
 		list.Sort(SortSpecialItem);
 		SpecialItemLayout.RefreshByData(list);
 	}

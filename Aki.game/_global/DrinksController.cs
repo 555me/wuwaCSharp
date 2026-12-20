@@ -303,7 +303,7 @@ public class DrinksController : UiControllerBase
 				{
 					MixDrinkRoleInviteRequest val = MixDrinkRoleInviteRequest.Create();
 					val.RoleId = roleId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20628, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27934, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -325,7 +325,7 @@ public class DrinksController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18245);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15112);
 					result = false;
 				}
 				else
@@ -403,7 +403,7 @@ public class DrinksController : UiControllerBase
 				{
 					MixDrinkRoleRewardRequest val = MixDrinkRoleRewardRequest.Create();
 					val.RoleInviteId = configId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21940, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23929, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -425,7 +425,7 @@ public class DrinksController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21453);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22612);
 					result = false;
 				}
 				else
@@ -517,7 +517,7 @@ public class DrinksController : UiControllerBase
 					{
 						val.Batching.AddRange((IEnumerable<int>)_003Cinfo_003E5__3.Batching);
 					}
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28130, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22948, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -539,12 +539,12 @@ public class DrinksController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19105);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28307);
 					Log instance = Log.Instance;
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("data", _003Cinfo_003E5__3);
 					buffer[1] = ("like", _003Clikeness_003E5__4);
-					instance.Error((ELogModule)323, (ELogAuthor)78, "Error LikenessScore", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)326, (ELogAuthor)78, "Error LikenessScore", (ReadOnlySpan<(string, object)>)buffer);
 					result = false;
 				}
 				else

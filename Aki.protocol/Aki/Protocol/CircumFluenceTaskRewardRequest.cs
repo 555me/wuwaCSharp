@@ -13,17 +13,17 @@ public sealed class CircumFluenceTaskRewardRequest : IMessage<CircumFluenceTaskR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardTypeFieldNumber = 13;
+	public const int RewardTypeFieldNumber = 14;
 
 	private CircumFluenceRewardType rewardType_;
 
-	public const int IdsFieldNumber = 10;
+	public const int IdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 15;
 
 	private int activityId_;
 
@@ -169,16 +169,16 @@ public sealed class CircumFluenceTaskRewardRequest : IMessage<CircumFluenceTaskR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ActivityId);
-		}
 		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (RewardType != CircumFluenceRewardType.TaskReward)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)RewardType);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,15 +245,15 @@ public sealed class CircumFluenceTaskRewardRequest : IMessage<CircumFluenceTaskR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 80u:
-			case 82u:
+			case 96u:
+			case 98u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
-			case 104u:
+			case 112u:
 				RewardType = (CircumFluenceRewardType)input.ReadEnum();
+				break;
+			case 120u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

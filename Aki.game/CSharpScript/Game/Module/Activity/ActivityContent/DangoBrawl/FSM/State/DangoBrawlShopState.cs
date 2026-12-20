@@ -482,7 +482,7 @@ public class DangoBrawlShopState : ActivityGameplayTurnStateBase<EDangoBrawlFsmS
 		DangoBrawlBattleManager battleManager = DangoBrawlModel.Instance.GetBattleManager();
 		if (battleManager == null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[ShopState] BattleManager 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[ShopState] BattleManager 为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

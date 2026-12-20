@@ -19,19 +19,19 @@ public sealed class ShortMessageUpdateNotify : IMessage<ShortMessageUpdateNotify
 
 	private readonly RepeatedField<ShortMessageInfo> adds_ = new RepeatedField<ShortMessageInfo>();
 
-	public const int RemovesFieldNumber = 2;
+	public const int RemovesFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> removes_ = new RepeatedField<int>();
 
-	public const int ReasonFieldNumber = 14;
+	public const int ReasonFieldNumber = 9;
 
 	private ChangeReason reason_;
 
-	public const int NewPartnerChangeFieldNumber = 10;
+	public const int NewPartnerChangeFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_newPartnerChange_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_newPartnerChange_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> newPartnerChange_ = new RepeatedField<int>();
 
@@ -174,14 +174,14 @@ public sealed class ShortMessageUpdateNotify : IMessage<ShortMessageUpdateNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		removes_.WriteTo(ref output, _repeated_removes_codec);
 		adds_.WriteTo(ref output, _repeated_adds_codec);
-		newPartnerChange_.WriteTo(ref output, _repeated_newPartnerChange_codec);
 		if (Reason != ChangeReason.None)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Reason);
 		}
+		removes_.WriteTo(ref output, _repeated_removes_codec);
+		newPartnerChange_.WriteTo(ref output, _repeated_newPartnerChange_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -243,19 +243,19 @@ public sealed class ShortMessageUpdateNotify : IMessage<ShortMessageUpdateNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
-				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
-				break;
 			case 34u:
 				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
 				break;
-			case 80u:
-			case 82u:
-				newPartnerChange_.AddEntriesFrom(ref input, _repeated_newPartnerChange_codec);
+			case 72u:
+				Reason = (ChangeReason)input.ReadEnum();
+				break;
+			case 96u:
+			case 98u:
+				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
 				break;
 			case 112u:
-				Reason = (ChangeReason)input.ReadEnum();
+			case 114u:
+				newPartnerChange_.AddEntriesFrom(ref input, _repeated_newPartnerChange_codec);
 				break;
 			}
 		}

@@ -13,13 +13,13 @@ public sealed class WeaponLevelUpRequest : IMessage<WeaponLevelUpRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 8;
+	public const int IncIdFieldNumber = 1;
 
 	private int incId_;
 
-	public const int ConsumeListFieldNumber = 14;
+	public const int ConsumeListFieldNumber = 3;
 
-	private static readonly FieldCodec<WeaponConsumeItem> _repeated_consumeList_codec = FieldCodec.ForMessage<WeaponConsumeItem>(114u, WeaponConsumeItem.Parser);
+	private static readonly FieldCodec<WeaponConsumeItem> _repeated_consumeList_codec = FieldCodec.ForMessage<WeaponConsumeItem>(26u, WeaponConsumeItem.Parser);
 
 	private readonly RepeatedField<WeaponConsumeItem> consumeList_ = new RepeatedField<WeaponConsumeItem>();
 
@@ -144,7 +144,7 @@ public sealed class WeaponLevelUpRequest : IMessage<WeaponLevelUpRequest>, IMess
 	{
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(IncId);
 		}
 		consumeList_.WriteTo(ref output, _repeated_consumeList_codec);
@@ -205,10 +205,10 @@ public sealed class WeaponLevelUpRequest : IMessage<WeaponLevelUpRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 8u:
 				IncId = input.ReadInt32();
 				break;
-			case 114u:
+			case 26u:
 				consumeList_.AddEntriesFrom(ref input, _repeated_consumeList_codec);
 				break;
 			}

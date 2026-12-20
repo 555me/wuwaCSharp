@@ -68,6 +68,8 @@ public class BaseLockOnComponent : EntityComponent
 
 	private Vector? SearchForward;
 
+	protected bool IsInSpecialLock;
+
 	protected EntityHandle? ShowTargetInternal;
 
 	protected string ShowTargetSocketInternal = "";
@@ -158,7 +160,7 @@ public class BaseLockOnComponent : EntityComponent
 
 	public string ShowTargetSocket => ShowTargetSocketInternal;
 
-	protected bool IsHardLock => TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.方向状态.注视方向"]);
+	public bool IsHardLock => TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.方向状态.注视方向"]);
 
 	protected bool HasShowTarget => TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.拥有锁定目标"]);
 
@@ -197,6 +199,31 @@ public class BaseLockOnComponent : EntityComponent
 	public string GetCurrentTargetSocketName()
 	{
 		return CurrentInfo?.SocketName ?? "";
+	}
+
+	protected bool IsCurrentLockOnPartEnabled()
+	{
+		LockOnInfo getCurrentInfo = GetCurrentInfo;
+		if (string.IsNullOrEmpty(getCurrentInfo?.SocketName))
+		{
+			return true;
+		}
+		WorldEntity worldEntity = getCurrentInfo.EntityHandle?.Entity;
+		LockOnPart lockOnPart = ((worldEntity == null) ? null : ((Entity)worldEntity).GetComponent<CharacterActorComponent>()?.LockOnParts.GetValueOrDefault(getCurrentInfo.SocketName));
+		if (lockOnPart == null || string.IsNullOrEmpty(lockOnPart.EnablePartName))
+		{
+			return true;
+		}
+		return (((Entity)worldEntity).GetComponent<CharacterPartComponent>()?.PartMapByBone?.GetValueOrDefault(lockOnPart.EnablePartName))?.Active ?? true;
+	}
+
+	public bool HasForceLockTarget()
+	{
+		if ((IsHardLock || IsLookAt) && LockOnUtils.IsValidLockOnTarget(CurrentInfo?.EntityHandle))
+		{
+			return IsCurrentLockOnPartEnabled();
+		}
+		return false;
 	}
 
 	public ShowTargetInfo GetTargetInfo()
@@ -330,7 +357,7 @@ public class BaseLockOnComponent : EntityComponent
 		}
 	}
 
-	protected virtual void ClearLockOnTarget()
+	public virtual void ClearLockOnTarget()
 	{
 		SetCurrentInfo(null);
 		SetShowTarget(null);
@@ -379,9 +406,9 @@ public class BaseLockOnComponent : EntityComponent
 
 	public void DetectSoftLockTarget(ISkillTarget skillTarget, bool enableLockOn = true)
 	{
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
 		int valueOrDefault = skillTarget.LockOnConfigId.GetValueOrDefault();
 		ESkillTargetPriority eSkillTargetPriority = skillTarget.SkillTargetPriority ?? ESkillTargetPriority.系统设置;
 		bool valueOrDefault2 = skillTarget.ShowTarget == true;
@@ -395,7 +422,7 @@ public class BaseLockOnComponent : EntityComponent
 		}
 		else
 		{
-			if (IsHardLock || IsLookAt)
+			if (IsHardLock || IsLookAt || IsInSpecialLock)
 			{
 				return;
 			}
@@ -619,7 +646,7 @@ public class BaseLockOnComponent : EntityComponent
 
 	public void LockOnSpecifyTarget(EntityHandle? targetEntity, string socketName = "")
 	{
-		if (!IsHardLock && !IsLookAt)
+		if ((!IsHardLock || IsInSpecialLock) && !IsLookAt)
 		{
 			if (targetEntity == null || !LockOnUtils.IsValidLockOnTarget(targetEntity))
 			{
@@ -991,6 +1018,16 @@ public class BaseLockOnComponent : EntityComponent
 		return true;
 	}
 
+	public void SetSpecialLock(bool active, string reason)
+	{
+		IsInSpecialLock = active;
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("active", active);
+		buffer[1] = ("reason", reason);
+		instance.Info((ELogModule)35, (ELogAuthor)114, "SetSpecialLock", (ReadOnlySpan<(string, object)>)buffer);
+	}
+
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
@@ -1090,6 +1127,7 @@ public class BaseLockOnComponent : EntityComponent
 		{
 			return false;
 		}
+		IsInSpecialLock = baseLockOnComponent.IsInSpecialLock;
 		if (baseLockOnComponent.ShowTargetInternal == null)
 		{
 			ShowTargetInternal = null;

@@ -11,13 +11,13 @@ public class LevelConditionCheckBattleRole : LevelConditionBase
 	{
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		string limitParams = inConditionInfo.GetLimitParams("RoleId");
 		if (limitParams == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的RoleId参数不符合条件类型{ELevelGeneralCondition.CheckBattleRole}的定义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的RoleId参数不符合条件类型{ELevelGeneralCondition.CheckBattleRole}的定义", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		int num = int.Parse(limitParams);
@@ -31,7 +31,7 @@ public class LevelConditionCheckBattleRole : LevelConditionBase
 		bool flag = int.TryParse(limitParams2, out result);
 		if (result <= 0 || result > 4 || !flag)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的Slot参数不符合条件类型{ELevelGeneralCondition.CheckBattleRole}的定义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的Slot参数不符合条件类型{ELevelGeneralCondition.CheckBattleRole}的定义", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
@@ -39,11 +39,11 @@ public class LevelConditionCheckBattleRole : LevelConditionBase
 		{
 			return false;
 		}
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
 		int num2 = -1;
-		for (int i = 0; i < teamItems.Count; i++)
+		for (int i = 0; i < teamNormalRoleItems.Count; i++)
 		{
-			if (teamItems[i] == getCurrentTeamItem)
+			if (teamNormalRoleItems[i] == getCurrentTeamItem)
 			{
 				num2 = i + 1;
 				break;

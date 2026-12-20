@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -48,9 +47,30 @@ public struct IPostAkEventTargeted : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
+	public bool PersistWhenEntityDestroyed
 	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
+		get
+		{
+			int num = __p.__offset(10);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
+	public byte NullMask
+	{
+		get
+		{
+			int num = __p.__offset(12);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.Get(num + __p.bb_pos);
+		}
 	}
 
 	public static IPostAkEventTargeted GetRootAsIPostAkEventTargeted(ByteBuffer _bb)
@@ -74,85 +94,5 @@ public struct IPostAkEventTargeted : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetAkEventBytes()
-	{
-		return __p.__vector_as_span<byte>(8, 1);
-	}
-
-	public byte[] GetAkEventArray()
-	{
-		return __p.__vector_as_array<byte>(8);
-	}
-
-	public static Offset<IPostAkEventTargeted> CreateIPostAkEventTargeted(FlatBufferBuilder builder, EPostAkEvent Type = EPostAkEvent.Global, int EntityId = 0, StringOffset AkEventOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddAkEvent(builder, AkEventOffset);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIPostAkEventTargeted(builder);
-	}
-
-	public static void StartIPostAkEventTargeted(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPostAkEvent type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddAkEvent(FlatBufferBuilder builder, StringOffset akEventOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, akEventOffset.Value, 0);
-	}
-
-	public static Offset<IPostAkEventTargeted> EndIPostAkEventTargeted(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPostAkEventTargeted>(builder.EndTable());
-	}
-
-	public IPostAkEventTargetedT UnPack()
-	{
-		IPostAkEventTargetedT postAkEventTargetedT = new IPostAkEventTargetedT();
-		UnPackTo(postAkEventTargetedT);
-		return postAkEventTargetedT;
-	}
-
-	public void UnPackTo(IPostAkEventTargetedT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.AkEvent = AkEvent;
-	}
-
-	public static Offset<IPostAkEventTargeted> Pack(FlatBufferBuilder builder, IPostAkEventTargetedT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset akEventOffset = ((_o.AkEvent == null) ? default(StringOffset) : builder.CreateString(_o.AkEvent));
-		return CreateIPostAkEventTargeted(builder, _o.Type, _o.EntityId, akEventOffset);
 	}
 }

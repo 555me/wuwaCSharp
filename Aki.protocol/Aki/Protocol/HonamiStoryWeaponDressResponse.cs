@@ -11,15 +11,15 @@ public sealed class HonamiStoryWeaponDressResponse : IMessage<HonamiStoryWeaponD
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int WeaponItemIdFieldNumber = 15;
+	public const int WeaponItemIdFieldNumber = 11;
 
 	private int weaponItemId_;
 
-	public const int RackIndexFieldNumber = 11;
+	public const int RackIndexFieldNumber = 14;
 
 	private int rackIndex_;
 
@@ -180,18 +180,18 @@ public sealed class HonamiStoryWeaponDressResponse : IMessage<HonamiStoryWeaponD
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (RackIndex != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(RackIndex);
 		}
 		if (WeaponItemId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(WeaponItemId);
+		}
+		if (RackIndex != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(RackIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class HonamiStoryWeaponDressResponse : IMessage<HonamiStoryWeaponD
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 88u:
-				RackIndex = input.ReadInt32();
-				break;
-			case 120u:
 				WeaponItemId = input.ReadInt32();
+				break;
+			case 112u:
+				RackIndex = input.ReadInt32();
 				break;
 			}
 		}

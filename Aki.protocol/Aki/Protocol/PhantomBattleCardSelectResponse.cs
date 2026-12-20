@@ -13,17 +13,17 @@ public sealed class PhantomBattleCardSelectResponse : IMessage<PhantomBattleCard
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorFieldNumber = 1;
+	public const int ErrorFieldNumber = 3;
 
 	private ErrorCode error_;
 
-	public const int PhantomBattleHandCardInfosFieldNumber = 5;
+	public const int PhantomBattleHandCardInfosFieldNumber = 7;
 
-	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(42u, PhantomBattleHandCardInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(58u, PhantomBattleHandCardInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleHandCardInfo> phantomBattleHandCardInfos_ = new RepeatedField<PhantomBattleHandCardInfo>();
 
-	public const int CurCardLibraryNumFieldNumber = 11;
+	public const int CurCardLibraryNumFieldNumber = 13;
 
 	private int curCardLibraryNum_;
 
@@ -171,13 +171,13 @@ public sealed class PhantomBattleCardSelectResponse : IMessage<PhantomBattleCard
 	{
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)Error);
 		}
 		phantomBattleHandCardInfos_.WriteTo(ref output, _repeated_phantomBattleHandCardInfos_codec);
 		if (CurCardLibraryNum != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(CurCardLibraryNum);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class PhantomBattleCardSelectResponse : IMessage<PhantomBattleCard
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				Error = (ErrorCode)input.ReadEnum();
 				break;
-			case 42u:
+			case 58u:
 				phantomBattleHandCardInfos_.AddEntriesFrom(ref input, _repeated_phantomBattleHandCardInfos_codec);
 				break;
-			case 88u:
+			case 104u:
 				CurCardLibraryNum = input.ReadInt32();
 				break;
 			}

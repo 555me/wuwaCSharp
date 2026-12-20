@@ -1,14 +1,16 @@
 using System;
+using Aki.Game.NewWorld.Character.Common.Component.Move;
 using Aki.Protocol;
 using Aki.TDConfigMgr.Action;
 using AkiClient.Game.Aki.Character.Role.Common;
 using AkiClient.Game.Aki.Data.Fight.AssestStruct;
 using CSharpScript.Game.Camera;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Input;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Move;
 using UnrealEngine;
 
-public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVariableResetter
+public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVariableResetter, IMoveDebugToggle
 {
 	private const float COSINE_45 = 0.707f;
 
@@ -17,6 +19,8 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 	private const float FORWARD_BACKWARD_THRESHOLD = 0.5f;
 
 	private const float FORECAST_DIST = 500f;
+
+	private const float NORMAL_DRAW_LEN = 100f;
 
 	private const float DAMPING = 0.96f;
 
@@ -27,9 +31,9 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 
 	private static BP_SplineMoveConfig_C? SplineMoveConfigInternal;
 
-	private CharacterActorComponent? CharActorComp;
+	protected CharacterActorComponent? CharActorComp;
 
-	private CharacterUnifiedStateComponent? UnifiedComp;
+	protected CharacterUnifiedStateComponent? UnifiedComp;
 
 	private CharacterMoveComponent? MoveComp;
 
@@ -37,7 +41,17 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 
 	private BaseAttributeComponent? AttributeComp;
 
+	private CharacterBudClimbingComponent? BudClimbingComp;
+
 	private readonly Vector PathLineInputDirection = Vector.Create();
+
+	private readonly Vector FlightOffset = Vector.Create();
+
+	private readonly Vector FlightForward = Vector.Create();
+
+	private readonly Vector FlightUp = Vector.Create();
+
+	private readonly Vector FlightRight = Vector.Create();
 
 	public float LastRightSpeed;
 
@@ -73,6 +87,16 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		}
 	}
 
+	protected override bool Using3d
+	{
+		get
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Invalid comparison between Unknown and I4
+			return (int)CurrentSplineMoveType == 6;
+		}
+	}
+
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedEndInternal => true;
@@ -97,14 +121,26 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		AnimComp = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
 		UnifiedComp = ((EntityComponent)this).Entity.GetComponent<CharacterUnifiedStateComponent>();
 		AttributeComp = ((EntityComponent)this).Entity.GetComponent<BaseAttributeComponent>();
+		MoveComp?.RegisterDebugToggle(this);
 		EventSystem.Instance.AddWithTarget<Entity, bool>(((EntityComponent)this).Entity, EEventName.RoleOnStateInherit, OnStateInherit);
 		return true;
 	}
 
 	protected override bool OnEnd()
 	{
+		MoveComp?.UnregisterDebugToggle(this);
+		UKuroCustomMovementBudClimbing? budClimbingExtension = GetBudClimbingExtension();
+		if (budClimbingExtension != null)
+		{
+			budClimbingExtension.ClearFloatingGuide();
+		}
 		EventSystem.Instance.RemoveWithTarget<Entity, bool>(((EntityComponent)this).Entity, EEventName.RoleOnStateInherit, OnStateInherit);
 		return base.OnEnd();
+	}
+
+	public void SetMoveDebug(bool debugLog, bool debugDraw)
+	{
+		DebugMode = debugLog | debugDraw;
 	}
 
 	protected override void PositionAdjust(float timeKey, float deltaSeconds)
@@ -112,7 +148,7 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Expected I4, but got Unknown
+		//IL_0029: Expected I4, but got Unknown
 		ESplineMovePattern currentSplineMoveType = CurrentSplineMoveType;
 		switch ((int)currentSplineMoveType)
 		{
@@ -121,25 +157,150 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 			break;
 		case 0:
 		case 2:
-			PositionAdjustCommon(timeKey, deltaSeconds);
+			PositionAdjustPathLineOrSlideTrack(timeKey, deltaSeconds);
 			break;
 		case 3:
 			PositionAdjustAirPassage(timeKey, deltaSeconds);
 			break;
+		case 6:
+			PositionAdjustFlightTrack(timeKey, deltaSeconds);
+			break;
+		}
+		if (DebugMode)
+		{
+			DrawDebugInfo();
+		}
+	}
+
+	private UKuroCustomMovementBudClimbing? GetBudClimbingExtension()
+	{
+		if (BudClimbingComp == null)
+		{
+			BudClimbingComp = ((EntityComponent)this).Entity.GetComponent<CharacterBudClimbingComponent>();
+		}
+		return BudClimbingComp?.BudClimbingExtension;
+	}
+
+	public bool IsFlightTrackActive()
+	{
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Invalid comparison between Unknown and I4
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Invalid comparison between Unknown and I4
+		if (((EntityComponent)this).Active && (int)CurrentSplineMoveType == 6)
+		{
+			SplineMoveParams? currentSplineMoveParamsInternal = CurrentSplineMoveParamsInternal;
+			if (currentSplineMoveParamsInternal != null)
+			{
+				USplineComponent? spline = currentSplineMoveParamsInternal.Spline;
+				if (((spline != null) ? new bool?(((UnrealObject)spline).IsValid()) : ((bool?)null)) == true && !SplineDirection.IsNearlyZero(9.999999747378752E-05))
+				{
+					UKuroCustomMovementBudClimbing? budClimbingExtension = GetBudClimbingExtension();
+					if (budClimbingExtension == null)
+					{
+						return false;
+					}
+					return (int)budClimbingExtension.GetPhase() == 7;
+				}
+			}
+		}
+		return false;
+	}
+
+	private void PositionAdjustFlightTrack(float timeKey, float deltaSeconds)
+	{
+		if (IsFlightTrackActive())
+		{
+			CharacterAnimationComponent? animComp = AnimComp;
+			if (animComp == null || !animComp.HasKuroRootMotion)
+			{
+				PositionAdjustCommon(timeKey, deltaSeconds);
+				return;
+			}
+		}
+		TargetLocation.DeepCopy(ActorComp.ActorLocationProxy);
+	}
+
+	private void UpdateFlightTrackHalfWidth()
+	{
+		SplineMoveParams currentSplineMoveParamsInternal = CurrentSplineMoveParamsInternal;
+		USplineComponent val = currentSplineMoveParamsInternal?.Spline;
+		if (currentSplineMoveParamsInternal != null && val != null)
+		{
+			float splineLength = val.GetSplineLength();
+			float num = ((splineLength > 0f) ? (val.GetDistanceAlongSplineAtSplineInputKey(SplineTimeKey) / splineLength) : 0f);
+			currentSplineMoveParamsInternal.UpdateFlightHalfWidth(MathUtils.Instance.Clamp(num, 0f, 1f));
+		}
+	}
+
+	private void InputAdjustFlightTrack()
+	{
+		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		UKuroCustomMovementBudClimbing budClimbingExtension = GetBudClimbingExtension();
+		if (budClimbingExtension != null && BudClimbingComp != null && IsFlightTrackActive())
+		{
+			Vector.VectorPlaneProject(BudClimbingComp.FloatingForward, SplineDirection, FlightForward);
+			if (!FlightForward.Normalize(9.99999993922529E-09))
+			{
+				budClimbingExtension.ClearFloatingGuide();
+				return;
+			}
+			FKuroBudClimbingFloatingParams floatingParams = budClimbingExtension.FloatingParams;
+			USplineComponent spline = CurrentSplineMoveParamsInternal.Spline;
+			float num = Math.Max(spline.GetSplineLength() - spline.GetDistanceAlongSplineAtSplineInputKey(SplineTimeKey), 0f);
+			float num2 = Math.Max(floatingParams.FlySpeed, 1f);
+			ActorComp.ActorLocationProxy.Subtraction(SplineLocation, FlightOffset);
+			float num3 = (float)FlightOffset.DotProduct(FlightForward);
+			float num4 = MathUtils.Instance.Clamp((0f - num3) * floatingParams.HeightPullRate, 0f - floatingParams.MaxHeightPullSpeed, floatingParams.MaxHeightPullSpeed) / num2;
+			FlightForward.Multiply((double)num4, TmpVector);
+			SplineDirection.Addition(TmpVector, FlightUp);
+			FlightUp.Normalize(9.99999993922529E-09);
+			MathUtils.Instance.LookRotationUpFirst(FlightForward, FlightUp, (object)TmpQuat);
+			FQuat val = TmpQuat.ToUeQuat();
+			budClimbingExtension.SetFloatingTarget(ref val, num);
+			FlightUp.CrossProduct(FlightForward, FlightRight);
+			SplineMoveParams currentSplineMoveParamsInternal = CurrentSplineMoveParamsInternal;
+			float num5 = (float)FlightOffset.DotProduct(FlightRight);
+			float valueOrDefault = (((EntityComponent)this).Entity.GetComponent<CharacterInputComponent>()?.QueryInputAxis(EInputAxis.MoveRight)).GetValueOrDefault();
+			float num6 = ((Math.Abs(valueOrDefault) > floatingParams.InputDeadZone) ? valueOrDefault : 0f);
+			float num7 = (currentSplineMoveParamsInternal.FlightInBand ? (num6 * (currentSplineMoveParamsInternal.FlightEndHalfWidth - currentSplineMoveParamsInternal.FlightStartHalfWidth) / Math.Max(spline.GetSplineLength(), 1f) * num2) : 0f);
+			float num8 = 1f / 60f / (0f - (float)Math.Log(1f - MathUtils.Instance.Clamp(floatingParams.RollSmoothRatio, 0.01f, 0.99f)));
+			float num9 = num2 * (float)Math.Sin(budClimbingExtension.GetFloatingRoll() * ((float)Math.PI / 180f));
+			float num10 = (num6 * currentSplineMoveParamsInternal.CurrentMaxOffset - num5 - (num9 - num7) * num8) * floatingParams.HeightPullRate + num7;
+			budClimbingExtension.SetFloatingInput((float)Math.Asin(MathUtils.Instance.Clamp(num10 / num2, -1f, 1f)) * 57.29578f / Math.Max(floatingParams.MaxRoll, 1f), num6 != 0f);
+		}
+	}
+
+	protected override void UpdateSplineLocationAndDirection()
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Invalid comparison between Unknown and I4
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		base.UpdateSplineLocationAndDirection();
+		if ((int)CurrentSplineMoveType == 6)
+		{
+			Quat splineQuat = SplineQuat;
+			FTransformDouble val = CurrentSplineMoveParamsInternal.Spline.D_GetTransformAtSplineInputKey(SplineTimeKey, (ESplineCoordinateSpace)1, false);
+			splineQuat.FromUeQuat(val.GetRotation());
+			UpdateFlightTrackHalfWidth();
 		}
 	}
 
 	private void PositionAdjustRacingTrack(float timeKey, float deltaSeconds)
 	{
 		TargetLocation.DeepCopy(ActorComp.ActorLocationProxy);
+		TargetRotation.DeepCopy(ActorComp.ActorQuatProxy);
 		RacingLeftRight(deltaSeconds);
 		if (!CheckAndLimitOnlyForwardMove() && LastSplineDirection.Normalize(9.99999993922529E-09))
 		{
 			CommonVelocityAdjusted();
 			AdjustTargetLocationRacingTrack();
 		}
-		LimitMaxMove();
-		MoveToTargetLocation(deltaSeconds);
+		LimitLocation();
+		MoveToTargetLocationAndRotation(deltaSeconds);
 	}
 
 	protected void PositionAdjustAirPassage(float timeKey, float deltaSeconds)
@@ -150,19 +311,19 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 			if (unifiedComp != null && unifiedComp.MoveState == ECharMoveState.Soar && !SplineDirection.Equals(Vector.ZeroVectorProxy, 9.999999747378752E-05))
 			{
 				TargetLocation.DeepCopy(ActorComp.ActorLocationProxy);
+				TargetRotation.DeepCopy(ActorComp.ActorQuatProxy);
 				CheckAndLimitOnlyForwardMove();
 				TargetLocation.Subtraction(SplineLocation, OffsetVector);
 				UpdateCrossSectionParamsAirPassage();
 				RotationAndVelocityAdjustAirPassage();
 				LimitCircleAxisMove();
-				MoveToTargetLocation(deltaSeconds);
+				MoveToTargetLocationAndRotation(deltaSeconds);
 			}
 		}
 	}
 
 	protected void RotationAndVelocityAdjustAirPassage()
 	{
-		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
 		SplineMoveParams? currentSplineMoveParamsInternal = CurrentSplineMoveParamsInternal;
 		CurveBase edgeLimitCurve = CurrentSplineMoveParamsInternal.EdgeLimitCurve;
 		float num = ((CurMaxWidth != 0f) ? edgeLimitCurve.GetCurrentValue((float)Math.Abs(LocalOffset.Y) / CurMaxWidth) : 1f);
@@ -194,15 +355,17 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 			double num9 = LerpAngle(num7, angleB, num);
 			double num10 = MathUtils.Instance.WrapAngle(num9 - num7);
 			TmpRotator.Set(0f, (float)num10, 0f);
-			ActorComp?.AddActorLocalRotation(TmpRotator.ToUeRotator(), "轨道模式修正", sweep: true);
 			TmpQuat1.RotateVector(CharActorComp.ActorVelocityProxy, TmpVector1);
 			TmpRotator.Quaternion(TmpQuat1);
 			TmpQuat1.RotateVector(TmpVector1, TmpVector);
 			TmpQuat.RotateVector(TmpVector, TmpVector1);
 			MoveComp?.SetForceSpeed((IVector)(object)TmpVector1);
+			TargetRotation.Multiply(TmpQuat1, TargetRotation);
 			if (DebugMode)
 			{
-				TmpQuat1.RotateVector(ActorComp.ActorForwardProxy, TmpVector1);
+				TmpQuat.Inverse(TmpQuat1);
+				TargetRotation.GetForwardVector(TmpVector1);
+				TmpQuat1.RotateVector(TmpVector1, TmpVector1);
 				TmpVector1.HeadingAngle();
 			}
 		}
@@ -229,7 +392,7 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 			double num16 = CharActorComp.ActorVelocityProxy.Size();
 			TmpRotator.Set((float)num15, 0f, 0f);
 			TmpRotator.Quaternion(TmpQuat);
-			ActorComp.ActorQuatProxy.Multiply(TmpQuat, TmpQuat1);
+			TargetRotation.Multiply(TmpQuat, TmpQuat1);
 			TmpQuat1.GetForwardVector(TmpVector1);
 			TmpVector1.MultiplyEqual(num16);
 			MoveComp.SetForceSpeed((IVector)(object)TmpVector1);
@@ -268,10 +431,7 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		double num2 = (double)(curLongLen * curLongLen) - (double)(curLongLen * curLongLen) * y * y / (double)(curShortLen * curShortLen);
 		CurMaxWidth = ((num <= 0.0) ? 0f : ((float)Math.Sqrt(num)));
 		CurMaxHeight = ((num2 <= 0.0) ? 0f : ((float)Math.Sqrt(num2)));
-		if (DebugMode)
-		{
-			DrawDebugInfo();
-		}
+		_ = DebugMode;
 	}
 
 	protected void LimitCircleAxisMove()
@@ -302,24 +462,34 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 
 	protected void DrawDebugInfo()
 	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		UKismetSystemLibrary.DrawDebugArrow((UObject)(object)ActorComp?.Owner, SplineLocation.ToUeVectorOld(), TargetLocation.ToUeVectorOld(), 10f, new FLinearColor(0f, 0f, 1f, 1f), 1f, 5f);
-		LocalQuat.GetRightVector(TmpVector);
-		TmpVector.MultiplyEqual((double)CurShortLen);
-		TmpVector.AdditionEqual(SplineLocation);
-		UKismetSystemLibrary.DrawDebugArrow((UObject)(object)ActorComp?.Owner, SplineLocation.ToUeVectorOld(), TmpVector.ToUeVectorOld(), 10f, new FLinearColor(1f, 0f, 0f, 1f), 1f, 5f);
-		LocalQuat.GetUpVector(TmpVector);
-		TmpVector.MultiplyEqual((double)CurLongLen);
-		TmpVector.AdditionEqual(SplineLocation);
-		UKismetSystemLibrary.DrawDebugArrow((UObject)(object)ActorComp?.Owner, SplineLocation.ToUeVectorOld(), TmpVector.ToUeVectorOld(), 10f, new FLinearColor(0f, 1f, 0f, 1f), 1f, 5f);
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		USplineComponent val = CurrentSplineMoveParamsInternal?.Spline;
+		if (val != null)
+		{
+			float distanceAlongSplineAtSplineInputKey = val.GetDistanceAlongSplineAtSplineInputKey(SplineTimeKey);
+			Vector tmpVector = TmpVector1;
+			FVectorDouble val2 = val.D_GetLocationAtDistanceAlongSpline(distanceAlongSplineAtSplineInputKey + 500f, (ESplineCoordinateSpace)1);
+			tmpVector.FromUeVector(ref val2);
+			UKismetSystemLibrary.D_DrawDebugLine((UObject)(object)ActorComp?.Owner, SplineLocation.ToUeVector(false), TmpVector1.ToUeVector(false), new FLinearColor(1f, 0f, 1f, 1f), 0f, 5f);
+			Vector tmpVector2 = TmpVector;
+			FVector upVectorAtSplineInputKey = val.GetUpVectorAtSplineInputKey(SplineTimeKey, (ESplineCoordinateSpace)1);
+			val2 = FVectorDouble.op_Implicit(ref upVectorAtSplineInputKey);
+			tmpVector2.DeepCopy(ref val2);
+			TmpVector.MultiplyEqual(100.0);
+			TmpVector.AdditionEqual(SplineLocation);
+			UKismetSystemLibrary.D_DrawDebugArrow((UObject)(object)ActorComp?.Owner, SplineLocation.ToUeVector(false), TmpVector.ToUeVector(false), 10f, new FLinearColor(0f, 1f, 0f, 1f), 0f, 5f);
+		}
 	}
 
 	protected bool IsInEllipseRange(double x, double y, double a, double b)
@@ -331,21 +501,28 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		return x * x / (a * a) + y * y / (b * b) <= 1.0;
 	}
 
-	protected override void PositionAdjustCommon(float timeKey, float deltaSeconds)
+	protected void PositionAdjustPathLineOrSlideTrack(float timeKey, float deltaSeconds)
 	{
 		TargetLocation.DeepCopy(ActorComp.ActorLocationProxy);
+		TargetRotation.DeepCopy(ActorComp.ActorQuatProxy);
 		if (!CheckAndLimitOnlyForwardMove() && LastSplineDirection.Normalize(9.99999993922529E-09))
 		{
 			CommonVelocityAdjusted();
 		}
-		LimitMaxMove();
-		MoveToTargetLocation(deltaSeconds);
+		LimitLocation();
+		MoveToTargetLocationAndRotation(deltaSeconds);
 	}
 
-	protected override void MoveToTargetLocation(float deltaSeconds)
+	protected override void MoveToTargetLocationAndRotation(float deltaSeconds)
 	{
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		if (!(Vector.DistSquared(ActorComp.ActorLocationProxy, TargetLocation) <= 1E-08))
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = Vector.DistSquared(ActorComp.ActorLocationProxy, TargetLocation) > 1E-08;
+		if (!TargetRotation.Equals(ActorComp.ActorQuatProxy, 0.0001f))
+		{
+			ActorComp.SetActorRotation(TargetRotation.Rotator(TmpRotator).ToUeRotator(), "样条移动", sweep: false);
+		}
+		if (flag)
 		{
 			if (MoveComp == null)
 			{
@@ -427,18 +604,33 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 	protected override void InputAdjust()
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Invalid comparison between Unknown and I4
-		if (CharActorComp != null && (int)CurrentSplineMoveType != 3)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Invalid comparison between Unknown and I4
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Invalid comparison between Unknown and I4
+		if (CharActorComp == null)
 		{
-			CharacterUnifiedStateComponent? unifiedComp = UnifiedComp;
-			if (unifiedComp != null && unifiedComp.PositionState == ECharPositionState.Climb)
-			{
-				InputAdjustClimbState();
-			}
-			else
-			{
-				InputAdjustWithSplineType(CharActorComp.InputDirectProxy);
-			}
+			return;
+		}
+		ESplineMovePattern currentSplineMoveType = CurrentSplineMoveType;
+		if ((int)currentSplineMoveType == 3)
+		{
+			return;
+		}
+		if ((int)currentSplineMoveType == 6)
+		{
+			InputAdjustFlightTrack();
+			return;
+		}
+		CharacterUnifiedStateComponent? unifiedComp = UnifiedComp;
+		if (unifiedComp != null && unifiedComp.PositionState == ECharPositionState.Climb)
+		{
+			InputAdjustClimbState();
+		}
+		else
+		{
+			InputAdjustWithSplineType(CharActorComp.InputDirectProxy);
 		}
 	}
 
@@ -723,14 +915,19 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		buffer[0] = ("Spline Id", id);
 		buffer[1] = ("Actor", ActorComp.Owner);
 		buffer[2] = ("StackCount", SplineStack.Count);
-		instance.Info((ELogModule)83, (ELogAuthor)6, "StartSplineMove", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)6, "StartSplineMove", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public override bool IsPlannerMove()
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Invalid comparison between Unknown and I4
-		if ((int)CurrentSplineMoveType == 3)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Invalid comparison between Unknown and I4
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Invalid comparison between Unknown and I4
+		ESplineMovePattern currentSplineMoveType = CurrentSplineMoveType;
+		if ((int)currentSplineMoveType == 3 || (int)currentSplineMoveType == 6)
 		{
 			return false;
 		}
@@ -802,6 +999,11 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 	{
 		base.OnSplineMoveDisable();
 		ResetSplineMoveDaConfig();
+		UKuroCustomMovementBudClimbing? budClimbingExtension = GetBudClimbingExtension();
+		if (budClimbingExtension != null)
+		{
+			budClimbingExtension.ClearFloatingGuide();
+		}
 	}
 
 	protected override void OnSelectNextSplineMoveEnd()
@@ -813,6 +1015,11 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		}
 		((EntityComponent)this).Entity.GetComponent<RoleGaitComponent>()?.SetDisableStopAnim(CurrentSplineMoveParams?.IsDisableStopAnim ?? false);
 		((EntityComponent)this).Entity.GetComponent<CharacterClimbComponent>()?.SetIsAllowEarlyExitClimb(CurrentSplineMoveParams?.IsAllowEarlyExitClimb ?? false);
+		UKuroCustomMovementBudClimbing? budClimbingExtension = GetBudClimbingExtension();
+		if (budClimbingExtension != null)
+		{
+			budClimbingExtension.ClearFloatingGuide();
+		}
 		base.OnSelectNextSplineMoveEnd();
 	}
 
@@ -836,7 +1043,7 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("LastEntity", ((ObjectBase)oldEntity).Id);
 		buffer[1] = ("CurEntity", ((ObjectBase)((EntityComponent)this).Entity).Id);
-		instance.Info((ELogModule)83, (ELogAuthor)51, "[CharacterSplineMoveComp] 轨道模式继承", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)51, "[CharacterSplineMoveComp] 轨道模式继承", (ReadOnlySpan<(string, object)>)buffer);
 		InheritThisFrame = true;
 		foreach (int item in component.SplineStack)
 		{
@@ -919,7 +1126,31 @@ public class CharacterSplineMoveComponent : BaseSplineMoveComponent, IStaticVari
 		{
 			return false;
 		}
+		if (characterSplineMoveComponent.BudClimbingComp == null)
+		{
+			BudClimbingComp = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BudClimbingComp), "BudClimbingComp"))
+		{
+			return false;
+		}
 		if (characterSplineMoveComponent.PathLineInputDirection != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PathLineInputDirection), "PathLineInputDirection"))
+		{
+			return false;
+		}
+		if (characterSplineMoveComponent.FlightOffset != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FlightOffset), "FlightOffset"))
+		{
+			return false;
+		}
+		if (characterSplineMoveComponent.FlightForward != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FlightForward), "FlightForward"))
+		{
+			return false;
+		}
+		if (characterSplineMoveComponent.FlightUp != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FlightUp), "FlightUp"))
+		{
+			return false;
+		}
+		if (characterSplineMoveComponent.FlightRight != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FlightRight), "FlightRight"))
 		{
 			return false;
 		}

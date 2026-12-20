@@ -35,7 +35,7 @@ public class ActivityBlackCoastData : ActivityBaseData
 			BlackCoastProgressRewardData progressRewardDataById = GetProgressRewardDataById(activeRewardedId);
 			if (progressRewardDataById == null)
 			{
-				Log.Instance.Warn((ELogModule)199, (ELogAuthor)38, "[BlackCoastActivity] 奖励Id不存在", new ReadOnlySpan<(string, object)>(("RewardId", (object)activeRewardedId)));
+				Log.Instance.Warn((ELogModule)202, (ELogAuthor)38, "[BlackCoastActivity] 奖励Id不存在", new ReadOnlySpan<(string, object)>(("RewardId", (object)activeRewardedId)));
 			}
 			else
 			{
@@ -201,7 +201,7 @@ public class ActivityBlackCoastData : ActivityBaseData
 			Stages.TryGetValue(stageInfo.Id, out BlackCoastStageInfo value);
 			if (value == null)
 			{
-				Log.Instance.Warn((ELogModule)199, (ELogAuthor)38, "[BlackCoastActivity] 活动Stage不存在", new ReadOnlySpan<(string, object)>(("Id", (object)stageInfo.Id)));
+				Log.Instance.Warn((ELogModule)202, (ELogAuthor)38, "[BlackCoastActivity] 活动Stage不存在", new ReadOnlySpan<(string, object)>(("Id", (object)stageInfo.Id)));
 			}
 			else
 			{

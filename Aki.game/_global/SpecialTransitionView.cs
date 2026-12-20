@@ -231,7 +231,7 @@ public class SpecialTransitionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					specialTransitionView.ChildSpineView = new ChildSpineView();
 					goto IL_012d;
 				}
-				Log.Instance.Error((ELogModule)124, (ELogAuthor)88, "SpecialTransitionView LoadSpine 配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+				Log.Instance.Error((ELogModule)127, (ELogAuthor)88, "SpecialTransitionView LoadSpine 配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 				goto end_IL_000e;
 				IL_012d:
 				try
@@ -262,11 +262,11 @@ public class SpecialTransitionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					if (ex != null)
 					{
 						Exception ex2 = ex;
-						Log.Instance.ErrorWithStack((ELogModule)124, (ELogAuthor)88, "SpecialTransitionView LoadSpine 异常", ex2, new ReadOnlySpan<(string, object)>(("error", (object)ex2.Message)));
+						Log.Instance.ErrorWithStack((ELogModule)127, (ELogAuthor)88, "SpecialTransitionView LoadSpine 异常", ex2, new ReadOnlySpan<(string, object)>(("error", (object)ex2.Message)));
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)124, (ELogAuthor)88, "SpecialTransitionView LoadSpine 异常", new ReadOnlySpan<(string, object)>(("error", (object)ex)));
+						Log.Instance.Error((ELogModule)127, (ELogAuthor)88, "SpecialTransitionView LoadSpine 异常", new ReadOnlySpan<(string, object)>(("error", (object)ex)));
 					}
 				}
 				specialTransitionView.ChildSpineView.PlaySpineAnimation(_003CanimationName_003E5__2, isLoop);

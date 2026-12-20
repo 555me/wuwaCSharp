@@ -26,7 +26,7 @@ public class GuideTipsView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeHideAsync_003Ed__13 : IAsyncStateMachine
+	private struct _003COnBeforeHideAsync_003Ed__14 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -73,7 +73,7 @@ public class GuideTipsView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__13>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__14>(ref val, ref this);
 						return;
 					}
 					goto IL_00ce;
@@ -116,7 +116,9 @@ public class GuideTipsView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 
 	private GuideCountDownItem? CountDownItem;
 
-	private bool IsBattleViewReady = true;
+	private bool IsTipsViewReady = true;
+
+	private bool IsDiceGameGuide;
 
 	private FInputModeReply? InputModeReply;
 
@@ -170,9 +172,10 @@ public class GuideTipsView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 	protected override void OnBeforeGuideBaseViewCreate()
 	{
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		Config = (GuideTips)GuideStepInfo.ViewData.ViewConf;
+		IsDiceGameGuide = UiManager.Instance.IsViewOpen(EUiViewName.DiceGameBattleMainView);
 		GuideTips value = Config.Value;
 		List<string> list = new List<string>(value.InputEnumsIter());
 		BindInput(list, list, ProcessInput);
@@ -224,28 +227,37 @@ public class GuideTipsView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 		BindInput(rawInputEnums, new List<string>(value.InputEnumsIter()), ProcessInput);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__13))]
+	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__14))]
 	protected override UniTask OnBeforeHideAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeHideAsync_003Ed__13 obj = default;
+		_003COnBeforeHideAsync_003Ed__14 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__14>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnGuideBaseViewTick(float delta)
 	{
-		bool flag = IsAllowedViewShow() && BattleUiModel.Instance.ChildViewData.GetChildVisible(EBattleUiChild.GuideTipsView) && !HasConflictView();
-		if (!IsBusy && flag != IsBattleViewReady)
+		bool flag = ((!IsDiceGameGuide) ? (IsAllowedViewShow() && BattleUiModel.Instance.ChildViewData.GetChildVisible(EBattleUiChild.GuideTipsView) && !HasConflictView()) : (UiManager.Instance.IsViewShow(EUiViewName.DiceGameBattleMainView) && !HasDiceGameConflictView() && !HasConflictView()));
+		if (!IsBusy && flag != IsTipsViewReady)
 		{
-			IsBattleViewReady = flag;
+			IsTipsViewReady = flag;
 			SetActive(flag);
 		}
+	}
+
+	private bool HasDiceGameConflictView()
+	{
+		if (!UiManager.Instance.IsViewShow(EUiViewName.DiceGameTipsView) && !UiManager.Instance.IsViewShow(EUiViewName.DiceGameRulesView) && !UiManager.Instance.IsViewShow(EUiViewName.DiceGameResultView) && !UiManager.Instance.IsViewShow(EUiViewName.DiceGameSettlementView))
+		{
+			return UiManager.Instance.IsViewShow(EUiViewName.DiceGameRewardSettlementView);
+		}
+		return true;
 	}
 
 	protected override void OnAfterPlayStartSequence()

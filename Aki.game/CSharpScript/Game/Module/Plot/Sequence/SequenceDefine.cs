@@ -46,6 +46,9 @@ public class SequenceDefine
 	public static FName MOTOR_TAG = new FName("Motor");
 
 	[StaticVariableRuleIgnore]
+	public static FName MECHA_TAG = new FName("Mecha");
+
+	[StaticVariableRuleIgnore]
 	public static FName DEFAULT_SEQ_SLOT = new FName("KuroSequenceSlot");
 
 	public const int MALE_SEQ_MODEL_ID = 110004;
@@ -94,5 +97,7 @@ public class SequenceDefine
 		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

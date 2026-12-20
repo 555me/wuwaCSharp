@@ -63,7 +63,7 @@ public class SurvivorsRogueCountDownTipsPanel : SurvivorsRogueTipsPanelBase
 		{
 			if (artTextData == null || !((UnrealObject)artTextData).IsValid())
 			{
-				Log.Instance.Error((ELogModule)206, (ELogAuthor)80, "SurvivorsRogueCountDownTipsPanel找不到artTextData: TextData_NumB1", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)209, (ELogAuthor)80, "SurvivorsRogueCountDownTipsPanel找不到artTextData: TextData_NumB1", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

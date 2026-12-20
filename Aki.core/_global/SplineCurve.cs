@@ -607,7 +607,7 @@ public class SplineCurve
 		{
 			if (Position[k - 1].InVal >= Position[k].InVal)
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove曲线初始化异常,Position.Points的InVal非严格递增", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove曲线初始化异常,Position.Points的InVal非严格递增", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 		}
@@ -823,12 +823,19 @@ public class SplineCurve
 		return GetPointIndexForInputValue(Position, input);
 	}
 
-	private void GetTransformAtSplineInput(float input, ESplineCoordinateSpace type, Transform outTrans)
+	private void GetTransformAtSplineInput(float input, ESplineCoordinateSpace type, Transform outTrans, bool useScale = true)
 	{
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Invalid comparison between Unknown and I4
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Invalid comparison between Unknown and I4
 		GetLocationAtSplineInputKey(input, (ESplineCoordinateSpace)0, CacheVector);
-		GetScaleAtSplineInput(input, (ESplineCoordinateSpace)0, CacheVector2);
+		if (useScale)
+		{
+			GetScaleAtSplineInputKey(input, CacheVector2);
+		}
+		else
+		{
+			CacheVector2.DeepCopy(Vector.OneVectorProxy);
+		}
 		GetQuaternionAtSplineInput(input, (ESplineCoordinateSpace)0, CacheQuat);
 		TmpTransform.SetLocation((IVector)(object)CacheVector);
 		TmpTransform.SetRotation((IQuat)(object)CacheQuat);
@@ -836,6 +843,10 @@ public class SplineCurve
 		if ((int)type == 1)
 		{
 			TmpTransform.ComposeTransforms(SplineTransform, outTrans);
+		}
+		else
+		{
+			outTrans.Set((IVector)(object)TmpTransform.GetLocation(), (IQuat)(object)TmpTransform.GetRotation(), (IVector)(object)TmpTransform.GetScale3D());
 		}
 	}
 
@@ -925,7 +936,7 @@ public class SplineCurve
 			buffer[2] = ("SplineLoc", SplineTransform.GetLocation());
 			buffer[3] = ("SplineStartLoc", vector);
 			buffer[4] = ("SplineEndLoc", vector2);
-			instance.Error((ELogModule)83, (ELogAuthor)40, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)40, "SplineCurve.GetDirectionAtSplineInputKey计算归一异常，请检查样条Tangent是否有异常", buffer);
 		}
 	}
 
@@ -934,24 +945,6 @@ public class SplineCurve
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0011: Invalid comparison between Unknown and I4
 		InterpVectorEval(Position, input, outVec);
-		if ((int)type == 1)
-		{
-			SplineTransform.TransformPosition(outVec, outVec);
-		}
-	}
-
-	private void GetScaleAtSplineInput(float input, ESplineCoordinateSpace type, Vector outVec)
-	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Invalid comparison between Unknown and I4
-		if (Scale != null)
-		{
-			InterpVectorEval(Scale, input, outVec);
-		}
-		else
-		{
-			outVec.DeepCopy(Vector.OneVectorProxy);
-		}
 		if ((int)type == 1)
 		{
 			SplineTransform.TransformPosition(outVec, outVec);
@@ -982,10 +975,13 @@ public class SplineCurve
 
 	private void GetQuaternionAtSplineInput(float input, ESplineCoordinateSpace type, Quat outQuat)
 	{
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Invalid comparison between Unknown and I4
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Invalid comparison between Unknown and I4
 		InterpVectorEvalDerivative(Position, input, CacheVector3);
-		CacheVector3.GetSafeNormal(CacheVector3);
+		if (!CacheVector3.Normalize())
+		{
+			CacheVector3.DeepCopy(Vector.ForwardVectorProxy);
+		}
 		if (Rotation == null)
 		{
 			SplineTransform.GetRotation().Inverse(TmpQuat2);
@@ -997,6 +993,10 @@ public class SplineCurve
 			TmpQuat5.Normalize();
 			TmpVector.DeepCopy(Vector.UpVectorProxy);
 			TmpQuat5.RotateVector(TmpVector, TmpVector);
+		}
+		if (!TmpVector.Normalize() || Math.Abs(CacheVector3.DotProduct(TmpVector)) > 0.999999)
+		{
+			TmpVector.DeepCopy((Math.Abs(CacheVector3.Z) < 0.999) ? Vector.UpVectorProxy : Vector.RightVectorProxy);
 		}
 		MathUtils.Instance.LookRotationForwardFirst(CacheVector3, TmpVector, outQuat);
 		if ((int)type == 1)
@@ -1045,7 +1045,7 @@ public class SplineCurve
 			float num3 = (input - interpCurvePointQuat.InVal) / num2;
 			if (num3 < 0f || num3 > 1f)
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			if (interpCurvePointQuat.InterpMode == EInterpCurveMode.Linear)
@@ -1102,7 +1102,7 @@ public class SplineCurve
 			float num3 = (input - interpCurvePointVector.InVal) / num2;
 			if (num3 < 0f || num3 > 1f)
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			if (interpCurvePointVector.InterpMode == EInterpCurveMode.Linear)
@@ -1152,7 +1152,7 @@ public class SplineCurve
 			float num3 = (input - interpCurvePointNumber.InVal) / num2;
 			if (num3 < 0f || num3 > 1f)
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常", default(ReadOnlySpan<(string, object)>));
 				return def;
 			}
 			if (interpCurvePointNumber.InterpMode == EInterpCurveMode.Linear)
@@ -1205,7 +1205,7 @@ public class SplineCurve
 			float num3 = (input - interpCurvePointVector.InVal) / num2;
 			if (num3 < 0f || num3 > 1f)
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InterpVectorEvalDerivative计算Alpha异常", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			TmpVector.DeepCopy(interpCurvePointVector.OutVal);
@@ -1219,7 +1219,7 @@ public class SplineCurve
 		}
 		else
 		{
-			outVec.DeepCopy(curve[pointIndexForInputValue].OutVal);
+			outVec.DeepCopy(Vector.ZeroVectorProxy);
 		}
 	}
 
@@ -1313,37 +1313,246 @@ public class SplineCurve
 		return num2;
 	}
 
+	public int GetNumberOfSplinePoints()
+	{
+		return Position.Count;
+	}
+
+	public int GetNumberOfSplineSegments()
+	{
+		return Math.Max(0, Position.Count - 1);
+	}
+
+	public void GetTangentAtSplineInputKey(float input, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Invalid comparison between Unknown and I4
+		InterpVectorEvalDerivative(Position, input, outVec);
+		if ((int)type == 1)
+		{
+			SplineTransform.TransformVector(outVec, outVec);
+		}
+	}
+
+	public void GetTangentAtDistanceAlongSpline(float distance, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetTangentAtSplineInputKey(GetInputKeyAtDistanceAlongSpline(distance), type, outVec);
+	}
+
+	public void GetTangentAtSplinePoint(int index, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		GetLeaveTangentAtSplinePoint(index, type, outVec);
+	}
+
+	public void GetArriveTangentAtSplinePoint(int index, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Invalid comparison between Unknown and I4
+		outVec.DeepCopy(Position[index].ArriveTangent);
+		if ((int)type == 1)
+		{
+			SplineTransform.TransformVector(outVec, outVec);
+		}
+	}
+
+	public void GetLeaveTangentAtSplinePoint(int index, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Invalid comparison between Unknown and I4
+		outVec.DeepCopy(Position[index].LeaveTangent);
+		if ((int)type == 1)
+		{
+			SplineTransform.TransformVector(outVec, outVec);
+		}
+	}
+
+	public void GetQuaternionAtSplineInputKey(float input, ESplineCoordinateSpace type, Quat outQuat)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		GetQuaternionAtSplineInput(input, type, outQuat);
+	}
+
+	public void GetQuaternionAtSplinePoint(int index, ESplineCoordinateSpace type, Quat outQuat)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		GetQuaternionAtSplineInputKey(Position[index].InVal, type, outQuat);
+	}
+
+	public void GetRotationAtSplinePoint(int index, ESplineCoordinateSpace type, Rotator outRotator)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		GetRotationAtSplineInputKey(Position[index].InVal, type, outRotator);
+	}
+
+	public void GetUpVectorAtSplineInputKey(float input, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		GetQuaternionAtSplineInput(input, type, TmpQuat6);
+		TmpQuat6.RotateVector(Vector.UpVectorProxy, outVec);
+	}
+
+	public void GetUpVectorAtDistanceAlongSpline(float distance, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetUpVectorAtSplineInputKey(GetInputKeyAtDistanceAlongSpline(distance), type, outVec);
+	}
+
+	public void GetUpVectorAtSplinePoint(int index, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		GetUpVectorAtSplineInputKey(Position[index].InVal, type, outVec);
+	}
+
+	public void GetRightVectorAtSplineInputKey(float input, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		GetQuaternionAtSplineInput(input, type, TmpQuat6);
+		TmpQuat6.RotateVector(Vector.RightVectorProxy, outVec);
+	}
+
+	public void GetRightVectorAtDistanceAlongSpline(float distance, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetRightVectorAtSplineInputKey(GetInputKeyAtDistanceAlongSpline(distance), type, outVec);
+	}
+
+	public void GetRightVectorAtSplinePoint(int index, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		GetRightVectorAtSplineInputKey(Position[index].InVal, type, outVec);
+	}
+
+	public void GetScaleAtSplineInputKey(float input, Vector outVec)
+	{
+		if (Scale != null)
+		{
+			InterpVectorEval(Scale, input, outVec, Vector.OneVectorProxy);
+		}
+		else
+		{
+			outVec.DeepCopy(Vector.OneVectorProxy);
+		}
+	}
+
+	public void GetScaleAtDistanceAlongSpline(float distance, Vector outVec)
+	{
+		GetScaleAtSplineInputKey(GetInputKeyAtDistanceAlongSpline(distance), outVec);
+	}
+
+	public void GetScaleAtSplinePoint(int index, Vector outVec)
+	{
+		GetScaleAtSplineInputKey(Position[index].InVal, outVec);
+	}
+
+	public void GetTransformAtSplineInputKey(float input, ESplineCoordinateSpace type, Transform outTrans, bool useScale = false)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		GetTransformAtSplineInput(input, type, outTrans, useScale);
+	}
+
+	public void GetTransformAtSplinePoint(int index, ESplineCoordinateSpace type, Transform outTrans, bool useScale = false)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		GetTransformAtSplineInputKey(Position[index].InVal, type, outTrans, useScale);
+	}
+
+	public void GetTransformAtDistanceAlongSpline(float distance, ESplineCoordinateSpace type, Transform outTrans, bool useScale)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetTransformAtSplineInputKey(GetInputKeyAtDistanceAlongSpline(distance), type, outTrans, useScale);
+	}
+
+	public float FindDistanceAlongSplineClosestToWorldLocation(Vector worldLocation)
+	{
+		return GetDistanceAlongSplineAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation));
+	}
+
+	public void FindLocationClosestToWorldLocation(Vector worldLocation, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetLocationAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), type, outVec);
+	}
+
+	public void FindTangentClosestToWorldLocation(Vector worldLocation, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetTangentAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), type, outVec);
+	}
+
+	public void FindDirectionClosestToWorldLocation(Vector worldLocation, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetDirectionAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), type, outVec);
+	}
+
+	public void FindQuaternionClosestToWorldLocation(Vector worldLocation, ESplineCoordinateSpace type, Quat outQuat)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetQuaternionAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), type, outQuat);
+	}
+
+	public void FindRotationClosestToWorldLocation(Vector worldLocation, ESplineCoordinateSpace type, Rotator outRotator)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetRotationAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), type, outRotator);
+	}
+
+	public void FindUpVectorClosestToWorldLocation(Vector worldLocation, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetUpVectorAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), type, outVec);
+	}
+
+	public void FindRightVectorClosestToWorldLocation(Vector worldLocation, ESplineCoordinateSpace type, Vector outVec)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetRightVectorAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), type, outVec);
+	}
+
+	public void FindScaleClosestToWorldLocation(Vector worldLocation, Vector outVec)
+	{
+		GetScaleAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), outVec);
+	}
+
+	public void FindTransformClosestToWorldLocation(Vector worldLocation, ESplineCoordinateSpace type, Transform outTrans, bool useScale = false)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		GetTransformAtSplineInputKey(FindInputKeyClosestToWorldLocation(worldLocation), type, outTrans, useScale);
+	}
+
 	public float FindInputKeyClosestToWorldLocation(Vector worldLocation)
 	{
 		SplineTransform.InverseTransformPosition(worldLocation, CacheVector);
 		float outDistanceSq;
 		float outSegment;
-		return InterpVectorInaccurateFindNearest(CurvesPosition.ToArray(), CacheVector, out outDistanceSq, out outSegment);
+		return InterpVectorInaccurateFindNearest(CurvesPosition, CacheVector, out outDistanceSq, out outSegment);
 	}
 
-	private float InterpVectorInaccurateFindNearest(InterpCurvePointVector[] curve, Vector pointInSpace, out float outDistanceSq, out float outSegment)
+	private float InterpVectorInaccurateFindNearest(IReadOnlyList<InterpCurvePointVector> curve, Vector pointInSpace, out float outDistanceSq, out float outSegment)
 	{
-		int num = curve.Length;
-		int num2 = num - 1;
-		if (num > 1)
+		int count = curve.Count;
+		int num = count - 1;
+		if (count > 1)
 		{
 			float result = InterpVectorInaccurateFindNearestOnSegment(curve, pointInSpace, 0, out var outSquaredDistance);
-			float num3 = 0f;
-			for (int i = 1; i < num2; i++)
+			float num2 = 0f;
+			for (int i = 1; i < num; i++)
 			{
-				float num4 = InterpVectorInaccurateFindNearestOnSegment(curve, pointInSpace, i, out var outSquaredDistance2);
+				float num3 = InterpVectorInaccurateFindNearestOnSegment(curve, pointInSpace, i, out var outSquaredDistance2);
 				if (outSquaredDistance2 < outSquaredDistance)
 				{
 					outSquaredDistance = outSquaredDistance2;
-					result = num4;
-					num3 = i;
+					result = num3;
+					num2 = i;
 				}
 			}
 			outDistanceSq = outSquaredDistance;
-			outSegment = num3;
+			outSegment = num2;
 			return result;
 		}
-		if (num == 1)
+		if (count == 1)
 		{
 			outDistanceSq = (float)Vector.DistSquared(pointInSpace, curve[0].OutVal);
 			outSegment = 0f;
@@ -1356,84 +1565,108 @@ public class SplineCurve
 
 	public float InterpVectorInaccurateFindNearestOnSegment(InterpCurvePointVector[] curve, Vector pointInSpace, int ptIdx, out float outSquaredDistance)
 	{
-		int num = curve.Length - 1;
-		int num2 = ptIdx + 1;
+		return InterpVectorInaccurateFindNearestOnSegment((IReadOnlyList<InterpCurvePointVector>)curve, pointInSpace, ptIdx, out outSquaredDistance);
+	}
+
+	public float InterpVectorInaccurateFindNearestOnSegment(IReadOnlyList<InterpCurvePointVector> curve, Vector pointInSpace, int ptIdx, out float outSquaredDistance)
+	{
+		int num = curve.Count - 1;
+		int index = ptIdx + 1;
 		if (ptIdx < 0 || ptIdx >= num)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)40, "SplineCurve.InterpVectorInaccurateFindNearestOnSegment检查ptIdx异常", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)40, "SplineCurve.InterpVectorInaccurateFindNearestOnSegment检查ptIdx异常", default(ReadOnlySpan<(string, object)>));
 			outSquaredDistance = float.MaxValue;
 			return 0f;
 		}
-		float inVal = curve[num2].InVal;
+		float inVal = curve[index].InVal;
 		if (EInterpCurveMode.Constant == curve[ptIdx].InterpMode)
 		{
-			double num3 = Vector.DistSquared(curve[ptIdx].OutVal, pointInSpace);
-			double num4 = Vector.DistSquared(curve[num2].OutVal, pointInSpace);
-			if (num3 < num4)
+			double num2 = Vector.DistSquared(curve[ptIdx].OutVal, pointInSpace);
+			double num3 = Vector.DistSquared(curve[index].OutVal, pointInSpace);
+			if (num2 < num3)
 			{
-				outSquaredDistance = (float)num3;
+				outSquaredDistance = (float)num2;
 				return curve[ptIdx].InVal;
 			}
-			outSquaredDistance = (float)num4;
+			outSquaredDistance = (float)num3;
 			return inVal;
 		}
-		float num5 = inVal - curve[ptIdx].InVal;
+		float num4 = inVal - curve[ptIdx].InVal;
 		if (curve[ptIdx].InterpMode == EInterpCurveMode.Linear)
 		{
 			curve[ptIdx].OutVal.Subtraction(pointInSpace, TmpVector);
-			curve[num2].OutVal.Subtraction(curve[ptIdx].OutVal, TmpVector2);
-			float num6 = (float)TmpVector.DotProduct(TmpVector2);
-			float num7 = (float)Vector.DistSquared(curve[num2].OutVal, curve[ptIdx].OutVal);
-			float num8 = MathUtils.Instance.Clamp((0f - num6) / num7, 0f, 1f);
-			Vector.Lerp(curve[ptIdx].OutVal, curve[num2].OutVal, num8, TmpVector);
+			curve[index].OutVal.Subtraction(curve[ptIdx].OutVal, TmpVector2);
+			float num5 = (float)TmpVector.DotProduct(TmpVector2);
+			float num6 = (float)Vector.DistSquared(curve[index].OutVal, curve[ptIdx].OutVal);
+			if (num6 <= 0f)
+			{
+				outSquaredDistance = (float)Vector.DistSquared(curve[ptIdx].OutVal, pointInSpace);
+				return curve[ptIdx].InVal;
+			}
+			float num7 = MathUtils.Instance.Clamp((0f - num5) / num6, 0f, 1f);
+			Vector.Lerp(curve[ptIdx].OutVal, curve[index].OutVal, num7, TmpVector);
 			outSquaredDistance = (float)Vector.DistSquared(TmpVector, pointInSpace);
-			return num8 * num5 + curve[ptIdx].InVal;
+			return num7 * num4 + curve[ptIdx].InVal;
 		}
-		float[] array = new float[3] { 0f, 0.5f, 1f };
-		Vector[] array2 = new Vector[3]
-		{
-			curve[ptIdx].OutVal,
-			TmpVector,
-			curve[num2].OutVal
-		};
 		Vector tmpVector = TmpVector2;
-		curve[ptIdx].LeaveTangent.Multiply(num5, tmpVector);
+		curve[ptIdx].LeaveTangent.Multiply(num4, tmpVector);
 		Vector tmpVector2 = TmpVector3;
-		curve[num2].ArriveTangent.Multiply(num5, tmpVector2);
-		Vector.LerpCubic(curve[ptIdx].OutVal, tmpVector, curve[num2].OutVal, tmpVector2, array[1], TmpVector);
-		float[] array3 = new float[3];
+		curve[index].ArriveTangent.Multiply(num4, tmpVector2);
+		float num8 = 0f;
+		float num9 = (float)Vector.DistSquared(curve[ptIdx].OutVal, pointInSpace);
+		float num10 = (float)Vector.DistSquared(curve[index].OutVal, pointInSpace);
+		if (num10 < num9)
+		{
+			num8 = 1f;
+			num9 = num10;
+		}
 		for (int i = 0; i < 3; i++)
 		{
+			float num11 = (float)i * 0.5f;
 			Vector tmpVector3 = TmpVector4;
-			tmpVector3.DeepCopy(array2[i]);
-			float num9 = 1f;
+			switch (i)
+			{
+			case 0:
+				tmpVector3.DeepCopy(curve[ptIdx].OutVal);
+				break;
+			case 2:
+				tmpVector3.DeepCopy(curve[index].OutVal);
+				break;
+			default:
+				Vector.LerpCubic(curve[ptIdx].OutVal, tmpVector, curve[index].OutVal, tmpVector2, num11, tmpVector3);
+				break;
+			}
+			float num12 = 1f;
 			for (int j = 0; j < 3; j++)
 			{
 				Vector tmpVector4 = TmpVector5;
-				Vector.LerpCubicDerivative(curve[ptIdx].OutVal, tmpVector, curve[num2].OutVal, tmpVector2, array[i], tmpVector4);
+				Vector.LerpCubicDerivative(curve[ptIdx].OutVal, tmpVector, curve[index].OutVal, tmpVector2, num11, tmpVector4);
+				double num13 = tmpVector4.SizeSquared();
+				if (num13 <= 0.0)
+				{
+					break;
+				}
 				Vector tmpVector5 = TmpVector6;
 				pointInSpace.Subtraction(tmpVector3, tmpVector5);
-				float currentValue = (float)(tmpVector4.DotProduct(tmpVector5) / tmpVector4.SizeSquared());
-				currentValue = MathUtils.Instance.Clamp(currentValue, (0f - num9) * 0.75f, num9 * 0.75f);
-				array[i] += currentValue;
-				array[i] = MathUtils.Instance.Clamp(array[i], 0f, 1f);
-				num9 = Math.Abs(currentValue);
-				Vector.LerpCubic(curve[ptIdx].OutVal, tmpVector, curve[num2].OutVal, tmpVector2, array[i], tmpVector3);
+				float num14 = (float)(tmpVector4.DotProduct(tmpVector5) / num13);
+				if (float.IsNaN(num14) || float.IsInfinity(num14))
+				{
+					break;
+				}
+				num14 = MathUtils.Instance.Clamp(num14, (0f - num12) * 0.75f, num12 * 0.75f);
+				num11 += num14;
+				num11 = MathUtils.Instance.Clamp(num11, 0f, 1f);
+				num12 = Math.Abs(num14);
+				Vector.LerpCubic(curve[ptIdx].OutVal, tmpVector, curve[index].OutVal, tmpVector2, num11, tmpVector3);
 			}
-			array3[i] = (float)Vector.DistSquared(tmpVector3, pointInSpace);
-			array[i] = array[i] * num5 + curve[ptIdx].InVal;
+			float num15 = (float)Vector.DistSquared(tmpVector3, pointInSpace);
+			if (num15 < num9)
+			{
+				num9 = num15;
+				num8 = num11;
+			}
 		}
-		if (array3[0] <= array3[1] && array3[0] <= array3[2])
-		{
-			outSquaredDistance = array3[0];
-			return array[0];
-		}
-		if (array3[1] <= array3[2])
-		{
-			outSquaredDistance = array3[1];
-			return array[1];
-		}
-		outSquaredDistance = array3[2];
-		return array[2];
+		outSquaredDistance = num9;
+		return num8 * num4 + curve[ptIdx].InVal;
 	}
 }

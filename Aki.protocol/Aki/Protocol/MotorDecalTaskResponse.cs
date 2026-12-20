@@ -13,13 +13,13 @@ public sealed class MotorDecalTaskResponse : IMessage<MotorDecalTaskResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int IdsFieldNumber = 10;
+	public const int IdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class MotorDecalTaskResponse : IMessage<MotorDecalTaskResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
+		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class MotorDecalTaskResponse : IMessage<MotorDecalTaskResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-			case 82u:
-				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
-				break;
-			case 120u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 48u:
+			case 50u:
+				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class BirthdayShowSetRequest : IMessage<BirthdayShowSetRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DisPlayFieldNumber = 7;
+	public const int DisPlayFieldNumber = 15;
 
 	private bool disPlay_;
 
@@ -126,7 +126,7 @@ public sealed class BirthdayShowSetRequest : IMessage<BirthdayShowSetRequest>, I
 	{
 		if (DisPlay)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(DisPlay);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BirthdayShowSetRequest : IMessage<BirthdayShowSetRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

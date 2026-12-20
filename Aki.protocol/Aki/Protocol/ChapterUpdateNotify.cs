@@ -13,13 +13,13 @@ public sealed class ChapterUpdateNotify : IMessage<ChapterUpdateNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
-	public const int ChapterDatasFieldNumber = 6;
+	public const int ChapterDatasFieldNumber = 3;
 
-	private static readonly FieldCodec<CiacconaChapterPbData> _repeated_chapterDatas_codec = FieldCodec.ForMessage<CiacconaChapterPbData>(50u, CiacconaChapterPbData.Parser);
+	private static readonly FieldCodec<CiacconaChapterPbData> _repeated_chapterDatas_codec = FieldCodec.ForMessage<CiacconaChapterPbData>(26u, CiacconaChapterPbData.Parser);
 
 	private readonly RepeatedField<CiacconaChapterPbData> chapterDatas_ = new RepeatedField<CiacconaChapterPbData>();
 
@@ -142,12 +142,12 @@ public sealed class ChapterUpdateNotify : IMessage<ChapterUpdateNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		chapterDatas_.WriteTo(ref output, _repeated_chapterDatas_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
 		}
-		chapterDatas_.WriteTo(ref output, _repeated_chapterDatas_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ChapterUpdateNotify : IMessage<ChapterUpdateNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 50u:
+			case 26u:
 				chapterDatas_.AddEntriesFrom(ref input, _repeated_chapterDatas_codec);
+				break;
+			case 64u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

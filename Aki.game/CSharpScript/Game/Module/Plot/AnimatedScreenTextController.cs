@@ -56,19 +56,19 @@ public class AnimatedScreenTextController : ControllerBase
 			buffer[0] = ("FlowListName", flow.FlowListName);
 			buffer[1] = ("FlowId", flow.FlowId);
 			buffer[2] = ("StateId", flow.StateId);
-			instance.Error((ELogModule)112, (ELogAuthor)117, "[AnimatedScreenTextController] 获取TalkItem失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)117, "[AnimatedScreenTextController] 获取TalkItem失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		SetPlotMode val = null;
 		ShowTalk val2 = null;
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name == 79)
+			if ((int)item.Name == 81)
 			{
 				ActionParams val3 = item.Params;
 				val = (SetPlotMode)(object)((val3 is SetPlotMode) ? val3 : null);
 			}
-			if ((int)item.Name == 85)
+			if ((int)item.Name == 87)
 			{
 				ActionParams val4 = item.Params;
 				val2 = (ShowTalk)(object)((val4 is ShowTalk) ? val4 : null);
@@ -81,7 +81,7 @@ public class AnimatedScreenTextController : ControllerBase
 			buffer2[0] = ("FlowListName", flow.FlowListName);
 			buffer2[1] = ("FlowId", flow.FlowId);
 			buffer2[2] = ("StateId", flow.StateId);
-			instance2.Error((ELogModule)112, (ELogAuthor)117, "[AnimatedScreenTextController] 字幕流程缺少SetPlotMode或ShowTalk", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)115, (ELogAuthor)117, "[AnimatedScreenTextController] 字幕流程缺少SetPlotMode或ShowTalk", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		return (val, val2);
@@ -105,7 +105,7 @@ public class AnimatedScreenTextController : ControllerBase
 				buffer[0] = ("FlowListName", flow.FlowListName);
 				buffer[1] = ("FlowId", flow.FlowId);
 				buffer[2] = ("StateId", flow.StateId);
-				instance.Error((ELogModule)112, (ELogAuthor)117, "[AnimatedScreenTextController] 字幕流程缺少钢琴玩法UI样式", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)115, (ELogAuthor)117, "[AnimatedScreenTextController] 字幕流程缺少钢琴玩法UI样式", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

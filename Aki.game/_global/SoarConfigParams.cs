@@ -90,8 +90,6 @@ public class SoarConfigParams : IStaticVariableResetter
 
 	public float SoarHitWallExitTimeLength = 1500f;
 
-	public bool DebugDraw;
-
 	public static SoarConfigParams SoarConfigBase
 	{
 		get
@@ -178,7 +176,6 @@ public class SoarConfigParams : IStaticVariableResetter
 		SoarGravityValue = ueConfig.重力加速度;
 		SoarMaxSpeed = ueConfig.最大速度;
 		SoarHitWallExitTimeLength = ueConfig.撞墙结束时间;
-		DebugDraw = GlobalData.IsPlayInEditor && ueConfig.DebugDraw;
 	}
 
 	public static void CreateStaticDefaultValue()

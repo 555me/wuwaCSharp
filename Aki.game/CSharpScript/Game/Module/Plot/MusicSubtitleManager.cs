@@ -12,11 +12,23 @@ public class MusicSubtitleManager : IStaticVariableResetter
 	public interface IMusicSubtitleViewParam
 	{
 		int RequestId { get; set; }
+
+		float? FadeInDurationMs { get; set; }
+
+		float? FadeOutDurationMs { get; set; }
+
+		bool IsLoop { get; set; }
 	}
 
 	public class MusicSubtitleViewParam : IMusicSubtitleViewParam
 	{
 		public required int RequestId { get; set; }
+
+		public float? FadeInDurationMs { get; set; }
+
+		public float? FadeOutDurationMs { get; set; }
+
+		public bool IsLoop { get; set; }
 	}
 
 	public interface IMusicSubtitleViewListener
@@ -101,9 +113,11 @@ public class MusicSubtitleManager : IStaticVariableResetter
 		UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.MusicSubtitleView);
 		if (config.IsEndAkEvent == true)
 		{
+			IMusicSubtitleFadeInOutEffect subtitleFadeEffect = config.SubtitleFadeEffect;
+			float? fadeOutDurationMs = ((subtitleFadeEffect != null) ? new float?(subtitleFadeEffect.FadeOutTime * 1000f) : ((float?)null));
 			if (viewByName is MusicSubtitleView musicSubtitleView)
 			{
-				musicSubtitleView.StopAndClose();
+				musicSubtitleView.StopAndClose(fadeOutDurationMs);
 			}
 			else if (ActiveSession != null)
 			{
@@ -115,7 +129,7 @@ public class MusicSubtitleManager : IStaticVariableResetter
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("Event", ActiveSession?.Event);
-			instance.Error((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 已有音乐字幕正在播放或打开界面，拒绝重复请求", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 已有音乐字幕正在播放或打开界面，拒绝重复请求", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		string @event = AudioSystem.Instance.parseAudioEventPath(config.AkEvent);
@@ -125,7 +139,7 @@ public class MusicSubtitleManager : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("MusicSubtitleGroupTag", config.MusicSubtitleGroupTag);
 			buffer[1] = ("AkEvent", config.AkEvent);
-			instance2.Error((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕配置错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕配置错误", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		double milliseconds = KuroTime.GetMilliseconds64();
@@ -142,14 +156,18 @@ public class MusicSubtitleManager : IStaticVariableResetter
 			Listener = null
 		};
 		ActiveSession = session;
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕请求开始", new ReadOnlySpan<(string, object)>(("time", (object)milliseconds)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕请求开始", new ReadOnlySpan<(string, object)>(("time", (object)milliseconds)));
 		if (!PlayAudio(session))
 		{
 			return;
 		}
+		IMusicSubtitleFadeInOutEffect subtitleFadeEffect2 = config.SubtitleFadeEffect;
 		IMusicSubtitleViewParam param = new MusicSubtitleViewParam
 		{
-			RequestId = session.RequestId
+			RequestId = session.RequestId,
+			FadeInDurationMs = ((subtitleFadeEffect2 != null) ? new float?(subtitleFadeEffect2.FadeInTime * 1000f) : ((float?)null)),
+			FadeOutDurationMs = ((subtitleFadeEffect2 != null) ? new float?(subtitleFadeEffect2.FadeOutTime * 1000f) : ((float?)null)),
+			IsLoop = session.IsLoop
 		};
 		OpeningViewRequestId = session.RequestId;
 		UiManager.Instance.OpenView(EUiViewName.MusicSubtitleView, param, (bool success, int viewId) =>
@@ -160,7 +178,7 @@ public class MusicSubtitleManager : IStaticVariableResetter
 			}
 			if (!success && ActiveSession == session)
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕界面打开失败", new ReadOnlySpan<(string, object)>(("akEvent", (object)@event)));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕界面打开失败", new ReadOnlySpan<(string, object)>(("akEvent", (object)@event)));
 				Stop(session.RequestId);
 			}
 			else if (success && ActiveSession != session)
@@ -205,7 +223,7 @@ public class MusicSubtitleManager : IStaticVariableResetter
 		}
 		if (session.Handle == 0)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕播放失败", new ReadOnlySpan<(string, object)>(("akEvent", (object)session.Event)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕播放失败", new ReadOnlySpan<(string, object)>(("akEvent", (object)session.Event)));
 			FinishSession(session);
 			return false;
 		}
@@ -360,7 +378,7 @@ public class MusicSubtitleManager : IStaticVariableResetter
 			}
 			if (session.IsLoop)
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 循环音乐未正常起播即结束，停止循环", new ReadOnlySpan<(string, object)>(("akEvent", (object)session.Event)));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 循环音乐未正常起播即结束，停止循环", new ReadOnlySpan<(string, object)>(("akEvent", (object)session.Event)));
 			}
 			FinishSession(session);
 		}
@@ -369,7 +387,7 @@ public class MusicSubtitleManager : IStaticVariableResetter
 			session.HasHandledDuration = true;
 			session.AudioStartTime = KuroTime.GetMilliseconds64();
 			double num = session.AudioStartTime.Value - session.RequestTime;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕正式开始", new ReadOnlySpan<(string, object)>(("delayTime", (object)num)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕正式开始", new ReadOnlySpan<(string, object)>(("delayTime", (object)num)));
 			if (num > 40.0)
 			{
 				Seek(session.RequestId, (int)num);

@@ -11,7 +11,7 @@ public sealed class NewTowerUpdateRecordNotify : IMessage<NewTowerUpdateRecordNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecordFieldNumber = 7;
+	public const int RecordFieldNumber = 1;
 
 	private NewTowerClimbingLevelRecord record_;
 
@@ -126,7 +126,7 @@ public sealed class NewTowerUpdateRecordNotify : IMessage<NewTowerUpdateRecordNo
 	{
 		if (record_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)Record);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class NewTowerUpdateRecordNotify : IMessage<NewTowerUpdateRecordNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

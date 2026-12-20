@@ -18,7 +18,7 @@ public class SpecialTransitionModel : ModelBase
 	{
 		if (SpecialTransitionParams != null)
 		{
-			Log.Instance.Error((ELogModule)124, (ELogAuthor)88, "SpecialTransitionParams已存在,被重复设置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)127, (ELogAuthor)88, "SpecialTransitionParams已存在,被重复设置", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SpecialTransitionParams = @params;

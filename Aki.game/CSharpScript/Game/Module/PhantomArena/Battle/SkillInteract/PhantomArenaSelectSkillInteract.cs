@@ -197,7 +197,7 @@ public class PhantomArenaSelectSkillInteract : PhantomArenaSkillInteractBase, IS
 				else if (phantomArenaSelectSkillInteract.LastSelectedId != -1)
 				{
 					int index = phantomArenaSelectSkillInteract.SelectedIdMap[phantomArenaSelectSkillInteract.LastSelectedId];
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行Buff交互操作失败,回滚上一次选择的道具", new ReadOnlySpan<(string, object)>(("CardId", (object)phantomArenaSelectSkillInteract.LastSelectedId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行Buff交互操作失败,回滚上一次选择的道具", new ReadOnlySpan<(string, object)>(("CardId", (object)phantomArenaSelectSkillInteract.LastSelectedId)));
 					phantomArenaSelectSkillInteract.BattleProxy.OwnArea.FunctionalArea.ResetCardSelectState(index);
 				}
 				result2 = result;
@@ -285,7 +285,7 @@ public class PhantomArenaSelectSkillInteract : PhantomArenaSkillInteractBase, IS
 				bool result2 = val.GetResult();
 				if (result2)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "结束执行Buff交互操作", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "结束执行Buff交互操作", default(ReadOnlySpan<(string, object)>));
 				}
 				result = result2;
 				end_IL_000e:;
@@ -477,10 +477,10 @@ public class PhantomArenaSelectSkillInteract : PhantomArenaSkillInteractBase, IS
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("卡牌Id", cardId);
 		buffer[1] = ("是否选中", isSelected);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "Buff期间,接收到卡牌点击", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "Buff期间,接收到卡牌点击", (ReadOnlySpan<(string, object)>)buffer);
 		if (isSelected && SelectedIdMap.Count >= ConditionSize)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "Buff期间,已经选择的卡牌数量达到上限,无法再选择", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "Buff期间,已经选择的卡牌数量达到上限,无法再选择", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (isSelected)
@@ -525,7 +525,7 @@ public class PhantomArenaSelectSkillInteract : PhantomArenaSkillInteractBase, IS
 		switch (type)
 		{
 		case ESkillInteractMainUiInteractType.CancelBtn:
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "取消执行Buff交互操作", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "取消执行Buff交互操作", default(ReadOnlySpan<(string, object)>));
 			Reset();
 			Info.CancelSkillInteract();
 			return true;

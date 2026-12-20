@@ -150,7 +150,7 @@ public class CharacterExploreComponent : BaseExploreComponent
 		if (info.IsDriver && info.PassengerEntity == ((EntityComponent)this).Entity)
 		{
 			IsInVehicle = true;
-			HighlightLogic?.HideHighlightExploreSkill();
+			HighlightLogic?.CancelAllExploreHighlightRequests();
 			OnExploreComponentDisable("主控角色进入载具");
 		}
 	}
@@ -254,35 +254,40 @@ public class CharacterExploreComponent : BaseExploreComponent
 
 	public void SetDataFromOldRole(EntityHandle oldEntity)
 	{
-		CharacterExploreComponent component = ((Entity)oldEntity.Entity).GetComponent<CharacterExploreComponent>();
-		IsInVehicle = component.IsInVehicle;
-		if (component.IsLockingTarget)
+		WorldEntity? entity = oldEntity.Entity;
+		CharacterExploreComponent characterExploreComponent = ((entity != null) ? ((Entity)entity).GetComponent<CharacterExploreComponent>() : null);
+		if (characterExploreComponent == null)
 		{
-			ForceLockTarget(component.FocusTarget, "上场角色继承下场角色锁定目标");
+			InitHighlightHandle();
+			return;
+		}
+		IsInVehicle = characterExploreComponent.IsInVehicle;
+		if (characterExploreComponent.IsLockingTarget)
+		{
+			ForceLockTarget(characterExploreComponent.FocusTarget, "上场角色继承下场角色锁定目标");
 		}
 		else
 		{
-			FocusTarget = component.FocusTarget;
-			FocusTargetLegal = component.FocusTargetLegal;
+			FocusTarget = characterExploreComponent.FocusTarget;
+			FocusTargetLegal = characterExploreComponent.FocusTargetLegal;
 		}
-		PendingHighlightSkill = component.PendingHighlightSkill;
-		if (component.HighlightLogic != null)
+		if (characterExploreComponent.HighlightLogic != null)
 		{
-			HighlightLogic = component.HighlightLogic;
-			component.HighlightLogic = null;
+			HighlightLogic = characterExploreComponent.HighlightLogic;
+			characterExploreComponent.HighlightLogic = null;
 			HighlightLogic?.Init(this);
 		}
 		else
 		{
 			InitHighlightHandle();
 		}
-		if (component.CurrentIconTagId.HasValue && component.CurrentIconTagId != 0)
+		if (characterExploreComponent.CurrentIconTagId.HasValue && characterExploreComponent.CurrentIconTagId != 0)
 		{
-			UpdateHookIconTag(add: true, component.CurrentIconTagId, "上场角色继承下场角色Tag");
+			UpdateHookIconTag(add: true, characterExploreComponent.CurrentIconTagId, "上场角色继承下场角色Tag");
 		}
-		if (component.CurrentIconHighlightTagId.HasValue && component.CurrentIconHighlightTagId != 0)
+		if (characterExploreComponent.CurrentIconHighlightTagId.HasValue && characterExploreComponent.CurrentIconHighlightTagId != 0)
 		{
-			UpdateHookIconHighlightTag(add: true, component.CurrentIconHighlightTagId);
+			UpdateHookIconHighlightTag(add: true, characterExploreComponent.CurrentIconHighlightTagId);
 		}
 	}
 

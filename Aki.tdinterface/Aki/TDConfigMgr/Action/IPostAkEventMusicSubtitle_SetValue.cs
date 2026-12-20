@@ -11,4 +11,6 @@ public class IPostAkEventMusicSubtitle_SetValue
 	public bool? IsLoop;
 
 	public bool? IsEndAkEvent;
+
+	public IMusicSubtitleFadeInOutEffect? SubtitleFadeEffect;
 }

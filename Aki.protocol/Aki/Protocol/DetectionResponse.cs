@@ -17,13 +17,13 @@ public sealed class DetectionResponse : IMessage<DetectionResponse>, IMessage, I
 
 	private ErrorCode code_;
 
-	public const int DetectionTargetFieldNumber = 2;
+	public const int DetectionTargetFieldNumber = 14;
 
-	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(18u, Aki.Protocol.DetectionTarget.Parser);
+	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(114u, Aki.Protocol.DetectionTarget.Parser);
 
 	private readonly RepeatedField<DetectionTarget> detectionTarget_ = new RepeatedField<DetectionTarget>();
 
-	public const int DetectionConfIdFieldNumber = 9;
+	public const int DetectionConfIdFieldNumber = 4;
 
 	private int detectionConfId_;
 
@@ -169,10 +169,9 @@ public sealed class DetectionResponse : IMessage<DetectionResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		detectionTarget_.WriteTo(ref output, _repeated_detectionTarget_codec);
 		if (DetectionConfId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(DetectionConfId);
 		}
 		if (Code != ErrorCode.Success)
@@ -180,6 +179,7 @@ public sealed class DetectionResponse : IMessage<DetectionResponse>, IMessage, I
 			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)Code);
 		}
+		detectionTarget_.WriteTo(ref output, _repeated_detectionTarget_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class DetectionResponse : IMessage<DetectionResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				detectionTarget_.AddEntriesFrom(ref input, _repeated_detectionTarget_codec);
-				break;
-			case 72u:
+			case 32u:
 				DetectionConfId = input.ReadInt32();
 				break;
 			case 88u:
 				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 114u:
+				detectionTarget_.AddEntriesFrom(ref input, _repeated_detectionTarget_codec);
 				break;
 			}
 		}

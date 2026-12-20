@@ -15,7 +15,7 @@ public sealed class TraceEntityPosResponse : IMessage<TraceEntityPosResponse>, I
 
 	private ErrorCode errorCode_;
 
-	public const int PosFieldNumber = 5;
+	public const int PosFieldNumber = 13;
 
 	private Vector pos_;
 
@@ -151,15 +151,15 @@ public sealed class TraceEntityPosResponse : IMessage<TraceEntityPosResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (pos_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)Pos);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (pos_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class TraceEntityPosResponse : IMessage<TraceEntityPosResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 72u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
-				break;
-			case 72u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

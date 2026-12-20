@@ -11,23 +11,23 @@ public sealed class EndSkillPush : IMessage<EndSkillPush>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 8;
+	public const int CombatCommonFieldNumber = 3;
 
 	private CombatCommon combatCommon_;
 
-	public const int UseSkillInfoFieldNumber = 10;
+	public const int UseSkillInfoFieldNumber = 11;
 
 	private UseSkillInformation useSkillInfo_;
 
-	public const int SkillSingleIdFieldNumber = 7;
+	public const int SkillSingleIdFieldNumber = 1;
 
 	private int skillSingleId_;
 
-	public const int ReasonFieldNumber = 1;
+	public const int ReasonFieldNumber = 4;
 
 	private EEndSkillReason reason_;
 
-	public const int InterruptSkillInfoFieldNumber = 13;
+	public const int InterruptSkillInfoFieldNumber = 8;
 
 	private InterruptSkillInfo interruptSkillInfo_;
 
@@ -232,30 +232,30 @@ public sealed class EndSkillPush : IMessage<EndSkillPush>, IMessage, IEquatable<
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason != EEndSkillReason.Default)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)Reason);
-		}
 		if (SkillSingleId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SkillSingleId);
 		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
-		if (useSkillInfo_ != null)
+		if (Reason != EEndSkillReason.Default)
 		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)UseSkillInfo);
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)Reason);
 		}
 		if (interruptSkillInfo_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)InterruptSkillInfo);
+		}
+		if (useSkillInfo_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)UseSkillInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -358,31 +358,31 @@ public sealed class EndSkillPush : IMessage<EndSkillPush>, IMessage, IEquatable<
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				Reason = (EEndSkillReason)input.ReadEnum();
-				break;
-			case 56u:
 				SkillSingleId = input.ReadInt32();
 				break;
-			case 66u:
+			case 26u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 82u:
-				if (useSkillInfo_ == null)
-				{
-					UseSkillInfo = new UseSkillInformation();
-				}
-				input.ReadMessage((IMessage)(object)UseSkillInfo);
+			case 32u:
+				Reason = (EEndSkillReason)input.ReadEnum();
 				break;
-			case 106u:
+			case 66u:
 				if (interruptSkillInfo_ == null)
 				{
 					InterruptSkillInfo = new InterruptSkillInfo();
 				}
 				input.ReadMessage((IMessage)(object)InterruptSkillInfo);
+				break;
+			case 90u:
+				if (useSkillInfo_ == null)
+				{
+					UseSkillInfo = new UseSkillInformation();
+				}
+				input.ReadMessage((IMessage)(object)UseSkillInfo);
 				break;
 			}
 		}

@@ -13,13 +13,13 @@ public sealed class DirectTrainInfoResponse : IMessage<DirectTrainInfoResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivitysFieldNumber = 1;
+	public const int ActivitysFieldNumber = 8;
 
-	private static readonly FieldCodec<ActivityData> _repeated_activitys_codec = FieldCodec.ForMessage<ActivityData>(10u, ActivityData.Parser);
+	private static readonly FieldCodec<ActivityData> _repeated_activitys_codec = FieldCodec.ForMessage<ActivityData>(66u, ActivityData.Parser);
 
 	private readonly RepeatedField<ActivityData> activitys_ = new RepeatedField<ActivityData>();
 
-	public const int MainActivityFieldNumber = 14;
+	public const int MainActivityFieldNumber = 5;
 
 	private ActivityData mainActivity_;
 
@@ -142,12 +142,12 @@ public sealed class DirectTrainInfoResponse : IMessage<DirectTrainInfoResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		activitys_.WriteTo(ref output, _repeated_activitys_codec);
 		if (mainActivity_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)MainActivity);
 		}
+		activitys_.WriteTo(ref output, _repeated_activitys_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -210,15 +210,15 @@ public sealed class DirectTrainInfoResponse : IMessage<DirectTrainInfoResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				activitys_.AddEntriesFrom(ref input, _repeated_activitys_codec);
-				break;
-			case 114u:
+			case 42u:
 				if (mainActivity_ == null)
 				{
 					MainActivity = new ActivityData();
 				}
 				input.ReadMessage((IMessage)(object)MainActivity);
+				break;
+			case 66u:
+				activitys_.AddEntriesFrom(ref input, _repeated_activitys_codec);
 				break;
 			}
 		}

@@ -21,11 +21,6 @@ public struct INewHandInItemsBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INewHandInItemsBase GetRootAsINewHandInItemsBase(ByteBuffer _bb)
 	{
 		return GetRootAsINewHandInItemsBase(_bb, default);
@@ -47,53 +42,5 @@ public struct INewHandInItemsBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<INewHandInItemsBase> CreateINewHandInItemsBase(FlatBufferBuilder builder, ENewHandInItemsType Type = ENewHandInItemsType.ProjectionMachine)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndINewHandInItemsBase(builder);
-	}
-
-	public static void StartINewHandInItemsBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENewHandInItemsType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<INewHandInItemsBase> EndINewHandInItemsBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INewHandInItemsBase>(builder.EndTable());
-	}
-
-	public INewHandInItemsBaseT UnPack()
-	{
-		INewHandInItemsBaseT newHandInItemsBaseT = new INewHandInItemsBaseT();
-		UnPackTo(newHandInItemsBaseT);
-		return newHandInItemsBaseT;
-	}
-
-	public void UnPackTo(INewHandInItemsBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<INewHandInItemsBase> Pack(FlatBufferBuilder builder, INewHandInItemsBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateINewHandInItemsBase(builder, _o.Type);
 	}
 }

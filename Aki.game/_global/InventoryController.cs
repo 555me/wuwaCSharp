@@ -62,7 +62,7 @@ public class InventoryController : UiControllerBase
 					PhantomBatchOperRequest val = PhantomBatchOperRequest.Create();
 					val.IncrId.AddRange((IEnumerable<int>)uniqueIdList);
 					val.Oper = operate;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15779, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22129, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -84,7 +84,7 @@ public class InventoryController : UiControllerBase
 				}
 				else if ((int)val3.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 25271);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 24903);
 					result = false;
 				}
 				else
@@ -166,7 +166,7 @@ public class InventoryController : UiControllerBase
 				if (num != 0)
 				{
 					PhantomSettingRequest val = PhantomSettingRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24025, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20830, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -263,7 +263,7 @@ public class InventoryController : UiControllerBase
 					PhantomSettingUpdateRequest val = PhantomSettingUpdateRequest.Create();
 					val.SettingType = type;
 					val.Setting = setting;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27251, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20880, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -285,7 +285,7 @@ public class InventoryController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25467);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15484);
 					result = val3.ErrorCode;
 				}
 				else
@@ -359,7 +359,7 @@ public class InventoryController : UiControllerBase
 				{
 					PhantomSettingBatchUpdateRequest val = PhantomSettingBatchUpdateRequest.Create();
 					val.Settings.AddRange((IEnumerable<PhantomSettingInfo>)settings);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21039, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15903, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -381,7 +381,7 @@ public class InventoryController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28959);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16205);
 					result = false;
 				}
 				else
@@ -591,38 +591,38 @@ public class InventoryController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27265, (Action<IMessage, CallbackStatus>)NormalItemUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)19848, (Action<IMessage, CallbackStatus>)NormalItemRemoveNotify);
-		Net.Instance.Register((ENotifyMessageId)24714, (Action<IMessage, CallbackStatus>)NormalItemAddNotify);
-		Net.Instance.Register((ENotifyMessageId)15855, (Action<IMessage, CallbackStatus>)ValidTimeItemUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20989, (Action<IMessage, CallbackStatus>)ValidTimeItemRemoveNotify);
-		Net.Instance.Register((ENotifyMessageId)19758, (Action<IMessage, CallbackStatus>)ValidTimeItemAddNotify);
-		Net.Instance.Register((ENotifyMessageId)22519, (Action<IMessage, CallbackStatus>)WeaponItemAddNotify);
-		Net.Instance.Register((ENotifyMessageId)19935, (Action<IMessage, CallbackStatus>)WeaponItemRemoveNotify);
-		Net.Instance.Register((ENotifyMessageId)25657, (Action<IMessage, CallbackStatus>)PhantomItemAddNotify);
-		Net.Instance.Register((ENotifyMessageId)15222, (Action<IMessage, CallbackStatus>)PhantomItemRemoveNotify);
-		Net.Instance.Register((ENotifyMessageId)25472, (Action<IMessage, CallbackStatus>)ItemFuncValueUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17095, (Action<IMessage, CallbackStatus>)InventoryTabOpenNotify);
-		Net.Instance.Register((ENotifyMessageId)15052, (Action<IMessage, CallbackStatus>)InventoryFullNotify);
-		Net.Instance.Register((ENotifyMessageId)22869, (Action<IMessage, CallbackStatus>)InventoryBanItemUseNotify);
+		Net.Instance.Register((ENotifyMessageId)24142, (Action<IMessage, CallbackStatus>)NormalItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19931, (Action<IMessage, CallbackStatus>)NormalItemRemoveNotify);
+		Net.Instance.Register((ENotifyMessageId)20615, (Action<IMessage, CallbackStatus>)NormalItemAddNotify);
+		Net.Instance.Register((ENotifyMessageId)20631, (Action<IMessage, CallbackStatus>)ValidTimeItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23889, (Action<IMessage, CallbackStatus>)ValidTimeItemRemoveNotify);
+		Net.Instance.Register((ENotifyMessageId)24895, (Action<IMessage, CallbackStatus>)ValidTimeItemAddNotify);
+		Net.Instance.Register((ENotifyMessageId)26478, (Action<IMessage, CallbackStatus>)WeaponItemAddNotify);
+		Net.Instance.Register((ENotifyMessageId)19768, (Action<IMessage, CallbackStatus>)WeaponItemRemoveNotify);
+		Net.Instance.Register((ENotifyMessageId)19009, (Action<IMessage, CallbackStatus>)PhantomItemAddNotify);
+		Net.Instance.Register((ENotifyMessageId)23961, (Action<IMessage, CallbackStatus>)PhantomItemRemoveNotify);
+		Net.Instance.Register((ENotifyMessageId)25010, (Action<IMessage, CallbackStatus>)ItemFuncValueUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23188, (Action<IMessage, CallbackStatus>)InventoryTabOpenNotify);
+		Net.Instance.Register((ENotifyMessageId)16099, (Action<IMessage, CallbackStatus>)InventoryFullNotify);
+		Net.Instance.Register((ENotifyMessageId)29200, (Action<IMessage, CallbackStatus>)InventoryBanItemUseNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27265);
-		Net.Instance.UnRegister((ENotifyMessageId)19848);
-		Net.Instance.UnRegister((ENotifyMessageId)24714);
-		Net.Instance.UnRegister((ENotifyMessageId)15855);
-		Net.Instance.UnRegister((ENotifyMessageId)20989);
-		Net.Instance.UnRegister((ENotifyMessageId)19758);
-		Net.Instance.UnRegister((ENotifyMessageId)22519);
-		Net.Instance.UnRegister((ENotifyMessageId)19935);
-		Net.Instance.UnRegister((ENotifyMessageId)25657);
-		Net.Instance.UnRegister((ENotifyMessageId)15222);
-		Net.Instance.UnRegister((ENotifyMessageId)25472);
-		Net.Instance.UnRegister((ENotifyMessageId)17095);
-		Net.Instance.UnRegister((ENotifyMessageId)15052);
-		Net.Instance.UnRegister((ENotifyMessageId)22869);
+		Net.Instance.UnRegister((ENotifyMessageId)24142);
+		Net.Instance.UnRegister((ENotifyMessageId)19931);
+		Net.Instance.UnRegister((ENotifyMessageId)20615);
+		Net.Instance.UnRegister((ENotifyMessageId)20631);
+		Net.Instance.UnRegister((ENotifyMessageId)23889);
+		Net.Instance.UnRegister((ENotifyMessageId)24895);
+		Net.Instance.UnRegister((ENotifyMessageId)26478);
+		Net.Instance.UnRegister((ENotifyMessageId)19768);
+		Net.Instance.UnRegister((ENotifyMessageId)19009);
+		Net.Instance.UnRegister((ENotifyMessageId)23961);
+		Net.Instance.UnRegister((ENotifyMessageId)25010);
+		Net.Instance.UnRegister((ENotifyMessageId)23188);
+		Net.Instance.UnRegister((ENotifyMessageId)16099);
+		Net.Instance.UnRegister((ENotifyMessageId)29200);
 	}
 
 	protected override void OnAddOpenViewCheckFunction()
@@ -668,7 +668,7 @@ public class InventoryController : UiControllerBase
 		val.Oper = (bLock ? 1 : 2);
 		InventoryModel.Instance.SetCurrentLockItemUniqueId(uniqueId);
 		bool isDeprecate = attributeItemData.GetIsDeprecated();
-		Net.Instance.Call((ERequestMessageId)26312, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15008, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -677,7 +677,7 @@ public class InventoryController : UiControllerBase
 			ItemLockResponse val2 = (ItemLockResponse)msg;
 			if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 22732);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 21764);
 			}
 			else
 			{
@@ -713,7 +713,7 @@ public class InventoryController : UiControllerBase
 		val.IncrId = uniqueId;
 		val.Oper = (isDeprecate ? 1 : 2);
 		bool isLock = attributeItemData.GetIsLock();
-		Net.Instance.Call((ERequestMessageId)20767, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29617, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -722,7 +722,7 @@ public class InventoryController : UiControllerBase
 			ItemDisuseResponse val2 = (ItemDisuseResponse)msg;
 			if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 28866);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 20832);
 			}
 			else if (!isDeprecate)
 			{
@@ -757,7 +757,7 @@ public class InventoryController : UiControllerBase
 			buffer[0] = ("configId", configId);
 			buffer[1] = ("conditionGroupId", restrictConditionGroupId);
 			buffer[2] = ("conditionIds", LevelGeneralCommons.GetReachedConditionIds(restrictConditionGroupId));
-			instance.Info((ELogModule)51, (ELogAuthor)80, "[InventoryController.RequestItemUse] 道具使用被限制条件拦截", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)53, (ELogAuthor)80, "[InventoryController.RequestItemUse] 道具使用被限制条件拦截", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (itemConfig.SpecialItem && itemConfig.Parameters().TryGetValue(21, out var value))
@@ -771,7 +771,7 @@ public class InventoryController : UiControllerBase
 		}
 		if (itemConfig.SpecialItem && !SpecialItemController.Instance.AllowReqUseSpecialItem(configId))
 		{
-			Log.Instance.Warn((ELogModule)51, (ELogAuthor)40, "试图请求使用的特殊道具被禁用", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
+			Log.Instance.Warn((ELogModule)53, (ELogAuthor)40, "试图请求使用的特殊道具被禁用", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
 			EventSystem.Instance.Emit(EEventName.OnSpecialItemNotAllow);
 		}
 		else if (RecallQuestModel.Instance.IsInRecallInstance())
@@ -790,7 +790,7 @@ public class InventoryController : UiControllerBase
 			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 			if (errorCode != (Nullable)0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(errorCode.Value, 21049);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(errorCode.Value, 25131);
 			}
 			else if (itemConfig.SpecialItem && itemConfig.Parameters().Count == 0)
 			{
@@ -820,7 +820,7 @@ public class InventoryController : UiControllerBase
 		ItemUseRequest val = ItemUseRequest.Create();
 		val.ItemId = configId;
 		val.Count = count;
-		Net.Instance.Call((ERequestMessageId)15211, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)responseItemUse, 0);
+		Net.Instance.Call((ERequestMessageId)15964, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)responseItemUse, 0);
 		void responseItemUse(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -836,7 +836,7 @@ public class InventoryController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		BanItemUseNotify val = (BanItemUseNotify)msg;
-		Log.Instance.Info((ELogModule)51, (ELogAuthor)109, "收到道具使用封禁通知", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
+		Log.Instance.Info((ELogModule)53, (ELogAuthor)109, "收到道具使用封禁通知", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
 		long banEndTime = val.BanEndTime;
 		double serverTime = TimeUtil.Instance.GetServerTime();
 		ICountDown remainTimeDataFormat = TimeUtil.Instance.GetRemainTimeDataFormat8((double)banEndTime - serverTime);
@@ -846,7 +846,7 @@ public class InventoryController : UiControllerBase
 	public void NormalItemRequest()
 	{
 		NormalItemRequest val = NormalItemRequest.Create();
-		Net.Instance.Call((ERequestMessageId)17423, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)NormalItemResponse, 0);
+		Net.Instance.Call((ERequestMessageId)18882, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)NormalItemResponse, 0);
 	}
 
 	private static void NormalItemResponse(IMessage? msg, CallbackStatus? _)
@@ -984,7 +984,7 @@ public class InventoryController : UiControllerBase
 	public void ValidTimeItemRequest()
 	{
 		ValidTimeItemRequest val = ValidTimeItemRequest.Create();
-		Net.Instance.Call((ERequestMessageId)17241, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ValidTimeItemResponse, 0);
+		Net.Instance.Call((ERequestMessageId)17800, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ValidTimeItemResponse, 0);
 	}
 
 	private static void ValidTimeItemResponse(IMessage? msg, CallbackStatus? _)
@@ -1099,7 +1099,7 @@ public class InventoryController : UiControllerBase
 	public void WeaponItemRequest()
 	{
 		WeaponItemRequest val = WeaponItemRequest.Create();
-		Net.Instance.Call((ERequestMessageId)28901, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)WeaponItemResponse, 0);
+		Net.Instance.Call((ERequestMessageId)25867, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)WeaponItemResponse, 0);
 	}
 
 	private static void WeaponItemResponse(IMessage? msg, CallbackStatus? _)
@@ -1166,7 +1166,7 @@ public class InventoryController : UiControllerBase
 	public void PhantomItemRequest()
 	{
 		PhantomItemRequest val = PhantomItemRequest.Create();
-		Net.Instance.Call((ERequestMessageId)24954, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)PhantomItemResponse, 0);
+		Net.Instance.Call((ERequestMessageId)15670, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)PhantomItemResponse, 0);
 	}
 
 	private static void PhantomItemResponse(IMessage? msg, CallbackStatus? _)
@@ -1241,7 +1241,7 @@ public class InventoryController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("incrId", incrId);
 					buffer[1] = ("oldCount", phantomItemData.GetStackCount());
-					instance2.Error((ELogModule)59, (ELogAuthor)96, "[声骸堆叠] 入库通知携带已存在编号且数量缺失，忽略该条", (ReadOnlySpan<(string, object)>)buffer);
+					instance2.Error((ELogModule)61, (ELogAuthor)96, "[声骸堆叠] 入库通知携带已存在编号且数量缺失，忽略该条", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			else
@@ -1446,7 +1446,7 @@ public class InventoryController : UiControllerBase
 	{
 		ItemDecomposePreviewRequest val = ItemDecomposePreviewRequest.Create();
 		val.ItemList.AddRange((IEnumerable<DecomposeItemInfo>)itemList);
-		Net.Instance.Call((ERequestMessageId)26576, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17218, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1457,7 +1457,7 @@ public class InventoryController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16064);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16781);
 				}
 				else
 				{
@@ -1490,7 +1490,7 @@ public class InventoryController : UiControllerBase
 	{
 		ItemDecomposeRequest val = ItemDecomposeRequest.Create();
 		val.ItemList.AddRange((IEnumerable<DecomposeItemInfo>)itemList);
-		Net.Instance.Call((ERequestMessageId)17570, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28360, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1499,7 +1499,7 @@ public class InventoryController : UiControllerBase
 			ItemDecomposeResponse val2 = (ItemDecomposeResponse)msg;
 			if (val2 != null && (int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 24230);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 22876);
 			}
 		}), 0);
 	}
@@ -1512,7 +1512,7 @@ public class InventoryController : UiControllerBase
 		}
 		InvalidItemRemoveRequestLock = true;
 		InvalidItemRequest val = InvalidItemRequest.Create();
-		Net.Instance.Call((ERequestMessageId)17597, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17067, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1528,7 +1528,7 @@ public class InventoryController : UiControllerBase
 	public void InvalidItemCheckRequest()
 	{
 		ShowInvalidItemRequest val = ShowInvalidItemRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22706, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21005, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1581,9 +1581,20 @@ public class InventoryController : UiControllerBase
 			TItem item2 = new TItem(new InventoryDefine.GetItemData(item4.Key, 0), item4.Value);
 			list2.Add(item2);
 		}
-		list.Sort((TItem a, TItem b) => a.ItemData.ItemId - b.ItemData.ItemId);
-		list2.Sort((TItem a, TItem b) => a.ItemData.ItemId - b.ItemData.ItemId);
+		list.Sort(CompareExpireConvertItem);
+		list2.Sort(CompareExpireConvertItem);
 		EventSystem.Instance.Emit(EEventName.NotifyExpireConvertItem, (IReadOnlyList<TItem>)list, (IReadOnlyList<TItem>)list2);
+		static int CompareExpireConvertItem(TItem a, TItem b)
+		{
+			int qualityId = InventoryConfig.Instance.GetItemConfigData(a.ItemData.ItemId).QualityId;
+			int qualityId2 = InventoryConfig.Instance.GetItemConfigData(b.ItemData.ItemId).QualityId;
+			int num = qualityId2.CompareTo(qualityId);
+			if (num == 0)
+			{
+				return a.ItemData.ItemId.CompareTo(b.ItemData.ItemId);
+			}
+			return num;
+		}
 	}
 
 	private void PhraseInvalidItem(ShowInvalidItemResponse response)
@@ -1655,7 +1666,7 @@ public class InventoryController : UiControllerBase
 	public void PhantomManageConfigRequest(Action? callback = null)
 	{
 		PhantomSettingRequest val = PhantomSettingRequest.Create();
-		Net.Instance.Call((ERequestMessageId)24025, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20830, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

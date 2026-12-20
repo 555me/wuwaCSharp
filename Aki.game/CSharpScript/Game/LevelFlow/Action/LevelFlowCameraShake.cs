@@ -24,7 +24,7 @@ public class LevelFlowCameraShake : LevelFlowActionBase
 		TriggerCameraShake shakeParam = ShakeParam;
 		if (shakeParam == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "[TriggerCameraShake] 参数为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "[TriggerCameraShake] 参数为空", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}
@@ -56,7 +56,7 @@ public class LevelFlowCameraShake : LevelFlowActionBase
 			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
 			if (csClass == null || !((UnrealObject)csClass).IsValid())
 			{
-				Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "[TriggerCameraShake] 相机振荡类加载失败", new ReadOnlySpan<(string, object)>(("CameraShakeClass", (object)csClass)));
+				Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "[TriggerCameraShake] 相机振荡类加载失败", new ReadOnlySpan<(string, object)>(("CameraShakeClass", (object)csClass)));
 			}
 			else
 			{
@@ -70,7 +70,7 @@ public class LevelFlowCameraShake : LevelFlowActionBase
 						buffer[0] = ("时长类型", val.Duration.Type);
 						buffer[1] = ("时长", val.Duration.Duration);
 						buffer[2] = ("限制最大时长", 60);
-						instance.Error((ELogModule)119, (ELogAuthor)40, "振荡类型为无限或时长过长，取消振荡", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)122, (ELogAuthor)40, "振荡类型为无限或时长过长，取消振荡", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else if ((int)config.Type == 0)
 					{
@@ -131,7 +131,7 @@ public class LevelFlowCameraShake : LevelFlowActionBase
 							}
 							if (!val4.HasValue)
 							{
-								Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[TriggerCameraShake] 找不到对应的实体坐标", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)val3.CenterEntityId)));
+								Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[TriggerCameraShake] 找不到对应的实体坐标", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)val3.CenterEntityId)));
 							}
 							else
 							{
@@ -145,7 +145,7 @@ public class LevelFlowCameraShake : LevelFlowActionBase
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[TriggerCameraShake] 振荡时长检测失败，取消振荡", new ReadOnlySpan<(string, object)>(("CameraShakeClass", (object)csClass)));
+					Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[TriggerCameraShake] 振荡时长检测失败，取消振荡", new ReadOnlySpan<(string, object)>(("CameraShakeClass", (object)csClass)));
 				}
 			}
 		}), 100, "js_undefined");

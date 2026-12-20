@@ -10,6 +10,7 @@ public static class EProceduralVisualTypeExtensions
 		{
 			EProceduralVisualType.LookAt => "LookAt", 
 			EProceduralVisualType.SearchlightRotate => "SearchlightRotate", 
+			EProceduralVisualType.SyncPlayerCameraRotation => "SyncPlayerCameraRotation", 
 			_ => value.ToString(), 
 		};
 	}
@@ -30,36 +31,40 @@ public static class EProceduralVisualTypeExtensions
 			value = EProceduralVisualType.LookAt;
 			return false;
 		}
-		if (!(name == "LookAt"))
+		switch (name)
 		{
-			if (name == "SearchlightRotate")
-			{
-				value = EProceduralVisualType.SearchlightRotate;
-				return true;
-			}
+		case "LookAt":
+			value = EProceduralVisualType.LookAt;
+			return true;
+		case "SearchlightRotate":
+			value = EProceduralVisualType.SearchlightRotate;
+			return true;
+		case "SyncPlayerCameraRotation":
+			value = EProceduralVisualType.SyncPlayerCameraRotation;
+			return true;
+		default:
 			value = EProceduralVisualType.LookAt;
 			return false;
 		}
-		value = EProceduralVisualType.LookAt;
-		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[2] { "LookAt", "SearchlightRotate" };
+		return new string[3] { "LookAt", "SearchlightRotate", "SyncPlayerCameraRotation" };
 	}
 
 	public static EProceduralVisualType[] GetValues()
 	{
-		return new EProceduralVisualType[2]
+		return new EProceduralVisualType[3]
 		{
 			EProceduralVisualType.LookAt,
-			EProceduralVisualType.SearchlightRotate
+			EProceduralVisualType.SearchlightRotate,
+			EProceduralVisualType.SyncPlayerCameraRotation
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[2] { "LookAt", "SearchlightRotate" };
+		return new string[3] { "LookAt", "SearchlightRotate", "SyncPlayerCameraRotation" };
 	}
 }

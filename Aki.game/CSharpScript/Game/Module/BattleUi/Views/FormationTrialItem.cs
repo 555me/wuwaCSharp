@@ -14,9 +14,17 @@ public class FormationTrialItem : UiPanelBase
 		IconImg
 	}
 
+	private readonly bool[] ModeStates = new bool[2];
+
+	private readonly string?[] ModeIcons = new string[2];
+
+	private EFormationTrialItemMode CurrentMode = EFormationTrialItemMode.MaxCount;
+
 	private string? NameHandle;
 
 	private string? IconHandle;
+
+	private bool TargetActive;
 
 	protected override void OnRegisterComponent()
 	{
@@ -43,29 +51,127 @@ public class FormationTrialItem : UiPanelBase
 			SetTrialIconInternal(IconHandle);
 		}
 		IconHandle = null;
+		RefreshDisplayMode();
+	}
+
+	public override void SetActive(bool visibility)
+	{
+		if (TargetActive != visibility)
+		{
+			TargetActive = visibility;
+			base.SetActive(visibility);
+		}
+	}
+
+	public void EnableMode(EFormationTrialItemMode mode)
+	{
+		if (IsValidMode(mode))
+		{
+			ModeStates[(int)mode] = true;
+			RefreshDisplayMode();
+		}
+	}
+
+	public void DisableMode(EFormationTrialItemMode mode)
+	{
+		if (IsValidMode(mode))
+		{
+			ModeStates[(int)mode] = false;
+			RefreshDisplayMode();
+		}
+	}
+
+	public void SetMode(EFormationTrialItemMode mode, bool enable)
+	{
+		if (enable)
+		{
+			EnableMode(mode);
+		}
+		else
+		{
+			DisableMode(mode);
+		}
 	}
 
 	public void SetNameText(string name)
 	{
-		if (InAsyncLoading())
+		ApplyNameText(name);
+	}
+
+	public void SetTrialIcon(string resourceId, EFormationTrialItemMode mode = EFormationTrialItemMode.Trail)
+	{
+		if (IsValidMode(mode))
 		{
-			NameHandle = name;
-		}
-		else
-		{
-			SetNameTextInternal(name);
+			ModeIcons[(int)mode] = resourceId;
+			if (mode == CurrentMode)
+			{
+				ApplyTrialIcon(resourceId);
+			}
 		}
 	}
 
-	public void SetTrialIcon(string resourceId)
+	private void RefreshDisplayMode(bool isStart = false)
 	{
+		EFormationTrialItemMode topEnabledMode = GetTopEnabledMode();
+		if (topEnabledMode != CurrentMode || (isStart && topEnabledMode != EFormationTrialItemMode.MaxCount))
+		{
+			CurrentMode = topEnabledMode;
+			if (CurrentMode == EFormationTrialItemMode.MaxCount)
+			{
+				SetActive(visibility: false);
+				return;
+			}
+			SetActive(visibility: true);
+			ApplyTrialIcon(ModeIcons[(int)CurrentMode]);
+		}
+	}
+
+	private EFormationTrialItemMode GetTopEnabledMode()
+	{
+		for (int num = 1; num >= 0; num--)
+		{
+			if (ModeStates[num])
+			{
+				return (EFormationTrialItemMode)num;
+			}
+		}
+		return EFormationTrialItemMode.MaxCount;
+	}
+
+	private static bool IsValidMode(EFormationTrialItemMode mode)
+	{
+		if (mode >= EFormationTrialItemMode.Trail)
+		{
+			return mode < EFormationTrialItemMode.MaxCount;
+		}
+		return false;
+	}
+
+	private void ApplyNameText(string? name)
+	{
+		string text = name ?? string.Empty;
 		if (InAsyncLoading())
 		{
-			IconHandle = resourceId;
+			NameHandle = text;
 		}
 		else
 		{
-			SetTrialIconInternal(resourceId);
+			SetNameTextInternal(text);
+		}
+	}
+
+	private void ApplyTrialIcon(string? resourceId)
+	{
+		if (!string.IsNullOrEmpty(resourceId))
+		{
+			if (InAsyncLoading())
+			{
+				IconHandle = resourceId;
+			}
+			else
+			{
+				SetTrialIconInternal(resourceId);
+			}
 		}
 	}
 

@@ -11,19 +11,19 @@ public sealed class AddDecalRequest : IMessage<AddDecalRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SceneIdFieldNumber = 7;
+	public const int SceneIdFieldNumber = 11;
 
 	private int sceneId_;
 
-	public const int PositionFieldNumber = 14;
+	public const int PositionFieldNumber = 7;
 
 	private Vector position_;
 
-	public const int RotationFieldNumber = 5;
+	public const int RotationFieldNumber = 10;
 
 	private Vector rotation_;
 
-	public const int EffectIdFieldNumber = 2;
+	public const int EffectIdFieldNumber = 5;
 
 	private int effectId_;
 
@@ -207,23 +207,23 @@ public sealed class AddDecalRequest : IMessage<AddDecalRequest>, IMessage, IEqua
 	{
 		if (EffectId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(EffectId);
+		}
+		if (position_ != null)
+		{
+			output.WriteRawTag((byte)58);
+			output.WriteMessage((IMessage)(object)Position);
 		}
 		if (rotation_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Rotation);
 		}
 		if (SceneId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(SceneId);
-		}
-		if (position_ != null)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)Position);
 		}
 		if (_unknownFields != null)
 		{
@@ -313,25 +313,25 @@ public sealed class AddDecalRequest : IMessage<AddDecalRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 40u:
 				EffectId = input.ReadInt32();
 				break;
-			case 42u:
+			case 58u:
+				if (position_ == null)
+				{
+					Position = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)Position);
+				break;
+			case 82u:
 				if (rotation_ == null)
 				{
 					Rotation = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Rotation);
 				break;
-			case 56u:
+			case 88u:
 				SceneId = input.ReadInt32();
-				break;
-			case 114u:
-				if (position_ == null)
-				{
-					Position = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)Position);
 				break;
 			}
 		}

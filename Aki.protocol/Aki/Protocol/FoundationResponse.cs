@@ -11,11 +11,11 @@ public sealed class FoundationResponse : IMessage<FoundationResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int ActiveOperateFieldNumber = 14;
+	public const int ActiveOperateFieldNumber = 15;
 
 	private int activeOperate_;
 
@@ -153,12 +153,12 @@ public sealed class FoundationResponse : IMessage<FoundationResponse>, IMessage,
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (ActiveOperate != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ActiveOperate);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class FoundationResponse : IMessage<FoundationResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 112u:
+			case 120u:
 				ActiveOperate = input.ReadInt32();
 				break;
 			}

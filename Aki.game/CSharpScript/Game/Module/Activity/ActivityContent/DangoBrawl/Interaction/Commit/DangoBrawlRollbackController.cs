@@ -160,7 +160,7 @@ public class DangoBrawlRollbackController
 				int num = item?.MyConfigId ?? item2?.MyConfigId ?? 0;
 				if (num <= 0)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[ServerAnchor] uid={uid} 两区数据均无，跳过锚点还原", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[ServerAnchor] uid={uid} 两区数据均无，跳过锚点还原", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -202,7 +202,7 @@ public class DangoBrawlRollbackController
 					continue;
 				}
 				restoreReport.FailedUids.Add(item6.Uid);
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[ServerAnchor] uid={item6.Uid} 锚点格被占（未确认乐观操作），降级入备战席 pos=[{item3.RowIndex},{item3.ColIndex}]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[ServerAnchor] uid={item6.Uid} 锚点格被占（未确认乐观操作），降级入备战席 pos=[{item3.RowIndex},{item3.ColIndex}]", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -212,7 +212,7 @@ public class DangoBrawlRollbackController
 					benchData.AddItemDataToMap(DangoBrawlBenchServerData.MakeData(item6.Uid, item6.ConfigId), item6.Anchor.BenchPos);
 					continue;
 				}
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[ServerAnchor] uid={item6.Uid} 无服务器锚点（确认点覆盖有漏？），降级入备战席", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[ServerAnchor] uid={item6.Uid} 无服务器锚点（确认点覆盖有漏？），降级入备战席", default(ReadOnlySpan<(string, object)>));
 			}
 			benchData.AddItemDataToMap(DangoBrawlBenchServerData.MakeData(item6.Uid, item6.ConfigId));
 			flag = true;
@@ -340,7 +340,7 @@ public class DangoBrawlRollbackController
 		if (!bag.AddItemData(s.Item, emitEvent: false))
 		{
 			report.FailedUids.Add(s.Item.MyUid);
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[RollbackController] uid={s.Item.MyUid} 还原回背包失败（格子被占/越界），pos=[{s.Pos.RowIndex},{s.Pos.ColIndex}]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[RollbackController] uid={s.Item.MyUid} 还原回背包失败（格子被占/越界），pos=[{s.Pos.RowIndex},{s.Pos.ColIndex}]", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -416,7 +416,7 @@ public class DangoBrawlRollbackController
 		num += AuditGhosts(EItemZone.Bench, dangoBrawlItemZone2, hashSet, reason);
 		if (num > 0)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[RollbackController] 对账修正 {num} 处（{reason}）", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[RollbackController] 对账修正 {num} 处（{reason}）", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -434,11 +434,11 @@ public class DangoBrawlRollbackController
 		if (dangoBrawlViewItemBase != null)
 		{
 			own.AcceptPanel(dangoBrawlViewItemBase, itemData, playEnterSeq: false);
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[RollbackController] uid={uid} panel 区域错位，已迁回 {expected}（{reason}）", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[RollbackController] uid={uid} panel 区域错位，已迁回 {expected}（{reason}）", default(ReadOnlySpan<(string, object)>));
 			return 1;
 		}
 		own.FallbackAddItemPanel(uid, playEnterSeq: false);
-		Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[RollbackController] uid={uid} panel 缺失，已按数据重建于 {expected}（{reason}）", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[RollbackController] uid={uid} panel 缺失，已按数据重建于 {expected}（{reason}）", default(ReadOnlySpan<(string, object)>));
 		return 1;
 	}
 
@@ -452,7 +452,7 @@ public class DangoBrawlRollbackController
 			if (!skipUids.Contains(item) && ResolveZone(item) == EItemZone.None)
 			{
 				zone.RemoveItemPanel(item);
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[RollbackController] uid={item} 幽灵视图（两区数据均无），已从 {zoneKind} 删除（{reason}）", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[RollbackController] uid={item} 幽灵视图（两区数据均无），已从 {zoneKind} 删除（{reason}）", default(ReadOnlySpan<(string, object)>));
 				num++;
 			}
 		}

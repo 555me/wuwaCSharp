@@ -47,11 +47,6 @@ public struct IPreQuest : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPreQuest GetRootAsIPreQuest(ByteBuffer _bb)
 	{
 		return GetRootAsIPreQuest(_bb, default);
@@ -73,67 +68,5 @@ public struct IPreQuest : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPreQuest> CreateIPreQuest(FlatBufferBuilder builder, EVisibleCondition Type = EVisibleCondition.Weather, ECompare Compare = ECompare.Eq, int PreQuestId = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddPreQuestId(builder, PreQuestId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndIPreQuest(builder);
-	}
-
-	public static void StartIPreQuest(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisibleCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddPreQuestId(FlatBufferBuilder builder, int preQuestId)
-	{
-		builder.AddInt(2, preQuestId, 0);
-	}
-
-	public static Offset<IPreQuest> EndIPreQuest(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPreQuest>(builder.EndTable());
-	}
-
-	public IPreQuestT UnPack()
-	{
-		IPreQuestT preQuestT = new IPreQuestT();
-		UnPackTo(preQuestT);
-		return preQuestT;
-	}
-
-	public void UnPackTo(IPreQuestT _o)
-	{
-		_o.Type = Type;
-		_o.Compare = Compare;
-		_o.PreQuestId = PreQuestId;
-	}
-
-	public static Offset<IPreQuest> Pack(FlatBufferBuilder builder, IPreQuestT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPreQuest(builder, _o.Type, _o.Compare, _o.PreQuestId);
 	}
 }

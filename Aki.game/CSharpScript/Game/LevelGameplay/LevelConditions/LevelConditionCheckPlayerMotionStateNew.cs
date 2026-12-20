@@ -12,16 +12,16 @@ public class LevelConditionCheckPlayerMotionStateNew : LevelConditionBase
 		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b1: Expected I4, but got Unknown
-		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0253: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0256: Invalid comparison between Unknown and I4
-		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fc: Expected I4, but got Unknown
+		//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0272: Invalid comparison between Unknown and I4
+		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0200: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0218: Expected I4, but got Unknown
 		if (inConditionInfo == null)
 		{
 			return false;
@@ -30,13 +30,13 @@ public class LevelConditionCheckPlayerMotionStateNew : LevelConditionBase
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)7, "[CheckPlayerMotionState]无法获取当前角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)7, "[CheckPlayerMotionState]无法获取当前角色", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CharacterUnifiedStateComponent component = ((Entity)getCurrentEntity.Entity).GetComponent<CharacterUnifiedStateComponent>();
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)7, "[CheckPlayerMotionState]无法获取当前角色UnifiedState组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)7, "[CheckPlayerMotionState]无法获取当前角色UnifiedState组件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		bool flag = false;
@@ -74,6 +74,9 @@ public class LevelConditionCheckPlayerMotionStateNew : LevelConditionBase
 		case 13:
 			flag = component.PositionState == ECharPositionState.Ride && component.MoveState == ECharMoveState.Gongduola;
 			break;
+		case 3:
+			flag = component.PositionState == ECharPositionState.Water && component.MoveState == ECharMoveState.Diving;
+			break;
 		default:
 			flag2 = true;
 			break;
@@ -83,7 +86,7 @@ public class LevelConditionCheckPlayerMotionStateNew : LevelConditionBase
 			BaseTagComponent component2 = ((Entity)getCurrentEntity.Entity).GetComponent<BaseTagComponent>();
 			if (component2 == null)
 			{
-				Log.Instance.Warn((ELogModule)120, (ELogAuthor)7, "[CheckPlayerMotionState]无法获取当前角色CharacterGameplayTag组件", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)123, (ELogAuthor)7, "[CheckPlayerMotionState]无法获取当前角色CharacterGameplayTag组件", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 			motionState = val.MotionState;

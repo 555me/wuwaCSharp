@@ -55,14 +55,14 @@ public class BulletLog
 			if (gasDebug)
 			{
 			}
-			Log.Instance.LogWithLevel(logLevel, (ELogModule)72, author, message, readOnlySpan2);
+			Log.Instance.LogWithLevel(logLevel, (ELogModule)74, author, message, readOnlySpan2);
 		}
 		else
 		{
 			if (gasDebug)
 			{
 			}
-			Log.Instance.LogWithLevel(logLevel, (ELogModule)72, author, message, pairs);
+			Log.Instance.LogWithLevel(logLevel, (ELogModule)74, author, message, pairs);
 		}
 	}
 }

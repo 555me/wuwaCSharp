@@ -11,7 +11,7 @@ public sealed class SignatureUpdateNotify : IMessage<SignatureUpdateNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SignatureFieldNumber = 4;
+	public const int SignatureFieldNumber = 6;
 
 	private string signature_ = "";
 
@@ -126,7 +126,7 @@ public sealed class SignatureUpdateNotify : IMessage<SignatureUpdateNotify>, IMe
 	{
 		if (Signature.Length != 0)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)50);
 			output.WriteString(Signature);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SignatureUpdateNotify : IMessage<SignatureUpdateNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

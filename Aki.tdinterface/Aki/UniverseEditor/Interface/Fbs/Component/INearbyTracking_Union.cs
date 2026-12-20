@@ -7,6 +7,6 @@ public enum INearbyTracking_Union : byte
 	IIconNearbyTracking,
 	IAudioPointNearbyTracking,
 	ICompassTracking,
-	IDarkTideNearbyTracking,
-	IStealthNearbyTracking
+	IStealthNearbyTracking,
+	IMainlineGuideNearbyTracking
 }

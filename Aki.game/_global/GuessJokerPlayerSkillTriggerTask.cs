@@ -24,7 +24,7 @@ public class GuessJokerPlayerSkillTriggerTask : GuessJokerTaskBase
 
 	protected override void OnExecute()
 	{
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, $"玩家技能触发：{SkillId} 剩余次数：{SkillRemindCount}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, $"玩家技能触发：{SkillId} 剩余次数：{SkillRemindCount}", default(ReadOnlySpan<(string, object)>));
 		GuessJokerGamePlayView gamePlayView = GuessJokerGamePlayModel.Instance.GetGamePlayView();
 		if (gamePlayView == null)
 		{
@@ -40,11 +40,11 @@ public class GuessJokerPlayerSkillTriggerTask : GuessJokerTaskBase
 		{
 			if (IsFinished() || IsAutoAbandoning)
 			{
-				Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "任务已完成或正在自动放弃，忽略玩家点击", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "任务已完成或正在自动放弃，忽略玩家点击", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (!CanSendRequest())
 			{
-				Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "技能请求进行中，忽略重复点击", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "技能请求进行中，忽略重复点击", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

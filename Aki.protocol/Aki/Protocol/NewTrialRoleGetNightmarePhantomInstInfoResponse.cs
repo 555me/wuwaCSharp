@@ -13,19 +13,19 @@ public sealed class NewTrialRoleGetNightmarePhantomInstInfoResponse : IMessage<N
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 1;
+	public const int CodeFieldNumber = 4;
 
 	private ErrorCode code_;
 
-	public const int InsInfoListFieldNumber = 4;
+	public const int InsInfoListFieldNumber = 9;
 
-	private static readonly FieldCodec<NightmarePhantomInstInfo> _repeated_insInfoList_codec = FieldCodec.ForMessage<NightmarePhantomInstInfo>(34u, NightmarePhantomInstInfo.Parser);
+	private static readonly FieldCodec<NightmarePhantomInstInfo> _repeated_insInfoList_codec = FieldCodec.ForMessage<NightmarePhantomInstInfo>(74u, NightmarePhantomInstInfo.Parser);
 
 	private readonly RepeatedField<NightmarePhantomInstInfo> insInfoList_ = new RepeatedField<NightmarePhantomInstInfo>();
 
-	public const int SaveInsIdListFieldNumber = 7;
+	public const int SaveInsIdListFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_saveInsIdList_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_saveInsIdList_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> saveInsIdList_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class NewTrialRoleGetNightmarePhantomInstInfoResponse : IMessage<N
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)Code);
 		}
 		insInfoList_.WriteTo(ref output, _repeated_insInfoList_codec);
@@ -224,14 +224,14 @@ public sealed class NewTrialRoleGetNightmarePhantomInstInfoResponse : IMessage<N
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 32u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 34u:
+			case 74u:
 				insInfoList_.AddEntriesFrom(ref input, _repeated_insInfoList_codec);
 				break;
-			case 56u:
-			case 58u:
+			case 104u:
+			case 106u:
 				saveInsIdList_.AddEntriesFrom(ref input, _repeated_saveInsIdList_codec);
 				break;
 			}

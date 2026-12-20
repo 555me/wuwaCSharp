@@ -13,9 +13,9 @@ public sealed class PhantomBattleDiscardCardRequest : IMessage<PhantomBattleDisc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DiscardCardIdsFieldNumber = 13;
+	public const int DiscardCardIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_discardCardIds_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_discardCardIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> discardCardIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleDiscardCardRequest : IMessage<PhantomBattleDisc
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104 && num != 106)
+			if (num != 88 && num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

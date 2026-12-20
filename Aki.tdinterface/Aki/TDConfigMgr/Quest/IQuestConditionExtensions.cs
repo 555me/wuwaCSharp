@@ -9,19 +9,19 @@ public static class IQuestConditionExtensions
 	{
 		if (!(p is ICheckEntityStateQuestCondition checkEntityStateQuestCondition))
 		{
-			if (!(p is IDetectCombatState2Condition detectCombatState2Condition))
+			if (!(p is ICompareActorVar compareActorVar))
 			{
 				if (!(p is ICompareVarConditionInChildQuest compareVarConditionInChildQuest))
 				{
-					if (p is ICompareActorVar compareActorVar)
+					if (p is IDetectCombatState2Condition detectCombatState2Condition)
 					{
-						return compareActorVar.Conditions;
+						return detectCombatState2Condition.Conditions;
 					}
 					throw new NotImplementedException("获取类型:" + p.GetType().Name + "的Conditions的字段失败");
 				}
 				return compareVarConditionInChildQuest.Conditions;
 			}
-			return detectCombatState2Condition.Conditions;
+			return compareActorVar.Conditions;
 		}
 		return checkEntityStateQuestCondition.Conditions;
 	}

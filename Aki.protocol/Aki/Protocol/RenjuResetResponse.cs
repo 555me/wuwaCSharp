@@ -11,7 +11,7 @@ public sealed class RenjuResetResponse : IMessage<RenjuResetResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 2;
+	public const int ErrCodeFieldNumber = 14;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class RenjuResetResponse : IMessage<RenjuResetResponse>, IMessage,
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RenjuResetResponse : IMessage<RenjuResetResponse>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,13 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(1080, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1080)]
 public class AKuroMoveTriggerController : AInfo, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __RegisterController_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint ControllerPtr;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroMovement.KuroMoveTriggerController";
 
 	private static nint _ClassPtr;
@@ -32,12 +24,6 @@ public class AKuroMoveTriggerController : AInfo, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_Records;
 
 	private TArray<FOverlapActorRecord>? _Records;
-
-	private static nint __UnRegisterController_NativeFunctionPtr;
-
-	private static nint __RegisterController_NativeFunctionPtr;
-
-	private static nint __InitAllTriggers_NativeFunctionPtr;
 
 	public FOnKuroMovementTrigger Callback
 	{
@@ -80,26 +66,24 @@ public class AKuroMoveTriggerController : AInfo, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe static void UnRegisterController()
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void UnRegisterController();
+
+	public static void RegisterController(AKuroMoveTriggerController? ControllerPtr)
 	{
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __UnRegisterController_NativeFunctionPtr, null);
+		__RegisterController_Internal(ControllerPtr?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe static void RegisterController(AKuroMoveTriggerController? ControllerPtr)
+	public void InitAllTriggers()
 	{
-		__RegisterController_FunctionParams* ptr = (__RegisterController_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__RegisterController_NativeFunctionPtr, ptr);
-		ptr->ControllerPtr = ControllerPtr?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __RegisterController_NativeFunctionPtr, ptr);
+		__InitAllTriggers_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void InitAllTriggers()
-	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __InitAllTriggers_NativeFunctionPtr, null);
-	}
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __RegisterController_Internal(nint ControllerPtr);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __InitAllTriggers_Internal(nint @this);
 
 	static AKuroMoveTriggerController()
 	{

@@ -21,11 +21,6 @@ public struct IPerceptionNotifyGatherToPlayer : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPerceptionNotifyGatherToPlayer GetRootAsIPerceptionNotifyGatherToPlayer(ByteBuffer _bb)
 	{
 		return GetRootAsIPerceptionNotifyGatherToPlayer(_bb, default);
@@ -47,53 +42,5 @@ public struct IPerceptionNotifyGatherToPlayer : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPerceptionNotifyGatherToPlayer> CreateIPerceptionNotifyGatherToPlayer(FlatBufferBuilder builder, EBattleStatePerceptionBehavior Type = EBattleStatePerceptionBehavior.NotifyGatherToPlayer)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPerceptionNotifyGatherToPlayer(builder);
-	}
-
-	public static void StartIPerceptionNotifyGatherToPlayer(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBattleStatePerceptionBehavior type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPerceptionNotifyGatherToPlayer> EndIPerceptionNotifyGatherToPlayer(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPerceptionNotifyGatherToPlayer>(builder.EndTable());
-	}
-
-	public IPerceptionNotifyGatherToPlayerT UnPack()
-	{
-		IPerceptionNotifyGatherToPlayerT perceptionNotifyGatherToPlayerT = new IPerceptionNotifyGatherToPlayerT();
-		UnPackTo(perceptionNotifyGatherToPlayerT);
-		return perceptionNotifyGatherToPlayerT;
-	}
-
-	public void UnPackTo(IPerceptionNotifyGatherToPlayerT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPerceptionNotifyGatherToPlayer> Pack(FlatBufferBuilder builder, IPerceptionNotifyGatherToPlayerT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPerceptionNotifyGatherToPlayer(builder, _o.Type);
 	}
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,7 +10,7 @@ public struct SummonCfg : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? InheritSummonerAttributeCache;
+	private Dictionary<int, IntArray>? InheritSummonerAttributeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -493,13 +492,7 @@ public struct SummonCfg : IFlatbufferObject
 	{
 		if (InheritSummonerAttributeCache == null)
 		{
-			InheritSummonerAttributeCache = InheritSummonerAttributeIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			InheritSummonerAttributeCache = InheritSummonerAttributeIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetInheritSummonerAttributeFrozenDict()
-	{
-		EnsureInheritSummonerAttributeCacheIfNeeded();
-		return InheritSummonerAttributeCache;
 	}
 }

@@ -13,9 +13,9 @@ public sealed class GiantStableValueActivityRequest : IMessage<GiantStableValueA
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardIdsFieldNumber = 4;
+	public const int RewardIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> rewardIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class GiantStableValueActivityRequest : IMessage<GiantStableValueA
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32 && num != 34)
+			if (num != 88 && num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

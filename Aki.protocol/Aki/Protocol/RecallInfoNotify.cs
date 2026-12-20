@@ -13,15 +13,15 @@ public sealed class RecallInfoNotify : IMessage<RecallInfoNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallInfosFieldNumber = 11;
+	public const int RecallInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<RecallInfo> _repeated_recallInfos_codec = FieldCodec.ForMessage<RecallInfo>(90u, RecallInfo.Parser);
+	private static readonly FieldCodec<RecallInfo> _repeated_recallInfos_codec = FieldCodec.ForMessage<RecallInfo>(34u, RecallInfo.Parser);
 
 	private readonly RepeatedField<RecallInfo> recallInfos_ = new RepeatedField<RecallInfo>();
 
-	public const int RecallIdsFieldNumber = 7;
+	public const int RecallIdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_recallIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_recallIds_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> recallIds_ = new RepeatedField<int>();
 
@@ -184,11 +184,11 @@ public sealed class RecallInfoNotify : IMessage<RecallInfoNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-			case 58u:
+			case 24u:
+			case 26u:
 				recallIds_.AddEntriesFrom(ref input, _repeated_recallIds_codec);
 				break;
-			case 90u:
+			case 34u:
 				recallInfos_.AddEntriesFrom(ref input, _repeated_recallInfos_codec);
 				break;
 			}

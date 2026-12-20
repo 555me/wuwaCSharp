@@ -106,7 +106,7 @@ public class TsAnimNotifyStateBurst : TsAnimNotifyStateBase, IUnrealUObject, IUn
 				((ACharacter)tsBaseCharacter).CharacterMovement.HitPriority = HitPriority;
 				return true;
 			}
-			Log.Instance.Warn((ELogModule)84, (ELogAuthor)21, "No Entity for TsBaseCharacter", new ReadOnlySpan<(string, object)>(("Name", (object)owner)));
+			Log.Instance.Warn((ELogModule)86, (ELogAuthor)21, "No Entity for TsBaseCharacter", new ReadOnlySpan<(string, object)>(("Name", (object)owner)));
 		}
 		return false;
 	}
@@ -157,7 +157,7 @@ public class TsAnimNotifyStateBurst : TsAnimNotifyStateBase, IUnrealUObject, IUn
 				tsBaseCharacter.GetEntityNoBlueprint().GetComponent<CharacterMoveComponent>().ResetHitPriorityAndGoThrough();
 				return true;
 			}
-			Log.Instance.Warn((ELogModule)84, (ELogAuthor)21, "No Entity for TsBaseCharacter", new ReadOnlySpan<(string, object)>(("Name", (object)owner)));
+			Log.Instance.Warn((ELogModule)86, (ELogAuthor)21, "No Entity for TsBaseCharacter", new ReadOnlySpan<(string, object)>(("Name", (object)owner)));
 		}
 		return false;
 	}

@@ -896,7 +896,7 @@ public class RoundManager : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("controllerId", controller.Id);
 			buffer[1] = ("step", eRoundStep);
-			instance.Error((ELogModule)348, (ELogAuthor)19, "尝试移除未注册步骤的 Controller", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)351, (ELogAuthor)19, "尝试移除未注册步骤的 Controller", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

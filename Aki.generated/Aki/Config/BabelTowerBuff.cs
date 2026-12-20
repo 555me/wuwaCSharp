@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct BabelTowerBuff : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? DifficultPreLevelStarCache;
+	private Dictionary<int, int>? DifficultPreLevelStarCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -252,13 +251,7 @@ public struct BabelTowerBuff : IFlatbufferObject
 	{
 		if (DifficultPreLevelStarCache == null)
 		{
-			DifficultPreLevelStarCache = DifficultPreLevelStarIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DifficultPreLevelStarCache = DifficultPreLevelStarIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetDifficultPreLevelStarFrozenDict()
-	{
-		EnsureDifficultPreLevelStarCacheIfNeeded();
-		return DifficultPreLevelStarCache;
 	}
 }

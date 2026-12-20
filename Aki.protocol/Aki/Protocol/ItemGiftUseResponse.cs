@@ -13,13 +13,13 @@ public sealed class ItemGiftUseResponse : IMessage<ItemGiftUseResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 3;
+	public const int InfosFieldNumber = 4;
 
-	private static readonly FieldCodec<AddCountItemInfo> _repeated_infos_codec = FieldCodec.ForMessage<AddCountItemInfo>(26u, AddCountItemInfo.Parser);
+	private static readonly FieldCodec<AddCountItemInfo> _repeated_infos_codec = FieldCodec.ForMessage<AddCountItemInfo>(34u, AddCountItemInfo.Parser);
 
 	private readonly RepeatedField<AddCountItemInfo> infos_ = new RepeatedField<AddCountItemInfo>();
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class ItemGiftUseResponse : IMessage<ItemGiftUseResponse>, IMessag
 		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class ItemGiftUseResponse : IMessage<ItemGiftUseResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 34u:
 				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
 				break;
-			case 112u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

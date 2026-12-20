@@ -11,19 +11,19 @@ public sealed class ForgeItemRequest : IMessage<ForgeItemRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 14;
+	public const int IdFieldNumber = 5;
 
 	private int id_;
 
-	public const int RoleIdFieldNumber = 12;
+	public const int RoleIdFieldNumber = 3;
 
 	private int roleId_;
 
-	public const int CountFieldNumber = 13;
+	public const int CountFieldNumber = 12;
 
 	private int count_;
 
-	public const int InteractEntityIdFieldNumber = 15;
+	public const int InteractEntityIdFieldNumber = 2;
 
 	private long interactEntityId_;
 
@@ -205,25 +205,25 @@ public sealed class ForgeItemRequest : IMessage<ForgeItemRequest>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (InteractEntityId != 0L)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt64(InteractEntityId);
+		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleId);
-		}
-		if (Count != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(Count);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Id);
 		}
-		if (InteractEntityId != 0L)
+		if (Count != 0)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt64(InteractEntityId);
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(Count);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class ForgeItemRequest : IMessage<ForgeItemRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 16u:
+				InteractEntityId = input.ReadInt64();
+				break;
+			case 24u:
 				RoleId = input.ReadInt32();
 				break;
-			case 104u:
-				Count = input.ReadInt32();
-				break;
-			case 112u:
+			case 40u:
 				Id = input.ReadInt32();
 				break;
-			case 120u:
-				InteractEntityId = input.ReadInt64();
+			case 96u:
+				Count = input.ReadInt32();
 				break;
 			}
 		}

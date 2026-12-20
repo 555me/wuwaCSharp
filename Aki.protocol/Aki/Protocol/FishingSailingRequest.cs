@@ -11,11 +11,11 @@ public sealed class FishingSailingRequest : IMessage<FishingSailingRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FixFieldNumber = 1;
+	public const int FixFieldNumber = 6;
 
 	private bool fix_;
 
-	public const int PortIdFieldNumber = 4;
+	public const int PortIdFieldNumber = 11;
 
 	private int portId_;
 
@@ -153,12 +153,12 @@ public sealed class FishingSailingRequest : IMessage<FishingSailingRequest>, IMe
 	{
 		if (Fix)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(Fix);
 		}
 		if (PortId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(PortId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class FishingSailingRequest : IMessage<FishingSailingRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 48u:
 				Fix = input.ReadBool();
 				break;
-			case 32u:
+			case 88u:
 				PortId = input.ReadInt32();
 				break;
 			}

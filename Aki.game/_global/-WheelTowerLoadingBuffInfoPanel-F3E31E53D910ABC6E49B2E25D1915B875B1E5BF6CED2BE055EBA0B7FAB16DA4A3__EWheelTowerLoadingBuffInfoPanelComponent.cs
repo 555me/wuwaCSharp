@@ -3,5 +3,8 @@ internal enum _003CWheelTowerLoadingBuffInfoPanel_003EF3E31E53D910ABC6E49B2E25D1
 	TxtTeamName,
 	TexBuffIcon,
 	TxtTeamBuffDesc,
-	TxtBuffName
+	TxtBuffName,
+	PnlBuffIcon,
+	TexBuffBgNor,
+	SprBuffBgRed
 }

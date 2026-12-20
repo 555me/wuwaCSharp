@@ -16,6 +16,8 @@ public class MoveCharacterPoint
 
 	public float? MoveSpeed;
 
+	public float? TurnSpeed;
+
 	public List<ActionInfo>? Actions;
 
 	public bool? IsHide;

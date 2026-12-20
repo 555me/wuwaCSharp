@@ -8,6 +8,8 @@ public class DeliverData
 {
 	public GeneralContext? Context;
 
+	public ItemDeliverExtraParam? ExtraParam;
+
 	private readonly List<DeliverSlotData> SlotDataList = new List<DeliverSlotData>();
 
 	public string NpcName = "";
@@ -16,9 +18,10 @@ public class DeliverData
 
 	public string? DescriptionTextId;
 
-	public DeliverData(string npcName, string? titleTextId = null, string? descriptionTextId = null, GeneralContext? content = null)
+	public DeliverData(string npcName, string? titleTextId = null, string? descriptionTextId = null, GeneralContext? content = null, ItemDeliverExtraParam? extraParam = null)
 	{
 		Context = content;
+		ExtraParam = extraParam;
 		NpcName = npcName;
 		TitleTextId = titleTextId;
 		DescriptionTextId = descriptionTextId;
@@ -27,6 +30,7 @@ public class DeliverData
 	public void Clear()
 	{
 		Context = null;
+		ExtraParam = null;
 		SlotDataList.Clear();
 		NpcName = "";
 		DescriptionTextId = "";

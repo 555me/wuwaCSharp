@@ -268,7 +268,7 @@ public class Formation2D(UiViewInfo viewInfo) : FormationFlavorViewBase(viewInfo
 				return new UUIItem[2] { val, val };
 			}
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)108, "[Formation2D] 聚焦引导 extraParam 项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)108, "[Formation2D] 聚焦引导 extraParam 项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 		return null;
 	}
 }

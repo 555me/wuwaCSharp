@@ -11,11 +11,11 @@ public sealed class HitNotify : IMessage<HitNotify>, IMessage, IEquatable<HitNot
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 13;
+	public const int CombatCommonFieldNumber = 10;
 
 	private CombatCommon combatCommon_;
 
-	public const int HitInfoFieldNumber = 9;
+	public const int HitInfoFieldNumber = 5;
 
 	private HitInformation hitInfo_;
 
@@ -153,12 +153,12 @@ public sealed class HitNotify : IMessage<HitNotify>, IMessage, IEquatable<HitNot
 	{
 		if (hitInfo_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)HitInfo);
 		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (_unknownFields != null)
@@ -233,14 +233,14 @@ public sealed class HitNotify : IMessage<HitNotify>, IMessage, IEquatable<HitNot
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 42u:
 				if (hitInfo_ == null)
 				{
 					HitInfo = new HitInformation();
 				}
 				input.ReadMessage((IMessage)(object)HitInfo);
 				break;
-			case 106u:
+			case 82u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();

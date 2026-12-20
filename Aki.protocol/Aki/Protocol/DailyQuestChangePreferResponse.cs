@@ -11,7 +11,7 @@ public sealed class DailyQuestChangePreferResponse : IMessage<DailyQuestChangePr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 6;
+	public const int ErrorIdFieldNumber = 3;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class DailyQuestChangePreferResponse : IMessage<DailyQuestChangePr
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DailyQuestChangePreferResponse : IMessage<DailyQuestChangePr
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -34,11 +34,6 @@ public struct IUseSkillCheckByVisionSummonId : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUseSkillCheckByVisionSummonId GetRootAsIUseSkillCheckByVisionSummonId(ByteBuffer _bb)
 	{
 		return GetRootAsIUseSkillCheckByVisionSummonId(_bb, default);
@@ -60,60 +55,5 @@ public struct IUseSkillCheckByVisionSummonId : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUseSkillCheckByVisionSummonId> CreateIUseSkillCheckByVisionSummonId(FlatBufferBuilder builder, EUseSkillCheckType Type = EUseSkillCheckType.CheckSkillGenre, int VisionId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddVisionId(builder, VisionId);
-		AddType(builder, Type);
-		return EndIUseSkillCheckByVisionSummonId(builder);
-	}
-
-	public static void StartIUseSkillCheckByVisionSummonId(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EUseSkillCheckType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddVisionId(FlatBufferBuilder builder, int visionId)
-	{
-		builder.AddInt(1, visionId, 0);
-	}
-
-	public static Offset<IUseSkillCheckByVisionSummonId> EndIUseSkillCheckByVisionSummonId(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUseSkillCheckByVisionSummonId>(builder.EndTable());
-	}
-
-	public IUseSkillCheckByVisionSummonIdT UnPack()
-	{
-		IUseSkillCheckByVisionSummonIdT useSkillCheckByVisionSummonIdT = new IUseSkillCheckByVisionSummonIdT();
-		UnPackTo(useSkillCheckByVisionSummonIdT);
-		return useSkillCheckByVisionSummonIdT;
-	}
-
-	public void UnPackTo(IUseSkillCheckByVisionSummonIdT _o)
-	{
-		_o.Type = Type;
-		_o.VisionId = VisionId;
-	}
-
-	public static Offset<IUseSkillCheckByVisionSummonId> Pack(FlatBufferBuilder builder, IUseSkillCheckByVisionSummonIdT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUseSkillCheckByVisionSummonId(builder, _o.Type, _o.VisionId);
 	}
 }

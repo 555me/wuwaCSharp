@@ -58,7 +58,7 @@ public class ActivityMapExploreController : ActivityControllerBase
 					ExploreActivityTaskRewardRequest val2 = ExploreActivityTaskRewardRequest.Create();
 					val2.TaskId = taskId;
 					activityMapExploreController.IsRequesting = true;
-					val = Net.Instance.CallAsync((ERequestMessageId)27918, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)15387, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -73,7 +73,7 @@ public class ActivityMapExploreController : ActivityControllerBase
 				ExploreActivityTaskRewardResponse val3 = (ExploreActivityTaskRewardResponse)val.GetResult();
 				if (val3 == null || (int)val3.ErrorCode > 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19374);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17622);
 				}
 				activityMapExploreController.IsRequesting = false;
 				end_IL_000e:;
@@ -142,7 +142,7 @@ public class ActivityMapExploreController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16491, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)24244, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -154,7 +154,7 @@ public class ActivityMapExploreController : ActivityControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16491);
+		Net.Instance.UnRegister((ENotifyMessageId)24244);
 	}
 
 	[AsyncStateMachine(typeof(_003CRequestGetReward_003Ed__9))]

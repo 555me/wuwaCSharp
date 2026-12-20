@@ -47,11 +47,6 @@ public struct IAxisLockScreenConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAxisLockScreenConfig GetRootAsIAxisLockScreenConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIAxisLockScreenConfig(_bb, default);
@@ -73,67 +68,5 @@ public struct IAxisLockScreenConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAxisLockScreenConfig> CreateIAxisLockScreenConfig(FlatBufferBuilder builder, float TriggerAngle = 0f, float FadeInTime = 0f, float FadeOutTime = 0f)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddFadeOutTime(builder, FadeOutTime);
-		AddFadeInTime(builder, FadeInTime);
-		AddTriggerAngle(builder, TriggerAngle);
-		return EndIAxisLockScreenConfig(builder);
-	}
-
-	public static void StartIAxisLockScreenConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddTriggerAngle(FlatBufferBuilder builder, float triggerAngle)
-	{
-		builder.AddFloat(0, triggerAngle, 0.0);
-	}
-
-	public static void AddFadeInTime(FlatBufferBuilder builder, float fadeInTime)
-	{
-		builder.AddFloat(1, fadeInTime, 0.0);
-	}
-
-	public static void AddFadeOutTime(FlatBufferBuilder builder, float fadeOutTime)
-	{
-		builder.AddFloat(2, fadeOutTime, 0.0);
-	}
-
-	public static Offset<IAxisLockScreenConfig> EndIAxisLockScreenConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAxisLockScreenConfig>(builder.EndTable());
-	}
-
-	public IAxisLockScreenConfigT UnPack()
-	{
-		IAxisLockScreenConfigT axisLockScreenConfigT = new IAxisLockScreenConfigT();
-		UnPackTo(axisLockScreenConfigT);
-		return axisLockScreenConfigT;
-	}
-
-	public void UnPackTo(IAxisLockScreenConfigT _o)
-	{
-		_o.TriggerAngle = TriggerAngle;
-		_o.FadeInTime = FadeInTime;
-		_o.FadeOutTime = FadeOutTime;
-	}
-
-	public static Offset<IAxisLockScreenConfig> Pack(FlatBufferBuilder builder, IAxisLockScreenConfigT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAxisLockScreenConfig(builder, _o.TriggerAngle, _o.FadeInTime, _o.FadeOutTime);
 	}
 }

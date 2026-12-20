@@ -34,11 +34,6 @@ public struct IDartChampionOwnerInteractType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDartChampionOwnerInteractType GetRootAsIDartChampionOwnerInteractType(ByteBuffer _bb)
 	{
 		return GetRootAsIDartChampionOwnerInteractType(_bb, default);
@@ -60,60 +55,5 @@ public struct IDartChampionOwnerInteractType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDartChampionOwnerInteractType> CreateIDartChampionOwnerInteractType(FlatBufferBuilder builder, EDartInteractType Type = EDartInteractType.Machine, int CompetitorId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCompetitorId(builder, CompetitorId);
-		AddType(builder, Type);
-		return EndIDartChampionOwnerInteractType(builder);
-	}
-
-	public static void StartIDartChampionOwnerInteractType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartInteractType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompetitorId(FlatBufferBuilder builder, int competitorId)
-	{
-		builder.AddInt(1, competitorId, 0);
-	}
-
-	public static Offset<IDartChampionOwnerInteractType> EndIDartChampionOwnerInteractType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDartChampionOwnerInteractType>(builder.EndTable());
-	}
-
-	public IDartChampionOwnerInteractTypeT UnPack()
-	{
-		IDartChampionOwnerInteractTypeT dartChampionOwnerInteractTypeT = new IDartChampionOwnerInteractTypeT();
-		UnPackTo(dartChampionOwnerInteractTypeT);
-		return dartChampionOwnerInteractTypeT;
-	}
-
-	public void UnPackTo(IDartChampionOwnerInteractTypeT _o)
-	{
-		_o.Type = Type;
-		_o.CompetitorId = CompetitorId;
-	}
-
-	public static Offset<IDartChampionOwnerInteractType> Pack(FlatBufferBuilder builder, IDartChampionOwnerInteractTypeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDartChampionOwnerInteractType(builder, _o.Type, _o.CompetitorId);
 	}
 }

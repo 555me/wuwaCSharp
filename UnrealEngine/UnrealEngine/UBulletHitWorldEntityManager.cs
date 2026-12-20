@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroBullet.BulletHitWorldEntityManager")]
-[UnrealStructLayout(272, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 272)]
+[UnrealStructLayout(512, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 512)]
 public class UBulletHitWorldEntityManager : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroBullet.BulletHitWorldEntityManager";
@@ -73,6 +73,21 @@ public class UBulletHitWorldEntityManager : UObject, IUnrealUObject, IUnrealObje
 	{
 	}
 
+	public void SetEntityIgnoreEnemyBullet(int EntityId, bool bIgnoreEnemyBullet)
+	{
+		__SetEntityIgnoreEnemyBullet_Internal(NativePtr, EntityId, bIgnoreEnemyBullet);
+	}
+
+	public void SetEntityIgnoreBullet(int EntityId, bool bIgnoreBullet)
+	{
+		__SetEntityIgnoreBullet_Internal(NativePtr, EntityId, bIgnoreBullet);
+	}
+
+	public void SetEntityDying(int EntityId, bool bDying)
+	{
+		__SetEntityDying_Internal(NativePtr, EntityId, bDying);
+	}
+
 	public void SetEntityCanDodge(int EntityId, bool bCanDodge)
 	{
 		__SetEntityCanDodge_Internal(NativePtr, EntityId, bCanDodge);
@@ -98,6 +113,21 @@ public class UBulletHitWorldEntityManager : UObject, IUnrealUObject, IUnrealObje
 		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UBulletHitWorldEntityManager>(__GetInstance_Internal());
 	}
 
+	public bool GetEntityIgnoreEnemyBullet(int EntityId)
+	{
+		return __GetEntityIgnoreEnemyBullet_Internal(NativePtr, EntityId);
+	}
+
+	public bool GetEntityIgnoreBullet(int EntityId)
+	{
+		return __GetEntityIgnoreBullet_Internal(NativePtr, EntityId);
+	}
+
+	public bool GetEntityDying(int EntityId)
+	{
+		return __GetEntityDying_Internal(NativePtr, EntityId);
+	}
+
 	public bool GetEntityCanDodge(int EntityId)
 	{
 		return __GetEntityCanDodge_Internal(NativePtr, EntityId);
@@ -117,6 +147,15 @@ public class UBulletHitWorldEntityManager : UObject, IUnrealUObject, IUnrealObje
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetEntityIgnoreEnemyBullet_Internal(nint @this, int EntityId, bool bIgnoreEnemyBullet);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetEntityIgnoreBullet_Internal(nint @this, int EntityId, bool bIgnoreBullet);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetEntityDying_Internal(nint @this, int EntityId, bool bDying);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetEntityCanDodge_Internal(nint @this, int EntityId, bool bCanDodge);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -130,6 +169,15 @@ public class UBulletHitWorldEntityManager : UObject, IUnrealUObject, IUnrealObje
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetInstance_Internal();
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetEntityIgnoreEnemyBullet_Internal(nint @this, int EntityId);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetEntityIgnoreBullet_Internal(nint @this, int EntityId);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetEntityDying_Internal(nint @this, int EntityId);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __GetEntityCanDodge_Internal(nint @this, int EntityId);

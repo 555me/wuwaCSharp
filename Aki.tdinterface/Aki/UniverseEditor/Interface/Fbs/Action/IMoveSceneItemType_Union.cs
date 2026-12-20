@@ -7,5 +7,6 @@ public enum IMoveSceneItemType_Union : byte
 	IMoveToPoint,
 	ICycleMoveToPoints,
 	IMoveToRelativePosition,
-	IMoveToEntity
+	IMoveToEntity,
+	IMoveLimitedByDirection
 }

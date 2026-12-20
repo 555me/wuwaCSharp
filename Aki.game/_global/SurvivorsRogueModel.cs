@@ -117,7 +117,7 @@ public class SurvivorsRogueModel : ModelBase
 		{
 			if (WaveTipsStateInternal == value)
 			{
-				Log.Instance.Info((ELogModule)290, (ELogAuthor)80, "重复设置WaveTipsState, 直接跳过", new ReadOnlySpan<(string, object)>(("State", (object)value)));
+				Log.Instance.Info((ELogModule)293, (ELogAuthor)80, "重复设置WaveTipsState, 直接跳过", new ReadOnlySpan<(string, object)>(("State", (object)value)));
 				return;
 			}
 			WaveTipsStateInternal = value;
@@ -157,7 +157,7 @@ public class SurvivorsRogueModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("合法数量", 4);
 			buffer[1] = ("实际数量", params_?.Count ?? 0);
-			instance.Error((ELogModule)290, (ELogAuthor)80, "幸存者连杀等级配置数量不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)293, (ELogAuthor)80, "幸存者连杀等级配置数量不匹配", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

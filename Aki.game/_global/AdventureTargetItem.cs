@@ -294,7 +294,7 @@ public class AdventureTargetItem : GridProxyAbstract<AdventureTaskRecord>
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Id: ", Data.AdventureTaskBase.Id);
 				buffer2[1] = ("Parma: ", text);
-				instance2.Error((ELogModule)160, (ELogAuthor)5, "配置了错误的开拓任务跳转参数", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)163, (ELogAuthor)5, "配置了错误的开拓任务跳转参数", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -336,7 +336,7 @@ public class AdventureTargetItem : GridProxyAbstract<AdventureTaskRecord>
 			break;
 		}
 		case 9:
-			ProcessDisposableChallengeTabOpen(int.Parse(text));
+			ProcessChallengeTabOpen(int.Parse(text));
 			break;
 		default:
 		{
@@ -344,18 +344,18 @@ public class AdventureTargetItem : GridProxyAbstract<AdventureTaskRecord>
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id: ", Data.AdventureTaskBase.Id);
 			buffer[1] = ("type: ", num);
-			instance.Error((ELogModule)160, (ELogAuthor)5, "配置了错误的开拓任务跳转类型", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)163, (ELogAuthor)5, "配置了错误的开拓任务跳转类型", (ReadOnlySpan<(string, object)>)buffer);
 			break;
 		}
 		}
 	}
 
-	private void ProcessDisposableChallengeTabOpen(int jumpParma)
+	private void ProcessChallengeTabOpen(int jumpParma)
 	{
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 		if (!AdventureGuideModel.Instance.CheckTargetDungeonTypeCanShow((EDungeonType)jumpParma))
 		{
 			AdventureGuideConfig instance = AdventureGuideConfig.Instance;
@@ -410,7 +410,8 @@ public class AdventureTargetItem : GridProxyAbstract<AdventureTaskRecord>
 		}
 		else
 		{
-			AdventureGuideController.Instance.OpenGuideView(EUiTabViewName.DisposableChallengeView, jumpParma);
+			AdventureGuideViewOpenData openData = AdventureGuideController.Instance.CreateChallengeGuideViewOpenData(jumpParma);
+			AdventureGuideController.Instance.OpenGuideViewWithOpenData(openData);
 		}
 	}
 }

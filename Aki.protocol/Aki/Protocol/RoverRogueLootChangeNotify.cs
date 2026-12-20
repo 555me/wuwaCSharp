@@ -13,13 +13,13 @@ public sealed class RoverRogueLootChangeNotify : IMessage<RoverRogueLootChangeNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LootDataFieldNumber = 5;
+	public const int LootDataFieldNumber = 2;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_lootData_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(42u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_lootData_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(18u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> lootData_ = new RepeatedField<RoverRogueGainEntry>();
 
-	public const int EnableUseFieldNumber = 2;
+	public const int EnableUseFieldNumber = 11;
 
 	private bool enableUse_;
 
@@ -142,12 +142,12 @@ public sealed class RoverRogueLootChangeNotify : IMessage<RoverRogueLootChangeNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		lootData_.WriteTo(ref output, _repeated_lootData_codec);
 		if (EnableUse)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(EnableUse);
 		}
-		lootData_.WriteTo(ref output, _repeated_lootData_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RoverRogueLootChangeNotify : IMessage<RoverRogueLootChangeNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				EnableUse = input.ReadBool();
-				break;
-			case 42u:
+			case 18u:
 				lootData_.AddEntriesFrom(ref input, _repeated_lootData_codec);
+				break;
+			case 88u:
+				EnableUse = input.ReadBool();
 				break;
 			}
 		}

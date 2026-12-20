@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using Aki.Config;
 using CSharpScript.Game.KuroSimpleCombat;
 using UnrealEngine;
@@ -273,17 +272,6 @@ public class KscUtil : IStaticVariableResetter
 			return null;
 		}
 		return GetAttrsDataByPropertyConfig(config.Value);
-	}
-
-	public static Dictionary<string, object> GetAttrsDataMapByType<T>(T config)
-	{
-		Dictionary<string, object> dictionary = new Dictionary<string, object>();
-		FieldInfo[] fields = config.GetType().GetFields(BindingFlags.Public);
-		foreach (FieldInfo fieldInfo in fields)
-		{
-			dictionary[fieldInfo.Name] = fieldInfo.GetValue(config);
-		}
-		return dictionary;
 	}
 
 	public static Dictionary<EKSC_AttrType, float> GetAttrsDataByPropertyConfig(KSCBaseProperty config)

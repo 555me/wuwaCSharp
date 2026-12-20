@@ -82,7 +82,7 @@ public class ActivityRegressEntryItemPanel : UiPanelBase
 		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 		if (!Config.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)242, (ELogAuthor)64, "ActivityRegressEntryItemPanel.RefreshView->回流活动入口配置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)245, (ELogAuthor)64, "ActivityRegressEntryItemPanel.RefreshView->回流活动入口配置为空", default(ReadOnlySpan<(string, object)>));
 			SetUiActive(visibility: false);
 			return;
 		}

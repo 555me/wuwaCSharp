@@ -17,9 +17,9 @@ public sealed class PhantomBattleCardPosChangeNotify : IMessage<PhantomBattleCar
 
 	private int gamerIndex_;
 
-	public const int ChangeInfoFieldNumber = 1;
+	public const int ChangeInfoFieldNumber = 4;
 
-	private static readonly FieldCodec<PhantomBattleCardPosChangeInfo> _repeated_changeInfo_codec = FieldCodec.ForMessage<PhantomBattleCardPosChangeInfo>(10u, PhantomBattleCardPosChangeInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleCardPosChangeInfo> _repeated_changeInfo_codec = FieldCodec.ForMessage<PhantomBattleCardPosChangeInfo>(34u, PhantomBattleCardPosChangeInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleCardPosChangeInfo> changeInfo_ = new RepeatedField<PhantomBattleCardPosChangeInfo>();
 
@@ -205,7 +205,7 @@ public sealed class PhantomBattleCardPosChangeNotify : IMessage<PhantomBattleCar
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 34u:
 				changeInfo_.AddEntriesFrom(ref input, _repeated_changeInfo_codec);
 				break;
 			case 64u:

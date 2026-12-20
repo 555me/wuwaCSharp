@@ -4,5 +4,6 @@ public enum IMechCondition_Union : byte
 {
 	NONE,
 	IMechCondition,
-	ICheckPlayerInMech
+	ICheckPlayerInMech,
+	ICheckMechSprintMove
 }

@@ -231,7 +231,7 @@ public class ActivityVersionPreheatSubView : ActivitySubViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("item count", QuestItemList.Count);
 			buffer[1] = ("data count", list.Count);
-			instance.Error((ELogModule)235, (ELogAuthor)65, "任务数据个数与任务ui个数不匹配，隐藏全部任务面板", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)238, (ELogAuthor)65, "任务数据个数与任务ui个数不匹配，隐藏全部任务面板", (ReadOnlySpan<(string, object)>)buffer);
 			{
 				foreach (VersionPreheatQuestItem questItem in QuestItemList)
 				{

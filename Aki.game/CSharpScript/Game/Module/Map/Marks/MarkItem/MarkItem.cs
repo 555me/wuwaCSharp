@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using CSharpScript.Game.Module.Activity.ActivityContent.Geograph;
 using CSharpScript.Game.Module.Area;
 using CSharpScript.Game.Module.AutoPilot;
 using CSharpScript.Game.Module.Map.Controller;
@@ -25,7 +26,7 @@ public abstract class MarkItem : IWorldMapStreamingObject
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetRootItemAsync_003Ed__210 : IAsyncStateMachine
+	private struct _003CGetRootItemAsync_003Ed__211 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -69,7 +70,7 @@ public abstract class MarkItem : IWorldMapStreamingObject
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CGetRootItemAsync_003Ed__210>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CGetRootItemAsync_003Ed__211>(ref val, ref this);
 							return;
 						}
 						goto IL_0088;
@@ -117,7 +118,7 @@ public abstract class MarkItem : IWorldMapStreamingObject
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitInnerViewAsync_003Ed__135 : IAsyncStateMachine
+	private struct _003CInitInnerViewAsync_003Ed__136 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -161,7 +162,7 @@ public abstract class MarkItem : IWorldMapStreamingObject
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitInnerViewAsync_003Ed__135>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitInnerViewAsync_003Ed__136>(ref val2, ref this);
 						return;
 					}
 				}
@@ -204,7 +205,7 @@ public abstract class MarkItem : IWorldMapStreamingObject
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CViewUpdateAsync_003Ed__126 : IAsyncStateMachine
+	private struct _003CViewUpdateAsync_003Ed__127 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -249,7 +250,7 @@ public abstract class MarkItem : IWorldMapStreamingObject
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CViewUpdateAsync_003Ed__126>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CViewUpdateAsync_003Ed__127>(ref val, ref this);
 						return;
 					}
 				}
@@ -534,6 +535,10 @@ public abstract class MarkItem : IWorldMapStreamingObject
 			{
 				return MarkDefine.CanOutOfBoundUpdateTypeSet.Contains(MarkType);
 			}
+			if (MapType == EMapType.WorldMap)
+			{
+				return WorldMapModel.Instance.CanShowTrackedOutOfBound;
+			}
 			return true;
 		}
 	}
@@ -613,6 +618,11 @@ public abstract class MarkItem : IWorldMapStreamingObject
 	}
 
 	public virtual bool IsGamePlayFinishWithReward => IsGamePlayFinishRaw();
+
+	public virtual Vector2D GetDisplayUiPosition(float mapScale)
+	{
+		return Vector2D.Create(UiPosition.X, UiPosition.Y);
+	}
 
 	public void SetAnchorOffset(Vector2D value)
 	{
@@ -759,20 +769,20 @@ public abstract class MarkItem : IWorldMapStreamingObject
 		UpdateVisibleRelativeState();
 	}
 
-	[AsyncStateMachine(typeof(_003CViewUpdateAsync_003Ed__126))]
+	[AsyncStateMachine(typeof(_003CViewUpdateAsync_003Ed__127))]
 	public UniTask ViewUpdateAsync(Vector playerLocation, bool bDragging = false, bool bIsScale = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CViewUpdateAsync_003Ed__126 obj = default;
+		_003CViewUpdateAsync_003Ed__127 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.playerLocation = playerLocation;
 		obj.bDragging = bDragging;
 		obj.bIsScale = bIsScale;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CViewUpdateAsync_003Ed__126>(ref obj);
+		obj._003C_003Et__builder.Start<_003CViewUpdateAsync_003Ed__127>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -796,11 +806,11 @@ public abstract class MarkItem : IWorldMapStreamingObject
 
 	private void ShowView()
 	{
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		if (View == null)
 		{
 			EMarkItemViewType markItemViewType = GetMarkItemViewType();
-			CSharpScript.Game.Module.Map.Marks.MarkItemView.MarkItemView markItemView = MarkItemViewPoolFactory.Get<CSharpScript.Game.Module.Map.Marks.MarkItemView.MarkItemView>($"{markItemViewType}_{MapType}");
+			CSharpScript.Game.Module.Map.Marks.MarkItemView.MarkItemView markItemView = MarkItemViewPoolFactory.Get<CSharpScript.Game.Module.Map.Marks.MarkItemView.MarkItemView>(MapType, markItemViewType);
 			if (markItemView != null)
 			{
 				View = markItemView;
@@ -819,18 +829,18 @@ public abstract class MarkItem : IWorldMapStreamingObject
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInitInnerViewAsync_003Ed__135))]
+	[AsyncStateMachine(typeof(_003CInitInnerViewAsync_003Ed__136))]
 	private UniTask InitInnerViewAsync(CSharpScript.Game.Module.Map.Marks.MarkItemView.MarkItemView view)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitInnerViewAsync_003Ed__135 obj = default;
+		_003CInitInnerViewAsync_003Ed__136 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.view = view;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitInnerViewAsync_003Ed__135>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitInnerViewAsync_003Ed__136>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -860,7 +870,7 @@ public abstract class MarkItem : IWorldMapStreamingObject
 		View.RecycleView(recycleToPoolImmediately);
 		if (!recycleToPoolImmediately)
 		{
-			MarkItemViewPoolFactory.Recycle($"{markItemViewType}_{MapType}", View);
+			MarkItemViewPoolFactory.Recycle(MapType, markItemViewType, View);
 		}
 		View = null;
 	}
@@ -933,6 +943,10 @@ public abstract class MarkItem : IWorldMapStreamingObject
 			flag = flag || instance.IsExtraUiMarkId(mapType, markId);
 		}
 		flag = flag && CheckCanShowViewInExtraUi();
+		if (flag && IsTracked && mapType == EMapType.WorldMap && !WorldMapModel.Instance.CanShowTrackedMark)
+		{
+			flag = false;
+		}
 		if (instance.HasExtraUiTileRange(mapType))
 		{
 			flag = flag && instance.IsInExtraUiTileRange(mapType, UiPosition);
@@ -1029,17 +1043,17 @@ public abstract class MarkItem : IWorldMapStreamingObject
 		return null;
 	}
 
-	[AsyncStateMachine(typeof(_003CGetRootItemAsync_003Ed__210))]
+	[AsyncStateMachine(typeof(_003CGetRootItemAsync_003Ed__211))]
 	public UniTask<UUIItem?> GetRootItemAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetRootItemAsync_003Ed__210 obj = default;
+		_003CGetRootItemAsync_003Ed__211 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UUIItem>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetRootItemAsync_003Ed__210>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetRootItemAsync_003Ed__211>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1341,6 +1355,10 @@ public abstract class MarkItem : IWorldMapStreamingObject
 
 	public virtual bool GetInteractiveFlag()
 	{
+		if (MapType == EMapType.WorldMap && ActivityGeographModel.Instance.IsGeographMapOpen && MarkType != EMarkType.GeographAnswer)
+		{
+			return false;
+		}
 		return IsCanShowView;
 	}
 

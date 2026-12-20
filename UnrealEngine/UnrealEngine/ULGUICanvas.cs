@@ -19,6 +19,8 @@ public class ULGUICanvas : UActorComponent, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_RootCanvasActor;
 
+	internal static int __PropertyOffset_bUseSharedGeometryBuffers;
+
 	internal static int __PropertyOffset_renderTarget;
 
 	internal static int __PropertyOffset_pixelPerfect;
@@ -118,6 +120,18 @@ public class ULGUICanvas : UActorComponent, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(TWeakObjectPtr<AActor>*)(NativePtr + __PropertyOffset_RootCanvasActor) = value;
+		}
+	}
+
+	public unsafe bool bUseSharedGeometryBuffers
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bUseSharedGeometryBuffers);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bUseSharedGeometryBuffers) = value;
 		}
 	}
 
@@ -620,6 +634,11 @@ public class ULGUICanvas : UActorComponent, IUnrealUObject, IUnrealObject
 	{
 	}
 
+	public void SetUseSharedGeometryBuffers(bool Value)
+	{
+		__SetUseSharedGeometryBuffers_Internal(NativePtr, Value);
+	}
+
 	public void SetUIRenderable(bool bNewRenderable)
 	{
 		__SetUIRenderable_Internal(NativePtr, bNewRenderable);
@@ -718,6 +737,11 @@ public class ULGUICanvas : UActorComponent, IUnrealUObject, IUnrealObject
 	public FIntPoint GetViewportSize()
 	{
 		return __GetViewportSize_Internal(NativePtr);
+	}
+
+	public bool GetUseSharedGeometryBuffers()
+	{
+		return __GetUseSharedGeometryBuffers_Internal(NativePtr);
 	}
 
 	public int GetSubLayerOrder()
@@ -871,6 +895,9 @@ public class ULGUICanvas : UActorComponent, IUnrealUObject, IUnrealObject
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetUseSharedGeometryBuffers_Internal(nint @this, bool Value);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetUIRenderable_Internal(nint @this, bool bNewRenderable);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -929,6 +956,9 @@ public class ULGUICanvas : UActorComponent, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern FIntPoint __GetViewportSize_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetUseSharedGeometryBuffers_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern int __GetSubLayerOrder_Internal(nint @this);

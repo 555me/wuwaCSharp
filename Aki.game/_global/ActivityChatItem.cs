@@ -26,7 +26,7 @@ public class ActivityChatItem : SyncGridProxyAbstract<PhoneMsgChatData>
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayActivityAnimationAsync_003Ed__13 : IAsyncStateMachine
+	private struct _003CPlayActivityAnimationAsync_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -61,7 +61,7 @@ public class ActivityChatItem : SyncGridProxyAbstract<PhoneMsgChatData>
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayActivityAnimationAsync_003Ed__13>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayActivityAnimationAsync_003Ed__16>(ref val2, ref this);
 						return;
 					}
 				}
@@ -144,14 +144,15 @@ public class ActivityChatItem : SyncGridProxyAbstract<PhoneMsgChatData>
 
 	public override void Refresh(PhoneMsgChatData data)
 	{
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
 		PhoneMsgChatData = data;
+		EChatMsgType contentType = data.ContentType;
 		if (!ActivityModel.Instance.IsActivityOpen(data.ActivityId))
 		{
 			SetActive(visibility: false);
@@ -194,9 +195,9 @@ public class ActivityChatItem : SyncGridProxyAbstract<PhoneMsgChatData>
 			}
 		}
 		bool flag = activityById == null || activityById.IsHiddenByConfig() || IsJumpToActivityRestricted();
-		if (data.ContentType == EChatMsgType.ActivityMainView)
+		if (contentType == EChatMsgType.ActivityMainView || contentType == EChatMsgType.ActivityMainViewByController)
 		{
-			flag = flag || !activityById.IsUnLock();
+			flag = flag || activityById == null || !activityById.IsUnLock();
 		}
 		((UUIItem)GetText(2)).SetUIActive(true);
 		if (flag)
@@ -236,13 +237,6 @@ public class ActivityChatItem : SyncGridProxyAbstract<PhoneMsgChatData>
 
 	private void JumpToActivity(PhoneMsgChatData data)
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
 		if (UiManager.Instance.GetViewByName(EUiViewName.QuestView) != null)
 		{
 			UiManager.Instance.CloseView(EUiViewName.QuestView);
@@ -251,36 +245,96 @@ public class ActivityChatItem : SyncGridProxyAbstract<PhoneMsgChatData>
 		{
 			UiManager.Instance.CloseView(EUiViewName.FunctionView);
 		}
-		if (data.ContentType == EChatMsgType.ActivityMainView)
+		if (data.ContentType == EChatMsgType.ActivityMainViewByController)
 		{
-			Nullable config = ConfigActivityViewNameById.GetConfig(data.ActivityId, true);
-			if (config.HasValue)
-			{
-				ActivityViewName value = config.Value;
-				if (!string.IsNullOrEmpty(value.ViewName))
-				{
-					value = config.Value;
-					IActivityControllerBase activityController = ActivityManager.GetActivityController(value.Type);
-					if (activityController != null)
-					{
-						value = config.Value;
-						UniTaskExtensions.Forget<bool>(activityController.OpenViewByViewName((EUiViewName)value.ViewName, data.ActivityId));
-						if (UiManager.Instance.GetViewByName(EUiViewName.CommonActivityView) != null)
-						{
-							UiManager.Instance.CloseView(EUiViewName.CommonActivityView);
-						}
-						ClosePhoneMsgViews();
-						return;
-					}
-				}
-			}
-			Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "活动主界面跳转缺少 ActivityViewName 配置，回退到活动中心", new ReadOnlySpan<(string, object)>(("activityId", (object)data.ActivityId)));
-			ActivityController.Instance.OpenActivityById(data.ActivityId);
+			JumpToActivityMainViewByController(data);
+		}
+		else if (data.ContentType == EChatMsgType.ActivityMainView)
+		{
+			JumpToActivityMainViewByViewName(data);
 		}
 		else
 		{
 			ActivityController.Instance.OpenActivityById(data.ActivityId);
 		}
+	}
+
+	private void JumpToActivityMainViewByViewName(PhoneMsgChatData data)
+	{
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		Nullable config = ConfigActivityViewNameById.GetConfig(data.ActivityId, true);
+		if (config.HasValue)
+		{
+			ActivityViewName value = config.Value;
+			if (!string.IsNullOrEmpty(value.ViewName))
+			{
+				value = config.Value;
+				IActivityControllerBase activityController = ActivityManager.GetActivityController(value.Type);
+				if (activityController == null)
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("p01", data.ActivityId);
+					ref(string, object) reference = ref buffer[1];
+					value = config.Value;
+					reference = ("p02", value.Type);
+					instance.Error((ELogModule)319, (ELogAuthor)107, "[JumpToActivityMainViewByViewName] : 活动主界面跳转失败，活动控制器未注册，回退到活动中心", (ReadOnlySpan<(string, object)>)buffer);
+					ActivityController.Instance.OpenActivityById(data.ActivityId);
+				}
+				else
+				{
+					value = config.Value;
+					UniTaskExtensions.Forget<bool>(activityController.OpenViewByViewName((EUiViewName)value.ViewName, data.ActivityId));
+					CloseViewsAfterJumpToActivityMainView();
+				}
+				return;
+			}
+		}
+		Log.Instance.Error((ELogModule)319, (ELogAuthor)107, "[JumpToActivityMainViewByViewName] : 活动主界面跳转失败，缺少ActivityViewName配置，回退到活动中心", new ReadOnlySpan<(string, object)>(("p01", (object)data.ActivityId)));
+		ActivityController.Instance.OpenActivityById(data.ActivityId);
+	}
+
+	private void JumpToActivityMainViewByController(PhoneMsgChatData data)
+	{
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		ActivityBaseData activityById = ActivityModel.Instance.GetActivityById(data.ActivityId);
+		if (activityById == null)
+		{
+			Log.Instance.Error((ELogModule)319, (ELogAuthor)107, "[JumpToActivityMainViewByController] : 活动主界面跳转失败，活动数据不存在，回退到活动中心", new ReadOnlySpan<(string, object)>(("p01", (object)data.ActivityId)));
+			ActivityController.Instance.OpenActivityById(data.ActivityId);
+		}
+		else if (ActivityManager.GetActivityController(activityById.Type) == null)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("p01", data.ActivityId);
+			buffer[1] = ("p02", activityById.Type);
+			instance.Error((ELogModule)319, (ELogAuthor)107, "[JumpToActivityMainViewByController] : 活动主界面跳转失败，活动控制器未注册，回退到活动中心", (ReadOnlySpan<(string, object)>)buffer);
+			ActivityController.Instance.OpenActivityById(data.ActivityId);
+		}
+		else
+		{
+			ActivityController.Instance.OpenActivityContentView(activityById);
+			CloseViewsAfterJumpToActivityMainView();
+		}
+	}
+
+	private void CloseViewsAfterJumpToActivityMainView()
+	{
+		if (UiManager.Instance.GetViewByName(EUiViewName.CommonActivityView) != null)
+		{
+			UiManager.Instance.CloseView(EUiViewName.CommonActivityView);
+		}
+		ClosePhoneMsgViews();
 	}
 
 	private static bool IsJumpToActivityRestricted()
@@ -300,17 +354,17 @@ public class ActivityChatItem : SyncGridProxyAbstract<PhoneMsgChatData>
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayActivityAnimationAsync_003Ed__13))]
+	[AsyncStateMachine(typeof(_003CPlayActivityAnimationAsync_003Ed__16))]
 	public UniTask PlayActivityAnimationAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayActivityAnimationAsync_003Ed__13 obj = default;
+		_003CPlayActivityAnimationAsync_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayActivityAnimationAsync_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayActivityAnimationAsync_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

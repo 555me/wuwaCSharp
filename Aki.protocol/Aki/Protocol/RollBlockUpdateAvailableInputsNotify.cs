@@ -13,13 +13,13 @@ public sealed class RollBlockUpdateAvailableInputsNotify : IMessage<RollBlockUpd
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 2;
+	public const int IncIdFieldNumber = 8;
 
 	private int incId_;
 
-	public const int AvailableInputsFieldNumber = 4;
+	public const int AvailableInputsFieldNumber = 6;
 
-	private static readonly FieldCodec<RbInput> _repeated_availableInputs_codec = FieldCodec.ForMessage<RbInput>(34u, RbInput.Parser);
+	private static readonly FieldCodec<RbInput> _repeated_availableInputs_codec = FieldCodec.ForMessage<RbInput>(50u, RbInput.Parser);
 
 	private readonly RepeatedField<RbInput> availableInputs_ = new RepeatedField<RbInput>();
 
@@ -142,12 +142,12 @@ public sealed class RollBlockUpdateAvailableInputsNotify : IMessage<RollBlockUpd
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		availableInputs_.WriteTo(ref output, _repeated_availableInputs_codec);
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(IncId);
 		}
-		availableInputs_.WriteTo(ref output, _repeated_availableInputs_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RollBlockUpdateAvailableInputsNotify : IMessage<RollBlockUpd
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				IncId = input.ReadInt32();
-				break;
-			case 34u:
+			case 50u:
 				availableInputs_.AddEntriesFrom(ref input, _repeated_availableInputs_codec);
+				break;
+			case 64u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

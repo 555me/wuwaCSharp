@@ -13,17 +13,17 @@ public sealed class PayGiftInfoResponse : IMessage<PayGiftInfoResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 3;
+	public const int InfosFieldNumber = 10;
 
-	private static readonly FieldCodec<PayGiftInfo> _repeated_infos_codec = FieldCodec.ForMessage<PayGiftInfo>(26u, PayGiftInfo.Parser);
+	private static readonly FieldCodec<PayGiftInfo> _repeated_infos_codec = FieldCodec.ForMessage<PayGiftInfo>(82u, PayGiftInfo.Parser);
 
 	private readonly RepeatedField<PayGiftInfo> infos_ = new RepeatedField<PayGiftInfo>();
 
-	public const int VersionFieldNumber = 4;
+	public const int VersionFieldNumber = 11;
 
 	private string version_ = "";
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
@@ -169,16 +169,16 @@ public sealed class PayGiftInfoResponse : IMessage<PayGiftInfoResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)ErrorCode);
+		}
 		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (Version.Length != 0)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)90);
 			output.WriteString(Version);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class PayGiftInfoResponse : IMessage<PayGiftInfoResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 24u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 82u:
 				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
 				break;
-			case 34u:
+			case 90u:
 				Version = input.ReadString();
-				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class CombineEntitiesRequest : IMessage<CombineEntitiesRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombinePartInfoFieldNumber = 8;
+	public const int CombinePartInfoFieldNumber = 13;
 
 	private CombinePartInfo combinePartInfo_;
 
-	public const int TargetEntityFieldNumber = 3;
+	public const int TargetEntityFieldNumber = 14;
 
 	private long targetEntity_;
 
@@ -151,15 +151,15 @@ public sealed class CombineEntitiesRequest : IMessage<CombineEntitiesRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TargetEntity != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(TargetEntity);
-		}
 		if (combinePartInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)CombinePartInfo);
+		}
+		if (TargetEntity != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(TargetEntity);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class CombineEntitiesRequest : IMessage<CombineEntitiesRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				TargetEntity = input.ReadInt64();
-				break;
-			case 66u:
+			case 106u:
 				if (combinePartInfo_ == null)
 				{
 					CombinePartInfo = new CombinePartInfo();
 				}
 				input.ReadMessage((IMessage)(object)CombinePartInfo);
+				break;
+			case 112u:
+				TargetEntity = input.ReadInt64();
 				break;
 			}
 		}

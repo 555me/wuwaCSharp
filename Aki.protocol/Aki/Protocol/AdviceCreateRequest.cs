@@ -13,17 +13,17 @@ public sealed class AdviceCreateRequest : IMessage<AdviceCreateRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PosFieldNumber = 13;
+	public const int PosFieldNumber = 12;
 
 	private Vector pos_;
 
-	public const int RotFieldNumber = 15;
+	public const int RotFieldNumber = 14;
 
 	private Rotator rot_;
 
-	public const int ContentsFieldNumber = 11;
+	public const int ContentsFieldNumber = 3;
 
-	private static readonly FieldCodec<PbAdviceContent> _repeated_contents_codec = FieldCodec.ForMessage<PbAdviceContent>(90u, PbAdviceContent.Parser);
+	private static readonly FieldCodec<PbAdviceContent> _repeated_contents_codec = FieldCodec.ForMessage<PbAdviceContent>(26u, PbAdviceContent.Parser);
 
 	private readonly RepeatedField<PbAdviceContent> contents_ = new RepeatedField<PbAdviceContent>();
 
@@ -172,12 +172,12 @@ public sealed class AdviceCreateRequest : IMessage<AdviceCreateRequest>, IMessag
 		contents_.WriteTo(ref output, _repeated_contents_codec);
 		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (rot_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)Rot);
 		}
 		if (_unknownFields != null)
@@ -254,17 +254,17 @@ public sealed class AdviceCreateRequest : IMessage<AdviceCreateRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 90u:
+			case 26u:
 				contents_.AddEntriesFrom(ref input, _repeated_contents_codec);
 				break;
-			case 106u:
+			case 98u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
 				break;
-			case 122u:
+			case 114u:
 				if (rot_ == null)
 				{
 					Rot = new Rotator();

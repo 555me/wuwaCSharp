@@ -620,6 +620,9 @@ public class UKuroStaticLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUn
 		return FString.ToStringAndDeleteNativePtr(__GetBaseBoardInfo_Internal());
 	}
 
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern long GetAvailablePhysicalMemoryBytes();
+
 	public static void GetAnimSequencesByAnimMontage(UAnimMontage? AnimMontage, ref TArray<UAnimSequenceBase>? OutAnimSequences)
 	{
 		__GetAnimSequencesByAnimMontage_Internal(AnimMontage?.NativePtr ?? IntPtr.Zero, (OutAnimSequences ?? new TArray<UAnimSequenceBase>()).NativePtr);

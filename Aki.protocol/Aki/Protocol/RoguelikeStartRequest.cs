@@ -13,25 +13,25 @@ public sealed class RoguelikeStartRequest : IMessage<RoguelikeStartRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ContinueLastProgressFieldNumber = 14;
+	public const int ContinueLastProgressFieldNumber = 12;
 
 	private bool continueLastProgress_;
 
-	public const int InstIdFieldNumber = 12;
+	public const int InstIdFieldNumber = 5;
 
 	private int instId_;
 
-	public const int RoleIdsFieldNumber = 10;
+	public const int RoleIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
-	public const int SeasonIdFieldNumber = 13;
+	public const int SeasonIdFieldNumber = 7;
 
 	private int seasonId_;
 
-	public const int SelectHotEntryGroupIdFieldNumber = 3;
+	public const int SelectHotEntryGroupIdFieldNumber = 9;
 
 	private int selectHotEntryGroupId_;
 
@@ -223,25 +223,25 @@ public sealed class RoguelikeStartRequest : IMessage<RoguelikeStartRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SelectHotEntryGroupId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(SelectHotEntryGroupId);
-		}
-		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(InstId);
 		}
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (SeasonId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SeasonId);
+		}
+		if (SelectHotEntryGroupId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(SelectHotEntryGroupId);
 		}
 		if (ContinueLastProgress)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(ContinueLastProgress);
 		}
 		if (_unknownFields != null)
@@ -325,20 +325,20 @@ public sealed class RoguelikeStartRequest : IMessage<RoguelikeStartRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SelectHotEntryGroupId = input.ReadInt32();
-				break;
-			case 80u:
-			case 82u:
-				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
-				break;
-			case 96u:
+			case 40u:
 				InstId = input.ReadInt32();
 				break;
-			case 104u:
+			case 48u:
+			case 50u:
+				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
+				break;
+			case 56u:
 				SeasonId = input.ReadInt32();
 				break;
-			case 112u:
+			case 72u:
+				SelectHotEntryGroupId = input.ReadInt32();
+				break;
+			case 96u:
 				ContinueLastProgress = input.ReadBool();
 				break;
 			}

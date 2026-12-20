@@ -21,11 +21,6 @@ public struct IPullingFoundationType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPullingFoundationType GetRootAsIPullingFoundationType(ByteBuffer _bb)
 	{
 		return GetRootAsIPullingFoundationType(_bb, default);
@@ -47,53 +42,5 @@ public struct IPullingFoundationType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPullingFoundationType> CreateIPullingFoundationType(FlatBufferBuilder builder, EPullingFoundation Type = EPullingFoundation.CategoryMatching)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPullingFoundationType(builder);
-	}
-
-	public static void StartIPullingFoundationType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPullingFoundation type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPullingFoundationType> EndIPullingFoundationType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPullingFoundationType>(builder.EndTable());
-	}
-
-	public IPullingFoundationTypeT UnPack()
-	{
-		IPullingFoundationTypeT pullingFoundationTypeT = new IPullingFoundationTypeT();
-		UnPackTo(pullingFoundationTypeT);
-		return pullingFoundationTypeT;
-	}
-
-	public void UnPackTo(IPullingFoundationTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPullingFoundationType> Pack(FlatBufferBuilder builder, IPullingFoundationTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPullingFoundationType(builder, _o.Type);
 	}
 }

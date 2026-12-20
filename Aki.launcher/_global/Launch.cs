@@ -10,7 +10,6 @@ using CSharpScript.Launcher.Util;
 using CSharpScript.ThirdParty.UniTaskExtensions;
 using CSharpScript.Typing;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class Launch
 {
@@ -37,7 +36,7 @@ public class Launch
 			LauncherLog.Instance.Error("[ScriptBuildInfo] 非编辑器环境 C++ 未开启 NativeWrapper,请检查 SharpherealWrapper.Build.cs 的 bCompileCppNativeWrapper 是否为 true。", default(ReadOnlySpan<(string, object)>));
 		}
 		BP_MainGameInstance_C? bP_MainGameInstance_C = (LaunchGameInstance = gameInstance as BP_MainGameInstance_C);
-		UWorld world = UObjectExtensions.GetWorld((UObject)(object)bP_MainGameInstance_C);
+		UWorld world = UObjectGlobals.GetWorld((UObject)(object)bP_MainGameInstance_C);
 		StaticVariableRegister.CreateRequiredStaticDefaultValue();
 		StartupTraceId = ((object)UKismetGuidLibrary.NewGuid()/*cast due to constrained. prefix*/).ToString();
 		HotPatchLogReport.Instance.Init(StartupTraceId);

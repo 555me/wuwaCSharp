@@ -11,19 +11,19 @@ public sealed class CookFoodRequest : IMessage<CookFoodRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 13;
+	public const int IdFieldNumber = 6;
 
 	private int id_;
 
-	public const int RoleIdFieldNumber = 14;
+	public const int RoleIdFieldNumber = 2;
 
 	private int roleId_;
 
-	public const int CookCountFieldNumber = 10;
+	public const int CookCountFieldNumber = 15;
 
 	private int cookCount_;
 
-	public const int InteractEntityIdFieldNumber = 3;
+	public const int InteractEntityIdFieldNumber = 9;
 
 	private long interactEntityId_;
 
@@ -205,25 +205,25 @@ public sealed class CookFoodRequest : IMessage<CookFoodRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(RoleId);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Id);
+		}
 		if (InteractEntityId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(InteractEntityId);
 		}
 		if (CookCount != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(CookCount);
-		}
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(Id);
-		}
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class CookFoodRequest : IMessage<CookFoodRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				InteractEntityId = input.ReadInt64();
+			case 16u:
+				RoleId = input.ReadInt32();
 				break;
-			case 80u:
-				CookCount = input.ReadInt32();
-				break;
-			case 104u:
+			case 48u:
 				Id = input.ReadInt32();
 				break;
-			case 112u:
-				RoleId = input.ReadInt32();
+			case 72u:
+				InteractEntityId = input.ReadInt64();
+				break;
+			case 120u:
+				CookCount = input.ReadInt32();
 				break;
 			}
 		}

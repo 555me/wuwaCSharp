@@ -42,7 +42,7 @@ public class AnimNotifyAddMaterialControllerDataGroup : UKuroAnimNotify, IUnreal
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", (meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null);
 			buffer[1] = ("动画", animation);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "错误：特效DA不合法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "错误：特效DA不合法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (meshComp == null || !((UnrealObject)meshComp).IsValid())
@@ -51,7 +51,7 @@ public class AnimNotifyAddMaterialControllerDataGroup : UKuroAnimNotify, IUnreal
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Actor", (meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null);
 			buffer2[1] = ("动画", animation);
-			instance2.Error((ELogModule)75, (ELogAuthor)13, "错误：动画Mesh不合法", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)77, (ELogAuthor)13, "错误：动画Mesh不合法", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		AActor owner = ((UActorComponent)meshComp).GetOwner();
@@ -61,7 +61,7 @@ public class AnimNotifyAddMaterialControllerDataGroup : UKuroAnimNotify, IUnreal
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("Actor", ((UActorComponent)meshComp).GetOwner());
 			buffer3[1] = ("动画", animation);
-			instance3.Error((ELogModule)75, (ELogAuthor)13, "错误：动画Owner不合法", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)77, (ELogAuthor)13, "错误：动画Owner不合法", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		for (int i = 0; i < MaterialAssetData.DataMap.Num(); i++)
@@ -74,7 +74,7 @@ public class AnimNotifyAddMaterialControllerDataGroup : UKuroAnimNotify, IUnreal
 				buffer4[0] = ("Actor", (meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null);
 				buffer4[1] = ("动画", animation);
 				buffer4[2] = ("DAGroup", MaterialAssetData);
-				instance4.Error((ELogModule)75, (ELogAuthor)13, "错误：DAGroup的每一个子项不能是Runtime类型,Runtime类型请使用AnimNotifyStateAddMaterialControllerDataGroup", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Error((ELogModule)77, (ELogAuthor)13, "错误：DAGroup的每一个子项不能是Runtime类型,Runtime类型请使用AnimNotifyStateAddMaterialControllerDataGroup", (ReadOnlySpan<(string, object)>)buffer4);
 				return false;
 			}
 		}

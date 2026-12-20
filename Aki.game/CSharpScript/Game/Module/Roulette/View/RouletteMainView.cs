@@ -17,9 +17,37 @@ namespace CSharpScript.Game.Module.Roulette.View;
 
 public class RouletteMainView : UiTickViewBase
 {
+	private static class EDesktopComponents
+	{
+		public const int RouletteItem_8Directions = 0;
+
+		public const int PanelSwitch = 1;
+
+		public const int Toggle1 = 2;
+
+		public const int Toggle3 = 3;
+
+		public const int TxtTips = 4;
+
+		public const int PanelKey = 5;
+
+		public const int RouletteItem_4Directions = 6;
+
+		public const int Toggle2 = 7;
+	}
+
+	private static class EPadComponents
+	{
+		public const int RouletteItem_8Directions = 0;
+
+		public const int RouletteItem_4Directions = 1;
+
+		public const int BtnEdit = 2;
+	}
+
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__8 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__13 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -31,15 +59,21 @@ public class RouletteMainView : UiTickViewBase
 
 		private void MoveNext()
 		{
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0021: Invalid comparison between Unknown and I4
+			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0025: Invalid comparison between Unknown and I4
+			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			RouletteMainView rouletteMainView = _003C_003E4__this;
 			try
@@ -47,14 +81,27 @@ public class RouletteMainView : UiTickViewBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					rouletteMainView.RouletteUiItem = rouletteMainView.GetItem(0);
+					EOperationType operationType = Info.Instance.OperationType;
+					if ((int)operationType != 1)
+					{
+						if ((int)operationType == 2)
+						{
+							rouletteMainView.RouletteUiItem8Directions = rouletteMainView.GetItem(0);
+							rouletteMainView.RouletteUiItem4Directions = rouletteMainView.GetItem(6);
+						}
+					}
+					else
+					{
+						rouletteMainView.RouletteUiItem8Directions = rouletteMainView.GetItem(0);
+						rouletteMainView.RouletteUiItem4Directions = rouletteMainView.GetItem(1);
+					}
 					UniTask val = rouletteMainView.ViewProxy.BeforeStartAsync();
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__8>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__13>(ref val2, ref this);
 						return;
 					}
 				}
@@ -97,9 +144,18 @@ public class RouletteMainView : UiTickViewBase
 
 	private RouletteInputBase? InputManager;
 
-	public UUIItem? RouletteUiItem;
+	private UUIItem RouletteUiItem8Directions;
+
+	private UUIItem RouletteUiItem4Directions;
 
 	private RouletteMainViewProxyBase ViewProxy;
+
+	public UUIItem RouletteUiItem => ViewProxy.RouletteComponentType switch
+	{
+		ERouletteComponentType.EightDirections => RouletteUiItem8Directions, 
+		ERouletteComponentType.FourDirections => RouletteUiItem4Directions, 
+		_ => RouletteUiItem8Directions, 
+	};
 
 	private RouletteComponentMain RouletteComponent => ViewProxy.GetRouletteComponent();
 
@@ -118,7 +174,7 @@ public class RouletteMainView : UiTickViewBase
 		//IL_0057: Invalid comparison between Unknown and I4
 		if (OpenParam == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)38, "[Roulette] 轮盘打开时未获取到参数", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)38, "[Roulette] 轮盘打开时未获取到参数", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -130,7 +186,7 @@ public class RouletteMainView : UiTickViewBase
 		{
 			if ((int)operationType == 2)
 			{
-				int num = 6;
+				int num = 8;
 				List<(int, Type)> list = new List<(int, Type)>(num);
 				CollectionsMarshal.SetCount(list, num);
 				Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -146,8 +202,12 @@ public class RouletteMainView : UiTickViewBase
 				span[num2] = (4, typeof(UUIText));
 				num2++;
 				span[num2] = (5, typeof(UUIItem));
+				num2++;
+				span[num2] = (6, typeof(UUIItem));
+				num2++;
+				span[num2] = (7, typeof(UUIExtendToggle));
 				ComponentRegisterInfos = list;
-				num2 = 2;
+				num2 = 3;
 				List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
 				CollectionsMarshal.SetCount(list2, num2);
 				Span<(int, Delegate)> span2 = CollectionsMarshal.AsSpan(list2);
@@ -155,18 +215,31 @@ public class RouletteMainView : UiTickViewBase
 				span2[num] = (2, new Action<EToggleState>(OnRouletteTypeSwitch));
 				num++;
 				span2[num] = (3, new Action<EToggleState>(OnRouletteTypeSwitch));
+				num++;
+				span2[num] = (7, new Action<EToggleState>(OnRouletteTypeSwitch));
 				BtnBindInfo = list2;
 			}
 		}
 		else
 		{
-			int num = 1;
+			int num = 3;
 			List<(int, Type)> list3 = new List<(int, Type)>(num);
 			CollectionsMarshal.SetCount(list3, num);
 			Span<(int, Type)> span = CollectionsMarshal.AsSpan(list3);
 			int num2 = 0;
 			span[num2] = (0, typeof(UUIItem));
+			num2++;
+			span[num2] = (1, typeof(UUIItem));
+			num2++;
+			span[num2] = (2, typeof(UUIButtonComponent));
 			ComponentRegisterInfos = list3;
+			num2 = 1;
+			List<(int, Delegate)> list4 = new List<(int, Delegate)>(num2);
+			CollectionsMarshal.SetCount(list4, num2);
+			Span<(int, Delegate)> span2 = CollectionsMarshal.AsSpan(list4);
+			num = 0;
+			span2[num] = (2, new Action(OnBtnEditClick));
+			BtnBindInfo = list4;
 		}
 	}
 
@@ -175,17 +248,17 @@ public class RouletteMainView : UiTickViewBase
 		UiInteractLogReport.RecordRouletteOpen();
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__8))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__13))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__8 obj = default;
+		_003COnBeforeStartAsync_003Ed__13 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__8>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__13>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -193,8 +266,8 @@ public class RouletteMainView : UiTickViewBase
 	{
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001c: Invalid comparison between Unknown and I4
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 		ViewProxy.Start();
 		RefreshRouletteType();
 		if ((int)Info.Instance.OperationType == 2)
@@ -203,10 +276,9 @@ public class RouletteMainView : UiTickViewBase
 			GetItem(1).SetUIActive(panelSwitchOpen);
 			SetTips();
 		}
-		SetRouletteParam();
 		float? floatConfig = ConfigCommonParamById.GetFloatConfig("Roulette_Main_Gamepad_DeadLimit");
 		Vector2D beginPos = (Info.Instance.IsInKeyBoard() ? Vector2D.Create((IVector2D)(object)GetRootItem().GetPositionInScreen(true)) : null);
-		InputManager = RouletteInputManager.CreateInput(Info.Instance.InputControllerMainType, beginPos, null, ViewProxy.TouchId, floatConfig);
+		InputManager = RouletteInputManager.CreateInput(Info.Instance.InputControllerMainType, ViewProxy.RouletteType, beginPos, null, ViewProxy.TouchId, floatConfig);
 		InputManager.BindEvent();
 		InputManager.OnInit();
 		InputManager.RouletteViewType = ERouletteViewType.Main;
@@ -227,15 +299,16 @@ public class RouletteMainView : UiTickViewBase
 
 	private void BlockOperation()
 	{
-		BattleUiModel.Instance.ChildViewData.SetChildrenVisible(EBattleUiVisibleReason.ExploreRoulette, new EBattleUiChild[1] { EBattleUiChild.InteractionHint }, bVisible: false);
+		BattleUiModel.Instance.ChildViewData.SetChildrenVisible(EBattleUiVisibleReason.ExploreRoulette, new _003C_003Ez__ReadOnlySingleElementList<EBattleUiChild>(EBattleUiChild.InteractionHint), bVisible: false);
 		EventSystem.Instance.Emit(EEventName.OnRouletteViewVisibleChanged, p1: true);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
 		ViewProxy.RemoveEventListenerByStart();
-		RouletteUiItem = null;
 		ViewProxy.Destroy();
+		RouletteUiItem8Directions = null;
+		RouletteUiItem4Directions = null;
 		if (InputManager != null)
 		{
 			InputManager.Destroy();
@@ -252,7 +325,7 @@ public class RouletteMainView : UiTickViewBase
 
 	private void FreeOperation()
 	{
-		BattleUiModel.Instance.ChildViewData.SetChildrenVisible(EBattleUiVisibleReason.ExploreRoulette, new EBattleUiChild[1] { EBattleUiChild.InteractionHint }, bVisible: true);
+		BattleUiModel.Instance.ChildViewData.SetChildrenVisible(EBattleUiVisibleReason.ExploreRoulette, new _003C_003Ez__ReadOnlySingleElementList<EBattleUiChild>(EBattleUiChild.InteractionHint), bVisible: true);
 		EventSystem.Instance.Emit(EEventName.OnRouletteViewVisibleChanged, p1: false);
 	}
 
@@ -297,6 +370,12 @@ public class RouletteMainView : UiTickViewBase
 		}
 	}
 
+	private void OpenRouletteAssemblyView()
+	{
+		RouletteController.Instance.OpenAssemblyView(ViewProxy.RouletteType);
+		CloseSelf(emitSelectOn: false);
+	}
+
 	private void SetRouletteParam()
 	{
 		SetRouletteInputType();
@@ -322,18 +401,45 @@ public class RouletteMainView : UiTickViewBase
 
 	private void RefreshRouletteType()
 	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Invalid comparison between Unknown and I4
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Invalid comparison between Unknown and I4
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0143: Invalid comparison between Unknown and I4
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+		RouletteComponent.ResetSelection();
+		SetRouletteParam();
+		ERouletteComponentType rouletteComponentType = ViewProxy.RouletteComponentType;
+		RouletteUiItem8Directions.SetUIActive(rouletteComponentType == ERouletteComponentType.EightDirections);
+		RouletteUiItem4Directions.SetUIActive(rouletteComponentType == ERouletteComponentType.FourDirections);
+		bool canOpenAssembly = ViewProxy.GetCanOpenAssembly(ViewProxy.RouletteType);
 		if ((int)Info.Instance.OperationType == 2)
 		{
-			bool canOpenAssembly = ViewProxy.GetCanOpenAssembly(ViewProxy.RouletteType);
 			GetItem(5).SetUIActive(canOpenAssembly);
-			GetExtendToggle(2).SetToggleState(ViewProxy.GetToggle1State().GetValueOrDefault(), false, false, false);
-			GetExtendToggle(3).SetToggleState(ViewProxy.GetToggle2State().GetValueOrDefault(), false, false, false);
+			int count = ViewProxy.RouletteTypeList.Count;
+			UUIExtendToggle? extendToggle = GetExtendToggle(2);
+			((ULGUIBehaviour)extendToggle).RootUIComp.Get().SetUIActive(count >= 2);
+			extendToggle.SetToggleState(ViewProxy.GetToggle1State().GetValueOrDefault(), false, false, false);
+			UUIExtendToggle? extendToggle2 = GetExtendToggle(7);
+			((ULGUIBehaviour)extendToggle2).RootUIComp.Get().SetUIActive(count == 3);
+			extendToggle2.SetToggleState(ViewProxy.GetToggle2State().GetValueOrDefault(), false, false, false);
+			UUIExtendToggle? extendToggle3 = GetExtendToggle(3);
+			((ULGUIBehaviour)extendToggle3).RootUIComp.Get().SetUIActive(count >= 2);
+			extendToggle3.SetToggleState(ViewProxy.GetToggle3State().GetValueOrDefault(), false, false, false);
+		}
+		else if ((int)Info.Instance.OperationType == 1)
+		{
+			((ULGUIBehaviour)GetButton(2)).GetRootComponent().SetUIActive(canOpenAssembly);
 		}
 	}
 
@@ -341,10 +447,9 @@ public class RouletteMainView : UiTickViewBase
 	{
 		if (ViewProxy.CanSwitchType)
 		{
-			var (value, value2) = RouletteComponent.GetCurrentIndexAndAngle();
 			ViewProxy.RouletteTypeSwitch();
+			var (value, value2) = InputManager.SetRouletteType(ViewProxy.RouletteType);
 			RefreshRouletteType();
-			SetRouletteParam();
 			RouletteComponent.Refresh(value, value2);
 		}
 	}
@@ -352,7 +457,7 @@ public class RouletteMainView : UiTickViewBase
 	private void InputControllerMainTypeChange(EInputControllerMainType eInputControllerMainType, EInputControllerMainType inputControllerMainType)
 	{
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "检测到轮盘输入变化,关闭自身", new ReadOnlySpan<(string, object)>(("新输入类型", (object)Info.Instance.InputControllerType)));
+		Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "检测到轮盘输入变化,关闭自身", new ReadOnlySpan<(string, object)>(("新输入类型", (object)Info.Instance.InputControllerType)));
 		CloseSelf(emitSelectOn: false);
 	}
 
@@ -382,12 +487,16 @@ public class RouletteMainView : UiTickViewBase
 
 	private void OnOpenRouletteSetView()
 	{
-		RouletteController.Instance.OpenAssemblyView(ViewProxy.RouletteType);
-		CloseSelf(emitSelectOn: false);
+		OpenRouletteAssemblyView();
 	}
 
 	private void OnRouletteSwitchToggleComponentEmit()
 	{
 		OnRouletteTypeSwitch((EToggleState)0);
+	}
+
+	private void OnBtnEditClick()
+	{
+		OpenRouletteAssemblyView();
 	}
 }

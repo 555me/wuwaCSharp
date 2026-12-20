@@ -915,7 +915,10 @@ public class LordGymThirdBossSelectView : LordGymLordEntranceSelectView
 				//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 				UniTaskExtensions.ContinueWith<bool>(InstanceDungeonEntranceController.Instance.LeaveInstanceDungeon(), (Action<bool>)((bool _) =>
 				{
-					CloseMe();
+					if (UiManager.Instance.IsViewShow(ViewInfo.Name))
+					{
+						CloseMe();
+					}
 				}));
 			};
 			confirmBoxDataNew.IsEscViewTriggerCallBack = false;

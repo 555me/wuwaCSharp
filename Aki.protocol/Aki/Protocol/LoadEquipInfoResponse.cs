@@ -13,13 +13,13 @@ public sealed class LoadEquipInfoResponse : IMessage<LoadEquipInfoResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int EquipListFieldNumber = 5;
+	public const int EquipListFieldNumber = 9;
 
-	private static readonly FieldCodec<RoleSkinEquipData> _repeated_equipList_codec = FieldCodec.ForMessage<RoleSkinEquipData>(42u, RoleSkinEquipData.Parser);
+	private static readonly FieldCodec<RoleSkinEquipData> _repeated_equipList_codec = FieldCodec.ForMessage<RoleSkinEquipData>(74u, RoleSkinEquipData.Parser);
 
 	private readonly RepeatedField<RoleSkinEquipData> equipList_ = new RepeatedField<RoleSkinEquipData>();
 
@@ -145,7 +145,7 @@ public sealed class LoadEquipInfoResponse : IMessage<LoadEquipInfoResponse>, IMe
 		equipList_.WriteTo(ref output, _repeated_equipList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class LoadEquipInfoResponse : IMessage<LoadEquipInfoResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 74u:
 				equipList_.AddEntriesFrom(ref input, _repeated_equipList_codec);
 				break;
-			case 88u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

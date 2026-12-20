@@ -550,7 +550,7 @@ public class DangoBrawlSkillPerformer
 		buffer[1] = ("effectId", Config.Id);
 		buffer[2] = ("hasSkillDa", flag);
 		buffer[3] = ("skillMoveTime", skillMoveTime);
-		instance.Error((ELogModule)345, (ELogAuthor)78, "[SkillPerformer] Skill DA / SkillMoveTime 配置非法组合, 跳过 Skill 起播", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)348, (ELogAuthor)78, "[SkillPerformer] Skill DA / SkillMoveTime 配置非法组合, 跳过 Skill 起播", (ReadOnlySpan<(string, object)>)buffer);
 		LoopStopped = true;
 		SkillFxSpawnRequested = true;
 	}
@@ -828,7 +828,7 @@ public class DangoBrawlSkillPerformer
 		buffer[2] = ("bestDist", (float)Math.Sqrt(Math.Max(num2, 0f)));
 		buffer[3] = ("box", $"({min.X},{min.Y},{min.Z})~({max.X},{max.Y},{max.Z})");
 		buffer[4] = ("existingCount", existing.Count);
-		instance.Warn((ELogModule)345, (ELogAuthor)78, "[DangoRandom] k 次未达标, 返回最远兜底(可能挤/盒子太小)", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)348, (ELogAuthor)78, "[DangoRandom] k 次未达标, 返回最远兜底(可能挤/盒子太小)", (ReadOnlySpan<(string, object)>)buffer);
 		return val;
 	}
 }

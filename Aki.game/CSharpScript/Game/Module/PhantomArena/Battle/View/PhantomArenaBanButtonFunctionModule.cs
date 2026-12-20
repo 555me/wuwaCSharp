@@ -48,19 +48,19 @@ public class PhantomArenaBanButtonFunctionModule
 
 	public void BanButton(UUIButtonComponent button, string reason)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "外部禁用单个按钮", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "外部禁用单个按钮", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
 		OnBanButton(button, reason);
 	}
 
 	public void ResumeButton(UUIButtonComponent button, string reason)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "外部恢复单个按钮", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "外部恢复单个按钮", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
 		OnResumeButton(button, reason);
 	}
 
 	public void BanButtonList(string reason)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "外部禁用全部按钮", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "外部禁用全部按钮", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
 		foreach (UUIButtonComponent key in ButtonMap.Keys)
 		{
 			OnBanButton(key, reason);
@@ -69,7 +69,7 @@ public class PhantomArenaBanButtonFunctionModule
 
 	public void ResumeButtonList(string reason)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "外部恢复全部按钮", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "外部恢复全部按钮", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
 		foreach (UUIButtonComponent key in ButtonMap.Keys)
 		{
 			OnResumeButton(key, reason);

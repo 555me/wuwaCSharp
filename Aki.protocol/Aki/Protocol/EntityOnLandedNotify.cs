@@ -11,7 +11,7 @@ public sealed class EntityOnLandedNotify : IMessage<EntityOnLandedNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 8;
+	public const int IdFieldNumber = 10;
 
 	private long id_;
 
@@ -126,7 +126,7 @@ public sealed class EntityOnLandedNotify : IMessage<EntityOnLandedNotify>, IMess
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EntityOnLandedNotify : IMessage<EntityOnLandedNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

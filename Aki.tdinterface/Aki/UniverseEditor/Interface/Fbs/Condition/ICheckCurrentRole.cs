@@ -60,11 +60,6 @@ public struct ICheckCurrentRole : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckCurrentRole GetRootAsICheckCurrentRole(ByteBuffer _bb)
 	{
 		return GetRootAsICheckCurrentRole(_bb, default);
@@ -106,92 +101,5 @@ public struct ICheckCurrentRole : IFlatbufferObject
 	public IOnlinePlayerConditionTargetParticipator OnlinePlayerConditionTargetOptionAsIOnlinePlayerConditionTargetParticipator()
 	{
 		return this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value;
-	}
-
-	public static Offset<ICheckCurrentRole> CreateICheckCurrentRole(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int RoleId = 0, ECompare Compare = ECompare.Eq, TOnlinePlayerConditionTarget OnlinePlayerConditionTargetOption_type = TOnlinePlayerConditionTarget.NONE, int OnlinePlayerConditionTargetOptionOffset = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddOnlinePlayerConditionTargetOption(builder, OnlinePlayerConditionTargetOptionOffset);
-		AddRoleId(builder, RoleId);
-		AddOnlinePlayerConditionTargetOptionType(builder, OnlinePlayerConditionTargetOption_type);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckCurrentRole(builder);
-	}
-
-	public static void StartICheckCurrentRole(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRoleId(FlatBufferBuilder builder, int roleId)
-	{
-		builder.AddInt(1, roleId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOptionType(FlatBufferBuilder builder, TOnlinePlayerConditionTarget onlinePlayerConditionTargetOptionType)
-	{
-		builder.AddByte(3, (byte)onlinePlayerConditionTargetOptionType, (byte)0);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOption(FlatBufferBuilder builder, int onlinePlayerConditionTargetOptionOffset)
-	{
-		builder.AddOffset(4, onlinePlayerConditionTargetOptionOffset, 0);
-	}
-
-	public static Offset<ICheckCurrentRole> EndICheckCurrentRole(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckCurrentRole>(builder.EndTable());
-	}
-
-	public ICheckCurrentRoleT UnPack()
-	{
-		ICheckCurrentRoleT checkCurrentRoleT = new ICheckCurrentRoleT();
-		UnPackTo(checkCurrentRoleT);
-		return checkCurrentRoleT;
-	}
-
-	public void UnPackTo(ICheckCurrentRoleT _o)
-	{
-		_o.Type = Type;
-		_o.RoleId = RoleId;
-		_o.Compare = Compare;
-		_o.OnlinePlayerConditionTargetOption = new TOnlinePlayerConditionTargetUnion();
-		_o.OnlinePlayerConditionTargetOption.Type = OnlinePlayerConditionTargetOptionType;
-		switch (OnlinePlayerConditionTargetOptionType)
-		{
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetHost:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().Value.UnPack() : null);
-			break;
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetParticipator:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ICheckCurrentRole> Pack(FlatBufferBuilder builder, ICheckCurrentRoleT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TOnlinePlayerConditionTarget onlinePlayerConditionTargetOption_type = ((_o.OnlinePlayerConditionTargetOption != null) ? _o.OnlinePlayerConditionTargetOption.Type : TOnlinePlayerConditionTarget.NONE);
-		int onlinePlayerConditionTargetOptionOffset = ((_o.OnlinePlayerConditionTargetOption != null) ? TOnlinePlayerConditionTargetUnion.Pack(builder, _o.OnlinePlayerConditionTargetOption) : 0);
-		return CreateICheckCurrentRole(builder, _o.Type, _o.RoleId, _o.Compare, onlinePlayerConditionTargetOption_type, onlinePlayerConditionTargetOptionOffset);
 	}
 }

@@ -11,11 +11,11 @@ public sealed class GravityFlipUpdateTypeNotify : IMessage<GravityFlipUpdateType
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int NewGravityFlipTypeFieldNumber = 4;
+	public const int NewGravityFlipTypeFieldNumber = 15;
 
 	private GravityFlipType newGravityFlipType_;
 
@@ -151,15 +151,15 @@ public sealed class GravityFlipUpdateTypeNotify : IMessage<GravityFlipUpdateType
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (NewGravityFlipType != GravityFlipType.GravityUp)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)NewGravityFlipType);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(EntityId);
+		}
+		if (NewGravityFlipType != GravityFlipType.GravityUp)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)NewGravityFlipType);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GravityFlipUpdateTypeNotify : IMessage<GravityFlipUpdateType
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				NewGravityFlipType = (GravityFlipType)input.ReadEnum();
-				break;
-			case 40u:
+			case 64u:
 				EntityId = input.ReadInt64();
+				break;
+			case 120u:
+				NewGravityFlipType = (GravityFlipType)input.ReadEnum();
 				break;
 			}
 		}

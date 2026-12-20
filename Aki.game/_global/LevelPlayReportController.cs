@@ -136,7 +136,7 @@ public class LevelPlayReportController : UiControllerBase
 					GetLevelPlayRewardsRequest val = GetLevelPlayRewardsRequest.Create();
 					val.InstId = instId;
 					val.LevelPlayId = levelPlayId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16467, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28352, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -156,7 +156,7 @@ public class LevelPlayReportController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						Log.Instance.Error((ELogModule)256, (ELogAuthor)87, "请求玩法点奖励返回失败:", new ReadOnlySpan<(string, object)>(("ErrorCode:", (object)val3.ErrorCode)));
+						Log.Instance.Error((ELogModule)259, (ELogAuthor)87, "请求玩法点奖励返回失败:", new ReadOnlySpan<(string, object)>(("ErrorCode:", (object)val3.ErrorCode)));
 					}
 					else
 					{
@@ -232,7 +232,7 @@ public class LevelPlayReportController : UiControllerBase
 				{
 					LevelPlayStateListRequest val = LevelPlayStateListRequest.Create();
 					val.InstLevelPlayStateReqs.AddRange((IEnumerable<InstLevelPlayStateReq>)requestList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17858, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25994, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -252,7 +252,7 @@ public class LevelPlayReportController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						Log.Instance.Error((ELogModule)256, (ELogAuthor)64, "请求玩法点状态返回失败:", new ReadOnlySpan<(string, object)>(("ErrorCode:", (object)val3.ErrorCode)));
+						Log.Instance.Error((ELogModule)259, (ELogAuthor)64, "请求玩法点状态返回失败:", new ReadOnlySpan<(string, object)>(("ErrorCode:", (object)val3.ErrorCode)));
 					}
 					else
 					{
@@ -327,7 +327,7 @@ public class LevelPlayReportController : UiControllerBase
 					LevelPlayVarRequest val = LevelPlayVarRequest.Create();
 					val.InstId = instId;
 					val.LevelPlayId = levelPlayId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17974, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15081, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -348,7 +348,7 @@ public class LevelPlayReportController : UiControllerBase
 					LevelPlayReportModel.Instance.SetRequestDetailFlag(instId, levelPlayId);
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21256);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24397);
 					}
 					else
 					{
@@ -440,7 +440,7 @@ public class LevelPlayReportController : UiControllerBase
 					LevelPlayStateRequest val = LevelPlayStateRequest.Create();
 					val.ArenaId = areaId;
 					val.InstId = sceneId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16155, (IMessage)(object)val, UiDefine.UI_REQUEST_TIMEOUT).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15101, (IMessage)(object)val, UiDefine.UI_REQUEST_TIMEOUT).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -460,7 +460,7 @@ public class LevelPlayReportController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29313);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27082);
 					}
 					else
 					{
@@ -547,7 +547,7 @@ public class LevelPlayReportController : UiControllerBase
 				if (num != 0)
 				{
 					SimpleTrackReportRequest val = SimpleTrackReportRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15365, (IMessage)(object)val, UiDefine.UI_REQUEST_TIMEOUT).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16908, (IMessage)(object)val, UiDefine.UI_REQUEST_TIMEOUT).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -569,7 +569,7 @@ public class LevelPlayReportController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23444);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26759);
 					result = false;
 				}
 				else
@@ -697,12 +697,12 @@ public class LevelPlayReportController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25358, (Action<IMessage, CallbackStatus>)OnLevelPlayGainRewardInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)26190, (Action<IMessage, CallbackStatus>)OnLevelPlayGainRewardInfoNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25358);
+		Net.Instance.UnRegister((ENotifyMessageId)26190);
 	}
 
 	[AsyncStateMachine(typeof(_003CRequestSimpleTrackReportAsync_003Ed__2))]

@@ -101,19 +101,19 @@ public class CombatLog : Singleton
 		switch ((ELogType)logType)
 		{
 		case ELogType.Info:
-			Log.Instance.Info((ELogModule)144, (ELogAuthor)14, text, pairs);
+			Log.Instance.Info((ELogModule)147, (ELogAuthor)14, text, pairs);
 			break;
 		case ELogType.Warn:
-			Log.Instance.Warn((ELogModule)144, (ELogAuthor)14, text, pairs);
+			Log.Instance.Warn((ELogModule)147, (ELogAuthor)14, text, pairs);
 			break;
 		case ELogType.Error:
 			if (stack != null)
 			{
-				Log.Instance.ErrorWithStack((ELogModule)144, (ELogAuthor)14, text, stack, pairs);
+				Log.Instance.ErrorWithStack((ELogModule)147, (ELogAuthor)14, text, stack, pairs);
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)144, (ELogAuthor)14, text, pairs);
+				Log.Instance.Error((ELogModule)147, (ELogAuthor)14, text, pairs);
 			}
 			break;
 		case ELogType.Debug:
@@ -123,13 +123,19 @@ public class CombatLog : Singleton
 
 	public void Info(EDebugModule flag, Entity? entity, string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		GetEntityLogInfo(entity, out long entityId, out string entityTypeName, out string actorName);
-		LogInternal(0, flag, entityId, entityTypeName, actorName, message, pairs);
+		if (Log.Instance.CheckInfo())
+		{
+			GetEntityLogInfo(entity, out long entityId, out string entityTypeName, out string actorName);
+			LogInternal(0, flag, entityId, entityTypeName, actorName, message, pairs);
+		}
 	}
 
 	public void Info(EDebugModule flag, long entityId, string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		LogInternal(0, flag, entityId, string.Empty, string.Empty, message, pairs);
+		if (Log.Instance.CheckInfo())
+		{
+			LogInternal(0, flag, entityId, string.Empty, string.Empty, message, pairs);
+		}
 	}
 
 	[Conditional("DEBUG")]
@@ -154,13 +160,19 @@ public class CombatLog : Singleton
 
 	public void Warn(EDebugModule flag, Entity? entity, string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		GetEntityLogInfo(entity, out long entityId, out string entityTypeName, out string actorName);
-		LogInternal(2, flag, entityId, entityTypeName, actorName, message, pairs);
+		if (Log.Instance.CheckWarn())
+		{
+			GetEntityLogInfo(entity, out long entityId, out string entityTypeName, out string actorName);
+			LogInternal(2, flag, entityId, entityTypeName, actorName, message, pairs);
+		}
 	}
 
 	public void Warn(EDebugModule flag, long entityId, string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		LogInternal(2, flag, entityId, string.Empty, string.Empty, message, pairs);
+		if (Log.Instance.CheckWarn())
+		{
+			LogInternal(2, flag, entityId, string.Empty, string.Empty, message, pairs);
+		}
 	}
 
 	public void Error(EDebugModule flag, Entity? entity, string message, params ReadOnlySpan<(string, object?)> pairs)

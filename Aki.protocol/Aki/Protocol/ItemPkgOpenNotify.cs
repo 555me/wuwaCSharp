@@ -13,9 +13,9 @@ public sealed class ItemPkgOpenNotify : IMessage<ItemPkgOpenNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OpenPkgFieldNumber = 9;
+	public const int OpenPkgFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_openPkg_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_openPkg_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> openPkg_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class ItemPkgOpenNotify : IMessage<ItemPkgOpenNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 48 && num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

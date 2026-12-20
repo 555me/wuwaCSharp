@@ -57,13 +57,13 @@ public class BaseElementalDetectableComponent : EntityComponent
 		IEntityData pbEntityInitData = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetPbEntityInitData();
 		if (pbEntityInitData == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "元素机关初始化失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "元素机关初始化失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ElementalEffectComponent component = TdUtils.GetComponent<ElementalEffectComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)194);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "元素机关配置缺失，初始化失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "元素机关配置缺失，初始化失败", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -84,7 +84,7 @@ public class BaseElementalDetectableComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("error", ex.Message);
-			instance.ErrorWithStack((ELogModule)107, (ELogAuthor)73, "[BaseElementalDetectableComponent] InitByConfig 异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)109, (ELogAuthor)73, "[BaseElementalDetectableComponent] InitByConfig 异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		ElementalType = config.MatchConfig.Type;

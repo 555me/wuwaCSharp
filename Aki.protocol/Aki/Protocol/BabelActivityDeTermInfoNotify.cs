@@ -13,9 +13,9 @@ public sealed class BabelActivityDeTermInfoNotify : IMessage<BabelActivityDeTerm
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BabelActivityDeTermInfosFieldNumber = 6;
+	public const int BabelActivityDeTermInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<BabelActivityDeTermInfo> _repeated_babelActivityDeTermInfos_codec = FieldCodec.ForMessage<BabelActivityDeTermInfo>(50u, BabelActivityDeTermInfo.Parser);
+	private static readonly FieldCodec<BabelActivityDeTermInfo> _repeated_babelActivityDeTermInfos_codec = FieldCodec.ForMessage<BabelActivityDeTermInfo>(74u, BabelActivityDeTermInfo.Parser);
 
 	private readonly RepeatedField<BabelActivityDeTermInfo> babelActivityDeTermInfos_ = new RepeatedField<BabelActivityDeTermInfo>();
 
@@ -160,7 +160,7 @@ public sealed class BabelActivityDeTermInfoNotify : IMessage<BabelActivityDeTerm
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

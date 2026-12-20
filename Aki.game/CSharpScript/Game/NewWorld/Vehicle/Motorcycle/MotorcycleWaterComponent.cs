@@ -6,16 +6,15 @@ namespace CSharpScript.Game.NewWorld.Vehicle.Motorcycle;
 
 public class MotorcycleWaterComponent : EntityComponent
 {
-	[StaticVariableRuleIgnore]
-	private static readonly FVectorDouble WaterAreaDetectExtent = new FVectorDouble(500.0, 500.0, 5000.0);
+	private readonly FVectorDouble WaterAreaDetectExtent = new FVectorDouble(500.0, 500.0, 5000.0);
 
-	private const double IMMERSION_DEPTH = -5.0;
+	private readonly double IMMERSION_DEPTH = -5.0;
 
-	private const double LEAVE_MOTOR_DEPTH = 85.0;
+	private readonly double LEAVE_MOTOR_DEPTH = 85.0;
 
-	private const double SEND_LEAVE_PERIOD = 1000.0;
+	private readonly double SEND_LEAVE_PERIOD = 1000.0;
 
-	private const string WATER_COMP_DISABLE_REASON = "OnVehicleBeenEntered";
+	private readonly string WATER_COMP_DISABLE_REASON = "OnVehicleBeenEntered";
 
 	public MotorcycleTraceWaterCapability? TraceWaterCapability;
 
@@ -80,7 +79,7 @@ public class MotorcycleWaterComponent : EntityComponent
 				EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.MotorcycleWaterAreaChange, value);
 				if (SundryModel.Instance.GetModuleDebugLevel("MotorWater") > 0)
 				{
-					Log.Instance.Info((ELogModule)308, (ELogAuthor)73, "MotorcycleWaterComponent.MotorcycleWaterAreaChange", new ReadOnlySpan<(string, object)>(("InArea", (object)value)));
+					Log.Instance.Info((ELogModule)311, (ELogAuthor)73, "MotorcycleWaterComponent.MotorcycleWaterAreaChange", new ReadOnlySpan<(string, object)>(("InArea", (object)value)));
 				}
 			}
 		}
@@ -96,7 +95,7 @@ public class MotorcycleWaterComponent : EntityComponent
 	{
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		if (MoveComp != null && !MoveComp.IsStandardGravity)
 		{
 			InSwimArea = true;
@@ -188,7 +187,7 @@ public class MotorcycleWaterComponent : EntityComponent
 			Immersion = false;
 			return;
 		}
-		TraceWaterResult traceWaterResult = TraceWaterCapability.TraceWater(SwimAreaHeightAboveActor, -5.0);
+		TraceWaterResult traceWaterResult = TraceWaterCapability.TraceWater(SwimAreaHeightAboveActor, IMMERSION_DEPTH);
 		if (!traceWaterResult.FoundWater)
 		{
 			Immersion = false;
@@ -197,17 +196,17 @@ public class MotorcycleWaterComponent : EntityComponent
 		{
 			Immersion = false;
 		}
-		else if ((double)traceWaterResult.MinWaterHeight > 85.0)
+		else if ((double)traceWaterResult.MinWaterHeight > LEAVE_MOTOR_DEPTH)
 		{
 			if (NextSendLeaveTime <= Time.Instance.Now)
 			{
-				NextSendLeaveTime = Time.Instance.Now + 1000.0;
+				NextSendLeaveTime = Time.Instance.Now + SEND_LEAVE_PERIOD;
 				((EntityComponent)this).Entity.GetComponent<BaseVehiclePerformComponent>()?.TryLeaveAllAtOnce(ELeaveVehicleType.StandUp, "MotorWater");
 				CreatureController.Instance.SetEntityEnable(((EntityComponent)this).Entity, enable: false, "MotorWater", sync: true);
 				Immersion = false;
 			}
 		}
-		else if ((double)traceWaterResult.MinWaterHeight > -5.0)
+		else if ((double)traceWaterResult.MinWaterHeight > IMMERSION_DEPTH)
 		{
 			Immersion = true;
 		}
@@ -221,7 +220,7 @@ public class MotorcycleWaterComponent : EntityComponent
 	{
 		if (DisableHandle.HasValue)
 		{
-			((EntityComponent)this).Enable((int?)DisableHandle.Value, "OnVehicleBeenEntered");
+			((EntityComponent)this).Enable((int?)DisableHandle.Value, WATER_COMP_DISABLE_REASON);
 		}
 		DisableHandle = null;
 		RefreshSwimAreaHeight();
@@ -231,7 +230,7 @@ public class MotorcycleWaterComponent : EntityComponent
 	{
 		InSwimArea = false;
 		Immersion = false;
-		DisableHandle = ((EntityComponent)this).Disable("OnVehicleBeenEntered");
+		DisableHandle = ((EntityComponent)this).Disable(WATER_COMP_DISABLE_REASON);
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
@@ -285,9 +284,9 @@ public class MotorcycleWaterComponent : EntityComponent
 		return true;
 	}
 
-	static MotorcycleWaterComponent()
+	public MotorcycleWaterComponent()
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

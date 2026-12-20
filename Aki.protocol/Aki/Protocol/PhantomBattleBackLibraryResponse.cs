@@ -11,15 +11,15 @@ public sealed class PhantomBattleBackLibraryResponse : IMessage<PhantomBattleBac
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int CardUidFieldNumber = 9;
+	public const int CardUidFieldNumber = 14;
 
 	private int cardUid_;
 
-	public const int CurCardLibraryNumFieldNumber = 12;
+	public const int CurCardLibraryNumFieldNumber = 15;
 
 	private int curCardLibraryNum_;
 
@@ -178,20 +178,20 @@ public sealed class PhantomBattleBackLibraryResponse : IMessage<PhantomBattleBac
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (CardUid != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(CardUid);
 		}
 		if (CurCardLibraryNum != 0)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(CurCardLibraryNum);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
 			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteInt32(CurCardLibraryNum);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PhantomBattleBackLibraryResponse : IMessage<PhantomBattleBac
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 112u:
 				CardUid = input.ReadInt32();
 				break;
-			case 96u:
-				CurCardLibraryNum = input.ReadInt32();
-				break;
 			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+				CurCardLibraryNum = input.ReadInt32();
 				break;
 			}
 		}

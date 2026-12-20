@@ -219,5 +219,17 @@ public enum EClientStorageSystemIdType
 	[OriginalName("RogueResShopNewGoods")]
 	RogueResShopNewGoods = 107,
 	[OriginalName("PhoneMsgLastOpenBigPanelTime")]
-	PhoneMsgLastOpenBigPanelTime = 108
+	PhoneMsgLastOpenBigPanelTime = 108,
+	[OriginalName("MechaSystem")]
+	MechaSystem = 109,
+	[OriginalName("DiceItem")]
+	DiceItem = 110,
+	[OriginalName("MainLineProgressRedDot")]
+	MainLineProgressRedDot = 111,
+	[OriginalName("DiceCollectItem")]
+	DiceCollectItem = 112,
+	[OriginalName("DiceNpc")]
+	DiceNpc = 113,
+	[OriginalName("DicePreset")]
+	DicePreset = 114
 }

@@ -11,11 +11,11 @@ public sealed class TeamMatchInviteRetToHostNotify : IMessage<TeamMatchInviteRet
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 12;
+	public const int InstIdFieldNumber = 14;
 
 	private int instId_;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
@@ -153,12 +153,12 @@ public sealed class TeamMatchInviteRetToHostNotify : IMessage<TeamMatchInviteRet
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TeamMatchInviteRetToHostNotify : IMessage<TeamMatchInviteRet
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 96u:
+			case 112u:
 				InstId = input.ReadInt32();
 				break;
 			}

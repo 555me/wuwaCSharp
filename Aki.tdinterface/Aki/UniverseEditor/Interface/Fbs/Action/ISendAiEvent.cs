@@ -47,11 +47,6 @@ public struct ISendAiEvent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISendAiEvent GetRootAsISendAiEvent(ByteBuffer _bb)
 	{
 		return GetRootAsISendAiEvent(_bb, default);
@@ -73,67 +68,5 @@ public struct ISendAiEvent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISendAiEvent> CreateISendAiEvent(FlatBufferBuilder builder, int EntityId = 0, EAiEventType EventType = EAiEventType.CatAndDogPlayFlow, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		AddEventType(builder, EventType);
-		return EndISendAiEvent(builder);
-	}
-
-	public static void StartISendAiEvent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddEventType(FlatBufferBuilder builder, EAiEventType eventType)
-	{
-		builder.AddByte(1, (byte)eventType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ISendAiEvent> EndISendAiEvent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISendAiEvent>(builder.EndTable());
-	}
-
-	public ISendAiEventT UnPack()
-	{
-		ISendAiEventT sendAiEventT = new ISendAiEventT();
-		UnPackTo(sendAiEventT);
-		return sendAiEventT;
-	}
-
-	public void UnPackTo(ISendAiEventT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.EventType = EventType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ISendAiEvent> Pack(FlatBufferBuilder builder, ISendAiEventT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISendAiEvent(builder, _o.EntityId, _o.EventType, _o.NullMask);
 	}
 }

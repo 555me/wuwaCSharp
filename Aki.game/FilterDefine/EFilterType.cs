@@ -45,5 +45,6 @@ public enum EFilterType
 	PinballRoleClass = 44,
 	PinballWeaponType = 45,
 	PinballWeaponQuality = 46,
-	RoleLangCustomType = 47
+	RoleLangCustomType = 47,
+	DiceGameRarity = 48
 }

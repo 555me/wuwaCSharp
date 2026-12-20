@@ -58,7 +58,7 @@ public class MotorcycleDiyStickerTabView : UiTabViewBase, IMotorcycleDiyTabViewR
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -112,7 +112,7 @@ public class MotorcycleDiyStickerTabView : UiTabViewBase, IMotorcycleDiyTabViewR
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__17>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__21>(ref val2, ref this);
 						return;
 					}
 				}
@@ -177,6 +177,8 @@ public class MotorcycleDiyStickerTabView : UiTabViewBase, IMotorcycleDiyTabViewR
 
 	private int JumpId;
 
+	public Func<SkeletalObserverHandle?>? GetModelHandle { get; set; }
+
 	public Action<int>? OnTabCameraClick { get; set; }
 
 	public Action<EOutlookType, int, int>? OnSelectItemClick { get; set; }
@@ -209,17 +211,17 @@ public class MotorcycleDiyStickerTabView : UiTabViewBase, IMotorcycleDiyTabViewR
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__17))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__21))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__17 obj = default;
+		_003COnBeforeStartAsync_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -446,22 +448,22 @@ public class MotorcycleDiyStickerTabView : UiTabViewBase, IMotorcycleDiyTabViewR
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0242: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0292: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0331: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0352: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0297: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0360: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0381: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0386: Unknown result type (might be due to invalid IL or missing references)
 		EOutLookState stickerState = MotorcycleDiyModel.Instance.GetStickerState(stickerId);
 		if (stickerState == EOutLookState.IsBan)
 		{
@@ -483,11 +485,11 @@ public class MotorcycleDiyStickerTabView : UiTabViewBase, IMotorcycleDiyTabViewR
 		UiViewSequence.PlaySequencePurely("Switch");
 		if (stickerId == 0)
 		{
-			MotorcycleUiModelUtil.Instance.SetEmptySticker(CurrentSelectStickerPart);
+			MotorcycleUiModelUtil.Instance.SetEmptySticker(GetModelHandle?.Invoke(), CurrentSelectStickerPart);
 		}
 		else
 		{
-			MotorcycleUiModelUtil.Instance.AddMaterialByStickerId(stickerId);
+			MotorcycleUiModelUtil.Instance.AddMaterialByStickerId(GetModelHandle?.Invoke(), stickerId);
 		}
 		bool flag = MotorcycleDiyModel.Instance.IsEquipDefaultSticker(CurrentSelectStickerPart);
 		bool flag2 = stickerId == 0 && !flag;
@@ -499,6 +501,7 @@ public class MotorcycleDiyStickerTabView : UiTabViewBase, IMotorcycleDiyTabViewR
 		}
 		OnSelectItemClick?.Invoke(EOutlookType.Sticker, CurrentSelectStickerPart, stickerId);
 		EventSystem.Instance.Emit(EEventName.MotorDiyInfoRedDotUpdate);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		RefreshScrollViewByData(CurrentSelectStickerPart, isNeedRefresh: false);
 		UUIItem item = GetItem(7);
 		UUIItem item2 = GetItem(10);

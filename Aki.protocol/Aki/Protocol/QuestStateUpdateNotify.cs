@@ -11,11 +11,11 @@ public sealed class QuestStateUpdateNotify : IMessage<QuestStateUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 15;
+	public const int QuestIdFieldNumber = 6;
 
 	private int questId_;
 
-	public const int StateFieldNumber = 4;
+	public const int StateFieldNumber = 13;
 
 	private QuestState state_;
 
@@ -151,15 +151,15 @@ public sealed class QuestStateUpdateNotify : IMessage<QuestStateUpdateNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (State != QuestState.InActive)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)State);
-		}
 		if (QuestId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(QuestId);
+		}
+		if (State != QuestState.InActive)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)State);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class QuestStateUpdateNotify : IMessage<QuestStateUpdateNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				State = (QuestState)input.ReadEnum();
-				break;
-			case 120u:
+			case 48u:
 				QuestId = input.ReadInt32();
+				break;
+			case 104u:
+				State = (QuestState)input.ReadEnum();
 				break;
 			}
 		}

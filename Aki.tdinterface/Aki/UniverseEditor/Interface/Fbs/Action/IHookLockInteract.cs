@@ -34,11 +34,6 @@ public struct IHookLockInteract : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHookLockInteract GetRootAsIHookLockInteract(ByteBuffer _bb)
 	{
 		return GetRootAsIHookLockInteract(_bb, default);
@@ -60,60 +55,5 @@ public struct IHookLockInteract : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHookLockInteract> CreateIHookLockInteract(FlatBufferBuilder builder, ELeisureInteract Type = ELeisureInteract.CustomSkill, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIHookLockInteract(builder);
-	}
-
-	public static void StartIHookLockInteract(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELeisureInteract type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<IHookLockInteract> EndIHookLockInteract(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHookLockInteract>(builder.EndTable());
-	}
-
-	public IHookLockInteractT UnPack()
-	{
-		IHookLockInteractT hookLockInteractT = new IHookLockInteractT();
-		UnPackTo(hookLockInteractT);
-		return hookLockInteractT;
-	}
-
-	public void UnPackTo(IHookLockInteractT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<IHookLockInteract> Pack(FlatBufferBuilder builder, IHookLockInteractT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHookLockInteract(builder, _o.Type, _o.EntityId);
 	}
 }

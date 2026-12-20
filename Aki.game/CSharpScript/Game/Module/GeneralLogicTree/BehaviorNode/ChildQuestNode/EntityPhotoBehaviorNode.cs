@@ -14,6 +14,19 @@ public class EntityPhotoBehaviorNode(int nodeId) : ChildQuestNodeBase(nodeId)
 
 	public ITakePhoto2Condition? OverrideConfig;
 
+	public bool CanDetectWhenNotTracking
+	{
+		get
+		{
+			ITakePhoto2Condition? overrideConfig = OverrideConfig;
+			if (overrideConfig == null)
+			{
+				return false;
+			}
+			return overrideConfig.CanDetectWhenNotTracking == true;
+		}
+	}
+
 	public int RangeEntity
 	{
 		get
@@ -47,7 +60,7 @@ public class EntityPhotoBehaviorNode(int nodeId) : ChildQuestNodeBase(nodeId)
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("TreeId", InnerTreeConfigId);
 				buffer[1] = ("NodeId", InnerNodeId);
-				instance.Error((ELogModule)227, (ELogAuthor)27, "拍照节点未配置坐标", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)230, (ELogAuthor)27, "拍照节点未配置坐标", (ReadOnlySpan<(string, object)>)buffer);
 				return 0;
 			}
 			return num4.Value;
@@ -87,6 +100,24 @@ public class EntityPhotoBehaviorNode(int nodeId) : ChildQuestNodeBase(nodeId)
 			return true;
 		}
 		return false;
+	}
+
+	protected override void OnNodeActive()
+	{
+		base.OnNodeActive();
+		PhotographController.Instance.AddActivePhotoNode(this);
+	}
+
+	protected override void OnNodeDeActive(bool success)
+	{
+		base.OnNodeDeActive(success);
+		PhotographController.Instance.RemoveActivePhotoNode(this);
+	}
+
+	protected override void OnDestroy()
+	{
+		base.OnDestroy();
+		PhotographController.Instance.RemoveActivePhotoNode(this);
 	}
 
 	public void UseSubmitNode()

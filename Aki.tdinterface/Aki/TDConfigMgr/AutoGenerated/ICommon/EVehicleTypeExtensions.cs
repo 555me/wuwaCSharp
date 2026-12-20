@@ -18,7 +18,6 @@ public static class EVehicleTypeExtensions
 			EVehicleType.Thunderbird => "Thunderbird", 
 			EVehicleType.CyberpunkShareEmptyVehicle => "CyberpunkShareEmptyVehicle", 
 			EVehicleType.WoodenOxenAndFlowingHorses => "WoodenOxenAndFlowingHorses", 
-			EVehicleType.AnnaVehicle => "AnnaVehicle", 
 			_ => value.ToString(), 
 		};
 	}
@@ -71,9 +70,6 @@ public static class EVehicleTypeExtensions
 		case "WoodenOxenAndFlowingHorses":
 			value = EVehicleType.WoodenOxenAndFlowingHorses;
 			return true;
-		case "AnnaVehicle":
-			value = EVehicleType.AnnaVehicle;
-			return true;
 		default:
 			value = EVehicleType.Gongduola;
 			return false;
@@ -82,16 +78,12 @@ public static class EVehicleTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[11]
-		{
-			"Gongduola", "AutoMoveGongduola", "NpcVehicle", "FishingBoat", "SceneItemAutoMoveVehicle", "Motorcycle", "CoBathingEmptyVehicle", "Thunderbird", "CyberpunkShareEmptyVehicle", "WoodenOxenAndFlowingHorses",
-			"AnnaVehicle"
-		};
+		return new string[10] { "Gongduola", "AutoMoveGongduola", "NpcVehicle", "FishingBoat", "SceneItemAutoMoveVehicle", "Motorcycle", "CoBathingEmptyVehicle", "Thunderbird", "CyberpunkShareEmptyVehicle", "WoodenOxenAndFlowingHorses" };
 	}
 
 	public static EVehicleType[] GetValues()
 	{
-		return new EVehicleType[11]
+		return new EVehicleType[10]
 		{
 			EVehicleType.Gongduola,
 			EVehicleType.AutoMoveGongduola,
@@ -102,17 +94,12 @@ public static class EVehicleTypeExtensions
 			EVehicleType.CoBathingEmptyVehicle,
 			EVehicleType.Thunderbird,
 			EVehicleType.CyberpunkShareEmptyVehicle,
-			EVehicleType.WoodenOxenAndFlowingHorses,
-			EVehicleType.AnnaVehicle
+			EVehicleType.WoodenOxenAndFlowingHorses
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[11]
-		{
-			"Gongduola", "AutoMoveGongduola", "NpcVehicle", "FishingBoat", "SceneItemAutoMoveVehicle", "Motorcycle", "CoBathingEmptyVehicle", "Thunderbird", "CyberpunkShareEmptyVehicle", "WoodenOxenAndFlowingHorses",
-			"AnnaVehicle"
-		};
+		return new string[10] { "Gongduola", "AutoMoveGongduola", "NpcVehicle", "FishingBoat", "SceneItemAutoMoveVehicle", "Motorcycle", "CoBathingEmptyVehicle", "Thunderbird", "CyberpunkShareEmptyVehicle", "WoodenOxenAndFlowingHorses" };
 	}
 }

@@ -11,19 +11,19 @@ public sealed class AtomicProcessTeleportRequest : IMessage<AtomicProcessTelepor
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 9;
+	public const int TreeOwnerIdFieldNumber = 7;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 15;
+	public const int TreeIncIdFieldNumber = 3;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 1;
+	public const int NodeIdFieldNumber = 15;
 
 	private int nodeId_;
 
-	public const int SplineEntityIdFieldNumber = 12;
+	public const int SplineEntityIdFieldNumber = 14;
 
 	private int splineEntityId_;
 
@@ -205,25 +205,25 @@ public sealed class AtomicProcessTeleportRequest : IMessage<AtomicProcessTelepor
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (NodeId != 0)
+		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(NodeId);
+			output.WriteRawTag((byte)24);
+			output.WriteInt64(TreeIncId);
 		}
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(TreeOwnerId);
 		}
 		if (SplineEntityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(SplineEntityId);
 		}
-		if (TreeIncId != 0L)
+		if (NodeId != 0)
 		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt64(TreeIncId);
+			output.WriteInt32(NodeId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class AtomicProcessTeleportRequest : IMessage<AtomicProcessTelepor
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				NodeId = input.ReadInt32();
+			case 24u:
+				TreeIncId = input.ReadInt64();
 				break;
-			case 72u:
+			case 56u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 96u:
+			case 112u:
 				SplineEntityId = input.ReadInt32();
 				break;
 			case 120u:
-				TreeIncId = input.ReadInt64();
+				NodeId = input.ReadInt32();
 				break;
 			}
 		}

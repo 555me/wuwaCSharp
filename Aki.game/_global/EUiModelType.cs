@@ -10,5 +10,7 @@ public enum EUiModelType
 	MotorDecoration,
 	RoleOrnament,
 	MotorSoarWing,
-	SpecialItemSummon
+	SpecialItemSummon,
+	Mecha,
+	MechaPart
 }

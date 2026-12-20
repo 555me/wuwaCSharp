@@ -21,11 +21,6 @@ public struct IChangeElementalBoxStateTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IChangeElementalBoxStateTarget GetRootAsIChangeElementalBoxStateTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIChangeElementalBoxStateTarget(_bb, default);
@@ -47,53 +42,5 @@ public struct IChangeElementalBoxStateTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IChangeElementalBoxStateTarget> CreateIChangeElementalBoxStateTarget(FlatBufferBuilder builder, EChangeElementalBoxStateTargetType Type = EChangeElementalBoxStateTargetType.Player)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIChangeElementalBoxStateTarget(builder);
-	}
-
-	public static void StartIChangeElementalBoxStateTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EChangeElementalBoxStateTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IChangeElementalBoxStateTarget> EndIChangeElementalBoxStateTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IChangeElementalBoxStateTarget>(builder.EndTable());
-	}
-
-	public IChangeElementalBoxStateTargetT UnPack()
-	{
-		IChangeElementalBoxStateTargetT changeElementalBoxStateTargetT = new IChangeElementalBoxStateTargetT();
-		UnPackTo(changeElementalBoxStateTargetT);
-		return changeElementalBoxStateTargetT;
-	}
-
-	public void UnPackTo(IChangeElementalBoxStateTargetT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IChangeElementalBoxStateTarget> Pack(FlatBufferBuilder builder, IChangeElementalBoxStateTargetT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIChangeElementalBoxStateTarget(builder, _o.Type);
 	}
 }

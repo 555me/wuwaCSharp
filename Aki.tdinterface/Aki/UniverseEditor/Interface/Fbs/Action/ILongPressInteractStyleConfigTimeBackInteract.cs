@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -61,11 +60,6 @@ public struct ILongPressInteractStyleConfigTimeBackInteract : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILongPressInteractStyleConfigTimeBackInteract GetRootAsILongPressInteractStyleConfigTimeBackInteract(ByteBuffer _bb)
 	{
 		return GetRootAsILongPressInteractStyleConfigTimeBackInteract(_bb, default);
@@ -87,92 +81,5 @@ public struct ILongPressInteractStyleConfigTimeBackInteract : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetTidContentBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetTidContentArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<ILongPressInteractStyleConfigTimeBackInteract> CreateILongPressInteractStyleConfigTimeBackInteract(FlatBufferBuilder builder, ELongPressInteractStyle Type = ELongPressInteractStyle.Default, StringOffset TidContentOffset = default(StringOffset), float StartProgress = 0f, byte NullMask = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddStartProgress(builder, StartProgress);
-		AddTidContent(builder, TidContentOffset);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndILongPressInteractStyleConfigTimeBackInteract(builder);
-	}
-
-	public static void StartILongPressInteractStyleConfigTimeBackInteract(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELongPressInteractStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTidContent(FlatBufferBuilder builder, StringOffset tidContentOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, tidContentOffset.Value, 0);
-	}
-
-	public static void AddStartProgress(FlatBufferBuilder builder, float startProgress)
-	{
-		builder.AddFloat(2, startProgress, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<ILongPressInteractStyleConfigTimeBackInteract> EndILongPressInteractStyleConfigTimeBackInteract(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILongPressInteractStyleConfigTimeBackInteract>(builder.EndTable());
-	}
-
-	public ILongPressInteractStyleConfigTimeBackInteractT UnPack()
-	{
-		ILongPressInteractStyleConfigTimeBackInteractT longPressInteractStyleConfigTimeBackInteractT = new ILongPressInteractStyleConfigTimeBackInteractT();
-		UnPackTo(longPressInteractStyleConfigTimeBackInteractT);
-		return longPressInteractStyleConfigTimeBackInteractT;
-	}
-
-	public void UnPackTo(ILongPressInteractStyleConfigTimeBackInteractT _o)
-	{
-		_o.Type = Type;
-		_o.TidContent = TidContent;
-		_o.StartProgress = StartProgress;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ILongPressInteractStyleConfigTimeBackInteract> Pack(FlatBufferBuilder builder, ILongPressInteractStyleConfigTimeBackInteractT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset tidContentOffset = ((_o.TidContent == null) ? default(StringOffset) : builder.CreateString(_o.TidContent));
-		return CreateILongPressInteractStyleConfigTimeBackInteract(builder, _o.Type, tidContentOffset, _o.StartProgress, _o.NullMask);
 	}
 }

@@ -13,9 +13,9 @@ public sealed class TrapDefenseRewardUpdateNotify : IMessage<TrapDefenseRewardUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardsFieldNumber = 5;
+	public const int RewardsFieldNumber = 4;
 
-	private static readonly FieldCodec<TrapDefenseRewardInfo> _repeated_rewards_codec = FieldCodec.ForMessage<TrapDefenseRewardInfo>(42u, TrapDefenseRewardInfo.Parser);
+	private static readonly FieldCodec<TrapDefenseRewardInfo> _repeated_rewards_codec = FieldCodec.ForMessage<TrapDefenseRewardInfo>(34u, TrapDefenseRewardInfo.Parser);
 
 	private readonly RepeatedField<TrapDefenseRewardInfo> rewards_ = new RepeatedField<TrapDefenseRewardInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TrapDefenseRewardUpdateNotify : IMessage<TrapDefenseRewardUp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

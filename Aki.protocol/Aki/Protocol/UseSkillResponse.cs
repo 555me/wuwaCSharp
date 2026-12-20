@@ -11,15 +11,15 @@ public sealed class UseSkillResponse : IMessage<UseSkillResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UseSkillInfoFieldNumber = 3;
+	public const int UseSkillInfoFieldNumber = 13;
 
 	private UseSkillInformation useSkillInfo_;
 
-	public const int SkillSingleIdFieldNumber = 9;
+	public const int SkillSingleIdFieldNumber = 2;
 
 	private int skillSingleId_;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
@@ -178,20 +178,20 @@ public sealed class UseSkillResponse : IMessage<UseSkillResponse>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (useSkillInfo_ != null)
+		if (SkillSingleId != 0)
 		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)UseSkillInfo);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(SkillSingleId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (SkillSingleId != 0)
+		if (useSkillInfo_ != null)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(SkillSingleId);
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)UseSkillInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class UseSkillResponse : IMessage<UseSkillResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 16u:
+				SkillSingleId = input.ReadInt32();
+				break;
+			case 32u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
 				if (useSkillInfo_ == null)
 				{
 					UseSkillInfo = new UseSkillInformation();
 				}
 				input.ReadMessage((IMessage)(object)UseSkillInfo);
-				break;
-			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 72u:
-				SkillSingleId = input.ReadInt32();
 				break;
 			}
 		}

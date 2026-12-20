@@ -47,11 +47,6 @@ public struct ITalkOptionPhoneMessageEmoji : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkOptionPhoneMessageEmoji GetRootAsITalkOptionPhoneMessageEmoji(ByteBuffer _bb)
 	{
 		return GetRootAsITalkOptionPhoneMessageEmoji(_bb, default);
@@ -73,67 +68,5 @@ public struct ITalkOptionPhoneMessageEmoji : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkOptionPhoneMessageEmoji> CreateITalkOptionPhoneMessageEmoji(FlatBufferBuilder builder, ETalkOptionParamType Type = ETalkOptionParamType.QteSucceed, int EmojiId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddEmojiId(builder, EmojiId);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndITalkOptionPhoneMessageEmoji(builder);
-	}
-
-	public static void StartITalkOptionPhoneMessageEmoji(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETalkOptionParamType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEmojiId(FlatBufferBuilder builder, int emojiId)
-	{
-		builder.AddInt(1, emojiId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ITalkOptionPhoneMessageEmoji> EndITalkOptionPhoneMessageEmoji(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkOptionPhoneMessageEmoji>(builder.EndTable());
-	}
-
-	public ITalkOptionPhoneMessageEmojiT UnPack()
-	{
-		ITalkOptionPhoneMessageEmojiT talkOptionPhoneMessageEmojiT = new ITalkOptionPhoneMessageEmojiT();
-		UnPackTo(talkOptionPhoneMessageEmojiT);
-		return talkOptionPhoneMessageEmojiT;
-	}
-
-	public void UnPackTo(ITalkOptionPhoneMessageEmojiT _o)
-	{
-		_o.Type = Type;
-		_o.EmojiId = EmojiId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ITalkOptionPhoneMessageEmoji> Pack(FlatBufferBuilder builder, ITalkOptionPhoneMessageEmojiT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkOptionPhoneMessageEmoji(builder, _o.Type, _o.EmojiId, _o.NullMask);
 	}
 }

@@ -11,11 +11,11 @@ public sealed class RoleActivateSkillRequest : IMessage<RoleActivateSkillRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 6;
+	public const int RoleIdFieldNumber = 12;
 
 	private int roleId_;
 
-	public const int SkillNodeIdFieldNumber = 1;
+	public const int SkillNodeIdFieldNumber = 9;
 
 	private int skillNodeId_;
 
@@ -153,12 +153,12 @@ public sealed class RoleActivateSkillRequest : IMessage<RoleActivateSkillRequest
 	{
 		if (SkillNodeId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(SkillNodeId);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoleActivateSkillRequest : IMessage<RoleActivateSkillRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				SkillNodeId = input.ReadInt32();
 				break;
-			case 48u:
+			case 96u:
 				RoleId = input.ReadInt32();
 				break;
 			}

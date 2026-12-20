@@ -22,6 +22,7 @@ public static class EMechanismTypeExtensions
 			EMechanismType.CanBeInteractedByFox => "CanBeInteractedByFox", 
 			EMechanismType.CliffJumpTakeoffArea => "CliffJumpTakeoffArea", 
 			EMechanismType.CliffJumpLandingArea => "CliffJumpLandingArea", 
+			EMechanismType.GridPainting => "GridPainting", 
 			_ => value.ToString(), 
 		};
 	}
@@ -86,6 +87,9 @@ public static class EMechanismTypeExtensions
 		case "CliffJumpLandingArea":
 			value = EMechanismType.CliffJumpLandingArea;
 			return true;
+		case "GridPainting":
+			value = EMechanismType.GridPainting;
+			return true;
 		default:
 			value = EMechanismType.Portal;
 			return false;
@@ -94,16 +98,16 @@ public static class EMechanismTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[14]
+		return new string[15]
 		{
 			"Portal", "PortalCreater", "SeptimontPatrolDoll", "Electricity", "ElectricityStation", "DeadeyeTarget", "SpaceStationQuantumDoor", "LightPlate", "PointLight", "DaemonHack",
-			"RecognizableMeteorite", "CanBeInteractedByFox", "CliffJumpTakeoffArea", "CliffJumpLandingArea"
+			"RecognizableMeteorite", "CanBeInteractedByFox", "CliffJumpTakeoffArea", "CliffJumpLandingArea", "GridPainting"
 		};
 	}
 
 	public static EMechanismType[] GetValues()
 	{
-		return new EMechanismType[14]
+		return new EMechanismType[15]
 		{
 			EMechanismType.Portal,
 			EMechanismType.PortalCreater,
@@ -118,16 +122,17 @@ public static class EMechanismTypeExtensions
 			EMechanismType.RecognizableMeteorite,
 			EMechanismType.CanBeInteractedByFox,
 			EMechanismType.CliffJumpTakeoffArea,
-			EMechanismType.CliffJumpLandingArea
+			EMechanismType.CliffJumpLandingArea,
+			EMechanismType.GridPainting
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[14]
+		return new string[15]
 		{
 			"Portal", "PortalCreater", "SeptimontPatrolDoll", "Electricity", "ElectricityStation", "DeadeyeTarget", "SpaceStationQuantumDoor", "LightPlate", "PointLight", "DaemonHack",
-			"RecognizableMeteorite", "CanBeInteractedByFox", "CliffJumpTakeoffArea", "CliffJumpLandingArea"
+			"RecognizableMeteorite", "CanBeInteractedByFox", "CliffJumpTakeoffArea", "CliffJumpLandingArea", "GridPainting"
 		};
 	}
 }

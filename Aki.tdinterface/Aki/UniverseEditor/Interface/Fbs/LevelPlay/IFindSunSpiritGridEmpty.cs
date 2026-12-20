@@ -47,11 +47,6 @@ public struct IFindSunSpiritGridEmpty : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFindSunSpiritGridEmpty GetRootAsIFindSunSpiritGridEmpty(ByteBuffer _bb)
 	{
 		return GetRootAsIFindSunSpiritGridEmpty(_bb, default);
@@ -73,67 +68,5 @@ public struct IFindSunSpiritGridEmpty : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFindSunSpiritGridEmpty> CreateIFindSunSpiritGridEmpty(FlatBufferBuilder builder, EFindSunSpiritGridType Type = EFindSunSpiritGridType.Empty, bool SpreadDevice = false, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddSpreadDevice(builder, SpreadDevice);
-		AddType(builder, Type);
-		return EndIFindSunSpiritGridEmpty(builder);
-	}
-
-	public static void StartIFindSunSpiritGridEmpty(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EFindSunSpiritGridType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSpreadDevice(FlatBufferBuilder builder, bool spreadDevice)
-	{
-		builder.AddBool(1, spreadDevice, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IFindSunSpiritGridEmpty> EndIFindSunSpiritGridEmpty(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFindSunSpiritGridEmpty>(builder.EndTable());
-	}
-
-	public IFindSunSpiritGridEmptyT UnPack()
-	{
-		IFindSunSpiritGridEmptyT findSunSpiritGridEmptyT = new IFindSunSpiritGridEmptyT();
-		UnPackTo(findSunSpiritGridEmptyT);
-		return findSunSpiritGridEmptyT;
-	}
-
-	public void UnPackTo(IFindSunSpiritGridEmptyT _o)
-	{
-		_o.Type = Type;
-		_o.SpreadDevice = SpreadDevice;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IFindSunSpiritGridEmpty> Pack(FlatBufferBuilder builder, IFindSunSpiritGridEmptyT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFindSunSpiritGridEmpty(builder, _o.Type, _o.SpreadDevice, _o.NullMask);
 	}
 }

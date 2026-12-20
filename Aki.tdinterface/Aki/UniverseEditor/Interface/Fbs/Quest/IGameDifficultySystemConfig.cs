@@ -21,11 +21,6 @@ public struct IGameDifficultySystemConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGameDifficultySystemConfig GetRootAsIGameDifficultySystemConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIGameDifficultySystemConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IGameDifficultySystemConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGameDifficultySystemConfig> CreateIGameDifficultySystemConfig(FlatBufferBuilder builder, EEnableSystemType Type = EEnableSystemType.GradingSystem)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIGameDifficultySystemConfig(builder);
-	}
-
-	public static void StartIGameDifficultySystemConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEnableSystemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IGameDifficultySystemConfig> EndIGameDifficultySystemConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGameDifficultySystemConfig>(builder.EndTable());
-	}
-
-	public IGameDifficultySystemConfigT UnPack()
-	{
-		IGameDifficultySystemConfigT gameDifficultySystemConfigT = new IGameDifficultySystemConfigT();
-		UnPackTo(gameDifficultySystemConfigT);
-		return gameDifficultySystemConfigT;
-	}
-
-	public void UnPackTo(IGameDifficultySystemConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IGameDifficultySystemConfig> Pack(FlatBufferBuilder builder, IGameDifficultySystemConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGameDifficultySystemConfig(builder, _o.Type);
 	}
 }

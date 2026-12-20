@@ -5,5 +5,6 @@ namespace Aki.TDConfigMgr.Action;
 [EnumExtensions]
 public enum EPlayMovieProgramSpecialConfigType
 {
-	Mp4UiReplaceMaterial
+	Mp4UiReplaceMaterial,
+	NoPauseSeq
 }

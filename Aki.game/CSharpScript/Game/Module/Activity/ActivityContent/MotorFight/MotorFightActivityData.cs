@@ -68,7 +68,7 @@ public class MotorFightActivityData : ActivityBaseData
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		if (data.MotorFightActivityPb == null)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		MotorFightActivity value = MotorFightConfig.Instance.GetMotorFightActivityConfig(Id).Value;
@@ -85,7 +85,7 @@ public class MotorFightActivityData : ActivityBaseData
 		MotorFightActivityPb motorFightActivityPb = data.MotorFightActivityPb;
 		if (motorFightActivityPb == null)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UpdateLevelDataList((IReadOnlyList<MotorFightLevelPb>)motorFightActivityPb.MotorFightLevelPb);
@@ -165,7 +165,7 @@ public class MotorFightActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗关卡数据不存在", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗关卡数据不存在", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -256,7 +256,7 @@ public class MotorFightActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗任务配置不存在", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
+		Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗任务配置不存在", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
 		return null;
 	}
 
@@ -435,7 +435,7 @@ public class MotorFightActivityData : ActivityBaseData
 		MotorFightItem value2 = MotorFightConfig.Instance.GetMotorFightItemConfig(id).Value;
 		if (value2.IsShowInHandBook)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "获取MotorFightItemData失败", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "获取MotorFightItemData失败", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return null;
 	}
@@ -474,7 +474,7 @@ public class MotorFightActivityData : ActivityBaseData
 	{
 		if (!TypeToItemDataMap.TryGetValue(type, out List<MotorFightItemData> value))
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "通过类型获取MotorFightItemDataList失败", new ReadOnlySpan<(string, object)>(("TypeId", (object)type)));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "通过类型获取MotorFightItemDataList失败", new ReadOnlySpan<(string, object)>(("TypeId", (object)type)));
 			return null;
 		}
 		return NoLinq.SortToList<MotorFightItemData>((IEnumerable<MotorFightItemData>)value, (Comparison<MotorFightItemData>)((MotorFightItemData left, MotorFightItemData right) =>
@@ -580,7 +580,7 @@ public class MotorFightActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "获取MotorFightTalentData失败", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+		Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "获取MotorFightTalentData失败", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		return null;
 	}
 
@@ -699,7 +699,7 @@ public class MotorFightActivityData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "获取MotorFightRoleData失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "获取MotorFightRoleData失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 

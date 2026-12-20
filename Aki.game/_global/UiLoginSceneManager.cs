@@ -234,7 +234,7 @@ public class UiLoginSceneManager : Singleton
 			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
 			if (levelSequenceObject == null || !((UnrealObject)levelSequenceObject).IsValid())
 			{
-				Log.Instance.Error((ELogModule)178, (ELogAuthor)10, "登录场景Sequence异步加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+				Log.Instance.Error((ELogModule)181, (ELogAuthor)10, "登录场景Sequence异步加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 				startCallBack?.Invoke();
 				callBack?.Invoke();
 			}
@@ -296,7 +296,7 @@ public class UiLoginSceneManager : Singleton
 			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 			if (levelSequenceObject == null || !((UnrealObject)levelSequenceObject).IsValid())
 			{
-				Log.Instance.Error((ELogModule)178, (ELogAuthor)10, "登录场景Sequence异步加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+				Log.Instance.Error((ELogModule)181, (ELogAuthor)10, "登录场景Sequence异步加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 			}
 			else
 			{
@@ -308,7 +308,7 @@ public class UiLoginSceneManager : Singleton
 				LoginLoopSequence.AddBindingByTag(SEQUENCE_CAMERA_TAG, (AActor)(object)cineCamera, false, false);
 				((UMovieSceneSequencePlayer)LoginLoopSequence.SequencePlayer).PlayLooping(-1);
 				CameraController.Instance.EnterCameraMode(ECustomCameraMode.Widget, 0f, (EViewTargetBlendFunction)0);
-				Log.Instance.Info((ELogModule)178, (ELogAuthor)10, "播放进入循环缓动镜头", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)181, (ELogAuthor)10, "播放进入循环缓动镜头", default(ReadOnlySpan<(string, object)>));
 			}
 		}), 100, "js_undefined");
 	}
@@ -318,7 +318,7 @@ public class UiLoginSceneManager : Singleton
 		APlayerController playerController = UGameplayStatics.GetPlayerController((UObject)(object)GlobalData.World, 0);
 		if (playerController == null)
 		{
-			Log.Instance.Error((ELogModule)178, (ELogAuthor)10, "[BlendCameraSequence]混合相机动画失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)181, (ELogAuthor)10, "[BlendCameraSequence]混合相机动画失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BP_CineCamera_C cineCamera = ((Entity)CameraController.Instance.MainModel.WidgetCamera).GetComponent<WidgetCameraDisplayComponent>().CineCamera;

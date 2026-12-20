@@ -210,7 +210,7 @@ public class SolarSpeedModel : ModelBase
 		int? levelIdByInstanceId = ConfigContext.GetLevelIdByInstanceId(instanceId);
 		if (!levelIdByInstanceId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)237, (ELogAuthor)65, "不能通过instanceId找到levelId，策划检查配置", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
+			Log.Instance.Error((ELogModule)240, (ELogAuthor)65, "不能通过instanceId找到levelId，策划检查配置", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
 			return null;
 		}
 		return ProtocolContext.GetRankingById(levelIdByInstanceId.Value);
@@ -221,7 +221,7 @@ public class SolarSpeedModel : ModelBase
 		int? levelIdByInstanceId = ConfigContext.GetLevelIdByInstanceId(instanceId);
 		if (!levelIdByInstanceId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)237, (ELogAuthor)65, "不能通过instanceId找到levelId，策划检查配置", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
+			Log.Instance.Error((ELogModule)240, (ELogAuthor)65, "不能通过instanceId找到levelId，策划检查配置", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
 			return null;
 		}
 		return ProtocolContext.GetScoreById(levelIdByInstanceId.Value);
@@ -232,7 +232,7 @@ public class SolarSpeedModel : ModelBase
 		int? levelIdByInstanceId = ConfigContext.GetLevelIdByInstanceId(instanceId);
 		if (!levelIdByInstanceId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)237, (ELogAuthor)65, "不能通过instanceId找到levelId，策划检查配置", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
+			Log.Instance.Error((ELogModule)240, (ELogAuthor)65, "不能通过instanceId找到levelId，策划检查配置", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
 			return null;
 		}
 		return ProtocolContext.GetLapRecord(levelIdByInstanceId.Value);
@@ -242,7 +242,7 @@ public class SolarSpeedModel : ModelBase
 	{
 		if (rank < 1 || rank > SolarSpeedDefine.medalTexPathMap.Count)
 		{
-			Log.Instance.Warn((ELogModule)237, (ELogAuthor)65, "rank值超出奖牌资源索引范围", new ReadOnlySpan<(string, object)>(("rank", (object)rank)));
+			Log.Instance.Warn((ELogModule)240, (ELogAuthor)65, "rank值超出奖牌资源索引范围", new ReadOnlySpan<(string, object)>(("rank", (object)rank)));
 			return null;
 		}
 		return SolarSpeedDefine.medalTexPathMap[rank - 1];

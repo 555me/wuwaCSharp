@@ -2093,8 +2093,6 @@ public class CameraBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 	protected unsafe static void __CPPCALL_ApplyCameraModify_Implementation(__ApplyCameraModify_FunctionParams* __Params)
 	{
 		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
 		SCameraModifier_Settings cameraModifySettings = new SCameraModifier_Settings((nint)(&__Params->cameraModifySettings), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
 		UAnimMontage orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAnimMontage>(__Params->montage);
 		SBaseCurve blendInCurve = new SBaseCurve((nint)(&__Params->blendInCurve), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
@@ -2105,7 +2103,7 @@ public class CameraBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 		ApplyCameraModify(__Params->tag, __Params->duration, __Params->blendInTime, __Params->blendOutTime, __Params->breakBlendOutTime, cameraModifySettings, orCreateUObjectByNativePointer, blendInCurve, blendOutCurve, cameraAttachSocket, __Params->entityId, cameraEffectiveClientType, ref cameraModifierConditions);
 		if (cameraModifierConditions != null)
 		{
-			((UnrealProxyObject)cameraModifierConditions).CopyTo((nint)(&__Params->cameraModifierConditions), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)cameraModifierConditions).CopyTo((nint)(&__Params->cameraModifierConditions));
 		}
 	}
 
@@ -2244,34 +2242,28 @@ public class CameraBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 
 	protected unsafe static void __CPPCALL_GetDebugDesiredCameraProps_Implementation(__GetDebugDesiredCameraProps_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TMap<string, string> debugDesiredCameraProps = GetDebugDesiredCameraProps();
 		if (debugDesiredCameraProps != null)
 		{
-			((UnrealProxyObject)debugDesiredCameraProps).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)debugDesiredCameraProps).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
 	protected unsafe static void __CPPCALL_GetSubCameraModifications_Implementation(__GetSubCameraModifications_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<SCameraDebugTool_SubCameraModification> subCameraModifications = GetSubCameraModifications();
 		if (subCameraModifications != null)
 		{
-			((UnrealProxyObject)subCameraModifications).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)subCameraModifications).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
 	protected unsafe static void __CPPCALL_GetControllerModifications_Implementation(__GetControllerModifications_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<SCameraDebugTool_ControllerModification> controllerModifications = GetControllerModifications();
 		if (controllerModifications != null)
 		{
-			((UnrealProxyObject)controllerModifications).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)controllerModifications).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -2424,12 +2416,10 @@ public class CameraBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 
 	protected unsafe static void __CPPCALL_GetDebugToolUiCameraProps_Implementation(__GetDebugToolUiCameraProps_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TMap<string, string> debugToolUiCameraProps = GetDebugToolUiCameraProps();
 		if (debugToolUiCameraProps != null)
 		{
-			((UnrealProxyObject)debugToolUiCameraProps).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)debugToolUiCameraProps).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 

@@ -78,7 +78,7 @@ public class BehaviorTreeExpressionComponent
 	{
 		if (Blackboard.IsTrackBoundToParent && !calledFromBoundTree)
 		{
-			Log.Instance.Info((ELogModule)154, (ELogAuthor)75, "当前玩法追踪绑定于父任务，不能独立设置追踪状态", new ReadOnlySpan<(string, object)>(("当前玩法", (object)Blackboard.TreeConfigId)));
+			Log.Instance.Info((ELogModule)157, (ELogAuthor)75, "当前玩法追踪绑定于父任务，不能独立设置追踪状态", new ReadOnlySpan<(string, object)>(("当前玩法", (object)Blackboard.TreeConfigId)));
 			return;
 		}
 		TrackTextController.EnableTrack(bTrack, reason);

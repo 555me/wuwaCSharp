@@ -2,7 +2,6 @@ using System;
 using CSharpScript.Game.Module.Plot;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -121,20 +120,20 @@ public class TsAnimNotifyStatePreloadPlot : TsAnimNotifyStateBase, IUnrealUObjec
 		{
 			return false;
 		}
-		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)val));
+		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)val));
 		if ((int)worldType == 2 || (int)worldType == 4)
 		{
 			return false;
 		}
 		if (PlotName == null || PlotName.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "TsAnimNotifyStatePreloadPlot 剧情引用未填写", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "TsAnimNotifyStatePreloadPlot 剧情引用未填写", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		string[] array = PlotName.Split(',');
 		if (array.Length != 3)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "TsAnimNotifyStatePreloadPlot PlotArray数量不对", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "TsAnimNotifyStatePreloadPlot PlotArray数量不对", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		string text = array[0];
@@ -149,13 +148,13 @@ public class TsAnimNotifyStatePreloadPlot : TsAnimNotifyStateBase, IUnrealUObjec
 			buffer[0] = ("PlotName", PlotName);
 			buffer[1] = ("PlotId", text2);
 			buffer[2] = ("StateId", text3);
-			instance.Error((ELogModule)112, (ELogAuthor)75, "TsAnimNotifyStatePreloadPlot 不存在的播放信息", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)75, "TsAnimNotifyStatePreloadPlot 不存在的播放信息", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		PlotListName = text;
 		PlotId = result;
 		StateId = result2;
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)75, "蒙太奇触发预加载剧情", new ReadOnlySpan<(string, object)>(("PlotName", (object)PlotName)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)75, "蒙太奇触发预加载剧情", new ReadOnlySpan<(string, object)>(("PlotName", (object)PlotName)));
 		Preload(text, result, result2);
 		PlotModel.Instance.AnsPreloadMark = true;
 		if (提前隐藏战斗界面)

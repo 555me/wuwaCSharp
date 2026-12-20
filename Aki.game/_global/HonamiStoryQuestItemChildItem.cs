@@ -7,7 +7,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class HonamiStoryQuestItemChildItem : UiPanelBase, IGridProxy<HonamiStoryQuestDataBase>
+public class HonamiStoryQuestItemChildItem : UiPanelBase, IGridProxy<HonamiStoryQuestDataBase>, IGridProxy
 {
 	private enum EHonamiStoryQuestItemChildItemComponent
 	{
@@ -35,7 +35,7 @@ public class HonamiStoryQuestItemChildItem : UiPanelBase, IGridProxy<HonamiStory
 
 	public HonamiStoryQuestDataBase? Data => TaskData;
 
-	public IScrollViewDelegate<IGridProxy<HonamiStoryQuestDataBase>, HonamiStoryQuestDataBase>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

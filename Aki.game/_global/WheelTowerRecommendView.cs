@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using Aki.Protocol;
+using CSharpScript.Game.Module.Activity.ActivityContent.WheelTower;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -206,6 +207,11 @@ public class WheelTowerRecommendView : UiViewBase
 		}
 		WheelTowerModel.Instance.SelectedRoleList = list;
 		WheelTowerModel.Instance.SelectedBuff = ((data.BuffIds.Count > 0) ? data.BuffIds[0] : 0);
+		if (!WheelTowerModel.Instance.IsSpecialBuff(WheelTowerModel.Instance.SelectedBuff))
+		{
+			WheelTowerModel.Instance.SetTmpAssistanceBurnRoles(new List<int>());
+			WheelTowerModel.Instance.SelectedBuffTab = EWheelTowerBuffTab.Normal;
+		}
 		for (int i = 0; i < data.SkillBranchIds.Count && i < list.Count; i++)
 		{
 			RoleModel.Instance.SetRoleSkillBranchGamePlayCache(list[i], data.SkillBranchIds[i], ESkillBranchCacheType.WheelTower);

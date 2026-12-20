@@ -156,7 +156,7 @@ public class TsTaskPlayAction : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 				num = ((charActorComp != null) ? new int?(((ObjectBase)((EntityComponent)charActorComp).Entity).Id) : ((int?)null));
 			}
 			reference = ("SelfId", num);
-			instance.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayAction", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayAction", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (aiController == null)
 		{
@@ -200,7 +200,7 @@ public class TsTaskPlayAction : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 			buffer2[2] = ("TsMontageName", TsMontageName);
 			buffer2[3] = ("spMontageName", stringValueByEntity);
 			buffer2[4] = ("montageName", text);
-			instance3.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayAction2", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayAction2", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		InteractComponent = entity.GetComponent<PawnInteractNewComponent>();
 		if (TsMaskInteract && InteractComponent != null)
@@ -216,7 +216,7 @@ public class TsTaskPlayAction : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 		string montageResPathByName = AnimComp.GetMontageResPathByName(text);
 		if (log)
 		{
-			Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayAction3", new ReadOnlySpan<(string, object)>(("montageResPath", (object)montageResPathByName)));
+			Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayAction3", new ReadOnlySpan<(string, object)>(("montageResPath", (object)montageResPathByName)));
 		}
 		if (montageResPathByName == null || !montageResPathByName.Contains("/"))
 		{
@@ -230,7 +230,7 @@ public class TsTaskPlayAction : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnr
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("montageAsset", montageAsset);
 				buffer3[1] = ("MainAnimInstance", AnimComp?.MainAnimInstance);
-				instance4.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayAction4", (ReadOnlySpan<(string, object)>)buffer3);
+				instance4.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayAction4", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			if (ObjectUtils.IsValid((UObject)(object)montageAsset) && AnimComp?.MainAnimInstance != null)
 			{

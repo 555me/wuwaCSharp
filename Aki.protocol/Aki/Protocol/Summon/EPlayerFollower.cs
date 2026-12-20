@@ -14,6 +14,8 @@ public enum EPlayerFollower
 	SpecialItem,
 	[OriginalName("EPlayerFollowerMotor")]
 	Motor,
+	[OriginalName("EPlayerFollowerMecha")]
+	Mecha,
 	[OriginalName("EPlayerFollowerMax")]
 	Max
 }

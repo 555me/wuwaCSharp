@@ -11,11 +11,11 @@ public sealed class BattlePassResponse : IMessage<BattlePassResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BattlePassFieldNumber = 2;
+	public const int BattlePassFieldNumber = 10;
 
 	private PbBattlePass battlePass_;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class BattlePassResponse : IMessage<BattlePassResponse>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (battlePass_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)BattlePass);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (battlePass_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)BattlePass);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class BattlePassResponse : IMessage<BattlePassResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 24u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 82u:
 				if (battlePass_ == null)
 				{
 					BattlePass = new PbBattlePass();
 				}
 				input.ReadMessage((IMessage)(object)BattlePass);
-				break;
-			case 72u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -21,11 +21,6 @@ public struct IDangoAbyssInformationView : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDangoAbyssInformationView GetRootAsIDangoAbyssInformationView(ByteBuffer _bb)
 	{
 		return GetRootAsIDangoAbyssInformationView(_bb, default);
@@ -47,53 +42,5 @@ public struct IDangoAbyssInformationView : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDangoAbyssInformationView> CreateIDangoAbyssInformationView(FlatBufferBuilder builder, EInformationViewType Type = EInformationViewType.LevelPlay)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIDangoAbyssInformationView(builder);
-	}
-
-	public static void StartIDangoAbyssInformationView(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInformationViewType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IDangoAbyssInformationView> EndIDangoAbyssInformationView(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDangoAbyssInformationView>(builder.EndTable());
-	}
-
-	public IDangoAbyssInformationViewT UnPack()
-	{
-		IDangoAbyssInformationViewT dangoAbyssInformationViewT = new IDangoAbyssInformationViewT();
-		UnPackTo(dangoAbyssInformationViewT);
-		return dangoAbyssInformationViewT;
-	}
-
-	public void UnPackTo(IDangoAbyssInformationViewT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IDangoAbyssInformationView> Pack(FlatBufferBuilder builder, IDangoAbyssInformationViewT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDangoAbyssInformationView(builder, _o.Type);
 	}
 }

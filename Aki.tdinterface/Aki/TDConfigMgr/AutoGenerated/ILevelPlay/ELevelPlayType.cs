@@ -22,5 +22,5 @@ public enum ELevelPlayType
 	BlackSwordChallenge,
 	EntityManage,
 	LogicControl,
-	DynamicLevelPlay
+	RedNameMonster
 }

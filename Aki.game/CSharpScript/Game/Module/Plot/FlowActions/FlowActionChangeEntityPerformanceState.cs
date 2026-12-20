@@ -50,7 +50,7 @@ public class FlowActionChangeEntityPerformanceState : FlowActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("pbDataId", num);
 			buffer[1] = ("Type", val2.Type);
-			instance.Warn((ELogModule)112, (ELogAuthor)7, "[ FlowActionChangeEntityPerformanceState] 找不到对应的Entity", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)115, (ELogAuthor)7, "[ FlowActionChangeEntityPerformanceState] 找不到对应的Entity", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		object obj;
@@ -66,7 +66,7 @@ public class FlowActionChangeEntityPerformanceState : FlowActionBase
 		SceneItemStateComponent sceneItemStateComponent = (SceneItemStateComponent)obj;
 		if (sceneItemStateComponent == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[FlowActionChangeEntityPerformanceState] 找不到对应的SceneItemStateComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)num)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[FlowActionChangeEntityPerformanceState] 找不到对应的SceneItemStateComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)num)));
 			return;
 		}
 		int tagIdByName = GameplayTagUtils.GetTagIdByName(text);
@@ -76,7 +76,7 @@ public class FlowActionChangeEntityPerformanceState : FlowActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("pbDataId", num);
 			buffer2[1] = ("Type", val2.Type);
-			instance2.Warn((ELogModule)112, (ELogAuthor)7, "[FlowActionChangeEntityPerformanceState] 找不到对应的StateTag", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)115, (ELogAuthor)7, "[FlowActionChangeEntityPerformanceState] 找不到对应的StateTag", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{

@@ -2,7 +2,7 @@ using System;
 using System.Runtime;
 using System.Runtime.CompilerServices;
 
-public class WeakMap<TKey, TValue> where TKey : class
+public sealed class WeakMap<TKey, TValue> : WeakMapBase where TKey : class
 {
 	private struct Entry
 	{

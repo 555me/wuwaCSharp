@@ -12,7 +12,7 @@ namespace AkiClient.Game.Aki.Sequence.Seq_BP.BPSeqDissolve;
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
 public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 80)]
+	[StructLayout(LayoutKind.Explicit, Size = 88)]
 	protected ref struct __PlayEffect_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -35,6 +35,12 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 
 		[FieldOffset(48)]
 		public bool SphereOrFullScreen;
+
+		[FieldOffset(49)]
+		public bool PlayInActorPos;
+
+		[FieldOffset(52)]
+		public FVector2D AspectRatio;
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 40)]
@@ -101,9 +107,17 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 
 	internal static int __PropertyOffset_MediaPlayerTex;
 
+	internal static int __PropertyOffset_MediaPlayerTex_NewStyle;
+
 	internal static int __PropertyOffset_PostMaterial;
 
+	internal static int __PropertyOffset_PostMaterial_NewStyle;
+
 	internal static int __PropertyOffset_DynamicMaterialInstance;
+
+	internal static int __PropertyOffset_IsPlayInActorPos;
+
+	internal static int __PropertyOffset_IsNewStyleMediaTexture;
 
 	internal static int __PropertyOffset_Intensity;
 
@@ -118,6 +132,8 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 	internal static int __PropertyOffset_OutSpeed;
 
 	internal static int __PropertyOffset_CenterPos;
+
+	internal static int __PropertyOffset_MP4宽高比;
 
 	internal static int __PropertyOffset_IsMaterialTick;
 
@@ -219,15 +235,39 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 		}
 	}
 
-	public unsafe UMaterial? PostMaterial
+	public unsafe UMediaTexture? MediaPlayerTex_NewStyle
 	{
 		get
 		{
-			return BuiltinUtils.ObjectPropertyGetter<UMaterial>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_PostMaterial));
+			return BuiltinUtils.ObjectPropertyGetter<UMediaTexture>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_MediaPlayerTex_NewStyle));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_MediaPlayerTex_NewStyle), (IUnrealUObject)(object)value);
+		}
+	}
+
+	public unsafe UMaterialInterface? PostMaterial
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UMaterialInterface>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_PostMaterial));
 		}
 		set
 		{
 			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_PostMaterial), (IUnrealUObject)(object)value);
+		}
+	}
+
+	public unsafe UMaterialInterface? PostMaterial_NewStyle
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UMaterialInterface>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_PostMaterial_NewStyle));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_PostMaterial_NewStyle), (IUnrealUObject)(object)value);
 		}
 	}
 
@@ -240,6 +280,30 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 		set
 		{
 			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_DynamicMaterialInstance), (IUnrealUObject)(object)value);
+		}
+	}
+
+	public unsafe bool IsPlayInActorPos
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsPlayInActorPos);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsPlayInActorPos) = value;
+		}
+	}
+
+	public unsafe bool IsNewStyleMediaTexture
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsNewStyleMediaTexture);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsNewStyleMediaTexture) = value;
 		}
 	}
 
@@ -327,6 +391,21 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_CenterPos), value);
+		}
+	}
+
+	public unsafe FVector2D MP4宽高比
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FVector2D>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_MP4宽高比));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_MP4宽高比), value);
 		}
 	}
 
@@ -455,13 +534,15 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 	}
 
 	[SkipLocalsInit]
-	public unsafe virtual void PlayEffect(string Name, FVector2D CenterPos, float MediaScale, float FadeinTime, float FadeOutTime, UMediaSource? MediaSource, bool SphereOrFullScreen)
+	public unsafe virtual void PlayEffect(string Name, FVector2D CenterPos, float MediaScale, float FadeinTime, float FadeOutTime, UMediaSource? MediaSource, bool SphereOrFullScreen, bool PlayInActorPos, FVector2D AspectRatio)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		__PlayEffect_FunctionParams* ptr = (__PlayEffect_FunctionParams*)(((long)stackalloc byte[95] + 15L) & -16);
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		__PlayEffect_FunctionParams* ptr = (__PlayEffect_FunctionParams*)(((long)stackalloc byte[103] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__PlayEffect_NativeFunctionPtr), (void*)ptr, 1);
 		FString.CopyFrom((void*)(&ptr->Name), Name);
 		Unsafe.Write(&ptr->CenterPos, CenterPos);
@@ -470,6 +551,8 @@ public class BP_MediaDissolveManagea_C : AKuroEditorTickActor, IUnrealUObject, I
 		ptr->FadeOutTime = FadeOutTime;
 		ptr->MediaSource = ((MediaSource != null) ? ((UnrealObject)MediaSource).NativePtr : IntPtr.Zero);
 		ptr->SphereOrFullScreen = SphereOrFullScreen;
+		ptr->PlayInActorPos = PlayInActorPos;
+		Unsafe.Write(&ptr->AspectRatio, AspectRatio);
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __PlayEffect_NativeFunctionPtr, (void*)ptr);
 		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(__PlayEffect_NativeFunctionPtr), (void*)ptr, 1);
 	}

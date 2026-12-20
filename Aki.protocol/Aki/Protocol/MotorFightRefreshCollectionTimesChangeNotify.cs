@@ -11,7 +11,7 @@ public sealed class MotorFightRefreshCollectionTimesChangeNotify : IMessage<Moto
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RefreshCollectionTimesFieldNumber = 1;
+	public const int RefreshCollectionTimesFieldNumber = 2;
 
 	private int refreshCollectionTimes_;
 
@@ -126,7 +126,7 @@ public sealed class MotorFightRefreshCollectionTimesChangeNotify : IMessage<Moto
 	{
 		if (RefreshCollectionTimes != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RefreshCollectionTimes);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorFightRefreshCollectionTimesChangeNotify : IMessage<Moto
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

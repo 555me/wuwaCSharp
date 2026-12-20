@@ -43,14 +43,14 @@ public class CyberPunkController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23668, (Action<IMessage, CallbackStatus>)OnEdgeRunnerUpdate);
-		Net.Instance.Register((ENotifyMessageId)29069, (Action<IMessage, CallbackStatus>)OnEdgeRunnerFunctionPreUnlock);
+		Net.Instance.Register((ENotifyMessageId)20541, (Action<IMessage, CallbackStatus>)OnEdgeRunnerUpdate);
+		Net.Instance.Register((ENotifyMessageId)26915, (Action<IMessage, CallbackStatus>)OnEdgeRunnerFunctionPreUnlock);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23668);
-		Net.Instance.UnRegister((ENotifyMessageId)29069);
+		Net.Instance.UnRegister((ENotifyMessageId)20541);
+		Net.Instance.UnRegister((ENotifyMessageId)26915);
 	}
 
 	private void OnEdgeRunnerUpdate(IMessage? msg, CallbackStatus? _)
@@ -96,7 +96,7 @@ public class CyberPunkController : ActivityControllerBase
 	{
 		EdgeRunnerScoreRewardRequest val = EdgeRunnerScoreRewardRequest.Create();
 		val.ScoreId = scoreId;
-		Net.Instance.Call((ERequestMessageId)28427, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19638, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -107,7 +107,7 @@ public class CyberPunkController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 20097);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 18694);
 				}
 				else
 				{
@@ -139,7 +139,7 @@ public class CyberPunkController : ActivityControllerBase
 		{
 			val.ActivityId = currentActivityDataStatic.Id;
 		}
-		Net.Instance.Call((ERequestMessageId)28256, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23034, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -150,7 +150,7 @@ public class CyberPunkController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 17834);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 20629);
 				}
 				else
 				{
@@ -176,7 +176,7 @@ public class CyberPunkController : ActivityControllerBase
 	{
 		EdgeRunnerFunctionPreUnlockRequest val = EdgeRunnerFunctionPreUnlockRequest.Create();
 		val.FuncId = functionId;
-		Net.Instance.Call((ERequestMessageId)21322, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28840, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -187,7 +187,7 @@ public class CyberPunkController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 20110);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 20156);
 				}
 				else
 				{

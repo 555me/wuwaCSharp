@@ -13,9 +13,9 @@ public sealed class MulExploreScoreRewardRequest : IMessage<MulExploreScoreRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardsFieldNumber = 13;
+	public const int RewardsFieldNumber = 7;
 
-	private static readonly Codec<int, int> _map_rewards_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
+	private static readonly Codec<int, int> _map_rewards_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 58u);
 
 	private readonly MapField<int, int> rewards_ = new MapField<int, int>();
 
@@ -160,7 +160,7 @@ public sealed class MulExploreScoreRewardRequest : IMessage<MulExploreScoreRewar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

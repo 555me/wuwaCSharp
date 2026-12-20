@@ -17,5 +17,6 @@ public enum ECharPositionStateType : byte
 	Floating,
 	MechAllTerrain,
 	FlowerAllTerrain,
+	BudClimbing,
 	ECharPositionStateType_MAX
 }

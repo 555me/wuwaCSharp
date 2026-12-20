@@ -843,11 +843,11 @@ public class SolarSchoolMainPanel : SolarSchoolChildViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("configId", num2);
 			buffer[1] = ("buttonCount", num4);
-			instance3.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 外出确认框按钮配置无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance3.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 外出确认框按钮配置无效", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (!ConfirmBoxController.Instance.GetUiViewName(num2).HasValue)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 外出确认框未配置弹窗类型", new ReadOnlySpan<(string, object)>(("configId", (object)num2)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 外出确认框未配置弹窗类型", new ReadOnlySpan<(string, object)>(("configId", (object)num2)));
 		}
 		else
 		{

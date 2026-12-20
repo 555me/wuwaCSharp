@@ -34,7 +34,7 @@ public class LevelEventUnlockEntity : LevelEventBase
 			LevelTagComponent levelTagComponent = (LevelTagComponent)obj;
 			if (levelTagComponent == null)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)32, "找不对对应的实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)entityId)));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)32, "找不对对应的实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)entityId)));
 			}
 			else
 			{

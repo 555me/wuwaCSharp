@@ -56,7 +56,7 @@ public class SeamlessTravelController : ControllerBase
 				return;
 			}
 			seamlessTravelModel.EnterDestinationMapPromise?.SetResult(value: true);
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]进入目标地图并重新设置位置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]进入目标地图并重新设置位置", default(ReadOnlySpan<(string, object)>));
 			CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 			if (characterActorComponent != null && seamlessTravelModel.UseTreadmill)
 			{
@@ -71,10 +71,10 @@ public class SeamlessTravelController : ControllerBase
 				seamlessTravelModel.SeamlessTravelTreadmill.ResetLockOnLocation(commonTempVector);
 				characterActorComponent.TeleportAndFindStandLocation(MathUtils.Instance.CommonTempVector);
 				CameraController.Instance.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(bRestoreAdjust: false, bTeleport: true);
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:地板隐形(开始)]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:地板隐形(开始)]", default(ReadOnlySpan<(string, object)>));
 				seamlessTravelModel.SeamlessTravelTreadmill.DisappearEffect(() =>
 				{
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:地板隐形(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:地板隐形(完成)]", default(ReadOnlySpan<(string, object)>));
 					seamlessTravelModel.TransitionFloorUnloadedPromise.SetResult(value: true);
 				});
 			}
@@ -98,7 +98,7 @@ public class SeamlessTravelController : ControllerBase
 
 		internal void _003CEndSeamlessTravel_003Eb__2(bool result)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效End(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效End(完成)]", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.SceneEffectEndedPromise?.SetResult(result);
 		}
 	}
@@ -128,7 +128,7 @@ public class SeamlessTravelController : ControllerBase
 
 		internal void _003CEnableSeamlessTravel_003Eb__1(bool res)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:保持运动状态开始]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:保持运动状态开始]", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.SeamlessTravelKeepMovementMode?.AppearEffect();
 		}
 
@@ -136,7 +136,7 @@ public class SeamlessTravelController : ControllerBase
 		{
 			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:风筝资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:风筝资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 			TArray<AActor> val = new TArray<AActor>();
 			seamlessTravelModel.SeamlessTravelKeepKite.GetSeamlessTravelActors(val);
 			Enumerator<AActor> enumerator = val.GetEnumerator();
@@ -152,7 +152,7 @@ public class SeamlessTravelController : ControllerBase
 			{
 				((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 			}
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]伪风筝显形", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]伪风筝显形", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.SeamlessTravelKeepKite?.AppearEffect();
 			seamlessTravelModel.SeamlessTravelKeepMovementMode?.CheckAndKeepMoveState();
 			seamlessTravelModel.KiteInitPromise?.SetResult(res);
@@ -160,7 +160,7 @@ public class SeamlessTravelController : ControllerBase
 
 		internal void _003CEnableSeamlessTravel_003Eb__2(bool result)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:屏幕特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:屏幕特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.EffectAssetLoadedPromise?.SetResult(result);
 		}
 
@@ -168,7 +168,7 @@ public class SeamlessTravelController : ControllerBase
 		{
 			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:后处理资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:后处理资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 			TArray<AActor> val = new TArray<AActor>();
 			seamlessTravelModel.SeamlessTravelPostProcess.GetSeamlessTravelActors(val);
 			Enumerator<AActor> enumerator = val.GetEnumerator();
@@ -189,7 +189,7 @@ public class SeamlessTravelController : ControllerBase
 
 		internal void _003CEnableSeamlessTravel_003Eb__4(bool result)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.SceneEffectAssetLoadedPromise?.SetResult(result);
 		}
 	}
@@ -201,25 +201,25 @@ public class SeamlessTravelController : ControllerBase
 
 		internal void _003CPreLeaveLevel_003Eb__0(bool result)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:屏幕特效展开(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:屏幕特效展开(完成)]", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.ScreenEffectStartedPromise?.SetResult(result);
 		}
 
 		internal void _003CPreLeaveLevel_003Eb__1(bool result)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:后处理混入(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:后处理混入(完成)]", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.PostProcessBlendedInPromise?.SetResult(result);
 		}
 
 		internal void _003CPreLeaveLevel_003Eb__3()
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:地板显形(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:地板显形(完成)]", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.TransitionFloorLoadedPromise.SetResult(value: true);
 		}
 
 		internal void _003CPreLeaveLevel_003Eb__2(bool result)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效Start(完成)]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效Start(完成)]", default(ReadOnlySpan<(string, object)>));
 			seamlessTravelModel.SceneEffectStartedPromise?.SetResult(result);
 		}
 	}
@@ -280,7 +280,7 @@ public class SeamlessTravelController : ControllerBase
 				{
 					if (SceneTeamModel.Instance.LoadTeamPromise != null)
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待当前正在加载的编队(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待当前正在加载的编队(开始)]", default(ReadOnlySpan<(string, object)>));
 						val = SceneTeamModel.Instance.LoadTeamPromise.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -293,12 +293,12 @@ public class SeamlessTravelController : ControllerBase
 					}
 					goto IL_0134;
 				}
-				Log.Instance.Error((ELogModule)209, (ELogAuthor)30, "[开启无缝加载:失败]PlayerController无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)212, (ELogAuthor)30, "[开启无缝加载:失败]PlayerController无效", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_010c:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待当前正在加载的编队(完成)]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待当前正在加载的编队(完成)]", default(ReadOnlySpan<(string, object)>));
 				goto IL_0134;
 				IL_0178:
 				_003C_003E8__1.seamlessTravelModel.Config = context;
@@ -452,7 +452,7 @@ public class SeamlessTravelController : ControllerBase
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepMovementMode.SetInitDataWithTargetMode(val3.Value, b.Value);
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepMovementMode?.Init(context, (bool res) =>
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:保持运动状态开始]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:保持运动状态开始]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepMovementMode?.AppearEffect();
 					});
 				}
@@ -463,12 +463,12 @@ public class SeamlessTravelController : ControllerBase
 					{
 						_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepKite = new SeamlessTravelKeepKite();
 						_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepKite.SetInitData((Entity)(object)worldEntity2, (Entity)(object)worldEntity);
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:风筝资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:风筝资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepKite.Init(context, (bool res) =>
 						{
 							//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 							//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:风筝资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:风筝资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 							TArray<AActor> val4 = new TArray<AActor>();
 							_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepKite.GetSeamlessTravelActors(val4);
 							Enumerator<AActor> enumerator3 = val4.GetEnumerator();
@@ -484,7 +484,7 @@ public class SeamlessTravelController : ControllerBase
 							{
 								((IDisposable)enumerator3/*cast due to constrained. prefix*/).Dispose();
 							}
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]伪风筝显形", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]伪风筝显形", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepKite?.AppearEffect();
 							_003C_003E8__1.seamlessTravelModel.SeamlessTravelKeepMovementMode?.CheckAndKeepMoveState();
 							_003C_003E8__1.seamlessTravelModel.KiteInitPromise?.SetResult(res);
@@ -496,29 +496,29 @@ public class SeamlessTravelController : ControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("HookTargetEntityValid", worldEntity2 != null && ((ObjectBase)worldEntity2).Valid);
 						buffer[1] = ("TargetEntityValid", worldEntity != null && ((ObjectBase)worldEntity).Valid);
-						instance.Info((ELogModule)209, (ELogAuthor)40, "风筝表现失败，关联实体出错", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)212, (ELogAuthor)40, "风筝表现失败，关联实体出错", (ReadOnlySpan<(string, object)>)buffer);
 						_003C_003E8__1.seamlessTravelModel.UseKeepKite = false;
 					}
 				}
 				if (!string.IsNullOrEmpty(context?.EffectPath))
 				{
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:屏幕特效资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:屏幕特效资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelScreenEffect = new SeamlessTravelScreenEffect();
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelScreenEffect.Init(context, (bool result2) =>
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:屏幕特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:屏幕特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.EffectAssetLoadedPromise?.SetResult(result2);
 					});
 				}
 				if (!string.IsNullOrEmpty(_003C_003E8__1.seamlessTravelModel.Config?.TransitionWeatherDaPath))
 				{
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelPostProcess = new SeamlessTravelPostProcess();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:后处理资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:后处理资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelPostProcess.Init(_003C_003E8__1.seamlessTravelModel.Config, (bool result2) =>
 					{
 						//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 						//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:后处理资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:后处理资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 						TArray<AActor> val4 = new TArray<AActor>();
 						_003C_003E8__1.seamlessTravelModel.SeamlessTravelPostProcess.GetSeamlessTravelActors(val4);
 						Enumerator<AActor> enumerator3 = val4.GetEnumerator();
@@ -540,10 +540,10 @@ public class SeamlessTravelController : ControllerBase
 				if (!string.IsNullOrEmpty(_003C_003E8__1.seamlessTravelModel.Config?.SceneEffectDaPath))
 				{
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelSceneEffect = new SeamlessTravelSceneEffect();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelSceneEffect.Init(_003C_003E8__1.seamlessTravelModel.Config, (bool result2) =>
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.SceneEffectAssetLoadedPromise?.SetResult(result2);
 					});
 				}
@@ -553,7 +553,7 @@ public class SeamlessTravelController : ControllerBase
 					EBattleUiChild.ScreenEffect
 				});
 				((ControllerBase)seamlessTravelController).ResumeTick();
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)30, "[无缝加载:开启无缝加载模式]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)30, "[无缝加载:开启无缝加载模式]", default(ReadOnlySpan<(string, object)>));
 				result = true;
 				goto end_IL_000e;
 				IL_0134:
@@ -645,11 +645,11 @@ public class SeamlessTravelController : ControllerBase
 				SeamlessTravelModel seamlessTravelModel = _003C_003E8__1.seamlessTravelModel;
 				if (seamlessTravelModel == null || seamlessTravelModel.SeamlessTravelPlayerTeamHandles?.Count != 0)
 				{
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:开始结束]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:开始结束]", default(ReadOnlySpan<(string, object)>));
 					LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)3);
 					if (!string.IsNullOrEmpty(_003C_003E8__1.seamlessTravelModel.Config?.EffectPath))
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]屏幕特效结束(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]屏幕特效结束(开始)", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.SeamlessTravelScreenEffect?.DisappearEffect((bool result) =>
 						{
 							_003C_003E8__1.seamlessTravelModel.ScreenEffectEndedPromise?.SetResult(value: true);
@@ -664,10 +664,10 @@ public class SeamlessTravelController : ControllerBase
 					}
 					if (!string.IsNullOrEmpty(_003C_003E8__1.seamlessTravelModel.Config?.SceneEffectDaPath))
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效End(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效End(开始)]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.SeamlessTravelSceneEffect?.DisappearEffect((bool result) =>
 						{
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效End(完成)]", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效End(完成)]", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1.seamlessTravelModel.SceneEffectEndedPromise?.SetResult(result);
 						});
 					}
@@ -920,7 +920,7 @@ public class SeamlessTravelController : ControllerBase
 					{
 						GlobalData.World.SetSeamlessTravelMidpointPause(true);
 					}
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:进入过渡场景(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:进入过渡场景(开始)]", default(ReadOnlySpan<(string, object)>));
 					val = _003CseamlessTravelModel_003E5__2.EnterTransitionMapPromise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -935,7 +935,7 @@ public class SeamlessTravelController : ControllerBase
 				goto end_IL_0007;
 				IL_00cf:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:进入过渡场景(完成)]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:进入过渡场景(完成)]", default(ReadOnlySpan<(string, object)>));
 				if (_003CseamlessTravelModel_003E5__2.Config.LeastTime > 0f)
 				{
 					TimerSystemInstance instance = TimerSystem.Instance;
@@ -1078,7 +1078,7 @@ public class SeamlessTravelController : ControllerBase
 					{
 						if (!string.IsNullOrEmpty(_003C_003E8__1.seamlessTravelModel.Config?.EffectPath))
 						{
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待屏幕特效资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待屏幕特效资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
 							val2 = _003C_003E8__1.seamlessTravelModel.EffectAssetLoadedPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1127,17 +1127,17 @@ public class SeamlessTravelController : ControllerBase
 					}
 					IL_05df:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待场景特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效Start(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待场景特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效Start(开始)]", default(ReadOnlySpan<(string, object)>));
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelSceneEffect?.AppearEffect((bool result) =>
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:场景特效Start(完成)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:场景特效Start(完成)]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.SceneEffectStartedPromise?.SetResult(result);
 					});
 					goto IL_0651;
 					IL_033f:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待地板资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待地板资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
 					seamlessTravelController.AddSeamlessTravelActor(_003C_003E8__1.seamlessTravelModel.SeamlessTravelTreadmill.GetFloorActor());
 					component = ((Entity)_003C_003E8__1.seamlessTravelModel.SeamlessTravelPlayerEntityHandle.Entity).GetComponent<CharacterActorComponent>();
 					commonTempVector = MathUtils.Instance.CommonTempVector;
@@ -1150,17 +1150,17 @@ public class SeamlessTravelController : ControllerBase
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelTreadmill.ResetLockOnLocation(commonTempVector);
 					component.TeleportAndFindStandLocation(commonTempVector);
 					CameraController.Instance.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(bRestoreAdjust: false, bTeleport: true);
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:地板显形(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:地板显形(开始)]", default(ReadOnlySpan<(string, object)>));
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelTreadmill.AppearEffect(() =>
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:地板显形(完成)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:地板显形(完成)]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.TransitionFloorLoadedPromise.SetResult(value: true);
 					});
 					goto IL_0471;
 					IL_0533:
 					if (!string.IsNullOrEmpty(_003C_003E8__1.seamlessTravelModel.Config?.SceneEffectDaPath))
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待场景特效资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待场景特效资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
 						val2 = _003C_003E8__1.seamlessTravelModel.SceneEffectAssetLoadedPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1174,12 +1174,12 @@ public class SeamlessTravelController : ControllerBase
 					goto IL_0651;
 					IL_050c:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待风筝初始化(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待风筝初始化(完成)]", default(ReadOnlySpan<(string, object)>));
 					goto IL_0533;
 					IL_0471:
 					if (_003C_003E8__1.seamlessTravelModel.UseKeepKite)
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待风筝初始化(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待风筝初始化(开始)]", default(ReadOnlySpan<(string, object)>));
 						val2 = _003C_003E8__1.seamlessTravelModel.KiteInitPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1193,11 +1193,11 @@ public class SeamlessTravelController : ControllerBase
 					goto IL_0533;
 					IL_0232:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待后处理资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:后处理混入(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待后处理资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:后处理混入(开始)]", default(ReadOnlySpan<(string, object)>));
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelPostProcess?.AppearEffect((bool result) =>
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:后处理混入(完成)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:后处理混入(完成)]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.PostProcessBlendedInPromise?.SetResult(result);
 					});
 					goto IL_02a4;
@@ -1214,18 +1214,18 @@ public class SeamlessTravelController : ControllerBase
 					break;
 					IL_0114:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待屏幕特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:屏幕特效展开(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待屏幕特效资产加载(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:屏幕特效展开(开始)]", default(ReadOnlySpan<(string, object)>));
 					_003C_003E8__1.seamlessTravelModel.SeamlessTravelScreenEffect?.AppearEffect((bool result) =>
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:屏幕特效展开(完成)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:屏幕特效展开(完成)]", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.seamlessTravelModel.ScreenEffectStartedPromise?.SetResult(result);
 					});
 					goto IL_0186;
 					IL_02a4:
 					if (_003C_003E8__1.seamlessTravelModel.UseTreadmill)
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待地板资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待地板资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
 						val2 = _003C_003E8__1.seamlessTravelModel.MeshAssetLoadedPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1240,7 +1240,7 @@ public class SeamlessTravelController : ControllerBase
 					IL_0186:
 					if (!string.IsNullOrEmpty(_003C_003E8__1.seamlessTravelModel.Config?.TransitionWeatherDaPath))
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待后处理资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待后处理资产加载(开始)]", default(ReadOnlySpan<(string, object)>));
 						val2 = _003C_003E8__1.seamlessTravelModel.PostProcessAssetLoadedPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1254,7 +1254,7 @@ public class SeamlessTravelController : ControllerBase
 					goto IL_02a4;
 				}
 				val.GetResult();
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)30, "[无缝加载:PreLeaveLevel完成]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)30, "[无缝加载:PreLeaveLevel完成]", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -1360,7 +1360,7 @@ public class SeamlessTravelController : ControllerBase
 						{
 							if (!string.IsNullOrEmpty(_003CseamlessTravelModel_003E5__2.Config?.EffectPath))
 							{
-								Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待屏幕特效展开(开始)]", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待屏幕特效展开(开始)]", default(ReadOnlySpan<(string, object)>));
 								val = _003CseamlessTravelModel_003E5__2.ScreenEffectStartedPromise.Promise.GetAwaiter();
 								if (!val.IsCompleted)
 								{
@@ -1400,7 +1400,7 @@ public class SeamlessTravelController : ControllerBase
 					IL_0245:
 					if (_003CseamlessTravelModel_003E5__2.UseTreadmill)
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待地板显形(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待地板显形(开始)]", default(ReadOnlySpan<(string, object)>));
 						val = _003CseamlessTravelModel_003E5__2.TransitionFloorLoadedPromise.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -1415,7 +1415,7 @@ public class SeamlessTravelController : ControllerBase
 					IL_0300:
 					if (!string.IsNullOrEmpty(_003CseamlessTravelModel_003E5__2.Config?.SceneEffectDaPath))
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待场景特效Start(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待场景特效Start(开始)]", default(ReadOnlySpan<(string, object)>));
 						val = _003CseamlessTravelModel_003E5__2.SceneEffectStartedPromise.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -1447,12 +1447,12 @@ public class SeamlessTravelController : ControllerBase
 							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 						}
 					}
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待屏幕特效展开(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待屏幕特效展开(完成)]", default(ReadOnlySpan<(string, object)>));
 					goto IL_0179;
 					IL_0179:
 					if (!string.IsNullOrEmpty(_003CseamlessTravelModel_003E5__2.Config?.TransitionWeatherDaPath))
 					{
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待后处理混入(开始)]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待后处理混入(开始)]", default(ReadOnlySpan<(string, object)>));
 						val = _003CseamlessTravelModel_003E5__2.PostProcessBlendedInPromise.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -1466,11 +1466,11 @@ public class SeamlessTravelController : ControllerBase
 					goto IL_0245;
 					IL_021e:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[无缝加载:等待后处理混入(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[无缝加载:等待后处理混入(完成)]", default(ReadOnlySpan<(string, object)>));
 					goto IL_0245;
 					IL_02d9:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待地板显形(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待地板显形(完成)]", default(ReadOnlySpan<(string, object)>));
 					goto IL_0300;
 				}
 				val.GetResult();
@@ -1492,7 +1492,7 @@ public class SeamlessTravelController : ControllerBase
 						((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
 					}
 				}
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:等待场景特效Start(完成)]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:等待场景特效Start(完成)]", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -1543,7 +1543,7 @@ public class SeamlessTravelController : ControllerBase
 		if (seamlessTravelModel.IsSeamlessTravel)
 		{
 			seamlessTravelModel.EnterDestinationMapPromise?.SetResult(value: true);
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]进入目标地图并重新设置位置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]进入目标地图并重新设置位置", default(ReadOnlySpan<(string, object)>));
 			CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 			if (characterActorComponent != null && seamlessTravelModel.UseTreadmill)
 			{
@@ -1558,10 +1558,10 @@ public class SeamlessTravelController : ControllerBase
 				seamlessTravelModel.SeamlessTravelTreadmill.ResetLockOnLocation(commonTempVector);
 				characterActorComponent.TeleportAndFindStandLocation(MathUtils.Instance.CommonTempVector);
 				CameraController.Instance.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(bRestoreAdjust: false, bTeleport: true);
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:地板隐形(开始)]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:地板隐形(开始)]", default(ReadOnlySpan<(string, object)>));
 				seamlessTravelModel.SeamlessTravelTreadmill.DisappearEffect(() =>
 				{
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:地板隐形(完成)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:地板隐形(完成)]", default(ReadOnlySpan<(string, object)>));
 					seamlessTravelModel.TransitionFloorUnloadedPromise.SetResult(value: true);
 				});
 			}
@@ -1616,10 +1616,10 @@ public class SeamlessTravelController : ControllerBase
 		APlayerController seamlessTravelController = SeamlessTravelModel.Instance.SeamlessTravelController;
 		if (seamlessTravelController == null || !((UnrealObject)seamlessTravelController).IsValid())
 		{
-			Log.Instance.Error((ELogModule)209, (ELogAuthor)30, "[无缝加载:失败]PlayerController无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)212, (ELogAuthor)30, "[无缝加载:失败]PlayerController无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
-		Log.Instance.Info((ELogModule)209, (ELogAuthor)30, "[无缝加载:开始]", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)212, (ELogAuthor)30, "[无缝加载:开始]", default(ReadOnlySpan<(string, object)>));
 		LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)4, (ELoadModeReason)3);
 		SeamlessTravelModel.Instance.InSeamlessTraveling = true;
 		if (SeamlessTravelModel.Instance.SeamlessEndHandle != null)
@@ -1729,7 +1729,7 @@ public class SeamlessTravelController : ControllerBase
 	{
 		if (SeamlessTravelModel.Instance.IsSeamlessTravel)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)30, "[无缝加载:PostLeaveLevel完成]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)30, "[无缝加载:PostLeaveLevel完成]", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1755,7 +1755,7 @@ public class SeamlessTravelController : ControllerBase
 	{
 		if (SeamlessTravelModel.Instance.IsSeamlessTravel)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)30, "[无缝加载:PostLoadedLevel完成]", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)30, "[无缝加载:PostLoadedLevel完成]", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1801,7 +1801,7 @@ public class SeamlessTravelController : ControllerBase
 		FRotator rotation = new FRotator(cameraRotation.Pitch, num2, cameraRotation.Roll);
 		CameraController.Instance.MainModel.FightCamera.LogicComponent.SetRotation(rotation);
 		CameraController.Instance.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(bRestoreAdjust: false, bTeleport: true);
-		Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:修正到目标位置和朝向]", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:修正到目标位置和朝向]", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
@@ -1886,7 +1886,7 @@ public class SeamlessTravelController : ControllerBase
 		EventSystem.Instance.Emit(EEventName.SeamlessTravelFinishBeforeShowUI);
 		BattleUiModel.Instance.ChildViewData.ShowBattleView(EBattleUiVisibleReason.Seamless);
 		InputDistributeController.Instance.RefreshInputTag();
-		Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载:完成]", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载:完成]", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public bool WasRoleEntityInSeamlessTraveling(Entity? entity)
@@ -1919,7 +1919,7 @@ public class SeamlessTravelController : ControllerBase
 		{
 			if (!seamlessTravelPlayerTeamHandle.Valid)
 			{
-				Log.Instance.Error((ELogModule)209, (ELogAuthor)4, "[无缝加载:需要保留的实体被删除！]", new ReadOnlySpan<(string, object)>(("EntityId", (object)seamlessTravelPlayerTeamHandle.Id)));
+				Log.Instance.Error((ELogModule)212, (ELogAuthor)4, "[无缝加载:需要保留的实体被删除！]", new ReadOnlySpan<(string, object)>(("EntityId", (object)seamlessTravelPlayerTeamHandle.Id)));
 			}
 			else if (((Entity)seamlessTravelPlayerTeamHandle.Entity).GetComponent<CreatureDataComponent>().GetCreatureDataId() == creatureDataId)
 			{

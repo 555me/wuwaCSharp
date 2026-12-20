@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Aki.Config;
+using Aki.Game.LevelGamePlay.SceneInteract;
+using Aki.Game.LevelGamePlay.SceneInteractEntityPart;
 using Aki.Protocol;
 using Aki.Protocol.Summon;
 using Aki.TDConfigMgr.Action;
@@ -46,6 +48,10 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 	private CharacterActionComponent? PlayerActionComponent;
 
 	private PawnInteractController? InteractController;
+
+	private EntityPartSceneInteractPointSource? EntityPartPointSource;
+
+	private bool IsEntityPartStyle;
 
 	private PawnChairController? ChairController;
 
@@ -175,6 +181,8 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 
 	public override bool NeedEndInternal => true;
 
+	public override bool NeedEnableInternal => true;
+
 	public override bool NeedDisableInternal => true;
 
 	public override bool NeedTickInternal => true;
@@ -190,7 +198,7 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		ClientCanInteraction = canInteraction;
 		if (!ModelManager.Instance.IsInit || InteractionModel.Instance == null)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "[SetInteractionState]InteractionModel不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "[SetInteractionState]InteractionModel不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return;
 		}
 		CheckInteractProcessEnd();
@@ -205,7 +213,7 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		ServerLockInteract = serverLockInteract;
 		if (!ModelManager.Instance.IsInit || InteractionModel.Instance == null)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "[SetServerLockInteract]InteractionModel不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "[SetServerLockInteract]InteractionModel不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		}
 		else
 		{
@@ -215,12 +223,12 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 
 	protected override bool OnStart()
 	{
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
 		PerceptionInternal = ((EntityComponent)this).Entity.GetComponent<PawnPerceptionComponent>();
 		DataComponent = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
 		PawnSensoryInfo = ((EntityComponent)this).Entity.GetComponent<PawnSensoryInfoComponent>();
@@ -237,14 +245,15 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 			BaseNpc = baseNpc;
 		}
 		CreatureDataComponent creatureData = OwnActor.CreatureData;
-		if (creatureData.GetPbEntityInitData() == null)
+		IEntityData pbEntityInitData = creatureData.GetPbEntityInitData();
+		if (pbEntityInitData == null)
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 			buffer[0] = ("CreatureGenID:", creatureData.GetOwnerId());
 			buffer[1] = ("PbDataId:", creatureData.GetPbDataId());
 			buffer[2] = ("InitInteractionRange:", InteractRange);
-			instance.Error((ELogModule)130, (ELogAuthor)7, "[PawnInteractComponent.OnStart] 交互组件初始化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)133, (ELogAuthor)7, "[PawnInteractComponent.OnStart] 交互组件初始化", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		EntityType = creatureData.GetEntityType();
@@ -286,7 +295,33 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		InitInteractOptionPerceptionWithOffset();
 		InitInteractPerceptionWithTag();
 		AddEvents();
+		InitEntityPartPointSource(pbEntityInitData);
 		return true;
+	}
+
+	private void InitEntityPartPointSource(IEntityData config)
+	{
+		InteractComponent? component = TdUtils.GetComponent<InteractComponent>(((IEntityBase)config).ComponentsData, (EConfigComponent)31);
+		IInteractStyleBase obj = ((component != null) ? component.InteractStyleType : null);
+		IInteractStyleEntityPart val = (IInteractStyleEntityPart)(object)((obj is IInteractStyleEntityPart) ? obj : null);
+		if (val == null)
+		{
+			return;
+		}
+		IsEntityPartStyle = true;
+		if (InteractController == null)
+		{
+			return;
+		}
+		EntityHandle entityById = CreatureModel.Instance.GetEntityById(((ObjectBase)((EntityComponent)this).Entity).Id);
+		if (entityById != null)
+		{
+			EntityPartPointSource = EntityPartSceneInteractPointSource.Create(entityById, this, InteractController, val);
+			if (EntityPartPointSource != null)
+			{
+				SceneInteractPointManager.Instance.Register(EntityPartPointSource);
+			}
+		}
 	}
 
 	private void InitSubEntityTypeLogic(CreatureDataComponent creatureData)
@@ -361,9 +396,9 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		//IL_0012: Invalid comparison between Unknown and I4
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001c: Invalid comparison between Unknown and I4
-		if ((int)PbEntityType != 44 && (int)PbEntityType != 48)
+		if ((int)PbEntityType != 45 && (int)PbEntityType != 49)
 		{
-			return (int)PbEntityType == 47;
+			return (int)PbEntityType == 48;
 		}
 		return true;
 	}
@@ -417,11 +452,11 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 	{
 		if (InteractionModel.Instance.LockInteractionEntity == ((ObjectBase)((EntityComponent)this).Entity).Id)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "离开交互锁定实体的感知范围时不关闭Tick", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "离开交互锁定实体的感知范围时不关闭Tick", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CloseInteract("离开感知范围");
-		Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "离开感知范围，关闭交互Tick", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "离开感知范围，关闭交互Tick", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		IsTick = false;
 	}
 
@@ -430,18 +465,35 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		PawnSensoryInfoComponent? pawnSensoryInfo = PawnSensoryInfo;
 		if ((pawnSensoryInfo == null || !pawnSensoryInfo.IsInLogicRange) && IsTick)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "离开交互锁定状态时，不在感知范围内", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "离开交互锁定状态时，不在感知范围内", default(ReadOnlySpan<(string, object)>));
 			OnLeaveLogicRange();
 		}
 	}
 
 	protected override void OnDisable(string reason)
 	{
+		if (EntityPartPointSource != null)
+		{
+			SceneInteractPointManager.Instance.Unregister(EntityPartPointSource);
+		}
 		CloseInteract("OnDisable");
+	}
+
+	protected override void OnEnable()
+	{
+		if (EntityPartPointSource != null)
+		{
+			SceneInteractPointManager.Instance.Register(EntityPartPointSource);
+		}
 	}
 
 	protected override bool OnEnd()
 	{
+		if (EntityPartPointSource != null)
+		{
+			SceneInteractPointManager.Instance.Unregister(EntityPartPointSource);
+			EntityPartPointSource = null;
+		}
 		if (IsWaittingPlayerStand || IsWaittingPlayerTurn || IsWaittingNpcTurn)
 		{
 			InteractionModel.Instance.IsInteractionTurning = false;
@@ -450,12 +502,12 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		ResetTurnMoveComponent();
 		if (InteractionModel.Instance.LockInteractionEntity == ((ObjectBase)((EntityComponent)this).Entity).Id)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)37, "当交互锁定的实体销毁时，提前解锁", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
-			InteractionModel.Instance.LockInteractionEntity = null;
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)37, "当交互锁定的实体销毁时，提前解锁", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			InteractionModel.Instance.RecoverInteractFromLock();
 		}
 		if (InteractionModel.Instance.InteractingEntity == ((ObjectBase)((EntityComponent)this).Entity).Id)
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "当前实体交互中销毁", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "当前实体交互中销毁", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			InteractionModel.Instance.InteractingEntity = null;
 		}
 		ClientCanInteraction = true;
@@ -466,6 +518,24 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		ChairController?.Dispose();
 		ChairController = null;
 		return true;
+	}
+
+	public bool IsEntityPartPointAvailable(int optionInstanceId)
+	{
+		if (((EntityComponent)this).Active && CanInteraction && !IsExecutingInteract && IsInteractive && IsInInteractRange() && ModelManager.Instance.IsInit && PlotController.Instance.IsEnableInteract())
+		{
+			InteractionModel instance = InteractionModel.Instance;
+			if ((instance == null || !instance.IsHideInteractHint) && OwnActor != null && CheckDefaultCondition() && CheckSelfOnlineType())
+			{
+				return InteractController?.IsOptionAvailable(optionInstanceId) ?? false;
+			}
+		}
+		return false;
+	}
+
+	public bool IsEntityPartInteractStyle()
+	{
+		return IsEntityPartStyle;
 	}
 
 	private void OnInteractionsUpadte()
@@ -594,7 +664,9 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 			UpdateReturnLog("[默认前置交互条件]角色状态异常_退出载具中");
 			return false;
 		}
-		if (InteractController.IsPlayerTurnAround && ((!PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.地面"]) && !PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托骑乘状态"])) || (PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]) && !PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.闪避"]))))
+		bool flag = SceneTeamModel.Instance.GetCurrentTeamItem?.IsMecha() ?? false;
+		bool flag2 = PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]);
+		if (InteractController.IsPlayerTurnAround && ((!PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.地面"]) && !PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托骑乘状态"]) && !flag && !flag2) || (PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]) && !PlayerTagComp.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.闪避"]))))
 		{
 			UpdateReturnLog("[默认前置交互条件]角色状态异常_转身");
 			return false;
@@ -787,22 +859,22 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 	{
 		if (!ModelManager.Instance.IsInit)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "[执行交互]InteractionModel不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "[执行交互]InteractionModel不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return false;
 		}
 		if (!IsInteractive)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "[执行交互]当前不可交互", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "[执行交互]当前不可交互", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return false;
 		}
 		if (!PlotController.Instance.IsEnableInteract())
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "[执行交互]剧情状态不允许交互", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "[执行交互]剧情状态不允许交互", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return false;
 		}
 		if (InteractionModel.Instance.IsHideInteractHint)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "[执行交互]全局隐藏交互开启", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "[执行交互]全局隐藏交互开启", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return false;
 		}
 		if (OwnActor == null)
@@ -815,6 +887,11 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 			((playerActorComp != null) ? ((EntityComponent)playerActorComp).Entity.GetComponent<CharacterInputComponent>() : null)?.InterruptAutoMoving("交互打断");
 		}
 		if (TsInteractionUtils.CheckOptionLockType(optionInstanceId, InteractController, PlayerTagComp))
+		{
+			return false;
+		}
+		bool isInMech = SceneTeamModel.Instance.GetCurrentTeamItem?.IsMecha() ?? false;
+		if (!TsInteractionUtils.CheckOptionUnlockType(optionInstanceId, InteractController, isInMech))
 		{
 			return false;
 		}
@@ -887,18 +964,27 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 	{
 		if (InteractionModel.Instance.LockInteractionEntity != ((ObjectBase)((EntityComponent)this).Entity).Id)
 		{
-			if (optionInstanceId > 0 && optionInstanceId <= InteractController.Options.Count)
+			if (optionInstanceId > 0)
 			{
-				CommonInteractOption commonInteractOption = InteractController.Options[optionInstanceId - 1];
-				if (!commonInteractOption.ConditionCheck)
+				CommonInteractOption optionByInstanceId = InteractController.GetOptionByInstanceId(optionInstanceId);
+				if (optionByInstanceId == null)
 				{
-					Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "执行交互时条件不满足", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
-					IOptionLockTip? lockTips = commonInteractOption.LockTips;
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
+					buffer[1] = ("OptionInstanceId", optionInstanceId);
+					instance.Info((ELogModule)133, (ELogAuthor)37, "执行交互时找不到选项", (ReadOnlySpan<(string, object)>)buffer);
+					return false;
+				}
+				if (!optionByInstanceId.ConditionCheck)
+				{
+					Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "执行交互时条件不满足", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+					IOptionLockTip? lockTips = optionByInstanceId.LockTips;
 					if (((lockTips != null) ? lockTips.TidHintText : null) != null)
 					{
 						StringBuilder stringBuilder = new StringBuilder();
 						stringBuilder.Append("<texture=/Game/Aki/UI/UIResources/Common/Image/InteractionIcon/T_InteractionIcon12.T_InteractionIcon12,0.4687/>");
-						stringBuilder.Append(PublicUtil.Instance.GetConfigTextByKey(commonInteractOption.LockTips.TidHintText));
+						stringBuilder.Append(PublicUtil.Instance.GetConfigTextByKey(optionByInstanceId.LockTips.TidHintText));
 						ScrollingTipsController.Instance.ShowTipsByText(stringBuilder.ToString());
 					}
 					return false;
@@ -906,20 +992,20 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 			}
 			if (!IsInteractive)
 			{
-				Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "执行交互时不可交互", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+				Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "执行交互时不可交互", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 				return false;
 			}
 			if (!CheckDefaultCondition() || !CheckSelfOnlineType())
 			{
-				Log.Instance.Info((ELogModule)130, (ELogAuthor)37, "执行交互时不满足条件", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+				Log.Instance.Info((ELogModule)133, (ELogAuthor)37, "执行交互时不满足条件", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 				return false;
 			}
 		}
-		TempAutoOption = autoOption;
 		if (IsExecutingInteract)
 		{
 			return false;
 		}
+		TempAutoOption = autoOption;
 		ResetWaitLoopInterruptState();
 		if (WaitCurrentMontage(optionInstanceId))
 		{
@@ -1126,8 +1212,8 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 	private void PlayerTurn()
 	{
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Expected Obj, but got Unknown
+		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Expected Obj, but got Unknown
 		double num = 0.0;
 		Entity entity = ((EntityComponent)PlayerActorComp).Entity;
 		Vector commonTempVector = MathUtils.Instance.CommonTempVector;
@@ -1385,9 +1471,9 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 
 	private bool OnTurnEndToExecuteInteract(int optionInstanceId)
 	{
-		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsExecutingInteract)
 		{
 			OnInteractActionEnd();
@@ -1412,6 +1498,11 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 				FlowController.Instance.BackgroundFlow("交互前打断当前D级剧情", useFade: false);
 				PlotController.Instance.CloseAllUi();
 			}
+		}
+		if (IsEntityPartStyle && optionInstanceId > 0 && commonInteractOption != null)
+		{
+			InteractController.SecondConfirmHandle = TsInteractionUtils.HandleInteractionSecondConfirm(commonInteractOption, InteractController, HandleSecondConfirmResult);
+			return true;
 		}
 		if (commonInteractOption != null && ((IInteractOption)commonInteractOption).DoIntactType == (Nullable)0)
 		{
@@ -1452,7 +1543,7 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 			{
 				foreach (ActionInfo action in val.Actions)
 				{
-					if ((int)action.Name == 55)
+					if ((int)action.Name == 56)
 					{
 						result = true;
 						break;
@@ -1480,7 +1571,7 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		if (flowStateActions != null && flowStateActions.Count > 0)
 		{
 			ActionInfo val2 = flowStateActions[0];
-			if ((int)val2.Name == 79)
+			if ((int)val2.Name == 81)
 			{
 				SetPlotMode val3 = (SetPlotMode)val2.Params;
 				if (val3.Mode != EPlotLevel.LevelC.ToEnumString() || val3.UseFlowCamera == false)
@@ -1554,6 +1645,10 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 			return false;
 		}
 		IsTriggered = true;
+		if (IsEntityPartStyle)
+		{
+			return true;
+		}
 		CommonInteractOption autoTriggerOption = InteractController.GetAutoTriggerOption();
 		if (autoTriggerOption != null || IsAutoCollect())
 		{
@@ -1629,7 +1724,7 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("reason", reason);
 			buffer[1] = ("entity", DataComponent?.GetPbDataId());
-			instance.Info((ELogModule)130, (ELogAuthor)37, "Update提前返回", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)133, (ELogAuthor)37, "Update提前返回", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -1762,8 +1857,13 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 
 	private void ContinueInteraction(bool isForceInteract)
 	{
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Invalid comparison between Unknown and I4
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Invalid comparison between Unknown and I4
+		if (IsEntityPartStyle)
+		{
+			InteractionModel.Instance.HandleInteractionHint(isOpen: false, ((ObjectBase)((EntityComponent)this).Entity).Id);
+			return;
+		}
 		if (OwnActor == null)
 		{
 			UpdateReturnLog("OwnerActor 为空");
@@ -1909,7 +2009,7 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 					}
 					foreach (ActionInfo action in val.Actions)
 					{
-						if ((int)action.Name == 138)
+						if ((int)action.Name == 142)
 						{
 							ActionParams val2 = action.Params;
 							LeisureInteract val3 = (LeisureInteract)(object)((val2 is LeisureInteract) ? val2 : null);
@@ -1952,7 +2052,7 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 			}
 			foreach (ActionInfo action in val.Actions)
 			{
-				if ((int)action.Name == 138)
+				if ((int)action.Name == 142)
 				{
 					ActionParams val2 = action.Params;
 					LeisureInteract val3 = (LeisureInteract)(object)((val2 is LeisureInteract) ? val2 : null);
@@ -2038,7 +2138,7 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)130, (ELogAuthor)7, "自动采集错误", new ReadOnlySpan<(string, object)>(("EntityID", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Error((ELogModule)133, (ELogAuthor)7, "自动采集错误", new ReadOnlySpan<(string, object)>(("EntityID", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 	}
 
 	private void HandleSecondConfirmResult(int handle, bool confirmResult, CommonInteractOption option)
@@ -2131,6 +2231,15 @@ public class PawnInteractNewComponent : PawnInteractBaseComponent
 		{
 			return false;
 		}
+		if (pawnInteractNewComponent.EntityPartPointSource == null)
+		{
+			EntityPartPointSource = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)EntityPartPointSource), "EntityPartPointSource"))
+		{
+			return false;
+		}
+		IsEntityPartStyle = pawnInteractNewComponent.IsEntityPartStyle;
 		if (pawnInteractNewComponent.ChairController == null)
 		{
 			ChairController = null;

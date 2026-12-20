@@ -285,7 +285,7 @@ public abstract class CommonQteContextBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("HandleId", HandleId);
 			buffer[1] = ("Id", QteId);
-			instance.Error((ELogModule)197, (ELogAuthor)114, "通用Qte触发失败 没有button config", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)200, (ELogAuthor)114, "通用Qte触发失败 没有button config", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		int? qteActionTypeByActionId = GetQteActionTypeByActionId((uiButtonConfig.ActionId > 0) ? uiButtonConfig.ActionId : TEnumAsByte<ECommonQteInputAction>.op_Implicit(uiButtonConfig.Action), QteId);
@@ -296,7 +296,7 @@ public abstract class CommonQteContextBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("HandleId", HandleId);
 			buffer2[1] = ("Id", QteId);
-			instance2.Error((ELogModule)197, (ELogAuthor)114, "通用Qte触发失败 行为与行为类型不匹配", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)200, (ELogAuthor)114, "通用Qte触发失败 行为与行为类型不匹配", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		return true;
@@ -389,7 +389,7 @@ public abstract class CommonQteContextBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("action", action);
 			buffer[1] = ("QteId", qteId);
-			instance.Error((ELogModule)197, (ELogAuthor)114, "QTE输入行为映射不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)200, (ELogAuthor)114, "QTE输入行为映射不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		QteInputActionMapping value = config.Value;
@@ -407,7 +407,7 @@ public abstract class CommonQteContextBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("action", action);
 			buffer[1] = ("QteId", qteId);
-			instance.Error((ELogModule)197, (ELogAuthor)114, "QTE输入行为映射不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)200, (ELogAuthor)114, "QTE输入行为映射不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		QteInputActionMapping value = config.Value;

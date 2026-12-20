@@ -35,11 +35,6 @@ public struct IScanEnrichmentArea : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IScanEnrichmentArea GetRootAsIScanEnrichmentArea(ByteBuffer _bb)
 	{
 		return GetRootAsIScanEnrichmentArea(_bb, default);
@@ -61,60 +56,5 @@ public struct IScanEnrichmentArea : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IScanEnrichmentArea> CreateIScanEnrichmentArea(FlatBufferBuilder builder, EEnrichmentAreaType EnrichmentAreaType = EEnrichmentAreaType.BigWorld, int EnrichmentAreaEntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEnrichmentAreaEntityId(builder, EnrichmentAreaEntityId);
-		AddEnrichmentAreaType(builder, EnrichmentAreaType);
-		return EndIScanEnrichmentArea(builder);
-	}
-
-	public static void StartIScanEnrichmentArea(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddEnrichmentAreaType(FlatBufferBuilder builder, EEnrichmentAreaType enrichmentAreaType)
-	{
-		builder.AddByte(0, (byte)enrichmentAreaType, (byte)0);
-	}
-
-	public static void AddEnrichmentAreaEntityId(FlatBufferBuilder builder, int enrichmentAreaEntityId)
-	{
-		builder.AddInt(1, enrichmentAreaEntityId, 0);
-	}
-
-	public static Offset<IScanEnrichmentArea> EndIScanEnrichmentArea(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IScanEnrichmentArea>(builder.EndTable());
-	}
-
-	public IScanEnrichmentAreaT UnPack()
-	{
-		IScanEnrichmentAreaT scanEnrichmentAreaT = new IScanEnrichmentAreaT();
-		UnPackTo(scanEnrichmentAreaT);
-		return scanEnrichmentAreaT;
-	}
-
-	public void UnPackTo(IScanEnrichmentAreaT _o)
-	{
-		_o.EnrichmentAreaType = EnrichmentAreaType;
-		_o.EnrichmentAreaEntityId = EnrichmentAreaEntityId;
-	}
-
-	public static Offset<IScanEnrichmentArea> Pack(FlatBufferBuilder builder, IScanEnrichmentAreaT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIScanEnrichmentArea(builder, _o.EnrichmentAreaType, _o.EnrichmentAreaEntityId);
 	}
 }

@@ -47,11 +47,6 @@ public struct IMoveToEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMoveToEntity GetRootAsIMoveToEntity(ByteBuffer _bb)
 	{
 		return GetRootAsIMoveToEntity(_bb, default);
@@ -93,85 +88,5 @@ public struct IMoveToEntity : IFlatbufferObject
 	public IVariableMotion MoveMotionAsIVariableMotion()
 	{
 		return this.MoveMotion<IVariableMotion>().Value;
-	}
-
-	public static Offset<IMoveToEntity> CreateIMoveToEntity(FlatBufferBuilder builder, EMoveSceneItemType Type = EMoveSceneItemType.MoveToPoint, int EntityId = 0, TMoveToPointType MoveMotion_type = TMoveToPointType.NONE, int MoveMotionOffset = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddMoveMotion(builder, MoveMotionOffset);
-		AddEntityId(builder, EntityId);
-		AddMoveMotionType(builder, MoveMotion_type);
-		AddType(builder, Type);
-		return EndIMoveToEntity(builder);
-	}
-
-	public static void StartIMoveToEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMoveSceneItemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddMoveMotionType(FlatBufferBuilder builder, TMoveToPointType moveMotionType)
-	{
-		builder.AddByte(2, (byte)moveMotionType, (byte)0);
-	}
-
-	public static void AddMoveMotion(FlatBufferBuilder builder, int moveMotionOffset)
-	{
-		builder.AddOffset(3, moveMotionOffset, 0);
-	}
-
-	public static Offset<IMoveToEntity> EndIMoveToEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMoveToEntity>(builder.EndTable());
-	}
-
-	public IMoveToEntityT UnPack()
-	{
-		IMoveToEntityT moveToEntityT = new IMoveToEntityT();
-		UnPackTo(moveToEntityT);
-		return moveToEntityT;
-	}
-
-	public void UnPackTo(IMoveToEntityT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.MoveMotion = new TMoveToPointTypeUnion();
-		_o.MoveMotion.Type = MoveMotionType;
-		switch (MoveMotionType)
-		{
-		case TMoveToPointType.IUniformMotion:
-			_o.MoveMotion.Value = (this.MoveMotion<IUniformMotion>().HasValue ? this.MoveMotion<IUniformMotion>().Value.UnPack() : null);
-			break;
-		case TMoveToPointType.IVariableMotion:
-			_o.MoveMotion.Value = (this.MoveMotion<IVariableMotion>().HasValue ? this.MoveMotion<IVariableMotion>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IMoveToEntity> Pack(FlatBufferBuilder builder, IMoveToEntityT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TMoveToPointType moveMotion_type = ((_o.MoveMotion != null) ? _o.MoveMotion.Type : TMoveToPointType.NONE);
-		int moveMotionOffset = ((_o.MoveMotion != null) ? TMoveToPointTypeUnion.Pack(builder, _o.MoveMotion) : 0);
-		return CreateIMoveToEntity(builder, _o.Type, _o.EntityId, moveMotion_type, moveMotionOffset);
 	}
 }

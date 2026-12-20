@@ -11,7 +11,7 @@ public sealed class EdgeRunnerScoreRewardRequest : IMessage<EdgeRunnerScoreRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ScoreIdFieldNumber = 1;
+	public const int ScoreIdFieldNumber = 4;
 
 	private int scoreId_;
 
@@ -126,7 +126,7 @@ public sealed class EdgeRunnerScoreRewardRequest : IMessage<EdgeRunnerScoreRewar
 	{
 		if (ScoreId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ScoreId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EdgeRunnerScoreRewardRequest : IMessage<EdgeRunnerScoreRewar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

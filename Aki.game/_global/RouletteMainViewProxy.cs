@@ -9,6 +9,12 @@ public class RouletteMainViewProxy : RouletteMainViewProxyBase
 
 	private RouletteComponentMainFunction? RouletteComponentFunction;
 
+	public override IReadOnlyList<ERouletteType> RouletteTypeList { get; } = new _003C_003Ez__ReadOnlyArray<ERouletteType>(new ERouletteType[2]
+	{
+		ERouletteType.Explore,
+		ERouletteType.Function
+	});
+
 	protected override RouletteComponentMain OnGetRouletteComponent()
 	{
 		if (RouletteType == ERouletteType.Explore)
@@ -40,7 +46,7 @@ public class RouletteMainViewProxy : RouletteMainViewProxyBase
 			}
 			return true;
 		}
-		return RouletteModel.Instance.GetRouletteActionOpenConfig(ActionType) switch
+		return GetDefaultRouletteType() switch
 		{
 			ERouletteType.Explore => RouletteModel.Instance.IsExploreRouletteOpen(checkTips: true), 
 			ERouletteType.Function => RouletteModel.Instance.IsFunctionRouletteOpen(), 
@@ -50,18 +56,18 @@ public class RouletteMainViewProxy : RouletteMainViewProxyBase
 
 	protected override ERouletteType OnGetRouletteType()
 	{
-		ERouletteType rouletteActionOpenConfig = RouletteModel.Instance.GetRouletteActionOpenConfig(ActionType);
+		ERouletteType defaultRouletteType = GetDefaultRouletteType();
 		bool flag = RouletteModel.Instance.IsExploreRouletteOpen();
 		bool flag2 = RouletteModel.Instance.IsFunctionRouletteOpen();
-		if (rouletteActionOpenConfig == ERouletteType.Function && !flag2)
+		if (defaultRouletteType == ERouletteType.Function && !flag2)
 		{
 			return ERouletteType.Explore;
 		}
-		if (rouletteActionOpenConfig == ERouletteType.Explore && !flag)
+		if (defaultRouletteType == ERouletteType.Explore && !flag)
 		{
 			return ERouletteType.Function;
 		}
-		return rouletteActionOpenConfig;
+		return defaultRouletteType;
 	}
 
 	protected override bool OnGetCanSwitchType()
@@ -80,8 +86,7 @@ public class RouletteMainViewProxy : RouletteMainViewProxyBase
 
 	protected override void OnRouletteTypeSwitch()
 	{
-		bool flag = RouletteType == ERouletteType.Explore;
-		RouletteType = (flag ? ERouletteType.Function : ERouletteType.Explore);
+		base.OnRouletteTypeSwitch();
 		RouletteModel.Instance.SaveRouletteActionOpenConfig(ActionType, RouletteType);
 	}
 
@@ -95,7 +100,7 @@ public class RouletteMainViewProxy : RouletteMainViewProxyBase
 		return (EToggleState)2;
 	}
 
-	public override Nullable GetToggle2State()
+	public override Nullable GetToggle3State()
 	{
 		return (EToggleState)(RouletteType == ERouletteType.Function);
 	}

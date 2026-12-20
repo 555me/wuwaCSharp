@@ -387,7 +387,7 @@ public class AnchorGameplayView(UiViewInfo viewInfo) : CommonQteViewBase<CommonQ
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("State", CommonQteContext?.State);
-				instance.Info((ELogModule)197, (ELogAuthor)32, "Qte界面Context已无效, 强制关闭界面", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Info((ELogModule)200, (ELogAuthor)32, "Qte界面Context已无效, 强制关闭界面", new ReadOnlySpan<(string, object)>(in reference));
 				HandleQteEnd();
 				return;
 			}

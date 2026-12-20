@@ -35,11 +35,6 @@ public struct IInteractPointIconConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInteractPointIconConfig GetRootAsIInteractPointIconConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIInteractPointIconConfig(_bb, default);
@@ -61,68 +56,5 @@ public struct IInteractPointIconConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInteractPointIconConfig> CreateIInteractPointIconConfig(FlatBufferBuilder builder, float MaxShowDistance = 0f, Offset<IVectorInfo> OffsetOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddOffset(builder, OffsetOffset);
-		AddMaxShowDistance(builder, MaxShowDistance);
-		return EndIInteractPointIconConfig(builder);
-	}
-
-	public static void StartIInteractPointIconConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddMaxShowDistance(FlatBufferBuilder builder, float maxShowDistance)
-	{
-		builder.AddFloat(0, maxShowDistance, 0.0);
-	}
-
-	public static void AddOffset(FlatBufferBuilder builder, Offset<IVectorInfo> offsetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, offsetOffset.Value, 0);
-	}
-
-	public static Offset<IInteractPointIconConfig> EndIInteractPointIconConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInteractPointIconConfig>(builder.EndTable());
-	}
-
-	public IInteractPointIconConfigT UnPack()
-	{
-		IInteractPointIconConfigT interactPointIconConfigT = new IInteractPointIconConfigT();
-		UnPackTo(interactPointIconConfigT);
-		return interactPointIconConfigT;
-	}
-
-	public void UnPackTo(IInteractPointIconConfigT _o)
-	{
-		_o.MaxShowDistance = MaxShowDistance;
-		_o.Offset = (Offset.HasValue ? Offset.Value.UnPack() : null);
-	}
-
-	public static Offset<IInteractPointIconConfig> Pack(FlatBufferBuilder builder, IInteractPointIconConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> offsetOffset = ((_o.Offset == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Offset));
-		return CreateIInteractPointIconConfig(builder, _o.MaxShowDistance, offsetOffset);
 	}
 }

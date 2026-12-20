@@ -11,7 +11,7 @@ public sealed class LobbyQueryPlayersRequest : IMessage<LobbyQueryPlayersRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 13;
+	public const int PlayerIdFieldNumber = 5;
 
 	private int playerId_;
 
@@ -126,7 +126,7 @@ public sealed class LobbyQueryPlayersRequest : IMessage<LobbyQueryPlayersRequest
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class LobbyQueryPlayersRequest : IMessage<LobbyQueryPlayersRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

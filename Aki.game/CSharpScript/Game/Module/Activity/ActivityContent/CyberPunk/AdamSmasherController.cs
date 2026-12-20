@@ -34,15 +34,15 @@ public class AdamSmasherController : ControllerBase
 
 		private void MoveNext()
 		{
-			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AdamSmasherController adamSmasherController = _003C_003E4__this;
 			bool result;
@@ -290,12 +290,12 @@ public class AdamSmasherController : ControllerBase
 				}
 				if (stageId <= 0)
 				{
-					Log.Instance.Warn((ELogModule)199, (ELogAuthor)100, "[AdamSmasher] 未选择关卡", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)202, (ELogAuthor)100, "[AdamSmasher] 未选择关卡", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else if (roleIdList.Count == 0)
 				{
-					Log.Instance.Warn((ELogModule)199, (ELogAuthor)100, "[AdamSmasher] 编队为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)202, (ELogAuthor)100, "[AdamSmasher] 编队为空", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -304,7 +304,7 @@ public class AdamSmasherController : ControllerBase
 					if (val2.HasValue)
 					{
 						adamSmasherController.SelectedRoleIdList = new List<int>(roleIdList);
-						Log.Instance.Info((ELogModule)199, (ELogAuthor)100, $"{"[AdamSmasher]"} 提交编队 stageId={stageId} roles=[{string.Join(",", roleIdList)}]", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)202, (ELogAuthor)100, $"{"[AdamSmasher]"} 提交编队 stageId={stageId} roles=[{string.Join(",", roleIdList)}]", default(ReadOnlySpan<(string, object)>));
 						InstanceDungeonModel.Instance.ClearInstanceEnterContentText();
 						EdgeRunnerLordGymCtx val3 = EdgeRunnerLordGymCtx.Create();
 						val3.LordGymId = stageId;
@@ -320,7 +320,7 @@ public class AdamSmasherController : ControllerBase
 						}
 						goto IL_0222;
 					}
-					Log.Instance.Error((ELogModule)199, (ELogAuthor)100, $"{"[AdamSmasher]"} 关卡配置不存在 stageId={stageId}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)202, (ELogAuthor)100, $"{"[AdamSmasher]"} 关卡配置不存在 stageId={stageId}", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				goto end_IL_000e;
@@ -391,12 +391,12 @@ public class AdamSmasherController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24470, (Action<IMessage, CallbackStatus>)OnAdamSmasherResultNotify);
+		Net.Instance.Register((ENotifyMessageId)15993, (Action<IMessage, CallbackStatus>)OnAdamSmasherResultNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24470);
+		Net.Instance.UnRegister((ENotifyMessageId)15993);
 	}
 
 	protected void OnAddEvents()

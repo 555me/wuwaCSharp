@@ -14,7 +14,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class HonamiStoryWeaponToggleItem : UiPanelBase, IGridProxy<IHonamiStoryWeaponToggleItemData>
+public class HonamiStoryWeaponToggleItem : UiPanelBase, IGridProxy<IHonamiStoryWeaponToggleItemData>, IGridProxy
 {
 	private enum EHonamiStoryWeaponToggleItemComponent
 	{
@@ -139,7 +139,7 @@ public class HonamiStoryWeaponToggleItem : UiPanelBase, IGridProxy<IHonamiStoryW
 
 	private HonamiStoryRoleEquipData? EquipData;
 
-	public IScrollViewDelegate<IGridProxy<IHonamiStoryWeaponToggleItemData>, IHonamiStoryWeaponToggleItemData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

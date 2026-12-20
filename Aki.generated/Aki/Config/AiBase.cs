@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct AiBase : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? SubBehaviorConfigsCache;
+	private Dictionary<string, string>? SubBehaviorConfigsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -205,13 +204,7 @@ public struct AiBase : IFlatbufferObject
 	{
 		if (SubBehaviorConfigsCache == null)
 		{
-			SubBehaviorConfigsCache = SubBehaviorConfigsIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			SubBehaviorConfigsCache = SubBehaviorConfigsIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetSubBehaviorConfigsFrozenDict()
-	{
-		EnsureSubBehaviorConfigsCacheIfNeeded();
-		return SubBehaviorConfigsCache;
 	}
 }

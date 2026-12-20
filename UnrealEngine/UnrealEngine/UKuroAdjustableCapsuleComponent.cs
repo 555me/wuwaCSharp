@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroAnim.KuroAdjustableCapsuleComponent")]
-[UnrealStructLayout(1664, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1664)]
+[UnrealStructLayout(1744, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1744)]
 public class UKuroAdjustableCapsuleComponent : UCapsuleComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroAnim.KuroAdjustableCapsuleComponent";

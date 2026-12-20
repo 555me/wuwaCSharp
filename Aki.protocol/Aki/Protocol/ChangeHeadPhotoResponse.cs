@@ -11,11 +11,11 @@ public sealed class ChangeHeadPhotoResponse : IMessage<ChangeHeadPhotoResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HeadPhotoIdFieldNumber = 8;
+	public const int HeadPhotoIdFieldNumber = 14;
 
 	private int headPhotoId_;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class ChangeHeadPhotoResponse : IMessage<ChangeHeadPhotoResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HeadPhotoId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(HeadPhotoId);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (HeadPhotoId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(HeadPhotoId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ChangeHeadPhotoResponse : IMessage<ChangeHeadPhotoResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				HeadPhotoId = input.ReadInt32();
-				break;
-			case 80u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 112u:
+				HeadPhotoId = input.ReadInt32();
 				break;
 			}
 		}

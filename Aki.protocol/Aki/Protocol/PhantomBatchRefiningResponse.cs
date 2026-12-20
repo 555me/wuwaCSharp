@@ -17,21 +17,21 @@ public sealed class PhantomBatchRefiningResponse : IMessage<PhantomBatchRefining
 
 	private ErrorCode errorCode_;
 
-	public const int ItemsFieldNumber = 10;
+	public const int ItemsFieldNumber = 4;
 
-	private static readonly FieldCodec<AddCountItemInfo> _repeated_items_codec = FieldCodec.ForMessage<AddCountItemInfo>(82u, AddCountItemInfo.Parser);
+	private static readonly FieldCodec<AddCountItemInfo> _repeated_items_codec = FieldCodec.ForMessage<AddCountItemInfo>(34u, AddCountItemInfo.Parser);
 
 	private readonly RepeatedField<AddCountItemInfo> items_ = new RepeatedField<AddCountItemInfo>();
 
-	public const int ExtraItemsFieldNumber = 9;
+	public const int ExtraItemsFieldNumber = 10;
 
-	private static readonly FieldCodec<AddCountItemInfo> _repeated_extraItems_codec = FieldCodec.ForMessage<AddCountItemInfo>(74u, AddCountItemInfo.Parser);
+	private static readonly FieldCodec<AddCountItemInfo> _repeated_extraItems_codec = FieldCodec.ForMessage<AddCountItemInfo>(82u, AddCountItemInfo.Parser);
 
 	private readonly RepeatedField<AddCountItemInfo> extraItems_ = new RepeatedField<AddCountItemInfo>();
 
-	public const int CostPhantomsFieldNumber = 2;
+	public const int CostPhantomsFieldNumber = 11;
 
-	private static readonly FieldCodec<PhantomItem> _repeated_costPhantoms_codec = FieldCodec.ForMessage<PhantomItem>(18u, PhantomItem.Parser);
+	private static readonly FieldCodec<PhantomItem> _repeated_costPhantoms_codec = FieldCodec.ForMessage<PhantomItem>(90u, PhantomItem.Parser);
 
 	private readonly RepeatedField<PhantomItem> costPhantoms_ = new RepeatedField<PhantomItem>();
 
@@ -174,14 +174,14 @@ public sealed class PhantomBatchRefiningResponse : IMessage<PhantomBatchRefining
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		costPhantoms_.WriteTo(ref output, _repeated_costPhantoms_codec);
+		items_.WriteTo(ref output, _repeated_items_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		extraItems_.WriteTo(ref output, _repeated_extraItems_codec);
-		items_.WriteTo(ref output, _repeated_items_codec);
+		costPhantoms_.WriteTo(ref output, _repeated_costPhantoms_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -243,17 +243,17 @@ public sealed class PhantomBatchRefiningResponse : IMessage<PhantomBatchRefining
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				costPhantoms_.AddEntriesFrom(ref input, _repeated_costPhantoms_codec);
+			case 34u:
+				items_.AddEntriesFrom(ref input, _repeated_items_codec);
 				break;
 			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 74u:
+			case 82u:
 				extraItems_.AddEntriesFrom(ref input, _repeated_extraItems_codec);
 				break;
-			case 82u:
-				items_.AddEntriesFrom(ref input, _repeated_items_codec);
+			case 90u:
+				costPhantoms_.AddEntriesFrom(ref input, _repeated_costPhantoms_codec);
 				break;
 			}
 		}

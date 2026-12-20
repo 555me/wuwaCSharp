@@ -11,7 +11,7 @@ public sealed class RecallExploreSkillRouletteSetRequest : IMessage<RecallExplor
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ExtraItemIdFieldNumber = 11;
+	public const int ExtraItemIdFieldNumber = 4;
 
 	private int extraItemId_;
 
@@ -126,7 +126,7 @@ public sealed class RecallExploreSkillRouletteSetRequest : IMessage<RecallExplor
 	{
 		if (ExtraItemId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ExtraItemId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RecallExploreSkillRouletteSetRequest : IMessage<RecallExplor
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

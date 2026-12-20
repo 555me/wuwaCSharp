@@ -603,11 +603,11 @@ public class CoopRoleSelectView : UiViewBase
 				defaultInterpolatedStringHandler.AppendLiteral("[Coop] 获取Coop角色未解锁数据失败，条件表查询出错: ");
 				value = coopConfigById.Value;
 				defaultInterpolatedStringHandler.AppendFormatted(value.PreUnLockCondition);
-				instance.Error((ELogModule)199, (ELogAuthor)44, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+				instance.Error((ELogModule)202, (ELogAuthor)44, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取Coop角色未解锁数据失败，当前选中角色错误 this.CurSelectRoleId: {CurSelectRoleId}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取Coop角色未解锁数据失败，当前选中角色错误 this.CurSelectRoleId: {CurSelectRoleId}", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void RefreshRoleInfoPanel()
@@ -862,7 +862,7 @@ public class CoopRoleSelectView : UiViewBase
 			defaultInterpolatedStringHandler.AppendLiteral("[Coop] 获取Coop角色未解锁数据失败，条件表查询出错: ");
 			value = coopConfigById.Value;
 			defaultInterpolatedStringHandler.AppendFormatted(value.PreUnLockCondition);
-			instance2.Error((ELogModule)199, (ELogAuthor)44, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+			instance2.Error((ELogModule)202, (ELogAuthor)44, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 			break;
 		}
 		case ECoopLevelStatus.Doing:

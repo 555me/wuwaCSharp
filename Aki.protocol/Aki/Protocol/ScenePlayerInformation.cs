@@ -84,6 +84,10 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 
 	private int areaId_;
 
+	public const int LoadingProgressFieldNumber = 19;
+
+	private int loadingProgress_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<ScenePlayerInformation> Parser => _parser;
@@ -324,6 +328,20 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int LoadingProgress
+	{
+		get
+		{
+			return loadingProgress_;
+		}
+		set
+		{
+			loadingProgress_ = value;
+		}
+	}
+
 	public static ScenePlayerInformation Create()
 	{
 		return new ScenePlayerInformation();
@@ -357,6 +375,7 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 		vehicleInfoPb_ = ((other.vehicleInfoPb_ != null) ? other.vehicleInfoPb_.Clone() : null);
 		gravityDirection_ = ((other.gravityDirection_ != null) ? other.gravityDirection_.Clone() : null);
 		areaId_ = other.areaId_;
+		loadingProgress_ = other.loadingProgress_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -454,6 +473,10 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 		{
 			return false;
 		}
+		if (LoadingProgress != other.LoadingProgress)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -526,6 +549,10 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 		if (AreaId != 0)
 		{
 			num ^= AreaId.GetHashCode();
+		}
+		if (LoadingProgress != 0)
+		{
+			num ^= LoadingProgress.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -633,6 +660,11 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 			output.WriteRawTag((byte)144, (byte)1);
 			output.WriteInt32(AreaId);
 		}
+		if (LoadingProgress != 0)
+		{
+			output.WriteRawTag((byte)152, (byte)1);
+			output.WriteInt32(LoadingProgress);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -708,6 +740,10 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 		if (AreaId != 0)
 		{
 			num += 2 + CodedOutputStream.ComputeInt32Size(AreaId);
+		}
+		if (LoadingProgress != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeInt32Size(LoadingProgress);
 		}
 		if (_unknownFields != null)
 		{
@@ -805,6 +841,10 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 		{
 			AreaId = other.AreaId;
 		}
+		if (other.LoadingProgress != 0)
+		{
+			LoadingProgress = other.LoadingProgress;
+		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
@@ -893,6 +933,9 @@ public sealed class ScenePlayerInformation : IMessage<ScenePlayerInformation>, I
 				break;
 			case 144u:
 				AreaId = input.ReadInt32();
+				break;
+			case 152u:
+				LoadingProgress = input.ReadInt32();
 				break;
 			}
 		}

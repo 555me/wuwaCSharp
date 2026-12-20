@@ -11,11 +11,11 @@ public sealed class MapTraceResponse : IMessage<MapTraceResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int MarkIdFieldNumber = 15;
+	public const int MarkIdFieldNumber = 12;
 
 	private int markId_;
 
@@ -153,12 +153,12 @@ public sealed class MapTraceResponse : IMessage<MapTraceResponse>, IMessage, IEq
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (MarkId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(MarkId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MapTraceResponse : IMessage<MapTraceResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 120u:
+			case 96u:
 				MarkId = input.ReadInt32();
 				break;
 			}

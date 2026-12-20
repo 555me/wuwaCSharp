@@ -13,13 +13,13 @@ public sealed class FriendRecentlyTeamResponse : IMessage<FriendRecentlyTeamResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 6;
+	public const int InfosFieldNumber = 9;
 
-	private static readonly FieldCodec<RecentlyTeamInfo> _repeated_infos_codec = FieldCodec.ForMessage<RecentlyTeamInfo>(50u, RecentlyTeamInfo.Parser);
+	private static readonly FieldCodec<RecentlyTeamInfo> _repeated_infos_codec = FieldCodec.ForMessage<RecentlyTeamInfo>(74u, RecentlyTeamInfo.Parser);
 
 	private readonly RepeatedField<RecentlyTeamInfo> infos_ = new RepeatedField<RecentlyTeamInfo>();
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
@@ -142,12 +142,12 @@ public sealed class FriendRecentlyTeamResponse : IMessage<FriendRecentlyTeamResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
+		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class FriendRecentlyTeamResponse : IMessage<FriendRecentlyTeamResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
-				break;
-			case 88u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 74u:
+				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
 				break;
 			}
 		}

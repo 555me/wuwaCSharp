@@ -34,11 +34,6 @@ public struct IQuestBranchConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestBranchConfig GetRootAsIQuestBranchConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestBranchConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IQuestBranchConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestBranchConfig> CreateIQuestBranchConfig(FlatBufferBuilder builder, bool EnableAnimation = false, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddEnableAnimation(builder, EnableAnimation);
-		return EndIQuestBranchConfig(builder);
-	}
-
-	public static void StartIQuestBranchConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddEnableAnimation(FlatBufferBuilder builder, bool enableAnimation)
-	{
-		builder.AddBool(0, enableAnimation, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IQuestBranchConfig> EndIQuestBranchConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestBranchConfig>(builder.EndTable());
-	}
-
-	public IQuestBranchConfigT UnPack()
-	{
-		IQuestBranchConfigT questBranchConfigT = new IQuestBranchConfigT();
-		UnPackTo(questBranchConfigT);
-		return questBranchConfigT;
-	}
-
-	public void UnPackTo(IQuestBranchConfigT _o)
-	{
-		_o.EnableAnimation = EnableAnimation;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IQuestBranchConfig> Pack(FlatBufferBuilder builder, IQuestBranchConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestBranchConfig(builder, _o.EnableAnimation, _o.NullMask);
 	}
 }

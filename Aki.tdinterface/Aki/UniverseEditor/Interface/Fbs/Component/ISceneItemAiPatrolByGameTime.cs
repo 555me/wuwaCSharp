@@ -34,11 +34,6 @@ public struct ISceneItemAiPatrolByGameTime : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISceneItemAiPatrolByGameTime GetRootAsISceneItemAiPatrolByGameTime(ByteBuffer _bb)
 	{
 		return GetRootAsISceneItemAiPatrolByGameTime(_bb, default);
@@ -60,60 +55,5 @@ public struct ISceneItemAiPatrolByGameTime : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISceneItemAiPatrolByGameTime> CreateISceneItemAiPatrolByGameTime(FlatBufferBuilder builder, ESceneItemAiPatrolType Type = ESceneItemAiPatrolType.ByGameTime, int Spline = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSpline(builder, Spline);
-		AddType(builder, Type);
-		return EndISceneItemAiPatrolByGameTime(builder);
-	}
-
-	public static void StartISceneItemAiPatrolByGameTime(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESceneItemAiPatrolType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSpline(FlatBufferBuilder builder, int spline)
-	{
-		builder.AddInt(1, spline, 0);
-	}
-
-	public static Offset<ISceneItemAiPatrolByGameTime> EndISceneItemAiPatrolByGameTime(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISceneItemAiPatrolByGameTime>(builder.EndTable());
-	}
-
-	public ISceneItemAiPatrolByGameTimeT UnPack()
-	{
-		ISceneItemAiPatrolByGameTimeT sceneItemAiPatrolByGameTimeT = new ISceneItemAiPatrolByGameTimeT();
-		UnPackTo(sceneItemAiPatrolByGameTimeT);
-		return sceneItemAiPatrolByGameTimeT;
-	}
-
-	public void UnPackTo(ISceneItemAiPatrolByGameTimeT _o)
-	{
-		_o.Type = Type;
-		_o.Spline = Spline;
-	}
-
-	public static Offset<ISceneItemAiPatrolByGameTime> Pack(FlatBufferBuilder builder, ISceneItemAiPatrolByGameTimeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISceneItemAiPatrolByGameTime(builder, _o.Type, _o.Spline);
 	}
 }

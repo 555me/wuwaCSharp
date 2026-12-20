@@ -13,9 +13,9 @@ public sealed class InstanceTimerNotify : IMessage<InstanceTimerNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstanceTimersFieldNumber = 15;
+	public const int InstanceTimersFieldNumber = 3;
 
-	private static readonly Codec<int, InstanceTimer> _map_instanceTimers_codec = new Codec<int, InstanceTimer>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<InstanceTimer>(18u, InstanceTimer.Parser), 122u);
+	private static readonly Codec<int, InstanceTimer> _map_instanceTimers_codec = new Codec<int, InstanceTimer>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<InstanceTimer>(18u, InstanceTimer.Parser), 26u);
 
 	private readonly MapField<int, InstanceTimer> instanceTimers_ = new MapField<int, InstanceTimer>();
 
@@ -160,7 +160,7 @@ public sealed class InstanceTimerNotify : IMessage<InstanceTimerNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

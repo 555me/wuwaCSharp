@@ -29,6 +29,10 @@ public class HotKeyUtilConfig : IStaticVariableResetter
 			{
 				EHotKeyCacheKey.FreeDrag2D,
 				typeof(FreeDrag2DComponent)
+			},
+			{
+				EHotKeyCacheKey.RouletteNavigationCallback,
+				typeof(RouletteNavigationComponent)
 			}
 		};
 	}

@@ -11,7 +11,7 @@ public sealed class InteractiveUpdateRequest : IMessage<InteractiveUpdateRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InteractiveIdFieldNumber = 7;
+	public const int InteractiveIdFieldNumber = 1;
 
 	private int interactiveId_;
 
@@ -126,7 +126,7 @@ public sealed class InteractiveUpdateRequest : IMessage<InteractiveUpdateRequest
 	{
 		if (InteractiveId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(InteractiveId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class InteractiveUpdateRequest : IMessage<InteractiveUpdateRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

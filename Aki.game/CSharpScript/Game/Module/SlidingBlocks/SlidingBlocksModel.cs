@@ -79,7 +79,7 @@ public class SlidingBlocksModel : ModelBase
 					slidingBlocksModel.GameData.Init(config, originTransform, result, context);
 					if (slidingBlocksModel.GameData.AvailableTetrominoConfigs.Count == 0)
 					{
-						Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "可用的组合方块列表为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "可用的组合方块列表为空", default(ReadOnlySpan<(string, object)>));
 						result2 = false;
 					}
 					else
@@ -190,7 +190,7 @@ public class SlidingBlocksModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("styleName", styleName);
 			buffer[1] = ("coord", $"({x},{y})");
-			instance.Error((ELogModule)326, (ELogAuthor)19, "SlidingBlocksModel.AddMino：创建cubeActor失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)329, (ELogAuthor)19, "SlidingBlocksModel.AddMino：创建cubeActor失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		Mino minoData = new Mino(styleName, Vector2D.Create(x, y), val, SlidingBlocksDefine.EMinoParent.Board);

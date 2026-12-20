@@ -139,7 +139,7 @@ public class VolumeRangeShape : IRangeShape, IExternalRangeActorShape, IRangeAct
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("ConfigId", ((EntityComponent)RangeComponentOwner).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-				instance.Warn((ELogModule)74, (ELogAuthor)30, "[RangeComponent] TriggerVolume配置过大，请联系相关人员", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Warn((ELogModule)76, (ELogAuthor)30, "[RangeComponent] TriggerVolume配置过大，请联系相关人员", new ReadOnlySpan<(string, object)>(in reference));
 			}
 		}
 		RangeActor = actor;

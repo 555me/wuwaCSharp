@@ -16,7 +16,7 @@ public static class LevelGoalsProvider
 		Nullable gameplayConfig = MatchThreeConfig.Instance.GetGameplayConfig(level);
 		if (!gameplayConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "关卡目标缺失: MatchThreeGameplay", new ReadOnlySpan<(string, object)>(("Id", (object)level)));
+			Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "关卡目标缺失: MatchThreeGameplay", new ReadOnlySpan<(string, object)>(("Id", (object)level)));
 			return list;
 		}
 		MatchThreeGameplay value = gameplayConfig.Value;
@@ -26,7 +26,7 @@ public static class LevelGoalsProvider
 			Nullable goalConfig = MatchThreeConfig.Instance.GetGoalConfig(num);
 			if (!goalConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "关卡目标缺失: MatchThreeGoal", new ReadOnlySpan<(string, object)>(("Id", (object)num)));
+				Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "关卡目标缺失: MatchThreeGoal", new ReadOnlySpan<(string, object)>(("Id", (object)num)));
 				continue;
 			}
 			MatchThreeGoal value2 = goalConfig.Value;
@@ -48,7 +48,7 @@ public static class LevelGoalsProvider
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", num);
 			buffer[1] = ("CondType", value2.CondType);
-			instance.Error((ELogModule)346, (ELogAuthor)88, "未知关卡目标类型 CondType", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)349, (ELogAuthor)88, "未知关卡目标类型 CondType", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return list;
 	}

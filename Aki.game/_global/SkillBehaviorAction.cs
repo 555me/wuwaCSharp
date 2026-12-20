@@ -6,6 +6,7 @@ using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Character.BaseCharacter.Camera;
 using CSharpScript.Game;
 using CSharpScript.Game.Camera;
+using CSharpScript.Game.NewWorld.Common.Component;
 using CSharpScript.Game.NewWorld.SceneItem.RefCompController;
 using UnrealEngine;
 
@@ -114,6 +115,9 @@ public class SkillBehaviorAction
 			case ESkillBehaviorActionType.批量生成子弹:
 				BatchCreate(param.Entity, skillBehaviorAction.CommonConf, param.Skill.SkillId);
 				break;
+			case ESkillBehaviorActionType.召唤或遣散伴生物:
+				SummonOrDismissSummonedEntity(skillBehaviorAction, param);
+				break;
 			}
 		}
 		catch (Exception e)
@@ -212,7 +216,7 @@ public class SkillBehaviorAction
 		SkillBehaviorMisc.ParamMap.Remove(skill);
 	}
 
-	public static FVectorDouble CalculateLocation(SSkillBehaviorAction action, IBeginSkillBehaviorActionParam param)
+	public static FVectorDouble CalculateLocation(SSkillBehaviorAction action, ISkillBehaviorTransformParam param)
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
@@ -221,9 +225,9 @@ public class SkillBehaviorAction
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0508: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
@@ -233,72 +237,72 @@ public class SkillBehaviorAction
 		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0519: Unknown result type (might be due to invalid IL or missing references)
-		//IL_051e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0571: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0708: Unknown result type (might be due to invalid IL or missing references)
-		//IL_070d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0711: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0716: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0719: Unknown result type (might be due to invalid IL or missing references)
-		//IL_071e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0723: Unknown result type (might be due to invalid IL or missing references)
-		//IL_072a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_072f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0475: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0744: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0756: Unknown result type (might be due to invalid IL or missing references)
+		//IL_053b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0540: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0593: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0724: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0729: Unknown result type (might be due to invalid IL or missing references)
+		//IL_072d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0732: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0738: Unknown result type (might be due to invalid IL or missing references)
+		//IL_073d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0746: Unknown result type (might be due to invalid IL or missing references)
+		//IL_074b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_074f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0754: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0757: Unknown result type (might be due to invalid IL or missing references)
+		//IL_075c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0761: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0768: Unknown result type (might be due to invalid IL or missing references)
+		//IL_076d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0497: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0782: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0794: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0484: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0489: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0493: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0498: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0d39: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0d3e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0e27: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0d7b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0d88: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0d8d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0d96: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0d9c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0da1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0786: Unknown result type (might be due to invalid IL or missing references)
-		//IL_078b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0800: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0805: Unknown result type (might be due to invalid IL or missing references)
-		//IL_080c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_080e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0e1b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0847: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e31: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e36: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0f3e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e73: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e80: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e85: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e8e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e94: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e99: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0835: Unknown result type (might be due to invalid IL or missing references)
+		//IL_083a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_083e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0843: Unknown result type (might be due to invalid IL or missing references)
+		//IL_084a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_084c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0ab0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_090e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0b7c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0ad5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_09f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0a9c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0d33: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0bad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0bb2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0885: Unknown result type (might be due to invalid IL or missing references)
+		//IL_088a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0b4b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0f32: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0b70: Unknown result type (might be due to invalid IL or missing references)
+		//IL_096b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0c67: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0c6c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0c36: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a75: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0b37: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0e2b: Unknown result type (might be due to invalid IL or missing references)
 		CharacterActorComponent component = param.Entity.GetComponent<CharacterActorComponent>();
 		Vector val = Vector.Create((IVector)(object)component.ActorLocation);
 		Vector val2 = Vector.Create((IVector)(object)component.ActorForward);
@@ -339,8 +343,8 @@ public class SkillBehaviorAction
 				{
 					Entity entity5 = param.Entity;
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-					buffer[0] = ("技能Id", param.Skill.SkillId);
-					buffer[1] = ("技能名", param.Skill.SkillName);
+					buffer[0] = ("技能Id", param.Skill?.SkillId);
+					buffer[1] = ("技能名", param.Skill?.SkillName);
 					SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.SkillBehavior, entity5, "SkillBehaviorAction.SetLocation技能目标胶囊体中心和技能目标锁定点之间有阻挡，设置位置失败", buffer);
 				}
 				else
@@ -548,8 +552,8 @@ public class SkillBehaviorAction
 			{
 				Entity entity8 = param.Entity;
 				_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
-				buffer2[0] = ("技能Id", param.Skill.SkillId);
-				buffer2[1] = ("技能名", param.Skill.SkillName);
+				buffer2[0] = ("技能Id", param.Skill?.SkillId);
+				buffer2[1] = ("技能名", param.Skill?.SkillName);
 				buffer2[2] = ("index", num);
 				SkillUtils.Log(CombatLog.ELogType.Error, ESkillLogType.SkillBehavior, entity8, "SkillBehaviorAction.SetLocation当前施法者所处编队位置大于配置数组", buffer2);
 			}
@@ -628,8 +632,8 @@ public class SkillBehaviorAction
 					{
 						Entity entity11 = param.Entity;
 						_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
-						buffer5[0] = ("技能Id", param.Skill.SkillId);
-						buffer5[1] = ("技能名", param.Skill.SkillName);
+						buffer5[0] = ("技能Id", param.Skill?.SkillId);
+						buffer5[1] = ("技能名", param.Skill?.SkillName);
 						SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.SkillBehavior, entity11, "SkillBehaviorAction.SetLocation撞墙停止射线起点和终点位置相同，设置位置失败", buffer5);
 						return result;
 					}
@@ -654,8 +658,8 @@ public class SkillBehaviorAction
 						{
 							Entity entity9 = param.Entity;
 							_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
-							buffer3[0] = ("技能Id", param.Skill.SkillId);
-							buffer3[1] = ("技能名", param.Skill.SkillName);
+							buffer3[0] = ("技能Id", param.Skill?.SkillId);
+							buffer3[1] = ("技能名", param.Skill?.SkillName);
 							SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.SkillBehavior, entity9, "SkillBehaviorAction.SetLocation四向查询射线起点和终点位置相同，设置位置失败", buffer3);
 							return result;
 						}
@@ -670,8 +674,8 @@ public class SkillBehaviorAction
 					{
 						Entity entity10 = param.Entity;
 						_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
-						buffer4[0] = ("技能Id", param.Skill.SkillId);
-						buffer4[1] = ("技能名", param.Skill.SkillName);
+						buffer4[0] = ("技能Id", param.Skill?.SkillId);
+						buffer4[1] = ("技能名", param.Skill?.SkillName);
 						SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.SkillBehavior, entity10, "SkillBehaviorAction.SetLocation四个方向都撞墙了，设置位置失败", buffer4);
 						return result;
 					}
@@ -707,8 +711,8 @@ public class SkillBehaviorAction
 				{
 					Entity entity12 = param.Entity;
 					_003C_003Ey__InlineArray2<(string, object)> buffer6 = default;
-					buffer6[0] = ("技能Id", param.Skill.SkillId);
-					buffer6[1] = ("技能名", param.Skill.SkillName);
+					buffer6[0] = ("技能Id", param.Skill?.SkillId);
+					buffer6[1] = ("技能名", param.Skill?.SkillName);
 					SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.SkillBehavior, entity12, "SkillBehaviorAction.SetLocation检测空气墙射线起点和终点位置相同，设置位置失败", buffer6);
 					return result;
 				}
@@ -723,8 +727,8 @@ public class SkillBehaviorAction
 						{
 							Entity entity13 = param.Entity;
 							_003C_003Ey__InlineArray2<(string, object)> buffer7 = default;
-							buffer7[0] = ("技能Id", param.Skill.SkillId);
-							buffer7[1] = ("技能名", param.Skill.SkillName);
+							buffer7[0] = ("技能Id", param.Skill?.SkillId);
+							buffer7[1] = ("技能名", param.Skill?.SkillName);
 							SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.SkillBehavior, entity13, "SkillBehaviorAction.SetLocation检测到空气墙", buffer7);
 							val18 = tuple4.Value.Item2;
 							break;
@@ -739,8 +743,8 @@ public class SkillBehaviorAction
 				{
 					Entity entity14 = param.Entity;
 					_003C_003Ey__InlineArray2<(string, object)> buffer8 = default;
-					buffer8[0] = ("技能Id", param.Skill.SkillId);
-					buffer8[1] = ("技能名", param.Skill.SkillName);
+					buffer8[0] = ("技能Id", param.Skill?.SkillId);
+					buffer8[1] = ("技能名", param.Skill?.SkillName);
 					SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.SkillBehavior, entity14, "SkillBehaviorAction.SetLocation贴地没有找到合法的落脚点，设置位置失败", buffer8);
 					return result;
 				}
@@ -764,8 +768,8 @@ public class SkillBehaviorAction
 			{
 				Entity entity15 = param.Entity;
 				_003C_003Ey__InlineArray2<(string, object)> buffer9 = default;
-				buffer9[0] = ("技能Id", param.Skill.SkillId);
-				buffer9[1] = ("技能名", param.Skill.SkillName);
+				buffer9[0] = ("技能Id", param.Skill?.SkillId);
+				buffer9[1] = ("技能名", param.Skill?.SkillName);
 				SkillUtils.Log(CombatLog.ELogType.Info, ESkillLogType.SkillBehavior, entity15, "SkillBehaviorAction.SetLocation没有找到合法的导航网格落点，设置位置失败", buffer9);
 				return result;
 			}
@@ -788,7 +792,7 @@ public class SkillBehaviorAction
 		}
 	}
 
-	public static FRotator CalculateRotation(SSkillBehaviorAction action, IBeginSkillBehaviorActionParam param)
+	public static FRotator CalculateRotation(SSkillBehaviorAction action, ISkillBehaviorTransformParam param)
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
@@ -1085,6 +1089,57 @@ public class SkillBehaviorAction
 				Target = (Entity?)(object)param.SkillComponent.SkillTarget?.Entity,
 				Reason = "SkillBehaviorAction.UseSummonSkill"
 			});
+		}
+	}
+
+	private static void SummonOrDismissSummonedEntity(SSkillBehaviorAction action, IBeginSkillBehaviorActionParam param)
+	{
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		WorldEntity worldEntity = PhantomUtil.GetSummonedEntity(param.Entity, (ESummonType)2, action.FollowIndex)?.Entity;
+		if (worldEntity == null)
+		{
+			return;
+		}
+		BattleBubbleComponent component = ((Entity)worldEntity).GetComponent<BattleBubbleComponent>();
+		if (!action.Add)
+		{
+			if (component != null)
+			{
+				component.SetBubbleEnable(enable: false);
+			}
+			else
+			{
+				CreatureController.Instance.SetEntityEnable((Entity?)(object)worldEntity, enable: false, "SkillBehaviorAction.DismissSummonedEntity", sync: true);
+			}
+			return;
+		}
+		CharacterActorComponent component2 = param.Entity.GetComponent<CharacterActorComponent>();
+		FQuat actorQuat = component2.ActorQuat;
+		FVector locationOffset = action.LocationOffset;
+		FVectorDouble val = FVectorDouble.op_Implicit(ref locationOffset);
+		FVectorDouble val2 = actorQuat.RotateVectorDouble(ref val);
+		val = component2.ActorLocation;
+		val2 = (ref val2) + (ref val);
+		((Entity)worldEntity).GetComponent<BaseActorComponent>()?.SetActorLocation(val2, "SkillBehaviorAction.SummonSummonedEntity", sweep: false);
+		if (component != null)
+		{
+			component.SetBubbleEnable(enable: true);
+		}
+		else
+		{
+			CreatureController.Instance.SetEntityEnable((Entity?)(object)worldEntity, enable: true, "SkillBehaviorAction.SummonSummonedEntity", sync: true);
 		}
 	}
 

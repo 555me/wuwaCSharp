@@ -11,11 +11,11 @@ public sealed class ActionGroupCompleteNotify : IMessage<ActionGroupCompleteNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 1;
+	public const int PlayerIdFieldNumber = 9;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 13;
+	public const int IncIdFieldNumber = 12;
 
 	private int incId_;
 
@@ -153,12 +153,12 @@ public sealed class ActionGroupCompleteNotify : IMessage<ActionGroupCompleteNoti
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(PlayerId);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ActionGroupCompleteNotify : IMessage<ActionGroupCompleteNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 104u:
+			case 96u:
 				IncId = input.ReadInt32();
 				break;
 			}

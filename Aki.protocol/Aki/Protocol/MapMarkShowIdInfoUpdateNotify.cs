@@ -15,15 +15,15 @@ public sealed class MapMarkShowIdInfoUpdateNotify : IMessage<MapMarkShowIdInfoUp
 
 	private int markId_;
 
-	public const int IsShowFieldNumber = 3;
+	public const int IsShowFieldNumber = 13;
 
 	private bool isShow_;
 
-	public const int NeedFocusFieldNumber = 11;
+	public const int NeedFocusFieldNumber = 4;
 
 	private bool needFocus_;
 
-	public const int ShowFlagFieldNumber = 1;
+	public const int ShowFlagFieldNumber = 8;
 
 	private uint showFlag_;
 
@@ -205,25 +205,25 @@ public sealed class MapMarkShowIdInfoUpdateNotify : IMessage<MapMarkShowIdInfoUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ShowFlag != 0)
+		if (NeedFocus)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteUInt32(ShowFlag);
-		}
-		if (IsShow)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(IsShow);
+			output.WriteRawTag((byte)32);
+			output.WriteBool(NeedFocus);
 		}
 		if (MarkId != 0)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteInt32(MarkId);
 		}
-		if (NeedFocus)
+		if (ShowFlag != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(NeedFocus);
+			output.WriteRawTag((byte)64);
+			output.WriteUInt32(ShowFlag);
+		}
+		if (IsShow)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(IsShow);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class MapMarkShowIdInfoUpdateNotify : IMessage<MapMarkShowIdInfoUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ShowFlag = input.ReadUInt32();
-				break;
-			case 24u:
-				IsShow = input.ReadBool();
+			case 32u:
+				NeedFocus = input.ReadBool();
 				break;
 			case 40u:
 				MarkId = input.ReadInt32();
 				break;
-			case 88u:
-				NeedFocus = input.ReadBool();
+			case 64u:
+				ShowFlag = input.ReadUInt32();
+				break;
+			case 104u:
+				IsShow = input.ReadBool();
 				break;
 			}
 		}

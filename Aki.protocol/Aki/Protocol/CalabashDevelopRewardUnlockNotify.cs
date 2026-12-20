@@ -11,15 +11,15 @@ public sealed class CalabashDevelopRewardUnlockNotify : IMessage<CalabashDevelop
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockedDevelopRewardFieldNumber = 7;
+	public const int UnlockedDevelopRewardFieldNumber = 9;
 
 	private CalabashDevelopInfo unlockedDevelopReward_;
 
-	public const int ItemIdFieldNumber = 13;
+	public const int ItemIdFieldNumber = 1;
 
 	private int itemId_;
 
-	public const int IncrIdFieldNumber = 12;
+	public const int IncrIdFieldNumber = 8;
 
 	private int incrId_;
 
@@ -178,20 +178,20 @@ public sealed class CalabashDevelopRewardUnlockNotify : IMessage<CalabashDevelop
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (unlockedDevelopReward_ != null)
+		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)UnlockedDevelopReward);
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(ItemId);
 		}
 		if (IncrId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(IncrId);
 		}
-		if (ItemId != 0)
+		if (unlockedDevelopReward_ != null)
 		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(ItemId);
+			output.WriteRawTag((byte)74);
+			output.WriteMessage((IMessage)(object)UnlockedDevelopReward);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class CalabashDevelopRewardUnlockNotify : IMessage<CalabashDevelop
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 8u:
+				ItemId = input.ReadInt32();
+				break;
+			case 64u:
+				IncrId = input.ReadInt32();
+				break;
+			case 74u:
 				if (unlockedDevelopReward_ == null)
 				{
 					UnlockedDevelopReward = new CalabashDevelopInfo();
 				}
 				input.ReadMessage((IMessage)(object)UnlockedDevelopReward);
-				break;
-			case 96u:
-				IncrId = input.ReadInt32();
-				break;
-			case 104u:
-				ItemId = input.ReadInt32();
 				break;
 			}
 		}

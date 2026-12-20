@@ -72,7 +72,7 @@ public class BattlePassController : UiControllerBase
 					}
 					BattlePassModel.Instance.IsRequiringViewData = true;
 					BattlePassRequest val2 = BattlePassRequest.Create();
-					val = Net.Instance.CallAsync((ERequestMessageId)22649, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)16178, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -97,7 +97,7 @@ public class BattlePassController : UiControllerBase
 						if (BattlePassModel.Instance.GetInTimeRange())
 						{
 							BattlePassTaskRequest val3 = BattlePassTaskRequest.Create();
-							val = Net.Instance.CallAsync((ERequestMessageId)22950, (IMessage)(object)val3, 0).GetAwaiter();
+							val = Net.Instance.CallAsync((ERequestMessageId)23074, (IMessage)(object)val3, 0).GetAwaiter();
 							if (!val.IsCompleted)
 							{
 								num = (_003C_003E1__state = 1);
@@ -111,7 +111,7 @@ public class BattlePassController : UiControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(_003CbattlePassResponse_003E5__2.ErrorCode, 26557);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(_003CbattlePassResponse_003E5__2.ErrorCode, 15862);
 					}
 				}
 				goto end_IL_0007;
@@ -121,7 +121,7 @@ public class BattlePassController : UiControllerBase
 				{
 					if (LoadingModel.Instance.IsLoading)
 					{
-						Log.Instance.Info((ELogModule)155, (ELogAuthor)28, "[BattlePassController.DoOpenBattlePassView] 在Loading中,打开界面取消", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)158, (ELogAuthor)28, "[BattlePassController.DoOpenBattlePassView] 在Loading中,打开界面取消", default(ReadOnlySpan<(string, object)>));
 					}
 					else if ((int)val4.ErrorCode == 0)
 					{
@@ -163,7 +163,7 @@ public class BattlePassController : UiControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 27662);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 27995);
 					}
 				}
 				end_IL_0007:;
@@ -231,7 +231,7 @@ public class BattlePassController : UiControllerBase
 	public void RequestBattlePassDataForTask()
 	{
 		BattlePassRequest val = BattlePassRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22649, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)Response, 0);
+		Net.Instance.Call((ERequestMessageId)16178, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)Response, 0);
 		void Response(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -252,7 +252,7 @@ public class BattlePassController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26557);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15862);
 				}
 			}
 		}
@@ -287,7 +287,7 @@ public class BattlePassController : UiControllerBase
 	public void SetBattlePassEnter()
 	{
 		BattlePassEnterPush val = BattlePassEnterPush.Create();
-		Net.Instance.Send((EPushMessageId)20512, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)19695, (IMessage)(object)val);
 		BattlePassModel.Instance.HadEnter = true;
 	}
 
@@ -300,7 +300,7 @@ public class BattlePassController : UiControllerBase
 		val.Type = battlePassType;
 		val.Level = level;
 		val.ItemId = itemId;
-		Net.Instance.Call((ERequestMessageId)27378, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ResponseAction, 0);
+		Net.Instance.Call((ERequestMessageId)19417, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ResponseAction, 0);
 		BattlePassModel.Instance?.TryAssignRemindLevel(level);
 		void ResponseAction(IMessage? msg, CallbackStatus? _)
 		{
@@ -318,7 +318,7 @@ public class BattlePassController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29764);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21061);
 				}
 			}
 		}
@@ -327,7 +327,7 @@ public class BattlePassController : UiControllerBase
 	public void RequestTakeAllRewardResponse()
 	{
 		BattlePassTakeAllRewardRequest val = BattlePassTakeAllRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)21032, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)23082, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000c: Expected Obj, but got Unknown
@@ -346,7 +346,7 @@ public class BattlePassController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 27259);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 26078);
 				}
 			}
 		}
@@ -355,7 +355,7 @@ public class BattlePassController : UiControllerBase
 	public void RequestBattlePassTask()
 	{
 		BattlePassTaskRequest val = BattlePassTaskRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22950, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)23074, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000c: Expected Obj, but got Unknown
@@ -381,7 +381,7 @@ public class BattlePassController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 27662);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 27995);
 				}
 			}
 		}
@@ -396,7 +396,7 @@ public class BattlePassController : UiControllerBase
 	{
 		BattlePassTaskTakeRequest val = BattlePassTaskTakeRequest.Create();
 		val.Ids.AddRange((IEnumerable<int>)taskIdList);
-		Net.Instance.Call((ERequestMessageId)29651, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)25940, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000c: Expected Obj, but got Unknown
@@ -414,7 +414,7 @@ public class BattlePassController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 17148);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 22383);
 				}
 			}
 		}
@@ -424,7 +424,7 @@ public class BattlePassController : UiControllerBase
 	{
 		BattlePassLevelUpRequest val = BattlePassLevelUpRequest.Create();
 		val.Level = level;
-		Net.Instance.Call((ERequestMessageId)26786, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19106, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -478,16 +478,16 @@ public class BattlePassController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17567, (Action<IMessage, CallbackStatus>)OnReceiveBattlePassTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20892, (Action<IMessage, CallbackStatus>)OnReceiveBattlePassExpUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17219, (Action<IMessage, CallbackStatus>)OnReceiveBattlePassPaidNotify);
+		Net.Instance.Register((ENotifyMessageId)18978, (Action<IMessage, CallbackStatus>)OnReceiveBattlePassTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)27370, (Action<IMessage, CallbackStatus>)OnReceiveBattlePassExpUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28925, (Action<IMessage, CallbackStatus>)OnReceiveBattlePassPaidNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17567);
-		Net.Instance.UnRegister((ENotifyMessageId)20892);
-		Net.Instance.UnRegister((ENotifyMessageId)17219);
+		Net.Instance.UnRegister((ENotifyMessageId)18978);
+		Net.Instance.UnRegister((ENotifyMessageId)27370);
+		Net.Instance.UnRegister((ENotifyMessageId)28925);
 	}
 
 	private void OnFunctionUnlock(EFunctionType functionType, bool isOpen)

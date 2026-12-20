@@ -65,7 +65,7 @@ public class SolarSchoolFavorLevelUpPopupView : UiViewBase
 		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
 		if (!(OpenParam is SolarSchoolFavorLevelUpPopupParam solarSchoolFavorLevelUpPopupParam))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 好感等级提升弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 好感等级提升弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Nullable role = SolarSchoolConfig.Instance.GetRole(solarSchoolFavorLevelUpPopupParam.RoleId);
@@ -77,7 +77,7 @@ public class SolarSchoolFavorLevelUpPopupView : UiViewBase
 			buffer[0] = ("roleId", solarSchoolFavorLevelUpPopupParam.RoleId);
 			buffer[1] = ("previousLevel", solarSchoolFavorLevelUpPopupParam.PreviousLevel);
 			buffer[2] = ("finalLevel", solarSchoolFavorLevelUpPopupParam.FinalLevel);
-			instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 好感等级提升弹窗配置缺失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 好感等级提升弹窗配置缺失", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		SolarSchoolRole value = role.Value;
@@ -124,7 +124,7 @@ public class SolarSchoolFavorLevelUpPopupView : UiViewBase
 		}
 		catch (Exception item)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 好感等级提升弹窗关闭回调异常", new ReadOnlySpan<(string, object)>(("exception", (object)item)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 好感等级提升弹窗关闭回调异常", new ReadOnlySpan<(string, object)>(("exception", (object)item)));
 		}
 	}
 }

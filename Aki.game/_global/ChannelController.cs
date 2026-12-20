@@ -18,12 +18,12 @@ public class ChannelController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17110, (Action<IMessage, CallbackStatus>)OnGetThirdPartySharedNotify);
+		Net.Instance.Register((ENotifyMessageId)24596, (Action<IMessage, CallbackStatus>)OnGetThirdPartySharedNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17110);
+		Net.Instance.UnRegister((ENotifyMessageId)24596);
 	}
 
 	protected override void OnAddEvents()
@@ -91,7 +91,7 @@ public class ChannelController : UiControllerBase
 		string url = PublicUtil.Instance.GetExternalUrl(text, PublicUtil.EExternalUrlReason.GameIntroduction) ?? "";
 		GameInformationClickLogEvent logData = new GameInformationClickLogEvent();
 		LogReportController.Instance.LogReport(logData);
-		KuroSdkController.Instance.OpenWebView("", url, isLandscape: true, transparent: true);
+		KuroSdkController.Instance.OpenWebView("", url, isLandscape: true, WebViewOpenSource.GameIntroduction);
 	}
 
 	public void OpenGameIntroductionByRoleId(int roleId)
@@ -104,14 +104,14 @@ public class ChannelController : UiControllerBase
 		string url = PublicUtil.Instance.GetExternalUrl(text, PublicUtil.EExternalUrlReason.GameIntroduction) + $"&role_id={roleId}";
 		GameInformationClickLogEvent logData = new GameInformationClickLogEvent();
 		LogReportController.Instance.LogReport(logData);
-		KuroSdkController.Instance.OpenWebView("", url, isLandscape: true, transparent: true);
+		KuroSdkController.Instance.OpenWebView("", url, isLandscape: true, WebViewOpenSource.GameIntroduction);
 	}
 
 	public void RequestFirstShareReward(EShareActionId id)
 	{
 		ThirdPartyShareRequest val = ThirdPartyShareRequest.Create();
 		val.SharedId = (int)id;
-		Net.Instance.Call((ERequestMessageId)17006, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)TempResponse, 0);
+		Net.Instance.Call((ERequestMessageId)20084, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)TempResponse, 0);
 		void TempResponse(IMessage? msg, CallbackStatus? status)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -149,7 +149,7 @@ public class ChannelController : UiControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)113, (ELogAuthor)54, "分享图片数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)116, (ELogAuthor)54, "分享图片数据为空", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -165,7 +165,7 @@ public class ChannelController : UiControllerBase
 				SharePlatform value = config.Value;
 				return value.ShareName;
 			}
-			Log.Instance.Error((ELogModule)113, (ELogAuthor)28, "GetSharePlatform Empty", new ReadOnlySpan<(string, object)>(("shareConfigId", (object)shareConfigId)));
+			Log.Instance.Error((ELogModule)116, (ELogAuthor)28, "GetSharePlatform Empty", new ReadOnlySpan<(string, object)>(("shareConfigId", (object)shareConfigId)));
 		}
 		int num = (int)channel;
 		return num.ToString();

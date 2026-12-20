@@ -13,9 +13,9 @@ public sealed class CalabashLevelsRewardNotify : IMessage<CalabashLevelsRewardNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardedLevelsFieldNumber = 11;
+	public const int RewardedLevelsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_rewardedLevels_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_rewardedLevels_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> rewardedLevels_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class CalabashLevelsRewardNotify : IMessage<CalabashLevelsRewardNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88 && num != 90)
+			if (num != 24 && num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

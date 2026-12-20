@@ -49,6 +49,8 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 
 	private bool ManualTickRegistered;
 
+	private bool IsHostDisabled;
+
 	public bool NextSequenceJumpToEnd = true;
 
 	private Queue<ResourceLoadCallbackHandle>? ResourceLoadCallbackHandleQueue;
@@ -108,11 +110,15 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 
 	private void RegisterManualTickPreMove()
 	{
-		if (!ManualTickRegistered)
+		if (IsHostDisabled)
+		{
+			ManualTickDriver?.PauseManualAudio();
+		}
+		else if (!ManualTickRegistered)
 		{
 			if (HostComponent == null)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[RefCompLevelSequenceController] 逐帧驱动注册 PreMoveTick 失败,宿主组件为空", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[RefCompLevelSequenceController] 逐帧驱动注册 PreMoveTick 失败,宿主组件为空", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
 				return;
 			}
 			ComponentForceTickController.Instance.RegisterPreMoveTick(HostComponent, ManualTickPreMove);
@@ -122,6 +128,7 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 
 	private void UnregisterManualTickPreMove()
 	{
+		ManualTickDriver?.PauseManualAudio();
 		if (ManualTickRegistered && HostComponent != null)
 		{
 			ComponentForceTickController.Instance.UnregisterPreMoveTick(HostComponent);
@@ -131,6 +138,7 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 
 	public void OnHostEnable()
 	{
+		IsHostDisabled = false;
 		ManualTickSequenceDriver? manualTickDriver = ManualTickDriver;
 		if (manualTickDriver != null && manualTickDriver.IsPlaying())
 		{
@@ -140,6 +148,7 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 
 	public void OnHostDisable()
 	{
+		IsHostDisabled = true;
 		UnregisterManualTickPreMove();
 	}
 
@@ -164,7 +173,7 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 		SubtitleCloseGuard.Stop();
 		if (string.IsNullOrEmpty(inSequenceConfig.LevelSequencePath) || inSequenceConfig.LevelSequencePath == "None")
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)7, "LevelSequence", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)7, "LevelSequence", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!CheckAndDispatchDriveMode(inSequenceConfig))
 		{
@@ -332,7 +341,7 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 			//IL_026a: Unknown result type (might be due to invalid IL or missing references)
 			if (data == null || !((UnrealObject)data).IsValid())
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -428,14 +437,14 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 			buffer[0] = ("Path", levelSequencePath);
 			buffer[1] = ("LockedMode", LockedDriveMode);
 			buffer[2] = ("DesiredMode", eSequenceTickMode);
-			instance.Error((ELogModule)74, (ELogAuthor)80, "[RefCompLevelSequenceController] Sequence 驱动方式冲突,同一组件不可混用驱动方式,跳过本次播放", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)80, "[RefCompLevelSequenceController] Sequence 驱动方式冲突,同一组件不可混用驱动方式,跳过本次播放", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		LockedDriveMode = eSequenceTickMode;
 		if (eSequenceTickMode == ESequenceTickMode.ManualTick)
 		{
 			WarnUnsupportedManualTickOptions(inSequenceConfig);
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[RefCompLevelSequenceController] 分流至逐帧驱动分支(ManualTick)", new ReadOnlySpan<(string, object)>(("Path", (object)levelSequencePath)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[RefCompLevelSequenceController] 分流至逐帧驱动分支(ManualTick)", new ReadOnlySpan<(string, object)>(("Path", (object)levelSequencePath)));
 			HandleSequenceByManualTick(inSequenceConfig);
 			return false;
 		}
@@ -471,7 +480,7 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Path", inSequenceConfig.LevelSequencePath);
 			buffer[1] = ("UnsupportedFields", string.Join(",", list));
-			instance.Error((ELogModule)74, (ELogAuthor)80, "[RefCompLevelSequenceController] ManualTick(IsCarryCharacter)分支暂不支持以下配置,将被忽略,请勿与角色承载混用或改用引擎驱动", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)80, "[RefCompLevelSequenceController] ManualTick(IsCarryCharacter)分支暂不支持以下配置,将被忽略,请勿与角色承载混用或改用引擎驱动", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -494,7 +503,7 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 			{
 				if (data == null || !((UnrealObject)data).IsValid())
 				{
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+					Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 				}
 				else if (ManualTickDriver != null)
 				{
@@ -548,12 +557,12 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 					ManualTickDriver.Play((ULevelSequence)data, inSequenceConfig, jumpToEnd, onStopped);
 					if (!ManualTickDriver.IsPlaying())
 					{
-						Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 瞬时归位, 无需注册 PreMoveTick", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+						Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 瞬时归位, 无需注册 PreMoveTick", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 					}
 					else
 					{
 						RegisterManualTickPreMove();
-						Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 开始播放", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+						Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[RefCompLevelSequenceController] 逐帧驱动 Sequence 开始播放", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 					}
 				}
 			}
@@ -608,7 +617,7 @@ public class RefCompLevelSequenceController(Entity entity, long creatureDataId, 
 		{
 			if (bEnable)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:失败，SimpleSequenceActor为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:失败，SimpleSequenceActor为空", default(ReadOnlySpan<(string, object)>));
 			}
 			return false;
 		}

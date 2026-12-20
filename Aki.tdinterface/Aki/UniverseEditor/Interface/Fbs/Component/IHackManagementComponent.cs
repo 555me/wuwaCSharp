@@ -60,11 +60,6 @@ public struct IHackManagementComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHackManagementComponent GetRootAsIHackManagementComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIHackManagementComponent(_bb, default);
@@ -86,74 +81,5 @@ public struct IHackManagementComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHackManagementComponent> CreateIHackManagementComponent(FlatBufferBuilder builder, bool Disabled = false, int MaxHackingCount = 0, float ValidDistance = 0f, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddValidDistance(builder, ValidDistance);
-		AddMaxHackingCount(builder, MaxHackingCount);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIHackManagementComponent(builder);
-	}
-
-	public static void StartIHackManagementComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddMaxHackingCount(FlatBufferBuilder builder, int maxHackingCount)
-	{
-		builder.AddInt(1, maxHackingCount, 0);
-	}
-
-	public static void AddValidDistance(FlatBufferBuilder builder, float validDistance)
-	{
-		builder.AddFloat(2, validDistance, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IHackManagementComponent> EndIHackManagementComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHackManagementComponent>(builder.EndTable());
-	}
-
-	public IHackManagementComponentT UnPack()
-	{
-		IHackManagementComponentT hackManagementComponentT = new IHackManagementComponentT();
-		UnPackTo(hackManagementComponentT);
-		return hackManagementComponentT;
-	}
-
-	public void UnPackTo(IHackManagementComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.MaxHackingCount = MaxHackingCount;
-		_o.ValidDistance = ValidDistance;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IHackManagementComponent> Pack(FlatBufferBuilder builder, IHackManagementComponentT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHackManagementComponent(builder, _o.Disabled, _o.MaxHackingCount, _o.ValidDistance, _o.NullMask);
 	}
 }

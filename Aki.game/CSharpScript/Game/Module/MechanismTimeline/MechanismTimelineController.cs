@@ -46,7 +46,7 @@ public class MechanismTimelineController : ControllerBase
 			buffer[0] = ("eventName", eventName);
 			buffer[1] = ("executeType", executeType);
 			buffer[2] = ("sectionId", sectionId);
-			instance.Error((ELogModule)74, (ELogAuthor)19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到上下文", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到上下文", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (contextByPlayer is MechanismEventLevelPrefabContext mechanismEventLevelPrefabContext)
 		{
@@ -59,7 +59,7 @@ public class MechanismTimelineController : ControllerBase
 				buffer2[1] = ("executeType", executeType);
 				buffer2[2] = ("sectionId", sectionId);
 				buffer2[3] = ("pbDataId", mechanismEventLevelPrefabContext.PbDataId);
-				instance2.Error((ELogModule)107, (ELogAuthor)19, "MechanismTimelineController.OnTriggerMechanismEvent:实体还未初始化", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)109, (ELogAuthor)19, "MechanismTimelineController.OnTriggerMechanismEvent:实体还未初始化", (ReadOnlySpan<(string, object)>)buffer2);
 				return;
 			}
 			WorldEntity? entity = entityByPbDataId.Entity;
@@ -72,7 +72,7 @@ public class MechanismTimelineController : ControllerBase
 				buffer3[1] = ("executeType", executeType);
 				buffer3[2] = ("sectionId", sectionId);
 				buffer3[3] = ("pbDataId", mechanismEventLevelPrefabContext.PbDataId);
-				instance3.Error((ELogModule)107, (ELogAuthor)19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到SceneItemEventListenerComponent组件", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Error((ELogModule)109, (ELogAuthor)19, "MechanismTimelineController.OnTriggerMechanismEvent:找不到SceneItemEventListenerComponent组件", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			else
 			{
@@ -86,7 +86,7 @@ public class MechanismTimelineController : ControllerBase
 			buffer4[0] = ("eventName", eventName);
 			buffer4[1] = ("executeType", executeType);
 			buffer4[2] = ("sectionId", sectionId);
-			instance4.Error((ELogModule)74, (ELogAuthor)19, "MechanismTimelineController.OnTriggerMechanismEvent:暂未支持的上下文类型", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)76, (ELogAuthor)19, "MechanismTimelineController.OnTriggerMechanismEvent:暂未支持的上下文类型", (ReadOnlySpan<(string, object)>)buffer4);
 		}
 	}
 
@@ -97,7 +97,7 @@ public class MechanismTimelineController : ControllerBase
 		val.EntityId = createDataId;
 		val.SeqGuid = seqGuid;
 		val.EventName = eventName;
-		Net.Instance.Call((ERequestMessageId)20858, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29924, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -106,7 +106,7 @@ public class MechanismTimelineController : ControllerBase
 			SceneItemSequenceFrameStartResponse val2 = (SceneItemSequenceFrameStartResponse)msg;
 			if (val2 != null && (int)val2.Code != 0)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)19, "MechanismTimelineController.RequestSceneItemSequenceFrameStart", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)19, "MechanismTimelineController.RequestSceneItemSequenceFrameStart", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
 			}
 		}), 0);
 	}
@@ -118,7 +118,7 @@ public class MechanismTimelineController : ControllerBase
 		val.EntityId = createDataId;
 		val.SeqGuid = seqGuid;
 		val.EventName = eventName;
-		Net.Instance.Call((ERequestMessageId)24870, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24857, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -127,7 +127,7 @@ public class MechanismTimelineController : ControllerBase
 			SceneItemSequenceFrameEndResponse val2 = (SceneItemSequenceFrameEndResponse)msg;
 			if (val2 != null && (int)val2.Code != 0)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)19, "MechanismTimelineController.RequestSceneItemSequenceFrameEnd", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)19, "MechanismTimelineController.RequestSceneItemSequenceFrameEnd", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
 			}
 		}), 0);
 	}

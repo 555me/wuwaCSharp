@@ -11,5 +11,7 @@ public enum EBattleScoreType
 	WeeklyRogue,
 	VisionArena,
 	ShipTower,
-	BossPiling
+	BossPiling,
+	MechaSyncLink,
+	MechaSyncScore
 }

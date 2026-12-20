@@ -92,7 +92,7 @@ public class InstanceDungeonInfo : LogicTreeContainer
 		ILevelPlay levelPlayConfig = LevelPlayModel.Instance.GetLevelPlayConfig(InnerId);
 		if (levelPlayConfig == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "创建玩法时找不到玩法配置", new ReadOnlySpan<(string, object)>(("玩法id", (object)InnerId)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "创建玩法时找不到玩法配置", new ReadOnlySpan<(string, object)>(("玩法id", (object)InnerId)));
 			return;
 		}
 		InnerMapId = levelPlayConfig.LevelId;
@@ -103,7 +103,7 @@ public class InstanceDungeonInfo : LogicTreeContainer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("副本id", InnerMapId);
 			buffer[1] = ("玩法id", InnerId);
-			instance.Error((ELogModule)103, (ELogAuthor)19, "创建副本时找不到副本配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)105, (ELogAuthor)19, "创建副本时找不到副本配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		InnerLevelPlayEntityId = levelPlayConfig.LevelPlayEntityId;

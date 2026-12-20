@@ -90,7 +90,7 @@ public class ManualTickSequenceDriver
 		}
 		SeqPlayedSeconds = num.Value;
 		SeqTargetSeconds = num.Value;
-		Player.SetPositionBySeconds(num.Value, (EUpdatePositionMethod)1);
+		Player.SetPositionSilently(num.Value);
 		SetStopped();
 	}
 
@@ -146,7 +146,7 @@ public class ManualTickSequenceDriver
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("LeftMark", config.LoopRange.LeftMark);
 				buffer[1] = ("RightMark", config.LoopRange.RightMark);
-				instance.Error((ELogModule)74, (ELogAuthor)80, "[ManualTickSequenceDriver] Loop 区间 Mark 非法, 跳过播放", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)80, "[ManualTickSequenceDriver] Loop 区间 Mark 非法, 跳过播放", (ReadOnlySpan<(string, object)>)buffer);
 				IsLoop = false;
 				SetStopped();
 				return;
@@ -160,7 +160,7 @@ public class ManualTickSequenceDriver
 			LoopEndSeconds = Player.GetEndSeconds();
 		}
 		SeqPlayedSeconds = (RateIsNegative ? LoopEndSeconds : LoopStartSeconds);
-		Player.SetPositionBySeconds(SeqPlayedSeconds, (EUpdatePositionMethod)1);
+		Player.SetPositionSilently(SeqPlayedSeconds);
 		IsMoving = true;
 	}
 
@@ -192,13 +192,13 @@ public class ManualTickSequenceDriver
 	{
 		if (string.IsNullOrEmpty(mark))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[ManualTickSequenceDriver] Mark 为空, 跳过播放", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[ManualTickSequenceDriver] Mark 为空, 跳过播放", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		float? markTimeInSeconds = Player.GetMarkTimeInSeconds(mark);
 		if (!markTimeInSeconds.HasValue)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[ManualTickSequenceDriver] Mark 配置非法, 跳过播放", new ReadOnlySpan<(string, object)>(("Mark", (object)mark)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[ManualTickSequenceDriver] Mark 配置非法, 跳过播放", new ReadOnlySpan<(string, object)>(("Mark", (object)mark)));
 			return null;
 		}
 		return markTimeInSeconds;
@@ -206,17 +206,11 @@ public class ManualTickSequenceDriver
 
 	public void Tick(float deltaMs)
 	{
-		if (!IsMoving || !Player.HasActor())
-		{
-			return;
-		}
 		float num = deltaMs * 0.001f * CustomTimeDilation;
-		if (num <= 0f)
-		{
-			return;
-		}
 		float num2 = num * RateAbs;
-		if (!(num2 <= 0f))
+		bool flag = IsMoving && Player.HasActor() && num > 0f && num2 > 0f && (!IsLoop || LoopEndSeconds - LoopStartSeconds > 0.001f);
+		Player.UpdateManualAudio(flag);
+		if (flag)
 		{
 			if (IsLoop)
 			{
@@ -329,11 +323,21 @@ public class ManualTickSequenceDriver
 	public void SetTimeDilation(float timeDilation)
 	{
 		CustomTimeDilation = timeDilation;
+		if (timeDilation <= 0f)
+		{
+			PauseManualAudio();
+		}
+	}
+
+	public void PauseManualAudio()
+	{
+		Player.PauseManualAudio();
 	}
 
 	private void SetStopped()
 	{
 		IsMoving = false;
+		PauseManualAudio();
 		Action? onStopped = OnStopped;
 		OnStopped = null;
 		onStopped?.Invoke();
@@ -343,6 +347,7 @@ public class ManualTickSequenceDriver
 	{
 		OnStopped = null;
 		IsMoving = false;
+		PauseManualAudio();
 	}
 
 	public void Release()

@@ -21,19 +21,19 @@ public class ElementalCasketController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)28668, (Action<IMessage, CallbackStatus>)ElementalAbilityUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)16885, (Action<IMessage, CallbackStatus>)EntityElementalAbilityEnableNotify);
-		Net.Instance.Register((ENotifyMessageId)29717, (Action<IMessage, CallbackStatus>)PlayerHandFoundationCoreChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)24775, (Action<IMessage, CallbackStatus>)EntityFoundationCoreChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)16457, (Action<IMessage, CallbackStatus>)ElementalAbilityUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23469, (Action<IMessage, CallbackStatus>)EntityElementalAbilityEnableNotify);
+		Net.Instance.Register((ENotifyMessageId)24500, (Action<IMessage, CallbackStatus>)PlayerHandFoundationCoreChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)26444, (Action<IMessage, CallbackStatus>)EntityFoundationCoreChangeNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28668);
-		Net.Instance.UnRegister((ENotifyMessageId)16885);
-		Net.Instance.UnRegister((ENotifyMessageId)29717);
-		Net.Instance.UnRegister((ENotifyMessageId)24775);
+		Net.Instance.UnRegister((ENotifyMessageId)16457);
+		Net.Instance.UnRegister((ENotifyMessageId)23469);
+		Net.Instance.UnRegister((ENotifyMessageId)24500);
+		Net.Instance.UnRegister((ENotifyMessageId)26444);
 		StopSceneItemFieldRenderMaskTimer();
 		return true;
 	}
@@ -78,7 +78,7 @@ public class ElementalCasketController : ControllerBase
 		EntityHandle entity = CreatureModel.Instance.GetEntity(entityIncId);
 		if (entity == null || !entity.Valid)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "开关实体元素领域能力时，实体无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "开关实体元素领域能力时，实体无效", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -108,7 +108,7 @@ public class ElementalCasketController : ControllerBase
 				val.AccessEntityIncIds.Add(item.CreatureDataId);
 			}
 			val.IsEnter = isEnter;
-			Net.Instance.Call((ERequestMessageId)19061, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)28980, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 			{
 			}), 0);
 			return;
@@ -120,7 +120,7 @@ public class ElementalCasketController : ControllerBase
 			val2.AccessEntityIncIds.Add(item2.CreatureDataId);
 		}
 		val2.IsEnter = isEnter;
-		Net.Instance.Call((ERequestMessageId)17160, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22166, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -357,7 +357,7 @@ public class ElementalCasketController : ControllerBase
 		FoundationCoreOperateRequest val = FoundationCoreOperateRequest.Create();
 		val.FoundationEntityIncId = targetCreatureDataId;
 		val.IsTakeOut = isTakeOut;
-		Net.Instance.Call((ERequestMessageId)27836, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25170, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -371,7 +371,7 @@ public class ElementalCasketController : ControllerBase
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "请求交互核心底座时失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "请求交互核心底座时失败", default(ReadOnlySpan<(string, object)>));
 			}
 			onFinish?.Invoke(flag);
 			ElementalCasketModel.Instance.CoreOperating = false;
@@ -386,7 +386,7 @@ public class ElementalCasketController : ControllerBase
 		SceneItemElementalCoreFoundationComponent foundationComp = targetEntity.GetComponent<SceneItemElementalCoreFoundationComponent>();
 		if (!targetEntity.IsInit || foundationComp == null || foundationComp.IsOperating())
 		{
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)49, "交互失败，获取核心时底座不存在核心或操作中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)49, "交互失败，获取核心时底座不存在核心或操作中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		PlayerElementalCasketComponent casketComp = GetPlayerElementalCasketComponent();
@@ -396,7 +396,7 @@ public class ElementalCasketController : ControllerBase
 		}
 		if (casketComp.IsCoreBusy() || ElementalCasketModel.Instance.CoreOperating)
 		{
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)49, "交互失败，正处于交互途中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)49, "交互失败，正处于交互途中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		EntityHandle foundationHandle = CreatureModel.Instance.GetEntityById(((ObjectBase)targetEntity).Id);
@@ -411,7 +411,7 @@ public class ElementalCasketController : ControllerBase
 		{
 			if ((Nullable)playerElementalCoreData.ElementalType != foundationComp.GetElementalType())
 			{
-				Log.Instance.Info((ELogModule)107, (ELogAuthor)49, "归还核心时属性不匹配", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)109, (ELogAuthor)49, "归还核心时属性不匹配", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 			RequestFoundationCoreOperate(foundationComp, foundationHandle.CreatureDataId, isTakeOut: false, (bool result) =>
@@ -460,7 +460,7 @@ public class ElementalCasketController : ControllerBase
 		ElementalCoreData playerElementalCoreData = ElementalCasketModel.Instance.PlayerElementalCoreData;
 		if (playerElementalCoreData == null)
 		{
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)49, "重置核心时玩家不存在数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)49, "重置核心时玩家不存在数据", default(ReadOnlySpan<(string, object)>));
 			onFinish?.Invoke(obj: false);
 			return;
 		}

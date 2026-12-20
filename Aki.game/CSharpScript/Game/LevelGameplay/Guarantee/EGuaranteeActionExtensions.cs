@@ -19,6 +19,7 @@ public static class EGuaranteeActionExtensions
 			EGuaranteeAction.DisableKey4Func => "DisableKey4Func", 
 			EGuaranteeAction.ActionExitMovieMode => "ActionExitMovieMode", 
 			EGuaranteeAction.StopGamepadShake => "StopGamepadShake", 
+			EGuaranteeAction.StopLevelPlayRoleMontage => "StopLevelPlayRoleMontage", 
 			_ => value.ToString(), 
 		};
 	}
@@ -74,6 +75,9 @@ public static class EGuaranteeActionExtensions
 		case "StopGamepadShake":
 			value = EGuaranteeAction.StopGamepadShake;
 			return true;
+		case "StopLevelPlayRoleMontage":
+			value = EGuaranteeAction.StopLevelPlayRoleMontage;
+			return true;
 		default:
 			value = EGuaranteeAction.EnablePlayerMoveControl;
 			return false;
@@ -82,16 +86,16 @@ public static class EGuaranteeActionExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[11]
+		return new string[12]
 		{
 			"EnablePlayerMoveControl", "ExitOrbitalCamera", "RestorePlayerCameraAdjustment", "UnLimitPlayerOperation", "ActionBlackScreenFadeOut", "DisableSplineMoveModel", "StopEffect", "Preload", "DisableKey4Func", "ActionExitMovieMode",
-			"StopGamepadShake"
+			"StopGamepadShake", "StopLevelPlayRoleMontage"
 		};
 	}
 
 	public static EGuaranteeAction[] GetValues()
 	{
-		return new EGuaranteeAction[11]
+		return new EGuaranteeAction[12]
 		{
 			EGuaranteeAction.EnablePlayerMoveControl,
 			EGuaranteeAction.ExitOrbitalCamera,
@@ -103,16 +107,17 @@ public static class EGuaranteeActionExtensions
 			EGuaranteeAction.Preload,
 			EGuaranteeAction.DisableKey4Func,
 			EGuaranteeAction.ActionExitMovieMode,
-			EGuaranteeAction.StopGamepadShake
+			EGuaranteeAction.StopGamepadShake,
+			EGuaranteeAction.StopLevelPlayRoleMontage
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[11]
+		return new string[12]
 		{
 			"EnablePlayerMoveControl", "ExitOrbitalCamera", "RestorePlayerCameraAdjustment", "UnLimitPlayerOperation", "ActionBlackScreenFadeOut", "DisableSplineMoveModel", "StopEffect", "Preload", "DisableKey4Func", "ActionExitMovieMode",
-			"StopGamepadShake"
+			"StopGamepadShake", "StopLevelPlayRoleMontage"
 		};
 	}
 }

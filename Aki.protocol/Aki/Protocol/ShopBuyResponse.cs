@@ -11,7 +11,7 @@ public sealed class ShopBuyResponse : IMessage<ShopBuyResponse>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
@@ -19,7 +19,7 @@ public sealed class ShopBuyResponse : IMessage<ShopBuyResponse>, IMessage, IEqua
 
 	private int shopId_;
 
-	public const int IdFieldNumber = 1;
+	public const int IdFieldNumber = 11;
 
 	private int id_;
 
@@ -205,20 +205,20 @@ public sealed class ShopBuyResponse : IMessage<ShopBuyResponse>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Id);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (ShopId != 0)
 		{
 			output.WriteRawTag((byte)48);
 			output.WriteInt32(ShopId);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(Id);
 		}
 		if (BoughtCount != 0)
 		{
@@ -304,14 +304,14 @@ public sealed class ShopBuyResponse : IMessage<ShopBuyResponse>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Id = input.ReadInt32();
-				break;
-			case 24u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 48u:
 				ShopId = input.ReadInt32();
+				break;
+			case 88u:
+				Id = input.ReadInt32();
 				break;
 			case 112u:
 				BoughtCount = input.ReadInt32();

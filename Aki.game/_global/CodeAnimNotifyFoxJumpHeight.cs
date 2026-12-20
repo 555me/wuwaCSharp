@@ -2,7 +2,7 @@ using System;
 using CSharpScript.Game.Utils;
 using UnrealEngine;
 
-public class CodeAnimNotifyFoxJumpHeight(SpecialSkillAnimalFox specialSkill) : CodeAnimNotifyBase<SpecialSkillAnimalFox>(specialSkill)
+public class CodeAnimNotifyFoxJumpHeight : CodeAnimNotifyBase
 {
 	public const string EventName = "Fox.JumpHeight";
 
@@ -49,6 +49,13 @@ public class CodeAnimNotifyFoxJumpHeight(SpecialSkillAnimalFox specialSkill) : C
 	private CharacterMoveComponent? MoveComp;
 
 	private CharacterActorComponent? ActorComp;
+
+	private readonly IAnimalJumpSkill SpecialSkill;
+
+	public CodeAnimNotifyFoxJumpHeight(IAnimalJumpSkill specialSkill)
+	{
+		SpecialSkill = specialSkill;
+	}
 
 	private void DoLand()
 	{

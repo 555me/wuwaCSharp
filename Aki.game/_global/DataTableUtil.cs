@@ -47,6 +47,7 @@ public class DataTableUtil : IStaticVariableResetter
 			[EDataTable.DestructibleTable] = "/Game/Aki/Data/Level/Destructible/DestructibleTable.DestructibleTable",
 			[EDataTable.GameplayABP] = "/Game/Aki/Data/Character/DT_GameplayABPConfig.DT_GameplayABPConfig",
 			[EDataTable.DecorationConfig] = "/Game/Aki/Data/Entity/CDT_DecorationConfig.CDT_DecorationConfig",
+			[EDataTable.DecorationMechConfig] = "/Game/Aki/Data/Entity/Sub_DT_DecorationConfig/DT_DecorationConfig_Mech.DT_DecorationConfig_Mech",
 			[EDataTable.UiModelRotateSettings] = "/Game/Aki/Data/UiModel/DT_UiModelRotateSetting.DT_UiModelRotateSetting"
 		};
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
@@ -94,7 +95,7 @@ public class DataTableUtil : IStaticVariableResetter
 		T? dataTableRow = GetDataTableRow<T>(dataTable, rowName);
 		if ((UnrealScriptStructProxy)(object)dataTableRow == (UnrealScriptStructProxy)null && dataTable != null && !string.IsNullOrEmpty(rowName))
 		{
-			Log.Instance.Warn((ELogModule)195, (ELogAuthor)44, "获取预加载DT行配置失败", new ReadOnlySpan<(string, object)>(("RowName", (object)rowName)));
+			Log.Instance.Warn((ELogModule)198, (ELogAuthor)44, "获取预加载DT行配置失败", new ReadOnlySpan<(string, object)>(("RowName", (object)rowName)));
 		}
 		return dataTableRow;
 	}
@@ -125,13 +126,13 @@ public class DataTableUtil : IStaticVariableResetter
 		}
 		if (!dataTablePaths.TryGetValue(dtEnum, out string value2))
 		{
-			Log.Instance.Warn((ELogModule)195, (ELogAuthor)37, "所获取的DT不在DataTableUtil管理中", new ReadOnlySpan<(string, object)>(("DTEnum", (object)dtEnum)));
+			Log.Instance.Warn((ELogModule)198, (ELogAuthor)37, "所获取的DT不在DataTableUtil管理中", new ReadOnlySpan<(string, object)>(("DTEnum", (object)dtEnum)));
 			return null;
 		}
 		value = ResourceSystem.Instance.GetLoadedAsset<UDataTable>(value2);
 		if (value == null)
 		{
-			Log.Instance.Error((ELogModule)195, (ELogAuthor)37, "获取预加载DT失败,请检查是否在预加载前访问该接口", new ReadOnlySpan<(string, object)>(("DTPath", (object)value2)));
+			Log.Instance.Error((ELogModule)198, (ELogAuthor)37, "获取预加载DT失败,请检查是否在预加载前访问该接口", new ReadOnlySpan<(string, object)>(("DTPath", (object)value2)));
 		}
 		else
 		{

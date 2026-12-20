@@ -58,7 +58,7 @@ public class MotorcycleDiyDecorationTabView : UiTabViewBase, IMotorcycleDiyTabVi
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -112,7 +112,7 @@ public class MotorcycleDiyDecorationTabView : UiTabViewBase, IMotorcycleDiyTabVi
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__17>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__21>(ref val2, ref this);
 						return;
 					}
 				}
@@ -179,6 +179,8 @@ public class MotorcycleDiyDecorationTabView : UiTabViewBase, IMotorcycleDiyTabVi
 
 	private int JumpId;
 
+	public Func<SkeletalObserverHandle?>? GetModelHandle { get; set; }
+
 	public Action<int>? OnTabCameraClick { get; set; }
 
 	public Action<EOutlookType, int, int>? OnSelectItemClick { get; set; }
@@ -209,17 +211,17 @@ public class MotorcycleDiyDecorationTabView : UiTabViewBase, IMotorcycleDiyTabVi
 		BtnBindInfo = new List<(int, Delegate)> { (9, new Action(OnBtnJumpClick)) };
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__17))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__21))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__17 obj = default;
+		_003COnBeforeStartAsync_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -442,22 +444,22 @@ public class MotorcycleDiyDecorationTabView : UiTabViewBase, IMotorcycleDiyTabVi
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0316: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0286: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0304: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0309: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0370: Unknown result type (might be due to invalid IL or missing references)
 		EOutLookState decorationState = MotorcycleDiyModel.Instance.GetDecorationState(decorationId);
 		if (decorationState == EOutLookState.IsBan)
 		{
@@ -479,11 +481,11 @@ public class MotorcycleDiyDecorationTabView : UiTabViewBase, IMotorcycleDiyTabVi
 		UiViewSequence.PlaySequencePurely("Switch");
 		if (decorationId == 0)
 		{
-			MotorcycleUiModelUtil.Instance.SetEmptyDecoration(CurrentSelectDecorationPart);
+			MotorcycleUiModelUtil.Instance.SetEmptyDecoration(GetModelHandle?.Invoke(), CurrentSelectDecorationPart);
 		}
 		else
 		{
-			MotorcycleUiModelUtil.Instance.AddDecoration(decorationId);
+			MotorcycleUiModelUtil.Instance.AddDecoration(GetModelHandle?.Invoke(), decorationId);
 		}
 		bool flag = MotorcycleDiyModel.Instance.IsEquipDefaultDecoration(CurrentSelectDecorationPart);
 		bool flag2 = decorationId == 0 && !flag;
@@ -495,6 +497,7 @@ public class MotorcycleDiyDecorationTabView : UiTabViewBase, IMotorcycleDiyTabVi
 		}
 		OnSelectItemClick?.Invoke(EOutlookType.Decoration, CurrentSelectDecorationPart, decorationId);
 		EventSystem.Instance.Emit(EEventName.MotorDiyInfoRedDotUpdate);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		RefreshScrollViewByData(CurrentSelectDecorationPart, isNeedRefresh: false);
 		UUIItem item = GetItem(7);
 		UUIItem item2 = GetItem(10);

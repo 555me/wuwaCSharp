@@ -96,19 +96,19 @@ public class SceneItemCameraAlertComponent : EntityComponent
 			buffer[0] = ("RangeComponent", RangeComp != null);
 			buffer[1] = ("StateComp", StateComp != null);
 			buffer[2] = ("ActorComp", ActorComp != null);
-			instance.Error((ELogModule)74, (ELogAuthor)58, "[CameraAlertComp] 组件缺失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)58, "[CameraAlertComp] 组件缺失", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ITriggerShape? shapeConfig = RangeComp.GetShapeConfig();
 		IConeTriggerShape val = (IConeTriggerShape)(object)((shapeConfig is IConeTriggerShape) ? shapeConfig : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)58, "[CameraAlert] 组件初始化数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)58, "[CameraAlert] 组件初始化数据为空", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if ((int)((ITriggerShape)val).Type != 5)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)58, "[CameraAlert] 组件初始化类型错误", new ReadOnlySpan<(string, object)>(("type", (object)((ITriggerShape)val).Type)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)58, "[CameraAlert] 组件初始化类型错误", new ReadOnlySpan<(string, object)>(("type", (object)((ITriggerShape)val).Type)));
 			return false;
 		}
 		ConeRadius = val.Radius;
@@ -120,7 +120,7 @@ public class SceneItemCameraAlertComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("ConeRadius", ConeRadius);
 			buffer2[1] = ("ConeHeight", ConeHeight);
-			instance2.Error((ELogModule)74, (ELogAuthor)58, "[CameraAlert] 组件初始化参数错误", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)58, "[CameraAlert] 组件初始化参数错误", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		InitLineTrace();
@@ -350,7 +350,7 @@ public class SceneItemCameraAlertComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("AttachPoint", AttachPointName);
 			buffer[1] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-			instance.Warn((ELogModule)74, (ELogAuthor)58, "[CameraAlertComp] 找不到配置的探测范围挂点，回退到交互物主Actor", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)58, "[CameraAlertComp] 找不到配置的探测范围挂点，回退到交互物主Actor", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		AActor coneAttachActor = GetConeAttachActor();
 		RangeComp?.SetRangeActorParent(coneAttachActor);

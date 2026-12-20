@@ -11,7 +11,7 @@ public sealed class PhantomInteractionSkinChangeResponse : IMessage<PhantomInter
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 10;
+	public const int CodeFieldNumber = 13;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomInteractionSkinChangeResponse : IMessage<PhantomInter
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomInteractionSkinChangeResponse : IMessage<PhantomInter
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

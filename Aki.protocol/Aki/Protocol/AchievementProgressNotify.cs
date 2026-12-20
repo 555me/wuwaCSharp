@@ -11,7 +11,7 @@ public sealed class AchievementProgressNotify : IMessage<AchievementProgressNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AchievementEntryFieldNumber = 1;
+	public const int AchievementEntryFieldNumber = 12;
 
 	private AchievementEntry achievementEntry_;
 
@@ -126,7 +126,7 @@ public sealed class AchievementProgressNotify : IMessage<AchievementProgressNoti
 	{
 		if (achievementEntry_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)AchievementEntry);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class AchievementProgressNotify : IMessage<AchievementProgressNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

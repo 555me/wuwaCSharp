@@ -5,6 +5,7 @@ public enum ESkillButtonRefreshReason
 	ChangePlatformType,
 	ChangeRole,
 	VehicleEntityOrLeave,
+	MechaTypeChange,
 	FollowerEntityCreateOrClear,
 	GamepadRefreshKeyAction,
 	GamepadRefreshAimState,

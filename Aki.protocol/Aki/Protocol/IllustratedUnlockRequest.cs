@@ -11,11 +11,11 @@ public sealed class IllustratedUnlockRequest : IMessage<IllustratedUnlockRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 1;
+	public const int TypeFieldNumber = 3;
 
 	private IllustratedType type_;
 
-	public const int IdFieldNumber = 4;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
@@ -153,12 +153,12 @@ public sealed class IllustratedUnlockRequest : IMessage<IllustratedUnlockRequest
 	{
 		if (Type != IllustratedType.Monster)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)Type);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class IllustratedUnlockRequest : IMessage<IllustratedUnlockRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				Type = (IllustratedType)input.ReadEnum();
 				break;
-			case 32u:
+			case 56u:
 				Id = input.ReadInt32();
 				break;
 			}

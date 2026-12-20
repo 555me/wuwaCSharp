@@ -34,11 +34,6 @@ public struct IEntityHandInHandInitiator : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityHandInHandInitiator GetRootAsIEntityHandInHandInitiator(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityHandInHandInitiator(_bb, default);
@@ -60,60 +55,5 @@ public struct IEntityHandInHandInitiator : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEntityHandInHandInitiator> CreateIEntityHandInHandInitiator(FlatBufferBuilder builder, EHandInHandInitiatorType Type = EHandInHandInitiatorType.Player, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIEntityHandInHandInitiator(builder);
-	}
-
-	public static void StartIEntityHandInHandInitiator(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EHandInHandInitiatorType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<IEntityHandInHandInitiator> EndIEntityHandInHandInitiator(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityHandInHandInitiator>(builder.EndTable());
-	}
-
-	public IEntityHandInHandInitiatorT UnPack()
-	{
-		IEntityHandInHandInitiatorT entityHandInHandInitiatorT = new IEntityHandInHandInitiatorT();
-		UnPackTo(entityHandInHandInitiatorT);
-		return entityHandInHandInitiatorT;
-	}
-
-	public void UnPackTo(IEntityHandInHandInitiatorT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<IEntityHandInHandInitiator> Pack(FlatBufferBuilder builder, IEntityHandInHandInitiatorT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEntityHandInHandInitiator(builder, _o.Type, _o.EntityId);
 	}
 }

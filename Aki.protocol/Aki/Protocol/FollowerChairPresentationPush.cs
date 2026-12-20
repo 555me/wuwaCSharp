@@ -11,19 +11,19 @@ public sealed class FollowerChairPresentationPush : IMessage<FollowerChairPresen
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int IsShowFieldNumber = 5;
+	public const int IsShowFieldNumber = 13;
 
 	private bool isShow_;
 
-	public const int LocationFieldNumber = 7;
+	public const int LocationFieldNumber = 10;
 
 	private Vector location_;
 
-	public const int RotationFieldNumber = 8;
+	public const int RotationFieldNumber = 11;
 
 	private Rotator rotation_;
 
@@ -205,25 +205,25 @@ public sealed class FollowerChairPresentationPush : IMessage<FollowerChairPresen
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsShow)
+		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteBool(IsShow);
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(EntityId);
 		}
 		if (location_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Location);
 		}
 		if (rotation_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Rotation);
 		}
-		if (EntityId != 0L)
+		if (IsShow)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(EntityId);
+			output.WriteRawTag((byte)104);
+			output.WriteBool(IsShow);
 		}
 		if (_unknownFields != null)
 		{
@@ -313,25 +313,25 @@ public sealed class FollowerChairPresentationPush : IMessage<FollowerChairPresen
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				IsShow = input.ReadBool();
+			case 32u:
+				EntityId = input.ReadInt64();
 				break;
-			case 58u:
+			case 82u:
 				if (location_ == null)
 				{
 					Location = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Location);
 				break;
-			case 66u:
+			case 90u:
 				if (rotation_ == null)
 				{
 					Rotation = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rotation);
 				break;
-			case 112u:
-				EntityId = input.ReadInt64();
+			case 104u:
+				IsShow = input.ReadBool();
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class BtRollbackStartNotify : IMessage<BtRollbackStartNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 4;
+	public const int TreeOwnerIdFieldNumber = 15;
 
 	private int treeOwnerId_;
 
@@ -19,11 +19,11 @@ public sealed class BtRollbackStartNotify : IMessage<BtRollbackStartNotify>, IMe
 
 	private long treeIncId_;
 
-	public const int IsRollbackSubLevelFieldNumber = 10;
+	public const int IsRollbackSubLevelFieldNumber = 11;
 
 	private bool isRollbackSubLevel_;
 
-	public const int IsRollbackPosFieldNumber = 11;
+	public const int IsRollbackPosFieldNumber = 12;
 
 	private bool isRollbackPos_;
 
@@ -205,11 +205,6 @@ public sealed class BtRollbackStartNotify : IMessage<BtRollbackStartNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(TreeOwnerId);
-		}
 		if (TreeIncId != 0L)
 		{
 			output.WriteRawTag((byte)64);
@@ -217,13 +212,18 @@ public sealed class BtRollbackStartNotify : IMessage<BtRollbackStartNotify>, IMe
 		}
 		if (IsRollbackSubLevel)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(IsRollbackSubLevel);
 		}
 		if (IsRollbackPos)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(IsRollbackPos);
+		}
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class BtRollbackStartNotify : IMessage<BtRollbackStartNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				TreeOwnerId = input.ReadInt32();
-				break;
 			case 64u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 80u:
+			case 88u:
 				IsRollbackSubLevel = input.ReadBool();
 				break;
-			case 88u:
+			case 96u:
 				IsRollbackPos = input.ReadBool();
+				break;
+			case 120u:
+				TreeOwnerId = input.ReadInt32();
 				break;
 			}
 		}

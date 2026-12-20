@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using CSharpScript.Typing;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Core.Common;
 
@@ -63,7 +62,7 @@ public class Info : Singleton
 		get
 		{
 			UGameInstance gameInstanceInternal = GameInstanceInternal;
-			return ((gameInstanceInternal != null) ? UObjectExtensions.GetWorld((UObject)(object)gameInstanceInternal) : null) ?? null;
+			return ((gameInstanceInternal != null) ? UObjectGlobals.GetWorld((UObject)(object)gameInstanceInternal) : null) ?? null;
 		}
 	}
 
@@ -197,14 +196,14 @@ public class Info : Singleton
 			PlatformTypeInternal = ESourcePlatformType.None;
 			break;
 		}
-		Log.Instance.Info((ELogModule)139, (ELogAuthor)25, "初始化平台类型", ("PlatformType", (object)PlatformTypeInternal));
+		Log.Instance.Info((ELogModule)142, (ELogAuthor)25, "初始化平台类型", ("PlatformType", (object)PlatformTypeInternal));
 		if (InfoDefine.DefaultPlatformAndInputControllerMap.TryGetValue(PlatformTypeInternal, out var value))
 		{
 			SwitchInputControllerType(value, "InitializePlatformType");
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)139, (ELogAuthor)10, "找不到平台默认对应的输入类型", ("PlatformType", (object)PlatformTypeInternal));
+			Log.Instance.Error((ELogModule)142, (ELogAuthor)10, "找不到平台默认对应的输入类型", ("PlatformType", (object)PlatformTypeInternal));
 		}
 	}
 
@@ -237,7 +236,7 @@ public class Info : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("lastInputController", InputControllerTypeInternal);
 				buffer[1] = ("inputController", inputController);
-				instance.Error((ELogModule)139, (ELogAuthor)10, "[PlatformDebug]从Touch输入方式切换成了键鼠的输入方式", buffer);
+				instance.Error((ELogModule)142, (ELogAuthor)10, "[PlatformDebug]从Touch输入方式切换成了键鼠的输入方式", buffer);
 			}
 			EInputControllerType inputControllerTypeInternal = InputControllerTypeInternal;
 			InputControllerTypeInternal = inputController;
@@ -248,7 +247,7 @@ public class Info : Singleton
 			buffer2[0] = ("lastInputController", inputControllerTypeInternal);
 			buffer2[1] = ("InputController", InputControllerTypeInternal);
 			buffer2[2] = ("Reason", reason);
-			instance2.Info((ELogModule)139, (ELogAuthor)16, "设置输入方式", buffer2);
+			instance2.Info((ELogModule)142, (ELogAuthor)16, "设置输入方式", buffer2);
 		}
 	}
 
@@ -490,7 +489,7 @@ public class Info : Singleton
 	{
 		if (inputControllerType == EInputControllerType.None)
 		{
-			Log.Instance.Info((ELogModule)139, (ELogAuthor)10, "传入了EInputControllerType.None类型", ("Reason", (object)reason));
+			Log.Instance.Info((ELogModule)142, (ELogAuthor)10, "传入了EInputControllerType.None类型", ("Reason", (object)reason));
 		}
 		else if (!IsGmLockGamepad && (!IsMobileInputModel() || inputControllerType != EInputControllerType.Keyboard) && (!IsPcInputModel() || inputControllerType != EInputControllerType.Touch))
 		{

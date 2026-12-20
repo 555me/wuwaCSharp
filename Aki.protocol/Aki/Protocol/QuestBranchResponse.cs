@@ -15,7 +15,7 @@ public sealed class QuestBranchResponse : IMessage<QuestBranchResponse>, IMessag
 
 	private ErrorCode errorCode_;
 
-	public const int QuestBranchInfoFieldNumber = 9;
+	public const int QuestBranchInfoFieldNumber = 12;
 
 	private QuestBranchInfo questBranchInfo_;
 
@@ -158,7 +158,7 @@ public sealed class QuestBranchResponse : IMessage<QuestBranchResponse>, IMessag
 		}
 		if (questBranchInfo_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)QuestBranchInfo);
 		}
 		if (_unknownFields != null)
@@ -232,7 +232,7 @@ public sealed class QuestBranchResponse : IMessage<QuestBranchResponse>, IMessag
 			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 74u:
+			case 98u:
 				if (questBranchInfo_ == null)
 				{
 					QuestBranchInfo = new QuestBranchInfo();

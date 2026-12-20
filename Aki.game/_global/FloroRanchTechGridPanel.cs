@@ -6,7 +6,7 @@ using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
-public class FloroRanchTechGridPanel : UiPanelBase, IGridProxy<List<FloroRanchTechnologyData>>
+public class FloroRanchTechGridPanel : UiPanelBase, IGridProxy<List<FloroRanchTechnologyData>>, IGridProxy
 {
 	private class EComponents
 	{
@@ -23,7 +23,7 @@ public class FloroRanchTechGridPanel : UiPanelBase, IGridProxy<List<FloroRanchTe
 	{
 	};
 
-	public IScrollViewDelegate<IGridProxy<List<FloroRanchTechnologyData>>, List<FloroRanchTechnologyData>> ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

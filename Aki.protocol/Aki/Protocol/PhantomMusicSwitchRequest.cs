@@ -11,7 +11,7 @@ public sealed class PhantomMusicSwitchRequest : IMessage<PhantomMusicSwitchReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MusicIdFieldNumber = 5;
+	public const int MusicIdFieldNumber = 15;
 
 	private int musicId_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomMusicSwitchRequest : IMessage<PhantomMusicSwitchReque
 	{
 		if (MusicId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(MusicId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomMusicSwitchRequest : IMessage<PhantomMusicSwitchReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

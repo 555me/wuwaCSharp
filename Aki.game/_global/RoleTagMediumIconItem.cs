@@ -40,7 +40,7 @@ public class RoleTagMediumIconItem : GridProxyAbstract<int>
 		Nullable roleTagConfig = RoleConfig.Instance.GetRoleTagConfig(tagId);
 		if (!roleTagConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleTagMediumIconItem无效tagId", new ReadOnlySpan<(string, object)>(("TagId", (object)tagId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleTagMediumIconItem无效tagId", new ReadOnlySpan<(string, object)>(("TagId", (object)tagId)));
 			return;
 		}
 		UUISprite sprite = GetSprite(2);

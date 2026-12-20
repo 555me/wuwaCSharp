@@ -11,7 +11,7 @@ public sealed class GmEntityFsmGroupInfoRequest : IMessage<GmEntityFsmGroupInfoR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class GmEntityFsmGroupInfoRequest : IMessage<GmEntityFsmGroupInfoR
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GmEntityFsmGroupInfoRequest : IMessage<GmEntityFsmGroupInfoR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

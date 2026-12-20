@@ -119,7 +119,7 @@ public static class FastReturnUtil
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("TreeIncId", tree.TreeIncId);
 					buffer[1] = ("TreeConfigId", tree.TreeConfigId);
-					instance.Error((ELogModule)104, (ELogAuthor)75, "快速返回：副本Id解析失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)106, (ELogAuthor)75, "快速返回：副本Id解析失败", (ReadOnlySpan<(string, object)>)buffer);
 					_003C_003E8__1.onConfirm?.Invoke();
 				}
 				else
@@ -133,7 +133,7 @@ public static class FastReturnUtil
 						buffer2[0] = ("TreeIncId", tree.TreeIncId);
 						buffer2[1] = ("TreeConfigId", tree.TreeConfigId);
 						buffer2[2] = ("DungeonId", _003C_003E8__1.dungeonId);
-						instance2.Info((ELogModule)104, (ELogAuthor)75, "快速返回：试用角色无法进入副本", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)106, (ELogAuthor)75, "快速返回：试用角色无法进入副本", (ReadOnlySpan<(string, object)>)buffer2);
 						_003C_003E8__1.onConfirm?.Invoke();
 					}
 					else if (FunctionModel.Instance.IsLockByBehaviorTree(10015))
@@ -144,7 +144,7 @@ public static class FastReturnUtil
 						buffer3[0] = ("TreeIncId", tree.TreeIncId);
 						buffer3[1] = ("TreeConfigId", tree.TreeConfigId);
 						buffer3[2] = ("DungeonId", _003C_003E8__1.dungeonId);
-						instance3.Info((ELogModule)104, (ELogAuthor)75, "快速返回：地图传送功能被禁用，无法传送", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Info((ELogModule)106, (ELogAuthor)75, "快速返回：地图传送功能被禁用，无法传送", (ReadOnlySpan<(string, object)>)buffer3);
 						_003C_003E8__1.onConfirm?.Invoke();
 					}
 					else if (InstanceDungeonController.Instance.IsForbidDungeon(_003C_003E8__1.dungeonId))
@@ -155,7 +155,7 @@ public static class FastReturnUtil
 						buffer4[0] = ("TreeIncId", tree.TreeIncId);
 						buffer4[1] = ("TreeConfigId", tree.TreeConfigId);
 						buffer4[2] = ("DungeonId", _003C_003E8__1.dungeonId);
-						instance4.Info((ELogModule)104, (ELogAuthor)75, "快速返回：禁用副本", (ReadOnlySpan<(string, object)>)buffer4);
+						instance4.Info((ELogModule)106, (ELogAuthor)75, "快速返回：禁用副本", (ReadOnlySpan<(string, object)>)buffer4);
 						_003C_003E8__1.onConfirm?.Invoke();
 					}
 					else
@@ -188,7 +188,7 @@ public static class FastReturnUtil
 						_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 						buffer5[0] = ("TreeIncId", tree.TreeIncId);
 						buffer5[1] = ("TreeConfigId", tree.TreeConfigId);
-						instance5.Info((ELogModule)104, (ELogAuthor)75, "快速返回：地图界面被屏蔽，不可传送", (ReadOnlySpan<(string, object)>)buffer5);
+						instance5.Info((ELogModule)106, (ELogAuthor)75, "快速返回：地图界面被屏蔽，不可传送", (ReadOnlySpan<(string, object)>)buffer5);
 						_003C_003E8__1.onConfirm?.Invoke();
 					}
 				}
@@ -469,42 +469,70 @@ public static class FastReturnUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("TreeIncId", tree.TreeIncId);
 			buffer[1] = ("TreeConfigId", tree.TreeConfigId);
-			instance.Info((ELogModule)104, (ELogAuthor)75, "快速返回：地图传送功能被禁用，无法传送", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)106, (ELogAuthor)75, "快速返回：地图传送功能被禁用，无法传送", (ReadOnlySpan<(string, object)>)buffer);
 			onConfirm?.Invoke();
+			return;
 		}
-		else if (!TeleportModel.Instance.AllowTeleportByUi)
+		if (!TeleportModel.Instance.AllowTeleportByUi)
 		{
 			ScrollingTipsController.Instance.ShowTipsById("GenericPrompt_TrialRoleTransmitLimit_TipsText");
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("TreeIncId", tree.TreeIncId);
 			buffer2[1] = ("TreeConfigId", tree.TreeConfigId);
-			instance2.Info((ELogModule)104, (ELogAuthor)75, "快速返回：当前不可通过UI传送", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)106, (ELogAuthor)75, "快速返回：当前不可通过UI传送", (ReadOnlySpan<(string, object)>)buffer2);
 			onConfirm?.Invoke();
+			return;
 		}
-		else if (LevelEventLockInputState.Instance.InputLimitView.Contains(EUiViewName.WorldMapView))
+		if (LevelEventLockInputState.Instance.InputLimitView.Contains(EUiViewName.WorldMapView))
 		{
 			ScrollingTipsController.Instance.ShowTipsById("ErrorCode_200123_Text");
 			Log instance3 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("TreeIncId", tree.TreeIncId);
 			buffer3[1] = ("TreeConfigId", tree.TreeConfigId);
-			instance3.Info((ELogModule)104, (ELogAuthor)75, "快速返回：地图界面被屏蔽，不可传送", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)106, (ELogAuthor)75, "快速返回：地图界面被屏蔽，不可传送", (ReadOnlySpan<(string, object)>)buffer3);
 			onConfirm?.Invoke();
+			return;
 		}
-		else
+		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(isFromWorldMap ? EConfirmBoxConfigId.QuestFastReturnViaWorldMapConfirm : EConfirmBoxConfigId.QuestFastReturnConfirm);
+		confirmBoxDataNew.FunctionMap[1] = () =>
 		{
-			ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(isFromWorldMap ? EConfirmBoxConfigId.QuestFastReturnViaWorldMapConfirm : EConfirmBoxConfigId.QuestFastReturnConfirm);
-			confirmBoxDataNew.FunctionMap[1] = () =>
+			onConfirm?.Invoke();
+		};
+		confirmBoxDataNew.FunctionMap[2] = () =>
+		{
+			UiManager uiManager = UiManager.Instance;
+			if (!isFromWorldMap || uiManager.GetViewByName(EUiViewName.WorldMapView) == null)
 			{
-				onConfirm?.Invoke();
-			};
-			confirmBoxDataNew.FunctionMap[2] = () =>
+				Complete(canSendRequest: true);
+			}
+			else
+			{
+				uiManager.ResetToBattleView((bool success) =>
+				{
+					if (success && uiManager.GetViewByName(EUiViewName.WorldMapView) != null)
+					{
+						uiManager.CloseView(EUiViewName.WorldMapView, (bool closed) =>
+						{
+							Complete(closed && uiManager.GetViewByName(EUiViewName.WorldMapView) == null);
+						});
+					}
+					else
+					{
+						Complete(success);
+					}
+				});
+			}
+		};
+		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
+		void Complete(bool canSendRequest)
+		{
+			if (canSendRequest)
 			{
 				SendRequest(resolved);
-				onConfirm?.Invoke();
-			};
-			ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
+			}
+			onConfirm?.Invoke();
 		}
 	}
 
@@ -546,7 +574,7 @@ public static class FastReturnUtil
 		buffer[1] = ("EntranceId", entranceId);
 		buffer[2] = ("NeedReTeam", flag);
 		buffer[3] = ("InstanceContinue", shouldContinue);
-		instance.Info((ELogModule)104, (ELogAuthor)75, "快速返回：进入副本", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)106, (ELogAuthor)75, "快速返回：进入副本", (ReadOnlySpan<(string, object)>)buffer);
 		if (flag)
 		{
 			InstanceDungeonEntranceModel.Instance.InstanceId = dungeonId;
@@ -589,7 +617,7 @@ public static class FastReturnUtil
 		Nullable config = InstanceDungeonConfig.Instance.GetConfig(dungeonId);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)75, "快速返回：副本配置不存在", new ReadOnlySpan<(string, object)>(("DungeonId", (object)dungeonId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)75, "快速返回：副本配置不存在", new ReadOnlySpan<(string, object)>(("DungeonId", (object)dungeonId)));
 			return null;
 		}
 		bool flag = false;
@@ -625,14 +653,14 @@ public static class FastReturnUtil
 		Nullable fightFormationConfig = instance.GetFightFormationConfig(value.FightFormationId);
 		if (!fightFormationConfig.HasValue)
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)75, "快速返回：副本没有编队配置", new ReadOnlySpan<(string, object)>(("DungeonId", (object)dungeonId)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)75, "快速返回：副本没有编队配置", new ReadOnlySpan<(string, object)>(("DungeonId", (object)dungeonId)));
 			return new List<int>();
 		}
 		FightFormation value3 = fightFormationConfig.Value;
 		int[] array = value3.AutoRole();
 		if (array.Length == 0)
 		{
-			Log.Instance.Info((ELogModule)104, (ELogAuthor)75, "快速返回：自动上阵角色列表为空", new ReadOnlySpan<(string, object)>(("DungeonId", (object)dungeonId)));
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)75, "快速返回：自动上阵角色列表为空", new ReadOnlySpan<(string, object)>(("DungeonId", (object)dungeonId)));
 			return new List<int>();
 		}
 		List<int> list = new List<int>();
@@ -653,7 +681,7 @@ public static class FastReturnUtil
 		buffer[1] = ("TreeIncId", treeIncId);
 		buffer[2] = ("NodeId", resolved.NodeId);
 		buffer[3] = ("LevelPlayId", resolved.LevelPlayId.GetValueOrDefault());
-		instance.Info((ELogModule)104, (ELogAuthor)75, "快速返回：发送服务端请求", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)106, (ELogAuthor)75, "快速返回：发送服务端请求", (ReadOnlySpan<(string, object)>)buffer);
 		if (resolved.Source == EFastReturnSource.LevelPlay)
 		{
 			GeneralLogicTreeController.Instance.RequestLevelPlayFastReturnPos(resolved.LevelPlayId.Value, treeIncId, resolved.NodeId, (bool _) =>

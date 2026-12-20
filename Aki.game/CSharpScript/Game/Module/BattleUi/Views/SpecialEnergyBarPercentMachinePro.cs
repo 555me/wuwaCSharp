@@ -2,16 +2,29 @@ namespace CSharpScript.Game.Module.BattleUi.Views;
 
 public class SpecialEnergyBarPercentMachinePro
 {
-	public float Duration = 100f;
-
 	private float TargetPercent;
 
 	private float CurPercent;
 
+	private float Duration = 100f;
+
 	private float Speed;
 
-	public void SetTargetPercent(float percent)
+	public void Init(float percent, float duration = 100f)
 	{
+		CurPercent = percent;
+		TargetPercent = percent;
+		Duration = duration;
+	}
+
+	public void SetTargetPercent(float percent, bool isForced = false)
+	{
+		if (isForced)
+		{
+			CurPercent = percent;
+			TargetPercent = percent;
+			Speed = 0f;
+		}
 		if (percent != TargetPercent)
 		{
 			TargetPercent = percent;
@@ -53,5 +66,10 @@ public class SpecialEnergyBarPercentMachinePro
 	public float GetCurPercent()
 	{
 		return CurPercent;
+	}
+
+	public float GetTargetPercent()
+	{
+		return TargetPercent;
 	}
 }

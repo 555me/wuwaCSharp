@@ -74,7 +74,7 @@ public class SurvivorsRogueGainData
 			buffer3[0] = ("Type", (int)survivorsRoleGainData.Type);
 			buffer3[1] = ("Id", survivorsRoleGainData.ConfigId);
 			buffer3[2] = ("IncId", survivorsRoleGainData.IncId);
-			instance4.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 新增角色增益", (ReadOnlySpan<(string, object)>)buffer3);
+			instance4.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 新增角色增益", (ReadOnlySpan<(string, object)>)buffer3);
 			EventSystem.Instance.Emit(EEventName.SurvivorsRogueRoleGainUpdate, data.ConfigId);
 			break;
 		}
@@ -88,7 +88,7 @@ public class SurvivorsRogueGainData
 			buffer2[0] = ("Type", (int)survivorsWeaponGainData.Type);
 			buffer2[1] = ("Id", survivorsWeaponGainData.ConfigId);
 			buffer2[2] = ("IncId", survivorsWeaponGainData.IncId);
-			instance3.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 新增武器增益", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 新增武器增益", (ReadOnlySpan<(string, object)>)buffer2);
 			EventSystem.Instance.Emit(EEventName.SurvivorsRogueWeaponGainUpdate, data.ConfigId, p2: true);
 			break;
 		}
@@ -102,14 +102,14 @@ public class SurvivorsRogueGainData
 			buffer[0] = ("Type", (int)survivorsItemGainData.Type);
 			buffer[1] = ("Id", survivorsItemGainData.ConfigId);
 			buffer[2] = ("IncId", survivorsItemGainData.IncId);
-			instance2.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 新增道具增益", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 新增道具增益", (ReadOnlySpan<(string, object)>)buffer);
 			break;
 		}
 		default:
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("Type", ((object)data.DataCase/*cast due to constrained. prefix*/).ToString());
-			instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 增益信息类型未实现", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 增益信息类型未实现", new ReadOnlySpan<(string, object)>(in reference));
 			break;
 		}
 		}
@@ -148,7 +148,7 @@ public class SurvivorsRogueGainData
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("Type", ((object)data.DataCase/*cast due to constrained. prefix*/).ToString());
-				instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 增益信息更新类型未实现", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 增益信息更新类型未实现", new ReadOnlySpan<(string, object)>(in reference));
 				break;
 			}
 			}
@@ -163,7 +163,7 @@ public class SurvivorsRogueGainData
 			WeaponGainMap.Remove(incId);
 			ItemGainMap.Remove(incId);
 			GainMap.Remove(incId);
-			Log.Instance.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 删除增益", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
+			Log.Instance.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 删除增益", new ReadOnlySpan<(string, object)>(("IncId", (object)incId)));
 		}
 	}
 

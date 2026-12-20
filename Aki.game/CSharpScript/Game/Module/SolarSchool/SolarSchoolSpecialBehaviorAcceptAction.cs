@@ -24,7 +24,7 @@ public class SolarSchoolSpecialBehaviorAcceptAction : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("actionId", ActionId);
 			buffer[1] = ("behaviorId", BehaviorId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批接取 Action 参数非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批接取 Action 参数非法", (ReadOnlySpan<(string, object)>)buffer);
 			MarkFailed();
 		}
 		else

@@ -21,11 +21,6 @@ public struct IExecAlertSystemAction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IExecAlertSystemAction GetRootAsIExecAlertSystemAction(ByteBuffer _bb)
 	{
 		return GetRootAsIExecAlertSystemAction(_bb, default);
@@ -77,77 +72,5 @@ public struct IExecAlertSystemAction : IFlatbufferObject
 	public ISetAlertUiVisible OptionAsISetAlertUiVisible()
 	{
 		return this.Option<ISetAlertUiVisible>().Value;
-	}
-
-	public static Offset<IExecAlertSystemAction> CreateIExecAlertSystemAction(FlatBufferBuilder builder, TAlertSystemOption Option_type = TAlertSystemOption.NONE, int OptionOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddOption(builder, OptionOffset);
-		AddOptionType(builder, Option_type);
-		return EndIExecAlertSystemAction(builder);
-	}
-
-	public static void StartIExecAlertSystemAction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddOptionType(FlatBufferBuilder builder, TAlertSystemOption optionType)
-	{
-		builder.AddByte(0, (byte)optionType, (byte)0);
-	}
-
-	public static void AddOption(FlatBufferBuilder builder, int optionOffset)
-	{
-		builder.AddOffset(1, optionOffset, 0);
-	}
-
-	public static Offset<IExecAlertSystemAction> EndIExecAlertSystemAction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IExecAlertSystemAction>(builder.EndTable());
-	}
-
-	public IExecAlertSystemActionT UnPack()
-	{
-		IExecAlertSystemActionT execAlertSystemActionT = new IExecAlertSystemActionT();
-		UnPackTo(execAlertSystemActionT);
-		return execAlertSystemActionT;
-	}
-
-	public void UnPackTo(IExecAlertSystemActionT _o)
-	{
-		_o.Option = new TAlertSystemOptionUnion();
-		_o.Option.Type = OptionType;
-		switch (OptionType)
-		{
-		case TAlertSystemOption.IEnableAlertArea:
-			_o.Option.Value = (this.Option<IEnableAlertArea>().HasValue ? this.Option<IEnableAlertArea>().Value.UnPack() : null);
-			break;
-		case TAlertSystemOption.IEnableAlertUi:
-			_o.Option.Value = (this.Option<IEnableAlertUi>().HasValue ? this.Option<IEnableAlertUi>().Value.UnPack() : null);
-			break;
-		case TAlertSystemOption.IModifyAlertValue:
-			_o.Option.Value = (this.Option<IModifyAlertValue>().HasValue ? this.Option<IModifyAlertValue>().Value.UnPack() : null);
-			break;
-		case TAlertSystemOption.ISetAlertUiVisible:
-			_o.Option.Value = (this.Option<ISetAlertUiVisible>().HasValue ? this.Option<ISetAlertUiVisible>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IExecAlertSystemAction> Pack(FlatBufferBuilder builder, IExecAlertSystemActionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TAlertSystemOption option_type = ((_o.Option != null) ? _o.Option.Type : TAlertSystemOption.NONE);
-		int optionOffset = ((_o.Option != null) ? TAlertSystemOptionUnion.Pack(builder, _o.Option) : 0);
-		return CreateIExecAlertSystemAction(builder, option_type, optionOffset);
 	}
 }

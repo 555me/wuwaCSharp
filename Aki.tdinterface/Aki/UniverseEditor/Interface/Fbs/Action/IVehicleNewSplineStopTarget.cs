@@ -34,11 +34,6 @@ public struct IVehicleNewSplineStopTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleNewSplineStopTarget GetRootAsIVehicleNewSplineStopTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleNewSplineStopTarget(_bb, default);
@@ -105,93 +100,5 @@ public struct IVehicleNewSplineStopTarget : IFlatbufferObject
 	public IVehicleTeam TargetVehicleAsIVehicleTeam()
 	{
 		return this.TargetVehicle<IVehicleTeam>().Value;
-	}
-
-	public static Offset<IVehicleNewSplineStopTarget> CreateIVehicleNewSplineStopTarget(FlatBufferBuilder builder, ENewSplineMoveTargetType Type = ENewSplineMoveTargetType.Player, TTargetVehicle TargetVehicle_type = TTargetVehicle.NONE, int TargetVehicleOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTargetVehicle(builder, TargetVehicleOffset);
-		AddTargetVehicleType(builder, TargetVehicle_type);
-		AddType(builder, Type);
-		return EndIVehicleNewSplineStopTarget(builder);
-	}
-
-	public static void StartIVehicleNewSplineStopTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENewSplineMoveTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetVehicleType(FlatBufferBuilder builder, TTargetVehicle targetVehicleType)
-	{
-		builder.AddByte(1, (byte)targetVehicleType, (byte)0);
-	}
-
-	public static void AddTargetVehicle(FlatBufferBuilder builder, int targetVehicleOffset)
-	{
-		builder.AddOffset(2, targetVehicleOffset, 0);
-	}
-
-	public static Offset<IVehicleNewSplineStopTarget> EndIVehicleNewSplineStopTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleNewSplineStopTarget>(builder.EndTable());
-	}
-
-	public IVehicleNewSplineStopTargetT UnPack()
-	{
-		IVehicleNewSplineStopTargetT vehicleNewSplineStopTargetT = new IVehicleNewSplineStopTargetT();
-		UnPackTo(vehicleNewSplineStopTargetT);
-		return vehicleNewSplineStopTargetT;
-	}
-
-	public void UnPackTo(IVehicleNewSplineStopTargetT _o)
-	{
-		_o.Type = Type;
-		_o.TargetVehicle = new TTargetVehicleUnion();
-		_o.TargetVehicle.Type = TargetVehicleType;
-		switch (TargetVehicleType)
-		{
-		case TTargetVehicle.IAppointedVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<IAppointedVehicle>().HasValue ? this.TargetVehicle<IAppointedVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.ICurrentVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<ICurrentVehicle>().HasValue ? this.TargetVehicle<ICurrentVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.IFishingBoatVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<IFishingBoatVehicle>().HasValue ? this.TargetVehicle<IFishingBoatVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.ISelfVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<ISelfVehicle>().HasValue ? this.TargetVehicle<ISelfVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.ITriggeredVehicle:
-			_o.TargetVehicle.Value = (this.TargetVehicle<ITriggeredVehicle>().HasValue ? this.TargetVehicle<ITriggeredVehicle>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.IVehiclePlayerMotor:
-			_o.TargetVehicle.Value = (this.TargetVehicle<IVehiclePlayerMotor>().HasValue ? this.TargetVehicle<IVehiclePlayerMotor>().Value.UnPack() : null);
-			break;
-		case TTargetVehicle.IVehicleTeam:
-			_o.TargetVehicle.Value = (this.TargetVehicle<IVehicleTeam>().HasValue ? this.TargetVehicle<IVehicleTeam>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IVehicleNewSplineStopTarget> Pack(FlatBufferBuilder builder, IVehicleNewSplineStopTargetT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TTargetVehicle targetVehicle_type = ((_o.TargetVehicle != null) ? _o.TargetVehicle.Type : TTargetVehicle.NONE);
-		int targetVehicleOffset = ((_o.TargetVehicle != null) ? TTargetVehicleUnion.Pack(builder, _o.TargetVehicle) : 0);
-		return CreateIVehicleNewSplineStopTarget(builder, _o.Type, targetVehicle_type, targetVehicleOffset);
 	}
 }

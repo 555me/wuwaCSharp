@@ -11,11 +11,11 @@ public sealed class FixToolRequest : IMessage<FixToolRequest>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FixToolFieldNumber = 12;
+	public const int FixToolFieldNumber = 4;
 
 	private int fixTool_;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 14;
 
 	private long entityId_;
 
@@ -151,15 +151,15 @@ public sealed class FixToolRequest : IMessage<FixToolRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt64(EntityId);
-		}
 		if (FixTool != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(FixTool);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FixToolRequest : IMessage<FixToolRequest>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				EntityId = input.ReadInt64();
-				break;
-			case 96u:
+			case 32u:
 				FixTool = input.ReadInt32();
+				break;
+			case 112u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

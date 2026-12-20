@@ -166,21 +166,21 @@ public class RoleDevController : UiControllerBase
 	{
 		RoleDevelopConfigRequest val = RoleDevelopConfigRequest.Create();
 		val.Version = RoleDevModel.Instance.Version;
-		Net.Instance.Call((ERequestMessageId)29877, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22622, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			RoleDevelopConfigResponse val2 = (RoleDevelopConfigResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleDevelopConfig请求无响应", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
+				Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleDevelopConfig请求无响应", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
 			}
 			else
 			{
 				RoleDevelopConfigs configs = val2.Configs;
 				if (configs == null)
 				{
-					Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "RoleDevelopConfig Configs为空", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
+					Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "RoleDevelopConfig Configs为空", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
 				}
 				else
 				{
@@ -196,7 +196,7 @@ public class RoleDevController : UiControllerBase
 		RoleUpdateDevelopTargetRequest val = RoleUpdateDevelopTargetRequest.Create();
 		val.RoleId = roleId;
 		val.Source = 2;
-		Net.Instance.Call((ERequestMessageId)29614, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22269, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -205,11 +205,11 @@ public class RoleDevController : UiControllerBase
 			RoleUpdateDevelopTargetResponse val2 = (RoleUpdateDevelopTargetResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "RoleUpdateDevelopTarget请求无响应", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
+				Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "RoleUpdateDevelopTarget请求无响应", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29614);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22269);
 			}
 		}), 0);
 	}
@@ -229,7 +229,7 @@ public class RoleDevController : UiControllerBase
 		RoleDevelopConfigs configs = notify.Configs;
 		if (configs == null)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "RoleDevelopConfigUpdateNotify Configs为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "RoleDevelopConfigUpdateNotify Configs为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -257,7 +257,7 @@ public class RoleDevController : UiControllerBase
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("mainPage", mainPage);
 			buffer[2] = ("subPage", subPage);
-			instance.ErrorWithStack((ELogModule)289, (ELogAuthor)89, "构建角色培养日志数据失败", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)292, (ELogAuthor)89, "构建角色培养日志数据失败", ex, (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 	}
@@ -278,7 +278,7 @@ public class RoleDevController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("error", ex.ToString());
-			instance.Error((ELogModule)289, (ELogAuthor)89, "获取角色类型失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)292, (ELogAuthor)89, "获取角色类型失败", (ReadOnlySpan<(string, object)>)buffer);
 			return CSharpScript.Game.Module.RoleUi.RoleDev.Define.ERoleType.NotOwned;
 		}
 	}

@@ -13,13 +13,13 @@ public sealed class FishingIllustratedInfoUpdateNotify : IMessage<FishingIllustr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IllustratedInfoFieldNumber = 12;
+	public const int IllustratedInfoFieldNumber = 2;
 
 	private OneFishingIllustratedInfo illustratedInfo_;
 
-	public const int UnlockDetectionsFieldNumber = 4;
+	public const int UnlockDetectionsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_unlockDetections_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_unlockDetections_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> unlockDetections_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class FishingIllustratedInfoUpdateNotify : IMessage<FishingIllustr
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		unlockDetections_.WriteTo(ref output, _repeated_unlockDetections_codec);
 		if (illustratedInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)IllustratedInfo);
 		}
+		unlockDetections_.WriteTo(ref output, _repeated_unlockDetections_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -210,16 +210,16 @@ public sealed class FishingIllustratedInfoUpdateNotify : IMessage<FishingIllustr
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
-				unlockDetections_.AddEntriesFrom(ref input, _repeated_unlockDetections_codec);
-				break;
-			case 98u:
+			case 18u:
 				if (illustratedInfo_ == null)
 				{
 					IllustratedInfo = new OneFishingIllustratedInfo();
 				}
 				input.ReadMessage((IMessage)(object)IllustratedInfo);
+				break;
+			case 56u:
+			case 58u:
+				unlockDetections_.AddEntriesFrom(ref input, _repeated_unlockDetections_codec);
 				break;
 			}
 		}

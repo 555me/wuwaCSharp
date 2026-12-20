@@ -15,11 +15,11 @@ public sealed class ElevatorStateChangeRequest : IMessage<ElevatorStateChangeReq
 
 	private long entityId_;
 
-	public const int StateFieldNumber = 4;
+	public const int StateFieldNumber = 1;
 
 	private ElevatorState state_;
 
-	public const int TagStateFieldNumber = 11;
+	public const int TagStateFieldNumber = 12;
 
 	private int tagState_;
 
@@ -180,7 +180,7 @@ public sealed class ElevatorStateChangeRequest : IMessage<ElevatorStateChangeReq
 	{
 		if (State != ElevatorState.End)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)State);
 		}
 		if (EntityId != 0L)
@@ -190,7 +190,7 @@ public sealed class ElevatorStateChangeRequest : IMessage<ElevatorStateChangeReq
 		}
 		if (TagState != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TagState);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ElevatorStateChangeRequest : IMessage<ElevatorStateChangeReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				State = (ElevatorState)input.ReadEnum();
 				break;
 			case 72u:
 				EntityId = input.ReadInt64();
 				break;
-			case 88u:
+			case 96u:
 				TagState = input.ReadInt32();
 				break;
 			}

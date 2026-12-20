@@ -74,11 +74,6 @@ public struct IOutOfRangeTrackTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOutOfRangeTrackTarget GetRootAsIOutOfRangeTrackTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIOutOfRangeTrackTarget(_bb, default);
@@ -100,97 +95,5 @@ public struct IOutOfRangeTrackTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOutOfRangeTrackTarget> CreateIOutOfRangeTrackTarget(FlatBufferBuilder builder, Offset<IVectorInfo> TrackPosOffset = default(Offset<IVectorInfo>), Offset<IVectorInfo> CenterOffset = default(Offset<IVectorInfo>), int Radius = 0, bool OverrideChildNodeTrackTarget = false, byte NullMask = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddRadius(builder, Radius);
-		AddCenter(builder, CenterOffset);
-		AddTrackPos(builder, TrackPosOffset);
-		AddNullMask(builder, NullMask);
-		AddOverrideChildNodeTrackTarget(builder, OverrideChildNodeTrackTarget);
-		return EndIOutOfRangeTrackTarget(builder);
-	}
-
-	public static void StartIOutOfRangeTrackTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddTrackPos(FlatBufferBuilder builder, Offset<IVectorInfo> trackPosOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, trackPosOffset.Value, 0);
-	}
-
-	public static void AddCenter(FlatBufferBuilder builder, Offset<IVectorInfo> centerOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, centerOffset.Value, 0);
-	}
-
-	public static void AddRadius(FlatBufferBuilder builder, int radius)
-	{
-		builder.AddInt(2, radius, 0);
-	}
-
-	public static void AddOverrideChildNodeTrackTarget(FlatBufferBuilder builder, bool overrideChildNodeTrackTarget)
-	{
-		builder.AddBool(3, overrideChildNodeTrackTarget, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IOutOfRangeTrackTarget> EndIOutOfRangeTrackTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOutOfRangeTrackTarget>(builder.EndTable());
-	}
-
-	public IOutOfRangeTrackTargetT UnPack()
-	{
-		IOutOfRangeTrackTargetT outOfRangeTrackTargetT = new IOutOfRangeTrackTargetT();
-		UnPackTo(outOfRangeTrackTargetT);
-		return outOfRangeTrackTargetT;
-	}
-
-	public void UnPackTo(IOutOfRangeTrackTargetT _o)
-	{
-		_o.TrackPos = (TrackPos.HasValue ? TrackPos.Value.UnPack() : null);
-		_o.Center = (Center.HasValue ? Center.Value.UnPack() : null);
-		_o.Radius = Radius;
-		_o.OverrideChildNodeTrackTarget = OverrideChildNodeTrackTarget;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IOutOfRangeTrackTarget> Pack(FlatBufferBuilder builder, IOutOfRangeTrackTargetT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> trackPosOffset = ((_o.TrackPos == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.TrackPos));
-		Offset<IVectorInfo> centerOffset = ((_o.Center == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Center));
-		return CreateIOutOfRangeTrackTarget(builder, trackPosOffset, centerOffset, _o.Radius, _o.OverrideChildNodeTrackTarget, _o.NullMask);
 	}
 }

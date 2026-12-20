@@ -11,7 +11,7 @@ public sealed class ServerCommandNotify : IMessage<ServerCommandNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CmdFieldNumber = 8;
+	public const int CmdFieldNumber = 12;
 
 	private string cmd_ = "";
 
@@ -126,7 +126,7 @@ public sealed class ServerCommandNotify : IMessage<ServerCommandNotify>, IMessag
 	{
 		if (Cmd.Length != 0)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)98);
 			output.WriteString(Cmd);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ServerCommandNotify : IMessage<ServerCommandNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

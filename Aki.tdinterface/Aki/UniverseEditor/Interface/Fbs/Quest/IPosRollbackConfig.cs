@@ -60,11 +60,6 @@ public struct IPosRollbackConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPosRollbackConfig GetRootAsIPosRollbackConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIPosRollbackConfig(_bb, default);
@@ -86,74 +81,5 @@ public struct IPosRollbackConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPosRollbackConfig> CreateIPosRollbackConfig(FlatBufferBuilder builder, int RangeEntityId = 0, int PositionEntityId = 0, bool GravityFlip = false, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddPositionEntityId(builder, PositionEntityId);
-		AddRangeEntityId(builder, RangeEntityId);
-		AddNullMask(builder, NullMask);
-		AddGravityFlip(builder, GravityFlip);
-		return EndIPosRollbackConfig(builder);
-	}
-
-	public static void StartIPosRollbackConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddRangeEntityId(FlatBufferBuilder builder, int rangeEntityId)
-	{
-		builder.AddInt(0, rangeEntityId, 0);
-	}
-
-	public static void AddPositionEntityId(FlatBufferBuilder builder, int positionEntityId)
-	{
-		builder.AddInt(1, positionEntityId, 0);
-	}
-
-	public static void AddGravityFlip(FlatBufferBuilder builder, bool gravityFlip)
-	{
-		builder.AddBool(2, gravityFlip, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IPosRollbackConfig> EndIPosRollbackConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPosRollbackConfig>(builder.EndTable());
-	}
-
-	public IPosRollbackConfigT UnPack()
-	{
-		IPosRollbackConfigT posRollbackConfigT = new IPosRollbackConfigT();
-		UnPackTo(posRollbackConfigT);
-		return posRollbackConfigT;
-	}
-
-	public void UnPackTo(IPosRollbackConfigT _o)
-	{
-		_o.RangeEntityId = RangeEntityId;
-		_o.PositionEntityId = PositionEntityId;
-		_o.GravityFlip = GravityFlip;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPosRollbackConfig> Pack(FlatBufferBuilder builder, IPosRollbackConfigT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPosRollbackConfig(builder, _o.RangeEntityId, _o.PositionEntityId, _o.GravityFlip, _o.NullMask);
 	}
 }

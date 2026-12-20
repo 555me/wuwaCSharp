@@ -11,19 +11,19 @@ public sealed class PhantomBattleEvolveResponse : IMessage<PhantomBattleEvolveRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomBattleFighterInfoFieldNumber = 6;
+	public const int PhantomBattleFighterInfoFieldNumber = 2;
 
 	private PhantomBattleFighterInfo phantomBattleFighterInfo_;
 
-	public const int CanEvolveNumFieldNumber = 8;
+	public const int CanEvolveNumFieldNumber = 3;
 
 	private int canEvolveNum_;
 
-	public const int CardLibraryNumFieldNumber = 12;
+	public const int CardLibraryNumFieldNumber = 6;
 
 	private int cardLibraryNum_;
 
@@ -207,22 +207,22 @@ public sealed class PhantomBattleEvolveResponse : IMessage<PhantomBattleEvolveRe
 	{
 		if (phantomBattleFighterInfo_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)PhantomBattleFighterInfo);
 		}
 		if (CanEvolveNum != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(CanEvolveNum);
 		}
 		if (CardLibraryNum != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(CardLibraryNum);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -309,20 +309,20 @@ public sealed class PhantomBattleEvolveResponse : IMessage<PhantomBattleEvolveRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 18u:
 				if (phantomBattleFighterInfo_ == null)
 				{
 					PhantomBattleFighterInfo = new PhantomBattleFighterInfo();
 				}
 				input.ReadMessage((IMessage)(object)PhantomBattleFighterInfo);
 				break;
-			case 64u:
+			case 24u:
 				CanEvolveNum = input.ReadInt32();
 				break;
-			case 96u:
+			case 48u:
 				CardLibraryNum = input.ReadInt32();
 				break;
-			case 104u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

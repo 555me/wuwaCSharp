@@ -768,7 +768,7 @@ public class FishingModel : ModelBase
 	{
 		if (!NormalTechNodeMap.TryGetValue(0, out List<IFishingTechNode> value))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)5, "捕鱼活动获取首科技节点失败，请检查科技树配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)5, "捕鱼活动获取首科技节点失败，请检查科技树配置", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return value[0];
@@ -778,7 +778,7 @@ public class FishingModel : ModelBase
 	{
 		if (!NormalTechNodeMap.TryGetValue(4, out List<IFishingTechNode> value))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)5, "捕鱼活动获取尾科技节点失败，请检查科技树配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)5, "捕鱼活动获取尾科技节点失败，请检查科技树配置", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return value[0];
@@ -901,7 +901,7 @@ public class FishingModel : ModelBase
 		DockyardCageData cageDataByConfigId = GetCageDataByConfigId(configId);
 		if (cageDataByConfigId == null)
 		{
-			Log.Instance.Error((ELogModule)259, (ELogAuthor)64, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
+			Log.Instance.Error((ELogModule)262, (ELogAuthor)64, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
 			return (occupyGridCount: 0, maxGridCount: 0);
 		}
 		OneFishCage data = cageDataByConfigId.Data;
@@ -915,7 +915,7 @@ public class FishingModel : ModelBase
 		DockyardCageData cageDataByConfigId = GetCageDataByConfigId(configId);
 		if (cageDataByConfigId == null)
 		{
-			Log.Instance.Error((ELogModule)259, (ELogAuthor)64, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
+			Log.Instance.Error((ELogModule)262, (ELogAuthor)64, "[捕鱼系统]->获取笼子容量错误，未找到对应实体的笼子数据。", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
 			return 0L;
 		}
 		return cageDataByConfigId.Data.NextUpdateTime;
@@ -926,7 +926,7 @@ public class FishingModel : ModelBase
 		FishingPointData fishingPointDataByPbEntityId = GetFishingPointDataByPbEntityId(entityId);
 		if (fishingPointDataByPbEntityId == null)
 		{
-			Log.Instance.Error((ELogModule)259, (ELogAuthor)64, "[捕鱼系统]->获取捕鱼点容量错误，未找到对应捕鱼点数据。", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)262, (ELogAuthor)64, "[捕鱼系统]->获取捕鱼点容量错误，未找到对应捕鱼点数据。", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			return (occupyGridCount: 0, maxGridCount: 0);
 		}
 		int currentCount = fishingPointDataByPbEntityId.CurrentCount;
@@ -959,7 +959,7 @@ public class FishingModel : ModelBase
 			buffer[0] = ("entityId", entityId);
 			buffer[1] = ("展示道具", showItem);
 			buffer[2] = ("出没时间", time);
-			instance.Error((ELogModule)259, (ELogAuthor)64, "[捕鱼系统]->获取鱼点的出没时间文本Key错误。", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)262, (ELogAuthor)64, "[捕鱼系统]->获取鱼点的出没时间文本Key错误。", (ReadOnlySpan<(string, object)>)buffer);
 			return string.Empty;
 		}
 		}

@@ -13,21 +13,21 @@ public sealed class RoguelikeGainDataUpdateNotify : IMessage<RoguelikeGainDataUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GainDataUpdateTypeFieldNumber = 11;
+	public const int GainDataUpdateTypeFieldNumber = 10;
 
 	private GainDataUpdateType gainDataUpdateType_;
 
-	public const int IndexFieldNumber = 10;
+	public const int IndexFieldNumber = 7;
 
 	private int index_;
 
-	public const int RogueGainEntryFieldNumber = 1;
+	public const int RogueGainEntryFieldNumber = 6;
 
 	private RogueGainEntry rogueGainEntry_;
 
-	public const int ElementDictFieldNumber = 5;
+	public const int ElementDictFieldNumber = 1;
 
-	private static readonly Codec<int, int> _map_elementDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 42u);
+	private static readonly Codec<int, int> _map_elementDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
 
 	private readonly MapField<int, int> elementDict_ = new MapField<int, int>();
 
@@ -196,20 +196,20 @@ public sealed class RoguelikeGainDataUpdateNotify : IMessage<RoguelikeGainDataUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		elementDict_.WriteTo(ref output, _map_elementDict_codec);
 		if (rogueGainEntry_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)RogueGainEntry);
 		}
-		elementDict_.WriteTo(ref output, _map_elementDict_codec);
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Index);
 		}
 		if (GainDataUpdateType != GainDataUpdateType.GainDataAdd)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)GainDataUpdateType);
 		}
 		if (_unknownFields != null)
@@ -291,19 +291,19 @@ public sealed class RoguelikeGainDataUpdateNotify : IMessage<RoguelikeGainDataUp
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 10u:
+				elementDict_.AddEntriesFrom(ref input, _map_elementDict_codec);
+				break;
+			case 50u:
 				if (rogueGainEntry_ == null)
 				{
 					RogueGainEntry = new RogueGainEntry();
 				}
 				input.ReadMessage((IMessage)(object)RogueGainEntry);
 				break;
-			case 42u:
-				elementDict_.AddEntriesFrom(ref input, _map_elementDict_codec);
-				break;
-			case 80u:
+			case 56u:
 				Index = input.ReadInt32();
 				break;
-			case 88u:
+			case 80u:
 				GainDataUpdateType = (GainDataUpdateType)input.ReadEnum();
 				break;
 			}

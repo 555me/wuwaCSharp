@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct SkillLevel : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ConsumeCache;
+	private Dictionary<int, int>? ConsumeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -172,13 +171,7 @@ public struct SkillLevel : IFlatbufferObject
 	{
 		if (ConsumeCache == null)
 		{
-			ConsumeCache = ConsumeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ConsumeCache = ConsumeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetConsumeFrozenDict()
-	{
-		EnsureConsumeCacheIfNeeded();
-		return ConsumeCache;
 	}
 }

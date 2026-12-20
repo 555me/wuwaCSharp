@@ -85,7 +85,7 @@ public class FKSC_LandFireContext : UnrealScriptStructProxy, IUnrealScriptStruct
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/KuroSimpleCombat.KSC_LandFireContext", ref _ScriptStructPtr);
 	}
@@ -109,12 +109,12 @@ public class FKSC_LandFireContext : UnrealScriptStructProxy, IUnrealScriptStruct
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FKSC_LandFireContext(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FKSC_LandFireContext(Pointer, MemoryOwner);
 	}

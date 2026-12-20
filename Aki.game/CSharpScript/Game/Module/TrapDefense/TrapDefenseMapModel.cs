@@ -227,7 +227,7 @@ public class TrapDefenseMapModel
 				}
 				else
 				{
-					Log.Instance.Warn((ELogModule)172, (ELogAuthor)39, "[塔防地图] 初始化障碍物配置错误", new ReadOnlySpan<(string, object)>(("Name", (object)curInstToLevelData.Config.Name)));
+					Log.Instance.Warn((ELogModule)175, (ELogAuthor)39, "[塔防地图] 初始化障碍物配置错误", new ReadOnlySpan<(string, object)>(("Name", (object)curInstToLevelData.Config.Name)));
 				}
 			}
 			if (KscEnv.Instance.KscWorld != null)

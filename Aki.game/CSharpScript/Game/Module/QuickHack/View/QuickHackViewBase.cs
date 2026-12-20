@@ -54,9 +54,9 @@ public abstract class QuickHackViewBase : UiTickViewBase, IUiProhibitRefreshData
 			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
@@ -67,16 +67,16 @@ public abstract class QuickHackViewBase : UiTickViewBase, IUiProhibitRefreshData
 			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
 			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0190: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuickHackViewBase quickHackViewBase = _003C_003E4__this;
 			try
@@ -119,7 +119,7 @@ public abstract class QuickHackViewBase : UiTickViewBase, IUiProhibitRefreshData
 					IL_0158:
 					val.GetResult();
 					quickHackViewBase.SkillPanel = new QuickHackSkillPanel();
-					val2 = quickHackViewBase.SkillPanel.InitSkillItemsAsync(quickHackViewBase.GetSkillItems());
+					val2 = quickHackViewBase.SkillPanel.InitSkillItemsAsync(quickHackViewBase.GetSkillItems(), quickHackViewBase.CanRespondToPlayerInput);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -332,6 +332,11 @@ public abstract class QuickHackViewBase : UiTickViewBase, IUiProhibitRefreshData
 	}
 
 	protected abstract void RefreshInput(bool enable);
+
+	protected virtual bool CanRespondToPlayerInput()
+	{
+		return true;
+	}
 
 	protected abstract int GetUiComponentType(EQuickHackUiType uiType);
 

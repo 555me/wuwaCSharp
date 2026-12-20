@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIDropdownComponent")]
-[UnrealStructLayout(1296, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1296)]
+[UnrealStructLayout(1304, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1304)]
 public class UUIDropdownComponent : UUISelectableComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIDropdownComponent";

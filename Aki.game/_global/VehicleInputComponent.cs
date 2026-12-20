@@ -926,8 +926,12 @@ public class VehicleInputComponent : EntityComponent, IInputHandler, IStaticVari
 
 	public virtual void ExecuteInputCommand(InputCommand inputCommand, string context)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		SInputCommand command = inputCommand.Command;
+		ExecuteInputCommandInternal(inputCommand.Command, context);
+	}
+
+	protected virtual void ExecuteInputCommandInternal(SInputCommand command, string context)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		switch (TEnumAsByte<ECommandType>.op_Implicit(command.CommandType))
 		{
 		case 4:
@@ -942,6 +946,19 @@ public class VehicleInputComponent : EntityComponent, IInputHandler, IStaticVari
 		case 3:
 			break;
 		}
+	}
+
+	public void ExecuteInputCommandDirectly(SInputCommand inputCommand, string context)
+	{
+		if (IsAllowExecuteDirectly(inputCommand))
+		{
+			ExecuteInputCommandInternal(inputCommand, context);
+		}
+	}
+
+	protected bool IsAllowExecuteDirectly(SInputCommand command)
+	{
+		return false;
 	}
 
 	protected virtual void ExecuteJump(SInputCommand command)

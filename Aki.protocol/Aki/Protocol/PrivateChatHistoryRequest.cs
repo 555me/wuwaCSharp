@@ -11,11 +11,11 @@ public sealed class PrivateChatHistoryRequest : IMessage<PrivateChatHistoryReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetUIDFieldNumber = 10;
+	public const int TargetUIDFieldNumber = 4;
 
 	private int targetUID_;
 
-	public const int StartIndexFieldNumber = 9;
+	public const int StartIndexFieldNumber = 13;
 
 	private int startIndex_;
 
@@ -151,15 +151,15 @@ public sealed class PrivateChatHistoryRequest : IMessage<PrivateChatHistoryReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (StartIndex != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(StartIndex);
-		}
 		if (TargetUID != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(TargetUID);
+		}
+		if (StartIndex != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(StartIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PrivateChatHistoryRequest : IMessage<PrivateChatHistoryReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				StartIndex = input.ReadInt32();
-				break;
-			case 80u:
+			case 32u:
 				TargetUID = input.ReadInt32();
+				break;
+			case 104u:
+				StartIndex = input.ReadInt32();
 				break;
 			}
 		}

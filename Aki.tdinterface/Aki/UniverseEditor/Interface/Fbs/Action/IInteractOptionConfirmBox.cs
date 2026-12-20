@@ -21,11 +21,6 @@ public struct IInteractOptionConfirmBox : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInteractOptionConfirmBox GetRootAsIInteractOptionConfirmBox(ByteBuffer _bb)
 	{
 		return GetRootAsIInteractOptionConfirmBox(_bb, default);
@@ -72,74 +67,5 @@ public struct IInteractOptionConfirmBox : IFlatbufferObject
 	public IHonamiStoryEvacuateConfirmBox TypeAsIHonamiStoryEvacuateConfirmBox()
 	{
 		return this.Type<IHonamiStoryEvacuateConfirmBox>().Value;
-	}
-
-	public static Offset<IInteractOptionConfirmBox> CreateIInteractOptionConfirmBox(FlatBufferBuilder builder, TInteractOptionConfirmBoxOption Type_type = TInteractOptionConfirmBoxOption.NONE, int TypeOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddType(builder, TypeOffset);
-		AddTypeType(builder, Type_type);
-		return EndIInteractOptionConfirmBox(builder);
-	}
-
-	public static void StartIInteractOptionConfirmBox(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddTypeType(FlatBufferBuilder builder, TInteractOptionConfirmBoxOption typeType)
-	{
-		builder.AddByte(0, (byte)typeType, (byte)0);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, int typeOffset)
-	{
-		builder.AddOffset(1, typeOffset, 0);
-	}
-
-	public static Offset<IInteractOptionConfirmBox> EndIInteractOptionConfirmBox(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInteractOptionConfirmBox>(builder.EndTable());
-	}
-
-	public IInteractOptionConfirmBoxT UnPack()
-	{
-		IInteractOptionConfirmBoxT interactOptionConfirmBoxT = new IInteractOptionConfirmBoxT();
-		UnPackTo(interactOptionConfirmBoxT);
-		return interactOptionConfirmBoxT;
-	}
-
-	public void UnPackTo(IInteractOptionConfirmBoxT _o)
-	{
-		_o.Type = new TInteractOptionConfirmBoxOptionUnion();
-		_o.Type.Type = TypeType;
-		switch (TypeType)
-		{
-		case TInteractOptionConfirmBoxOption.ICommonConfirmBox:
-			_o.Type.Value = (this.Type<ICommonConfirmBox>().HasValue ? this.Type<ICommonConfirmBox>().Value.UnPack() : null);
-			break;
-		case TInteractOptionConfirmBoxOption.IHonamiStoryCorruptedChestConfirmBox:
-			_o.Type.Value = (this.Type<IHonamiStoryCorruptedChestConfirmBox>().HasValue ? this.Type<IHonamiStoryCorruptedChestConfirmBox>().Value.UnPack() : null);
-			break;
-		case TInteractOptionConfirmBoxOption.IHonamiStoryEvacuateConfirmBox:
-			_o.Type.Value = (this.Type<IHonamiStoryEvacuateConfirmBox>().HasValue ? this.Type<IHonamiStoryEvacuateConfirmBox>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IInteractOptionConfirmBox> Pack(FlatBufferBuilder builder, IInteractOptionConfirmBoxT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TInteractOptionConfirmBoxOption type_type = ((_o.Type != null) ? _o.Type.Type : TInteractOptionConfirmBoxOption.NONE);
-		int typeOffset = ((_o.Type != null) ? TInteractOptionConfirmBoxOptionUnion.Pack(builder, _o.Type) : 0);
-		return CreateIInteractOptionConfirmBox(builder, type_type, typeOffset);
 	}
 }

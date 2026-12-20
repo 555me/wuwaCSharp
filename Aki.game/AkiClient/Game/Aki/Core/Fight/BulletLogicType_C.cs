@@ -50,8 +50,6 @@ public class BulletLogicType_C : UPrimaryDataAsset, IUnrealUObject, IUnrealObjec
 
 	private FGameplayTagContainer? _预设标签;
 
-	internal static int __PropertyOffset_只碰撞胶囊体;
-
 	internal static int __PropertyOffset_忽略水体;
 
 	internal static int __PropertyOffset_冰冻时销毁;
@@ -258,18 +256,6 @@ public class BulletLogicType_C : UPrimaryDataAsset, IUnrealUObject, IUnrealObjec
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 			UnrealReflectionUtils.CopyNativeStruct(FGameplayTagContainer.StaticStruct(), ((UnrealObject)this).NativePtr + __PropertyOffset_预设标签, ((UnrealObject)value).NativePtr, 1, false);
-		}
-	}
-
-	public unsafe string 只碰撞胶囊体
-	{
-		get
-		{
-			return FString.ToString((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_只碰撞胶囊体));
-		}
-		set
-		{
-			FString.CopyFrom((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_只碰撞胶囊体), value);
 		}
 	}
 

@@ -30,7 +30,7 @@ public class LevelEventSetDataLayerTransition : LevelEventBase
 		string[] array = pathName.Split('.');
 		if (array.Length < 3)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[SetDataLayerTransition]actor路径错误", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[SetDataLayerTransition]actor路径错误", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
 			return;
 		}
 		string text = array[1] + "." + array[2];
@@ -49,18 +49,18 @@ public class LevelEventSetDataLayerTransition : LevelEventBase
 		AActor actor = ((UKuroActorSubsystem)((subsystem is UKuroActorSubsystem) ? subsystem : null)).GetActor(value);
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)119, (ELogAuthor)40, "[SetDataLayerTransition]目标actor尚不存在", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)40, "[SetDataLayerTransition]目标actor尚不存在", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
 			return;
 		}
 		if (!(actor is BP_TsTransitionWorldPartitionTriggerVolumeWrapper_C bP_TsTransitionWorldPartitionTriggerVolumeWrapper_C))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[SetDataLayerTransition]目标actor不是BP_TsTransitionWorldPartitionTriggerVolumeWrapper_C", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[SetDataLayerTransition]目标actor不是BP_TsTransitionWorldPartitionTriggerVolumeWrapper_C", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
 			return;
 		}
 		TsTransitionWorldPartitionTriggerVolume targetVolume = bP_TsTransitionWorldPartitionTriggerVolumeWrapper_C.TargetVolume;
 		if (targetVolume == null || !((UnrealObject)targetVolume).IsValid())
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[SetDataLayerTransition]目标volume尚不存在", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[SetDataLayerTransition]目标volume尚不存在", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
 		}
 		else if (targetVolume != null)
 		{
@@ -72,7 +72,7 @@ public class LevelEventSetDataLayerTransition : LevelEventBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[SetDataLayerTransition]目标volume不是TsTransitionWorldPartitionTriggerVolume", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[SetDataLayerTransition]目标volume不是TsTransitionWorldPartitionTriggerVolume", new ReadOnlySpan<(string, object)>(("RefPath", (object)pathName)));
 		}
 	}
 }

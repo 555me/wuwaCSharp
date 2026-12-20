@@ -13,21 +13,21 @@ public sealed class AreaTerminalInfoNotify : IMessage<AreaTerminalInfoNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PinIdsFieldNumber = 11;
+	public const int PinIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_pinIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_pinIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> pinIds_ = new RepeatedField<int>();
 
-	public const int AreaTerminalFuncConditionInfosFieldNumber = 7;
+	public const int AreaTerminalFuncConditionInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<AreaTerminalFuncConditionInfo> _repeated_areaTerminalFuncConditionInfos_codec = FieldCodec.ForMessage<AreaTerminalFuncConditionInfo>(58u, AreaTerminalFuncConditionInfo.Parser);
+	private static readonly FieldCodec<AreaTerminalFuncConditionInfo> _repeated_areaTerminalFuncConditionInfos_codec = FieldCodec.ForMessage<AreaTerminalFuncConditionInfo>(18u, AreaTerminalFuncConditionInfo.Parser);
 
 	private readonly RepeatedField<AreaTerminalFuncConditionInfo> areaTerminalFuncConditionInfos_ = new RepeatedField<AreaTerminalFuncConditionInfo>();
 
-	public const int AreaMapGroupFieldNumber = 15;
+	public const int AreaMapGroupFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_areaMapGroup_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_areaMapGroup_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> areaMapGroup_ = new RepeatedField<int>();
 
@@ -148,8 +148,8 @@ public sealed class AreaTerminalInfoNotify : IMessage<AreaTerminalInfoNotify>, I
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		areaTerminalFuncConditionInfos_.WriteTo(ref output, _repeated_areaTerminalFuncConditionInfos_codec);
-		pinIds_.WriteTo(ref output, _repeated_pinIds_codec);
 		areaMapGroup_.WriteTo(ref output, _repeated_areaMapGroup_codec);
+		pinIds_.WriteTo(ref output, _repeated_pinIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -203,16 +203,16 @@ public sealed class AreaTerminalInfoNotify : IMessage<AreaTerminalInfoNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 18u:
 				areaTerminalFuncConditionInfos_.AddEntriesFrom(ref input, _repeated_areaTerminalFuncConditionInfos_codec);
 				break;
-			case 88u:
-			case 90u:
-				pinIds_.AddEntriesFrom(ref input, _repeated_pinIds_codec);
-				break;
-			case 120u:
-			case 122u:
+			case 56u:
+			case 58u:
 				areaMapGroup_.AddEntriesFrom(ref input, _repeated_areaMapGroup_codec);
+				break;
+			case 112u:
+			case 114u:
+				pinIds_.AddEntriesFrom(ref input, _repeated_pinIds_codec);
 				break;
 			}
 		}

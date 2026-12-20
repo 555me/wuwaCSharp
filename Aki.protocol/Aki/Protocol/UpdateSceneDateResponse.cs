@@ -11,11 +11,11 @@ public sealed class UpdateSceneDateResponse : IMessage<UpdateSceneDateResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int CurrDateFieldNumber = 11;
+	public const int CurrDateFieldNumber = 15;
 
 	private uint currDate_;
 
@@ -151,15 +151,15 @@ public sealed class UpdateSceneDateResponse : IMessage<UpdateSceneDateResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CurrDate != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteUInt32(CurrDate);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (CurrDate != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteUInt32(CurrDate);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class UpdateSceneDateResponse : IMessage<UpdateSceneDateResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				CurrDate = input.ReadUInt32();
-				break;
-			case 96u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 120u:
+				CurrDate = input.ReadUInt32();
 				break;
 			}
 		}

@@ -13,37 +13,37 @@ public sealed class RoguelikeInfoNotify : IMessage<RoguelikeInfoNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleEntryFieldNumber = 3;
+	public const int RoleEntryFieldNumber = 12;
 
 	private RogueGainEntry roleEntry_;
 
-	public const int PhantomEntryFieldNumber = 14;
+	public const int PhantomEntryFieldNumber = 8;
 
 	private RogueGainEntry phantomEntry_;
 
-	public const int BuffEntryListFieldNumber = 7;
+	public const int BuffEntryListFieldNumber = 11;
 
-	private static readonly FieldCodec<RogueGainEntry> _repeated_buffEntryList_codec = FieldCodec.ForMessage<RogueGainEntry>(58u, RogueGainEntry.Parser);
+	private static readonly FieldCodec<RogueGainEntry> _repeated_buffEntryList_codec = FieldCodec.ForMessage<RogueGainEntry>(90u, RogueGainEntry.Parser);
 
 	private readonly RepeatedField<RogueGainEntry> buffEntryList_ = new RepeatedField<RogueGainEntry>();
 
-	public const int ElementDictFieldNumber = 12;
+	public const int ElementDictFieldNumber = 7;
 
-	private static readonly Codec<int, int> _map_elementDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
+	private static readonly Codec<int, int> _map_elementDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 58u);
 
 	private readonly MapField<int, int> elementDict_ = new MapField<int, int>();
 
-	public const int MiraclecreationListFieldNumber = 1;
+	public const int MiraclecreationListFieldNumber = 5;
 
-	private static readonly FieldCodec<RogueGainEntry> _repeated_miraclecreationList_codec = FieldCodec.ForMessage<RogueGainEntry>(10u, RogueGainEntry.Parser);
+	private static readonly FieldCodec<RogueGainEntry> _repeated_miraclecreationList_codec = FieldCodec.ForMessage<RogueGainEntry>(42u, RogueGainEntry.Parser);
 
 	private readonly RepeatedField<RogueGainEntry> miraclecreationList_ = new RepeatedField<RogueGainEntry>();
 
-	public const int RoguelikeInstInfoFieldNumber = 13;
+	public const int RoguelikeInstInfoFieldNumber = 2;
 
 	private RoguelikeInstInfo roguelikeInstInfo_;
 
-	public const int ModeTypeFieldNumber = 10;
+	public const int ModeTypeFieldNumber = 9;
 
 	private RogueChallengeModeType modeType_;
 
@@ -255,28 +255,28 @@ public sealed class RoguelikeInfoNotify : IMessage<RoguelikeInfoNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		miraclecreationList_.WriteTo(ref output, _repeated_miraclecreationList_codec);
-		if (roleEntry_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)RoleEntry);
-		}
-		buffEntryList_.WriteTo(ref output, _repeated_buffEntryList_codec);
-		if (ModeType != RogueChallengeModeType.None)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteEnum((int)ModeType);
-		}
-		elementDict_.WriteTo(ref output, _map_elementDict_codec);
 		if (roguelikeInstInfo_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)RoguelikeInstInfo);
 		}
+		miraclecreationList_.WriteTo(ref output, _repeated_miraclecreationList_codec);
+		elementDict_.WriteTo(ref output, _map_elementDict_codec);
 		if (phantomEntry_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)PhantomEntry);
+		}
+		if (ModeType != RogueChallengeModeType.None)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)ModeType);
+		}
+		buffEntryList_.WriteTo(ref output, _repeated_buffEntryList_codec);
+		if (roleEntry_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)RoleEntry);
 		}
 		if (_unknownFields != null)
 		{
@@ -376,38 +376,38 @@ public sealed class RoguelikeInfoNotify : IMessage<RoguelikeInfoNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				miraclecreationList_.AddEntriesFrom(ref input, _repeated_miraclecreationList_codec);
-				break;
-			case 26u:
-				if (roleEntry_ == null)
-				{
-					RoleEntry = new RogueGainEntry();
-				}
-				input.ReadMessage((IMessage)(object)RoleEntry);
-				break;
-			case 58u:
-				buffEntryList_.AddEntriesFrom(ref input, _repeated_buffEntryList_codec);
-				break;
-			case 80u:
-				ModeType = (RogueChallengeModeType)input.ReadEnum();
-				break;
-			case 98u:
-				elementDict_.AddEntriesFrom(ref input, _map_elementDict_codec);
-				break;
-			case 106u:
+			case 18u:
 				if (roguelikeInstInfo_ == null)
 				{
 					RoguelikeInstInfo = new RoguelikeInstInfo();
 				}
 				input.ReadMessage((IMessage)(object)RoguelikeInstInfo);
 				break;
-			case 114u:
+			case 42u:
+				miraclecreationList_.AddEntriesFrom(ref input, _repeated_miraclecreationList_codec);
+				break;
+			case 58u:
+				elementDict_.AddEntriesFrom(ref input, _map_elementDict_codec);
+				break;
+			case 66u:
 				if (phantomEntry_ == null)
 				{
 					PhantomEntry = new RogueGainEntry();
 				}
 				input.ReadMessage((IMessage)(object)PhantomEntry);
+				break;
+			case 72u:
+				ModeType = (RogueChallengeModeType)input.ReadEnum();
+				break;
+			case 90u:
+				buffEntryList_.AddEntriesFrom(ref input, _repeated_buffEntryList_codec);
+				break;
+			case 98u:
+				if (roleEntry_ == null)
+				{
+					RoleEntry = new RogueGainEntry();
+				}
+				input.ReadMessage((IMessage)(object)RoleEntry);
 				break;
 			}
 		}

@@ -25,7 +25,7 @@ public class CheckKeyInputCondition : BaseCheckCondition
 		}
 		if (!ComboTeachingDefine.inputActionMap.TryGetValue(checkKeyCondition.ActionKey, out string value))
 		{
-			Log.Instance.Error((ELogModule)198, (ELogAuthor)78, "未找到按键条件", new ReadOnlySpan<(string, object)>(("ActionKey", (object)checkKeyCondition.ActionKey)));
+			Log.Instance.Error((ELogModule)201, (ELogAuthor)78, "未找到按键条件", new ReadOnlySpan<(string, object)>(("ActionKey", (object)checkKeyCondition.ActionKey)));
 			return false;
 		}
 		return ParamsArray[0] == value;
@@ -50,7 +50,7 @@ public class CheckKeyInputCondition : BaseCheckCondition
 		}
 		if (!ComboTeachingDefine.inputActionMap.TryGetValue(checkKeyCondition.ActionKey, out string value))
 		{
-			Log.Instance.Error((ELogModule)198, (ELogAuthor)78, "未找到按键条件", new ReadOnlySpan<(string, object)>(("ActionKey", (object)checkKeyCondition.ActionKey)));
+			Log.Instance.Error((ELogModule)201, (ELogAuthor)78, "未找到按键条件", new ReadOnlySpan<(string, object)>(("ActionKey", (object)checkKeyCondition.ActionKey)));
 			return false;
 		}
 		return value == node.ActionInfo;

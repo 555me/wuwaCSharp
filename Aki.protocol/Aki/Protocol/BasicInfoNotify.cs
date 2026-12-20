@@ -13,25 +13,25 @@ public sealed class BasicInfoNotify : IMessage<BasicInfoNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 4;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
-	public const int AttributesFieldNumber = 9;
+	public const int AttributesFieldNumber = 13;
 
-	private static readonly FieldCodec<PlayerAttr> _repeated_attributes_codec = FieldCodec.ForMessage<PlayerAttr>(74u, PlayerAttr.Parser);
+	private static readonly FieldCodec<PlayerAttr> _repeated_attributes_codec = FieldCodec.ForMessage<PlayerAttr>(106u, PlayerAttr.Parser);
 
 	private readonly RepeatedField<PlayerAttr> attributes_ = new RepeatedField<PlayerAttr>();
 
-	public const int MingSuGenInfosFieldNumber = 15;
+	public const int MingSuGenInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<MingSuGenInfo> _repeated_mingSuGenInfos_codec = FieldCodec.ForMessage<MingSuGenInfo>(122u, MingSuGenInfo.Parser);
+	private static readonly FieldCodec<MingSuGenInfo> _repeated_mingSuGenInfos_codec = FieldCodec.ForMessage<MingSuGenInfo>(34u, MingSuGenInfo.Parser);
 
 	private readonly RepeatedField<MingSuGenInfo> mingSuGenInfos_ = new RepeatedField<MingSuGenInfo>();
 
-	public const int DragonPoolInfosFieldNumber = 6;
+	public const int DragonPoolInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<DragonPoolInfo> _repeated_dragonPoolInfos_codec = FieldCodec.ForMessage<DragonPoolInfo>(50u, DragonPoolInfo.Parser);
+	private static readonly FieldCodec<DragonPoolInfo> _repeated_dragonPoolInfos_codec = FieldCodec.ForMessage<DragonPoolInfo>(122u, DragonPoolInfo.Parser);
 
 	private readonly RepeatedField<DragonPoolInfo> dragonPoolInfos_ = new RepeatedField<DragonPoolInfo>();
 
@@ -41,41 +41,41 @@ public sealed class BasicInfoNotify : IMessage<BasicInfoNotify>, IMessage, IEqua
 
 	private readonly RepeatedField<RoleShowEntry> roleShowList_ = new RepeatedField<RoleShowEntry>();
 
-	public const int CurCardIdFieldNumber = 2;
+	public const int CurCardIdFieldNumber = 12;
 
 	private int curCardId_;
 
-	public const int BirthdayFieldNumber = 7;
+	public const int BirthdayFieldNumber = 1;
 
 	private int birthday_;
 
-	public const int CardUnlockListFieldNumber = 8;
+	public const int CardUnlockListFieldNumber = 14;
 
-	private static readonly FieldCodec<CardShowEntry> _repeated_cardUnlockList_codec = FieldCodec.ForMessage<CardShowEntry>(66u, CardShowEntry.Parser);
+	private static readonly FieldCodec<CardShowEntry> _repeated_cardUnlockList_codec = FieldCodec.ForMessage<CardShowEntry>(114u, CardShowEntry.Parser);
 
 	private readonly RepeatedField<CardShowEntry> cardUnlockList_ = new RepeatedField<CardShowEntry>();
 
-	public const int RandomSeedFieldNumber = 12;
+	public const int RandomSeedFieldNumber = 2;
 
 	private int randomSeed_;
 
-	public const int DisplayBirthDayFieldNumber = 1;
+	public const int DisplayBirthDayFieldNumber = 5;
 
 	private bool displayBirthDay_;
 
-	public const int LastModifyNameTimeFieldNumber = 10;
+	public const int LastModifyNameTimeFieldNumber = 8;
 
 	private long lastModifyNameTime_;
 
-	public const int ModifyNameFieldNumber = 14;
+	public const int ModifyNameFieldNumber = 10;
 
 	private string modifyName_ = "";
 
-	public const int BusinessComplianceFieldNumber = 5;
+	public const int BusinessComplianceFieldNumber = 6;
 
 	private bool businessCompliance_;
 
-	public const int NewbieGuideV2FieldNumber = 13;
+	public const int NewbieGuideV2FieldNumber = 9;
 
 	private bool newbieGuideV2_;
 
@@ -422,56 +422,56 @@ public sealed class BasicInfoNotify : IMessage<BasicInfoNotify>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DisplayBirthDay)
+		if (Birthday != 0)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteBool(DisplayBirthDay);
+			output.WriteInt32(Birthday);
 		}
-		if (CurCardId != 0)
+		if (RandomSeed != 0)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt32(CurCardId);
+			output.WriteInt32(RandomSeed);
 		}
-		if (Id != 0)
+		mingSuGenInfos_.WriteTo(ref output, _repeated_mingSuGenInfos_codec);
+		if (DisplayBirthDay)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Id);
+			output.WriteRawTag((byte)40);
+			output.WriteBool(DisplayBirthDay);
 		}
 		if (BusinessCompliance)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(BusinessCompliance);
 		}
-		dragonPoolInfos_.WriteTo(ref output, _repeated_dragonPoolInfos_codec);
-		if (Birthday != 0)
+		if (Id != 0)
 		{
 			output.WriteRawTag((byte)56);
-			output.WriteInt32(Birthday);
+			output.WriteInt32(Id);
 		}
-		cardUnlockList_.WriteTo(ref output, _repeated_cardUnlockList_codec);
-		attributes_.WriteTo(ref output, _repeated_attributes_codec);
 		if (LastModifyNameTime != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(LastModifyNameTime);
-		}
-		roleShowList_.WriteTo(ref output, _repeated_roleShowList_codec);
-		if (RandomSeed != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(RandomSeed);
 		}
 		if (NewbieGuideV2)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(NewbieGuideV2);
 		}
 		if (ModifyName.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)82);
 			output.WriteString(ModifyName);
 		}
-		mingSuGenInfos_.WriteTo(ref output, _repeated_mingSuGenInfos_codec);
+		roleShowList_.WriteTo(ref output, _repeated_roleShowList_codec);
+		if (CurCardId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(CurCardId);
+		}
+		attributes_.WriteTo(ref output, _repeated_attributes_codec);
+		cardUnlockList_.WriteTo(ref output, _repeated_cardUnlockList_codec);
+		dragonPoolInfos_.WriteTo(ref output, _repeated_dragonPoolInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -602,46 +602,46 @@ public sealed class BasicInfoNotify : IMessage<BasicInfoNotify>, IMessage, IEqua
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				DisplayBirthDay = input.ReadBool();
-				break;
-			case 16u:
-				CurCardId = input.ReadInt32();
-				break;
-			case 32u:
-				Id = input.ReadInt32();
-				break;
-			case 40u:
-				BusinessCompliance = input.ReadBool();
-				break;
-			case 50u:
-				dragonPoolInfos_.AddEntriesFrom(ref input, _repeated_dragonPoolInfos_codec);
-				break;
-			case 56u:
 				Birthday = input.ReadInt32();
 				break;
-			case 66u:
-				cardUnlockList_.AddEntriesFrom(ref input, _repeated_cardUnlockList_codec);
+			case 16u:
+				RandomSeed = input.ReadInt32();
 				break;
-			case 74u:
-				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
+			case 34u:
+				mingSuGenInfos_.AddEntriesFrom(ref input, _repeated_mingSuGenInfos_codec);
 				break;
-			case 80u:
+			case 40u:
+				DisplayBirthDay = input.ReadBool();
+				break;
+			case 48u:
+				BusinessCompliance = input.ReadBool();
+				break;
+			case 56u:
+				Id = input.ReadInt32();
+				break;
+			case 64u:
 				LastModifyNameTime = input.ReadInt64();
+				break;
+			case 72u:
+				NewbieGuideV2 = input.ReadBool();
+				break;
+			case 82u:
+				ModifyName = input.ReadString();
 				break;
 			case 90u:
 				roleShowList_.AddEntriesFrom(ref input, _repeated_roleShowList_codec);
 				break;
 			case 96u:
-				RandomSeed = input.ReadInt32();
+				CurCardId = input.ReadInt32();
 				break;
-			case 104u:
-				NewbieGuideV2 = input.ReadBool();
+			case 106u:
+				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
 				break;
 			case 114u:
-				ModifyName = input.ReadString();
+				cardUnlockList_.AddEntriesFrom(ref input, _repeated_cardUnlockList_codec);
 				break;
 			case 122u:
-				mingSuGenInfos_.AddEntriesFrom(ref input, _repeated_mingSuGenInfos_codec);
+				dragonPoolInfos_.AddEntriesFrom(ref input, _repeated_dragonPoolInfos_codec);
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class DeletePhantomEquipGroupRequest : IMessage<DeletePhantomEquip
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 7;
+	public const int IndexFieldNumber = 4;
 
 	private int index_;
 
-	public const int RoleIdFieldNumber = 6;
+	public const int RoleIdFieldNumber = 2;
 
 	private int roleId_;
 
@@ -153,12 +153,12 @@ public sealed class DeletePhantomEquipGroupRequest : IMessage<DeletePhantomEquip
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RoleId);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class DeletePhantomEquipGroupRequest : IMessage<DeletePhantomEquip
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 16u:
 				RoleId = input.ReadInt32();
 				break;
-			case 56u:
+			case 32u:
 				Index = input.ReadInt32();
 				break;
 			}

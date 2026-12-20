@@ -21,11 +21,6 @@ public struct IEnableFunction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnableFunction GetRootAsIEnableFunction(ByteBuffer _bb)
 	{
 		return GetRootAsIEnableFunction(_bb, default);
@@ -47,53 +42,5 @@ public struct IEnableFunction : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnableFunction> CreateIEnableFunction(FlatBufferBuilder builder, EEnableFunctionType Type = EEnableFunctionType.TeleportDungeon)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIEnableFunction(builder);
-	}
-
-	public static void StartIEnableFunction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEnableFunctionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IEnableFunction> EndIEnableFunction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnableFunction>(builder.EndTable());
-	}
-
-	public IEnableFunctionT UnPack()
-	{
-		IEnableFunctionT enableFunctionT = new IEnableFunctionT();
-		UnPackTo(enableFunctionT);
-		return enableFunctionT;
-	}
-
-	public void UnPackTo(IEnableFunctionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IEnableFunction> Pack(FlatBufferBuilder builder, IEnableFunctionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEnableFunction(builder, _o.Type);
 	}
 }

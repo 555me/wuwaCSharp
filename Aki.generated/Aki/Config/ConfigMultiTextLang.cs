@@ -26,7 +26,7 @@ public class ConfigMultiTextLang : IQueryLocalText, IConfigQuery, IStaticVariabl
 
 	static ConfigMultiTextLang()
 	{
-		SUB_DB_NAMES = new string[1] { "lang_multi_text_1sthalf.db" };
+		SUB_DB_NAMES = new string[2] { "lang_multi_text_1sthalf.db", "lang_multi_text_2ndhalf.db" };
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
 

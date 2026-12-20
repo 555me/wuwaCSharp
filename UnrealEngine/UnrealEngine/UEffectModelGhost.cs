@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGameplay.EffectModelGhost")]
-[UnrealStructLayout(472, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 472)]
+[UnrealStructLayout(496, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 496)]
 public class UEffectModelGhost : UEffectModelBase, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroGameplay.EffectModelGhost";

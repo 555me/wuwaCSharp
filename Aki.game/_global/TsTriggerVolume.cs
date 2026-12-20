@@ -767,7 +767,7 @@ public class TsTriggerVolume : AKuroEffectActor, IUnrealUObject, IUnrealObject
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 		if (otherActor == RoleTriggerController.Instance.GetMyRoleTrigger())
 		{
-			Log.Instance.Info((ELogModule)134, (ELogAuthor)7, "[AreaController.EnterOverlap_TstriggerVolume] 进入区域", new ReadOnlySpan<(string, object)>(("EnterArea", (object)AreaId)));
+			Log.Instance.Info((ELogModule)137, (ELogAuthor)7, "[AreaController.EnterOverlap_TstriggerVolume] 进入区域", new ReadOnlySpan<(string, object)>(("EnterArea", (object)AreaId)));
 			AreaController instance = AreaController.Instance;
 			Nullable areaInfo = AreaModel.Instance.AreaInfo;
 			int? preAreaId;
@@ -788,7 +788,7 @@ public class TsTriggerVolume : AKuroEffectActor, IUnrealUObject, IUnrealObject
 	{
 		if (otherActor == RoleTriggerController.Instance.GetMyRoleTrigger())
 		{
-			Log.Instance.Info((ELogModule)134, (ELogAuthor)7, "[AreaController.EndOverlap_TstriggerVolume] 离开区域", new ReadOnlySpan<(string, object)>(("LeaveArea", (object)AreaId)));
+			Log.Instance.Info((ELogModule)137, (ELogAuthor)7, "[AreaController.EndOverlap_TstriggerVolume] 离开区域", new ReadOnlySpan<(string, object)>(("LeaveArea", (object)AreaId)));
 			AreaController.Instance.EndOverlap(AreaId);
 		}
 	}

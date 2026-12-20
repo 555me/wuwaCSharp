@@ -11,7 +11,7 @@ public sealed class ExploreActivityTaskRewardRequest : IMessage<ExploreActivityT
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 8;
+	public const int TaskIdFieldNumber = 15;
 
 	private int taskId_;
 
@@ -126,7 +126,7 @@ public sealed class ExploreActivityTaskRewardRequest : IMessage<ExploreActivityT
 	{
 		if (TaskId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(TaskId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ExploreActivityTaskRewardRequest : IMessage<ExploreActivityT
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

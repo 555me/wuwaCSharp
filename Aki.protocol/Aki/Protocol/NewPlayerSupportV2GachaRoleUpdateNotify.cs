@@ -13,13 +13,13 @@ public sealed class NewPlayerSupportV2GachaRoleUpdateNotify : IMessage<NewPlayer
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
-	public const int DeduplicateGachaRoleIdsFieldNumber = 10;
+	public const int DeduplicateGachaRoleIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_deduplicateGachaRoleIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_deduplicateGachaRoleIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> deduplicateGachaRoleIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class NewPlayerSupportV2GachaRoleUpdateNotify : IMessage<NewPlayer
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		deduplicateGachaRoleIds_.WriteTo(ref output, _repeated_deduplicateGachaRoleIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActivityId);
 		}
+		deduplicateGachaRoleIds_.WriteTo(ref output, _repeated_deduplicateGachaRoleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class NewPlayerSupportV2GachaRoleUpdateNotify : IMessage<NewPlayer
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-			case 82u:
-				deduplicateGachaRoleIds_.AddEntriesFrom(ref input, _repeated_deduplicateGachaRoleIds_codec);
-				break;
-			case 104u:
+			case 16u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 112u:
+			case 114u:
+				deduplicateGachaRoleIds_.AddEntriesFrom(ref input, _repeated_deduplicateGachaRoleIds_codec);
 				break;
 			}
 		}

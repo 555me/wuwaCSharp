@@ -388,7 +388,7 @@ public class PhantomArenaRoleSelectTabView : PhantomArenaChildViewBase
 		Dictionary<int, int> dictionary = value.DropPreview();
 		if (dictionary.Count > 1)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "奖励物品数量大于1，请检查配置", new ReadOnlySpan<(string, object)>(("cardRoleConfig", (object)cardRoleId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "奖励物品数量大于1，请检查配置", new ReadOnlySpan<(string, object)>(("cardRoleConfig", (object)cardRoleId)));
 		}
 		using Dictionary<int, int>.Enumerator enumerator = dictionary.GetEnumerator();
 		if (enumerator.MoveNext())
@@ -432,7 +432,7 @@ public class PhantomArenaRoleSelectTabView : PhantomArenaChildViewBase
 			}
 			if (list.Count != SkillItemDataList.Count || list2.Count != SkillItemDataList.Count)
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "技能名称、技能描述数量不一致，请检查配置", new ReadOnlySpan<(string, object)>(("cardRoleConfig", (object)selectedCardRoleId)));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "技能名称、技能描述数量不一致，请检查配置", new ReadOnlySpan<(string, object)>(("cardRoleConfig", (object)selectedCardRoleId)));
 				return;
 			}
 			LguiUtil.Instance.SetLocalTextNew(GetText(6), list[SelectedSkillIndex]);

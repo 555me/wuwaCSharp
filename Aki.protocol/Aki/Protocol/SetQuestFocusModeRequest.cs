@@ -11,7 +11,7 @@ public sealed class SetQuestFocusModeRequest : IMessage<SetQuestFocusModeRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 13;
+	public const int QuestIdFieldNumber = 1;
 
 	private int questId_;
 
@@ -126,7 +126,7 @@ public sealed class SetQuestFocusModeRequest : IMessage<SetQuestFocusModeRequest
 	{
 		if (QuestId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(QuestId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SetQuestFocusModeRequest : IMessage<SetQuestFocusModeRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

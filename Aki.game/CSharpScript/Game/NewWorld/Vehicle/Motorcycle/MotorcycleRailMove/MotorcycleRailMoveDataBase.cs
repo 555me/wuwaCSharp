@@ -17,7 +17,7 @@ public abstract class MotorcycleRailMoveDataBase(EMotorcycleRailMoveDataType typ
 
 	public bool Enter(MotorcycleRailMoveDataBase? lastRailMoveData)
 	{
-		Log.Instance.Info((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveData] MotorcycleRailMoveData.Enter", new ReadOnlySpan<(string, object)>(("Type", (object)Type)));
+		Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveData] MotorcycleRailMoveData.Enter", new ReadOnlySpan<(string, object)>(("Type", (object)Type)));
 		return OnEnter(lastRailMoveData);
 	}
 
@@ -28,7 +28,7 @@ public abstract class MotorcycleRailMoveDataBase(EMotorcycleRailMoveDataType typ
 
 	public void Exit()
 	{
-		Log.Instance.Info((ELogModule)314, (ELogAuthor)40, "[MotorcycleRailMoveData] MotorcycleRailMoveData.Exit", new ReadOnlySpan<(string, object)>(("Type", (object)Type)));
+		Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "[MotorcycleRailMoveData] MotorcycleRailMoveData.Exit", new ReadOnlySpan<(string, object)>(("Type", (object)Type)));
 		OnExit();
 	}
 

@@ -47,11 +47,6 @@ public struct IVehicleEnterPathMove : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleEnterPathMove GetRootAsIVehicleEnterPathMove(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleEnterPathMove(_bb, default);
@@ -90,6 +85,11 @@ public struct IVehicleEnterPathMove : IFlatbufferObject
 		return this.Pattern<IAirPassageMove>().Value;
 	}
 
+	public IDivingPassageMove PatternAsIDivingPassageMove()
+	{
+		return this.Pattern<IDivingPassageMove>().Value;
+	}
+
 	public IMechaAirPassageMove PatternAsIMechaAirPassageMove()
 	{
 		return this.Pattern<IMechaAirPassageMove>().Value;
@@ -118,108 +118,5 @@ public struct IVehicleEnterPathMove : IFlatbufferObject
 	public ISlideTrackMove PatternAsISlideTrackMove()
 	{
 		return this.Pattern<ISlideTrackMove>().Value;
-	}
-
-	public static Offset<IVehicleEnterPathMove> CreateIVehicleEnterPathMove(FlatBufferBuilder builder, EVehicleControlType Type = EVehicleControlType.EnterPathMoving, Offset<IVehicleCruisingParams> ControlParamsOffset = default(Offset<IVehicleCruisingParams>), TSplineMovePattern Pattern_type = TSplineMovePattern.NONE, int PatternOffset = 0)
-	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddPattern(builder, PatternOffset);
-		AddControlParams(builder, ControlParamsOffset);
-		AddPatternType(builder, Pattern_type);
-		AddType(builder, Type);
-		return EndIVehicleEnterPathMove(builder);
-	}
-
-	public static void StartIVehicleEnterPathMove(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleControlType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddControlParams(FlatBufferBuilder builder, Offset<IVehicleCruisingParams> controlParamsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, controlParamsOffset.Value, 0);
-	}
-
-	public static void AddPatternType(FlatBufferBuilder builder, TSplineMovePattern patternType)
-	{
-		builder.AddByte(2, (byte)patternType, (byte)0);
-	}
-
-	public static void AddPattern(FlatBufferBuilder builder, int patternOffset)
-	{
-		builder.AddOffset(3, patternOffset, 0);
-	}
-
-	public static Offset<IVehicleEnterPathMove> EndIVehicleEnterPathMove(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleEnterPathMove>(builder.EndTable());
-	}
-
-	public IVehicleEnterPathMoveT UnPack()
-	{
-		IVehicleEnterPathMoveT vehicleEnterPathMoveT = new IVehicleEnterPathMoveT();
-		UnPackTo(vehicleEnterPathMoveT);
-		return vehicleEnterPathMoveT;
-	}
-
-	public void UnPackTo(IVehicleEnterPathMoveT _o)
-	{
-		_o.Type = Type;
-		_o.ControlParams = (ControlParams.HasValue ? ControlParams.Value.UnPack() : null);
-		_o.Pattern = new TSplineMovePatternUnion();
-		_o.Pattern.Type = PatternType;
-		switch (PatternType)
-		{
-		case TSplineMovePattern.IAirPassageMove:
-			_o.Pattern.Value = (this.Pattern<IAirPassageMove>().HasValue ? this.Pattern<IAirPassageMove>().Value.UnPack() : null);
-			break;
-		case TSplineMovePattern.IMechaAirPassageMove:
-			_o.Pattern.Value = (this.Pattern<IMechaAirPassageMove>().HasValue ? this.Pattern<IMechaAirPassageMove>().Value.UnPack() : null);
-			break;
-		case TSplineMovePattern.IMotorcycleTrack:
-			_o.Pattern.Value = (this.Pattern<IMotorcycleTrack>().HasValue ? this.Pattern<IMotorcycleTrack>().Value.UnPack() : null);
-			break;
-		case TSplineMovePattern.IPathLineMove:
-			_o.Pattern.Value = (this.Pattern<IPathLineMove>().HasValue ? this.Pattern<IPathLineMove>().Value.UnPack() : null);
-			break;
-		case TSplineMovePattern.IPetalGrabMove:
-			_o.Pattern.Value = (this.Pattern<IPetalGrabMove>().HasValue ? this.Pattern<IPetalGrabMove>().Value.UnPack() : null);
-			break;
-		case TSplineMovePattern.IRacingTrackMove:
-			_o.Pattern.Value = (this.Pattern<IRacingTrackMove>().HasValue ? this.Pattern<IRacingTrackMove>().Value.UnPack() : null);
-			break;
-		case TSplineMovePattern.ISlideTrackMove:
-			_o.Pattern.Value = (this.Pattern<ISlideTrackMove>().HasValue ? this.Pattern<ISlideTrackMove>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IVehicleEnterPathMove> Pack(FlatBufferBuilder builder, IVehicleEnterPathMoveT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVehicleCruisingParams> controlParamsOffset = ((_o.ControlParams == null) ? default(Offset<IVehicleCruisingParams>) : IVehicleCruisingParams.Pack(builder, _o.ControlParams));
-		TSplineMovePattern pattern_type = ((_o.Pattern != null) ? _o.Pattern.Type : TSplineMovePattern.NONE);
-		int patternOffset = ((_o.Pattern != null) ? TSplineMovePatternUnion.Pack(builder, _o.Pattern) : 0);
-		return CreateIVehicleEnterPathMove(builder, _o.Type, controlParamsOffset, pattern_type, patternOffset);
 	}
 }

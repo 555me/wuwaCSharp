@@ -61,11 +61,11 @@ public class SCharacterConfigHelperParam : UnrealUserDefinedStructProxy, IUnreal
 		}
 	}
 
-	public unsafe EConfigApplyType 附加模式
+	public unsafe EConfigApplyTypeNew 附加模式
 	{
 		get
 		{
-			return (EConfigApplyType)(*(byte*)(((UnrealObject)this).NativePtr + __PropertyOffset_附加模式));
+			return (EConfigApplyTypeNew)(*(byte*)(((UnrealObject)this).NativePtr + __PropertyOffset_附加模式));
 		}
 		set
 		{

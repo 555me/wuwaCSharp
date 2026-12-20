@@ -47,11 +47,6 @@ public struct IVehicleGenerateByVehicleEntityTemplate : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleGenerateByVehicleEntityTemplate GetRootAsIVehicleGenerateByVehicleEntityTemplate(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleGenerateByVehicleEntityTemplate(_bb, default);
@@ -73,67 +68,5 @@ public struct IVehicleGenerateByVehicleEntityTemplate : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehicleGenerateByVehicleEntityTemplate> CreateIVehicleGenerateByVehicleEntityTemplate(FlatBufferBuilder builder, EVehicleGenerationType Type = EVehicleGenerationType.VehicleEntityTemplate, int Id = 0, int Weight = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddWeight(builder, Weight);
-		AddId(builder, Id);
-		AddType(builder, Type);
-		return EndIVehicleGenerateByVehicleEntityTemplate(builder);
-	}
-
-	public static void StartIVehicleGenerateByVehicleEntityTemplate(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleGenerationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static void AddWeight(FlatBufferBuilder builder, int weight)
-	{
-		builder.AddInt(2, weight, 0);
-	}
-
-	public static Offset<IVehicleGenerateByVehicleEntityTemplate> EndIVehicleGenerateByVehicleEntityTemplate(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleGenerateByVehicleEntityTemplate>(builder.EndTable());
-	}
-
-	public IVehicleGenerateByVehicleEntityTemplateT UnPack()
-	{
-		IVehicleGenerateByVehicleEntityTemplateT vehicleGenerateByVehicleEntityTemplateT = new IVehicleGenerateByVehicleEntityTemplateT();
-		UnPackTo(vehicleGenerateByVehicleEntityTemplateT);
-		return vehicleGenerateByVehicleEntityTemplateT;
-	}
-
-	public void UnPackTo(IVehicleGenerateByVehicleEntityTemplateT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-		_o.Weight = Weight;
-	}
-
-	public static Offset<IVehicleGenerateByVehicleEntityTemplate> Pack(FlatBufferBuilder builder, IVehicleGenerateByVehicleEntityTemplateT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehicleGenerateByVehicleEntityTemplate(builder, _o.Type, _o.Id, _o.Weight);
 	}
 }

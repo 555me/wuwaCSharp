@@ -49,6 +49,7 @@ public class RenderUtil : IStaticVariableResetter
 			list.Add(new CharDecalShadow());
 			list.Add(new CharGrassInteraction());
 			list.Add(new CharEnviInteractionEffect());
+			list.Add(new CharJaegerParameterModify());
 			break;
 		case ECharacterRenderingType.RemotePlayer:
 			list.Add(new CharDitherEffect());
@@ -58,6 +59,7 @@ public class RenderUtil : IStaticVariableResetter
 			list.Add(new CharDecalShadow());
 			list.Add(new CharGrassInteraction());
 			list.Add(new CharEnviInteractionEffect());
+			list.Add(new CharJaegerParameterModify());
 			break;
 		case ECharacterRenderingType.Npc:
 			list.Add(new CharDitherEffect());
@@ -82,12 +84,14 @@ public class RenderUtil : IStaticVariableResetter
 			break;
 		case ECharacterRenderingType.UI:
 			list.Add(new CharDitherEffect());
+			list.Add(new CharJaegerParameterModify());
 			break;
 		case ECharacterRenderingType.Effect:
 			list.Add(new CharDitherEffect());
 			break;
 		case ECharacterRenderingType.Default:
 			list.Add(new CharDitherEffect());
+			list.Add(new CharJaegerParameterModify());
 			break;
 		}
 		return list.ToArray();
@@ -312,7 +316,7 @@ public class RenderUtil : IStaticVariableResetter
 		PsoSyncModeDepth++;
 		if (PsoSyncModeDepth <= 1)
 		{
-			Log.Instance.Info((ELogModule)80, (ELogAuthor)47, "Begin pso sync mode", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)82, (ELogAuthor)47, "Begin pso sync mode", default(ReadOnlySpan<(string, object)>));
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.PSO.CompilationMode 1", (APlayerController)null);
 			if ((int)Info.Instance.PlatformType == 2)
 			{
@@ -339,8 +343,8 @@ public class RenderUtil : IStaticVariableResetter
 		PsoSyncModeDepth--;
 		if (PsoSyncModeDepth <= 0 && GlobalData.World != null)
 		{
-			Log.Instance.Info((ELogModule)80, (ELogAuthor)47, "End pso sync mode", default(ReadOnlySpan<(string, object)>));
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.PSO.CompilationMode 3", (APlayerController)null);
+			Log.Instance.Info((ELogModule)82, (ELogAuthor)47, "End pso sync mode", default(ReadOnlySpan<(string, object)>));
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.PSO.CompilationMode 0", (APlayerController)null);
 			if ((int)Info.Instance.PlatformType == 2)
 			{
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.OpenGL.ProgramBinarySyncCreate 0", (APlayerController)null);

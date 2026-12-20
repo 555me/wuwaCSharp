@@ -1,9 +1,9 @@
 using System;
 using CSharpScript.Game.Module.Util;
 
-public class VisionRecoverySlotGridItem : VisionRecoverySlotItem, IGridProxy<PhantomItemData>
+public class VisionRecoverySlotGridItem : VisionRecoverySlotItem, IGridProxy<PhantomItemData>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<PhantomItemData>, PhantomItemData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

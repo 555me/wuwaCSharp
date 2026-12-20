@@ -280,7 +280,7 @@ public class ItemTipsAbyssDangoComponent : TipsBaseSubComponent
 			};
 			StateConfirm = DangoAbyssModel.Instance.GetDangoAbyssItemTipsConfirmState(data2);
 		}
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)76, $"当前按钮状态：{StateConfirm}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)76, $"当前按钮状态：{StateConfirm}", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void RefreshIcon(TipsAbyssDangoData data)

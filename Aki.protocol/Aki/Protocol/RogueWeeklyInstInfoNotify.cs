@@ -19,13 +19,13 @@ public sealed class RogueWeeklyInstInfoNotify : IMessage<RogueWeeklyInstInfoNoti
 
 	private readonly RepeatedField<int> rogueWeeklyBuffs_ = new RepeatedField<int>();
 
-	public const int RogueWeeklyOptionsFieldNumber = 10;
+	public const int RogueWeeklyOptionsFieldNumber = 9;
 
-	private static readonly Codec<int, RogueWeeklyOption> _map_rogueWeeklyOptions_codec = new Codec<int, RogueWeeklyOption>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueWeeklyOption>(18u, RogueWeeklyOption.Parser), 82u);
+	private static readonly Codec<int, RogueWeeklyOption> _map_rogueWeeklyOptions_codec = new Codec<int, RogueWeeklyOption>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueWeeklyOption>(18u, RogueWeeklyOption.Parser), 74u);
 
 	private readonly MapField<int, RogueWeeklyOption> rogueWeeklyOptions_ = new MapField<int, RogueWeeklyOption>();
 
-	public const int ConfigIdFieldNumber = 3;
+	public const int ConfigIdFieldNumber = 13;
 
 	private int configId_;
 
@@ -158,12 +158,12 @@ public sealed class RogueWeeklyInstInfoNotify : IMessage<RogueWeeklyInstInfoNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		rogueWeeklyOptions_.WriteTo(ref output, _map_rogueWeeklyOptions_codec);
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ConfigId);
 		}
-		rogueWeeklyOptions_.WriteTo(ref output, _map_rogueWeeklyOptions_codec);
 		rogueWeeklyBuffs_.WriteTo(ref output, _repeated_rogueWeeklyBuffs_codec);
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueWeeklyInstInfoNotify : IMessage<RogueWeeklyInstInfoNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ConfigId = input.ReadInt32();
-				break;
-			case 82u:
+			case 74u:
 				rogueWeeklyOptions_.AddEntriesFrom(ref input, _map_rogueWeeklyOptions_codec);
+				break;
+			case 104u:
+				ConfigId = input.ReadInt32();
 				break;
 			case 112u:
 			case 114u:

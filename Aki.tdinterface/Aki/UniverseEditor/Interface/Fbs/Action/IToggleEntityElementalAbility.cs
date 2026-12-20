@@ -34,11 +34,6 @@ public struct IToggleEntityElementalAbility : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IToggleEntityElementalAbility GetRootAsIToggleEntityElementalAbility(ByteBuffer _bb)
 	{
 		return GetRootAsIToggleEntityElementalAbility(_bb, default);
@@ -60,60 +55,5 @@ public struct IToggleEntityElementalAbility : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IToggleEntityElementalAbility> CreateIToggleEntityElementalAbility(FlatBufferBuilder builder, int EntityId = 0, bool Enable = false)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddEnable(builder, Enable);
-		return EndIToggleEntityElementalAbility(builder);
-	}
-
-	public static void StartIToggleEntityElementalAbility(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddEnable(FlatBufferBuilder builder, bool enable)
-	{
-		builder.AddBool(1, enable, false);
-	}
-
-	public static Offset<IToggleEntityElementalAbility> EndIToggleEntityElementalAbility(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IToggleEntityElementalAbility>(builder.EndTable());
-	}
-
-	public IToggleEntityElementalAbilityT UnPack()
-	{
-		IToggleEntityElementalAbilityT toggleEntityElementalAbilityT = new IToggleEntityElementalAbilityT();
-		UnPackTo(toggleEntityElementalAbilityT);
-		return toggleEntityElementalAbilityT;
-	}
-
-	public void UnPackTo(IToggleEntityElementalAbilityT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.Enable = Enable;
-	}
-
-	public static Offset<IToggleEntityElementalAbility> Pack(FlatBufferBuilder builder, IToggleEntityElementalAbilityT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIToggleEntityElementalAbility(builder, _o.EntityId, _o.Enable);
 	}
 }

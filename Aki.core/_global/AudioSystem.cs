@@ -26,32 +26,32 @@ public class AudioSystem : Singleton, ITickable
 
 			public int handle;
 
-			private Awaiter<int> _003C_003Eu__1;
+			private Awaiter<(int PlayingId, EAudioPostResult Result)> _003C_003Eu__1;
 
 			private void MoveNext()
 			{
+				//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-				//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+				//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 				//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
 				_003C_003Ec__DisplayClass11_0 obj = _003C_003E4__this;
 				try
 				{
-					Awaiter<int> val;
+					Awaiter<(int, EAudioPostResult)> val;
 					if (num != 0)
 					{
-						val = obj._003C_003E4__this.PostEventImpl(obj.@event, obj.target, obj.args.GetValueOrDefault(), handle).GetAwaiter();
+						val = obj._003C_003E4__this.PostEventImpl(obj.@event, obj.target, obj.actualArgs, handle).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003C_003CPostEventInternal_003Eb__0_003Ed>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, EAudioPostResult)>, _003C_003CPostEventInternal_003Eb__0_003Ed>(ref val, ref this);
 							return;
 						}
 					}
@@ -61,12 +61,13 @@ public class AudioSystem : Singleton, ITickable
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
 					}
-					int result = val.GetResult();
-					if (result != 0)
+					(int, EAudioPostResult) result = val.GetResult();
+					if (result.Item1 != 0 && !obj.ended)
 					{
-						obj._003C_003E4__this.HandleToPlayingId[handle] = result;
-						obj._003C_003E4__this.PlayingIdToHandle[result] = handle;
+						obj._003C_003E4__this.HandleToPlayingId[handle] = result.Item1;
+						obj._003C_003E4__this.PlayingIdToHandle[result.Item1] = handle;
 					}
+					obj.actualArgs.OnPostResult?.Invoke(handle, result.Item2);
 				}
 				catch (Exception exception)
 				{
@@ -97,13 +98,15 @@ public class AudioSystem : Singleton, ITickable
 			}
 		}
 
+		public bool ended;
+
 		public AudioSystem _003C_003E4__this;
 
 		public string @event;
 
 		public Nullable target;
 
-		public PostEventArgs? args;
+		public PostEventArgs actualArgs;
 
 		[AsyncStateMachine(typeof(_003C_003CPostEventInternal_003Eb__0_003Ed))]
 		internal UniTask _003CPostEventInternal_003Eb__0(int handle)
@@ -206,13 +209,13 @@ public class AudioSystem : Singleton, ITickable
 	{
 		public int _003C_003E1__state;
 
-		public AsyncUniTaskMethodBuilder<int> _003C_003Et__builder;
+		public AsyncUniTaskMethodBuilder<(int PlayingId, EAudioPostResult Result)> _003C_003Et__builder;
 
 		public string @event;
 
-		public AudioSystem _003C_003E4__this;
-
 		public PostEventArgs args;
+
+		public AudioSystem _003C_003E4__this;
 
 		public Nullable target;
 
@@ -220,60 +223,60 @@ public class AudioSystem : Singleton, ITickable
 
 		private void MoveNext()
 		{
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_033b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0340: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_037b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0380: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0351: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0356: Unknown result type (might be due to invalid IL or missing references)
-			//IL_035a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_035f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0391: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0396: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0258: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0408: Unknown result type (might be due to invalid IL or missing references)
-			//IL_040d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_044d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0452: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0413: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0463: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0468: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0430: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0435: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0485: Unknown result type (might be due to invalid IL or missing references)
+			//IL_048a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AudioSystem audioSystem = _003C_003E4__this;
-			int result;
+			(int, EAudioPostResult) result;
 			try
 			{
 				Awaiter<UAkAudioEvent> val;
@@ -282,80 +285,41 @@ public class AudioSystem : Singleton, ITickable
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00a8;
+					goto IL_00da;
 				}
-				if (!string.IsNullOrEmpty(@event))
+				if (string.IsNullOrEmpty(@event))
 				{
-					val = audioSystem.AudioEventPool.GetAudioEvent(@event).GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UAkAudioEvent>, _003CPostEventImpl_003Ed__12>(ref val, ref this);
-						return;
-					}
-					goto IL_00a8;
-				}
-				Log.Instance.Error((ELogModule)34, (ELogAuthor)43, "[Core.AudioSystem] 空的音频事件event参数", default(ReadOnlySpan<(string, object)>));
-				result = 0;
-				goto end_IL_000e;
-				IL_00a8:
-				UAkAudioEvent result2 = val.GetResult();
-				string text;
-				int num2;
-				if (result2 == null || !((UnrealObject)result2).IsValid())
-				{
-					result = 0;
+					Log.Instance.Error((ELogModule)34, (ELogAuthor)43, "[Core.AudioSystem] 空的音频事件event参数", default(ReadOnlySpan<(string, object)>));
+					result = (0, EAudioPostResult.Failed);
 				}
 				else
 				{
-					if (!string.IsNullOrEmpty(args.ExternalSourceName) && !string.IsNullOrEmpty(args.ExternalSourceMediaName))
+					Func<bool>? canPost = args.CanPost;
+					if (canPost == null || canPost())
 					{
-						UWwiseExternalSourceStatics.SetExternalSourceMediaByName(args.ExternalSourceName, args.ExternalSourceMediaName);
+						val = audioSystem.AudioEventPool.GetAudioEvent(@event).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UAkAudioEvent>, _003CPostEventImpl_003Ed__12>(ref val, ref this);
+							return;
+						}
+						goto IL_00da;
 					}
-					ECallbackMask eCallbackMask = (args.CallbackMask ?? ECallbackMask.EndOfEvent) | ECallbackMask.EndOfEvent;
-					text = @event.ToLower();
-					FOnAkPostEventCallback val2 = audioSystem.CreateCallbackDelegate(text, args.CallbackHandler);
-					if (!target.HasValue || !target.Value.HasValue)
-					{
-						num2 = result2.PostOnActor((AActor)null, ref val2, (int)eCallbackMask, false);
-						goto IL_0317;
-					}
-					if (target.Value.IsT3)
-					{
-						FTransformDouble asT = target.Value.AsT3;
-						FVectorDouble location = asT.GetLocation();
-						FQuat rotation = asT.GetRotation();
-						FRotator val3 = rotation.Rotator();
-						num2 = result2.D_PostAtLocation(location, val3, ref val2, (int)eCallbackMask, (UObject)(object)Info.Instance.World);
-						goto IL_0317;
-					}
-					if (target.Value.IsT1)
-					{
-						AActor asT2 = target.Value.AsT1;
-						bool valueOrDefault = args.StopWhenOwnerDestroyed == true;
-						num2 = result2.PostOnActor(((UnrealObject)asT2).IsValid() ? asT2 : null, ref val2, (int)eCallbackMask, valueOrDefault);
-						goto IL_0317;
-					}
-					if (target.Value.IsT2)
-					{
-						UAkComponent asT3 = target.Value.AsT2;
-						bool valueOrDefault2 = args.StopWhenOwnerDestroyed == true;
-						num2 = result2.PostOnComponent(((UnrealObject)asT3).IsValid() ? asT3 : null, ref val2, (int)eCallbackMask, valueOrDefault2);
-						goto IL_0317;
-					}
-					Log instance = Log.Instance;
-					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-					buffer[0] = ("Event", @event);
-					buffer[1] = ("Args", args);
-					buffer[2] = ("Reason", "目标对象无效");
-					instance.Warn((ELogModule)34, (ELogAuthor)57, "[Core.AudioSystem] PostEvent 执行失败", buffer);
-					result = 0;
+					result = (0, EAudioPostResult.Cancelled);
 				}
 				goto end_IL_000e;
-				IL_0317:
+				IL_0380:
+				int num2;
+				Action<EAkCallbackType, UAkCallbackInfo> managedCallback;
+				string text;
 				if (num2 == 0)
 				{
+					if (args.OnPostResult != null)
+					{
+						DelegateUtils.ReleaseManualReleaseDelegate((Delegate)managedCallback);
+					}
 					string item = "Global";
 					if (target.HasValue)
 					{
@@ -376,26 +340,83 @@ public class AudioSystem : Singleton, ITickable
 							item = "Unknown";
 						}
 					}
-					Log instance2 = Log.Instance;
-					_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
-					buffer2[0] = ("Event", @event);
-					buffer2[1] = ("Target", item);
-					buffer2[2] = ("Args", args);
-					buffer2[3] = ("Reason", "SoundEngine 内部异常，可能是播放时TargetObject已销毁");
-					instance2.Warn((ELogModule)34, (ELogAuthor)57, "[Core.AudioSystem] PostEvent 执行失败", buffer2);
-					result = 0;
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+					buffer[0] = ("Event", @event);
+					buffer[1] = ("Target", item);
+					buffer[2] = ("Args", args);
+					buffer[3] = ("Reason", "SoundEngine 内部异常，可能是播放时TargetObject已销毁");
+					instance.Warn((ELogModule)34, (ELogAuthor)57, "[Core.AudioSystem] PostEvent 执行失败", buffer);
+					result = (0, EAudioPostResult.Failed);
 				}
 				else
 				{
 					if (text == "play_external_vo_subtitle_assist")
 					{
-						Log instance3 = Log.Instance;
-						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
-						buffer3[0] = ("PlayingId", num2);
-						buffer3[1] = ("Event", @event);
-						instance3.Info((ELogModule)34, (ELogAuthor)57, "[Core.AudioSystem] EndOfEvent 回调注册", buffer3);
+						Log instance2 = Log.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+						buffer2[0] = ("PlayingId", num2);
+						buffer2[1] = ("Event", @event);
+						instance2.Info((ELogModule)34, (ELogAuthor)57, "[Core.AudioSystem] EndOfEvent 回调注册", buffer2);
 					}
-					result = num2;
+					result = (num2, EAudioPostResult.Started);
+				}
+				goto end_IL_000e;
+				IL_00da:
+				UAkAudioEvent result2 = val.GetResult();
+				Func<bool>? canPost2 = args.CanPost;
+				if (canPost2 != null && !canPost2())
+				{
+					result = (0, EAudioPostResult.Cancelled);
+				}
+				else if (result2 == null || !((UnrealObject)result2).IsValid())
+				{
+					result = (0, EAudioPostResult.Failed);
+				}
+				else
+				{
+					if (!string.IsNullOrEmpty(args.ExternalSourceName) && !string.IsNullOrEmpty(args.ExternalSourceMediaName))
+					{
+						UWwiseExternalSourceStatics.SetExternalSourceMediaByName(args.ExternalSourceName, args.ExternalSourceMediaName);
+					}
+					ECallbackMask eCallbackMask = (args.CallbackMask ?? ECallbackMask.EndOfEvent) | ECallbackMask.EndOfEvent;
+					text = @event.ToLower();
+					FOnAkPostEventCallback val2 = audioSystem.CreateCallbackDelegate(text, args.CallbackHandler, out managedCallback);
+					if (!target.HasValue || !target.Value.HasValue)
+					{
+						num2 = result2.PostOnActor((AActor)null, ref val2, (int)eCallbackMask, false);
+						goto IL_0380;
+					}
+					if (target.Value.IsT3)
+					{
+						FTransformDouble asT = target.Value.AsT3;
+						FVectorDouble location = asT.GetLocation();
+						FQuat rotation = asT.GetRotation();
+						FRotator val3 = rotation.Rotator();
+						num2 = result2.D_PostAtLocation(location, val3, ref val2, (int)eCallbackMask, (UObject)(object)Info.Instance.World);
+						goto IL_0380;
+					}
+					if (target.Value.IsT1)
+					{
+						AActor asT2 = target.Value.AsT1;
+						bool valueOrDefault = args.StopWhenOwnerDestroyed == true;
+						num2 = result2.PostOnActor(((UnrealObject)asT2).IsValid() ? asT2 : null, ref val2, (int)eCallbackMask, valueOrDefault);
+						goto IL_0380;
+					}
+					if (target.Value.IsT2)
+					{
+						UAkComponent asT3 = target.Value.AsT2;
+						bool valueOrDefault2 = args.StopWhenOwnerDestroyed == true;
+						num2 = result2.PostOnComponent(((UnrealObject)asT3).IsValid() ? asT3 : null, ref val2, (int)eCallbackMask, valueOrDefault2);
+						goto IL_0380;
+					}
+					Log instance3 = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+					buffer3[0] = ("Event", @event);
+					buffer3[1] = ("Args", args);
+					buffer3[2] = ("Reason", "目标对象无效");
+					instance3.Warn((ELogModule)34, (ELogAuthor)57, "[Core.AudioSystem] PostEvent 执行失败", buffer3);
+					result = (0, EAudioPostResult.Failed);
 				}
 				end_IL_000e:;
 			}
@@ -488,38 +509,55 @@ public class AudioSystem : Singleton, ITickable
 
 	private int PostEventInternal(string @event, Nullable target, PostEventArgs? args = null)
 	{
-		_003C_003Ec__DisplayClass11_0 CS_0024_003C_003E8__locals8 = new _003C_003Ec__DisplayClass11_0();
-		CS_0024_003C_003E8__locals8._003C_003E4__this = this;
-		CS_0024_003C_003E8__locals8.@event = @event;
-		CS_0024_003C_003E8__locals8.target = target;
-		CS_0024_003C_003E8__locals8.args = args;
-		if (string.IsNullOrEmpty(CS_0024_003C_003E8__locals8.@event) || CS_0024_003C_003E8__locals8.@event == "None" || CS_0024_003C_003E8__locals8.@event == "none")
+		_003C_003Ec__DisplayClass11_0 CS_0024_003C_003E8__locals11 = new _003C_003Ec__DisplayClass11_0();
+		CS_0024_003C_003E8__locals11._003C_003E4__this = this;
+		CS_0024_003C_003E8__locals11.@event = @event;
+		CS_0024_003C_003E8__locals11.target = target;
+		if (string.IsNullOrEmpty(CS_0024_003C_003E8__locals11.@event) || CS_0024_003C_003E8__locals11.@event == "None" || CS_0024_003C_003E8__locals11.@event == "none")
 		{
+			args?.OnPostResult?.Invoke(0, EAudioPostResult.Failed);
 			return 0;
+		}
+		CS_0024_003C_003E8__locals11.actualArgs = args.GetValueOrDefault();
+		CS_0024_003C_003E8__locals11.ended = false;
+		if (CS_0024_003C_003E8__locals11.actualArgs.OnPostResult != null)
+		{
+			_003C_003Ec__DisplayClass11_0 obj = CS_0024_003C_003E8__locals11;
+			Action<EAkCallbackType, UAkCallbackInfo?> callbackHandler = obj.actualArgs.CallbackHandler;
+			obj.actualArgs.CallbackHandler = (EAkCallbackType type, UAkCallbackInfo? info) =>
+			{
+				//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+				//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+				if ((int)type == 0)
+				{
+					obj.ended = true;
+				}
+				callbackHandler?.Invoke(type, info);
+			};
 		}
 		return ExecutionQueue.Enqueue([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass11_0._003C_003CPostEventInternal_003Eb__0_003Ed))] (int handle) =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass11_0._003C_003CPostEventInternal_003Eb__0_003Ed obj = default;
-			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-			obj._003C_003E4__this = CS_0024_003C_003E8__locals8;
-			obj.handle = handle;
-			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass11_0._003C_003CPostEventInternal_003Eb__0_003Ed>(ref obj);
-			return obj._003C_003Et__builder.Task;
+			_003C_003Ec__DisplayClass11_0._003C_003CPostEventInternal_003Eb__0_003Ed obj2 = default;
+			obj2._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+			obj2._003C_003E4__this = CS_0024_003C_003E8__locals11;
+			obj2.handle = handle;
+			obj2._003C_003E1__state = -1;
+			obj2._003C_003Et__builder.Start<_003C_003Ec__DisplayClass11_0._003C_003CPostEventInternal_003Eb__0_003Ed>(ref obj2);
+			return obj2._003C_003Et__builder.Task;
 		});
 	}
 
 	[AsyncStateMachine(typeof(_003CPostEventImpl_003Ed__12))]
-	private UniTask<int> PostEventImpl(string @event, Nullable target, PostEventArgs args, int handle)
+	private UniTask<(int PlayingId, EAudioPostResult Result)> PostEventImpl(string @event, Nullable target, PostEventArgs args, int handle)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		_003CPostEventImpl_003Ed__12 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<int>.Create();
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(int, EAudioPostResult)>.Create();
 		obj._003C_003E4__this = this;
 		obj.@event = @event;
 		obj.target = target;
@@ -529,7 +567,7 @@ public class AudioSystem : Singleton, ITickable
 		return obj._003C_003Et__builder.Task;
 	}
 
-	private FOnAkPostEventCallback CreateCallbackDelegate(string @event, Action<EAkCallbackType, UAkCallbackInfo?>? handler)
+	private FOnAkPostEventCallback CreateCallbackDelegate(string @event, Action<EAkCallbackType, UAkCallbackInfo?>? handler, out Action<EAkCallbackType, UAkCallbackInfo?> managedCallback)
 	{
 		Action<EAkCallbackType, UAkCallbackInfo?> callback = null;
 		callback = (EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo) =>
@@ -558,6 +596,7 @@ public class AudioSystem : Singleton, ITickable
 				}
 			}
 		};
+		managedCallback = callback;
 		return DelegateUtils.ToManualReleaseDelegate<FOnAkPostEventCallback>((Delegate)callback);
 	}
 

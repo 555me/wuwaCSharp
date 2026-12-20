@@ -32,7 +32,7 @@ public class LevelEventQuickHackCameraControl : LevelEventBase
 			EntityHandle entityById = CreatureModel.Instance.GetEntityById(entityContext.EntityId.GetValueOrDefault());
 			if (entityById == null || !entityById.Valid)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)49, "QuickHackCameraControl 实体不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityContext.EntityId)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)49, "QuickHackCameraControl 实体不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityContext.EntityId)));
 			}
 			else
 			{

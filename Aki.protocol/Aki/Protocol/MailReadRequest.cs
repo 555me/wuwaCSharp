@@ -11,7 +11,7 @@ public sealed class MailReadRequest : IMessage<MailReadRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 14;
 
 	private string id_ = "";
 
@@ -126,7 +126,7 @@ public sealed class MailReadRequest : IMessage<MailReadRequest>, IMessage, IEqua
 	{
 		if (Id.Length != 0)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)114);
 			output.WriteString(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MailReadRequest : IMessage<MailReadRequest>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -35,22 +35,16 @@ public class UCSharpBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrea
 	public static extern void LoadDeferredRuntimeAssemblies();
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
-	public static extern bool IsPak1RestartPending();
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern void InitializeMonoEnvironment();
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern bool HasSharpherealModuleStartup();
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
-	public static extern bool HasSharpherealModuleGreyBoxHit();
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	public static extern bool HasEnableCSharpEnv();
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern bool HasCSharpEnvironmentInitialized();
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern bool DestroyMonoEnvironment();
 
 	public unsafe static void CSharpTestSceneLogin(string LevelName)
 	{

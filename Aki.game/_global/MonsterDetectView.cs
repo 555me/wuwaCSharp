@@ -589,7 +589,7 @@ public class MonsterDetectView : UiTabViewBase
 				}
 			}
 		}
-		Log.Instance.Info((ELogModule)160, (ELogAuthor)5, "手动探测怪物", new ReadOnlySpan<(string, object)>(("探测Id", (object)currentId)));
+		Log.Instance.Info((ELogModule)163, (ELogAuthor)5, "手动探测怪物", new ReadOnlySpan<(string, object)>(("探测Id", (object)currentId)));
 		AdventureGuideModel.Instance.SetFromManualDetect(fromManual: true);
 		AdventureGuideController.Instance.RequestForDetection((DetectionType)0, Array.Empty<int>(), CurShowingDetectingTarget);
 	}

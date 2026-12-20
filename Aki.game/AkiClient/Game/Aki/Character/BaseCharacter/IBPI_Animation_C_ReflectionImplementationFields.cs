@@ -2,6 +2,8 @@ namespace AkiClient.Game.Aki.Character.BaseCharacter;
 
 internal static class IBPI_Animation_C_ReflectionImplementationFields
 {
+	public static nint __InterfaceSetBodyPitch_NativeFunctionPtr;
+
 	public static nint __InterfaceControlPoint_NativeFunctionPtr;
 
 	public static nint __InterfaceManipulateInteractDirection_NativeFunctionPtr;

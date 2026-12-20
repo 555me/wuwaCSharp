@@ -163,7 +163,7 @@ public class GuessJokerPlotAction : GuessJokerActionBase
 			buffer[0] = ("playerType", playerType);
 			buffer[1] = ("timing", timing);
 			buffer[2] = ("extraParam", extraParam);
-			instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerPlotAction Fail：PlotConfig is undefined", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerPlotAction Fail：PlotConfig is undefined", (ReadOnlySpan<(string, object)>)buffer);
 			Done = true;
 			return;
 		}
@@ -174,7 +174,7 @@ public class GuessJokerPlotAction : GuessJokerActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("playerType", playerType);
 			buffer2[1] = ("timing", timing);
-			instance2.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerPlotAction Fail：AiPlotConfig is undefined", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerPlotAction Fail：AiPlotConfig is undefined", (ReadOnlySpan<(string, object)>)buffer2);
 			Done = true;
 			return;
 		}
@@ -191,7 +191,7 @@ public class GuessJokerPlotAction : GuessJokerActionBase
 			ActionInfo val2 = null;
 			for (int i = 0; i < flowStateActions.Count; i++)
 			{
-				if ((int)flowStateActions[i].Name == 85)
+				if ((int)flowStateActions[i].Name == 87)
 				{
 					val2 = flowStateActions[i];
 					break;
@@ -266,7 +266,7 @@ public class GuessJokerPlotAction : GuessJokerActionBase
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "GuessJokerPlotAction：未找到活跃的对话逻辑", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "GuessJokerPlotAction：未找到活跃的对话逻辑", default(ReadOnlySpan<(string, object)>));
 			Done = true;
 		}
 	}

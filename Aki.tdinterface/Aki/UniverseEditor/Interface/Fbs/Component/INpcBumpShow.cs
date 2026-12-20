@@ -21,11 +21,6 @@ public struct INpcBumpShow : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INpcBumpShow GetRootAsINpcBumpShow(ByteBuffer _bb)
 	{
 		return GetRootAsINpcBumpShow(_bb, default);
@@ -47,61 +42,5 @@ public struct INpcBumpShow : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<INpcBumpShow> CreateINpcBumpShow(FlatBufferBuilder builder, Offset<INpcPerformBubble> BumpBubbleOffset = default(Offset<INpcPerformBubble>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddBumpBubble(builder, BumpBubbleOffset);
-		return EndINpcBumpShow(builder);
-	}
-
-	public static void StartINpcBumpShow(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddBumpBubble(FlatBufferBuilder builder, Offset<INpcPerformBubble> bumpBubbleOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, bumpBubbleOffset.Value, 0);
-	}
-
-	public static Offset<INpcBumpShow> EndINpcBumpShow(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INpcBumpShow>(builder.EndTable());
-	}
-
-	public INpcBumpShowT UnPack()
-	{
-		INpcBumpShowT npcBumpShowT = new INpcBumpShowT();
-		UnPackTo(npcBumpShowT);
-		return npcBumpShowT;
-	}
-
-	public void UnPackTo(INpcBumpShowT _o)
-	{
-		_o.BumpBubble = (BumpBubble.HasValue ? BumpBubble.Value.UnPack() : null);
-	}
-
-	public static Offset<INpcBumpShow> Pack(FlatBufferBuilder builder, INpcBumpShowT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<INpcPerformBubble> bumpBubbleOffset = ((_o.BumpBubble == null) ? default(Offset<INpcPerformBubble>) : INpcPerformBubble.Pack(builder, _o.BumpBubble));
-		return CreateINpcBumpShow(builder, bumpBubbleOffset);
 	}
 }

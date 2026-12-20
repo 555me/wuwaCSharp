@@ -21,11 +21,6 @@ public struct ISwordIntentTip : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISwordIntentTip GetRootAsISwordIntentTip(ByteBuffer _bb)
 	{
 		return GetRootAsISwordIntentTip(_bb, default);
@@ -47,53 +42,5 @@ public struct ISwordIntentTip : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISwordIntentTip> CreateISwordIntentTip(FlatBufferBuilder builder, ECommonTipType Type = ECommonTipType.ChallengeCondition)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISwordIntentTip(builder);
-	}
-
-	public static void StartISwordIntentTip(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonTipType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISwordIntentTip> EndISwordIntentTip(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISwordIntentTip>(builder.EndTable());
-	}
-
-	public ISwordIntentTipT UnPack()
-	{
-		ISwordIntentTipT swordIntentTipT = new ISwordIntentTipT();
-		UnPackTo(swordIntentTipT);
-		return swordIntentTipT;
-	}
-
-	public void UnPackTo(ISwordIntentTipT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISwordIntentTip> Pack(FlatBufferBuilder builder, ISwordIntentTipT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISwordIntentTip(builder, _o.Type);
 	}
 }

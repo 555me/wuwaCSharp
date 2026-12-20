@@ -13,9 +13,9 @@ public sealed class InfrFireNoticeResponse : IMessage<InfrFireNoticeResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NoticesFieldNumber = 6;
+	public const int NoticesFieldNumber = 2;
 
-	private static readonly FieldCodec<InfrNotice> _repeated_notices_codec = FieldCodec.ForMessage<InfrNotice>(50u, InfrNotice.Parser);
+	private static readonly FieldCodec<InfrNotice> _repeated_notices_codec = FieldCodec.ForMessage<InfrNotice>(18u, InfrNotice.Parser);
 
 	private readonly RepeatedField<InfrNotice> notices_ = new RepeatedField<InfrNotice>();
 
@@ -160,7 +160,7 @@ public sealed class InfrFireNoticeResponse : IMessage<InfrFireNoticeResponse>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

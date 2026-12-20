@@ -34,11 +34,6 @@ public struct IVisionSystemQuestSetActivated : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisionSystemQuestSetActivated GetRootAsIVisionSystemQuestSetActivated(ByteBuffer _bb)
 	{
 		return GetRootAsIVisionSystemQuestSetActivated(_bb, default);
@@ -60,60 +55,5 @@ public struct IVisionSystemQuestSetActivated : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisionSystemQuestSetActivated> CreateIVisionSystemQuestSetActivated(FlatBufferBuilder builder, EVisionSystemQuestType Type = EVisionSystemQuestType.HasVisionGetTargetLevel, EVisionSetType SetType = EVisionSetType.None)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSetType(builder, SetType);
-		AddType(builder, Type);
-		return EndIVisionSystemQuestSetActivated(builder);
-	}
-
-	public static void StartIVisionSystemQuestSetActivated(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisionSystemQuestType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSetType(FlatBufferBuilder builder, EVisionSetType setType)
-	{
-		builder.AddByte(1, (byte)setType, (byte)0);
-	}
-
-	public static Offset<IVisionSystemQuestSetActivated> EndIVisionSystemQuestSetActivated(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisionSystemQuestSetActivated>(builder.EndTable());
-	}
-
-	public IVisionSystemQuestSetActivatedT UnPack()
-	{
-		IVisionSystemQuestSetActivatedT visionSystemQuestSetActivatedT = new IVisionSystemQuestSetActivatedT();
-		UnPackTo(visionSystemQuestSetActivatedT);
-		return visionSystemQuestSetActivatedT;
-	}
-
-	public void UnPackTo(IVisionSystemQuestSetActivatedT _o)
-	{
-		_o.Type = Type;
-		_o.SetType = SetType;
-	}
-
-	public static Offset<IVisionSystemQuestSetActivated> Pack(FlatBufferBuilder builder, IVisionSystemQuestSetActivatedT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisionSystemQuestSetActivated(builder, _o.Type, _o.SetType);
 	}
 }

@@ -21,11 +21,6 @@ public struct IWarningPreformFadeInScreen : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWarningPreformFadeInScreen GetRootAsIWarningPreformFadeInScreen(ByteBuffer _bb)
 	{
 		return GetRootAsIWarningPreformFadeInScreen(_bb, default);
@@ -47,53 +42,5 @@ public struct IWarningPreformFadeInScreen : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWarningPreformFadeInScreen> CreateIWarningPreformFadeInScreen(FlatBufferBuilder builder, EWarningPreformType Type = EWarningPreformType.FadeInScreen)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIWarningPreformFadeInScreen(builder);
-	}
-
-	public static void StartIWarningPreformFadeInScreen(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EWarningPreformType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IWarningPreformFadeInScreen> EndIWarningPreformFadeInScreen(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWarningPreformFadeInScreen>(builder.EndTable());
-	}
-
-	public IWarningPreformFadeInScreenT UnPack()
-	{
-		IWarningPreformFadeInScreenT warningPreformFadeInScreenT = new IWarningPreformFadeInScreenT();
-		UnPackTo(warningPreformFadeInScreenT);
-		return warningPreformFadeInScreenT;
-	}
-
-	public void UnPackTo(IWarningPreformFadeInScreenT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IWarningPreformFadeInScreen> Pack(FlatBufferBuilder builder, IWarningPreformFadeInScreenT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWarningPreformFadeInScreen(builder, _o.Type);
 	}
 }

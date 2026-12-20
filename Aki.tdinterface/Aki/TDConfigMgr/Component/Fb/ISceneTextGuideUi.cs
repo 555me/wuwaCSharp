@@ -44,6 +44,8 @@ public class ISceneTextGuideUi : ISceneTextTypeBase
 		}
 	}
 
+	public virtual int? EdGuideId => null;
+
 	public static ISceneTextGuideUi Create(Aki.UniverseEditor.Interface.Fbs.Component.ISceneTextGuideUi? instance)
 	{
 		if (!instance.HasValue)

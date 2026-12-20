@@ -11,7 +11,7 @@ public sealed class WeeklyFrameworkInfoUpdateNotify : IMessage<WeeklyFrameworkIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FrameworkInfoFieldNumber = 2;
+	public const int FrameworkInfoFieldNumber = 1;
 
 	private WeeklyFrameworkInfo frameworkInfo_;
 
@@ -126,7 +126,7 @@ public sealed class WeeklyFrameworkInfoUpdateNotify : IMessage<WeeklyFrameworkIn
 	{
 		if (frameworkInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)FrameworkInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class WeeklyFrameworkInfoUpdateNotify : IMessage<WeeklyFrameworkIn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

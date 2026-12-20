@@ -19,7 +19,7 @@ public class GuessJokerSelectRoleItem : GridProxyAbstract<int>
 		{
 			if (LevelId == 0)
 			{
-				Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerSelectRoleItem获取LevelId为0", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerSelectRoleItem获取LevelId为0", default(ReadOnlySpan<(string, object)>));
 			}
 			return LevelId;
 		}

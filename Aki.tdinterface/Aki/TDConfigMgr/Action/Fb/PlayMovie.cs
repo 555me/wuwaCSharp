@@ -11,9 +11,13 @@ public class PlayMovie : ActionParams
 
 	private bool _BackgroundFadeInited;
 
-	private IMp4UiReplaceMaterial? _ProgramSpecialConfigCache;
+	private Aki.TDConfigMgr.Action.IProgramSpecialConfigBase _ProgramSpecialConfigCache;
 
 	private bool _ProgramSpecialConfigInited;
+
+	private List<Aki.TDConfigMgr.Action.IProgramSpecialConfigBase>? _ProgramSpecialConfigsCache;
+
+	private bool _ProgramSpecialConfigsInited;
 
 	private List<IMp4FrameEvent>? _Mp4FrameEventsCache;
 
@@ -39,7 +43,7 @@ public class PlayMovie : ActionParams
 		}
 	}
 
-	public virtual IMp4UiReplaceMaterial? ProgramSpecialConfig
+	public virtual Aki.TDConfigMgr.Action.IProgramSpecialConfigBase ProgramSpecialConfig
 	{
 		get
 		{
@@ -48,8 +52,26 @@ public class PlayMovie : ActionParams
 				return _ProgramSpecialConfigCache;
 			}
 			_ProgramSpecialConfigInited = true;
-			_ProgramSpecialConfigCache = IMp4UiReplaceMaterial.Create(Instance.ProgramSpecialConfig);
+			_ProgramSpecialConfigCache = ActionReadHelper.ReadPlayMovie_ProgramSpecialConfig(Instance);
 			return _ProgramSpecialConfigCache;
+		}
+	}
+
+	public virtual List<Aki.TDConfigMgr.Action.IProgramSpecialConfigBase>? ProgramSpecialConfigs
+	{
+		get
+		{
+			if (_ProgramSpecialConfigsInited)
+			{
+				return _ProgramSpecialConfigsCache;
+			}
+			_ProgramSpecialConfigsInited = true;
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			_ProgramSpecialConfigsCache = ActionReadHelper.ReadPlayMovie_ProgramSpecialConfigs(Instance);
+			return _ProgramSpecialConfigsCache;
 		}
 	}
 
@@ -57,7 +79,7 @@ public class PlayMovie : ActionParams
 	{
 		get
 		{
-			if ((Instance.NullMask & 1) == 0)
+			if ((Instance.NullMask & 2) == 0)
 			{
 				return null;
 			}
@@ -69,7 +91,7 @@ public class PlayMovie : ActionParams
 	{
 		get
 		{
-			if ((Instance.NullMask & 2) == 0)
+			if ((Instance.NullMask & 4) == 0)
 			{
 				return null;
 			}
@@ -81,7 +103,7 @@ public class PlayMovie : ActionParams
 	{
 		get
 		{
-			if ((Instance.NullMask & 4) == 0)
+			if ((Instance.NullMask & 8) == 0)
 			{
 				return null;
 			}
@@ -98,7 +120,7 @@ public class PlayMovie : ActionParams
 				return _Mp4FrameEventsCache;
 			}
 			_Mp4FrameEventsInited = true;
-			if ((Instance.NullMask & 8) == 0)
+			if ((Instance.NullMask & 0x10) == 0)
 			{
 				return null;
 			}

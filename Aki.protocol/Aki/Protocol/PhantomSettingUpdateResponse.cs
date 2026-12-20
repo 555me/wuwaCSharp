@@ -11,11 +11,11 @@ public sealed class PhantomSettingUpdateResponse : IMessage<PhantomSettingUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int SettingFieldNumber = 12;
+	public const int SettingFieldNumber = 14;
 
 	private OnePhantomSetting setting_;
 
@@ -153,12 +153,12 @@ public sealed class PhantomSettingUpdateResponse : IMessage<PhantomSettingUpdate
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (setting_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)Setting);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class PhantomSettingUpdateResponse : IMessage<PhantomSettingUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 114u:
 				if (setting_ == null)
 				{
 					Setting = new OnePhantomSetting();

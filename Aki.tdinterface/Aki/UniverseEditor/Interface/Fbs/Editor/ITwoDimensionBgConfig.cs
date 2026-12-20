@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Editor;
@@ -61,11 +60,6 @@ public struct ITwoDimensionBgConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITwoDimensionBgConfig GetRootAsITwoDimensionBgConfig(ByteBuffer _bb)
 	{
 		return GetRootAsITwoDimensionBgConfig(_bb, default);
@@ -87,92 +81,5 @@ public struct ITwoDimensionBgConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetBgUrlBytes()
-	{
-		return __p.__vector_as_span<byte>(4, 1);
-	}
-
-	public byte[] GetBgUrlArray()
-	{
-		return __p.__vector_as_array<byte>(4);
-	}
-
-	public static Offset<ITwoDimensionBgConfig> CreateITwoDimensionBgConfig(FlatBufferBuilder builder, StringOffset BgUrlOffset = default(StringOffset), int Width = 0, int Height = 0, float Scale = 0f)
-	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddScale(builder, Scale);
-		AddHeight(builder, Height);
-		AddWidth(builder, Width);
-		AddBgUrl(builder, BgUrlOffset);
-		return EndITwoDimensionBgConfig(builder);
-	}
-
-	public static void StartITwoDimensionBgConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddBgUrl(FlatBufferBuilder builder, StringOffset bgUrlOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, bgUrlOffset.Value, 0);
-	}
-
-	public static void AddWidth(FlatBufferBuilder builder, int width)
-	{
-		builder.AddInt(1, width, 0);
-	}
-
-	public static void AddHeight(FlatBufferBuilder builder, int height)
-	{
-		builder.AddInt(2, height, 0);
-	}
-
-	public static void AddScale(FlatBufferBuilder builder, float scale)
-	{
-		builder.AddFloat(3, scale, 0.0);
-	}
-
-	public static Offset<ITwoDimensionBgConfig> EndITwoDimensionBgConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITwoDimensionBgConfig>(builder.EndTable());
-	}
-
-	public ITwoDimensionBgConfigT UnPack()
-	{
-		ITwoDimensionBgConfigT twoDimensionBgConfigT = new ITwoDimensionBgConfigT();
-		UnPackTo(twoDimensionBgConfigT);
-		return twoDimensionBgConfigT;
-	}
-
-	public void UnPackTo(ITwoDimensionBgConfigT _o)
-	{
-		_o.BgUrl = BgUrl;
-		_o.Width = Width;
-		_o.Height = Height;
-		_o.Scale = Scale;
-	}
-
-	public static Offset<ITwoDimensionBgConfig> Pack(FlatBufferBuilder builder, ITwoDimensionBgConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset bgUrlOffset = ((_o.BgUrl == null) ? default(StringOffset) : builder.CreateString(_o.BgUrl));
-		return CreateITwoDimensionBgConfig(builder, bgUrlOffset, _o.Width, _o.Height, _o.Scale);
 	}
 }

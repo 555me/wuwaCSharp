@@ -13,9 +13,9 @@ public sealed class FinishDownloadQuestResourceRequest : IMessage<FinishDownload
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdsFieldNumber = 8;
+	public const int QuestIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> questIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class FinishDownloadQuestResourceRequest : IMessage<FinishDownload
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64 && num != 66)
+			if (num != 56 && num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

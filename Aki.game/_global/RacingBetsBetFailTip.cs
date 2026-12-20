@@ -188,7 +188,7 @@ public class RacingBetsBetFailTip : UiViewBase
 		RacingBetLegMatchResultNotify val = (RacingBetLegMatchResultNotify)((openParam is RacingBetLegMatchResultNotify) ? openParam : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsFailTip OnBeforeShow matchResult is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsFailTip OnBeforeShow matchResult is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RacingBetsSeasonData racingBetsSeasonData = RacingBetsModel.Instance.GetRacingBetsSeasonData();

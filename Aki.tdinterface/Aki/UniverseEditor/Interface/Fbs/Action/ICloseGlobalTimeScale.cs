@@ -47,11 +47,6 @@ public struct ICloseGlobalTimeScale : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICloseGlobalTimeScale GetRootAsICloseGlobalTimeScale(ByteBuffer _bb)
 	{
 		return GetRootAsICloseGlobalTimeScale(_bb, default);
@@ -73,67 +68,5 @@ public struct ICloseGlobalTimeScale : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICloseGlobalTimeScale> CreateICloseGlobalTimeScale(FlatBufferBuilder builder, ESetTimeScaleType Type = ESetTimeScaleType.Open, ETimeScaleCloseSource TimeScaleCloseSource = ETimeScaleCloseSource.All, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddTimeScaleCloseSource(builder, TimeScaleCloseSource);
-		AddType(builder, Type);
-		return EndICloseGlobalTimeScale(builder);
-	}
-
-	public static void StartICloseGlobalTimeScale(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetTimeScaleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTimeScaleCloseSource(FlatBufferBuilder builder, ETimeScaleCloseSource timeScaleCloseSource)
-	{
-		builder.AddByte(1, (byte)timeScaleCloseSource, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ICloseGlobalTimeScale> EndICloseGlobalTimeScale(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICloseGlobalTimeScale>(builder.EndTable());
-	}
-
-	public ICloseGlobalTimeScaleT UnPack()
-	{
-		ICloseGlobalTimeScaleT closeGlobalTimeScaleT = new ICloseGlobalTimeScaleT();
-		UnPackTo(closeGlobalTimeScaleT);
-		return closeGlobalTimeScaleT;
-	}
-
-	public void UnPackTo(ICloseGlobalTimeScaleT _o)
-	{
-		_o.Type = Type;
-		_o.TimeScaleCloseSource = TimeScaleCloseSource;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICloseGlobalTimeScale> Pack(FlatBufferBuilder builder, ICloseGlobalTimeScaleT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICloseGlobalTimeScale(builder, _o.Type, _o.TimeScaleCloseSource, _o.NullMask);
 	}
 }

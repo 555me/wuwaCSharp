@@ -13,11 +13,11 @@ public sealed class ExploreSkillRouletteSetResponse : IMessage<ExploreSkillRoule
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 14;
+	public const int ErrCodeFieldNumber = 7;
 
 	private ErrorCode errCode_;
 
-	public const int SkillRouletteFieldNumber = 11;
+	public const int SkillRouletteFieldNumber = 6;
 
 	private ExploreSkillRoulette skillRoulette_;
 
@@ -25,9 +25,9 @@ public sealed class ExploreSkillRouletteSetResponse : IMessage<ExploreSkillRoule
 
 	private RouletteType rouletteType_;
 
-	public const int SkillRoulettesFieldNumber = 12;
+	public const int SkillRoulettesFieldNumber = 8;
 
-	private static readonly FieldCodec<ExploreSkillRoulette> _repeated_skillRoulettes_codec = FieldCodec.ForMessage<ExploreSkillRoulette>(98u, ExploreSkillRoulette.Parser);
+	private static readonly FieldCodec<ExploreSkillRoulette> _repeated_skillRoulettes_codec = FieldCodec.ForMessage<ExploreSkillRoulette>(66u, ExploreSkillRoulette.Parser);
 
 	private readonly RepeatedField<ExploreSkillRoulette> skillRoulettes_ = new RepeatedField<ExploreSkillRoulette>();
 
@@ -203,15 +203,15 @@ public sealed class ExploreSkillRouletteSetResponse : IMessage<ExploreSkillRoule
 		}
 		if (skillRoulette_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)SkillRoulette);
 		}
-		skillRoulettes_.WriteTo(ref output, _repeated_skillRoulettes_codec);
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrCode);
 		}
+		skillRoulettes_.WriteTo(ref output, _repeated_skillRoulettes_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -293,18 +293,18 @@ public sealed class ExploreSkillRouletteSetResponse : IMessage<ExploreSkillRoule
 			case 8u:
 				RouletteType = (RouletteType)input.ReadEnum();
 				break;
-			case 90u:
+			case 50u:
 				if (skillRoulette_ == null)
 				{
 					SkillRoulette = new ExploreSkillRoulette();
 				}
 				input.ReadMessage((IMessage)(object)SkillRoulette);
 				break;
-			case 98u:
-				skillRoulettes_.AddEntriesFrom(ref input, _repeated_skillRoulettes_codec);
-				break;
-			case 112u:
+			case 56u:
 				ErrCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 66u:
+				skillRoulettes_.AddEntriesFrom(ref input, _repeated_skillRoulettes_codec);
 				break;
 			}
 		}

@@ -21,11 +21,6 @@ public struct IMechascoutExplosiveBarrelTriggerConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMechascoutExplosiveBarrelTriggerConfig GetRootAsIMechascoutExplosiveBarrelTriggerConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMechascoutExplosiveBarrelTriggerConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IMechascoutExplosiveBarrelTriggerConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMechascoutExplosiveBarrelTriggerConfig> CreateIMechascoutExplosiveBarrelTriggerConfig(FlatBufferBuilder builder, ETeleCtrlTriggerType Type = ETeleCtrlTriggerType.MechascoutJavelin)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMechascoutExplosiveBarrelTriggerConfig(builder);
-	}
-
-	public static void StartIMechascoutExplosiveBarrelTriggerConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeleCtrlTriggerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMechascoutExplosiveBarrelTriggerConfig> EndIMechascoutExplosiveBarrelTriggerConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMechascoutExplosiveBarrelTriggerConfig>(builder.EndTable());
-	}
-
-	public IMechascoutExplosiveBarrelTriggerConfigT UnPack()
-	{
-		IMechascoutExplosiveBarrelTriggerConfigT mechascoutExplosiveBarrelTriggerConfigT = new IMechascoutExplosiveBarrelTriggerConfigT();
-		UnPackTo(mechascoutExplosiveBarrelTriggerConfigT);
-		return mechascoutExplosiveBarrelTriggerConfigT;
-	}
-
-	public void UnPackTo(IMechascoutExplosiveBarrelTriggerConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMechascoutExplosiveBarrelTriggerConfig> Pack(FlatBufferBuilder builder, IMechascoutExplosiveBarrelTriggerConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMechascoutExplosiveBarrelTriggerConfig(builder, _o.Type);
 	}
 }

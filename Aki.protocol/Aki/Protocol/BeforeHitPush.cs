@@ -11,7 +11,7 @@ public sealed class BeforeHitPush : IMessage<BeforeHitPush>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BeforeHitInformationFieldNumber = 12;
+	public const int BeforeHitInformationFieldNumber = 15;
 
 	private BeforeHitInformation beforeHitInformation_;
 
@@ -126,7 +126,7 @@ public sealed class BeforeHitPush : IMessage<BeforeHitPush>, IMessage, IEquatabl
 	{
 		if (beforeHitInformation_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)BeforeHitInformation);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class BeforeHitPush : IMessage<BeforeHitPush>, IMessage, IEquatabl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

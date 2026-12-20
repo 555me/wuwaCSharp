@@ -11,7 +11,7 @@ public sealed class PhantomInteractionEquipResponse : IMessage<PhantomInteractio
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 10;
+	public const int CodeFieldNumber = 14;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomInteractionEquipResponse : IMessage<PhantomInteractio
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomInteractionEquipResponse : IMessage<PhantomInteractio
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

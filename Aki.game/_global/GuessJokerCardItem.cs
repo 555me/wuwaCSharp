@@ -460,7 +460,7 @@ public class GuessJokerCardItem : UiPanelBase
 		{
 			if (CardData == null)
 			{
-				Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "CardData is undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "CardData is undefined", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			return CardData;
@@ -766,7 +766,7 @@ public class GuessJokerCardItem : UiPanelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "只有ai能使用SetCheckCardItem", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "只有ai能使用SetCheckCardItem", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -899,7 +899,7 @@ public class GuessJokerCardItem : UiPanelBase
 			MoveTween.OnCompleteCallBack.Bind((Action)OnMoveComplete);
 			return;
 		}
-		Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "SmoothMoveTo: MoveTween 创建失败，直接完成", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "SmoothMoveTo: MoveTween 创建失败，直接完成", default(ReadOnlySpan<(string, object)>));
 		OnMoveComplete();
 	}
 

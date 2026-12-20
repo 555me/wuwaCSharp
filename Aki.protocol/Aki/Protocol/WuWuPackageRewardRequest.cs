@@ -11,7 +11,7 @@ public sealed class WuWuPackageRewardRequest : IMessage<WuWuPackageRewardRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WrapIdFieldNumber = 1;
+	public const int WrapIdFieldNumber = 14;
 
 	private int wrapId_;
 
@@ -126,7 +126,7 @@ public sealed class WuWuPackageRewardRequest : IMessage<WuWuPackageRewardRequest
 	{
 		if (WrapId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(WrapId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class WuWuPackageRewardRequest : IMessage<WuWuPackageRewardRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

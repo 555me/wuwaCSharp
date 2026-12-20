@@ -11,7 +11,7 @@ public sealed class PhantomBattleCardRoleTargetInfoRequest : IMessage<PhantomBat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 3;
+	public const int SkillIdFieldNumber = 11;
 
 	private int skillId_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomBattleCardRoleTargetInfoRequest : IMessage<PhantomBat
 	{
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomBattleCardRoleTargetInfoRequest : IMessage<PhantomBat
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

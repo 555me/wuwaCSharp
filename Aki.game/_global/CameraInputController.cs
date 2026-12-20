@@ -280,6 +280,29 @@ public class CameraInputController(FightCameraLogicComponent camera) : CameraCon
 		CurrentInputYaw = 0f;
 	}
 
+	private bool HasTarget()
+	{
+		if (Camera.TargetEntity == null)
+		{
+			FightCameraLogicComponent camera = Camera;
+			if (camera != null && camera.IsSpecificLockTarget)
+			{
+				return camera.SpecificLockTargetType == ECameraSpecificLockType.Location;
+			}
+			return false;
+		}
+		return true;
+	}
+
+	private bool EnableSoftLock()
+	{
+		if (Camera.IsSpecificLockTarget)
+		{
+			return Camera.IsSpecificEnableSoftLock;
+		}
+		return true;
+	}
+
 	protected override void UpdateInternal(float deltaTime)
 	{
 		FightCameraLogicComponent camera = Camera;
@@ -292,7 +315,7 @@ public class CameraInputController(FightCameraLogicComponent camera) : CameraCon
 		num2++;
 		span[num2] = GameplayTagDefine.EGameplayTagId["行为状态.方向状态.看向方向"];
 		bool flag = camera.ContainsAnyTag(list);
-		if (Camera.TargetEntity == null || !Camera.IsTargetLocationValid || (!flag && Camera.CameraFocusController.CanMoveCameraInSoftLock()))
+		if (!HasTarget() || !Camera.IsTargetLocationValid || (!flag && EnableSoftLock() && Camera.CameraFocusController.CanMoveCameraInSoftLock()))
 		{
 			UpdateLookUpInput(deltaTime);
 		}
@@ -402,7 +425,7 @@ public class CameraInputController(FightCameraLogicComponent camera) : CameraCon
 		CurrentInputPitch = CurrentInputPitch * normalizedSmoothFactor + num2 * (1f - normalizedSmoothFactor);
 		CurrentInputYaw = MathUtils.Instance.Clamp(CurrentInputYaw, 0f - InputSpeedMax, InputSpeedMax);
 		CurrentInputPitch = MathUtils.Instance.Clamp(CurrentInputPitch, 0f - InputSpeedMax, InputSpeedMax);
-		if (Camera.CameraCollision.CurrentBlendState == ECollisionBlendState.BlendIn)
+		if (Camera.CameraCollision.ShouldBlockYawInput)
 		{
 			if (Camera.CameraCollision.IsLeftCollision && CurrentInputYaw > 0f)
 			{

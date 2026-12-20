@@ -29,7 +29,7 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		public float __Result;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 160)]
+	[StructLayout(LayoutKind.Explicit, Size = 176)]
 	protected ref struct __CreateBulletFromGA_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -51,9 +51,12 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		public FVectorDouble targetLocation;
 
 		[FieldOffset(144)]
+		public FString trackTargetSocket;
+
+		[FieldOffset(160)]
 		public nint __WorldContext;
 
-		[FieldOffset(152)]
+		[FieldOffset(168)]
 		public int __Result;
 	}
 
@@ -423,26 +426,26 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		public nint __WorldContext;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 2096)]
+	[StructLayout(LayoutKind.Explicit, Size = 2112)]
 	protected ref struct __CalcBulletInitLocation_FunctionParams
 	{
 		[FieldOffset(0)]
 		public byte dataMain;
 
-		[FieldOffset(1992)]
+		[FieldOffset(2000)]
 		public nint attacker;
 
-		[FieldOffset(2000)]
+		[FieldOffset(2016)]
 		public FTransformDouble target;
 
-		[FieldOffset(2064)]
+		[FieldOffset(2080)]
 		public nint __WorldContext;
 
-		[FieldOffset(2072)]
+		[FieldOffset(2088)]
 		public FVectorDouble __Result;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 2016)]
+	[StructLayout(LayoutKind.Explicit, Size = 2024)]
 	protected ref struct __AttachToBone_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -454,7 +457,7 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		[FieldOffset(16)]
 		public byte dataMain;
 
-		[FieldOffset(2008)]
+		[FieldOffset(2016)]
 		public nint __WorldContext;
 	}
 
@@ -464,10 +467,10 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		[FieldOffset(0)]
 		public byte dataMain;
 
-		[FieldOffset(1992)]
+		[FieldOffset(2000)]
 		public nint bulletActor;
 
-		[FieldOffset(2000)]
+		[FieldOffset(2008)]
 		public nint attacker;
 
 		[FieldOffset(2016)]
@@ -483,47 +486,47 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		public FRotator __Result;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 2064)]
+	[StructLayout(LayoutKind.Explicit, Size = 2072)]
 	protected ref struct __CalcBulletRotator_FunctionParams
 	{
 		[FieldOffset(0)]
 		public byte dataMain;
 
-		[FieldOffset(1992)]
+		[FieldOffset(2000)]
 		public nint bulletActor;
 
-		[FieldOffset(2000)]
+		[FieldOffset(2008)]
 		public nint attacker;
 
-		[FieldOffset(2008)]
+		[FieldOffset(2016)]
 		public FVectorDouble target;
 
-		[FieldOffset(2032)]
+		[FieldOffset(2040)]
 		public float delta;
 
-		[FieldOffset(2040)]
+		[FieldOffset(2048)]
 		public nint __WorldContext;
 
-		[FieldOffset(2048)]
+		[FieldOffset(2056)]
 		public FRotator __Result;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 2040)]
+	[StructLayout(LayoutKind.Explicit, Size = 2048)]
 	protected ref struct __CalcBulletLocation_FunctionParams
 	{
 		[FieldOffset(0)]
 		public byte dataMain;
 
-		[FieldOffset(1992)]
+		[FieldOffset(2000)]
 		public nint bulletActor;
 
-		[FieldOffset(2000)]
+		[FieldOffset(2008)]
 		public float delta;
 
-		[FieldOffset(2008)]
+		[FieldOffset(2016)]
 		public nint __WorldContext;
 
-		[FieldOffset(2016)]
+		[FieldOffset(2024)]
 		public FVectorDouble __Result;
 	}
 
@@ -600,14 +603,14 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
-	public static int CreateBulletFromGA(TsBaseCharacter owner, string bulletRowName, FTransformDouble initialTransform, string skillId, bool needSync = true, FVectorDouble targetLocation = default(FVectorDouble))
+	public static int CreateBulletFromGA(TsBaseCharacter owner, string bulletRowName, FTransformDouble initialTransform, string skillId, bool needSync = true, FVectorDouble targetLocation = default(FVectorDouble), string trackTargetSocket = "")
 	{
 		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		string specialBulletToSkillId = GetSpecialBulletToSkillId(bulletRowName, skillId);
 		if (specialBulletToSkillId == "")
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)36, "CreateBulletFromGA的SkillId为空", new ReadOnlySpan<(string, object)>(("bullet", (object)bulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)36, "CreateBulletFromGA的SkillId为空", new ReadOnlySpan<(string, object)>(("bullet", (object)bulletRowName)));
 			return -1;
 		}
 		long? skillContextId = BulletUtil.GetSkillContextId(owner.GetEntityNoBlueprint(), int.Parse(specialBulletToSkillId));
@@ -622,6 +625,7 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		};
 		Entity? entityNoBlueprint = owner.GetEntityNoBlueprint();
 		bulletCreateParams.BattleContext = ((entityNoBlueprint == null) ? null : entityNoBlueprint.GetComponent<BaseSkillComponent>()?.GetSkill(int.Parse(specialBulletToSkillId))?.BattleContext);
+		bulletCreateParams.TrackTargetSocket = trackTargetSocket;
 		return ((ObjectBase)(instance.CreateBulletCustomTarget(owner, bulletRowName, initialTransform2, bulletCreateParams, skillContextId, EBulletCreateSource.Skill)?)).Id ?? (-1);
 	}
 
@@ -1396,12 +1400,13 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 
 	protected unsafe static void __CPPCALL_CreateBulletFromGA_Implementation(__CreateBulletFromGA_FunctionParams* __Params)
 	{
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		TsBaseCharacter orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<TsBaseCharacter>(__Params->owner);
 		string bulletRowName = FString.ToString((void*)(&__Params->bulletRowName));
 		string skillId = FString.ToString((void*)(&__Params->skillId));
-		__Params->__Result = CreateBulletFromGA(orCreateUObjectByNativePointer, bulletRowName, __Params->initialTransform, skillId, __Params->needSync, __Params->targetLocation);
+		string trackTargetSocket = FString.ToString((void*)(&__Params->trackTargetSocket));
+		__Params->__Result = CreateBulletFromGA(orCreateUObjectByNativePointer, bulletRowName, __Params->initialTransform, skillId, __Params->needSync, __Params->targetLocation, trackTargetSocket);
 	}
 
 	protected unsafe static void __CPPCALL_GetBulletActorById_Implementation(__GetBulletActorById_FunctionParams* __Params)
@@ -1435,12 +1440,10 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 
 	protected unsafe static void __CPPCALL_GetCharacterLaunchedBulletIds_Implementation(__GetCharacterLaunchedBulletIds_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<int>? characterLaunchedBulletIds = GetCharacterLaunchedBulletIds(__Params->characterId);
 		if (characterLaunchedBulletIds != null)
 		{
-			((UnrealProxyObject)characterLaunchedBulletIds).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)characterLaunchedBulletIds).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -1479,12 +1482,10 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 
 	protected unsafe static void __CPPCALL_GetAllBullet_Implementation(__GetAllBullet_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<int> allBullet = GetAllBullet();
 		if (allBullet != null)
 		{
-			((UnrealProxyObject)allBullet).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)allBullet).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -1546,20 +1547,16 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FVector> outVertices = new TArray<FVector>((nint)(&__Params->outVertices), true, true);
 		TArray<int> outTriangles = new TArray<int>((nint)(&__Params->outTriangles), true, true);
 		CalcPipe(__Params->centerPoint, __Params->forward, __Params->up, __Params->outsideRadius, __Params->insideRadius, __Params->height, __Params->sectionNum, ref outVertices, ref outTriangles);
 		if (outVertices != null)
 		{
-			((UnrealProxyObject)outVertices).CopyTo((nint)(&__Params->outVertices), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)outVertices).CopyTo((nint)(&__Params->outVertices));
 		}
 		if (outTriangles != null)
 		{
-			((UnrealProxyObject)outTriangles).CopyTo((nint)(&__Params->outTriangles), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)outTriangles).CopyTo((nint)(&__Params->outTriangles));
 		}
 	}
 
@@ -1568,20 +1565,16 @@ public class BulletBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnreal
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FVector> verticesArray = new TArray<FVector>((nint)(&__Params->verticesArray), true, true);
 		TArray<int> trianglesArray = new TArray<int>((nint)(&__Params->trianglesArray), true, true);
 		CalcSector(__Params->centerPoint, __Params->forward, __Params->up, __Params->inAngle, __Params->radius, __Params->height, __Params->sectionNum, ref verticesArray, ref trianglesArray);
 		if (verticesArray != null)
 		{
-			((UnrealProxyObject)verticesArray).CopyTo((nint)(&__Params->verticesArray), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)verticesArray).CopyTo((nint)(&__Params->verticesArray));
 		}
 		if (trianglesArray != null)
 		{
-			((UnrealProxyObject)trianglesArray).CopyTo((nint)(&__Params->trianglesArray), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)trianglesArray).CopyTo((nint)(&__Params->trianglesArray));
 		}
 	}
 

@@ -11,6 +11,10 @@ public class ICrossSceneSyncKillMonster : IQuestCondition
 
 	private bool _PreConditionsInited;
 
+	private IPhantomSuitDrawMonsterMechanism? _MechanismTypeCache;
+
+	private bool _MechanismTypeInited;
+
 	public override EChildQuest Type => (EChildQuest)Instance.Type;
 
 	public override IConditionGroup? PreConditions
@@ -30,6 +34,20 @@ public class ICrossSceneSyncKillMonster : IQuestCondition
 	public virtual int EntityBundleId => Instance.EntityBundleId;
 
 	public virtual int PosEntityId => Instance.PosEntityId;
+
+	public virtual IPhantomSuitDrawMonsterMechanism? MechanismType
+	{
+		get
+		{
+			if (_MechanismTypeInited)
+			{
+				return _MechanismTypeCache;
+			}
+			_MechanismTypeInited = true;
+			_MechanismTypeCache = IPhantomSuitDrawMonsterMechanism.Create(Instance.MechanismType);
+			return _MechanismTypeCache;
+		}
+	}
 
 	public static ICrossSceneSyncKillMonster Create(Aki.UniverseEditor.Interface.Fbs.Quest.ICrossSceneSyncKillMonster? instance)
 	{

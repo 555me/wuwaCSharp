@@ -13,19 +13,19 @@ public sealed class RoguelikeTrialRoleInfoRequest : IMessage<RoguelikeTrialRoleI
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SeasonIdFieldNumber = 12;
+	public const int SeasonIdFieldNumber = 2;
 
 	private int seasonId_;
 
-	public const int TrialRoleIdsFieldNumber = 7;
+	public const int TrialRoleIdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_trialRoleIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_trialRoleIds_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> trialRoleIds_ = new RepeatedField<int>();
 
-	public const int InstIdsFieldNumber = 9;
+	public const int InstIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_instIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_instIds_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> instIds_ = new RepeatedField<int>();
 
@@ -158,13 +158,13 @@ public sealed class RoguelikeTrialRoleInfoRequest : IMessage<RoguelikeTrialRoleI
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		trialRoleIds_.WriteTo(ref output, _repeated_trialRoleIds_codec);
-		instIds_.WriteTo(ref output, _repeated_instIds_codec);
 		if (SeasonId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SeasonId);
 		}
+		instIds_.WriteTo(ref output, _repeated_instIds_codec);
+		trialRoleIds_.WriteTo(ref output, _repeated_trialRoleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,16 +224,16 @@ public sealed class RoguelikeTrialRoleInfoRequest : IMessage<RoguelikeTrialRoleI
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-			case 58u:
-				trialRoleIds_.AddEntriesFrom(ref input, _repeated_trialRoleIds_codec);
+			case 16u:
+				SeasonId = input.ReadInt32();
 				break;
-			case 72u:
-			case 74u:
+			case 40u:
+			case 42u:
 				instIds_.AddEntriesFrom(ref input, _repeated_instIds_codec);
 				break;
-			case 96u:
-				SeasonId = input.ReadInt32();
+			case 80u:
+			case 82u:
+				trialRoleIds_.AddEntriesFrom(ref input, _repeated_trialRoleIds_codec);
 				break;
 			}
 		}

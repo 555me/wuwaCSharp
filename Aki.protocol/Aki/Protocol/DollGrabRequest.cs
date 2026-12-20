@@ -11,11 +11,11 @@ public sealed class DollGrabRequest : IMessage<DollGrabRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIncIdFieldNumber = 8;
+	public const int EntityIncIdFieldNumber = 4;
 
 	private long entityIncId_;
 
-	public const int ItemUniIdFieldNumber = 2;
+	public const int ItemUniIdFieldNumber = 6;
 
 	private int itemUniId_;
 
@@ -151,15 +151,15 @@ public sealed class DollGrabRequest : IMessage<DollGrabRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ItemUniId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ItemUniId);
-		}
 		if (EntityIncId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityIncId);
+		}
+		if (ItemUniId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(ItemUniId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DollGrabRequest : IMessage<DollGrabRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ItemUniId = input.ReadInt32();
-				break;
-			case 64u:
+			case 32u:
 				EntityIncId = input.ReadInt64();
+				break;
+			case 48u:
+				ItemUniId = input.ReadInt32();
 				break;
 			}
 		}

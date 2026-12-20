@@ -13,9 +13,9 @@ public sealed class PhantomBatchRefiningRequest : IMessage<PhantomBatchRefiningR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StackEntriesFieldNumber = 6;
+	public const int StackEntriesFieldNumber = 10;
 
-	private static readonly FieldCodec<PhantomStackConsumeEntry> _repeated_stackEntries_codec = FieldCodec.ForMessage<PhantomStackConsumeEntry>(50u, PhantomStackConsumeEntry.Parser);
+	private static readonly FieldCodec<PhantomStackConsumeEntry> _repeated_stackEntries_codec = FieldCodec.ForMessage<PhantomStackConsumeEntry>(82u, PhantomStackConsumeEntry.Parser);
 
 	private readonly RepeatedField<PhantomStackConsumeEntry> stackEntries_ = new RepeatedField<PhantomStackConsumeEntry>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBatchRefiningRequest : IMessage<PhantomBatchRefiningR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

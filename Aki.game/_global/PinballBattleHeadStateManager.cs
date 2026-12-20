@@ -88,7 +88,7 @@ public class PinballBattleHeadStateManager
 		}
 		if (pinballBattleHeadStateUiBase == null || text == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)91, $"未注册的头部状态UI类型！EntityId: {headContext.EntityId} HeadUiType: {headContext.HeadUiType}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)91, $"未注册的头部状态UI类型！EntityId: {headContext.EntityId} HeadUiType: {headContext.HeadUiType}", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		pinballBattleHeadStateUiBase.InitScaleCurve(HeadStateScaleCurve);

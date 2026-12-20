@@ -11,11 +11,11 @@ public sealed class AbyssReviveCharacterRequest : IMessage<AbyssReviveCharacterR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReviveAllFieldNumber = 2;
+	public const int ReviveAllFieldNumber = 6;
 
 	private bool reviveAll_;
 
-	public const int RoleIdFieldNumber = 13;
+	public const int RoleIdFieldNumber = 11;
 
 	private int roleId_;
 
@@ -153,12 +153,12 @@ public sealed class AbyssReviveCharacterRequest : IMessage<AbyssReviveCharacterR
 	{
 		if (ReviveAll)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(ReviveAll);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class AbyssReviveCharacterRequest : IMessage<AbyssReviveCharacterR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 48u:
 				ReviveAll = input.ReadBool();
 				break;
-			case 104u:
+			case 88u:
 				RoleId = input.ReadInt32();
 				break;
 			}

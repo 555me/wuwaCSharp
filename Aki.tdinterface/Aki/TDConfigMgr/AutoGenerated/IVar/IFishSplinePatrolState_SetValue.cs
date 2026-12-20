@@ -4,6 +4,8 @@ public class IFishSplinePatrolState_SetValue
 {
 	public EFishState Type;
 
+	public int? FishCount;
+
 	public int SplineId;
 
 	public float? NiagaraOrbitSpeed;

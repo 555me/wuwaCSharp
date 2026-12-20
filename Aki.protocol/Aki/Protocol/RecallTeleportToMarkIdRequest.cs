@@ -11,7 +11,7 @@ public sealed class RecallTeleportToMarkIdRequest : IMessage<RecallTeleportToMar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkIdFieldNumber = 4;
+	public const int MarkIdFieldNumber = 11;
 
 	private int markId_;
 
@@ -126,7 +126,7 @@ public sealed class RecallTeleportToMarkIdRequest : IMessage<RecallTeleportToMar
 	{
 		if (MarkId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(MarkId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RecallTeleportToMarkIdRequest : IMessage<RecallTeleportToMar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

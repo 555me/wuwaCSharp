@@ -136,6 +136,22 @@ public class SlidePerformComponent : SlideRailComponent
 		}
 	}
 
+	public override List<int>? OwnedEntityIds
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.OwnedEntityIds;
+			}
+			return PocoInterface?.OwnedEntityIds;
+		}
+		set
+		{
+			GetOrCreatePoco().OwnedEntityIds = value;
+		}
+	}
+
 	public override bool? EdIsLocked
 	{
 		get
@@ -182,7 +198,7 @@ public class SlidePerformComponent : SlideRailComponent
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("SlidePerformComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new SlidePerformComponent_SetValue());
 	}
@@ -221,6 +237,7 @@ public class SlidePerformComponent : SlideRailComponent
 			DownSpeed = DownSpeed,
 			RailSplineEntityId = RailSplineEntityId,
 			ExchangeRailConfigs = ExchangeRailConfigs,
+			OwnedEntityIds = OwnedEntityIds,
 			EdIsLocked = EdIsLocked,
 			SlidePerformConfig = SlidePerformConfig
 		};

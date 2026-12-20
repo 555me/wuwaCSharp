@@ -13,9 +13,9 @@ public sealed class ValidTimeItemResponse : IMessage<ValidTimeItemResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemListFieldNumber = 12;
+	public const int ItemListFieldNumber = 1;
 
-	private static readonly FieldCodec<ValidTimeItem> _repeated_itemList_codec = FieldCodec.ForMessage<ValidTimeItem>(98u, ValidTimeItem.Parser);
+	private static readonly FieldCodec<ValidTimeItem> _repeated_itemList_codec = FieldCodec.ForMessage<ValidTimeItem>(10u, ValidTimeItem.Parser);
 
 	private readonly RepeatedField<ValidTimeItem> itemList_ = new RepeatedField<ValidTimeItem>();
 
@@ -160,7 +160,7 @@ public sealed class ValidTimeItemResponse : IMessage<ValidTimeItemResponse>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

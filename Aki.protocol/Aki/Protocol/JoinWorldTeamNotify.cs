@@ -13,13 +13,13 @@ public sealed class JoinWorldTeamNotify : IMessage<JoinWorldTeamNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OwnerIdFieldNumber = 13;
+	public const int OwnerIdFieldNumber = 9;
 
 	private int ownerId_;
 
-	public const int PlayerInfosFieldNumber = 6;
+	public const int PlayerInfosFieldNumber = 1;
 
-	private static readonly FieldCodec<WorldTeamPlayerInfo> _repeated_playerInfos_codec = FieldCodec.ForMessage<WorldTeamPlayerInfo>(50u, WorldTeamPlayerInfo.Parser);
+	private static readonly FieldCodec<WorldTeamPlayerInfo> _repeated_playerInfos_codec = FieldCodec.ForMessage<WorldTeamPlayerInfo>(10u, WorldTeamPlayerInfo.Parser);
 
 	private readonly RepeatedField<WorldTeamPlayerInfo> playerInfos_ = new RepeatedField<WorldTeamPlayerInfo>();
 
@@ -145,7 +145,7 @@ public sealed class JoinWorldTeamNotify : IMessage<JoinWorldTeamNotify>, IMessag
 		playerInfos_.WriteTo(ref output, _repeated_playerInfos_codec);
 		if (OwnerId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(OwnerId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class JoinWorldTeamNotify : IMessage<JoinWorldTeamNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 10u:
 				playerInfos_.AddEntriesFrom(ref input, _repeated_playerInfos_codec);
 				break;
-			case 104u:
+			case 72u:
 				OwnerId = input.ReadInt32();
 				break;
 			}

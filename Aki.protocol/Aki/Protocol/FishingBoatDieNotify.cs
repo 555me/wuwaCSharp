@@ -11,15 +11,15 @@ public sealed class FishingBoatDieNotify : IMessage<FishingBoatDieNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int PosFieldNumber = 14;
+	public const int PosFieldNumber = 4;
 
 	private Vector pos_;
 
-	public const int RotFieldNumber = 4;
+	public const int RotFieldNumber = 3;
 
 	private Rotator rot_;
 
@@ -178,20 +178,20 @@ public sealed class FishingBoatDieNotify : IMessage<FishingBoatDieNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(EntityId);
-		}
 		if (rot_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Rot);
 		}
 		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Pos);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -273,22 +273,22 @@ public sealed class FishingBoatDieNotify : IMessage<FishingBoatDieNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				EntityId = input.ReadInt64();
-				break;
-			case 34u:
+			case 26u:
 				if (rot_ == null)
 				{
 					Rot = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rot);
 				break;
-			case 114u:
+			case 34u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
+				break;
+			case 96u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

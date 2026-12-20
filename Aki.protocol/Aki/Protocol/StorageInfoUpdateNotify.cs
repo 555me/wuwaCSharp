@@ -13,15 +13,15 @@ public sealed class StorageInfoUpdateNotify : IMessage<StorageInfoUpdateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddsFieldNumber = 5;
+	public const int AddsFieldNumber = 6;
 
-	private static readonly FieldCodec<ClientStorageInfo> _repeated_adds_codec = FieldCodec.ForMessage<ClientStorageInfo>(42u, ClientStorageInfo.Parser);
+	private static readonly FieldCodec<ClientStorageInfo> _repeated_adds_codec = FieldCodec.ForMessage<ClientStorageInfo>(50u, ClientStorageInfo.Parser);
 
 	private readonly RepeatedField<ClientStorageInfo> adds_ = new RepeatedField<ClientStorageInfo>();
 
-	public const int UpdatesFieldNumber = 8;
+	public const int UpdatesFieldNumber = 13;
 
-	private static readonly FieldCodec<ClientStorageInfo> _repeated_updates_codec = FieldCodec.ForMessage<ClientStorageInfo>(66u, ClientStorageInfo.Parser);
+	private static readonly FieldCodec<ClientStorageInfo> _repeated_updates_codec = FieldCodec.ForMessage<ClientStorageInfo>(106u, ClientStorageInfo.Parser);
 
 	private readonly RepeatedField<ClientStorageInfo> updates_ = new RepeatedField<ClientStorageInfo>();
 
@@ -148,8 +148,8 @@ public sealed class StorageInfoUpdateNotify : IMessage<StorageInfoUpdateNotify>,
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		adds_.WriteTo(ref output, _repeated_adds_codec);
-		updates_.WriteTo(ref output, _repeated_updates_codec);
 		removes_.WriteTo(ref output, _repeated_removes_codec);
+		updates_.WriteTo(ref output, _repeated_updates_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -203,15 +203,15 @@ public sealed class StorageInfoUpdateNotify : IMessage<StorageInfoUpdateNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 50u:
 				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
-				break;
-			case 66u:
-				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
 				break;
 			case 96u:
 			case 98u:
 				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
+				break;
+			case 106u:
+				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
 				break;
 			}
 		}

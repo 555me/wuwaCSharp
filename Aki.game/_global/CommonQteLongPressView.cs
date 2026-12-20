@@ -276,12 +276,12 @@ public class CommonQteLongPressView : CommonQteViewBase<CommonQteLongPressContex
 			}
 		}
 
-		public void RefreshIcon(ULGUITexturePackerSpriteData sprite)
+		public void RefreshIcon(ULGUISpriteData_BaseObject sprite)
 		{
 			UUISprite? iconItem = IconItem;
 			if (iconItem != null)
 			{
-				((UUISpriteBase)iconItem).SetSprite((ULGUISpriteData_BaseObject)(object)sprite, false);
+				((UUISpriteBase)iconItem).SetSprite(sprite, false);
 			}
 			UUISprite? iconItem2 = IconItem;
 			if (iconItem2 != null)
@@ -491,7 +491,7 @@ public class CommonQteLongPressView : CommonQteViewBase<CommonQteLongPressContex
 		QteItem?.RefreshAction(action);
 	}
 
-	protected override void OnRefreshIcon(ULGUITexturePackerSpriteData sprite)
+	protected override void OnRefreshIcon(ULGUISpriteData_BaseObject sprite)
 	{
 		QteItem?.RefreshIcon(sprite);
 	}

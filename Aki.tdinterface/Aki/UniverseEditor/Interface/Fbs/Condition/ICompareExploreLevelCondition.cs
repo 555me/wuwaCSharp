@@ -47,11 +47,6 @@ public struct ICompareExploreLevelCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICompareExploreLevelCondition GetRootAsICompareExploreLevelCondition(ByteBuffer _bb)
 	{
 		return GetRootAsICompareExploreLevelCondition(_bb, default);
@@ -73,67 +68,5 @@ public struct ICompareExploreLevelCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICompareExploreLevelCondition> CreateICompareExploreLevelCondition(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, ECompare Compare = ECompare.Eq, int Level = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddLevel(builder, Level);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICompareExploreLevelCondition(builder);
-	}
-
-	public static void StartICompareExploreLevelCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddLevel(FlatBufferBuilder builder, int level)
-	{
-		builder.AddInt(2, level, 0);
-	}
-
-	public static Offset<ICompareExploreLevelCondition> EndICompareExploreLevelCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICompareExploreLevelCondition>(builder.EndTable());
-	}
-
-	public ICompareExploreLevelConditionT UnPack()
-	{
-		ICompareExploreLevelConditionT compareExploreLevelConditionT = new ICompareExploreLevelConditionT();
-		UnPackTo(compareExploreLevelConditionT);
-		return compareExploreLevelConditionT;
-	}
-
-	public void UnPackTo(ICompareExploreLevelConditionT _o)
-	{
-		_o.Type = Type;
-		_o.Compare = Compare;
-		_o.Level = Level;
-	}
-
-	public static Offset<ICompareExploreLevelCondition> Pack(FlatBufferBuilder builder, ICompareExploreLevelConditionT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICompareExploreLevelCondition(builder, _o.Type, _o.Compare, _o.Level);
 	}
 }

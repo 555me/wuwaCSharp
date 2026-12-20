@@ -11,7 +11,7 @@ public sealed class PrivateMessageNotify : IMessage<PrivateMessageNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChatContentFieldNumber = 13;
+	public const int ChatContentFieldNumber = 5;
 
 	private ChatContentProto chatContent_;
 
@@ -126,7 +126,7 @@ public sealed class PrivateMessageNotify : IMessage<PrivateMessageNotify>, IMess
 	{
 		if (chatContent_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)ChatContent);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PrivateMessageNotify : IMessage<PrivateMessageNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

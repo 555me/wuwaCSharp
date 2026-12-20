@@ -34,11 +34,6 @@ public struct IEnableNearbyTracking : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnableNearbyTracking GetRootAsIEnableNearbyTracking(ByteBuffer _bb)
 	{
 		return GetRootAsIEnableNearbyTracking(_bb, default);
@@ -80,78 +75,5 @@ public struct IEnableNearbyTracking : IFlatbufferObject
 	public IControlTrackingSelf ControlTypeAsIControlTrackingSelf()
 	{
 		return this.ControlType<IControlTrackingSelf>().Value;
-	}
-
-	public static Offset<IEnableNearbyTracking> CreateIEnableNearbyTracking(FlatBufferBuilder builder, bool IsEnable = false, TControlTrackingType ControlType_type = TControlTrackingType.NONE, int ControlTypeOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddControlType(builder, ControlTypeOffset);
-		AddControlTypeType(builder, ControlType_type);
-		AddIsEnable(builder, IsEnable);
-		return EndIEnableNearbyTracking(builder);
-	}
-
-	public static void StartIEnableNearbyTracking(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddIsEnable(FlatBufferBuilder builder, bool isEnable)
-	{
-		builder.AddBool(0, isEnable, false);
-	}
-
-	public static void AddControlTypeType(FlatBufferBuilder builder, TControlTrackingType controlTypeType)
-	{
-		builder.AddByte(1, (byte)controlTypeType, (byte)0);
-	}
-
-	public static void AddControlType(FlatBufferBuilder builder, int controlTypeOffset)
-	{
-		builder.AddOffset(2, controlTypeOffset, 0);
-	}
-
-	public static Offset<IEnableNearbyTracking> EndIEnableNearbyTracking(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnableNearbyTracking>(builder.EndTable());
-	}
-
-	public IEnableNearbyTrackingT UnPack()
-	{
-		IEnableNearbyTrackingT enableNearbyTrackingT = new IEnableNearbyTrackingT();
-		UnPackTo(enableNearbyTrackingT);
-		return enableNearbyTrackingT;
-	}
-
-	public void UnPackTo(IEnableNearbyTrackingT _o)
-	{
-		_o.IsEnable = IsEnable;
-		_o.ControlType = new TControlTrackingTypeUnion();
-		_o.ControlType.Type = ControlTypeType;
-		switch (ControlTypeType)
-		{
-		case TControlTrackingType.IControlTrackingOther:
-			_o.ControlType.Value = (this.ControlType<IControlTrackingOther>().HasValue ? this.ControlType<IControlTrackingOther>().Value.UnPack() : null);
-			break;
-		case TControlTrackingType.IControlTrackingSelf:
-			_o.ControlType.Value = (this.ControlType<IControlTrackingSelf>().HasValue ? this.ControlType<IControlTrackingSelf>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IEnableNearbyTracking> Pack(FlatBufferBuilder builder, IEnableNearbyTrackingT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TControlTrackingType controlType_type = ((_o.ControlType != null) ? _o.ControlType.Type : TControlTrackingType.NONE);
-		int controlTypeOffset = ((_o.ControlType != null) ? TControlTrackingTypeUnion.Pack(builder, _o.ControlType) : 0);
-		return CreateIEnableNearbyTracking(builder, _o.IsEnable, controlType_type, controlTypeOffset);
 	}
 }

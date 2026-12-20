@@ -95,7 +95,7 @@ public class BulletActionInitCollision : BulletActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Bullet", BulletInfo?.BulletRowName);
 			buffer[1] = ("Location", CollisionInfo.LastFramePosition);
-			instance.Info((ELogModule)72, (ELogAuthor)21, "BulletActionInitCollision", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)74, (ELogAuthor)21, "BulletActionInitCollision", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (CollisionInfo.ActiveDelayMs <= 0f)
 		{
@@ -376,7 +376,7 @@ public class BulletActionInitCollision : BulletActionBase
 		{
 			if (!centerLocalLocation.IsZero())
 			{
-				Log.Instance.Warn((ELogModule)72, (ELogAuthor)17, "出于性能考虑，大球体的中心位置偏移不会生效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)74, (ELogAuthor)17, "出于性能考虑，大球体的中心位置偏移不会生效", default(ReadOnlySpan<(string, object)>));
 				centerLocalLocation.Reset();
 			}
 			BulletInfo.IsCollisionRelativeLocationZero = true;
@@ -404,12 +404,12 @@ public class BulletActionInitCollision : BulletActionBase
 		}
 		else if (size.Y >= 360.0)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "扇形子弹的角度超过360！请使用柱形", new ReadOnlySpan<(string, object)>(("ID", (object)BulletInfo.BulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "扇形子弹的角度超过360！请使用柱形", new ReadOnlySpan<(string, object)>(("ID", (object)BulletInfo.BulletRowName)));
 			size.Y = 360.0;
 		}
 		else if (size.Y <= 0.0)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "扇形子弹的角度小于0！请检查", new ReadOnlySpan<(string, object)>(("ID", (object)BulletInfo.BulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "扇形子弹的角度小于0！请检查", new ReadOnlySpan<(string, object)>(("ID", (object)BulletInfo.BulletRowName)));
 			size.Y = 90.0;
 		}
 		if (collisionComponent != null)

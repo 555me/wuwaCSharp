@@ -11,7 +11,7 @@ public sealed class TraceRecallQuestNotify : IMessage<TraceRecallQuestNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallQuestIdFieldNumber = 6;
+	public const int RecallQuestIdFieldNumber = 12;
 
 	private int recallQuestId_;
 
@@ -126,7 +126,7 @@ public sealed class TraceRecallQuestNotify : IMessage<TraceRecallQuestNotify>, I
 	{
 		if (RecallQuestId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(RecallQuestId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TraceRecallQuestNotify : IMessage<TraceRecallQuestNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

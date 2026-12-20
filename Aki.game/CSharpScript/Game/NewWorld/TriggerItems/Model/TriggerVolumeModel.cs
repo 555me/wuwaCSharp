@@ -20,17 +20,20 @@ public class TriggerVolumeModel : ModelBase
 
 	public void AddTriggerVolume(int groupId, int index, TsTriggerVolume tsTriggerVolume)
 	{
-		if (!TriggerVolumeCache.TryGetValue(groupId, out Dictionary<int, TsTriggerVolume> value))
+		if (TriggerVolumeCache != null)
 		{
-			value = new Dictionary<int, TsTriggerVolume>();
-			TriggerVolumeCache[groupId] = value;
+			if (!TriggerVolumeCache.TryGetValue(groupId, out Dictionary<int, TsTriggerVolume> value))
+			{
+				value = new Dictionary<int, TsTriggerVolume>();
+				TriggerVolumeCache[groupId] = value;
+			}
+			value[index] = tsTriggerVolume;
 		}
-		value[index] = tsTriggerVolume;
 	}
 
 	public void RemoveTriggerVolume(int groupId, int index)
 	{
-		if (TriggerVolumeCache.TryGetValue(groupId, out Dictionary<int, TsTriggerVolume> value))
+		if (TriggerVolumeCache != null && TriggerVolumeCache.TryGetValue(groupId, out Dictionary<int, TsTriggerVolume> value))
 		{
 			value.Remove(index);
 		}
@@ -38,7 +41,7 @@ public class TriggerVolumeModel : ModelBase
 
 	public TsTriggerVolume? GetTriggerVolume(int groupId, int index)
 	{
-		if (!TriggerVolumeCache.TryGetValue(groupId, out Dictionary<int, TsTriggerVolume> value))
+		if (TriggerVolumeCache == null || !TriggerVolumeCache.TryGetValue(groupId, out Dictionary<int, TsTriggerVolume> value))
 		{
 			return null;
 		}

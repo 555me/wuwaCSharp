@@ -11,11 +11,11 @@ public sealed class QuestRedDotRequest : IMessage<QuestRedDotRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 14;
+	public const int QuestIdFieldNumber = 3;
 
 	private int questId_;
 
-	public const int OperateFieldNumber = 11;
+	public const int OperateFieldNumber = 15;
 
 	private int operate_;
 
@@ -151,15 +151,15 @@ public sealed class QuestRedDotRequest : IMessage<QuestRedDotRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Operate != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(Operate);
-		}
 		if (QuestId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(QuestId);
+		}
+		if (Operate != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(Operate);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class QuestRedDotRequest : IMessage<QuestRedDotRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				Operate = input.ReadInt32();
-				break;
-			case 112u:
+			case 24u:
 				QuestId = input.ReadInt32();
+				break;
+			case 120u:
+				Operate = input.ReadInt32();
 				break;
 			}
 		}

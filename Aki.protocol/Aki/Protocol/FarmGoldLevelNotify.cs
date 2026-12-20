@@ -11,11 +11,11 @@ public sealed class FarmGoldLevelNotify : IMessage<FarmGoldLevelNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 4;
+	public const int ActivityIdFieldNumber = 13;
 
 	private int activityId_;
 
-	public const int LevelPlayTasksFieldNumber = 1;
+	public const int LevelPlayTasksFieldNumber = 7;
 
 	private FarmGoldLevelPlayInfo levelPlayTasks_;
 
@@ -153,12 +153,12 @@ public sealed class FarmGoldLevelNotify : IMessage<FarmGoldLevelNotify>, IMessag
 	{
 		if (levelPlayTasks_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)LevelPlayTasks);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class FarmGoldLevelNotify : IMessage<FarmGoldLevelNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 58u:
 				if (levelPlayTasks_ == null)
 				{
 					LevelPlayTasks = new FarmGoldLevelPlayInfo();
 				}
 				input.ReadMessage((IMessage)(object)LevelPlayTasks);
 				break;
-			case 32u:
+			case 104u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

@@ -13,9 +13,9 @@ public sealed class FlagStrongholdInfoUpdateNotify : IMessage<FlagStrongholdInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlagStrongholdInfoFieldNumber = 15;
+	public const int FlagStrongholdInfoFieldNumber = 11;
 
-	private static readonly FieldCodec<FlagStrongholdInfo> _repeated_flagStrongholdInfo_codec = FieldCodec.ForMessage<FlagStrongholdInfo>(122u, Aki.Protocol.FlagStrongholdInfo.Parser);
+	private static readonly FieldCodec<FlagStrongholdInfo> _repeated_flagStrongholdInfo_codec = FieldCodec.ForMessage<FlagStrongholdInfo>(90u, Aki.Protocol.FlagStrongholdInfo.Parser);
 
 	private readonly RepeatedField<FlagStrongholdInfo> flagStrongholdInfo_ = new RepeatedField<FlagStrongholdInfo>();
 
@@ -160,7 +160,7 @@ public sealed class FlagStrongholdInfoUpdateNotify : IMessage<FlagStrongholdInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -482,7 +482,7 @@ public class PlotTipsViewBase : UiPanelBase
 				UiViewBase viewByName = UiManager.Instance.GetViewByName(param.ViewName.Value);
 				if (viewByName == null)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotViewHud] 父界面已经不在，子界面直接关闭", new ReadOnlySpan<(string, object)>(("parent", (object)param.ViewName.Value)));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotViewHud] 父界面已经不在，子界面直接关闭", new ReadOnlySpan<(string, object)>(("parent", (object)param.ViewName.Value)));
 					val2 = plotTipsViewBase.CloseAsync();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -497,7 +497,7 @@ public class PlotTipsViewBase : UiPanelBase
 				viewByName.AddChild(plotTipsViewBase);
 				if (viewByName.IsHideOrHiding)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotViewHud] 父界面已经隐藏，attach时子界面主动隐藏", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotViewHud] 父界面已经隐藏，attach时子界面主动隐藏", default(ReadOnlySpan<(string, object)>));
 					plotTipsViewBase.Hide();
 				}
 				result = true;
@@ -815,7 +815,7 @@ public class PlotTipsViewBase : UiPanelBase
 		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
 		if (SubmitTimer != null)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 语音完成或没有语音，恢复提交字幕定时", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 语音完成或没有语音，恢复提交字幕定时", default(ReadOnlySpan<(string, object)>));
 			SubmitTimer.Resume();
 			return;
 		}
@@ -860,7 +860,7 @@ public class PlotTipsViewBase : UiPanelBase
 			{
 				FlowController.Instance.LogError("[PlotTips] 没有对话人", default(ReadOnlySpan<(string, object)>));
 			}
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 字幕:", new ReadOnlySpan<(string, object)>(("Text", (object)text)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 字幕:", new ReadOnlySpan<(string, object)>(("Text", (object)text)));
 		}
 		if (CurLang != LanguageSystem.Instance.PackageAudio)
 		{
@@ -890,7 +890,7 @@ public class PlotTipsViewBase : UiPanelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("delay", delay);
 		buffer[1] = ("isPause", needPause);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 开始延迟完成字幕", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 开始延迟完成字幕", (ReadOnlySpan<(string, object)>)buffer);
 		SubmitTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 		{
 			ITalkItem currentConfig = CurrentConfig;
@@ -907,7 +907,7 @@ public class PlotTipsViewBase : UiPanelBase
 	{
 		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 暂停字幕", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 暂停字幕", default(ReadOnlySpan<(string, object)>));
 		TimerHandle? submitTimer = SubmitTimer;
 		if (submitTimer != null)
 		{
@@ -915,7 +915,7 @@ public class PlotTipsViewBase : UiPanelBase
 		}
 		if (PlotPlayEventResult != 0)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 暂停音频播放", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 暂停音频播放", default(ReadOnlySpan<(string, object)>));
 			AudioSystem.Instance.ExecuteAction(PlotPlayEventResult, (EAudioActionType)1, (Nullable)new ExecuteActionArgs
 			{
 				TransitionDuration = 1000
@@ -1005,7 +1005,7 @@ public class PlotTipsViewBase : UiPanelBase
 		string text = instance.parseAudioEventPath(value2.SubtitleEvent);
 		if (PlotPlayEventResult == 0)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 语音播放", new ReadOnlySpan<(string, object)>(("mediaName", (object)mediaName)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 语音播放", new ReadOnlySpan<(string, object)>(("mediaName", (object)mediaName)));
 			CallbackEnableId++;
 			int id = CallbackEnableId;
 			AudioSystem instance2 = AudioSystem.Instance;
@@ -1029,7 +1029,7 @@ public class PlotTipsViewBase : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("mediaName", mediaName);
 				buffer[1] = ("callbackType", callbackType);
-				instance3.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 语音播放完成回调", (ReadOnlySpan<(string, object)>)buffer);
+				instance3.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 语音播放完成回调", (ReadOnlySpan<(string, object)>)buffer);
 				if ((int)callbackType == 0 && id == CallbackEnableId)
 				{
 					PlotPlayEventResult = 0;
@@ -1046,7 +1046,7 @@ public class PlotTipsViewBase : UiPanelBase
 			{
 				TransitionDuration = 1000
 			});
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 恢复音频播放", new ReadOnlySpan<(string, object)>(("mediaName", (object)mediaName)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 恢复音频播放", new ReadOnlySpan<(string, object)>(("mediaName", (object)mediaName)));
 		}
 		return true;
 	}
@@ -1107,7 +1107,7 @@ public class PlotTipsViewBase : UiPanelBase
 		string eventName = instance2.parseAudioEventPath(value.AkEvent);
 		if (PlotPlayEventResult == 0)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 语气播放", new ReadOnlySpan<(string, object)>(("event", (object)eventName)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 语气播放", new ReadOnlySpan<(string, object)>(("event", (object)eventName)));
 			CallbackEnableId++;
 			int id = CallbackEnableId;
 			PlotPlayEventResult = AudioSystem.Instance.PostEvent(eventName, (AActor)null, (Nullable)new PostEventArgs
@@ -1116,7 +1116,7 @@ public class PlotTipsViewBase : UiPanelBase
 				CallbackHandler = (EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo) =>
 				{
 					//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotTips] 语气播放完成回调", new ReadOnlySpan<(string, object)>(("event", (object)eventName)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotTips] 语气播放完成回调", new ReadOnlySpan<(string, object)>(("event", (object)eventName)));
 					if ((int)callbackType == 0 && id == CallbackEnableId)
 					{
 						PlotPlayEventResult = 0;

@@ -104,7 +104,7 @@ public class HandbookDisplayGrid : GridProxyAbstract<IHandbookGridData>
 		{
 			if (MarkId <= 0)
 			{
-				Log.Instance.Error((ELogModule)233, (ELogAuthor)59, "HandbookDisplayGrid 无效markId", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)236, (ELogAuthor)59, "HandbookDisplayGrid 无效markId", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			WorldMapViewOpenParams data = new WorldMapViewOpenParams

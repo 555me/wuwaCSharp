@@ -13,13 +13,13 @@ public sealed class FriendApplyHandleResponse : IMessage<FriendApplyHandleRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandledMapFieldNumber = 8;
+	public const int HandledMapFieldNumber = 7;
 
-	private static readonly Codec<int, ErrorCode> _map_handledMap_codec = new Codec<int, ErrorCode>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<ErrorCode>(16u, (Func<ErrorCode, int>)((ErrorCode x) => (int)x), (Func<int, ErrorCode>)((int x) => (ErrorCode)x), ErrorCode.Success), 66u);
+	private static readonly Codec<int, ErrorCode> _map_handledMap_codec = new Codec<int, ErrorCode>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<ErrorCode>(16u, (Func<ErrorCode, int>)((ErrorCode x) => (int)x), (Func<int, ErrorCode>)((int x) => (ErrorCode)x), ErrorCode.Success), 58u);
 
 	private readonly MapField<int, ErrorCode> handledMap_ = new MapField<int, ErrorCode>();
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
@@ -142,12 +142,12 @@ public sealed class FriendApplyHandleResponse : IMessage<FriendApplyHandleRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		handledMap_.WriteTo(ref output, _map_handledMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
-		handledMap_.WriteTo(ref output, _map_handledMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class FriendApplyHandleResponse : IMessage<FriendApplyHandleRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 66u:
+			case 58u:
 				handledMap_.AddEntriesFrom(ref input, _map_handledMap_codec);
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Common.Event;
@@ -363,7 +364,8 @@ public class RouletteGridBase : UiPanelBase
 			(8, typeof(UUIItem)),
 			(9, typeof(UUIText)),
 			(10, typeof(UUIText)),
-			(11, typeof(UUIItem))
+			(11, typeof(UUIItem)),
+			(12, typeof(UUIItem))
 		};
 	}
 
@@ -402,6 +404,7 @@ public class RouletteGridBase : UiPanelBase
 		return UniTask.CompletedTask;
 	}
 
+	[MemberNotNullWhen(true, "Data")]
 	public bool IsDataValid()
 	{
 		if (Data != null)
@@ -413,7 +416,8 @@ public class RouletteGridBase : UiPanelBase
 
 	public void RefreshGrid(RouletteData data)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		data.ShouldShowSkillChangeCircleIcon = data.GridType == ERouletteGridType.Explore && data.Id == 7013;
 		Data = data;
 		HideBeforeRefreshState();
 		UiAsyncTask task = new UiAsyncTask("RouletteGridBase.RefreshGrid", [AsyncStateMachine(typeof(_003C_003CRefreshGrid_003Eb__9_0_003Ed))] () =>
@@ -518,6 +522,7 @@ public class RouletteGridBase : UiPanelBase
 
 	private void HideBeforeRefreshState()
 	{
+		SetSkillChangeCircleIconActive(isActive: false);
 		GetItem(1).SetUIActive(false);
 		GetItem(4).SetUIActive(false);
 		GetItem(8).SetUIActive(false);
@@ -554,6 +559,7 @@ public class RouletteGridBase : UiPanelBase
 		}
 		GetIconItem(!IsIconTexture).SetUIActive(false);
 		GetIconItem(IsIconTexture).SetUIActive(state == EGridBehavior.Normal || state == EGridBehavior.Forbidden || state == EGridBehavior.Lock);
+		SetSkillChangeCircleIconActive(Data.ShouldShowSkillChangeCircleIcon);
 	}
 
 	public void SetGridEquipped(bool bSelect)
@@ -644,5 +650,10 @@ public class RouletteGridBase : UiPanelBase
 
 	protected virtual void OnSelect(bool bSelect)
 	{
+	}
+
+	protected void SetSkillChangeCircleIconActive(bool isActive)
+	{
+		GetItem(12).SetUIActive(isActive);
 	}
 }

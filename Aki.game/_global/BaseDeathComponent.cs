@@ -30,6 +30,8 @@ public class BaseDeathComponent : EntityComponent
 
 	protected bool IsDyingInternal;
 
+	protected bool IsLossDyingInternal;
+
 	protected BaseMontageComponent? MontageComponent;
 
 	protected PawnTimeScaleComponent? TimeScaleComponent;
@@ -64,6 +66,11 @@ public class BaseDeathComponent : EntityComponent
 		return IsDyingInternal;
 	}
 
+	public bool IsLossDying()
+	{
+		return IsLossDyingInternal;
+	}
+
 	public bool IsDeadOrDying()
 	{
 		if (!IsDeadInternal)
@@ -87,6 +94,7 @@ public class BaseDeathComponent : EntityComponent
 		instance.Info((ELogModule)35, (ELogAuthor)20, "[DeathComponent]执行角色死亡逻辑", (ReadOnlySpan<(string, object)>)buffer);
 		IsDeadInternal = true;
 		IsDyingInternal = false;
+		IsLossDyingInternal = false;
 		TimeScaleComponent?.RemoveAllTimeScale();
 		return true;
 	}
@@ -104,7 +112,25 @@ public class BaseDeathComponent : EntityComponent
 		buffer[1] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 		instance.Info((ELogModule)35, (ELogAuthor)68, "[DeathComponent]执行角色濒死逻辑", (ReadOnlySpan<(string, object)>)buffer);
 		IsDyingInternal = true;
+		IsLossDyingInternal = false;
 		TimeScaleComponent?.RemoveAllTimeScale();
+		return true;
+	}
+
+	public virtual bool ExecuteLossDying(long? contextId)
+	{
+		if (IsLossDyingInternal)
+		{
+			Log.Instance.Error((ELogModule)29, (ELogAuthor)68, "实体重复失亡", new ReadOnlySpan<(string, object)>(("entityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			return false;
+		}
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("Entity", ((object)((EntityComponent)this).Entity).ToString());
+		buffer[1] = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
+		instance.Info((ELogModule)35, (ELogAuthor)68, "[DeathComponent]执行角色失亡逻辑", (ReadOnlySpan<(string, object)>)buffer);
+		IsLossDyingInternal = true;
+		IsDyingInternal = false;
 		return true;
 	}
 
@@ -280,6 +306,7 @@ public class BaseDeathComponent : EntityComponent
 		BaseDeathComponent baseDeathComponent = (BaseDeathComponent)(object)componentTemplate;
 		IsDeadInternal = baseDeathComponent.IsDeadInternal;
 		IsDyingInternal = baseDeathComponent.IsDyingInternal;
+		IsLossDyingInternal = baseDeathComponent.IsLossDyingInternal;
 		if (baseDeathComponent.MontageComponent == null)
 		{
 			MontageComponent = null;

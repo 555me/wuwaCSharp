@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using Aki.TDConfigMgr.Action;
 
 namespace CSharpScript.Game.Module.Plot.Flow;
@@ -17,8 +18,6 @@ public class FlowListData : IStaticVariableResetter
 
 	public void Init(IFlowListInfo flowList)
 	{
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Invalid comparison between Unknown and I4
 		IdsMap = new Dictionary<int, IFlowInfo>();
 		if (flowList.Flows == null)
 		{
@@ -26,30 +25,41 @@ public class FlowListData : IStaticVariableResetter
 		}
 		foreach (IFlowInfo flow in flowList.Flows)
 		{
-			foreach (IStateInfo state in flow.States)
+			IdsMap[flow.Id] = flow;
+		}
+	}
+
+	[Conditional("WITH_EDITOR")]
+	private static void ApplyPlotAudioVoice(IFlowInfo flow)
+	{
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Invalid comparison between Unknown and I4
+		if (AudioCache == null || AudioCache.Count == 0)
+		{
+			return;
+		}
+		foreach (IStateInfo state in flow.States)
+		{
+			foreach (ActionInfo action in state.Actions)
 			{
-				foreach (ActionInfo action in state.Actions)
+				if ((int)action.Name != 87)
 				{
-					if ((int)action.Name != 85)
+					continue;
+				}
+				ActionParams val = action.Params;
+				ShowTalk val2 = (ShowTalk)(object)((val is ShowTalk) ? val : null);
+				if (((val2 != null) ? val2.TalkItems : null) == null)
+				{
+					continue;
+				}
+				foreach (ITalkItem talkItem in val2.TalkItems)
+				{
+					if (AudioCache.Contains(talkItem.TidTalk))
 					{
-						continue;
-					}
-					ActionParams val = action.Params;
-					ShowTalk val2 = (ShowTalk)(object)((val is ShowTalk) ? val : null);
-					if (((val2 != null) ? val2.TalkItems : null) == null)
-					{
-						continue;
-					}
-					foreach (ITalkItem talkItem in val2.TalkItems)
-					{
-						if (AudioCache.Contains(talkItem.TidTalk))
-						{
-							talkItem.PlayVoice = true;
-						}
+						talkItem.PlayVoice = true;
 					}
 				}
 			}
-			IdsMap[flow.Id] = flow;
 		}
 	}
 

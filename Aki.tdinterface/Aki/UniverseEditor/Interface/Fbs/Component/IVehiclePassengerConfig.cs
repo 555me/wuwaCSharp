@@ -34,11 +34,6 @@ public struct IVehiclePassengerConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehiclePassengerConfig GetRootAsIVehiclePassengerConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIVehiclePassengerConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IVehiclePassengerConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehiclePassengerConfig> CreateIVehiclePassengerConfig(FlatBufferBuilder builder, int PassengerNpc = 0, int Seat = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSeat(builder, Seat);
-		AddPassengerNpc(builder, PassengerNpc);
-		return EndIVehiclePassengerConfig(builder);
-	}
-
-	public static void StartIVehiclePassengerConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddPassengerNpc(FlatBufferBuilder builder, int passengerNpc)
-	{
-		builder.AddInt(0, passengerNpc, 0);
-	}
-
-	public static void AddSeat(FlatBufferBuilder builder, int seat)
-	{
-		builder.AddInt(1, seat, 0);
-	}
-
-	public static Offset<IVehiclePassengerConfig> EndIVehiclePassengerConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehiclePassengerConfig>(builder.EndTable());
-	}
-
-	public IVehiclePassengerConfigT UnPack()
-	{
-		IVehiclePassengerConfigT vehiclePassengerConfigT = new IVehiclePassengerConfigT();
-		UnPackTo(vehiclePassengerConfigT);
-		return vehiclePassengerConfigT;
-	}
-
-	public void UnPackTo(IVehiclePassengerConfigT _o)
-	{
-		_o.PassengerNpc = PassengerNpc;
-		_o.Seat = Seat;
-	}
-
-	public static Offset<IVehiclePassengerConfig> Pack(FlatBufferBuilder builder, IVehiclePassengerConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehiclePassengerConfig(builder, _o.PassengerNpc, _o.Seat);
 	}
 }

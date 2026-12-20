@@ -11,19 +11,19 @@ public sealed class MotorFightMonsterDropNotify : IMessage<MotorFightMonsterDrop
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIndexFieldNumber = 11;
+	public const int SubLevelIndexFieldNumber = 12;
 
 	private int subLevelIndex_;
 
-	public const int WaveGroupIndexFieldNumber = 14;
+	public const int WaveGroupIndexFieldNumber = 3;
 
 	private int waveGroupIndex_;
 
-	public const int MonsterIdFieldNumber = 4;
+	public const int MonsterIdFieldNumber = 15;
 
 	private int monsterId_;
 
-	public const int BuffGateIdFieldNumber = 15;
+	public const int BuffGateIdFieldNumber = 6;
 
 	private int buffGateId_;
 
@@ -205,25 +205,25 @@ public sealed class MotorFightMonsterDropNotify : IMessage<MotorFightMonsterDrop
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (MonsterId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(MonsterId);
-		}
-		if (SubLevelIndex != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(SubLevelIndex);
-		}
 		if (WaveGroupIndex != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(WaveGroupIndex);
 		}
 		if (BuffGateId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(BuffGateId);
+		}
+		if (SubLevelIndex != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(SubLevelIndex);
+		}
+		if (MonsterId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(MonsterId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class MotorFightMonsterDropNotify : IMessage<MotorFightMonsterDrop
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				MonsterId = input.ReadInt32();
-				break;
-			case 88u:
-				SubLevelIndex = input.ReadInt32();
-				break;
-			case 112u:
+			case 24u:
 				WaveGroupIndex = input.ReadInt32();
 				break;
-			case 120u:
+			case 48u:
 				BuffGateId = input.ReadInt32();
+				break;
+			case 96u:
+				SubLevelIndex = input.ReadInt32();
+				break;
+			case 120u:
+				MonsterId = input.ReadInt32();
 				break;
 			}
 		}

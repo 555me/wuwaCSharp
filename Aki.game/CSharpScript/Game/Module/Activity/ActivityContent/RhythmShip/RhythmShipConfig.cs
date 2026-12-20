@@ -83,7 +83,7 @@ public class RhythmShipConfig : ConfigBase
 		Nullable config = ConfigRhythmEffectById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)59, "RhythmEffect not found", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)59, "RhythmEffect not found", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;

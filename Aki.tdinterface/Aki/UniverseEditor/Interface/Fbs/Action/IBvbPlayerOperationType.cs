@@ -21,11 +21,6 @@ public struct IBvbPlayerOperationType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbPlayerOperationType GetRootAsIBvbPlayerOperationType(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbPlayerOperationType(_bb, default);
@@ -47,53 +42,5 @@ public struct IBvbPlayerOperationType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbPlayerOperationType> CreateIBvbPlayerOperationType(FlatBufferBuilder builder, EBvbPlayerOperationType Type = EBvbPlayerOperationType.BvbDeploy)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBvbPlayerOperationType(builder);
-	}
-
-	public static void StartIBvbPlayerOperationType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBvbPlayerOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBvbPlayerOperationType> EndIBvbPlayerOperationType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbPlayerOperationType>(builder.EndTable());
-	}
-
-	public IBvbPlayerOperationTypeT UnPack()
-	{
-		IBvbPlayerOperationTypeT bvbPlayerOperationTypeT = new IBvbPlayerOperationTypeT();
-		UnPackTo(bvbPlayerOperationTypeT);
-		return bvbPlayerOperationTypeT;
-	}
-
-	public void UnPackTo(IBvbPlayerOperationTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBvbPlayerOperationType> Pack(FlatBufferBuilder builder, IBvbPlayerOperationTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbPlayerOperationType(builder, _o.Type);
 	}
 }

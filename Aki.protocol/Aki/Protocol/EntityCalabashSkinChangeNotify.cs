@@ -11,11 +11,11 @@ public sealed class EntityCalabashSkinChangeNotify : IMessage<EntityCalabashSkin
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int CalabashSkinComponentFieldNumber = 13;
+	public const int CalabashSkinComponentFieldNumber = 8;
 
 	private CalabashSkinComponentPb calabashSkinComponent_;
 
@@ -151,15 +151,15 @@ public sealed class EntityCalabashSkinChangeNotify : IMessage<EntityCalabashSkin
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(EntityId);
-		}
 		if (calabashSkinComponent_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)CalabashSkinComponent);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class EntityCalabashSkinChangeNotify : IMessage<EntityCalabashSkin
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				EntityId = input.ReadInt64();
-				break;
-			case 106u:
+			case 66u:
 				if (calabashSkinComponent_ == null)
 				{
 					CalabashSkinComponent = new CalabashSkinComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)CalabashSkinComponent);
+				break;
+			case 104u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

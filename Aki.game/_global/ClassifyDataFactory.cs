@@ -51,7 +51,7 @@ public static class ClassifyDataFactory
 		case EFavorTabType.Voice:
 			return new RoleFavorVoiceClassifyData(titleTableId, roleId, (EFavorVoiceType)typeParam);
 		default:
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)79, "不支持的好感度类型", new ReadOnlySpan<(string, object)>(("favorTabType", (object)favorTabType)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)79, "不支持的好感度类型", new ReadOnlySpan<(string, object)>(("favorTabType", (object)favorTabType)));
 			throw new Exception("不支持的好感度类型");
 		}
 	}

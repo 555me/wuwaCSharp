@@ -36,7 +36,9 @@ public class MissionViewItem : BattleChildView
 		TotalTitleText,
 		TotalTitleTextNode,
 		ShortcutKeyMobileSprite,
-		ShortcutKeyRoot
+		ShortcutKeyRoot,
+		HardBattleModeTipsItem,
+		HardBattleModeInDungeonTipsItem
 	}
 
 	private enum EProcessType
@@ -162,7 +164,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey2 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"玩法放弃")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"玩法放弃")));
 						break;
 					}
 					string text4 = "<texture=" + pcKey2.GetKeyIconPath() + "/>" + text3;
@@ -206,7 +208,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey6 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"重新挑战")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"重新挑战")));
 						break;
 					}
 					string text14 = "<texture=" + pcKey6.GetKeyIconPath() + "/>" + text13;
@@ -234,7 +236,7 @@ public class MissionViewItem : BattleChildView
 				if (actionBinding9 == null)
 				{
 					ShortcutKeyRoot.SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					break;
 				}
 				InputDistributeController.Instance.UnBindAction("任务追踪", OnInputAction);
@@ -247,7 +249,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey9 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 						break;
 					}
 					string keyIconPath7 = pcKey9.GetKeyIconPath();
@@ -281,7 +283,7 @@ public class MissionViewItem : BattleChildView
 				if (actionBinding10 == null)
 				{
 					ShortcutKeyRoot.SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					break;
 				}
 				InputDistributeController.Instance.UnBindAction("任务追踪", OnInputAction);
@@ -294,7 +296,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey10 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 						break;
 					}
 					string keyIconPath8 = pcKey10.GetKeyIconPath();
@@ -317,7 +319,7 @@ public class MissionViewItem : BattleChildView
 				if (actionBinding8 == null)
 				{
 					ShortcutKeyRoot.SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)75, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)75, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					break;
 				}
 				InputDistributeController.Instance.UnBindAction("任务追踪", OnInputAction);
@@ -333,7 +335,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey8 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)75, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)75, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 						break;
 					}
 					string keyIconPath6 = pcKey8.GetKeyIconPath();
@@ -356,7 +358,7 @@ public class MissionViewItem : BattleChildView
 				if (actionBinding4 == null)
 				{
 					ShortcutKeyRoot.SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					break;
 				}
 				InputDistributeController.Instance.UnBindAction("任务追踪", OnInputAction);
@@ -369,7 +371,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey4 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 						break;
 					}
 					string keyIconPath3 = pcKey4.GetKeyIconPath();
@@ -392,7 +394,7 @@ public class MissionViewItem : BattleChildView
 				if (actionBinding7 == null)
 				{
 					ShortcutKeyRoot.SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)108, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)108, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					break;
 				}
 				InputDistributeController.Instance.UnBindAction("任务追踪", OnInputAction);
@@ -405,7 +407,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey7 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)108, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)108, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 						break;
 					}
 					string keyIconPath5 = pcKey7.GetKeyIconPath();
@@ -428,7 +430,7 @@ public class MissionViewItem : BattleChildView
 				if (actionBinding5 == null)
 				{
 					ShortcutKeyRoot.SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)78, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)78, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					break;
 				}
 				InputDistributeController.Instance.UnBindAction("任务追踪", OnInputAction);
@@ -441,7 +443,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey5 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)78, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)78, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 						break;
 					}
 					string keyIconPath4 = pcKey5.GetKeyIconPath();
@@ -464,7 +466,7 @@ public class MissionViewItem : BattleChildView
 				if (actionBinding3 == null)
 				{
 					ShortcutKeyRoot.SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)88, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)88, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					break;
 				}
 				InputDistributeController.Instance.UnBindAction("任务追踪", OnInputAction);
@@ -477,7 +479,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey3 == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)88, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)88, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 						break;
 					}
 					string keyIconPath2 = pcKey3.GetKeyIconPath();
@@ -500,7 +502,7 @@ public class MissionViewItem : BattleChildView
 				if (actionBinding == null)
 				{
 					ShortcutKeyRoot.SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)78, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)78, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					break;
 				}
 				InputDistributeController.Instance.UnBindAction("任务追踪", OnInputAction);
@@ -513,7 +515,7 @@ public class MissionViewItem : BattleChildView
 					if (pcKey == null)
 					{
 						ShortcutKeyRoot.SetUIActive(false);
-						Log.Instance.Error((ELogModule)154, (ELogAuthor)88, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+						Log.Instance.Error((ELogModule)157, (ELogAuthor)88, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 						break;
 					}
 					string keyIconPath = pcKey.GetKeyIconPath();
@@ -573,7 +575,7 @@ public class MissionViewItem : BattleChildView
 			if (actionBinding == null)
 			{
 				ShortcutKeyRoot.SetUIActive(false);
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "找不到actionBinding配置", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 				return false;
 			}
 			if (ShowData == null || ShowData.DataSource != EMissionItemViewDataSource.BehaviorTree)
@@ -603,7 +605,7 @@ public class MissionViewItem : BattleChildView
 				if (pcKey == null)
 				{
 					((UUIItem)ShortcutTextComp).SetUIActive(false);
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"任务追踪")));
 					return false;
 				}
 				string keyIconPath = pcKey.GetKeyIconPath();
@@ -676,7 +678,17 @@ public class MissionViewItem : BattleChildView
 			{
 			case EActiveNodeShortcutShow.GiveUp:
 			{
-				ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.PlayEnd);
+				ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.PlayEnd)
+				{
+					CustomContentText = tree.GetGiveUpConfirmText()
+				};
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+				buffer[0] = ("TreeConfigId", tree.TreeConfigId);
+				buffer[1] = ("TreeIncId", tree.TreeIncId);
+				buffer[2] = ("ConfigId", (int)confirmBoxDataNew.ConfigId);
+				buffer[3] = ("CustomContentText", confirmBoxDataNew.CustomContentText);
+				instance.Info((ELogModule)195, (ELogAuthor)96, "[GiveUpConfirm] 任务栏请求打开主动放弃确认框", (ReadOnlySpan<(string, object)>)buffer);
 				confirmBoxDataNew.SetCloseFunction(() =>
 				{
 					if (tree.ContainTag(EBehaviorTreeTag.RollbackWaiting))
@@ -814,7 +826,7 @@ public class MissionViewItem : BattleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChildStepConditionIndexChange_003Ed__53 : IAsyncStateMachine
+	private struct _003CChildStepConditionIndexChange_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -852,7 +864,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChildStepConditionIndexChange_003Ed__53>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChildStepConditionIndexChange_003Ed__56>(ref val2, ref this);
 						return;
 					}
 				}
@@ -895,7 +907,7 @@ public class MissionViewItem : BattleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEndShow_003Ed__52 : IAsyncStateMachine
+	private struct _003CEndShow_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -995,7 +1007,7 @@ public class MissionViewItem : BattleChildView
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEndShow_003Ed__52>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEndShow_003Ed__55>(ref val, ref this);
 								return;
 							}
 							goto IL_0144;
@@ -1011,7 +1023,7 @@ public class MissionViewItem : BattleChildView
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEndShow_003Ed__52>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEndShow_003Ed__55>(ref val, ref this);
 							return;
 						}
 						goto IL_02ad;
@@ -1053,7 +1065,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 4);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEndShow_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEndShow_003Ed__55>(ref val, ref this);
 						return;
 					}
 					goto IL_0374;
@@ -1070,7 +1082,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEndShow_003Ed__52>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEndShow_003Ed__55>(ref val2, ref this);
 						return;
 					}
 					goto IL_0315;
@@ -1087,7 +1099,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEndShow_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEndShow_003Ed__55>(ref val, ref this);
 						return;
 					}
 					goto IL_01ea;
@@ -1427,7 +1439,7 @@ public class MissionViewItem : BattleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnLogicTreeUpdateShow_003Ed__51 : IAsyncStateMachine
+	private struct _003COnLogicTreeUpdateShow_003Ed__54 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1471,7 +1483,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnLogicTreeUpdateShow_003Ed__51>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnLogicTreeUpdateShow_003Ed__54>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1517,7 +1529,7 @@ public class MissionViewItem : BattleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CStartShow_003Ed__50 : IAsyncStateMachine
+	private struct _003CStartShow_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1641,7 +1653,7 @@ public class MissionViewItem : BattleChildView
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartShow_003Ed__50>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartShow_003Ed__53>(ref val, ref this);
 							return;
 						}
 						goto IL_00b7;
@@ -1702,7 +1714,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 5);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__50>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__53>(ref val2, ref this);
 						return;
 					}
 					goto IL_03b2;
@@ -1721,7 +1733,7 @@ public class MissionViewItem : BattleChildView
 						{
 							num = (_003C_003E1__state = 4);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__50>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__53>(ref val2, ref this);
 							return;
 						}
 						goto IL_0327;
@@ -1740,7 +1752,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 7);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartShow_003Ed__50>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartShow_003Ed__53>(ref val, ref this);
 						return;
 					}
 					goto IL_04de;
@@ -1755,7 +1767,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 6);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartShow_003Ed__50>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartShow_003Ed__53>(ref val, ref this);
 						return;
 					}
 					goto IL_0423;
@@ -1783,7 +1795,7 @@ public class MissionViewItem : BattleChildView
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__50>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__53>(ref val2, ref this);
 							return;
 						}
 						goto IL_0198;
@@ -1793,7 +1805,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__50>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__53>(ref val2, ref this);
 						return;
 					}
 					goto IL_0202;
@@ -1816,7 +1828,7 @@ public class MissionViewItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__50>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartShow_003Ed__53>(ref val2, ref this);
 						return;
 					}
 					goto IL_0286;
@@ -1894,7 +1906,7 @@ public class MissionViewItem : BattleChildView
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 12;
+		int num = 14;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -1922,6 +1934,10 @@ public class MissionViewItem : BattleChildView
 		span[num2] = (10, typeof(UUISprite));
 		num2++;
 		span[num2] = (11, typeof(UUIItem));
+		num2++;
+		span[num2] = (12, typeof(UUIItem));
+		num2++;
+		span[num2] = (13, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -2070,6 +2086,8 @@ public class MissionViewItem : BattleChildView
 		if (!Info.Instance.IsInTouch())
 		{
 			EventSystem.Instance.Add<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, ShortcutKeyController.UpdateShortcutButton);
+			InputActionKeyChangeBatch.AddDisplayListener(OnActionKeyChanged);
+			EventSystem.Instance.Add(EEventName.OnActionKeysChangedBatch, (Delegate)new Action<InputActionKeysChangedBatch>(OnActionKeysChangedBatch));
 		}
 	}
 
@@ -2085,6 +2103,44 @@ public class MissionViewItem : BattleChildView
 		EventSystem.Instance.Remove(EEventName.MissionPanelStepTitleAnimEnd, (Delegate)new Action<long>(OnMissionPanelStepTitleAnimEnd));
 		EventSystem.Instance.Remove(EEventName.OnQuestStageNameChange, (Delegate)new Action<int>(OnQuestStageNameChange));
 		EventSystem.Instance.Remove<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, ShortcutKeyController.UpdateShortcutButton);
+		InputActionKeyChangeBatch.RemoveDisplayListener(OnActionKeyChanged);
+		EventSystem.Instance.Remove(EEventName.OnActionKeysChangedBatch, (Delegate)new Action<InputActionKeysChangedBatch>(OnActionKeysChangedBatch));
+	}
+
+	private void OnActionKeyChanged(string actionName)
+	{
+		bool flag;
+		switch (actionName)
+		{
+		case "任务追踪":
+		case "玩法放弃":
+		case "重新挑战":
+			flag = true;
+			break;
+		default:
+			flag = false;
+			break;
+		}
+		if (flag)
+		{
+			RefreshShortcutButtonForKeyChange();
+		}
+	}
+
+	private void OnActionKeysChangedBatch(InputActionKeysChangedBatch batch)
+	{
+		if (batch.Contains("任务追踪") || batch.Contains("玩法放弃") || batch.Contains("重新挑战"))
+		{
+			RefreshShortcutButtonForKeyChange();
+		}
+	}
+
+	private void RefreshShortcutButtonForKeyChange()
+	{
+		if (CurProcessId == 0 && CheckVisible())
+		{
+			ShortcutKeyController.UpdateShortcutButton((EInputControllerType)0, (EInputControllerType)0);
+		}
 	}
 
 	private void OnShortcutKeyClick()
@@ -2218,70 +2274,70 @@ public class MissionViewItem : BattleChildView
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CStartShow_003Ed__50))]
+	[AsyncStateMachine(typeof(_003CStartShow_003Ed__53))]
 	public UniTask<bool> StartShow(int processId, IMissionItemViewShowData showData, bool bSkipAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CStartShow_003Ed__50 obj = default;
+		_003CStartShow_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.processId = processId;
 		obj.showData = showData;
 		obj.bSkipAnim = bSkipAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CStartShow_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CStartShow_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COnLogicTreeUpdateShow_003Ed__51))]
+	[AsyncStateMachine(typeof(_003COnLogicTreeUpdateShow_003Ed__54))]
 	public UniTask<bool> OnLogicTreeUpdateShow(int processId, IMissionItemViewShowData showData, bool bSkipAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003COnLogicTreeUpdateShow_003Ed__51 obj = default;
+		_003COnLogicTreeUpdateShow_003Ed__54 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.processId = processId;
 		obj.showData = showData;
 		obj.bSkipAnim = bSkipAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnLogicTreeUpdateShow_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnLogicTreeUpdateShow_003Ed__54>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CEndShow_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CEndShow_003Ed__55))]
 	public UniTask<bool> EndShow(int processId, bool bSkipAnim, ETreeTextExpressReason? reason = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CEndShow_003Ed__52 obj = default;
+		_003CEndShow_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.processId = processId;
 		obj.bSkipAnim = bSkipAnim;
 		obj.reason = reason;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEndShow_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEndShow_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CChildStepConditionIndexChange_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CChildStepConditionIndexChange_003Ed__56))]
 	public UniTask ChildStepConditionIndexChange(int stepId, int? curConditionTextIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CChildStepConditionIndexChange_003Ed__53 obj = default;
+		_003CChildStepConditionIndexChange_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.stepId = stepId;
 		obj.curConditionTextIndex = curConditionTextIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChildStepConditionIndexChange_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChildStepConditionIndexChange_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2297,6 +2353,7 @@ public class MissionViewItem : BattleChildView
 
 	private bool UpdateTotalTitleText()
 	{
+		RefreshHardBattleModeTips();
 		UUIText text = GetText(8);
 		UUIItem item = GetItem(9);
 		string totalTitleText = GetTotalTitleText();
@@ -2316,6 +2373,82 @@ public class MissionViewItem : BattleChildView
 			item.SetUIActive(true);
 		}
 		return true;
+	}
+
+	private void RefreshHardBattleModeTips()
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Invalid comparison between Unknown and I4
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Invalid comparison between Unknown and I4
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		QuestNewModel instance = QuestNewModel.Instance;
+		if (ShowData is BehaviorTreeViewShowData behaviorTreeViewShowData)
+		{
+			if ((int)behaviorTreeViewShowData.BtType == 1)
+			{
+				IQuest? questConfig = instance.GetQuestConfig(behaviorTreeViewShowData.TreeConfigId);
+				int num;
+				if (questConfig == null)
+				{
+					num = 0;
+				}
+				else
+				{
+					IHardBattleModeSetting hardBattleModeSetting = questConfig.HardBattleModeSetting;
+					num = ((((hardBattleModeSetting != null) ? hardBattleModeSetting.CanOpenHardBattleMode : ((bool?)null)) == true) ? 1 : 0);
+				}
+				bool flag = (byte)num != 0;
+				UUIItem? item = GetItem(12);
+				if (item != null)
+				{
+					item.SetUIActive(instance.IsHardBattleModeEnabled & flag);
+				}
+				UUIItem? item2 = GetItem(13);
+				if (item2 != null)
+				{
+					item2.SetUIActive(false);
+				}
+				return;
+			}
+			if ((int)behaviorTreeViewShowData.BtType == 3)
+			{
+				Nullable config = InstanceDungeonConfig.Instance.GetConfig(CreatureModel.Instance.GetInstanceId());
+				int num2;
+				if (!config.HasValue)
+				{
+					num2 = 0;
+				}
+				else
+				{
+					InstanceDungeon valueOrDefault = config.GetValueOrDefault();
+					num2 = (valueOrDefault.BloodUnlock ? 1 : 0);
+				}
+				bool flag2 = (byte)num2 != 0;
+				UUIItem? item3 = GetItem(12);
+				if (item3 != null)
+				{
+					item3.SetUIActive(false);
+				}
+				UUIItem? item4 = GetItem(13);
+				if (item4 != null)
+				{
+					item4.SetUIActive(instance.IsHardBattleModeEnabled & flag2);
+				}
+				return;
+			}
+		}
+		UUIItem? item5 = GetItem(12);
+		if (item5 != null)
+		{
+			item5.SetUIActive(false);
+		}
+		UUIItem? item6 = GetItem(13);
+		if (item6 != null)
+		{
+			item6.SetUIActive(false);
+		}
 	}
 
 	private string GetTotalTitleText()

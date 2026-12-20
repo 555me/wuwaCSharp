@@ -189,7 +189,7 @@ public class DangoBrawlPnlShopSlotIcon : UiPanelBase, IDangoBrawlDraggableView, 
 		UUIItem item2 = GetItem(7);
 		if (item == null || item2 == null)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[ShopSlotIcon] InitCombineLines template or container null itemId={ItemId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[ShopSlotIcon] InitCombineLines template or container null itemId={ItemId}", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

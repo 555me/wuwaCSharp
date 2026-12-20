@@ -11,11 +11,11 @@ public sealed class FragileChangeRequest : IMessage<FragileChangeRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int FlagFieldNumber = 14;
+	public const int FlagFieldNumber = 5;
 
 	private bool flag_;
 
@@ -151,15 +151,15 @@ public sealed class FragileChangeRequest : IMessage<FragileChangeRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(EntityId);
-		}
 		if (Flag)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(Flag);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FragileChangeRequest : IMessage<FragileChangeRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				EntityId = input.ReadInt64();
-				break;
-			case 112u:
+			case 40u:
 				Flag = input.ReadBool();
+				break;
+			case 64u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -160,20 +160,20 @@ public class PinballBattleRoleSkillItem : UiPanelBase, IStaticVariableResetter
 		AKSC_Shape2D_Entity_Player val = (AKSC_Shape2D_Entity_Player)(object)((obj is AKSC_Shape2D_Entity_Player) ? obj : null);
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)332, (ELogAuthor)91, $"找不到角色id对应的实体！RoleId：{roleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)335, (ELogAuthor)91, $"找不到角色id对应的实体！RoleId：{roleId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		OwnerEntity = val;
 		UKSC_SkillComp skillComp = ((AKSC_Entity)val).GetSkillComp();
 		if (skillComp == null)
 		{
-			Log.Instance.Warn((ELogModule)332, (ELogAuthor)91, $"找不到角色id对应的技能组件！RoleId：{roleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)335, (ELogAuthor)91, $"找不到角色id对应的技能组件！RoleId：{roleId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UKSC_AttrSet attrSet_ = skillComp.AttrSet_;
 		if (attrSet_ == null)
 		{
-			Log.Instance.Warn((ELogModule)332, (ELogAuthor)91, $"找不到角色id对应的属性集！RoleId：{roleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)335, (ELogAuthor)91, $"找不到角色id对应的属性集！RoleId：{roleId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BindAttrDelegate(attrSet_);

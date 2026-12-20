@@ -63,7 +63,7 @@ public class FilterChain<T>
 	{
 		if (FilterHoldTargets.ContainsKey(filter))
 		{
-			Log.Instance.Warn((ELogModule)254, (ELogAuthor)73, "FilterChain中已经有了这个Filter，不需要重复添加", new ReadOnlySpan<(string, object)>(("Filter", (object)filter)));
+			Log.Instance.Warn((ELogModule)257, (ELogAuthor)73, "FilterChain中已经有了这个Filter，不需要重复添加", new ReadOnlySpan<(string, object)>(("Filter", (object)filter)));
 			return;
 		}
 		AllTypeFilters[filter.FilterType].Add(filter);
@@ -98,7 +98,7 @@ public class FilterChain<T>
 			buffer[1] = ("FilterType", filter.FilterType);
 			buffer[2] = ("AllTypeFilters", AllTypeFilters);
 			buffer[3] = ("FilterChain", this);
-			instance.Warn((ELogModule)254, (ELogAuthor)73, "RemoveFilter失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)257, (ELogAuthor)73, "RemoveFilter失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		HashSet<T> hashSet = FilterHoldTargets[filter];
@@ -142,7 +142,7 @@ public class FilterChain<T>
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Filter", TargetsWithFilter.GetValueOrDefault(target));
 				buffer[1] = ("Target", target);
-				instance.Info((ELogModule)254, (ELogAuthor)73, "FilterChain中的某个Normal Filter没有通过target筛选", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)257, (ELogAuthor)73, "FilterChain中的某个Normal Filter没有通过target筛选", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return false;
 		}
@@ -184,7 +184,7 @@ public class FilterChain<T>
 				buffer[1] = ("Target", target);
 				buffer[2] = ("TargetsPassed", TargetsPassed);
 				buffer[3] = ("TargetsWithFilter", TargetsWithFilter);
-				instance.Warn((ELogModule)254, (ELogAuthor)73, "[FilterChain] RemoveTarget，FilterHoldTargets和TargetsWithFilter不匹配", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)257, (ELogAuthor)73, "[FilterChain] RemoveTarget，FilterHoldTargets和TargetsWithFilter不匹配", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			flag = flag || TargetsWithFilter.Remove(target);
 		}
@@ -197,7 +197,7 @@ public class FilterChain<T>
 		buffer2[0] = ("Target", target);
 		buffer2[1] = ("TargetsPassed", TargetsPassed);
 		buffer2[2] = ("TargetsWithFilter", TargetsWithFilter);
-		instance2.Warn((ELogModule)254, (ELogAuthor)73, "[FilterChain] RemoveTarget失败，没有这个Target", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Warn((ELogModule)257, (ELogAuthor)73, "[FilterChain] RemoveTarget失败，没有这个Target", (ReadOnlySpan<(string, object)>)buffer2);
 		return false;
 	}
 

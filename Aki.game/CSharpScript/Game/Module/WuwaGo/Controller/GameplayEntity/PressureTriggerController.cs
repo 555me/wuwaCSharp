@@ -61,7 +61,7 @@ public class PressureTriggerController : GameplayEntityControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("entityId", pressureTriggerController.Entity.Id);
 						buffer[1] = ("isEnter", item);
-						instance.Info((ELogModule)348, (ELogAuthor)19, "压力板触发", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)351, (ELogAuthor)19, "压力板触发", (ReadOnlySpan<(string, object)>)buffer);
 						UniTask val2 = GameplayEntityActionExecutor.ExecuteActionList(pressureTriggerController.GameMode, item2);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)

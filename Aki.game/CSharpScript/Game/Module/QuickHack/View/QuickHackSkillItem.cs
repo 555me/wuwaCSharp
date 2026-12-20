@@ -48,6 +48,13 @@ public class QuickHackSkillItem : UiPanelBase
 
 	private string SelectSkillAudioPath = "";
 
+	private readonly Func<bool> CanRespondToPlayerInput;
+
+	public QuickHackSkillItem(Func<bool> canRespondToPlayerInput)
+	{
+		CanRespondToPlayerInput = canRespondToPlayerInput;
+	}
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 12;
@@ -86,6 +93,7 @@ public class QuickHackSkillItem : UiPanelBase
 		UUIExtendToggle? extendToggle = GetExtendToggle(0);
 		SequencePlayer = new UiSequencePlayer(RootItem);
 		extendToggle.bLockStateOnSelect = true;
+		extendToggle.CanExecuteChange.Bind(CanRespondToPlayerInput);
 		extendToggle.OnStateChange.Add((Action<EToggleState>)OnStateChange);
 		extendToggle.OnPointDownCallBack.Bind((Action<EToggleState>)OnPointDown);
 	}
@@ -119,8 +127,7 @@ public class QuickHackSkillItem : UiPanelBase
 		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
 		int num = ((gridIndex < QuickHackDefine.quickHackSkillItemOffsets.Count) ? QuickHackDefine.quickHackSkillItemOffsets[gridIndex] : 0);
 		((ULGUIBehaviour)GetExtendToggle(0)).RootUIComp.Get().SetAnchorOffsetX((float)num);
 		Skill?.UnRegisterOnCheckSkillCanUse(OnCheckSkillCanUse);
@@ -132,7 +139,7 @@ public class QuickHackSkillItem : UiPanelBase
 		LguiUtil.Instance.SetLocalTextNew(GetText(5), config.SkillName);
 		SetTextureByPath(config.Icon, GetTexture(2));
 		UUIExtendToggle extendToggle = GetExtendToggle(0);
-		extendToggle.SetToggleState((EToggleState)(isSelected ? 1 : 0), false, false, false);
+		RefreshToggleState((EToggleState)(isSelected ? 1 : 0));
 		RefreshKeyItem(isSelected);
 		if (isSelected)
 		{
@@ -144,6 +151,7 @@ public class QuickHackSkillItem : UiPanelBase
 	{
 		UUIExtendToggle? extendToggle = GetExtendToggle(0);
 		extendToggle.OnStateChange.Remove((Action<EToggleState>)OnStateChange);
+		((FScriptDelegate)extendToggle.CanExecuteChange).Unbind();
 		((FScriptDelegate)extendToggle.OnPointDownCallBack).Unbind();
 		CancelItemBgAsyncLoad();
 		Skill?.UnRegisterOnCheckSkillCanUse(OnCheckSkillCanUse);
@@ -197,7 +205,7 @@ public class QuickHackSkillItem : UiPanelBase
 			text7 = "#FF5753FF";
 		}
 		CancelItemBgAsyncLoad();
-		ItemBgResourceId = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(UiResourceConfig.Instance.GetResourcePath(text2), (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+		ItemBgResourceId = LguiSpriteManager.Instance.LoadAsync(UiResourceConfig.Instance.GetResourcePath(text2), (ULGUISpriteData_BaseObject? sprite) =>
 		{
 			ItemBgResourceId = -1;
 			if (sprite != null && ((UnrealObject)sprite).IsValid())
@@ -208,8 +216,8 @@ public class QuickHackSkillItem : UiPanelBase
 					uiExtendToggleSpriteTransition.SetStateSprite((EToggleTransitionState)0, sprite, false);
 				}
 			}
-		}), (EResourceLoadPriority)100, MemoryTag);
-		ItemHoldBgResourceId = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(UiResourceConfig.Instance.GetResourcePath(text3), (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+		}, 100, MemoryTag);
+		ItemHoldBgResourceId = LguiSpriteManager.Instance.LoadAsync(UiResourceConfig.Instance.GetResourcePath(text3), (ULGUISpriteData_BaseObject? sprite) =>
 		{
 			ItemHoldBgResourceId = -1;
 			if (sprite != null && ((UnrealObject)sprite).IsValid())
@@ -224,7 +232,7 @@ public class QuickHackSkillItem : UiPanelBase
 					uiExtendToggleSpriteTransition.SetStateSprite((EToggleTransitionState)5, sprite, false);
 				}
 			}
-		}), (EResourceLoadPriority)100, MemoryTag);
+		}, 100, MemoryTag);
 		SetSpriteByPath(UiResourceConfig.Instance.GetResourcePath(text4), GetSprite(1), setSize: false);
 		SetSpriteByPath(UiResourceConfig.Instance.GetResourcePath(text5), GetSprite(3), setSize: false);
 		SetSpriteByPath(UiResourceConfig.Instance.GetResourcePath(text6), GetSprite(6), setSize: false);
@@ -249,19 +257,33 @@ public class QuickHackSkillItem : UiPanelBase
 
 	public void OnSelected()
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		UUIExtendToggle extendToggle = GetExtendToggle(0);
-		extendToggle.SetToggleState((EToggleState)1, false, false, false);
+		RefreshToggleState((EToggleState)1);
 		UiNavigationNewController.Instance.SetNavigationFocusForView(TWeakObjectPtr<UUIItem>.op_Implicit(((ULGUIBehaviour)extendToggle).RootUIComp), checkDirty: true);
 		RefreshKeyItem(isSelected: true);
 	}
 
 	public void OnDeselected()
 	{
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		GetExtendToggle(0).SetToggleState((EToggleState)0, false, false, false);
+		RefreshToggleState((EToggleState)0);
 		RefreshKeyItem(isSelected: false);
+	}
+
+	private void RefreshToggleState(EToggleState state)
+	{
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		UUIExtendToggle extendToggle = GetExtendToggle(0);
+		if (CanRespondToPlayerInput())
+		{
+			extendToggle.SetToggleState(state, false, false, false);
+		}
+		else
+		{
+			extendToggle.SetToggleStateForce(state, false, false, false);
+		}
 	}
 
 	private void OnStateChange(EToggleState state)
@@ -281,12 +303,12 @@ public class QuickHackSkillItem : UiPanelBase
 	{
 		if (ItemBgResourceId != -1)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(ItemBgResourceId);
+			LguiSpriteManager.Instance.CancelAsyncLoad(ItemBgResourceId);
 			ItemBgResourceId = -1;
 		}
 		if (ItemHoldBgResourceId != -1)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(ItemHoldBgResourceId);
+			LguiSpriteManager.Instance.CancelAsyncLoad(ItemHoldBgResourceId);
 			ItemHoldBgResourceId = -1;
 		}
 	}
@@ -300,7 +322,7 @@ public class QuickHackSkillItem : UiPanelBase
 
 	private void OnPointDown(EToggleState state)
 	{
-		if (!StringUtils.IsBlank(SelectSkillAudioPath))
+		if (CanRespondToPlayerInput() && !StringUtils.IsBlank(SelectSkillAudioPath))
 		{
 			AudioSystem.Instance.PostEvent(SelectSkillAudioPath);
 		}

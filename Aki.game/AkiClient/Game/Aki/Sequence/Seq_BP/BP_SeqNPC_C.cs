@@ -148,6 +148,8 @@ public class BP_SeqNPC_C : BP_NpcCombinedMesh_C, IUnrealUObject, IUnrealObject, 
 
 	internal static int __PropertyOffset_StencilVal;
 
+	internal static int __PropertyOffset_SetForceDisableBoneBounds;
+
 	private static nint __GetSeqTalkId_NativeFunctionPtr;
 
 	private static nint __GetSeqMouthAnimInstance_NativeFunctionPtr;
@@ -171,6 +173,8 @@ public class BP_SeqNPC_C : BP_NpcCombinedMesh_C, IUnrealUObject, IUnrealObject, 
 	private static nint __UpdateNpcByDa_NativeFunctionPtr;
 
 	private static nint __UserConstructionScript_NativeFunctionPtr;
+
+	private static nint __ReceiveBeginPlay_NativeFunctionPtr;
 
 	private static nint __ReceiveTick_NativeFunctionPtr;
 
@@ -330,6 +334,18 @@ public class BP_SeqNPC_C : BP_NpcCombinedMesh_C, IUnrealUObject, IUnrealObject, 
 		set
 		{
 			*(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_StencilVal) = value;
+		}
+	}
+
+	public unsafe bool SetForceDisableBoneBounds
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_SetForceDisableBoneBounds);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_SetForceDisableBoneBounds) = value;
 		}
 	}
 
@@ -656,6 +672,18 @@ public class BP_SeqNPC_C : BP_NpcCombinedMesh_C, IUnrealUObject, IUnrealObject, 
 	protected unsafe override void UserConstructionScript_Implementation()
 	{
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __UserConstructionScript_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override void ReceiveBeginPlay()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __ReceiveBeginPlay_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	protected unsafe override void ReceiveBeginPlay_Implementation()
+	{
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __ReceiveBeginPlay_NativeFunctionPtr, (void*)null);
 	}
 
 	[SkipLocalsInit]

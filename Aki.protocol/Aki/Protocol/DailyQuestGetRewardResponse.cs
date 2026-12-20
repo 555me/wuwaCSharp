@@ -13,13 +13,13 @@ public sealed class DailyQuestGetRewardResponse : IMessage<DailyQuestGetRewardRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 6;
+	public const int ErrorIdFieldNumber = 3;
 
 	private ErrorCode errorId_;
 
-	public const int RewardsFieldNumber = 4;
+	public const int RewardsFieldNumber = 6;
 
-	private static readonly FieldCodec<DailyQuestReward> _repeated_rewards_codec = FieldCodec.ForMessage<DailyQuestReward>(34u, DailyQuestReward.Parser);
+	private static readonly FieldCodec<DailyQuestReward> _repeated_rewards_codec = FieldCodec.ForMessage<DailyQuestReward>(50u, DailyQuestReward.Parser);
 
 	private readonly RepeatedField<DailyQuestReward> rewards_ = new RepeatedField<DailyQuestReward>();
 
@@ -142,12 +142,12 @@ public sealed class DailyQuestGetRewardResponse : IMessage<DailyQuestGetRewardRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		rewards_.WriteTo(ref output, _repeated_rewards_codec);
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorId);
 		}
+		rewards_.WriteTo(ref output, _repeated_rewards_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class DailyQuestGetRewardResponse : IMessage<DailyQuestGetRewardRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
-				rewards_.AddEntriesFrom(ref input, _repeated_rewards_codec);
-				break;
-			case 48u:
+			case 24u:
 				ErrorId = (ErrorCode)input.ReadEnum();
+				break;
+			case 50u:
+				rewards_.AddEntriesFrom(ref input, _repeated_rewards_codec);
 				break;
 			}
 		}

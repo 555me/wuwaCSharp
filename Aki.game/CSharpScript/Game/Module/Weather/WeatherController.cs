@@ -55,7 +55,7 @@ public class WeatherController : ControllerBase
 				{
 					WeatherControlRequest val = WeatherControlRequest.Create();
 					val.WeatherSwitchId = weatherSwitchConfigId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25604, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23662, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -75,7 +75,7 @@ public class WeatherController : ControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28028);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26299);
 					}
 					else
 					{
@@ -158,7 +158,7 @@ public class WeatherController : ControllerBase
 				if (num != 0)
 				{
 					WeatherControlInfoRequest val = WeatherControlInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25430, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23759, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -200,7 +200,7 @@ public class WeatherController : ControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26543, null, showToScreen: true, isShowErrorCode: false);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20287, null, showToScreen: true, isShowErrorCode: false);
 					result = false;
 				}
 				else
@@ -269,7 +269,7 @@ public class WeatherController : ControllerBase
 				if (num != 0)
 				{
 					WeatherSwitchInfoRequest val = WeatherSwitchInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27924, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29040, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -287,7 +287,7 @@ public class WeatherController : ControllerBase
 				WeatherSwitchInfoResponse val3 = (WeatherSwitchInfoResponse)val2.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)162, (ELogAuthor)91, "天气控制器请求初始数据失败！！！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)165, (ELogAuthor)91, "天气控制器请求初始数据失败！！！", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -399,8 +399,8 @@ public class WeatherController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21865, (Action<IMessage, CallbackStatus>)OnWeatherNotify);
-		Net.Instance.Register((ENotifyMessageId)22697, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)27136, (Action<IMessage, CallbackStatus>)OnWeatherNotify);
+		Net.Instance.Register((ENotifyMessageId)16069, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -411,8 +411,8 @@ public class WeatherController : ControllerBase
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21865);
-		Net.Instance.UnRegister((ENotifyMessageId)22697);
+		Net.Instance.UnRegister((ENotifyMessageId)27136);
+		Net.Instance.UnRegister((ENotifyMessageId)16069);
 	}
 
 	private void OnEnterGame()
@@ -457,7 +457,7 @@ public class WeatherController : ControllerBase
 		{
 			val.Reason = reason.Value;
 		}
-		Net.Instance.Call((ERequestMessageId)29890, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27737, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -475,7 +475,7 @@ public class WeatherController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19397);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19337);
 				}
 			}
 		}), 0);
@@ -496,7 +496,7 @@ public class WeatherController : ControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		WeatherNotify val = (WeatherNotify)msg;
-		Log.Instance.Info((ELogModule)162, (ELogAuthor)28, "OnWeatherNotify", new ReadOnlySpan<(string, object)>(("WeatherNotify", (object)val)));
+		Log.Instance.Info((ELogModule)165, (ELogAuthor)28, "OnWeatherNotify", new ReadOnlySpan<(string, object)>(("WeatherNotify", (object)val)));
 		if (val.IsClient)
 		{
 			ChangeCurrentWeather(val.WeatherId, 1f);

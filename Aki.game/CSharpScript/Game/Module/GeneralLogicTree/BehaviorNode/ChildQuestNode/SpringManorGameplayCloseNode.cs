@@ -45,7 +45,7 @@ public class SpringManorGameplayCloseNode : ChildQuestNodeBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)104, (ELogAuthor)64, $"缺少的类型{val2.GameplayType}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)106, (ELogAuthor)64, $"缺少的类型{val2.GameplayType}", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		else

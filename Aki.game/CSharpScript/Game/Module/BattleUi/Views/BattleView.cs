@@ -47,7 +47,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CInputControllerChange_003Eg__Invoke_007C77_0_003Ed : IAsyncStateMachine
+	private struct _003C_003CInputControllerChange_003Eg__Invoke_007C81_0_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -81,7 +81,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CInputControllerChange_003Eg__Invoke_007C77_0_003Ed>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CInputControllerChange_003Eg__Invoke_007C81_0_003Ed>(ref val2, ref this);
 						return;
 					}
 				}
@@ -131,7 +131,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CInputControllerChange_003Eg__Invoke_007C77_1_003Ed : IAsyncStateMachine
+	private struct _003C_003CInputControllerChange_003Eg__Invoke_007C81_1_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -165,7 +165,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CInputControllerChange_003Eg__Invoke_007C77_1_003Ed>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CInputControllerChange_003Eg__Invoke_007C81_1_003Ed>(ref val2, ref this);
 						return;
 					}
 				}
@@ -215,7 +215,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateGamepadPanel_003Ed__30 : IAsyncStateMachine
+	private struct _003CCreateGamepadPanel_003Ed__31 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -269,7 +269,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateGamepadPanel_003Ed__30>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateGamepadPanel_003Ed__31>(ref val, ref this);
 						return;
 					}
 					goto IL_00a8;
@@ -310,7 +310,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateGamepadPanelInner_003Ed__31 : IAsyncStateMachine
+	private struct _003CCreateGamepadPanelInner_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -364,7 +364,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FormationPanel>, _003CCreateGamepadPanelInner_003Ed__31>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FormationPanel>, _003CCreateGamepadPanelInner_003Ed__32>(ref val2, ref this);
 						return;
 					}
 				}
@@ -382,7 +382,7 @@ public class BattleView : UiTickViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<GamepadSkillButtonPanel>, _003CCreateGamepadPanelInner_003Ed__31>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<GamepadSkillButtonPanel>, _003CCreateGamepadPanelInner_003Ed__32>(ref val, ref this);
 					return;
 				}
 				goto IL_0108;
@@ -426,7 +426,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateKeyBoardPanel_003Ed__28 : IAsyncStateMachine
+	private struct _003CCreateKeyBoardPanel_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -480,7 +480,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateKeyBoardPanel_003Ed__28>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateKeyBoardPanel_003Ed__29>(ref val, ref this);
 						return;
 					}
 					goto IL_00a6;
@@ -521,7 +521,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateKeyBoardPanelInner_003Ed__29 : IAsyncStateMachine
+	private struct _003CCreateKeyBoardPanelInner_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -574,7 +574,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FormationPanel>, _003CCreateKeyBoardPanelInner_003Ed__29>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FormationPanel>, _003CCreateKeyBoardPanelInner_003Ed__30>(ref val2, ref this);
 						return;
 					}
 				}
@@ -591,7 +591,7 @@ public class BattleView : UiTickViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<SkillButtonPanel>, _003CCreateKeyBoardPanelInner_003Ed__29>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<SkillButtonPanel>, _003CCreateKeyBoardPanelInner_003Ed__30>(ref val, ref this);
 					return;
 				}
 				goto IL_00e5;
@@ -630,7 +630,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__114 : IAsyncStateMachine
+	private struct _003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__120 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -670,7 +670,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__114>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__120>(ref val2, ref this);
 						return;
 					}
 				}
@@ -716,7 +716,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewBattleChildViewPanel_003Ed__62<T> : IAsyncStateMachine where T : notnull, BattleChildViewPanel, new()
+	private struct _003CNewBattleChildViewPanel_003Ed__65<T> : IAsyncStateMachine where T : notnull, BattleChildViewPanel, new()
 	{
 		public int _003C_003E1__state;
 
@@ -755,13 +755,13 @@ public class BattleView : UiTickViewBase
 				{
 					UUIItem item = battleView.GetItem(rootItemIndex);
 					_003Cpanel_003E5__2 = new T();
-					UniTask val = _003Cpanel_003E5__2.CreateThenShowByActorAsync(((UActorComponent)item).GetOwner(), childType);
+					UniTask val = _003Cpanel_003E5__2.CreateByActorAsync(((UActorComponent)item).GetOwner(), childType);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewBattleChildViewPanel_003Ed__62<T>>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewBattleChildViewPanel_003Ed__65<T>>(ref val2, ref this);
 						return;
 					}
 				}
@@ -812,7 +812,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewDangoAbyssInfo_003Ed__26 : IAsyncStateMachine
+	private struct _003CNewDangoAbyssInfo_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -871,7 +871,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewDangoAbyssInfo_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewDangoAbyssInfo_003Ed__27>(ref val, ref this);
 						return;
 					}
 					goto IL_00ee;
@@ -913,7 +913,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewFormationUnitNode_003Ed__111 : IAsyncStateMachine
+	private struct _003CNewFormationUnitNode_003Ed__117 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -948,7 +948,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewFormationUnitNode_003Ed__111>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewFormationUnitNode_003Ed__117>(ref val2, ref this);
 						return;
 					}
 				}
@@ -991,7 +991,7 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1080,7 +1080,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__25>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__26>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1101,6 +1101,7 @@ public class BattleView : UiTickViewBase
 					battleView.InputControllerChange((EInputControllerType)0, (EInputControllerType)0);
 				}
 				battleView.AddEvents();
+				battleView.OnBattleViewRenderableChanged(BattleUiModel.Instance.ChildViewData.BattleViewRenderable);
 				battleView.UiViewSequence.AddSequenceStartEvent("ShowView", battleView.OnStartSequenceStart);
 				BattleUiModel.Instance.UpdateViewPortSize();
 				battleView.RefreshPureMode();
@@ -1137,7 +1138,122 @@ public class BattleView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadBattleHeadStatePanel_003Ed__52 : IAsyncStateMachine
+	private struct _003COnDestroyAsyncImplementImplement_003Ed__43 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public BattleView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			BattleView battleView = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				UniTask val2;
+				if (num != 0)
+				{
+					if (num == 1)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_00e8;
+					}
+					if (!battleView.ResetChildPanelsTask.HasValue)
+					{
+						goto IL_0094;
+					}
+					val2 = battleView.ResetChildPanelsTask.Value;
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__43>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val.GetResult();
+				battleView.ResetChildPanelsTask = null;
+				goto IL_0094;
+				IL_00e8:
+				val.GetResult();
+				goto end_IL_000e;
+				IL_0094:
+				val2 = ((UiViewBase)battleView).OnDestroyAsyncImplementImplement();
+				val = val2.GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 1);
+					_003C_003Eu__1 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__43>(ref val, ref this);
+					return;
+				}
+				goto IL_00e8;
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPreloadBattleHeadStatePanel_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1172,7 +1288,7 @@ public class BattleView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadBattleHeadStatePanel_003Ed__52>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadBattleHeadStatePanel_003Ed__55>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1293,6 +1409,8 @@ public class BattleView : UiTickViewBase
 
 	private readonly List<BattleChildViewPanel> TickPanelList = new List<BattleChildViewPanel>();
 
+	private Nullable ResetChildPanelsTask;
+
 	[StaticVariableRuleIgnore]
 	private static readonly Stat BattleViewTickStatsObject = Stat.Create("[BattleView]BattleViewTick", "", "");
 
@@ -1330,6 +1448,7 @@ public class BattleView : UiTickViewBase
 		GuideUiItemBuilders.Add("WeeklyRogueBtn", BuilderForWeeklyRogueBtn);
 		GuideUiItemBuilders.Add("TimeDilationBtn", BuilderForTimeDilationBtn);
 		GuideUiItemBuilders.Add("RoleTowerTokenBtn", BuilderForRoleTowerTokenBtn);
+		GuideUiItemBuilders.Add("MechaLinkEnergyBtn", BuilderForMechaLinkEnergyBtn);
 		GuideUiItemBuilders.Add("HonamiStoryPlayerLevel", BuilderForHonamiStoryPlayerLevel);
 		GuideUiItemBuilders.Add("HonamiStoryMapLevel", BuilderForHonamiStoryMapLevel);
 		GuideUiItemBuilders.Add("HonamiStoryLeaveBtn", BuilderForHonamiStoryLeaveBtn);
@@ -1393,31 +1512,31 @@ public class BattleView : UiTickViewBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__26))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__25 obj = default;
+		_003COnBeforeStartAsync_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewDangoAbyssInfo_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CNewDangoAbyssInfo_003Ed__27))]
 	private UniTask NewDangoAbyssInfo()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewDangoAbyssInfo_003Ed__26 obj = default;
+		_003CNewDangoAbyssInfo_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewDangoAbyssInfo_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewDangoAbyssInfo_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1451,59 +1570,59 @@ public class BattleView : UiTickViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateKeyBoardPanel_003Ed__28))]
+	[AsyncStateMachine(typeof(_003CCreateKeyBoardPanel_003Ed__29))]
 	private UniTask CreateKeyBoardPanel()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateKeyBoardPanel_003Ed__28 obj = default;
+		_003CCreateKeyBoardPanel_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateKeyBoardPanel_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateKeyBoardPanel_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateKeyBoardPanelInner_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CCreateKeyBoardPanelInner_003Ed__30))]
 	private UniTask CreateKeyBoardPanelInner()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateKeyBoardPanelInner_003Ed__29 obj = default;
+		_003CCreateKeyBoardPanelInner_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateKeyBoardPanelInner_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateKeyBoardPanelInner_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateGamepadPanel_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CCreateGamepadPanel_003Ed__31))]
 	private UniTask CreateGamepadPanel()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateGamepadPanel_003Ed__30 obj = default;
+		_003CCreateGamepadPanel_003Ed__31 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateGamepadPanel_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateGamepadPanel_003Ed__31>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateGamepadPanelInner_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CCreateGamepadPanelInner_003Ed__32))]
 	private UniTask CreateGamepadPanelInner()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateGamepadPanelInner_003Ed__31 obj = default;
+		_003CCreateGamepadPanelInner_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateGamepadPanelInner_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateGamepadPanelInner_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1519,6 +1638,7 @@ public class BattleView : UiTickViewBase
 		Proxy.HeadStatePanel.Tick(delta);
 		PartStatePanel.Tick(delta);
 		FormationUnitNodeHandle?.Tick(delta);
+		BattleViewDynamicUIController.Instance.TickDynamicUI(this, delta);
 	}
 
 	protected override void OnAfterTick(float delta)
@@ -1576,6 +1696,16 @@ public class BattleView : UiTickViewBase
 		EventSystem.Instance.Emit(EEventName.DisActiveBattleView);
 	}
 
+	protected override UniTask OnPlayingHideSequenceAsync()
+	{
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		if (Formation3DLoadSettings.IsOptimizationEnabled() && UiModel.Instance.GetTopView(ELayerType.Normal) is Formation3D)
+		{
+			UiViewSequence?.StopSequenceByKey(UiViewSequence.HideSequenceName.ToString(), needEvent: true, toLastFrame: true);
+		}
+		return base.OnPlayingHideSequenceAsync();
+	}
+
 	protected override void OnAfterHide()
 	{
 		foreach (BattleChildViewPanel value in PanelMap.Values)
@@ -1606,6 +1736,20 @@ public class BattleView : UiTickViewBase
 		BattleViewDynamicUIController.Instance.UnregisterBattleView(this);
 	}
 
+	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__43))]
+	protected override UniTask OnDestroyAsyncImplementImplement()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003COnDestroyAsyncImplementImplement_003Ed__43 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__43>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
 	protected override void OnAfterDestroy()
 	{
 		if (CheckDestroyTimer != null)
@@ -1631,6 +1775,7 @@ public class BattleView : UiTickViewBase
 		EventSystem.Instance.Add<string>(EEventName.BattleUiPlayAudio, OnBattleUiPlayAudio);
 		EventSystem.Instance.Add<float>(EEventName.BattleUiAlphaChanged, OnBattleUiAlphaChanged);
 		EventSystem.Instance.Add<bool>(EEventName.BattleUiPureModeChanged, OnBattleUiPureModeChanged);
+		EventSystem.Instance.Add<bool>(EEventName.BattleViewRenderableChanged, OnBattleViewRenderableChanged);
 		EventSystem.Instance.Add<int, bool, int?, int?, string>(EEventName.OnEnableSceneItemDurabilityUI, OnEnableSceneItemDurabilityUI);
 		InputDistributeController.Instance.BindAction("退出精简模式", OnInputClosePureModeAction);
 		InputDistributeController.Instance.BindAction("退出精简模式PC触摸板", OnInputClosePureModeAction);
@@ -1656,6 +1801,7 @@ public class BattleView : UiTickViewBase
 		EventSystem.Instance.Remove(EEventName.BattleUiPlayAudio, (Delegate)new Action<string>(OnBattleUiPlayAudio));
 		EventSystem.Instance.Remove(EEventName.BattleUiAlphaChanged, (Delegate)new Action<float>(OnBattleUiAlphaChanged));
 		EventSystem.Instance.Remove(EEventName.BattleUiPureModeChanged, (Delegate)new Action<bool>(OnBattleUiPureModeChanged));
+		EventSystem.Instance.Remove(EEventName.BattleViewRenderableChanged, (Delegate)new Action<bool>(OnBattleViewRenderableChanged));
 		EventSystem.Instance.Remove(EEventName.OnEnableSceneItemDurabilityUI, (Delegate)new Action<int, bool, int?, int?, string>(OnEnableSceneItemDurabilityUI));
 		InputDistributeController.Instance.UnBindAction("退出精简模式", OnInputClosePureModeAction);
 		InputDistributeController.Instance.UnBindAction("退出精简模式PC触摸板", OnInputClosePureModeAction);
@@ -1731,17 +1877,17 @@ public class BattleView : UiTickViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadBattleHeadStatePanel_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CPreloadBattleHeadStatePanel_003Ed__55))]
 	private UniTask PreloadBattleHeadStatePanel()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadBattleHeadStatePanel_003Ed__52 obj = default;
+		_003CPreloadBattleHeadStatePanel_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadBattleHeadStatePanel_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadBattleHeadStatePanel_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1803,20 +1949,20 @@ public class BattleView : UiTickViewBase
 		item.SetAnchorOffsetY((y == -1f) ? MissionOriginalY : (MissionOriginalY + y));
 	}
 
-	[AsyncStateMachine(typeof(_003CNewBattleChildViewPanel_003Ed__62<>))]
+	[AsyncStateMachine(typeof(_003CNewBattleChildViewPanel_003Ed__65<>))]
 	private unsafe UniTask<T> NewBattleChildViewPanel<T>(int rootItemIndex, bool bTick = false, EBattleUiChild childType = EBattleUiChild.Common) where T : BattleChildViewPanel, new()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewBattleChildViewPanel_003Ed__62<T> obj = default;
+		_003CNewBattleChildViewPanel_003Ed__65<T> obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<T>.Create();
 		obj._003C_003E4__this = this;
 		obj.rootItemIndex = rootItemIndex;
 		obj.bTick = bTick;
 		obj.childType = childType;
 		obj._003C_003E1__state = -1;
-		((AsyncUniTaskMethodBuilder<_003CNewBattleChildViewPanel_003Ed__62<T>>*)(&obj._003C_003Et__builder))->Start<_003CNewBattleChildViewPanel_003Ed__62<T>>(ref obj);
+		((AsyncUniTaskMethodBuilder<_003CNewBattleChildViewPanel_003Ed__65<T>>*)(&obj._003C_003Et__builder))->Start<_003CNewBattleChildViewPanel_003Ed__65<T>>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1841,7 +1987,7 @@ public class BattleView : UiTickViewBase
 			rootItem.SetHierarchyIndex(CenterPanelUiIndex.Value);
 			CenterPanelUiIndex = null;
 		}
-		Log.Instance.Info((ELogModule)192, (ELogAuthor)38, "轮盘界面显隐，调整摇杆面板层级", new ReadOnlySpan<(string, object)>(("bVisible", (object)bVisible)));
+		Log.Instance.Info((ELogModule)195, (ELogAuthor)38, "轮盘界面显隐，调整摇杆面板层级", new ReadOnlySpan<(string, object)>(("bVisible", (object)bVisible)));
 	}
 
 	private void OnSeamlessTravelFinish()
@@ -1863,6 +2009,22 @@ public class BattleView : UiTickViewBase
 		if (rootItem != null)
 		{
 			rootItem.SetAlpha(alpha);
+		}
+	}
+
+	private void OnBattleViewRenderableChanged(bool value)
+	{
+		if (RootItem == null)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("ComponentName", GetType().Name);
+			buffer[1] = ("ComponentId", ComponentId);
+			instance.Warn((ELogModule)35, (ELogAuthor)17, "SetRenderable时RootItem为空", (ReadOnlySpan<(string, object)>)buffer);
+		}
+		else
+		{
+			ULGUIBPLibrary.SetUIRenderable(RootItem, value);
 		}
 	}
 
@@ -1981,12 +2143,16 @@ public class BattleView : UiTickViewBase
 
 	private void ResetAllChildViewPanels()
 	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		List<UniTask> list = new List<UniTask>(PanelMap.Count);
 		foreach (BattleChildViewPanel value in PanelMap.Values)
 		{
-			value.Reset();
+			list.Add(value.ResetAsync());
 		}
 		PanelMap.Clear();
 		TickPanelList.Clear();
+		ResetChildPanelsTask = ((list.Count > 0) ? new Nullable(UniTask.WhenAll((IEnumerable<UniTask>)list)) : ((Nullable)null));
 	}
 
 	private void RefreshMobileUiSet()
@@ -2024,7 +2190,7 @@ public class BattleView : UiTickViewBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("panelIndex", num);
 						buffer[1] = ("panelItemIndex", num2);
-						instance.Error((ELogModule)192, (ELogAuthor)17, "刷新移动端主界面设置时，找不到对应按钮", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)195, (ELogAuthor)17, "刷新移动端主界面设置时，找不到对应按钮", (ReadOnlySpan<(string, object)>)buffer);
 						continue;
 					}
 					float size = battleUiSetPanelItemData.Size;
@@ -2068,30 +2234,30 @@ public class BattleView : UiTickViewBase
 				FormationUnitNodeHandle?.OnInputControllerChange(FormationPanel, GamepadFormationPanel);
 			}
 		}
-		[AsyncStateMachine(typeof(_003C_003CInputControllerChange_003Eg__Invoke_007C77_0_003Ed))]
+		[AsyncStateMachine(typeof(_003C_003CInputControllerChange_003Eg__Invoke_007C81_0_003Ed))]
 		UniTask Invoke()
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CInputControllerChange_003Eg__Invoke_007C77_0_003Ed obj = default;
+			_003C_003CInputControllerChange_003Eg__Invoke_007C81_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = this;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CInputControllerChange_003Eg__Invoke_007C77_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CInputControllerChange_003Eg__Invoke_007C81_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
-		[AsyncStateMachine(typeof(_003C_003CInputControllerChange_003Eg__Invoke_007C77_1_003Ed))]
+		[AsyncStateMachine(typeof(_003C_003CInputControllerChange_003Eg__Invoke_007C81_1_003Ed))]
 		UniTask Invoke2()
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CInputControllerChange_003Eg__Invoke_007C77_1_003Ed obj = default;
+			_003C_003CInputControllerChange_003Eg__Invoke_007C81_1_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = this;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CInputControllerChange_003Eg__Invoke_007C77_1_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CInputControllerChange_003Eg__Invoke_007C81_1_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 	}
@@ -2216,7 +2382,7 @@ public class BattleView : UiTickViewBase
 		UGuideHookRegistry val = (UGuideHookRegistry)((obj is UGuideHookRegistry) ? obj : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "战斗界面挂接组件(GuideHookRegistry)缺失", new ReadOnlySpan<(string, object)>(("步骤参数", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "战斗界面挂接组件(GuideHookRegistry)缺失", new ReadOnlySpan<(string, object)>(("步骤参数", (object)configParams)));
 			return null;
 		}
 		string text = configParams[2];
@@ -2244,11 +2410,11 @@ public class BattleView : UiTickViewBase
 						return new UUIItem[2] { uIItem, uIItem2 };
 					}
 				}
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "战斗界面挂接组件(GuideHookRegistry)不存在该挂接点（展示用）名称，请检查聚焦引导配置或挂接组件", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "战斗界面挂接组件(GuideHookRegistry)不存在该挂接点（展示用）名称，请检查聚焦引导配置或挂接组件", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "战斗界面挂接组件(GuideHookRegistry)不存在该挂接点名称，请检查聚焦引导配置或挂接组件", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "战斗界面挂接组件(GuideHookRegistry)不存在该挂接点名称，请检查聚焦引导配置或挂接组件", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
@@ -2380,6 +2546,11 @@ public class BattleView : UiTickViewBase
 		return RoleTowerModel.Instance.GetTokenButtonItem()?.GetGuideUiItemAndUiItemForShowEx(configParams);
 	}
 
+	private UUIItem[]? BuilderForMechaLinkEnergyBtn(string[] configParams)
+	{
+		return FormationUnitNodeHandle?.GetMechaLinkEnergyButton()?.GetGuideUiItemAndUiItemForShowEx(configParams);
+	}
+
 	private UUIItem[]? BuilderForHonamiStoryPlayerLevel(string[] configParams)
 	{
 		return GetPanel(5)?.GetGuideUiItemAndUiItemForShowEx(configParams);
@@ -2409,7 +2580,7 @@ public class BattleView : UiTickViewBase
 	{
 		if (configParams.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "BattleView相关的引导Extra参数设置错误，不能为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "BattleView相关的引导Extra参数设置错误，不能为空", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (GuideUiItemBuilders.TryGetValue(configParams[0], out TGuideItemBuilder value))
@@ -2431,17 +2602,23 @@ public class BattleView : UiTickViewBase
 		FormationPanel?.ResetFormationCooldownExternal();
 	}
 
-	[AsyncStateMachine(typeof(_003CNewFormationUnitNode_003Ed__111))]
+	public void RefreshFormationKeyHints()
+	{
+		GamepadFormationPanel?.RefreshKeyHints();
+		FormationPanel?.RefreshKeyHints();
+	}
+
+	[AsyncStateMachine(typeof(_003CNewFormationUnitNode_003Ed__117))]
 	private UniTask NewFormationUnitNode()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewFormationUnitNode_003Ed__111 obj = default;
+		_003CNewFormationUnitNode_003Ed__117 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewFormationUnitNode_003Ed__111>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewFormationUnitNode_003Ed__117>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2455,17 +2632,17 @@ public class BattleView : UiTickViewBase
 		return (GetPanel(5) as TopPanel)?.GetPhoneMsgButton();
 	}
 
-	[AsyncStateMachine(typeof(_003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__114))]
+	[AsyncStateMachine(typeof(_003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__120))]
 	public UniTask<UUIItem?> GetTopPanelEntitySequenceButtonRootAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__114 obj = default;
+		_003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__120 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UUIItem>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__114>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetTopPanelEntitySequenceButtonRootAsync_003Ed__120>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

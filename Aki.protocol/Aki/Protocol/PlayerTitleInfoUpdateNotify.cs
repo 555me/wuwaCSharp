@@ -13,15 +13,15 @@ public sealed class PlayerTitleInfoUpdateNotify : IMessage<PlayerTitleInfoUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerTitleInfoFieldNumber = 6;
+	public const int PlayerTitleInfoFieldNumber = 11;
 
-	private static readonly FieldCodec<PlayerTitleInfo> _repeated_playerTitleInfo_codec = FieldCodec.ForMessage<PlayerTitleInfo>(50u, Aki.Protocol.PlayerTitleInfo.Parser);
+	private static readonly FieldCodec<PlayerTitleInfo> _repeated_playerTitleInfo_codec = FieldCodec.ForMessage<PlayerTitleInfo>(90u, Aki.Protocol.PlayerTitleInfo.Parser);
 
 	private readonly RepeatedField<PlayerTitleInfo> playerTitleInfo_ = new RepeatedField<PlayerTitleInfo>();
 
-	public const int PlayerTitleLimitInfosFieldNumber = 8;
+	public const int PlayerTitleLimitInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<PlayerTitleLimitInfo> _repeated_playerTitleLimitInfos_codec = FieldCodec.ForMessage<PlayerTitleLimitInfo>(66u, PlayerTitleLimitInfo.Parser);
+	private static readonly FieldCodec<PlayerTitleLimitInfo> _repeated_playerTitleLimitInfos_codec = FieldCodec.ForMessage<PlayerTitleLimitInfo>(26u, PlayerTitleLimitInfo.Parser);
 
 	private readonly RepeatedField<PlayerTitleLimitInfo> playerTitleLimitInfos_ = new RepeatedField<PlayerTitleLimitInfo>();
 
@@ -131,8 +131,8 @@ public sealed class PlayerTitleInfoUpdateNotify : IMessage<PlayerTitleInfoUpdate
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		playerTitleInfo_.WriteTo(ref output, _repeated_playerTitleInfo_codec);
 		playerTitleLimitInfos_.WriteTo(ref output, _repeated_playerTitleLimitInfos_codec);
+		playerTitleInfo_.WriteTo(ref output, _repeated_playerTitleInfo_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class PlayerTitleInfoUpdateNotify : IMessage<PlayerTitleInfoUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				playerTitleInfo_.AddEntriesFrom(ref input, _repeated_playerTitleInfo_codec);
-				break;
-			case 66u:
+			case 26u:
 				playerTitleLimitInfos_.AddEntriesFrom(ref input, _repeated_playerTitleLimitInfos_codec);
+				break;
+			case 90u:
+				playerTitleInfo_.AddEntriesFrom(ref input, _repeated_playerTitleInfo_codec);
 				break;
 			}
 		}

@@ -337,7 +337,7 @@ public class DangoBrawlBattleManager
 		}
 		if (!DamageUiManager.Instance.IsUeDamageConfigRegistered(sceneDamageConfigId))
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[ShowSceneDamageText] 飘字配置未注册进UE(缺 DamageText 行或未勾 UseForOptimization)，跳过", new ReadOnlySpan<(string, object)>(("sceneDamageConfigId", (object)sceneDamageConfigId)));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[ShowSceneDamageText] 飘字配置未注册进UE(缺 DamageText 行或未勾 UseForOptimization)，跳过", new ReadOnlySpan<(string, object)>(("sceneDamageConfigId", (object)sceneDamageConfigId)));
 			return;
 		}
 		bool isSelfByFighterUid = GetIsSelfByFighterUid(targetFighterUid);
@@ -360,7 +360,7 @@ public class DangoBrawlBattleManager
 		{
 			if (!DamageUiManager.Instance.IsUeDamageConfigRegistered(uiDamageConfigId))
 			{
-				Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[ShowUiDamageText] 飘字配置未注册进UE(缺 DamageText 行或未勾 UseForOptimization)，跳过", new ReadOnlySpan<(string, object)>(("uiDamageConfigId", (object)uiDamageConfigId)));
+				Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[ShowUiDamageText] 飘字配置未注册进UE(缺 DamageText 行或未勾 UseForOptimization)，跳过", new ReadOnlySpan<(string, object)>(("uiDamageConfigId", (object)uiDamageConfigId)));
 				return;
 			}
 			FVector2D lguiPos = DamageUiManager.Instance.ConvertUiItemToLguiPosition(targetUiItem, offset);
@@ -475,7 +475,7 @@ public class DangoBrawlBattleManager
 			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
 			if (asset == null)
 			{
-				Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[PlayHitFlash] 受击闪白 DA 加载失败", new ReadOnlySpan<(string, object)>(("daPath", (object)daPath)));
+				Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[PlayHitFlash] 受击闪白 DA 加载失败", new ReadOnlySpan<(string, object)>(("daPath", (object)daPath)));
 			}
 			else if (((UnrealObject)actor).IsValid() && ((UnrealObject)mesh).IsValid())
 			{

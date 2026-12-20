@@ -158,19 +158,19 @@ public class AdamSmasherFormationView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 
 		private void MoveNext()
 		{
-			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
 			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_017f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AdamSmasherFormationView adamSmasherFormationView = _003C_003E4__this;
 			try
@@ -542,7 +542,7 @@ public class AdamSmasherFormationView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 			ScrollingTipsController.Instance.ShowTipsById("NoRole");
 			return;
 		}
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)100, "[AdamSmasherFormation] 提交编队开始挑战", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)100, "[AdamSmasherFormation] 提交编队开始挑战", default(ReadOnlySpan<(string, object)>));
 		UiLayer.Instance.SetShowMaskLayer("AdamSmasherFormationView.StartChallenge", show: true);
 		UniTaskExtensions.ContinueWith<bool>(AdamSmasherController.Instance.RequestStartChallenge(StageId, currentSelectRoleList), (Action<bool>)((bool Result) =>
 		{

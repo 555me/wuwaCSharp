@@ -293,7 +293,7 @@ public class RoleTowerController : UiControllerBase
 					val.ChallengeId = challengeId;
 					val.RoleIds.Add(roleId);
 					val.UseInitInstData = useInitInstData;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26515, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21964, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -373,7 +373,7 @@ public class RoleTowerController : UiControllerBase
 				{
 					RoleTowerChallengeSettleRequest val = RoleTowerChallengeSettleRequest.Create();
 					val.ChallengeId = challengeId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19036, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15632, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -453,7 +453,7 @@ public class RoleTowerController : UiControllerBase
 				{
 					RoleTowerConsumeItemRequest val = RoleTowerConsumeItemRequest.Create();
 					val.ItemId = itemId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17781, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25118, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -533,7 +533,7 @@ public class RoleTowerController : UiControllerBase
 				{
 					RoleTowerRankRequest val = RoleTowerRankRequest.Create();
 					val.ActivityId = activityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19891, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22357, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -613,7 +613,7 @@ public class RoleTowerController : UiControllerBase
 				{
 					RoleTowerRankRewardReceiveRequest val = RoleTowerRankRewardReceiveRequest.Create();
 					val.ChallengeIds.AddRange((IEnumerable<int>)challengeIds);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23829, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16418, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -693,7 +693,7 @@ public class RoleTowerController : UiControllerBase
 				{
 					RoleTowerRewardTaskReceiveRequest val = RoleTowerRewardTaskReceiveRequest.Create();
 					val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29411, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26176, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -773,7 +773,7 @@ public class RoleTowerController : UiControllerBase
 				{
 					RoleTowerSaveDeleteRequest val = RoleTowerSaveDeleteRequest.Create();
 					val.ChallengeId = challengeId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29169, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28346, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -853,7 +853,7 @@ public class RoleTowerController : UiControllerBase
 				{
 					RoleTowerScoreRewardReceiveRequest val = RoleTowerScoreRewardReceiveRequest.Create();
 					val.RewardIds.AddRange((IEnumerable<int>)rewardIds);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20934, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27432, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -942,7 +942,7 @@ public class RoleTowerController : UiControllerBase
 					buffer[0] = ("challengeId", challengeId);
 					buffer[1] = ("selection", selection);
 					instance.Info((ELogModule)4, (ELogAuthor)5, "RoleTower.StageRetry 请求", (ReadOnlySpan<(string, object)>)buffer);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28382, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26520, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1019,7 +1019,7 @@ public class RoleTowerController : UiControllerBase
 				if (num != 0)
 				{
 					RoleTowerStageSettleRequest val = RoleTowerStageSettleRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23809, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20729, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1200,7 +1200,7 @@ public class RoleTowerController : UiControllerBase
 				if (num != 0)
 				{
 					Log.Instance.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段推进] StepAdvanceRequest", new ReadOnlySpan<(string, object)>(("当前阶段", (object)request.StepPbDataCase)));
-					val = Net.Instance.CallAsync((ERequestMessageId)23562, (IMessage)(object)request, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25784, (IMessage)(object)request, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1259,36 +1259,36 @@ public class RoleTowerController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25704, (Action<IMessage, CallbackStatus>)HandleStepUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20667, (Action<IMessage, CallbackStatus>)HandleTimerDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)19870, (Action<IMessage, CallbackStatus>)HandleTimerDurationUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15085, (Action<IMessage, CallbackStatus>)HandleChallengeSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)23293, (Action<IMessage, CallbackStatus>)HandleRewardTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24764, (Action<IMessage, CallbackStatus>)HandleScoreTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)28517, (Action<IMessage, CallbackStatus>)HandleScoreUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)21751, (Action<IMessage, CallbackStatus>)HandleChallengeUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18236, (Action<IMessage, CallbackStatus>)HandleTokenUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)22389, (Action<IMessage, CallbackStatus>)HandleFloorSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)20373, (Action<IMessage, CallbackStatus>)HandleUnlockTokenUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26184, (Action<IMessage, CallbackStatus>)HandleDieNotify);
-		Net.Instance.Register((ENotifyMessageId)23300, (Action<IMessage, CallbackStatus>)HandleItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26658, (Action<IMessage, CallbackStatus>)HandleStepUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28717, (Action<IMessage, CallbackStatus>)HandleTimerDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18004, (Action<IMessage, CallbackStatus>)HandleTimerDurationUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)27612, (Action<IMessage, CallbackStatus>)HandleChallengeSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)19324, (Action<IMessage, CallbackStatus>)HandleRewardTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22912, (Action<IMessage, CallbackStatus>)HandleScoreTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15581, (Action<IMessage, CallbackStatus>)HandleScoreUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25371, (Action<IMessage, CallbackStatus>)HandleChallengeUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16131, (Action<IMessage, CallbackStatus>)HandleTokenUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29277, (Action<IMessage, CallbackStatus>)HandleFloorSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)23493, (Action<IMessage, CallbackStatus>)HandleUnlockTokenUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17528, (Action<IMessage, CallbackStatus>)HandleDieNotify);
+		Net.Instance.Register((ENotifyMessageId)22774, (Action<IMessage, CallbackStatus>)HandleItemUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25704);
-		Net.Instance.UnRegister((ENotifyMessageId)20667);
-		Net.Instance.UnRegister((ENotifyMessageId)19870);
-		Net.Instance.UnRegister((ENotifyMessageId)15085);
-		Net.Instance.UnRegister((ENotifyMessageId)23293);
-		Net.Instance.UnRegister((ENotifyMessageId)24764);
-		Net.Instance.UnRegister((ENotifyMessageId)28517);
-		Net.Instance.UnRegister((ENotifyMessageId)21751);
-		Net.Instance.UnRegister((ENotifyMessageId)18236);
-		Net.Instance.UnRegister((ENotifyMessageId)22389);
-		Net.Instance.UnRegister((ENotifyMessageId)20373);
-		Net.Instance.UnRegister((ENotifyMessageId)26184);
-		Net.Instance.UnRegister((ENotifyMessageId)23300);
+		Net.Instance.UnRegister((ENotifyMessageId)26658);
+		Net.Instance.UnRegister((ENotifyMessageId)28717);
+		Net.Instance.UnRegister((ENotifyMessageId)18004);
+		Net.Instance.UnRegister((ENotifyMessageId)27612);
+		Net.Instance.UnRegister((ENotifyMessageId)19324);
+		Net.Instance.UnRegister((ENotifyMessageId)22912);
+		Net.Instance.UnRegister((ENotifyMessageId)15581);
+		Net.Instance.UnRegister((ENotifyMessageId)25371);
+		Net.Instance.UnRegister((ENotifyMessageId)16131);
+		Net.Instance.UnRegister((ENotifyMessageId)29277);
+		Net.Instance.UnRegister((ENotifyMessageId)23493);
+		Net.Instance.UnRegister((ENotifyMessageId)17528);
+		Net.Instance.UnRegister((ENotifyMessageId)22774);
 	}
 
 	protected override void OnAddEvents()

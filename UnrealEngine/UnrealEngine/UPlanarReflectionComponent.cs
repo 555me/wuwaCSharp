@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -10,13 +9,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(1168, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1168)]
 public class UPlanarReflectionComponent : USceneCaptureComponent, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetMaxViewDistanceOverride_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float InMaxViewDistanceOverride;
-	}
-
 	public new const string __ObjectPath = "/Script/Engine.PlanarReflectionComponent";
 
 	private static nint _ClassPtr;
@@ -90,8 +82,6 @@ public class UPlanarReflectionComponent : USceneCaptureComponent, IUnrealUObject
 	internal static int __PropertyOffset_bApplyPrimitivePlanarReflectionRenderOffset;
 
 	internal static int __PropertyOffset_bRenderParticlesInPlanarReflection;
-
-	private static nint __SetMaxViewDistanceOverride_NativeFunctionPtr;
 
 	public unsafe UBoxComponent? PreviewBox
 	{
@@ -516,19 +506,18 @@ public class UPlanarReflectionComponent : USceneCaptureComponent, IUnrealUObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetMaxViewDistanceOverride(float InMaxViewDistanceOverride)
+	public void SetMaxViewDistanceOverride(float InMaxViewDistanceOverride)
 	{
-		__SetMaxViewDistanceOverride_FunctionParams* ptr = (__SetMaxViewDistanceOverride_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetMaxViewDistanceOverride_NativeFunctionPtr, ptr);
-		ptr->InMaxViewDistanceOverride = InMaxViewDistanceOverride;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetMaxViewDistanceOverride_NativeFunctionPtr, ptr);
+		__SetMaxViewDistanceOverride_Internal(NativePtr, InMaxViewDistanceOverride);
 	}
 
 	public void RequestCapture()
 	{
 		__RequestCapture_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetMaxViewDistanceOverride_Internal(nint @this, float InMaxViewDistanceOverride);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __RequestCapture_Internal(nint @this);

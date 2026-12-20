@@ -21,11 +21,6 @@ public struct IReboundType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IReboundType GetRootAsIReboundType(ByteBuffer _bb)
 	{
 		return GetRootAsIReboundType(_bb, default);
@@ -47,53 +42,5 @@ public struct IReboundType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IReboundType> CreateIReboundType(FlatBufferBuilder builder, EReboundOptionType Type = EReboundOptionType.ForwardFront)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIReboundType(builder);
-	}
-
-	public static void StartIReboundType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EReboundOptionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IReboundType> EndIReboundType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IReboundType>(builder.EndTable());
-	}
-
-	public IReboundTypeT UnPack()
-	{
-		IReboundTypeT reboundTypeT = new IReboundTypeT();
-		UnPackTo(reboundTypeT);
-		return reboundTypeT;
-	}
-
-	public void UnPackTo(IReboundTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IReboundType> Pack(FlatBufferBuilder builder, IReboundTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIReboundType(builder, _o.Type);
 	}
 }

@@ -74,6 +74,19 @@ public struct AlertAreaConfig : IFlatbufferObject
 		}
 	}
 
+	public string AreaType
+	{
+		get
+		{
+			int num = __p.__offset(14);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -110,5 +123,15 @@ public struct AlertAreaConfig : IFlatbufferObject
 	public byte[] GetDescriptionArray()
 	{
 		return __p.__vector_as_array<byte>(6) ?? Array.Empty<byte>();
+	}
+
+	public Span<byte> GetAreaTypeBytes()
+	{
+		return __p.__vector_as_span<byte>(14, 1);
+	}
+
+	public byte[] GetAreaTypeArray()
+	{
+		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
 	}
 }

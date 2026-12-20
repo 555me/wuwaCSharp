@@ -11,7 +11,7 @@ public abstract class RouletteMainViewProxyBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBeforeStartAsync_003Ed__6 : IAsyncStateMachine
+	private struct _003CBeforeStartAsync_003Ed__10 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -45,7 +45,7 @@ public abstract class RouletteMainViewProxyBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CBeforeStartAsync_003Ed__6>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CBeforeStartAsync_003Ed__10>(ref val2, ref this);
 						return;
 					}
 				}
@@ -96,22 +96,26 @@ public abstract class RouletteMainViewProxyBase
 
 	public RouletteMainView View;
 
+	public ERouletteComponentType RouletteComponentType => RouletteModel.Instance.GetRouletteComponentType(RouletteType);
+
+	public abstract IReadOnlyList<ERouletteType> RouletteTypeList { get; }
+
 	public void RegisterView(RouletteMainView view)
 	{
 		View = view;
 	}
 
-	[AsyncStateMachine(typeof(_003CBeforeStartAsync_003Ed__6))]
+	[AsyncStateMachine(typeof(_003CBeforeStartAsync_003Ed__10))]
 	public UniTask BeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CBeforeStartAsync_003Ed__6 obj = default;
+		_003CBeforeStartAsync_003Ed__10 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBeforeStartAsync_003Ed__6>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBeforeStartAsync_003Ed__10>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -183,6 +187,11 @@ public abstract class RouletteMainViewProxyBase
 	}
 
 	public virtual Nullable GetToggle2State()
+	{
+		return null;
+	}
+
+	public virtual Nullable GetToggle3State()
 	{
 		return null;
 	}
@@ -259,6 +268,32 @@ public abstract class RouletteMainViewProxyBase
 
 	protected virtual void OnRouletteTypeSwitch()
 	{
+		if (RouletteTypeList.Count < 2)
+		{
+			return;
+		}
+		for (int i = 0; i < RouletteTypeList.Count; i++)
+		{
+			if (RouletteTypeList[i] == RouletteType)
+			{
+				RouletteType = RouletteTypeList[(i + 1) % RouletteTypeList.Count];
+				return;
+			}
+		}
+		RouletteType = RouletteTypeList[0];
+	}
+
+	protected ERouletteType GetDefaultRouletteType()
+	{
+		ERouletteType rouletteActionOpenConfig = RouletteModel.Instance.GetRouletteActionOpenConfig(ActionType);
+		foreach (ERouletteType rouletteType in RouletteTypeList)
+		{
+			if (rouletteType == rouletteActionOpenConfig)
+			{
+				return rouletteType;
+			}
+		}
+		return RouletteTypeList[0];
 	}
 
 	protected abstract bool OnGetCanOpenAssembly(ERouletteType rouletteType);

@@ -15,6 +15,5 @@ public enum EEnableSystemType : byte
 	Flipper,
 	RogueTowerTrial,
 	KuroSimpleCombatKillMonster,
-	RoleTower,
-	DarkTide
+	RoleTower
 }

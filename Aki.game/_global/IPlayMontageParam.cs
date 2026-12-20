@@ -28,4 +28,6 @@ public class IPlayMontageParam : IActionParamMap
 	public Action<UAnimMontage?, bool>? OnBlendOutCallback { get; set; }
 
 	public bool? EndActionOnBlendOut { get; set; }
+
+	public IMontageLoopControl? LoopControl { get; set; }
 }

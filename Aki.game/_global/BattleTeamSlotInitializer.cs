@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Aki.Config;
 using CSharpScript.Game.Module.InstanceDungeon;
 using CSharpScript.Game.Module.InstanceDungeon.Define;
+using CSharpScript.Game.Module.RoleUi;
 
 public class BattleTeamSlotInitializer
 {
@@ -243,17 +244,14 @@ public class BattleTeamSlotInitializer
 			int num = roleIdArray[i];
 			BattleRoleSlotData battleRoleSlotData = allSlots[i];
 			RoleDataBase roleDataById = instance.GetRoleDataById(num);
-			if (roleDataById != null)
+			BattleRoleData battleRoleData = battleRoleSlotData.RoleData;
+			if (battleRoleData == null)
 			{
-				BattleRoleData battleRoleData = battleRoleSlotData.RoleData;
-				if (battleRoleData == null)
-				{
-					battleRoleData = CreateRoleDataFromInstance(roleDataById);
-				}
-				battleRoleData.ConfigId = num;
-				battleRoleData.Level = roleDataById.GetLevelData().GetLevel();
-				battleRoleSlotData.SetRoleData(battleRoleData);
+				battleRoleData = ((roleDataById != null) ? CreateRoleDataFromInstance(roleDataById) : CreateEmptyRoleData(num));
 			}
+			battleRoleData.ConfigId = num;
+			battleRoleData.Level = roleDataById?.GetLevelData().GetLevel() ?? 0;
+			battleRoleSlotData.SetRoleData(battleRoleData);
 		}
 	}
 
@@ -269,6 +267,27 @@ public class BattleTeamSlotInitializer
 	{
 		BattleRoleData battleRoleData = new BattleRoleData();
 		battleRoleData.Init(PlayerInfoModel.Instance.GetId().Value, roleInstance.GetDataId(), roleInstance.GetRoleSkinId(), 1, PlayerInfoModel.Instance.GetAccountName(), roleInstance.GetLevelData().GetLevel(), isSelf: true, Model.IsSelfReady);
+		return battleRoleData;
+	}
+
+	public BattleRoleData CreateEmptyRoleData(int roleConfigId)
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleConfigId);
+		int num;
+		if (!roleConfig.HasValue)
+		{
+			num = 0;
+		}
+		else
+		{
+			RoleInfo valueOrDefault = roleConfig.GetValueOrDefault();
+			num = valueOrDefault.SkinId;
+		}
+		int skinId = num;
+		BattleRoleData battleRoleData = new BattleRoleData();
+		battleRoleData.Init(PlayerInfoModel.Instance.GetId().Value, roleConfigId, skinId, 1, PlayerInfoModel.Instance.GetAccountName(), 0, isSelf: true, Model.IsSelfReady);
 		return battleRoleData;
 	}
 }

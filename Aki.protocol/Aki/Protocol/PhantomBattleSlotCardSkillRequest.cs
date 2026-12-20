@@ -13,17 +13,17 @@ public sealed class PhantomBattleSlotCardSkillRequest : IMessage<PhantomBattleSl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardUIdFieldNumber = 5;
+	public const int CardUIdFieldNumber = 9;
 
 	private int cardUId_;
 
-	public const int SelectFighterUIdFieldNumber = 3;
+	public const int SelectFighterUIdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_selectFighterUId_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_selectFighterUId_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> selectFighterUId_ = new RepeatedField<int>();
 
-	public const int SkillIdFieldNumber = 1;
+	public const int SkillIdFieldNumber = 12;
 
 	private int skillId_;
 
@@ -169,16 +169,16 @@ public sealed class PhantomBattleSlotCardSkillRequest : IMessage<PhantomBattleSl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkillId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SkillId);
-		}
-		selectFighterUId_.WriteTo(ref output, _repeated_selectFighterUId_codec);
 		if (CardUId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CardUId);
+		}
+		selectFighterUId_.WriteTo(ref output, _repeated_selectFighterUId_codec);
+		if (SkillId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,15 +245,15 @@ public sealed class PhantomBattleSlotCardSkillRequest : IMessage<PhantomBattleSl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SkillId = input.ReadInt32();
+			case 72u:
+				CardUId = input.ReadInt32();
 				break;
-			case 24u:
-			case 26u:
+			case 80u:
+			case 82u:
 				selectFighterUId_.AddEntriesFrom(ref input, _repeated_selectFighterUId_codec);
 				break;
-			case 40u:
-				CardUId = input.ReadInt32();
+			case 96u:
+				SkillId = input.ReadInt32();
 				break;
 			}
 		}

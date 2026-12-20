@@ -194,7 +194,7 @@ public class WeatherModel : ModelBase
 		{
 			num3 += 24;
 		}
-		Log.Instance.Info((ELogModule)162, (ELogAuthor)91, "当前小时:" + num + " 目标小时:" + num2 + " 相差小时数:" + num3, default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)165, (ELogAuthor)91, "当前小时:" + num + " 目标小时:" + num2 + " 相差小时数:" + num3, default(ReadOnlySpan<(string, object)>));
 		return num3 * 3600;
 	}
 

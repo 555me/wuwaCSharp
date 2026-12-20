@@ -4,7 +4,6 @@ using System.Runtime.InteropServices;
 using Aki.Config;
 using CSharpScript.Game.Module.Inventory;
 using CSharpScript.Game.Module.Item;
-using CSharpScript.Game.Module.SkipInterface;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -19,6 +18,8 @@ public class ItemTipsComponentContentComponent : UiPanelBase
 	private ESkipName PreviewType = ESkipName.NoSkip;
 
 	private int ItemConfigId;
+
+	private Action? ButtonPreviewFunction;
 
 	private readonly Dictionary<EItemTipsType, Type> TypeComponentRelationMap = new Dictionary<EItemTipsType, Type>
 	{
@@ -54,7 +55,7 @@ public class ItemTipsComponentContentComponent : UiPanelBase
 		{
 			if (!TypeComponentRelationMap.TryGetValue(type, out Type value))
 			{
-				Log.Instance.Error((ELogModule)52, (ELogAuthor)38, "[ItemTips] 常规Tips组件未注册,请检查类型", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+				Log.Instance.Error((ELogModule)54, (ELogAuthor)38, "[ItemTips] 常规Tips组件未注册,请检查类型", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 				return null;
 			}
 			UUIItem item = GetItem(4);
@@ -138,7 +139,7 @@ public class ItemTipsComponentContentComponent : UiPanelBase
 		CollectionsMarshal.SetCount(list2, num2);
 		Span<(int, Delegate)> span2 = CollectionsMarshal.AsSpan(list2);
 		num = 0;
-		span2[num] = (8, new Action(OnClickPreviewBtn));
+		span2[num] = (8, new Action(OpenPreview));
 		BtnBindInfo = list2;
 	}
 
@@ -157,6 +158,7 @@ public class ItemTipsComponentContentComponent : UiPanelBase
 			item.Value.Destroy();
 		}
 		TipsSubComponentMap.Clear();
+		ButtonPreviewFunction = null;
 		if (ButtonQuestFunction != null)
 		{
 			ButtonQuestFunction = null;
@@ -172,6 +174,7 @@ public class ItemTipsComponentContentComponent : UiPanelBase
 		ItemType = data.ItemType;
 		ItemConfigId = data.ConfigId;
 		PreviewType = data.PreviewType;
+		ButtonPreviewFunction = data.PreviewFunction;
 		RefreshBase(data);
 		RefreshTipsComponentByType(data);
 		SetActive(visibility: true);
@@ -265,9 +268,9 @@ public class ItemTipsComponentContentComponent : UiPanelBase
 		((UUIItem)text).SetUIActive(true);
 	}
 
-	private void OnClickPreviewBtn()
+	public void OpenPreview()
 	{
-		SkipTaskManager.Run(PreviewType, ItemConfigId);
+		ButtonPreviewFunction?.Invoke();
 	}
 
 	public override UUIItem[]? GetGuideUiItemAndUiItemForShowEx(string[] configParams)

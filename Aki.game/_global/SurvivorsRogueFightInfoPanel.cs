@@ -334,7 +334,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("合法数量", 4);
 			buffer[1] = ("实际数量", ComboAnimHandle.Count);
-			instance.Error((ELogModule)290, (ELogAuthor)80, "幸存者连杀等级配置数量不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)293, (ELogAuthor)80, "幸存者连杀等级配置数量不匹配", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		ComboArea.SetUIActive(false);
 		PositiveArea.SetUIActive(false);
@@ -364,7 +364,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 		if (FreezeTime > 0f)
 		{
 			FreezeTime -= delta;
-			Log.Instance.Info((ELogModule)290, (ELogAuthor)80, "连杀时间冻结中", new ReadOnlySpan<(string, object)>(("剩余冻结时间", (object)FreezeTime)));
+			Log.Instance.Info((ELogModule)293, (ELogAuthor)80, "连杀时间冻结中", new ReadOnlySpan<(string, object)>(("剩余冻结时间", (object)FreezeTime)));
 			return;
 		}
 		RemainTime -= delta;
@@ -379,7 +379,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 		buffer[0] = ("RemainTime", RemainTime);
 		buffer[1] = ("ComboDurationTime", ComboDurationTime);
 		buffer[2] = ("Percent", RemainTime / ComboDurationTime);
-		instance.Info((ELogModule)290, (ELogAuthor)80, "连杀时间进度更新", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)293, (ELogAuthor)80, "连杀时间进度更新", (ReadOnlySpan<(string, object)>)buffer);
 		SetComboRemainTimeBarPercent(RemainTime / ComboDurationTime);
 	}
 
@@ -391,7 +391,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 
 	public void RefreshComboNum(int comboNum)
 	{
-		Log.Instance.Info((ELogModule)290, (ELogAuthor)80, "RefreshComboNum", new ReadOnlySpan<(string, object)>(("ComboNum", (object)comboNum)));
+		Log.Instance.Info((ELogModule)293, (ELogAuthor)80, "RefreshComboNum", new ReadOnlySpan<(string, object)>(("ComboNum", (object)comboNum)));
 		if (comboNum == 0)
 		{
 			FreezeTime = 0f;
@@ -435,7 +435,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 			buffer[0] = ("连杀阈值配置数量", comboNumArray.Length);
 			buffer[1] = ("连杀时间配置数量", comboDurationArray.Length);
 			buffer[2] = ("合法数量", 4);
-			instance2.Error((ELogModule)290, (ELogAuthor)80, "幸存者连杀等级配置数量不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)293, (ELogAuthor)80, "幸存者连杀等级配置数量不匹配", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		int[] comboTimerFreezeTimeCfg = instance.ComboTimerFreezeTimeCfg;
@@ -469,7 +469,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 		buffer[3] = ("剩余时间", RemainTime);
 		buffer[4] = ("最大时间", ComboDurationTime);
 		buffer[5] = ("连杀进度条百分比", RemainTime / ComboDurationTime);
-		instance.Info((ELogModule)290, (ELogAuthor)80, "幸存者连杀时间刷新", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)293, (ELogAuthor)80, "幸存者连杀时间刷新", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void RefreshCurrencyNum(int currencyNum, bool playSequence = true)
@@ -496,7 +496,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Active", active);
 		buffer[1] = ("PlaySequence", playSequence);
-		instance.Info((ELogModule)290, (ELogAuthor)80, "SetComboAreaActive", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)293, (ELogAuthor)80, "SetComboAreaActive", (ReadOnlySpan<(string, object)>)buffer);
 		ComboPlayer.StopPlayingSequence();
 		if (active)
 		{
@@ -523,7 +523,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Active", active);
 		buffer[1] = ("PlaySequence", playSequence);
-		instance.Info((ELogModule)290, (ELogAuthor)80, "SetPositiveAreaActive", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)293, (ELogAuthor)80, "SetPositiveAreaActive", (ReadOnlySpan<(string, object)>)buffer);
 		PositiveAreaPlayer.StopPlayingSequence();
 		if (active)
 		{
@@ -545,7 +545,7 @@ public class SurvivorsRogueFightInfoPanel : UiPanelBase
 
 	public void RefreshPositiveArea(int value)
 	{
-		Log.Instance.Info((ELogModule)290, (ELogAuthor)80, "RefreshPositiveArea", new ReadOnlySpan<(string, object)>(("Value", (object)value)));
+		Log.Instance.Info((ELogModule)293, (ELogAuthor)80, "RefreshPositiveArea", new ReadOnlySpan<(string, object)>(("Value", (object)value)));
 		bool flag = value > 0;
 		LguiUtil.Instance.SetLocalTextNew(PositiveText, "SurvivorsCombat_IncomeBuff", new _003C_003Ez__ReadOnlySingleElementList<object>((int)Math.Ceiling((float)value / 100f)));
 		SetPositiveAreaActive(flag, CurPositiveEffectActive != flag);

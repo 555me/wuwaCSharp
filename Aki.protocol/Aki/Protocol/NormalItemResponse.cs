@@ -13,9 +13,9 @@ public sealed class NormalItemResponse : IMessage<NormalItemResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NormalItemListFieldNumber = 8;
+	public const int NormalItemListFieldNumber = 3;
 
-	private static readonly FieldCodec<NormalItem> _repeated_normalItemList_codec = FieldCodec.ForMessage<NormalItem>(66u, NormalItem.Parser);
+	private static readonly FieldCodec<NormalItem> _repeated_normalItemList_codec = FieldCodec.ForMessage<NormalItem>(26u, NormalItem.Parser);
 
 	private readonly RepeatedField<NormalItem> normalItemList_ = new RepeatedField<NormalItem>();
 
@@ -160,7 +160,7 @@ public sealed class NormalItemResponse : IMessage<NormalItemResponse>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

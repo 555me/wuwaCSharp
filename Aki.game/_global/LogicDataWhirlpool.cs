@@ -22,11 +22,19 @@ public class LogicDataWhirlpool : LogicDataBase, IUnrealUObject, IUnrealObject
 
 	private static int __PropertyOffset_VelocityCurve;
 
+	private static int __PropertyOffset_VelocityCurveAsset;
+
 	private static int __PropertyOffset_TagNeed;
 
 	private static int __PropertyOffset_AttackerSocketName;
 
 	private static int __PropertyOffset_CancelByHit;
+
+	private static int __PropertyOffset_ChainEffect;
+
+	private TSoftObjectPtr<UNiagaraSystem>? _ChainEffect;
+
+	private static int __PropertyOffset_ArcHeight;
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe float MoveTime
@@ -67,6 +75,19 @@ public class LogicDataWhirlpool : LogicDataBase, IUnrealUObject, IUnrealObject
 			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_VelocityCurve), value);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe UCurveFloat? VelocityCurveAsset
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UCurveFloat>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_VelocityCurveAsset));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_VelocityCurveAsset), (IUnrealUObject)(object)value);
 		}
 	}
 
@@ -112,6 +133,33 @@ public class LogicDataWhirlpool : LogicDataBase, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_CancelByHit) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public TSoftObjectPtr<UNiagaraSystem> ChainEffect
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _ChainEffect ?? (_ChainEffect = new TSoftObjectPtr<UNiagaraSystem>(((UnrealObject)this).NativePtr + __PropertyOffset_ChainEffect, (UnrealObject)(object)this));
+		}
+		set
+		{
+			FSoftObjectPtr.NativeCopy((value != null) ? ((UnrealObject)value).NativePtr : IntPtr.Zero, ((UnrealObject)this).NativePtr + __PropertyOffset_ChainEffect, 1);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe float ArcHeight
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_ArcHeight);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_ArcHeight) = value;
 		}
 	}
 

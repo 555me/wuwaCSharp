@@ -363,7 +363,7 @@ public class ActivityMowingData : ActivityBaseData
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		if (!MowingLevelInfoDict.TryGetValue(instanceId, out HarvestLevelReward value))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)50, "当前[击杀积分|KillMonstersScores]没有割草活动副本数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)50, "当前[击杀积分|KillMonstersScores]没有割草活动副本数据", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		KillMonstersScores value2 = ConfigKillMonstersScoresByInstanceID.GetConfig(instanceId, true).Value;

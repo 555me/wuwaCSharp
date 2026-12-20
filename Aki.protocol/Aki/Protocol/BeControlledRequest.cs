@@ -11,11 +11,11 @@ public sealed class BeControlledRequest : IMessage<BeControlledRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int IsControlFieldNumber = 15;
+	public const int IsControlFieldNumber = 10;
 
 	private bool isControl_;
 
@@ -153,12 +153,12 @@ public sealed class BeControlledRequest : IMessage<BeControlledRequest>, IMessag
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
 		}
 		if (IsControl)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(IsControl);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class BeControlledRequest : IMessage<BeControlledRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
+			case 24u:
 				EntityId = input.ReadInt64();
 				break;
-			case 120u:
+			case 80u:
 				IsControl = input.ReadBool();
 				break;
 			}

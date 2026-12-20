@@ -35,11 +35,6 @@ public struct IQuestFailedConditionPlayerMotionState : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestFailedConditionPlayerMotionState GetRootAsIQuestFailedConditionPlayerMotionState(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestFailedConditionPlayerMotionState(_bb, default);
@@ -61,60 +56,5 @@ public struct IQuestFailedConditionPlayerMotionState : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestFailedConditionPlayerMotionState> CreateIQuestFailedConditionPlayerMotionState(FlatBufferBuilder builder, EPlayerMotionState MotionState = EPlayerMotionState.Ground, ECompare Compare = ECompare.Eq)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCompare(builder, Compare);
-		AddMotionState(builder, MotionState);
-		return EndIQuestFailedConditionPlayerMotionState(builder);
-	}
-
-	public static void StartIQuestFailedConditionPlayerMotionState(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddMotionState(FlatBufferBuilder builder, EPlayerMotionState motionState)
-	{
-		builder.AddByte(0, (byte)motionState, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static Offset<IQuestFailedConditionPlayerMotionState> EndIQuestFailedConditionPlayerMotionState(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestFailedConditionPlayerMotionState>(builder.EndTable());
-	}
-
-	public IQuestFailedConditionPlayerMotionStateT UnPack()
-	{
-		IQuestFailedConditionPlayerMotionStateT questFailedConditionPlayerMotionStateT = new IQuestFailedConditionPlayerMotionStateT();
-		UnPackTo(questFailedConditionPlayerMotionStateT);
-		return questFailedConditionPlayerMotionStateT;
-	}
-
-	public void UnPackTo(IQuestFailedConditionPlayerMotionStateT _o)
-	{
-		_o.MotionState = MotionState;
-		_o.Compare = Compare;
-	}
-
-	public static Offset<IQuestFailedConditionPlayerMotionState> Pack(FlatBufferBuilder builder, IQuestFailedConditionPlayerMotionStateT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestFailedConditionPlayerMotionState(builder, _o.MotionState, _o.Compare);
 	}
 }

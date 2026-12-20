@@ -11,7 +11,7 @@ public sealed class SurvivorsStepAdvanceResponse : IMessage<SurvivorsStepAdvance
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 4;
+	public const int ErrCodeFieldNumber = 8;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class SurvivorsStepAdvanceResponse : IMessage<SurvivorsStepAdvance
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SurvivorsStepAdvanceResponse : IMessage<SurvivorsStepAdvance
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

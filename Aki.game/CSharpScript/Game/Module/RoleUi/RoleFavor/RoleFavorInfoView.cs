@@ -144,7 +144,7 @@ public class RoleFavorInfoView(UiViewInfo info) : UiViewBase(info)
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)63, (ELogAuthor)79, "好感度分类数据列表为空!", new ReadOnlySpan<(string, object)>(("角色Id", (object)roleFavorInfoView.RoleId)));
+					Log.Instance.Error((ELogModule)65, (ELogAuthor)79, "好感度分类数据列表为空!", new ReadOnlySpan<(string, object)>(("角色Id", (object)roleFavorInfoView.RoleId)));
 				}
 			}
 			catch (Exception exception)
@@ -630,7 +630,7 @@ public class RoleFavorInfoView(UiViewInfo info) : UiViewBase(info)
 		VoicePath = config.Voice;
 		if (VoicePath == "")
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "配置的语音路径为空", new ReadOnlySpan<(string, object)>(("this.VoicePath", (object)VoicePath)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "配置的语音路径为空", new ReadOnlySpan<(string, object)>(("this.VoicePath", (object)VoicePath)));
 			return;
 		}
 		string voicePath = VoicePath;

@@ -134,7 +134,7 @@ public abstract class SolarSchoolQuestNodeItemBase : SyncGridProxyAbstract<int>
 		SolarSchoolSingleQuestData questData = SolarSchoolGamePlayModel.Instance.QuestData.GetQuestData(questId);
 		if (!quest.HasValue || questData == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务树节点找不到配置或运行态", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务树节点找不到配置或运行态", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
 			return;
 		}
 		OnRefreshNode(quest.Value, questData);

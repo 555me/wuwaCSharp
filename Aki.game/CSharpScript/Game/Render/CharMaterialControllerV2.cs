@@ -35,6 +35,15 @@ public class CharMaterialControllerV2 : CharRenderBase
 		return EffectsAdded.ContainsKey(handle);
 	}
 
+	public bool IsMaterialControllerDataCurrent(int handle, UObject data)
+	{
+		if (EffectsAdded.TryGetValue(handle, out CharMaterialControllerHandle value))
+		{
+			return (object)value.AssetData == data;
+		}
+		return false;
+	}
+
 	public void SetEffectProgress(float progress, int handle)
 	{
 		if (EffectsAdded.ContainsKey(handle))
@@ -70,7 +79,7 @@ public class CharMaterialControllerV2 : CharRenderBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("IdentifyName", MaterialContainer.IdentifyName);
 			buffer[1] = ("AssetData", data);
-			instance.Error((ELogModule)75, (ELogAuthor)26, "添加材质控制器失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)26, "添加材质控制器失败", (ReadOnlySpan<(string, object)>)buffer);
 			return num;
 		}
 		charMaterialControllerHandle.HandleId = num;

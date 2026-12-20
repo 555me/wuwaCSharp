@@ -11,15 +11,15 @@ public sealed class MoveSceneItemResetPositionRequest : IMessage<MoveSceneItemRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
-	public const int ResetEntityIdFieldNumber = 1;
+	public const int ResetEntityIdFieldNumber = 3;
 
 	private long resetEntityId_;
 
-	public const int SceneOwnerIdFieldNumber = 3;
+	public const int SceneOwnerIdFieldNumber = 6;
 
 	private int sceneOwnerId_;
 
@@ -180,17 +180,17 @@ public sealed class MoveSceneItemResetPositionRequest : IMessage<MoveSceneItemRe
 	{
 		if (ResetEntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(ResetEntityId);
 		}
 		if (SceneOwnerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(SceneOwnerId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class MoveSceneItemResetPositionRequest : IMessage<MoveSceneItemRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				ResetEntityId = input.ReadInt64();
 				break;
-			case 24u:
+			case 48u:
 				SceneOwnerId = input.ReadInt32();
 				break;
-			case 96u:
+			case 120u:
 				EntityId = input.ReadInt64();
 				break;
 			}

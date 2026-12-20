@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Data.Entity.Struct;
+using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Utils;
 using UnrealEngine;
 
 public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IUiModelSetDitherEffect, IUiModelRenderingMaterialChange, IUiModelSetPlanarReflectionRenderOffset
@@ -44,6 +46,20 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 
 	private OrnamentModelContext[]? PendingOrnamentContexts;
 
+	private readonly Dictionary<int, Formation3DOrnamentPreparation> FormationPreparations = new Dictionary<int, Formation3DOrnamentPreparation>();
+
+	private bool UseFormationPreparation
+	{
+		get
+		{
+			if (Owner.GetComponentByCtor<UiModelLoadComponent>() is UiFormationRoleLoadComponent uiFormationRoleLoadComponent)
+			{
+				return uiFormationRoleLoadComponent.UseFormation3DMipRequest;
+			}
+			return false;
+		}
+	}
+
 	protected override void OnInit()
 	{
 		RoleDataComponent = Owner.CheckGetComponent<UiRoleDataComponent>();
@@ -62,10 +78,37 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 
 	protected override void OnEnd()
 	{
+		ClearFormation3DPreparation();
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.BeforeUiModelLoadStart, OnBeforeRoleModelLoad);
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.OnUiModelLoadComplete, OnRoleModelReady);
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.OnUiModelSetMorphTypeComplete, OnRoleModelReady);
 		DestroyAllOrnaments();
+	}
+
+	protected override void OnTick(float deltaTime)
+	{
+		if (!UseFormationPreparation)
+		{
+			ClearFormation3DPreparation();
+			return;
+		}
+		bool flag = false;
+		foreach (Formation3DOrnamentPreparation value in FormationPreparations.Values)
+		{
+			value.Tick(deltaTime);
+			flag |= value.NeedsTick;
+		}
+		NeedTick = flag;
+	}
+
+	public void ClearFormation3DPreparation()
+	{
+		foreach (Formation3DOrnamentPreparation value in FormationPreparations.Values)
+		{
+			value.Dispose();
+		}
+		FormationPreparations.Clear();
+		NeedTick = false;
 	}
 
 	public void SetPendingContexts(OrnamentModelContext[] contexts)
@@ -149,6 +192,10 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 				{
 					value2 = SkeletalObserverManager.NewSkeletalObserver(EUiModelUseWay.OrnamentOnRole);
 					OrnamentHandleMap[num] = value2;
+					if (UseFormationPreparation)
+					{
+						ApplyOrnamentVisible(num, visible: false);
+					}
 					RegisterOrnamentTagListeners(num);
 					UiDecorationLoadComponent? uiDecorationLoadComponent = value2.Model.CheckGetComponent<UiDecorationLoadComponent>();
 					uiDecorationLoadComponent.SetAttachActorComponent(ActorComponent);
@@ -213,9 +260,12 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 
 	public void OnModelDitherEffectChange(float value)
 	{
-		foreach (SkeletalObserverHandle value2 in OrnamentHandleMap.Values)
+		foreach (var (key, skeletalObserverHandle2) in OrnamentHandleMap)
 		{
-			(value2.Model?.CheckGetComponent<UiModelDataComponent>())?.SetDitherEffect(value);
+			if (!UseFormationPreparation || !FormationPreparations.TryGetValue(key, out Formation3DOrnamentPreparation value2) || !value2.IsFading)
+			{
+				(skeletalObserverHandle2.Model?.CheckGetComponent<UiModelDataComponent>())?.SetDitherEffect(value);
+			}
 		}
 	}
 
@@ -286,11 +336,35 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 		if (OrnamentHandleMap.TryGetValue(modelId, out SkeletalObserverHandle value))
 		{
 			UiModelDataComponent uiModelDataComponent = value.Model?.CheckGetComponent<UiModelDataComponent>();
-			if (uiModelDataComponent != null && visible != uiModelDataComponent.GetVisible())
+			if (!TrySetOrnamentVisibleWithPreparation(modelId, value, visible) && uiModelDataComponent != null && visible != uiModelDataComponent.GetVisible())
 			{
 				uiModelDataComponent.SetVisible(visible);
 			}
 		}
+	}
+
+	private bool TrySetOrnamentVisibleWithPreparation(int modelId, SkeletalObserverHandle handle, bool visible)
+	{
+		if (!UseFormationPreparation || handle.Model == null)
+		{
+			return false;
+		}
+		if (!FormationPreparations.TryGetValue(modelId, out Formation3DOrnamentPreparation value) || value.IsDisposed)
+		{
+			if (value != null && value.IsDisposed && !visible)
+			{
+				return true;
+			}
+			value = new Formation3DOrnamentPreparation(handle.Model, () => UseFormationPreparation && OrnamentHandleMap.TryGetValue(modelId, out SkeletalObserverHandle value2) && value2 == handle, () =>
+			{
+				UiModelDataComponent? modelDataComponent = ModelDataComponent;
+				return modelDataComponent != null && modelDataComponent.GetVisible() && IsRoleModelLoaded();
+			}, () => ModelDataComponent?.GetDitherEffectValue() ?? 1f);
+			FormationPreparations[modelId] = value;
+		}
+		value.SetVisible(visible);
+		NeedTick |= value.NeedsTick;
+		return true;
 	}
 
 	private bool IsSameModelIds(OrnamentModelContext[] ctxList)
@@ -340,13 +414,17 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 
 	private void DestroyOrnamentByModelId(int modelId)
 	{
+		if (FormationPreparations.Remove(modelId, out Formation3DOrnamentPreparation value))
+		{
+			value.Dispose();
+		}
 		OrnamentMaterialIdMap.Remove(modelId);
 		RemoveOrnamentTagListeners(modelId);
 		RemoveOrnamentBuffs(modelId);
 		DestroyOrnamentEffects(modelId);
-		if (OrnamentHandleMap.TryGetValue(modelId, out SkeletalObserverHandle value))
+		if (OrnamentHandleMap.TryGetValue(modelId, out SkeletalObserverHandle value2))
 		{
-			SkeletalObserverManager.DestroySkeletalObserver(value);
+			SkeletalObserverManager.DestroySkeletalObserver(value2);
 		}
 		OrnamentHandleMap.Remove(modelId);
 		OrnamentStateMap.Remove(modelId);
@@ -355,6 +433,7 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 
 	private void DestroyAllOrnaments()
 	{
+		ClearFormation3DPreparation();
 		OrnamentMaterialIdMap.Clear();
 		RemoveAllOrnamentTagListeners();
 		RemoveAllEquipTags();
@@ -496,6 +575,7 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 
 	private void OnBeforeRoleModelLoad()
 	{
+		ClearFormation3DPreparation();
 		DeferOrnamentAttachUntilRoleMeshReady = true;
 		SetAllOrnamentsActualVisible(visible: false);
 		DestroyAllOrnamentEffects();
@@ -535,25 +615,29 @@ public class UiRoleOrnamentComponent : UiModelComponentBase, IUiModelVisible, IU
 
 	private void AddMaterialToOrnament(int modelId, SkeletalObserverHandle handle, int materialId, UObject data, bool isGroup, bool withAnimObject)
 	{
+		if (UseFormationPreparation && ((!isGroup && data is PD_CharacterControllerData_C && ((UnrealUObject)data).GetPathName() == EffectUtil.GetEffectPath("ChangeRoleMaterialController")) || (OrnamentMaterialIdMap.TryGetValue(modelId, out Dictionary<int, int> value) && value.ContainsKey(materialId))))
+		{
+			return;
+		}
 		UiModelActorComponent uiModelActorComponent = handle.Model?.CheckGetComponent<UiModelActorComponent>();
 		CharRenderingComponent charRenderingComponent = uiModelActorComponent?.CharRenderingComponent;
 		if (charRenderingComponent != null)
 		{
-			int value;
+			int value2;
 			if (withAnimObject)
 			{
-				value = (int)charRenderingComponent.AddMaterialControllerDataWithAnimObject(data, uiModelActorComponent.MainMeshComponent);
+				value2 = (int)charRenderingComponent.AddMaterialControllerDataWithAnimObject(data, uiModelActorComponent.MainMeshComponent);
 			}
 			else
 			{
-				value = (isGroup ? charRenderingComponent.AddMaterialControllerDataGroup(data) : charRenderingComponent.AddMaterialControllerData(data));
+				value2 = (isGroup ? charRenderingComponent.AddMaterialControllerDataGroup(data) : charRenderingComponent.AddMaterialControllerData(data));
 			}
-			if (!OrnamentMaterialIdMap.TryGetValue(modelId, out Dictionary<int, int> value2))
+			if (!OrnamentMaterialIdMap.TryGetValue(modelId, out Dictionary<int, int> value3))
 			{
-				value2 = new Dictionary<int, int>();
-				OrnamentMaterialIdMap[modelId] = value2;
+				value3 = new Dictionary<int, int>();
+				OrnamentMaterialIdMap[modelId] = value3;
 			}
-			value2[materialId] = value;
+			value3[materialId] = value2;
 		}
 	}
 

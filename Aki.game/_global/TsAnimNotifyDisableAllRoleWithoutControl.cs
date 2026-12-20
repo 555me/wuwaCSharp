@@ -65,6 +65,7 @@ public class TsAnimNotifyDisableAllRoleWithoutControl : TsAnimNotifyBase, IUnrea
 			return false;
 		}
 		SceneTeamController.Instance.DisableAllRoleWithoutControl(null, null, 是否播放特效);
+		SceneTeamController.Instance.DisableAllAiControlRole("TsAnimNotifyDisableAllRoleWithoutControl", 是否播放特效);
 		return true;
 	}
 

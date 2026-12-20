@@ -137,7 +137,7 @@ public class FKuroRhythmGameNote : UnrealScriptStructProxy, IUnrealScriptStructP
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/KuroRhythmGame.KuroRhythmGameNote", ref _ScriptStructPtr);
 	}
@@ -161,12 +161,12 @@ public class FKuroRhythmGameNote : UnrealScriptStructProxy, IUnrealScriptStructP
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FKuroRhythmGameNote(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FKuroRhythmGameNote(Pointer, MemoryOwner);
 	}

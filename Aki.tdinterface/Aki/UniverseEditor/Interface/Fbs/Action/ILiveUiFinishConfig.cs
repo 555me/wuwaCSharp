@@ -34,11 +34,6 @@ public struct ILiveUiFinishConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveUiFinishConfig GetRootAsILiveUiFinishConfig(ByteBuffer _bb)
 	{
 		return GetRootAsILiveUiFinishConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct ILiveUiFinishConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveUiFinishConfig> CreateILiveUiFinishConfig(FlatBufferBuilder builder, ELiveUiType Type = ELiveUiType.Start, int SettlementId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSettlementId(builder, SettlementId);
-		AddType(builder, Type);
-		return EndILiveUiFinishConfig(builder);
-	}
-
-	public static void StartILiveUiFinishConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiveUiType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSettlementId(FlatBufferBuilder builder, int settlementId)
-	{
-		builder.AddInt(1, settlementId, 0);
-	}
-
-	public static Offset<ILiveUiFinishConfig> EndILiveUiFinishConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveUiFinishConfig>(builder.EndTable());
-	}
-
-	public ILiveUiFinishConfigT UnPack()
-	{
-		ILiveUiFinishConfigT liveUiFinishConfigT = new ILiveUiFinishConfigT();
-		UnPackTo(liveUiFinishConfigT);
-		return liveUiFinishConfigT;
-	}
-
-	public void UnPackTo(ILiveUiFinishConfigT _o)
-	{
-		_o.Type = Type;
-		_o.SettlementId = SettlementId;
-	}
-
-	public static Offset<ILiveUiFinishConfig> Pack(FlatBufferBuilder builder, ILiveUiFinishConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveUiFinishConfig(builder, _o.Type, _o.SettlementId);
 	}
 }

@@ -13,7 +13,7 @@ public class HudUnitBase : UiPanelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitialize_003Ed__3 : IAsyncStateMachine
+	private struct _003CInitialize_003Ed__5 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -74,7 +74,7 @@ public class HudUnitBase : UiPanelBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__3>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__5>(ref val, ref this);
 							return;
 						}
 						goto IL_00a3;
@@ -85,7 +85,7 @@ public class HudUnitBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__3>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__5>(ref val, ref this);
 						return;
 					}
 				}
@@ -136,20 +136,24 @@ public class HudUnitBase : UiPanelBase
 
 	protected Dictionary<int, ULGUIPlayTweenComponent[]>? TweenAnimMap;
 
-	[AsyncStateMachine(typeof(_003CInitialize_003Ed__3))]
+	protected Dictionary<int, Action> TweenCallbackMap = new Dictionary<int, Action>();
+
+	protected Dictionary<ULGUIPlayTween, FLGUIDelegateHandleWrapper> TweenDelegateWrapperMap = new Dictionary<ULGUIPlayTween, FLGUIDelegateHandleWrapper>();
+
+	[AsyncStateMachine(typeof(_003CInitialize_003Ed__5))]
 	public UniTask Initialize(string resourceId, bool showAfterCreate, bool needSafeZone)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitialize_003Ed__3 obj = default;
+		_003CInitialize_003Ed__5 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.resourceId = resourceId;
 		obj.showAfterCreate = showAfterCreate;
 		obj.needSafeZone = needSafeZone;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitialize_003Ed__3>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitialize_003Ed__5>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -183,6 +187,17 @@ public class HudUnitBase : UiPanelBase
 		{
 			TweenAnimMap.Clear();
 		}
+		foreach (KeyValuePair<ULGUIPlayTween, FLGUIDelegateHandleWrapper> item in TweenDelegateWrapperMap)
+		{
+			var (val3, val4) = item;
+			val3.UnregisterOnComplete(ref val4);
+		}
+		foreach (Action value in TweenCallbackMap.Values)
+		{
+			DelegateUtils.ReleaseManualReleaseDelegate((Delegate)value);
+		}
+		TweenDelegateWrapperMap.Clear();
+		TweenCallbackMap.Clear();
 	}
 
 	public void SetAnchorOffset(float x, float y)
@@ -237,5 +252,62 @@ public class HudUnitBase : UiPanelBase
 				array[i].Stop();
 			}
 		}
+	}
+
+	public void RegisterOnComplete(int componentType, Action callback)
+	{
+		if (TweenAnimMap.TryGetValue(componentType, out ULGUIPlayTweenComponent[] value) && value.Length != 0)
+		{
+			ULGUIPlayTween playTween = value[0].GetPlayTween();
+			if (playTween != null)
+			{
+				FLGUIPlayTweenCompleteDynamicDelegate val = DelegateUtils.ToManualReleaseDelegate<FLGUIPlayTweenCompleteDynamicDelegate>((Delegate)callback);
+				FLGUIDelegateHandleWrapper value2 = playTween.RegisterOnComplete(ref val);
+				TweenCallbackMap.Add(componentType, callback);
+				TweenDelegateWrapperMap.Add(playTween, value2);
+			}
+		}
+	}
+
+	public void ForceCompleteTweenAnim(int componentType)
+	{
+		if (TweenAnimMap == null || !TweenAnimMap.TryGetValue(componentType, out ULGUIPlayTweenComponent[] value))
+		{
+			return;
+		}
+		for (int num = value.Length - 1; num >= 0; num--)
+		{
+			ULGUIPlayTween playTween = value[num].GetPlayTween();
+			if (playTween != null)
+			{
+				ULTweener tweener = playTween.GetTweener();
+				if (tweener != null)
+				{
+					tweener.ForceComplete();
+				}
+			}
+		}
+	}
+
+	public bool CheckIsPlaying(int componentType)
+	{
+		if (TweenAnimMap == null)
+		{
+			return false;
+		}
+		if (TweenAnimMap.TryGetValue(componentType, out ULGUIPlayTweenComponent[] value))
+		{
+			ULGUIPlayTweenComponent[] array = value;
+			foreach (ULGUIPlayTweenComponent val in array)
+			{
+				UWorld? world = GlobalData.World;
+				ULGUIPlayTween playTween = val.GetPlayTween();
+				if (ULTweenBPLibrary.IsTweening((UObject)(object)world, (playTween != null) ? playTween.GetTweener() : null))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 }

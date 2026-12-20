@@ -720,6 +720,11 @@ public class SkillButtonUiMotorcycleGamepadData : SkillButtonUiGamepadDataBase
 		}
 	}
 
+	public override void ForceRefreshBaseConfigOnRemoveReason()
+	{
+		ChangeKeyActionInMenuView = true;
+	}
+
 	public override void AddAllowChangeKeyReason(string reason)
 	{
 		AllowChangeKeyReasonSet.Add(reason);

@@ -22,4 +22,6 @@ public class SkillParam : ISkillParam
 	public bool? IsAsync { get; set; }
 
 	public Nullable ExtraTargetLocation { get; set; }
+
+	public bool? SkipReplaceSkill { get; set; }
 }

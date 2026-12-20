@@ -6,13 +6,13 @@ public class Options
 
 	public const int DEFAULT_MAX_TABLES = 1000000;
 
-	private int max_depth = 0;
+	private int max_depth;
 
-	private int max_tables = 0;
+	private int max_tables;
 
-	private bool string_end_check = false;
+	private bool string_end_check;
 
-	private bool alignment_check = false;
+	private bool alignment_check;
 
 	public int maxDepth
 	{

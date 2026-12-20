@@ -234,8 +234,16 @@ public enum MailAddReason
 	TimePointRewardActivityMailSettle = 113,
 	[OriginalName("SolarSchoolLimitTaskReissue")]
 	SolarSchoolLimitTaskReissue = 114,
+	[OriginalName("DiceGameBpRewardSettle")]
+	DiceGameBpRewardSettle = 115,
 	[OriginalName("RoleTowerLimitRewardReissue")]
 	RoleTowerLimitRewardReissue = 116,
 	[OriginalName("RoleTowerScoreRewardReissue")]
-	RoleTowerScoreRewardReissue = 117
+	RoleTowerScoreRewardReissue = 117,
+	[OriginalName("MechaSyncTaskRewardSettle")]
+	MechaSyncTaskRewardSettle = 118,
+	[OriginalName("GeographActivitySettle")]
+	GeographActivitySettle = 119,
+	[OriginalName("MainlineRewardActivitySettle")]
+	MainlineRewardActivitySettle = 123
 }

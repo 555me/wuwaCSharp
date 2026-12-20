@@ -312,7 +312,7 @@ public class PhantomArenaCardBattleLoadingView : LoadingViewBase
 		PhantomBattleEnterCtx loadingConfig = PhantomArenaBattleModel.Instance.LoadingConfig;
 		if (loadingConfig == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)78, "Cant get Phantom fighter Config", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)78, "Cant get Phantom fighter Config", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int cardRoleId = loadingConfig.CardRoleId;
@@ -337,7 +337,7 @@ public class PhantomArenaCardBattleLoadingView : LoadingViewBase
 		PhantomBattleEnterCtx loadingConfig = PhantomArenaBattleModel.Instance.LoadingConfig;
 		if (loadingConfig == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)78, "Cant get Phantom fighter Config", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)78, "Cant get Phantom fighter Config", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int challengeId = loadingConfig.ChallengeId;

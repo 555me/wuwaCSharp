@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroSequencePerformanceManager")]
-[UnrealStructLayout(56, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 56)]
+[UnrealStructLayout(144, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 144)]
 public class UKuroSequencePerformanceManager : UWorldSubsystem, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRenderingRuntimeBPPlugin.KuroSequencePerformanceManager";
@@ -29,6 +29,16 @@ public class UKuroSequencePerformanceManager : UWorldSubsystem, IUnrealUObject, 
 	public UKuroSequencePerformanceManager(UnrealUObject Outer, string? Name = null, EObjectFlags ObjectFlags = EObjectFlags.RF_NoFlags)
 		: this(BuiltinUtils.AllocNativeUObject(StaticClass(), Outer, (Name != null) ? new FName(Name) : default(FName), ObjectFlags))
 	{
+	}
+
+	public static void UpdateFrameExtractionRegions(UObject? WorldContextObject, bool bUseRegions, bool bRegion0Enabled, AActor? Region0Actor, FVector Region0Center, float Region0Radius, float Region0Feather, float Region0Strength, bool bRegion1Enabled, AActor? Region1Actor, FVector Region1Center, float Region1Radius, float Region1Feather, float Region1Strength)
+	{
+		__UpdateFrameExtractionRegions_Internal(WorldContextObject?.NativePtr ?? IntPtr.Zero, bUseRegions, bRegion0Enabled, Region0Actor?.NativePtr ?? IntPtr.Zero, Region0Center, Region0Radius, Region0Feather, Region0Strength, bRegion1Enabled, Region1Actor?.NativePtr ?? IntPtr.Zero, Region1Center, Region1Radius, Region1Feather, Region1Strength);
+	}
+
+	public static void UpdateCustomLightShaft(UObject? WorldContextObject, bool bUseActorPosition, AActor? OriginActor, FVector OriginPosition, float Range, float Softness, FLinearColor Color, float BackColorIntensity, float OcclusionDepthRange, FVector2D MaskUVTile, FVector2D MaskUVOffset, float MaskStrength, float DepthInfluence)
+	{
+		__UpdateCustomLightShaft_Internal(WorldContextObject?.NativePtr ?? IntPtr.Zero, bUseActorPosition, OriginActor?.NativePtr ?? IntPtr.Zero, OriginPosition, Range, Softness, Color, BackColorIntensity, OcclusionDepthRange, MaskUVTile, MaskUVOffset, MaskStrength, DepthInfluence);
 	}
 
 	public unsafe static void SimpleExecuteCommand(string Command)
@@ -91,8 +101,24 @@ public class UKuroSequencePerformanceManager : UWorldSubsystem, IUnrealUObject, 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern void CloseKuroPerformanceMode();
 
+	public static void ClearFrameExtractionRegions(UObject? WorldContextObject)
+	{
+		__ClearFrameExtractionRegions_Internal(WorldContextObject?.NativePtr ?? IntPtr.Zero);
+	}
+
+	public static void ClearCustomLightShaft(UObject? WorldContextObject)
+	{
+		__ClearCustomLightShaft_Internal(WorldContextObject?.NativePtr ?? IntPtr.Zero);
+	}
+
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern void AlwaysTriggered();
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __UpdateFrameExtractionRegions_Internal(nint WorldContextObject, bool bUseRegions, bool bRegion0Enabled, nint Region0Actor, FVector Region0Center, float Region0Radius, float Region0Feather, float Region0Strength, bool bRegion1Enabled, nint Region1Actor, FVector Region1Center, float Region1Radius, float Region1Feather, float Region1Strength);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __UpdateCustomLightShaft_Internal(nint WorldContextObject, bool bUseActorPosition, nint OriginActor, FVector OriginPosition, float Range, float Softness, FLinearColor Color, float BackColorIntensity, float OcclusionDepthRange, FVector2D MaskUVTile, FVector2D MaskUVOffset, float MaskStrength, float DepthInfluence);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SimpleExecuteCommand_Internal(in FString Command);
@@ -114,6 +140,12 @@ public class UKuroSequencePerformanceManager : UWorldSubsystem, IUnrealUObject, 
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __CloseKuroPerformanceModeInEditor_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ClearFrameExtractionRegions_Internal(nint WorldContextObject);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ClearCustomLightShaft_Internal(nint WorldContextObject);
 
 	static UKuroSequencePerformanceManager()
 	{

@@ -44,6 +44,8 @@ public class HollowCylinderRangeShape : IRangeShape, IDynamicRangeActorShape, IR
 
 	private bool IsCleared;
 
+	private bool IsRangeActorsDeactivated;
+
 	private Action<AActor?, bool>? OverlapCallback;
 
 	private bool NeedsOverlapCheck;
@@ -73,7 +75,7 @@ public class HollowCylinderRangeShape : IRangeShape, IDynamicRangeActorShape, IR
 
 	public void InitializeRangeShape(Action<bool> onInitialized)
 	{
-		if (IsCleared || HasAttemptedInitialization)
+		if (IsCleared || IsRangeActorsDeactivated || HasAttemptedInitialization)
 		{
 			return;
 		}
@@ -88,10 +90,10 @@ public class HollowCylinderRangeShape : IRangeShape, IDynamicRangeActorShape, IR
 		bool loadCompleted = false;
 		int value = ResourceSystem.Instance.LoadAsync<UObject>(path, (Action<UObject, string>)((UObject? resource, string _) =>
 		{
-			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
 			loadCompleted = true;
-			if (!IsCleared)
+			if (!IsCleared && !IsRangeActorsDeactivated)
 			{
 				MeshLoadHandle = null;
 				UStaticMesh val = (UStaticMesh)(object)((resource is UStaticMesh) ? resource : null);
@@ -451,7 +453,7 @@ public class HollowCylinderRangeShape : IRangeShape, IDynamicRangeActorShape, IR
 		}
 		TArray<AActor> val = new TArray<AActor>();
 		RangeActor.GetOverlappingActors(ref val, default(TSubclassOf<AActor>));
-		return NoLinq.WhereToArray<AActor>((IEnumerable<AActor>)TArrayExtensions.ToArray<AActor>(val), (Func<AActor, bool>)((AActor actor) => actor != null && ((UnrealObject)actor).IsValid() && !IsActorInsideHollowArea(actor, isExitCheck: false)));
+		return NoLinq.WhereToArray<AActor>((IEnumerable<AActor>)NoLinq.ToArray<AActor>((IEnumerable<AActor>)val), (Func<AActor, bool>)((AActor actor) => actor != null && ((UnrealObject)actor).IsValid() && !IsActorInsideHollowArea(actor, isExitCheck: false)));
 	}
 
 	public void Tick(float delta)
@@ -581,6 +583,26 @@ public class HollowCylinderRangeShape : IRangeShape, IDynamicRangeActorShape, IR
 		UStaticMeshComponent? rangeMeshComponent = RangeMeshComponent;
 		list.Add((rangeMeshComponent != null && ((UnrealObject)rangeMeshComponent).IsValid()) ? ((object)((USceneComponent)RangeMeshComponent).D_K2_GetComponentToWorld()/*cast due to constrained. prefix*/).ToString() : "Invalid");
 		return list;
+	}
+
+	public void DeactivateRangeActors()
+	{
+		IsRangeActorsDeactivated = true;
+		if (MeshLoadHandle.HasValue)
+		{
+			ResourceSystem.Instance.CancelAsyncLoad(MeshLoadHandle.Value);
+		}
+		MeshLoadHandle = null;
+		AActor? rangeActor = RangeActor;
+		if (rangeActor != null && ((UnrealObject)rangeActor).IsValid())
+		{
+			RangeActor.SetActorEnableCollision(false);
+		}
+		AActor? expandedExitActor = ExpandedExitActor;
+		if (expandedExitActor != null && ((UnrealObject)expandedExitActor).IsValid())
+		{
+			ExpandedExitActor.SetActorEnableCollision(false);
+		}
 	}
 
 	public void ClearRangeShape()

@@ -21,12 +21,12 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25055, (Action<IMessage, CallbackStatus>)OnRealmBetweenInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25215, (Action<IMessage, CallbackStatus>)OnRealmBetweenInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25055);
+		Net.Instance.UnRegister((ENotifyMessageId)25215);
 	}
 
 	protected override void OnAddEvents()
@@ -122,7 +122,7 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 	public void RequestRealmBetweenLevelUp(Action<bool>? callback = null)
 	{
 		RealmBetweenLevelUpRequest val = RealmBetweenLevelUpRequest.Create();
-		Net.Instance.Call((ERequestMessageId)27479, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29359, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -135,7 +135,7 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27232);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15138);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -164,7 +164,7 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 		}
 		RealmBetweenTaskRewardRequest val = RealmBetweenTaskRewardRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)19830, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15361, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -175,7 +175,7 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26868);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27641);
 				}
 				else
 				{
@@ -198,7 +198,7 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 	public void RequestTakeTaskFinalReward()
 	{
 		RealmBetweenFullRewardRequest val = RealmBetweenFullRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15385, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16733, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -209,7 +209,7 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18737);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17091);
 				}
 				else
 				{
@@ -233,7 +233,7 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 		}
 		RealmBetweenMotorRewardRequest val = RealmBetweenMotorRewardRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)27266, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17034, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -244,7 +244,7 @@ public class ActivityRealmBetweenController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20454);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23948);
 				}
 				else
 				{

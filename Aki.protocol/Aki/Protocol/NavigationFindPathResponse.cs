@@ -13,13 +13,13 @@ public sealed class NavigationFindPathResponse : IMessage<NavigationFindPathResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int PosListFieldNumber = 7;
+	public const int PosListFieldNumber = 4;
 
-	private static readonly FieldCodec<Vector> _repeated_posList_codec = FieldCodec.ForMessage<Vector>(58u, Vector.Parser);
+	private static readonly FieldCodec<Vector> _repeated_posList_codec = FieldCodec.ForMessage<Vector>(34u, Vector.Parser);
 
 	private readonly RepeatedField<Vector> posList_ = new RepeatedField<Vector>();
 
@@ -144,7 +144,7 @@ public sealed class NavigationFindPathResponse : IMessage<NavigationFindPathResp
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		posList_.WriteTo(ref output, _repeated_posList_codec);
@@ -205,10 +205,10 @@ public sealed class NavigationFindPathResponse : IMessage<NavigationFindPathResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 58u:
+			case 34u:
 				posList_.AddEntriesFrom(ref input, _repeated_posList_codec);
 				break;
 			}

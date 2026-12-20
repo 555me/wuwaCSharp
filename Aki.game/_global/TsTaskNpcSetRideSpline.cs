@@ -79,12 +79,12 @@ public class TsTaskNpcSetRideSpline : TsTaskAbortImmediatelyBase, IUnrealUObject
 		int id = ((ObjectBase)((EntityComponent)charActorComp).Entity).Id;
 		if (!NpcVehicleRiderController.Instance.GetRidingVehicle(id).HasValue)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcSetRideSpline] 失败:NPC未绑定任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)id)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcSetRideSpline] 失败:NPC未绑定任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)id)));
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 		}
 		else if (SplineEntityPbDataId <= 0)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcSetRideSpline] 失败:未从获取到有效样条PbDataId", new ReadOnlySpan<(string, object)>(("SplineEntityPbDataId", (object)SplineEntityPbDataId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcSetRideSpline] 失败:未从获取到有效样条PbDataId", new ReadOnlySpan<(string, object)>(("SplineEntityPbDataId", (object)SplineEntityPbDataId)));
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 		}
 		else if (!NpcVehicleRiderController.Instance.SetNpcTargetSplinePbDataId(id, SplineEntityPbDataId))
@@ -93,7 +93,7 @@ public class TsTaskNpcSetRideSpline : TsTaskAbortImmediatelyBase, IUnrealUObject
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", id);
 			buffer[1] = ("SplineEntityPbDataId", SplineEntityPbDataId);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcSetRideSpline] 失败:登记样条PbDataId到座位信息失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcSetRideSpline] 失败:登记样条PbDataId到座位信息失败", (ReadOnlySpan<(string, object)>)buffer);
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 		}
 		else

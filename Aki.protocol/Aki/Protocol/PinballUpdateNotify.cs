@@ -12,24 +12,24 @@ public sealed class PinballUpdateNotify : IMessage<PinballUpdateNotify>, IMessag
 	public enum DataOneofCase
 	{
 		None = 0,
-		ConditionTask = 7,
-		LevelData = 14,
-		NewWeapon = 5,
-		NewRole = 2,
-		GroupFormation = 4
+		ConditionTask = 11,
+		LevelData = 2,
+		NewWeapon = 6,
+		NewRole = 5,
+		GroupFormation = 3
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConditionTaskFieldNumber = 7;
+	public const int ConditionTaskFieldNumber = 11;
 
-	public const int LevelDataFieldNumber = 14;
+	public const int LevelDataFieldNumber = 2;
 
-	public const int NewWeaponFieldNumber = 5;
+	public const int NewWeaponFieldNumber = 6;
 
-	public const int NewRoleFieldNumber = 2;
+	public const int NewRoleFieldNumber = 5;
 
-	public const int GroupFormationFieldNumber = 4;
+	public const int GroupFormationFieldNumber = 3;
 
 	private object data_;
 
@@ -291,30 +291,30 @@ public sealed class PinballUpdateNotify : IMessage<PinballUpdateNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (dataCase_ == DataOneofCase.NewRole)
+		if (dataCase_ == DataOneofCase.LevelData)
 		{
 			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)NewRole);
+			output.WriteMessage((IMessage)(object)LevelData);
 		}
 		if (dataCase_ == DataOneofCase.GroupFormation)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)GroupFormation);
+		}
+		if (dataCase_ == DataOneofCase.NewRole)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)NewRole);
 		}
 		if (dataCase_ == DataOneofCase.NewWeapon)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)NewWeapon);
 		}
 		if (dataCase_ == DataOneofCase.ConditionTask)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)ConditionTask);
-		}
-		if (dataCase_ == DataOneofCase.LevelData)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)LevelData);
 		}
 		if (_unknownFields != null)
 		{
@@ -424,16 +424,16 @@ public sealed class PinballUpdateNotify : IMessage<PinballUpdateNotify>, IMessag
 				break;
 			case 18u:
 			{
-				PinballRoles pinballRoles = new PinballRoles();
-				if (dataCase_ == DataOneofCase.NewRole)
+				PinballLevelData pinballLevelData = new PinballLevelData();
+				if (dataCase_ == DataOneofCase.LevelData)
 				{
-					pinballRoles.MergeFrom(NewRole);
+					pinballLevelData.MergeFrom(LevelData);
 				}
-				input.ReadMessage((IMessage)(object)pinballRoles);
-				NewRole = pinballRoles;
+				input.ReadMessage((IMessage)(object)pinballLevelData);
+				LevelData = pinballLevelData;
 				break;
 			}
-			case 34u:
+			case 26u:
 			{
 				GroupFormation groupFormation = new GroupFormation();
 				if (dataCase_ == DataOneofCase.GroupFormation)
@@ -446,6 +446,17 @@ public sealed class PinballUpdateNotify : IMessage<PinballUpdateNotify>, IMessag
 			}
 			case 42u:
 			{
+				PinballRoles pinballRoles = new PinballRoles();
+				if (dataCase_ == DataOneofCase.NewRole)
+				{
+					pinballRoles.MergeFrom(NewRole);
+				}
+				input.ReadMessage((IMessage)(object)pinballRoles);
+				NewRole = pinballRoles;
+				break;
+			}
+			case 50u:
+			{
 				PinballWeapons pinballWeapons = new PinballWeapons();
 				if (dataCase_ == DataOneofCase.NewWeapon)
 				{
@@ -455,7 +466,7 @@ public sealed class PinballUpdateNotify : IMessage<PinballUpdateNotify>, IMessag
 				NewWeapon = pinballWeapons;
 				break;
 			}
-			case 58u:
+			case 90u:
 			{
 				ConditionTask conditionTask = new ConditionTask();
 				if (dataCase_ == DataOneofCase.ConditionTask)
@@ -464,17 +475,6 @@ public sealed class PinballUpdateNotify : IMessage<PinballUpdateNotify>, IMessag
 				}
 				input.ReadMessage((IMessage)(object)conditionTask);
 				ConditionTask = conditionTask;
-				break;
-			}
-			case 114u:
-			{
-				PinballLevelData pinballLevelData = new PinballLevelData();
-				if (dataCase_ == DataOneofCase.LevelData)
-				{
-					pinballLevelData.MergeFrom(LevelData);
-				}
-				input.ReadMessage((IMessage)(object)pinballLevelData);
-				LevelData = pinballLevelData;
 				break;
 			}
 			}

@@ -11,7 +11,7 @@ public sealed class MotorFightEnterSubLevelRequest : IMessage<MotorFightEnterSub
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIndexFieldNumber = 1;
+	public const int SubLevelIndexFieldNumber = 15;
 
 	private int subLevelIndex_;
 
@@ -126,7 +126,7 @@ public sealed class MotorFightEnterSubLevelRequest : IMessage<MotorFightEnterSub
 	{
 		if (SubLevelIndex != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(SubLevelIndex);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorFightEnterSubLevelRequest : IMessage<MotorFightEnterSub
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

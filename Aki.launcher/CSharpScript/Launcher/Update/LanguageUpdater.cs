@@ -809,11 +809,14 @@ public class LanguageUpdater
 
 	public void Delete(UObject worldContext)
 	{
-		SafeDeleteFile(VersionMisc.GetMountFilePath());
-		List<PatchFileInfo> list = VersionMisc.ReadPatchFileInfoList();
-		ResourceDiffUpdaterManager.Instance.VoiceModule.DeleteByAudioCode(LanguageCode);
-		CalculateDownloadStatus("LanguageUpdater Delete");
-		Status = ELanguageDownloadStatus.None;
+		if (ResourceDiffUpdaterManager.Instance.VoiceModule.IsVoiceClearEnable())
+		{
+			SafeDeleteFile(VersionMisc.GetMountFilePath());
+			List<PatchFileInfo> list = VersionMisc.ReadPatchFileInfoList();
+			ResourceDiffUpdaterManager.Instance.VoiceModule.DeleteByAudioCode(LanguageCode);
+			CalculateDownloadStatus("LanguageUpdater Delete");
+			Status = ELanguageDownloadStatus.None;
+		}
 	}
 
 	[AsyncStateMachine(typeof(_003CUpdate_003Ed__14))]

@@ -64,7 +64,7 @@ public class MotorFightSummaryAttrItem : GridProxyAbstract<EMotorFightAttrShowTy
 		}
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "实体不存在", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "实体不存在", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return;
 		}
 		UKSC_SkillComp skillComp = val.GetSkillComp();
@@ -81,7 +81,7 @@ public class MotorFightSummaryAttrItem : GridProxyAbstract<EMotorFightAttrShowTy
 		TMap<EKSC_AttrType, int> val2 = (TMap<EKSC_AttrType, int>)obj;
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "实体属性不存在", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "实体属性不存在", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return;
 		}
 		SetAttrText(val2);

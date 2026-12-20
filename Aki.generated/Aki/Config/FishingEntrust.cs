@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct FishingEntrust : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? EntrustRewardCache;
+	private Dictionary<int, int>? EntrustRewardCache;
 
-	private FrozenDictionary<int, int>? EntrustTargetCache;
+	private Dictionary<int, int>? EntrustTargetCache;
 
-	private FrozenDictionary<int, string>? TargetDesTextCache;
+	private Dictionary<int, string>? TargetDesTextCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -366,7 +365,7 @@ public struct FishingEntrust : IFlatbufferObject
 	{
 		if (EntrustRewardCache == null)
 		{
-			EntrustRewardCache = EntrustRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			EntrustRewardCache = EntrustRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -374,7 +373,7 @@ public struct FishingEntrust : IFlatbufferObject
 	{
 		if (EntrustTargetCache == null)
 		{
-			EntrustTargetCache = EntrustTargetIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			EntrustTargetCache = EntrustTargetIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -382,25 +381,7 @@ public struct FishingEntrust : IFlatbufferObject
 	{
 		if (TargetDesTextCache == null)
 		{
-			TargetDesTextCache = TargetDesTextIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TargetDesTextCache = TargetDesTextIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetEntrustRewardFrozenDict()
-	{
-		EnsureEntrustRewardCacheIfNeeded();
-		return EntrustRewardCache;
-	}
-
-	public FrozenDictionary<int, int> GetEntrustTargetFrozenDict()
-	{
-		EnsureEntrustTargetCacheIfNeeded();
-		return EntrustTargetCache;
-	}
-
-	public FrozenDictionary<int, string> GetTargetDesTextFrozenDict()
-	{
-		EnsureTargetDesTextCacheIfNeeded();
-		return TargetDesTextCache;
 	}
 }

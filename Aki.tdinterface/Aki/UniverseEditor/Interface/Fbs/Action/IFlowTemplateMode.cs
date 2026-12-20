@@ -34,11 +34,6 @@ public struct IFlowTemplateMode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFlowTemplateMode GetRootAsIFlowTemplateMode(ByteBuffer _bb)
 	{
 		return GetRootAsIFlowTemplateMode(_bb, default);
@@ -60,60 +55,5 @@ public struct IFlowTemplateMode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFlowTemplateMode> CreateIFlowTemplateMode(FlatBufferBuilder builder, int Id = 0, int CameraId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCameraId(builder, CameraId);
-		AddId(builder, Id);
-		return EndIFlowTemplateMode(builder);
-	}
-
-	public static void StartIFlowTemplateMode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(0, id, 0);
-	}
-
-	public static void AddCameraId(FlatBufferBuilder builder, int cameraId)
-	{
-		builder.AddInt(1, cameraId, 0);
-	}
-
-	public static Offset<IFlowTemplateMode> EndIFlowTemplateMode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFlowTemplateMode>(builder.EndTable());
-	}
-
-	public IFlowTemplateModeT UnPack()
-	{
-		IFlowTemplateModeT flowTemplateModeT = new IFlowTemplateModeT();
-		UnPackTo(flowTemplateModeT);
-		return flowTemplateModeT;
-	}
-
-	public void UnPackTo(IFlowTemplateModeT _o)
-	{
-		_o.Id = Id;
-		_o.CameraId = CameraId;
-	}
-
-	public static Offset<IFlowTemplateMode> Pack(FlatBufferBuilder builder, IFlowTemplateModeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFlowTemplateMode(builder, _o.Id, _o.CameraId);
 	}
 }

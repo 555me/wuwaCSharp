@@ -11,7 +11,7 @@ public sealed class RogueResTalentUnlockNotify : IMessage<RogueResTalentUnlockNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 7;
+	public const int SkillIdFieldNumber = 10;
 
 	private int skillId_;
 
@@ -126,7 +126,7 @@ public sealed class RogueResTalentUnlockNotify : IMessage<RogueResTalentUnlockNo
 	{
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueResTalentUnlockNotify : IMessage<RogueResTalentUnlockNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

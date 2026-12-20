@@ -43,7 +43,7 @@ public class CharDitherEffect : CharRenderBase
 		}
 		if (MaterialContainer == null && MaterialContainerV2 == null)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)11, "非NPC类型没有添加组件 material container", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)11, "非NPC类型没有添加组件 material container", default(ReadOnlySpan<(string, object)>));
 		}
 		CachedDitherRate = 1f;
 		DitheringRate = 0f;
@@ -208,7 +208,7 @@ public class CharDitherEffect : CharRenderBase
 			buffer[0] = ("CharName", GetRenderingComponent()?.GetCachedOwnerName());
 			buffer[1] = ("Entity", ((ObjectBase)(GetRenderingComponent()?.GetCachedOwnerEntity()?)).Id);
 			buffer[2] = ("Type", DitherType);
-			instance.Info((ELogModule)75, (ELogAuthor)26, "CharacterEnableDither", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)77, (ELogAuthor)26, "CharacterEnableDither", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (MaterialContainerV2 != null)
 		{
@@ -259,7 +259,7 @@ public class CharDitherEffect : CharRenderBase
 		buffer[0] = ("CharName", GetRenderingComponent()?.GetCachedOwnerName());
 		buffer[1] = ("Entity", ((ObjectBase)(GetRenderingComponent()?.GetCachedOwnerEntity()?)).Id);
 		buffer[2] = ("Type", DitherType);
-		instance.Info((ELogModule)75, (ELogAuthor)26, "CharacterDisableDither", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)77, (ELogAuthor)26, "CharacterDisableDither", (ReadOnlySpan<(string, object)>)buffer);
 		if (MaterialContainerV2 != null)
 		{
 			MaterialContainerV2.RemoveFloatUpdateParamPermanent(RenderConfig.UseDitherEffect, (EKuroCharBodySpecifiedType)0, (EKuroCharSlotSpecifiedType)0);

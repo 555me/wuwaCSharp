@@ -22,5 +22,7 @@ public enum EInstanceEntranceFlowType
 	AdamSmasher,
 	LordGymThird5,
 	LordGymFirst,
-	LordGymSecond
+	LordGymSecond,
+	RedNameMonster,
+	LordGymFourth
 }

@@ -21,11 +21,6 @@ public struct IUnfreezeInstanceLimit : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUnfreezeInstanceLimit GetRootAsIUnfreezeInstanceLimit(ByteBuffer _bb)
 	{
 		return GetRootAsIUnfreezeInstanceLimit(_bb, default);
@@ -47,53 +42,5 @@ public struct IUnfreezeInstanceLimit : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUnfreezeInstanceLimit> CreateIUnfreezeInstanceLimit(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIUnfreezeInstanceLimit(builder);
-	}
-
-	public static void StartIUnfreezeInstanceLimit(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IUnfreezeInstanceLimit> EndIUnfreezeInstanceLimit(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUnfreezeInstanceLimit>(builder.EndTable());
-	}
-
-	public IUnfreezeInstanceLimitT UnPack()
-	{
-		IUnfreezeInstanceLimitT unfreezeInstanceLimitT = new IUnfreezeInstanceLimitT();
-		UnPackTo(unfreezeInstanceLimitT);
-		return unfreezeInstanceLimitT;
-	}
-
-	public void UnPackTo(IUnfreezeInstanceLimitT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IUnfreezeInstanceLimit> Pack(FlatBufferBuilder builder, IUnfreezeInstanceLimitT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUnfreezeInstanceLimit(builder, _o.Type);
 	}
 }

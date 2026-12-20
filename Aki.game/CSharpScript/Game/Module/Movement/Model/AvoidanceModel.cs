@@ -116,7 +116,7 @@ public class AvoidanceModel : ModelBase
 		//IL_04c0: Expected Obj, but got Unknown
 		if (bitIndex < 0 || bitIndex >= 32)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, $"[AvoidanceModel.GetSingleBitMask] {bitIndex}非法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, $"[AvoidanceModel.GetSingleBitMask] {bitIndex}非法", default(ReadOnlySpan<(string, object)>));
 			return new FNavAvoidanceMask();
 		}
 		if (ReuseZeroTuple)

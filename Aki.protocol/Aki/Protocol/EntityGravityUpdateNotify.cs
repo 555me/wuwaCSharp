@@ -15,11 +15,11 @@ public sealed class EntityGravityUpdateNotify : IMessage<EntityGravityUpdateNoti
 
 	private long entityId_;
 
-	public const int PreGravityDirectionFieldNumber = 4;
+	public const int PreGravityDirectionFieldNumber = 1;
 
 	private Vector preGravityDirection_;
 
-	public const int CurGravityDirectionFieldNumber = 15;
+	public const int CurGravityDirectionFieldNumber = 10;
 
 	private Vector curGravityDirection_;
 
@@ -180,7 +180,7 @@ public sealed class EntityGravityUpdateNotify : IMessage<EntityGravityUpdateNoti
 	{
 		if (preGravityDirection_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)PreGravityDirection);
 		}
 		if (EntityId != 0L)
@@ -190,7 +190,7 @@ public sealed class EntityGravityUpdateNotify : IMessage<EntityGravityUpdateNoti
 		}
 		if (curGravityDirection_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)CurGravityDirection);
 		}
 		if (_unknownFields != null)
@@ -273,7 +273,7 @@ public sealed class EntityGravityUpdateNotify : IMessage<EntityGravityUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 10u:
 				if (preGravityDirection_ == null)
 				{
 					PreGravityDirection = new Vector();
@@ -283,7 +283,7 @@ public sealed class EntityGravityUpdateNotify : IMessage<EntityGravityUpdateNoti
 			case 56u:
 				EntityId = input.ReadInt64();
 				break;
-			case 122u:
+			case 82u:
 				if (curGravityDirection_ == null)
 				{
 					CurGravityDirection = new Vector();

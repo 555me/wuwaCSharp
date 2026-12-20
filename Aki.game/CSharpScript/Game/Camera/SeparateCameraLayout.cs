@@ -32,16 +32,23 @@ public class SeparateCameraLayout(CameraModelInstance cameraModeInstance)
 
 	public bool EnableScissorOffset;
 
+	public Action? OnBlendStopped;
+
 	private readonly Vector2D TmpVector2D = Vector2D.Create();
 
 	public CameraModelInstance CameraModeInstance { get; } = cameraModeInstance;
 
 	public void SetViewInfo(Vector2D viewLocation, Vector2D viewSize, bool enableScissorOffset)
 	{
+		bool flag = CurrentBlendState == ESeparateBlendState.Blend;
 		CurrentBlendState = ESeparateBlendState.Stay;
 		UpdateViewLocation(viewLocation);
 		UpdateViewSize(viewSize);
 		UpdateScissorOffset(enableScissorOffset);
+		if (flag)
+		{
+			OnBlendStopped?.Invoke();
+		}
 		if (Debug)
 		{
 			Log instance = Log.Instance;
@@ -102,6 +109,7 @@ public class SeparateCameraLayout(CameraModelInstance cameraModeInstance)
 			{
 				CurrentBlendState = ESeparateBlendState.Stay;
 				FinishCallback?.Invoke();
+				OnBlendStopped?.Invoke();
 			}
 			if (Debug)
 			{

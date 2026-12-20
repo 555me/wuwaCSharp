@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -198,7 +197,7 @@ public class TsAnimNotifyStateDetectSphere : TsAnimNotifyStateBase, IStaticVaria
 				detectStateMap[entityIdNoBlueprint] = value;
 			}
 			value.LastFramePosition.FromUeVector((owner as TsBaseCharacter).CharacterActorComponent.ActorLocationProxy);
-			((UTraceBaseElement)value.SphereElement).WorldContextObject = (UObject)(object)UObjectExtensions.GetWorld((UObject)(object)owner);
+			((UTraceBaseElement)value.SphereElement).WorldContextObject = (UObject)(object)UObjectGlobals.GetWorld((UObject)(object)owner);
 			TArray<TEnumAsByte<EObjectTypeQuery>> objectTypes = new TArray<TEnumAsByte<EObjectTypeQuery>>();
 			((UTraceBaseElement)value.SphereElement).SetObjectTypesQuery(ref objectTypes);
 			ObjectTypes = objectTypes;
@@ -252,7 +251,7 @@ public class TsAnimNotifyStateDetectSphere : TsAnimNotifyStateBase, IStaticVaria
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Owner", characterActorComponent.Owner);
 				buffer[1] = ("蒙太奇路径", UKismetSystemLibrary.GetPathName((UObject)(object)animation));
-				instance.Error((ELogModule)285, (ELogAuthor)21, "获取不到状态", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)288, (ELogAuthor)21, "获取不到状态", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 			((UTraceBaseElement)valueOrDefault.SphereElement).SetStartLocation(valueOrDefault.LastFramePosition.X, valueOrDefault.LastFramePosition.Y, valueOrDefault.LastFramePosition.Z);
@@ -270,7 +269,7 @@ public class TsAnimNotifyStateDetectSphere : TsAnimNotifyStateBase, IStaticVaria
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("Owner", characterActorComponent.Owner);
 						buffer2[1] = ("蒙太奇路径", UKismetSystemLibrary.GetPathName((UObject)(object)animation));
-						instance2.Error((ELogModule)285, (ELogAuthor)21, "使用DetectSphereANS的角色没有AbilityComponent", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)288, (ELogAuthor)21, "使用DetectSphereANS的角色没有AbilityComponent", (ReadOnlySpan<(string, object)>)buffer2);
 						return false;
 					}
 					component.SendGameplayEventToActor(TagOnHit);
@@ -284,7 +283,7 @@ public class TsAnimNotifyStateDetectSphere : TsAnimNotifyStateBase, IStaticVaria
 						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 						buffer3[0] = ("Owner", characterActorComponent.Owner);
 						buffer3[1] = ("蒙太奇路径", UKismetSystemLibrary.GetPathName((UObject)(object)animation));
-						instance3.Error((ELogModule)285, (ELogAuthor)21, "使用DetectSphereANS的角色没有BaseTagComponent", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Error((ELogModule)288, (ELogAuthor)21, "使用DetectSphereANS的角色没有BaseTagComponent", (ReadOnlySpan<(string, object)>)buffer3);
 						return false;
 					}
 					component2.AddTag(GameplayTagExtensions.TagId(TagOnHit));
@@ -333,7 +332,7 @@ public class TsAnimNotifyStateDetectSphere : TsAnimNotifyStateBase, IStaticVaria
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Owner", characterActorComponent.Owner);
 			buffer[1] = ("蒙太奇路径", UKismetSystemLibrary.GetPathName((UObject)(object)animation));
-			instance.Error((ELogModule)285, (ELogAuthor)21, "获取不到状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)288, (ELogAuthor)21, "获取不到状态", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		((UTraceBaseElement)valueOrDefault.SphereElement).Dispose();
@@ -347,7 +346,7 @@ public class TsAnimNotifyStateDetectSphere : TsAnimNotifyStateBase, IStaticVaria
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Owner", characterActorComponent.Owner);
 				buffer2[1] = ("蒙太奇路径", UKismetSystemLibrary.GetPathName((UObject)(object)animation));
-				instance2.Error((ELogModule)285, (ELogAuthor)21, "使用DetectSphereANS的角色没有BaseTagComponent", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)288, (ELogAuthor)21, "使用DetectSphereANS的角色没有BaseTagComponent", (ReadOnlySpan<(string, object)>)buffer2);
 				return false;
 			}
 			component.RemoveTag(GameplayTagExtensions.TagId(TagOnHit));

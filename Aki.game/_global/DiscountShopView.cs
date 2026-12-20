@@ -189,7 +189,7 @@ public class DiscountShopView : UiTabViewBase, IUiTabViewRefresh
 		GetItem(0).SetUIActive(false);
 		GetItem(6).SetUIActive(false);
 		GetItem(8).SetUIActive(false);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	protected virtual UUIItem GetScrollItem()
@@ -209,16 +209,19 @@ public class DiscountShopView : UiTabViewBase, IUiTabViewRefresh
 
 	private void ToggleCallBack(int tabIndex)
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 点击刷新商品", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 点击刷新商品", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 		List<int> payShopTabIdList = PayShopModel.Instance.GetPayShopTabIdList((PayShopDefine.EPayShopTabType)CurrentShopId);
-		CurrentSelectTabId = payShopTabIdList[tabIndex];
-		RefreshLoopScroll(CurrentSelectTabId);
-		RefreshTipsText();
-		OnClickPayShopTabLogEvent onClickPayShopTabLogEvent = new OnClickPayShopTabLogEvent();
-		onClickPayShopTabLogEvent.i_shop_id = CurrentShopId;
-		onClickPayShopTabLogEvent.i_tab_id = CurrentSelectTabId;
-		LogReportController.Instance.LogReport(onClickPayShopTabLogEvent);
-		TryRefreshRootShopMoney();
+		if (tabIndex >= 0 && tabIndex < payShopTabIdList.Count)
+		{
+			CurrentSelectTabId = payShopTabIdList[tabIndex];
+			RefreshLoopScroll(CurrentSelectTabId);
+			RefreshTipsText();
+			OnClickPayShopTabLogEvent onClickPayShopTabLogEvent = new OnClickPayShopTabLogEvent();
+			onClickPayShopTabLogEvent.i_shop_id = CurrentShopId;
+			onClickPayShopTabLogEvent.i_tab_id = CurrentSelectTabId;
+			LogReportController.Instance.LogReport(onClickPayShopTabLogEvent);
+			TryRefreshRootShopMoney();
+		}
 	}
 
 	private void TryRefreshRootShopMoney()
@@ -326,7 +329,7 @@ public class DiscountShopView : UiTabViewBase, IUiTabViewRefresh
 		AddTimer();
 		OnDiscountShopAfterShow();
 		UniTaskExtensions.Forget(QueryProductPriceAndRefresh());
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 界面AfterShow", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 界面AfterShow", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	protected virtual void OnDiscountShopAfterShow()
@@ -374,7 +377,10 @@ public class DiscountShopView : UiTabViewBase, IUiTabViewRefresh
 		List<int> payShopTabIdList = PayShopModel.Instance.GetPayShopTabIdList((PayShopDefine.EPayShopTabType)CurrentShopId);
 		foreach (KeyValuePair<int, PayShopSwitchItem> item in TabGroup.GetTabItemMap())
 		{
-			item.Value.RefreshCountDown((PayShopDefine.EPayShopTabType)CurrentShopId, payShopTabIdList[item.Key]);
+			if (item.Key >= 0 && item.Key < payShopTabIdList.Count)
+			{
+				item.Value.RefreshCountDown((PayShopDefine.EPayShopTabType)CurrentShopId, payShopTabIdList[item.Key]);
+			}
 		}
 		RefreshTipsText();
 		CheckTabChange();
@@ -398,7 +404,7 @@ public class DiscountShopView : UiTabViewBase, IUiTabViewRefresh
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ViewName", GetViewName());
 		buffer[1] = ("Data", tabIdList);
-		instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 页签数据", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 页签数据", (ReadOnlySpan<(string, object)>)buffer);
 		int length = (CurTabNum = tabIdList.Count);
 		TabGroup.ResetLastSelectTab();
 		Action callBack = () =>
@@ -417,7 +423,7 @@ public class DiscountShopView : UiTabViewBase, IUiTabViewRefresh
 			}
 		};
 		TabGroup.RefreshTabItemByLength(length, callBack);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 选择页签", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 选择页签", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 		NeedCheckTabChange = true;
 	}
 

@@ -11,7 +11,7 @@ public class WheelTowerSeasonMedalSmallItem : GridProxyAbstract<IWheelTowerMedal
 {
 	protected override void OnRegisterComponent()
 	{
-		int num = 4;
+		int num = 6;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -22,16 +22,20 @@ public class WheelTowerSeasonMedalSmallItem : GridProxyAbstract<IWheelTowerMedal
 		num2++;
 		span[num2] = (2, typeof(UUITexture));
 		num2++;
-		span[num2] = (3, typeof(UUITexture));
+		span[num2] = (3, typeof(UUIItem));
+		num2++;
+		span[num2] = (4, typeof(UUITexture));
+		num2++;
+		span[num2] = (5, typeof(UUITexture));
 		ComponentRegisterInfos = list;
 	}
 
 	public override void Refresh(IWheelTowerMedalItemData data, bool isSelected, int gridIndex)
 	{
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
 		IWheelTowerMedalGroupData medalGroupData = WheelTowerModel.Instance.GetMedalGroupData(data.GroupId);
 		if (medalGroupData == null)
 		{
@@ -42,10 +46,21 @@ public class WheelTowerSeasonMedalSmallItem : GridProxyAbstract<IWheelTowerMedal
 		{
 			((UUIItem)texture).SetUIActive(medalGroupData.IsMaxLevel);
 		}
-		UUITexture? texture2 = GetTexture(3);
+		UUIItem? item = GetItem(3);
+		if (item != null)
+		{
+			item.SetUIActive(!medalGroupData.IsMaxLevel);
+		}
+		bool flag = WheelTowerDefine.IsXinyuehuMedal((medalGroupData.CurrentMedalId != 0) ? medalGroupData.CurrentMedalId : medalGroupData.NextMedalId);
+		UUITexture? texture2 = GetTexture(4);
 		if (texture2 != null)
 		{
-			((UUIItem)texture2).SetUIActive(!medalGroupData.IsMaxLevel);
+			((UUIItem)texture2).SetUIActive(!flag);
+		}
+		UUITexture? texture3 = GetTexture(5);
+		if (texture3 != null)
+		{
+			((UUIItem)texture3).SetUIActive(flag);
 		}
 		if (medalGroupData.CurrentMedalId != 0)
 		{

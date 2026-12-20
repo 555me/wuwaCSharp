@@ -11,11 +11,11 @@ public sealed class EntityEquipSkinChangeNotify : IMessage<EntityEquipSkinChange
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int RoleWeaponSkinComponentFieldNumber = 12;
+	public const int RoleWeaponSkinComponentFieldNumber = 2;
 
 	private RoleWeaponSkinComponentPb roleWeaponSkinComponent_;
 
@@ -151,15 +151,15 @@ public sealed class EntityEquipSkinChangeNotify : IMessage<EntityEquipSkinChange
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(EntityId);
-		}
 		if (roleWeaponSkinComponent_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)RoleWeaponSkinComponent);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class EntityEquipSkinChangeNotify : IMessage<EntityEquipSkinChange
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				EntityId = input.ReadInt64();
-				break;
-			case 98u:
+			case 18u:
 				if (roleWeaponSkinComponent_ == null)
 				{
 					RoleWeaponSkinComponent = new RoleWeaponSkinComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)RoleWeaponSkinComponent);
+				break;
+			case 32u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

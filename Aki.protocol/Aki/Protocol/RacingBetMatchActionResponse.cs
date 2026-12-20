@@ -13,31 +13,31 @@ public sealed class RacingBetMatchActionResponse : IMessage<RacingBetMatchAction
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 2;
+	public const int LegMatchIdFieldNumber = 14;
 
 	private int legMatchId_;
 
-	public const int DangoInfoFieldNumber = 15;
+	public const int DangoInfoFieldNumber = 8;
 
-	private static readonly FieldCodec<RacingBetsInstanceDangoInfo> _repeated_dangoInfo_codec = FieldCodec.ForMessage<RacingBetsInstanceDangoInfo>(122u, RacingBetsInstanceDangoInfo.Parser);
+	private static readonly FieldCodec<RacingBetsInstanceDangoInfo> _repeated_dangoInfo_codec = FieldCodec.ForMessage<RacingBetsInstanceDangoInfo>(66u, RacingBetsInstanceDangoInfo.Parser);
 
 	private readonly RepeatedField<RacingBetsInstanceDangoInfo> dangoInfo_ = new RepeatedField<RacingBetsInstanceDangoInfo>();
 
-	public const int RoundsFieldNumber = 4;
+	public const int RoundsFieldNumber = 9;
 
-	private static readonly FieldCodec<RacingBetsMatchRoundInfo> _repeated_rounds_codec = FieldCodec.ForMessage<RacingBetsMatchRoundInfo>(34u, RacingBetsMatchRoundInfo.Parser);
+	private static readonly FieldCodec<RacingBetsMatchRoundInfo> _repeated_rounds_codec = FieldCodec.ForMessage<RacingBetsMatchRoundInfo>(74u, RacingBetsMatchRoundInfo.Parser);
 
 	private readonly RepeatedField<RacingBetsMatchRoundInfo> rounds_ = new RepeatedField<RacingBetsMatchRoundInfo>();
 
-	public const int ReplayFieldNumber = 11;
+	public const int ReplayFieldNumber = 5;
 
 	private bool replay_;
 
@@ -239,28 +239,28 @@ public sealed class RacingBetMatchActionResponse : IMessage<RacingBetMatchAction
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (LegMatchId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(LegMatchId);
-		}
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(ActivityId);
-		}
-		rounds_.WriteTo(ref output, _repeated_rounds_codec);
 		if (Replay)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(Replay);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(ActivityId);
+		}
 		dangoInfo_.WriteTo(ref output, _repeated_dangoInfo_codec);
+		rounds_.WriteTo(ref output, _repeated_rounds_codec);
+		if (LegMatchId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(LegMatchId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -344,23 +344,23 @@ public sealed class RacingBetMatchActionResponse : IMessage<RacingBetMatchAction
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				LegMatchId = input.ReadInt32();
-				break;
-			case 24u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 34u:
-				rounds_.AddEntriesFrom(ref input, _repeated_rounds_codec);
-				break;
-			case 88u:
+			case 40u:
 				Replay = input.ReadBool();
 				break;
-			case 96u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 122u:
+			case 56u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 66u:
 				dangoInfo_.AddEntriesFrom(ref input, _repeated_dangoInfo_codec);
+				break;
+			case 74u:
+				rounds_.AddEntriesFrom(ref input, _repeated_rounds_codec);
+				break;
+			case 112u:
+				LegMatchId = input.ReadInt32();
 				break;
 			}
 		}

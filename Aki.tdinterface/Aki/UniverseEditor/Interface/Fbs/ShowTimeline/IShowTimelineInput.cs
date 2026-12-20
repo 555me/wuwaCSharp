@@ -47,11 +47,6 @@ public struct IShowTimelineInput : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IShowTimelineInput GetRootAsIShowTimelineInput(ByteBuffer _bb)
 	{
 		return GetRootAsIShowTimelineInput(_bb, default);
@@ -73,67 +68,5 @@ public struct IShowTimelineInput : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IShowTimelineInput> CreateIShowTimelineInput(FlatBufferBuilder builder, EShowTimelineType Type = EShowTimelineType.Checkpoint, int InputAction = 0, EShowTimelineInputType InputType = EShowTimelineInputType.Press)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddInputAction(builder, InputAction);
-		AddInputType(builder, InputType);
-		AddType(builder, Type);
-		return EndIShowTimelineInput(builder);
-	}
-
-	public static void StartIShowTimelineInput(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EShowTimelineType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddInputAction(FlatBufferBuilder builder, int inputAction)
-	{
-		builder.AddInt(1, inputAction, 0);
-	}
-
-	public static void AddInputType(FlatBufferBuilder builder, EShowTimelineInputType inputType)
-	{
-		builder.AddByte(2, (byte)inputType, (byte)0);
-	}
-
-	public static Offset<IShowTimelineInput> EndIShowTimelineInput(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IShowTimelineInput>(builder.EndTable());
-	}
-
-	public IShowTimelineInputT UnPack()
-	{
-		IShowTimelineInputT showTimelineInputT = new IShowTimelineInputT();
-		UnPackTo(showTimelineInputT);
-		return showTimelineInputT;
-	}
-
-	public void UnPackTo(IShowTimelineInputT _o)
-	{
-		_o.Type = Type;
-		_o.InputAction = InputAction;
-		_o.InputType = InputType;
-	}
-
-	public static Offset<IShowTimelineInput> Pack(FlatBufferBuilder builder, IShowTimelineInputT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIShowTimelineInput(builder, _o.Type, _o.InputAction, _o.InputType);
 	}
 }

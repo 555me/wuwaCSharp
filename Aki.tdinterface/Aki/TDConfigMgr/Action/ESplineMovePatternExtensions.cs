@@ -15,6 +15,7 @@ public static class ESplineMovePatternExtensions
 			ESplineMovePattern.MotorcycleTrack => "MotorcycleTrack", 
 			ESplineMovePattern.MechaAirPassage => "MechaAirPassage", 
 			ESplineMovePattern.PetalGrabMove => "PetalGrabMove", 
+			ESplineMovePattern.DivingPassage => "DivingPassage", 
 			_ => value.ToString(), 
 		};
 	}
@@ -58,6 +59,9 @@ public static class ESplineMovePatternExtensions
 		case "PetalGrabMove":
 			value = ESplineMovePattern.PetalGrabMove;
 			return true;
+		case "DivingPassage":
+			value = ESplineMovePattern.DivingPassage;
+			return true;
 		default:
 			value = ESplineMovePattern.PathLine;
 			return false;
@@ -66,12 +70,12 @@ public static class ESplineMovePatternExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[7] { "PathLine", "RacingTrack", "SlideTrack", "AirPassage", "MotorcycleTrack", "MechaAirPassage", "PetalGrabMove" };
+		return new string[8] { "PathLine", "RacingTrack", "SlideTrack", "AirPassage", "MotorcycleTrack", "MechaAirPassage", "PetalGrabMove", "DivingPassage" };
 	}
 
 	public static ESplineMovePattern[] GetValues()
 	{
-		return new ESplineMovePattern[7]
+		return new ESplineMovePattern[8]
 		{
 			ESplineMovePattern.PathLine,
 			ESplineMovePattern.RacingTrack,
@@ -79,12 +83,13 @@ public static class ESplineMovePatternExtensions
 			ESplineMovePattern.AirPassage,
 			ESplineMovePattern.MotorcycleTrack,
 			ESplineMovePattern.MechaAirPassage,
-			ESplineMovePattern.PetalGrabMove
+			ESplineMovePattern.PetalGrabMove,
+			ESplineMovePattern.DivingPassage
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[7] { "PathLine", "RacingTrack", "SlideTrack", "AirPassage", "MotorcycleTrack", "MechaAirPassage", "PetalGrabMove" };
+		return new string[8] { "PathLine", "RacingTrack", "SlideTrack", "AirPassage", "MotorcycleTrack", "MechaAirPassage", "PetalGrabMove", "DivingPassage" };
 	}
 }

@@ -13,21 +13,21 @@ public sealed class PhantomBattleCallCardResponse : IMessage<PhantomBattleCallCa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int EffectUidFieldNumber = 9;
+	public const int EffectUidFieldNumber = 11;
 
 	private int effectUid_;
 
-	public const int PhantomBattleFighterInfoFieldNumber = 2;
+	public const int PhantomBattleFighterInfoFieldNumber = 9;
 
-	private static readonly FieldCodec<PhantomBattleFighterInfo> _repeated_phantomBattleFighterInfo_codec = FieldCodec.ForMessage<PhantomBattleFighterInfo>(18u, Aki.Protocol.PhantomBattleFighterInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleFighterInfo> _repeated_phantomBattleFighterInfo_codec = FieldCodec.ForMessage<PhantomBattleFighterInfo>(74u, Aki.Protocol.PhantomBattleFighterInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleFighterInfo> phantomBattleFighterInfo_ = new RepeatedField<PhantomBattleFighterInfo>();
 
-	public const int HeapNumFieldNumber = 11;
+	public const int HeapNumFieldNumber = 2;
 
 	private int heapNum_;
 
@@ -196,21 +196,21 @@ public sealed class PhantomBattleCallCardResponse : IMessage<PhantomBattleCallCa
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		phantomBattleFighterInfo_.WriteTo(ref output, _repeated_phantomBattleFighterInfo_codec);
-		if (EffectUid != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(EffectUid);
+			output.WriteRawTag((byte)8);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (HeapNum != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(HeapNum);
 		}
-		if (ErrorCode != ErrorCode.Success)
+		phantomBattleFighterInfo_.WriteTo(ref output, _repeated_phantomBattleFighterInfo_codec);
+		if (EffectUid != 0)
 		{
-			output.WriteRawTag((byte)104);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(EffectUid);
 		}
 		if (_unknownFields != null)
 		{
@@ -285,17 +285,17 @@ public sealed class PhantomBattleCallCardResponse : IMessage<PhantomBattleCallCa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				phantomBattleFighterInfo_.AddEntriesFrom(ref input, _repeated_phantomBattleFighterInfo_codec);
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
-				EffectUid = input.ReadInt32();
-				break;
-			case 88u:
+			case 16u:
 				HeapNum = input.ReadInt32();
 				break;
-			case 104u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 74u:
+				phantomBattleFighterInfo_.AddEntriesFrom(ref input, _repeated_phantomBattleFighterInfo_codec);
+				break;
+			case 88u:
+				EffectUid = input.ReadInt32();
 				break;
 			}
 		}

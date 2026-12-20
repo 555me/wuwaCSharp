@@ -13,19 +13,19 @@ public sealed class AdviceResponse : IMessage<AdviceResponse>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AdvicesFieldNumber = 14;
+	public const int AdvicesFieldNumber = 6;
 
-	private static readonly FieldCodec<PbAdvice> _repeated_advices_codec = FieldCodec.ForMessage<PbAdvice>(114u, PbAdvice.Parser);
+	private static readonly FieldCodec<PbAdvice> _repeated_advices_codec = FieldCodec.ForMessage<PbAdvice>(50u, PbAdvice.Parser);
 
 	private readonly RepeatedField<PbAdvice> advices_ = new RepeatedField<PbAdvice>();
 
-	public const int UpVoteIdsFieldNumber = 10;
+	public const int UpVoteIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<long> _repeated_upVoteIds_codec = FieldCodec.ForInt64(82u);
+	private static readonly FieldCodec<long> _repeated_upVoteIds_codec = FieldCodec.ForInt64(90u);
 
 	private readonly RepeatedField<long> upVoteIds_ = new RepeatedField<long>();
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
@@ -158,13 +158,13 @@ public sealed class AdviceResponse : IMessage<AdviceResponse>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		advices_.WriteTo(ref output, _repeated_advices_codec);
+		upVoteIds_.WriteTo(ref output, _repeated_upVoteIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
-		upVoteIds_.WriteTo(ref output, _repeated_upVoteIds_codec);
-		advices_.WriteTo(ref output, _repeated_advices_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,15 +224,15 @@ public sealed class AdviceResponse : IMessage<AdviceResponse>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 50u:
+				advices_.AddEntriesFrom(ref input, _repeated_advices_codec);
 				break;
-			case 80u:
-			case 82u:
+			case 88u:
+			case 90u:
 				upVoteIds_.AddEntriesFrom(ref input, _repeated_upVoteIds_codec);
 				break;
-			case 114u:
-				advices_.AddEntriesFrom(ref input, _repeated_advices_codec);
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

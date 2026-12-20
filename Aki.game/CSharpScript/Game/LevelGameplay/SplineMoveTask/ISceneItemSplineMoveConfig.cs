@@ -15,4 +15,8 @@ public interface ISceneItemSplineMoveConfig
 	bool IsClosedLoop { get; set; }
 
 	bool IsLookDir { get; set; }
+
+	bool EnableSplineMoveSmoothing { get; set; }
+
+	float ObjectLength { get; set; }
 }

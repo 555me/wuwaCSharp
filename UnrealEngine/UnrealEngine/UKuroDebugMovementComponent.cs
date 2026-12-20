@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroMovement.KuroDebugMovementComponent")]
-[UnrealStructLayout(2176, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2176)]
+[UnrealStructLayout(2256, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2256)]
 public class UKuroDebugMovementComponent : UPrimitiveComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroMovement.KuroDebugMovementComponent";

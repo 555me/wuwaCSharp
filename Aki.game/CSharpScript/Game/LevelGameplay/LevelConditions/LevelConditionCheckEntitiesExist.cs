@@ -11,7 +11,7 @@ public class LevelConditionCheckEntitiesExist : LevelConditionBase
 		ICheckEntitiesExist val = (ICheckEntitiesExist)(object)((inConditionInfo is ICheckEntitiesExist) ? inConditionInfo : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)80, "[CheckEntitiesExist] conditionInfo为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)80, "[CheckEntitiesExist] conditionInfo为空", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		GeneralContext context = ((eventArgs.Length != 0) ? (eventArgs[0] as GeneralContext) : null);

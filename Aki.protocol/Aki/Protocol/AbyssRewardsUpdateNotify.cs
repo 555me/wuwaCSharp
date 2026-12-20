@@ -13,9 +13,9 @@ public sealed class AbyssRewardsUpdateNotify : IMessage<AbyssRewardsUpdateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardInfosFieldNumber = 14;
+	public const int RewardInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<AbyssRewardInfo> _repeated_rewardInfos_codec = FieldCodec.ForMessage<AbyssRewardInfo>(114u, AbyssRewardInfo.Parser);
+	private static readonly FieldCodec<AbyssRewardInfo> _repeated_rewardInfos_codec = FieldCodec.ForMessage<AbyssRewardInfo>(50u, AbyssRewardInfo.Parser);
 
 	private readonly RepeatedField<AbyssRewardInfo> rewardInfos_ = new RepeatedField<AbyssRewardInfo>();
 
@@ -160,7 +160,7 @@ public sealed class AbyssRewardsUpdateNotify : IMessage<AbyssRewardsUpdateNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

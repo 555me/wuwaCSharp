@@ -491,7 +491,7 @@ public class MotorcycleDevelopModel : ModelBase
 		Nullable motorLevelConfig = MotorConfig.Instance.GetMotorLevelConfig(CurLevel);
 		if (!motorLevelConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)86, "无效的等级", new ReadOnlySpan<(string, object)>(("Level", (object)CurLevel)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)86, "无效的等级", new ReadOnlySpan<(string, object)>(("Level", (object)CurLevel)));
 			return;
 		}
 		FormationAttributeController instance = FormationAttributeController.Instance;
@@ -584,7 +584,7 @@ public class MotorcycleDevelopModel : ModelBase
 		{
 			if (DamgeIdToSkillLevel.ContainsKey(num))
 			{
-				Log.Instance.Error((ELogModule)243, (ELogAuthor)86, "重复的结算ID", new ReadOnlySpan<(string, object)>(("ID", (object)num)));
+				Log.Instance.Error((ELogModule)246, (ELogAuthor)86, "重复的结算ID", new ReadOnlySpan<(string, object)>(("ID", (object)num)));
 				continue;
 			}
 			Dictionary<long, int> damgeIdToSkillLevel = DamgeIdToSkillLevel;
@@ -1308,6 +1308,19 @@ public class MotorcycleDevelopModel : ModelBase
 		if (component.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.空中"]) || component.HasTag(GameplayTagDefine.EGameplayTagId["载具.摩托.状态.空中"]) || component.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.状态.空中状态"]))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("Text_ForbiddenActionMidair_Text");
+			return true;
+		}
+		return false;
+	}
+
+	public bool HasMotorcycleDevelopRedDot()
+	{
+		if (FunctionModel.Instance.IsOpen(EFunctionType.MotorDevelop))
+		{
+			if (!RedDotHasLevelUpReward() && !RedDotHasAnyNewTechTree() && !RedDotHasUpgradableTechNode(null) && !RedDotCanGetAnyTaskReward())
+			{
+				return MotorcycleDiyModel.Instance.RedDotForDiyTab();
+			}
 			return true;
 		}
 		return false;

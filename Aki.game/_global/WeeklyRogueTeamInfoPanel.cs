@@ -182,9 +182,9 @@ public class WeeklyRogueTeamInfoPanel : UiPanelBase
 						goto IL_0157;
 					}
 					weeklyRogueTeamInfoPanel.RoleListLayout = new GenericLayout<WeeklyRogueInfoViewRoleItem, int>((UUILayoutBase)(object)weeklyRogueTeamInfoPanel.GetVerticalLayout(0), weeklyRogueTeamInfoPanel.CreateRoleItem);
-					List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
+					List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
 					List<int> list = new List<int>();
-					List<SceneTeamItem>.Enumerator enumerator = teamItems.GetEnumerator();
+					List<SceneTeamItem>.Enumerator enumerator = teamNormalRoleItems.GetEnumerator();
 					try
 					{
 						while (enumerator.MoveNext())
@@ -317,13 +317,13 @@ public class WeeklyRogueTeamInfoPanel : UiPanelBase
 	{
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		if (teamItems.Count <= 0)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
+		if (teamNormalRoleItems.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "肉鸽属性展示面板, 找不到主控角色实体!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "肉鸽属性展示面板, 找不到主控角色实体!", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(teamItems[index].GetConfigId);
+		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(teamNormalRoleItems[index].GetConfigId);
 		RoleController instance = RoleController.Instance;
 		RoleInfo roleConfig = roleDataById.GetRoleConfig();
 		instance.OnSelectedRoleChange(roleConfig.Id, roleDataById.GetRoleSkinId());
@@ -333,13 +333,13 @@ public class WeeklyRogueTeamInfoPanel : UiPanelBase
 
 	private void OnBtnDetail()
 	{
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		if (teamItems.Count <= 0)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
+		if (teamNormalRoleItems.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "肉鸽属性展示面板, 找不到主控角色实体!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "肉鸽属性展示面板, 找不到主控角色实体!", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(teamItems[RoleListLayout.GetSelectedGridIndex()].GetConfigId);
+		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(teamNormalRoleItems[RoleListLayout.GetSelectedGridIndex()].GetConfigId);
 		UiManager.Instance.OpenView(EUiViewName.WeeklyRogueAttributeDetailView, roleDataById.GetShowAttrList());
 	}
 
@@ -359,13 +359,13 @@ public class WeeklyRogueTeamInfoPanel : UiPanelBase
 
 	protected void UpdateAttribute()
 	{
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		if (teamItems.Count <= 0)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
+		if (teamNormalRoleItems.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "肉鸽属性展示面板, 找不到主控角色实体!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "肉鸽属性展示面板, 找不到主控角色实体!", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(teamItems[RoleListLayout.GetSelectedGridIndex()].GetConfigId);
+		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(teamNormalRoleItems[RoleListLayout.GetSelectedGridIndex()].GetConfigId);
 		IReadOnlyList<int> intArrayConfig = ConfigCommonParamById.GetIntArrayConfig("RoleAttributeDisplay6");
 		for (int i = 0; i < AttributeItemList.Count; i++)
 		{

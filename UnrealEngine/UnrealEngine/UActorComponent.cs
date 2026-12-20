@@ -377,6 +377,11 @@ public abstract class UActorComponent : UObject, IUnrealUObject, IUnrealObject
 		__K2_DestroyComponent_Internal(NativePtr, Object?.NativePtr ?? IntPtr.Zero);
 	}
 
+	public bool IsOwnerPermanentActorAndNotBeingDestroyed()
+	{
+		return __IsOwnerPermanentActorAndNotBeingDestroyed_Internal(NativePtr);
+	}
+
 	public bool IsComponentTickEnabled()
 	{
 		return __IsComponentTickEnabled_Internal(NativePtr);
@@ -486,6 +491,9 @@ public abstract class UActorComponent : UObject, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __K2_DestroyComponent_Internal(nint @this, nint Object);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsOwnerPermanentActorAndNotBeingDestroyed_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __IsComponentTickEnabled_Internal(nint @this);

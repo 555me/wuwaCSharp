@@ -15,7 +15,7 @@ public class LockCursorHandle : HudUnitHandleBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadLockCursorUnit_003Ed__22 : IAsyncStateMachine
+	private struct _003CLoadLockCursorUnit_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -43,12 +43,12 @@ public class LockCursorHandle : HudUnitHandleBase
 				Awaiter<LockCursorUnit> val;
 				if (num != 0)
 				{
-					val = lockCursorHandle.NewHudUnit<LockCursorUnit>(typeof(LockCursorUnit), "UiItem_SuoDing").GetAwaiter();
+					val = lockCursorHandle.NewHudUnit<LockCursorUnit>(typeof(LockCursorUnit), "UiItem_SuoDing", showAfterCreate: false).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<LockCursorUnit>, _003CLoadLockCursorUnit_003Ed__22>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<LockCursorUnit>, _003CLoadLockCursorUnit_003Ed__23>(ref val, ref this);
 						return;
 					}
 				}
@@ -115,6 +115,17 @@ public class LockCursorHandle : HudUnitHandleBase
 	private EntityHandle? TmpSelfEntity;
 
 	private bool TmpIsPlayerLock;
+
+	protected override void OnInitialize()
+	{
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		base.OnInitialize();
+		if (!IsLoading)
+		{
+			IsLoading = true;
+			UniTaskExtensions.Forget(LoadLockCursorUnit());
+		}
+	}
 
 	protected override void OnAddEvents()
 	{
@@ -286,17 +297,17 @@ public class LockCursorHandle : HudUnitHandleBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadLockCursorUnit_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CLoadLockCursorUnit_003Ed__23))]
 	private UniTask LoadLockCursorUnit()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadLockCursorUnit_003Ed__22 obj = default;
+		_003CLoadLockCursorUnit_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadLockCursorUnit_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadLockCursorUnit_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

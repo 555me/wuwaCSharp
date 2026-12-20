@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Protocol;
 
 public abstract class RouletteListDataBase
@@ -34,7 +33,7 @@ public abstract class RouletteListDataBase
 
 	public virtual void UpdateData(ExploreSkillRoulette exploreList)
 	{
-		RouletteIdListServer = ((IEnumerable<int>)exploreList.SkillIds).ToList();
+		RouletteIdListServer = NoLinq.ToList<int>((IEnumerable<int>)exploreList.SkillIds);
 		ExtraItemIdServer = exploreList.ExtraItemId;
 		EquipExploreSkillIdServer = exploreList.ExploreSkill;
 	}

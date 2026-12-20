@@ -20,12 +20,10 @@ public class __TsEntityDebugInfoManager_InheritProxy : TsEntityDebugInfoManager
 
 	protected unsafe override void __CPPCALL_GetDebugEntityNameList_Implementation(__GetDebugEntityNameList_FunctionParams* __Params)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> debugEntityNameList_Implementation = GetDebugEntityNameList_Implementation();
 		if (debugEntityNameList_Implementation != null)
 		{
-			((UnrealProxyObject)debugEntityNameList_Implementation).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)debugEntityNameList_Implementation).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 

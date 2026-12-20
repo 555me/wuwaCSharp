@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using CSharpScript.Game.Module.Reward;
 
@@ -13,7 +12,7 @@ public class ActivityNoviceJourneyConfig : ConfigBase
 
 	public NewbieCourse[]? GetNoticeJourneyConfigList()
 	{
-		return ConfigNewbieCourseAll.GetConfigList(true).ToArray();
+		return NoLinq.ToArray<NewbieCourse>((IEnumerable<NewbieCourse>)ConfigNewbieCourseAll.GetConfigList(true));
 	}
 
 	public IItemData[] GetRewardList(int dropId)

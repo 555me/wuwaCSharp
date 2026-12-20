@@ -72,7 +72,7 @@ public class IPasserbyNpcSplineMove : IPasserbyNpcMoveBase
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IPasserbyNpcSplineMove 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IPasserbyNpcSplineMove_SetValue());
 	}

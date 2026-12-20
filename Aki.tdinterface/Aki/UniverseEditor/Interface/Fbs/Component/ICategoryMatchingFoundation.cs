@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -62,11 +60,6 @@ public struct ICategoryMatchingFoundation : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICategoryMatchingFoundation GetRootAsICategoryMatchingFoundation(ByteBuffer _bb)
 	{
 		return GetRootAsICategoryMatchingFoundation(_bb, default);
@@ -98,136 +91,5 @@ public struct ICategoryMatchingFoundation : IFlatbufferObject
 			return null;
 		}
 		return default(ICategoryMatchingConfig).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<ICategoryMatchingFoundation> CreateICategoryMatchingFoundation(FlatBufferBuilder builder, EItemFoundation Type = EItemFoundation.CategoryMatching, int InitMatchEntity = 0, VectorOffset MatchingConfigsOffset = default(VectorOffset), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddMatchingConfigs(builder, MatchingConfigsOffset);
-		AddInitMatchEntity(builder, InitMatchEntity);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndICategoryMatchingFoundation(builder);
-	}
-
-	public static void StartICategoryMatchingFoundation(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EItemFoundation type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddInitMatchEntity(FlatBufferBuilder builder, int initMatchEntity)
-	{
-		builder.AddInt(1, initMatchEntity, 0);
-	}
-
-	public static void AddMatchingConfigs(FlatBufferBuilder builder, VectorOffset matchingConfigsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, matchingConfigsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateMatchingConfigsVector(FlatBufferBuilder builder, Offset<ICategoryMatchingConfig>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateMatchingConfigsVectorBlock(FlatBufferBuilder builder, Offset<ICategoryMatchingConfig>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<ICategoryMatchingConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateMatchingConfigsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<ICategoryMatchingConfig>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<ICategoryMatchingConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateMatchingConfigsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<ICategoryMatchingConfig>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartMatchingConfigsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<ICategoryMatchingFoundation> EndICategoryMatchingFoundation(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICategoryMatchingFoundation>(builder.EndTable());
-	}
-
-	public ICategoryMatchingFoundationT UnPack()
-	{
-		ICategoryMatchingFoundationT categoryMatchingFoundationT = new ICategoryMatchingFoundationT();
-		UnPackTo(categoryMatchingFoundationT);
-		return categoryMatchingFoundationT;
-	}
-
-	public void UnPackTo(ICategoryMatchingFoundationT _o)
-	{
-		_o.Type = Type;
-		_o.InitMatchEntity = InitMatchEntity;
-		_o.MatchingConfigs = new List<ICategoryMatchingConfigT>();
-		for (int i = 0; i < MatchingConfigsLength; i++)
-		{
-			_o.MatchingConfigs.Add(MatchingConfigs(i).HasValue ? MatchingConfigs(i).Value.UnPack() : null);
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICategoryMatchingFoundation> Pack(FlatBufferBuilder builder, ICategoryMatchingFoundationT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset matchingConfigsOffset = default;
-		if (_o.MatchingConfigs != null)
-		{
-			Offset<ICategoryMatchingConfig>[] array = new Offset<ICategoryMatchingConfig>[_o.MatchingConfigs.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = ICategoryMatchingConfig.Pack(builder, _o.MatchingConfigs[i]);
-			}
-			matchingConfigsOffset = CreateMatchingConfigsVector(builder, array);
-		}
-		return CreateICategoryMatchingFoundation(builder, _o.Type, _o.InitMatchEntity, matchingConfigsOffset, _o.NullMask);
 	}
 }

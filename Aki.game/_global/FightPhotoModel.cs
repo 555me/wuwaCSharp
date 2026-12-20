@@ -304,7 +304,7 @@ public class FightPhotoModel : ModelBase
 		{
 			return true;
 		}
-		List<EntityHandle> teamEntities = SceneTeamModel.Instance.GetTeamEntities();
+		List<EntityHandle> teamNormalRoleEntities = SceneTeamModel.Instance.GetTeamNormalRoleEntities();
 		foreach (IPhotographSubTarget item in subTargets)
 		{
 			IPhotographSubTargetSpecificRole val3 = (IPhotographSubTargetSpecificRole)(object)((item is IPhotographSubTargetSpecificRole) ? item : null);
@@ -312,7 +312,7 @@ public class FightPhotoModel : ModelBase
 			{
 				int? roleId = val3.RoleId;
 				EntityHandle entityHandle = null;
-				foreach (EntityHandle item2 in teamEntities)
+				foreach (EntityHandle item2 in teamNormalRoleEntities)
 				{
 					WorldEntity? entity = item2.Entity;
 					CreatureDataComponent creatureDataComponent = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
@@ -340,7 +340,7 @@ public class FightPhotoModel : ModelBase
 			IPhotographSubTargetAnyRole val4 = (IPhotographSubTargetAnyRole)(object)((item is IPhotographSubTargetAnyRole) ? item : null);
 			EOnCameraCheckType checkType = (EOnCameraCheckType)((val4 != null) ? ((int)val4.OnCameraCheckType) : 0);
 			bool flag = false;
-			foreach (EntityHandle item3 in teamEntities)
+			foreach (EntityHandle item3 in teamNormalRoleEntities)
 			{
 				if (IsEntityOnCamera(item3, checkType))
 				{
@@ -382,7 +382,7 @@ public class FightPhotoModel : ModelBase
 		{
 			return true;
 		}
-		List<EntityHandle> teamEntities = SceneTeamModel.Instance.GetTeamEntities();
+		List<EntityHandle> teamNormalRoleEntities = SceneTeamModel.Instance.GetTeamNormalRoleEntities();
 		foreach (IPhotographSubTarget item in subTargets)
 		{
 			IPhotographSubTargetSpecificRole val3 = (IPhotographSubTargetSpecificRole)(object)((item is IPhotographSubTargetSpecificRole) ? item : null);
@@ -390,7 +390,7 @@ public class FightPhotoModel : ModelBase
 			{
 				int? roleId = val3.RoleId;
 				EntityHandle entityHandle = null;
-				foreach (EntityHandle item2 in teamEntities)
+				foreach (EntityHandle item2 in teamNormalRoleEntities)
 				{
 					WorldEntity? entity = item2.Entity;
 					CreatureDataComponent creatureDataComponent = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
@@ -425,7 +425,7 @@ public class FightPhotoModel : ModelBase
 			IPhotographSubTarget obj = ((item is IPhotographSubTargetAnyRole) ? item : null);
 			IConditionGroup conditionGroup = ((obj != null) ? ((IPhotographSubTargetAnyRole)obj).Condition : null);
 			bool flag2 = false;
-			foreach (EntityHandle item3 in teamEntities)
+			foreach (EntityHandle item3 in teamNormalRoleEntities)
 			{
 				EntityContext entityContext2 = EntityContext.Create(item3.Id);
 				bool flag3 = LevelGeneralController.Instance.CheckConditionNew(conditionGroup, null, entityContext2);
@@ -466,7 +466,7 @@ public class FightPhotoModel : ModelBase
 		{
 			foreach (ICondition2 item in list)
 			{
-				if ((int)item.Type != 100)
+				if ((int)item.Type != 101)
 				{
 					continue;
 				}

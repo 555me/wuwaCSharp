@@ -29,11 +29,15 @@ public class RoleInheritComponent : EntityComponent
 				InheritBuffs(last, newly);
 			}
 			Log.Instance.Info((ELogModule)35, (ELogAuthor)20, "换人进入RoleOnStateInherit", default(ReadOnlySpan<(string, object)>));
-			EventSystem.Instance.EmitWithTarget<Entity, bool>(((EntityComponent)newly).Entity, EEventName.RoleOnStateInherit, ((EntityComponent)last).Entity, ((inheritType == ERoleInheritType.QTE) | skill) || (((EntityComponent)newly).Entity.GetComponent<BaseTagComponent>()?.HasAnyTag((IEnumerable<int>)new int[2]
+			bool flag = ((EntityComponent)newly).Entity.GetComponent<BaseTagComponent>()?.HasAnyTag((IEnumerable<int>)new int[3]
 			{
 				GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"],
+				GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"],
 				GameplayTagDefine.EGameplayTagId["角色.Common.切人不隐藏"]
-			}) ?? false));
+			}) ?? false;
+			bool flag2 = (inheritType == ERoleInheritType.QTE) | skill | flag;
+			bool flag3 = last.CreatureDataComponent.GetSubEntityType() == newly.CreatureDataComponent?.GetSubEntityType();
+			EventSystem.Instance.EmitWithTarget<Entity, bool>(((EntityComponent)newly).Entity, EEventName.RoleOnStateInherit, ((EntityComponent)last).Entity, flag2 || !flag3);
 		}
 	}
 

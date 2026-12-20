@@ -6,10 +6,11 @@ namespace CSharpScript.Game.Module.KeySetting;
 public static class KeySettingDefine
 {
 	[StaticVariableRuleIgnore]
-	public static readonly EKeySettingExclusiveType[] menuKeySettingExclusiveTypeList = new EKeySettingExclusiveType[2]
+	public static readonly EKeySettingExclusiveType[] menuKeySettingExclusiveTypeList = new EKeySettingExclusiveType[3]
 	{
 		EKeySettingExclusiveType.None,
-		EKeySettingExclusiveType.Motor
+		EKeySettingExclusiveType.Motor,
+		EKeySettingExclusiveType.MeleeMecha
 	};
 
 	[StaticVariableRuleIgnore]

@@ -1630,6 +1630,10 @@ public enum ErrorCode
 	ErrRefiningPhantomStackKey = 200711,
 	[OriginalName("ErrPhantomPkgFull")]
 	ErrPhantomPkgFull = 200712,
+	[OriginalName("ErrWeaponConsumeCount")]
+	ErrWeaponConsumeCount = 200721,
+	[OriginalName("ErrWeaponResonConsumeItemNotValid")]
+	ErrWeaponResonConsumeItemNotValid = 200722,
 	[OriginalName("ErrMapDefault")]
 	ErrMapDefault = 300000,
 	[OriginalName("ErrMapMarkNumLimit")]
@@ -2736,6 +2740,8 @@ public enum ErrorCode
 	ErrNewHandInItemTypeInvalid = 600151,
 	[OriginalName("ErrIGameObjectHostIsNotIPlayer")]
 	ErrIgameObjectHostIsNotIplayer = 600152,
+	[OriginalName("ErrHostPlayerSceneModeIsNotMulti")]
+	ErrHostPlayerSceneModeIsNotMulti = 600153,
 	[OriginalName("ErrSceneWorldNotExist")]
 	ErrSceneWorldNotExist = 700000,
 	[OriginalName("ErrPlayerNotInScene")]
@@ -3550,6 +3556,16 @@ public enum ErrorCode
 	ErrLoopTeleportVolumeConfig = 900096,
 	[OriginalName("ErrLoopTeleportVolumeCondition")]
 	ErrLoopTeleportVolumeCondition = 900097,
+	[OriginalName("ErrSeasonCfgNotFound")]
+	ErrSeasonCfgNotFound = 900098,
+	[OriginalName("ErrSeasonNotInArea")]
+	ErrSeasonNotInArea = 900099,
+	[OriginalName("ErrSeasonIsLocked")]
+	ErrSeasonIsLocked = 900100,
+	[OriginalName("ErrSeasonAreaLocked")]
+	ErrSeasonAreaLocked = 900101,
+	[OriginalName("ErrCollectiblesDetectionMaxCount")]
+	ErrCollectiblesDetectionMaxCount = 900102,
 	[OriginalName("ErrBuffItemConfig")]
 	ErrBuffItemConfig = 1000000,
 	[OriginalName("ErrBuffItemNotShare")]
@@ -5018,6 +5034,24 @@ public enum ErrorCode
 	RoleTowerTokenConfigNotExist = 1100655,
 	[OriginalName("RoleTowerTokenActivityNotMatch")]
 	RoleTowerTokenActivityNotMatch = 1100656,
+	[OriginalName("ErrorNewTowerSpecialBuffNoMatch")]
+	ErrorNewTowerSpecialBuffNoMatch = 1100657,
+	[OriginalName("ErrorNewTowerSpecialBuffMax")]
+	ErrorNewTowerSpecialBuffMax = 1100658,
+	[OriginalName("ErrorNewTowerSpecialBuffNoTimes")]
+	ErrorNewTowerSpecialBuffNoTimes = 1100659,
+	[OriginalName("ErrorNewTowerBuffTypeConflict")]
+	ErrorNewTowerBuffTypeConflict = 1100660,
+	[OriginalName("ErrorNewTowerBurnRoleCountErr")]
+	ErrorNewTowerBurnRoleCountErr = 1100661,
+	[OriginalName("ErrorNewTowerBurnRoleNotEmpty")]
+	ErrorNewTowerBurnRoleNotEmpty = 1100662,
+	[OriginalName("ErrorNewTowerBurnRoleNoMatch")]
+	ErrorNewTowerBurnRoleNoMatch = 1100663,
+	[OriginalName("ErrorNewTowerBurnRoleNotFull")]
+	ErrorNewTowerBurnRoleNotFull = 1100664,
+	[OriginalName("ErrorNewTowerBurnRoleInTeam")]
+	ErrorNewTowerBurnRoleInTeam = 1100665,
 	[OriginalName("RoleTowerConsumeItemNotInProgress")]
 	RoleTowerConsumeItemNotInProgress = 1100666,
 	[OriginalName("RoleTowerConsumeItemNotUsable")]
@@ -5584,6 +5618,20 @@ public enum ErrorCode
 	ErrNotSummonEntity = 1500167,
 	[OriginalName("ErrSkillGAHaveNoTagId")]
 	ErrSkillGahaveNoTagId = 1500168,
+	[OriginalName("ErrShareBlackboardNotExists")]
+	ErrShareBlackboardNotExists = 1500169,
+	[OriginalName("ErrNotShareBlackboardMember")]
+	ErrNotShareBlackboardMember = 1500170,
+	[OriginalName("ErrShareBlackboardKvNumOverLimit")]
+	ErrShareBlackboardKvNumOverLimit = 1500171,
+	[OriginalName("ErrShareBlackboardRemoveKvNumOverLimit")]
+	ErrShareBlackboardRemoveKvNumOverLimit = 1500172,
+	[OriginalName("ErrShareBlackboardKvNumStillOverLimit")]
+	ErrShareBlackboardKvNumStillOverLimit = 1500173,
+	[OriginalName("ErrCantInMultiScene")]
+	ErrCantInMultiScene = 1500174,
+	[OriginalName("InvalidScene")]
+	InvalidScene = 1500175,
 	[OriginalName("ErrCombatSkillGAHandleGetEntityFailed")]
 	ErrCombatSkillGahandleGetEntityFailed = 1600000,
 	[OriginalName("ErrCombatMaterialHandleGetEntityFailed")]
@@ -6718,6 +6766,80 @@ public enum ErrorCode
 	InTeleportSelfPortrait = 1900421,
 	[OriginalName("IsMatchingSelfPortrait")]
 	IsMatchingSelfPortrait = 1900422,
+	[OriginalName("MechaLocked")]
+	MechaLocked = 1900423,
+	[OriginalName("MechaModelCfgNotFound")]
+	MechaModelCfgNotFound = 1900424,
+	[OriginalName("MechaModelNotOwned")]
+	MechaModelNotOwned = 1900425,
+	[OriginalName("MechaPartCfgNotFound")]
+	MechaPartCfgNotFound = 1900426,
+	[OriginalName("MechaPartNotOwned")]
+	MechaPartNotOwned = 1900427,
+	[OriginalName("MechaPartLimitModel")]
+	MechaPartLimitModel = 1900428,
+	[OriginalName("MechaPartConflict")]
+	MechaPartConflict = 1900429,
+	[OriginalName("MechaPartNotSupportChroma")]
+	MechaPartNotSupportChroma = 1900430,
+	[OriginalName("MechaDyeColorCfgNotFound")]
+	MechaDyeColorCfgNotFound = 1900431,
+	[OriginalName("MechaDyeColorNotOwned")]
+	MechaDyeColorNotOwned = 1900432,
+	[OriginalName("MechaDyeColorLimitModel")]
+	MechaDyeColorLimitModel = 1900433,
+	[OriginalName("MechaDyeColorLimitPart")]
+	MechaDyeColorLimitPart = 1900434,
+	[OriginalName("MechaDyeColorConflict")]
+	MechaDyeColorConflict = 1900435,
+	[OriginalName("MechaChromaCfgNotFound")]
+	MechaChromaCfgNotFound = 1900436,
+	[OriginalName("MechaChromaNotOwned")]
+	MechaChromaNotOwned = 1900437,
+	[OriginalName("MechaChromaLimitModel")]
+	MechaChromaLimitModel = 1900438,
+	[OriginalName("MechaChromaLimitPart")]
+	MechaChromaLimitPart = 1900439,
+	[OriginalName("MechaPaintConflict")]
+	MechaPaintConflict = 1900440,
+	[OriginalName("MechaPresetCfgNotFound")]
+	MechaPresetCfgNotFound = 1900441,
+	[OriginalName("MechaPresetNotFound")]
+	MechaPresetNotFound = 1900442,
+	[OriginalName("MechaPresetMax")]
+	MechaPresetMax = 1900443,
+	[OriginalName("MechaPresetNameInvalid")]
+	MechaPresetNameInvalid = 1900444,
+	[OriginalName("MechaPresetItemNotOwned")]
+	MechaPresetItemNotOwned = 1900445,
+	[OriginalName("MechaChromaConflict")]
+	MechaChromaConflict = 1900446,
+	[OriginalName("MechaLevelCfgNotFound")]
+	MechaLevelCfgNotFound = 1900447,
+	[OriginalName("MechaLevelMax")]
+	MechaLevelMax = 1900448,
+	[OriginalName("MechaLevelNotEnough")]
+	MechaLevelNotEnough = 1900449,
+	[OriginalName("MechaSkillCfgNotFound")]
+	MechaSkillCfgNotFound = 1900450,
+	[OriginalName("MechaSkillNotUpgradable")]
+	MechaSkillNotUpgradable = 1900451,
+	[OriginalName("MechaSkillLevelMax")]
+	MechaSkillLevelMax = 1900452,
+	[OriginalName("MechaSkillLevelCfgNotFound")]
+	MechaSkillLevelCfgNotFound = 1900453,
+	[OriginalName("ArchipelagoOverMaxLevel")]
+	ArchipelagoOverMaxLevel = 1900454,
+	[OriginalName("ArchipelagoActivityMismatch")]
+	ArchipelagoActivityMismatch = 1900455,
+	[OriginalName("MechaFuncNotOpen")]
+	MechaFuncNotOpen = 1900456,
+	[OriginalName("MechaLevelConfigNotFound")]
+	MechaLevelConfigNotFound = 1900457,
+	[OriginalName("MechaSkillConfigNotFound")]
+	MechaSkillConfigNotFound = 1900458,
+	[OriginalName("MechaSkillNotFound")]
+	MechaSkillNotFound = 1900459,
 	[OriginalName("ErrRecallItemUseFail")]
 	ErrRecallItemUseFail = 1900460,
 	[OriginalName("ErrRecallItemUseTypeNotSupport")]
@@ -6728,8 +6850,26 @@ public enum ErrorCode
 	ErrRecallItemCountInvalid = 1900463,
 	[OriginalName("ErrRecallItemCanNotUse")]
 	ErrRecallItemCanNotUse = 1900464,
+	[OriginalName("MechaChromaDisabledByPart")]
+	MechaChromaDisabledByPart = 1900465,
+	[OriginalName("MechaDyeColorDisabledByPart")]
+	MechaDyeColorDisabledByPart = 1900466,
 	[OriginalName("ErrWaitingOtherJoinSelfPortrait")]
 	ErrWaitingOtherJoinSelfPortrait = 1900467,
+	[OriginalName("MechaPartNotSupportDyeColor")]
+	MechaPartNotSupportDyeColor = 1900468,
+	[OriginalName("MechaModelBanDiyPartType")]
+	MechaModelBanDiyPartType = 1900469,
+	[OriginalName("MechaStuntCfgNotFound")]
+	MechaStuntCfgNotFound = 1900470,
+	[OriginalName("MechaStuntNotOwned")]
+	MechaStuntNotOwned = 1900471,
+	[OriginalName("PresetNameIsEmpty")]
+	PresetNameIsEmpty = 1900477,
+	[OriginalName("MechaSkillNotMatch")]
+	MechaSkillNotMatch = 1900478,
+	[OriginalName("MechaDiyItemRemovedLogout")]
+	MechaDiyItemRemovedLogout = 1900480,
 	[OriginalName("ErrDoCommonRewardConfigError")]
 	ErrDoCommonRewardConfigError = 2000000,
 	[OriginalName("InstPlayNotSettle")]
@@ -8458,6 +8598,20 @@ public enum ErrorCode
 	DetailRecallInfoNotExist = 2600140,
 	[OriginalName("RecallDungeonIdNotExist")]
 	RecallDungeonIdNotExist = 2600141,
+	[OriginalName("HasExistFastJumpNode")]
+	HasExistFastJumpNode = 2600142,
+	[OriginalName("ErrTreeNotRunningStatus")]
+	ErrTreeNotRunningStatus = 2600143,
+	[OriginalName("ErrBtTypeNotSupport")]
+	ErrBtTypeNotSupport = 2600144,
+	[OriginalName("RecallBigWorldSceneNotExist")]
+	RecallBigWorldSceneNotExist = 2600145,
+	[OriginalName("IsNotRecallBigWorldInst")]
+	IsNotRecallBigWorldInst = 2600146,
+	[OriginalName("RecallInstConfigNotExist")]
+	RecallInstConfigNotExist = 2600147,
+	[OriginalName("ErrSavePlayerData")]
+	ErrSavePlayerData = 2600148,
 	[OriginalName("ErrorCodeIdCreateRuleChange2")]
 	IdCreateRuleChange2 = 2700001,
 	[OriginalName("RacingBetsActivityIdErr")]
@@ -9124,6 +9278,74 @@ public enum ErrorCode
 	RoverRoguePosNotFind = 2700332,
 	[OriginalName("RoverRogueChangeSameLoot")]
 	RoverRogueChangeSameLoot = 2700333,
+	[OriginalName("DiceGameCoreBadgeNotOwned")]
+	DiceGameCoreBadgeNotOwned = 2700334,
+	[OriginalName("DiceGameCoreBadgeMaxLevel")]
+	DiceGameCoreBadgeMaxLevel = 2700335,
+	[OriginalName("DiceGameCoreBadgeRankNotEnough")]
+	DiceGameCoreBadgeRankNotEnough = 2700336,
+	[OriginalName("DiceGameBpActivityNotOpen")]
+	DiceGameBpActivityNotOpen = 2700337,
+	[OriginalName("DiceGameBpRewardParamInvalid")]
+	DiceGameBpRewardParamInvalid = 2700338,
+	[OriginalName("DiceGameBpRewardRepeat")]
+	DiceGameBpRewardRepeat = 2700339,
+	[OriginalName("DiceGameBpLevelNotReach")]
+	DiceGameBpLevelNotReach = 2700340,
+	[OriginalName("DiceGameBpRewardHasTake")]
+	DiceGameBpRewardHasTake = 2700341,
+	[OriginalName("DiceGameBpNoReward")]
+	DiceGameBpNoReward = 2700342,
+	[OriginalName("DiceGameLoadoutParamInvalid")]
+	DiceGameLoadoutParamInvalid = 2700343,
+	[OriginalName("DiceGameLoadoutIndexInvalid")]
+	DiceGameLoadoutIndexInvalid = 2700344,
+	[OriginalName("DiceGameLoadoutFull")]
+	DiceGameLoadoutFull = 2700345,
+	[OriginalName("DiceGameLoadoutDiceCountInvalid")]
+	DiceGameLoadoutDiceCountInvalid = 2700346,
+	[OriginalName("DiceGameLoadoutDiceNotOwned")]
+	DiceGameLoadoutDiceNotOwned = 2700347,
+	[OriginalName("DiceGameLoadoutRedDiceOverLimit")]
+	DiceGameLoadoutRedDiceOverLimit = 2700348,
+	[OriginalName("DiceGameLoadoutBadgeOverSlot")]
+	DiceGameLoadoutBadgeOverSlot = 2700349,
+	[OriginalName("DiceGameLoadoutBadgeNotOwned")]
+	DiceGameLoadoutBadgeNotOwned = 2700350,
+	[OriginalName("DiceGameRankRewardParamInvalid")]
+	DiceGameRankRewardParamInvalid = 2700351,
+	[OriginalName("DiceGameRankLevelNotReach")]
+	DiceGameRankLevelNotReach = 2700352,
+	[OriginalName("DiceGameRankRewardHasTake")]
+	DiceGameRankRewardHasTake = 2700353,
+	[OriginalName("DiceGameRankNoReward")]
+	DiceGameRankNoReward = 2700354,
+	[OriginalName("DiceGameMatchIdMismatch")]
+	DiceGameMatchIdMismatch = 2700355,
+	[OriginalName("DiceGameMatchAlreadyOver")]
+	DiceGameMatchAlreadyOver = 2700356,
+	[OriginalName("DiceGameMatchNotSelfTurn")]
+	DiceGameMatchNotSelfTurn = 2700357,
+	[OriginalName("DiceGameMatchAlreadyRolled")]
+	DiceGameMatchAlreadyRolled = 2700358,
+	[OriginalName("DiceGameMatchNoTableDice")]
+	DiceGameMatchNoTableDice = 2700359,
+	[OriginalName("DiceGameMatchGrabDiceInvalid")]
+	DiceGameMatchGrabDiceInvalid = 2700360,
+	[OriginalName("DiceGameMatchGrabNotScoring")]
+	DiceGameMatchGrabNotScoring = 2700361,
+	[OriginalName("DiceGameMatchPlayerUnitMissing")]
+	DiceGameMatchPlayerUnitMissing = 2700362,
+	[OriginalName("DiceGameUnitIncIdRepeat")]
+	DiceGameUnitIncIdRepeat = 2700363,
+	[OriginalName("DiceGamePlanNameLenghtErr")]
+	DiceGamePlanNameLenghtErr = 2700364,
+	[OriginalName("DiceGameMatchInOtherInsErr")]
+	DiceGameMatchInOtherInsErr = 2700365,
+	[OriginalName("DiceGameBetAmountInvalid")]
+	DiceGameBetAmountInvalid = 2700366,
+	[OriginalName("DiceGameDailyWinMaxCountLimit")]
+	DiceGameDailyWinMaxCountLimit = 2700367,
 	[OriginalName("GateUdpPortNotExist")]
 	GateUdpPortNotExist = 2800000,
 	[OriginalName("GateKcpGetConvFail")]
@@ -9666,6 +9888,8 @@ public enum ErrorCode
 	ErrMotorParkourNotFound = 3000230,
 	[OriginalName("ErrTetrisLevelDropIdNotExist")]
 	ErrTetrisLevelDropIdNotExist = 3000231,
+	[OriginalName("ErrMainLineProgressFuncNotOpen")]
+	ErrMainLineProgressFuncNotOpen = 3000287,
 	[OriginalName("PhotoFightLevelNotFound")]
 	PhotoFightLevelNotFound = 3100000,
 	[OriginalName("PhotoFightActivityNotOpen")]
@@ -10464,6 +10688,18 @@ public enum ErrorCode
 	ErrHoldHandInvalidActionType = 3300024,
 	[OriginalName("ErrMultiPreconditionChainError")]
 	ErrMultiPreconditionChainError = 3300025,
+	[OriginalName("ErrFollowShooterConfigNotFound")]
+	ErrFollowShooterConfigNotFound = 3300026,
+	[OriginalName("ErrFollowShooterAbilityParamInvalid")]
+	ErrFollowShooterAbilityParamInvalid = 3300027,
+	[OriginalName("ErrFollowShooterAbilityTypeNotMatch")]
+	ErrFollowShooterAbilityTypeNotMatch = 3300028,
+	[OriginalName("ErrExploreSkillInteractGroupPendingLeave")]
+	ErrExploreSkillInteractGroupPendingLeave = 3300041,
+	[OriginalName("ErrExploreSkillInteractGroupNoPendingEnter")]
+	ErrExploreSkillInteractGroupNoPendingEnter = 3300042,
+	[OriginalName("ErrActionGroupNotFinished")]
+	ErrActionGroupNotFinished = 3300043,
 	[OriginalName("ErrBlackScreenIllegalSource")]
 	ErrBlackScreenIllegalSource = 3400000,
 	[OriginalName("ErrBeamReceiveEntityNotConfig")]
@@ -10503,5 +10739,145 @@ public enum ErrorCode
 	[OriginalName("ErrDollGrabNotPaused")]
 	ErrDollGrabNotPaused = 3400018,
 	[OriginalName("ErrDollMachineDropReward")]
-	ErrDollMachineDropReward = 3400019
+	ErrDollMachineDropReward = 3400019,
+	[OriginalName("ErrDartLevelConfigNotFound")]
+	ErrDartLevelConfigNotFound = 3400020,
+	[OriginalName("ErrDartLevelGroupConfigNotFound")]
+	ErrDartLevelGroupConfigNotFound = 3400021,
+	[OriginalName("ErrDartLevelPreLevelNotFinish")]
+	ErrDartLevelPreLevelNotFinish = 3400022,
+	[OriginalName("ErrDartLevelRewardFail")]
+	ErrDartLevelRewardFail = 3400023,
+	[OriginalName("ErrDartLevelAlreadyFinish")]
+	ErrDartLevelAlreadyFinish = 3400024,
+	[OriginalName("ErrDartItemConfigNotFound")]
+	ErrDartItemConfigNotFound = 3400025,
+	[OriginalName("ErrMechaAlreadyExist")]
+	ErrMechaAlreadyExist = 3500000,
+	[OriginalName("ErrMechaConfig")]
+	ErrMechaConfig = 3500001,
+	[OriginalName("ErrMechaFuncNotOpen")]
+	ErrMechaFuncNotOpen = 3500002,
+	[OriginalName("ErrMechaCanNotBeDriver")]
+	ErrMechaCanNotBeDriver = 3500003,
+	[OriginalName("ErrMechaInvalidDriverId")]
+	ErrMechaInvalidDriverId = 3500004,
+	[OriginalName("ErrMechaInvalidDriverEntity")]
+	ErrMechaInvalidDriverEntity = 3500005,
+	[OriginalName("ErrInvalidMecha")]
+	ErrInvalidMecha = 3500006,
+	[OriginalName("ErrDuplicateMecha")]
+	ErrDuplicateMecha = 3500007,
+	[OriginalName("ErrMechaArea")]
+	ErrMechaArea = 3500008,
+	[OriginalName("ErrLimitResourceCheck")]
+	ErrLimitResourceCheck = 3500009,
+	[OriginalName("ErrLimitResourceNotEnough")]
+	ErrLimitResourceNotEnough = 3500010,
+	[OriginalName("ErrLimitResourceTaken")]
+	ErrLimitResourceTaken = 3500011,
+	[OriginalName("ErrHardBattleAlreadyInState")]
+	ErrHardBattleAlreadyInState = 3500012,
+	[OriginalName("ErrLimitResourceNotMatch")]
+	ErrLimitResourceNotMatch = 3500013,
+	[OriginalName("ErrLimitResourceAlreadyActivated")]
+	ErrLimitResourceAlreadyActivated = 3500014,
+	[OriginalName("MechaSyncActivityNotOpen")]
+	MechaSyncActivityNotOpen = 3600000,
+	[OriginalName("MechaSyncLevelNotOpen")]
+	MechaSyncLevelNotOpen = 3600001,
+	[OriginalName("MechaSyncPreLevelNotPassed")]
+	MechaSyncPreLevelNotPassed = 3600002,
+	[OriginalName("MechaSyncActivityIdMismatch")]
+	MechaSyncActivityIdMismatch = 3600003,
+	[OriginalName("MechaSyncTaskConfigNotFound")]
+	MechaSyncTaskConfigNotFound = 3600004,
+	[OriginalName("MechaSyncRewardInvalidInput")]
+	MechaSyncRewardInvalidInput = 3600005,
+	[OriginalName("MechaSyncTaskNotFinished")]
+	MechaSyncTaskNotFinished = 3600006,
+	[OriginalName("MechaSyncTaskAlreadyRewarded")]
+	MechaSyncTaskAlreadyRewarded = 3600007,
+	[OriginalName("MechaSyncRewardTaskDuplicated")]
+	MechaSyncRewardTaskDuplicated = 3600008,
+	[OriginalName("ErrGeoGuessLevelNotExist")]
+	ErrGeoGuessLevelNotExist = 3700000,
+	[OriginalName("ErrGeoGuessLevelNotOpen")]
+	ErrGeoGuessLevelNotOpen = 3700001,
+	[OriginalName("ErrGeoGuessLevelPreConditionNotMet")]
+	ErrGeoGuessLevelPreConditionNotMet = 3700002,
+	[OriginalName("ErrGeoGuessLevelAlreadyFullScore")]
+	ErrGeoGuessLevelAlreadyFullScore = 3700003,
+	[OriginalName("ErrGeoGuessCoordinateInvalid")]
+	ErrGeoGuessCoordinateInvalid = 3700004,
+	[OriginalName("ErrGeoGuessHintStageInvalid")]
+	ErrGeoGuessHintStageInvalid = 3700005,
+	[OriginalName("ErrGeoGuessHintNotUnlocked")]
+	ErrGeoGuessHintNotUnlocked = 3700006,
+	[OriginalName("ErrGeoGuessHintAlreadyUsed")]
+	ErrGeoGuessHintAlreadyUsed = 3700007,
+	[OriginalName("ErrGeoGuessPhotoNotCompleted")]
+	ErrGeoGuessPhotoNotCompleted = 3700008,
+	[OriginalName("ErrGeoGuessRewarded")]
+	ErrGeoGuessRewarded = 3700009,
+	[OriginalName("ErrGeoGuessRewardFailed")]
+	ErrGeoGuessRewardFailed = 3700010,
+	[OriginalName("ErrGeoGuessNoRewardToTake")]
+	ErrGeoGuessNoRewardToTake = 3700011,
+	[OriginalName("ErrGeoGuessConfigInvalid")]
+	ErrGeoGuessConfigInvalid = 3700012,
+	[OriginalName("ErrGeographLevelNotExist")]
+	ErrGeographLevelNotExist = 3700013,
+	[OriginalName("ErrGeographLevelNotOpen")]
+	ErrGeographLevelNotOpen = 3700014,
+	[OriginalName("ErrGeographLevelPreConditionNotMet")]
+	ErrGeographLevelPreConditionNotMet = 3700015,
+	[OriginalName("ErrGeographLevelAlreadyFullScore")]
+	ErrGeographLevelAlreadyFullScore = 3700016,
+	[OriginalName("ErrGeographCoordinateInvalid")]
+	ErrGeographCoordinateInvalid = 3700017,
+	[OriginalName("ErrGeographHintStageInvalid")]
+	ErrGeographHintStageInvalid = 3700018,
+	[OriginalName("ErrGeographHintNotUnlocked")]
+	ErrGeographHintNotUnlocked = 3700019,
+	[OriginalName("ErrGeographHintAlreadyUsed")]
+	ErrGeographHintAlreadyUsed = 3700020,
+	[OriginalName("ErrGeographPhotoNotCompleted")]
+	ErrGeographPhotoNotCompleted = 3700021,
+	[OriginalName("ErrGeographRewarded")]
+	ErrGeographRewarded = 3700022,
+	[OriginalName("ErrGeographRewardFailed")]
+	ErrGeographRewardFailed = 3700023,
+	[OriginalName("ErrGeographNoRewardToTake")]
+	ErrGeographNoRewardToTake = 3700024,
+	[OriginalName("ErrGeographConfigInvalid")]
+	ErrGeographConfigInvalid = 3700025,
+	[OriginalName("ErrMainlineRewardActivityInvalid")]
+	ErrMainlineRewardActivityInvalid = 3700026,
+	[OriginalName("ErrMainlineRewardDataNotFound")]
+	ErrMainlineRewardDataNotFound = 3700027,
+	[OriginalName("ErrMainlineRewardParamCount")]
+	ErrMainlineRewardParamCount = 3700028,
+	[OriginalName("ErrMainlineRewardParamRepeated")]
+	ErrMainlineRewardParamRepeated = 3700029,
+	[OriginalName("ErrMainlineRewardNotInActivity")]
+	ErrMainlineRewardNotInActivity = 3700030,
+	[OriginalName("ErrMainlineRewardAlreadyTaken")]
+	ErrMainlineRewardAlreadyTaken = 3700031,
+	[OriginalName("ErrMainlineRewardNotFinished")]
+	ErrMainlineRewardNotFinished = 3700032,
+	[OriginalName("ErrMainlineRewardDropFailed")]
+	ErrMainlineRewardDropFailed = 3700033,
+	[OriginalName("ErrGeographRoundOperationInvalid")]
+	ErrGeographRoundOperationInvalid = 3700034,
+	[OriginalName("ErrGeographRoundOperationIdInvalid")]
+	ErrGeographRoundOperationIdInvalid = 3700035,
+	[OriginalName("ErrGeographRoundNotFullScore")]
+	ErrGeographRoundNotFullScore = 3700036,
+	[OriginalName("ErrGeographRoundNotExist")]
+	ErrGeographRoundNotExist = 3700037,
+	[OriginalName("ErrGeographRoundTraceMismatch")]
+	ErrGeographRoundTraceMismatch = 3700038,
+	[OriginalName("ErrGeographRoundGuessLimit")]
+	ErrGeographRoundGuessLimit = 3700039
 }

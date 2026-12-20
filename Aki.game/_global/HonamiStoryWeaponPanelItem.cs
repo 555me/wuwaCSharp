@@ -10,7 +10,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class HonamiStoryWeaponPanelItem : UiPanelBase, IGridProxy<EHonamiStoryWeaponType>
+public class HonamiStoryWeaponPanelItem : UiPanelBase, IGridProxy<EHonamiStoryWeaponType>, IGridProxy
 {
 	private enum EHonamiStoryWeaponPanelItemComponent
 	{
@@ -178,7 +178,7 @@ public class HonamiStoryWeaponPanelItem : UiPanelBase, IGridProxy<EHonamiStoryWe
 
 	public readonly List<HonamiStoryWeaponToggleItem> WeaponToggleList = new List<HonamiStoryWeaponToggleItem>();
 
-	public IScrollViewDelegate<IGridProxy<EHonamiStoryWeaponType>, EHonamiStoryWeaponType>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

@@ -11,11 +11,11 @@ public sealed class MaterialNotify : IMessage<MaterialNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MaterialInfoFieldNumber = 2;
+	public const int MaterialInfoFieldNumber = 3;
 
 	private MaterialInfo materialInfo_;
 
-	public const int CombatCommonFieldNumber = 14;
+	public const int CombatCommonFieldNumber = 10;
 
 	private CombatCommon combatCommon_;
 
@@ -153,12 +153,12 @@ public sealed class MaterialNotify : IMessage<MaterialNotify>, IMessage, IEquata
 	{
 		if (materialInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)MaterialInfo);
 		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (_unknownFields != null)
@@ -233,14 +233,14 @@ public sealed class MaterialNotify : IMessage<MaterialNotify>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 26u:
 				if (materialInfo_ == null)
 				{
 					MaterialInfo = new MaterialInfo();
 				}
 				input.ReadMessage((IMessage)(object)MaterialInfo);
 				break;
-			case 114u:
+			case 82u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();

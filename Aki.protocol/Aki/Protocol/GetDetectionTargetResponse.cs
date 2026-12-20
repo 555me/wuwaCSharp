@@ -13,15 +13,15 @@ public sealed class GetDetectionTargetResponse : IMessage<GetDetectionTargetResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 2;
+	public const int CodeFieldNumber = 3;
 
 	private ErrorCode code_;
 
-	public const int DetectionIdFieldNumber = 4;
+	public const int DetectionIdFieldNumber = 15;
 
 	private int detectionId_;
 
-	public const int TypeFieldNumber = 1;
+	public const int TypeFieldNumber = 14;
 
 	private DetectionType type_;
 
@@ -196,22 +196,22 @@ public sealed class GetDetectionTargetResponse : IMessage<GetDetectionTargetResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Type != DetectionType.NormalMonster)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)Type);
-		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)Code);
+		}
+		detectionTargetDatas_.WriteTo(ref output, _repeated_detectionTargetDatas_codec);
+		if (Type != DetectionType.NormalMonster)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)Type);
 		}
 		if (DetectionId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(DetectionId);
 		}
-		detectionTargetDatas_.WriteTo(ref output, _repeated_detectionTargetDatas_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class GetDetectionTargetResponse : IMessage<GetDetectionTargetResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Type = (DetectionType)input.ReadEnum();
-				break;
-			case 16u:
+			case 24u:
 				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 32u:
-				DetectionId = input.ReadInt32();
 				break;
 			case 50u:
 				detectionTargetDatas_.AddEntriesFrom(ref input, _repeated_detectionTargetDatas_codec);
+				break;
+			case 112u:
+				Type = (DetectionType)input.ReadEnum();
+				break;
+			case 120u:
+				DetectionId = input.ReadInt32();
 				break;
 			}
 		}

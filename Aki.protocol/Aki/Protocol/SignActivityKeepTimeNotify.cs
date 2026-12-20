@@ -11,11 +11,11 @@ public sealed class SignActivityKeepTimeNotify : IMessage<SignActivityKeepTimeNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 1;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
-	public const int KeepTimeFieldNumber = 11;
+	public const int KeepTimeFieldNumber = 4;
 
 	private long keepTime_;
 
@@ -153,12 +153,12 @@ public sealed class SignActivityKeepTimeNotify : IMessage<SignActivityKeepTimeNo
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
 		if (KeepTime != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(KeepTime);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SignActivityKeepTimeNotify : IMessage<SignActivityKeepTimeNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 88u:
+			case 32u:
 				KeepTime = input.ReadInt64();
 				break;
 			}

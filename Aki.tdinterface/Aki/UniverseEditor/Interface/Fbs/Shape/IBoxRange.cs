@@ -61,11 +61,6 @@ public struct IBoxRange : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBoxRange GetRootAsIBoxRange(ByteBuffer _bb)
 	{
 		return GetRootAsIBoxRange(_bb, default);
@@ -87,98 +82,5 @@ public struct IBoxRange : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBoxRange> CreateIBoxRange(FlatBufferBuilder builder, ERangeType Type = ERangeType.CircleRange, Offset<IVectorInfo> PosOffset = default(Offset<IVectorInfo>), Offset<IVectorInfo> SizeOffset = default(Offset<IVectorInfo>), Offset<IVectorInfo> RotatorOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddRotator(builder, RotatorOffset);
-		AddSize(builder, SizeOffset);
-		AddPos(builder, PosOffset);
-		AddType(builder, Type);
-		return EndIBoxRange(builder);
-	}
-
-	public static void StartIBoxRange(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERangeType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPos(FlatBufferBuilder builder, Offset<IVectorInfo> posOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, posOffset.Value, 0);
-	}
-
-	public static void AddSize(FlatBufferBuilder builder, Offset<IVectorInfo> sizeOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, sizeOffset.Value, 0);
-	}
-
-	public static void AddRotator(FlatBufferBuilder builder, Offset<IVectorInfo> rotatorOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, rotatorOffset.Value, 0);
-	}
-
-	public static Offset<IBoxRange> EndIBoxRange(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBoxRange>(builder.EndTable());
-	}
-
-	public IBoxRangeT UnPack()
-	{
-		IBoxRangeT boxRangeT = new IBoxRangeT();
-		UnPackTo(boxRangeT);
-		return boxRangeT;
-	}
-
-	public void UnPackTo(IBoxRangeT _o)
-	{
-		_o.Type = Type;
-		_o.Pos = (Pos.HasValue ? Pos.Value.UnPack() : null);
-		_o.Size = (Size.HasValue ? Size.Value.UnPack() : null);
-		_o.Rotator = (Rotator.HasValue ? Rotator.Value.UnPack() : null);
-	}
-
-	public static Offset<IBoxRange> Pack(FlatBufferBuilder builder, IBoxRangeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> posOffset = ((_o.Pos == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Pos));
-		Offset<IVectorInfo> sizeOffset = ((_o.Size == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Size));
-		Offset<IVectorInfo> rotatorOffset = ((_o.Rotator == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Rotator));
-		return CreateIBoxRange(builder, _o.Type, posOffset, sizeOffset, rotatorOffset);
 	}
 }

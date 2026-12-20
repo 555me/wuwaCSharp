@@ -34,11 +34,6 @@ public struct IShowcaseDeliveryReward : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IShowcaseDeliveryReward GetRootAsIShowcaseDeliveryReward(ByteBuffer _bb)
 	{
 		return GetRootAsIShowcaseDeliveryReward(_bb, default);
@@ -60,60 +55,5 @@ public struct IShowcaseDeliveryReward : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IShowcaseDeliveryReward> CreateIShowcaseDeliveryReward(FlatBufferBuilder builder, int AchievedDollCount = 0, int DropId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDropId(builder, DropId);
-		AddAchievedDollCount(builder, AchievedDollCount);
-		return EndIShowcaseDeliveryReward(builder);
-	}
-
-	public static void StartIShowcaseDeliveryReward(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddAchievedDollCount(FlatBufferBuilder builder, int achievedDollCount)
-	{
-		builder.AddInt(0, achievedDollCount, 0);
-	}
-
-	public static void AddDropId(FlatBufferBuilder builder, int dropId)
-	{
-		builder.AddInt(1, dropId, 0);
-	}
-
-	public static Offset<IShowcaseDeliveryReward> EndIShowcaseDeliveryReward(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IShowcaseDeliveryReward>(builder.EndTable());
-	}
-
-	public IShowcaseDeliveryRewardT UnPack()
-	{
-		IShowcaseDeliveryRewardT showcaseDeliveryRewardT = new IShowcaseDeliveryRewardT();
-		UnPackTo(showcaseDeliveryRewardT);
-		return showcaseDeliveryRewardT;
-	}
-
-	public void UnPackTo(IShowcaseDeliveryRewardT _o)
-	{
-		_o.AchievedDollCount = AchievedDollCount;
-		_o.DropId = DropId;
-	}
-
-	public static Offset<IShowcaseDeliveryReward> Pack(FlatBufferBuilder builder, IShowcaseDeliveryRewardT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIShowcaseDeliveryReward(builder, _o.AchievedDollCount, _o.DropId);
 	}
 }

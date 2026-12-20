@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -557,7 +558,7 @@ public class PawnHeadInfoComponent : EntityComponent, INpcIconFunction
 
 	private bool IsShowNameOnHead;
 
-	private bool ShowHeadInfo = true;
+	private readonly HashSet<EHeadInfoHiddenReason> HeadInfoHiddenReasons = new HashSet<EHeadInfoHiddenReason>();
 
 	private float TickTime;
 
@@ -645,7 +646,7 @@ public class PawnHeadInfoComponent : EntityComponent, INpcIconFunction
 			return;
 		}
 		string text = component?.GetEntityTidName();
-		if (!string.IsNullOrEmpty(text) && PublicUtil.Instance.GetConfigTextByKey(text) != "")
+		if (IsShowNameOnHead && !string.IsNullOrEmpty(text) && PublicUtil.Instance.GetConfigTextByKey(text) != "")
 		{
 			int num = Math.Max(NpcIconConfig.Instance.GetNpcIconHeadInfoLimitMaxDistance(), 3000);
 			int num2 = num + 500;
@@ -1125,7 +1126,7 @@ public class PawnHeadInfoComponent : EntityComponent, INpcIconFunction
 			buffer[1] = ("RootLocation", outVec);
 			buffer[2] = ("ActorLocation", baseCharacterComponent.ActorLocationProxy);
 			buffer[3] = ("MeshLocation", val);
-			instance.Info((ELogModule)170, (ELogAuthor)51, "获取根头顶组件位置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)173, (ELogAuthor)51, "获取根头顶组件位置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -1190,7 +1191,7 @@ public class PawnHeadInfoComponent : EntityComponent, INpcIconFunction
 
 	public bool CanShowHeadItem()
 	{
-		if (!ShowHeadInfo)
+		if (HeadInfoHiddenReasons.Count > 0)
 		{
 			return false;
 		}
@@ -1239,11 +1240,15 @@ public class PawnHeadInfoComponent : EntityComponent, INpcIconFunction
 		return IconComponent?.GetRootItemState() ?? false;
 	}
 
-	public void EnableHeadInfo(bool enable)
+	public void EnableHeadInfo(bool enable, EHeadInfoHiddenReason reason)
 	{
-		if (ShowHeadInfo != enable)
+		if (enable)
 		{
-			ShowHeadInfo = enable;
+			HeadInfoHiddenReasons.Remove(reason);
+		}
+		else
+		{
+			HeadInfoHiddenReasons.Add(reason);
 		}
 	}
 
@@ -1391,7 +1396,10 @@ public class PawnHeadInfoComponent : EntityComponent, INpcIconFunction
 		IsHeadNameInUse = pawnHeadInfoComponent.IsHeadNameInUse;
 		IsPlayerInfoInUse = pawnHeadInfoComponent.IsPlayerInfoInUse;
 		IsShowNameOnHead = pawnHeadInfoComponent.IsShowNameOnHead;
-		ShowHeadInfo = pawnHeadInfoComponent.ShowHeadInfo;
+		if (pawnHeadInfoComponent.HeadInfoHiddenReasons != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<EHeadInfoHiddenReason>(HeadInfoHiddenReasons), "HeadInfoHiddenReasons"))
+		{
+			return false;
+		}
 		TickTime = pawnHeadInfoComponent.TickTime;
 		IsNeedTickCheckQuestIcon = pawnHeadInfoComponent.IsNeedTickCheckQuestIcon;
 		PendingInteractionSpotVisible = pawnHeadInfoComponent.PendingInteractionSpotVisible;

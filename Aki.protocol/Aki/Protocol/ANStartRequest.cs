@@ -11,11 +11,11 @@ public sealed class ANStartRequest : IMessage<ANStartRequest>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 13;
+	public const int SkillIdFieldNumber = 8;
 
 	private long skillId_;
 
-	public const int MontageIndexFieldNumber = 5;
+	public const int MontageIndexFieldNumber = 15;
 
 	private int montageIndex_;
 
@@ -178,20 +178,20 @@ public sealed class ANStartRequest : IMessage<ANStartRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (MontageIndex != 0)
+		if (SkillId != 0L)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(MontageIndex);
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(SkillId);
 		}
 		if (AnIndex != 0)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteInt32(AnIndex);
 		}
-		if (SkillId != 0L)
+		if (MontageIndex != 0)
 		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt64(SkillId);
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(MontageIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ANStartRequest : IMessage<ANStartRequest>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				MontageIndex = input.ReadInt32();
+			case 64u:
+				SkillId = input.ReadInt64();
 				break;
 			case 80u:
 				AnIndex = input.ReadInt32();
 				break;
-			case 104u:
-				SkillId = input.ReadInt64();
+			case 120u:
+				MontageIndex = input.ReadInt32();
 				break;
 			}
 		}

@@ -77,19 +77,19 @@ public class FollowUtils
 		Entity val = EntitySystem.Instance.Get(ownerEntityId);
 		if (val == null || !((ObjectBase)val).Valid)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[Chair] 无法找到施法者实体", new ReadOnlySpan<(string, object)>(("ownerEntityId", (object)ownerEntityId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[Chair] 无法找到施法者实体", new ReadOnlySpan<(string, object)>(("ownerEntityId", (object)ownerEntityId)));
 			return false;
 		}
 		int num = val.GetComponent<CreatureDataComponent>()?.GetPlayerId() ?? 0;
 		if (num == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[Chair] 施法者无有效PlayerId", new ReadOnlySpan<(string, object)>(("ownerEntityId", (object)ownerEntityId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[Chair] 施法者无有效PlayerId", new ReadOnlySpan<(string, object)>(("ownerEntityId", (object)ownerEntityId)));
 			return false;
 		}
 		IPlayerFollowerChairHandler playerFollowHandler = GetPlayerFollowHandler<IPlayerFollowerChairHandler>(num);
 		if (playerFollowHandler == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[Chair] 找不到ChairHandler", new ReadOnlySpan<(string, object)>(("PlayerId", (object)num)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[Chair] 找不到ChairHandler", new ReadOnlySpan<(string, object)>(("PlayerId", (object)num)));
 			return false;
 		}
 		playerFollowHandler.SummonChair();
@@ -152,5 +152,15 @@ public class FollowUtils
 			return (Entity?)(object)worldEntity;
 		}
 		return null;
+	}
+
+	public static EntityHandle? GetPlayerFollowMecha(int playerId)
+	{
+		long? num = GetPlayerFollowHandler<IPlayerFollowerMechaHandler>(playerId)?.GetPlayerFollowMecha();
+		if (!num.HasValue || num.Value == 0L)
+		{
+			return null;
+		}
+		return CreatureModel.Instance.GetEntity(num.Value);
 	}
 }

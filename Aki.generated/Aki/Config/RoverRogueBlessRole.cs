@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RoverRogueBlessRole : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? BlessRoleWeightChangeCache;
+	private Dictionary<int, int>? BlessRoleWeightChangeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -489,13 +488,7 @@ public struct RoverRogueBlessRole : IFlatbufferObject
 	{
 		if (BlessRoleWeightChangeCache == null)
 		{
-			BlessRoleWeightChangeCache = BlessRoleWeightChangeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BlessRoleWeightChangeCache = BlessRoleWeightChangeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetBlessRoleWeightChangeFrozenDict()
-	{
-		EnsureBlessRoleWeightChangeCacheIfNeeded();
-		return BlessRoleWeightChangeCache;
 	}
 }

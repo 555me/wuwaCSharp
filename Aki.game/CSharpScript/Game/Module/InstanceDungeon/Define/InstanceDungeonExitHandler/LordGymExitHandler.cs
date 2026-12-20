@@ -65,7 +65,7 @@ public class LordGymExitHandler : InstanceDungeonExitHandlerBase
 					LordEntranceSetId = difficultyViewInfo.Value.EntranceSetId,
 					LordEntranceId = curLordGymEntranceId,
 					IsPlaySpecialSequence = true,
-					DefaultLordId = LordGymModel.Instance.CurrentChallengeLordGymId
+					DefaultLordId = LordGymModel.Instance.EntryChallengeId
 				};
 				UiManager.Instance.OpenView(difficultyViewInfo.Value.ViewName, param);
 			}
@@ -96,16 +96,25 @@ public class LordGymExitHandler : InstanceDungeonExitHandlerBase
 				ViewName = EUiViewName.LordGymThird5DifficultySelectView,
 				EntranceSetId = 200104
 			}, 
+			ELordGymVersion.Fourth => new LordGymDifficultyViewInfo
+			{
+				ViewName = EUiViewName.LordGymFourthDifficultySelectView,
+				EntranceSetId = 200106
+			}, 
 			_ => null, 
 		};
 	}
 
 	private int GetCurLordGymEntranceId()
 	{
-		int currentChallengeLordGymId = LordGymModel.Instance.CurrentChallengeLordGymId;
-		if (currentChallengeLordGymId > 0)
+		int num = LordGymModel.Instance.EntryChallengeId;
+		if (num <= 0)
 		{
-			int entranceIdByLordId = LordGymModel.Instance.GetEntranceIdByLordId(currentChallengeLordGymId);
+			num = LordGymModel.Instance.CurrentChallengeLordGymId;
+		}
+		if (num > 0)
+		{
+			int entranceIdByLordId = LordGymModel.Instance.GetEntranceIdByLordId(num);
 			if (entranceIdByLordId > 0)
 			{
 				return entranceIdByLordId;
@@ -119,6 +128,7 @@ public class LordGymExitHandler : InstanceDungeonExitHandlerBase
 		return GetCurLordGymVersion() switch
 		{
 			ELordGymVersion.Third5 => EConfirmBoxConfigId.LordGymThird5ExitConfirm, 
+			ELordGymVersion.Fourth => EConfirmBoxConfigId.LordGymFourthExitConfirm, 
 			ELordGymVersion.Third => EConfirmBoxConfigId.LordGymExitConfirm, 
 			ELordGymVersion.First => EConfirmBoxConfigId.GuideLordGymExitDungeonConfirm, 
 			ELordGymVersion.Second => EConfirmBoxConfigId.GuideLordGymExitDungeonConfirm, 
@@ -128,14 +138,18 @@ public class LordGymExitHandler : InstanceDungeonExitHandlerBase
 
 	private ELordGymVersion? GetCurLordGymVersion()
 	{
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		int currentChallengeLordGymId = LordGymModel.Instance.CurrentChallengeLordGymId;
-		if (currentChallengeLordGymId <= 0)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		int num = LordGymModel.Instance.EntryChallengeId;
+		if (num <= 0)
+		{
+			num = LordGymModel.Instance.CurrentChallengeLordGymId;
+		}
+		if (num <= 0)
 		{
 			return null;
 		}
-		Nullable lordGymConfig = LordGymConfig.Instance.GetLordGymConfig(currentChallengeLordGymId);
+		Nullable lordGymConfig = LordGymConfig.Instance.GetLordGymConfig(num);
 		if (!lordGymConfig.HasValue)
 		{
 			return null;

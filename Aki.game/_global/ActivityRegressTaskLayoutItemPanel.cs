@@ -7,7 +7,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class ActivityRegressTaskLayoutItemPanel : UiPanelBase, IGridProxy<ActivityRegressTaskScoreRewardGridData>
+public class ActivityRegressTaskLayoutItemPanel : UiPanelBase, IGridProxy<ActivityRegressTaskScoreRewardGridData>, IGridProxy
 {
 	private class EComponents
 	{
@@ -38,7 +38,7 @@ public class ActivityRegressTaskLayoutItemPanel : UiPanelBase, IGridProxy<Activi
 
 	private SmallItemGrid? ItemGridB;
 
-	public IScrollViewDelegate<IGridProxy<ActivityRegressTaskScoreRewardGridData>, ActivityRegressTaskScoreRewardGridData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

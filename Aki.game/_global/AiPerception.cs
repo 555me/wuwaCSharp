@@ -172,7 +172,7 @@ public class AiPerception : IAiPerception
 		aiSense = aiSenseObject.AiSense;
 		reference = ("AiSenseObject", aiSense.Id);
 		buffer[2] = ("enable", enable);
-		instance.Info((ELogModule)95, (ELogAuthor)6, "EnableAiSense", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)97, (ELogAuthor)6, "EnableAiSense", (ReadOnlySpan<(string, object)>)buffer);
 		if (enable)
 		{
 			if (aiSenseObject.WithAngleHorizontal)
@@ -424,7 +424,7 @@ public class AiPerception : IAiPerception
 				ref(string, object) reference = ref buffer[1];
 				aiSense = item.AiSense;
 				reference = ("CantBeBlock", aiSense.CantBeBlock);
-				instance.Info((ELogModule)95, (ELogAuthor)6, "Mingzhongzhigui Ai InArea", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)97, (ELogAuthor)6, "Mingzhongzhigui Ai InArea", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			aiSense = item.AiSense;
 			if (!aiSense.CantBeBlock)
@@ -450,7 +450,7 @@ public class AiPerception : IAiPerception
 							_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 							buffer2[0] = ("actor", hitResult.Actors.Get(0).Get());
 							buffer2[1] = ("Comp", hitResult.Components.Get(0).Get());
-							instance2.Info((ELogModule)95, (ELogAuthor)6, "Mingzhongzhigui Ai Hit", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Info((ELogModule)97, (ELogAuthor)6, "Mingzhongzhigui Ai Hit", (ReadOnlySpan<(string, object)>)buffer2);
 						}
 						HashSet<int> tmpCheckedTraceType2 = TmpCheckedTraceType;
 						aiSense = item.AiSense;

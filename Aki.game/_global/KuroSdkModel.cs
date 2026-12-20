@@ -733,7 +733,7 @@ public class KuroSdkModel : ModelBase
 	public void OnSdkFocusChange(bool sdkGetFocusState)
 	{
 		SdkGetFocusState = sdkGetFocusState;
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "OnSdkFocusChange", new ReadOnlySpan<(string, object)>(("state", (object)sdkGetFocusState)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "OnSdkFocusChange", new ReadOnlySpan<(string, object)>(("state", (object)sdkGetFocusState)));
 		if (SdkGetFocusState)
 		{
 			UiNavigationGlobalData.AddBlockListenerFocusTag("SdkFocus");

@@ -11,11 +11,11 @@ public sealed class RacingBetMatchRequest : IMessage<RacingBetMatchRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 11;
+	public const int LegMatchIdFieldNumber = 4;
 
 	private int legMatchId_;
 
@@ -151,15 +151,15 @@ public sealed class RacingBetMatchRequest : IMessage<RacingBetMatchRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ActivityId);
-		}
 		if (LegMatchId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(LegMatchId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RacingBetMatchRequest : IMessage<RacingBetMatchRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 88u:
+			case 32u:
 				LegMatchId = input.ReadInt32();
+				break;
+			case 48u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

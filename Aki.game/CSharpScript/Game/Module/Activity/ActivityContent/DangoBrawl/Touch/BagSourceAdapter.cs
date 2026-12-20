@@ -114,7 +114,7 @@ public class BagSourceAdapter : IDragSourceAdapter
 								}
 								goto IL_01a6;
 							}
-							Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[协议闸门] 拦截落定 uid={visual.SourceUid} source=Bag target={target.Kind}（上一发背包操作未回包）", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[协议闸门] 拦截落定 uid={visual.SourceUid} source=Bag target={target.Kind}（上一发背包操作未回包）", default(ReadOnlySpan<(string, object)>));
 							result = false;
 						}
 					}
@@ -262,7 +262,7 @@ public class BagSourceAdapter : IDragSourceAdapter
 						}
 						goto IL_0166;
 					}
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[协议闸门] 拦截落定 uid={visual.SourceUid} source=Bag target=BestEffort（上一发背包操作未回包）", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[协议闸门] 拦截落定 uid={visual.SourceUid} source=Bag target=BestEffort（上一发背包操作未回包）", default(ReadOnlySpan<(string, object)>));
 					result = (false, _003CbenchedFollowers_003E5__2);
 				}
 				goto end_IL_000e;
@@ -453,14 +453,14 @@ public class BagSourceAdapter : IDragSourceAdapter
 									}
 									if (bestEffort)
 									{
-										Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[CommitToBagCore] follower uid={dangoBrawlBackpackItemData2.MyUid} 落定失败入席 new=[{item.RowIndex},{item.ColIndex}]r{(int)item2} cells={DescribeFollowerCells(bagpackData, item, dangoBrawlBackpackItemData2.MyPanelPosList)}", default(ReadOnlySpan<(string, object)>));
+										Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[CommitToBagCore] follower uid={dangoBrawlBackpackItemData2.MyUid} 落定失败入席 new=[{item.RowIndex},{item.ColIndex}]r{(int)item2} cells={DescribeFollowerCells(bagpackData, item, dangoBrawlBackpackItemData2.MyPanelPosList)}", default(ReadOnlySpan<(string, object)>));
 										dangoBrawlBackpackItemData2.MyLeftTopPos = array[num4 + 1].Pos;
 										bagSourceAdapter.MoveToBenchDataAndEmit(dangoBrawlBackpackItemData2);
 										list2.Add(MakeToBenchOp(dangoBrawlBackpackItemData2.MyUid));
 										benchedOut?.Add(dangoBrawlBackpackItemData2);
 										goto IL_06bf;
 									}
-									Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[CommitToBagCore] follower uid={dangoBrawlBackpackItemData2.MyUid} AddItemData 失败 new=[{item.RowIndex},{item.ColIndex}]r{(int)item2} cells={DescribeFollowerCells(bagpackData, item, dangoBrawlBackpackItemData2.MyPanelPosList)}，全量回滚", default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[CommitToBagCore] follower uid={dangoBrawlBackpackItemData2.MyUid} AddItemData 失败 new=[{item.RowIndex},{item.ColIndex}]r{(int)item2} cells={DescribeFollowerCells(bagpackData, item, dangoBrawlBackpackItemData2.MyPanelPosList)}，全量回滚", default(ReadOnlySpan<(string, object)>));
 									RollbackCtrl.RestoreSnapshot(snapshot);
 									result = false;
 									goto end_IL_000e;
@@ -469,7 +469,7 @@ public class BagSourceAdapter : IDragSourceAdapter
 								}
 								goto IL_0788;
 							}
-							Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[CommitToBagCore] 主体 uid={visual.SourceUid} AddItemData 失败被回退 target=[{target.Bag.Value.LeftTopPos.RowIndex},{target.Bag.Value.LeftTopPos.ColIndex}]r{(int)target.Bag.Value.Rotate} type={this.item.MyTemplateType} cells={DescribeFollowerCells(bagpackData, target.Bag.Value.LeftTopPos, this.item.MyPanelPosList)} → 全量回滚", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[CommitToBagCore] 主体 uid={visual.SourceUid} AddItemData 失败被回退 target=[{target.Bag.Value.LeftTopPos.RowIndex},{target.Bag.Value.LeftTopPos.ColIndex}]r{(int)target.Bag.Value.Rotate} type={this.item.MyTemplateType} cells={DescribeFollowerCells(bagpackData, target.Bag.Value.LeftTopPos, this.item.MyPanelPosList)} → 全量回滚", default(ReadOnlySpan<(string, object)>));
 							RollbackCtrl.RestoreSnapshot(snapshot);
 							result = false;
 						}
@@ -481,7 +481,7 @@ public class BagSourceAdapter : IDragSourceAdapter
 				if (!result2)
 				{
 					RollbackCtrl.RestoreToServerAnchor(CollectInvolvedUids(visual, _003CfollowerItems_003E5__2));
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[CommitToBagCore] 主体 uid={visual.SourceUid} 本地已落定但服务端拒绝(RPC 失败)，已回滚至服务器锚点 target=[{target.Bag.Value.LeftTopPos.RowIndex},{target.Bag.Value.LeftTopPos.ColIndex}]r{(int)target.Bag.Value.Rotate}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[CommitToBagCore] 主体 uid={visual.SourceUid} 本地已落定但服务端拒绝(RPC 失败)，已回滚至服务器锚点 target=[{target.Bag.Value.LeftTopPos.RowIndex},{target.Bag.Value.LeftTopPos.ColIndex}]r{(int)target.Bag.Value.Rotate}", default(ReadOnlySpan<(string, object)>));
 				}
 				result = result2;
 				end_IL_000e:;
@@ -613,7 +613,7 @@ public class BagSourceAdapter : IDragSourceAdapter
 				if (!result2)
 				{
 					RollbackCtrl.RestoreToServerAnchor(CollectInvolvedUids(visual, _003CfollowerItems_003E5__2));
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[BagSourceAdapter] Bag→Bench RPC 失败，已回滚至服务器锚点", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[BagSourceAdapter] Bag→Bench RPC 失败，已回滚至服务器锚点", default(ReadOnlySpan<(string, object)>));
 				}
 				result = result2;
 				end_IL_000e:;
@@ -755,7 +755,7 @@ public class BagSourceAdapter : IDragSourceAdapter
 								}
 								goto IL_01c3;
 							}
-							Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[BagSourceAdapter] Bag→Shop 取消：备战席容量不足以容纳 {_003CfollowerItems_003E5__4.Count} 个 followers", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[BagSourceAdapter] Bag→Shop 取消：备战席容量不足以容纳 {_003CfollowerItems_003E5__4.Count} 个 followers", default(ReadOnlySpan<(string, object)>));
 							result = false;
 						}
 					}
@@ -826,7 +826,7 @@ public class BagSourceAdapter : IDragSourceAdapter
 						break;
 					}
 					_003CbackpackView_003E5__5?.CancelSell(_003Ctoken_003E5__7);
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[BagSourceAdapter] Bag → Shop 失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[BagSourceAdapter] Bag → Shop 失败", default(ReadOnlySpan<(string, object)>));
 					result = false;
 					goto end_IL_000e;
 					IL_01c3:

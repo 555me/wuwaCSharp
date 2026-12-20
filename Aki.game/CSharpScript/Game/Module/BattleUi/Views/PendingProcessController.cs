@@ -15,7 +15,7 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CProcessCacheList_003Ed__29 : IAsyncStateMachine
+	private struct _003CProcessCacheList_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -103,7 +103,7 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 										{
 											num = (_003C_003E1__state = 4);
 											_003C_003Eu__1 = val;
-											_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__29>(ref val, ref this);
+											_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__30>(ref val, ref this);
 											return;
 										}
 										goto IL_02d0;
@@ -113,7 +113,7 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 									{
 										num = (_003C_003E1__state = 3);
 										_003C_003Eu__1 = val;
-										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__29>(ref val, ref this);
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__30>(ref val, ref this);
 										return;
 									}
 									goto IL_0264;
@@ -123,7 +123,7 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 								{
 									num = (_003C_003E1__state = 2);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__29>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__30>(ref val, ref this);
 									return;
 								}
 								goto IL_01f5;
@@ -133,7 +133,7 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__29>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__30>(ref val, ref this);
 								return;
 							}
 							goto IL_0186;
@@ -143,7 +143,7 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__29>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessCacheList_003Ed__30>(ref val, ref this);
 							return;
 						}
 						goto IL_0117;
@@ -442,7 +442,7 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 		}
 	}
 
-	private void AddNewProcess(TPendingProcess processInfo)
+	private void AddNewProcess(TPendingProcess processInfo, bool addToFirst = false)
 	{
 		foreach (PendingProcessControllerRuleConfigBase pendingProcessExCheck in PendingProcessControllerRuleConfigInstance.Instance.PendingProcessExCheckList)
 		{
@@ -451,7 +451,14 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 				return;
 			}
 		}
-		ProcessQueue.Add(processInfo);
+		if (addToFirst)
+		{
+			AddNewProcessToFirst(processInfo);
+		}
+		else
+		{
+			ProcessQueue.Add(processInfo);
+		}
 	}
 
 	private void AddNewProcessToFirst(TPendingProcess processInfo)
@@ -466,17 +473,72 @@ public class PendingProcessController(Func<bool> checkDeleteSameTreeHandle, Func
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CProcessCacheList_003Ed__29))]
+	public void RestoreTrackedQuestOnLogin(BehaviorTreeViewShowData showData, long trackedTreeId)
+	{
+		EMissionItemView? viewType = BattleUiModel.Instance.CheckMissionViewItem(showData, ETreeTextExpressReason.None);
+		ProcessQueue.RemoveAll((TPendingProcess process) =>
+		{
+			if (process is ShowQuestUpdateTipsProcess showQuestUpdateTipsProcess)
+			{
+				Quest quest = QuestNewModel.Instance.GetQuest(showQuestUpdateTipsProcess.Info.QuestId);
+				if (quest != null)
+				{
+					quest.IsNewQuest = false;
+				}
+				return true;
+			}
+			if (process is MissionItemViewStartTrackProcess missionItemViewStartTrackProcess)
+			{
+				if (!IsTrackedTree(missionItemViewStartTrackProcess.ShowData.Id) && !IsTrackedTree(missionItemViewStartTrackProcess.ShowData.ParentId))
+				{
+					if (viewType.HasValue)
+					{
+						return BattleUiModel.Instance.CheckMissionViewItem(missionItemViewStartTrackProcess.ShowData, missionItemViewStartTrackProcess.Reason) == viewType;
+					}
+					return false;
+				}
+				return true;
+			}
+			if (process is MissionItemViewRefreshProcess missionItemViewRefreshProcess)
+			{
+				if (!IsTrackedTree(missionItemViewRefreshProcess.ShowData.Id) && !IsTrackedTree(missionItemViewRefreshProcess.ShowData.ParentId))
+				{
+					if (showData.ParentId.HasValue)
+					{
+						return missionItemViewRefreshProcess.ShowData.ParentId == showData.ParentId;
+					}
+					return false;
+				}
+				return true;
+			}
+			if (process is MissionItemViewEndTrackProcess missionItemViewEndTrackProcess)
+			{
+				return IsTrackedTree(missionItemViewEndTrackProcess.Id);
+			}
+			return process is StepConditionIndexChangeProcess { ViewId: var viewId } && viewId == viewType;
+		});
+		AddNewProcess(new MissionItemViewStartTrackProcess(showData, ETreeTextExpressReason.None, isSkipAnim: true), addToFirst: true);
+		bool IsTrackedTree(long? id)
+		{
+			if (id != trackedTreeId)
+			{
+				return id == showData.Id;
+			}
+			return true;
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CProcessCacheList_003Ed__30))]
 	public UniTask ProcessCacheList()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CProcessCacheList_003Ed__29 obj = default;
+		_003CProcessCacheList_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CProcessCacheList_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CProcessCacheList_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

@@ -11,15 +11,15 @@ public sealed class RoleUpdateDevelopTargetNotify : IMessage<RoleUpdateDevelopTa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 5;
+	public const int RoleIdFieldNumber = 4;
 
 	private int roleId_;
 
-	public const int PlanIdFieldNumber = 14;
+	public const int PlanIdFieldNumber = 11;
 
 	private int planId_;
 
-	public const int FirstPhantomIdFieldNumber = 1;
+	public const int FirstPhantomIdFieldNumber = 13;
 
 	private int firstPhantomId_;
 
@@ -178,20 +178,20 @@ public sealed class RoleUpdateDevelopTargetNotify : IMessage<RoleUpdateDevelopTa
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (FirstPhantomId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(FirstPhantomId);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(RoleId);
 		}
 		if (PlanId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(PlanId);
+		}
+		if (FirstPhantomId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(FirstPhantomId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoleUpdateDevelopTargetNotify : IMessage<RoleUpdateDevelopTa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				FirstPhantomId = input.ReadInt32();
-				break;
-			case 40u:
+			case 32u:
 				RoleId = input.ReadInt32();
 				break;
-			case 112u:
+			case 88u:
 				PlanId = input.ReadInt32();
+				break;
+			case 104u:
+				FirstPhantomId = input.ReadInt32();
 				break;
 			}
 		}

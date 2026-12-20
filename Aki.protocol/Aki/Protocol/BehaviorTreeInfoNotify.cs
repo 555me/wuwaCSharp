@@ -13,9 +13,9 @@ public sealed class BehaviorTreeInfoNotify : IMessage<BehaviorTreeInfoNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeInfosFieldNumber = 5;
+	public const int TreeInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<TreeInfo> _repeated_treeInfos_codec = FieldCodec.ForMessage<TreeInfo>(42u, TreeInfo.Parser);
+	private static readonly FieldCodec<TreeInfo> _repeated_treeInfos_codec = FieldCodec.ForMessage<TreeInfo>(34u, TreeInfo.Parser);
 
 	private readonly RepeatedField<TreeInfo> treeInfos_ = new RepeatedField<TreeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class BehaviorTreeInfoNotify : IMessage<BehaviorTreeInfoNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

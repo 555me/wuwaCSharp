@@ -136,7 +136,7 @@ public class GachaTagItem : GridProxyAbstract<GachaPoolData>
 		Nullable gachaViewInfo = GachaConfig.Instance.GetGachaViewInfo(id);
 		if (!gachaViewInfo.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)157, (ELogAuthor)35, $"获取抽卡界面信息失败，请检查GachaViewInfo表，GachaId:{GachaId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)160, (ELogAuthor)35, $"获取抽卡界面信息失败，请检查GachaViewInfo表，GachaId:{GachaId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GachaViewInfo value = gachaViewInfo.Value;

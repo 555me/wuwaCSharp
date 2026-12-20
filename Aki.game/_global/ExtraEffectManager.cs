@@ -11,6 +11,9 @@ public class ExtraEffectManager
 
 	public HashSet<int> ActivatedHandles = new HashSet<int>();
 
+	[StaticVariableRuleIgnore]
+	private static readonly Dictionary<(Type, EExtraEffectId), bool> MatchIdCache = new Dictionary<(Type, EExtraEffectId), bool>();
+
 	public ExtraEffectManager(BaseBuffComponent buffComponent)
 	{
 		BuffComponent = buffComponent;
@@ -343,10 +346,15 @@ public class ExtraEffectManager
 
 	private static bool MatchAnyId(Type effectType, EExtraEffectId[] effectIds)
 	{
-		for (int i = 0; i < effectIds.Length; i++)
+		foreach (EExtraEffectId eExtraEffectId in effectIds)
 		{
-			Type buffEffectClass = ExtraEffectDefine.GetBuffEffectClass(effectIds[i]);
-			if (buffEffectClass != null && buffEffectClass.IsAssignableFrom(effectType))
+			if (!MatchIdCache.TryGetValue((effectType, eExtraEffectId), out var value))
+			{
+				Type buffEffectClass = ExtraEffectDefine.GetBuffEffectClass(eExtraEffectId);
+				value = buffEffectClass != null && buffEffectClass.IsAssignableFrom(effectType);
+				MatchIdCache[(effectType, eExtraEffectId)] = value;
+			}
+			if (value)
 			{
 				return true;
 			}

@@ -299,7 +299,7 @@ public class TowerDefenseEventController : ControllerBase
 					AKuroBuildingGrid grid = towerDefenseEventController.RaycastResult.Grid;
 					if (grid == null || !((UnrealObject)grid).IsValid())
 					{
-						Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "占用陷阱失败，网格无效", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "占用陷阱失败，网格无效", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 					else
@@ -331,7 +331,7 @@ public class TowerDefenseEventController : ControllerBase
 				bool num2 = result2 == (Nullable)0;
 				if (!num2)
 				{
-					Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "占用陷阱失败，服务器请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)result2)));
+					Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "占用陷阱失败，服务器请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)result2)));
 				}
 				_003CtrapModel_003E5__2.Release();
 				result = num2;
@@ -409,7 +409,7 @@ public class TowerDefenseEventController : ControllerBase
 					val2.Y = (int)trapInfo.Coords.Y;
 					val2.Direction = TowerDefenseEventUtility.ConvertDegree2Direction(trapInfo.Degree);
 					val.TrapGridPlacementPbInfo = val2;
-					val3 = Net.Instance.CallAsync((ERequestMessageId)17132, (IMessage)(object)val, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)16107, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -495,7 +495,7 @@ public class TowerDefenseEventController : ControllerBase
 				{
 					DeconstructTrapRequest val = DeconstructTrapRequest.Create();
 					val.Id = trapInfo.Uid;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20360, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27928, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -584,7 +584,7 @@ public class TowerDefenseEventController : ControllerBase
 				}
 				if (!towerDefenseEventController.IsInPreview())
 				{
-					Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "开始战斗失败: 当前不在准备阶段", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "开始战斗失败: 当前不在准备阶段", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -592,7 +592,7 @@ public class TowerDefenseEventController : ControllerBase
 					if (TrapDefenseBattleGuideManager.CheckCanExecuteAndShowFailTips((ETrapDefensePlayerOperationType)0))
 					{
 						TrapDefensePreviewFinishRequest val2 = TrapDefensePreviewFinishRequest.Create();
-						val = Net.Instance.CallAsync((ERequestMessageId)16711, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)19406, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -613,7 +613,7 @@ public class TowerDefenseEventController : ControllerBase
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "开始战斗失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)((val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null)))));
+					Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "开始战斗失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)((val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null)))));
 					result = false;
 				}
 				end_IL_000e:;
@@ -691,12 +691,12 @@ public class TowerDefenseEventController : ControllerBase
 					AKuroBuildingGrid grid = towerDefenseEventController.RaycastResult.Grid;
 					if (grid == null || !((UnrealObject)grid).IsValid())
 					{
-						Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "取消占用陷阱失败，网格无效", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "取消占用陷阱失败，网格无效", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 					else if (!(towerDefenseEventController.RaycastResult.RaycastTarget.GetTapModel() is ITowerDefenseEventTrapInfo towerDefenseEventTrapInfo) || !towerDefenseEventTrapInfo.IsValid())
 					{
-						Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "取消占用陷阱失败，陷阱数据无效", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "取消占用陷阱失败，陷阱数据无效", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 					else
@@ -726,7 +726,7 @@ public class TowerDefenseEventController : ControllerBase
 				bool num2 = result2 == (Nullable)0;
 				if (!num2)
 				{
-					Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "占用陷阱失败，服务器请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)result2)));
+					Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "占用陷阱失败，服务器请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)result2)));
 				}
 				result = num2;
 				end_IL_000e:;
@@ -835,8 +835,8 @@ public class TowerDefenseEventController : ControllerBase
 	public void InitMap()
 	{
 		InitTowerDefenseEventInstance();
-		Net.Instance.Register((ENotifyMessageId)23425, (Action<IMessage, CallbackStatus>)OnStepUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18208, (Action<IMessage, CallbackStatus>)OnEntityDataChanged);
+		Net.Instance.Register((ENotifyMessageId)15861, (Action<IMessage, CallbackStatus>)OnStepUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24832, (Action<IMessage, CallbackStatus>)OnEntityDataChanged);
 	}
 
 	public void OnWorldDone()
@@ -850,8 +850,8 @@ public class TowerDefenseEventController : ControllerBase
 		if (IsWorldInit)
 		{
 			IsWorldInit = false;
-			Net.Instance.UnRegister((ENotifyMessageId)23425);
-			Net.Instance.UnRegister((ENotifyMessageId)18208);
+			Net.Instance.UnRegister((ENotifyMessageId)15861);
+			Net.Instance.UnRegister((ENotifyMessageId)24832);
 			ResetTowerDefenseEventInstance();
 		}
 	}
@@ -960,7 +960,7 @@ public class TowerDefenseEventController : ControllerBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("creatureDataId", context.CreatureDataId);
 							buffer[1] = ("reasonName", context.ReasonName);
-							instance.Error((ELogModule)280, (ELogAuthor)61, "移除塔防实体失败: 未处理移除原因", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Error((ELogModule)283, (ELogAuthor)61, "移除塔防实体失败: 未处理移除原因", (ReadOnlySpan<(string, object)>)buffer);
 							return;
 						}
 						TrapDefenseTrapSelfDestructCtxPb val6 = TrapDefenseTrapSelfDestructCtxPb.Create();
@@ -1079,7 +1079,7 @@ public class TowerDefenseEventController : ControllerBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "预览阶段数据为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "预览阶段数据为空", default(ReadOnlySpan<(string, object)>));
 			}
 			if (!TrapDefenseModel.Instance.BattleData.HasStartAkEvent)
 			{
@@ -1102,7 +1102,7 @@ public class TowerDefenseEventController : ControllerBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "战斗阶段数据为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "战斗阶段数据为空", default(ReadOnlySpan<(string, object)>));
 			}
 			AudioSystem.Instance.SetState("tower_defence_music_2_6", "battle", true);
 			break;
@@ -1126,7 +1126,7 @@ public class TowerDefenseEventController : ControllerBase
 		{
 			TrapDefenseModel.Instance.BattleData.SetShopOpen(isOpen: false);
 		}
-		Log.Instance.Info((ELogModule)280, (ELogAuthor)10, "塔防进入准备阶段", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)283, (ELogAuthor)10, "塔防进入准备阶段", default(ReadOnlySpan<(string, object)>));
 		if (data.ShopInfo != null)
 		{
 			TrapDefenseModel.Instance.ProtoShopInitNotify(data.ShopInfo);
@@ -1138,7 +1138,7 @@ public class TowerDefenseEventController : ControllerBase
 		PreviewMonsterSpawner.Reset();
 		TrapDefenseModel.Instance.BattleData.SetPreviewCountDown(data.EndCountdownSecond);
 		TrapDefenseModel.Instance.BattleData.SetSpecialShow(data.IsWarningPrepareStyle);
-		Log.Instance.Info((ELogModule)280, (ELogAuthor)10, "塔防进入战斗阶段", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)283, (ELogAuthor)10, "塔防进入战斗阶段", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void ControllerTick(float delta)
@@ -1361,7 +1361,7 @@ public class TowerDefenseEventController : ControllerBase
 			buffer[5] = ("subTypeId", TrapTemplateInfo.SubTypeId);
 			buffer[6] = ("combatId", TrapTemplateInfo.CombatId);
 			buffer[7] = ("prefabPath", TrapTemplateInfo.PrefabPath);
-			instance.Error((ELogModule)280, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)283, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		InitPreviewTrapActor();

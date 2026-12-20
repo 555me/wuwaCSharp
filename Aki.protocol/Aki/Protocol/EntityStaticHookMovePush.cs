@@ -12,23 +12,23 @@ public sealed class EntityStaticHookMovePush : IMessage<EntityStaticHookMovePush
 	public enum TargetOneofCase
 	{
 		None = 0,
-		TargetEntityId = 15,
-		TargetPos = 4
+		TargetEntityId = 1,
+		TargetPos = 13
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int HookMoveTypeFieldNumber = 6;
+	public const int HookMoveTypeFieldNumber = 10;
 
 	private StaticHookMoveType hookMoveType_;
 
-	public const int TargetEntityIdFieldNumber = 15;
+	public const int TargetEntityIdFieldNumber = 1;
 
-	public const int TargetPosFieldNumber = 4;
+	public const int TargetPosFieldNumber = 13;
 
 	private object target_;
 
@@ -260,25 +260,25 @@ public sealed class EntityStaticHookMovePush : IMessage<EntityStaticHookMovePush
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (targetCase_ == TargetOneofCase.TargetPos)
+		if (HasTargetEntityId)
 		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)TargetPos);
-		}
-		if (HookMoveType != StaticHookMoveType.Hook)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)HookMoveType);
+			output.WriteRawTag((byte)8);
+			output.WriteInt64(TargetEntityId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(EntityId);
 		}
-		if (HasTargetEntityId)
+		if (HookMoveType != StaticHookMoveType.Hook)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt64(TargetEntityId);
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)HookMoveType);
+		}
+		if (targetCase_ == TargetOneofCase.TargetPos)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)TargetPos);
 		}
 		if (_unknownFields != null)
 		{
@@ -365,7 +365,16 @@ public sealed class EntityStaticHookMovePush : IMessage<EntityStaticHookMovePush
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 8u:
+				TargetEntityId = input.ReadInt64();
+				break;
+			case 64u:
+				EntityId = input.ReadInt64();
+				break;
+			case 80u:
+				HookMoveType = (StaticHookMoveType)input.ReadEnum();
+				break;
+			case 106u:
 			{
 				Vector vector = new Vector();
 				if (targetCase_ == TargetOneofCase.TargetPos)
@@ -376,15 +385,6 @@ public sealed class EntityStaticHookMovePush : IMessage<EntityStaticHookMovePush
 				TargetPos = vector;
 				break;
 			}
-			case 48u:
-				HookMoveType = (StaticHookMoveType)input.ReadEnum();
-				break;
-			case 96u:
-				EntityId = input.ReadInt64();
-				break;
-			case 120u:
-				TargetEntityId = input.ReadInt64();
-				break;
 			}
 		}
 	}

@@ -11,23 +11,23 @@ public sealed class ItemRelateFoundationNotify : IMessage<ItemRelateFoundationNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FoundationEntityIdFieldNumber = 4;
+	public const int FoundationEntityIdFieldNumber = 3;
 
 	private long foundationEntityId_;
 
-	public const int ItemEntityIdFieldNumber = 15;
+	public const int ItemEntityIdFieldNumber = 9;
 
 	private long itemEntityId_;
 
-	public const int InstIdFieldNumber = 8;
+	public const int InstIdFieldNumber = 7;
 
 	private int instId_;
 
-	public const int MatchIndexFieldNumber = 14;
+	public const int MatchIndexFieldNumber = 5;
 
 	private int matchIndex_;
 
-	public const int ReasonFieldNumber = 10;
+	public const int ReasonFieldNumber = 8;
 
 	private ItemRelateFoundationReason reason_;
 
@@ -234,27 +234,27 @@ public sealed class ItemRelateFoundationNotify : IMessage<ItemRelateFoundationNo
 	{
 		if (FoundationEntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(FoundationEntityId);
+		}
+		if (MatchIndex != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(MatchIndex);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(InstId);
 		}
 		if (Reason != ItemRelateFoundationReason.Normal)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)Reason);
-		}
-		if (MatchIndex != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(MatchIndex);
 		}
 		if (ItemEntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(ItemEntityId);
 		}
 		if (_unknownFields != null)
@@ -344,19 +344,19 @@ public sealed class ItemRelateFoundationNotify : IMessage<ItemRelateFoundationNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 24u:
 				FoundationEntityId = input.ReadInt64();
 				break;
-			case 64u:
-				InstId = input.ReadInt32();
-				break;
-			case 80u:
-				Reason = (ItemRelateFoundationReason)input.ReadEnum();
-				break;
-			case 112u:
+			case 40u:
 				MatchIndex = input.ReadInt32();
 				break;
-			case 120u:
+			case 56u:
+				InstId = input.ReadInt32();
+				break;
+			case 64u:
+				Reason = (ItemRelateFoundationReason)input.ReadEnum();
+				break;
+			case 72u:
 				ItemEntityId = input.ReadInt64();
 				break;
 			}

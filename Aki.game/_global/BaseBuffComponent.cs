@@ -99,9 +99,15 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 
 	private readonly HashSet<int> PendingCreateCueBuffs = new HashSet<int>();
 
+	private int? CreatingCueBuffHandle;
+
+	private int CreatingCueIndex;
+
 	private readonly List<PendingInstantCueItem> PendingInstantCues = new List<PendingInstantCueItem>();
 
 	private readonly HashSet<int> PendingDestroyCueBuffs = new HashSet<int>();
+
+	private readonly HashSet<int> PartialDestroyCueBuffs = new HashSet<int>();
 
 	[StaticVariableRuleIgnore]
 	private static readonly Stat CreateGameplayCueByBuffStat;
@@ -199,6 +205,9 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 	protected override bool OnClear()
 	{
 		BuffController.Instance.UnregisterBuffComponent(this);
+		CreatingCueBuffHandle = null;
+		CreatingCueIndex = 0;
+		PartialDestroyCueBuffs.Clear();
 		ExtraEffectManager buffEffectManager = BuffEffectManager;
 		if (buffEffectManager != null)
 		{
@@ -2587,7 +2596,7 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 		}
 	}
 
-	public virtual void RemoveBuffByTagLocal(int tagId, string? reason, long? instigatorId = null)
+	public virtual void RemoveBuffByTagLocal(int tagId, string? reason, long? instigatorId = null, IReadOnlyList<int>? excludeHandles = null)
 	{
 		if (!HasBuffAuthority())
 		{
@@ -2605,7 +2614,7 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 		List<int> list = new List<int>();
 		foreach (ActiveBuffInternal value in BuffContainer.Values)
 		{
-			if (value.Config.GrantedTags == null)
+			if ((excludeHandles != null && NoLinq.Contains<int>((IEnumerable<int>)excludeHandles, value.Handle)) || value.Config.GrantedTags == null)
 			{
 				continue;
 			}
@@ -3491,7 +3500,7 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 		if (entity == null || baseBuffComponent == null || !((EntityComponent)baseBuffComponent).Valid || buffDefinition == null)
 		{
 			val.ErrorCode = (ErrorCode)3;
-			CombatNet.Instance.Send((EPushMessageId)17435, entity, (IMessage)(object)val, value, null, true);
+			CombatNet.Instance.Send((EPushMessageId)17566, entity, (IMessage)(object)val, value, null, true);
 			return;
 		}
 		BaseTagComponent tagComponent = baseBuffComponent.GetTagComponent();
@@ -3508,7 +3517,7 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 		val.Handle = num;
 		val.IsActive = valueOrDefault?.IsActive() ?? false;
 		val.ErrorCode = (ErrorCode)0;
-		CombatNet.Instance.Send((EPushMessageId)17435, entity, (IMessage)(object)val, value, null, true);
+		CombatNet.Instance.Send((EPushMessageId)17566, entity, (IMessage)(object)val, value, null, true);
 	}
 
 	[CombatListen(/*Could not decode attribute arguments.*/)]
@@ -3522,7 +3531,7 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 		obj?.RemoveBuffByHandle(data.Handle, data.StackCount, "远端请求移除buff(s2c)", value, true, instigatorId);
 		RemoveBuffS2cResponsePush val = new RemoveBuffS2cResponsePush();
 		val.ErrorCode = (ErrorCode)0;
-		CombatNet.Instance.Send((EPushMessageId)16300, entity, (IMessage)(object)val, value, null, true);
+		CombatNet.Instance.Send((EPushMessageId)16912, entity, (IMessage)(object)val, value, null, true);
 	}
 
 	[CombatListen(/*Could not decode attribute arguments.*/)]
@@ -3543,13 +3552,13 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 			buffer[1] = ("buffId", buffId);
 			instance.Warn(CombatLog.EDebugModule.Buff, entity, "Invalid entity when processing RemoveBuffByIdS2cRequestNotify", buffer);
 			val.ErrorCode = (ErrorCode)3;
-			CombatNet.Instance.Send((EPushMessageId)15939, entity, (IMessage)(object)val, value, null, true);
+			CombatNet.Instance.Send((EPushMessageId)24352, entity, (IMessage)(object)val, value, null, true);
 		}
 		else
 		{
 			baseBuffComponent.RemoveBuff(buffId, data.StackCount, $"远端移除buff(s2c) reason={data.Reason}", value, true, instigatorId);
 			val.ErrorCode = (ErrorCode)0;
-			CombatNet.Instance.Send((EPushMessageId)15939, entity, (IMessage)(object)val, value, null, true);
+			CombatNet.Instance.Send((EPushMessageId)24352, entity, (IMessage)(object)val, value, null, true);
 		}
 	}
 
@@ -3784,7 +3793,7 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 	{
 		RefreshBuffDurationPush val = RefreshBuffDurationPush.Create();
 		val.BuffIds.AddRange((IEnumerable<long>)buffIds);
-		CombatNet.Instance.Send((EPushMessageId)24982, ((EntityComponent)this).Entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)23990, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		foreach (long buffId in buffIds)
 		{
 			foreach (ActiveBuffInternal item in GetAllBuffById(buffId))
@@ -4018,6 +4027,7 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 			if (num.HasValue)
 			{
 				PendingDestroyCueBuffs.Remove(num.Value);
+				PartialDestroyCueBuffs.Remove(num.Value);
 				DestroyGameplayCueByBuffImmediate(num.Value);
 			}
 			double microseconds4 = KuroTime.GetMicroseconds64();
@@ -4026,30 +4036,91 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 		while (PendingCreateCueBuffs.Count > 0 && !BuffController.Instance.CueTimeLimit.IsTimeLimitExceeded())
 		{
 			double microseconds5 = KuroTime.GetMicroseconds64();
-			int? num2 = null;
-			using (HashSet<int>.Enumerator enumerator = PendingCreateCueBuffs.GetEnumerator())
-			{
-				if (enumerator.MoveNext())
-				{
-					int current2 = enumerator.Current;
-					num2 = current2;
-				}
-			}
-			if (num2.HasValue)
-			{
-				PendingCreateCueBuffs.Remove(num2.Value);
-				IActiveBuff buffByHandle = GetBuffByHandle(num2.Value);
-				if (buffByHandle != null && buffByHandle.IsActive() && !Buff2CueMap.ContainsKey(num2.Value))
-				{
-					CreateGameplayCueByBuffImmediate(buffByHandle);
-				}
-			}
+			ProcessOneCreateCueStep();
 			double microseconds6 = KuroTime.GetMicroseconds64();
 			BuffController.Instance.CueTimeLimit.AddCost(microseconds6 - microseconds5);
 		}
 		if (PendingCreateCueBuffs.Count == 0 && PendingDestroyCueBuffs.Count == 0 && PendingInstantCues.Count == 0)
 		{
 			BuffController.Instance.UnregisterBuffComponent(this);
+		}
+	}
+
+	private void ProcessOneCreateCueStep()
+	{
+		if (!CreatingCueBuffHandle.HasValue)
+		{
+			using (HashSet<int>.Enumerator enumerator = PendingCreateCueBuffs.GetEnumerator())
+			{
+				if (enumerator.MoveNext())
+				{
+					int current = enumerator.Current;
+					CreatingCueBuffHandle = current;
+				}
+			}
+			CreatingCueIndex = 0;
+			if (!CreatingCueBuffHandle.HasValue)
+			{
+				return;
+			}
+		}
+		int value = CreatingCueBuffHandle.Value;
+		IActiveBuff buffByHandle = GetBuffByHandle(value);
+		BaseGameplayCueComponent cueComponent = GetCueComponent();
+		long[] array = buffByHandle?.Config.GameplayCueIds;
+		if (buffByHandle == null || !buffByHandle.IsActive() || cueComponent == null || array == null)
+		{
+			bool flag = CreatingCueIndex > 0;
+			EndCreatingCue(value);
+			if (flag)
+			{
+				DestroyGameplayCueByBuffImmediate(value);
+			}
+			return;
+		}
+		if (CreatingCueIndex == 0 && (Buff2CueMap.ContainsKey(value) || CreateSeamlessTravelCue(buffByHandle, cueComponent)))
+		{
+			EndCreatingCue(value);
+			return;
+		}
+		if (CreatingCueIndex < array.Length)
+		{
+			AddSingleBuffCue(buffByHandle, cueComponent, array[CreatingCueIndex]);
+			CreatingCueIndex++;
+		}
+		if (CreatingCueIndex >= array.Length)
+		{
+			EndCreatingCue(value);
+		}
+	}
+
+	private void EndCreatingCue(int buffHandle)
+	{
+		PendingCreateCueBuffs.Remove(buffHandle);
+		if (CreatingCueBuffHandle == buffHandle)
+		{
+			CreatingCueBuffHandle = null;
+			CreatingCueIndex = 0;
+		}
+	}
+
+	private void AddSingleBuffCue(IActiveBuff buff, BaseGameplayCueComponent cueComp, long cueId)
+	{
+		long cueId2 = ReplaceAbnormalCueEffect.ApplyEffects(((EntityComponent)this).Entity, cueId);
+		int num = cueComp.AddCue(cueId2, new GameplayCueParam
+		{
+			Buff = buff,
+			Instant = buff.IsInstantBuff(),
+			Instigator = CharacterModel.Instance.GetHandleByEntity(buff.GetInstigator())
+		});
+		if (num != -1 && num != 0)
+		{
+			if (!Buff2CueMap.TryGetValue(buff.Handle, out List<int> value))
+			{
+				value = new List<int>();
+				Buff2CueMap[buff.Handle] = value;
+			}
+			value.Add(num);
 		}
 	}
 
@@ -4061,8 +4132,17 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 		}
 		if (PendingDestroyCueBuffs.Contains(buff.Handle))
 		{
-			PendingDestroyCueBuffs.Remove(buff.Handle);
-			return;
+			if (!PartialDestroyCueBuffs.Contains(buff.Handle))
+			{
+				PendingDestroyCueBuffs.Remove(buff.Handle);
+				return;
+			}
+			if (!EnableDeferredCueCreation)
+			{
+				PendingDestroyCueBuffs.Remove(buff.Handle);
+				PartialDestroyCueBuffs.Remove(buff.Handle);
+				DestroyGameplayCueByBuffImmediate(buff.Handle);
+			}
 		}
 		if (!EnableDeferredCueCreation)
 		{
@@ -4102,28 +4182,12 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 			return;
 		}
 		int handle = buff.Handle;
-		if (Buff2CueMap.ContainsKey(handle) || CreateSeamlessTravelCue(buff, cueComponent) || buff.Config.GameplayCueIds == null)
+		if (!Buff2CueMap.ContainsKey(handle) && !CreateSeamlessTravelCue(buff, cueComponent) && buff.Config.GameplayCueIds != null)
 		{
-			return;
-		}
-		long[] gameplayCueIds = buff.Config.GameplayCueIds;
-		foreach (long cueId in gameplayCueIds)
-		{
-			long cueId2 = ReplaceAbnormalCueEffect.ApplyEffects(((EntityComponent)this).Entity, cueId);
-			int num = cueComponent.AddCue(cueId2, new GameplayCueParam
+			long[] gameplayCueIds = buff.Config.GameplayCueIds;
+			foreach (long cueId in gameplayCueIds)
 			{
-				Buff = buff,
-				Instant = buff.IsInstantBuff(),
-				Instigator = CharacterModel.Instance.GetHandleByEntity(buff.GetInstigator())
-			});
-			if (num != -1 && num != 0)
-			{
-				if (!Buff2CueMap.TryGetValue(handle, out List<int> value))
-				{
-					value = new List<int>();
-					Buff2CueMap[handle] = value;
-				}
-				value.Add(num);
+				AddSingleBuffCue(buff, cueComponent, cueId);
 			}
 		}
 	}
@@ -4131,17 +4195,27 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 	protected void DestroyGameplayCueByBuff(IActiveBuff buff)
 	{
 		int handle = buff.Handle;
+		bool flag = false;
 		if (PendingCreateCueBuffs.Contains(handle))
 		{
-			PendingCreateCueBuffs.Remove(handle);
+			flag = CreatingCueBuffHandle == handle && CreatingCueIndex > 0;
+			EndCreatingCue(handle);
+			if (!flag)
+			{
+				return;
+			}
 		}
-		else if (!EnableDeferredCueCreation)
+		if (!EnableDeferredCueCreation)
 		{
 			DestroyGameplayCueByBuffImmediate(handle);
 		}
 		else if (Buff2CueMap.ContainsKey(handle))
 		{
 			PendingDestroyCueBuffs.Add(handle);
+			if (flag)
+			{
+				PartialDestroyCueBuffs.Add(handle);
+			}
 			BuffController.Instance.RegisterBuffComponent(this);
 		}
 	}
@@ -4556,11 +4630,17 @@ public class BaseBuffComponent : EntityComponent, IBuffComponent, IStaticVariabl
 		{
 			return false;
 		}
+		CreatingCueBuffHandle = baseBuffComponent.CreatingCueBuffHandle;
+		CreatingCueIndex = baseBuffComponent.CreatingCueIndex;
 		if (baseBuffComponent.PendingInstantCues != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PendingInstantCues), "PendingInstantCues"))
 		{
 			return false;
 		}
 		if (baseBuffComponent.PendingDestroyCueBuffs != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<int>(PendingDestroyCueBuffs), "PendingDestroyCueBuffs"))
+		{
+			return false;
+		}
+		if (baseBuffComponent.PartialDestroyCueBuffs != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<int>(PartialDestroyCueBuffs), "PartialDestroyCueBuffs"))
 		{
 			return false;
 		}

@@ -11,7 +11,7 @@ public sealed class SceneAreaStateNotify : IMessage<SceneAreaStateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AreaStateFieldNumber = 8;
+	public const int AreaStateFieldNumber = 15;
 
 	private SceneAreaState areaState_;
 
@@ -126,7 +126,7 @@ public sealed class SceneAreaStateNotify : IMessage<SceneAreaStateNotify>, IMess
 	{
 		if (areaState_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)AreaState);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class SceneAreaStateNotify : IMessage<SceneAreaStateNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

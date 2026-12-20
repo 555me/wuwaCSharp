@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct SolarSchoolItemEffect : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? FavorListCache;
+	private Dictionary<int, int>? FavorListCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -226,13 +225,7 @@ public struct SolarSchoolItemEffect : IFlatbufferObject
 	{
 		if (FavorListCache == null)
 		{
-			FavorListCache = FavorListIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FavorListCache = FavorListIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetFavorListFrozenDict()
-	{
-		EnsureFavorListCacheIfNeeded();
-		return FavorListCache;
 	}
 }

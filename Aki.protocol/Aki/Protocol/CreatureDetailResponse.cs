@@ -13,41 +13,41 @@ public sealed class CreatureDetailResponse : IMessage<CreatureDetailResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 11;
 
 	private long id_;
 
-	public const int CurCountFieldNumber = 8;
+	public const int CurCountFieldNumber = 2;
 
 	private int curCount_;
 
-	public const int NextRefreshTimeFieldNumber = 14;
+	public const int NextRefreshTimeFieldNumber = 12;
 
 	private long nextRefreshTime_;
 
-	public const int ConfigIndexFieldNumber = 5;
+	public const int ConfigIndexFieldNumber = 14;
 
 	private int configIndex_;
 
-	public const int AreaIndexFieldNumber = 12;
+	public const int AreaIndexFieldNumber = 6;
 
 	private int areaIndex_;
 
-	public const int ExistCountFieldNumber = 11;
+	public const int ExistCountFieldNumber = 10;
 
 	private int existCount_;
 
-	public const int ConditionSatisfyFieldNumber = 10;
+	public const int ConditionSatisfyFieldNumber = 5;
 
 	private bool conditionSatisfy_;
 
-	public const int AliveEntitiesFieldNumber = 7;
+	public const int AliveEntitiesFieldNumber = 3;
 
-	private static readonly FieldCodec<DynamicEntityInformation> _repeated_aliveEntities_codec = FieldCodec.ForMessage<DynamicEntityInformation>(58u, DynamicEntityInformation.Parser);
+	private static readonly FieldCodec<DynamicEntityInformation> _repeated_aliveEntities_codec = FieldCodec.ForMessage<DynamicEntityInformation>(26u, DynamicEntityInformation.Parser);
 
 	private readonly RepeatedField<DynamicEntityInformation> aliveEntities_ = new RepeatedField<DynamicEntityInformation>();
 
@@ -331,46 +331,46 @@ public sealed class CreatureDetailResponse : IMessage<CreatureDetailResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
-		if (ConfigIndex != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ConfigIndex);
-		}
-		if (Id != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(Id);
-		}
-		aliveEntities_.WriteTo(ref output, _repeated_aliveEntities_codec);
 		if (CurCount != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(CurCount);
 		}
+		aliveEntities_.WriteTo(ref output, _repeated_aliveEntities_codec);
 		if (ConditionSatisfy)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(ConditionSatisfy);
-		}
-		if (ExistCount != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(ExistCount);
 		}
 		if (AreaIndex != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(AreaIndex);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteEnum((int)ErrorCode);
+		}
+		if (ExistCount != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ExistCount);
+		}
+		if (Id != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(Id);
 		}
 		if (NextRefreshTime != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(NextRefreshTime);
+		}
+		if (ConfigIndex != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ConfigIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -485,32 +485,32 @@ public sealed class CreatureDetailResponse : IMessage<CreatureDetailResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 40u:
-				ConfigIndex = input.ReadInt32();
-				break;
-			case 48u:
-				Id = input.ReadInt64();
-				break;
-			case 58u:
-				aliveEntities_.AddEntriesFrom(ref input, _repeated_aliveEntities_codec);
-				break;
-			case 64u:
+			case 16u:
 				CurCount = input.ReadInt32();
 				break;
-			case 80u:
+			case 26u:
+				aliveEntities_.AddEntriesFrom(ref input, _repeated_aliveEntities_codec);
+				break;
+			case 40u:
 				ConditionSatisfy = input.ReadBool();
 				break;
-			case 88u:
-				ExistCount = input.ReadInt32();
-				break;
-			case 96u:
+			case 48u:
 				AreaIndex = input.ReadInt32();
 				break;
-			case 112u:
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 80u:
+				ExistCount = input.ReadInt32();
+				break;
+			case 88u:
+				Id = input.ReadInt64();
+				break;
+			case 96u:
 				NextRefreshTime = input.ReadInt64();
+				break;
+			case 112u:
+				ConfigIndex = input.ReadInt32();
 				break;
 			}
 		}

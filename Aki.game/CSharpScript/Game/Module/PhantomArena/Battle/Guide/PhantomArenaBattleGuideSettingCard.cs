@@ -25,7 +25,7 @@ public class PhantomArenaBattleGuideSettingCard : PhantomArenaBattleGuideDataBas
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("handIndex", num);
 			buffer[1] = ("battleIndex", num2);
-			instance.Error((ELogModule)269, (ELogAuthor)10, "PhantomArenaBattleGuideSettingCard invalid value", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)272, (ELogAuthor)10, "PhantomArenaBattleGuideSettingCard invalid value", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (Data.HandCardIndex.HasValue && Data.HandCardIndex.Value - 1 != num)
 		{

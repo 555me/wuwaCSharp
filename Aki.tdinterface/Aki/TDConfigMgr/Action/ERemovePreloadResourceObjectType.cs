@@ -8,5 +8,6 @@ public enum ERemovePreloadResourceObjectType
 	RemovePreloadResourceTrialCharacter,
 	RemovePreloadResourcePhantomCharacter,
 	RemovePreloadLinkResource,
-	RemovePreloadFlows
+	RemovePreloadFlows,
+	RemovePreloadFightDataTable
 }

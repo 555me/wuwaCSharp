@@ -11,11 +11,11 @@ public sealed class DropCatchLevelFinishRequest : IMessage<DropCatchLevelFinishR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DropCatchIdFieldNumber = 9;
+	public const int DropCatchIdFieldNumber = 10;
 
 	private int dropCatchId_;
 
-	public const int ScoreFieldNumber = 13;
+	public const int ScoreFieldNumber = 12;
 
 	private int score_;
 
@@ -153,12 +153,12 @@ public sealed class DropCatchLevelFinishRequest : IMessage<DropCatchLevelFinishR
 	{
 		if (DropCatchId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(DropCatchId);
 		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Score);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class DropCatchLevelFinishRequest : IMessage<DropCatchLevelFinishR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 80u:
 				DropCatchId = input.ReadInt32();
 				break;
-			case 104u:
+			case 96u:
 				Score = input.ReadInt32();
 				break;
 			}

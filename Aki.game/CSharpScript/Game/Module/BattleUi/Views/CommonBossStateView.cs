@@ -10,7 +10,6 @@ using Aki.TDConfigMgr.Component;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Module.BattleUi.Views;
 
@@ -57,12 +56,97 @@ public class CommonBossStateView : BossStateViewBase
 		HpWeaknessSprite1,
 		HpWeaknessEffect,
 		AniHpWeaknessFull,
-		AniHpWeaknessBreak
+		AniHpWeaknessBreak,
+		TopItem
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__46 : IAsyncStateMachine
+	private struct _003CInitDefenseItemAsync_003Ed__50 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public CommonBossStateView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			CommonBossStateView commonBossStateView = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0089;
+				}
+				if (MonsterDefenseItemUtil.IsEnableCurDungeon())
+				{
+					commonBossStateView.DefenseItem = new MonsterDefenseItem();
+					UniTask val2 = commonBossStateView.DefenseItem.InitializeAsync(commonBossStateView.GetItem(40));
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitDefenseItemAsync_003Ed__50>(ref val, ref this);
+						return;
+					}
+					goto IL_0089;
+				}
+				goto end_IL_000e;
+				IL_0089:
+				val.GetResult();
+				commonBossStateView.DefenseItem.SetVisibleChangedCallback(commonBossStateView.OnDefenseItemVisibleChanged);
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CInitWeaknessItemAsync_003Ed__49 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -97,7 +181,92 @@ public class CommonBossStateView : BossStateViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__46>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitWeaknessItemAsync_003Ed__49>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CInitializeAsync_003Ed__48 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public CommonBossStateView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			CommonBossStateView commonBossStateView = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					UniTask val = UniTask.WhenAll(new UniTask[2]
+					{
+						commonBossStateView.InitWeaknessItemAsync(),
+						commonBossStateView.InitDefenseItemAsync()
+					});
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__48>(ref val2, ref this);
 						return;
 					}
 				}
@@ -217,11 +386,15 @@ public class CommonBossStateView : BossStateViewBase
 
 	protected HeadStateWeaknessItem? WeaknessItem;
 
+	protected MonsterDefenseItem? DefenseItem;
+
+	private bool MarkMonsterDefense;
+
 	private readonly Dictionary<int, List<ULGUIPlayTweenComponent>> TweenAnimMap = new Dictionary<int, List<ULGUIPlayTweenComponent>>();
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 40;
+		int num = 41;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -305,6 +478,8 @@ public class CommonBossStateView : BossStateViewBase
 		span[num2] = (38, typeof(UUIItem));
 		num2++;
 		span[num2] = (39, typeof(UUIItem));
+		num2++;
+		span[num2] = (40, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		HitEffectDuration = ConfigCommonParamById.GetIntConfig("HitEffectDuration").Value;
 	}
@@ -341,6 +516,11 @@ public class CommonBossStateView : BossStateViewBase
 			WeaknessItem.Destroy();
 			WeaknessItem = null;
 		}
+		if (DefenseItem != null)
+		{
+			DefenseItem.Destroy();
+			DefenseItem = null;
+		}
 	}
 
 	protected override void OnActivate()
@@ -366,6 +546,8 @@ public class CommonBossStateView : BossStateViewBase
 		StopRageEmptyAnimation();
 		RefreshBuff();
 		RefreshWeaknessItem(isStart: true);
+		MarkMonsterDefense = HasFightTag || HasScanTag;
+		RefreshDefenseItem();
 		RageStateMachine.SetUpdateCallback(PlayRageLittleReduceAnimation, PlayRageLargeReduceAnimation, PlayRageEmptyAnimation);
 		VisibleMachine.SetVisible(value: true, 667f);
 	}
@@ -382,6 +564,8 @@ public class CommonBossStateView : BossStateViewBase
 		IsShowFallDownBar = false;
 		ToughVisibleMachine?.Deactivate();
 		WeaknessItem?.Refresh(null);
+		MarkMonsterDefense = false;
+		DefenseItem?.Refresh(null);
 	}
 
 	public override void Initialize(object? param = null)
@@ -401,18 +585,67 @@ public class CommonBossStateView : BossStateViewBase
 		IsShowFallDownBar = HasFallDownTag;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__48))]
 	protected override UniTask InitializeAsync(object? param = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__46 obj = default;
+		_003CInitializeAsync_003Ed__48 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__48>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CInitWeaknessItemAsync_003Ed__49))]
+	private UniTask InitWeaknessItemAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitWeaknessItemAsync_003Ed__49 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitWeaknessItemAsync_003Ed__49>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CInitDefenseItemAsync_003Ed__50))]
+	private UniTask InitDefenseItemAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitDefenseItemAsync_003Ed__50 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitDefenseItemAsync_003Ed__50>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private void OnDefenseItemVisibleChanged(bool visible)
+	{
+		GetItem(13).SetUIActive(!visible);
+	}
+
+	private void RefreshDefenseItem()
+	{
+		if (DefenseItem != null && MarkMonsterDefense)
+		{
+			MarkMonsterDefense = false;
+			DefenseItem.Refresh(GetEntity());
+		}
+	}
+
+	protected override void OnFightOrScanTagActivated()
+	{
+		base.OnFightOrScanTagActivated();
+		MarkMonsterDefense = true;
+		RefreshDefenseItem();
 	}
 
 	public override void OnBossShieldChanged(float shield)
@@ -571,7 +804,7 @@ public class CommonBossStateView : BossStateViewBase
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		if (GlobalShaderCollection != null)
 		{
-			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), GlobalShaderCollection, RgbSplitProgress, param);
+			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), GlobalShaderCollection, RgbSplitProgress, param);
 		}
 	}
 

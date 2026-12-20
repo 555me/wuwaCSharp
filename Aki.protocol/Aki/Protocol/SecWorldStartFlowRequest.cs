@@ -11,27 +11,27 @@ public sealed class SecWorldStartFlowRequest : IMessage<SecWorldStartFlowRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogIdFieldNumber = 11;
+	public const int LogIdFieldNumber = 12;
 
 	private long logId_;
 
-	public const int ClientStartTimeFieldNumber = 9;
+	public const int ClientStartTimeFieldNumber = 3;
 
 	private string clientStartTime_ = "";
 
-	public const int SrvFighter1InfoFieldNumber = 10;
+	public const int SrvFighter1InfoFieldNumber = 4;
 
 	private SrvFighterInfo srvFighter1Info_;
 
-	public const int SrvFighter2InfoFieldNumber = 12;
+	public const int SrvFighter2InfoFieldNumber = 1;
 
 	private SrvFighterInfo srvFighter2Info_;
 
-	public const int SrvFighter3InfoFieldNumber = 5;
+	public const int SrvFighter3InfoFieldNumber = 8;
 
 	private SrvFighterInfo srvFighter3Info_;
 
-	public const int SrvFighter4InfoFieldNumber = 4;
+	public const int SrvFighter4InfoFieldNumber = 15;
 
 	private SrvFighterInfo srvFighter4Info_;
 
@@ -259,35 +259,35 @@ public sealed class SecWorldStartFlowRequest : IMessage<SecWorldStartFlowRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (srvFighter4Info_ != null)
+		if (srvFighter2Info_ != null)
 		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)SrvFighter4Info);
-		}
-		if (srvFighter3Info_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)SrvFighter3Info);
+			output.WriteRawTag((byte)10);
+			output.WriteMessage((IMessage)(object)SrvFighter2Info);
 		}
 		if (ClientStartTime.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)26);
 			output.WriteString(ClientStartTime);
 		}
 		if (srvFighter1Info_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)SrvFighter1Info);
+		}
+		if (srvFighter3Info_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)SrvFighter3Info);
 		}
 		if (LogId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(LogId);
 		}
-		if (srvFighter2Info_ != null)
+		if (srvFighter4Info_ != null)
 		{
-			output.WriteRawTag((byte)98);
-			output.WriteMessage((IMessage)(object)SrvFighter2Info);
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)SrvFighter4Info);
 		}
 		if (_unknownFields != null)
 		{
@@ -401,39 +401,39 @@ public sealed class SecWorldStartFlowRequest : IMessage<SecWorldStartFlowRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
-				if (srvFighter4Info_ == null)
+			case 10u:
+				if (srvFighter2Info_ == null)
 				{
-					SrvFighter4Info = new SrvFighterInfo();
+					SrvFighter2Info = new SrvFighterInfo();
 				}
-				input.ReadMessage((IMessage)(object)SrvFighter4Info);
+				input.ReadMessage((IMessage)(object)SrvFighter2Info);
 				break;
-			case 42u:
-				if (srvFighter3Info_ == null)
-				{
-					SrvFighter3Info = new SrvFighterInfo();
-				}
-				input.ReadMessage((IMessage)(object)SrvFighter3Info);
-				break;
-			case 74u:
+			case 26u:
 				ClientStartTime = input.ReadString();
 				break;
-			case 82u:
+			case 34u:
 				if (srvFighter1Info_ == null)
 				{
 					SrvFighter1Info = new SrvFighterInfo();
 				}
 				input.ReadMessage((IMessage)(object)SrvFighter1Info);
 				break;
-			case 88u:
+			case 66u:
+				if (srvFighter3Info_ == null)
+				{
+					SrvFighter3Info = new SrvFighterInfo();
+				}
+				input.ReadMessage((IMessage)(object)SrvFighter3Info);
+				break;
+			case 96u:
 				LogId = input.ReadInt64();
 				break;
-			case 98u:
-				if (srvFighter2Info_ == null)
+			case 122u:
+				if (srvFighter4Info_ == null)
 				{
-					SrvFighter2Info = new SrvFighterInfo();
+					SrvFighter4Info = new SrvFighterInfo();
 				}
-				input.ReadMessage((IMessage)(object)SrvFighter2Info);
+				input.ReadMessage((IMessage)(object)SrvFighter4Info);
 				break;
 			}
 		}

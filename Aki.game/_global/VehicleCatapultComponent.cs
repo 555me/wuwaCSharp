@@ -270,7 +270,7 @@ public class VehicleCatapultComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", ((UnrealUObject)ActorComp.Actor).GetName());
 			buffer[1] = ("CatapultUnit", CatapultUnit);
-			instance.Info((ELogModule)83, (ELogAuthor)6, "StopCatapult ByNew", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)6, "StopCatapult ByNew", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -306,7 +306,7 @@ public class VehicleCatapultComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Actor", ((UnrealUObject)ActorComp.Actor).GetName());
 		buffer[1] = ("CatapultUnit", CatapultUnit);
-		instance.Info((ELogModule)83, (ELogAuthor)6, "StartCatapult", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)6, "StartCatapult", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void DrawDebugPoints()
@@ -334,7 +334,7 @@ public class VehicleCatapultComponent : EntityComponent
 
 	public void StopCatapult()
 	{
-		Log.Instance.Info((ELogModule)243, (ELogAuthor)6, "StopCatapult", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)246, (ELogAuthor)6, "StopCatapult", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		if (CatapultUnit != null)
 		{
 			RunTime = CatapultUnit.TimeLength + 1f;

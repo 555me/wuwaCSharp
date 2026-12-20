@@ -126,7 +126,7 @@ public class VisionRecoveryBatchResultView : UiViewBase
 						goto IL_019a;
 					}
 				}
-				Log.Instance.Info((ELogModule)158, (ELogAuthor)59, "VisionRecoveryBatchResultView responseData为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)161, (ELogAuthor)59, "VisionRecoveryBatchResultView responseData为空", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0247:
 				val.GetResult();

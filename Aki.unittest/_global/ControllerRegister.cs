@@ -128,7 +128,7 @@ public class ControllerRegister
 
 	public static List<(string, CustomPromise<bool>)> Preload()
 	{
-		List<(string, CustomPromise<bool>)> list = new List<(string, CustomPromise<bool>)>();
+		List<(string, CustomPromise<bool>)> list = new List<(string, CustomPromise<bool>)>(Controllers.Count);
 		(string, CustomPromise<bool>)? tuple = null;
 		for (int i = 0; i < Controllers.Count; i++)
 		{

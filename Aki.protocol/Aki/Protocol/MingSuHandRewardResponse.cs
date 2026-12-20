@@ -11,11 +11,11 @@ public sealed class MingSuHandRewardResponse : IMessage<MingSuHandRewardResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int LevelGainsFieldNumber = 10;
+	public const int LevelGainsFieldNumber = 14;
 
 	private int levelGains_;
 
@@ -153,12 +153,12 @@ public sealed class MingSuHandRewardResponse : IMessage<MingSuHandRewardResponse
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (LevelGains != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(LevelGains);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MingSuHandRewardResponse : IMessage<MingSuHandRewardResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 80u:
+			case 112u:
 				LevelGains = input.ReadInt32();
 				break;
 			}

@@ -64,14 +64,14 @@ public class CharRenderShell : IGameBudgetManagedObject
 
 	public void Init(CharRenderingComponent renderingComponent)
 	{
-		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f5: Invalid comparison between Unknown and I4
-		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0221: Invalid comparison between Unknown and I4
-		//IL_023a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0240: Invalid comparison between Unknown and I4
-		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Invalid comparison between Unknown and I4
+		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0232: Invalid comparison between Unknown and I4
+		//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025e: Invalid comparison between Unknown and I4
+		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027d: Invalid comparison between Unknown and I4
+		//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b1: Invalid comparison between Unknown and I4
 		RenderingComponent = renderingComponent;
 		IsAlwaysTickInternal = renderingComponent.RenderType == ECharacterRenderingType.UI || renderingComponent.RenderType == ECharacterRenderingType.Sequence || renderingComponent.IsUiUpdate;
 		if (IsAlwaysTickInternal)
@@ -102,7 +102,9 @@ public class CharRenderShell : IGameBudgetManagedObject
 						RoleEntity = val;
 						EventSystem.Instance.Add(EEventName.OnChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnChangeRole));
 						EventSystem.Instance.AddWithTarget(val, EEventName.OnRoleGoDownFinish, OnRoleGoDownFinish);
+						EventSystem.Instance.AddWithTarget(val, EEventName.OnRoleGoBattleWithAi, OnRoleGoBattleWithAi);
 						EventSystem.Instance.Add<int, int, int>(EEventName.CharExecuteQte, OnExecuteQte);
+						EventSystem.Instance.Add<int>(EEventName.OnReplayExitSkillStart, OnReplayExitSkillStart);
 						return;
 					}
 				}
@@ -131,8 +133,6 @@ public class CharRenderShell : IGameBudgetManagedObject
 		else if (creatureDataComponent != null && (int)creatureDataComponent.GetEntityType() == 2 && Info.Instance.IsPcOrGamepadPlatform() && (int)creatureDataComponent.GetMonsterMatchType().GetValueOrDefault() == 1)
 		{
 			IsEliteMonster = true;
-			EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnEnterVehicle, OnEnterVehicle);
-			EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnLeaveVehicle, OnLeaveVehicle);
 		}
 		NpcPerformComponent = ((cachedOwnerEntity != null) ? cachedOwnerEntity.GetComponent<NpcPerformComponent>() : null);
 		RegisterTick();
@@ -154,23 +154,11 @@ public class CharRenderShell : IGameBudgetManagedObject
 		}
 	}
 
-	private void OnEnterVehicle(VehiclePassengerInfo info, bool byChangeRole)
+	public void SetHighSpeedBudget(bool active)
 	{
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Invalid comparison between Unknown and I4
-		if (CharRenderShellGameBudgetOptimize && (int)info.VehicleType == 5 && info.IsRolePassenger(control: true))
+		if (IsEliteMonster && CharRenderShellGameBudgetOptimize)
 		{
-			ReregisterGameBudget(GameBudgetAllocatorConfigCreator.Instance.TsMoveSceneItemEntityConfig);
-		}
-	}
-
-	private void OnLeaveVehicle(VehiclePassengerInfo info, bool byChangeRole)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Invalid comparison between Unknown and I4
-		if (CharRenderShellGameBudgetOptimize && RenderingComponent != null && (int)info.VehicleType == 5 && info.IsRolePassenger(control: true))
-		{
-			ReregisterGameBudget(GameBudgetAllocatorConfigCreator.Instance.TsCharacterRenderConfig);
+			ReregisterGameBudget(active ? GameBudgetAllocatorConfigCreator.Instance.TsMoveSceneItemEntityConfig : GameBudgetAllocatorConfigCreator.Instance.TsCharacterRenderConfig);
 		}
 	}
 
@@ -209,9 +197,14 @@ public class CharRenderShell : IGameBudgetManagedObject
 		{
 			EventSystem.Instance.Remove(EEventName.OnChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnChangeRole));
 			EventSystem.Instance.RemoveWithTarget(RoleEntity, EEventName.OnRoleGoDownFinish, OnRoleGoDownFinish);
+			EventSystem.Instance.RemoveWithTarget(RoleEntity, EEventName.OnRoleGoBattleWithAi, OnRoleGoBattleWithAi);
 			if (EventSystem.Instance.Has(EEventName.CharExecuteQte, (Delegate)new Action<int, int, int>(OnExecuteQte)))
 			{
 				EventSystem.Instance.Remove(EEventName.CharExecuteQte, (Delegate)new Action<int, int, int>(OnExecuteQte));
+			}
+			if (EventSystem.Instance.Has(EEventName.OnReplayExitSkillStart, (Delegate)new Action<int>(OnReplayExitSkillStart)))
+			{
+				EventSystem.Instance.Remove(EEventName.OnReplayExitSkillStart, (Delegate)new Action<int>(OnReplayExitSkillStart));
 			}
 			RoleEntity = null;
 		}
@@ -224,11 +217,6 @@ public class CharRenderShell : IGameBudgetManagedObject
 				EventSystem.Instance.RemoveWithTarget(worldEntity, EEventName.OnOtherRoleGoDownFinish, OnOtherRoleGoDownFinish);
 			}
 			OtherRoleEntityId = 0;
-		}
-		if (IsEliteMonster)
-		{
-			EventSystem.Instance.Remove(EEventName.OnEnterVehicle, (Delegate)new Action<VehiclePassengerInfo, bool>(OnEnterVehicle));
-			EventSystem.Instance.Remove(EEventName.OnLeaveVehicle, (Delegate)new Action<VehiclePassengerInfo, bool>(OnLeaveVehicle));
 		}
 		if (EventSystem.Instance.Has(EEventName.EndVisionSkill, (Delegate)new Action<int>(OnEndVisionSkill)))
 		{
@@ -244,14 +232,12 @@ public class CharRenderShell : IGameBudgetManagedObject
 		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0090: Invalid comparison between Unknown and I4
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Invalid comparison between Unknown and I4
 		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0095: Invalid comparison between Unknown and I4
-		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Invalid comparison between Unknown and I4
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Invalid comparison between Unknown and I4
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
 		if (!CharRenderShellGameBudgetOptimize || RenderingComponent == null)
 		{
 			return;
@@ -284,22 +270,10 @@ public class CharRenderShell : IGameBudgetManagedObject
 			}
 		}
 		LastRenderingTime = Time.Instance.WorldTimeSeconds;
-		TsGameBudgetGroupConfigCache val4;
+		TsGameBudgetGroupConfigCache val2;
 		if (IsEliteMonster)
 		{
-			TsBaseCharacter? baseCharacter = Global.BaseCharacter;
-			Nullable val2;
-			if (baseCharacter == null)
-			{
-				val2 = null;
-			}
-			else
-			{
-				CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
-				val2 = ((characterActorComponent == null) ? ((Nullable)null) : ((EntityComponent)characterActorComponent).Entity.GetComponent<CharacterDriveVehicleComponent>()?.VehicleType);
-			}
-			Nullable val3 = val2;
-			val4 = (((int)val3.GetValueOrDefault() != 5) ? GameBudgetAllocatorConfigCreator.Instance.TsCharacterRenderConfig : GameBudgetAllocatorConfigCreator.Instance.TsMoveSceneItemEntityConfig);
+			val2 = (GameBudgetController.Instance.IsHighSpeedModeActive ? GameBudgetAllocatorConfigCreator.Instance.TsMoveSceneItemEntityConfig : GameBudgetAllocatorConfigCreator.Instance.TsCharacterRenderConfig);
 		}
 		else
 		{
@@ -317,18 +291,18 @@ public class CharRenderShell : IGameBudgetManagedObject
 			IgnoreIsRenderingCondition = flag2;
 			if (flag2)
 			{
-				val4 = GameBudgetAllocatorConfigCreator.Instance.TsPlayerAlwaysTickConfig;
+				val2 = GameBudgetAllocatorConfigCreator.Instance.TsPlayerAlwaysTickConfig;
 			}
 			else if (flag)
 			{
-				val4 = GameBudgetAllocatorConfigCreator.Instance.TsNpcRenderConfig;
+				val2 = GameBudgetAllocatorConfigCreator.Instance.TsNpcRenderConfig;
 			}
 			else
 			{
-				val4 = (IsRole ? GameBudgetAllocatorConfigCreator.Instance.TsPlayerAlwaysTickConfig : GameBudgetAllocatorConfigCreator.Instance.TsCharacterRenderConfig);
+				val2 = (IsRole ? GameBudgetAllocatorConfigCreator.Instance.TsPlayerAlwaysTickConfig : GameBudgetAllocatorConfigCreator.Instance.TsCharacterRenderConfig);
 			}
 		}
-		GameBudgetManagedTokenInternal = GameBudgetInterfaceController.Instance.RegisterTick(((TsGameBudgetGroupConfig)val4).GroupName, ((TsGameBudgetGroupConfig)val4).SignificanceGroup, (IGameBudgetManagedObject)(object)this, RenderingComponent.GetCachedOwner(), true, true, true, true);
+		GameBudgetManagedTokenInternal = GameBudgetInterfaceController.Instance.RegisterTick(((TsGameBudgetGroupConfig)val2).GroupName, ((TsGameBudgetGroupConfig)val2).SignificanceGroup, (IGameBudgetManagedObject)(object)this, RenderingComponent.GetCachedOwner(), true, true, true, true);
 		AActor owner = ((UActorComponent)RenderingComponent).GetOwner();
 		if (owner != null)
 		{
@@ -342,10 +316,10 @@ public class CharRenderShell : IGameBudgetManagedObject
 		}
 		if (owner is BP_MaterialControllerRenderActor_C { RefActor: not null } bP_MaterialControllerRenderActor_C)
 		{
-			UKuroGameBudgetAllocatorCSharpInterface.UpdatePerformanceActor(ref ((TsGameBudgetGroupConfig)val4).GroupName, GameBudgetManagedTokenInternal.Value, bP_MaterialControllerRenderActor_C.RefActor);
+			UKuroGameBudgetAllocatorCSharpInterface.UpdatePerformanceActor(ref ((TsGameBudgetGroupConfig)val2).GroupName, GameBudgetManagedTokenInternal.Value, bP_MaterialControllerRenderActor_C.RefActor);
 			IsRendering = bP_MaterialControllerRenderActor_C.RefActor.WasRecentlyRendered(0.2f);
 		}
-		UKuroGameBudgetAllocatorCSharpInterface.SetUseWasRecentlyPassVisibilityTest(ref ((TsGameBudgetGroupConfig)val4).GroupName, GameBudgetManagedTokenInternal.Value, true);
+		UKuroGameBudgetAllocatorCSharpInterface.SetUseWasRecentlyPassVisibilityTest(ref ((TsGameBudgetGroupConfig)val2).GroupName, GameBudgetManagedTokenInternal.Value, true);
 	}
 
 	private void OnChangeRole(EntityHandle newEntityHandle, EntityHandle? oldEntityHandle)
@@ -359,6 +333,14 @@ public class CharRenderShell : IGameBudgetManagedObject
 	private void OnExecuteQte(int goBattleEntityId, int goDownEntityId, int RoleQteType)
 	{
 		if ((!GameBudgetManagedTokenInternal.HasValue || IsPendingUnregister) && RoleEntity != null && goBattleEntityId == ((ObjectBase)RoleEntity).Id)
+		{
+			RegisterTick();
+		}
+	}
+
+	private void OnReplayExitSkillStart(int entityId)
+	{
+		if ((!(GameBudgetManagedTokenInternal >= 0) || IsPendingUnregister) && RoleEntity != null && entityId == ((ObjectBase)RoleEntity).Id)
 		{
 			RegisterTick();
 		}
@@ -378,6 +360,15 @@ public class CharRenderShell : IGameBudgetManagedObject
 			{
 				UnregisterTick();
 			}
+		}
+	}
+
+	private void OnRoleGoBattleWithAi()
+	{
+		CharRenderingComponent? renderingComponent = RenderingComponent;
+		if (renderingComponent != null && ((UnrealObject)renderingComponent).IsValid() && (!(GameBudgetManagedTokenInternal >= 0) || IsPendingUnregister) && RoleEntity != null)
+		{
+			RegisterTick();
 		}
 	}
 

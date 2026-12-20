@@ -32,6 +32,8 @@ public interface ITeleportContext
 
 	bool? DisableAutoFade { get; }
 
+	bool? IsBanMapSound { get; }
+
 	int? TeleportCfgId { get; }
 
 	bool? NeedRequestToServer { get; }

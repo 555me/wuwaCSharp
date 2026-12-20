@@ -4,26 +4,31 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using Aki.Game.Module.VehicleSystem;
+using Aki.Game.Module.VehicleSystem.View.Item;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Item.Views;
 using CSharpScript.Game.Module.Motorcycle.Model;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class MotorcycleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
+public class MotorcycleRootView : UiViewBase
 {
-	private class EMotorRootComponent
+	private static class EMotorRootComponent
 	{
 		public const int TabRootItem = 0;
 
 		public const int TabComponent = 1;
+
+		public const int BtnVehicleChange2 = 2;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshTabListAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003CRefreshTabListAsync_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -82,7 +87,7 @@ public class MotorcycleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val3;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabListAsync_003Ed__17>(ref val3, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabListAsync_003Ed__23>(ref val3, ref this);
 							return;
 						}
 					}
@@ -151,23 +156,49 @@ public class MotorcycleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
+
 	protected List<UiDynamicTab> TabDataList = new List<UiDynamicTab>();
 
 	protected TabComponentWithCaptionItem<MotorcycleTabItem>? TabComponent;
 
 	protected TabViewComponent<UiDynamicTab>? TabViewComponent;
 
+	protected VehicleSwitchButtonItem SwitchButton;
+
 	private EUiTabViewName? CurSelectTabView;
 
 	private double? LastClickTime;
 
+	protected UUIItem BtnVehicleChange2 => GetItem(2);
+
+	public MotorcycleRootView(UiViewInfo viewInfo)
+		: base(viewInfo)
+	{
+	}
+
 	protected override void OnRegisterComponent()
 	{
-		ComponentRegisterInfos = new List<(int, Type)>
-		{
-			(0, typeof(UUIItem)),
-			(1, typeof(UUIItem))
-		};
+		int num = 3;
+		List<(int, Type)> list = new List<(int, Type)>(num);
+		CollectionsMarshal.SetCount(list, num);
+		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
+		int num2 = 0;
+		span[num2] = (0, typeof(UUIItem));
+		num2++;
+		span[num2] = (1, typeof(UUIItem));
+		num2++;
+		span[num2] = (2, typeof(UUIItem));
+		ComponentRegisterInfos = list;
+	}
+
+	protected override UniTask OnBeforeStartAsync()
+	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		SwitchButton = new VehicleSwitchButtonItem(EFunctionType.MotorDevelop);
+		return UniTask.WhenAll(new UniTask[1] { SwitchButton.CreateThenShowByActorAsync(((UActorComponent)BtnVehicleChange2).GetOwner()) });
 	}
 
 	protected override void OnStart()
@@ -183,27 +214,33 @@ public class MotorcycleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		InitTabComponent();
 	}
 
-	protected override void OnHandleLoadScene()
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
 	{
-		MotorcycleUiModelUtil.Instance.CreateMotor();
-		MotorcycleUiModelUtil.Instance.LoadEquippedMotor();
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+			MotorcycleUiModelUtil.Instance.LoadEquippedMotor(VehicleSkeletalHandle);
+		}
 	}
 
 	protected override void OnBeforeShow()
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		RefreshTabListAsync();
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
+	}
+
+	protected override void OnBeforeHide()
+	{
+		if (GetLastChild() is ItemTipsView itemTipsView)
+		{
+			itemTipsView.CloseMe();
+		}
 	}
 
 	protected override void OnAfterHide()
 	{
 		TabViewComponent?.SetCurrentTabViewState(bShow: false);
-	}
-
-	protected override void OnHandleReleaseScene()
-	{
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
 	}
 
 	protected override void OnBeforeDestroy()
@@ -218,7 +255,14 @@ public class MotorcycleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			TabViewComponent.DestroyTabViewComponent();
 			TabViewComponent = null;
 		}
+		if (SwitchButton != null)
+		{
+			SwitchButton.Destroy();
+			SwitchButton = null;
+		}
 		MotorcycleDevelopModel.Instance.UpdateSelectedTreeType(0);
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
 	}
 
 	protected override void OnAddEventListener()
@@ -233,6 +277,15 @@ public class MotorcycleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		EventSystem.Instance.Remove(EEventName.SelectMotorDevelopTab, (Delegate)new Action<EUiTabViewName>(OnSelectDevelopTab));
 	}
 
+	public override string GetBlackScreenStyleOnOpen()
+	{
+		if (!VehicleSystemController.Instance.IsSwitchingVehicleFunction())
+		{
+			return base.GetBlackScreenStyleOnOpen();
+		}
+		return "VehicleSwitch";
+	}
+
 	protected void InitTabComponent()
 	{
 		CommonTabComponentData<MotorcycleTabItem> data = new CommonTabComponentData<MotorcycleTabItem>(ProxyCreate, ToggleCallBack, GetCommonData);
@@ -242,17 +295,17 @@ public class MotorcycleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		TabViewComponent = new TabViewComponent<UiDynamicTab>(GetItem(0));
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshTabListAsync_003Ed__17))]
+	[AsyncStateMachine(typeof(_003CRefreshTabListAsync_003Ed__23))]
 	protected UniTask RefreshTabListAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshTabListAsync_003Ed__17 obj = default;
+		_003CRefreshTabListAsync_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshTabListAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshTabListAsync_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -272,7 +325,16 @@ public class MotorcycleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private MotorcycleTabItem ProxyCreate(UUIItem? uiItem, int? index)
 	{
-		return new MotorcycleTabItem();
+		return new MotorcycleTabItem
+		{
+			OnRegisterViewCallback = (UiTabViewBase view) =>
+			{
+				if (view is MotorcycleTechTreeTabView motorcycleTechTreeTabView)
+				{
+					motorcycleTechTreeTabView.GetModelHandle = () => (!IsShowOrShowing) ? null : VehicleSkeletalHandle;
+				}
+			}
+		};
 	}
 
 	private void ToggleCallBack(int index)

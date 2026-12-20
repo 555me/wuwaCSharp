@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Aki.Config;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using CSharpScript.Game.Common.Event;
@@ -7,7 +8,7 @@ using CSharpScript.Game.NewWorld.Character.Common.Component.Move;
 using CSharpScript.Game.TickScore;
 using UnrealEngine;
 
-public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStaticVariableResetter
+public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStaticVariableResetter, IMoveDebugToggle
 {
 	private const string PROFILE_DETECT_WATER_DEPTH = "CharacterSwimComponent_DetectWaterDepth";
 
@@ -62,6 +63,17 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 	private static readonly FName TagWaterNoSwim;
 
 	public static bool UseSwimTrigger;
+
+	[StaticVariableRuleIgnore]
+	private static readonly int[] DisableTags;
+
+	private readonly HashSet<int> DisableTagSet = new HashSet<int>();
+
+	private readonly List<ITagTask> DisableTagTasks = new List<ITagTask>();
+
+	private int? DisableTagHandle;
+
+	private int LeaveSwimProcessId;
 
 	private Vector? TempPlayerLocation;
 
@@ -149,6 +161,8 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 
 	private bool InSwimAreaInternal;
 
+	private bool InAirVolumeInternal;
+
 	public float WaterHeightAboveMe;
 
 	private bool ForceCheck;
@@ -198,6 +212,8 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 
 	public override bool NeedEndInternal => true;
 
+	public override bool NeedEnableInternal => true;
+
 	public override bool NeedTickInternal => true;
 
 	static CharacterSwimComponent()
@@ -209,6 +225,11 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 		waterAreaDetectExtent = new FVectorDouble(500.0, 500.0, 10000.0);
 		TagWaterNoSwim = new FName("Water_No_Swim");
 		UseSwimTrigger = false;
+		DisableTags = new int[2]
+		{
+			GameplayTagDefine.EGameplayTagId["行为状态.动作状态.正常潜水"],
+			GameplayTagDefine.EGameplayTagId["怪物.水下"]
+		};
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
 
@@ -265,6 +286,77 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 		RefreshSwimBuff();
 	}
 
+	private void OnDisableTagChanged(int tagId, bool tagExists)
+	{
+		if (tagExists)
+		{
+			DisableTagSet.Add(tagId);
+		}
+		else
+		{
+			DisableTagSet.Remove(tagId);
+		}
+		RefreshDisableByTag();
+	}
+
+	private void OnMovementModeChanged(int charId, EMovementMode prevMovementMode, EMovementMode newMovementMode, byte prevCustomMode, byte newCustomMode)
+	{
+		if (DisableTagSet.Count != 0 && LeaveSwimProcessId == 0)
+		{
+			LeaveSwimProcessId = TickProcessSystem.Instance.RegisterOnceTickProcess((ETickingGroup)5, true, (Action<float>)OnDeferredLeaveSwimToFalling);
+		}
+	}
+
+	private void OnDeferredLeaveSwimToFalling(float deltaTime)
+	{
+		LeaveSwimProcessId = 0;
+		if (DisableTagSet.Count != 0)
+		{
+			LeaveSwimToFalling();
+		}
+	}
+
+	private void RefreshDisableByTag()
+	{
+		if (DisableTagSet.Count > 0)
+		{
+			if (!DisableTagHandle.HasValue)
+			{
+				DisableTagHandle = ((EntityComponent)this).Disable("[CharacterSwimComponent]持有禁用Tag");
+				ResetWaterLocation();
+			}
+			LeaveSwimToFalling();
+		}
+		else if (DisableTagHandle.HasValue)
+		{
+			((EntityComponent)this).Enable(DisableTagHandle, "[CharacterSwimComponent]禁用Tag已移除");
+			DisableTagHandle = null;
+		}
+	}
+
+	private void LeaveSwimToFalling(string context = "[CharacterSwimComponent.LeaveSwimToFalling]")
+	{
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		UCharacterMovementComponent val = MoveComp?.CharacterMovement;
+		Nullable val2 = ((val != null) ? new Nullable(val.MovementMode) : ((Nullable)null));
+		TEnumAsByte<EMovementMode> val3 = TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6);
+		if (val2.HasValue && !(val2.GetValueOrDefault() != val3) && val.CustomMovementMode == 1)
+		{
+			ActorComp?.Actor.KuroSetMovementMode(new SetMovementModeInfo
+			{
+				Mode = (EMovementMode)3,
+				CustomMode = 0,
+				Context = context
+			});
+			LeaveSwim();
+		}
+	}
+
 	private void ReceiveSwimEvent(float deltaTime)
 	{
 		double num = (double)((0f - MathUtils.Instance.Clamp(MoveComp.Speed / 75f, 0f, 1f) + 1f) * 10000f + 1f) * 0.01;
@@ -280,23 +372,33 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 		LastTickLocation.DeepCopy(ActorComp.ActorLocationProxy);
 	}
 
+	private bool IsDivingEnabled()
+	{
+		CharacterDivingComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterDivingComponent>();
+		if (component == null)
+		{
+			return false;
+		}
+		return ((EntityComponent)component).Active;
+	}
+
 	private void EnterSwimmingState()
 	{
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
 		if (!ActorComp.IsBoss)
 		{
 			SkillComp.StopAllSkills("CharacterSwimComponent.EnterSwimmingState");
 			if (IsDebug)
 			{
-				Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]触发入水,打断0组技能", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]触发入水,打断0组技能", default(ReadOnlySpan<(string, object)>));
 			}
 		}
-		if (!MoveComp.FallingIntoWater)
+		if (!MoveComp.FallingIntoWater && !IsDivingEnabled())
 		{
 			Vector? tempVector = TempVector;
 			FVector lastUpdateVelocity = MoveComp.CharacterMovement.LastUpdateVelocity;
@@ -309,7 +411,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			MoveComp.SetForceSpeed((IVector)(object)TempVector);
 			if (IsDebug)
 			{
-				Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]触发入水,入水速度过大，限制到", new ReadOnlySpan<(string, object)>(("入水速度", (object)TempVector)));
+				Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]触发入水,入水速度过大，限制到", new ReadOnlySpan<(string, object)>(("入水速度", (object)TempVector)));
 			}
 		}
 		ActorComp?.Actor.KuroSetMovementMode(new SetMovementModeInfo
@@ -324,7 +426,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 	{
 		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Invalid comparison between Unknown and I4
-		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
 		Depth = 0f;
 		MaxSpeed = 0f;
 		WaterSlope = 0f;
@@ -350,6 +452,22 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			return false;
 		}
 		InitTraceElements();
+		DisableTagSet.Clear();
+		int[] disableTags = DisableTags;
+		foreach (int num in disableTags)
+		{
+			if (TagComp.HasTag(num))
+			{
+				DisableTagSet.Add(num);
+			}
+			ITagTask tagTask = TagComp.ListenForTagAddOrRemove(num, OnDisableTagChanged);
+			if (tagTask != null)
+			{
+				DisableTagTasks.Add(tagTask);
+			}
+		}
+		RefreshDisableByTag();
+		EventSystem.Instance.AddWithTarget<int, EMovementMode, EMovementMode, byte, byte>(((EntityComponent)this).Entity, EEventName.CharMovementModeChanged, OnMovementModeChanged);
 		if (IsRole)
 		{
 			EventSystem.Instance.AddWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, ReceiveMoveStateChange);
@@ -362,6 +480,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			TagComp?.AddTagChangedListener(GameplayTagDefine.EGameplayTagId["角色.BaseRole.状态通用标识.游泳.游泳体力消耗"], SwimStrengthTagChanged);
 		}
 		((AActor)ActorComp.Actor).Tags.Add(CharacterNameDefines.Instance.ENABLE_MOVE_TRIGGER_TAG);
+		MoveComp?.RegisterDebugToggle(this);
 		return true;
 	}
 
@@ -386,14 +505,19 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 
 	private void RefreshSwimAreaHeight()
 	{
-		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0296: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+		InAirVolumeInternal = false;
 		if (MoveComp != null && !MoveComp.IsStandardGravity)
 		{
 			InSwimAreaInternal = true;
@@ -408,8 +532,25 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			WaterHeightAboveMe = 0f;
 			return;
 		}
+		bool flag = WaterUtils.TryGetWaterSurfaceAndBottomDeltaZ(ActorComp.ActorLocation, out var surfaceDeltaZ, out var _, out var inAirVolume);
+		InAirVolumeInternal = inAirVolume;
+		if (inAirVolume)
+		{
+			InSwimAreaInternal = false;
+			SwimAreaHeightAboveActor = 0f;
+			WaterHeightAboveMe = 0f;
+			if (IsDebug)
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
+				buffer[1] = ("Location", ActorComp.ActorLocation);
+				instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]位于水体积空泡内,强制判定不在水域", (ReadOnlySpan<(string, object)>)buffer);
+			}
+			return;
+		}
 		float num = 0f;
-		bool flag;
+		bool flag2;
 		FVectorDouble actorLocation;
 		if (ActorComp.IsRoleAndCtrlByMe)
 		{
@@ -423,17 +564,26 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 				TsBaseCharacter actor = ActorComp.Actor;
 				actorLocation = ActorComp.ActorLocation;
 				FVectorDouble val = TempVector.ToUeVector(false);
-				flag = UNavigationSystemV1.D_NavigationGetWaterSurface((UObject)(object)actor, ref actorLocation, ref val, ref num, (AActor)(object)ActorComp.Actor, TSubclassOf<UNavigationQueryFilter>.op_Implicit((UClass)null), ((ACharacter)ActorComp.Actor).CapsuleComponent.CapsuleHalfHeight + 50f);
-				goto IL_01c1;
+				flag2 = UNavigationSystemV1.D_NavigationGetWaterSurface((UObject)(object)actor, ref actorLocation, ref val, ref num, (AActor)(object)ActorComp.Actor, TSubclassOf<UNavigationQueryFilter>.op_Implicit((UClass)null), ((ACharacter)ActorComp.Actor).CapsuleComponent.CapsuleHalfHeight + 50f);
+				goto IL_028d;
 			}
 		}
 		TsBaseCharacter actor2 = ActorComp.Actor;
 		actorLocation = ActorComp.ActorLocation;
-		flag = UNavigationSystemV1.D_NavigationGetWaterSurface((UObject)(object)actor2, ref actorLocation, ref waterAreaDetectExtent, ref num, (AActor)(object)ActorComp.Actor, TSubclassOf<UNavigationQueryFilter>.op_Implicit((UClass)null), ((ACharacter)ActorComp.Actor).CapsuleComponent.CapsuleHalfHeight + 50f);
-		goto IL_01c1;
-		IL_01c1:
-		InSwimAreaInternal = flag;
+		flag2 = UNavigationSystemV1.D_NavigationGetWaterSurface((UObject)(object)actor2, ref actorLocation, ref waterAreaDetectExtent, ref num, (AActor)(object)ActorComp.Actor, TSubclassOf<UNavigationQueryFilter>.op_Implicit((UClass)null), ((ACharacter)ActorComp.Actor).CapsuleComponent.CapsuleHalfHeight + 50f);
+		goto IL_028d;
+		IL_028d:
 		if (flag)
+		{
+			double num2 = ActorComp.ActorLocation.Z + surfaceDeltaZ;
+			if (!flag2 || num2 > (double)num)
+			{
+				num = (float)num2;
+				flag2 = true;
+			}
+		}
+		InSwimAreaInternal = flag2;
+		if (flag2)
 		{
 			WaterHeightAboveMe = (float)((double)num - ActorComp.FloorLocation.Z);
 			SwimAreaHeightAboveActor = (float)((double)num - ActorComp.ActorLocationProxy.Z + 100.0);
@@ -467,11 +617,11 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 
 	protected override void OnTick(float deltaTime)
 	{
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0404: Unknown result type (might be due to invalid IL or missing references)
 		ResetWaterLocation();
 		if (!ActorComp.IsAutonomousProxy)
 		{
@@ -493,6 +643,10 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			return;
 		}
 		RefreshSwimAreaHeight();
+		if (InAirVolumeInternal)
+		{
+			LeaveSwimToFalling("[CharacterSwimComponent.OnTick] 空泡内强制出水");
+		}
 		if (IsRole)
 		{
 			if ((!(MoveComp.CharacterMovement.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6)) || MoveComp.CharacterMovement.CustomMovementMode != 1) && !InSwimArea() && !ForceCheck)
@@ -525,7 +679,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("LastTickLocation", LastTickLocation);
 					buffer[1] = ("PlayerLocation", TempPlayerLocation);
-					instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]与上一帧位置差巨大,重新设置这一帧位置", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]与上一帧位置差巨大,重新设置这一帧位置", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				LastTickLocation.DeepCopy(ActorComp.ActorLocationProxy);
 			}
@@ -577,8 +731,26 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 
 	protected override bool OnEnd()
 	{
+		MoveComp?.UnregisterDebugToggle(this);
 		ClearTempVector();
 		RemoveTraceElements();
+		EventSystem.Instance.RemoveWithTarget<int, EMovementMode, EMovementMode, byte, byte>(((EntityComponent)this).Entity, EEventName.CharMovementModeChanged, OnMovementModeChanged);
+		if (LeaveSwimProcessId != 0)
+		{
+			TickProcessSystem.Instance.UnregisterTickProcess(LeaveSwimProcessId);
+			LeaveSwimProcessId = 0;
+		}
+		foreach (ITagTask disableTagTask in DisableTagTasks)
+		{
+			disableTagTask.EndTask();
+		}
+		DisableTagTasks.Clear();
+		DisableTagSet.Clear();
+		if (DisableTagHandle.HasValue)
+		{
+			((EntityComponent)this).Enable(DisableTagHandle, "[CharacterSwimComponent]组件结束");
+			DisableTagHandle = null;
+		}
 		if (IsRole)
 		{
 			EventSystem.Instance.RemoveWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, ReceiveMoveStateChange);
@@ -590,6 +762,18 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			EventSystem.Instance.Remove(EEventName.OnUpdateSceneTeam, (Action)SetForceCheck);
 		}
 		return true;
+	}
+
+	protected override void OnEnable()
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		if (ActorComp != null && LastTickLocation != null)
+		{
+			Vector? lastTickLocation = LastTickLocation;
+			FVectorDouble actorLocation = ActorComp.ActorLocation;
+			lastTickLocation.DeepCopy(ref actorLocation);
+		}
 	}
 
 	private void CreateTempVector()
@@ -684,7 +868,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 		{
 			return true;
 		}
-		Log.Instance.Error((ELogModule)83, (ELogAuthor)58, "游泳配置曲线加载失败，曲线为/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimAcceleratorStrength.CT_SwimAcceleratorStrength或者/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimRotateSpeed.CT_SwimRotateSpeed", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)85, (ELogAuthor)58, "游泳配置曲线加载失败，曲线为/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimAcceleratorStrength.CT_SwimAcceleratorStrength或者/Game/Aki/Character/Role/Common/Data/Curves/CT_SwimRotateSpeed.CT_SwimRotateSpeed", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 
@@ -960,14 +1144,14 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("坐标：", DetectFallIntoWaterPosition);
 			buffer[1] = ("强制速度：", tempVector2);
-			instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]游泳触发入水机制,游泳入水设置位置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]游泳触发入水机制,游泳入水设置位置", (ReadOnlySpan<(string, object)>)buffer);
 			DrawDebugCapsuleComponent(CharacterSwimUtils.DebugColor1);
 		}
 	}
 
 	public void DetectEnterWaterFromAir()
 	{
-		if (GravityUtils.Instance.GetZnInGravityForActor(ActorComp, ActorComp.ActorVelocityProxy) > 0.0 || MoveComp.FallingIntoWater)
+		if (IsDivingEnabled() || GravityUtils.Instance.GetZnInGravityForActor(ActorComp, ActorComp.ActorVelocityProxy) > 0.0 || MoveComp.FallingIntoWater)
 		{
 			return;
 		}
@@ -1057,8 +1241,8 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 
 	private bool CheckTagFromAir()
 	{
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
 		if (!MoveComp.FallingIntoWater)
 		{
 			DetectEnterWaterFromAir();
@@ -1077,14 +1261,17 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 				return false;
 			}
 			EnterSwimmingState();
-			TempPlayerLocation.Subtraction(TempSwimImpactPoint, TempVector);
-			if (GravityUtils.Instance.GetZnInGravityForActor(ActorComp, TempVector) < (double)(0f - CharacterHalfHeight))
+			if (!IsDivingEnabled())
 			{
-				ActorComp.SetActorLocation(TempSwimImpactPoint.ToUeVector(false), "游泳.入水位置修正");
+				TempPlayerLocation.Subtraction(TempSwimImpactPoint, TempVector);
+				if (GravityUtils.Instance.GetZnInGravityForActor(ActorComp, TempVector) < (double)(0f - CharacterHalfHeight))
+				{
+					ActorComp.SetActorLocation(TempSwimImpactPoint.ToUeVector(false), "游泳.入水位置修正");
+				}
 			}
 			if (IsDebug)
 			{
-				Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]触发空中入水", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]触发空中入水", default(ReadOnlySpan<(string, object)>));
 				DrawDebugCapsuleComponent(CharacterSwimUtils.DebugColor2);
 			}
 			return true;
@@ -1106,7 +1293,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			EnterSwimmingState();
 			if (IsDebug)
 			{
-				Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]触发地面入水", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]触发地面入水", default(ReadOnlySpan<(string, object)>));
 				DrawDebugCapsuleComponent(CharacterSwimUtils.DebugColor2);
 			}
 			return true;
@@ -1135,7 +1322,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			EnterSwimmingState();
 			if (IsDebug)
 			{
-				Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]触发攀爬入水", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]触发攀爬入水", default(ReadOnlySpan<(string, object)>));
 				DrawDebugCapsuleComponent(CharacterSwimUtils.DebugColor2);
 			}
 			return true;
@@ -1177,7 +1364,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			EnterSwimmingState();
 			if (IsDebug)
 			{
-				Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]触发保底的向上探测入水", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]触发保底的向上探测入水", default(ReadOnlySpan<(string, object)>));
 				DrawDebugCapsuleComponent(CharacterSwimUtils.DebugColor2);
 			}
 		}
@@ -1276,7 +1463,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 			});
 			if (IsDebug)
 			{
-				Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]触发水面角度不够游泳支持触发出水", new ReadOnlySpan<(string, object)>(("水面法线:", (object)TempSwimNormalPoint)));
+				Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]触发水面角度不够游泳支持触发出水", new ReadOnlySpan<(string, object)>(("水面法线:", (object)TempSwimNormalPoint)));
 				DrawDebugCapsuleComponent(CharacterSwimUtils.DebugColor3);
 			}
 		}
@@ -1293,7 +1480,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 				LeaveSwim();
 				if (IsDebug)
 				{
-					Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]游泳向上探测出水未有水面触发出水", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]游泳向上探测出水未有水面触发出水", default(ReadOnlySpan<(string, object)>));
 					DrawDebugCapsuleComponent(CharacterSwimUtils.DebugColor3);
 				}
 			}
@@ -1322,7 +1509,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("当前深度:", Depth);
 					buffer[1] = ("出水深度:", 0.7);
-					instance.Info((ELogModule)83, (ELogAuthor)58, "[游泳组件]触发碰撞并且游泳深度不够触发出水", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)85, (ELogAuthor)58, "[游泳组件]触发碰撞并且游泳深度不够触发出水", (ReadOnlySpan<(string, object)>)buffer);
 					DrawDebugCapsuleComponent(CharacterSwimUtils.DebugColor3);
 				}
 			}
@@ -1465,6 +1652,11 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 		((UTraceBaseElement)WaterTrace).SetDrawDebugTrace((EDrawDebugTrace)(IsDebug ? 2 : 0));
 	}
 
+	public void SetMoveDebug(bool debugLog, bool debugDraw)
+	{
+		SetDebug(debugLog | debugDraw);
+	}
+
 	public void LogSwimTriggerCount()
 	{
 		_ = IsDebug;
@@ -1488,6 +1680,16 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 		}
 		CharacterSwimComponent characterSwimComponent = (CharacterSwimComponent)(object)componentTemplate;
 		IsDebug = characterSwimComponent.IsDebug;
+		if (characterSwimComponent.DisableTagSet != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<int>(DisableTagSet), "DisableTagSet"))
+		{
+			return false;
+		}
+		if (characterSwimComponent.DisableTagTasks != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)DisableTagTasks), "DisableTagTasks"))
+		{
+			return false;
+		}
+		DisableTagHandle = characterSwimComponent.DisableTagHandle;
+		LeaveSwimProcessId = characterSwimComponent.LeaveSwimProcessId;
 		if (characterSwimComponent.TempPlayerLocation == null)
 		{
 			TempPlayerLocation = null;
@@ -1685,6 +1887,7 @@ public class CharacterSwimComponent : EntityComponent, IScoreUpdateObject, IStat
 		IsRole = characterSwimComponent.IsRole;
 		SwimAreaHeightAboveActor = characterSwimComponent.SwimAreaHeightAboveActor;
 		InSwimAreaInternal = characterSwimComponent.InSwimAreaInternal;
+		InAirVolumeInternal = characterSwimComponent.InAirVolumeInternal;
 		WaterHeightAboveMe = characterSwimComponent.WaterHeightAboveMe;
 		ForceCheck = characterSwimComponent.ForceCheck;
 		WaterTypeInternal = characterSwimComponent.WaterTypeInternal;

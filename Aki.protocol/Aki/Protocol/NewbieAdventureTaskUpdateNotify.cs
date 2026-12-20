@@ -13,13 +13,13 @@ public sealed class NewbieAdventureTaskUpdateNotify : IMessage<NewbieAdventureTa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
-	public const int ChapterFieldNumber = 5;
+	public const int ChapterFieldNumber = 3;
 
-	private static readonly FieldCodec<NewbieAdventureV2ChapterPb> _repeated_chapter_codec = FieldCodec.ForMessage<NewbieAdventureV2ChapterPb>(42u, NewbieAdventureV2ChapterPb.Parser);
+	private static readonly FieldCodec<NewbieAdventureV2ChapterPb> _repeated_chapter_codec = FieldCodec.ForMessage<NewbieAdventureV2ChapterPb>(26u, NewbieAdventureV2ChapterPb.Parser);
 
 	private readonly RepeatedField<NewbieAdventureV2ChapterPb> chapter_ = new RepeatedField<NewbieAdventureV2ChapterPb>();
 
@@ -142,12 +142,12 @@ public sealed class NewbieAdventureTaskUpdateNotify : IMessage<NewbieAdventureTa
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		chapter_.WriteTo(ref output, _repeated_chapter_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
 		}
-		chapter_.WriteTo(ref output, _repeated_chapter_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class NewbieAdventureTaskUpdateNotify : IMessage<NewbieAdventureTa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 42u:
+			case 26u:
 				chapter_.AddEntriesFrom(ref input, _repeated_chapter_codec);
+				break;
+			case 64u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

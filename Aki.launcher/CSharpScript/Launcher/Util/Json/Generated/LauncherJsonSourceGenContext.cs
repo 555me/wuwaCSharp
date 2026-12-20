@@ -21,6 +21,7 @@ using CSharpScript.Launcher.Update;
 namespace CSharpScript.Launcher.Util.Json.Generated;
 
 [JsonSourceGenerationOptions(GenerationMode = JsonSourceGenerationMode.Metadata, IncludeFields = true, DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull)]
+[JsonSerializable(typeof(ClientFightConfigData))]
 [JsonSerializable(typeof(EntryJson))]
 [JsonSerializable(typeof(PatchManifestJson))]
 [JsonSerializable(typeof(RemoteVideoConfig))]
@@ -54,6 +55,35 @@ namespace CSharpScript.Launcher.Util.Json.Generated;
 [JsonSerializable(typeof(Dictionary<string, double>))]
 [JsonSerializable(typeof(Dictionary<string, PatchManifestJson>))]
 [JsonSerializable(typeof(Dictionary<string, object>))]
+[JsonSerializable(typeof(List<string>))]
+[JsonSerializable(typeof(HotPatchLog))]
+[JsonSerializable(typeof(HotPatchLogResult))]
+[JsonSerializable(typeof(LoginLogEvent))]
+[JsonSerializable(typeof(AppLinksLog))]
+[JsonSerializable(typeof(HotPatchLogData))]
+[JsonSerializable(typeof(StorageAlertLog))]
+[JsonSerializable(typeof(InitialResDownloadStateLog))]
+[JsonSerializable(typeof(ResDownloadDeviceStorageState))]
+[JsonSerializable(typeof(InitialMobileResCleanUpViewStateLog))]
+[JsonSerializable(typeof(MobileResCleanUpStateLogContentData))]
+[JsonSerializable(typeof(MobileResCleanUpStateLog))]
+[JsonSerializable(typeof(MobileResCleanUpFinishStateLog))]
+[JsonSerializable(typeof(LauncherNetworkDetectionBaseLog))]
+[JsonSerializable(typeof(LauncherNetworkDetectionProgressLog))]
+[JsonSerializable(typeof(LauncherNetworkDetectionResultLog))]
+[JsonSerializable(typeof(LauncherVersionFirstDownloadTypeLog))]
+[JsonSerializable(typeof(LoginLogEventDefine))]
+[JsonSerializable(typeof(LoginProcessLink))]
+[JsonSerializable(typeof(HotPatchLoginReport))]
+[JsonSerializable(typeof(SdkGameLoadComplete))]
+[JsonSerializable(typeof(SdkReportData))]
+[JsonSerializable(typeof(SdkLogoReportData))]
+[JsonSerializable(typeof(SdkCheckVersionStart))]
+[JsonSerializable(typeof(SdkCheckVersionEnd))]
+[JsonSerializable(typeof(SdkCheckVersionFail))]
+[JsonSerializable(typeof(SdkResourceDownloadStart))]
+[JsonSerializable(typeof(SdkResourceDownloadEnd))]
+[JsonSerializable(typeof(SdkResourceDownloadFail))]
 [GeneratedCode("System.Text.Json.SourceGeneration", "9.0.12.26613")]
 internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeInfoResolver
 {
@@ -70,6 +100,10 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 	private JsonTypeInfo<GatewayLatencyConfigVo>? _GatewayLatencyConfigVo;
 
 	private JsonTypeInfo<NetHostInfo>? _NetHostInfo;
+
+	private JsonTypeInfo<AppLinksLog>? _AppLinksLog;
+
+	private JsonTypeInfo<ClientFightConfigData>? _ClientFightConfigData;
 
 	private JsonTypeInfo<EntryJson>? _EntryJson;
 
@@ -121,9 +155,57 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 
 	private JsonTypeInfo<GameWindowStateData>? _GameWindowStateData;
 
+	private JsonTypeInfo<SdkCheckVersionEnd>? _SdkCheckVersionEnd;
+
+	private JsonTypeInfo<SdkCheckVersionFail>? _SdkCheckVersionFail;
+
+	private JsonTypeInfo<SdkCheckVersionStart>? _SdkCheckVersionStart;
+
+	private JsonTypeInfo<SdkLogoReportData>? _SdkLogoReportData;
+
+	private JsonTypeInfo<SdkReportData>? _SdkReportData;
+
+	private JsonTypeInfo<SdkResourceDownloadEnd>? _SdkResourceDownloadEnd;
+
+	private JsonTypeInfo<SdkResourceDownloadFail>? _SdkResourceDownloadFail;
+
+	private JsonTypeInfo<SdkResourceDownloadStart>? _SdkResourceDownloadStart;
+
 	private JsonTypeInfo<UserInfo>? _UserInfo;
 
+	private JsonTypeInfo<HotPatchLog>? _HotPatchLog;
+
+	private JsonTypeInfo<HotPatchLogData>? _HotPatchLogData;
+
+	private JsonTypeInfo<HotPatchLoginReport>? _HotPatchLoginReport;
+
+	private JsonTypeInfo<HotPatchLogResult>? _HotPatchLogResult;
+
+	private JsonTypeInfo<InitialMobileResCleanUpViewStateLog>? _InitialMobileResCleanUpViewStateLog;
+
+	private JsonTypeInfo<InitialResDownloadStateLog>? _InitialResDownloadStateLog;
+
+	private JsonTypeInfo<LauncherNetworkDetectionBaseLog>? _LauncherNetworkDetectionBaseLog;
+
+	private JsonTypeInfo<LauncherNetworkDetectionProgressLog>? _LauncherNetworkDetectionProgressLog;
+
+	private JsonTypeInfo<LauncherNetworkDetectionResultLog>? _LauncherNetworkDetectionResultLog;
+
+	private JsonTypeInfo<LauncherVersionFirstDownloadTypeLog>? _LauncherVersionFirstDownloadTypeLog;
+
+	private JsonTypeInfo<LoginLogEvent>? _LoginLogEvent;
+
+	private JsonTypeInfo<LoginLogEventDefine>? _LoginLogEventDefine;
+
+	private JsonTypeInfo<LoginProcessLink>? _LoginProcessLink;
+
 	private JsonTypeInfo<ILocalSendedSave>? _ILocalSendedSave;
+
+	private JsonTypeInfo<MobileResCleanUpFinishStateLog>? _MobileResCleanUpFinishStateLog;
+
+	private JsonTypeInfo<MobileResCleanUpStateLog>? _MobileResCleanUpStateLog;
+
+	private JsonTypeInfo<MobileResCleanUpStateLogContentData>? _MobileResCleanUpStateLogContentData;
 
 	private JsonTypeInfo<INetworkDetectionConfig>? _INetworkDetectionConfig;
 
@@ -201,9 +283,15 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 
 	private JsonTypeInfo<RemoteVersionConfig>? _RemoteVersionConfig;
 
+	private JsonTypeInfo<ResDownloadDeviceStorageState>? _ResDownloadDeviceStorageState;
+
+	private JsonTypeInfo<SdkGameLoadComplete>? _SdkGameLoadComplete;
+
 	private JsonTypeInfo<LoginPlayerInfo>? _LoginPlayerInfo;
 
 	private JsonTypeInfo<UserRegionInfo>? _UserRegionInfo;
+
+	private JsonTypeInfo<StorageAlertLog>? _StorageAlertLog;
 
 	private JsonTypeInfo<HttpSubPackageResult>? _HttpSubPackageResult;
 
@@ -254,6 +342,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 	private JsonTypeInfo<List<ILoginServersData>>? _ListILoginServersData;
 
 	private JsonTypeInfo<List<IUdpProbe>>? _ListIUdpProbe;
+
+	private JsonTypeInfo<List<MobileResCleanUpStateLogContentData>>? _ListMobileResCleanUpStateLogContentData;
 
 	private JsonTypeInfo<List<IBlockDataContent>>? _ListIBlockDataContent;
 
@@ -315,6 +405,10 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 
 	public JsonTypeInfo<NetHostInfo> NetHostInfo => _NetHostInfo ?? (_NetHostInfo = (JsonTypeInfo<NetHostInfo>)Options.GetTypeInfo(typeof(NetHostInfo)));
 
+	public JsonTypeInfo<AppLinksLog> AppLinksLog => _AppLinksLog ?? (_AppLinksLog = (JsonTypeInfo<AppLinksLog>)Options.GetTypeInfo(typeof(AppLinksLog)));
+
+	public JsonTypeInfo<ClientFightConfigData> ClientFightConfigData => _ClientFightConfigData ?? (_ClientFightConfigData = (JsonTypeInfo<ClientFightConfigData>)Options.GetTypeInfo(typeof(ClientFightConfigData)));
+
 	public JsonTypeInfo<EntryJson> EntryJson => _EntryJson ?? (_EntryJson = (JsonTypeInfo<EntryJson>)Options.GetTypeInfo(typeof(EntryJson)));
 
 	public JsonTypeInfo<ICdnScoreCfg> ICdnScoreCfg => _ICdnScoreCfg ?? (_ICdnScoreCfg = (JsonTypeInfo<ICdnScoreCfg>)Options.GetTypeInfo(typeof(ICdnScoreCfg)));
@@ -365,9 +459,57 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 
 	public JsonTypeInfo<GameWindowStateData> GameWindowStateData => _GameWindowStateData ?? (_GameWindowStateData = (JsonTypeInfo<GameWindowStateData>)Options.GetTypeInfo(typeof(GameWindowStateData)));
 
+	public JsonTypeInfo<SdkCheckVersionEnd> SdkCheckVersionEnd => _SdkCheckVersionEnd ?? (_SdkCheckVersionEnd = (JsonTypeInfo<SdkCheckVersionEnd>)Options.GetTypeInfo(typeof(SdkCheckVersionEnd)));
+
+	public JsonTypeInfo<SdkCheckVersionFail> SdkCheckVersionFail => _SdkCheckVersionFail ?? (_SdkCheckVersionFail = (JsonTypeInfo<SdkCheckVersionFail>)Options.GetTypeInfo(typeof(SdkCheckVersionFail)));
+
+	public JsonTypeInfo<SdkCheckVersionStart> SdkCheckVersionStart => _SdkCheckVersionStart ?? (_SdkCheckVersionStart = (JsonTypeInfo<SdkCheckVersionStart>)Options.GetTypeInfo(typeof(SdkCheckVersionStart)));
+
+	public JsonTypeInfo<SdkLogoReportData> SdkLogoReportData => _SdkLogoReportData ?? (_SdkLogoReportData = (JsonTypeInfo<SdkLogoReportData>)Options.GetTypeInfo(typeof(SdkLogoReportData)));
+
+	public JsonTypeInfo<SdkReportData> SdkReportData => _SdkReportData ?? (_SdkReportData = (JsonTypeInfo<SdkReportData>)Options.GetTypeInfo(typeof(SdkReportData)));
+
+	public JsonTypeInfo<SdkResourceDownloadEnd> SdkResourceDownloadEnd => _SdkResourceDownloadEnd ?? (_SdkResourceDownloadEnd = (JsonTypeInfo<SdkResourceDownloadEnd>)Options.GetTypeInfo(typeof(SdkResourceDownloadEnd)));
+
+	public JsonTypeInfo<SdkResourceDownloadFail> SdkResourceDownloadFail => _SdkResourceDownloadFail ?? (_SdkResourceDownloadFail = (JsonTypeInfo<SdkResourceDownloadFail>)Options.GetTypeInfo(typeof(SdkResourceDownloadFail)));
+
+	public JsonTypeInfo<SdkResourceDownloadStart> SdkResourceDownloadStart => _SdkResourceDownloadStart ?? (_SdkResourceDownloadStart = (JsonTypeInfo<SdkResourceDownloadStart>)Options.GetTypeInfo(typeof(SdkResourceDownloadStart)));
+
 	public JsonTypeInfo<UserInfo> UserInfo => _UserInfo ?? (_UserInfo = (JsonTypeInfo<UserInfo>)Options.GetTypeInfo(typeof(UserInfo)));
 
+	public JsonTypeInfo<HotPatchLog> HotPatchLog => _HotPatchLog ?? (_HotPatchLog = (JsonTypeInfo<HotPatchLog>)Options.GetTypeInfo(typeof(HotPatchLog)));
+
+	public JsonTypeInfo<HotPatchLogData> HotPatchLogData => _HotPatchLogData ?? (_HotPatchLogData = (JsonTypeInfo<HotPatchLogData>)Options.GetTypeInfo(typeof(HotPatchLogData)));
+
+	public JsonTypeInfo<HotPatchLoginReport> HotPatchLoginReport => _HotPatchLoginReport ?? (_HotPatchLoginReport = (JsonTypeInfo<HotPatchLoginReport>)Options.GetTypeInfo(typeof(HotPatchLoginReport)));
+
+	public JsonTypeInfo<HotPatchLogResult> HotPatchLogResult => _HotPatchLogResult ?? (_HotPatchLogResult = (JsonTypeInfo<HotPatchLogResult>)Options.GetTypeInfo(typeof(HotPatchLogResult)));
+
+	public JsonTypeInfo<InitialMobileResCleanUpViewStateLog> InitialMobileResCleanUpViewStateLog => _InitialMobileResCleanUpViewStateLog ?? (_InitialMobileResCleanUpViewStateLog = (JsonTypeInfo<InitialMobileResCleanUpViewStateLog>)Options.GetTypeInfo(typeof(InitialMobileResCleanUpViewStateLog)));
+
+	public JsonTypeInfo<InitialResDownloadStateLog> InitialResDownloadStateLog => _InitialResDownloadStateLog ?? (_InitialResDownloadStateLog = (JsonTypeInfo<InitialResDownloadStateLog>)Options.GetTypeInfo(typeof(InitialResDownloadStateLog)));
+
+	public JsonTypeInfo<LauncherNetworkDetectionBaseLog> LauncherNetworkDetectionBaseLog => _LauncherNetworkDetectionBaseLog ?? (_LauncherNetworkDetectionBaseLog = (JsonTypeInfo<LauncherNetworkDetectionBaseLog>)Options.GetTypeInfo(typeof(LauncherNetworkDetectionBaseLog)));
+
+	public JsonTypeInfo<LauncherNetworkDetectionProgressLog> LauncherNetworkDetectionProgressLog => _LauncherNetworkDetectionProgressLog ?? (_LauncherNetworkDetectionProgressLog = (JsonTypeInfo<LauncherNetworkDetectionProgressLog>)Options.GetTypeInfo(typeof(LauncherNetworkDetectionProgressLog)));
+
+	public JsonTypeInfo<LauncherNetworkDetectionResultLog> LauncherNetworkDetectionResultLog => _LauncherNetworkDetectionResultLog ?? (_LauncherNetworkDetectionResultLog = (JsonTypeInfo<LauncherNetworkDetectionResultLog>)Options.GetTypeInfo(typeof(LauncherNetworkDetectionResultLog)));
+
+	public JsonTypeInfo<LauncherVersionFirstDownloadTypeLog> LauncherVersionFirstDownloadTypeLog => _LauncherVersionFirstDownloadTypeLog ?? (_LauncherVersionFirstDownloadTypeLog = (JsonTypeInfo<LauncherVersionFirstDownloadTypeLog>)Options.GetTypeInfo(typeof(LauncherVersionFirstDownloadTypeLog)));
+
+	public JsonTypeInfo<LoginLogEvent> LoginLogEvent => _LoginLogEvent ?? (_LoginLogEvent = (JsonTypeInfo<LoginLogEvent>)Options.GetTypeInfo(typeof(LoginLogEvent)));
+
+	public JsonTypeInfo<LoginLogEventDefine> LoginLogEventDefine => _LoginLogEventDefine ?? (_LoginLogEventDefine = (JsonTypeInfo<LoginLogEventDefine>)Options.GetTypeInfo(typeof(LoginLogEventDefine)));
+
+	public JsonTypeInfo<LoginProcessLink> LoginProcessLink => _LoginProcessLink ?? (_LoginProcessLink = (JsonTypeInfo<LoginProcessLink>)Options.GetTypeInfo(typeof(LoginProcessLink)));
+
 	public JsonTypeInfo<ILocalSendedSave> ILocalSendedSave => _ILocalSendedSave ?? (_ILocalSendedSave = (JsonTypeInfo<ILocalSendedSave>)Options.GetTypeInfo(typeof(ILocalSendedSave)));
+
+	public JsonTypeInfo<MobileResCleanUpFinishStateLog> MobileResCleanUpFinishStateLog => _MobileResCleanUpFinishStateLog ?? (_MobileResCleanUpFinishStateLog = (JsonTypeInfo<MobileResCleanUpFinishStateLog>)Options.GetTypeInfo(typeof(MobileResCleanUpFinishStateLog)));
+
+	public JsonTypeInfo<MobileResCleanUpStateLog> MobileResCleanUpStateLog => _MobileResCleanUpStateLog ?? (_MobileResCleanUpStateLog = (JsonTypeInfo<MobileResCleanUpStateLog>)Options.GetTypeInfo(typeof(MobileResCleanUpStateLog)));
+
+	public JsonTypeInfo<MobileResCleanUpStateLogContentData> MobileResCleanUpStateLogContentData => _MobileResCleanUpStateLogContentData ?? (_MobileResCleanUpStateLogContentData = (JsonTypeInfo<MobileResCleanUpStateLogContentData>)Options.GetTypeInfo(typeof(MobileResCleanUpStateLogContentData)));
 
 	public JsonTypeInfo<INetworkDetectionConfig> INetworkDetectionConfig => _INetworkDetectionConfig ?? (_INetworkDetectionConfig = (JsonTypeInfo<INetworkDetectionConfig>)Options.GetTypeInfo(typeof(INetworkDetectionConfig)));
 
@@ -445,9 +587,15 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 
 	public JsonTypeInfo<RemoteVersionConfig> RemoteVersionConfig => _RemoteVersionConfig ?? (_RemoteVersionConfig = (JsonTypeInfo<RemoteVersionConfig>)Options.GetTypeInfo(typeof(RemoteVersionConfig)));
 
+	public JsonTypeInfo<ResDownloadDeviceStorageState> ResDownloadDeviceStorageState => _ResDownloadDeviceStorageState ?? (_ResDownloadDeviceStorageState = (JsonTypeInfo<ResDownloadDeviceStorageState>)Options.GetTypeInfo(typeof(ResDownloadDeviceStorageState)));
+
+	public JsonTypeInfo<SdkGameLoadComplete> SdkGameLoadComplete => _SdkGameLoadComplete ?? (_SdkGameLoadComplete = (JsonTypeInfo<SdkGameLoadComplete>)Options.GetTypeInfo(typeof(SdkGameLoadComplete)));
+
 	public JsonTypeInfo<LoginPlayerInfo> LoginPlayerInfo => _LoginPlayerInfo ?? (_LoginPlayerInfo = (JsonTypeInfo<LoginPlayerInfo>)Options.GetTypeInfo(typeof(LoginPlayerInfo)));
 
 	public JsonTypeInfo<UserRegionInfo> UserRegionInfo => _UserRegionInfo ?? (_UserRegionInfo = (JsonTypeInfo<UserRegionInfo>)Options.GetTypeInfo(typeof(UserRegionInfo)));
+
+	public JsonTypeInfo<StorageAlertLog> StorageAlertLog => _StorageAlertLog ?? (_StorageAlertLog = (JsonTypeInfo<StorageAlertLog>)Options.GetTypeInfo(typeof(StorageAlertLog)));
 
 	public JsonTypeInfo<HttpSubPackageResult> HttpSubPackageResult => _HttpSubPackageResult ?? (_HttpSubPackageResult = (JsonTypeInfo<HttpSubPackageResult>)Options.GetTypeInfo(typeof(HttpSubPackageResult)));
 
@@ -498,6 +646,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 	public JsonTypeInfo<List<ILoginServersData>> ListILoginServersData => _ListILoginServersData ?? (_ListILoginServersData = (JsonTypeInfo<List<ILoginServersData>>)Options.GetTypeInfo(typeof(List<ILoginServersData>)));
 
 	public JsonTypeInfo<List<IUdpProbe>> ListIUdpProbe => _ListIUdpProbe ?? (_ListIUdpProbe = (JsonTypeInfo<List<IUdpProbe>>)Options.GetTypeInfo(typeof(List<IUdpProbe>)));
+
+	public JsonTypeInfo<List<MobileResCleanUpStateLogContentData>> ListMobileResCleanUpStateLogContentData => _ListMobileResCleanUpStateLogContentData ?? (_ListMobileResCleanUpStateLogContentData = (JsonTypeInfo<List<MobileResCleanUpStateLogContentData>>)Options.GetTypeInfo(typeof(List<MobileResCleanUpStateLogContentData>)));
 
 	public JsonTypeInfo<List<IBlockDataContent>> ListIBlockDataContent => _ListIBlockDataContent ?? (_ListIBlockDataContent = (JsonTypeInfo<List<IBlockDataContent>>)Options.GetTypeInfo(typeof(List<IBlockDataContent>)));
 
@@ -752,6 +902,259 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		return array;
 	}
 
+	private JsonTypeInfo<AppLinksLog> Create_AppLinksLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<AppLinksLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<AppLinksLog> objectInfo = new JsonObjectInfoValues<AppLinksLog>
+			{
+				ObjectCreator = () => new AppLinksLog(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => AppLinksLogPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(AppLinksLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] AppLinksLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[8];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(AppLinksLog),
+			Converter = null,
+			Getter = (object obj) => ((AppLinksLog)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((AppLinksLog)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(AppLinksLog).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo2 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(AppLinksLog),
+			Converter = null,
+			Getter = (object obj) => ((AppLinksLog)obj).event_time,
+			Setter = (object obj, string? value) =>
+			{
+				((AppLinksLog)obj).event_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(AppLinksLog).GetField("event_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(AppLinksLog),
+			Converter = null,
+			Getter = (object obj) => ((AppLinksLog)obj).s_step_id,
+			Setter = (object obj, string? value) =>
+			{
+				((AppLinksLog)obj).s_step_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_step_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(AppLinksLog).GetField("s_step_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(AppLinksLog),
+			Converter = null,
+			Getter = (object obj) => ((AppLinksLog)obj).s_deepvalue,
+			Setter = (object obj, string? value) =>
+			{
+				((AppLinksLog)obj).s_deepvalue = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_deepvalue",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(AppLinksLog).GetField("s_deepvalue", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(AppLinksLog),
+			Converter = null,
+			Getter = (object obj) => ((AppLinksLog)obj).s_source,
+			Setter = (object obj, string? value) =>
+			{
+				((AppLinksLog)obj).s_source = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_source",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(AppLinksLog).GetField("s_source", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		JsonPropertyInfoValues<string> propertyInfo6 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(AppLinksLog),
+			Converter = null,
+			Getter = (object obj) => ((AppLinksLog)obj).device_id,
+			Setter = (object obj, string? value) =>
+			{
+				((AppLinksLog)obj).device_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "device_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(AppLinksLog).GetField("device_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		JsonPropertyInfoValues<string> propertyInfo7 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(AppLinksLog),
+			Converter = null,
+			Getter = (object obj) => ((AppLinksLog)obj).client_platform,
+			Setter = (object obj, string? value) =>
+			{
+				((AppLinksLog)obj).client_platform = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "client_platform",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(AppLinksLog).GetField("client_platform", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		array[6].IsGetNullable = false;
+		array[6].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo8 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(AppLinksLog),
+			Converter = null,
+			Getter = (object obj) => ((AppLinksLog)obj).s_client_version,
+			Setter = (object obj, string? value) =>
+			{
+				((AppLinksLog)obj).s_client_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_client_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(AppLinksLog).GetField("s_client_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		array[7].IsGetNullable = false;
+		array[7].IsSetNullable = false;
+		return array;
+	}
+
+	private JsonTypeInfo<ClientFightConfigData> Create_ClientFightConfigData(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<ClientFightConfigData> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<ClientFightConfigData> objectInfo = new JsonObjectInfoValues<ClientFightConfigData>
+			{
+				ObjectCreator = () => new ClientFightConfigData(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => ClientFightConfigDataPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(ClientFightConfigData).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] ClientFightConfigDataPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = true,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ClientFightConfigData),
+			Converter = null,
+			Getter = (object obj) => ((ClientFightConfigData)obj).clientMd5,
+			Setter = (object obj, string? value) =>
+			{
+				((ClientFightConfigData)obj).clientMd5 = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "clientMd5",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ClientFightConfigData).GetProperty("clientMd5", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, typeof(string), Array.Empty<Type>(), null)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		return array;
+	}
+
 	private JsonTypeInfo<EntryJson> Create_EntryJson(JsonSerializerOptions options)
 	{
 		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<EntryJson> jsonTypeInfo))
@@ -774,7 +1177,7 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 
 	private static JsonPropertyInfo[] EntryJsonPropInit(JsonSerializerOptions options)
 	{
-		JsonPropertyInfo[] array = new JsonPropertyInfo[30];
+		JsonPropertyInfo[] array = new JsonPropertyInfo[32];
 		JsonPropertyInfoValues<List<ICdnUrlData>> propertyInfo = new JsonPropertyInfoValues<List<ICdnUrlData>>
 		{
 			IsProperty = false,
@@ -950,6 +1353,27 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			IsVirtual = false,
 			DeclaringType = typeof(EntryJson),
 			Converter = null,
+			Getter = (object obj) => ((EntryJson)obj).EnablePatchRecovery,
+			Setter = (object obj, bool? value) =>
+			{
+				((EntryJson)obj).EnablePatchRecovery = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "EnablePatchRecovery",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(EntryJson).GetField("EnablePatchRecovery", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		JsonPropertyInfoValues<bool?> propertyInfo10 = new JsonPropertyInfoValues<bool?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(EntryJson),
+			Converter = null,
 			Getter = (object obj) => ((EntryJson)obj).AsyncCheck,
 			Setter = (object obj, bool? value) =>
 			{
@@ -963,8 +1387,29 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("AsyncCheck", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
-		JsonPropertyInfoValues<bool?> propertyInfo10 = new JsonPropertyInfoValues<bool?>
+		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
+		JsonPropertyInfoValues<bool?> propertyInfo11 = new JsonPropertyInfoValues<bool?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(EntryJson),
+			Converter = null,
+			Getter = (object obj) => ((EntryJson)obj).EnableShaderEarlyCompile,
+			Setter = (object obj, bool? value) =>
+			{
+				((EntryJson)obj).EnableShaderEarlyCompile = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "EnableShaderEarlyCompile",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(EntryJson).GetField("EnableShaderEarlyCompile", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
+		JsonPropertyInfoValues<bool?> propertyInfo12 = new JsonPropertyInfoValues<bool?>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -984,8 +1429,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("NewHttpTimer", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
-		JsonPropertyInfoValues<bool?> propertyInfo11 = new JsonPropertyInfoValues<bool?>
+		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
+		JsonPropertyInfoValues<bool?> propertyInfo13 = new JsonPropertyInfoValues<bool?>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1005,8 +1450,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("NewHttpApi", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
-		JsonPropertyInfoValues<string> propertyInfo12 = new JsonPropertyInfoValues<string>
+		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
+		JsonPropertyInfoValues<string> propertyInfo14 = new JsonPropertyInfoValues<string>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1026,8 +1471,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("GARUrl", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
-		JsonPropertyInfoValues<string[]> propertyInfo13 = new JsonPropertyInfoValues<string[]>
+		array[13] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo14);
+		JsonPropertyInfoValues<string[]> propertyInfo15 = new JsonPropertyInfoValues<string[]>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1047,8 +1492,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("GARUrls", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
-		JsonPropertyInfoValues<ITDConfig> propertyInfo14 = new JsonPropertyInfoValues<ITDConfig>
+		array[14] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo15);
+		JsonPropertyInfoValues<ITDConfig> propertyInfo16 = new JsonPropertyInfoValues<ITDConfig>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1068,8 +1513,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("TDCfg", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[13] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo14);
-		JsonPropertyInfoValues<ITDConfig> propertyInfo15 = new JsonPropertyInfoValues<ITDConfig>
+		array[15] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo16);
+		JsonPropertyInfoValues<ITDConfig> propertyInfo17 = new JsonPropertyInfoValues<ITDConfig>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1089,8 +1534,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("KDCfg", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[14] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo15);
-		JsonPropertyInfoValues<string[]> propertyInfo16 = new JsonPropertyInfoValues<string[]>
+		array[16] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo17);
+		JsonPropertyInfoValues<string[]> propertyInfo18 = new JsonPropertyInfoValues<string[]>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1110,10 +1555,10 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("ServerTimeUrl", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[15] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo16);
-		array[15].IsGetNullable = false;
-		array[15].IsSetNullable = false;
-		JsonPropertyInfoValues<ILogReport> propertyInfo17 = new JsonPropertyInfoValues<ILogReport>
+		array[17] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo18);
+		array[17].IsGetNullable = false;
+		array[17].IsSetNullable = false;
+		JsonPropertyInfoValues<ILogReport> propertyInfo19 = new JsonPropertyInfoValues<ILogReport>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1133,8 +1578,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("LogReport", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[16] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo17);
-		JsonPropertyInfoValues<IUpdateUrl> propertyInfo18 = new JsonPropertyInfoValues<IUpdateUrl>
+		array[18] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo19);
+		JsonPropertyInfoValues<IUpdateUrl> propertyInfo20 = new JsonPropertyInfoValues<IUpdateUrl>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1154,8 +1599,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("PackageUpdateUrl", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[17] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo18);
-		JsonPropertyInfoValues<IUpdateUrl> propertyInfo19 = new JsonPropertyInfoValues<IUpdateUrl>
+		array[19] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo20);
+		JsonPropertyInfoValues<IUpdateUrl> propertyInfo21 = new JsonPropertyInfoValues<IUpdateUrl>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1175,8 +1620,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("PackageUpdateDescUrl", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[18] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo19);
-		JsonPropertyInfoValues<IUpdateUrl> propertyInfo20 = new JsonPropertyInfoValues<IUpdateUrl>
+		array[20] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo21);
+		JsonPropertyInfoValues<IUpdateUrl> propertyInfo22 = new JsonPropertyInfoValues<IUpdateUrl>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1196,8 +1641,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("ParallelPackageDescUrl", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[19] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo20);
-		JsonPropertyInfoValues<bool?> propertyInfo21 = new JsonPropertyInfoValues<bool?>
+		array[21] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo22);
+		JsonPropertyInfoValues<bool?> propertyInfo23 = new JsonPropertyInfoValues<bool?>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1217,8 +1662,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("IosAuditFirstDownloadTip", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[20] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo21);
-		JsonPropertyInfoValues<string> propertyInfo22 = new JsonPropertyInfoValues<string>
+		array[22] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo23);
+		JsonPropertyInfoValues<string> propertyInfo24 = new JsonPropertyInfoValues<string>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1238,8 +1683,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("MixUri", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[21] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo22);
-		JsonPropertyInfoValues<string> propertyInfo23 = new JsonPropertyInfoValues<string>
+		array[23] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo24);
+		JsonPropertyInfoValues<string> propertyInfo25 = new JsonPropertyInfoValues<string>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1259,8 +1704,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("ResUri", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[22] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo23);
-		JsonPropertyInfoValues<IGachaUrl> propertyInfo24 = new JsonPropertyInfoValues<IGachaUrl>
+		array[24] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo25);
+		JsonPropertyInfoValues<IGachaUrl> propertyInfo26 = new JsonPropertyInfoValues<IGachaUrl>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1280,8 +1725,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("GachaUrl", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[23] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo24);
-		JsonPropertyInfoValues<IGrayBoxConfig> propertyInfo25 = new JsonPropertyInfoValues<IGrayBoxConfig>
+		array[25] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo26);
+		JsonPropertyInfoValues<IGrayBoxConfig> propertyInfo27 = new JsonPropertyInfoValues<IGrayBoxConfig>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1301,8 +1746,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("GrayBox", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[24] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo25);
-		JsonPropertyInfoValues<Dictionary<string, VulkanSettingConfig>> propertyInfo26 = new JsonPropertyInfoValues<Dictionary<string, VulkanSettingConfig>>
+		array[26] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo27);
+		JsonPropertyInfoValues<Dictionary<string, VulkanSettingConfig>> propertyInfo28 = new JsonPropertyInfoValues<Dictionary<string, VulkanSettingConfig>>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1322,8 +1767,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("VulkanSettings", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[25] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo26);
-		JsonPropertyInfoValues<Dictionary<string, IUdpRegion>> propertyInfo27 = new JsonPropertyInfoValues<Dictionary<string, IUdpRegion>>
+		array[27] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo28);
+		JsonPropertyInfoValues<Dictionary<string, IUdpRegion>> propertyInfo29 = new JsonPropertyInfoValues<Dictionary<string, IUdpRegion>>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1343,8 +1788,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("UdpDelay", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[26] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo27);
-		JsonPropertyInfoValues<IEvalConfig> propertyInfo28 = new JsonPropertyInfoValues<IEvalConfig>
+		array[28] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo29);
+		JsonPropertyInfoValues<IEvalConfig> propertyInfo30 = new JsonPropertyInfoValues<IEvalConfig>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1364,8 +1809,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("CdnEvalCfg", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[27] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo28);
-		JsonPropertyInfoValues<ICdnScoreCfg> propertyInfo29 = new JsonPropertyInfoValues<ICdnScoreCfg>
+		array[29] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo30);
+		JsonPropertyInfoValues<ICdnScoreCfg> propertyInfo31 = new JsonPropertyInfoValues<ICdnScoreCfg>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1385,8 +1830,8 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("CdnScoreCfg", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[28] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo29);
-		JsonPropertyInfoValues<Dictionary<string, string>> propertyInfo30 = new JsonPropertyInfoValues<Dictionary<string, string>>
+		array[30] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo31);
+		JsonPropertyInfoValues<Dictionary<string, string>> propertyInfo32 = new JsonPropertyInfoValues<Dictionary<string, string>>
 		{
 			IsProperty = false,
 			IsPublic = true,
@@ -1406,7 +1851,7 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			JsonPropertyName = null,
 			AttributeProviderFactory = () => typeof(EntryJson).GetField("SDKEnvironment", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
-		array[29] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo30);
+		array[31] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo32);
 		return array;
 	}
 
@@ -3418,6 +3863,510 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		return array;
 	}
 
+	private JsonTypeInfo<SdkCheckVersionEnd> Create_SdkCheckVersionEnd(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkCheckVersionEnd> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkCheckVersionEnd> objectInfo = new JsonObjectInfoValues<SdkCheckVersionEnd>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkCheckVersionEnd((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkCheckVersionEndPropInit(options),
+				ConstructorParameterMetadataInitializer = SdkCheckVersionEndCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkCheckVersionEnd).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkCheckVersionEndPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkCheckVersionEndCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<SdkCheckVersionFail> Create_SdkCheckVersionFail(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkCheckVersionFail> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkCheckVersionFail> objectInfo = new JsonObjectInfoValues<SdkCheckVersionFail>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkCheckVersionFail((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkCheckVersionFailPropInit(options),
+				ConstructorParameterMetadataInitializer = SdkCheckVersionFailCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkCheckVersionFail).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkCheckVersionFailPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkCheckVersionFailCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<SdkCheckVersionStart> Create_SdkCheckVersionStart(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkCheckVersionStart> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkCheckVersionStart> objectInfo = new JsonObjectInfoValues<SdkCheckVersionStart>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkCheckVersionStart((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkCheckVersionStartPropInit(options),
+				ConstructorParameterMetadataInitializer = SdkCheckVersionStartCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkCheckVersionStart).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkCheckVersionStartPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkCheckVersionStartCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<SdkLogoReportData> Create_SdkLogoReportData(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkLogoReportData> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkLogoReportData> objectInfo = new JsonObjectInfoValues<SdkLogoReportData>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkLogoReportData((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkLogoReportDataPropInit(options),
+				ConstructorParameterMetadataInitializer = SdkLogoReportDataCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkLogoReportData).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkLogoReportDataPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkLogoReportDataCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<SdkReportData> Create_SdkReportData(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkReportData> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkReportData> objectInfo = new JsonObjectInfoValues<SdkReportData>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkReportData((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkReportDataPropInit(options),
+				ConstructorParameterMetadataInitializer = SdkReportDataCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkReportData).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkReportDataPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkReportDataCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<SdkResourceDownloadEnd> Create_SdkResourceDownloadEnd(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkResourceDownloadEnd> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkResourceDownloadEnd> objectInfo = new JsonObjectInfoValues<SdkResourceDownloadEnd>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkResourceDownloadEnd((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkResourceDownloadEndPropInit(options),
+				ConstructorParameterMetadataInitializer = SdkResourceDownloadEndCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkResourceDownloadEnd).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkResourceDownloadEndPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkResourceDownloadEndCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<SdkResourceDownloadFail> Create_SdkResourceDownloadFail(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkResourceDownloadFail> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkResourceDownloadFail> objectInfo = new JsonObjectInfoValues<SdkResourceDownloadFail>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkResourceDownloadFail((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkResourceDownloadFailPropInit(options),
+				ConstructorParameterMetadataInitializer = SdkResourceDownloadFailCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkResourceDownloadFail).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkResourceDownloadFailPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkResourceDownloadFailCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<SdkResourceDownloadStart> Create_SdkResourceDownloadStart(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkResourceDownloadStart> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkResourceDownloadStart> objectInfo = new JsonObjectInfoValues<SdkResourceDownloadStart>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkResourceDownloadStart((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkResourceDownloadStartPropInit(options),
+				ConstructorParameterMetadataInitializer = SdkResourceDownloadStartCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkResourceDownloadStart).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkResourceDownloadStartPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkResourceDownloadStartCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
 	private JsonTypeInfo<UserInfo> Create_UserInfo(JsonSerializerOptions options)
 	{
 		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<UserInfo> jsonTypeInfo))
@@ -3462,6 +4411,2917 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 			AttributeProviderFactory = () => typeof(UserInfo).GetField("channelId", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
 		};
 		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private JsonTypeInfo<HotPatchLog> Create_HotPatchLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<HotPatchLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<HotPatchLog> objectInfo = new JsonObjectInfoValues<HotPatchLog>
+			{
+				ObjectCreator = () => new HotPatchLog(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => HotPatchLogPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(HotPatchLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] HotPatchLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[29];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo2 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_client_version,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_client_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_client_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_client_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).event_time,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).event_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("event_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_step_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_step_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_step_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_step_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_url_prefix,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_url_prefix = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_url_prefix",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_url_prefix", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		JsonPropertyInfoValues<string> propertyInfo6 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_file_name,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_file_name = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_file_name",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_file_name", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		JsonPropertyInfoValues<string> propertyInfo7 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_try_count,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).i_try_count = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_try_count",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_try_count", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		JsonPropertyInfoValues<string> propertyInfo8 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_download_state,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).i_download_state = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_state",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_download_state", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		JsonPropertyInfoValues<string> propertyInfo9 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_update_type,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_update_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_update_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_update_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		JsonPropertyInfoValues<string> propertyInfo10 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_step_result,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_step_result = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_step_result",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_step_result", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
+		JsonPropertyInfoValues<long?> propertyInfo11 = new JsonPropertyInfoValues<long?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_latest_time,
+			Setter = (object obj, long? value) =>
+			{
+				((HotPatchLog)obj).i_latest_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_latest_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_latest_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
+		JsonPropertyInfoValues<long?> propertyInfo12 = new JsonPropertyInfoValues<long?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_out_date_time,
+			Setter = (object obj, long? value) =>
+			{
+				((HotPatchLog)obj).i_out_date_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_out_date_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_out_date_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
+		JsonPropertyInfoValues<long?> propertyInfo13 = new JsonPropertyInfoValues<long?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).l_trigger_time,
+			Setter = (object obj, long? value) =>
+			{
+				((HotPatchLog)obj).l_trigger_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "l_trigger_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("l_trigger_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
+		JsonPropertyInfoValues<string> propertyInfo14 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_download_speed,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_download_speed = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_download_speed",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_download_speed", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[13] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo14);
+		JsonPropertyInfoValues<int?> propertyInfo15 = new JsonPropertyInfoValues<int?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_download_size,
+			Setter = (object obj, int? value) =>
+			{
+				((HotPatchLog)obj).i_download_size = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_size",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_download_size", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[14] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo15);
+		JsonPropertyInfoValues<float?> propertyInfo16 = new JsonPropertyInfoValues<float?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).f_download_spend,
+			Setter = (object obj, float? value) =>
+			{
+				((HotPatchLog)obj).f_download_spend = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "f_download_spend",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("f_download_spend", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[15] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo16);
+		JsonPropertyInfoValues<string> propertyInfo17 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).device_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).device_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "device_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("device_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[16] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo17);
+		JsonPropertyInfoValues<string> propertyInfo18 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).client_platform,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).client_platform = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "client_platform",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("client_platform", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[17] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo18);
+		array[17].IsGetNullable = false;
+		array[17].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo19 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).net_status,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).net_status = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "net_status",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("net_status", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[18] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo19);
+		array[18].IsGetNullable = false;
+		array[18].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo20 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_version,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[19] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo20);
+		array[19].IsGetNullable = false;
+		array[19].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo21 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).s_device_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).s_device_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_device_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("s_device_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[20] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo21);
+		array[20].IsGetNullable = false;
+		array[20].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo22 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).unique_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).unique_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "unique_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("unique_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[21] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo22);
+		array[21].IsGetNullable = false;
+		array[21].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo23 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).player_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLog)obj).player_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "player_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("player_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[22] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo23);
+		array[22].IsGetNullable = false;
+		array[22].IsSetNullable = false;
+		JsonPropertyInfoValues<int?> propertyInfo24 = new JsonPropertyInfoValues<int?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_need_update,
+			Setter = (object obj, int? value) =>
+			{
+				((HotPatchLog)obj).i_need_update = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_need_update",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_need_update", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[23] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo24);
+		JsonPropertyInfoValues<int?> propertyInfo25 = new JsonPropertyInfoValues<int?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_type,
+			Setter = (object obj, int? value) =>
+			{
+				((HotPatchLog)obj).i_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[24] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo25);
+		JsonPropertyInfoValues<int?> propertyInfo26 = new JsonPropertyInfoValues<int?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_download_time,
+			Setter = (object obj, int? value) =>
+			{
+				((HotPatchLog)obj).i_download_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_download_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[25] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo26);
+		JsonPropertyInfoValues<int?> propertyInfo27 = new JsonPropertyInfoValues<int?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_download_type,
+			Setter = (object obj, int? value) =>
+			{
+				((HotPatchLog)obj).i_download_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_download_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[26] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo27);
+		JsonPropertyInfoValues<int?> propertyInfo28 = new JsonPropertyInfoValues<int?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_avg_speed,
+			Setter = (object obj, int? value) =>
+			{
+				((HotPatchLog)obj).i_avg_speed = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_avg_speed",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_avg_speed", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[27] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo28);
+		JsonPropertyInfoValues<int?> propertyInfo29 = new JsonPropertyInfoValues<int?>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLog),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLog)obj).i_resource_size,
+			Setter = (object obj, int? value) =>
+			{
+				((HotPatchLog)obj).i_resource_size = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_resource_size",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLog).GetField("i_resource_size", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[28] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo29);
+		return array;
+	}
+
+	private JsonTypeInfo<HotPatchLogData> Create_HotPatchLogData(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<HotPatchLogData> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<HotPatchLogData> objectInfo = new JsonObjectInfoValues<HotPatchLogData>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new HotPatchLogData((string)args[0], (string)args[1], (string)args[2]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => HotPatchLogDataPropInit(options),
+				ConstructorParameterMetadataInitializer = HotPatchLogDataCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(HotPatchLogData).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[3]
+				{
+					typeof(string),
+					typeof(string),
+					typeof(string)
+				}, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] HotPatchLogDataPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[3];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo2 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).unique_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).unique_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "unique_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("unique_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).player_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).player_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "player_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("player_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] HotPatchLogDataCtorParamInit()
+	{
+		return new JsonParameterInfoValues[3]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventId",
+				ParameterType = typeof(string),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "uniqueId",
+				ParameterType = typeof(string),
+				Position = 1,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "playerId",
+				ParameterType = typeof(string),
+				Position = 2,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<HotPatchLoginReport> Create_HotPatchLoginReport(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<HotPatchLoginReport> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<HotPatchLoginReport> objectInfo = new JsonObjectInfoValues<HotPatchLoginReport>
+			{
+				ObjectCreator = () => new HotPatchLoginReport(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => HotPatchLoginReportPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(HotPatchLoginReport).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] HotPatchLoginReportPropInit(JsonSerializerOptions options)
+	{
+		return new JsonPropertyInfo[0];
+	}
+
+	private JsonTypeInfo<HotPatchLogResult> Create_HotPatchLogResult(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<HotPatchLogResult> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<HotPatchLogResult> objectInfo = new JsonObjectInfoValues<HotPatchLogResult>
+			{
+				ObjectCreator = () => new HotPatchLogResult(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => HotPatchLogResultPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(HotPatchLogResult).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] HotPatchLogResultPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[2];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogResult),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogResult)obj).success,
+			Setter = (object obj, bool value) =>
+			{
+				((HotPatchLogResult)obj).success = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "success",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogResult).GetField("success", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		JsonPropertyInfoValues<object> propertyInfo2 = new JsonPropertyInfoValues<object>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogResult),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogResult)obj).info,
+			Setter = (object obj, object? value) =>
+			{
+				((HotPatchLogResult)obj).info = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "info",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogResult).GetField("info", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		return array;
+	}
+
+	private JsonTypeInfo<InitialMobileResCleanUpViewStateLog> Create_InitialMobileResCleanUpViewStateLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<InitialMobileResCleanUpViewStateLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<InitialMobileResCleanUpViewStateLog> objectInfo = new JsonObjectInfoValues<InitialMobileResCleanUpViewStateLog>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new InitialMobileResCleanUpViewStateLog((int)args[0], (string)args[1], (string)args[2], (int)args[3], (string)args[4]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => InitialMobileResCleanUpViewStateLogPropInit(options),
+				ConstructorParameterMetadataInitializer = InitialMobileResCleanUpViewStateLogCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(InitialMobileResCleanUpViewStateLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[5]
+				{
+					typeof(int),
+					typeof(string),
+					typeof(string),
+					typeof(int),
+					typeof(string)
+				}, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] InitialMobileResCleanUpViewStateLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[6];
+		JsonPropertyInfoValues<int> propertyInfo = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialMobileResCleanUpViewStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialMobileResCleanUpViewStateLog)obj).i_remaining_space,
+			Setter = (object obj, int value) =>
+			{
+				((InitialMobileResCleanUpViewStateLog)obj).i_remaining_space = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_remaining_space",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialMobileResCleanUpViewStateLog).GetField("i_remaining_space", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		JsonPropertyInfoValues<int> propertyInfo2 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialMobileResCleanUpViewStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialMobileResCleanUpViewStateLog)obj).i_type,
+			Setter = (object obj, int value) =>
+			{
+				((InitialMobileResCleanUpViewStateLog)obj).i_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialMobileResCleanUpViewStateLog).GetField("i_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialMobileResCleanUpViewStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialMobileResCleanUpViewStateLog)obj).s_trace_id,
+			Setter = (object obj, string? value) =>
+			{
+				((InitialMobileResCleanUpViewStateLog)obj).s_trace_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_trace_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialMobileResCleanUpViewStateLog).GetField("s_trace_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).unique_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).unique_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "unique_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("unique_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		array[4].IsGetNullable = false;
+		array[4].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo6 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).player_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).player_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "player_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("player_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		array[5].IsGetNullable = false;
+		array[5].IsSetNullable = false;
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] InitialMobileResCleanUpViewStateLogCtorParamInit()
+	{
+		return new JsonParameterInfoValues[5]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "canCleanUpSpace",
+				ParameterType = typeof(int),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "uniqueId",
+				ParameterType = typeof(string),
+				Position = 1,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "traceId",
+				ParameterType = typeof(string),
+				Position = 2,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "chooseByUser",
+				ParameterType = typeof(int),
+				Position = 3,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "playerId",
+				ParameterType = typeof(string),
+				Position = 4,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<InitialResDownloadStateLog> Create_InitialResDownloadStateLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<InitialResDownloadStateLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<InitialResDownloadStateLog> objectInfo = new JsonObjectInfoValues<InitialResDownloadStateLog>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new InitialResDownloadStateLog((int)args[0], (int)args[1], (int)args[2], (string)args[3], (string)args[4], (int)args[5], (int)args[6], (int)args[7], (string)args[8]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => InitialResDownloadStateLogPropInit(options),
+				ConstructorParameterMetadataInitializer = InitialResDownloadStateLogCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[9]
+				{
+					typeof(int),
+					typeof(int),
+					typeof(int),
+					typeof(string),
+					typeof(string),
+					typeof(int),
+					typeof(int),
+					typeof(int),
+					typeof(string)
+				}, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] InitialResDownloadStateLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[13];
+		JsonPropertyInfoValues<int> propertyInfo = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_download_type,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_download_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_download_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		JsonPropertyInfoValues<int> propertyInfo2 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_download_time,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_download_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_download_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		JsonPropertyInfoValues<int> propertyInfo3 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_download_status,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_download_status = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_status",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_download_status", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).s_trace_id,
+			Setter = (object obj, string? value) =>
+			{
+				((InitialResDownloadStateLog)obj).s_trace_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_trace_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("s_trace_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		JsonPropertyInfoValues<int> propertyInfo5 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_type,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		JsonPropertyInfoValues<int> propertyInfo6 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_remaining_space,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_remaining_space = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_remaining_space",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_remaining_space", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		JsonPropertyInfoValues<int> propertyInfo7 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_required_space,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_required_space = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_required_space",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_required_space", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		JsonPropertyInfoValues<int> propertyInfo8 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_download_pkg,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_download_pkg = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_pkg",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_download_pkg", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		JsonPropertyInfoValues<int> propertyInfo9 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_recommand_pkg,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_recommand_pkg = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_recommand_pkg",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_recommand_pkg", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		JsonPropertyInfoValues<int> propertyInfo10 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(InitialResDownloadStateLog),
+			Converter = null,
+			Getter = (object obj) => ((InitialResDownloadStateLog)obj).i_storage_bef,
+			Setter = (object obj, int value) =>
+			{
+				((InitialResDownloadStateLog)obj).i_storage_bef = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_storage_bef",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(InitialResDownloadStateLog).GetField("i_storage_bef", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
+		JsonPropertyInfoValues<string> propertyInfo11 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
+		array[10].IsGetNullable = false;
+		array[10].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo12 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).unique_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).unique_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "unique_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("unique_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
+		array[11].IsGetNullable = false;
+		array[11].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo13 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).player_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).player_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "player_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("player_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
+		array[12].IsGetNullable = false;
+		array[12].IsSetNullable = false;
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] InitialResDownloadStateLogCtorParamInit()
+	{
+		return new JsonParameterInfoValues[9]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "downloadType",
+				ParameterType = typeof(int),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "downloadTime",
+				ParameterType = typeof(int),
+				Position = 1,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "downloadStatus",
+				ParameterType = typeof(int),
+				Position = 2,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "uniqueId",
+				ParameterType = typeof(string),
+				Position = 3,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "traceId",
+				ParameterType = typeof(string),
+				Position = 4,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "chooseByUser",
+				ParameterType = typeof(int),
+				Position = 5,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "remainingSpace",
+				ParameterType = typeof(int),
+				Position = 6,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "requiredSpace",
+				ParameterType = typeof(int),
+				Position = 7,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "playerId",
+				ParameterType = typeof(string),
+				Position = 8,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<LauncherNetworkDetectionBaseLog> Create_LauncherNetworkDetectionBaseLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<LauncherNetworkDetectionBaseLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<LauncherNetworkDetectionBaseLog> objectInfo = new JsonObjectInfoValues<LauncherNetworkDetectionBaseLog>
+			{
+				ObjectCreator = () => new LauncherNetworkDetectionBaseLog(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => LauncherNetworkDetectionBaseLogPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] LauncherNetworkDetectionBaseLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[5];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo2 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).event_time,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).event_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("event_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).device_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).device_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "device_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("device_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).s_client_version,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).s_client_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_client_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("s_client_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).client_platform,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).client_platform = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "client_platform",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("client_platform", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		array[4].IsGetNullable = false;
+		array[4].IsSetNullable = false;
+		return array;
+	}
+
+	private JsonTypeInfo<LauncherNetworkDetectionProgressLog> Create_LauncherNetworkDetectionProgressLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<LauncherNetworkDetectionProgressLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<LauncherNetworkDetectionProgressLog> objectInfo = new JsonObjectInfoValues<LauncherNetworkDetectionProgressLog>
+			{
+				ObjectCreator = () => new LauncherNetworkDetectionProgressLog(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => LauncherNetworkDetectionProgressLogPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(LauncherNetworkDetectionProgressLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] LauncherNetworkDetectionProgressLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[9];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionProgressLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionProgressLog)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionProgressLog)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionProgressLog).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<int> propertyInfo2 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionProgressLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionProgressLog)obj).i_type,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherNetworkDetectionProgressLog)obj).i_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionProgressLog).GetField("i_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		JsonPropertyInfoValues<int> propertyInfo3 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionProgressLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionProgressLog)obj).i_cost_time,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherNetworkDetectionProgressLog)obj).i_cost_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_cost_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionProgressLog).GetField("i_cost_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<int> propertyInfo4 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionProgressLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionProgressLog)obj).i_result_id,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherNetworkDetectionProgressLog)obj).i_result_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_result_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionProgressLog).GetField("i_result_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		array[4].IsGetNullable = false;
+		array[4].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo6 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).event_time,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).event_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("event_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		array[5].IsGetNullable = false;
+		array[5].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo7 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).device_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).device_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "device_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("device_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		array[6].IsGetNullable = false;
+		array[6].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo8 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).s_client_version,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).s_client_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_client_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("s_client_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		array[7].IsGetNullable = false;
+		array[7].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo9 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).client_platform,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).client_platform = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "client_platform",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("client_platform", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		array[8].IsGetNullable = false;
+		array[8].IsSetNullable = false;
+		return array;
+	}
+
+	private JsonTypeInfo<LauncherNetworkDetectionResultLog> Create_LauncherNetworkDetectionResultLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<LauncherNetworkDetectionResultLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<LauncherNetworkDetectionResultLog> objectInfo = new JsonObjectInfoValues<LauncherNetworkDetectionResultLog>
+			{
+				ObjectCreator = () => new LauncherNetworkDetectionResultLog(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => LauncherNetworkDetectionResultLogPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(LauncherNetworkDetectionResultLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] LauncherNetworkDetectionResultLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[12];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionResultLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionResultLog)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionResultLog)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionResultLog).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<float> propertyInfo2 = new JsonPropertyInfoValues<float>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionResultLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionResultLog)obj).f_avg_ping,
+			Setter = (object obj, float value) =>
+			{
+				((LauncherNetworkDetectionResultLog)obj).f_avg_ping = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "f_avg_ping",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionResultLog).GetField("f_avg_ping", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		JsonPropertyInfoValues<int> propertyInfo3 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionResultLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionResultLog)obj).i_cost_time,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherNetworkDetectionResultLog)obj).i_cost_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_cost_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionResultLog).GetField("i_cost_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<int> propertyInfo4 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionResultLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionResultLog)obj).i_pocket_lossrt,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherNetworkDetectionResultLog)obj).i_pocket_lossrt = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_pocket_lossrt",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionResultLog).GetField("i_pocket_lossrt", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		JsonPropertyInfoValues<int> propertyInfo5 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionResultLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionResultLog)obj).i_result_id,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherNetworkDetectionResultLog)obj).i_result_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_result_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionResultLog).GetField("i_result_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		JsonPropertyInfoValues<int> propertyInfo6 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionResultLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionResultLog)obj).i_type,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherNetworkDetectionResultLog)obj).i_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionResultLog).GetField("i_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		JsonPropertyInfoValues<string> propertyInfo7 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionResultLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionResultLog)obj).s_trace_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionResultLog)obj).s_trace_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_trace_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionResultLog).GetField("s_trace_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		array[6].IsGetNullable = false;
+		array[6].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo8 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		array[7].IsGetNullable = false;
+		array[7].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo9 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).event_time,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).event_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("event_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		array[8].IsGetNullable = false;
+		array[8].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo10 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).device_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).device_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "device_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("device_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
+		array[9].IsGetNullable = false;
+		array[9].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo11 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).s_client_version,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).s_client_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_client_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("s_client_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
+		array[10].IsGetNullable = false;
+		array[10].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo12 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherNetworkDetectionBaseLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherNetworkDetectionBaseLog)obj).client_platform,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherNetworkDetectionBaseLog)obj).client_platform = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "client_platform",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherNetworkDetectionBaseLog).GetField("client_platform", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
+		array[11].IsGetNullable = false;
+		array[11].IsSetNullable = false;
+		return array;
+	}
+
+	private JsonTypeInfo<LauncherVersionFirstDownloadTypeLog> Create_LauncherVersionFirstDownloadTypeLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<LauncherVersionFirstDownloadTypeLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<LauncherVersionFirstDownloadTypeLog> objectInfo = new JsonObjectInfoValues<LauncherVersionFirstDownloadTypeLog>
+			{
+				ObjectCreator = () => new LauncherVersionFirstDownloadTypeLog(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => LauncherVersionFirstDownloadTypeLogPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(LauncherVersionFirstDownloadTypeLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] LauncherVersionFirstDownloadTypeLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[5];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherVersionFirstDownloadTypeLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherVersionFirstDownloadTypeLog)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LauncherVersionFirstDownloadTypeLog)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherVersionFirstDownloadTypeLog).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<int> propertyInfo2 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherVersionFirstDownloadTypeLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherVersionFirstDownloadTypeLog)obj).i_download_type,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherVersionFirstDownloadTypeLog)obj).i_download_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherVersionFirstDownloadTypeLog).GetField("i_download_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		JsonPropertyInfoValues<int> propertyInfo3 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherVersionFirstDownloadTypeLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherVersionFirstDownloadTypeLog)obj).i_required_space_add,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherVersionFirstDownloadTypeLog)obj).i_required_space_add = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_required_space_add",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherVersionFirstDownloadTypeLog).GetField("i_required_space_add", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<int> propertyInfo4 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherVersionFirstDownloadTypeLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherVersionFirstDownloadTypeLog)obj).i_required_space_all,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherVersionFirstDownloadTypeLog)obj).i_required_space_all = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_required_space_all",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherVersionFirstDownloadTypeLog).GetField("i_required_space_all", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		JsonPropertyInfoValues<int> propertyInfo5 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LauncherVersionFirstDownloadTypeLog),
+			Converter = null,
+			Getter = (object obj) => ((LauncherVersionFirstDownloadTypeLog)obj).i_required_space,
+			Setter = (object obj, int value) =>
+			{
+				((LauncherVersionFirstDownloadTypeLog)obj).i_required_space = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_required_space",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LauncherVersionFirstDownloadTypeLog).GetField("i_required_space", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		return array;
+	}
+
+	private JsonTypeInfo<LoginLogEvent> Create_LoginLogEvent(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<LoginLogEvent> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<LoginLogEvent> objectInfo = new JsonObjectInfoValues<LoginLogEvent>
+			{
+				ObjectCreator = () => new LoginLogEvent(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => LoginLogEventPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(LoginLogEvent).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] LoginLogEventPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[8];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginLogEvent),
+			Converter = null,
+			Getter = (object obj) => ((LoginLogEvent)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginLogEvent)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginLogEvent).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo2 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginLogEvent),
+			Converter = null,
+			Getter = (object obj) => ((LoginLogEvent)obj).s_client_version,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginLogEvent)obj).s_client_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_client_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginLogEvent).GetField("s_client_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginLogEvent),
+			Converter = null,
+			Getter = (object obj) => ((LoginLogEvent)obj).i_step_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginLogEvent)obj).i_step_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_step_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginLogEvent).GetField("i_step_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginLogEvent),
+			Converter = null,
+			Getter = (object obj) => ((LoginLogEvent)obj).f_time,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginLogEvent)obj).f_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "f_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginLogEvent).GetField("f_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginLogEvent),
+			Converter = null,
+			Getter = (object obj) => ((LoginLogEvent)obj).s_step_result,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginLogEvent)obj).s_step_result = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_step_result",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginLogEvent).GetField("s_step_result", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		JsonPropertyInfoValues<string> propertyInfo6 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginLogEvent),
+			Converter = null,
+			Getter = (object obj) => ((LoginLogEvent)obj).device_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginLogEvent)obj).device_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "device_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginLogEvent).GetField("device_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		JsonPropertyInfoValues<string> propertyInfo7 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginLogEvent),
+			Converter = null,
+			Getter = (object obj) => ((LoginLogEvent)obj).event_time,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginLogEvent)obj).event_time = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_time",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginLogEvent).GetField("event_time", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		JsonPropertyInfoValues<string> propertyInfo8 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginLogEvent),
+			Converter = null,
+			Getter = (object obj) => ((LoginLogEvent)obj).s_tag,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginLogEvent)obj).s_tag = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_tag",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginLogEvent).GetField("s_tag", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		return array;
+	}
+
+	private JsonTypeInfo<LoginLogEventDefine> Create_LoginLogEventDefine(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<LoginLogEventDefine> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<LoginLogEventDefine> objectInfo = new JsonObjectInfoValues<LoginLogEventDefine>
+			{
+				ObjectCreator = () => new LoginLogEventDefine(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => LoginLogEventDefinePropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(LoginLogEventDefine).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] LoginLogEventDefinePropInit(JsonSerializerOptions options)
+	{
+		return new JsonPropertyInfo[0];
+	}
+
+	private JsonTypeInfo<LoginProcessLink> Create_LoginProcessLink(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<LoginProcessLink> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<LoginProcessLink> objectInfo = new JsonObjectInfoValues<LoginProcessLink>
+			{
+				ObjectCreator = () => new LoginProcessLink(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => LoginProcessLinkPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(LoginProcessLink).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] LoginProcessLinkPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[16];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo2 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_trace_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_trace_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_trace_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_trace_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_user_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_user_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_user_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_user_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_user_name,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_user_name = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_user_name",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_user_name", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_login_step,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_login_step = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_login_step",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_login_step", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		array[4].IsGetNullable = false;
+		array[4].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo6 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_app_version,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_app_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_app_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_app_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		array[5].IsGetNullable = false;
+		array[5].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo7 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_launcher_version,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_launcher_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_launcher_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_launcher_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		array[6].IsGetNullable = false;
+		array[6].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo8 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_resource_version,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_resource_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_resource_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_resource_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		array[7].IsGetNullable = false;
+		array[7].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo9 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_client_version,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_client_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_client_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_client_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		array[8].IsGetNullable = false;
+		array[8].IsSetNullable = false;
+		JsonPropertyInfoValues<int> propertyInfo10 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).i_error_code,
+			Setter = (object obj, int value) =>
+			{
+				((LoginProcessLink)obj).i_error_code = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_error_code",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("i_error_code", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[9] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo10);
+		JsonPropertyInfoValues<string> propertyInfo11 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_cpu_info,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_cpu_info = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_cpu_info",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_cpu_info", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[10] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo11);
+		array[10].IsGetNullable = false;
+		array[10].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo12 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_device_info,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_device_info = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_device_info",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_device_info", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[11] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo12);
+		array[11].IsGetNullable = false;
+		array[11].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo13 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_driver_date,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_driver_date = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_driver_date",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_driver_date", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[12] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo13);
+		array[12].IsGetNullable = false;
+		array[12].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo14 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_device_id,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_device_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_device_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_device_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[13] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo14);
+		array[13].IsGetNullable = false;
+		array[13].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo15 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_command_line,
+			Setter = (object obj, string? value) =>
+			{
+				((LoginProcessLink)obj).s_command_line = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_command_line",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_command_line", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[14] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo15);
+		array[14].IsGetNullable = false;
+		array[14].IsSetNullable = false;
+		JsonPropertyInfoValues<int> propertyInfo16 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(LoginProcessLink),
+			Converter = null,
+			Getter = (object obj) => ((LoginProcessLink)obj).s_quality_version,
+			Setter = (object obj, int value) =>
+			{
+				((LoginProcessLink)obj).s_quality_version = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_quality_version",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(LoginProcessLink).GetField("s_quality_version", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[15] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo16);
 		return array;
 	}
 
@@ -3511,6 +7371,483 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
 		array[0].IsGetNullable = false;
 		array[0].IsSetNullable = false;
+		return array;
+	}
+
+	private JsonTypeInfo<MobileResCleanUpFinishStateLog> Create_MobileResCleanUpFinishStateLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<MobileResCleanUpFinishStateLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<MobileResCleanUpFinishStateLog> objectInfo = new JsonObjectInfoValues<MobileResCleanUpFinishStateLog>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new MobileResCleanUpFinishStateLog((string)args[0], (string)args[1], (string)args[2]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => MobileResCleanUpFinishStateLogPropInit(options),
+				ConstructorParameterMetadataInitializer = MobileResCleanUpFinishStateLogCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(MobileResCleanUpFinishStateLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[3]
+				{
+					typeof(string),
+					typeof(string),
+					typeof(string)
+				}, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] MobileResCleanUpFinishStateLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[4];
+		JsonPropertyInfoValues<string> propertyInfo = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(MobileResCleanUpFinishStateLog),
+			Converter = null,
+			Getter = (object obj) => ((MobileResCleanUpFinishStateLog)obj).s_trace_id,
+			Setter = (object obj, string? value) =>
+			{
+				((MobileResCleanUpFinishStateLog)obj).s_trace_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_trace_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(MobileResCleanUpFinishStateLog).GetField("s_trace_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		array[0].IsGetNullable = false;
+		array[0].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo2 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).unique_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).unique_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "unique_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("unique_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).player_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).player_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "player_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("player_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] MobileResCleanUpFinishStateLogCtorParamInit()
+	{
+		return new JsonParameterInfoValues[3]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "uniqueId",
+				ParameterType = typeof(string),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "traceId",
+				ParameterType = typeof(string),
+				Position = 1,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "playerId",
+				ParameterType = typeof(string),
+				Position = 2,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<MobileResCleanUpStateLog> Create_MobileResCleanUpStateLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<MobileResCleanUpStateLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<MobileResCleanUpStateLog> objectInfo = new JsonObjectInfoValues<MobileResCleanUpStateLog>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new MobileResCleanUpStateLog((int)args[0], (string)args[1], (string)args[2], (List<MobileResCleanUpStateLogContentData>)args[3], (int)args[4], (string)args[5]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => MobileResCleanUpStateLogPropInit(options),
+				ConstructorParameterMetadataInitializer = MobileResCleanUpStateLogCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(MobileResCleanUpStateLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[6]
+				{
+					typeof(int),
+					typeof(string),
+					typeof(string),
+					typeof(List<MobileResCleanUpStateLogContentData>),
+					typeof(int),
+					typeof(string)
+				}, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] MobileResCleanUpStateLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[7];
+		JsonPropertyInfoValues<int> propertyInfo = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(MobileResCleanUpStateLog),
+			Converter = null,
+			Getter = (object obj) => ((MobileResCleanUpStateLog)obj).i_required_space,
+			Setter = (object obj, int value) =>
+			{
+				((MobileResCleanUpStateLog)obj).i_required_space = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_required_space",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(MobileResCleanUpStateLog).GetField("i_required_space", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		JsonPropertyInfoValues<List<MobileResCleanUpStateLogContentData>> propertyInfo2 = new JsonPropertyInfoValues<List<MobileResCleanUpStateLogContentData>>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(MobileResCleanUpStateLog),
+			Converter = null,
+			Getter = (object obj) => ((MobileResCleanUpStateLog)obj).o_content,
+			Setter = (object obj, List<MobileResCleanUpStateLogContentData>? value) =>
+			{
+				((MobileResCleanUpStateLog)obj).o_content = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "o_content",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(MobileResCleanUpStateLog).GetField("o_content", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<int> propertyInfo3 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(MobileResCleanUpStateLog),
+			Converter = null,
+			Getter = (object obj) => ((MobileResCleanUpStateLog)obj).i_type,
+			Setter = (object obj, int value) =>
+			{
+				((MobileResCleanUpStateLog)obj).i_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(MobileResCleanUpStateLog).GetField("i_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(MobileResCleanUpStateLog),
+			Converter = null,
+			Getter = (object obj) => ((MobileResCleanUpStateLog)obj).s_trace_id,
+			Setter = (object obj, string? value) =>
+			{
+				((MobileResCleanUpStateLog)obj).s_trace_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_trace_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(MobileResCleanUpStateLog).GetField("s_trace_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		array[4].IsGetNullable = false;
+		array[4].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo6 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).unique_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).unique_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "unique_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("unique_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		array[5].IsGetNullable = false;
+		array[5].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo7 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).player_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).player_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "player_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("player_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		array[6].IsGetNullable = false;
+		array[6].IsSetNullable = false;
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] MobileResCleanUpStateLogCtorParamInit()
+	{
+		return new JsonParameterInfoValues[6]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "cleanUpSpace",
+				ParameterType = typeof(int),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "uniqueId",
+				ParameterType = typeof(string),
+				Position = 1,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "traceId",
+				ParameterType = typeof(string),
+				Position = 2,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "content",
+				ParameterType = typeof(List<MobileResCleanUpStateLogContentData>),
+				Position = 3,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "type",
+				ParameterType = typeof(int),
+				Position = 4,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "playerId",
+				ParameterType = typeof(string),
+				Position = 5,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<MobileResCleanUpStateLogContentData> Create_MobileResCleanUpStateLogContentData(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<MobileResCleanUpStateLogContentData> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<MobileResCleanUpStateLogContentData> objectInfo = new JsonObjectInfoValues<MobileResCleanUpStateLogContentData>
+			{
+				ObjectCreator = () => new MobileResCleanUpStateLogContentData(),
+				ObjectWithParameterizedConstructorCreator = null,
+				PropertyMetadataInitializer = (JsonSerializerContext _) => MobileResCleanUpStateLogContentDataPropInit(options),
+				ConstructorParameterMetadataInitializer = null,
+				ConstructorAttributeProviderFactory = () => typeof(MobileResCleanUpStateLogContentData).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, Array.Empty<Type>(), null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] MobileResCleanUpStateLogContentDataPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[2];
+		JsonPropertyInfoValues<int> propertyInfo = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(MobileResCleanUpStateLogContentData),
+			Converter = null,
+			Getter = (object obj) => ((MobileResCleanUpStateLogContentData)obj).Id,
+			Setter = (object obj, int value) =>
+			{
+				((MobileResCleanUpStateLogContentData)obj).Id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "Id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(MobileResCleanUpStateLogContentData).GetField("Id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		JsonPropertyInfoValues<int> propertyInfo2 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(MobileResCleanUpStateLogContentData),
+			Converter = null,
+			Getter = (object obj) => ((MobileResCleanUpStateLogContentData)obj).Type,
+			Setter = (object obj, int value) =>
+			{
+				((MobileResCleanUpStateLogContentData)obj).Type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "Type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(MobileResCleanUpStateLogContentData).GetField("Type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
 		return array;
 	}
 
@@ -8649,6 +12986,381 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		return array;
 	}
 
+	private JsonTypeInfo<ResDownloadDeviceStorageState> Create_ResDownloadDeviceStorageState(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<ResDownloadDeviceStorageState> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<ResDownloadDeviceStorageState> objectInfo = new JsonObjectInfoValues<ResDownloadDeviceStorageState>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new ResDownloadDeviceStorageState((int)args[0], (bool)args[1], (int)args[2], (int)args[3], (string)args[4], (string)args[5], (int)args[6], (string)args[7]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => ResDownloadDeviceStorageStatePropInit(options),
+				ConstructorParameterMetadataInitializer = ResDownloadDeviceStorageStateCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(ResDownloadDeviceStorageState).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[8]
+				{
+					typeof(int),
+					typeof(bool),
+					typeof(int),
+					typeof(int),
+					typeof(string),
+					typeof(string),
+					typeof(int),
+					typeof(string)
+				}, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] ResDownloadDeviceStorageStatePropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[9];
+		JsonPropertyInfoValues<int> propertyInfo = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ResDownloadDeviceStorageState),
+			Converter = null,
+			Getter = (object obj) => ((ResDownloadDeviceStorageState)obj).i_download_type,
+			Setter = (object obj, int value) =>
+			{
+				((ResDownloadDeviceStorageState)obj).i_download_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_download_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ResDownloadDeviceStorageState).GetField("i_download_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		JsonPropertyInfoValues<bool> propertyInfo2 = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ResDownloadDeviceStorageState),
+			Converter = null,
+			Getter = (object obj) => ((ResDownloadDeviceStorageState)obj).b_if_storage_alert,
+			Setter = (object obj, bool value) =>
+			{
+				((ResDownloadDeviceStorageState)obj).b_if_storage_alert = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "b_if_storage_alert",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ResDownloadDeviceStorageState).GetField("b_if_storage_alert", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		JsonPropertyInfoValues<int> propertyInfo3 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ResDownloadDeviceStorageState),
+			Converter = null,
+			Getter = (object obj) => ((ResDownloadDeviceStorageState)obj).i_required_space,
+			Setter = (object obj, int value) =>
+			{
+				((ResDownloadDeviceStorageState)obj).i_required_space = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_required_space",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ResDownloadDeviceStorageState).GetField("i_required_space", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		JsonPropertyInfoValues<int> propertyInfo4 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ResDownloadDeviceStorageState),
+			Converter = null,
+			Getter = (object obj) => ((ResDownloadDeviceStorageState)obj).i_remaining_space,
+			Setter = (object obj, int value) =>
+			{
+				((ResDownloadDeviceStorageState)obj).i_remaining_space = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_remaining_space",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ResDownloadDeviceStorageState).GetField("i_remaining_space", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		JsonPropertyInfoValues<string> propertyInfo5 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ResDownloadDeviceStorageState),
+			Converter = null,
+			Getter = (object obj) => ((ResDownloadDeviceStorageState)obj).s_trace_id,
+			Setter = (object obj, string? value) =>
+			{
+				((ResDownloadDeviceStorageState)obj).s_trace_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "s_trace_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ResDownloadDeviceStorageState).GetField("s_trace_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[4] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo5);
+		array[4].IsGetNullable = false;
+		array[4].IsSetNullable = false;
+		JsonPropertyInfoValues<int> propertyInfo6 = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(ResDownloadDeviceStorageState),
+			Converter = null,
+			Getter = (object obj) => ((ResDownloadDeviceStorageState)obj).i_type,
+			Setter = (object obj, int value) =>
+			{
+				((ResDownloadDeviceStorageState)obj).i_type = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_type",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(ResDownloadDeviceStorageState).GetField("i_type", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[5] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo6);
+		JsonPropertyInfoValues<string> propertyInfo7 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[6] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo7);
+		array[6].IsGetNullable = false;
+		array[6].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo8 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).unique_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).unique_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "unique_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("unique_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[7] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo8);
+		array[7].IsGetNullable = false;
+		array[7].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo9 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).player_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).player_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "player_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("player_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[8] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo9);
+		array[8].IsGetNullable = false;
+		array[8].IsSetNullable = false;
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] ResDownloadDeviceStorageStateCtorParamInit()
+	{
+		return new JsonParameterInfoValues[8]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "downloadType",
+				ParameterType = typeof(int),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "ifStorageAlert",
+				ParameterType = typeof(bool),
+				Position = 1,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "requiredSpace",
+				ParameterType = typeof(int),
+				Position = 2,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "remainingSpace",
+				ParameterType = typeof(int),
+				Position = 3,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "uniqueId",
+				ParameterType = typeof(string),
+				Position = 4,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "traceId",
+				ParameterType = typeof(string),
+				Position = 5,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "chooseByUser",
+				ParameterType = typeof(int),
+				Position = 6,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "playerId",
+				ParameterType = typeof(string),
+				Position = 7,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
+	private JsonTypeInfo<SdkGameLoadComplete> Create_SdkGameLoadComplete(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<SdkGameLoadComplete> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<SdkGameLoadComplete> objectInfo = new JsonObjectInfoValues<SdkGameLoadComplete>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new SdkGameLoadComplete((Dictionary<string, string>)args[0]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => SdkGameLoadCompletePropInit(options),
+				ConstructorParameterMetadataInitializer = SdkGameLoadCompleteCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(SdkGameLoadComplete).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[1] { typeof(Dictionary<string, string>) }, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] SdkGameLoadCompletePropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[1];
+		JsonPropertyInfoValues<bool> propertyInfo = new JsonPropertyInfoValues<bool>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(SdkReportData),
+			Converter = null,
+			Getter = (object obj) => ((SdkReportData)obj).IfGlobalSdk,
+			Setter = (object obj, bool value) =>
+			{
+				((SdkReportData)obj).IfGlobalSdk = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "IfGlobalSdk",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(SdkReportData).GetField("IfGlobalSdk", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] SdkGameLoadCompleteCtorParamInit()
+	{
+		return new JsonParameterInfoValues[1]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "eventData",
+				ParameterType = typeof(Dictionary<string, string>),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
+	}
+
 	private JsonTypeInfo<LoginPlayerInfo> Create_LoginPlayerInfo(JsonSerializerOptions options)
 	{
 		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<LoginPlayerInfo> jsonTypeInfo))
@@ -8873,6 +13585,161 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		};
 		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
 		return array;
+	}
+
+	private JsonTypeInfo<StorageAlertLog> Create_StorageAlertLog(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<StorageAlertLog> jsonTypeInfo))
+		{
+			JsonObjectInfoValues<StorageAlertLog> objectInfo = new JsonObjectInfoValues<StorageAlertLog>
+			{
+				ObjectCreator = null,
+				ObjectWithParameterizedConstructorCreator = (object[] args) => new StorageAlertLog((int)args[0], (string)args[1], (string)args[2]),
+				PropertyMetadataInitializer = (JsonSerializerContext _) => StorageAlertLogPropInit(options),
+				ConstructorParameterMetadataInitializer = StorageAlertLogCtorParamInit,
+				ConstructorAttributeProviderFactory = () => typeof(StorageAlertLog).GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, new Type[3]
+				{
+					typeof(int),
+					typeof(string),
+					typeof(string)
+				}, null),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateObjectInfo(options, objectInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
+	private static JsonPropertyInfo[] StorageAlertLogPropInit(JsonSerializerOptions options)
+	{
+		JsonPropertyInfo[] array = new JsonPropertyInfo[4];
+		JsonPropertyInfoValues<int> propertyInfo = new JsonPropertyInfoValues<int>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(StorageAlertLog),
+			Converter = null,
+			Getter = (object obj) => ((StorageAlertLog)obj).i_remaining_space,
+			Setter = (object obj, int value) =>
+			{
+				((StorageAlertLog)obj).i_remaining_space = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "i_remaining_space",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(StorageAlertLog).GetField("i_remaining_space", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[0] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo);
+		JsonPropertyInfoValues<string> propertyInfo2 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).event_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).event_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "event_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("event_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[1] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo2);
+		array[1].IsGetNullable = false;
+		array[1].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo3 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).unique_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).unique_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "unique_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("unique_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[2] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo3);
+		array[2].IsGetNullable = false;
+		array[2].IsSetNullable = false;
+		JsonPropertyInfoValues<string> propertyInfo4 = new JsonPropertyInfoValues<string>
+		{
+			IsProperty = false,
+			IsPublic = true,
+			IsVirtual = false,
+			DeclaringType = typeof(HotPatchLogData),
+			Converter = null,
+			Getter = (object obj) => ((HotPatchLogData)obj).player_id,
+			Setter = (object obj, string? value) =>
+			{
+				((HotPatchLogData)obj).player_id = value;
+			},
+			IgnoreCondition = null,
+			HasJsonInclude = false,
+			IsExtensionData = false,
+			NumberHandling = null,
+			PropertyName = "player_id",
+			JsonPropertyName = null,
+			AttributeProviderFactory = () => typeof(HotPatchLogData).GetField("player_id", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
+		};
+		array[3] = JsonMetadataServices.CreatePropertyInfo(options, propertyInfo4);
+		array[3].IsGetNullable = false;
+		array[3].IsSetNullable = false;
+		return array;
+	}
+
+	private static JsonParameterInfoValues[] StorageAlertLogCtorParamInit()
+	{
+		return new JsonParameterInfoValues[3]
+		{
+			new JsonParameterInfoValues
+			{
+				Name = "remainingSpace",
+				ParameterType = typeof(int),
+				Position = 0,
+				HasDefaultValue = false,
+				DefaultValue = null,
+				IsNullable = false
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "uniqueId",
+				ParameterType = typeof(string),
+				Position = 1,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			},
+			new JsonParameterInfoValues
+			{
+				Name = "playerId",
+				ParameterType = typeof(string),
+				Position = 2,
+				HasDefaultValue = true,
+				DefaultValue = null,
+				IsNullable = true
+			}
+		};
 	}
 
 	private JsonTypeInfo<HttpSubPackageResult> Create_HttpSubPackageResult(JsonSerializerOptions options)
@@ -10242,6 +15109,22 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		return jsonTypeInfo;
 	}
 
+	private JsonTypeInfo<List<MobileResCleanUpStateLogContentData>> Create_ListMobileResCleanUpStateLogContentData(JsonSerializerOptions options)
+	{
+		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<List<MobileResCleanUpStateLogContentData>> jsonTypeInfo))
+		{
+			JsonCollectionInfoValues<List<MobileResCleanUpStateLogContentData>> collectionInfo = new JsonCollectionInfoValues<List<MobileResCleanUpStateLogContentData>>
+			{
+				ObjectCreator = () => new List<MobileResCleanUpStateLogContentData>(),
+				SerializeHandler = null
+			};
+			jsonTypeInfo = JsonMetadataServices.CreateListInfo<List<MobileResCleanUpStateLogContentData>, MobileResCleanUpStateLogContentData>(options, collectionInfo);
+			jsonTypeInfo.NumberHandling = null;
+		}
+		jsonTypeInfo.OriginatingResolver = this;
+		return jsonTypeInfo;
+	}
+
 	private JsonTypeInfo<List<IBlockDataContent>> Create_ListIBlockDataContent(JsonSerializerOptions options)
 	{
 		if (!TryGetTypeInfoForRuntimeCustomConverter(options, out JsonTypeInfo<List<IBlockDataContent>> jsonTypeInfo))
@@ -10593,6 +15476,14 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		{
 			return Create_NetHostInfo(options);
 		}
+		if (type == typeof(AppLinksLog))
+		{
+			return Create_AppLinksLog(options);
+		}
+		if (type == typeof(ClientFightConfigData))
+		{
+			return Create_ClientFightConfigData(options);
+		}
 		if (type == typeof(EntryJson))
 		{
 			return Create_EntryJson(options);
@@ -10693,13 +15584,109 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		{
 			return Create_GameWindowStateData(options);
 		}
+		if (type == typeof(SdkCheckVersionEnd))
+		{
+			return Create_SdkCheckVersionEnd(options);
+		}
+		if (type == typeof(SdkCheckVersionFail))
+		{
+			return Create_SdkCheckVersionFail(options);
+		}
+		if (type == typeof(SdkCheckVersionStart))
+		{
+			return Create_SdkCheckVersionStart(options);
+		}
+		if (type == typeof(SdkLogoReportData))
+		{
+			return Create_SdkLogoReportData(options);
+		}
+		if (type == typeof(SdkReportData))
+		{
+			return Create_SdkReportData(options);
+		}
+		if (type == typeof(SdkResourceDownloadEnd))
+		{
+			return Create_SdkResourceDownloadEnd(options);
+		}
+		if (type == typeof(SdkResourceDownloadFail))
+		{
+			return Create_SdkResourceDownloadFail(options);
+		}
+		if (type == typeof(SdkResourceDownloadStart))
+		{
+			return Create_SdkResourceDownloadStart(options);
+		}
 		if (type == typeof(UserInfo))
 		{
 			return Create_UserInfo(options);
 		}
+		if (type == typeof(HotPatchLog))
+		{
+			return Create_HotPatchLog(options);
+		}
+		if (type == typeof(HotPatchLogData))
+		{
+			return Create_HotPatchLogData(options);
+		}
+		if (type == typeof(HotPatchLoginReport))
+		{
+			return Create_HotPatchLoginReport(options);
+		}
+		if (type == typeof(HotPatchLogResult))
+		{
+			return Create_HotPatchLogResult(options);
+		}
+		if (type == typeof(InitialMobileResCleanUpViewStateLog))
+		{
+			return Create_InitialMobileResCleanUpViewStateLog(options);
+		}
+		if (type == typeof(InitialResDownloadStateLog))
+		{
+			return Create_InitialResDownloadStateLog(options);
+		}
+		if (type == typeof(LauncherNetworkDetectionBaseLog))
+		{
+			return Create_LauncherNetworkDetectionBaseLog(options);
+		}
+		if (type == typeof(LauncherNetworkDetectionProgressLog))
+		{
+			return Create_LauncherNetworkDetectionProgressLog(options);
+		}
+		if (type == typeof(LauncherNetworkDetectionResultLog))
+		{
+			return Create_LauncherNetworkDetectionResultLog(options);
+		}
+		if (type == typeof(LauncherVersionFirstDownloadTypeLog))
+		{
+			return Create_LauncherVersionFirstDownloadTypeLog(options);
+		}
+		if (type == typeof(LoginLogEvent))
+		{
+			return Create_LoginLogEvent(options);
+		}
+		if (type == typeof(LoginLogEventDefine))
+		{
+			return Create_LoginLogEventDefine(options);
+		}
+		if (type == typeof(LoginProcessLink))
+		{
+			return Create_LoginProcessLink(options);
+		}
 		if (type == typeof(ILocalSendedSave))
 		{
 			return Create_ILocalSendedSave(options);
+		}
+		if (type == typeof(MobileResCleanUpFinishStateLog))
+		{
+			return Create_MobileResCleanUpFinishStateLog(options);
+		}
+		if (type == typeof(MobileResCleanUpStateLog))
+		{
+			return Create_MobileResCleanUpStateLog(options);
+		}
+		if (type == typeof(MobileResCleanUpStateLogContentData))
+		{
+			return Create_MobileResCleanUpStateLogContentData(options);
 		}
 		if (type == typeof(INetworkDetectionConfig))
 		{
@@ -10853,6 +15840,14 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		{
 			return Create_RemoteVersionConfig(options);
 		}
+		if (type == typeof(ResDownloadDeviceStorageState))
+		{
+			return Create_ResDownloadDeviceStorageState(options);
+		}
+		if (type == typeof(SdkGameLoadComplete))
+		{
+			return Create_SdkGameLoadComplete(options);
+		}
 		if (type == typeof(LoginPlayerInfo))
 		{
 			return Create_LoginPlayerInfo(options);
@@ -10860,6 +15855,10 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		if (type == typeof(UserRegionInfo))
 		{
 			return Create_UserRegionInfo(options);
+		}
+		if (type == typeof(StorageAlertLog))
+		{
+			return Create_StorageAlertLog(options);
 		}
 		if (type == typeof(HttpSubPackageResult))
 		{
@@ -10960,6 +15959,10 @@ internal class LauncherJsonSourceGenContext : JsonSerializerContext, IJsonTypeIn
 		if (type == typeof(List<IUdpProbe>))
 		{
 			return Create_ListIUdpProbe(options);
+		}
+		if (type == typeof(List<MobileResCleanUpStateLogContentData>))
+		{
+			return Create_ListMobileResCleanUpStateLogContentData(options);
 		}
 		if (type == typeof(List<IBlockDataContent>))
 		{

@@ -13,9 +13,9 @@ public sealed class PhotoMemoryResponse : IMessage<PhotoMemoryResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TopicsFieldNumber = 15;
+	public const int TopicsFieldNumber = 13;
 
-	private static readonly FieldCodec<PhotoMemoryTopicInfo> _repeated_topics_codec = FieldCodec.ForMessage<PhotoMemoryTopicInfo>(122u, PhotoMemoryTopicInfo.Parser);
+	private static readonly FieldCodec<PhotoMemoryTopicInfo> _repeated_topics_codec = FieldCodec.ForMessage<PhotoMemoryTopicInfo>(106u, PhotoMemoryTopicInfo.Parser);
 
 	private readonly RepeatedField<PhotoMemoryTopicInfo> topics_ = new RepeatedField<PhotoMemoryTopicInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhotoMemoryResponse : IMessage<PhotoMemoryResponse>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

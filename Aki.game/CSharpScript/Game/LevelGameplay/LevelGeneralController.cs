@@ -12,7 +12,6 @@ using CSharpScript.Game.LevelGamePlay.LevelConditions;
 using CSharpScript.Game.LevelGamePlay.LevelEvents;
 using CSharpScript.Game.Render;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.LevelGamePlay;
 
@@ -105,8 +104,8 @@ public class LevelGeneralController : ControllerBase
 		{
 			float value = FormationAttributeController.Instance.GetValue(EFormationAttributeId.FlameRaceStrength);
 			float max = FormationAttributeController.Instance.GetMax(EFormationAttributeId.FlameRaceStrength);
-			float scalarParameterValue = UKismetMaterialLibrary.GetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), sceneInteractionMaterialParameterCollection, FNameUtil.GetDynamicFName("FlameRaceStrength").Value);
-			UKuroMaterialParameterCollectionManager.SetScalarParameterValueTimeCurve((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), sceneInteractionMaterialParameterCollection, FNameUtil.GetDynamicFName("FlameRaceStrength").Value, value / max, scalarParameterValue, 0.1f, UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), false);
+			float scalarParameterValue = UKismetMaterialLibrary.GetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), sceneInteractionMaterialParameterCollection, FNameUtil.GetDynamicFName("FlameRaceStrength").Value);
+			UKuroMaterialParameterCollectionManager.SetScalarParameterValueTimeCurve((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), sceneInteractionMaterialParameterCollection, FNameUtil.GetDynamicFName("FlameRaceStrength").Value, value / max, scalarParameterValue, 0.1f, UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), false);
 		}
 	}
 
@@ -357,7 +356,7 @@ public class LevelGeneralController : ControllerBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("行为组剩余个数", list?.Count);
-			instance.Info((ELogModule)119, (ELogAuthor)7, "执行下一个行为", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Info((ELogModule)122, (ELogAuthor)7, "执行下一个行为", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		if (list != null && list.Count > 0)
 		{
@@ -384,7 +383,7 @@ public class LevelGeneralController : ControllerBase
 		{
 			string text = "";
 			text = ((list == null) ? "空" : $"PlayerId：{list[0]} SessionId：{list[1]} StartIndex：{list[2]}");
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)7, "行为组为空，准备删除", new ReadOnlySpan<(string, object)>(("ContextArray", (object)text)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)7, "行为组为空，准备删除", new ReadOnlySpan<(string, object)>(("ContextArray", (object)text)));
 		}
 		if (list != null)
 		{
@@ -434,7 +433,7 @@ public class LevelGeneralController : ControllerBase
 		if (list2 != null)
 		{
 			string item = $"PlayerId：{list2[0]} SessionId：{list2[1]} StartIndex：{list2[2]}";
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)7, "行为组执行失败，准备删除", new ReadOnlySpan<(string, object)>(("ContextArray", (object)item)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)7, "行为组执行失败，准备删除", new ReadOnlySpan<(string, object)>(("ContextArray", (object)item)));
 			FinishActionContextMap.Remove(groupId);
 			if (list2[3] != 0)
 			{
@@ -463,7 +462,7 @@ public class LevelGeneralController : ControllerBase
 			FinishCallbackMap.Remove(groupId);
 		}
 		LevelEventCenter.RemoveEventGroup(groupId);
-		Log.Instance.Warn((ELogModule)119, (ELogAuthor)7, "行为组执行失败（定位问题专用日志，不是报错信息）", new ReadOnlySpan<(string, object)>(("Msg", (object)failureMsg)));
+		Log.Instance.Warn((ELogModule)122, (ELogAuthor)7, "行为组执行失败（定位问题专用日志，不是报错信息）", new ReadOnlySpan<(string, object)>(("Msg", (object)failureMsg)));
 	}
 
 	public void HandleFinishActions(int playerId, int sessionId, int startIndex, string errorMessage)
@@ -475,6 +474,34 @@ public class LevelGeneralController : ControllerBase
 		LevelGeneralNetworks.RequestActionsFinish(playerId, sessionId, startIndex, errorMessage, (ActionFinishResponse? response, CallbackStatus? _) =>
 		{
 		});
+	}
+
+	public void HandleServerActionUnavailable(ActionNotify notify, string reason)
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		GameCtxPb gameCtx = notify.GameCtx;
+		ReplyServerActionUnavailable((GameCtxType)((gameCtx == null) ? 52 : ((int)gameCtx.CtxType)), notify.PlayerId, notify.IncId, notify.StartIndex, notify.EndIndex, notify.NeedFinishReq, reason);
+	}
+
+	public void ReplyServerActionUnavailable(GameCtxType ctxType, int playerId, int sessionId, int startIndex, int endIndex, bool needFinishReq, string reason)
+	{
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray7<(string, object)> buffer = default;
+		buffer[0] = ("Reason", reason);
+		buffer[1] = ("CtxType", ctxType);
+		buffer[2] = ("PlayerId", playerId);
+		buffer[3] = ("SessionId", sessionId);
+		buffer[4] = ("StartIndex", startIndex);
+		buffer[5] = ("EndIndex", endIndex);
+		buffer[6] = ("NeedFinishReq", needFinishReq);
+		instance.Warn((ELogModule)122, (ELogAuthor)7, "服务端驱动的行为组客户端无法执行", (ReadOnlySpan<(string, object)>)buffer);
+		if (needFinishReq)
+		{
+			string errorMessage = $"客户端无法执行行为组 CtxType：{ctxType}，原因：{reason}";
+			HandleFinishActions(playerId, sessionId, startIndex, errorMessage);
+		}
 	}
 
 	public void StopActionsExecute(int sessionId)
@@ -619,7 +646,7 @@ public class LevelGeneralController : ControllerBase
 					buffer[0] = ("PlayerId", inEventInfo.PlayerId);
 					buffer[1] = ("SessionId", inEventInfo.SessionId);
 					buffer[2] = ("ActionIndex", inEventInfo.ActionIndex);
-					instance.Info((ELogModule)119, (ELogAuthor)7, text, (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)122, (ELogAuthor)7, text, (ReadOnlySpan<(string, object)>)buffer);
 				}
 				EventTempData.Release(inEventInfo);
 				HandleNextAction(groupId);
@@ -645,7 +672,7 @@ public class LevelGeneralController : ControllerBase
 			buffer[0] = ("PlayerId", inEventInfo.PlayerId);
 			buffer[1] = ("SessionId", inEventInfo.SessionId);
 			buffer[2] = ("ActionIndex", inEventInfo.ActionIndex);
-			instance.Info((ELogModule)119, (ELogAuthor)7, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)122, (ELogAuthor)7, text, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		string eventType = inEventInfo.EventType;
 		LevelEventBase levelEventBase = LevelEventCenter.GetEvent(eventType);
@@ -680,7 +707,7 @@ public class LevelGeneralController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("exception", ex);
 				buffer2[1] = ("Details", ex.StackTrace);
-				instance2.Error((ELogModule)119, (ELogAuthor)7, text2, (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)122, (ELogAuthor)7, text2, (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 		else
@@ -703,7 +730,7 @@ public class LevelGeneralController : ControllerBase
 		buffer[0] = ("有问题的条件组id", inConditionGroupId);
 		buffer[1] = ("有问题的条件id", inConditionInfo.Id);
 		buffer[2] = ("缺乏客户端实现的条件类型", inConditionInfo.Type);
-		instance.Warn((ELogModule)120, (ELogAuthor)16, "条件组使用场合不恰当!!!\r\n            该组中包含的条件类型必须要有客户端实现，\r\n            否则条件组的判定结果始终为false，可能会出现不合预期的情况", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)123, (ELogAuthor)16, "条件组使用场合不恰当!!!\r\n            该组中包含的条件类型必须要有客户端实现，\r\n            否则条件组的判定结果始终为false，可能会出现不合预期的情况", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 

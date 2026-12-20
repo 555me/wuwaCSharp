@@ -60,11 +60,6 @@ public struct IHasBuff : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHasBuff GetRootAsIHasBuff(ByteBuffer _bb)
 	{
 		return GetRootAsIHasBuff(_bb, default);
@@ -106,92 +101,5 @@ public struct IHasBuff : IFlatbufferObject
 	public IOnlinePlayerConditionTargetParticipator OnlinePlayerConditionTargetOptionAsIOnlinePlayerConditionTargetParticipator()
 	{
 		return this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value;
-	}
-
-	public static Offset<IHasBuff> CreateIHasBuff(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, long BuffId = 0L, ECompare Compare = ECompare.Eq, TOnlinePlayerConditionTarget OnlinePlayerConditionTargetOption_type = TOnlinePlayerConditionTarget.NONE, int OnlinePlayerConditionTargetOptionOffset = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddBuffId(builder, BuffId);
-		AddOnlinePlayerConditionTargetOption(builder, OnlinePlayerConditionTargetOptionOffset);
-		AddOnlinePlayerConditionTargetOptionType(builder, OnlinePlayerConditionTargetOption_type);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndIHasBuff(builder);
-	}
-
-	public static void StartIHasBuff(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBuffId(FlatBufferBuilder builder, long buffId)
-	{
-		builder.AddLong(1, buffId, 0L);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOptionType(FlatBufferBuilder builder, TOnlinePlayerConditionTarget onlinePlayerConditionTargetOptionType)
-	{
-		builder.AddByte(3, (byte)onlinePlayerConditionTargetOptionType, (byte)0);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOption(FlatBufferBuilder builder, int onlinePlayerConditionTargetOptionOffset)
-	{
-		builder.AddOffset(4, onlinePlayerConditionTargetOptionOffset, 0);
-	}
-
-	public static Offset<IHasBuff> EndIHasBuff(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHasBuff>(builder.EndTable());
-	}
-
-	public IHasBuffT UnPack()
-	{
-		IHasBuffT hasBuffT = new IHasBuffT();
-		UnPackTo(hasBuffT);
-		return hasBuffT;
-	}
-
-	public void UnPackTo(IHasBuffT _o)
-	{
-		_o.Type = Type;
-		_o.BuffId = BuffId;
-		_o.Compare = Compare;
-		_o.OnlinePlayerConditionTargetOption = new TOnlinePlayerConditionTargetUnion();
-		_o.OnlinePlayerConditionTargetOption.Type = OnlinePlayerConditionTargetOptionType;
-		switch (OnlinePlayerConditionTargetOptionType)
-		{
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetHost:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().Value.UnPack() : null);
-			break;
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetParticipator:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IHasBuff> Pack(FlatBufferBuilder builder, IHasBuffT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TOnlinePlayerConditionTarget onlinePlayerConditionTargetOption_type = ((_o.OnlinePlayerConditionTargetOption != null) ? _o.OnlinePlayerConditionTargetOption.Type : TOnlinePlayerConditionTarget.NONE);
-		int onlinePlayerConditionTargetOptionOffset = ((_o.OnlinePlayerConditionTargetOption != null) ? TOnlinePlayerConditionTargetUnion.Pack(builder, _o.OnlinePlayerConditionTargetOption) : 0);
-		return CreateIHasBuff(builder, _o.Type, _o.BuffId, _o.Compare, onlinePlayerConditionTargetOption_type, onlinePlayerConditionTargetOptionOffset);
 	}
 }

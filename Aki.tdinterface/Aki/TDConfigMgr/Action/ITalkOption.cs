@@ -22,6 +22,10 @@ public class ITalkOption
 
 	private bool _OptionLockTipInited;
 
+	private ITalkOptionFocusPerformance _FocusPerformanceCache;
+
+	private bool _FocusPerformanceInited;
+
 	public virtual string? TidTalkOption
 	{
 		get
@@ -300,6 +304,32 @@ public class ITalkOption
 		}
 	}
 
+	public virtual ITalkOptionFocusPerformance? FocusPerformance
+	{
+		get
+		{
+			if (_FocusPerformanceInited)
+			{
+				return _FocusPerformanceCache;
+			}
+			_FocusPerformanceInited = true;
+			if (FbInstance != null)
+			{
+				_FocusPerformanceCache = ITalkOptionFocusPerformance.Create(FbInstance.FocusPerformance);
+			}
+			else
+			{
+				_FocusPerformanceCache = PocoInterface?.FocusPerformance;
+			}
+			return _FocusPerformanceCache;
+		}
+		set
+		{
+			GetOrCreatePoco().FocusPerformance = value;
+			_FocusPerformanceInited = false;
+		}
+	}
+
 	public virtual string? EdOptionComment
 	{
 		get
@@ -320,7 +350,7 @@ public class ITalkOption
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ITalkOption 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ITalkOption_SetValue());
 	}
@@ -368,6 +398,7 @@ public class ITalkOption
 			OptionLockTip = OptionLockTip,
 			TypeParams = TypeParams,
 			HiddenOption = HiddenOption,
+			FocusPerformance = FocusPerformance,
 			EdOptionComment = EdOptionComment
 		};
 	}

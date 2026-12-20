@@ -13,9 +13,9 @@ public sealed class MowTowerLevelsInfoUpdateNotify : IMessage<MowTowerLevelsInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MowTowerLevelsInfosFieldNumber = 13;
+	public const int MowTowerLevelsInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<MowTowerLevelsInfo> _repeated_mowTowerLevelsInfos_codec = FieldCodec.ForMessage<MowTowerLevelsInfo>(106u, MowTowerLevelsInfo.Parser);
+	private static readonly FieldCodec<MowTowerLevelsInfo> _repeated_mowTowerLevelsInfos_codec = FieldCodec.ForMessage<MowTowerLevelsInfo>(34u, MowTowerLevelsInfo.Parser);
 
 	private readonly RepeatedField<MowTowerLevelsInfo> mowTowerLevelsInfos_ = new RepeatedField<MowTowerLevelsInfo>();
 
@@ -160,7 +160,7 @@ public sealed class MowTowerLevelsInfoUpdateNotify : IMessage<MowTowerLevelsInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,13 +13,13 @@ public sealed class AbyssPluginPutRequest : IMessage<AbyssPluginPutRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LittleRoleIdFieldNumber = 6;
+	public const int LittleRoleIdFieldNumber = 15;
 
 	private int littleRoleId_;
 
-	public const int EquipItemsFieldNumber = 13;
+	public const int EquipItemsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_equipItems_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_equipItems_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> equipItems_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class AbyssPluginPutRequest : IMessage<AbyssPluginPutRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		equipItems_.WriteTo(ref output, _repeated_equipItems_codec);
 		if (LittleRoleId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(LittleRoleId);
 		}
-		equipItems_.WriteTo(ref output, _repeated_equipItems_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -206,11 +206,11 @@ public sealed class AbyssPluginPutRequest : IMessage<AbyssPluginPutRequest>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 48u:
-				LittleRoleId = input.ReadInt32();
-				break;
-			case 104u:
-			case 106u:
+			case 50u:
 				equipItems_.AddEntriesFrom(ref input, _repeated_equipItems_codec);
+				break;
+			case 120u:
+				LittleRoleId = input.ReadInt32();
 				break;
 			}
 		}

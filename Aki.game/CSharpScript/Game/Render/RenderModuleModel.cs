@@ -23,30 +23,30 @@ public class RenderModuleModel : ModelBase
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static TTimerAction _003C_003E9__55_0;
-
-		public static TTimerAction _003C_003E9__57_0;
+		public static TTimerAction _003C_003E9__56_0;
 
 		public static TTimerAction _003C_003E9__58_0;
 
 		public static TTimerAction _003C_003E9__59_0;
 
-		internal void _003COnCompleteTeleport_003Eb__55_0(float _)
+		public static TTimerAction _003C_003E9__60_0;
+
+		internal void _003COnCompleteTeleport_003Eb__56_0(float _)
 		{
 			UKuroRenderingRuntimeBPPluginBPLibrary.ResumeSomeWeatherAfterTeleport((UObject)(object)GlobalData.World);
 		}
 
-		internal void _003COnEnterOrExitUltraSkill_003Eb__57_0(float _)
+		internal void _003COnEnterOrExitUltraSkill_003Eb__58_0(float _)
 		{
 			Global.BaseCharacter?.CharRenderingComponent?.RefreshMaterialController();
 		}
 
-		internal void _003COnSequenceCameraStatus_003Eb__58_0(float _)
+		internal void _003COnSequenceCameraStatus_003Eb__59_0(float _)
 		{
 			Global.BaseCharacter?.CharRenderingComponent?.RefreshMaterialController();
 		}
 
-		internal void _003CCameraModeChanged_003Eb__59_0(float _)
+		internal void _003CCameraModeChanged_003Eb__60_0(float _)
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Kuro.DisableGlobalGITransition 0", (APlayerController)null);
 		}
@@ -131,7 +131,7 @@ public class RenderModuleModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("key", key);
 		buffer[1] = ("state", state);
-		instance.Info((ELogModule)76, (ELogAuthor)11, "BOSS战设置战斗状态Inner", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)78, (ELogAuthor)11, "BOSS战设置战斗状态Inner", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool IsStateInstantTransition()
@@ -230,7 +230,7 @@ public class RenderModuleModel : ModelBase
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)76, (ELogAuthor)11, "无音区actor添加失败1", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)78, (ELogAuthor)11, "无音区actor添加失败1", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		string key = actor.GetKey();
@@ -254,7 +254,7 @@ public class RenderModuleModel : ModelBase
 	{
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)76, (ELogAuthor)11, "无音区actor移除失败1", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)78, (ELogAuthor)11, "无音区actor移除失败1", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		string key = actor.GetKey();
@@ -287,6 +287,14 @@ public class RenderModuleModel : ModelBase
 			List<IRenderModuleTickableObject> tickableObjects2 = TickableObjects;
 			tickableObjects[num] = tickableObjects2[tickableObjects2.Count - 1];
 			TickableObjects.RemoveAt(TickableObjects.Count - 1);
+		}
+	}
+
+	public void UpdateHighSpeedRenderBudget(bool active)
+	{
+		foreach (CharRenderShell value in AllRenderShell.Values)
+		{
+			value.SetHighSpeedBudget(active);
 		}
 	}
 
@@ -498,7 +506,7 @@ public class RenderModuleModel : ModelBase
 		AllWuYinQuBattleActors = new Dictionary<string, WuYinQuBattleActor>();
 		CurrentBattleKey = null;
 		CurrentBattleState = EWuYinQuState.StateIdle;
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "初始化BOSS战渲染模块", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "初始化BOSS战渲染模块", default(ReadOnlySpan<(string, object)>));
 		_ = RenderDataManager.Instance;
 		_ = EffectManagerBusinessProxy.Instance;
 		SceneInteractionManager.Initialize();
@@ -527,7 +535,7 @@ public class RenderModuleModel : ModelBase
 		AllWuYinQuBattleActors = new Dictionary<string, WuYinQuBattleActor>();
 		CurrentBattleKey = null;
 		CurrentBattleState = EWuYinQuState.StateIdle;
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "清理BOSS战渲染模块", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "清理BOSS战渲染模块", default(ReadOnlySpan<(string, object)>));
 		RenderDataManager.Instance.Destroy();
 		DebugDrawManager.Destroy();
 		EventSystem.Instance.Remove<bool>(EEventName.TeleportStart, OnStartTeleport);
@@ -550,7 +558,7 @@ public class RenderModuleModel : ModelBase
 		}
 		DependenciesNotMatchDataLayerSet.Clear();
 		DoClear();
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "BOSS战渲染模块离开关卡", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "BOSS战渲染模块离开关卡", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
@@ -613,14 +621,14 @@ public class RenderModuleModel : ModelBase
 		//IL_002a: Expected Obj, but got Unknown
 		float num = 100f;
 		TimerSystemInstance instance = TimerSystem.Instance;
-		TTimerAction val = _003C_003Ec._003C_003E9__55_0;
+		TTimerAction val = _003C_003Ec._003C_003E9__56_0;
 		if (val == null)
 		{
 			TTimerAction val2 = (float _) =>
 			{
 				UKuroRenderingRuntimeBPPluginBPLibrary.ResumeSomeWeatherAfterTeleport((UObject)(object)GlobalData.World);
 			};
-			_003C_003Ec._003C_003E9__55_0 = val2;
+			_003C_003Ec._003C_003E9__56_0 = val2;
 			val = val2;
 		}
 		instance.Delay(val, num, (Stat)null, (string)null, true, 1f);
@@ -646,14 +654,14 @@ public class RenderModuleModel : ModelBase
 		if (!isEnter)
 		{
 			TimerSystemInstance instance = TimerSystem.Instance;
-			TTimerAction val = _003C_003Ec._003C_003E9__57_0;
+			TTimerAction val = _003C_003Ec._003C_003E9__58_0;
 			if (val == null)
 			{
 				TTimerAction val2 = (float _) =>
 				{
 					Global.BaseCharacter?.CharRenderingComponent?.RefreshMaterialController();
 				};
-				_003C_003Ec._003C_003E9__57_0 = val2;
+				_003C_003Ec._003C_003E9__58_0 = val2;
 				val = val2;
 			}
 			instance.Next(val, (Stat)null, (string)null);
@@ -682,14 +690,14 @@ public class RenderModuleModel : ModelBase
 			return;
 		}
 		TimerSystemInstance instance = TimerSystem.Instance;
-		TTimerAction val = _003C_003Ec._003C_003E9__58_0;
+		TTimerAction val = _003C_003Ec._003C_003E9__59_0;
 		if (val == null)
 		{
 			TTimerAction val2 = (float _) =>
 			{
 				Global.BaseCharacter?.CharRenderingComponent?.RefreshMaterialController();
 			};
-			_003C_003Ec._003C_003E9__58_0 = val2;
+			_003C_003Ec._003C_003E9__59_0 = val2;
 			val = val2;
 		}
 		instance.Next(val, (Stat)null, (string)null);
@@ -715,14 +723,14 @@ public class RenderModuleModel : ModelBase
 				return;
 			}
 			TimerSystemInstance instance = TimerSystem.Instance;
-			TTimerAction val = _003C_003Ec._003C_003E9__59_0;
+			TTimerAction val = _003C_003Ec._003C_003E9__60_0;
 			if (val == null)
 			{
 				TTimerAction val2 = (float _) =>
 				{
 					UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Kuro.DisableGlobalGITransition 0", (APlayerController)null);
 				};
-				_003C_003Ec._003C_003E9__59_0 = val2;
+				_003C_003Ec._003C_003E9__60_0 = val2;
 				val = val2;
 			}
 			instance.Delay(val, 500f, (Stat)null, (string)null, true, 1f);
@@ -731,7 +739,7 @@ public class RenderModuleModel : ModelBase
 
 	public void AddDependenciesNotMatchDataLayer(string path)
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "DependenciesNotMatchDataLayerSet添加DataLayer", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "DependenciesNotMatchDataLayerSet添加DataLayer", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 		DependenciesNotMatchDataLayerSet.Add(path);
 	}
 
@@ -742,7 +750,7 @@ public class RenderModuleModel : ModelBase
 
 	public void RemoveDependenciesNotMatchDataLayer(string path)
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "DependenciesNotMatchDataLayerSet移除DataLayer", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "DependenciesNotMatchDataLayerSet移除DataLayer", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 		DependenciesNotMatchDataLayerSet.Remove(path);
 	}
 

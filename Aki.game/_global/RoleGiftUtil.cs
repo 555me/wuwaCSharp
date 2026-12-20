@@ -8,6 +8,6 @@ public static class RoleGiftUtil
 
 	public static void Error(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Error((ELogModule)199, (ELogAuthor)96, "[RoleGift] " + message, pairs);
+		Log.Instance.Error((ELogModule)202, (ELogAuthor)96, "[RoleGift] " + message, pairs);
 	}
 }

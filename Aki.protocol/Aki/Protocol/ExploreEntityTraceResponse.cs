@@ -13,13 +13,13 @@ public sealed class ExploreEntityTraceResponse : IMessage<ExploreEntityTraceResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int EntityIdsFieldNumber = 10;
+	public const int EntityIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_entityIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_entityIds_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> entityIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class ExploreEntityTraceResponse : IMessage<ExploreEntityTraceResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class ExploreEntityTraceResponse : IMessage<ExploreEntityTraceResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-			case 82u:
-				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
-				break;
-			case 96u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 40u:
+			case 42u:
+				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
 			}
 		}

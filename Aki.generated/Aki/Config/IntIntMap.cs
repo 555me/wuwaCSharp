@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct IntIntMap : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? MapIntIntCache;
+	private Dictionary<int, int>? MapIntIntCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -96,13 +95,7 @@ public struct IntIntMap : IFlatbufferObject
 	{
 		if (MapIntIntCache == null)
 		{
-			MapIntIntCache = MapIntIntIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MapIntIntCache = MapIntIntIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetMapIntIntFrozenDict()
-	{
-		EnsureMapIntIntCacheIfNeeded();
-		return MapIntIntCache;
 	}
 }

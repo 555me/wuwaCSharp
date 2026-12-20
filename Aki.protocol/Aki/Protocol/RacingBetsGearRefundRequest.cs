@@ -11,15 +11,15 @@ public sealed class RacingBetsGearRefundRequest : IMessage<RacingBetsGearRefundR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 14;
+	public const int LegMatchIdFieldNumber = 5;
 
 	private int legMatchId_;
 
-	public const int DangoIdFieldNumber = 4;
+	public const int DangoIdFieldNumber = 9;
 
 	private int dangoId_;
 
@@ -178,20 +178,20 @@ public sealed class RacingBetsGearRefundRequest : IMessage<RacingBetsGearRefundR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DangoId != 0)
+		if (LegMatchId != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(DangoId);
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(LegMatchId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
 		}
-		if (LegMatchId != 0)
+		if (DangoId != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(LegMatchId);
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(DangoId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RacingBetsGearRefundRequest : IMessage<RacingBetsGearRefundR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				DangoId = input.ReadInt32();
+			case 40u:
+				LegMatchId = input.ReadInt32();
 				break;
-			case 56u:
+			case 48u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 112u:
-				LegMatchId = input.ReadInt32();
+			case 72u:
+				DangoId = input.ReadInt32();
 				break;
 			}
 		}

@@ -11,19 +11,19 @@ public sealed class PhantomBattleSkillEffectFailNotify : IMessage<PhantomBattleS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int CardUidFieldNumber = 4;
+	public const int CardUidFieldNumber = 8;
 
 	private int cardUid_;
 
-	public const int CardConfigIdFieldNumber = 9;
+	public const int CardConfigIdFieldNumber = 14;
 
 	private int cardConfigId_;
 
-	public const int EffectTypeFieldNumber = 7;
+	public const int EffectTypeFieldNumber = 5;
 
 	private int effectType_;
 
@@ -205,24 +205,24 @@ public sealed class PhantomBattleSkillEffectFailNotify : IMessage<PhantomBattleS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (EffectType != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(EffectType);
+		}
 		if (CardUid != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(CardUid);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (EffectType != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(EffectType);
 		}
 		if (CardConfigId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(CardConfigId);
 		}
 		if (_unknownFields != null)
@@ -304,16 +304,16 @@ public sealed class PhantomBattleSkillEffectFailNotify : IMessage<PhantomBattleS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				CardUid = input.ReadInt32();
-				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 56u:
+			case 40u:
 				EffectType = input.ReadInt32();
 				break;
-			case 72u:
+			case 64u:
+				CardUid = input.ReadInt32();
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 112u:
 				CardConfigId = input.ReadInt32();
 				break;
 			}

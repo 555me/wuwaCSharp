@@ -48,14 +48,14 @@ public class WindDirectionalSourceComponent : EntityComponent
 		string nameByTagId = GameplayTagUtils.GetNameByTagId(stateId);
 		if (string.IsNullOrEmpty(nameByTagId))
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, $"[WindDirectionalSourceComponent]实体状态没有对应的TagName，可能漏提交了 {stateId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, $"[WindDirectionalSourceComponent]实体状态没有对应的TagName，可能漏提交了 {stateId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IWindDirectionalStateGrade value = null;
 		WindSourceGrades?.TryGetValue(nameByTagId, out value);
 		if (value == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[WindDirectionalSourceComponent]实体状态切换到了风力组件没有配置 " + nameByTagId, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[WindDirectionalSourceComponent]实体状态切换到了风力组件没有配置 " + nameByTagId, default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UWindDirectionalSourceComponent? ueWindDirectionalSourceComponent = UeWindDirectionalSourceComponent;
@@ -151,7 +151,7 @@ public class WindDirectionalSourceComponent : EntityComponent
 				return BaseActorComponent != null;
 			}
 		}
-		Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[WindDirectionalSourceComponent]实体没有Owner Actor", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[WindDirectionalSourceComponent]实体没有Owner Actor", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 

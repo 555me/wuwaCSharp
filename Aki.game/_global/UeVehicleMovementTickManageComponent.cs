@@ -118,7 +118,7 @@ public class UeVehicleMovementTickManageComponent : EntityComponent, IUeMovement
 			item = ((actor != null) ? ((UnrealUObject)actor).GetName() : null);
 		}
 		(string, object) reference = ("Actor", item);
-		instance.Info((ELogModule)84, (ELogAuthor)6, "OnDisableVehicleMove", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)86, (ELogAuthor)6, "OnDisableVehicleMove", new ReadOnlySpan<(string, object)>(in reference));
 	}
 
 	protected override void OnEnable()
@@ -136,7 +136,7 @@ public class UeVehicleMovementTickManageComponent : EntityComponent, IUeMovement
 			item = ((actor != null) ? ((UnrealUObject)actor).GetName() : null);
 		}
 		(string, object) reference = ("Actor", item);
-		instance.Info((ELogModule)84, (ELogAuthor)6, "OnEnableVehicleMove", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)86, (ELogAuthor)6, "OnEnableVehicleMove", new ReadOnlySpan<(string, object)>(in reference));
 		AnimComp?.ConsumeRootMotion();
 	}
 
@@ -314,7 +314,7 @@ public class UeVehicleMovementTickManageComponent : EntityComponent, IUeMovement
 							buffer[0] = ("Index", num);
 							buffer[1] = ("Speed", val2.WheelSpeed);
 							buffer[2] = ("Accel", val2.WheelAccel);
-							instance.Warn((ELogModule)243, (ELogAuthor)6, "Motor Error: Wheel", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Warn((ELogModule)246, (ELogAuthor)6, "Motor Error: Wheel", (ReadOnlySpan<(string, object)>)buffer);
 							FMotorWheelDisplayInfo val3 = new FMotorWheelDisplayInfo();
 							val3.WheelSpeed = 0f;
 							val3.WheelAccel = 0f;

@@ -69,7 +69,7 @@ public class ActivitySolarSpeedController : ActivityControllerBase
 					TeamParkourRewardRequest val = TeamParkourRewardRequest.Create();
 					val.ActivityId = SolarSpeedModel.Instance.CurrentActivityId;
 					val.RewardId = uid;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19943, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23703, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -91,7 +91,7 @@ public class ActivitySolarSpeedController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28854);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22240);
 					result = false;
 				}
 				else
@@ -162,14 +162,14 @@ public class ActivitySolarSpeedController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18720, (Action<IMessage, CallbackStatus>)HandleTeamParkourTaskNotify);
-		Net.Instance.Register((ENotifyMessageId)16281, (Action<IMessage, CallbackStatus>)HandleTeamParkourSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)22433, (Action<IMessage, CallbackStatus>)HandleTeamParkourTaskNotify);
+		Net.Instance.Register((ENotifyMessageId)29681, (Action<IMessage, CallbackStatus>)HandleTeamParkourSettleNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18720);
-		Net.Instance.UnRegister((ENotifyMessageId)16281);
+		Net.Instance.UnRegister((ENotifyMessageId)22433);
+		Net.Instance.UnRegister((ENotifyMessageId)29681);
 	}
 
 	protected override void OnAddEvents()

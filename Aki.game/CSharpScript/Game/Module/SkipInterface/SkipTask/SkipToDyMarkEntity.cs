@@ -44,7 +44,7 @@ public class SkipToDyMarkEntity : global::SkipTask
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("entityId", num);
 			buffer[1] = ("mapId", num2);
-			instance.Error((ELogModule)219, (ELogAuthor)44, "实体或实体位置为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)222, (ELogAuthor)44, "实体或实体位置为空", (ReadOnlySpan<(string, object)>)buffer);
 			Finish();
 			return;
 		}

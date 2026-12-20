@@ -133,6 +133,8 @@ public class BP_BaseNPC_C : __TsBaseCharacter_InheritProxy, IUnrealUObject, IUnr
 
 	internal static int __PropertyOffset_IsEnableIK;
 
+	internal static int __PropertyOffset_Npc_Asset;
+
 	private static nint __检查是否玩家攻击_NativeFunctionPtr;
 
 	private static nint __通知AIC攻击结果_NativeFunctionPtr;
@@ -144,6 +146,8 @@ public class BP_BaseNPC_C : __TsBaseCharacter_InheritProxy, IUnrealUObject, IUnr
 	private static nint __通知AIC冲撞结果_NativeFunctionPtr;
 
 	private static nint __设置硬直_NativeFunctionPtr;
+
+	private static nint __UserConstructionScript_NativeFunctionPtr;
 
 	private static nint __initAI_NativeFunctionPtr;
 
@@ -325,6 +329,18 @@ public class BP_BaseNPC_C : __TsBaseCharacter_InheritProxy, IUnrealUObject, IUnr
 		}
 	}
 
+	public TSoftObjectPtr<UKuroNpcCombineAsset> Npc_Asset
+	{
+		get
+		{
+			return new TSoftObjectPtr<UKuroNpcCombineAsset>(((UnrealObject)this).NativePtr + __PropertyOffset_Npc_Asset, (UnrealObject)(object)this);
+		}
+		set
+		{
+			FSoftObjectPtr.NativeCopy(((UnrealObject)this).NativePtr + __PropertyOffset_Npc_Asset, (value != null) ? ((UnrealObject)value).NativePtr : IntPtr.Zero, 1);
+		}
+	}
+
 	public new static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -414,6 +430,18 @@ public class BP_BaseNPC_C : __TsBaseCharacter_InheritProxy, IUnrealUObject, IUnr
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__设置硬直_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->Value = Value;
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __设置硬直_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override void UserConstructionScript()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __UserConstructionScript_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	protected unsafe virtual void UserConstructionScript_Implementation()
+	{
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __UserConstructionScript_NativeFunctionPtr, (void*)null);
 	}
 
 	[SkipLocalsInit]

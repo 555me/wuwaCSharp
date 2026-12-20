@@ -383,7 +383,7 @@ public class SceneItemMovementSyncComponent : BaseMovementSyncComponent
 
 	private readonly Dictionary<SceneItemBBKey, TBlackboardValue?> Blackboards = new Dictionary<SceneItemBBKey, TBlackboardValue?>();
 
-	private readonly Event<SceneItemBBKey, Action<TBlackboardValue?, bool, string>> StateEvents = new Event<SceneItemBBKey, Action<TBlackboardValue?, bool, string>>();
+	private readonly Event<SceneItemBBKey> StateEvents = new Event<SceneItemBBKey>();
 
 	public override bool NeedInitInternal => true;
 
@@ -499,13 +499,13 @@ public class SceneItemMovementSyncComponent : BaseMovementSyncComponent
 	public void ListenBlackboard(SceneItemBBKey key, Action<TBlackboardValue?, bool, string> callback)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		StateEvents.Add(key, callback);
+		StateEvents.Add(key, (Delegate)callback);
 	}
 
 	public void RemoveBlackboardListener(SceneItemBBKey key, Action<TBlackboardValue?, bool, string> callback)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		StateEvents.Remove(key, callback);
+		StateEvents.Remove(key, (Delegate)callback);
 	}
 
 	public void ModifyBlackboardFromRemote(IList<SceneItemBlackboardParam> blackboards, bool isFullUpdate = false)
@@ -644,7 +644,7 @@ public class SceneItemMovementSyncComponent : BaseMovementSyncComponent
 		{
 			val2.IntValue = value.IntValue;
 			val.Params.Add(val2);
-			Net.Instance.Call((ERequestMessageId)15059, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+			Net.Instance.Call((ERequestMessageId)18489, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 			CollectSampleAndSend(immediately: true);
 			return true;
 		}

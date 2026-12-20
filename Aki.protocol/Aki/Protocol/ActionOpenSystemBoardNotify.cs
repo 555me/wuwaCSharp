@@ -11,11 +11,11 @@ public sealed class ActionOpenSystemBoardNotify : IMessage<ActionOpenSystemBoard
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 13;
+	public const int PlayerIdFieldNumber = 6;
 
 	private int playerId_;
 
-	public const int ParamFieldNumber = 5;
+	public const int ParamFieldNumber = 15;
 
 	private ActionOpenSystemParam param_;
 
@@ -151,15 +151,15 @@ public sealed class ActionOpenSystemBoardNotify : IMessage<ActionOpenSystemBoard
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (param_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)Param);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(PlayerId);
+		}
+		if (param_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)Param);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class ActionOpenSystemBoardNotify : IMessage<ActionOpenSystemBoard
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 48u:
+				PlayerId = input.ReadInt32();
+				break;
+			case 122u:
 				if (param_ == null)
 				{
 					Param = new ActionOpenSystemParam();
 				}
 				input.ReadMessage((IMessage)(object)Param);
-				break;
-			case 104u:
-				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

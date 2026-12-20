@@ -17,13 +17,13 @@ public sealed class EntityAccessRangeResponse : IMessage<EntityAccessRangeRespon
 
 	private ErrorCode errorCode_;
 
-	public const int RangeEntityIdFieldNumber = 8;
+	public const int RangeEntityIdFieldNumber = 9;
 
 	private long rangeEntityId_;
 
-	public const int EntitiesAccessRangeResultFieldNumber = 14;
+	public const int EntitiesAccessRangeResultFieldNumber = 11;
 
-	private static readonly FieldCodec<AccessRangeResultMessage> _repeated_entitiesAccessRangeResult_codec = FieldCodec.ForMessage<AccessRangeResultMessage>(114u, AccessRangeResultMessage.Parser);
+	private static readonly FieldCodec<AccessRangeResultMessage> _repeated_entitiesAccessRangeResult_codec = FieldCodec.ForMessage<AccessRangeResultMessage>(90u, AccessRangeResultMessage.Parser);
 
 	private readonly RepeatedField<AccessRangeResultMessage> entitiesAccessRangeResult_ = new RepeatedField<AccessRangeResultMessage>();
 
@@ -176,7 +176,7 @@ public sealed class EntityAccessRangeResponse : IMessage<EntityAccessRangeRespon
 		}
 		if (RangeEntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(RangeEntityId);
 		}
 		entitiesAccessRangeResult_.WriteTo(ref output, _repeated_entitiesAccessRangeResult_codec);
@@ -248,10 +248,10 @@ public sealed class EntityAccessRangeResponse : IMessage<EntityAccessRangeRespon
 			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 64u:
+			case 72u:
 				RangeEntityId = input.ReadInt64();
 				break;
-			case 114u:
+			case 90u:
 				entitiesAccessRangeResult_.AddEntriesFrom(ref input, _repeated_entitiesAccessRangeResult_codec);
 				break;
 			}

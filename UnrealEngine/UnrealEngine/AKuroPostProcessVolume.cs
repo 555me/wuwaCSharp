@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroPostProcessVolume")]
-[UnrealStructLayout(9104, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 9104)]
+[UnrealStructLayout(10400, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 10400)]
 public class AKuroPostProcessVolume : APostProcessVolume, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRenderingRuntimeBPPlugin.KuroPostProcessVolume";

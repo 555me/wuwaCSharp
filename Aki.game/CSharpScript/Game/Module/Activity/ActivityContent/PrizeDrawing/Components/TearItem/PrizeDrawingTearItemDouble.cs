@@ -95,7 +95,7 @@ public class PrizeDrawingTearItemDouble : PrizeDrawingTearItemBase
 					}
 					goto IL_01ee;
 				}
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)91, "一番赏刮奖卡传入奖励数据为空！", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)91, "一番赏刮奖卡传入奖励数据为空！", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_01ee:
 				val.GetResult();

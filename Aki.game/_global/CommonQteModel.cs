@@ -56,7 +56,7 @@ public class CommonQteModel : ModelBase
 					{
 						if (cameraShake == null)
 						{
-							Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "QTE震屏效果加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+							Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "QTE震屏效果加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 							promise.SetResult(false);
 						}
 						else
@@ -157,7 +157,7 @@ public class CommonQteModel : ModelBase
 					{
 						if (gamepadShake == null)
 						{
-							Log.Instance.Error((ELogModule)197, (ELogAuthor)19, "QTE手柄震动效果加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+							Log.Instance.Error((ELogModule)200, (ELogAuthor)19, "QTE手柄震动效果加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 							promise.SetResult(false);
 						}
 						else
@@ -254,11 +254,11 @@ public class CommonQteModel : ModelBase
 					CommonQteModel commonQteModel = _003C_003E4__this;
 					int qteId = this.qteId;
 					CustomPromise<bool> promise = new CustomPromise<bool>();
-					ResourceSystem.Instance.LoadAsync<ULGUITexturePackerSpriteData>(iconPath, (Action<ULGUITexturePackerSpriteData, string>)((ULGUITexturePackerSpriteData? sprite, string path) =>
+					LguiSpriteManager.Instance.LoadAsync(iconPath, (ULGUISpriteData_BaseObject? sprite) =>
 					{
 						if (sprite == null)
 						{
-							Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "QTE加载图标失败", new ReadOnlySpan<(string, object)>(("iconPath", (object)iconPath)));
+							Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "QTE加载图标失败", new ReadOnlySpan<(string, object)>(("iconPath", (object)iconPath)));
 							promise.SetResult(false);
 						}
 						else
@@ -270,7 +270,7 @@ public class CommonQteModel : ModelBase
 							}
 							promise.SetResult(true);
 						}
-					}), (EResourceLoadPriority)100, "js_undefined");
+					}, 100);
 					val = promise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -359,7 +359,7 @@ public class CommonQteModel : ModelBase
 					{
 						if (curve == null)
 						{
-							Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "QTE缩放曲线加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+							Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "QTE缩放曲线加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 							promise.SetResult(false);
 						}
 						else
@@ -460,7 +460,7 @@ public class CommonQteModel : ModelBase
 					{
 						if (effect == null)
 						{
-							Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "QTE屏幕特效加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+							Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "QTE屏幕特效加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 							promise.SetResult(false);
 						}
 						else
@@ -561,7 +561,7 @@ public class CommonQteModel : ModelBase
 					commonQteModel = _003C_003E4__this;
 					qteId = this.qteId;
 					promise = new CustomPromise<bool>();
-					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)15), (Action)LoadEffect, "js_undefined");
+					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)18), (Action)LoadEffect, "js_undefined");
 					val = promise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -584,7 +584,7 @@ public class CommonQteModel : ModelBase
 					{
 						if (effect == null)
 						{
-							Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "QTE屏幕特效加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+							Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "QTE屏幕特效加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 							promise.SetResult(false);
 						}
 						else
@@ -686,6 +686,9 @@ public class CommonQteModel : ModelBase
 		case 1:
 			commonQteContextBase = new CommonQteContinuousClickContext();
 			break;
+		case 5:
+			commonQteContextBase = new CommonQteContinuousInputContext();
+			break;
 		case 3:
 			commonQteContextBase = new CommonQteLongPressContext();
 			break;
@@ -760,7 +763,7 @@ public class CommonQteModel : ModelBase
 			UDataTable loadedAsset = ResourceSystem.Instance.GetLoadedAsset<UDataTable>("/Game/Aki/Data/Qte/DT_CommonQte.DT_CommonQte");
 			if (loadedAsset == null || !((UnrealObject)loadedAsset).IsValid())
 			{
-				Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "通用QTE配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Qte/DT_CommonQte.DT_CommonQte")));
+				Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "通用QTE配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Qte/DT_CommonQte.DT_CommonQte")));
 				return null;
 			}
 			CommonQteDt = loadedAsset;
@@ -776,7 +779,7 @@ public class CommonQteModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "找不到通用QTE配置", new ReadOnlySpan<(string, object)>(("QteId", (object)commonQteId)));
+			Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "找不到通用QTE配置", new ReadOnlySpan<(string, object)>(("QteId", (object)commonQteId)));
 		}
 		return dataTableRow;
 	}
@@ -788,7 +791,7 @@ public class CommonQteModel : ModelBase
 			UDataTable val = ResourceSystem.Instance.Load<UDataTable>("/Game/Aki/Data/Qte/DT_CommonQteGroup.DT_CommonQteGroup", "js_undefined");
 			if (val == null || !((UnrealObject)val).IsValid())
 			{
-				Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "通用QTE配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Qte/DT_CommonQteGroup.DT_CommonQteGroup")));
+				Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "通用QTE配置加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Qte/DT_CommonQteGroup.DT_CommonQteGroup")));
 				return null;
 			}
 			CommonQteGroupDt = val;
@@ -796,7 +799,7 @@ public class CommonQteModel : ModelBase
 		SCommonQteGroup? dataTableRow = DataTableUtil.GetDataTableRow<SCommonQteGroup>(CommonQteGroupDt, commonQteGroupId.ToString());
 		if ((UnrealScriptStructProxy)(object)dataTableRow == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "找不到通用QTE组配置", new ReadOnlySpan<(string, object)>(("QteGroupId", (object)commonQteGroupId)));
+			Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "找不到通用QTE组配置", new ReadOnlySpan<(string, object)>(("QteGroupId", (object)commonQteGroupId)));
 		}
 		return dataTableRow;
 	}
@@ -873,50 +876,60 @@ public class CommonQteModel : ModelBase
 	{
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0310: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0316: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0334: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0212: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0236: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0312: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0318: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_035c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0363: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0382: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0389: Unknown result type (might be due to invalid IL or missing references)
 		SCommonQte commonQteConfig = GetCommonQteConfig(commonQteId);
 		if ((UnrealScriptStructProxy)(object)commonQteConfig == (UnrealScriptStructProxy)null)
 		{
@@ -940,6 +953,14 @@ public class CommonQteModel : ModelBase
 			{
 				return EQteItem.RingMatchTapItem.ToEnumString();
 			}
+			if (commonQteConfig.BaseConfig.SingleClickConfig.ViewType == TEnumAsByte<ECommonQteViewType_SingleButton>.op_Implicit(ECommonQteViewType_SingleButton.区间点击界面))
+			{
+				return EQteItem.IntervalTapItem.ToEnumString();
+			}
+			if (commonQteConfig.BaseConfig.SingleClickConfig.ViewType == TEnumAsByte<ECommonQteViewType_SingleButton>.op_Implicit(ECommonQteViewType_SingleButton.HuntBulbs缩圈点击))
+			{
+				return EQteItem.HuntBulbsItem.ToEnumString();
+			}
 		}
 		else
 		{
@@ -947,7 +968,14 @@ public class CommonQteModel : ModelBase
 			{
 				return EQteItem.ContinuousClickItem.ToEnumString();
 			}
-			if (commonQteConfig.BaseConfig.QteType == TEnumAsByte<ECommonQteType>.op_Implicit(ECommonQteType.单按钮长按型))
+			if (commonQteConfig.BaseConfig.QteType == TEnumAsByte<ECommonQteType>.op_Implicit(ECommonQteType.单按钮连续输入型))
+			{
+				if (commonQteConfig.BaseConfig.ContinuousInputConfig.ViewType == TEnumAsByte<ECommonQteViewType_ContinuousInput>.op_Implicit(ECommonQteViewType_ContinuousInput.HuntBulbs连击))
+				{
+					return EQteItem.HuntBulbsComboItem.ToEnumString();
+				}
+			}
+			else if (commonQteConfig.BaseConfig.QteType == TEnumAsByte<ECommonQteType>.op_Implicit(ECommonQteType.单按钮长按型))
 			{
 				if (commonQteConfig.BaseConfig.LongPressConfig.ViewType == TEnumAsByte<ECommonQteViewType_SingleButtonLongPress>.op_Implicit(ECommonQteViewType_SingleButtonLongPress.单按钮长按3D界面))
 				{
@@ -1003,6 +1031,10 @@ public class CommonQteModel : ModelBase
 				if (commonQteConfig.BaseConfig.DragConfig.ViewType == TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.沙盘滑动界面))
 				{
 					return EQteItem.PlotQteDragItem.ToEnumString();
+				}
+				if (commonQteConfig.BaseConfig.DragConfig.ViewType == TEnumAsByte<ECommonQteViewType_Drag>.op_Implicit(ECommonQteViewType_Drag.HuntBulbs缩圈方向滑动))
+				{
+					return EQteItem.HuntBulbsItem.ToEnumString();
 				}
 			}
 			else if (commonQteConfig.BaseConfig.QteType == TEnumAsByte<ECommonQteType>.op_Implicit(ECommonQteType.多按钮选项型))
@@ -1078,6 +1110,10 @@ public class CommonQteModel : ModelBase
 		{
 			return new CommonQteRingMatchTapItem();
 		}
+		if (itemName == EQteItem.IntervalTapItem.ToEnumString())
+		{
+			return new CommonQteIntervalTapItem();
+		}
 		if (itemName == EQteItem.CompassRotateItem.ToEnumString())
 		{
 			return new CommonQteCompassRotateItem();
@@ -1101,6 +1137,14 @@ public class CommonQteModel : ModelBase
 		if (itemName == EQteItem.PlotQteDragItem.ToEnumString())
 		{
 			return new CommonQteCenterDragItem();
+		}
+		if (itemName == EQteItem.HuntBulbsItem.ToEnumString())
+		{
+			return new CommonQteHuntBulbsItem();
+		}
+		if (itemName == EQteItem.HuntBulbsComboItem.ToEnumString())
+		{
+			return new CommonQteHuntBulbsComboItem();
 		}
 		return null;
 	}
@@ -1210,18 +1254,22 @@ public class CommonQteModel : ModelBase
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
 		SCommonQte commonQteConfig = GetCommonQteConfig(qteId);
 		if ((UnrealScriptStructProxy)(object)commonQteConfig == (UnrealScriptStructProxy)null)
 		{
@@ -1235,6 +1283,10 @@ public class CommonQteModel : ModelBase
 		else if (commonQteConfig.BaseConfig.QteType == TEnumAsByte<ECommonQteType>.op_Implicit(ECommonQteType.单按钮连击型))
 		{
 			val = FName.op_Implicit(ConfigCommonParamById.GetStringConfig("ContinuousClickQTEIcon"));
+		}
+		else if (commonQteConfig.BaseConfig.QteType == TEnumAsByte<ECommonQteType>.op_Implicit(ECommonQteType.单按钮连续输入型))
+		{
+			val = ((FSoftObjectPtr)commonQteConfig.BaseConfig.ContinuousInputConfig.UIConfig.Icon).GetAssetPathName();
 		}
 		else if (commonQteConfig.BaseConfig.QteType == TEnumAsByte<ECommonQteType>.op_Implicit(ECommonQteType.单按钮长按型))
 		{

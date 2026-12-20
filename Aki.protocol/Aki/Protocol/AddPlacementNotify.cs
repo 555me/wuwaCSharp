@@ -11,11 +11,11 @@ public sealed class AddPlacementNotify : IMessage<AddPlacementNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GridInfoFieldNumber = 6;
+	public const int GridInfoFieldNumber = 7;
 
 	private OccupiedBoardGridInfo gridInfo_;
 
-	public const int BoardEntityConfigIdFieldNumber = 9;
+	public const int BoardEntityConfigIdFieldNumber = 1;
 
 	private int boardEntityConfigId_;
 
@@ -151,15 +151,15 @@ public sealed class AddPlacementNotify : IMessage<AddPlacementNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (gridInfo_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)GridInfo);
-		}
 		if (BoardEntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(BoardEntityConfigId);
+		}
+		if (gridInfo_ != null)
+		{
+			output.WriteRawTag((byte)58);
+			output.WriteMessage((IMessage)(object)GridInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class AddPlacementNotify : IMessage<AddPlacementNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 8u:
+				BoardEntityConfigId = input.ReadInt32();
+				break;
+			case 58u:
 				if (gridInfo_ == null)
 				{
 					GridInfo = new OccupiedBoardGridInfo();
 				}
 				input.ReadMessage((IMessage)(object)GridInfo);
-				break;
-			case 72u:
-				BoardEntityConfigId = input.ReadInt32();
 				break;
 			}
 		}

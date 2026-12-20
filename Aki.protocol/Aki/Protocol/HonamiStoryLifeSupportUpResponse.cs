@@ -11,15 +11,15 @@ public sealed class HonamiStoryLifeSupportUpResponse : IMessage<HonamiStoryLifeS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int LifeSupportLevelFieldNumber = 14;
+	public const int LifeSupportLevelFieldNumber = 9;
 
 	private int lifeSupportLevel_;
 
@@ -180,17 +180,17 @@ public sealed class HonamiStoryLifeSupportUpResponse : IMessage<HonamiStoryLifeS
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (LifeSupportLevel != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(LifeSupportLevel);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class HonamiStoryLifeSupportUpResponse : IMessage<HonamiStoryLifeS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 32u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 104u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 112u:
+			case 72u:
 				LifeSupportLevel = input.ReadInt32();
 				break;
 			}

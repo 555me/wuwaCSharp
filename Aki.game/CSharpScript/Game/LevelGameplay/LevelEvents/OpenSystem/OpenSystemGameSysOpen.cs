@@ -42,7 +42,7 @@ public class OpenSystemGameSysOpen : OpenSystemBase
 				Awaiter<bool> val;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)48, (ELogAuthor)10, "行为节点触发功能开启", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)50, (ELogAuthor)10, "行为节点触发功能开启", default(ReadOnlySpan<(string, object)>));
 					_ = inParams.BoardId;
 					val = FunctionController.Instance.ManualOpenFunctionOpenView(inParams.BoardId).GetAwaiter();
 					if (!val.IsCompleted)

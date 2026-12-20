@@ -11,7 +11,7 @@ public sealed class NewTowerRoleEnergyRequest : IMessage<NewTowerRoleEnergyReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CycleIdFieldNumber = 2;
+	public const int CycleIdFieldNumber = 4;
 
 	private int cycleId_;
 
@@ -126,7 +126,7 @@ public sealed class NewTowerRoleEnergyRequest : IMessage<NewTowerRoleEnergyReque
 	{
 		if (CycleId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(CycleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class NewTowerRoleEnergyRequest : IMessage<NewTowerRoleEnergyReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

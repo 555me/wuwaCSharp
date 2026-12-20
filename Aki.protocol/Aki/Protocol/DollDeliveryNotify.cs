@@ -13,15 +13,15 @@ public sealed class DollDeliveryNotify : IMessage<DollDeliveryNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdsFieldNumber = 11;
+	public const int ItemIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_itemIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_itemIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> itemIds_ = new RepeatedField<int>();
 
-	public const int DropIdsFieldNumber = 3;
+	public const int DropIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_dropIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_dropIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> dropIds_ = new RepeatedField<int>();
 
@@ -184,12 +184,12 @@ public sealed class DollDeliveryNotify : IMessage<DollDeliveryNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
+			case 16u:
+			case 18u:
 				dropIds_.AddEntriesFrom(ref input, _repeated_dropIds_codec);
 				break;
-			case 88u:
-			case 90u:
+			case 104u:
+			case 106u:
 				itemIds_.AddEntriesFrom(ref input, _repeated_itemIds_codec);
 				break;
 			}

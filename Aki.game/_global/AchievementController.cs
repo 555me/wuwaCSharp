@@ -43,7 +43,7 @@ public class AchievementController : ControllerBase
 				if (num != 0)
 				{
 					AchievementInfoRequest val = AchievementInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22315, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23333, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -122,7 +122,7 @@ public class AchievementController : ControllerBase
 				if (num != 0)
 				{
 					AchievementUpdateRequest val = AchievementUpdateRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28975, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28259, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -140,7 +140,7 @@ public class AchievementController : ControllerBase
 				AchievementUpdateResponse val3 = (AchievementUpdateResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22115);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28639);
 				}
 				else
 				{
@@ -212,18 +212,18 @@ public class AchievementController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29757, (Action<IMessage, CallbackStatus>)OnAchievementProgressNotify);
-		Net.Instance.Register((ENotifyMessageId)18514, (Action<IMessage, CallbackStatus>)OnAchievementGroupProgressNotify);
-		Net.Instance.Register((ENotifyMessageId)29111, (Action<IMessage, CallbackStatus>)OnAchievementListProgressNotify);
-		Net.Instance.Register((ENotifyMessageId)20230, (Action<IMessage, CallbackStatus>)OnAchievementCountChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)27720, (Action<IMessage, CallbackStatus>)OnAchievementProgressNotify);
+		Net.Instance.Register((ENotifyMessageId)28521, (Action<IMessage, CallbackStatus>)OnAchievementGroupProgressNotify);
+		Net.Instance.Register((ENotifyMessageId)21317, (Action<IMessage, CallbackStatus>)OnAchievementListProgressNotify);
+		Net.Instance.Register((ENotifyMessageId)17410, (Action<IMessage, CallbackStatus>)OnAchievementCountChangeNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29757);
-		Net.Instance.UnRegister((ENotifyMessageId)18514);
-		Net.Instance.UnRegister((ENotifyMessageId)29111);
-		Net.Instance.UnRegister((ENotifyMessageId)20230);
+		Net.Instance.UnRegister((ENotifyMessageId)27720);
+		Net.Instance.UnRegister((ENotifyMessageId)28521);
+		Net.Instance.UnRegister((ENotifyMessageId)21317);
+		Net.Instance.UnRegister((ENotifyMessageId)17410);
 	}
 
 	public void OpenAchievementMainView()
@@ -285,7 +285,7 @@ public class AchievementController : ControllerBase
 		AchievementReceiveRequest val = AchievementReceiveRequest.Create();
 		val.Id = id;
 		val.IsGroupId = isGroup;
-		Net.Instance.Call((ERequestMessageId)16062, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20326, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -294,7 +294,7 @@ public class AchievementController : ControllerBase
 			AchievementReceiveResponse val2 = (AchievementReceiveResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25408);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18065);
 			}
 		}), 0);
 	}
@@ -304,7 +304,7 @@ public class AchievementController : ControllerBase
 		MulAchievementReceiveRequest val = MulAchievementReceiveRequest.Create();
 		val.AchievementIds.AddRange((IEnumerable<int>)ids);
 		val.AchievementGroupIds.AddRange((IEnumerable<int>)groupIds);
-		Net.Instance.Call((ERequestMessageId)28143, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19977, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -313,7 +313,7 @@ public class AchievementController : ControllerBase
 			MulAchievementReceiveResponse val2 = (MulAchievementReceiveResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19770);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25027);
 			}
 		}), 0);
 	}
@@ -322,7 +322,7 @@ public class AchievementController : ControllerBase
 	{
 		AchievementFinishRequest val = AchievementFinishRequest.Create();
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)27912, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22255, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -331,7 +331,7 @@ public class AchievementController : ControllerBase
 			AchievementFinishResponse val2 = (AchievementFinishResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19182);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20755);
 			}
 		}), 0);
 	}

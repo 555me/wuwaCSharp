@@ -11,7 +11,7 @@ public sealed class DangoBrawlLoseCountUpdateNotify : IMessage<DangoBrawlLoseCou
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LoseCountFieldNumber = 12;
+	public const int LoseCountFieldNumber = 1;
 
 	private int loseCount_;
 
@@ -126,7 +126,7 @@ public sealed class DangoBrawlLoseCountUpdateNotify : IMessage<DangoBrawlLoseCou
 	{
 		if (LoseCount != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(LoseCount);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DangoBrawlLoseCountUpdateNotify : IMessage<DangoBrawlLoseCou
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

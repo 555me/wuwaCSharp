@@ -60,11 +60,6 @@ public struct IActorFaceExpressionPlay : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorFaceExpressionPlay GetRootAsIActorFaceExpressionPlay(ByteBuffer _bb)
 	{
 		return GetRootAsIActorFaceExpressionPlay(_bb, default);
@@ -86,74 +81,5 @@ public struct IActorFaceExpressionPlay : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorFaceExpressionPlay> CreateIActorFaceExpressionPlay(FlatBufferBuilder builder, EActorFaceExpressionType Type = EActorFaceExpressionType.Play, int FaceExpressionId = 0, float DelayTime = 0f, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddDelayTime(builder, DelayTime);
-		AddFaceExpressionId(builder, FaceExpressionId);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIActorFaceExpressionPlay(builder);
-	}
-
-	public static void StartIActorFaceExpressionPlay(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorFaceExpressionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddFaceExpressionId(FlatBufferBuilder builder, int faceExpressionId)
-	{
-		builder.AddInt(1, faceExpressionId, 0);
-	}
-
-	public static void AddDelayTime(FlatBufferBuilder builder, float delayTime)
-	{
-		builder.AddFloat(2, delayTime, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IActorFaceExpressionPlay> EndIActorFaceExpressionPlay(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorFaceExpressionPlay>(builder.EndTable());
-	}
-
-	public IActorFaceExpressionPlayT UnPack()
-	{
-		IActorFaceExpressionPlayT actorFaceExpressionPlayT = new IActorFaceExpressionPlayT();
-		UnPackTo(actorFaceExpressionPlayT);
-		return actorFaceExpressionPlayT;
-	}
-
-	public void UnPackTo(IActorFaceExpressionPlayT _o)
-	{
-		_o.Type = Type;
-		_o.FaceExpressionId = FaceExpressionId;
-		_o.DelayTime = DelayTime;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IActorFaceExpressionPlay> Pack(FlatBufferBuilder builder, IActorFaceExpressionPlayT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActorFaceExpressionPlay(builder, _o.Type, _o.FaceExpressionId, _o.DelayTime, _o.NullMask);
 	}
 }

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using CSharpScript.Game.Ui;
+using CSharpScript.Game.Module.Util;
 using UnrealEngine;
 
-public class TipsGetWayItem : UiPanelBase
+public class TipsGetWayItem : GridProxyAbstract<IGetWayItemData>
 {
-	private class EGetWayItemNode
+	private static class EGetWayItemNode
 	{
 		public const int BtnLink = 0;
 
@@ -21,11 +21,13 @@ public class TipsGetWayItem : UiPanelBase
 
 	private Action? ButtonFunction;
 
-	public TipsGetWayItem(UUIItem uiItem, IGetWayItemData data)
-	{
-		Data = data;
-		CreateThenShowByActor(((UActorComponent)uiItem).GetOwner());
-	}
+	private UUIButtonComponent BtnLink => GetButton(0);
+
+	private UUIButtonComponent BtnLocked => GetButton(1);
+
+	private UUIText TxtLink => GetText(2);
+
+	private UUIText TxtLocked => GetText(3);
 
 	protected override void OnRegisterComponent()
 	{
@@ -53,43 +55,33 @@ public class TipsGetWayItem : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
-	protected override void OnStart()
-	{
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		ButtonFunction = Data.Function;
-		switch (Data.Type)
-		{
-		case EGetWayItemType.CanJump:
-			((ULGUIBehaviour)GetButton(0)).RootUIComp.Get().SetUIActive(true);
-			((ULGUIBehaviour)GetButton(1)).RootUIComp.Get().SetUIActive(false);
-			GetText(2).ShowTextNew(Data.Text);
-			break;
-		case EGetWayItemType.Locked:
-			((ULGUIBehaviour)GetButton(0)).RootUIComp.Get().SetUIActive(false);
-			((ULGUIBehaviour)GetButton(1)).RootUIComp.Get().SetUIActive(true);
-			GetText(3).ShowTextNew(Data.Text);
-			break;
-		}
-	}
-
 	protected override void OnBeforeDestroy()
 	{
 		Data = null;
 		ButtonFunction = null;
 	}
 
+	public override void Refresh(IGetWayItemData data, bool isSelected, int gridIndex)
+	{
+		Data = data;
+		ButtonFunction = Data.Function;
+		switch (Data.Type)
+		{
+		case EGetWayItemType.CanJump:
+			((ULGUIBehaviour)BtnLink).GetRootComponent().SetUIActive(true);
+			((ULGUIBehaviour)BtnLocked).GetRootComponent().SetUIActive(false);
+			TxtLink.ShowTextNew(Data.Text);
+			break;
+		case EGetWayItemType.Locked:
+			((ULGUIBehaviour)BtnLink).GetRootComponent().SetUIActive(false);
+			((ULGUIBehaviour)BtnLocked).GetRootComponent().SetUIActive(true);
+			TxtLocked.ShowTextNew(Data.Text);
+			break;
+		}
+	}
+
 	private void OnButtonClicked()
 	{
-		if (ButtonFunction != null)
-		{
-			ButtonFunction();
-		}
+		ButtonFunction?.Invoke();
 	}
 }

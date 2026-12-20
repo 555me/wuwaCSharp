@@ -13,9 +13,9 @@ public sealed class KurotatoResTaskUpdateNotify : IMessage<KurotatoResTaskUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResTasksFieldNumber = 15;
+	public const int ResTasksFieldNumber = 8;
 
-	private static readonly FieldCodec<ConditionTask> _repeated_resTasks_codec = FieldCodec.ForMessage<ConditionTask>(122u, ConditionTask.Parser);
+	private static readonly FieldCodec<ConditionTask> _repeated_resTasks_codec = FieldCodec.ForMessage<ConditionTask>(66u, ConditionTask.Parser);
 
 	private readonly RepeatedField<ConditionTask> resTasks_ = new RepeatedField<ConditionTask>();
 
@@ -160,7 +160,7 @@ public sealed class KurotatoResTaskUpdateNotify : IMessage<KurotatoResTaskUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

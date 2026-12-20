@@ -54,22 +54,6 @@ public class InputCombinationAxisMapping
 		InputCombinationAxisBinding inputCombinationAxisBinding = new InputCombinationAxisBinding();
 		inputCombinationAxisBinding.Initialize(config);
 		CombinationAxisBindingMap[axisName] = inputCombinationAxisBinding;
-		Dictionary<string, string> dictionary = new Dictionary<string, string>();
-		inputCombinationAxisBinding.GetPcKeyNameMap(dictionary, (EInputBindingType)config.ExclusiveType);
-		Dictionary<string, string> dictionary2 = new Dictionary<string, string>();
-		inputCombinationAxisBinding.GetGamepadKeyNameMap(dictionary2, (EInputBindingType)config.ExclusiveType);
-		foreach (KeyValuePair<string, string> item in dictionary)
-		{
-			string key = item.Key;
-			string value = item.Value;
-			AddKeyMap(inputCombinationAxisBinding, key, value, (EInputBindingType)config.ExclusiveType);
-		}
-		foreach (KeyValuePair<string, string> item2 in dictionary2)
-		{
-			string key2 = item2.Key;
-			string value2 = item2.Value;
-			AddKeyMap(inputCombinationAxisBinding, key2, value2, (EInputBindingType)config.ExclusiveType);
-		}
 	}
 
 	public void AddKeyMap(InputCombinationAxisBinding combinationAxisBinding, string secondaryKeyName, string mainKeyName, EInputBindingType bindingType)

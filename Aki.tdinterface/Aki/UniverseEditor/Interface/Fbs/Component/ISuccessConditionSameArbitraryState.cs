@@ -21,11 +21,6 @@ public struct ISuccessConditionSameArbitraryState : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISuccessConditionSameArbitraryState GetRootAsISuccessConditionSameArbitraryState(ByteBuffer _bb)
 	{
 		return GetRootAsISuccessConditionSameArbitraryState(_bb, default);
@@ -47,53 +42,5 @@ public struct ISuccessConditionSameArbitraryState : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISuccessConditionSameArbitraryState> CreateISuccessConditionSameArbitraryState(FlatBufferBuilder builder, ETargetGearGroupSuccessCondition Type = ETargetGearGroupSuccessCondition.SameSpecificState)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISuccessConditionSameArbitraryState(builder);
-	}
-
-	public static void StartISuccessConditionSameArbitraryState(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetGearGroupSuccessCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISuccessConditionSameArbitraryState> EndISuccessConditionSameArbitraryState(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISuccessConditionSameArbitraryState>(builder.EndTable());
-	}
-
-	public ISuccessConditionSameArbitraryStateT UnPack()
-	{
-		ISuccessConditionSameArbitraryStateT successConditionSameArbitraryStateT = new ISuccessConditionSameArbitraryStateT();
-		UnPackTo(successConditionSameArbitraryStateT);
-		return successConditionSameArbitraryStateT;
-	}
-
-	public void UnPackTo(ISuccessConditionSameArbitraryStateT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISuccessConditionSameArbitraryState> Pack(FlatBufferBuilder builder, ISuccessConditionSameArbitraryStateT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISuccessConditionSameArbitraryState(builder, _o.Type);
 	}
 }

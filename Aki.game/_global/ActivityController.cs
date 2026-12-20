@@ -16,7 +16,570 @@ public class ActivityController : ControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitActivityDataOnWorldDone_003Ed__28 : IAsyncStateMachine
+	private struct _003CClaimBpRewardsAsync_003Ed__13 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
+
+		public ActivityController _003C_003E4__this;
+
+		public int activityId;
+
+		private ActivityBaseData _003Cowner_003E5__2;
+
+		private int _003CreachedLevelBeforeRequest_003E5__3;
+
+		private bool _003CinLimitTimeBeforeRequest_003E5__4;
+
+		private int _003Cgeneration_003E5__5;
+
+		private int _003CrequestSerial_003E5__6;
+
+		private Awaiter<IMessage?> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f8: Expected Obj, but got Unknown
+			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			ActivityController activityController = _003C_003E4__this;
+			bool result;
+			try
+			{
+				if (num == 0)
+				{
+					goto IL_00d3;
+				}
+				if (!activityController.BpRewardPending && TryGetBpOwner(activityId, out _003Cowner_003E5__2))
+				{
+					_003CreachedLevelBeforeRequest_003E5__3 = (ActivityModel.Instance.GetBpData(activityId)?.Bp?.BpLevel).GetValueOrDefault();
+					_003CinLimitTimeBeforeRequest_003E5__4 = _003Cowner_003E5__2.CheckIfInLimitTime();
+					activityController.BpRewardPending = true;
+					_003Cgeneration_003E5__5 = activityController.BpGeneration;
+					_003CrequestSerial_003E5__6 = ++activityController.BpRewardSerial;
+					ActivityModel.Instance.NotifyBpDataChanged(activityId);
+					goto IL_00d3;
+				}
+				result = false;
+				goto end_IL_000e;
+				IL_00d3:
+				try
+				{
+					Awaiter<IMessage> val;
+					if (num != 0)
+					{
+						val = activityController.WaitForBpResponseAsync((ERequestMessageId)19846, (IMessage)new ActivityBpRewardRequest
+						{
+							ActivityId = activityId
+						}, _003Cgeneration_003E5__5).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CClaimBpRewardsAsync_003Ed__13>(ref val, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					IMessage result2 = val.GetResult();
+					ActivityBpRewardResponse val2 = (ActivityBpRewardResponse)(object)((result2 is ActivityBpRewardResponse) ? result2 : null);
+					if (!activityController.OwnsBpRequest(activityId, _003Cowner_003E5__2, _003Cgeneration_003E5__5, _003CrequestSerial_003E5__6, activityController.BpRewardSerial))
+					{
+						result = false;
+					}
+					else if (val2 == null || (val2.ActivityId != 0 && val2.ActivityId != activityId) || (int)val2.ErrorCode != 0)
+					{
+						Log instance = Log.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+						buffer[0] = ("ActivityId", activityId);
+						buffer[1] = ("ErrorCode", (val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null));
+						instance.Error((ELogModule)202, (ELogAuthor)38, "[ActivityBp] 一键领取BP奖励失败", (ReadOnlySpan<(string, object)>)buffer);
+						ShowBpResponseError((val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null), (EResponseMessageId)29066);
+						result = false;
+					}
+					else
+					{
+						ActivityBpRewardConfig activity = ActivityBpConfig.Instance.GetActivity(activityId);
+						if (activity != null)
+						{
+							bool flag = _003CinLimitTimeBeforeRequest_003E5__4 && _003Cowner_003E5__2.CheckIfInLimitTime();
+							List<int> list = new List<int>();
+							List<int> list2 = new List<int>();
+							IEnumerator<ActivityBpLevelConfig> enumerator = activity.BpLevels.GetEnumerator();
+							try
+							{
+								while (enumerator.MoveNext())
+								{
+									ActivityBpLevelConfig current = enumerator.Current;
+									if (current.Level <= _003CreachedLevelBeforeRequest_003E5__3)
+									{
+										if (current.PaidDropId > 0)
+										{
+											list.Add(current.Level);
+										}
+										if (flag && current.LimitDropId > 0)
+										{
+											list2.Add(current.Level);
+										}
+									}
+								}
+							}
+							finally
+							{
+								if (num < 0)
+								{
+									enumerator?.Dispose();
+								}
+							}
+							ActivityModel.Instance.MarkBpTaken(activityId, list, list2);
+						}
+						result = true;
+					}
+				}
+				finally
+				{
+					if (num < 0 && _003Cgeneration_003E5__5 == activityController.BpGeneration && _003CrequestSerial_003E5__6 == activityController.BpRewardSerial)
+					{
+						activityController.BpRewardPending = false;
+						ActivityModel.Instance.NotifyBpDataChanged(activityId);
+					}
+				}
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003Cowner_003E5__2 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003Cowner_003E5__2 = null;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CClaimBpTargetRewardAsync_003Ed__14 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
+
+		public ActivityBpTargetRewardType type;
+
+		public int activityId;
+
+		public ActivityController _003C_003E4__this;
+
+		public int rewardId;
+
+		private ActivityBaseData _003Cowner_003E5__2;
+
+		private bool _003Climited_003E5__3;
+
+		private int _003Clevel_003E5__4;
+
+		private int _003Cgeneration_003E5__5;
+
+		private int _003CrequestSerial_003E5__6;
+
+		private Awaiter<IMessage?> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Invalid comparison between Unknown and I4
+			//IL_0203: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b7: Expected Obj, but got Unknown
+			//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0329: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0280: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a9: Invalid comparison between Unknown and I4
+			//IL_0394: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c9: Invalid comparison between Unknown and I4
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			ActivityController activityController = _003C_003E4__this;
+			bool result;
+			try
+			{
+				if (num == 0)
+				{
+					goto IL_0189;
+				}
+				ActivityBpTargetRewardType val = type;
+				bool flag = (int)val <= 1;
+				bool flag2 = flag;
+				bool flag3 = TryGetBpOwner(activityId, out _003Cowner_003E5__2);
+				if (activityController.BpRewardPending || rewardId <= 0 || !flag2 || !flag3)
+				{
+					result = false;
+				}
+				else
+				{
+					ActivityBpLevelConfig? bpLevel = ActivityBpConfig.Instance.GetBpLevel(activityId, rewardId);
+					ActivityBpSnapshot activityBpSnapshot = ActivityModel.Instance.GetBpData(activityId)?.Bp;
+					if (!bpLevel.HasValue || activityBpSnapshot == null || activityBpSnapshot.BpLevel < bpLevel.Value.Level)
+					{
+						result = false;
+					}
+					else
+					{
+						_003Climited_003E5__3 = (int)type == 1;
+						if (_003Climited_003E5__3 && !_003Cowner_003E5__2.CheckIfInLimitTime())
+						{
+							result = false;
+						}
+						else
+						{
+							int num2 = (_003Climited_003E5__3 ? bpLevel.Value.LimitDropId : bpLevel.Value.PaidDropId);
+							_003Clevel_003E5__4 = bpLevel.Value.Level;
+							if (num2 > 0 && !activityBpSnapshot.IsTaken(_003Clevel_003E5__4, type))
+							{
+								activityController.BpRewardPending = true;
+								_003Cgeneration_003E5__5 = activityController.BpGeneration;
+								_003CrequestSerial_003E5__6 = ++activityController.BpRewardSerial;
+								ActivityModel.Instance.NotifyBpDataChanged(activityId);
+								goto IL_0189;
+							}
+							result = false;
+						}
+					}
+				}
+				goto end_IL_000e;
+				IL_0189:
+				try
+				{
+					Awaiter<IMessage> val2;
+					if (num != 0)
+					{
+						ActivityBpTargetRewardRequest request = new ActivityBpTargetRewardRequest
+						{
+							ActivityId = activityId,
+							RewardId = rewardId,
+							Type = type
+						};
+						val2 = activityController.WaitForBpResponseAsync((ERequestMessageId)22131, (IMessage)(object)request, _003Cgeneration_003E5__5).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CClaimBpTargetRewardAsync_003Ed__14>(ref val2, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val2 = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					IMessage result2 = val2.GetResult();
+					ActivityBpTargetRewardResponse val3 = (ActivityBpTargetRewardResponse)(object)((result2 is ActivityBpTargetRewardResponse) ? result2 : null);
+					if (!activityController.OwnsBpRequest(activityId, _003Cowner_003E5__2, _003Cgeneration_003E5__5, _003CrequestSerial_003E5__6, activityController.BpRewardSerial))
+					{
+						result = false;
+					}
+					else
+					{
+						int[] levels = new int[1] { _003Clevel_003E5__4 };
+						if (val3 == null || val3.ActivityId != activityId || (int)val3.ErrorCode != 0)
+						{
+							if (val3 != null && val3.ActivityId == activityId && (int)val3.ErrorCode == 2700341)
+							{
+								MarkBpLevelTaken(activityId, levels, _003Climited_003E5__3);
+							}
+							Log instance = Log.Instance;
+							_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+							buffer[0] = ("ActivityId", activityId);
+							buffer[1] = ("RewardId", rewardId);
+							buffer[2] = ("Type", type);
+							buffer[3] = ("ErrorCode", (val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null));
+							instance.Error((ELogModule)202, (ELogAuthor)38, "[ActivityBp] 领取指定BP奖励失败", (ReadOnlySpan<(string, object)>)buffer);
+							ShowBpResponseError((val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null), (EResponseMessageId)26169);
+							result = false;
+						}
+						else
+						{
+							MarkBpLevelTaken(activityId, levels, _003Climited_003E5__3);
+							result = true;
+						}
+					}
+				}
+				finally
+				{
+					if (num < 0 && _003Cgeneration_003E5__5 == activityController.BpGeneration && _003CrequestSerial_003E5__6 == activityController.BpRewardSerial)
+					{
+						activityController.BpRewardPending = false;
+						ActivityModel.Instance.NotifyBpDataChanged(activityId);
+					}
+				}
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003Cowner_003E5__2 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003Cowner_003E5__2 = null;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CClaimBpTaskRewardsAsync_003Ed__15 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
+
+		public int activityId;
+
+		public ActivityController _003C_003E4__this;
+
+		public IEnumerable<int> taskIds;
+
+		private ActivityBaseData _003Cowner_003E5__2;
+
+		private int _003Cgeneration_003E5__3;
+
+		private int _003CrequestSerial_003E5__4;
+
+		private Awaiter<IMessage?> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Expected Obj, but got Unknown
+			//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0245: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			ActivityController activityController = _003C_003E4__this;
+			bool result;
+			try
+			{
+				if (num == 0)
+				{
+					goto IL_0080;
+				}
+				bool flag = TryGetBpOwner(activityId, out _003Cowner_003E5__2);
+				List<int> list = default;
+				if (activityController.BpTaskRewardPending || !flag)
+				{
+					result = false;
+				}
+				else
+				{
+					list = CopyPositiveDistinct(taskIds);
+					if (list.Count != 0)
+					{
+						activityController.BpTaskRewardPending = true;
+						_003Cgeneration_003E5__3 = activityController.BpGeneration;
+						_003CrequestSerial_003E5__4 = ++activityController.BpTaskRewardSerial;
+						goto IL_0080;
+					}
+					result = false;
+				}
+				goto end_IL_000e;
+				IL_0080:
+				try
+				{
+					Awaiter<IMessage> val2;
+					if (num != 0)
+					{
+						ActivityModel.Instance.NotifyBpDataChanged(activityId);
+						ActivityBpTaskRewardRequest val = new ActivityBpTaskRewardRequest
+						{
+							ActivityId = activityId
+						};
+						List<int>.Enumerator enumerator = list.GetEnumerator();
+						try
+						{
+							while (enumerator.MoveNext())
+							{
+								int current = enumerator.Current;
+								val.TaskIds.Add(current);
+							}
+						}
+						finally
+						{
+							if (num < 0)
+							{
+								((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+							}
+						}
+						val2 = activityController.WaitForBpResponseAsync((ERequestMessageId)25032, (IMessage)(object)val, _003Cgeneration_003E5__3).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CClaimBpTaskRewardsAsync_003Ed__15>(ref val2, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val2 = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					IMessage result2 = val2.GetResult();
+					ActivityBpTaskRewardResponse val3 = (ActivityBpTaskRewardResponse)(object)((result2 is ActivityBpTaskRewardResponse) ? result2 : null);
+					if (!activityController.OwnsBpRequest(activityId, _003Cowner_003E5__2, _003Cgeneration_003E5__3, _003CrequestSerial_003E5__4, activityController.BpTaskRewardSerial))
+					{
+						result = false;
+					}
+					else if (val3 == null || (val3.ActivityId != 0 && val3.ActivityId != activityId) || (int)val3.ErrorCode != 0)
+					{
+						Log instance = Log.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+						buffer[0] = ("ActivityId", activityId);
+						buffer[1] = ("ErrorCode", (val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null));
+						instance.Error((ELogModule)202, (ELogAuthor)38, "[ActivityBp] 领取BP任务奖励失败", (ReadOnlySpan<(string, object)>)buffer);
+						ShowBpResponseError((val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null), (EResponseMessageId)20858);
+						result = false;
+					}
+					else
+					{
+						result = true;
+					}
+				}
+				finally
+				{
+					if (num < 0 && _003Cgeneration_003E5__3 == activityController.BpGeneration && _003CrequestSerial_003E5__4 == activityController.BpTaskRewardSerial)
+					{
+						activityController.BpTaskRewardPending = false;
+						if (ActivityModel.Instance.GetActivityById(activityId) == _003Cowner_003E5__2)
+						{
+							ActivityModel.Instance.NotifyBpDataChanged(activityId);
+						}
+					}
+				}
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003Cowner_003E5__2 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003Cowner_003E5__2 = null;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CInitActivityDataOnWorldDone_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -49,7 +612,7 @@ public class ActivityController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitActivityDataOnWorldDone_003Ed__28>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitActivityDataOnWorldDone_003Ed__52>(ref val, ref this);
 						return;
 					}
 				}
@@ -95,7 +658,7 @@ public class ActivityController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestActivityData_003Ed__40 : IAsyncStateMachine
+	private struct _003CRequestActivityData_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -130,7 +693,7 @@ public class ActivityController : ControllerBase
 				{
 					UniTaskCompletionSource<bool> promise = new UniTaskCompletionSource<bool>();
 					ActivityRequest val2 = ActivityRequest.Create();
-					Net.Instance.Call((ERequestMessageId)16076, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)24362, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -143,7 +706,7 @@ public class ActivityController : ControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15999);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16547);
 							promise.TrySetResult(false);
 						}
 						else
@@ -158,7 +721,7 @@ public class ActivityController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestActivityData_003Ed__40>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestActivityData_003Ed__64>(ref val, ref this);
 						return;
 					}
 					goto IL_00b6;
@@ -198,6 +761,121 @@ public class ActivityController : ControllerBase
 		}
 	}
 
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CWaitForBpResponseAsync_003Ed__21 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<IMessage> _003C_003Et__builder;
+
+		public ERequestMessageId requestId;
+
+		public IMessage request;
+
+		public int generation;
+
+		public ActivityController _003C_003E4__this;
+
+		private Awaiter<IMessage> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			ActivityController activityController = _003C_003E4__this;
+			IMessage result2;
+			try
+			{
+				try
+				{
+					Awaiter<IMessage> val;
+					if (num != 0)
+					{
+						val = Net.Instance.CallAsync(requestId, request, 0).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CWaitForBpResponseAsync_003Ed__21>(ref val, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					IMessage result = val.GetResult();
+					result2 = ((generation == activityController.BpGeneration) ? result : null);
+				}
+				catch (Exception ex)
+				{
+					if (generation != activityController.BpGeneration)
+					{
+						result2 = null;
+					}
+					else
+					{
+						Log instance = Log.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+						buffer[0] = ("Request", requestId);
+						buffer[1] = ("Error", ex.Message);
+						instance.Error((ELogModule)202, (ELogAuthor)38, "[ActivityBp] 请求失败", (ReadOnlySpan<(string, object)>)buffer);
+						result2 = null;
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result2);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	private int BpGeneration;
+
+	private int BpRewardSerial;
+
+	private int BpTaskRewardSerial;
+
+	private bool BpRewardPending;
+
+	private bool BpTaskRewardPending;
+
 	private TimerHandle? CheckActivityTimer;
 
 	private bool IsDataInit;
@@ -206,9 +884,205 @@ public class ActivityController : ControllerBase
 
 	private HashSet<Action<float>> RefreshTimerDelegateSet = new HashSet<Action<float>>();
 
+	private Action<float>[] RefreshTimerDelegateSnapshot = Array.Empty<Action<float>>();
+
 	private static ActivityController? _Instance;
 
 	public static ActivityController Instance => _Instance;
+
+	private void RegisterBpNetEvent()
+	{
+		Net.Instance.Register((ENotifyMessageId)24618, (Action<IMessage, CallbackStatus>)OnBpUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17334, (Action<IMessage, CallbackStatus>)OnBpTaskInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)15698, (Action<IMessage, CallbackStatus>)OnBpTaskUpdateNotify);
+	}
+
+	private void UnRegisterBpNetEvent()
+	{
+		Net.Instance.UnRegister((ENotifyMessageId)24618);
+		Net.Instance.UnRegister((ENotifyMessageId)17334);
+		Net.Instance.UnRegister((ENotifyMessageId)15698);
+	}
+
+	private void ResetBpRequests()
+	{
+		BpGeneration++;
+		BpRewardSerial++;
+		BpTaskRewardSerial++;
+		BpRewardPending = false;
+		BpTaskRewardPending = false;
+	}
+
+	private void OnBpUpdateNotify(IMessage? msg, CallbackStatus? _)
+	{
+		ActivityBpUpdateNotify val = (ActivityBpUpdateNotify)(object)((msg is ActivityBpUpdateNotify) ? msg : null);
+		if (val != null && val.BpInfo != null)
+		{
+			ActivityModel.Instance.ApplyBpInfo(val.BpInfo);
+		}
+	}
+
+	private void OnBpTaskInfoNotify(IMessage? msg, CallbackStatus? _)
+	{
+		ActivityBpTaskInfoNotify val = (ActivityBpTaskInfoNotify)(object)((msg is ActivityBpTaskInfoNotify) ? msg : null);
+		if (val != null)
+		{
+			ActivityModel.Instance.ApplyBpTasks(val.ActivityId, (IEnumerable<ConditionTask>)val.Tasks);
+		}
+	}
+
+	private void OnBpTaskUpdateNotify(IMessage? msg, CallbackStatus? _)
+	{
+		ActivityBpTaskUpdateNotify val = (ActivityBpTaskUpdateNotify)(object)((msg is ActivityBpTaskUpdateNotify) ? msg : null);
+		if (val != null)
+		{
+			ActivityModel.Instance.ApplyBpTaskUpdates(val.ActivityId, (IEnumerable<ConditionTask>)val.Tasks);
+		}
+	}
+
+	public bool IsBpRewardPending()
+	{
+		return BpRewardPending;
+	}
+
+	public bool IsBpTaskRewardPending()
+	{
+		return BpTaskRewardPending;
+	}
+
+	[AsyncStateMachine(typeof(_003CClaimBpRewardsAsync_003Ed__13))]
+	public UniTask<bool> ClaimBpRewardsAsync(int activityId)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CClaimBpRewardsAsync_003Ed__13 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
+		obj._003C_003E4__this = this;
+		obj.activityId = activityId;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CClaimBpRewardsAsync_003Ed__13>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CClaimBpTargetRewardAsync_003Ed__14))]
+	public UniTask<bool> ClaimBpTargetRewardAsync(int activityId, int rewardId, ActivityBpTargetRewardType type)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		_003CClaimBpTargetRewardAsync_003Ed__14 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
+		obj._003C_003E4__this = this;
+		obj.activityId = activityId;
+		obj.rewardId = rewardId;
+		obj.type = type;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CClaimBpTargetRewardAsync_003Ed__14>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CClaimBpTaskRewardsAsync_003Ed__15))]
+	public UniTask<bool> ClaimBpTaskRewardsAsync(int activityId, IEnumerable<int> taskIds)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CClaimBpTaskRewardsAsync_003Ed__15 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
+		obj._003C_003E4__this = this;
+		obj.activityId = activityId;
+		obj.taskIds = taskIds;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CClaimBpTaskRewardsAsync_003Ed__15>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private static void MarkBpLevelTaken(int activityId, int[] levels, bool limited)
+	{
+		if (limited)
+		{
+			ActivityModel.Instance.MarkBpTaken(activityId, Array.Empty<int>(), levels);
+		}
+		else
+		{
+			ActivityModel.Instance.MarkBpTaken(activityId, levels, Array.Empty<int>());
+		}
+	}
+
+	private static bool TryGetBpOwner(int activityId, out ActivityBaseData owner)
+	{
+		owner = ActivityModel.Instance.GetActivityById(activityId);
+		if (activityId > 0 && owner != null && owner.CheckIfInOpenTime())
+		{
+			return owner.IsUnLock();
+		}
+		return false;
+	}
+
+	private bool OwnsBpActivity(int activityId, ActivityBaseData owner, int generation)
+	{
+		if (generation == BpGeneration && ActivityModel.Instance.GetActivityById(activityId) == owner && owner.CheckIfInOpenTime())
+		{
+			return owner.IsUnLock();
+		}
+		return false;
+	}
+
+	private bool OwnsBpRequest(int activityId, ActivityBaseData owner, int generation, int requestSerial, int currentSerial)
+	{
+		if (requestSerial == currentSerial)
+		{
+			return OwnsBpActivity(activityId, owner, generation);
+		}
+		return false;
+	}
+
+	private static List<int> CopyPositiveDistinct(IEnumerable<int> values)
+	{
+		List<int> list = new List<int>();
+		HashSet<int> hashSet = new HashSet<int>();
+		foreach (int value in values)
+		{
+			if (value > 0 && hashSet.Add(value))
+			{
+				list.Add(value);
+			}
+		}
+		return list;
+	}
+
+	[AsyncStateMachine(typeof(_003CWaitForBpResponseAsync_003Ed__21))]
+	private UniTask<IMessage?> WaitForBpResponseAsync(ERequestMessageId requestId, IMessage request, int generation)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		_003CWaitForBpResponseAsync_003Ed__21 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IMessage>.Create();
+		obj._003C_003E4__this = this;
+		obj.requestId = requestId;
+		obj.request = request;
+		obj.generation = generation;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CWaitForBpResponseAsync_003Ed__21>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private static void ShowBpResponseError(Nullable errorCode, EResponseMessageId responseId)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		if (errorCode.HasValue && (int)errorCode.Value != 0)
+		{
+			ErrorCodeController.Instance.OpenErrorCodeTipView(errorCode.Value, responseId);
+		}
+	}
 
 	protected override bool OnInit()
 	{
@@ -230,6 +1104,7 @@ public class ActivityController : ControllerBase
 		OnRemoveOpenViewCheckFunction();
 		IsDataInit = false;
 		DisableRefreshTimer();
+		ResetBpRequests();
 		return true;
 	}
 
@@ -248,6 +1123,7 @@ public class ActivityController : ControllerBase
 		if (RefreshTimer != null)
 		{
 			RefreshTimerDelegateSet.Clear();
+			RefreshTimerDelegateSnapshot = Array.Empty<Action<float>>();
 			TimerSystem.GameplayTimeInstance.Remove(RefreshTimer);
 			RefreshTimer = null;
 		}
@@ -255,23 +1131,29 @@ public class ActivityController : ControllerBase
 
 	public void RegisterRefreshTimerDelegate(Action<float> @delegate)
 	{
-		RefreshTimerDelegateSet.Add(@delegate);
+		if (RefreshTimerDelegateSet.Add(@delegate))
+		{
+			RefreshTimerDelegateSnapshot = NoLinq.ToArray<Action<float>>((IEnumerable<Action<float>>)RefreshTimerDelegateSet);
+		}
 	}
 
 	public void UnregisterRefreshTimerDelegate(Action<float> @delegate)
 	{
-		RefreshTimerDelegateSet.Remove(@delegate);
+		if (RefreshTimerDelegateSet.Remove(@delegate))
+		{
+			RefreshTimerDelegateSnapshot = NoLinq.ToArray<Action<float>>((IEnumerable<Action<float>>)RefreshTimerDelegateSet);
+		}
 	}
 
 	private void OnRefreshTimer(float delta)
 	{
-		if (RefreshTimerDelegateSet.Count == 0)
+		if (RefreshTimerDelegateSnapshot.Length != 0)
 		{
-			return;
-		}
-		foreach (Action<float> item in RefreshTimerDelegateSet)
-		{
-			item(delta);
+			Action<float>[] refreshTimerDelegateSnapshot = RefreshTimerDelegateSnapshot;
+			for (int i = 0; i < refreshTimerDelegateSnapshot.Length; i++)
+			{
+				refreshTimerDelegateSnapshot[i](delta);
+			}
 		}
 	}
 
@@ -368,14 +1250,16 @@ public class ActivityController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17864, (Action<IMessage, CallbackStatus>)OnActivityUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18605, (Action<IMessage, CallbackStatus>)OnActivityDisableNotify);
+		Net.Instance.Register((ENotifyMessageId)15215, (Action<IMessage, CallbackStatus>)OnActivityUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23880, (Action<IMessage, CallbackStatus>)OnActivityDisableNotify);
+		RegisterBpNetEvent();
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17864);
-		Net.Instance.UnRegister((ENotifyMessageId)18605);
+		Net.Instance.UnRegister((ENotifyMessageId)15215);
+		Net.Instance.UnRegister((ENotifyMessageId)23880);
+		UnRegisterBpNetEvent();
 	}
 
 	private void OnDataDone()
@@ -392,17 +1276,17 @@ public class ActivityController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInitActivityDataOnWorldDone_003Ed__28))]
+	[AsyncStateMachine(typeof(_003CInitActivityDataOnWorldDone_003Ed__52))]
 	private UniTask InitActivityDataOnWorldDone()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitActivityDataOnWorldDone_003Ed__28 obj = default;
+		_003CInitActivityDataOnWorldDone_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitActivityDataOnWorldDone_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitActivityDataOnWorldDone_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -429,7 +1313,7 @@ public class ActivityController : ControllerBase
 		{
 			if (success)
 			{
-				Log.Instance.Info((ELogModule)199, (ELogAuthor)38, "[CrossDay][Activity] 跨天活动数据刷新完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)202, (ELogAuthor)38, "[CrossDay][Activity] 跨天活动数据刷新完成", default(ReadOnlySpan<(string, object)>));
 				EventSystem.Instance.Emit(EEventName.ActivityCrossDayRefresh);
 			}
 		}));
@@ -525,16 +1409,16 @@ public class ActivityController : ControllerBase
 		ActivityModel.Instance.SendActivityViewJumpClickLogData(defaultActivityViewJumpClickLogData);
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestActivityData_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CRequestActivityData_003Ed__64))]
 	public UniTask<bool> RequestActivityData()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestActivityData_003Ed__40 obj = default;
+		_003CRequestActivityData_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestActivityData_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestActivityData_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -545,7 +1429,7 @@ public class ActivityController : ControllerBase
 		{
 			ActivityFirstReadRequest val = ActivityFirstReadRequest.Create();
 			val.ActivityId = activityData.Id;
-			Net.Instance.Call((ERequestMessageId)19271, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)22385, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -556,7 +1440,7 @@ public class ActivityController : ControllerBase
 				{
 					if ((int)val2.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19193);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25675);
 					}
 					ActivityModel.Instance.OnReceiveActivityRead(activityData.Id);
 				}
@@ -574,7 +1458,7 @@ public class ActivityController : ControllerBase
 		}
 		ActivityPreOpenRequest val = ActivityPreOpenRequest.Create();
 		val.ActivityId = activityData.Id;
-		Net.Instance.Call((ERequestMessageId)18144, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22797, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -587,7 +1471,7 @@ public class ActivityController : ControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26181);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16417);
 				callback?.Invoke(obj: false);
 			}
 			else

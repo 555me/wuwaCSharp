@@ -73,7 +73,7 @@ public class MailConfig : ConfigBase
 		Nullable config = ConfigMailFilterById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)56, (ELogAuthor)50, "缺少邮件筛选配置 ID:", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)58, (ELogAuthor)50, "缺少邮件筛选配置 ID:", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config.Value;
 	}

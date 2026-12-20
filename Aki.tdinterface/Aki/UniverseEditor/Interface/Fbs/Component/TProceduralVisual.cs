@@ -4,5 +4,6 @@ public enum TProceduralVisual : byte
 {
 	NONE,
 	IProceduralVisualLookAt,
-	ISearchlightRotate
+	ISearchlightRotate,
+	ISyncPlayerCameraRotation
 }

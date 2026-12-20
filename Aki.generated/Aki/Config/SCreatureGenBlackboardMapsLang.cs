@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,11 +8,11 @@ public struct SCreatureGenBlackboardMapsLang : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, bool>? MapBoolCache;
+	private Dictionary<string, bool>? MapBoolCache;
 
-	private FrozenDictionary<string, int>? MapIntCache;
+	private Dictionary<string, int>? MapIntCache;
 
-	private FrozenDictionary<string, int>? MapStringCache;
+	private Dictionary<string, int>? MapStringCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -202,7 +201,7 @@ public struct SCreatureGenBlackboardMapsLang : IFlatbufferObject
 	{
 		if (MapBoolCache == null)
 		{
-			MapBoolCache = MapBoolIter().ToFrozenDictionary((DicStringBool kvp) => kvp.Key, (DicStringBool kvp) => kvp.Value);
+			MapBoolCache = MapBoolIter().ToDictionary((DicStringBool kvp) => kvp.Key, (DicStringBool kvp) => kvp.Value);
 		}
 	}
 
@@ -210,7 +209,7 @@ public struct SCreatureGenBlackboardMapsLang : IFlatbufferObject
 	{
 		if (MapIntCache == null)
 		{
-			MapIntCache = MapIntIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			MapIntCache = MapIntIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
 	}
 
@@ -218,25 +217,7 @@ public struct SCreatureGenBlackboardMapsLang : IFlatbufferObject
 	{
 		if (MapStringCache == null)
 		{
-			MapStringCache = MapStringIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			MapStringCache = MapStringIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, bool> GetMapBoolFrozenDict()
-	{
-		EnsureMapBoolCacheIfNeeded();
-		return MapBoolCache;
-	}
-
-	public FrozenDictionary<string, int> GetMapIntFrozenDict()
-	{
-		EnsureMapIntCacheIfNeeded();
-		return MapIntCache;
-	}
-
-	public FrozenDictionary<string, int> GetMapStringFrozenDict()
-	{
-		EnsureMapStringCacheIfNeeded();
-		return MapStringCache;
 	}
 }

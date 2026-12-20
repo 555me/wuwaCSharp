@@ -11,15 +11,15 @@ public sealed class AbyssReviveNotify : IMessage<AbyssReviveNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MaxReviveTimesFieldNumber = 1;
+	public const int MaxReviveTimesFieldNumber = 4;
 
 	private int maxReviveTimes_;
 
-	public const int CurReviveTimesFieldNumber = 14;
+	public const int CurReviveTimesFieldNumber = 15;
 
 	private int curReviveTimes_;
 
-	public const int CurRevieTimesFieldNumber = 2;
+	public const int CurRevieTimesFieldNumber = 9;
 
 	private int curRevieTimes_;
 
@@ -180,17 +180,17 @@ public sealed class AbyssReviveNotify : IMessage<AbyssReviveNotify>, IMessage, I
 	{
 		if (MaxReviveTimes != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(MaxReviveTimes);
 		}
 		if (CurRevieTimes != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CurRevieTimes);
 		}
 		if (CurReviveTimes != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(CurReviveTimes);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class AbyssReviveNotify : IMessage<AbyssReviveNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 32u:
 				MaxReviveTimes = input.ReadInt32();
 				break;
-			case 16u:
+			case 72u:
 				CurRevieTimes = input.ReadInt32();
 				break;
-			case 112u:
+			case 120u:
 				CurReviveTimes = input.ReadInt32();
 				break;
 			}

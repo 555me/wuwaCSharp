@@ -76,7 +76,7 @@ public class FreezeWaterRenderCapability : WaterDetectedCapability
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 		if (!DetectingWater)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)73, "FreezeWaterRenderCapability 检查BroadcastWaterDetectedTick逻辑, 未调用Start就开始Tick", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)73, "FreezeWaterRenderCapability 检查BroadcastWaterDetectedTick逻辑, 未调用Start就开始Tick", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		FHitResult val = new FHitResult();
@@ -106,7 +106,7 @@ public class FreezeWaterRenderCapability : WaterDetectedCapability
 		}
 		if (!(ActorInternal.D_AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(BP_KuroMotorcycleFreezeWaterComponent_C.StaticClass()), false, ref MathUtils.Instance.DefaultTransformDouble, true, default(FName)) is BP_KuroMotorcycleFreezeWaterComponent_C bP_KuroMotorcycleFreezeWaterComponent_C) || !((UnrealObject)bP_KuroMotorcycleFreezeWaterComponent_C).IsValid())
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)73, "MotorcycleFreezeWaterComponent.AddWaterInteractionComponent: materialComp is invalid", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)73, "MotorcycleFreezeWaterComponent.AddWaterInteractionComponent: materialComp is invalid", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		((UKuroWaterInteractionComponent)bP_KuroMotorcycleFreezeWaterComponent_C).Invoker = Invoker;

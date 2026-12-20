@@ -6,7 +6,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class LordGymItem : UiPanelBase, IGridProxy<int>
+public class LordGymItem : UiPanelBase, IGridProxy<int>, IGridProxy
 {
 	private class EChildType
 	{
@@ -29,7 +29,7 @@ public class LordGymItem : UiPanelBase, IGridProxy<int>
 
 	private UUIExtendToggle? LordToggle;
 
-	public IScrollViewDelegate<IGridProxy<int>, int>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

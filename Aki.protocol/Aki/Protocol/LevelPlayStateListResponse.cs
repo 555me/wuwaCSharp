@@ -13,13 +13,13 @@ public sealed class LevelPlayStateListResponse : IMessage<LevelPlayStateListResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int InstLevelPlayStateRspsFieldNumber = 2;
+	public const int InstLevelPlayStateRspsFieldNumber = 7;
 
-	private static readonly FieldCodec<InstLevelPlayStateRsp> _repeated_instLevelPlayStateRsps_codec = FieldCodec.ForMessage<InstLevelPlayStateRsp>(18u, InstLevelPlayStateRsp.Parser);
+	private static readonly FieldCodec<InstLevelPlayStateRsp> _repeated_instLevelPlayStateRsps_codec = FieldCodec.ForMessage<InstLevelPlayStateRsp>(58u, InstLevelPlayStateRsp.Parser);
 
 	private readonly RepeatedField<InstLevelPlayStateRsp> instLevelPlayStateRsps_ = new RepeatedField<InstLevelPlayStateRsp>();
 
@@ -142,12 +142,12 @@ public sealed class LevelPlayStateListResponse : IMessage<LevelPlayStateListResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		instLevelPlayStateRsps_.WriteTo(ref output, _repeated_instLevelPlayStateRsps_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
+		instLevelPlayStateRsps_.WriteTo(ref output, _repeated_instLevelPlayStateRsps_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class LevelPlayStateListResponse : IMessage<LevelPlayStateListResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				instLevelPlayStateRsps_.AddEntriesFrom(ref input, _repeated_instLevelPlayStateRsps_codec);
-				break;
-			case 112u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 58u:
+				instLevelPlayStateRsps_.AddEntriesFrom(ref input, _repeated_instLevelPlayStateRsps_codec);
 				break;
 			}
 		}

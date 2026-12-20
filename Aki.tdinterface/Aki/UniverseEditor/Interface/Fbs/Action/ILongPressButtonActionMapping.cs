@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -35,11 +34,6 @@ public struct ILongPressButtonActionMapping : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILongPressButtonActionMapping GetRootAsILongPressButtonActionMapping(ByteBuffer _bb)
 	{
 		return GetRootAsILongPressButtonActionMapping(_bb, default);
@@ -61,78 +55,5 @@ public struct ILongPressButtonActionMapping : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetActionNameBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetActionNameArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<ILongPressButtonActionMapping> CreateILongPressButtonActionMapping(FlatBufferBuilder builder, int Id = 0, StringOffset ActionNameOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddActionName(builder, ActionNameOffset);
-		AddId(builder, Id);
-		return EndILongPressButtonActionMapping(builder);
-	}
-
-	public static void StartILongPressButtonActionMapping(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(0, id, 0);
-	}
-
-	public static void AddActionName(FlatBufferBuilder builder, StringOffset actionNameOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, actionNameOffset.Value, 0);
-	}
-
-	public static Offset<ILongPressButtonActionMapping> EndILongPressButtonActionMapping(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILongPressButtonActionMapping>(builder.EndTable());
-	}
-
-	public ILongPressButtonActionMappingT UnPack()
-	{
-		ILongPressButtonActionMappingT longPressButtonActionMappingT = new ILongPressButtonActionMappingT();
-		UnPackTo(longPressButtonActionMappingT);
-		return longPressButtonActionMappingT;
-	}
-
-	public void UnPackTo(ILongPressButtonActionMappingT _o)
-	{
-		_o.Id = Id;
-		_o.ActionName = ActionName;
-	}
-
-	public static Offset<ILongPressButtonActionMapping> Pack(FlatBufferBuilder builder, ILongPressButtonActionMappingT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset actionNameOffset = ((_o.ActionName == null) ? default(StringOffset) : builder.CreateString(_o.ActionName));
-		return CreateILongPressButtonActionMapping(builder, _o.Id, actionNameOffset);
 	}
 }

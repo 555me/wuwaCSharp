@@ -11,7 +11,7 @@ public sealed class ForgeFormulaUnlockRequest : IMessage<ForgeFormulaUnlockReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 12;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class ForgeFormulaUnlockRequest : IMessage<ForgeFormulaUnlockReque
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ForgeFormulaUnlockRequest : IMessage<ForgeFormulaUnlockReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

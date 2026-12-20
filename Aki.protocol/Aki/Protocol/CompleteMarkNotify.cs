@@ -13,9 +13,9 @@ public sealed class CompleteMarkNotify : IMessage<CompleteMarkNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkIdsFieldNumber = 10;
+	public const int MarkIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_markIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_markIds_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> markIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class CompleteMarkNotify : IMessage<CompleteMarkNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80 && num != 82)
+			if (num != 64 && num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

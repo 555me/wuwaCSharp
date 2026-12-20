@@ -11,7 +11,7 @@ public abstract class ExecutableUnitBase : IExecutableUnit
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteAction_003Ed__11 : IAsyncStateMachine
+	private struct _003CExecuteAction_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -52,7 +52,7 @@ public abstract class ExecutableUnitBase : IExecutableUnit
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteAction_003Ed__11>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteAction_003Ed__12>(ref val2, ref this);
 							return;
 						}
 					}
@@ -102,7 +102,7 @@ public abstract class ExecutableUnitBase : IExecutableUnit
 		}
 	}
 
-	public static readonly bool EnableTick;
+	public virtual bool EnableTick => false;
 
 	public bool IsExecute { get; private set; }
 
@@ -120,21 +120,21 @@ public abstract class ExecutableUnitBase : IExecutableUnit
 		OnDestroy();
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteAction_003Ed__11))]
+	[AsyncStateMachine(typeof(_003CExecuteAction_003Ed__12))]
 	public UniTask ExecuteAction()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteAction_003Ed__11 obj = default;
+		_003CExecuteAction_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteAction_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteAction_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	public void OnTick(float delta)
+	public virtual void OnTick(float delta)
 	{
 	}
 

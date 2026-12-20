@@ -212,15 +212,15 @@ public class RoleTowerModel : ModelBase
 
 		private void MoveNext()
 		{
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			RoleTowerModel roleTowerModel = _003C_003E4__this;
 			try
@@ -5447,7 +5447,7 @@ public class RoleTowerModel : ModelBase
 		}
 		else if ((int)resp.ErrorCode == 1100687)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(resp.ErrorCode, (EResponseMessageId)25174);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(resp.ErrorCode, (EResponseMessageId)19761);
 			if (UiManager.Instance.GetViewByName(EUiViewName.RoleTowerRankView) != null)
 			{
 				UiManager.Instance.CloseView(EUiViewName.RoleTowerRankView);
@@ -5591,13 +5591,18 @@ public class RoleTowerModel : ModelBase
 		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0063: Invalid comparison between Unknown and I4
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Invalid comparison between Unknown and I4
 		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0068: Invalid comparison between Unknown and I4
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Expected I4, but got Unknown
-		//IL_0690: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0695: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Invalid comparison between Unknown and I4
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Invalid comparison between Unknown and I4
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Invalid comparison between Unknown and I4
+		//IL_069e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06a3: Unknown result type (might be due to invalid IL or missing references)
 		if (notify == null)
 		{
 			Log.Instance.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 收到空 notify，忽略", default(ReadOnlySpan<(string, object)>));
@@ -5607,105 +5612,102 @@ public class RoleTowerModel : ModelBase
 		(string, object) reference = ("阶段类型", ((object)notify.StepPbDataCase/*cast due to constrained. prefix*/).ToString());
 		instance.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 收到 StepUpdateNotify", new ReadOnlySpan<(string, object)>(in reference));
 		StepPbDataOneofCase stepPbDataCase = notify.StepPbDataCase;
-		if ((int)stepPbDataCase != 2)
+		if ((int)stepPbDataCase <= 4)
 		{
-			if ((int)stepPbDataCase != 3)
+			if ((int)stepPbDataCase == 2)
 			{
-				switch (stepPbDataCase - 9)
+				RoleTowerPrepareStepPbData prepareStepPbData = notify.PrepareStepPbData;
+				RoleTowerPrepareInfo val = ((prepareStepPbData != null) ? prepareStepPbData.PrepareInfo : null);
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray7<(string, object)> buffer = default;
+				buffer[0] = ("hasPrepareInfo", val != null);
+				buffer[1] = ("challengeId", (val != null) ? val.ChallengeId : 0);
+				buffer[2] = ("curStageId", (val != null) ? val.CurStageId : 0);
+				buffer[3] = ("remainTimeMs", (val != null) ? val.RemainTimeMs : 0);
+				buffer[4] = ("equipTokenId", (val != null) ? val.EquipTokenId : 0);
+				buffer[5] = ("needBranchSelect", val != null && val.NeedBranchSelect);
+				buffer[6] = ("needOpenUi", val != null && val.NeedOpenUi);
+				instance2.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 准备阶段", (ReadOnlySpan<(string, object)>)buffer);
+				WritePrepareInfo(val);
+				RoleTowerPrepareStepPbData prepareStepPbData2 = notify.PrepareStepPbData;
+				if (prepareStepPbData2 != null)
 				{
-				case 2:
-				{
-					RoleTowerBattleStepPbData battleStepPbData = notify.BattleStepPbData;
-					RoleTowerTimerData val2 = ((battleStepPbData != null) ? battleStepPbData.TimeData : null);
-					bool flag = val2 != null && val2.StartTime > 0;
-					Log instance5 = Log.Instance;
-					_003C_003Ey__InlineArray5<(string, object)> buffer3 = default;
-					buffer3[0] = ("进战/出战", flag ? "进入战斗" : "结束战斗");
-					buffer3[1] = ("hasTimeData", val2 != null);
-					buffer3[2] = ("startTime", (val2 != null) ? val2.StartTime : 0);
-					buffer3[3] = ("duration", (val2 != null) ? val2.Duration : 0);
-					buffer3[4] = ("pauseEndTime", (val2 != null) ? val2.PauseEndTime : 0);
-					instance5.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 战斗阶段", (ReadOnlySpan<(string, object)>)buffer3);
-					SetBattleTimer(val2);
-					SetInBattle(flag);
-					EventSystem.Instance.Emit(EEventName.RoleTowerBattleTimeUpdate);
-					break;
+					RoleTowerPrepareInfo prepareInfo = prepareStepPbData2.PrepareInfo;
+					if (((prepareInfo != null) ? new bool?(prepareInfo.NeedOpenUi) : ((bool?)null)) == true)
+					{
+						OpenInPrepareView(CurSelectStageId);
+					}
 				}
-				case 0:
-				{
-					RoleTowerSettleStepPbData settleStepPbData = notify.SettleStepPbData;
-					SettleStepPbData val = ((settleStepPbData != null) ? settleStepPbData.StageSettleInfo : null);
-					Log instance4 = Log.Instance;
-					_003C_003Ey__InlineArray8<(string, object)> buffer2 = default;
-					buffer2[0] = ("hasSettleInfo", val != null);
-					buffer2[1] = ("challengeId", (val != null) ? val.ChallengeId : 0);
-					buffer2[2] = ("stageId", (val != null) ? val.StageId : 0);
-					buffer2[3] = ("floorId", (val != null) ? val.FloorId : 0);
-					buffer2[4] = ("branchIndex", (val != null) ? val.BranchIndex : 0);
-					buffer2[5] = ("costTimeMs", (val != null) ? val.CostTimeMs : 0);
-					buffer2[6] = ("gainTimeMs", (val != null) ? val.GainTimeMs : 0);
-					buffer2[7] = ("remainTimeMs", (val != null) ? val.RemainTimeMs : 0);
-					instance4.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 阶段结算", (ReadOnlySpan<(string, object)>)buffer2);
-					OnStepSettle(val);
-					OpenFloorSettleView((val != null) ? val.FloorId : CurSelectFloorId);
-					break;
-				}
-				case 1:
-				{
-					RoleTowerLoadSubLevelStepPbData loadSubLevelStepPbData = notify.LoadSubLevelStepPbData;
-					Log instance3 = Log.Instance;
-					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-					buffer[0] = ("待加载子关数", ((loadSubLevelStepPbData == null) ? ((int?)null) : loadSubLevelStepPbData.LoadSubLevels?.Count).GetValueOrDefault());
-					buffer[1] = ("待卸载子关数", ((loadSubLevelStepPbData == null) ? ((int?)null) : loadSubLevelStepPbData.UnLoadSubLevels?.Count).GetValueOrDefault());
-					instance3.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 子关加载阶段", (ReadOnlySpan<(string, object)>)buffer);
-					RoleTowerController.Instance.HandleLoadSubLevel(loadSubLevelStepPbData);
-					break;
-				}
-				default:
-				{
-					Log instance2 = Log.Instance;
-					(string, object) reference2 = ("stepPbDataCase", ((object)notify.StepPbDataCase/*cast due to constrained. prefix*/).ToString());
-					instance2.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 未识别阶段类型(StepPbDataCase 未命中任何分支)", new ReadOnlySpan<(string, object)>(in reference2));
-					break;
-				}
-				}
+				EventSystem.Instance.Emit(EEventName.RoleTowerLevelUpdate, CurSelectStageId);
+				return;
 			}
-			else
+			if ((int)stepPbDataCase == 4)
 			{
-				Log instance6 = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
-				buffer4[0] = ("curStageId", CurSelectStageId);
-				buffer4[1] = ("curTeamStar", CurTeamStar);
-				instance6.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 队伍升星阶段", (ReadOnlySpan<(string, object)>)buffer4);
+				RoleTowerBattleStepPbData battleStepPbData = notify.BattleStepPbData;
+				RoleTowerTimerData val2 = ((battleStepPbData != null) ? battleStepPbData.TimeData : null);
+				bool flag = val2 != null && val2.StartTime > 0;
+				Log instance3 = Log.Instance;
+				_003C_003Ey__InlineArray5<(string, object)> buffer2 = default;
+				buffer2[0] = ("进战/出战", flag ? "进入战斗" : "结束战斗");
+				buffer2[1] = ("hasTimeData", val2 != null);
+				buffer2[2] = ("startTime", (val2 != null) ? val2.StartTime : 0);
+				buffer2[3] = ("duration", (val2 != null) ? val2.Duration : 0);
+				buffer2[4] = ("pauseEndTime", (val2 != null) ? val2.PauseEndTime : 0);
+				instance3.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 战斗阶段", (ReadOnlySpan<(string, object)>)buffer2);
+				SetBattleTimer(val2);
+				SetInBattle(flag);
+				EventSystem.Instance.Emit(EEventName.RoleTowerBattleTimeUpdate);
+				return;
+			}
+		}
+		else
+		{
+			if ((int)stepPbDataCase == 7)
+			{
+				Log instance4 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+				buffer3[0] = ("curStageId", CurSelectStageId);
+				buffer3[1] = ("curTeamStar", CurTeamStar);
+				instance4.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 队伍升星阶段", (ReadOnlySpan<(string, object)>)buffer3);
 				NeedStarUp = true;
 				OpenStarUpView();
 				EventSystem.Instance.Emit(EEventName.RoleTowerLevelUpdate, CurSelectStageId);
+				return;
 			}
-			return;
-		}
-		RoleTowerPrepareStepPbData prepareStepPbData = notify.PrepareStepPbData;
-		RoleTowerPrepareInfo val3 = ((prepareStepPbData != null) ? prepareStepPbData.PrepareInfo : null);
-		Log instance7 = Log.Instance;
-		_003C_003Ey__InlineArray7<(string, object)> buffer5 = default;
-		buffer5[0] = ("hasPrepareInfo", val3 != null);
-		buffer5[1] = ("challengeId", (val3 != null) ? val3.ChallengeId : 0);
-		buffer5[2] = ("curStageId", (val3 != null) ? val3.CurStageId : 0);
-		buffer5[3] = ("remainTimeMs", (val3 != null) ? val3.RemainTimeMs : 0);
-		buffer5[4] = ("equipTokenId", (val3 != null) ? val3.EquipTokenId : 0);
-		buffer5[5] = ("needBranchSelect", val3 != null && val3.NeedBranchSelect);
-		buffer5[6] = ("needOpenUi", val3 != null && val3.NeedOpenUi);
-		instance7.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 准备阶段", (ReadOnlySpan<(string, object)>)buffer5);
-		WritePrepareInfo(val3);
-		RoleTowerPrepareStepPbData prepareStepPbData2 = notify.PrepareStepPbData;
-		if (prepareStepPbData2 != null)
-		{
-			RoleTowerPrepareInfo prepareInfo = prepareStepPbData2.PrepareInfo;
-			if (((prepareInfo != null) ? new bool?(prepareInfo.NeedOpenUi) : ((bool?)null)) == true)
+			if ((int)stepPbDataCase == 10)
 			{
-				OpenInPrepareView(CurSelectStageId);
+				RoleTowerLoadSubLevelStepPbData loadSubLevelStepPbData = notify.LoadSubLevelStepPbData;
+				Log instance5 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
+				buffer4[0] = ("待加载子关数", ((loadSubLevelStepPbData == null) ? ((int?)null) : loadSubLevelStepPbData.LoadSubLevels?.Count).GetValueOrDefault());
+				buffer4[1] = ("待卸载子关数", ((loadSubLevelStepPbData == null) ? ((int?)null) : loadSubLevelStepPbData.UnLoadSubLevels?.Count).GetValueOrDefault());
+				instance5.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 子关加载阶段", (ReadOnlySpan<(string, object)>)buffer4);
+				RoleTowerController.Instance.HandleLoadSubLevel(loadSubLevelStepPbData);
+				return;
+			}
+			if ((int)stepPbDataCase == 15)
+			{
+				RoleTowerSettleStepPbData settleStepPbData = notify.SettleStepPbData;
+				SettleStepPbData val3 = ((settleStepPbData != null) ? settleStepPbData.StageSettleInfo : null);
+				Log instance6 = Log.Instance;
+				_003C_003Ey__InlineArray8<(string, object)> buffer5 = default;
+				buffer5[0] = ("hasSettleInfo", val3 != null);
+				buffer5[1] = ("challengeId", (val3 != null) ? val3.ChallengeId : 0);
+				buffer5[2] = ("stageId", (val3 != null) ? val3.StageId : 0);
+				buffer5[3] = ("floorId", (val3 != null) ? val3.FloorId : 0);
+				buffer5[4] = ("branchIndex", (val3 != null) ? val3.BranchIndex : 0);
+				buffer5[5] = ("costTimeMs", (val3 != null) ? val3.CostTimeMs : 0);
+				buffer5[6] = ("gainTimeMs", (val3 != null) ? val3.GainTimeMs : 0);
+				buffer5[7] = ("remainTimeMs", (val3 != null) ? val3.RemainTimeMs : 0);
+				instance6.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 阶段结算", (ReadOnlySpan<(string, object)>)buffer5);
+				OnStepSettle(val3);
+				OpenFloorSettleView((val3 != null) ? val3.FloorId : CurSelectFloorId);
+				return;
 			}
 		}
-		EventSystem.Instance.Emit(EEventName.RoleTowerLevelUpdate, CurSelectStageId);
+		Log instance7 = Log.Instance;
+		(string, object) reference2 = ("stepPbDataCase", ((object)notify.StepPbDataCase/*cast due to constrained. prefix*/).ToString());
+		instance7.Info((ELogModule)4, (ELogAuthor)5, "[角色爬塔][阶段通知] 未识别阶段类型(StepPbDataCase 未命中任何分支)", new ReadOnlySpan<(string, object)>(in reference2));
 	}
 
 	private void OnStepSettle(SettleStepPbData settle)
@@ -5986,41 +5988,29 @@ public class RoleTowerModel : ModelBase
 	private static void MergeSelfIntoFriendList(RoleTowerRankInfoCache cache)
 	{
 		RoleTowerRankData selfServer = cache.SelfServer;
-		if (selfServer == null || selfServer.PassWave <= 0 || cache.FriendList.Exists((RoleTowerRankData d) => d.IsSelf))
+		if (selfServer != null && selfServer.PassWave > 0 && !cache.FriendList.Exists((RoleTowerRankData d) => d.IsSelf))
 		{
-			return;
-		}
-		cache.FriendList.Add(new RoleTowerRankData
-		{
-			PlayerName = selfServer.PlayerName,
-			HeadIcon = selfServer.HeadIcon,
-			PassWave = selfServer.PassWave,
-			RemainTime = selfServer.RemainTime,
-			IsSelf = true,
-			FuzzyPercent = selfServer.FuzzyPercent,
-			IsNewRecord = selfServer.IsNewRecord
-		});
-		List<RoleTowerRankData> list = new List<RoleTowerRankData>(cache.FriendList);
-		for (int num = 1; num < list.Count; num++)
-		{
-			RoleTowerRankData roleTowerRankData = list[num];
-			int num2;
-			for (num2 = num - 1; num2 >= 0; num2--)
+			cache.FriendList.Add(new RoleTowerRankData
 			{
-				RoleTowerRankData roleTowerRankData2 = list[num2];
-				if (roleTowerRankData2.PassWave >= roleTowerRankData.PassWave && (roleTowerRankData2.PassWave != roleTowerRankData.PassWave || roleTowerRankData2.RemainTime >= roleTowerRankData.RemainTime))
-				{
-					break;
-				}
-				list[num2 + 1] = roleTowerRankData2;
+				PlayerName = selfServer.PlayerName,
+				HeadIcon = selfServer.HeadIcon,
+				PassWave = selfServer.PassWave,
+				RemainTime = selfServer.RemainTime,
+				IsSelf = true,
+				FuzzyPercent = selfServer.FuzzyPercent,
+				IsNewRecord = selfServer.IsNewRecord
+			});
+			List<RoleTowerRankData> list = NoLinq.SortToList<RoleTowerRankData>((IEnumerable<RoleTowerRankData>)cache.FriendList, (Comparison<RoleTowerRankData>)((RoleTowerRankData left, RoleTowerRankData right) =>
+			{
+				int num2 = right.PassWave.CompareTo(left.PassWave);
+				return (num2 == 0) ? right.RemainTime.CompareTo(left.RemainTime) : num2;
+			}));
+			cache.FriendList.Clear();
+			for (int num = 0; num < list.Count; num++)
+			{
+				list[num].Rank = num + 1;
+				cache.FriendList.Add(list[num]);
 			}
-			list[num2 + 1] = roleTowerRankData;
-		}
-		cache.FriendList.Clear();
-		for (int num3 = 0; num3 < list.Count; num3++)
-		{
-			list[num3].Rank = num3 + 1;
-			cache.FriendList.Add(list[num3]);
 		}
 	}
 

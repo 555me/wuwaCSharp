@@ -11,19 +11,19 @@ public sealed class FlowServerSkipNotify : IMessage<FlowServerSkipNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowListNameFieldNumber = 10;
+	public const int FlowListNameFieldNumber = 12;
 
 	private string flowListName_ = "";
 
-	public const int FlowIdFieldNumber = 13;
+	public const int FlowIdFieldNumber = 8;
 
 	private int flowId_;
 
-	public const int StateIdFieldNumber = 7;
+	public const int StateIdFieldNumber = 1;
 
 	private int stateId_;
 
-	public const int FadeOutScreenFieldNumber = 15;
+	public const int FadeOutScreenFieldNumber = 7;
 
 	private bool fadeOutScreen_;
 
@@ -207,23 +207,23 @@ public sealed class FlowServerSkipNotify : IMessage<FlowServerSkipNotify>, IMess
 	{
 		if (StateId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(StateId);
-		}
-		if (FlowListName.Length != 0)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteString(FlowListName);
-		}
-		if (FlowId != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(FlowId);
 		}
 		if (FadeOutScreen)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(FadeOutScreen);
+		}
+		if (FlowId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(FlowId);
+		}
+		if (FlowListName.Length != 0)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteString(FlowListName);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class FlowServerSkipNotify : IMessage<FlowServerSkipNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				StateId = input.ReadInt32();
 				break;
-			case 82u:
-				FlowListName = input.ReadString();
+			case 56u:
+				FadeOutScreen = input.ReadBool();
 				break;
-			case 104u:
+			case 64u:
 				FlowId = input.ReadInt32();
 				break;
-			case 120u:
-				FadeOutScreen = input.ReadBool();
+			case 98u:
+				FlowListName = input.ReadString();
 				break;
 			}
 		}

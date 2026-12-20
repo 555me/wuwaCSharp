@@ -115,7 +115,7 @@ public class SolarSchoolActivityData : ActivityBaseData
 				return value3;
 			}
 		}
-		Log.Instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 图鉴 id 本地无配置，已跳过", new ReadOnlySpan<(string, object)>(("galleryId", (object)galleryId)));
+		Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 图鉴 id 本地无配置，已跳过", new ReadOnlySpan<(string, object)>(("galleryId", (object)galleryId)));
 		return null;
 	}
 
@@ -125,7 +125,7 @@ public class SolarSchoolActivityData : ActivityBaseData
 		{
 			return true;
 		}
-		Log.Instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 任务 id 本地无配置，已跳过", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
+		Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 任务 id 本地无配置，已跳过", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
 		return false;
 	}
 

@@ -5,7 +5,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class ActivityCorniceMeetingRewardItem : UiPanelBase, IGridProxy<ActivityCorniceMeetingRewardItemData>
+public class ActivityCorniceMeetingRewardItem : UiPanelBase, IGridProxy<ActivityCorniceMeetingRewardItemData>, IGridProxy
 {
 	private class EComponents
 	{
@@ -28,7 +28,7 @@ public class ActivityCorniceMeetingRewardItem : UiPanelBase, IGridProxy<Activity
 
 	private Action? OnClickFinishBtnCb;
 
-	public IScrollViewDelegate<IGridProxy<ActivityCorniceMeetingRewardItemData>, ActivityCorniceMeetingRewardItemData> ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

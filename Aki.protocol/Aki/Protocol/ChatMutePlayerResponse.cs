@@ -13,13 +13,13 @@ public sealed class ChatMutePlayerResponse : IMessage<ChatMutePlayerResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int RemoveMutesFieldNumber = 10;
+	public const int RemoveMutesFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_removeMutes_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_removeMutes_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> removeMutes_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class ChatMutePlayerResponse : IMessage<ChatMutePlayerResponse>, I
 		removeMutes_.WriteTo(ref output, _repeated_removeMutes_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class ChatMutePlayerResponse : IMessage<ChatMutePlayerResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-			case 82u:
+			case 24u:
+			case 26u:
 				removeMutes_.AddEntriesFrom(ref input, _repeated_removeMutes_codec);
 				break;
-			case 120u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

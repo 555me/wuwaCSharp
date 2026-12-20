@@ -11,7 +11,7 @@ public sealed class PhantomBattleBackSlotCardLibraryRequest : IMessage<PhantomBa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardUidFieldNumber = 15;
+	public const int CardUidFieldNumber = 12;
 
 	private int cardUid_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomBattleBackSlotCardLibraryRequest : IMessage<PhantomBa
 	{
 		if (CardUid != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(CardUid);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomBattleBackSlotCardLibraryRequest : IMessage<PhantomBa
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

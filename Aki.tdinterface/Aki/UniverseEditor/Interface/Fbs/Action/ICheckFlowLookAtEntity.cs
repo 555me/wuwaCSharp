@@ -34,11 +34,6 @@ public struct ICheckFlowLookAtEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckFlowLookAtEntity GetRootAsICheckFlowLookAtEntity(ByteBuffer _bb)
 	{
 		return GetRootAsICheckFlowLookAtEntity(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckFlowLookAtEntity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckFlowLookAtEntity> CreateICheckFlowLookAtEntity(FlatBufferBuilder builder, ECheckFlowLookAtTargetType Type = ECheckFlowLookAtTargetType.Entity, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndICheckFlowLookAtEntity(builder);
-	}
-
-	public static void StartICheckFlowLookAtEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckFlowLookAtTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<ICheckFlowLookAtEntity> EndICheckFlowLookAtEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckFlowLookAtEntity>(builder.EndTable());
-	}
-
-	public ICheckFlowLookAtEntityT UnPack()
-	{
-		ICheckFlowLookAtEntityT checkFlowLookAtEntityT = new ICheckFlowLookAtEntityT();
-		UnPackTo(checkFlowLookAtEntityT);
-		return checkFlowLookAtEntityT;
-	}
-
-	public void UnPackTo(ICheckFlowLookAtEntityT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<ICheckFlowLookAtEntity> Pack(FlatBufferBuilder builder, ICheckFlowLookAtEntityT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckFlowLookAtEntity(builder, _o.Type, _o.EntityId);
 	}
 }

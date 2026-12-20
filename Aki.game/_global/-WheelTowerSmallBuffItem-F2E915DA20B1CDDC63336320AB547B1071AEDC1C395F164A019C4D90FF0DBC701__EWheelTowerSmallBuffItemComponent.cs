@@ -3,5 +3,7 @@ internal enum _003CWheelTowerSmallBuffItem_003EF2E915DA20B1CDDC63336320AB547B107
 	BtnAddBuff,
 	ItemEmptyPanel,
 	ItemBuffPanel,
-	BuffIcon
+	BuffIcon,
+	TexBgNor,
+	SprBuffBgRed
 }

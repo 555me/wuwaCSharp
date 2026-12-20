@@ -34,11 +34,6 @@ public struct IEasterEggTrackingEvent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEasterEggTrackingEvent GetRootAsIEasterEggTrackingEvent(ByteBuffer _bb)
 	{
 		return GetRootAsIEasterEggTrackingEvent(_bb, default);
@@ -60,60 +55,5 @@ public struct IEasterEggTrackingEvent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEasterEggTrackingEvent> CreateIEasterEggTrackingEvent(FlatBufferBuilder builder, ETrackingEventType Type = ETrackingEventType.EasterEgg, int EasterEggId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEasterEggId(builder, EasterEggId);
-		AddType(builder, Type);
-		return EndIEasterEggTrackingEvent(builder);
-	}
-
-	public static void StartIEasterEggTrackingEvent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETrackingEventType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEasterEggId(FlatBufferBuilder builder, int easterEggId)
-	{
-		builder.AddInt(1, easterEggId, 0);
-	}
-
-	public static Offset<IEasterEggTrackingEvent> EndIEasterEggTrackingEvent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEasterEggTrackingEvent>(builder.EndTable());
-	}
-
-	public IEasterEggTrackingEventT UnPack()
-	{
-		IEasterEggTrackingEventT easterEggTrackingEventT = new IEasterEggTrackingEventT();
-		UnPackTo(easterEggTrackingEventT);
-		return easterEggTrackingEventT;
-	}
-
-	public void UnPackTo(IEasterEggTrackingEventT _o)
-	{
-		_o.Type = Type;
-		_o.EasterEggId = EasterEggId;
-	}
-
-	public static Offset<IEasterEggTrackingEvent> Pack(FlatBufferBuilder builder, IEasterEggTrackingEventT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEasterEggTrackingEvent(builder, _o.Type, _o.EasterEggId);
 	}
 }

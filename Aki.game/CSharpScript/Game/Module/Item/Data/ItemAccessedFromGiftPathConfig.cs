@@ -34,7 +34,7 @@ public class ItemAccessedFromGiftPathConfig : ConfigBase
 		{
 			if (!ignoreNotExistError)
 			{
-				Log.Instance.Error((ELogModule)219, (ELogAuthor)78, "[SkipInterface]道具ID不存在，找不到ItemAccessedPath配置", new ReadOnlySpan<(string, object)>(("itemID", (object)itemID)));
+				Log.Instance.Error((ELogModule)222, (ELogAuthor)78, "[SkipInterface]道具ID不存在，找不到ItemAccessedPath配置", new ReadOnlySpan<(string, object)>(("itemID", (object)itemID)));
 			}
 			return list;
 		}
@@ -68,12 +68,12 @@ public class ItemAccessedFromGiftPathConfig : ConfigBase
 						buffer[0] = ("itemID", itemID);
 						buffer[1] = ("giftItemID", num);
 						buffer[2] = ("giftID", num2);
-						instance.Error((ELogModule)219, (ELogAuthor)78, "[SkipInterface]礼包内不存在对应道具", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)222, (ELogAuthor)78, "[SkipInterface]礼包内不存在对应道具", (ReadOnlySpan<(string, object)>)buffer);
 						continue;
 					}
 				}
 			}
-			Log.Instance.Error((ELogModule)219, (ELogAuthor)78, "[SkipInterface]道具存在异常", new ReadOnlySpan<(string, object)>(("giftItemID", (object)num)));
+			Log.Instance.Error((ELogModule)222, (ELogAuthor)78, "[SkipInterface]道具存在异常", new ReadOnlySpan<(string, object)>(("giftItemID", (object)num)));
 		}
 		return list;
 	}

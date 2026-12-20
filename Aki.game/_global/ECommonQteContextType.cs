@@ -5,5 +5,6 @@ public enum ECommonQteContextType
 	SingleButtonLongPress,
 	SingleButtonDrag,
 	SelectOption,
-	QteGroup
+	QteGroup,
+	SingleButtonContinuousInput
 }

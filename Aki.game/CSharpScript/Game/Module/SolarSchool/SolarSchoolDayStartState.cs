@@ -19,7 +19,7 @@ public class SolarSchoolDayStartState : ActivityGameplayTurnStateBase<ESolarScho
 		buffer[0] = ("dayIndex", dayIndex);
 		buffer[1] = ("instanceId", instance.InstanceId);
 		buffer[2] = ("instanceType", instance.InstanceType);
-		instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] DayStart", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] DayStart", (ReadOnlySpan<(string, object)>)buffer);
 		switch (instance.InstanceType)
 		{
 		case ESolarSchoolInstanceType.Normal:

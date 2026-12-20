@@ -172,7 +172,7 @@ public class SelectablePropMediumItemGrid : LoopScrollMediumItemGrid<SelectableP
 		case InventoryDefine.EItemDataType.CommonItem:
 			if (selectedCount > 0)
 			{
-				SetBottomTextId("Text_ItemEnoughText_Text", new object[2] { selectedCount, count });
+				SetBottomTextId("Text_ItemEnoughText_Text", selectedCount, count);
 			}
 			else
 			{
@@ -182,7 +182,7 @@ public class SelectablePropMediumItemGrid : LoopScrollMediumItemGrid<SelectableP
 		default:
 			if (selectedCount > 0)
 			{
-				SetBottomTextId("Text_ItemEnoughText_Text", new object[2] { selectedCount, count });
+				SetBottomTextId("Text_ItemEnoughText_Text", selectedCount, count);
 			}
 			else
 			{

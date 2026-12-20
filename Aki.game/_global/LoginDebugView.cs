@@ -125,7 +125,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				}
 				else
 				{
-					Log.Instance.Warn((ELogModule)55, (ELogAuthor)64, "手动输入的域名解析失败, 忽略本次输入", new ReadOnlySpan<(string, object)>(("Domain", (object)domain)));
+					Log.Instance.Warn((ELogModule)57, (ELogAuthor)64, "手动输入的域名解析失败, 忽略本次输入", new ReadOnlySpan<(string, object)>(("Domain", (object)domain)));
 				}
 				onDone();
 			}
@@ -397,7 +397,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("serverIp", serverIp);
 		buffer[1] = ("serverInfoList", serverInfoList);
-		instance.Info((ELogModule)55, (ELogAuthor)8, "debug 登录信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)8, "debug 登录信息", (ReadOnlySpan<(string, object)>)buffer);
 		bool flag = false;
 		if (serverInfoList != null)
 		{
@@ -412,7 +412,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				});
 				if (serverConfig.Ip == serverIp)
 				{
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "设置服务器下拉列表", new ReadOnlySpan<(string, object)>(("Value", (object)i)));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "设置服务器下拉列表", new ReadOnlySpan<(string, object)>(("Value", (object)i)));
 					dropdown.Value = i;
 					dropdown.CaptionText.Get().UIText.SetText(serverConfig.Name, true);
 					RefreshServerIpInputText();
@@ -422,7 +422,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 		if (!flag && serverInfoList != null && serverInfoList.Count > 0)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "设置服务器下拉列表", new ReadOnlySpan<(string, object)>(("Value", (object)0)));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "设置服务器下拉列表", new ReadOnlySpan<(string, object)>(("Value", (object)0)));
 			dropdown.Value = 0;
 			ServerConfig serverConfig2 = serverInfoList[0];
 			dropdown.CaptionText.Get().UIText.SetText(serverConfig2.Name, true);
@@ -432,7 +432,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	private void RefreshServerIpInputText()
 	{
 		string text = GetServerIp() ?? "";
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)64, "设置服务器IP", new ReadOnlySpan<(string, object)>(("ServerIp", (object)text)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)64, "设置服务器IP", new ReadOnlySpan<(string, object)>(("ServerIp", (object)text)));
 		GetInputText(14).SetText(text, false);
 	}
 
@@ -669,7 +669,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		if (!LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.Init))
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (GetInputText(2).Text == "")
@@ -697,7 +697,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		if (!LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.Init))
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (GetInputText(2).Text == "")
@@ -720,7 +720,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		if (!LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.Init))
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SetLoginData(() =>
@@ -730,7 +730,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.DepthOfFieldQuality 1", (APlayerController)null);
 			}
 			string newAccount = GetNewAccount();
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "生成账号", new ReadOnlySpan<(string, object)>(("ip", (object)newAccount)));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "生成账号", new ReadOnlySpan<(string, object)>(("ip", (object)newAccount)));
 			GetInputText(2).SetText(newAccount, false);
 			LoginModel.Instance.SetAccount(newAccount);
 			LoginModel.Instance.SetPlayerName("一键登录账号");
@@ -780,7 +780,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 		if (!LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.Init))
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		List<string> recentlyAccountList = LoginModel.Instance.GetRecentlyAccountList();
@@ -803,7 +803,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			if (!LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.Init))
 			{
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
 			}
 			UiManager.Instance.OpenView(EUiViewName.LoginDebugPlayerNameView, new Action(OnGmAccountSetName));
 		}
@@ -839,7 +839,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		val = configList[gmAccountIndex];
 		defaultInterpolatedStringHandler.AppendFormatted(val.Id);
 		reference = ("配置id", defaultInterpolatedStringHandler.ToStringAndClear());
-		instance2.Info((ELogModule)55, (ELogAuthor)8, "创建新的GM账号", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)57, (ELogAuthor)8, "创建新的GM账号", (ReadOnlySpan<(string, object)>)buffer);
 		if (GetInputText(2).Text == "")
 		{
 			ScrollingTipsController.Instance.ShowTipsById("LoginFailEmptyAccount");
@@ -885,13 +885,13 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		List<ServerConfig> serverInfoList = LoginModel.Instance.GetServerInfoList();
 		if (serverInfoList == null)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)64, "切换服务器IP失败, 服务器列表为空", new ReadOnlySpan<(string, object)>(("SelectIndex", (object)index)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)64, "切换服务器IP失败, 服务器列表为空", new ReadOnlySpan<(string, object)>(("SelectIndex", (object)index)));
 			return;
 		}
 		ServerConfig serverConfig = serverInfoList[index];
 		if (serverConfig != null)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)64, "切换服务器IP", new ReadOnlySpan<(string, object)>(("ServerIp", (object)serverConfig.Ip)));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)64, "切换服务器IP", new ReadOnlySpan<(string, object)>(("ServerIp", (object)serverConfig.Ip)));
 			GetInputText(14).SetText(serverConfig.Ip, false);
 		}
 	}
@@ -1025,7 +1025,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 		if (num2 == -1)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)10, "当前选择的地图 在初始地图数据集合里 不存在", new ReadOnlySpan<(string, object)>(("地图名称", (object)option.TextOrConfigTableName)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)10, "当前选择的地图 在初始地图数据集合里 不存在", new ReadOnlySpan<(string, object)>(("地图名称", (object)option.TextOrConfigTableName)));
 			num2 = 0;
 		}
 		if (num2 >= 0)
@@ -1040,10 +1040,10 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		if (dropdown2 != null)
 		{
 			int num3 = dropdown2.GetValue();
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "获取服务器下拉列表当前设置值", new ReadOnlySpan<(string, object)>(("serverValue", (object)num3)));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "获取服务器下拉列表当前设置值", new ReadOnlySpan<(string, object)>(("serverValue", (object)num3)));
 			if (num3 < 0)
 			{
-				Log.Instance.Warn((ELogModule)55, (ELogAuthor)10, "服务器下拉列表当前设置值不符合预期,默认为0", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)57, (ELogAuthor)10, "服务器下拉列表当前设置值不符合预期,默认为0", default(ReadOnlySpan<(string, object)>));
 				num3 = 0;
 			}
 			ServerConfig serverInfo = LoginModel.Instance.GetServerInfo(num3);
@@ -1055,12 +1055,12 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			else
 			{
 				List<ServerConfig> serverInfoList = LoginModel.Instance.GetServerInfoList();
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "获取服务器数据为空", new ReadOnlySpan<(string, object)>(("serverInfoList", (object)serverInfoList)));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "获取服务器数据为空", new ReadOnlySpan<(string, object)>(("serverInfoList", (object)serverInfoList)));
 			}
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "服务器下拉列表节点获取不到", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "服务器下拉列表节点获取不到", default(ReadOnlySpan<(string, object)>));
 		}
 		string text = null;
 		string text2 = GetInputText(14).GetText();
@@ -1094,7 +1094,7 @@ public class LoginDebugView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		buffer[3] = ("MultiMapId", LoginModel.Instance.GetMultiMapId());
 		buffer[4] = ("Account", LoginModel.Instance.GetAccount());
 		buffer[5] = ("LoginSex", eLoginSex);
-		instance.Info((ELogModule)55, (ELogAuthor)8, "已保存登录数据", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)8, "已保存登录数据", (ReadOnlySpan<(string, object)>)buffer);
 		if (text != null)
 		{
 			UniTaskExtensions.Forget(ResolveDomainThenApply(text, onDone));

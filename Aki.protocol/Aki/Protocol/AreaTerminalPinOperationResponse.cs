@@ -11,7 +11,7 @@ public sealed class AreaTerminalPinOperationResponse : IMessage<AreaTerminalPinO
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 8;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class AreaTerminalPinOperationResponse : IMessage<AreaTerminalPinO
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AreaTerminalPinOperationResponse : IMessage<AreaTerminalPinO
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

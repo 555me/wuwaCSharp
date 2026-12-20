@@ -21,11 +21,6 @@ public struct ITalkEffectType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkEffectType GetRootAsITalkEffectType(ByteBuffer _bb)
 	{
 		return GetRootAsITalkEffectType(_bb, default);
@@ -47,53 +42,5 @@ public struct ITalkEffectType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkEffectType> CreateITalkEffectType(FlatBufferBuilder builder, ETalkEffectType Type = ETalkEffectType.Effect)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITalkEffectType(builder);
-	}
-
-	public static void StartITalkEffectType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETalkEffectType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITalkEffectType> EndITalkEffectType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkEffectType>(builder.EndTable());
-	}
-
-	public ITalkEffectTypeT UnPack()
-	{
-		ITalkEffectTypeT talkEffectTypeT = new ITalkEffectTypeT();
-		UnPackTo(talkEffectTypeT);
-		return talkEffectTypeT;
-	}
-
-	public void UnPackTo(ITalkEffectTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITalkEffectType> Pack(FlatBufferBuilder builder, ITalkEffectTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkEffectType(builder, _o.Type);
 	}
 }

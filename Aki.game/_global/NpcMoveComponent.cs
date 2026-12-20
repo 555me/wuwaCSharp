@@ -228,7 +228,7 @@ public class NpcMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		}
 		EventSystem.Instance.AddWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChange);
 		EventSystem.Instance.AddWithTarget<ECharDirectionState, ECharDirectionState>(((EntityComponent)this).Entity, EEventName.CharOnDirectionStateChanged, OnDirectionStateChange);
-		EventSystem.Instance.AddWithTarget<ECharPositionState, ECharPositionState>(((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, OnPositionStateChanged);
+		EventSystem.Instance.AddWithTarget<ECharPositionState, ECharPositionState>(((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, OnPositionStateChange);
 		IsStopInternal = false;
 		InitBaseState();
 		InitTraceInfo();
@@ -240,7 +240,7 @@ public class NpcMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		ResetVehicleFacing();
 		EventSystem.Instance.RemoveWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChange);
 		EventSystem.Instance.RemoveWithTarget<ECharDirectionState, ECharDirectionState>(((EntityComponent)this).Entity, EEventName.CharOnDirectionStateChanged, OnDirectionStateChange);
-		EventSystem.Instance.RemoveWithTarget<ECharPositionState, ECharPositionState>(((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, OnPositionStateChanged);
+		EventSystem.Instance.RemoveWithTarget<ECharPositionState, ECharPositionState>(((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, OnPositionStateChange);
 		foreach (ITagTask canResponseInputTask in CanResponseInputTasks)
 		{
 			canResponseInputTask.EndTask();
@@ -250,7 +250,7 @@ public class NpcMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		return true;
 	}
 
-	protected void OnPositionStateChanged(ECharPositionState oldPositionState, ECharPositionState newPositionState)
+	protected override void OnPositionStateChanged(ECharPositionState oldPositionState, ECharPositionState newPositionState)
 	{
 		if (oldPositionState == ECharPositionState.Air)
 		{
@@ -504,7 +504,7 @@ public class NpcMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			buffer[0] = ("VelocityAdditionDestination", BaseMoveComponent.VelocityAdditionDestination);
 			buffer[1] = ("VelocityAdditionTotal", BaseMoveComponent.VelocityAdditionTotal);
 			buffer[2] = ("deltaTimeSeconds", deltaSeconds);
-			instance.Error((ELogModule)83, (ELogAuthor)6, "VelocityAdditionDestination NaN", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)6, "VelocityAdditionDestination NaN", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

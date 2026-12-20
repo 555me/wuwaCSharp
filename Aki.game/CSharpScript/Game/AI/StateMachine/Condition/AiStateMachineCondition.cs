@@ -1,5 +1,6 @@
 using System.Text;
 using Aki.Protocol;
+using CSharpScript.Core.Utils.StateMachine;
 using CSharpScript.Game.NewWorld.Character.Common.Component;
 using CSharpScript.Game.Utils.CombatStateMachine;
 using Google.Protobuf;
@@ -7,7 +8,7 @@ using Google.Protobuf.Collections;
 
 namespace CSharpScript.Game.AI.StateMachine.Condition;
 
-public class AiStateMachineCondition
+public class AiStateMachineCondition : IAiStateMachineResource
 {
 	protected bool Inited;
 
@@ -35,6 +36,8 @@ public class AiStateMachineCondition
 
 	public bool ResultServer;
 
+	private bool Cleared;
+
 	public bool Result => ResultSelf == !Reverse;
 
 	public AiStateMachineCondition(AiStateMachineTransition transition, CombatStateMachineDefine.Fsm.Condition condition, int index)
@@ -44,6 +47,15 @@ public class AiStateMachineCondition
 		ConditionData = condition;
 		Reverse = condition.Reverse;
 		Index = index;
+		if (AiStateMachineGroup.ShouldCollectAsResourceHolder(this, OnClear, typeof(AiStateMachineCondition)))
+		{
+			((StateMachineCommon<AiStateMachineGroup, string>)(object)Node).Owner.RegisterResourceHolder(this);
+		}
+	}
+
+	public virtual void ReleaseResource()
+	{
+		Clear();
 	}
 
 	public bool Init(AiStateMachineCondition? parentCondition = null)
@@ -106,7 +118,7 @@ public class AiStateMachineCondition
 		val.ToState = Transition.To;
 		val.ConditionIndex = Index.Value;
 		val.Value = Result;
-		CombatNet.Instance.Send((EPushMessageId)24334, Node.Entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)17131, Node.Entity, (IMessage)(object)val);
 	}
 
 	protected virtual void OnTick()
@@ -115,11 +127,15 @@ public class AiStateMachineCondition
 
 	public void Clear()
 	{
-		OnClear();
-		Node = null;
-		Transition = null;
-		ConditionData = null;
-		ParentCondition = null;
+		if (!Cleared)
+		{
+			Cleared = true;
+			OnClear();
+			Node = null;
+			Transition = null;
+			ConditionData = null;
+			ParentCondition = null;
+		}
 	}
 
 	protected virtual void OnClear()

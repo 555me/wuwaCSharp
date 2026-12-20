@@ -13,9 +13,9 @@ public sealed class SceneBlockSplitPlayerNeedBlockPush : IMessage<SceneBlockSpli
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerNeedBlockIdFieldNumber = 12;
+	public const int PlayerNeedBlockIdFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_playerNeedBlockId_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_playerNeedBlockId_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> playerNeedBlockId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class SceneBlockSplitPlayerNeedBlockPush : IMessage<SceneBlockSpli
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96 && num != 98)
+			if (num != 48 && num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

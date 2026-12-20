@@ -71,7 +71,7 @@ public class PhantomArenaController : ActivityControllerBase
 					val.Name = newName;
 					val.Index = deckServerId;
 					val.ActivityId = activityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18469, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15164, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -93,7 +93,7 @@ public class PhantomArenaController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16060);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15912);
 					result = val3.ErrorCode;
 				}
 				else
@@ -101,7 +101,7 @@ public class PhantomArenaController : ActivityControllerBase
 					PhantomBattleCardGroupInfo phantomBattleCardGroupInfo = val3.PhantomBattleCardGroupInfo;
 					if (phantomBattleCardGroupInfo == null)
 					{
-						Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "卡组重命名时服务器返回数据为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "卡组重命名时服务器返回数据为空", default(ReadOnlySpan<(string, object)>));
 						result = val3.ErrorCode;
 					}
 					else
@@ -234,7 +234,7 @@ public class PhantomArenaController : ActivityControllerBase
 				{
 					PhantomBattleReChallengeRequest val = PhantomBattleReChallengeRequest.Create();
 					val.ChallengeId = challengeId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27585, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19808, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -258,7 +258,7 @@ public class PhantomArenaController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25662);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17907);
 					}
 					result = val3;
 				}
@@ -353,15 +353,15 @@ public class PhantomArenaController : ActivityControllerBase
 	{
 		if (!Instance.NetRegistered)
 		{
-			Net.Instance.Register((ENotifyMessageId)17529, (Action<IMessage, CallbackStatus>)OnChallengeInfoUpdateNotify);
-			Net.Instance.Register((ENotifyMessageId)27137, (Action<IMessage, CallbackStatus>)OnChallengeUpdateNotify);
-			Net.Instance.Register((ENotifyMessageId)21654, (Action<IMessage, CallbackStatus>)OnMasterInfoNotify);
-			Net.Instance.Register((ENotifyMessageId)20719, (Action<IMessage, CallbackStatus>)OnBadgeInfoUpdateNotify);
-			Net.Instance.Register((ENotifyMessageId)20290, (Action<IMessage, CallbackStatus>)OnBadgeRewardInfoUpdateNotify);
-			Net.Instance.Register((ENotifyMessageId)18519, (Action<IMessage, CallbackStatus>)OnCardRewardInfoUpdateNotify);
-			Net.Instance.Register((ENotifyMessageId)20429, (Action<IMessage, CallbackStatus>)OnRoleInfoUpdateNotify);
-			Net.Instance.Register((ENotifyMessageId)26022, (Action<IMessage, CallbackStatus>)OnCardInfoUpdateNotify);
-			Net.Instance.Register((ENotifyMessageId)29022, (Action<IMessage, CallbackStatus>)OnTaskInfoUpdateNotify);
+			Net.Instance.Register((ENotifyMessageId)21513, (Action<IMessage, CallbackStatus>)OnChallengeInfoUpdateNotify);
+			Net.Instance.Register((ENotifyMessageId)25482, (Action<IMessage, CallbackStatus>)OnChallengeUpdateNotify);
+			Net.Instance.Register((ENotifyMessageId)29567, (Action<IMessage, CallbackStatus>)OnMasterInfoNotify);
+			Net.Instance.Register((ENotifyMessageId)18778, (Action<IMessage, CallbackStatus>)OnBadgeInfoUpdateNotify);
+			Net.Instance.Register((ENotifyMessageId)26951, (Action<IMessage, CallbackStatus>)OnBadgeRewardInfoUpdateNotify);
+			Net.Instance.Register((ENotifyMessageId)25746, (Action<IMessage, CallbackStatus>)OnCardRewardInfoUpdateNotify);
+			Net.Instance.Register((ENotifyMessageId)19144, (Action<IMessage, CallbackStatus>)OnRoleInfoUpdateNotify);
+			Net.Instance.Register((ENotifyMessageId)29619, (Action<IMessage, CallbackStatus>)OnCardInfoUpdateNotify);
+			Net.Instance.Register((ENotifyMessageId)24537, (Action<IMessage, CallbackStatus>)OnTaskInfoUpdateNotify);
 			Instance.NetRegistered = true;
 		}
 	}
@@ -370,15 +370,15 @@ public class PhantomArenaController : ActivityControllerBase
 	{
 		if (Instance.NetRegistered)
 		{
-			Net.Instance.UnRegister((ENotifyMessageId)17529);
-			Net.Instance.UnRegister((ENotifyMessageId)27137);
-			Net.Instance.UnRegister((ENotifyMessageId)21654);
-			Net.Instance.UnRegister((ENotifyMessageId)20719);
-			Net.Instance.UnRegister((ENotifyMessageId)20290);
-			Net.Instance.UnRegister((ENotifyMessageId)18519);
-			Net.Instance.UnRegister((ENotifyMessageId)20429);
-			Net.Instance.UnRegister((ENotifyMessageId)26022);
-			Net.Instance.UnRegister((ENotifyMessageId)29022);
+			Net.Instance.UnRegister((ENotifyMessageId)21513);
+			Net.Instance.UnRegister((ENotifyMessageId)25482);
+			Net.Instance.UnRegister((ENotifyMessageId)29567);
+			Net.Instance.UnRegister((ENotifyMessageId)18778);
+			Net.Instance.UnRegister((ENotifyMessageId)26951);
+			Net.Instance.UnRegister((ENotifyMessageId)25746);
+			Net.Instance.UnRegister((ENotifyMessageId)19144);
+			Net.Instance.UnRegister((ENotifyMessageId)29619);
+			Net.Instance.UnRegister((ENotifyMessageId)24537);
 			Instance.NetRegistered = false;
 		}
 	}
@@ -589,7 +589,7 @@ public class PhantomArenaController : ActivityControllerBase
 	{
 		PhantomBattleTaskRewardRequest val = PhantomBattleTaskRewardRequest.Create();
 		val.TaskId = taskId;
-		Net.Instance.Call((ERequestMessageId)22908, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19740, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -600,7 +600,7 @@ public class PhantomArenaController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24417);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27739);
 				}
 				else
 				{
@@ -628,7 +628,7 @@ public class PhantomArenaController : ActivityControllerBase
 		List<int> taskIds = instance.GetAllCanReceiveTaskIdsByTabId(activityId, value.TaskType);
 		PhantomBattleRepeatedTaskRewardRequest val = PhantomBattleRepeatedTaskRewardRequest.Create();
 		val.TaskId.Add((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)22983, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21393, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -639,7 +639,7 @@ public class PhantomArenaController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16815);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20552);
 				}
 				else
 				{
@@ -654,7 +654,7 @@ public class PhantomArenaController : ActivityControllerBase
 		MulPhantomBattleMasterLevelRewardRequest val = MulPhantomBattleMasterLevelRewardRequest.Create();
 		val.PhantomBattleMasterLevelId.Add((IEnumerable<int>)levelConfigIds);
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)18455, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18678, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -665,7 +665,7 @@ public class PhantomArenaController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15639);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18326);
 				}
 				else
 				{
@@ -680,7 +680,7 @@ public class PhantomArenaController : ActivityControllerBase
 		PhantomBattleBadgeRewardRequest val = PhantomBattleBadgeRewardRequest.Create();
 		val.ActivityId = activityId;
 		val.BadgeRewardId.Add((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)22984, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27870, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -691,7 +691,7 @@ public class PhantomArenaController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24417);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27739);
 				}
 				else
 				{
@@ -705,7 +705,7 @@ public class PhantomArenaController : ActivityControllerBase
 	{
 		PhantomBattleCardOutLookUpRequest val = PhantomBattleCardOutLookUpRequest.Create();
 		val.CardId = cardId;
-		Net.Instance.Call((ERequestMessageId)21176, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23339, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -723,7 +723,7 @@ public class PhantomArenaController : ActivityControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26978);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21960);
 				}
 			}
 		}), 0);
@@ -734,7 +734,7 @@ public class PhantomArenaController : ActivityControllerBase
 		PhantomBattleCardRewardRequest val = PhantomBattleCardRewardRequest.Create();
 		val.ActivityId = activityId;
 		val.CardRewardId.Add((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)24305, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28592, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -745,7 +745,7 @@ public class PhantomArenaController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24417);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27739);
 				}
 				else
 				{
@@ -759,7 +759,7 @@ public class PhantomArenaController : ActivityControllerBase
 	{
 		PhantomBattleRoleRewardRequest val = PhantomBattleRoleRewardRequest.Create();
 		val.PhantomBattleRoleId = cardRoleId;
-		Net.Instance.Call((ERequestMessageId)29748, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25585, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -775,7 +775,7 @@ public class PhantomArenaController : ActivityControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26978);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21960);
 				}
 			}
 		}), 0);
@@ -787,7 +787,7 @@ public class PhantomArenaController : ActivityControllerBase
 		val.Name = name;
 		val.EquipCardIds.Add((IEnumerable<int>)cardIdList);
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)16307, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18030, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -800,7 +800,7 @@ public class PhantomArenaController : ActivityControllerBase
 				{
 					if (val2.PhantomBattleCardGroupInfo == null)
 					{
-						Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "创建卡组时服务器返回数据为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "创建卡组时服务器返回数据为空", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -811,7 +811,7 @@ public class PhantomArenaController : ActivityControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16063);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22075);
 				}
 			}
 		}), 0);
@@ -822,7 +822,7 @@ public class PhantomArenaController : ActivityControllerBase
 		PhantomBattleCardGroupDeleteRequest val = PhantomBattleCardGroupDeleteRequest.Create();
 		val.Index = deckServerId;
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)16154, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15103, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -839,7 +839,7 @@ public class PhantomArenaController : ActivityControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25229);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22710);
 				}
 			}
 		}), 0);
@@ -851,7 +851,7 @@ public class PhantomArenaController : ActivityControllerBase
 		val.Index = deckServerId;
 		val.EquipCardIds.Add((IEnumerable<int>)cardIds);
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)21338, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17944, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -865,7 +865,7 @@ public class PhantomArenaController : ActivityControllerBase
 					PhantomBattleCardGroupInfo phantomBattleCardGroupInfo = val2.PhantomBattleCardGroupInfo;
 					if (phantomBattleCardGroupInfo == null)
 					{
-						Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "更新卡组时服务器返回数据为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "更新卡组时服务器返回数据为空", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -875,7 +875,7 @@ public class PhantomArenaController : ActivityControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19388);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20726);
 				}
 			}
 		}), 0);
@@ -901,7 +901,7 @@ public class PhantomArenaController : ActivityControllerBase
 	{
 		PhantomBattleCardUnlockRequest val = PhantomBattleCardUnlockRequest.Create();
 		val.CardId = cardId;
-		Net.Instance.Call((ERequestMessageId)19404, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23354, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -912,7 +912,7 @@ public class PhantomArenaController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23550);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28701);
 				}
 				else
 				{
@@ -1104,7 +1104,7 @@ public class PhantomArenaController : ActivityControllerBase
 		PhantomBattleCheckCardSkillUnlockRequest val = PhantomBattleCheckCardSkillUnlockRequest.Create();
 		List<int> cardIdList = deckInfo.GetCardIdList();
 		val.CardConfig.Add((IEnumerable<int>)cardIdList);
-		Net.Instance.Call((ERequestMessageId)28636, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27930, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1115,7 +1115,7 @@ public class PhantomArenaController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22143);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29485);
 				}
 				else
 				{

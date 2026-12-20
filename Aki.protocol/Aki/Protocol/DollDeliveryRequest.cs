@@ -11,7 +11,7 @@ public sealed class DollDeliveryRequest : IMessage<DollDeliveryRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityCfgIdFieldNumber = 4;
+	public const int EntityCfgIdFieldNumber = 6;
 
 	private int entityCfgId_;
 
@@ -126,7 +126,7 @@ public sealed class DollDeliveryRequest : IMessage<DollDeliveryRequest>, IMessag
 	{
 		if (EntityCfgId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(EntityCfgId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DollDeliveryRequest : IMessage<DollDeliveryRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

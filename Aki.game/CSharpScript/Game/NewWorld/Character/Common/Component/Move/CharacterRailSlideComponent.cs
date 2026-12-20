@@ -201,8 +201,8 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 
 	protected override void OnTick(float delta)
 	{
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
 		if (delta == 0f || !InRailSlideState)
 		{
 			return;
@@ -211,7 +211,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 		{
 			float num = Math.Min(delta * CharacterModel.Instance.InverseSelfCenteredTimeDilation, 166f);
 			CharacterActorComponent? actorComp = ActorComp;
-			if (actorComp != null && actorComp.IsRoleAndCtrlByMe)
+			if (actorComp != null && actorComp.IsRoleAndCtrlByMe && (object)SceneTeamModel.Instance.GetCurrentEntity?.Entity == ((EntityComponent)this).Entity)
 			{
 				CheckInput(num);
 			}
@@ -297,7 +297,10 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			return;
 		}
 		TagComp.AddTag(GameplayTagDefine.EGameplayTagId["角色.Common.BUFF通用标识.不能切人"]);
-		EventSystem.Instance.Emit(EEventName.ForceReleaseInput, "CharacterRailSlideComponent.StartRailSlide");
+		if ((object)SceneTeamModel.Instance.GetCurrentEntity?.Entity == ((EntityComponent)this).Entity)
+		{
+			EventSystem.Instance.Emit(EEventName.ForceReleaseInput, "CharacterRailSlideComponent.StartRailSlide");
+		}
 		CharacterActorComponent? actorComp = ActorComp;
 		if (actorComp != null && actorComp.IsRoleAndCtrlByMe)
 		{
@@ -365,7 +368,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 		buffer[0] = ("PbDataId", PbDataId);
 		buffer[1] = ("RailId", railId);
 		buffer[2] = ("IsFollower", IsFollower);
-		instance.Info((ELogModule)83, (ELogAuthor)43, "[RailSlide] 完成进入轨道滑行", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)43, "[RailSlide] 完成进入轨道滑行", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private bool StartRailSlideInternal(int railId, Action<bool>? callback = null)
@@ -583,7 +586,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			}
 		}
 		reference2 = ("CustomMode", b);
-		instance.Warn((ELogModule)83, (ELogAuthor)43, "[RailSlide] 未启动组件的RailSlide状态清理完成", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)85, (ELogAuthor)43, "[RailSlide] 未启动组件的RailSlide状态清理完成", (ReadOnlySpan<(string, object)>)buffer);
 		ExitRailSlide = false;
 		IsInterrupt = false;
 	}
@@ -594,7 +597,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("PbDataId", PbDataId);
 		buffer[1] = ("Context", context);
-		instance.Info((ELogModule)83, (ELogAuthor)43, "[RailSlide] 请求退出轨道滑行", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)43, "[RailSlide] 请求退出轨道滑行", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void LogExitRailSlide()
@@ -646,7 +649,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			}
 		}
 		reference2 = ("CustomMode", b);
-		instance.Info((ELogModule)83, (ELogAuthor)43, "[RailSlide] 完成退出轨道滑行", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)43, "[RailSlide] 完成退出轨道滑行", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void EnterRailSlideModeRequest()
@@ -654,7 +657,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 		LevelPlaySwitchSportModeRequest val = LevelPlaySwitchSportModeRequest.Create();
 		val.OldSportMode = (ELevelPlaySportMode)0;
 		val.NewSportMode = (ELevelPlaySportMode)3;
-		Net.Instance.Call((ERequestMessageId)23163, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26408, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -662,7 +665,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			LevelPlaySwitchSportModeResponse val2 = (LevelPlaySwitchSportModeResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "[RailSlide] 请求切换滑轨模式失败", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
+				Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "[RailSlide] 请求切换滑轨模式失败", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
 				SetExitSplineRailSlide("EnterRailSlideModeRequest failed");
 			}
 		}), 0);
@@ -673,7 +676,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 		LevelPlaySwitchSportModeRequest val = LevelPlaySwitchSportModeRequest.Create();
 		val.OldSportMode = (ELevelPlaySportMode)3;
 		val.NewSportMode = (ELevelPlaySportMode)0;
-		Net.Instance.Call((ERequestMessageId)23163, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)26408, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private void ExitSplineRailSlide()
@@ -930,7 +933,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", PbDataId);
 			buffer[1] = ("splineId", railComponentData?.RailSplineEntityId ?? railId);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 没有样条配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 没有样条配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		USplineComponent item = tuple.Value.Item1;
@@ -966,7 +969,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", PbDataId);
 			buffer[1] = ("railId", railId);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 没有轨道配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 没有轨道配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		(USplineComponent, ITransform)? tuple = LoadSplineAsset(railComponentData.RailSplineEntityId);
@@ -976,7 +979,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Id", PbDataId);
 			buffer2[1] = ("splineId", railComponentData.RailSplineEntityId);
-			instance2.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 没有样条配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 没有样条配置", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		if (!check)
@@ -1072,7 +1075,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", PbDataId);
 			buffer[1] = ("splineId", railComponentData?.RailSplineEntityId ?? railId);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 没有样条配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 没有样条配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		RefreshRailControlState(railComponentData?.RailSplineEntityId ?? 0);
@@ -1455,7 +1458,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Id", PbDataId);
 		buffer[1] = ("right", value);
-		instance.Warn((ELogModule)83, (ELogAuthor)43, "[RailSlide] CheckInput", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)85, (ELogAuthor)43, "[RailSlide] CheckInput", (ReadOnlySpan<(string, object)>)buffer);
 		ETriggerKey val = (ETriggerKey)(value > 0f);
 		if (InRangeRail.ContainsKey(val))
 		{
@@ -1723,7 +1726,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			buffer[1] = ("ActorLocation", ActorComp.ActorLocation);
 			buffer[2] = ("ClosestPoint", TmpVector);
 			buffer[3] = ("HEIGHT_LIMIT", 800);
-			instance.Warn((ELogModule)83, (ELogAuthor)43, "[RailSlide] 进入轨道的点是最末尾的点", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)85, (ELogAuthor)43, "[RailSlide] 进入轨道的点是最末尾的点", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		float num2 = (float)Vector.PointPlaneDist(TmpVector2, TmpVector, ActorComp.ActorGravityDirectProxy);
 		Vector tmpVector3 = TmpVector;
@@ -2363,7 +2366,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Id", PbDataId);
 				buffer[1] = ("SplineEntityId", num);
-				instance.Warn((ELogModule)83, (ELogAuthor)105, "[RailSlide] 生成轨迹特效失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)85, (ELogAuthor)105, "[RailSlide] 生成轨迹特效失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -2409,7 +2412,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", PbDataId);
 			buffer[1] = ("SplineEntityId", splineId);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 无法找到SplineEntityData", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 无法找到SplineEntityData", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)98);
@@ -2419,7 +2422,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Id", PbDataId);
 			buffer2[1] = ("SplineEntityId", splineId);
-			instance2.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 无法找到样条组件配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 无法找到样条组件配置", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		if (ISplineTypeExtensions.GetPoints(component.Option).Count < 2)
@@ -2428,7 +2431,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("Id", PbDataId);
 			buffer3[1] = ("SplineEntityId", splineId);
-			instance3.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 群组巡逻样条点数量小于2", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 群组巡逻样条点数量小于2", (ReadOnlySpan<(string, object)>)buffer3);
 			return null;
 		}
 		(USplineComponent, ITransform) value = (GameSplineModel.Instance.LoadAndGetSplineComponent(splineId, ((ObjectBase)((EntityComponent)this).Entity).Id, EIdType.EntityId), completeEntityData.Transform);
@@ -2530,7 +2533,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 				buffer[0] = ("PbDataId", PbDataId);
 				buffer[1] = ("OldPositionState", oldPositionState);
 				buffer[2] = ("NewPositionState", newPositionState);
-				instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] PositionState离开RailSlide", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] PositionState离开RailSlide", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -2539,7 +2542,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 				buffer2[0] = ("PbDataId", PbDataId);
 				buffer2[1] = ("OldPositionState", oldPositionState);
 				buffer2[2] = ("NewPositionState", newPositionState);
-				instance2.Warn((ELogModule)83, (ELogAuthor)43, "[RailSlide] PositionState离开RailSlide", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)85, (ELogAuthor)43, "[RailSlide] PositionState离开RailSlide", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			SetExitSplineRailSlide("PositionState离开RailSlide");
 		}
@@ -2562,7 +2565,7 @@ public class CharacterRailSlideComponent : EntityComponent, IStaticVariableReset
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", PbDataId);
 			buffer[1] = ("DaPath", daPath);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[RailSlide] 获取滑轨参数DA失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[RailSlide] 获取滑轨参数DA失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		RailSlideParams railSlideParams = new RailSlideParams(bP_RailSlideConfig_C, IsKatixiya, PbDataId);

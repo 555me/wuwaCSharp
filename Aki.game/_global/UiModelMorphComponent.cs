@@ -124,21 +124,23 @@ public class UiModelMorphComponent : UiModelComponentBase
 			{
 				Log.Instance.Error((ELogModule)37, (ELogAuthor)79, "[UiRoleMorphComponent]获取animClass失败", new ReadOnlySpan<(string, object)>(("AnimClassPath", (object)animPath)));
 			}
-			List<USkeletalMesh> list = null;
+			List<UiModelChildMeshParam> list = null;
 			if (childMeshPathList != null)
 			{
-				list = new List<USkeletalMesh>();
+				list = new List<UiModelChildMeshParam>();
 				foreach (string item2 in childMeshPathList)
 				{
 					USkeletalMesh loadedAsset3 = ResourceSystem.Instance.GetLoadedAsset<USkeletalMesh>(item2);
 					if (loadedAsset3 == null)
 					{
 						Log.Instance.Error((ELogModule)37, (ELogAuthor)79, "[UiRoleMorphComponent]获取childMesh失败", new ReadOnlySpan<(string, object)>(("ChildMeshPath", (object)item2)));
+						continue;
 					}
-					else
+					list.Add(new UiModelChildMeshParam
 					{
-						list.Add(loadedAsset3);
-					}
+						SlotKey = $"MorphChildMesh{list.Count}",
+						SkeletalMesh = loadedAsset3
+					});
 				}
 			}
 			UiMorphData value2 = new UiMorphData

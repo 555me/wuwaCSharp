@@ -13,13 +13,13 @@ public sealed class RoleTowerPhantomAddAttrsResponse : IMessage<RoleTowerPhantom
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomAddAttrInfosFieldNumber = 10;
+	public const int PhantomAddAttrInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<RoleTowerPhantomAddAttr> _repeated_phantomAddAttrInfos_codec = FieldCodec.ForMessage<RoleTowerPhantomAddAttr>(82u, RoleTowerPhantomAddAttr.Parser);
+	private static readonly FieldCodec<RoleTowerPhantomAddAttr> _repeated_phantomAddAttrInfos_codec = FieldCodec.ForMessage<RoleTowerPhantomAddAttr>(50u, RoleTowerPhantomAddAttr.Parser);
 
 	private readonly RepeatedField<RoleTowerPhantomAddAttr> phantomAddAttrInfos_ = new RepeatedField<RoleTowerPhantomAddAttr>();
 
@@ -142,12 +142,12 @@ public sealed class RoleTowerPhantomAddAttrsResponse : IMessage<RoleTowerPhantom
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		phantomAddAttrInfos_.WriteTo(ref output, _repeated_phantomAddAttrInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
+		phantomAddAttrInfos_.WriteTo(ref output, _repeated_phantomAddAttrInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RoleTowerPhantomAddAttrsResponse : IMessage<RoleTowerPhantom
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
-				phantomAddAttrInfos_.AddEntriesFrom(ref input, _repeated_phantomAddAttrInfos_codec);
-				break;
-			case 96u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 50u:
+				phantomAddAttrInfos_.AddEntriesFrom(ref input, _repeated_phantomAddAttrInfos_codec);
 				break;
 			}
 		}

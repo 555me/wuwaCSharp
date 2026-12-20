@@ -60,11 +60,6 @@ public struct IEntityVarContext : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityVarContext GetRootAsIEntityVarContext(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityVarContext(_bb, default);
@@ -86,74 +81,5 @@ public struct IEntityVarContext : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEntityVarContext> CreateIEntityVarContext(FlatBufferBuilder builder, EVarContext Type = EVarContext.None, int Id = 0, EEntityVarMatchType MatchType = EEntityVarMatchType.EntityId, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddId(builder, Id);
-		AddNullMask(builder, NullMask);
-		AddMatchType(builder, MatchType);
-		AddType(builder, Type);
-		return EndIEntityVarContext(builder);
-	}
-
-	public static void StartIEntityVarContext(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVarContext type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static void AddMatchType(FlatBufferBuilder builder, EEntityVarMatchType matchType)
-	{
-		builder.AddByte(2, (byte)matchType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IEntityVarContext> EndIEntityVarContext(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityVarContext>(builder.EndTable());
-	}
-
-	public IEntityVarContextT UnPack()
-	{
-		IEntityVarContextT entityVarContextT = new IEntityVarContextT();
-		UnPackTo(entityVarContextT);
-		return entityVarContextT;
-	}
-
-	public void UnPackTo(IEntityVarContextT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-		_o.MatchType = MatchType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IEntityVarContext> Pack(FlatBufferBuilder builder, IEntityVarContextT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEntityVarContext(builder, _o.Type, _o.Id, _o.MatchType, _o.NullMask);
 	}
 }

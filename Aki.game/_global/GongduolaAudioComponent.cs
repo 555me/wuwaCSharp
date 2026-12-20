@@ -23,7 +23,13 @@ public class GongduolaAudioComponent : VehicleAudioComponent
 
 	public override bool NeedStartInternal => true;
 
+	public override bool NeedPostActivateInternal => true;
+
 	public override bool NeedEndInternal => true;
+
+	public override bool NeedEnableInternal => true;
+
+	public override bool NeedDisableInternal => true;
 
 	protected override void OnVehicleBeenEntered(VehiclePassengerInfo info, bool byChangeRole)
 	{

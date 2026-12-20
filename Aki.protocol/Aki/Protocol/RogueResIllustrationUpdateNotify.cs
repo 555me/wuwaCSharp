@@ -13,9 +13,9 @@ public sealed class RogueResIllustrationUpdateNotify : IMessage<RogueResIllustra
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DictFieldNumber = 9;
+	public const int DictFieldNumber = 4;
 
-	private static readonly Codec<int, SignState> _map_dict_codec = new Codec<int, SignState>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<SignState>(16u, (Func<SignState, int>)((SignState x) => (int)x), (Func<int, SignState>)((int x) => (SignState)x), SignState.Lock), 74u);
+	private static readonly Codec<int, SignState> _map_dict_codec = new Codec<int, SignState>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<SignState>(16u, (Func<SignState, int>)((SignState x) => (int)x), (Func<int, SignState>)((int x) => (SignState)x), SignState.Lock), 34u);
 
 	private readonly MapField<int, SignState> dict_ = new MapField<int, SignState>();
 
@@ -160,7 +160,7 @@ public sealed class RogueResIllustrationUpdateNotify : IMessage<RogueResIllustra
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

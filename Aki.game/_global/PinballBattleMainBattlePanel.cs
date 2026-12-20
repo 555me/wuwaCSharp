@@ -754,7 +754,7 @@ public class PinballBattleMainBattlePanel : BattleChildViewPanel, IStaticVariabl
 		UKSC_AttrSet val = ((skillComp_ != null) ? skillComp_.AttrSet_ : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)91, $"实体没有属性组件！EntityId：{entity.EntityId_}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)91, $"实体没有属性组件！EntityId：{entity.EntityId_}", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

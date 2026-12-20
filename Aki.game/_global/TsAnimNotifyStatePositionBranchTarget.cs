@@ -527,7 +527,7 @@ public class TsAnimNotifyStatePositionBranchTarget : TsAnimNotifyStateBase, ISta
 		}
 		if (baseSkillComponent == null)
 		{
-			Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "No SkillComponent", new ReadOnlySpan<(string, object)>(("Actor", (object)baseActorComponent.Owner)));
+			Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "No SkillComponent", new ReadOnlySpan<(string, object)>(("Actor", (object)baseActorComponent.Owner)));
 			return false;
 		}
 		if (_paramPool == null || _paramMap == null)
@@ -850,7 +850,7 @@ public class TsAnimNotifyStatePositionBranchTarget : TsAnimNotifyStateBase, ISta
 				buffer[1] = ("Last", @params.LastLocation);
 				buffer[2] = ("ActorLast", @params.BaseActorComp?.LastActorLocation);
 				buffer[3] = ("Now", @params.BaseActorComp?.ActorLocationProxy);
-				instance.Warn((ELogModule)83, (ELogAuthor)6, "LastLocation太远，很危险，无视掉", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)85, (ELogAuthor)6, "LastLocation太远，很危险，无视掉", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		BaseMoveComponent baseMoveComponent = @params.BaseActorComp?.MoveComp;

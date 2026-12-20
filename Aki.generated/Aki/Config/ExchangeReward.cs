@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,13 +8,13 @@ public struct ExchangeReward : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? CostCache;
+	private Dictionary<int, int>? CostCache;
 
-	private FrozenDictionary<int, IntIntMap>? PreviewRewardCache;
+	private Dictionary<int, IntIntMap>? PreviewRewardCache;
 
-	private FrozenDictionary<int, int>? RewardIdCache;
+	private Dictionary<int, int>? RewardIdCache;
 
-	private FrozenDictionary<int, int>? RewardIdCalabashCache;
+	private Dictionary<int, int>? RewardIdCalabashCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -294,7 +293,7 @@ public struct ExchangeReward : IFlatbufferObject
 	{
 		if (CostCache == null)
 		{
-			CostCache = CostIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CostCache = CostIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -302,7 +301,7 @@ public struct ExchangeReward : IFlatbufferObject
 	{
 		if (PreviewRewardCache == null)
 		{
-			PreviewRewardCache = PreviewRewardIter().ToFrozenDictionary((DicIntIntIntMap kvp) => kvp.Key, (DicIntIntIntMap kvp) => kvp.Value.Value);
+			PreviewRewardCache = PreviewRewardIter().ToDictionary((DicIntIntIntMap kvp) => kvp.Key, (DicIntIntIntMap kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -310,7 +309,7 @@ public struct ExchangeReward : IFlatbufferObject
 	{
 		if (RewardIdCache == null)
 		{
-			RewardIdCache = RewardIdIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RewardIdCache = RewardIdIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -318,31 +317,7 @@ public struct ExchangeReward : IFlatbufferObject
 	{
 		if (RewardIdCalabashCache == null)
 		{
-			RewardIdCalabashCache = RewardIdCalabashIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RewardIdCalabashCache = RewardIdCalabashIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetCostFrozenDict()
-	{
-		EnsureCostCacheIfNeeded();
-		return CostCache;
-	}
-
-	public FrozenDictionary<int, IntIntMap> GetPreviewRewardFrozenDict()
-	{
-		EnsurePreviewRewardCacheIfNeeded();
-		return PreviewRewardCache;
-	}
-
-	public FrozenDictionary<int, int> GetRewardIdFrozenDict()
-	{
-		EnsureRewardIdCacheIfNeeded();
-		return RewardIdCache;
-	}
-
-	public FrozenDictionary<int, int> GetRewardIdCalabashFrozenDict()
-	{
-		EnsureRewardIdCalabashCacheIfNeeded();
-		return RewardIdCalabashCache;
 	}
 }

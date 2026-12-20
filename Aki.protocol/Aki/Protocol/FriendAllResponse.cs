@@ -13,19 +13,19 @@ public sealed class FriendAllResponse : IMessage<FriendAllResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FriendInfoListFieldNumber = 7;
+	public const int FriendInfoListFieldNumber = 6;
 
-	private static readonly FieldCodec<FriendInfo> _repeated_friendInfoList_codec = FieldCodec.ForMessage<FriendInfo>(58u, FriendInfo.Parser);
+	private static readonly FieldCodec<FriendInfo> _repeated_friendInfoList_codec = FieldCodec.ForMessage<FriendInfo>(50u, FriendInfo.Parser);
 
 	private readonly RepeatedField<FriendInfo> friendInfoList_ = new RepeatedField<FriendInfo>();
 
-	public const int FriendApplyListFieldNumber = 3;
+	public const int FriendApplyListFieldNumber = 10;
 
-	private static readonly FieldCodec<FriendApply> _repeated_friendApplyList_codec = FieldCodec.ForMessage<FriendApply>(26u, FriendApply.Parser);
+	private static readonly FieldCodec<FriendApply> _repeated_friendApplyList_codec = FieldCodec.ForMessage<FriendApply>(82u, FriendApply.Parser);
 
 	private readonly RepeatedField<FriendApply> friendApplyList_ = new RepeatedField<FriendApply>();
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
@@ -158,13 +158,13 @@ public sealed class FriendAllResponse : IMessage<FriendAllResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		friendApplyList_.WriteTo(ref output, _repeated_friendApplyList_codec);
 		friendInfoList_.WriteTo(ref output, _repeated_friendInfoList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
+		friendApplyList_.WriteTo(ref output, _repeated_friendApplyList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class FriendAllResponse : IMessage<FriendAllResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				friendApplyList_.AddEntriesFrom(ref input, _repeated_friendApplyList_codec);
-				break;
-			case 58u:
+			case 50u:
 				friendInfoList_.AddEntriesFrom(ref input, _repeated_friendInfoList_codec);
 				break;
-			case 80u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 82u:
+				friendApplyList_.AddEntriesFrom(ref input, _repeated_friendApplyList_codec);
 				break;
 			}
 		}

@@ -92,22 +92,6 @@ public struct FMatrix : IEquatable<FMatrix>, IEqualityOperators<FMatrix, FMatrix
 		reference.Arr[15] = m33;
 	}
 
-	public unsafe readonly ReadOnlySpan<float> AsReadOnlySpan()
-	{
-		fixed (float* arr = View.Arr)
-		{
-			return new Span<float>(arr, 16);
-		}
-	}
-
-	public unsafe Span<float> AsSpan()
-	{
-		fixed (float* arr = RwView.Arr)
-		{
-			return new Span<float>(arr, 16);
-		}
-	}
-
 	public void SetIdentity()
 	{
 		this = Identity;

@@ -24,6 +24,8 @@ public class GachaAccumulateRewardData
 
 	public bool IsPreView;
 
+	public bool NeedAutoOpenTips;
+
 	public RewardItemData[] GetRewardItemList()
 	{
 		List<RewardItemData> list = new List<RewardItemData>();

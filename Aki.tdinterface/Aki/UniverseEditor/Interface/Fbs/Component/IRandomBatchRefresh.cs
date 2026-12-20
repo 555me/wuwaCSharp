@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -36,11 +34,6 @@ public struct IRandomBatchRefresh : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRandomBatchRefresh GetRootAsIRandomBatchRefresh(ByteBuffer _bb)
 	{
 		return GetRootAsIRandomBatchRefresh(_bb, default);
@@ -72,122 +65,5 @@ public struct IRandomBatchRefresh : IFlatbufferObject
 			return null;
 		}
 		return default(IEntityListBatch).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IRandomBatchRefresh> CreateIRandomBatchRefresh(FlatBufferBuilder builder, EEntityBatchRefreshMode Type = EEntityBatchRefreshMode.SequenceBatch, VectorOffset EntityBatchesOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityBatches(builder, EntityBatchesOffset);
-		AddType(builder, Type);
-		return EndIRandomBatchRefresh(builder);
-	}
-
-	public static void StartIRandomBatchRefresh(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEntityBatchRefreshMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityBatches(FlatBufferBuilder builder, VectorOffset entityBatchesOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, entityBatchesOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateEntityBatchesVector(FlatBufferBuilder builder, Offset<IEntityListBatch>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateEntityBatchesVectorBlock(FlatBufferBuilder builder, Offset<IEntityListBatch>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<IEntityListBatch>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateEntityBatchesVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<IEntityListBatch>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<IEntityListBatch>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateEntityBatchesVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<IEntityListBatch>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartEntityBatchesVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IRandomBatchRefresh> EndIRandomBatchRefresh(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRandomBatchRefresh>(builder.EndTable());
-	}
-
-	public IRandomBatchRefreshT UnPack()
-	{
-		IRandomBatchRefreshT randomBatchRefreshT = new IRandomBatchRefreshT();
-		UnPackTo(randomBatchRefreshT);
-		return randomBatchRefreshT;
-	}
-
-	public void UnPackTo(IRandomBatchRefreshT _o)
-	{
-		_o.Type = Type;
-		_o.EntityBatches = new List<IEntityListBatchT>();
-		for (int i = 0; i < EntityBatchesLength; i++)
-		{
-			_o.EntityBatches.Add(EntityBatches(i).HasValue ? EntityBatches(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<IRandomBatchRefresh> Pack(FlatBufferBuilder builder, IRandomBatchRefreshT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset entityBatchesOffset = default;
-		if (_o.EntityBatches != null)
-		{
-			Offset<IEntityListBatch>[] array = new Offset<IEntityListBatch>[_o.EntityBatches.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = IEntityListBatch.Pack(builder, _o.EntityBatches[i]);
-			}
-			entityBatchesOffset = CreateEntityBatchesVector(builder, array);
-		}
-		return CreateIRandomBatchRefresh(builder, _o.Type, entityBatchesOffset);
 	}
 }

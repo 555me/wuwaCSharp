@@ -11,11 +11,11 @@ public sealed class DangoBrawlShopLockRequest : IMessage<DangoBrawlShopLockReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlotUidFieldNumber = 6;
+	public const int SlotUidFieldNumber = 4;
 
 	private int slotUid_;
 
-	public const int LockedFieldNumber = 12;
+	public const int LockedFieldNumber = 5;
 
 	private bool locked_;
 
@@ -153,12 +153,12 @@ public sealed class DangoBrawlShopLockRequest : IMessage<DangoBrawlShopLockReque
 	{
 		if (SlotUid != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(SlotUid);
 		}
 		if (Locked)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(Locked);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class DangoBrawlShopLockRequest : IMessage<DangoBrawlShopLockReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 32u:
 				SlotUid = input.ReadInt32();
 				break;
-			case 96u:
+			case 40u:
 				Locked = input.ReadBool();
 				break;
 			}

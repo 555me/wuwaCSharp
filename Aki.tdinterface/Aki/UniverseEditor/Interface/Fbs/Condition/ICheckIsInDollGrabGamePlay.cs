@@ -47,11 +47,6 @@ public struct ICheckIsInDollGrabGamePlay : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckIsInDollGrabGamePlay GetRootAsICheckIsInDollGrabGamePlay(ByteBuffer _bb)
 	{
 		return GetRootAsICheckIsInDollGrabGamePlay(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckIsInDollGrabGamePlay : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckIsInDollGrabGamePlay> CreateICheckIsInDollGrabGamePlay(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, bool IsIn = false, int DollGrabEntityId = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDollGrabEntityId(builder, DollGrabEntityId);
-		AddIsIn(builder, IsIn);
-		AddType(builder, Type);
-		return EndICheckIsInDollGrabGamePlay(builder);
-	}
-
-	public static void StartICheckIsInDollGrabGamePlay(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddIsIn(FlatBufferBuilder builder, bool isIn)
-	{
-		builder.AddBool(1, isIn, false);
-	}
-
-	public static void AddDollGrabEntityId(FlatBufferBuilder builder, int dollGrabEntityId)
-	{
-		builder.AddInt(2, dollGrabEntityId, 0);
-	}
-
-	public static Offset<ICheckIsInDollGrabGamePlay> EndICheckIsInDollGrabGamePlay(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckIsInDollGrabGamePlay>(builder.EndTable());
-	}
-
-	public ICheckIsInDollGrabGamePlayT UnPack()
-	{
-		ICheckIsInDollGrabGamePlayT checkIsInDollGrabGamePlayT = new ICheckIsInDollGrabGamePlayT();
-		UnPackTo(checkIsInDollGrabGamePlayT);
-		return checkIsInDollGrabGamePlayT;
-	}
-
-	public void UnPackTo(ICheckIsInDollGrabGamePlayT _o)
-	{
-		_o.Type = Type;
-		_o.IsIn = IsIn;
-		_o.DollGrabEntityId = DollGrabEntityId;
-	}
-
-	public static Offset<ICheckIsInDollGrabGamePlay> Pack(FlatBufferBuilder builder, ICheckIsInDollGrabGamePlayT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckIsInDollGrabGamePlay(builder, _o.Type, _o.IsIn, _o.DollGrabEntityId);
 	}
 }

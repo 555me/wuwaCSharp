@@ -570,7 +570,7 @@ public abstract class WuWaGoRoleController<TRole>(TRole role, WuWaGoGameData gam
 									_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 									buffer[0] = ("attackerId", wuWaGoRoleController.Role.Id);
 									buffer[1] = ("targetId", hostileRoleOnGrid.Id);
-									instance.Error((ELogModule)348, (ELogAuthor)19, "TryAttackOnGrid：目标 Controller 未注册", (ReadOnlySpan<(string, object)>)buffer);
+									instance.Error((ELogModule)351, (ELogAuthor)19, "TryAttackOnGrid：目标 Controller 未注册", (ReadOnlySpan<(string, object)>)buffer);
 									result = false;
 								}
 								else

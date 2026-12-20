@@ -13,17 +13,17 @@ public sealed class PhantomBattleCallCardNotify : IMessage<PhantomBattleCallCard
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OwnerCardUidFieldNumber = 10;
+	public const int OwnerCardUidFieldNumber = 8;
 
 	private int ownerCardUid_;
 
-	public const int EffectUidFieldNumber = 13;
+	public const int EffectUidFieldNumber = 11;
 
 	private int effectUid_;
 
-	public const int SelectedCardListFieldNumber = 15;
+	public const int SelectedCardListFieldNumber = 3;
 
-	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_selectedCardList_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(122u, PhantomBattleHandCardInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_selectedCardList_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(26u, PhantomBattleHandCardInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleHandCardInfo> selectedCardList_ = new RepeatedField<PhantomBattleHandCardInfo>();
 
@@ -31,7 +31,7 @@ public sealed class PhantomBattleCallCardNotify : IMessage<PhantomBattleCallCard
 
 	private int canSelectNum_;
 
-	public const int CardFromFieldNumber = 2;
+	public const int CardFromFieldNumber = 12;
 
 	private PhantomBattleSelectedCardFromType cardFrom_;
 
@@ -223,27 +223,27 @@ public sealed class PhantomBattleCallCardNotify : IMessage<PhantomBattleCallCard
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CardFrom != PhantomBattleSelectedCardFromType.HandCard)
+		selectedCardList_.WriteTo(ref output, _repeated_selectedCardList_codec);
+		if (OwnerCardUid != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)CardFrom);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(OwnerCardUid);
 		}
 		if (CanSelectNum != 0)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteInt32(CanSelectNum);
 		}
-		if (OwnerCardUid != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(OwnerCardUid);
-		}
 		if (EffectUid != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(EffectUid);
 		}
-		selectedCardList_.WriteTo(ref output, _repeated_selectedCardList_codec);
+		if (CardFrom != PhantomBattleSelectedCardFromType.HandCard)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)CardFrom);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -325,20 +325,20 @@ public sealed class PhantomBattleCallCardNotify : IMessage<PhantomBattleCallCard
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				CardFrom = (PhantomBattleSelectedCardFromType)input.ReadEnum();
+			case 26u:
+				selectedCardList_.AddEntriesFrom(ref input, _repeated_selectedCardList_codec);
+				break;
+			case 64u:
+				OwnerCardUid = input.ReadInt32();
 				break;
 			case 72u:
 				CanSelectNum = input.ReadInt32();
 				break;
-			case 80u:
-				OwnerCardUid = input.ReadInt32();
-				break;
-			case 104u:
+			case 88u:
 				EffectUid = input.ReadInt32();
 				break;
-			case 122u:
-				selectedCardList_.AddEntriesFrom(ref input, _repeated_selectedCardList_codec);
+			case 96u:
+				CardFrom = (PhantomBattleSelectedCardFromType)input.ReadEnum();
 				break;
 			}
 		}

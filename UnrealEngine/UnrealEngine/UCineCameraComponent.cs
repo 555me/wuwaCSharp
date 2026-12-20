@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/CinematicCamera.CineCameraComponent")]
-[UnrealStructLayout(3664, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3664)]
+[UnrealStructLayout(3680, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3680)]
 public class UCineCameraComponent : UCameraComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/CinematicCamera.CineCameraComponent";

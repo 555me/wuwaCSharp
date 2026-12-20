@@ -254,7 +254,7 @@ public class UiCameraSequenceComponent : UiCameraComponent
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Sequence", ((FSoftObjectPtr)sequence).ToAssetPathName());
 					buffer[1] = ("OperationId", operationId);
-					instance.Warn((ELogModule)67, (ELogAuthor)59, "Ui相机Sequence加载失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)69, (ELogAuthor)59, "Ui相机Sequence加载失败", (ReadOnlySpan<(string, object)>)buffer);
 					Finish(completed: false);
 				}
 				else
@@ -278,7 +278,7 @@ public class UiCameraSequenceComponent : UiCameraComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Sequence", ((UnrealUObject)sequence).GetName());
 			buffer[1] = ("OperationId", operationId);
-			instance.Warn((ELogModule)67, (ELogAuthor)59, "Ui相机SequencePlayer创建失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)69, (ELogAuthor)59, "Ui相机SequencePlayer创建失败", (ReadOnlySpan<(string, object)>)buffer);
 			Finish(completed: false);
 			return;
 		}

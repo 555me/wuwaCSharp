@@ -18,6 +18,36 @@ public class GamepadConfig : ConfigBase
 		return ConfigPsFeedbackAll.GetConfigList(true);
 	}
 
+	public float GetAudioHapticSceneScalePlot()
+	{
+		return ConfigCommonParamById.GetFloatConfig("AudioHapticSceneScalePlot") ?? 1f;
+	}
+
+	public float GetAudioHapticSceneScalePlotLevelD()
+	{
+		return ConfigCommonParamById.GetFloatConfig("AudioHapticSceneScalePlotLevelD").GetValueOrDefault();
+	}
+
+	public float GetAudioHapticSceneScaleVehicleRadio()
+	{
+		return ConfigCommonParamById.GetFloatConfig("AudioHapticSceneScaleVehicleRadio") ?? 0.3f;
+	}
+
+	public float GetAudioHapticSceneScaleFight()
+	{
+		return ConfigCommonParamById.GetFloatConfig("AudioHapticSceneScaleFight") ?? 1f;
+	}
+
+	public float GetAudioHapticSceneScaleVehicle()
+	{
+		return ConfigCommonParamById.GetFloatConfig("AudioHapticSceneScaleVehicle") ?? 0.6f;
+	}
+
+	public float GetAudioHapticSceneScaleDefault()
+	{
+		return ConfigCommonParamById.GetFloatConfig("AudioHapticSceneScaleDefault").GetValueOrDefault();
+	}
+
 	public static GamepadConfig GetOrCreateInstance()
 	{
 		if (_Instance == null)

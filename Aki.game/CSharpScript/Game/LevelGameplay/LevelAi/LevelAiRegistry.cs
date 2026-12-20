@@ -43,12 +43,12 @@ public class LevelAiRegistry : Singleton
 	private void RegisterLevelAiTasks()
 	{
 		TasksMap[(EAction)40] = () => new LevelAiTaskLog();
-		TasksMap[(EAction)81] = () => new LevelAiTaskSetVar();
-		TasksMap[(EAction)61] = () => new LevelAiTaskPlayMontage();
-		TasksMap[(EAction)66] = () => new LevelAiTaskPlayBubble();
-		TasksMap[(EAction)52] = () => new LevelAiTaskTurnTo();
-		TasksMap[(EAction)53] = () => new LevelAiTaskEntityTurnTo();
-		TasksMap[(EAction)139] = () => new LevelAiTaskLeisureInteract();
+		TasksMap[(EAction)83] = () => new LevelAiTaskSetVar();
+		TasksMap[(EAction)62] = () => new LevelAiTaskPlayMontage();
+		TasksMap[(EAction)68] = () => new LevelAiTaskPlayBubble();
+		TasksMap[(EAction)53] = () => new LevelAiTaskTurnTo();
+		TasksMap[(EAction)54] = () => new LevelAiTaskEntityTurnTo();
+		TasksMap[(EAction)143] = () => new LevelAiTaskLeisureInteract();
 	}
 
 	private void RegisterLevelAiDecorators()

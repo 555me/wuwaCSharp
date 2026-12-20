@@ -8,6 +8,8 @@ public class TimerNode : ChildQuestNodeBase
 {
 	public ITimerUiConfig? TimerUiConfig;
 
+	public int? TimerTotalSeconds;
+
 	protected override List<int>? CorrelativeEntities => null;
 
 	public TimerNode(int nodeId)
@@ -33,7 +35,9 @@ public class TimerNode : ChildQuestNodeBase
 		{
 			return false;
 		}
-		TimerUiConfig = ((ITimerQuestCondition)((condition is ITimerQuestCondition) ? condition : null)).UiConfig;
+		ITimerQuestCondition val2 = (ITimerQuestCondition)(object)((condition is ITimerQuestCondition) ? condition : null);
+		TimerUiConfig = val2.UiConfig;
+		TimerTotalSeconds = val2.Time;
 		return true;
 	}
 }

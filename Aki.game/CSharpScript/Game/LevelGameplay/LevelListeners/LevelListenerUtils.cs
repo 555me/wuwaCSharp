@@ -54,7 +54,7 @@ public class LevelListenerUtils
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Listener", listener.GetType().Name);
 				buffer[1] = ("Field", allField.Name);
-				instance.Error((ELogModule)297, (ELogAuthor)40, "监听器存在未定义清理方式的Object", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)300, (ELogAuthor)40, "监听器存在未定义清理方式的Object", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 		}

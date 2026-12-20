@@ -13,13 +13,13 @@ public sealed class PhotoFightTaskRewardRequest : IMessage<PhotoFightTaskRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int TargetIdsFieldNumber = 1;
+	public const int TargetIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_targetIds_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_targetIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> targetIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class PhotoFightTaskRewardRequest : IMessage<PhotoFightTaskRewardR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		targetIds_.WriteTo(ref output, _repeated_targetIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
 		}
+		targetIds_.WriteTo(ref output, _repeated_targetIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -206,11 +206,11 @@ public sealed class PhotoFightTaskRewardRequest : IMessage<PhotoFightTaskRewardR
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-			case 10u:
-				targetIds_.AddEntriesFrom(ref input, _repeated_targetIds_codec);
-				break;
-			case 80u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 48u:
+			case 50u:
+				targetIds_.AddEntriesFrom(ref input, _repeated_targetIds_codec);
 				break;
 			}
 		}

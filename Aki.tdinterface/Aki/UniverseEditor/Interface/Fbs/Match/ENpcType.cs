@@ -6,5 +6,6 @@ public enum ENpcType : byte
 	Simple,
 	Passerby,
 	Vehicle,
-	Tuanzi
+	Tuanzi,
+	GpuNpc
 }

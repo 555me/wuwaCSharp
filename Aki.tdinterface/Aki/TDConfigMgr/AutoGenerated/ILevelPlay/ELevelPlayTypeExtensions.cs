@@ -25,7 +25,7 @@ public static class ELevelPlayTypeExtensions
 			ELevelPlayType.BlackSwordChallenge => "BlackSwordChallenge", 
 			ELevelPlayType.EntityManage => "EntityManage", 
 			ELevelPlayType.LogicControl => "LogicControl", 
-			ELevelPlayType.DynamicLevelPlay => "DynamicLevelPlay", 
+			ELevelPlayType.RedNameMonster => "RedNameMonster", 
 			_ => value.ToString(), 
 		};
 	}
@@ -99,8 +99,8 @@ public static class ELevelPlayTypeExtensions
 		case "LogicControl":
 			value = ELevelPlayType.LogicControl;
 			return true;
-		case "DynamicLevelPlay":
-			value = ELevelPlayType.DynamicLevelPlay;
+		case "RedNameMonster":
+			value = ELevelPlayType.RedNameMonster;
 			return true;
 		default:
 			value = ELevelPlayType.SilentArea;
@@ -113,7 +113,7 @@ public static class ELevelPlayTypeExtensions
 		return new string[18]
 		{
 			"SilentArea", "Challenge", "Riddle", "MonsterTreasure", "MonsterKill", "Quest", "Dungeon", "RebornBoss", "LordGym", "SpecialElite",
-			"HighSpeedMovement", "DecisionBt", "NightmareSpawnPoint", "MonsterSettlement", "BlackSwordChallenge", "EntityManage", "LogicControl", "DynamicLevelPlay"
+			"HighSpeedMovement", "DecisionBt", "NightmareSpawnPoint", "MonsterSettlement", "BlackSwordChallenge", "EntityManage", "LogicControl", "RedNameMonster"
 		};
 	}
 
@@ -138,7 +138,7 @@ public static class ELevelPlayTypeExtensions
 			ELevelPlayType.BlackSwordChallenge,
 			ELevelPlayType.EntityManage,
 			ELevelPlayType.LogicControl,
-			ELevelPlayType.DynamicLevelPlay
+			ELevelPlayType.RedNameMonster
 		};
 	}
 
@@ -147,7 +147,7 @@ public static class ELevelPlayTypeExtensions
 		return new string[18]
 		{
 			"SilentArea", "Challenge", "Riddle", "MonsterTreasure", "MonsterKill", "Quest", "Dungeon", "RebornBoss", "LordGym", "SpecialElite",
-			"HighSpeedMovement", "DecisionBt", "NightmareSpawnPoint", "MonsterSettlement", "BlackSwordChallenge", "EntityManage", "LogicControl", "DynamicLevelPlay"
+			"HighSpeedMovement", "DecisionBt", "NightmareSpawnPoint", "MonsterSettlement", "BlackSwordChallenge", "EntityManage", "LogicControl", "RedNameMonster"
 		};
 	}
 }

@@ -13,15 +13,15 @@ public sealed class SwitchBattleModeNotify : IMessage<SwitchBattleModeNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ServerControllerModulesFieldNumber = 4;
+	public const int ServerControllerModulesFieldNumber = 6;
 
-	private static readonly FieldCodec<BattleModule> _repeated_serverControllerModules_codec = FieldCodec.ForEnum<BattleModule>(34u, (Func<BattleModule, int>)((BattleModule x) => (int)x), (Func<int, BattleModule>)((int x) => (BattleModule)x));
+	private static readonly FieldCodec<BattleModule> _repeated_serverControllerModules_codec = FieldCodec.ForEnum<BattleModule>(50u, (Func<BattleModule, int>)((BattleModule x) => (int)x), (Func<int, BattleModule>)((int x) => (BattleModule)x));
 
 	private readonly RepeatedField<BattleModule> serverControllerModules_ = new RepeatedField<BattleModule>();
 
-	public const int ClientControllerModulesFieldNumber = 13;
+	public const int ClientControllerModulesFieldNumber = 14;
 
-	private static readonly FieldCodec<BattleModule> _repeated_clientControllerModules_codec = FieldCodec.ForEnum<BattleModule>(106u, (Func<BattleModule, int>)((BattleModule x) => (int)x), (Func<int, BattleModule>)((int x) => (BattleModule)x));
+	private static readonly FieldCodec<BattleModule> _repeated_clientControllerModules_codec = FieldCodec.ForEnum<BattleModule>(114u, (Func<BattleModule, int>)((BattleModule x) => (int)x), (Func<int, BattleModule>)((int x) => (BattleModule)x));
 
 	private readonly RepeatedField<BattleModule> clientControllerModules_ = new RepeatedField<BattleModule>();
 
@@ -184,12 +184,12 @@ public sealed class SwitchBattleModeNotify : IMessage<SwitchBattleModeNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
+			case 48u:
+			case 50u:
 				serverControllerModules_.AddEntriesFrom(ref input, _repeated_serverControllerModules_codec);
 				break;
-			case 104u:
-			case 106u:
+			case 112u:
+			case 114u:
 				clientControllerModules_.AddEntriesFrom(ref input, _repeated_clientControllerModules_codec);
 				break;
 			}

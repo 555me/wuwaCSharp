@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.CapsuleComponent")]
-[UnrealStructLayout(1600, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1600)]
+[UnrealStructLayout(1680, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1680)]
 public class UCapsuleComponent : UShapeComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.CapsuleComponent";

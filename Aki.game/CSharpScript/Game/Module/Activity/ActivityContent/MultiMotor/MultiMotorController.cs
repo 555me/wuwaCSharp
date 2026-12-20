@@ -109,22 +109,22 @@ public class MultiMotorController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28720, (Action<IMessage, CallbackStatus>)OnlineMotorSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)21549, (Action<IMessage, CallbackStatus>)MotorOnlineRankSnapshotNotify);
-		Net.Instance.Register((ENotifyMessageId)20286, (Action<IMessage, CallbackStatus>)OnlineMotorUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20033, (Action<IMessage, CallbackStatus>)OnlineMotorStartNotify);
-		Net.Instance.Register((ENotifyMessageId)28235, (Action<IMessage, CallbackStatus>)OnlineMotorEndNotify);
-		Net.Instance.Register((ENotifyMessageId)29052, (Action<IMessage, CallbackStatus>)MotorOnlineRankRuleIdsNotify);
+		Net.Instance.Register((ENotifyMessageId)23561, (Action<IMessage, CallbackStatus>)OnlineMotorSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)18526, (Action<IMessage, CallbackStatus>)MotorOnlineRankSnapshotNotify);
+		Net.Instance.Register((ENotifyMessageId)22410, (Action<IMessage, CallbackStatus>)OnlineMotorUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26913, (Action<IMessage, CallbackStatus>)OnlineMotorStartNotify);
+		Net.Instance.Register((ENotifyMessageId)22458, (Action<IMessage, CallbackStatus>)OnlineMotorEndNotify);
+		Net.Instance.Register((ENotifyMessageId)18955, (Action<IMessage, CallbackStatus>)MotorOnlineRankRuleIdsNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28720);
-		Net.Instance.UnRegister((ENotifyMessageId)21549);
-		Net.Instance.UnRegister((ENotifyMessageId)20286);
-		Net.Instance.UnRegister((ENotifyMessageId)20033);
-		Net.Instance.UnRegister((ENotifyMessageId)28235);
-		Net.Instance.UnRegister((ENotifyMessageId)29052);
+		Net.Instance.UnRegister((ENotifyMessageId)23561);
+		Net.Instance.UnRegister((ENotifyMessageId)18526);
+		Net.Instance.UnRegister((ENotifyMessageId)22410);
+		Net.Instance.UnRegister((ENotifyMessageId)26913);
+		Net.Instance.UnRegister((ENotifyMessageId)22458);
+		Net.Instance.UnRegister((ENotifyMessageId)18955);
 	}
 
 	protected override void OnAddEvents()
@@ -248,7 +248,7 @@ public class MultiMotorController : ActivityControllerBase
 		MotorOnlineProgressReportPush val = MotorOnlineProgressReportPush.Create();
 		val.InstId = instId;
 		val.Progress = (int)progress;
-		Net.Instance.Send((EPushMessageId)18346, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)21734, (IMessage)(object)val);
 	}
 
 	public void MotorOnlineRewardRequest(int levelId)
@@ -269,7 +269,7 @@ public class MultiMotorController : ActivityControllerBase
 		MultiMotorData activityData = multiMotorData;
 		if (activityData == null)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)5, "联机摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)5, "联机摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		OnlineMotorActivityLevelRequest val = OnlineMotorActivityLevelRequest.Create();
@@ -288,7 +288,7 @@ public class MultiMotorController : ActivityControllerBase
 		}
 		val.RewardIds.AddRange((IEnumerable<int>)taskList);
 		val.RewardType = (OnlineMotorRewardType)(isGlobalTask ? 1 : 0);
-		Net.Instance.Call((ERequestMessageId)24796, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28685, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -299,7 +299,7 @@ public class MultiMotorController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18856);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22772);
 				}
 				else
 				{
@@ -328,7 +328,7 @@ public class MultiMotorController : ActivityControllerBase
 		MultiMotorData multiMotorData = MultiMotorModel.Instance?.ActivityData;
 		if (multiMotorData == null)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)5, "联机摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)5, "联机摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (val.LevelInfo != null)

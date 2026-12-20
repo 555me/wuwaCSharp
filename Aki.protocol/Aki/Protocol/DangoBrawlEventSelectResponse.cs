@@ -13,13 +13,13 @@ public sealed class DangoBrawlEventSelectResponse : IMessage<DangoBrawlEventSele
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int ActiveEventIdsFieldNumber = 14;
+	public const int ActiveEventIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_activeEventIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_activeEventIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> activeEventIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class DangoBrawlEventSelectResponse : IMessage<DangoBrawlEventSele
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		activeEventIds_.WriteTo(ref output, _repeated_activeEventIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
-		activeEventIds_.WriteTo(ref output, _repeated_activeEventIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class DangoBrawlEventSelectResponse : IMessage<DangoBrawlEventSele
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 112u:
-			case 114u:
+			case 8u:
+			case 10u:
 				activeEventIds_.AddEntriesFrom(ref input, _repeated_activeEventIds_codec);
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

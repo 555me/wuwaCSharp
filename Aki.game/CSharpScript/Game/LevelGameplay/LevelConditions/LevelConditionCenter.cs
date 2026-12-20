@@ -39,7 +39,7 @@ public class LevelConditionCenter : Singleton
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 音乐节拍开始计数", new ReadOnlySpan<(string, object)>(("MusicEventType", (object)type)));
+		Log.Instance.Info((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 音乐节拍开始计数", new ReadOnlySpan<(string, object)>(("MusicEventType", (object)type)));
 		MusicBeatCounterMap[type] = 0;
 	}
 
@@ -51,7 +51,7 @@ public class LevelConditionCenter : Singleton
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		if (!MusicBeatCounterMap.TryGetValue(type, out var value))
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 添加音乐节拍计数失败, 音乐类型计数器不存在", new ReadOnlySpan<(string, object)>(("EMusicEventType", (object)type)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 添加音乐节拍计数失败, 音乐类型计数器不存在", new ReadOnlySpan<(string, object)>(("EMusicEventType", (object)type)));
 			return;
 		}
 		if (MusicBeatLogOpen)
@@ -60,7 +60,7 @@ public class LevelConditionCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("MusicEventType", type);
 			buffer[1] = ("BeatCount", value + 1);
-			instance.Info((ELogModule)120, (ELogAuthor)80, "[音乐节拍] 音乐节拍增加计数", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)123, (ELogAuthor)80, "[音乐节拍] 音乐节拍增加计数", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		MusicBeatCounterMap[type] = value + 1;
 	}
@@ -388,11 +388,20 @@ public class LevelConditionCenter : Singleton
 		SetupCondition(ELevelGeneralCondition.OnRollBlockDifficultyChanged.ToEnumString(), new LevelConditionOnRollBlockDifficultyChanged(), new EEventName[1] { EEventName.OnRollBlockDifficultyChanged });
 		SetupCondition(ELevelGeneralCondition.CheckDungeonTypes.ToEnumString(), new LevelConditionCheckDungeonTypes(), new EEventName[1] { EEventName.WorldDone });
 		SetupCondition(ELevelGeneralCondition.OnEnterWheelTowerEndlessMode.ToEnumString(), new LevelConditionAlwaysTrue(), new EEventName[1] { EEventName.OnEnterWheelTowerEndlessMode });
+		SetupCondition(ELevelGeneralCondition.CheckWheelTowerEndlessMode.ToEnumString(), new LevelConditionCheckWheelTowerEndlessMode());
 		SetupCondition(ELevelGeneralCondition.OnGuideTriggerEvent.ToEnumString(), new LevelConditionOnGuideTriggerEvent(), new EEventName[2]
 		{
 			EEventName.OnGuideTriggerEvent,
 			EEventName.OnGuideTriggerResetEvent
 		});
+		SetupCondition(ELevelGeneralCondition.CheckCommonHeadStateDefenseRefreshOutsideInstance.ToEnumString(), new LevelConditionCheckCommonHeadStateDefenseRefreshOutsideInstance(), new EEventName[1] { EEventName.CommonHeadStateDefenseRefresh });
+		SetupCondition(ELevelGeneralCondition.OnDiceGameRollSettled.ToEnumString(), new LevelConditionOnDiceGameRollSettled(), new EEventName[1] { EEventName.OnDiceGameRollSettled });
+		SetupCondition(ELevelGeneralCondition.OnDiceGameRoundIntroFinished.ToEnumString(), new LevelConditionOnDiceGameRoundIntroFinished(), new EEventName[1] { EEventName.OnDiceGameRoundIntroFinished });
+		SetupCondition(ELevelGeneralCondition.CheckDiceGameLevelPassed.ToEnumString(), new LevelConditionCheckDiceGameLevelPassed());
+		SetupCondition(ELevelGeneralCondition.CheckDiceGameNpcSparringUnlocked.ToEnumString(), new LevelConditionCheckDiceGameNpcSparringUnlocked());
+		SetupCondition(ELevelGeneralCondition.CheckInDiceGameLevel.ToEnumString(), new LevelConditionCheckInDiceGameLevel());
+		SetupCondition(ELevelGeneralCondition.CheckDiceGameCoreBadgeEquipped.ToEnumString(), new LevelConditionCheckDiceGameCoreBadgeEquipped());
+		SetupCondition(ELevelGeneralCondition.CheckRedNameBossCanChallenge.ToEnumString(), new LevelConditionCheckRedNameBossCanChallenge());
 		SetupCondition(ELevelGeneralCondition.CheckUiItemShow.ToEnumString(), new LevelConditionCheckUiItemShow());
 		SetupCondition(ELevelGeneralCondition.CheckExploreSkillFlag.ToEnumString(), new LevelConditionCheckExploreSkillFlag());
 		SetupCondition(ELevelGeneralCondition.CheckGuessJokerRound.ToEnumString(), new LevelConditionCheckGuessJokerRound());
@@ -406,6 +415,7 @@ public class LevelConditionCenter : Singleton
 		SetupCondition(ELevelGeneralCondition.CheckPinballLevelPass.ToEnumString(), new LevelConditionCheckPinballPass());
 		SetupCondition(ELevelGeneralCondition.CheckPinballWeaponCount.ToEnumString(), new LevelConditionCheckPinballWeaponCount());
 		SetupCondition(ELevelGeneralCondition.CheckPopIsTargetOrEmpty.ToEnumString(), new LevelConditionCheckPopIsTargetOrEmpty());
+		SetupCondition(ELevelGeneralCondition.CheckFunctionItemInCurrentPage.ToEnumString(), new LevelConditionCheckFunctionItemInCurrentPage());
 		SetupCondition(ELevelGeneralCondition.CheckKurotatoLevelWave.ToEnumString(), new LevelConditionCheckKurotatoLevelWave());
 		SetupCondition(ELevelGeneralCondition.CheckKurotatoLevelFinished.ToEnumString(), new LevelConditionCheckKurotatoLevelFinished());
 		SetupCondition(ELevelGeneralCondition.OnNormalTopViewChange.ToEnumString(), new LevelConditionOnNormalTopViewChange(), new EEventName[1] { EEventName.OnNormalTopViewChange });
@@ -441,50 +451,58 @@ public class LevelConditionCenter : Singleton
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)0), new LevelConditionCompareVar());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)59), new LevelConditionCheckEntityLocked());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)5), new LevelConditionCompareNpcPerformState());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)65), new LevelConditionCheckTeleControlState());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)63), new LevelConditionCheckEntityHasSceneItemAttributeTag());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)112), new LevelConditionCheckPlayerEnterClientTriggerDir());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)68), new LevelConditionCheckIsUsingVehicle());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)71), new LevelConditionCheckAnimalParts());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)75), new LevelConditionCompareFishingBoatState());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)70), new LevelConditionCheckEntityGravityDirection());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)88), new LevelConditionCheckDungeonHasSaveConfig());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)66), new LevelConditionCheckTeleControlState());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)64), new LevelConditionCheckEntityHasSceneItemAttributeTag());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)113), new LevelConditionCheckPlayerEnterClientTriggerDir());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)69), new LevelConditionCheckIsUsingVehicle());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)72), new LevelConditionCheckAnimalParts());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)76), new LevelConditionCompareFishingBoatState());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)71), new LevelConditionCheckEntityGravityDirection());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)89), new LevelConditionCheckDungeonHasSaveConfig());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)49), new LevelConditionCheckEntitiesExist());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)86), new LevelConditionCheckGramophonePlayingMusic());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)87), new LevelConditionCheckEntityReward());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)96), new LevelConditionCheckTrackQuest());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)91), new LevelConditionCheckMoraleLevelRange());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)95), new LevelConditionCheckIsCharacterHoldingHands());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)100), new LevelConditionCheckCameraParam());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)87), new LevelConditionCheckGramophonePlayingMusic());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)88), new LevelConditionCheckEntityReward());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)97), new LevelConditionCheckTrackQuest());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)92), new LevelConditionCheckMoraleLevelRange());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)96), new LevelConditionCheckIsCharacterHoldingHands());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)101), new LevelConditionCheckCameraParam());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)37), new LevelConditionCheckPlayerUseSkill());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)42), new LevelConditionCheckGamePlayTag());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)101), new LevelConditionCheckAvailableSunSpiritCount());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)113), new LevelConditionCheckPlayerRelativeAngle());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)119), new LevelConditionCheckTrafficBlocked());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)118), new LevelConditionCheckPlayerInDeadEyeProcess());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)120), new LevelConditionCheckPlayerRelativeDistance());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)121), new LevelConditionCheckDrinksPreferenceLevel());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)122), new LevelConditionCheckIsInMotorcycleAutoPilot());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)78), new LevelConditionCheckPreloadComplete());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)102), new LevelConditionCheckAvailableSunSpiritCount());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)114), new LevelConditionCheckPlayerRelativeAngle());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)120), new LevelConditionCheckTrafficBlocked());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)119), new LevelConditionCheckPlayerInDeadEyeProcess());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)121), new LevelConditionCheckPlayerRelativeDistance());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)122), new LevelConditionCheckDrinksPreferenceLevel());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)123), new LevelConditionCheckIsInMotorcycleAutoPilot());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)29), new LevelConditionCheckHasFollowShooter());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)27), new LevelConditionCheckPlayerGender());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)126), new LevelConditionCheckDollGrabShowcaseItemComboAchieved());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)127), new LevelConditionCheckDollGrabShowcaseItemComboAchieved());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)154), new LevelConditionCompareSeasonAndWeather());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)157), new LevelConditionCheckDiceGameChallengeState());
 		SetupCodeCondition(ECodeCondition.CheckCharacterTag, new LevelConditionCheckCharacterTag());
 		SetupCodeCondition(ECodeCondition.CheckEntityTag, new LevelConditionCheckEntityCommonTag());
 		SetupCodeCondition(ECodeCondition.CheckFanIsNotRotating, new LevelConditionCheckFanIsNotRotating());
 		SetupCodeCondition(ECodeCondition.CheckCodeGroup, new LevelCodeConditionCheckGroup());
 		SetupCodeCondition(ECodeCondition.CheckGravityFlipEntityDirectionSameAsPlayer, new LevelConditionCheckGravityFlipEntityDirectionSameAsPlayer());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)85), new LevelConditionCheckClientEvent());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)134), new LevelConditionCheckIsInDragActorPlay());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)86), new LevelConditionCheckClientEvent());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)135), new LevelConditionCheckIsInDragActorPlay());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)139), new LevelConditionCheckIsInRideFlyingCarGameplay());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)53), new LevelConditionCheckSceneItemDirection());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)4), new LevelConditionCompareEntityState());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)9), new LevelConditionCompareEntityState());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)98), new LevelConditionCheckMusicBeatsEvent());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)99), new LevelConditionCheckMusicBeatsEvent());
 		SetupCondition(EConditionExtensions.ToEnumString((ECondition)30), new LevelConditionCheckFollowShooterActive());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)124), new LevelConditionCheckEntitySelfDirection());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)138), new LevelConditionCheckEntityPerformanceType());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)135), new LevelConditionCheckDollGrabMachineGameplay());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)148), new LevelConditionCheckElementalWaterBoxStagnationSeq());
-		SetupCondition(EConditionExtensions.ToEnumString((ECondition)141), new LevelConditionCheckIsTargetHoldElementalBox());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)125), new LevelConditionCheckEntitySelfDirection());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)141), new LevelConditionCheckEntityPerformanceType());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)136), new LevelConditionCheckDollGrabMachineGameplay());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)137), new LevelConditionCheckIsInDartGameplay());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)159), new LevelConditionCheckIsInFrequencyManifest());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)151), new LevelConditionCheckElementalWaterBoxStagnationSeq());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)152), new LevelConditionCheckMechState());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)144), new LevelConditionCheckIsTargetHoldElementalBox());
+		SetupCondition(EConditionExtensions.ToEnumString((ECondition)153), new LevelConditionCheckExploreSkillState());
 		SetupCondition(ELevelGeneralCondition.CheckTrialRole.ToEnumString(), new LevelConditionCheckTrialRole(), new EEventName[1] { EEventName.OnRoleTrialStateChanged });
 		SetupCondition(ELevelGeneralCondition.CheckInteractiveItemsFunctionEnable.ToEnumString(), new LevelConditionCheckInteractiveItemsFunctionEnable(), new EEventName[1] { EEventName.OnInteractiveItemsFunctionEnableChanged });
 		SetupCondition(ELevelGeneralCondition.CheckPhantomTeam.ToEnumString(), new LevelConditionCheckPhantomTeam(), new EEventName[1] { EEventName.OnUpdateTeamGroupType });
@@ -506,6 +524,8 @@ public class LevelConditionCenter : Singleton
 			EEventName.CharOnPositionSubStateChanged
 		});
 		SetupCondition(ELevelGeneralCondition.CheckPlayerInOpenArea.ToEnumString(), new LevelConditionCheckPlayerInOpenArea());
+		SetupCondition(ELevelGeneralCondition.CheckIsOnMecha.ToEnumString(), new LevelConditionCheckIsOnMecha());
+		SetupCondition(ELevelGeneralCondition.CheckCanUseMechaSkill.ToEnumString(), new LevelConditionCheckCanUseMechaSkill());
 	}
 
 	private void SetupCondition(string type, LevelConditionBase condition, EEventName[]? eventNames = null)

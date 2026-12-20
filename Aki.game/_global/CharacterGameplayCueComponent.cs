@@ -16,6 +16,8 @@ public class CharacterGameplayCueComponent : BaseGameplayCueComponent
 
 	private readonly Dictionary<int, CueEffectInfo> EffectMap = new Dictionary<int, CueEffectInfo>();
 
+	private readonly HashSet<EEffectHiddenReason> HiddenReasons = new HashSet<EEffectHiddenReason>();
+
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedEndInternal => true;
@@ -39,12 +41,12 @@ public class CharacterGameplayCueComponent : BaseGameplayCueComponent
 
 	protected override void OnEnable()
 	{
-		SetHidden(hidden: false);
+		SetHidden(hidden: false, EEffectHiddenReason.EntityDisable);
 	}
 
 	protected override void OnDisable(string reason)
 	{
-		SetHidden(hidden: true);
+		SetHidden(hidden: true, EEffectHiddenReason.EntityDisable);
 	}
 
 	protected override void OnChangeTimeDilation(float timeDilation)
@@ -85,17 +87,31 @@ public class CharacterGameplayCueComponent : BaseGameplayCueComponent
 		{
 			EffectUtil.SetEffectTimeScale(effectViewHandle, TimeScaleComponent, ((EntityComponent)this).Entity.TimeDilation, timeScaleType);
 		}
-		if (!((EntityComponent)this).Active && hideRule != ECueHideRule.NotFollowEntity)
+		if ((!((EntityComponent)this).Active || HiddenReasons.Count > 0) && hideRule != ECueHideRule.NotFollowEntity)
 		{
 			EffectSystem.Instance.SetEffectHidden(effectViewHandle, bHidden: true, "CharacterGameplayCueComponent.AddCueEffectToSet");
 		}
 	}
 
-	public void SetHidden(bool hidden)
+	public void SetHidden(bool hidden, EEffectHiddenReason reason)
 	{
+		bool flag = HiddenReasons.Count > 0;
+		if (hidden)
+		{
+			HiddenReasons.Add(reason);
+		}
+		else
+		{
+			HiddenReasons.Remove(reason);
+		}
+		bool flag2 = HiddenReasons.Count > 0;
+		if (flag == flag2)
+		{
+			return;
+		}
 		foreach (GameplayCueBase item in GetAllCurrentCueRef())
 		{
-			if (hidden)
+			if (flag2)
 			{
 				item.OnDisable();
 			}
@@ -113,7 +129,7 @@ public class CharacterGameplayCueComponent : BaseGameplayCueComponent
 			{
 				if (EffectMap[num].HideRule != ECueHideRule.NotFollowEntity)
 				{
-					EffectSystem.Instance.SetEffectHidden(num, hidden, "CharacterGameplayCueComponent.SetHidden");
+					EffectSystem.Instance.SetEffectHidden(num, flag2, "CharacterGameplayCueComponent.SetHidden");
 				}
 			}
 			else
@@ -139,6 +155,10 @@ public class CharacterGameplayCueComponent : BaseGameplayCueComponent
 			return false;
 		}
 		if (characterGameplayCueComponent.EffectMap != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)EffectMap), "EffectMap"))
+		{
+			return false;
+		}
+		if (characterGameplayCueComponent.HiddenReasons != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<EEffectHiddenReason>(HiddenReasons), "HiddenReasons"))
 		{
 			return false;
 		}

@@ -11,11 +11,11 @@ public sealed class AddPhantomEquipGroupRequest : IMessage<AddPhantomEquipGroupR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 15;
+	public const int RoleIdFieldNumber = 4;
 
 	private int roleId_;
 
-	public const int NameFieldNumber = 7;
+	public const int NameFieldNumber = 12;
 
 	private string name_ = "";
 
@@ -151,15 +151,15 @@ public sealed class AddPhantomEquipGroupRequest : IMessage<AddPhantomEquipGroupR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Name.Length != 0)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteString(Name);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(RoleId);
+		}
+		if (Name.Length != 0)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteString(Name);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AddPhantomEquipGroupRequest : IMessage<AddPhantomEquipGroupR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
-				Name = input.ReadString();
-				break;
-			case 120u:
+			case 32u:
 				RoleId = input.ReadInt32();
+				break;
+			case 98u:
+				Name = input.ReadString();
 				break;
 			}
 		}

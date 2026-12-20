@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Aki.Game.LevelGamePlay.SceneInteractHook;
 using Aki.TDConfigMgr.Action;
 using AkiClient.Game.Aki.Character.Input.Enum;
 using CSharpScript.Game.Common.Event;
@@ -12,20 +13,21 @@ using CSharpScript.Game.NewWorld.Character.Common.Component.Explore;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
+using UnrealEngine;
 
 namespace CSharpScript.Game.LevelGamePlay.OperationRestrict;
 
 public class OperationRestrictUtils : Singleton
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass20_0
+	private sealed class _003C_003Ec__DisplayClass26_0
 	{
 		public CustomPromise finishPromise;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetBattleUiVisibleAsync_003Ed__20 : IAsyncStateMachine
+	private struct _003CSetBattleUiVisibleAsync_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -37,7 +39,7 @@ public class OperationRestrictUtils : Singleton
 
 		public bool isUiFadeEffect;
 
-		private _003C_003Ec__DisplayClass20_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass26_0 _003C_003E8__1;
 
 		private int _003CrequestId_003E5__2;
 
@@ -124,7 +126,7 @@ public class OperationRestrictUtils : Singleton
 				}
 				if (_003Csequence_003E5__3.HasSequenceNameInPlaying(_003CsequenceName_003E5__4))
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass20_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass26_0();
 					_003C_003E8__1.finishPromise = new CustomPromise();
 					_003Csequence_003E5__3.AddSequenceFinishEvent(_003CsequenceName_003E5__4, OnSequenceFinished);
 					goto IL_01db;
@@ -135,7 +137,7 @@ public class OperationRestrictUtils : Singleton
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBattleUiVisibleAsync_003Ed__20>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBattleUiVisibleAsync_003Ed__26>(ref val, ref this);
 					return;
 				}
 				goto IL_02f3;
@@ -157,7 +159,7 @@ public class OperationRestrictUtils : Singleton
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBattleUiVisibleAsync_003Ed__20>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetBattleUiVisibleAsync_003Ed__26>(ref val, ref this);
 							return;
 						}
 					}
@@ -229,7 +231,7 @@ public class OperationRestrictUtils : Singleton
 			_003C_003Et__builder.SetResult();
 			void OnSequenceFinished(string _)
 			{
-				((_003C_003Ec__DisplayClass20_0)(object)this).finishPromise.SetResult();
+				((_003C_003Ec__DisplayClass26_0)(object)this).finishPromise.SetResult();
 			}
 		}
 
@@ -252,11 +254,12 @@ public class OperationRestrictUtils : Singleton
 		}
 	}
 
-	private readonly EBattleUiChild[] SkillButtonUiChildTypeList = new EBattleUiChild[3]
+	private readonly EBattleUiChild[] SkillButtonUiChildTypeList = new EBattleUiChild[4]
 	{
 		EBattleUiChild.SkillButton,
 		EBattleUiChild.GamepadSkillButton,
-		EBattleUiChild.MotorcycleMobileSkillButton
+		EBattleUiChild.MotorcycleMobileSkillButton,
+		EBattleUiChild.MechaMobileSkillButton
 	};
 
 	private EBattleUiChild[]? BattleUiChildrenControlledByUiOptionCache;
@@ -266,6 +269,10 @@ public class OperationRestrictUtils : Singleton
 	private bool? PendingBattleUiVisible;
 
 	private UiBehaviorLevelSequence? FadeHiddenBattleViewSequence;
+
+	private EntityHandle? PlayerAiControlledEntity;
+
+	private int PlayerAiControlId;
 
 	private readonly ISkillOptionToInputAction[] SkillOptionToInputAction = new ISkillOptionToInputAction[12]
 	{
@@ -333,6 +340,20 @@ public class OperationRestrictUtils : Singleton
 
 	private static OperationRestrictUtils? _instance;
 
+	public bool IsPlayerAiControlled
+	{
+		get
+		{
+			EntityHandle? playerAiControlledEntity = PlayerAiControlledEntity;
+			if (playerAiControlledEntity == null || !playerAiControlledEntity.Valid || PlayerAiControlId == 0)
+			{
+				return false;
+			}
+			WorldEntity? entity = PlayerAiControlledEntity.Entity;
+			return ((entity != null) ? ((Entity)entity).GetComponent<CharacterAiComponent>() : null)?.PlayerBehaviorTreeControlId == PlayerAiControlId;
+		}
+	}
+
 	private EBattleUiChild[] BattleUiChildrenControlledByUiOption
 	{
 		get
@@ -343,9 +364,9 @@ public class OperationRestrictUtils : Singleton
 			}
 			BattleUiChildrenControlledByUiOptionCache = new List<EBattleUiChild>().ToArray();
 			List<EBattleUiChild> list = new List<EBattleUiChild>();
-			for (int i = 0; i < 46; i++)
+			for (int i = 0; i < 48; i++)
 			{
-				if (i != 12 && i != 18 && i != 19 && i != 9 && i != 10 && i != 39 && i != 40 && i != 20 && i != 21)
+				if (i != 12 && i != 18 && i != 19 && i != 9 && i != 10 && i != 39 && i != 40 && i != 20 && i != 21 && i != 47)
 				{
 					list.Add((EBattleUiChild)i);
 				}
@@ -391,6 +412,7 @@ public class OperationRestrictUtils : Singleton
 
 	public void SetOperationRestrictEnableAll()
 	{
+		RestorePlayerAiControl();
 		SetInputUnlock();
 		ClearInputLimitView();
 		SetBattleUiEnableAll(bLockInput: false);
@@ -436,6 +458,9 @@ public class OperationRestrictUtils : Singleton
 
 	public void SetOperationRestrictByDisableSectionalOption(IDisableModulePlayerOperation option)
 	{
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Invalid comparison between Unknown and I4
 		SetInputEnableAll();
 		SetBattleUiEnableAll(bLockInput: false);
 		ClearInputLimitView();
@@ -447,6 +472,92 @@ public class OperationRestrictUtils : Singleton
 		SetSkillRestrictBySkillOption(option.SkillOption);
 		InputDistributeController.Instance.RefreshInputTag();
 		LevelGamePlayModel.Instance.LevelRestrictOperationBlockAll = false;
+		IPlayerAiControlBase playerAiOption = option.PlayerAiOption;
+		IEnablePlayerAiControl val = (IEnablePlayerAiControl)(object)((playerAiOption is IEnablePlayerAiControl) ? playerAiOption : null);
+		if (val != null && (int)((IPlayerAiControlBase)val).Type == 0)
+		{
+			SetPlayerAiControl(val);
+			return;
+		}
+		IPlayerAiControlBase playerAiOption2 = option.PlayerAiOption;
+		if (playerAiOption2 != null && (int)playerAiOption2.Type == 1)
+		{
+			RestorePlayerAiControl();
+		}
+	}
+
+	private void SetPlayerAiControl(IEnablePlayerAiControl option)
+	{
+		RawAiBehaviorTreeConfigData aiBehaviorTreeData = AiBehaviorTreeConfig.Instance.GetAiBehaviorTreeData(option.BehaviorTree);
+		if (aiBehaviorTreeData == null || aiBehaviorTreeData.BtType != "Player" || string.IsNullOrWhiteSpace(aiBehaviorTreeData.BtPath))
+		{
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "玩家AI接管行为树配置无效，必须使用玩家类型行为树", new ReadOnlySpan<(string, object)>(("BehaviorTreeId", (object)option.BehaviorTree)));
+			return;
+		}
+		TsBaseCharacter? baseCharacter = Global.BaseCharacter;
+		object obj;
+		if (baseCharacter == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
+			obj = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity : null);
+		}
+		Entity val = (Entity)obj;
+		EntityHandle entityHandle = ((val != null) ? CreatureModel.Instance.GetEntityById(((ObjectBase)val).Id) : null);
+		UBehaviorTree val2 = ResourceSystem.Instance.Load<UBehaviorTree>(aiBehaviorTreeData.BtPath, "js_undefined");
+		if (entityHandle == null || !entityHandle.Valid || val2 == null || !((UnrealObject)val2).IsValid())
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("BehaviorTreeId", option.BehaviorTree);
+			buffer[1] = ("Path", aiBehaviorTreeData.BtPath);
+			instance.Error((ELogModule)122, (ELogAuthor)40, "玩家AI接管资源或当前角色无效", (ReadOnlySpan<(string, object)>)buffer);
+			return;
+		}
+		if (IsPlayerAiControlled && PlayerAiControlledEntity.Id != entityHandle.Id)
+		{
+			if (!CharacterUtils.StopPlayerBehaviorTreeControl(PlayerAiControlledEntity, restorePlayerControl: false))
+			{
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "替换玩家AI接管时释放旧角色失败", new ReadOnlySpan<(string, object)>(("Entity", (object)PlayerAiControlledEntity)));
+				return;
+			}
+			PlayerAiControlledEntity = null;
+			PlayerAiControlId = 0;
+		}
+		if (!CharacterUtils.SetEntityPossessedByAi(entityHandle, "PlayerBehaviorTree", val2))
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("BehaviorTreeId", option.BehaviorTree);
+			buffer2[1] = ("Path", aiBehaviorTreeData.BtPath);
+			instance2.Error((ELogModule)122, (ELogAuthor)40, "玩家AI接管失败", (ReadOnlySpan<(string, object)>)buffer2);
+		}
+		else
+		{
+			PlayerAiControlledEntity = entityHandle;
+			PlayerAiControlId = ((Entity)entityHandle.Entity).GetComponent<CharacterAiComponent>().PlayerBehaviorTreeControlId;
+		}
+	}
+
+	private bool RestorePlayerAiControl()
+	{
+		if (!IsPlayerAiControlled)
+		{
+			PlayerAiControlledEntity = null;
+			PlayerAiControlId = 0;
+			return true;
+		}
+		if (!CharacterUtils.StopPlayerBehaviorTreeControl(PlayerAiControlledEntity))
+		{
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "恢复操作限制持有的玩家AI接管失败", new ReadOnlySpan<(string, object)>(("Entity", (object)PlayerAiControlledEntity)));
+			return false;
+		}
+		PlayerAiControlledEntity = null;
+		PlayerAiControlId = 0;
+		return true;
 	}
 
 	public void SetInputUnlock()
@@ -567,19 +678,19 @@ public class OperationRestrictUtils : Singleton
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSetBattleUiVisibleAsync_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CSetBattleUiVisibleAsync_003Ed__26))]
 	private UniTask SetBattleUiVisibleAsync(bool visible, bool isUiFadeEffect = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetBattleUiVisibleAsync_003Ed__20 obj = default;
+		_003CSetBattleUiVisibleAsync_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.visible = visible;
 		obj.isUiFadeEffect = isUiFadeEffect;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetBattleUiVisibleAsync_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetBattleUiVisibleAsync_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -856,9 +967,11 @@ public class OperationRestrictUtils : Singleton
 		InputController.Instance.SetMoveControlEnabled(bFront: false, bBack: false, bLeft: false, bRight: false);
 	}
 
-	public void SetSwitchTeamRoleRestrict(bool enable)
+	public void SetSwitchTeamRoleRestrict(bool enable, ETeamDisplayModeInSkillOp teamDisplayMode = (ETeamDisplayModeInSkillOp)0)
 	{
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		SetPlayerRestrictTag(GameplayTagDefine.EGameplayTagId["角色.Common.BUFF通用标识.不能切人"], enable);
+		BattleUiModel.Instance.FormationData.TeamDisplayMode = teamDisplayMode;
 	}
 
 	public void SetMoveRestrictByDisableMoveOption(IDisableMoveOperation moveOption)
@@ -883,7 +996,7 @@ public class OperationRestrictUtils : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PlayerId", playerId);
 			buffer[1] = ("TagName", GameplayTagUtils.GetNameByTagId(tagId));
-			instance.Error((ELogModule)119, (ELogAuthor)40, "[OperationRestrictUtils.SetPlayerRestrictTag] 找不到当前玩家", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)40, "[OperationRestrictUtils.SetPlayerRestrictTag] 找不到当前玩家", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (enable)
 		{
@@ -1011,9 +1124,11 @@ public class OperationRestrictUtils : Singleton
 		LevelFuncFlagModel.Instance.SetFuncFlagEnable(ELevelFuncFlagId.ExploreSkillRoulette, enable: true);
 		CharacterExploreModel.Instance.MotorcycleHookDetectRestriction.SetDisabled(disabled: false, "SetSkillEnableAll");
 		CharacterExploreModel.Instance.MotorcycleHookDetectRestriction.ClearSkillIdRestrictions("SetSkillEnableAll");
+		MechaHookDetectRestriction.Instance.SetDisabled(disabled: false, "SetSkillEnableAll");
+		MechaHookDetectRestriction.Instance.ClearInteractTypeRestrictions("SetSkillEnableAll");
 		ExploreSkillFlagModel.Instance.EnableAllExploreSkillFlag();
 		LevelFuncFlagModel.Instance.SetFuncFlagEnable(ELevelFuncFlagId.TempTeleporterPlacement, enable: true);
-		SetSwitchTeamRoleRestrict(enable: false);
+		SetSwitchTeamRoleRestrict(enable: false, (ETeamDisplayModeInSkillOp)0);
 		SetBattleUiRestrictByUiChildType(SkillButtonUiChildTypeList, null);
 		BattleInputModel.Instance.SetAllInputEnable(enable: true, EBattleInputReason.LevelEvent);
 	}
@@ -1023,6 +1138,7 @@ public class OperationRestrictUtils : Singleton
 		SetInputRestrictByTag("FightInputRoot.FightInput.ActionInput", enable: false);
 		LevelFuncFlagModel.Instance.SetFuncFlagEnable(ELevelFuncFlagId.ExploreSkillRoulette, enable: false);
 		CharacterExploreModel.Instance.MotorcycleHookDetectRestriction.SetDisabled(disabled: true, "SetSkillDisableAll");
+		MechaHookDetectRestriction.Instance.SetDisabled(disabled: true, "SetSkillDisableAll");
 		ExploreSkillFlagModel.Instance.DisableAllExploreSkillFlag();
 		LevelFuncFlagModel.Instance.SetFuncFlagEnable(ELevelFuncFlagId.TempTeleporterPlacement, enable: false);
 		SetBattleUiRestrictByUiChildType(null, SkillButtonUiChildTypeList);
@@ -1031,14 +1147,15 @@ public class OperationRestrictUtils : Singleton
 
 	public void SetSkillRestrictByDisableSkillOption(IDisableSkillOperation skillOption)
 	{
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Invalid comparison between Unknown and I4
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Invalid comparison between Unknown and I4
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
 		SetInputRestrictByTag("FightInputRoot.FightInput.ActionInput", enable: false);
 		LevelFuncFlagModel.Instance.SetFuncFlagEnable(ELevelFuncFlagId.ExploreSkillRoulette, skillOption.DisableSkillWheel != true);
 		CharacterExploreModel.Instance.MotorcycleHookDetectRestriction.SetDisabled(disabled: true, "SetSkillDisableAll");
+		MechaHookDetectRestriction.Instance.SetDisabled(disabled: true, "SetSkillDisableAll");
 		ExploreSkillFlagModel.Instance.DisableAllExploreSkillFlag();
 		LevelFuncFlagModel.Instance.SetFuncFlagEnable(ELevelFuncFlagId.TempTeleporterPlacement, enable: false);
 		if ((int)skillOption.DisplayMode.GetValueOrDefault() == 1)
@@ -1058,42 +1175,47 @@ public class OperationRestrictUtils : Singleton
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[OperationRestrictUtils.SetSkillRestrictByDisableSkillOption] 配置出错", new ReadOnlySpan<(string, object)>(("SkillOption", (object)skillOption)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[OperationRestrictUtils.SetSkillRestrictByDisableSkillOption] 配置出错", new ReadOnlySpan<(string, object)>(("SkillOption", (object)skillOption)));
 		}
 	}
 
 	public void SetSkillRestrictByDisableSectionalSkillOption(IDisableSectionalSkillOperation skillOption)
 	{
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Expected I4, but got Unknown
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Expected I4, but got Unknown
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d2: Expected Obj, but got Unknown
-		//IL_023b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0241: Invalid comparison between Unknown and I4
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Expected I4, but got Unknown
+		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Expected I4, but got Unknown
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0210: Expected Obj, but got Unknown
+		//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027f: Invalid comparison between Unknown and I4
 		LevelFuncFlagModel.Instance.SetFuncFlagEnable(ELevelFuncFlagId.ExploreSkillRoulette, skillOption.DisableSkillWheel != true);
 		IDisableExploreSkill disableExploreSkill = skillOption.DisableExploreSkill;
 		List<EExploreSkillType> list = ((disableExploreSkill != null) ? disableExploreSkill.ExploreSkillList : null);
 		IDisableExploreSkill disableExploreSkill2 = skillOption.DisableExploreSkill;
 		bool valueOrDefault = ((disableExploreSkill2 != null) ? disableExploreSkill2.IsComplementary : ((bool?)null)) == true;
 		MotorcycleHookDetectRestriction motorcycleHookDetectRestriction = CharacterExploreModel.Instance.MotorcycleHookDetectRestriction;
+		MechaHookDetectRestriction instance = MechaHookDetectRestriction.Instance;
 		string reason = "SetSkillRestrictByDisableSectionalSkillOption";
 		motorcycleHookDetectRestriction.SetDisabled(disabled: false, reason);
+		instance.SetDisabled(disabled: false, reason);
 		EExploreSkillType[] levelOperationRestrictExploreSkillTypes = ExploreSkillFlagDefine.levelOperationRestrictExploreSkillTypes;
 		foreach (EExploreSkillType val in levelOperationRestrictExploreSkillTypes)
 		{
@@ -1103,6 +1225,10 @@ public class OperationRestrictUtils : Singleton
 			{
 				motorcycleHookDetectRestriction.SetDisabledBySkillId((int)val, !flag2, reason);
 			}
+			else if (instance.CanHandleExploreSkillType(val))
+			{
+				instance.SetDisabledByExploreSkillType(val, !flag2, reason);
+			}
 			else
 			{
 				ExploreSkillFlagModel.Instance.SetExploreSkillFlagEnable(val, flag2);
@@ -1111,7 +1237,7 @@ public class OperationRestrictUtils : Singleton
 		bool flag3 = list?.Contains((EExploreSkillType)210015) ?? false;
 		bool enable = (valueOrDefault ? flag3 : (!flag3));
 		LevelFuncFlagModel.Instance.SetFuncFlagEnable(ELevelFuncFlagId.TempTeleporterPlacement, enable);
-		SetSwitchTeamRoleRestrict(skillOption.DisableSwitchRole == true);
+		SetSwitchTeamRoleRestrict(skillOption.DisableSwitchRole == true, skillOption.TeamDisplayMode.GetValueOrDefault());
 		HashSet<int> hashSet = new HashSet<int>();
 		IDisableBattleSkillOptions disableBattleSkill = skillOption.DisableBattleSkill;
 		if (disableBattleSkill != null && disableBattleSkill.IsDisableCharacterSkill == true)
@@ -1155,7 +1281,7 @@ public class OperationRestrictUtils : Singleton
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[OperationRestrictUtils.SetSkillRestrictByDisableSectionalSkillOption] 配置出错", new ReadOnlySpan<(string, object)>(("SkillOption", (object)skillOption)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[OperationRestrictUtils.SetSkillRestrictByDisableSectionalSkillOption] 配置出错", new ReadOnlySpan<(string, object)>(("SkillOption", (object)skillOption)));
 		}
 	}
 

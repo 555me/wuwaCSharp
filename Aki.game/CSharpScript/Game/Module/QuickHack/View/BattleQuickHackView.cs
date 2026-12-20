@@ -4,6 +4,8 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.ComboTimeline;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -90,7 +92,7 @@ public class BattleQuickHackView : QuickHackViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__10 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__11 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -141,7 +143,7 @@ public class BattleQuickHackView : QuickHackViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__10>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__11>(ref val, ref this);
 						return;
 					}
 				}
@@ -159,7 +161,7 @@ public class BattleQuickHackView : QuickHackViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__10>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__11>(ref val, ref this);
 					return;
 				}
 				goto IL_00e9;
@@ -198,6 +200,8 @@ public class BattleQuickHackView : QuickHackViewBase
 	private BattleQuickHackLongPressItem? UseSkillLongPressItem;
 
 	private bool HasLockOnTarget;
+
+	private bool IsUseSkillPressed;
 
 	private TimerHandle? UseSkillLongPressTimer;
 
@@ -323,14 +327,17 @@ public class BattleQuickHackView : QuickHackViewBase
 	{
 		if (enable)
 		{
+			EventSystem.Instance.Add<string, bool>(EEventName.OnComboTimelineReplayInput, OnReplayInput);
 			UUIButtonComponent? button = GetButton(17);
-			button.OnPointDownCallBack.Bind((Action)UseSkillPress);
-			button.OnPointUpCallBack.Bind((Action)UseSkillRelease);
-			button.OnPointCancelCallBack.Bind((Action)UseSkillRelease);
+			button.OnPointDownCallBack.Bind((Action)OnUseSkillButtonPress);
+			button.OnPointUpCallBack.Bind((Action)OnUseSkillButtonRelease);
+			button.OnPointCancelCallBack.Bind((Action)OnUseSkillButtonRelease);
 			InputDistributeController.Instance.BindAxis("WheelAxis", OnInputWheelAxis);
 		}
 		else
 		{
+			EventSystem.Instance.Remove(EEventName.OnComboTimelineReplayInput, (Delegate)new Action<string, bool>(OnReplayInput));
+			UseSkillRelease();
 			UUIButtonComponent? button2 = GetButton(17);
 			((FScriptDelegate)button2.OnPointDownCallBack).Unbind();
 			((FScriptDelegate)button2.OnPointUpCallBack).Unbind();
@@ -339,17 +346,17 @@ public class BattleQuickHackView : QuickHackViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__10))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__11))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__10 obj = default;
+		_003COnBeforeStartAsync_003Ed__11 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__10>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__11>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -421,9 +428,30 @@ public class BattleQuickHackView : QuickHackViewBase
 		return flag;
 	}
 
+	protected override bool CanRespondToPlayerInput()
+	{
+		return !ComboTimelineReplayController.IsReplaying;
+	}
+
+	private void OnUseSkillButtonPress()
+	{
+		if (CanRespondToPlayerInput())
+		{
+			UseSkillPress();
+		}
+	}
+
+	private void OnUseSkillButtonRelease()
+	{
+		if (CanRespondToPlayerInput())
+		{
+			UseSkillRelease();
+		}
+	}
+
 	private void OnInputWheelAxis(string name, float value, InputIdentification inputIdentification)
 	{
-		if (value != 0f)
+		if (CanRespondToPlayerInput() && value != 0f)
 		{
 			AudioSystem.Instance.PostEvent("play_role_lucy_bat_burst01_qh_select");
 			QuickHackController.Instance.SelectNextSkill(value < 0f, checkSkillCanUse: false);
@@ -442,6 +470,12 @@ public class BattleQuickHackView : QuickHackViewBase
 
 	private void UseSkillPress()
 	{
+		QuickHackModel instance = QuickHackModel.Instance;
+		if (IsUseSkillPressed || !instance.IsQuickHacking || instance.IsInteractFinish)
+		{
+			return;
+		}
+		IsUseSkillPressed = true;
 		if (!QuickHackController.Instance.CheckRamEnoughUseAnySkill())
 		{
 			QuickHackController.Instance.InteractFinish();
@@ -456,10 +490,10 @@ public class BattleQuickHackView : QuickHackViewBase
 
 	private void UseSkillLongPress()
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Expected Obj, but got Unknown
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Expected Obj, but got Unknown
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Expected Obj, but got Unknown
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Expected Obj, but got Unknown
 		UseSkillLongPressItem?.StopLongPress();
 		TimerHandle? useSkillLongPressTimer = UseSkillLongPressTimer;
 		if (useSkillLongPressTimer != null)
@@ -467,6 +501,11 @@ public class BattleQuickHackView : QuickHackViewBase
 			useSkillLongPressTimer.Remove();
 		}
 		UseSkillLongPressTimer = null;
+		QuickHackModel instance = QuickHackModel.Instance;
+		if (!IsUseSkillPressed || !instance.IsQuickHacking || instance.IsInteractFinish)
+		{
+			return;
+		}
 		if (HasLockOnTarget)
 		{
 			if (AutoUseSkillLongPressTime <= 0)
@@ -512,6 +551,7 @@ public class BattleQuickHackView : QuickHackViewBase
 
 	private void UseSkillRelease()
 	{
+		IsUseSkillPressed = false;
 		UseSkillLongPressItem?.StopLongPress();
 		TimerHandle? useSkillLongPressTimer = UseSkillLongPressTimer;
 		if (useSkillLongPressTimer != null)
@@ -519,5 +559,20 @@ public class BattleQuickHackView : QuickHackViewBase
 			useSkillLongPressTimer.Remove();
 		}
 		UseSkillLongPressTimer = null;
+	}
+
+	private void OnReplayInput(string actionName, bool isPressed)
+	{
+		if (!(actionName != "攻击"))
+		{
+			if (isPressed)
+			{
+				UseSkillPress();
+			}
+			else
+			{
+				UseSkillRelease();
+			}
+		}
 	}
 }

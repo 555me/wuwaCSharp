@@ -15,7 +15,6 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using Google.Protobuf;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class PotatoSubController : KscSubControllerBase
 {
@@ -302,7 +301,7 @@ public class PotatoSubController : KscSubControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)290, (ELogAuthor)21, "加载子弹DT失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)293, (ELogAuthor)21, "加载子弹DT失败", default(ReadOnlySpan<(string, object)>));
 		}
 		UBulletWorld kuroBulletWorld2 = BulletModel.Instance.GetKuroBulletWorld();
 		if (kuroBulletWorld2 != null && val3 != null)
@@ -512,7 +511,7 @@ public class PotatoSubController : KscSubControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("creatureDataId", context.CreatureDataId);
 				buffer[1] = ("reasonName", context.ReasonName);
-				instance.Error((ELogModule)280, (ELogAuthor)21, "移除Potato实体失败: 未处理移除原因", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)283, (ELogAuthor)21, "移除Potato实体失败: 未处理移除原因", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			KurotatoDropAbsorbedCtxPb kurotatoDropAbsorbedCtxPb = KurotatoDropAbsorbedCtxPb.Create();
@@ -727,7 +726,7 @@ public class PotatoSubController : KscSubControllerBase
 		string text = string.Join("\n", list);
 		if (UKuroStaticLibrary.IsEditor((UObject)(object)GlobalData.World))
 		{
-			UWorld world = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World);
+			UWorld world = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World);
 			if (world != null)
 			{
 				UKismetSystemLibrary.PrintString((UObject)(object)world, text, true, false, (Nullable)new FLinearColor(0f, 0.66f, 1f, 1f), 10f);
@@ -988,7 +987,7 @@ public class PotatoSubController : KscSubControllerBase
 		{
 			val2.EntityDealDamages.Add(item2.Key, item2.Value);
 		}
-		Net.Instance.Send((EPushMessageId)23335, (IMessage)(object)val2);
+		Net.Instance.Send((EPushMessageId)29411, (IMessage)(object)val2);
 	}
 
 	private void SyncGoldGrowth()

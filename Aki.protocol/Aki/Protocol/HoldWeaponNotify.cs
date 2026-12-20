@@ -11,11 +11,11 @@ public sealed class HoldWeaponNotify : IMessage<HoldWeaponNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 2;
 
 	private long entityId_;
 
-	public const int WeaponConfIdFieldNumber = 3;
+	public const int WeaponConfIdFieldNumber = 8;
 
 	private int weaponConfId_;
 
@@ -151,15 +151,15 @@ public sealed class HoldWeaponNotify : IMessage<HoldWeaponNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (WeaponConfId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(WeaponConfId);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(EntityId);
+		}
+		if (WeaponConfId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(WeaponConfId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HoldWeaponNotify : IMessage<HoldWeaponNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				WeaponConfId = input.ReadInt32();
-				break;
-			case 40u:
+			case 16u:
 				EntityId = input.ReadInt64();
+				break;
+			case 64u:
+				WeaponConfId = input.ReadInt32();
 				break;
 			}
 		}

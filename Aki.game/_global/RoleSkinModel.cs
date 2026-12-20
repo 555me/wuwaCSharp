@@ -88,7 +88,7 @@ public class RoleSkinModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("itemId", itemId);
 			buffer[1] = ("itemType", itemDataTypeByConfigId);
-			instance.Error((ELogModule)250, (ELogAuthor)59, "无效的皮肤道具id", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)253, (ELogAuthor)59, "无效的皮肤道具id", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		RoleSkinData roleSkinData = new RoleSkinData(itemId);

@@ -85,7 +85,7 @@ public class RecallQuestModel : ModelBase
 				}
 				curTrackedQuest.SetTrack(value: false);
 			}
-			Log.Instance.Info((ELogModule)106, (ELogAuthor)28, "缓存当前回顾跟踪任务Id", new ReadOnlySpan<(string, object)>(("CurrentRecallTrackQuestId", (object)CurrentRecallTrackQuestId)));
+			Log.Instance.Info((ELogModule)108, (ELogAuthor)28, "缓存当前回顾跟踪任务Id", new ReadOnlySpan<(string, object)>(("CurrentRecallTrackQuestId", (object)CurrentRecallTrackQuestId)));
 		}
 		return true;
 	}
@@ -98,7 +98,7 @@ public class RecallQuestModel : ModelBase
 			if (quest != null)
 			{
 				quest.SetTrack(value: true);
-				Log.Instance.Info((ELogModule)106, (ELogAuthor)28, "回顾副本：尝试重新追踪之前的任务", new ReadOnlySpan<(string, object)>(("questId", (object)CurrentRecallTrackQuestId)));
+				Log.Instance.Info((ELogModule)108, (ELogAuthor)28, "回顾副本：尝试重新追踪之前的任务", new ReadOnlySpan<(string, object)>(("questId", (object)CurrentRecallTrackQuestId)));
 			}
 			CurrentRecallTrackQuestId = 0;
 		}

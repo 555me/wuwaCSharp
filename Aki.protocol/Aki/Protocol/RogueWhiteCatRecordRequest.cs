@@ -11,11 +11,11 @@ public sealed class RogueWhiteCatRecordRequest : IMessage<RogueWhiteCatRecordReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
-	public const int ValueFieldNumber = 8;
+	public const int ValueFieldNumber = 6;
 
 	private int value_;
 
@@ -151,15 +151,15 @@ public sealed class RogueWhiteCatRecordRequest : IMessage<RogueWhiteCatRecordReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(ActivityId);
-		}
 		if (Value != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Value);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueWhiteCatRecordRequest : IMessage<RogueWhiteCatRecordReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 64u:
+			case 48u:
 				Value = input.ReadInt32();
+				break;
+			case 72u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

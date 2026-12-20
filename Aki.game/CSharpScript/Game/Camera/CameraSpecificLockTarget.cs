@@ -1,6 +1,6 @@
 namespace CSharpScript.Game.Camera;
 
-public abstract class CameraSpecificLockTarget(ECameraSpecificLockType type, int id, int priority, ECameraSpecificLockGroup group = ECameraSpecificLockGroup.Normal)
+public abstract class CameraSpecificLockTarget(ECameraSpecificLockType type, int id, int priority, ECameraSpecificLockGroup group = ECameraSpecificLockGroup.Normal, bool IsEnableSoftLock = true)
 {
 	public bool MarkDelete;
 
@@ -11,6 +11,8 @@ public abstract class CameraSpecificLockTarget(ECameraSpecificLockType type, int
 	public int Priority { get; } = priority;
 
 	public ECameraSpecificLockGroup Group { get; } = group;
+
+	public bool EnableSoftLock { get; } = IsEnableSoftLock;
 
 	public virtual bool IsValid()
 	{

@@ -380,7 +380,7 @@ public class RacingBetsBettingView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 					}
 					goto IL_010d;
 				}
-				Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsBettingView Invalid Param", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsBettingView Invalid Param", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_010d:
 				val.GetResult();
@@ -811,7 +811,7 @@ public class RacingBetsBettingView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 	{
 		if (CurSelectDango.IsAbuDango)
 		{
-			Log.Instance.Warn((ELogModule)239, (ELogAuthor)79, "阿布团子不能下注", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)242, (ELogAuthor)79, "阿布团子不能下注", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.RacingBetsBettingConfirm);

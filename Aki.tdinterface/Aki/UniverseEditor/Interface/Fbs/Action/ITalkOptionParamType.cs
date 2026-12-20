@@ -21,11 +21,6 @@ public struct ITalkOptionParamType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkOptionParamType GetRootAsITalkOptionParamType(ByteBuffer _bb)
 	{
 		return GetRootAsITalkOptionParamType(_bb, default);
@@ -47,53 +42,5 @@ public struct ITalkOptionParamType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkOptionParamType> CreateITalkOptionParamType(FlatBufferBuilder builder, ETalkOptionParamType Type = ETalkOptionParamType.QteSucceed)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITalkOptionParamType(builder);
-	}
-
-	public static void StartITalkOptionParamType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETalkOptionParamType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITalkOptionParamType> EndITalkOptionParamType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkOptionParamType>(builder.EndTable());
-	}
-
-	public ITalkOptionParamTypeT UnPack()
-	{
-		ITalkOptionParamTypeT talkOptionParamTypeT = new ITalkOptionParamTypeT();
-		UnPackTo(talkOptionParamTypeT);
-		return talkOptionParamTypeT;
-	}
-
-	public void UnPackTo(ITalkOptionParamTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITalkOptionParamType> Pack(FlatBufferBuilder builder, ITalkOptionParamTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkOptionParamType(builder, _o.Type);
 	}
 }

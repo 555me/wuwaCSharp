@@ -187,7 +187,7 @@ public class PhotoCameraLogicComponent : PhotoCameraComponentBase
 			float num = (float)InheritDir.Size();
 			if (MathUtils.Instance.IsNearlyZero((double)num, (double?)null))
 			{
-				Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照继承位姿:偏移后与轴心重合,退回DA初值", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照继承位姿:偏移后与轴心重合,退回DA初值", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			InheritDir.Rotation((IRotator)(object)InheritDirRotator);
@@ -484,7 +484,7 @@ public class PhotoCameraLogicComponent : PhotoCameraComponentBase
 		{
 			if (Host.IsDebugEnable)
 			{
-				Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "拍照构图补偿:未生效(等于基准宽高比)", new ReadOnlySpan<(string, object)>(("aspect", (object)viewportAspectRatio.ToString("F4"))));
+				Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "拍照构图补偿:未生效(等于基准宽高比)", new ReadOnlySpan<(string, object)>(("aspect", (object)viewportAspectRatio.ToString("F4"))));
 			}
 			return;
 		}
@@ -507,7 +507,7 @@ public class PhotoCameraLogicComponent : PhotoCameraComponentBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("anchorDistance", AnchorInCameraSpace.X.ToString("F2"));
 			buffer[1] = ("minAnchorDistance", compositionConfig.MinAnchorDistance.ToString("F2"));
-			instance.Info((ELogModule)228, (ELogAuthor)72, "拍照构图补偿:锚点距离过近或在相机身后，已跳过", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)231, (ELogAuthor)72, "拍照构图补偿:锚点距离过近或在相机身后，已跳过", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		double num = AnchorInCameraSpace.Y / AnchorInCameraSpace.X;
@@ -541,7 +541,7 @@ public class PhotoCameraLogicComponent : PhotoCameraComponentBase
 		buffer[2] = ("compensateYaw", compensateYawDeg.ToString("F2"));
 		buffer[3] = ("screenXRatio", screenXRatio.ToString("F4"));
 		buffer[4] = ("screenXRatioAfter", num.ToString("F4"));
-		instance.Info((ELogModule)228, (ELogAuthor)72, "拍照构图补偿", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)231, (ELogAuthor)72, "拍照构图补偿", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void RotateAround(Vector axis, float degree, Rotator outRotation)

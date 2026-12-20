@@ -13,13 +13,13 @@ public sealed class ActivityPayShopBuyRequest : IMessage<ActivityPayShopBuyReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuyItemsFieldNumber = 3;
+	public const int BuyItemsFieldNumber = 13;
 
-	private static readonly FieldCodec<ActivityBuyItem> _repeated_buyItems_codec = FieldCodec.ForMessage<ActivityBuyItem>(26u, ActivityBuyItem.Parser);
+	private static readonly FieldCodec<ActivityBuyItem> _repeated_buyItems_codec = FieldCodec.ForMessage<ActivityBuyItem>(106u, ActivityBuyItem.Parser);
 
 	private readonly RepeatedField<ActivityBuyItem> buyItems_ = new RepeatedField<ActivityBuyItem>();
 
-	public const int VersionFieldNumber = 14;
+	public const int VersionFieldNumber = 2;
 
 	private string version_ = "";
 
@@ -142,12 +142,12 @@ public sealed class ActivityPayShopBuyRequest : IMessage<ActivityPayShopBuyReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		buyItems_.WriteTo(ref output, _repeated_buyItems_codec);
 		if (Version.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)18);
 			output.WriteString(Version);
 		}
+		buyItems_.WriteTo(ref output, _repeated_buyItems_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ActivityPayShopBuyRequest : IMessage<ActivityPayShopBuyReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				buyItems_.AddEntriesFrom(ref input, _repeated_buyItems_codec);
-				break;
-			case 114u:
+			case 18u:
 				Version = input.ReadString();
+				break;
+			case 106u:
+				buyItems_.AddEntriesFrom(ref input, _repeated_buyItems_codec);
 				break;
 			}
 		}

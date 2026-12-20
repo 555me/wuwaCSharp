@@ -15,7 +15,7 @@ public class WheelTowerMedalDetailView : UiViewBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateMedalItem_003Ed__9 : IAsyncStateMachine
+	private struct _003CCreateMedalItem_003Ed__11 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -67,7 +67,7 @@ public class WheelTowerMedalDetailView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateMedalItem_003Ed__9>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateMedalItem_003Ed__11>(ref val, ref this);
 						return;
 					}
 				}
@@ -85,7 +85,7 @@ public class WheelTowerMedalDetailView : UiViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateMedalItem_003Ed__9>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateMedalItem_003Ed__11>(ref val, ref this);
 					return;
 				}
 				goto IL_0106;
@@ -123,7 +123,7 @@ public class WheelTowerMedalDetailView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__5 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__6 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -142,21 +142,21 @@ public class WheelTowerMedalDetailView : UiViewBase
 			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WheelTowerMedalDetailView wheelTowerMedalDetailView = _003C_003E4__this;
 			try
@@ -170,7 +170,7 @@ public class WheelTowerMedalDetailView : UiViewBase
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0181;
+						goto IL_018d;
 					}
 					wheelTowerMedalDetailView.CaptionItem = new PopupCaptionItem();
 					val2 = wheelTowerMedalDetailView.CaptionItem.CreateThenShowByActorAsync(((UActorComponent)wheelTowerMedalDetailView.GetItem(0)).GetOwner());
@@ -179,7 +179,7 @@ public class WheelTowerMedalDetailView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__5>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__6>(ref val, ref this);
 						return;
 					}
 				}
@@ -201,20 +201,21 @@ public class WheelTowerMedalDetailView : UiViewBase
 						wheelTowerMedalDetailView.RefreshTitle(_003CgroupData_003E5__3);
 						wheelTowerMedalDetailView.RefreshDetail(_003CgroupData_003E5__3);
 						wheelTowerMedalDetailView.RefreshButtons(_003CgroupData_003E5__3);
+						wheelTowerMedalDetailView.RefreshChangeColor(_003CgroupData_003E5__3);
 						val2 = wheelTowerMedalDetailView.CreateMedalItem(_003CgroupData_003E5__3);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__5>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__6>(ref val, ref this);
 							return;
 						}
-						goto IL_0181;
+						goto IL_018d;
 					}
 				}
 				goto end_IL_000e;
-				IL_0181:
+				IL_018d:
 				val.GetResult();
 				int cycleId = _003CgroupData_003E5__3.CycleId;
 				wheelTowerMedalDetailView.SeasonMedalItem?.SetUiActive(cycleId == 0);
@@ -263,6 +264,8 @@ public class WheelTowerMedalDetailView : UiViewBase
 		}
 	}
 
+	private static readonly IReadOnlySet<int> ChangeColorMedalIdSet = new HashSet<int> { 52, 53 };
+
 	private PopupCaptionItem? CaptionItem;
 
 	private WheelTowerSeasonMedalDetailItem? SeasonMedalItem;
@@ -276,7 +279,7 @@ public class WheelTowerMedalDetailView : UiViewBase
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 16;
+		int num = 19;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -312,6 +315,12 @@ public class WheelTowerMedalDetailView : UiViewBase
 		span[num2] = (14, typeof(UUIButtonComponent));
 		num2++;
 		span[num2] = (15, typeof(UUIItem));
+		num2++;
+		span[num2] = (16, typeof(UUITexture));
+		num2++;
+		span[num2] = (17, typeof(UUINiagara));
+		num2++;
+		span[num2] = (18, typeof(UUINiagara));
 		ComponentRegisterInfos = list;
 		num2 = 2;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -324,17 +333,17 @@ public class WheelTowerMedalDetailView : UiViewBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__5))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__6))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__5 obj = default;
+		_003COnBeforeStartAsync_003Ed__6 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__5>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__6>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -473,17 +482,47 @@ public class WheelTowerMedalDetailView : UiViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateMedalItem_003Ed__9))]
+	private void RefreshChangeColor(IWheelTowerMedalGroupData groupData)
+	{
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		int item = ((groupData.CurrentMedalId != 0) ? groupData.CurrentMedalId : groupData.NextMedalId);
+		bool flag = ChangeColorMedalIdSet.Contains(item);
+		UUITexture texture = GetTexture(16);
+		if (texture != null)
+		{
+			bool flag2 = flag;
+			Nullable val = ((UUIItem)texture).changeColor;
+			((UUIItem)texture).SetChangeColor(flag2, ref val);
+		}
+		UUINiagara uiNiagara = GetUiNiagara(17);
+		if (uiNiagara != null)
+		{
+			bool flag3 = flag;
+			Nullable val = ((UUIItem)uiNiagara).changeColor;
+			((UUIItem)uiNiagara).SetChangeColor(flag3, ref val);
+		}
+		UUINiagara uiNiagara2 = GetUiNiagara(18);
+		if (uiNiagara2 != null)
+		{
+			bool flag4 = flag;
+			Nullable val = ((UUIItem)uiNiagara2).changeColor;
+			((UUIItem)uiNiagara2).SetChangeColor(flag4, ref val);
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CCreateMedalItem_003Ed__11))]
 	private UniTask CreateMedalItem(IWheelTowerMedalGroupData groupData)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateMedalItem_003Ed__9 obj = default;
+		_003CCreateMedalItem_003Ed__11 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateMedalItem_003Ed__9>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateMedalItem_003Ed__11>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -553,16 +592,24 @@ public class WheelTowerMedalDetailView : UiViewBase
 			return;
 		}
 		IWheelTowerMedalGroupData medalGroupData = WheelTowerModel.Instance.GetMedalGroupData(wheelTowerMedalDetailViewData.GroupId);
-		if (medalGroupData != null)
+		if (medalGroupData == null)
 		{
-			if (medalGroupData.CycleId == 0)
+			return;
+		}
+		if (medalGroupData.CycleId == 0)
+		{
+			ReportMedalSkipEvent(medalGroupData);
+			CloseMe((bool success) =>
 			{
-				UiManager.Instance.OpenView(EUiViewName.WheelTowerSeasonRewardView);
-			}
-			else
-			{
-				UiManager.Instance.OpenView(EUiViewName.WheelTowerPrepareView);
-			}
+				if (success)
+				{
+					UiManager.Instance.OpenView(EUiViewName.WheelTowerSeasonRewardView, new UiPopViewData());
+				}
+			});
+		}
+		else
+		{
+			UiManager.Instance.OpenView(EUiViewName.WheelTowerPrepareView);
 			ReportMedalSkipEvent(medalGroupData);
 			CloseMe();
 		}

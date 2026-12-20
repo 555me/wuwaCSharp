@@ -11,7 +11,7 @@ public sealed class NewbieCarnivalTaskDataUpdateNotify : IMessage<NewbieCarnival
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityTaskDataFieldNumber = 9;
+	public const int ActivityTaskDataFieldNumber = 15;
 
 	private ActivityTaskData activityTaskData_;
 
@@ -126,7 +126,7 @@ public sealed class NewbieCarnivalTaskDataUpdateNotify : IMessage<NewbieCarnival
 	{
 		if (activityTaskData_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)ActivityTaskData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class NewbieCarnivalTaskDataUpdateNotify : IMessage<NewbieCarnival
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

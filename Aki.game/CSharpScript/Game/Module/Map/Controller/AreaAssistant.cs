@@ -44,7 +44,7 @@ public class AreaAssistant : ControllerAssistantBase
 				if (num != 0)
 				{
 					MapUnlockFieldInfoRequest val = MapUnlockFieldInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15442, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25666, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -64,7 +64,7 @@ public class AreaAssistant : ControllerAssistantBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19902);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18946);
 					}
 					else
 					{
@@ -107,18 +107,18 @@ public class AreaAssistant : ControllerAssistantBase
 
 	public override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22762, (Action<IMessage, CallbackStatus>)OnMapUnlockFieldNotify);
-		Net.Instance.Register((ENotifyMessageId)20261, (Action<IMessage, CallbackStatus>)OnMultiMapInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)15704, (Action<IMessage, CallbackStatus>)OnUnlockMapBlockNotify);
-		Net.Instance.Register((ENotifyMessageId)29531, (Action<IMessage, CallbackStatus>)OnUnlockMultiMapNotify);
+		Net.Instance.Register((ENotifyMessageId)29647, (Action<IMessage, CallbackStatus>)OnMapUnlockFieldNotify);
+		Net.Instance.Register((ENotifyMessageId)23558, (Action<IMessage, CallbackStatus>)OnMultiMapInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)24994, (Action<IMessage, CallbackStatus>)OnUnlockMapBlockNotify);
+		Net.Instance.Register((ENotifyMessageId)15364, (Action<IMessage, CallbackStatus>)OnUnlockMultiMapNotify);
 	}
 
 	public override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22762);
-		Net.Instance.UnRegister((ENotifyMessageId)20261);
-		Net.Instance.UnRegister((ENotifyMessageId)15704);
-		Net.Instance.UnRegister((ENotifyMessageId)29531);
+		Net.Instance.UnRegister((ENotifyMessageId)29647);
+		Net.Instance.UnRegister((ENotifyMessageId)23558);
+		Net.Instance.UnRegister((ENotifyMessageId)24994);
+		Net.Instance.UnRegister((ENotifyMessageId)15364);
 	}
 
 	private void OnUnlockMultiMapNotify(IMessage? msg, CallbackStatus? status)

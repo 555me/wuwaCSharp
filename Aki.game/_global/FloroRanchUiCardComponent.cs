@@ -1582,7 +1582,7 @@ public class FloroRanchUiCardComponent : FloroRanchUiItemBaseComponent
 	{
 		if (FloroRanchUiCardItem == null)
 		{
-			Log.Instance.Warn((ELogModule)246, (ELogAuthor)79, "FloroRanchUiCardComponent GetUiItem 实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)OwnerEntity.EntityId)));
+			Log.Instance.Warn((ELogModule)249, (ELogAuthor)79, "FloroRanchUiCardComponent GetUiItem 实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)OwnerEntity.EntityId)));
 		}
 		return FloroRanchUiCardItem;
 	}

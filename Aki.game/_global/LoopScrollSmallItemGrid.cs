@@ -4,11 +4,11 @@ using CSharpScript.Game.Module.Util;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
-public abstract class LoopScrollSmallItemGrid<TData> : SmallItemGrid, IGridProxy<TData>
+public abstract class LoopScrollSmallItemGrid<TData> : SmallItemGrid, IGridProxy<TData>, IGridProxy
 {
 	private Action<int, UUIItem>? OnShowGridAnimationCallback;
 
-	public IScrollViewDelegate<IGridProxy<TData>, TData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

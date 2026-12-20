@@ -29,7 +29,7 @@ public class LevelConditionGroupRegData
 		Nullable config = ConfigConditionGroupById.GetConfig(ConditionGroupId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)122, (ELogAuthor)16, "初始化事件条件组时, 找不到条件组配置", new ReadOnlySpan<(string, object)>(("条件组Id", (object)ConditionGroupId)));
+			Log.Instance.Error((ELogModule)125, (ELogAuthor)16, "初始化事件条件组时, 找不到条件组配置", new ReadOnlySpan<(string, object)>(("条件组Id", (object)ConditionGroupId)));
 			return;
 		}
 		ConditionGroup value = config.Value;

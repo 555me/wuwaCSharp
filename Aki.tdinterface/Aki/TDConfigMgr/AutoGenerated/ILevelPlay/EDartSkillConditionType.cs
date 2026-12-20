@@ -11,5 +11,7 @@ public enum EDartSkillConditionType
 	BehindScoreLe,
 	RemainScoreCanWin,
 	RoundIndex,
-	FirstRounds
+	FirstRounds,
+	PlayerRemainScore,
+	PlayerLastRoundScore
 }

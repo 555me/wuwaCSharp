@@ -164,10 +164,10 @@ public class TowerFormationRoleTeamItem : GridProxyAbstract<FormationData>
 	{
 		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
 		ItemData = data;
 		List<int> roleIdListWithTrial = data.GetRoleIdListWithTrial(includeTrial: false);
 		for (int i = 0; i < RoleList.Count; i++)
@@ -199,7 +199,7 @@ public class TowerFormationRoleTeamItem : GridProxyAbstract<FormationData>
 				bool flag = instance.IsRoleCostEnough(num);
 				CharacterMediumItemGrid characterMediumItemGrid = new CharacterMediumItemGrid();
 				characterMediumItemGrid.ItemConfigId = num;
-				characterMediumItemGrid.SkinId = data.GetRoleDataById(num)?.RoleSkinId ?? 0;
+				characterMediumItemGrid.SkinId = roleDataById.GetRoleSkinId();
 				characterMediumItemGrid.BottomTextId = "Text_LevelShow_Text";
 				characterMediumItemGrid.BottomTextParameter = new object[1] { roleDataById.GetLevelData().GetLevel() };
 				RoleInfo roleConfig = roleDataById.GetRoleConfig();

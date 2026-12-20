@@ -13,15 +13,15 @@ public sealed class MultiMapInfoNotify : IMessage<MultiMapInfoNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockMultiMapIdFieldNumber = 3;
+	public const int UnlockMultiMapIdFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_unlockMultiMapId_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_unlockMultiMapId_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> unlockMultiMapId_ = new RepeatedField<int>();
 
-	public const int UnlockBlockIdFieldNumber = 12;
+	public const int UnlockBlockIdFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_unlockBlockId_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_unlockBlockId_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> unlockBlockId_ = new RepeatedField<int>();
 
@@ -131,8 +131,8 @@ public sealed class MultiMapInfoNotify : IMessage<MultiMapInfoNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		unlockMultiMapId_.WriteTo(ref output, _repeated_unlockMultiMapId_codec);
 		unlockBlockId_.WriteTo(ref output, _repeated_unlockBlockId_codec);
+		unlockMultiMapId_.WriteTo(ref output, _repeated_unlockMultiMapId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,13 +184,13 @@ public sealed class MultiMapInfoNotify : IMessage<MultiMapInfoNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
-				unlockMultiMapId_.AddEntriesFrom(ref input, _repeated_unlockMultiMapId_codec);
-				break;
-			case 96u:
-			case 98u:
+			case 72u:
+			case 74u:
 				unlockBlockId_.AddEntriesFrom(ref input, _repeated_unlockBlockId_codec);
+				break;
+			case 112u:
+			case 114u:
+				unlockMultiMapId_.AddEntriesFrom(ref input, _repeated_unlockMultiMapId_codec);
 				break;
 			}
 		}

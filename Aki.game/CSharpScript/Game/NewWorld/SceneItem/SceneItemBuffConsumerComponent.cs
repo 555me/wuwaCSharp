@@ -76,7 +76,7 @@ public class SceneItemBuffConsumerComponent : EntityComponent
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)30, "[SceneItemBuffConsumerComponent] 组件初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)30, "[SceneItemBuffConsumerComponent] 组件初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CommonTagComp = ((EntityComponent)this).Entity.GetComponent<LevelTagComponent>();
@@ -87,7 +87,7 @@ public class SceneItemBuffConsumerComponent : EntityComponent
 			buffer[0] = ("CreatureDataId", ActorComp.CreatureData.GetCreatureDataId());
 			buffer[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer[2] = ("PlayerId", ActorComp.CreatureData.GetPlayerId());
-			instance.Error((ELogModule)101, (ELogAuthor)30, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少LevelTagComponent", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)103, (ELogAuthor)30, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少LevelTagComponent", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		StateComp = ((EntityComponent)this).Entity.GetComponent<SceneItemStateComponent>();
@@ -98,7 +98,7 @@ public class SceneItemBuffConsumerComponent : EntityComponent
 			buffer2[0] = ("CreatureDataId", ActorComp.CreatureData.GetCreatureDataId());
 			buffer2[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer2[2] = ("PlayerId", ActorComp.CreatureData.GetPlayerId());
-			instance2.Error((ELogModule)101, (ELogAuthor)30, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少SceneItemStateComponent", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)103, (ELogAuthor)30, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少SceneItemStateComponent", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		RangeComp = ((EntityComponent)this).Entity.GetComponent<RangeComponent>();
@@ -109,7 +109,7 @@ public class SceneItemBuffConsumerComponent : EntityComponent
 			buffer3[0] = ("CreatureDataId", ActorComp.CreatureData.GetCreatureDataId());
 			buffer3[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer3[2] = ("PlayerId", ActorComp.CreatureData.GetPlayerId());
-			instance3.Error((ELogModule)101, (ELogAuthor)30, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少RangeComponent", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)103, (ELogAuthor)30, "[SceneItemBuffConsumerComponent] 组件初始化失败 实体缺少RangeComponent", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		if (GameModeModel.Instance.IsMulti && PlayerInfoModel.Instance.GetId() != CreatureModel.Instance.GetWorldOwner())

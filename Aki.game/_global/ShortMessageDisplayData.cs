@@ -24,6 +24,8 @@ public class ShortMessageDisplayData
 
 	public Dictionary<int, int> IdToIndexMap = new Dictionary<int, int>();
 
+	public Dictionary<int, float> AudioDurationMap = new Dictionary<int, float>();
+
 	public ShortMessageDisplayData(int shortMsgId)
 	{
 		ShortMsgId = shortMsgId;
@@ -60,9 +62,9 @@ public class ShortMessageDisplayData
 		{
 			return (int)QuestNewModel.Instance.GetQuestState(phoneMsgChatData.QuestId) == 2;
 		}
-		if (phoneMsgChatData.ContentType != EChatMsgType.Birthday && phoneMsgChatData.ContentType != EChatMsgType.Reward && phoneMsgChatData.ContentType != EChatMsgType.Activity)
+		if (phoneMsgChatData.ContentType != EChatMsgType.Birthday && phoneMsgChatData.ContentType != EChatMsgType.Reward && phoneMsgChatData.ContentType != EChatMsgType.Activity && phoneMsgChatData.ContentType != EChatMsgType.ActivityMainView)
 		{
-			return phoneMsgChatData.ContentType == EChatMsgType.ActivityMainView;
+			return phoneMsgChatData.ContentType == EChatMsgType.ActivityMainViewByController;
 		}
 		return true;
 	}

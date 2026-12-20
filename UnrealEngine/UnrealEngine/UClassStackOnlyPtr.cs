@@ -87,6 +87,11 @@ public struct UClassStackOnlyPtr : IEquatable<UClassStackOnlyPtr>
 		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UClass>(_NativePtr);
 	}
 
+	public UnrealUObject? GetDefaultObject(bool bCreateIfNeeded = true)
+	{
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer(UnrealReflectionUtils.GetDefaultObject(this, bCreateIfNeeded));
+	}
+
 	public override string ToString()
 	{
 		if (!IsValid())

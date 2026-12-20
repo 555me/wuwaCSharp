@@ -21,11 +21,6 @@ public struct ISkyboxTrigger : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISkyboxTrigger GetRootAsISkyboxTrigger(ByteBuffer _bb)
 	{
 		return GetRootAsISkyboxTrigger(_bb, default);
@@ -47,53 +42,5 @@ public struct ISkyboxTrigger : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISkyboxTrigger> CreateISkyboxTrigger(FlatBufferBuilder builder, ETriggerMode Type = ETriggerMode.Distance)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISkyboxTrigger(builder);
-	}
-
-	public static void StartISkyboxTrigger(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETriggerMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISkyboxTrigger> EndISkyboxTrigger(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISkyboxTrigger>(builder.EndTable());
-	}
-
-	public ISkyboxTriggerT UnPack()
-	{
-		ISkyboxTriggerT skyboxTriggerT = new ISkyboxTriggerT();
-		UnPackTo(skyboxTriggerT);
-		return skyboxTriggerT;
-	}
-
-	public void UnPackTo(ISkyboxTriggerT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISkyboxTrigger> Pack(FlatBufferBuilder builder, ISkyboxTriggerT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISkyboxTrigger(builder, _o.Type);
 	}
 }

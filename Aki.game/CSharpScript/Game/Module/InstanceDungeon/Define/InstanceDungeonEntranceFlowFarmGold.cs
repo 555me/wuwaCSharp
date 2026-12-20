@@ -113,8 +113,8 @@ public class InstanceDungeonEntranceFlowFarmGold : InstanceDungeonEntranceFlowBa
 			return true;
 		}, (int[] roleIds, int[] tags) =>
 		{
-			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 			List<int> list6 = new List<int>(roleIds);
 			activityData.SaveLevelBattleSelectRolesAndTags(instId, list6, tags);
 			FarmGoldCtx val = FarmGoldCtx.Create();

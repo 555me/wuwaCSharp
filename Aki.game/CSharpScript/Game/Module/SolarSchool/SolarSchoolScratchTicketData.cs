@@ -36,7 +36,7 @@ public class SolarSchoolScratchTicketData
 		BoardSize = config.Size;
 		if (Capacity <= 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 刮卡边长非法", new ReadOnlySpan<(string, object)>(("size", (object)config.Size)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 刮卡边长非法", new ReadOnlySpan<(string, object)>(("size", (object)config.Size)));
 			return false;
 		}
 		InitCellDataList();
@@ -106,7 +106,7 @@ public class SolarSchoolScratchTicketData
 					ref(string, object) reference = ref buffer[1];
 					value = reward.Value;
 					reference = ("rewardType", value.RewardType);
-					instance.Error((ELogModule)352, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 刮卡仅支持物品/属性奖励，跳过", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 刮卡仅支持物品/属性奖励，跳过", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -168,7 +168,7 @@ public class SolarSchoolScratchTicketData
 		int type = value.Type;
 		if (!Enum.IsDefined(typeof(EScratchTicketRewardType), type))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 保底类型非法", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 保底类型非法", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return EScratchTicketRewardType.Center;
 		}
 		return (EScratchTicketRewardType)type;

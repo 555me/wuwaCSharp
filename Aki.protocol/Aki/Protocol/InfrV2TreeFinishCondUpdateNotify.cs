@@ -13,9 +13,9 @@ public sealed class InfrV2TreeFinishCondUpdateNotify : IMessage<InfrV2TreeFinish
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CondFieldNumber = 1;
+	public const int CondFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_cond_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_cond_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> cond_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class InfrV2TreeFinishCondUpdateNotify : IMessage<InfrV2TreeFinish
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8 && num != 10)
+			if (num != 88 && num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

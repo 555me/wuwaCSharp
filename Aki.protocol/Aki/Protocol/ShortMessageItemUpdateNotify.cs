@@ -13,21 +13,21 @@ public sealed class ShortMessageItemUpdateNotify : IMessage<ShortMessageItemUpda
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BubbleIdsFieldNumber = 11;
+	public const int BubbleIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_bubbleIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_bubbleIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> bubbleIds_ = new RepeatedField<int>();
 
-	public const int ChatBgIdsFieldNumber = 15;
+	public const int ChatBgIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_chatBgIds_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_chatBgIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> chatBgIds_ = new RepeatedField<int>();
 
-	public const int ChatThemeIdsFieldNumber = 3;
+	public const int ChatThemeIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_chatThemeIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_chatThemeIds_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> chatThemeIds_ = new RepeatedField<int>();
 
@@ -164,9 +164,9 @@ public sealed class ShortMessageItemUpdateNotify : IMessage<ShortMessageItemUpda
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		chatCharmIds_.WriteTo(ref output, _repeated_chatCharmIds_codec);
+		chatBgIds_.WriteTo(ref output, _repeated_chatBgIds_codec);
 		chatThemeIds_.WriteTo(ref output, _repeated_chatThemeIds_codec);
 		bubbleIds_.WriteTo(ref output, _repeated_bubbleIds_codec);
-		chatBgIds_.WriteTo(ref output, _repeated_chatBgIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -226,17 +226,17 @@ public sealed class ShortMessageItemUpdateNotify : IMessage<ShortMessageItemUpda
 			case 10u:
 				chatCharmIds_.AddEntriesFrom(ref input, _repeated_chatCharmIds_codec);
 				break;
-			case 24u:
-			case 26u:
+			case 32u:
+			case 34u:
+				chatBgIds_.AddEntriesFrom(ref input, _repeated_chatBgIds_codec);
+				break;
+			case 40u:
+			case 42u:
 				chatThemeIds_.AddEntriesFrom(ref input, _repeated_chatThemeIds_codec);
 				break;
-			case 88u:
-			case 90u:
+			case 104u:
+			case 106u:
 				bubbleIds_.AddEntriesFrom(ref input, _repeated_bubbleIds_codec);
-				break;
-			case 120u:
-			case 122u:
-				chatBgIds_.AddEntriesFrom(ref input, _repeated_chatBgIds_codec);
 				break;
 			}
 		}

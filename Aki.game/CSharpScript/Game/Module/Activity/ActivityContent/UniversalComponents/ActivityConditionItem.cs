@@ -2,12 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Module.SkipInterface;
-using CSharpScript.Game.Module.Util;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Activity.ActivityContent.UniversalComponents;
 
-internal class ActivityConditionItem : GridProxyAbstract<IActivityConditionData>
+internal class ActivityConditionItem : SyncGridProxyAbstract<IActivityConditionData>
 {
 	internal class EItemComponents
 	{
@@ -29,6 +28,10 @@ internal class ActivityConditionItem : GridProxyAbstract<IActivityConditionData>
 
 		public const int ButtonType2 = 8;
 	}
+
+	public const int TemplateParent = 0;
+
+	public const int TemplateChild = 1;
 
 	private IActivityConditionData? Data;
 
@@ -68,13 +71,13 @@ internal class ActivityConditionItem : GridProxyAbstract<IActivityConditionData>
 		BtnBindInfo = list2;
 	}
 
-	public override void Refresh(IActivityConditionData data, bool isSelected, int gridIndex)
+	public override void Refresh(IActivityConditionData data)
 	{
 		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 		bool isFinished = data.IsFinished;
 		bool flag = data.OnJump != null || data.AccessId != 0;
@@ -93,9 +96,9 @@ internal class ActivityConditionItem : GridProxyAbstract<IActivityConditionData>
 		Nullable val = ((UUIItem)text).changeColor;
 		((UUIItem)text).SetChangeColor(flag4, ref val);
 		GetItem(0).SetUIActive(isFinished);
-		GetItem(1).SetUIActive(!isFinished & flag2);
-		GetItem(2).SetUIActive(!isFinished && !flag2);
-		GetItem(3).SetUIActive(!isFinished);
+		GetItem(1).SetUIActive(!isFinished && !flag2);
+		GetItem(2).SetUIActive(!isFinished & flag2);
+		GetItem(3).SetUIActive(!isFinished & flag);
 		GetItem(6).SetUIActive(isFinished);
 		GetItem(7).SetUIActive(!isFinished && !flag);
 		((ULGUIBehaviour)GetButton(5)).RootUIComp.Get().SetUIActive((!isFinished & flag) && !flag3);

@@ -11,55 +11,55 @@ public sealed class DamageExecuteRequest : IMessage<DamageExecuteRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DamageIdFieldNumber = 14;
+	public const int DamageIdFieldNumber = 11;
 
 	private long damageId_;
 
-	public const int SkillLevelFieldNumber = 7;
+	public const int SkillLevelFieldNumber = 10;
 
 	private int skillLevel_;
 
-	public const int AttackerEntityIdFieldNumber = 5;
+	public const int AttackerEntityIdFieldNumber = 3;
 
 	private long attackerEntityId_;
 
-	public const int TargetEntityIdFieldNumber = 1;
+	public const int TargetEntityIdFieldNumber = 5;
 
 	private long targetEntityId_;
 
-	public const int IsAddEnergyFieldNumber = 11;
+	public const int IsAddEnergyFieldNumber = 12;
 
 	private bool isAddEnergy_;
 
-	public const int IsCounterAttackFieldNumber = 13;
+	public const int IsCounterAttackFieldNumber = 9;
 
 	private bool isCounterAttack_;
 
-	public const int ForceCriticalFieldNumber = 6;
+	public const int ForceCriticalFieldNumber = 13;
 
 	private bool forceCritical_;
 
-	public const int IsBlockedFieldNumber = 12;
+	public const int IsBlockedFieldNumber = 6;
 
 	private bool isBlocked_;
 
-	public const int PartIdFieldNumber = 10;
+	public const int PartIdFieldNumber = 4;
 
 	private int partId_;
 
-	public const int CounterSkillMessageIdFieldNumber = 4;
+	public const int CounterSkillMessageIdFieldNumber = 2;
 
 	private long counterSkillMessageId_;
 
-	public const int DamageContextFieldNumber = 2;
+	public const int DamageContextFieldNumber = 8;
 
 	private DamageContext damageContext_;
 
-	public const int RandomSeedFieldNumber = 15;
+	public const int RandomSeedFieldNumber = 7;
 
 	private int randomSeed_;
 
-	public const int IsBreakWeaknessFieldNumber = 3;
+	public const int IsBreakWeaknessFieldNumber = 1;
 
 	private bool isBreakWeakness_;
 
@@ -448,70 +448,70 @@ public sealed class DamageExecuteRequest : IMessage<DamageExecuteRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TargetEntityId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(TargetEntityId);
-		}
-		if (damageContext_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)DamageContext);
-		}
 		if (IsBreakWeakness)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsBreakWeakness);
 		}
 		if (CounterSkillMessageId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(CounterSkillMessageId);
 		}
 		if (AttackerEntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(AttackerEntityId);
-		}
-		if (ForceCritical)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(ForceCritical);
-		}
-		if (SkillLevel != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(SkillLevel);
 		}
 		if (PartId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PartId);
 		}
-		if (IsAddEnergy)
+		if (TargetEntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(IsAddEnergy);
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(TargetEntityId);
 		}
 		if (IsBlocked)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(IsBlocked);
-		}
-		if (IsCounterAttack)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteBool(IsCounterAttack);
-		}
-		if (DamageId != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(DamageId);
 		}
 		if (RandomSeed != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RandomSeed);
+		}
+		if (damageContext_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)DamageContext);
+		}
+		if (IsCounterAttack)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(IsCounterAttack);
+		}
+		if (SkillLevel != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(SkillLevel);
+		}
+		if (DamageId != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(DamageId);
+		}
+		if (IsAddEnergy)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteBool(IsAddEnergy);
+		}
+		if (ForceCritical)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(ForceCritical);
 		}
 		if (_unknownFields != null)
 		{
@@ -670,47 +670,47 @@ public sealed class DamageExecuteRequest : IMessage<DamageExecuteRequest>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
+				IsBreakWeakness = input.ReadBool();
+				break;
+			case 16u:
+				CounterSkillMessageId = input.ReadInt64();
+				break;
+			case 24u:
+				AttackerEntityId = input.ReadInt64();
+				break;
+			case 32u:
+				PartId = input.ReadInt32();
+				break;
+			case 40u:
 				TargetEntityId = input.ReadInt64();
 				break;
-			case 18u:
+			case 48u:
+				IsBlocked = input.ReadBool();
+				break;
+			case 56u:
+				RandomSeed = input.ReadInt32();
+				break;
+			case 66u:
 				if (damageContext_ == null)
 				{
 					DamageContext = new DamageContext();
 				}
 				input.ReadMessage((IMessage)(object)DamageContext);
 				break;
-			case 24u:
-				IsBreakWeakness = input.ReadBool();
-				break;
-			case 32u:
-				CounterSkillMessageId = input.ReadInt64();
-				break;
-			case 40u:
-				AttackerEntityId = input.ReadInt64();
-				break;
-			case 48u:
-				ForceCritical = input.ReadBool();
-				break;
-			case 56u:
-				SkillLevel = input.ReadInt32();
-				break;
-			case 80u:
-				PartId = input.ReadInt32();
-				break;
-			case 88u:
-				IsAddEnergy = input.ReadBool();
-				break;
-			case 96u:
-				IsBlocked = input.ReadBool();
-				break;
-			case 104u:
+			case 72u:
 				IsCounterAttack = input.ReadBool();
 				break;
-			case 112u:
+			case 80u:
+				SkillLevel = input.ReadInt32();
+				break;
+			case 88u:
 				DamageId = input.ReadInt64();
 				break;
-			case 120u:
-				RandomSeed = input.ReadInt32();
+			case 96u:
+				IsAddEnergy = input.ReadBool();
+				break;
+			case 104u:
+				ForceCritical = input.ReadBool();
 				break;
 			}
 		}

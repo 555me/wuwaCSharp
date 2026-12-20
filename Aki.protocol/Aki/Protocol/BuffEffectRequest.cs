@@ -11,11 +11,11 @@ public sealed class BuffEffectRequest : IMessage<BuffEffectRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleIdFieldNumber = 3;
+	public const int HandleIdFieldNumber = 6;
 
 	private int handleId_;
 
-	public const int IndexFieldNumber = 12;
+	public const int IndexFieldNumber = 13;
 
 	private int index_;
 
@@ -153,12 +153,12 @@ public sealed class BuffEffectRequest : IMessage<BuffEffectRequest>, IMessage, I
 	{
 		if (HandleId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(HandleId);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class BuffEffectRequest : IMessage<BuffEffectRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 48u:
 				HandleId = input.ReadInt32();
 				break;
-			case 96u:
+			case 104u:
 				Index = input.ReadInt32();
 				break;
 			}

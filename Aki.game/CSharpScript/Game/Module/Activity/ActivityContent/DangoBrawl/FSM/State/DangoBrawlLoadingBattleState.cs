@@ -50,7 +50,7 @@ public class DangoBrawlLoadingBattleState : ActivityGameplayTurnStateBase<EDango
 				DangoBrawlBattleManager battleManager = DangoBrawlModel.Instance.GetBattleManager();
 				if (battleManager == null)
 				{
-					Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[LoadingBattleState] BattleManager 为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[LoadingBattleState] BattleManager 为空", default(ReadOnlySpan<(string, object)>));
 				}
 				else if (battleManager.SelfEntity == null || battleManager.OpponentEntity == null)
 				{
@@ -58,7 +58,7 @@ public class DangoBrawlLoadingBattleState : ActivityGameplayTurnStateBase<EDango
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Self", battleManager.SelfEntity);
 					buffer[1] = ("Opponent", battleManager.OpponentEntity);
-					instance.Error((ELogModule)345, (ELogAuthor)78, "[LoadingBattleState] 获取团子 Entity 失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)348, (ELogAuthor)78, "[LoadingBattleState] 获取团子 Entity 失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -239,7 +239,7 @@ public class DangoBrawlLoadingBattleState : ActivityGameplayTurnStateBase<EDango
 		DangoBrawlBattleManager battleManager = DangoBrawlModel.Instance.GetBattleManager();
 		if (battleManager == null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[LoadingBattleState] WorldDone 时 BattleManager 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[LoadingBattleState] WorldDone 时 BattleManager 为空", default(ReadOnlySpan<(string, object)>));
 			ActivityGameplayEntitySystem.FinishEntityReadyPromise(result: false);
 		}
 		else

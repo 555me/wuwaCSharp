@@ -70,7 +70,7 @@ public class MotorcycleDiyController : ControllerBase
 					val2.FrameEquipped = frameId;
 					val.Preset = val2;
 					val.Name = name;
-					val3 = Net.Instance.CallAsync((ERequestMessageId)19553, (IMessage)(object)val, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)19105, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -92,7 +92,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else if ((int)val4.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 22153);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 28517);
 					result = val4.ErrorCode;
 				}
 				else
@@ -188,7 +188,7 @@ public class MotorcycleDiyController : ControllerBase
 					val3.Preset = val2;
 					val3.Name = name;
 					val.PresetPlan = val3;
-					val4 = Net.Instance.CallAsync((ERequestMessageId)26832, (IMessage)(object)val, 0).GetAwaiter();
+					val4 = Net.Instance.CallAsync((ERequestMessageId)17383, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val4.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -210,7 +210,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else if ((int)val5.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val5.ErrorCode, 23910);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val5.ErrorCode, 22763);
 					result = val5.ErrorCode;
 				}
 				else
@@ -250,7 +250,7 @@ public class MotorcycleDiyController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenMotorcycleScenePopupView_003Ed__28 : IAsyncStateMachine
+	private struct _003COpenMotorcycleScenePopupView_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -281,7 +281,7 @@ public class MotorcycleDiyController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenMotorcycleScenePopupView_003Ed__28>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenMotorcycleScenePopupView_003Ed__29>(ref val, ref this);
 						return;
 					}
 				}
@@ -417,11 +417,11 @@ public class MotorcycleDiyController : ControllerBase
 		EventSystem.Instance.Add<EFunctionType, bool>(EEventName.OnFunctionOpenSet, OnFunctionOpenSet);
 		EventSystem.Instance.Add<EFunctionType, bool>(EEventName.OnFunctionOpenUpdate, OnFunctionOpenUpdate);
 		EventSystem.Instance.Add<IReadOnlyList<IProto_NormalItem>>(EEventName.OnAddCommonItemList, OnAddCommonItemList);
-		Net.Instance.Register((ENotifyMessageId)17258, (Action<IMessage, CallbackStatus>)OnMotorOutlookRegionInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)24099, (Action<IMessage, CallbackStatus>)OnMotorOutlookAddNotify);
-		Net.Instance.Register((ENotifyMessageId)22922, (Action<IMessage, CallbackStatus>)OnMotorOutlookOwnedChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)15683, (Action<IMessage, CallbackStatus>)OnMotorOutlookEquippedChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)16805, (Action<IMessage, CallbackStatus>)OnMotorOutlookFullChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)19827, (Action<IMessage, CallbackStatus>)OnMotorOutlookRegionInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)26068, (Action<IMessage, CallbackStatus>)OnMotorOutlookAddNotify);
+		Net.Instance.Register((ENotifyMessageId)29319, (Action<IMessage, CallbackStatus>)OnMotorOutlookOwnedChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)15946, (Action<IMessage, CallbackStatus>)OnMotorOutlookEquippedChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)20243, (Action<IMessage, CallbackStatus>)OnMotorOutlookFullChangeNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
@@ -429,11 +429,11 @@ public class MotorcycleDiyController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.OnFunctionOpenSet, (Delegate)new Action<EFunctionType, bool>(OnFunctionOpenSet));
 		EventSystem.Instance.Remove(EEventName.OnFunctionOpenUpdate, (Delegate)new Action<EFunctionType, bool>(OnFunctionOpenUpdate));
 		EventSystem.Instance.Remove<IReadOnlyList<IProto_NormalItem>>(EEventName.OnAddCommonItemList, OnAddCommonItemList);
-		Net.Instance.UnRegister((ENotifyMessageId)17258);
-		Net.Instance.UnRegister((ENotifyMessageId)24099);
-		Net.Instance.UnRegister((ENotifyMessageId)22922);
-		Net.Instance.UnRegister((ENotifyMessageId)15683);
-		Net.Instance.UnRegister((ENotifyMessageId)16805);
+		Net.Instance.UnRegister((ENotifyMessageId)19827);
+		Net.Instance.UnRegister((ENotifyMessageId)26068);
+		Net.Instance.UnRegister((ENotifyMessageId)29319);
+		Net.Instance.UnRegister((ENotifyMessageId)15946);
+		Net.Instance.UnRegister((ENotifyMessageId)20243);
 	}
 
 	private void OnFunctionOpenSet(EFunctionType functionType, bool isOpen)
@@ -459,6 +459,7 @@ public class MotorcycleDiyController : ControllerBase
 			if (MotorcycleDiyModel.Instance.IsSceneItemId(normalItem.Id))
 			{
 				EventSystem.Instance.Emit(EEventName.MotorDiySceneItemUpdate);
+				EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 				break;
 			}
 		}
@@ -484,6 +485,7 @@ public class MotorcycleDiyController : ControllerBase
 		{
 			MotorcycleDiyModel.Instance.AddMotorOutlookInfo(val);
 			EventSystem.Instance.Emit(EEventName.MotorDiyInfoUpdate);
+			EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		}
 	}
 
@@ -496,6 +498,7 @@ public class MotorcycleDiyController : ControllerBase
 		{
 			MotorcycleDiyModel.Instance.UpdateMotorOutlookOwnedChange(val);
 			EventSystem.Instance.Emit(EEventName.MotorDiyInfoUpdate);
+			EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		}
 	}
 
@@ -508,6 +511,7 @@ public class MotorcycleDiyController : ControllerBase
 		{
 			MotorcycleDiyModel.Instance.UpdateMotorOutlookEquippedChange(val);
 			EventSystem.Instance.Emit(EEventName.MotorDiyInfoUpdate);
+			EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		}
 	}
 
@@ -520,6 +524,7 @@ public class MotorcycleDiyController : ControllerBase
 		{
 			MotorcycleDiyModel.Instance.UpdateMotorOutlookFullChange(val);
 			EventSystem.Instance.Emit(EEventName.MotorDiyInfoUpdate);
+			EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 			EventSystem.Instance.Emit(EEventName.MotorDiyFullOutlookUpdate);
 		}
 	}
@@ -527,7 +532,7 @@ public class MotorcycleDiyController : ControllerBase
 	public void MotorDiyInfoRequest()
 	{
 		MotorOutlookInfoRequest val = MotorOutlookInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)16618, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25912, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -542,7 +547,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18366);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27615);
 				}
 			}
 		}), 0);
@@ -552,7 +557,7 @@ public class MotorcycleDiyController : ControllerBase
 	{
 		MotorUseSkinRequest val = MotorUseSkinRequest.Create();
 		val.SkinId = skinId;
-		Net.Instance.Call((ERequestMessageId)19760, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27613, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -567,7 +572,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22488);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28912);
 				}
 			}
 		}), 0);
@@ -579,7 +584,7 @@ public class MotorcycleDiyController : ControllerBase
 		val.StickerEquipped.AddRange((IEnumerable<int>)stickerIds);
 		val.DecorationsEquipped.AddRange((IEnumerable<int>)decorateIds);
 		val.FrameEquipped = frameId;
-		Net.Instance.Call((ERequestMessageId)27172, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15839, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -594,7 +599,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26904);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29607);
 				}
 			}
 		}), 0);
@@ -609,7 +614,7 @@ public class MotorcycleDiyController : ControllerBase
 		val2.FrameEquipped = frameId;
 		val.Preset = val2;
 		val.Name = name;
-		Net.Instance.Call((ERequestMessageId)19553, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19105, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -627,7 +632,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22153);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28517);
 				}
 			}
 		}), 0);
@@ -654,7 +659,7 @@ public class MotorcycleDiyController : ControllerBase
 	{
 		MotorOutlookDeletePresetRequest val = MotorOutlookDeletePresetRequest.Create();
 		val.Id = presetId;
-		Net.Instance.Call((ERequestMessageId)27629, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26081, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -670,7 +675,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16772);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15677);
 				}
 			}
 		}), 0);
@@ -706,7 +711,7 @@ public class MotorcycleDiyController : ControllerBase
 		val3.Preset = val2;
 		val3.Name = name;
 		val.PresetPlan = val3;
-		Net.Instance.Call((ERequestMessageId)26832, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17383, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -722,7 +727,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 23910);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 22763);
 				}
 			}
 		}), 0);
@@ -753,7 +758,7 @@ public class MotorcycleDiyController : ControllerBase
 	{
 		MotorUseSceneRequest val = MotorUseSceneRequest.Create();
 		val.SceneId = sceneId;
-		Net.Instance.Call((ERequestMessageId)15459, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19879, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -770,7 +775,7 @@ public class MotorcycleDiyController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26625);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22555);
 				}
 			}
 		}), 0);
@@ -816,9 +821,24 @@ public class MotorcycleDiyController : ControllerBase
 		}
 		EquipMotorSkinRequest(motorSkinId, () =>
 		{
-			UiManager.Instance.OpenView(EUiViewName.MotorcycleDiySkinView);
+			UiManager.Instance.OpenView(EUiViewName.MotorcycleDiySkinView, null, (bool success, int _) =>
+			{
+				if (success)
+				{
+					CloseDiyRootViewIfSkinNotEditable();
+				}
+			});
 			MotorcycleDiyModel.Instance.CheckRedDotForAnyItem(motorSkinId);
 		});
+	}
+
+	public void CloseDiyRootViewIfSkinNotEditable()
+	{
+		if (!MotorcycleDiyModel.Instance.IsEquippedSkinEditable() && !UiModel.Instance.InNormalQueue && UiManager.Instance.GetViewByName(EUiViewName.MotorcycleDiyRootView) != null)
+		{
+			MotorcycleDiyModel.Instance.ResetSelectedItemInfo();
+			UiManager.Instance.CloseView(EUiViewName.MotorcycleDiyRootView);
+		}
 	}
 
 	public void OpenRootViewByReward(List<RewardItemData> motorItemDataList, int jumpDiyType = 0)
@@ -961,16 +981,16 @@ public class MotorcycleDiyController : ControllerBase
 		goto IL_0090;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenMotorcycleScenePopupView_003Ed__28))]
+	[AsyncStateMachine(typeof(_003COpenMotorcycleScenePopupView_003Ed__29))]
 	public UniTask<bool> OpenMotorcycleScenePopupView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenMotorcycleScenePopupView_003Ed__28 obj = default;
+		_003COpenMotorcycleScenePopupView_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenMotorcycleScenePopupView_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenMotorcycleScenePopupView_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

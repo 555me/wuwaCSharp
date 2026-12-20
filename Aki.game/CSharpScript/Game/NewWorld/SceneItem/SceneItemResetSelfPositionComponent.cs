@@ -57,7 +57,7 @@ public class SceneItemResetSelfPositionComponent : EntityComponent
 		MoveSyncComp = ((EntityComponent)this).Entity.CheckGetComponent<SceneItemMovementSyncComponent>();
 		if (((EntityComponent)this).Entity.CheckGetComponent<SceneItemManipulatableComponent>() == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ActorComp.CreatureData.GetPbDataId())));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemResetSelfPositionComponent] OnStart失败，实体不是可被控物", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ActorComp.CreatureData.GetPbDataId())));
 			return false;
 		}
 		DisableTickChecking("[SceneItemResetSelfPositionComponent] 初始关闭检查距离Tick");

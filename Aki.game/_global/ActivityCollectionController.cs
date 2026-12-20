@@ -89,7 +89,7 @@ public class ActivityCollectionController : ActivityControllerBase
 	{
 		GatherActivityRewardRequest val = GatherActivityRewardRequest.Create();
 		val.GatherTaskId = id;
-		Net.Instance.Call((ERequestMessageId)22600, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19281, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -98,7 +98,7 @@ public class ActivityCollectionController : ActivityControllerBase
 			GatherActivityRewardResponse val2 = (GatherActivityRewardResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29225);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17968);
 			}
 		}), 0);
 	}

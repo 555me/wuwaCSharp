@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct AbyssSynthesis : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? DecomposeInfoCache;
+	private Dictionary<int, int>? DecomposeInfoCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -122,13 +121,7 @@ public struct AbyssSynthesis : IFlatbufferObject
 	{
 		if (DecomposeInfoCache == null)
 		{
-			DecomposeInfoCache = DecomposeInfoIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DecomposeInfoCache = DecomposeInfoIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetDecomposeInfoFrozenDict()
-	{
-		EnsureDecomposeInfoCacheIfNeeded();
-		return DecomposeInfoCache;
 	}
 }

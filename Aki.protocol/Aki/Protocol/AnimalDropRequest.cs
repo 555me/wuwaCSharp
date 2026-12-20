@@ -11,7 +11,7 @@ public sealed class AnimalDropRequest : IMessage<AnimalDropRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class AnimalDropRequest : IMessage<AnimalDropRequest>, IMessage, I
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AnimalDropRequest : IMessage<AnimalDropRequest>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

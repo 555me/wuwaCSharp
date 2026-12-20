@@ -11,11 +11,11 @@ public sealed class ActionFinishImmediatelyNotify : IMessage<ActionFinishImmedia
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 11;
+	public const int PlayerIdFieldNumber = 6;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 9;
+	public const int IncIdFieldNumber = 8;
 
 	private int incId_;
 
@@ -151,15 +151,15 @@ public sealed class ActionFinishImmediatelyNotify : IMessage<ActionFinishImmedia
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(IncId);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(PlayerId);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ActionFinishImmediatelyNotify : IMessage<ActionFinishImmedia
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				IncId = input.ReadInt32();
-				break;
-			case 88u:
+			case 48u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 64u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

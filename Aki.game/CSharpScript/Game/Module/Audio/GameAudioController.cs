@@ -75,11 +75,37 @@ public class GameAudioController : ControllerBase
 
 	private readonly RoleAudioVolumeInfo RoleAudioVolumeInfo = new RoleAudioVolumeInfo();
 
+	private readonly PlayerAudioEnvironment PlayerEnvironment = new PlayerAudioEnvironment();
+
+	private Entity? PlayerWaterEntity;
+
+	private bool? PlayerInWater;
+
+	private bool WaterAudioTeleporting;
+
+	private bool WaterAudioStopped;
+
 	private readonly StateRef WeatherType = new StateRef("weather_type", "none");
 
 	private readonly StateRef CountryType = new StateRef("country", "none");
 
 	private readonly StateRef JinXiAreaState = new StateRef("patch_jinxi_openbox_state", "none");
+
+	private const string SCENE_MUSIC_MUTE_GROUP = "mute_scene_music";
+
+	private const string SCENE_MUSIC_MUTE_STATE = "mute";
+
+	private const string SCENE_MUSIC_NONE_STATE = "none";
+
+	private readonly HashSet<string> SceneMusicMuteReasons = new HashSet<string>();
+
+	private readonly Dictionary<string, float> SceneMusicMuteDelayReasons = new Dictionary<string, float>();
+
+	private readonly List<string> SceneMusicMuteDelayKeys = new List<string>();
+
+	private bool SceneMusicMuted;
+
+	private bool SceneMusicMuteDirty;
 
 	private float DeltaTime;
 
@@ -117,6 +143,8 @@ public class GameAudioController : ControllerBase
 
 	private static GameAudioController? _Instance;
 
+	protected override bool IsTickEvenPausedInternal => true;
+
 	private string MonsterFightMusicEvent
 	{
 		get
@@ -135,6 +163,22 @@ public class GameAudioController : ControllerBase
 	public bool IsPlayingBattleMusic => PlayBattleMusic;
 
 	public static GameAudioController Instance => _Instance;
+
+	private void OnPlayerAudioRoleChanged(EntityHandle newEntity, EntityHandle? oldEntity)
+	{
+		PlayerEnvironment.Bind(newEntity);
+		BindPlayerWaterEntity((Entity?)(object)newEntity.Entity);
+	}
+
+	public void SetUpdatePlayerAudioDynamicTrace(bool force = false)
+	{
+		PlayerEnvironment.SetUpdateAudioDynamicTrace(force);
+	}
+
+	public void UpdatePlayerAudioLocation(CharacterAudioComponent audioComponent, CharacterActorComponent? actorComponent)
+	{
+		PlayerEnvironment.UpdatePlayerLocation(audioComponent, actorComponent);
+	}
 
 	public void UpdatePlayerLocation(Vector location)
 	{
@@ -162,6 +206,7 @@ public class GameAudioController : ControllerBase
 		{
 			OnChangeArea(null, null);
 		}
+		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnPlayerAudioRoleChanged);
 		EventSystem.Instance.Add<int>(EEventName.PauseGame, OnPauseGame);
 		EventSystem.Instance.Add(EEventName.AfterLoadMap, (Action)OnAfterLoadMap);
 		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
@@ -180,25 +225,36 @@ public class GameAudioController : ControllerBase
 		EventSystem.Instance.Add<int>(EEventName.OnEnterLevelPlayNotify, OnEnterLevelPlayNotify);
 		EventSystem.Instance.Add<int>(EEventName.OnLeaveLevelPlayNotify, OnLeaveLevelPlayNotify);
 		EventSystem.Instance.Add<bool>(EEventName.TeleportStart, OnTeleportStart);
-		Net.Instance.Register((ENotifyMessageId)17667, (Action<IMessage, CallbackStatus>)OnUpdateAudioStateNotify);
+		Net.Instance.Register((ENotifyMessageId)29124, (Action<IMessage, CallbackStatus>)OnUpdateAudioStateNotify);
 		RoleAudioVolumeInfo.Init();
+		ClearWaterAudio();
+		WaterAudioStopped = false;
+		BindPlayerWaterEntity((Entity?)(object)SceneTeamModel.Instance.GetCurrentEntity?.Entity);
 		InitMorphAudioConfig();
 		return true;
 	}
 
 	protected override void OnTick(float delta)
 	{
-		DeltaTime += delta;
-		if (DeltaTime > 20000f)
+		TickSceneMusicMute(delta);
+		if (!TickSystem.Instance.IsPaused)
 		{
-			DeltaTime = 0f;
-			GameAudioModel.Instance?.CheckTimeOutCooldownRecords();
+			PlayerEnvironment.Tick();
+			DeltaTime += delta;
+			if (DeltaTime > 20000f)
+			{
+				DeltaTime = 0f;
+				GameAudioModel.Instance?.CheckTimeOutCooldownRecords();
+			}
+			RoleAudioVolumeInfo.Update();
 		}
-		RoleAudioVolumeInfo.Update();
 	}
 
 	protected override bool OnClear()
 	{
+		EventSystem.Instance.Remove(EEventName.OnChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnPlayerAudioRoleChanged));
+		PlayerEnvironment.Clear();
+		ClearWaterAudio();
 		EventSystem.Instance.Remove(EEventName.PauseGame, (Delegate)new Action<int>(OnPauseGame));
 		EventSystem.Instance.Remove(EEventName.AfterLoadMap, (Action)OnAfterLoadMap);
 		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
@@ -216,9 +272,94 @@ public class GameAudioController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.OnEnterLevelPlayNotify, (Delegate)new Action<int>(OnEnterLevelPlayNotify));
 		EventSystem.Instance.Remove(EEventName.OnLeaveLevelPlayNotify, (Delegate)new Action<int>(OnLeaveLevelPlayNotify));
 		EventSystem.Instance.Remove(EEventName.TeleportStart, (Delegate)new Action<bool>(OnTeleportStart));
-		Net.Instance.UnRegister((ENotifyMessageId)17667);
+		Net.Instance.UnRegister((ENotifyMessageId)29124);
 		RoleAudioVolumeInfo.Clear();
+		ClearSceneMusicMute();
 		return true;
+	}
+
+	public void AddSceneMusicMuteReason(string reason)
+	{
+		bool flag = SceneMusicMuteDelayReasons.Remove(reason);
+		if (SceneMusicMuteReasons.Add(reason))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("reason", reason);
+			buffer[1] = ("cancelDelay", flag);
+			buffer[2] = ("count", SceneMusicMuteReasons.Count);
+			instance.Info((ELogModule)34, (ELogAuthor)7, "[Game.SceneMusicMute] 添加屏蔽来源", (ReadOnlySpan<(string, object)>)buffer);
+			SetSceneMusicMuted(muted: true);
+		}
+	}
+
+	public void RemoveSceneMusicMuteReason(string reason, float delayMs = 0f)
+	{
+		if (SceneMusicMuteReasons.Remove(reason))
+		{
+			if (delayMs > 0f)
+			{
+				SceneMusicMuteDelayReasons[reason] = delayMs;
+			}
+			else
+			{
+				SceneMusicMuteDirty = true;
+			}
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("reason", reason);
+			buffer[1] = ("delayMs", delayMs);
+			buffer[2] = ("count", SceneMusicMuteReasons.Count);
+			buffer[3] = ("delayCount", SceneMusicMuteDelayReasons.Count);
+			instance.Info((ELogModule)34, (ELogAuthor)7, "[Game.SceneMusicMute] 移除屏蔽来源", (ReadOnlySpan<(string, object)>)buffer);
+		}
+	}
+
+	private void TickSceneMusicMute(float delta)
+	{
+		if (SceneMusicMuteDelayReasons.Count > 0)
+		{
+			SceneMusicMuteDelayKeys.Clear();
+			SceneMusicMuteDelayKeys.AddRange(SceneMusicMuteDelayReasons.Keys);
+			foreach (string sceneMusicMuteDelayKey in SceneMusicMuteDelayKeys)
+			{
+				float num = SceneMusicMuteDelayReasons[sceneMusicMuteDelayKey] - delta;
+				if (num > 0f)
+				{
+					SceneMusicMuteDelayReasons[sceneMusicMuteDelayKey] = num;
+					continue;
+				}
+				SceneMusicMuteDelayReasons.Remove(sceneMusicMuteDelayKey);
+				SceneMusicMuteDirty = true;
+				Log.Instance.Info((ELogModule)34, (ELogAuthor)7, "[Game.SceneMusicMute] 屏蔽来源延迟释放结束", new ReadOnlySpan<(string, object)>(("reason", (object)sceneMusicMuteDelayKey)));
+			}
+		}
+		if (SceneMusicMuteDirty)
+		{
+			SceneMusicMuteDirty = false;
+			if (SceneMusicMuteReasons.Count == 0 && SceneMusicMuteDelayReasons.Count == 0)
+			{
+				SetSceneMusicMuted(muted: false);
+			}
+		}
+	}
+
+	private void SetSceneMusicMuted(bool muted)
+	{
+		if (SceneMusicMuted != muted)
+		{
+			SceneMusicMuted = muted;
+			AudioSystem.Instance.SetState("mute_scene_music", muted ? "mute" : "none", true);
+			Log.Instance.Info((ELogModule)34, (ELogAuthor)7, "[Game.SceneMusicMute] SetState", new ReadOnlySpan<(string, object)>(("muted", (object)muted)));
+		}
+	}
+
+	private void ClearSceneMusicMute()
+	{
+		SceneMusicMuteReasons.Clear();
+		SceneMusicMuteDelayReasons.Clear();
+		SceneMusicMuteDirty = false;
+		SetSceneMusicMuted(muted: false);
 	}
 
 	private void OnAfterLoadMap()
@@ -245,6 +386,8 @@ public class GameAudioController : ControllerBase
 
 	private void OnWorldDone()
 	{
+		WaterAudioStopped = false;
+		BindPlayerWaterEntity((Entity?)(object)SceneTeamModel.Instance.GetCurrentEntity?.Entity);
 		UpdateWeatherType();
 		AudioSystem.Instance.PostEvent("on_world_done");
 	}
@@ -315,18 +458,19 @@ public class GameAudioController : ControllerBase
 
 	private void OnClearWorld()
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		ClearWaterAudio();
 		ref Nullable mapConfig = ref MapConfig;
 		object value;
 		MapAudio val;
@@ -377,6 +521,8 @@ public class GameAudioController : ControllerBase
 
 	private void OnTeleportComplete(TeleportContext? context)
 	{
+		WaterAudioTeleporting = false;
+		RefreshPlayerUnderwaterState();
 		UpdateWeatherType();
 	}
 
@@ -554,6 +700,8 @@ public class GameAudioController : ControllerBase
 
 	protected void OnTeleportStart(bool b)
 	{
+		WaterAudioTeleporting = true;
+		SetPlayerInWater(inWater: false);
 		UpdateLevelPlayState(state: false);
 	}
 
@@ -1583,6 +1731,81 @@ public class GameAudioController : ControllerBase
 		}
 	}
 
+	public void CleanAudioOnSysSettlement()
+	{
+		AudioSystem.Instance.PostEvent("clean_audio_on_sys_settlement");
+	}
+
+	private void BindPlayerWaterEntity(Entity? entity)
+	{
+		if (!WaterAudioStopped)
+		{
+			PlayerWaterEntity = entity;
+			RefreshPlayerUnderwaterState();
+		}
+	}
+
+	internal void OnUnderwaterAudioChanged(BaseAudioComponent component, bool? underwater)
+	{
+		if (!WaterAudioStopped)
+		{
+			if (PlayerWaterEntity == null && underwater.HasValue && (object)((EntityComponent)component).Entity == SceneTeamModel.Instance.GetCurrentEntity?.Entity)
+			{
+				PlayerWaterEntity = ((EntityComponent)component).Entity;
+			}
+			if (PlayerWaterEntity == ((EntityComponent)component).Entity && !WaterAudioTeleporting)
+			{
+				SetPlayerInWater(underwater == true);
+			}
+		}
+	}
+
+	internal void OnUnderwaterAudioEnded(BaseAudioComponent component)
+	{
+		if (PlayerWaterEntity == ((EntityComponent)component).Entity)
+		{
+			PlayerWaterEntity = null;
+			SetPlayerInWater(inWater: false);
+		}
+	}
+
+	private void RefreshPlayerUnderwaterState()
+	{
+		if (WaterAudioTeleporting || WaterAudioStopped)
+		{
+			SetPlayerInWater(inWater: false);
+			return;
+		}
+		Entity playerWaterEntity = PlayerWaterEntity;
+		BaseAudioComponent baseAudioComponent = ((playerWaterEntity != null) ? playerWaterEntity.GetComponent<BaseAudioComponent>() : null);
+		bool? flag = null;
+		if (playerWaterEntity != null && ((ObjectBase)playerWaterEntity).Valid && baseAudioComponent != null && ((EntityComponent)baseAudioComponent).Valid && ((EntityComponent)baseAudioComponent).Active)
+		{
+			flag = baseAudioComponent.RefreshUnderwaterState(notifyController: false);
+		}
+		if (PlayerWaterEntity == playerWaterEntity && !WaterAudioTeleporting && !WaterAudioStopped)
+		{
+			SetPlayerInWater(flag == true);
+		}
+	}
+
+	private void SetPlayerInWater(bool inWater)
+	{
+		if (PlayerInWater != inWater)
+		{
+			PlayerInWater = inWater;
+			AudioSystem.Instance.SetState("underwater", inWater ? "true" : "none", true);
+		}
+	}
+
+	private void ClearWaterAudio()
+	{
+		WaterAudioStopped = true;
+		PlayerWaterEntity = null;
+		WaterAudioTeleporting = false;
+		SetPlayerInWater(inWater: false);
+	}
+
 	public static GameAudioController GetOrCreateInstance()
 	{
 		if (_Instance == null)
@@ -1618,11 +1841,11 @@ public class GameAudioController : ControllerBase
 
 	public GameAudioController()
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Expected Obj, but got Unknown
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Expected Obj, but got Unknown
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Expected Obj, but got Unknown
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Expected Obj, but got Unknown
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Expected Obj, but got Unknown
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Expected Obj, but got Unknown
 	}
 }

@@ -200,14 +200,14 @@ public class SolarSchoolController : ActivityControllerBase
 					{
 						if (request != null)
 						{
-							Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 读档已废弃旧局，本批不再发送", new ReadOnlySpan<(string, object)>(("sentCount", (object)request.SyncData.Count)));
+							Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 读档已废弃旧局，本批不再发送", new ReadOnlySpan<(string, object)>(("sentCount", (object)request.SyncData.Count)));
 						}
 					}
 					else if (session.HasFailed)
 					{
 						if (request != null)
 						{
-							Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 前序批量同步失败，本批不再发送", new ReadOnlySpan<(string, object)>(("sentCount", (object)request.SyncData.Count)));
+							Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 前序批量同步失败，本批不再发送", new ReadOnlySpan<(string, object)>(("sentCount", (object)request.SyncData.Count)));
 						}
 					}
 					else
@@ -231,7 +231,7 @@ public class SolarSchoolController : ActivityControllerBase
 					IL_014b:
 					val.GetResult();
 					_003CrequestSent_003E5__3 = true;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28917, (IMessage)(object)request, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16716, (IMessage)(object)request, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -255,12 +255,12 @@ public class SolarSchoolController : ActivityControllerBase
 						buffer[1] = ("failedIndex", num2);
 						buffer[2] = ("failedCase", val5);
 						buffer[3] = ("sentCount", request.SyncData.Count);
-						instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步上报失败，强制退出局内", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步上报失败，强制退出局内", (ReadOnlySpan<(string, object)>)buffer);
 						if (session == solarSchoolController.CurrentBatchSyncSession)
 						{
 							if (val4 != null && (int)val4.ErrorCode != 0)
 							{
-								solarSchoolController.ShowServerFailedTip(val4.ErrorCode, (EResponseMessageId)26100);
+								solarSchoolController.ShowServerFailedTip(val4.ErrorCode, (EResponseMessageId)24161);
 							}
 							solarSchoolController.ExitGameplayOnServerFailed();
 						}
@@ -270,7 +270,7 @@ public class SolarSchoolController : ActivityControllerBase
 				catch (Exception ex)
 				{
 					session.HasFailed = true;
-					Log.Instance.ErrorWithStack((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步异常，强制退出局内", ex, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.ErrorWithStack((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步异常，强制退出局内", ex, default(ReadOnlySpan<(string, object)>));
 					if (session == solarSchoolController.CurrentBatchSyncSession)
 					{
 						solarSchoolController.ExitGameplayOnServerFailed();
@@ -362,7 +362,7 @@ public class SolarSchoolController : ActivityControllerBase
 					Awaiter<IMessage> val;
 					if (num != 0)
 					{
-						val = Net.Instance.CallAsync((ERequestMessageId)15073, (IMessage)(object)request, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)27650, (IMessage)(object)request, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -382,7 +382,7 @@ public class SolarSchoolController : ActivityControllerBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 读档请求执行异常", ex, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.ErrorWithStack((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 读档请求执行异常", ex, default(ReadOnlySpan<(string, object)>));
 					onFinish?.Invoke(obj: false);
 					goto end_IL_000e;
 				}
@@ -392,12 +392,12 @@ public class SolarSchoolController : ActivityControllerBase
 					{
 						if ((int)val2.ErrorCode == 3100484)
 						{
-							solarSchoolController.ShowServerFailedTip(val2.ErrorCode, (EResponseMessageId)18031);
+							solarSchoolController.ShowServerFailedTip(val2.ErrorCode, (EResponseMessageId)25460);
 							solarSchoolController.ExitGameplayOnServerFailed();
 						}
 						else
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18031);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25460);
 						}
 					}
 					onFinish?.Invoke(obj: false);
@@ -518,7 +518,7 @@ public class SolarSchoolController : ActivityControllerBase
 					}
 					catch (Exception ex)
 					{
-						Log.Instance.ErrorWithStack((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 网络请求队列执行异常", ex, default(ReadOnlySpan<(string, object)>));
+						Log.Instance.ErrorWithStack((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 网络请求队列执行异常", ex, default(ReadOnlySpan<(string, object)>));
 					}
 					goto IL_00c5;
 					end_IL_0026:;
@@ -592,9 +592,9 @@ public class SolarSchoolController : ActivityControllerBase
 			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
@@ -602,17 +602,17 @@ public class SolarSchoolController : ActivityControllerBase
 			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0355: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0362: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fe: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			SolarSchoolController solarSchoolController = _003C_003E4__this;
 			try
@@ -632,7 +632,7 @@ public class SolarSchoolController : ActivityControllerBase
 							val = _003C_003Eu__2;
 							_003C_003Eu__2 = default;
 							num = (_003C_003E1__state = -1);
-							goto IL_01da;
+							goto IL_01e7;
 						}
 						YieldAwaitable val2 = UniTask.Yield();
 						val3 = val2.GetAwaiter();
@@ -657,7 +657,7 @@ public class SolarSchoolController : ActivityControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("slotId", request.SavePb.Preview.SlotId);
 						buffer[1] = ("reason", request.Reason);
-						instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存档取消：前序批量同步失败", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存档取消：前序批量同步失败", (ReadOnlySpan<(string, object)>)buffer);
 						if (session == solarSchoolController.CurrentBatchSyncSession)
 						{
 							solarSchoolController.ExitGameplayOnServerFailed();
@@ -666,9 +666,9 @@ public class SolarSchoolController : ActivityControllerBase
 					else
 					{
 						_003Cmodel_003E5__3 = SolarSchoolGamePlayModel.Instance;
-						if (session == solarSchoolController.CurrentBatchSyncSession && _003Cmodel_003E5__3.IsInGamePlay && _003Cmodel_003E5__3.ActivityId == request.ActivityId)
+						if (!session.IsDiscarded && session == solarSchoolController.CurrentBatchSyncSession && _003Cmodel_003E5__3.IsInGamePlay && _003Cmodel_003E5__3.ActivityId == request.ActivityId)
 						{
-							val = Net.Instance.CallAsync((ERequestMessageId)18477, (IMessage)(object)request, 0).GetAwaiter();
+							val = Net.Instance.CallAsync((ERequestMessageId)23862, (IMessage)(object)request, 0).GetAwaiter();
 							if (!val.IsCompleted)
 							{
 								num = (_003C_003E1__state = 1);
@@ -676,11 +676,11 @@ public class SolarSchoolController : ActivityControllerBase
 								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSendSaveAsync_003Ed__55>(ref val, ref this);
 								return;
 							}
-							goto IL_01da;
+							goto IL_01e7;
 						}
 					}
 					goto end_IL_001a;
-					IL_01da:
+					IL_01e7:
 					IMessage result = val.GetResult();
 					SolarSchoolSaveResponse val4 = (SolarSchoolSaveResponse)(object)((result is SolarSchoolSaveResponse) ? result : null);
 					if (session == solarSchoolController.CurrentBatchSyncSession && _003Cmodel_003E5__3.IsInGamePlay && _003Cmodel_003E5__3.ActivityId == request.ActivityId)
@@ -693,10 +693,10 @@ public class SolarSchoolController : ActivityControllerBase
 							buffer2[0] = ("errorCode", (val4 != null) ? new Nullable(val4.ErrorCode) : ((Nullable)null));
 							buffer2[1] = ("slotId", slotId);
 							buffer2[2] = ("reason", request.Reason);
-							instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存档失败，强制退出局内", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存档失败，强制退出局内", (ReadOnlySpan<(string, object)>)buffer2);
 							if (val4 != null)
 							{
-								solarSchoolController.ShowServerFailedTip(val4.ErrorCode, (EResponseMessageId)21936);
+								solarSchoolController.ShowServerFailedTip(val4.ErrorCode, (EResponseMessageId)29934);
 							}
 							solarSchoolController.ExitGameplayOnServerFailed();
 						}
@@ -707,7 +707,7 @@ public class SolarSchoolController : ActivityControllerBase
 							buffer3[0] = ("slotId", slotId);
 							buffer3[1] = ("reason", request.Reason);
 							buffer3[2] = ("gameDay", request.SavePb.Preview.GameDay);
-							instance3.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存档成功", (ReadOnlySpan<(string, object)>)buffer3);
+							instance3.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存档成功", (ReadOnlySpan<(string, object)>)buffer3);
 							SolarSchoolModel.Instance.SetFlowData((IEnumerable<SolarSchoolFlowPb>)val4.Flow);
 							SolarSchoolModel.Instance.GetActivityData(request.ActivityId)?.UpdateSavePreview(request.SavePb.Preview);
 							EventSystem.Instance.Emit(EEventName.SolarSchoolSaveUpdate);
@@ -719,7 +719,7 @@ public class SolarSchoolController : ActivityControllerBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存档请求执行异常", ex, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.ErrorWithStack((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存档请求执行异常", ex, default(ReadOnlySpan<(string, object)>));
 					if (session == solarSchoolController.CurrentBatchSyncSession)
 					{
 						solarSchoolController.ExitGameplayOnServerFailed();
@@ -802,7 +802,7 @@ public class SolarSchoolController : ActivityControllerBase
 					double num2 = solarSchoolController.LastBatchSyncResponseTime.Value + 500.0 - TimerSystem.RealTimeInstance.Now;
 					if (!(num2 <= 0.0))
 					{
-						Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 距上批同步不足冷却时间，延后发送", new ReadOnlySpan<(string, object)>(("waitMs", (object)num2)));
+						Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 距上批同步不足冷却时间，延后发送", new ReadOnlySpan<(string, object)>(("waitMs", (object)num2)));
 						UniTask val2 = TimerSystem.RealTimeInstance.Wait((float)Math.Max(num2, 20.0), (Stat)null);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
@@ -903,14 +903,14 @@ public class SolarSchoolController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16887, (Action<IMessage, CallbackStatus>)OnSolarSchoolTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15173, (Action<IMessage, CallbackStatus>)OnSolarSchoolGalleryUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28777, (Action<IMessage, CallbackStatus>)OnSolarSchoolTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16721, (Action<IMessage, CallbackStatus>)OnSolarSchoolGalleryUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16887);
-		Net.Instance.UnRegister((ENotifyMessageId)15173);
+		Net.Instance.UnRegister((ENotifyMessageId)28777);
+		Net.Instance.UnRegister((ENotifyMessageId)16721);
 	}
 
 	private void OnSolarSchoolGalleryUpdateNotify(IMessage? msg, CallbackStatus? _)
@@ -960,7 +960,7 @@ public class SolarSchoolController : ActivityControllerBase
 		SolarSchoolSetFlowRequest val = SolarSchoolSetFlowRequest.Create();
 		val.SolarSchoolFlowId = flowId;
 		val.ReadPlot.Add(plotId);
-		Net.Instance.Call((ERequestMessageId)21219, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22302, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
@@ -971,7 +971,7 @@ public class SolarSchoolController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27809);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20007);
 				FinishReadPlotRequest();
 			}
 			else
@@ -995,7 +995,7 @@ public class SolarSchoolController : ActivityControllerBase
 		SolarSchoolOneKeyRewardRequest val = SolarSchoolOneKeyRewardRequest.Create();
 		val.TaskType = taskType;
 		val.TaskId.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)22187, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25609, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1004,7 +1004,7 @@ public class SolarSchoolController : ActivityControllerBase
 			SolarSchoolOneKeyRewardResponse val2 = (SolarSchoolOneKeyRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26713);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15999);
 			}
 		}), 0);
 	}
@@ -1013,7 +1013,7 @@ public class SolarSchoolController : ActivityControllerBase
 	{
 		SolarSchoolTaskProgressRewardRequest val = SolarSchoolTaskProgressRewardRequest.Create();
 		val.ActivityId = activity;
-		Net.Instance.Call((ERequestMessageId)22424, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22033, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1022,7 +1022,7 @@ public class SolarSchoolController : ActivityControllerBase
 			SolarSchoolTaskProgressRewardResponse val2 = (SolarSchoolTaskProgressRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18486);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19913);
 			}
 			else
 			{
@@ -1041,7 +1041,7 @@ public class SolarSchoolController : ActivityControllerBase
 	{
 		SolarSchoolOneKeyGalleryRewardRequest val = SolarSchoolOneKeyGalleryRewardRequest.Create();
 		val.Id.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)26247, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23391, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1050,7 +1050,7 @@ public class SolarSchoolController : ActivityControllerBase
 			SolarSchoolOneKeyGalleryRewardResponse val2 = (SolarSchoolOneKeyGalleryRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19859);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21496);
 			}
 		}), 0);
 	}
@@ -1197,7 +1197,7 @@ public class SolarSchoolController : ActivityControllerBase
 	public void DiscardBatchSync()
 	{
 		CurrentBatchSyncSession.IsDiscarded = true;
-		ResetBatchSync();
+		ClearPendingSync();
 	}
 
 	public void DiscardPendingSyncBeforeNewCycle()
@@ -1216,7 +1216,7 @@ public class SolarSchoolController : ActivityControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("count", PendingSyncList.Count);
 		buffer[1] = ("dataCases", string.Join(",", list));
-		instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 新周目存档前存在未发送的批量同步，已丢弃", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 新周目存档前存在未发送的批量同步，已丢弃", (ReadOnlySpan<(string, object)>)buffer);
 		ClearPendingSync();
 	}
 
@@ -1253,7 +1253,7 @@ public class SolarSchoolController : ActivityControllerBase
 		if (PendingSyncList.Count > 0 && activityId == 0)
 		{
 			session.HasFailed = true;
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步丢弃：ActivityId 已清空", new ReadOnlySpan<(string, object)>(("count", (object)PendingSyncList.Count)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步丢弃：ActivityId 已清空", new ReadOnlySpan<(string, object)>(("count", (object)PendingSyncList.Count)));
 		}
 		ClearPendingSync();
 		UniTaskCompletionSource<bool> completionSource = new UniTaskCompletionSource<bool>();
@@ -1288,7 +1288,7 @@ public class SolarSchoolController : ActivityControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("count", PendingSyncList.Count);
 			buffer[1] = ("max", 256);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：条数超过服务器上限", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：条数超过服务器上限", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (PendingSyncList.Count > 0 && gameDayNow <= PredictedLastSyncedGameDay)
 		{
@@ -1297,7 +1297,7 @@ public class SolarSchoolController : ActivityControllerBase
 			buffer2[0] = ("gameDayNow", gameDayNow);
 			buffer2[1] = ("lastSyncedGameDay", PredictedLastSyncedGameDay);
 			buffer2[2] = ("count", PendingSyncList.Count);
-			instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：该 GameDay 已同步过", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：该 GameDay 已同步过", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		SolarSchoolGamePlayModel instance3 = SolarSchoolGamePlayModel.Instance;
 		int num = Math.Max(gameDayNow - PredictedLastSyncedGameDay, 0);
@@ -1315,7 +1315,7 @@ public class SolarSchoolController : ActivityControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("attr", key);
 				buffer3[1] = ("activityId", instance3.ActivityId);
-				instance4.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：属性配置缺失", (ReadOnlySpan<(string, object)>)buffer3);
+				instance4.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：属性配置缺失", (ReadOnlySpan<(string, object)>)buffer3);
 				continue;
 			}
 			long num2 = (long)item.AttrAdd - (long)item.AttrCost;
@@ -1342,7 +1342,7 @@ public class SolarSchoolController : ActivityControllerBase
 			ref(string, object) reference2 = ref buffer4[6];
 			value2 = attrConfig.Value;
 			reference2 = ("max", value2.MaxValue);
-			instance5.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：属性最终值越界", (ReadOnlySpan<(string, object)>)buffer4);
+			instance5.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：属性最终值越界", (ReadOnlySpan<(string, object)>)buffer4);
 			goto IL_0363;
 			IL_0363:
 			long valueOrDefault = pendingItemAttrQuota.GetValueOrDefault(key, 0L);
@@ -1361,7 +1361,7 @@ public class SolarSchoolController : ActivityControllerBase
 				value2 = attrConfig.Value;
 				reference3 = ("dailyMax", value2.DailyMax);
 				buffer5[6] = ("dayFactor", num);
-				instance6.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：属性净增长超过额度", (ReadOnlySpan<(string, object)>)buffer5);
+				instance6.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：属性净增长超过额度", (ReadOnlySpan<(string, object)>)buffer5);
 			}
 			if (key == ESolarSchoolSecondAttr.Money && item.AttrAdd > num4)
 			{
@@ -1374,7 +1374,7 @@ public class SolarSchoolController : ActivityControllerBase
 				value2 = attrConfig.Value;
 				reference4 = ("dailyMax", value2.DailyMax);
 				buffer6[4] = ("dayFactor", num);
-				instance7.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：货币总获得超过额度", (ReadOnlySpan<(string, object)>)buffer6);
+				instance7.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 批量同步预判失败：货币总获得超过额度", (ReadOnlySpan<(string, object)>)buffer6);
 			}
 		}
 	}
@@ -1467,7 +1467,7 @@ public class SolarSchoolController : ActivityControllerBase
 	{
 		SolarSchoolReachEndingRequest val = SolarSchoolReachEndingRequest.Create();
 		val.Id.Add(endingId);
-		Net.Instance.Call((ERequestMessageId)27408, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27886, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1480,7 +1480,7 @@ public class SolarSchoolController : ActivityControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("errorCode", val2.ErrorCode);
 				buffer[1] = ("endingId", endingId);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 结局达成上报失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 结局达成上报失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}
@@ -1507,7 +1507,7 @@ public class SolarSchoolController : ActivityControllerBase
 			buffer[0] = ("slotId", slotId);
 			buffer[1] = ("activityId", activityId);
 			buffer[2] = ("可用范围", $"1~{saveSlotCount - 1}");
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 手动存档失败：槽位越界或试图覆盖自动档", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 手动存档失败：槽位越界或试图覆盖自动档", (ReadOnlySpan<(string, object)>)buffer);
 			onFinish?.Invoke(obj: false);
 		}
 		else
@@ -1535,7 +1535,7 @@ public class SolarSchoolController : ActivityControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("reason", reason);
 			buffer[1] = ("slotId", slotId);
-			instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存档失败：本周快照尚未定格", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存档失败：本周快照尚未定格", (ReadOnlySpan<(string, object)>)buffer);
 			onFinish?.Invoke(obj: false);
 			return;
 		}

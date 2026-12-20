@@ -104,7 +104,7 @@ public class WeeklyRogueArtifactItem : GridProxyAbstract<RogueWeeklyEntry>
 		RogueWeeklyBuffPool value;
 		if (!rogueWeeklyBuffPool.HasValue)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "刷新周常肉鸽信物格子失败，找不到对应的配置", new ReadOnlySpan<(string, object)>(("ConfigId", (object)ConfigId)));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "刷新周常肉鸽信物格子失败，找不到对应的配置", new ReadOnlySpan<(string, object)>(("ConfigId", (object)ConfigId)));
 		}
 		else if (WeeklyRogueModel.Instance.DescMode == EDescModel.SIMPLE)
 		{
@@ -132,7 +132,7 @@ public class WeeklyRogueArtifactItem : GridProxyAbstract<RogueWeeklyEntry>
 		Nullable rogueWeeklyBuffPool = WeeklyRogueConfig.Instance.GetRogueWeeklyBuffPool(configId);
 		if (!rogueWeeklyBuffPool.HasValue)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "刷新周常肉鸽信物格子失败，找不到对应的配置", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "刷新周常肉鸽信物格子失败，找不到对应的配置", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
 			return;
 		}
 		UUIItem? item = GetItem(6);

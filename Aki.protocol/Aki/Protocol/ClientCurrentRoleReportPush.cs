@@ -11,15 +11,15 @@ public sealed class ClientCurrentRoleReportPush : IMessage<ClientCurrentRoleRepo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 5;
+	public const int PlayerIdFieldNumber = 14;
 
 	private int playerId_;
 
-	public const int CurrentRoleIdFieldNumber = 4;
+	public const int CurrentRoleIdFieldNumber = 5;
 
 	private int currentRoleId_;
 
-	public const int CurrentEntityIdFieldNumber = 10;
+	public const int CurrentEntityIdFieldNumber = 8;
 
 	private long currentEntityId_;
 
@@ -180,18 +180,18 @@ public sealed class ClientCurrentRoleReportPush : IMessage<ClientCurrentRoleRepo
 	{
 		if (CurrentRoleId != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(CurrentRoleId);
-		}
-		if (PlayerId != 0)
-		{
 			output.WriteRawTag((byte)40);
-			output.WriteInt32(PlayerId);
+			output.WriteInt32(CurrentRoleId);
 		}
 		if (CurrentEntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(CurrentEntityId);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ClientCurrentRoleReportPush : IMessage<ClientCurrentRoleRepo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 40u:
 				CurrentRoleId = input.ReadInt32();
 				break;
-			case 40u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 80u:
+			case 64u:
 				CurrentEntityId = input.ReadInt64();
+				break;
+			case 112u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

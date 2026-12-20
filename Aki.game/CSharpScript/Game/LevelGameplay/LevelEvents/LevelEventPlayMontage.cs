@@ -32,7 +32,7 @@ public class LevelEventPlayMontage : LevelEventBase
 		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 		if (inParams == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "[LevelEventPlayMontage]关卡事件参数为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "[LevelEventPlayMontage]关卡事件参数为空", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}
@@ -43,7 +43,7 @@ public class LevelEventPlayMontage : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("MontageType", val.ActionMontage.MontageType);
 			buffer[1] = ("Path", val.ActionMontage.Path);
-			instance.Error((ELogModule)119, (ELogAuthor)51, "[LevelEventPlayMontage]蒙太奇类型错误或路径为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)51, "[LevelEventPlayMontage]蒙太奇类型错误或路径为空", (ReadOnlySpan<(string, object)>)buffer);
 			FinishExecute(value: false);
 			return;
 		}
@@ -55,7 +55,7 @@ public class LevelEventPlayMontage : LevelEventBase
 			int? num = ((val2 != null) ? val2.GetComponent<BaseActorComponent>() : null)?.CreatureData.GetPbDataId();
 			if (!num.HasValue)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "[LevelEventPlayMontage] 无法从行为上下文中获取PbDataId", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityContext.EntityId)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "[LevelEventPlayMontage] 无法从行为上下文中获取PbDataId", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityContext.EntityId)));
 				FinishExecute(value: false);
 				return;
 			}
@@ -63,7 +63,7 @@ public class LevelEventPlayMontage : LevelEventBase
 		}
 		if (EntityId == 0)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "[LevelEventPlayMontage] 无法获取执行Montage的实体", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "[LevelEventPlayMontage] 无法获取执行Montage的实体", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityId)));
 			FinishExecute(value: false);
 			return;
 		}
@@ -102,7 +102,7 @@ public class LevelEventPlayMontage : LevelEventBase
 		EntityHandle? entityHandle = EntityHandle;
 		if (entityHandle == null || !entityHandle.Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "播放蒙太奇时找不到Entity", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "播放蒙太奇时找不到Entity", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityId)));
 			FinishExecute(value: false);
 			return;
 		}
@@ -114,7 +114,7 @@ public class LevelEventPlayMontage : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", EntityId);
 			buffer[1] = ("Name", component2.Owner);
-			instance.Error((ELogModule)119, (ELogAuthor)7, "当前实体正在由行为树AI驱动，请检查需求设计是否合理（播放蒙太奇动画）", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)7, "当前实体正在由行为树AI驱动，请检查需求设计是否合理（播放蒙太奇动画）", (ReadOnlySpan<(string, object)>)buffer);
 			FinishExecute(value: true);
 			return;
 		}
@@ -180,7 +180,7 @@ public class LevelEventPlayMontage : LevelEventBase
 	{
 		if (EntityHandle == handle)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)27, "实体被移除,PlayMontage保底结束", new ReadOnlySpan<(string, object)>(("PbDataId", (object)handle.PbDataId)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)27, "实体被移除,PlayMontage保底结束", new ReadOnlySpan<(string, object)>(("PbDataId", (object)handle.PbDataId)));
 			if (EventSystem.Instance.HasWithTarget<ERemoveEntityType, EntityHandle>(EntityHandle, EEventName.RemoveEntity, OnRemoveEntity))
 			{
 				EventSystem.Instance.RemoveWithTarget<ERemoveEntityType, EntityHandle>(EntityHandle, EEventName.RemoveEntity, OnRemoveEntity);

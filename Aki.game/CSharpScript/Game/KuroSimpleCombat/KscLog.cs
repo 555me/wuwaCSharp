@@ -37,13 +37,13 @@ public class KscLog
 		switch (logType)
 		{
 		case ELogType.Info:
-			Log.Instance.Info((ELogModule)144, logAuthor, text, pairs);
+			Log.Instance.Info((ELogModule)147, logAuthor, text, pairs);
 			break;
 		case ELogType.Warn:
-			Log.Instance.Warn((ELogModule)144, logAuthor, text, pairs);
+			Log.Instance.Warn((ELogModule)147, logAuthor, text, pairs);
 			break;
 		case ELogType.Error:
-			Log.Instance.Error((ELogModule)144, logAuthor, text, pairs);
+			Log.Instance.Error((ELogModule)147, logAuthor, text, pairs);
 			break;
 		case ELogType.Debug:
 			break;

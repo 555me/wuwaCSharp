@@ -66,7 +66,7 @@ public class Reshuffler(SequenceDetector detector, GameRandom rng)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("棋子数", Pieces.Count);
 		buffer[1] = ("尝试次数", k);
-		instance.Error((ELogModule)346, (ELogAuthor)88, "[Reshuffle] 重试耗尽未凑出可玩排布，放弃重排并还原盘面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)349, (ELogAuthor)88, "[Reshuffle] 重试耗尽未凑出可玩排布，放弃重排并还原盘面", (ReadOnlySpan<(string, object)>)buffer);
 		return Jobs;
 	}
 

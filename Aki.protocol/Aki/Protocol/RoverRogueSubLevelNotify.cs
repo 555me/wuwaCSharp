@@ -13,19 +13,19 @@ public sealed class RoverRogueSubLevelNotify : IMessage<RoverRogueSubLevelNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LoadSubLevelsFieldNumber = 14;
+	public const int LoadSubLevelsFieldNumber = 8;
 
-	private static readonly FieldCodec<string> _repeated_loadSubLevels_codec = FieldCodec.ForString(114u);
+	private static readonly FieldCodec<string> _repeated_loadSubLevels_codec = FieldCodec.ForString(66u);
 
 	private readonly RepeatedField<string> loadSubLevels_ = new RepeatedField<string>();
 
-	public const int UnLoadSubLevelsFieldNumber = 11;
+	public const int UnLoadSubLevelsFieldNumber = 12;
 
-	private static readonly FieldCodec<string> _repeated_unLoadSubLevels_codec = FieldCodec.ForString(90u);
+	private static readonly FieldCodec<string> _repeated_unLoadSubLevels_codec = FieldCodec.ForString(98u);
 
 	private readonly RepeatedField<string> unLoadSubLevels_ = new RepeatedField<string>();
 
-	public const int XFieldNumber = 1;
+	public const int XFieldNumber = 10;
 
 	private float x_;
 
@@ -33,11 +33,11 @@ public sealed class RoverRogueSubLevelNotify : IMessage<RoverRogueSubLevelNotify
 
 	private float y_;
 
-	public const int ZFieldNumber = 7;
+	public const int ZFieldNumber = 5;
 
 	private float z_;
 
-	public const int AFieldNumber = 5;
+	public const int AFieldNumber = 7;
 
 	private float a_;
 
@@ -266,11 +266,6 @@ public sealed class RoverRogueSubLevelNotify : IMessage<RoverRogueSubLevelNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (X != 0f)
-		{
-			output.WriteRawTag((byte)13);
-			output.WriteFloat(X);
-		}
 		if (Y != 0f)
 		{
 			output.WriteRawTag((byte)29);
@@ -281,18 +276,23 @@ public sealed class RoverRogueSubLevelNotify : IMessage<RoverRogueSubLevelNotify
 			output.WriteRawTag((byte)32);
 			output.WriteInt32(Layer);
 		}
-		if (A != 0f)
-		{
-			output.WriteRawTag((byte)45);
-			output.WriteFloat(A);
-		}
 		if (Z != 0f)
 		{
-			output.WriteRawTag((byte)61);
+			output.WriteRawTag((byte)45);
 			output.WriteFloat(Z);
 		}
-		unLoadSubLevels_.WriteTo(ref output, _repeated_unLoadSubLevels_codec);
+		if (A != 0f)
+		{
+			output.WriteRawTag((byte)61);
+			output.WriteFloat(A);
+		}
 		loadSubLevels_.WriteTo(ref output, _repeated_loadSubLevels_codec);
+		if (X != 0f)
+		{
+			output.WriteRawTag((byte)85);
+			output.WriteFloat(X);
+		}
+		unLoadSubLevels_.WriteTo(ref output, _repeated_unLoadSubLevels_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -384,9 +384,6 @@ public sealed class RoverRogueSubLevelNotify : IMessage<RoverRogueSubLevelNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 13u:
-				X = input.ReadFloat();
-				break;
 			case 29u:
 				Y = input.ReadFloat();
 				break;
@@ -394,16 +391,19 @@ public sealed class RoverRogueSubLevelNotify : IMessage<RoverRogueSubLevelNotify
 				Layer = input.ReadInt32();
 				break;
 			case 45u:
-				A = input.ReadFloat();
-				break;
-			case 61u:
 				Z = input.ReadFloat();
 				break;
-			case 90u:
-				unLoadSubLevels_.AddEntriesFrom(ref input, _repeated_unLoadSubLevels_codec);
+			case 61u:
+				A = input.ReadFloat();
 				break;
-			case 114u:
+			case 66u:
 				loadSubLevels_.AddEntriesFrom(ref input, _repeated_loadSubLevels_codec);
+				break;
+			case 85u:
+				X = input.ReadFloat();
+				break;
+			case 98u:
+				unLoadSubLevels_.AddEntriesFrom(ref input, _repeated_unLoadSubLevels_codec);
 				break;
 			}
 		}

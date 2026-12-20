@@ -13,25 +13,25 @@ public sealed class PhantomAutoPutResponse : IMessage<PhantomAutoPutResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int EquipInfoListFieldNumber = 5;
+	public const int EquipInfoListFieldNumber = 11;
 
-	private static readonly FieldCodec<RolePhantomEquipInfo> _repeated_equipInfoList_codec = FieldCodec.ForMessage<RolePhantomEquipInfo>(42u, RolePhantomEquipInfo.Parser);
+	private static readonly FieldCodec<RolePhantomEquipInfo> _repeated_equipInfoList_codec = FieldCodec.ForMessage<RolePhantomEquipInfo>(90u, RolePhantomEquipInfo.Parser);
 
 	private readonly RepeatedField<RolePhantomEquipInfo> equipInfoList_ = new RepeatedField<RolePhantomEquipInfo>();
 
-	public const int StackSplitInfosFieldNumber = 11;
+	public const int StackSplitInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<PhantomStackSplitInfo> _repeated_stackSplitInfos_codec = FieldCodec.ForMessage<PhantomStackSplitInfo>(90u, PhantomStackSplitInfo.Parser);
+	private static readonly FieldCodec<PhantomStackSplitInfo> _repeated_stackSplitInfos_codec = FieldCodec.ForMessage<PhantomStackSplitInfo>(82u, PhantomStackSplitInfo.Parser);
 
 	private readonly RepeatedField<PhantomStackSplitInfo> stackSplitInfos_ = new RepeatedField<PhantomStackSplitInfo>();
 
-	public const int StackMergeInfosFieldNumber = 3;
+	public const int StackMergeInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<PhantomStackMergeInfo> _repeated_stackMergeInfos_codec = FieldCodec.ForMessage<PhantomStackMergeInfo>(26u, PhantomStackMergeInfo.Parser);
+	private static readonly FieldCodec<PhantomStackMergeInfo> _repeated_stackMergeInfos_codec = FieldCodec.ForMessage<PhantomStackMergeInfo>(34u, PhantomStackMergeInfo.Parser);
 
 	private readonly RepeatedField<PhantomStackMergeInfo> stackMergeInfos_ = new RepeatedField<PhantomStackMergeInfo>();
 
@@ -175,13 +175,13 @@ public sealed class PhantomAutoPutResponse : IMessage<PhantomAutoPutResponse>, I
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		stackMergeInfos_.WriteTo(ref output, _repeated_stackMergeInfos_codec);
-		equipInfoList_.WriteTo(ref output, _repeated_equipInfoList_codec);
-		stackSplitInfos_.WriteTo(ref output, _repeated_stackSplitInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
+		stackSplitInfos_.WriteTo(ref output, _repeated_stackSplitInfos_codec);
+		equipInfoList_.WriteTo(ref output, _repeated_equipInfoList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -243,17 +243,17 @@ public sealed class PhantomAutoPutResponse : IMessage<PhantomAutoPutResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 34u:
 				stackMergeInfos_.AddEntriesFrom(ref input, _repeated_stackMergeInfos_codec);
 				break;
-			case 42u:
-				equipInfoList_.AddEntriesFrom(ref input, _repeated_equipInfoList_codec);
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 82u:
 				stackSplitInfos_.AddEntriesFrom(ref input, _repeated_stackSplitInfos_codec);
 				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 90u:
+				equipInfoList_.AddEntriesFrom(ref input, _repeated_equipInfoList_codec);
 				break;
 			}
 		}

@@ -168,7 +168,7 @@ public class ChatController : UiControllerBase
 							buffer[0] = ("Content", current3.Content);
 							buffer[1] = ("TimeStamp", current3.TimeStamp);
 							buffer[2] = ("IsOfflineMassage", current3.IsOfflineMassage);
-							instance2.Info((ELogModule)151, (ELogAuthor)5, "[ChatDebug]ChannelChatHistoryNotify---打印最终聊天数据", (ReadOnlySpan<(string, object)>)buffer);
+							instance2.Info((ELogModule)154, (ELogAuthor)5, "[ChatDebug]ChannelChatHistoryNotify---打印最终聊天数据", (ReadOnlySpan<(string, object)>)buffer);
 						}
 					}
 					finally
@@ -524,7 +524,7 @@ public class ChatController : UiControllerBase
 						buffer[0] = ("Content", current4.Content);
 						buffer[1] = ("TimeStamp", current4.TimeStamp);
 						buffer[2] = ("IsOfflineMassage", current4.IsOfflineMassage);
-						instance2.Info((ELogModule)151, (ELogAuthor)5, "[ChatDebug]PrivateChatHistoryNotify---打印最终聊天数据", (ReadOnlySpan<(string, object)>)buffer);
+						instance2.Info((ELogModule)154, (ELogAuthor)5, "[ChatDebug]PrivateChatHistoryNotify---打印最终聊天数据", (ReadOnlySpan<(string, object)>)buffer);
 					}
 				}
 				finally
@@ -958,24 +958,24 @@ public class ChatController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21956, (Action<IMessage, CallbackStatus>)PrivateMessageNotify);
-		Net.Instance.Register((ENotifyMessageId)19107, (Action<IMessage, CallbackStatus>)ChannelChatMessageNotify);
-		Net.Instance.Register((ENotifyMessageId)16299, (Action<IMessage, CallbackStatus>)PrivateChatHistoryNotify);
-		Net.Instance.Register((ENotifyMessageId)24562, (Action<IMessage, CallbackStatus>)ChannelChatHistoryNotify);
-		Net.Instance.Register((ENotifyMessageId)29806, (Action<IMessage, CallbackStatus>)ChatMutePlayerListNotify);
-		Net.Instance.Register((ENotifyMessageId)23415, (Action<IMessage, CallbackStatus>)BanChatNotify);
-		Net.Instance.Register((ENotifyMessageId)19574, (Action<IMessage, CallbackStatus>)PrivateChatClearNotify);
+		Net.Instance.Register((ENotifyMessageId)15919, (Action<IMessage, CallbackStatus>)PrivateMessageNotify);
+		Net.Instance.Register((ENotifyMessageId)25595, (Action<IMessage, CallbackStatus>)ChannelChatMessageNotify);
+		Net.Instance.Register((ENotifyMessageId)16399, (Action<IMessage, CallbackStatus>)PrivateChatHistoryNotify);
+		Net.Instance.Register((ENotifyMessageId)25991, (Action<IMessage, CallbackStatus>)ChannelChatHistoryNotify);
+		Net.Instance.Register((ENotifyMessageId)20075, (Action<IMessage, CallbackStatus>)ChatMutePlayerListNotify);
+		Net.Instance.Register((ENotifyMessageId)25997, (Action<IMessage, CallbackStatus>)BanChatNotify);
+		Net.Instance.Register((ENotifyMessageId)23447, (Action<IMessage, CallbackStatus>)PrivateChatClearNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21956);
-		Net.Instance.UnRegister((ENotifyMessageId)19107);
-		Net.Instance.UnRegister((ENotifyMessageId)16299);
-		Net.Instance.UnRegister((ENotifyMessageId)24562);
-		Net.Instance.UnRegister((ENotifyMessageId)29806);
-		Net.Instance.UnRegister((ENotifyMessageId)23415);
-		Net.Instance.UnRegister((ENotifyMessageId)19574);
+		Net.Instance.UnRegister((ENotifyMessageId)15919);
+		Net.Instance.UnRegister((ENotifyMessageId)25595);
+		Net.Instance.UnRegister((ENotifyMessageId)16399);
+		Net.Instance.UnRegister((ENotifyMessageId)25991);
+		Net.Instance.UnRegister((ENotifyMessageId)20075);
+		Net.Instance.UnRegister((ENotifyMessageId)25997);
+		Net.Instance.UnRegister((ENotifyMessageId)23447);
 	}
 
 	private void OnEnterOnlineWorld()
@@ -1063,15 +1063,15 @@ public class ChatController : UiControllerBase
 			{
 				if (targetPlayerId == 0)
 				{
-					Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "PrivateChatRequest 私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
+					Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "PrivateChatRequest 私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
 				}
 				PrivateChatRequest val = PrivateChatRequest.Create();
 				val.ChatContentType = chatContentType;
 				val.Content = content;
 				val.TargetUID = targetPlayerId;
 				val.XboxBlockedPlayerIds.AddRange((IEnumerable<int>)limitedPlayerIdList);
-				Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatRequest 客户端请求私聊聊天", new ReadOnlySpan<(string, object)>(("request", (object)val)));
-				Net.Instance.Call((ERequestMessageId)18832, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ResponseCallback, 0);
+				Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatRequest 客户端请求私聊聊天", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+				Net.Instance.Call((ERequestMessageId)23934, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ResponseCallback, 0);
 			}
 		});
 		void ResponseCallback(IMessage? msg, CallbackStatus? _)
@@ -1097,7 +1097,7 @@ public class ChatController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2, 21677);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2, 24818);
 				}
 			}
 			else
@@ -1108,7 +1108,7 @@ public class ChatController : UiControllerBase
 				double serverTime = TimeUtil.Instance.GetServerTime();
 				PrivateChatRoom privateChatRoom = instance.GetPrivateChatRoom(targetPlayerId2);
 				double lastTimeStamp = privateChatRoom.GetLastTimeStamp();
-				Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatResponse 私聊聊天服务端回应", new ReadOnlySpan<(string, object)>(("response", (object)val)));
+				Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatResponse 私聊聊天服务端回应", new ReadOnlySpan<(string, object)>(("response", (object)val)));
 				instance.AddChatContent(privateChatRoom, msgId, valueOrDefault, filterMsg, chatContentType, (ChatChannelNoticeType)0, isOfflineMassage: false, serverTime, lastTimeStamp);
 				FriendData friendData = FriendModel.Instance?.GetFriendById(valueOrDefault);
 				if (friendData != null)
@@ -1194,8 +1194,8 @@ public class ChatController : UiControllerBase
 				val.ChatContentType = chatContentType;
 				val.Content = content;
 				val.XboxBlockedPlayerIds.AddRange((IEnumerable<int>)limitedPlayerIdList);
-				Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "ChannelChatRequest 客户端请求队伍聊天", new ReadOnlySpan<(string, object)>(("request", (object)val)));
-				Net.Instance.Call((ERequestMessageId)18878, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ResponseCallback, 0);
+				Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "ChannelChatRequest 客户端请求队伍聊天", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+				Net.Instance.Call((ERequestMessageId)24348, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ResponseCallback, 0);
 			}
 		});
 		static void ResponseCallback(IMessage? msg, CallbackStatus? _)
@@ -1216,12 +1216,12 @@ public class ChatController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView((ErrorCode)((val != null) ? ((int)val.ErrorCode) : 0), 20052);
+					ErrorCodeController.Instance.OpenErrorCodeTipView((ErrorCode)((val != null) ? ((int)val.ErrorCode) : 0), 16787);
 				}
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "ChannelChatRequest 队伍聊天服务端回应", new ReadOnlySpan<(string, object)>(("response", (object)val)));
+				Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "ChannelChatRequest 队伍聊天服务端回应", new ReadOnlySpan<(string, object)>(("response", (object)val)));
 			}
 		}
 	}
@@ -1246,7 +1246,7 @@ public class ChatController : UiControllerBase
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Expected Obj, but got Unknown
 		PrivateMessageNotify notify = (PrivateMessageNotify)msg;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateMessageNotify 私聊聊天服务端通知", new ReadOnlySpan<(string, object)>(("notify", (object)notify)));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateMessageNotify 私聊聊天服务端通知", new ReadOnlySpan<(string, object)>(("notify", (object)notify)));
 		KuroSdkController.Instance.GetCommunicationRestricted(PlayerInfoModel.Instance.GetThirdPartyAccountId(), (ESdkCommunicationRestricted state) =>
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
@@ -1278,7 +1278,7 @@ public class ChatController : UiControllerBase
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0019: Expected Obj, but got Unknown
 		ChannelChatMessageNotify notify = (ChannelChatMessageNotify)msg;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "ChannelChatMessageNotify 队伍聊天服务端通知", new ReadOnlySpan<(string, object)>(("notify", (object)notify)));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "ChannelChatMessageNotify 队伍聊天服务端通知", new ReadOnlySpan<(string, object)>(("notify", (object)notify)));
 		KuroSdkController.Instance.GetCommunicationRestricted(PlayerInfoModel.Instance.GetThirdPartyAccountId(), (ESdkCommunicationRestricted state) =>
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
@@ -1302,7 +1302,7 @@ public class ChatController : UiControllerBase
 				PrivateChatHistoryRequest val = PrivateChatHistoryRequest.Create();
 				val.TargetUID = playerId;
 				IsInRequestHistory = true;
-				Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatHistoryRequest 客户端请求最近的私聊记录", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+				Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatHistoryRequest 客户端请求最近的私聊记录", new ReadOnlySpan<(string, object)>(("request", (object)val)));
 				Action<IMessage, CallbackStatus> action = (IMessage? msg, CallbackStatus? _) =>
 				{
 					//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -1311,7 +1311,7 @@ public class ChatController : UiControllerBase
 					//IL_003d: Invalid comparison between Unknown and I4
 					//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 					PrivateChatHistoryResponse val2 = (PrivateChatHistoryResponse)msg;
-					Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatHistoryResponse 私聊聊天历史服务端回应", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
+					Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatHistoryResponse 私聊聊天历史服务端回应", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
 					if (val2 != null && (int)val2.ErrorCode <= 0)
 					{
 						IsInRequestHistory = false;
@@ -1332,7 +1332,7 @@ public class ChatController : UiControllerBase
 						}
 					}
 				};
-				Net.Instance.Call((ERequestMessageId)20338, (IMessage)(object)val, action, 0);
+				Net.Instance.Call((ERequestMessageId)16839, (IMessage)(object)val, action, 0);
 			}
 		});
 	}
@@ -1374,7 +1374,7 @@ public class ChatController : UiControllerBase
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Expected Obj, but got Unknown
 		PrivateChatHistoryNotify notify = (PrivateChatHistoryNotify)msg;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatHistoryNotify 服务端推送最近的私人聊天历史记录", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatHistoryNotify 服务端推送最近的私人聊天历史记录", default(ReadOnlySpan<(string, object)>));
 		KuroSdkController.Instance.GetCommunicationRestricted(PlayerInfoModel.Instance.GetThirdPartyAccountId(), (ESdkCommunicationRestricted state) =>
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
@@ -1406,7 +1406,7 @@ public class ChatController : UiControllerBase
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0019: Expected Obj, but got Unknown
 		ChannelChatHistoryNotify notify = (ChannelChatHistoryNotify)msg;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "ChannelChatHistoryNotify 服务端推送最近的队伍聊天历史记录", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "ChannelChatHistoryNotify 服务端推送最近的队伍聊天历史记录", default(ReadOnlySpan<(string, object)>));
 		KuroSdkController.Instance.GetCommunicationRestricted(PlayerInfoModel.Instance.GetThirdPartyAccountId(), (ESdkCommunicationRestricted state) =>
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
@@ -1424,7 +1424,7 @@ public class ChatController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		ChatMutePlayerListNotify val = (ChatMutePlayerListNotify)msg;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "ChatMutePlayerListNotify 服务端通知屏蔽列表", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "ChatMutePlayerListNotify 服务端通知屏蔽列表", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
 		ChatModel instance = ChatModel.Instance;
 		instance.ClearAllMutePlayer();
 		foreach (int item in val.PlayerId)
@@ -1438,8 +1438,8 @@ public class ChatController : UiControllerBase
 		ChatMutePlayerRequest val = ChatMutePlayerRequest.Create();
 		val.TargetUID = playerId;
 		val.Mute = bMute;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "ChatMutePlayerRequest 客户端请求屏蔽", new ReadOnlySpan<(string, object)>(("request", (object)val)));
-		Net.Instance.Call((ERequestMessageId)26518, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ChatMutePlayerResponse, 0);
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "ChatMutePlayerRequest 客户端请求屏蔽", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+		Net.Instance.Call((ERequestMessageId)22894, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ChatMutePlayerResponse, 0);
 		if (bMute)
 		{
 			ChatModel.Instance.AddMutePlayer(playerId);
@@ -1457,7 +1457,7 @@ public class ChatController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		ChatMutePlayerResponse val = (ChatMutePlayerResponse)msg;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "ChatMutePlayerResponse 服务端屏蔽回应", new ReadOnlySpan<(string, object)>(("response", (object)val)));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "ChatMutePlayerResponse 服务端屏蔽回应", new ReadOnlySpan<(string, object)>(("response", (object)val)));
 		RepeatedField<int> val2 = ((val != null) ? val.RemoveMutes : null);
 		if (val2 == null || val2.Count == 0)
 		{
@@ -1495,7 +1495,7 @@ public class ChatController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		PrivateChatClearNotify val = (PrivateChatClearNotify)msg;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateMessageNotify 私聊聊天服务端通知删除信息", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateMessageNotify 私聊聊天服务端通知删除信息", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
 		foreach (int item in val.PlayerId)
 		{
 			ChatModel.Instance.DeletePrivateChat(item);
@@ -1512,8 +1512,8 @@ public class ChatController : UiControllerBase
 		PrivateChatOperateRequest val = PrivateChatOperateRequest.Create();
 		val.OperateType = operateType;
 		val.TarPlayerId = targetPlayerId;
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatOperateRequest 客户端请求聊天操作", new ReadOnlySpan<(string, object)>(("request", (object)val)));
-		Net.Instance.Call((ERequestMessageId)16521, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)PrivateChatOperateResponse, 0);
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatOperateRequest 客户端请求聊天操作", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+		Net.Instance.Call((ERequestMessageId)18913, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)PrivateChatOperateResponse, 0);
 		if ((int)operateType == 0)
 		{
 			ChatModel.Instance.ClosePrivateChatRoom(targetPlayerId);
@@ -1529,7 +1529,7 @@ public class ChatController : UiControllerBase
 		PrivateChatOperateResponse val = (PrivateChatOperateResponse)msg;
 		if (val == null || (int)val.ErrorCode != 1200006)
 		{
-			Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatOperateResponse 聊天操作回应", new ReadOnlySpan<(string, object)>(("response", (object)val)));
+			Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatOperateResponse 聊天操作回应", new ReadOnlySpan<(string, object)>(("response", (object)val)));
 		}
 	}
 
@@ -1559,7 +1559,7 @@ public class ChatController : UiControllerBase
 	private void PrivateChatDataRequest()
 	{
 		PrivateChatDataRequest val = PrivateChatDataRequest.Create();
-		Net.Instance.Call((ERequestMessageId)17748, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19735, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -1568,7 +1568,7 @@ public class ChatController : UiControllerBase
 			PrivateChatDataResponse val2 = (PrivateChatDataResponse)msg;
 			if (((int)val2 == 0 || !val2.LoadSucc) && (DelayPrivateChatDataRequestTimer == null || !TimerSystem.GameplayTimeInstance.Has(DelayPrivateChatDataRequestTimer)))
 			{
-				Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatDataResponse 服务端加载聊天数据失败，等待一段时间后重新请求", new ReadOnlySpan<(string, object)>(("DelayTime", (object)60000)));
+				Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatDataResponse 服务端加载聊天数据失败，等待一段时间后重新请求", new ReadOnlySpan<(string, object)>(("DelayTime", (object)60000)));
 				DelayPrivateChatDataRequestTimer = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)OnDelayPrivateChatDataRequest, 60000f, (Stat)null, (string)null, true, 1f);
 			}
 		}), 0);
@@ -1576,7 +1576,7 @@ public class ChatController : UiControllerBase
 
 	private void OnDelayPrivateChatDataRequest(float delta)
 	{
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "PrivateChatDataResponse 开始重新请求", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "PrivateChatDataResponse 开始重新请求", default(ReadOnlySpan<(string, object)>));
 		PrivateChatDataRequest();
 		DelayPrivateChatDataRequestTimer = null;
 	}

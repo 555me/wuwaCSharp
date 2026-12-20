@@ -235,7 +235,7 @@ public class ActivityFishingData : ActivityBaseData
 			Nullable fishingActivityLimitTask = FishingConfig.Instance.GetFishingActivityLimitTask(task.Id);
 			if (!fishingActivityLimitTask.HasValue)
 			{
-				Log.Instance.Error((ELogModule)259, (ELogAuthor)38, "[FishingActivity] 限时奖励无配置", new ReadOnlySpan<(string, object)>(("TaskId", (object)task.Id)));
+				Log.Instance.Error((ELogModule)262, (ELogAuthor)38, "[FishingActivity] 限时奖励无配置", new ReadOnlySpan<(string, object)>(("TaskId", (object)task.Id)));
 				return;
 			}
 			Dictionary<int, HashSet<int>> timeLimitTaskGroupId = TimeLimitTaskGroupId;
@@ -346,7 +346,7 @@ public class ActivityFishingData : ActivityBaseData
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)259, (ELogAuthor)38, "[FishingActivity] 里程碑奖励无配置", new ReadOnlySpan<(string, object)>(("Id", (object)key)));
+				Log.Instance.Error((ELogModule)262, (ELogAuthor)38, "[FishingActivity] 里程碑奖励无配置", new ReadOnlySpan<(string, object)>(("Id", (object)key)));
 			}
 		}
 		if (emitEvent)

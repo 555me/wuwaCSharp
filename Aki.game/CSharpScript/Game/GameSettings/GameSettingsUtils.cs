@@ -11,15 +11,20 @@ using CSharpScript.Game.Module.RoleLangCustomModel;
 using CSharpScript.Game.Render;
 using CSharpScript.Typing;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.GameSettings;
 
 public class GameSettingsUtils : IStaticVariableResetter
 {
-	private readonly struct RenderDistanceValues(float grassCull, float loadingRange, float plannedLoadingRange)
+	private readonly struct RenderDistanceValues(float grassCullDistance, float grass30CullDistanceMax, float farCullDistanceMin, float farCullDistanceMax, float loadingRange, float plannedLoadingRange)
 	{
-		public readonly float GrassCull = grassCull;
+		public readonly float GrassCullDistanceMax = grassCullDistance;
+
+		public readonly float Grass3_0CullDistanceMax = grass30CullDistanceMax;
+
+		public readonly float FarCullDistanceMin = farCullDistanceMin;
+
+		public readonly float FarCullDistanceMax = farCullDistanceMax;
 
 		public readonly float LoadingRange = loadingRange;
 
@@ -36,22 +41,19 @@ public class GameSettingsUtils : IStaticVariableResetter
 
 		public void Load(IReadOnlyList<DeviceRenderFeature> configs)
 		{
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			float num = (Info.Instance.IsMacPlatform() ? 0.85f : 1f);
+			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			float renderDistancePlatformScale = GetRenderDistancePlatformScale();
 			BaseValues.Clear();
 			foreach (DeviceRenderFeature config in configs)
 			{
-				DeviceRenderFeature current = config;
-				float grassCull = (float)current.GrassCullDistance * num;
-				float loadingRange = (float)current.LoadingRangeScale / 100f * num;
-				float plannedLoadingRange = (float)current.PlannedLoadingRangeScale / 100f * num;
-				BaseValues.Add(new RenderDistanceValues(grassCull, loadingRange, plannedLoadingRange));
+				BaseValues.Add(CreateBaseRenderDistanceValues(config, renderDistancePlatformScale));
 			}
 			DeviceRenderFeature val = configs[configs.Count - 1];
-			MaximumValues = new RenderDistanceValues((float)val.GrassCullDistanceMax * num, (float)val.LoadingRangeScaleMax / 100f * num, (float)val.PlannedLoadingRangeScaleMax / 100f * num);
+			MaximumValues = new RenderDistanceValues((float)val.GrassCullDistanceMax * renderDistancePlatformScale, (float)val.Grass30CullDistanceMax * renderDistancePlatformScale, (float)val.FarCullDistanceMinMax * renderDistancePlatformScale, (float)val.FarCullDistanceMaxMax * renderDistancePlatformScale, (float)val.LoadingRangeScaleMax / 100f * renderDistancePlatformScale, (float)val.PlannedLoadingRangeScaleMax / 100f * renderDistancePlatformScale);
 			SourceFeatures = configs;
 		}
 
@@ -69,7 +71,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 			RenderDistanceValues renderDistanceValues = BaseValues[index];
 			int renderDistanceRecommendStepIndex2 = GameSettingsDeviceRender.GetRenderDistanceRecommendStepIndex(index, count);
 			float num = (float)(stepIndex - renderDistanceRecommendStepIndex) / (float)(renderDistanceRecommendStepIndex2 - renderDistanceRecommendStepIndex);
-			return new RenderDistanceValues(result.GrassCull + (renderDistanceValues.GrassCull - result.GrassCull) * num, result.LoadingRange + (renderDistanceValues.LoadingRange - result.LoadingRange) * num, result.PlannedLoadingRange + (renderDistanceValues.PlannedLoadingRange - result.PlannedLoadingRange) * num);
+			return new RenderDistanceValues(result.GrassCullDistanceMax + (renderDistanceValues.GrassCullDistanceMax - result.GrassCullDistanceMax) * num, result.Grass3_0CullDistanceMax + (renderDistanceValues.Grass3_0CullDistanceMax - result.Grass3_0CullDistanceMax) * num, result.FarCullDistanceMin + (renderDistanceValues.FarCullDistanceMin - result.FarCullDistanceMin) * num, result.FarCullDistanceMax + (renderDistanceValues.FarCullDistanceMax - result.FarCullDistanceMax) * num, result.LoadingRange + (renderDistanceValues.LoadingRange - result.LoadingRange) * num, result.PlannedLoadingRange + (renderDistanceValues.PlannedLoadingRange - result.PlannedLoadingRange) * num);
 		}
 	}
 
@@ -87,9 +89,21 @@ public class GameSettingsUtils : IStaticVariableResetter
 
 	private static bool Fsr3FgInTemporaryApplyState;
 
-	private const string GrassKey = "r.Kuro.Foliage.GrassCullDistanceMax";
+	private const string GrassCullDistanceKey = "r.Kuro.Foliage.GrassCullDistanceMax";
 
-	private const string MobileGrassKey = "r.Kuro.Foliage.MobileGrassCullDistanceMax";
+	private const string Grass3_0CullDistanceKey = "r.Kuro.Foliage.Grass3_0CullDistanceMax";
+
+	private const string FarCullMinKey = "r.Kuro.Foliage.FarCullDistanceMin";
+
+	private const string FarCullMaxKey = "r.Kuro.Foliage.FarCullDistanceMax";
+
+	private const string MobileGrassCullDistanceKey = "r.Kuro.Foliage.MobileGrassCullDistanceMax";
+
+	private const string MobileGrass3_0CullDistanceKey = "r.Kuro.Foliage.MobileGrass3_0CullDistanceMax";
+
+	private const string MobileFarCullMinKey = "r.Kuro.Foliage.MobileFarCullDistanceMin";
+
+	private const string MobileFarCullMaxKey = "r.Kuro.Foliage.MobileFarCullDistanceMax";
 
 	private const string GrassLodKey = "foliage.LODDistanceScale";
 
@@ -104,6 +118,10 @@ public class GameSettingsUtils : IStaticVariableResetter
 	private static bool HasAppliedRenderDistance;
 
 	private static float? GrassLODDistanceScaleCache;
+
+	internal static bool IsNonCombatMechaVoiceBlocked { get; private set; }
+
+	internal static event Action? NonCombatMechaVoiceSettingChanged;
 
 	static GameSettingsUtils()
 	{
@@ -135,13 +153,38 @@ public class GameSettingsUtils : IStaticVariableResetter
 		DistanceConfig = null;
 		AppliedDistanceQuality = null;
 		HasAppliedRenderDistance = false;
+		IsNonCombatMechaVoiceBlocked = false;
+		NonCombatMechaVoiceSettingChanged = null;
+	}
+
+	public static bool ApplyBlockNonCombatMechaVoice(int value)
+	{
+		bool flag = value == 1;
+		if (IsNonCombatMechaVoiceBlocked != flag)
+		{
+			IsNonCombatMechaVoiceBlocked = flag;
+			NonCombatMechaVoiceSettingChanged?.Invoke();
+		}
+		return true;
 	}
 
 	public static bool ApplyVolume(float value, string volumeTag)
 	{
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		UAkGameplayStatics.SetRTPCValue((UAkRtpc)null, value, 0, (AActor)null, FNameUtil.GetDynamicFName(volumeTag).Value);
+		if (volumeTag == "volume_master")
+		{
+			ApplyAudioHapticVolumeCompensation(value);
+		}
 		return true;
+	}
+
+	private static void ApplyAudioHapticVolumeCompensation(float masterVolume)
+	{
+		if (!(masterVolume <= 0f))
+		{
+			UKuroAudioStatics.SetDualSenseAudioHapticVolumeComp(100f / masterVolume);
+		}
 	}
 
 	public static bool ApplyImageQualityOnly(int value)
@@ -166,7 +209,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		UGameUserSettings gameUserSettings = UGameUserSettings.GetGameUserSettings();
 		if (gameUserSettings == null)
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "GetGameUserSettings失败", new ReadOnlySpan<(string, object)>(("qualityLevel", (object)value)));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "GetGameUserSettings失败", new ReadOnlySpan<(string, object)>(("qualityLevel", (object)value)));
 			return false;
 		}
 		RestoreGrassLodDistanceBase();
@@ -181,7 +224,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		buffer[1] = ("isMobilePlatform", flag2.ToString());
 		buffer[2] = ("isPs5Platform", flag3.ToString());
 		buffer[3] = ("isXboxConsolePlatform", flag4.ToString());
-		instance.Info((ELogModule)247, (ELogAuthor)65, "ApplyImageQualityOnly: ", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)65, "ApplyImageQualityOnly: ", (ReadOnlySpan<(string, object)>)buffer);
 		if (flag)
 		{
 			if (flag3 | flag4)
@@ -191,7 +234,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 				buffer2[0] = ("platform", flag3 ? "PS5" : "Xbox");
 				buffer2[1] = ("menuQualityLevel", value);
 				buffer2[2] = ("gameQualitySettingLevel", value);
-				instance2.Info((ELogModule)247, (ELogAuthor)60, "优先应用的画质等级[done]@[Console]", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)250, (ELogAuthor)60, "优先应用的画质等级[done]@[Console]", (ReadOnlySpan<(string, object)>)buffer2);
 				gameUserSettings.SetGameQualitySettingLevel((float)value);
 				if (flag3)
 				{
@@ -223,7 +266,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 						}
 					}
 				}
-				Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "优先应用的画质等级[done]@[Pc或手柄平台]", new ReadOnlySpan<(string, object)>(("quality level", (object)value)));
+				Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "优先应用的画质等级[done]@[Pc或手柄平台]", new ReadOnlySpan<(string, object)>(("quality level", (object)value)));
 			}
 			gameUserSettings.ApplySettings(true);
 			if (num.HasValue)
@@ -234,7 +277,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		else if (flag2)
 		{
 			gameUserSettings.SetMobileGameQualitySettingLevel((float)value);
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "优先应用的画质等级[done]@[移动端平台]", new ReadOnlySpan<(string, object)>(("quality level", (object)value)));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "优先应用的画质等级[done]@[移动端平台]", new ReadOnlySpan<(string, object)>(("quality level", (object)value)));
 		}
 		ReApplyMaterialQualityLevel(value);
 		RefreshDistanceSettingsAfterQuality(value);
@@ -254,7 +297,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		buffer[2] = ("gameQualitySettingLevel", gameQualitySettingLevel);
 		buffer[3] = ("qualityMode", (gameQualitySettingLevel == 1) ? "性能优先" : "画质优先");
 		buffer[4] = ("screenPercentage", num);
-		instance.Info((ELogModule)247, (ELogAuthor)60, "PS5渲染分辨率配置", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)60, "PS5渲染分辨率配置", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public static void SetIsCustomImageQuality(bool value)
@@ -364,7 +407,6 @@ public class GameSettingsUtils : IStaticVariableResetter
 
 	public static bool ApplyNiagaraQuality(int value)
 	{
-		UGameUserSettings gameUserSettings = UGameUserSettings.GetGameUserSettings();
 		if (!Info.Instance.IsPcOrGamepadPlatform())
 		{
 			bool flag = GameSettingsDeviceRender.Instance.IsIosAndAndroidHighDevice();
@@ -376,7 +418,6 @@ public class GameSettingsUtils : IStaticVariableResetter
 			int value2 = value + 1;
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"fx.Niagara.QualityLevel {value2}", (APlayerController)null);
 		}
-		gameUserSettings.ApplySettings(true);
 		if (PerfSightController.IsEnable)
 		{
 			UPerfSightHelper.PostEvent(807, value.ToString());
@@ -399,17 +440,17 @@ public class GameSettingsUtils : IStaticVariableResetter
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Mobile.SceneObjMobileSSR {(((value > 2) & flag) ? 1 : 0)}", (APlayerController)null);
 			bool flag2 = GameSettingsDeviceRender.Instance.IsAndroidPlatformNotLow();
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Mobile.TreeRimLight {(((value > 2) & flag2) ? 1 : 0)}", (APlayerController)null);
-			AWorldSettings val = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
+			AWorldSettings val = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
 			int num = MathUtils.Instance.Clamp(value, 0, 2) + 1;
 			if (val != null && val.bEnableWorldPartition)
 			{
-				Log.Instance.Info((ELogModule)247, (ELogAuthor)60, "UpdateFoliageDataLayer", new ReadOnlySpan<(string, object)>(("foliageDataLayerValue", (object)num)));
+				Log.Instance.Info((ELogModule)250, (ELogAuthor)60, "UpdateFoliageDataLayer", new ReadOnlySpan<(string, object)>(("foliageDataLayerValue", (object)num)));
 				UKuroRenderingRuntimeBPPluginBPLibrary.UpdateFoliageDataLayer((UObject)(object)GlobalData.World, num);
 			}
 			bool flag3 = flag && GameSettingsDeviceRender.Instance.IsAndroidAdreno();
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Kuro.AutoExposure {(((value > 2) & flag3) ? 1 : 0)}", (APlayerController)null);
 			UStreamableRenderAsset.SetKuroStreamingQualityLevel(value);
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)93, "SetKuroStreamingQualityLevel", new ReadOnlySpan<(string, object)>(("streamingQualityLevel", (object)value)));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)93, "SetKuroStreamingQualityLevel", new ReadOnlySpan<(string, object)>(("streamingQualityLevel", (object)value)));
 		}
 		else
 		{
@@ -421,7 +462,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("videoMemoryGB", videoMemoryGB);
 			buffer[1] = ("streamingQualityLevel", num2);
-			instance.Info((ELogModule)247, (ELogAuthor)93, "SetKuroStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)93, "SetKuroStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return true;
 	}
@@ -487,7 +528,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		if (kuroRenderQualityLocalIndex >= 30 && kuroRenderQualityLocalIndex <= 39 && num > 1)
 		{
 			num = 1;
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)60, "KuroLocalRenderSettingIndex Change npcDensity 2", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)60, "KuroLocalRenderSettingIndex Change npcDensity 2", default(ReadOnlySpan<(string, object)>));
 		}
 		if (UKuroStaticLibrary.IsLowMemoryDevice() && num > 1)
 		{
@@ -550,7 +591,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		{
 			return false;
 		}
-		if (GameSettingsDeviceRender.Instance.IsNvidiaStreamlinePluginLoaded())
+		if (GameSettingsDeviceRender.Instance.IsStreamlineDlssgPluginLoaded())
 		{
 			GameSettingsDeviceRender.Instance.EnableDLSSG(value);
 			if (PerfSightController.IsEnable)
@@ -601,13 +642,13 @@ public class GameSettingsUtils : IStaticVariableResetter
 					{
 						UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.NGX.DLSS.Quality.Auto 0", (APlayerController)null);
 						UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.NGX.DLSS.Quality -2", (APlayerController)null);
-						Log.Instance.Info((ELogModule)247, (ELogAuthor)60, "KuroLocalRenderSettingIndex Change DLSS.Quality -2", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)250, (ELogAuthor)60, "KuroLocalRenderSettingIndex Change DLSS.Quality -2", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
 						UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.NGX.DLSS.Quality.Auto 0", (APlayerController)null);
 						UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.NGX.DLSS.Quality -1", (APlayerController)null);
-						Log.Instance.Info((ELogModule)247, (ELogAuthor)60, "KuroLocalRenderSettingIndex Change DLSS.Quality -1", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)250, (ELogAuthor)60, "KuroLocalRenderSettingIndex Change DLSS.Quality -1", default(ReadOnlySpan<(string, object)>));
 					}
 				}
 				else
@@ -634,7 +675,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		{
 			return false;
 		}
-		if (GameSettingsDeviceRender.Instance.IsNvidiaDlssPluginLoaded())
+		if (GameSettingsDeviceRender.IsDlssBlueprintModuleLoaded() && GameSettingsDeviceRender.Instance.IsNvidiaDlssPluginLoaded())
 		{
 			UDLSSLibrary.SetDLSSSharpness(value);
 		}
@@ -855,8 +896,12 @@ public class GameSettingsUtils : IStaticVariableResetter
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("r.SIE.PSSR.Enable", value);
 		buffer[1] = ("reason", reason);
-		instance.Info((ELogModule)247, (ELogAuthor)60, "ApplyPssrEnable", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)60, "ApplyPssrEnable", (ReadOnlySpan<(string, object)>)buffer);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.SIE.PSSR.Enable {value}", (APlayerController)null);
+		if (PerfSightController.IsEnable && UKuroStaticLibrary.GetConsoleModelName() == "PS5PRO")
+		{
+			UPerfSightHelper.PostEvent(842, (value != 0) ? "1" : "0");
+		}
 		return true;
 	}
 
@@ -1052,7 +1097,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.HmsXegSpatialUpscale.Enabled 0", (APlayerController)null);
 		}
-		Log.Instance.Info((ELogModule)247, (ELogAuthor)93, "鸿蒙智能超级分辨率", new ReadOnlySpan<(string, object)>(("value", (object)value)));
+		Log.Instance.Info((ELogModule)250, (ELogAuthor)93, "鸿蒙智能超级分辨率", new ReadOnlySpan<(string, object)>(("value", (object)value)));
 		return true;
 	}
 
@@ -1072,7 +1117,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 			float value2 = ((value >= 2) ? 1f : 0.75f);
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Mobile.GenRayBufferPass.ResolutionScale {value2}", (APlayerController)null);
 		}
-		Log.Instance.Info((ELogModule)247, (ELogAuthor)93, "鸿蒙光线追踪", new ReadOnlySpan<(string, object)>(("value", (object)value)));
+		Log.Instance.Info((ELogModule)250, (ELogAuthor)93, "鸿蒙光线追踪", new ReadOnlySpan<(string, object)>(("value", (object)value)));
 		return true;
 	}
 
@@ -1230,7 +1275,22 @@ public class GameSettingsUtils : IStaticVariableResetter
 	private static void ApplyJoystickShakeInternal(EGlobalKuroForceFeedbackType joystickShakeType, int joystickShakeStrength)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Invalid comparison between Unknown and I4
 		ABasePlayerController.SetKuroForceFeedbackConfig(joystickShakeType, joystickShakeStrength);
+		UKuroAudioStatics.SetDualSenseAudioHapticSettingActive((int)joystickShakeType == 0);
+	}
+
+	public static bool ApplyGamepadSpeakerSwitch(int value)
+	{
+		UDualSenseInputBPLibrary.SetSpeakerMuted(value == 0);
+		return true;
+	}
+
+	public static bool ApplyGamepadSpeakerVolume(int value)
+	{
+		UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("ds.SpeakerUserVolume", (float)value / 100f);
+		return true;
 	}
 
 	public static void ApplyWalkOrRunRate(float value)
@@ -1427,6 +1487,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 			UKuroStaticLibrary.DeleteFile(text, false, false, false);
 		}
 		UKuroRenderingRuntimeBPPluginBPLibrary.SetRayTracingEnable(value > 0);
+		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.ToonReflection {((value > 0) ? 1 : 0)}", (APlayerController)null);
 		bool flag = !GameSettingsDeviceRender.Instance.IsNvidiaGPU() || GameSettingsDeviceRender.Instance.IsDlss3GpuDevice();
 		bool flag2 = (value > 0) & flag;
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.MegaLights.Allowed {(flag2 ? 1 : 0)}", (APlayerController)null);
@@ -1434,7 +1495,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("rayTracing", value);
 		buffer[1] = ("allowMegaLights", flag2);
-		instance.Info((ELogModule)247, (ELogAuthor)74, "MegaLights 开关", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)74, "MegaLights 开关", (ReadOnlySpan<(string, object)>)buffer);
 		if (PerfSightController.IsEnable)
 		{
 			UPerfSightHelper.PostEvent(821, value.ToString());
@@ -1447,12 +1508,12 @@ public class GameSettingsUtils : IStaticVariableResetter
 		if (value > 0)
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Lumen.Reflections.Allow 1", (APlayerController)null);
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)74, "光追反射开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)74, "光追反射开启", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Lumen.Reflections.Allow 0", (APlayerController)null);
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)74, "光追反射关闭", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)74, "光追反射关闭", default(ReadOnlySpan<(string, object)>));
 		}
 		if (PerfSightController.IsEnable)
 		{
@@ -1467,12 +1528,12 @@ public class GameSettingsUtils : IStaticVariableResetter
 		if (value > 0)
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Lumen.DiffuseIndirect.Allow 1", (APlayerController)null);
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)74, "光追全局光照开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)74, "光追全局光照开启", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Lumen.DiffuseIndirect.Allow 0", (APlayerController)null);
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)74, "光追全局光照关闭", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)74, "光追全局光照关闭", default(ReadOnlySpan<(string, object)>));
 		}
 		if (PerfSightController.IsEnable)
 		{
@@ -1486,12 +1547,12 @@ public class GameSettingsUtils : IStaticVariableResetter
 		if (value > 0)
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.RayTracing.Shadows 1", (APlayerController)null);
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)74, "光追阴影开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)74, "光追阴影开启", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.RayTracing.Shadows 0", (APlayerController)null);
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)74, "光追阴影关闭", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)74, "光追阴影关闭", default(ReadOnlySpan<(string, object)>));
 		}
 		return true;
 	}
@@ -1830,6 +1891,20 @@ public class GameSettingsUtils : IStaticVariableResetter
 		}
 	}
 
+	private static float GetRenderDistancePlatformScale()
+	{
+		if (!Info.Instance.IsMacPlatform())
+		{
+			return 1f;
+		}
+		return 0.85f;
+	}
+
+	private static RenderDistanceValues CreateBaseRenderDistanceValues(DeviceRenderFeature feature, float platformScale)
+	{
+		return new RenderDistanceValues((float)feature.GrassCullDistance * platformScale, (float)feature.Grass30CullDistance * platformScale, (float)feature.FarCullDistanceMin * platformScale, (float)feature.FarCullDistanceMax * platformScale, (float)feature.LoadingRangeScale / 100f * platformScale, (float)feature.PlannedLoadingRangeScale / 100f * platformScale);
+	}
+
 	private static RenderDistanceConfig? GetRenderDistanceConfig()
 	{
 		IReadOnlyList<DeviceRenderFeature> renderDistanceFeatures = GameSettingsDeviceRender.Instance.GetRenderDistanceFeatures();
@@ -1846,15 +1921,6 @@ public class GameSettingsUtils : IStaticVariableResetter
 		return DistanceConfig;
 	}
 
-	private static string GetRenderDistanceGrassVariable()
-	{
-		if (!Info.Instance.IsPcOrGamepadPlatform())
-		{
-			return "r.Kuro.Foliage.MobileGrassCullDistanceMax";
-		}
-		return "r.Kuro.Foliage.GrassCullDistanceMax";
-	}
-
 	private static void RestoreGrassLodDistanceBase()
 	{
 		if (GrassLODDistanceScaleCache.HasValue)
@@ -1866,7 +1932,7 @@ public class GameSettingsUtils : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("LodTarget", value);
 			buffer[1] = ("LodActual", UKismetSystemLibrary.GetConsoleVariableFloatValue("foliage.LODDistanceScale"));
-			instance.Info((ELogModule)247, (ELogAuthor)120, "RenderDistance.GrassLOD.Restore", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)126, "RenderDistance.GrassLOD.Restore", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -1889,10 +1955,10 @@ public class GameSettingsUtils : IStaticVariableResetter
 		_003C_003Ey__InlineArray5<(string, object)> buffer = default;
 		buffer[0] = ("StepIndex", stepIndex);
 		buffer[1] = ("ExtensionLevel", num);
-		buffer[2] = ("LodBase", GrassLODDistanceScaleCache.Value);
-		buffer[3] = ("LodTarget", num3);
-		buffer[4] = ("LodActual", UKismetSystemLibrary.GetConsoleVariableFloatValue("foliage.LODDistanceScale"));
-		instance.Info((ELogModule)247, (ELogAuthor)120, "RenderDistance.GrassLOD", (ReadOnlySpan<(string, object)>)buffer);
+		buffer[2] = ("LODDistanceScaleBase", GrassLODDistanceScaleCache.Value);
+		buffer[3] = ("LODDistanceScaleTarget", num3);
+		buffer[4] = ("LODDistanceScaleActual", UKismetSystemLibrary.GetConsoleVariableFloatValue("foliage.LODDistanceScale"));
+		instance.Info((ELogModule)250, (ELogAuthor)126, "RenderDistance.GrassLOD", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private static RenderDistanceValues CalculateRenderDistanceValues(RenderDistanceConfig config, float value)
@@ -1907,7 +1973,32 @@ public class GameSettingsUtils : IStaticVariableResetter
 		int renderDistanceMaxStepIndex = GameSettingsDeviceRender.GetRenderDistanceMaxStepIndex();
 		float num = (float)(renderDistanceStepIndex - renderDistanceBaseMaxStepIndex) / (float)(renderDistanceMaxStepIndex - renderDistanceBaseMaxStepIndex);
 		RenderDistanceValues maximumValues = config.MaximumValues;
-		return new RenderDistanceValues(baseValues.GrassCull + (maximumValues.GrassCull - baseValues.GrassCull) * num, baseValues.LoadingRange + (maximumValues.LoadingRange - baseValues.LoadingRange) * num, baseValues.PlannedLoadingRange + (maximumValues.PlannedLoadingRange - baseValues.PlannedLoadingRange) * num);
+		return new RenderDistanceValues(baseValues.GrassCullDistanceMax + (maximumValues.GrassCullDistanceMax - baseValues.GrassCullDistanceMax) * num, baseValues.Grass3_0CullDistanceMax + (maximumValues.Grass3_0CullDistanceMax - baseValues.Grass3_0CullDistanceMax) * num, baseValues.FarCullDistanceMin + (maximumValues.FarCullDistanceMin - baseValues.FarCullDistanceMin) * num, baseValues.FarCullDistanceMax + (maximumValues.FarCullDistanceMax - baseValues.FarCullDistanceMax) * num, baseValues.LoadingRange + (maximumValues.LoadingRange - baseValues.LoadingRange) * num, baseValues.PlannedLoadingRange + (maximumValues.PlannedLoadingRange - baseValues.PlannedLoadingRange) * num);
+	}
+
+	private static void ApplyFoliageDistanceValues(RenderDistanceValues values)
+	{
+		bool flag = Info.Instance.IsMobilePlatform();
+		string text = (flag ? "r.Kuro.Foliage.MobileGrassCullDistanceMax" : "r.Kuro.Foliage.GrassCullDistanceMax");
+		string text2 = (flag ? "r.Kuro.Foliage.MobileGrass3_0CullDistanceMax" : "r.Kuro.Foliage.Grass3_0CullDistanceMax");
+		string text3 = (flag ? "r.Kuro.Foliage.MobileFarCullDistanceMin" : "r.Kuro.Foliage.FarCullDistanceMin");
+		string text4 = (flag ? "r.Kuro.Foliage.MobileFarCullDistanceMax" : "r.Kuro.Foliage.FarCullDistanceMax");
+		UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float(text, values.GrassCullDistanceMax);
+		UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float(text2, values.Grass3_0CullDistanceMax);
+		UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float(text3, values.FarCullDistanceMin);
+		UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float(text4, values.FarCullDistanceMax);
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray9<(string, object)> buffer = default;
+		buffer[0] = ("IsMobile", flag);
+		buffer[1] = ("GrassCullTarget", values.GrassCullDistanceMax);
+		buffer[2] = ("GrassCullActual", UKismetSystemLibrary.GetConsoleVariableFloatValue(text));
+		buffer[3] = ("Grass3_0CullTarget", values.Grass3_0CullDistanceMax);
+		buffer[4] = ("Grass3_0CullActual", UKismetSystemLibrary.GetConsoleVariableFloatValue(text2));
+		buffer[5] = ("FarCullMinTarget", values.FarCullDistanceMin);
+		buffer[6] = ("FarCullMinActual", UKismetSystemLibrary.GetConsoleVariableFloatValue(text3));
+		buffer[7] = ("FarCullMaxTarget", values.FarCullDistanceMax);
+		buffer[8] = ("FarCullMaxActual", UKismetSystemLibrary.GetConsoleVariableFloatValue(text4));
+		instance.Info((ELogModule)250, (ELogAuthor)126, "RenderDistance.Foliage", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private static void ApplyWpDistanceValues(RenderDistanceValues values)
@@ -1916,11 +2007,31 @@ public class GameSettingsUtils : IStaticVariableResetter
 		UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("wp.Runtime.PlannedLoadingRangeScale", values.PlannedLoadingRange);
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
-		buffer[0] = ("LoadingTarget", values.LoadingRange);
-		buffer[1] = ("LoadingActual", UKismetSystemLibrary.GetConsoleVariableFloatValue("wp.Runtime.LoadingRangeScale"));
-		buffer[2] = ("PlannedTarget", values.PlannedLoadingRange);
-		buffer[3] = ("PlannedActual", UKismetSystemLibrary.GetConsoleVariableFloatValue("wp.Runtime.PlannedLoadingRangeScale"));
-		instance.Info((ELogModule)247, (ELogAuthor)120, "RenderDistance.WP", (ReadOnlySpan<(string, object)>)buffer);
+		buffer[0] = ("LoadingRangeScaleTarget", values.LoadingRange);
+		buffer[1] = ("LoadingRangeScaleActual", UKismetSystemLibrary.GetConsoleVariableFloatValue("wp.Runtime.LoadingRangeScale"));
+		buffer[2] = ("PlannedLoadingRangeScaleTarget", values.PlannedLoadingRange);
+		buffer[3] = ("PlannedLoadingRangeScaleActual", UKismetSystemLibrary.GetConsoleVariableFloatValue("wp.Runtime.PlannedLoadingRangeScale"));
+		instance.Info((ELogModule)250, (ELogAuthor)126, "RenderDistance.WP", (ReadOnlySpan<(string, object)>)buffer);
+	}
+
+	private static bool ApplyPresetRenderDistance(int quality)
+	{
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		Nullable deviceRenderFeature = GameSettingsDeviceRender.Instance.GetDeviceRenderFeature((EGameQualitySettingLevel)quality);
+		if (!deviceRenderFeature.HasValue)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("DeviceType", GameSettingsDeviceRender.Instance.DeviceType.ToString());
+			buffer[1] = ("Quality", quality);
+			instance.Error((ELogModule)250, (ELogAuthor)126, "RenderDistance.PresetMissing", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		RenderDistanceValues values = CreateBaseRenderDistanceValues(deviceRenderFeature.Value, GetRenderDistancePlatformScale());
+		ApplyFoliageDistanceValues(values);
+		ApplyWpDistanceValues(values);
+		HasAppliedRenderDistance = true;
+		return true;
 	}
 
 	public static bool ApplyLoadingRangeScale(float value)
@@ -1934,77 +2045,38 @@ public class GameSettingsUtils : IStaticVariableResetter
 		{
 			return false;
 		}
-		float num = GameSettingsDeviceRender.NormalizeRenderDistanceValue(value);
-		int renderDistanceStepIndex = GameSettingsDeviceRender.GetRenderDistanceStepIndex(num);
-		RenderDistanceValues values = CalculateRenderDistanceValues(renderDistanceConfig, num);
-		string renderDistanceGrassVariable = GetRenderDistanceGrassVariable();
-		UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float(renderDistanceGrassVariable, values.GrassCull);
+		float value2 = GameSettingsDeviceRender.NormalizeRenderDistanceValue(value);
+		int renderDistanceStepIndex = GameSettingsDeviceRender.GetRenderDistanceStepIndex(value2);
+		RenderDistanceValues values = CalculateRenderDistanceValues(renderDistanceConfig, value2);
+		ApplyFoliageDistanceValues(values);
 		ApplyWpDistanceValues(values);
 		ApplyGrassLODDistance(renderDistanceStepIndex);
 		HasAppliedRenderDistance = true;
-		Log instance = Log.Instance;
-		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
-		buffer[0] = ("Slider", num);
-		buffer[1] = ("GrassVariable", renderDistanceGrassVariable);
-		buffer[2] = ("GrassTarget", values.GrassCull);
-		buffer[3] = ("GrassActual", UKismetSystemLibrary.GetConsoleVariableFloatValue(renderDistanceGrassVariable));
-		instance.Info((ELogModule)247, (ELogAuthor)120, "RenderDistance.Grass", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
 	public static void RefreshDistanceSettingsAfterQuality(int quality)
 	{
 		AppliedDistanceQuality = quality;
-		if (GameSettingsManager.Instance.IsValid(EFunction.LOADINGRANGESCALELEVEL, allowRebuild: false))
-		{
-			float? renderDistanceRecommendation = GameSettingsDeviceRender.Instance.GetRenderDistanceRecommendation(quality);
-			if (renderDistanceRecommendation.HasValue)
-			{
-				ApplyLoadingRangeScale(GameSettingsManager.Instance.GetCurrentValueSafelyFloat(EFunction.LOADINGRANGESCALELEVEL, renderDistanceRecommendation.Value, allowRebuild: false));
-			}
-		}
-	}
-
-	public static void ReApplyLoadingRangeScale()
-	{
 		if (!GameSettingsManager.Instance.IsValid(EFunction.LOADINGRANGESCALELEVEL, allowRebuild: false))
 		{
+			ApplyPresetRenderDistance(quality);
 			return;
 		}
-		RenderDistanceConfig renderDistanceConfig = GetRenderDistanceConfig();
-		if (renderDistanceConfig != null)
+		float? renderDistanceRecommendation = GameSettingsDeviceRender.Instance.GetRenderDistanceRecommendation(quality);
+		if (renderDistanceRecommendation.HasValue)
 		{
-			int quality = AppliedDistanceQuality ?? ((int)GameSettingsDeviceRender.Instance.GameQualitySettingLevel);
-			float? renderDistanceRecommendation = GameSettingsDeviceRender.Instance.GetRenderDistanceRecommendation(quality);
-			if (renderDistanceRecommendation.HasValue)
-			{
-				float currentValueSafelyFloat = GameSettingsManager.Instance.GetCurrentValueSafelyFloat(EFunction.LOADINGRANGESCALELEVEL, renderDistanceRecommendation.Value, allowRebuild: false);
-				ApplyWpDistanceValues(CalculateRenderDistanceValues(renderDistanceConfig, currentValueSafelyFloat));
-				HasAppliedRenderDistance = true;
-			}
+			ApplyLoadingRangeScale(GameSettingsManager.Instance.GetCurrentValueSafelyFloat(EFunction.LOADINGRANGESCALELEVEL, renderDistanceRecommendation.Value, allowRebuild: false));
 		}
 	}
 
 	public static void RestoreDistanceQualityDefaults()
 	{
 		RestoreGrassLodDistanceBase();
-		if (!HasAppliedRenderDistance)
+		if (HasAppliedRenderDistance)
 		{
-			return;
-		}
-		RenderDistanceConfig renderDistanceConfig = GetRenderDistanceConfig();
-		if (renderDistanceConfig != null)
-		{
-			int quality = AppliedDistanceQuality ?? ((int)GameSettingsDeviceRender.Instance.GameQualitySettingLevel);
-			float? renderDistanceRecommendation = GameSettingsDeviceRender.Instance.GetRenderDistanceRecommendation(quality);
-			if (renderDistanceRecommendation.HasValue)
-			{
-				int renderDistanceStepIndex = GameSettingsDeviceRender.GetRenderDistanceStepIndex(renderDistanceRecommendation.Value);
-				RenderDistanceValues baseValues = renderDistanceConfig.GetBaseValues(renderDistanceStepIndex);
-				UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float(GetRenderDistanceGrassVariable(), baseValues.GrassCull);
-				ApplyWpDistanceValues(baseValues);
-				HasAppliedRenderDistance = false;
-			}
+			ApplyPresetRenderDistance(AppliedDistanceQuality ?? ((int)GameSettingsDeviceRender.Instance.GameQualitySettingLevel));
+			HasAppliedRenderDistance = false;
 		}
 	}
 }

@@ -11,15 +11,15 @@ public sealed class EntityChangeDynamicInteractTextNotify : IMessage<EntityChang
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 7;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int OptionGuidFieldNumber = 14;
+	public const int OptionGuidFieldNumber = 2;
 
 	private string optionGuid_ = "";
 
-	public const int TextFieldNumber = 11;
+	public const int TextFieldNumber = 6;
 
 	private string text_ = "";
 
@@ -180,18 +180,18 @@ public sealed class EntityChangeDynamicInteractTextNotify : IMessage<EntityChang
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
-		}
-		if (Text.Length != 0)
-		{
-			output.WriteRawTag((byte)90);
-			output.WriteString(Text);
 		}
 		if (OptionGuid.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)18);
 			output.WriteString(OptionGuid);
+		}
+		if (Text.Length != 0)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteString(Text);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class EntityChangeDynamicInteractTextNotify : IMessage<EntityChang
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				EntityId = input.ReadInt64();
 				break;
-			case 90u:
-				Text = input.ReadString();
-				break;
-			case 114u:
+			case 18u:
 				OptionGuid = input.ReadString();
+				break;
+			case 50u:
+				Text = input.ReadString();
 				break;
 			}
 		}

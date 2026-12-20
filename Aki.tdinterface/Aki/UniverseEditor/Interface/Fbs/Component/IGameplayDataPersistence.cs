@@ -21,11 +21,6 @@ public struct IGameplayDataPersistence : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGameplayDataPersistence GetRootAsIGameplayDataPersistence(ByteBuffer _bb)
 	{
 		return GetRootAsIGameplayDataPersistence(_bb, default);
@@ -47,53 +42,5 @@ public struct IGameplayDataPersistence : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGameplayDataPersistence> CreateIGameplayDataPersistence(FlatBufferBuilder builder, EDataPersistenceGameplayType Type = EDataPersistenceGameplayType.TetrisBoardGame)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIGameplayDataPersistence(builder);
-	}
-
-	public static void StartIGameplayDataPersistence(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDataPersistenceGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IGameplayDataPersistence> EndIGameplayDataPersistence(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGameplayDataPersistence>(builder.EndTable());
-	}
-
-	public IGameplayDataPersistenceT UnPack()
-	{
-		IGameplayDataPersistenceT gameplayDataPersistenceT = new IGameplayDataPersistenceT();
-		UnPackTo(gameplayDataPersistenceT);
-		return gameplayDataPersistenceT;
-	}
-
-	public void UnPackTo(IGameplayDataPersistenceT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IGameplayDataPersistence> Pack(FlatBufferBuilder builder, IGameplayDataPersistenceT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGameplayDataPersistence(builder, _o.Type);
 	}
 }

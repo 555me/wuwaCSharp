@@ -597,7 +597,7 @@ public class SolarSchoolLocationPanel : SolarSchoolChildViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("count", roleOptions.Count);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 角色选项只有送礼一个槽位，配了多条只取第一条", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 角色选项只有送礼一个槽位，配了多条只取第一条", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		SolarSchoolOptionInfo solarSchoolOptionInfo = roleOptions[0];
 		SolarSchoolTogItemData solarSchoolTogItemData = new SolarSchoolTogItemData();
@@ -622,7 +622,7 @@ public class SolarSchoolLocationPanel : SolarSchoolChildViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("count", roleBehaviors.Count);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 角色行为只有约会一个槽位，配了多条只取第一条", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 角色行为只有约会一个槽位，配了多条只取第一条", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		int behaviorId = roleBehaviors[0];
 		if (!SolarSchoolGamePlayModel.Instance.CanExecuteBehavior(behaviorId))

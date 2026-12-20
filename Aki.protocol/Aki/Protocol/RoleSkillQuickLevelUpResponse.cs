@@ -11,11 +11,11 @@ public sealed class RoleSkillQuickLevelUpResponse : IMessage<RoleSkillQuickLevel
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int RoleInfoFieldNumber = 7;
+	public const int RoleInfoFieldNumber = 1;
 
 	private roleInfo roleInfo_;
 
@@ -153,12 +153,12 @@ public sealed class RoleSkillQuickLevelUpResponse : IMessage<RoleSkillQuickLevel
 	{
 		if (roleInfo_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)RoleInfo);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RoleSkillQuickLevelUpResponse : IMessage<RoleSkillQuickLevel
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 10u:
 				if (roleInfo_ == null)
 				{
 					RoleInfo = new roleInfo();
 				}
 				input.ReadMessage((IMessage)(object)RoleInfo);
 				break;
-			case 80u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

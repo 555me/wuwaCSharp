@@ -9,7 +9,7 @@ public class WheelTowerLoadingBuffInfoPanel : UiPanelBase
 {
 	protected override void OnRegisterComponent()
 	{
-		int num = 4;
+		int num = 7;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -21,10 +21,16 @@ public class WheelTowerLoadingBuffInfoPanel : UiPanelBase
 		span[num2] = (2, typeof(UUIText));
 		num2++;
 		span[num2] = (3, typeof(UUIText));
+		num2++;
+		span[num2] = (4, typeof(UUIItem));
+		num2++;
+		span[num2] = (5, typeof(UUITexture));
+		num2++;
+		span[num2] = (6, typeof(UUISprite));
 		ComponentRegisterInfos = list;
 	}
 
-	public void Refresh(int buffId, int round)
+	public void Refresh(int buffId, int round, bool isAssistance = false)
 	{
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
@@ -46,7 +52,30 @@ public class WheelTowerLoadingBuffInfoPanel : UiPanelBase
 			UUIText? text = GetText(3);
 			value = buffConfigById.Value;
 			instance.SetLocalTextNew(text, value.Name);
-			LguiUtil.Instance.SetLocalTextNew(GetText(2), "WheelTower_FixedBuffDesc");
+			LguiUtil.Instance.SetLocalTextNew(GetText(2), isAssistance ? "NewTower_SPBUFF" : "NewTower_NomalBUFF");
+			RefreshBuffBg(isAssistance);
+		}
+	}
+
+	private void RefreshBuffBg(bool isAssistance)
+	{
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		UUITexture? texture = GetTexture(5);
+		if (texture != null)
+		{
+			((UUIItem)texture).SetUIActive(!isAssistance);
+		}
+		UUISprite? sprite = GetSprite(6);
+		if (sprite != null)
+		{
+			((UUIItem)sprite).SetUIActive(isAssistance);
+		}
+		UUITexture texture2 = GetTexture(1);
+		if (texture2 != null)
+		{
+			bool flag = isAssistance;
+			Nullable val = ((UUIItem)texture2).changeColor;
+			((UUIItem)texture2).SetChangeColor(flag, ref val);
 		}
 	}
 }

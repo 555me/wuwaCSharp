@@ -11,11 +11,11 @@ public sealed class PhantomBattleCardRoleSkillResponse : IMessage<PhantomBattleC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomBattleSkillTriggerInfoFieldNumber = 10;
+	public const int PhantomBattleSkillTriggerInfoFieldNumber = 11;
 
 	private PhantomBattleSkillTriggerInfo phantomBattleSkillTriggerInfo_;
 
@@ -151,15 +151,15 @@ public sealed class PhantomBattleCardRoleSkillResponse : IMessage<PhantomBattleC
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (phantomBattleSkillTriggerInfo_ != null)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)PhantomBattleSkillTriggerInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (phantomBattleSkillTriggerInfo_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)PhantomBattleSkillTriggerInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PhantomBattleCardRoleSkillResponse : IMessage<PhantomBattleC
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 90u:
 				if (phantomBattleSkillTriggerInfo_ == null)
 				{
 					PhantomBattleSkillTriggerInfo = new PhantomBattleSkillTriggerInfo();
 				}
 				input.ReadMessage((IMessage)(object)PhantomBattleSkillTriggerInfo);
-				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

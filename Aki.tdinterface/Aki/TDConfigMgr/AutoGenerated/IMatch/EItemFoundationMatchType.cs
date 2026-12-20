@@ -44,5 +44,7 @@ public enum EItemFoundationMatchType
 	[EnumStringMember("关卡.Common.控物底座.雕像底座")]
 	PullStatueFoundation,
 	[EnumStringMember("关卡.Common.控物底座.收音机底座")]
-	RadioFoundation
+	RadioFoundation,
+	[EnumStringMember("关卡.Common.控物底座.小艾星底座")]
+	MascotFoundation
 }

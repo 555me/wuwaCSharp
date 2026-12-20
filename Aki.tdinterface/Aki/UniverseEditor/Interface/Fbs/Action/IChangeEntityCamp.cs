@@ -35,11 +35,6 @@ public struct IChangeEntityCamp : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IChangeEntityCamp GetRootAsIChangeEntityCamp(ByteBuffer _bb)
 	{
 		return GetRootAsIChangeEntityCamp(_bb, default);
@@ -61,60 +56,5 @@ public struct IChangeEntityCamp : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IChangeEntityCamp> CreateIChangeEntityCamp(FlatBufferBuilder builder, int TargetEntity = 0, ECamp Camp = ECamp.Player)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTargetEntity(builder, TargetEntity);
-		AddCamp(builder, Camp);
-		return EndIChangeEntityCamp(builder);
-	}
-
-	public static void StartIChangeEntityCamp(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddTargetEntity(FlatBufferBuilder builder, int targetEntity)
-	{
-		builder.AddInt(0, targetEntity, 0);
-	}
-
-	public static void AddCamp(FlatBufferBuilder builder, ECamp camp)
-	{
-		builder.AddByte(1, (byte)camp, (byte)0);
-	}
-
-	public static Offset<IChangeEntityCamp> EndIChangeEntityCamp(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IChangeEntityCamp>(builder.EndTable());
-	}
-
-	public IChangeEntityCampT UnPack()
-	{
-		IChangeEntityCampT changeEntityCampT = new IChangeEntityCampT();
-		UnPackTo(changeEntityCampT);
-		return changeEntityCampT;
-	}
-
-	public void UnPackTo(IChangeEntityCampT _o)
-	{
-		_o.TargetEntity = TargetEntity;
-		_o.Camp = Camp;
-	}
-
-	public static Offset<IChangeEntityCamp> Pack(FlatBufferBuilder builder, IChangeEntityCampT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIChangeEntityCamp(builder, _o.TargetEntity, _o.Camp);
 	}
 }

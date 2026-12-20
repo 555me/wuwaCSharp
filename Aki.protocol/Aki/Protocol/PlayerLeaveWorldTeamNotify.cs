@@ -11,11 +11,11 @@ public sealed class PlayerLeaveWorldTeamNotify : IMessage<PlayerLeaveWorldTeamNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 12;
+	public const int PlayerIdFieldNumber = 15;
 
 	private int playerId_;
 
-	public const int ReasonFieldNumber = 15;
+	public const int ReasonFieldNumber = 13;
 
 	private WorldTeamLeaveReason reason_;
 
@@ -151,15 +151,15 @@ public sealed class PlayerLeaveWorldTeamNotify : IMessage<PlayerLeaveWorldTeamNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(PlayerId);
-		}
 		if (Reason != WorldTeamLeaveReason.Initiative)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)Reason);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PlayerLeaveWorldTeamNotify : IMessage<PlayerLeaveWorldTeamNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-				PlayerId = input.ReadInt32();
+			case 104u:
+				Reason = (WorldTeamLeaveReason)input.ReadEnum();
 				break;
 			case 120u:
-				Reason = (WorldTeamLeaveReason)input.ReadEnum();
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

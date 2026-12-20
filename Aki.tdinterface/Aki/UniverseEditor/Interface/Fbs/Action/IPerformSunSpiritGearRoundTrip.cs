@@ -34,11 +34,6 @@ public struct IPerformSunSpiritGearRoundTrip : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPerformSunSpiritGearRoundTrip GetRootAsIPerformSunSpiritGearRoundTrip(ByteBuffer _bb)
 	{
 		return GetRootAsIPerformSunSpiritGearRoundTrip(_bb, default);
@@ -60,60 +55,5 @@ public struct IPerformSunSpiritGearRoundTrip : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPerformSunSpiritGearRoundTrip> CreateIPerformSunSpiritGearRoundTrip(FlatBufferBuilder builder, ESunSpiritGearRoundTripType PerformType = ESunSpiritGearRoundTripType.FlyToGear, int SunSpiritGearId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSunSpiritGearId(builder, SunSpiritGearId);
-		AddPerformType(builder, PerformType);
-		return EndIPerformSunSpiritGearRoundTrip(builder);
-	}
-
-	public static void StartIPerformSunSpiritGearRoundTrip(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddPerformType(FlatBufferBuilder builder, ESunSpiritGearRoundTripType performType)
-	{
-		builder.AddByte(0, (byte)performType, (byte)0);
-	}
-
-	public static void AddSunSpiritGearId(FlatBufferBuilder builder, int sunSpiritGearId)
-	{
-		builder.AddInt(1, sunSpiritGearId, 0);
-	}
-
-	public static Offset<IPerformSunSpiritGearRoundTrip> EndIPerformSunSpiritGearRoundTrip(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPerformSunSpiritGearRoundTrip>(builder.EndTable());
-	}
-
-	public IPerformSunSpiritGearRoundTripT UnPack()
-	{
-		IPerformSunSpiritGearRoundTripT performSunSpiritGearRoundTripT = new IPerformSunSpiritGearRoundTripT();
-		UnPackTo(performSunSpiritGearRoundTripT);
-		return performSunSpiritGearRoundTripT;
-	}
-
-	public void UnPackTo(IPerformSunSpiritGearRoundTripT _o)
-	{
-		_o.PerformType = PerformType;
-		_o.SunSpiritGearId = SunSpiritGearId;
-	}
-
-	public static Offset<IPerformSunSpiritGearRoundTrip> Pack(FlatBufferBuilder builder, IPerformSunSpiritGearRoundTripT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPerformSunSpiritGearRoundTrip(builder, _o.PerformType, _o.SunSpiritGearId);
 	}
 }

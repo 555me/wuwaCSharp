@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
@@ -58,10 +59,10 @@ public class HelpGuideView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
 			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
@@ -127,7 +128,7 @@ public class HelpGuideView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				helpGuideView.PageDotLayout = new GenericLayoutNew<TutorialPageItem>((UUILayoutBase)(object)helpGuideView.GetHorizontalLayout(5), helpGuideView.InitDetail, helpGuideView.GetItem(6));
 				if (_003CisMultiplePage_003E5__2)
 				{
-					helpGuideView.PageDotLayout.RebuildLayoutByDataNew(helpGuideView.PageArray);
+					helpGuideView.PageDotLayout.RebuildLayoutByDataNew((IList)helpGuideView.PageArray);
 				}
 				((ULGUIBehaviour)helpGuideView.GetButton(7)).RootUIComp.Get().SetUIActive(_003CisMultiplePage_003E5__2);
 				((ULGUIBehaviour)helpGuideView.GetButton(8)).RootUIComp.Get().SetUIActive(_003CisMultiplePage_003E5__2);

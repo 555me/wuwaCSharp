@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Input;
+using CSharpScript.Game.Module.ComboTimeline;
 using CSharpScript.Game.Module.SkillButtonUi;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -40,12 +41,13 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		SkillItemSub4,
 		RouletteItem,
 		SecondShow,
-		SecondHide
+		SecondHide,
+		DivingItem
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__21 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -57,23 +59,25 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 
 		private void MoveNext()
 		{
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			GamepadSkillButtonPanel gamepadSkillButtonPanel = _003C_003E4__this;
 			try
@@ -81,19 +85,20 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 				Awaiter val2;
 				if (num != 0)
 				{
-					UniTask val = UniTask.WhenAll(new UniTask[4]
+					UniTask val = UniTask.WhenAll(new UniTask[5]
 					{
 						gamepadSkillButtonPanel.NewCombineItem(),
 						gamepadSkillButtonPanel.NewDpadItem(),
 						gamepadSkillButtonPanel.NewRouletteItem(),
-						gamepadSkillButtonPanel.NewAllBattleSkillItems()
+						gamepadSkillButtonPanel.NewAllBattleSkillItems(),
+						gamepadSkillButtonPanel.NewDivingItem()
 					});
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__21>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__24>(ref val2, ref this);
 						return;
 					}
 				}
@@ -145,7 +150,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewAllBattleSkillItems_003Ed__36 : IAsyncStateMachine
+	private struct _003CNewAllBattleSkillItems_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -205,7 +210,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillGamepadItem[]>, _003CNewAllBattleSkillItems_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillGamepadItem[]>, _003CNewAllBattleSkillItems_003Ed__40>(ref val, ref this);
 						return;
 					}
 				}
@@ -248,7 +253,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewBattleSkillItem_003Ed__40 : IAsyncStateMachine
+	private struct _003CNewBattleSkillItem_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -286,7 +291,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillGamepadItem>, _003CNewBattleSkillItem_003Ed__40>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillGamepadItem>, _003CNewBattleSkillItem_003Ed__45>(ref val, ref this);
 						return;
 					}
 				}
@@ -299,6 +304,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 				BattleSkillGamepadItem result = val.GetResult();
 				result.GamepadData = gamepadSkillButtonPanel.GamepadData;
 				gamepadSkillButtonPanel.BattleSkillItemList[inputIndex] = result;
+				result.SetInputFeedbackOnly(ComboTimelineReplayController.IsReplaying);
 				result2 = result;
 			}
 			catch (Exception exception)
@@ -332,7 +338,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewCombineItem_003Ed__37 : IAsyncStateMachine
+	private struct _003CNewCombineItem_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -376,7 +382,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewCombineItem_003Ed__37>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewCombineItem_003Ed__41>(ref val, ref this);
 						return;
 					}
 					goto IL_0091;
@@ -417,7 +423,92 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewDpadItem_003Ed__38 : IAsyncStateMachine
+	private struct _003CNewDivingItem_003Ed__44 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public GamepadSkillButtonPanel _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			GamepadSkillButtonPanel gamepadSkillButtonPanel = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0091;
+				}
+				UUIItem? item = gamepadSkillButtonPanel.GetItem(23);
+				AActor val2 = ((item != null) ? ((UActorComponent)item).GetOwner() : null);
+				if (val2 != null)
+				{
+					gamepadSkillButtonPanel.DivingItem = new BattleSkillDivingItem();
+					UniTask val3 = gamepadSkillButtonPanel.DivingItem.CreateThenShowByActorAsync(val2);
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewDivingItem_003Ed__44>(ref val, ref this);
+						return;
+					}
+					goto IL_0091;
+				}
+				goto end_IL_000e;
+				IL_0091:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CNewDpadItem_003Ed__42 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -461,7 +552,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewDpadItem_003Ed__38>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewDpadItem_003Ed__42>(ref val, ref this);
 						return;
 					}
 					goto IL_0091;
@@ -502,7 +593,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewRouletteItem_003Ed__39 : IAsyncStateMachine
+	private struct _003CNewRouletteItem_003Ed__43 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -546,7 +637,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewRouletteItem_003Ed__39>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewRouletteItem_003Ed__43>(ref val, ref this);
 						return;
 					}
 					goto IL_0091;
@@ -613,19 +704,28 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 
 	private BattleSkillRouletteItem? RouletteItem;
 
+	private BattleSkillDivingItem? DivingItem;
+
 	private BattleUiTweenAnimPlayer? TweenAnimPlayer;
 
 	private LevelSequencePlayer? DpadLevelSequencePlayer;
 
 	private bool ExistDpadSkillItem;
 
+	private bool OnlyReplayFeedback;
+
 	private SkillButtonUiGamepadDataBase? GamepadData;
 
 	private readonly Dictionary<string, float> AxisInputCacheMap = new Dictionary<string, float>();
 
+	protected override void OnStart()
+	{
+		UseRenderableOnStart();
+	}
+
 	protected override void OnRegisterComponent()
 	{
-		int num = 23;
+		int num = 24;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -675,6 +775,8 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		span[num2] = (21, typeof(UUIItem));
 		num2++;
 		span[num2] = (22, typeof(UUIItem));
+		num2++;
+		span[num2] = (23, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 	}
 
@@ -683,22 +785,24 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		GamepadData = SkillButtonUiModel.Instance.GamepadData;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__21))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__24))]
 	public override UniTask InitializeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__21 obj = default;
+		_003CInitializeAsync_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public override void Reset()
 	{
+		OnlyReplayFeedback = false;
+		AxisInputCacheMap.Clear();
 		BattleSkillItemList.Clear();
 		TweenAnimPlayer?.Clear();
 		TweenAnimPlayer = null;
@@ -721,6 +825,14 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		foreach (BattleSkillGamepadItem battleSkillItem in BattleSkillItemList)
 		{
 			battleSkillItem.RefreshSkillCoolDownOnShow();
+		}
+	}
+
+	protected override void OnHideBattleChildViewPanel()
+	{
+		foreach (BattleSkillGamepadItem battleSkillItem in BattleSkillItemList)
+		{
+			battleSkillItem.ResetInputFeedback();
 		}
 	}
 
@@ -763,6 +875,9 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		EventSystem.Instance.Add(EEventName.BattleUiChatScrollViewVisibleChanged, (Action)OnChatScrollViewVisibleChanged);
 		EventSystem.Instance.Add(EEventName.BattleUiSwitchInteractStateChanged, (Action)OnSwitchInteractStateChanged);
 		EventSystem.Instance.Add(EEventName.BattleUiGamepadDataChanged, (Action)OnGamepadDataChanged);
+		EventSystem.Instance.Add<string, bool>(EEventName.OnComboTimelineReplayInput, OnReplayInput);
+		EventSystem.Instance.Add<bool>(EEventName.OnComboTimelineReplayStateChanged, OnReplayStateChanged);
+		OnReplayStateChanged(ComboTimelineReplayController.IsReplaying);
 		if (GamepadData.GamepadDataType == ESkillButtonGamepadDataType.Motorcycle)
 		{
 			EventSystem.Instance.Add<bool>(EEventName.BattleUiPressMotorcycleCombineButtonChanged, OnInputMotorcycleCombineButton);
@@ -804,6 +919,8 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		EventSystem.Instance.Remove(EEventName.BattleUiChatScrollViewVisibleChanged, (Action)OnChatScrollViewVisibleChanged);
 		EventSystem.Instance.Remove(EEventName.BattleUiSwitchInteractStateChanged, (Action)OnSwitchInteractStateChanged);
 		EventSystem.Instance.Remove(EEventName.BattleUiGamepadDataChanged, (Action)OnGamepadDataChanged);
+		EventSystem.Instance.Remove(EEventName.OnComboTimelineReplayInput, (Delegate)new Action<string, bool>(OnReplayInput));
+		EventSystem.Instance.Remove(EEventName.OnComboTimelineReplayStateChanged, (Delegate)new Action<bool>(OnReplayStateChanged));
 		InputDistributeController.Instance.UnBindActions(GamepadData.GetAllActionNameList(), OnInputAction);
 		InputDistributeController.Instance.UnBindAxes(GamepadData.GetAllAxisNameList(), OnInputAxis);
 		InputDistributeController.Instance.UnBindAxis("MoveForward", OnInputMoveForward);
@@ -845,6 +962,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 			RefreshDpadMiddleItem();
 			RefreshSubBattleSkillItems();
 			CombineItem?.Refresh();
+			DivingItem?.RefreshAllItems();
 		}
 	}
 
@@ -970,75 +1088,89 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNewAllBattleSkillItems_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CNewAllBattleSkillItems_003Ed__40))]
 	public UniTask NewAllBattleSkillItems()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewAllBattleSkillItems_003Ed__36 obj = default;
+		_003CNewAllBattleSkillItems_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewAllBattleSkillItems_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewAllBattleSkillItems_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewCombineItem_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CNewCombineItem_003Ed__41))]
 	private UniTask NewCombineItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewCombineItem_003Ed__37 obj = default;
+		_003CNewCombineItem_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewCombineItem_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewCombineItem_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewDpadItem_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CNewDpadItem_003Ed__42))]
 	private UniTask NewDpadItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewDpadItem_003Ed__38 obj = default;
+		_003CNewDpadItem_003Ed__42 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewDpadItem_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewDpadItem_003Ed__42>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewRouletteItem_003Ed__39))]
+	[AsyncStateMachine(typeof(_003CNewRouletteItem_003Ed__43))]
 	private UniTask NewRouletteItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewRouletteItem_003Ed__39 obj = default;
+		_003CNewRouletteItem_003Ed__43 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewRouletteItem_003Ed__39>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewRouletteItem_003Ed__43>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewBattleSkillItem_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CNewDivingItem_003Ed__44))]
+	private UniTask NewDivingItem()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CNewDivingItem_003Ed__44 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CNewDivingItem_003Ed__44>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CNewBattleSkillItem_003Ed__45))]
 	private UniTask<BattleSkillGamepadItem> NewBattleSkillItem(AActor rootActor, int inputIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewBattleSkillItem_003Ed__40 obj = default;
+		_003CNewBattleSkillItem_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<BattleSkillGamepadItem>.Create();
 		obj._003C_003E4__this = this;
 		obj.rootActor = rootActor;
 		obj.inputIndex = inputIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewBattleSkillItem_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewBattleSkillItem_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1290,6 +1422,7 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		RefreshCombineItem();
 		PlayCombineItemAnim(isPress);
 		RefreshRouletteItem();
+		RefreshMechaDpadKeyItemEnable();
 	}
 
 	private void OnInputMotorcycleCombineButton(bool isPress)
@@ -1313,6 +1446,10 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 
 	private void PlayCombineItemAnim(bool isPress)
 	{
+		if (OnlyReplayFeedback)
+		{
+			return;
+		}
 		if (isPress)
 		{
 			for (int i = 0; i < 4; i++)
@@ -1442,48 +1579,141 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 		}
 	}
 
-	private void OnInputAction(string actionName, InputDistributeDefine.EActionType actionType, InputIdentification inputIdentification)
+	private void OnReplayStateChanged(bool isReplaying)
 	{
-		if (actionType != InputDistributeDefine.EActionType.Press)
+		UUIItem? rootItem = RootItem;
+		if (rootItem != null)
+		{
+			rootItem.SetAlpha(isReplaying ? 0.75f : 1f);
+		}
+		OnlyReplayFeedback = isReplaying;
+		AxisInputCacheMap.Clear();
+		foreach (BattleSkillGamepadItem battleSkillItem in BattleSkillItemList)
+		{
+			battleSkillItem.SetInputFeedbackOnly(isReplaying);
+			if (isReplaying)
+			{
+				battleSkillItem.PlayReleaseCombineButtonSeq();
+			}
+		}
+	}
+
+	private void OnReplayInput(string actionName, bool isPressed)
+	{
+		if (actionName == "手柄主攻击")
 		{
 			return;
 		}
-		if (GamepadData.GamepadDataType == ESkillButtonGamepadDataType.Normal)
+		if (!isPressed)
 		{
-			if (actionName == "攻击")
+			foreach (BattleSkillGamepadItem battleSkillItem in BattleSkillItemList)
 			{
-				return;
+				battleSkillItem.SetInputFeedback(actionName, isPressed: false);
 			}
-			bool bForcePlayClickEffect = false;
-			int buttonType;
-			if (actionName == "手柄主攻击")
+			return;
+		}
+		if (!IsEnable || !Visible)
+		{
+			return;
+		}
+		string actionName2 = actionName;
+		if (GamepadData.GamepadDataType == ESkillButtonGamepadDataType.Normal && actionName == "攻击")
+		{
+			actionName2 = "手柄主攻击";
+		}
+		BattleSkillGamepadItem inputActionSkillItem = GetInputActionSkillItem(actionName2, out var forcePlayClickEffect);
+		if (inputActionSkillItem != null && inputActionSkillItem.IsShowOrShowing)
+		{
+			if (((inputActionSkillItem.BehaviorButtonData != null) | forcePlayClickEffect) || inputActionSkillItem.GetSkillButtonData()?.GetActionName() != actionName)
 			{
-				buttonType = 4;
-			}
-			else if (actionName == "手柄副攻击")
-			{
-				if (!GamepadData.IsAim())
-				{
-					return;
-				}
-				buttonType = 11;
-				bForcePlayClickEffect = true;
+				inputActionSkillItem.OnInputAction(forcePlayClickEffect);
 			}
 			else
 			{
-				buttonType = GamepadData.GetButtonTypeByActionName(actionName);
+				inputActionSkillItem.SetInputFeedback(actionName, isPressed: true);
 			}
-			GetBattleSkillItemByButtonType(buttonType)?.OnInputAction(bForcePlayClickEffect);
 		}
-		else
+	}
+
+	private void OnInputAction(string actionName, InputDistributeDefine.EActionType actionType, InputIdentification inputIdentification)
+	{
+		if (!OnlyReplayFeedback && actionType == InputDistributeDefine.EActionType.Press)
 		{
-			int buttonTypeByActionName = GamepadData.GetButtonTypeByActionName(actionName);
-			GetBattleSkillItemByButtonType(buttonTypeByActionName)?.OnInputAction();
+			BattleSkillGamepadItem inputActionSkillItem = GetInputActionSkillItem(actionName, out var forcePlayClickEffect);
+			if (ShouldPlayInputActionFeedback(inputActionSkillItem, actionName, forcePlayClickEffect))
+			{
+				inputActionSkillItem?.OnInputAction(forcePlayClickEffect);
+			}
 		}
+	}
+
+	private bool ShouldPlayInputActionFeedback(BattleSkillGamepadItem? skillItem, string actionName, bool forcePlayClickEffect)
+	{
+		if (skillItem == null)
+		{
+			return false;
+		}
+		if (skillItem.BehaviorButtonData != null)
+		{
+			return true;
+		}
+		SkillButtonData skillButtonData = skillItem.GetSkillButtonData();
+		if (skillButtonData == null)
+		{
+			return false;
+		}
+		string actionName2 = skillButtonData.GetActionName();
+		if (actionName2 == actionName)
+		{
+			return true;
+		}
+		if (actionName2 == "攻击")
+		{
+			if (!(actionName == "手柄主攻击"))
+			{
+				return actionName == "手柄副攻击";
+			}
+			return true;
+		}
+		return false;
+	}
+
+	private BattleSkillGamepadItem? GetInputActionSkillItem(string actionName, out bool forcePlayClickEffect)
+	{
+		forcePlayClickEffect = false;
+		if (GamepadData.GamepadDataType == ESkillButtonGamepadDataType.Normal)
+		{
+			int buttonType;
+			switch (actionName)
+			{
+			case "攻击":
+				return null;
+			case "手柄主攻击":
+				buttonType = 4;
+				break;
+			case "手柄副攻击":
+				if (!GamepadData.IsAim())
+				{
+					return null;
+				}
+				buttonType = 11;
+				forcePlayClickEffect = true;
+				break;
+			default:
+				buttonType = GamepadData.GetButtonTypeByActionName(actionName);
+				break;
+			}
+			return GetBattleSkillItemByButtonType(buttonType);
+		}
+		return GetBattleSkillItemByButtonType(GamepadData.GetButtonTypeByActionName(actionName));
 	}
 
 	private void OnInputAxis(string axisName, float value, InputIdentification inputIdentification)
 	{
+		if (OnlyReplayFeedback)
+		{
+			return;
+		}
 		if (value == 0f)
 		{
 			AxisInputCacheMap[axisName] = value;
@@ -1572,6 +1802,42 @@ public class GamepadSkillButtonPanel : BattleChildViewPanel
 					DpadItem.SetArrowEnable(j, bEnable: false);
 				}
 				else
+				{
+					DpadItem.SetArrowEnable(j, bEnable: true);
+				}
+			}
+		}
+		else
+		{
+			for (int k = 0; k < 4; k++)
+			{
+				DpadItem.SetArrowEnable(k, bEnable: true);
+			}
+		}
+	}
+
+	public void RefreshMechaDpadKeyItemEnable()
+	{
+		if (GamepadData is SkillButtonUiGamepadData { IsMechaRole: not false } skillButtonUiGamepadData)
+		{
+			if (skillButtonUiGamepadData.GetIsPressCombineButton())
+			{
+				for (int i = 0; i < 4; i++)
+				{
+					string item = skillButtonUiGamepadData.ButtonKeyList[i + 4];
+					if (skillButtonUiGamepadData.MusicSubKeyList.Contains(item))
+					{
+						DpadItem.SetArrowEnable(i, bEnable: false);
+					}
+					else
+					{
+						DpadItem.SetArrowEnable(i, bEnable: true);
+					}
+				}
+			}
+			else
+			{
+				for (int j = 0; j < 4; j++)
 				{
 					DpadItem.SetArrowEnable(j, bEnable: true);
 				}

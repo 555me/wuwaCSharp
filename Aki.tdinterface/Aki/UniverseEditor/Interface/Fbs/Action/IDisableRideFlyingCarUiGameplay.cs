@@ -21,11 +21,6 @@ public struct IDisableRideFlyingCarUiGameplay : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDisableRideFlyingCarUiGameplay GetRootAsIDisableRideFlyingCarUiGameplay(ByteBuffer _bb)
 	{
 		return GetRootAsIDisableRideFlyingCarUiGameplay(_bb, default);
@@ -47,53 +42,5 @@ public struct IDisableRideFlyingCarUiGameplay : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDisableRideFlyingCarUiGameplay> CreateIDisableRideFlyingCarUiGameplay(FlatBufferBuilder builder, EToggleRideFlyingCarUiGameplayType Type = EToggleRideFlyingCarUiGameplayType.Enable)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIDisableRideFlyingCarUiGameplay(builder);
-	}
-
-	public static void StartIDisableRideFlyingCarUiGameplay(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EToggleRideFlyingCarUiGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IDisableRideFlyingCarUiGameplay> EndIDisableRideFlyingCarUiGameplay(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDisableRideFlyingCarUiGameplay>(builder.EndTable());
-	}
-
-	public IDisableRideFlyingCarUiGameplayT UnPack()
-	{
-		IDisableRideFlyingCarUiGameplayT disableRideFlyingCarUiGameplayT = new IDisableRideFlyingCarUiGameplayT();
-		UnPackTo(disableRideFlyingCarUiGameplayT);
-		return disableRideFlyingCarUiGameplayT;
-	}
-
-	public void UnPackTo(IDisableRideFlyingCarUiGameplayT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IDisableRideFlyingCarUiGameplay> Pack(FlatBufferBuilder builder, IDisableRideFlyingCarUiGameplayT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDisableRideFlyingCarUiGameplay(builder, _o.Type);
 	}
 }

@@ -21,11 +21,6 @@ public struct ICharacterLookAtPlayerData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICharacterLookAtPlayerData GetRootAsICharacterLookAtPlayerData(ByteBuffer _bb)
 	{
 		return GetRootAsICharacterLookAtPlayerData(_bb, default);
@@ -47,53 +42,5 @@ public struct ICharacterLookAtPlayerData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICharacterLookAtPlayerData> CreateICharacterLookAtPlayerData(FlatBufferBuilder builder, ECharacterLookAt Type = ECharacterLookAt.Empty)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICharacterLookAtPlayerData(builder);
-	}
-
-	public static void StartICharacterLookAtPlayerData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECharacterLookAt type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICharacterLookAtPlayerData> EndICharacterLookAtPlayerData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICharacterLookAtPlayerData>(builder.EndTable());
-	}
-
-	public ICharacterLookAtPlayerDataT UnPack()
-	{
-		ICharacterLookAtPlayerDataT characterLookAtPlayerDataT = new ICharacterLookAtPlayerDataT();
-		UnPackTo(characterLookAtPlayerDataT);
-		return characterLookAtPlayerDataT;
-	}
-
-	public void UnPackTo(ICharacterLookAtPlayerDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICharacterLookAtPlayerData> Pack(FlatBufferBuilder builder, ICharacterLookAtPlayerDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICharacterLookAtPlayerData(builder, _o.Type);
 	}
 }

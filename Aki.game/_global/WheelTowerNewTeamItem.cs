@@ -20,7 +20,7 @@ public class WheelTowerNewTeamItem : GridProxyAbstract<TeamChallengeInfo?>
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 14;
+		int num = 16;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -52,6 +52,10 @@ public class WheelTowerNewTeamItem : GridProxyAbstract<TeamChallengeInfo?>
 		span[num2] = (12, typeof(UUIItem));
 		num2++;
 		span[num2] = (13, typeof(UUIItem));
+		num2++;
+		span[num2] = (14, typeof(UUISprite));
+		num2++;
+		span[num2] = (15, typeof(UUISprite));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -70,8 +74,8 @@ public class WheelTowerNewTeamItem : GridProxyAbstract<TeamChallengeInfo?>
 
 	public override void Refresh(TeamChallengeInfo? data, bool isSelected, int gridIndex)
 	{
-		//IL_024a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0251: Unknown result type (might be due to invalid IL or missing references)
 		Round = gridIndex;
 		int num = gridIndex + 1;
 		NumberFirst = num / 10;
@@ -120,6 +124,7 @@ public class WheelTowerNewTeamItem : GridProxyAbstract<TeamChallengeInfo?>
 			item6.SetUIActive(flag);
 		}
 		List<RoleDataWithBranch> list = new List<RoleDataWithBranch>();
+		bool flag2 = false;
 		if (data != null)
 		{
 			bool endlessMode = WheelTowerModel.Instance.EndlessMode;
@@ -143,6 +148,7 @@ public class WheelTowerNewTeamItem : GridProxyAbstract<TeamChallengeInfo?>
 					NewTowerBuff value = buffConfigById.Value;
 					SetTextureByPath(value.Icon, GetTexture(3));
 				}
+				flag2 = WheelTowerModel.Instance.IsSpecialBuff(data.BuffIds[0]);
 			}
 			UUIText? text4 = GetText(6);
 			if (text4 != null)
@@ -160,6 +166,16 @@ public class WheelTowerNewTeamItem : GridProxyAbstract<TeamChallengeInfo?>
 			list.Add(new RoleDataWithBranch(0, 0));
 		}
 		RoleIconLayout?.RefreshByData(list);
+		UUISprite? sprite = GetSprite(14);
+		if (sprite != null)
+		{
+			((UUIItem)sprite).SetUIActive(!flag2);
+		}
+		UUISprite? sprite2 = GetSprite(15);
+		if (sprite2 != null)
+		{
+			((UUIItem)sprite2).SetUIActive(flag2);
+		}
 	}
 
 	public void SetToggleState(bool state)

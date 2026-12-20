@@ -13,13 +13,13 @@ public sealed class RolePropResponse : IMessage<RolePropResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorFieldNumber = 5;
+	public const int ErrorFieldNumber = 6;
 
 	private ErrorCode error_;
 
-	public const int RolePropsFieldNumber = 1;
+	public const int RolePropsFieldNumber = 11;
 
-	private static readonly FieldCodec<RolePropInfo> _repeated_roleProps_codec = FieldCodec.ForMessage<RolePropInfo>(10u, RolePropInfo.Parser);
+	private static readonly FieldCodec<RolePropInfo> _repeated_roleProps_codec = FieldCodec.ForMessage<RolePropInfo>(90u, RolePropInfo.Parser);
 
 	private readonly RepeatedField<RolePropInfo> roleProps_ = new RepeatedField<RolePropInfo>();
 
@@ -142,12 +142,12 @@ public sealed class RolePropResponse : IMessage<RolePropResponse>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		roleProps_.WriteTo(ref output, _repeated_roleProps_codec);
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Error);
 		}
+		roleProps_.WriteTo(ref output, _repeated_roleProps_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RolePropResponse : IMessage<RolePropResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				roleProps_.AddEntriesFrom(ref input, _repeated_roleProps_codec);
-				break;
-			case 40u:
+			case 48u:
 				Error = (ErrorCode)input.ReadEnum();
+				break;
+			case 90u:
+				roleProps_.AddEntriesFrom(ref input, _repeated_roleProps_codec);
 				break;
 			}
 		}

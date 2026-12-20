@@ -11,7 +11,7 @@ public sealed class InfrManualSwitchTraceRoadRequest : IMessage<InfrManualSwitch
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoadIdFieldNumber = 13;
+	public const int RoadIdFieldNumber = 11;
 
 	private int roadId_;
 
@@ -126,7 +126,7 @@ public sealed class InfrManualSwitchTraceRoadRequest : IMessage<InfrManualSwitch
 	{
 		if (RoadId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(RoadId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class InfrManualSwitchTraceRoadRequest : IMessage<InfrManualSwitch
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

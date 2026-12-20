@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 
 namespace UnrealEngine;
 
-public sealed class TSet<T> : UnrealProxyObject, ISet<T>, ICollection<T>, IEnumerable<T>, IEnumerable, IReadOnlySet<T>, IReadOnlyCollection<T> where T : notnull
+public sealed class TSet<T> : TSetBase, ISet<T>, ICollection<T>, IEnumerable<T>, IEnumerable, IReadOnlySet<T>, IReadOnlyCollection<T> where T : notnull
 {
 	public struct Enumerator(TSet<T> Set) : IEnumerator<T>, IEnumerator, IDisposable
 	{
@@ -89,9 +89,39 @@ public sealed class TSet<T> : UnrealProxyObject, ISet<T>, ICollection<T>, IEnume
 		return (nint)FCScriptSetHelperWrapper.AllocNativeMemory(InnerPropertyTypeCode, innerUStructPtr, Processor.Size, Processor.MinAlignment);
 	}
 
+	protected override void OnScriptObjectDestruct()
+	{
+		if (IsNativePtrAllocated)
+		{
+			base.OnScriptObjectDestruct();
+		}
+		else
+		{
+			if (_NativePtr == IntPtr.Zero)
+			{
+				return;
+			}
+			try
+			{
+				DeallocNativePtr();
+			}
+			catch (Exception ex)
+			{
+				UnrealLogger.ErrorNoTrace($"Fail to dispose {GetType()} {ex.Message}");
+			}
+			finally
+			{
+				_NativePtr = IntPtr.Zero;
+			}
+		}
+	}
+
 	protected override void DeallocNativePtr()
 	{
-		Empty();
+		if (IsNativePtrAllocated && NativeSetPtr != IntPtr.Zero)
+		{
+			Empty();
+		}
 		FCScriptSetHelperWrapper.DeallocNativeMemory(_NativePtr);
 		NativeArrayProcessorFactory.DecRef(Processor);
 	}
@@ -185,7 +215,7 @@ public sealed class TSet<T> : UnrealProxyObject, ISet<T>, ICollection<T>, IEnume
 		return Processor.Get((nint)elementPtr, 0);
 	}
 
-	public override void CopyTo(nint DestScriptSetPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
+	public override void CopyTo(nint DestScriptSetPtr)
 	{
 		FCScriptSetHelperWrapper.CopyTo(DestScriptSetPtr, NativePtr);
 	}
@@ -466,7 +496,7 @@ public sealed class TSet<T> : UnrealProxyObject, ISet<T>, ICollection<T>, IEnume
 		Add(Item);
 	}
 
-	public void Clear()
+	public override void Clear()
 	{
 		Empty();
 	}

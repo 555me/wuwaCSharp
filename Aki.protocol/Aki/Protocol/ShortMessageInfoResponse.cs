@@ -13,39 +13,39 @@ public sealed class ShortMessageInfoResponse : IMessage<ShortMessageInfoResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ShortMessageInfosFieldNumber = 13;
+	public const int ShortMessageInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<ShortMessageInfo> _repeated_shortMessageInfos_codec = FieldCodec.ForMessage<ShortMessageInfo>(106u, ShortMessageInfo.Parser);
+	private static readonly FieldCodec<ShortMessageInfo> _repeated_shortMessageInfos_codec = FieldCodec.ForMessage<ShortMessageInfo>(82u, ShortMessageInfo.Parser);
 
 	private readonly RepeatedField<ShortMessageInfo> shortMessageInfos_ = new RepeatedField<ShortMessageInfo>();
 
-	public const int BubbleIdsFieldNumber = 9;
+	public const int BubbleIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_bubbleIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_bubbleIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> bubbleIds_ = new RepeatedField<int>();
 
-	public const int BubbleIdFieldNumber = 12;
+	public const int BubbleIdFieldNumber = 5;
 
 	private int bubbleId_;
 
-	public const int ChatBgIdsFieldNumber = 1;
+	public const int ChatBgIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_chatBgIds_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_chatBgIds_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> chatBgIds_ = new RepeatedField<int>();
 
-	public const int ChatBgIdFieldNumber = 2;
+	public const int ChatBgIdFieldNumber = 4;
 
 	private int chatBgId_;
 
-	public const int ErrCodeFieldNumber = 14;
+	public const int ErrCodeFieldNumber = 7;
 
 	private ErrorCode errCode_;
 
-	public const int PartnerChangeFieldNumber = 4;
+	public const int PartnerChangeFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_partnerChange_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_partnerChange_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> partnerChange_ = new RepeatedField<int>();
 
@@ -53,19 +53,19 @@ public sealed class ShortMessageInfoResponse : IMessage<ShortMessageInfoResponse
 
 	private int chatThemeId_;
 
-	public const int ChatThemeIdsFieldNumber = 10;
+	public const int ChatThemeIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_chatThemeIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_chatThemeIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> chatThemeIds_ = new RepeatedField<int>();
 
-	public const int ChatCharmIdFieldNumber = 11;
+	public const int ChatCharmIdFieldNumber = 13;
 
 	private int chatCharmId_;
 
-	public const int ChatCharmIdsFieldNumber = 15;
+	public const int ChatCharmIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_chatCharmIds_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_chatCharmIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> chatCharmIds_ = new RepeatedField<int>();
 
@@ -330,37 +330,37 @@ public sealed class ShortMessageInfoResponse : IMessage<ShortMessageInfoResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		chatBgIds_.WriteTo(ref output, _repeated_chatBgIds_codec);
+		chatCharmIds_.WriteTo(ref output, _repeated_chatCharmIds_codec);
+		chatThemeIds_.WriteTo(ref output, _repeated_chatThemeIds_codec);
+		partnerChange_.WriteTo(ref output, _repeated_partnerChange_codec);
 		if (ChatBgId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ChatBgId);
 		}
-		partnerChange_.WriteTo(ref output, _repeated_partnerChange_codec);
+		if (BubbleId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(BubbleId);
+		}
 		if (ChatThemeId != 0)
 		{
 			output.WriteRawTag((byte)48);
 			output.WriteInt32(ChatThemeId);
 		}
-		bubbleIds_.WriteTo(ref output, _repeated_bubbleIds_codec);
-		chatThemeIds_.WriteTo(ref output, _repeated_chatThemeIds_codec);
-		if (ChatCharmId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(ChatCharmId);
-		}
-		if (BubbleId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(BubbleId);
-		}
-		shortMessageInfos_.WriteTo(ref output, _repeated_shortMessageInfos_codec);
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrCode);
 		}
-		chatCharmIds_.WriteTo(ref output, _repeated_chatCharmIds_codec);
+		chatBgIds_.WriteTo(ref output, _repeated_chatBgIds_codec);
+		shortMessageInfos_.WriteTo(ref output, _repeated_shortMessageInfos_codec);
+		bubbleIds_.WriteTo(ref output, _repeated_bubbleIds_codec);
+		if (ChatCharmId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(ChatCharmId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -462,41 +462,41 @@ public sealed class ShortMessageInfoResponse : IMessage<ShortMessageInfoResponse
 				break;
 			case 8u:
 			case 10u:
-				chatBgIds_.AddEntriesFrom(ref input, _repeated_chatBgIds_codec);
+				chatCharmIds_.AddEntriesFrom(ref input, _repeated_chatCharmIds_codec);
 				break;
 			case 16u:
-				ChatBgId = input.ReadInt32();
+			case 18u:
+				chatThemeIds_.AddEntriesFrom(ref input, _repeated_chatThemeIds_codec);
+				break;
+			case 24u:
+			case 26u:
+				partnerChange_.AddEntriesFrom(ref input, _repeated_partnerChange_codec);
 				break;
 			case 32u:
-			case 34u:
-				partnerChange_.AddEntriesFrom(ref input, _repeated_partnerChange_codec);
+				ChatBgId = input.ReadInt32();
+				break;
+			case 40u:
+				BubbleId = input.ReadInt32();
 				break;
 			case 48u:
 				ChatThemeId = input.ReadInt32();
 				break;
-			case 72u:
-			case 74u:
-				bubbleIds_.AddEntriesFrom(ref input, _repeated_bubbleIds_codec);
-				break;
-			case 80u:
-			case 82u:
-				chatThemeIds_.AddEntriesFrom(ref input, _repeated_chatThemeIds_codec);
-				break;
-			case 88u:
-				ChatCharmId = input.ReadInt32();
-				break;
-			case 96u:
-				BubbleId = input.ReadInt32();
-				break;
-			case 106u:
-				shortMessageInfos_.AddEntriesFrom(ref input, _repeated_shortMessageInfos_codec);
-				break;
-			case 112u:
+			case 56u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 120u:
-			case 122u:
-				chatCharmIds_.AddEntriesFrom(ref input, _repeated_chatCharmIds_codec);
+			case 72u:
+			case 74u:
+				chatBgIds_.AddEntriesFrom(ref input, _repeated_chatBgIds_codec);
+				break;
+			case 82u:
+				shortMessageInfos_.AddEntriesFrom(ref input, _repeated_shortMessageInfos_codec);
+				break;
+			case 88u:
+			case 90u:
+				bubbleIds_.AddEntriesFrom(ref input, _repeated_bubbleIds_codec);
+				break;
+			case 104u:
+				ChatCharmId = input.ReadInt32();
 				break;
 			}
 		}

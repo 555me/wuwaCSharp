@@ -76,6 +76,19 @@ public struct RoleSkillInput : IFlatbufferObject
 		}
 	}
 
+	public int TeachingJumpType
+	{
+		get
+		{
+			int num = __p.__offset(14);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();

@@ -11,7 +11,7 @@ public sealed class MotorCycleCruiseStatePush : IMessage<MotorCycleCruiseStatePu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsStartFieldNumber = 9;
+	public const int IsStartFieldNumber = 1;
 
 	private bool isStart_;
 
@@ -126,7 +126,7 @@ public sealed class MotorCycleCruiseStatePush : IMessage<MotorCycleCruiseStatePu
 	{
 		if (IsStart)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsStart);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorCycleCruiseStatePush : IMessage<MotorCycleCruiseStatePu
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

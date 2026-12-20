@@ -15,6 +15,8 @@ public static class EDartSkillConditionTypeExtensions
 			EDartSkillConditionType.RemainScoreCanWin => "RemainScoreCanWin", 
 			EDartSkillConditionType.RoundIndex => "RoundIndex", 
 			EDartSkillConditionType.FirstRounds => "FirstRounds", 
+			EDartSkillConditionType.PlayerRemainScore => "PlayerRemainScore", 
+			EDartSkillConditionType.PlayerLastRoundScore => "PlayerLastRoundScore", 
 			_ => value.ToString(), 
 		};
 	}
@@ -58,6 +60,12 @@ public static class EDartSkillConditionTypeExtensions
 		case "FirstRounds":
 			value = EDartSkillConditionType.FirstRounds;
 			return true;
+		case "PlayerRemainScore":
+			value = EDartSkillConditionType.PlayerRemainScore;
+			return true;
+		case "PlayerLastRoundScore":
+			value = EDartSkillConditionType.PlayerLastRoundScore;
+			return true;
 		default:
 			value = EDartSkillConditionType.RemainScoreGe;
 			return false;
@@ -66,12 +74,12 @@ public static class EDartSkillConditionTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[7] { "RemainScoreGe", "RemainScoreLe", "BehindScoreGe", "BehindScoreLe", "RemainScoreCanWin", "RoundIndex", "FirstRounds" };
+		return new string[9] { "RemainScoreGe", "RemainScoreLe", "BehindScoreGe", "BehindScoreLe", "RemainScoreCanWin", "RoundIndex", "FirstRounds", "PlayerRemainScore", "PlayerLastRoundScore" };
 	}
 
 	public static EDartSkillConditionType[] GetValues()
 	{
-		return new EDartSkillConditionType[7]
+		return new EDartSkillConditionType[9]
 		{
 			EDartSkillConditionType.RemainScoreGe,
 			EDartSkillConditionType.RemainScoreLe,
@@ -79,12 +87,14 @@ public static class EDartSkillConditionTypeExtensions
 			EDartSkillConditionType.BehindScoreLe,
 			EDartSkillConditionType.RemainScoreCanWin,
 			EDartSkillConditionType.RoundIndex,
-			EDartSkillConditionType.FirstRounds
+			EDartSkillConditionType.FirstRounds,
+			EDartSkillConditionType.PlayerRemainScore,
+			EDartSkillConditionType.PlayerLastRoundScore
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[7] { "RemainScoreGe", "RemainScoreLe", "BehindScoreGe", "BehindScoreLe", "RemainScoreCanWin", "RoundIndex", "FirstRounds" };
+		return new string[9] { "RemainScoreGe", "RemainScoreLe", "BehindScoreGe", "BehindScoreLe", "RemainScoreCanWin", "RoundIndex", "FirstRounds", "PlayerRemainScore", "PlayerLastRoundScore" };
 	}
 }

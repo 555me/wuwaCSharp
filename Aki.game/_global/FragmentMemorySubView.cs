@@ -217,7 +217,7 @@ public class FragmentMemorySubView : ActivitySubViewBase
 					ref(string, object) reference = ref buffer[1];
 					value2 = data.Value;
 					reference = ("topicId", value2.TopicId);
-					instance2.Info((ELogModule)229, (ELogAuthor)28, "FragmentMemorySubView.OnFragmentMemoryButtonClick", (ReadOnlySpan<(string, object)>)buffer);
+					instance2.Info((ELogModule)232, (ELogAuthor)28, "FragmentMemorySubView.OnFragmentMemoryButtonClick", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{

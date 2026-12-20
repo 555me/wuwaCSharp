@@ -13,9 +13,9 @@ public sealed class AiBlackboardsPush : IMessage<AiBlackboardsPush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AiBlackboardsFieldNumber = 3;
+	public const int AiBlackboardsFieldNumber = 8;
 
-	private static readonly FieldCodec<BlackboardParam> _repeated_aiBlackboards_codec = FieldCodec.ForMessage<BlackboardParam>(26u, BlackboardParam.Parser);
+	private static readonly FieldCodec<BlackboardParam> _repeated_aiBlackboards_codec = FieldCodec.ForMessage<BlackboardParam>(66u, BlackboardParam.Parser);
 
 	private readonly RepeatedField<BlackboardParam> aiBlackboards_ = new RepeatedField<BlackboardParam>();
 
@@ -160,7 +160,7 @@ public sealed class AiBlackboardsPush : IMessage<AiBlackboardsPush>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

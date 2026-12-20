@@ -13,13 +13,13 @@ public sealed class EquipTakeOnResponse : IMessage<EquipTakeOnResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int DataListFieldNumber = 5;
+	public const int DataListFieldNumber = 3;
 
-	private static readonly FieldCodec<RoleLoadEquipData> _repeated_dataList_codec = FieldCodec.ForMessage<RoleLoadEquipData>(42u, RoleLoadEquipData.Parser);
+	private static readonly FieldCodec<RoleLoadEquipData> _repeated_dataList_codec = FieldCodec.ForMessage<RoleLoadEquipData>(26u, RoleLoadEquipData.Parser);
 
 	private readonly RepeatedField<RoleLoadEquipData> dataList_ = new RepeatedField<RoleLoadEquipData>();
 
@@ -142,12 +142,12 @@ public sealed class EquipTakeOnResponse : IMessage<EquipTakeOnResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		dataList_.WriteTo(ref output, _repeated_dataList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
+		dataList_.WriteTo(ref output, _repeated_dataList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class EquipTakeOnResponse : IMessage<EquipTakeOnResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
-				dataList_.AddEntriesFrom(ref input, _repeated_dataList_codec);
-				break;
-			case 112u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 26u:
+				dataList_.AddEntriesFrom(ref input, _repeated_dataList_codec);
 				break;
 			}
 		}

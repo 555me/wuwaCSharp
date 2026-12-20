@@ -34,11 +34,6 @@ public struct IBvbGetCardPos : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbGetCardPos GetRootAsIBvbGetCardPos(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbGetCardPos(_bb, default);
@@ -95,87 +90,5 @@ public struct IBvbGetCardPos : IFlatbufferObject
 	public ISystemVarRef CardAsISystemVarRef()
 	{
 		return this.Card<ISystemVarRef>().Value;
-	}
-
-	public static Offset<IBvbGetCardPos> CreateIBvbGetCardPos(FlatBufferBuilder builder, ESystemVarName Type = ESystemVarName.CommonHotFixVar, TVarRef Card_type = TVarRef.NONE, int CardOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCard(builder, CardOffset);
-		AddCardType(builder, Card_type);
-		AddType(builder, Type);
-		return EndIBvbGetCardPos(builder);
-	}
-
-	public static void StartIBvbGetCardPos(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemVarName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCardType(FlatBufferBuilder builder, TVarRef cardType)
-	{
-		builder.AddByte(1, (byte)cardType, (byte)0);
-	}
-
-	public static void AddCard(FlatBufferBuilder builder, int cardOffset)
-	{
-		builder.AddOffset(2, cardOffset, 0);
-	}
-
-	public static Offset<IBvbGetCardPos> EndIBvbGetCardPos(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbGetCardPos>(builder.EndTable());
-	}
-
-	public IBvbGetCardPosT UnPack()
-	{
-		IBvbGetCardPosT bvbGetCardPosT = new IBvbGetCardPosT();
-		UnPackTo(bvbGetCardPosT);
-		return bvbGetCardPosT;
-	}
-
-	public void UnPackTo(IBvbGetCardPosT _o)
-	{
-		_o.Type = Type;
-		_o.Card = new TVarRefUnion();
-		_o.Card.Type = CardType;
-		switch (CardType)
-		{
-		case TVarRef.IConstVarRef:
-			_o.Card.Value = (this.Card<IConstVarRef>().HasValue ? this.Card<IConstVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IGlobalVarRef:
-			_o.Card.Value = (this.Card<IGlobalVarRef>().HasValue ? this.Card<IGlobalVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IOtherVarRef:
-			_o.Card.Value = (this.Card<IOtherVarRef>().HasValue ? this.Card<IOtherVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISelfVarRef:
-			_o.Card.Value = (this.Card<ISelfVarRef>().HasValue ? this.Card<ISelfVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISystemVarRef:
-			_o.Card.Value = (this.Card<ISystemVarRef>().HasValue ? this.Card<ISystemVarRef>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IBvbGetCardPos> Pack(FlatBufferBuilder builder, IBvbGetCardPosT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TVarRef card_type = ((_o.Card != null) ? _o.Card.Type : TVarRef.NONE);
-		int cardOffset = ((_o.Card != null) ? TVarRefUnion.Pack(builder, _o.Card) : 0);
-		return CreateIBvbGetCardPos(builder, _o.Type, card_type, cardOffset);
 	}
 }

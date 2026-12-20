@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using CSharpScript.Launcher;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.Define;
@@ -16,131 +18,237 @@ using UnrealEngine;
 
 public class ResPackageInfo : IStaticVariableResetter
 {
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass120_0
+	{
+		public Action<long> cb;
+
+		public Action<int, int> verifyProgress;
+
+		public int targetCount;
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass120_1
+	{
+		public string hpName;
+
+		public int verifyOffset;
+
+		public _003C_003Ec__DisplayClass120_0 CS_0024_003C_003E8__locals1;
+
+		internal void _003CExecutePatch_003Eb__1(int current, int _)
+		{
+			CS_0024_003C_003E8__locals1.verifyProgress?.Invoke(verifyOffset + current, CS_0024_003C_003E8__locals1.targetCount);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass120_2
+	{
+		public long mergeOffset;
+
+		public _003C_003Ec__DisplayClass120_1 CS_0024_003C_003E8__locals2;
+
+		internal void _003CExecutePatch_003Eb__0(long current)
+		{
+			SafePatchProgress(CS_0024_003C_003E8__locals2.CS_0024_003C_003E8__locals1.cb, mergeOffset + current, CS_0024_003C_003E8__locals2.hpName);
+		}
+	}
+
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecutePatch_003Ed__86 : IAsyncStateMachine
+	private struct _003CExecutePatch_003Ed__120 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder<(bool, EKuroPatchResult, List<LocalFileInfo>)> _003C_003Et__builder;
 
-		public ResPackageInfo _003C_003E4__this;
-
 		public Action<long> cb;
 
-		private TsPatchApi _003CpatchObj_003E5__2;
+		public Action<int, int> verifyProgress;
 
-		private Dictionary<string, LocalFileInfo> _003CtmpMap_003E5__3;
+		public ResPackageInfo _003C_003E4__this;
+
+		private _003C_003Ec__DisplayClass120_0 _003C_003E8__1;
+
+		private _003C_003Ec__DisplayClass120_2 _003C_003E8__2;
+
+		private _003C_003Ec__DisplayClass120_1 _003C_003E8__3;
+
+		private List<string> _003CshaderReadyFiles_003E5__2;
+
+		private TsPatchApi _003CpatchObj_003E5__3;
 
 		private List<LocalFileInfo> _003CmissFiles_003E5__4;
 
-		private List<PatchParams>.Enumerator _003C_003E7__wrap4;
+		private long _003CmergedSize_003E5__5;
 
-		private PatchParams _003Citem_003E5__6;
+		private int _003CverifiedCount_003E5__6;
 
-		private Awaiter<(int, HashSet<string>)> _003C_003Eu__1;
+		private Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)> _003C_003Eu__1;
+
+		private List<PatchParams>.Enumerator _003C_003E7__wrap6;
+
+		private PatchParams _003Citem_003E5__8;
+
+		private PatchTaskRecord _003Crecord_003E5__9;
+
+		private Awaiter<(int, HashSet<string>)> _003C_003Eu__2;
+
+		private Awaiter<List<LocalFileInfo>> _003C_003Eu__3;
 
 		private void MoveNext()
 		{
-			//IL_0176: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_090b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_090d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0926: Unknown result type (might be due to invalid IL or missing references)
+			//IL_092b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0933: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c7: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ResPackageInfo resPackageInfo = _003C_003E4__this;
 			(bool, EKuroPatchResult, List<LocalFileInfo>) result;
 			try
 			{
+				Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)> val;
 				if (num == 0)
 				{
-					goto IL_00ca;
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00bc;
 				}
-				LauncherLog.Instance.Info("try to execute patch.", ("preDownload", (object)resPackageInfo.IsPreDownload));
+				if ((uint)(num - 1) <= 1u)
+				{
+					goto IL_0195;
+				}
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass120_0();
+				_003C_003E8__1.cb = cb;
+				_003C_003E8__1.verifyProgress = verifyProgress;
+				if (!BaseConfigController.Instance.IsPatchRecoveryEnabled())
+				{
+					val = resPackageInfo.ExecutePatchLegacy(_003C_003E8__1.cb).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)>, _003CExecutePatch_003Ed__120>(ref val, ref this);
+						return;
+					}
+					goto IL_00bc;
+				}
+				LauncherLog.Instance.Info("[PatchTask] 使用跨进程 Patch 流程", ("preDownload", (object)resPackageInfo.IsPreDownload));
+				_003CshaderReadyFiles_003E5__2 = new List<string>();
 				if (resPackageInfo.PatchOpParams.Count > 0)
 				{
-					_003CpatchObj_003E5__2 = new TsPatchApi();
-					_003CtmpMap_003E5__3 = new Dictionary<string, LocalFileInfo>();
+					_003CpatchObj_003E5__3 = new TsPatchApi();
 					_003CmissFiles_003E5__4 = new List<LocalFileInfo>();
-					int num2 = 0;
-					HashSet<string> hashSet = new HashSet<string>();
-					_003C_003E7__wrap4 = resPackageInfo.PatchOpParams.GetEnumerator();
-					goto IL_00ca;
+					_003CmergedSize_003E5__5 = 0L;
+					_003CverifiedCount_003E5__6 = 0;
+					_003C_003E8__1.targetCount = resPackageInfo.PatchTargetCount;
+					_003C_003E7__wrap6 = resPackageInfo.PatchOpParams.GetEnumerator();
+					goto IL_0195;
 				}
 				LauncherLog.Instance.Info("need not execute patch.", ("preDownload", (object)resPackageInfo.IsPreDownload));
 				result = (true, EKuroPatchResult.HPATCH_SUCCESS, new List<LocalFileInfo>());
 				goto end_IL_000e;
-				IL_00ca:
+				IL_0195:
 				try
 				{
-					if (num != 0)
+					if ((uint)(num - 1) <= 1u)
 					{
-						goto IL_02f8;
+						goto IL_0215;
 					}
-					Awaiter<(int, HashSet<string>)> val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_0192;
-					IL_02f1:
-					_003Citem_003E5__6 = null;
-					goto IL_02f8;
-					IL_02f8:
-					if (_003C_003E7__wrap4.MoveNext())
+					goto IL_0d8b;
+					IL_0d8b:
+					while (_003C_003E7__wrap6.MoveNext())
 					{
-						_003Citem_003E5__6 = _003C_003E7__wrap4.Current;
-						if (!_003Citem_003E5__6.PatchSuccess && _003Citem_003E5__6.DiffFile != null)
+						_003Citem_003E5__8 = _003C_003E7__wrap6.Current;
+						_003C_003E8__3 = new _003C_003Ec__DisplayClass120_1();
+						_003C_003E8__3.CS_0024_003C_003E8__locals1 = _003C_003E8__1;
+						if (_003Citem_003E5__8.PatchSuccess || _003Citem_003E5__8.DiffFile == null)
 						{
-							val = _003CpatchObj_003E5__2.Patch(_003Citem_003E5__6.DiffFile.FilePath, _003Citem_003E5__6.OldDir, _003Citem_003E5__6.NewDir, cb).GetAwaiter();
-							if (!val.IsCompleted)
-							{
-								num = (_003C_003E1__state = 0);
-								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, HashSet<string>)>, _003CExecutePatch_003Ed__86>(ref val, ref this);
-								return;
-							}
-							goto IL_0192;
+							continue;
 						}
-						goto IL_02f1;
+						_003C_003E8__3.hpName = UBlueprintPathsLibrary.GetCleanFilename(_003Citem_003E5__8.DiffFile.FilePath);
+						_003Crecord_003E5__9 = null;
+						goto IL_0215;
 					}
-					goto end_IL_00ca;
-					IL_0192:
-					var (num2, hashSet) = val.GetResult();
-					if (num2 != 0)
+					goto end_IL_0195;
+					IL_0bad:
+					_003Citem_003E5__8.PatchSuccess = true;
+					if (!resPackageInfo.IsPreDownload && _003Citem_003E5__8.OldDelete.Count > 0)
 					{
-						LauncherLog.Instance.Error("patch res 出错", ("ret", (object)num2));
-					}
-					List<LocalFileInfo>.Enumerator enumerator = _003Citem_003E5__6.OldModify.GetEnumerator();
-					try
-					{
-						while (enumerator.MoveNext())
+						Dictionary<string, LocalFileInfo>.Enumerator enumerator = _003Citem_003E5__8.OldDelete.GetEnumerator();
+						try
 						{
-							LocalFileInfo current = enumerator.Current;
-							if (!current.IsRestartRequiredAfterHotPatchChunk && UBlueprintPathsLibrary.FileExists(current.FilePath))
+							while (enumerator.MoveNext())
 							{
-								UKuroLauncherLibrary.DeleteFile(current.FilePath);
+								KeyValuePair<string, LocalFileInfo> current = enumerator.Current;
+								resPackageInfo.ToDelOldFile(current.Key, current.Value.FilePath);
 							}
 						}
-					}
-					finally
-					{
-						if (num < 0)
+						finally
 						{
-							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+							if (num < 0)
+							{
+								((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+							}
 						}
+						resPackageInfo.PostAnalyzeClear();
 					}
-					UKuroLauncherLibrary.DeleteFile(_003Citem_003E5__6.DiffFile.FilePath);
-					_003Citem_003E5__6.PatchSuccess = true;
-					HashSet<string>.Enumerator enumerator2 = hashSet.GetEnumerator();
+					List<LocalFileInfo>.Enumerator enumerator2 = _003Citem_003E5__8.OldModify.GetEnumerator();
 					try
 					{
 						while (enumerator2.MoveNext())
 						{
-							string current2 = enumerator2.Current;
-							_003Citem_003E5__6.AllDestFiles.Remove(current2);
+							LocalFileInfo current2 = enumerator2.Current;
+							if (current2.IsRestartRequiredAfterHotPatchChunk || !UBlueprintPathsLibrary.FileExists(current2.FilePath))
+							{
+								continue;
+							}
+							try
+							{
+								if (!UKuroLauncherLibrary.DeleteFile(current2.FilePath))
+								{
+									LauncherLog instance = LauncherLog.Instance;
+									_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+									buffer[0] = ("hp", _003C_003E8__3.hpName);
+									buffer[1] = ("path", current2.FilePath);
+									instance.Warn("[PatchTask] 释放旧输入文件失败，保留文件待后续清理", buffer);
+								}
+							}
+							catch (Exception item)
+							{
+								LauncherLog instance2 = LauncherLog.Instance;
+								_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+								buffer2[0] = ("hp", _003C_003E8__3.hpName);
+								buffer2[1] = ("path", current2.FilePath);
+								buffer2[2] = ("exception", item);
+								instance2.Warn("[PatchTask] 释放旧输入文件异常，保留文件待后续清理", buffer2);
+							}
 						}
 					}
 					finally
@@ -150,15 +258,420 @@ public class ResPackageInfo : IStaticVariableResetter
 							((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
 						}
 					}
-					Dictionary<string, LocalFileInfo>.Enumerator enumerator3 = _003Citem_003E5__6.AllDestFiles.GetEnumerator();
+					_003C_003E8__3 = null;
+					_003Crecord_003E5__9 = null;
+					_003Citem_003E5__8 = null;
+					goto IL_0d8b;
+					IL_0215:
+					try
+					{
+						if (num == 1)
+						{
+							goto IL_054b;
+						}
+						Awaiter<List<LocalFileInfo>> val2;
+						if (num == 2)
+						{
+							val2 = _003C_003Eu__3;
+							_003C_003Eu__3 = default;
+							num = (_003C_003E1__state = -1);
+							goto IL_0942;
+						}
+						if (!resPackageInfo.ReturnedPatchTasks.TryGetValue(_003C_003E8__3.hpName, out _003Crecord_003E5__9))
+						{
+							_003Crecord_003E5__9 = resPackageInfo.CreatePatchTaskRecord(_003C_003E8__3.hpName, _003Citem_003E5__8);
+							if (!resPackageInfo.TrySavePatchRecord(_003Crecord_003E5__9, "创建任务"))
+							{
+								resPackageInfo.FallbackPatchToDownload(_003C_003E8__3.hpName, _003Citem_003E5__8, _003Crecord_003E5__9, _003CmissFiles_003E5__4, "保存任务记录失败");
+							}
+							else if (UBlueprintPathsLibrary.DirectoryExists(_003Crecord_003E5__9.StageDirectory) && !UKuroLauncherLibrary.DeleteDirectory(_003Crecord_003E5__9.StageDirectory))
+							{
+								resPackageInfo.FallbackPatchToDownload(_003C_003E8__3.hpName, _003Citem_003E5__8, _003Crecord_003E5__9, _003CmissFiles_003E5__4, "清理旧暂存目录失败");
+							}
+							else
+							{
+								if (UKuroLauncherLibrary.MakeDirectory(_003Crecord_003E5__9.StageDirectory))
+								{
+									LauncherLog instance3 = LauncherLog.Instance;
+									_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+									buffer3[0] = ("hp", _003C_003E8__3.hpName);
+									buffer3[1] = ("stage", _003Crecord_003E5__9.StageDirectory);
+									instance3.Info("[PatchTask] 已创建任务记录与暂存目录", buffer3);
+									goto IL_04a5;
+								}
+								resPackageInfo.FallbackPatchToDownload(_003C_003E8__3.hpName, _003Citem_003E5__8, _003Crecord_003E5__9, _003CmissFiles_003E5__4, "创建暂存目录失败");
+							}
+						}
+						else
+						{
+							LauncherLog instance4 = LauncherLog.Instance;
+							_003C_003Ey__InlineArray4<(string, object)> buffer4 = default;
+							buffer4[0] = ("hp", _003C_003E8__3.hpName);
+							buffer4[1] = ("isPatching", _003Crecord_003E5__9.IsPatching);
+							buffer4[2] = ("result", _003Crecord_003E5__9.ResultCode);
+							buffer4[3] = ("successCount", _003Crecord_003E5__9.SuccessFiles.Count);
+							instance4.Info("[PatchTask] 使用分析阶段恢复的任务", buffer4);
+							if (UBlueprintPathsLibrary.DirectoryExists(_003Crecord_003E5__9.StageDirectory) || UKuroLauncherLibrary.MakeDirectory(_003Crecord_003E5__9.StageDirectory))
+							{
+								goto IL_04a5;
+							}
+							resPackageInfo.FallbackPatchToDownload(_003C_003E8__3.hpName, _003Citem_003E5__8, _003Crecord_003E5__9, _003CmissFiles_003E5__4, "恢复暂存目录失败");
+						}
+						goto end_IL_0215;
+						IL_0892:
+						resPackageInfo.ReturnedPatchTasks[_003C_003E8__3.hpName] = _003Crecord_003E5__9;
+						_003C_003E8__3.verifyOffset = _003CverifiedCount_003E5__6;
+						val2 = resPackageInfo.VerifyAndPublishPatch(_003Crecord_003E5__9, _003Citem_003E5__8.AllDestFiles, (int num3, int _) =>
+						{
+							_003C_003E8__3.CS_0024_003C_003E8__locals1.verifyProgress?.Invoke(_003C_003E8__3.verifyOffset + num3, _003C_003E8__3.CS_0024_003C_003E8__locals1.targetCount);
+						}, _003CshaderReadyFiles_003E5__2).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 2);
+							_003C_003Eu__3 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<LocalFileInfo>>, _003CExecutePatch_003Ed__120>(ref val2, ref this);
+							return;
+						}
+						goto IL_0942;
+						IL_04a5:
+						if (_003Crecord_003E5__9.IsPatching)
+						{
+							_003C_003E8__2 = new _003C_003Ec__DisplayClass120_2();
+							_003C_003E8__2.CS_0024_003C_003E8__locals2 = _003C_003E8__3;
+							LauncherLog instance5 = LauncherLog.Instance;
+							_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
+							buffer5[0] = ("hp", _003C_003E8__2.CS_0024_003C_003E8__locals2.hpName);
+							buffer5[1] = ("stage", _003Crecord_003E5__9.StageDirectory);
+							instance5.Warn("[PatchTask] 检测到进程中断，保留暂存目录并接着执行一次 Patch", buffer5);
+							_003C_003E8__2.mergeOffset = _003CmergedSize_003E5__5;
+							goto IL_054b;
+						}
+						LauncherLog instance6 = LauncherLog.Instance;
+						_003C_003Ey__InlineArray3<(string, object)> buffer6 = default;
+						buffer6[0] = ("hp", _003C_003E8__3.hpName);
+						buffer6[1] = ("result", _003Crecord_003E5__9.ResultCode);
+						buffer6[2] = ("successCount", _003Crecord_003E5__9.SuccessFiles.Count);
+						instance6.Info("[PatchTask] 已有 Patch 返回结果，不再执行原生 Patch，直接校验发布", buffer6);
+						goto IL_0892;
+						IL_0942:
+						List<LocalFileInfo> result2 = val2.GetResult();
+						_003CmissFiles_003E5__4.AddRange(result2);
+						bool flag = true;
+						if (UBlueprintPathsLibrary.FileExists(_003Citem_003E5__8.DiffFile.FilePath))
+						{
+							flag = UKuroLauncherLibrary.DeleteFile(_003Citem_003E5__8.DiffFile.FilePath);
+						}
+						if (!flag)
+						{
+							LauncherLog instance7 = LauncherLog.Instance;
+							_003C_003Ey__InlineArray2<(string, object)> buffer7 = default;
+							buffer7[0] = ("hp", _003C_003E8__3.hpName);
+							buffer7[1] = ("path", _003Citem_003E5__8.DiffFile.FilePath);
+							instance7.Warn("[PatchTask] 校验发布后删除 hp 失败，保留任务记录", buffer7);
+						}
+						else
+						{
+							LauncherLog instance8 = LauncherLog.Instance;
+							_003C_003Ey__InlineArray2<(string, object)> buffer8 = default;
+							buffer8[0] = ("hp", _003C_003E8__3.hpName);
+							buffer8[1] = ("path", _003Citem_003E5__8.DiffFile.FilePath);
+							instance8.Info("[PatchTask] 校验发布完成后删除 hp", buffer8);
+							if (result2.Count == 0)
+							{
+								_003Crecord_003E5__9.Clear();
+								resPackageInfo.ReturnedPatchTasks.Remove(_003C_003E8__3.hpName);
+								LauncherLog.Instance.Info("[PatchTask] 全部目标已校验发布，删除任务记录", ("hp", (object)_003C_003E8__3.hpName));
+							}
+						}
+						goto IL_0bad;
+						IL_054b:
+						try
+						{
+							Awaiter<(int, HashSet<string>)> val3;
+							if (num != 1)
+							{
+								val3 = _003CpatchObj_003E5__3.Patch(_003Citem_003E5__8.DiffFile.FilePath, _003Citem_003E5__8.OldDir, _003Crecord_003E5__9.StageDirectory.Replace('\\', '/') + "/", (long num3) =>
+								{
+									SafePatchProgress(_003C_003E8__2.CS_0024_003C_003E8__locals2.CS_0024_003C_003E8__locals1.cb, _003C_003E8__2.mergeOffset + num3, _003C_003E8__2.CS_0024_003C_003E8__locals2.hpName);
+								}).GetAwaiter();
+								if (!val3.IsCompleted)
+								{
+									num = (_003C_003E1__state = 1);
+									_003C_003Eu__2 = val3;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, HashSet<string>)>, _003CExecutePatch_003Ed__120>(ref val3, ref this);
+									return;
+								}
+							}
+							else
+							{
+								val3 = _003C_003Eu__2;
+								_003C_003Eu__2 = default;
+								num = (_003C_003E1__state = -1);
+							}
+							var (num2, hashSet) = val3.GetResult();
+							_003Crecord_003E5__9.ResultCode = num2;
+							_003Crecord_003E5__9.SuccessFiles = hashSet ?? new HashSet<string>();
+							_003Crecord_003E5__9.IsPatching = false;
+							if (resPackageInfo.TrySavePatchRecord(_003Crecord_003E5__9, "保存原生 Patch 结果"))
+							{
+								if (num2 != 0)
+								{
+									LauncherLog instance9 = LauncherLog.Instance;
+									_003C_003Ey__InlineArray3<(string, object)> buffer9 = default;
+									buffer9[0] = ("hp", _003C_003E8__2.CS_0024_003C_003E8__locals2.hpName);
+									buffer9[1] = ("result", num2);
+									buffer9[2] = ("successCount", _003Crecord_003E5__9.SuccessFiles.Count);
+									instance9.Warn("[PatchTask] Patch 单次执行未成功，按成功文件校验后转普通下载", buffer9);
+								}
+								goto end_IL_054b;
+							}
+							resPackageInfo.FallbackPatchToDownload(_003C_003E8__2.CS_0024_003C_003E8__locals2.hpName, _003Citem_003E5__8, _003Crecord_003E5__9, _003CmissFiles_003E5__4, "保存原生 Patch 结果失败");
+							goto end_IL_0215;
+							end_IL_054b:;
+						}
+						catch (Exception item2)
+						{
+							_003Crecord_003E5__9.ResultCode = -1;
+							_003Crecord_003E5__9.SuccessFiles.Clear();
+							_003Crecord_003E5__9.IsPatching = false;
+							if (resPackageInfo.TrySavePatchRecord(_003Crecord_003E5__9, "保存原生 Patch 异常"))
+							{
+								LauncherLog instance10 = LauncherLog.Instance;
+								_003C_003Ey__InlineArray2<(string, object)> buffer10 = default;
+								buffer10[0] = ("hp", _003C_003E8__2.CS_0024_003C_003E8__locals2.hpName);
+								buffer10[1] = ("nativeException", item2);
+								instance10.Error("[PatchTask] 原生 Patch 异常，视为本次失败并转普通下载，不重试", buffer10);
+								goto end_IL_0722;
+							}
+							resPackageInfo.FallbackPatchToDownload(_003C_003E8__2.CS_0024_003C_003E8__locals2.hpName, _003Citem_003E5__8, _003Crecord_003E5__9, _003CmissFiles_003E5__4, "保存原生 Patch 异常失败");
+							goto end_IL_0215;
+							end_IL_0722:;
+						}
+						_003C_003E8__2 = null;
+						goto IL_0892;
+						end_IL_0215:;
+					}
+					catch (Exception item3)
+					{
+						LauncherLog instance11 = LauncherLog.Instance;
+						_003C_003Ey__InlineArray3<(string, object)> buffer11 = default;
+						buffer11[0] = ("hp", _003C_003E8__3.hpName);
+						buffer11[1] = ("record", _003Crecord_003E5__9);
+						buffer11[2] = ("exception", item3);
+						instance11.Error("[PatchTask] Patch 任务处理异常，保留恢复依据并中止本次热更", buffer11);
+						result = (false, EKuroPatchResult.HPATCH_HPATCH_ERROR, new List<LocalFileInfo>());
+						goto end_IL_000e;
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							_003CverifiedCount_003E5__6 += _003Citem_003E5__8.AllDestFiles.Count;
+							_003CmergedSize_003E5__5 += _003Citem_003E5__8.NewRefSize;
+							SafePatchProgress(_003C_003E8__3.CS_0024_003C_003E8__locals1.cb, _003CmergedSize_003E5__5, _003C_003E8__3.hpName);
+						}
+					}
+					goto IL_0d8b;
+					end_IL_0195:;
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						((IDisposable)_003C_003E7__wrap6/*cast due to constrained. prefix*/).Dispose();
+					}
+				}
+				_003C_003E7__wrap6 = default;
+				if (_003CshaderReadyFiles_003E5__2.Count > 0)
+				{
+					resPackageInfo.ReportShaderPatchFilesReady(_003CshaderReadyFiles_003E5__2);
+				}
+				result = (true, EKuroPatchResult.HPATCH_SUCCESS, _003CmissFiles_003E5__4);
+				goto end_IL_000e;
+				IL_00bc:
+				result = val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003E8__1 = null;
+				_003CshaderReadyFiles_003E5__2 = null;
+				_003CpatchObj_003E5__3 = null;
+				_003CmissFiles_003E5__4 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003E8__1 = null;
+			_003CshaderReadyFiles_003E5__2 = null;
+			_003CpatchObj_003E5__3 = null;
+			_003CmissFiles_003E5__4 = null;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CExecutePatchLegacy_003Ed__121 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<(bool, EKuroPatchResult, List<LocalFileInfo>)> _003C_003Et__builder;
+
+		public ResPackageInfo _003C_003E4__this;
+
+		public Action<long> cb;
+
+		private bool _003CbEarlyCompile_003E5__2;
+
+		private List<string> _003CshaderReadyFiles_003E5__3;
+
+		private TsPatchApi _003CpatchObj_003E5__4;
+
+		private Dictionary<string, LocalFileInfo> _003CtmpMap_003E5__5;
+
+		private List<LocalFileInfo> _003CmissFiles_003E5__6;
+
+		private List<PatchParams>.Enumerator _003C_003E7__wrap6;
+
+		private PatchParams _003Citem_003E5__8;
+
+		private Awaiter<(int, HashSet<string>)> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0199: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0157: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			ResPackageInfo resPackageInfo = _003C_003E4__this;
+			(bool, EKuroPatchResult, List<LocalFileInfo>) result;
+			try
+			{
+				if (num == 0)
+				{
+					goto IL_00e0;
+				}
+				LauncherLog.Instance.Info("try to execute old patch func.", ("preDownload", (object)resPackageInfo.IsPreDownload));
+				if (resPackageInfo.PatchOpParams.Count > 0)
+				{
+					_003CbEarlyCompile_003E5__2 = UKuroShaderReadinessLibrary.IsEnabled();
+					_003CshaderReadyFiles_003E5__3 = new List<string>();
+					_003CpatchObj_003E5__4 = new TsPatchApi();
+					_003CtmpMap_003E5__5 = new Dictionary<string, LocalFileInfo>();
+					_003CmissFiles_003E5__6 = new List<LocalFileInfo>();
+					int num2 = 0;
+					HashSet<string> hashSet = new HashSet<string>();
+					_003C_003E7__wrap6 = resPackageInfo.PatchOpParams.GetEnumerator();
+					goto IL_00e0;
+				}
+				LauncherLog.Instance.Info("need not execute patch.", ("preDownload", (object)resPackageInfo.IsPreDownload));
+				result = (true, EKuroPatchResult.HPATCH_SUCCESS, new List<LocalFileInfo>());
+				goto end_IL_000e;
+				IL_00e0:
+				try
+				{
+					if (num != 0)
+					{
+						goto IL_045a;
+					}
+					Awaiter<(int, HashSet<string>)> val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_01a8;
+					IL_01a8:
+					var (num2, hashSet) = val.GetResult();
+					if (num2 != 0)
+					{
+						LauncherLog.Instance.Error("patch res 出错", ("ret", (object)num2));
+					}
+					Dictionary<string, LocalFileInfo>.Enumerator enumerator;
+					if (!resPackageInfo.IsPreDownload && _003Citem_003E5__8.OldDelete.Count > 0)
+					{
+						LauncherLog instance = LauncherLog.Instance;
+						_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+						buffer[0] = ("diffFile", _003Citem_003E5__8.DiffFile.FilePath);
+						buffer[1] = ("deleteCount", _003Citem_003E5__8.OldDelete.Count);
+						buffer[2] = ("ret", num2);
+						instance.Info("patch item finished, cleanup del files.", buffer);
+						enumerator = _003Citem_003E5__8.OldDelete.GetEnumerator();
+						try
+						{
+							while (enumerator.MoveNext())
+							{
+								KeyValuePair<string, LocalFileInfo> current = enumerator.Current;
+								resPackageInfo.ToDelOldFile(current.Key, current.Value.FilePath);
+							}
+						}
+						finally
+						{
+							if (num < 0)
+							{
+								((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+							}
+						}
+						resPackageInfo.PostAnalyzeClear();
+					}
+					List<LocalFileInfo>.Enumerator enumerator2 = _003Citem_003E5__8.OldModify.GetEnumerator();
+					try
+					{
+						while (enumerator2.MoveNext())
+						{
+							LocalFileInfo current2 = enumerator2.Current;
+							if (!current2.IsRestartRequiredAfterHotPatchChunk && UBlueprintPathsLibrary.FileExists(current2.FilePath))
+							{
+								UKuroLauncherLibrary.DeleteFile(current2.FilePath);
+							}
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					UKuroLauncherLibrary.DeleteFile(_003Citem_003E5__8.DiffFile.FilePath);
+					_003Citem_003E5__8.PatchSuccess = true;
+					HashSet<string>.Enumerator enumerator3 = hashSet.GetEnumerator();
 					try
 					{
 						while (enumerator3.MoveNext())
 						{
-							KeyValuePair<string, LocalFileInfo> current3 = enumerator3.Current;
-							string key = current3.Key;
-							LocalFileInfo value = current3.Value;
-							_003CtmpMap_003E5__3[key] = value;
+							string current3 = enumerator3.Current;
+							if (_003Citem_003E5__8.AllDestFiles.TryGetValue(current3, out LocalFileInfo value))
+							{
+								_003Citem_003E5__8.AllDestFiles.Remove(current3);
+								if (_003CbEarlyCompile_003E5__2 && value != null && IsShaderReadinessFile(value.FilePath))
+								{
+									_003CshaderReadyFiles_003E5__3.Add(value.FilePath);
+								}
+							}
 						}
 					}
 					finally
@@ -168,27 +681,67 @@ public class ResPackageInfo : IStaticVariableResetter
 							((IDisposable)enumerator3/*cast due to constrained. prefix*/).Dispose();
 						}
 					}
-					goto IL_02f1;
-					end_IL_00ca:;
+					enumerator = _003Citem_003E5__8.AllDestFiles.GetEnumerator();
+					try
+					{
+						while (enumerator.MoveNext())
+						{
+							KeyValuePair<string, LocalFileInfo> current4 = enumerator.Current;
+							string key = current4.Key;
+							LocalFileInfo value2 = current4.Value;
+							_003CtmpMap_003E5__5[key] = value2;
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					goto IL_0453;
+					IL_045a:
+					if (_003C_003E7__wrap6.MoveNext())
+					{
+						_003Citem_003E5__8 = _003C_003E7__wrap6.Current;
+						if (!_003Citem_003E5__8.PatchSuccess && _003Citem_003E5__8.DiffFile != null)
+						{
+							val = _003CpatchObj_003E5__4.Patch(_003Citem_003E5__8.DiffFile.FilePath, _003Citem_003E5__8.OldDir, _003Citem_003E5__8.NewDir, cb).GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, HashSet<string>)>, _003CExecutePatchLegacy_003Ed__121>(ref val, ref this);
+								return;
+							}
+							goto IL_01a8;
+						}
+						goto IL_0453;
+					}
+					goto end_IL_00e0;
+					IL_0453:
+					_003Citem_003E5__8 = null;
+					goto IL_045a;
+					end_IL_00e0:;
 				}
 				finally
 				{
 					if (num < 0)
 					{
-						((IDisposable)_003C_003E7__wrap4/*cast due to constrained. prefix*/).Dispose();
+						((IDisposable)_003C_003E7__wrap6/*cast due to constrained. prefix*/).Dispose();
 					}
 				}
-				_003C_003E7__wrap4 = default;
-				Dictionary<string, LocalFileInfo>.ValueCollection.Enumerator enumerator4 = _003CtmpMap_003E5__3.Values.GetEnumerator();
+				_003C_003E7__wrap6 = default;
+				Dictionary<string, LocalFileInfo>.ValueCollection.Enumerator enumerator4 = _003CtmpMap_003E5__5.Values.GetEnumerator();
 				try
 				{
 					while (enumerator4.MoveNext())
 					{
-						LocalFileInfo current4 = enumerator4.Current;
-						_003CmissFiles_003E5__4.Add(current4);
-						if (UBlueprintPathsLibrary.FileExists(current4.FilePath))
+						LocalFileInfo current5 = enumerator4.Current;
+						_003CmissFiles_003E5__6.Add(current5);
+						if (UBlueprintPathsLibrary.FileExists(current5.FilePath))
 						{
-							UKuroLauncherLibrary.DeleteFile(current4.FilePath);
+							UKuroLauncherLibrary.DeleteFile(current5.FilePath);
 						}
 					}
 				}
@@ -199,22 +752,295 @@ public class ResPackageInfo : IStaticVariableResetter
 						((IDisposable)enumerator4/*cast due to constrained. prefix*/).Dispose();
 					}
 				}
-				result = (true, EKuroPatchResult.HPATCH_SUCCESS, _003CmissFiles_003E5__4);
+				if (_003CshaderReadyFiles_003E5__3.Count > 0)
+				{
+					resPackageInfo.ReportShaderPatchFilesReady(_003CshaderReadyFiles_003E5__3);
+				}
+				result = (true, EKuroPatchResult.HPATCH_SUCCESS, _003CmissFiles_003E5__6);
 				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
-				_003CpatchObj_003E5__2 = null;
-				_003CtmpMap_003E5__3 = null;
-				_003CmissFiles_003E5__4 = null;
+				_003CshaderReadyFiles_003E5__3 = null;
+				_003CpatchObj_003E5__4 = null;
+				_003CtmpMap_003E5__5 = null;
+				_003CmissFiles_003E5__6 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003CpatchObj_003E5__2 = null;
-			_003CtmpMap_003E5__3 = null;
-			_003CmissFiles_003E5__4 = null;
+			_003CshaderReadyFiles_003E5__3 = null;
+			_003CpatchObj_003E5__4 = null;
+			_003CtmpMap_003E5__5 = null;
+			_003CmissFiles_003E5__6 = null;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CVerifyAndPublishPatch_003Ed__112 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<List<LocalFileInfo>> _003C_003Et__builder;
+
+		public PatchTaskRecord record;
+
+		public Dictionary<string, LocalFileInfo> targets;
+
+		public List<string> readyFiles;
+
+		public Action<int, int> progress;
+
+		private List<LocalFileInfo> _003Cmissing_003E5__2;
+
+		private Stopwatch _003Ctimer_003E5__3;
+
+		private int _003Ccompleted_003E5__4;
+
+		private Dictionary<string, LocalFileInfo>.Enumerator _003C_003E7__wrap4;
+
+		private KeyValuePair<string, LocalFileInfo> _003Cpair_003E5__6;
+
+		private LocalFileInfo _003Cfile_003E5__7;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_06f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0713: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0715: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+			//IL_072e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0733: Unknown result type (might be due to invalid IL or missing references)
+			//IL_073b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			List<LocalFileInfo> result;
+			try
+			{
+				if ((uint)num > 1u)
+				{
+					_003Cmissing_003E5__2 = new List<LocalFileInfo>();
+					_003Ctimer_003E5__3 = Stopwatch.StartNew();
+					_003Ccompleted_003E5__4 = 0;
+					LauncherLog instance = LauncherLog.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("hp", record.HpName);
+					buffer[1] = ("targetCount", targets.Count);
+					instance.Info("[PatchVerify] 开始校验发布", buffer);
+					_003C_003E7__wrap4 = targets.GetEnumerator();
+				}
+				try
+				{
+					Awaiter val;
+					if (num != 0)
+					{
+						if (num != 1)
+						{
+							goto IL_0764;
+						}
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_074a;
+					}
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0130;
+					IL_074a:
+					val.GetResult();
+					_003Cfile_003E5__7 = null;
+					_003Cpair_003E5__6 = default;
+					goto IL_0764;
+					IL_0764:
+					YieldAwaitable val2;
+					if (_003C_003E7__wrap4.MoveNext())
+					{
+						_003Cpair_003E5__6 = _003C_003E7__wrap4.Current;
+						_003Cfile_003E5__7 = _003Cpair_003E5__6.Value;
+						val2 = UniTask.Yield();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CVerifyAndPublishPatch_003Ed__112>(ref val, ref this);
+							return;
+						}
+						goto IL_0130;
+					}
+					goto end_IL_00a5;
+					IL_0130:
+					val.GetResult();
+					try
+					{
+						if (!record.SuccessFiles.Contains(_003Cpair_003E5__6.Key))
+						{
+							LauncherLog instance2 = LauncherLog.Instance;
+							_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+							buffer2[0] = ("hp", record.HpName);
+							buffer2[1] = ("file", _003Cpair_003E5__6.Key);
+							instance2.Info("[PatchVerify] 文件不在 Patch 成功集合中，转普通下载", buffer2);
+							_003Cmissing_003E5__2.Add(_003Cfile_003E5__7);
+							goto IL_0764;
+						}
+						string hash = _003Cfile_003E5__7.GetHash();
+						if (hash.Length != 40)
+						{
+							LauncherLog instance3 = LauncherLog.Instance;
+							_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+							buffer3[0] = ("hp", record.HpName);
+							buffer3[1] = ("file", _003Cpair_003E5__6.Key);
+							buffer3[2] = ("hash", hash);
+							instance3.Warn("[PatchVerify] 目标缺少合法 SHA1，转普通下载", buffer3);
+							_003Cmissing_003E5__2.Add(_003Cfile_003E5__7);
+						}
+						else if (UKuroLauncherLibrary.GetFileSize(_003Cfile_003E5__7.FilePath) != _003Cfile_003E5__7.ExpectSize || !UKuroLauncherLibrary.CheckFileSha1(_003Cfile_003E5__7.FilePath, hash))
+						{
+							string stageFile = record.GetStageFile(_003Cpair_003E5__6.Key);
+							bool flag = UBlueprintPathsLibrary.FileExists(stageFile) && UKuroLauncherLibrary.GetFileSize(stageFile) == _003Cfile_003E5__7.ExpectSize && UKuroLauncherLibrary.CheckFileSha1(stageFile, hash);
+							if (flag)
+							{
+								if (UBlueprintPathsLibrary.FileExists(_003Cfile_003E5__7.FilePath) && !UKuroLauncherLibrary.DeleteFile(_003Cfile_003E5__7.FilePath))
+								{
+									LauncherLog instance4 = LauncherLog.Instance;
+									_003C_003Ey__InlineArray3<(string, object)> buffer4 = default;
+									buffer4[0] = ("hp", record.HpName);
+									buffer4[1] = ("file", _003Cpair_003E5__6.Key);
+									buffer4[2] = ("path", _003Cfile_003E5__7.FilePath);
+									instance4.Warn("[PatchVerify] 发布前删除无效正式文件失败，转普通下载", buffer4);
+									_003Cmissing_003E5__2.Add(_003Cfile_003E5__7);
+									goto IL_0764;
+								}
+								if (!UKuroLauncherLibrary.MoveFile(_003Cfile_003E5__7.FilePath, stageFile))
+								{
+									LauncherLog instance5 = LauncherLog.Instance;
+									_003C_003Ey__InlineArray3<(string, object)> buffer5 = default;
+									buffer5[0] = ("hp", record.HpName);
+									buffer5[1] = ("file", _003Cpair_003E5__6.Key);
+									buffer5[2] = ("path", _003Cfile_003E5__7.FilePath);
+									instance5.Warn("[PatchVerify] 发布 Patch 产物失败，转普通下载", buffer5);
+									_003Cmissing_003E5__2.Add(_003Cfile_003E5__7);
+								}
+								else if (IsShaderReadinessFile(_003Cfile_003E5__7.FilePath))
+								{
+									readyFiles?.Add(_003Cfile_003E5__7.FilePath);
+								}
+							}
+							else
+							{
+								if (UBlueprintPathsLibrary.FileExists(_003Cfile_003E5__7.FilePath) && !UKuroLauncherLibrary.DeleteFile(_003Cfile_003E5__7.FilePath))
+								{
+									LauncherLog instance6 = LauncherLog.Instance;
+									_003C_003Ey__InlineArray3<(string, object)> buffer6 = default;
+									buffer6[0] = ("hp", record.HpName);
+									buffer6[1] = ("file", _003Cpair_003E5__6.Key);
+									buffer6[2] = ("path", _003Cfile_003E5__7.FilePath);
+									instance6.Warn("[PatchVerify] 删除损坏 Patch 产物失败，转普通下载", buffer6);
+								}
+								_003Cmissing_003E5__2.Add(_003Cfile_003E5__7);
+							}
+							LauncherLog instance7 = LauncherLog.Instance;
+							_003C_003Ey__InlineArray3<(string, object)> buffer7 = default;
+							buffer7[0] = ("hp", record.HpName);
+							buffer7[1] = ("file", _003Cpair_003E5__6.Key);
+							buffer7[2] = ("published", flag);
+							instance7.Info("[PatchVerify] 目标处理完成", buffer7);
+						}
+						else if (IsShaderReadinessFile(_003Cfile_003E5__7.FilePath))
+						{
+							readyFiles?.Add(_003Cfile_003E5__7.FilePath);
+						}
+					}
+					catch (Exception item)
+					{
+						LauncherLog instance8 = LauncherLog.Instance;
+						_003C_003Ey__InlineArray3<(string, object)> buffer8 = default;
+						buffer8[0] = ("hp", record.HpName);
+						buffer8[1] = ("file", _003Cpair_003E5__6.Key);
+						buffer8[2] = ("exception", item);
+						instance8.Error("[PatchVerify] 校验发布目标异常，转普通下载", buffer8);
+						_003Cmissing_003E5__2.Add(_003Cfile_003E5__7);
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							SafeVerifyProgress(progress, ++_003Ccompleted_003E5__4, targets.Count, record.HpName);
+						}
+					}
+					val2 = UniTask.Yield();
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CVerifyAndPublishPatch_003Ed__112>(ref val, ref this);
+						return;
+					}
+					goto IL_074a;
+					end_IL_00a5:;
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						((IDisposable)_003C_003E7__wrap4/*cast due to constrained. prefix*/).Dispose();
+					}
+				}
+				_003C_003E7__wrap4 = default;
+				LauncherLog instance9 = LauncherLog.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer9 = default;
+				buffer9[0] = ("hp", record.HpName);
+				buffer9[1] = ("missing", _003Cmissing_003E5__2.Count);
+				buffer9[2] = ("elapsedMs", _003Ctimer_003E5__3.ElapsedMilliseconds);
+				instance9.Info("[PatchVerify] 校验发布完成", buffer9);
+				result = _003Cmissing_003E5__2;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003Cmissing_003E5__2 = null;
+				_003Ctimer_003E5__3 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003Cmissing_003E5__2 = null;
+			_003Ctimer_003E5__3 = null;
 			_003C_003Et__builder.SetResult(result);
 		}
 
@@ -242,6 +1068,8 @@ public class ResPackageInfo : IStaticVariableResetter
 	private static ResPackageInfo Launcher;
 
 	private static ResPackageInfo Resource;
+
+	private static ResPackageInfo? Shader;
 
 	private static Dictionary<string, ResPackageInfo> Languages;
 
@@ -285,21 +1113,52 @@ public class ResPackageInfo : IStaticVariableResetter
 
 	private readonly Dictionary<ETier, ResPackageInfo> TierPackageInfos = new Dictionary<ETier, ResPackageInfo>();
 
+	private readonly Dictionary<string, string> SameFileSources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+	private static Regex? ShaderPakName;
+
 	private readonly string ResUri;
 
 	private readonly ResVersionInfo VersionInfo;
 
 	private readonly bool IsPreDownload;
 
+	private readonly Dictionary<string, PatchTaskRecord> ReturnedPatchTasks = new Dictionary<string, PatchTaskRecord>();
+
+	private readonly Dictionary<string, PatchTaskRecord> PatchTaskRecordSnapshot = new Dictionary<string, PatchTaskRecord>(StringComparer.Ordinal);
+
+	private readonly HashSet<string> PatchTaskRecordReadFailures = new HashSet<string>(StringComparer.Ordinal);
+
+	private readonly HashSet<string> AnalyzedPatchTaskHpNames = new HashSet<string>(StringComparer.Ordinal);
+
+	private readonly Dictionary<string, long> ReusablePatchStageSizeCache = new Dictionary<string, long>(StringComparer.Ordinal);
+
+	private bool PatchTaskRecordSnapshotAvailable = true;
+
 	public static ResPackageInfo LauncherInfo => Launcher;
 
 	public static ResPackageInfo ResourceInfo => Resource;
+
+	public static ResPackageInfo? ShaderInfo => Shader;
 
 	public static Dictionary<string, ResPackageInfo> OptionalDownLoadInfo => OptionalDownLoad;
 
 	public static ResPackageInfo? AggregatedManifestInfo => AggregatedManifest;
 
 	public static Dictionary<string, ResPackageInfo> RoleVoiceInfos => RoleVoices;
+
+	public int PatchTargetCount
+	{
+		get
+		{
+			int num = 0;
+			foreach (PatchParams patchOpParam in PatchOpParams)
+			{
+				num += patchOpParam.AllDestFiles.Count;
+			}
+			return num;
+		}
+	}
 
 	public ResVersionInfo ResourceVersionInfo => VersionInfo;
 
@@ -313,11 +1172,13 @@ public class ResPackageInfo : IStaticVariableResetter
 		PathMisc = null;
 		Launcher = null;
 		Resource = null;
+		Shader = null;
 		Languages = new Dictionary<string, ResPackageInfo>();
 		OptionalDownLoad = new Dictionary<string, ResPackageInfo>();
 		AggregatedManifest = null;
 		RoleVoices = new Dictionary<string, ResPackageInfo>();
 		TierPacks = new List<ResPackageInfo>();
+		ShaderPakName = new Regex("^pakchunk(0|1|19)(?=[-_.]).*\\.pak$", RegexOptions.IgnoreCase);
 	}
 
 	public static void ResetStaticDefaultValue()
@@ -326,10 +1187,12 @@ public class ResPackageInfo : IStaticVariableResetter
 		PathMisc = null;
 		Launcher = null;
 		Resource = null;
+		Shader = null;
 		OptionalDownLoad = null;
 		AggregatedManifest = null;
 		RoleVoices = null;
 		TierPacks = null;
+		ShaderPakName = null;
 	}
 
 	public static void Init(AppPathMisc pathMisc)
@@ -348,16 +1211,25 @@ public class ResPackageInfo : IStaticVariableResetter
 			throw new Exception("远程版本配置中，没有resource的信息");
 		}
 		Resource = new ResPackageInfo(resUri, new ResourceVersionInfo(appVersion, value2.Version, value2.IndexSha1));
+		Shader = null;
+		if (RemoteInfo.Instance.NewConfig.ResVersions.TryGetValue("shader", out VersionItem value3))
+		{
+			if (value3 == null || !CSharpScript.Launcher.BaseConfig.VersionInfo.TryParse(value3.Version).Item1 || value3.IndexSha1 == null || !value3.IndexSha1.TryGetValue(value3.Version, out string value4) || string.IsNullOrWhiteSpace(value4))
+			{
+				throw new Exception("远程版本配置中，shader 缺少有效 Version 或对应的 IndexSha1 哈希");
+			}
+			Shader = new ResPackageInfo(resUri, new ShaderVersionInfo(appVersion, value3.Version, value3.IndexSha1));
+		}
 		foreach (LaunchLangDefine allLanguageDefine in LauncherLanguageLib.Instance.GetAllLanguageDefines())
 		{
 			if (!Languages.ContainsKey(allLanguageDefine.AudioCode))
 			{
-				if (!RemoteInfo.Instance.NewConfig.ResVersions.TryGetValue(allLanguageDefine.AudioCode, out VersionItem value3))
+				if (!RemoteInfo.Instance.NewConfig.ResVersions.TryGetValue(allLanguageDefine.AudioCode, out VersionItem value5))
 				{
 					throw new Exception("远程版本配置中，没有多语言" + allLanguageDefine.AudioCode + "的信息");
 				}
-				ResPackageInfo value4 = new ResPackageInfo(resUri, new LanguageVersionInfo(appVersion, value3.Version, value3.IndexSha1, allLanguageDefine.AudioCode));
-				Languages[allLanguageDefine.AudioCode] = value4;
+				ResPackageInfo value6 = new ResPackageInfo(resUri, new LanguageVersionInfo(appVersion, value5.Version, value5.IndexSha1, allLanguageDefine.AudioCode));
+				Languages[allLanguageDefine.AudioCode] = value6;
 			}
 		}
 		foreach (KeyValuePair<string, VersionItem> resVersion in RemoteInfo.Instance.NewConfig.ResVersions)
@@ -365,14 +1237,14 @@ public class ResPackageInfo : IStaticVariableResetter
 			if (resVersion.Key.StartsWith("Option_"))
 			{
 				string text = resVersion.Key.Replace("Option_", "");
-				ResPackageInfo value5 = new ResPackageInfo(resUri, new OptionalDownloadVersionInfo(appVersion, resVersion.Value.Version, resVersion.Value.IndexSha1, text));
-				OptionalDownLoad[text] = value5;
+				ResPackageInfo value7 = new ResPackageInfo(resUri, new OptionalDownloadVersionInfo(appVersion, resVersion.Value.Version, resVersion.Value.IndexSha1, text));
+				OptionalDownLoad[text] = value7;
 			}
 		}
 		AggregatedManifest = null;
-		if (RemoteInfo.Instance.NewConfig.ResVersions.TryGetValue("ManifestAggregated", out VersionItem value6))
+		if (RemoteInfo.Instance.NewConfig.ResVersions.TryGetValue("ManifestAggregated", out VersionItem value8))
 		{
-			AggregatedManifest = new ResPackageInfo(resUri, new AggregatedManifestVersionInfo(appVersion, value6.Version, value6.IndexSha1));
+			AggregatedManifest = new ResPackageInfo(resUri, new AggregatedManifestVersionInfo(appVersion, value8.Version, value8.IndexSha1));
 		}
 		TierPacks.Clear();
 		foreach (KeyValuePair<ETier, RemoteVersionConfig> item in RemoteInfo.Instance.NewTierConfig)
@@ -730,6 +1602,45 @@ public class ResPackageInfo : IStaticVariableResetter
 		return new List<ResPackageInfo>(TierPackageInfos.Values);
 	}
 
+	public IReadOnlyList<ChangedShaderPak> GetShaderPaks()
+	{
+		List<ChangedShaderPak> list = new List<ChangedShaderPak>();
+		foreach (PakFilePair value2 in LatestPakPairs.Values)
+		{
+			if (value2.Pak != null)
+			{
+				string fileName = Path.GetFileName(value2.Pak.FilePath.Replace('\\', '/'));
+				Match match = ShaderPakName.Match(fileName);
+				if (match.Success && int.TryParse(match.Groups[1].Value, out var result))
+				{
+					SameFileSources.TryGetValue(NormalizeShaderPath(value2.Pak.FilePath), out string value);
+					list.Add(new ChangedShaderPak(result, value2, value));
+				}
+			}
+		}
+		return list.AsReadOnly();
+	}
+
+	private static string NormalizeShaderPath(string path)
+	{
+		return path.Replace('\\', '/');
+	}
+
+	private static bool IsShaderPakPath(string filePath)
+	{
+		string fileName = Path.GetFileName(NormalizeShaderPath(filePath));
+		if (ShaderPakName != null)
+		{
+			return ShaderPakName.IsMatch(fileName);
+		}
+		return false;
+	}
+
+	private void RecordSameFileSource(string finalPath, string sourcePath)
+	{
+		SameFileSources[NormalizeShaderPath(finalPath)] = NormalizeShaderPath(sourcePath);
+	}
+
 	public void EnumerateExpectedTargetFiles(Action<string, string, long, string> visitor)
 	{
 		if (Manifest == null || Manifest.DiffPatch == null)
@@ -974,6 +1885,45 @@ public class ResPackageInfo : IStaticVariableResetter
 
 	protected (List<RequireFileInfo> requireFiles, long localSavedSize, long totalDownloadSize, long totalNeedSpace, long totalDownloadAndPatch, long allResSize, long allFileExpectSize, long allFileSavedSize, int allFileCount) AnalyzeSelfRequireFiles(bool bForceDownload = false)
 	{
+		if (!BaseConfigController.Instance.IsPatchRecoveryEnabled())
+		{
+			return AnalyzeSelfRequireFilesWithoutRecovery(bForceDownload);
+		}
+		SameFileSources.Clear();
+		if (IsAggregatedManifest())
+		{
+			SpaceModel.Reset();
+			return (requireFiles: new List<RequireFileInfo>(), localSavedSize: 0L, totalDownloadSize: 0L, totalNeedSpace: 0L, totalDownloadAndPatch: 0L, allResSize: 0L, allFileExpectSize: 0L, allFileSavedSize: 0L, allFileCount: 0);
+		}
+		if (Manifest == null || Manifest.DiffPatch == null)
+		{
+			LauncherLog.Instance.Warn("AnalyzeRequireFiles skipped: Manifest not loaded yet.", ("res", (object)VersionInfo.GetResType()));
+			SpaceModel.Reset();
+			return (requireFiles: new List<RequireFileInfo>(), localSavedSize: 0L, totalDownloadSize: 0L, totalNeedSpace: 0L, totalDownloadAndPatch: 0L, allResSize: 0L, allFileExpectSize: 0L, allFileSavedSize: 0L, allFileCount: 0);
+		}
+		LauncherLog instance = LauncherLog.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("forceDownload", bForceDownload);
+		buffer[1] = ("preDownload", IsPreDownload);
+		instance.Info("analyze res files.", buffer);
+		LoadPatchTaskRecordSnapshot();
+		ReturnedPatchTasks.Clear();
+		AnalyzedPatchTaskHpNames.Clear();
+		ReusablePatchStageSizeCache.Clear();
+		DownloadList.Clear();
+		PatchOpParams.Clear();
+		PreAnalyzeClear();
+		AnalyzePatch(Manifest.DiffPatch.BaseDiffMap, VersionInfo.RecordPackageVersion, VersionInfo.GetPackageVersion(), bIsBase: true, bForceDownload);
+		AnalyzePatch(MustRevertVersion() ? RevertManifest.DiffPatch.RevertMap : Manifest.DiffPatch.CurDiffMap, VersionInfo.RecordVersion, VersionInfo.LatestVersion, bIsBase: false, bForceDownload, MustRevertVersion());
+		CleanupStalePatchTaskRecords();
+		PostAnalyzeClear();
+		var (item, item2, item3, item4, item5, item6, item7, item8, item9) = AnalyzeSpaceInfo();
+		return (requireFiles: item, localSavedSize: item2, totalDownloadSize: item3, totalNeedSpace: item4, totalDownloadAndPatch: item5, allResSize: item6, allFileExpectSize: item7, allFileSavedSize: item8, allFileCount: item9);
+	}
+
+	private (List<RequireFileInfo> requireFiles, long localSavedSize, long totalDownloadSize, long totalNeedSpace, long totalDownloadAndPatch, long allResSize, long allFileExpectSize, long allFileSavedSize, int allFileCount) AnalyzeSelfRequireFilesWithoutRecovery(bool bForceDownload = false)
+	{
+		SameFileSources.Clear();
 		if (IsAggregatedManifest())
 		{
 			SpaceModel.Reset();
@@ -993,11 +1943,448 @@ public class ResPackageInfo : IStaticVariableResetter
 		DownloadList.Clear();
 		PatchOpParams.Clear();
 		PreAnalyzeClear();
-		AnalyzePatch(Manifest.DiffPatch.BaseDiffMap, VersionInfo.RecordPackageVersion, VersionInfo.GetPackageVersion(), bIsBase: true, bForceDownload);
-		AnalyzePatch(MustRevertVersion() ? RevertManifest.DiffPatch.RevertMap : Manifest.DiffPatch.CurDiffMap, VersionInfo.RecordVersion, VersionInfo.LatestVersion, bIsBase: false, bForceDownload, MustRevertVersion());
+		AnalyzePatchLegacy(Manifest.DiffPatch.BaseDiffMap, VersionInfo.RecordPackageVersion, VersionInfo.GetPackageVersion(), bIsBase: true, bForceDownload);
+		AnalyzePatchLegacy(MustRevertVersion() ? RevertManifest.DiffPatch.RevertMap : Manifest.DiffPatch.CurDiffMap, VersionInfo.RecordVersion, VersionInfo.LatestVersion, bIsBase: false, bForceDownload, MustRevertVersion());
 		PostAnalyzeClear();
-		var (item, item2, item3, item4, item5, item6, item7, item8, item9) = AnalyzeSpaceInfo();
-		return (requireFiles: item, localSavedSize: item2, totalDownloadSize: item3, totalNeedSpace: item4, totalDownloadAndPatch: item5, allResSize: item6, allFileExpectSize: item7, allFileSavedSize: item8, allFileCount: item9);
+		return AnalyzeSpaceInfo();
+	}
+
+	private void LoadPatchTaskRecordSnapshot()
+	{
+		PatchTaskRecordSnapshot.Clear();
+		PatchTaskRecordReadFailures.Clear();
+		PatchTaskRecordSnapshotAvailable = true;
+		List<string> deviceSavedKeysEndingWith;
+		try
+		{
+			deviceSavedKeysEndingWith = LauncherStorageLib.Instance.GetDeviceSavedKeysEndingWith(".hp");
+		}
+		catch (Exception item)
+		{
+			PatchTaskRecordSnapshotAvailable = false;
+			LauncherLog instance = LauncherLog.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("res", VersionInfo.GetResType());
+			buffer[1] = ("exception", item);
+			instance.Error("[PatchTask] 一次性读取任务索引失败，本次不新建或覆盖任务记录", buffer);
+			return;
+		}
+		foreach (string item3 in deviceSavedKeysEndingWith)
+		{
+			PatchTaskRecord record;
+			switch (PatchTaskRecord.TryLoad(item3, out record))
+			{
+			case PatchTaskLoadStatus.Loaded:
+				if (record != null)
+				{
+					PatchTaskRecordSnapshot[item3] = record;
+				}
+				break;
+			case PatchTaskLoadStatus.ReadFailed:
+				PatchTaskRecordReadFailures.Add(item3);
+				LauncherLog.Instance.Warn("[PatchTask] 读取任务记录失败，保留记录和暂存目录", ("hp", (object)item3));
+				break;
+			case PatchTaskLoadStatus.Invalid:
+				try
+				{
+					record?.CleanStage("任务记录损坏");
+				}
+				catch (Exception item2)
+				{
+					LauncherLog instance2 = LauncherLog.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+					buffer2[0] = ("hp", item3);
+					buffer2[1] = ("exception", item2);
+					instance2.Warn("[PatchTask] 清理损坏任务暂存目录失败", buffer2);
+				}
+				PatchTaskRecord.DeleteSavedRecord(item3);
+				break;
+			case PatchTaskLoadStatus.NotFound:
+				PatchTaskRecord.DeleteSavedRecord(item3);
+				break;
+			}
+		}
+		LauncherLog instance3 = LauncherLog.Instance;
+		_003C_003Ey__InlineArray4<(string, object)> buffer3 = default;
+		buffer3[0] = ("res", VersionInfo.GetResType());
+		buffer3[1] = ("keyCount", deviceSavedKeysEndingWith.Count);
+		buffer3[2] = ("loadedCount", PatchTaskRecordSnapshot.Count);
+		buffer3[3] = ("readFailedCount", PatchTaskRecordReadFailures.Count);
+		instance3.Info("[PatchTask] 任务记录快照读取完成", buffer3);
+	}
+
+	private PatchTaskLoadStatus GetPatchTaskSnapshotStatus(string hpName, out PatchTaskRecord? record)
+	{
+		if (!PatchTaskRecordSnapshotAvailable || PatchTaskRecordReadFailures.Contains(hpName))
+		{
+			record = null;
+			return PatchTaskLoadStatus.ReadFailed;
+		}
+		if (PatchTaskRecordSnapshot.TryGetValue(hpName, out record))
+		{
+			return PatchTaskLoadStatus.Loaded;
+		}
+		return PatchTaskLoadStatus.NotFound;
+	}
+
+	private void CleanupStalePatchTaskRecords()
+	{
+		List<string> list = new List<string>();
+		foreach (KeyValuePair<string, PatchTaskRecord> item in PatchTaskRecordSnapshot)
+		{
+			PatchTaskRecord value = item.Value;
+			bool flag = value.TargetVersion != VersionInfo.LatestVersion;
+			bool flag2 = AnalyzedPatchTaskHpNames.Contains(item.Key) && !ReturnedPatchTasks.ContainsKey(item.Key);
+			if (value.PackageVersion == VersionInfo.GetPackageVersion() && value.ResourceType == VersionInfo.GetResType() && (flag | flag2))
+			{
+				list.Add(item.Key);
+			}
+		}
+		foreach (string item2 in list)
+		{
+			if (PatchTaskRecordSnapshot.TryGetValue(item2, out PatchTaskRecord value2))
+			{
+				LauncherLog instance = LauncherLog.Instance;
+				_003C_003Ey__InlineArray5<(string, object)> buffer = default;
+				buffer[0] = ("hp", item2);
+				buffer[1] = ("targetVersion", value2.TargetVersion);
+				buffer[2] = ("currentTargetVersion", VersionInfo.LatestVersion);
+				buffer[3] = ("targetVersionChanged", value2.TargetVersion != VersionInfo.LatestVersion);
+				buffer[4] = ("analyzedButNotRecovered", AnalyzedPatchTaskHpNames.Contains(item2));
+				instance.Warn("[PatchTask] 任务记录与当前清单不匹配，清理旧记录和暂存目录", buffer);
+				value2.Clear();
+				PatchTaskRecordSnapshot.Remove(item2);
+			}
+		}
+		LauncherLog instance2 = LauncherLog.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+		buffer2[0] = ("res", VersionInfo.GetResType());
+		buffer2[1] = ("count", list.Count);
+		instance2.Info("[PatchTask] 陈旧任务记录清理完成", buffer2);
+	}
+
+	private static void SafePatchProgress(Action<long>? progress, long current, string hpName)
+	{
+		if (progress == null)
+		{
+			return;
+		}
+		try
+		{
+			progress(current);
+		}
+		catch (Exception item)
+		{
+			LauncherLog instance = LauncherLog.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("hp", hpName);
+			buffer[1] = ("current", current);
+			buffer[2] = ("exception", item);
+			instance.Error("[PatchTask] 合成进度回调异常，已忽略并继续", buffer);
+		}
+	}
+
+	private static void SafeVerifyProgress(Action<int, int>? progress, int current, int total, string hpName)
+	{
+		if (progress == null)
+		{
+			return;
+		}
+		try
+		{
+			progress(current, total);
+		}
+		catch (Exception item)
+		{
+			LauncherLog instance = LauncherLog.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("hp", hpName);
+			buffer[1] = ("current", current);
+			buffer[2] = ("total", total);
+			buffer[3] = ("exception", item);
+			instance.Error("[PatchVerify] 校验进度回调异常，已忽略并继续", buffer);
+		}
+	}
+
+	private long GetReusablePatchStageSize(PatchParams operation)
+	{
+		if (!BaseConfigController.Instance.IsPatchRecoveryEnabled() || operation.DiffFile == null)
+		{
+			return 0L;
+		}
+		string cleanFilename = UBlueprintPathsLibrary.GetCleanFilename(operation.DiffFile.FilePath);
+		if (ReusablePatchStageSizeCache.TryGetValue(cleanFilename, out var value))
+		{
+			return value;
+		}
+		if (!ReturnedPatchTasks.TryGetValue(cleanFilename, out PatchTaskRecord value2) || !PatchRecordMatchesTargets(value2, operation.AllDestFiles))
+		{
+			ReusablePatchStageSizeCache[cleanFilename] = 0L;
+			return 0L;
+		}
+		long num = 0L;
+		int num2 = 0;
+		try
+		{
+			foreach (PatchTaskTarget target in value2.Targets)
+			{
+				long fileSize = UKuroLauncherLibrary.GetFileSize(value2.GetStageFile(target.Name));
+				if (fileSize > 0 && fileSize <= target.Size)
+				{
+					num += fileSize;
+					num2++;
+				}
+			}
+		}
+		catch (Exception item)
+		{
+			LauncherLog instance = LauncherLog.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("hp", cleanFilename);
+			buffer[1] = ("exception", item);
+			instance.Warn("[PatchTask] 统计可复用暂存文件失败，按不可复用处理", buffer);
+			num = 0L;
+			num2 = 0;
+		}
+		ReusablePatchStageSizeCache[cleanFilename] = num;
+		LauncherLog instance2 = LauncherLog.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+		buffer2[0] = ("hp", cleanFilename);
+		buffer2[1] = ("fileCount", num2);
+		buffer2[2] = ("stageSize", num);
+		instance2.Info("[PatchTask] 可复用暂存文件统计完成", buffer2);
+		return num;
+	}
+
+	private bool PatchRecordMatchesTargets(PatchTaskRecord record, Dictionary<string, LocalFileInfo> targets)
+	{
+		if (record.Targets.Count != targets.Count)
+		{
+			return false;
+		}
+		foreach (PatchTaskTarget target in record.Targets)
+		{
+			if (!targets.TryGetValue(target.Name, out LocalFileInfo value) || target.FilePath != value.FilePath || target.Size != value.ExpectSize || target.RemoteRoute != ((value is DestFileInfo destFileInfo) ? destFileInfo.RemoteRoute : "") || !string.Equals(target.Hash, value.GetHash(), StringComparison.OrdinalIgnoreCase))
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private bool PatchRecordMatchesOperation(PatchTaskRecord record, PatchParams operation, PatchInfo patchInfo)
+	{
+		if (!(operation.DiffFile is DestFileInfo destFileInfo) || record.HpName != UBlueprintPathsLibrary.GetCleanFilename(destFileInfo.FilePath) || record.PackageVersion != VersionInfo.GetPackageVersion() || record.ResourceType != VersionInfo.GetResType() || record.TargetVersion != VersionInfo.LatestVersion || record.DiffFilePath != destFileInfo.FilePath || record.DiffSize != destFileInfo.ExpectSize || !string.Equals(record.DiffHash, destFileInfo.ExpectHash, StringComparison.OrdinalIgnoreCase) || record.DiffRemoteRoute != destFileInfo.RemoteRoute || record.OldDir != operation.OldDir || record.NewDir != operation.NewDir || record.NewRefSize != operation.NewRefSize || record.CopySize != operation.CopySize || !PatchRecordMatchesTargets(record, operation.AllDestFiles))
+		{
+			return false;
+		}
+		HashSet<string> hashSet = new HashSet<string>(StringComparer.Ordinal);
+		foreach (string modFile in patchInfo.ModFiles)
+		{
+			string text = operation.OldDir + modFile;
+			if (!ChunkTool.IsRestartRequiredAfterHotPatchChunk(text))
+			{
+				hashSet.Add(text);
+			}
+		}
+		HashSet<string> hashSet2 = new HashSet<string>(StringComparer.Ordinal);
+		foreach (string item in record.OldModify)
+		{
+			if (!hashSet.Contains(item) || !hashSet2.Add(item))
+			{
+				return false;
+			}
+		}
+		foreach (LocalFileInfo item2 in operation.OldModify)
+		{
+			if (!hashSet2.Contains(item2.FilePath))
+			{
+				return false;
+			}
+		}
+		Dictionary<string, string> dictionary = new Dictionary<string, string>(StringComparer.Ordinal);
+		foreach (string delFile in patchInfo.DelFiles)
+		{
+			string text2 = operation.OldDir + delFile;
+			if (!ChunkTool.IsRestartRequiredAfterHotPatchChunk(text2) && (text2.EndsWith(EResFile.PAK.ToEnumString()) || text2.EndsWith(EResFile.SIG.ToEnumString())))
+			{
+				dictionary[delFile] = text2;
+			}
+		}
+		if (record.OldDelete.Count != dictionary.Count)
+		{
+			return false;
+		}
+		foreach (KeyValuePair<string, string> item3 in dictionary)
+		{
+			if (!record.OldDelete.TryGetValue(item3.Key, out string value) || value != item3.Value)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private bool TryRestorePatchOperation(PatchParams currentOperation, PatchInfo patchInfo, out PatchParams? restoredOperation)
+	{
+		restoredOperation = null;
+		if (currentOperation.DiffFile == null)
+		{
+			return false;
+		}
+		string cleanFilename = UBlueprintPathsLibrary.GetCleanFilename(currentOperation.DiffFile.FilePath);
+		if (GetPatchTaskSnapshotStatus(cleanFilename, out PatchTaskRecord record) != PatchTaskLoadStatus.Loaded || record == null || !PatchRecordMatchesOperation(record, currentOperation, patchInfo))
+		{
+			return false;
+		}
+		List<LocalFileInfo> list = new List<LocalFileInfo>();
+		foreach (string item in record.OldModify)
+		{
+			list.Add(new LocalFileInfo(UBlueprintPathsLibrary.GetCleanFilename(item), item, 0L));
+		}
+		Dictionary<string, LocalFileInfo> dictionary = new Dictionary<string, LocalFileInfo>(StringComparer.Ordinal);
+		foreach (KeyValuePair<string, string> item2 in record.OldDelete)
+		{
+			dictionary[item2.Key] = new LocalFileInfo(item2.Key, item2.Value, 0L);
+		}
+		restoredOperation = new PatchParams(currentOperation.DiffFile, record.OldDir, record.NewDir, list, currentOperation.AllDestFiles, record.CopySize, record.NewRefSize);
+		restoredOperation.PatchAlreadyReturned = !record.IsPatching;
+		foreach (KeyValuePair<string, LocalFileInfo> item3 in dictionary)
+		{
+			restoredOperation.OldDelete[item3.Key] = item3.Value;
+		}
+		ReturnedPatchTasks[cleanFilename] = record;
+		LauncherLog instance = LauncherLog.Instance;
+		_003C_003Ey__InlineArray6<(string, object)> buffer = default;
+		buffer[0] = ("hp", cleanFilename);
+		buffer[1] = ("isPatching", record.IsPatching);
+		buffer[2] = ("result", record.ResultCode);
+		buffer[3] = ("successCount", record.SuccessFiles.Count);
+		buffer[4] = ("targetCount", record.Targets.Count);
+		buffer[5] = ("stage", record.StageDirectory);
+		instance.Info("[PatchTask] 恢复上次 Patch 任务", buffer);
+		return true;
+	}
+
+	private PatchTaskRecord CreatePatchTaskRecord(string hpName, PatchParams operation)
+	{
+		PatchTaskRecord patchTaskRecord = new PatchTaskRecord
+		{
+			HpName = hpName,
+			IsPatching = true,
+			PackageVersion = VersionInfo.GetPackageVersion(),
+			ResourceType = VersionInfo.GetResType(),
+			TargetVersion = VersionInfo.LatestVersion,
+			DiffFilePath = operation.DiffFile.FilePath,
+			DiffSize = operation.DiffFile.ExpectSize,
+			DiffHash = operation.DiffFile.GetHash(),
+			DiffRemoteRoute = ((operation.DiffFile is DestFileInfo destFileInfo) ? destFileInfo.RemoteRoute : ""),
+			OldDir = operation.OldDir,
+			NewDir = operation.NewDir,
+			NewRefSize = operation.NewRefSize,
+			CopySize = operation.CopySize
+		};
+		foreach (LocalFileInfo item in operation.OldModify)
+		{
+			patchTaskRecord.OldModify.Add(item.FilePath);
+		}
+		foreach (KeyValuePair<string, LocalFileInfo> item2 in operation.OldDelete)
+		{
+			patchTaskRecord.OldDelete[item2.Key] = item2.Value.FilePath;
+		}
+		foreach (KeyValuePair<string, LocalFileInfo> allDestFile in operation.AllDestFiles)
+		{
+			patchTaskRecord.Targets.Add(new PatchTaskTarget
+			{
+				Name = allDestFile.Key,
+				FilePath = allDestFile.Value.FilePath,
+				RemoteRoute = ((allDestFile.Value is DestFileInfo destFileInfo2) ? destFileInfo2.RemoteRoute : ""),
+				Size = allDestFile.Value.ExpectSize,
+				Hash = allDestFile.Value.GetHash()
+			});
+		}
+		return patchTaskRecord;
+	}
+
+	private static bool IsShaderReadinessFile(string finalPath)
+	{
+		if (string.IsNullOrEmpty(finalPath))
+		{
+			return false;
+		}
+		string fileName = Path.GetFileName(finalPath.Replace('\\', '/'));
+		if (!Regex.IsMatch(fileName, "^pakchunk(?:0|1|19)(?=[-_.])", RegexOptions.IgnoreCase))
+		{
+			return false;
+		}
+		if (!fileName.EndsWith(".pak", StringComparison.OrdinalIgnoreCase) && !fileName.EndsWith(".sig", StringComparison.OrdinalIgnoreCase) && !fileName.EndsWith(".utoc", StringComparison.OrdinalIgnoreCase))
+		{
+			return fileName.EndsWith(".ucas", StringComparison.OrdinalIgnoreCase);
+		}
+		return true;
+	}
+
+	private void ReportShaderPatchFilesReady(List<string> finalPaths)
+	{
+		if (!UKuroShaderReadinessLibrary.IsEnabled())
+		{
+			LauncherLog.Instance.Info("[PatchTask] 提前编译未启用，跳过 shader 就绪上报", ("count", (object)finalPaths.Count));
+			return;
+		}
+		try
+		{
+			TArray<string> val = new TArray<string>();
+			foreach (string finalPath in finalPaths)
+			{
+				val.Add(finalPath);
+			}
+			UKuroShaderReadinessLibrary.ReportRestoredFiles(ref val);
+			LauncherLog.Instance.Info("[PatchTask] shader 类型补丁处理完成，已上报就绪", ("count", (object)val.Num()));
+		}
+		catch (Exception item)
+		{
+			LauncherLog instance = LauncherLog.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("count", finalPaths.Count);
+			buffer[1] = ("exception", item);
+			instance.Error("[PatchTask] shader 类型就绪上报失败", buffer);
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CVerifyAndPublishPatch_003Ed__112))]
+	private UniTask<List<LocalFileInfo>> VerifyAndPublishPatch(PatchTaskRecord record, Dictionary<string, LocalFileInfo> targets, Action<int, int>? progress, List<string>? readyFiles)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		_003CVerifyAndPublishPatch_003Ed__112 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<List<LocalFileInfo>>.Create();
+		obj.record = record;
+		obj.targets = targets;
+		obj.progress = progress;
+		obj.readyFiles = readyFiles;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CVerifyAndPublishPatch_003Ed__112>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	public void CompletePatchTasks()
+	{
+		if (!BaseConfigController.Instance.IsPatchRecoveryEnabled())
+		{
+			return;
+		}
+		try
+		{
+			foreach (PatchTaskRecord value in ReturnedPatchTasks.Values)
+			{
+				value.Clear();
+			}
+		}
+		finally
+		{
+			ReturnedPatchTasks.Clear();
+		}
 	}
 
 	public virtual bool NeedPatch()
@@ -1015,44 +2402,160 @@ public class ResPackageInfo : IStaticVariableResetter
 		return num;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecutePatch_003Ed__86))]
-	public UniTask<(bool, EKuroPatchResult, List<LocalFileInfo>)> ExecutePatch(Action<long> cb)
+	private bool TrySavePatchRecord(PatchTaskRecord record, string step)
+	{
+		try
+		{
+			record.Save();
+			return true;
+		}
+		catch (Exception item)
+		{
+			LauncherLog instance = LauncherLog.Instance;
+			_003C_003Ey__InlineArray5<(string, object)> buffer = default;
+			buffer[0] = ("hp", record.HpName);
+			buffer[1] = ("step", step);
+			buffer[2] = ("isPatching", record.IsPatching);
+			buffer[3] = ("stage", record.StageDirectory);
+			buffer[4] = ("exception", item);
+			instance.Error("[PatchTask] 保存任务记录失败，保留 hp 与暂存目录等待下次恢复", buffer);
+			return false;
+		}
+	}
+
+	private void FallbackPatchToDownload(string hpName, PatchParams operation, PatchTaskRecord? record, List<LocalFileInfo> missFiles, string reason)
+	{
+		if (record != null)
+		{
+			ReturnedPatchTasks[hpName] = record;
+		}
+		foreach (LocalFileInfo value in operation.AllDestFiles.Values)
+		{
+			missFiles.Add(value);
+		}
+		LauncherLog instance = LauncherLog.Instance;
+		_003C_003Ey__InlineArray5<(string, object)> buffer = default;
+		buffer[0] = ("hp", hpName);
+		buffer[1] = ("reason", reason);
+		buffer[2] = ("targetCount", operation.AllDestFiles.Count);
+		buffer[3] = ("successCount", record?.SuccessFiles.Count ?? 0);
+		buffer[4] = ("stage", record?.StageDirectory ?? "");
+		instance.Warn("[PatchTask] Patch 无法继续，当前任务目标改走普通下载", buffer);
+	}
+
+	[AsyncStateMachine(typeof(_003CExecutePatch_003Ed__120))]
+	public UniTask<(bool, EKuroPatchResult, List<LocalFileInfo>)> ExecutePatch(Action<long> cb, Action<int, int>? verifyProgress = null)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CExecutePatch_003Ed__120 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(bool, EKuroPatchResult, List<LocalFileInfo>)>.Create();
+		obj._003C_003E4__this = this;
+		obj.cb = cb;
+		obj.verifyProgress = verifyProgress;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CExecutePatch_003Ed__120>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CExecutePatchLegacy_003Ed__121))]
+	private UniTask<(bool, EKuroPatchResult, List<LocalFileInfo>)> ExecutePatchLegacy(Action<long> cb)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecutePatch_003Ed__86 obj = default;
+		_003CExecutePatchLegacy_003Ed__121 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(bool, EKuroPatchResult, List<LocalFileInfo>)>.Create();
 		obj._003C_003E4__this = this;
 		obj.cb = cb;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecutePatch_003Ed__86>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecutePatchLegacy_003Ed__121>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public bool MoveFiles()
 	{
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 		LauncherLog.Instance.Info("move file after patch.", ("preDownload", (object)IsPreDownload));
+		HashSet<string> hashSet = null;
 		foreach (MoveParams moveOpParam in MoveOpParams)
 		{
-			if (!UBlueprintPathsLibrary.FileExists(moveOpParam.OldFile.FilePath))
+			if (moveOpParam.OldFile.IsRestartRequiredAfterHotPatchChunk || !IsShaderPakPath(moveOpParam.OldFile.FilePath))
 			{
 				continue;
 			}
-			if (!moveOpParam.OldFile.IsRestartRequiredAfterHotPatchChunk)
+			hashSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+			TArray<string> val = new TArray<string>();
+			UKuroLauncherLibrary.GetMountedPaks(ref val);
+			if (val == null)
 			{
-				if (moveOpParam.OldFile.FilePath.EndsWith(EResFile.PAK.ToEnumString()))
+				break;
+			}
+			Enumerator<string> enumerator2 = val.GetEnumerator();
+			try
+			{
+				while (enumerator2.MoveNext())
 				{
-					UKuroPakMountStatic.UnmountPak(moveOpParam.OldFile.FilePath);
+					string current2 = enumerator2.Current;
+					hashSet.Add(NormalizeShaderPath(current2));
 				}
-				if (!UKuroLauncherLibrary.MoveFile(moveOpParam.NewFile.FilePath, moveOpParam.OldFile.FilePath))
+			}
+			finally
+			{
+				((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+			}
+			break;
+		}
+		bool flag = false;
+		foreach (MoveParams moveOpParam2 in MoveOpParams)
+		{
+			if (!UBlueprintPathsLibrary.FileExists(moveOpParam2.OldFile.FilePath))
+			{
+				continue;
+			}
+			if (!moveOpParam2.OldFile.IsRestartRequiredAfterHotPatchChunk)
+			{
+				if (moveOpParam2.OldFile.FilePath.EndsWith(EResFile.PAK.ToEnumString()))
+				{
+					if (hashSet != null && IsShaderPakPath(moveOpParam2.OldFile.FilePath) && hashSet.Contains(NormalizeShaderPath(moveOpParam2.OldFile.FilePath)))
+					{
+						if (!flag)
+						{
+							flag = true;
+							LauncherLog instance = LauncherLog.Instance;
+							_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+							buffer[0] = ("res", VersionInfo.GetResType());
+							buffer[1] = ("oldPath", moveOpParam2.OldFile.FilePath);
+							buffer[2] = ("newPath", moveOpParam2.NewFile.FilePath);
+							instance.Info("stop and drain shader precompile before moving mounted shader pak.", buffer);
+							UKuroShaderReadinessLibrary.Cancel();
+						}
+						NeedReboot = true;
+						LauncherLog instance2 = LauncherLog.Instance;
+						_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+						buffer2[0] = ("res", VersionInfo.GetResType());
+						buffer2[1] = ("oldPath", moveOpParam2.OldFile.FilePath);
+						buffer2[2] = ("newPath", moveOpParam2.NewFile.FilePath);
+						instance2.Info("need reboot because mounted shader pak was moved.", buffer2);
+					}
+					UKuroPakMountStatic.UnmountPak(moveOpParam2.OldFile.FilePath);
+				}
+				if (!UKuroLauncherLibrary.MoveFile(moveOpParam2.NewFile.FilePath, moveOpParam2.OldFile.FilePath))
 				{
 					return false;
 				}
 			}
-			else if (!UKuroLauncherLibrary.CopyFile(moveOpParam.NewFile.FilePath, moveOpParam.OldFile.FilePath))
+			else if (!UKuroLauncherLibrary.CopyFile(moveOpParam2.NewFile.FilePath, moveOpParam2.OldFile.FilePath))
 			{
 				return false;
+			}
+			if (UKuroShaderReadinessLibrary.IsEnabled() && UKuroLauncherLibrary.GetFileSize(moveOpParam2.NewFile.FilePath) == moveOpParam2.NewFile.ExpectSize)
+			{
+				TArray<string> val2 = new TArray<string>();
+				val2.Add(moveOpParam2.NewFile.FilePath);
+				UKuroShaderReadinessLibrary.ReportRestoredFiles(ref val2);
 			}
 		}
 		return true;
@@ -1309,28 +2812,52 @@ public class ResPackageInfo : IStaticVariableResetter
 		int num8 = 0;
 		foreach (PatchParams patchOpParam in PatchOpParams)
 		{
-			num += patchOpParam.DiffFile.ExpectSize;
-			num2 += patchOpParam.DiffFile.GetLocalSize();
-			num6 += patchOpParam.DiffFile.ExpectSize;
-			num7 += patchOpParam.DiffFile.GetLocalSize();
-			if (!patchOpParam.DiffFile.IsCompleteFile())
+			if (!patchOpParam.PatchAlreadyReturned)
 			{
-				list.Add(patchOpParam.DiffFile.GetRequireInfo());
+				num += patchOpParam.DiffFile.ExpectSize;
+				num2 += patchOpParam.DiffFile.GetLocalSize();
+				num6 += patchOpParam.DiffFile.ExpectSize;
+				num7 += patchOpParam.DiffFile.GetLocalSize();
+				if (!patchOpParam.DiffFile.IsCompleteFile())
+				{
+					list.Add(patchOpParam.DiffFile.GetRequireInfo());
+				}
+				num8++;
 			}
-			num8++;
 			num4 += patchOpParam.CopySize;
 			long num9 = 0L;
 			foreach (LocalFileInfo value in patchOpParam.AllDestFiles.Values)
 			{
 				num9 += value.GetSelfSize();
 			}
-			long num10 = patchOpParam.NewRefSize - num9;
+			long num10;
+			if (BaseConfigController.Instance.IsPatchRecoveryEnabled())
+			{
+				long reusablePatchStageSize = GetReusablePatchStageSize(patchOpParam);
+				num10 = Math.Max(0L, patchOpParam.NewRefSize - num9 - reusablePatchStageSize);
+				if (reusablePatchStageSize > 0)
+				{
+					LauncherLog instance = LauncherLog.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+					buffer[0] = ("hp", UBlueprintPathsLibrary.GetCleanFilename(patchOpParam.DiffFile.FilePath));
+					buffer[1] = ("reusableStageSize", reusablePatchStageSize);
+					buffer[2] = ("thisPatchNeedSpace", num10);
+					instance.Info("[PatchTask] 空间分析抵扣当前任务暂存产物", buffer);
+				}
+			}
+			else
+			{
+				num10 = patchOpParam.NewRefSize - num9;
+			}
 			num5 += num10;
 			if (num3 < num5)
 			{
 				num3 = num5;
 			}
-			num5 -= patchOpParam.DiffFile.ExpectSize;
+			if (!patchOpParam.PatchAlreadyReturned)
+			{
+				num5 -= patchOpParam.DiffFile.ExpectSize;
+			}
 			foreach (LocalFileInfo item3 in patchOpParam.OldModify)
 			{
 				num5 -= item3.GetSelfSize();
@@ -1545,11 +3072,11 @@ public class ResPackageInfo : IStaticVariableResetter
 		}
 	}
 
-	private void ClearDiffAndCollectDownload(PatchInfo patch, string oldDir, string newDir, bool isBase)
+	private void ClearDiffAndCollectDownload(PatchInfo patch, string oldDir, string newDir, bool isBase, bool preservePatchRecoveryState = false)
 	{
 		string text = (isBase ? VersionInfo.GetPackageVersion() : VersionInfo.LatestVersion);
 		string dirName = (isBase ? "Base" : text);
-		if (patch.DiffFile != null && patch.DiffFile.Size > 0)
+		if (!preservePatchRecoveryState && patch.DiffFile != null && patch.DiffFile.Size > 0)
 		{
 			LauncherFileLib.RemoveDownloadFile(PathMisc.GetDiffFilePath(VersionInfo.GetPackageVersion(), isBase ? "Base" : text, VersionInfo.GetResType(), patch.DiffFile.Name));
 		}
@@ -1564,7 +3091,7 @@ public class ResPackageInfo : IStaticVariableResetter
 		}
 		foreach (string modFile in patch.ModFiles)
 		{
-			if (!IsPreDownload)
+			if (!IsPreDownload && !preservePatchRecoveryState)
 			{
 				if (isBase)
 				{
@@ -1582,76 +3109,92 @@ public class ResPackageInfo : IStaticVariableResetter
 				DownloadList.Add(fileInfoFromNewPakPairs2);
 			}
 		}
-		if (IsPreDownload)
+		if (!IsPreDownload && !preservePatchRecoveryState)
+		{
+			foreach (string delFile in patch.DelFiles)
+			{
+				if (isBase)
+				{
+					LauncherFileLib.RemoveDownloadFile(oldDir + delFile);
+				}
+				else
+				{
+					ToDelOldFile(delFile, oldDir + delFile);
+				}
+			}
+			{
+				foreach (IdenticalPair sameFile in patch.SameFiles)
+				{
+					LocalFileInfo fileInfoFromNewPakPairs3 = GetFileInfoFromNewPakPairs(dirName, sameFile.DestFile);
+					if (fileInfoFromNewPakPairs3 == null)
+					{
+						continue;
+					}
+					string text2 = oldDir + sameFile.SrcFile;
+					RecordSameFileSource(fileInfoFromNewPakPairs3.FilePath, text2);
+					LocalFileInfo localFileInfo = new LocalFileInfo(sameFile.SrcFile, text2, fileInfoFromNewPakPairs3.ExpectSize);
+					if (isBase)
+					{
+						if (fileInfoFromNewPakPairs3.IsCompleteFile())
+						{
+							localFileInfo.DeleteAll();
+						}
+						else if (UBlueprintPathsLibrary.FileExists(text2))
+						{
+							UKuroLauncherLibrary.MoveFile(newDir + sameFile.DestFile, text2);
+						}
+						else if (!fileInfoFromNewPakPairs3.IsCompleteFile())
+						{
+							fileInfoFromNewPakPairs3.DeleteSelf();
+							DownloadList.Add(fileInfoFromNewPakPairs3);
+						}
+					}
+					else if (fileInfoFromNewPakPairs3.IsCompleteFile())
+					{
+						if (!localFileInfo.IsRestartRequiredAfterHotPatchChunk)
+						{
+							int num = sameFile.SrcFile.LastIndexOf('.');
+							string key;
+							if (num <= 0)
+							{
+								LauncherLog instance = LauncherLog.Instance;
+								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+								buffer[0] = ("srcFile", sameFile.SrcFile);
+								buffer[1] = ("filePath", localFileInfo.FilePath);
+								instance.Warn("AnalyzePatch: SrcFile has no extension, fallback to full name.", buffer);
+								key = sameFile.SrcFile;
+							}
+							else
+							{
+								key = sameFile.SrcFile.Substring(0, num);
+							}
+							AddToPakPairs(key, localFileInfo, OldPakPairs);
+						}
+					}
+					else if (localFileInfo.IsCompleteFile())
+					{
+						MoveOpParams.Add(new MoveParams(localFileInfo, fileInfoFromNewPakPairs3));
+					}
+					else if (!fileInfoFromNewPakPairs3.IsCompleteFile())
+					{
+						fileInfoFromNewPakPairs3.DeleteSelf();
+						DownloadList.Add(fileInfoFromNewPakPairs3);
+					}
+				}
+				return;
+			}
+		}
+		if (!preservePatchRecoveryState)
 		{
 			return;
 		}
-		foreach (string delFile in patch.DelFiles)
+		foreach (IdenticalPair sameFile2 in patch.SameFiles)
 		{
-			if (isBase)
+			LocalFileInfo fileInfoFromNewPakPairs4 = GetFileInfoFromNewPakPairs(dirName, sameFile2.DestFile);
+			if (fileInfoFromNewPakPairs4 != null && !fileInfoFromNewPakPairs4.IsCompleteFile())
 			{
-				LauncherFileLib.RemoveDownloadFile(oldDir + delFile);
-			}
-			else
-			{
-				ToDelOldFile(delFile, oldDir + delFile);
-			}
-		}
-		foreach (IdenticalPair sameFile in patch.SameFiles)
-		{
-			LocalFileInfo fileInfoFromNewPakPairs3 = GetFileInfoFromNewPakPairs(dirName, sameFile.DestFile);
-			if (fileInfoFromNewPakPairs3 == null)
-			{
-				continue;
-			}
-			string text2 = oldDir + sameFile.SrcFile;
-			LocalFileInfo localFileInfo = new LocalFileInfo(sameFile.SrcFile, text2, fileInfoFromNewPakPairs3.ExpectSize);
-			if (isBase)
-			{
-				if (fileInfoFromNewPakPairs3.IsCompleteFile())
-				{
-					localFileInfo.DeleteAll();
-				}
-				else if (UBlueprintPathsLibrary.FileExists(text2))
-				{
-					UKuroLauncherLibrary.MoveFile(newDir + sameFile.DestFile, text2);
-				}
-				else if (!fileInfoFromNewPakPairs3.IsCompleteFile())
-				{
-					fileInfoFromNewPakPairs3.DeleteSelf();
-					DownloadList.Add(fileInfoFromNewPakPairs3);
-				}
-			}
-			else if (fileInfoFromNewPakPairs3.IsCompleteFile())
-			{
-				if (!localFileInfo.IsRestartRequiredAfterHotPatchChunk)
-				{
-					int num = sameFile.SrcFile.LastIndexOf('.');
-					string key;
-					if (num <= 0)
-					{
-						LauncherLog instance = LauncherLog.Instance;
-						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-						buffer[0] = ("srcFile", sameFile.SrcFile);
-						buffer[1] = ("filePath", localFileInfo.FilePath);
-						instance.Warn("AnalyzePatch: SrcFile has no extension, fallback to full name.", buffer);
-						key = sameFile.SrcFile;
-					}
-					else
-					{
-						key = sameFile.SrcFile.Substring(0, num);
-					}
-					AddToPakPairs(key, localFileInfo, OldPakPairs);
-				}
-			}
-			else if (localFileInfo.IsCompleteFile())
-			{
-				MoveOpParams.Add(new MoveParams(localFileInfo, fileInfoFromNewPakPairs3));
-			}
-			else if (!fileInfoFromNewPakPairs3.IsCompleteFile())
-			{
-				fileInfoFromNewPakPairs3.DeleteSelf();
-				DownloadList.Add(fileInfoFromNewPakPairs3);
+				fileInfoFromNewPakPairs4.DeleteSelf();
+				DownloadList.Add(fileInfoFromNewPakPairs4);
 			}
 		}
 	}
@@ -1669,6 +3212,288 @@ public class ResPackageInfo : IStaticVariableResetter
 		buffer[5] = ("bIsPreDownload", IsPreDownload);
 		buffer[6] = ("map", remotePatchMap);
 		instance.Info("begin analyze and print the info", buffer);
+		if (flag)
+		{
+			LauncherLog instance2 = LauncherLog.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("res", VersionInfo.GetResType());
+			buffer2[1] = ("preDownload", IsPreDownload);
+			instance2.Info("collect all files if local is miss", buffer2);
+			CollectDownloadFiles(bIsBase);
+			return;
+		}
+		string resFileDir = PathMisc.GetResFileDir(VersionInfo.GetPackageVersion(), bIsBase ? "Base" : latestVersion, VersionInfo.GetResType());
+		string oldDir = PathMisc.GetResFileDir(bIsBase ? oldVersion : VersionInfo.GetPackageVersion(), bIsBase ? "Base" : oldVersion, VersionInfo.GetResType());
+		if (!remotePatchMap.TryGetValue(oldVersion, out List<PatchInfo> value))
+		{
+			value = new List<PatchInfo>();
+		}
+		if (value.Count <= 0)
+		{
+			LauncherLog instance3 = LauncherLog.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+			buffer3[0] = ("res", VersionInfo.GetResType());
+			buffer3[1] = ("preDownload", IsPreDownload);
+			instance3.Info("there is no diff info at remote. clear old dir and collect all new files.", buffer3);
+			DeleteOldDir(oldDir, bIsBase);
+			CollectDownloadFiles(bIsBase);
+			return;
+		}
+		LauncherLog instance4 = LauncherLog.Instance;
+		_003C_003Ey__InlineArray4<(string, object)> buffer4 = default;
+		buffer4[0] = ("diffCount", value.Count);
+		buffer4[1] = ("forceDownload", bForceDownload);
+		buffer4[2] = ("res", VersionInfo.GetResType());
+		buffer4[3] = ("preDownload", IsPreDownload);
+		instance4.Info("1st. use bin patch or not?", buffer4);
+		foreach (PatchInfo item in value)
+		{
+			PatchInfo patchInfo = item;
+			_ = patchInfo.Group;
+			if (!patchInfo.Group)
+			{
+				continue;
+			}
+			int num = 0;
+			Dictionary<string, LocalFileInfo> dictionary = new Dictionary<string, LocalFileInfo>();
+			List<LocalFileInfo> list = new List<LocalFileInfo>();
+			if (UBlueprintPathsLibrary.DirectoryExists(oldDir))
+			{
+				foreach (string modFile in patchInfo.ModFiles)
+				{
+					LocalFileInfo fileInfoFromNewPakPairs = GetFileInfoFromNewPakPairs(bIsBase ? "Base" : latestVersion, modFile);
+					if (fileInfoFromNewPakPairs == null)
+					{
+						continue;
+					}
+					dictionary[modFile] = fileInfoFromNewPakPairs;
+					string filePath = oldDir + modFile;
+					LocalFileInfo localFileInfo = new LocalFileInfo(modFile, filePath, 0L);
+					if (localFileInfo.IsCompleteFile())
+					{
+						num++;
+						if (!localFileInfo.IsRestartRequiredAfterHotPatchChunk)
+						{
+							list.Add(localFileInfo);
+						}
+					}
+				}
+			}
+			foreach (string newFile in patchInfo.NewFiles)
+			{
+				LocalFileInfo fileInfoFromNewPakPairs2 = GetFileInfoFromNewPakPairs(bIsBase ? "Base" : latestVersion, newFile);
+				if (fileInfoFromNewPakPairs2 != null)
+				{
+					dictionary[newFile] = fileInfoFromNewPakPairs2;
+				}
+			}
+			long num2 = 0L;
+			if (!IsPreDownload)
+			{
+				foreach (IdenticalPair sameFile in patchInfo.SameFiles)
+				{
+					LocalFileInfo fileInfoFromNewPakPairs3 = GetFileInfoFromNewPakPairs(bIsBase ? "Base" : latestVersion, sameFile.DestFile);
+					if (fileInfoFromNewPakPairs3 != null)
+					{
+						string text = oldDir + sameFile.SrcFile;
+						LocalFileInfo localFileInfo2 = new LocalFileInfo(sameFile.SrcFile, text, fileInfoFromNewPakPairs3.ExpectSize);
+						if (!fileInfoFromNewPakPairs3.IsCompleteFile() && localFileInfo2.IsCompleteFile() && ChunkTool.IsRestartRequiredAfterHotPatchChunk(text))
+						{
+							num2 += fileInfoFromNewPakPairs3.ExpectSize;
+						}
+					}
+				}
+			}
+			DestFileInfo destFileInfo = null;
+			string latestVersion2 = (bRevert ? oldVersion : latestVersion);
+			if (patchInfo.DiffFile != null && patchInfo.DiffFile.Size > 0)
+			{
+				string diffFilePath = PathMisc.GetDiffFilePath(VersionInfo.GetPackageVersion(), bIsBase ? "Base" : latestVersion, VersionInfo.GetResType(), patchInfo.DiffFile.Name);
+				string resFileRoute = PathMisc.GetResFileRoute(ResUri, latestVersion2, patchInfo.DiffFile.Name);
+				destFileInfo = new DestFileInfo(patchInfo.DiffFile.Name, diffFilePath, patchInfo.DiffFile.Size, resFileRoute, patchInfo.DiffFile.Hash);
+			}
+			PatchParams patchParams = null;
+			bool flag2 = false;
+			bool flag3 = false;
+			if (destFileInfo != null)
+			{
+				string cleanFilename = UBlueprintPathsLibrary.GetCleanFilename(destFileInfo.FilePath);
+				AnalyzedPatchTaskHpNames.Add(cleanFilename);
+				flag3 = GetPatchTaskSnapshotStatus(cleanFilename, out PatchTaskRecord _) == PatchTaskLoadStatus.ReadFailed;
+				PatchParams currentOperation = new PatchParams(destFileInfo, oldDir, resFileDir, list, dictionary, num2, patchInfo.NewRefSize);
+				if (TryRestorePatchOperation(currentOperation, patchInfo, out PatchParams restoredOperation) && restoredOperation != null)
+				{
+					patchParams = restoredOperation;
+					flag2 = true;
+					PatchOpParams.Add(patchParams);
+					LauncherLog instance5 = LauncherLog.Instance;
+					_003C_003Ey__InlineArray4<(string, object)> buffer5 = default;
+					buffer5[0] = ("group", patchInfo.GroupName);
+					buffer5[1] = ("hp", UBlueprintPathsLibrary.GetCleanFilename(destFileInfo.FilePath));
+					buffer5[2] = ("oldFileCount", num);
+					buffer5[3] = ("forceDownload", bForceDownload);
+					instance5.Info("[PatchTask] 分析阶段已恢复 Patch 任务，跳过直下判定", buffer5);
+				}
+			}
+			if (!flag2 & flag3)
+			{
+				LauncherLog instance6 = LauncherLog.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer6 = default;
+				buffer6[0] = ("group", patchInfo.GroupName);
+				buffer6[1] = ("res", VersionInfo.GetResType());
+				buffer6[2] = ("preDownload", IsPreDownload);
+				instance6.Warn("[PatchTask] 任务记录读取失败，保留 hp 与暂存目录，本组改走普通下载", buffer6);
+				ClearDiffAndCollectDownload(patchInfo, oldDir, resFileDir, bIsBase, preservePatchRecoveryState: true);
+				continue;
+			}
+			if (!flag2)
+			{
+				if (bForceDownload)
+				{
+					LauncherLog instance7 = LauncherLog.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer7 = default;
+					buffer7[0] = ("group", patchInfo.GroupName);
+					buffer7[1] = ("res", VersionInfo.GetResType());
+					buffer7[2] = ("preDownload", IsPreDownload);
+					instance7.Info("force download, clear diff and collect miss files.", buffer7);
+					ClearDiffAndCollectDownload(patchInfo, oldDir, resFileDir, bIsBase);
+					continue;
+				}
+				bool flag4 = num > 0;
+				LauncherLog instance8 = LauncherLog.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer8 = default;
+				buffer8[0] = ("useDiff", flag4);
+				buffer8[1] = ("group", patchInfo.GroupName);
+				buffer8[2] = ("res", VersionInfo.GetResType());
+				buffer8[3] = ("preDownload", IsPreDownload);
+				instance8.Info("2nd. use bin patch or not in each group?", buffer8);
+				if (!flag4)
+				{
+					LauncherLog instance9 = LauncherLog.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer9 = default;
+					buffer9[0] = ("res", VersionInfo.GetResType());
+					buffer9[1] = ("preDownload", IsPreDownload);
+					instance9.Info("cant use diff, clear diff and collect miss files.", buffer9);
+					ClearDiffAndCollectDownload(patchInfo, oldDir, resFileDir, bIsBase);
+					continue;
+				}
+				long copySize = CollectSameFiles();
+				if (destFileInfo == null)
+				{
+					foreach (LocalFileInfo value2 in dictionary.Values)
+					{
+						DownloadList.Add(value2);
+					}
+				}
+				else
+				{
+					long num3 = 0L;
+					List<LocalFileInfo> list2 = new List<LocalFileInfo>();
+					foreach (LocalFileInfo value3 in dictionary.Values)
+					{
+						if (!value3.IsCompleteFile())
+						{
+							num3 += value3.ExpectSize;
+							list2.Add(value3);
+						}
+					}
+					if (!destFileInfo.IsCompleteFile() && num3 <= patchInfo.DiffFile.Size)
+					{
+						foreach (LocalFileInfo item2 in list2)
+						{
+							DownloadList.Add(item2);
+						}
+						if (!IsPreDownload)
+						{
+							foreach (LocalFileInfo item3 in list)
+							{
+								if (!item3.IsRestartRequiredAfterHotPatchChunk && UBlueprintPathsLibrary.FileExists(item3.FilePath))
+								{
+									UKuroLauncherLibrary.DeleteFile(item3.FilePath);
+								}
+							}
+						}
+					}
+					else
+					{
+						patchParams = new PatchParams(destFileInfo, oldDir, resFileDir, list, dictionary, copySize, patchInfo.NewRefSize);
+						PatchOpParams.Add(patchParams);
+					}
+				}
+			}
+			if (flag2 && !IsPreDownload)
+			{
+				CollectSameFiles();
+			}
+			if (IsPreDownload)
+			{
+				continue;
+			}
+			foreach (string delFile in patchInfo.DelFiles)
+			{
+				string text2 = oldDir + delFile;
+				if (patchParams == null)
+				{
+					ToDelOldFile(delFile, text2);
+				}
+				else if (!ChunkTool.IsRestartRequiredAfterHotPatchChunk(text2) && (text2.EndsWith(EResFile.PAK.ToEnumString()) || text2.EndsWith(EResFile.SIG.ToEnumString())))
+				{
+					patchParams.OldDelete[delFile] = new LocalFileInfo(delFile, text2, 0L);
+				}
+			}
+			long CollectSameFiles()
+			{
+				long num4 = 0L;
+				if (IsPreDownload)
+				{
+					return num4;
+				}
+				foreach (IdenticalPair sameFile2 in patchInfo.SameFiles)
+				{
+					LocalFileInfo fileInfoFromNewPakPairs4 = GetFileInfoFromNewPakPairs(bIsBase ? "Base" : latestVersion, sameFile2.DestFile);
+					if (fileInfoFromNewPakPairs4 != null)
+					{
+						string text3 = oldDir + sameFile2.SrcFile;
+						RecordSameFileSource(fileInfoFromNewPakPairs4.FilePath, text3);
+						LocalFileInfo localFileInfo3 = new LocalFileInfo(sameFile2.SrcFile, text3, fileInfoFromNewPakPairs4.ExpectSize);
+						if (fileInfoFromNewPakPairs4.IsCompleteFile())
+						{
+							localFileInfo3.DeleteAll();
+						}
+						else if (localFileInfo3.IsCompleteFile())
+						{
+							MoveOpParams.Add(new MoveParams(localFileInfo3, fileInfoFromNewPakPairs4));
+							if (ChunkTool.IsRestartRequiredAfterHotPatchChunk(text3))
+							{
+								num4 += fileInfoFromNewPakPairs4.ExpectSize;
+							}
+						}
+						else
+						{
+							localFileInfo3.DeleteAll();
+							fileInfoFromNewPakPairs4.DeleteSelf();
+							DownloadList.Add(fileInfoFromNewPakPairs4);
+						}
+					}
+				}
+				return num4;
+			}
+		}
+	}
+
+	private void AnalyzePatchLegacy(Dictionary<string, List<PatchInfo>> remotePatchMap, string oldVersion, string latestVersion, bool bIsBase, bool bForceDownload = false, bool bRevert = false)
+	{
+		bool flag = oldVersion == latestVersion;
+		LauncherLog instance = LauncherLog.Instance;
+		_003C_003Ey__InlineArray7<(string, object)> buffer = default;
+		buffer[0] = ("bIsBase", bIsBase);
+		buffer[1] = ("oldVersion", oldVersion);
+		buffer[2] = ("latestVersion", latestVersion);
+		buffer[3] = ("isSameVer", flag);
+		buffer[4] = ("bForceDownload", bForceDownload);
+		buffer[5] = ("bIsPreDownload", IsPreDownload);
+		buffer[6] = ("map", remotePatchMap);
+		instance.Info("begin legacy analyze and print the info", buffer);
 		if (flag)
 		{
 			LauncherLog instance2 = LauncherLog.Instance;
@@ -1780,13 +3605,9 @@ public class ResPackageInfo : IStaticVariableResetter
 				}
 			}
 			long num2 = 0L;
+			PatchParams patchParams = null;
 			if (!IsPreDownload)
 			{
-				foreach (string delFile in item2.DelFiles)
-				{
-					string filePath2 = resFileDir2 + delFile;
-					ToDelOldFile(delFile, filePath2);
-				}
 				foreach (IdenticalPair sameFile in item2.SameFiles)
 				{
 					LocalFileInfo fileInfoFromNewPakPairs3 = GetFileInfoFromNewPakPairs(bIsBase ? "Base" : latestVersion, sameFile.DestFile);
@@ -1795,6 +3616,7 @@ public class ResPackageInfo : IStaticVariableResetter
 						continue;
 					}
 					string text = resFileDir2 + sameFile.SrcFile;
+					RecordSameFileSource(fileInfoFromNewPakPairs3.FilePath, text);
 					LocalFileInfo localFileInfo2 = new LocalFileInfo(sameFile.SrcFile, text, fileInfoFromNewPakPairs3.ExpectSize);
 					if (fileInfoFromNewPakPairs3.IsCompleteFile())
 					{
@@ -1837,27 +3659,45 @@ public class ResPackageInfo : IStaticVariableResetter
 					{
 						DownloadList.Add(item3);
 					}
-					if (IsPreDownload)
+					if (!IsPreDownload)
 					{
-						continue;
-					}
-					foreach (LocalFileInfo item4 in list)
-					{
-						if (!item4.IsRestartRequiredAfterHotPatchChunk && UBlueprintPathsLibrary.FileExists(item4.FilePath))
+						foreach (LocalFileInfo item4 in list)
 						{
-							UKuroLauncherLibrary.DeleteFile(item4.FilePath);
+							if (!item4.IsRestartRequiredAfterHotPatchChunk && UBlueprintPathsLibrary.FileExists(item4.FilePath))
+							{
+								UKuroLauncherLibrary.DeleteFile(item4.FilePath);
+							}
 						}
 					}
 				}
 				else
 				{
-					PatchOpParams.Add(new PatchParams(destFileInfo, resFileDir2, resFileDir, list, dictionary, num2, item2.NewRefSize));
+					patchParams = new PatchParams(destFileInfo, resFileDir2, resFileDir, list, dictionary, num2, item2.NewRefSize);
+					PatchOpParams.Add(patchParams);
 				}
+			}
+			else
+			{
+				foreach (LocalFileInfo value3 in dictionary.Values)
+				{
+					DownloadList.Add(value3);
+				}
+			}
+			if (IsPreDownload)
+			{
 				continue;
 			}
-			foreach (LocalFileInfo value3 in dictionary.Values)
+			foreach (string delFile in item2.DelFiles)
 			{
-				DownloadList.Add(value3);
+				string text2 = resFileDir2 + delFile;
+				if (patchParams == null)
+				{
+					ToDelOldFile(delFile, text2);
+				}
+				else if (!ChunkTool.IsRestartRequiredAfterHotPatchChunk(text2) && (text2.EndsWith(EResFile.PAK.ToEnumString()) || text2.EndsWith(EResFile.SIG.ToEnumString())))
+				{
+					patchParams.OldDelete[delFile] = new LocalFileInfo(delFile, text2, 0L);
+				}
 			}
 		}
 	}

@@ -303,7 +303,7 @@ internal class AirCurrentInstance : IAreaFunctionInstance
 		EntityHandle sceneBulletOwner = BulletController.Instance.GetSceneBulletOwner();
 		if (sceneBulletOwner == null || !sceneBulletOwner.Valid || sceneBulletOwner.Entity == null)
 		{
-			Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "[AirCurrent] SceneBulletOwner 不可用,本次跳过", new ReadOnlySpan<(string, object)>(("functionId", (object)FunctionId)));
+			Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AirCurrent] SceneBulletOwner 不可用,本次跳过", new ReadOnlySpan<(string, object)>(("functionId", (object)FunctionId)));
 			return;
 		}
 		BaseActorComponent component = entity.GetComponent<BaseActorComponent>();
@@ -332,7 +332,7 @@ internal class AirCurrentInstance : IAreaFunctionInstance
 		BulletEntity bulletEntity = BulletController.Instance.CreateBulletCustomTarget((Entity?)(object)sceneBulletOwner.Entity, character.BulletId.ToString(), BulletSpawnTrans.ToUeTransform(), bulletCreateParams);
 		if (bulletEntity == null)
 		{
-			Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "[AirCurrent] 风场子弹创建失败", new ReadOnlySpan<(string, object)>(("bulletId", (object)character.BulletId)));
+			Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AirCurrent] 风场子弹创建失败", new ReadOnlySpan<(string, object)>(("bulletId", (object)character.BulletId)));
 			return;
 		}
 		WindBulletId = ((ObjectBase)bulletEntity).Id;
@@ -355,7 +355,7 @@ internal class AirCurrentInstance : IAreaFunctionInstance
 			buffer[0] = ("bulletEntityId", ((ObjectBase)bulletEntity).Id);
 			buffer[1] = ("hasBulletActor", val2 != null && ((UnrealObject)val2).IsValid());
 			buffer[2] = ("hasPlayerActor", component.Owner != null);
-			instance.Warn((ELogModule)134, (ELogAuthor)101, "[AirCurrent] EnsureWindBullet AttachActor 跳过(bulletActor 或 playerActor 无效)", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)137, (ELogAuthor)101, "[AirCurrent] EnsureWindBullet AttachActor 跳过(bulletActor 或 playerActor 无效)", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -469,7 +469,7 @@ internal class AirCurrentInstance : IAreaFunctionInstance
 		UnOpenedAreaPullbackRequest val = UnOpenedAreaPullbackRequest.Create();
 		val.Reason = (TeleportReason)25;
 		val.TransferEffectId = Config.FallTeleportTransitionConfigId;
-		Net.Instance.Call((ERequestMessageId)17532, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29247, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -484,11 +484,11 @@ internal class AirCurrentInstance : IAreaFunctionInstance
 			Nullable val3 = (((int)val2 != 0) ? new Nullable(val2.ErrorCode) : ((Nullable)null));
 			if (!val3.HasValue)
 			{
-				Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "[AirCurrent] RequestTeleport 回包为空", new ReadOnlySpan<(string, object)>(("functionId", (object)FunctionId)));
+				Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AirCurrent] RequestTeleport 回包为空", new ReadOnlySpan<(string, object)>(("functionId", (object)FunctionId)));
 			}
 			else if ((int)val3.GetValueOrDefault() != 300196 && val3 != (Nullable)0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Value, (EResponseMessageId)23277);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Value, (EResponseMessageId)24386);
 			}
 		}), 0);
 	}
@@ -497,7 +497,7 @@ internal class AirCurrentInstance : IAreaFunctionInstance
 	{
 		if (WindBulletId != 0 || MotorWindFieldStarted)
 		{
-			Log.Instance.Info((ELogModule)134, (ELogAuthor)101, "[AirCurrent] LeaveInWind", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+			Log.Instance.Info((ELogModule)137, (ELogAuthor)101, "[AirCurrent] LeaveInWind", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 		}
 		DestroyWindBullet();
 		RemoveMotorWindField();

@@ -25,12 +25,12 @@ public class TutorialController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25322, (Action<IMessage, CallbackStatus>)OnTutorialUnlockedIdsNotify);
+		Net.Instance.Register((ENotifyMessageId)18252, (Action<IMessage, CallbackStatus>)OnTutorialUnlockedIdsNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25322);
+		Net.Instance.UnRegister((ENotifyMessageId)18252);
 	}
 
 	public void OpenExclusiveTutorial(EExclusiveTutorialType type)
@@ -55,7 +55,7 @@ public class TutorialController : UiControllerBase
 	{
 		TutorialModel.Instance.InitDefaultUnlockTutorials();
 		TutorialInfoRequest val = TutorialInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15006, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23765, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -110,7 +110,7 @@ public class TutorialController : UiControllerBase
 	{
 		TutorialUnlockRequest val = TutorialUnlockRequest.Create();
 		val.Id = tutorialId;
-		Net.Instance.Call((ERequestMessageId)21852, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29752, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -155,7 +155,7 @@ public class TutorialController : UiControllerBase
 		}
 		TutorialReceiveRequest val = TutorialReceiveRequest.Create();
 		val.Id = tutorialId;
-		Net.Instance.Call((ERequestMessageId)27270, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19441, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -264,7 +264,7 @@ public class TutorialController : UiControllerBase
 		}
 		if (num4 != num5)
 		{
-			Log.Instance.Error((ELogModule)161, (ELogAuthor)75, "复制图文引导和源图文引导内容不一致", new ReadOnlySpan<(string, object)>(("Id", (object)tutorialId)));
+			Log.Instance.Error((ELogModule)164, (ELogAuthor)75, "复制图文引导和源图文引导内容不一致", new ReadOnlySpan<(string, object)>(("Id", (object)tutorialId)));
 			finishCallback?.Invoke(obj: false);
 			return;
 		}
@@ -306,7 +306,7 @@ public class TutorialController : UiControllerBase
 			}
 			if (num9 != num10)
 			{
-				Log.Instance.Error((ELogModule)161, (ELogAuthor)75, "复制图文引导和源图文引导内容不一致", new ReadOnlySpan<(string, object)>(("Id", (object)tutorialId)));
+				Log.Instance.Error((ELogModule)164, (ELogAuthor)75, "复制图文引导和源图文引导内容不一致", new ReadOnlySpan<(string, object)>(("Id", (object)tutorialId)));
 				finishCallback?.Invoke(obj: false);
 				return;
 			}
@@ -329,7 +329,7 @@ public class TutorialController : UiControllerBase
 		IL_02a0:
 		TutorialUnlockRequest val2 = TutorialUnlockRequest.Create();
 		val2.Id = num2;
-		Net.Instance.Call((ERequestMessageId)21852, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29752, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

@@ -12,19 +12,19 @@ public sealed class MapMarkRequest : IMessage<MapMarkRequest>, IMessage, IEquata
 	public enum ParamsOneofCase
 	{
 		None = 0,
-		TemporaryTeleportParam = 3,
-		TreasureBoxParam = 4
+		TemporaryTeleportParam = 14,
+		TreasureBoxParam = 15
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkPointRequestInfoFieldNumber = 12;
+	public const int MarkPointRequestInfoFieldNumber = 6;
 
 	private MarkPointRequestInfo markPointRequestInfo_;
 
-	public const int TemporaryTeleportParamFieldNumber = 3;
+	public const int TemporaryTeleportParamFieldNumber = 14;
 
-	public const int TreasureBoxParamFieldNumber = 4;
+	public const int TreasureBoxParamFieldNumber = 15;
 
 	private object params_;
 
@@ -219,20 +219,20 @@ public sealed class MapMarkRequest : IMessage<MapMarkRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (markPointRequestInfo_ != null)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteMessage((IMessage)(object)MarkPointRequestInfo);
+		}
 		if (paramsCase_ == ParamsOneofCase.TemporaryTeleportParam)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)TemporaryTeleportParam);
 		}
 		if (paramsCase_ == ParamsOneofCase.TreasureBoxParam)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)TreasureBoxParam);
-		}
-		if (markPointRequestInfo_ != null)
-		{
-			output.WriteRawTag((byte)98);
-			output.WriteMessage((IMessage)(object)MarkPointRequestInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -319,7 +319,14 @@ public sealed class MapMarkRequest : IMessage<MapMarkRequest>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 50u:
+				if (markPointRequestInfo_ == null)
+				{
+					MarkPointRequestInfo = new MarkPointRequestInfo();
+				}
+				input.ReadMessage((IMessage)(object)MarkPointRequestInfo);
+				break;
+			case 114u:
 			{
 				TemporaryTeleportParam temporaryTeleportParam = new TemporaryTeleportParam();
 				if (paramsCase_ == ParamsOneofCase.TemporaryTeleportParam)
@@ -330,7 +337,7 @@ public sealed class MapMarkRequest : IMessage<MapMarkRequest>, IMessage, IEquata
 				TemporaryTeleportParam = temporaryTeleportParam;
 				break;
 			}
-			case 34u:
+			case 122u:
 			{
 				TreasureBoxParam treasureBoxParam = new TreasureBoxParam();
 				if (paramsCase_ == ParamsOneofCase.TreasureBoxParam)
@@ -341,13 +348,6 @@ public sealed class MapMarkRequest : IMessage<MapMarkRequest>, IMessage, IEquata
 				TreasureBoxParam = treasureBoxParam;
 				break;
 			}
-			case 98u:
-				if (markPointRequestInfo_ == null)
-				{
-					MarkPointRequestInfo = new MarkPointRequestInfo();
-				}
-				input.ReadMessage((IMessage)(object)MarkPointRequestInfo);
-				break;
 			}
 		}
 	}

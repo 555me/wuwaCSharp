@@ -17,41 +17,41 @@ public sealed class SurvivorsInstGlobalDataNotify : IMessage<SurvivorsInstGlobal
 
 	private int forceIncId_;
 
-	public const int SurvivorsOpDatasFieldNumber = 6;
+	public const int SurvivorsOpDatasFieldNumber = 12;
 
-	private static readonly FieldCodec<SurvivorsOpData> _repeated_survivorsOpDatas_codec = FieldCodec.ForMessage<SurvivorsOpData>(50u, SurvivorsOpData.Parser);
+	private static readonly FieldCodec<SurvivorsOpData> _repeated_survivorsOpDatas_codec = FieldCodec.ForMessage<SurvivorsOpData>(98u, SurvivorsOpData.Parser);
 
 	private readonly RepeatedField<SurvivorsOpData> survivorsOpDatas_ = new RepeatedField<SurvivorsOpData>();
 
-	public const int SurvivorsGainDatasFieldNumber = 8;
+	public const int SurvivorsGainDatasFieldNumber = 1;
 
-	private static readonly FieldCodec<SurvivorsGainData> _repeated_survivorsGainDatas_codec = FieldCodec.ForMessage<SurvivorsGainData>(66u, SurvivorsGainData.Parser);
+	private static readonly FieldCodec<SurvivorsGainData> _repeated_survivorsGainDatas_codec = FieldCodec.ForMessage<SurvivorsGainData>(10u, SurvivorsGainData.Parser);
 
 	private readonly RepeatedField<SurvivorsGainData> survivorsGainDatas_ = new RepeatedField<SurvivorsGainData>();
 
-	public const int GlobalParamsFieldNumber = 12;
+	public const int GlobalParamsFieldNumber = 8;
 
-	private static readonly Codec<int, int> _map_globalParams_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
+	private static readonly Codec<int, int> _map_globalParams_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 66u);
 
 	private readonly MapField<int, int> globalParams_ = new MapField<int, int>();
 
-	public const int LevelIdFieldNumber = 7;
+	public const int LevelIdFieldNumber = 5;
 
 	private int levelId_;
 
-	public const int WeaponMaxCountFieldNumber = 3;
+	public const int WeaponMaxCountFieldNumber = 7;
 
 	private int weaponMaxCount_;
 
-	public const int UnlockWeaponWaveFieldNumber = 10;
+	public const int UnlockWeaponWaveFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_unlockWeaponWave_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_unlockWeaponWave_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> unlockWeaponWave_ = new RepeatedField<int>();
 
-	public const int ComboParamInfosFieldNumber = 11;
+	public const int ComboParamInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<ComboParamInfo> _repeated_comboParamInfos_codec = FieldCodec.ForMessage<ComboParamInfo>(90u, ComboParamInfo.Parser);
+	private static readonly FieldCodec<ComboParamInfo> _repeated_comboParamInfos_codec = FieldCodec.ForMessage<ComboParamInfo>(50u, ComboParamInfo.Parser);
 
 	private readonly RepeatedField<ComboParamInfo> comboParamInfos_ = new RepeatedField<ComboParamInfo>();
 
@@ -260,26 +260,26 @@ public sealed class SurvivorsInstGlobalDataNotify : IMessage<SurvivorsInstGlobal
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		survivorsGainDatas_.WriteTo(ref output, _repeated_survivorsGainDatas_codec);
 		if (ForceIncId != 0)
 		{
 			output.WriteRawTag((byte)16);
 			output.WriteInt32(ForceIncId);
 		}
-		if (WeaponMaxCount != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(WeaponMaxCount);
-		}
-		survivorsOpDatas_.WriteTo(ref output, _repeated_survivorsOpDatas_codec);
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(LevelId);
 		}
-		survivorsGainDatas_.WriteTo(ref output, _repeated_survivorsGainDatas_codec);
-		unlockWeaponWave_.WriteTo(ref output, _repeated_unlockWeaponWave_codec);
 		comboParamInfos_.WriteTo(ref output, _repeated_comboParamInfos_codec);
+		if (WeaponMaxCount != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(WeaponMaxCount);
+		}
 		globalParams_.WriteTo(ref output, _map_globalParams_codec);
+		survivorsOpDatas_.WriteTo(ref output, _repeated_survivorsOpDatas_codec);
+		unlockWeaponWave_.WriteTo(ref output, _repeated_unlockWeaponWave_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -361,30 +361,30 @@ public sealed class SurvivorsInstGlobalDataNotify : IMessage<SurvivorsInstGlobal
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 10u:
+				survivorsGainDatas_.AddEntriesFrom(ref input, _repeated_survivorsGainDatas_codec);
+				break;
 			case 16u:
 				ForceIncId = input.ReadInt32();
 				break;
-			case 24u:
-				WeaponMaxCount = input.ReadInt32();
-				break;
-			case 50u:
-				survivorsOpDatas_.AddEntriesFrom(ref input, _repeated_survivorsOpDatas_codec);
-				break;
-			case 56u:
+			case 40u:
 				LevelId = input.ReadInt32();
 				break;
-			case 66u:
-				survivorsGainDatas_.AddEntriesFrom(ref input, _repeated_survivorsGainDatas_codec);
-				break;
-			case 80u:
-			case 82u:
-				unlockWeaponWave_.AddEntriesFrom(ref input, _repeated_unlockWeaponWave_codec);
-				break;
-			case 90u:
+			case 50u:
 				comboParamInfos_.AddEntriesFrom(ref input, _repeated_comboParamInfos_codec);
 				break;
-			case 98u:
+			case 56u:
+				WeaponMaxCount = input.ReadInt32();
+				break;
+			case 66u:
 				globalParams_.AddEntriesFrom(ref input, _map_globalParams_codec);
+				break;
+			case 98u:
+				survivorsOpDatas_.AddEntriesFrom(ref input, _repeated_survivorsOpDatas_codec);
+				break;
+			case 112u:
+			case 114u:
+				unlockWeaponWave_.AddEntriesFrom(ref input, _repeated_unlockWeaponWave_codec);
 				break;
 			}
 		}

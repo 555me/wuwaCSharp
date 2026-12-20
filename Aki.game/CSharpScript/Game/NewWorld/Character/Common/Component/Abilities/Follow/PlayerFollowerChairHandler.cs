@@ -254,7 +254,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		{
 			return true;
 		}
-		Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] " + text + ", 禁止召唤椅子", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] " + text + ", 禁止召唤椅子", default(ReadOnlySpan<(string, object)>));
 		ScrollingTipsController.Instance.ShowTipsByTextId("Flying_Tip_002");
 		return false;
 	}
@@ -428,7 +428,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 				item2 = val3.GetName();
 			}
 			reference2 = ("CurrentOccupantActorClass", item2);
-			instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.SetChairSpaceOccupied] 椅子空间占用状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.SetChairSpaceOccupied] 椅子空间占用状态", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -448,7 +448,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		ULevelSequence val = GetChairConfig(chairEntity)?.OccupiedSequence;
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子占用表现 Sequence 不可用", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子占用表现 Sequence 不可用", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
 			return;
 		}
 		if (!OccupiedSequenceKeepStateApplied)
@@ -459,7 +459,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		AActor val2 = chairEntity.GetComponent<SceneItemActorComponent>()?.GetInteractionMainActor();
 		if (val2 == null || !((UnrealObject)val2).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子占用表现 Sequence 目标预制体 Actor 不可用", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子占用表现 Sequence 目标预制体 Actor 不可用", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
 			return;
 		}
 		bool flag = ChairOccupiedSequenceActor == null || !ChairOccupiedSequenceActor.IsDirectorValid() || ChairOccupiedSequenceTargetActor != val2;
@@ -490,7 +490,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			if (val5 == null || !((UnrealObject)val5).IsValid())
 			{
 				ClearChairOccupiedSequence();
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子占用表现 Sequence 初始化失败, 场景交互子系统不可用", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子占用表现 Sequence 初始化失败, 场景交互子系统不可用", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
 				return;
 			}
 			if (val4.IsPlaying())
@@ -513,7 +513,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 				buffer[3] = ("ResolvedBindingCount", occupiedSequenceResolvedBindings);
 				buffer[4] = ("TotalBindingCount", num);
 				buffer[5] = ("Bindings", bindingDetails2);
-				instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子占用表现 Sequence 播放前绑定未完整解析", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子占用表现 Sequence 播放前绑定未完整解析", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		if (val4.IsPlaying())
@@ -585,7 +585,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 				UpdateMethod = (EUpdatePositionMethod)1
 			});
 			val.StopAtCurrentTime();
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子状态切换, 占用半透渐变已推进至终态并停止", new ReadOnlySpan<(string, object)>(("Occupied", (object)ChairSpaceOccupied)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子状态切换, 占用半透渐变已推进至终态并停止", new ReadOnlySpan<(string, object)>(("Occupied", (object)ChairSpaceOccupied)));
 		}
 	}
 
@@ -923,7 +923,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("CreatureDataId", ChairCreatureDataId);
 		buffer[1] = ("RemoveType", removeType);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子实体被直接移除, 清理坐下与召唤状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子实体被直接移除, 清理坐下与召唤状态", (ReadOnlySpan<(string, object)>)buffer);
 		if (IsLocalOwner())
 		{
 			if (IsChairShown)
@@ -1013,29 +1013,29 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		}
 		if (ChairCreatureDataId <= 0)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子实体尚未就绪, 无法召唤", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子实体尚未就绪, 无法召唤", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		WorldEntity worldEntity = CreatureModel.Instance?.GetEntity(ChairCreatureDataId)?.Entity;
 		if (worldEntity == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤时找不到椅子实体", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)ChairCreatureDataId)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤时找不到椅子实体", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)ChairCreatureDataId)));
 			return;
 		}
 		ChairFollowerConfig chairConfig = GetChairConfig((Entity)(object)worldEntity);
 		if (chairConfig == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子实体缺少配置组件或类型非椅子, 无法召唤", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子实体缺少配置组件或类型非椅子, 无法召唤", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!chairConfig.IsLoaded)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子配置尚未加载完成, 跳过本次召唤", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子配置尚未加载完成, 跳过本次召唤", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (IsBlockedByExistingChair((Entity)(object)worldEntity, chairConfig))
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 范围内已存在椅子, 本次召唤直接失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 范围内已存在椅子, 本次召唤直接失败", default(ReadOnlySpan<(string, object)>));
 			ScrollingTipsController.Instance.ShowTipsByTextId("Flying_Tip_002");
 			return;
 		}
@@ -1044,7 +1044,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		{
 			if (IsChairShown)
 			{
-				Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子已召唤, 先立刻隐藏再重新召唤", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子已召唤, 先立刻隐藏再重新召唤", default(ReadOnlySpan<(string, object)>));
 				HideChair("PlayerFollowerChairHandler.ReSummonHide");
 			}
 			InvalidateSummonTransaction();
@@ -1056,7 +1056,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			CharacterActorComponent characterActorComponent = ((worldEntity2 != null) ? ((Entity)worldEntity2).GetComponent<CharacterActorComponent>() : null);
 			if (worldEntity2 == null || characterActorComponent == null)
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 缺少玩家组件, 无法召唤自动坐下", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 缺少玩家组件, 无法召唤自动坐下", default(ReadOnlySpan<(string, object)>));
 				ScrollingTipsController.Instance.ShowTipsByTextId("Flying_Tip_002");
 				return;
 			}
@@ -1117,7 +1117,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		bool flag = pendingChairEntity != null && ((ObjectBase)pendingChairEntity).Valid && IsMySummonedChair(pendingChairEntity);
 		if (pendingSitDownPlayerEntity == null || !((ObjectBase)pendingSitDownPlayerEntity).Valid || pendingChairEntity == null || !((ObjectBase)pendingChairEntity).Valid || !flag)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤技能结束时玩家或椅子实体已失效或椅子已不归当前事务, 放弃坐下并回滚", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤技能结束时玩家或椅子实体已失效或椅子已不归当前事务, 放弃坐下并回滚", default(ReadOnlySpan<(string, object)>));
 			if ((pendingChairEntity != null && ((ObjectBase)pendingChairEntity).Valid) & flag)
 			{
 				RollbackSummon(pendingChairEntity);
@@ -1131,7 +1131,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			Nullable val = pendingSitDownPlayerEntity.GetComponent<CharacterSkillComponent>()?.GetSkill(210062)?.EndSkillInfo?.Reason;
 			if (val.HasValue && val != (Nullable)0)
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤技能被打断, 放弃坐下并回滚重显角色", new ReadOnlySpan<(string, object)>(("EndReason", (object)val)));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤技能被打断, 放弃坐下并回滚重显角色", new ReadOnlySpan<(string, object)>(("EndReason", (object)val)));
 				RollbackSummon(pendingChairEntity);
 			}
 			else
@@ -1154,7 +1154,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		BaseTagComponent component3 = playerEntity.GetComponent<BaseTagComponent>();
 		if (component == null || component2 == null || component3 == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤技能结束后缺少玩家组件, 无法发起坐下, 回滚重显角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤技能结束后缺少玩家组件, 无法发起坐下, 回滚重显角色", default(ReadOnlySpan<(string, object)>));
 			RollbackSummon(chairEntity);
 			ScrollingTipsController.Instance.ShowTipsByTextId("Flying_Tip_002");
 			return;
@@ -1165,10 +1165,10 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		buffer[0] = ("ChairId", ((ObjectBase)chairEntity).Id);
 		buffer[1] = ("ChairActive", chairEntity.Active);
 		buffer[2] = ("SitSuccess", flag);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill] 召唤技能结束, 发起自动坐下", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill] 召唤技能结束, 发起自动坐下", (ReadOnlySpan<(string, object)>)buffer);
 		if (!flag)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 自动坐下发起失败, 回滚重显角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 自动坐下发起失败, 回滚重显角色", default(ReadOnlySpan<(string, object)>));
 			RollbackSummon(chairEntity);
 			ScrollingTipsController.Instance.ShowTipsByTextId("Flying_Tip_002");
 			return;
@@ -1187,7 +1187,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("ChairId", ((ObjectBase)chairEntity).Id);
 		buffer2[1] = ("TimeoutMs", 3000);
-		instance2.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill] 已注册坐下.持续 tag 监听, 等待服务器下发", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.EnterSitDownAfterSummonSkill] 已注册坐下.持续 tag 监听, 等待服务器下发", (ReadOnlySpan<(string, object)>)buffer2);
 		ITagTask sitDownCompleteTagTask = null;
 		sitDownCompleteTagTask = component3.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["角色.BaseRole.状态通用标识.动作.坐下.持续"], (int tagId, bool tagExist) =>
 		{
@@ -1195,7 +1195,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("tagId", tagId);
 			buffer3[1] = ("tagExist", tagExist);
-			instance3.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 坐下.持续 tag 变更回调", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 坐下.持续 tag 变更回调", (ReadOnlySpan<(string, object)>)buffer3);
 			if (transactionVersion == SummonTransactionVersion && SitDownCompleteTagTask == sitDownCompleteTagTask && tagExist && IsValidSitDownCompletion(chairEntity, playerEntity))
 			{
 				OnSitDownComplete(chairEntity, playerEntity, transactionVersion, sitDownCompleteTagTask);
@@ -1211,7 +1211,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			}
 			if (transactionVersion == SummonTransactionVersion && ((ObjectBase)chairEntity).Valid && IsMySummonedChair(chairEntity))
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 坐下完成超时, 回滚重显角色", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 坐下完成超时, 回滚重显角色", default(ReadOnlySpan<(string, object)>));
 				ClearSitDownWaiters();
 				RollbackSummon(chairEntity);
 			}
@@ -1241,7 +1241,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ChairId", ((ObjectBase)chairEntity).Id);
 			buffer[1] = ("ChairValid", ((ObjectBase)chairEntity).Valid);
-			instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.OnSitDownComplete] 坐下落位完成, 落位收尾", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.OnSitDownComplete] 坐下落位完成, 落位收尾", (ReadOnlySpan<(string, object)>)buffer);
 			ClearSitDownWaiters();
 			playerEntity.GetComponent<CharacterActionComponent>()?.ReleaseSummonSitDownLock("PlayerFollowerChairHandler.OnSitDownComplete");
 			StartListenSitDownLeave(chairEntity, playerEntity, transactionVersion);
@@ -1268,7 +1268,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			buffer[0] = ("TagId", tagId);
 			buffer[1] = ("TagExist", tagExist);
 			buffer[2] = ("ChairValid", ((ObjectBase)chairEntity).Valid);
-			instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.StartListenSitDownLeave] 坐下.持续 tag 回调", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.StartListenSitDownLeave] 坐下.持续 tag 回调", (ReadOnlySpan<(string, object)>)buffer);
 			bool flag = transactionVersion != SummonTransactionVersion;
 			bool flag2 = SitDownLeaveTagTask != sitDownLeaveTagTask;
 			bool flag3 = actionComp.Chair != chairEntity;
@@ -1326,7 +1326,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a6: Expected Obj, but got Unknown
 		ResetChairOccupiedSequence();
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.ShowChair] 显示椅子", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.ShowChair] 显示椅子", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
 		ChangeChairPerformanceState(chairEntity, EChairPerformanceState.Init);
 		CreatureController.Instance.SetEntityEnable(chairEntity, enable: true, "PlayerFollowerChairHandler.SummonChair");
 		IsChairShown = true;
@@ -1347,7 +1347,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
 		BaseActorComponent component = chairEntity.GetComponent<BaseActorComponent>();
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.ChangeChairPerformanceState] 切换椅子表现状态", new ReadOnlySpan<(string, object)>(("ChairState", (object)chairState)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.ChangeChairPerformanceState] 切换椅子表现状态", new ReadOnlySpan<(string, object)>(("ChairState", (object)chairState)));
 		if (!(component is SceneItemActorComponent sceneItemActorComponent))
 		{
 			return;
@@ -1415,7 +1415,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		buffer[0] = ("handle", handle);
 		buffer[1] = ("sceneState", state);
 		buffer[2] = ("realPerformanceState", eChairPerformanceState);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.OnChairStateReached] 椅子状态机到达目标态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.OnChairStateReached] 椅子状态机到达目标态", (ReadOnlySpan<(string, object)>)buffer);
 		if (eChairPerformanceState.HasValue)
 		{
 			RealChairPerformanceState = eChairPerformanceState.Value;
@@ -1474,7 +1474,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 				buffer[1] = ("reached", RealChairPerformanceState);
 				buffer[2] = ("targetPerformanceState", pendingChairConvergeState);
 				buffer[3] = ("retryCount", ChairConvergeRetryCount);
-				instance.Error((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.ExecuteChairConverge] 检测到状态反复切换疑似死循环, 中断本次切换; 请排查椅子状态资产 IsForceSetState / TransitionMap 配置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.ExecuteChairConverge] 检测到状态反复切换疑似死循环, 中断本次切换; 请排查椅子状态资产 IsForceSetState / TransitionMap 配置", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -1561,7 +1561,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		IChairSummonResult chairSummonResult = SummonEvaluator.Evaluate(chairEntity, chairConfig);
 		if (!chairSummonResult.Success)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤选点失败: " + chairSummonResult.FailReason, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 召唤选点失败: " + chairSummonResult.FailReason, default(ReadOnlySpan<(string, object)>));
 			ScrollingTipsController.Instance.ShowTipsByTextId("Flying_Tip_002");
 			return null;
 		}
@@ -1573,7 +1573,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			buffer[0] = ("MinDistanceToOtherChair", (float)Math.Sqrt(chairConfig.MinDistanceToOtherChairSquared));
 			buffer[1] = ("NearbyPlayerId", chairPresentationSnapshot.PlayerId);
 			buffer[2] = ("NearbyChairCreatureDataId", chairPresentationSnapshot.ChairCreatureDataId);
-			instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子召唤距离过近", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 椅子召唤距离过近", (ReadOnlySpan<(string, object)>)buffer);
 			ScrollingTipsController.Instance.ShowTipsByTextId("Flying_Tip_002");
 			return null;
 		}
@@ -1597,7 +1597,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("IsShow", isShow);
 		buffer[1] = ("Reason", reason);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] 上报椅子表现", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] 上报椅子表现", (ReadOnlySpan<(string, object)>)buffer);
 		if (!isShow)
 		{
 			ChairPresentationNet.SendChairPresentationPush(ChairCreatureDataId, isShow: false);
@@ -1674,7 +1674,7 @@ internal class PlayerFollowerChairHandler : PlayerFollowerSwallowHandler, IPlaye
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Follow", follow);
 			buffer[1] = ("Reason", reason);
-			instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler] SetCameraFollowing", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler] SetCameraFollowing", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

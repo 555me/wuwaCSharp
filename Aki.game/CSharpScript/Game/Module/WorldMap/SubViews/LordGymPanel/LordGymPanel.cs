@@ -164,7 +164,7 @@ public class LordGymPanel : WorldMapSecondaryUiLayoutA
 		int num = SelectedMarkItem?.MarkConfigId ?? 0;
 		if (!(MapConfig.Instance?.GetConfigMark(num)).HasValue)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)87, "缺少标记配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)num)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)87, "缺少标记配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)num)));
 			return;
 		}
 		WorldMapSecondaryUiLayoutHelper.UpdateTrackButtonTextWithTrackStyle(LayoutContext);
@@ -496,7 +496,7 @@ public class LordGymPanel : WorldMapSecondaryUiLayoutA
 					Log instance = Log.Instance;
 					value = rewardConfig.Value;
 					(string, object) reference = ("兑换奖励ID", value.Id);
-					instance.Error((ELogModule)101, (ELogAuthor)17, "兑换奖励表配置的掉落ID读取不到掉落奖励", new ReadOnlySpan<(string, object)>(in reference));
+					instance.Error((ELogModule)103, (ELogAuthor)17, "兑换奖励表配置的掉落ID读取不到掉落奖励", new ReadOnlySpan<(string, object)>(in reference));
 				}
 			}
 		}

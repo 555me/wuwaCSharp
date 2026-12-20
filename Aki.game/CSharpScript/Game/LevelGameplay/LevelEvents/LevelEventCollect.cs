@@ -43,7 +43,7 @@ public class LevelEventCollect : LevelEventBase
 		EntityHandle entityHandle = CreatureModel.Instance?.GetEntityById(num.Value);
 		if (entityHandle == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "LevelEventCollect行为执行时找不到实体", new ReadOnlySpan<(string, object)>(("EntityId", (object)num)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "LevelEventCollect行为执行时找不到实体", new ReadOnlySpan<(string, object)>(("EntityId", (object)num)));
 			return;
 		}
 		TriggerContext obj = context as TriggerContext;

@@ -15,62 +15,30 @@ public class FixHookClientLevelEventExecutor
 		ClientEndpoint
 	}
 
-	private static List<ActionInfo>? GetActions(EHookPointStage stage, IHookInteractType? hookInteractConfig = null)
+	private static List<ActionInfo>? GetActions(EHookPointStage stage, IClientHookActionConfig? clientHookActionConfig)
 	{
-		switch (stage)
+		return stage switch
 		{
-		case EHookPointStage.ClientHook:
-		{
-			if (hookInteractConfig == null)
-			{
-				return null;
-			}
-			IClientHookActionConfig clientHookActionConfig3 = hookInteractConfig.ClientHookActionConfig;
-			if (clientHookActionConfig3 == null)
-			{
-				return null;
-			}
-			return clientHookActionConfig3.HookActions;
-		}
-		case EHookPointStage.ClientMidway:
-		{
-			if (hookInteractConfig == null)
-			{
-				return null;
-			}
-			IClientHookActionConfig clientHookActionConfig2 = hookInteractConfig.ClientHookActionConfig;
-			if (clientHookActionConfig2 == null)
-			{
-				return null;
-			}
-			return clientHookActionConfig2.ExitHookActions;
-		}
-		case EHookPointStage.ClientEndpoint:
-		{
-			if (hookInteractConfig == null)
-			{
-				return null;
-			}
-			IClientHookActionConfig clientHookActionConfig = hookInteractConfig.ClientHookActionConfig;
-			if (clientHookActionConfig == null)
-			{
-				return null;
-			}
-			return clientHookActionConfig.FinishActions;
-		}
-		default:
-			return null;
-		}
+			EHookPointStage.ClientHook => (clientHookActionConfig != null) ? clientHookActionConfig.HookActions : null, 
+			EHookPointStage.ClientMidway => (clientHookActionConfig != null) ? clientHookActionConfig.ExitHookActions : null, 
+			EHookPointStage.ClientEndpoint => (clientHookActionConfig != null) ? clientHookActionConfig.FinishActions : null, 
+			_ => null, 
+		};
 	}
 
 	public static void ExecuteHookActions(EHookPointStage stage, GrapplingHookPointComponent grapplingHookPointComponent)
 	{
-		IHookInteractType hookInteractConfig = grapplingHookPointComponent.GetHookInteractConfig();
-		List<ActionInfo> actions = GetActions(stage, hookInteractConfig);
+		int id = ((ObjectBase)((EntityComponent)grapplingHookPointComponent).Entity).Id;
+		IHookInteractType? hookInteractConfig = grapplingHookPointComponent.GetHookInteractConfig();
+		ExecuteHookActions(stage, id, (hookInteractConfig != null) ? hookInteractConfig.ClientHookActionConfig : null);
+	}
+
+	public static void ExecuteHookActions(EHookPointStage stage, int entityId, IClientHookActionConfig? clientHookActionConfig)
+	{
+		List<ActionInfo> actions = GetActions(stage, clientHookActionConfig);
 		if (actions != null && actions.Count != 0)
 		{
-			int id = ((ObjectBase)((EntityComponent)grapplingHookPointComponent).Entity).Id;
-			LevelGeneralController.Instance.ExecuteActionsNew(actions, EntityContext.Create(id));
+			LevelGeneralController.Instance.ExecuteActionsNew(actions, EntityContext.Create(entityId));
 		}
 	}
 }

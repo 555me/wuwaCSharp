@@ -16,7 +16,7 @@ public class FlagChallengeUtils
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("style", style);
 			buffer[1] = ("key", text);
-			instance.Error((ELogModule)330, (ELogAuthor)98, "未定义的资源", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)333, (ELogAuthor)98, "未定义的资源", (ReadOnlySpan<(string, object)>)buffer);
 			return "";
 		}
 		if (!value.TryGetValue(text, out var value2) || string.IsNullOrEmpty(value2))
@@ -25,7 +25,7 @@ public class FlagChallengeUtils
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("style", style);
 			buffer2[1] = ("key", text);
-			instance2.Error((ELogModule)330, (ELogAuthor)98, "未定义的资源", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)333, (ELogAuthor)98, "未定义的资源", (ReadOnlySpan<(string, object)>)buffer2);
 			return "";
 		}
 		return value2;

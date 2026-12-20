@@ -10,5 +10,7 @@ public class PhantomSortMetric
 
 	public int SubPropUsage;
 
-	public List<(int AddType, int PropId)> SubPropConfigs;
+	public List<PhantomSortStruct> SubPropConfigs;
+
+	public int Cost;
 }

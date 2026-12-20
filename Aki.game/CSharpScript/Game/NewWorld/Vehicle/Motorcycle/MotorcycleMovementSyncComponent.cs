@@ -28,7 +28,7 @@ public class MotorcycleMovementSyncComponent : VehicleMovementSyncComponent
 			MotorPositionStatePush val = MotorPositionStatePush.Create();
 			val.PositionState = (int)newState;
 			val.EntityId = MathUtils.Instance.NumberToLong(ActorComp.CreatureData.GetCreatureDataId());
-			Net.Instance.Send((EPushMessageId)28875, (IMessage)(object)val);
+			Net.Instance.Send((EPushMessageId)19243, (IMessage)(object)val);
 		}
 	}
 

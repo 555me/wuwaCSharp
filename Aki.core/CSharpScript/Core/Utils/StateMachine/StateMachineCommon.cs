@@ -11,7 +11,7 @@ public abstract class StateMachineCommon<TObject, TState>
 
 	public TState? FirstState;
 
-	private readonly Dictionary<TState, StateMachineCommon<TObject, TState>> StateMap = new Dictionary<TState, StateMachineCommon<TObject, TState>>();
+	private Dictionary<TState, StateMachineCommon<TObject, TState>>? StateMap;
 
 	private bool HasSubNodeInternal;
 
@@ -119,12 +119,15 @@ public abstract class StateMachineCommon<TObject, TState>
 
 	public void Clear()
 	{
-		foreach (StateMachineCommon<TObject, TState> value in StateMap.Values)
+		if (StateMap != null)
 		{
-			value.Clear();
+			foreach (StateMachineCommon<TObject, TState> value in StateMap.Values)
+			{
+				value.Clear();
+			}
 		}
 		OnClear();
-		StateMap.Clear();
+		StateMap?.Clear();
 		Parent = null;
 		FirstState = default;
 	}
@@ -168,7 +171,7 @@ public abstract class StateMachineCommon<TObject, TState>
 
 	public StateMachineCommon<TObject, TState>? GetState(TState state)
 	{
-		if (StateMap.TryGetValue(state, out StateMachineCommon<TObject, TState> value))
+		if (StateMap != null && StateMap.TryGetValue(state, out StateMachineCommon<TObject, TState> value))
 		{
 			return value;
 		}
@@ -183,6 +186,10 @@ public abstract class StateMachineCommon<TObject, TState>
 			FirstState = state;
 		}
 		StateMachineCommon<TObject, TState> value = ctor(Owner, state, this);
+		if (StateMap == null)
+		{
+			StateMap = new Dictionary<TState, StateMachineCommon<TObject, TState>>();
+		}
 		if (!StateMap.TryAdd(state, value))
 		{
 			Log.Instance.Error((ELogModule)26, (ELogAuthor)14, "状态重复添加", ("state", (object)state));
@@ -195,6 +202,10 @@ public abstract class StateMachineCommon<TObject, TState>
 		if (FirstState == null || EqualityComparer<TState>.Default.Equals(FirstState, default))
 		{
 			FirstState = state;
+		}
+		if (StateMap == null)
+		{
+			StateMap = new Dictionary<TState, StateMachineCommon<TObject, TState>>();
 		}
 		if (!StateMap.TryAdd(state, node))
 		{

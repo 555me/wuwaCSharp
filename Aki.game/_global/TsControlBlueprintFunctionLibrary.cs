@@ -53,6 +53,19 @@ public class TsControlBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnr
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetWorldMoveDirectionCacheWithAiInput_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public FVector2D __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
 	protected ref struct __GetMoveVector_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -149,6 +162,42 @@ public class TsControlBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnr
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	protected ref struct __LoadAiConfigs_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public int aiId;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __SetEntityPossessedByAi_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public FString reason;
+
+		[FieldOffset(24)]
+		public nint __WorldContext;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	protected ref struct __SetEntityPossessedByPlayer_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+	}
+
 	[StaticVariableRuleIgnore]
 	private static FVector2D _tmpVector2D = new FVector2D();
 
@@ -196,7 +245,7 @@ public class TsControlBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnr
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static FVector2D GetWorldMoveDirectionCache(int entityId)
 	{
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		CharacterInputComponent component = EntitySystem.Instance.GetComponent<CharacterInputComponent>(entityId);
 		if (component == null)
@@ -207,6 +256,36 @@ public class TsControlBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnr
 		_tmpVector2D.X = (float)worldMoveDirectionCache.X;
 		_tmpVector2D.Y = (float)worldMoveDirectionCache.Y;
 		return _tmpVector2D;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static FVector2D GetWorldMoveDirectionCacheWithAiInput(int entityId)
+	{
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		CharacterInputComponent component = EntitySystem.Instance.GetComponent<CharacterInputComponent>(entityId);
+		CharacterActorComponent component2 = EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId);
+		if (component == null && component2 == null)
+		{
+			return FVector2D.ZeroVector;
+		}
+		if (component != null && ((EntityComponent)component).Active)
+		{
+			Vector worldMoveDirectionCache = component.GetWorldMoveDirectionCache();
+			_tmpVector2D.X = (float)worldMoveDirectionCache.X;
+			_tmpVector2D.Y = (float)worldMoveDirectionCache.Y;
+			return _tmpVector2D;
+		}
+		if (component2 != null && ((EntityComponent)component2).Active)
+		{
+			Vector inputDirectProxy = component2.InputDirectProxy;
+			_tmpVector2D.X = (float)inputDirectProxy.X;
+			_tmpVector2D.Y = (float)inputDirectProxy.Y;
+			return _tmpVector2D;
+		}
+		return FVector2D.ZeroVector;
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -280,7 +359,7 @@ public class TsControlBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnr
 				item = ((actor != null) ? ((UnrealUObject)actor).GetName() : null);
 			}
 			(string, object) reference = ("Actor", item);
-			instance.Error((ELogModule)84, (ELogAuthor)6, "Bp Input Destroy at Wrong Time.", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)86, (ELogAuthor)6, "Bp Input Destroy at Wrong Time.", new ReadOnlySpan<(string, object)>(in reference));
 		}
 	}
 
@@ -305,6 +384,48 @@ public class TsControlBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnr
 			if (component2 != null && component2.Actor != null)
 			{
 				bpInputComp.OwnerActor = (ABaseCharacter?)(object)component2.Actor;
+			}
+		}
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static void LoadAiConfigs(int entityId, int aiId)
+	{
+		EntitySystem.Instance.GetComponent<CharacterAiComponent>(entityId)?.LoadAiConfigs(aiId);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static void SetEntityPossessedByAi(int entityId, string reason)
+	{
+		EntityHandle entityHandle = CreatureModel.Instance?.GetEntityById(entityId);
+		if (entityHandle != null)
+		{
+			CharacterUtils.SetEntityPossessedByAi(entityHandle, reason);
+		}
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static void SetEntityPossessedByPlayer(int entityId)
+	{
+		CharacterAiComponent component = EntitySystem.Instance.GetComponent<CharacterAiComponent>(entityId);
+		CharacterActorComponent component2 = EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId);
+		CharacterInputComponent component3 = EntitySystem.Instance.GetComponent<CharacterInputComponent>(entityId);
+		CharacterMoveComponent component4 = EntitySystem.Instance.GetComponent<CharacterMoveComponent>(entityId);
+		if (component2 == null || component3 == null || component4 == null)
+		{
+			return;
+		}
+		component?.SetAiEnableByPlayerControl(enable: false);
+		TsCharacterController characterController = Global.CharacterController;
+		TsBaseCharacter actor = component2.Actor;
+		if ((object)((AController)characterController).Pawn != actor)
+		{
+			((UActorComponent)((ACharacter)actor).Mesh).AddTickPrerequisiteActor((AActor)(object)characterController);
+			((AController)characterController).Possess((APawn)(object)actor);
+			component4.StopMove(isStop: false, "SetEntityPossessedByPlayer");
+			if (!((EntityComponent)component3).Active)
+			{
+				component3.SetActive(value: true);
 			}
 		}
 	}
@@ -363,6 +484,13 @@ public class TsControlBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnr
 		Unsafe.Write(&__Params->__Result, GetWorldMoveDirectionCache(__Params->entityId));
 	}
 
+	protected unsafe static void __CPPCALL_GetWorldMoveDirectionCacheWithAiInput_Implementation(__GetWorldMoveDirectionCacheWithAiInput_FunctionParams* __Params)
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		Unsafe.Write(&__Params->__Result, GetWorldMoveDirectionCacheWithAiInput(__Params->entityId));
+	}
+
 	protected unsafe static void __CPPCALL_GetMoveVector_Implementation(__GetMoveVector_FunctionParams* __Params)
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
@@ -403,6 +531,22 @@ public class TsControlBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnr
 	{
 		BP_InputBase_C orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<BP_InputBase_C>(__Params->bpInputComp);
 		SetBpInputComponent(__Params->entityId, orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_LoadAiConfigs_Implementation(__LoadAiConfigs_FunctionParams* __Params)
+	{
+		LoadAiConfigs(__Params->entityId, __Params->aiId);
+	}
+
+	protected unsafe static void __CPPCALL_SetEntityPossessedByAi_Implementation(__SetEntityPossessedByAi_FunctionParams* __Params)
+	{
+		string reason = FString.ToString((void*)(&__Params->reason));
+		SetEntityPossessedByAi(__Params->entityId, reason);
+	}
+
+	protected unsafe static void __CPPCALL_SetEntityPossessedByPlayer_Implementation(__SetEntityPossessedByPlayer_FunctionParams* __Params)
+	{
+		SetEntityPossessedByPlayer(__Params->entityId);
 	}
 
 	static TsControlBlueprintFunctionLibrary()

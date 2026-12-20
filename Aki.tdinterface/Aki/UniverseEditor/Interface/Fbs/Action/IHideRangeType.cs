@@ -21,11 +21,6 @@ public struct IHideRangeType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHideRangeType GetRootAsIHideRangeType(ByteBuffer _bb)
 	{
 		return GetRootAsIHideRangeType(_bb, default);
@@ -47,53 +42,5 @@ public struct IHideRangeType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHideRangeType> CreateIHideRangeType(FlatBufferBuilder builder, EHideType Type = EHideType.WorldMonsterAndMonsterTreasure)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIHideRangeType(builder);
-	}
-
-	public static void StartIHideRangeType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EHideType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IHideRangeType> EndIHideRangeType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHideRangeType>(builder.EndTable());
-	}
-
-	public IHideRangeTypeT UnPack()
-	{
-		IHideRangeTypeT hideRangeTypeT = new IHideRangeTypeT();
-		UnPackTo(hideRangeTypeT);
-		return hideRangeTypeT;
-	}
-
-	public void UnPackTo(IHideRangeTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IHideRangeType> Pack(FlatBufferBuilder builder, IHideRangeTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHideRangeType(builder, _o.Type);
 	}
 }

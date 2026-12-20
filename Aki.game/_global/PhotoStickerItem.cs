@@ -98,7 +98,7 @@ public class PhotoStickerItem : UiPanelBase
 			{
 				if (langData == null || !((UnrealObject)langData).IsValid())
 				{
-					Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "贴纸多语言图片数据加载失败", new ReadOnlySpan<(string, object)>(("路径", (object)path)));
+					Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "贴纸多语言图片数据加载失败", new ReadOnlySpan<(string, object)>(("路径", (object)path)));
 				}
 				else
 				{

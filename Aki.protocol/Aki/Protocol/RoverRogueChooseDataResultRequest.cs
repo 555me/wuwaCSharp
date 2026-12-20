@@ -11,11 +11,11 @@ public sealed class RoverRogueChooseDataResultRequest : IMessage<RoverRogueChoos
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BindIdFieldNumber = 2;
+	public const int BindIdFieldNumber = 11;
 
 	private int bindId_;
 
-	public const int IncIdFieldNumber = 7;
+	public const int IncIdFieldNumber = 4;
 
 	private int incId_;
 
@@ -151,15 +151,15 @@ public sealed class RoverRogueChooseDataResultRequest : IMessage<RoverRogueChoos
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BindId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(BindId);
-		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(IncId);
+		}
+		if (BindId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(BindId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoverRogueChooseDataResultRequest : IMessage<RoverRogueChoos
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				BindId = input.ReadInt32();
-				break;
-			case 56u:
+			case 32u:
 				IncId = input.ReadInt32();
+				break;
+			case 88u:
+				BindId = input.ReadInt32();
 				break;
 			}
 		}

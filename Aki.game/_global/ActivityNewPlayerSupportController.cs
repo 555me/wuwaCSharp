@@ -49,14 +49,14 @@ public class ActivityNewPlayerSupportController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)19012, (Action<IMessage, CallbackStatus>)OnTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)27128, (Action<IMessage, CallbackStatus>)OnTrialRoleUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25803, (Action<IMessage, CallbackStatus>)OnTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26823, (Action<IMessage, CallbackStatus>)OnTrialRoleUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19012);
-		Net.Instance.UnRegister((ENotifyMessageId)27128);
+		Net.Instance.UnRegister((ENotifyMessageId)25803);
+		Net.Instance.UnRegister((ENotifyMessageId)26823);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)
@@ -195,7 +195,7 @@ public class ActivityNewPlayerSupportController : ActivityControllerBase
 		}
 		NewPlayerSupportRewardTaskRequest val = NewPlayerSupportRewardTaskRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)15421, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? __) =>
+		Net.Instance.Call((ERequestMessageId)24366, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? __) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -204,7 +204,7 @@ public class ActivityNewPlayerSupportController : ActivityControllerBase
 			NewPlayerSupportRewardTaskResponse val2 = (NewPlayerSupportRewardTaskResponse)msg;
 			if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 25832);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 20001);
 			}
 			else
 			{
@@ -249,7 +249,7 @@ public class ActivityNewPlayerSupportController : ActivityControllerBase
 	{
 		NewPlayerSupportTrialRoleLvUpRequest val = NewPlayerSupportTrialRoleLvUpRequest.Create();
 		val.TrialRoleId = trialRoleId;
-		Net.Instance.Call((ERequestMessageId)24142, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? __) =>
+		Net.Instance.Call((ERequestMessageId)18334, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? __) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -258,7 +258,7 @@ public class ActivityNewPlayerSupportController : ActivityControllerBase
 			NewPlayerSupportTrialRoleLvUpResponse val2 = (NewPlayerSupportTrialRoleLvUpResponse)msg;
 			if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 22280);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 18247);
 			}
 			else
 			{
@@ -276,7 +276,7 @@ public class ActivityNewPlayerSupportController : ActivityControllerBase
 		}
 		NewPlayerSupportSetCurUseTrialRoleRequest val = NewPlayerSupportSetCurUseTrialRoleRequest.Create();
 		val.TrialRoleId = trialRoleId;
-		Net.Instance.Call((ERequestMessageId)22855, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? __) =>
+		Net.Instance.Call((ERequestMessageId)23414, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? __) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -285,7 +285,7 @@ public class ActivityNewPlayerSupportController : ActivityControllerBase
 			NewPlayerSupportSetCurUseTrialRoleResponse val2 = (NewPlayerSupportSetCurUseTrialRoleResponse)msg;
 			if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 29875);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 20183);
 			}
 			else
 			{
@@ -303,7 +303,7 @@ public class ActivityNewPlayerSupportController : ActivityControllerBase
 		NewPlayerSupportTrialRoleViewModel newPlayerSupportTrialRoleViewModel = new NewPlayerSupportTrialRoleViewModel(ETrialRoleType.NewbieSupportTrial, ConfigCommonParamById.GetStringConfig("NewPlayerSupportTrialRoleIcon"), ConfigCommonParamById.GetStringConfig("NewPlayerSupportTrialRoleTitle"), 465, selectedGroupId);
 		newPlayerSupportTrialRoleViewModel.SetRequestTrialRoleLvUpFunc(RequestTrialRoleLvUp);
 		newPlayerSupportTrialRoleViewModel.SetRequestSetCurUseTrialRoleFunc(RequestSetCurUseTrialRole);
-		Dictionary<int, string> trialRoleUnlockDesc = ActivityNewPlayerSupportConfig.Instance.GetTrialRoleUnlockDesc();
+		Dictionary<int, string> trialRoleUnlockDesc = ActivityNewPlayerSupportConfig.Instance.GetTrialRoleUnlockDesc(ActivityData.Id);
 		newPlayerSupportTrialRoleViewModel.SetTrialRoleGroupUnlockDesc(trialRoleUnlockDesc);
 		ActivityData.SaveTrailRoleEntranceRedDot(value: false);
 		UiManager.Instance.OpenView(EUiViewName.ActivityNewPlayerSupportTrialRoleView, newPlayerSupportTrialRoleViewModel);

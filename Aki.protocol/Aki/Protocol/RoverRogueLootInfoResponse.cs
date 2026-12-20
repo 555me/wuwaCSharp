@@ -13,13 +13,13 @@ public sealed class RoverRogueLootInfoResponse : IMessage<RoverRogueLootInfoResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int LootsFieldNumber = 2;
+	public const int LootsFieldNumber = 6;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_loots_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(18u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_loots_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(50u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> loots_ = new RepeatedField<RoverRogueGainEntry>();
 
@@ -142,12 +142,12 @@ public sealed class RoverRogueLootInfoResponse : IMessage<RoverRogueLootInfoResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		loots_.WriteTo(ref output, _repeated_loots_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
+		loots_.WriteTo(ref output, _repeated_loots_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RoverRogueLootInfoResponse : IMessage<RoverRogueLootInfoResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				loots_.AddEntriesFrom(ref input, _repeated_loots_codec);
-				break;
-			case 56u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 50u:
+				loots_.AddEntriesFrom(ref input, _repeated_loots_codec);
 				break;
 			}
 		}

@@ -22,7 +22,7 @@ public class SolarSchoolDayInProgressState : SolarSchoolInProgressStateBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("dayIndex", timeData.DayIndex);
 		buffer[1] = ("dayType", timeData.GetDayType());
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] DayInProgress 进入", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] DayInProgress 进入", (ReadOnlySpan<(string, object)>)buffer);
 		AdvanceToNextTask();
 	}
 
@@ -105,7 +105,7 @@ public class SolarSchoolDayInProgressState : SolarSchoolInProgressStateBase
 				buffer[0] = ("slot", slot);
 				buffer[1] = ("behaviorId", num);
 				buffer[2] = ("clearedCount", num2);
-				instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 排期行为执行前疲劳超标，转自由行动点并清后续普通排期", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 排期行为执行前疲劳超标，转自由行动点并清后续普通排期", (ReadOnlySpan<(string, object)>)buffer);
 				num = 0;
 				flag2 = true;
 			}
@@ -114,7 +114,7 @@ public class SolarSchoolDayInProgressState : SolarSchoolInProgressStateBase
 			buffer2[0] = ("slot", slot);
 			buffer2[1] = ("scheduledBehaviorId", num);
 			buffer2[2] = ("task", (num != 0) ? "Auto(排期)" : "Free(自由)");
-			instance3.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 建行动点 Task", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 建行动点 Task", (ReadOnlySpan<(string, object)>)buffer2);
 			if (num != 0)
 			{
 				list.AddRange(instance.CreateBehaviorActionSequence(num));
@@ -207,7 +207,7 @@ public class SolarSchoolDayInProgressState : SolarSchoolInProgressStateBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("locationId", locationId);
 			buffer[1] = ("optionId", optionId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前不在自由行动点，无法选选项", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前不在自由行动点，无法选选项", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -223,7 +223,7 @@ public class SolarSchoolDayInProgressState : SolarSchoolInProgressStateBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("optionId", optionId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前不在自由行动点，无法选角色选项", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前不在自由行动点，无法选角色选项", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -235,7 +235,7 @@ public class SolarSchoolDayInProgressState : SolarSchoolInProgressStateBase
 	{
 		if (!(CurrentTask is SolarSchoolFreeActionTask solarSchoolFreeActionTask))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前不在自由行动点，无法选行为", new ReadOnlySpan<(string, object)>(("behaviorId", (object)behaviorId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前不在自由行动点，无法选行为", new ReadOnlySpan<(string, object)>(("behaviorId", (object)behaviorId)));
 		}
 		else
 		{
@@ -251,7 +251,7 @@ public class SolarSchoolDayInProgressState : SolarSchoolInProgressStateBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("locationId", locationId);
 			buffer[1] = ("task", CurrentTask?.GetType().Name ?? "null");
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前不在自由行动点，忽略点地点", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前不在自由行动点，忽略点地点", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -270,7 +270,7 @@ public class SolarSchoolDayInProgressState : SolarSchoolInProgressStateBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前不在可【外出】的停驻点", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前不在可【外出】的停驻点", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		else

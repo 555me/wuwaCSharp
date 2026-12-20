@@ -27,5 +27,7 @@ public enum UiGamePlayType
 	[OriginalName("WriteLetter")]
 	WriteLetter,
 	[OriginalName("InstrumentQte")]
-	InstrumentQte
+	InstrumentQte,
+	[OriginalName("RideFlyingCar")]
+	RideFlyingCar
 }

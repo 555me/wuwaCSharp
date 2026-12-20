@@ -11,7 +11,7 @@ public sealed class RogueTowerTrialReChallengeRequest : IMessage<RogueTowerTrial
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsReChallengeFieldNumber = 9;
+	public const int IsReChallengeFieldNumber = 13;
 
 	private bool isReChallenge_;
 
@@ -126,7 +126,7 @@ public sealed class RogueTowerTrialReChallengeRequest : IMessage<RogueTowerTrial
 	{
 		if (IsReChallenge)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(IsReChallenge);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueTowerTrialReChallengeRequest : IMessage<RogueTowerTrial
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

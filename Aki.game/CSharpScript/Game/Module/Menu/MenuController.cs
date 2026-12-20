@@ -70,7 +70,7 @@ public class MenuController : UiControllerBase
 		buffer[0] = ("bIsConnected", bIsConnected);
 		buffer[1] = ("platformUserId", platformUserId);
 		buffer[2] = ("controllerId", controllerId);
-		instance.Info((ELogModule)248, (ELogAuthor)10, "刷新手柄连接状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)251, (ELogAuthor)10, "刷新手柄连接状态", (ReadOnlySpan<(string, object)>)buffer);
 		RefreshGamepadConnect();
 	}
 
@@ -359,7 +359,7 @@ public class MenuController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("isGamepadAttach", flag);
 			buffer[1] = ("MobileGamepadMode", GameSettingsManager.Instance.GetCurrentValue(EFunction.MobileGamepadMode));
-			instance.Info((ELogModule)248, (ELogAuthor)10, "初始化手柄连接状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)251, (ELogAuthor)10, "初始化手柄连接状态", (ReadOnlySpan<(string, object)>)buffer);
 			if (flag)
 			{
 				EInputControllerType currentDeviceInputController = PlatformModel.Instance.GetCurrentDeviceInputController();
@@ -384,10 +384,10 @@ public class MenuController : UiControllerBase
 		buffer[0] = ("isGamepadAttach", flag);
 		buffer[1] = ("lastState", lastGamepadAttachedState);
 		buffer[2] = ("MobileGamepadMode", GameSettingsManager.Instance.GetCurrentValue(EFunction.MobileGamepadMode));
-		instance.Info((ELogModule)248, (ELogAuthor)10, "刷新手柄连接状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)251, (ELogAuthor)10, "刷新手柄连接状态", (ReadOnlySpan<(string, object)>)buffer);
 		if (!flag & lastGamepadAttachedState)
 		{
-			Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "手柄重置回触屏模式,手柄断联", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "手柄重置回触屏模式,手柄断联", default(ReadOnlySpan<(string, object)>));
 			if (MobileSwitchInputController.Instance.SwitchToTouchByDisconnectGamepad())
 			{
 				PlatformModel.Instance.LastGamepadAttachedState = flag;
@@ -426,14 +426,14 @@ public class MenuController : UiControllerBase
 		int? dataCacheOrCurValue = MenuModel.Instance.GetDataCacheOrCurValue(functionId);
 		if (!dataCacheOrCurValue.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)126, (ELogAuthor)65, "Menu中获取选项值失败，返回缺省值0", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
+			Log.Instance.Warn((ELogModule)129, (ELogAuthor)65, "Menu中获取选项值失败，返回缺省值0", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
 			return 0;
 		}
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("functionId", functionId);
 		buffer[1] = ("result", dataCacheOrCurValue);
-		instance.Info((ELogModule)126, (ELogAuthor)65, "Menu中获取选项值", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)129, (ELogAuthor)65, "Menu中获取选项值", (ReadOnlySpan<(string, object)>)buffer);
 		return dataCacheOrCurValue.Value;
 	}
 
@@ -442,14 +442,14 @@ public class MenuController : UiControllerBase
 		float? dataCacheOrCurValueFloat = MenuModel.Instance.GetDataCacheOrCurValueFloat(functionId);
 		if (!dataCacheOrCurValueFloat.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)126, (ELogAuthor)96, "Menu中获取小数选项值失败，返回缺省值0", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
+			Log.Instance.Warn((ELogModule)129, (ELogAuthor)96, "Menu中获取小数选项值失败，返回缺省值0", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
 			return 0f;
 		}
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("functionId", functionId);
 		buffer[1] = ("result", dataCacheOrCurValueFloat);
-		instance.Info((ELogModule)126, (ELogAuthor)96, "Menu中获取小数选项值", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)129, (ELogAuthor)96, "Menu中获取小数选项值", (ReadOnlySpan<(string, object)>)buffer);
 		return dataCacheOrCurValueFloat.Value;
 	}
 
@@ -480,10 +480,10 @@ public class MenuController : UiControllerBase
 
 	public void ReportSettingMenuLogEvent()
 	{
-		//IL_071a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08f8: Expected I4, but got Unknown
-		Log.Instance.Info((ELogModule)126, (ELogAuthor)65, "上报设置系统埋点数据[Start]", default(ReadOnlySpan<(string, object)>));
+		//IL_071d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08fb: Expected I4, but got Unknown
+		Log.Instance.Info((ELogModule)129, (ELogAuthor)65, "上报设置系统埋点数据[Start]", default(ReadOnlySpan<(string, object)>));
 		SettingMenuLogEvent settingMenuLogEvent = new SettingMenuLogEvent();
 		settingMenuLogEvent.i_image_quality = (MenuModel.Instance.IsImageQualityCustom ? 99 : GetTargetConfig(EFunction.IMAGEQUALITY));
 		settingMenuLogEvent.i_display_mode = GetTargetConfig(EFunction.DISPLAYMODE);
@@ -619,7 +619,7 @@ public class MenuController : UiControllerBase
 		settingMenuLogEvent.game_language = LocalStorage.GetGlobal<int?>(ELocalStorageGlobalKey.TextLanguage) ?? 99999;
 		settingMenuLogEvent.game_voice = LocalStorage.GetGlobal<int?>(ELocalStorageGlobalKey.VoiceLanguage) ?? 99999;
 		settingMenuLogEvent.i_asset_grade = (int)HotFixManager.GetLocalResourceQualityTier();
-		Log.Instance.Info((ELogModule)126, (ELogAuthor)65, "上报设置系统埋点数据[Data Collect Done]", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)129, (ELogAuthor)65, "上报设置系统埋点数据[Data Collect Done]", default(ReadOnlySpan<(string, object)>));
 		LogReportController.Instance.LogReport(settingMenuLogEvent);
 	}
 

@@ -96,7 +96,7 @@ public class FarmGoldController : ActivityControllerBase
 					}
 				}
 				_003C_003E7__wrap1 = default;
-				Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "找不到FarmGold活动", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "找不到FarmGold活动", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				end_IL_000e:;
 			}
@@ -268,14 +268,14 @@ public class FarmGoldController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24429, (Action<IMessage, CallbackStatus>)FarmGoldLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)20566, (Action<IMessage, CallbackStatus>)OnFarmGoldResultNotify);
+		Net.Instance.Register((ENotifyMessageId)22707, (Action<IMessage, CallbackStatus>)FarmGoldLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)27578, (Action<IMessage, CallbackStatus>)OnFarmGoldResultNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24429);
-		Net.Instance.UnRegister((ENotifyMessageId)20566);
+		Net.Instance.UnRegister((ENotifyMessageId)22707);
+		Net.Instance.UnRegister((ENotifyMessageId)27578);
 	}
 
 	private void OnLeaveInstanceDungeonConfirm()
@@ -291,7 +291,7 @@ public class FarmGoldController : ActivityControllerBase
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0006: Expected Obj, but got Unknown
 		FarmGoldResultRequest val = new FarmGoldResultRequest();
-		Net.Instance.Call((ERequestMessageId)20486, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20072, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
@@ -308,7 +308,7 @@ public class FarmGoldController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.InstId = insId;
 		val.Diff = diff;
-		Net.Instance.Call((ERequestMessageId)19651, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21087, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -317,7 +317,7 @@ public class FarmGoldController : ActivityControllerBase
 			FarmGoldLevelDiffResponse val2 = (FarmGoldLevelDiffResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26415);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22343);
 			}
 			(ActivityModel.Instance.GetActivityById(activityId) as FarmGoldData)?.SetInsDifficult(insId, diff);
 			EventSystem.Instance.Emit(EEventName.OnRefreshInstancedRecommendLevel);
@@ -354,7 +354,7 @@ public class FarmGoldController : ActivityControllerBase
 		FarmGoldPointRepeatedRequest val = FarmGoldPointRepeatedRequest.Create();
 		val.ActivityId = activityId;
 		val.Ids.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)29763, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28169, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -364,7 +364,7 @@ public class FarmGoldController : ActivityControllerBase
 			FarmGoldPointRepeatedResponse val2 = (FarmGoldPointRepeatedResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18879);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21895);
 			}
 			else if (val2 != null && (int)val2.ErrorCode == 0)
 			{
@@ -389,7 +389,7 @@ public class FarmGoldController : ActivityControllerBase
 		FarmGoldLevelPlayRepeatedRequest val = FarmGoldLevelPlayRepeatedRequest.Create();
 		val.ActivityId = activityId;
 		val.InstIdList.AddRange((IEnumerable<int>)instIds);
-		Net.Instance.Call((ERequestMessageId)21472, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15775, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -399,7 +399,7 @@ public class FarmGoldController : ActivityControllerBase
 			FarmGoldLevelPlayRepeatedResponse val2 = (FarmGoldLevelPlayRepeatedResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16947);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29310);
 			}
 			else if (val2 != null && (int)val2.ErrorCode == 0)
 			{
@@ -426,7 +426,7 @@ public class FarmGoldController : ActivityControllerBase
 		bool flag = (int)val.ErrorCode > 0;
 		if (flag)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20566);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 27578);
 		}
 		Action onClickQuit = () =>
 		{

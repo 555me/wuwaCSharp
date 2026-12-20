@@ -20,7 +20,7 @@ public class PhantomArenaBattleGuideMagicUseCardFromHand : PhantomArenaBattleGui
 		int num = (int)params_[0];
 		if (num == -1)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "PhantomArenaBattleGuideMagicUseCardFromHand invalid value", new ReadOnlySpan<(string, object)>(("handIndex", (object)num)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "PhantomArenaBattleGuideMagicUseCardFromHand invalid value", new ReadOnlySpan<(string, object)>(("handIndex", (object)num)));
 		}
 		if (Data.HandCardIndex.HasValue && Data.HandCardIndex.Value - 1 != num)
 		{

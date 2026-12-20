@@ -21,11 +21,6 @@ public struct INearbyTracking : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INearbyTracking GetRootAsINearbyTracking(ByteBuffer _bb)
 	{
 		return GetRootAsINearbyTracking(_bb, default);
@@ -47,53 +42,5 @@ public struct INearbyTracking : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<INearbyTracking> CreateINearbyTracking(FlatBufferBuilder builder, ENearbyTrackingType Type = ENearbyTrackingType.Icon)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndINearbyTracking(builder);
-	}
-
-	public static void StartINearbyTracking(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENearbyTrackingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<INearbyTracking> EndINearbyTracking(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INearbyTracking>(builder.EndTable());
-	}
-
-	public INearbyTrackingT UnPack()
-	{
-		INearbyTrackingT nearbyTrackingT = new INearbyTrackingT();
-		UnPackTo(nearbyTrackingT);
-		return nearbyTrackingT;
-	}
-
-	public void UnPackTo(INearbyTrackingT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<INearbyTracking> Pack(FlatBufferBuilder builder, INearbyTrackingT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateINearbyTracking(builder, _o.Type);
 	}
 }

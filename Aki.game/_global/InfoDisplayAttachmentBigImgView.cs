@@ -100,12 +100,12 @@ public class InfoDisplayAttachmentBigImgView : UiViewBase
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[Spine异常]Spine骨骼资源中不支持该动画名： " + animName + ", 请检查资源是否为通用资源（通用资源强制使用\"idle\"）,请检查男女查分是否正确", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[Spine异常]Spine骨骼资源中不支持该动画名： " + animName + ", 请检查资源是否为通用资源（通用资源强制使用\"idle\"）,请检查男女查分是否正确", default(ReadOnlySpan<(string, object)>));
 						}
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[Spine异常]Spine骨骼资源中动画名列表无法获取，或为空列表，请检查！", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[Spine异常]Spine骨骼资源中动画名列表无法获取，或为空列表，请检查！", default(ReadOnlySpan<(string, object)>));
 					}
 				}
 				end_IL_000e:;

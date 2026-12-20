@@ -47,11 +47,6 @@ public struct ILevelAIBehaviourSpline : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILevelAIBehaviourSpline GetRootAsILevelAIBehaviourSpline(ByteBuffer _bb)
 	{
 		return GetRootAsILevelAIBehaviourSpline(_bb, default);
@@ -73,67 +68,5 @@ public struct ILevelAIBehaviourSpline : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILevelAIBehaviourSpline> CreateILevelAIBehaviourSpline(FlatBufferBuilder builder, ELevelAIBehaviourType Type = ELevelAIBehaviourType.Spline, int SplineEntityId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddSplineEntityId(builder, SplineEntityId);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndILevelAIBehaviourSpline(builder);
-	}
-
-	public static void StartILevelAIBehaviourSpline(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELevelAIBehaviourType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSplineEntityId(FlatBufferBuilder builder, int splineEntityId)
-	{
-		builder.AddInt(1, splineEntityId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ILevelAIBehaviourSpline> EndILevelAIBehaviourSpline(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILevelAIBehaviourSpline>(builder.EndTable());
-	}
-
-	public ILevelAIBehaviourSplineT UnPack()
-	{
-		ILevelAIBehaviourSplineT levelAIBehaviourSplineT = new ILevelAIBehaviourSplineT();
-		UnPackTo(levelAIBehaviourSplineT);
-		return levelAIBehaviourSplineT;
-	}
-
-	public void UnPackTo(ILevelAIBehaviourSplineT _o)
-	{
-		_o.Type = Type;
-		_o.SplineEntityId = SplineEntityId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ILevelAIBehaviourSpline> Pack(FlatBufferBuilder builder, ILevelAIBehaviourSplineT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILevelAIBehaviourSpline(builder, _o.Type, _o.SplineEntityId, _o.NullMask);
 	}
 }

@@ -11,15 +11,15 @@ public sealed class HonamiStoryWeaponDressRequest : IMessage<HonamiStoryWeaponDr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponItemIdFieldNumber = 1;
+	public const int WeaponItemIdFieldNumber = 15;
 
 	private int weaponItemId_;
 
-	public const int RackIndexFieldNumber = 10;
+	public const int RackIndexFieldNumber = 4;
 
 	private int rackIndex_;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
@@ -178,20 +178,20 @@ public sealed class HonamiStoryWeaponDressRequest : IMessage<HonamiStoryWeaponDr
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (WeaponItemId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(WeaponItemId);
-		}
 		if (RackIndex != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(RackIndex);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ActivityId);
+		}
+		if (WeaponItemId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(WeaponItemId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class HonamiStoryWeaponDressRequest : IMessage<HonamiStoryWeaponDr
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				WeaponItemId = input.ReadInt32();
-				break;
-			case 80u:
+			case 32u:
 				RackIndex = input.ReadInt32();
 				break;
-			case 104u:
+			case 72u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 120u:
+				WeaponItemId = input.ReadInt32();
 				break;
 			}
 		}

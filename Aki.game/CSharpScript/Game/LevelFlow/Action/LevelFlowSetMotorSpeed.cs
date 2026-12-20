@@ -53,7 +53,7 @@ public class LevelFlowSetMotorSpeed : LevelFlowActionBase
 				SetMotorSpeed val = Params;
 				if ((int)characterDriveVehicleComponent.VehicleType.GetValueOrDefault() != 5)
 				{
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)73, $"[SetMotorSpeed] EVehicleType{characterDriveVehicleComponent.VehicleType}不是Motorcycle", new ReadOnlySpan<(string, object)>(("param", (object)val)));
+					Log.Instance.Error((ELogModule)122, (ELogAuthor)73, $"[SetMotorSpeed] EVehicleType{characterDriveVehicleComponent.VehicleType}不是Motorcycle", new ReadOnlySpan<(string, object)>(("param", (object)val)));
 					return;
 				}
 				VehicleActorComponent vehicleActorComponent = characterDriveVehicleComponent.VehicleEntity.CheckGetComponent<VehicleActorComponent>();
@@ -94,7 +94,7 @@ public class LevelFlowSetMotorSpeed : LevelFlowActionBase
 					int num3 = UKuroMovementBPLibrary.KuroEaseSpeedTo((UPawnMovementComponent)(object)((AKuroBaseVehicle)vehicleActorComponent.Actor).VehicleMovementComponent, speedConfig.TargetSpeed * 100f, val2, speedConfig.TransitionTime, 1f, text);
 					if (num3 == 0)
 					{
-						Log.Instance.Error((ELogModule)119, (ELogAuthor)73, "[SetMotorSpeed] KuroEaseSpeedTo 失败", new ReadOnlySpan<(string, object)>(("param", (object)val)));
+						Log.Instance.Error((ELogModule)122, (ELogAuthor)73, "[SetMotorSpeed] KuroEaseSpeedTo 失败", new ReadOnlySpan<(string, object)>(("param", (object)val)));
 					}
 					FinishExecute(num3 != 0);
 				}

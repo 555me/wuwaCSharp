@@ -1,7 +1,7 @@
 using System;
 using UnrealEngine;
 
-public class CodeAnimNotifyFoxTurnToTarget(SpecialSkillAnimalFox specialSkill) : CodeAnimNotifyBase<SpecialSkillAnimalFox>(specialSkill)
+public class CodeAnimNotifyFoxTurnToTarget : CodeAnimNotifyBase
 {
 	public const string EventName = "Fox.TurnToTarget";
 
@@ -20,6 +20,13 @@ public class CodeAnimNotifyFoxTurnToTarget(SpecialSkillAnimalFox specialSkill) :
 	private float ElapsedTime;
 
 	private CharacterActorComponent? ActorComp;
+
+	private readonly IAnimalJumpSkill SpecialSkill;
+
+	public CodeAnimNotifyFoxTurnToTarget(IAnimalJumpSkill specialSkill)
+	{
+		SpecialSkill = specialSkill;
+	}
 
 	public override void OnNotifyBegin(float totalDuration, FKuroCodeFunctionPayload payload, UAnimSequenceBase? animation)
 	{

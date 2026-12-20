@@ -105,8 +105,8 @@ public class MonsterHandBookView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			//IL_0233: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0236: Unknown result type (might be due to invalid IL or missing references)
 			//IL_023b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
@@ -548,7 +548,7 @@ public class MonsterHandBookView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
 		if (BpHandle != -1 || UiSceneManager.Instance.GetHandBookVision() != null)
 		{
-			Log.Instance.Error((ELogModule)183, (ELogAuthor)5, "怪物模型重复加载", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)186, (ELogAuthor)5, "怪物模型重复加载", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LoadingItem.SetLoadingActive(value: true);
@@ -556,7 +556,7 @@ public class MonsterHandBookView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		Nullable monsterHandBookConfigById = HandBookConfig.Instance.GetMonsterHandBookConfigById(monsterId);
 		if (!monsterHandBookConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)183, (ELogAuthor)5, "怪物图鉴配置不存在", new ReadOnlySpan<(string, object)>(("monsterId", (object)monsterId)));
+			Log.Instance.Error((ELogModule)186, (ELogAuthor)5, "怪物图鉴配置不存在", new ReadOnlySpan<(string, object)>(("monsterId", (object)monsterId)));
 			return;
 		}
 		ResourceSystem instance = ResourceSystem.Instance;
@@ -618,12 +618,12 @@ public class MonsterHandBookView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		BP_KposeBase_C handBookVision = UiSceneManager.Instance.GetHandBookVision();
 		if (handBookVision == null)
 		{
-			Log.Instance.Error((ELogModule)183, (ELogAuthor)5, "声骸模型为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)186, (ELogAuthor)5, "声骸模型为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (handBookVision.CameraArmLength <= 0)
 		{
-			Log.Instance.Error((ELogModule)183, (ELogAuthor)5, "相机臂长配置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)186, (ELogAuthor)5, "相机臂长配置为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Nullable monsterHandBookConfigById = HandBookConfig.Instance.GetMonsterHandBookConfigById(monsterId);
@@ -736,7 +736,7 @@ public class MonsterHandBookView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsInternal)
 		{
-			Log.Instance.Error((ELogModule)183, (ELogAuthor)5, "重复退出声骸图鉴的内部界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)186, (ELogAuthor)5, "重复退出声骸图鉴的内部界面", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UiViewSequence?.PlaySequence("Off");

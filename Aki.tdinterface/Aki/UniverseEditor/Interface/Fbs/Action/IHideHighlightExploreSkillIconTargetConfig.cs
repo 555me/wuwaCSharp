@@ -47,11 +47,6 @@ public struct IHideHighlightExploreSkillIconTargetConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHideHighlightExploreSkillIconTargetConfig GetRootAsIHideHighlightExploreSkillIconTargetConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIHideHighlightExploreSkillIconTargetConfig(_bb, default);
@@ -73,67 +68,5 @@ public struct IHideHighlightExploreSkillIconTargetConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHideHighlightExploreSkillIconTargetConfig> CreateIHideHighlightExploreSkillIconTargetConfig(FlatBufferBuilder builder, int SkillType = 0, int ItemId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddItemId(builder, ItemId);
-		AddSkillType(builder, SkillType);
-		AddNullMask(builder, NullMask);
-		return EndIHideHighlightExploreSkillIconTargetConfig(builder);
-	}
-
-	public static void StartIHideHighlightExploreSkillIconTargetConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddSkillType(FlatBufferBuilder builder, int skillType)
-	{
-		builder.AddInt(0, skillType, 0);
-	}
-
-	public static void AddItemId(FlatBufferBuilder builder, int itemId)
-	{
-		builder.AddInt(1, itemId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IHideHighlightExploreSkillIconTargetConfig> EndIHideHighlightExploreSkillIconTargetConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHideHighlightExploreSkillIconTargetConfig>(builder.EndTable());
-	}
-
-	public IHideHighlightExploreSkillIconTargetConfigT UnPack()
-	{
-		IHideHighlightExploreSkillIconTargetConfigT hideHighlightExploreSkillIconTargetConfigT = new IHideHighlightExploreSkillIconTargetConfigT();
-		UnPackTo(hideHighlightExploreSkillIconTargetConfigT);
-		return hideHighlightExploreSkillIconTargetConfigT;
-	}
-
-	public void UnPackTo(IHideHighlightExploreSkillIconTargetConfigT _o)
-	{
-		_o.SkillType = SkillType;
-		_o.ItemId = ItemId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IHideHighlightExploreSkillIconTargetConfig> Pack(FlatBufferBuilder builder, IHideHighlightExploreSkillIconTargetConfigT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHideHighlightExploreSkillIconTargetConfig(builder, _o.SkillType, _o.ItemId, _o.NullMask);
 	}
 }

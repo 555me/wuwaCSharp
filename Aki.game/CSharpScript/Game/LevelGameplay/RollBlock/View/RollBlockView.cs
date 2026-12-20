@@ -296,7 +296,7 @@ public class RollBlockView : UiViewBase
 				RollBlockController.Instance.OnClickMoveInput((ForwardInputValue > 0f) ? "向前移动" : "向后移动", InputDistributeDefine.EActionType.Release);
 			}
 			ForwardInputValue = value;
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[input] ForwardInputValue", new ReadOnlySpan<(string, object)>(("Value", (object)ForwardInputValue)));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[input] ForwardInputValue", new ReadOnlySpan<(string, object)>(("Value", (object)ForwardInputValue)));
 		}
 		else if (axisName == "NavigationLeftRight" && Math.Abs(RightInputValue - value) > 1E-08f)
 		{
@@ -315,7 +315,7 @@ public class RollBlockView : UiViewBase
 				RollBlockController.Instance.OnClickMoveInput((RightInputValue > 0f) ? "向右移动" : "向左移动", InputDistributeDefine.EActionType.Release);
 			}
 			RightInputValue = value;
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[input] RightInputValue", new ReadOnlySpan<(string, object)>(("Value", (object)RightInputValue)));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[input] RightInputValue", new ReadOnlySpan<(string, object)>(("Value", (object)RightInputValue)));
 		}
 	}
 
@@ -342,7 +342,7 @@ public class RollBlockView : UiViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ActionName", actionName);
 			buffer[1] = ("ActionType", actionType.ToString());
-			instance.Info((ELogModule)304, (ELogAuthor)32, "[input] OnInput", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)307, (ELogAuthor)32, "[input] OnInput", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -447,7 +447,7 @@ public class RollBlockView : UiViewBase
 		{
 			return;
 		}
-		ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(text2, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+		LguiSpriteManager.Instance.LoadAsync(text2, (ULGUISpriteData_BaseObject? sprite) =>
 		{
 			if (sprite != null && ((UnrealObject)sprite).IsValid())
 			{
@@ -457,7 +457,7 @@ public class RollBlockView : UiViewBase
 					((UUISpriteBase)sprite2).SetSprite(sprite, true);
 				}
 			}
-		}), 100, "js_undefined");
+		}, 100);
 		SequencePlayer = new LevelSequencePlayer(RootItem);
 		SequencePlayer?.BindSequenceCloseEvent(OnSequenceClose);
 		EventSystem.Instance.Once(EEventName.RollBlockAllCompleted, OnRollBlockAllCompleted);

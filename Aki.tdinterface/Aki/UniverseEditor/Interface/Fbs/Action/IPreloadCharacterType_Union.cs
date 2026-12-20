@@ -8,5 +8,6 @@ public enum IPreloadCharacterType_Union : byte
 	IPreloadPhantomCharacterForSkill,
 	IPreloadMp4s,
 	IPreloadFlows,
-	IPreloadLinkResource
+	IPreloadLinkResource,
+	IPreloadFightDataTable
 }

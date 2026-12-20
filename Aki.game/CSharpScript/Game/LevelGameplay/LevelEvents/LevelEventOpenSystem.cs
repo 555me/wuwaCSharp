@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Aki.Game.LevelGamePlay.LevelEvents.OpenSystem;
 using Aki.TDConfigMgr.Action;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay.LevelEvents.OpenSystem;
@@ -115,13 +116,13 @@ public class LevelEventOpenSystem : LevelEventBase
 						}
 						goto IL_0102;
 					}
-					Log.Instance.Info((ELogModule)119, (ELogAuthor)37, "[LevelEventOpenSystem] 还未WorldDoneAndLoadingClosed算直接完成", new ReadOnlySpan<(string, object)>(("OpenSystemType", (object)@params.SystemType)));
+					Log.Instance.Info((ELogModule)122, (ELogAuthor)37, "[LevelEventOpenSystem] 还未WorldDoneAndLoadingClosed算直接完成", new ReadOnlySpan<(string, object)>(("OpenSystemType", (object)@params.SystemType)));
 					levelEventOpenSystem.FinishExecute(value: true);
 				}
 				goto end_IL_000e;
 				IL_0102:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)119, (ELogAuthor)88, "[LevelEventOpenSystem]Loading完成继续往下执行", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)122, (ELogAuthor)88, "[LevelEventOpenSystem]Loading完成继续往下执行", default(ReadOnlySpan<(string, object)>));
 				goto IL_016d;
 				IL_016d:
 				EUiViewName? eUiViewName = (levelEventOpenSystem.ViewName = _003CopenSystem_003E5__2.GetViewName(@params, context));
@@ -149,7 +150,7 @@ public class LevelEventOpenSystem : LevelEventBase
 							LevelLoadingController.Instance.CloseLoading(ELoadingReason.Common, "OpenSystem");
 						}
 					}));
-					Log.Instance.Info((ELogModule)119, (ELogAuthor)37, "[LevelEventOpenSystem]行为打开界面,异步", new ReadOnlySpan<(string, object)>(("SystemType", (object)@params.SystemType)));
+					Log.Instance.Info((ELogModule)122, (ELogAuthor)37, "[LevelEventOpenSystem]行为打开界面,异步", new ReadOnlySpan<(string, object)>(("SystemType", (object)@params.SystemType)));
 					goto IL_043c;
 				}
 				val2 = _003CopenSystem_003E5__2.ExecuteOpenView(@params, context).GetAwaiter();
@@ -164,7 +165,7 @@ public class LevelEventOpenSystem : LevelEventBase
 				IL_043c:
 				if (!levelEventOpenSystem.ViewName.HasValue)
 				{
-					Log.Instance.Info((ELogModule)119, (ELogAuthor)37, "[LevelEventOpenSystem] 没有对应界面名算直接完成", new ReadOnlySpan<(string, object)>(("OpenSystemType", (object)@params.SystemType)));
+					Log.Instance.Info((ELogModule)122, (ELogAuthor)37, "[LevelEventOpenSystem] 没有对应界面名算直接完成", new ReadOnlySpan<(string, object)>(("OpenSystemType", (object)@params.SystemType)));
 					if (_003CisInteractWait_003E5__3)
 					{
 						TsInteractionUtils.ClearCurrentOpenViewName();
@@ -177,7 +178,7 @@ public class LevelEventOpenSystem : LevelEventBase
 					levelEventOpenSystem.ActivateNpcPerformance(@params, _003CopenSystem_003E5__2, context);
 					if (levelEventOpenSystem.IsAsync)
 					{
-						Log.Instance.Info((ELogModule)119, (ELogAuthor)37, "[LevelEventOpenSystem] 节点行为配置为异步算直接完成", new ReadOnlySpan<(string, object)>(("OpenSystemType", (object)@params.SystemType)));
+						Log.Instance.Info((ELogModule)122, (ELogAuthor)37, "[LevelEventOpenSystem] 节点行为配置为异步算直接完成", new ReadOnlySpan<(string, object)>(("OpenSystemType", (object)@params.SystemType)));
 						if (_003CisInteractWait_003E5__3)
 						{
 							TsInteractionUtils.ClearCurrentOpenViewName();
@@ -211,12 +212,12 @@ public class LevelEventOpenSystem : LevelEventBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("SystemType", @params.SystemType);
 				buffer[1] = ("IsSuccess", result);
-				instance.Info((ELogModule)119, (ELogAuthor)37, "[LevelEventOpenSystem]行为打开界面,同步", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)122, (ELogAuthor)37, "[LevelEventOpenSystem]行为打开界面,同步", (ReadOnlySpan<(string, object)>)buffer);
 				if (result)
 				{
 					goto IL_043c;
 				}
-				Log.Instance.Info((ELogModule)119, (ELogAuthor)37, "[LevelEventOpenSystem] 执行打开界面失败算直接完成", new ReadOnlySpan<(string, object)>(("OpenSystemType", (object)@params.SystemType)));
+				Log.Instance.Info((ELogModule)122, (ELogAuthor)37, "[LevelEventOpenSystem] 执行打开界面失败算直接完成", new ReadOnlySpan<(string, object)>(("OpenSystemType", (object)@params.SystemType)));
 				if (_003CisInteractWait_003E5__3)
 				{
 					TsInteractionUtils.ClearCurrentOpenViewName();
@@ -267,6 +268,7 @@ public class LevelEventOpenSystem : LevelEventBase
 	{
 		OpenSystemMap[(ESystemType)0] = new OpenSystemShopView(this);
 		OpenSystemMap[(ESystemType)5] = new OpenSystemInformationView(this);
+		OpenSystemMap[(ESystemType)123] = new OpenSystemInformationViewPopup(this);
 		OpenSystemMap[(ESystemType)3] = new OpenSystemInstanceEntrance(this);
 		OpenSystemMap[(ESystemType)4] = new OpenSystemMingSuTi(this);
 		OpenSystemMap[(ESystemType)7] = new OpenSystemCook(this);
@@ -372,6 +374,11 @@ public class LevelEventOpenSystem : LevelEventBase
 		OpenSystemMap[(ESystemType)119] = new OpenSystemFoxFailureTips(this);
 		OpenSystemMap[(ESystemType)121] = new OpenSystemDangoBrawlSettleVictory(this);
 		OpenSystemMap[(ESystemType)122] = new OpenSystemDangoBrawlSettleFailure(this);
+		OpenSystemMap[(ESystemType)124] = new OpenSystemDeliverItemProbeCollectibles(this);
+		OpenSystemMap[(ESystemType)127] = new OpenSystemDiceNpcBattlePreparation(this);
+		OpenSystemMap[(ESystemType)128] = new OpenSystemDiceBattle(this);
+		OpenSystemMap[(ESystemType)129] = new OpenSystemPlotLibertyTip(this);
+		OpenSystemMap[(ESystemType)134] = new OpenSystemMechaUpgrade(this);
 	}
 
 	protected override void OnReset()
@@ -414,7 +421,7 @@ public class LevelEventOpenSystem : LevelEventBase
 		OpenSystemBoard val = (OpenSystemBoard)(object)((inParams is OpenSystemBoard) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)37, "[LevelEventOpenSystem]参数类型出错", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)37, "[LevelEventOpenSystem]参数类型出错", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -424,7 +431,7 @@ public class LevelEventOpenSystem : LevelEventBase
 
 	private void CreateLoadingPromise()
 	{
-		Log.Instance.Info((ELogModule)119, (ELogAuthor)88, "[LevelEventOpenSystem]创建LoadingPromise", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)122, (ELogAuthor)88, "[LevelEventOpenSystem]创建LoadingPromise", default(ReadOnlySpan<(string, object)>));
 		LoadingPromise = new CustomPromise<object>();
 		if (!EventSystem.Instance.Has(EEventName.WorldDoneAndCloseLoading, OnWorldDoneAndCloseLoading))
 		{
@@ -434,7 +441,7 @@ public class LevelEventOpenSystem : LevelEventBase
 
 	private void OnWorldDoneAndCloseLoading()
 	{
-		Log.Instance.Info((ELogModule)119, (ELogAuthor)88, "[LevelEventOpenSystem]设置LoadingPromise结果", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)122, (ELogAuthor)88, "[LevelEventOpenSystem]设置LoadingPromise结果", default(ReadOnlySpan<(string, object)>));
 		LoadingPromise?.SetResult((object)null);
 	}
 

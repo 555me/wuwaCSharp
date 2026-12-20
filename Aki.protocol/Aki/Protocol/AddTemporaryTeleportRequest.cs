@@ -11,7 +11,7 @@ public sealed class AddTemporaryTeleportRequest : IMessage<AddTemporaryTeleportR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PosFieldNumber = 11;
+	public const int PosFieldNumber = 5;
 
 	private Vector pos_;
 
@@ -19,7 +19,7 @@ public sealed class AddTemporaryTeleportRequest : IMessage<AddTemporaryTeleportR
 
 	private Rotator rot_;
 
-	public const int AreaFieldNumber = 12;
+	public const int AreaFieldNumber = 6;
 
 	private int area_;
 
@@ -185,12 +185,12 @@ public sealed class AddTemporaryTeleportRequest : IMessage<AddTemporaryTeleportR
 		}
 		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (Area != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Area);
 		}
 		if (_unknownFields != null)
@@ -280,14 +280,14 @@ public sealed class AddTemporaryTeleportRequest : IMessage<AddTemporaryTeleportR
 				}
 				input.ReadMessage((IMessage)(object)Rot);
 				break;
-			case 90u:
+			case 42u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
 				break;
-			case 96u:
+			case 48u:
 				Area = input.ReadInt32();
 				break;
 			}

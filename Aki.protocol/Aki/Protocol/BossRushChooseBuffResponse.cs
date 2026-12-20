@@ -13,13 +13,13 @@ public sealed class BossRushChooseBuffResponse : IMessage<BossRushChooseBuffResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int BuffIdsFieldNumber = 6;
+	public const int BuffIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_buffIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_buffIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> buffIds_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class BossRushChooseBuffResponse : IMessage<BossRushChooseBuffResp
 		buffIds_.WriteTo(ref output, _repeated_buffIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class BossRushChooseBuffResponse : IMessage<BossRushChooseBuffResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-			case 50u:
+			case 8u:
+			case 10u:
 				buffIds_.AddEntriesFrom(ref input, _repeated_buffIds_codec);
 				break;
-			case 96u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

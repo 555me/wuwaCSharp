@@ -116,7 +116,7 @@ public class RollBlockGameplayInfo
 			double num2 = ((position2 != null) ? position2.Y : 0f);
 			Vector position3 = info.Position;
 			TmpVec = Vector.Create(num, num2, (double)((position3 != null) ? position3.Z : 0f));
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[RollBlockGameplayInfo] 玩法中心位置", new ReadOnlySpan<(string, object)>(("Loc", (object)TmpVec)));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[RollBlockGameplayInfo] 玩法中心位置", new ReadOnlySpan<(string, object)>(("Loc", (object)TmpVec)));
 		}
 	}
 }

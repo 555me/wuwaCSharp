@@ -34,11 +34,6 @@ public struct ISetRegionMpc : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetRegionMpc GetRootAsISetRegionMpc(ByteBuffer _bb)
 	{
 		return GetRootAsISetRegionMpc(_bb, default);
@@ -60,60 +55,5 @@ public struct ISetRegionMpc : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetRegionMpc> CreateISetRegionMpc(FlatBufferBuilder builder, ERegionConfigType Type = ERegionConfigType.Mpc, int RegionMpcId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRegionMpcId(builder, RegionMpcId);
-		AddType(builder, Type);
-		return EndISetRegionMpc(builder);
-	}
-
-	public static void StartISetRegionMpc(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERegionConfigType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRegionMpcId(FlatBufferBuilder builder, int regionMpcId)
-	{
-		builder.AddInt(1, regionMpcId, 0);
-	}
-
-	public static Offset<ISetRegionMpc> EndISetRegionMpc(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetRegionMpc>(builder.EndTable());
-	}
-
-	public ISetRegionMpcT UnPack()
-	{
-		ISetRegionMpcT setRegionMpcT = new ISetRegionMpcT();
-		UnPackTo(setRegionMpcT);
-		return setRegionMpcT;
-	}
-
-	public void UnPackTo(ISetRegionMpcT _o)
-	{
-		_o.Type = Type;
-		_o.RegionMpcId = RegionMpcId;
-	}
-
-	public static Offset<ISetRegionMpc> Pack(FlatBufferBuilder builder, ISetRegionMpcT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetRegionMpc(builder, _o.Type, _o.RegionMpcId);
 	}
 }

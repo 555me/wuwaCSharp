@@ -41,7 +41,7 @@ public class SurvivorsRogueCommandQueue
 
 	public void PrintCommands()
 	{
-		Log.Instance.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 指令队列打印开始", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 指令队列打印开始", default(ReadOnlySpan<(string, object)>));
 		for (int i = 0; i < Commands.Count; i++)
 		{
 			SurvivorsRogueCommandBase survivorsRogueCommandBase = Commands[i];
@@ -50,9 +50,9 @@ public class SurvivorsRogueCommandQueue
 			buffer[0] = ("Index", i);
 			buffer[1] = ("IncId", survivorsRogueCommandBase.IncId);
 			buffer[2] = ("Data", survivorsRogueCommandBase.ToString());
-			instance.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 指令", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 指令", (ReadOnlySpan<(string, object)>)buffer);
 		}
-		Log.Instance.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 指令队列打印结束", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 指令队列打印结束", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void AddCommand(SurvivorsOpData data)
@@ -70,7 +70,7 @@ public class SurvivorsRogueCommandQueue
 			buffer[0] = ("Index", Commands.Count - 1);
 			buffer[1] = ("IncId", survivorsRogueCommandBase.IncId);
 			buffer[2] = ("Data", survivorsRogueCommandBase.ToString());
-			instance.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 新增指令", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 新增指令", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -107,7 +107,7 @@ public class SurvivorsRogueCommandQueue
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Index", num);
 		buffer[1] = ("IncId", incId);
-		instance.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 删除指令", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 删除指令", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void SetForegroundIncId(int incId)
@@ -119,7 +119,7 @@ public class SurvivorsRogueCommandQueue
 			bool foregroundStatus = survivorsRogueCommandBase.IncId == ForegroundCommandIncId;
 			survivorsRogueCommandBase.SetForegroundStatus(foregroundStatus);
 		}
-		Log.Instance.Info((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 前台指令变更", new ReadOnlySpan<(string, object)>(("ForegroundIncId", (object)incId)));
+		Log.Instance.Info((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 前台指令变更", new ReadOnlySpan<(string, object)>(("ForegroundIncId", (object)incId)));
 	}
 
 	public void StartForegroundCommand()

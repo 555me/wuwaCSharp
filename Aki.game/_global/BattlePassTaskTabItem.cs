@@ -5,7 +5,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class BattlePassTaskTabItem : UiPanelBase, IGridProxy<EBattlePassTaskUpdateState>
+public class BattlePassTaskTabItem : UiPanelBase, IGridProxy<EBattlePassTaskUpdateState>, IGridProxy
 {
 	private enum EComponents
 	{
@@ -21,7 +21,7 @@ public class BattlePassTaskTabItem : UiPanelBase, IGridProxy<EBattlePassTaskUpda
 
 	protected Func<int, bool>? OnCanExecuteChange;
 
-	public IScrollViewDelegate<IGridProxy<EBattlePassTaskUpdateState>, EBattlePassTaskUpdateState>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

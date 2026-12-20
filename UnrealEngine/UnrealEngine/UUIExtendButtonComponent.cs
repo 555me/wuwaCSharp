@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -7,16 +6,9 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIExtendButtonComponent")]
-[UnrealStructLayout(1688, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1688)]
+[UnrealStructLayout(1696, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1696)]
 public class UUIExtendButtonComponent : UUIButtonComponent, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 40)]
-	protected ref struct __SetDelegateForHelpClick_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte delegateObj;
-	}
-
 	public new const string __ObjectPath = "/Script/LGUI.UIExtendButtonComponent";
 
 	private static nint _ClassPtr;
@@ -24,8 +16,6 @@ public class UUIExtendButtonComponent : UUIButtonComponent, IUnrealUObject, IUnr
 	private static nint _ClassDefaultObjectPtr;
 
 	internal static int __PropertyOffset_HelpGroupId;
-
-	private static nint __SetDelegateForHelpClick_NativeFunctionPtr;
 
 	public unsafe int HelpGroupId
 	{
@@ -54,15 +44,13 @@ public class UUIExtendButtonComponent : UUIButtonComponent, IUnrealUObject, IUnr
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe static void SetDelegateForHelpClick(in FLGUIDelegateForHelpClick? delegateObj)
+	public static void SetDelegateForHelpClick(in FLGUIDelegateForHelpClick? delegateObj)
 	{
-		__SetDelegateForHelpClick_FunctionParams* ptr = (__SetDelegateForHelpClick_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetDelegateForHelpClick_NativeFunctionPtr, ptr);
-		FScriptDelegate.NativeCopy((nint)(&ptr->delegateObj), delegateObj?.NativePtr ?? 0);
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __SetDelegateForHelpClick_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.DestroyStruct(__SetDelegateForHelpClick_NativeFunctionPtr, ptr);
+		__SetDelegateForHelpClick_Internal(delegateObj?.NativePtr ?? 0);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetDelegateForHelpClick_Internal(nint delegateObj);
 
 	static UUIExtendButtonComponent()
 	{

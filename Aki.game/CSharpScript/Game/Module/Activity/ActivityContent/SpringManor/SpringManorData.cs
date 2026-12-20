@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Game.Common;
@@ -49,7 +48,7 @@ public class SpringManorData : ActivityBaseData
 			ParseGuessJokerGameData(springFestivalActivityInfo.JokerLevelInfos);
 			ParseDrinksGameData(springFestivalActivityInfo.DrinkMixData);
 			int mapIdByActivityId = SpringManorConfig.Instance.GetMapIdByActivityId(Id);
-			FurnitureController.Instance.UpdateData(Id, mapIdByActivityId, ((IEnumerable<AreaInfo>)springFestivalActivityInfo.AreaInfos).ToArray(), ((IEnumerable<int>)springFestivalActivityInfo.UnlockFurnitures).ToArray());
+			FurnitureController.Instance.UpdateData(Id, mapIdByActivityId, NoLinq.ToArray<AreaInfo>((IEnumerable<AreaInfo>)springFestivalActivityInfo.AreaInfos), NoLinq.ToArray<int>((IEnumerable<int>)springFestivalActivityInfo.UnlockFurnitures));
 			ParseBrochureInfos(springFestivalActivityInfo.OneBrochureInfos);
 		}
 	}
@@ -485,7 +484,7 @@ public class SpringManorData : ActivityBaseData
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)322, (ELogAuthor)79, $"UpdateGuessJokerGameData.{datum.LevelId}失败，因为：数据不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)325, (ELogAuthor)79, $"UpdateGuessJokerGameData.{datum.LevelId}失败，因为：数据不存在", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		if (flag | flag2)
@@ -500,7 +499,7 @@ public class SpringManorData : ActivityBaseData
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)322, (ELogAuthor)79, $"GetGuessJokerGameData.{levelId}失败，因为：数据不存在", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)325, (ELogAuthor)79, $"GetGuessJokerGameData.{levelId}失败，因为：数据不存在", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 

@@ -25,7 +25,7 @@ public class GuessJokerPlayerDrawCardTask : GuessJokerTaskBase
 		{
 			if (IsFinished())
 			{
-				Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "任务已完成，忽略点击", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "任务已完成，忽略点击", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (isSelected)
 			{
@@ -64,7 +64,7 @@ public class GuessJokerPlayerDrawCardTask : GuessJokerTaskBase
 	{
 		if (HasPlayerDrawn)
 		{
-			Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "已经抽过牌，忽略选牌操作", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "已经抽过牌，忽略选牌操作", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GuessJokerGamePlayView gamePlayView = GuessJokerGamePlayModel.Instance.GetGamePlayView();
@@ -106,12 +106,12 @@ public class GuessJokerPlayerDrawCardTask : GuessJokerTaskBase
 	{
 		if (HasPlayerDrawn)
 		{
-			Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "已经抽过牌，忽略重复点击", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "已经抽过牌，忽略重复点击", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!CanSendRequest())
 		{
-			Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "抽卡请求进行中，忽略重复点击", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "抽卡请求进行中，忽略重复点击", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GuessJokerGamePlayView gamePlayView = GuessJokerGamePlayModel.Instance.GetGamePlayView();

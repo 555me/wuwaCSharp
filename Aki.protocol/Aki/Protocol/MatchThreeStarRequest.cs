@@ -11,11 +11,11 @@ public sealed class MatchThreeStarRequest : IMessage<MatchThreeStarRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 4;
+	public const int LevelIdFieldNumber = 1;
 
 	private int levelId_;
 
-	public const int JoinRoleFieldNumber = 6;
+	public const int JoinRoleFieldNumber = 15;
 
 	private int joinRole_;
 
@@ -153,12 +153,12 @@ public sealed class MatchThreeStarRequest : IMessage<MatchThreeStarRequest>, IMe
 	{
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(LevelId);
 		}
 		if (JoinRole != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(JoinRole);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MatchThreeStarRequest : IMessage<MatchThreeStarRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				LevelId = input.ReadInt32();
 				break;
-			case 48u:
+			case 120u:
 				JoinRole = input.ReadInt32();
 				break;
 			}

@@ -13,7 +13,7 @@ internal class UiActorFactory
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetAsync_003Ed__14 : IAsyncStateMachine
+	private struct _003CGetAsync_003Ed__17 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -61,7 +61,7 @@ internal class UiActorFactory
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CGetAsync_003Ed__14>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CGetAsync_003Ed__17>(ref val, ref this);
 						return;
 					}
 				}
@@ -128,7 +128,7 @@ internal class UiActorFactory
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadActorAsync_003Ed__13 : IAsyncStateMachine
+	private struct _003CLoadActorAsync_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -140,15 +140,15 @@ internal class UiActorFactory
 
 		private void MoveNext()
 		{
-			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiActorFactory uiActorFactory = _003C_003E4__this;
 			AActor result;
@@ -160,31 +160,31 @@ internal class UiActorFactory
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e7;
+					goto IL_00ea;
 				}
 				UiActorFactory uiActorFactory2 = _003C_003E4__this;
 				if (uiActorFactory.PoolRootInternal != null)
 				{
 					CustomPromise<AActor> customPromise = new CustomPromise<AActor>();
-					uiActorFactory.AsyncHandleId = LguiResourceManager.Instance.LoadPrefab(uiActorFactory.PathInternal, uiActorFactory.PoolRootInternal, (AActor? actor, string Path, ELguiLoadResultType resultType) =>
+					uiActorFactory.AsyncHandleId = LguiPrefabManager.Instance.LoadPrefabAsync(uiActorFactory.PathInternal, uiActorFactory.PoolRootInternal, (AActor? actor, string Path, ELguiLoadResultType resultType) =>
 					{
-						uiActorFactory2.AsyncHandleId = LguiResourceManager.Instance.InvalidId;
+						uiActorFactory2.AsyncHandleId = -1;
 						customPromise.SetResult(actor);
-					});
+					}, "js_undefined", (EResourceLoadPriority)100);
 					val = customPromise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadActorAsync_003Ed__13>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadActorAsync_003Ed__16>(ref val, ref this);
 						return;
 					}
-					goto IL_00e7;
+					goto IL_00ea;
 				}
 				Log.Instance.Error((ELogModule)15, (ELogAuthor)10, "[UiActorFactory:TemplateActor]初始化缓存池有问题,缓存池挂载根节点为空", default(ReadOnlySpan<(string, object)>));
 				result = null;
 				goto end_IL_000e;
-				IL_00e7:
+				IL_00ea:
 				result = val.GetResult();
 				end_IL_000e:;
 			}
@@ -329,7 +329,9 @@ internal class UiActorFactory
 
 	private readonly Queue<UiPoolActor> Queue = new Queue<UiPoolActor>(15);
 
-	private int AsyncHandleId = LguiResourceManager.Instance.InvalidId;
+	private int AsyncHandleId = -1;
+
+	public bool HasPreloadCache => PoolCacheCount > 0;
 
 	private UiPoolActor Creator()
 	{
@@ -378,20 +380,18 @@ internal class UiActorFactory
 			CancelGetAsync();
 			return false;
 		}
+		if (!uiPoolActor.IsValid)
+		{
+			uiPoolActor.Clear();
+			return false;
+		}
 		Queue.Push(uiPoolActor);
-		if (uiPoolActor.IsValid)
+		UUIItem uiItem = uiPoolActor.UiItem;
+		if (uiItem != null)
 		{
-			UUIItem uiItem = uiPoolActor.UiItem;
-			if (uiItem != null)
-			{
-				uiItem.SetUIParent(PoolRootInternal, false);
-			}
-			uiPoolActor.EndTime = Time.Instance.Now + 30000.0;
+			uiItem.SetUIParent(PoolRootInternal, false);
 		}
-		else
-		{
-			uiPoolActor.EndTime = Time.Instance.Now;
-		}
+		uiPoolActor.EndTime = Time.Instance.Now + 30000.0;
 		return true;
 	}
 
@@ -420,6 +420,15 @@ internal class UiActorFactory
 		return allowGarbageCount - num;
 	}
 
+	public void TrimToCacheCount()
+	{
+		while (Queue.Size > PoolCacheCount)
+		{
+			UiPoolActor uiPoolActor = Queue.Pop();
+			Clearer(uiPoolActor);
+		}
+	}
+
 	public void Clear()
 	{
 		while (!Queue.Empty)
@@ -430,39 +439,39 @@ internal class UiActorFactory
 		Queue.Clear();
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadActorAsync_003Ed__13))]
+	[AsyncStateMachine(typeof(_003CLoadActorAsync_003Ed__16))]
 	private UniTask<AActor?> LoadActorAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadActorAsync_003Ed__13 obj = default;
+		_003CLoadActorAsync_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<AActor>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadActorAsync_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadActorAsync_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CGetAsync_003Ed__14))]
+	[AsyncStateMachine(typeof(_003CGetAsync_003Ed__17))]
 	public UniTask<UiPoolActor?> GetAsync(string path, UUIItem? parent = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetAsync_003Ed__14 obj = default;
+		_003CGetAsync_003Ed__17 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UiPoolActor>.Create();
 		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.parent = parent;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetAsync_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetAsync_003Ed__17>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void CancelGetAsync()
 	{
-		LguiResourceManager.Instance.CancelLoadPrefab(AsyncHandleId);
-		AsyncHandleId = LguiResourceManager.Instance.InvalidId;
+		LguiPrefabManager.Instance.CancelAsyncLoad(AsyncHandleId);
+		AsyncHandleId = -1;
 	}
 }

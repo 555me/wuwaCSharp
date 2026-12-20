@@ -120,21 +120,21 @@ public class PhantomArenaBadgeUnlockView : UiViewBase
 
 		public PhantomArenaBadgeUnlockView _003C_003E4__this;
 
-		private Awaiter<ULGUISpriteData_BaseObject> _003C_003Eu__1;
+		private Awaiter<ULGUISpriteData_BaseObject?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PhantomArenaBadgeUnlockView phantomArenaBadgeUnlockView = _003C_003E4__this;
 			try
@@ -148,7 +148,12 @@ public class PhantomArenaBadgeUnlockView : UiViewBase
 					phantomArenaBadgeUnlockView.BadgeId = PhantomArenaModel.Instance.BadgeUnlockQueue[0];
 					PhantomArenaModel.Instance.BadgeUnlockQueue.RemoveAt(0);
 					PhantomBattleBadge phantomBattleBadgeById = PhantomArenaConfig.Instance.GetPhantomBattleBadgeById(phantomArenaBadgeUnlockView.BadgeId);
-					val = new LoadAsyncPromise<ULGUISpriteData_BaseObject>(phantomBattleBadgeById.ShowIcon, (EResourceLoadPriority)100).Promise.GetAwaiter();
+					UniTaskCompletionSource<ULGUISpriteData_BaseObject?> promise = new UniTaskCompletionSource<ULGUISpriteData_BaseObject>();
+					LguiSpriteManager.Instance.LoadAsync(phantomBattleBadgeById.ShowIcon, (ULGUISpriteData_BaseObject? spriteData) =>
+					{
+						promise.TrySetResult(spriteData);
+					}, 100, "Ui.LoadAsync");
+					val = promise.Task.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -206,32 +211,32 @@ public class PhantomArenaBadgeUnlockView : UiViewBase
 
 		public PhantomArenaBadgeUnlockView _003C_003E4__this;
 
-		private Awaiter<ULGUISpriteData_BaseObject> _003C_003Eu__1;
+		private Awaiter<ULGUISpriteData_BaseObject?> _003C_003Eu__1;
 
 		private Awaiter _003C_003Eu__2;
 
 		private void MoveNext()
 		{
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PhantomArenaBadgeUnlockView phantomArenaBadgeUnlockView = _003C_003E4__this;
 			try
@@ -242,7 +247,7 @@ public class PhantomArenaBadgeUnlockView : UiViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00d0;
+					goto IL_00fe;
 				}
 				Awaiter val2;
 				if (num == 1)
@@ -250,14 +255,19 @@ public class PhantomArenaBadgeUnlockView : UiViewBase
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_014f;
+					goto IL_017f;
 				}
 				if (PhantomArenaModel.Instance.BadgeUnlockQueue.Count != 0)
 				{
 					phantomArenaBadgeUnlockView.BadgeId = PhantomArenaModel.Instance.BadgeUnlockQueue[0];
 					PhantomArenaModel.Instance.BadgeUnlockQueue.RemoveAt(0);
 					PhantomBattleBadge phantomBattleBadgeById = PhantomArenaConfig.Instance.GetPhantomBattleBadgeById(phantomArenaBadgeUnlockView.BadgeId);
-					val = new LoadAsyncPromise<ULGUISpriteData_BaseObject>(phantomBattleBadgeById.ShowIcon, (EResourceLoadPriority)100).Promise.GetAwaiter();
+					UniTaskCompletionSource<ULGUISpriteData_BaseObject?> promise = new UniTaskCompletionSource<ULGUISpriteData_BaseObject>();
+					LguiSpriteManager.Instance.LoadAsync(phantomBattleBadgeById.ShowIcon, (ULGUISpriteData_BaseObject? spriteData) =>
+					{
+						promise.TrySetResult(spriteData);
+					}, 100, "Ui.LoadAsync");
+					val = promise.Task.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -265,14 +275,14 @@ public class PhantomArenaBadgeUnlockView : UiViewBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CShowNextAsync_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_00d0;
+					goto IL_00fe;
 				}
 				goto end_IL_000e;
-				IL_014f:
+				IL_017f:
 				val2.GetResult();
 				phantomArenaBadgeUnlockView.IsWaitingChange = false;
 				goto end_IL_000e;
-				IL_00d0:
+				IL_00fe:
 				ULGUISpriteData_BaseObject result = val.GetResult();
 				phantomArenaBadgeUnlockView.BadgeSprite = result;
 				phantomArenaBadgeUnlockView.IsWaitingChange = true;
@@ -285,7 +295,7 @@ public class PhantomArenaBadgeUnlockView : UiViewBase
 					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowNextAsync_003Ed__10>(ref val2, ref this);
 					return;
 				}
-				goto IL_014f;
+				goto IL_017f;
 				end_IL_000e:;
 			}
 			catch (Exception exception)

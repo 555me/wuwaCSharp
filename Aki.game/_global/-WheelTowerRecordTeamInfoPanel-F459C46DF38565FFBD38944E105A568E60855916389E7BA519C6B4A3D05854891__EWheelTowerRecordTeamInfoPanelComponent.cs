@@ -3,5 +3,9 @@ internal enum _003CWheelTowerRecordTeamInfoPanel_003EF459C46DF38565FFBD38944E105
 	LayoutRole,
 	ItemRole,
 	LayoutBuff,
-	ItemBuff
+	ItemBuff,
+	SprBuffBgRed,
+	PnlHotBuffRole,
+	PnlAvatar,
+	ItemRoleAvatar
 }

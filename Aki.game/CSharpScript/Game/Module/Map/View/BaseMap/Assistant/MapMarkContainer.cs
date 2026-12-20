@@ -344,6 +344,7 @@ public class MapMarkContainer
 				CurrentUpdateSet.UnionWith(markItemsByType.Values);
 			}
 		}
+		CollectDarkTideTrackedInMiniMap();
 		CurrentUpdateSet.UnionWith(MarkItemTracking);
 		TempDeleteList.Clear();
 		foreach (MarkItem item3 in LastUpdateSet)
@@ -370,6 +371,30 @@ public class MapMarkContainer
 		foreach (MarkItem item4 in CurrentUpdateSet)
 		{
 			updateFunction(item4);
+		}
+	}
+
+	private void CollectDarkTideTrackedInMiniMap()
+	{
+		EMarkType[] array = new EMarkType[2]
+		{
+			EMarkType.DarkTidePing,
+			EMarkType.DarkTideBuilding
+		};
+		foreach (EMarkType markType in array)
+		{
+			Dictionary<int, MarkItem> markItemsByType = GetMarkItemsByType(markType);
+			if (markItemsByType == null)
+			{
+				continue;
+			}
+			foreach (MarkItem value in markItemsByType.Values)
+			{
+				if (value.IsTracked)
+				{
+					CurrentUpdateSet.Add(value);
+				}
+			}
 		}
 	}
 

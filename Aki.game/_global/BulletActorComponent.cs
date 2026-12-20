@@ -87,7 +87,7 @@ public class BulletActorComponent : BaseActorComponent
 				if (!((USceneComponent)val).bHiddenInGame)
 				{
 					((USceneComponent)val).SetHiddenInGame(true, false);
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "子弹碰撞盒显隐被修改", new ReadOnlySpan<(string, object)>(("Bullet", (object)bulletInfo.BulletRowName)));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "子弹碰撞盒显隐被修改", new ReadOnlySpan<(string, object)>(("Bullet", (object)bulletInfo.BulletRowName)));
 				}
 			}
 			UKuroRegionShapeComponent val2 = bulletInfo?.CollisionInfo?.RegionComponent;
@@ -113,7 +113,7 @@ public class BulletActorComponent : BaseActorComponent
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("EntityId", ((ObjectBase)(((EntityComponent)this).Entity?)).Id);
 						buffer[1] = ("BulletRowName", bulletInfo?.BulletRowName);
-						instance.Error((ELogModule)72, (ELogAuthor)17, "子弹回收时发现子弹缩放值异常", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)74, (ELogAuthor)17, "子弹回收时发现子弹缩放值异常", (ReadOnlySpan<(string, object)>)buffer);
 					}
 				}
 				if (!NeedDetach && ActorInternal.GetAttachParentActor() != null)
@@ -122,7 +122,7 @@ public class BulletActorComponent : BaseActorComponent
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("EntityId", ((ObjectBase)(((EntityComponent)this).Entity?)).Id);
 					buffer2[1] = ("BulletRowName", bulletInfo?.BulletRowName);
-					instance2.Error((ELogModule)72, (ELogAuthor)17, "子弹回收时发现子弹仍Attach在别的实体上", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)74, (ELogAuthor)17, "子弹回收时发现子弹仍Attach在别的实体上", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 			}
 			AActor? actorInternal = ActorInternal;

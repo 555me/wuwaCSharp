@@ -11,7 +11,7 @@ public sealed class PrivateChatDataResponse : IMessage<PrivateChatDataResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LoadSuccFieldNumber = 13;
+	public const int LoadSuccFieldNumber = 12;
 
 	private bool loadSucc_;
 
@@ -126,7 +126,7 @@ public sealed class PrivateChatDataResponse : IMessage<PrivateChatDataResponse>,
 	{
 		if (LoadSucc)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(LoadSucc);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PrivateChatDataResponse : IMessage<PrivateChatDataResponse>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

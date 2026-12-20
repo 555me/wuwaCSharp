@@ -502,7 +502,7 @@ internal class PhantomArenaMapEntranceDetailPanel : UiPanelBase
 		int[] groupConditionIds = ConditionConfig.Instance.GetGroupConditionIds(phantomBattleChallenge.OpenConditionGroupId);
 		if (groupConditionIds == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "获取条件组失败", new ReadOnlySpan<(string, object)>(("OpenConditionGroupId", (object)phantomBattleChallenge.OpenConditionGroupId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "获取条件组失败", new ReadOnlySpan<(string, object)>(("OpenConditionGroupId", (object)phantomBattleChallenge.OpenConditionGroupId)));
 			return;
 		}
 		string firstUnFinishCondition = GetFirstUnFinishCondition(groupConditionIds);
@@ -580,7 +580,7 @@ internal class PhantomArenaMapEntranceDetailPanel : UiPanelBase
 		int[] groupConditionIds = ConditionConfig.Instance.GetGroupConditionIds(phantomBattleChallenge.OpenConditionGroupId);
 		if (groupConditionIds == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "获取条件组失败", new ReadOnlySpan<(string, object)>(("OpenConditionGroupId", (object)phantomBattleChallenge.OpenConditionGroupId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "获取条件组失败", new ReadOnlySpan<(string, object)>(("OpenConditionGroupId", (object)phantomBattleChallenge.OpenConditionGroupId)));
 			return;
 		}
 		PhantomBattleChallengeInfo permanentChallengeData = PhantomArenaModel.Instance.GetPermanentChallengeData(ChallengeId);
@@ -590,7 +590,7 @@ internal class PhantomArenaMapEntranceDetailPanel : UiPanelBase
 			Nullable conditionConfig = ConditionConfig.Instance.GetConditionConfig(num);
 			if (!conditionConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "获取条件配置失败", new ReadOnlySpan<(string, object)>(("ConditionId", (object)num)));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "获取条件配置失败", new ReadOnlySpan<(string, object)>(("ConditionId", (object)num)));
 				continue;
 			}
 			int accessType = -1;

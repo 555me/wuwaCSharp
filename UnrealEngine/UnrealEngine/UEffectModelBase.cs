@@ -5,7 +5,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGameplay.EffectModelBase")]
-[UnrealStructLayout(128, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 128)]
+[UnrealStructLayout(152, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 152)]
 public class UEffectModelBase : UPrimaryDataAsset, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroGameplay.EffectModelBase";
@@ -49,6 +49,8 @@ public class UEffectModelBase : UPrimaryDataAsset, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_NeedDisableWithActor;
 
 	internal static int __PropertyOffset_NeverDisableWithActor;
+
+	internal static int __PropertyOffset_bIgnoreMeshHiddenOnRebind;
 
 	internal static int __PropertyOffset_SuperFarProgramFlag;
 
@@ -271,6 +273,18 @@ public class UEffectModelBase : UPrimaryDataAsset, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(bool*)(NativePtr + __PropertyOffset_NeverDisableWithActor) = value;
+		}
+	}
+
+	public unsafe bool bIgnoreMeshHiddenOnRebind
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bIgnoreMeshHiddenOnRebind);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bIgnoreMeshHiddenOnRebind) = value;
 		}
 	}
 

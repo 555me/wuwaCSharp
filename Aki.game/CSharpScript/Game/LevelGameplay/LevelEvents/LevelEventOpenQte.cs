@@ -56,13 +56,13 @@ public class LevelEventOpenQte : LevelEventBase
 		Entity targetEntityByContext = GetTargetEntityByContext(val.LevelQteEntity, context);
 		if (targetEntityByContext == null || !((ObjectBase)targetEntityByContext).Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventOpenQte] 找不到对应的QTE实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventOpenQte] 找不到对应的QTE实体", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		LevelQteComponent component = targetEntityByContext.GetComponent<LevelQteComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventOpenQte] 实体缺少LevelQte组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventOpenQte] 实体缺少LevelQte组件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return component.StartQte();
@@ -85,7 +85,7 @@ public class LevelEventOpenQte : LevelEventBase
 		case 2:
 			if (!(context is TriggerContext triggerContext2) || !triggerContext2.OtherEntityId.HasValue)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventOpenQte] context数据异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventOpenQte] context数据异常", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

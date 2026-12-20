@@ -11,15 +11,15 @@ public sealed class TeamChallengeRequest : IMessage<TeamChallengeRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 2;
+	public const int InstIdFieldNumber = 15;
 
 	private int instId_;
 
-	public const int IsInviteTeammateFieldNumber = 10;
+	public const int IsInviteTeammateFieldNumber = 2;
 
 	private bool isInviteTeammate_;
 
-	public const int InstEnterIdFieldNumber = 5;
+	public const int InstEnterIdFieldNumber = 7;
 
 	private int instEnterId_;
 
@@ -178,20 +178,20 @@ public sealed class TeamChallengeRequest : IMessage<TeamChallengeRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InstId != 0)
+		if (IsInviteTeammate)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt32(InstId);
+			output.WriteBool(IsInviteTeammate);
 		}
 		if (InstEnterId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(InstEnterId);
 		}
-		if (IsInviteTeammate)
+		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)80);
-			output.WriteBool(IsInviteTeammate);
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class TeamChallengeRequest : IMessage<TeamChallengeRequest>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				InstId = input.ReadInt32();
+				IsInviteTeammate = input.ReadBool();
 				break;
-			case 40u:
+			case 56u:
 				InstEnterId = input.ReadInt32();
 				break;
-			case 80u:
-				IsInviteTeammate = input.ReadBool();
+			case 120u:
+				InstId = input.ReadInt32();
 				break;
 			}
 		}

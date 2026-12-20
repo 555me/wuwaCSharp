@@ -287,7 +287,7 @@ public class HandBookModel : ModelBase
 		case 8:
 			return EHandBookTabType.Noun;
 		default:
-			Log.Instance.Error((ELogModule)183, (ELogAuthor)5, "GetClientHandBookType 错误，不在目标类型内", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)186, (ELogAuthor)5, "GetClientHandBookType 错误，不在目标类型内", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return EHandBookTabType.Monster;
 		}
 	}

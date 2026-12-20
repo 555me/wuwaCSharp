@@ -18,7 +18,7 @@ public class DataLayerSwitchAbortSignal : ISequenceAbortSignal
 
 	public void Abort()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "DataLayerSwitchAbortSignal:Abort", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "DataLayerSwitchAbortSignal:Abort", default(ReadOnlySpan<(string, object)>));
 		GameModeModel.Instance?.SwitchDataLayerContext.AbortDataLayerSwitch();
 	}
 }

@@ -17,13 +17,13 @@ public sealed class BabelTowerRankListResponse : IMessage<BabelTowerRankListResp
 
 	private ErrorCode errorCode_;
 
-	public const int FriendPassDataFieldNumber = 14;
+	public const int FriendPassDataFieldNumber = 2;
 
-	private static readonly FieldCodec<PublicBabelTowerInfo> _repeated_friendPassData_codec = FieldCodec.ForMessage<PublicBabelTowerInfo>(114u, PublicBabelTowerInfo.Parser);
+	private static readonly FieldCodec<PublicBabelTowerInfo> _repeated_friendPassData_codec = FieldCodec.ForMessage<PublicBabelTowerInfo>(18u, PublicBabelTowerInfo.Parser);
 
 	private readonly RepeatedField<PublicBabelTowerInfo> friendPassData_ = new RepeatedField<PublicBabelTowerInfo>();
 
-	public const int SelfPassDataFieldNumber = 4;
+	public const int SelfPassDataFieldNumber = 13;
 
 	private PublicBabelTowerInfo selfPassData_;
 
@@ -174,12 +174,12 @@ public sealed class BabelTowerRankListResponse : IMessage<BabelTowerRankListResp
 			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
+		friendPassData_.WriteTo(ref output, _repeated_friendPassData_codec);
 		if (selfPassData_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)SelfPassData);
 		}
-		friendPassData_.WriteTo(ref output, _repeated_friendPassData_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -253,15 +253,15 @@ public sealed class BabelTowerRankListResponse : IMessage<BabelTowerRankListResp
 			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 34u:
+			case 18u:
+				friendPassData_.AddEntriesFrom(ref input, _repeated_friendPassData_codec);
+				break;
+			case 106u:
 				if (selfPassData_ == null)
 				{
 					SelfPassData = new PublicBabelTowerInfo();
 				}
 				input.ReadMessage((IMessage)(object)SelfPassData);
-				break;
-			case 114u:
-				friendPassData_.AddEntriesFrom(ref input, _repeated_friendPassData_codec);
 				break;
 			}
 		}

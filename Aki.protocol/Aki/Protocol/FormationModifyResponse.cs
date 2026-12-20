@@ -11,11 +11,11 @@ public sealed class FormationModifyResponse : IMessage<FormationModifyResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FormationFieldNumber = 11;
+	public const int FormationFieldNumber = 4;
 
 	private Formation formation_;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class FormationModifyResponse : IMessage<FormationModifyResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (formation_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Formation);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class FormationModifyResponse : IMessage<FormationModifyResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 34u:
 				if (formation_ == null)
 				{
 					Formation = new Formation();
 				}
 				input.ReadMessage((IMessage)(object)Formation);
+				break;
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

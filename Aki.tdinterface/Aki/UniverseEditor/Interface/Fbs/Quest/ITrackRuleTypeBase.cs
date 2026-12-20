@@ -21,11 +21,6 @@ public struct ITrackRuleTypeBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITrackRuleTypeBase GetRootAsITrackRuleTypeBase(ByteBuffer _bb)
 	{
 		return GetRootAsITrackRuleTypeBase(_bb, default);
@@ -47,53 +42,5 @@ public struct ITrackRuleTypeBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITrackRuleTypeBase> CreateITrackRuleTypeBase(FlatBufferBuilder builder, ETrackRuleType Type = ETrackRuleType.FindLastMatchState)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITrackRuleTypeBase(builder);
-	}
-
-	public static void StartITrackRuleTypeBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETrackRuleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITrackRuleTypeBase> EndITrackRuleTypeBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITrackRuleTypeBase>(builder.EndTable());
-	}
-
-	public ITrackRuleTypeBaseT UnPack()
-	{
-		ITrackRuleTypeBaseT trackRuleTypeBaseT = new ITrackRuleTypeBaseT();
-		UnPackTo(trackRuleTypeBaseT);
-		return trackRuleTypeBaseT;
-	}
-
-	public void UnPackTo(ITrackRuleTypeBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITrackRuleTypeBase> Pack(FlatBufferBuilder builder, ITrackRuleTypeBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITrackRuleTypeBase(builder, _o.Type);
 	}
 }

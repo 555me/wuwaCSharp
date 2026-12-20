@@ -13,13 +13,13 @@ public sealed class FlySkinAllUnLoadResponse : IMessage<FlySkinAllUnLoadResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int UnLoadSkinRolesFieldNumber = 9;
+	public const int UnLoadSkinRolesFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_unLoadSkinRoles_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_unLoadSkinRoles_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> unLoadSkinRoles_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class FlySkinAllUnLoadResponse : IMessage<FlySkinAllUnLoadResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		unLoadSkinRoles_.WriteTo(ref output, _repeated_unLoadSkinRoles_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
+		unLoadSkinRoles_.WriteTo(ref output, _repeated_unLoadSkinRoles_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class FlySkinAllUnLoadResponse : IMessage<FlySkinAllUnLoadResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-			case 74u:
-				unLoadSkinRoles_.AddEntriesFrom(ref input, _repeated_unLoadSkinRoles_codec);
-				break;
-			case 96u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 120u:
+			case 122u:
+				unLoadSkinRoles_.AddEntriesFrom(ref input, _repeated_unLoadSkinRoles_codec);
 				break;
 			}
 		}

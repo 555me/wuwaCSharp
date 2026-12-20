@@ -71,11 +71,44 @@ public class VideoBpModel : ModelBase
 		return null;
 	}
 
+	public void UpdateVideoBpAttach(bool attachToCharacter)
+	{
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		if (VideoBpInternal == null)
+		{
+			return;
+		}
+		if (!attachToCharacter)
+		{
+			DetachVideoBp();
+			return;
+		}
+		TsBaseCharacter baseCharacter = Global.BaseCharacter;
+		if (baseCharacter == null)
+		{
+			Log.Instance.Warn((ELogModule)136, (ELogAuthor)75, "[VideoBp]挂接角色失败:BaseCharacter为空", default(ReadOnlySpan<(string, object)>));
+		}
+		else
+		{
+			((AActor)VideoBpInternal).K2_AttachToActor((AActor)(object)baseCharacter, FName.op_Implicit((string)null), (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)1, false, true);
+		}
+	}
+
+	private void DetachVideoBp()
+	{
+		BP_MediaDissolveManagea_C? videoBpInternal = VideoBpInternal;
+		if (((videoBpInternal != null) ? ((AActor)videoBpInternal).GetAttachParentActor() : null) != null)
+		{
+			((AActor)VideoBpInternal).K2_DetachFromActor((EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
+		}
+	}
+
 	public void RemoveVideoBp()
 	{
 		if (VideoBpInternal != null)
 		{
 			Log.Instance.Info((ELogModule)25, (ELogAuthor)46, "[VideoBp]成功移除VideoBp蓝图", default(ReadOnlySpan<(string, object)>));
+			DetachVideoBp();
 			ActorSystem.Instance.Put("VideoBpModel", (AActor)(object)VideoBpInternal, (TClearFunction)null);
 			VideoBpInternal = null;
 		}

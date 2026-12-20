@@ -13,15 +13,15 @@ public sealed class ConfirmResourceQuestNotify : IMessage<ConfirmResourceQuestNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdsFieldNumber = 8;
+	public const int QuestIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> questIds_ = new RepeatedField<int>();
 
-	public const int SceneInfoFieldNumber = 10;
+	public const int SceneInfoFieldNumber = 8;
 
-	private static readonly FieldCodec<ConfirmResourceSceneInfo> _repeated_sceneInfo_codec = FieldCodec.ForMessage<ConfirmResourceSceneInfo>(82u, ConfirmResourceSceneInfo.Parser);
+	private static readonly FieldCodec<ConfirmResourceSceneInfo> _repeated_sceneInfo_codec = FieldCodec.ForMessage<ConfirmResourceSceneInfo>(66u, ConfirmResourceSceneInfo.Parser);
 
 	private readonly RepeatedField<ConfirmResourceSceneInfo> sceneInfo_ = new RepeatedField<ConfirmResourceSceneInfo>();
 
@@ -131,8 +131,8 @@ public sealed class ConfirmResourceQuestNotify : IMessage<ConfirmResourceQuestNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		questIds_.WriteTo(ref output, _repeated_questIds_codec);
 		sceneInfo_.WriteTo(ref output, _repeated_sceneInfo_codec);
+		questIds_.WriteTo(ref output, _repeated_questIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,12 +184,12 @@ public sealed class ConfirmResourceQuestNotify : IMessage<ConfirmResourceQuestNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
 			case 66u:
-				questIds_.AddEntriesFrom(ref input, _repeated_questIds_codec);
-				break;
-			case 82u:
 				sceneInfo_.AddEntriesFrom(ref input, _repeated_sceneInfo_codec);
+				break;
+			case 120u:
+			case 122u:
+				questIds_.AddEntriesFrom(ref input, _repeated_questIds_codec);
 				break;
 			}
 		}

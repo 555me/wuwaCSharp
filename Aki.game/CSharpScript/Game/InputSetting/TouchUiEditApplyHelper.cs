@@ -40,7 +40,7 @@ public class TouchUiEditApplyHelper : IStaticVariableResetter
 		AActor rootActor = panel.GetRootActor();
 		if (rootActor == null || !((UnrealObject)rootActor).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)282, (ELogAuthor)75, "遍历触屏键位失败, 传入的Panel可能已经销毁, 请检查调用时机", new ReadOnlySpan<(string, object)>(("Panel", (object)resId)));
+			Log.Instance.Warn((ELogModule)285, (ELogAuthor)75, "遍历触屏键位失败, 传入的Panel可能已经销毁, 请检查调用时机", new ReadOnlySpan<(string, object)>(("Panel", (object)resId)));
 			return;
 		}
 		UActorComponent componentByClass = rootActor.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(ULGUIComponentsRegistry.StaticClass()));
@@ -79,7 +79,7 @@ public class TouchUiEditApplyHelper : IStaticVariableResetter
 		AActor rootActor = panel.GetRootActor();
 		if (rootActor == null || !((UnrealObject)rootActor).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)282, (ELogAuthor)75, "遍历触屏键位失败, 传入的Panel可能已经销毁, 请检查调用时机", new ReadOnlySpan<(string, object)>(("Panel", (object)resId)));
+			Log.Instance.Warn((ELogModule)285, (ELogAuthor)75, "遍历触屏键位失败, 传入的Panel可能已经销毁, 请检查调用时机", new ReadOnlySpan<(string, object)>(("Panel", (object)resId)));
 			return;
 		}
 		UActorComponent componentByClass = rootActor.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(ULGUIComponentsRegistry.StaticClass()));

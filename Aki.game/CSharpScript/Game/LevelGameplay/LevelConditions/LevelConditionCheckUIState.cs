@@ -13,7 +13,7 @@ public class LevelConditionCheckUIState : LevelConditionBase
 		string limitParams2 = inConditionInfo.GetLimitParams("UIState");
 		if (limitParams == null || limitParams2 == null || !int.TryParse(limitParams2, out var result))
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的参数不符合条件类型{ELevelGeneralCondition.CheckUIState}的定义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的参数不符合条件类型{ELevelGeneralCondition.CheckUIState}的定义", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (result != 0)

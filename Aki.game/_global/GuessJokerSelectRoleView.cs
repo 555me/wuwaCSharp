@@ -370,7 +370,7 @@ public class GuessJokerSelectRoleView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 	{
 		if (CurCameraSettingName != null)
 		{
-			Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "【action】Push Camera：" + CurCameraSettingName, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "【action】Push Camera：" + CurCameraSettingName, default(ReadOnlySpan<(string, object)>));
 			UiCameraModel.Instance.PushCameraHandleByHandleName(CurCameraSettingName);
 		}
 	}

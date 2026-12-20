@@ -147,7 +147,7 @@ public class SolarSchoolDayChangeLoadingView(UiViewInfo info) : UiTickViewBase(i
 		GameAudioController.Instance.UpdateLoadingType(ELoadingPerform.Loading);
 		if (!(OpenParam is SolarSchoolDayChangeLoadingParam solarSchoolDayChangeLoadingParam) || string.IsNullOrEmpty(solarSchoolDayChangeLoadingParam.SequenceName))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 跨天全屏动效打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 跨天全屏动效打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 			CloseSelf();
 			return;
 		}

@@ -314,7 +314,15 @@ public class ComboTeachingModel : ModelBase
 		{
 			return comboTeachingInfo;
 		}
-		string text = comboConfig.KeyID(index).Split(';')[0];
+		string[] array = comboConfig.KeyID(index).Trim().TrimStart('<')
+			.TrimEnd('>')
+			.Trim()
+			.Split(';');
+		string text = array[0];
+		if (array.Length > 1 && !string.IsNullOrEmpty(array[1]))
+		{
+			comboTeachingInfo.DisplaySkillId = int.Parse(array[1]);
+		}
 		bool flag = text.Contains('#');
 		bool isShowTag = comboConfig.IconTagTextLength > index && comboConfig.IconTagText(index) != "";
 		float holdTotalTime = (flag ? float.Parse(text.Split('#')[1]) : 0f);
@@ -323,6 +331,74 @@ public class ComboTeachingModel : ModelBase
 		comboTeachingInfo.HoldTotalTime = holdTotalTime;
 		comboTeachingInfo.ActionInfo = (flag ? text.Split('#')[0] : text);
 		return comboTeachingInfo;
+	}
+
+	public int PrepareNodeGroups(ComboTeaching comboConfig, List<IComboTeachingInfo> nodes)
+	{
+		int num = -1;
+		int num2 = 0;
+		bool flag = false;
+		bool flag2 = false;
+		int num3 = 1;
+		for (int i = 0; i < nodes.Count; i++)
+		{
+			string text = ((i < comboConfig.KeyIDLength) ? comboConfig.KeyID(i) : null);
+			bool flag3 = string.IsNullOrEmpty(text);
+			nodes[i].BackgroundNodeCount = ((!flag3) ? 1 : 0);
+			if (flag3)
+			{
+				if (num2 > 0)
+				{
+					flag = true;
+				}
+				continue;
+			}
+			text = text.Trim();
+			if (text.StartsWith('<'))
+			{
+				if (num2 == 0)
+				{
+					num = i;
+					flag = false;
+				}
+				else
+				{
+					flag = true;
+				}
+				num2++;
+			}
+			if (!text.EndsWith('>'))
+			{
+				continue;
+			}
+			if (num2 == 0)
+			{
+				flag2 = true;
+				continue;
+			}
+			num2--;
+			if (num2 > 0)
+			{
+				continue;
+			}
+			if (flag)
+			{
+				flag2 = true;
+				continue;
+			}
+			int num4 = i - num + 1;
+			nodes[num].BackgroundNodeCount = num4;
+			for (int j = num + 1; j <= i; j++)
+			{
+				nodes[j].BackgroundNodeCount = 0;
+			}
+			num3 = Math.Max(num3, num4);
+		}
+		if (flag2 || num2 > 0)
+		{
+			Log.Instance.Warn((ELogModule)201, (ELogAuthor)96, "教学节点分组标记未配对、嵌套或跨过状态检测节点，相关操作保留独立背景", new ReadOnlySpan<(string, object)>(("comboId", (object)comboConfig.Id)));
+		}
+		return num3;
 	}
 
 	public void ResetComboConfig()

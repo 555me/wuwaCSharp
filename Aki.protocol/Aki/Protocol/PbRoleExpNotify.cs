@@ -11,15 +11,15 @@ public sealed class PbRoleExpNotify : IMessage<PbRoleExpNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 9;
+	public const int RoleIdFieldNumber = 5;
 
 	private int roleId_;
 
-	public const int ExpFieldNumber = 14;
+	public const int ExpFieldNumber = 1;
 
 	private int exp_;
 
-	public const int LevelFieldNumber = 15;
+	public const int LevelFieldNumber = 3;
 
 	private int level_;
 
@@ -178,20 +178,20 @@ public sealed class PbRoleExpNotify : IMessage<PbRoleExpNotify>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(RoleId);
-		}
 		if (Exp != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Exp);
 		}
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(Level);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PbRoleExpNotify : IMessage<PbRoleExpNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				RoleId = input.ReadInt32();
-				break;
-			case 112u:
+			case 8u:
 				Exp = input.ReadInt32();
 				break;
-			case 120u:
+			case 24u:
 				Level = input.ReadInt32();
+				break;
+			case 40u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

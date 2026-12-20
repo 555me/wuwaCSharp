@@ -48,14 +48,14 @@ public class FragmentMemoryController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20573, (Action<IMessage, CallbackStatus>)OnPhotoMemoryUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)21614, (Action<IMessage, CallbackStatus>)OnPhotoMemoryCollectNotify);
+		Net.Instance.Register((ENotifyMessageId)22112, (Action<IMessage, CallbackStatus>)OnPhotoMemoryUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26815, (Action<IMessage, CallbackStatus>)OnPhotoMemoryCollectNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20573);
-		Net.Instance.UnRegister((ENotifyMessageId)21614);
+		Net.Instance.UnRegister((ENotifyMessageId)22112);
+		Net.Instance.UnRegister((ENotifyMessageId)26815);
 	}
 
 	private void OnLoadingNetDataDone()
@@ -126,7 +126,7 @@ public class FragmentMemoryController : ControllerBase
 
 	public void RequestPhotoMemory()
 	{
-		Net.Instance.Call((ERequestMessageId)25225, (IMessage)(object)PhotoMemoryRequest.Create(), (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18699, (IMessage)(object)PhotoMemoryRequest.Create(), (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -140,7 +140,7 @@ public class FragmentMemoryController : ControllerBase
 		PhotoMemoryRewardRequest val = PhotoMemoryRewardRequest.Create();
 		val.CollectIds.Clear();
 		val.CollectIds.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)27468, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22466, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -149,7 +149,7 @@ public class FragmentMemoryController : ControllerBase
 			PhotoMemoryRewardResponse val2 = (PhotoMemoryRewardResponse)msg;
 			if (val2 != null && (int)val2.Error != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 15832);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 24184);
 			}
 		}), 0);
 	}

@@ -133,7 +133,7 @@ public class ElementalCasketModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("entityId", entityId);
 			buffer[1] = ("all", internalPlayerElementalFieldBlockHolders);
-			instance.Error((ELogModule)107, (ELogAuthor)73, "RemovePlayerElementalFieldBlockHolder: not found", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)73, "RemovePlayerElementalFieldBlockHolder: not found", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return internalPlayerElementalFieldBlockHolders.Count == 0;
@@ -172,7 +172,7 @@ public class ElementalCasketModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "ReleaseFireFieldBlock: FireFieldBlockRequestCount is 0, 有不成对的", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "ReleaseFireFieldBlock: FireFieldBlockRequestCount is 0, 有不成对的", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

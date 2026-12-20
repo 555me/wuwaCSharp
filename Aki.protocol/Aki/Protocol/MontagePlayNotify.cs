@@ -11,11 +11,11 @@ public sealed class MontagePlayNotify : IMessage<MontagePlayNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 2;
+	public const int SkillIdFieldNumber = 1;
 
 	private long skillId_;
 
-	public const int MontageIndexFieldNumber = 9;
+	public const int MontageIndexFieldNumber = 11;
 
 	private int montageIndex_;
 
@@ -153,12 +153,12 @@ public sealed class MontagePlayNotify : IMessage<MontagePlayNotify>, IMessage, I
 	{
 		if (SkillId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(SkillId);
 		}
 		if (MontageIndex != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(MontageIndex);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MontagePlayNotify : IMessage<MontagePlayNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				SkillId = input.ReadInt64();
 				break;
-			case 72u:
+			case 88u:
 				MontageIndex = input.ReadInt32();
 				break;
 			}

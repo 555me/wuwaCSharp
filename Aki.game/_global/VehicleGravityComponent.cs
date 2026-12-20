@@ -18,7 +18,7 @@ public class VehicleGravityComponent : BaseGravityComponent
 		VehicleMoveComp = ((EntityComponent)this).Entity.GetComponent<VehicleMoveComponent>();
 		if (VehicleMoveComp == null)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)4, "[VehicleGravityComponent] VehicleMoveComponent not found", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)4, "[VehicleGravityComponent] VehicleMoveComponent not found", default(ReadOnlySpan<(string, object)>));
 		}
 		PerformComp = ((EntityComponent)this).Entity.GetComponent<BaseVehiclePerformComponent>();
 		InitGravityDirect();
@@ -33,7 +33,7 @@ public class VehicleGravityComponent : BaseGravityComponent
 		return base.OnEnd();
 	}
 
-	protected override void ApplyGravityToMoveComp(Vector direction, bool clearGround = true, float overrideSmoothTime = -1f, bool withoutRotate = false)
+	protected override void ApplyGravityToMoveComp(Vector direction, bool clearGround = true, float overrideSmoothTime = -1f, bool withoutRotate = false, bool clearInput = true)
 	{
 		if (VehicleMoveComp != null)
 		{

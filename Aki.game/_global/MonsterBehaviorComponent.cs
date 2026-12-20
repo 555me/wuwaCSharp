@@ -181,7 +181,7 @@ public class MonsterBehaviorComponent : EntityComponent
 			Vector actorLocationProxy = ActorComp.ActorLocationProxy;
 			MonsterDrownPush val = new MonsterDrownPush();
 			val.Pos = actorLocationProxy.ToProtocolVector();
-			CombatNet.Instance.Send((EPushMessageId)26858, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)18852, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 

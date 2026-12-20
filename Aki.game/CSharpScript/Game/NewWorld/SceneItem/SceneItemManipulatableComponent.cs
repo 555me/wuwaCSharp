@@ -530,7 +530,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 			EntityGravityDirect = GravityUtils.Instance.GetGravityDirectByEntityData(pbEntityInitData);
 		}
 		EventSystem.Instance.AddWithTarget<int, bool>(((EntityComponent)this).Entity, EEventName.OnSceneItemStateChange, OnStateChanged);
-		EventSystem.Instance.AddWithTarget<int, int?>(((EntityComponent)this).Entity, EEventName.OnManipulatableSceneItemPosInFoundation, OnPosInFoundation);
+		EventSystem.Instance.AddWithTarget<int, int?, FoundationLeaveReason>(((EntityComponent)this).Entity, EEventName.OnManipulatableSceneItemPosInFoundation, OnPosInFoundation);
 		EventSystem.Instance.Add(EEventName.OnManipulateCancelChanting, (Action)OnManipulateCancelChanting);
 		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, OnSceneInteractionLoadCompleted);
 		EventSystem.Instance.AddWithTarget<bool>(((EntityComponent)this).Entity, EEventName.OnSceneItemSwitchMoveControl, OnMoveControlChanged);
@@ -646,7 +646,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				ref(string, object) reference = ref buffer[3];
 				TeleControl2? config = Config;
 				reference = ("path", (config != null) ? config.BaseCfg.CommonConfig : null);
-				instance.Error((ELogModule)74, (ELogAuthor)20, "[Manipulate] 加载控物配置失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)20, "[Manipulate] 加载控物配置失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -907,7 +907,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("被控物Id", CreatureDataComponent.GetPbDataId());
 				buffer[1] = ("底座Id", CreatureDataComponent.RelationId);
-				instance.Info((ELogModule)74, (ELogAuthor)32, "[ManipulatableComp] 被控物比底座先加载完成", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)76, (ELogAuthor)32, "[ManipulatableComp] 被控物比底座先加载完成", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (entityByPbDataId != null && entityByPbDataId.IsInit && (sceneItemActorComponent == null || !sceneItemActorComponent.GetIsSceneInteractionLoadCompleted()))
 			{
@@ -916,7 +916,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("被控物Id", CreatureDataComponent.GetPbDataId());
 				buffer2[1] = ("底座Id", CreatureDataComponent.RelationId);
-				instance2.Info((ELogModule)74, (ELogAuthor)32, "[ManipulatableComp] 底座实体加载完成，但预制体未加载完成", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)76, (ELogAuthor)32, "[ManipulatableComp] 底座实体加载完成，但预制体未加载完成", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 	}
@@ -1166,7 +1166,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 		{
 			EventSystem.Instance.RemoveWithTarget<bool>(((EntityComponent)this).Entity, EEventName.OnSceneItemSwitchMoveControl, OnMoveControlChanged);
 		}
-		EventSystem.Instance.RemoveWithTarget<int, int?>(((EntityComponent)this).Entity, EEventName.OnManipulatableSceneItemPosInFoundation, OnPosInFoundation);
+		EventSystem.Instance.RemoveWithTarget<int, int?, FoundationLeaveReason>(((EntityComponent)this).Entity, EEventName.OnManipulatableSceneItemPosInFoundation, OnPosInFoundation);
 		EventSystem.Instance.Remove(EEventName.OnManipulateCancelChanting, (Action)OnManipulateCancelChanting);
 		if (EventSystem.Instance.Has<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, CheckOutletWaitEntity))
 		{
@@ -1309,7 +1309,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 		{
 			return false;
 		}
-		return true;
+		return component.GetDelayDischarge(((EntityComponent)this).Entity).GetValueOrDefault() <= 0;
 	}
 
 	private void LoadMismatchSeq(string mismatchSeq)
@@ -1417,7 +1417,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 			MoveSceneItemResetPositionRequest val5 = MoveSceneItemResetPositionRequest.Create();
 			val5.EntityId = MathUtils.Instance.NumberToLong(CreatureDataComponent.GetCreatureDataId());
 			val5.ResetEntityId = areaId;
-			Net.Instance.Call((ERequestMessageId)27648, (IMessage)(object)val5, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)15338, (IMessage)(object)val5, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1431,7 +1431,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				ErrorCode errorCode = val6.ErrorCode;
 				if ((int)errorCode != 0 && (int)errorCode != 1000055)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val6.ErrorCode, (EResponseMessageId)24551);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val6.ErrorCode, (EResponseMessageId)29276);
 				}
 			}), 0);
 		}
@@ -1469,7 +1469,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				buffer[3] = ("state", state);
 				buffer[4] = ("fromRemote", fromRemote);
 				buffer[5] = ("场景物件状态", LevelTagComponent?.GetTagNames());
-				instance.Error((ELogModule)74, (ELogAuthor)20, "[Manipulate] 设置了无效的控物状态", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)20, "[Manipulate] 设置了无效的控物状态", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (LoadingBaseConfigFinish)
 			{
@@ -1498,16 +1498,51 @@ public class SceneItemManipulatableComponent : EntityComponent
 		}
 	}
 
-	private void OnPosInFoundation(int relationId, int? matchCfgIndex)
+	private void OnPosInFoundation(int relationId, int? matchCfgIndex, FoundationLeaveReason leaveReason)
 	{
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Invalid comparison between Unknown and I4
 		if (relationId != 0)
 		{
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(relationId);
 			CheckOutlet(entityByPbDataId, matchCfgIndex);
 		}
+		else if ((int)leaveReason == 2)
+		{
+			AutoDischargeFromOutlet();
+		}
 		else
 		{
 			CancelRelation();
+		}
+	}
+
+	private void AutoDischargeFromOutlet()
+	{
+		if (CastFreeState == null)
+		{
+			CancelRelation();
+			return;
+		}
+		SceneItemOutletComponent? activatedOutlet = ActivatedOutlet;
+		Entity val = ((activatedOutlet != null) ? ((EntityComponent)activatedOutlet).Entity : null);
+		SceneItemMovementSyncComponent? movementSyncComp = MovementSyncComp;
+		if (movementSyncComp != null && movementSyncComp.HasMoveAuthority())
+		{
+			CastFreeState.NeedNotifyServer = false;
+			CastFreeState.NeedResetPhysicsMode = false;
+			SetState(EManipulatableState.BeCastingFree, "AutoDischargeFromOutlet");
+		}
+		string text = ((val == null || !((ObjectBase)val).Valid) ? null : ActivatedOutlet?.GetMismatchSequence(((EntityComponent)this).Entity));
+		if (val == null || !((ObjectBase)val).Valid || text == null)
+		{
+			CancelRelation();
+			ActorComp.PhysicsMode = SceneItemActorComponent.EPhysicsMode.DynamicWaitSleep;
+			TryEnableTick();
+		}
+		else
+		{
+			TryPlayMismatchSequence(val);
 		}
 	}
 
@@ -1656,15 +1691,15 @@ public class SceneItemManipulatableComponent : EntityComponent
 
 	private void DisplaceCheck()
 	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		if (ForceMoving)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		if (PlayingMatchSequence || ForceMoving)
 		{
 			return;
 		}
@@ -1742,7 +1777,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 			num2 /= (double)delta * TimeUtil.Instance.Millisecond;
 			if (ManipulateBaseConfig.打开速度Log)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[Manipulate] 速度", new ReadOnlySpan<(string, object)>(("size", (object)num)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[Manipulate] 速度", new ReadOnlySpan<(string, object)>(("size", (object)num)));
 			}
 			if (num < (double)ManipulateBaseConfig.可再被控速度最小值)
 			{
@@ -1807,9 +1842,9 @@ public class SceneItemManipulatableComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("location", ActorComp?.ActorLocationProxy);
 		buffer[1] = ("id", CreatureDataComponent?.GetPbDataId());
-		instance.Info((ELogModule)74, (ELogAuthor)32, "[Manipulate] RequestRemoveControllerId", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)32, "[Manipulate] RequestRemoveControllerId", (ReadOnlySpan<(string, object)>)buffer);
 		IsRequestingRemoveControllerId = true;
-		Net.Instance.Call((ERequestMessageId)16785, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16396, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1832,7 +1867,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)24551);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29276);
 				}
 			}
 			else
@@ -1872,7 +1907,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 			buffer[2] = ("pbDataId", CreatureDataComponent?.GetPbDataId());
 			buffer[3] = ("State", state);
 			buffer[4] = ("reason", reason);
-			instance.Error((ELogModule)74, (ELogAuthor)20, "[Manipulate] 没有移动权限，不能主动设置控物状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)20, "[Manipulate] 没有移动权限，不能主动设置控物状态", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -1908,7 +1943,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", CreatureDataComponent?.GetPbDataId());
 				buffer[1] = ("NewState", newState);
-				instance.Error((ELogModule)74, (ELogAuthor)32, "[ChangeCurrentStateInner] 产生嵌套循环层数过高，不往后执行", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)32, "[ChangeCurrentStateInner] 产生嵌套循环层数过高，不往后执行", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -1916,7 +1951,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("PbDataId", CreatureDataComponent?.GetPbDataId());
 				buffer2[1] = ("NewState", newState);
-				instance2.Warn((ELogModule)74, (ELogAuthor)32, "[ChangeCurrentStateInner] 产生嵌套设置，加入队列", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)76, (ELogAuthor)32, "[ChangeCurrentStateInner] 产生嵌套设置，加入队列", (ReadOnlySpan<(string, object)>)buffer2);
 				NewStateQueue.Push(newState);
 			}
 			return;
@@ -1974,7 +2009,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				buffer3[1] = ("entityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer3[2] = ("pdDataId", CreatureDataComponent?.GetPbDataId());
 				buffer3[3] = ("State", newState);
-				instance3.Error((ELogModule)74, (ELogAuthor)20, "[Manipulate] 切换控物状态时找不到对应的状态类，请检查状态是否合法及是否完成了LoadBaseConfig", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Error((ELogModule)76, (ELogAuthor)20, "[Manipulate] 切换控物状态时找不到对应的状态类，请检查状态是否合法及是否完成了LoadBaseConfig", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			else if (CurrentStateInternal != sceneItemManipulableBaseState)
 			{
@@ -2119,7 +2154,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 				}
 			}
 		}
-		Net.Instance.Call((ERequestMessageId)26102, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17847, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2141,7 +2176,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)21659);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23158);
 			}
 		}), 0);
 	}
@@ -2211,7 +2246,7 @@ public class SceneItemManipulatableComponent : EntityComponent
 			buffer[0] = ("State", state);
 			buffer[1] = ("NeedRemoveControllerId", NeedRemoveControllerId);
 			buffer[2] = ("PbDataId", CreatureDataComponent?.GetPbDataId());
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "[SceneItemManipulatableComponent.ForceStopDropping] 尝试强停物理掉落时，被控物不处于脱手掉落状态，返回", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "[SceneItemManipulatableComponent.ForceStopDropping] 尝试强停物理掉落时，被控物不处于脱手掉落状态，返回", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		UPrimitiveComponent primitiveComponent = ActorComp.GetPrimitiveComponent();

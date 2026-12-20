@@ -21,11 +21,6 @@ public struct IAvgFocusRole : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAvgFocusRole GetRootAsIAvgFocusRole(ByteBuffer _bb)
 	{
 		return GetRootAsIAvgFocusRole(_bb, default);
@@ -47,53 +42,5 @@ public struct IAvgFocusRole : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAvgFocusRole> CreateIAvgFocusRole(FlatBufferBuilder builder, bool IsFocus = false)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddIsFocus(builder, IsFocus);
-		return EndIAvgFocusRole(builder);
-	}
-
-	public static void StartIAvgFocusRole(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddIsFocus(FlatBufferBuilder builder, bool isFocus)
-	{
-		builder.AddBool(0, isFocus, false);
-	}
-
-	public static Offset<IAvgFocusRole> EndIAvgFocusRole(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAvgFocusRole>(builder.EndTable());
-	}
-
-	public IAvgFocusRoleT UnPack()
-	{
-		IAvgFocusRoleT avgFocusRoleT = new IAvgFocusRoleT();
-		UnPackTo(avgFocusRoleT);
-		return avgFocusRoleT;
-	}
-
-	public void UnPackTo(IAvgFocusRoleT _o)
-	{
-		_o.IsFocus = IsFocus;
-	}
-
-	public static Offset<IAvgFocusRole> Pack(FlatBufferBuilder builder, IAvgFocusRoleT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAvgFocusRole(builder, _o.IsFocus);
 	}
 }

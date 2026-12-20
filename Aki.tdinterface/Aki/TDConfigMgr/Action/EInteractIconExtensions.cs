@@ -63,6 +63,9 @@ public static class EInteractIconExtensions
 			EInteractIcon.FoxPush => "FoxPush", 
 			EInteractIcon.FoxPickUp => "FoxPickUp", 
 			EInteractIcon.FoxTalk => "FoxTalk", 
+			EInteractIcon.DiceNpcBattlePreparation => "DiceNpcBattlePreparation", 
+			EInteractIcon.BottleCapCollector => "BottleCapCollector", 
+			EInteractIcon.MechEscortFly => "MechEscortFly", 
 			_ => value.ToString(), 
 		};
 	}
@@ -250,6 +253,15 @@ public static class EInteractIconExtensions
 		case "FoxTalk":
 			value = EInteractIcon.FoxTalk;
 			return true;
+		case "DiceNpcBattlePreparation":
+			value = EInteractIcon.DiceNpcBattlePreparation;
+			return true;
+		case "BottleCapCollector":
+			value = EInteractIcon.BottleCapCollector;
+			return true;
+		case "MechEscortFly":
+			value = EInteractIcon.MechEscortFly;
+			return true;
 		default:
 			value = EInteractIcon.Dialog;
 			return false;
@@ -258,20 +270,20 @@ public static class EInteractIconExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[55]
+		return new string[58]
 		{
 			"Dialog", "Shop", "OS", "Other", "Weapon", "Cook", "Souvenir", "Hospital", "Institute", "Grocery",
 			"SearchingLegacy", "AntecedentConvention", "AnechoicRegion", "Leave", "Collect", "Dungeon", "ChengXiaoShanShop", "GroceryKuroRobot", "Phonograph", "LifePointShop",
 			"PlushVillage", "FishingDock", "CartethyiaCall", "ChurchShop", "BvbEntrance", "TuningStand", "Switch", "HandInHand", "Silhouette", "BlackBlade",
 			"Exchange", "Sunstone", "Arseni", "RollBlock", "BvbInteract", "GuessCard", "MixDrinks", "CyberpunkShareMoon", "SoundBox35", "FakeShop",
 			"SuisuiDance1", "SuisuiDance2", "SuisuiDance3", "WriteLetter", "QingxiaoInstance", "JianYI", "GiantDeliveryWood", "GiantDeliveryWater", "GiantDeliveryFire", "GiantBell",
-			"GiantGift", "ElementalWell", "FoxPush", "FoxPickUp", "FoxTalk"
+			"GiantGift", "ElementalWell", "FoxPush", "FoxPickUp", "FoxTalk", "DiceNpcBattlePreparation", "BottleCapCollector", "MechEscortFly"
 		};
 	}
 
 	public static EInteractIcon[] GetValues()
 	{
-		return new EInteractIcon[55]
+		return new EInteractIcon[58]
 		{
 			EInteractIcon.Dialog,
 			EInteractIcon.Shop,
@@ -327,20 +339,23 @@ public static class EInteractIconExtensions
 			EInteractIcon.ElementalWell,
 			EInteractIcon.FoxPush,
 			EInteractIcon.FoxPickUp,
-			EInteractIcon.FoxTalk
+			EInteractIcon.FoxTalk,
+			EInteractIcon.DiceNpcBattlePreparation,
+			EInteractIcon.BottleCapCollector,
+			EInteractIcon.MechEscortFly
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[55]
+		return new string[58]
 		{
 			"Dialog", "Shop", "OS", "Other", "Weapon", "Cook", "Souvenir", "Hospital", "Institute", "Grocery",
 			"SearchingLegacy", "AntecedentConvention", "AnechoicRegion", "Leave", "Collect", "Dungeon", "ChengXiaoShanShop", "GroceryKuroRobot", "Phonograph", "LifePointShop",
 			"PlushVillage", "FishingDock", "CartethyiaCall", "ChurchShop", "BvbEntrance", "TuningStand", "Switch", "HandInHand", "Silhouette", "BlackBlade",
 			"Exchange", "Sunstone", "Arseni", "RollBlock", "BvbInteract", "GuessCard", "MixDrinks", "CyberpunkShareMoon", "SoundBox35", "FakeShop",
 			"SuisuiDance1", "SuisuiDance2", "SuisuiDance3", "WriteLetter", "QingxiaoInstance", "JianYI", "GiantDeliveryWood", "GiantDeliveryWater", "GiantDeliveryFire", "GiantBell",
-			"GiantGift", "ElementalWell", "FoxPush", "FoxPickUp", "FoxTalk"
+			"GiantGift", "ElementalWell", "FoxPush", "FoxPickUp", "FoxTalk", "DiceNpcBattlePreparation", "BottleCapCollector", "MechEscortFly"
 		};
 	}
 }

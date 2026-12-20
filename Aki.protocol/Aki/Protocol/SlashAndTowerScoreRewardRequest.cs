@@ -13,13 +13,13 @@ public sealed class SlashAndTowerScoreRewardRequest : IMessage<SlashAndTowerScor
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 13;
 
 	private int id_;
 
-	public const int RewardIdsFieldNumber = 10;
+	public const int RewardIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> rewardIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class SlashAndTowerScoreRewardRequest : IMessage<SlashAndTowerScor
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		rewardIds_.WriteTo(ref output, _repeated_rewardIds_codec);
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Id);
 		}
-		rewardIds_.WriteTo(ref output, _repeated_rewardIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class SlashAndTowerScoreRewardRequest : IMessage<SlashAndTowerScor
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				Id = input.ReadInt32();
-				break;
-			case 80u:
-			case 82u:
+			case 96u:
+			case 98u:
 				rewardIds_.AddEntriesFrom(ref input, _repeated_rewardIds_codec);
+				break;
+			case 104u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

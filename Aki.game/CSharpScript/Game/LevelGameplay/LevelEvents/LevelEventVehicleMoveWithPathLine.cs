@@ -73,7 +73,7 @@ public class LevelEventVehicleMoveWithPathLine(int id) : LevelEventBase(id)
 			ChangeControlState();
 			break;
 		default:
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)Params.TargetVehicle.Type)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)Params.TargetVehicle.Type)));
 			FinishExecute(value: false);
 			break;
 		}
@@ -102,7 +102,7 @@ public class LevelEventVehicleMoveWithPathLine(int id) : LevelEventBase(id)
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Type)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "不支持的目标类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Type)));
 			}
 		}
 		else
@@ -115,13 +115,13 @@ public class LevelEventVehicleMoveWithPathLine(int id) : LevelEventBase(id)
 	{
 		if (Global.BaseCharacter == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "获取玩家载具失败，找不到全局玩家角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "获取玩家载具失败，找不到全局玩家角色", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		Entity val = ((EntityComponent)Global.BaseCharacter.CharacterActorComponent).Entity.GetComponent<CharacterDriveVehicleComponent>()?.VehicleEntity;
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)119, (ELogAuthor)51, "获取玩家载具失败，玩家当前表现上并未乘坐载具", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)51, "获取玩家载具失败，玩家当前表现上并未乘坐载具", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return val;
@@ -135,19 +135,19 @@ public class LevelEventVehicleMoveWithPathLine(int id) : LevelEventBase(id)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Type", context.Type);
 			buffer[1] = ("SubType", context.SubType);
-			instance.Error((ELogModule)119, (ELogAuthor)51, "获取载具失败，尝试从非触发器获取触发实体对象", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)51, "获取载具失败，尝试从非触发器获取触发实体对象", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		TriggerContext triggerContext = context as TriggerContext;
 		if (!triggerContext.OtherEntityId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "获取载具失败，触发器实体ID不合法", new ReadOnlySpan<(string, object)>(("EntityId", (object)triggerContext.OtherEntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "获取载具失败，触发器实体ID不合法", new ReadOnlySpan<(string, object)>(("EntityId", (object)triggerContext.OtherEntityId)));
 			return null;
 		}
 		Entity val = EntitySystem.Instance.Get(triggerContext.OtherEntityId.GetValueOrDefault());
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "获取载具失败，无法获取实体对象", new ReadOnlySpan<(string, object)>(("EntityId", (object)triggerContext.OtherEntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "获取载具失败，无法获取实体对象", new ReadOnlySpan<(string, object)>(("EntityId", (object)triggerContext.OtherEntityId)));
 		}
 		return val;
 	}
@@ -161,7 +161,7 @@ public class LevelEventVehicleMoveWithPathLine(int id) : LevelEventBase(id)
 		//IL_0044: Invalid comparison between Unknown and I4
 		if (Entity == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "设置载具控制状态失败，无法找到目标实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "设置载具控制状态失败，无法找到目标实体", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}

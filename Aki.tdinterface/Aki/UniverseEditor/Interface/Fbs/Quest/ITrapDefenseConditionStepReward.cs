@@ -21,11 +21,6 @@ public struct ITrapDefenseConditionStepReward : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITrapDefenseConditionStepReward GetRootAsITrapDefenseConditionStepReward(ByteBuffer _bb)
 	{
 		return GetRootAsITrapDefenseConditionStepReward(_bb, default);
@@ -47,53 +42,5 @@ public struct ITrapDefenseConditionStepReward : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITrapDefenseConditionStepReward> CreateITrapDefenseConditionStepReward(FlatBufferBuilder builder, ETrapDefenseConditionStep Type = ETrapDefenseConditionStep.Reward)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITrapDefenseConditionStepReward(builder);
-	}
-
-	public static void StartITrapDefenseConditionStepReward(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETrapDefenseConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITrapDefenseConditionStepReward> EndITrapDefenseConditionStepReward(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITrapDefenseConditionStepReward>(builder.EndTable());
-	}
-
-	public ITrapDefenseConditionStepRewardT UnPack()
-	{
-		ITrapDefenseConditionStepRewardT trapDefenseConditionStepRewardT = new ITrapDefenseConditionStepRewardT();
-		UnPackTo(trapDefenseConditionStepRewardT);
-		return trapDefenseConditionStepRewardT;
-	}
-
-	public void UnPackTo(ITrapDefenseConditionStepRewardT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITrapDefenseConditionStepReward> Pack(FlatBufferBuilder builder, ITrapDefenseConditionStepRewardT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITrapDefenseConditionStepReward(builder, _o.Type);
 	}
 }

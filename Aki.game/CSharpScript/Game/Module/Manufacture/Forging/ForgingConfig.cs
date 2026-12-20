@@ -21,7 +21,7 @@ public class ForgingConfig : ConfigBase
 		Nullable config = ConfigForgeFormulaByFormulaItemId.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)177, (ELogAuthor)50, "锻造配方获取失败，请检查锻造配方配置表是否正确", new ReadOnlySpan<(string, object)>(("FormulaItemId=", (object)id)));
+			Log.Instance.Error((ELogModule)180, (ELogAuthor)50, "锻造配方获取失败，请检查锻造配方配置表是否正确", new ReadOnlySpan<(string, object)>(("FormulaItemId=", (object)id)));
 		}
 		return config;
 	}
@@ -31,7 +31,7 @@ public class ForgingConfig : ConfigBase
 		Nullable config = ConfigForgeFormulaById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)177, (ELogAuthor)50, "锻造配方获取失败，请检查锻造配方配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
+			Log.Instance.Error((ELogModule)180, (ELogAuthor)50, "锻造配方获取失败，请检查锻造配方配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
 		}
 		return config;
 	}
@@ -41,7 +41,7 @@ public class ForgingConfig : ConfigBase
 		IReadOnlyList<ForgeFormula> configList = ConfigForgeFormulaAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)177, (ELogAuthor)50, "获取对应类型锻造数据列表失败，请检查锻造配方配置表是否正确", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)180, (ELogAuthor)50, "获取对应类型锻造数据列表失败，请检查锻造配方配置表是否正确", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -51,7 +51,7 @@ public class ForgingConfig : ConfigBase
 		IReadOnlyList<ForgeFormula> configList = ConfigForgeFormulaByTypeId.GetConfigList(type, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)177, (ELogAuthor)50, "获取对应类型锻造数据失败，请检查锻造配方配置表是否正确", new ReadOnlySpan<(string, object)>(("TypeId=", (object)type)));
+			Log.Instance.Error((ELogModule)180, (ELogAuthor)50, "获取对应类型锻造数据失败，请检查锻造配方配置表是否正确", new ReadOnlySpan<(string, object)>(("TypeId=", (object)type)));
 		}
 		return configList;
 	}

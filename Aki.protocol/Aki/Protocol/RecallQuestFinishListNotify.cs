@@ -13,9 +13,9 @@ public sealed class RecallQuestFinishListNotify : IMessage<RecallQuestFinishList
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallQuestIdsFieldNumber = 9;
+	public const int RecallQuestIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_recallQuestIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_recallQuestIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> recallQuestIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RecallQuestFinishListNotify : IMessage<RecallQuestFinishList
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 88 && num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

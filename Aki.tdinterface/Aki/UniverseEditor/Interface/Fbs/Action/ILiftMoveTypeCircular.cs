@@ -21,11 +21,6 @@ public struct ILiftMoveTypeCircular : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiftMoveTypeCircular GetRootAsILiftMoveTypeCircular(ByteBuffer _bb)
 	{
 		return GetRootAsILiftMoveTypeCircular(_bb, default);
@@ -47,53 +42,5 @@ public struct ILiftMoveTypeCircular : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiftMoveTypeCircular> CreateILiftMoveTypeCircular(FlatBufferBuilder builder, ELiftMoveType Type = ELiftMoveType.Default)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndILiftMoveTypeCircular(builder);
-	}
-
-	public static void StartILiftMoveTypeCircular(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiftMoveType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILiftMoveTypeCircular> EndILiftMoveTypeCircular(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiftMoveTypeCircular>(builder.EndTable());
-	}
-
-	public ILiftMoveTypeCircularT UnPack()
-	{
-		ILiftMoveTypeCircularT liftMoveTypeCircularT = new ILiftMoveTypeCircularT();
-		UnPackTo(liftMoveTypeCircularT);
-		return liftMoveTypeCircularT;
-	}
-
-	public void UnPackTo(ILiftMoveTypeCircularT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ILiftMoveTypeCircular> Pack(FlatBufferBuilder builder, ILiftMoveTypeCircularT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiftMoveTypeCircular(builder, _o.Type);
 	}
 }

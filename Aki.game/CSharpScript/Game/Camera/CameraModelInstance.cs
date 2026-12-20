@@ -212,6 +212,8 @@ public class CameraModelInstance
 
 	public int CurSeqCameraIndex;
 
+	public bool HasAnimationCvarReservation;
+
 	public string CameraName { get; }
 
 	public APlayerCameraManager? PlayerCameraManager
@@ -361,6 +363,21 @@ public class CameraModelInstance
 	public bool Blending => BlendingInternal;
 
 	public TimerHandle? BlendTimerId => BlendTimerIdInternal;
+
+	public Action? OnBlendStopped
+	{
+		get
+		{
+			return SeparateCameraLayout?.OnBlendStopped;
+		}
+		set
+		{
+			if (SeparateCameraLayout != null)
+			{
+				SeparateCameraLayout.OnBlendStopped = value;
+			}
+		}
+	}
 
 	public CameraModelInstance(string cameraName)
 	{
@@ -731,9 +748,9 @@ public class CameraModelInstance
 		return cameraSpecificLockEntity.Id;
 	}
 
-	public int EnableCameraSpecificLockLocation(Vector location, int priority, ECameraSpecificLockGroup group = ECameraSpecificLockGroup.Normal)
+	public int EnableCameraSpecificLockLocation(Vector location, int priority, ECameraSpecificLockGroup group = ECameraSpecificLockGroup.Normal, bool IsEnableSoftLock = true)
 	{
-		CameraSpecificLocLocation cameraSpecificLocLocation = new CameraSpecificLocLocation(location, priority, ++CameraLockId, group);
+		CameraSpecificLocLocation cameraSpecificLocLocation = new CameraSpecificLocLocation(location, priority, ++CameraLockId, group, IsEnableSoftLock);
 		CameraSpecificLockTargetList.Push((CameraSpecificLockTarget)cameraSpecificLocLocation);
 		CameraSpecificLockTargetMap[cameraSpecificLocLocation.Id] = cameraSpecificLocLocation;
 		return cameraSpecificLocLocation.Id;
@@ -767,12 +784,12 @@ public class CameraModelInstance
 		return null;
 	}
 
-	public void PlaySpecialMovieCamera(string movieCameraConfigRowName, Action<bool>? callback = null)
+	public void PlaySpecialMovieCamera(string movieCameraConfigRowName, Action<bool>? callback = null, EntityHandle? targetEntity = null)
 	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		if (CameraMovieModeController != null)
 		{
-			UniTaskExtensions.Forget(CameraMovieModeController.PlaySpecialMovieCamera(movieCameraConfigRowName, callback));
+			UniTaskExtensions.Forget(CameraMovieModeController.PlaySpecialMovieCamera(movieCameraConfigRowName, callback, targetEntity));
 		}
 	}
 
@@ -785,12 +802,12 @@ public class CameraModelInstance
 		return CameraMovieModeController.IsPlayingSpecialMovieCamera(specialMovieCameraConfigKey);
 	}
 
-	public void PlayMovieCamera(string movieCameraConfigRowName, int initialPlayCameraIndex = -1, Action<bool>? callback = null)
+	public void PlayMovieCamera(string movieCameraConfigRowName, int initialPlayCameraIndex = -1, Action<bool>? callback = null, EntityHandle? targetEntity = null)
 	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		if (CameraMovieModeController != null)
 		{
-			UniTaskExtensions.Forget(CameraMovieModeController.PlayMovieCamera(movieCameraConfigRowName, initialPlayCameraIndex, callback));
+			UniTaskExtensions.Forget(CameraMovieModeController.PlayMovieCamera(movieCameraConfigRowName, initialPlayCameraIndex, callback, targetEntity));
 		}
 	}
 
@@ -894,7 +911,7 @@ public class CameraModelInstance
 	public void UpdateCameraLayout(float deltaTime)
 	{
 		SeparateCameraLayout.BlendToTarget(deltaTime);
-		UpdateBoundScreenEffectsAlpha();
+		UpdateBoundScreenEffectsPosition();
 	}
 
 	public void BindScreenEffect(int handleId)
@@ -905,10 +922,9 @@ public class CameraModelInstance
 	public void UnbindScreenEffect(int handleId)
 	{
 		BoundScreenEffectHandleIds.Remove(handleId);
-		ScreenEffectModel.Instance?.TrySetScreenEffectAlpha(handleId, 0f);
 	}
 
-	private void UpdateBoundScreenEffectsAlpha()
+	private void UpdateBoundScreenEffectsPosition()
 	{
 		if (BoundScreenEffectHandleIds.Count == 0)
 		{
@@ -927,7 +943,7 @@ public class CameraModelInstance
 		int[] array2 = array;
 		foreach (int num3 in array2)
 		{
-			if (!instance.TrySetScreenEffectAlpha(num3, (float)num2))
+			if (!instance.TrySetScreenEffectPosition(num3, (float)num2))
 			{
 				BoundScreenEffectHandleIds.Remove(num3);
 			}
@@ -1051,10 +1067,32 @@ public class CameraModelInstance
 		return false;
 	}
 
+	private void ClearScreenEffect()
+	{
+		UpdateBoundScreenEffectsPosition();
+		if (BoundScreenEffectHandleIds.Count != 0)
+		{
+			int[] array = new int[BoundScreenEffectHandleIds.Count];
+			BoundScreenEffectHandleIds.CopyTo(array);
+			BoundScreenEffectHandleIds.Clear();
+			ScreenEffectModel instance = ScreenEffectModel.Instance;
+			int[] array2 = array;
+			foreach (int handleId in array2)
+			{
+				instance?.EndScreenEffect(handleId);
+			}
+		}
+	}
+
 	public bool Clear()
 	{
+		if (HasAnimationCvarReservation)
+		{
+			OnBlendStopped?.Invoke();
+		}
+		CameraStreamingSourceModel.Instance.ReleaseStreamingSource(this);
 		EventSystem.Instance.Remove<float, string>(EEventName.CameraViewTargetChanged, OnCameraViewTargetChanged);
-		BoundScreenEffectHandleIds.Clear();
+		ClearScreenEffect();
 		CameraSpecificLockTargetList.Clear();
 		CameraSpecificLockTargetMap.Clear();
 		Global.CharacterCameraManager.CameraModifyCustomTimeDilation = 1f;

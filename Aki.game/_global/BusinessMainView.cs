@@ -855,7 +855,7 @@ public class BusinessMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_00c9;
 				}
-				Log.Instance.Error((ELogModule)233, (ELogAuthor)59, "BusinessMainView ShowDelegation 无效委托Id", new ReadOnlySpan<(string, object)>(("delegateId", (object)delegateId)));
+				Log.Instance.Error((ELogModule)236, (ELogAuthor)59, "BusinessMainView ShowDelegation 无效委托Id", new ReadOnlySpan<(string, object)>(("delegateId", (object)delegateId)));
 				goto end_IL_000e;
 				IL_00c9:
 				val.GetResult();

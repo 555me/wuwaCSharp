@@ -13,7 +13,7 @@ public class WheelTowerCoverRecordItem : UiPanelBase
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 6;
+		int num = 8;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -29,6 +29,10 @@ public class WheelTowerCoverRecordItem : UiPanelBase
 		span[num2] = (4, typeof(UUIText));
 		num2++;
 		span[num2] = (5, typeof(UUIText));
+		num2++;
+		span[num2] = (6, typeof(UUITexture));
+		num2++;
+		span[num2] = (7, typeof(UUISprite));
 		ComponentRegisterInfos = list;
 	}
 
@@ -71,6 +75,29 @@ public class WheelTowerCoverRecordItem : UiPanelBase
 		if (text3 != null)
 		{
 			text3.SetText(text2, true);
+		}
+		RefreshBuffBg(WheelTowerModel.Instance.IsSpecialBuff(data.BuffId));
+	}
+
+	private void RefreshBuffBg(bool isAssistance)
+	{
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		UUITexture? texture = GetTexture(6);
+		if (texture != null)
+		{
+			((UUIItem)texture).SetUIActive(!isAssistance);
+		}
+		UUISprite? sprite = GetSprite(7);
+		if (sprite != null)
+		{
+			((UUIItem)sprite).SetUIActive(isAssistance);
+		}
+		UUITexture texture2 = GetTexture(2);
+		if (texture2 != null)
+		{
+			bool flag = isAssistance;
+			Nullable val = ((UUIItem)texture2).changeColor;
+			((UUIItem)texture2).SetChangeColor(flag, ref val);
 		}
 	}
 }

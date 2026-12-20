@@ -11,19 +11,19 @@ public sealed class RemoveBuffByIdS2cRequestNotify : IMessage<RemoveBuffByIdS2cR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuffIdFieldNumber = 8;
+	public const int BuffIdFieldNumber = 10;
 
 	private long buffId_;
 
-	public const int StackCountFieldNumber = 14;
+	public const int StackCountFieldNumber = 2;
 
 	private int stackCount_;
 
-	public const int ReasonFieldNumber = 13;
+	public const int ReasonFieldNumber = 4;
 
 	private int reason_;
 
-	public const int InstigatorIdFieldNumber = 4;
+	public const int InstigatorIdFieldNumber = 15;
 
 	private long instigatorId_;
 
@@ -205,25 +205,25 @@ public sealed class RemoveBuffByIdS2cRequestNotify : IMessage<RemoveBuffByIdS2cR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InstigatorId != 0L)
+		if (StackCount != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(InstigatorId);
-		}
-		if (BuffId != 0L)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt64(BuffId);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(StackCount);
 		}
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Reason);
 		}
-		if (StackCount != 0)
+		if (BuffId != 0L)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(StackCount);
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(BuffId);
+		}
+		if (InstigatorId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(InstigatorId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RemoveBuffByIdS2cRequestNotify : IMessage<RemoveBuffByIdS2cR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 16u:
+				StackCount = input.ReadInt32();
+				break;
 			case 32u:
-				InstigatorId = input.ReadInt64();
-				break;
-			case 64u:
-				BuffId = input.ReadInt64();
-				break;
-			case 104u:
 				Reason = input.ReadInt32();
 				break;
-			case 112u:
-				StackCount = input.ReadInt32();
+			case 80u:
+				BuffId = input.ReadInt64();
+				break;
+			case 120u:
+				InstigatorId = input.ReadInt64();
 				break;
 			}
 		}

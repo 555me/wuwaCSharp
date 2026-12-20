@@ -8,5 +8,6 @@ public enum ESpecialGamePlayConfigType
 	Stalking,
 	FreezeOnSight,
 	FirstPersonTurret,
-	Eavesdrop
+	Eavesdrop,
+	SurfingActivity
 }

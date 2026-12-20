@@ -11,13 +11,13 @@ public class LevelConditionCheckClientUseVisionSkill : LevelConditionBase
 	{
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		string limitParams = inConditionInfo.GetLimitParams("PhantomSkillId");
 		if (limitParams == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的参数不符合条件类型{ELevelGeneralCondition.CheckClientUseVisionSkill}的定义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的参数不符合条件类型{ELevelGeneralCondition.CheckClientUseVisionSkill}的定义", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		TsBaseCharacter baseCharacter = Global.BaseCharacter;

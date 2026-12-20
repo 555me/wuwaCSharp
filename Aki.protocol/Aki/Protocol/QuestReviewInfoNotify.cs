@@ -13,27 +13,27 @@ public sealed class QuestReviewInfoNotify : IMessage<QuestReviewInfoNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NodeInfosFieldNumber = 14;
+	public const int NodeInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<QuestReviewNodeInfo> _repeated_nodeInfos_codec = FieldCodec.ForMessage<QuestReviewNodeInfo>(114u, QuestReviewNodeInfo.Parser);
+	private static readonly FieldCodec<QuestReviewNodeInfo> _repeated_nodeInfos_codec = FieldCodec.ForMessage<QuestReviewNodeInfo>(122u, QuestReviewNodeInfo.Parser);
 
 	private readonly RepeatedField<QuestReviewNodeInfo> nodeInfos_ = new RepeatedField<QuestReviewNodeInfo>();
 
-	public const int LineInfosFieldNumber = 15;
+	public const int LineInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<QuestReviewLineInfo> _repeated_lineInfos_codec = FieldCodec.ForMessage<QuestReviewLineInfo>(122u, QuestReviewLineInfo.Parser);
+	private static readonly FieldCodec<QuestReviewLineInfo> _repeated_lineInfos_codec = FieldCodec.ForMessage<QuestReviewLineInfo>(26u, QuestReviewLineInfo.Parser);
 
 	private readonly RepeatedField<QuestReviewLineInfo> lineInfos_ = new RepeatedField<QuestReviewLineInfo>();
 
-	public const int TabInfosFieldNumber = 2;
+	public const int TabInfosFieldNumber = 1;
 
-	private static readonly FieldCodec<QuestReviewTabInfo> _repeated_tabInfos_codec = FieldCodec.ForMessage<QuestReviewTabInfo>(18u, QuestReviewTabInfo.Parser);
+	private static readonly FieldCodec<QuestReviewTabInfo> _repeated_tabInfos_codec = FieldCodec.ForMessage<QuestReviewTabInfo>(10u, QuestReviewTabInfo.Parser);
 
 	private readonly RepeatedField<QuestReviewTabInfo> tabInfos_ = new RepeatedField<QuestReviewTabInfo>();
 
-	public const int EntryInfosFieldNumber = 1;
+	public const int EntryInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<QuestReviewEntryInfo> _repeated_entryInfos_codec = FieldCodec.ForMessage<QuestReviewEntryInfo>(10u, QuestReviewEntryInfo.Parser);
+	private static readonly FieldCodec<QuestReviewEntryInfo> _repeated_entryInfos_codec = FieldCodec.ForMessage<QuestReviewEntryInfo>(34u, QuestReviewEntryInfo.Parser);
 
 	private readonly RepeatedField<QuestReviewEntryInfo> entryInfos_ = new RepeatedField<QuestReviewEntryInfo>();
 
@@ -163,10 +163,10 @@ public sealed class QuestReviewInfoNotify : IMessage<QuestReviewInfoNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		entryInfos_.WriteTo(ref output, _repeated_entryInfos_codec);
 		tabInfos_.WriteTo(ref output, _repeated_tabInfos_codec);
-		nodeInfos_.WriteTo(ref output, _repeated_nodeInfos_codec);
 		lineInfos_.WriteTo(ref output, _repeated_lineInfos_codec);
+		entryInfos_.WriteTo(ref output, _repeated_entryInfos_codec);
+		nodeInfos_.WriteTo(ref output, _repeated_nodeInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -223,16 +223,16 @@ public sealed class QuestReviewInfoNotify : IMessage<QuestReviewInfoNotify>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 10u:
-				entryInfos_.AddEntriesFrom(ref input, _repeated_entryInfos_codec);
-				break;
-			case 18u:
 				tabInfos_.AddEntriesFrom(ref input, _repeated_tabInfos_codec);
 				break;
-			case 114u:
-				nodeInfos_.AddEntriesFrom(ref input, _repeated_nodeInfos_codec);
+			case 26u:
+				lineInfos_.AddEntriesFrom(ref input, _repeated_lineInfos_codec);
+				break;
+			case 34u:
+				entryInfos_.AddEntriesFrom(ref input, _repeated_entryInfos_codec);
 				break;
 			case 122u:
-				lineInfos_.AddEntriesFrom(ref input, _repeated_lineInfos_codec);
+				nodeInfos_.AddEntriesFrom(ref input, _repeated_nodeInfos_codec);
 				break;
 			}
 		}

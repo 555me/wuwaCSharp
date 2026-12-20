@@ -11,19 +11,19 @@ public sealed class ActionErrorCodeNotify : IMessage<ActionErrorCodeNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 10;
+	public const int IncIdFieldNumber = 13;
 
 	private int incId_;
 
-	public const int GameCtxFieldNumber = 2;
+	public const int GameCtxFieldNumber = 5;
 
 	private GameCtxPb gameCtx_;
 
-	public const int IndexFieldNumber = 14;
+	public const int IndexFieldNumber = 1;
 
 	private int index_;
 
-	public const int CodeFieldNumber = 8;
+	public const int CodeFieldNumber = 6;
 
 	private ErrorCode code_;
 
@@ -205,25 +205,25 @@ public sealed class ActionErrorCodeNotify : IMessage<ActionErrorCodeNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(Index);
+		}
 		if (gameCtx_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)GameCtx);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Code);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(IncId);
-		}
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class ActionErrorCodeNotify : IMessage<ActionErrorCodeNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 8u:
+				Index = input.ReadInt32();
+				break;
+			case 42u:
 				if (gameCtx_ == null)
 				{
 					GameCtx = new GameCtxPb();
 				}
 				input.ReadMessage((IMessage)(object)GameCtx);
 				break;
-			case 64u:
+			case 48u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 80u:
+			case 104u:
 				IncId = input.ReadInt32();
-				break;
-			case 112u:
-				Index = input.ReadInt32();
 				break;
 			}
 		}

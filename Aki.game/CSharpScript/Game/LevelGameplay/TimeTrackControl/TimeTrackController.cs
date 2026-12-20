@@ -120,7 +120,7 @@ public class TimeTrackController : UiControllerBase
 		long creatureDataId = TimeTrackControlModel.Instance.CreatureDataId;
 		if (creatureDataId == 0L)
 		{
-			Log.Instance.Warn((ELogModule)101, (ELogAuthor)7, "时间控制装置启动请求:当前没有有效的控制实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)103, (ELogAuthor)7, "时间控制装置启动请求:当前没有有效的控制实体", default(ReadOnlySpan<(string, object)>));
 		}
 		Action<IMessage, CallbackStatus> action = (IMessage? msg, CallbackStatus? _) =>
 		{
@@ -129,7 +129,7 @@ public class TimeTrackController : UiControllerBase
 			TimelineTraceStartResponse val2 = (TimelineTraceStartResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:response请求失败", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:response请求失败", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
 				FinishCallback(value: false);
 			}
 			else
@@ -139,21 +139,21 @@ public class TimeTrackController : UiControllerBase
 				StaticSceneModel.Instance.IsForceKeepUi = true;
 				if (HandleStaticSceneSeq((IList<long>)val2.EntityIds, entityId))
 				{
-					Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:HandleStaticSceneSeq成功", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
+					Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:HandleStaticSceneSeq成功", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
 				}
 				else
 				{
 					TsInteractionUtils.ClearCurrentOpenViewName();
 					HandleTimeTrackControlViewClose();
 					FinishCallback(value: false);
-					Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:HandleStaticSceneSeq失败", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
+					Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:HandleStaticSceneSeq失败", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
 				}
 			}
 		};
 		TimelineTraceStartRequest val = TimelineTraceStartRequest.Create();
 		val.EntityId = creatureDataId;
 		val.Index = index;
-		Net.Instance.Call((ERequestMessageId)29145, (IMessage)(object)val, action, 0);
+		Net.Instance.Call((ERequestMessageId)19666, (IMessage)(object)val, action, 0);
 	}
 
 	public void TimelineTraceControlRequest(bool inForward)
@@ -161,7 +161,7 @@ public class TimeTrackController : UiControllerBase
 		long creatureDataId = TimeTrackControlModel.Instance.CreatureDataId;
 		if (creatureDataId == 0L)
 		{
-			Log.Instance.Warn((ELogModule)101, (ELogAuthor)7, "时间控制装置变更请求:当前没有有效的控制实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)103, (ELogAuthor)7, "时间控制装置变更请求:当前没有有效的控制实体", default(ReadOnlySpan<(string, object)>));
 		}
 		TimeTrackControlModel.Instance.CanUpdated = false;
 		Action<IMessage, CallbackStatus> action = (IMessage? msg, CallbackStatus? _) =>
@@ -193,7 +193,7 @@ public class TimeTrackController : UiControllerBase
 		TimelineTraceControlRequest val = TimelineTraceControlRequest.Create();
 		val.Forward = inForward;
 		val.EntityId = creatureDataId;
-		Net.Instance.Call((ERequestMessageId)26029, (IMessage)(object)val, action, 0);
+		Net.Instance.Call((ERequestMessageId)17152, (IMessage)(object)val, action, 0);
 	}
 
 	public void TimelineTraceExitRequest()
@@ -201,11 +201,11 @@ public class TimeTrackController : UiControllerBase
 		long creatureDataId = TimeTrackControlModel.Instance.CreatureDataId;
 		if (creatureDataId == 0L)
 		{
-			Log.Instance.Warn((ELogModule)101, (ELogAuthor)7, "时间控制装置退出请求:当前没有有效的控制实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)103, (ELogAuthor)7, "时间控制装置退出请求:当前没有有效的控制实体", default(ReadOnlySpan<(string, object)>));
 		}
 		TimelineTraceExitRequest val = TimelineTraceExitRequest.Create();
 		val.EntityId = creatureDataId;
-		Net.Instance.Call((ERequestMessageId)28107, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)17439, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private void OnRemoveEntity(ERemoveEntityType removeType, EntityHandle handle)
@@ -221,7 +221,7 @@ public class TimeTrackController : UiControllerBase
 	{
 		if (inIds == null || inIds.Count == 0)
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:失败，inId数组长度异常", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:失败，inId数组长度异常", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
 			FinishCallback(value: false);
 			return false;
 		}
@@ -241,7 +241,7 @@ public class TimeTrackController : UiControllerBase
 				}
 			}
 		}
-		Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:失败，没找到合适的entityId", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:失败，没找到合适的entityId", new ReadOnlySpan<(string, object)>(("entityid", (object)entityId)));
 		FinishCallback(value: false);
 		return false;
 	}
@@ -251,7 +251,7 @@ public class TimeTrackController : UiControllerBase
 		EntityHandle controllerEntity = TimeTrackControlModel.Instance.ControllerEntity;
 		if (controllerEntity == null || !controllerEntity.Valid)
 		{
-			Log.Instance.Warn((ELogModule)101, (ELogAuthor)40, "时间控制装置自身表现变化:当前没有有效的控制实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)103, (ELogAuthor)40, "时间控制装置自身表现变化:当前没有有效的控制实体", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SceneItemTimeTrackControlComponent component = ((Entity)controllerEntity.Entity).GetComponent<SceneItemTimeTrackControlComponent>();
@@ -265,7 +265,7 @@ public class TimeTrackController : UiControllerBase
 	{
 		if (Callback != null)
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:FinishCallback", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:FinishCallback", default(ReadOnlySpan<(string, object)>));
 			Callback(value);
 			Callback = null;
 		}

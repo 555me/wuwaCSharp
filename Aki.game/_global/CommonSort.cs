@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 public abstract class CommonSort
 {
@@ -29,7 +30,7 @@ public abstract class CommonSort<T> : CommonSort where T : Enum
 
 	public override TSortResult? GetSortFunctionByRuleId(int ruleId)
 	{
-		if (SortMap.TryGetValue((T)Enum.ToObject(typeof(T), ruleId), out TSortResult value))
+		if (SortMap.TryGetValue(Unsafe.As<int, T>(ref ruleId), out TSortResult value))
 		{
 			return value;
 		}

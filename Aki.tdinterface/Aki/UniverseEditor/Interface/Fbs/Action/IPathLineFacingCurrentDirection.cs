@@ -47,11 +47,6 @@ public struct IPathLineFacingCurrentDirection : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPathLineFacingCurrentDirection GetRootAsIPathLineFacingCurrentDirection(ByteBuffer _bb)
 	{
 		return GetRootAsIPathLineFacingCurrentDirection(_bb, default);
@@ -73,67 +68,5 @@ public struct IPathLineFacingCurrentDirection : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPathLineFacingCurrentDirection> CreateIPathLineFacingCurrentDirection(FlatBufferBuilder builder, EPathLineFacingType Type = EPathLineFacingType.Current, float YawOffset = 0f, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddYawOffset(builder, YawOffset);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIPathLineFacingCurrentDirection(builder);
-	}
-
-	public static void StartIPathLineFacingCurrentDirection(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPathLineFacingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddYawOffset(FlatBufferBuilder builder, float yawOffset)
-	{
-		builder.AddFloat(1, yawOffset, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IPathLineFacingCurrentDirection> EndIPathLineFacingCurrentDirection(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPathLineFacingCurrentDirection>(builder.EndTable());
-	}
-
-	public IPathLineFacingCurrentDirectionT UnPack()
-	{
-		IPathLineFacingCurrentDirectionT pathLineFacingCurrentDirectionT = new IPathLineFacingCurrentDirectionT();
-		UnPackTo(pathLineFacingCurrentDirectionT);
-		return pathLineFacingCurrentDirectionT;
-	}
-
-	public void UnPackTo(IPathLineFacingCurrentDirectionT _o)
-	{
-		_o.Type = Type;
-		_o.YawOffset = YawOffset;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPathLineFacingCurrentDirection> Pack(FlatBufferBuilder builder, IPathLineFacingCurrentDirectionT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPathLineFacingCurrentDirection(builder, _o.Type, _o.YawOffset, _o.NullMask);
 	}
 }

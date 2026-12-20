@@ -33,7 +33,7 @@ public class GuessJokerController : UiControllerBase
 			{
 				if ((int)CS_0024_003C_003E8__locals6.response.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(CS_0024_003C_003E8__locals6.response.ErrorCode, 18171);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(CS_0024_003C_003E8__locals6.response.ErrorCode, 23928);
 				}
 				else
 				{
@@ -74,7 +74,7 @@ public class GuessJokerController : UiControllerBase
 		val.LevelId = levelId;
 		string serverTime = TimeUtil.Instance.GetServerTimeStamp().ToString();
 		val.TraceId = serverTime;
-		Net.Instance.Call((ERequestMessageId)16872, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16527, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -85,7 +85,7 @@ public class GuessJokerController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18171);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23928);
 				}
 				else
 				{
@@ -104,7 +104,7 @@ public class GuessJokerController : UiControllerBase
 		string serverTime = TimeUtil.Instance.GetServerTimeStamp().ToString();
 		val.TraceId = serverTime;
 		_003C_003Ec__DisplayClass1_0 CS_0024_003C_003E8__locals2;
-		Net.Instance.Call((ERequestMessageId)16872, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16527, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0019: Expected Obj, but got Unknown
@@ -118,7 +118,7 @@ public class GuessJokerController : UiControllerBase
 			{
 				if ((int)CS_0024_003C_003E8__locals7.response.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(CS_0024_003C_003E8__locals7.response.ErrorCode, 18171);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(CS_0024_003C_003E8__locals7.response.ErrorCode, 23928);
 				}
 				else
 				{
@@ -149,7 +149,7 @@ public class GuessJokerController : UiControllerBase
 		JokerGuessCard val2 = new JokerGuessCard();
 		val2.CardIds.AddRange(cardIdList);
 		val.PlayCard = val2;
-		Net.Instance.Call((ERequestMessageId)18401, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18688, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -160,7 +160,7 @@ public class GuessJokerController : UiControllerBase
 			{
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19352);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21209);
 				}
 				else
 				{
@@ -175,7 +175,7 @@ public class GuessJokerController : UiControllerBase
 	{
 		JokerGuessDrawCardRequest val = JokerGuessDrawCardRequest.Create();
 		val.TargetCardId = cardId;
-		Net.Instance.Call((ERequestMessageId)29650, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15275, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -186,7 +186,7 @@ public class GuessJokerController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27976);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15111);
 				}
 				else
 				{
@@ -203,7 +203,7 @@ public class GuessJokerController : UiControllerBase
 		JokerGuessUseSkillRequest val = JokerGuessUseSkillRequest.Create();
 		val.SkillId = skillId;
 		val.Op = (JokerGuessSkillOp)(!isUse);
-		Net.Instance.Call((ERequestMessageId)18807, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29045, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -214,7 +214,7 @@ public class GuessJokerController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28232);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24183);
 				}
 				else
 				{
@@ -229,7 +229,7 @@ public class GuessJokerController : UiControllerBase
 	{
 		JokerGuessRewardRequest val = JokerGuessRewardRequest.Create();
 		val.LevelId = levelId;
-		Net.Instance.Call((ERequestMessageId)26198, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25573, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -240,7 +240,7 @@ public class GuessJokerController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20099);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22194);
 				}
 				else
 				{

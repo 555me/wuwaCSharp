@@ -55,7 +55,7 @@ public class LevelConditionListenerCompareEntityState : LevelListenerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体状态条件监听失败: 未知条件类型", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体状态条件监听失败: 未知条件类型", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -140,7 +140,7 @@ public class LevelConditionListenerCompareEntityState : LevelListenerBase
 		Entity? listeningEntity = ListeningEntity;
 		if (listeningEntity == null || !((ObjectBase)listeningEntity).Valid)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体状态条件监听失败: 实体无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ListeningPbDataId)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体状态条件监听失败: 实体无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ListeningPbDataId)));
 			return;
 		}
 		if (!EventSystem.Instance.HasWithTarget<int, bool>(ListeningEntity, EEventName.OnSceneItemStateChange, EventHandle))

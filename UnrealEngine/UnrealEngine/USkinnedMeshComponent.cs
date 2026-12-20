@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.SkinnedMeshComponent")]
-[UnrealStructLayout(2624, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2624)]
+[UnrealStructLayout(2704, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2704)]
 public abstract class USkinnedMeshComponent : UMeshComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.SkinnedMeshComponent";

@@ -35,7 +35,7 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ChairCreatureDataId", num);
 				buffer[1] = ("OwnerPlayerId", host.OwnerPlayerId);
-				instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 椅子到达远端, 启动可见性", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 椅子到达远端, 启动可见性", (ReadOnlySpan<(string, object)>)buffer);
 				EnsureRemoteChairSetup(chairEntity, num.Value);
 			}
 		}
@@ -154,7 +154,7 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Added", flag);
 			buffer[1] = ("Removed", flag2);
-			instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 交互 tag 变化, 切换椅子坐下/起身表现态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 交互 tag 变化, 切换椅子坐下/起身表现态", (ReadOnlySpan<(string, object)>)buffer);
 			host.ChangeChairPerformanceState(remoteSitListenChairEntity, flag ? EChairPerformanceState.Seated : EChairPerformanceState.StoodUp);
 		}
 	}
@@ -172,10 +172,10 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 		Entity summonerRoleEntity = GetSummonerRoleEntity(chairEntity);
 		if (summonerRoleEntity == null || !((ObjectBase)summonerRoleEntity).Valid)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 初始带交互 tag 但召唤者角色未就绪, 等广播协议接管", new ReadOnlySpan<(string, object)>(("ChairCreatureDataId", (object)host.ChairCreatureDataId)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 初始带交互 tag 但召唤者角色未就绪, 等广播协议接管", new ReadOnlySpan<(string, object)>(("ChairCreatureDataId", (object)host.ChairCreatureDataId)));
 			return false;
 		}
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 椅子初始即带交互 tag, 反推摆放并显示", new ReadOnlySpan<(string, object)>(("ChairCreatureDataId", (object)host.ChairCreatureDataId)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 椅子初始即带交互 tag, 反推摆放并显示", new ReadOnlySpan<(string, object)>(("ChairCreatureDataId", (object)host.ChairCreatureDataId)));
 		PlaceChairRemoteBySeatedRole(chairEntity, summonerRoleEntity);
 		ShowChairRemote(chairEntity);
 		return true;
@@ -204,7 +204,7 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 			buffer[1] = ("HasInteractComp", component2 != null);
 			buffer[2] = ("HasRoleActor", component3 != null);
 			buffer[3] = ("HasRoleCharComp", component4 != null);
-			instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] PlaceChairRemoteBySeatedRole: 组件缺失, 跳过摆放", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] PlaceChairRemoteBySeatedRole: 组件缺失, 跳过摆放", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		float num = component3.ActorRotationProxy.Yaw - 90f;
@@ -235,7 +235,7 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NotifyChairId", chairCreatureDataId);
 			buffer[1] = ("CurrentChairId", host.ChairCreatureDataId);
-			instance.Warn((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 椅子表现 Notify id 不匹配, 忽略", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 椅子表现 Notify id 不匹配, 忽略", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		StopInitialRestoreRetry();
@@ -248,7 +248,7 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("ChairCreatureDataId", chairCreatureDataId);
 		buffer2[1] = ("IsShow", isShow);
-		instance2.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 收到椅子表现 Notify", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 收到椅子表现 Notify", (ReadOnlySpan<(string, object)>)buffer2);
 		if (isShow)
 		{
 			if (!host.IsChairShown || NeedReapplyChairTransform((Entity)(object)worldEntity, location, rotation))
@@ -258,7 +258,7 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 椅子已显示且位置基本一致, 跳过重设", new ReadOnlySpan<(string, object)>(("ChairCreatureDataId", (object)chairCreatureDataId)));
+				Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 椅子已显示且位置基本一致, 跳过重设", new ReadOnlySpan<(string, object)>(("ChairCreatureDataId", (object)chairCreatureDataId)));
 				CreatureController.Instance.SetEntityEnable((Entity?)(object)worldEntity, enable: true, "PlayerFollowerChairHandler.RemoteEnsureShown");
 			}
 		}
@@ -312,7 +312,7 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 		{
 			host.ChangeChairPerformanceState(chairEntity, EChairPerformanceState.Init);
 			host.IsChairShown = true;
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 远端显示椅子", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 远端显示椅子", new ReadOnlySpan<(string, object)>(("ChairId", (object)((ObjectBase)chairEntity).Id)));
 		}
 		CreatureController.Instance.SetEntityEnable(chairEntity, enable: true, "PlayerFollowerChairHandler.ShowChairRemote");
 		long chairCreatureDataId = host.ChairCreatureDataId;
@@ -335,7 +335,7 @@ public class ChairRemotePresenter(IChairPresentationHost host)
 		buffer[0] = ("Reason", reason);
 		buffer[1] = ("ChairCreatureDataId", host.ChairCreatureDataId);
 		buffer[2] = ("HasEntity", worldEntity != null);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 远端隐藏椅子", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "[PlayerFollowerChairHandler.Remote] 远端隐藏椅子", (ReadOnlySpan<(string, object)>)buffer);
 		if (worldEntity != null)
 		{
 			host.ChangeChairPerformanceState((Entity)(object)worldEntity, EChairPerformanceState.Init);

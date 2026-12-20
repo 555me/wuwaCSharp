@@ -21,11 +21,6 @@ public struct ITrafficMatchTargetType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITrafficMatchTargetType GetRootAsITrafficMatchTargetType(ByteBuffer _bb)
 	{
 		return GetRootAsITrafficMatchTargetType(_bb, default);
@@ -47,53 +42,5 @@ public struct ITrafficMatchTargetType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITrafficMatchTargetType> CreateITrafficMatchTargetType(FlatBufferBuilder builder, ETrafficMatchTargetType Type = ETrafficMatchTargetType.MatchByEntityLogic)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITrafficMatchTargetType(builder);
-	}
-
-	public static void StartITrafficMatchTargetType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETrafficMatchTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITrafficMatchTargetType> EndITrafficMatchTargetType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITrafficMatchTargetType>(builder.EndTable());
-	}
-
-	public ITrafficMatchTargetTypeT UnPack()
-	{
-		ITrafficMatchTargetTypeT trafficMatchTargetTypeT = new ITrafficMatchTargetTypeT();
-		UnPackTo(trafficMatchTargetTypeT);
-		return trafficMatchTargetTypeT;
-	}
-
-	public void UnPackTo(ITrafficMatchTargetTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITrafficMatchTargetType> Pack(FlatBufferBuilder builder, ITrafficMatchTargetTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITrafficMatchTargetType(builder, _o.Type);
 	}
 }

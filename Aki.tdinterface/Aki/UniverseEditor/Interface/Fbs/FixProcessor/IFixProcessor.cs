@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.FixProcessor;
@@ -21,11 +19,6 @@ public struct IFixProcessor : IFlatbufferObject
 			}
 			return __p.__vector_len(num);
 		}
-	}
-
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
 	}
 
 	public static IFixProcessor GetRootAsIFixProcessor(ByteBuffer _bb)
@@ -59,115 +52,5 @@ public struct IFixProcessor : IFlatbufferObject
 			return null;
 		}
 		return default(IFixAction).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IFixProcessor> CreateIFixProcessor(FlatBufferBuilder builder, VectorOffset FixActionsOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddFixActions(builder, FixActionsOffset);
-		return EndIFixProcessor(builder);
-	}
-
-	public static void StartIFixProcessor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddFixActions(FlatBufferBuilder builder, VectorOffset fixActionsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, fixActionsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateFixActionsVector(FlatBufferBuilder builder, Offset<IFixAction>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateFixActionsVectorBlock(FlatBufferBuilder builder, Offset<IFixAction>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<IFixAction>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateFixActionsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<IFixAction>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<IFixAction>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateFixActionsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<IFixAction>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartFixActionsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IFixProcessor> EndIFixProcessor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFixProcessor>(builder.EndTable());
-	}
-
-	public IFixProcessorT UnPack()
-	{
-		IFixProcessorT fixProcessorT = new IFixProcessorT();
-		UnPackTo(fixProcessorT);
-		return fixProcessorT;
-	}
-
-	public void UnPackTo(IFixProcessorT _o)
-	{
-		_o.FixActions = new List<IFixActionT>();
-		for (int i = 0; i < FixActionsLength; i++)
-		{
-			_o.FixActions.Add(FixActions(i).HasValue ? FixActions(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<IFixProcessor> Pack(FlatBufferBuilder builder, IFixProcessorT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset fixActionsOffset = default;
-		if (_o.FixActions != null)
-		{
-			Offset<IFixAction>[] array = new Offset<IFixAction>[_o.FixActions.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = IFixAction.Pack(builder, _o.FixActions[i]);
-			}
-			fixActionsOffset = CreateFixActionsVector(builder, array);
-		}
-		return CreateIFixProcessor(builder, fixActionsOffset);
 	}
 }

@@ -13,13 +13,13 @@ public sealed class RogueWeeklyArtifactInfoResponse : IMessage<RogueWeeklyArtifa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int RogueWeeklyEntrysFieldNumber = 9;
+	public const int RogueWeeklyEntrysFieldNumber = 12;
 
-	private static readonly FieldCodec<RogueWeeklyEntry> _repeated_rogueWeeklyEntrys_codec = FieldCodec.ForMessage<RogueWeeklyEntry>(74u, RogueWeeklyEntry.Parser);
+	private static readonly FieldCodec<RogueWeeklyEntry> _repeated_rogueWeeklyEntrys_codec = FieldCodec.ForMessage<RogueWeeklyEntry>(98u, RogueWeeklyEntry.Parser);
 
 	private readonly RepeatedField<RogueWeeklyEntry> rogueWeeklyEntrys_ = new RepeatedField<RogueWeeklyEntry>();
 
@@ -142,12 +142,12 @@ public sealed class RogueWeeklyArtifactInfoResponse : IMessage<RogueWeeklyArtifa
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		rogueWeeklyEntrys_.WriteTo(ref output, _repeated_rogueWeeklyEntrys_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
+		rogueWeeklyEntrys_.WriteTo(ref output, _repeated_rogueWeeklyEntrys_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RogueWeeklyArtifactInfoResponse : IMessage<RogueWeeklyArtifa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
-				rogueWeeklyEntrys_.AddEntriesFrom(ref input, _repeated_rogueWeeklyEntrys_codec);
-				break;
-			case 112u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 98u:
+				rogueWeeklyEntrys_.AddEntriesFrom(ref input, _repeated_rogueWeeklyEntrys_codec);
 				break;
 			}
 		}

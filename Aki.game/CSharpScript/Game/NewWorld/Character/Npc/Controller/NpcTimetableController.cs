@@ -41,15 +41,17 @@ public class NpcTimetableController : ControllerBase
 		}
 		string text = (string)obj;
 		MaxDelaySwitchTime = float.Parse(text ?? "0");
-		Net.Instance.Register((ENotifyMessageId)26967, (Action<IMessage, CallbackStatus>)OnTimeScheduleTriggerNotify);
-		Net.Instance.Register((ENotifyMessageId)18933, (Action<IMessage, CallbackStatus>)OnTimeScheduleEndNotify);
+		Net.Instance.Register((ENotifyMessageId)18374, (Action<IMessage, CallbackStatus>)OnTimeScheduleTriggerNotify);
+		Net.Instance.Register((ENotifyMessageId)19134, (Action<IMessage, CallbackStatus>)OnTimeScheduleEndNotify);
+		Net.Instance.Register((ENotifyMessageId)18147, (Action<IMessage, CallbackStatus>)OnTimeScheduleStopSplineNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)26967);
-		Net.Instance.UnRegister((ENotifyMessageId)18933);
+		Net.Instance.UnRegister((ENotifyMessageId)18374);
+		Net.Instance.UnRegister((ENotifyMessageId)19134);
+		Net.Instance.UnRegister((ENotifyMessageId)18147);
 		return true;
 	}
 
@@ -93,6 +95,29 @@ public class NpcTimetableController : ControllerBase
 				if (((entity2 != null) ? new bool?(((Entity)entity2).IsInit) : ((bool?)null)) == true)
 				{
 					((Entity)entity.Entity).GetComponent<NpcTimetableComponent>()?.StopTimetable("Notify", bDelay: true);
+				}
+			}
+		}
+	}
+
+	protected void OnTimeScheduleStopSplineNotify(IMessage? msg, CallbackStatus? _)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Expected Obj, but got Unknown
+		TimeScheduleStopSplineNotify val = (TimeScheduleStopSplineNotify)msg;
+		if (val == null)
+		{
+			return;
+		}
+		foreach (long entityId in val.EntityIds)
+		{
+			EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
+			if (entity != null)
+			{
+				WorldEntity entity2 = entity.Entity;
+				if (entity2 != null && ((Entity)entity2).IsInit)
+				{
+					((Entity)entity.Entity).GetComponent<NpcTimetableComponent>()?.InterruptTimetableSpline("AdjustSceneTime");
 				}
 			}
 		}

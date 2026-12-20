@@ -242,11 +242,11 @@ public class ListSliderControl<T> where T : SliderItem
 	{
 		if (ParentUiItem == null)
 		{
-			Log.Instance.Error((ELogModule)53, (ELogAuthor)8, "ListSliderControl错误, ParentUiItem为null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "ListSliderControl错误, ParentUiItem为null", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (Layout == null)
 		{
-			Log.Instance.Error((ELogModule)53, (ELogAuthor)8, "ListSliderControl错误, 父节点不包含UIVerticalLayout组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "ListSliderControl错误, 父节点不包含UIVerticalLayout组件", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -319,7 +319,7 @@ public class ListSliderControl<T> where T : SliderItem
 			}
 			else if (LoadState == EItemLoadState.Loaded)
 			{
-				Log.Instance.Info((ELogModule)53, (ELogAuthor)10, "[ListSliderControl::Tick]检查不到下个对象,执行缓存对象逻辑,到None", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "[ListSliderControl::Tick]检查不到下个对象,执行缓存对象逻辑,到None", default(ReadOnlySpan<(string, object)>));
 				CacheItem.SetActive(visibility: true);
 				CacheItem.Play();
 				CacheItem = null;
@@ -366,7 +366,7 @@ public class ListSliderControl<T> where T : SliderItem
 					CacheItem = null;
 					LoadState = EItemLoadState.None;
 					NextItemAddTime = 0f;
-					Log.Instance.Info((ELogModule)53, (ELogAuthor)10, "[ListSliderControl::Tick]异步加载格子失败,到None", new ReadOnlySpan<(string, object)>(("Exception", (object)item2)));
+					Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "[ListSliderControl::Tick]异步加载格子失败,到None", new ReadOnlySpan<(string, object)>(("Exception", (object)item2)));
 				}
 			}));
 		}
@@ -394,7 +394,7 @@ public class ListSliderControl<T> where T : SliderItem
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)53, (ELogAuthor)10, "[ListSliderControl::Tick]最大数量发生变化", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "[ListSliderControl::Tick]最大数量发生变化", default(ReadOnlySpan<(string, object)>));
 		LastMaxCount = maxShowCount;
 		if (GetAddItemTime() != 0f)
 		{

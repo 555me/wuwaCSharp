@@ -10,6 +10,8 @@ public class UiNavigationViewManager : Singleton
 {
 	private UiNavigationViewHandle? CurrentHandle;
 
+	private bool IsCurrentNavigationRefreshRequested;
+
 	private readonly OrderedDictionary<int, UiNavigationViewHandle> NavigationViewMap = new OrderedDictionary<int, UiNavigationViewHandle>();
 
 	private readonly Dictionary<int, UiNavigationViewHandle> PanelConfigMap = new Dictionary<int, UiNavigationViewHandle>();
@@ -53,6 +55,7 @@ public class UiNavigationViewManager : Singleton
 	{
 		RemoveEventListener();
 		RemoveTick();
+		IsCurrentNavigationRefreshRequested = false;
 	}
 
 	private void PrePhysicTick(float deltaTime)
@@ -71,6 +74,12 @@ public class UiNavigationViewManager : Singleton
 		HandleCachePanelConfigToCurrentPanel();
 		HandleCachePopPanelConfig();
 		SetNavigationFocusForViewInternal(CacheUiItem, CacheCheckDirty);
+		if (IsCurrentNavigationRefreshRequested && !UiNavigationGlobalData.IsBlockNavigation)
+		{
+			IsCurrentNavigationRefreshRequested = false;
+			CurrentHandle?.MarkRefreshNavigationDirty();
+			CurrentHandle?.RefreshNavigation();
+		}
 	}
 
 	private void AddTick()
@@ -115,7 +124,7 @@ public class UiNavigationViewManager : Singleton
 		{
 			if (Info.Instance.IsInTouch())
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "移动端出现PC配置", new ReadOnlySpan<(string, object)>(("ViewName", (object)tsUiNavigationPanelConfig.ViewName)));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "移动端出现PC配置", new ReadOnlySpan<(string, object)>(("ViewName", (object)tsUiNavigationPanelConfig.ViewName)));
 			}
 			else if (tsUiNavigationPanelConfig.Independent)
 			{
@@ -276,12 +285,12 @@ public class UiNavigationViewManager : Singleton
 	{
 		if (CurrentHandle == null)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "当前导航面板不存在,将导航对象置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "当前导航面板不存在,将导航对象置为空", default(ReadOnlySpan<(string, object)>));
 			UiNavigationLogic.UpdateNavigationListener(null);
 		}
 		else if (CurrentHandle.TagId == tagId)
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "当前导航面板销毁,将导航对象置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "当前导航面板销毁,将导航对象置为空", default(ReadOnlySpan<(string, object)>));
 			UiNavigationLogic.UpdateNavigationListener(null);
 			CurrentHandle = null;
 		}
@@ -290,6 +299,12 @@ public class UiNavigationViewManager : Singleton
 	public void MarkCalculateCurrentPanelDirty()
 	{
 		UiNavigationGlobalData.NeedCalculateCurrentPanel = true;
+	}
+
+	public void RequestRefreshCurrentNavigation()
+	{
+		MarkCalculateCurrentPanelDirty();
+		IsCurrentNavigationRefreshRequested = true;
 	}
 
 	private void UpdateCurrentPanel()
@@ -317,7 +332,7 @@ public class UiNavigationViewManager : Singleton
 		if (NavigationViewMap.Count <= 0)
 		{
 			CurrentHandle = null;
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "当前没有导航面板,将导航对象置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "当前没有导航面板,将导航对象置为空", default(ReadOnlySpan<(string, object)>));
 			UiNavigationLogic.UpdateNavigationListener(null);
 			return;
 		}
@@ -341,6 +356,7 @@ public class UiNavigationViewManager : Singleton
 			}
 			if (value.GetDepth() > uiNavigationViewHandle.GetDepth())
 			{
+				uiNavigationViewHandle.SetIsInController(value: false);
 				uiNavigationViewHandle = value;
 			}
 			else
@@ -356,7 +372,7 @@ public class UiNavigationViewManager : Singleton
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("名字", uiNavigationViewHandle?.ViewName);
-			instance.Info((ELogModule)149, (ELogAuthor)10, "查找当前导航界面句柄", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Info((ELogModule)152, (ELogAuthor)10, "查找当前导航界面句柄", new ReadOnlySpan<(string, object)>(in reference));
 			if (CurrentHandle != null)
 			{
 				CurrentHandle.SetIsInController(value: false);
@@ -504,7 +520,7 @@ public class UiNavigationViewManager : Singleton
 		}
 		if (!((UnrealObject)uiItem).IsValid())
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)108, "缓存的导航对象已无效,放弃本次设置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)108, "缓存的导航对象已无效,放弃本次设置", default(ReadOnlySpan<(string, object)>));
 			ClearNavigationFocusCache();
 			CurrentHandle?.RestoreSwallowedRefreshNavigation();
 			return;

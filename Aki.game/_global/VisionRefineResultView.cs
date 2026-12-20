@@ -127,7 +127,7 @@ public class VisionRefineResultView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_01df;
 				}
-				Log.Instance.Error((ELogModule)158, (ELogAuthor)76, "Proto_UpdateInfo为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)161, (ELogAuthor)76, "Proto_UpdateInfo为空", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_01df:
 				val.GetResult();
@@ -357,7 +357,7 @@ public class VisionRefineResultView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			AttributeItemData attributeItemData = InventoryModel.Instance.GetAttributeItemData(uniqueId);
 			if (attributeItemData == null)
 			{
-				Log.Instance.Error((ELogModule)158, (ELogAuthor)76, "Proto_PhantomPolishResponse.Proto_UpdateInfo为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)161, (ELogAuthor)76, "Proto_PhantomPolishResponse.Proto_UpdateInfo为空", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (attributeItemData.CanLock() && !attributeItemData.GetIsLock())
 			{

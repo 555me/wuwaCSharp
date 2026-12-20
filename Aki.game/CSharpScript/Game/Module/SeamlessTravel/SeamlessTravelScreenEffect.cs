@@ -57,7 +57,7 @@ public class SeamlessTravelScreenEffect
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("path", path);
 				buffer[1] = ("ActorName", Global.BaseCharacter);
-				instance.Error((ELogModule)209, (ELogAuthor)40, "[SeamlessTravelScreenEffect] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)212, (ELogAuthor)40, "[SeamlessTravelScreenEffect] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
 				callback(obj: false);
 			}
 			else

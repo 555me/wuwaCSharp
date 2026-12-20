@@ -102,7 +102,7 @@ public class TsTaskNpcBoardVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject,
 		int? ridingVehicle = NpcVehicleRiderController.Instance.GetRidingVehicle(NpcEntityId);
 		if (!ridingVehicle.HasValue)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:NPC未绑定任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:NPC未绑定任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 			return;
 		}
@@ -114,7 +114,7 @@ public class TsTaskNpcBoardVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", NpcEntityId);
 			buffer[1] = ("VehicleEntityId", ridingVehicle);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 		}
 		else
@@ -162,7 +162,7 @@ public class TsTaskNpcBoardVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject,
 		Entity val = EntitySystem.Instance.Get(NpcEntityId);
 		if (val == null || !val.Active)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:NPC实体失效", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:NPC实体失效", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
 			NpcVehicleRiderController.Instance.ReleaseVehicle(NpcEntityId);
 			Finish(bSuccess: false);
 			return;
@@ -174,7 +174,7 @@ public class TsTaskNpcBoardVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", NpcEntityId);
 			buffer[1] = ("VehicleEntityId", VehicleEntityId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
 			NpcVehicleRiderController.Instance.NotifyRideEntityInvalid(VehicleEntityId);
 			Finish(bSuccess: false);
 		}
@@ -184,7 +184,7 @@ public class TsTaskNpcBoardVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject,
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("NpcEntityId", NpcEntityId);
 			buffer2[1] = ("VehicleEntityId", VehicleEntityId);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:上车超时", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:上车超时", (ReadOnlySpan<(string, object)>)buffer2);
 			Finish(bSuccess: false);
 		}
 		else
@@ -201,7 +201,7 @@ public class TsTaskNpcBoardVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject,
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("NpcEntityId", NpcEntityId);
 				buffer3[1] = ("VehicleEntityId", VehicleEntityId);
-				instance3.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:没有找到合适座位", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:没有找到合适座位", (ReadOnlySpan<(string, object)>)buffer3);
 				Finish(bSuccess: false);
 				return;
 			}
@@ -216,7 +216,7 @@ public class TsTaskNpcBoardVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject,
 						_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 						buffer4[0] = ("NpcEntityId", NpcEntityId);
 						buffer4[1] = ("VehicleEntityId", VehicleEntityId);
-						instance4.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:设置已上车待命状态失败", (ReadOnlySpan<(string, object)>)buffer4);
+						instance4.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcBoardVehicle] 失败:设置已上车待命状态失败", (ReadOnlySpan<(string, object)>)buffer4);
 						Finish(bSuccess: false);
 					}
 					else

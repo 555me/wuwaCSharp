@@ -11,11 +11,11 @@ public sealed class AgreeJoinResultNotify : IMessage<AgreeJoinResultNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int PlayerNameFieldNumber = 1;
+	public const int PlayerNameFieldNumber = 10;
 
 	private string playerName_ = "";
 
@@ -153,12 +153,12 @@ public sealed class AgreeJoinResultNotify : IMessage<AgreeJoinResultNotify>, IMe
 	{
 		if (PlayerName.Length != 0)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)82);
 			output.WriteString(PlayerName);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class AgreeJoinResultNotify : IMessage<AgreeJoinResultNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 82u:
 				PlayerName = input.ReadString();
 				break;
-			case 16u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

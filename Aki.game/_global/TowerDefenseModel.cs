@@ -82,7 +82,7 @@ public class TowerDefenseModel : ModelBase
 			buffer[0] = ("PlayerID", playerId);
 			buffer[1] = ("RoleCfgID", getConfigId);
 			buffer[2] = ("Owner Data", ownerData);
-			instance.Error((ELogModule)172, (ELogAuthor)65, "塔防战斗中获取声骸ID失败：未获取OwnerData", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)175, (ELogAuthor)65, "塔防战斗中获取声骸ID失败：未获取OwnerData", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		if (ownerData.PhantomId <= 0)
@@ -92,7 +92,7 @@ public class TowerDefenseModel : ModelBase
 			buffer2[0] = ("PlayerID", playerId);
 			buffer2[1] = ("RoleCfgID", getConfigId);
 			buffer2[2] = ("Owner Data", ownerData);
-			instance2.Error((ELogModule)172, (ELogAuthor)65, "塔防战斗中获取声骸ID失败：未赋值声骸", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)175, (ELogAuthor)65, "塔防战斗中获取声骸ID失败：未赋值声骸", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		return ownerData.PhantomId;
 	}
@@ -101,7 +101,7 @@ public class TowerDefenseModel : ModelBase
 	{
 		if (!PhantomConfigCache.TryGetValue(phantomId, out ITowerDefensePhantomConfig value))
 		{
-			Log.Instance.Error((ELogModule)172, (ELogAuthor)65, "未能获得塔防声骸技能配置", new ReadOnlySpan<(string, object)>(("TowerDefensePhantomId", (object)phantomId)));
+			Log.Instance.Error((ELogModule)175, (ELogAuthor)65, "未能获得塔防声骸技能配置", new ReadOnlySpan<(string, object)>(("TowerDefensePhantomId", (object)phantomId)));
 			return new List<ITowerDefensePhantomConfigSkillData>();
 		}
 		return value.SkillDataList;
@@ -147,7 +147,7 @@ public class TowerDefenseModel : ModelBase
 		{
 			if (!PhantomConfigCache.TryGetValue(value.Id, out ITowerDefensePhantomConfig value2))
 			{
-				Log.Instance.Error((ELogModule)172, (ELogAuthor)65, "战斗中声骸ID，协议与配置不匹配，以协议ID找不到配置数据", new ReadOnlySpan<(string, object)>(("协议声骸ID", (object)value.Id)));
+				Log.Instance.Error((ELogModule)175, (ELogAuthor)65, "战斗中声骸ID，协议与配置不匹配，以协议ID找不到配置数据", new ReadOnlySpan<(string, object)>(("协议声骸ID", (object)value.Id)));
 				return towerDefensePhantomExp;
 			}
 			int level = value.Level;
@@ -616,7 +616,7 @@ public class TowerDefenseModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("playerId", playerId);
 				buffer[1] = ("roleId", roleId);
-				instance.Error((ELogModule)172, (ELogAuthor)65, "同一玩家的同一角色已经有timer用于复活倒计时，其将被停止，用新timer取代", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)175, (ELogAuthor)65, "同一玩家的同一角色已经有timer用于复活倒计时，其将被停止，用新timer取代", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			dictionary[roleId] = handle;
 		}
@@ -864,7 +864,7 @@ public class TowerDefenseModel : ModelBase
 		Nullable currentActivityConfig = GetCurrentActivityConfig();
 		if (!currentActivityConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)172, (ELogAuthor)10, "塔防活动配置数据为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)PhantomMessageCache.Id)));
+			Log.Instance.Error((ELogModule)175, (ELogAuthor)10, "塔防活动配置数据为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)PhantomMessageCache.Id)));
 			return false;
 		}
 		TowerDefenseConfig value = currentActivityConfig.Value;
@@ -930,7 +930,7 @@ public class TowerDefenseModel : ModelBase
 		Nullable towerDefenseConfigByActivityId = InstanceDungeonConfig.Instance.GetTowerDefenseConfigByActivityId(PhantomMessageCache.Id);
 		if (!towerDefenseConfigByActivityId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)172, (ELogAuthor)10, "塔防活动配置数据为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)PhantomMessageCache.Id)));
+			Log.Instance.Error((ELogModule)175, (ELogAuthor)10, "塔防活动配置数据为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)PhantomMessageCache.Id)));
 			return null;
 		}
 		return towerDefenseConfigByActivityId;

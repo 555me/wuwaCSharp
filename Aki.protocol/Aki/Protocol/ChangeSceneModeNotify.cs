@@ -11,11 +11,11 @@ public sealed class ChangeSceneModeNotify : IMessage<ChangeSceneModeNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SceneIdFieldNumber = 10;
+	public const int SceneIdFieldNumber = 7;
 
 	private string sceneId_ = "";
 
-	public const int ModeFieldNumber = 6;
+	public const int ModeFieldNumber = 14;
 
 	private SceneMode mode_;
 
@@ -151,15 +151,15 @@ public sealed class ChangeSceneModeNotify : IMessage<ChangeSceneModeNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Mode != SceneMode.Single)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)Mode);
-		}
 		if (SceneId.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)58);
 			output.WriteString(SceneId);
+		}
+		if (Mode != SceneMode.Single)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)Mode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ChangeSceneModeNotify : IMessage<ChangeSceneModeNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				Mode = (SceneMode)input.ReadEnum();
-				break;
-			case 82u:
+			case 58u:
 				SceneId = input.ReadString();
+				break;
+			case 112u:
+				Mode = (SceneMode)input.ReadEnum();
 				break;
 			}
 		}

@@ -342,7 +342,7 @@ public class ActivityRegressTaskMainView(UiViewInfo viewInfo) : UiViewBase(viewI
 						goto IL_01bd;
 					}
 					IL_01c6:
-					Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动->未定义的子任务界面类型!", new ReadOnlySpan<(string, object)>(("viewType", (object)viewType)));
+					Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动->未定义的子任务界面类型!", new ReadOnlySpan<(string, object)>(("viewType", (object)viewType)));
 					break;
 					IL_014b:
 					_003CsubUi_003E5__2 = new ActivityRegressDoubleDropSubView();

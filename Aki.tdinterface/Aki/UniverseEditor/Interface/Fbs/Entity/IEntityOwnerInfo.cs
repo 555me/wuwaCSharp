@@ -21,11 +21,6 @@ public struct IEntityOwnerInfo : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityOwnerInfo GetRootAsIEntityOwnerInfo(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityOwnerInfo(_bb, default);
@@ -47,53 +42,5 @@ public struct IEntityOwnerInfo : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEntityOwnerInfo> CreateIEntityOwnerInfo(FlatBufferBuilder builder, EEntityOwnerType Type = EEntityOwnerType.Quest)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIEntityOwnerInfo(builder);
-	}
-
-	public static void StartIEntityOwnerInfo(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEntityOwnerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IEntityOwnerInfo> EndIEntityOwnerInfo(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityOwnerInfo>(builder.EndTable());
-	}
-
-	public IEntityOwnerInfoT UnPack()
-	{
-		IEntityOwnerInfoT entityOwnerInfoT = new IEntityOwnerInfoT();
-		UnPackTo(entityOwnerInfoT);
-		return entityOwnerInfoT;
-	}
-
-	public void UnPackTo(IEntityOwnerInfoT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IEntityOwnerInfo> Pack(FlatBufferBuilder builder, IEntityOwnerInfoT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEntityOwnerInfo(builder, _o.Type);
 	}
 }

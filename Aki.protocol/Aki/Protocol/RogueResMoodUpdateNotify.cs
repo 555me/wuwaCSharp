@@ -11,19 +11,19 @@ public sealed class RogueResMoodUpdateNotify : IMessage<RogueResMoodUpdateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MoodFieldNumber = 4;
+	public const int MoodFieldNumber = 2;
 
 	private int mood_;
 
-	public const int MoodRuleIdFieldNumber = 6;
+	public const int MoodRuleIdFieldNumber = 7;
 
 	private int moodRuleId_;
 
-	public const int EventTypeFieldNumber = 13;
+	public const int EventTypeFieldNumber = 3;
 
 	private int eventType_;
 
-	public const int IgnorePerformanceFieldNumber = 1;
+	public const int IgnorePerformanceFieldNumber = 10;
 
 	private bool ignorePerformance_;
 
@@ -205,25 +205,25 @@ public sealed class RogueResMoodUpdateNotify : IMessage<RogueResMoodUpdateNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IgnorePerformance)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(IgnorePerformance);
-		}
 		if (Mood != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Mood);
-		}
-		if (MoodRuleId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(MoodRuleId);
 		}
 		if (EventType != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(EventType);
+		}
+		if (MoodRuleId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(MoodRuleId);
+		}
+		if (IgnorePerformance)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(IgnorePerformance);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RogueResMoodUpdateNotify : IMessage<RogueResMoodUpdateNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				IgnorePerformance = input.ReadBool();
-				break;
-			case 32u:
+			case 16u:
 				Mood = input.ReadInt32();
 				break;
-			case 48u:
+			case 24u:
+				EventType = input.ReadInt32();
+				break;
+			case 56u:
 				MoodRuleId = input.ReadInt32();
 				break;
-			case 104u:
-				EventType = input.ReadInt32();
+			case 80u:
+				IgnorePerformance = input.ReadBool();
 				break;
 			}
 		}

@@ -21,11 +21,6 @@ public struct IMatchRoleType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMatchRoleType GetRootAsIMatchRoleType(ByteBuffer _bb)
 	{
 		return GetRootAsIMatchRoleType(_bb, default);
@@ -47,53 +42,5 @@ public struct IMatchRoleType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMatchRoleType> CreateIMatchRoleType(FlatBufferBuilder builder, EMatchRoleType Type = EMatchRoleType.Player)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMatchRoleType(builder);
-	}
-
-	public static void StartIMatchRoleType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMatchRoleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMatchRoleType> EndIMatchRoleType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMatchRoleType>(builder.EndTable());
-	}
-
-	public IMatchRoleTypeT UnPack()
-	{
-		IMatchRoleTypeT matchRoleTypeT = new IMatchRoleTypeT();
-		UnPackTo(matchRoleTypeT);
-		return matchRoleTypeT;
-	}
-
-	public void UnPackTo(IMatchRoleTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMatchRoleType> Pack(FlatBufferBuilder builder, IMatchRoleTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMatchRoleType(builder, _o.Type);
 	}
 }

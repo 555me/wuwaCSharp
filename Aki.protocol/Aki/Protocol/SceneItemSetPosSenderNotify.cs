@@ -11,11 +11,11 @@ public sealed class SceneItemSetPosSenderNotify : IMessage<SceneItemSetPosSender
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int PosSenderFieldNumber = 14;
+	public const int PosSenderFieldNumber = 13;
 
 	private int posSender_;
 
@@ -153,12 +153,12 @@ public sealed class SceneItemSetPosSenderNotify : IMessage<SceneItemSetPosSender
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(EntityId);
 		}
 		if (PosSender != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(PosSender);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SceneItemSetPosSenderNotify : IMessage<SceneItemSetPosSender
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 72u:
 				EntityId = input.ReadInt64();
 				break;
-			case 112u:
+			case 104u:
 				PosSender = input.ReadInt32();
 				break;
 			}

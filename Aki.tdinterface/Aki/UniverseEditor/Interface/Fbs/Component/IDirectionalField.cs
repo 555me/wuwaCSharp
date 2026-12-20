@@ -35,11 +35,6 @@ public struct IDirectionalField : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDirectionalField GetRootAsIDirectionalField(ByteBuffer _bb)
 	{
 		return GetRootAsIDirectionalField(_bb, default);
@@ -61,68 +56,5 @@ public struct IDirectionalField : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDirectionalField> CreateIDirectionalField(FlatBufferBuilder builder, EConveyorBeltFieldType Type = EConveyorBeltFieldType.DirectionalField, Offset<IVectorInfo> DirectionOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDirection(builder, DirectionOffset);
-		AddType(builder, Type);
-		return EndIDirectionalField(builder);
-	}
-
-	public static void StartIDirectionalField(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EConveyorBeltFieldType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDirection(FlatBufferBuilder builder, Offset<IVectorInfo> directionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, directionOffset.Value, 0);
-	}
-
-	public static Offset<IDirectionalField> EndIDirectionalField(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDirectionalField>(builder.EndTable());
-	}
-
-	public IDirectionalFieldT UnPack()
-	{
-		IDirectionalFieldT directionalFieldT = new IDirectionalFieldT();
-		UnPackTo(directionalFieldT);
-		return directionalFieldT;
-	}
-
-	public void UnPackTo(IDirectionalFieldT _o)
-	{
-		_o.Type = Type;
-		_o.Direction = (Direction.HasValue ? Direction.Value.UnPack() : null);
-	}
-
-	public static Offset<IDirectionalField> Pack(FlatBufferBuilder builder, IDirectionalFieldT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> directionOffset = ((_o.Direction == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Direction));
-		return CreateIDirectionalField(builder, _o.Type, directionOffset);
 	}
 }

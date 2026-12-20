@@ -52,7 +52,7 @@ public class CloudGameManager : Singleton
 					num = (_003C_003E1__state = -1);
 					goto IL_00f1;
 				}
-				Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "WaitForUser", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "WaitForUser", default(ReadOnlySpan<(string, object)>));
 				if (!cloudGameManager.IsReboot)
 				{
 					if (cloudGameManager.WaitingForUserDb == null)
@@ -60,7 +60,7 @@ public class CloudGameManager : Singleton
 						cloudGameManager.WaitingForUserDb = new CustomPromise();
 						cloudGameManager.OnWaitingForUser();
 					}
-					Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "WaitForUser Waiting……", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "WaitForUser Waiting……", default(ReadOnlySpan<(string, object)>));
 					UniTask promise = cloudGameManager.WaitingForUserDb.Promise;
 					val = promise.GetAwaiter();
 					if (!val.IsCompleted)
@@ -72,7 +72,7 @@ public class CloudGameManager : Singleton
 					}
 					goto IL_00f1;
 				}
-				Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "WaitForUser skip cause reboot", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "WaitForUser skip cause reboot", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00f1:
 				val.GetResult();
@@ -149,7 +149,7 @@ public class CloudGameManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("width", width);
 		buffer[1] = ("height", height);
-		instance.Info((ELogModule)225, (ELogAuthor)16, "OnResolutionChange:", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)228, (ELogAuthor)16, "OnResolutionChange:", (ReadOnlySpan<(string, object)>)buffer);
 		FIntPoint screenResolution = new FIntPoint(width, height);
 		UGameUserSettings gameUserSettings = UGameUserSettings.GetGameUserSettings();
 		gameUserSettings.SetScreenResolution(screenResolution);
@@ -173,7 +173,7 @@ public class CloudGameManager : Singleton
 		set
 		{
 			UserInfo = value;
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "设置云游戏userInfo", new ReadOnlySpan<(string, object)>(("userInfo", (object)value)));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "设置云游戏userInfo", new ReadOnlySpan<(string, object)>(("userInfo", (object)value)));
 		}
 	}
 
@@ -225,7 +225,7 @@ public class CloudGameManager : Singleton
 		//IL_0069: Expected Obj, but got Unknown
 		string commandLine = UKismetSystemLibrary.GetCommandLine();
 		IsReboot = commandLine.Contains("-Reboot");
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "云游戏初始化", new ReadOnlySpan<(string, object)>(("IsReboot", (object)IsReboot)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "云游戏初始化", new ReadOnlySpan<(string, object)>(("IsReboot", (object)IsReboot)));
 		if (IsCloudGame)
 		{
 			UPerfSightHelper.PostEvent(601, "1");
@@ -253,7 +253,7 @@ public class CloudGameManager : Singleton
 
 	private void OnGameWindowStatusChanged(string resultJson)
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "Cloud KuroGameWinStateBindFunction", new ReadOnlySpan<(string, object)>(("data", (object)resultJson)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "Cloud KuroGameWinStateBindFunction", new ReadOnlySpan<(string, object)>(("data", (object)resultJson)));
 		string text = ParseGameWindowStateStatus(resultJson);
 		if (text != null)
 		{
@@ -265,7 +265,7 @@ public class CloudGameManager : Singleton
 	{
 		if (KuroSdkController.Instance == null)
 		{
-			Log.Instance.Warn((ELogModule)225, (ELogAuthor)16, "OnPostRedDotRefresh: KuroSdkController未就绪，丢弃推送", new ReadOnlySpan<(string, object)>(("data", (object)dataJson)));
+			Log.Instance.Warn((ELogModule)228, (ELogAuthor)16, "OnPostRedDotRefresh: KuroSdkController未就绪，丢弃推送", new ReadOnlySpan<(string, object)>(("data", (object)dataJson)));
 			return;
 		}
 		bool postWebViewRedPointState = !string.IsNullOrEmpty(dataJson) && dataJson.Contains("showRed") && (dataJson.Contains("1") || dataJson.Contains("YES"));
@@ -277,13 +277,13 @@ public class CloudGameManager : Singleton
 	{
 		if (KuroSdkController.Instance == null)
 		{
-			Log.Instance.Warn((ELogModule)225, (ELogAuthor)16, "OnCustomerRedDotRefresh: KuroSdkController未就绪，丢弃推送", new ReadOnlySpan<(string, object)>(("data", (object)dataJson)));
+			Log.Instance.Warn((ELogModule)228, (ELogAuthor)16, "OnCustomerRedDotRefresh: KuroSdkController未就绪，丢弃推送", new ReadOnlySpan<(string, object)>(("data", (object)dataJson)));
 			return;
 		}
 		Match match = (string.IsNullOrEmpty(dataJson) ? Match.Empty : Regex.Match(dataJson, "\"isredot\"\\s*:\\s*(-?\\d+)"));
 		if (!match.Success)
 		{
-			Log.Instance.Warn((ELogModule)225, (ELogAuthor)16, "OnCustomerRedDotRefresh: 未找到isredot字段，丢弃推送", new ReadOnlySpan<(string, object)>(("data", (object)dataJson)));
+			Log.Instance.Warn((ELogModule)228, (ELogAuthor)16, "OnCustomerRedDotRefresh: 未找到isredot字段，丢弃推送", new ReadOnlySpan<(string, object)>(("data", (object)dataJson)));
 			return;
 		}
 		bool customerServiceRedPointState = int.Parse(match.Groups[1].Value) > 0;
@@ -338,10 +338,10 @@ public class CloudGameManager : Singleton
 
 	private void OnReceiveData(string dataJson)
 	{
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnReceiveData:", new ReadOnlySpan<(string, object)>(("key", (object)dataJson)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnReceiveData:", new ReadOnlySpan<(string, object)>(("key", (object)dataJson)));
 		if (!Enum.TryParse<ECloudGameReceiveDataKey>(dataJson, out var result) || !FunctionLookup.ContainsKey(result))
 		{
-			Log.Instance.Error((ELogModule)225, (ELogAuthor)16, "OnReceiveData: 函数未绑定", new ReadOnlySpan<(string, object)>(("key", (object)dataJson)));
+			Log.Instance.Error((ELogModule)228, (ELogAuthor)16, "OnReceiveData: 函数未绑定", new ReadOnlySpan<(string, object)>(("key", (object)dataJson)));
 		}
 		else
 		{
@@ -355,14 +355,14 @@ public class CloudGameManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("key", key);
 		buffer[1] = ("data", data);
-		instance.Info((ELogModule)225, (ELogAuthor)16, "OnReceiveDataWithKey:", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)228, (ELogAuthor)16, "OnReceiveDataWithKey:", (ReadOnlySpan<(string, object)>)buffer);
 		if (!Enum.TryParse<ECloudGameReceiveDataKey>(key, out var result) || !FunctionLookup.ContainsKey(result))
 		{
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("key", key);
 			buffer2[1] = ("data", data);
-			instance2.Error((ELogModule)225, (ELogAuthor)16, "OnReceiveDataWithKey: 函数未绑定", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)228, (ELogAuthor)16, "OnReceiveDataWithKey: 函数未绑定", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -382,7 +382,7 @@ public class CloudGameManager : Singleton
 
 	public void SendData(ECloudGameSendData data)
 	{
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "SendData", new ReadOnlySpan<(string, object)>(("data", (object)data)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "SendData", new ReadOnlySpan<(string, object)>(("data", (object)data)));
 		UKuroCloudGameWrapper.SendDataToPipeBinary(data.ToString());
 	}
 
@@ -392,7 +392,7 @@ public class CloudGameManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("key", key);
 		buffer[1] = ("data", data);
-		instance.Info((ELogModule)225, (ELogAuthor)16, "SendDataByKey", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)228, (ELogAuthor)16, "SendDataByKey", (ReadOnlySpan<(string, object)>)buffer);
 		UKuroCloudGameWrapper.SendDataToPipeBinaryWithKey(key.ToString(), data);
 	}
 
@@ -409,7 +409,7 @@ public class CloudGameManager : Singleton
 		CloudGamePadInfo cloudGamePadInfo = Json.Decode<CloudGamePadInfo>(gamePadJson, (JsonSerializerOptions)null);
 		if (cloudGamePadInfo == null)
 		{
-			Log.Instance.Error((ELogModule)225, (ELogAuthor)16, "OnGamePadDeviceChange error, gamePadInfo parse fail", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)228, (ELogAuthor)16, "OnGamePadDeviceChange error, gamePadInfo parse fail", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool flag = cloudGamePadInfo.IsConnectPad == 1;
@@ -454,7 +454,7 @@ public class CloudGameManager : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("value", match2.Groups[1].Value);
 				buffer[1] = ("defaultDpi", CloudGameDpiInternal);
-				instance.Warn((ELogModule)225, (ELogAuthor)16, "Dpi解析失败，使用默认值", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)228, (ELogAuthor)16, "Dpi解析失败，使用默认值", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		Match match3 = CloudGameDefine.CloudGameDeviceScreenResolution.Match(commandLine);
@@ -472,7 +472,7 @@ public class CloudGameManager : Singleton
 		Match match5 = CloudGameDefine.CloudGameIsWeb.Match(commandLine);
 		if (match5.Success)
 		{
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "isWebMatch", new ReadOnlySpan<(string, object)>(("value", (object)match5.Groups[1].Value)));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "isWebMatch", new ReadOnlySpan<(string, object)>(("value", (object)match5.Groups[1].Value)));
 			if (match5.Groups[1].Value != "%d")
 			{
 				IsWeb = match5.Groups[1].Value == "1";
@@ -486,16 +486,16 @@ public class CloudGameManager : Singleton
 		buffer2[3] = ("-DeviceScreenWidth", DeviceScreenWidthInternal);
 		buffer2[4] = ("-DeviceScreenHeight", DeviceScreenHeightInternal);
 		buffer2[5] = ("-IsWeb", IsWeb);
-		instance2.Info((ELogModule)225, (ELogAuthor)16, "初始化云游戏平台类型", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)228, (ELogAuthor)16, "初始化云游戏平台类型", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	public void OnUserLogin(string loginInfoJson)
 	{
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnUserLogin", new ReadOnlySpan<(string, object)>(("loginInfoJson", (object)loginInfoJson)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnUserLogin", new ReadOnlySpan<(string, object)>(("loginInfoJson", (object)loginInfoJson)));
 		CloudGameUserInfoLegacy cloudGameUserInfoLegacy = Json.Decode<CloudGameUserInfoLegacy>(loginInfoJson, (JsonSerializerOptions)null);
 		if (cloudGameUserInfoLegacy == null)
 		{
-			Log.Instance.Error((ELogModule)225, (ELogAuthor)16, "OnUserLogin error, userInfo parse fail", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)228, (ELogAuthor)16, "OnUserLogin error, userInfo parse fail", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LoginInfo loginInfo = new LoginInfo
@@ -525,7 +525,7 @@ public class CloudGameManager : Singleton
 			ServerTag = "",
 			Device = ""
 		});
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnUserLogin", new ReadOnlySpan<(string, object)>(("CloudUserInfo", (object)item)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnUserLogin", new ReadOnlySpan<(string, object)>(("CloudUserInfo", (object)item)));
 		InitCloudGamePlatform(Platform.Instance.CloudGamePlatform);
 		LoginController.Instance.OnSdkLogin(GetCloudGameLoginInfo());
 	}
@@ -533,7 +533,7 @@ public class CloudGameManager : Singleton
 	public void OnSetWebPlatform(string isWeb)
 	{
 		IsWeb = isWeb == "1";
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnSetWebPlatform", new ReadOnlySpan<(string, object)>(("IsWeb", (object)isWeb)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnSetWebPlatform", new ReadOnlySpan<(string, object)>(("IsWeb", (object)isWeb)));
 	}
 
 	public void OnUserLoginPreLaunch(string loginInfoJson)
@@ -541,16 +541,16 @@ public class CloudGameManager : Singleton
 		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01f4: Expected Obj, but got Unknown
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnUserLoginPreLaunch 1", new ReadOnlySpan<(string, object)>(("loginInfoJson", (object)loginInfoJson)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnUserLoginPreLaunch 1", new ReadOnlySpan<(string, object)>(("loginInfoJson", (object)loginInfoJson)));
 		if (WaitingForUserDb == null)
 		{
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnUserLoginPreLaunch error, not waiting", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnUserLoginPreLaunch error, not waiting", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CloudGameUserInfo cloudGameUserInfo = Json.Decode<CloudGameUserInfo>(loginInfoJson, (JsonSerializerOptions)null);
 		if (cloudGameUserInfo == null)
 		{
-			Log.Instance.Error((ELogModule)225, (ELogAuthor)16, "OnUserLoginPreLaunch error, userInfo parse fail", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)228, (ELogAuthor)16, "OnUserLoginPreLaunch error, userInfo parse fail", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CloudUserInfo = cloudGameUserInfo;
@@ -573,12 +573,12 @@ public class CloudGameManager : Singleton
 				waitingForUserDb.SetResult();
 			}
 			WaitingForUserDb = null;
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)82, "OnUserLoginPreLaunch RefreshLogin Done", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)82, "OnUserLoginPreLaunch RefreshLogin Done", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (UBlueprintPathsLibrary.FileExists(WaitingForDbFlagFilePath))
 		{
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnUserLoginPreLaunch delete file", new ReadOnlySpan<(string, object)>(("WaitingForDbFlagFilePath", (object)WaitingForDbFlagFilePath)));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnUserLoginPreLaunch delete file", new ReadOnlySpan<(string, object)>(("WaitingForDbFlagFilePath", (object)WaitingForDbFlagFilePath)));
 			UKuroLauncherLibrary.DeleteFile(WaitingForDbFlagFilePath);
 		}
 		ResetTimeController.GetOrCreateInstance().ResetTime();
@@ -587,7 +587,7 @@ public class CloudGameManager : Singleton
 		TimeoutTimer = TimerSystem.Instance.Forever((TTimerAction)((float _) =>
 		{
 			tryTimes++;
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnUserLoginPreLaunch Wait DB replaced", new ReadOnlySpan<(string, object)>(("tryTimes", (object)tryTimes)));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnUserLoginPreLaunch Wait DB replaced", new ReadOnlySpan<(string, object)>(("tryTimes", (object)tryTimes)));
 			bool flag = UBlueprintPathsLibrary.FileExists(WaitingForDbSavePath);
 			if (flag || tryTimes >= 10)
 			{
@@ -606,7 +606,7 @@ public class CloudGameManager : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("replaced", flag);
 				buffer[1] = ("tryTimes", tryTimes);
-				instance.Info((ELogModule)225, (ELogAuthor)16, "OnUserLoginPreLaunch Done", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)228, (ELogAuthor)16, "OnUserLoginPreLaunch Done", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 500f, 1f, (Stat)null, (string)null, true);
 	}
@@ -622,7 +622,7 @@ public class CloudGameManager : Singleton
 		UKuroStaticLibrary.SaveStringToFile("OnWaitingForUser", WaitingForDbFlagFilePath, false);
 		LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)4);
 		SendData(ECloudGameSendData.RequestLoginPreLaunch);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "OnWaitingForUser save file", new ReadOnlySpan<(string, object)>(("WaitingForDbFlagFilePath", (object)WaitingForDbFlagFilePath)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "OnWaitingForUser save file", new ReadOnlySpan<(string, object)>(("WaitingForDbFlagFilePath", (object)WaitingForDbFlagFilePath)));
 	}
 
 	[AsyncStateMachine(typeof(_003CWaitForUser_003Ed__62))]
@@ -643,7 +643,7 @@ public class CloudGameManager : Singleton
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Expected Obj, but got Unknown
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)82, "RequestRefreshLogin", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)82, "RequestRefreshLogin", default(ReadOnlySpan<(string, object)>));
 		IsRefreshLogin = true;
 		if (WaitingForUserDb == null)
 		{
@@ -673,7 +673,7 @@ public class CloudGameManager : Singleton
 		buffer[1] = ("top", readOnlyList[2]);
 		buffer[2] = ("right", readOnlyList[1]);
 		buffer[3] = ("bottom", readOnlyList[3]);
-		instance.Info((ELogModule)225, (ELogAuthor)16, "设置UiSafeZone", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)228, (ELogAuthor)16, "设置UiSafeZone", (ReadOnlySpan<(string, object)>)buffer);
 		return readOnlyList;
 	}
 

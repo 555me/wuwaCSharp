@@ -12,34 +12,34 @@ public sealed class KurotatoStepUpdateNotify : IMessage<KurotatoStepUpdateNotify
 	public enum StepPbDataOneofCase
 	{
 		None = 0,
-		CombatStepPbData = 15,
-		ChestRewardStepPbData = 1,
+		CombatStepPbData = 12,
+		ChestRewardStepPbData = 7,
 		ShopStepPbData = 5,
-		UpdateWavePbData = 7,
-		UpgradeRewardStepPbData = 14,
-		PrepareStepPbData = 11,
-		EndStepPbData = 9
+		UpdateWavePbData = 3,
+		UpgradeRewardStepPbData = 9,
+		PrepareStepPbData = 8,
+		EndStepPbData = 11
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsStartFieldNumber = 10;
+	public const int IsStartFieldNumber = 14;
 
 	private bool isStart_;
 
-	public const int CombatStepPbDataFieldNumber = 15;
+	public const int CombatStepPbDataFieldNumber = 12;
 
-	public const int ChestRewardStepPbDataFieldNumber = 1;
+	public const int ChestRewardStepPbDataFieldNumber = 7;
 
 	public const int ShopStepPbDataFieldNumber = 5;
 
-	public const int UpdateWavePbDataFieldNumber = 7;
+	public const int UpdateWavePbDataFieldNumber = 3;
 
-	public const int UpgradeRewardStepPbDataFieldNumber = 14;
+	public const int UpgradeRewardStepPbDataFieldNumber = 9;
 
-	public const int PrepareStepPbDataFieldNumber = 11;
+	public const int PrepareStepPbDataFieldNumber = 8;
 
-	public const int EndStepPbDataFieldNumber = 9;
+	public const int EndStepPbDataFieldNumber = 11;
 
 	private object stepPbData_;
 
@@ -384,45 +384,45 @@ public sealed class KurotatoStepUpdateNotify : IMessage<KurotatoStepUpdateNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (stepPbDataCase_ == StepPbDataOneofCase.ChestRewardStepPbData)
+		if (stepPbDataCase_ == StepPbDataOneofCase.UpdateWavePbData)
 		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)ChestRewardStepPbData);
+			output.WriteRawTag((byte)26);
+			output.WriteMessage((IMessage)(object)UpdateWavePbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.ShopStepPbData)
 		{
 			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)ShopStepPbData);
 		}
-		if (stepPbDataCase_ == StepPbDataOneofCase.UpdateWavePbData)
+		if (stepPbDataCase_ == StepPbDataOneofCase.ChestRewardStepPbData)
 		{
 			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)UpdateWavePbData);
-		}
-		if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
-		{
-			output.WriteRawTag((byte)74);
-			output.WriteMessage((IMessage)(object)EndStepPbData);
-		}
-		if (IsStart)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteBool(IsStart);
+			output.WriteMessage((IMessage)(object)ChestRewardStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.PrepareStepPbData)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)PrepareStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.UpgradeRewardStepPbData)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)UpgradeRewardStepPbData);
+		}
+		if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)EndStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.CombatStepPbData)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)CombatStepPbData);
+		}
+		if (IsStart)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(IsStart);
 		}
 		if (_unknownFields != null)
 		{
@@ -560,15 +560,15 @@ public sealed class KurotatoStepUpdateNotify : IMessage<KurotatoStepUpdateNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 26u:
 			{
-				KurotatoChestRewardStepPbData kurotatoChestRewardStepPbData = new KurotatoChestRewardStepPbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.ChestRewardStepPbData)
+				KurotatoUpdateWavePbData kurotatoUpdateWavePbData = new KurotatoUpdateWavePbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.UpdateWavePbData)
 				{
-					kurotatoChestRewardStepPbData.MergeFrom(ChestRewardStepPbData);
+					kurotatoUpdateWavePbData.MergeFrom(UpdateWavePbData);
 				}
-				input.ReadMessage((IMessage)(object)kurotatoChestRewardStepPbData);
-				ChestRewardStepPbData = kurotatoChestRewardStepPbData;
+				input.ReadMessage((IMessage)(object)kurotatoUpdateWavePbData);
+				UpdateWavePbData = kurotatoUpdateWavePbData;
 				break;
 			}
 			case 42u:
@@ -584,30 +584,16 @@ public sealed class KurotatoStepUpdateNotify : IMessage<KurotatoStepUpdateNotify
 			}
 			case 58u:
 			{
-				KurotatoUpdateWavePbData kurotatoUpdateWavePbData = new KurotatoUpdateWavePbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.UpdateWavePbData)
+				KurotatoChestRewardStepPbData kurotatoChestRewardStepPbData = new KurotatoChestRewardStepPbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.ChestRewardStepPbData)
 				{
-					kurotatoUpdateWavePbData.MergeFrom(UpdateWavePbData);
+					kurotatoChestRewardStepPbData.MergeFrom(ChestRewardStepPbData);
 				}
-				input.ReadMessage((IMessage)(object)kurotatoUpdateWavePbData);
-				UpdateWavePbData = kurotatoUpdateWavePbData;
+				input.ReadMessage((IMessage)(object)kurotatoChestRewardStepPbData);
+				ChestRewardStepPbData = kurotatoChestRewardStepPbData;
 				break;
 			}
-			case 74u:
-			{
-				KurotatoEndStepPbData kurotatoEndStepPbData = new KurotatoEndStepPbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
-				{
-					kurotatoEndStepPbData.MergeFrom(EndStepPbData);
-				}
-				input.ReadMessage((IMessage)(object)kurotatoEndStepPbData);
-				EndStepPbData = kurotatoEndStepPbData;
-				break;
-			}
-			case 80u:
-				IsStart = input.ReadBool();
-				break;
-			case 90u:
+			case 66u:
 			{
 				KurotatoPrepareStepPbData kurotatoPrepareStepPbData = new KurotatoPrepareStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.PrepareStepPbData)
@@ -618,7 +604,7 @@ public sealed class KurotatoStepUpdateNotify : IMessage<KurotatoStepUpdateNotify
 				PrepareStepPbData = kurotatoPrepareStepPbData;
 				break;
 			}
-			case 114u:
+			case 74u:
 			{
 				KurotatoUpgradeRewardStepPbData kurotatoUpgradeRewardStepPbData = new KurotatoUpgradeRewardStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.UpgradeRewardStepPbData)
@@ -629,7 +615,18 @@ public sealed class KurotatoStepUpdateNotify : IMessage<KurotatoStepUpdateNotify
 				UpgradeRewardStepPbData = kurotatoUpgradeRewardStepPbData;
 				break;
 			}
-			case 122u:
+			case 90u:
+			{
+				KurotatoEndStepPbData kurotatoEndStepPbData = new KurotatoEndStepPbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
+				{
+					kurotatoEndStepPbData.MergeFrom(EndStepPbData);
+				}
+				input.ReadMessage((IMessage)(object)kurotatoEndStepPbData);
+				EndStepPbData = kurotatoEndStepPbData;
+				break;
+			}
+			case 98u:
 			{
 				KurotatoCombatStepPbData kurotatoCombatStepPbData = new KurotatoCombatStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.CombatStepPbData)
@@ -640,6 +637,9 @@ public sealed class KurotatoStepUpdateNotify : IMessage<KurotatoStepUpdateNotify
 				CombatStepPbData = kurotatoCombatStepPbData;
 				break;
 			}
+			case 112u:
+				IsStart = input.ReadBool();
+				break;
 			}
 		}
 	}

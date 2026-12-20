@@ -305,8 +305,8 @@ public class RogueIllustratedEventView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private List<CommonTabItemData> GetTabItemData(List<RogueIllustratedTabData> tabData)
 	{
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		int count = tabData.Count;
 		List<CommonTabItemData> list = TabComponent.CreateTabItemDataByLength(count);
 		for (int i = 0; i < count; i++)

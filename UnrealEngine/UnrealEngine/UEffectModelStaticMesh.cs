@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGameplay.EffectModelStaticMesh")]
-[UnrealStructLayout(1624, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1624)]
+[UnrealStructLayout(1648, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1648)]
 public class UEffectModelStaticMesh : UEffectModelBase, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroGameplay.EffectModelStaticMesh";

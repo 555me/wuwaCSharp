@@ -11,11 +11,11 @@ public sealed class BoardCanMovePlacementNotify : IMessage<BoardCanMovePlacement
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BoardEntityIdFieldNumber = 12;
+	public const int BoardEntityIdFieldNumber = 15;
 
 	private long boardEntityId_;
 
-	public const int CanMoveFieldNumber = 14;
+	public const int CanMoveFieldNumber = 13;
 
 	private bool canMove_;
 
@@ -151,15 +151,15 @@ public sealed class BoardCanMovePlacementNotify : IMessage<BoardCanMovePlacement
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BoardEntityId != 0L)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(BoardEntityId);
-		}
 		if (CanMove)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(CanMove);
+		}
+		if (BoardEntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(BoardEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BoardCanMovePlacementNotify : IMessage<BoardCanMovePlacement
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-				BoardEntityId = input.ReadInt64();
-				break;
-			case 112u:
+			case 104u:
 				CanMove = input.ReadBool();
+				break;
+			case 120u:
+				BoardEntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -13,6 +13,18 @@ public class ICameraLockTargetPosition : ICameraLockTargetBase
 
 	public override ECameraLockTargetType Type => (ECameraLockTargetType)Instance.Type;
 
+	public override bool? IsDisableSoftLock
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.IsDisableSoftLock;
+		}
+	}
+
 	public virtual VectorInfo Pos
 	{
 		get

@@ -386,7 +386,7 @@ public class TrapDefenseBuildingDevelopViewModel
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("templateId", templateId);
 			buffer[1] = ("subId", subId);
-			instance.Error((ELogModule)280, (ELogAuthor)78, "GetBuffData Error", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)283, (ELogAuthor)78, "GetBuffData Error", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		SimpleCombatDetailConfig value = config.Value;
@@ -634,7 +634,7 @@ public class TrapDefenseBuildingDevelopViewModel
 			return false;
 		}
 		int dataType = data.GetDataType();
-		int localKey = (data.IsBuilding ? 193 : 194);
+		int localKey = (data.IsBuilding ? 194 : 195);
 		EClientStorageSystemIdType val = (EClientStorageSystemIdType)(data.IsBuilding ? 95 : 96);
 		ServerStorageUtil.OverrideLocalSetToServerSet((ELocalStoragePlayerKey)localKey, val);
 		return !(ServerStorageModel.Instance.Get(val) as ServerStorageSet).Has(dataType);
@@ -649,7 +649,7 @@ public class TrapDefenseBuildingDevelopViewModel
 		{
 			return false;
 		}
-		int localKey = (data.IsBuilding ? 193 : 194);
+		int localKey = (data.IsBuilding ? 194 : 195);
 		EClientStorageSystemIdType val = (EClientStorageSystemIdType)(data.IsBuilding ? 95 : 96);
 		ServerStorageUtil.OverrideLocalSetToServerSet((ELocalStoragePlayerKey)localKey, val);
 		ServerStorageSet serverStorageSet = ServerStorageModel.Instance.Get(val) as ServerStorageSet;
@@ -722,7 +722,7 @@ public class TrapDefenseBuildingDevelopViewModel
 				TrapDefenseBuildingDevelopItemData valueOrDefault = InAuxiliaryDataMap.GetValueOrDefault(slotDatum.Auxiliary.Id);
 				if (valueOrDefault == null)
 				{
-					Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "未找到对应辅助机ID", new ReadOnlySpan<(string, object)>(("ID", (object)slotDatum.Auxiliary.Id)));
+					Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "未找到对应辅助机ID", new ReadOnlySpan<(string, object)>(("ID", (object)slotDatum.Auxiliary.Id)));
 				}
 				else
 				{
@@ -734,7 +734,7 @@ public class TrapDefenseBuildingDevelopViewModel
 				TrapDefenseBuildingDevelopItemData valueOrDefault2 = InBuildingDataMap.GetValueOrDefault(slotDatum.Building.Id);
 				if (valueOrDefault2 == null)
 				{
-					Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "未找到对应建筑机关ID", new ReadOnlySpan<(string, object)>(("ID", (object)slotDatum.Building.Id)));
+					Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "未找到对应建筑机关ID", new ReadOnlySpan<(string, object)>(("ID", (object)slotDatum.Building.Id)));
 					continue;
 				}
 				valueOrDefault2.SetBuildingPrice(slotDatum.Building.OriginalConstructPrice, slotDatum.Building.DiscountConstructPrice);
@@ -753,7 +753,7 @@ public class TrapDefenseBuildingDevelopViewModel
 			TrapDefenseBuildingDevelopItemData valueOrDefault3 = InAuxiliaryDataMap.GetValueOrDefault(num);
 			if (valueOrDefault3 == null)
 			{
-				Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "未找到对应强制携带辅助机ID", new ReadOnlySpan<(string, object)>(("ID", (object)num)));
+				Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "未找到对应强制携带辅助机ID", new ReadOnlySpan<(string, object)>(("ID", (object)num)));
 			}
 			else
 			{
@@ -766,7 +766,7 @@ public class TrapDefenseBuildingDevelopViewModel
 			TrapDefenseBuildingDevelopItemData valueOrDefault4 = InBuildingDataMap.GetValueOrDefault(num2);
 			if (valueOrDefault4 == null)
 			{
-				Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "未找到对应强制携带建筑ID", new ReadOnlySpan<(string, object)>(("ID", (object)num2)));
+				Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "未找到对应强制携带建筑ID", new ReadOnlySpan<(string, object)>(("ID", (object)num2)));
 			}
 			else
 			{
@@ -862,7 +862,7 @@ public class TrapDefenseBuildingDevelopViewModel
 			TrapDefenseBuildingDevelopItemData valueOrDefault = InAuxiliaryDataMap.GetValueOrDefault(array[i]);
 			if (valueOrDefault == null)
 			{
-				Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "未找到对应辅助机ID", new ReadOnlySpan<(string, object)>(("ID", (object)array[i])));
+				Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "未找到对应辅助机ID", new ReadOnlySpan<(string, object)>(("ID", (object)array[i])));
 				continue;
 			}
 			if (i >= SlotList.Count)
@@ -881,7 +881,7 @@ public class TrapDefenseBuildingDevelopViewModel
 			TrapDefenseBuildingDevelopItemData valueOrDefault2 = InBuildingDataMap.GetValueOrDefault(array2[j]);
 			if (valueOrDefault2 == null)
 			{
-				Log.Instance.Error((ELogModule)172, (ELogAuthor)78, "未找到建筑ID", new ReadOnlySpan<(string, object)>(("ID", (object)array2[j])));
+				Log.Instance.Error((ELogModule)175, (ELogAuthor)78, "未找到建筑ID", new ReadOnlySpan<(string, object)>(("ID", (object)array2[j])));
 			}
 			else
 			{

@@ -61,7 +61,7 @@ public class PinballModel : ModelBase
 
 	public int GetWeaponItemCount(int configId)
 	{
-		return ActivityData.GetWeaponCountByConfigId(configId);
+		return ActivityData?.GetWeaponCountByConfigId(configId) ?? 0;
 	}
 
 	public string GetFormatAttributeValueString(PinballPropertyIndex config, float attributeValue)

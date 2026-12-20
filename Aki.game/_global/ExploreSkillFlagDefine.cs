@@ -80,7 +80,7 @@ public class ExploreSkillFlagDefine : IStaticVariableResetter
 		};
 		Dictionary<EExploreSkillType, bool>.KeyCollection keys = levelExploreSkillFlagDefaultVal.Keys;
 		int num = 0;
-		EExploreSkillType[] array = new EExploreSkillType[2 + keys.Count];
+		EExploreSkillType[] array = new EExploreSkillType[5 + keys.Count];
 		foreach (EExploreSkillType item in keys)
 		{
 			array[num] = (EExploreSkillType)(int)item;
@@ -89,6 +89,12 @@ public class ExploreSkillFlagDefine : IStaticVariableResetter
 		array[num] = (EExploreSkillType)10001027;
 		num++;
 		array[num] = (EExploreSkillType)10001006;
+		num++;
+		array[num] = (EExploreSkillType)71014501;
+		num++;
+		array[num] = (EExploreSkillType)71014502;
+		num++;
+		array[num] = (EExploreSkillType)71014601;
 		levelOperationRestrictExploreSkillTypes = array;
 	}
 

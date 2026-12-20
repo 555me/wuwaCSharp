@@ -13,9 +13,9 @@ public sealed class AbyssReviveTimeNotify : IMessage<AbyssReviveTimeNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReviveTimeListFieldNumber = 10;
+	public const int ReviveTimeListFieldNumber = 5;
 
-	private static readonly FieldCodec<AbyssEntityReviveTime> _repeated_reviveTimeList_codec = FieldCodec.ForMessage<AbyssEntityReviveTime>(82u, AbyssEntityReviveTime.Parser);
+	private static readonly FieldCodec<AbyssEntityReviveTime> _repeated_reviveTimeList_codec = FieldCodec.ForMessage<AbyssEntityReviveTime>(42u, AbyssEntityReviveTime.Parser);
 
 	private readonly RepeatedField<AbyssEntityReviveTime> reviveTimeList_ = new RepeatedField<AbyssEntityReviveTime>();
 
@@ -160,7 +160,7 @@ public sealed class AbyssReviveTimeNotify : IMessage<AbyssReviveTimeNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

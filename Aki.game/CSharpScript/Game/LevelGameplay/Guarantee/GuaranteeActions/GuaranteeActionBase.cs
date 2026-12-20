@@ -17,16 +17,16 @@ public class GuaranteeActionBase
 		OnExecute(actionInfo.Params);
 	}
 
-	public void Clear(ActionParams? @params = null, GeneralContext? instigatorContext = null)
+	public void Unregister(ActionParams? @params = null, GeneralContext? instigatorContext = null)
 	{
-		OnClear(@params, instigatorContext);
+		OnUnregister(@params, instigatorContext);
 	}
 
 	protected virtual void OnExecute(ActionParams? @params = null)
 	{
 	}
 
-	protected virtual void OnClear(ActionParams? @params = null, GeneralContext? instigatorContext = null)
+	protected virtual void OnUnregister(ActionParams? @params = null, GeneralContext? instigatorContext = null)
 	{
 	}
 }

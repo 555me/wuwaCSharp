@@ -19,9 +19,6 @@ public class BP_DistortionWave_C : __TsBpFxEffect_InheritProxy, IUnrealUObject, 
 		public float DeltaSeconds;
 	}
 
-	[StaticVariableRuleIgnore]
-	private static nint __ReceiveBeginPlay_NativeFunctionPtr;
-
 	public new const string __ObjectPath = "/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_DistortionWave.BP_DistortionWave_C";
 
 	private static nint _ClassPtr;
@@ -81,6 +78,8 @@ public class BP_DistortionWave_C : __TsBpFxEffect_InheritProxy, IUnrealUObject, 
 	private static nint __扫描范围__UpdateFunc_NativeFunctionPtr;
 
 	private static nint __ReceiveTick_NativeFunctionPtr;
+
+	private static nint __ReceiveBeginPlay_NativeFunctionPtr;
 
 	public unsafe UPostProcessComponent? PostProcess
 	{
@@ -250,18 +249,6 @@ public class BP_DistortionWave_C : __TsBpFxEffect_InheritProxy, IUnrealUObject, 
 		}
 	}
 
-	[SkipLocalsInit]
-	public new unsafe void ReceiveBeginPlay()
-	{
-		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __ReceiveBeginPlay_NativeFunctionPtr, (void*)null);
-	}
-
-	[SkipLocalsInit]
-	protected new unsafe void ReceiveBeginPlay_Implementation()
-	{
-		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __ReceiveBeginPlay_NativeFunctionPtr, (void*)null);
-	}
-
 	public new static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -380,6 +367,18 @@ public class BP_DistortionWave_C : __TsBpFxEffect_InheritProxy, IUnrealUObject, 
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__ReceiveTick_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->DeltaSeconds = DeltaSeconds;
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __ReceiveTick_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override void ReceiveBeginPlay()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __ReceiveBeginPlay_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	protected unsafe override void ReceiveBeginPlay_Implementation()
+	{
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __ReceiveBeginPlay_NativeFunctionPtr, (void*)null);
 	}
 
 	protected BP_DistortionWave_C(nint NativeObjectPtr)

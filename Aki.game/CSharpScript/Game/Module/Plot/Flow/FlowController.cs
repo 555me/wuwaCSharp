@@ -6,6 +6,7 @@ using Aki.TDConfigMgr.Component;
 using CSharpScript.Core.Framework;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Ui;
+using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Plot.Flow;
@@ -145,6 +146,13 @@ public class FlowController : ControllerWithAssistantBase
 	public void ExecuteSubActions(List<ActionInfo>? actions, Action<bool> callback, bool append = false)
 	{
 		GetAssistant<FlowActionRunner>(EAssistantType.ActionRunner)?.ExecuteSubActions(actions, callback, append);
+	}
+
+	public UniTask WaitSubActionsFinishAsync()
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		return GetAssistant<FlowActionRunner>(EAssistantType.ActionRunner)?.WaitSubActionsFinishAsync() ?? UniTask.CompletedTask;
 	}
 
 	public Vector? GetInteractPoint()

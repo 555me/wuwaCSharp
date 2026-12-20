@@ -13,13 +13,13 @@ public sealed class CountryExploreScoreInfoResponse : IMessage<CountryExploreSco
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CountryExploreScoreFieldNumber = 8;
+	public const int CountryExploreScoreFieldNumber = 6;
 
 	private int countryExploreScore_;
 
-	public const int ExploreProgressRewardTakesFieldNumber = 15;
+	public const int ExploreProgressRewardTakesFieldNumber = 9;
 
-	private static readonly FieldCodec<ExploreProgressRewardTake> _repeated_exploreProgressRewardTakes_codec = FieldCodec.ForMessage<ExploreProgressRewardTake>(122u, ExploreProgressRewardTake.Parser);
+	private static readonly FieldCodec<ExploreProgressRewardTake> _repeated_exploreProgressRewardTakes_codec = FieldCodec.ForMessage<ExploreProgressRewardTake>(74u, ExploreProgressRewardTake.Parser);
 
 	private readonly RepeatedField<ExploreProgressRewardTake> exploreProgressRewardTakes_ = new RepeatedField<ExploreProgressRewardTake>();
 
@@ -144,7 +144,7 @@ public sealed class CountryExploreScoreInfoResponse : IMessage<CountryExploreSco
 	{
 		if (CountryExploreScore != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(CountryExploreScore);
 		}
 		exploreProgressRewardTakes_.WriteTo(ref output, _repeated_exploreProgressRewardTakes_codec);
@@ -205,10 +205,10 @@ public sealed class CountryExploreScoreInfoResponse : IMessage<CountryExploreSco
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 48u:
 				CountryExploreScore = input.ReadInt32();
 				break;
-			case 122u:
+			case 74u:
 				exploreProgressRewardTakes_.AddEntriesFrom(ref input, _repeated_exploreProgressRewardTakes_codec);
 				break;
 			}

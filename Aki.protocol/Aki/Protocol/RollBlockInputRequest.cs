@@ -11,11 +11,11 @@ public sealed class RollBlockInputRequest : IMessage<RollBlockInputRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 11;
+	public const int IncIdFieldNumber = 14;
 
 	private int incId_;
 
-	public const int InputFieldNumber = 6;
+	public const int InputFieldNumber = 3;
 
 	private RbInput input_;
 
@@ -153,12 +153,12 @@ public sealed class RollBlockInputRequest : IMessage<RollBlockInputRequest>, IMe
 	{
 		if (input_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Input);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RollBlockInputRequest : IMessage<RollBlockInputRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 26u:
 				if (input_ == null)
 				{
 					Input = new RbInput();
 				}
 				input.ReadMessage((IMessage)(object)Input);
 				break;
-			case 88u:
+			case 112u:
 				IncId = input.ReadInt32();
 				break;
 			}

@@ -19,7 +19,7 @@ public class GuideController : UiControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitForCurrentTutorialFinish_003Ed__38 : IAsyncStateMachine
+	private struct _003CWaitForCurrentTutorialFinish_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -98,7 +98,7 @@ public class GuideController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForCurrentTutorialFinish_003Ed__38>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForCurrentTutorialFinish_003Ed__40>(ref val, ref this);
 							return;
 						}
 						goto IL_011b;
@@ -162,14 +162,14 @@ public class GuideController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18752, (Action<IMessage, CallbackStatus>)OnGuideGroupOpenByServer);
-		Net.Instance.Register((ENotifyMessageId)29638, (Action<IMessage, CallbackStatus>)OnGuideGroupResetNotify);
+		Net.Instance.Register((ENotifyMessageId)22455, (Action<IMessage, CallbackStatus>)OnGuideGroupOpenByServer);
+		Net.Instance.Register((ENotifyMessageId)27588, (Action<IMessage, CallbackStatus>)OnGuideGroupResetNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18752);
-		Net.Instance.UnRegister((ENotifyMessageId)29638);
+		Net.Instance.UnRegister((ENotifyMessageId)22455);
+		Net.Instance.UnRegister((ENotifyMessageId)27588);
 	}
 
 	private void OnGuideGroupOpenByServer(IMessage? msg, CallbackStatus? status)
@@ -179,7 +179,7 @@ public class GuideController : UiControllerBase
 		GuideCondDoneNotify val = (GuideCondDoneNotify)msg;
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "服务端发来的GuideTriggerNotify为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "服务端发来的GuideTriggerNotify为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int groupId = val.GroupId;
@@ -193,7 +193,7 @@ public class GuideController : UiControllerBase
 		GuideGroupResetNotify val = (GuideGroupResetNotify)msg;
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "服务端发来的GuideGroupResetNotify为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "服务端发来的GuideGroupResetNotify为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (int groupId in val.GroupIds)
@@ -304,7 +304,7 @@ public class GuideController : UiControllerBase
 		GuideModel.Instance.IsGmInvoke = false;
 		if (guideGroupInfo == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "引导组  数据创建失败！", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "引导组  数据创建失败！", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
 			return;
 		}
 		guideGroupInfo.IsFake = isfake;
@@ -312,7 +312,7 @@ public class GuideController : UiControllerBase
 		{
 			if (guideGroupInfo.StateMachine.CurrentState != EGuideGroupState.Init)
 			{
-				Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "(GM)引导组  正在执行中, 不再重复执行", new ReadOnlySpan<(string, object)>(("group.Id", (object)guideGroupInfo.Id)));
+				Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "(GM)引导组  正在执行中, 不再重复执行", new ReadOnlySpan<(string, object)>(("group.Id", (object)guideGroupInfo.Id)));
 			}
 			else
 			{
@@ -329,7 +329,7 @@ public class GuideController : UiControllerBase
 	{
 		GuideTriggerRequest val = GuideTriggerRequest.Create();
 		val.GroupId = groupId;
-		Net.Instance.Call((ERequestMessageId)27818, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16798, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -342,7 +342,7 @@ public class GuideController : UiControllerBase
 				GuideModel.Instance.SwitchGroupState(groupId, EGuideGroupState.Init);
 				if (val2 != null)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25835, (IReadOnlyList<string>?)val2.ErrorParams);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21948, (IReadOnlyList<string>?)val2.ErrorParams);
 				}
 			}
 			else if (!isPreExecute)
@@ -361,7 +361,7 @@ public class GuideController : UiControllerBase
 		}
 		GuideFinishRequest val = GuideFinishRequest.Create();
 		val.GroupId = groupId;
-		Net.Instance.Call((ERequestMessageId)22758, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25632, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -378,7 +378,7 @@ public class GuideController : UiControllerBase
 				buffer[0] = ("组Id", groupId);
 				buffer[1] = ("errorCode", val3);
 				buffer[2] = ("responseNull", flag);
-				instance.Error((ELogModule)50, (ELogAuthor)16, "引导请求服务端完成失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)52, (ELogAuthor)16, "引导请求服务端完成失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			OnGuideFinished(groupId);
 		}), 0);
@@ -421,7 +421,7 @@ public class GuideController : UiControllerBase
 		{
 			if (currentGroupMap.TryGetValue(num, out var value))
 			{
-				Log.Instance.Info((ELogModule)50, (ELogAuthor)16, "引导组在场景加载完成（包括客户端加载和服务器交互确认）前被触发，强制终止引导", new ReadOnlySpan<(string, object)>(("GuideGroupId", (object)num)));
+				Log.Instance.Info((ELogModule)52, (ELogAuthor)16, "引导组在场景加载完成（包括客户端加载和服务器交互确认）前被触发，强制终止引导", new ReadOnlySpan<(string, object)>(("GuideGroupId", (object)num)));
 				value.Break();
 				currentGroupMap.Remove(num);
 			}
@@ -443,14 +443,14 @@ public class GuideController : UiControllerBase
 	private void OnEnterGameSuccess()
 	{
 		GuideInfoRequest val = GuideInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15732, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17573, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			GuideInfoResponse val2 = (GuideInfoResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "服务端发来的GuideInfoNotify为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "服务端发来的GuideInfoNotify为空", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -487,6 +487,25 @@ public class GuideController : UiControllerBase
 		return true;
 	}
 
+	public int StartStandaloneStep(int stepId, Action<bool>? onCompleted = null)
+	{
+		GuideGroupInfo guideGroupInfo = GuideModel.Instance.CreateStandaloneStepGroup(stepId, onCompleted);
+		if (guideGroupInfo == null)
+		{
+			return 0;
+		}
+		guideGroupInfo.SwitchState(EGuideGroupState.Executing);
+		return guideGroupInfo.Id;
+	}
+
+	public void StopStandaloneStep(int standaloneGroupId)
+	{
+		if (standaloneGroupId < 0)
+		{
+			GuideModel.Instance.CancelStandaloneGroupById(standaloneGroupId);
+		}
+	}
+
 	public bool TryFinishGuide(int guideId)
 	{
 		if (GuideModel.Instance.IsGroupFinished(guideId).Value)
@@ -510,7 +529,7 @@ public class GuideController : UiControllerBase
 	{
 		if (!GuideModel.Instance.CheckGuideInfoExist(groupId))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "引导GM命令请求完成时错误, 当前引导数据不存在", new ReadOnlySpan<(string, object)>(("引导Id", (object)groupId)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "引导GM命令请求完成时错误, 当前引导数据不存在", new ReadOnlySpan<(string, object)>(("引导Id", (object)groupId)));
 		}
 		else
 		{
@@ -545,7 +564,7 @@ public class GuideController : UiControllerBase
 		Nullable val = GuideConfig.Instance.GetGroup(groupId);
 		if (!val.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)96, "注册引导自动触发条件时配置不存在", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)96, "注册引导自动触发条件时配置不存在", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
 			return;
 		}
 		GuideGroup value = val.Value;
@@ -603,16 +622,16 @@ public class GuideController : UiControllerBase
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitForCurrentTutorialFinish_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CWaitForCurrentTutorialFinish_003Ed__40))]
 	public UniTask WaitForCurrentTutorialFinish()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitForCurrentTutorialFinish_003Ed__38 obj = default;
+		_003CWaitForCurrentTutorialFinish_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitForCurrentTutorialFinish_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitForCurrentTutorialFinish_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

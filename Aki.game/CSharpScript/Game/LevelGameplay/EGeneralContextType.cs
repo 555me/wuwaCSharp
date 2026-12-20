@@ -18,5 +18,6 @@ public enum EGeneralContextType
 	DynamicInteract,
 	InteractSecondConfirm,
 	FlowAction,
-	SplinePointArrival
+	SplinePointArrival,
+	CollectiblesDetection
 }

@@ -13,9 +13,9 @@ public sealed class GiftPackPreviewResponse : IMessage<GiftPackPreviewResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomPreviewFieldNumber = 6;
+	public const int PhantomPreviewFieldNumber = 2;
 
-	private static readonly Codec<int, PhantomItem> _map_phantomPreview_codec = new Codec<int, PhantomItem>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<PhantomItem>(18u, PhantomItem.Parser), 50u);
+	private static readonly Codec<int, PhantomItem> _map_phantomPreview_codec = new Codec<int, PhantomItem>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<PhantomItem>(18u, PhantomItem.Parser), 18u);
 
 	private readonly MapField<int, PhantomItem> phantomPreview_ = new MapField<int, PhantomItem>();
 
@@ -160,7 +160,7 @@ public sealed class GiftPackPreviewResponse : IMessage<GiftPackPreviewResponse>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

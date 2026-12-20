@@ -13,13 +13,13 @@ public sealed class BossRushBatchClaimRewardRequest : IMessage<BossRushBatchClai
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
-	public const int TaskRewardIdsFieldNumber = 9;
+	public const int TaskRewardIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_taskRewardIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_taskRewardIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> taskRewardIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class BossRushBatchClaimRewardRequest : IMessage<BossRushBatchClai
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActivityId);
 		}
 		taskRewardIds_.WriteTo(ref output, _repeated_taskRewardIds_codec);
@@ -205,11 +205,11 @@ public sealed class BossRushBatchClaimRewardRequest : IMessage<BossRushBatchClai
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 56u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 72u:
-			case 74u:
+			case 120u:
+			case 122u:
 				taskRewardIds_.AddEntriesFrom(ref input, _repeated_taskRewardIds_codec);
 				break;
 			}

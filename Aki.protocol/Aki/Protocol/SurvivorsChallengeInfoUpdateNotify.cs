@@ -13,9 +13,9 @@ public sealed class SurvivorsChallengeInfoUpdateNotify : IMessage<SurvivorsChall
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SurvivorsChallengeInfosFieldNumber = 11;
+	public const int SurvivorsChallengeInfosFieldNumber = 8;
 
-	private static readonly FieldCodec<SurvivorsChallengeInfo> _repeated_survivorsChallengeInfos_codec = FieldCodec.ForMessage<SurvivorsChallengeInfo>(90u, SurvivorsChallengeInfo.Parser);
+	private static readonly FieldCodec<SurvivorsChallengeInfo> _repeated_survivorsChallengeInfos_codec = FieldCodec.ForMessage<SurvivorsChallengeInfo>(66u, SurvivorsChallengeInfo.Parser);
 
 	private readonly RepeatedField<SurvivorsChallengeInfo> survivorsChallengeInfos_ = new RepeatedField<SurvivorsChallengeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SurvivorsChallengeInfoUpdateNotify : IMessage<SurvivorsChall
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

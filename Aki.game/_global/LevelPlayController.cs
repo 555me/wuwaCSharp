@@ -144,27 +144,27 @@ public class LevelPlayController : ControllerWithAssistantBase
 	protected override void OnRegisterNetEvent()
 	{
 		base.OnRegisterNetEvent();
-		Net.Instance.Register((ENotifyMessageId)28525, (Action<IMessage, CallbackStatus>)OnLevelPlayInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)28089, (Action<IMessage, CallbackStatus>)OnLevelPlayFirstNotify);
-		Net.Instance.Register((ENotifyMessageId)22822, (Action<IMessage, CallbackStatus>)OnPlayInstShareFirstInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)19272, (Action<IMessage, CallbackStatus>)OnLevelPlayStateNotify);
-		Net.Instance.Register((ENotifyMessageId)27112, (Action<IMessage, CallbackStatus>)OnLevelPlayOpenTimeNotify);
-		Net.Instance.Register((ENotifyMessageId)28613, (Action<IMessage, CallbackStatus>)OnEnterLevelPlayNotify);
-		Net.Instance.Register((ENotifyMessageId)25269, (Action<IMessage, CallbackStatus>)OnLeaveLevelPlayNotify);
-		Net.Instance.Register((ENotifyMessageId)27910, (Action<IMessage, CallbackStatus>)OnLevelPlayerRewardHintNotify);
+		Net.Instance.Register((ENotifyMessageId)16382, (Action<IMessage, CallbackStatus>)OnLevelPlayInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)17969, (Action<IMessage, CallbackStatus>)OnLevelPlayFirstNotify);
+		Net.Instance.Register((ENotifyMessageId)19145, (Action<IMessage, CallbackStatus>)OnPlayInstShareFirstInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)29478, (Action<IMessage, CallbackStatus>)OnLevelPlayStateNotify);
+		Net.Instance.Register((ENotifyMessageId)22962, (Action<IMessage, CallbackStatus>)OnLevelPlayOpenTimeNotify);
+		Net.Instance.Register((ENotifyMessageId)19919, (Action<IMessage, CallbackStatus>)OnEnterLevelPlayNotify);
+		Net.Instance.Register((ENotifyMessageId)29185, (Action<IMessage, CallbackStatus>)OnLeaveLevelPlayNotify);
+		Net.Instance.Register((ENotifyMessageId)21919, (Action<IMessage, CallbackStatus>)OnLevelPlayerRewardHintNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
 		base.OnUnRegisterNetEvent();
-		Net.Instance.UnRegister((ENotifyMessageId)28525);
-		Net.Instance.UnRegister((ENotifyMessageId)28089);
-		Net.Instance.UnRegister((ENotifyMessageId)22822);
-		Net.Instance.UnRegister((ENotifyMessageId)19272);
-		Net.Instance.UnRegister((ENotifyMessageId)27112);
-		Net.Instance.UnRegister((ENotifyMessageId)28613);
-		Net.Instance.UnRegister((ENotifyMessageId)25269);
-		Net.Instance.UnRegister((ENotifyMessageId)27910);
+		Net.Instance.UnRegister((ENotifyMessageId)16382);
+		Net.Instance.UnRegister((ENotifyMessageId)17969);
+		Net.Instance.UnRegister((ENotifyMessageId)19145);
+		Net.Instance.UnRegister((ENotifyMessageId)29478);
+		Net.Instance.UnRegister((ENotifyMessageId)22962);
+		Net.Instance.UnRegister((ENotifyMessageId)19919);
+		Net.Instance.UnRegister((ENotifyMessageId)29185);
+		Net.Instance.UnRegister((ENotifyMessageId)21919);
 	}
 
 	protected override void OnAddEvents()
@@ -463,7 +463,7 @@ public class LevelPlayController : ControllerWithAssistantBase
 			buffer[1] = ("玩法状态", LevelPlayDefine.levelPlayStatusLogString[item.State]);
 			buffer[2] = ("是否首通", item.IsFirst);
 			buffer[3] = ("开启时间", item.UpdateTime);
-			instance.Info((ELogModule)101, (ELogAuthor)19, "下发已开启的玩法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)103, (ELogAuthor)19, "下发已开启的玩法", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -476,7 +476,7 @@ public class LevelPlayController : ControllerWithAssistantBase
 		LevelPlayInfo processingLevelPlayInfo = LevelPlayModel.Instance.GetProcessingLevelPlayInfo(id);
 		if (processingLevelPlayInfo == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "玩法首通时，玩法不存在", new ReadOnlySpan<(string, object)>(("玩法Id", (object)id)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "玩法首通时，玩法不存在", new ReadOnlySpan<(string, object)>(("玩法Id", (object)id)));
 			return;
 		}
 		processingLevelPlayInfo.UpdateFirstPass(true);
@@ -490,10 +490,11 @@ public class LevelPlayController : ControllerWithAssistantBase
 		List<ActionInfo> levelPlayFirstPassAction = processingLevelPlayInfo.LevelPlayFirstPassAction;
 		if (levelPlayFirstPassAction != null && levelPlayFirstPassAction.Count > 0)
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)34, "开始执行玩法首通动作", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)34, "开始执行玩法首通动作", default(ReadOnlySpan<(string, object)>));
 			LevelGeneralController.Instance.ExecuteActionsNew(levelPlayFirstPassAction, LevelPlayContext.Create(processingLevelPlayInfo.Id));
 		}
-		Log.Instance.Info((ELogModule)101, (ELogAuthor)19, "玩法首通信息推送", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)19, "玩法首通信息推送", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		EventSystem.Instance.Emit(EEventName.OnLevelPlayFirstNotify, id);
 	}
 
 	private void OnPlayInstShareFirstInfoNotify(IMessage? msg, CallbackStatus? status)
@@ -556,10 +557,10 @@ public class LevelPlayController : ControllerWithAssistantBase
 		List<ActionInfo> levelPlayEnterAction = levelPlayInfo.LevelPlayEnterAction;
 		if (levelPlayInfo.CanExecOpenAction && levelPlayEnterAction != null && levelPlayEnterAction.Count > 0)
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)34, "开始执行玩法进入动作(Finish状态下不会执行)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)34, "开始执行玩法进入动作(Finish状态下不会执行)", default(ReadOnlySpan<(string, object)>));
 			LevelGeneralController.Instance.ExecuteActionsNew(levelPlayEnterAction, LevelPlayContext.Create(levelPlayInfo.Id));
 		}
-		Log.Instance.Info((ELogModule)101, (ELogAuthor)19, "玩法进入", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)19, "玩法进入", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		EventSystem.Instance.Emit(EEventName.OnEnterLevelPlayNotify, id);
 	}
 
@@ -574,7 +575,7 @@ public class LevelPlayController : ControllerWithAssistantBase
 			UnRegisterNightmareRangeEntity(processingLevelPlayInfo);
 		}
 		LevelPlayModel.Instance.LeaveLevelPlayRange(id);
-		Log.Instance.Info((ELogModule)101, (ELogAuthor)19, "玩法离开", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)19, "玩法离开", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 	}
 
 	private void OnLevelPlayerRewardHintNotify(IMessage? msg, CallbackStatus? status)
@@ -803,7 +804,7 @@ public class LevelPlayController : ControllerWithAssistantBase
 			if ((int)val.Type.Type == 1)
 			{
 				IInteractActions val2 = (IInteractActions)val.Type;
-				if (val2.Actions.Count > 0 && (int)val2.Actions[0].Name == 148)
+				if (val2.Actions.Count > 0 && (int)val2.Actions[0].Name == 152)
 				{
 					return i;
 				}
@@ -818,7 +819,7 @@ public class LevelPlayController : ControllerWithAssistantBase
 		val.EntityId = MathUtils.Instance.NumberToLong(creatureDataId);
 		val.ExchangeCount = exchangeCount;
 		ActivityRegressModel.Instance.LastUnGetRewardLevelPlayId = levelPlayInfo.Id;
-		Net.Instance.Call((ERequestMessageId)20160, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20456, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -855,7 +856,7 @@ public class LevelPlayController : ControllerWithAssistantBase
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null || !getCurrentEntity.Valid)
 		{
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)73, "[OnAnyCharGravityDirectChanged] 玩家实体无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)73, "[OnAnyCharGravityDirectChanged] 玩家实体无效", default(ReadOnlySpan<(string, object)>));
 		}
 		else if ((object)getCurrentEntity.Entity == entity)
 		{
@@ -1220,7 +1221,7 @@ public class LevelPlayController : ControllerWithAssistantBase
 		Nullable val = ((baseCharacter != null) ? new Nullable(((ABaseCharacter)baseCharacter).CachedActorLocation) : ((Nullable)null));
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)19, "埋点上报错误：玩家坐标为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)19, "埋点上报错误：玩家坐标为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ExploreEntityLogEvent exploreEntityLogEvent = new ExploreEntityLogEvent

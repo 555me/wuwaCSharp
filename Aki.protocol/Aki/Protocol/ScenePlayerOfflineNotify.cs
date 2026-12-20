@@ -11,15 +11,15 @@ public sealed class ScenePlayerOfflineNotify : IMessage<ScenePlayerOfflineNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 11;
+	public const int PlayerIdFieldNumber = 12;
 
 	private int playerId_;
 
-	public const int IsOfflineFieldNumber = 10;
+	public const int IsOfflineFieldNumber = 2;
 
 	private bool isOffline_;
 
-	public const int IsReLoginFieldNumber = 15;
+	public const int IsReLoginFieldNumber = 14;
 
 	private bool isReLogin_;
 
@@ -180,17 +180,17 @@ public sealed class ScenePlayerOfflineNotify : IMessage<ScenePlayerOfflineNotify
 	{
 		if (IsOffline)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(IsOffline);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(PlayerId);
 		}
 		if (IsReLogin)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(IsReLogin);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ScenePlayerOfflineNotify : IMessage<ScenePlayerOfflineNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 16u:
 				IsOffline = input.ReadBool();
 				break;
-			case 88u:
+			case 96u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 120u:
+			case 112u:
 				IsReLogin = input.ReadBool();
 				break;
 			}

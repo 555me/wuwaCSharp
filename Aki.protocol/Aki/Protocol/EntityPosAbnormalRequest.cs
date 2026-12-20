@@ -11,11 +11,11 @@ public sealed class EntityPosAbnormalRequest : IMessage<EntityPosAbnormalRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int IsAbnormalFieldNumber = 11;
+	public const int IsAbnormalFieldNumber = 14;
 
 	private bool isAbnormal_;
 
@@ -153,12 +153,12 @@ public sealed class EntityPosAbnormalRequest : IMessage<EntityPosAbnormalRequest
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
 		}
 		if (IsAbnormal)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(IsAbnormal);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EntityPosAbnormalRequest : IMessage<EntityPosAbnormalRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 32u:
 				EntityId = input.ReadInt64();
 				break;
-			case 88u:
+			case 112u:
 				IsAbnormal = input.ReadBool();
 				break;
 			}

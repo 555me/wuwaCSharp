@@ -107,7 +107,7 @@ public class ChessModel : ModelBase
 	{
 		if (ChessManager == null)
 		{
-			Log.Instance.Error((ELogModule)263, (ELogAuthor)49, "请先设置正确的棋局模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)266, (ELogAuthor)49, "请先设置正确的棋局模式", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ChessboardPoint chessboardPoint = ChessManager.CreateChessboardPoint();
@@ -119,13 +119,13 @@ public class ChessModel : ModelBase
 	{
 		if (ChessManager == null)
 		{
-			Log.Instance.Error((ELogModule)263, (ELogAuthor)49, "请设置正确的棋局模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)266, (ELogAuthor)49, "请设置正确的棋局模式", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IChessAgent chessAgent = ChessManager.GetChessAgent(ChessAgentType, entityHandle);
 		if (chessAgent == null)
 		{
-			Log.Instance.Error((ELogModule)263, (ELogAuthor)49, "创建棋子代理失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)266, (ELogAuthor)49, "创建棋子代理失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ChessItem chessItem = ChessManager.CreateChessItem();

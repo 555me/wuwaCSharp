@@ -34,11 +34,6 @@ public struct ILookAtTargetEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILookAtTargetEntity GetRootAsILookAtTargetEntity(ByteBuffer _bb)
 	{
 		return GetRootAsILookAtTargetEntity(_bb, default);
@@ -60,60 +55,5 @@ public struct ILookAtTargetEntity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILookAtTargetEntity> CreateILookAtTargetEntity(FlatBufferBuilder builder, ELookAtTargetType Type = ELookAtTargetType.Entity, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndILookAtTargetEntity(builder);
-	}
-
-	public static void StartILookAtTargetEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELookAtTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<ILookAtTargetEntity> EndILookAtTargetEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILookAtTargetEntity>(builder.EndTable());
-	}
-
-	public ILookAtTargetEntityT UnPack()
-	{
-		ILookAtTargetEntityT lookAtTargetEntityT = new ILookAtTargetEntityT();
-		UnPackTo(lookAtTargetEntityT);
-		return lookAtTargetEntityT;
-	}
-
-	public void UnPackTo(ILookAtTargetEntityT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<ILookAtTargetEntity> Pack(FlatBufferBuilder builder, ILookAtTargetEntityT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILookAtTargetEntity(builder, _o.Type, _o.EntityId);
 	}
 }

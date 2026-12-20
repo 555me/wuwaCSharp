@@ -46,12 +46,97 @@ public class EliteMonsterHeadStateView : HeadStateViewBase
 		HpWeaknessSprite1,
 		HpWeaknessEffect,
 		AniHpWeaknessFull,
-		AniHpWeaknessBreak
+		AniHpWeaknessBreak,
+		TopItem
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__28 : IAsyncStateMachine
+	private struct _003CInitDefenseItemAsync_003Ed__31 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public EliteMonsterHeadStateView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			EliteMonsterHeadStateView eliteMonsterHeadStateView = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_008c;
+				}
+				if (MonsterDefenseItemUtil.IsEnableCurDungeon())
+				{
+					eliteMonsterHeadStateView.DefenseItem = new MonsterDefenseItem();
+					UUIItem item = eliteMonsterHeadStateView.GetItem(32);
+					UniTask val2 = eliteMonsterHeadStateView.DefenseItem.InitializeAsync(item);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitDefenseItemAsync_003Ed__31>(ref val, ref this);
+						return;
+					}
+					goto IL_008c;
+				}
+				goto end_IL_000e;
+				IL_008c:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CInitWeaknessItemAsync_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -87,7 +172,92 @@ public class EliteMonsterHeadStateView : HeadStateViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__28>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitWeaknessItemAsync_003Ed__30>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnBeforeStartAsync_003Ed__29 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public EliteMonsterHeadStateView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			EliteMonsterHeadStateView eliteMonsterHeadStateView = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					UniTask val = UniTask.WhenAll(new UniTask[2]
+					{
+						eliteMonsterHeadStateView.InitWeaknessItemAsync(),
+						eliteMonsterHeadStateView.InitDefenseItemAsync()
+					});
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__29>(ref val2, ref this);
 						return;
 					}
 				}
@@ -180,11 +350,13 @@ public class EliteMonsterHeadStateView : HeadStateViewBase
 
 	private HeadStateWeaknessItem? WeaknessItem;
 
+	private MonsterDefenseItem? DefenseItem;
+
 	private readonly Dictionary<int, List<ULGUIPlayTweenComponent>> TweenAnimMap = new Dictionary<int, List<ULGUIPlayTweenComponent>>();
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 32;
+		int num = 33;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -252,21 +424,51 @@ public class EliteMonsterHeadStateView : HeadStateViewBase
 		span[num2] = (30, typeof(UUIItem));
 		num2++;
 		span[num2] = (31, typeof(UUIItem));
+		num2++;
+		span[num2] = (32, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		ScaleToleration = 0.003f;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__28))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__29))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__28 obj = default;
+		_003COnBeforeStartAsync_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__29>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CInitWeaknessItemAsync_003Ed__30))]
+	private UniTask InitWeaknessItemAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitWeaknessItemAsync_003Ed__30 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitWeaknessItemAsync_003Ed__30>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CInitDefenseItemAsync_003Ed__31))]
+	private UniTask InitDefenseItemAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitDefenseItemAsync_003Ed__31 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitDefenseItemAsync_003Ed__31>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -296,10 +498,12 @@ public class EliteMonsterHeadStateView : HeadStateViewBase
 		RefreshBuff();
 		RefreshHpColor();
 		RefreshWeaknessItem(isStart: true);
+		RefreshDefenseItem(isStart: true);
 	}
 
 	protected override void OnStart()
 	{
+		UseRenderableOnStart();
 		InitAllTweenAnim();
 		LevelSequencePlayer = new LevelSequencePlayer(RootItem);
 		HitLargePercent = (float)ConfigCommonParamById.GetIntConfig("HitLargeBufferPercent").Value / 10000f;
@@ -324,6 +528,11 @@ public class EliteMonsterHeadStateView : HeadStateViewBase
 		{
 			WeaknessItem.Destroy();
 			WeaknessItem = null;
+		}
+		if (DefenseItem != null)
+		{
+			DefenseItem.Destroy();
+			DefenseItem = null;
 		}
 	}
 
@@ -363,7 +572,35 @@ public class EliteMonsterHeadStateView : HeadStateViewBase
 	{
 		BuffItemContainer.ClearAll();
 		WeaknessItem?.Refresh(null);
+		DefenseItem?.Refresh(null);
 		base.ResetBattleHeadState();
+	}
+
+	private void RefreshDefenseItem(bool isStart = false)
+	{
+		if (HeadStateData != null && DefenseItem != null && HeadStateData.MarkMonsterDefense)
+		{
+			HeadStateData.MarkMonsterDefense = false;
+			DefenseItem.Refresh(HeadStateData.GetEntity());
+		}
+	}
+
+	protected override void OnFightTagChanged(bool bTagExists)
+	{
+		base.OnFightTagChanged(bTagExists);
+		if (bTagExists)
+		{
+			RefreshDefenseItem();
+		}
+	}
+
+	protected override void OnScanTagChanged(bool bTagExists)
+	{
+		base.OnScanTagChanged(bTagExists);
+		if (bTagExists)
+		{
+			RefreshDefenseItem();
+		}
 	}
 
 	private void RefreshWeaknessItem(bool isStart = false)

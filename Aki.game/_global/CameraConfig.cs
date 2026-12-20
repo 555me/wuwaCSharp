@@ -27,6 +27,8 @@ public class CameraConfig
 
 	public bool EnableClimbCamera;
 
+	public bool EnableDiveCamera;
+
 	public float FadeInTime;
 
 	public CurveBase FadeInCurve;
@@ -79,6 +81,10 @@ public class CameraConfig
 
 	public Dictionary<int, CurveBase> CurveClimbConfig;
 
+	public Dictionary<int, float> DiveConfig;
+
+	public Dictionary<int, CurveBase> CurveDiveConfig;
+
 	public Dictionary<int, float> SidestepConfig;
 
 	public Dictionary<int, CurveBase> CurveSidestepConfig;
@@ -110,9 +116,9 @@ public class CameraConfig
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0320: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0325: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
 		Type = TEnumAsByte<EFightCameraType>.op_Implicit(config.Type);
 		Tag = ((config.Tag.TagName == FName.NAME_None) ? ((Nullable)null) : new Nullable(config.Tag));
 		PcValid = config.PC生效;
@@ -124,6 +130,7 @@ public class CameraConfig
 		EnableFocusCamera = config.启用锁定镜头;
 		EnableSidestepCamera = config.启用移动自动镜头;
 		EnableClimbCamera = config.启用攀爬镜头;
+		EnableDiveCamera = config.启用潜水镜头;
 		FadeInTime = config.淡入时间;
 		FadeInCurve = CurveUtils.CreateCurveByStruct(config.淡入曲线);
 		FadeOutTime = config.淡出时间;
@@ -149,6 +156,8 @@ public class CameraConfig
 		CurveDialogueConfig = LoadCurveConfigMap<EFightCameraDialogue>(config.对话镜头曲线配置);
 		ClimbConfig = LoadConfigMap<EFightCameraClimb>(config.攀爬镜头);
 		CurveClimbConfig = LoadCurveConfigMap<EFightCameraClimb>(config.攀爬镜头曲线配置);
+		DiveConfig = LoadConfigMap<EFightCameraDive>(config.潜水镜头);
+		CurveDiveConfig = LoadCurveConfigMap<EFightCameraDive>(config.潜水镜头曲线配置);
 		SidestepConfig = LoadConfigMap<EFightCameraSidestep>(config.移动自动镜头);
 		CurveSidestepConfig = LoadCurveConfigMap<EFightCameraSidestep>(config.移动自动镜头曲线配置);
 		VehicleConfig = FightCameraLogicComponent.TMapToMap<EFightCameraVehicle>(config.载具镜头);

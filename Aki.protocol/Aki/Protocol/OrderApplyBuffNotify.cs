@@ -14,37 +14,37 @@ public sealed class OrderApplyBuffNotify : IMessage<OrderApplyBuffNotify>, IMess
 
 	private int _hasBits0;
 
-	public const int IdFieldNumber = 3;
+	public const int IdFieldNumber = 11;
 
 	private long id_;
 
-	public const int LevelFieldNumber = 6;
+	public const int LevelFieldNumber = 8;
 
 	private int level_;
 
-	public const int InstigatorIdFieldNumber = 14;
+	public const int InstigatorIdFieldNumber = 1;
 
 	private long instigatorId_;
 
-	public const int ApplyTypeFieldNumber = 4;
+	public const int ApplyTypeFieldNumber = 12;
 
 	private ApplyGEType applyType_;
 
-	public const int DurationFieldNumber = 12;
+	public const int DurationFieldNumber = 15;
 
 	private static readonly float DurationDefaultValue;
 
 	private float duration_;
 
-	public const int ServerIdFieldNumber = 11;
+	public const int ServerIdFieldNumber = 7;
 
 	private int serverId_;
 
-	public const int StackCountFieldNumber = 13;
+	public const int StackCountFieldNumber = 14;
 
 	private int stackCount_;
 
-	public const int IsIterableFieldNumber = 9;
+	public const int IsIterableFieldNumber = 10;
 
 	private bool isIterable_;
 
@@ -335,45 +335,45 @@ public sealed class OrderApplyBuffNotify : IMessage<OrderApplyBuffNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0L)
+		if (InstigatorId != 0L)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(Id);
+			output.WriteRawTag((byte)8);
+			output.WriteInt64(InstigatorId);
 		}
-		if (ApplyType != ApplyGEType.Common)
+		if (ServerId != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ApplyType);
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(ServerId);
 		}
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Level);
 		}
 		if (IsIterable)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(IsIterable);
 		}
-		if (ServerId != 0)
+		if (Id != 0L)
 		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt32(ServerId);
+			output.WriteInt64(Id);
 		}
-		if (HasDuration)
+		if (ApplyType != ApplyGEType.Common)
 		{
-			output.WriteRawTag((byte)101);
-			output.WriteFloat(Duration);
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ApplyType);
 		}
 		if (StackCount != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(StackCount);
 		}
-		if (InstigatorId != 0L)
+		if (HasDuration)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(InstigatorId);
+			output.WriteRawTag((byte)125);
+			output.WriteFloat(Duration);
 		}
 		if (_unknownFields != null)
 		{
@@ -486,29 +486,29 @@ public sealed class OrderApplyBuffNotify : IMessage<OrderApplyBuffNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Id = input.ReadInt64();
+			case 8u:
+				InstigatorId = input.ReadInt64();
 				break;
-			case 32u:
-				ApplyType = (ApplyGEType)input.ReadEnum();
+			case 56u:
+				ServerId = input.ReadInt32();
 				break;
-			case 48u:
+			case 64u:
 				Level = input.ReadInt32();
 				break;
-			case 72u:
+			case 80u:
 				IsIterable = input.ReadBool();
 				break;
 			case 88u:
-				ServerId = input.ReadInt32();
+				Id = input.ReadInt64();
 				break;
-			case 101u:
-				Duration = input.ReadFloat();
-				break;
-			case 104u:
-				StackCount = input.ReadInt32();
+			case 96u:
+				ApplyType = (ApplyGEType)input.ReadEnum();
 				break;
 			case 112u:
-				InstigatorId = input.ReadInt64();
+				StackCount = input.ReadInt32();
+				break;
+			case 125u:
+				Duration = input.ReadFloat();
 				break;
 			}
 		}

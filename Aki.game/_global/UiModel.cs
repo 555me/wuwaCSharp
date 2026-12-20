@@ -155,7 +155,14 @@ public class UiModel : Singleton
 	{
 		foreach (UiPanelBase npcIconViewUnit in NpcIconViewUnitList)
 		{
-			npcIconViewUnit.GetRootItem().SetUIActive(visible);
+			if (npcIconViewUnit is NpcIconComponentView npcIconComponentView)
+			{
+				npcIconComponentView.SetGlobalVisibility(visible);
+			}
+			else
+			{
+				npcIconViewUnit.GetRootItem().SetUIActive(visible);
+			}
 		}
 	}
 

@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.SplineComponent")]
-[UnrealStructLayout(1872, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1872)]
+[UnrealStructLayout(1952, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1952)]
 public class USplineComponent : UPrimitiveComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.SplineComponent";

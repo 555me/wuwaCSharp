@@ -13,13 +13,13 @@ public sealed class QueryOnlinePlayersAreaResponse : IMessage<QueryOnlinePlayers
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int AreaDictFieldNumber = 13;
+	public const int AreaDictFieldNumber = 9;
 
-	private static readonly Codec<int, int> _map_areaDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
+	private static readonly Codec<int, int> _map_areaDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 74u);
 
 	private readonly MapField<int, int> areaDict_ = new MapField<int, int>();
 
@@ -142,12 +142,12 @@ public sealed class QueryOnlinePlayersAreaResponse : IMessage<QueryOnlinePlayers
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		areaDict_.WriteTo(ref output, _map_areaDict_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
+		areaDict_.WriteTo(ref output, _map_areaDict_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class QueryOnlinePlayersAreaResponse : IMessage<QueryOnlinePlayers
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 106u:
-				areaDict_.AddEntriesFrom(ref input, _map_areaDict_codec);
-				break;
-			case 120u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 74u:
+				areaDict_.AddEntriesFrom(ref input, _map_areaDict_codec);
 				break;
 			}
 		}

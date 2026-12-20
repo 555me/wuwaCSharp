@@ -11,15 +11,15 @@ public sealed class SceneTempFishPointInfoUpdateNotify : IMessage<SceneTempFishP
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SceneConfigIdFieldNumber = 3;
+	public const int SceneConfigIdFieldNumber = 11;
 
 	private int sceneConfigId_;
 
-	public const int FishPointFieldNumber = 12;
+	public const int FishPointFieldNumber = 4;
 
 	private TempFishPointInfo fishPoint_;
 
-	public const int IsRemoveFieldNumber = 11;
+	public const int IsRemoveFieldNumber = 8;
 
 	private bool isRemove_;
 
@@ -178,20 +178,20 @@ public sealed class SceneTempFishPointInfoUpdateNotify : IMessage<SceneTempFishP
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SceneConfigId != 0)
+		if (fishPoint_ != null)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(SceneConfigId);
+			output.WriteRawTag((byte)34);
+			output.WriteMessage((IMessage)(object)FishPoint);
 		}
 		if (IsRemove)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(IsRemove);
 		}
-		if (fishPoint_ != null)
+		if (SceneConfigId != 0)
 		{
-			output.WriteRawTag((byte)98);
-			output.WriteMessage((IMessage)(object)FishPoint);
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(SceneConfigId);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class SceneTempFishPointInfoUpdateNotify : IMessage<SceneTempFishP
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SceneConfigId = input.ReadInt32();
-				break;
-			case 88u:
-				IsRemove = input.ReadBool();
-				break;
-			case 98u:
+			case 34u:
 				if (fishPoint_ == null)
 				{
 					FishPoint = new TempFishPointInfo();
 				}
 				input.ReadMessage((IMessage)(object)FishPoint);
+				break;
+			case 64u:
+				IsRemove = input.ReadBool();
+				break;
+			case 88u:
+				SceneConfigId = input.ReadInt32();
 				break;
 			}
 		}

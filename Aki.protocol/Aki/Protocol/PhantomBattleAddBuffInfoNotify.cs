@@ -13,9 +13,9 @@ public sealed class PhantomBattleAddBuffInfoNotify : IMessage<PhantomBattleAddBu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddBuffsFieldNumber = 10;
+	public const int AddBuffsFieldNumber = 14;
 
-	private static readonly Codec<int, PhantomBattleAddBuffEffectCtx> _map_addBuffs_codec = new Codec<int, PhantomBattleAddBuffEffectCtx>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<PhantomBattleAddBuffEffectCtx>(18u, PhantomBattleAddBuffEffectCtx.Parser), 82u);
+	private static readonly Codec<int, PhantomBattleAddBuffEffectCtx> _map_addBuffs_codec = new Codec<int, PhantomBattleAddBuffEffectCtx>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<PhantomBattleAddBuffEffectCtx>(18u, PhantomBattleAddBuffEffectCtx.Parser), 114u);
 
 	private readonly MapField<int, PhantomBattleAddBuffEffectCtx> addBuffs_ = new MapField<int, PhantomBattleAddBuffEffectCtx>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleAddBuffInfoNotify : IMessage<PhantomBattleAddBu
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

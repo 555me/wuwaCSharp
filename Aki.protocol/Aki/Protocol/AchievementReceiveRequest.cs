@@ -11,11 +11,11 @@ public sealed class AchievementReceiveRequest : IMessage<AchievementReceiveReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsGroupIdFieldNumber = 15;
+	public const int IsGroupIdFieldNumber = 3;
 
 	private bool isGroupId_;
 
-	public const int IdFieldNumber = 9;
+	public const int IdFieldNumber = 13;
 
 	private int id_;
 
@@ -151,15 +151,15 @@ public sealed class AchievementReceiveRequest : IMessage<AchievementReceiveReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(Id);
-		}
 		if (IsGroupId)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsGroupId);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AchievementReceiveRequest : IMessage<AchievementReceiveReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				Id = input.ReadInt32();
-				break;
-			case 120u:
+			case 24u:
 				IsGroupId = input.ReadBool();
+				break;
+			case 104u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

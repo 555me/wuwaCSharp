@@ -91,6 +91,7 @@ public class FlySkinItemContent : GridProxyAbstract<FlySkinItemContentData>
 		onClickPayShopItemLogEvent.i_tab_id = payShopGoods.GetGoodsData().TabId;
 		LogReportController.Instance.LogReport(onClickPayShopItemLogEvent);
 		UiManager.Instance.OpenView(EUiViewName.FlySkinBuyDetailView, flySkinBuyDetailViewData);
+		PayShopController.Instance.SendSkinTabGiftClickLogData(payShopGoods.GetGoodsId(), (int)payShopGoods.PayShopId, payShopGoods.GetGoodsData().TabId, payShopGoods.IfPayGift());
 	}
 
 	public override void Refresh(FlySkinItemContentData data, bool isSelected, int gridIndex)

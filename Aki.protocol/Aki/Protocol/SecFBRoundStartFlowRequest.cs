@@ -11,15 +11,15 @@ public sealed class SecFBRoundStartFlowRequest : IMessage<SecFBRoundStartFlowReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogIdFieldNumber = 2;
+	public const int LogIdFieldNumber = 6;
 
 	private long logId_;
 
-	public const int ClientStartTimeFieldNumber = 8;
+	public const int ClientStartTimeFieldNumber = 12;
 
 	private string clientStartTime_ = "";
 
-	public const int SrvFighter1InfoFieldNumber = 4;
+	public const int SrvFighter1InfoFieldNumber = 10;
 
 	private SrvFighterInfo srvFighter1Info_;
 
@@ -27,7 +27,7 @@ public sealed class SecFBRoundStartFlowRequest : IMessage<SecFBRoundStartFlowReq
 
 	private SrvFighterInfo srvFighter2Info_;
 
-	public const int SrvFighter3InfoFieldNumber = 6;
+	public const int SrvFighter3InfoFieldNumber = 2;
 
 	private SrvFighterInfo srvFighter3Info_;
 
@@ -259,30 +259,30 @@ public sealed class SecFBRoundStartFlowRequest : IMessage<SecFBRoundStartFlowReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (srvFighter3Info_ != null)
+		{
+			output.WriteRawTag((byte)18);
+			output.WriteMessage((IMessage)(object)SrvFighter3Info);
+		}
 		if (LogId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(LogId);
 		}
 		if (srvFighter1Info_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)SrvFighter1Info);
-		}
-		if (srvFighter3Info_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)SrvFighter3Info);
-		}
-		if (ClientStartTime.Length != 0)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteString(ClientStartTime);
 		}
 		if (srvFighter4Info_ != null)
 		{
 			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)SrvFighter4Info);
+		}
+		if (ClientStartTime.Length != 0)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteString(ClientStartTime);
 		}
 		if (srvFighter2Info_ != null)
 		{
@@ -401,25 +401,22 @@ public sealed class SecFBRoundStartFlowRequest : IMessage<SecFBRoundStartFlowReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				LogId = input.ReadInt64();
-				break;
-			case 34u:
-				if (srvFighter1Info_ == null)
-				{
-					SrvFighter1Info = new SrvFighterInfo();
-				}
-				input.ReadMessage((IMessage)(object)SrvFighter1Info);
-				break;
-			case 50u:
+			case 18u:
 				if (srvFighter3Info_ == null)
 				{
 					SrvFighter3Info = new SrvFighterInfo();
 				}
 				input.ReadMessage((IMessage)(object)SrvFighter3Info);
 				break;
-			case 66u:
-				ClientStartTime = input.ReadString();
+			case 48u:
+				LogId = input.ReadInt64();
+				break;
+			case 82u:
+				if (srvFighter1Info_ == null)
+				{
+					SrvFighter1Info = new SrvFighterInfo();
+				}
+				input.ReadMessage((IMessage)(object)SrvFighter1Info);
 				break;
 			case 90u:
 				if (srvFighter4Info_ == null)
@@ -427,6 +424,9 @@ public sealed class SecFBRoundStartFlowRequest : IMessage<SecFBRoundStartFlowReq
 					SrvFighter4Info = new SrvFighterInfo();
 				}
 				input.ReadMessage((IMessage)(object)SrvFighter4Info);
+				break;
+			case 98u:
+				ClientStartTime = input.ReadString();
 				break;
 			case 114u:
 				if (srvFighter2Info_ == null)

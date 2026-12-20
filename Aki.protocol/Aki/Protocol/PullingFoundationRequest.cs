@@ -11,19 +11,19 @@ public sealed class PullingFoundationRequest : IMessage<PullingFoundationRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int AccusedEntityIdFieldNumber = 8;
+	public const int AccusedEntityIdFieldNumber = 9;
 
 	private long accusedEntityId_;
 
-	public const int PosFieldNumber = 7;
+	public const int PosFieldNumber = 13;
 
 	private Vector pos_;
 
-	public const int RotFieldNumber = 5;
+	public const int RotFieldNumber = 6;
 
 	private Rotator rot_;
 
@@ -207,23 +207,23 @@ public sealed class PullingFoundationRequest : IMessage<PullingFoundationRequest
 	{
 		if (rot_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)Rot);
-		}
-		if (pos_ != null)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (AccusedEntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(AccusedEntityId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
+		}
+		if (pos_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (_unknownFields != null)
 		{
@@ -313,25 +313,25 @@ public sealed class PullingFoundationRequest : IMessage<PullingFoundationRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 50u:
 				if (rot_ == null)
 				{
 					Rot = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rot);
 				break;
-			case 58u:
+			case 72u:
+				AccusedEntityId = input.ReadInt64();
+				break;
+			case 88u:
+				EntityId = input.ReadInt64();
+				break;
+			case 106u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
-				break;
-			case 64u:
-				AccusedEntityId = input.ReadInt64();
-				break;
-			case 112u:
-				EntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -273,9 +273,29 @@ public class BulletDataExecution
 		Data = data;
 	}
 
+	public void PreloadGbGroup()
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		if (GbGroupInternalInit)
+		{
+			return;
+		}
+		FName assetPathName = ((FSoftObjectPtr)Data.GB组).GetAssetPathName();
+		if (assetPathName != FName.NAME_None)
+		{
+			ResourceSystem.Instance.LoadAsync<UKuroBpDataAssetGroup>(((object)assetPathName/*cast due to constrained. prefix*/).ToString(), (Action<UKuroBpDataAssetGroup, string>)((UKuroBpDataAssetGroup? asset, string _) =>
+			{
+				InitGbGroup();
+			}), 100, "js_undefined");
+		}
+	}
+
 	public bool Preload()
 	{
-		InitGbGroup();
+		PreloadGbGroup();
 		return true;
 	}
 }

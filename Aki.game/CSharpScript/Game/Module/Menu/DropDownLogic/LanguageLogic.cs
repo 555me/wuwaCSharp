@@ -24,7 +24,7 @@ public class LanguageLogic : DropDownLogicBase
 			Nullable languageDefineById = LanguageConfig.Instance.GetLanguageDefineById(languageType);
 			if (!languageDefineById.HasValue)
 			{
-				Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "设置系统语言定义不存在,请检查s.设置系统 LanguageDefine", new ReadOnlySpan<(string, object)>(("语言类型Id", (object)languageType)));
+				Log.Instance.Error((ELogModule)205, (ELogAuthor)38, "设置系统语言定义不存在,请检查s.设置系统 LanguageDefine", new ReadOnlySpan<(string, object)>(("语言类型Id", (object)languageType)));
 				continue;
 			}
 			LanguageDefine value;
@@ -87,7 +87,7 @@ public class LanguageLogic : DropDownLogicBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("选择语言", GameSettingsManager.Instance.GetLanguageCodeById(val.LanguageType));
 			buffer[1] = ("实际语言", LanguageSystem.Instance.PackageLanguage);
-			instance.Info((ELogModule)202, (ELogAuthor)10, "设置语言", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)205, (ELogAuthor)10, "设置语言", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

@@ -384,7 +384,7 @@ public class SolarSchoolSettingView : UiTickViewBase
 		confirmBoxDataNew.FunctionMap[2] = DoExit;
 		if (!ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 退出活动确认框弹出失败，检查 ConfirmBox 配表", new ReadOnlySpan<(string, object)>(("configId", (object)595)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 退出活动确认框弹出失败，检查 ConfirmBox 配表", new ReadOnlySpan<(string, object)>(("configId", (object)595)));
 		}
 	}
 
@@ -393,7 +393,7 @@ public class SolarSchoolSettingView : UiTickViewBase
 		CloseSelf();
 		if (!SolarSchoolGamePlayModel.Instance.IsInGamePlay)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 点击退出时局内已结束，跳过状态机切换", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 点击退出时局内已结束，跳过状态机切换", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SolarSchoolGamePlayModel.Instance.LogReporter.ReportStageSettle(ESolarSchoolStageSettleType.Exit);

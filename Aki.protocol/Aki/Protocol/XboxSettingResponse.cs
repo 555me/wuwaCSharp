@@ -11,11 +11,11 @@ public sealed class XboxSettingResponse : IMessage<XboxSettingResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MatchXboxUserFieldNumber = 1;
+	public const int MatchXboxUserFieldNumber = 15;
 
 	private bool matchXboxUser_;
 
-	public const int XboxBlockUserCreatedContentViewingFieldNumber = 10;
+	public const int XboxBlockUserCreatedContentViewingFieldNumber = 1;
 
 	private bool xboxBlockUserCreatedContentViewing_;
 
@@ -151,15 +151,15 @@ public sealed class XboxSettingResponse : IMessage<XboxSettingResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (MatchXboxUser)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(MatchXboxUser);
-		}
 		if (XboxBlockUserCreatedContentViewing)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(XboxBlockUserCreatedContentViewing);
+		}
+		if (MatchXboxUser)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(MatchXboxUser);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class XboxSettingResponse : IMessage<XboxSettingResponse>, IMessag
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				MatchXboxUser = input.ReadBool();
-				break;
-			case 80u:
 				XboxBlockUserCreatedContentViewing = input.ReadBool();
+				break;
+			case 120u:
+				MatchXboxUser = input.ReadBool();
 				break;
 			}
 		}

@@ -55,7 +55,7 @@ public class BulletActionInitHit : BulletActionBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("BulletEntityId", BulletInfo.BulletEntityId);
 				buffer[1] = ("BulletRowName", BulletInfo.BulletRowName);
-				instance.Error((ELogModule)72, (ELogAuthor)17, "子弹勾选了共享父子弹次数，但是生成时没有父子弹", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)74, (ELogAuthor)17, "子弹勾选了共享父子弹次数，但是生成时没有父子弹", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

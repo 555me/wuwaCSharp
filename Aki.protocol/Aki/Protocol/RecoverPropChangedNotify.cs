@@ -13,13 +13,13 @@ public sealed class RecoverPropChangedNotify : IMessage<RecoverPropChangedNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AttributesFieldNumber = 14;
+	public const int AttributesFieldNumber = 4;
 
-	private static readonly FieldCodec<RecoverAttr> _repeated_attributes_codec = FieldCodec.ForMessage<RecoverAttr>(114u, RecoverAttr.Parser);
+	private static readonly FieldCodec<RecoverAttr> _repeated_attributes_codec = FieldCodec.ForMessage<RecoverAttr>(34u, RecoverAttr.Parser);
 
 	private readonly RepeatedField<RecoverAttr> attributes_ = new RepeatedField<RecoverAttr>();
 
-	public const int CurTimeFieldNumber = 6;
+	public const int CurTimeFieldNumber = 14;
 
 	private long curTime_;
 
@@ -142,12 +142,12 @@ public sealed class RecoverPropChangedNotify : IMessage<RecoverPropChangedNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		attributes_.WriteTo(ref output, _repeated_attributes_codec);
 		if (CurTime != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(CurTime);
 		}
-		attributes_.WriteTo(ref output, _repeated_attributes_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RecoverPropChangedNotify : IMessage<RecoverPropChangedNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				CurTime = input.ReadInt64();
-				break;
-			case 114u:
+			case 34u:
 				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
+				break;
+			case 112u:
+				CurTime = input.ReadInt64();
 				break;
 			}
 		}

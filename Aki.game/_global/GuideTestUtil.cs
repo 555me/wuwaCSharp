@@ -40,7 +40,7 @@ public class GuideTestUtil : IStaticVariableResetter
 
 	public static void Error(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)96, message, pairs);
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)96, message, pairs);
 	}
 
 	public static bool CheckIsTestGroup(int groupId)

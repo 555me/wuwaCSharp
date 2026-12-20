@@ -13,19 +13,19 @@ public sealed class GetLevelPlayRewardsResponse : IMessage<GetLevelPlayRewardsRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int RewardNodeIdsFieldNumber = 11;
+	public const int RewardNodeIdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_rewardNodeIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_rewardNodeIds_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> rewardNodeIds_ = new RepeatedField<int>();
 
-	public const int TreasureBoxIdsFieldNumber = 9;
+	public const int TreasureBoxIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_treasureBoxIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_treasureBoxIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> treasureBoxIds_ = new RepeatedField<int>();
 
@@ -158,13 +158,13 @@ public sealed class GetLevelPlayRewardsResponse : IMessage<GetLevelPlayRewardsRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		rewardNodeIds_.WriteTo(ref output, _repeated_rewardNodeIds_codec);
+		treasureBoxIds_.WriteTo(ref output, _repeated_treasureBoxIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
-		treasureBoxIds_.WriteTo(ref output, _repeated_treasureBoxIds_codec);
-		rewardNodeIds_.WriteTo(ref output, _repeated_rewardNodeIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,16 +224,16 @@ public sealed class GetLevelPlayRewardsResponse : IMessage<GetLevelPlayRewardsRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 24u:
+			case 26u:
+				rewardNodeIds_.AddEntriesFrom(ref input, _repeated_rewardNodeIds_codec);
 				break;
-			case 72u:
-			case 74u:
+			case 56u:
+			case 58u:
 				treasureBoxIds_.AddEntriesFrom(ref input, _repeated_treasureBoxIds_codec);
 				break;
-			case 88u:
-			case 90u:
-				rewardNodeIds_.AddEntriesFrom(ref input, _repeated_rewardNodeIds_codec);
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

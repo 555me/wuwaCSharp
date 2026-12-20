@@ -252,7 +252,7 @@ public class DangoAbyssController : UiControllerBase
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("unloads", _003C_003E8__1.unloads);
 								buffer[1] = ("newLoads", _003C_003E8__1.newLoads);
-								instance.Error((ELogModule)199, (ELogAuthor)28, "团子深渊子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)202, (ELogAuthor)28, "团子深渊子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
 							}
 							else
 							{
@@ -402,7 +402,7 @@ public class DangoAbyssController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("unloads", unloads);
 				buffer[1] = ("newLoads", newLoads);
-				instance.Error((ELogModule)199, (ELogAuthor)28, "团子深渊子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)202, (ELogAuthor)28, "团子深渊子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -445,7 +445,7 @@ public class DangoAbyssController : UiControllerBase
 				{
 					AbyssChallengeGotoNextRoomRequest val = AbyssChallengeGotoNextRoomRequest.Create();
 					val.RoomId = roomId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25389, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15447, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -463,7 +463,7 @@ public class DangoAbyssController : UiControllerBase
 				AbyssChallengeGotoNextRoomResponse val3 = (AbyssChallengeGotoNextRoomResponse)val2.GetResult();
 				if (val3 == null || (int)val3.ErrorCode != 0)
 				{
-					Log.Instance.Error((ELogModule)199, (ELogAuthor)28, "团子深渊进入下个房间失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)202, (ELogAuthor)28, "团子深渊进入下个房间失败", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			catch (Exception exception)
@@ -1032,7 +1032,7 @@ public class DangoAbyssController : UiControllerBase
 				{
 					AbyssRankListRequest val = AbyssRankListRequest.Create();
 					val.Id = activityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21276, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28856, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1052,7 +1052,7 @@ public class DangoAbyssController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25849);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24620);
 					}
 					DangoAbyssModel.Instance.OnAbyssChallegenRankUpdate(val3);
 				}
@@ -1119,7 +1119,7 @@ public class DangoAbyssController : UiControllerBase
 				{
 					AbyssSelfPassRequest val = AbyssSelfPassRequest.Create();
 					val.Id = activityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25588, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27575, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1205,7 +1205,7 @@ public class DangoAbyssController : UiControllerBase
 					AbyssShowNameRequest val = AbyssShowNameRequest.Create();
 					val.ChallengeId = challengeId;
 					val.ShowName = ifShowName;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25707, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21628, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1227,7 +1227,7 @@ public class DangoAbyssController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18840);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26698);
 					result = false;
 				}
 				else
@@ -1301,22 +1301,22 @@ public class DangoAbyssController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18059, (Action<IMessage, CallbackStatus>)OnAbyssSubLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)18217, (Action<IMessage, CallbackStatus>)OnAbyssChallengeRoomInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)27258, (Action<IMessage, CallbackStatus>)OnAbyssChallengeResultNotify);
-		Net.Instance.Register((ENotifyMessageId)22047, (Action<IMessage, CallbackStatus>)OnAbyssLikeNotify);
-		Net.Instance.Register((ENotifyMessageId)19763, (Action<IMessage, CallbackStatus>)OnAbyssRoleSelectUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20812, (Action<IMessage, CallbackStatus>)OnUnlockChallengeStateUpdate);
+		Net.Instance.Register((ENotifyMessageId)21051, (Action<IMessage, CallbackStatus>)OnAbyssSubLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)16053, (Action<IMessage, CallbackStatus>)OnAbyssChallengeRoomInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)16524, (Action<IMessage, CallbackStatus>)OnAbyssChallengeResultNotify);
+		Net.Instance.Register((ENotifyMessageId)28200, (Action<IMessage, CallbackStatus>)OnAbyssLikeNotify);
+		Net.Instance.Register((ENotifyMessageId)22217, (Action<IMessage, CallbackStatus>)OnAbyssRoleSelectUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22727, (Action<IMessage, CallbackStatus>)OnUnlockChallengeStateUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18059);
-		Net.Instance.UnRegister((ENotifyMessageId)18217);
-		Net.Instance.UnRegister((ENotifyMessageId)27258);
-		Net.Instance.UnRegister((ENotifyMessageId)22047);
-		Net.Instance.UnRegister((ENotifyMessageId)19763);
-		Net.Instance.UnRegister((ENotifyMessageId)20812);
+		Net.Instance.UnRegister((ENotifyMessageId)21051);
+		Net.Instance.UnRegister((ENotifyMessageId)16053);
+		Net.Instance.UnRegister((ENotifyMessageId)16524);
+		Net.Instance.UnRegister((ENotifyMessageId)28200);
+		Net.Instance.UnRegister((ENotifyMessageId)22217);
+		Net.Instance.UnRegister((ENotifyMessageId)22727);
 	}
 
 	public void OpenAbyssSelectViewByActivityId(int activityId)
@@ -1341,7 +1341,7 @@ public class DangoAbyssController : UiControllerBase
 	{
 		if (GameModeModel.Instance.Loading)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前处于loading状态，不打开团子解锁界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前处于loading状态，不打开团子解锁界面", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		List<DangoAbyssDefine.IDangoUnlockData> list = new List<DangoAbyssDefine.IDangoUnlockData>();
@@ -1577,7 +1577,7 @@ public class DangoAbyssController : UiControllerBase
 		if (GameModeModel.Instance.Loading)
 		{
 			ResultCache = notify;
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前处于loading状态，缓存结算数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前处于loading状态，缓存结算数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool isMulti = GameModeModel.Instance.IsMulti;
@@ -1756,7 +1756,7 @@ public class DangoAbyssController : UiControllerBase
 	{
 		AbyssLikeRequest val = AbyssLikeRequest.Create();
 		val.PlayerId = playerId;
-		Net.Instance.Call((ERequestMessageId)15542, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27065, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1765,7 +1765,7 @@ public class DangoAbyssController : UiControllerBase
 			AbyssLikeResponse val2 = (AbyssLikeResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21792);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28918);
 			}
 		}), 0);
 	}
@@ -1888,7 +1888,7 @@ public class DangoAbyssController : UiControllerBase
 	{
 		if (ResultCache != null && DangoAbyssModel.Instance.CheckInDangoAbyssInstance())
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "显示缓存的结算数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "显示缓存的结算数据", default(ReadOnlySpan<(string, object)>));
 			OnAbyssChallengeResultNotify((IMessage?)(object)ResultCache, null);
 			ResultCache = null;
 		}
@@ -2007,7 +2007,7 @@ public class DangoAbyssController : UiControllerBase
 	public void RequestQuitChallenge()
 	{
 		AbyssChallengeQuitRequest val = AbyssChallengeQuitRequest.Create();
-		Net.Instance.Call((ERequestMessageId)20789, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23265, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2016,7 +2016,7 @@ public class DangoAbyssController : UiControllerBase
 			AbyssChallengeQuitResponse val2 = (AbyssChallengeQuitResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25360);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24697);
 			}
 		}), 0);
 	}
@@ -2025,7 +2025,7 @@ public class DangoAbyssController : UiControllerBase
 	{
 		AbyssChallengeUnlockRequest val = AbyssChallengeUnlockRequest.Create();
 		val.ChallengeId = challengeId;
-		Net.Instance.Call((ERequestMessageId)23937, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24619, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2034,7 +2034,7 @@ public class DangoAbyssController : UiControllerBase
 			AbyssChallengeUnlockResponse val2 = (AbyssChallengeUnlockResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21147);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29110);
 			}
 		}), 0);
 	}
@@ -2047,7 +2047,7 @@ public class DangoAbyssController : UiControllerBase
 		int openAbyssActivityId = GetOpenAbyssActivityId();
 		if (!(ActivityModel.Instance.GetActivityById(openAbyssActivityId) is DangoAbyssActivityData dangoAbyssActivityData))
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		dangoAbyssActivityData.OnUpdateUnlockChallengeIdList(notify);

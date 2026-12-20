@@ -17,6 +17,8 @@ public class BP_EventManager_C : BP_ManagerBase_C, IUnrealUObject, IUnrealObject
 
 	private static nint _ClassDefaultObjectPtr;
 
+	public static nint __单位可被弹反时__DelegateSignature_NativeFunctionPtr;
+
 	public static nint __触发NPC脚印事件__DelegateSignature_NativeFunctionPtr;
 
 	public static nint __演出状态改变时__DelegateSignature_NativeFunctionPtr;
@@ -232,6 +234,10 @@ public class BP_EventManager_C : BP_ManagerBase_C, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_触发NPC脚印事件;
 
 	private 触发NPC脚印事件? _触发NPC脚印事件;
+
+	internal static int __PropertyOffset_单位可被弹反时;
+
+	private 单位可被弹反时? _单位可被弹反时;
 
 	public 界面生命周期改变 界面生命周期改变
 	{
@@ -698,6 +704,19 @@ public class BP_EventManager_C : BP_ManagerBase_C, IUnrealUObject, IUnrealObject
 		set
 		{
 			FMulticastScriptDelegate.NativeCopy(((UnrealObject)this).NativePtr + __PropertyOffset_触发NPC脚印事件, (value != null) ? ((UnrealObject)value).NativePtr : 0);
+		}
+	}
+
+	public 单位可被弹反时 单位可被弹反时
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _单位可被弹反时 ?? (_单位可被弹反时 = new 单位可被弹反时(((UnrealObject)this).NativePtr + __PropertyOffset_单位可被弹反时, (UnrealObject?)(object)this));
+		}
+		set
+		{
+			FMulticastScriptDelegate.NativeCopy(((UnrealObject)this).NativePtr + __PropertyOffset_单位可被弹反时, (value != null) ? ((UnrealObject)value).NativePtr : 0);
 		}
 	}
 

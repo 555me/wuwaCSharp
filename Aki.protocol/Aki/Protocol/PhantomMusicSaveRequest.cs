@@ -11,7 +11,7 @@ public sealed class PhantomMusicSaveRequest : IMessage<PhantomMusicSaveRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MusicFieldNumber = 5;
+	public const int MusicFieldNumber = 10;
 
 	private int music_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomMusicSaveRequest : IMessage<PhantomMusicSaveRequest>,
 	{
 		if (Music != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(Music);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomMusicSaveRequest : IMessage<PhantomMusicSaveRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

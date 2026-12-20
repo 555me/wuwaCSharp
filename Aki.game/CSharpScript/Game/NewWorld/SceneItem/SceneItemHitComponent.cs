@@ -439,7 +439,7 @@ public class SceneItemHitComponent : EntityComponent
 					buffer[2] = ("BulletRowName", hitData.BulletRowName);
 					buffer[3] = ("HitActor", ((UnrealUObject)hitActorData.Actor).GetName());
 					buffer[4] = ("SceneInteractionLevelHandleId", ActorComp.GetSceneInteractionLevelHandleId());
-					instance.Error((ELogModule)72, (ELogAuthor)73, "[SceneItemHitComponent.ProcessHitPerform] 获取受击Actor对应的受击表现Tag失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)74, (ELogAuthor)73, "[SceneItemHitComponent.ProcessHitPerform] 获取受击Actor对应的受击表现Tag失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -633,7 +633,7 @@ public class SceneItemHitComponent : EntityComponent
 	{
 		if (ComponentHitRegistry.ContainsKey(component))
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)40, "[SceneItemHitComponent] RegisterComponent Failed: Already registered", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)40, "[SceneItemHitComponent] RegisterComponent Failed: Already registered", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return;
 		}
 		ComponentHitReg componentHitReg = new ComponentHitReg();

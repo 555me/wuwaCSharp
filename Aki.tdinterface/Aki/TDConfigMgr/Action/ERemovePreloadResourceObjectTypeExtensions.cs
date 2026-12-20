@@ -12,6 +12,7 @@ public static class ERemovePreloadResourceObjectTypeExtensions
 			ERemovePreloadResourceObjectType.RemovePreloadResourcePhantomCharacter => "RemovePreloadResourcePhantomCharacter", 
 			ERemovePreloadResourceObjectType.RemovePreloadLinkResource => "RemovePreloadLinkResource", 
 			ERemovePreloadResourceObjectType.RemovePreloadFlows => "RemovePreloadFlows", 
+			ERemovePreloadResourceObjectType.RemovePreloadFightDataTable => "RemovePreloadFightDataTable", 
 			_ => value.ToString(), 
 		};
 	}
@@ -46,6 +47,9 @@ public static class ERemovePreloadResourceObjectTypeExtensions
 		case "RemovePreloadFlows":
 			value = ERemovePreloadResourceObjectType.RemovePreloadFlows;
 			return true;
+		case "RemovePreloadFightDataTable":
+			value = ERemovePreloadResourceObjectType.RemovePreloadFightDataTable;
+			return true;
 		default:
 			value = ERemovePreloadResourceObjectType.RemovePreloadResourceTrialCharacter;
 			return false;
@@ -54,22 +58,23 @@ public static class ERemovePreloadResourceObjectTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[4] { "RemovePreloadResourceTrialCharacter", "RemovePreloadResourcePhantomCharacter", "RemovePreloadLinkResource", "RemovePreloadFlows" };
+		return new string[5] { "RemovePreloadResourceTrialCharacter", "RemovePreloadResourcePhantomCharacter", "RemovePreloadLinkResource", "RemovePreloadFlows", "RemovePreloadFightDataTable" };
 	}
 
 	public static ERemovePreloadResourceObjectType[] GetValues()
 	{
-		return new ERemovePreloadResourceObjectType[4]
+		return new ERemovePreloadResourceObjectType[5]
 		{
 			ERemovePreloadResourceObjectType.RemovePreloadResourceTrialCharacter,
 			ERemovePreloadResourceObjectType.RemovePreloadResourcePhantomCharacter,
 			ERemovePreloadResourceObjectType.RemovePreloadLinkResource,
-			ERemovePreloadResourceObjectType.RemovePreloadFlows
+			ERemovePreloadResourceObjectType.RemovePreloadFlows,
+			ERemovePreloadResourceObjectType.RemovePreloadFightDataTable
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[4] { "RemovePreloadResourceTrialCharacter", "RemovePreloadResourcePhantomCharacter", "RemovePreloadLinkResource", "RemovePreloadFlows" };
+		return new string[5] { "RemovePreloadResourceTrialCharacter", "RemovePreloadResourcePhantomCharacter", "RemovePreloadLinkResource", "RemovePreloadFlows", "RemovePreloadFightDataTable" };
 	}
 }

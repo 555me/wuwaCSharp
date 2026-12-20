@@ -11,7 +11,7 @@ public sealed class NetTestDataPush : IMessage<NetTestDataPush>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DataFieldNumber = 4;
+	public const int DataFieldNumber = 1;
 
 	private NetTestData data_;
 
@@ -126,7 +126,7 @@ public sealed class NetTestDataPush : IMessage<NetTestDataPush>, IMessage, IEqua
 	{
 		if (data_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)Data);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class NetTestDataPush : IMessage<NetTestDataPush>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

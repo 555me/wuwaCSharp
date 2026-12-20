@@ -36,7 +36,7 @@ public static class SkillFactory
 			ref(string, object) reference2 = ref buffer[1];
 			val = cfg;
 			reference2 = ("Id", val.Id);
-			instance.Error((ELogModule)346, (ELogAuthor)88, "未知技能类型", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)349, (ELogAuthor)88, "未知技能类型", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		}

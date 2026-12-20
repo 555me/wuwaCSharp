@@ -61,8 +61,6 @@ public class SplineMoveParams
 
 	public UCurveFloat? AdjustFacingLimitCurve;
 
-	public float AdjustFacingLimitPitchSin = (float)Math.Sin(1.0471975803375244);
-
 	public CurveBase EdgeLimitCurve = (CurveBase)(object)CurveUtils.DefaultLinear;
 
 	public bool IsDelayClear;
@@ -76,6 +74,8 @@ public class SplineMoveParams
 	public float SoarFriction;
 
 	public float SoarSprintLimit;
+
+	public float AdjustFacingLimitPitchSin = (float)Math.Sin(1.0471975803375244);
 
 	public float PredictDist = 2000f;
 
@@ -94,6 +94,12 @@ public class SplineMoveParams
 	public int CurrentRouteIndex;
 
 	protected readonly List<float> KeyOfAutopilotRoute = new List<float>();
+
+	public float FlightStartHalfWidth;
+
+	public float FlightEndHalfWidth;
+
+	public bool FlightInBand;
 
 	public float CurrentMaxOffset
 	{
@@ -129,21 +135,23 @@ public class SplineMoveParams
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Expected I4, but got Unknown
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Expected Obj, but got Unknown
-		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04af: Invalid comparison between Unknown and I4
-		//IL_04cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04d3: Invalid comparison between Unknown and I4
-		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Invalid comparison between Unknown and I4
-		//IL_0313: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031d: Expected Obj, but got Unknown
+		//IL_00b6: Expected I4, but got Unknown
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Expected Obj, but got Unknown
+		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0620: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0626: Invalid comparison between Unknown and I4
+		//IL_0629: Unknown result type (might be due to invalid IL or missing references)
+		//IL_062f: Invalid comparison between Unknown and I4
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+		//IL_064d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0653: Invalid comparison between Unknown and I4
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0189: Invalid comparison between Unknown and I4
+		//IL_0322: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032c: Expected Obj, but got Unknown
 		Id = id;
 		Config = config;
 		Entity = entity;
@@ -229,50 +237,103 @@ public class SplineMoveParams
 			break;
 		}
 		case 4:
+		{
+			if (MaxOffsetDist <= 0f)
 			{
-				if (MaxOffsetDist <= 0f)
+				MaxOffsetDist = 1f;
+			}
+			AdjustFacingLimit = ((((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).ForwardAngleLimit >= 0f) ? ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).ForwardAngleLimit : 180f);
+			if (((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).LongitudinalAngleLimit.HasValue)
+			{
+				AdjustFacingLimitPitchSin = (float)Math.Sin((float)Math.PI / 180f * ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).LongitudinalAngleLimit.Value);
+			}
+			if (((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).CorrectionPredictionDistance.HasValue)
+			{
+				PredictDist = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).CorrectionPredictionDistance.Value;
+			}
+			else
+			{
+				PredictDist = 2000f;
+			}
+			InputCorrectionBaseAngle = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).InputCorrectionBaseAngle ?? 30f;
+			if (((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).ForwardAngleLimitCurve != null)
+			{
+				AdjustFacingLimitCurve = ResourceSystem.Instance.Load<UCurveFloat>(((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).ForwardAngleLimitCurve, "js_undefined");
+			}
+			InputCorrectionCurve = ResourceSystem.Instance.Load<UCurveFloat>(((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).InputCorrectionCurve, "js_undefined");
+			IAutomaticDrive automaticDrive = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).AutomaticDrive;
+			if (automaticDrive != null)
+			{
+				_ = automaticDrive.StandbyTime;
+				if (true)
 				{
-					MaxOffsetDist = 1f;
+					autoDriveStandbyTime = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).AutomaticDrive.StandbyTime;
+					goto IL_0487;
 				}
-				AdjustFacingLimit = ((((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).ForwardAngleLimit >= 0f) ? ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).ForwardAngleLimit : 180f);
-				if (((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).LongitudinalAngleLimit.HasValue)
+			}
+			autoDriveStandbyTime = -1f;
+			goto IL_0487;
+		}
+		case 5:
+		{
+			if (!config.MaxOffsetDistance.HasValue)
+			{
+				EntityHandle? entityByPbDataId2 = CreatureModel.Instance.GetEntityByPbDataId(id);
+				object obj2;
+				if (entityByPbDataId2 == null)
 				{
-					AdjustFacingLimitPitchSin = (float)Math.Sin((float)Math.PI / 180f * ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).LongitudinalAngleLimit.Value);
-				}
-				if (((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).CorrectionPredictionDistance.HasValue)
-				{
-					PredictDist = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).CorrectionPredictionDistance.Value;
+					obj2 = null;
 				}
 				else
 				{
-					PredictDist = 2000f;
+					WorldEntity? entity3 = entityByPbDataId2.Entity;
+					obj2 = ((entity3 != null) ? ((Entity)entity3).GetComponent<SceneItemWindPipelineComponent>() : null);
 				}
-				InputCorrectionBaseAngle = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).InputCorrectionBaseAngle ?? 30f;
-				if (((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).ForwardAngleLimitCurve != null)
+				SceneItemWindPipelineComponent sceneItemWindPipelineComponent2 = (SceneItemWindPipelineComponent)obj2;
+				if (sceneItemWindPipelineComponent2?.SplineData != null)
 				{
-					AdjustFacingLimitCurve = ResourceSystem.Instance.Load<UCurveFloat>(((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).ForwardAngleLimitCurve, "js_undefined");
+					MaxOffsetDist = sceneItemWindPipelineComponent2.SplineData.MovableRadius;
 				}
-				InputCorrectionCurve = ResourceSystem.Instance.Load<UCurveFloat>(((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).InputCorrectionCurve, "js_undefined");
-				IAutomaticDrive automaticDrive = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).AutomaticDrive;
-				if (automaticDrive != null)
+			}
+			IMechaAirPassageMove val2 = (IMechaAirPassageMove)(object)((config is IMechaAirPassageMove) ? config : null);
+			AdjustFacingLimit = ((val2.ForwardAngleLimit >= 0f) ? val2.ForwardAngleLimit : 180f);
+			PredictDist = val2.CorrectionPredictionDistance ?? 2000f;
+			InputCorrectionBaseAngle = val2.InputCorrectionBaseAngle ?? 30f;
+			if (val2.ForwardAngleLimitCurve != null)
+			{
+				AdjustFacingLimitCurve = ResourceSystem.Instance.Load<UCurveFloat>(val2.ForwardAngleLimitCurve, "js_undefined");
+			}
+			InputCorrectionCurve = ResourceSystem.Instance.Load<UCurveFloat>(val2.InputCorrectionCurve, "js_undefined");
+			break;
+		}
+		case 6:
+			{
+				IPetalGrabMove val = (IPetalGrabMove)(object)((config is IPetalGrabMove) ? config : null);
+				if (val != null)
 				{
-					_ = automaticDrive.StandbyTime;
-					if (true)
+					IPetalGrabMoveLinear controlType = val.ControlType;
+					if (controlType != null)
 					{
-						autoDriveStandbyTime = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).AutomaticDrive.StandbyTime;
-						goto IL_0478;
+						FlightStartHalfWidth = Math.Max(0, controlType.StartHalfWidth);
+						FlightEndHalfWidth = Math.Max(0, controlType.EndHalfWidth);
+						MaxOffsetDist = FlightStartHalfWidth;
 					}
 				}
-				autoDriveStandbyTime = -1f;
-				goto IL_0478;
+				OnlyForward = true;
+				if (AutoExitSplineDist <= 0f)
+				{
+					AutoExitSplineDist = 0.0001f;
+				}
+				FlightInBand = false;
+				break;
 			}
-			IL_0478:
+			IL_0487:
 			AutoDriveStandbyTime = autoDriveStandbyTime;
 			DisableAutoForward = ((IMotorcycleTrack)((config is IMotorcycleTrack) ? config : null)).DisableAutoForward == true;
 			break;
 		}
 		CurrentMaxOffset = MaxOffsetDist + 100000f;
-		if ((int)Type == 3)
+		if ((int)Type == 3 || (int)Type == 5)
 		{
 			EarliestLeaveTime = Time.Instance.NowSeconds + 1.0;
 		}
@@ -348,6 +409,20 @@ public class SplineMoveParams
 			MaxOffsetDist = 1f;
 		}
 		CurrentMaxOffset = Math.Max(CurrentMaxOffset, MaxOffsetDist);
+	}
+
+	public void UpdateFlightHalfWidth(float progress)
+	{
+		float maxOffsetDist = MaxOffsetDist;
+		MaxOffsetDist = Math.Max(0f, FlightStartHalfWidth + (FlightEndHalfWidth - FlightStartHalfWidth) * progress);
+		if (!FlightInBand && CurrentMaxOffset <= maxOffsetDist + 1f)
+		{
+			FlightInBand = true;
+		}
+		if (FlightInBand)
+		{
+			CurrentMaxOffset = MaxOffsetDist;
+		}
 	}
 
 	public void EnableParams(bool enable)

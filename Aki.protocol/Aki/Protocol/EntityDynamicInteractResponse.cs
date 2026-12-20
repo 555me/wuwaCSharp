@@ -11,11 +11,11 @@ public sealed class EntityDynamicInteractResponse : IMessage<EntityDynamicIntera
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int InteractingFieldNumber = 8;
+	public const int InteractingFieldNumber = 2;
 
 	private bool interacting_;
 
@@ -151,15 +151,15 @@ public sealed class EntityDynamicInteractResponse : IMessage<EntityDynamicIntera
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (Interacting)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(Interacting);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntityDynamicInteractResponse : IMessage<EntityDynamicIntera
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 64u:
+			case 16u:
 				Interacting = input.ReadBool();
+				break;
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

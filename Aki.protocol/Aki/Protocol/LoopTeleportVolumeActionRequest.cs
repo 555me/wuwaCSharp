@@ -11,7 +11,7 @@ public sealed class LoopTeleportVolumeActionRequest : IMessage<LoopTeleportVolum
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VolumeIdFieldNumber = 12;
+	public const int VolumeIdFieldNumber = 5;
 
 	private int volumeId_;
 
@@ -126,7 +126,7 @@ public sealed class LoopTeleportVolumeActionRequest : IMessage<LoopTeleportVolum
 	{
 		if (VolumeId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(VolumeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class LoopTeleportVolumeActionRequest : IMessage<LoopTeleportVolum
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

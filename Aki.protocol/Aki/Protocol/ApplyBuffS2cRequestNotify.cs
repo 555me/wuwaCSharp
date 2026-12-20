@@ -14,43 +14,47 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 
 	private int _hasBits0;
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 10;
 
 	private long id_;
 
-	public const int LevelFieldNumber = 7;
+	public const int LevelFieldNumber = 6;
 
 	private int level_;
 
-	public const int InstigatorIdFieldNumber = 3;
+	public const int InstigatorIdFieldNumber = 9;
 
 	private long instigatorId_;
 
-	public const int ApplyTypeFieldNumber = 15;
+	public const int ApplyTypeFieldNumber = 7;
 
 	private ApplyGEType applyType_;
 
-	public const int DurationFieldNumber = 9;
+	public const int DurationFieldNumber = 2;
 
 	private static readonly float DurationDefaultValue;
 
 	private float duration_;
 
-	public const int ServerIdFieldNumber = 12;
+	public const int ServerIdFieldNumber = 8;
 
 	private int serverId_;
 
-	public const int StackCountFieldNumber = 13;
+	public const int StackCountFieldNumber = 1;
 
 	private int stackCount_;
 
-	public const int IsIterableFieldNumber = 6;
+	public const int IsIterableFieldNumber = 5;
 
 	private bool isIterable_;
 
-	public const int ReasonFieldNumber = 4;
+	public const int ReasonFieldNumber = 13;
 
 	private int reason_;
+
+	public const int SourceStackKeyFieldNumber = 4;
+
+	private long sourceStackKey_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -195,6 +199,20 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public long SourceStackKey
+	{
+		get
+		{
+			return sourceStackKey_;
+		}
+		set
+		{
+			sourceStackKey_ = value;
+		}
+	}
+
 	public static ApplyBuffS2cRequestNotify Create()
 	{
 		return new ApplyBuffS2cRequestNotify();
@@ -221,6 +239,7 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 		stackCount_ = other.stackCount_;
 		isIterable_ = other.isIterable_;
 		reason_ = other.reason_;
+		sourceStackKey_ = other.sourceStackKey_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -293,6 +312,10 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 		{
 			return false;
 		}
+		if (SourceStackKey != other.SourceStackKey)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -337,6 +360,10 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 		{
 			num ^= Reason.GetHashCode();
 		}
+		if (SourceStackKey != 0L)
+		{
+			num ^= SourceStackKey.GetHashCode();
+		}
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -362,50 +389,55 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InstigatorId != 0L)
+		if (StackCount != 0)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(InstigatorId);
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(StackCount);
 		}
-		if (Reason != 0)
+		if (HasDuration)
+		{
+			output.WriteRawTag((byte)21);
+			output.WriteFloat(Duration);
+		}
+		if (SourceStackKey != 0L)
 		{
 			output.WriteRawTag((byte)32);
-			output.WriteInt32(Reason);
-		}
-		if (Id != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(Id);
+			output.WriteInt64(SourceStackKey);
 		}
 		if (IsIterable)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(IsIterable);
 		}
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Level);
-		}
-		if (HasDuration)
-		{
-			output.WriteRawTag((byte)77);
-			output.WriteFloat(Duration);
-		}
-		if (ServerId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(ServerId);
-		}
-		if (StackCount != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(StackCount);
 		}
 		if (ApplyType != ApplyGEType.Common)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ApplyType);
+		}
+		if (ServerId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(ServerId);
+		}
+		if (InstigatorId != 0L)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt64(InstigatorId);
+		}
+		if (Id != 0L)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(Id);
+		}
+		if (Reason != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -453,6 +485,10 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 		if (Reason != 0)
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(Reason);
+		}
+		if (SourceStackKey != 0L)
+		{
+			num += 1 + CodedOutputStream.ComputeInt64Size(SourceStackKey);
 		}
 		if (_unknownFields != null)
 		{
@@ -503,6 +539,10 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 			{
 				Reason = other.Reason;
 			}
+			if (other.SourceStackKey != 0L)
+			{
+				SourceStackKey = other.SourceStackKey;
+			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -526,32 +566,35 @@ public sealed class ApplyBuffS2cRequestNotify : IMessage<ApplyBuffS2cRequestNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				InstigatorId = input.ReadInt64();
-				break;
-			case 32u:
-				Reason = input.ReadInt32();
-				break;
-			case 40u:
-				Id = input.ReadInt64();
-				break;
-			case 48u:
-				IsIterable = input.ReadBool();
-				break;
-			case 56u:
-				Level = input.ReadInt32();
-				break;
-			case 77u:
-				Duration = input.ReadFloat();
-				break;
-			case 96u:
-				ServerId = input.ReadInt32();
-				break;
-			case 104u:
+			case 8u:
 				StackCount = input.ReadInt32();
 				break;
-			case 120u:
+			case 21u:
+				Duration = input.ReadFloat();
+				break;
+			case 32u:
+				SourceStackKey = input.ReadInt64();
+				break;
+			case 40u:
+				IsIterable = input.ReadBool();
+				break;
+			case 48u:
+				Level = input.ReadInt32();
+				break;
+			case 56u:
 				ApplyType = (ApplyGEType)input.ReadEnum();
+				break;
+			case 64u:
+				ServerId = input.ReadInt32();
+				break;
+			case 72u:
+				InstigatorId = input.ReadInt64();
+				break;
+			case 80u:
+				Id = input.ReadInt64();
+				break;
+			case 104u:
+				Reason = input.ReadInt32();
 				break;
 			}
 		}

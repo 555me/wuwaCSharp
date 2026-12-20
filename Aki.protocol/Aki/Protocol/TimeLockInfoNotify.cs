@@ -15,11 +15,11 @@ public sealed class TimeLockInfoNotify : IMessage<TimeLockInfoNotify>, IMessage,
 
 	private bool isLock_;
 
-	public const int HourFieldNumber = 2;
+	public const int HourFieldNumber = 14;
 
 	private long hour_;
 
-	public const int MinuteFieldNumber = 14;
+	public const int MinuteFieldNumber = 9;
 
 	private long minute_;
 
@@ -183,15 +183,15 @@ public sealed class TimeLockInfoNotify : IMessage<TimeLockInfoNotify>, IMessage,
 			output.WriteRawTag((byte)8);
 			output.WriteBool(IsLock);
 		}
-		if (Hour != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(Hour);
-		}
 		if (Minute != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(Minute);
+		}
+		if (Hour != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(Hour);
 		}
 		if (_unknownFields != null)
 		{
@@ -267,11 +267,11 @@ public sealed class TimeLockInfoNotify : IMessage<TimeLockInfoNotify>, IMessage,
 			case 8u:
 				IsLock = input.ReadBool();
 				break;
-			case 16u:
-				Hour = input.ReadInt64();
+			case 72u:
+				Minute = input.ReadInt64();
 				break;
 			case 112u:
-				Minute = input.ReadInt64();
+				Hour = input.ReadInt64();
 				break;
 			}
 		}

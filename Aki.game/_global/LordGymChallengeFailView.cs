@@ -39,6 +39,8 @@ public class LordGymChallengeFailView : UiViewBase
 		public const int ItemText = 11;
 
 		public const int GiveUpBtnText = 12;
+
+		public const int TogTabCName = 13;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -55,19 +57,19 @@ public class LordGymChallengeFailView : UiViewBase
 
 		private void MoveNext()
 		{
-			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			LordGymChallengeFailView lordGymChallengeFailView = _003C_003E4__this;
 			try
@@ -81,6 +83,15 @@ public class LordGymChallengeFailView : UiViewBase
 					lordGymChallengeFailView.IsFromGuide = lordGymChallengeFailViewParam.IsFromGuide;
 					lordGymChallengeFailView.ReturnToWorldButtonItem = new ButtonItem();
 					lordGymChallengeFailView.ReChallengeButtonItem = new ButtonItem();
+					UUIButtonComponent? button = lordGymChallengeFailView.GetButton(8);
+					if (button != null)
+					{
+						UUIItem rootComponent = ((ULGUIBehaviour)button).GetRootComponent();
+						if (rootComponent != null)
+						{
+							rootComponent.SetUIActive(false);
+						}
+					}
 					UniTask val = UniTask.WhenAll(new UniTask[2]
 					{
 						lordGymChallengeFailView.ReturnToWorldButtonItem.CreateThenShowByActorAsync(((UActorComponent)lordGymChallengeFailView.GetItem(2)).GetOwner()),
@@ -117,6 +128,11 @@ public class LordGymChallengeFailView : UiViewBase
 				else if (lordGymChallengeFailView.Version == ELordGymVersion.Third5)
 				{
 					lordGymChallengeFailView.ReturnToWorldButtonItem.SetLocalTextNew("Text_GymReturnToLordGym3.5_Text");
+					lordGymChallengeFailView.ReChallengeButtonItem.SetLocalTextNew("Text_GymReChallenge_Text");
+				}
+				else if (lordGymChallengeFailView.Version == ELordGymVersion.Fourth)
+				{
+					lordGymChallengeFailView.ReturnToWorldButtonItem.SetLocalTextNew("Text_GymReturnToLordGym4.0_Text");
 					lordGymChallengeFailView.ReChallengeButtonItem.SetLocalTextNew("Text_GymReChallenge_Text");
 				}
 				else if (lordGymChallengeFailView.Version == ELordGymVersion.First)
@@ -188,7 +204,8 @@ public class LordGymChallengeFailView : UiViewBase
 			(9, typeof(UUIText)),
 			(10, typeof(UUITexture)),
 			(11, typeof(UUIText)),
-			(12, typeof(UUIText))
+			(12, typeof(UUIText)),
+			(13, typeof(UUIItem))
 		};
 	}
 
@@ -216,8 +233,9 @@ public class LordGymChallengeFailView : UiViewBase
 	{
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
 		if (Version == ELordGymVersion.Third)
 		{
 			UniTaskExtensions.Forget<bool>(InstanceDungeonEntranceController.Instance.EnterEntrance(3924));
@@ -225,6 +243,10 @@ public class LordGymChallengeFailView : UiViewBase
 		else if (Version == ELordGymVersion.Third5)
 		{
 			UniTaskExtensions.Forget<bool>(InstanceDungeonEntranceController.Instance.EnterEntrance(3925));
+		}
+		else if (Version == ELordGymVersion.Fourth)
+		{
+			UniTaskExtensions.Forget<bool>(InstanceDungeonEntranceController.Instance.EnterEntrance(4100));
 		}
 		else if (Version == ELordGymVersion.First && IsFromGuide)
 		{
@@ -241,8 +263,9 @@ public class LordGymChallengeFailView : UiViewBase
 	{
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
 		if (Version == ELordGymVersion.Second && !IsFromGuide)
 		{
 			UniTaskExtensions.Forget<bool>(LordGymController.Instance.LordGymBeginRequest(LordId));
@@ -252,6 +275,10 @@ public class LordGymChallengeFailView : UiViewBase
 			UniTaskExtensions.Forget<bool>(InstanceDungeonEntranceController.Instance.RestartInstanceDungeon());
 		}
 		else if (Version == ELordGymVersion.Third5)
+		{
+			UniTaskExtensions.Forget<bool>(InstanceDungeonEntranceController.Instance.RestartInstanceDungeon());
+		}
+		else if (Version == ELordGymVersion.Fourth)
 		{
 			UniTaskExtensions.Forget<bool>(InstanceDungeonEntranceController.Instance.RestartInstanceDungeon());
 		}

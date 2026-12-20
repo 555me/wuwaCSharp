@@ -173,7 +173,7 @@ public class StepSequence
 				{
 					_003Cctx_003E5__2 = new SequenceContext(abortSignal);
 					_003Caborted_003E5__3 = false;
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:开始执行", new ReadOnlySpan<(string, object)>(("步骤数", (object)stepSequence.Steps.Count)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:开始执行", new ReadOnlySpan<(string, object)>(("步骤数", (object)stepSequence.Steps.Count)));
 				}
 				try
 				{
@@ -210,7 +210,7 @@ public class StepSequence
 					}
 					catch (Exception ex)
 					{
-						Log.Instance.Error((ELogModule)81, (ELogAuthor)40, "StepSequence:步骤执行异常", new ReadOnlySpan<(string, object)>(("error", (object)(ex?.ToString() ?? ""))));
+						Log.Instance.Error((ELogModule)83, (ELogAuthor)40, "StepSequence:步骤执行异常", new ReadOnlySpan<(string, object)>(("error", (object)(ex?.ToString() ?? ""))));
 						_003Caborted_003E5__3 = true;
 						goto end_IL_005f;
 					}
@@ -218,10 +218,10 @@ public class StepSequence
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("步骤索引", _003Ci_003E5__4);
 					buffer[1] = ("是否打断", result);
-					instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:步骤race完成", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:步骤race完成", (ReadOnlySpan<(string, object)>)buffer);
 					if (result || abortSignal.Aborted)
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:步骤被中断,停止推进", new ReadOnlySpan<(string, object)>(("步骤索引", (object)_003Ci_003E5__4)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:步骤被中断,停止推进", new ReadOnlySpan<(string, object)>(("步骤索引", (object)_003Ci_003E5__4)));
 						_003Caborted_003E5__3 = true;
 					}
 					else
@@ -231,7 +231,7 @@ public class StepSequence
 							_003Ci_003E5__4++;
 							goto IL_02c8;
 						}
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:请求提前结束,停止推进", new ReadOnlySpan<(string, object)>(("步骤索引", (object)_003Ci_003E5__4)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:请求提前结束,停止推进", new ReadOnlySpan<(string, object)>(("步骤索引", (object)_003Ci_003E5__4)));
 					}
 					goto end_IL_005f;
 					IL_02c8:
@@ -240,11 +240,11 @@ public class StepSequence
 						sequenceStep = stepSequence.Steps[_003Ci_003E5__4];
 						if (!abortSignal.Aborted)
 						{
-							Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:执行步骤", new ReadOnlySpan<(string, object)>(("步骤索引", (object)_003Ci_003E5__4)));
+							Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:执行步骤", new ReadOnlySpan<(string, object)>(("步骤索引", (object)_003Ci_003E5__4)));
 							result = false;
 							goto IL_0102;
 						}
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:步前检测到打断,停止推进", new ReadOnlySpan<(string, object)>(("步骤索引", (object)_003Ci_003E5__4)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:步前检测到打断,停止推进", new ReadOnlySpan<(string, object)>(("步骤索引", (object)_003Ci_003E5__4)));
 						_003Caborted_003E5__3 = true;
 					}
 					end_IL_005f:;
@@ -255,28 +255,28 @@ public class StepSequence
 					{
 						if (_003Caborted_003E5__3)
 						{
-							Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:执行OnAbort收尾", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:执行OnAbort收尾", default(ReadOnlySpan<(string, object)>));
 							try
 							{
 								stepSequence.OnAbortHandler?.Invoke();
 							}
 							catch (Exception ex2)
 							{
-								Log.Instance.Error((ELogModule)81, (ELogAuthor)40, "StepSequence:OnAbort收尾异常", new ReadOnlySpan<(string, object)>(("error", (object)(ex2?.ToString() ?? ""))));
+								Log.Instance.Error((ELogModule)83, (ELogAuthor)40, "StepSequence:OnAbort收尾异常", new ReadOnlySpan<(string, object)>(("error", (object)(ex2?.ToString() ?? ""))));
 							}
 						}
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:执行Finally收尾", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:执行Finally收尾", default(ReadOnlySpan<(string, object)>));
 						try
 						{
 							stepSequence.FinallyHandler?.Invoke();
 						}
 						catch (Exception ex3)
 						{
-							Log.Instance.Error((ELogModule)81, (ELogAuthor)40, "StepSequence:Finally收尾异常", new ReadOnlySpan<(string, object)>(("error", (object)(ex3?.ToString() ?? ""))));
+							Log.Instance.Error((ELogModule)83, (ELogAuthor)40, "StepSequence:Finally收尾异常", new ReadOnlySpan<(string, object)>(("error", (object)(ex3?.ToString() ?? ""))));
 						}
 					}
 				}
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "StepSequence:结束", new ReadOnlySpan<(string, object)>(("是否被打断", (object)_003Caborted_003E5__3)));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "StepSequence:结束", new ReadOnlySpan<(string, object)>(("是否被打断", (object)_003Caborted_003E5__3)));
 			}
 			catch (Exception exception)
 			{

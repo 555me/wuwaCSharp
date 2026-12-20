@@ -13,17 +13,17 @@ public sealed class MoraleTreasureBoxTraceResponse : IMessage<MoraleTreasureBoxT
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int AreaPosFieldNumber = 9;
+	public const int AreaPosFieldNumber = 12;
 
 	private int areaPos_;
 
-	public const int EntityIdsFieldNumber = 14;
+	public const int EntityIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_entityIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_entityIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> entityIds_ = new RepeatedField<int>();
 
@@ -171,15 +171,15 @@ public sealed class MoraleTreasureBoxTraceResponse : IMessage<MoraleTreasureBoxT
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (AreaPos != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(AreaPos);
 		}
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class MoraleTreasureBoxTraceResponse : IMessage<MoraleTreasureBoxT
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
-				AreaPos = input.ReadInt32();
-				break;
-			case 112u:
-			case 114u:
+			case 88u:
+			case 90u:
 				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
+				break;
+			case 96u:
+				AreaPos = input.ReadInt32();
 				break;
 			}
 		}

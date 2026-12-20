@@ -461,7 +461,7 @@ public class RoleVisionTabView : UiTabViewBase
 					}
 					goto IL_00d2;
 				}
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleVisionTabView")));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleVisionTabView")));
 				goto end_IL_000e;
 				IL_012e:
 				val.GetResult();

@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct TurntableAwards : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RewardItemCache;
+	private Dictionary<int, int>? RewardItemCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -148,13 +147,7 @@ public struct TurntableAwards : IFlatbufferObject
 	{
 		if (RewardItemCache == null)
 		{
-			RewardItemCache = RewardItemIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RewardItemCache = RewardItemIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRewardItemFrozenDict()
-	{
-		EnsureRewardItemCacheIfNeeded();
-		return RewardItemCache;
 	}
 }

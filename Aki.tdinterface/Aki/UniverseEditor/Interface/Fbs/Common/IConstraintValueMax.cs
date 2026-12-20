@@ -34,11 +34,6 @@ public struct IConstraintValueMax : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IConstraintValueMax GetRootAsIConstraintValueMax(ByteBuffer _bb)
 	{
 		return GetRootAsIConstraintValueMax(_bb, default);
@@ -60,60 +55,5 @@ public struct IConstraintValueMax : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IConstraintValueMax> CreateIConstraintValueMax(FlatBufferBuilder builder, EConstraintValueType Type = EConstraintValueType.Max, float MaxValue = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMaxValue(builder, MaxValue);
-		AddType(builder, Type);
-		return EndIConstraintValueMax(builder);
-	}
-
-	public static void StartIConstraintValueMax(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EConstraintValueType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMaxValue(FlatBufferBuilder builder, float maxValue)
-	{
-		builder.AddFloat(1, maxValue, 0.0);
-	}
-
-	public static Offset<IConstraintValueMax> EndIConstraintValueMax(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IConstraintValueMax>(builder.EndTable());
-	}
-
-	public IConstraintValueMaxT UnPack()
-	{
-		IConstraintValueMaxT constraintValueMaxT = new IConstraintValueMaxT();
-		UnPackTo(constraintValueMaxT);
-		return constraintValueMaxT;
-	}
-
-	public void UnPackTo(IConstraintValueMaxT _o)
-	{
-		_o.Type = Type;
-		_o.MaxValue = MaxValue;
-	}
-
-	public static Offset<IConstraintValueMax> Pack(FlatBufferBuilder builder, IConstraintValueMaxT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIConstraintValueMax(builder, _o.Type, _o.MaxValue);
 	}
 }

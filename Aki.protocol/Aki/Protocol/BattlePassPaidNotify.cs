@@ -11,7 +11,7 @@ public sealed class BattlePassPaidNotify : IMessage<BattlePassPaidNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PayStatusFieldNumber = 1;
+	public const int PayStatusFieldNumber = 8;
 
 	private BattlePassPayStatus payStatus_;
 
@@ -126,7 +126,7 @@ public sealed class BattlePassPaidNotify : IMessage<BattlePassPaidNotify>, IMess
 	{
 		if (PayStatus != BattlePassPayStatus.NoPaid)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)PayStatus);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BattlePassPaidNotify : IMessage<BattlePassPaidNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

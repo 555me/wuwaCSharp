@@ -262,7 +262,7 @@ public class CoopActivityData : ActivityBaseData
 	{
 		if (!CoopRoleDataDict.ContainsKey(roleId))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取Coop角色数据失败，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取Coop角色数据失败，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		CoopRoleDataDict.TryGetValue(roleId, out CoopRoleData value);
@@ -274,7 +274,7 @@ public class CoopActivityData : ActivityBaseData
 		int num = new List<int>(CoopRoleDataDict.Keys).IndexOf(roleId);
 		if (num == -1)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取Coop角色索引失败，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取Coop角色索引失败，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
 		}
 		return num;
 	}
@@ -283,7 +283,7 @@ public class CoopActivityData : ActivityBaseData
 	{
 		if (index < 0 || index >= CoopRoleDataList.Count)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取Coop角色Id失败，index: {index}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取Coop角色Id失败，index: {index}", default(ReadOnlySpan<(string, object)>));
 			return -1;
 		}
 		return CoopRoleDataList[index].RoleId;
@@ -295,7 +295,7 @@ public class CoopActivityData : ActivityBaseData
 		{
 			return value.GetCoopLevelDataList();
 		}
-		Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取角色Coop等级数据列表失败，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取角色Coop等级数据列表失败，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
@@ -308,7 +308,7 @@ public class CoopActivityData : ActivityBaseData
 	{
 		if (!CoopLevelDataDict.ContainsKey(levelId))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取Coop等级数据失败，levelId: {levelId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取Coop等级数据失败，levelId: {levelId}", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		CoopLevelDataDict.TryGetValue(levelId, out CoopLevelData value);
@@ -321,7 +321,7 @@ public class CoopActivityData : ActivityBaseData
 		{
 			return value.CurRoleLevel;
 		}
-		Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取角色Coop等级失败，roleId: {roleId}，返回0", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取角色Coop等级失败，roleId: {roleId}，返回0", default(ReadOnlySpan<(string, object)>));
 		return 0;
 	}
 
@@ -338,7 +338,7 @@ public class CoopActivityData : ActivityBaseData
 		IReadOnlyList<CoopRoleLevel> coopConfigAllLevel = CoopConfig.Instance.GetCoopConfigAllLevel(Id, roleId);
 		if (value == null || coopConfigAllLevel == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取角色Coop等级Id失败，roleData or allLevelConfig is null，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取角色Coop等级Id失败，roleData or allLevelConfig is null，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		Nullable val = null;
@@ -372,7 +372,7 @@ public class CoopActivityData : ActivityBaseData
 		IReadOnlyList<CoopRoleLevel> coopConfigAllLevel = CoopConfig.Instance.GetCoopConfigAllLevel(Id, roleId);
 		if (value == null || coopConfigAllLevel == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)44, $"[Coop] 获取角色Coop等级Id失败，roleData or allLevelConfig is null，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, $"[Coop] 获取角色Coop等级Id失败，roleData or allLevelConfig is null，roleId: {roleId}", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		Nullable val = null;

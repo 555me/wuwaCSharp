@@ -17,9 +17,9 @@ public sealed class GetFormationDataResponse : IMessage<GetFormationDataResponse
 
 	private ErrorCode errorCode_;
 
-	public const int FormationsFieldNumber = 8;
+	public const int FormationsFieldNumber = 12;
 
-	private static readonly FieldCodec<FightFormation> _repeated_formations_codec = FieldCodec.ForMessage<FightFormation>(66u, FightFormation.Parser);
+	private static readonly FieldCodec<FightFormation> _repeated_formations_codec = FieldCodec.ForMessage<FightFormation>(98u, FightFormation.Parser);
 
 	private readonly RepeatedField<FightFormation> formations_ = new RepeatedField<FightFormation>();
 
@@ -208,7 +208,7 @@ public sealed class GetFormationDataResponse : IMessage<GetFormationDataResponse
 			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 66u:
+			case 98u:
 				formations_.AddEntriesFrom(ref input, _repeated_formations_codec);
 				break;
 			}

@@ -63,7 +63,7 @@ public class ActivityScratchTicketController : ActivityControllerBase
 					}
 					goto IL_00ae;
 				}
-				Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "scratchTicketData为空，无法打开", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "scratchTicketData为空，无法打开", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_0007;
 				IL_00ae:
@@ -143,7 +143,7 @@ public class ActivityScratchTicketController : ActivityControllerBase
 				{
 					ScratchCardActivityInfoRequest val2 = ScratchCardActivityInfoRequest.Create();
 					val2.ActivityId = _003CscratchTicketData_003E5__2.Id;
-					val = Net.Instance.CallAsync((ERequestMessageId)27153, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)15282, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -163,7 +163,7 @@ public class ActivityScratchTicketController : ActivityControllerBase
 				}
 				else if ((int)val3.Error != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, 15806);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, 26632);
 					result = false;
 				}
 				else if (val3.Info == null)
@@ -253,12 +253,12 @@ public class ActivityScratchTicketController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16808, (Action<IMessage, CallbackStatus>)OnScratchCardCountInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)28148, (Action<IMessage, CallbackStatus>)OnScratchCardCountInfoNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16808);
+		Net.Instance.UnRegister((ENotifyMessageId)28148);
 	}
 
 	protected override void OnAddEvents()
@@ -284,7 +284,7 @@ public class ActivityScratchTicketController : ActivityControllerBase
 		ScratchCardRewardRequest val = ScratchCardRewardRequest.Create();
 		val.RoundId = roundId;
 		val.Index = index;
-		Net.Instance.Call((ERequestMessageId)23653, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29821, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -295,7 +295,7 @@ public class ActivityScratchTicketController : ActivityControllerBase
 			{
 				if ((int)val2.Error != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 15806);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 26632);
 				}
 				else
 				{

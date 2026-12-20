@@ -23,5 +23,10 @@ public enum EBattleUiVisibleReason
 	DriveMotorcycle,
 	SlideControl,
 	SwordRiderInteract,
+	RideFlyingCar,
+	RoleTeaching,
+	MechEscortFly,
+	DriveMecha,
+	ComboTimelineReplay,
 	MaxCount
 }

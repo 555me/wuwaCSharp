@@ -88,7 +88,7 @@ public class MowingTowerController : ActivityControllerBase
 					}
 				}
 				_003C_003E7__wrap1 = default;
-				Log.Instance.Info((ELogModule)199, (ELogAuthor)5, "找不到MowingTower活动", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)202, (ELogAuthor)5, "找不到MowingTower活动", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				end_IL_0007:;
 			}
@@ -258,16 +258,16 @@ public class MowingTowerController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17664, (Action<IMessage, CallbackStatus>)OnChallengeEndNotify);
-		Net.Instance.Register((ENotifyMessageId)16031, (Action<IMessage, CallbackStatus>)OnMowingTowerLevelInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)28712, (Action<IMessage, CallbackStatus>)OnMowTowerFirstScoreNotify);
+		Net.Instance.Register((ENotifyMessageId)22015, (Action<IMessage, CallbackStatus>)OnChallengeEndNotify);
+		Net.Instance.Register((ENotifyMessageId)17708, (Action<IMessage, CallbackStatus>)OnMowingTowerLevelInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)24258, (Action<IMessage, CallbackStatus>)OnMowTowerFirstScoreNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17664);
-		Net.Instance.UnRegister((ENotifyMessageId)16031);
-		Net.Instance.UnRegister((ENotifyMessageId)28712);
+		Net.Instance.UnRegister((ENotifyMessageId)22015);
+		Net.Instance.UnRegister((ENotifyMessageId)17708);
+		Net.Instance.UnRegister((ENotifyMessageId)24258);
 	}
 
 	protected override void OnAddEvents()
@@ -457,7 +457,7 @@ public class MowingTowerController : ActivityControllerBase
 
 	public void RequestStartMowingTower(int id, int instanceDungeonId, int configId, BuffSelection[] buff, int[] firstPartRole, int[] lowPartRole)
 	{
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
 		if (LastRequestMowingTowerTime != 0f && Time.Instance.Now - (double)LastRequestMowingTowerTime <= 1000.0)
 		{
 			return;
@@ -492,7 +492,7 @@ public class MowingTowerController : ActivityControllerBase
 	public void RequestSettlement()
 	{
 		MowTowerSettlementRequest val = MowTowerSettlementRequest.Create();
-		Net.Instance.Call((ERequestMessageId)26061, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19060, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -501,7 +501,7 @@ public class MowingTowerController : ActivityControllerBase
 			MowTowerSettlementResponse val2 = (MowTowerSettlementResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27490);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26850);
 			}
 		}), 0);
 	}
@@ -521,7 +521,7 @@ public class MowingTowerController : ActivityControllerBase
 	{
 		MowTowerLevelsRewardRequest val = MowTowerLevelsRewardRequest.Create();
 		val.RewardId = configId;
-		Net.Instance.Call((ERequestMessageId)16582, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23644, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -530,7 +530,7 @@ public class MowingTowerController : ActivityControllerBase
 			MowTowerLevelsRewardResponse val2 = (MowTowerLevelsRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17233);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18299);
 			}
 			if (ActivityModel.Instance.GetActivityById(activityId) is MowingTowerData mowingTowerData)
 			{

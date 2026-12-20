@@ -17,7 +17,8 @@ public class SequenceQteManager
 	private enum EQtePendingEventType
 	{
 		Start,
-		AnimEnd
+		AnimEnd,
+		SectionEnd
 	}
 
 	private interface ISequenceQteStartData
@@ -39,6 +40,8 @@ public class SequenceQteManager
 		QteSpineInfoProxy? SpineInfo { get; set; }
 
 		bool IsUpdateWithProgress { get; set; }
+
+		bool NeedPauseSequence { get; set; }
 
 		List<MovieSceneSubQteParamsProxy>? SubQteParams { get; set; }
 	}
@@ -63,6 +66,8 @@ public class SequenceQteManager
 
 		public required bool IsUpdateWithProgress { get; set; }
 
+		public required bool NeedPauseSequence { get; set; }
+
 		public List<MovieSceneSubQteParamsProxy>? SubQteParams { get; set; }
 	}
 
@@ -84,6 +89,18 @@ public class SequenceQteManager
 	}
 
 	private class PendingQteAnimEndEvent : IPendingQteAnimEndEvent, TPendingQteEvent
+	{
+		public required EQtePendingEventType Type { get; set; }
+
+		public required int QteId { get; set; }
+	}
+
+	private interface IPendingQteSectionEndEvent : TPendingQteEvent
+	{
+		int QteId { get; set; }
+	}
+
+	private class PendingQteSectionEndEvent : IPendingQteSectionEndEvent, TPendingQteEvent
 	{
 		public required EQtePendingEventType Type { get; set; }
 
@@ -170,6 +187,15 @@ public class SequenceQteManager
 		});
 	}
 
+	public void EnqueueQteSectionEnd(int qteId)
+	{
+		PendingQteEventQueue.Push((TPendingQteEvent)new PendingQteSectionEndEvent
+		{
+			Type = EQtePendingEventType.SectionEnd,
+			QteId = qteId
+		});
+	}
+
 	public void EnqueueQteRelease(int qteId)
 	{
 		PendingReleaseQteIds.Add(qteId);
@@ -214,6 +240,7 @@ public class SequenceQteManager
 			AttachActor = param.AttachActor,
 			SpineInfo = QteSpineInfoProxy.CreateQteSpineInfo(param.SpineInfo),
 			IsUpdateWithProgress = param.IsUpdateWithProgress,
+			NeedPauseSequence = param.NeedPauseSequence,
 			SubQteParams = CreateSubQteParams(param.SubQteParams)
 		};
 	}
@@ -243,7 +270,7 @@ public class SequenceQteManager
 			}
 			CurrentSequenceQte.Clear();
 		}
-		ISequenceCommonQteHandle sequenceCommonQteHandle = CreateQte(data.QteId, data.SubtitleId, data.IsProgress, data.IsGroupQte, data.StartFrame, data.EndFrame, data.AttachActor, data.SpineInfo, data.SubQteParams, data.IsUpdateWithProgress);
+		ISequenceCommonQteHandle sequenceCommonQteHandle = CreateQte(data.QteId, data.SubtitleId, data.IsProgress, data.IsGroupQte, data.StartFrame, data.EndFrame, data.AttachActor, data.SpineInfo, data.SubQteParams, data.IsUpdateWithProgress, data.NeedPauseSequence);
 		if (sequenceCommonQteHandle == null)
 		{
 			UMovieSceneQteManager? qteManager = QteManager;
@@ -251,13 +278,13 @@ public class SequenceQteManager
 			{
 				qteManager.FinishQte(data.QteId);
 			}
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "[FlowSequence][PlotQte] Sequence Qte 失败", new ReadOnlySpan<(string, object)>(("QteId", (object)data.QteId)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "[FlowSequence][PlotQte] Sequence Qte 失败", new ReadOnlySpan<(string, object)>(("QteId", (object)data.QteId)));
 			return;
 		}
 		sequenceCommonQteHandle.SetEventSpineComponents(GetEventSpineComponents());
 		CurrentSequenceQte[data.QteId] = sequenceCommonQteHandle;
 		sequenceCommonQteHandle.OnBegin();
-		if (SequenceModel.Instance.IsPlaying)
+		if (SequenceModel.Instance.IsPlaying && sequenceCommonQteHandle.NeedPauseSequence)
 		{
 			if (sequenceCommonQteHandle.IsProgressQte)
 			{
@@ -345,37 +372,73 @@ public class SequenceQteManager
 
 	private void HandleFinishSequenceQte(int qteId)
 	{
-		if (!CurrentSequenceQte.TryGetValue(qteId, out ISequenceCommonQteHandle value))
+		if (CurrentSequenceQte.TryGetValue(qteId, out ISequenceCommonQteHandle value))
+		{
+			if (!value.IsProgressQte || !value.NeedPauseSequence)
+			{
+				FinishSequenceAnim(qteId);
+			}
+			ResumeSequenceAfterQte(value);
+			value.OnFinish();
+			FlowController.Instance.EnableSkip(enable: true);
+			PlotController.Instance.PlotViewManager.EnableInteractPlot(enable: true, true, "SequenceQte");
+			CurrentSequenceQte.Remove(qteId);
+		}
+	}
+
+	private void HandleQteSectionEnd(int qteId)
+	{
+		if (CurrentSequenceQte.TryGetValue(qteId, out ISequenceCommonQteHandle value))
+		{
+			value.ForceStopSequenceQte();
+			ResumeSequenceAfterQte(value);
+			FlowController.Instance.EnableSkip(enable: true);
+			PlotController.Instance.PlotViewManager.EnableInteractPlot(enable: true, true, "SequenceQte");
+			CurrentSequenceQte.Remove(qteId);
+		}
+	}
+
+	public bool TryForcePlaySequence(int qteId)
+	{
+		if (!CurrentSequenceQte.TryGetValue(qteId, out ISequenceCommonQteHandle value) || !value.NeedPauseSequence || SequenceModel.Instance.State != ESequenceState.Playing)
+		{
+			return false;
+		}
+		ALevelSequenceActor? curLevelSeqActor = SequenceModel.Instance.CurLevelSeqActor;
+		if (!ObjectUtils.IsValid((UObject)(object)((curLevelSeqActor != null) ? curLevelSeqActor.SequencePlayer : null)))
+		{
+			return false;
+		}
+		ResetPlayRate();
+		ResumeSequenceAfterQte(value);
+		return true;
+	}
+
+	private void ResumeSequenceAfterQte(ISequenceCommonQteHandle handle)
+	{
+		if (!SequenceModel.Instance.IsPlaying || !handle.NeedPauseSequence)
 		{
 			return;
 		}
-		if (SequenceModel.Instance.IsPlaying)
+		if (handle.IsProgressQte)
 		{
-			if (value.IsProgressQte)
+			ALevelSequenceActor? curLevelSeqActor = SequenceModel.Instance.CurLevelSeqActor;
+			ULevelSequencePlayer obj = ((curLevelSeqActor != null) ? curLevelSeqActor.SequencePlayer : null);
+			if (obj != null)
 			{
-				ALevelSequenceActor? curLevelSeqActor = SequenceModel.Instance.CurLevelSeqActor;
-				ULevelSequencePlayer obj = ((curLevelSeqActor != null) ? curLevelSeqActor.SequencePlayer : null);
-				if (obj != null)
-				{
-					((UMovieSceneSequencePlayer)obj).CleanPauseOnFrame();
-				}
-				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Animation.ForbiddenEvaluateTwice 0", (APlayerController)null);
-				if (obj != null)
-				{
-					((UMovieSceneSequencePlayer)obj).Play();
-				}
-				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Animation.ForbiddenEvaluateTwice 1", (APlayerController)null);
+				((UMovieSceneSequencePlayer)obj).CleanPauseOnFrame();
 			}
-			else
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Animation.ForbiddenEvaluateTwice 0", (APlayerController)null);
+			if (obj != null)
 			{
-				FinishSequenceAnim(qteId);
-				SequenceController.Instance.ResumeSequence("QTE");
+				((UMovieSceneSequencePlayer)obj).Play();
 			}
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Animation.ForbiddenEvaluateTwice 1", (APlayerController)null);
 		}
-		value.OnFinish();
-		FlowController.Instance.EnableSkip(enable: true);
-		PlotController.Instance.PlotViewManager.EnableInteractPlot(enable: true, true, "SequenceQte");
-		CurrentSequenceQte.Remove(qteId);
+		else
+		{
+			SequenceController.Instance.ResumeSequence("QTE");
+		}
 	}
 
 	private void OnTick(float delta)
@@ -418,7 +481,7 @@ public class SequenceQteManager
 		}
 		foreach (int pendingReleaseQteId in PendingReleaseQteIds)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowSequence][PlotQte] 尝试释放未接管的原生Qte", new ReadOnlySpan<(string, object)>(("QteId", (object)pendingReleaseQteId)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowSequence][PlotQte] 尝试释放未接管的原生Qte", new ReadOnlySpan<(string, object)>(("QteId", (object)pendingReleaseQteId)));
 			qteManager.FinishQte(pendingReleaseQteId);
 		}
 		PendingReleaseQteIds.Clear();
@@ -433,13 +496,17 @@ public class SequenceQteManager
 			TPendingQteEvent tPendingQteEvent = PendingQteEventQueue.Pop();
 			if (tPendingQteEvent != null)
 			{
-				if (tPendingQteEvent.Type == EQtePendingEventType.Start)
+				switch (tPendingQteEvent.Type)
 				{
+				case EQtePendingEventType.Start:
 					StartSequenceQte(((IPendingQteStartEvent)tPendingQteEvent).Data);
-				}
-				else
-				{
+					break;
+				case EQtePendingEventType.AnimEnd:
 					OnSequenceAnimFinished(((IPendingQteAnimEndEvent)tPendingQteEvent).QteId);
+					break;
+				case EQtePendingEventType.SectionEnd:
+					HandleQteSectionEnd(((IPendingQteSectionEndEvent)tPendingQteEvent).QteId);
+					break;
 				}
 			}
 		}
@@ -447,17 +514,17 @@ public class SequenceQteManager
 
 	public void ForwardSequenceAnim(int id, float progress, FFrameTime? toFrame)
 	{
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Expected Obj, but got Unknown
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Expected Obj, but got Unknown
 		UMovieSceneQteManager? qteManager = QteManager;
 		if (qteManager != null)
 		{
 			qteManager.UpdateQte(id, true, progress);
 		}
-		if (PlayDirection == EDirection.Forward)
+		if (!CurrentSequenceQte.TryGetValue(id, out ISequenceCommonQteHandle value) || !value.NeedPauseSequence || PlayDirection == EDirection.Forward)
 		{
 			return;
 		}
@@ -481,12 +548,12 @@ public class SequenceQteManager
 
 	public void BackwardSequenceAnim(int id, float progress, FFrameTime? toFrame)
 	{
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Expected Obj, but got Unknown
-		if (!CurrentSequenceQte.TryGetValue(id, out ISequenceCommonQteHandle _))
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Expected Obj, but got Unknown
+		if (!CurrentSequenceQte.TryGetValue(id, out ISequenceCommonQteHandle value))
 		{
 			return;
 		}
@@ -495,7 +562,7 @@ public class SequenceQteManager
 		{
 			qteManager.UpdateQte(id, false, progress);
 		}
-		if (PlayDirection == EDirection.Backward)
+		if (!value.NeedPauseSequence || PlayDirection == EDirection.Backward)
 		{
 			return;
 		}
@@ -534,6 +601,18 @@ public class SequenceQteManager
 		}
 	}
 
+	public void QteTriggerInput(int id)
+	{
+		if (CurrentSequenceQte.ContainsKey(id))
+		{
+			UMovieSceneQteManager? qteManager = QteManager;
+			if (qteManager != null)
+			{
+				qteManager.QteTriggerInput(id);
+			}
+		}
+	}
+
 	public void SetPlayRate(float playRate)
 	{
 		if (!SequenceModel.Instance.IsPlaying)
@@ -568,7 +647,7 @@ public class SequenceQteManager
 		}
 	}
 
-	public ISequenceCommonQteHandle? CreateQte(int qteId, int subtitleId, bool isProgress, bool isGroup, FFrameTime? startFrame, FFrameTime? endFrame, AActor? attachActor, QteSpineInfoProxy? spineInfo, List<MovieSceneSubQteParamsProxy>? subQteParams, bool? isUpdateWithProgress)
+	public ISequenceCommonQteHandle? CreateQte(int qteId, int subtitleId, bool isProgress, bool isGroup, FFrameTime? startFrame, FFrameTime? endFrame, AActor? attachActor, QteSpineInfoProxy? spineInfo, List<MovieSceneSubQteParamsProxy>? subQteParams, bool? isUpdateWithProgress, bool needPauseSequence)
 	{
 		CommonQteContextBase commonQteContextBase = ((!isGroup) ? CommonQteController.Instance.StartQte(qteId, null, null, EQteSource.Plot, new QteExtraParams
 		{
@@ -596,7 +675,14 @@ public class SequenceQteManager
 		}
 		else if (commonQteContextBase.Type != ECommonQteContextType.QteGroup)
 		{
-			sequenceCommonQteHandle = ((commonQteContextBase.Type != ECommonQteContextType.SingleButtonDrag) ? ((ISequenceCommonQteHandle)new SequenceQteHandleBase<CommonQteContextBase>(this, commonQteContextBase)) : ((ISequenceCommonQteHandle)new SequenceQteDrag(this, (CommonQteDragContext)commonQteContextBase)));
+			if (commonQteContextBase.Type == ECommonQteContextType.SingleButtonDrag)
+			{
+				sequenceCommonQteHandle = new SequenceQteDrag(this, (CommonQteDragContext)commonQteContextBase);
+			}
+			else
+			{
+				sequenceCommonQteHandle = ((commonQteContextBase.Type != ECommonQteContextType.SingleButtonContinuousInput) ? ((ISequenceCommonQteHandle)new SequenceQteHandleBase<CommonQteContextBase>(this, commonQteContextBase)) : ((ISequenceCommonQteHandle)new SequenceQteContinuousInput(this, (CommonQteContinuousInputContext)commonQteContextBase)));
+			}
 		}
 		else
 		{
@@ -609,6 +695,7 @@ public class SequenceQteManager
 		sequenceCommonQteHandle.SequenceQteEndRange = endFrame;
 		sequenceCommonQteHandle.SpineInfo = spineInfo;
 		sequenceCommonQteHandle.IsUpdateWithProgress = isUpdateWithProgress == true;
+		sequenceCommonQteHandle.NeedPauseSequence = needPauseSequence;
 		return sequenceCommonQteHandle;
 	}
 

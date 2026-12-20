@@ -82,7 +82,7 @@ public class RoguelikeSpecialDetailView(UiViewInfo viewInfo) : UiViewBase(viewIn
 	{
 		if (!(OpenParam is object[] array))
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)59, "RoguelikeSpecialDetailView无效输入", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)59, "RoguelikeSpecialDetailView无效输入", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GainEntryData = array[0] as RogueGainEntry;

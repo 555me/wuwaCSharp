@@ -340,7 +340,7 @@ public class DreamLinkDungeonView(UiViewInfo info) : UiTickViewBase(info)
 					}
 					goto IL_025e;
 				}
-				Log.Instance.Error((ELogModule)249, (ELogAuthor)35, "DreamLinkDungeonView.OnBeforeStartAsync data is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)252, (ELogAuthor)35, "DreamLinkDungeonView.OnBeforeStartAsync data is null", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_025e:
 				val.GetResult();

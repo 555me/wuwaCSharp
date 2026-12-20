@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UISelectableComponent")]
-[UnrealStructLayout(1032, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1032)]
+[UnrealStructLayout(1040, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1040)]
 public class UUISelectableComponent : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UISelectableComponent";
@@ -104,6 +104,10 @@ public class UUISelectableComponent : ULGUIBehaviour, IUnrealUObject, IUnrealObj
 	internal static int __PropertyOffset_UnFocusListenerDelegate;
 
 	private FLGUIUnFocusListenerDelegate? _UnFocusListenerDelegate;
+
+	internal static int __PropertyOffset_bEnterExitIndependentOfChildren;
+
+	internal static int __PropertyOffset_bSheildStateChangeExpression;
 
 	public unsafe TWeakObjectPtr<AUIBaseActor> TransitionActor
 	{
@@ -586,6 +590,30 @@ public class UUISelectableComponent : ULGUIBehaviour, IUnrealUObject, IUnrealObj
 		set
 		{
 			FScriptDelegate.NativeCopy(NativePtr + __PropertyOffset_UnFocusListenerDelegate, value?.NativePtr ?? 0);
+		}
+	}
+
+	public unsafe bool bEnterExitIndependentOfChildren
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bEnterExitIndependentOfChildren);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bEnterExitIndependentOfChildren) = value;
+		}
+	}
+
+	public unsafe bool bSheildStateChangeExpression
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bSheildStateChangeExpression);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bSheildStateChangeExpression) = value;
 		}
 	}
 

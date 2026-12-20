@@ -163,7 +163,7 @@ public class PayShopRecommendView : UiTabViewBase, IUiTabViewRefresh
 	{
 		TabGroup = new TabComponent<PayShopRecommendSwitchItem>(((ULGUIBehaviour)GetHorizontalLayout(0)).GetRootComponent(), TabItemProxyCreate, ToggleCallBack, GetItem(1));
 		TabViewComponent = new TabViewComponent<int>(GetItem(3), EKeyMode.Index);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	protected override void OnTickUiTabViewBase(float deltaTime)
@@ -264,12 +264,16 @@ public class PayShopRecommendView : UiTabViewBase, IUiTabViewRefresh
 			{
 				recommendData.TabViewName = PayShopDefine.RecommendTabView[PayShopDefine.ERecommendTabType.MotorSkin];
 			}
+			else if (payShopRecommendData.RecommendType == 5)
+			{
+				recommendData.TabViewName = PayShopDefine.RecommendTabView[PayShopDefine.ERecommendTabType.MechaSkin];
+			}
 			recommendData.TabName = payShopRecommendData.TabName;
 			recommendData.TabImage = payShopRecommendData.TabImage;
 			recommendData.Param = payShopRecommendData.RecommendId;
 			recommendData.Id = payShopRecommendData.Id;
 			recommendData.Sort = payShopRecommendData.Sort;
-			int boughtParam = ((payShopRecommendData.RecommendType == 4 || payShopRecommendData.RecommendType == 2) ? payShopRecommendData.RecommendId : (-1));
+			int boughtParam = ((payShopRecommendData.RecommendType == 4 || payShopRecommendData.RecommendType == 2 || payShopRecommendData.RecommendType == 5) ? payShopRecommendData.RecommendId : (-1));
 			recommendData.HasBought = PayShopModel.Instance.CheckRecommendHasBought(payShopRecommendData.RecommendType, boughtParam);
 			TabRecommendData.Add(recommendData);
 		}
@@ -291,7 +295,7 @@ public class PayShopRecommendView : UiTabViewBase, IUiTabViewRefresh
 
 	protected override void OnAfterShow()
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 界面AfterShow", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 界面AfterShow", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	[AsyncStateMachine(typeof(_003CUpdateTabs_003Ed__19))]

@@ -34,11 +34,6 @@ public struct ISlashTowerPrefabConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISlashTowerPrefabConfig GetRootAsISlashTowerPrefabConfig(ByteBuffer _bb)
 	{
 		return GetRootAsISlashTowerPrefabConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct ISlashTowerPrefabConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISlashTowerPrefabConfig> CreateISlashTowerPrefabConfig(FlatBufferBuilder builder, ECreatePrefabType Type = ECreatePrefabType.PrefabId, int Index = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddIndex(builder, Index);
-		AddType(builder, Type);
-		return EndISlashTowerPrefabConfig(builder);
-	}
-
-	public static void StartISlashTowerPrefabConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECreatePrefabType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddIndex(FlatBufferBuilder builder, int index)
-	{
-		builder.AddInt(1, index, 0);
-	}
-
-	public static Offset<ISlashTowerPrefabConfig> EndISlashTowerPrefabConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISlashTowerPrefabConfig>(builder.EndTable());
-	}
-
-	public ISlashTowerPrefabConfigT UnPack()
-	{
-		ISlashTowerPrefabConfigT slashTowerPrefabConfigT = new ISlashTowerPrefabConfigT();
-		UnPackTo(slashTowerPrefabConfigT);
-		return slashTowerPrefabConfigT;
-	}
-
-	public void UnPackTo(ISlashTowerPrefabConfigT _o)
-	{
-		_o.Type = Type;
-		_o.Index = Index;
-	}
-
-	public static Offset<ISlashTowerPrefabConfig> Pack(FlatBufferBuilder builder, ISlashTowerPrefabConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISlashTowerPrefabConfig(builder, _o.Type, _o.Index);
 	}
 }

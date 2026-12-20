@@ -1374,15 +1374,13 @@ public class BP_Portal_C : AActor, IUnrealUObject, IUnrealObject
 	public unsafe virtual void SetCaptureShowFlags(bool IsCapture1, TMap<string, bool>? ShowFlags)
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
 		__SetCaptureShowFlags_FunctionParams* ptr = (__SetCaptureShowFlags_FunctionParams*)(((long)stackalloc byte[543] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__SetCaptureShowFlags_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->IsCapture1 = IsCapture1;
 		if (ShowFlags != null)
 		{
-			((UnrealProxyObject)ShowFlags).CopyTo((nint)(&ptr->ShowFlags), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)ShowFlags).CopyTo((nint)(&ptr->ShowFlags));
 		}
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __SetCaptureShowFlags_NativeFunctionPtr, (void*)ptr);
 		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(__SetCaptureShowFlags_NativeFunctionPtr), (void*)ptr, 1);

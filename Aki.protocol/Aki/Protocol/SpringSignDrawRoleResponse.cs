@@ -11,11 +11,11 @@ public sealed class SpringSignDrawRoleResponse : IMessage<SpringSignDrawRoleResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int DrawIdFieldNumber = 7;
+	public const int DrawIdFieldNumber = 4;
 
 	private int drawId_;
 
@@ -153,12 +153,12 @@ public sealed class SpringSignDrawRoleResponse : IMessage<SpringSignDrawRoleResp
 	{
 		if (DrawId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(DrawId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SpringSignDrawRoleResponse : IMessage<SpringSignDrawRoleResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 32u:
 				DrawId = input.ReadInt32();
 				break;
-			case 104u:
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -13,17 +13,17 @@ public sealed class PayInfoResponse : IMessage<PayInfoResponse>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 12;
+	public const int InfosFieldNumber = 11;
 
-	private static readonly FieldCodec<PayItemInfo> _repeated_infos_codec = FieldCodec.ForMessage<PayItemInfo>(98u, PayItemInfo.Parser);
+	private static readonly FieldCodec<PayItemInfo> _repeated_infos_codec = FieldCodec.ForMessage<PayItemInfo>(90u, PayItemInfo.Parser);
 
 	private readonly RepeatedField<PayItemInfo> infos_ = new RepeatedField<PayItemInfo>();
 
-	public const int VersionFieldNumber = 2;
+	public const int VersionFieldNumber = 7;
 
 	private string version_ = "";
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
@@ -169,17 +169,17 @@ public sealed class PayInfoResponse : IMessage<PayInfoResponse>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (Version.Length != 0)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)58);
 			output.WriteString(Version);
 		}
 		infos_.WriteTo(ref output, _repeated_infos_codec);
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class PayInfoResponse : IMessage<PayInfoResponse>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 58u:
 				Version = input.ReadString();
 				break;
-			case 98u:
+			case 90u:
 				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
-				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -21,11 +21,6 @@ public struct ISurvivorsRougeConditionStepChooseWeapon : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISurvivorsRougeConditionStepChooseWeapon GetRootAsISurvivorsRougeConditionStepChooseWeapon(ByteBuffer _bb)
 	{
 		return GetRootAsISurvivorsRougeConditionStepChooseWeapon(_bb, default);
@@ -47,53 +42,5 @@ public struct ISurvivorsRougeConditionStepChooseWeapon : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISurvivorsRougeConditionStepChooseWeapon> CreateISurvivorsRougeConditionStepChooseWeapon(FlatBufferBuilder builder, ESurvivorsRougeConditionStep Type = ESurvivorsRougeConditionStep.Prepare)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISurvivorsRougeConditionStepChooseWeapon(builder);
-	}
-
-	public static void StartISurvivorsRougeConditionStepChooseWeapon(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESurvivorsRougeConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISurvivorsRougeConditionStepChooseWeapon> EndISurvivorsRougeConditionStepChooseWeapon(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISurvivorsRougeConditionStepChooseWeapon>(builder.EndTable());
-	}
-
-	public ISurvivorsRougeConditionStepChooseWeaponT UnPack()
-	{
-		ISurvivorsRougeConditionStepChooseWeaponT survivorsRougeConditionStepChooseWeaponT = new ISurvivorsRougeConditionStepChooseWeaponT();
-		UnPackTo(survivorsRougeConditionStepChooseWeaponT);
-		return survivorsRougeConditionStepChooseWeaponT;
-	}
-
-	public void UnPackTo(ISurvivorsRougeConditionStepChooseWeaponT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISurvivorsRougeConditionStepChooseWeapon> Pack(FlatBufferBuilder builder, ISurvivorsRougeConditionStepChooseWeaponT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISurvivorsRougeConditionStepChooseWeapon(builder, _o.Type);
 	}
 }

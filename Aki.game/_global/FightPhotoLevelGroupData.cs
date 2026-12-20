@@ -133,7 +133,7 @@ public class FightPhotoLevelGroupData
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("levelGroupId", Config.Id);
 				buffer[1] = ("roleId", num);
-				instance.Error((ELogModule)291, (ELogAuthor)72, "关卡组拍照目标不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)294, (ELogAuthor)72, "关卡组拍照目标不存在", (ReadOnlySpan<(string, object)>)buffer);
 				return string.Empty;
 			}
 			RoleInfo value = roleConfig.Value;

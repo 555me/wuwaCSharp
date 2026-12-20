@@ -13,9 +13,9 @@ public sealed class RiskHarvestBuffUnlockNotify : IMessage<RiskHarvestBuffUnlock
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockBuffGroupFieldNumber = 8;
+	public const int UnlockBuffGroupFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_unlockBuffGroup_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_unlockBuffGroup_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> unlockBuffGroup_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RiskHarvestBuffUnlockNotify : IMessage<RiskHarvestBuffUnlock
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64 && num != 66)
+			if (num != 16 && num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

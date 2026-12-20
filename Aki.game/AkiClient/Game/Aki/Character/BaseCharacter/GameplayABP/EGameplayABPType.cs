@@ -17,5 +17,6 @@ public enum EGameplayABPType : byte
 	Selfie,
 	Totter,
 	Ecology,
+	BudClimbing,
 	EGameplayABPType_MAX
 }

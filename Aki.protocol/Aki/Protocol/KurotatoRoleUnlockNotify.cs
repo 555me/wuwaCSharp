@@ -13,9 +13,9 @@ public sealed class KurotatoRoleUnlockNotify : IMessage<KurotatoRoleUnlockNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int KurotatoRoleInfosFieldNumber = 2;
+	public const int KurotatoRoleInfosFieldNumber = 13;
 
-	private static readonly FieldCodec<KurotatoRoleInfo> _repeated_kurotatoRoleInfos_codec = FieldCodec.ForMessage<KurotatoRoleInfo>(18u, KurotatoRoleInfo.Parser);
+	private static readonly FieldCodec<KurotatoRoleInfo> _repeated_kurotatoRoleInfos_codec = FieldCodec.ForMessage<KurotatoRoleInfo>(106u, KurotatoRoleInfo.Parser);
 
 	private readonly RepeatedField<KurotatoRoleInfo> kurotatoRoleInfos_ = new RepeatedField<KurotatoRoleInfo>();
 
@@ -160,7 +160,7 @@ public sealed class KurotatoRoleUnlockNotify : IMessage<KurotatoRoleUnlockNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

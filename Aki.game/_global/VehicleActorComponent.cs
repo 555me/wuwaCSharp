@@ -51,6 +51,8 @@ public class VehicleActorComponent : BaseActorComponent
 
 	public float? OverrideTurnSpeed = 0f;
 
+	private readonly Vector InputDirectConvertedInternal = Vector.Create(0.0, 0.0, 0.0);
+
 	public AController? DefaultController => DefaultControllerInternal;
 
 	public TsBaseVehicle Actor => ActorInternal as TsBaseVehicle;
@@ -165,6 +167,28 @@ public class VehicleActorComponent : BaseActorComponent
 	public UPrimitiveComponent GetPrimitiveComponent()
 	{
 		return (UPrimitiveComponent)(object)SkeletalMesh;
+	}
+
+	public Vector GetInputDirect(EInputDirectSpace space)
+	{
+		if (space == InputDirectSpaceInternal)
+		{
+			return InputDirectInternal;
+		}
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("request", space);
+		buffer[1] = ("cached", InputDirectSpaceInternal);
+		instance.Warn((ELogModule)29, (ELogAuthor)6, "GetInputDirect 请求坐标系与当前缓存不一致,已进行转换", (ReadOnlySpan<(string, object)>)buffer);
+		if (space == EInputDirectSpace.World)
+		{
+			ActorQuatProxy.RotateVector(InputDirectInternal, InputDirectConvertedInternal);
+		}
+		else
+		{
+			ActorQuatProxy.UnRotateVector(InputDirectInternal, InputDirectConvertedInternal);
+		}
+		return InputDirectConvertedInternal;
 	}
 
 	protected override bool OnInitData(IEntityArgs? args = null)
@@ -566,7 +590,7 @@ public class VehicleActorComponent : BaseActorComponent
 	{
 		if (DefaultController == null)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)58, "[VehicleActorComponent.RestoreDefaultController] 没有DefaultController,将导致这个实体部分功能失效比如移动,查看OnStart 有无正常初始化DefaultController", new ReadOnlySpan<(string, object)>(("Id", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)58, "[VehicleActorComponent.RestoreDefaultController] 没有DefaultController,将导致这个实体部分功能失效比如移动,查看OnStart 有无正常初始化DefaultController", new ReadOnlySpan<(string, object)>(("Id", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		}
 		DefaultController.Possess((APawn)(object)Actor);
 	}
@@ -717,7 +741,7 @@ public class VehicleActorComponent : BaseActorComponent
 		}
 		if (!MathUtils.Instance.IsValidVector((IVector)(object)v, 100000000))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "Set Invalid Velocity", new ReadOnlySpan<(string, object)>(("v", (object)v)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "Set Invalid Velocity", new ReadOnlySpan<(string, object)>(("v", (object)v)));
 			return;
 		}
 		FVector val = v.ToUeVectorOld();
@@ -800,6 +824,10 @@ public class VehicleActorComponent : BaseActorComponent
 		}
 		NewestInputFacingType = vehicleActorComponent.NewestInputFacingType;
 		OverrideTurnSpeed = vehicleActorComponent.OverrideTurnSpeed;
+		if (vehicleActorComponent.InputDirectConvertedInternal != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)InputDirectConvertedInternal), "InputDirectConvertedInternal"))
+		{
+			return false;
+		}
 		return true;
 	}
 }

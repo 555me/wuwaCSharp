@@ -5,9 +5,9 @@ namespace Google.FlatBuffers;
 
 public struct Table
 {
-	public int bb_pos { get; private set; }
+	public int bb_pos;
 
-	public ByteBuffer bb { get; private set; }
+	public ByteBuffer bb;
 
 	public ByteBuffer ByteBuffer => bb;
 
@@ -21,7 +21,11 @@ public struct Table
 	public int __offset(int vtableOffset)
 	{
 		int num = bb_pos - bb.GetInt(bb_pos);
-		return (vtableOffset < bb.GetShort(num)) ? bb.GetShort(num + vtableOffset) : 0;
+		if (vtableOffset >= bb.GetShort(num))
+		{
+			return 0;
+		}
+		return bb.GetShort(num + vtableOffset);
 	}
 
 	public static int __offset(int vtableOffset, int offset, ByteBuffer bb)
@@ -68,10 +72,6 @@ public struct Table
 
 	public Span<T> __vector_as_span<T>(int offset, int elementSize) where T : struct
 	{
-		if (!BitConverter.IsLittleEndian)
-		{
-			throw new NotSupportedException("Getting typed span on a Big Endian system is not support");
-		}
 		int num = __offset(offset);
 		if (num == 0)
 		{
@@ -84,10 +84,6 @@ public struct Table
 
 	public T[] __vector_as_array<T>(int offset) where T : struct
 	{
-		if (!BitConverter.IsLittleEndian)
-		{
-			throw new NotSupportedException("Getting typed arrays on a Big Endian system is not support");
-		}
 		int num = __offset(offset);
 		if (num == 0)
 		{
@@ -125,38 +121,22 @@ public struct Table
 	{
 		offset_1 += bb.GetInt(offset_1);
 		offset_2 += bb.GetInt(offset_2);
-		int num = bb.GetInt(offset_1);
-		int num2 = bb.GetInt(offset_2);
-		int num3 = offset_1 + 4;
-		int num4 = offset_2 + 4;
-		int num5 = Math.Min(num, num2);
-		for (int i = 0; i < num5; i++)
-		{
-			byte b = bb.Get(i + num3);
-			byte b2 = bb.Get(i + num4);
-			if (b != b2)
-			{
-				return b - b2;
-			}
-		}
-		return num - num2;
+		int len = bb.GetInt(offset_1);
+		int len2 = bb.GetInt(offset_2);
+		int pos = offset_1 + 4;
+		int pos2 = offset_2 + 4;
+		ReadOnlySpan<byte> span = bb.ToReadOnlySpan(pos, len);
+		ReadOnlySpan<byte> other = bb.ToReadOnlySpan(pos2, len2);
+		return span.SequenceCompareTo(other);
 	}
 
 	public static int CompareStrings(int offset_1, byte[] key, ByteBuffer bb)
 	{
 		offset_1 += bb.GetInt(offset_1);
-		int num = bb.GetInt(offset_1);
-		int num2 = key.Length;
-		int num3 = offset_1 + 4;
-		int num4 = Math.Min(num, num2);
-		for (int i = 0; i < num4; i++)
-		{
-			byte b = bb.Get(i + num3);
-			if (b != key[i])
-			{
-				return b - key[i];
-			}
-		}
-		return num - num2;
+		int len = bb.GetInt(offset_1);
+		int pos = offset_1 + 4;
+		ReadOnlySpan<byte> span = bb.ToReadOnlySpan(pos, len);
+		ReadOnlySpan<byte> other = key;
+		return span.SequenceCompareTo(other);
 	}
 }

@@ -16,35 +16,39 @@ public class AiStateMachineStatePalsy(AiStateMachineBase stateMachineNode, Comba
 
 	public override void OnActivate(AiStateMachineBase? lastState = null, long? contextId = null)
 	{
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0313: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0317: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0327: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0342: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0346: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
 		if (!string.IsNullOrEmpty(CounterAttackCamera))
 		{
 			CounterAttackCameraData loadedAsset = ResourceSystem.Instance.GetLoadedAsset<CounterAttackCameraData>(CounterAttackCamera);
 			if (loadedAsset != null)
 			{
-				CameraController.Instance.MainModel.FightCamera.LogicComponent.ApplyCameraModify(loadedAsset.CameraData.Tag, loadedAsset.CameraData.持续时间, loadedAsset.CameraData.淡入时间, loadedAsset.CameraData.淡出时间, loadedAsset.CameraData.摄像机配置, null, loadedAsset.CameraData.打断淡出时间, null, null, default, loadedAsset.CameraData.CameraAttachSocket);
+				bool flag = loadedAsset.CameraData.摄像机配置.IsAiControlModifier || !CameraUtility.CheckIsAiControlRole(GetCounterAttacker());
+				if (flag)
+				{
+					CameraController.Instance.MainModel.FightCamera.LogicComponent.ApplyCameraModify(loadedAsset.CameraData.Tag, loadedAsset.CameraData.持续时间, loadedAsset.CameraData.淡入时间, loadedAsset.CameraData.淡出时间, loadedAsset.CameraData.摄像机配置, null, loadedAsset.CameraData.打断淡出时间, null, null, default, loadedAsset.CameraData.CameraAttachSocket);
+				}
 				Node?.TimeScaleComponent?.SetTimeScale(loadedAsset.VictimTimeScale.优先级, loadedAsset.VictimTimeScale.时间膨胀值, loadedAsset.VictimTimeScale.时间膨胀变化曲线, loadedAsset.VictimTimeScale.时间膨胀时长, ETimeScaleSourceType.BeCountered);
 				EntityHandle currentTarget = Node.AiController.AiHateList.GetCurrentTarget();
 				if (currentTarget != null)
 				{
 					((Entity)currentTarget.Entity).GetComponent<PawnTimeScaleComponent>().SetTimeScale(loadedAsset.AttackerTimeScale.优先级, loadedAsset.AttackerTimeScale.时间膨胀值, loadedAsset.AttackerTimeScale.时间膨胀变化曲线, loadedAsset.AttackerTimeScale.时间膨胀时长, ETimeScaleSourceType.BeCountered);
 				}
-				if (loadedAsset.CameraShake != TSubclassOf<UCameraShakeBase>.op_Implicit((UClass)null) && !CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Widget) && !CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Sequence))
+				if (((loadedAsset.CameraShake != TSubclassOf<UCameraShakeBase>.op_Implicit((UClass)null)) & flag) && !CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Widget) && !CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Sequence))
 				{
 					FVectorDouble value = ((AActor)((Entity)CameraModel.Instance.MainModel.FightCamera).GetComponent<FightCameraDisplayComponent>().CameraActor).D_K2_GetActorLocation();
 					CameraController.Instance.PlayWorldCameraShake(loadedAsset.CameraShake, value, 0f, 100f, 1f, shakeTowardsEpicenter: false);
@@ -103,6 +107,16 @@ public class AiStateMachineStatePalsy(AiStateMachineBase stateMachineNode, Comba
 
 	public override void OnDeactivate(AiStateMachineBase? nextState = null, long? contextId = null)
 	{
+	}
+
+	private Entity? GetCounterAttacker()
+	{
+		Entity val = Node?.HitComponent?.LastHitData?.Attacker;
+		if (val != null && ((ObjectBase)val).Valid)
+		{
+			return val;
+		}
+		return (Entity?)(object)Node?.AiController?.AiHateList.GetCurrentTarget()?.Entity;
 	}
 
 	protected override bool OnInit(CombatStateMachineDefine.Fsm.State state)

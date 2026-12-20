@@ -13,13 +13,13 @@ public sealed class DollGrabTimeBallResponse : IMessage<DollGrabTimeBallResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int GrabItemInfosFieldNumber = 15;
+	public const int GrabItemInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<DollGrabItemInfo> _repeated_grabItemInfos_codec = FieldCodec.ForMessage<DollGrabItemInfo>(122u, DollGrabItemInfo.Parser);
+	private static readonly FieldCodec<DollGrabItemInfo> _repeated_grabItemInfos_codec = FieldCodec.ForMessage<DollGrabItemInfo>(26u, DollGrabItemInfo.Parser);
 
 	private readonly RepeatedField<DollGrabItemInfo> grabItemInfos_ = new RepeatedField<DollGrabItemInfo>();
 
@@ -144,7 +144,7 @@ public sealed class DollGrabTimeBallResponse : IMessage<DollGrabTimeBallResponse
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		grabItemInfos_.WriteTo(ref output, _repeated_grabItemInfos_codec);
@@ -205,10 +205,10 @@ public sealed class DollGrabTimeBallResponse : IMessage<DollGrabTimeBallResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 122u:
+			case 26u:
 				grabItemInfos_.AddEntriesFrom(ref input, _repeated_grabItemInfos_codec);
 				break;
 			}

@@ -15,7 +15,7 @@ public sealed class RogueResTalentSkillLevelResponse : IMessage<RogueResTalentSk
 
 	private ErrorCode errorCode_;
 
-	public const int LevelFieldNumber = 6;
+	public const int LevelFieldNumber = 12;
 
 	private int level_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResTalentSkillLevelResponse : IMessage<RogueResTalentSk
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Level != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(Level);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (Level != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(Level);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueResTalentSkillLevelResponse : IMessage<RogueResTalentSk
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				Level = input.ReadInt32();
-				break;
 			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 96u:
+				Level = input.ReadInt32();
 				break;
 			}
 		}

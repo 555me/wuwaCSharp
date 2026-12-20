@@ -13,9 +13,9 @@ public sealed class DangoBrawlStartFightNotify : IMessage<DangoBrawlStartFightNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FightersFieldNumber = 3;
+	public const int FightersFieldNumber = 2;
 
-	private static readonly FieldCodec<DangoBrawlFighterInfo> _repeated_fighters_codec = FieldCodec.ForMessage<DangoBrawlFighterInfo>(26u, DangoBrawlFighterInfo.Parser);
+	private static readonly FieldCodec<DangoBrawlFighterInfo> _repeated_fighters_codec = FieldCodec.ForMessage<DangoBrawlFighterInfo>(18u, DangoBrawlFighterInfo.Parser);
 
 	private readonly RepeatedField<DangoBrawlFighterInfo> fighters_ = new RepeatedField<DangoBrawlFighterInfo>();
 
@@ -160,7 +160,7 @@ public sealed class DangoBrawlStartFightNotify : IMessage<DangoBrawlStartFightNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

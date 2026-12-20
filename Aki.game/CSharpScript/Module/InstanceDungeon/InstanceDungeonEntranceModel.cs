@@ -40,6 +40,8 @@ public class InstanceDungeonEntranceModel : ModelBase
 
 	private readonly Dictionary<int, InstanceDungeonData> InstanceDataMap = new Dictionary<int, InstanceDungeonData>();
 
+	private readonly HashSet<int> PassedInstanceIds = new HashSet<int>();
+
 	private readonly List<TItem> SettleRewardItemListInternal = new List<TItem>();
 
 	private EInstanceMatchState MatchingState;
@@ -278,7 +280,7 @@ public class InstanceDungeonEntranceModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("dungeonId", dungeonId);
 		buffer[1] = ("archiveType", dungeonArchiveType);
-		instance.Warn((ELogModule)103, (ELogAuthor)64, "副本入口->获取副本存档文本提示失败，出现了未处理的存档类型", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)105, (ELogAuthor)64, "副本入口->获取副本存档文本提示失败，出现了未处理的存档类型", (ReadOnlySpan<(string, object)>)buffer);
 		return "";
 	}
 
@@ -350,6 +352,26 @@ public class InstanceDungeonEntranceModel : ModelBase
 	{
 		DungeonArchiveInfoMap.Clear();
 		DungeonArchiveExpireShowFlagSet.Clear();
+	}
+
+	public bool IsInstancePassed(int instanceId)
+	{
+		return PassedInstanceIds.Contains(instanceId);
+	}
+
+	public void InitPassedInstanceIds(IEnumerable<int> instanceIds)
+	{
+		PassedInstanceIds.Clear();
+		PassedInstanceIds.UnionWith(instanceIds);
+	}
+
+	public bool AddPassedInstanceId(int instanceId)
+	{
+		if (instanceId > 0)
+		{
+			return PassedInstanceIds.Add(instanceId);
+		}
+		return false;
 	}
 
 	public InstanceDungeonData? GetInstanceData(int shareId)

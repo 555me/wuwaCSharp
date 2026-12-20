@@ -31,6 +31,9 @@ public class UKuroCollisionLibrary : UBlueprintFunctionLibrary, IUnrealUObject, 
 	{
 	}
 
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetFrameSlicedCreationEnabled(bool bEnabled);
+
 	public static void SetCollisionResponseToChannel(UPrimitiveComponent? PrimitiveComponent, ECollisionChannel Channel, ECollisionResponse NewResponse, int InstanceIndex)
 	{
 		__SetCollisionResponseToChannel_Internal(PrimitiveComponent?.NativePtr ?? IntPtr.Zero, Channel, NewResponse, InstanceIndex);

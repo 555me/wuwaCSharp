@@ -304,7 +304,7 @@ public class UiNavigationJoystickInput : IStaticVariableResetter
 	{
 		if (!string.IsNullOrEmpty(InputActionName))
 		{
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "ResetJoystickActionInput", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "ResetJoystickActionInput", default(ReadOnlySpan<(string, object)>));
 			UiNavigationLogic.ExecuteInputNavigation(InputActionName, InputDistributeDefine.EActionType.Release);
 			InputActionName = "";
 			IsTickRepeatAction = false;

@@ -13,9 +13,9 @@ public sealed class SurvivorsComboParamUpdateNotify : IMessage<SurvivorsComboPar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ComboParamInfosFieldNumber = 2;
+	public const int ComboParamInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<ComboParamInfo> _repeated_comboParamInfos_codec = FieldCodec.ForMessage<ComboParamInfo>(18u, ComboParamInfo.Parser);
+	private static readonly FieldCodec<ComboParamInfo> _repeated_comboParamInfos_codec = FieldCodec.ForMessage<ComboParamInfo>(26u, ComboParamInfo.Parser);
 
 	private readonly RepeatedField<ComboParamInfo> comboParamInfos_ = new RepeatedField<ComboParamInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SurvivorsComboParamUpdateNotify : IMessage<SurvivorsComboPar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

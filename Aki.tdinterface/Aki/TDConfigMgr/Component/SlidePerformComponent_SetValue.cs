@@ -16,6 +16,8 @@ public class SlidePerformComponent_SetValue
 
 	public List<IExchangeSlideRailConfig>? ExchangeRailConfigs;
 
+	public List<int>? OwnedEntityIds;
+
 	public bool? EdIsLocked;
 
 	public ISlopeSlidePerform SlidePerformConfig;

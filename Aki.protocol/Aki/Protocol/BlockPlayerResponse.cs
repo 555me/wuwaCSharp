@@ -11,11 +11,11 @@ public sealed class BlockPlayerResponse : IMessage<BlockPlayerResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 14;
+	public const int InfoFieldNumber = 3;
 
 	private PlayerDetails info_;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class BlockPlayerResponse : IMessage<BlockPlayerResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Info);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class BlockPlayerResponse : IMessage<BlockPlayerResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 114u:
+			case 26u:
 				if (info_ == null)
 				{
 					Info = new PlayerDetails();
 				}
 				input.ReadMessage((IMessage)(object)Info);
+				break;
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -47,11 +47,6 @@ public struct IICenterTextFadeOut : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IICenterTextFadeOut GetRootAsIICenterTextFadeOut(ByteBuffer _bb)
 	{
 		return GetRootAsIICenterTextFadeOut(_bb, default);
@@ -73,67 +68,5 @@ public struct IICenterTextFadeOut : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IICenterTextFadeOut> CreateIICenterTextFadeOut(FlatBufferBuilder builder, ECenterTextShowAnim Type = ECenterTextShowAnim.ShowAll, float FadeInTime = 0f, float FadeOutTime = 0f)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddFadeOutTime(builder, FadeOutTime);
-		AddFadeInTime(builder, FadeInTime);
-		AddType(builder, Type);
-		return EndIICenterTextFadeOut(builder);
-	}
-
-	public static void StartIICenterTextFadeOut(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECenterTextShowAnim type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddFadeInTime(FlatBufferBuilder builder, float fadeInTime)
-	{
-		builder.AddFloat(1, fadeInTime, 0.0);
-	}
-
-	public static void AddFadeOutTime(FlatBufferBuilder builder, float fadeOutTime)
-	{
-		builder.AddFloat(2, fadeOutTime, 0.0);
-	}
-
-	public static Offset<IICenterTextFadeOut> EndIICenterTextFadeOut(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IICenterTextFadeOut>(builder.EndTable());
-	}
-
-	public IICenterTextFadeOutT UnPack()
-	{
-		IICenterTextFadeOutT iICenterTextFadeOutT = new IICenterTextFadeOutT();
-		UnPackTo(iICenterTextFadeOutT);
-		return iICenterTextFadeOutT;
-	}
-
-	public void UnPackTo(IICenterTextFadeOutT _o)
-	{
-		_o.Type = Type;
-		_o.FadeInTime = FadeInTime;
-		_o.FadeOutTime = FadeOutTime;
-	}
-
-	public static Offset<IICenterTextFadeOut> Pack(FlatBufferBuilder builder, IICenterTextFadeOutT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIICenterTextFadeOut(builder, _o.Type, _o.FadeInTime, _o.FadeOutTime);
 	}
 }

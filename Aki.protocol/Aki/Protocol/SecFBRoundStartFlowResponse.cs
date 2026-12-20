@@ -11,11 +11,11 @@ public sealed class SecFBRoundStartFlowResponse : IMessage<SecFBRoundStartFlowRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogIdFieldNumber = 12;
+	public const int LogIdFieldNumber = 4;
 
 	private long logId_;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class SecFBRoundStartFlowResponse : IMessage<SecFBRoundStartFlowRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (LogId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(LogId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class SecFBRoundStartFlowResponse : IMessage<SecFBRoundStartFlowRe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
 				LogId = input.ReadInt64();
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

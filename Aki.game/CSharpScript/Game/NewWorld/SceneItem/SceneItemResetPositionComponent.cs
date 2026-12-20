@@ -115,7 +115,7 @@ public class SceneItemResetPositionComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureDataId", CreatureDataComp.GetCreatureDataId());
 			buffer[1] = ("ConfigId", CreatureDataComp.GetPbDataId());
-			instance.Error((ELogModule)101, (ELogAuthor)30, "[SceneItemResetPositionComponent] TriggerItem创建失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)103, (ELogAuthor)30, "[SceneItemResetPositionComponent] TriggerItem创建失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if ((int)range.Type == 6)
@@ -130,7 +130,7 @@ public class SceneItemResetPositionComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("CreatureDataId", CreatureDataComp.GetCreatureDataId());
 				buffer2[1] = ("ConfigId", CreatureDataComp.GetPbDataId());
-				instance2.Error((ELogModule)101, (ELogAuthor)30, "[SceneItemResetPositionComponent] TriggerComponent创建失败", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)103, (ELogAuthor)30, "[SceneItemResetPositionComponent] TriggerComponent创建失败", (ReadOnlySpan<(string, object)>)buffer2);
 				return false;
 			}
 			((UPrimitiveComponent)ShapeComp).OnComponentEndOverlap.Add((Action<UPrimitiveComponent, AActor, UPrimitiveComponent, int>)OnComponentEndOverlap);

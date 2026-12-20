@@ -15,7 +15,7 @@ public sealed class ReceiveRechallengeNotify : IMessage<ReceiveRechallengeNotify
 
 	private int playerId_;
 
-	public const int ResultFieldNumber = 13;
+	public const int ResultFieldNumber = 3;
 
 	private ERechallengeResultResult result_;
 
@@ -151,15 +151,15 @@ public sealed class ReceiveRechallengeNotify : IMessage<ReceiveRechallengeNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Result != ERechallengeResultResult.Accept)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)Result);
+		}
 		if (PlayerId != 0)
 		{
 			output.WriteRawTag((byte)48);
 			output.WriteInt32(PlayerId);
-		}
-		if (Result != ERechallengeResultResult.Accept)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteEnum((int)Result);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ReceiveRechallengeNotify : IMessage<ReceiveRechallengeNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 24u:
+				Result = (ERechallengeResultResult)input.ReadEnum();
+				break;
 			case 48u:
 				PlayerId = input.ReadInt32();
-				break;
-			case 104u:
-				Result = (ERechallengeResultResult)input.ReadEnum();
 				break;
 			}
 		}

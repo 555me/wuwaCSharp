@@ -8,6 +8,7 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.CombatMessage;
 using CSharpScript.Game.Module.GenericPrompt;
 using CSharpScript.Game.Module.Plot;
+using CSharpScript.Game.Module.Teleport;
 using CSharpScript.Game.Ui;
 using Google.Protobuf;
 using Google.Protobuf.Collections;
@@ -15,6 +16,10 @@ using UnrealEngine;
 
 public class SceneTeamController : ControllerBase
 {
+	private TimerHandle? AiRoleRangeCheckTimer;
+
+	private Stat? AiRoleRangeCheckStat;
+
 	private Stat? SwitchRoleRequestStat;
 
 	private Stat? SwitchRoleRefreshPosStat;
@@ -26,6 +31,298 @@ public class SceneTeamController : ControllerBase
 	private static SceneTeamController? _Instance;
 
 	public static SceneTeamController Instance => _Instance;
+
+	private void InitAiRoleRange()
+	{
+		AiRoleRangeCheckStat = Stat.Create("SceneTeamController.AiRoleRangeCheckStat", "", "STATGROUP_KuroBattle");
+		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnAiRoleRangeChangeRole);
+		EventSystem.Instance.Add<TeleportContext>(EEventName.TeleportComplete, OnAiRoleRangeTeleportComplete);
+		EventSystem.Instance.Add(EEventName.OnEnterOnlineWorld, (Action)OnAiRoleRangeEnterOnlineWorld);
+		EventSystem.Instance.Add(EEventName.OnLeaveOnlineWorld, (Action)OnAiRoleRangeLeaveOnlineWorld);
+		EventSystem.Instance.Add(EEventName.ChangeModeFinish, (Action)OnAiRoleRangeChangeModeFinish);
+		EventSystem.Instance.Add(EEventName.OnUpdateSceneTeam, (Action)OnAiRoleRangeUpdateSceneTeam);
+	}
+
+	private void ClearAiRoleRange()
+	{
+		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnAiRoleRangeChangeRole);
+		EventSystem.Instance.Remove<TeleportContext>(EEventName.TeleportComplete, OnAiRoleRangeTeleportComplete);
+		EventSystem.Instance.Remove(EEventName.OnEnterOnlineWorld, (Action)OnAiRoleRangeEnterOnlineWorld);
+		EventSystem.Instance.Remove(EEventName.OnLeaveOnlineWorld, (Action)OnAiRoleRangeLeaveOnlineWorld);
+		EventSystem.Instance.Remove(EEventName.ChangeModeFinish, (Action)OnAiRoleRangeChangeModeFinish);
+		EventSystem.Instance.Remove(EEventName.OnUpdateSceneTeam, (Action)OnAiRoleRangeUpdateSceneTeam);
+		StopAiRoleRangeCheck();
+	}
+
+	private void StartAiRoleRangeCheck()
+	{
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Expected Obj, but got Unknown
+		if (AiRoleRangeCheckTimer == null && !IsAiPossessDisabledByOnline())
+		{
+			AiRoleRangeCheckTimer = TimerSystem.Instance.Forever((TTimerAction)OnAiRoleRangeCheckTimer, 500f, 1f, (Stat)null, (string)null, true);
+		}
+	}
+
+	private void StopAiRoleRangeCheck()
+	{
+		if (AiRoleRangeCheckTimer != null)
+		{
+			TimerSystem.Instance.Remove(AiRoleRangeCheckTimer);
+			AiRoleRangeCheckTimer = null;
+		}
+	}
+
+	public bool IsAiPossessDisabledByOnline()
+	{
+		if (!GameModeModel.Instance.IsMulti)
+		{
+			return OnlineModel.Instance.GetExistOnlineTeam();
+		}
+		return true;
+	}
+
+	private void OnAiRoleRangeCheckTimer(float delta)
+	{
+		CheckAiRoleRange();
+	}
+
+	private void CheckAiRoleRange()
+	{
+		CheckAiRoleRangeInternal();
+	}
+
+	private void CheckAiRoleRangeInternal()
+	{
+		if (IsAiPossessDisabledByOnline())
+		{
+			return;
+		}
+		GameModeModel instance = GameModeModel.Instance;
+		if (!instance.WorldDone || instance.IsTeleport || instance.ChangeModeState)
+		{
+			return;
+		}
+		SceneTeamModel instance2 = SceneTeamModel.Instance;
+		WorldEntity worldEntity = instance2.GetCurrentEntity?.Entity;
+		BaseActorComponent baseActorComponent = ((worldEntity != null) ? ((Entity)worldEntity).GetComponent<BaseActorComponent>() : null);
+		if (worldEntity == null || baseActorComponent == null)
+		{
+			return;
+		}
+		Vector actorLocationProxy = baseActorComponent.ActorLocationProxy;
+		int tagId = GameplayTagDefine.EGameplayTagId["角色.Common.BUFF通用标识.不受主控范围限制"];
+		foreach (SceneTeamItem teamItem in instance2.GetTeamItems(onlyMyRole: true))
+		{
+			WorldEntity worldEntity2 = teamItem.EntityHandle?.Entity;
+			if (worldEntity2 == null)
+			{
+				continue;
+			}
+			RoleTeamComponent component = ((Entity)worldEntity2).GetComponent<RoleTeamComponent>();
+			if (component == null)
+			{
+				continue;
+			}
+			if (((ObjectBase)worldEntity2).Id != ((ObjectBase)worldEntity).Id && component.GetTeamState() == ETeamState.OnStageWithAi)
+			{
+				BaseTagComponent component2 = ((Entity)worldEntity2).GetComponent<BaseTagComponent>();
+				if (component2 == null || !component2.HasTag(tagId))
+				{
+					BaseActorComponent component3 = ((Entity)worldEntity2).GetComponent<BaseActorComponent>();
+					if (component3 == null)
+					{
+						continue;
+					}
+					double num = Vector.DistSquared(actorLocationProxy, component3.ActorLocationProxy);
+					if (num > instance2.AiRoleRangeDisableDistSquared)
+					{
+						if (!component.IsOutOfRangeDisabled())
+						{
+							DisableAiRoleByRange(component);
+							Log instance3 = Log.Instance;
+							_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+							buffer[0] = ("entityId", ((ObjectBase)worldEntity2).Id);
+							buffer[1] = ("creatureDataId", teamItem.GetCreatureDataId());
+							buffer[2] = ("distSquared", num);
+							instance3.Info((ELogModule)43, (ELogAuthor)114, "前台Ai接管角色超出主控范围，隐藏", (ReadOnlySpan<(string, object)>)buffer);
+						}
+					}
+					else if (num <= instance2.AiRoleRangeEnableDistSquared)
+					{
+						EnableAiRoleByRange(component, "回到主控范围");
+					}
+					continue;
+				}
+			}
+			EnableAiRoleByRange(component, "不受范围限制");
+		}
+	}
+
+	private static void DisableAiRoleByRange(RoleTeamComponent teamComp)
+	{
+		teamComp.DisableByOutOfRange();
+		SceneTeamModel.Instance.OutOfRangeDisabledEntityIds.Add(((ObjectBase)((EntityComponent)teamComp).Entity).Id);
+	}
+
+	private static void EnableAiRoleByRange(RoleTeamComponent teamComp, string reason)
+	{
+		SceneTeamModel.Instance.OutOfRangeDisabledEntityIds.Remove(((ObjectBase)((EntityComponent)teamComp).Entity).Id);
+		if (teamComp.IsOutOfRangeDisabled())
+		{
+			teamComp.EnableByOutOfRange();
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("entityId", ((ObjectBase)((EntityComponent)teamComp).Entity).Id);
+			buffer[1] = ("reason", reason);
+			instance.Info((ELogModule)43, (ELogAuthor)114, "前台Ai接管角色解除范围隐藏", (ReadOnlySpan<(string, object)>)buffer);
+		}
+	}
+
+	private static void ReleaseOutOfRangeDisabledEntities(bool onlyNotInTeam, string reason)
+	{
+		SceneTeamModel instance = SceneTeamModel.Instance;
+		HashSet<int> outOfRangeDisabledEntityIds = instance.OutOfRangeDisabledEntityIds;
+		if (outOfRangeDisabledEntityIds.Count == 0)
+		{
+			return;
+		}
+		List<int> outOfRangeReleaseBuffer = instance.OutOfRangeReleaseBuffer;
+		outOfRangeReleaseBuffer.Clear();
+		foreach (int item in outOfRangeDisabledEntityIds)
+		{
+			outOfRangeReleaseBuffer.Add(item);
+		}
+		HashSet<int> hashSet = null;
+		if (onlyNotInTeam)
+		{
+			hashSet = new HashSet<int>();
+			foreach (SceneTeamItem teamItem in instance.GetTeamItems(onlyMyRole: true))
+			{
+				int? num = teamItem.EntityHandle?.Id;
+				if (num.HasValue)
+				{
+					hashSet.Add(num.Value);
+				}
+			}
+		}
+		foreach (int item2 in outOfRangeReleaseBuffer)
+		{
+			if (hashSet == null || !hashSet.Contains(item2))
+			{
+				outOfRangeDisabledEntityIds.Remove(item2);
+				Entity val = EntitySystem.Instance.Get(item2);
+				if (val != null && val.HasDisableKey((EEntityDisableKey)12))
+				{
+					val.EnableByKey((EEntityDisableKey)12, true);
+					Log instance2 = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("entityId", item2);
+					buffer[1] = ("reason", reason);
+					instance2.Info((ELogModule)43, (ELogAuthor)114, "兜底解除前台Ai接管角色范围隐藏", (ReadOnlySpan<(string, object)>)buffer);
+				}
+			}
+		}
+		outOfRangeReleaseBuffer.Clear();
+	}
+
+	private void OnAiRoleRangeUpdateSceneTeam()
+	{
+		ReleaseOutOfRangeDisabledEntities(onlyNotInTeam: true, "编队更新");
+		TryRestoreAiPossessAfterOnline("编队更新");
+	}
+
+	private void OnAiRoleRangeChangeRole(EntityHandle newEntity, EntityHandle? lastEntity)
+	{
+		CheckAiRoleRange();
+	}
+
+	private void OnAiRoleRangeTeleportComplete(TeleportContext? context)
+	{
+		CheckAiRoleRange();
+	}
+
+	private void OnAiRoleRangeEnterOnlineWorld()
+	{
+		StopAiRoleRangeCheck();
+		int? num = SceneTeamModel.Instance.GetCurrentEntity?.Id;
+		foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true))
+		{
+			WorldEntity worldEntity = teamItem.EntityHandle?.Entity;
+			if (worldEntity == null)
+			{
+				continue;
+			}
+			RoleTeamComponent component = ((Entity)worldEntity).GetComponent<RoleTeamComponent>();
+			if (component != null)
+			{
+				EnableAiRoleByRange(component, "进入联机");
+				if (((ObjectBase)worldEntity).Id != num && component.GetTeamState() == ETeamState.OnStageWithAi)
+				{
+					component.ForceGoDownFromAiWithoutEffect("进入联机");
+					SceneTeamModel.Instance.ForceGoDownByOnlineCreatureDataIds.Add(teamItem.GetCreatureDataId());
+				}
+			}
+		}
+		ReleaseOutOfRangeDisabledEntities(onlyNotInTeam: false, "进入联机");
+	}
+
+	private void OnAiRoleRangeLeaveOnlineWorld()
+	{
+		TryRestoreAiPossessAfterOnline("退出联机");
+	}
+
+	private void OnAiRoleRangeChangeModeFinish()
+	{
+		TryRestoreAiPossessAfterOnline("切换场景模式完成");
+	}
+
+	private void TryRestoreAiPossessAfterOnline(string reason)
+	{
+		if (IsAiPossessDisabledByOnline())
+		{
+			return;
+		}
+		if (GameModeModel.Instance.WorldDone)
+		{
+			StartAiRoleRangeCheck();
+		}
+		SceneTeamModel instance = SceneTeamModel.Instance;
+		HashSet<long> forceGoDownByOnlineCreatureDataIds = instance.ForceGoDownByOnlineCreatureDataIds;
+		if (forceGoDownByOnlineCreatureDataIds.Count == 0 || !instance.IsTeamReady)
+		{
+			return;
+		}
+		foreach (SceneTeamItem teamItem in instance.GetTeamItems(onlyMyRole: true))
+		{
+			long creatureDataId = teamItem.GetCreatureDataId();
+			if (forceGoDownByOnlineCreatureDataIds.Contains(creatureDataId))
+			{
+				EntityHandle? entityHandle = teamItem.EntityHandle;
+				object obj;
+				if (entityHandle == null)
+				{
+					obj = null;
+				}
+				else
+				{
+					WorldEntity? entity = entityHandle.Entity;
+					obj = ((entity != null) ? ((Entity)entity).GetComponent<RoleTeamComponent>() : null);
+				}
+				RoleTeamComponent roleTeamComponent = (RoleTeamComponent)obj;
+				if (roleTeamComponent != null && roleTeamComponent.TryRestoreAiPossessAfterOnline())
+				{
+					Log instance2 = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+					buffer[0] = ("entityId", ((ObjectBase)((EntityComponent)roleTeamComponent).Entity).Id);
+					buffer[1] = ("creatureDataId", creatureDataId);
+					buffer[2] = ("reason", reason);
+					instance2.Info((ELogModule)43, (ELogAuthor)114, "退出联机，恢复前台Ai接管", (ReadOnlySpan<(string, object)>)buffer);
+				}
+			}
+		}
+		forceGoDownByOnlineCreatureDataIds.Clear();
+	}
 
 	protected override bool OnInit()
 	{
@@ -41,13 +338,15 @@ public class SceneTeamController : ControllerBase
 		EventSystem.Instance.Add<int, bool>(EEventName.PanelQteEnd, OnPanelQteEnd);
 		EventSystem.Instance.Add<ELevelEnvChangeType, Nullable, float?>(EEventName.OnLevelEnvChange, OnLevelEnvChange);
 		EventSystem.Instance.Add<long>(EEventName.OnStartFlow, OnStartFlow);
-		Net.Instance.Register((ENotifyMessageId)22332, (Action<IMessage, CallbackStatus>)UpdateSceneGroupDataNotify);
-		Net.Instance.Register((ENotifyMessageId)21909, (Action<IMessage, CallbackStatus>)SwitchSceneGroupNotify);
-		Net.Instance.Register((ENotifyMessageId)26835, (Action<IMessage, CallbackStatus>)SwitchRoleNotify);
-		Net.Instance.Register((ENotifyMessageId)26412, (Action<IMessage, CallbackStatus>)PlayerLivingStatesNotify);
-		Net.Instance.Register((ENotifyMessageId)28870, (Action<IMessage, CallbackStatus>)EntityPreloadNotify);
-		Net.Instance.Register((ENotifyMessageId)19940, (Action<IMessage, CallbackStatus>)RoleGoDownNotify);
-		Net.Instance.Register((ENotifyMessageId)24534, (Action<IMessage, CallbackStatus>)WillSwitchSceneGroupNotify);
+		Net.Instance.Register((ENotifyMessageId)23979, (Action<IMessage, CallbackStatus>)UpdateSceneGroupDataNotify);
+		Net.Instance.Register((ENotifyMessageId)27815, (Action<IMessage, CallbackStatus>)SwitchSceneGroupNotify);
+		Net.Instance.Register((ENotifyMessageId)27034, (Action<IMessage, CallbackStatus>)SwitchGroupCurRoleNotify);
+		Net.Instance.Register((ENotifyMessageId)21958, (Action<IMessage, CallbackStatus>)SwitchRoleNotify);
+		Net.Instance.Register((ENotifyMessageId)22751, (Action<IMessage, CallbackStatus>)PlayerLivingStatesNotify);
+		Net.Instance.Register((ENotifyMessageId)15209, (Action<IMessage, CallbackStatus>)EntityPreloadNotify);
+		Net.Instance.Register((ENotifyMessageId)16289, (Action<IMessage, CallbackStatus>)RoleGoDownNotify);
+		Net.Instance.Register((ENotifyMessageId)29627, (Action<IMessage, CallbackStatus>)WillSwitchSceneGroupNotify);
+		InitAiRoleRange();
 		return true;
 	}
 
@@ -62,17 +361,19 @@ public class SceneTeamController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.PanelQteEnd, (Delegate)new Action<int, bool>(OnPanelQteEnd));
 		EventSystem.Instance.Remove(EEventName.OnLevelEnvChange, (Delegate)new Action<ELevelEnvChangeType, Nullable, float?>(OnLevelEnvChange));
 		EventSystem.Instance.Remove<long>(EEventName.OnStartFlow, OnStartFlow);
-		Net.Instance.UnRegister((ENotifyMessageId)22332);
-		Net.Instance.UnRegister((ENotifyMessageId)21909);
-		Net.Instance.UnRegister((ENotifyMessageId)26835);
-		Net.Instance.UnRegister((ENotifyMessageId)26412);
-		Net.Instance.UnRegister((ENotifyMessageId)28870);
-		Net.Instance.UnRegister((ENotifyMessageId)19940);
+		Net.Instance.UnRegister((ENotifyMessageId)23979);
+		Net.Instance.UnRegister((ENotifyMessageId)27815);
+		Net.Instance.UnRegister((ENotifyMessageId)27034);
+		Net.Instance.UnRegister((ENotifyMessageId)21958);
+		Net.Instance.UnRegister((ENotifyMessageId)22751);
+		Net.Instance.UnRegister((ENotifyMessageId)15209);
+		Net.Instance.UnRegister((ENotifyMessageId)16289);
 		if (CheckCurrentRoleTimer != null)
 		{
 			TimerSystem.Instance.Remove(CheckCurrentRoleTimer);
 			CheckCurrentRoleTimer = null;
 		}
+		ClearAiRoleRange();
 		return true;
 	}
 
@@ -106,6 +407,25 @@ public class SceneTeamController : ControllerBase
 					((Entity)entity).EnableByKey((EEntityDisableKey)1, true);
 				}
 			}
+			EntityHandle? entityHandle2 = item.EntityHandle;
+			if (entityHandle2 == null)
+			{
+				continue;
+			}
+			WorldEntity? entity2 = entityHandle2.Entity;
+			if (((entity2 != null) ? new bool?(((Entity)entity2).HasDisableKey((EEntityDisableKey)12)) : ((bool?)null)) != true)
+			{
+				continue;
+			}
+			EntityHandle? entityHandle3 = item.EntityHandle;
+			if (entityHandle3 != null)
+			{
+				WorldEntity? entity3 = entityHandle3.Entity;
+				if (entity3 != null)
+				{
+					((Entity)entity3).EnableByKey((EEntityDisableKey)12, true);
+				}
+			}
 		}
 	}
 
@@ -117,6 +437,7 @@ public class SceneTeamController : ControllerBase
 		{
 			CheckCurrentRoleTimer = TimerSystem.Instance.Forever((TTimerAction)CheckCurrentRoleRequest, 30000f, 1f, (Stat)null, (string)null, true);
 		}
+		StartAiRoleRangeCheck();
 	}
 
 	private void OnAddEntity(EAddEntityType addType, EntityHandle handle, AActor? actor)
@@ -140,6 +461,7 @@ public class SceneTeamController : ControllerBase
 			Vector location2 = (location.HasValue ? Vector.Create((IVector)(object)location.Value) : null);
 			float value = 20000f * 20000f;
 			DisableAllRoleWithoutControl(location2, value);
+			DisableAllAiControlRole(type.ToString(), needEffect: false, location2, value, GameplayTagDefine.EGameplayTagId["角色.Common.Ai角色.AI角色豁免.关卡切换不下场"]);
 			break;
 		}
 		case ELevelEnvChangeType.AirWall:
@@ -188,30 +510,67 @@ public class SceneTeamController : ControllerBase
 		}
 	}
 
+	public void DisableAllAiControlRole(string reason, bool needEffect = false, Vector? location = null, float? radiusSquared = null, int? excludeTag = null)
+	{
+		int? num = SceneTeamModel.Instance.GetCurrentEntity?.Id;
+		foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true))
+		{
+			WorldEntity worldEntity = teamItem.EntityHandle?.Entity;
+			if (worldEntity == null || ((ObjectBase)worldEntity).Id == num)
+			{
+				continue;
+			}
+			RoleTeamComponent component = ((Entity)worldEntity).GetComponent<RoleTeamComponent>();
+			if (component == null || component.GetTeamState() != ETeamState.OnStageWithAi)
+			{
+				continue;
+			}
+			if (excludeTag.HasValue)
+			{
+				BaseTagComponent component2 = ((Entity)worldEntity).GetComponent<BaseTagComponent>();
+				if (component2 != null && component2.HasTag(excludeTag.Value))
+				{
+					continue;
+				}
+			}
+			if (location != null && radiusSquared.HasValue)
+			{
+				Vector actorLocationProxy = ((Entity)worldEntity).GetComponent<BaseActorComponent>().ActorLocationProxy;
+				if (Vector.DistSquared(location, actorLocationProxy) > (double?)radiusSquared)
+				{
+					continue;
+				}
+			}
+			component.ForceGoDownFromAi(reason, needEffect);
+		}
+	}
+
 	public void RequestChangeRole(long creatureDataId, IRequestChangeRoleParams? @params = null)
 	{
-		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0261: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0268: Expected Obj, but got Unknown
-		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033e: Expected Obj, but got Unknown
-		//IL_033e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0345: Expected Obj, but got Unknown
-		//IL_0345: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034c: Expected Obj, but got Unknown
+		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0385: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038c: Expected Obj, but got Unknown
+		//IL_039c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0473: Unknown result type (might be due to invalid IL or missing references)
+		//IL_047a: Expected Obj, but got Unknown
+		//IL_047a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0481: Expected Obj, but got Unknown
+		//IL_0481: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0488: Expected Obj, but got Unknown
 		bool flag = @params?.FilterSameRole ?? true;
 		bool goGownWaitSkillEnd = @params?.GoDownWaitSkillEnd == true;
 		bool forceInheritTransform = @params?.ForceInheritTransform ?? true;
 		bool valueOrDefault = @params?.GoBattleInvincible == true;
 		bool canUseGoBattleSkill = @params?.CanUseGoBattleSkill ?? true;
+		bool valueOrDefault2 = @params?.AiPossessWhenGoDown == true;
 		SceneTeamModel sceneTeamModel = SceneTeamModel.Instance;
 		SceneTeamItem getCurrentTeamItem = sceneTeamModel.GetCurrentTeamItem;
 		SceneTeamItem teamItem = sceneTeamModel.GetTeamItem(creatureDataId, new GetTeamItemOptions
 		{
-			ParamType = ETeamParamType.CreatureDataId
+			ParamType = ETeamParamType.CreatureDataId,
+			IncludeMecha = true
 		});
 		if (teamItem == null || (flag && getCurrentTeamItem != null && getCurrentTeamItem.GetCreatureDataId() == creatureDataId))
 		{
@@ -220,6 +579,12 @@ public class SceneTeamController : ControllerBase
 		WorldEntity worldEntity = teamItem.EntityHandle?.Entity;
 		if (worldEntity == null)
 		{
+			return;
+		}
+		CreatureDataComponent component = ((Entity)worldEntity).GetComponent<CreatureDataComponent>();
+		if (component == null || component.GetRemoveState())
+		{
+			Log.Instance.Warn((ELogModule)43, (ELogAuthor)114, "请求切换角色实体删除中", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 			return;
 		}
 		SwitchRoleType switchType = GetSwitchType();
@@ -250,7 +615,9 @@ public class SceneTeamController : ControllerBase
 				UseGoBattleSkill = (canUseGoBattleSkill && !flag2),
 				CoolDown = changeRoleCooldown,
 				GoDownWaitSkillEnd = goGownWaitSkillEnd,
-				ForceInheritTransform = forceInheritTransform
+				ForceInheritTransform = forceInheritTransform,
+				AiPossessWhenGoDown = valueOrDefault2,
+				MechaDriverPoly = (@params?.MechaDriverPoly).GetValueOrDefault()
 			});
 			return;
 		}
@@ -259,24 +626,24 @@ public class SceneTeamController : ControllerBase
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "角色不允许请求切换", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 			return;
 		}
+		bool? isNewItemUnderAiControl = ((Entity)worldEntity).GetComponent<CharacterAiComponent>()?.IsActorUnderControl();
 		Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "请求切换当前角色", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 		sceneTeamModel.ChangingRole = true;
-		ResponseChangeRole(creatureDataId, goGownWaitSkillEnd, forceInheritTransform, canUseGoBattleSkill);
+		ResponseChangeRole(creatureDataId, goGownWaitSkillEnd, forceInheritTransform, canUseGoBattleSkill, valueOrDefault2, (@params?.MechaDriverPoly).GetValueOrDefault());
 		long value = CombatMessageModel.Instance.GenMessageId();
 		SwitchRoleRequest val = new SwitchRoleRequest();
 		val.RoleId = teamItem.GetConfigId;
 		val.SwitchType = switchType;
 		if (GameModeModel.Instance.IsMulti)
 		{
-			int num;
+			ETeamState? eTeamState;
 			if (getCurrentTeamItem == null)
 			{
-				num = 0;
+				eTeamState = null;
 			}
 			else
 			{
 				EntityHandle? entityHandle2 = getCurrentTeamItem.EntityHandle;
-				ETeamState? eTeamState;
 				if (entityHandle2 == null)
 				{
 					eTeamState = null;
@@ -286,24 +653,24 @@ public class SceneTeamController : ControllerBase
 					WorldEntity? entity2 = entityHandle2.Entity;
 					eTeamState = ((entity2 == null) ? ((ETeamState?)null) : ((Entity)entity2).GetComponent<RoleTeamComponent>()?.GetTeamState());
 				}
-				num = ((eTeamState == ETeamState.OnStageWithoutControl) ? 1 : 0);
 			}
-			bool onStageWithoutControl = (byte)num != 0;
+			ETeamState? eTeamState2 = eTeamState;
+			bool onStageWithoutControl = eTeamState2 == ETeamState.OnStageWithoutControl || eTeamState2 == ETeamState.OnStageWithAi;
 			val.OnStageWithoutControl = onStageWithoutControl;
 			SceneTeamItem? getCurrentTeamItem2 = sceneTeamModel.GetCurrentTeamItem;
 			if (getCurrentTeamItem2 != null && getCurrentTeamItem2.GetCreatureDataId() == creatureDataId)
 			{
-				RoleTeamComponent component = ((Entity)worldEntity).GetComponent<RoleTeamComponent>();
-				if (component != null && component.NeedSyncTransform())
+				RoleTeamComponent component2 = ((Entity)worldEntity).GetComponent<RoleTeamComponent>();
+				if (component2 != null && component2.NeedSyncTransform())
 				{
-					CharacterActorComponent component2 = ((Entity)worldEntity).GetComponent<CharacterActorComponent>();
-					if (component2 != null)
+					CharacterActorComponent component3 = ((Entity)worldEntity).GetComponent<CharacterActorComponent>();
+					if (component3 != null)
 					{
 						Transform val2 = new Transform();
 						Vector val3 = new Vector();
 						Rotator val4 = new Rotator();
-						Vector actorLocationProxy = component2.ActorLocationProxy;
-						Rotator actorRotationProxy = component2.ActorRotationProxy;
+						Vector actorLocationProxy = component3.ActorLocationProxy;
+						Rotator actorRotationProxy = component3.ActorRotationProxy;
 						val3.X = (float)actorLocationProxy.X;
 						val3.Y = (float)actorLocationProxy.Y;
 						val3.Z = (float)actorLocationProxy.Z;
@@ -317,7 +684,7 @@ public class SceneTeamController : ControllerBase
 				}
 			}
 		}
-		CombatNet.Instance.Call((ERequestMessageId)27457, (Entity?)(object)worldEntity, (IMessage)(object)val, (IMessage? msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)27038, (Entity?)(object)worldEntity, (IMessage)(object)val, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -340,19 +707,27 @@ public class SceneTeamController : ControllerBase
 					}
 					else
 					{
-						long? num2 = sceneTeamModel.GetTeamItem(roleId, new GetTeamItemOptions
+						long? num = sceneTeamModel.GetTeamItem(roleId, new GetTeamItemOptions
 						{
 							ParamType = ETeamParamType.ConfigId,
-							OnlyMyRole = true
+							OnlyMyRole = true,
+							IncludeMecha = true
 						})?.GetCreatureDataId();
-						if (!num2.HasValue)
+						if (!num.HasValue)
 						{
 							Log.Instance.Error((ELogModule)43, (ELogAuthor)49, "请求换人失败，在队伍中未找到角色", new ReadOnlySpan<(string, object)>(("角色Id", (object)roleId)));
 						}
 						else
 						{
 							Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "请求换人失败，已更换正确角色", new ReadOnlySpan<(string, object)>(("角色Id", (object)roleId)));
-							ResponseChangeRole(num2.Value, goGownWaitSkillEnd, forceInheritTransform, canUseGoBattleSkill);
+							SceneTeamController sceneTeamController = this;
+							long value2 = num.Value;
+							bool goGownWaitSkillEnd2 = goGownWaitSkillEnd;
+							bool forceInheritTransform2 = forceInheritTransform;
+							bool canUseGoBattleSkill2 = canUseGoBattleSkill;
+							bool valueOrDefault3 = isNewItemUnderAiControl == true;
+							IRequestChangeRoleParams? requestChangeRoleParams = @params;
+							sceneTeamController.ResponseChangeRole(value2, goGownWaitSkillEnd2, forceInheritTransform2, canUseGoBattleSkill2, valueOrDefault3, (requestChangeRoleParams == null || requestChangeRoleParams.MechaDriverPoly != EMechaDriverUpdatePoly.Keep) ? EMechaDriverUpdatePoly.Restore : EMechaDriverUpdatePoly.Keep);
 						}
 					}
 				}
@@ -388,7 +763,7 @@ public class SceneTeamController : ControllerBase
 			SwitchRoleRequest val = new SwitchRoleRequest();
 			val.RoleId = item.GetConfigId;
 			val.SwitchType = switchType;
-			CombatNet.Instance.Call((ERequestMessageId)27457, (Entity?)(object)worldEntity, (IMessage)(object)val, null, null, value);
+			CombatNet.Instance.Call((ERequestMessageId)27038, (Entity?)(object)worldEntity, (IMessage)(object)val, null, null, value);
 		}
 	}
 
@@ -405,13 +780,14 @@ public class SceneTeamController : ControllerBase
 		return (SwitchRoleType)2;
 	}
 
-	private void ResponseChangeRole(long creatureDataId, bool goGownWaitSkillEnd = false, bool forceInheritTransform = true, bool canUseGoBattleSkill = true)
+	private void ResponseChangeRole(long creatureDataId, bool goGownWaitSkillEnd = false, bool forceInheritTransform = true, bool canUseGoBattleSkill = true, bool aiPossessWhenGoDown = false, EMechaDriverUpdatePoly mechaDriverPoly = EMechaDriverUpdatePoly.Keep)
 	{
 		SceneTeamModel instance = SceneTeamModel.Instance;
 		instance.RefreshLastTransform();
 		SceneTeamItem teamItem = instance.GetTeamItem(creatureDataId, new GetTeamItemOptions
 		{
-			ParamType = ETeamParamType.CreatureDataId
+			ParamType = ETeamParamType.CreatureDataId,
+			IncludeMecha = true
 		});
 		WorldEntity worldEntity = teamItem?.EntityHandle?.Entity;
 		if (worldEntity == null || teamItem == null || !teamItem.IsMyRole())
@@ -425,7 +801,9 @@ public class SceneTeamController : ControllerBase
 			UseGoBattleSkill = (canUseGoBattleSkill && !component.IsInQte),
 			CoolDown = instance.GetChangeRoleCooldown(),
 			GoDownWaitSkillEnd = goGownWaitSkillEnd,
-			ForceInheritTransform = forceInheritTransform
+			ForceInheritTransform = forceInheritTransform,
+			AiPossessWhenGoDown = aiPossessWhenGoDown,
+			MechaDriverPoly = mechaDriverPoly
 		});
 	}
 
@@ -438,7 +816,21 @@ public class SceneTeamController : ControllerBase
 		if (val.PlayerId == PlayerInfoModel.Instance.GetId())
 		{
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "通过换人推送切换角色", new ReadOnlySpan<(string, object)>(("UpCreatureId", (object)upEntityId)));
-			ResponseChangeRole(upEntityId);
+			EMechaDriverUpdatePoly mechaDriverPoly = EMechaDriverUpdatePoly.Keep;
+			SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+			SceneTeamItem? teamItem = SceneTeamModel.Instance.GetTeamItem(upEntityId, new GetTeamItemOptions
+			{
+				ParamType = ETeamParamType.CreatureDataId
+			});
+			if (teamItem != null && teamItem.IsMecha() && getCurrentTeamItem != null && !getCurrentTeamItem.IsMecha())
+			{
+				mechaDriverPoly = EMechaDriverUpdatePoly.UseGoDown;
+			}
+			if (teamItem != null && !teamItem.IsMecha() && getCurrentTeamItem != null && getCurrentTeamItem.IsMecha())
+			{
+				mechaDriverPoly = EMechaDriverUpdatePoly.Clear;
+			}
+			ResponseChangeRole(upEntityId, goGownWaitSkillEnd: false, forceInheritTransform: true, canUseGoBattleSkill: true, aiPossessWhenGoDown: false, mechaDriverPoly);
 			return;
 		}
 		long downEntityId = val.DownEntityId;
@@ -454,6 +846,7 @@ public class SceneTeamController : ControllerBase
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "联机换人同步上下场实体不同时存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
+		EventSystem.Instance.Emit(EEventName.OnBeforeOtherChangeRole, entity, entity2);
 		Transform transform = val.Transform;
 		Vector location = ((transform != null) ? Vector.Create((IVector)(object)transform.Pos) : null);
 		Rotator rotation = ((transform != null) ? Rotator.Create((IRotator)(object)transform.Rot) : null);
@@ -480,7 +873,7 @@ public class SceneTeamController : ControllerBase
 	public void RoleGoDownPush(Entity entity)
 	{
 		RoleGoDownPush message = RoleGoDownPush.Create();
-		CombatNet.Instance.Send((EPushMessageId)16452, entity, (IMessage)(object)message);
+		CombatNet.Instance.Send((EPushMessageId)18516, entity, (IMessage)(object)message);
 	}
 
 	private void RoleGoDownNotify(IMessage? msg, CallbackStatus? status)
@@ -495,6 +888,130 @@ public class SceneTeamController : ControllerBase
 		}
 		Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "联机前台不受控下场同步", new ReadOnlySpan<(string, object)>(("creatureDataId", (object)entityId)));
 		((Entity)entity.Entity).GetComponent<RoleTeamComponent>().SimulateGoDown(onStageWithoutControl: true);
+	}
+
+	public void AiTakeControlPush(Entity entity)
+	{
+		AiTakeControlPush val = AiTakeControlPush.Create();
+		val.IsActive = true;
+		CombatNet.Instance.Send((EPushMessageId)17003, entity, (IMessage)(object)val);
+	}
+
+	[CombatListen(/*Could not decode attribute arguments.*/)]
+	public static void AiTakeControlNotify(Entity entity, AiTakeControlNotify data, CombatCommon? combatCommon = null)
+	{
+		if (data.IsActive)
+		{
+			Log.Instance.Info((ELogModule)43, (ELogAuthor)114, "AiTakeControlNotify call SimulateGoBattle", new ReadOnlySpan<(string, object)>(("entity.Id", (object)((ObjectBase)entity).Id)));
+			entity.GetComponent<RoleTeamComponent>().SimulateGoBattle();
+		}
+	}
+
+	public void TryPushCustomBattleEvent(Entity owner, Entity target, int eventType, int eventSubType, int eventAction, long? preMessageId)
+	{
+		if (((ObjectBase)owner).Valid)
+		{
+			CreatureDataComponent component = owner.GetComponent<CreatureDataComponent>();
+			if (component != null && !component.IsClientEntity && component.IsRole() && component.GetCreatureDataId() > 0 && component.GetPlayerId() == CreatureModel.Instance.GetPlayerId())
+			{
+				if (SceneTeamModel.Instance.GetTeamItem(((ObjectBase)owner).Id, new GetTeamItemOptions
+				{
+					ParamType = ETeamParamType.EntityId,
+					OnlyMyRole = true
+				}) == null)
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("ownerEntityId", ((ObjectBase)owner).Id);
+					buffer[1] = ("eventType", eventType);
+					instance.Info((ELogModule)35, (ELogAuthor)18, "[CustomBattleEvent] BattleNetEventPush 协议 Send 失败: 本机当前编队中找不到 Owner", (ReadOnlySpan<(string, object)>)buffer);
+					return;
+				}
+				if ((!preMessageId.HasValue || preMessageId.GetValueOrDefault() == 0L) ? true : false)
+				{
+					Log instance2 = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+					buffer2[0] = ("ownerEntityId", ((ObjectBase)owner).Id);
+					buffer2[1] = ("eventType", eventType);
+					buffer2[2] = ("preMessageId", preMessageId);
+					instance2.Info((ELogModule)35, (ELogAuthor)18, "[CustomBattleEvent] BattleNetEventPush 协议 Send 失败: 缺少被动上下文", (ReadOnlySpan<(string, object)>)buffer2);
+					return;
+				}
+				CreatureDataComponent creatureDataComponent = ((target == owner) ? component : target.GetComponent<CreatureDataComponent>());
+				if (creatureDataComponent == null || creatureDataComponent.IsClientEntity)
+				{
+					Log instance3 = Log.Instance;
+					_003C_003Ey__InlineArray4<(string, object)> buffer3 = default;
+					buffer3[0] = ("ownerEntityId", ((ObjectBase)owner).Id);
+					buffer3[1] = ("targetLocalId", ((ObjectBase)target).Id);
+					buffer3[2] = ("eventType", eventType);
+					buffer3[3] = ("reason", (creatureDataComponent == null) ? "缺少 CreatureDataComponent" : "纯客户端实体");
+					instance3.Info((ELogModule)35, (ELogAuthor)18, "[CustomBattleEvent] BattleNetEventPush 协议 Send 失败: Target 无法用于网络同步", (ReadOnlySpan<(string, object)>)buffer3);
+					return;
+				}
+				long creatureDataId = creatureDataComponent.GetCreatureDataId();
+				if (creatureDataId <= 0)
+				{
+					Log instance4 = Log.Instance;
+					_003C_003Ey__InlineArray4<(string, object)> buffer4 = default;
+					buffer4[0] = ("ownerEntityId", ((ObjectBase)owner).Id);
+					buffer4[1] = ("targetLocalId", ((ObjectBase)target).Id);
+					buffer4[2] = ("targetCreatureDataId", creatureDataId);
+					buffer4[3] = ("eventType", eventType);
+					instance4.Info((ELogModule)35, (ELogAuthor)18, "[CustomBattleEvent] BattleNetEventPush 协议 Send 失败: Target 的网络实体 ID 无效", (ReadOnlySpan<(string, object)>)buffer4);
+				}
+				else
+				{
+					BattleNetEventPush val = BattleNetEventPush.Create();
+					BattleNetEventData val2 = (val.Event = BattleNetEventData.Create());
+					val2.EventType = (EBattleNetEventType)1;
+					val2.TargetEntityId = creatureDataId;
+					val2.EventParams.Add(eventType);
+					val2.EventParams.Add(eventSubType);
+					val2.EventParams.Add(eventAction);
+					CombatNet.Instance.Send((EPushMessageId)26171, owner, (IMessage)(object)val, preMessageId);
+				}
+				return;
+			}
+		}
+		Log instance5 = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
+		buffer5[0] = ("ownerEntityId", ((ObjectBase)owner).Id);
+		buffer5[1] = ("eventType", eventType);
+		instance5.Info((ELogModule)35, (ELogAuthor)18, "[CustomBattleEvent] BattleNetEventPush 协议 Send 失败: Owner 不是有效的本机网络角色", (ReadOnlySpan<(string, object)>)buffer5);
+	}
+
+	[CombatListen(/*Could not decode attribute arguments.*/)]
+	public static void OnBattleNetEventNotify(Entity? owner, BattleNetEventNotify? data, CombatCommon? combatCommon = null)
+	{
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Invalid comparison between Unknown and I4
+		BattleNetEventData val = ((data != null) ? data.Event : null);
+		if (owner == null || !((ObjectBase)owner).Valid || val == null || (int)val.EventType != 1 || val.TargetEntityId <= 0)
+		{
+			return;
+		}
+		RepeatedField<int> eventParams = val.EventParams;
+		if (eventParams.Count == 0)
+		{
+			return;
+		}
+		int num = eventParams[0];
+		int num2 = ((eventParams.Count > 1) ? eventParams[1] : 0);
+		int num3 = ((eventParams.Count > 2) ? eventParams[2] : 0);
+		if (num <= 0 || num2 < 0 || num3 < 0)
+		{
+			return;
+		}
+		EntityHandle entity = CreatureModel.Instance.GetEntity(val.TargetEntityId);
+		if (entity != null && !entity.PendingRemoving)
+		{
+			WorldEntity entity2 = entity.Entity;
+			if (entity2 != null && ((ObjectBase)entity2).Valid && ((Entity)entity2).IsInit)
+			{
+				Instance.EmitAbilityEvent<int, int, int, Entity>((Entity?)(object)entity2, EAbilityEventName.CustomBattleEvent, num, num, num2, num3, (Entity)(object)entity2);
+			}
+		}
 	}
 
 	private void SwitchSceneGroupNotify(IMessage? msg, CallbackStatus? status)
@@ -514,6 +1031,45 @@ public class SceneTeamController : ControllerBase
 		{
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "切换编队组推送", default(ReadOnlySpan<(string, object)>));
 			SceneTeamModel.Instance.SwitchGroup(val.PlayerId, (ETeamGroupType)val.Group);
+		}
+	}
+
+	private void SwitchGroupCurRoleNotify(IMessage? msg, CallbackStatus? status)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Expected Obj, but got Unknown
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Expected I4, but got Unknown
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		SwitchGroupCurRoleNotify val = (SwitchGroupCurRoleNotify)msg;
+		if (val == null)
+		{
+			return;
+		}
+		if (PlotModel.Instance.IsFormationMemoryShrunk)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("playerId", val.PlayerId);
+			buffer[1] = ("group", val.Group);
+			buffer[2] = ("curRoleId", val.CurRoleId);
+			instance.Info((ELogModule)43, (ELogAuthor)75, "编队当前角色推送：编队内存优化收缩态，拦截待还原统一处理", (ReadOnlySpan<(string, object)>)buffer);
+			return;
+		}
+		ETeamGroupType groupType = (ETeamGroupType)val.Group;
+		bool flag = val.PlayerId == PlayerInfoModel.Instance.GetId();
+		if (!SceneTeamModel.Instance.IsCurrentGroup(val.PlayerId, groupType))
+		{
+			bool flag2 = SceneTeamModel.Instance.SetGroupCurrentRole(val.PlayerId, groupType, val.CurRoleId);
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray5<(string, object)> buffer2 = default;
+			buffer2[0] = ("isSelf", flag);
+			buffer2[1] = ("playerId", val.PlayerId);
+			buffer2[2] = ("group", val.Group);
+			buffer2[3] = ("curRoleId", val.CurRoleId);
+			buffer2[4] = ("applied", flag2);
+			instance2.Info((ELogModule)43, (ELogAuthor)75, "编队当前角色推送", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -710,7 +1266,7 @@ public class SceneTeamController : ControllerBase
 				val.CurEntId = list2[0];
 			}
 		}
-		Net.Instance.Call((ERequestMessageId)16945, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25564, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -958,40 +1514,45 @@ public class SceneTeamController : ControllerBase
 		return false;
 	}
 
-	public bool IsMatchRoleOption(IList<IMatchRoleType> matchRoleOption)
+	public bool IsMatchRoleOption(IList<IMatchRoleType> matchRoleOption, EntityHandle? triggerEntityHandle = null)
 	{
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Invalid comparison between Unknown and I4
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Invalid comparison between Unknown and I4
+		//IL_0041: Expected I4, but got Unknown
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Invalid comparison between Unknown and I4
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
 		SceneTeamModel instance = SceneTeamModel.Instance;
 		bool isPhantomTeam = instance.IsPhantomTeam;
 		List<SceneTeamItem> teamItems = instance.GetTeamItems();
 		foreach (IMatchRoleType item in matchRoleOption)
 		{
 			EMatchRoleType type = item.Type;
-			if ((int)type != 0)
+			switch ((int)type)
 			{
-				if ((int)type != 1)
+			case 0:
+				if (!isPhantomTeam)
 				{
-					continue;
+					return true;
 				}
-				IMatchPhantomRole val = (IMatchPhantomRole)(object)((item is IMatchPhantomRole) ? item : null);
+				break;
+			case 1:
+			{
+				IMatchPhantomRole val2 = (IMatchPhantomRole)(object)((item is IMatchPhantomRole) ? item : null);
 				bool flag = false;
 				if (isPhantomTeam)
 				{
 					foreach (SceneTeamItem item2 in teamItems)
 					{
-						if (item2.GetConfigId == val.Id)
+						if (item2.GetConfigId == val2.Id)
 						{
 							flag = true;
 						}
 					}
 				}
-				if ((int)val.Compare.GetValueOrDefault() == 1)
+				if ((int)val2.Compare.GetValueOrDefault() == 1)
 				{
 					if (!flag)
 					{
@@ -1002,10 +1563,39 @@ public class SceneTeamController : ControllerBase
 				{
 					return true;
 				}
+				break;
 			}
-			else if (!isPhantomTeam)
+			case 2:
 			{
-				return true;
+				if (triggerEntityHandle == null)
+				{
+					return false;
+				}
+				IMatchAssistCharacterRole val = (IMatchAssistCharacterRole)(object)((item is IMatchAssistCharacterRole) ? item : null);
+				RoleTeamComponent component = ((Entity)triggerEntityHandle.Entity).GetComponent<RoleTeamComponent>();
+				if (component == null || component.GetTeamState() != ETeamState.OnStageWithAi)
+				{
+					return false;
+				}
+				int? num = ((Entity)triggerEntityHandle.Entity).GetComponent<CreatureDataComponent>()?.GetRoleId();
+				foreach (int character in val.Characters)
+				{
+					IReadOnlyList<TrialRoleInfo> configList = ConfigTrialRoleInfoByGroupId.GetConfigList(character, true);
+					if (configList == null)
+					{
+						continue;
+					}
+					foreach (TrialRoleInfo item3 in configList)
+					{
+						TrialRoleInfo current2 = item3;
+						if (current2.Id == num)
+						{
+							return true;
+						}
+					}
+				}
+				break;
+			}
 			}
 		}
 		return false;
@@ -1037,7 +1627,7 @@ public class SceneTeamController : ControllerBase
 		val.PlayerId = getCurrentTeamItem.GetPlayerId();
 		val.CurrentRoleId = getCurrentTeamItem.GetConfigId;
 		val.CurrentEntityId = getCurrentTeamItem.GetCreatureDataId();
-		CombatNet.Instance.Send((EPushMessageId)29219, (Entity)(object)worldEntity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)15491, (Entity)(object)worldEntity, (IMessage)(object)val);
 	}
 
 	public void EmitEvent(Entity? target, EEventName name)
@@ -1139,7 +1729,8 @@ public class SceneTeamController : ControllerBase
 	private IEnumerable<object> TargetToEmitEventTo(Entity target)
 	{
 		yield return target;
-		SceneTeamItem teamItem = SceneTeamModel.Instance.GetTeamItem(((ObjectBase)target).Id, new GetTeamItemOptions
+		SceneTeamModel sceneTeamModel = SceneTeamModel.Instance;
+		SceneTeamItem teamItem = sceneTeamModel.GetTeamItem(((ObjectBase)target).Id, new GetTeamItemOptions
 		{
 			ParamType = ETeamParamType.EntityId
 		});
@@ -1148,6 +1739,10 @@ public class SceneTeamController : ControllerBase
 			if (teamItem.IsMyRole())
 			{
 				yield return SceneTeam.Local;
+			}
+			if (sceneTeamModel.GetCurrentEntity?.Id == ((ObjectBase)target).Id)
+			{
+				yield return SceneTeam.Cur;
 			}
 			yield return SceneTeam.All;
 		}
@@ -1233,7 +1828,8 @@ public class SceneTeamController : ControllerBase
 	private IEnumerable<object> TargetToEmitAbilityEvent(Entity target)
 	{
 		yield return target;
-		SceneTeamItem teamItem = SceneTeamModel.Instance.GetTeamItem(((ObjectBase)target).Id, new GetTeamItemOptions
+		SceneTeamModel sceneTeamModel = SceneTeamModel.Instance;
+		SceneTeamItem teamItem = sceneTeamModel.GetTeamItem(((ObjectBase)target).Id, new GetTeamItemOptions
 		{
 			ParamType = ETeamParamType.EntityId
 		});
@@ -1242,6 +1838,10 @@ public class SceneTeamController : ControllerBase
 			if (teamItem.IsMyRole())
 			{
 				yield return SceneTeam.Local;
+			}
+			if (sceneTeamModel.GetCurrentEntity?.Id == ((ObjectBase)target).Id)
+			{
+				yield return SceneTeam.Cur;
 			}
 			yield return SceneTeam.All;
 		}

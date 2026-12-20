@@ -129,7 +129,7 @@ public class ProjectionPhotoView : UiTickViewBase
 					}
 					goto IL_0357;
 				}
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)32, "ProjectionPhotoView OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)32, "ProjectionPhotoView OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0357:
 				val.GetResult();
@@ -418,7 +418,7 @@ public class ProjectionPhotoView : UiTickViewBase
 		val2.EntityCfgId = component.GetPbDataId();
 		val2.ItemId = OpenParam.Config.ItemId;
 		val.ProjectionMachine = val2;
-		Net.Instance.Call((ERequestMessageId)23060, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26670, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -429,7 +429,7 @@ public class ProjectionPhotoView : UiTickViewBase
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("ErrorCode", (val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null));
-				instance.Error((ELogModule)107, (ELogAuthor)32, "ProjectionPhotoView RequestHandInItem failed", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)109, (ELogAuthor)32, "ProjectionPhotoView RequestHandInItem failed", new ReadOnlySpan<(string, object)>(in reference));
 			}
 		}), 0);
 	}

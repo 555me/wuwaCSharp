@@ -21,11 +21,6 @@ public struct IGuideLineCreatorScanOption : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGuideLineCreatorScanOption GetRootAsIGuideLineCreatorScanOption(ByteBuffer _bb)
 	{
 		return GetRootAsIGuideLineCreatorScanOption(_bb, default);
@@ -47,53 +42,5 @@ public struct IGuideLineCreatorScanOption : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGuideLineCreatorScanOption> CreateIGuideLineCreatorScanOption(FlatBufferBuilder builder, int ResponseRange = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddResponseRange(builder, ResponseRange);
-		return EndIGuideLineCreatorScanOption(builder);
-	}
-
-	public static void StartIGuideLineCreatorScanOption(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddResponseRange(FlatBufferBuilder builder, int responseRange)
-	{
-		builder.AddInt(0, responseRange, 0);
-	}
-
-	public static Offset<IGuideLineCreatorScanOption> EndIGuideLineCreatorScanOption(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGuideLineCreatorScanOption>(builder.EndTable());
-	}
-
-	public IGuideLineCreatorScanOptionT UnPack()
-	{
-		IGuideLineCreatorScanOptionT guideLineCreatorScanOptionT = new IGuideLineCreatorScanOptionT();
-		UnPackTo(guideLineCreatorScanOptionT);
-		return guideLineCreatorScanOptionT;
-	}
-
-	public void UnPackTo(IGuideLineCreatorScanOptionT _o)
-	{
-		_o.ResponseRange = ResponseRange;
-	}
-
-	public static Offset<IGuideLineCreatorScanOption> Pack(FlatBufferBuilder builder, IGuideLineCreatorScanOptionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGuideLineCreatorScanOption(builder, _o.ResponseRange);
 	}
 }

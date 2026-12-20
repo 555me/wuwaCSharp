@@ -13,9 +13,9 @@ public sealed class WorldBlackboardRequest : IMessage<WorldBlackboardRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ParamsFieldNumber = 10;
+	public const int ParamsFieldNumber = 3;
 
-	private static readonly FieldCodec<BlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<BlackboardParam>(82u, BlackboardParam.Parser);
+	private static readonly FieldCodec<BlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<BlackboardParam>(26u, BlackboardParam.Parser);
 
 	private readonly RepeatedField<BlackboardParam> params_ = new RepeatedField<BlackboardParam>();
 
@@ -160,7 +160,7 @@ public sealed class WorldBlackboardRequest : IMessage<WorldBlackboardRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

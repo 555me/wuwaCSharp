@@ -11,11 +11,11 @@ public sealed class LevelPlayRewardRequest : IMessage<LevelPlayRewardRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int ExchangeCountFieldNumber = 13;
+	public const int ExchangeCountFieldNumber = 11;
 
 	private int exchangeCount_;
 
@@ -153,12 +153,12 @@ public sealed class LevelPlayRewardRequest : IMessage<LevelPlayRewardRequest>, I
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
 		}
 		if (ExchangeCount != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ExchangeCount);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class LevelPlayRewardRequest : IMessage<LevelPlayRewardRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 56u:
 				EntityId = input.ReadInt64();
 				break;
-			case 104u:
+			case 88u:
 				ExchangeCount = input.ReadInt32();
 				break;
 			}

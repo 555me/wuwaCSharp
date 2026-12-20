@@ -12,28 +12,28 @@ public sealed class PlaceItemOnBoardRequest : IMessage<PlaceItemOnBoardRequest>,
 	public enum PositionAndRotateSetOneofCase
 	{
 		None = 0,
-		PosRot = 10
+		PosRot = 3
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetBoardEntityIdFieldNumber = 1;
+	public const int TargetBoardEntityIdFieldNumber = 5;
 
 	private long targetBoardEntityId_;
 
-	public const int PlacementEntityIdFieldNumber = 15;
+	public const int PlacementEntityIdFieldNumber = 8;
 
 	private long placementEntityId_;
 
-	public const int ToPlaceFieldNumber = 12;
+	public const int ToPlaceFieldNumber = 11;
 
 	private int toPlace_;
 
-	public const int PosOnBoardFieldNumber = 13;
+	public const int PosOnBoardFieldNumber = 12;
 
 	private BoardGridPositionInfo posOnBoard_;
 
-	public const int PosRotFieldNumber = 10;
+	public const int PosRotFieldNumber = 3;
 
 	private object positionAndRotateSet_;
 
@@ -265,30 +265,30 @@ public sealed class PlaceItemOnBoardRequest : IMessage<PlaceItemOnBoardRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TargetBoardEntityId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(TargetBoardEntityId);
-		}
 		if (positionAndRotateSetCase_ == PositionAndRotateSetOneofCase.PosRot)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)PosRot);
+		}
+		if (TargetBoardEntityId != 0L)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(TargetBoardEntityId);
+		}
+		if (PlacementEntityId != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(PlacementEntityId);
 		}
 		if (ToPlace != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ToPlace);
 		}
 		if (posOnBoard_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)PosOnBoard);
-		}
-		if (PlacementEntityId != 0L)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt64(PlacementEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -386,10 +386,7 @@ public sealed class PlaceItemOnBoardRequest : IMessage<PlaceItemOnBoardRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				TargetBoardEntityId = input.ReadInt64();
-				break;
-			case 82u:
+			case 26u:
 			{
 				PositionAndRotate positionAndRotate = new PositionAndRotate();
 				if (positionAndRotateSetCase_ == PositionAndRotateSetOneofCase.PosRot)
@@ -400,18 +397,21 @@ public sealed class PlaceItemOnBoardRequest : IMessage<PlaceItemOnBoardRequest>,
 				PosRot = positionAndRotate;
 				break;
 			}
-			case 96u:
+			case 40u:
+				TargetBoardEntityId = input.ReadInt64();
+				break;
+			case 64u:
+				PlacementEntityId = input.ReadInt64();
+				break;
+			case 88u:
 				ToPlace = input.ReadInt32();
 				break;
-			case 106u:
+			case 98u:
 				if (posOnBoard_ == null)
 				{
 					PosOnBoard = new BoardGridPositionInfo();
 				}
 				input.ReadMessage((IMessage)(object)PosOnBoard);
-				break;
-			case 120u:
-				PlacementEntityId = input.ReadInt64();
 				break;
 			}
 		}

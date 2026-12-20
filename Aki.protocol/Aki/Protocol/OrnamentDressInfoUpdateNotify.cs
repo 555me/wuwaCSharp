@@ -13,9 +13,9 @@ public sealed class OrnamentDressInfoUpdateNotify : IMessage<OrnamentDressInfoUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OrnamentDressInfosFieldNumber = 4;
+	public const int OrnamentDressInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<OrnamentDressInfo> _repeated_ornamentDressInfos_codec = FieldCodec.ForMessage<OrnamentDressInfo>(34u, OrnamentDressInfo.Parser);
+	private static readonly FieldCodec<OrnamentDressInfo> _repeated_ornamentDressInfos_codec = FieldCodec.ForMessage<OrnamentDressInfo>(82u, OrnamentDressInfo.Parser);
 
 	private readonly RepeatedField<OrnamentDressInfo> ornamentDressInfos_ = new RepeatedField<OrnamentDressInfo>();
 
@@ -160,7 +160,7 @@ public sealed class OrnamentDressInfoUpdateNotify : IMessage<OrnamentDressInfoUp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

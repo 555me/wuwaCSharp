@@ -13,23 +13,23 @@ public sealed class MixDrinkSettleRequest : IMessage<MixDrinkSettleRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RequireIdFieldNumber = 8;
+	public const int RequireIdFieldNumber = 10;
 
 	private int requireId_;
 
-	public const int BaseDrinksFieldNumber = 15;
+	public const int BaseDrinksFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_baseDrinks_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_baseDrinks_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> baseDrinks_ = new RepeatedField<int>();
 
-	public const int BatchingFieldNumber = 12;
+	public const int BatchingFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_batching_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_batching_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> batching_ = new RepeatedField<int>();
 
-	public const int OrnaFieldNumber = 5;
+	public const int OrnaFieldNumber = 8;
 
 	private int orna_;
 
@@ -217,17 +217,17 @@ public sealed class MixDrinkSettleRequest : IMessage<MixDrinkSettleRequest>, IMe
 			output.WriteRawTag((byte)8);
 			output.WriteInt32(LikePoint);
 		}
+		batching_.WriteTo(ref output, _repeated_batching_codec);
 		if (Orna != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Orna);
 		}
 		if (RequireId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(RequireId);
 		}
-		batching_.WriteTo(ref output, _repeated_batching_codec);
 		baseDrinks_.WriteTo(ref output, _repeated_baseDrinks_codec);
 		if (_unknownFields != null)
 		{
@@ -307,18 +307,18 @@ public sealed class MixDrinkSettleRequest : IMessage<MixDrinkSettleRequest>, IMe
 			case 8u:
 				LikePoint = input.ReadInt32();
 				break;
-			case 40u:
-				Orna = input.ReadInt32();
-				break;
-			case 64u:
-				RequireId = input.ReadInt32();
-				break;
-			case 96u:
-			case 98u:
+			case 16u:
+			case 18u:
 				batching_.AddEntriesFrom(ref input, _repeated_batching_codec);
 				break;
-			case 120u:
-			case 122u:
+			case 64u:
+				Orna = input.ReadInt32();
+				break;
+			case 80u:
+				RequireId = input.ReadInt32();
+				break;
+			case 104u:
+			case 106u:
 				baseDrinks_.AddEntriesFrom(ref input, _repeated_baseDrinks_codec);
 				break;
 			}

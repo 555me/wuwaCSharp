@@ -13,9 +13,9 @@ public sealed class AdventureUpdateNotify : IMessage<AdventureUpdateNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AdventureManualDataFieldNumber = 12;
+	public const int AdventureManualDataFieldNumber = 4;
 
-	private static readonly FieldCodec<AdventureManualData> _repeated_adventureManualData_codec = FieldCodec.ForMessage<AdventureManualData>(98u, Aki.Protocol.AdventureManualData.Parser);
+	private static readonly FieldCodec<AdventureManualData> _repeated_adventureManualData_codec = FieldCodec.ForMessage<AdventureManualData>(34u, Aki.Protocol.AdventureManualData.Parser);
 
 	private readonly RepeatedField<AdventureManualData> adventureManualData_ = new RepeatedField<AdventureManualData>();
 
@@ -160,7 +160,7 @@ public sealed class AdventureUpdateNotify : IMessage<AdventureUpdateNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

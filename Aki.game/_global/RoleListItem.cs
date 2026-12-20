@@ -218,12 +218,12 @@ public class RoleListItem : GridProxyAbstract<RoleListItemData>
 
 	private void UpdateRoleTeamNormal(int roleId)
 	{
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
 		SceneTeamItem sceneTeamItem = null;
 		int val = 1;
-		for (int i = 0; i < teamItems.Count; i++)
+		for (int i = 0; i < teamNormalRoleItems.Count; i++)
 		{
-			SceneTeamItem sceneTeamItem2 = teamItems[i];
+			SceneTeamItem sceneTeamItem2 = teamNormalRoleItems[i];
 			if (sceneTeamItem2.GetConfigId == roleId)
 			{
 				sceneTeamItem = sceneTeamItem2;

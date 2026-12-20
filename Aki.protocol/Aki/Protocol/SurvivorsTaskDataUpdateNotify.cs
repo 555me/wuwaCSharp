@@ -11,7 +11,7 @@ public sealed class SurvivorsTaskDataUpdateNotify : IMessage<SurvivorsTaskDataUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityTaskDataFieldNumber = 7;
+	public const int ActivityTaskDataFieldNumber = 3;
 
 	private ActivityTaskData activityTaskData_;
 
@@ -126,7 +126,7 @@ public sealed class SurvivorsTaskDataUpdateNotify : IMessage<SurvivorsTaskDataUp
 	{
 		if (activityTaskData_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)ActivityTaskData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class SurvivorsTaskDataUpdateNotify : IMessage<SurvivorsTaskDataUp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

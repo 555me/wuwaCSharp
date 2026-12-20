@@ -19,14 +19,14 @@ public class RedDotBattleViewQuestBtn : RedDotBase
 		Dictionary<int, bool> allRedDotData = QuestNewModel.Instance.GetAllRedDotData();
 		Log instance = Log.Instance;
 		(string, object) reference = ("红点数据量", allRedDotData?.Count);
-		instance.Info((ELogModule)104, (ELogAuthor)19, "开始检测主界面任务红点", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)106, (ELogAuthor)19, "开始检测主界面任务红点", new ReadOnlySpan<(string, object)>(in reference));
 		foreach (KeyValuePair<int, bool> item in allRedDotData)
 		{
 			int key = item.Key;
 			Quest quest = QuestNewModel.Instance.GetQuest(key);
 			if (quest != null && quest.CanShowInUiPanel())
 			{
-				Log.Instance.Info((ELogModule)104, (ELogAuthor)19, "主界面任务红点", new ReadOnlySpan<(string, object)>(("红点任务", (object)quest.Id)));
+				Log.Instance.Info((ELogModule)106, (ELogAuthor)19, "主界面任务红点", new ReadOnlySpan<(string, object)>(("红点任务", (object)quest.Id)));
 				return true;
 			}
 		}

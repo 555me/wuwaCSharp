@@ -288,7 +288,7 @@ public class DangoAbyssPluginRecoveryView(UiViewInfo viewInfo) : UiViewBase(view
 	{
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)76, "OnClickConfirm", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)76, "OnClickConfirm", default(ReadOnlySpan<(string, object)>));
 		GetItem(11).SetUIActive(false);
 		((ULGUIBehaviour)GetButton(12)).RootUIComp.Get().SetUIActive(false);
 		Dictionary<int, int> recoverySelectionCountMap = DangoAbyssModel.Instance.GetRecoverySelectionCountMap(Selection);

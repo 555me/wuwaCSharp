@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -36,11 +34,6 @@ public struct IPreloadSubLevels : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPreloadSubLevels GetRootAsIPreloadSubLevels(ByteBuffer _bb)
 	{
 		return GetRootAsIPreloadSubLevels(_bb, default);
@@ -72,122 +65,5 @@ public struct IPreloadSubLevels : IFlatbufferObject
 			return null;
 		}
 		return __p.__string(__p.__vector(num) + j * 4);
-	}
-
-	public static Offset<IPreloadSubLevels> CreateIPreloadSubLevels(FlatBufferBuilder builder, ESwitchSubLevelsType Type = ESwitchSubLevelsType.Directly, VectorOffset PreloadLevelsOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPreloadLevels(builder, PreloadLevelsOffset);
-		AddType(builder, Type);
-		return EndIPreloadSubLevels(builder);
-	}
-
-	public static void StartIPreloadSubLevels(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESwitchSubLevelsType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPreloadLevels(FlatBufferBuilder builder, VectorOffset preloadLevelsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, preloadLevelsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreatePreloadLevelsVector(FlatBufferBuilder builder, StringOffset[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreatePreloadLevelsVectorBlock(FlatBufferBuilder builder, StringOffset[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<StringOffset>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreatePreloadLevelsVectorBlock(FlatBufferBuilder builder, ArraySegment<StringOffset> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<StringOffset>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreatePreloadLevelsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<StringOffset>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartPreloadLevelsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IPreloadSubLevels> EndIPreloadSubLevels(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPreloadSubLevels>(builder.EndTable());
-	}
-
-	public IPreloadSubLevelsT UnPack()
-	{
-		IPreloadSubLevelsT preloadSubLevelsT = new IPreloadSubLevelsT();
-		UnPackTo(preloadSubLevelsT);
-		return preloadSubLevelsT;
-	}
-
-	public void UnPackTo(IPreloadSubLevelsT _o)
-	{
-		_o.Type = Type;
-		_o.PreloadLevels = new List<string>();
-		for (int i = 0; i < PreloadLevelsLength; i++)
-		{
-			_o.PreloadLevels.Add(PreloadLevels(i));
-		}
-	}
-
-	public static Offset<IPreloadSubLevels> Pack(FlatBufferBuilder builder, IPreloadSubLevelsT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset preloadLevelsOffset = default;
-		if (_o.PreloadLevels != null)
-		{
-			StringOffset[] array = new StringOffset[_o.PreloadLevels.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = builder.CreateString(_o.PreloadLevels[i]);
-			}
-			preloadLevelsOffset = CreatePreloadLevelsVector(builder, array);
-		}
-		return CreateIPreloadSubLevels(builder, _o.Type, preloadLevelsOffset);
 	}
 }

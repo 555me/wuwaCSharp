@@ -11,19 +11,19 @@ public sealed class HonamiStoryLockItemResponse : IMessage<HonamiStoryLockItemRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int BackPackIdFieldNumber = 7;
+	public const int BackPackIdFieldNumber = 11;
 
 	private int backPackId_;
 
-	public const int ItemUidFieldNumber = 1;
+	public const int ItemUidFieldNumber = 13;
 
 	private int itemUid_;
 
-	public const int IsLockFieldNumber = 3;
+	public const int IsLockFieldNumber = 12;
 
 	private bool isLock_;
 
@@ -205,24 +205,24 @@ public sealed class HonamiStoryLockItemResponse : IMessage<HonamiStoryLockItemRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ItemUid != 0)
+		if (BackPackId != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ItemUid);
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(BackPackId);
 		}
 		if (IsLock)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(IsLock);
 		}
-		if (BackPackId != 0)
+		if (ItemUid != 0)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(BackPackId);
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(ItemUid);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -304,16 +304,16 @@ public sealed class HonamiStoryLockItemResponse : IMessage<HonamiStoryLockItemRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ItemUid = input.ReadInt32();
-				break;
-			case 24u:
-				IsLock = input.ReadBool();
-				break;
-			case 56u:
+			case 88u:
 				BackPackId = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
+				IsLock = input.ReadBool();
+				break;
+			case 104u:
+				ItemUid = input.ReadInt32();
+				break;
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

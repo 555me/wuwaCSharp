@@ -60,7 +60,7 @@ public class MotorParkourController : ActivityControllerBase
 				List<MotorParkourActivityData> activityDataList = motorParkourController.GetActivityDataList();
 				if (activityDataList.Count == 0)
 				{
-					Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -133,16 +133,16 @@ public class MotorParkourController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16941, (Action<IMessage, CallbackStatus>)UpdateMotorParkourLevel);
-		Net.Instance.Register((ENotifyMessageId)25444, (Action<IMessage, CallbackStatus>)OnMotorParkourResultNotify);
-		Net.Instance.Register((ENotifyMessageId)27385, (Action<IMessage, CallbackStatus>)OnMotorParkourStartNotify);
+		Net.Instance.Register((ENotifyMessageId)16381, (Action<IMessage, CallbackStatus>)UpdateMotorParkourLevel);
+		Net.Instance.Register((ENotifyMessageId)16876, (Action<IMessage, CallbackStatus>)OnMotorParkourResultNotify);
+		Net.Instance.Register((ENotifyMessageId)15859, (Action<IMessage, CallbackStatus>)OnMotorParkourStartNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16941);
-		Net.Instance.UnRegister((ENotifyMessageId)25444);
-		Net.Instance.UnRegister((ENotifyMessageId)27385);
+		Net.Instance.UnRegister((ENotifyMessageId)16381);
+		Net.Instance.UnRegister((ENotifyMessageId)16876);
+		Net.Instance.UnRegister((ENotifyMessageId)15859);
 	}
 
 	protected override void OnAddEvents()
@@ -278,7 +278,7 @@ public class MotorParkourController : ActivityControllerBase
 		buffer[0] = ("isWin", val.IsSuccess);
 		buffer[1] = ("levelId", val.MotorParkourId);
 		buffer[2] = ("time", val.TimeRecord);
-		instance.Info((ELogModule)313, (ELogAuthor)72, "摩托跑酷结算通知", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)316, (ELogAuthor)72, "摩托跑酷结算通知", (ReadOnlySpan<(string, object)>)buffer);
 		StartFlowTime = 0L;
 		if (UiManager.Instance.IsViewOpen(EUiViewName.MotorParkourTimerView))
 		{
@@ -327,7 +327,7 @@ public class MotorParkourController : ActivityControllerBase
 		MotorParkourLevelRewardRequest val = MotorParkourLevelRewardRequest.Create();
 		val.MotorParkourId = levelId;
 		val.RewardIdxs.AddRange((IEnumerable<int>)canReceiveRewardIndex);
-		Net.Instance.Call((ERequestMessageId)18192, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25301, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -336,7 +336,7 @@ public class MotorParkourController : ActivityControllerBase
 			MotorParkourLevelRewardResponse val2 = (MotorParkourLevelRewardResponse)msg;
 			if (val2 != null && (int)val2.Error != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 21142);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 26452);
 			}
 		}), 0);
 	}
@@ -346,7 +346,7 @@ public class MotorParkourController : ActivityControllerBase
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000d: Expected Obj, but got Unknown
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		MotorParkourCtx motorParkourCtx = new MotorParkourCtx
 		{
 			MotorParkourId = levelId
@@ -400,7 +400,7 @@ public class MotorParkourController : ActivityControllerBase
 			MotorParkourActivityData activityDataById = GetActivityDataById(value.ActivityId);
 			if (activityDataById == null)
 			{
-				Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			value = motorParkourLevelByInstId.Value;
@@ -414,7 +414,7 @@ public class MotorParkourController : ActivityControllerBase
 		List<MotorParkourActivityData> activityDataList = GetActivityDataList();
 		if (activityDataList.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "摩托跑酷活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		MotorParkourActivityData activityData = activityDataList[0];

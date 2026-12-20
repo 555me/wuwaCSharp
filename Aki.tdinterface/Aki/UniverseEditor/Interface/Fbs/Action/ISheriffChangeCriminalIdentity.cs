@@ -34,11 +34,6 @@ public struct ISheriffChangeCriminalIdentity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISheriffChangeCriminalIdentity GetRootAsISheriffChangeCriminalIdentity(ByteBuffer _bb)
 	{
 		return GetRootAsISheriffChangeCriminalIdentity(_bb, default);
@@ -60,60 +55,5 @@ public struct ISheriffChangeCriminalIdentity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISheriffChangeCriminalIdentity> CreateISheriffChangeCriminalIdentity(FlatBufferBuilder builder, int CriminalId = 0, int IdentityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddIdentityId(builder, IdentityId);
-		AddCriminalId(builder, CriminalId);
-		return EndISheriffChangeCriminalIdentity(builder);
-	}
-
-	public static void StartISheriffChangeCriminalIdentity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddCriminalId(FlatBufferBuilder builder, int criminalId)
-	{
-		builder.AddInt(0, criminalId, 0);
-	}
-
-	public static void AddIdentityId(FlatBufferBuilder builder, int identityId)
-	{
-		builder.AddInt(1, identityId, 0);
-	}
-
-	public static Offset<ISheriffChangeCriminalIdentity> EndISheriffChangeCriminalIdentity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISheriffChangeCriminalIdentity>(builder.EndTable());
-	}
-
-	public ISheriffChangeCriminalIdentityT UnPack()
-	{
-		ISheriffChangeCriminalIdentityT sheriffChangeCriminalIdentityT = new ISheriffChangeCriminalIdentityT();
-		UnPackTo(sheriffChangeCriminalIdentityT);
-		return sheriffChangeCriminalIdentityT;
-	}
-
-	public void UnPackTo(ISheriffChangeCriminalIdentityT _o)
-	{
-		_o.CriminalId = CriminalId;
-		_o.IdentityId = IdentityId;
-	}
-
-	public static Offset<ISheriffChangeCriminalIdentity> Pack(FlatBufferBuilder builder, ISheriffChangeCriminalIdentityT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISheriffChangeCriminalIdentity(builder, _o.CriminalId, _o.IdentityId);
 	}
 }

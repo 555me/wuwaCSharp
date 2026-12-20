@@ -35,8 +35,27 @@ public class AiStateMachineConditionCheckGroupPatrol : AiStateMachineCondition
 
 	protected override bool OnInit(CombatStateMachineDefine.Fsm.Condition condition)
 	{
-		RegisterEvents();
+		if (Node.IsAnyStateNode)
+		{
+			RegisterEvents();
+		}
 		return true;
+	}
+
+	protected override void OnEnter()
+	{
+		if (!Node.IsAnyStateNode)
+		{
+			RegisterEvents();
+		}
+	}
+
+	protected override void OnExit()
+	{
+		if (!Node.IsAnyStateNode)
+		{
+			UnregisterEvents();
+		}
 	}
 
 	protected override void OnClear()

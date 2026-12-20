@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using CSharpScript.Game.Common.Event;
@@ -80,10 +79,6 @@ public class AutoPilotModel : ModelBase
 
 	public Entity? VehicleEntity;
 
-	public CustomPromise<bool>? ExitMovieModeWithRideShareQuitPromise;
-
-	public CustomPromise<bool>? EnterRideSharePromise;
-
 	public double HighLightSampleDist;
 
 	public double AutoPilotRoadWayWidthOffset;
@@ -158,7 +153,6 @@ public class AutoPilotModel : ModelBase
 	private void AddEvents()
 	{
 		EventSystem.Instance.Add<ITrackData>(EEventName.UnTrackMark, OnUnTrackMark);
-		EventSystem.Instance.Add<bool, bool>(EEventName.OnMovieMotorRideSharingModeChangeResponse, OnMovieMotorRideSharingModeChangeResponse);
 	}
 
 	private void InitParameters()
@@ -231,7 +225,7 @@ public class AutoPilotModel : ModelBase
 				Dictionary<int, AutoPilotDefine.IAutoPilotCircles> mapIdToCirclePathMap2 = MapIdToCirclePathMap;
 				AutoPilotCircles autoPilotCircles2 = new AutoPilotCircles
 				{
-					RoadBuildIdArray = current.RoadBuildIdArrayIter().ToList()
+					RoadBuildIdArray = NoLinq.ToList<int>(current.RoadBuildIdArrayIter())
 				};
 				num = 1;
 				List<int> list3 = new List<int>(num);
@@ -298,6 +292,9 @@ public class AutoPilotModel : ModelBase
 					TargetPos = TrackingMarkItem.WorldPosition,
 					MapId = TrackingMarkItem.MapId
 				});
+			}
+			if (TrackingMarkItem != null)
+			{
 				EventSystem.Instance.Emit(EEventName.OnMarkItemAutoPilotTrackStateChange, TrackingMarkItem.MarkType, TrackingMarkItem.MarkId);
 			}
 			if (trackingMarkItem != null)
@@ -321,15 +318,22 @@ public class AutoPilotModel : ModelBase
 
 	public void ClearCirclePathResult()
 	{
-		CirclePathResult = null;
+		if (CirclePathResult != null)
+		{
+			CirclePathResult.Clear();
+			CirclePathResult = null;
+			EventSystem.Instance.Emit(EEventName.OnUpdateAutoPilotLine);
+		}
 	}
 
 	public void SetTrackingData(AutoPilotDefine.IAutoPilotTrackingData trackingData)
 	{
 		TrackingData = trackingData;
+		ClearFindPathResult();
+		FindPathResult = new AutoPilotFindPathResult();
+		AutoPilotController.Instance.AddTick(RefreshFindPath);
 		RefreshFindPath();
 		EventSystem.Instance.Emit(EEventName.OnUpdateAutoPilotLine);
-		AutoPilotController.Instance.AddTick(RefreshFindPath);
 	}
 
 	public void ClearTrackingData()
@@ -359,15 +363,9 @@ public class AutoPilotModel : ModelBase
 
 	public void RefreshFindPath(float? _ = null)
 	{
-		if (ActorComp == null)
+		if (ActorComp == null || FindPathResult == null)
 		{
 			return;
-		}
-		bool flag = false;
-		if (FindPathResult == null)
-		{
-			FindPathResult = new AutoPilotFindPathResult();
-			flag = true;
 		}
 		if (IsInAutoPilotInner)
 		{
@@ -375,7 +373,7 @@ public class AutoPilotModel : ModelBase
 		}
 		else
 		{
-			if (!flag && !FindPathResult.IsNeedRefreshByFindPath(ActorComp.ActorLocationProxy))
+			if (!FindPathResult.IsNeedRefreshByFindPath(ActorComp.ActorLocationProxy))
 			{
 				return;
 			}
@@ -389,7 +387,7 @@ public class AutoPilotModel : ModelBase
 			ITransportFindPathResult transportFindPathResult = TransportNetworkController.Instance.FindPath(ActorComp.ActorLocationProxy, targetPos, isFindPathForAutopilotRoute: true, isEmitEvent: false, IsDebugMode);
 			if (transportFindPathResult == null)
 			{
-				Log.Instance.Error((ELogModule)305, (ELogAuthor)88, "TransportNetworkController.FindPath return null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)308, (ELogAuthor)88, "TransportNetworkController.FindPath return null", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -557,7 +555,7 @@ public class AutoPilotModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("value", value);
 		buffer[1] = ("reason", reason);
-		instance.Info((ELogModule)305, (ELogAuthor)88, "设置可巡航的状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)308, (ELogAuthor)88, "设置可巡航的状态", (ReadOnlySpan<(string, object)>)buffer);
 		AutoPilotController.Instance.RefreshHighLightExploreSkill();
 		if (value == AutoPilotDefine.EEnableAutoPilot.Dest)
 		{
@@ -601,7 +599,7 @@ public class AutoPilotModel : ModelBase
 		MapIdToCirclePathMap.TryGetValue(MapModel.Instance.CurrentWorldMapConfigId, out AutoPilotDefine.IAutoPilotCircles value);
 		if (value == null)
 		{
-			Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "当前没有环路数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "当前没有环路数据", default(ReadOnlySpan<(string, object)>));
 			SetEnableAutoPilot(AutoPilotDefine.EEnableAutoPilot.Disable, AutoPilotDefine.EDisableAutoPilotReason.NoCirclePath);
 			return;
 		}
@@ -769,22 +767,9 @@ public class AutoPilotModel : ModelBase
 		return false;
 	}
 
-	private void OnMovieMotorRideSharingModeChangeResponse(bool enable, bool success)
-	{
-		if (!enable)
-		{
-			ExitMovieModeWithRideShareQuitPromise?.SetResult(success);
-		}
-		else
-		{
-			EnterRideSharePromise?.SetResult(success);
-		}
-	}
-
 	private void RemoveEvents()
 	{
 		EventSystem.Instance.Remove<ITrackData>(EEventName.UnTrackMark, OnUnTrackMark);
-		EventSystem.Instance.Remove<bool, bool>(EEventName.OnMovieMotorRideSharingModeChangeResponse, OnMovieMotorRideSharingModeChangeResponse);
 	}
 
 	protected override bool OnClear()
@@ -792,8 +777,6 @@ public class AutoPilotModel : ModelBase
 		ClearData();
 		MapIdToCirclePathMap.Clear();
 		RemoveEvents();
-		EnterRideSharePromise = null;
-		ExitMovieModeWithRideShareQuitPromise = null;
 		MovieModeCameraRowNameArray.Clear();
 		return true;
 	}

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct CookFixTool : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ItemsCache;
+	private Dictionary<int, int>? ItemsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -133,13 +132,7 @@ public struct CookFixTool : IFlatbufferObject
 	{
 		if (ItemsCache == null)
 		{
-			ItemsCache = ItemsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ItemsCache = ItemsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetItemsFrozenDict()
-	{
-		EnsureItemsCacheIfNeeded();
-		return ItemsCache;
 	}
 }

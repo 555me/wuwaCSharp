@@ -11,7 +11,7 @@ public sealed class EntityAdsorbRequest : IMessage<EntityAdsorbRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 3;
 
 	private int entityId_;
 
@@ -126,7 +126,7 @@ public sealed class EntityAdsorbRequest : IMessage<EntityAdsorbRequest>, IMessag
 	{
 		if (EntityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EntityAdsorbRequest : IMessage<EntityAdsorbRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

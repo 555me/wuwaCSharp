@@ -13,9 +13,9 @@ public sealed class RefreshBuffDurationPush : IMessage<RefreshBuffDurationPush>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuffIdsFieldNumber = 4;
+	public const int BuffIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<long> _repeated_buffIds_codec = FieldCodec.ForInt64(34u);
+	private static readonly FieldCodec<long> _repeated_buffIds_codec = FieldCodec.ForInt64(58u);
 
 	private readonly RepeatedField<long> buffIds_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class RefreshBuffDurationPush : IMessage<RefreshBuffDurationPush>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32 && num != 34)
+			if (num != 56 && num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

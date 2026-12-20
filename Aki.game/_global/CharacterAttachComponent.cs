@@ -460,7 +460,7 @@ public class CharacterAttachComponent : EntityComponent, IStaticVariableResetter
 		val2.PartId = AttachPartInfoIndex;
 		val.CombinePartInfo = val2;
 		val.TargetEntity = CreatureModel.Instance.GetCreatureDataId(AttachTargetHandle.Id);
-		CombatNet.Instance.Call((ERequestMessageId)28910, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)29749, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -544,7 +544,7 @@ public class CharacterAttachComponent : EntityComponent, IStaticVariableResetter
 		DissolveCombineRelationRequest val = new DissolveCombineRelationRequest();
 		val.EntityA = CreatureModel.Instance.GetCreatureDataId(((ObjectBase)((EntityComponent)this).Entity).Id);
 		val.EntityB = CreatureModel.Instance.GetCreatureDataId(AttachTargetHandle.Id);
-		CombatNet.Instance.Call((ERequestMessageId)20585, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)22155, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -591,9 +591,13 @@ public class CharacterAttachComponent : EntityComponent, IStaticVariableResetter
 
 	private void ClearAttachState()
 	{
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		if (AttachState == EAttachState.Detach)
+		{
+			return;
+		}
 		if (AttachTag.HasValue)
 		{
 			TagComp?.RemoveTag(GameplayTagExtensions.TagId(AttachTag.Value));

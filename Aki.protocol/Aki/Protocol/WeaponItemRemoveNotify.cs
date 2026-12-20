@@ -13,9 +13,9 @@ public sealed class WeaponItemRemoveNotify : IMessage<WeaponItemRemoveNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponItemIncrIdListFieldNumber = 7;
+	public const int WeaponItemIncrIdListFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_weaponItemIncrIdList_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_weaponItemIncrIdList_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> weaponItemIncrIdList_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class WeaponItemRemoveNotify : IMessage<WeaponItemRemoveNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56 && num != 58)
+			if (num != 64 && num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -11,11 +11,11 @@ public sealed class FriendApplySendRequest : IMessage<FriendApplySendRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
-	public const int WayFieldNumber = 2;
+	public const int WayFieldNumber = 10;
 
 	private FriendApplyWay way_;
 
@@ -151,15 +151,15 @@ public sealed class FriendApplySendRequest : IMessage<FriendApplySendRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Way != FriendApplyWay.Search)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)Way);
-		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Id);
+		}
+		if (Way != FriendApplyWay.Search)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)Way);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FriendApplySendRequest : IMessage<FriendApplySendRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Way = (FriendApplyWay)input.ReadEnum();
-				break;
-			case 88u:
+			case 56u:
 				Id = input.ReadInt32();
+				break;
+			case 80u:
+				Way = (FriendApplyWay)input.ReadEnum();
 				break;
 			}
 		}

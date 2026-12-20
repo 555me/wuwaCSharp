@@ -18,6 +18,10 @@ public abstract class Trigger
 
 	private double accumulateValue;
 
+	private long instigatorId;
+
+	private readonly bool formulaUsesInstigator;
+
 	public int IterationLock = -1;
 
 	protected string? DebugName;
@@ -51,6 +55,7 @@ public abstract class Trigger
 		ExecuteType = config.ExecuteType;
 		LastFormulaResult = false;
 		string formula = config.Formula;
+		formulaUsesInstigator = formula?.Contains("Instigator") ?? false;
 		Dictionary<string, Func<TFormulaValue[], TFormulaValue>> builtinFunctions = new Dictionary<string, Func<TFormulaValue[], TFormulaValue>>(functions);
 		Formula = new Formula(formula).SetBuiltinFunctions(builtinFunctions).AddBuiltinFunction("Accumulate", (TFormulaValue[] args) =>
 		{
@@ -105,8 +110,39 @@ public abstract class Trigger
 		return ExecuteType != EExecuteType.DisableContinuousTrigger;
 	}
 
+	public void SetInstigatorId(long id)
+	{
+		instigatorId = id;
+	}
+
+	private Entity? ResolveInstigator()
+	{
+		if (instigatorId <= 0)
+		{
+			return null;
+		}
+		WorldEntity worldEntity = CreatureModel.Instance.GetEntity(instigatorId)?.Entity;
+		if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
+		{
+			return null;
+		}
+		return (Entity?)(object)worldEntity;
+	}
+
 	public void EvaluateAndExecute(Dictionary<string, TFormulaValue>? extraParams = null)
 	{
+		Entity val = ResolveInstigator();
+		if (formulaUsesInstigator && instigatorId > 0 && val == null)
+		{
+			CombatLog instance = CombatLog.Instance;
+			CharacterTriggerComponent? ownerTriggerComp = OwnerTriggerComp;
+			Entity entity = ((ownerTriggerComp != null) ? ((EntityComponent)ownerTriggerComp).Entity : null);
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("触发器", GetDebugName());
+			buffer[1] = ("instigatorId", instigatorId);
+			instance.Warn(CombatLog.EDebugModule.PassiveSkill, entity, "触发器条件公式使用了施加者(Instigator)，但施加者无效或为空：Instigator将按null参与求值，条件极可能不成立", buffer);
+		}
+		Formula.SetDefaultParam("Instigator", (val != null) ? TFormulaValue.FromEntity(val) : default(TFormulaValue));
 		if (Formula.Evaluate(extraParams).TryGetBool(out var value) & value)
 		{
 			if (!CanContinuousTrigger() && LastFormulaResult)
@@ -122,26 +158,26 @@ public abstract class Trigger
 					Unlock();
 					return;
 				}
-				CombatLog instance = CombatLog.Instance;
-				CharacterTriggerComponent? ownerTriggerComp = OwnerTriggerComp;
-				Entity entity = ((ownerTriggerComp != null) ? ((EntityComponent)ownerTriggerComp).Entity : null);
-				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-				buffer[0] = ("触发器", GetDebugName());
-				buffer[1] = ("Formula", Formula.GetTotalFormulaString());
-				instance.Error(CombatLog.EDebugModule.PassiveSkill, entity, "被动技能不能在同一个调用栈中递归触发", buffer);
+				CombatLog instance2 = CombatLog.Instance;
+				CharacterTriggerComponent? ownerTriggerComp2 = OwnerTriggerComp;
+				Entity entity2 = ((ownerTriggerComp2 != null) ? ((EntityComponent)ownerTriggerComp2).Entity : null);
+				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+				buffer2[0] = ("触发器", GetDebugName());
+				buffer2[1] = ("Formula", Formula.GetTotalFormulaString());
+				instance2.Error(CombatLog.EDebugModule.PassiveSkill, entity2, "被动技能不能在同一个调用栈中递归触发", buffer2);
 				return;
 			}
 			catch (Exception ex)
 			{
 				Unlock();
-				CombatLog instance2 = CombatLog.Instance;
-				CharacterTriggerComponent? ownerTriggerComp2 = OwnerTriggerComp;
-				Entity entity2 = ((ownerTriggerComp2 != null) ? ((EntityComponent)ownerTriggerComp2).Entity : null);
-				_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
-				buffer2[0] = ("触发器", GetDebugName());
-				buffer2[1] = ("Formula", Formula.GetTotalFormulaString());
-				buffer2[2] = ("错误信息", ex.Message);
-				instance2.ErrorWithStack(CombatLog.EDebugModule.PassiveSkill, entity2, "触发器回调函数执行错误", ex, buffer2);
+				CombatLog instance3 = CombatLog.Instance;
+				CharacterTriggerComponent? ownerTriggerComp3 = OwnerTriggerComp;
+				Entity entity3 = ((ownerTriggerComp3 != null) ? ((EntityComponent)ownerTriggerComp3).Entity : null);
+				_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+				buffer3[0] = ("触发器", GetDebugName());
+				buffer3[1] = ("Formula", Formula.GetTotalFormulaString());
+				buffer3[2] = ("错误信息", ex.Message);
+				instance3.ErrorWithStack(CombatLog.EDebugModule.PassiveSkill, entity3, "触发器回调函数执行错误", ex, buffer3);
 				return;
 			}
 		}
@@ -270,6 +306,7 @@ public abstract class Trigger
 			ETriggerEvent.LeaveBattleTrigger => new LeaveBattleTrigger(config, handle, ownerTriggerComp, functions, callback, checker), 
 			ETriggerEvent.SquadAttributeChangeTrigger => new SquadAttributeChangeTrigger(config, handle, ownerTriggerComp, functions, callback, checker), 
 			ETriggerEvent.BuffStackMaxTrigger => new BuffStackMaxTrigger(config, handle, ownerTriggerComp, functions, callback, checker), 
+			ETriggerEvent.CustomBattleEventTrigger => new CustomBattleEventTrigger(config, handle, ownerTriggerComp, functions, callback, checker), 
 			_ => null, 
 		};
 	}

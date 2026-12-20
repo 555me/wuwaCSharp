@@ -26,12 +26,12 @@ public class InfluenceReputationController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)26930, (Action<IMessage, CallbackStatus>)NotifyInfluenceInfoUpdate);
+		Net.Instance.Register((ENotifyMessageId)25653, (Action<IMessage, CallbackStatus>)NotifyInfluenceInfoUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)26930);
+		Net.Instance.UnRegister((ENotifyMessageId)25653);
 	}
 
 	private void NotifyInfluenceInfoUpdate(IMessage? msg, CallbackStatus? status)
@@ -44,7 +44,7 @@ public class InfluenceReputationController : UiControllerBase
 	public void RequestInfluenceInfo()
 	{
 		InfluenceInfoRequest val = InfluenceInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)29194, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16854, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			RepeatedField<OneInfluenceInfo> influenceInfos = ((InfluenceInfoResponse)msg).InfluenceInfos;
@@ -56,7 +56,7 @@ public class InfluenceReputationController : UiControllerBase
 	{
 		InfluenceRewardRequest val = InfluenceRewardRequest.Create();
 		val.InfluenceId = influenceId;
-		Net.Instance.Call((ERequestMessageId)19523, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19479, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -65,7 +65,7 @@ public class InfluenceReputationController : UiControllerBase
 			InfluenceRewardResponse val2 = (InfluenceRewardResponse)msg;
 			if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 21130);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 29553);
 			}
 			else if (InfluenceReputationModel.Instance.UpdateInfluenceRewardIndex(val2.InfluenceId, val2.RewardIndex))
 			{

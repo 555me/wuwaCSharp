@@ -114,7 +114,7 @@ public class SolarSchoolEventInfoPanel : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("activityId", activityId);
 				buffer[1] = ("speed", paramInt);
-				instance.Error((ELogModule)352, (ELogAuthor)38, "SolarSchoolEventInfoPanel 打字机速度参数无效", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)38, "SolarSchoolEventInfoPanel 打字机速度参数无效", (ReadOnlySpan<(string, object)>)buffer);
 				SkipToEnd();
 			}
 			else

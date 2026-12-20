@@ -79,7 +79,7 @@ public class CalabashSkinModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("equipSkinId", equipSkinId);
 		buffer[1] = ("skinIdList", skinIdList);
-		instance.Info((ELogModule)294, (ELogAuthor)10, "葫芦皮肤全量推送", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)297, (ELogAuthor)10, "葫芦皮肤全量推送", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void NotifyAddUnlockSkinData(int[] skinIdList)
@@ -89,13 +89,13 @@ public class CalabashSkinModel : ModelBase
 			UnLockSkinSet.Add(num);
 			TryAddCalabashSkinRedDot(num);
 		}
-		Log.Instance.Info((ELogModule)294, (ELogAuthor)10, "葫芦皮肤增量推送", new ReadOnlySpan<(string, object)>(("skinIdList", (object)skinIdList)));
+		Log.Instance.Info((ELogModule)297, (ELogAuthor)10, "葫芦皮肤增量推送", new ReadOnlySpan<(string, object)>(("skinIdList", (object)skinIdList)));
 	}
 
 	public void NotifyCurrentEquippedSkinId(int skinId)
 	{
 		SetCurrentEquippedSkinId(skinId);
-		Log.Instance.Info((ELogModule)294, (ELogAuthor)10, "葫芦皮肤装备", new ReadOnlySpan<(string, object)>(("skinId", (object)skinId)));
+		Log.Instance.Info((ELogModule)297, (ELogAuthor)10, "葫芦皮肤装备", new ReadOnlySpan<(string, object)>(("skinId", (object)skinId)));
 	}
 
 	public bool CheckCalabashSkinHasRedDotByRoleId(int roleId)

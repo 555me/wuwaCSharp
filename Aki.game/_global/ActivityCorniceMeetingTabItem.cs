@@ -6,7 +6,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class ActivityCorniceMeetingTabItem : UiPanelBase, IGridProxy<int>
+public class ActivityCorniceMeetingTabItem : UiPanelBase, IGridProxy<int>, IGridProxy
 {
 	private class EComponents
 	{
@@ -39,7 +39,7 @@ public class ActivityCorniceMeetingTabItem : UiPanelBase, IGridProxy<int>
 
 	private bool IsRedDotBind;
 
-	public IScrollViewDelegate<IGridProxy<int>, int>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

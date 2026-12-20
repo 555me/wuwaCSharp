@@ -13,13 +13,13 @@ public sealed class FishingActivityMilestoneRewardRequest : IMessage<FishingActi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MilestoneIdFieldNumber = 12;
+	public const int MilestoneIdFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_milestoneId_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_milestoneId_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> milestoneId_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 4;
+	public const int ActivityIdFieldNumber = 14;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class FishingActivityMilestoneRewardRequest : IMessage<FishingActi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		milestoneId_.WriteTo(ref output, _repeated_milestoneId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(ActivityId);
 		}
-		milestoneId_.WriteTo(ref output, _repeated_milestoneId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -206,11 +206,11 @@ public sealed class FishingActivityMilestoneRewardRequest : IMessage<FishingActi
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 96u:
-			case 98u:
+			case 34u:
 				milestoneId_.AddEntriesFrom(ref input, _repeated_milestoneId_codec);
+				break;
+			case 112u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

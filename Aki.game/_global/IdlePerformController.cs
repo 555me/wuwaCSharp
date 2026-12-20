@@ -57,7 +57,7 @@ public class IdlePerformController : ControllerBase
 
 	public void ClearIdle()
 	{
-		Log.Instance.Info((ELogModule)145, (ELogAuthor)104, "[IdlePerform] 外部主动清空闲置时长", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)148, (ELogAuthor)104, "[IdlePerform] 外部主动清空闲置时长", default(ReadOnlySpan<(string, object)>));
 		IdlePerformModel.Instance?.ResetIdleTime();
 	}
 
@@ -97,7 +97,7 @@ public class IdlePerformController : ControllerBase
 			{
 				CurrentPlayerHandle = newEntity;
 				BindPlayerEvents(newEntity);
-				Log.Instance.Info((ELogModule)145, (ELogAuthor)104, "[IdlePerform] 绑定本地受控玩家闲置事件", new ReadOnlySpan<(string, object)>(("EntityId", (object)newEntity.Id)));
+				Log.Instance.Info((ELogModule)148, (ELogAuthor)104, "[IdlePerform] 绑定本地受控玩家闲置事件", new ReadOnlySpan<(string, object)>(("EntityId", (object)newEntity.Id)));
 			}
 		}
 	}
@@ -115,7 +115,7 @@ public class IdlePerformController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", removedEntity.Id);
 			buffer[1] = ("RemoveType", removeType);
-			instance.Info((ELogModule)145, (ELogAuthor)104, "[IdlePerform] 本地受控玩家实体移除，解绑闲置事件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)148, (ELogAuthor)104, "[IdlePerform] 本地受控玩家实体移除，解绑闲置事件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

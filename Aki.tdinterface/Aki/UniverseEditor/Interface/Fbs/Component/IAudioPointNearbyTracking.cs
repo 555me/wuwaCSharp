@@ -60,11 +60,6 @@ public struct IAudioPointNearbyTracking : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAudioPointNearbyTracking GetRootAsIAudioPointNearbyTracking(ByteBuffer _bb)
 	{
 		return GetRootAsIAudioPointNearbyTracking(_bb, default);
@@ -86,74 +81,5 @@ public struct IAudioPointNearbyTracking : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAudioPointNearbyTracking> CreateIAudioPointNearbyTracking(FlatBufferBuilder builder, ENearbyTrackingType Type = ENearbyTrackingType.Icon, int NearRadius = 0, int MiddleRadius = 0, int FarRadius = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddFarRadius(builder, FarRadius);
-		AddMiddleRadius(builder, MiddleRadius);
-		AddNearRadius(builder, NearRadius);
-		AddType(builder, Type);
-		return EndIAudioPointNearbyTracking(builder);
-	}
-
-	public static void StartIAudioPointNearbyTracking(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENearbyTrackingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddNearRadius(FlatBufferBuilder builder, int nearRadius)
-	{
-		builder.AddInt(1, nearRadius, 0);
-	}
-
-	public static void AddMiddleRadius(FlatBufferBuilder builder, int middleRadius)
-	{
-		builder.AddInt(2, middleRadius, 0);
-	}
-
-	public static void AddFarRadius(FlatBufferBuilder builder, int farRadius)
-	{
-		builder.AddInt(3, farRadius, 0);
-	}
-
-	public static Offset<IAudioPointNearbyTracking> EndIAudioPointNearbyTracking(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAudioPointNearbyTracking>(builder.EndTable());
-	}
-
-	public IAudioPointNearbyTrackingT UnPack()
-	{
-		IAudioPointNearbyTrackingT audioPointNearbyTrackingT = new IAudioPointNearbyTrackingT();
-		UnPackTo(audioPointNearbyTrackingT);
-		return audioPointNearbyTrackingT;
-	}
-
-	public void UnPackTo(IAudioPointNearbyTrackingT _o)
-	{
-		_o.Type = Type;
-		_o.NearRadius = NearRadius;
-		_o.MiddleRadius = MiddleRadius;
-		_o.FarRadius = FarRadius;
-	}
-
-	public static Offset<IAudioPointNearbyTracking> Pack(FlatBufferBuilder builder, IAudioPointNearbyTrackingT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAudioPointNearbyTracking(builder, _o.Type, _o.NearRadius, _o.MiddleRadius, _o.FarRadius);
 	}
 }

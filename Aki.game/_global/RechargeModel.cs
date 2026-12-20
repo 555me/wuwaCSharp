@@ -26,7 +26,7 @@ public class RechargeModel : ModelBase
 		{
 			return value.Amount;
 		}
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "获取PayId的服务器价格失败", new ReadOnlySpan<(string, object)>(("id", (object)payId)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "获取PayId的服务器价格失败", new ReadOnlySpan<(string, object)>(("id", (object)payId)));
 		return "0";
 	}
 
@@ -51,7 +51,7 @@ public class RechargeModel : ModelBase
 		{
 			return value.ProductId;
 		}
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "获取PayId的商品名称价格失败", new ReadOnlySpan<(string, object)>(("id", (object)payId)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "获取PayId的商品名称价格失败", new ReadOnlySpan<(string, object)>(("id", (object)payId)));
 		return "";
 	}
 

@@ -11,15 +11,15 @@ public sealed class PhantomBattleCardSkillResponse : IMessage<PhantomBattleCardS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int CardUIdFieldNumber = 1;
+	public const int CardUIdFieldNumber = 15;
 
 	private int cardUId_;
 
-	public const int PhantomBattleSkillTriggerInfoFieldNumber = 13;
+	public const int PhantomBattleSkillTriggerInfoFieldNumber = 1;
 
 	private PhantomBattleSkillTriggerInfo phantomBattleSkillTriggerInfo_;
 
@@ -205,14 +205,14 @@ public sealed class PhantomBattleCardSkillResponse : IMessage<PhantomBattleCardS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CardUId != 0)
+		if (phantomBattleSkillTriggerInfo_ != null)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(CardUId);
+			output.WriteRawTag((byte)10);
+			output.WriteMessage((IMessage)(object)PhantomBattleSkillTriggerInfo);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (LibraryCount != 0)
@@ -220,10 +220,10 @@ public sealed class PhantomBattleCardSkillResponse : IMessage<PhantomBattleCardS
 			output.WriteRawTag((byte)72);
 			output.WriteInt32(LibraryCount);
 		}
-		if (phantomBattleSkillTriggerInfo_ != null)
+		if (CardUId != 0)
 		{
-			output.WriteRawTag((byte)106);
-			output.WriteMessage((IMessage)(object)PhantomBattleSkillTriggerInfo);
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(CardUId);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class PhantomBattleCardSkillResponse : IMessage<PhantomBattleCardS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				CardUId = input.ReadInt32();
-				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 72u:
-				LibraryCount = input.ReadInt32();
-				break;
-			case 106u:
+			case 10u:
 				if (phantomBattleSkillTriggerInfo_ == null)
 				{
 					PhantomBattleSkillTriggerInfo = new PhantomBattleSkillTriggerInfo();
 				}
 				input.ReadMessage((IMessage)(object)PhantomBattleSkillTriggerInfo);
+				break;
+			case 24u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 72u:
+				LibraryCount = input.ReadInt32();
+				break;
+			case 120u:
+				CardUId = input.ReadInt32();
 				break;
 			}
 		}

@@ -19,7 +19,7 @@ public class RbIdleState : RbBaseMoveState
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		if (!RollBlockDefind.isRbBlockIdleState(info))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "RbIdleState Enter without IdleState info", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "RbIdleState Enter without IdleState info", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		StateName = ERollBlockMoveState.Idle;

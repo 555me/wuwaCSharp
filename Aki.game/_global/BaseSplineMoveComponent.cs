@@ -39,8 +39,6 @@ public class BaseSplineMoveComponent : EntityComponent
 
 	protected Vector LastSplineDirection = Vector.Create();
 
-	protected bool Using3d;
-
 	protected bool AllowInherit;
 
 	protected bool InheritThisFrame;
@@ -49,7 +47,11 @@ public class BaseSplineMoveComponent : EntityComponent
 
 	protected Vector TargetLocation = Vector.Create();
 
+	protected Quat TargetRotation = Quat.Create(0.0, 0.0, 0.0, 1.0);
+
 	protected Vector OffsetVector = Vector.Create();
+
+	public bool IsDebug;
 
 	protected Vector TmpVector = Vector.Create();
 
@@ -96,6 +98,8 @@ public class BaseSplineMoveComponent : EntityComponent
 		}
 	}
 
+	protected virtual bool Using3d => false;
+
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedEndInternal => true;
@@ -120,7 +124,7 @@ public class BaseSplineMoveComponent : EntityComponent
 		SplineMoveParams currentSplineMoveParams = CurrentSplineMoveParams;
 		if (currentSplineMoveParams == null)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "Tick in No SplineMove!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "Tick in No SplineMove!", default(ReadOnlySpan<(string, object)>));
 			DisableKey = ((EntityComponent)this).Disable("[SplineMoveComponent.OnTick] this.CurrentSplineMoveParams为false");
 			return;
 		}
@@ -155,30 +159,23 @@ public class BaseSplineMoveComponent : EntityComponent
 
 	protected virtual void PositionAdjust(float timeKey, float deltaSeconds)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0009: Invalid comparison between Unknown and I4
-		ESplineMovePattern currentSplineMoveType = CurrentSplineMoveType;
-		if ((int)currentSplineMoveType <= 2)
-		{
-			PositionAdjustCommon(timeKey, deltaSeconds);
-		}
+		PositionAdjustCommon(timeKey, deltaSeconds);
 	}
 
 	protected virtual void PositionAdjustCommon(float timeKey, float deltaSeconds)
 	{
 		TargetLocation.DeepCopy(ActorComp.ActorLocationProxy);
+		TargetRotation.DeepCopy(ActorComp.ActorQuatProxy);
 		CheckAndLimitOnlyForwardMove();
-		LimitMaxMove();
-		MoveToTargetLocation(deltaSeconds);
+		LimitLocation();
+		LimitRotation();
+		MoveToTargetLocationAndRotation(deltaSeconds);
 	}
 
-	protected void LimitMaxMove()
+	protected void LimitLocation()
 	{
 		SplineMoveParams currentSplineMoveParamsInternal = CurrentSplineMoveParamsInternal;
 		SplineLocation.Subtraction(TargetLocation, OffsetVector);
-		GravityUtils.Instance.ConvertToPlanarVectorForActor(ActorComp, OffsetVector);
 		SplineQuat.UnRotateVector(OffsetVector, OffsetVector);
 		OffsetVector.X = 0.0;
 		float currentMaxOffset = CurrentSplineMoveParamsInternal.CurrentMaxOffset;
@@ -199,6 +196,7 @@ public class BaseSplineMoveComponent : EntityComponent
 		}
 		else
 		{
+			OffsetVector.Z = 0.0;
 			num = Math.Abs(OffsetVector.Y);
 			if (num > (double)currentMaxOffset)
 			{
@@ -210,12 +208,32 @@ public class BaseSplineMoveComponent : EntityComponent
 		currentSplineMoveParamsInternal.CurrentMaxOffset = (float)Math.Max(currentSplineMoveParamsInternal.MaxOffsetDist, Math.Min(currentSplineMoveParamsInternal.CurrentMaxOffset, num));
 	}
 
-	protected virtual void MoveToTargetLocation(float deltaSeconds)
+	protected virtual void LimitRotation()
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (!(Vector.DistSquared(ActorComp.ActorLocationProxy, TargetLocation) <= 1E-08))
+	}
+
+	protected virtual void MoveToTargetLocationAndRotation(float deltaSeconds)
+	{
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = Vector.DistSquared(ActorComp.ActorLocationProxy, TargetLocation) > 1E-08;
+		bool flag2 = !TargetRotation.Equals(ActorComp.ActorQuatProxy, 0.0001f);
+		if (flag || flag2)
 		{
-			ActorComp.SetActorLocation(TargetLocation.ToUeVector(false), "样条移动", sweep: false);
+			if (!flag2)
+			{
+				ActorComp.SetActorLocation(TargetLocation.ToUeVector(false), "样条移动", sweep: false);
+			}
+			else if (!flag)
+			{
+				ActorComp.SetActorRotation(TargetRotation.Rotator(TmpRotator).ToUeRotator(), "样条移动", sweep: false);
+			}
+			else
+			{
+				ActorComp.SetActorLocationAndRotation(TargetLocation.ToUeVector(false), TargetRotation.Rotator(TmpRotator).ToUeRotator(), "样条移动");
+			}
 		}
 	}
 
@@ -293,7 +311,7 @@ public class BaseSplineMoveComponent : EntityComponent
 		buffer[0] = ("Spline Id", id);
 		buffer[1] = ("Actor", ActorComp.Owner);
 		buffer[2] = ("StackCount", SplineStack.Count);
-		instance.Info((ELogModule)83, (ELogAuthor)6, "StartSplineMove", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)6, "StartSplineMove", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void EndSplineMove(int id)
@@ -307,7 +325,7 @@ public class BaseSplineMoveComponent : EntityComponent
 			buffer[0] = ("Spline Id", id);
 			buffer[1] = ("Actor", ActorComp.Owner);
 			buffer[2] = ("StackCount", SplineStack.Count);
-			instance.Info((ELogModule)83, (ELogAuthor)6, "EndSplineMove", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)6, "EndSplineMove", (ReadOnlySpan<(string, object)>)buffer);
 			if (!flag)
 			{
 				SelectNextSplineMove();
@@ -556,10 +574,10 @@ public class BaseSplineMoveComponent : EntityComponent
 		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
 		BaseGravityComponent component = ((EntityComponent)this).Entity.GetComponent<BaseGravityComponent>();
 		switch (type)
 		{
@@ -569,7 +587,7 @@ public class BaseSplineMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Spline Id", CurrentSplineMoveParams?.Id);
 			buffer[1] = ("Actor", ActorComp.Owner);
-			instance.Info((ELogModule)83, (ELogAuthor)6, "ResetSpline MoveGravity", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)6, "ResetSpline MoveGravity", (ReadOnlySpan<(string, object)>)buffer);
 			component?.StopGravityByPriority(1, clearGround: true, CalcGravitySwitchSmoothTime(component.GetActiveGravityDirect(), component.GetDefaultGravityDirect()));
 			break;
 		}
@@ -597,7 +615,7 @@ public class BaseSplineMoveComponent : EntityComponent
 				FVectorDouble val = FVectorDouble.op_Implicit(ref upVectorAtSplineInputKey);
 				tmpVector.DeepCopy(ref val);
 				TmpVector.UnaryNegation(TmpVector);
-				component?.SetGravityByPriority(1, (IVector)(object)TmpVector);
+				component?.SetGravityByPriority(1, (IVector)(object)TmpVector, clearGround: true, -1f, withoutRotate: false, clearInput: false);
 			}
 			break;
 		}
@@ -730,7 +748,6 @@ public class BaseSplineMoveComponent : EntityComponent
 		{
 			return false;
 		}
-		Using3d = baseSplineMoveComponent.Using3d;
 		AllowInherit = baseSplineMoveComponent.AllowInherit;
 		InheritThisFrame = baseSplineMoveComponent.InheritThisFrame;
 		if (baseSplineMoveComponent.LastLocation == null)
@@ -749,6 +766,14 @@ public class BaseSplineMoveComponent : EntityComponent
 		{
 			return false;
 		}
+		if (baseSplineMoveComponent.TargetRotation == null)
+		{
+			TargetRotation = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TargetRotation), "TargetRotation"))
+		{
+			return false;
+		}
 		if (baseSplineMoveComponent.OffsetVector == null)
 		{
 			OffsetVector = null;
@@ -757,6 +782,7 @@ public class BaseSplineMoveComponent : EntityComponent
 		{
 			return false;
 		}
+		IsDebug = baseSplineMoveComponent.IsDebug;
 		if (baseSplineMoveComponent.TmpVector == null)
 		{
 			TmpVector = null;

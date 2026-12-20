@@ -11,7 +11,7 @@ public sealed class HonamiStoryDiscardItemRequest : IMessage<HonamiStoryDiscardI
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HonamiStoryBagUpdateContextFieldNumber = 14;
+	public const int HonamiStoryBagUpdateContextFieldNumber = 2;
 
 	private HonamiStoryBagUpdateContext honamiStoryBagUpdateContext_;
 
@@ -126,7 +126,7 @@ public sealed class HonamiStoryDiscardItemRequest : IMessage<HonamiStoryDiscardI
 	{
 		if (honamiStoryBagUpdateContext_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)HonamiStoryBagUpdateContext);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class HonamiStoryDiscardItemRequest : IMessage<HonamiStoryDiscardI
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

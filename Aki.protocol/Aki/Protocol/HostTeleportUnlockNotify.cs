@@ -11,11 +11,11 @@ public sealed class HostTeleportUnlockNotify : IMessage<HostTeleportUnlockNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 4;
+	public const int HostPlayerIdFieldNumber = 9;
 
 	private int hostPlayerId_;
 
-	public const int HostTeleportIdFieldNumber = 11;
+	public const int HostTeleportIdFieldNumber = 3;
 
 	private int hostTeleportId_;
 
@@ -151,15 +151,15 @@ public sealed class HostTeleportUnlockNotify : IMessage<HostTeleportUnlockNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HostPlayerId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(HostPlayerId);
-		}
 		if (HostTeleportId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(HostTeleportId);
+		}
+		if (HostPlayerId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(HostPlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HostTeleportUnlockNotify : IMessage<HostTeleportUnlockNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				HostPlayerId = input.ReadInt32();
-				break;
-			case 88u:
+			case 24u:
 				HostTeleportId = input.ReadInt32();
+				break;
+			case 72u:
+				HostPlayerId = input.ReadInt32();
 				break;
 			}
 		}

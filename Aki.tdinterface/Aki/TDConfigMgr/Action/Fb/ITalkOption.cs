@@ -27,6 +27,10 @@ public class ITalkOption
 
 	private bool _TypeParamsInited;
 
+	private ITalkOptionFocusPerformance? _FocusPerformanceCache;
+
+	private bool _FocusPerformanceInited;
+
 	public virtual string? TidTalkOption => Instance.TidTalkOption;
 
 	public virtual int? TextId
@@ -203,6 +207,20 @@ public class ITalkOption
 				return null;
 			}
 			return Instance.HiddenOption;
+		}
+	}
+
+	public virtual ITalkOptionFocusPerformance? FocusPerformance
+	{
+		get
+		{
+			if (_FocusPerformanceInited)
+			{
+				return _FocusPerformanceCache;
+			}
+			_FocusPerformanceInited = true;
+			_FocusPerformanceCache = ITalkOptionFocusPerformance.Create(Instance.FocusPerformance);
+			return _FocusPerformanceCache;
 		}
 	}
 

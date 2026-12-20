@@ -71,8 +71,8 @@ public class CommonInteractOption : IInteractOption
 	public void Init(int instanceId, IInteractOption option, GeneralContext context, float range, EDoInteract doInteractType, EOptionType optionType, ECustomOptionType customOptionType = ECustomOptionType.None, EInteractContentType optionContentType = EInteractContentType.None, bool delayRemove = false, IOptionLockTip? lockTips = null)
 	{
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
 		InstanceId = instanceId;
 		((IInteractOption)this).Guid = option.Guid;
 		((IInteractOption)this).Type = option.Type;
@@ -96,6 +96,7 @@ public class CommonInteractOption : IInteractOption
 		Offset = Vector.Create(num, num2, (double)((interactPointOffset3 != null) ? interactPointOffset3.Z : ((float?)null)).GetValueOrDefault());
 		ConditionCheck = false;
 		((IInteractOption)this).OptionLockTypeList = option.OptionLockTypeList;
+		((IInteractOption)this).OptionUnlockTypeList = option.OptionUnlockTypeList;
 		((IInteractOption)this).LongPressInteractConfig = option.LongPressInteractConfig;
 		((IInteractOption)this).KeepInRecall = option.KeepInRecall == true;
 		if (option.UniquenessTest.HasValue)

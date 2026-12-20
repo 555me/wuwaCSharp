@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using CSharpScript.Game.Module.Activity.ActivityContent.WheelTower;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -25,7 +26,9 @@ public class WheelTowerLoadingView : LoadingViewBase
 
 		private int _003CselectedRound_003E5__3;
 
-		private List<WheelTowerLoadingTeamRoleItem> _003CroleItemList_003E5__4;
+		private bool _003CisAssistanceBuff_003E5__4;
+
+		private List<WheelTowerLoadingTeamRoleItem> _003CroleItemList_003E5__5;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -34,37 +37,37 @@ public class WheelTowerLoadingView : LoadingViewBase
 			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0271: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0276: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0233: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0270: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0275: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WheelTowerLoadingView wheelTowerLoadingView = _003C_003E4__this;
 			try
@@ -73,6 +76,7 @@ public class WheelTowerLoadingView : LoadingViewBase
 				Awaiter val;
 				List<UniTask> list;
 				List<int> selectedRoleList;
+				WheelTowerAssistanceBurnRecord pendingAssistanceBurn;
 				List<WheelTowerLoadingTeamRoleItem>.Enumerator enumerator;
 				switch (num)
 				{
@@ -96,7 +100,7 @@ public class WheelTowerLoadingView : LoadingViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01ca;
+					goto IL_01fb;
 				case 2:
 					{
 						val = _003C_003Eu__1;
@@ -104,11 +108,11 @@ public class WheelTowerLoadingView : LoadingViewBase
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_01ca:
+					IL_01fb:
 					val.GetResult();
-					_003CroleItemList_003E5__4 = wheelTowerLoadingView.TeamRoleLayout.GetLayoutItemList();
+					_003CroleItemList_003E5__5 = wheelTowerLoadingView._teamRoleLayout.GetLayoutItemList();
 					list = new List<UniTask>();
-					enumerator = _003CroleItemList_003E5__4.GetEnumerator();
+					enumerator = _003CroleItemList_003E5__5.GetEnumerator();
 					try
 					{
 						while (enumerator.MoveNext())
@@ -137,19 +141,21 @@ public class WheelTowerLoadingView : LoadingViewBase
 					break;
 					IL_007b:
 					val.GetResult();
-					wheelTowerLoadingView.CaptionItem = new PopupCaptionItem(wheelTowerLoadingView.GetItem(0));
-					wheelTowerLoadingView.CaptionItem.SetHelpBtnActive(state: false);
-					wheelTowerLoadingView.ModeTitleItem = new WheelTowerModeTitleItem();
-					wheelTowerLoadingView.BuffInfoPanel = new WheelTowerLoadingBuffInfoPanel();
-					wheelTowerLoadingView.TeamRoleLayout = new GenericLayout<WheelTowerLoadingTeamRoleItem, int>((UUILayoutBase)(object)wheelTowerLoadingView.GetHorizontalLayout(3), wheelTowerLoadingView.InitTeamItem);
+					wheelTowerLoadingView._captionItem = new PopupCaptionItem(wheelTowerLoadingView.GetItem(0));
+					wheelTowerLoadingView._captionItem.SetHelpBtnActive(state: false);
+					wheelTowerLoadingView._modeTitleItem = new WheelTowerModeTitleItem();
+					wheelTowerLoadingView._buffInfoPanel = new WheelTowerLoadingBuffInfoPanel();
+					wheelTowerLoadingView._teamRoleLayout = new GenericLayout<WheelTowerLoadingTeamRoleItem, int>((UUILayoutBase)(object)wheelTowerLoadingView.GetHorizontalLayout(3), wheelTowerLoadingView.InitTeamItem);
 					_003CselectedBuffId_003E5__2 = WheelTowerModel.Instance.SelectedBuff;
 					selectedRoleList = WheelTowerModel.Instance.SelectedRoleList;
 					_003CselectedRound_003E5__3 = WheelTowerModel.Instance.SelectedRound;
+					pendingAssistanceBurn = WheelTowerModel.Instance.GetPendingAssistanceBurn();
+					_003CisAssistanceBuff_003E5__4 = _003CselectedBuffId_003E5__2 > 0 && pendingAssistanceBurn != null && pendingAssistanceBurn.BuffId == _003CselectedBuffId_003E5__2;
 					val2 = UniTask.WhenAll(new UniTask[3]
 					{
-						wheelTowerLoadingView.ModeTitleItem.CreateThenShowByActorAsync(((UActorComponent)wheelTowerLoadingView.GetItem(1)).GetOwner()),
-						wheelTowerLoadingView.BuffInfoPanel.CreateThenShowByActorAsync(((UActorComponent)wheelTowerLoadingView.GetItem(2)).GetOwner()),
-						wheelTowerLoadingView.TeamRoleLayout.RefreshByDataAsync(new _003C_003Ez__ReadOnlyArray<int>(selectedRoleList.ToArray()))
+						wheelTowerLoadingView._modeTitleItem.CreateThenShowByActorAsync(((UActorComponent)wheelTowerLoadingView.GetItem(1)).GetOwner()),
+						wheelTowerLoadingView._buffInfoPanel.CreateThenShowByActorAsync(((UActorComponent)wheelTowerLoadingView.GetItem(2)).GetOwner()),
+						wheelTowerLoadingView._teamRoleLayout.RefreshByDataAsync(new _003C_003Ez__ReadOnlyArray<int>(selectedRoleList.ToArray()))
 					});
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -159,10 +165,10 @@ public class WheelTowerLoadingView : LoadingViewBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__6>(ref val, ref this);
 						return;
 					}
-					goto IL_01ca;
+					goto IL_01fb;
 				}
 				val.GetResult();
-				enumerator = _003CroleItemList_003E5__4.GetEnumerator();
+				enumerator = _003CroleItemList_003E5__5.GetEnumerator();
 				try
 				{
 					while (enumerator.MoveNext())
@@ -177,18 +183,18 @@ public class WheelTowerLoadingView : LoadingViewBase
 						((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 					}
 				}
-				wheelTowerLoadingView.ModeTitleItem.Refresh(WheelTowerModel.Instance.EndlessMode);
-				wheelTowerLoadingView.BuffInfoPanel.Refresh(_003CselectedBuffId_003E5__2, _003CselectedRound_003E5__3);
+				wheelTowerLoadingView._modeTitleItem.Refresh(WheelTowerModel.Instance.EndlessMode);
+				wheelTowerLoadingView._buffInfoPanel.Refresh(_003CselectedBuffId_003E5__2, _003CselectedRound_003E5__3, _003CisAssistanceBuff_003E5__4);
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
-				_003CroleItemList_003E5__4 = null;
+				_003CroleItemList_003E5__5 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003CroleItemList_003E5__4 = null;
+			_003CroleItemList_003E5__5 = null;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -211,13 +217,13 @@ public class WheelTowerLoadingView : LoadingViewBase
 		}
 	}
 
-	private PopupCaptionItem? CaptionItem;
+	private PopupCaptionItem? _captionItem;
 
-	private WheelTowerModeTitleItem? ModeTitleItem;
+	private WheelTowerModeTitleItem? _modeTitleItem;
 
-	private WheelTowerLoadingBuffInfoPanel? BuffInfoPanel;
+	private WheelTowerLoadingBuffInfoPanel? _buffInfoPanel;
 
-	private GenericLayout<WheelTowerLoadingTeamRoleItem, int>? TeamRoleLayout;
+	private GenericLayout<WheelTowerLoadingTeamRoleItem, int>? _teamRoleLayout;
 
 	public WheelTowerLoadingView(UiViewInfo viewInfo)
 		: base(viewInfo)

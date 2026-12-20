@@ -62,6 +62,16 @@ public class BulletCollisionSystem : BulletSystemBase
 
 	private EBulletHitActorType HitActorType;
 
+	private readonly Random VictimRandom = new Random();
+
+	private const EEntityTypeQuery BIG_RANGE_CHARACTER_QUERY = (EEntityTypeQuery)448;
+
+	private readonly List<EntityHandle> EntitiesInRange = new List<EntityHandle>();
+
+	private readonly TArray<UPrimitiveComponent> OverlappingComponents = new TArray<UPrimitiveComponent>();
+
+	private readonly TArray<int> OverlappingBodyIndices = new TArray<int>();
+
 	[StaticVariableRuleIgnore]
 	private static readonly Stat ProcessHitStat = Stat.Create("BulletProcessHit", "", "");
 
@@ -73,6 +83,8 @@ public class BulletCollisionSystem : BulletSystemBase
 
 	[StaticVariableRuleIgnore]
 	public static bool WeaknessAngleDebugEnabled = false;
+
+	private static readonly int CaughtTagId = GameplayTagDefine.EGameplayTagId["行为状态.动作状态.受击.被抓取"];
 
 	[StaticVariableRuleIgnore]
 	private static readonly Stat CheckHitGroundStat = Stat.Create("CheckHitGround", "", "");
@@ -88,7 +100,7 @@ public class BulletCollisionSystem : BulletSystemBase
 		}
 		if (ExpressionTreeController.Instance.CheckReplaceDamageWhenHit(collisionInfo.DamageId))
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)86, "子弹结算替换异常,不是命中时替换", new ReadOnlySpan<(string, object)>(("DamageId", (object)collisionInfo.DamageId)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)86, "子弹结算替换异常,不是命中时替换", new ReadOnlySpan<(string, object)>(("DamageId", (object)collisionInfo.DamageId)));
 			return 0L;
 		}
 		return ExpressionTreeController.Instance.GetEffectDamageId(collisionInfo.DamageId, BulletInfo.Attacker);
@@ -403,7 +415,7 @@ public class BulletCollisionSystem : BulletSystemBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BulletEntityId", BulletInfo.BulletEntityId);
 			buffer[1] = ("BulletRowName", BulletInfo.BulletRowName);
-			instance.Error((ELogModule)72, (ELogAuthor)17, "更新子弹缩放时，子弹没有碰撞组件，且不是大球体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)17, "更新子弹缩放时，子弹没有碰撞组件，且不是大球体", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (bulletDataMain.Scale.ScaleCurve != null)
@@ -485,22 +497,22 @@ public class BulletCollisionSystem : BulletSystemBase
 
 	private void OnAfterTickBullet(float delta, BulletInfo bulletInfo)
 	{
+		//IL_071c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0721: Unknown result type (might be due to invalid IL or missing references)
 		//IL_070a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_070f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0748: Unknown result type (might be due to invalid IL or missing references)
+		//IL_074d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0736: Unknown result type (might be due to invalid IL or missing references)
 		//IL_073b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0724: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0729: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0504: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04ed: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_052b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0530: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0519: Unknown result type (might be due to invalid IL or missing references)
 		//IL_051e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0507: Unknown result type (might be due to invalid IL or missing references)
-		//IL_050c: Unknown result type (might be due to invalid IL or missing references)
 		BulletInfo = bulletInfo;
 		CollisionInfo = bulletInfo.CollisionInfo;
 		Shape = bulletInfo.BulletDataMain.Base.Shape;
@@ -547,16 +559,18 @@ public class BulletCollisionSystem : BulletSystemBase
 			if (!CollisionInfo.HasSearchedHitActorsCurFrame && CollisionInfo.CollisionComponent != null)
 			{
 				flag = CollisionInfo.CollisionComponent.bReceivedAsyncOverlapResult;
-				TArray<UPrimitiveComponent> val = new TArray<UPrimitiveComponent>();
-				TArray<int> val2 = new TArray<int>();
-				UKuroCollisionLibrary.GetOverlappingComponents(CollisionInfo.CollisionComponent, ref val, ref val2);
-				if (val.Count > 0)
+				TArray<UPrimitiveComponent> overlappingComponents = OverlappingComponents;
+				TArray<int> overlappingBodyIndices = OverlappingBodyIndices;
+				overlappingComponents.Empty(false);
+				overlappingBodyIndices.Empty(false);
+				UKuroCollisionLibrary.GetOverlappingComponents(CollisionInfo.CollisionComponent, ref overlappingComponents, ref overlappingBodyIndices);
+				if (overlappingComponents.Count > 0)
 				{
-					for (int i = 0; i < val.Count; i++)
+					for (int i = 0; i < overlappingComponents.Count; i++)
 					{
-						UPrimitiveComponent val3 = val[i];
-						AActor owner = ((UActorComponent)val3).GetOwner();
-						PreprocessHit(owner, val3, val2[i]);
+						UPrimitiveComponent val = overlappingComponents[i];
+						AActor owner = ((UActorComponent)val).GetOwner();
+						PreprocessHit(owner, val, overlappingBodyIndices[i]);
 					}
 				}
 			}
@@ -766,7 +780,7 @@ public class BulletCollisionSystem : BulletSystemBase
 			{
 				if (isCharacterRandom && bulletHitActorData.Type == EBulletHitActorType.Character)
 				{
-					int num2 = (int)Math.Floor(new Random().NextDouble() * 999.0);
+					int num2 = (int)Math.Floor(VictimRandom.NextDouble() * 999.0);
 					bulletHitActorData.Priority = num.Value - num2;
 				}
 				else
@@ -1059,7 +1073,7 @@ public class BulletCollisionSystem : BulletSystemBase
 			buffer[1] = ("Last", CollisionInfo.LastFramePosition);
 			buffer[2] = ("Current", val);
 			buffer[3] = ("NeedDetach", bulletInfo.ActorComponent.NeedDetach);
-			instance.Info((ELogModule)72, (ELogAuthor)21, "BulletCollisionSystem TraceHighSpeed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)74, (ELogAuthor)21, "BulletCollisionSystem TraceHighSpeed", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		BulletPool.RecycleVector(val);
 		if (!flag3)
@@ -1158,43 +1172,70 @@ public class BulletCollisionSystem : BulletSystemBase
 		BulletTraceElementPool.RecycleTraceLineElement(traceLineElement);
 	}
 
-	private void SearchHitActorByBigSphere()
+	private static EEntityTypeQuery GetBigRangeEntityTypeQuery(bool hitSceneItem)
 	{
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		CollisionInfo.HasSearchedHitActorsCurFrame = true;
-		List<EntityHandle> list = new List<EntityHandle>();
-		float shapeDistance = GetShapeDistance(Shape.Value, BulletInfo.Size);
-		WorldController.Instance.GetEntitiesInRangeWithLocation(BulletInfo.ActorComponent.ActorLocation, shapeDistance, (EEntityTypeQuery)511, list, bResetArray: true);
-		if (list.Count <= 0)
+		if (hitSceneItem)
 		{
-			return;
+			return (EEntityTypeQuery)463;
 		}
+		return (EEntityTypeQuery)448;
+	}
+
+	private bool CheckBigRangeHitSceneItem()
+	{
 		BulletDataBase bulletDataBase = BulletInfo.BulletDataMain.Base;
-		bool flag = bulletDataBase.BigRangeHitSceneItem;
-		if (flag && (BulletInfo.CollisionInfo.IntervalMs < 100f || bulletDataBase.IntervalAfterHit))
+		if (!bulletDataBase.BigRangeHitSceneItem)
+		{
+			return false;
+		}
+		if (BulletInfo.CollisionInfo.IntervalMs < 100f || bulletDataBase.IntervalAfterHit)
 		{
 			CombatLog instance = CombatLog.Instance;
 			BulletEntity? entity = BulletInfo?.Entity;
 			(string, object) reference = ("BulletRowName", BulletInfo?.BulletRowName);
 			instance.Error(CombatLog.EDebugModule.Bullet, (Entity?)(object)entity, "大范围子弹对场景物件生效必须配置【作用间隔】大于0.1秒且不能勾选【作用间隔基于个体】", new ReadOnlySpan<(string, object)>(in reference));
-			flag = false;
+			return false;
 		}
-		foreach (EntityHandle item in list)
+		return true;
+	}
+
+	private void SearchHitActorByBigSphere()
+	{
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		CollisionInfo.HasSearchedHitActorsCurFrame = true;
+		List<EntityHandle> entitiesInRange = EntitiesInRange;
+		float shapeDistance = GetShapeDistance(Shape.Value, BulletInfo.Size);
+		bool hitSceneItem = CheckBigRangeHitSceneItem();
+		WorldController.Instance.GetEntitiesInRangeWithLocation(BulletInfo.ActorComponent.ActorLocation, shapeDistance, GetBigRangeEntityTypeQuery(hitSceneItem), entitiesInRange, bResetArray: true);
+		if (entitiesInRange.Count <= 0)
 		{
-			CheckEntityInBigSphere(item, flag);
+			return;
+		}
+		foreach (EntityHandle item in entitiesInRange)
+		{
+			CheckEntityInBigSphere(item, hitSceneItem);
 		}
 	}
 
 	private void CheckEntityInBigSphere(EntityHandle? entityHandle, bool hitSceneItem)
 	{
 		EBulletHitActorType hitActorTypeByEntityType = GetHitActorTypeByEntityType(entityHandle, hitSceneItem);
-		if (hitActorTypeByEntityType != EBulletHitActorType.Ignore)
+		switch (hitActorTypeByEntityType)
 		{
-			BaseActorComponent component = ((Entity)entityHandle.Entity).GetComponent<BaseActorComponent>();
-			if (component?.ActorLocationProxy != null)
+		case EBulletHitActorType.Ignore:
+			return;
+		case EBulletHitActorType.Character:
+			if (BulletUtil.VictimInValid((Entity?)(object)entityHandle.Entity))
 			{
-				PreprocessHitEntityByHitActorType(entityHandle, component, hitActorTypeByEntityType);
+				return;
 			}
+			break;
+		}
+		BaseActorComponent component = ((Entity)entityHandle.Entity).GetComponent<BaseActorComponent>();
+		if (component?.ActorLocationProxy != null)
+		{
+			PreprocessHitEntityByHitActorType(entityHandle, component, hitActorTypeByEntityType);
 		}
 	}
 
@@ -1240,7 +1281,8 @@ public class BulletCollisionSystem : BulletSystemBase
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
 		UKuroRegionDetectComponent regionDetectComponent = CollisionInfo.RegionDetectComponent;
 		UKuroRegionShapeComponent regionComponent = CollisionInfo.RegionComponent;
 		int bigRangeSearchType = BulletInfo.BulletDataMain.Base.BigRangeSearchType;
@@ -1249,25 +1291,16 @@ public class BulletCollisionSystem : BulletSystemBase
 			return;
 		}
 		CollisionInfo.HasSearchedHitActorsCurFrame = true;
-		List<EntityHandle> list = new List<EntityHandle>();
+		List<EntityHandle> entitiesInRange = EntitiesInRange;
 		FVectorDouble location = (BulletInfo.IsCollisionRelativeLocationZero ? BulletInfo.ActorComponent.ActorLocation : ((USceneComponent)regionComponent).D_K2_GetComponentLocation());
 		float shapeDistance = GetShapeDistance(Shape.Value, BulletInfo.Size);
-		WorldController.Instance.GetEntitiesInRangeWithLocation(location, shapeDistance, (EEntityTypeQuery)511, list, bResetArray: true);
-		if (list.Count > 0)
+		bool hitSceneItem = CheckBigRangeHitSceneItem();
+		WorldController.Instance.GetEntitiesInRangeWithLocation(location, shapeDistance, GetBigRangeEntityTypeQuery(hitSceneItem), entitiesInRange, bResetArray: true);
+		if (entitiesInRange.Count > 0)
 		{
-			BulletDataBase bulletDataBase = BulletInfo.BulletDataMain.Base;
-			bool flag = bulletDataBase.BigRangeHitSceneItem;
-			if (flag && (BulletInfo.CollisionInfo.IntervalMs < 100f || bulletDataBase.IntervalAfterHit))
+			foreach (EntityHandle item in entitiesInRange)
 			{
-				CombatLog instance = CombatLog.Instance;
-				BulletEntity? entity = BulletInfo?.Entity;
-				(string, object) reference = ("BulletRowName", BulletInfo?.BulletRowName);
-				instance.Error(CombatLog.EDebugModule.Bullet, (Entity?)(object)entity, "大范围子弹对场景物件生效必须配置【作用间隔】大于0.1秒且不能勾选【作用间隔基于个体】", new ReadOnlySpan<(string, object)>(in reference));
-				flag = false;
-			}
-			foreach (EntityHandle item in list)
-			{
-				CheckEntityInRegion(item, regionDetectComponent, flag, bigRangeSearchType);
+				CheckEntityInRegion(item, regionDetectComponent, hitSceneItem, bigRangeSearchType);
 			}
 		}
 		AKuroDestructibleActor.D_ApplyDamageForActorsInRange((UObject)(object)regionDetectComponent, ref location, (double)shapeDistance, (EGamePartitionCellSizeType)0);
@@ -1275,15 +1308,22 @@ public class BulletCollisionSystem : BulletSystemBase
 
 	private void CheckEntityInRegion(EntityHandle? entityHandle, UKuroRegionDetectComponent regionDetectComponent, bool hitSceneItem, int searchType)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
 		EBulletHitActorType hitActorTypeByEntityType = GetHitActorTypeByEntityType(entityHandle, hitSceneItem);
-		if (hitActorTypeByEntityType == EBulletHitActorType.Ignore)
+		switch (hitActorTypeByEntityType)
 		{
+		case EBulletHitActorType.Ignore:
 			return;
+		case EBulletHitActorType.Character:
+			if (BulletUtil.VictimInValid((Entity?)(object)entityHandle.Entity))
+			{
+				return;
+			}
+			break;
 		}
 		BaseActorComponent component = ((Entity)entityHandle.Entity).GetComponent<BaseActorComponent>();
 		Nullable val = component?.ActorLocation;
@@ -1389,17 +1429,13 @@ public class BulletCollisionSystem : BulletSystemBase
 		{
 			return false;
 		}
-		if (value.HasConstResult && !value.ConstResult)
+		if (value.HasConstResult)
 		{
-			return false;
+			return value.ConstResult;
 		}
 		value.ConstResult = PreCheckNoChangeConditions(otherActor);
 		value.HasConstResult = true;
-		if (!value.ConstResult)
-		{
-			return false;
-		}
-		return true;
+		return value.ConstResult;
 	}
 
 	private bool PreCheckHitActorData(BulletHitActorData hitActorData)
@@ -1407,7 +1443,7 @@ public class BulletCollisionSystem : BulletSystemBase
 		BulletConditionResult conditionResult = hitActorData.ConditionResult;
 		if (conditionResult == null)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "生成HitActorData前没有经过PreCheckCondition", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "生成HitActorData前没有经过PreCheckCondition", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (hitActorData.Type == EBulletHitActorType.Ignore)
@@ -1442,12 +1478,12 @@ public class BulletCollisionSystem : BulletSystemBase
 		BulletConditionResult conditionResult = hitActorData.ConditionResult;
 		if (conditionResult == null)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "生成HitActorData前没有经过PreCheckCondition", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "生成HitActorData前没有经过PreCheckCondition", default(ReadOnlySpan<(string, object)>));
 			using (Dictionary<AActor, BulletConditionResult>.KeyCollection.Enumerator enumerator = CollisionInfo.MapBulletConditionResult.Keys.GetEnumerator())
 			{
 				if (enumerator.MoveNext() && enumerator.Current == hitActorData.Actor)
 				{
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "MapBulletConditionResult有该actor的数据", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "MapBulletConditionResult有该actor的数据", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			return false;
@@ -1457,6 +1493,15 @@ public class BulletCollisionSystem : BulletSystemBase
 			return false;
 		}
 		if (!CheckKeepDisableConditions(hitActorData))
+		{
+			conditionResult.KeepDisable = true;
+			return false;
+		}
+		if (IsVictimInValid(hitActorData))
+		{
+			return false;
+		}
+		if (!CheckDamageFilterCondition(hitActorData))
 		{
 			conditionResult.KeepDisable = true;
 			return false;
@@ -1501,6 +1546,26 @@ public class BulletCollisionSystem : BulletSystemBase
 		{
 			return false;
 		}
+		return true;
+	}
+
+	private bool IsVictimInValid(BulletHitActorData hitActorData)
+	{
+		EBulletHitActorType type = hitActorData.Type;
+		if (type != EBulletHitActorType.Character && type != EBulletHitActorType.Vehicle)
+		{
+			return false;
+		}
+		if (!BulletUtil.VictimInValid(hitActorData.Entity))
+		{
+			return false;
+		}
+		BulletUtil.LogVictimInValid(BulletInfo, hitActorData.Entity);
+		return true;
+	}
+
+	private bool CheckDamageFilterCondition(BulletHitActorData hitActorData)
+	{
 		if (hitActorData.Type == EBulletHitActorType.Character && DamageFilter.ApplyEffects(BulletInfo.Attacker.GetComponent<CharacterFollowComponent>()?.GetAttributeHolder() ?? BulletInfo.Attacker, hitActorData.Entity, BulletInfo.BulletInitParams.BulletRowName, BulletInfo.Tags, BulletInfo.BulletInitParams.SkillId, BulletInfo.CollisionInfo.DamageId, BulletInfo.BulletInitParams.BattleContext?.BattleFlags))
 		{
 			_ = BulletConstant.Instance.OpenHitActorLog;
@@ -1560,7 +1625,7 @@ public class BulletCollisionSystem : BulletSystemBase
 		{
 			return false;
 		}
-		if (!AttackedCondition(hitActorData))
+		if (!AttackedCondition(hitActorData, checkVictimValid: false))
 		{
 			return false;
 		}
@@ -1647,7 +1712,7 @@ public class BulletCollisionSystem : BulletSystemBase
 		}
 	}
 
-	private bool AttackedCondition(BulletHitActorData hitActorData)
+	private bool AttackedCondition(BulletHitActorData hitActorData, bool checkVictimValid = true)
 	{
 		EBulletHitActorType type = hitActorData.Type;
 		if (type != EBulletHitActorType.Character && type != EBulletHitActorType.Vehicle)
@@ -1655,7 +1720,7 @@ public class BulletCollisionSystem : BulletSystemBase
 			return true;
 		}
 		BaseActorComponent component = hitActorData.Entity.GetComponent<BaseActorComponent>();
-		return BulletUtil.AttackedCondition(BulletInfo, component);
+		return BulletUtil.AttackedCondition(BulletInfo, component, checkVictimValid);
 	}
 
 	private void PreprocessHit(AActor? otherActor, UPrimitiveComponent otherComp, int hitItem, BulletHitTempResult? hitTempResult = null, UKuroHitResult? kuroHitResult = null, int? index = null)
@@ -1800,8 +1865,8 @@ public class BulletCollisionSystem : BulletSystemBase
 
 	private void PreprocessHitEntityByHitActorType(EntityHandle entityHandle, BaseActorComponent actorComp, EBulletHitActorType hitActorType)
 	{
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0189: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
 		AActor owner = actorComp.Owner;
 		if (BulletConstant.Instance.OpenHitActorLog)
 		{
@@ -1825,24 +1890,17 @@ public class BulletCollisionSystem : BulletSystemBase
 		case EBulletHitActorType.Character:
 		{
 			CharacterActorComponent characterActorComponent = actorComp as CharacterActorComponent;
-			Dictionary<string, UPrimitiveComponent> mapPartCollision = characterActorComponent.GetMapPartCollision();
-			if (mapPartCollision.Count == 0)
+			if (characterActorComponent.GetMapPartCollision().Count == 0)
 			{
 				bulletHitActorData.AddComponent((UPrimitiveComponent)(object)((ACharacter)characterActorComponent.Actor).CapsuleComponent);
 				break;
 			}
-			bool flag2 = false;
-			foreach (KeyValuePair<string, UPrimitiveComponent> item in mapPartCollision)
+			List<UPrimitiveComponent> hitEnabledPartComponents = characterActorComponent.GetHitEnabledPartComponents();
+			foreach (UPrimitiveComponent item in hitEnabledPartComponents)
 			{
-				string key = item.Key;
-				UPrimitiveComponent value = item.Value;
-				if ((UnrealScriptStructProxy)(object)characterActorComponent.GetPartHitConf(key) != (UnrealScriptStructProxy)null && characterActorComponent.IsPartComponentEnable(key))
-				{
-					bulletHitActorData.AddComponent(value);
-					flag2 = true;
-				}
+				bulletHitActorData.AddComponent(item);
 			}
-			if (flag2)
+			if (hitEnabledPartComponents.Count != 0)
 			{
 				break;
 			}
@@ -1885,8 +1943,8 @@ public class BulletCollisionSystem : BulletSystemBase
 			BulletPool.RecycleBulletHitActorData(bulletHitActorData);
 			return;
 		}
-		CollisionInfo.MapBulletConditionResult.TryGetValue(owner, out BulletConditionResult value2);
-		bulletHitActorData.ConditionResult = value2;
+		CollisionInfo.MapBulletConditionResult.TryGetValue(owner, out BulletConditionResult value);
+		bulletHitActorData.ConditionResult = value;
 		if (PreCheckHitActorData(bulletHitActorData))
 		{
 			CollisionInfo.AddHitActorData(owner, bulletHitActorData);
@@ -1911,8 +1969,12 @@ public class BulletCollisionSystem : BulletSystemBase
 		if (hitActorData.Type == EBulletHitActorType.Character)
 		{
 			CharacterActorComponent component = hitActorData.Entity.GetComponent<CharacterActorComponent>();
+			if (!component.IsPartHit)
+			{
+				return true;
+			}
 			string name = ((UnrealUObject)otherComp).GetName();
-			if (component.IsPartHit && (name == BulletConstant.Instance.MoveCylinder || !component.IsPartComponentEnable(name)))
+			if (name == BulletConstant.Instance.MoveCylinder || !component.IsPartComponentEnable(name))
 			{
 				return false;
 			}
@@ -2083,7 +2145,7 @@ public class BulletCollisionSystem : BulletSystemBase
 			buffer[0] = ("BulletEntityId", BulletInfo.BulletEntityId);
 			buffer[1] = ("BulletRowName", BulletInfo.BulletRowName);
 			buffer[2] = ("error", ex.Message);
-			instance.ErrorWithStack((ELogModule)72, (ELogAuthor)17, "Bullet ProcessHit Error", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)74, (ELogAuthor)17, "Bullet ProcessHit Error", ex, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		finally
 		{
@@ -2438,6 +2500,19 @@ public class BulletCollisionSystem : BulletSystemBase
 		return false;
 	}
 
+	private static bool HasOnHitVictimChildren(BulletDataMain data)
+	{
+		BulletDataChild[] children = data.Children;
+		for (int i = 0; i < children.Length; i++)
+		{
+			if (children[i].Condition == EBulletChildrenType.OnHitVictim)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private void CharacterEnterBullet(Entity entity)
 	{
 		if (entity.GetComponent<BaseAbilityComponent>() == null)
@@ -2454,7 +2529,10 @@ public class BulletCollisionSystem : BulletSystemBase
 			return;
 		}
 		CollisionInfo.HaveCharacterInBullet = true;
-		BulletUtil.SummonBullet(BulletInfo, EBulletChildrenType.OnHitCharacter, entity, isStayInCharacter: true);
+		if (HasOnHitVictimChildren(bulletDataMain))
+		{
+			BulletUtil.SummonBullet(BulletInfo, EBulletChildrenType.OnHitCharacter, entity, isStayInCharacter: true);
+		}
 		BulletCollisionUtil.EntityEnter(BulletInfo, entity);
 		BaseBuffComponent attackerBuffComp = BulletInfo.AttackerBuffComp;
 		BaseBuffComponent baseBuffComponent = entity.CheckGetComponent<BaseBuffComponent>();
@@ -2488,7 +2566,7 @@ public class BulletCollisionSystem : BulletSystemBase
 				});
 			}
 		}
-		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.受击.被抓取"]))
+		if (baseTagComponent.HasTag(CaughtTagId))
 		{
 			return;
 		}
@@ -2536,13 +2614,13 @@ public class BulletCollisionSystem : BulletSystemBase
 
 	private void ProcessHitCharacterBySinglePart(BulletHitActorData hitActorData)
 	{
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Expected Obj, but got Unknown
-		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0201: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0215: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Expected Obj, but got Unknown
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
 		Entity entity = hitActorData.Entity;
 		CharacterActorComponent component = hitActorData.Entity.GetComponent<CharacterActorComponent>();
 		BulletInfo bulletInfo = BulletInfo;
@@ -2554,6 +2632,10 @@ public class BulletCollisionSystem : BulletSystemBase
 		BulletDataMain bulletDataMain = bulletInfo.BulletDataMain;
 		if (InDodge(hitActorData.Entity))
 		{
+			if (entity.GetComponent<CreatureDataComponent>().IsMecha())
+			{
+				EventSystem.Instance.EmitWithTarget(entity, EEventName.CharDodgeVoice);
+			}
 			UAbilitySystemBlueprintLibrary.SendGameplayEventToActor((AActor)(object)component.Actor, GameplayTagUtils.GetGameplayTagById(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.触发极限闪避"]).Value, new FGameplayEventData());
 			if (BulletInfo?.Attacker != null && entity != null)
 			{
@@ -2943,11 +3025,11 @@ public class BulletCollisionSystem : BulletSystemBase
 
 	private void ProcessHitBullet(BulletHitActorData hitActorData)
 	{
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Invalid comparison between Unknown and I4
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Expected Obj, but got Unknown
+		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0176: Invalid comparison between Unknown and I4
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Expected Obj, but got Unknown
 		if (hitActorData.IsContinueHit || BulletInfo == null)
 		{
 			return;
@@ -2971,7 +3053,7 @@ public class BulletCollisionSystem : BulletSystemBase
 			{
 				return;
 			}
-			RoleAudioController.Instance.PlayRoleAudio(attacker, ERoleAudioType.Dodge);
+			EventSystem.Instance.EmitWithTarget(attacker, EEventName.CharDodgeVoice);
 			CharacterActorComponent component = attacker.GetComponent<CharacterActorComponent>();
 			if (component != null)
 			{
@@ -3086,7 +3168,7 @@ public class BulletCollisionSystem : BulletSystemBase
 		EntityHandle? entityHandle = hitActorData.EntityHandle;
 		if (entityHandle == null || !entityHandle.Valid)
 		{
-			Log.Instance.Warn((ELogModule)72, (ELogAuthor)21, "HitSceneItem victim entity invalid", new ReadOnlySpan<(string, object)>(("BulletId", (object)bulletInfo.BulletRowName)));
+			Log.Instance.Warn((ELogModule)74, (ELogAuthor)21, "HitSceneItem victim entity invalid", new ReadOnlySpan<(string, object)>(("BulletId", (object)bulletInfo.BulletRowName)));
 			return;
 		}
 		Entity entity = hitActorData.Entity;
@@ -3120,7 +3202,7 @@ public class BulletCollisionSystem : BulletSystemBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("bulletRowName", bulletInfo.BulletRowName);
 				buffer[1] = ("SceneItemId", hitActorData.Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId());
-				instance.Error((ELogModule)72, (ELogAuthor)21, "命中场景物获取不到碰撞体", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)74, (ELogAuthor)21, "命中场景物获取不到碰撞体", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		int id = ((ObjectBase)entity).Id;

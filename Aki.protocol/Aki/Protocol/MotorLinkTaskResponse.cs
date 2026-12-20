@@ -13,13 +13,13 @@ public sealed class MotorLinkTaskResponse : IMessage<MotorLinkTaskResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int IdsFieldNumber = 7;
+	public const int IdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class MotorLinkTaskResponse : IMessage<MotorLinkTaskResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
-		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class MotorLinkTaskResponse : IMessage<MotorLinkTaskResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 56u:
-			case 58u:
+			case 24u:
+			case 26u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
+				break;
+			case 72u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

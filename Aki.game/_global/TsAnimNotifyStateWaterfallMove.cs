@@ -82,7 +82,7 @@ public class TsAnimNotifyStateWaterfallMove : TsAnimNotifyStateBase, IUnrealUObj
 				buffer2[0] = ("PbDataId", (owner as TsBaseVehicle).VehicleActorComponent?.CreatureData.GetPbDataId());
 				buffer2[1] = ("SplineId", performComp.WaterfallSplineId);
 				buffer2[2] = ("Result", result);
-				instance2.Info((ELogModule)243, (ELogAuthor)51, "贡多拉攀瀑样条移动结束", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)246, (ELogAuthor)51, "贡多拉攀瀑样条移动结束", (ReadOnlySpan<(string, object)>)buffer2);
 				if (!result)
 				{
 					performComp?.ForceEndWaterfallMove();
@@ -98,7 +98,7 @@ public class TsAnimNotifyStateWaterfallMove : TsAnimNotifyStateBase, IUnrealUObj
 		buffer[0] = ("PbDataId", (owner as TsBaseVehicle).VehicleActorComponent?.CreatureData.GetPbDataId());
 		buffer[1] = ("SplineId", performComp.WaterfallSplineId);
 		buffer[2] = ("Passengers", performComp.PassengerInfoMap);
-		instance.Info((ELogModule)243, (ELogAuthor)51, "贡多拉攀瀑进入二阶段", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)246, (ELogAuthor)51, "贡多拉攀瀑进入二阶段", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 

@@ -95,7 +95,7 @@ public class BlackCoastActivityMainView : UiViewBase
 					}
 					goto IL_0150;
 				}
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[BlackCoastActivity] 活动主页无数据", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[BlackCoastActivity] 活动主页无数据", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0150:
 				val.GetResult();

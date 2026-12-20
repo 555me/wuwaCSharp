@@ -69,13 +69,13 @@ public static class BulletActorPool
 		{
 			if (((AActor)actor).D_GetActorScale3D() != Vector.OneVectorDouble)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "bullet actor scale invalid", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "bullet actor scale invalid", default(ReadOnlySpan<(string, object)>));
 			}
 			UActorComponent componentByClass = ((AActor)actor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UShapeComponent.StaticClass()));
 			UShapeComponent val = (UShapeComponent)(object)((componentByClass is UShapeComponent) ? componentByClass : null);
 			if (val != null && ((USceneComponent)val).RelativeScale3D != Vector.OneVector)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "bullet collisionComp scale invalid", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "bullet collisionComp scale invalid", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		if (!ActorPool.TryGetValue(shape, out List<AKuroEntityActor> value))

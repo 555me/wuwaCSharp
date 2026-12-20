@@ -13,17 +13,17 @@ public sealed class EntityAccessRangeRequest : IMessage<EntityAccessRangeRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RangeEntityIdFieldNumber = 9;
+	public const int RangeEntityIdFieldNumber = 2;
 
 	private long rangeEntityId_;
 
-	public const int AccessEntityIdsFieldNumber = 10;
+	public const int AccessEntityIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<long> _repeated_accessEntityIds_codec = FieldCodec.ForInt64(82u);
+	private static readonly FieldCodec<long> _repeated_accessEntityIds_codec = FieldCodec.ForInt64(74u);
 
 	private readonly RepeatedField<long> accessEntityIds_ = new RepeatedField<long>();
 
-	public const int AccessRangeTypeFieldNumber = 7;
+	public const int AccessRangeTypeFieldNumber = 13;
 
 	private AccessRangeType accessRangeType_;
 
@@ -169,17 +169,17 @@ public sealed class EntityAccessRangeRequest : IMessage<EntityAccessRangeRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (AccessRangeType != AccessRangeType.RangeEnter)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)AccessRangeType);
-		}
 		if (RangeEntityId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(RangeEntityId);
 		}
 		accessEntityIds_.WriteTo(ref output, _repeated_accessEntityIds_codec);
+		if (AccessRangeType != AccessRangeType.RangeEnter)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)AccessRangeType);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class EntityAccessRangeRequest : IMessage<EntityAccessRangeRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				AccessRangeType = (AccessRangeType)input.ReadEnum();
-				break;
-			case 72u:
+			case 16u:
 				RangeEntityId = input.ReadInt64();
 				break;
-			case 80u:
-			case 82u:
+			case 72u:
+			case 74u:
 				accessEntityIds_.AddEntriesFrom(ref input, _repeated_accessEntityIds_codec);
+				break;
+			case 104u:
+				AccessRangeType = (AccessRangeType)input.ReadEnum();
 				break;
 			}
 		}

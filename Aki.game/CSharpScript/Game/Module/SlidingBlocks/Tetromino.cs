@@ -708,7 +708,7 @@ public class Tetromino
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("styleName", styleName);
 			buffer[1] = ("coord", $"({num},{num2})");
-			instance2.Error((ELogModule)326, (ELogAuthor)19, "Tetromino.AddMino：创建cubeActor失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)329, (ELogAuthor)19, "Tetromino.AddMino：创建cubeActor失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

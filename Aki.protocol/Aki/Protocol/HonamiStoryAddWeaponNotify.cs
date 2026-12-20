@@ -13,9 +13,9 @@ public sealed class HonamiStoryAddWeaponNotify : IMessage<HonamiStoryAddWeaponNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponIdsFieldNumber = 1;
+	public const int WeaponIdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_weaponIds_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_weaponIds_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> weaponIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class HonamiStoryAddWeaponNotify : IMessage<HonamiStoryAddWeaponNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8 && num != 10)
+			if (num != 80 && num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

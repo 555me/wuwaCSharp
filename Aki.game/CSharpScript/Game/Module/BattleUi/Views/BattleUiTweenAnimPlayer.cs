@@ -121,11 +121,11 @@ public class BattleUiTweenAnimPlayer
 			var (val3, val4) = item;
 			val3.UnregisterOnComplete(ref val4);
 		}
-		TweenCallbackMap.Clear();
 		foreach (Action value in TweenCallbackMap.Values)
 		{
 			DelegateUtils.ReleaseManualReleaseDelegate((Delegate)value);
 		}
+		TweenDelegateWrapperMap.Clear();
 		TweenCallbackMap.Clear();
 	}
 
@@ -192,6 +192,26 @@ public class BattleUiTweenAnimPlayer
 		}
 	}
 
+	public void ForceCompleteTweenAnim(int componentType)
+	{
+		if (!TweenAnimMap.TryGetValue(componentType, out List<ULGUIPlayTweenComponent> value))
+		{
+			return;
+		}
+		for (int num = value.Count - 1; num >= 0; num--)
+		{
+			ULGUIPlayTween playTween = value[num].GetPlayTween();
+			if (playTween != null)
+			{
+				ULTweener tweener = playTween.GetTweener();
+				if (tweener != null)
+				{
+					tweener.ForceComplete();
+				}
+			}
+		}
+	}
+
 	public void StopAll()
 	{
 		foreach (List<ULGUIPlayTweenComponent> value in TweenAnimMap.Values)
@@ -247,6 +267,15 @@ public class BattleUiTweenAnimPlayer
 		return false;
 	}
 
+	public bool HasTweenAnim(int componentType)
+	{
+		if (TweenAnimMap.TryGetValue(componentType, out List<ULGUIPlayTweenComponent> value))
+		{
+			return NoLinq.Any<ULGUIPlayTweenComponent>((IEnumerable<ULGUIPlayTweenComponent>)value, (Func<ULGUIPlayTweenComponent, bool>)((ULGUIPlayTweenComponent animation) => animation.GetPlayTween() != null));
+		}
+		return false;
+	}
+
 	public float GetDuration(int componentType)
 	{
 		float num = 0f;
@@ -280,7 +309,7 @@ public class BattleUiTweenAnimPlayer
 
 	public void RegisterOnComplete(int componentType, Action callback)
 	{
-		if (TweenAnimMap.TryGetValue(componentType, out List<ULGUIPlayTweenComponent> value))
+		if (TweenAnimMap.TryGetValue(componentType, out List<ULGUIPlayTweenComponent> value) && value.Count > 0)
 		{
 			ULGUIPlayTween playTween = value[0].GetPlayTween();
 			if (playTween != null)

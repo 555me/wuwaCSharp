@@ -13,6 +13,8 @@ public class CameraNofityStateFocusInput : TsAnimNotifyStateBase, IUnrealUObject
 {
 	private readonly Dictionary<int, LockOnInfo> LockOnMap = new Dictionary<int, LockOnInfo>();
 
+	private readonly Dictionary<int, bool> OldLockStateMap = new Dictionary<int, bool>();
+
 	public new const string __ObjectPath = "/Game/Aki/TypeScript/Game/Camera/Event/CameraNofityStateFocusInput.CameraNofityStateFocusInput_C";
 
 	private static nint _ClassPtr;
@@ -26,6 +28,8 @@ public class CameraNofityStateFocusInput : TsAnimNotifyStateBase, IUnrealUObject
 	private static int __PropertyOffset_LockOnPart;
 
 	private static int __PropertyOffset_生效客户端类型;
+
+	private static int __PropertyOffset_EnterLockDirection;
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe float MinDistance
@@ -76,6 +80,19 @@ public class CameraNofityStateFocusInput : TsAnimNotifyStateBase, IUnrealUObject
 		set
 		{
 			*(ECameraAnsEffectiveClientType*)(((UnrealObject)this).NativePtr + __PropertyOffset_生效客户端类型) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool EnterLockDirection
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnterLockDirection);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnterLockDirection) = value;
 		}
 	}
 
@@ -143,6 +160,13 @@ public class CameraNofityStateFocusInput : TsAnimNotifyStateBase, IUnrealUObject
 				lockOnInfo.SocketName = ((LockOnPart == "None") ? "" : LockOnPart);
 				LockOnMap[tsBaseCharacter.EntityId] = lockOnInfo;
 				characterLockOnComponent.ForceLookAt(lockOnInfo, enable: true);
+				if (EnterLockDirection)
+				{
+					WorldEntity? entity2 = getCurrentEntity.Entity;
+					CharacterUnifiedStateComponent characterUnifiedStateComponent = ((entity2 != null) ? ((Entity)entity2).GetComponent<CharacterUnifiedStateComponent>() : null);
+					OldLockStateMap[tsBaseCharacter.EntityId] = characterUnifiedStateComponent != null && characterUnifiedStateComponent.DirectionState == ECharDirectionState.LockDirection;
+					characterLockOnComponent.EnterLockDirection();
+				}
 			}
 		}
 		return false;
@@ -192,7 +216,16 @@ public class CameraNofityStateFocusInput : TsAnimNotifyStateBase, IUnrealUObject
 			return false;
 		}
 		WorldEntity? entity = getCurrentEntity.Entity;
-		((entity != null) ? ((Entity)entity).GetComponent<CharacterLockOnComponent>() : null)?.ForceLookAt(value, enable: false);
+		CharacterLockOnComponent characterLockOnComponent = ((entity != null) ? ((Entity)entity).GetComponent<CharacterLockOnComponent>() : null);
+		if (characterLockOnComponent != null)
+		{
+			characterLockOnComponent.ForceLookAt(value, enable: false);
+			if (EnterLockDirection && !OldLockStateMap.GetValueOrDefault(tsBaseCharacter.EntityId, defaultValue: false))
+			{
+				characterLockOnComponent.ExitLockDirection();
+			}
+		}
+		OldLockStateMap.Remove(tsBaseCharacter.EntityId);
 		LockOnMap.Remove(tsBaseCharacter.EntityId);
 		return true;
 	}

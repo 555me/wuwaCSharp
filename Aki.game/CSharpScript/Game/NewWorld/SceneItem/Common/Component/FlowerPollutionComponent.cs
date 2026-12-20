@@ -644,7 +644,7 @@ public class FlowerPollutionComponent : EntityComponent, IFlowerPollutionManager
 		PlayerEnterPollutionRequest val2 = PlayerEnterPollutionRequest.Create();
 		val2.ManagerEntityId = CreatureDataComponent.GetCreatureDataId();
 		val2.RangeType = (PlayEnterOrExitPollutionRangeType)(!PlayerInPollutionRange);
-		Net.Instance.Call((ERequestMessageId)27660, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27466, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -964,7 +964,7 @@ public class FlowerPollutionComponent : EntityComponent, IFlowerPollutionManager
 			val2.TargetEntityId = creatureDataIdByPbDataId2.Value;
 			val2.ManagerEntityId = num.Value;
 			val2.SwitchToTargetState = pointLightOperation.SwitchToTargetState;
-			Net.Instance.Call((ERequestMessageId)22707, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23276, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1009,7 +1009,7 @@ public class FlowerPollutionComponent : EntityComponent, IFlowerPollutionManager
 				buffer[2] = ("IsRemovePollution", !bAllPolluted);
 				instance.Error((ELogModule)33, (ELogAuthor)73, "[FlowerPollutionComponent]: OnSplinePollutionStateChanged: SplinePbDataId not found", (ReadOnlySpan<(string, object)>)buffer);
 			}
-			Net.Instance.Send((EPushMessageId)18370, (IMessage)(object)val);
+			Net.Instance.Send((EPushMessageId)24672, (IMessage)(object)val);
 		}
 	}
 
@@ -1204,7 +1204,7 @@ public class FlowerPollutionComponent : EntityComponent, IFlowerPollutionManager
 		{
 			MapPointLightsInfo = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<int, FKuroLevelPlayPointLight>(MapPointLightsInfo), "MapPointLightsInfo"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)MapPointLightsInfo), "MapPointLightsInfo"))
 		{
 			return false;
 		}

@@ -11,7 +11,7 @@ public sealed class JokerGuessPlayCardRequest : IMessage<JokerGuessPlayCardReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayCardFieldNumber = 9;
+	public const int PlayCardFieldNumber = 12;
 
 	private JokerGuessCard playCard_;
 
@@ -126,7 +126,7 @@ public sealed class JokerGuessPlayCardRequest : IMessage<JokerGuessPlayCardReque
 	{
 		if (playCard_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)PlayCard);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class JokerGuessPlayCardRequest : IMessage<JokerGuessPlayCardReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

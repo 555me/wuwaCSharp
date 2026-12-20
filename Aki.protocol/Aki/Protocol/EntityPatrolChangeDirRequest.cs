@@ -11,7 +11,7 @@ public sealed class EntityPatrolChangeDirRequest : IMessage<EntityPatrolChangeDi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 2;
 
 	private long entityId_;
 
@@ -153,7 +153,7 @@ public sealed class EntityPatrolChangeDirRequest : IMessage<EntityPatrolChangeDi
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(EntityId);
 		}
 		if (Dir)
@@ -224,7 +224,7 @@ public sealed class EntityPatrolChangeDirRequest : IMessage<EntityPatrolChangeDi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				EntityId = input.ReadInt64();
 				break;
 			case 48u:

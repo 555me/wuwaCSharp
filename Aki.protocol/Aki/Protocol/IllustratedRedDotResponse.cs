@@ -13,9 +13,9 @@ public sealed class IllustratedRedDotResponse : IMessage<IllustratedRedDotRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RedDotListFieldNumber = 10;
+	public const int RedDotListFieldNumber = 1;
 
-	private static readonly FieldCodec<IllustratedType> _repeated_redDotList_codec = FieldCodec.ForEnum<IllustratedType>(82u, (Func<IllustratedType, int>)((IllustratedType x) => (int)x), (Func<int, IllustratedType>)((int x) => (IllustratedType)x));
+	private static readonly FieldCodec<IllustratedType> _repeated_redDotList_codec = FieldCodec.ForEnum<IllustratedType>(10u, (Func<IllustratedType, int>)((IllustratedType x) => (int)x), (Func<int, IllustratedType>)((int x) => (IllustratedType)x));
 
 	private readonly RepeatedField<IllustratedType> redDotList_ = new RepeatedField<IllustratedType>();
 
@@ -160,7 +160,7 @@ public sealed class IllustratedRedDotResponse : IMessage<IllustratedRedDotRespon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80 && num != 82)
+			if (num != 8 && num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

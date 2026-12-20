@@ -17,13 +17,13 @@ public sealed class CharacterLookAtNotify : IMessage<CharacterLookAtNotify>, IMe
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 15;
+	public const int TreeIncIdFieldNumber = 3;
 
 	private long treeIncId_;
 
-	public const int CharacterLookAtInfosFieldNumber = 10;
+	public const int CharacterLookAtInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<CharacterLookAtInfo> _repeated_characterLookAtInfos_codec = FieldCodec.ForMessage<CharacterLookAtInfo>(82u, CharacterLookAtInfo.Parser);
+	private static readonly FieldCodec<CharacterLookAtInfo> _repeated_characterLookAtInfos_codec = FieldCodec.ForMessage<CharacterLookAtInfo>(122u, CharacterLookAtInfo.Parser);
 
 	private readonly RepeatedField<CharacterLookAtInfo> characterLookAtInfos_ = new RepeatedField<CharacterLookAtInfo>();
 
@@ -169,17 +169,17 @@ public sealed class CharacterLookAtNotify : IMessage<CharacterLookAtNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		characterLookAtInfos_.WriteTo(ref output, _repeated_characterLookAtInfos_codec);
+		if (TreeIncId != 0L)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt64(TreeIncId);
+		}
 		if (TreeOwnerId != 0)
 		{
 			output.WriteRawTag((byte)104);
 			output.WriteInt32(TreeOwnerId);
 		}
-		if (TreeIncId != 0L)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt64(TreeIncId);
-		}
+		characterLookAtInfos_.WriteTo(ref output, _repeated_characterLookAtInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class CharacterLookAtNotify : IMessage<CharacterLookAtNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
-				characterLookAtInfos_.AddEntriesFrom(ref input, _repeated_characterLookAtInfos_codec);
+			case 24u:
+				TreeIncId = input.ReadInt64();
 				break;
 			case 104u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 120u:
-				TreeIncId = input.ReadInt64();
+			case 122u:
+				characterLookAtInfos_.AddEntriesFrom(ref input, _repeated_characterLookAtInfos_codec);
 				break;
 			}
 		}

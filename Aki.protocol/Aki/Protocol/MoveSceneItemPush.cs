@@ -13,13 +13,13 @@ public sealed class MoveSceneItemPush : IMessage<MoveSceneItemPush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 5;
+	public const int CombatCommonFieldNumber = 3;
 
 	private CombatCommon combatCommon_;
 
-	public const int MoveInfosFieldNumber = 12;
+	public const int MoveInfosFieldNumber = 7;
 
-	private static readonly FieldCodec<MoveSampleSceneItem> _repeated_moveInfos_codec = FieldCodec.ForMessage<MoveSampleSceneItem>(98u, MoveSampleSceneItem.Parser);
+	private static readonly FieldCodec<MoveSampleSceneItem> _repeated_moveInfos_codec = FieldCodec.ForMessage<MoveSampleSceneItem>(58u, MoveSampleSceneItem.Parser);
 
 	private readonly RepeatedField<MoveSampleSceneItem> moveInfos_ = new RepeatedField<MoveSampleSceneItem>();
 
@@ -144,7 +144,7 @@ public sealed class MoveSceneItemPush : IMessage<MoveSceneItemPush>, IMessage, I
 	{
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		moveInfos_.WriteTo(ref output, _repeated_moveInfos_codec);
@@ -210,14 +210,14 @@ public sealed class MoveSceneItemPush : IMessage<MoveSceneItemPush>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 26u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 98u:
+			case 58u:
 				moveInfos_.AddEntriesFrom(ref input, _repeated_moveInfos_codec);
 				break;
 			}

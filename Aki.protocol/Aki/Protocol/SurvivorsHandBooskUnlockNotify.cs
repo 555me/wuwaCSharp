@@ -13,25 +13,25 @@ public sealed class SurvivorsHandBooskUnlockNotify : IMessage<SurvivorsHandBoosk
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int UnlockWeaponHandBooksFieldNumber = 4;
+	public const int UnlockWeaponHandBooksFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_unlockWeaponHandBooks_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_unlockWeaponHandBooks_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> unlockWeaponHandBooks_ = new RepeatedField<int>();
 
-	public const int UnlockRoleHandBooksFieldNumber = 8;
+	public const int UnlockRoleHandBooksFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_unlockRoleHandBooks_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_unlockRoleHandBooks_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> unlockRoleHandBooks_ = new RepeatedField<int>();
 
-	public const int UnlockItemHandBooksFieldNumber = 5;
+	public const int UnlockItemHandBooksFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_unlockItemHandBooks_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_unlockItemHandBooks_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> unlockItemHandBooks_ = new RepeatedField<int>();
 
@@ -174,13 +174,13 @@ public sealed class SurvivorsHandBooskUnlockNotify : IMessage<SurvivorsHandBoosk
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		unlockWeaponHandBooks_.WriteTo(ref output, _repeated_unlockWeaponHandBooks_codec);
-		unlockItemHandBooks_.WriteTo(ref output, _repeated_unlockItemHandBooks_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
 		}
+		unlockWeaponHandBooks_.WriteTo(ref output, _repeated_unlockWeaponHandBooks_codec);
+		unlockItemHandBooks_.WriteTo(ref output, _repeated_unlockItemHandBooks_codec);
 		unlockRoleHandBooks_.WriteTo(ref output, _repeated_unlockRoleHandBooks_codec);
 		if (_unknownFields != null)
 		{
@@ -243,19 +243,19 @@ public sealed class SurvivorsHandBooskUnlockNotify : IMessage<SurvivorsHandBoosk
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
-				unlockWeaponHandBooks_.AddEntriesFrom(ref input, _repeated_unlockWeaponHandBooks_codec);
+			case 8u:
+				ActivityId = input.ReadInt32();
 				break;
 			case 40u:
 			case 42u:
-				unlockItemHandBooks_.AddEntriesFrom(ref input, _repeated_unlockItemHandBooks_codec);
+				unlockWeaponHandBooks_.AddEntriesFrom(ref input, _repeated_unlockWeaponHandBooks_codec);
 				break;
 			case 48u:
-				ActivityId = input.ReadInt32();
+			case 50u:
+				unlockItemHandBooks_.AddEntriesFrom(ref input, _repeated_unlockItemHandBooks_codec);
 				break;
-			case 64u:
-			case 66u:
+			case 88u:
+			case 90u:
 				unlockRoleHandBooks_.AddEntriesFrom(ref input, _repeated_unlockRoleHandBooks_codec);
 				break;
 			}

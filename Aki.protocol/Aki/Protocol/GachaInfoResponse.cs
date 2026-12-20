@@ -17,17 +17,17 @@ public sealed class GachaInfoResponse : IMessage<GachaInfoResponse>, IMessage, I
 
 	private ErrorCode errorCode_;
 
-	public const int GachaInfosFieldNumber = 5;
+	public const int GachaInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<GachaInfo> _repeated_gachaInfos_codec = FieldCodec.ForMessage<GachaInfo>(42u, GachaInfo.Parser);
+	private static readonly FieldCodec<GachaInfo> _repeated_gachaInfos_codec = FieldCodec.ForMessage<GachaInfo>(26u, GachaInfo.Parser);
 
 	private readonly RepeatedField<GachaInfo> gachaInfos_ = new RepeatedField<GachaInfo>();
 
-	public const int DailyTotalLeftTimesFieldNumber = 10;
+	public const int DailyTotalLeftTimesFieldNumber = 1;
 
 	private int dailyTotalLeftTimes_;
 
-	public const int RecordIdFieldNumber = 9;
+	public const int RecordIdFieldNumber = 5;
 
 	private string recordId_ = "";
 
@@ -196,6 +196,11 @@ public sealed class GachaInfoResponse : IMessage<GachaInfoResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (DailyTotalLeftTimes != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(DailyTotalLeftTimes);
+		}
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)16);
@@ -204,13 +209,8 @@ public sealed class GachaInfoResponse : IMessage<GachaInfoResponse>, IMessage, I
 		gachaInfos_.WriteTo(ref output, _repeated_gachaInfos_codec);
 		if (RecordId.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)42);
 			output.WriteString(RecordId);
-		}
-		if (DailyTotalLeftTimes != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(DailyTotalLeftTimes);
 		}
 		if (_unknownFields != null)
 		{
@@ -285,17 +285,17 @@ public sealed class GachaInfoResponse : IMessage<GachaInfoResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				DailyTotalLeftTimes = input.ReadInt32();
+				break;
 			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 42u:
+			case 26u:
 				gachaInfos_.AddEntriesFrom(ref input, _repeated_gachaInfos_codec);
 				break;
-			case 74u:
+			case 42u:
 				RecordId = input.ReadString();
-				break;
-			case 80u:
-				DailyTotalLeftTimes = input.ReadInt32();
 				break;
 			}
 		}

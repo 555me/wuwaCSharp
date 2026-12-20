@@ -13,9 +13,9 @@ public sealed class PhantomBattleFourCTaskInfoUpdateNotify : IMessage<PhantomBat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleGamerFourCTaskInfoFieldNumber = 11;
+	public const int PhantomBattleGamerFourCTaskInfoFieldNumber = 5;
 
-	private static readonly FieldCodec<PhantomBattleGamerFourCTaskInfo> _repeated_phantomBattleGamerFourCTaskInfo_codec = FieldCodec.ForMessage<PhantomBattleGamerFourCTaskInfo>(90u, Aki.Protocol.PhantomBattleGamerFourCTaskInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleGamerFourCTaskInfo> _repeated_phantomBattleGamerFourCTaskInfo_codec = FieldCodec.ForMessage<PhantomBattleGamerFourCTaskInfo>(42u, Aki.Protocol.PhantomBattleGamerFourCTaskInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleGamerFourCTaskInfo> phantomBattleGamerFourCTaskInfo_ = new RepeatedField<PhantomBattleGamerFourCTaskInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleFourCTaskInfoUpdateNotify : IMessage<PhantomBat
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

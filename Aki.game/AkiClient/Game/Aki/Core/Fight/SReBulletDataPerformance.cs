@@ -46,6 +46,8 @@ public class SReBulletDataPerformance : UnrealUserDefinedStructProxy, IUnrealScr
 
 	internal static int __PropertyOffset_震屏关联到召唤兽主人;
 
+	internal static int __PropertyOffset_AI控制时生效;
+
 	internal static int __PropertyOffset_命中特效配置;
 
 	private TArray<SBulletEffectOnHitConf>? _命中特效配置;
@@ -208,6 +210,18 @@ public class SReBulletDataPerformance : UnrealUserDefinedStructProxy, IUnrealScr
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_震屏关联到召唤兽主人) = value;
+		}
+	}
+
+	public unsafe bool AI控制时生效
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_AI控制时生效);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_AI控制时生效) = value;
 		}
 	}
 

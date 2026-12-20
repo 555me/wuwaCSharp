@@ -13,13 +13,13 @@ public sealed class DollDeliveryResponse : IMessage<DollDeliveryResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemIdsFieldNumber = 2;
+	public const int ItemIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_itemIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_itemIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> itemIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class DollDeliveryResponse : IMessage<DollDeliveryResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		itemIds_.WriteTo(ref output, _repeated_itemIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
+		itemIds_.WriteTo(ref output, _repeated_itemIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class DollDeliveryResponse : IMessage<DollDeliveryResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
-				itemIds_.AddEntriesFrom(ref input, _repeated_itemIds_codec);
-				break;
-			case 32u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 88u:
+			case 90u:
+				itemIds_.AddEntriesFrom(ref input, _repeated_itemIds_codec);
 				break;
 			}
 		}

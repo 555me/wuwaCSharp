@@ -567,7 +567,7 @@ public class PathAdvanceConnectDriver
 		if (!ScatterClassRequested)
 		{
 			ScatterClassRequested = true;
-			ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)30), (Action)(() =>
+			ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)34), (Action)(() =>
 			{
 				ScatterClassReady = true;
 			}), "js_undefined");
@@ -664,7 +664,7 @@ public class PathAdvanceConnectDriver
 			RequestScatterClass();
 			return;
 		}
-		UObject loadedType = ResourceSystem.Instance.GetLoadedType(EBpTypeNameExtensions.ToEnumString((EBpTypeName)30));
+		UObject loadedType = ResourceSystem.Instance.GetLoadedType(EBpTypeNameExtensions.ToEnumString((EBpTypeName)34));
 		if (loadedType == null || !((UnrealUObject)loadedType).IsA(UClass.StaticClass()))
 		{
 			return;

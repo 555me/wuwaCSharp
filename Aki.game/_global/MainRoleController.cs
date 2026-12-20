@@ -71,7 +71,7 @@ public class MainRoleController : UiControllerBase
 	{
 		RoleSexChangeRequest val = RoleSexChangeRequest.Create();
 		val.Sex = sex;
-		Net.Instance.Call((ERequestMessageId)17543, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21755, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -88,7 +88,7 @@ public class MainRoleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23208);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27894);
 				}
 			}
 		}), 0);
@@ -98,7 +98,7 @@ public class MainRoleController : UiControllerBase
 	{
 		RoleElementChangeRequest val = RoleElementChangeRequest.Create();
 		val.ElementType = elementType;
-		Net.Instance.Call((ERequestMessageId)29639, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17226, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -109,7 +109,7 @@ public class MainRoleController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17531);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17262);
 				}
 				else
 				{
@@ -127,7 +127,7 @@ public class MainRoleController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18718, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)15440, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -136,7 +136,7 @@ public class MainRoleController : UiControllerBase
 			roleInfo roleInfo = val.RoleInfo;
 			RoleModel.Instance.RoleChange(sourceRoleId, roleInfo);
 		}));
-		Net.Instance.Register((ENotifyMessageId)20322, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20853, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -156,8 +156,8 @@ public class MainRoleController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18718);
-		Net.Instance.UnRegister((ENotifyMessageId)20322);
+		Net.Instance.UnRegister((ENotifyMessageId)15440);
+		Net.Instance.UnRegister((ENotifyMessageId)20853);
 	}
 
 	public static MainRoleController GetOrCreateInstance()

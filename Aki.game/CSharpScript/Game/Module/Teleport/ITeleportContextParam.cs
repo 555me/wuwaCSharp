@@ -48,6 +48,8 @@ public class ITeleportContextParam : ITeleportContext
 
 	public bool? DisableAutoFade { get; set; }
 
+	public bool? IsBanMapSound { get; set; }
+
 	public int? TeleportCfgId { get; set; }
 
 	public bool? NeedRequestToServer { get; set; }

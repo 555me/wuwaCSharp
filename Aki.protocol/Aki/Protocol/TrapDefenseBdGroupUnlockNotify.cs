@@ -13,9 +13,9 @@ public sealed class TrapDefenseBdGroupUnlockNotify : IMessage<TrapDefenseBdGroup
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockBdGroupsFieldNumber = 10;
+	public const int UnlockBdGroupsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_unlockBdGroups_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_unlockBdGroups_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> unlockBdGroups_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class TrapDefenseBdGroupUnlockNotify : IMessage<TrapDefenseBdGroup
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80 && num != 82)
+			if (num != 40 && num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -11,15 +11,15 @@ public sealed class MapCustomMarkUpdateNotify : IMessage<MapCustomMarkUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkIdFieldNumber = 10;
+	public const int MarkIdFieldNumber = 9;
 
 	private int markId_;
 
-	public const int IsDisableFieldNumber = 12;
+	public const int IsDisableFieldNumber = 14;
 
 	private bool isDisable_;
 
-	public const int StateFieldNumber = 13;
+	public const int StateFieldNumber = 7;
 
 	private MarkState state_;
 
@@ -178,20 +178,20 @@ public sealed class MapCustomMarkUpdateNotify : IMessage<MapCustomMarkUpdateNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (State != MarkState.MarkNormal)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteEnum((int)State);
+		}
 		if (MarkId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(MarkId);
 		}
 		if (IsDisable)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(IsDisable);
-		}
-		if (State != MarkState.MarkNormal)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteEnum((int)State);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class MapCustomMarkUpdateNotify : IMessage<MapCustomMarkUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 56u:
+				State = (MarkState)input.ReadEnum();
+				break;
+			case 72u:
 				MarkId = input.ReadInt32();
 				break;
-			case 96u:
+			case 112u:
 				IsDisable = input.ReadBool();
-				break;
-			case 104u:
-				State = (MarkState)input.ReadEnum();
 				break;
 			}
 		}

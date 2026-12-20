@@ -19,7 +19,7 @@ namespace CSharpScript.Game.Module.Plot.PlotView;
 public class PlotViewManager
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass24_0
+	private sealed class _003C_003Ec__DisplayClass25_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CUpdatePlotSubtitle_003Eb__0_003Ed : IAsyncStateMachine
@@ -28,11 +28,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass24_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass25_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass24_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass25_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -86,7 +86,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass26_0
+	private sealed class _003C_003Ec__DisplayClass27_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CEmitPlotStartShowTalk_003Eb__0_003Ed : IAsyncStateMachine
@@ -95,11 +95,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass26_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass27_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass26_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass27_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -153,7 +153,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass27_0
+	private sealed class _003C_003Ec__DisplayClass28_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CUpdatePortraitVisible_003Eb__0_003Ed : IAsyncStateMachine
@@ -162,11 +162,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass27_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass28_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass27_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass28_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -222,7 +222,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass30_0
+	private sealed class _003C_003Ec__DisplayClass31_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CHidePlotUi_003Eb__0_003Ed : IAsyncStateMachine
@@ -231,11 +231,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass30_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass31_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass30_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass31_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -289,7 +289,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass31_0
+	private sealed class _003C_003Ec__DisplayClass32_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CPlotViewBgFadePhoto_003Eb__0_003Ed : IAsyncStateMachine
@@ -298,11 +298,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass31_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass32_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass31_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass32_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -362,7 +362,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass32_0
+	private sealed class _003C_003Ec__DisplayClass33_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CPlotViewBgFadeBlackScreen_003Eb__0_003Ed : IAsyncStateMachine
@@ -371,11 +371,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass32_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass33_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass32_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass33_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -431,7 +431,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass33_0
+	private sealed class _003C_003Ec__DisplayClass34_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CPlotDoingTextShow_003Eb__0_003Ed : IAsyncStateMachine
@@ -440,11 +440,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass33_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass34_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass33_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass34_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -498,7 +498,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass34_0
+	private sealed class _003C_003Ec__DisplayClass35_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CEnableInteractPlot_003Eb__0_003Ed : IAsyncStateMachine
@@ -507,11 +507,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass34_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass35_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass34_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass35_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -569,7 +569,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass35_0
+	private sealed class _003C_003Ec__DisplayClass36_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CEnableSkipPlotByReason_003Eb__0_003Ed : IAsyncStateMachine
@@ -578,11 +578,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass35_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass36_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass35_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass36_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -638,7 +638,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass36_0
+	private sealed class _003C_003Ec__DisplayClass37_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CUpdateSeqSubtitle_003Eb__0_003Ed : IAsyncStateMachine
@@ -647,11 +647,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass36_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass37_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass36_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass37_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -705,7 +705,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass37_0
+	private sealed class _003C_003Ec__DisplayClass38_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CHandleSeqSubtitleEnd_003Eb__0_003Ed : IAsyncStateMachine
@@ -714,11 +714,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass37_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass38_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass37_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass38_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -774,7 +774,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass38_0
+	private sealed class _003C_003Ec__DisplayClass39_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CHandlePlotOptionSelected_003Eb__0_003Ed : IAsyncStateMachine
@@ -783,11 +783,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass38_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass39_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass38_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass39_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -841,7 +841,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass41_0
+	private sealed class _003C_003Ec__DisplayClass42_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CRunWithPlotView_003Eb__0_003Ed : IAsyncStateMachine
@@ -850,7 +850,7 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass41_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass42_0 _003C_003E4__this;
 
 			private Awaiter<object?> _003C_003Eu__1;
 
@@ -866,7 +866,7 @@ public class PlotViewManager
 				//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 				//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass41_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass42_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -890,7 +890,7 @@ public class PlotViewManager
 						}
 						goto IL_00be;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotView] 当前界面不支持PlotView操作", new ReadOnlySpan<(string, object)>(("operation", (object)obj.name)));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotView] 当前界面不支持PlotView操作", new ReadOnlySpan<(string, object)>(("operation", (object)obj.name)));
 					result = false;
 					goto end_IL_000e;
 					IL_00be:
@@ -948,7 +948,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass42_0
+	private sealed class _003C_003Ec__DisplayClass43_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CRunWithPlotSubtitleViewChecked_003Eb__0_003Ed : IAsyncStateMachine
@@ -957,7 +957,7 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass42_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass43_0 _003C_003E4__this;
 
 			private Awaiter<object?> _003C_003Eu__1;
 
@@ -973,7 +973,7 @@ public class PlotViewManager
 				//IL_0086: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass42_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass43_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -997,7 +997,7 @@ public class PlotViewManager
 						}
 						goto IL_00ba;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotView] 当前界面不支持PlotSubtitleView操作", new ReadOnlySpan<(string, object)>(("operation", (object)obj.name)));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotView] 当前界面不支持PlotSubtitleView操作", new ReadOnlySpan<(string, object)>(("operation", (object)obj.name)));
 					result = false;
 					goto end_IL_000e;
 					IL_00ba:
@@ -1055,7 +1055,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass43_0
+	private sealed class _003C_003Ec__DisplayClass44_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed : IAsyncStateMachine
@@ -1064,7 +1064,7 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass43_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass44_0 _003C_003E4__this;
 
 			private Awaiter<object?> _003C_003Eu__1;
 
@@ -1080,7 +1080,7 @@ public class PlotViewManager
 				//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 				//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass43_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass44_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -1104,7 +1104,7 @@ public class PlotViewManager
 						}
 						goto IL_00be;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotView] 当前界面不支持PlotSubtitleView操作", new ReadOnlySpan<(string, object)>(("operation", (object)obj.name)));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotView] 当前界面不支持PlotSubtitleView操作", new ReadOnlySpan<(string, object)>(("operation", (object)obj.name)));
 					result = false;
 					goto end_IL_000e;
 					IL_00be:
@@ -1162,7 +1162,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass44_0
+	private sealed class _003C_003Ec__DisplayClass45_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed : IAsyncStateMachine
@@ -1171,7 +1171,7 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass44_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass45_0 _003C_003E4__this;
 
 			public PlotSubtitleView view;
 
@@ -1189,7 +1189,7 @@ public class PlotViewManager
 				//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass44_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass45_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -1263,7 +1263,7 @@ public class PlotViewManager
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass53_0
+	private sealed class _003C_003Ec__DisplayClass57_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003COpen_003Eb__0_003Ed : IAsyncStateMachine
@@ -1272,11 +1272,11 @@ public class PlotViewManager
 
 			public AsyncUniTaskMethodBuilder<object> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass53_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass57_0 _003C_003E4__this;
 
 			private void MoveNext()
 			{
-				_003C_003Ec__DisplayClass53_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass57_0 obj = _003C_003E4__this;
 				object result;
 				try
 				{
@@ -1331,7 +1331,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteNextPendingViewOperation_003Ed__71 : IAsyncStateMachine
+	private struct _003CExecuteNextPendingViewOperation_003Ed__75 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1392,7 +1392,7 @@ public class PlotViewManager
 							buffer[0] = ("operation", plotUiOperationHandle.Name);
 							buffer[1] = ("target", plotUiOperationHandle.TargetView);
 							buffer[2] = ("current", plotViewManager.CurrentView);
-							instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotView] UI操作目标界面已变化，操作取消", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotView] UI操作目标界面已变化，操作取消", (ReadOnlySpan<(string, object)>)buffer);
 							plotViewManager.CancelViewOperation(plotUiOperationHandle);
 							val2 = plotViewManager.ExecuteNextPendingViewOperation();
 							val = val2.GetAwaiter();
@@ -1400,7 +1400,7 @@ public class PlotViewManager
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__71>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__75>(ref val, ref this);
 								return;
 							}
 							goto IL_0168;
@@ -1411,7 +1411,7 @@ public class PlotViewManager
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__71>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__75>(ref val, ref this);
 							return;
 						}
 						goto IL_01d0;
@@ -1445,7 +1445,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__71>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecuteNextPendingViewOperation_003Ed__75>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1484,7 +1484,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteViewOperation_003Ed__72 : IAsyncStateMachine
+	private struct _003CExecuteViewOperation_003Ed__76 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1520,7 +1520,7 @@ public class PlotViewManager
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CExecuteViewOperation_003Ed__72>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CExecuteViewOperation_003Ed__76>(ref val, ref this);
 							return;
 						}
 					}
@@ -1550,7 +1550,7 @@ public class PlotViewManager
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("operation", handle.Name);
 					buffer[1] = ("error", ex.ToString());
-					instance.Error((ELogModule)112, (ELogAuthor)27, "[PlotView] UI操作执行失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)115, (ELogAuthor)27, "[PlotView] UI操作执行失败", (ReadOnlySpan<(string, object)>)buffer);
 					handle.OnCancel?.Invoke();
 					handle.ResultPromise.SetResult(false);
 				}
@@ -1586,7 +1586,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFlushPendingViewOperations_003Ed__70 : IAsyncStateMachine
+	private struct _003CFlushPendingViewOperations_003Ed__74 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1628,7 +1628,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFlushPendingViewOperations_003Ed__70>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFlushPendingViewOperations_003Ed__74>(ref val, ref this);
 						return;
 					}
 					goto IL_0079;
@@ -1670,7 +1670,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHandleCurrentViewShown_003Ed__64 : IAsyncStateMachine
+	private struct _003CHandleCurrentViewShown_003Ed__68 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1729,7 +1729,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleCurrentViewShown_003Ed__64>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleCurrentViewShown_003Ed__68>(ref val, ref this);
 						return;
 					}
 					goto IL_010f;
@@ -1743,7 +1743,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleCurrentViewShown_003Ed__64>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleCurrentViewShown_003Ed__68>(ref val, ref this);
 						return;
 					}
 					goto IL_00ac;
@@ -1790,7 +1790,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHandleSwitchFromViewClosed_003Ed__65 : IAsyncStateMachine
+	private struct _003CHandleSwitchFromViewClosed_003Ed__69 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1825,7 +1825,7 @@ public class PlotViewManager
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleSwitchFromViewClosed_003Ed__65>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHandleSwitchFromViewClosed_003Ed__69>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1869,7 +1869,7 @@ public class PlotViewManager
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenTipsView_003Ed__51 : IAsyncStateMachine
+	private struct _003COpenTipsView_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1938,7 +1938,7 @@ public class PlotViewManager
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenTipsView_003Ed__51>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenTipsView_003Ed__55>(ref val, ref this);
 							return;
 						}
 						break;
@@ -2008,6 +2008,8 @@ public class PlotViewManager
 
 	private bool IsSwitching;
 
+	public bool IsMechaHudShowNotified;
+
 	public void RegisterEvent()
 	{
 		EventSystem.Instance.Add<EUiViewName, bool>(EEventName.PlotViewChange, OnPlotViewChange);
@@ -2016,6 +2018,8 @@ public class PlotViewManager
 		EventSystem.Instance.Add<bool>(EEventName.OnTutorialTipExistChanged, InterruptHud);
 		EventSystem.Instance.Add<EUiViewName>(EEventName.OpenViewFail, OpenViewFail);
 		EventSystem.Instance.Add<bool>(EEventName.BattleUiSlowTimeVisibleChanged, OnBattleUiSlowTimeVisibleChanged);
+		EventSystem.Instance.Add(EEventName.BeforeMechaHudShow, (Action)OnBeforeMechaHudShow);
+		EventSystem.Instance.Add(EEventName.BeforeMechaHudHide, (Action)OnBeforeMechaHudHide);
 	}
 
 	public void UnRegisterEvent()
@@ -2026,6 +2030,8 @@ public class PlotViewManager
 		EventSystem.Instance.Remove<bool>(EEventName.OnTutorialTipExistChanged, InterruptHud);
 		EventSystem.Instance.Remove<EUiViewName>(EEventName.OpenViewFail, OpenViewFail);
 		EventSystem.Instance.Remove<bool>(EEventName.BattleUiSlowTimeVisibleChanged, OnBattleUiSlowTimeVisibleChanged);
+		EventSystem.Instance.Remove(EEventName.BeforeMechaHudShow, (Action)OnBeforeMechaHudShow);
+		EventSystem.Instance.Remove(EEventName.BeforeMechaHudHide, (Action)OnBeforeMechaHudHide);
 	}
 
 	private void OnPlotViewChange(EUiViewName name, bool isShow)
@@ -2035,7 +2041,7 @@ public class PlotViewManager
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("name", name);
 		buffer[1] = ("isShow", isShow);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] ViewChange", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] ViewChange", (ReadOnlySpan<(string, object)>)buffer);
 		if (IsSwitching && SwitchToView != name)
 		{
 			return;
@@ -2047,7 +2053,7 @@ public class PlotViewManager
 			IsShowing = isShow;
 			if (IsShowing)
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 界面显示，打开完成", new ReadOnlySpan<(string, object)>(("open", (object)CurrentView)));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 界面显示，打开完成", new ReadOnlySpan<(string, object)>(("open", (object)CurrentView)));
 				UniTaskExtensions.Forget(HandleCurrentViewShown());
 			}
 		}
@@ -2074,7 +2080,7 @@ public class PlotViewManager
 			EUiViewName? currentView = CurrentView;
 			if (!(viewName != currentView))
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotView] 剧情界面打开失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotView] 剧情界面打开失败", default(ReadOnlySpan<(string, object)>));
 				CurrentView = null;
 				CurrentViewOwnerId = null;
 				IsShowing = false;
@@ -2121,19 +2127,19 @@ public class PlotViewManager
 	public void UpdatePlotSubtitle(ITalkItem talkItem)
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass24_0 CS_0024_003C_003E8__locals3 = new _003C_003Ec__DisplayClass24_0();
+		_003C_003Ec__DisplayClass25_0 CS_0024_003C_003E8__locals3 = new _003C_003Ec__DisplayClass25_0();
 		CS_0024_003C_003E8__locals3.talkItem = talkItem;
 		OnUpdateSubtitle(CS_0024_003C_003E8__locals3.talkItem);
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("UpdatePlotSubtitle", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass24_0._003C_003CUpdatePlotSubtitle_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("UpdatePlotSubtitle", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass25_0._003C_003CUpdatePlotSubtitle_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass24_0._003C_003CUpdatePlotSubtitle_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass25_0._003C_003CUpdatePlotSubtitle_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals3;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass24_0._003C_003CUpdatePlotSubtitle_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass25_0._003C_003CUpdatePlotSubtitle_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2142,15 +2148,15 @@ public class PlotViewManager
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		OnShowOptions();
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("ShowPlotSubtitleOptions", [AsyncStateMachine(typeof(_003C_003Ec._003C_003CShowPlotSubtitleOptions_003Eb__25_0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("ShowPlotSubtitleOptions", [AsyncStateMachine(typeof(_003C_003Ec._003C_003CShowPlotSubtitleOptions_003Eb__26_0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec._003C_003CShowPlotSubtitleOptions_003Eb__25_0_003Ed obj = default;
+			_003C_003Ec._003C_003CShowPlotSubtitleOptions_003Eb__26_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec._003C_003CShowPlotSubtitleOptions_003Eb__25_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec._003C_003CShowPlotSubtitleOptions_003Eb__26_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2158,18 +2164,18 @@ public class PlotViewManager
 	public void EmitPlotStartShowTalk(ShowTalk showTalk)
 	{
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass26_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass26_0();
+		_003C_003Ec__DisplayClass27_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass27_0();
 		CS_0024_003C_003E8__locals2.showTalk = showTalk;
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("PlotStartShowTalk", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass26_0._003C_003CEmitPlotStartShowTalk_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("PlotStartShowTalk", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass27_0._003C_003CEmitPlotStartShowTalk_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass26_0._003C_003CEmitPlotStartShowTalk_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass27_0._003C_003CEmitPlotStartShowTalk_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals2;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass26_0._003C_003CEmitPlotStartShowTalk_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass27_0._003C_003CEmitPlotStartShowTalk_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2177,19 +2183,19 @@ public class PlotViewManager
 	public void UpdatePortraitVisible(SetHeadIconVisible config, Action callback)
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass27_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass27_0();
+		_003C_003Ec__DisplayClass28_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass28_0();
 		CS_0024_003C_003E8__locals4.config = config;
 		CS_0024_003C_003E8__locals4.callback = callback;
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("UpdatePortraitVisible", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass27_0._003C_003CUpdatePortraitVisible_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("UpdatePortraitVisible", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass28_0._003C_003CUpdatePortraitVisible_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass27_0._003C_003CUpdatePortraitVisible_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass28_0._003C_003CUpdatePortraitVisible_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals4;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass27_0._003C_003CUpdatePortraitVisible_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass28_0._003C_003CUpdatePortraitVisible_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}, CS_0024_003C_003E8__locals4.callback));
 	}
@@ -2219,15 +2225,15 @@ public class PlotViewManager
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		if (CheckOwner("ClearPlotSubtitle", ownerId))
 		{
-			UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("ClearPlotSubtitle", [AsyncStateMachine(typeof(_003C_003Ec._003C_003CClearPlotSubtitle_003Eb__29_0_003Ed))] () =>
+			UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("ClearPlotSubtitle", [AsyncStateMachine(typeof(_003C_003Ec._003C_003CClearPlotSubtitle_003Eb__30_0_003Ed))] () =>
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec._003C_003CClearPlotSubtitle_003Eb__29_0_003Ed obj = default;
+				_003C_003Ec._003C_003CClearPlotSubtitle_003Eb__30_0_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec._003C_003CClearPlotSubtitle_003Eb__29_0_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec._003C_003CClearPlotSubtitle_003Eb__30_0_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			}));
 		}
@@ -2236,20 +2242,20 @@ public class PlotViewManager
 	public void HidePlotUi(bool isHidden, long? ownerId = null)
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass30_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass30_0();
+		_003C_003Ec__DisplayClass31_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass31_0();
 		CS_0024_003C_003E8__locals2.isHidden = isHidden;
 		if (CheckOwner("HidePlotUi", ownerId))
 		{
-			UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("HidePlotUi", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass30_0._003C_003CHidePlotUi_003Eb__0_003Ed))] () =>
+			UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("HidePlotUi", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass31_0._003C_003CHidePlotUi_003Eb__0_003Ed))] () =>
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass30_0._003C_003CHidePlotUi_003Eb__0_003Ed obj = default;
+				_003C_003Ec__DisplayClass31_0._003C_003CHidePlotUi_003Eb__0_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 				obj._003C_003E4__this = CS_0024_003C_003E8__locals2;
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass30_0._003C_003CHidePlotUi_003Eb__0_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass31_0._003C_003CHidePlotUi_003Eb__0_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			}));
 		}
@@ -2258,21 +2264,21 @@ public class PlotViewManager
 	public void PlotViewBgFadePhoto(bool isFadeIn, bool isFull, string? path = null, Action? callback = null)
 	{
 		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass31_0 CS_0024_003C_003E8__locals6 = new _003C_003Ec__DisplayClass31_0();
+		_003C_003Ec__DisplayClass32_0 CS_0024_003C_003E8__locals6 = new _003C_003Ec__DisplayClass32_0();
 		CS_0024_003C_003E8__locals6.isFadeIn = isFadeIn;
 		CS_0024_003C_003E8__locals6.isFull = isFull;
 		CS_0024_003C_003E8__locals6.path = path;
 		CS_0024_003C_003E8__locals6.callback = callback;
-		UniTaskExtensions.Forget<bool>(RunWithPlotView("PlotViewBgFadePhoto", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass31_0._003C_003CPlotViewBgFadePhoto_003Eb__0_003Ed))] (PlotView _) =>
+		UniTaskExtensions.Forget<bool>(RunWithPlotView("PlotViewBgFadePhoto", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass32_0._003C_003CPlotViewBgFadePhoto_003Eb__0_003Ed))] (PlotView _) =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass31_0._003C_003CPlotViewBgFadePhoto_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass32_0._003C_003CPlotViewBgFadePhoto_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals6;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass31_0._003C_003CPlotViewBgFadePhoto_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass32_0._003C_003CPlotViewBgFadePhoto_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}, CS_0024_003C_003E8__locals6.callback));
 	}
@@ -2280,19 +2286,19 @@ public class PlotViewManager
 	public void PlotViewBgFadeBlackScreen(bool isFadeIn, Action? callback = null)
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass32_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass32_0();
+		_003C_003Ec__DisplayClass33_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass33_0();
 		CS_0024_003C_003E8__locals4.isFadeIn = isFadeIn;
 		CS_0024_003C_003E8__locals4.callback = callback;
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("PlotViewBgFadeBlackScreen", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass32_0._003C_003CPlotViewBgFadeBlackScreen_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("PlotViewBgFadeBlackScreen", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass33_0._003C_003CPlotViewBgFadeBlackScreen_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass32_0._003C_003CPlotViewBgFadeBlackScreen_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass33_0._003C_003CPlotViewBgFadeBlackScreen_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals4;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass32_0._003C_003CPlotViewBgFadeBlackScreen_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass33_0._003C_003CPlotViewBgFadeBlackScreen_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}, CS_0024_003C_003E8__locals4.callback));
 	}
@@ -2300,18 +2306,18 @@ public class PlotViewManager
 	public void PlotDoingTextShow(bool isShow)
 	{
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass33_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass33_0();
+		_003C_003Ec__DisplayClass34_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass34_0();
 		CS_0024_003C_003E8__locals2.isShow = isShow;
-		UniTaskExtensions.Forget<bool>(RunWithPlotSubtitleViewChecked("PlotDoingTextShow", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass33_0._003C_003CPlotDoingTextShow_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWithPlotSubtitleViewChecked("PlotDoingTextShow", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass34_0._003C_003CPlotDoingTextShow_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass33_0._003C_003CPlotDoingTextShow_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass34_0._003C_003CPlotDoingTextShow_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals2;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass33_0._003C_003CPlotDoingTextShow_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass34_0._003C_003CPlotDoingTextShow_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2319,20 +2325,20 @@ public class PlotViewManager
 	public void EnableInteractPlot(bool enable, bool? includeSubtitleButton = null, string? reason = null)
 	{
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass34_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass34_0();
+		_003C_003Ec__DisplayClass35_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass35_0();
 		CS_0024_003C_003E8__locals4.enable = enable;
 		CS_0024_003C_003E8__locals4.includeSubtitleButton = includeSubtitleButton;
 		CS_0024_003C_003E8__locals4.reason = reason;
-		UniTaskExtensions.Forget<bool>(RunWithPlotSubtitleViewChecked("EnableInteractPlot", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass34_0._003C_003CEnableInteractPlot_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWithPlotSubtitleViewChecked("EnableInteractPlot", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass35_0._003C_003CEnableInteractPlot_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass34_0._003C_003CEnableInteractPlot_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass35_0._003C_003CEnableInteractPlot_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals4;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass34_0._003C_003CEnableInteractPlot_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass35_0._003C_003CEnableInteractPlot_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2340,19 +2346,19 @@ public class PlotViewManager
 	public void EnableSkipPlotByReason(bool enable, string reason)
 	{
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass35_0 CS_0024_003C_003E8__locals3 = new _003C_003Ec__DisplayClass35_0();
+		_003C_003Ec__DisplayClass36_0 CS_0024_003C_003E8__locals3 = new _003C_003Ec__DisplayClass36_0();
 		CS_0024_003C_003E8__locals3.enable = enable;
 		CS_0024_003C_003E8__locals3.reason = reason;
-		UniTaskExtensions.Forget<bool>(RunWithPlotSubtitleViewChecked("EnableSkipPlotByReason", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass35_0._003C_003CEnableSkipPlotByReason_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWithPlotSubtitleViewChecked("EnableSkipPlotByReason", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass36_0._003C_003CEnableSkipPlotByReason_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass35_0._003C_003CEnableSkipPlotByReason_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass36_0._003C_003CEnableSkipPlotByReason_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals3;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass35_0._003C_003CEnableSkipPlotByReason_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass36_0._003C_003CEnableSkipPlotByReason_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2360,18 +2366,18 @@ public class PlotViewManager
 	public void UpdateSeqSubtitle(PlotSubtitleConfig subtitle)
 	{
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass36_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass36_0();
+		_003C_003Ec__DisplayClass37_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass37_0();
 		CS_0024_003C_003E8__locals2.subtitle = subtitle;
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("UpdateSeqSubtitle", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass36_0._003C_003CUpdateSeqSubtitle_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("UpdateSeqSubtitle", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass37_0._003C_003CUpdateSeqSubtitle_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass36_0._003C_003CUpdateSeqSubtitle_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass37_0._003C_003CUpdateSeqSubtitle_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals2;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass36_0._003C_003CUpdateSeqSubtitle_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass37_0._003C_003CUpdateSeqSubtitle_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2379,19 +2385,19 @@ public class PlotViewManager
 	public void HandleSeqSubtitleEnd(int id, bool isSkip)
 	{
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass37_0 CS_0024_003C_003E8__locals3 = new _003C_003Ec__DisplayClass37_0();
+		_003C_003Ec__DisplayClass38_0 CS_0024_003C_003E8__locals3 = new _003C_003Ec__DisplayClass38_0();
 		CS_0024_003C_003E8__locals3.id = id;
 		CS_0024_003C_003E8__locals3.isSkip = isSkip;
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("HandleSeqSubtitleEnd", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass37_0._003C_003CHandleSeqSubtitleEnd_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("HandleSeqSubtitleEnd", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass38_0._003C_003CHandleSeqSubtitleEnd_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass37_0._003C_003CHandleSeqSubtitleEnd_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass38_0._003C_003CHandleSeqSubtitleEnd_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals3;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass37_0._003C_003CHandleSeqSubtitleEnd_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass38_0._003C_003CHandleSeqSubtitleEnd_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2399,18 +2405,18 @@ public class PlotViewManager
 	public void HandlePlotOptionSelected(int option)
 	{
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass38_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass38_0();
+		_003C_003Ec__DisplayClass39_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass39_0();
 		CS_0024_003C_003E8__locals2.option = option;
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("HandlePlotOptionSelected", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass38_0._003C_003CHandlePlotOptionSelected_003Eb__0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("HandlePlotOptionSelected", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass39_0._003C_003CHandlePlotOptionSelected_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass38_0._003C_003CHandlePlotOptionSelected_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass39_0._003C_003CHandlePlotOptionSelected_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals2;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass38_0._003C_003CHandlePlotOptionSelected_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass39_0._003C_003CHandlePlotOptionSelected_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2418,15 +2424,15 @@ public class PlotViewManager
 	public void HandleSubSequenceStop()
 	{
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("HandleSubSequenceStop", [AsyncStateMachine(typeof(_003C_003Ec._003C_003CHandleSubSequenceStop_003Eb__39_0_003Ed))] () =>
+		UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("HandleSubSequenceStop", [AsyncStateMachine(typeof(_003C_003Ec._003C_003CHandleSubSequenceStop_003Eb__40_0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec._003C_003CHandleSubSequenceStop_003Eb__39_0_003Ed obj = default;
+			_003C_003Ec._003C_003CHandleSubSequenceStop_003Eb__40_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec._003C_003CHandleSubSequenceStop_003Eb__39_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec._003C_003CHandleSubSequenceStop_003Eb__40_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}));
 	}
@@ -2439,20 +2445,20 @@ public class PlotViewManager
 	public UniTask<bool> RunWithPlotView(string name, Func<PlotView, UniTask<object?>> operation, Action? onCancel = null)
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass41_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass41_0();
+		_003C_003Ec__DisplayClass42_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass42_0();
 		CS_0024_003C_003E8__locals5._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals5.name = name;
 		CS_0024_003C_003E8__locals5.operation = operation;
-		return RunWhenCurrentViewReady(CS_0024_003C_003E8__locals5.name, [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass41_0._003C_003CRunWithPlotView_003Eb__0_003Ed))] () =>
+		return RunWhenCurrentViewReady(CS_0024_003C_003E8__locals5.name, [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass42_0._003C_003CRunWithPlotView_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass41_0._003C_003CRunWithPlotView_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass42_0._003C_003CRunWithPlotView_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals5;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass41_0._003C_003CRunWithPlotView_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass42_0._003C_003CRunWithPlotView_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}, onCancel);
 	}
@@ -2460,20 +2466,20 @@ public class PlotViewManager
 	public UniTask<bool> RunWithPlotSubtitleViewChecked(string name, PlotUiAsyncOperation operation, Action? onCancel = null)
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass42_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass42_0();
+		_003C_003Ec__DisplayClass43_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass43_0();
 		CS_0024_003C_003E8__locals5._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals5.name = name;
 		CS_0024_003C_003E8__locals5.operation = operation;
-		return RunWhenCurrentViewReady(CS_0024_003C_003E8__locals5.name, [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass42_0._003C_003CRunWithPlotSubtitleViewChecked_003Eb__0_003Ed))] () =>
+		return RunWhenCurrentViewReady(CS_0024_003C_003E8__locals5.name, [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass43_0._003C_003CRunWithPlotSubtitleViewChecked_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass42_0._003C_003CRunWithPlotSubtitleViewChecked_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass43_0._003C_003CRunWithPlotSubtitleViewChecked_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals5;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass42_0._003C_003CRunWithPlotSubtitleViewChecked_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass43_0._003C_003CRunWithPlotSubtitleViewChecked_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}, onCancel);
 	}
@@ -2481,20 +2487,20 @@ public class PlotViewManager
 	public UniTask<bool> RunWithPlotSubtitleView(string name, Func<PlotSubtitleView, UniTask<object?>> operation, Action? onCancel = null)
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass43_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass43_0();
+		_003C_003Ec__DisplayClass44_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass44_0();
 		CS_0024_003C_003E8__locals5._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals5.name = name;
 		CS_0024_003C_003E8__locals5.operation = operation;
-		return RunWhenCurrentViewReady(CS_0024_003C_003E8__locals5.name, [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass43_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed))] () =>
+		return RunWhenCurrentViewReady(CS_0024_003C_003E8__locals5.name, [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass44_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass43_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass44_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals5;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass43_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass44_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}, onCancel);
 	}
@@ -2502,19 +2508,19 @@ public class PlotViewManager
 	public UniTask<bool> RunWithPlotSubtitleView(string name, Func<PlotSubtitleView, UniTask> operation, Action? onCancel = null)
 	{
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass44_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass44_0();
+		_003C_003Ec__DisplayClass45_0 CS_0024_003C_003E8__locals2 = new _003C_003Ec__DisplayClass45_0();
 		CS_0024_003C_003E8__locals2.operation = operation;
-		return RunWithPlotSubtitleView(name, [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass44_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed))] (PlotSubtitleView view) =>
+		return RunWithPlotSubtitleView(name, [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass45_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed))] (PlotSubtitleView view) =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass44_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass45_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals2;
 			obj.view = view;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass44_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass45_0._003C_003CRunWithPlotSubtitleView_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}, onCancel);
 	}
@@ -2529,14 +2535,34 @@ public class PlotViewManager
 		if (isHang)
 		{
 			PlotModel.Instance.HangViewHud = true;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 引导界面打开挂起HUD剧情", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 引导界面打开挂起HUD剧情", default(ReadOnlySpan<(string, object)>));
 			HangPlotViewHud(isHang: true);
 		}
 		else
 		{
 			PlotModel.Instance.HangViewHud = false;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 引导界面解除挂起HUD剧情", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 引导界面解除挂起HUD剧情", default(ReadOnlySpan<(string, object)>));
 			HangPlotViewHud(isHang: false);
+		}
+	}
+
+	private void OnBeforeMechaHudShow()
+	{
+		IsMechaHudShowNotified = true;
+		HandleMechaHudVisibleChanged(shown: true);
+	}
+
+	private void OnBeforeMechaHudHide()
+	{
+		IsMechaHudShowNotified = false;
+		HandleMechaHudVisibleChanged(shown: false);
+	}
+
+	private void HandleMechaHudVisibleChanged(bool shown)
+	{
+		if (PlotModel.Instance.PlotConfig.PlotLevel == EPlotLevel.LevelD && GetCurrentView() is PlotViewHud plotViewHud)
+		{
+			plotViewHud.HandleMechaHudVisibleChanged(shown);
 		}
 	}
 
@@ -2554,19 +2580,19 @@ public class PlotViewManager
 		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 		if (IsSwitching && SwitchFromView == viewName)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 旧剧情界面按计划关闭", new ReadOnlySpan<(string, object)>(("viewName", (object)SwitchFromView)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 旧剧情界面按计划关闭", new ReadOnlySpan<(string, object)>(("viewName", (object)SwitchFromView)));
 			UniTaskExtensions.Forget(HandleSwitchFromViewClosed());
 		}
 		else if (!(CurrentView != viewName))
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 剧情界面关闭", new ReadOnlySpan<(string, object)>(("viewName", (object)CurrentView)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 剧情界面关闭", new ReadOnlySpan<(string, object)>(("viewName", (object)CurrentView)));
 			CurrentView = null;
 			CurrentViewOwnerId = null;
 			IsShowing = false;
 			CancelPendingViewOperations();
 			if (ViewEnable)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotView] 剧情界面意外关闭，跳过当前剧情", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotView] 剧情界面意外关闭，跳过当前剧情", default(ReadOnlySpan<(string, object)>));
 				ViewEnable = false;
 				IsLock = true;
 				FinishSwitching();
@@ -2587,7 +2613,7 @@ public class PlotViewManager
 		Close(ownerId);
 	}
 
-	[AsyncStateMachine(typeof(_003COpenTipsView_003Ed__51))]
+	[AsyncStateMachine(typeof(_003COpenTipsView_003Ed__55))]
 	public UniTask OpenTipsView(EPromptStyle style, UiParam param)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2595,13 +2621,13 @@ public class PlotViewManager
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenTipsView_003Ed__51 obj = default;
+		_003COpenTipsView_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.style = style;
 		obj.param = param;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenTipsView_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenTipsView_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2618,14 +2644,14 @@ public class PlotViewManager
 	private void Open(EUiViewName viewName, UiParam? param = null, TCallback? callback = null, long? ownerId = null)
 	{
 		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass53_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass53_0();
+		_003C_003Ec__DisplayClass57_0 CS_0024_003C_003E8__locals5 = new _003C_003Ec__DisplayClass57_0();
 		CS_0024_003C_003E8__locals5.param = param;
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 		buffer[0] = ("new", viewName);
 		buffer[1] = ("current", CurrentView);
 		buffer[2] = ("ownerId", ownerId);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 请求打开界面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 请求打开界面", (ReadOnlySpan<(string, object)>)buffer);
 		if (IsLock)
 		{
 			AddPending(new ViewHandle(viewName, CS_0024_003C_003E8__locals5.param, callback, ownerId));
@@ -2636,19 +2662,19 @@ public class PlotViewManager
 			{
 				CurrentViewOwnerId = ownerId;
 			}
-			UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("UpdatePlotUiParam", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass53_0._003C_003COpen_003Eb__0_003Ed))] () =>
+			UniTaskExtensions.Forget<bool>(RunWhenCurrentViewReady("UpdatePlotUiParam", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass57_0._003C_003COpen_003Eb__0_003Ed))] () =>
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass53_0._003C_003COpen_003Eb__0_003Ed obj = default;
+				_003C_003Ec__DisplayClass57_0._003C_003COpen_003Eb__0_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<object>.Create();
 				obj._003C_003E4__this = CS_0024_003C_003E8__locals5;
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass53_0._003C_003COpen_003Eb__0_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass57_0._003C_003COpen_003Eb__0_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			}));
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 重复打开", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 重复打开", default(ReadOnlySpan<(string, object)>));
 			WaitOpenCallback(callback);
 			ContinuePendingAfterSkip();
 		}
@@ -2663,7 +2689,7 @@ public class PlotViewManager
 			CurrentView = viewName;
 			CurrentViewOwnerId = ownerId;
 			WaitOpenCallback(callback);
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 打开", new ReadOnlySpan<(string, object)>(("open", (object)viewName)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 打开", new ReadOnlySpan<(string, object)>(("open", (object)viewName)));
 			OpenViewByName(viewName, CS_0024_003C_003E8__locals5.param);
 		}
 	}
@@ -2689,7 +2715,7 @@ public class PlotViewManager
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("from", SwitchFromView);
 		buffer[1] = ("to", SwitchToView);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 剧情界面切换，先开新后关旧", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 剧情界面切换，先开新后关旧", (ReadOnlySpan<(string, object)>)buffer);
 		OpenViewByName(viewName, param);
 	}
 
@@ -2722,7 +2748,7 @@ public class PlotViewManager
 		buffer[0] = ("current", CurrentView);
 		buffer[1] = ("ownerId", ownerId);
 		buffer[2] = ("currentOwnerId", CurrentViewOwnerId);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 请求关闭界面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 请求关闭界面", (ReadOnlySpan<(string, object)>)buffer);
 		if (!CheckOwner("ClosePlotView", ownerId))
 		{
 			ContinuePendingAfterSkip();
@@ -2741,7 +2767,7 @@ public class PlotViewManager
 		IsLock = true;
 		ViewEnable = false;
 		CancelPendingViewOperations();
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 关闭", new ReadOnlySpan<(string, object)>(("close", (object)CurrentView)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 关闭", new ReadOnlySpan<(string, object)>(("close", (object)CurrentView)));
 		UiManager.Instance.CloseView(CurrentView.Value);
 	}
 
@@ -2816,7 +2842,7 @@ public class PlotViewManager
 		EUiViewName? viewName = handle.ViewName;
 		reference = ("Handle", viewName.HasValue ? ((string)viewName.GetValueOrDefault()) : "CloseView");
 		buffer[1] = ("ownerId", handle.OwnerId);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] 操作进入缓存", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] 操作进入缓存", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public UniTask<bool> RunWhenCurrentViewReady(string name, PlotUiAsyncOperation operation, Action? onCancel = null)
@@ -2828,7 +2854,7 @@ public class PlotViewManager
 		CustomPromise<bool> val = new CustomPromise<bool>();
 		if (!CanQueueViewOperation())
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotView] 剧情界面不存在，操作取消", new ReadOnlySpan<(string, object)>(("operation", (object)name)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotView] 剧情界面不存在，操作取消", new ReadOnlySpan<(string, object)>(("operation", (object)name)));
 			onCancel?.Invoke();
 			val.SetResult(false);
 			return val.Promise;
@@ -2844,35 +2870,35 @@ public class PlotViewManager
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("operation", name);
 		buffer[1] = ("view", plotUiOperationHandle.TargetView);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] UI操作进入缓存", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] UI操作进入缓存", (ReadOnlySpan<(string, object)>)buffer);
 		return val.Promise;
 	}
 
-	[AsyncStateMachine(typeof(_003CHandleCurrentViewShown_003Ed__64))]
+	[AsyncStateMachine(typeof(_003CHandleCurrentViewShown_003Ed__68))]
 	private UniTask HandleCurrentViewShown()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHandleCurrentViewShown_003Ed__64 obj = default;
+		_003CHandleCurrentViewShown_003Ed__68 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHandleCurrentViewShown_003Ed__64>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHandleCurrentViewShown_003Ed__68>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CHandleSwitchFromViewClosed_003Ed__65))]
+	[AsyncStateMachine(typeof(_003CHandleSwitchFromViewClosed_003Ed__69))]
 	private UniTask HandleSwitchFromViewClosed()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHandleSwitchFromViewClosed_003Ed__65 obj = default;
+		_003CHandleSwitchFromViewClosed_003Ed__69 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHandleSwitchFromViewClosed_003Ed__65>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHandleSwitchFromViewClosed_003Ed__69>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2893,7 +2919,7 @@ public class PlotViewManager
 		buffer[1] = ("current", CurrentView);
 		buffer[2] = ("ownerId", ownerId);
 		buffer[3] = ("currentOwnerId", CurrentViewOwnerId);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "[PlotView] UI操作归属不匹配，操作跳过", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "[PlotView] UI操作归属不匹配，操作跳过", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 
@@ -2919,45 +2945,45 @@ public class PlotViewManager
 		return UiManager.Instance.GetViewByName(CurrentView.Value);
 	}
 
-	[AsyncStateMachine(typeof(_003CFlushPendingViewOperations_003Ed__70))]
+	[AsyncStateMachine(typeof(_003CFlushPendingViewOperations_003Ed__74))]
 	private UniTask FlushPendingViewOperations()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CFlushPendingViewOperations_003Ed__70 obj = default;
+		_003CFlushPendingViewOperations_003Ed__74 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFlushPendingViewOperations_003Ed__70>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFlushPendingViewOperations_003Ed__74>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteNextPendingViewOperation_003Ed__71))]
+	[AsyncStateMachine(typeof(_003CExecuteNextPendingViewOperation_003Ed__75))]
 	private UniTask ExecuteNextPendingViewOperation()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteNextPendingViewOperation_003Ed__71 obj = default;
+		_003CExecuteNextPendingViewOperation_003Ed__75 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteNextPendingViewOperation_003Ed__71>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteNextPendingViewOperation_003Ed__75>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteViewOperation_003Ed__72))]
+	[AsyncStateMachine(typeof(_003CExecuteViewOperation_003Ed__76))]
 	private UniTask ExecuteViewOperation(PlotUiOperationHandle handle)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteViewOperation_003Ed__72 obj = default;
+		_003CExecuteViewOperation_003Ed__76 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.handle = handle;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteViewOperation_003Ed__72>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteViewOperation_003Ed__76>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

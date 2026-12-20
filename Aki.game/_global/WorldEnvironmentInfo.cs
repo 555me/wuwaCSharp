@@ -56,7 +56,7 @@ public class WorldEnvironmentInfo
 		}
 		PlayerVoxelEnvRequest val = PlayerVoxelEnvRequest.Create();
 		val.VoxelEnv = (int)GlobalCaveModeInternal;
-		Net.Instance.Call((ERequestMessageId)27177, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17852, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -68,7 +68,7 @@ public class WorldEnvironmentInfo
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)15604);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)22161);
 				}
 				else
 				{

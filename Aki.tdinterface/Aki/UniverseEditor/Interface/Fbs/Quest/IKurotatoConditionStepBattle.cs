@@ -21,11 +21,6 @@ public struct IKurotatoConditionStepBattle : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IKurotatoConditionStepBattle GetRootAsIKurotatoConditionStepBattle(ByteBuffer _bb)
 	{
 		return GetRootAsIKurotatoConditionStepBattle(_bb, default);
@@ -47,53 +42,5 @@ public struct IKurotatoConditionStepBattle : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IKurotatoConditionStepBattle> CreateIKurotatoConditionStepBattle(FlatBufferBuilder builder, EKurotatoConditionStep Type = EKurotatoConditionStep.Prepare)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIKurotatoConditionStepBattle(builder);
-	}
-
-	public static void StartIKurotatoConditionStepBattle(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EKurotatoConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IKurotatoConditionStepBattle> EndIKurotatoConditionStepBattle(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IKurotatoConditionStepBattle>(builder.EndTable());
-	}
-
-	public IKurotatoConditionStepBattleT UnPack()
-	{
-		IKurotatoConditionStepBattleT kurotatoConditionStepBattleT = new IKurotatoConditionStepBattleT();
-		UnPackTo(kurotatoConditionStepBattleT);
-		return kurotatoConditionStepBattleT;
-	}
-
-	public void UnPackTo(IKurotatoConditionStepBattleT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IKurotatoConditionStepBattle> Pack(FlatBufferBuilder builder, IKurotatoConditionStepBattleT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIKurotatoConditionStepBattle(builder, _o.Type);
 	}
 }

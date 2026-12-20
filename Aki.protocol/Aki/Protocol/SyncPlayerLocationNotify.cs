@@ -13,9 +13,9 @@ public sealed class SyncPlayerLocationNotify : IMessage<SyncPlayerLocationNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LocationListFieldNumber = 9;
+	public const int LocationListFieldNumber = 7;
 
-	private static readonly FieldCodec<PlayerLocation> _repeated_locationList_codec = FieldCodec.ForMessage<PlayerLocation>(74u, PlayerLocation.Parser);
+	private static readonly FieldCodec<PlayerLocation> _repeated_locationList_codec = FieldCodec.ForMessage<PlayerLocation>(58u, PlayerLocation.Parser);
 
 	private readonly RepeatedField<PlayerLocation> locationList_ = new RepeatedField<PlayerLocation>();
 
@@ -160,7 +160,7 @@ public sealed class SyncPlayerLocationNotify : IMessage<SyncPlayerLocationNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

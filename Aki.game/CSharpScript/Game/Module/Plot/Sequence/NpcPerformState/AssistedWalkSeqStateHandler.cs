@@ -48,7 +48,7 @@ public class AssistedWalkSeqStateHandler : SeqNpcPerformStateHandler
 			buffer[3] = ("LeaderValid", (characterActorComponent != null) ? new bool?(((EntityComponent)characterActorComponent).Valid) : ((bool?)null));
 			buffer[4] = ("FollowerValid", (baseActorComponent != null) ? new bool?(((EntityComponent)baseActorComponent).Valid) : ((bool?)null));
 			buffer[5] = ("FollowerMoveComp", baseMoveComponent != null);
-			instance.Error((ELogModule)112, (ELogAuthor)75, "[SeqNpcPerformState] 搀扶恢复失败：Leader / Follower 组件无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)75, "[SeqNpcPerformState] 搀扶恢复失败：Leader / Follower 组件无效", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -64,14 +64,14 @@ public class AssistedWalkSeqStateHandler : SeqNpcPerformStateHandler
 		buffer[1] = ("Leader", ((ObjectBase)(((EntityComponent)leader).Entity?)).Id);
 		buffer[2] = ("Follower", ((ObjectBase)(((EntityComponent)followerActor).Entity?)).Id);
 		buffer[3] = ("Reason", reason);
-		instance.Info((ELogModule)83, (ELogAuthor)75, "[AttachMove][AssistedWalk] RequestStartImmediate", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)75, "[AttachMove][AssistedWalk] RequestStartImmediate", (ReadOnlySpan<(string, object)>)buffer);
 		int leaderId = ((ObjectBase)(((EntityComponent)leader).Entity?)).Id ?? 0;
 		int followerId = ((ObjectBase)(((EntityComponent)followerActor).Entity?)).Id ?? 0;
 		AttachMoveUtils.Instance.DeduplicateRelations(key, leaderId, followerId, "[AttachMove][AssistedWalk][Immediate]");
 		BP_AssistedWalkConfig_C bP_AssistedWalkConfig_C = ResourceSystem.Instance.Load<BP_AssistedWalkConfig_C>("/Game/Aki/Data/Level/AssistedWalk/DA_DefaultAssistedWalkConfig.DA_DefaultAssistedWalkConfig", "js_undefined");
 		if (bP_AssistedWalkConfig_C == null || !((UnrealObject)bP_AssistedWalkConfig_C).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)75, "[AttachMove][AssistedWalk][Immediate] 获取搀扶配置DA失败", new ReadOnlySpan<(string, object)>(("DaPath", (object)"/Game/Aki/Data/Level/AssistedWalk/DA_DefaultAssistedWalkConfig.DA_DefaultAssistedWalkConfig")));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)75, "[AttachMove][AssistedWalk][Immediate] 获取搀扶配置DA失败", new ReadOnlySpan<(string, object)>(("DaPath", (object)"/Game/Aki/Data/Level/AssistedWalk/DA_DefaultAssistedWalkConfig.DA_DefaultAssistedWalkConfig")));
 			return;
 		}
 		AssistedWalkParams assistedWalkParams = new AssistedWalkParams(bP_AssistedWalkConfig_C);
@@ -131,7 +131,7 @@ public class AssistedWalkSeqStateHandler : SeqNpcPerformStateHandler
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Socket", socket);
 			buffer[1] = ("LeaderPbId", leader.CreatureData.GetPbDataId());
-			instance.Error((ELogModule)83, (ELogAuthor)75, "[AttachMove][AssistedWalk][Immediate] 瞬移 Follower 失败：Leader Mesh / Socket 无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)75, "[AttachMove][AssistedWalk][Immediate] 瞬移 Follower 失败：Leader Mesh / Socket 无效", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		FName val2 = new FName(socket);
@@ -158,14 +158,14 @@ public class AssistedWalkSeqStateHandler : SeqNpcPerformStateHandler
 			val2.Location = followerActor.ActorLocationProxy.ToProtocolVector();
 			val2.Rotation = followerActor.ActorRotationProxy.ToProtocolRotator();
 			val.MoveInfos.Add(val2);
-			Net.Instance.Send((EPushMessageId)23337, (IMessage)(object)val);
+			Net.Instance.Send((EPushMessageId)27962, (IMessage)(object)val);
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
 			buffer[0] = ("实体ID", val2.EntityId);
 			buffer[1] = ("X", val2.Location.X);
 			buffer[2] = ("Y", val2.Location.Y);
 			buffer[3] = ("Z", val2.Location.Z);
-			instance.Info((ELogModule)83, (ELogAuthor)75, "[AttachMove][AssistedWalk][Immediate] 向服务器同步NPC位置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)75, "[AttachMove][AssistedWalk][Immediate] 向服务器同步NPC位置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 }

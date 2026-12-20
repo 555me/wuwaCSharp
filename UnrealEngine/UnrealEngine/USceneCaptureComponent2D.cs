@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.SceneCaptureComponent2D")]
-[UnrealStructLayout(3728, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3728)]
+[UnrealStructLayout(3744, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3744)]
 public class USceneCaptureComponent2D : USceneCaptureComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.SceneCaptureComponent2D";

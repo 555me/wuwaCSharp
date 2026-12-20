@@ -23,7 +23,8 @@ public class RoleStateView : BattleVisibleChildView
 		RoleHpMask,
 		HpAdjustNode,
 		HpLockSprite,
-		HpAdditionNode
+		HpAdditionNode,
+		VirtualHpSprite
 	}
 
 	private const float LOW_HP_PERCENT = 0.2f;
@@ -35,6 +36,8 @@ public class RoleStateView : BattleVisibleChildView
 	private BaseAttributeComponent? AttributeComponent;
 
 	private CharacterShieldComponent? ShieldComponent;
+
+	private CombatValComponent? CombatValComponent;
 
 	private TimerHandle? DelayTimerId;
 
@@ -64,7 +67,7 @@ public class RoleStateView : BattleVisibleChildView
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 10;
+		int num = 11;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -88,6 +91,8 @@ public class RoleStateView : BattleVisibleChildView
 		span[num2] = (8, typeof(UUIItem));
 		num2++;
 		span[num2] = (11, typeof(UUIItem));
+		num2++;
+		span[num2] = (12, typeof(UUISprite));
 		ComponentRegisterInfos = list;
 	}
 
@@ -130,6 +135,7 @@ public class RoleStateView : BattleVisibleChildView
 			EntityId = null;
 			AttributeComponent = null;
 			ShieldComponent = null;
+			CombatValComponent = null;
 			DeactivateRoleState();
 			return;
 		}
@@ -148,6 +154,18 @@ public class RoleStateView : BattleVisibleChildView
 			shieldComponent = ((entity != null) ? ((Entity)entity).GetComponent<CharacterShieldComponent>() : null);
 		}
 		ShieldComponent = (CharacterShieldComponent?)shieldComponent;
+		EntityHandle? entityHandle2 = roleData.EntityHandle;
+		object combatValComponent;
+		if (entityHandle2 == null)
+		{
+			combatValComponent = null;
+		}
+		else
+		{
+			WorldEntity? entity2 = entityHandle2.Entity;
+			combatValComponent = ((entity2 != null) ? ((Entity)entity2).GetComponent<CombatValComponent>() : null);
+		}
+		CombatValComponent = (CombatValComponent?)combatValComponent;
 		RefreshRoleState();
 	}
 
@@ -165,6 +183,7 @@ public class RoleStateView : BattleVisibleChildView
 	{
 		EventSystem.Instance.Add<int>(EEventName.BattleUiHealthChanged, OnHealthChanged);
 		EventSystem.Instance.Add<int>(EEventName.BattleUiShieldChanged, OnShieldChanged);
+		EventSystem.Instance.Add<int, float, bool>(EEventName.BattleUiVirtualHpChanged, OnVirtualHpChanged);
 		EventSystem.Instance.Add<int>(EEventName.BattleUiLevelChanged, OnLevelChanged);
 		EventSystem.Instance.Add<string, string>(EEventName.TextLanguageChange, OnRefreshText);
 		EventSystem.Instance.Add<bool>(EEventName.BattleUiMotorcycleStateChanged, OnMotorcycleStateChanged);
@@ -174,6 +193,7 @@ public class RoleStateView : BattleVisibleChildView
 	{
 		EventSystem.Instance.Remove(EEventName.BattleUiHealthChanged, (Delegate)new Action<int>(OnHealthChanged));
 		EventSystem.Instance.Remove(EEventName.BattleUiShieldChanged, (Delegate)new Action<int>(OnShieldChanged));
+		EventSystem.Instance.Remove(EEventName.BattleUiVirtualHpChanged, (Delegate)new Action<int, float, bool>(OnVirtualHpChanged));
 		EventSystem.Instance.Remove(EEventName.BattleUiLevelChanged, (Delegate)new Action<int>(OnLevelChanged));
 		EventSystem.Instance.Remove(EEventName.TextLanguageChange, (Delegate)new Action<string, string>(OnRefreshText));
 		EventSystem.Instance.Remove(EEventName.BattleUiMotorcycleStateChanged, (Delegate)new Action<bool>(OnMotorcycleStateChanged));
@@ -235,6 +255,7 @@ public class RoleStateView : BattleVisibleChildView
 		{
 			StopBarLerpAnimation();
 			RefreshHpAndShield();
+			RefreshVirtualHp();
 			RefreshLevel();
 			RefreshMotorcycleShield();
 			SetVisible(1, bVisible: true);
@@ -254,7 +275,16 @@ public class RoleStateView : BattleVisibleChildView
 		if (entityId == EntityId)
 		{
 			RefreshHpAndShield(bPlayBarAnimation: true);
+			RefreshVirtualHp();
 			SetNiagaraActive(bActive: true);
+		}
+	}
+
+	private void OnVirtualHpChanged(int entityId, float value, bool isDecaying)
+	{
+		if (entityId == EntityId)
+		{
+			RefreshVirtualHp();
 		}
 	}
 
@@ -308,6 +338,36 @@ public class RoleStateView : BattleVisibleChildView
 				StopBarLerpAnimation();
 			}
 			CurrentBarPercent = num;
+		}
+	}
+
+	private void RefreshVirtualHp()
+	{
+		UUISprite sprite = GetSprite(12);
+		if (sprite == null)
+		{
+			return;
+		}
+		BaseAttributeComponent attributeComponent = AttributeComponent;
+		CombatValComponent combatValComponent = CombatValComponent;
+		if (attributeComponent == null || combatValComponent == null)
+		{
+			((UUIItem)sprite).SetUIActive(false);
+			return;
+		}
+		float currentValue = attributeComponent.GetCurrentValue((EAttributeType)2);
+		float currentValue2 = attributeComponent.GetCurrentValue((EAttributeType)3);
+		float value = combatValComponent.GetValue((CombatValType)1);
+		float num = ((currentValue > 0f) ? MathUtils.Instance.Clamp((currentValue2 + value) / currentValue, 0f, 1f) : 0f);
+		float currentBarPercent = CurrentBarPercent;
+		if (num > currentBarPercent && num > 0f)
+		{
+			sprite.SetFillAmount(num);
+			((UUIItem)sprite).SetUIActive(true);
+		}
+		else
+		{
+			((UUIItem)sprite).SetUIActive(false);
 		}
 	}
 

@@ -11,19 +11,19 @@ public sealed class UseDetectionSkillRequest : IMessage<UseDetectionSkillRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 13;
+	public const int SkillIdFieldNumber = 3;
 
 	private int skillId_;
 
-	public const int PosFieldNumber = 6;
+	public const int PosFieldNumber = 2;
 
 	private Vector pos_;
 
-	public const int RotFieldNumber = 2;
+	public const int RotFieldNumber = 13;
 
 	private Rotator rot_;
 
-	public const int ConfirmUseDetectionSkillFieldNumber = 8;
+	public const int ConfirmUseDetectionSkillFieldNumber = 9;
 
 	private bool confirmUseDetectionSkill_;
 
@@ -205,25 +205,25 @@ public sealed class UseDetectionSkillRequest : IMessage<UseDetectionSkillRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (rot_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)Rot);
-		}
 		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Pos);
-		}
-		if (ConfirmUseDetectionSkill)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteBool(ConfirmUseDetectionSkill);
 		}
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(SkillId);
+		}
+		if (ConfirmUseDetectionSkill)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(ConfirmUseDetectionSkill);
+		}
+		if (rot_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)Rot);
 		}
 		if (_unknownFields != null)
 		{
@@ -314,24 +314,24 @@ public sealed class UseDetectionSkillRequest : IMessage<UseDetectionSkillRequest
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 18u:
-				if (rot_ == null)
-				{
-					Rot = new Rotator();
-				}
-				input.ReadMessage((IMessage)(object)Rot);
-				break;
-			case 50u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
 				break;
-			case 64u:
+			case 24u:
+				SkillId = input.ReadInt32();
+				break;
+			case 72u:
 				ConfirmUseDetectionSkill = input.ReadBool();
 				break;
-			case 104u:
-				SkillId = input.ReadInt32();
+			case 106u:
+				if (rot_ == null)
+				{
+					Rot = new Rotator();
+				}
+				input.ReadMessage((IMessage)(object)Rot);
 				break;
 			}
 		}

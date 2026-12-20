@@ -60,11 +60,6 @@ public struct IDisableAllPlayerOperation : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDisableAllPlayerOperation GetRootAsIDisableAllPlayerOperation(ByteBuffer _bb)
 	{
 		return GetRootAsIDisableAllPlayerOperation(_bb, default);
@@ -86,74 +81,5 @@ public struct IDisableAllPlayerOperation : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDisableAllPlayerOperation> CreateIDisableAllPlayerOperation(FlatBufferBuilder builder, EPlayerOperationType Type = EPlayerOperationType.EnableAll, EDisplayModeInPlayerOp DisplayMode = EDisplayModeInPlayerOp.ShowUi, bool IsUiFadeEffect = false, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddNullMask(builder, NullMask);
-		AddIsUiFadeEffect(builder, IsUiFadeEffect);
-		AddDisplayMode(builder, DisplayMode);
-		AddType(builder, Type);
-		return EndIDisableAllPlayerOperation(builder);
-	}
-
-	public static void StartIDisableAllPlayerOperation(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPlayerOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDisplayMode(FlatBufferBuilder builder, EDisplayModeInPlayerOp displayMode)
-	{
-		builder.AddByte(1, (byte)displayMode, (byte)0);
-	}
-
-	public static void AddIsUiFadeEffect(FlatBufferBuilder builder, bool isUiFadeEffect)
-	{
-		builder.AddBool(2, isUiFadeEffect, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IDisableAllPlayerOperation> EndIDisableAllPlayerOperation(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDisableAllPlayerOperation>(builder.EndTable());
-	}
-
-	public IDisableAllPlayerOperationT UnPack()
-	{
-		IDisableAllPlayerOperationT disableAllPlayerOperationT = new IDisableAllPlayerOperationT();
-		UnPackTo(disableAllPlayerOperationT);
-		return disableAllPlayerOperationT;
-	}
-
-	public void UnPackTo(IDisableAllPlayerOperationT _o)
-	{
-		_o.Type = Type;
-		_o.DisplayMode = DisplayMode;
-		_o.IsUiFadeEffect = IsUiFadeEffect;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IDisableAllPlayerOperation> Pack(FlatBufferBuilder builder, IDisableAllPlayerOperationT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDisableAllPlayerOperation(builder, _o.Type, _o.DisplayMode, _o.IsUiFadeEffect, _o.NullMask);
 	}
 }

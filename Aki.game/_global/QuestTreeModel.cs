@@ -102,7 +102,7 @@ public class QuestTreeModel : ModelBase
 		List<QuestTreeNodeData> list = new List<QuestTreeNodeData>();
 		foreach (QuestTreeChapterData value in ChapterDataMap.Values)
 		{
-			foreach (QuestTreeNodeData acceptableNode in value.GetAcceptableNodeList())
+			foreach (QuestTreeNodeData acceptableNode in value.GetAcceptableNodeList(onlyMainAndRole: true))
 			{
 				list.Add(acceptableNode);
 			}

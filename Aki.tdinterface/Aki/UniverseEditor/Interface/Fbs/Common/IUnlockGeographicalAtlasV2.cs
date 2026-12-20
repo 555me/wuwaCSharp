@@ -34,11 +34,6 @@ public struct IUnlockGeographicalAtlasV2 : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUnlockGeographicalAtlasV2 GetRootAsIUnlockGeographicalAtlasV2(ByteBuffer _bb)
 	{
 		return GetRootAsIUnlockGeographicalAtlasV2(_bb, default);
@@ -60,60 +55,5 @@ public struct IUnlockGeographicalAtlasV2 : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUnlockGeographicalAtlasV2> CreateIUnlockGeographicalAtlasV2(FlatBufferBuilder builder, EUnlockAtlasSystemTypeV2 Type = EUnlockAtlasSystemTypeV2.GeographicalAtlas, int Id = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddId(builder, Id);
-		AddType(builder, Type);
-		return EndIUnlockGeographicalAtlasV2(builder);
-	}
-
-	public static void StartIUnlockGeographicalAtlasV2(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EUnlockAtlasSystemTypeV2 type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static Offset<IUnlockGeographicalAtlasV2> EndIUnlockGeographicalAtlasV2(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUnlockGeographicalAtlasV2>(builder.EndTable());
-	}
-
-	public IUnlockGeographicalAtlasV2T UnPack()
-	{
-		IUnlockGeographicalAtlasV2T unlockGeographicalAtlasV2T = new IUnlockGeographicalAtlasV2T();
-		UnPackTo(unlockGeographicalAtlasV2T);
-		return unlockGeographicalAtlasV2T;
-	}
-
-	public void UnPackTo(IUnlockGeographicalAtlasV2T _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-	}
-
-	public static Offset<IUnlockGeographicalAtlasV2> Pack(FlatBufferBuilder builder, IUnlockGeographicalAtlasV2T _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUnlockGeographicalAtlasV2(builder, _o.Type, _o.Id);
 	}
 }

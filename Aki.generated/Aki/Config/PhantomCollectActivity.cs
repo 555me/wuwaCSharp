@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct PhantomCollectActivity : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? PhantomActivityImageCache;
+	private Dictionary<int, string>? PhantomActivityImageCache;
 
-	private FrozenDictionary<int, string>? PhantomDescCache;
+	private Dictionary<int, string>? PhantomDescCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -309,7 +308,7 @@ public struct PhantomCollectActivity : IFlatbufferObject
 	{
 		if (PhantomActivityImageCache == null)
 		{
-			PhantomActivityImageCache = PhantomActivityImageIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			PhantomActivityImageCache = PhantomActivityImageIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -317,19 +316,7 @@ public struct PhantomCollectActivity : IFlatbufferObject
 	{
 		if (PhantomDescCache == null)
 		{
-			PhantomDescCache = PhantomDescIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			PhantomDescCache = PhantomDescIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetPhantomActivityImageFrozenDict()
-	{
-		EnsurePhantomActivityImageCacheIfNeeded();
-		return PhantomActivityImageCache;
-	}
-
-	public FrozenDictionary<int, string> GetPhantomDescFrozenDict()
-	{
-		EnsurePhantomDescCacheIfNeeded();
-		return PhantomDescCache;
 	}
 }

@@ -15,12 +15,12 @@ public class ActivityMapTravelController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23579, (Action<IMessage, CallbackStatus>)OnMapTravelInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18368, (Action<IMessage, CallbackStatus>)OnMapTravelInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23579);
+		Net.Instance.UnRegister((ENotifyMessageId)18368);
 	}
 
 	protected override void OnAddEvents()
@@ -131,7 +131,7 @@ public class ActivityMapTravelController : ActivityControllerBase
 	public void RequestMapTravelLevelUp(Action<bool> callback = null)
 	{
 		MapTravelLevelUpRequest val = MapTravelLevelUpRequest.Create();
-		Net.Instance.Call((ERequestMessageId)24973, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)25529, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -144,7 +144,7 @@ public class ActivityMapTravelController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26622);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29539);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -169,7 +169,7 @@ public class ActivityMapTravelController : ActivityControllerBase
 	{
 		MulMapTravelTaskRewardRequest val = MulMapTravelTaskRewardRequest.Create();
 		val.TaskId.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)22390, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)22135, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -180,7 +180,7 @@ public class ActivityMapTravelController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16436);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21153);
 				}
 				else
 				{
@@ -202,7 +202,7 @@ public class ActivityMapTravelController : ActivityControllerBase
 	public void RequestTakeTaskFinalReward()
 	{
 		MapTravelFullRewardRequest val = MapTravelFullRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)21062, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)25515, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -213,7 +213,7 @@ public class ActivityMapTravelController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18348);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26703);
 				}
 				else
 				{
@@ -233,7 +233,7 @@ public class ActivityMapTravelController : ActivityControllerBase
 	{
 		MulMapTravelSoarRewardRequest val = MulMapTravelSoarRewardRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)19711, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)18713, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -244,7 +244,7 @@ public class ActivityMapTravelController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16779);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22967);
 				}
 				else
 				{

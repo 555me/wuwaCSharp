@@ -70,7 +70,7 @@ public class GameplayAbilityVisionShowNew : GameplayAbilityVisionBase, IStaticVa
 					val2.RemoveType = (ERemoveEntityType)0;
 					val2.SkillId = 210008;
 					val2.SummonerId = num2.Value;
-					val = Net.Instance.CallAsync((ERequestMessageId)17165, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)26909, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -87,7 +87,7 @@ public class GameplayAbilityVisionShowNew : GameplayAbilityVisionBase, IStaticVa
 				RemoveSummonEntityResponse val3 = (RemoveSummonEntityResponse)val.GetResult();
 				if ((int)val3.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)28927);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)26381);
 					result = false;
 				}
 				else
@@ -171,7 +171,7 @@ public class GameplayAbilityVisionShowNew : GameplayAbilityVisionBase, IStaticVa
 				Awaiter<IMessage> val;
 				if (num != 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)29752, (IMessage)(object)request, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25110, (IMessage)(object)request, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -194,7 +194,7 @@ public class GameplayAbilityVisionShowNew : GameplayAbilityVisionBase, IStaticVa
 					{
 						_waitVisionTask.Cancel();
 					}
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)25946);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29615);
 					gameplayAbilityVisionShowNew.PlayerBuffComp?.RemoveBuff(70067005L, 1, "GameplayAbilityVisionShowNew");
 					gameplayAbilityVisionShowNew.RemoveEvent();
 				}

@@ -13,13 +13,13 @@ public sealed class HonamiStorySellItemRequest : IMessage<HonamiStorySellItemReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 12;
+	public const int ActivityIdFieldNumber = 14;
 
 	private int activityId_;
 
-	public const int HonamiStoryItemUidInfosFieldNumber = 9;
+	public const int HonamiStoryItemUidInfosFieldNumber = 13;
 
-	private static readonly Codec<int, HonamiStoryItemUidInfo> _map_honamiStoryItemUidInfos_codec = new Codec<int, HonamiStoryItemUidInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<HonamiStoryItemUidInfo>(18u, HonamiStoryItemUidInfo.Parser), 74u);
+	private static readonly Codec<int, HonamiStoryItemUidInfo> _map_honamiStoryItemUidInfos_codec = new Codec<int, HonamiStoryItemUidInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<HonamiStoryItemUidInfo>(18u, HonamiStoryItemUidInfo.Parser), 106u);
 
 	private readonly MapField<int, HonamiStoryItemUidInfo> honamiStoryItemUidInfos_ = new MapField<int, HonamiStoryItemUidInfo>();
 
@@ -145,7 +145,7 @@ public sealed class HonamiStorySellItemRequest : IMessage<HonamiStorySellItemReq
 		honamiStoryItemUidInfos_.WriteTo(ref output, _map_honamiStoryItemUidInfos_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class HonamiStorySellItemRequest : IMessage<HonamiStorySellItemReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 106u:
 				honamiStoryItemUidInfos_.AddEntriesFrom(ref input, _map_honamiStoryItemUidInfos_codec);
 				break;
-			case 96u:
+			case 112u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

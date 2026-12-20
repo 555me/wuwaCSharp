@@ -11,7 +11,7 @@ public sealed class MonsterDrownRequest : IMessage<MonsterDrownRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PosFieldNumber = 2;
+	public const int PosFieldNumber = 15;
 
 	private Vector pos_;
 
@@ -126,7 +126,7 @@ public sealed class MonsterDrownRequest : IMessage<MonsterDrownRequest>, IMessag
 	{
 		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MonsterDrownRequest : IMessage<MonsterDrownRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

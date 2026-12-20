@@ -77,6 +77,22 @@ public class RangeCheck
 		return list.ToArray();
 	}
 
+	public void MapCheckReached(List<int> result)
+	{
+		result.Clear();
+		if (RangeMap == null)
+		{
+			return;
+		}
+		foreach (var (num2, _) in RangeMap)
+		{
+			if (CheckReached(num2))
+			{
+				result.Add(num2);
+			}
+		}
+	}
+
 	public bool CheckReached(int? entityId)
 	{
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;

@@ -106,7 +106,7 @@ public class FishingQteModel : ModelBase
 				}
 				else if (_003CfishingPointData_003E5__2.CurrentCount == 0)
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)38, "[FishingQte] 交互点可捕捞次数不足", new ReadOnlySpan<(string, object)>(("捕捞点配置Id", (object)_003CfishingPointData_003E5__2.Id)));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)38, "[FishingQte] 交互点可捕捞次数不足", new ReadOnlySpan<(string, object)>(("捕捞点配置Id", (object)_003CfishingPointData_003E5__2.Id)));
 					result = false;
 				}
 				else
@@ -233,12 +233,12 @@ public class FishingQteModel : ModelBase
 		TempFishingPointData tempFishingPointDataByCreatureDataId = FishingModel.Instance.GetTempFishingPointDataByCreatureDataId(creatureDataId);
 		if (tempFishingPointDataByCreatureDataId == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)38, "[FishingQte] 无法查到对应临时捕捞点信息", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)38, "[FishingQte] 无法查到对应临时捕捞点信息", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 			return false;
 		}
 		if (tempFishingPointDataByCreatureDataId.CurrentCount == 0)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)38, "[FishingQte] 交互点可捕捞次数不足", new ReadOnlySpan<(string, object)>(("临时捕捞点实体Id", (object)tempFishingPointDataByCreatureDataId.CreatureDataId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)38, "[FishingQte] 交互点可捕捞次数不足", new ReadOnlySpan<(string, object)>(("临时捕捞点实体Id", (object)tempFishingPointDataByCreatureDataId.CreatureDataId)));
 			return false;
 		}
 		CurrentFishingPointCreatureDataId = creatureDataId;
@@ -272,7 +272,7 @@ public class FishingQteModel : ModelBase
 		buffer[0] = ("LevelGameplayId", CurrentGameplayId);
 		buffer[1] = ("FishingPointId", CurrentFishingPointConfigId);
 		buffer[2] = ("cIncId", CurrentFishingPointCreatureDataId);
-		instance.Info((ELogModule)107, (ELogAuthor)38, "[FishingQte] 捕鱼玩法开始", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)109, (ELogAuthor)38, "[FishingQte] 捕鱼玩法开始", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 

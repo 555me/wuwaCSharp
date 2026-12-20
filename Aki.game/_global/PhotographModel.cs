@@ -279,7 +279,7 @@ public class PhotographModel : ModelBase
 
 	public void SetPhotographTimeDilation(float timeDilation)
 	{
-		Log.Instance.Info((ELogModule)292, (ELogAuthor)58, "SetPhotographTimeDilation", new ReadOnlySpan<(string, object)>(("timeDilation", (object)timeDilation)));
+		Log.Instance.Info((ELogModule)295, (ELogAuthor)58, "SetPhotographTimeDilation", new ReadOnlySpan<(string, object)>(("timeDilation", (object)timeDilation)));
 		if (timeDilation != 1f)
 		{
 			AudioSystem.Instance.SetState("game_sys_fightphoto", "slow", true);

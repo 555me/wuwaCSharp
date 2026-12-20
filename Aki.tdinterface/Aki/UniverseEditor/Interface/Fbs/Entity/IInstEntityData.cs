@@ -34,11 +34,6 @@ public struct IInstEntityData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInstEntityData GetRootAsIInstEntityData(ByteBuffer _bb)
 	{
 		return GetRootAsIInstEntityData(_bb, default);
@@ -60,60 +55,5 @@ public struct IInstEntityData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInstEntityData> CreateIInstEntityData(FlatBufferBuilder builder, int InstId = 0, int EntityConfigId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityConfigId(builder, EntityConfigId);
-		AddInstId(builder, InstId);
-		return EndIInstEntityData(builder);
-	}
-
-	public static void StartIInstEntityData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddInstId(FlatBufferBuilder builder, int instId)
-	{
-		builder.AddInt(0, instId, 0);
-	}
-
-	public static void AddEntityConfigId(FlatBufferBuilder builder, int entityConfigId)
-	{
-		builder.AddInt(1, entityConfigId, 0);
-	}
-
-	public static Offset<IInstEntityData> EndIInstEntityData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInstEntityData>(builder.EndTable());
-	}
-
-	public IInstEntityDataT UnPack()
-	{
-		IInstEntityDataT instEntityDataT = new IInstEntityDataT();
-		UnPackTo(instEntityDataT);
-		return instEntityDataT;
-	}
-
-	public void UnPackTo(IInstEntityDataT _o)
-	{
-		_o.InstId = InstId;
-		_o.EntityConfigId = EntityConfigId;
-	}
-
-	public static Offset<IInstEntityData> Pack(FlatBufferBuilder builder, IInstEntityDataT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInstEntityData(builder, _o.InstId, _o.EntityConfigId);
 	}
 }

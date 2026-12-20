@@ -7,6 +7,7 @@ public class LoadModeHandlerLoading : ILoadModeHandler
 
 	public void EnterMode(UObject worldContext)
 	{
+		UKuroCollisionLibrary.SetFrameSlicedCreationEnabled(false);
 		FKuroPerfSightHelper.BeginExtTag("InLoadingMode");
 		UKismetSystemLibrary.ExecuteConsoleCommand(worldContext, "s.AsyncLoadingTimeLimit 50", (APlayerController)null);
 		UKismetSystemLibrary.ExecuteConsoleCommand(worldContext, "s.LevelStreamingActorsUpdateTimeLimit 1000", (APlayerController)null);
@@ -19,6 +20,7 @@ public class LoadModeHandlerLoading : ILoadModeHandler
 
 	public void ExitMode(UObject worldContext)
 	{
+		UKuroCollisionLibrary.SetFrameSlicedCreationEnabled(true);
 		FKuroPerfSightHelper.EndExtTag("InLoadingMode");
 	}
 }

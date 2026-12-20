@@ -11,19 +11,19 @@ public sealed class SceneItemSequenceFrameEndRequest : IMessage<SceneItemSequenc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 3;
+	public const int HostPlayerIdFieldNumber = 10;
 
 	private int hostPlayerId_;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 2;
 
 	private long entityId_;
 
-	public const int SeqGuidFieldNumber = 14;
+	public const int SeqGuidFieldNumber = 12;
 
 	private string seqGuid_ = "";
 
-	public const int EventNameFieldNumber = 5;
+	public const int EventNameFieldNumber = 9;
 
 	private string eventName_ = "";
 
@@ -207,22 +207,22 @@ public sealed class SceneItemSequenceFrameEndRequest : IMessage<SceneItemSequenc
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(EntityId);
-		}
-		if (HostPlayerId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(HostPlayerId);
 		}
 		if (EventName.Length != 0)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)74);
 			output.WriteString(EventName);
+		}
+		if (HostPlayerId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(HostPlayerId);
 		}
 		if (SeqGuid.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)98);
 			output.WriteString(SeqGuid);
 		}
 		if (_unknownFields != null)
@@ -304,16 +304,16 @@ public sealed class SceneItemSequenceFrameEndRequest : IMessage<SceneItemSequenc
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				EntityId = input.ReadInt64();
 				break;
-			case 24u:
-				HostPlayerId = input.ReadInt32();
-				break;
-			case 42u:
+			case 74u:
 				EventName = input.ReadString();
 				break;
-			case 114u:
+			case 80u:
+				HostPlayerId = input.ReadInt32();
+				break;
+			case 98u:
 				SeqGuid = input.ReadString();
 				break;
 			}

@@ -137,7 +137,7 @@ public class SceneInteractionLevel
 	{
 		if (LevelStreamingDynamic == null)
 		{
-			Log.Instance.Error((ELogModule)79, (ELogAuthor)11, "错误，流送关卡为空!!!!!!!!!!!!!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)81, (ELogAuthor)11, "错误，流送关卡为空!!!!!!!!!!!!!", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		ULevel loadedLevel = ((ULevelStreaming)LevelStreamingDynamic).GetLoadedLevel();
@@ -240,7 +240,7 @@ public class SceneInteractionLevel
 		val = InteractionActor.GetActorByKey(key);
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)79, (ELogAuthor)11, "获取actor失败 level:" + LevelName + " 不存在key=" + key + " 的Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)81, (ELogAuthor)11, "获取actor失败 level:" + LevelName + " 不存在key=" + key + " 的Actor", default(ReadOnlySpan<(string, object)>));
 		}
 		return val;
 	}
@@ -289,7 +289,7 @@ public class SceneInteractionLevel
 		}
 		if (!force && CurrentState == (Nullable)targetState)
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)13, "切换状态失败，无法切换到当前状态", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)13, "切换状态失败，无法切换到当前状态", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
 			return false;
 		}
 		CurrentState = targetState;
@@ -384,7 +384,7 @@ public class SceneInteractionLevel
 				UStaticMeshComponent val5 = (UStaticMeshComponent)(object)((val4 is UStaticMeshComponent) ? val4 : null);
 				if (val5 == null || !((UnrealObject)val5).IsValid())
 				{
-					Log.Instance.Error((ELogModule)130, (ELogAuthor)73, "[SceneInteractionLevel.OnLevelShow] Comp无效", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
+					Log.Instance.Error((ELogModule)133, (ELogAuthor)73, "[SceneInteractionLevel.OnLevelShow] Comp无效", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
 					continue;
 				}
 				switch (value.CustomPrimitiveDataIndex0Length)
@@ -402,7 +402,7 @@ public class SceneInteractionLevel
 					((UPrimitiveComponent)val5).SetCustomPrimitiveDataVector4(0, new FVector4(value.CustomPrimitiveDataIndex0()[0], value.CustomPrimitiveDataIndex0()[1], value.CustomPrimitiveDataIndex0()[2], value.CustomPrimitiveDataIndex0()[3]));
 					break;
 				default:
-					Log.Instance.Error((ELogModule)130, (ELogAuthor)73, "[SceneInteractionLevel.OnLevelShow] CustomPrimitiveData太长", new ReadOnlySpan<(string, object)>(("CustomPrimitiveData0", (object)value.CustomPrimitiveDataIndex0())));
+					Log.Instance.Error((ELogModule)133, (ELogAuthor)73, "[SceneInteractionLevel.OnLevelShow] CustomPrimitiveData太长", new ReadOnlySpan<(string, object)>(("CustomPrimitiveData0", (object)value.CustomPrimitiveDataIndex0())));
 					break;
 				}
 			}
@@ -420,7 +420,7 @@ public class SceneInteractionLevel
 	{
 		if (LevelStreamingDynamic == null)
 		{
-			Log.Instance.Error((ELogModule)79, (ELogAuthor)11, "错误，流送关卡为空!!!!!!!!!!!!!", new ReadOnlySpan<(string, object)>(("this.LevelName", (object)LevelName)));
+			Log.Instance.Error((ELogModule)81, (ELogAuthor)11, "错误，流送关卡为空!!!!!!!!!!!!!", new ReadOnlySpan<(string, object)>(("this.LevelName", (object)LevelName)));
 			return;
 		}
 		LoadingLevelComplete = true;
@@ -430,7 +430,7 @@ public class SceneInteractionLevel
 		SceneInteractionActor? interactionActor = InteractionActor;
 		if (interactionActor == null || !((UnrealObject)interactionActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)79, (ELogAuthor)11, "找不到关卡蓝图,查看prefab是否按照规范进行制作", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
+			Log.Instance.Error((ELogModule)81, (ELogAuthor)11, "找不到关卡蓝图,查看prefab是否按照规范进行制作", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
 			((FMulticastScriptDelegate)((ULevelStreaming)LevelStreamingDynamic).OnLevelShown).Clear();
 			return;
 		}
@@ -500,7 +500,7 @@ public class SceneInteractionLevel
 		{
 			if (((AActor)InteractionActor).RootComponent.Mobility == TEnumAsByte<EComponentMobility>.op_Implicit((EComponentMobility)0))
 			{
-				Log.Instance.Warn((ELogModule)79, (ELogAuthor)40, "Prefab根场景组件的移动性为Static, 将被强行设置为Movable, 后续请检查Prefab并修改", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
+				Log.Instance.Warn((ELogModule)81, (ELogAuthor)40, "Prefab根场景组件的移动性为Static, 将被强行设置为Movable, 后续请检查Prefab并修改", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
 				((AActor)InteractionActor).RootComponent.SetMobility((EComponentMobility)2);
 			}
 			AttachToActorController.Instance.AttachToActor((AActor?)(object)InteractionActor, parentActor, EDetachType.DestroyExternal, "AttachToActor", null, (EAttachmentRule)1, (EAttachmentRule)1, (EAttachmentRule)1, bWeldSimulatedBodies: true);
@@ -613,7 +613,7 @@ public class SceneInteractionLevel
 			buffer[6] = ("HitActorPath", ((UnrealUObject)actor).GetPathName());
 			buffer[7] = ("ConfiguredActorNum", num);
 			buffer[8] = ("ConfiguredActors", string.Join(",", list));
-			instance.Error((ELogModule)130, (ELogAuthor)73, "[SceneInteractionLevel.GetPartCollisionActorTag] 受击Actor未配置在PartCollisionActorsAndCorrespondingTags中，请检查场景交互物蓝图配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)133, (ELogAuthor)73, "[SceneInteractionLevel.GetPartCollisionActorTag] 受击Actor未配置在PartCollisionActorsAndCorrespondingTags中，请检查场景交互物蓝图配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return value;

@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,9 +8,9 @@ public struct MotorLvl : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? WorldLv2AttackCache;
+	private Dictionary<int, int>? WorldLv2AttackCache;
 
-	private FrozenDictionary<int, int>? WorldLv2MotorShieldCache;
+	private Dictionary<int, int>? WorldLv2MotorShieldCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -318,7 +317,7 @@ public struct MotorLvl : IFlatbufferObject
 	{
 		if (WorldLv2AttackCache == null)
 		{
-			WorldLv2AttackCache = WorldLv2AttackIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WorldLv2AttackCache = WorldLv2AttackIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -326,19 +325,7 @@ public struct MotorLvl : IFlatbufferObject
 	{
 		if (WorldLv2MotorShieldCache == null)
 		{
-			WorldLv2MotorShieldCache = WorldLv2MotorShieldIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WorldLv2MotorShieldCache = WorldLv2MotorShieldIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetWorldLv2AttackFrozenDict()
-	{
-		EnsureWorldLv2AttackCacheIfNeeded();
-		return WorldLv2AttackCache;
-	}
-
-	public FrozenDictionary<int, int> GetWorldLv2MotorShieldFrozenDict()
-	{
-		EnsureWorldLv2MotorShieldCacheIfNeeded();
-		return WorldLv2MotorShieldCache;
 	}
 }

@@ -150,7 +150,7 @@ public class RogueBattleModel : ModelBase
 	{
 		if (!TotalGainDataMap.TryGetValue((RogueResDataType)4, out Dictionary<int, RogueResGainData> value))
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "没有角色数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "没有角色数据", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (value.TryGetValue(id, out var value2))
@@ -181,7 +181,7 @@ public class RogueBattleModel : ModelBase
 	{
 		if (!TotalGainDataMap.TryGetValue((RogueResDataType)4, out Dictionary<int, RogueResGainData> value))
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "没有角色数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "没有角色数据", default(ReadOnlySpan<(string, object)>));
 			return new List<RoleDataBase>();
 		}
 		List<RoleDataBase> list = new List<RoleDataBase>();
@@ -199,7 +199,7 @@ public class RogueBattleModel : ModelBase
 	{
 		if (!TotalGainDataMap.TryGetValue((RogueResDataType)4, out Dictionary<int, RogueResGainData> value))
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "没有角色数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "没有角色数据", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		foreach (RogueResGainData value2 in value.Values)

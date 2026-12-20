@@ -572,7 +572,8 @@ public class CharacterModel : ModelBase
 		val.Dilation = selfCenteredTimeDilationByMode;
 		val.Flag = selfCenteredTimeDilationByMode != 1f;
 		val.Duration = (int)(GetSelfCenteredTimeDurationByMode(mode) * (float)TimeUtil.Instance.InverseMillisecond);
-		Net.Instance.Send((EPushMessageId)19838, (IMessage)(object)val);
+		val.Mode = (ETimeStopMode)SelfCenteredModeInternal;
+		Net.Instance.Send((EPushMessageId)24869, (IMessage)(object)val);
 		return true;
 	}
 

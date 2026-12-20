@@ -133,48 +133,41 @@ public class ActorSystem : Singleton
 	public AActor? Get(UClassStackOnlyPtr ueClassPtr, FTransformDouble transform, AActor? owner = null, bool bForceReset = true)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		return Get<AActor>(ueClassPtr, transform, owner, bForceReset);
-	}
-
-	public T? Get<T>(UClassStackOnlyPtr ueClassPtr, FTransformDouble transform, AActor? owner = null, bool bForceReset = true) where T : AActor
-	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0482: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0483: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0484: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0391: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0396: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_046f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0470: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0471: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0388: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038d: Unknown result type (might be due to invalid IL or missing references)
 		if (!CheckClass(ueClassPtr))
 		{
-			return default;
+			return null;
 		}
 		TWeakObjectPtr<UClass> val = ClassExtension.ToWeakClass(ueClassPtr);
 		CreateStat(GetStatMap, val, "ActorSystem.Get.");
 		if (!Enable || State != EActorSystemState.Ready)
 		{
-			return Spawn<T>(ueClassPtr, transform, owner);
+			return Spawn(ueClassPtr, transform, owner);
 		}
 		if (!Cache.TryGetValue(val, out Entry value))
 		{
 			value = new Entry(val, Budget.GetValueOrDefault(val, 0));
 			double milliseconds = KuroTime.GetMilliseconds64();
-			T result = SpawnAsPoolActor<T>(ueClassPtr, val, transform, owner);
+			AActor? result = SpawnAsPoolActor(ueClassPtr, val, transform, owner);
 			value.Touch(KuroTime.GetMilliseconds64() - milliseconds);
 			Queue.Push(value);
 			Cache[val] = value;
@@ -206,7 +199,7 @@ public class ActorSystem : Singleton
 				buffer[0] = ("Target", val2);
 				buffer[1] = ("ueClass", val.GetName());
 				buffer[2] = ("Reason", valueOrDefault);
-				instance.Warn((ELogModule)184, (ELogAuthor)1, "对象不存在", buffer);
+				instance.Warn((ELogModule)187, (ELogAuthor)1, "对象不存在", buffer);
 				val2 = null;
 				continue;
 			}
@@ -217,12 +210,12 @@ public class ActorSystem : Singleton
 				buffer2[0] = ("Target", val2);
 				buffer2[1] = ("ueClass", val.GetName());
 				buffer2[2] = ("Reason", valueOrDefault);
-				instance2.Warn((ELogModule)184, (ELogAuthor)1, "对象无效", buffer2);
+				instance2.Warn((ELogModule)187, (ELogAuthor)1, "对象无效", buffer2);
 				val2 = null;
 				continue;
 			}
 			val2.OnEndPlay.Remove((Action<AActor, TEnumAsByte<EEndPlayReason>>)OnEndPlay);
-			UWorld world = UObjectExtensions.GetWorld((UObject)(object)val2);
+			UWorld world = UObjectGlobals.GetWorld((UObject)(object)val2);
 			UClassStackOnlyPtr val3;
 			if (world == null || !((UnrealObject)world).IsValid())
 			{
@@ -230,7 +223,7 @@ public class ActorSystem : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("ueClass", val.GetName());
 				buffer3[1] = ("Reason", valueOrDefault);
-				instance3.Warn((ELogModule)184, (ELogAuthor)1, "Actor所属World无效", buffer3);
+				instance3.Warn((ELogModule)187, (ELogAuthor)1, "Actor所属World无效", buffer3);
 				List<PendingActor> pending = Pending;
 				PendingActor pendingActor = new PendingActor
 				{
@@ -251,7 +244,7 @@ public class ActorSystem : Singleton
 					_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 					buffer4[0] = ("ueClass", val.GetName());
 					buffer4[1] = ("Reason", valueOrDefault);
-					instance4.Warn((ELogModule)184, (ELogAuthor)1, "Actor出池重置失败", buffer4);
+					instance4.Warn((ELogModule)187, (ELogAuthor)1, "Actor出池重置失败", buffer4);
 					List<PendingActor> pending2 = Pending;
 					PendingActor pendingActor2 = new PendingActor
 					{
@@ -282,15 +275,23 @@ public class ActorSystem : Singleton
 			Queue.Update(value);
 			HitCount = HitCount * DecayRate + 1f;
 			MissCount *= DecayRate;
-			return (T)(object)((val2 is T) ? val2 : null);
+			return val2;
 		}
 		double milliseconds2 = KuroTime.GetMilliseconds64();
-		T result2 = SpawnAsPoolActor<T>(ueClassPtr, val, transform, owner);
+		AActor? result2 = SpawnAsPoolActor(ueClassPtr, val, transform, owner);
 		value.Touch(KuroTime.GetMilliseconds64() - milliseconds2);
 		Queue.Update(value);
 		HitCount *= DecayRate;
 		MissCount = MissCount * DecayRate + 1f;
 		return result2;
+	}
+
+	public T? Get<T>(UClassStackOnlyPtr ueClassPtr, FTransformDouble transform, AActor? owner = null, bool bForceReset = true) where T : AActor
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		AActor? val = Get(ueClassPtr, transform, owner, bForceReset);
+		return (T)(object)((val is T) ? val : null);
 	}
 
 	public bool Put(string reason, AActor? actor, TClearFunction? clearFunc = null)
@@ -311,7 +312,7 @@ public class ActorSystem : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Target", actor);
 			buffer[1] = ("Reason", reason);
-			instance.Warn((ELogModule)184, (ELogAuthor)1, "对象不存在", buffer);
+			instance.Warn((ELogModule)187, (ELogAuthor)1, "对象不存在", buffer);
 			return false;
 		}
 		if (!Enable || State != EActorSystemState.Ready)
@@ -333,16 +334,16 @@ public class ActorSystem : Singleton
 			buffer2[0] = ("ueClass", val.GetName());
 			buffer2[1] = ("OldReason", Reason.GetValueOrDefault(value));
 			buffer2[2] = ("Reason", reason);
-			instance2.Warn((ELogModule)184, (ELogAuthor)9, "Actor被重复入池！", buffer2);
+			instance2.Warn((ELogModule)187, (ELogAuthor)9, "Actor被重复入池！", buffer2);
 			return false;
 		}
-		if (UObjectExtensions.GetWorld((UObject)(object)actor) == null || !((UnrealObject)UObjectExtensions.GetWorld((UObject)(object)actor)).IsValid())
+		if (UObjectGlobals.GetWorld((UObject)(object)actor) == null || !((UnrealObject)UObjectGlobals.GetWorld((UObject)(object)actor)).IsValid())
 		{
 			Log instance3 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("ueClass", val.GetName());
 			buffer3[1] = ("Reason", reason);
-			instance3.Warn((ELogModule)184, (ELogAuthor)1, "World无效或者World发生改变", buffer3);
+			instance3.Warn((ELogModule)187, (ELogAuthor)1, "World无效或者World发生改变", buffer3);
 			UKuroActorManager.DestroyActor(actor);
 			return false;
 		}
@@ -368,7 +369,7 @@ public class ActorSystem : Singleton
 				buffer4[0] = ("ueClass", val.GetName());
 				buffer4[1] = ("OldReason", valueOrDefault);
 				buffer4[2] = ("Reason", reason);
-				instance4.Warn((ELogModule)184, (ELogAuthor)9, "Actor被重复入池！", buffer4);
+				instance4.Warn((ELogModule)187, (ELogAuthor)9, "Actor被重复入池！", buffer4);
 				return false;
 			}
 			value2.Values[actor] = num;
@@ -419,7 +420,7 @@ public class ActorSystem : Singleton
 		CreateStat(SetBudgetStatMap, val, "ActorSystem.SetBudget.");
 		if (budget < 0)
 		{
-			Log.Instance.Error((ELogModule)184, (ELogAuthor)1, "预算必须大于等于 0", ("ueClass", (object)val.GetFName()));
+			Log.Instance.Error((ELogModule)187, (ELogAuthor)1, "预算必须大于等于 0", ("ueClass", (object)val.GetFName()));
 			return false;
 		}
 		Budget[val] = budget;
@@ -435,7 +436,7 @@ public class ActorSystem : Singleton
 	{
 		if (!ueClass.IsValid())
 		{
-			Log.Instance.Error((ELogModule)184, (ELogAuthor)1, "类无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)187, (ELogAuthor)1, "类无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;
@@ -449,7 +450,7 @@ public class ActorSystem : Singleton
 		Entry top = Queue.Top;
 		if (top == null)
 		{
-			Log.Instance.Error((ELogModule)184, (ELogAuthor)1, "队列为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)187, (ELogAuthor)1, "队列为空", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		Dictionary<AActor, int> values = top.Values;
@@ -519,7 +520,7 @@ public class ActorSystem : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("className", pendingActor.Klass);
 				buffer[1] = ("Reason", valueOrDefault);
-				instance.Warn((ELogModule)184, (ELogAuthor)1, "Tick删除对象时对象非法", buffer);
+				instance.Warn((ELogModule)187, (ELogAuthor)1, "Tick删除对象时对象非法", buffer);
 				continue;
 			}
 			CreateStat(DestroyStatMap, ClassExtension.ToWeakClass(((UnrealUObject)actor).GetClass()), "ActorSystem.Destroy.");
@@ -530,27 +531,27 @@ public class ActorSystem : Singleton
 
 	public AActor? Spawn(UClassStackOnlyPtr ueClassPtr, FTransformDouble transform, AActor? owner)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		return Spawn<AActor>(ueClassPtr, transform, owner);
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		if (!ueClassPtr.IsValid())
+		{
+			return null;
+		}
+		CreateStat(SpawnStatMap, ClassExtension.ToWeakClass(ueClassPtr), "ActorSystem.Spawn.");
+		return UKuroActorManager.D_SpawnActor((UObject)(object)Info.Instance.World, TSubclassOf<AActor>.op_Implicit(ueClassPtr), ref transform, (ESpawnActorCollisionHandlingMethod)1, owner, (APawn)null, false);
 	}
 
 	public T? Spawn<T>(UClassStackOnlyPtr ueClassPtr, FTransformDouble transform, AActor? owner) where T : AActor
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		if (!ueClassPtr.IsValid())
-		{
-			return default;
-		}
-		CreateStat(SpawnStatMap, ClassExtension.ToWeakClass(ueClassPtr), "ActorSystem.Spawn.");
-		AActor val = UKuroActorManager.D_SpawnActor((UObject)(object)Info.Instance.World, TSubclassOf<AActor>.op_Implicit(ueClassPtr), ref transform, (ESpawnActorCollisionHandlingMethod)1, owner, (APawn)null, false);
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		AActor? val = Spawn(ueClassPtr, transform, owner);
 		return (T)(object)((val is T) ? val : null);
 	}
 
-	private T SpawnAsPoolActor<T>(UClassStackOnlyPtr ueClassPtr, TWeakObjectPtr<UClass> ueClass, FTransformDouble transform, AActor? owner) where T : AActor
+	private AActor? SpawnAsPoolActor(UClassStackOnlyPtr ueClassPtr, TWeakObjectPtr<UClass> ueClass, FTransformDouble transform, AActor? owner)
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -558,7 +559,7 @@ public class ActorSystem : Singleton
 		CreateStat(SpawnStatMap, ueClass, "ActorSystem.SpawnAsPoolActor.");
 		AActor val = UKuroActorManager.D_SpawnActor((UObject)(object)Info.Instance.World, TSubclassOf<AActor>.op_Implicit(ueClassPtr), ref transform, (ESpawnActorCollisionHandlingMethod)1, owner, (APawn)null, true);
 		AddReference(val);
-		return (T)(object)((val is T) ? val : null);
+		return val;
 	}
 
 	private Stat? CreateStat(Dictionary<TWeakObjectPtr<UClass>, Stat> map, TWeakObjectPtr<UClass> ueClass, string prefix)
@@ -575,7 +576,7 @@ public class ActorSystem : Singleton
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)184, (ELogAuthor)16, "增加类型引用计数 时错误, Actor非法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)187, (ELogAuthor)16, "增加类型引用计数 时错误, Actor非法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		actor.OnDestroyed.Add((Action<AActor>)SubReference);
@@ -610,7 +611,7 @@ public class ActorSystem : Singleton
 			buffer[0] = ("ActorName", actor);
 			buffer[1] = ("EEndPlayReason", val);
 			buffer[2] = ("Reason", item);
-			instance.Error((ELogModule)77, (ELogAuthor)3, "ActorSystem的Actor意外删除", buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)3, "ActorSystem的Actor意外删除", buffer);
 		}
 	}
 
@@ -628,7 +629,7 @@ public class ActorSystem : Singleton
 		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)184, (ELogAuthor)16, "减少类型引用计数 时错误, Actor非法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)187, (ELogAuthor)16, "减少类型引用计数 时错误, Actor非法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		actor.OnDestroyed.Remove((Action<AActor>)SubReference);

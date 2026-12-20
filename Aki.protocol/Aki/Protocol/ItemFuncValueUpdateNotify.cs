@@ -11,11 +11,11 @@ public sealed class ItemFuncValueUpdateNotify : IMessage<ItemFuncValueUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncrIdFieldNumber = 5;
+	public const int IncrIdFieldNumber = 3;
 
 	private int incrId_;
 
-	public const int FuncValueFieldNumber = 15;
+	public const int FuncValueFieldNumber = 7;
 
 	private int funcValue_;
 
@@ -153,12 +153,12 @@ public sealed class ItemFuncValueUpdateNotify : IMessage<ItemFuncValueUpdateNoti
 	{
 		if (IncrId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(IncrId);
 		}
 		if (FuncValue != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(FuncValue);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ItemFuncValueUpdateNotify : IMessage<ItemFuncValueUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 24u:
 				IncrId = input.ReadInt32();
 				break;
-			case 120u:
+			case 56u:
 				FuncValue = input.ReadInt32();
 				break;
 			}

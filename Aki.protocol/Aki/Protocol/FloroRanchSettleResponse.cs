@@ -17,43 +17,43 @@ public sealed class FloroRanchSettleResponse : IMessage<FloroRanchSettleResponse
 
 	private ErrorCode errorCode_;
 
-	public const int TechNumFieldNumber = 13;
+	public const int TechNumFieldNumber = 12;
 
 	private int techNum_;
 
-	public const int AllowedTechUpFieldNumber = 12;
+	public const int AllowedTechUpFieldNumber = 6;
 
 	private bool allowedTechUp_;
 
-	public const int TotalDaysFieldNumber = 4;
+	public const int TotalDaysFieldNumber = 10;
 
 	private int totalDays_;
 
-	public const int IsNewMaxDaysFieldNumber = 8;
+	public const int IsNewMaxDaysFieldNumber = 9;
 
 	private bool isNewMaxDays_;
 
-	public const int TotalCoinFieldNumber = 1;
+	public const int TotalCoinFieldNumber = 14;
 
 	private long totalCoin_;
 
-	public const int IsNewMaxCoinFieldNumber = 10;
+	public const int IsNewMaxCoinFieldNumber = 3;
 
 	private bool isNewMaxCoin_;
 
-	public const int MaxDayCoinFieldNumber = 3;
+	public const int MaxDayCoinFieldNumber = 11;
 
 	private long maxDayCoin_;
 
-	public const int ChampionConfigIdFieldNumber = 11;
+	public const int ChampionConfigIdFieldNumber = 1;
 
 	private int championConfigId_;
 
-	public const int ChampionTotalCoinNumFieldNumber = 14;
+	public const int ChampionTotalCoinNumFieldNumber = 13;
 
 	private long championTotalCoinNum_;
 
-	public const int WinFieldNumber = 6;
+	public const int WinFieldNumber = 4;
 
 	private bool win_;
 
@@ -466,31 +466,31 @@ public sealed class FloroRanchSettleResponse : IMessage<FloroRanchSettleResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TotalCoin != 0L)
+		if (ChampionConfigId != 0)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt64(TotalCoin);
+			output.WriteInt32(ChampionConfigId);
 		}
 		if (IsUnlimited)
 		{
 			output.WriteRawTag((byte)16);
 			output.WriteBool(IsUnlimited);
 		}
-		if (MaxDayCoin != 0L)
+		if (IsNewMaxCoin)
 		{
 			output.WriteRawTag((byte)24);
-			output.WriteInt64(MaxDayCoin);
+			output.WriteBool(IsNewMaxCoin);
 		}
-		if (TotalDays != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(TotalDays);
-		}
-		reward_.WriteTo(ref output, _repeated_reward_codec);
 		if (Win)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(Win);
+		}
+		reward_.WriteTo(ref output, _repeated_reward_codec);
+		if (AllowedTechUp)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteBool(AllowedTechUp);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
@@ -499,33 +499,33 @@ public sealed class FloroRanchSettleResponse : IMessage<FloroRanchSettleResponse
 		}
 		if (IsNewMaxDays)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(IsNewMaxDays);
 		}
-		if (IsNewMaxCoin)
+		if (TotalDays != 0)
 		{
 			output.WriteRawTag((byte)80);
-			output.WriteBool(IsNewMaxCoin);
+			output.WriteInt32(TotalDays);
 		}
-		if (ChampionConfigId != 0)
+		if (MaxDayCoin != 0L)
 		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt32(ChampionConfigId);
-		}
-		if (AllowedTechUp)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteBool(AllowedTechUp);
+			output.WriteInt64(MaxDayCoin);
 		}
 		if (TechNum != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TechNum);
 		}
 		if (ChampionTotalCoinNum != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(ChampionTotalCoinNum);
+		}
+		if (TotalCoin != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(TotalCoin);
 		}
 		if (settleData_ != null)
 		{
@@ -691,43 +691,43 @@ public sealed class FloroRanchSettleResponse : IMessage<FloroRanchSettleResponse
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				TotalCoin = input.ReadInt64();
+				ChampionConfigId = input.ReadInt32();
 				break;
 			case 16u:
 				IsUnlimited = input.ReadBool();
 				break;
 			case 24u:
-				MaxDayCoin = input.ReadInt64();
+				IsNewMaxCoin = input.ReadBool();
 				break;
 			case 32u:
-				TotalDays = input.ReadInt32();
+				Win = input.ReadBool();
 				break;
 			case 42u:
 				reward_.AddEntriesFrom(ref input, _repeated_reward_codec);
 				break;
 			case 48u:
-				Win = input.ReadBool();
+				AllowedTechUp = input.ReadBool();
 				break;
 			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 64u:
+			case 72u:
 				IsNewMaxDays = input.ReadBool();
 				break;
 			case 80u:
-				IsNewMaxCoin = input.ReadBool();
+				TotalDays = input.ReadInt32();
 				break;
 			case 88u:
-				ChampionConfigId = input.ReadInt32();
+				MaxDayCoin = input.ReadInt64();
 				break;
 			case 96u:
-				AllowedTechUp = input.ReadBool();
-				break;
-			case 104u:
 				TechNum = input.ReadInt32();
 				break;
-			case 112u:
+			case 104u:
 				ChampionTotalCoinNum = input.ReadInt64();
+				break;
+			case 112u:
+				TotalCoin = input.ReadInt64();
 				break;
 			case 122u:
 				if (settleData_ == null)

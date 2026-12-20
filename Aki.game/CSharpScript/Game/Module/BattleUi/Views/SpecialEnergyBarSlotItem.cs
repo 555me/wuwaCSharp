@@ -166,7 +166,7 @@ public class SpecialEnergyBarSlotItem : UiPanelBase
 		}
 	}
 
-	public void UpdatePercent(float percent, bool fullEffectEnable, bool ignoreUseEffect = false)
+	public virtual void UpdatePercent(float percent, bool fullEffectEnable, bool ignoreUseEffect = false)
 	{
 		int num = 0;
 		if ((double)percent <= 1E-08)
@@ -272,6 +272,24 @@ public class SpecialEnergyBarSlotItem : UiPanelBase
 
 	public void UpdatePercentWithFullEffect(float fullEffectPercent, float fullBgEffectPercent, bool isStart)
 	{
+		UpdateFullEffectDisplay(fullEffectPercent, fullBgEffectPercent, isStart);
+		UpdateUseEffectByMode(fullEffectPercent, isStart);
+	}
+
+	public void UpdatePercentWithFullEffectByPoint(float percent, int pointNum, bool isStart)
+	{
+		if (pointNum <= 0)
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)18, "整格能量条的单槽格数必须大于0", new ReadOnlySpan<(string, object)>(("格数", (object)pointNum)));
+			return;
+		}
+		float num = MathF.Ceiling(Math.Clamp(percent, 0f, 1f) * (float)pointNum) / (float)pointNum;
+		UpdateFullEffectDisplay(num, num, isStart);
+		UpdateUseEffectByMode(num, isStart, -0.5f / (float)pointNum);
+	}
+
+	private void UpdateFullEffectDisplay(float fullEffectPercent, float fullBgEffectPercent, bool isStart)
+	{
 		if (isStart)
 		{
 			((UUIItem)GetSprite(1)).SetUIActive(false);
@@ -285,7 +303,6 @@ public class SpecialEnergyBarSlotItem : UiPanelBase
 		GetUiNiagara(4).SetNiagaraVarFloat("Dissolve", fullBgEffectPercent);
 		((UUIItem)GetUiNiagara(3)).SetUIActive(fullEffectPercent > 0f);
 		((UUIItem)GetUiNiagara(4)).SetUIActive(fullBgEffectPercent > 0f);
-		UpdateUseEffectByMode(fullEffectPercent, isStart);
 	}
 
 	public void UpdatePercentWithFullEffectEnable(float percent, bool fullEffectEnable, bool ignoreUseEffect = false)
@@ -366,7 +383,7 @@ public class SpecialEnergyBarSlotItem : UiPanelBase
 		}
 	}
 
-	private void SetPointPercent(float percent)
+	protected void SetPointPercent(float percent)
 	{
 		float num = Math.Max(0f, Math.Min(1f, percent));
 		UUISprite? sprite = GetSprite(8);
@@ -386,7 +403,7 @@ public class SpecialEnergyBarSlotItem : UiPanelBase
 		PlayUseEffect();
 	}
 
-	public void UpdateUseEffectByMode(float percent, bool isStart = false)
+	public void UpdateUseEffectByMode(float percent, bool isStart = false, float offsetPercent = 0f)
 	{
 		float num = Math.Max(0f, Math.Min(1f, percent));
 		if ((LastUseEffectPercent < 0f) | isStart)
@@ -399,23 +416,23 @@ public class SpecialEnergyBarSlotItem : UiPanelBase
 		EUseEffectMode useEffectMode = UseEffectMode;
 		if (useEffectMode != EUseEffectMode.Default && useEffectMode == EUseEffectMode.EnergyDecreaseSegment)
 		{
-			PlayUseEffectSegment(num, lastUseEffectPercent);
+			PlayUseEffectSegment(num, lastUseEffectPercent, offsetPercent);
 		}
 	}
 
-	private void PlayUseEffectSegment(float startPercent, float endPercent)
+	private void PlayUseEffectSegment(float startPercent, float endPercent, float offsetPercent)
 	{
 		float num = Math.Max(0f, Math.Min(1f, startPercent));
 		float num2 = Math.Max(0f, Math.Min(1f, endPercent)) - num;
 		if (!((double)num2 <= 1E-08))
 		{
 			GetUiNiagara(6).SetNiagaraVarFloat("Dissolve", num2 * EffectBasePercent);
-			SetUseEffectOffsetXByPercent(num);
+			SetUseEffectOffsetXByPercent(num + offsetPercent);
 			PlayUseEffect(restart: true);
 		}
 	}
 
-	private void PlayChangeEffect()
+	protected void PlayChangeEffect()
 	{
 		((UUIItem)GetUiNiagara(5)).SetUIActive(true);
 		IsAnyEffectPlaying = true;
@@ -439,7 +456,7 @@ public class SpecialEnergyBarSlotItem : UiPanelBase
 		((UUIItem)uiNiagara).SetAnchorOffsetX(offsetX);
 	}
 
-	private void PlayUseEffect(bool restart = false)
+	protected void PlayUseEffect(bool restart = false)
 	{
 		UUINiagara uiNiagara = GetUiNiagara(6);
 		if (restart)

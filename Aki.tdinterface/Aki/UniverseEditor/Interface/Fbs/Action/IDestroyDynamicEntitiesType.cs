@@ -21,11 +21,6 @@ public struct IDestroyDynamicEntitiesType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDestroyDynamicEntitiesType GetRootAsIDestroyDynamicEntitiesType(ByteBuffer _bb)
 	{
 		return GetRootAsIDestroyDynamicEntitiesType(_bb, default);
@@ -47,53 +42,5 @@ public struct IDestroyDynamicEntitiesType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDestroyDynamicEntitiesType> CreateIDestroyDynamicEntitiesType(FlatBufferBuilder builder, EDynamicEntityType Type = EDynamicEntityType.VisionDisplay)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIDestroyDynamicEntitiesType(builder);
-	}
-
-	public static void StartIDestroyDynamicEntitiesType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDynamicEntityType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IDestroyDynamicEntitiesType> EndIDestroyDynamicEntitiesType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDestroyDynamicEntitiesType>(builder.EndTable());
-	}
-
-	public IDestroyDynamicEntitiesTypeT UnPack()
-	{
-		IDestroyDynamicEntitiesTypeT destroyDynamicEntitiesTypeT = new IDestroyDynamicEntitiesTypeT();
-		UnPackTo(destroyDynamicEntitiesTypeT);
-		return destroyDynamicEntitiesTypeT;
-	}
-
-	public void UnPackTo(IDestroyDynamicEntitiesTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IDestroyDynamicEntitiesType> Pack(FlatBufferBuilder builder, IDestroyDynamicEntitiesTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDestroyDynamicEntitiesType(builder, _o.Type);
 	}
 }

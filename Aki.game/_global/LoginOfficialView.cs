@@ -211,7 +211,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				}
 				if (PlatformSdkManagerNew.Instance.IsSdkOn)
 				{
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-SdkLoginNew-SDK登录", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-SdkLoginNew-SDK登录", default(ReadOnlySpan<(string, object)>));
 					goto IL_003e;
 				}
 				goto end_IL_000e;
@@ -240,7 +240,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 							}
 							goto IL_00ba;
 						}
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮1", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮1", default(ReadOnlySpan<(string, object)>));
 						val = LoginController.Instance.SdkLoginNew().GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -396,41 +396,48 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 		private void MoveNext()
 		{
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			LoginOfficialView loginOfficialView = _003C_003E4__this;
 			try
 			{
 				if ((uint)num <= 1u)
 				{
-					goto IL_004c;
+					goto IL_0078;
 				}
-				if (ResourceDiffUpdaterManager.Instance.IsGrayBoxHit())
+				if (BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip())
 				{
-					loginOfficialView.IsPostSdkLoginPending = true;
-					loginOfficialView.RefreshMenuBtnState();
-					goto IL_004c;
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "SdkLogin登录成功-iOS审核跳过核心包下载", default(ReadOnlySpan<(string, object)>));
 				}
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "SdkLogin登录成功-分包灰度未命中", default(ReadOnlySpan<(string, object)>));
+				else
+				{
+					if (ResourceDiffUpdaterManager.Instance.IsGrayBoxHit())
+					{
+						loginOfficialView.IsPostSdkLoginPending = true;
+						loginOfficialView.RefreshMenuBtnState();
+						goto IL_0078;
+					}
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "SdkLogin登录成功-分包灰度未命中", default(ReadOnlySpan<(string, object)>));
+				}
 				goto end_IL_000e;
-				IL_004c:
+				IL_0078:
 				try
 				{
 					Awaiter val;
@@ -442,9 +449,9 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 							val = _003C_003Eu__1;
 							_003C_003Eu__1 = default;
 							num = (_003C_003E1__state = -1);
-							goto IL_0186;
+							goto IL_01b2;
 						}
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "SdkLogin登录成功-获取HTTP", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "SdkLogin登录成功-获取HTTP", default(ReadOnlySpan<(string, object)>));
 						val2 = LoginController.Instance.GetSubPackageHttp();
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
@@ -464,7 +471,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					val.GetResult();
 					HotFixManager.LaunchSubPackageHttpData = LoginController.Instance.GameSubPackageHttpData;
 					ResourceDiffUpdaterManager.Instance.UpdatePlayerInfoFromHttpData(LoginController.Instance.GameSubPackageHttpData, LoginController.Instance.GameSubPackageHttpData?.UserId.ToString());
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "SdkLogin登录成功-创建下载器", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "SdkLogin登录成功-创建下载器", default(ReadOnlySpan<(string, object)>));
 					val2 = SubPackageDownLoadModel.Instance.InitGameCoreUpdater();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -474,8 +481,8 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnSdkLoginSuccess_003Ed__44>(ref val, ref this);
 						return;
 					}
-					goto IL_0186;
-					IL_0186:
+					goto IL_01b2;
+					IL_01b2:
 					val.GetResult();
 				}
 				finally
@@ -558,7 +565,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				}
 				else if (LoginModel.Instance.IsSdkLoggingIn())
 				{
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-点击登录按钮-重复点击SDK登录", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-点击登录按钮-重复点击SDK登录", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -599,7 +606,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					flag = false;
 					goto IL_0130;
 				}
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-点击登录按钮-重复点击", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-点击登录按钮-重复点击", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0130:
 				try
@@ -638,7 +645,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-点击登录按钮", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-点击登录按钮", default(ReadOnlySpan<(string, object)>));
 					if (isFromClick)
 					{
 						UiInteractLogReport.ReportSpaceKeyInteract(EUiInteractSpaceKeyType.Login);
@@ -770,7 +777,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		if (!flag)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "打开用户协议", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "打开用户协议", default(ReadOnlySpan<(string, object)>));
 			UiManager.Instance.OpenView(EUiViewName.LoginAgeTipView, LoginAgeTipView.ELoginShowType.UserAgreement);
 			UiLayer.Instance.SetShowNormalMaskLayer(show: true);
 		}
@@ -795,7 +802,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		if (!flag)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "打开隐私政策", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "打开隐私政策", default(ReadOnlySpan<(string, object)>));
 			UiManager.Instance.OpenView(EUiViewName.LoginAgeTipView, LoginAgeTipView.ELoginShowType.PrivacyAgreement);
 			UiLayer.Instance.SetShowNormalMaskLayer(show: true);
 		}
@@ -820,7 +827,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		if (!flag)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "打开儿童隐私政策", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "打开儿童隐私政策", default(ReadOnlySpan<(string, object)>));
 			UiManager.Instance.OpenView(EUiViewName.LoginAgeTipView, LoginAgeTipView.ELoginShowType.ChildPrivacyAgreement);
 			UiLayer.Instance.SetShowNormalMaskLayer(show: true);
 		}
@@ -1065,7 +1072,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		if (!KuroSdkController.Instance.GetIfCanQRCodeLogin())
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "扫码登录未开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "扫码登录未开启", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1156,7 +1163,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-SdkLogin-界面打开检测sdk状态设置表现", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-SdkLogin-界面打开检测sdk状态设置表现", default(ReadOnlySpan<(string, object)>));
 			OnSdkLoginResult();
 		}
 	}
@@ -1172,7 +1179,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		UniTaskExtensions.Forget(OnAfterShowStartSdkLogin());
 		if (CloudGameManager.Instance.IsCloudGame)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-SdkLoginNew-云游戏登录", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-SdkLoginNew-云游戏登录", default(ReadOnlySpan<(string, object)>));
 			if (CloudGameManagerLauncher.Instance.IsPreLaunch)
 			{
 				IsSdkLoginInFlight = true;
@@ -1239,7 +1246,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		if (!LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.Init))
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "正在登录中, 无法退出！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "正在登录中, 无法退出！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.LogoutAccount);
@@ -1273,16 +1280,16 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		int? playerSex = LoginModel.Instance.GetPlayerSex();
 		if (!playerSex.HasValue)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)10, "性别获取为空,账号走的直接登录,性别设置异常", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)10, "性别获取为空,账号走的直接登录,性别设置异常", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LoginModel.Instance.CreateLoginPromise();
 		IReadOnlyList<int> initialRoles = CreateCharacterConfig.Instance.GetInitialRoles();
 		UiLoginSceneManager.Instance.PlayRoleMontage(initialRoles[playerSex.Value], EPerformanceRoleState.CreateRole_Login);
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "登录请求成功", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "登录请求成功", default(ReadOnlySpan<(string, object)>));
 		UiLoginSceneManager.Instance.LoadSequenceAsync(GetLoginSequenceName((LoginDefine.ELoginSex)playerSex.Value), () =>
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "登录请求成功,进入游戏", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "登录请求成功,进入游戏", default(ReadOnlySpan<(string, object)>));
 			LoginModel.Instance.FinishLoginPromise();
 			BlackScreenController.Instance.AddBlackScreen("None", "LoginFinish");
 		});
@@ -1299,7 +1306,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		IsSdkLoginInFlight = false;
 		if (LoginModel.Instance.IsSdkLoggedIn())
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-SdkLogin-登录成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-SdkLogin-登录成功", default(ReadOnlySpan<(string, object)>));
 			RefreshLoginState(value: true);
 			if (!Platform.Instance.IsWindowsPlatform())
 			{
@@ -1310,9 +1317,9 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			{
 				UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(OnSdkLoginSuccess(), (Action)(() =>
 				{
-					if (ResourceDiffUpdaterManager.Instance.IsGrayBoxHit() && !SubPackageDownLoadModel.Instance.IsKeyPackageDownLoadingFinish())
+					if (!BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip() && ResourceDiffUpdaterManager.Instance.IsGrayBoxHit() && !SubPackageDownLoadModel.Instance.IsKeyPackageDownLoadingFinish())
 					{
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "SdkLogin登录成功-需要下载核心包，自动开始下载", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "SdkLogin登录成功-需要下载核心包，自动开始下载", default(ReadOnlySpan<(string, object)>));
 						SubPackageController.Instance.AutoDownLoadKeySubPackage();
 						RefreshDownLoadState();
 					}
@@ -1334,7 +1341,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			{
 				LoginModel.Instance.ThirdGameAutoLoginId = "-1";
 			}
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-SdkLogin-登录失败, 重新打开SDK登录界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-SdkLogin-登录失败, 重新打开SDK登录界面", default(ReadOnlySpan<(string, object)>));
 		}
 		RefreshMenuBtnState();
 	}
@@ -1392,7 +1399,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		if (LoginModel.Instance.ThirdGameAutoLoginId != "-1")
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮2", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮2", default(ReadOnlySpan<(string, object)>));
 			UniTaskExtensions.Forget(TryLogin(isFromClick: false));
 		}
 	}
@@ -1411,7 +1418,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "SdkLogin登录成功-最后刷新登录成功表现", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "SdkLogin登录成功-最后刷新登录成功表现", default(ReadOnlySpan<(string, object)>));
 		GetItem(22).SetUIActive(false);
 		GetItem(18).SetUIActive(true);
 		((ULGUIBehaviour)GetButton(4)).RootUIComp.Get().SetUIActive(!LoginController.Instance.IsGlobalSdkLoginMode());
@@ -1432,7 +1439,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "LoginOfficialView-DisableDownLoadAbout", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "LoginOfficialView-DisableDownLoadAbout", default(ReadOnlySpan<(string, object)>));
 		GetItem(18).SetUIActive(false);
 		((ULGUIBehaviour)GetButton(0)).RootUIComp.Get().SetUIActive(false);
 		((UUISelectableComponent)GetButton(2)).SetSelfInteractive(false);
@@ -1461,9 +1468,9 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				DisableDownLoadAbout();
 				UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(OnSdkLoginSuccess(), (Action)(() =>
 				{
-					if (ResourceDiffUpdaterManager.Instance.IsGrayBoxHit() && !SubPackageDownLoadModel.Instance.IsKeyPackageDownLoadingFinish())
+					if (!BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip() && ResourceDiffUpdaterManager.Instance.IsGrayBoxHit() && !SubPackageDownLoadModel.Instance.IsKeyPackageDownLoadingFinish())
 					{
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "SdkLogin-选服后 -需要下载核心包，自动开始下载", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "SdkLogin-选服后 -需要下载核心包，自动开始下载", default(ReadOnlySpan<(string, object)>));
 						SubPackageController.Instance.AutoDownLoadKeySubPackage();
 						RefreshDownLoadState();
 					}
@@ -1487,21 +1494,21 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected virtual void RefreshDownLoadState()
 	{
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
 		if (ResourceDiffUpdaterManager.Instance.IsGrayBoxHit())
 		{
-			bool flag = !SubPackageDownLoadModel.Instance.IsKeyPackageDownLoadingFinish();
+			bool flag = !BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip() && !SubPackageDownLoadModel.Instance.IsKeyPackageDownLoadingFinish();
 			NeedTickDownLoad = flag && CurLoginState;
 			GetItem(22).SetUIActive(NeedTickDownLoad);
 			GetItem(18).SetUIActive(!NeedTickDownLoad);
@@ -1517,7 +1524,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				((ULGUIBehaviour)GetButton(27)).RootUIComp.Get().SetAlpha(0.5f);
 			}
 			((ULGUIBehaviour)GetButton(14)).RootUIComp.Get().SetUIActive(LoginController.Instance.IsGlobalSdkLoginMode() && !NeedTickDownLoad);
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "SdkLogin-刷新下载状态", new ReadOnlySpan<(string, object)>(("NeedTickDownLoad", (object)NeedTickDownLoad)));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "SdkLogin-刷新下载状态", new ReadOnlySpan<(string, object)>(("NeedTickDownLoad", (object)NeedTickDownLoad)));
 			if (!NeedTickDownLoad)
 			{
 				AfterDownLoad();
@@ -1557,7 +1564,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private void PlayStationJoinSessionEvent()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮 事件触发", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 直接启动 - 模拟点击登录按钮 事件触发", default(ReadOnlySpan<(string, object)>));
 		UniTaskExtensions.Forget(TryLogin(isFromClick: false));
 	}
 
@@ -1629,7 +1636,7 @@ public class LoginOfficialView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void RefreshVersionText()
 	{
-		string text = (UCSharpBlueprintFunctionLibrary.HasCSharpEnvironmentInitialized() ? (BaseConfigController.Instance.GetVersionString() + " *") : (BaseConfigController.Instance.GetVersionString() ?? ""));
+		string text = BaseConfigController.Instance.GetVersionString();
 		if (HotFixManager.IsTierEnabled())
 		{
 			string localResourceQualityTierLabel = HotFixManager.GetLocalResourceQualityTierLabel();

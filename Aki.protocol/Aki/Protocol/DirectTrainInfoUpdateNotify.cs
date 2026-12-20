@@ -13,9 +13,9 @@ public sealed class DirectTrainInfoUpdateNotify : IMessage<DirectTrainInfoUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivitysFieldNumber = 8;
+	public const int ActivitysFieldNumber = 15;
 
-	private static readonly FieldCodec<ActivityData> _repeated_activitys_codec = FieldCodec.ForMessage<ActivityData>(66u, ActivityData.Parser);
+	private static readonly FieldCodec<ActivityData> _repeated_activitys_codec = FieldCodec.ForMessage<ActivityData>(122u, ActivityData.Parser);
 
 	private readonly RepeatedField<ActivityData> activitys_ = new RepeatedField<ActivityData>();
 
@@ -160,7 +160,7 @@ public sealed class DirectTrainInfoUpdateNotify : IMessage<DirectTrainInfoUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

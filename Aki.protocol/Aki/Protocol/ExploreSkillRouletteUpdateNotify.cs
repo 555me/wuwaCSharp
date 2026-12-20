@@ -13,9 +13,9 @@ public sealed class ExploreSkillRouletteUpdateNotify : IMessage<ExploreSkillRoul
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RouletteInfoFieldNumber = 5;
+	public const int RouletteInfoFieldNumber = 4;
 
-	private static readonly FieldCodec<ExploreSkillRoulette> _repeated_rouletteInfo_codec = FieldCodec.ForMessage<ExploreSkillRoulette>(42u, ExploreSkillRoulette.Parser);
+	private static readonly FieldCodec<ExploreSkillRoulette> _repeated_rouletteInfo_codec = FieldCodec.ForMessage<ExploreSkillRoulette>(34u, ExploreSkillRoulette.Parser);
 
 	private readonly RepeatedField<ExploreSkillRoulette> rouletteInfo_ = new RepeatedField<ExploreSkillRoulette>();
 
@@ -160,7 +160,7 @@ public sealed class ExploreSkillRouletteUpdateNotify : IMessage<ExploreSkillRoul
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

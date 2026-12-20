@@ -13,13 +13,13 @@ public sealed class MulCorniceMeetingRewardResponse : IMessage<MulCorniceMeeting
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int CorniceMeetingRewardScoreListsFieldNumber = 11;
+	public const int CorniceMeetingRewardScoreListsFieldNumber = 3;
 
-	private static readonly Codec<int, CorniceMeetingRewardScoreList> _map_corniceMeetingRewardScoreLists_codec = new Codec<int, CorniceMeetingRewardScoreList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<CorniceMeetingRewardScoreList>(18u, CorniceMeetingRewardScoreList.Parser), 90u);
+	private static readonly Codec<int, CorniceMeetingRewardScoreList> _map_corniceMeetingRewardScoreLists_codec = new Codec<int, CorniceMeetingRewardScoreList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<CorniceMeetingRewardScoreList>(18u, CorniceMeetingRewardScoreList.Parser), 26u);
 
 	private readonly MapField<int, CorniceMeetingRewardScoreList> corniceMeetingRewardScoreLists_ = new MapField<int, CorniceMeetingRewardScoreList>();
 
@@ -142,12 +142,12 @@ public sealed class MulCorniceMeetingRewardResponse : IMessage<MulCorniceMeeting
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		corniceMeetingRewardScoreLists_.WriteTo(ref output, _map_corniceMeetingRewardScoreLists_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
+		corniceMeetingRewardScoreLists_.WriteTo(ref output, _map_corniceMeetingRewardScoreLists_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class MulCorniceMeetingRewardResponse : IMessage<MulCorniceMeeting
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 90u:
-				corniceMeetingRewardScoreLists_.AddEntriesFrom(ref input, _map_corniceMeetingRewardScoreLists_codec);
-				break;
-			case 112u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 26u:
+				corniceMeetingRewardScoreLists_.AddEntriesFrom(ref input, _map_corniceMeetingRewardScoreLists_codec);
 				break;
 			}
 		}

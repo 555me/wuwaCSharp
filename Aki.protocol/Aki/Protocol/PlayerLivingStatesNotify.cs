@@ -13,13 +13,13 @@ public sealed class PlayerLivingStatesNotify : IMessage<PlayerLivingStatesNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 5;
 
 	private int playerId_;
 
-	public const int LivingListFieldNumber = 7;
+	public const int LivingListFieldNumber = 13;
 
-	private static readonly FieldCodec<LivingState> _repeated_livingList_codec = FieldCodec.ForMessage<LivingState>(58u, LivingState.Parser);
+	private static readonly FieldCodec<LivingState> _repeated_livingList_codec = FieldCodec.ForMessage<LivingState>(106u, LivingState.Parser);
 
 	private readonly RepeatedField<LivingState> livingList_ = new RepeatedField<LivingState>();
 
@@ -144,7 +144,7 @@ public sealed class PlayerLivingStatesNotify : IMessage<PlayerLivingStatesNotify
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(PlayerId);
 		}
 		livingList_.WriteTo(ref output, _repeated_livingList_codec);
@@ -205,10 +205,10 @@ public sealed class PlayerLivingStatesNotify : IMessage<PlayerLivingStatesNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 58u:
+			case 106u:
 				livingList_.AddEntriesFrom(ref input, _repeated_livingList_codec);
 				break;
 			}

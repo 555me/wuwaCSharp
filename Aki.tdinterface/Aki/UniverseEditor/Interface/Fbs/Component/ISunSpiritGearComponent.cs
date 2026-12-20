@@ -47,11 +47,6 @@ public struct ISunSpiritGearComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISunSpiritGearComponent GetRootAsISunSpiritGearComponent(ByteBuffer _bb)
 	{
 		return GetRootAsISunSpiritGearComponent(_bb, default);
@@ -93,85 +88,5 @@ public struct ISunSpiritGearComponent : IFlatbufferObject
 	public ISunSpiritGearPerformToGearRelativePos PerformConfigAsISunSpiritGearPerformToGearRelativePos()
 	{
 		return this.PerformConfig<ISunSpiritGearPerformToGearRelativePos>().Value;
-	}
-
-	public static Offset<ISunSpiritGearComponent> CreateISunSpiritGearComponent(FlatBufferBuilder builder, bool Disabled = false, TSunSpiritGearPerformConfig PerformConfig_type = TSunSpiritGearPerformConfig.NONE, int PerformConfigOffset = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddPerformConfig(builder, PerformConfigOffset);
-		AddNullMask(builder, NullMask);
-		AddPerformConfigType(builder, PerformConfig_type);
-		AddDisabled(builder, Disabled);
-		return EndISunSpiritGearComponent(builder);
-	}
-
-	public static void StartISunSpiritGearComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddPerformConfigType(FlatBufferBuilder builder, TSunSpiritGearPerformConfig performConfigType)
-	{
-		builder.AddByte(1, (byte)performConfigType, (byte)0);
-	}
-
-	public static void AddPerformConfig(FlatBufferBuilder builder, int performConfigOffset)
-	{
-		builder.AddOffset(2, performConfigOffset, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<ISunSpiritGearComponent> EndISunSpiritGearComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISunSpiritGearComponent>(builder.EndTable());
-	}
-
-	public ISunSpiritGearComponentT UnPack()
-	{
-		ISunSpiritGearComponentT sunSpiritGearComponentT = new ISunSpiritGearComponentT();
-		UnPackTo(sunSpiritGearComponentT);
-		return sunSpiritGearComponentT;
-	}
-
-	public void UnPackTo(ISunSpiritGearComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.PerformConfig = new TSunSpiritGearPerformConfigUnion();
-		_o.PerformConfig.Type = PerformConfigType;
-		switch (PerformConfigType)
-		{
-		case TSunSpiritGearPerformConfig.ISunSpiritGearPerformScaleUp:
-			_o.PerformConfig.Value = (this.PerformConfig<ISunSpiritGearPerformScaleUp>().HasValue ? this.PerformConfig<ISunSpiritGearPerformScaleUp>().Value.UnPack() : null);
-			break;
-		case TSunSpiritGearPerformConfig.ISunSpiritGearPerformToGearRelativePos:
-			_o.PerformConfig.Value = (this.PerformConfig<ISunSpiritGearPerformToGearRelativePos>().HasValue ? this.PerformConfig<ISunSpiritGearPerformToGearRelativePos>().Value.UnPack() : null);
-			break;
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ISunSpiritGearComponent> Pack(FlatBufferBuilder builder, ISunSpiritGearComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TSunSpiritGearPerformConfig performConfig_type = ((_o.PerformConfig != null) ? _o.PerformConfig.Type : TSunSpiritGearPerformConfig.NONE);
-		int performConfigOffset = ((_o.PerformConfig != null) ? TSunSpiritGearPerformConfigUnion.Pack(builder, _o.PerformConfig) : 0);
-		return CreateISunSpiritGearComponent(builder, _o.Disabled, performConfig_type, performConfigOffset, _o.NullMask);
 	}
 }

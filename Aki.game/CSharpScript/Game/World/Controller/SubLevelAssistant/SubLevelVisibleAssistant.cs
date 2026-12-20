@@ -99,7 +99,7 @@ public class SubLevelVisibleAssistant : ControllerAssistantBase
 					buffer[0] = ("subLevelPath", levelPath);
 					buffer[1] = ("ActionId", subLevelVisibleAssistant.Id);
 					buffer[2] = ("GroupId", subLevelVisibleAssistant.GroupId);
-					instance.Warn((ELogModule)119, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant 想要Disable的子关卡没有加载", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)122, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant 想要Disable的子关卡没有加载", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				goto end_IL_000e;
 				IL_0133:
@@ -215,7 +215,7 @@ public class SubLevelVisibleAssistant : ControllerAssistantBase
 					buffer[0] = ("subLevelPath", levelPath);
 					buffer[1] = ("ActionId", subLevelVisibleAssistant.Id);
 					buffer[2] = ("GroupId", subLevelVisibleAssistant.GroupId);
-					instance.Error((ELogModule)119, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant 想要enable的子关卡没有预加载,强制执行加载后显示", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)122, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant 想要enable的子关卡没有预加载,强制执行加载后显示", (ReadOnlySpan<(string, object)>)buffer);
 					val2 = SubLevelController.Instance.LoadSubLevel(levelPath, bVisibleAfterLoad: true).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -422,7 +422,7 @@ public class SubLevelVisibleAssistant : ControllerAssistantBase
 					buffer[0] = ("Path", screenEffectPath);
 					buffer[1] = ("ActionId", subLevelVisibleAssistant.Id);
 					buffer[2] = ("GroupId", subLevelVisibleAssistant.GroupId);
-					instance.Error((ELogModule)119, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant 屏幕特效资源无效", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)122, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant 屏幕特效资源无效", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				result2 = result;
 			}
@@ -814,7 +814,7 @@ public class SubLevelVisibleAssistant : ControllerAssistantBase
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "获取 KuroCaptureEventManager 失败！", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "获取 KuroCaptureEventManager 失败！", default(ReadOnlySpan<(string, object)>));
 						}
 						EffectSystem instance = EffectSystem.Instance;
 						UWorld? world = GlobalData.World;
@@ -905,7 +905,7 @@ public class SubLevelVisibleAssistant : ControllerAssistantBase
 						buffer[1] = ("Path", _003CtransitionOptionSceneCapture_003E5__3.SceneCaptureEffect);
 						buffer[2] = ("ActionId", subLevelVisibleAssistant.Id);
 						buffer[3] = ("GroupId", subLevelVisibleAssistant.GroupId);
-						instance2.Error((ELogModule)119, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 加载SceneCaptureEffect错误", (ReadOnlySpan<(string, object)>)buffer);
+						instance2.Error((ELogModule)122, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 加载SceneCaptureEffect错误", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					goto IL_0336;
 					IL_0336:
@@ -960,7 +960,7 @@ public class SubLevelVisibleAssistant : ControllerAssistantBase
 						buffer2[0] = ("ActionId", subLevelVisibleAssistant.Id);
 						buffer2[1] = ("GroupId", subLevelVisibleAssistant.GroupId);
 						buffer2[2] = ("DelayTime", _003CtransitionOptionSceneCapture_003E5__3.DelayTime);
-						instance3.Error((ELogModule)119, (ELogAuthor)40, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间配置过长或过短，跳过等待", (ReadOnlySpan<(string, object)>)buffer2);
+						instance3.Error((ELogModule)122, (ELogAuthor)40, "SubLevelController.SubLevelVisibleAssistant:StartSetSubLevelsVisible 等待指定时间配置过长或过短，跳过等待", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 					goto IL_061c;
 					IL_03c5:
@@ -1240,7 +1240,7 @@ public class SubLevelVisibleAssistant : ControllerAssistantBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("subLevelPath", path);
 		buffer[1] = ("source", text);
-		instance.Error((ELogModule)119, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant 想要disable的子关卡路径为空", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)122, (ELogAuthor)19, "SubLevelController.SubLevelVisibleAssistant 想要disable的子关卡路径为空", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
@@ -1255,7 +1255,7 @@ public class SubLevelVisibleAssistant : ControllerAssistantBase
 		{
 			val.HideSubLevels.AddRange((IEnumerable<string>)hideSubLevels);
 		}
-		Net.Instance.Call((ERequestMessageId)16545, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23343, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}

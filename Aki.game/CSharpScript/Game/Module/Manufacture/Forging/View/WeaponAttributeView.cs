@@ -14,7 +14,7 @@ namespace CSharpScript.Game.Module.Manufacture.Forging.View;
 
 public class WeaponAttributeView : UiPanelBase
 {
-	public class StarItem : UiPanelBase, IGridProxy<EStartState>
+	public class StarItem : UiPanelBase, IGridProxy<EStartState>, IGridProxy
 	{
 		public class EStarItemComponents
 		{
@@ -183,7 +183,7 @@ public class WeaponAttributeView : UiPanelBase
 			}
 		}
 
-		public IScrollViewDelegate<IGridProxy<EStartState>, EStartState>? ScrollViewDelegate { get; set; }
+		public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 		public int GridIndex { get; set; }
 

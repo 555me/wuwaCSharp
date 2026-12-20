@@ -11,15 +11,15 @@ public sealed class MotorParkourResultNotify : IMessage<MotorParkourResultNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorParkourIdFieldNumber = 9;
+	public const int MotorParkourIdFieldNumber = 1;
 
 	private int motorParkourId_;
 
-	public const int IsSuccessFieldNumber = 11;
+	public const int IsSuccessFieldNumber = 4;
 
 	private bool isSuccess_;
 
-	public const int TimeRecordFieldNumber = 4;
+	public const int TimeRecordFieldNumber = 2;
 
 	private int timeRecord_;
 
@@ -178,19 +178,19 @@ public sealed class MotorParkourResultNotify : IMessage<MotorParkourResultNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TimeRecord != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(TimeRecord);
-		}
 		if (MotorParkourId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(MotorParkourId);
+		}
+		if (TimeRecord != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(TimeRecord);
 		}
 		if (IsSuccess)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsSuccess);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class MotorParkourResultNotify : IMessage<MotorParkourResultNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				TimeRecord = input.ReadInt32();
-				break;
-			case 72u:
+			case 8u:
 				MotorParkourId = input.ReadInt32();
 				break;
-			case 88u:
+			case 16u:
+				TimeRecord = input.ReadInt32();
+				break;
+			case 32u:
 				IsSuccess = input.ReadBool();
 				break;
 			}

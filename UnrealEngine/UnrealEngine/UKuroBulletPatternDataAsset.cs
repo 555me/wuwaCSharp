@@ -1,3 +1,4 @@
+#define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -5,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroBulletCore.KuroBulletPatternDataAsset")]
-[UnrealStructLayout(104, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 104)]
+[UnrealStructLayout(112, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 112)]
 public class UKuroBulletPatternDataAsset : UPrimaryDataAsset, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroBulletCore.KuroBulletPatternDataAsset";
@@ -16,6 +17,12 @@ public class UKuroBulletPatternDataAsset : UPrimaryDataAsset, IUnrealUObject, IU
 
 	internal static int __PropertyOffset_PatternDuration;
 
+	internal static int __PropertyOffset_bTimeScaleWithAttacker;
+
+	internal static int __PropertyOffset_EmitterNodes;
+
+	private TArray<FEmitterNode>? _EmitterNodes;
+
 	public unsafe float PatternDuration
 	{
 		get
@@ -25,6 +32,31 @@ public class UKuroBulletPatternDataAsset : UPrimaryDataAsset, IUnrealUObject, IU
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_PatternDuration) = value;
+		}
+	}
+
+	public unsafe bool bTimeScaleWithAttacker
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bTimeScaleWithAttacker);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bTimeScaleWithAttacker) = value;
+		}
+	}
+
+	public TArray<FEmitterNode> EmitterNodes
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _EmitterNodes ?? (_EmitterNodes = new TArray<FEmitterNode>(NativePtr + __PropertyOffset_EmitterNodes, this));
+		}
+		set
+		{
+			EmitterNodes.CopyAssign(value);
 		}
 	}
 

@@ -96,11 +96,11 @@ public class PhoneMsgAudioComponent
 		{
 			if (IsLoading)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)44, "[PlotAudioComponent] 正在加载音频，无法添加音频加载超时定时器", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)44, "[PlotAudioComponent] 正在加载音频，无法添加音频加载超时定时器", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (IsPlaying)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)44, "[PlotAudioComponent] 正在播放音频，无法添加音频加载超时定时器", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)44, "[PlotAudioComponent] 正在播放音频，无法添加音频加载超时定时器", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -120,7 +120,7 @@ public class PhoneMsgAudioComponent
 
 	private void OnAudioLoadTimeout(float delta)
 	{
-		Log.Instance.Warn((ELogModule)112, (ELogAuthor)44, "[PlotAudioComponent] 音频加载超时", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)115, (ELogAuthor)44, "[PlotAudioComponent] 音频加载超时", default(ReadOnlySpan<(string, object)>));
 		StopAudio();
 		OnAudioLoadTimeoutDelegate?.Invoke();
 	}

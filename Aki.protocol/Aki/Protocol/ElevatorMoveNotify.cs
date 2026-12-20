@@ -15,11 +15,11 @@ public sealed class ElevatorMoveNotify : IMessage<ElevatorMoveNotify>, IMessage,
 
 	private long entityId_;
 
-	public const int LocationFieldNumber = 4;
+	public const int LocationFieldNumber = 7;
 
 	private int location_;
 
-	public const int MoveTypeFieldNumber = 15;
+	public const int MoveTypeFieldNumber = 5;
 
 	private LiftMoveTypePb moveType_;
 
@@ -183,15 +183,15 @@ public sealed class ElevatorMoveNotify : IMessage<ElevatorMoveNotify>, IMessage,
 			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
 		}
-		if (Location != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Location);
-		}
 		if (moveType_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)MoveType);
+		}
+		if (Location != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(Location);
 		}
 		if (_unknownFields != null)
 		{
@@ -272,15 +272,15 @@ public sealed class ElevatorMoveNotify : IMessage<ElevatorMoveNotify>, IMessage,
 			case 8u:
 				EntityId = input.ReadInt64();
 				break;
-			case 32u:
-				Location = input.ReadInt32();
-				break;
-			case 122u:
+			case 42u:
 				if (moveType_ == null)
 				{
 					MoveType = new LiftMoveTypePb();
 				}
 				input.ReadMessage((IMessage)(object)MoveType);
+				break;
+			case 56u:
+				Location = input.ReadInt32();
 				break;
 			}
 		}

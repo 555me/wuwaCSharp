@@ -61,7 +61,7 @@ public class PhantomArenaNpcMarkItem : ConfigMarkItem
 		Nullable phantomBattleChallengeByMarkId = PhantomArenaConfig.Instance.GetPhantomBattleChallengeByMarkId(MarkId);
 		if (!phantomBattleChallengeByMarkId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "获取挑战信息失败", new ReadOnlySpan<(string, object)>(("MarkId", (object)MarkId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "获取挑战信息失败", new ReadOnlySpan<(string, object)>(("MarkId", (object)MarkId)));
 			return "";
 		}
 		PhantomArenaModel instance = PhantomArenaModel.Instance;
@@ -91,7 +91,7 @@ public class PhantomArenaNpcMarkItem : ConfigMarkItem
 			Nullable phantomBattleChallengeByMarkId = PhantomArenaConfig.Instance.GetPhantomBattleChallengeByMarkId(MarkId);
 			if (!phantomBattleChallengeByMarkId.HasValue)
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "PhantomArenaNpcMarkItem找不到对应的挑战数据", new ReadOnlySpan<(string, object)>(("markId", (object)MarkId)));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "PhantomArenaNpcMarkItem找不到对应的挑战数据", new ReadOnlySpan<(string, object)>(("markId", (object)MarkId)));
 				return false;
 			}
 			PhantomBattleChallenge value = phantomBattleChallengeByMarkId.Value;

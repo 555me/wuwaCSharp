@@ -11,15 +11,15 @@ public sealed class BeControlledThrowRequest : IMessage<BeControlledThrowRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int ThrowTypeFieldNumber = 9;
+	public const int ThrowTypeFieldNumber = 7;
 
 	private int throwType_;
 
-	public const int ControlStateFieldNumber = 2;
+	public const int ControlStateFieldNumber = 15;
 
 	private EControlState controlState_;
 
@@ -178,20 +178,20 @@ public sealed class BeControlledThrowRequest : IMessage<BeControlledThrowRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ControlState != EControlState.LetGo)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ControlState);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
 		}
 		if (ThrowType != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ThrowType);
+		}
+		if (ControlState != EControlState.LetGo)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ControlState);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class BeControlledThrowRequest : IMessage<BeControlledThrowRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ControlState = (EControlState)input.ReadEnum();
-				break;
-			case 40u:
+			case 8u:
 				EntityId = input.ReadInt64();
 				break;
-			case 72u:
+			case 56u:
 				ThrowType = input.ReadInt32();
+				break;
+			case 120u:
+				ControlState = (EControlState)input.ReadEnum();
 				break;
 			}
 		}

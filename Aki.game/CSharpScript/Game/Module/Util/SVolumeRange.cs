@@ -24,20 +24,20 @@ internal sealed class SVolumeRange : SRange
 		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
 		if (StringUtils.IsBlank(VolumeKey))
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)73, $"[RangeCheck] CheckReachedPosition Volume 但是 entityPbId:{EntityPbId} 没有配置VolumeKey", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)73, $"[RangeCheck] CheckReachedPosition Volume 但是 entityPbId:{EntityPbId} 没有配置VolumeKey", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		UWorldSubsystem subsystem = UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UKuroTriggerVolumeManager.StaticClass()));
 		UKuroTriggerVolumeManager val = (UKuroTriggerVolumeManager)(object)((subsystem is UKuroTriggerVolumeManager) ? subsystem : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)73, "[RangeCheck] CheckReachedPosition Volume 但是KuroTriggerVolumeManager无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)73, "[RangeCheck] CheckReachedPosition Volume 但是KuroTriggerVolumeManager无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		AActor kuroTriggerVolume = val.GetKuroTriggerVolume(FNameUtil.GetDynamicFName(VolumeKey).Value);
 		if (kuroTriggerVolume == null)
 		{
-			Log.Instance.Warn((ELogModule)145, (ELogAuthor)73, $"[RangeCheck] CheckReachedPosition Volume 但是{EntityPbId}:{VolumeKey}不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)148, (ELogAuthor)73, $"[RangeCheck] CheckReachedPosition Volume 但是{EntityPbId}:{VolumeKey}不存在", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		ActorSystem instance = ActorSystem.Instance;

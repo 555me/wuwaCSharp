@@ -47,11 +47,6 @@ public struct ICheckSpringFestivalMixDrinksCompleted : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckSpringFestivalMixDrinksCompleted GetRootAsICheckSpringFestivalMixDrinksCompleted(ByteBuffer _bb)
 	{
 		return GetRootAsICheckSpringFestivalMixDrinksCompleted(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckSpringFestivalMixDrinksCompleted : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckSpringFestivalMixDrinksCompleted> CreateICheckSpringFestivalMixDrinksCompleted(FlatBufferBuilder builder, ESpringFestivalGameplayType Type = ESpringFestivalGameplayType.MixDrinks, int Id = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddId(builder, Id);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndICheckSpringFestivalMixDrinksCompleted(builder);
-	}
-
-	public static void StartICheckSpringFestivalMixDrinksCompleted(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpringFestivalGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ICheckSpringFestivalMixDrinksCompleted> EndICheckSpringFestivalMixDrinksCompleted(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckSpringFestivalMixDrinksCompleted>(builder.EndTable());
-	}
-
-	public ICheckSpringFestivalMixDrinksCompletedT UnPack()
-	{
-		ICheckSpringFestivalMixDrinksCompletedT checkSpringFestivalMixDrinksCompletedT = new ICheckSpringFestivalMixDrinksCompletedT();
-		UnPackTo(checkSpringFestivalMixDrinksCompletedT);
-		return checkSpringFestivalMixDrinksCompletedT;
-	}
-
-	public void UnPackTo(ICheckSpringFestivalMixDrinksCompletedT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICheckSpringFestivalMixDrinksCompleted> Pack(FlatBufferBuilder builder, ICheckSpringFestivalMixDrinksCompletedT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckSpringFestivalMixDrinksCompleted(builder, _o.Type, _o.Id, _o.NullMask);
 	}
 }

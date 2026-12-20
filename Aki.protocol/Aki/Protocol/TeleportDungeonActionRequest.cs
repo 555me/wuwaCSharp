@@ -13,25 +13,25 @@ public sealed class TeleportDungeonActionRequest : IMessage<TeleportDungeonActio
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 8;
+	public const int HostPlayerIdFieldNumber = 12;
 
 	private int hostPlayerId_;
 
-	public const int IncIdFieldNumber = 6;
+	public const int IncIdFieldNumber = 14;
 
 	private int incId_;
 
-	public const int RoleIdsFieldNumber = 12;
+	public const int RoleIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
-	public const int IsConfirmFieldNumber = 9;
+	public const int IsConfirmFieldNumber = 8;
 
 	private bool isConfirm_;
 
-	public const int ContinueLastInstFieldNumber = 2;
+	public const int ContinueLastInstFieldNumber = 7;
 
 	private bool continueLastInst_;
 
@@ -223,27 +223,27 @@ public sealed class TeleportDungeonActionRequest : IMessage<TeleportDungeonActio
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (ContinueLastInst)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(ContinueLastInst);
-		}
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(IncId);
-		}
-		if (HostPlayerId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(HostPlayerId);
 		}
 		if (IsConfirm)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(IsConfirm);
 		}
-		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
+		if (HostPlayerId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(HostPlayerId);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(IncId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -325,21 +325,21 @@ public sealed class TeleportDungeonActionRequest : IMessage<TeleportDungeonActio
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
+			case 10u:
+				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
+				break;
+			case 56u:
 				ContinueLastInst = input.ReadBool();
 				break;
-			case 48u:
-				IncId = input.ReadInt32();
-				break;
 			case 64u:
-				HostPlayerId = input.ReadInt32();
-				break;
-			case 72u:
 				IsConfirm = input.ReadBool();
 				break;
 			case 96u:
-			case 98u:
-				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
+				HostPlayerId = input.ReadInt32();
+				break;
+			case 112u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

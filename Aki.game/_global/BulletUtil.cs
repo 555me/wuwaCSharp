@@ -5,6 +5,7 @@ using Aki.Protocol.Summon;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Core.Fight;
 using CSharpScript.Game;
+using CSharpScript.Game.Camera;
 using CSharpScript.Game.Effect;
 using CSharpScript.Game.Module.CombatMessage;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Abilities.Follow;
@@ -32,6 +33,12 @@ public class BulletUtil
 	[StaticVariableRuleIgnore]
 	protected static Vector TmpVector = Vector.Create();
 
+	private static readonly int DyingTagId = GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.濒死"];
+
+	private static readonly int IgnoreBulletTagId = GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.隐身.不被子弹命中"];
+
+	private static readonly int IgnoreEnemyBulletTagId = GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不被敌方子弹命中"];
+
 	[StaticVariableRuleIgnore]
 	private static readonly Vector TempClampVector = Vector.Create();
 
@@ -43,8 +50,9 @@ public class BulletUtil
 
 	public static Nullable GetTargetLocation(BaseActorComponent? target, FName boneName, BulletInfo bulletInfo)
 	{
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		if (bulletInfo.BulletDataMain.Move.TrackTarget == EBulletTarget.外部传入坐标)
 		{
@@ -58,26 +66,31 @@ public class BulletUtil
 			}
 			return null;
 		}
-		return target.GetSocketLocation(boneName);
+		return target.GetSocketLocation(bulletInfo.BulletInitParams.TrackTargetSocketName ?? boneName);
 	}
 
 	public static bool VictimInValid(Entity? victim)
 	{
-		if (victim != null && ((ObjectBase)victim).Valid && !DoesEntityContainsTag(victim, GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.濒死"]))
+		if (victim != null && ((ObjectBase)victim).Valid)
 		{
-			return DoesEntityContainsTag(victim, GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.隐身.不被子弹命中"]);
+			return DoesEntityContainsAnyTag(victim, DyingTagId, IgnoreBulletTagId);
 		}
 		return true;
 	}
 
-	public static bool AttackedCondition(BulletInfo bulletInfo, BaseActorComponent victim)
+	public static bool AttackedCondition(BulletInfo bulletInfo, BaseActorComponent victim, bool checkVictimValid = true)
 	{
-		if (VictimInValid((victim != null) ? ((EntityComponent)victim).Entity : null))
+		if (checkVictimValid && VictimInValid((victim != null) ? ((EntityComponent)victim).Entity : null))
 		{
-			_ = BulletConstant.Instance.OpenHitActorLog;
+			LogVictimInValid(bulletInfo, (victim != null) ? ((EntityComponent)victim).Entity : null);
 			return false;
 		}
 		return AttackedCampCondition(bulletInfo, victim);
+	}
+
+	public static void LogVictimInValid(BulletInfo bulletInfo, Entity? victim)
+	{
+		_ = BulletConstant.Instance.OpenHitActorLog;
 	}
 
 	public static bool AttackedCampCondition(BulletInfo bulletInfo, BaseActorComponent victim)
@@ -106,7 +119,7 @@ public class BulletUtil
 			buffer[0] = ("Id", bulletInfo.BulletRowName);
 			buffer[1] = ("Attacker", bulletInfo.AttackerActorComp?.Owner);
 			buffer[2] = ("CurrentEntityId", num);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "子弹对小队攻击，找不到当前控制玩家", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "子弹对小队攻击，找不到当前控制玩家", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ECamp attackerCamp = bulletInfo.AttackerCamp;
@@ -131,12 +144,35 @@ public class BulletUtil
 			_ = BulletConstant.Instance.OpenHitActorLog;
 			return false;
 		}
-		if (eBulletCamp == EBulletCamp.Enemy && DoesEntityContainsTag(((EntityComponent)victim).Entity, GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不被敌方子弹命中"]))
+		if (eBulletCamp == EBulletCamp.Enemy && DoesEntityContainsTag(((EntityComponent)victim).Entity, IgnoreEnemyBulletTagId))
 		{
 			_ = BulletConstant.Instance.OpenHitActorLog;
 			return false;
 		}
 		return true;
+	}
+
+	public static bool DoesEntityContainsAnyTag(Entity? entity, int gameplayTagIdA, int gameplayTagIdB)
+	{
+		if (entity == null)
+		{
+			return false;
+		}
+		LevelTagComponent component = entity.GetComponent<LevelTagComponent>();
+		if (component != null && (component.HasTag(gameplayTagIdA) || component.HasTag(gameplayTagIdB)))
+		{
+			return true;
+		}
+		BaseTagComponent component2 = entity.GetComponent<BaseTagComponent>();
+		if (component2 != null)
+		{
+			if (!component2.HasTag(gameplayTagIdA))
+			{
+				return component2.HasTag(gameplayTagIdB);
+			}
+			return true;
+		}
+		return false;
 	}
 
 	public static bool DoesEntityContainsTag(Entity? entity, int gameplayTagId)
@@ -178,23 +214,28 @@ public class BulletUtil
 
 	public static bool ShakeTest(BulletInfo bulletInfo, BaseActorComponent victim)
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
 		if (!CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(bulletInfo.AttackerHandle))
+		{
+			return false;
+		}
+		BaseTagComponent component = ((EntityComponent)victim).Entity.GetComponent<BaseTagComponent>();
+		if (component != null && component.HasTag(GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.不接受命中特效"]))
 		{
 			return false;
 		}
 		bool flag = false;
 		BulletDataRender render = bulletInfo.BulletDataMain.Render;
-		if (victim is CharacterActorComponent { IsRoleAndCtrlByMe: not false } && render.VictimCameraShakeOnHit != FName.NAME_None && render.CameraShakeCountMax > bulletInfo.ShakeNumbers)
+		if (victim is CharacterActorComponent { IsRoleAndCtrlByMe: not false } && render.VictimCameraShakeOnHit != FName.NAME_None && render.CameraShakeCountMax > bulletInfo.ShakeNumbers && !CameraUtility.CheckIsAiControlRole(((EntityComponent)victim).Entity))
 		{
 			flag = true;
 		}
-		if (bulletInfo.Attacker != null && bulletInfo.IsAutonomousProxy && (render.AttackerCameraShakeOnHit != FName.NAME_None || render.AttackerCameraShakeOnHitWeakPoint != FName.NAME_None) && render.CameraShakeCountMax > bulletInfo.ShakeNumbers && IsPlayerOrSummons(bulletInfo))
+		if (bulletInfo.Attacker != null && bulletInfo.IsAutonomousProxy && (render.AttackerCameraShakeOnHit != FName.NAME_None || render.AttackerCameraShakeOnHitWeakPoint != FName.NAME_None) && render.CameraShakeCountMax > bulletInfo.ShakeNumbers && IsPlayerOrSummons(bulletInfo) && CheckAttackerAiControlEffective(bulletInfo))
 		{
 			flag = true;
 		}
@@ -203,6 +244,16 @@ public class BulletUtil
 			bulletInfo.ShakeNumbers++;
 		}
 		return flag;
+	}
+
+	public static bool CheckAttackerAiControlEffective(BulletInfo bulletInfo)
+	{
+		BulletDataMain? bulletDataMain = bulletInfo.BulletDataMain;
+		if (bulletDataMain != null && bulletDataMain.Render.AiControlEffective)
+		{
+			return true;
+		}
+		return !CameraUtility.CheckIsAiControlRole((Entity?)(object)bulletInfo.AttackerHandle?.Entity);
 	}
 
 	public static bool IsPlayerOrSummons(BulletInfo bulletInfo)
@@ -446,8 +497,8 @@ public class BulletUtil
 
 	public static bool GetHitRotator(BulletInfo bulletInfo, BaseActorComponent victimActorComp, Rotator outRotator)
 	{
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
 		outRotator.FromUeRotator(victimActorComp.ActorRotationProxy);
 		EBulletRelativeDir relativeDirection = bulletInfo.BulletDataMain.Base.RelativeDirection;
 		if (relativeDirection == EBulletRelativeDir.None)
@@ -458,6 +509,10 @@ public class BulletUtil
 		{
 			BaseTagComponent component = ((EntityComponent)characterActorComponent).Entity.GetComponent<BaseTagComponent>();
 			if (component != null && component.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]))
+			{
+				return false;
+			}
+			if (component != null && component.HasTag(GameplayTagDefine.EGameplayTagId["角色.机甲通用.状态.水中"]))
 			{
 				return false;
 			}
@@ -797,12 +852,12 @@ public class BulletUtil
 			BulletPatternPush val2 = BulletPatternPush.Create();
 			val2.BulletPatternHandleId = num;
 			val2.BulletPatternId = value;
-			CombatNet.Instance.Send((EPushMessageId)15914, ownerEntity, (IMessage)(object)val2, preContextId.Value, num2);
+			CombatNet.Instance.Send((EPushMessageId)29391, ownerEntity, (IMessage)(object)val2, preContextId.Value, num2);
 			val.MessageId = num2;
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "SpawnPatternFromAN 缺少上下文", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "SpawnPatternFromAN 缺少上下文", default(ReadOnlySpan<(string, object)>));
 		}
 		val.SkillId = skillId;
 		long? skillContextId = GetSkillContextId(ownerEntity, skillId);
@@ -838,7 +893,7 @@ public class BulletUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Bullet", bulletInfo.BulletRowName);
 			buffer[1] = ("NeedDetach", bulletInfo.ActorComponent.NeedDetach);
-			instance.Info((ELogModule)72, (ELogAuthor)21, "BulletUtil.AttachParentEffectSkeleton", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)74, (ELogAuthor)21, "BulletUtil.AttachParentEffectSkeleton", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		FHitResult val = null;
 		bulletInfo.Actor.D_K2_SetActorRelativeLocation(bulletInfo.BornLocationOffset.ToUeVector(false), false, ref val, false);

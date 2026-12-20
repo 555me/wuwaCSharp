@@ -287,7 +287,7 @@ public class MotorcycleActorComponent : VehicleActorComponent
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		base.EnterFirstPersonMode();
 		(ActorInternal as TsBaseVehicle)?.CharRenderingComponent?.SetMaterialPropertyFloatV2(RenderConfig.TexMipOffset, -10f, (EKuroCharBodySpecifiedType)0, (EKuroCharSlotSpecifiedType)0, (EKuroCharMeshPart)17);
-		Log.Instance.Info((ELogModule)308, (ELogAuthor)58, "设置摩托第一人称材质参数", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)311, (ELogAuthor)58, "设置摩托第一人称材质参数", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public override void ExitFirstPersonMode()
@@ -295,7 +295,7 @@ public class MotorcycleActorComponent : VehicleActorComponent
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 		base.ExitFirstPersonMode();
 		(ActorInternal as TsBaseVehicle)?.CharRenderingComponent?.SetMaterialPropertyFloatV2(RenderConfig.TexMipOffset, 0f, (EKuroCharBodySpecifiedType)0, (EKuroCharSlotSpecifiedType)0, (EKuroCharMeshPart)17);
-		Log.Instance.Info((ELogModule)308, (ELogAuthor)58, "还原摩托第一人称材质参数", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)311, (ELogAuthor)58, "还原摩托第一人称材质参数", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public override void AddActorWorldOffset(FVectorDouble offset, string context = "unknown", bool sweep = false)

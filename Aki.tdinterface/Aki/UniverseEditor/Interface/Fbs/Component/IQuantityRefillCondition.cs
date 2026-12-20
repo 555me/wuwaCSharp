@@ -60,11 +60,6 @@ public struct IQuantityRefillCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuantityRefillCondition GetRootAsIQuantityRefillCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIQuantityRefillCondition(_bb, default);
@@ -86,74 +81,5 @@ public struct IQuantityRefillCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuantityRefillCondition> CreateIQuantityRefillCondition(FlatBufferBuilder builder, ESpawnMonsterCompleteCondition Type = ESpawnMonsterCompleteCondition.AllKill, int Quantity = 0, float DelayRefill = 0f, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddDelayRefill(builder, DelayRefill);
-		AddQuantity(builder, Quantity);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIQuantityRefillCondition(builder);
-	}
-
-	public static void StartIQuantityRefillCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpawnMonsterCompleteCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddQuantity(FlatBufferBuilder builder, int quantity)
-	{
-		builder.AddInt(1, quantity, 0);
-	}
-
-	public static void AddDelayRefill(FlatBufferBuilder builder, float delayRefill)
-	{
-		builder.AddFloat(2, delayRefill, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IQuantityRefillCondition> EndIQuantityRefillCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuantityRefillCondition>(builder.EndTable());
-	}
-
-	public IQuantityRefillConditionT UnPack()
-	{
-		IQuantityRefillConditionT quantityRefillConditionT = new IQuantityRefillConditionT();
-		UnPackTo(quantityRefillConditionT);
-		return quantityRefillConditionT;
-	}
-
-	public void UnPackTo(IQuantityRefillConditionT _o)
-	{
-		_o.Type = Type;
-		_o.Quantity = Quantity;
-		_o.DelayRefill = DelayRefill;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IQuantityRefillCondition> Pack(FlatBufferBuilder builder, IQuantityRefillConditionT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuantityRefillCondition(builder, _o.Type, _o.Quantity, _o.DelayRefill, _o.NullMask);
 	}
 }

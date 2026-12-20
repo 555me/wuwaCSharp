@@ -216,7 +216,7 @@ public class WeeklyRogueController : ActivityControllerBase
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("unloads", _003C_003E8__1.unloads);
 								buffer[1] = ("newLoads", _003C_003E8__1.newLoads);
-								instance.Error((ELogModule)262, (ELogAuthor)35, "周常肉鸽子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)265, (ELogAuthor)35, "周常肉鸽子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
 							}
 							else
 							{
@@ -371,7 +371,7 @@ public class WeeklyRogueController : ActivityControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("unloads", unloads);
 				buffer[1] = ("newLoads", newLoads);
-				instance.Error((ELogModule)262, (ELogAuthor)35, "周常肉鸽子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)265, (ELogAuthor)35, "周常肉鸽子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -415,7 +415,7 @@ public class WeeklyRogueController : ActivityControllerBase
 				{
 					RogueWeeklyGotoNextRoomRequest val = RogueWeeklyGotoNextRoomRequest.Create();
 					val.Confirm = confirmEnter;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24488, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16498, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -435,7 +435,7 @@ public class WeeklyRogueController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24488);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16498);
 					}
 					else if (WeeklyRogueModel.Instance.CheckIsInWeeklyRogue())
 					{
@@ -515,7 +515,7 @@ public class WeeklyRogueController : ActivityControllerBase
 				RogueWeeklyOption optionByBindId = WeeklyRogueModel.Instance.GetOptionByBindId(boardId);
 				if (optionByBindId == null)
 				{
-					Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "获取选项数据失败", new ReadOnlySpan<(string, object)>(("boardId", (object)boardId)));
+					Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "获取选项数据失败", new ReadOnlySpan<(string, object)>(("boardId", (object)boardId)));
 					result = false;
 				}
 				else
@@ -533,7 +533,7 @@ public class WeeklyRogueController : ActivityControllerBase
 						}
 						goto IL_0133;
 					}
-					Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "获取视图名失败", new ReadOnlySpan<(string, object)>(("boardId", (object)boardId)));
+					Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "获取视图名失败", new ReadOnlySpan<(string, object)>(("boardId", (object)boardId)));
 					result = false;
 				}
 				goto end_IL_000e;
@@ -621,7 +621,7 @@ public class WeeklyRogueController : ActivityControllerBase
 						goto IL_0125;
 					}
 					RogueWeeklyArtifactInfoRequest val2 = RogueWeeklyArtifactInfoRequest.Create();
-					val3 = Net.Instance.CallAsync((ERequestMessageId)27043, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)17371, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -651,7 +651,7 @@ public class WeeklyRogueController : ActivityControllerBase
 						}
 						goto IL_0125;
 					}
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 27043);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 17371);
 				}
 				goto end_IL_0007;
 				IL_0125:
@@ -720,7 +720,7 @@ public class WeeklyRogueController : ActivityControllerBase
 				{
 					RogueWeeklyLastInfoRequest val = RogueWeeklyLastInfoRequest.Create();
 					val.ActivityId = WeeklyRogueModel.Instance.ActivityData.Id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27120, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26357, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -740,7 +740,7 @@ public class WeeklyRogueController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27120);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26357);
 					}
 					else
 					{
@@ -812,7 +812,7 @@ public class WeeklyRogueController : ActivityControllerBase
 					RogueWeeklyArtifactSelectRequest val = RogueWeeklyArtifactSelectRequest.Create();
 					val.CycleId = WeeklyRogueModel.Instance.CycleId;
 					val.Index = WeeklyRogueModel.Instance.SelectEntry.Index;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22776, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16297, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -834,7 +834,7 @@ public class WeeklyRogueController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22776);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16297);
 					result = false;
 				}
 				else
@@ -952,26 +952,26 @@ public class WeeklyRogueController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18827, (Action<IMessage, CallbackStatus>)OnRogueWeeklyRoomInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)19127, (Action<IMessage, CallbackStatus>)OnRogueWeeklyResultNotify);
-		Net.Instance.Register((ENotifyMessageId)21204, (Action<IMessage, CallbackStatus>)OnRogueWeeklySubLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)15788, (Action<IMessage, CallbackStatus>)OnRogueWeeklyInstInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)22410, (Action<IMessage, CallbackStatus>)OnRogueWeeklyBlackFlowerNotify);
-		Net.Instance.Register((ENotifyMessageId)25282, (Action<IMessage, CallbackStatus>)OnRogueWeeklyCurrencyNotify);
-		Net.Instance.Register((ENotifyMessageId)15390, (Action<IMessage, CallbackStatus>)OnRogueWeeklyCurrencyUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)25625, (Action<IMessage, CallbackStatus>)OnRogueWeeklyInteractionResultNotify);
+		Net.Instance.Register((ENotifyMessageId)29091, (Action<IMessage, CallbackStatus>)OnRogueWeeklyRoomInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)21276, (Action<IMessage, CallbackStatus>)OnRogueWeeklyResultNotify);
+		Net.Instance.Register((ENotifyMessageId)24303, (Action<IMessage, CallbackStatus>)OnRogueWeeklySubLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)18542, (Action<IMessage, CallbackStatus>)OnRogueWeeklyInstInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)26642, (Action<IMessage, CallbackStatus>)OnRogueWeeklyBlackFlowerNotify);
+		Net.Instance.Register((ENotifyMessageId)21446, (Action<IMessage, CallbackStatus>)OnRogueWeeklyCurrencyNotify);
+		Net.Instance.Register((ENotifyMessageId)28859, (Action<IMessage, CallbackStatus>)OnRogueWeeklyCurrencyUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23792, (Action<IMessage, CallbackStatus>)OnRogueWeeklyInteractionResultNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18827);
-		Net.Instance.UnRegister((ENotifyMessageId)19127);
-		Net.Instance.UnRegister((ENotifyMessageId)21204);
-		Net.Instance.UnRegister((ENotifyMessageId)15788);
-		Net.Instance.UnRegister((ENotifyMessageId)22410);
-		Net.Instance.UnRegister((ENotifyMessageId)25282);
-		Net.Instance.UnRegister((ENotifyMessageId)15390);
-		Net.Instance.UnRegister((ENotifyMessageId)25625);
+		Net.Instance.UnRegister((ENotifyMessageId)29091);
+		Net.Instance.UnRegister((ENotifyMessageId)21276);
+		Net.Instance.UnRegister((ENotifyMessageId)24303);
+		Net.Instance.UnRegister((ENotifyMessageId)18542);
+		Net.Instance.UnRegister((ENotifyMessageId)26642);
+		Net.Instance.UnRegister((ENotifyMessageId)21446);
+		Net.Instance.UnRegister((ENotifyMessageId)28859);
+		Net.Instance.UnRegister((ENotifyMessageId)23792);
 	}
 
 	private void OnRogueWeeklyRoomInfoNotify(IMessage? msg, CallbackStatus? status)
@@ -1188,7 +1188,7 @@ public class WeeklyRogueController : ActivityControllerBase
 		RogueWeeklyOptionSelectRequest val = RogueWeeklyOptionSelectRequest.Create();
 		val.BindId = WeeklyRogueModel.Instance.CurrentBindId;
 		val.Index = WeeklyRogueModel.Instance.SelectEntry.Index;
-		Net.Instance.Call((ERequestMessageId)19544, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)24924, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1201,7 +1201,7 @@ public class WeeklyRogueController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19544, (IReadOnlyList<string>?)val2.ErrorParams);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24924, (IReadOnlyList<string>?)val2.ErrorParams);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -1228,7 +1228,7 @@ public class WeeklyRogueController : ActivityControllerBase
 	public void InstanceSettleRequest(Action<bool>? callback = null)
 	{
 		RogueWeeklyResultRequest val = RogueWeeklyResultRequest.Create();
-		Net.Instance.Call((ERequestMessageId)28144, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)22164, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1241,7 +1241,7 @@ public class WeeklyRogueController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28144);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22164);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -1276,7 +1276,7 @@ public class WeeklyRogueController : ActivityControllerBase
 		val.IsDouble = isDouble;
 		val.Ret = isReceive;
 		val.SilentAreaId = areaId;
-		Net.Instance.Call((ERequestMessageId)21004, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)19950, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1285,7 +1285,7 @@ public class WeeklyRogueController : ActivityControllerBase
 			RogueWeeklyBlackFlowerResponse val2 = (RogueWeeklyBlackFlowerResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21004);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19950);
 			}
 			else if (isReceive)
 			{
@@ -1300,7 +1300,7 @@ public class WeeklyRogueController : ActivityControllerBase
 		RogueWeeklyStartRequest val = RogueWeeklyStartRequest.Create();
 		val.CycleId = WeeklyRogueModel.Instance.CycleId;
 		val.Roles.AddRange((IEnumerable<int>)roleList);
-		Net.Instance.Call((ERequestMessageId)28012, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)24983, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1309,7 +1309,7 @@ public class WeeklyRogueController : ActivityControllerBase
 			RogueWeeklyStartResponse val2 = (RogueWeeklyStartResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28012);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24983);
 			}
 		}), 0);
 	}
@@ -1345,7 +1345,7 @@ public class WeeklyRogueController : ActivityControllerBase
 			return;
 		}
 		val.ConfigId.AddRange((IEnumerable<int>)configIds);
-		Net.Instance.Call((ERequestMessageId)16599, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)21766, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1354,7 +1354,7 @@ public class WeeklyRogueController : ActivityControllerBase
 			MulRogueWeeklyRewardResponse val2 = (MulRogueWeeklyRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16599);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21766);
 			}
 			else
 			{
@@ -1413,7 +1413,7 @@ public class WeeklyRogueController : ActivityControllerBase
 				{
 					return EUiViewName.WeeklyRogueSelectToken;
 				}
-				Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "未知选项类型", new ReadOnlySpan<(string, object)>(("optionType", (object)optionType)));
+				Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "未知选项类型", new ReadOnlySpan<(string, object)>(("optionType", (object)optionType)));
 				return null;
 			}
 			return EUiViewName.WeeklyRogueShop;
@@ -1450,7 +1450,7 @@ public class WeeklyRogueController : ActivityControllerBase
 		{
 			return false;
 		}
-		CombatNet.Instance.Send((EPushMessageId)28450, (Entity)(object)worldEntity, (IMessage)(object)NewLinkBurstPush.Create());
+		CombatNet.Instance.Send((EPushMessageId)28706, (Entity)(object)worldEntity, (IMessage)(object)NewLinkBurstPush.Create());
 		return true;
 	}
 

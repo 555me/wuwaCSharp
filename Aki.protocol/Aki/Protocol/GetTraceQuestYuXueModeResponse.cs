@@ -11,11 +11,11 @@ public sealed class GetTraceQuestYuXueModeResponse : IMessage<GetTraceQuestYuXue
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int InYuXueModeFieldNumber = 11;
+	public const int InYuXueModeFieldNumber = 5;
 
 	private bool inYuXueMode_;
 
@@ -151,15 +151,15 @@ public sealed class GetTraceQuestYuXueModeResponse : IMessage<GetTraceQuestYuXue
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (InYuXueMode)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(InYuXueMode);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GetTraceQuestYuXueModeResponse : IMessage<GetTraceQuestYuXue
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 88u:
+			case 40u:
 				InYuXueMode = input.ReadBool();
+				break;
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -21,11 +21,6 @@ public struct IMontageConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMontageConfig GetRootAsIMontageConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMontageConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IMontageConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMontageConfig> CreateIMontageConfig(FlatBufferBuilder builder, EMontageConfigType Type = EMontageConfigType.Asset)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMontageConfig(builder);
-	}
-
-	public static void StartIMontageConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMontageConfigType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMontageConfig> EndIMontageConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMontageConfig>(builder.EndTable());
-	}
-
-	public IMontageConfigT UnPack()
-	{
-		IMontageConfigT montageConfigT = new IMontageConfigT();
-		UnPackTo(montageConfigT);
-		return montageConfigT;
-	}
-
-	public void UnPackTo(IMontageConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMontageConfig> Pack(FlatBufferBuilder builder, IMontageConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMontageConfig(builder, _o.Type);
 	}
 }

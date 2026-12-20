@@ -13,13 +13,13 @@ public sealed class EntityBlackboardNotify : IMessage<EntityBlackboardNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int ParamsFieldNumber = 3;
+	public const int ParamsFieldNumber = 2;
 
-	private static readonly FieldCodec<BlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<BlackboardParam>(26u, BlackboardParam.Parser);
+	private static readonly FieldCodec<BlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<BlackboardParam>(18u, BlackboardParam.Parser);
 
 	private readonly RepeatedField<BlackboardParam> params_ = new RepeatedField<BlackboardParam>();
 
@@ -145,7 +145,7 @@ public sealed class EntityBlackboardNotify : IMessage<EntityBlackboardNotify>, I
 		params_.WriteTo(ref output, _repeated_params_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class EntityBlackboardNotify : IMessage<EntityBlackboardNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 18u:
 				params_.AddEntriesFrom(ref input, _repeated_params_codec);
 				break;
-			case 104u:
+			case 24u:
 				EntityId = input.ReadInt64();
 				break;
 			}

@@ -63,7 +63,7 @@ public class PreStreamScheduler
 			buffer[0] = ("indices", num);
 			buffer[1] = ("frames", preStreamFrames.Num());
 			buffer[2] = ("locations", preStreamLocations.Num());
-			instance.Error((ELogModule)112, (ELogAuthor)75, "[预流送]烘焙数组长度不一致, 需要重刷DA", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)75, "[预流送]烘焙数组长度不一致, 需要重刷DA", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		for (int i = 0; i < num; i++)

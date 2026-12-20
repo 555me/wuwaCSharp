@@ -11,7 +11,7 @@ public sealed class MotorFightKillResponse : IMessage<MotorFightKillResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 6;
+	public const int ErrCodeFieldNumber = 12;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class MotorFightKillResponse : IMessage<MotorFightKillResponse>, I
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorFightKillResponse : IMessage<MotorFightKillResponse>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

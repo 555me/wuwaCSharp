@@ -99,11 +99,6 @@ public struct IWeaponDamage : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWeaponDamage GetRootAsIWeaponDamage(ByteBuffer _bb)
 	{
 		return GetRootAsIWeaponDamage(_bb, default);
@@ -125,95 +120,5 @@ public struct IWeaponDamage : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWeaponDamage> CreateIWeaponDamage(FlatBufferBuilder builder, int DefaultValue = 0, int GreatSword = 0, int Dagger = 0, int Pistol = 0, int Pugilism = 0, int Ring = 0, byte NullMask = 0)
-	{
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(7);
-		AddRing(builder, Ring);
-		AddPugilism(builder, Pugilism);
-		AddPistol(builder, Pistol);
-		AddDagger(builder, Dagger);
-		AddGreatSword(builder, GreatSword);
-		AddDefaultValue(builder, DefaultValue);
-		AddNullMask(builder, NullMask);
-		return EndIWeaponDamage(builder);
-	}
-
-	public static void StartIWeaponDamage(FlatBufferBuilder builder)
-	{
-		builder.StartTable(7);
-	}
-
-	public static void AddDefaultValue(FlatBufferBuilder builder, int defaultValue)
-	{
-		builder.AddInt(0, defaultValue, 0);
-	}
-
-	public static void AddGreatSword(FlatBufferBuilder builder, int greatSword)
-	{
-		builder.AddInt(1, greatSword, 0);
-	}
-
-	public static void AddDagger(FlatBufferBuilder builder, int dagger)
-	{
-		builder.AddInt(2, dagger, 0);
-	}
-
-	public static void AddPistol(FlatBufferBuilder builder, int pistol)
-	{
-		builder.AddInt(3, pistol, 0);
-	}
-
-	public static void AddPugilism(FlatBufferBuilder builder, int pugilism)
-	{
-		builder.AddInt(4, pugilism, 0);
-	}
-
-	public static void AddRing(FlatBufferBuilder builder, int ring)
-	{
-		builder.AddInt(5, ring, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(6, nullMask, (byte)0);
-	}
-
-	public static Offset<IWeaponDamage> EndIWeaponDamage(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWeaponDamage>(builder.EndTable());
-	}
-
-	public IWeaponDamageT UnPack()
-	{
-		IWeaponDamageT weaponDamageT = new IWeaponDamageT();
-		UnPackTo(weaponDamageT);
-		return weaponDamageT;
-	}
-
-	public void UnPackTo(IWeaponDamageT _o)
-	{
-		_o.DefaultValue = DefaultValue;
-		_o.GreatSword = GreatSword;
-		_o.Dagger = Dagger;
-		_o.Pistol = Pistol;
-		_o.Pugilism = Pugilism;
-		_o.Ring = Ring;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IWeaponDamage> Pack(FlatBufferBuilder builder, IWeaponDamageT _o)
-	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWeaponDamage(builder, _o.DefaultValue, _o.GreatSword, _o.Dagger, _o.Pistol, _o.Pugilism, _o.Ring, _o.NullMask);
 	}
 }

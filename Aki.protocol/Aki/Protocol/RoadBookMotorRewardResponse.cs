@@ -17,9 +17,9 @@ public sealed class RoadBookMotorRewardResponse : IMessage<RoadBookMotorRewardRe
 
 	private ErrorCode errorCode_;
 
-	public const int TaskIdsFieldNumber = 9;
+	public const int TaskIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class RoadBookMotorRewardResponse : IMessage<RoadBookMotorRewardRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
-		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class RoadBookMotorRewardResponse : IMessage<RoadBookMotorRewardRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+			case 10u:
+				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
+				break;
 			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 72u:
-			case 74u:
-				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
 			}
 		}

@@ -81,7 +81,7 @@ public class PlayerInputHandle
 
 	private void OnMobileGamepadDisconnect()
 	{
-		Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "手柄断开,清理输入缓存", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "手柄断开,清理输入缓存", default(ReadOnlySpan<(string, object)>));
 		foreach (KeyValuePair<string, float> item in AlwaysTickAxisValueMap)
 		{
 			InputDistributeController.Instance.InputAxis(item.Key, 0f);

@@ -42,6 +42,10 @@ public class SetPlotMode : ActionParams
 
 	private bool _AudioConfigInited;
 
+	private IPlotRenderConfig? _RenderConfigCache;
+
+	private bool _RenderConfigInited;
+
 	public virtual string Mode => Instance.Mode;
 
 	public virtual bool? IsSwitchMainRole
@@ -311,6 +315,20 @@ public class SetPlotMode : ActionParams
 			_AudioConfigInited = true;
 			_AudioConfigCache = IPlotAudioConfig.Create(Instance.AudioConfig);
 			return _AudioConfigCache;
+		}
+	}
+
+	public virtual IPlotRenderConfig? RenderConfig
+	{
+		get
+		{
+			if (_RenderConfigInited)
+			{
+				return _RenderConfigCache;
+			}
+			_RenderConfigInited = true;
+			_RenderConfigCache = IPlotRenderConfig.Create(Instance.RenderConfig);
+			return _RenderConfigCache;
 		}
 	}
 

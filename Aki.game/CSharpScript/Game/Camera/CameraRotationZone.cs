@@ -30,6 +30,8 @@ public class CameraRotationZone
 
 	private readonly int[] VehicleStandbyZone = new int[1] { GameplayTagDefine.EGameplayTagId["载具.摩托.功能开关.镜头保持"] };
 
+	private readonly int[] CharacterStandbyZone = new int[1] { GameplayTagDefine.EGameplayTagId["角色.Common.功能开关.镜头保持"] };
+
 	private float MotorStandByLargePitchAngle = 85f;
 
 	private float MotorStandByLargePitchTime = 2f;
@@ -45,6 +47,12 @@ public class CameraRotationZone
 	private CharacterGlideComponent? CharacterGlideComponent;
 
 	private CharacterAnimationComponent? CharacterAnimationComponent;
+
+	private BaseTagComponent? CharacterTagComponent;
+
+	private bool IsMecha;
+
+	private CharacterJetFlightComponent? CharacterJetFlightComponent;
 
 	private CharacterFlowerFlyingComponent? CharacterFlowerFlyingComponent;
 
@@ -106,6 +114,27 @@ public class CameraRotationZone
 
 	public string DebugYawZoneState => CameraYawZoneState.ToString();
 
+	private bool UseMechaAirPassageRotation
+	{
+		get
+		{
+			if (IsMecha)
+			{
+				EntityHandle? characterEntityHandle = CharacterEntityHandle;
+				if (characterEntityHandle != null && characterEntityHandle.Valid)
+				{
+					FightCameraLogicComponent camera = Camera;
+					if (camera != null && camera.CameraZoneMode == EFightCameraZoneMode.Character)
+					{
+						return camera.IsInMechaAirPassage;
+					}
+					return false;
+				}
+			}
+			return false;
+		}
+	}
+
 	public void Init(FightCameraLogicComponent camera)
 	{
 		Camera = camera;
@@ -123,6 +152,9 @@ public class CameraRotationZone
 			CharacterActorComponent = ((Entity)CharacterEntityHandle.Entity).GetComponent<CharacterActorComponent>();
 			CharacterGlideComponent = ((Entity)CharacterEntityHandle.Entity).GetComponent<CharacterGlideComponent>();
 			CharacterAnimationComponent = ((Entity)CharacterEntityHandle.Entity).GetComponent<CharacterAnimationComponent>();
+			CharacterTagComponent = ((Entity)CharacterEntityHandle.Entity).GetComponent<BaseTagComponent>();
+			IsMecha = ((Entity)CharacterEntityHandle.Entity).GetComponent<CreatureDataComponent>()?.IsMecha() ?? false;
+			CharacterJetFlightComponent = ((Entity)CharacterEntityHandle.Entity).GetComponent<CharacterJetFlightComponent>();
 			CharacterFlowerFlyingComponent = ((Entity)CharacterEntityHandle.Entity).GetComponent<CharacterFlowerFlyingComponent>();
 		}
 	}
@@ -147,7 +179,7 @@ public class CameraRotationZone
 	{
 		if (Camera.CameraZoneMode != EFightCameraZoneMode.None && BlockSet.Count <= 0)
 		{
-			Camera.GetCameraTargetInput(InputVector);
+			Camera.TryGetCameraZoneInput(InputVector);
 			if (IsHasPitchMovement())
 			{
 				PitchInputTime += deltaTime;
@@ -263,7 +295,7 @@ public class CameraRotationZone
 
 	private void UpdateZonePitchState(float deltaPitch, float cameraPitch)
 	{
-		if (deltaPitch >= PitchSoftZoneMin && deltaPitch <= PitchSoftZoneMax)
+		if (deltaPitch >= PitchSoftZoneMin && deltaPitch <= PitchSoftZoneMax && !UseMechaAirPassageRotation)
 		{
 			CameraPitchZoneState = ECameraZoneState.InSoftZone;
 		}
@@ -302,7 +334,7 @@ public class CameraRotationZone
 		{
 			num2 = GetTargetPitchTransitionToForward(cameraPitch, actorPitch, targetDeltaPitch, deltaPitch);
 			float num3 = MathUtils.Instance.WrapAngle(actorPitch - num2);
-			if (num3 >= PitchSoftZoneMin && num3 <= PitchSoftZoneMax)
+			if (num3 >= PitchSoftZoneMin && num3 <= PitchSoftZoneMax && !UseMechaAirPassageRotation)
 			{
 				CameraPitchZoneState = ECameraZoneState.InSoftZone;
 			}
@@ -347,7 +379,7 @@ public class CameraRotationZone
 		float yaw = Camera.PlayerRotatorInGravity.Yaw;
 		float yawInGravity = CameraUtility.GetYawInGravity(Camera.DesiredCamera.ArmRotation);
 		float num = MathUtils.Instance.WrapAngle(yaw - yawInGravity);
-		if (num >= YawSoftZoneMin && num <= YawSoftZoneMax)
+		if (num >= YawSoftZoneMin && num <= YawSoftZoneMax && !UseMechaAirPassageRotation)
 		{
 			CameraYawZoneState = ECameraZoneState.InSoftZone;
 		}
@@ -368,7 +400,11 @@ public class CameraRotationZone
 		}
 		else if (IsYawTransitionToForwardEnable())
 		{
-			if (CameraYawZoneState == ECameraZoneState.InSoftZone)
+			if (UseMechaAirPassageRotation)
+			{
+				CameraYawZoneState = ECameraZoneState.TransitionToForward;
+			}
+			else if (CameraYawZoneState == ECameraZoneState.InSoftZone)
 			{
 				CameraYawZoneState = ECameraZoneState.TransitionToForwardWithSoftZone;
 			}
@@ -409,7 +445,7 @@ public class CameraRotationZone
 		{
 			num2 = GetTargetYawTransitionToForward(yawInGravity, yaw, targetDeltaYaw, num);
 			float num5 = MathUtils.Instance.WrapAngle(yaw - num2);
-			if (num5 >= YawSoftZoneMin && num5 <= YawSoftZoneMax)
+			if (num5 >= YawSoftZoneMin && num5 <= YawSoftZoneMax && !UseMechaAirPassageRotation)
 			{
 				CameraYawZoneState = ECameraZoneState.InSoftZone;
 			}
@@ -422,7 +458,7 @@ public class CameraRotationZone
 
 	private float GetTargetYawInSoftZone(float cameraYaw, float targetDeltaYaw)
 	{
-		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor && IsEnableSoftYawAddAngle() && !MathUtils.Instance.IsNearlyZero(InputVector.Y, (double?)0.0001))
+		if ((Camera.CameraZoneMode == EFightCameraZoneMode.Motor || Camera.CameraZoneMode == EFightCameraZoneMode.Character) && IsEnableSoftYawAddAngle() && !MathUtils.Instance.IsNearlyZero(InputVector.Y, (double?)0.0001))
 		{
 			if (IsSoftYawAddAngle())
 			{
@@ -600,6 +636,15 @@ public class CameraRotationZone
 			}
 			return true;
 		}
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			bool flag2 = YawInputTime > 0f && YawRollbackTime > 0f && !IsYawRollback();
+			if (UseMechaAirPassageRotation)
+			{
+				flag2 = YawRollbackTime > 0f && !IsYawRollback();
+			}
+			return (flag || !IsStandByLargePitchAngle() || CharacterTagComponent.HasAnyTag((IEnumerable<int>)CharacterStandbyZone)) | flag2;
+		}
 		return flag;
 	}
 
@@ -609,6 +654,11 @@ public class CameraRotationZone
 		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar)
 		{
 			flag |= CharacterInputComponent.IsInCameraDrivenAutoFlightMode();
+		}
+		if (IsMecha)
+		{
+			CharacterJetFlightComponent characterJetFlightComponent = CharacterJetFlightComponent;
+			flag |= characterJetFlightComponent != null && ((EntityComponent)characterJetFlightComponent).Active && characterJetFlightComponent.IsOwnMode() && characterJetFlightComponent.IsInFocusMode();
 		}
 		return flag;
 	}
@@ -652,6 +702,18 @@ public class CameraRotationZone
 			}
 			return true;
 		}
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			if (!flag && IsStandByLargePitchAngle() && !CharacterTagComponent.HasAnyTag((IEnumerable<int>)CharacterStandbyZone))
+			{
+				if (PitchRollbackTime > 0f)
+				{
+					return !IsPitchRollback();
+				}
+				return false;
+			}
+			return true;
+		}
 		return flag;
 	}
 
@@ -669,6 +731,14 @@ public class CameraRotationZone
 		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
 		{
 			if (IsYawInputEnable())
+			{
+				return IsYawRollback();
+			}
+			return false;
+		}
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			if (!UseMechaAirPassageRotation && IsYawInputEnable())
 			{
 				return IsYawRollback();
 			}
@@ -695,12 +765,20 @@ public class CameraRotationZone
 			}
 			return false;
 		}
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			if (!UseMechaAirPassageRotation && IsPitchInputEnable())
+			{
+				return IsPitchRollback();
+			}
+			return false;
+		}
 		return false;
 	}
 
 	private bool IsEnableSoftYawAddAngle()
 	{
-		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor || Camera.CameraZoneMode == EFightCameraZoneMode.Character)
 		{
 			return true;
 		}
@@ -713,7 +791,7 @@ public class CameraRotationZone
 		{
 			return InputVector.Y < 0.0;
 		}
-		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor || Camera.CameraZoneMode == EFightCameraZoneMode.Character)
 		{
 			return InputVector.Y > 0.0;
 		}
@@ -722,7 +800,7 @@ public class CameraRotationZone
 
 	private bool IsDeadZoneTransitionToSoftZoneEnable()
 	{
-		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor || Camera.CameraZoneMode == EFightCameraZoneMode.Character)
 		{
 			return true;
 		}
@@ -731,7 +809,7 @@ public class CameraRotationZone
 
 	private bool IsDeadYawTransitionToSoftYawAddAngle(float deltaYaw)
 	{
-		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor || Camera.CameraZoneMode == EFightCameraZoneMode.Character)
 		{
 			if (InputVector.Y > 0.0)
 			{
@@ -744,7 +822,7 @@ public class CameraRotationZone
 
 	private bool IsDeadYawTransitionToSoftYawMinusAngle(float deltaYaw)
 	{
-		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Soar || Camera.CameraZoneMode == EFightCameraZoneMode.Motor || Camera.CameraZoneMode == EFightCameraZoneMode.Character)
 		{
 			if (InputVector.Y < 0.0)
 			{
@@ -763,6 +841,22 @@ public class CameraRotationZone
 		}
 		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
 		{
+			if (!IsYawRollback())
+			{
+				if (CameraYawZoneState == ECameraZoneState.InSoftZone)
+				{
+					return !MathUtils.Instance.IsNearlyZero(InputVector.Y, (double?)0.0001);
+				}
+				return false;
+			}
+			return true;
+		}
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			if (UseMechaAirPassageRotation)
+			{
+				return IsYawRollback();
+			}
 			if (!IsYawRollback())
 			{
 				if (CameraYawZoneState == ECameraZoneState.InSoftZone)
@@ -794,7 +888,23 @@ public class CameraRotationZone
 		{
 			if (!IsPitchRollback())
 			{
-				if (CameraYawZoneState == ECameraZoneState.InSoftZone)
+				if (CameraPitchZoneState == ECameraZoneState.InSoftZone)
+				{
+					return !MathUtils.Instance.IsNearlyZero(InputVector.X, (double?)0.0001);
+				}
+				return false;
+			}
+			return true;
+		}
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			if (UseMechaAirPassageRotation)
+			{
+				return IsPitchRollback();
+			}
+			if (!IsPitchRollback())
+			{
+				if (CameraPitchZoneState == ECameraZoneState.InSoftZone)
 				{
 					return !MathUtils.Instance.IsNearlyZero(InputVector.X, (double?)0.0001);
 				}
@@ -815,7 +925,7 @@ public class CameraRotationZone
 
 	private bool IsStandByPitchFreeLook()
 	{
-		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor || Camera.CameraZoneMode == EFightCameraZoneMode.Character)
 		{
 			return false;
 		}
@@ -824,7 +934,7 @@ public class CameraRotationZone
 
 	private bool IsStandByYawFreeLook()
 	{
-		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor)
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor || Camera.CameraZoneMode == EFightCameraZoneMode.Character)
 		{
 			return false;
 		}
@@ -858,13 +968,21 @@ public class CameraRotationZone
 			return CheckFlowerValid();
 		}
 		CharacterGlideComponent? characterGlideComponent = CharacterGlideComponent;
-		if (characterGlideComponent == null || !((EntityComponent)characterGlideComponent).Valid)
+		if ((characterGlideComponent == null || !((EntityComponent)characterGlideComponent).Valid) && !IsMecha)
 		{
 			return false;
 		}
 		if (Camera.CameraZoneMode == EFightCameraZoneMode.Motor && !IsVehicleValid())
 		{
 			return false;
+		}
+		if (IsMecha)
+		{
+			CharacterJetFlightComponent? characterJetFlightComponent = CharacterJetFlightComponent;
+			if (characterJetFlightComponent == null || !((EntityComponent)characterJetFlightComponent).Valid)
+			{
+				return false;
+			}
 		}
 		return true;
 	}
@@ -918,6 +1036,10 @@ public class CameraRotationZone
 		{
 			return IsHasFlowerPitchMovement();
 		}
+		if (IsMecha)
+		{
+			return !InputVector.IsNearlyZero(9.999999747378752E-05);
+		}
 		CharacterGlideComponent? characterGlideComponent = CharacterGlideComponent;
 		if (characterGlideComponent != null && ((EntityComponent)characterGlideComponent).Valid)
 		{
@@ -940,6 +1062,15 @@ public class CameraRotationZone
 		{
 			return IsHasFlowerPitchUpMovement();
 		}
+		if (IsMecha)
+		{
+			CharacterJetFlightComponent? characterJetFlightComponent = CharacterJetFlightComponent;
+			if (characterJetFlightComponent != null && ((EntityComponent)characterJetFlightComponent).Active && !MathUtils.Instance.IsNearlyZero((double)CharacterJetFlightComponent.CurrentPitch, (double?)null))
+			{
+				return CharacterJetFlightComponent.CurrentPitch > 0f;
+			}
+			return false;
+		}
 		CharacterGlideComponent? characterGlideComponent = CharacterGlideComponent;
 		if (characterGlideComponent == null || !((EntityComponent)characterGlideComponent).Valid)
 		{
@@ -953,6 +1084,15 @@ public class CameraRotationZone
 		if (Camera.CameraZoneMode == EFightCameraZoneMode.Flower)
 		{
 			return IsHasFlowerPitchHorizontalMovement();
+		}
+		if (IsMecha)
+		{
+			CharacterJetFlightComponent? characterJetFlightComponent = CharacterJetFlightComponent;
+			if (characterJetFlightComponent != null && ((EntityComponent)characterJetFlightComponent).Active)
+			{
+				return MathUtils.Instance.IsNearlyZero((double)CharacterJetFlightComponent.CurrentPitch, (double?)null);
+			}
+			return false;
 		}
 		CharacterGlideComponent? characterGlideComponent = CharacterGlideComponent;
 		if (characterGlideComponent != null && ((EntityComponent)characterGlideComponent).Valid)
@@ -975,6 +1115,20 @@ public class CameraRotationZone
 				return !MathUtils.Instance.IsNearlyZero(InputVector.Y, (double?)0.0001);
 			}
 			return false;
+		}
+		if (Camera.CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			CharacterActorComponent? characterActorComponent = CharacterActorComponent;
+			if (characterActorComponent != null && ((EntityComponent)characterActorComponent).Valid)
+			{
+				MathUtils instance = MathUtils.Instance;
+				Vector? safeActorVelocityProxy = CharacterActorComponent.SafeActorVelocityProxy;
+				if (!instance.IsNearlyZero((safeActorVelocityProxy != null) ? safeActorVelocityProxy.Size() : 0.0, (double?)5.0))
+				{
+					return !MathUtils.Instance.IsNearlyZero(InputVector.Y, (double?)0.0001);
+				}
+				return false;
+			}
 		}
 		return !MathUtils.Instance.IsNearlyZero(InputVector.Y, (double?)0.0001);
 	}
@@ -1016,6 +1170,8 @@ public class CameraRotationZone
 		CharacterInputComponent = null;
 		CharacterActorComponent = null;
 		CharacterGlideComponent = null;
+		CharacterJetFlightComponent = null;
+		IsMecha = false;
 		CharacterFlowerFlyingComponent = null;
 		InputVector.Reset();
 		YawInputTime = 0f;

@@ -21,11 +21,6 @@ public struct IPatrolPositionRefresh : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPatrolPositionRefresh GetRootAsIPatrolPositionRefresh(ByteBuffer _bb)
 	{
 		return GetRootAsIPatrolPositionRefresh(_bb, default);
@@ -47,53 +42,5 @@ public struct IPatrolPositionRefresh : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPatrolPositionRefresh> CreateIPatrolPositionRefresh(FlatBufferBuilder builder, EPatrolPositionRefreshType Type = EPatrolPositionRefreshType.NearestSplinePointToPlayer)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPatrolPositionRefresh(builder);
-	}
-
-	public static void StartIPatrolPositionRefresh(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPatrolPositionRefreshType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPatrolPositionRefresh> EndIPatrolPositionRefresh(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPatrolPositionRefresh>(builder.EndTable());
-	}
-
-	public IPatrolPositionRefreshT UnPack()
-	{
-		IPatrolPositionRefreshT patrolPositionRefreshT = new IPatrolPositionRefreshT();
-		UnPackTo(patrolPositionRefreshT);
-		return patrolPositionRefreshT;
-	}
-
-	public void UnPackTo(IPatrolPositionRefreshT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPatrolPositionRefresh> Pack(FlatBufferBuilder builder, IPatrolPositionRefreshT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPatrolPositionRefresh(builder, _o.Type);
 	}
 }

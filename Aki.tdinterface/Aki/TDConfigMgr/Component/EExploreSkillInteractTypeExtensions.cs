@@ -23,6 +23,7 @@ public static class EExploreSkillInteractTypeExtensions
 			EExploreSkillInteractType.MonsterSummonInteractPoint => "MonsterSummonInteractPoint", 
 			EExploreSkillInteractType.Eavesdrop => "Eavesdrop", 
 			EExploreSkillInteractType.GraffitiPuzzle => "GraffitiPuzzle", 
+			EExploreSkillInteractType.MechaRailParkour => "MechaRailParkour", 
 			_ => value.ToString(), 
 		};
 	}
@@ -90,6 +91,9 @@ public static class EExploreSkillInteractTypeExtensions
 		case "GraffitiPuzzle":
 			value = EExploreSkillInteractType.GraffitiPuzzle;
 			return true;
+		case "MechaRailParkour":
+			value = EExploreSkillInteractType.MechaRailParkour;
+			return true;
 		default:
 			value = EExploreSkillInteractType.PullGiant;
 			return false;
@@ -98,16 +102,16 @@ public static class EExploreSkillInteractTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[15]
+		return new string[16]
 		{
 			"PullGiant", "StatueInteractPoint", "PullStatue", "RagDollCrushingRock", "RagDollDestroySolidRock", "LonelyDollPollutant", "QuantumDiffusion", "Custom", "MechascoutDrag", "ArrowInteractPoint",
-			"FollowShooterInteractPoint", "FoxJumpInteractPoint", "MonsterSummonInteractPoint", "Eavesdrop", "GraffitiPuzzle"
+			"FollowShooterInteractPoint", "FoxJumpInteractPoint", "MonsterSummonInteractPoint", "Eavesdrop", "GraffitiPuzzle", "MechaRailParkour"
 		};
 	}
 
 	public static EExploreSkillInteractType[] GetValues()
 	{
-		return new EExploreSkillInteractType[15]
+		return new EExploreSkillInteractType[16]
 		{
 			EExploreSkillInteractType.PullGiant,
 			EExploreSkillInteractType.StatueInteractPoint,
@@ -123,16 +127,17 @@ public static class EExploreSkillInteractTypeExtensions
 			EExploreSkillInteractType.FoxJumpInteractPoint,
 			EExploreSkillInteractType.MonsterSummonInteractPoint,
 			EExploreSkillInteractType.Eavesdrop,
-			EExploreSkillInteractType.GraffitiPuzzle
+			EExploreSkillInteractType.GraffitiPuzzle,
+			EExploreSkillInteractType.MechaRailParkour
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[15]
+		return new string[16]
 		{
 			"PullGiant", "StatueInteractPoint", "PullStatue", "RagDollCrushingRock", "RagDollDestroySolidRock", "LonelyDollPollutant", "QuantumDiffusion", "Custom", "MechascoutDrag", "ArrowInteractPoint",
-			"FollowShooterInteractPoint", "FoxJumpInteractPoint", "MonsterSummonInteractPoint", "Eavesdrop", "GraffitiPuzzle"
+			"FollowShooterInteractPoint", "FoxJumpInteractPoint", "MonsterSummonInteractPoint", "Eavesdrop", "GraffitiPuzzle", "MechaRailParkour"
 		};
 	}
 }

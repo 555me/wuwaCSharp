@@ -11,11 +11,11 @@ public sealed class RoleFavorTalkScoreResponse : IMessage<RoleFavorTalkScoreResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 9;
+	public const int ErrCodeFieldNumber = 7;
 
 	private ErrorCode errCode_;
 
-	public const int IsCompleteFieldNumber = 5;
+	public const int IsCompleteFieldNumber = 12;
 
 	private bool isComplete_;
 
@@ -151,15 +151,15 @@ public sealed class RoleFavorTalkScoreResponse : IMessage<RoleFavorTalkScoreResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsComplete)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteBool(IsComplete);
-		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrCode);
+		}
+		if (IsComplete)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteBool(IsComplete);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoleFavorTalkScoreResponse : IMessage<RoleFavorTalkScoreResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				IsComplete = input.ReadBool();
-				break;
-			case 72u:
+			case 56u:
 				ErrCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 96u:
+				IsComplete = input.ReadBool();
 				break;
 			}
 		}

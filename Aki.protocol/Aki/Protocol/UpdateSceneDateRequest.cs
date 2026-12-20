@@ -11,11 +11,11 @@ public sealed class UpdateSceneDateRequest : IMessage<UpdateSceneDateRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddDaysFieldNumber = 4;
+	public const int AddDaysFieldNumber = 5;
 
 	private uint addDays_;
 
-	public const int HourFieldNumber = 3;
+	public const int HourFieldNumber = 8;
 
 	private int hour_;
 
@@ -23,7 +23,7 @@ public sealed class UpdateSceneDateRequest : IMessage<UpdateSceneDateRequest>, I
 
 	private int minute_;
 
-	public const int ReasonFieldNumber = 15;
+	public const int ReasonFieldNumber = 4;
 
 	private SceneDateUpdateReason reason_;
 
@@ -205,25 +205,25 @@ public sealed class UpdateSceneDateRequest : IMessage<UpdateSceneDateRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Hour != 0)
+		if (Reason != SceneDateUpdateReason.TimeFlowAuto)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(Hour);
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)Reason);
 		}
 		if (AddDays != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)40);
 			output.WriteUInt32(AddDays);
+		}
+		if (Hour != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Hour);
 		}
 		if (Minute != 0)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteInt32(Minute);
-		}
-		if (Reason != SceneDateUpdateReason.TimeFlowAuto)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class UpdateSceneDateRequest : IMessage<UpdateSceneDateRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Hour = input.ReadInt32();
-				break;
 			case 32u:
+				Reason = (SceneDateUpdateReason)input.ReadEnum();
+				break;
+			case 40u:
 				AddDays = input.ReadUInt32();
+				break;
+			case 64u:
+				Hour = input.ReadInt32();
 				break;
 			case 72u:
 				Minute = input.ReadInt32();
-				break;
-			case 120u:
-				Reason = (SceneDateUpdateReason)input.ReadEnum();
 				break;
 			}
 		}

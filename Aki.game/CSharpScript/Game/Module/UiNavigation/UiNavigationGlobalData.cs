@@ -45,13 +45,13 @@ public class UiNavigationGlobalData : IStaticVariableResetter
 
 	public static void AddBlockListenerFocusTag(string tag)
 	{
-		Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "添加禁止切换导航对象标签", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+		Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "添加禁止切换导航对象标签", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 		BlockListenerFocusTagList.Add(tag);
 	}
 
 	public static void DeleteBlockListenerFocusTag(string tag)
 	{
-		Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "移除禁止切换导航对象标签", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+		Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "移除禁止切换导航对象标签", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 		BlockListenerFocusTagList.Remove(tag);
 	}
 

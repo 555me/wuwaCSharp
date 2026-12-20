@@ -43,7 +43,7 @@ public class TrackMarkExpressController(Blackboard Blackboard)
 		buffer[0] = ("行为树Id", treeConfigId);
 		buffer[1] = ("节点Id", nodeId);
 		buffer[2] = ("节点类型", (nodeConfig != null) ? new Nullable(nodeConfig.Type) : ((Nullable)null));
-		instance.Warn((ELogModule)154, (ELogAuthor)75, "OverrideChildNodeTrackTarget 仅可配置在逻辑节点上，将被忽略", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)157, (ELogAuthor)75, "OverrideChildNodeTrackTarget 仅可配置在逻辑节点上，将被忽略", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 
@@ -264,11 +264,19 @@ public class TrackMarkExpressController(Blackboard Blackboard)
 			return nodeTrackMarkCreator;
 		}
 		int customIconId = 0;
-		if (blackBoard.GetNode(nodeId) is ChildQuestNodeBase { CustomTrackIconId: not 0 } childQuestNodeBase)
+		int customTrackUiPrefabId = 0;
+		if (blackBoard.GetNode(nodeId) is ChildQuestNodeBase childQuestNodeBase)
 		{
-			customIconId = childQuestNodeBase.CustomTrackIconId;
+			if (childQuestNodeBase.CustomTrackIconId != 0)
+			{
+				customIconId = childQuestNodeBase.CustomTrackIconId;
+			}
+			if (childQuestNodeBase.CustomTrackUiPrefabId != 0)
+			{
+				customTrackUiPrefabId = childQuestNodeBase.CustomTrackUiPrefabId;
+			}
 		}
-		NodeTrackMark nodeTrackMark = new NodeTrackMark(this, blackBoard, blackBoard.TreeIncId, blackBoard.TreeConfigId, nodeId, customIconId, trackTarget);
+		NodeTrackMark nodeTrackMark = new NodeTrackMark(this, blackBoard, blackBoard.TreeIncId, blackBoard.TreeConfigId, nodeId, customIconId, customTrackUiPrefabId, trackTarget);
 		TrackMarks[nodeId] = nodeTrackMark;
 		return nodeTrackMark;
 	}

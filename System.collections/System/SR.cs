@@ -1,5 +1,5 @@
 using System.Resources;
-using FxResources.System.Collections.Concurrent;
+using FxResources.System.Collections.NonGeneric;
 
 namespace System;
 
@@ -9,73 +9,39 @@ internal static class SR
 
 	private static ResourceManager s_resourceManager;
 
-	internal static ResourceManager ResourceManager => s_resourceManager ?? (s_resourceManager = new ResourceManager(typeof(FxResources.System.Collections.Concurrent.SR)));
+	internal static ResourceManager ResourceManager => s_resourceManager ?? (s_resourceManager = new ResourceManager(typeof(FxResources.System.Collections.NonGeneric.SR)));
 
-	internal static string BlockingCollection_Add_ConcurrentCompleteAdd => GetResourceString("BlockingCollection_Add_ConcurrentCompleteAdd");
+	internal static string Argument_AddingDuplicate_OldAndNewKeys => GetResourceString("Argument_AddingDuplicate_OldAndNewKeys");
 
-	internal static string BlockingCollection_Add_Failed => GetResourceString("BlockingCollection_Add_Failed");
+	internal static string Arg_ArrayPlusOffTooSmall => GetResourceString("Arg_ArrayPlusOffTooSmall");
 
-	internal static string BlockingCollection_CantAddAnyWhenCompleted => GetResourceString("BlockingCollection_CantAddAnyWhenCompleted");
+	internal static string Arg_RankMultiDimNotSupported => GetResourceString("Arg_RankMultiDimNotSupported");
 
-	internal static string BlockingCollection_CantTakeAnyWhenAllDone => GetResourceString("BlockingCollection_CantTakeAnyWhenAllDone");
+	internal static string Arg_RemoveArgNotFound => GetResourceString("Arg_RemoveArgNotFound");
 
-	internal static string BlockingCollection_CantTakeWhenDone => GetResourceString("BlockingCollection_CantTakeWhenDone");
+	internal static string Argument_InvalidOffLen => GetResourceString("Argument_InvalidOffLen");
 
-	internal static string BlockingCollection_Completed => GetResourceString("BlockingCollection_Completed");
+	internal static string ArgumentOutOfRange_IndexMustBeLess => GetResourceString("ArgumentOutOfRange_IndexMustBeLess");
 
-	internal static string BlockingCollection_CopyTo_IncorrectType => GetResourceString("BlockingCollection_CopyTo_IncorrectType");
+	internal static string ArgumentOutOfRange_IndexMustBeLessOrEqual => GetResourceString("ArgumentOutOfRange_IndexMustBeLessOrEqual");
 
-	internal static string BlockingCollection_CopyTo_MultiDim => GetResourceString("BlockingCollection_CopyTo_MultiDim");
+	internal static string ArgumentOutOfRange_SmallCapacity => GetResourceString("ArgumentOutOfRange_SmallCapacity");
 
-	internal static string BlockingCollection_CopyTo_NonNegative => GetResourceString("BlockingCollection_CopyTo_NonNegative");
+	internal static string InvalidOperation_EmptyQueue => GetResourceString("InvalidOperation_EmptyQueue");
 
-	internal static string Collection_CopyTo_TooManyElems => GetResourceString("Collection_CopyTo_TooManyElems");
+	internal static string InvalidOperation_EmptyStack => GetResourceString("InvalidOperation_EmptyStack");
 
-	internal static string BlockingCollection_ctor_CountMoreThanCapacity => GetResourceString("BlockingCollection_ctor_CountMoreThanCapacity");
+	internal static string InvalidOperation_EnumEnded => GetResourceString("InvalidOperation_EnumEnded");
 
-	internal static string BlockingCollection_Take_CollectionModified => GetResourceString("BlockingCollection_Take_CollectionModified");
+	internal static string InvalidOperation_EnumFailedVersion => GetResourceString("InvalidOperation_EnumFailedVersion");
 
-	internal static string BlockingCollection_TimeoutInvalid => GetResourceString("BlockingCollection_TimeoutInvalid");
+	internal static string InvalidOperation_EnumNotStarted => GetResourceString("InvalidOperation_EnumNotStarted");
 
-	internal static string BlockingCollection_ValidateCollectionsArray_DispElems => GetResourceString("BlockingCollection_ValidateCollectionsArray_DispElems");
+	internal static string InvalidOperation_EnumOpCantHappen => GetResourceString("InvalidOperation_EnumOpCantHappen");
 
-	internal static string BlockingCollection_ValidateCollectionsArray_LargeSize => GetResourceString("BlockingCollection_ValidateCollectionsArray_LargeSize");
+	internal static string NotSupported_KeyCollectionSet => GetResourceString("NotSupported_KeyCollectionSet");
 
-	internal static string BlockingCollection_ValidateCollectionsArray_NullElems => GetResourceString("BlockingCollection_ValidateCollectionsArray_NullElems");
-
-	internal static string BlockingCollection_ValidateCollectionsArray_ZeroSize => GetResourceString("BlockingCollection_ValidateCollectionsArray_ZeroSize");
-
-	internal static string ConcurrentCollection_SyncRoot_NotSupported => GetResourceString("ConcurrentCollection_SyncRoot_NotSupported");
-
-	internal static string ConcurrentDictionary_ArrayIncorrectType => GetResourceString("ConcurrentDictionary_ArrayIncorrectType");
-
-	internal static string ConcurrentDictionary_SourceContainsDuplicateKeys => GetResourceString("ConcurrentDictionary_SourceContainsDuplicateKeys");
-
-	internal static string ConcurrentDictionary_ConcurrencyLevelMustBePositiveOrNegativeOne => GetResourceString("ConcurrentDictionary_ConcurrencyLevelMustBePositiveOrNegativeOne");
-
-	internal static string ConcurrentDictionary_ArrayNotLargeEnough => GetResourceString("ConcurrentDictionary_ArrayNotLargeEnough");
-
-	internal static string ConcurrentDictionary_KeyAlreadyExisted => GetResourceString("ConcurrentDictionary_KeyAlreadyExisted");
-
-	internal static string ConcurrentDictionary_ItemKeyIsNull => GetResourceString("ConcurrentDictionary_ItemKeyIsNull");
-
-	internal static string ConcurrentDictionary_TypeOfKeyIncorrect => GetResourceString("ConcurrentDictionary_TypeOfKeyIncorrect");
-
-	internal static string ConcurrentDictionary_TypeOfValueIncorrect => GetResourceString("ConcurrentDictionary_TypeOfValueIncorrect");
-
-	internal static string ConcurrentStack_PushPopRange_InvalidCount => GetResourceString("ConcurrentStack_PushPopRange_InvalidCount");
-
-	internal static string Partitioner_DynamicPartitionsNotSupported => GetResourceString("Partitioner_DynamicPartitionsNotSupported");
-
-	internal static string PartitionerStatic_CurrentCalledBeforeMoveNext => GetResourceString("PartitionerStatic_CurrentCalledBeforeMoveNext");
-
-	internal static string ConcurrentBag_Enumerator_EnumerationNotStartedOrAlreadyFinished => GetResourceString("ConcurrentBag_Enumerator_EnumerationNotStartedOrAlreadyFinished");
-
-	internal static string Arg_KeyNotFoundWithKey => GetResourceString("Arg_KeyNotFoundWithKey");
-
-	internal static string Arg_HTCapacityOverflow => GetResourceString("Arg_HTCapacityOverflow");
-
-	internal static string InvalidOperation_IncompatibleComparer => GetResourceString("InvalidOperation_IncompatibleComparer");
+	internal static string NotSupported_SortedListNestedWrite => GetResourceString("NotSupported_SortedListNestedWrite");
 
 	internal static bool UsingResourceKeys()
 	{
@@ -99,27 +65,16 @@ internal static class SR
 		return result;
 	}
 
-	internal static string Format(string resourceFormat, object p1)
+	internal static string Format(string resourceFormat, object p1, object p2)
 	{
 		if (UsingResourceKeys())
 		{
-			_003C_003Ey__InlineArray2<object> buffer = default;
+			_003C_003Ey__InlineArray3<object> buffer = default;
 			buffer[0] = resourceFormat;
 			buffer[1] = p1;
+			buffer[2] = p2;
 			return string.Join(", ", (ReadOnlySpan<object?>)buffer);
 		}
-		return string.Format(resourceFormat, p1);
-	}
-
-	internal static string Format(IFormatProvider provider, string resourceFormat, object p1)
-	{
-		if (UsingResourceKeys())
-		{
-			_003C_003Ey__InlineArray2<object> buffer = default;
-			buffer[0] = resourceFormat;
-			buffer[1] = p1;
-			return string.Join(", ", (ReadOnlySpan<object?>)buffer);
-		}
-		return string.Format(provider, resourceFormat, p1);
+		return string.Format(resourceFormat, p1, p2);
 	}
 }

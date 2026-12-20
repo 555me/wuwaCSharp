@@ -119,7 +119,13 @@ public enum ELogAuthor
 	YY,
 	ZHZ,
 	HMQ,
+	WJW,
+	LYT,
+	WUJW,
 	LJK,
+	ZX,
+	LZF,
+	CZY,
 	TZD,
-	LYT
+	MYH
 }

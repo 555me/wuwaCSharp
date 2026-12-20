@@ -11,11 +11,11 @@ public sealed class CombatValNotify : IMessage<CombatValNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 7;
+	public const int TypeFieldNumber = 14;
 
 	private CombatValType type_;
 
-	public const int ValueFieldNumber = 3;
+	public const int ValueFieldNumber = 4;
 
 	private int value_;
 
@@ -153,12 +153,12 @@ public sealed class CombatValNotify : IMessage<CombatValNotify>, IMessage, IEqua
 	{
 		if (Value != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Value);
 		}
 		if (Type != CombatValType.CvtNone)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)Type);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class CombatValNotify : IMessage<CombatValNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 32u:
 				Value = input.ReadInt32();
 				break;
-			case 56u:
+			case 112u:
 				Type = (CombatValType)input.ReadEnum();
 				break;
 			}

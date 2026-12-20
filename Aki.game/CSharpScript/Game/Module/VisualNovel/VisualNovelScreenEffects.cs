@@ -66,7 +66,7 @@ public sealed class VisualNovelScreenEffects
 				{
 					if (string.IsNullOrEmpty(path))
 					{
-						Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说屏幕表现缺少预制体路径", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说屏幕表现缺少预制体路径", default(ReadOnlySpan<(string, object)>));
 					}
 					else if ((!persistent || !visualNovelScreenEffects.PersistentItems.ContainsKey(path)) && (persistent || visualNovelScreenEffects.Context.PlaybackMode != EVisualNovelPlaybackMode.Skip))
 					{
@@ -90,7 +90,7 @@ public sealed class VisualNovelScreenEffects
 							_003Cstarted_003E5__3 = false;
 							goto IL_01a7;
 						}
-						Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说屏幕表现没有预先创建", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+						Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说屏幕表现没有预先创建", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 					}
 				}
 				goto end_IL_000e;
@@ -149,7 +149,7 @@ public sealed class VisualNovelScreenEffects
 							UniTaskExtensions.Forget(visualNovelScreenEffects.PlayOneShotAsync(_003Citem_003E5__2));
 							goto IL_030c;
 						}
-						Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说屏幕表现预制体创建失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+						Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说屏幕表现预制体创建失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 					}
 					goto end_IL_01a7;
 					IL_030c:

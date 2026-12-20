@@ -183,7 +183,7 @@ public class RewardShopTabView : UiTabViewBase
 		};
 		confirmBoxDataNew.FunctionMap[1] = value;
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:RewardShopTabView 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:RewardShopTabView 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private RewardShopGridItem InitItem()

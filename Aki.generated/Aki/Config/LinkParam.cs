@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,13 +9,13 @@ public struct LinkParam : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ChangeGenderMapCache;
+	private Dictionary<int, int>? ChangeGenderMapCache;
 
-	private FrozenDictionary<int, int>? LinkBuffRoleMapCache;
+	private Dictionary<int, int>? LinkBuffRoleMapCache;
 
-	private FrozenDictionary<int, string>? LinkEnergyButtonMapCache;
+	private Dictionary<int, string>? LinkEnergyButtonMapCache;
 
-	private FrozenDictionary<int, int>? MorphModelIdMapCache;
+	private Dictionary<int, int>? MorphModelIdMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -363,7 +362,7 @@ public struct LinkParam : IFlatbufferObject
 	{
 		if (ChangeGenderMapCache == null)
 		{
-			ChangeGenderMapCache = ChangeGenderMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ChangeGenderMapCache = ChangeGenderMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -371,7 +370,7 @@ public struct LinkParam : IFlatbufferObject
 	{
 		if (LinkBuffRoleMapCache == null)
 		{
-			LinkBuffRoleMapCache = LinkBuffRoleMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			LinkBuffRoleMapCache = LinkBuffRoleMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -379,7 +378,7 @@ public struct LinkParam : IFlatbufferObject
 	{
 		if (LinkEnergyButtonMapCache == null)
 		{
-			LinkEnergyButtonMapCache = LinkEnergyButtonMapIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			LinkEnergyButtonMapCache = LinkEnergyButtonMapIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -387,31 +386,7 @@ public struct LinkParam : IFlatbufferObject
 	{
 		if (MorphModelIdMapCache == null)
 		{
-			MorphModelIdMapCache = MorphModelIdMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MorphModelIdMapCache = MorphModelIdMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetChangeGenderMapFrozenDict()
-	{
-		EnsureChangeGenderMapCacheIfNeeded();
-		return ChangeGenderMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetLinkBuffRoleMapFrozenDict()
-	{
-		EnsureLinkBuffRoleMapCacheIfNeeded();
-		return LinkBuffRoleMapCache;
-	}
-
-	public FrozenDictionary<int, string> GetLinkEnergyButtonMapFrozenDict()
-	{
-		EnsureLinkEnergyButtonMapCacheIfNeeded();
-		return LinkEnergyButtonMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetMorphModelIdMapFrozenDict()
-	{
-		EnsureMorphModelIdMapCacheIfNeeded();
-		return MorphModelIdMapCache;
 	}
 }

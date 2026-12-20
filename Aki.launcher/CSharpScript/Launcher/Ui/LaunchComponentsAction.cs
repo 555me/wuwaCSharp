@@ -7,7 +7,6 @@ using CSharpScript.Launcher.Ui.HotFix;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Launcher.Ui;
 
@@ -63,7 +62,7 @@ public class LaunchComponentsAction
 				{
 					_003C_003E8__1 = new _003C_003Ec__DisplayClass31_0<TChildComponentAction>();
 					_003C_003E8__1.componentAction = new TChildComponentAction();
-					val = LaunchUtil.LoadResourceAsync(path, (UObject?)(object)UObjectExtensions.GetWorld((UObject)(object)launchComponentsAction.RootActor), launchComponentsAction.RootActor.RootComponent, (AActor actor) =>
+					val = LaunchUtil.LoadResourceAsync(path, (UObject?)(object)UObjectGlobals.GetWorld((UObject)(object)launchComponentsAction.RootActor), launchComponentsAction.RootActor.RootComponent, (AActor actor) =>
 					{
 						_003C_003E8__1.componentAction.SetRootActorLaunchComponentsAction(actor);
 					}, "Launch.Ui").GetAwaiter();

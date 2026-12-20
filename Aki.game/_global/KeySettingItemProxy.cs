@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aki.Config;
 using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.Module.KeySetting;
 using CSharpScript.Game.Module.Menu;
@@ -105,8 +106,8 @@ public class KeySettingItemProxy
 		{
 			linkString = "/";
 		}
-		string currentKeyNameRichText = KeySettingRowData.GetCurrentKeyNameRichText(InputControllerType, linkString);
-		if (currentKeyNameRichText == null || currentKeyNameRichText.Length <= 0)
+		string text = KeySettingRowData.GetCurrentKeyNameRichText(InputControllerType, linkString);
+		if (text == null || text.Length <= 0)
 		{
 			InputCombinationActionBinding? inputCombinationActionBinding = KeySettingRowData.FindCombinationActionBinding();
 			InputCombinationAxisBinding combinationAxisBinding = KeySettingRowData.CombinationAxisBinding;
@@ -133,7 +134,11 @@ public class KeySettingItemProxy
 		}
 		else
 		{
-			Item.GetKeyNameUiText().SetText(currentKeyNameRichText, true);
+			if (KeySettingRowData.ShowLongPress)
+			{
+				text = ConfigMultiTextLang.GetLocalTextNew("KeySetting_LongPress", (string)null) + " " + text;
+			}
+			Item.GetKeyNameUiText().SetText(text, true);
 		}
 	}
 

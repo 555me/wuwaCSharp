@@ -21,7 +21,7 @@ public class LevelConditionCheckDungeonId : LevelConditionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("当前副本ID", instanceId);
 			buffer[1] = ("配置副本ID", val.DungeonId);
-			instance.Error((ELogModule)120, (ELogAuthor)7, "判断当前副本条件错误:(若当前ID为空找程序,配置ID为空找TD或策划)", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)123, (ELogAuthor)7, "判断当前副本条件错误:(若当前ID为空找程序,配置ID为空找TD或策划)", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		bool flag = instanceId == val.DungeonId;

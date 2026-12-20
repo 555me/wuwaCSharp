@@ -11,27 +11,27 @@ public sealed class TrackMoonSettleResponse : IMessage<TrackMoonSettleResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int PopularTotalFieldNumber = 15;
+	public const int PopularTotalFieldNumber = 5;
 
 	private int popularTotal_;
 
-	public const int GoldTotalFieldNumber = 11;
+	public const int GoldTotalFieldNumber = 12;
 
 	private int goldTotal_;
 
-	public const int WishTotalFieldNumber = 9;
+	public const int WishTotalFieldNumber = 6;
 
 	private int wishTotal_;
 
-	public const int EntrustDoFieldNumber = 6;
+	public const int EntrustDoFieldNumber = 3;
 
 	private int entrustDo_;
 
-	public const int EntrustDoMostFieldNumber = 3;
+	public const int EntrustDoMostFieldNumber = 14;
 
 	private SettleInfo entrustDoMost_;
 
@@ -39,7 +39,7 @@ public sealed class TrackMoonSettleResponse : IMessage<TrackMoonSettleResponse>,
 
 	private SettleInfo alwaysRoleId_;
 
-	public const int MostLikeRoleFieldNumber = 2;
+	public const int MostLikeRoleFieldNumber = 7;
 
 	private SettleInfo mostLikeRole_;
 
@@ -313,45 +313,45 @@ public sealed class TrackMoonSettleResponse : IMessage<TrackMoonSettleResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
+		if (EntrustDo != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(EntrustDo);
+		}
+		if (PopularTotal != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(PopularTotal);
+		}
+		if (WishTotal != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(WishTotal);
 		}
 		if (mostLikeRole_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)MostLikeRole);
-		}
-		if (entrustDoMost_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)EntrustDoMost);
-		}
-		if (EntrustDo != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(EntrustDo);
 		}
 		if (alwaysRoleId_ != null)
 		{
 			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)AlwaysRoleId);
 		}
-		if (WishTotal != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(WishTotal);
-		}
 		if (GoldTotal != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(GoldTotal);
 		}
-		if (PopularTotal != 0)
+		if (entrustDoMost_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)EntrustDoMost);
+		}
+		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt32(PopularTotal);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -477,25 +477,21 @@ public sealed class TrackMoonSettleResponse : IMessage<TrackMoonSettleResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 24u:
+				EntrustDo = input.ReadInt32();
 				break;
-			case 18u:
+			case 40u:
+				PopularTotal = input.ReadInt32();
+				break;
+			case 48u:
+				WishTotal = input.ReadInt32();
+				break;
+			case 58u:
 				if (mostLikeRole_ == null)
 				{
 					MostLikeRole = new SettleInfo();
 				}
 				input.ReadMessage((IMessage)(object)MostLikeRole);
-				break;
-			case 26u:
-				if (entrustDoMost_ == null)
-				{
-					EntrustDoMost = new SettleInfo();
-				}
-				input.ReadMessage((IMessage)(object)EntrustDoMost);
-				break;
-			case 48u:
-				EntrustDo = input.ReadInt32();
 				break;
 			case 66u:
 				if (alwaysRoleId_ == null)
@@ -504,14 +500,18 @@ public sealed class TrackMoonSettleResponse : IMessage<TrackMoonSettleResponse>,
 				}
 				input.ReadMessage((IMessage)(object)AlwaysRoleId);
 				break;
-			case 72u:
-				WishTotal = input.ReadInt32();
-				break;
-			case 88u:
+			case 96u:
 				GoldTotal = input.ReadInt32();
 				break;
+			case 114u:
+				if (entrustDoMost_ == null)
+				{
+					EntrustDoMost = new SettleInfo();
+				}
+				input.ReadMessage((IMessage)(object)EntrustDoMost);
+				break;
 			case 120u:
-				PopularTotal = input.ReadInt32();
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

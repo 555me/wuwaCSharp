@@ -443,6 +443,11 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Action.IAirPassageMove.Create(Aki.TDConfigMgr.Action.Fb.IAirPassageMove.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.IDivingPassageMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IDivingPassageMove(Aki.UniverseEditor.Interface.Fbs.Action.IDivingPassageMove? o)
+	{
+		return Aki.TDConfigMgr.Action.IDivingPassageMove.Create(Aki.TDConfigMgr.Action.Fb.IDivingPassageMove.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.IMechaAirPassageMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IMechaAirPassageMove(Aki.UniverseEditor.Interface.Fbs.Action.IMechaAirPassageMove? o)
 	{
 		return Aki.TDConfigMgr.Action.IMechaAirPassageMove.Create(Aki.TDConfigMgr.Action.Fb.IMechaAirPassageMove.Create(o));
@@ -568,6 +573,11 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.IThrowDestroyCondition.Create(IThrowDestroyCondition.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.IThrowNotMatchedDestroyCondition Make_Aki_UniverseEditor_Interface_Fbs_Component_IThrowNotMatchedDestroyCondition(Aki.UniverseEditor.Interface.Fbs.Component.IThrowNotMatchedDestroyCondition? o)
+	{
+		return Aki.TDConfigMgr.Component.IThrowNotMatchedDestroyCondition.Create(IThrowNotMatchedDestroyCondition.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Component.ICircumnutation Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircumnutation(Aki.UniverseEditor.Interface.Fbs.Component.ICircumnutation? o)
 	{
 		return Aki.TDConfigMgr.Component.ICircumnutation.Create(ICircumnutation.Create(o));
@@ -603,6 +613,11 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.IMechascoutJavelinTriggerConfig.Create(IMechascoutJavelinTriggerConfig.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.ISpecialItemProjectileTriggerConfig Make_Aki_UniverseEditor_Interface_Fbs_Component_ISpecialItemProjectileTriggerConfig(Aki.UniverseEditor.Interface.Fbs.Component.ISpecialItemProjectileTriggerConfig? o)
+	{
+		return Aki.TDConfigMgr.Component.ISpecialItemProjectileTriggerConfig.Create(ISpecialItemProjectileTriggerConfig.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Component.IBuildingBlockFoundation Make_Aki_UniverseEditor_Interface_Fbs_Component_IBuildingBlockFoundation(Aki.UniverseEditor.Interface.Fbs.Component.IBuildingBlockFoundation? o)
 	{
 		return Aki.TDConfigMgr.Component.IBuildingBlockFoundation.Create(IBuildingBlockFoundation.Create(o));
@@ -623,6 +638,11 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.IRangeAdsorptionFoundation.Create(IRangeAdsorptionFoundation.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.IThrowAreaFoundation Make_Aki_UniverseEditor_Interface_Fbs_Component_IThrowAreaFoundation(Aki.UniverseEditor.Interface.Fbs.Component.IThrowAreaFoundation? o)
+	{
+		return Aki.TDConfigMgr.Component.IThrowAreaFoundation.Create(IThrowAreaFoundation.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Component.IHitBulletTypeAllCharacterAttack Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack? o)
 	{
 		return Aki.TDConfigMgr.Component.IHitBulletTypeAllCharacterAttack.Create(IHitBulletTypeAllCharacterAttack.Create(o));
@@ -636,6 +656,11 @@ public static class ComponentReadHelper
 	private static Aki.TDConfigMgr.Component.IHitBulletTypeFixedBulletId Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId? o)
 	{
 		return Aki.TDConfigMgr.Component.IHitBulletTypeFixedBulletId.Create(IHitBulletTypeFixedBulletId.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IHitBulletTypeMechaAttack Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack? o)
+	{
+		return Aki.TDConfigMgr.Component.IHitBulletTypeMechaAttack.Create(IHitBulletTypeMechaAttack.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Component.IHitBulletTypeOnlyDropAttack Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack? o)
@@ -853,6 +878,11 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.INpcRideInGongduolaPerform.Create(INpcRideInGongduolaPerform.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.ISceneItemAutoMoveVehiclePerform Make_Aki_UniverseEditor_Interface_Fbs_Component_ISceneItemAutoMoveVehiclePerform(Aki.UniverseEditor.Interface.Fbs.Component.ISceneItemAutoMoveVehiclePerform? o)
+	{
+		return Aki.TDConfigMgr.Component.ISceneItemAutoMoveVehiclePerform.Create(ISceneItemAutoMoveVehiclePerform.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Component.IWoodenOxenAndFlowingHorsesPerform Make_Aki_UniverseEditor_Interface_Fbs_Component_IWoodenOxenAndFlowingHorsesPerform(Aki.UniverseEditor.Interface.Fbs.Component.IWoodenOxenAndFlowingHorsesPerform? o)
 	{
 		return Aki.TDConfigMgr.Component.IWoodenOxenAndFlowingHorsesPerform.Create(IWoodenOxenAndFlowingHorsesPerform.Create(o));
@@ -908,14 +938,14 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.ICompassTracking.Create(ICompassTracking.Create(o));
 	}
 
-	private static Aki.TDConfigMgr.Component.IDarkTideNearbyTracking Make_Aki_UniverseEditor_Interface_Fbs_Component_IDarkTideNearbyTracking(Aki.UniverseEditor.Interface.Fbs.Component.IDarkTideNearbyTracking? o)
-	{
-		return Aki.TDConfigMgr.Component.IDarkTideNearbyTracking.Create(IDarkTideNearbyTracking.Create(o));
-	}
-
 	private static Aki.TDConfigMgr.Component.IIconNearbyTracking Make_Aki_UniverseEditor_Interface_Fbs_Component_IIconNearbyTracking(Aki.UniverseEditor.Interface.Fbs.Component.IIconNearbyTracking? o)
 	{
 		return Aki.TDConfigMgr.Component.IIconNearbyTracking.Create(IIconNearbyTracking.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IMainlineGuideNearbyTracking Make_Aki_UniverseEditor_Interface_Fbs_Component_IMainlineGuideNearbyTracking(Aki.UniverseEditor.Interface.Fbs.Component.IMainlineGuideNearbyTracking? o)
+	{
+		return Aki.TDConfigMgr.Component.IMainlineGuideNearbyTracking.Create(IMainlineGuideNearbyTracking.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Component.IStealthNearbyTracking Make_Aki_UniverseEditor_Interface_Fbs_Component_IStealthNearbyTracking(Aki.UniverseEditor.Interface.Fbs.Component.IStealthNearbyTracking? o)
@@ -1098,6 +1128,11 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.IContinuesVariableSpeedMovementSpline.Create(IContinuesVariableSpeedMovementSpline.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.IDynamicCameraSpline Make_Aki_UniverseEditor_Interface_Fbs_Component_IDynamicCameraSpline(Aki.UniverseEditor.Interface.Fbs.Component.IDynamicCameraSpline? o)
+	{
+		return Aki.TDConfigMgr.Component.IDynamicCameraSpline.Create(IDynamicCameraSpline.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Component.IEffectSpline Make_Aki_UniverseEditor_Interface_Fbs_Component_IEffectSpline(Aki.UniverseEditor.Interface.Fbs.Component.IEffectSpline? o)
 	{
 		return Aki.TDConfigMgr.Component.IEffectSpline.Create(IEffectSpline.Create(o));
@@ -1151,6 +1186,16 @@ public static class ComponentReadHelper
 	private static Aki.TDConfigMgr.Component.IAirWallBothSidesStyle Make_Aki_UniverseEditor_Interface_Fbs_Component_IAirWallBothSidesStyle(Aki.UniverseEditor.Interface.Fbs.Component.IAirWallBothSidesStyle? o)
 	{
 		return Aki.TDConfigMgr.Component.IAirWallBothSidesStyle.Create(IAirWallBothSidesStyle.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IAirWallChannelSpawnMode Make_Aki_UniverseEditor_Interface_Fbs_Component_IAirWallChannelSpawnMode(Aki.UniverseEditor.Interface.Fbs.Component.IAirWallChannelSpawnMode? o)
+	{
+		return Aki.TDConfigMgr.Component.IAirWallChannelSpawnMode.Create(IAirWallChannelSpawnMode.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IAirWallWholeSpawnMode Make_Aki_UniverseEditor_Interface_Fbs_Component_IAirWallWholeSpawnMode(Aki.UniverseEditor.Interface.Fbs.Component.IAirWallWholeSpawnMode? o)
+	{
+		return Aki.TDConfigMgr.Component.IAirWallWholeSpawnMode.Create(IAirWallWholeSpawnMode.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Component.IFixedAngleTurntable Make_Aki_UniverseEditor_Interface_Fbs_Component_IFixedAngleTurntable(Aki.UniverseEditor.Interface.Fbs.Component.IFixedAngleTurntable? o)
@@ -1308,6 +1353,26 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.IFoxJumpPositionOnThisEntity.Create(IFoxJumpPositionOnThisEntity.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.IMechaRailParkourAttackDestroyInteract Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechaRailParkourAttackDestroyInteract(Aki.UniverseEditor.Interface.Fbs.Component.IMechaRailParkourAttackDestroyInteract? o)
+	{
+		return Aki.TDConfigMgr.Component.IMechaRailParkourAttackDestroyInteract.Create(IMechaRailParkourAttackDestroyInteract.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IMechaRailParkourRailStuntInteract Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechaRailParkourRailStuntInteract(Aki.UniverseEditor.Interface.Fbs.Component.IMechaRailParkourRailStuntInteract? o)
+	{
+		return Aki.TDConfigMgr.Component.IMechaRailParkourRailStuntInteract.Create(IMechaRailParkourRailStuntInteract.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IMechaRailParkourSwingInteract Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechaRailParkourSwingInteract(Aki.UniverseEditor.Interface.Fbs.Component.IMechaRailParkourSwingInteract? o)
+	{
+		return Aki.TDConfigMgr.Component.IMechaRailParkourSwingInteract.Create(IMechaRailParkourSwingInteract.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IMechaRailParkourWallStuntInteract Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechaRailParkourWallStuntInteract(Aki.UniverseEditor.Interface.Fbs.Component.IMechaRailParkourWallStuntInteract? o)
+	{
+		return Aki.TDConfigMgr.Component.IMechaRailParkourWallStuntInteract.Create(IMechaRailParkourWallStuntInteract.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Component.IExploreSkillArrowInteractPoint Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillArrowInteractPoint(Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillArrowInteractPoint? o)
 	{
 		return Aki.TDConfigMgr.Component.IExploreSkillArrowInteractPoint.Create(IExploreSkillArrowInteractPoint.Create(o));
@@ -1331,6 +1396,11 @@ public static class ComponentReadHelper
 	private static Aki.TDConfigMgr.Component.IExploreSkillLonelyDollPollutant Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillLonelyDollPollutant(Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillLonelyDollPollutant? o)
 	{
 		return Aki.TDConfigMgr.Component.IExploreSkillLonelyDollPollutant.Create(IExploreSkillLonelyDollPollutant.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IExploreSkillMechaRailParkour Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillMechaRailParkour(Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillMechaRailParkour? o)
+	{
+		return Aki.TDConfigMgr.Component.IExploreSkillMechaRailParkour.Create(IExploreSkillMechaRailParkour.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Component.IExploreSkillMechascoutDrag Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillMechascoutDrag(Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillMechascoutDrag? o)
@@ -1588,6 +1658,16 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Action.ITeleportTransitionWithSpecialCustomLoading.Create(Aki.TDConfigMgr.Action.Fb.ITeleportTransitionWithSpecialCustomLoading.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.IFollowShooterBlackRockGunConfig Make_Aki_UniverseEditor_Interface_Fbs_Component_IFollowShooterBlackRockGunConfig(Aki.UniverseEditor.Interface.Fbs.Component.IFollowShooterBlackRockGunConfig? o)
+	{
+		return Aki.TDConfigMgr.Component.IFollowShooterBlackRockGunConfig.Create(IFollowShooterBlackRockGunConfig.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IFollowShooterJellyFishConfig Make_Aki_UniverseEditor_Interface_Fbs_Component_IFollowShooterJellyFishConfig(Aki.UniverseEditor.Interface.Fbs.Component.IFollowShooterJellyFishConfig? o)
+	{
+		return Aki.TDConfigMgr.Component.IFollowShooterJellyFishConfig.Create(IFollowShooterJellyFishConfig.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Component.IConnectorPointToPointPathAdvance Make_Aki_UniverseEditor_Interface_Fbs_Component_IConnectorPointToPointPathAdvance(Aki.UniverseEditor.Interface.Fbs.Component.IConnectorPointToPointPathAdvance? o)
 	{
 		return Aki.TDConfigMgr.Component.IConnectorPointToPointPathAdvance.Create(IConnectorPointToPointPathAdvance.Create(o));
@@ -1663,6 +1743,11 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.IPerformanceVehicleFeature.Create(IPerformanceVehicleFeature.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.IRoleRideAnimVehicleFeature Make_Aki_UniverseEditor_Interface_Fbs_Component_IRoleRideAnimVehicleFeature(Aki.UniverseEditor.Interface.Fbs.Component.IRoleRideAnimVehicleFeature? o)
+	{
+		return Aki.TDConfigMgr.Component.IRoleRideAnimVehicleFeature.Create(IRoleRideAnimVehicleFeature.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Component.ISharingVehicleFeature Make_Aki_UniverseEditor_Interface_Fbs_Component_ISharingVehicleFeature(Aki.UniverseEditor.Interface.Fbs.Component.ISharingVehicleFeature? o)
 	{
 		return Aki.TDConfigMgr.Component.ISharingVehicleFeature.Create(ISharingVehicleFeature.Create(o));
@@ -1726,6 +1811,16 @@ public static class ComponentReadHelper
 	private static Aki.TDConfigMgr.Component.IRenderQuantumFollowShooter Make_Aki_UniverseEditor_Interface_Fbs_Component_IRenderQuantumFollowShooter(Aki.UniverseEditor.Interface.Fbs.Component.IRenderQuantumFollowShooter? o)
 	{
 		return Aki.TDConfigMgr.Component.IRenderQuantumFollowShooter.Create(IRenderQuantumFollowShooter.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.ISceneItemAiPatrolByGameTime Make_Aki_UniverseEditor_Interface_Fbs_Component_ISceneItemAiPatrolByGameTime(Aki.UniverseEditor.Interface.Fbs.Component.ISceneItemAiPatrolByGameTime? o)
+	{
+		return Aki.TDConfigMgr.Component.ISceneItemAiPatrolByGameTime.Create(ISceneItemAiPatrolByGameTime.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.ISceneItemAiPatrolBySpline Make_Aki_UniverseEditor_Interface_Fbs_Component_ISceneItemAiPatrolBySpline(Aki.UniverseEditor.Interface.Fbs.Component.ISceneItemAiPatrolBySpline? o)
+	{
+		return Aki.TDConfigMgr.Component.ISceneItemAiPatrolBySpline.Create(ISceneItemAiPatrolBySpline.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.AutoGenerated.IVar.ConstVarRef Make_Aki_UniverseEditor_Interface_Fbs_Var_IConstVarRef(IConstVarRef? o)
@@ -1801,6 +1896,11 @@ public static class ComponentReadHelper
 	private static Aki.TDConfigMgr.Component.ISearchlightRotate Make_Aki_UniverseEditor_Interface_Fbs_Component_ISearchlightRotate(Aki.UniverseEditor.Interface.Fbs.Component.ISearchlightRotate? o)
 	{
 		return Aki.TDConfigMgr.Component.ISearchlightRotate.Create(ISearchlightRotate.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.ISyncPlayerCameraRotation Make_Aki_UniverseEditor_Interface_Fbs_Component_ISyncPlayerCameraRotation(Aki.UniverseEditor.Interface.Fbs.Component.ISyncPlayerCameraRotation? o)
+	{
+		return Aki.TDConfigMgr.Component.ISyncPlayerCameraRotation.Create(ISyncPlayerCameraRotation.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Component.IPhantomExhibitConfig Make_Aki_UniverseEditor_Interface_Fbs_Component_IPhantomExhibitConfig(Aki.UniverseEditor.Interface.Fbs.Component.IPhantomExhibitConfig? o)
@@ -1938,26 +2038,6 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.IFrequencyPaintStrokeLine.Create(IFrequencyPaintStrokeLine.Create(o));
 	}
 
-	private static Aki.TDConfigMgr.Component.ICircuitConnectCurveLayout Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectCurveLayout(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectCurveLayout? o)
-	{
-		return Aki.TDConfigMgr.Component.ICircuitConnectCurveLayout.Create(ICircuitConnectCurveLayout.Create(o));
-	}
-
-	private static Aki.TDConfigMgr.Component.ICircuitConnectOutputPortLayout Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectOutputPortLayout(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectOutputPortLayout? o)
-	{
-		return Aki.TDConfigMgr.Component.ICircuitConnectOutputPortLayout.Create(ICircuitConnectOutputPortLayout.Create(o));
-	}
-
-	private static Aki.TDConfigMgr.Component.ICircuitConnectPowerPortLayout Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectPowerPortLayout(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectPowerPortLayout? o)
-	{
-		return Aki.TDConfigMgr.Component.ICircuitConnectPowerPortLayout.Create(ICircuitConnectPowerPortLayout.Create(o));
-	}
-
-	private static Aki.TDConfigMgr.Component.ICircuitConnectStraightLayout Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectStraightLayout(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectStraightLayout? o)
-	{
-		return Aki.TDConfigMgr.Component.ICircuitConnectStraightLayout.Create(ICircuitConnectStraightLayout.Create(o));
-	}
-
 	private static Aki.TDConfigMgr.Component.ICircuitConnectThreeRings Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectThreeRings(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectThreeRings? o)
 	{
 		return Aki.TDConfigMgr.Component.ICircuitConnectThreeRings.Create(ICircuitConnectThreeRings.Create(o));
@@ -1966,6 +2046,46 @@ public static class ComponentReadHelper
 	private static Aki.TDConfigMgr.Component.ICircuitConnectTwoRings Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectTwoRings(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectTwoRings? o)
 	{
 		return Aki.TDConfigMgr.Component.ICircuitConnectTwoRings.Create(ICircuitConnectTwoRings.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.ICircuitConnectPowerOutputInward Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectPowerOutputInward(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectPowerOutputInward? o)
+	{
+		return Aki.TDConfigMgr.Component.ICircuitConnectPowerOutputInward.Create(ICircuitConnectPowerOutputInward.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.ICircuitConnectPowerOutputOutward Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectPowerOutputOutward(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectPowerOutputOutward? o)
+	{
+		return Aki.TDConfigMgr.Component.ICircuitConnectPowerOutputOutward.Create(ICircuitConnectPowerOutputOutward.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IBlackRockGunBounceAbility Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunBounceAbility(Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunBounceAbility? o)
+	{
+		return Aki.TDConfigMgr.Component.IBlackRockGunBounceAbility.Create(IBlackRockGunBounceAbility.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IBlackRockGunMistAbility Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunMistAbility(Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunMistAbility? o)
+	{
+		return Aki.TDConfigMgr.Component.IBlackRockGunMistAbility.Create(IBlackRockGunMistAbility.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IBlackRockGunMoveAbility Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunMoveAbility(Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunMoveAbility? o)
+	{
+		return Aki.TDConfigMgr.Component.IBlackRockGunMoveAbility.Create(IBlackRockGunMoveAbility.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IBlackRockGunRotateAbility Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunRotateAbility(Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunRotateAbility? o)
+	{
+		return Aki.TDConfigMgr.Component.IBlackRockGunRotateAbility.Create(IBlackRockGunRotateAbility.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IAbilityTransferConsumer Make_Aki_UniverseEditor_Interface_Fbs_Component_IAbilityTransferConsumer(Aki.UniverseEditor.Interface.Fbs.Component.IAbilityTransferConsumer? o)
+	{
+		return Aki.TDConfigMgr.Component.IAbilityTransferConsumer.Create(IAbilityTransferConsumer.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.IAbilityTransferProducer Make_Aki_UniverseEditor_Interface_Fbs_Component_IAbilityTransferProducer(Aki.UniverseEditor.Interface.Fbs.Component.IAbilityTransferProducer? o)
+	{
+		return Aki.TDConfigMgr.Component.IAbilityTransferProducer.Create(IAbilityTransferProducer.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Component.IComponentBase Make_Aki_UniverseEditor_Interface_Fbs_Component_IComponentBase(Aki.UniverseEditor.Interface.Fbs.Component.IComponentBase? o)
@@ -2226,11 +2346,6 @@ public static class ComponentReadHelper
 	private static Aki.TDConfigMgr.Component.LevelPlayComponent Make_Aki_UniverseEditor_Interface_Fbs_Component_ILevelPlayComponent(ILevelPlayComponent? o)
 	{
 		return Aki.TDConfigMgr.Component.LevelPlayComponent.Create(LevelPlayComponent.Create(o));
-	}
-
-	private static Aki.TDConfigMgr.Component.DynamicLevelPlayComponent Make_Aki_UniverseEditor_Interface_Fbs_Component_IDynamicLevelPlayComponent(IDynamicLevelPlayComponent? o)
-	{
-		return Aki.TDConfigMgr.Component.DynamicLevelPlayComponent.Create(DynamicLevelPlayComponent.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Component.VisionComponent Make_Aki_UniverseEditor_Interface_Fbs_Component_IVisionComponent(IVisionComponent? o)
@@ -2978,6 +3093,16 @@ public static class ComponentReadHelper
 		return Aki.TDConfigMgr.Component.TurntableConnectorComponent.Create(TurntableConnectorComponent.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Component.AbilityTransferComponent Make_Aki_UniverseEditor_Interface_Fbs_Component_IAbilityTransferComponent(IAbilityTransferComponent? o)
+	{
+		return Aki.TDConfigMgr.Component.AbilityTransferComponent.Create(AbilityTransferComponent.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Component.SceneRadioEmitComponent Make_Aki_UniverseEditor_Interface_Fbs_Component_ISceneRadioEmitComponent(ISceneRadioEmitComponent? o)
+	{
+		return Aki.TDConfigMgr.Component.SceneRadioEmitComponent.Create(SceneRadioEmitComponent.Create(o));
+	}
+
 	public static Aki.TDConfigMgr.Component.IInteractEntityPartBindBase ReadIInteractStyleEntityPart_Bind(Aki.UniverseEditor.Interface.Fbs.Component.IInteractStyleEntityPart inst)
 	{
 		return inst.BindType switch
@@ -3443,6 +3568,7 @@ public static class ComponentReadHelper
 		return inst.FlightSplineMovePatternType switch
 		{
 			TSplineMovePattern.IAirPassageMove => (Aki.TDConfigMgr.Action.ISplineMovePattern)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAirPassageMove(inst.FlightSplineMovePattern<Aki.UniverseEditor.Interface.Fbs.Action.IAirPassageMove>()), 
+			TSplineMovePattern.IDivingPassageMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IDivingPassageMove(inst.FlightSplineMovePattern<Aki.UniverseEditor.Interface.Fbs.Action.IDivingPassageMove>()), 
 			TSplineMovePattern.IMechaAirPassageMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMechaAirPassageMove(inst.FlightSplineMovePattern<Aki.UniverseEditor.Interface.Fbs.Action.IMechaAirPassageMove>()), 
 			TSplineMovePattern.IMotorcycleTrack => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMotorcycleTrack(inst.FlightSplineMovePattern<Aki.UniverseEditor.Interface.Fbs.Action.IMotorcycleTrack>()), 
 			TSplineMovePattern.IPathLineMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPathLineMove(inst.FlightSplineMovePattern<Aki.UniverseEditor.Interface.Fbs.Action.IPathLineMove>()), 
@@ -3520,6 +3646,9 @@ public static class ComponentReadHelper
 			case TTeleControlDestroyCondition.IThrowDestroyCondition:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_IThrowDestroyCondition(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Component.IThrowDestroyCondition>(i)));
 				break;
+			case TTeleControlDestroyCondition.IThrowNotMatchedDestroyCondition:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_IThrowNotMatchedDestroyCondition(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Component.IThrowNotMatchedDestroyCondition>(i)));
+				break;
 			default:
 				list.Add(null);
 				break;
@@ -3572,6 +3701,7 @@ public static class ComponentReadHelper
 		{
 			TTeleCtrlTriggerConfig.IMechascoutExplosiveBarrelTriggerConfig => (Aki.TDConfigMgr.Component.ITeleCtrlTriggerConfig)Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechascoutExplosiveBarrelTriggerConfig(inst.TriggerCfg<Aki.UniverseEditor.Interface.Fbs.Component.IMechascoutExplosiveBarrelTriggerConfig>()), 
 			TTeleCtrlTriggerConfig.IMechascoutJavelinTriggerConfig => Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechascoutJavelinTriggerConfig(inst.TriggerCfg<Aki.UniverseEditor.Interface.Fbs.Component.IMechascoutJavelinTriggerConfig>()), 
+			TTeleCtrlTriggerConfig.ISpecialItemProjectileTriggerConfig => Make_Aki_UniverseEditor_Interface_Fbs_Component_ISpecialItemProjectileTriggerConfig(inst.TriggerCfg<Aki.UniverseEditor.Interface.Fbs.Component.ISpecialItemProjectileTriggerConfig>()), 
 			_ => null, 
 		};
 	}
@@ -3584,6 +3714,7 @@ public static class ComponentReadHelper
 			TItemFoundation.ICategoryMatchingFoundation => Make_Aki_UniverseEditor_Interface_Fbs_Component_ICategoryMatchingFoundation(inst.Config<Aki.UniverseEditor.Interface.Fbs.Component.ICategoryMatchingFoundation>()), 
 			TItemFoundation.IPulseDeviceFoundation => Make_Aki_UniverseEditor_Interface_Fbs_Component_IPulseDeviceFoundation(inst.Config<Aki.UniverseEditor.Interface.Fbs.Component.IPulseDeviceFoundation>()), 
 			TItemFoundation.IRangeAdsorptionFoundation => Make_Aki_UniverseEditor_Interface_Fbs_Component_IRangeAdsorptionFoundation(inst.Config<Aki.UniverseEditor.Interface.Fbs.Component.IRangeAdsorptionFoundation>()), 
+			TItemFoundation.IThrowAreaFoundation => Make_Aki_UniverseEditor_Interface_Fbs_Component_IThrowAreaFoundation(inst.Config<Aki.UniverseEditor.Interface.Fbs.Component.IThrowAreaFoundation>()), 
 			_ => null, 
 		};
 	}
@@ -3595,6 +3726,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -3677,6 +3809,9 @@ public static class ComponentReadHelper
 			case THitBulletType.IHitBulletTypeFixedBulletId:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>(i)));
 				break;
+			case THitBulletType.IHitBulletTypeMechaAttack:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>(i)));
+				break;
 			case THitBulletType.IHitBulletTypeOnlyDropAttack:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>(i)));
 				break;
@@ -3701,6 +3836,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -3715,6 +3851,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -3729,6 +3866,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullets<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -3743,6 +3881,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -3757,6 +3896,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -3993,6 +4133,9 @@ public static class ComponentReadHelper
 			case TNpcRideInVehiclePerformType.INpcRideInGongduolaPerform:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_INpcRideInGongduolaPerform(inst.ShowOnRideInVehicle<Aki.UniverseEditor.Interface.Fbs.Component.INpcRideInGongduolaPerform>(i)));
 				break;
+			case TNpcRideInVehiclePerformType.ISceneItemAutoMoveVehiclePerform:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_ISceneItemAutoMoveVehiclePerform(inst.ShowOnRideInVehicle<Aki.UniverseEditor.Interface.Fbs.Component.ISceneItemAutoMoveVehiclePerform>(i)));
+				break;
 			case TNpcRideInVehiclePerformType.IWoodenOxenAndFlowingHorsesPerform:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_IWoodenOxenAndFlowingHorsesPerform(inst.ShowOnRideInVehicle<Aki.UniverseEditor.Interface.Fbs.Component.IWoodenOxenAndFlowingHorsesPerform>(i)));
 				break;
@@ -4056,8 +4199,8 @@ public static class ComponentReadHelper
 		{
 			TNearbyTracking.IAudioPointNearbyTracking => (Aki.TDConfigMgr.Component.INearbyTracking)Make_Aki_UniverseEditor_Interface_Fbs_Component_IAudioPointNearbyTracking(inst.TrackingType<Aki.UniverseEditor.Interface.Fbs.Component.IAudioPointNearbyTracking>()), 
 			TNearbyTracking.ICompassTracking => Make_Aki_UniverseEditor_Interface_Fbs_Component_ICompassTracking(inst.TrackingType<Aki.UniverseEditor.Interface.Fbs.Component.ICompassTracking>()), 
-			TNearbyTracking.IDarkTideNearbyTracking => Make_Aki_UniverseEditor_Interface_Fbs_Component_IDarkTideNearbyTracking(inst.TrackingType<Aki.UniverseEditor.Interface.Fbs.Component.IDarkTideNearbyTracking>()), 
 			TNearbyTracking.IIconNearbyTracking => Make_Aki_UniverseEditor_Interface_Fbs_Component_IIconNearbyTracking(inst.TrackingType<Aki.UniverseEditor.Interface.Fbs.Component.IIconNearbyTracking>()), 
+			TNearbyTracking.IMainlineGuideNearbyTracking => Make_Aki_UniverseEditor_Interface_Fbs_Component_IMainlineGuideNearbyTracking(inst.TrackingType<Aki.UniverseEditor.Interface.Fbs.Component.IMainlineGuideNearbyTracking>()), 
 			TNearbyTracking.IStealthNearbyTracking => Make_Aki_UniverseEditor_Interface_Fbs_Component_IStealthNearbyTracking(inst.TrackingType<Aki.UniverseEditor.Interface.Fbs.Component.IStealthNearbyTracking>()), 
 			_ => null, 
 		};
@@ -4316,6 +4459,7 @@ public static class ComponentReadHelper
 			TSplineOption.IButterflySpline => Make_Aki_UniverseEditor_Interface_Fbs_Component_IButterflySpline(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IButterflySpline>()), 
 			TSplineOption.ICommonSpline => Make_Aki_UniverseEditor_Interface_Fbs_Component_ICommonSpline(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.ICommonSpline>()), 
 			TSplineOption.IContinuesVariableSpeedMovementSpline => Make_Aki_UniverseEditor_Interface_Fbs_Component_IContinuesVariableSpeedMovementSpline(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IContinuesVariableSpeedMovementSpline>()), 
+			TSplineOption.IDynamicCameraSpline => Make_Aki_UniverseEditor_Interface_Fbs_Component_IDynamicCameraSpline(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IDynamicCameraSpline>()), 
 			TSplineOption.IEffectSpline => Make_Aki_UniverseEditor_Interface_Fbs_Component_IEffectSpline(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IEffectSpline>()), 
 			TSplineOption.ILevelAISpline => Make_Aki_UniverseEditor_Interface_Fbs_Component_ILevelAISpline(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.ILevelAISpline>()), 
 			TSplineOption.IMotorSlideSpline => Make_Aki_UniverseEditor_Interface_Fbs_Component_IMotorSlideSpline(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IMotorSlideSpline>()), 
@@ -4335,6 +4479,16 @@ public static class ComponentReadHelper
 		{
 			TAirWallSpawnStyle.IAirWallAlongSplineStyle => (Aki.TDConfigMgr.Component.IAirWallSpawnStyle)Make_Aki_UniverseEditor_Interface_Fbs_Component_IAirWallAlongSplineStyle(inst.SpawnStyle<Aki.UniverseEditor.Interface.Fbs.Component.IAirWallAlongSplineStyle>()), 
 			TAirWallSpawnStyle.IAirWallBothSidesStyle => Make_Aki_UniverseEditor_Interface_Fbs_Component_IAirWallBothSidesStyle(inst.SpawnStyle<Aki.UniverseEditor.Interface.Fbs.Component.IAirWallBothSidesStyle>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Component.IAirWallSpawnMode ReadAirWallSpawnerComponent_SpawnMode(IAirWallSpawnerComponent inst)
+	{
+		return inst.SpawnModeType switch
+		{
+			TAirWallSpawnMode.IAirWallChannelSpawnMode => (Aki.TDConfigMgr.Component.IAirWallSpawnMode)Make_Aki_UniverseEditor_Interface_Fbs_Component_IAirWallChannelSpawnMode(inst.SpawnMode<Aki.UniverseEditor.Interface.Fbs.Component.IAirWallChannelSpawnMode>()), 
+			TAirWallSpawnMode.IAirWallWholeSpawnMode => Make_Aki_UniverseEditor_Interface_Fbs_Component_IAirWallWholeSpawnMode(inst.SpawnMode<Aki.UniverseEditor.Interface.Fbs.Component.IAirWallWholeSpawnMode>()), 
 			_ => null, 
 		};
 	}
@@ -4424,6 +4578,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -4464,6 +4619,18 @@ public static class ComponentReadHelper
 		};
 	}
 
+	public static Aki.TDConfigMgr.Component.IMechaRailParkourInteractType ReadIExploreSkillMechaRailParkour_InteractType(Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillMechaRailParkour inst)
+	{
+		return inst.InteractTypeType switch
+		{
+			TMechaRailParkourInteract.IMechaRailParkourAttackDestroyInteract => (Aki.TDConfigMgr.Component.IMechaRailParkourInteractType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechaRailParkourAttackDestroyInteract(inst.InteractType<Aki.UniverseEditor.Interface.Fbs.Component.IMechaRailParkourAttackDestroyInteract>()), 
+			TMechaRailParkourInteract.IMechaRailParkourRailStuntInteract => Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechaRailParkourRailStuntInteract(inst.InteractType<Aki.UniverseEditor.Interface.Fbs.Component.IMechaRailParkourRailStuntInteract>()), 
+			TMechaRailParkourInteract.IMechaRailParkourSwingInteract => Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechaRailParkourSwingInteract(inst.InteractType<Aki.UniverseEditor.Interface.Fbs.Component.IMechaRailParkourSwingInteract>()), 
+			TMechaRailParkourInteract.IMechaRailParkourWallStuntInteract => Make_Aki_UniverseEditor_Interface_Fbs_Component_IMechaRailParkourWallStuntInteract(inst.InteractType<Aki.UniverseEditor.Interface.Fbs.Component.IMechaRailParkourWallStuntInteract>()), 
+			_ => null, 
+		};
+	}
+
 	public static Aki.TDConfigMgr.Component.IExploreSkillInteractType ReadIExploreSkillInteract_Option(Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillInteract inst)
 	{
 		return inst.OptionType switch
@@ -4473,6 +4640,7 @@ public static class ComponentReadHelper
 			TExploreSkillInteractOption.IExploreSkillEavesdrop => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillEavesdrop(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillEavesdrop>()), 
 			TExploreSkillInteractOption.IExploreSkillGraffitiPuzzle => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillGraffitiPuzzle(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillGraffitiPuzzle>()), 
 			TExploreSkillInteractOption.IExploreSkillLonelyDollPollutant => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillLonelyDollPollutant(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillLonelyDollPollutant>()), 
+			TExploreSkillInteractOption.IExploreSkillMechaRailParkour => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillMechaRailParkour(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillMechaRailParkour>()), 
 			TExploreSkillInteractOption.IExploreSkillMechascoutDrag => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillMechascoutDrag(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillMechascoutDrag>()), 
 			TExploreSkillInteractOption.IExploreSkillPullGiant => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillPullGiant(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillPullGiant>()), 
 			TExploreSkillInteractOption.IExploreSkillPullStatue => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillPullStatue(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillPullStatue>()), 
@@ -4531,6 +4699,7 @@ public static class ComponentReadHelper
 			TExploreSkillInteractOption.IExploreSkillEavesdrop => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillEavesdrop(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillEavesdrop>()), 
 			TExploreSkillInteractOption.IExploreSkillGraffitiPuzzle => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillGraffitiPuzzle(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillGraffitiPuzzle>()), 
 			TExploreSkillInteractOption.IExploreSkillLonelyDollPollutant => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillLonelyDollPollutant(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillLonelyDollPollutant>()), 
+			TExploreSkillInteractOption.IExploreSkillMechaRailParkour => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillMechaRailParkour(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillMechaRailParkour>()), 
 			TExploreSkillInteractOption.IExploreSkillMechascoutDrag => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillMechascoutDrag(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillMechascoutDrag>()), 
 			TExploreSkillInteractOption.IExploreSkillPullGiant => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillPullGiant(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillPullGiant>()), 
 			TExploreSkillInteractOption.IExploreSkillPullStatue => Make_Aki_UniverseEditor_Interface_Fbs_Component_IExploreSkillPullStatue(inst.Option<Aki.UniverseEditor.Interface.Fbs.Component.IExploreSkillPullStatue>()), 
@@ -4723,6 +4892,16 @@ public static class ComponentReadHelper
 		};
 	}
 
+	public static Aki.TDConfigMgr.Component.IFollowShooterConfig ReadFollowShooterComponent_TypeConfig(IFollowShooterComponent inst)
+	{
+		return inst.TypeConfigType switch
+		{
+			TFollowShooterConfig.IFollowShooterBlackRockGunConfig => (Aki.TDConfigMgr.Component.IFollowShooterConfig)Make_Aki_UniverseEditor_Interface_Fbs_Component_IFollowShooterBlackRockGunConfig(inst.TypeConfig<Aki.UniverseEditor.Interface.Fbs.Component.IFollowShooterBlackRockGunConfig>()), 
+			TFollowShooterConfig.IFollowShooterJellyFishConfig => Make_Aki_UniverseEditor_Interface_Fbs_Component_IFollowShooterJellyFishConfig(inst.TypeConfig<Aki.UniverseEditor.Interface.Fbs.Component.IFollowShooterJellyFishConfig>()), 
+			_ => null, 
+		};
+	}
+
 	public static Aki.TDConfigMgr.Component.IConnectorLogicType ReadConnectorComponent_LogicType(IConnectorComponent inst)
 	{
 		return inst.LogicTypeType switch
@@ -4750,6 +4929,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -4764,6 +4944,7 @@ public static class ComponentReadHelper
 			THitBulletType.IHitBulletTypeAllCharacterAttack => (Aki.TDConfigMgr.Component.IHitBulletType)Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeAllCharacterAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeAllCharacterAttack>()), 
 			THitBulletType.IHitBulletTypeCrystalAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeCrystalAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeCrystalAttack>()), 
 			THitBulletType.IHitBulletTypeFixedBulletId => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeFixedBulletId(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeFixedBulletId>()), 
+			THitBulletType.IHitBulletTypeMechaAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeMechaAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeMechaAttack>()), 
 			THitBulletType.IHitBulletTypeOnlyDropAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypeOnlyDropAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypeOnlyDropAttack>()), 
 			THitBulletType.IHitBulletTypePlayerAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerAttack>()), 
 			THitBulletType.IHitBulletTypePlayerOrThrenodianAttack => Make_Aki_UniverseEditor_Interface_Fbs_Component_IHitBulletTypePlayerOrThrenodianAttack(inst.HitBullet<Aki.UniverseEditor.Interface.Fbs.Component.IHitBulletTypePlayerOrThrenodianAttack>()), 
@@ -4840,6 +5021,9 @@ public static class ComponentReadHelper
 				break;
 			case TVehicleFeature.IPerformanceVehicleFeature:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_IPerformanceVehicleFeature(inst.VehicleFeatures<Aki.UniverseEditor.Interface.Fbs.Component.IPerformanceVehicleFeature>(i)));
+				break;
+			case TVehicleFeature.IRoleRideAnimVehicleFeature:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_IRoleRideAnimVehicleFeature(inst.VehicleFeatures<Aki.UniverseEditor.Interface.Fbs.Component.IRoleRideAnimVehicleFeature>(i)));
 				break;
 			case TVehicleFeature.ISharingVehicleFeature:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_ISharingVehicleFeature(inst.VehicleFeatures<Aki.UniverseEditor.Interface.Fbs.Component.ISharingVehicleFeature>(i)));
@@ -4961,6 +5145,16 @@ public static class ComponentReadHelper
 		};
 	}
 
+	public static Aki.TDConfigMgr.Component.ISceneItemAiPatrolType ReadISceneItemPatrol_PatrolType(Aki.UniverseEditor.Interface.Fbs.Component.ISceneItemPatrol inst)
+	{
+		return inst.PatrolTypeType switch
+		{
+			TSceneItemAiPatrolType.ISceneItemAiPatrolByGameTime => (Aki.TDConfigMgr.Component.ISceneItemAiPatrolType)Make_Aki_UniverseEditor_Interface_Fbs_Component_ISceneItemAiPatrolByGameTime(inst.PatrolType<Aki.UniverseEditor.Interface.Fbs.Component.ISceneItemAiPatrolByGameTime>()), 
+			TSceneItemAiPatrolType.ISceneItemAiPatrolBySpline => Make_Aki_UniverseEditor_Interface_Fbs_Component_ISceneItemAiPatrolBySpline(inst.PatrolType<Aki.UniverseEditor.Interface.Fbs.Component.ISceneItemAiPatrolBySpline>()), 
+			_ => null, 
+		};
+	}
+
 	public static Aki.TDConfigMgr.AutoGenerated.IVar.VarRef ReadWalkingPatternComponent_ScoreVar(IWalkingPatternComponent inst)
 	{
 		return inst.ScoreVarType switch
@@ -5062,6 +5256,9 @@ public static class ComponentReadHelper
 				break;
 			case TProceduralVisual.ISearchlightRotate:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_ISearchlightRotate(inst.Configs<Aki.UniverseEditor.Interface.Fbs.Component.ISearchlightRotate>(i)));
+				break;
+			case TProceduralVisual.ISyncPlayerCameraRotation:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Component_ISyncPlayerCameraRotation(inst.Configs<Aki.UniverseEditor.Interface.Fbs.Component.ISyncPlayerCameraRotation>(i)));
 				break;
 			default:
 				list.Add(null);
@@ -5310,6 +5507,28 @@ public static class ComponentReadHelper
 		};
 	}
 
+	public static List<Aki.TDConfigMgr.AutoGenerated.IShape.ITriggerShape> ReadIFrequencyPaintConfig_Ranges(Aki.UniverseEditor.Interface.Fbs.Component.IFrequencyPaintConfig inst)
+	{
+		int rangesLength = inst.RangesLength;
+		List<Aki.TDConfigMgr.AutoGenerated.IShape.ITriggerShape> list = new List<Aki.TDConfigMgr.AutoGenerated.IShape.ITriggerShape>(rangesLength);
+		for (int i = 0; i < rangesLength; i++)
+		{
+			switch (inst.RangesType(i))
+			{
+			case TFrequencyPaintRange.Aki_UniverseEditor_Interface_Fbs_Shape_IBoxTriggerShape:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Shape_IBoxTriggerShape(inst.Ranges<Aki.UniverseEditor.Interface.Fbs.Shape.IBoxTriggerShape>(i)));
+				break;
+			case TFrequencyPaintRange.Aki_UniverseEditor_Interface_Fbs_Shape_ISphereTriggerShape:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Shape_ISphereTriggerShape(inst.Ranges<Aki.UniverseEditor.Interface.Fbs.Shape.ISphereTriggerShape>(i)));
+				break;
+			default:
+				list.Add(null);
+				break;
+			}
+		}
+		return list;
+	}
+
 	public static List<Aki.TDConfigMgr.AutoGenerated.IShape.ITriggerShape> ReadFrequencyPaintComponent_Ranges(IFrequencyPaintComponent inst)
 	{
 		int rangesLength = inst.RangesLength;
@@ -5332,24 +5551,56 @@ public static class ComponentReadHelper
 		return list;
 	}
 
-	public static Aki.TDConfigMgr.Component.ICircuitConnectLayoutBase ReadICircuitConnectLayout_ElementType(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectLayout inst)
-	{
-		return inst.ElementTypeType switch
-		{
-			TCircuitConnectLayoutType.ICircuitConnectCurveLayout => (Aki.TDConfigMgr.Component.ICircuitConnectLayoutBase)Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectCurveLayout(inst.ElementType<Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectCurveLayout>()), 
-			TCircuitConnectLayoutType.ICircuitConnectOutputPortLayout => Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectOutputPortLayout(inst.ElementType<Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectOutputPortLayout>()), 
-			TCircuitConnectLayoutType.ICircuitConnectPowerPortLayout => Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectPowerPortLayout(inst.ElementType<Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectPowerPortLayout>()), 
-			TCircuitConnectLayoutType.ICircuitConnectStraightLayout => Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectStraightLayout(inst.ElementType<Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectStraightLayout>()), 
-			_ => null, 
-		};
-	}
-
-	public static Aki.TDConfigMgr.Component.ICircuitConnectModeBase ReadICircuitConnectLevelData_Mode(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectLevelData inst)
+	public static Aki.TDConfigMgr.Component.ICircuitConnectModeBase ReadICircuitConnect_Mode(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnect inst)
 	{
 		return inst.ModeType switch
 		{
 			TCircuitConnectMode.ICircuitConnectThreeRings => (Aki.TDConfigMgr.Component.ICircuitConnectModeBase)Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectThreeRings(inst.Mode<Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectThreeRings>()), 
 			TCircuitConnectMode.ICircuitConnectTwoRings => Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectTwoRings(inst.Mode<Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectTwoRings>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Component.ICircuitConnectPowerOutputDirectionBase ReadICircuitConnect_PowerOutputDirection(Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnect inst)
+	{
+		return inst.PowerOutputDirectionType switch
+		{
+			TCircuitConnectPowerOutputDirection.ICircuitConnectPowerOutputInward => (Aki.TDConfigMgr.Component.ICircuitConnectPowerOutputDirectionBase)Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectPowerOutputInward(inst.PowerOutputDirection<Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectPowerOutputInward>()), 
+			TCircuitConnectPowerOutputDirection.ICircuitConnectPowerOutputOutward => Make_Aki_UniverseEditor_Interface_Fbs_Component_ICircuitConnectPowerOutputOutward(inst.PowerOutputDirection<Aki.UniverseEditor.Interface.Fbs.Component.ICircuitConnectPowerOutputOutward>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Component.IBlackRockGunAbilityBase ReadIBlackRockGunAbilityResponse_Ability(Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunAbilityResponse inst)
+	{
+		return inst.AbilityType switch
+		{
+			TBlackRockGunAbility.IBlackRockGunBounceAbility => (Aki.TDConfigMgr.Component.IBlackRockGunAbilityBase)Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunBounceAbility(inst.Ability<Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunBounceAbility>()), 
+			TBlackRockGunAbility.IBlackRockGunMistAbility => Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunMistAbility(inst.Ability<Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunMistAbility>()), 
+			TBlackRockGunAbility.IBlackRockGunMoveAbility => Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunMoveAbility(inst.Ability<Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunMoveAbility>()), 
+			TBlackRockGunAbility.IBlackRockGunRotateAbility => Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunRotateAbility(inst.Ability<Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunRotateAbility>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Component.IBlackRockGunAbilityBase ReadIBlackRockGunGameplay_Ability(Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunGameplay inst)
+	{
+		return inst.AbilityType switch
+		{
+			TBlackRockGunAbility.IBlackRockGunBounceAbility => (Aki.TDConfigMgr.Component.IBlackRockGunAbilityBase)Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunBounceAbility(inst.Ability<Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunBounceAbility>()), 
+			TBlackRockGunAbility.IBlackRockGunMistAbility => Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunMistAbility(inst.Ability<Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunMistAbility>()), 
+			TBlackRockGunAbility.IBlackRockGunMoveAbility => Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunMoveAbility(inst.Ability<Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunMoveAbility>()), 
+			TBlackRockGunAbility.IBlackRockGunRotateAbility => Make_Aki_UniverseEditor_Interface_Fbs_Component_IBlackRockGunRotateAbility(inst.Ability<Aki.UniverseEditor.Interface.Fbs.Component.IBlackRockGunRotateAbility>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Component.IAbilityTransferRoleBase ReadIAbilityTransferStateConfig_Role(Aki.UniverseEditor.Interface.Fbs.Component.IAbilityTransferStateConfig inst)
+	{
+		return inst.RoleType switch
+		{
+			TAbilityTransferRole.IAbilityTransferConsumer => (Aki.TDConfigMgr.Component.IAbilityTransferRoleBase)Make_Aki_UniverseEditor_Interface_Fbs_Component_IAbilityTransferConsumer(inst.Role<Aki.UniverseEditor.Interface.Fbs.Component.IAbilityTransferConsumer>()), 
+			TAbilityTransferRole.IAbilityTransferProducer => Make_Aki_UniverseEditor_Interface_Fbs_Component_IAbilityTransferProducer(inst.Role<Aki.UniverseEditor.Interface.Fbs.Component.IAbilityTransferProducer>()), 
 			_ => null, 
 		};
 	}
@@ -5432,7 +5683,6 @@ public static class ComponentReadHelper
 			IComponentBase_Union.IItemFoundation2 => Make_Aki_UniverseEditor_Interface_Fbs_Component_IItemFoundation2(inst.Value<IItemFoundation2>()), 
 			IComponentBase_Union.IPullingFoundation => Make_Aki_UniverseEditor_Interface_Fbs_Component_IPullingFoundation(inst.Value<IPullingFoundation>()), 
 			IComponentBase_Union.ILevelPlayComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_ILevelPlayComponent(inst.Value<ILevelPlayComponent>()), 
-			IComponentBase_Union.IDynamicLevelPlayComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_IDynamicLevelPlayComponent(inst.Value<IDynamicLevelPlayComponent>()), 
 			IComponentBase_Union.IVisionComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_IVisionComponent(inst.Value<IVisionComponent>()), 
 			IComponentBase_Union.IVisionCaptureComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_IVisionCaptureComponent(inst.Value<IVisionCaptureComponent>()), 
 			IComponentBase_Union.IAdsorbComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_IAdsorbComponent(inst.Value<IAdsorbComponent>()), 
@@ -5582,6 +5832,8 @@ public static class ComponentReadHelper
 			IComponentBase_Union.INoiseRemovalComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_INoiseRemovalComponent(inst.Value<INoiseRemovalComponent>()), 
 			IComponentBase_Union.IFrequencyPaintComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_IFrequencyPaintComponent(inst.Value<IFrequencyPaintComponent>()), 
 			IComponentBase_Union.ITurntableConnectorComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_ITurntableConnectorComponent(inst.Value<ITurntableConnectorComponent>()), 
+			IComponentBase_Union.IAbilityTransferComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_IAbilityTransferComponent(inst.Value<IAbilityTransferComponent>()), 
+			IComponentBase_Union.ISceneRadioEmitComponent => Make_Aki_UniverseEditor_Interface_Fbs_Component_ISceneRadioEmitComponent(inst.Value<ISceneRadioEmitComponent>()), 
 			_ => null, 
 		};
 	}

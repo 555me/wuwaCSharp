@@ -11,11 +11,11 @@ public sealed class MailDeleteNotify : IMessage<MailDeleteNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 14;
+	public const int IdFieldNumber = 9;
 
 	private string id_ = "";
 
-	public const int ReasonFieldNumber = 4;
+	public const int ReasonFieldNumber = 3;
 
 	private MailDeleteReason reason_;
 
@@ -153,12 +153,12 @@ public sealed class MailDeleteNotify : IMessage<MailDeleteNotify>, IMessage, IEq
 	{
 		if (Reason != MailDeleteReason.OverTime)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)Reason);
 		}
 		if (Id.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)74);
 			output.WriteString(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MailDeleteNotify : IMessage<MailDeleteNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 24u:
 				Reason = (MailDeleteReason)input.ReadEnum();
 				break;
-			case 114u:
+			case 74u:
 				Id = input.ReadString();
 				break;
 			}

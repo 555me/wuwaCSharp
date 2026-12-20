@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 using Aki.Config;
 using Aki.Protocol;
 using Aki.TDConfigMgr.Component;
@@ -14,42 +15,769 @@ using CSharpScript.Game.NewWorld.SceneItem.Common.Component;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using Google.Protobuf;
+using Sharphereal.UniTaskExtensions.Threading.Tasks;
 using UnrealEngine;
 
 namespace CSharpScript.Game.LevelGamePlay.DollGrabMachine;
 
 public class SceneItemDollGrabMachineComponent : EntityComponent
 {
+	private enum EDollSequenceInitializationJob
+	{
+		Light,
+		Claw
+	}
+
+	private sealed class DollActorInitializationContext
+	{
+		public readonly AActor ItemPoolActor;
+
+		public readonly List<BP_DollActor_C> DollActors = new List<BP_DollActor_C>();
+
+		public readonly List<AActor> BoundaryTriggers = new List<AActor>();
+
+		public readonly List<AActor> EndlessSpawnActors = new List<AActor>();
+
+		public readonly List<BP_DollGrabMahcineConveyorBelt_C> ConveyorActors = new List<BP_DollGrabMahcineConveyorBelt_C>();
+
+		public readonly List<AActor> TeleportGroups = new List<AActor>();
+
+		public readonly List<BP_DollActor_C> PendingVisibilityActors = new List<BP_DollActor_C>();
+
+		public readonly HashSet<BP_DollActor_C> PendingVisibilityActorSet = new HashSet<BP_DollActor_C>();
+
+		public readonly List<EDollSequenceInitializationJob> SequenceJobs = new List<EDollSequenceInitializationJob>
+		{
+			EDollSequenceInitializationJob.Light,
+			EDollSequenceInitializationJob.Claw
+		};
+
+		public readonly Stopwatch SequenceWaitTime = new Stopwatch();
+
+		public readonly Stopwatch PendingLightWaitTime = new Stopwatch();
+
+		public EDollGrabMachineLightGroupState? PendingLightState;
+
+		public int LightStateRequestVersion;
+
+		public bool IsLightSequenceInitialized;
+
+		public bool IsLightSequenceInitializing;
+
+		public bool IsApplyingLightState;
+
+		public AKuroLevelSequenceActor? LightSequenceActor;
+
+		public BP_ConveyorBelt_C? ConveyorMeshActor;
+
+		public BP_DollActor_C? DollActorInProgress;
+
+		public int DollIndex;
+
+		public int BoundaryIndex;
+
+		public int EndlessSpawnIndex;
+
+		public int ConveyorIndex;
+
+		public int TeleportIndex;
+
+		public int VisibilityIndex;
+
+		public int RunVersion;
+
+		public bool IsConveyorMeshInitialized;
+
+		public bool IsRunning;
+
+		public bool HasFailed;
+
+		public DollActorInitializationContext(AActor itemPoolActor)
+		{
+			ItemPoolActor = itemPoolActor;
+		}
+	}
+
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetDollActorEndlessMaterial_003Ed__141 : IAsyncStateMachine
+	private struct _003CInitializeDollActorsAsync_003Ed__149 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
+		public SceneItemDollGrabMachineComponent _003C_003E4__this;
+
+		public DollActorInitializationContext context;
+
+		public int runVersion;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			SceneItemDollGrabMachineComponent sceneItemDollGrabMachineComponent = _003C_003E4__this;
+			try
+			{
+				try
+				{
+					if (num != 0)
+					{
+						goto IL_052e;
+					}
+					Awaiter val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0073;
+					IL_0340:
+					if (context.ConveyorIndex >= context.ConveyorActors.Count)
+					{
+						goto IL_03d6;
+					}
+					bool flag = sceneItemDollGrabMachineComponent.InitConveyorActor(context.ConveyorActors[context.ConveyorIndex], context, runVersion);
+					if (flag)
+					{
+						context.ConveyorIndex++;
+					}
+					if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+					{
+						if (flag)
+						{
+							goto IL_03d6;
+						}
+						sceneItemDollGrabMachineComponent.FailDollActorInitialization(context, "履带Actor");
+					}
+					goto end_IL_0011;
+					IL_052e:
+					if (sceneItemDollGrabMachineComponent.HasPendingActorInitialization(context))
+					{
+						UniTask val2 = UniTaskEx.NextFrame();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeDollActorsAsync_003Ed__149>(ref val, ref this);
+							return;
+						}
+						goto IL_0073;
+					}
+					if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+					{
+						sceneItemDollGrabMachineComponent.AreDollActorsInitializedInternal = true;
+					}
+					goto end_IL_0011;
+					IL_044f:
+					if (context.TeleportIndex >= context.TeleportGroups.Count)
+					{
+						goto IL_04e5;
+					}
+					bool flag2 = sceneItemDollGrabMachineComponent.InitTeleportTriggerActor(context.TeleportGroups[context.TeleportIndex], context, runVersion);
+					if (flag2)
+					{
+						context.TeleportIndex++;
+					}
+					if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+					{
+						if (flag2)
+						{
+							goto IL_04e5;
+						}
+						sceneItemDollGrabMachineComponent.FailDollActorInitialization(context, "传送门组");
+					}
+					goto end_IL_0011;
+					IL_0073:
+					val.GetResult();
+					if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+					{
+						if (context.DollIndex >= context.DollActors.Count)
+						{
+							while (context.VisibilityIndex < context.PendingVisibilityActors.Count)
+							{
+								BP_DollActor_C bP_DollActor_C = context.PendingVisibilityActors[context.VisibilityIndex++];
+								if (context.PendingVisibilityActorSet.Remove(bP_DollActor_C) && ((UnrealObject)bP_DollActor_C).IsValid() && sceneItemDollGrabMachineComponent.DollItemMap.TryGetValue(bP_DollActor_C.Id, out DollGrabMachineItem value) && value.ItemActor == bP_DollActor_C && !sceneItemDollGrabMachineComponent.IsActiveInternal)
+								{
+									context.DollActorInProgress = bP_DollActor_C;
+									sceneItemDollGrabMachineComponent.ApplyDollInitialVisibility(bP_DollActor_C, value);
+									context.DollActorInProgress = null;
+									break;
+								}
+							}
+							goto IL_0207;
+						}
+						context.DollActorInProgress = context.DollActors[context.DollIndex];
+						bool flag3 = sceneItemDollGrabMachineComponent.InitDollItem(context.DollActorInProgress, context, runVersion);
+						context.DollActorInProgress = null;
+						if (flag3)
+						{
+							context.DollIndex++;
+						}
+						if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+						{
+							if (flag3)
+							{
+								goto IL_0207;
+							}
+							sceneItemDollGrabMachineComponent.FailDollActorInitialization(context, "DollActor");
+						}
+					}
+					goto end_IL_0011;
+					IL_0207:
+					if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+					{
+						if (context.BoundaryIndex >= context.BoundaryTriggers.Count)
+						{
+							goto IL_02aa;
+						}
+						bool flag4 = sceneItemDollGrabMachineComponent.InitBoundaryTrigger(context.BoundaryTriggers[context.BoundaryIndex]);
+						if (flag4)
+						{
+							context.BoundaryIndex++;
+						}
+						if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+						{
+							if (flag4)
+							{
+								goto IL_02aa;
+							}
+							sceneItemDollGrabMachineComponent.FailDollActorInitialization(context, "边界Trigger");
+						}
+					}
+					goto end_IL_0011;
+					IL_02aa:
+					if (context.EndlessSpawnIndex >= context.EndlessSpawnActors.Count)
+					{
+						goto IL_0340;
+					}
+					bool flag5 = sceneItemDollGrabMachineComponent.InitEndlessSpawnPoint(context.EndlessSpawnActors[context.EndlessSpawnIndex], context, runVersion);
+					if (flag5)
+					{
+						context.EndlessSpawnIndex++;
+					}
+					if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+					{
+						if (flag5)
+						{
+							goto IL_0340;
+						}
+						sceneItemDollGrabMachineComponent.FailDollActorInitialization(context, "无尽生成点");
+					}
+					goto end_IL_0011;
+					IL_03d6:
+					if (context.IsConveyorMeshInitialized)
+					{
+						goto IL_044f;
+					}
+					BP_ConveyorBelt_C? conveyorMeshActor = context.ConveyorMeshActor;
+					if (conveyorMeshActor == null || !((UnrealObject)conveyorMeshActor).IsValid())
+					{
+						sceneItemDollGrabMachineComponent.FailDollActorInitialization(context, "履带Mesh");
+					}
+					else
+					{
+						context.ConveyorMeshActor.RunningSpeed = 0f;
+						context.IsConveyorMeshInitialized = true;
+						if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion))
+						{
+							goto IL_044f;
+						}
+					}
+					goto end_IL_0011;
+					IL_04e5:
+					bool flag6 = sceneItemDollGrabMachineComponent.ProcessDollSequenceJob(context, runVersion);
+					if (sceneItemDollGrabMachineComponent.IsDollActorInitializationCurrent(context, runVersion) && flag6)
+					{
+						if (!sceneItemDollGrabMachineComponent.HasPendingCoreActorInitialization(context))
+						{
+							sceneItemDollGrabMachineComponent.AreDollActorsInitializedInternal = true;
+						}
+						goto IL_052e;
+					}
+					end_IL_0011:;
+				}
+				catch (Exception item)
+				{
+					if (context == sceneItemDollGrabMachineComponent.ActorInitializationContext && context.RunVersion == runVersion)
+					{
+						context.HasFailed = true;
+						sceneItemDollGrabMachineComponent.AreDollActorsInitializedInternal = false;
+					}
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] Actor分帧初始化失败", new ReadOnlySpan<(string, object)>(("exception", (object)item)));
+				}
+				finally
+				{
+					if (num < 0 && context.RunVersion == runVersion)
+					{
+						context.IsRunning = false;
+						context.DollActorInProgress = null;
+						context.SequenceWaitTime.Stop();
+						context.PendingLightWaitTime.Stop();
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPrepareDollGameplayAsync_003Ed__117 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
+
+		public SceneItemDollGrabMachineComponent _003C_003E4__this;
+
+		public CancellationToken cancellationToken;
+
+		private int _003CpreparationVersion_003E5__2;
+
+		private Awaiter<bool> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			SceneItemDollGrabMachineComponent sceneItemDollGrabMachineComponent = _003C_003E4__this;
+			bool result;
+			try
+			{
+				if (num != 0)
+				{
+					_003CpreparationVersion_003E5__2 = sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion;
+				}
+				try
+				{
+					Awaiter<bool> val;
+					if (num != 0)
+					{
+						val = sceneItemDollGrabMachineComponent.PrepareDollGameplayInternalAsync(cancellationToken).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrepareDollGameplayAsync_003Ed__117>(ref val, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					result = val.GetResult();
+				}
+				catch (Exception item)
+				{
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机玩法准备失败", new ReadOnlySpan<(string, object)>(("exception", (object)item)));
+					if (sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion == _003CpreparationVersion_003E5__2 + 1)
+					{
+						sceneItemDollGrabMachineComponent.CancelDollCollisionPreparation();
+					}
+					result = false;
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPrepareDollGameplayInternalAsync_003Ed__118 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
+
+		public CancellationToken cancellationToken;
+
+		public SceneItemDollGrabMachineComponent _003C_003E4__this;
+
+		private int _003CpreparationVersion_003E5__2;
+
+		private AActor _003CitemPoolActor_003E5__3;
+
+		private DollActorInitializationContext _003CinitializationContext_003E5__4;
+
+		private List<DollGrabMachineItem> _003Citems_003E5__5;
+
+		private int _003CrestoredInFrame_003E5__6;
+
+		private Awaiter _003C_003Eu__1;
+
+		private int _003Ci_003E5__7;
+
+		private void MoveNext()
+		{
+			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d7: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			SceneItemDollGrabMachineComponent sceneItemDollGrabMachineComponent = _003C_003E4__this;
+			bool result;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0146;
+				}
+				if (num == 1)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_040c;
+				}
+				if (cancellationToken.IsCancellationRequested || !((EntityComponent)sceneItemDollGrabMachineComponent).Valid)
+				{
+					goto IL_005e;
+				}
+				SceneItemActorComponent? actorComp = sceneItemDollGrabMachineComponent.ActorComp;
+				if (actorComp == null || !actorComp.GetIsSceneInteractionLoadCompleted())
+				{
+					goto IL_005e;
+				}
+				AActor? dollItemPoolActor = sceneItemDollGrabMachineComponent.DollItemPoolActor;
+				if (dollItemPoolActor == null || !((UnrealObject)dollItemPoolActor).IsValid())
+				{
+					goto IL_005e;
+				}
+				if (!sceneItemDollGrabMachineComponent.AreDollCollisionsPreparedInternal || !sceneItemDollGrabMachineComponent.AreDollActorsInitializedInternal)
+				{
+					_003CpreparationVersion_003E5__2 = ++sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion;
+					_003CitemPoolActor_003E5__3 = sceneItemDollGrabMachineComponent.DollItemPoolActor;
+					_003CinitializationContext_003E5__4 = sceneItemDollGrabMachineComponent.ActorInitializationContext;
+					goto IL_01cb;
+				}
+				result = !cancellationToken.IsCancellationRequested;
+				goto end_IL_000e;
+				IL_0146:
+				val.GetResult();
+				if (!cancellationToken.IsCancellationRequested && _003CpreparationVersion_003E5__2 == sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion && _003CinitializationContext_003E5__4 == sceneItemDollGrabMachineComponent.ActorInitializationContext && ((EntityComponent)sceneItemDollGrabMachineComponent).Valid)
+				{
+					SceneItemActorComponent? actorComp2 = sceneItemDollGrabMachineComponent.ActorComp;
+					if (actorComp2 != null && actorComp2.GetIsSceneInteractionLoadCompleted() && sceneItemDollGrabMachineComponent.DollItemPoolActor == _003CitemPoolActor_003E5__3 && ((UnrealObject)_003CitemPoolActor_003E5__3).IsValid())
+					{
+						goto IL_01cb;
+					}
+				}
+				if (_003CpreparationVersion_003E5__2 == sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion)
+				{
+					sceneItemDollGrabMachineComponent.CancelDollCollisionPreparation();
+				}
+				result = false;
+				goto end_IL_000e;
+				IL_0473:
+				if (_003CpreparationVersion_003E5__2 == sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion)
+				{
+					sceneItemDollGrabMachineComponent.CancelDollCollisionPreparation();
+				}
+				result = false;
+				goto end_IL_000e;
+				IL_0423:
+				UniTask val2;
+				if (_003Ci_003E5__7 < _003Citems_003E5__5.Count)
+				{
+					if (cancellationToken.IsCancellationRequested || _003CpreparationVersion_003E5__2 != sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion || !((EntityComponent)sceneItemDollGrabMachineComponent).Valid)
+					{
+						goto IL_032a;
+					}
+					SceneItemActorComponent? actorComp3 = sceneItemDollGrabMachineComponent.ActorComp;
+					if (actorComp3 == null || !actorComp3.GetIsSceneInteractionLoadCompleted() || sceneItemDollGrabMachineComponent.DollItemPoolActor != _003CitemPoolActor_003E5__3 || !((UnrealObject)_003CitemPoolActor_003E5__3).IsValid())
+					{
+						goto IL_032a;
+					}
+					BP_DollActor_C itemActor = _003Citems_003E5__5[_003Ci_003E5__7].ItemActor;
+					if (sceneItemDollGrabMachineComponent.RestoreDollCollisionProfile(itemActor, out var profileChanged))
+					{
+						if (profileChanged)
+						{
+							_003CrestoredInFrame_003E5__6++;
+							if (_003CrestoredInFrame_003E5__6 >= 8 && _003Ci_003E5__7 + 1 < _003Citems_003E5__5.Count)
+							{
+								_003CrestoredInFrame_003E5__6 = 0;
+								val2 = UniTaskEx.NextFrame();
+								val = val2.GetAwaiter();
+								if (!val.IsCompleted)
+								{
+									num = (_003C_003E1__state = 1);
+									_003C_003Eu__1 = val;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareDollGameplayInternalAsync_003Ed__118>(ref val, ref this);
+									return;
+								}
+								goto IL_040c;
+							}
+						}
+						goto IL_0413;
+					}
+					sceneItemDollGrabMachineComponent.CancelDollCollisionPreparation();
+					result = false;
+				}
+				else
+				{
+					if (cancellationToken.IsCancellationRequested || _003CpreparationVersion_003E5__2 != sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion || !((EntityComponent)sceneItemDollGrabMachineComponent).Valid)
+					{
+						goto IL_0473;
+					}
+					SceneItemActorComponent? actorComp4 = sceneItemDollGrabMachineComponent.ActorComp;
+					if (actorComp4 == null || !actorComp4.GetIsSceneInteractionLoadCompleted())
+					{
+						goto IL_0473;
+					}
+					sceneItemDollGrabMachineComponent.AreDollCollisionsPreparedInternal = true;
+					result = true;
+				}
+				goto end_IL_000e;
+				IL_005e:
+				result = false;
+				goto end_IL_000e;
+				IL_01cb:
+				if (!sceneItemDollGrabMachineComponent.AreDollActorsInitializedInternal)
+				{
+					if (_003CinitializationContext_003E5__4 != null && !_003CinitializationContext_003E5__4.HasFailed && _003CinitializationContext_003E5__4.IsRunning)
+					{
+						val2 = UniTaskEx.NextFrame();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareDollGameplayInternalAsync_003Ed__118>(ref val, ref this);
+							return;
+						}
+						goto IL_0146;
+					}
+					sceneItemDollGrabMachineComponent.CancelDollCollisionPreparation();
+					result = false;
+				}
+				else
+				{
+					if (_003CinitializationContext_003E5__4 != null && !_003CinitializationContext_003E5__4.HasFailed && _003CinitializationContext_003E5__4 == sceneItemDollGrabMachineComponent.ActorInitializationContext)
+					{
+						AActor? dropTriggerActor = sceneItemDollGrabMachineComponent.DropTriggerActor;
+						if (dropTriggerActor != null)
+						{
+							dropTriggerActor.SetActorEnableCollision(false);
+						}
+						List<AActor>.Enumerator enumerator = sceneItemDollGrabMachineComponent.TeleportTriggerActorList.GetEnumerator();
+						try
+						{
+							while (enumerator.MoveNext())
+							{
+								enumerator.Current.SetActorEnableCollision(false);
+							}
+						}
+						finally
+						{
+							if (num < 0)
+							{
+								((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+							}
+						}
+						_003Citems_003E5__5 = new List<DollGrabMachineItem>(sceneItemDollGrabMachineComponent.DollItemMap.Count);
+						Dictionary<int, DollGrabMachineItem>.ValueCollection.Enumerator enumerator2 = sceneItemDollGrabMachineComponent.DollItemMap.Values.GetEnumerator();
+						try
+						{
+							while (enumerator2.MoveNext())
+							{
+								DollGrabMachineItem current = enumerator2.Current;
+								if (!sceneItemDollGrabMachineComponent.GrabbedItemList.Contains(current.ItemId))
+								{
+									_003Citems_003E5__5.Add(current);
+								}
+							}
+						}
+						finally
+						{
+							if (num < 0)
+							{
+								((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+							}
+						}
+						_003CrestoredInFrame_003E5__6 = 0;
+						_003Ci_003E5__7 = 0;
+						goto IL_0423;
+					}
+					sceneItemDollGrabMachineComponent.CancelDollCollisionPreparation();
+					result = false;
+				}
+				goto end_IL_000e;
+				IL_032a:
+				if (_003CpreparationVersion_003E5__2 == sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion)
+				{
+					sceneItemDollGrabMachineComponent.CancelDollCollisionPreparation();
+				}
+				result = false;
+				goto end_IL_000e;
+				IL_040c:
+				val.GetResult();
+				goto IL_0413;
+				IL_0413:
+				_003Ci_003E5__7++;
+				goto IL_0423;
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003CitemPoolActor_003E5__3 = null;
+				_003CinitializationContext_003E5__4 = null;
+				_003Citems_003E5__5 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003CitemPoolActor_003E5__3 = null;
+			_003CinitializationContext_003E5__4 = null;
+			_003Citems_003E5__5 = null;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CSetDollActorEndlessMaterial_003Ed__184 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public SceneItemDollGrabMachineComponent _003C_003E4__this;
+
 		public DollGrabMachineItem itemInfo;
 
-		private USkeletalMeshComponent _003CskeletalMeshComponent_003E5__2;
+		private DollActorInitializationContext _003Ccontext_003E5__2;
+
+		private BP_DollActor_C _003CdollActor_003E5__3;
+
+		private USkeletalMeshComponent _003CskeletalMeshComponent_003E5__4;
 
 		private Awaiter<UMaterialInterface?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
+			SceneItemDollGrabMachineComponent sceneItemDollGrabMachineComponent = _003C_003E4__this;
 			try
 			{
 				Awaiter<UMaterialInterface> val;
@@ -58,53 +786,65 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0105;
+					goto IL_0139;
 				}
-				BP_DollActor_C? itemActor = itemInfo.ItemActor;
-				UActorComponent obj = ((itemActor != null) ? ((AActor)itemActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(USkeletalMeshComponent.StaticClass())) : null);
-				_003CskeletalMeshComponent_003E5__2 = (USkeletalMeshComponent)(object)((obj is USkeletalMeshComponent) ? obj : null);
-				if (_003CskeletalMeshComponent_003E5__2 != null)
+				_003Ccontext_003E5__2 = sceneItemDollGrabMachineComponent.ActorInitializationContext;
+				_003CdollActor_003E5__3 = itemInfo.ItemActor;
+				BP_DollActor_C bP_DollActor_C = _003CdollActor_003E5__3;
+				if (bP_DollActor_C != null && ((UnrealObject)bP_DollActor_C).IsValid())
 				{
-					Nullable config = ConfigDollGrabItemsCsvById.GetConfig(itemInfo.CategoryId, true);
-					if (config.HasValue)
+					UActorComponent componentByClass = ((AActor)_003CdollActor_003E5__3).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(USkeletalMeshComponent.StaticClass()));
+					_003CskeletalMeshComponent_003E5__4 = (USkeletalMeshComponent)(object)((componentByClass is USkeletalMeshComponent) ? componentByClass : null);
+					if (_003CskeletalMeshComponent_003E5__4 != null)
 					{
-						CustomPromise<UMaterialInterface?> customPromise = new CustomPromise<UMaterialInterface>();
-						ResourceSystem instance = ResourceSystem.Instance;
-						DollGrabItemsCsv value = config.Value;
-						instance.LoadAsync<UMaterialInterface>(value.InfiniteModeMaterial, (Action<UMaterialInterface, string>)((UMaterialInterface? material, string _) =>
+						Nullable config = ConfigDollGrabItemsCsvById.GetConfig(itemInfo.CategoryId, true);
+						if (config.HasValue)
 						{
-							customPromise.SetResult(material);
-						}), 100, "js_undefined");
-						val = customPromise.Promise.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 0);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UMaterialInterface>, _003CSetDollActorEndlessMaterial_003Ed__141>(ref val, ref this);
-							return;
+							CustomPromise<UMaterialInterface?> customPromise = new CustomPromise<UMaterialInterface>();
+							ResourceSystem instance = ResourceSystem.Instance;
+							DollGrabItemsCsv value = config.Value;
+							instance.LoadAsync<UMaterialInterface>(value.InfiniteModeMaterial, (Action<UMaterialInterface, string>)((UMaterialInterface? material, string _) =>
+							{
+								customPromise.SetResult(material);
+							}), 100, "js_undefined");
+							val = customPromise.Promise.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UMaterialInterface>, _003CSetDollActorEndlessMaterial_003Ed__184>(ref val, ref this);
+								return;
+							}
+							goto IL_0139;
 						}
-						goto IL_0105;
 					}
 				}
-				goto end_IL_0007;
-				IL_0105:
+				goto end_IL_000e;
+				IL_0139:
 				UMaterialInterface result = val.GetResult();
-				int numMaterials = ((UPrimitiveComponent)_003CskeletalMeshComponent_003E5__2).GetNumMaterials();
-				for (int num2 = 0; num2 < numMaterials; num2++)
+				if (_003Ccontext_003E5__2 == sceneItemDollGrabMachineComponent.ActorInitializationContext && ((EntityComponent)sceneItemDollGrabMachineComponent).Valid && ((UnrealObject)_003CdollActor_003E5__3).IsValid() && ((UnrealObject)_003CskeletalMeshComponent_003E5__4).IsValid())
 				{
-					((UPrimitiveComponent)_003CskeletalMeshComponent_003E5__2).SetMaterial(num2, result);
+					int numMaterials = ((UPrimitiveComponent)_003CskeletalMeshComponent_003E5__4).GetNumMaterials();
+					for (int num2 = 0; num2 < numMaterials; num2++)
+					{
+						((UPrimitiveComponent)_003CskeletalMeshComponent_003E5__4).SetMaterial(num2, result);
+					}
 				}
-				end_IL_0007:;
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
-				_003CskeletalMeshComponent_003E5__2 = null;
+				_003Ccontext_003E5__2 = null;
+				_003CdollActor_003E5__3 = null;
+				_003CskeletalMeshComponent_003E5__4 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003CskeletalMeshComponent_003E5__2 = null;
+			_003Ccontext_003E5__2 = null;
+			_003CdollActor_003E5__3 = null;
+			_003CskeletalMeshComponent_003E5__4 = null;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -167,8 +907,6 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 
 	private readonly DollGrabMachineClawDirection ClawMoveDirectionInternal = new DollGrabMachineClawDirection();
 
-	private bool NeedInitClawStateController;
-
 	private Dictionary<int, DollGrabMachineItem> DollItemMap = new Dictionary<int, DollGrabMachineItem>();
 
 	private List<int> GrabbedItemList = new List<int>();
@@ -184,6 +922,26 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 	private bool IsPauseInternal;
 
 	private bool IsCacheCheckTouchAction;
+
+	private const int DOLL_COLLISION_PREPARATION_BATCH_SIZE = 8;
+
+	private const string DOLL_GAMEPLAY_COLLISION_PROFILE = "PhysicsActor";
+
+	private const string DOLL_IDLE_COLLISION_PROFILE = "NoCollision";
+
+	private bool AreDollCollisionsPreparedInternal;
+
+	private int DollCollisionPreparationVersion;
+
+	private readonly List<BP_DollActor_C> ChangedDollCollisionActors = new List<BP_DollActor_C>();
+
+	private DollActorInitializationContext? ActorInitializationContext;
+
+	private int ActorInitializationRunSerial;
+
+	private bool AreDollActorsInitializedInternal;
+
+	private const double SEQUENCE_INITIALIZATION_TIMEOUT_SECONDS = 30.0;
 
 	private string? AkEvent;
 
@@ -238,6 +996,14 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 	private int ConveyorBeltEventHandle = -1;
 
 	private int RoofDissolveEventHandle = -1;
+
+	public bool AreDollCollisionsPrepared => AreDollCollisionsPreparedInternal;
+
+	public bool AreDollActorsInitialized => AreDollActorsInitializedInternal;
+
+	public int ActorInitializationVersion => ActorInitializationRunSerial;
+
+	public int CollisionPreparationVersion => DollCollisionPreparationVersion;
 
 	public float TimeLimit
 	{
@@ -385,7 +1151,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		Config = val;
@@ -420,7 +1186,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 					Log instance = Log.Instance;
 					IDollGrabInfiniteModeData infiniteModeData = Config.InfiniteModeData;
 					(string, object) reference = ("CurvePath", ((infiniteModeData != null) ? infiniteModeData.RefreshIntervalCurve : null) ?? "NoPath");
-					instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp][无尽模式] 无尽关曲线加载失败", new ReadOnlySpan<(string, object)>(in reference));
+					instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp][无尽模式] 无尽关曲线加载失败", new ReadOnlySpan<(string, object)>(in reference));
 				}
 				else
 				{
@@ -477,7 +1243,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] Actor组件缺失", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] Actor组件缺失", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		StateComp = ((EntityComponent)this).Entity.GetComponent<SceneItemStateComponent>();
@@ -485,7 +1251,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance2.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] State组件缺失", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] State组件缺失", new ReadOnlySpan<(string, object)>(in reference2));
 			return false;
 		}
 		TagComp = ((EntityComponent)this).Entity.GetComponent<BaseTagComponent>();
@@ -494,6 +1260,9 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		{
 			EventSystem.Instance.AddWithTarget<int, bool>(((EntityComponent)this).Entity, EEventName.OnSceneItemStateChange, OnStateChange);
 		}
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionHideCompleted, CancelDollCollisionPreparation);
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionHideCompleted, PauseDollActorInitialization);
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, ResumeDollActorInitialization);
 		return true;
 	}
 
@@ -511,6 +1280,11 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
+		ResetDollActorInitialization();
+		EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionHideCompleted, PauseDollActorInitialization);
+		EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionShowCompleted, ResumeDollActorInitialization);
+		CancelDollCollisionPreparation();
+		EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionHideCompleted, CancelDollCollisionPreparation);
 		ClawStateController?.Dispose();
 		ClawStateController = null;
 		DollItemMap.Clear();
@@ -590,50 +1364,156 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 
 	private void OnSceneInteractionLoadCompleted()
 	{
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		ResetDollActorInitialization();
+		if (ActorInitializationContext != null)
+		{
+			return;
+		}
+		CancelDollCollisionPreparation();
 		InitDropTriggerActor();
 		AActor referenceActor = ActorComp.GetReferenceActor("ItemsPool");
-		if (referenceActor == null)
+		if (referenceActor == null || !((UnrealObject)referenceActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有娃娃物品池Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有娃娃物品池Actor", default(ReadOnlySpan<(string, object)>));
+			return;
 		}
-		else
-		{
-			DollItemPoolActor = referenceActor;
-		}
-		AActor referenceActor2 = ActorComp.GetReferenceActor("ConveyBelt");
+		DollItemPoolActor = referenceActor;
+		bool flag = CollectDollActors(referenceActor);
+		DollActorInitializationContext? actorInitializationContext = ActorInitializationContext;
+		AActor referenceActor2 = ActorComp.GetReferenceActor("CenterDissolve");
 		if (referenceActor2 == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有履带Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有溶解Actor", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			TArray<AActor> val = new TArray<AActor>();
-			referenceActor2.GetAttachedActors(ref val, true);
-			Enumerator<AActor> enumerator = val.GetEnumerator();
+			DissolveActor = referenceActor2 as BP_CenterDissolvePosition_C;
+		}
+		ClawStateController?.Dispose();
+		if (actorInitializationContext == ActorInitializationContext)
+		{
+			InitClawActor();
+			LightActorGroup.Clear();
+			LightGroupSequenceActor = null;
+			InitLightGroup();
+			CheckSceneItemState(initializeLight: true);
+			DollGrabModel.Instance.EnsureDollGrabSequencesLoaded();
+			if (flag)
+			{
+				StartDollActorInitialization();
+			}
+		}
+	}
+
+	private bool CollectDollActors(AActor itemPoolActor)
+	{
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
+		DollActorInitializationContext dollActorInitializationContext = (ActorInitializationContext = new DollActorInitializationContext(itemPoolActor));
+		TArray<AActor> val = new TArray<AActor>();
+		itemPoolActor.GetAttachedActors(ref val, true);
+		Enumerator<AActor> enumerator = val.GetEnumerator();
+		try
+		{
+			while (enumerator.MoveNext())
+			{
+				if (enumerator.Current is BP_DollActor_C item)
+				{
+					dollActorInitializationContext.DollActors.Add(item);
+				}
+			}
+		}
+		finally
+		{
+			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+		}
+		AActor referenceActor = ActorComp.GetReferenceActor("ConveyBelt");
+		AActor referenceActor2 = ActorComp.GetReferenceActor("BoundaryTriggerGroup");
+		AActor referenceActor3 = ActorComp.GetReferenceActor("RecycleGroup");
+		BP_ConveyorBelt_C bP_ConveyorBelt_C = ActorComp.GetReferenceActor("ConveyBeltCtrl") as BP_ConveyorBelt_C;
+		if (referenceActor == null || !((UnrealObject)referenceActor).IsValid() || referenceActor2 == null || !((UnrealObject)referenceActor2).IsValid() || referenceActor3 == null || !((UnrealObject)referenceActor3).IsValid() || bP_ConveyorBelt_C == null || !((UnrealObject)bP_ConveyorBelt_C).IsValid())
+		{
+			dollActorInitializationContext.HasFailed = true;
+			Log instance = Log.Instance;
+			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
+			instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机初始化Actor引用缺失", new ReadOnlySpan<(string, object)>(in reference));
+			return false;
+		}
+		val.Empty(true);
+		referenceActor.GetAttachedActors(ref val, true);
+		enumerator = val.GetEnumerator();
+		try
+		{
+			while (enumerator.MoveNext())
+			{
+				if (enumerator.Current is BP_DollGrabMahcineConveyorBelt_C item2)
+				{
+					dollActorInitializationContext.ConveyorActors.Add(item2);
+				}
+			}
+		}
+		finally
+		{
+			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+		}
+		dollActorInitializationContext.ConveyorMeshActor = bP_ConveyorBelt_C;
+		ConveyorBeltMeshBpActor = bP_ConveyorBelt_C;
+		val.Empty(true);
+		referenceActor2.GetAttachedActors(ref val, true);
+		enumerator = val.GetEnumerator();
+		try
+		{
+			while (enumerator.MoveNext())
+			{
+				AActor current = enumerator.Current;
+				dollActorInitializationContext.BoundaryTriggers.Add(current);
+			}
+		}
+		finally
+		{
+			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+		}
+		val.Empty(true);
+		referenceActor3.GetAttachedActors(ref val, true);
+		enumerator = val.GetEnumerator();
+		try
+		{
+			while (enumerator.MoveNext())
+			{
+				AActor current2 = enumerator.Current;
+				dollActorInitializationContext.TeleportGroups.Add(current2);
+			}
+		}
+		finally
+		{
+			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+		}
+		if (IsEndlessModeInternal)
+		{
+			AActor referenceActor4 = ActorComp.GetReferenceActor("EndlessSpawnPoints");
+			if (referenceActor4 == null || !((UnrealObject)referenceActor4).IsValid())
+			{
+				dollActorInitializationContext.HasFailed = true;
+				Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 无尽生成点Actor引用缺失", default(ReadOnlySpan<(string, object)>));
+				return false;
+			}
+			val.Empty(true);
+			referenceActor4.GetAttachedActors(ref val, true);
+			enumerator = val.GetEnumerator();
 			try
 			{
 				while (enumerator.MoveNext())
 				{
-					AActor current = enumerator.Current;
-					if (current is BP_DollGrabMahcineConveyorBelt_C bP_DollGrabMahcineConveyorBelt_C)
-					{
-						ConveyorBeltActorList.Add(bP_DollGrabMahcineConveyorBelt_C);
-						((AKuroSplineConveyorBelt)bP_DollGrabMahcineConveyorBelt_C).ConveyorSpeed = DollGrabModel.Instance.DollGrabMachineGlobalConfig?.履带移动速度 ?? 0f;
-						((AKuroSplineConveyorBelt)bP_DollGrabMahcineConveyorBelt_C).ConveyorAdsorbDistance = DollGrabModel.Instance.DollGrabMachineGlobalConfig?.履带吸附距离 ?? 0f;
-						((AKuroSplineConveyorBelt)bP_DollGrabMahcineConveyorBelt_C).ConveyorAdsorbSpeed = DollGrabModel.Instance.DollGrabMachineGlobalConfig?.履带吸附速度 ?? 0f;
-						((AKuroSplineConveyorBelt)bP_DollGrabMahcineConveyorBelt_C).SetConveyorTriggerZScale(DollGrabModel.Instance.DollGrabMachineGlobalConfig?.履带TriggerZ轴缩放值 ?? 0f);
-						UActorComponent componentByClass = current.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UStaticMeshComponent.StaticClass()));
-						UStaticMeshComponent val2 = (UStaticMeshComponent)(object)((componentByClass is UStaticMeshComponent) ? componentByClass : null);
-						if (val2 != null)
-						{
-							((UPrimitiveComponent)val2).SetCollisionResponseToAllChannels((ECollisionResponse)0);
-							((UPrimitiveComponent)val2).SetCollisionResponseToChannel((ECollisionChannel)5, (ECollisionResponse)1);
-						}
-					}
+					AActor current3 = enumerator.Current;
+					dollActorInitializationContext.EndlessSpawnActors.Add(current3);
 				}
 			}
 			finally
@@ -641,51 +1521,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 				((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 			}
 		}
-		AActor referenceActor3 = ActorComp.GetReferenceActor("ConveyBeltCtrl");
-		if (referenceActor3 == null)
-		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有履带MeshBp", default(ReadOnlySpan<(string, object)>));
-		}
-		else
-		{
-			ConveyorBeltMeshBpActor = referenceActor3 as BP_ConveyorBelt_C;
-			ConveyorBeltMeshBpActor.RunningSpeed = 0f;
-		}
-		AActor referenceActor4 = ActorComp.GetReferenceActor("CenterDissolve");
-		if (referenceActor4 == null)
-		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有溶解Actor", default(ReadOnlySpan<(string, object)>));
-		}
-		else
-		{
-			DissolveActor = referenceActor4 as BP_CenterDissolvePosition_C;
-		}
-		AActor referenceActor5 = ActorComp.GetReferenceActor("BoundaryTriggerGroup");
-		if (referenceActor5 == null)
-		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有包围盒Actor组", default(ReadOnlySpan<(string, object)>));
-		}
-		else
-		{
-			TArray<AActor> val3 = new TArray<AActor>();
-			referenceActor5.GetAttachedActors(ref val3, true);
-			int num = val3.Num();
-			for (int i = 0; i < num; i++)
-			{
-				AActor val4 = val3.Get(i);
-				val4.SetActorEnableCollision(false);
-				BoundaryTriggerActorList.Add(val4);
-			}
-		}
-		InitClawActor();
-		InitDollItem();
-		InitTeleportTriggerActor();
-		if (IsEndlessModeInternal)
-		{
-			InitEndlessSpawnPoints();
-		}
-		InitLightGroup();
-		CheckSceneItemState();
+		return true;
 	}
 
 	private void InitDropTriggerActor()
@@ -714,7 +1550,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		AActor referenceActor = ActorComp.GetReferenceActor("DropTriggerBox");
 		if (referenceActor == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有投入口Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有投入口Actor", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		DropTriggerActor = referenceActor;
@@ -745,12 +1581,14 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 
 	private void InitLightGroup()
 	{
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 		AActor referenceActor = ActorComp.GetReferenceActor("Lights");
 		if (referenceActor == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有灯光组Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有灯光组Actor", default(ReadOnlySpan<(string, object)>));
+			if (ActorInitializationContext != null)
+			{
+				ActorInitializationContext.HasFailed = true;
+			}
 			return;
 		}
 		TArray<AActor> val = new TArray<AActor>();
@@ -760,61 +1598,45 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 			AActor item = val.Get(i);
 			LightActorGroup.Add(item);
 		}
-		AKuroLevelSequenceActor val2 = ActorSystem.Instance.Get<AKuroLevelSequenceActor>(AKuroLevelSequenceActor.StaticClass(), ActorComp.ActorTransform, (AActor)null, false);
-		if (val2 != null)
-		{
-			LightGroupSequenceActor = val2;
-			SwitchLightGroup(EDollGrabMachineLightGroupState.Normal);
-		}
 	}
 
-	private void InitTeleportTriggerActor()
+	private bool InitTeleportTriggerActor(AActor groupActor, DollActorInitializationContext context, int runVersion)
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		AActor referenceActor = ActorComp.GetReferenceActor("RecycleGroup");
-		if (referenceActor == null)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		if (!((UnrealObject)groupActor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有传送门Actor", default(ReadOnlySpan<(string, object)>));
-			return;
+			return false;
 		}
 		TArray<AActor> val = new TArray<AActor>();
-		referenceActor.GetAttachedActors(ref val, true);
+		groupActor.GetAttachedActors(ref val, true);
+		AActor val2 = null;
+		AActor val3 = null;
 		Enumerator<AActor> enumerator = val.GetEnumerator();
 		try
 		{
 			while (enumerator.MoveNext())
 			{
 				AActor current = enumerator.Current;
-				TArray<AActor> val2 = new TArray<AActor>();
-				current.GetAttachedActors(ref val2, true);
-				if (val2.Count != 2)
+				if (current is ATriggerBox)
 				{
-					Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体传送门Actor组包含的Actor数量不正确", default(ReadOnlySpan<(string, object)>));
-					continue;
-				}
-				Enumerator<AActor> enumerator2 = val2.GetEnumerator();
-				try
-				{
-					while (enumerator2.MoveNext())
+					if (val2 != null)
 					{
-						AActor current2 = enumerator2.Current;
-						if (current2 is ATriggerBox)
-						{
-							TeleportTriggerActorList.Add(current2);
-						}
-						else
-						{
-							TeleportTargetLocationList.Add(current2.D_K2_GetActorLocation());
-						}
+						return false;
 					}
+					val2 = current;
 				}
-				finally
+				else
 				{
-					((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+					if (val3 != null)
+					{
+						return false;
+					}
+					val3 = current;
 				}
 			}
 		}
@@ -822,15 +1644,37 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		{
 			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 		}
+		if (val.Count != 2 || val2 == null || !((UnrealObject)val2).IsValid() || val3 == null || !((UnrealObject)val3).IsValid())
+		{
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 传送门需要完整的Trigger与目标点配对", default(ReadOnlySpan<(string, object)>));
+			return false;
+		}
+		FVectorDouble val4 = val3.D_K2_GetActorLocation();
+		if (!IsDollActorInitializationCurrent(context, runVersion))
+		{
+			return false;
+		}
+		int num = TeleportTriggerActorList.IndexOf(val2);
+		if (num < 0)
+		{
+			TeleportTriggerActorList.Add(val2);
+			TeleportTargetLocationList.Add(val4);
+		}
+		else
+		{
+			TeleportTargetLocationList[num] = val4;
+		}
+		val2.SetActorEnableCollision(false);
+		return true;
 	}
 
 	private void InitClawActor()
 	{
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
 		AActor referenceActor = ActorComp.GetReferenceActor("Claw");
 		if (referenceActor == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体抓钩Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体抓钩Actor", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -839,7 +1683,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		AActor referenceActor2 = ActorComp.GetReferenceActor("ClawCtrl");
 		if (referenceActor2 == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有钩爪根节点Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有钩爪根节点Actor", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -848,66 +1692,167 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		AActor referenceActor3 = ActorComp.GetReferenceActor("Chain");
 		if (referenceActor3 == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有钩爪锁链Actor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有钩爪锁链Actor", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
 			ClawChainActor = referenceActor3;
 		}
-		ClawStateController = new DgmClawStateController(this, ClawActor, ClawRootCtrlActor, ClawChainActor, ActorComp.ActorTransform);
-		if (DollGrabModel.Instance.DollGrabClawSequence != null)
+		AActor? clawActor = ClawActor;
+		if (clawActor != null && ((UnrealObject)clawActor).IsValid())
 		{
-			ClawStateController.Init();
+			AActor? clawRootCtrlActor = ClawRootCtrlActor;
+			if (clawRootCtrlActor != null && ((UnrealObject)clawRootCtrlActor).IsValid())
+			{
+				AActor? clawChainActor = ClawChainActor;
+				if (clawChainActor != null && ((UnrealObject)clawChainActor).IsValid())
+				{
+					ClawStateController = new DgmClawStateController(this, ClawActor, ClawRootCtrlActor, ClawChainActor, ActorComp.ActorTransform);
+					AActor referenceActor4 = ActorComp.GetReferenceActor("Roof");
+					if (referenceActor4 == null)
+					{
+						Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有屋顶Actor", default(ReadOnlySpan<(string, object)>));
+					}
+					else
+					{
+						RoofActor = referenceActor4;
+					}
+					return;
+				}
+			}
 		}
-		else
+		ClawStateController = null;
+		if (ActorInitializationContext != null)
 		{
-			NeedInitClawStateController = true;
-		}
-		AActor referenceActor4 = ActorComp.GetReferenceActor("Roof");
-		if (referenceActor4 == null)
-		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃机实体没有屋顶Actor", default(ReadOnlySpan<(string, object)>));
-		}
-		else
-		{
-			RoofActor = referenceActor4;
+			ActorInitializationContext.HasFailed = true;
 		}
 	}
 
 	public void OnClawSequenceLoaded()
 	{
-		if (NeedInitClawStateController && ClawStateController != null)
-		{
-			ClawStateController.Init();
-		}
-		NeedInitClawStateController = false;
+		StartDollActorInitialization();
 	}
 
-	private void CheckSceneItemState()
+	private void CheckSceneItemState(bool initializeLight = false)
 	{
 		if (StateComp != null && StateComp.State == SceneItemStateComponent.ESceneItemState.Completed)
 		{
-			SwitchLightGroup(EDollGrabMachineLightGroupState.Complete);
-			foreach (DollGrabMachineItem value in DollItemMap.Values)
+			bool flag = DollGrabModel.Instance.LightGroupSequenceMap.TryGetValue(EDollGrabMachineLightGroupState.Complete, out ULevelSequence value) && value != null && ((UnrealObject)value).IsValid();
+			EDollGrabMachineLightGroupState state = EDollGrabMachineLightGroupState.Complete;
+			if (initializeLight && !flag)
 			{
-				ToggleEnableDollItemActor(value.ItemActor, toggleVisibility: false, togglePhysics: false, toggleIdleAnim: false);
+				state = EDollGrabMachineLightGroupState.Normal;
+			}
+			SwitchLightGroup(state);
+			if (!initializeLight)
+			{
+				foreach (DollGrabMachineItem value2 in DollItemMap.Values)
+				{
+					ToggleEnableDollItemActor(value2.ItemActor, toggleVisibility: false, togglePhysics: false, toggleIdleAnim: false);
+				}
 			}
 			if (TagComp.HasTag(GameplayTagDefine.EGameplayTagId["关卡.Common.表现.娃娃机.常态"]))
 			{
 				TagComp?.RemoveTag(GameplayTagDefine.EGameplayTagId["关卡.Common.表现.娃娃机.常态"]);
 			}
 		}
-		else if (!TagComp.HasTag(GameplayTagDefine.EGameplayTagId["关卡.Common.表现.娃娃机.常态"]))
+		else
 		{
-			TagComp?.AddTag(GameplayTagDefine.EGameplayTagId["关卡.Common.表现.娃娃机.常态"]);
+			if (initializeLight)
+			{
+				SwitchLightGroup(EDollGrabMachineLightGroupState.Normal);
+			}
+			if (!TagComp.HasTag(GameplayTagDefine.EGameplayTagId["关卡.Common.表现.娃娃机.常态"]))
+			{
+				TagComp?.AddTag(GameplayTagDefine.EGameplayTagId["关卡.Common.表现.娃娃机.常态"]);
+			}
 		}
+	}
+
+	[AsyncStateMachine(typeof(_003CPrepareDollGameplayAsync_003Ed__117))]
+	public UniTask<bool> PrepareDollGameplayAsync(CancellationToken cancellationToken)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CPrepareDollGameplayAsync_003Ed__117 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
+		obj._003C_003E4__this = this;
+		obj.cancellationToken = cancellationToken;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CPrepareDollGameplayAsync_003Ed__117>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CPrepareDollGameplayInternalAsync_003Ed__118))]
+	private UniTask<bool> PrepareDollGameplayInternalAsync(CancellationToken cancellationToken)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CPrepareDollGameplayInternalAsync_003Ed__118 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
+		obj._003C_003E4__this = this;
+		obj.cancellationToken = cancellationToken;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CPrepareDollGameplayInternalAsync_003Ed__118>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private bool RestoreDollCollisionProfile(BP_DollActor_C? dollActor, out bool profileChanged)
+	{
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		profileChanged = false;
+		if (dollActor != null && ((UnrealObject)dollActor).IsValid())
+		{
+			USceneComponent rootComponent = ((AActor)dollActor).RootComponent;
+			UPrimitiveComponent val = (UPrimitiveComponent)(object)((rootComponent is UPrimitiveComponent) ? rootComponent : null);
+			if (val != null && ((UnrealObject)val).IsValid())
+			{
+				if (((object)val.GetCollisionProfileName()/*cast due to constrained. prefix*/).ToString() != "NoCollision")
+				{
+					return true;
+				}
+				ChangedDollCollisionActors.Add(dollActor);
+				val.SetCollisionProfileName(new FName("PhysicsActor"), true);
+				profileChanged = true;
+				return true;
+			}
+		}
+		Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃根碰撞组件无效", default(ReadOnlySpan<(string, object)>));
+		return false;
+	}
+
+	public void CancelDollCollisionPreparation()
+	{
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		DollCollisionPreparationVersion++;
+		AreDollCollisionsPreparedInternal = false;
+		foreach (BP_DollActor_C changedDollCollisionActor in ChangedDollCollisionActors)
+		{
+			if (((UnrealObject)changedDollCollisionActor).IsValid())
+			{
+				USceneComponent rootComponent = ((AActor)changedDollCollisionActor).RootComponent;
+				UPrimitiveComponent val = (UPrimitiveComponent)(object)((rootComponent is UPrimitiveComponent) ? rootComponent : null);
+				if (val != null && ((UnrealObject)val).IsValid())
+				{
+					val.SetCollisionProfileName(new FName("NoCollision"), true);
+				}
+			}
+		}
+		ChangedDollCollisionActors.Clear();
 	}
 
 	public void OnStartDollGrabMachine()
 	{
+		ClearDollVisibilityRequests();
+		IsActiveInternal = true;
 		if (DropTriggerActor != null)
 		{
 			DropTriggerActor.OnActorBeginOverlap.Add((Action<AActor, AActor>)OnDropTriggerActorBeginOverlap);
+			DropTriggerActor.SetActorEnableCollision(true);
 		}
 		foreach (DollGrabMachineItem value in DollItemMap.Values)
 		{
@@ -925,37 +1870,37 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 				_ = currentState.ClawState;
 				if (0 == 0)
 				{
-					goto IL_00ae;
+					goto IL_00c7;
 				}
 			}
 		}
 		ClawStateController?.SetTargetState(EDollGrabMachineClawState.Idle);
-		goto IL_00ae;
-		IL_00ae:
-		IsActiveInternal = true;
+		goto IL_00c7;
+		IL_00c7:
 		EnableTick();
 		foreach (AActor teleportTriggerActor in TeleportTriggerActorList)
 		{
 			teleportTriggerActor.OnActorBeginOverlap.Add((Action<AActor, AActor>)OnTeleportTriggerActorBeginOverlap);
+			teleportTriggerActor.SetActorEnableCollision(true);
 		}
 		foreach (AActor boundaryTriggerActor in BoundaryTriggerActorList)
 		{
-			boundaryTriggerActor.SetActorEnableCollision(true);
 			boundaryTriggerActor.OnActorBeginOverlap.Add((Action<AActor, AActor>)OnBoundaryTriggerActorBeginOverlap);
+			boundaryTriggerActor.SetActorEnableCollision(true);
 		}
 		EnableConveyorBelt(enable: true);
 		StartGameplayAudio();
 		AudioSystem.Instance.SetState("ui_music_3_5_wawaji", "stage1", true);
 		if (IsEndlessModeInternal)
 		{
-			StartEndlessDropTimer();
 			EndlessRewardDataInternal.CurrentScore = 0;
-			foreach (AActor endlessAvailableSpawnPoint in EndlessAvailableSpawnPoints)
+			foreach (AActor key in EndlessSpawnPoints.Keys)
 			{
-				endlessAvailableSpawnPoint.SetActorEnableCollision(true);
-				endlessAvailableSpawnPoint.OnActorBeginOverlap.Add((Action<AActor, AActor>)OnEndlessSpawnPointActorBeginOverlap);
-				endlessAvailableSpawnPoint.OnActorEndOverlap.Add((Action<AActor, AActor>)OnEndlessSpawnPointActorEndOverlap);
+				key.OnActorBeginOverlap.Add((Action<AActor, AActor>)OnEndlessSpawnPointActorBeginOverlap);
+				key.OnActorEndOverlap.Add((Action<AActor, AActor>)OnEndlessSpawnPointActorEndOverlap);
+				key.SetActorEnableCollision(true);
 			}
+			StartEndlessDropTimer();
 			StartEndlessAudioState();
 		}
 		if (RoofActor != null)
@@ -968,19 +1913,53 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 
 	public void OnStopDollGrabMachine(DollGrabStopResponse response)
 	{
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsMachineActive)
 		{
 			return;
 		}
+		ClearDollVisibilityRequests();
 		if (DropTriggerActor != null)
 		{
+			DropTriggerActor.SetActorEnableCollision(false);
 			DropTriggerActor.OnActorBeginOverlap.Remove((Action<AActor, AActor>)OnDropTriggerActorBeginOverlap);
+		}
+		foreach (AActor teleportTriggerActor in TeleportTriggerActorList)
+		{
+			teleportTriggerActor.SetActorEnableCollision(false);
+			teleportTriggerActor.OnActorBeginOverlap.Remove((Action<AActor, AActor>)OnTeleportTriggerActorBeginOverlap);
+		}
+		foreach (AActor boundaryTriggerActor in BoundaryTriggerActorList)
+		{
+			boundaryTriggerActor.SetActorEnableCollision(false);
+			boundaryTriggerActor.OnActorBeginOverlap.Remove((Action<AActor, AActor>)OnBoundaryTriggerActorBeginOverlap);
+		}
+		StopClawTriggerOverlap();
+		if (IsEndlessModeInternal)
+		{
+			TimerHandle? endlessDropTimer = EndlessDropTimer;
+			if (endlessDropTimer != null)
+			{
+				endlessDropTimer.Remove();
+			}
+			EndlessDropTimer = null;
+			foreach (AActor key in EndlessSpawnPoints.Keys)
+			{
+				key.SetActorEnableCollision(false);
+				key.OnActorBeginOverlap.Remove((Action<AActor, AActor>)OnEndlessSpawnPointActorBeginOverlap);
+				key.OnActorEndOverlap.Remove((Action<AActor, AActor>)OnEndlessSpawnPointActorEndOverlap);
+				EndlessAvailableSpawnPointsMap[key].Clear();
+			}
+			EndlessAvailableSpawnPoints.Clear();
+			foreach (AActor key2 in EndlessSpawnPoints.Keys)
+			{
+				EndlessAvailableSpawnPoints.Add(key2);
+			}
 		}
 		bool flag = LeaveDollCount == 0;
 		foreach (DollGrabMachineItem value in DollItemMap.Values)
@@ -1009,7 +1988,6 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 				}
 			}
 		}
-		StopClawTriggerOverlap();
 		IsActiveInternal = false;
 		IsPauseInternal = false;
 		IsCacheCheckTouchAction = false;
@@ -1021,15 +1999,6 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		{
 			SwitchLightGroup(EDollGrabMachineLightGroupState.BeforePlay);
 		}
-		foreach (AActor teleportTriggerActor in TeleportTriggerActorList)
-		{
-			teleportTriggerActor.OnActorBeginOverlap.Remove((Action<AActor, AActor>)OnTeleportTriggerActorBeginOverlap);
-		}
-		foreach (AActor boundaryTriggerActor in BoundaryTriggerActorList)
-		{
-			boundaryTriggerActor.SetActorEnableCollision(false);
-			boundaryTriggerActor.OnActorBeginOverlap.Remove((Action<AActor, AActor>)OnBoundaryTriggerActorBeginOverlap);
-		}
 		EnableConveyorBelt(enable: false);
 		if (AkEventHandle > 0)
 		{
@@ -1040,22 +2009,10 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		ClawMoveDirectionInternal.Y = 0f;
 		if (IsEndlessModeInternal)
 		{
-			if (EndlessDropTimer != null)
-			{
-				EndlessDropTimer.Remove();
-			}
-			EndlessDropTimer = null;
 			EndlessElapsedTime = 0f;
 			PendingDropItemInfoList.Clear();
 			IsDropRefreshTime = false;
 			ResetEndlessRewardData(response);
-			foreach (AActor endlessAvailableSpawnPoint in EndlessAvailableSpawnPoints)
-			{
-				endlessAvailableSpawnPoint.SetActorEnableCollision(false);
-				endlessAvailableSpawnPoint.OnActorBeginOverlap.Remove((Action<AActor, AActor>)OnEndlessSpawnPointActorBeginOverlap);
-				endlessAvailableSpawnPoint.OnActorEndOverlap.Remove((Action<AActor, AActor>)OnEndlessSpawnPointActorEndOverlap);
-				EndlessAvailableSpawnPointsMap[endlessAvailableSpawnPoint].Clear();
-			}
 			RevertEndlessStartItem();
 			StopEndlessAudioState();
 		}
@@ -1153,86 +2110,97 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		}
 	}
 
-	private void InitDollItem()
+	private bool InitDollItem(BP_DollActor_C dollActor, DollActorInitializationContext context, int runVersion)
 	{
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
-		if (DollItemPoolActor == null || Config == null || Config.Items.Count == 0)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0164: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022f: Unknown result type (might be due to invalid IL or missing references)
+		if (!((UnrealObject)dollActor).IsValid() || Config == null || ActorInitializationContext == null)
 		{
-			return;
+			return false;
 		}
-		LeaveDollCountInternal = 0;
-		bool flag = StateComp != null && StateComp.State == SceneItemStateComponent.ESceneItemState.Completed;
-		TArray<AActor> val = new TArray<AActor>();
-		DollItemPoolActor.GetAttachedActors(ref val, true);
-		int num = val.Num();
-		for (int i = 0; i < num; i++)
+		if (!DollItemMap.TryGetValue(dollActor.Id, out DollGrabMachineItem value) || value.ItemActor != dollActor)
 		{
-			if (!(val.Get(i) is BP_DollActor_C bP_DollActor_C))
-			{
-				continue;
-			}
-			int? num2 = null;
+			int? num = null;
 			foreach (IDollGrabItem item in Config.Items)
 			{
-				if (item.Id == bP_DollActor_C.Id)
+				if (item.Id == dollActor.Id)
 				{
-					num2 = item.ItemId;
+					num = item.ItemId;
 					break;
 				}
 			}
-			if (!num2.HasValue)
+			if (!num.HasValue)
 			{
 				Log instance = Log.Instance;
-				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-				buffer[1] = ("ItemId", bP_DollActor_C.Id);
-				buffer[2] = ("CategoryId", num2);
-				instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃实体物品配置缺失", (ReadOnlySpan<(string, object)>)buffer);
-				continue;
+				buffer[1] = ("ItemId", dollActor.Id);
+				instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 娃娃实体物品配置缺失", (ReadOnlySpan<(string, object)>)buffer);
+				return false;
 			}
 			Vector commonTempVector = MathUtils.Instance.CommonTempVector;
 			FTransformDouble actorTransform = ActorComp.ActorTransform;
-			FVectorDouble val2 = ((AActor)bP_DollActor_C).D_K2_GetActorLocation();
-			FVectorDouble val3 = actorTransform.InverseTransformPosition(ref val2);
-			commonTempVector.FromUeVector(ref val3);
+			FVectorDouble val = ((AActor)dollActor).D_K2_GetActorLocation();
+			FVectorDouble val2 = actorTransform.InverseTransformPosition(ref val);
+			commonTempVector.FromUeVector(ref val2);
 			Rotator commonTempRotator = MathUtils.Instance.CommonTempRotator;
-			FRotator val4 = ((AActor)bP_DollActor_C).K2_GetActorRotation();
-			commonTempRotator.FromUeRotator(ref val4);
-			DollGrabMachineItem dollGrabMachineItem = new DollGrabMachineItem(bP_DollActor_C.Id, num2.Value, bP_DollActor_C, MathUtils.Instance.CommonTempVector, MathUtils.Instance.CommonTempRotator);
-			DollItemMap[bP_DollActor_C.Id] = dollGrabMachineItem;
-			if (CreatureDataComp.DollGrabMachineInfo != null && !CreatureDataComp.DollGrabMachineInfo.CanCapturedItems.Contains(bP_DollActor_C.Id) && !IsEndlessModeInternal)
+			FRotator val3 = ((AActor)dollActor).K2_GetActorRotation();
+			commonTempRotator.FromUeRotator(ref val3);
+			if (!IsDollActorInitializationCurrent(context, runVersion))
 			{
-				ToggleEnableDollItemActor(bP_DollActor_C, toggleVisibility: false, togglePhysics: false, toggleIdleAnim: false);
-				GrabbedItemList.Add(bP_DollActor_C.Id);
+				return false;
 			}
-			else if (!dollGrabMachineItem.AddTime.HasValue)
+			value = new DollGrabMachineItem(dollActor.Id, num.Value, dollActor, MathUtils.Instance.CommonTempVector, MathUtils.Instance.CommonTempRotator);
+			DollItemMap[dollActor.Id] = value;
+			if (CreatureDataComp.DollGrabMachineInfo != null && !CreatureDataComp.DollGrabMachineInfo.CanCapturedItems.Contains(dollActor.Id) && !IsEndlessModeInternal)
+			{
+				GrabbedItemList.Add(dollActor.Id);
+			}
+			else if (!value.AddTime.HasValue)
 			{
 				LeaveDollCountInternal++;
-				ToggleEnableDollItemActor(bP_DollActor_C, toggleVisibility: true, togglePhysics: false, toggleIdleAnim: false);
 			}
-			else if (flag)
-			{
-				ToggleEnableDollItemActor(bP_DollActor_C, toggleVisibility: false, togglePhysics: false, toggleIdleAnim: false);
-			}
-			bP_DollActor_C.SetPhysicsParameters(ItemRotationDamping, ItemMoveDamping);
 			if (IsEndlessModeInternal)
 			{
-				dollGrabMachineItem.IsEndlessStartItem = true;
-				UniTaskExtensions.Forget(SetDollActorEndlessMaterial(dollGrabMachineItem));
+				value.IsEndlessStartItem = true;
+				UniTaskExtensions.Forget(SetDollActorEndlessMaterial(value));
 			}
-			else if (!dollGrabMachineItem.AddTime.HasValue)
+			else if (!value.AddTime.HasValue)
 			{
-				bP_DollActor_C.OnBeginPlay.Add(OnDollActorBeginPlay);
+				dollActor.OnBeginPlay.Add(OnDollActorBeginPlay);
 			}
 		}
+		dollActor.SetPhysicsParameters(ItemRotationDamping, ItemMoveDamping);
+		if (!IsDollActorInitializationCurrent(context, runVersion) || !((UnrealObject)dollActor).IsValid())
+		{
+			return false;
+		}
+		ApplyDollInitialVisibility(dollActor, value);
+		return true;
+	}
+
+	private void ApplyDollInitialVisibility(BP_DollActor_C dollActor, DollGrabMachineItem itemInfo)
+	{
+		if (!GrabbedItemList.Contains(itemInfo.ItemId))
+		{
+			SceneItemStateComponent? stateComp = StateComp;
+			if (stateComp == null || stateComp.State != SceneItemStateComponent.ESceneItemState.Completed)
+			{
+				if (!itemInfo.AddTime.HasValue)
+				{
+					ToggleEnableDollItemActor(dollActor, toggleVisibility: true, togglePhysics: false, toggleIdleAnim: false);
+				}
+				return;
+			}
+		}
+		ToggleEnableDollItemActor(dollActor, toggleVisibility: false, togglePhysics: false, toggleIdleAnim: false);
 	}
 
 	private void OnDropTriggerActorBeginOverlap(AActor? overlappedActor, AActor? otherActor)
@@ -1259,7 +2227,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 			{
 				return;
 			}
-			Net.Instance.Call((ERequestMessageId)15812, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)22706, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1304,7 +2272,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 							}
 							else
 							{
-								Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 抓取时间球请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.ErrorCode)));
+								Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 抓取时间球请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.ErrorCode)));
 							}
 						}
 						else
@@ -1333,7 +2301,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		DollGrabRequest val2 = DollGrabRequest.Create();
 		val2.EntityIncId = CreatureDataComp.GetCreatureDataId();
 		val2.ItemUniId = itemInfo.ItemId;
-		Net.Instance.Call((ERequestMessageId)17827, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26643, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1373,7 +2341,7 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] 投入物品请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.ErrorCode)));
+							Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 投入物品请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.ErrorCode)));
 						}
 					}
 					else
@@ -1425,13 +2393,494 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		}), 0);
 	}
 
+	private void QueueDollVisibilityInitialization(BP_DollActor_C dollActor)
+	{
+		DollActorInitializationContext actorInitializationContext = ActorInitializationContext;
+		if (actorInitializationContext != null && !actorInitializationContext.HasFailed && dollActor != actorInitializationContext.DollActorInProgress && DollItemMap.TryGetValue(dollActor.Id, out DollGrabMachineItem value) && value.ItemActor == dollActor && actorInitializationContext.PendingVisibilityActorSet.Add(dollActor))
+		{
+			actorInitializationContext.PendingVisibilityActors.Add(dollActor);
+		}
+	}
+
+	private void StartDollActorInitialization()
+	{
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		DollActorInitializationContext actorInitializationContext = ActorInitializationContext;
+		if (actorInitializationContext == null || actorInitializationContext.IsRunning || actorInitializationContext.HasFailed || !((EntityComponent)this).Valid)
+		{
+			return;
+		}
+		SceneItemActorComponent? actorComp = ActorComp;
+		if (actorComp == null || !actorComp.GetIsSceneInteractionLoadCompleted())
+		{
+			return;
+		}
+		AActor? dollItemPoolActor = DollItemPoolActor;
+		if (dollItemPoolActor == null || !((UnrealObject)dollItemPoolActor).IsValid())
+		{
+			return;
+		}
+		if (!HasPendingActorInitialization(actorInitializationContext))
+		{
+			AreDollActorsInitializedInternal = true;
+			return;
+		}
+		AreDollActorsInitializedInternal = !HasPendingCoreActorInitialization(actorInitializationContext);
+		actorInitializationContext.IsRunning = true;
+		actorInitializationContext.RunVersion = ++ActorInitializationRunSerial;
+		if (actorInitializationContext.SequenceJobs.Count > 0)
+		{
+			actorInitializationContext.SequenceWaitTime.Start();
+		}
+		if (actorInitializationContext.PendingLightState.HasValue)
+		{
+			actorInitializationContext.PendingLightWaitTime.Start();
+		}
+		UniTaskExtensions.Forget(InitializeDollActorsAsync(actorInitializationContext, actorInitializationContext.RunVersion));
+	}
+
+	private bool HasPendingActorInitialization(DollActorInitializationContext context)
+	{
+		if (!HasPendingCoreActorInitialization(context) && context.VisibilityIndex >= context.PendingVisibilityActors.Count)
+		{
+			return context.PendingLightState.HasValue;
+		}
+		return true;
+	}
+
+	private bool HasPendingCoreActorInitialization(DollActorInitializationContext context)
+	{
+		if (context.DollIndex >= context.DollActors.Count && context.BoundaryIndex >= context.BoundaryTriggers.Count && context.EndlessSpawnIndex >= context.EndlessSpawnActors.Count && context.ConveyorIndex >= context.ConveyorActors.Count && context.TeleportIndex >= context.TeleportGroups.Count && context.IsConveyorMeshInitialized)
+		{
+			return context.SequenceJobs.Count > 0;
+		}
+		return true;
+	}
+
+	private bool IsDollActorInitializationCurrent(DollActorInitializationContext context, int runVersion)
+	{
+		if (context == ActorInitializationContext && context.RunVersion == runVersion && ((EntityComponent)this).Valid)
+		{
+			SceneItemActorComponent? actorComp = ActorComp;
+			if (actorComp != null && actorComp.GetIsSceneInteractionLoadCompleted() && DollItemPoolActor == context.ItemPoolActor)
+			{
+				return ((UnrealObject)context.ItemPoolActor).IsValid();
+			}
+		}
+		return false;
+	}
+
+	[AsyncStateMachine(typeof(_003CInitializeDollActorsAsync_003Ed__149))]
+	private UniTask InitializeDollActorsAsync(DollActorInitializationContext context, int runVersion)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitializeDollActorsAsync_003Ed__149 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.context = context;
+		obj.runVersion = runVersion;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitializeDollActorsAsync_003Ed__149>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private bool ProcessDollSequenceJob(DollActorInitializationContext context, int runVersion)
+	{
+		if (context.SequenceJobs.Count == 0 && !context.PendingLightState.HasValue)
+		{
+			return true;
+		}
+		DollGrabModel instance = DollGrabModel.Instance;
+		instance.EnsureDollGrabSequencesLoaded();
+		if (!IsDollActorInitializationCurrent(context, runVersion))
+		{
+			return false;
+		}
+		if (context.SequenceJobs.Count > 0 && context.SequenceWaitTime.Elapsed.TotalSeconds >= 30.0)
+		{
+			FailDollActorInitialization(context, "Sequence加载超时");
+			return false;
+		}
+		if (context.SequenceJobs.Count == 0 && context.IsLightSequenceInitialized && context.PendingLightState.HasValue)
+		{
+			EDollGrabMachineLightGroupState value = context.PendingLightState.Value;
+			int lightStateRequestVersion = context.LightStateRequestVersion;
+			if (instance.LightGroupSequenceMap.TryGetValue(value, out ULevelSequence value2) && ((UnrealObject)value2).IsValid())
+			{
+				bool flag = ApplyLightSequence(context.LightSequenceActor, value2, context, runVersion);
+				if (!IsDollActorInitializationCurrent(context, runVersion))
+				{
+					return false;
+				}
+				if (lightStateRequestVersion == context.LightStateRequestVersion)
+				{
+					ClearDollLightState(context);
+				}
+				if (!flag)
+				{
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 灯光状态应用失败", new ReadOnlySpan<(string, object)>(("State", (object)value)));
+				}
+				return true;
+			}
+			bool flag2 = instance.HasLightSequenceLoadFailed(value);
+			bool flag3 = context.PendingLightWaitTime.Elapsed.TotalSeconds >= 30.0;
+			if (flag2 | flag3)
+			{
+				ClearDollLightState(context);
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("State", value);
+				buffer[1] = ("TimedOut", flag3);
+				instance2.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 灯光状态资源加载失败或超时", (ReadOnlySpan<(string, object)>)buffer);
+			}
+		}
+		for (int i = 0; i < context.SequenceJobs.Count; i++)
+		{
+			if (context.SequenceJobs[i] == EDollSequenceInitializationJob.Light)
+			{
+				EDollGrabMachineLightGroupState eDollGrabMachineLightGroupState = EDollGrabMachineLightGroupState.Normal;
+				SceneItemStateComponent? stateComp = StateComp;
+				if (stateComp != null && stateComp.State == SceneItemStateComponent.ESceneItemState.Completed)
+				{
+					eDollGrabMachineLightGroupState = EDollGrabMachineLightGroupState.Complete;
+				}
+				if (context.PendingLightState.HasValue && eDollGrabMachineLightGroupState != EDollGrabMachineLightGroupState.Complete)
+				{
+					eDollGrabMachineLightGroupState = context.PendingLightState.Value;
+				}
+				ULevelSequence val = null;
+				ULevelSequence value4;
+				if (instance.LightGroupSequenceMap.TryGetValue(eDollGrabMachineLightGroupState, out ULevelSequence value3) && ((UnrealObject)value3).IsValid())
+				{
+					val = value3;
+				}
+				else if (eDollGrabMachineLightGroupState == EDollGrabMachineLightGroupState.Complete && instance.LightGroupSequenceMap.TryGetValue(EDollGrabMachineLightGroupState.Normal, out value4) && ((UnrealObject)value4).IsValid())
+				{
+					val = value4;
+				}
+				if (val == null)
+				{
+					bool flag4 = instance.HasLightSequenceLoadFailed(eDollGrabMachineLightGroupState);
+					bool flag5 = instance.HasLightSequenceLoadFailed(EDollGrabMachineLightGroupState.Normal);
+					if (flag4 && ((eDollGrabMachineLightGroupState != EDollGrabMachineLightGroupState.Complete) | flag5))
+					{
+						FailDollActorInitialization(context, "灯光Sequence加载失败");
+						return false;
+					}
+					continue;
+				}
+				int lightStateRequestVersion2 = context.LightStateRequestVersion;
+				bool flag6 = InitLightSequence(context, runVersion, val);
+				if (!IsDollActorInitializationCurrent(context, runVersion))
+				{
+					return false;
+				}
+				if (!flag6)
+				{
+					FailDollActorInitialization(context, "灯光Sequence");
+					return false;
+				}
+				if (lightStateRequestVersion2 == context.LightStateRequestVersion)
+				{
+					ClearDollLightState(context);
+				}
+			}
+			else
+			{
+				ULevelSequence? dollGrabClawSequence = instance.DollGrabClawSequence;
+				if (dollGrabClawSequence == null || !((UnrealObject)dollGrabClawSequence).IsValid())
+				{
+					if (instance.HasClawSequenceLoadFailed())
+					{
+						FailDollActorInitialization(context, "钩爪Sequence加载失败");
+						return false;
+					}
+					continue;
+				}
+				if (ClawStateController == null)
+				{
+					FailDollActorInitialization(context, "钩爪状态控制器");
+					return false;
+				}
+				bool flag7 = ClawStateController.Init();
+				if (!IsDollActorInitializationCurrent(context, runVersion))
+				{
+					return false;
+				}
+				if (!flag7)
+				{
+					FailDollActorInitialization(context, "钩爪Sequence");
+					return false;
+				}
+			}
+			context.SequenceJobs.RemoveAt(i);
+			if (context.SequenceJobs.Count == 0)
+			{
+				context.SequenceWaitTime.Stop();
+			}
+			return true;
+		}
+		return true;
+	}
+
+	private bool InitLightSequence(DollActorInitializationContext context, int runVersion, ULevelSequence sequence)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		context.IsLightSequenceInitializing = true;
+		AKuroLevelSequenceActor val = null;
+		try
+		{
+			val = ActorSystem.Instance.Get<AKuroLevelSequenceActor>(AKuroLevelSequenceActor.StaticClass(), ActorTransform, (AActor)null, false);
+			if (!IsDollActorInitializationCurrent(context, runVersion) || val == null || !((UnrealObject)val).IsValid())
+			{
+				return false;
+			}
+			context.LightSequenceActor = val;
+			LightGroupSequenceActor = val;
+			if (!ApplyLightSequence(val, sequence, context, runVersion) || !IsDollActorInitializationCurrent(context, runVersion))
+			{
+				return false;
+			}
+			context.IsLightSequenceInitialized = true;
+			return true;
+		}
+		finally
+		{
+			context.IsLightSequenceInitializing = false;
+			if (!context.IsLightSequenceInitialized || context != ActorInitializationContext)
+			{
+				context.LightSequenceActor = null;
+				if (LightGroupSequenceActor == val)
+				{
+					LightGroupSequenceActor = null;
+				}
+				if (val != null && ((UnrealObject)val).IsValid())
+				{
+					ActorSystem.Instance.Put("DollGrab.InitLightSequence.Cancel", (AActor)(object)val, (TClearFunction)null);
+				}
+			}
+		}
+	}
+
+	private bool ApplyLightSequence(AKuroLevelSequenceActor director, ULevelSequence sequence, DollActorInitializationContext context, int runVersion)
+	{
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsDollActorInitializationCurrent(context, runVersion) || !((UnrealObject)director).IsValid() || !((UnrealObject)sequence).IsValid())
+		{
+			return false;
+		}
+		context.IsApplyingLightState = true;
+		try
+		{
+			ULevelSequencePlayer sequencePlayer = ((ALevelSequenceActor)director).SequencePlayer;
+			if (sequencePlayer != null && ((UMovieSceneSequencePlayer)sequencePlayer).IsPlaying())
+			{
+				((UMovieSceneSequencePlayer)((ALevelSequenceActor)director).SequencePlayer).Stop();
+			}
+			if (!IsDollActorInitializationCurrent(context, runVersion) || !((UnrealObject)director).IsValid())
+			{
+				return false;
+			}
+			((ALevelSequenceActor)director).SetSequence(sequence);
+			if (!IsDollActorInitializationCurrent(context, runVersion) || !((UnrealObject)director).IsValid())
+			{
+				return false;
+			}
+			TArray<AActor> val = new TArray<AActor>();
+			foreach (AActor item in LightActorGroup)
+			{
+				if (!((UnrealObject)item).IsValid() || item.Tags.Num() == 0)
+				{
+					return false;
+				}
+				val.Add(item);
+				((ALevelSequenceActor)director).SetBindingByTag(item.Tags.Get(0), ref val, false, false);
+				val.Empty(true);
+				if (!IsDollActorInitializationCurrent(context, runVersion) || !((UnrealObject)director).IsValid())
+				{
+					return false;
+				}
+			}
+			ULevelSequencePlayer sequencePlayer2 = ((ALevelSequenceActor)director).SequencePlayer;
+			if (sequencePlayer2 == null || !((UnrealObject)sequencePlayer2).IsValid())
+			{
+				return false;
+			}
+			((UMovieSceneSequencePlayer)((ALevelSequenceActor)director).SequencePlayer).Play();
+			return IsDollActorInitializationCurrent(context, runVersion) && ((UnrealObject)director).IsValid();
+		}
+		finally
+		{
+			context.IsApplyingLightState = false;
+			if (context != ActorInitializationContext && !context.IsLightSequenceInitializing && context.LightSequenceActor == director)
+			{
+				context.LightSequenceActor = null;
+				if (((UnrealObject)director).IsValid())
+				{
+					ActorSystem.Instance.Put("DollGrab.ApplyLightSequence.Cancel", (AActor)(object)director, (TClearFunction)null);
+				}
+			}
+		}
+	}
+
+	private void FailDollActorInitialization(DollActorInitializationContext context, string actorType)
+	{
+		context.HasFailed = true;
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("ActorType", actorType);
+		buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
+		instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] Actor初始化未完成", (ReadOnlySpan<(string, object)>)buffer);
+	}
+
+	private bool InitBoundaryTrigger(AActor triggerActor)
+	{
+		if (!((UnrealObject)triggerActor).IsValid())
+		{
+			return false;
+		}
+		if (!BoundaryTriggerActorList.Contains(triggerActor))
+		{
+			BoundaryTriggerActorList.Add(triggerActor);
+		}
+		triggerActor.SetActorEnableCollision(false);
+		return true;
+	}
+
+	private bool InitConveyorActor(BP_DollGrabMahcineConveyorBelt_C conveyorActor, DollActorInitializationContext context, int runVersion)
+	{
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		if (!((UnrealObject)conveyorActor).IsValid())
+		{
+			return false;
+		}
+		if (!ConveyorBeltActorList.Contains(conveyorActor))
+		{
+			ConveyorBeltActorList.Add(conveyorActor);
+		}
+		((AKuroSplineConveyorBelt)conveyorActor).ConveyorSpeed = DollGrabModel.Instance.DollGrabMachineGlobalConfig?.履带移动速度 ?? 0f;
+		((AKuroSplineConveyorBelt)conveyorActor).ConveyorAdsorbDistance = DollGrabModel.Instance.DollGrabMachineGlobalConfig?.履带吸附距离 ?? 0f;
+		((AKuroSplineConveyorBelt)conveyorActor).ConveyorAdsorbSpeed = DollGrabModel.Instance.DollGrabMachineGlobalConfig?.履带吸附速度 ?? 0f;
+		((AKuroSplineConveyorBelt)conveyorActor).SetConveyorTriggerZScale(DollGrabModel.Instance.DollGrabMachineGlobalConfig?.履带TriggerZ轴缩放值 ?? 0f);
+		if (!IsDollActorInitializationCurrent(context, runVersion) || !((UnrealObject)conveyorActor).IsValid())
+		{
+			return false;
+		}
+		UActorComponent componentByClass = ((AActor)conveyorActor).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UStaticMeshComponent.StaticClass()));
+		UStaticMeshComponent val = (UStaticMeshComponent)(object)((componentByClass is UStaticMeshComponent) ? componentByClass : null);
+		if (val != null)
+		{
+			((UPrimitiveComponent)val).SetCollisionResponseToAllChannels((ECollisionResponse)0);
+			if (!IsDollActorInitializationCurrent(context, runVersion) || !((UnrealObject)val).IsValid())
+			{
+				return false;
+			}
+			((UPrimitiveComponent)val).SetCollisionResponseToChannel((ECollisionChannel)5, (ECollisionResponse)1);
+		}
+		return true;
+	}
+
+	private void PauseDollActorInitialization()
+	{
+		AreDollActorsInitializedInternal = false;
+		if (ActorInitializationContext != null)
+		{
+			ActorInitializationContext.RunVersion = ++ActorInitializationRunSerial;
+			ActorInitializationContext.IsRunning = false;
+			ActorInitializationContext.SequenceWaitTime.Stop();
+			ActorInitializationContext.PendingLightWaitTime.Stop();
+		}
+	}
+
+	private void ResumeDollActorInitialization()
+	{
+		DollActorInitializationContext actorInitializationContext = ActorInitializationContext;
+		if (actorInitializationContext == null)
+		{
+			return;
+		}
+		SceneItemActorComponent? actorComp = ActorComp;
+		if (actorComp != null && actorComp.GetIsSceneInteractionLoadCompleted())
+		{
+			if (ActorComp.GetReferenceActor("ItemsPool") != actorInitializationContext.ItemPoolActor)
+			{
+				OnSceneInteractionLoadCompleted();
+			}
+			else
+			{
+				StartDollActorInitialization();
+			}
+		}
+	}
+
+	private void ClearDollVisibilityRequests()
+	{
+		DollActorInitializationContext actorInitializationContext = ActorInitializationContext;
+		if (actorInitializationContext != null)
+		{
+			actorInitializationContext.PendingVisibilityActors.Clear();
+			actorInitializationContext.PendingVisibilityActorSet.Clear();
+			actorInitializationContext.VisibilityIndex = 0;
+		}
+	}
+
+	private void ResetDollActorInitialization()
+	{
+		PauseDollActorInitialization();
+		DollActorInitializationContext actorInitializationContext = ActorInitializationContext;
+		ActorInitializationContext = null;
+		LightGroupSequenceActor = null;
+		AKuroLevelSequenceActor val = null;
+		if (actorInitializationContext != null && !actorInitializationContext.IsLightSequenceInitializing && !actorInitializationContext.IsApplyingLightState)
+		{
+			val = actorInitializationContext.LightSequenceActor;
+			actorInitializationContext.LightSequenceActor = null;
+		}
+		foreach (DollGrabMachineItem value in DollItemMap.Values)
+		{
+			BP_DollActor_C? itemActor = value.ItemActor;
+			if (itemActor != null && ((UnrealObject)itemActor).IsValid())
+			{
+				value.ItemActor.OnBeginPlay.Remove(OnDollActorBeginPlay);
+			}
+		}
+		DollItemMap.Clear();
+		GrabbedItemList.Clear();
+		LeaveDollCountInternal = 0;
+		ConveyorBeltActorList.Clear();
+		BoundaryTriggerActorList.Clear();
+		TeleportTriggerActorList.Clear();
+		TeleportTargetLocationList.Clear();
+		EndlessSpawnPoints.Clear();
+		EndlessAvailableSpawnPoints.Clear();
+		EndlessAvailableSpawnPointsMap.Clear();
+		ClawActor = null;
+		ClawRootCtrlActor = null;
+		ClawChainActor = null;
+		RoofActor = null;
+		DissolveActor = null;
+		DropTriggerActor = null;
+		DollItemPoolActor = null;
+		ConveyorBeltMeshBpActor = null;
+		if (val != null && ((UnrealObject)val).IsValid())
+		{
+			ActorSystem.Instance.Put("DollGrab.ResetLightSequence", (AActor)(object)val, (TClearFunction)null);
+		}
+	}
+
 	private void ToggleEnableDollItemActor(BP_DollActor_C dollActor, bool toggleVisibility, bool togglePhysics, bool toggleIdleAnim)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		ActorInitializationContext?.PendingVisibilityActorSet.Remove(dollActor);
+		AActor dollItemPoolActor = DollItemPoolActor;
 		dollActor.SetVisible(toggleVisibility, togglePhysics);
-		if (!togglePhysics)
+		if (!togglePhysics && dollItemPoolActor == DollItemPoolActor && dollItemPoolActor != null && ((UnrealObject)dollItemPoolActor).IsValid() && ((UnrealObject)dollActor).IsValid())
 		{
-			((AActor)dollActor).K2_AttachToActor(DollItemPoolActor, FName.op_Implicit((string)null), (EAttachmentRule)1, (EAttachmentRule)1, (EAttachmentRule)1, false, true);
+			((AActor)dollActor).K2_AttachToActor(dollItemPoolActor, FName.op_Implicit((string)null), (EAttachmentRule)1, (EAttachmentRule)1, (EAttachmentRule)1, false, true);
 		}
 		if (toggleIdleAnim)
 		{
@@ -1484,40 +2933,36 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		DollGrabModel.Instance.ToggleCancelShadowCache(enable);
 	}
 
-	private void InitEndlessSpawnPoints()
+	private bool InitEndlessSpawnPoint(AActor spawnPoint, DollActorInitializationContext context, int runVersion)
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		AActor referenceActor = ActorComp.GetReferenceActor("EndlessSpawnPoints");
-		if (referenceActor == null)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if (!((UnrealObject)spawnPoint).IsValid())
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp][无尽模式] 娃娃机无尽关实体没有掉落生成点Actor", default(ReadOnlySpan<(string, object)>));
-			return;
+			return false;
 		}
-		TArray<AActor> val = new TArray<AActor>();
-		referenceActor.GetAttachedActors(ref val, true);
-		Enumerator<AActor> enumerator = val.GetEnumerator();
-		try
+		FVectorDouble value = spawnPoint.D_K2_GetActorLocation();
+		if (!IsDollActorInitializationCurrent(context, runVersion))
 		{
-			while (enumerator.MoveNext())
-			{
-				AActor current = enumerator.Current;
-				EndlessSpawnPoints[current] = current.D_K2_GetActorLocation();
-				EndlessAvailableSpawnPoints.Add(current);
-				EndlessAvailableSpawnPointsMap[current] = new HashSet<AActor>();
-				current.SetActorEnableCollision(false);
-			}
+			return false;
 		}
-		finally
+		EndlessSpawnPoints[spawnPoint] = value;
+		if (!EndlessAvailableSpawnPoints.Contains(spawnPoint))
 		{
-			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+			EndlessAvailableSpawnPoints.Add(spawnPoint);
 		}
+		if (!EndlessAvailableSpawnPointsMap.ContainsKey(spawnPoint))
+		{
+			EndlessAvailableSpawnPointsMap[spawnPoint] = new HashSet<AActor>();
+		}
+		spawnPoint.SetActorEnableCollision(false);
+		return true;
 	}
 
 	private void OnEndlessSpawnPointActorBeginOverlap(AActor? overlappedActor, AActor? otherActor)
 	{
-		if (overlappedActor != null && otherActor != null && (ClawStateController.CheckActorInClawPart(otherActor) || otherActor is BP_DollActor_C) && EndlessAvailableSpawnPoints.Contains(overlappedActor))
+		if (overlappedActor != null && otherActor != null && (ClawStateController.CheckActorInClawPart(otherActor) || otherActor is BP_DollActor_C))
 		{
 			EndlessAvailableSpawnPointsMap[overlappedActor].Add(otherActor);
 			EndlessAvailableSpawnPoints.Remove(overlappedActor);
@@ -1599,8 +3044,11 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 			FHitResult val3 = null;
 			((AActor)itemInfo.ItemActor).D_K2_SetActorLocation(value, false, ref val3, true);
 		}
-		itemInfo.ItemActor.PlaySpawnEffect();
-		ToggleEnableDollItemActor(itemInfo.ItemActor, toggleVisibility: true, togglePhysics: true, toggleIdleAnim: true);
+		if (RestoreDollCollisionProfile(itemInfo.ItemActor, out var _))
+		{
+			itemInfo.ItemActor.PlaySpawnEffect();
+			ToggleEnableDollItemActor(itemInfo.ItemActor, toggleVisibility: true, togglePhysics: true, toggleIdleAnim: true);
+		}
 	}
 
 	private void StartEndlessDropTimer()
@@ -1978,33 +3426,63 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 
 	public void SwitchLightGroup(EDollGrabMachineLightGroupState state)
 	{
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		if (!DollGrabModel.Instance.LightGroupSequenceMap.TryGetValue(state, out ULevelSequence value))
+		DollActorInitializationContext actorInitializationContext = ActorInitializationContext;
+		if (actorInitializationContext == null || actorInitializationContext.HasFailed || !((EntityComponent)this).Valid)
 		{
 			return;
 		}
-		ULevelSequencePlayer sequencePlayer = ((ALevelSequenceActor)LightGroupSequenceActor).SequencePlayer;
-		if (sequencePlayer != null && ((UMovieSceneSequencePlayer)sequencePlayer).IsPlaying())
+		if (actorInitializationContext.IsLightSequenceInitialized && !actorInitializationContext.IsRunning && !actorInitializationContext.IsApplyingLightState)
 		{
-			ULevelSequencePlayer sequencePlayer2 = ((ALevelSequenceActor)LightGroupSequenceActor).SequencePlayer;
-			if (sequencePlayer2 != null)
+			SceneItemActorComponent? actorComp = ActorComp;
+			if (actorComp != null && actorComp.GetIsSceneInteractionLoadCompleted())
 			{
-				((UMovieSceneSequencePlayer)sequencePlayer2).Stop();
+				if (!DollGrabModel.Instance.LightGroupSequenceMap.TryGetValue(state, out ULevelSequence value) || !((UnrealObject)value).IsValid())
+				{
+					if (!DollGrabModel.Instance.HasLightSequenceLoadFailed(state))
+					{
+						QueueDollLightState(actorInitializationContext, state);
+						StartDollActorInitialization();
+					}
+					return;
+				}
+				int runVersion = actorInitializationContext.RunVersion;
+				if (!ApplyLightSequence(actorInitializationContext.LightSequenceActor, value, actorInitializationContext, runVersion) && IsDollActorInitializationCurrent(actorInitializationContext, runVersion))
+				{
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] 灯光状态应用失败", new ReadOnlySpan<(string, object)>(("State", (object)state)));
+				}
+				if (actorInitializationContext.PendingLightState.HasValue && actorInitializationContext == ActorInitializationContext)
+				{
+					StartDollActorInitialization();
+				}
+				return;
 			}
 		}
-		TArray<AActor> val = new TArray<AActor>();
-		((ALevelSequenceActor)LightGroupSequenceActor).SetSequence(value);
-		foreach (AActor item in LightActorGroup)
+		QueueDollLightState(actorInitializationContext, state);
+		if (!actorInitializationContext.IsApplyingLightState && !actorInitializationContext.IsLightSequenceInitializing)
 		{
-			val.Add(item);
-			((ALevelSequenceActor)LightGroupSequenceActor).SetBindingByTag(item.Tags.Get(0), ref val, false, false);
-			val.Empty(true);
+			StartDollActorInitialization();
 		}
-		ULevelSequencePlayer sequencePlayer3 = ((ALevelSequenceActor)LightGroupSequenceActor).SequencePlayer;
-		if (sequencePlayer3 != null)
+	}
+
+	private void QueueDollLightState(DollActorInitializationContext context, EDollGrabMachineLightGroupState state)
+	{
+		if (context.PendingLightState != state)
 		{
-			((UMovieSceneSequencePlayer)sequencePlayer3).Play();
+			context.PendingLightState = state;
+			context.LightStateRequestVersion++;
+			context.PendingLightWaitTime.Restart();
+			SceneItemActorComponent? actorComp = ActorComp;
+			if (actorComp == null || !actorComp.GetIsSceneInteractionLoadCompleted())
+			{
+				context.PendingLightWaitTime.Stop();
+			}
 		}
+	}
+
+	private void ClearDollLightState(DollActorInitializationContext context)
+	{
+		context.PendingLightState = null;
+		context.PendingLightWaitTime.Reset();
 	}
 
 	private void ResetEndlessRewardData(DollGrabStopResponse response)
@@ -2020,17 +3498,18 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSetDollActorEndlessMaterial_003Ed__141))]
+	[AsyncStateMachine(typeof(_003CSetDollActorEndlessMaterial_003Ed__184))]
 	private UniTask SetDollActorEndlessMaterial(DollGrabMachineItem itemInfo)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetDollActorEndlessMaterial_003Ed__141 obj = default;
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CSetDollActorEndlessMaterial_003Ed__184 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
 		obj.itemInfo = itemInfo;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetDollActorEndlessMaterial_003Ed__141>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetDollActorEndlessMaterial_003Ed__184>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2067,17 +3546,21 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 
 	private void OnDollActorBeginPlay(BP_DollActor_C? actor)
 	{
-		Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineComp] OnDollActorBeginPlay", default(ReadOnlySpan<(string, object)>));
-		if (actor != null && !IsActiveInternal)
+		Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineComp] OnDollActorBeginPlay", default(ReadOnlySpan<(string, object)>));
+		if (actor == null || !((UnrealObject)actor).IsValid() || !((EntityComponent)this).Valid || IsActiveInternal)
+		{
+			return;
+		}
+		SceneItemStateComponent? stateComp = StateComp;
+		if (stateComp == null || stateComp.State != SceneItemStateComponent.ESceneItemState.Completed)
 		{
 			if (GrabbedItemList.Contains(actor.Id))
 			{
 				ToggleEnableDollItemActor(actor, toggleVisibility: false, togglePhysics: false, toggleIdleAnim: false);
+				return;
 			}
-			else
-			{
-				ToggleEnableDollItemActor(actor, toggleVisibility: true, togglePhysics: false, toggleIdleAnim: false);
-			}
+			QueueDollVisibilityInitialization(actor);
+			StartDollActorInitialization();
 		}
 	}
 
@@ -2228,7 +3711,6 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		{
 			return false;
 		}
-		NeedInitClawStateController = sceneItemDollGrabMachineComponent.NeedInitClawStateController;
 		if (sceneItemDollGrabMachineComponent.DollItemMap == null)
 		{
 			DollItemMap = null;
@@ -2261,6 +3743,22 @@ public class SceneItemDollGrabMachineComponent : EntityComponent
 		IsActiveInternal = sceneItemDollGrabMachineComponent.IsActiveInternal;
 		IsPauseInternal = sceneItemDollGrabMachineComponent.IsPauseInternal;
 		IsCacheCheckTouchAction = sceneItemDollGrabMachineComponent.IsCacheCheckTouchAction;
+		AreDollCollisionsPreparedInternal = sceneItemDollGrabMachineComponent.AreDollCollisionsPreparedInternal;
+		DollCollisionPreparationVersion = sceneItemDollGrabMachineComponent.DollCollisionPreparationVersion;
+		if (sceneItemDollGrabMachineComponent.ChangedDollCollisionActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ChangedDollCollisionActors), "ChangedDollCollisionActors"))
+		{
+			return false;
+		}
+		if (sceneItemDollGrabMachineComponent.ActorInitializationContext == null)
+		{
+			ActorInitializationContext = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ActorInitializationContext), "ActorInitializationContext"))
+		{
+			return false;
+		}
+		ActorInitializationRunSerial = sceneItemDollGrabMachineComponent.ActorInitializationRunSerial;
+		AreDollActorsInitializedInternal = sceneItemDollGrabMachineComponent.AreDollActorsInitializedInternal;
 		AkEvent = sceneItemDollGrabMachineComponent.AkEvent;
 		AkEventHandle = sceneItemDollGrabMachineComponent.AkEventHandle;
 		GrabEffectTransform = sceneItemDollGrabMachineComponent.GrabEffectTransform;

@@ -11,11 +11,11 @@ public sealed class KurotatoReChallengeCountNotify : IMessage<KurotatoReChalleng
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MaxReChallengeCountFieldNumber = 11;
+	public const int MaxReChallengeCountFieldNumber = 1;
 
 	private int maxReChallengeCount_;
 
-	public const int UsedReChallengeCountFieldNumber = 3;
+	public const int UsedReChallengeCountFieldNumber = 15;
 
 	private int usedReChallengeCount_;
 
@@ -151,15 +151,15 @@ public sealed class KurotatoReChallengeCountNotify : IMessage<KurotatoReChalleng
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (UsedReChallengeCount != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(UsedReChallengeCount);
-		}
 		if (MaxReChallengeCount != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(MaxReChallengeCount);
+		}
+		if (UsedReChallengeCount != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(UsedReChallengeCount);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class KurotatoReChallengeCountNotify : IMessage<KurotatoReChalleng
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				UsedReChallengeCount = input.ReadInt32();
-				break;
-			case 88u:
+			case 8u:
 				MaxReChallengeCount = input.ReadInt32();
+				break;
+			case 120u:
+				UsedReChallengeCount = input.ReadInt32();
 				break;
 			}
 		}

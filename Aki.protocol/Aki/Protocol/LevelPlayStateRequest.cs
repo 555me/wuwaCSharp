@@ -11,11 +11,11 @@ public sealed class LevelPlayStateRequest : IMessage<LevelPlayStateRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 11;
+	public const int InstIdFieldNumber = 14;
 
 	private int instId_;
 
-	public const int ArenaIdFieldNumber = 3;
+	public const int ArenaIdFieldNumber = 4;
 
 	private int arenaId_;
 
@@ -153,12 +153,12 @@ public sealed class LevelPlayStateRequest : IMessage<LevelPlayStateRequest>, IMe
 	{
 		if (ArenaId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ArenaId);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class LevelPlayStateRequest : IMessage<LevelPlayStateRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 32u:
 				ArenaId = input.ReadInt32();
 				break;
-			case 88u:
+			case 112u:
 				InstId = input.ReadInt32();
 				break;
 			}

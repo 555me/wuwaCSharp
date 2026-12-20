@@ -12,15 +12,15 @@ public sealed class AvignonTaskNotify : IMessage<AvignonTaskNotify>, IMessage, I
 	public enum DataOneofCase
 	{
 		None = 0,
-		ActivityTask = 15,
-		UnLockStepId = 12
+		ActivityTask = 5,
+		UnLockStepId = 4
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityTaskFieldNumber = 15;
+	public const int ActivityTaskFieldNumber = 5;
 
-	public const int UnLockStepIdFieldNumber = 12;
+	public const int UnLockStepIdFieldNumber = 4;
 
 	private object data_;
 
@@ -208,12 +208,12 @@ public sealed class AvignonTaskNotify : IMessage<AvignonTaskNotify>, IMessage, I
 	{
 		if (HasUnLockStepId)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(UnLockStepId);
 		}
 		if (dataCase_ == DataOneofCase.ActivityTask)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)ActivityTask);
 		}
 		if (_unknownFields != null)
@@ -285,10 +285,10 @@ public sealed class AvignonTaskNotify : IMessage<AvignonTaskNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 32u:
 				UnLockStepId = input.ReadInt32();
 				break;
-			case 122u:
+			case 42u:
 			{
 				ActivityTask activityTask = new ActivityTask();
 				if (dataCase_ == DataOneofCase.ActivityTask)

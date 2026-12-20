@@ -11,15 +11,15 @@ public sealed class RegressTrialRoleLvUpResponse : IMessage<RegressTrialRoleLvUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 15;
+	public const int CodeFieldNumber = 13;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 12;
+	public const int RoleIdFieldNumber = 2;
 
 	private int roleId_;
 
-	public const int CurUseRoleInfoFieldNumber = 11;
+	public const int CurUseRoleInfoFieldNumber = 3;
 
 	private roleInfo curUseRoleInfo_;
 
@@ -178,19 +178,19 @@ public sealed class RegressTrialRoleLvUpResponse : IMessage<RegressTrialRoleLvUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (curUseRoleInfo_ != null)
-		{
-			output.WriteRawTag((byte)90);
-			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RoleId);
+		}
+		if (curUseRoleInfo_ != null)
+		{
+			output.WriteRawTag((byte)26);
+			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -269,17 +269,17 @@ public sealed class RegressTrialRoleLvUpResponse : IMessage<RegressTrialRoleLvUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 90u:
+			case 16u:
+				RoleId = input.ReadInt32();
+				break;
+			case 26u:
 				if (curUseRoleInfo_ == null)
 				{
 					CurUseRoleInfo = new roleInfo();
 				}
 				input.ReadMessage((IMessage)(object)CurUseRoleInfo);
 				break;
-			case 96u:
-				RoleId = input.ReadInt32();
-				break;
-			case 120u:
+			case 104u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

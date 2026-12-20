@@ -11,11 +11,11 @@ public sealed class GachaRequest : IMessage<GachaRequest>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GachaIdFieldNumber = 12;
+	public const int GachaIdFieldNumber = 15;
 
 	private int gachaId_;
 
-	public const int GachaTimesFieldNumber = 14;
+	public const int GachaTimesFieldNumber = 1;
 
 	private int gachaTimes_;
 
@@ -151,15 +151,15 @@ public sealed class GachaRequest : IMessage<GachaRequest>, IMessage, IEquatable<
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (GachaId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(GachaId);
-		}
 		if (GachaTimes != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(GachaTimes);
+		}
+		if (GachaId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(GachaId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GachaRequest : IMessage<GachaRequest>, IMessage, IEquatable<
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-				GachaId = input.ReadInt32();
-				break;
-			case 112u:
+			case 8u:
 				GachaTimes = input.ReadInt32();
+				break;
+			case 120u:
+				GachaId = input.ReadInt32();
 				break;
 			}
 		}

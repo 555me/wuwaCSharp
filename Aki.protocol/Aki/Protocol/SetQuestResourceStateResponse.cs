@@ -11,7 +11,7 @@ public sealed class SetQuestResourceStateResponse : IMessage<SetQuestResourceSta
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 15;
+	public const int ErrorIdFieldNumber = 3;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class SetQuestResourceStateResponse : IMessage<SetQuestResourceSta
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SetQuestResourceStateResponse : IMessage<SetQuestResourceSta
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

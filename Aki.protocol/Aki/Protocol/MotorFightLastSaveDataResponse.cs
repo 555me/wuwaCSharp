@@ -11,15 +11,15 @@ public sealed class MotorFightLastSaveDataResponse : IMessage<MotorFightLastSave
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 9;
+	public const int ErrCodeFieldNumber = 12;
 
 	private ErrorCode errCode_;
 
-	public const int ExistsFieldNumber = 6;
+	public const int ExistsFieldNumber = 11;
 
 	private bool exists_;
 
-	public const int LastSaveDataFieldNumber = 4;
+	public const int LastSaveDataFieldNumber = 10;
 
 	private MotorFightLastSaveData lastSaveData_;
 
@@ -180,17 +180,17 @@ public sealed class MotorFightLastSaveDataResponse : IMessage<MotorFightLastSave
 	{
 		if (lastSaveData_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)LastSaveData);
 		}
 		if (Exists)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(Exists);
 		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -269,17 +269,17 @@ public sealed class MotorFightLastSaveDataResponse : IMessage<MotorFightLastSave
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 82u:
 				if (lastSaveData_ == null)
 				{
 					LastSaveData = new MotorFightLastSaveData();
 				}
 				input.ReadMessage((IMessage)(object)LastSaveData);
 				break;
-			case 48u:
+			case 88u:
 				Exists = input.ReadBool();
 				break;
-			case 72u:
+			case 96u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

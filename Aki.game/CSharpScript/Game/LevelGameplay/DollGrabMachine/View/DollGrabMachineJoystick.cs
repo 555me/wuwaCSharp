@@ -201,7 +201,7 @@ public class DollGrabMachineJoystick : UiPanelBase
 			{
 				if (BattleUiModel.Instance.IsOpenJoystickLog)
 				{
-					Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "手指滑动摇杆", new ReadOnlySpan<(string, object)>(("Position", (object)PointerPosition)));
+					Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "手指滑动摇杆", new ReadOnlySpan<(string, object)>(("Position", (object)PointerPosition)));
 				}
 				MoveJoysticksHandle(PointerPosition);
 			}
@@ -209,7 +209,7 @@ public class DollGrabMachineJoystick : UiPanelBase
 			{
 				if (BattleUiModel.Instance.IsOpenJoystickLog)
 				{
-					Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "手指滑动摇杆时不允许输入,摇杆置回原点", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "手指滑动摇杆时不允许输入,摇杆置回原点", default(ReadOnlySpan<(string, object)>));
 				}
 				MoveJoysticksHandle(CenterPosition);
 			}
@@ -252,7 +252,7 @@ public class DollGrabMachineJoystick : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("", JoystickTouchId);
 			buffer[1] = ("", PointerPosition);
-			instance.Info((ELogModule)338, (ELogAuthor)94, "JoystickPress", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)341, (ELogAuthor)94, "JoystickPress", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (!PointerPosition.IsZero())
 		{
@@ -284,7 +284,7 @@ public class DollGrabMachineJoystick : UiPanelBase
 		{
 			if (BattleUiModel.Instance.IsOpenJoystickLog)
 			{
-				Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "JoystickDrag No CurTouchId", new ReadOnlySpan<(string, object)>(("", (object)JoystickTouchId)));
+				Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "JoystickDrag No CurTouchId", new ReadOnlySpan<(string, object)>(("", (object)JoystickTouchId)));
 			}
 			return false;
 		}
@@ -298,7 +298,7 @@ public class DollGrabMachineJoystick : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("", JoystickTouchId);
 			buffer[1] = ("", PointerPosition);
-			instance.Info((ELogModule)338, (ELogAuthor)94, "JoystickDrag", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)341, (ELogAuthor)94, "JoystickDrag", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return true;
 	}
@@ -352,7 +352,7 @@ public class DollGrabMachineJoystick : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("targetVector", targetVector);
 				buffer[1] = ("distanceSquared2D", num);
-				instance.Info((ELogModule)338, (ELogAuthor)94, "设置摇杆偏移时，方向向量为0，不会设置移动", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)341, (ELogAuthor)94, "设置摇杆偏移时，方向向量为0，不会设置移动", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return null;
 		}
@@ -392,7 +392,7 @@ public class DollGrabMachineJoystick : UiPanelBase
 			buffer2[1] = ("normalTargetVector", NormalTargetVector);
 			buffer2[2] = ("resultOffsetX", num2);
 			buffer2[3] = ("resultOffsetY", num3);
-			instance2.Info((ELogModule)338, (ELogAuthor)94, "设置摇杆偏移", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)341, (ELogAuthor)94, "设置摇杆偏移", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		return BgRotator.ToUeRotator();
 	}
@@ -441,7 +441,7 @@ public class DollGrabMachineJoystick : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("resultX", x);
 			buffer[1] = ("resultY", y);
-			instance.Info((ELogModule)338, (ELogAuthor)94, "[CharacterInput]开始进行调用InputController输入逻辑", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)341, (ELogAuthor)94, "[CharacterInput]开始进行调用InputController输入逻辑", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		OnAxisInput?.Invoke("UiMoveRight", (float)x);
 		OnAxisInput?.Invoke("UiMoveForward", (float)y);

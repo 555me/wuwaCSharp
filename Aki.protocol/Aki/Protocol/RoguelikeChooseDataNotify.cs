@@ -13,9 +13,9 @@ public sealed class RoguelikeChooseDataNotify : IMessage<RoguelikeChooseDataNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoguelikeChooseDataListFieldNumber = 11;
+	public const int RoguelikeChooseDataListFieldNumber = 5;
 
-	private static readonly FieldCodec<RoguelikeChooseData> _repeated_roguelikeChooseDataList_codec = FieldCodec.ForMessage<RoguelikeChooseData>(90u, RoguelikeChooseData.Parser);
+	private static readonly FieldCodec<RoguelikeChooseData> _repeated_roguelikeChooseDataList_codec = FieldCodec.ForMessage<RoguelikeChooseData>(42u, RoguelikeChooseData.Parser);
 
 	private readonly RepeatedField<RoguelikeChooseData> roguelikeChooseDataList_ = new RepeatedField<RoguelikeChooseData>();
 
@@ -160,7 +160,7 @@ public sealed class RoguelikeChooseDataNotify : IMessage<RoguelikeChooseDataNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

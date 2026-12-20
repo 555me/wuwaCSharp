@@ -13,9 +13,9 @@ public sealed class TrackMoonTargetUpdateNotify : IMessage<TrackMoonTargetUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrackMoonTargetsFieldNumber = 12;
+	public const int TrackMoonTargetsFieldNumber = 2;
 
-	private static readonly FieldCodec<TrackMoonTarget> _repeated_trackMoonTargets_codec = FieldCodec.ForMessage<TrackMoonTarget>(98u, TrackMoonTarget.Parser);
+	private static readonly FieldCodec<TrackMoonTarget> _repeated_trackMoonTargets_codec = FieldCodec.ForMessage<TrackMoonTarget>(18u, TrackMoonTarget.Parser);
 
 	private readonly RepeatedField<TrackMoonTarget> trackMoonTargets_ = new RepeatedField<TrackMoonTarget>();
 
@@ -160,7 +160,7 @@ public sealed class TrackMoonTargetUpdateNotify : IMessage<TrackMoonTargetUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

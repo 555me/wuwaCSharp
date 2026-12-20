@@ -34,11 +34,6 @@ public struct IStopNewMoveWithSplineAtTargetPoint : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IStopNewMoveWithSplineAtTargetPoint GetRootAsIStopNewMoveWithSplineAtTargetPoint(ByteBuffer _bb)
 	{
 		return GetRootAsIStopNewMoveWithSplineAtTargetPoint(_bb, default);
@@ -60,60 +55,5 @@ public struct IStopNewMoveWithSplineAtTargetPoint : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IStopNewMoveWithSplineAtTargetPoint> CreateIStopNewMoveWithSplineAtTargetPoint(FlatBufferBuilder builder, EStopNewMoveWithSplineType Type = EStopNewMoveWithSplineType.StopAtCurrentPos, int PointId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPointId(builder, PointId);
-		AddType(builder, Type);
-		return EndIStopNewMoveWithSplineAtTargetPoint(builder);
-	}
-
-	public static void StartIStopNewMoveWithSplineAtTargetPoint(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EStopNewMoveWithSplineType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPointId(FlatBufferBuilder builder, int pointId)
-	{
-		builder.AddInt(1, pointId, 0);
-	}
-
-	public static Offset<IStopNewMoveWithSplineAtTargetPoint> EndIStopNewMoveWithSplineAtTargetPoint(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IStopNewMoveWithSplineAtTargetPoint>(builder.EndTable());
-	}
-
-	public IStopNewMoveWithSplineAtTargetPointT UnPack()
-	{
-		IStopNewMoveWithSplineAtTargetPointT stopNewMoveWithSplineAtTargetPointT = new IStopNewMoveWithSplineAtTargetPointT();
-		UnPackTo(stopNewMoveWithSplineAtTargetPointT);
-		return stopNewMoveWithSplineAtTargetPointT;
-	}
-
-	public void UnPackTo(IStopNewMoveWithSplineAtTargetPointT _o)
-	{
-		_o.Type = Type;
-		_o.PointId = PointId;
-	}
-
-	public static Offset<IStopNewMoveWithSplineAtTargetPoint> Pack(FlatBufferBuilder builder, IStopNewMoveWithSplineAtTargetPointT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIStopNewMoveWithSplineAtTargetPoint(builder, _o.Type, _o.PointId);
 	}
 }

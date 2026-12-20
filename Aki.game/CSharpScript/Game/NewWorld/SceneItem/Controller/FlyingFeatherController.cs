@@ -45,7 +45,7 @@ public class FlyingFeatherController : ControllerBase
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)119, (ELogAuthor)32, "[FlyingFeatherController] StartChargeSlashScanEffect", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)122, (ELogAuthor)32, "[FlyingFeatherController] StartChargeSlashScanEffect", default(ReadOnlySpan<(string, object)>));
 		Uid++;
 		ResourceSystem.Instance.LoadAsync<UClass>("/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Scanning_2_7.BP_Fx_Scanning_2_7_C", (Action<UClass, string>)((UClass? result, string _) =>
 		{
@@ -55,7 +55,7 @@ public class FlyingFeatherController : ControllerBase
 			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 			if (result == null)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "加载飞雷神扫描特效失败", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Scanning_2_7.BP_Fx_Scanning_2_7_C")));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "加载飞雷神扫描特效失败", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_Fx_Scanning_2_7.BP_Fx_Scanning_2_7_C")));
 			}
 			else
 			{
@@ -77,7 +77,7 @@ public class FlyingFeatherController : ControllerBase
 		SpecificScanEffectData valueOrDefault = FlyingFeatherScanEffectMap.GetValueOrDefault(id);
 		if (valueOrDefault == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[StopFlyingFeatherScanEffect] data is null", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[StopFlyingFeatherScanEffect] data is null", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return;
 		}
 		ActorSystem.Instance.Put("StopChargeSlashScanEffect", (AActor)(object)valueOrDefault.EffectActor?.AsT2, (TClearFunction)null);

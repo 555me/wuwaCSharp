@@ -16,7 +16,7 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitConfig_003Ed__42 : IAsyncStateMachine
+	private struct _003CInitConfig_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -81,7 +81,7 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BP_MovieCameraConfig_C>, _003CInitConfig_003Ed__42>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BP_MovieCameraConfig_C>, _003CInitConfig_003Ed__44>(ref val, ref this);
 						return;
 					}
 					goto IL_00c9;
@@ -123,7 +123,7 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadLevelSequence_003Ed__47 : IAsyncStateMachine
+	private struct _003CLoadLevelSequence_003Ed__49 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -177,7 +177,7 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULevelSequence>, _003CLoadLevelSequence_003Ed__47>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULevelSequence>, _003CLoadLevelSequence_003Ed__49>(ref val, ref this);
 						return;
 					}
 					goto IL_00c4;
@@ -219,11 +219,13 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayMovieCamera_003Ed__45 : IAsyncStateMachine
+	private struct _003CPlayMovieCamera_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public EntityHandle targetEntity;
 
 		public CameraMovieModeController _003C_003E4__this;
 
@@ -239,68 +241,143 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 
 		private void MoveNext()
 		{
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0310: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0318: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0475: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0509: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0383: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0388: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0285: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0335: Unknown result type (might be due to invalid IL or missing references)
-			//IL_044f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_035d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0362: Unknown result type (might be due to invalid IL or missing references)
-			//IL_057a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0580: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0247: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0264: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0282: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03de: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			CameraMovieModeController cameraMovieModeController = _003C_003E4__this;
 			try
 			{
-				Awaiter<ULevelSequence[]> val;
-				Awaiter<BP_MovieCameraConfig_C> val2;
-				if (num != 0)
+				Awaiter<BP_MovieCameraConfig_C> val;
+				if (num == 0)
 				{
-					if (num == 1)
-					{
-						val = _003C_003Eu__2;
-						_003C_003Eu__2 = default;
-						num = (_003C_003E1__state = -1);
-						goto IL_0301;
-					}
-					val2 = cameraMovieModeController.InitConfig("/Game/Aki/Data/Camera/DA_MovieCameraConfig.DA_MovieCameraConfig").GetAwaiter();
-					if (!val2.IsCompleted)
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_009e;
+				}
+				Awaiter<ULevelSequence[]> val2;
+				if (num == 1)
+				{
+					val2 = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0327;
+				}
+				if (targetEntity == null || GetMovieCameraTarget(targetEntity) != null)
+				{
+					cameraMovieModeController.CommonTargetEntity = targetEntity;
+					val = cameraMovieModeController.InitConfig("/Game/Aki/Data/Camera/DA_MovieCameraConfig.DA_MovieCameraConfig").GetAwaiter();
+					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BP_MovieCameraConfig_C>, _003CPlayMovieCamera_003Ed__45>(ref val2, ref this);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BP_MovieCameraConfig_C>, _003CPlayMovieCamera_003Ed__47>(ref val, ref this);
 						return;
 					}
+					goto IL_009e;
+				}
+				goto end_IL_000e;
+				IL_0327:
+				ULevelSequence[] result = val2.GetResult();
+				for (int i = 0; i < cameraMovieModeController.MovieCameraConfig.MovieCameraConfigItemList.Num(); i++)
+				{
+					SMovieCameraConfigItem sMovieCameraConfigItem = cameraMovieModeController.MovieCameraConfig.MovieCameraConfigItemList.Get(i);
+					cameraMovieModeController.MovieCameraConfigItemList.Add(sMovieCameraConfigItem);
+					switch (TEnumAsByte<EMovieCameraItemType>.op_Implicit(sMovieCameraConfigItem.Type))
+					{
+					case EMovieCameraItemType.Sequence镜头:
+					{
+						string text = ((object)((FSoftObjectPtr)sMovieCameraConfigItem.SequenceSetting.SequenceAsset).GetAssetPathName()/*cast due to constrained. prefix*/).ToString();
+						ULevelSequence val3 = null;
+						ULevelSequence[] array = result;
+						foreach (ULevelSequence val4 in array)
+						{
+							if (val4 != null && text != null && text.EndsWith(((UnrealUObject)val4).GetName()))
+							{
+								val3 = val4;
+								break;
+							}
+						}
+						if (val3 != null && ((UMovieSceneSequence)val3).HasBindingTag(CameraTag, true))
+						{
+							cameraMovieModeController.MovieCameraIndexCacheMap[i] = cameraMovieModeController.MovieCameraCacheList.Count;
+							cameraMovieModeController.MovieCameraCacheIndexMap[cameraMovieModeController.MovieCameraCacheList.Count] = i;
+							cameraMovieModeController.MovieCameraCacheList.Add(i);
+							cameraMovieModeController.CacheLevelSequenceMap[sMovieCameraConfigItem] = val3;
+						}
+						else
+						{
+							Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]Sequence镜头类型配置错误", new ReadOnlySpan<(string, object)>(("index", (object)i)));
+						}
+						break;
+					}
+					case EMovieCameraItemType.战斗子镜头:
+						if (GameplayTagUtils.IsValidTag((Nullable)sMovieCameraConfigItem.FightSubCameraSetting.FightSubCameraTag))
+						{
+							cameraMovieModeController.MovieCameraIndexCacheMap[i] = cameraMovieModeController.MovieCameraCacheList.Count;
+							cameraMovieModeController.MovieCameraCacheIndexMap[cameraMovieModeController.MovieCameraCacheList.Count] = i;
+							cameraMovieModeController.MovieCameraCacheList.Add(i);
+						}
+						else
+						{
+							Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]Fight镜头类型配置错误", new ReadOnlySpan<(string, object)>(("index", (object)i)));
+						}
+						break;
+					default:
+						Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]不支持的配置类型", new ReadOnlySpan<(string, object)>(("Type", (object)(int)TEnumAsByte<EMovieCameraItemType>.op_Implicit(sMovieCameraConfigItem.Type))));
+						break;
+					}
+				}
+				if (cameraMovieModeController.GetCurrentPlayState() == 4)
+				{
+					cameraMovieModeController.PlayCallback?.Invoke(obj: false);
 				}
 				else
 				{
-					val2 = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
+					bool obj;
+					if (cameraMovieModeController.InitialPlayCameraIndex != -1)
+					{
+						obj = ((cameraMovieModeController.DebugPlayIndex >= 0) ? cameraMovieModeController.PlayMovieCameraByConfigIndex(cameraMovieModeController.DebugPlayIndex) : cameraMovieModeController.PlayMovieCameraByConfigIndex(cameraMovieModeController.InitialPlayCameraIndex));
+					}
+					else
+					{
+						obj = ((!(cameraMovieModeController.MovieCameraConfig.MovieCameraSwitchType == TEnumAsByte<EMovieCameraSwitchType>.op_Implicit(EMovieCameraSwitchType.初始随机))) ? cameraMovieModeController.PlayNextMovieCamera() : cameraMovieModeController.RandomPlayMovieCamera());
+					}
+					cameraMovieModeController.AddMovieCameraTag();
+					cameraMovieModeController.PlayCallback?.Invoke(obj);
 				}
-				val2.GetResult();
+				goto end_IL_000e;
+				IL_009e:
+				val.GetResult();
 				if (cameraMovieModeController.MovieCameraConfigItemList.Count > 0)
 				{
 					List<SMovieCameraConfigItem>.Enumerator enumerator = cameraMovieModeController.MovieCameraConfigItemList.GetEnumerator();
@@ -351,101 +428,31 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 							cameraMovieModeController.MovieCameraIndexCacheMap.Clear();
 							cameraMovieModeController.MovieCameraCacheIndexMap.Clear();
 							List<UniTask<ULevelSequence>> list = new List<UniTask<ULevelSequence>>();
-							for (int i = 0; i < cameraMovieModeController.MovieCameraConfig.MovieCameraConfigItemList.Num(); i++)
+							for (int k = 0; k < cameraMovieModeController.MovieCameraConfig.MovieCameraConfigItemList.Num(); k++)
 							{
-								SMovieCameraConfigItem sMovieCameraConfigItem = cameraMovieModeController.MovieCameraConfig.MovieCameraConfigItemList.Get(i);
-								if (sMovieCameraConfigItem.Type == TEnumAsByte<EMovieCameraItemType>.op_Implicit(EMovieCameraItemType.Sequence镜头))
+								SMovieCameraConfigItem sMovieCameraConfigItem2 = cameraMovieModeController.MovieCameraConfig.MovieCameraConfigItemList.Get(k);
+								if (sMovieCameraConfigItem2.Type == TEnumAsByte<EMovieCameraItemType>.op_Implicit(EMovieCameraItemType.Sequence镜头))
 								{
-									string text = ((object)((FSoftObjectPtr)sMovieCameraConfigItem.SequenceSetting.SequenceAsset).GetAssetPathName()/*cast due to constrained. prefix*/).ToString();
-									if (!string.IsNullOrEmpty(text))
+									string text2 = ((object)((FSoftObjectPtr)sMovieCameraConfigItem2.SequenceSetting.SequenceAsset).GetAssetPathName()/*cast due to constrained. prefix*/).ToString();
+									if (!string.IsNullOrEmpty(text2))
 									{
-										list.Add(cameraMovieModeController.LoadLevelSequence(text));
+										list.Add(cameraMovieModeController.LoadLevelSequence(text2));
 									}
 								}
 							}
-							val = UniTask.WhenAll<ULevelSequence>((IEnumerable<UniTask<ULevelSequence>>)list).GetAwaiter();
-							if (!val.IsCompleted)
+							val2 = UniTask.WhenAll<ULevelSequence>((IEnumerable<UniTask<ULevelSequence>>)list).GetAwaiter();
+							if (!val2.IsCompleted)
 							{
 								num = (_003C_003E1__state = 1);
-								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULevelSequence[]>, _003CPlayMovieCamera_003Ed__45>(ref val, ref this);
+								_003C_003Eu__2 = val2;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULevelSequence[]>, _003CPlayMovieCamera_003Ed__47>(ref val2, ref this);
 								return;
 							}
-							goto IL_0301;
+							goto IL_0327;
 						}
 						Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]Empty MovieCameraConfig", new ReadOnlySpan<(string, object)>(("movieCameraConfigKey", (object)movieCameraConfigRowName)));
 						cameraMovieModeController.PlayCallback?.Invoke(obj: false);
 					}
-				}
-				goto end_IL_000e;
-				IL_0301:
-				ULevelSequence[] result = val.GetResult();
-				for (int j = 0; j < cameraMovieModeController.MovieCameraConfig.MovieCameraConfigItemList.Num(); j++)
-				{
-					SMovieCameraConfigItem sMovieCameraConfigItem2 = cameraMovieModeController.MovieCameraConfig.MovieCameraConfigItemList.Get(j);
-					cameraMovieModeController.MovieCameraConfigItemList.Add(sMovieCameraConfigItem2);
-					switch (TEnumAsByte<EMovieCameraItemType>.op_Implicit(sMovieCameraConfigItem2.Type))
-					{
-					case EMovieCameraItemType.Sequence镜头:
-					{
-						string text2 = ((object)((FSoftObjectPtr)sMovieCameraConfigItem2.SequenceSetting.SequenceAsset).GetAssetPathName()/*cast due to constrained. prefix*/).ToString();
-						ULevelSequence val3 = null;
-						ULevelSequence[] array = result;
-						foreach (ULevelSequence val4 in array)
-						{
-							if (val4 != null && text2 != null && text2.EndsWith(((UnrealUObject)val4).GetName()))
-							{
-								val3 = val4;
-								break;
-							}
-						}
-						if (val3 != null && ((UMovieSceneSequence)val3).HasBindingTag(CameraTag, true))
-						{
-							cameraMovieModeController.MovieCameraIndexCacheMap[j] = cameraMovieModeController.MovieCameraCacheList.Count;
-							cameraMovieModeController.MovieCameraCacheIndexMap[cameraMovieModeController.MovieCameraCacheList.Count] = j;
-							cameraMovieModeController.MovieCameraCacheList.Add(j);
-							cameraMovieModeController.CacheLevelSequenceMap[sMovieCameraConfigItem2] = val3;
-						}
-						else
-						{
-							Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]Sequence镜头类型配置错误", new ReadOnlySpan<(string, object)>(("index", (object)j)));
-						}
-						break;
-					}
-					case EMovieCameraItemType.战斗子镜头:
-						if (GameplayTagUtils.IsValidTag((Nullable)sMovieCameraConfigItem2.FightSubCameraSetting.FightSubCameraTag))
-						{
-							cameraMovieModeController.MovieCameraIndexCacheMap[j] = cameraMovieModeController.MovieCameraCacheList.Count;
-							cameraMovieModeController.MovieCameraCacheIndexMap[cameraMovieModeController.MovieCameraCacheList.Count] = j;
-							cameraMovieModeController.MovieCameraCacheList.Add(j);
-						}
-						else
-						{
-							Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]Fight镜头类型配置错误", new ReadOnlySpan<(string, object)>(("index", (object)j)));
-						}
-						break;
-					default:
-						Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]不支持的配置类型", new ReadOnlySpan<(string, object)>(("Type", (object)(int)TEnumAsByte<EMovieCameraItemType>.op_Implicit(sMovieCameraConfigItem2.Type))));
-						break;
-					}
-				}
-				if (cameraMovieModeController.GetCurrentPlayState() == 4)
-				{
-					cameraMovieModeController.PlayCallback?.Invoke(obj: false);
-				}
-				else
-				{
-					bool obj;
-					if (cameraMovieModeController.InitialPlayCameraIndex != -1)
-					{
-						obj = ((cameraMovieModeController.DebugPlayIndex >= 0) ? cameraMovieModeController.PlayMovieCameraByConfigIndex(cameraMovieModeController.DebugPlayIndex) : cameraMovieModeController.PlayMovieCameraByConfigIndex(cameraMovieModeController.InitialPlayCameraIndex));
-					}
-					else
-					{
-						obj = ((!(cameraMovieModeController.MovieCameraConfig.MovieCameraSwitchType == TEnumAsByte<EMovieCameraSwitchType>.op_Implicit(EMovieCameraSwitchType.初始随机))) ? cameraMovieModeController.PlayNextMovieCamera() : cameraMovieModeController.RandomPlayMovieCamera());
-					}
-					cameraMovieModeController.AddMovieCameraTag();
-					cameraMovieModeController.PlayCallback?.Invoke(obj);
 				}
 				end_IL_000e:;
 			}
@@ -480,11 +487,13 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlaySpecialMovieCamera_003Ed__43 : IAsyncStateMachine
+	private struct _003CPlaySpecialMovieCamera_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public EntityHandle targetEntity;
 
 		public CameraMovieModeController _003C_003E4__this;
 
@@ -502,59 +511,88 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 
 		private void MoveNext()
 		{
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			CameraMovieModeController cameraMovieModeController = _003C_003E4__this;
 			try
 			{
-				Awaiter<ULevelSequence> val;
-				Awaiter<BP_MovieCameraConfig_C> val2;
-				if (num != 0)
+				Awaiter<BP_MovieCameraConfig_C> val;
+				if (num == 0)
 				{
-					if (num == 1)
-					{
-						val = _003C_003Eu__2;
-						_003C_003Eu__2 = default;
-						num = (_003C_003E1__state = -1);
-						goto IL_01ff;
-					}
-					val2 = cameraMovieModeController.InitConfig("/Game/Aki/Data/Camera/DA_MovieCameraConfig.DA_MovieCameraConfig").GetAwaiter();
-					if (!val2.IsCompleted)
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_009e;
+				}
+				Awaiter<ULevelSequence> val2;
+				if (num == 1)
+				{
+					val2 = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0225;
+				}
+				if (targetEntity == null || GetMovieCameraTarget(targetEntity) != null)
+				{
+					cameraMovieModeController.SpecialTargetEntity = targetEntity;
+					val = cameraMovieModeController.InitConfig("/Game/Aki/Data/Camera/DA_MovieCameraConfig.DA_MovieCameraConfig").GetAwaiter();
+					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BP_MovieCameraConfig_C>, _003CPlaySpecialMovieCamera_003Ed__43>(ref val2, ref this);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BP_MovieCameraConfig_C>, _003CPlaySpecialMovieCamera_003Ed__45>(ref val, ref this);
 						return;
 					}
+					goto IL_009e;
+				}
+				goto end_IL_000e;
+				IL_0225:
+				ULevelSequence result = val2.GetResult();
+				if (result != null)
+				{
+					cameraMovieModeController.CacheLevelSequenceMap[_003CmovieConfigItem_003E5__2] = result;
 				}
 				else
 				{
-					val2 = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
+					Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头][特殊]Sequence镜头类型配置错误", new ReadOnlySpan<(string, object)>(("assetPath", (object)_003CassetPath_003E5__3)));
 				}
-				val2.GetResult();
+				_003CassetPath_003E5__3 = null;
+				goto IL_027a;
+				IL_027a:
+				if (cameraMovieModeController.GetCurrentPlayState() == 4)
+				{
+					cameraMovieModeController.SpecialPlayCallback?.Invoke(obj: false);
+				}
+				else
+				{
+					cameraMovieModeController.AddMovieCameraTag();
+					bool obj = cameraMovieModeController.PlayMovieCameraByConfigItem(_003CmovieConfigItem_003E5__2);
+					cameraMovieModeController.SpecialPlayCallback?.Invoke(obj);
+				}
+				goto end_IL_000e;
+				IL_009e:
+				val.GetResult();
 				if ((UnrealScriptStructProxy)(object)cameraMovieModeController.SpecialCameraConfigItem != (UnrealScriptStructProxy)null)
 				{
 					cameraMovieModeController.CacheLevelSequenceMap.Remove(cameraMovieModeController.SpecialCameraConfigItem);
@@ -578,44 +616,20 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 						if (_003CmovieConfigItem_003E5__2.Type == TEnumAsByte<EMovieCameraItemType>.op_Implicit(EMovieCameraItemType.Sequence镜头))
 						{
 							_003CassetPath_003E5__3 = ((object)((FSoftObjectPtr)_003CmovieConfigItem_003E5__2.SequenceSetting.SequenceAsset).GetAssetPathName()/*cast due to constrained. prefix*/).ToString();
-							val = cameraMovieModeController.LoadLevelSequence(_003CassetPath_003E5__3).GetAwaiter();
-							if (!val.IsCompleted)
+							val2 = cameraMovieModeController.LoadLevelSequence(_003CassetPath_003E5__3).GetAwaiter();
+							if (!val2.IsCompleted)
 							{
 								num = (_003C_003E1__state = 1);
-								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULevelSequence>, _003CPlaySpecialMovieCamera_003Ed__43>(ref val, ref this);
+								_003C_003Eu__2 = val2;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULevelSequence>, _003CPlaySpecialMovieCamera_003Ed__45>(ref val2, ref this);
 								return;
 							}
-							goto IL_01ff;
+							goto IL_0225;
 						}
-						goto IL_0254;
+						goto IL_027a;
 					}
 					Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头][特殊]Invalid MovieCameraConfigItem", new ReadOnlySpan<(string, object)>(("movieCameraConfigKey", (object)movieCameraConfigRowName)));
 					cameraMovieModeController.SpecialPlayCallback?.Invoke(obj: false);
-				}
-				goto end_IL_000e;
-				IL_01ff:
-				ULevelSequence result = val.GetResult();
-				if (result != null)
-				{
-					cameraMovieModeController.CacheLevelSequenceMap[_003CmovieConfigItem_003E5__2] = result;
-				}
-				else
-				{
-					Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头][特殊]Sequence镜头类型配置错误", new ReadOnlySpan<(string, object)>(("assetPath", (object)_003CassetPath_003E5__3)));
-				}
-				_003CassetPath_003E5__3 = null;
-				goto IL_0254;
-				IL_0254:
-				if (cameraMovieModeController.GetCurrentPlayState() == 4)
-				{
-					cameraMovieModeController.SpecialPlayCallback?.Invoke(obj: false);
-				}
-				else
-				{
-					cameraMovieModeController.AddMovieCameraTag();
-					bool obj = cameraMovieModeController.PlayMovieCameraByConfigItem(_003CmovieConfigItem_003E5__2);
-					cameraMovieModeController.SpecialPlayCallback?.Invoke(obj);
 				}
 				end_IL_000e:;
 			}
@@ -679,6 +693,8 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 
 	private Action<bool>? SpecialPlayCallback;
 
+	private EntityHandle? SpecialTargetEntity;
+
 	private SMovieCameraConfigItem? CurrentPlaySpecialCameraConfigItem;
 
 	private bool MovieCameraConfigLoading;
@@ -690,6 +706,8 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 	private int InitialPlayCameraIndex = -1;
 
 	private Action<bool>? PlayCallback;
+
+	private EntityHandle? CommonTargetEntity;
 
 	private SMovieCameraConfig? MovieCameraConfig;
 
@@ -746,34 +764,35 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 		Inited = true;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitConfig_003Ed__42))]
+	[AsyncStateMachine(typeof(_003CInitConfig_003Ed__44))]
 	private UniTask<BP_MovieCameraConfig_C?> InitConfig(string daPath)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitConfig_003Ed__42 obj = default;
+		_003CInitConfig_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<BP_MovieCameraConfig_C>.Create();
 		obj._003C_003E4__this = this;
 		obj.daPath = daPath;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitConfig_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitConfig_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlaySpecialMovieCamera_003Ed__43))]
-	public UniTask PlaySpecialMovieCamera(string movieCameraConfigRowName, Action<bool>? callback = null)
+	[AsyncStateMachine(typeof(_003CPlaySpecialMovieCamera_003Ed__45))]
+	public UniTask PlaySpecialMovieCamera(string movieCameraConfigRowName, Action<bool>? callback = null, EntityHandle? targetEntity = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlaySpecialMovieCamera_003Ed__43 obj = default;
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		_003CPlaySpecialMovieCamera_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.movieCameraConfigRowName = movieCameraConfigRowName;
 		obj.callback = callback;
+		obj.targetEntity = targetEntity;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlaySpecialMovieCamera_003Ed__43>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlaySpecialMovieCamera_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -786,7 +805,7 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 		SpecialMovieCameraConfigLoading = true;
 		ResourceSystem.Instance.LoadAsync<UDataTable>("/Game/Aki/Data/Camera/DT_SpecialMovieCameraConfigList.DT_SpecialMovieCameraConfigList", (Action<UDataTable, string>)((UDataTable? dataTable, string _) =>
 		{
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 			SpecialMovieCameraConfigLoading = false;
 			if (dataTable == null)
 			{
@@ -798,26 +817,27 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 				SpecialMovieCameraConfigDataTable = dataTable;
 				if (SpecialMovieCameraConfigKey != "")
 				{
-					UniTaskExtensions.Forget(PlaySpecialMovieCamera(SpecialMovieCameraConfigKey, SpecialPlayCallback));
+					UniTaskExtensions.Forget(PlaySpecialMovieCamera(SpecialMovieCameraConfigKey, SpecialPlayCallback, SpecialTargetEntity));
 				}
 			}
 		}), 100, "js_undefined");
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayMovieCamera_003Ed__45))]
-	public UniTask PlayMovieCamera(string movieCameraConfigRowName, int initialPlayCameraIndex = -1, Action<bool>? callback = null)
+	[AsyncStateMachine(typeof(_003CPlayMovieCamera_003Ed__47))]
+	public UniTask PlayMovieCamera(string movieCameraConfigRowName, int initialPlayCameraIndex = -1, Action<bool>? callback = null, EntityHandle? targetEntity = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayMovieCamera_003Ed__45 obj = default;
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		_003CPlayMovieCamera_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.movieCameraConfigRowName = movieCameraConfigRowName;
 		obj.initialPlayCameraIndex = initialPlayCameraIndex;
 		obj.callback = callback;
+		obj.targetEntity = targetEntity;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayMovieCamera_003Ed__45>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayMovieCamera_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -830,7 +850,7 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 		MovieCameraConfigLoading = true;
 		ResourceSystem.Instance.LoadAsync<UDataTable>("/Game/Aki/Data/Camera/DT_MovieCameraConfigList.DT_MovieCameraConfigList", (Action<UDataTable, string>)((UDataTable? dataTable, string _) =>
 		{
-			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 			if (dataTable == null)
 			{
 				Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]异步加载DT表失败", default(ReadOnlySpan<(string, object)>));
@@ -841,52 +861,68 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 				MovieCameraConfigDataTable = dataTable;
 				if (MovieCameraConfigKey != "")
 				{
-					UniTaskExtensions.Forget(PlayMovieCamera(MovieCameraConfigKey, InitialPlayCameraIndex, PlayCallback));
+					UniTaskExtensions.Forget(PlayMovieCamera(MovieCameraConfigKey, InitialPlayCameraIndex, PlayCallback, CommonTargetEntity));
 				}
 			}
 		}), 100, "js_undefined");
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadLevelSequence_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CLoadLevelSequence_003Ed__49))]
 	private UniTask<ULevelSequence?> LoadLevelSequence(string? path)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadLevelSequence_003Ed__47 obj = default;
+		_003CLoadLevelSequence_003Ed__49 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ULevelSequence>.Create();
 		obj.path = path;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadLevelSequence_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadLevelSequence_003Ed__49>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	private static BaseActorComponent? GetMovieCameraTarget(EntityHandle? targetEntity)
+	{
+		if (targetEntity == null)
+		{
+			return Global.BaseCharacter?.CharacterActorComponent;
+		}
+		WorldEntity? entity = targetEntity.Entity;
+		BaseActorComponent baseActorComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseActorComponent>() : null);
+		if (baseActorComponent == null || !((EntityComponent)baseActorComponent).Valid || baseActorComponent.Owner == null)
+		{
+			return null;
+		}
+		return baseActorComponent;
 	}
 
 	private void PlaySequenceCamera(SMovieCameraConfigItem_SequenceSetting sequenceSetting)
 	{
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
 		StopMovieCameraInternal();
-		if (Global.BaseCharacter == null)
+		BaseActorComponent movieCameraTarget = GetMovieCameraTarget((CurrentPlayState == EMovieCameraPlayState.PlaySpecial) ? SpecialTargetEntity : CommonTargetEntity);
+		if (movieCameraTarget == null)
 		{
-			Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]Sequence镜头播放失败", new ReadOnlySpan<(string, object)>(("Global.BaseCharacter", (object)(Global.BaseCharacter != null))));
+			Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "[电影镜头]Sequence镜头播放失败，目标不是有效的Actor", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Vector tempVector = TempVector;
@@ -915,7 +951,7 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 			return;
 		}
 		SimpleLevelSequenceActor = new SimpleLevelSequenceActor(valueOrDefault);
-		SimpleLevelSequenceActor.PlaySequence(new DefaultLevelSequencePlayParam(sequenceSetting.BlendInTime, sequenceSetting.BlendOutTime, Config.SmoothFactor, Config.SmoothDelta, new BindTargetSetting(TEnumAsByte<EMovieCameraSequenceSettingBindTargetType>.op_Implicit(sequenceSetting.BindTargetSetting.BindTargetType), sequenceSetting.BindTargetSetting.AttachSocketName, TempVector, TempRotator, TempVector1, TempRotator1, TempVector2, TempRotator2), new FollowTargetSetting(sequenceSetting.FollowTargetSetting.IsFollowTarget, sequenceSetting.FollowTargetSetting.FollowType == TEnumAsByte<EMovieCameraSequenceSettingFollowTargetType>.op_Implicit(EMovieCameraSequenceSettingFollowTargetType.俯仰跟随), sequenceSetting.FollowTargetSetting.PitchFollowSpeed, sequenceSetting.FollowTargetSetting.FollowType == TEnumAsByte<EMovieCameraSequenceSettingFollowTargetType>.op_Implicit(EMovieCameraSequenceSettingFollowTargetType.偏航跟随), sequenceSetting.FollowTargetSetting.FollowSpeed, sequenceSetting.FollowTargetSetting.FollowType == TEnumAsByte<EMovieCameraSequenceSettingFollowTargetType>.op_Implicit(EMovieCameraSequenceSettingFollowTargetType.俯仰_偏航跟随), sequenceSetting.FollowTargetSetting.AngleFollowSpeed), Global.BaseCharacter));
+		SimpleLevelSequenceActor.PlaySequence(new DefaultLevelSequencePlayParam(sequenceSetting.BlendInTime, sequenceSetting.BlendOutTime, Config.SmoothFactor, Config.SmoothDelta, new BindTargetSetting(TEnumAsByte<EMovieCameraSequenceSettingBindTargetType>.op_Implicit(sequenceSetting.BindTargetSetting.BindTargetType), sequenceSetting.BindTargetSetting.AttachSocketName, TempVector, TempRotator, TempVector1, TempRotator1, TempVector2, TempRotator2), new FollowTargetSetting(sequenceSetting.FollowTargetSetting.IsFollowTarget, sequenceSetting.FollowTargetSetting.FollowType == TEnumAsByte<EMovieCameraSequenceSettingFollowTargetType>.op_Implicit(EMovieCameraSequenceSettingFollowTargetType.俯仰跟随), sequenceSetting.FollowTargetSetting.PitchFollowSpeed, sequenceSetting.FollowTargetSetting.FollowType == TEnumAsByte<EMovieCameraSequenceSettingFollowTargetType>.op_Implicit(EMovieCameraSequenceSettingFollowTargetType.偏航跟随), sequenceSetting.FollowTargetSetting.FollowSpeed, sequenceSetting.FollowTargetSetting.FollowType == TEnumAsByte<EMovieCameraSequenceSettingFollowTargetType>.op_Implicit(EMovieCameraSequenceSettingFollowTargetType.俯仰_偏航跟随), sequenceSetting.FollowTargetSetting.AngleFollowSpeed), movieCameraTarget));
 		SimpleLevelSequenceActor.AddOnFinishedCallback(OnSequenceCameraFinished);
 		SimpleLevelSequenceActor.AddOnStopCallback(OnSequenceCameraStopped);
 	}
@@ -1069,6 +1105,10 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 		switch (TEnumAsByte<EMovieCameraItemType>.op_Implicit(CurrentPlayCameraConfigItem.Type))
 		{
 		case EMovieCameraItemType.Sequence镜头:
+			if (GetMovieCameraTarget(CommonTargetEntity) == null)
+			{
+				return false;
+			}
 			PlaySequenceCamera(CurrentPlayCameraConfigItem.SequenceSetting);
 			break;
 		case EMovieCameraItemType.战斗子镜头:
@@ -1086,6 +1126,10 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 		switch (TEnumAsByte<EMovieCameraItemType>.op_Implicit(CurrentPlaySpecialCameraConfigItem.Type))
 		{
 		case EMovieCameraItemType.Sequence镜头:
+			if (GetMovieCameraTarget(SpecialTargetEntity) == null)
+			{
+				return false;
+			}
 			PlaySequenceCamera(CurrentPlaySpecialCameraConfigItem.SequenceSetting);
 			break;
 		case EMovieCameraItemType.战斗子镜头:
@@ -1106,12 +1150,14 @@ public class CameraMovieModeController : CameraSubModeController, IStaticVariabl
 		SpecialCameraConfigItem = null;
 		CurrentPlaySpecialCameraConfigItem = null;
 		SpecialPlayCallback = null;
+		SpecialTargetEntity = null;
 		CurrentPlaySpecialCameraConfigItem = null;
 		MovieCameraConfigLoading = false;
 		MovieCameraConfigDataTable = null;
 		MovieCameraConfigKey = "";
 		InitialPlayCameraIndex = -1;
 		PlayCallback = null;
+		CommonTargetEntity = null;
 		MovieCameraConfig = null;
 		MovieCameraConfigItemList.Clear();
 		MovieCameraCacheList.Clear();

@@ -11,11 +11,11 @@ public sealed class ExploreSkillCustomResponse : IMessage<ExploreSkillCustomResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int CodeFieldNumber = 12;
+	public const int CodeFieldNumber = 8;
 
 	private ErrorCode code_;
 
@@ -153,12 +153,12 @@ public sealed class ExploreSkillCustomResponse : IMessage<ExploreSkillCustomResp
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ExploreSkillCustomResponse : IMessage<ExploreSkillCustomResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 32u:
 				EntityId = input.ReadInt64();
 				break;
-			case 96u:
+			case 64u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

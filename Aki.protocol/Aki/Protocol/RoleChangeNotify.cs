@@ -11,11 +11,11 @@ public sealed class RoleChangeNotify : IMessage<RoleChangeNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SourceRoleIdFieldNumber = 5;
+	public const int SourceRoleIdFieldNumber = 11;
 
 	private int sourceRoleId_;
 
-	public const int RoleInfoFieldNumber = 2;
+	public const int RoleInfoFieldNumber = 5;
 
 	private roleInfo roleInfo_;
 
@@ -153,12 +153,12 @@ public sealed class RoleChangeNotify : IMessage<RoleChangeNotify>, IMessage, IEq
 	{
 		if (roleInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)RoleInfo);
 		}
 		if (SourceRoleId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(SourceRoleId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RoleChangeNotify : IMessage<RoleChangeNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 42u:
 				if (roleInfo_ == null)
 				{
 					RoleInfo = new roleInfo();
 				}
 				input.ReadMessage((IMessage)(object)RoleInfo);
 				break;
-			case 40u:
+			case 88u:
 				SourceRoleId = input.ReadInt32();
 				break;
 			}

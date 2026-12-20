@@ -11,11 +11,11 @@ public sealed class RoleOperateSelfBgmRequest : IMessage<RoleOperateSelfBgmReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 15;
+	public const int RoleIdFieldNumber = 8;
 
 	private int roleId_;
 
-	public const int IsOpenFieldNumber = 3;
+	public const int IsOpenFieldNumber = 1;
 
 	private bool isOpen_;
 
@@ -153,12 +153,12 @@ public sealed class RoleOperateSelfBgmRequest : IMessage<RoleOperateSelfBgmReque
 	{
 		if (IsOpen)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsOpen);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoleOperateSelfBgmRequest : IMessage<RoleOperateSelfBgmReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				IsOpen = input.ReadBool();
 				break;
-			case 120u:
+			case 64u:
 				RoleId = input.ReadInt32();
 				break;
 			}

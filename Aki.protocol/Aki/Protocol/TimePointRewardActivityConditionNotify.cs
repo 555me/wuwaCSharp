@@ -11,11 +11,11 @@ public sealed class TimePointRewardActivityConditionNotify : IMessage<TimePointR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int DataFieldNumber = 9;
+	public const int DataFieldNumber = 15;
 
 	private TimePointRewardActivityData data_;
 
@@ -151,15 +151,15 @@ public sealed class TimePointRewardActivityConditionNotify : IMessage<TimePointR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (data_ != null)
-		{
-			output.WriteRawTag((byte)74);
-			output.WriteMessage((IMessage)(object)Data);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
+		}
+		if (data_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)Data);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class TimePointRewardActivityConditionNotify : IMessage<TimePointR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 8u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 122u:
 				if (data_ == null)
 				{
 					Data = new TimePointRewardActivityData();
 				}
 				input.ReadMessage((IMessage)(object)Data);
-				break;
-			case 112u:
-				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

@@ -249,7 +249,7 @@ public class FloroRanchCommonTipItem : UiPanelBase
 		FloroRanchCurrencyData floroRanchCurrencyData = ParamData?.CurrencyData;
 		if (floroRanchCurrencyData == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "currencyData为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "currencyData为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UUIText? text = GetText(1);
@@ -278,7 +278,7 @@ public class FloroRanchCommonTipItem : UiPanelBase
 		FloroRanchEntityBase floroRanchEntityBase = ParamData?.EntityData;
 		if (floroRanchEntityBase == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "cardEntity为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "cardEntity为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EFloroRanchEntityType entityType = floroRanchEntityBase.EntityType;
@@ -527,7 +527,7 @@ public class FloroRanchCommonTipItem : UiPanelBase
 		FloroRanchEntityBase entityData = ParamData.EntityData;
 		if (entityData == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "删除按钮点击 entityData为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "删除按钮点击 entityData为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (entityData.EntityType == EFloroRanchEntityType.Toy)
@@ -553,7 +553,7 @@ public class FloroRanchCommonTipItem : UiPanelBase
 		FloroRanchActivityData currentActivityData = FloroRanchGamePlayModel.Instance.GetCurrentActivityData();
 		if (currentActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "删除按钮点击 当前不在弗洛洛玩法内，无法执行删除", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "删除按钮点击 当前不在弗洛洛玩法内，无法执行删除", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		FloroRanchController.Instance.SendFloroRanchPlayRemoveUnitRequest(currentActivityData.Id, subInstanceId, entityId, (FloroRanchPlayRemoveUnitResponse? _) =>

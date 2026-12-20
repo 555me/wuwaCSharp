@@ -11,11 +11,11 @@ public sealed class QuickHackOpenPush : IMessage<QuickHackOpenPush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DeviceIdFieldNumber = 9;
+	public const int DeviceIdFieldNumber = 10;
 
 	private int deviceId_;
 
-	public const int OwnerEntityIdFieldNumber = 12;
+	public const int OwnerEntityIdFieldNumber = 3;
 
 	private long ownerEntityId_;
 
@@ -151,15 +151,15 @@ public sealed class QuickHackOpenPush : IMessage<QuickHackOpenPush>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DeviceId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(DeviceId);
-		}
 		if (OwnerEntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(OwnerEntityId);
+		}
+		if (DeviceId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(DeviceId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class QuickHackOpenPush : IMessage<QuickHackOpenPush>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				DeviceId = input.ReadInt32();
-				break;
-			case 96u:
+			case 24u:
 				OwnerEntityId = input.ReadInt64();
+				break;
+			case 80u:
+				DeviceId = input.ReadInt32();
 				break;
 			}
 		}

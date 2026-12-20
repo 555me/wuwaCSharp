@@ -11,15 +11,15 @@ public sealed class PhantomBattleAreaSkillResponse : IMessage<PhantomBattleAreaS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomBattleSkillTriggerInfosFieldNumber = 12;
+	public const int PhantomBattleSkillTriggerInfosFieldNumber = 1;
 
 	private PhantomBattleSkillTriggerInfo phantomBattleSkillTriggerInfos_;
 
-	public const int CdFieldNumber = 14;
+	public const int CdFieldNumber = 6;
 
 	private int cd_;
 
@@ -178,20 +178,20 @@ public sealed class PhantomBattleAreaSkillResponse : IMessage<PhantomBattleAreaS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (phantomBattleSkillTriggerInfos_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)PhantomBattleSkillTriggerInfos);
 		}
 		if (Cd != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Cd);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class PhantomBattleAreaSkillResponse : IMessage<PhantomBattleAreaS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 98u:
+			case 10u:
 				if (phantomBattleSkillTriggerInfos_ == null)
 				{
 					PhantomBattleSkillTriggerInfos = new PhantomBattleSkillTriggerInfo();
 				}
 				input.ReadMessage((IMessage)(object)PhantomBattleSkillTriggerInfos);
 				break;
-			case 112u:
+			case 48u:
 				Cd = input.ReadInt32();
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

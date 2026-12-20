@@ -79,7 +79,7 @@ public class ActorDebugMovementComponent : EntityComponent
 				buffer[3] = ("From", LastRecordLocation);
 				buffer[4] = ("To", ActorComp.ActorLocationProxy);
 				buffer[5] = ("Actor", ActorComp.Owner);
-				instance.Warn((ELogModule)83, (ELogAuthor)6, "MarkDebugRecord 移动距离超五十米", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)85, (ELogAuthor)6, "MarkDebugRecord 移动距离超五十米", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			LastRecordLocation.DeepCopy(ActorComp.ActorLocationProxy);
 		}

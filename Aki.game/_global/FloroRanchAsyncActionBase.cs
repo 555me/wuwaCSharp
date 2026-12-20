@@ -61,7 +61,7 @@ public class FloroRanchAsyncActionBase : IStaticVariableResetter
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)246, (ELogAuthor)59, "FloroRanchAction Execute异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.ErrorWithStack((ELogModule)249, (ELogAuthor)59, "FloroRanchAction Execute异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 				}
 			}
 			catch (Exception exception)
@@ -227,15 +227,15 @@ public class FloroRanchAsyncActionBase : IStaticVariableResetter
 	{
 		if (ActionState == EFloroRanchActionState.Pause)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, GetType().Name + " action is already paused", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, GetType().Name + " action is already paused", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (PausePromise != null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, GetType().Name + " PausePromise is already defined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, GetType().Name + " PausePromise is already defined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)246, (ELogAuthor)59, GetType().Name + " Pause", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
+		Log.Instance.Info((ELogModule)249, (ELogAuthor)59, GetType().Name + " Pause", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
 		OnPause();
 		ActionState = EFloroRanchActionState.Pause;
 		PausePromise = new CustomPromise<UniTaskVoid>();
@@ -275,15 +275,15 @@ public class FloroRanchAsyncActionBase : IStaticVariableResetter
 		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
 		if (ActionState != EFloroRanchActionState.Pause)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, GetType().Name + " action is not paused", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, GetType().Name + " action is not paused", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
 			return;
 		}
 		if (PausePromise == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, GetType().Name + " PausePromise is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, GetType().Name + " PausePromise is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)246, (ELogAuthor)59, GetType().Name + " Resume", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
+		Log.Instance.Info((ELogModule)249, (ELogAuthor)59, GetType().Name + " Resume", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
 		OnResume();
 		ActionState = EFloroRanchActionState.Executing;
 		PausePromise.SetResult(default(UniTaskVoid));

@@ -13,9 +13,9 @@ public sealed class WeaponAllInfoNotify : IMessage<WeaponAllInfoNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AllWeaponFieldNumber = 1;
+	public const int AllWeaponFieldNumber = 9;
 
-	private static readonly FieldCodec<OneWeaponItemInfo> _repeated_allWeapon_codec = FieldCodec.ForMessage<OneWeaponItemInfo>(10u, OneWeaponItemInfo.Parser);
+	private static readonly FieldCodec<OneWeaponItemInfo> _repeated_allWeapon_codec = FieldCodec.ForMessage<OneWeaponItemInfo>(74u, OneWeaponItemInfo.Parser);
 
 	private readonly RepeatedField<OneWeaponItemInfo> allWeapon_ = new RepeatedField<OneWeaponItemInfo>();
 
@@ -160,7 +160,7 @@ public sealed class WeaponAllInfoNotify : IMessage<WeaponAllInfoNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

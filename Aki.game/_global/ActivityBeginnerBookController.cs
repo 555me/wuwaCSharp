@@ -72,7 +72,7 @@ public class ActivityBeginnerBookController : ActivityControllerBase
 					_003C_003E8__1.activityData = ActivityModel.Instance.GetActivityById(activityBeginnerBookController.DataId) as ActivityBeginnerBookData;
 					NewJourneyRequest val = NewJourneyRequest.Create();
 					val.TaskIds.AddRange((IEnumerable<int>)_003C_003E8__1.activityData.AllBeginnerTargetList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21748, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17235, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);

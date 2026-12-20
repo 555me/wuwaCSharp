@@ -22,7 +22,7 @@ public class MoraleBattleController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)21439, (Action<IMessage, CallbackStatus>)HandleMoraleInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)24721, (Action<IMessage, CallbackStatus>)HandleMoraleInfoNotify);
 		EventSystem.Instance.Add(EEventName.OnCloseLoadingView, (Action)OnCloseLoadingView);
 		EventSystem.Instance.Add(EEventName.OnMoraleIndomitableLevelChanged, (Delegate)new Action<int, int>(OnMoraleIndomitableLevelChanged));
 		EventSystem.Instance.Add(EEventName.CharOnBuffAddShowMoraleBuffTips, (Delegate)new Action<int, GameplayCue, bool, int>(OnBuffAddShowMoraleBuffTips));
@@ -31,7 +31,7 @@ public class MoraleBattleController : ControllerBase
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21439);
+		Net.Instance.UnRegister((ENotifyMessageId)24721);
 		EventSystem.Instance.Remove(EEventName.OnCloseLoadingView, (Action)OnCloseLoadingView);
 		EventSystem.Instance.Remove(EEventName.OnMoraleIndomitableLevelChanged, (Delegate)new Action<int, int>(OnMoraleIndomitableLevelChanged));
 		EventSystem.Instance.Remove(EEventName.CharOnBuffAddShowMoraleBuffTips, (Delegate)new Action<int, GameplayCue, bool, int>(OnBuffAddShowMoraleBuffTips));

@@ -8,10 +8,99 @@ public class UeSkeletalTickController : IStaticVariableResetter
 
 	protected static HashSet<UeSkeletalTickManageComponent> NotParallelManagers;
 
+	private static HashSet<UeSkeletalTickManageComponent> AfterMovementManagers;
+
 	protected static List<UeSkeletalTickManageComponent> TickedManagers;
+
+	private static bool EnabledNewSkelTickTimingInternal;
+
+	[StaticVariableRuleIgnore]
+	private static bool EnabledKuroParallelInternal;
+
+	[StaticVariableRuleIgnore]
+	private static bool EnabledKawaiiParallelInternal;
+
+	[StaticVariableRuleIgnore]
+	private static bool IsInit;
+
+	[StaticVariableRuleIgnore]
+	private static bool MainRoleParallelInternal;
+
+	[StaticVariableRuleIgnore]
+	public static bool EnabledNewSkelTickTiming
+	{
+		get
+		{
+			return EnabledNewSkelTickTimingInternal;
+		}
+		set
+		{
+			if (EnabledNewSkelTickTimingInternal != value)
+			{
+				EnabledNewSkelTickTimingInternal = value;
+				RefreshSkeletalMeshConfig();
+			}
+		}
+	}
+
+	[StaticVariableRuleIgnore]
+	public static bool EnabledKuroParallel
+	{
+		get
+		{
+			return EnabledKuroParallelInternal;
+		}
+		set
+		{
+			if (EnabledKuroParallelInternal != value)
+			{
+				EnabledKuroParallelInternal = value;
+				RefreshSkeletalMeshConfig();
+			}
+		}
+	}
+
+	[StaticVariableRuleIgnore]
+	public static bool EnabledKawaiiParallel
+	{
+		get
+		{
+			return EnabledKawaiiParallelInternal;
+		}
+		set
+		{
+			if (EnabledKawaiiParallelInternal != value)
+			{
+				EnabledKawaiiParallelInternal = value;
+				RefreshSkeletalMeshConfig();
+			}
+		}
+	}
+
+	[StaticVariableRuleIgnore]
+	public static bool MainRoleParallel
+	{
+		get
+		{
+			if (!IsInit)
+			{
+				MainRoleParallel = true;
+			}
+			return MainRoleParallelInternal;
+		}
+		set
+		{
+			MainRoleParallelInternal = value;
+			IsInit = true;
+		}
+	}
 
 	static UeSkeletalTickController()
 	{
+		EnabledKuroParallelInternal = true;
+		EnabledKawaiiParallelInternal = false;
+		IsInit = false;
+		MainRoleParallelInternal = false;
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
 
@@ -31,7 +120,11 @@ public class UeSkeletalTickController : IStaticVariableResetter
 		if (manager.TickMode == ESkeletalMeshTickMode.TsProxy)
 		{
 			Managers.Add(manager);
-			SetSkeletalMeshConfig(manager, UeTickManageDefine.EnabledNewSkelTickTiming, UeTickManageDefine.EnabledKuroParallel, UeTickManageDefine.EnabledKawaiiParallel);
+			SetSkeletalMeshConfig(manager, EnabledNewSkelTickTiming, EnabledKuroParallel, EnabledKawaiiParallel);
+		}
+		else if (manager.TickMode == ESkeletalMeshTickMode.TsAfterMovement)
+		{
+			AfterMovementManagers.Add(manager);
 		}
 		else
 		{
@@ -43,6 +136,7 @@ public class UeSkeletalTickController : IStaticVariableResetter
 	{
 		Managers.Remove(manager);
 		NotParallelManagers.Remove(manager);
+		AfterMovementManagers.Remove(manager);
 		foreach (USkeletalMeshComponent skeletalComp in manager.SkeletalComps)
 		{
 			skeletalComp.SetUseProxyDataBuffer(false);
@@ -52,9 +146,9 @@ public class UeSkeletalTickController : IStaticVariableResetter
 		}
 	}
 
-	public static void TickManagersStep1(float deltaSeconds)
+	public static void TickManagers(float deltaSeconds)
 	{
-		if (UeTickManageDefine.EnabledNewSkelTickTiming)
+		if (EnabledNewSkelTickTiming)
 		{
 			TickedManagers.Clear();
 			foreach (UeSkeletalTickManageComponent manager in Managers)
@@ -62,7 +156,7 @@ public class UeSkeletalTickController : IStaticVariableResetter
 				if (((EntityComponent)manager).Active)
 				{
 					TickedManagers.Add(manager);
-					manager.TickStep1(deltaSeconds, delayCompleteParallel: true);
+					manager.ProxyTick(deltaSeconds, delayCompleteParallel: true);
 				}
 			}
 			{
@@ -71,7 +165,7 @@ public class UeSkeletalTickController : IStaticVariableResetter
 					if (((EntityComponent)notParallelManager).Active)
 					{
 						TickedManagers.Add(notParallelManager);
-						notParallelManager.TickStep1(deltaSeconds, delayCompleteParallel: true);
+						notParallelManager.ProxyTick(deltaSeconds, delayCompleteParallel: true);
 					}
 				}
 				return;
@@ -81,14 +175,14 @@ public class UeSkeletalTickController : IStaticVariableResetter
 		{
 			if (((EntityComponent)manager2).Active)
 			{
-				manager2.TickStep1(deltaSeconds);
+				manager2.ProxyTick(deltaSeconds);
 			}
 		}
 		foreach (UeSkeletalTickManageComponent notParallelManager2 in NotParallelManagers)
 		{
 			if (((EntityComponent)notParallelManager2).Active)
 			{
-				notParallelManager2.TickStep1(deltaSeconds);
+				notParallelManager2.ProxyTick(deltaSeconds);
 			}
 		}
 	}
@@ -97,10 +191,7 @@ public class UeSkeletalTickController : IStaticVariableResetter
 	{
 		foreach (UeSkeletalTickManageComponent tickedManager in TickedManagers)
 		{
-			if (tickedManager.TickMode == ESkeletalMeshTickMode.TsProxy || tickedManager.TickMode == ESkeletalMeshTickMode.TsProxyMainMeshNotParallel)
-			{
-				tickedManager.UnlockEvaluation();
-			}
+			tickedManager.UnlockEvaluation();
 		}
 	}
 
@@ -131,18 +222,34 @@ public class UeSkeletalTickController : IStaticVariableResetter
 		}
 	}
 
+	public static void TickAfterMovement(float deltaSeconds)
+	{
+		UeSkeletalTickManageComponent[] array = NoLinq.ToArray<UeSkeletalTickManageComponent>((IEnumerable<UeSkeletalTickManageComponent>)AfterMovementManagers);
+		foreach (UeSkeletalTickManageComponent ueSkeletalTickManageComponent in array)
+		{
+			if (((EntityComponent)ueSkeletalTickManageComponent).Active && AfterMovementManagers.Contains(ueSkeletalTickManageComponent))
+			{
+				ueSkeletalTickManageComponent.TickAfterMovement(deltaSeconds);
+			}
+		}
+	}
+
 	public static void RefreshSkeletalMeshConfig()
 	{
 		foreach (UeSkeletalTickManageComponent manager in Managers)
 		{
-			SetSkeletalMeshConfig(manager, UeTickManageDefine.EnabledNewSkelTickTiming, UeTickManageDefine.EnabledKuroParallel, UeTickManageDefine.EnabledKawaiiParallel);
+			SetSkeletalMeshConfig(manager, EnabledNewSkelTickTiming, EnabledKuroParallel, EnabledKawaiiParallel);
 		}
 	}
 
 	public static void CreateStaticDefaultValue()
 	{
+		EnabledNewSkelTickTimingInternal = true;
+		EnabledKuroParallelInternal = true;
+		EnabledKawaiiParallelInternal = false;
 		Managers = new HashSet<UeSkeletalTickManageComponent>();
 		NotParallelManagers = new HashSet<UeSkeletalTickManageComponent>();
+		AfterMovementManagers = new HashSet<UeSkeletalTickManageComponent>();
 		TickedManagers = new List<UeSkeletalTickManageComponent>();
 		UeTickManageDefine.RegisterConfigChanged(RefreshSkeletalMeshConfig);
 	}
@@ -150,8 +257,14 @@ public class UeSkeletalTickController : IStaticVariableResetter
 	public static void ResetStaticDefaultValue()
 	{
 		UeTickManageDefine.UnregisterConfigChanged(RefreshSkeletalMeshConfig);
+		EnabledKawaiiParallelInternal = false;
+		EnabledNewSkelTickTimingInternal = false;
+		EnabledKuroParallelInternal = false;
+		IsInit = false;
+		MainRoleParallelInternal = false;
 		Managers = null;
 		NotParallelManagers = null;
+		AfterMovementManagers = null;
 		TickedManagers = null;
 	}
 }

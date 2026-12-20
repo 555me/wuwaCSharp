@@ -244,8 +244,8 @@ public class InventoryMediumItemGrid : LoopScrollMediumItemGrid<ItemViewData>
 
 	private void ApplyCommonItemView(PropMediumItemGrid propMediumItemGrid, ItemViewData data, InventoryDefine.IItemViewDataInfo itemViewInfo)
 	{
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 		CommonItemData commonItemData = (CommonItemData)ItemViewData.GetItemDataBase();
 		if (itemViewInfo.SelectOnNum != 0)
 		{
@@ -261,6 +261,7 @@ public class InventoryMediumItemGrid : LoopScrollMediumItemGrid<ItemViewData>
 			propMediumItemGrid.BottomText = data.GetCount().ToString();
 		}
 		propMediumItemGrid.IsTimeFlagVisible = commonItemData.IsLimitTimeItem();
+		propMediumItemGrid.EndTime = commonItemData.GetEndTime();
 		ItemInfo value = commonItemData.GetConfig().As<ItemInfo>().Value;
 		propMediumItemGrid.BuffIconType = (EMediumItemGridBuffType)value.ItemBuffType;
 		propMediumItemGrid.IsOmitBottomText = false;

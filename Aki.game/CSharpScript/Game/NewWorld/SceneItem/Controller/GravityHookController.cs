@@ -90,7 +90,7 @@ public class GravityHookController : ControllerBase
 		BaseActorComponent component4 = ((EntityComponent)interactingTarget).Entity.GetComponent<BaseActorComponent>();
 		GravityHookLockPointChangeGravityRequest val2 = GravityHookLockPointChangeGravityRequest.Create();
 		val2.EntityId = component4.CreatureData.GetCreatureDataId();
-		Net.Instance.Call((ERequestMessageId)27548, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17294, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -98,7 +98,7 @@ public class GravityHookController : ControllerBase
 			GravityHookLockPointChangeGravityResponse val3 = (GravityHookLockPointChangeGravityResponse)msg;
 			if (val3 == null || (int)val3.ErrorCode != 0)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "重力钩锁 请求更新重力方向失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "重力钩锁 请求更新重力方向失败", default(ReadOnlySpan<(string, object)>));
 			}
 		}), 0);
 	}
@@ -160,7 +160,7 @@ public class GravityHookController : ControllerBase
 		BaseActorComponent component4 = driver.GetComponent<BaseActorComponent>();
 		GravityHookLockPointChangeGravityRequest val3 = GravityHookLockPointChangeGravityRequest.Create();
 		val3.EntityId = component4.CreatureData.GetCreatureDataId();
-		Net.Instance.Call((ERequestMessageId)27548, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17294, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -168,7 +168,7 @@ public class GravityHookController : ControllerBase
 			GravityHookLockPointChangeGravityResponse val4 = (GravityHookLockPointChangeGravityResponse)msg;
 			if (val4 == null || (int)val4.ErrorCode != 0)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "重力钩锁 载具请求更新驾驶员重力方向失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "重力钩锁 载具请求更新驾驶员重力方向失败", default(ReadOnlySpan<(string, object)>));
 			}
 		}), 0);
 	}

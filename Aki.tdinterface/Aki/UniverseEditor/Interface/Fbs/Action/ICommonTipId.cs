@@ -34,11 +34,6 @@ public struct ICommonTipId : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICommonTipId GetRootAsICommonTipId(ByteBuffer _bb)
 	{
 		return GetRootAsICommonTipId(_bb, default);
@@ -60,60 +55,5 @@ public struct ICommonTipId : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICommonTipId> CreateICommonTipId(FlatBufferBuilder builder, ECommonTipType Type = ECommonTipType.ChallengeCondition, int Id = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddId(builder, Id);
-		AddType(builder, Type);
-		return EndICommonTipId(builder);
-	}
-
-	public static void StartICommonTipId(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonTipType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static Offset<ICommonTipId> EndICommonTipId(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICommonTipId>(builder.EndTable());
-	}
-
-	public ICommonTipIdT UnPack()
-	{
-		ICommonTipIdT commonTipIdT = new ICommonTipIdT();
-		UnPackTo(commonTipIdT);
-		return commonTipIdT;
-	}
-
-	public void UnPackTo(ICommonTipIdT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-	}
-
-	public static Offset<ICommonTipId> Pack(FlatBufferBuilder builder, ICommonTipIdT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICommonTipId(builder, _o.Type, _o.Id);
 	}
 }

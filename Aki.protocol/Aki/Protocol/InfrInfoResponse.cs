@@ -11,11 +11,11 @@ public sealed class InfrInfoResponse : IMessage<InfrInfoResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int InfrInfoFieldNumber = 1;
+	public const int InfrInfoFieldNumber = 10;
 
 	private InfrPb infrInfo_;
 
@@ -151,15 +151,15 @@ public sealed class InfrInfoResponse : IMessage<InfrInfoResponse>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (infrInfo_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)InfrInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (infrInfo_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)InfrInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class InfrInfoResponse : IMessage<InfrInfoResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 24u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 82u:
 				if (infrInfo_ == null)
 				{
 					InfrInfo = new InfrPb();
 				}
 				input.ReadMessage((IMessage)(object)InfrInfo);
-				break;
-			case 72u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

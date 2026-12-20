@@ -27,7 +27,7 @@ public class LevelEventSettlementDungeon : LevelEventBase
 		//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
 		if (InstanceDungeonModel.Instance.InstanceFinishSuccess != EInstanceFinishState.Success)
 		{
-			Log.Instance.Info((ELogModule)103, (ELogAuthor)5, "副本结算行为触发时，副本未成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)105, (ELogAuthor)5, "副本结算行为触发时，副本未成功", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: true);
 			return;
 		}

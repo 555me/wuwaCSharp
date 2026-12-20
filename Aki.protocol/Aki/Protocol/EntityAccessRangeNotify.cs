@@ -13,7 +13,7 @@ public sealed class EntityAccessRangeNotify : IMessage<EntityAccessRangeNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RangeEntiyIdFieldNumber = 1;
+	public const int RangeEntiyIdFieldNumber = 6;
 
 	private long rangeEntiyId_;
 
@@ -23,7 +23,7 @@ public sealed class EntityAccessRangeNotify : IMessage<EntityAccessRangeNotify>,
 
 	private readonly RepeatedField<long> accessEntityIds_ = new RepeatedField<long>();
 
-	public const int AccessRangeTypeFieldNumber = 11;
+	public const int AccessRangeTypeFieldNumber = 5;
 
 	private AccessRangeType accessRangeType_;
 
@@ -169,15 +169,15 @@ public sealed class EntityAccessRangeNotify : IMessage<EntityAccessRangeNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RangeEntiyId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(RangeEntiyId);
-		}
 		if (AccessRangeType != AccessRangeType.RangeEnter)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)AccessRangeType);
+		}
+		if (RangeEntiyId != 0L)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(RangeEntiyId);
 		}
 		accessEntityIds_.WriteTo(ref output, _repeated_accessEntityIds_codec);
 		if (_unknownFields != null)
@@ -245,11 +245,11 @@ public sealed class EntityAccessRangeNotify : IMessage<EntityAccessRangeNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				RangeEntiyId = input.ReadInt64();
-				break;
-			case 88u:
+			case 40u:
 				AccessRangeType = (AccessRangeType)input.ReadEnum();
+				break;
+			case 48u:
+				RangeEntiyId = input.ReadInt64();
 				break;
 			case 120u:
 			case 122u:

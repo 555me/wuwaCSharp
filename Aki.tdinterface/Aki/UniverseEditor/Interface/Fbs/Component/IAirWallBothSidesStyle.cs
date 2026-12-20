@@ -34,11 +34,6 @@ public struct IAirWallBothSidesStyle : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAirWallBothSidesStyle GetRootAsIAirWallBothSidesStyle(ByteBuffer _bb)
 	{
 		return GetRootAsIAirWallBothSidesStyle(_bb, default);
@@ -60,60 +55,5 @@ public struct IAirWallBothSidesStyle : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAirWallBothSidesStyle> CreateIAirWallBothSidesStyle(FlatBufferBuilder builder, EAirWallSpawnStyle Type = EAirWallSpawnStyle.AlongSpline, float GapWidth = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddGapWidth(builder, GapWidth);
-		AddType(builder, Type);
-		return EndIAirWallBothSidesStyle(builder);
-	}
-
-	public static void StartIAirWallBothSidesStyle(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAirWallSpawnStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddGapWidth(FlatBufferBuilder builder, float gapWidth)
-	{
-		builder.AddFloat(1, gapWidth, 0.0);
-	}
-
-	public static Offset<IAirWallBothSidesStyle> EndIAirWallBothSidesStyle(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAirWallBothSidesStyle>(builder.EndTable());
-	}
-
-	public IAirWallBothSidesStyleT UnPack()
-	{
-		IAirWallBothSidesStyleT airWallBothSidesStyleT = new IAirWallBothSidesStyleT();
-		UnPackTo(airWallBothSidesStyleT);
-		return airWallBothSidesStyleT;
-	}
-
-	public void UnPackTo(IAirWallBothSidesStyleT _o)
-	{
-		_o.Type = Type;
-		_o.GapWidth = GapWidth;
-	}
-
-	public static Offset<IAirWallBothSidesStyle> Pack(FlatBufferBuilder builder, IAirWallBothSidesStyleT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAirWallBothSidesStyle(builder, _o.Type, _o.GapWidth);
 	}
 }

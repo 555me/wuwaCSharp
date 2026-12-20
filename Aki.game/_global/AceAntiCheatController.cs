@@ -63,13 +63,13 @@ public class AceAntiCheatController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)27447, (Action<IMessage, CallbackStatus>)BattleAntiCheatingLogNotify);
+		Net.Instance.Register((ENotifyMessageId)22474, (Action<IMessage, CallbackStatus>)BattleAntiCheatingLogNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27447);
+		Net.Instance.UnRegister((ENotifyMessageId)22474);
 		return true;
 	}
 
@@ -224,13 +224,18 @@ public class AceAntiCheatController : ControllerBase
 		val.SrvFighter3Info = ((roleList.Count > 2) ? GetSrvFighterInfo(roleList[2]) : null);
 		val.SrvFighter4Info = ((roleList.Count > 3) ? GetSrvFighterInfo(roleList[3]) : null);
 		SetCollectSpeed(isStart: true);
-		Net.Instance.Call((ERequestMessageId)23993, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)28159, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private SrvFighterInfo GetSrvFighterInfo(SceneTeamRole sceneTeamRole)
 	{
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Expected I4, but got Unknown
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
 		SrvFighterInfo val = SrvFighterInfo.Create();
 		RoleInstance roleInstance = RoleModel.Instance?.GetRoleInstanceById(sceneTeamRole.RoleId);
 		RoleLevelData roleLevelData = roleInstance?.GetLevelData();
@@ -253,11 +258,11 @@ public class AceAntiCheatController : ControllerBase
 		if (baseAttributeComponent != null)
 		{
 			List<PropConfig> list = new List<PropConfig>();
-			for (int i = 1; i < 143; i++)
+			foreach (EAttributeType allAttributeId in CharacterAttributeTypes.allAttributeIds)
 			{
 				PropConfig val2 = PropConfig.Create();
-				val2.Id = i;
-				val2.Value = baseAttributeComponent.GetCurrentValue((EAttributeType)i);
+				val2.Id = (int)allAttributeId;
+				val2.Value = baseAttributeComponent.GetCurrentValue(allAttributeId);
 				list.Add(val2);
 			}
 			val.PropDataList.AddRange((IEnumerable<PropConfig>)list);
@@ -268,9 +273,9 @@ public class AceAntiCheatController : ControllerBase
 		{
 			List<SrvFighterSkillInfo> list2 = new List<SrvFighterSkillInfo>();
 			Skill[] array2 = array;
-			for (int j = 0; j < array2.Length; j++)
+			for (int i = 0; i < array2.Length; i++)
 			{
-				Skill val3 = array2[j];
+				Skill val3 = array2[i];
 				SrvFighterSkillInfo val4 = SrvFighterSkillInfo.Create();
 				val4.SkillId = val3.Id;
 				val4.Level = roleSkillData.GetSkillLevel(val3.Id);
@@ -309,7 +314,7 @@ public class AceAntiCheatController : ControllerBase
 		val.SpeedMin = ((MinSpeed != 999999) ? MinSpeed : 0);
 		val.SpeedAvg = AvgSpeed;
 		SetCollectSpeed(isStart: false);
-		Net.Instance.Call((ERequestMessageId)17956, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)18687, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 		SecFbRoundLogId = -1L;
 	}
 
@@ -581,7 +586,7 @@ public class AceAntiCheatController : ControllerBase
 		}
 		val.SecRoleFightFlowDataList.AddRange((IEnumerable<SecRoleFightFlowData>)list);
 		val.LogType = logType;
-		Net.Instance.Call((ERequestMessageId)21319, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)17828, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 		foreach (SceneTeamRole fightRole in FightRoleList)
 		{
 			WorldEntity worldEntity = CreatureModel.Instance.GetEntity(fightRole.CreatureDataId)?.Entity;
@@ -669,7 +674,7 @@ public class AceAntiCheatController : ControllerBase
 		val.SpeedMin = ((MinSpeed != 999999) ? MinSpeed : 0);
 		val.SpeedAvg = AvgSpeed;
 		SetCollectSpeed(isStart: false);
-		Net.Instance.Call((ERequestMessageId)24782, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)29234, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 		SecWorldInfoFlowLogId = -1L;
 	}
 
@@ -696,7 +701,7 @@ public class AceAntiCheatController : ControllerBase
 		val.SrvFighter3Info = ((roleList.Count > 2) ? GetSrvFighterInfo(roleList[2]) : null);
 		val.SrvFighter4Info = ((roleList.Count > 3) ? GetSrvFighterInfo(roleList[3]) : null);
 		SetCollectSpeed(isStart: true);
-		Net.Instance.Call((ERequestMessageId)27803, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)18932, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private void EndSecWorldFlow(long logId)
@@ -719,7 +724,7 @@ public class AceAntiCheatController : ControllerBase
 		val.SpeedMin = ((MinSpeed != 999999) ? MinSpeed : 0);
 		val.SpeedAvg = AvgSpeed;
 		SetCollectSpeed(isStart: false);
-		Net.Instance.Call((ERequestMessageId)16078, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)16446, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private void AddAceAntiCheatInputLayer(int entityId)

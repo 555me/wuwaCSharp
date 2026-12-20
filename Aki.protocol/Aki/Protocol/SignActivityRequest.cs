@@ -11,11 +11,11 @@ public sealed class SignActivityRequest : IMessage<SignActivityRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int IndexFieldNumber = 10;
+	public const int IndexFieldNumber = 15;
 
 	private int index_;
 
@@ -153,12 +153,12 @@ public sealed class SignActivityRequest : IMessage<SignActivityRequest>, IMessag
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SignActivityRequest : IMessage<SignActivityRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 88u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 80u:
+			case 120u:
 				Index = input.ReadInt32();
 				break;
 			}

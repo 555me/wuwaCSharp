@@ -21,8 +21,8 @@ public class InstanceDungeonEntranceFlowAttached : InstanceDungeonEntranceFlowBa
 		});
 		AddStep(() =>
 		{
-			//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 			UniTaskExtensions.ContinueWith<bool>(InstanceDungeonEntranceController.Instance.EnterInstanceDungeon(), (Action<bool>)((bool result) =>
 			{
 				FormationController.Instance.CloseBattleTeamView();

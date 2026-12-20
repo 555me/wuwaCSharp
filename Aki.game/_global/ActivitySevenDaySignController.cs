@@ -13,12 +13,12 @@ public class ActivitySevenDaySignController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27234, (Action<IMessage, CallbackStatus>)OnSignActivitySignStateNotify);
+		Net.Instance.Register((ENotifyMessageId)17770, (Action<IMessage, CallbackStatus>)OnSignActivitySignStateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27234);
+		Net.Instance.UnRegister((ENotifyMessageId)17770);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)
@@ -53,7 +53,7 @@ public class ActivitySevenDaySignController : ActivityControllerBase
 			Log instance = Log.Instance;
 			value = activitySignById.Value;
 			(string, object) reference = ("Type", value.Type);
-			instance.Error((ELogModule)199, (ELogAuthor)38, "签到活动类型配置错误", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)202, (ELogAuthor)38, "签到活动类型配置错误", new ReadOnlySpan<(string, object)>(in reference));
 			return "";
 		}
 		}
@@ -68,7 +68,7 @@ public class ActivitySevenDaySignController : ActivityControllerBase
 		Nullable activitySignById = ActivitySevenDaySignConfig.Instance.GetActivitySignById(data.Id);
 		if (!activitySignById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "签到活动未查到对应配置", new ReadOnlySpan<(string, object)>(("Id", (object)data.Id)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "签到活动未查到对应配置", new ReadOnlySpan<(string, object)>(("Id", (object)data.Id)));
 			return new ActivitySevenDaySignView();
 		}
 		ActivitySign value = activitySignById.Value;
@@ -85,7 +85,7 @@ public class ActivitySevenDaySignController : ActivityControllerBase
 			Log instance = Log.Instance;
 			value = activitySignById.Value;
 			(string, object) reference = ("Type", value.Type);
-			instance.Error((ELogModule)199, (ELogAuthor)38, "签到活动类型配置错误", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)202, (ELogAuthor)38, "签到活动类型配置错误", new ReadOnlySpan<(string, object)>(in reference));
 			return new ActivitySevenDaySignView();
 		}
 		}
@@ -112,7 +112,7 @@ public class ActivitySevenDaySignController : ActivityControllerBase
 		buffer[0] = ("ActivityId", val.ActivityId);
 		buffer[1] = ("SignIndex", val.Index);
 		buffer[2] = ("SignState", val.SignState);
-		instance.Info((ELogModule)199, (ELogAuthor)38, "[ActivitySevenDaySign][OnNotify]收到签到状态通知", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)202, (ELogAuthor)38, "[ActivitySevenDaySign][OnNotify]收到签到状态通知", (ReadOnlySpan<(string, object)>)buffer);
 		(ActivityModel.Instance.GetActivityById(val.ActivityId) as ActivitySevenDaySignData)?.UpdateActivityData(val);
 		EventSystem.Instance.Emit(EEventName.ActivityViewRefreshCurrent, val.ActivityId);
 		EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, val.ActivityId);
@@ -123,7 +123,7 @@ public class ActivitySevenDaySignController : ActivityControllerBase
 		SignActivityRequest val = SignActivityRequest.Create();
 		val.ActivityId = activityId;
 		val.Index = day;
-		Net.Instance.Call((ERequestMessageId)29384, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17921, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -132,7 +132,7 @@ public class ActivitySevenDaySignController : ActivityControllerBase
 			SignActivityResponse val2 = (SignActivityResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18799);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28998);
 			}
 			else
 			{
@@ -146,7 +146,7 @@ public class ActivitySevenDaySignController : ActivityControllerBase
 	{
 		SignActivityFreeDropRequest val = SignActivityFreeDropRequest.Create();
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)27704, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19221, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 			(ActivityModel.Instance.GetActivityById(activityId) as ActivitySevenDaySignData).SetFreeRewardIsGet(value: true);
 		}), 0);

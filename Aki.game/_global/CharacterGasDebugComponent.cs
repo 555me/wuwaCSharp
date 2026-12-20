@@ -605,42 +605,120 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 
 	public string GetAttributeDebugStrings()
 	{
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0243: Expected I4, but got Unknown
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Expected I4, but got Unknown
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		BaseAttributeComponent component = ((EntityComponent)this).Entity.GetComponent<BaseAttributeComponent>();
 		if (component == null)
 		{
 			return "Invalid";
 		}
-		string text = "";
-		for (int i = 1; i < 143; i++)
+		StringBuilder stringBuilder = new StringBuilder();
+		foreach (EAttributeType allAttributeId in CharacterAttributeTypes.allAttributeIds)
 		{
-			float baseValue = component.GetBaseValue((EAttributeType)i);
-			float currentValue = component.GetCurrentValue((EAttributeType)i);
-			string value = ((object)(EAttributeType)i/*cast due to constrained. prefix*/).ToString();
-			if (!CharacterAttributeTypes.stateAttributeIds.Contains((EAttributeType)i) && currentValue != baseValue)
+			try
 			{
-				text = ((!(currentValue > baseValue)) ? (text + $"#{i} {value}\t= {currentValue.ToString("F0")}({(currentValue - baseValue).ToString("F0")})\n") : (text + $"#{i} {value}\t= {currentValue.ToString("F0")}(+{(currentValue - baseValue).ToString("F0")})\n"));
+				int value = (int)allAttributeId;
+				float baseValue = component.GetBaseValue(allAttributeId);
+				float currentValue = component.GetCurrentValue(allAttributeId);
+				string value2 = ((object)allAttributeId/*cast due to constrained. prefix*/).ToString();
+				if (CharacterAttributeTypes.stateAttributeIds.Contains(allAttributeId) || currentValue == baseValue)
+				{
+					StringBuilder stringBuilder2 = stringBuilder;
+					StringBuilder stringBuilder3 = stringBuilder2;
+					StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(6, 3, stringBuilder2);
+					handler.AppendLiteral("#");
+					handler.AppendFormatted(value);
+					handler.AppendLiteral(" ");
+					handler.AppendFormatted(value2);
+					handler.AppendLiteral("\t= ");
+					handler.AppendFormatted(currentValue.ToString("F0"));
+					handler.AppendLiteral("\n");
+					stringBuilder3.Append(ref handler);
+				}
+				else if (currentValue > baseValue)
+				{
+					StringBuilder stringBuilder2 = stringBuilder;
+					StringBuilder stringBuilder4 = stringBuilder2;
+					StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(9, 4, stringBuilder2);
+					handler.AppendLiteral("#");
+					handler.AppendFormatted(value);
+					handler.AppendLiteral(" ");
+					handler.AppendFormatted(value2);
+					handler.AppendLiteral("\t= ");
+					handler.AppendFormatted(currentValue.ToString("F0"));
+					handler.AppendLiteral("(+");
+					handler.AppendFormatted((currentValue - baseValue).ToString("F0"));
+					handler.AppendLiteral(")\n");
+					stringBuilder4.Append(ref handler);
+				}
+				else
+				{
+					StringBuilder stringBuilder2 = stringBuilder;
+					StringBuilder stringBuilder5 = stringBuilder2;
+					StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(8, 4, stringBuilder2);
+					handler.AppendLiteral("#");
+					handler.AppendFormatted(value);
+					handler.AppendLiteral(" ");
+					handler.AppendFormatted(value2);
+					handler.AppendLiteral("\t= ");
+					handler.AppendFormatted(currentValue.ToString("F0"));
+					handler.AppendLiteral("(");
+					handler.AppendFormatted((currentValue - baseValue).ToString("F0"));
+					handler.AppendLiteral(")\n");
+					stringBuilder5.Append(ref handler);
+				}
 			}
-			else
+			catch (Exception ex)
 			{
-				text += $"#{i} {value}\t= {currentValue.ToString("F0")}\n";
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("attrId", (int)allAttributeId);
+				buffer[1] = ("err", ex.ToString());
+				instance.Error((ELogModule)35, (ELogAuthor)103, "[GetAttributeDebugStrings] 单属性异常已跳过", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
-		return text + "\n队伍属性：\n" + GetFormationAttributeDebugStrings();
+		stringBuilder.Append("\n队伍属性：\n").Append(GetFormationAttributeDebugStrings());
+		return stringBuilder.ToString();
 	}
 
 	public string GetAllAttributeDebugStrings()
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Expected I4, but got Unknown
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Expected I4, but got Unknown
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		AttributeDebugStrings.Clear();
 		BaseAttributeComponent component = ((EntityComponent)this).Entity.GetComponent<BaseAttributeComponent>();
-		for (int i = 1; i < 143; i++)
+		foreach (EAttributeType allAttributeId in CharacterAttributeTypes.allAttributeIds)
 		{
-			float baseValue = component.GetBaseValue((EAttributeType)i);
-			float currentValue = component.GetCurrentValue((EAttributeType)i);
-			string value = ((object)(EAttributeType)i/*cast due to constrained. prefix*/).ToString();
-			string item = $"Attribute ID: {i}   {value}  \n    Base: {baseValue.ToString("F0")}    Current: {currentValue.ToString("F0")} \n";
-			AttributeDebugStrings.Add(item);
+			try
+			{
+				int value = (int)allAttributeId;
+				float baseValue = component.GetBaseValue(allAttributeId);
+				float currentValue = component.GetCurrentValue(allAttributeId);
+				string value2 = ((object)allAttributeId/*cast due to constrained. prefix*/).ToString();
+				string item = $"Attribute ID: {value}   {value2}  \n    Base: {baseValue.ToString("F0")}    Current: {currentValue.ToString("F0")} \n";
+				AttributeDebugStrings.Add(item);
+			}
+			catch (Exception ex)
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("attrId", (int)allAttributeId);
+				buffer[1] = ("err", ex.ToString());
+				instance.Error((ELogModule)35, (ELogAuthor)103, "[GetAllAttributeDebugStrings] 单属性异常已跳过", (ReadOnlySpan<(string, object)>)buffer);
+			}
 		}
 		return string.Join("\n", AttributeDebugStrings);
 	}
@@ -649,7 +727,7 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		string text = "";
+		StringBuilder stringBuilder = new StringBuilder();
 		foreach (FormationProperty config in ConfigFormationPropertyAll.GetConfigList(true))
 		{
 			FormationProperty current = config;
@@ -658,80 +736,169 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 			float value = FormationAttributeController.Instance.GetValue(attrId);
 			float max = FormationAttributeController.Instance.GetMax(attrId);
 			float speed = FormationAttributeController.Instance.GetSpeed(attrId);
-			text += $"#{id} = {value.ToString("F0")}/{max.ToString("F0")} ({speed.ToString("F0")}/s)\n";
+			StringBuilder stringBuilder2 = stringBuilder;
+			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(11, 4, stringBuilder2);
+			handler.AppendLiteral("#");
+			handler.AppendFormatted(id);
+			handler.AppendLiteral(" = ");
+			handler.AppendFormatted(value.ToString("F0"));
+			handler.AppendLiteral("/");
+			handler.AppendFormatted(max.ToString("F0"));
+			handler.AppendLiteral(" (");
+			handler.AppendFormatted(speed.ToString("F0"));
+			handler.AppendLiteral("/s)\n");
+			stringBuilder2.Append(ref handler);
 		}
-		return text;
+		return stringBuilder.ToString();
 	}
 
 	public string GetAllAttributeDebugInfo()
 	{
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b1: Expected I4, but got Unknown
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Expected I4, but got Unknown
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_047c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0481: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0253: Unknown result type (might be due to invalid IL or missing references)
 		BaseAttributeComponent component = ((EntityComponent)this).Entity.GetComponent<BaseAttributeComponent>();
 		if (component == null)
 		{
 			return "Invalid";
 		}
-		string text = "";
+		StringBuilder stringBuilder = new StringBuilder();
 		EntityBattleInfoResponse? serverDebugInfo = ServerDebugInfo;
 		RepeatedField<GameplayAttributeData> val = ((serverDebugInfo != null) ? serverDebugInfo.Attributes : null);
-		GameplayAttributeData[] array = new GameplayAttributeData[143];
+		Dictionary<int, GameplayAttributeData> dictionary = new Dictionary<int, GameplayAttributeData>();
 		if (val != null)
 		{
 			foreach (GameplayAttributeData item in val)
 			{
-				array[item.AttributeType] = item;
+				if (!CharacterAttributeTypes.IsValidAttributeId((EAttributeType)item.AttributeType))
+				{
+					Log.Instance.Warn((ELogModule)35, (ELogAuthor)103, "[GetAllAttributeDebugInfo] 服务端下发非法属性id", new ReadOnlySpan<(string, object)>(("attrId", (object)item.AttributeType)));
+				}
+				dictionary[item.AttributeType] = item;
 			}
 		}
-		for (int i = 1; i < 143; i++)
+		foreach (EAttributeType allAttributeId in CharacterAttributeTypes.allAttributeIds)
 		{
-			float baseValue = component.GetBaseValue((EAttributeType)i);
-			float currentValue = component.GetCurrentValue((EAttributeType)i);
-			string value = currentValue.ToString("F0");
-			string text2 = (currentValue - baseValue).ToString("F0");
-			if (currentValue >= baseValue)
+			try
 			{
-				text2 = "+" + text2;
+				int num = (int)allAttributeId;
+				float baseValue = component.GetBaseValue(allAttributeId);
+				float currentValue = component.GetCurrentValue(allAttributeId);
+				string value = currentValue.ToString("F0");
+				string text = (currentValue - baseValue).ToString("F0");
+				if (currentValue >= baseValue)
+				{
+					text = "+" + text;
+				}
+				text = ((currentValue == baseValue) ? "" : ("(" + text + ")"));
+				string value2 = ((object)allAttributeId/*cast due to constrained. prefix*/).ToString().Replace("Proto_", "");
+				dictionary.TryGetValue(num, out var value3);
+				string value4 = ((value3 != null) ? value3.CurrentValue.ToString("F0") : null) ?? "0";
+				string text2 = ((value3 != null) ? (value3.CurrentValue - value3.BaseValue).ToString("F0") : "0");
+				if (value3 != null && value3.CurrentValue > value3.BaseValue)
+				{
+					text2 = "+" + text2;
+				}
+				text2 = ((((value3 != null) ? new int?(value3.CurrentValue) : ((int?)null)) == ((value3 != null) ? new int?(value3.BaseValue) : ((int?)null))) ? "" : ("(" + text2 + ")"));
+				if (CharacterAttributeTypes.stateAttributeIds.Contains(allAttributeId) || currentValue == baseValue)
+				{
+					StringBuilder stringBuilder2 = stringBuilder;
+					StringBuilder stringBuilder3 = stringBuilder2;
+					StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(12, 4, stringBuilder2);
+					handler.AppendLiteral("#");
+					handler.AppendFormatted(num);
+					handler.AppendLiteral(" ");
+					handler.AppendFormatted(value2);
+					handler.AppendLiteral("\t C:");
+					handler.AppendFormatted(value);
+					handler.AppendLiteral(" | S:");
+					handler.AppendFormatted(value4);
+					handler.AppendLiteral("\n");
+					stringBuilder3.Append(ref handler);
+				}
+				else
+				{
+					StringBuilder stringBuilder2 = stringBuilder;
+					StringBuilder stringBuilder4 = stringBuilder2;
+					StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(16, 6, stringBuilder2);
+					handler.AppendLiteral("#");
+					handler.AppendFormatted(num);
+					handler.AppendLiteral(" ");
+					handler.AppendFormatted(value2);
+					handler.AppendLiteral("\t C:");
+					handler.AppendFormatted(value);
+					handler.AppendLiteral("(");
+					handler.AppendFormatted(text);
+					handler.AppendLiteral(") | S:");
+					handler.AppendFormatted(value4);
+					handler.AppendLiteral("(");
+					handler.AppendFormatted(text2);
+					handler.AppendLiteral(")\n");
+					stringBuilder4.Append(ref handler);
+				}
 			}
-			text2 = ((currentValue == baseValue) ? "" : ("(" + text2 + ")"));
-			string value2 = ((object)(EAttributeType)i/*cast due to constrained. prefix*/).ToString().Replace("Proto_", "");
-			GameplayAttributeData val2 = array[i];
-			string value3 = ((val2 != null) ? val2.CurrentValue.ToString("F0") : null) ?? "0";
-			string text3 = ((val2 != null) ? (val2.CurrentValue - val2.BaseValue).ToString("F0") : "0");
-			if (val2 != null && val2.CurrentValue > val2.BaseValue)
+			catch (Exception ex)
 			{
-				text3 = "+" + text3;
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("attrId", (int)allAttributeId);
+				buffer[1] = ("err", ex.ToString());
+				instance.Error((ELogModule)35, (ELogAuthor)103, "[GetAllAttributeDebugInfo] 单属性异常已跳过", (ReadOnlySpan<(string, object)>)buffer);
 			}
-			text3 = ((((val2 != null) ? new int?(val2.CurrentValue) : ((int?)null)) == ((val2 != null) ? new int?(val2.BaseValue) : ((int?)null))) ? "" : ("(" + text3 + ")"));
-			text = ((!CharacterAttributeTypes.stateAttributeIds.Contains((EAttributeType)i) && currentValue != baseValue) ? (text + $"#{i} {value2}\t C:{value}({text2}) | S:{value3}({text3})\n") : (text + $"#{i} {value2}\t C:{value} | S:{value3}\n"));
 		}
-		text += "\n队伍属性：\n";
+		stringBuilder.Append("\n队伍属性：\n");
 		EntityBattleInfoResponse? serverDebugInfo2 = ServerDebugInfo;
-		RepeatedField<FormationAttr> val3 = ((serverDebugInfo2 != null) ? serverDebugInfo2.FormationAttrs : null);
-		Dictionary<int, FormationAttr> dictionary = new Dictionary<int, FormationAttr>();
-		if (val3 != null)
+		RepeatedField<FormationAttr> val2 = ((serverDebugInfo2 != null) ? serverDebugInfo2.FormationAttrs : null);
+		Dictionary<int, FormationAttr> dictionary2 = new Dictionary<int, FormationAttr>();
+		if (val2 != null)
 		{
-			foreach (FormationAttr item2 in val3)
+			foreach (FormationAttr item2 in val2)
 			{
-				dictionary[item2.AttrId] = item2;
+				dictionary2[item2.AttrId] = item2;
 			}
 		}
 		foreach (FormationProperty config in ConfigFormationPropertyAll.GetConfigList(true))
 		{
-			FormationProperty current3 = config;
-			int id = current3.Id;
+			FormationProperty current4 = config;
+			int id = current4.Id;
 			EFormationAttributeId attrId = (EFormationAttributeId)id;
-			float value4 = FormationAttributeController.Instance.GetValue(attrId);
+			float value5 = FormationAttributeController.Instance.GetValue(attrId);
 			float max = FormationAttributeController.Instance.GetMax(attrId);
 			float speed = FormationAttributeController.Instance.GetSpeed(attrId);
-			dictionary.TryGetValue(id, out var value5);
-			string value6 = ((value5 != null) ? value5.CurrentValue.ToString("F0") : null) ?? "???";
-			string value7 = ((value5 != null) ? value5.MaxValue.ToString("F0") : null) ?? "???";
-			string value8 = ((value5 != null) ? value5.Ratio.ToString("F0") : null) ?? "???";
-			text += $"#{id}\t C:{value4.ToString("F0")}/{max.ToString("F0")} ({speed.ToString("F0")}/s) | S:{value6}/{value7} ({value8}/s)\n";
+			dictionary2.TryGetValue(id, out var value6);
+			string value7 = ((value6 != null) ? value6.CurrentValue.ToString("F0") : null) ?? "???";
+			string value8 = ((value6 != null) ? value6.MaxValue.ToString("F0") : null) ?? "???";
+			string value9 = ((value6 != null) ? value6.Ratio.ToString("F0") : null) ?? "???";
+			StringBuilder stringBuilder2 = stringBuilder;
+			StringBuilder stringBuilder5 = stringBuilder2;
+			StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(23, 7, stringBuilder2);
+			handler.AppendLiteral("#");
+			handler.AppendFormatted(id);
+			handler.AppendLiteral("\t C:");
+			handler.AppendFormatted(value5.ToString("F0"));
+			handler.AppendLiteral("/");
+			handler.AppendFormatted(max.ToString("F0"));
+			handler.AppendLiteral(" (");
+			handler.AppendFormatted(speed.ToString("F0"));
+			handler.AppendLiteral("/s)");
+			handler.AppendLiteral(" | S:");
+			handler.AppendFormatted(value7);
+			handler.AppendLiteral("/");
+			handler.AppendFormatted(value8);
+			handler.AppendLiteral(" (");
+			handler.AppendFormatted(value9);
+			handler.AppendLiteral("/s)\n");
+			stringBuilder5.Append(ref handler);
 		}
-		return text;
+		return stringBuilder.ToString();
 	}
 
 	private void StartListenMovementHistory()
@@ -809,7 +976,7 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 
 	public void DebugResetBaseValue(int id, float val)
 	{
-		if (id >= 1 && id < 143)
+		if (CharacterAttributeTypes.IsValidAttributeId((EAttributeType)id))
 		{
 			((EntityComponent)this).Entity.GetComponent<BaseAttributeComponent>()?.SetBaseValue((EAttributeType)id, val);
 		}
@@ -825,7 +992,7 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 		SwitchBattleModeRequest val = SwitchBattleModeRequest.Create();
 		val.Client = isClientControl;
 		val.ClientControllerModule = (BattleModule)2;
-		Net.Instance.Call((ERequestMessageId)18672, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27095, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1493,23 +1660,32 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 
 	public string GetServerAttributeString()
 	{
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 		EntityBattleInfoResponse? serverDebugInfo = ServerDebugInfo;
 		if (((serverDebugInfo != null) ? serverDebugInfo.Attributes : null) == null)
 		{
 			return "";
 		}
-		string text = "";
+		StringBuilder stringBuilder = new StringBuilder();
 		foreach (GameplayAttributeData attribute in ServerDebugInfo.Attributes)
 		{
-			text = text + attribute.AttributeType + " " + ((object)(EAttributeType)attribute.AttributeType/*cast due to constrained. prefix*/).ToString() + ":[" + attribute.BaseValue + "][" + attribute.CurrentValue + "]\n";
+			stringBuilder.Append(attribute.AttributeType).Append(" ").Append((object)(EAttributeType)attribute.AttributeType)
+				.Append(":[")
+				.Append(attribute.BaseValue.ToString())
+				.Append("][")
+				.Append(attribute.CurrentValue.ToString())
+				.Append("]\n");
 		}
-		text += "\n队伍属性：\n";
+		stringBuilder.Append("\n队伍属性：\n");
 		foreach (FormationAttr formationAttr in ServerDebugInfo.FormationAttrs)
 		{
-			text = text + formationAttr.AttrId + "=" + formationAttr.CurrentValue + "/" + formationAttr.MaxValue + "(" + formationAttr.Ratio + "/s)\n";
+			stringBuilder.Append(formationAttr.AttrId.ToString()).Append("=").Append(formationAttr.CurrentValue.ToString())
+				.Append("/")
+				.Append(formationAttr.MaxValue.ToString())
+				.Append("(")
+				.Append(formationAttr.Ratio.ToString())
+				.Append("/s)\n");
 		}
-		return text;
+		return stringBuilder.ToString();
 	}
 
 	public string GetServerPartString()
@@ -1613,7 +1789,7 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 		WaitResponseBuff[key] = cltBuffHandleSet;
 		EntityBattleInfoRequest val = EntityBattleInfoRequest.Create();
 		val.EntityId = MathUtils.Instance.NumberToLong(CreatureModel.Instance.GetCreatureDataId(((ObjectBase)((EntityComponent)this).Entity).Id));
-		Net.Instance.Call((ERequestMessageId)23936, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29755, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1759,7 +1935,7 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 	{
 		EnableDamageRecordRequest val = EnableDamageRecordRequest.Create();
 		val.Enable = enable;
-		Net.Instance.Call((ERequestMessageId)27554, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24954, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			_ = (EnableDamageRecordResponse)msg;
@@ -1921,7 +2097,7 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("伤害ID", damageConfId);
 			buffer[1] = ("Name", item);
-			instance.Error((ELogModule)84, (ELogAuthor)21, "伤害配置为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)86, (ELogAuthor)21, "伤害配置为空", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		Damage value = damageConfigById.Value;
@@ -2086,7 +2262,7 @@ public class CharacterGasDebugComponent : EntityComponent, IStaticVariableResett
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("伤害ID", damageConfId);
 			buffer[1] = ("Name", item);
-			instance.Error((ELogModule)84, (ELogAuthor)21, "伤害配置为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)86, (ELogAuthor)21, "伤害配置为空", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		Damage value = damageConfigById.Value;

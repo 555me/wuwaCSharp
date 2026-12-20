@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using AkiClient.Game.Aki.Render.RuntimeBP.Effect;
 using CSharpScript.Core.Framework;
 using CSharpScript.Game.Effect;
 using CSharpScript.Game.Utils;
@@ -60,13 +59,13 @@ public class PortalRenderController : ControllerBase
 			if (val == null)
 			{
 				TryReleaseRenderTargetPool();
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 创建RT失败,注册捕获取消", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)40, "[PortalRenderController] 创建RT失败,注册捕获取消", default(ReadOnlySpan<(string, object)>));
 				return -1;
 			}
 			portalRenderCaptureEntry = new PortalRenderCaptureEntry(@params, NextCaptureHandle, ownerEntityId, val, isDynamicRt: true, null, 1f, enabled: false);
 			@params.Capture.TextureTarget = val;
 			CaptureEntries.Add(portalRenderCaptureEntry);
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 注册捕获实例", new ReadOnlySpan<(string, object)>(("Handle", (object)portalRenderCaptureEntry.Handle)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[PortalRenderController] 注册捕获实例", new ReadOnlySpan<(string, object)>(("Handle", (object)portalRenderCaptureEntry.Handle)));
 			return NextCaptureHandle++;
 		}
 		catch
@@ -86,7 +85,7 @@ public class PortalRenderController : ControllerBase
 		int num = CaptureEntries.FindIndex((PortalRenderCaptureEntry e) => e.Handle == handle);
 		if (num < 0)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 注销捕获实例失败,句柄不存在", new ReadOnlySpan<(string, object)>(("Handle", (object)handle)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)40, "[PortalRenderController] 注销捕获实例失败,句柄不存在", new ReadOnlySpan<(string, object)>(("Handle", (object)handle)));
 			return;
 		}
 		PortalRenderCaptureEntry portalRenderCaptureEntry = CaptureEntries[num];
@@ -116,7 +115,7 @@ public class PortalRenderController : ControllerBase
 		{
 			RoundRobinIndex = 0;
 		}
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 注销捕获实例", new ReadOnlySpan<(string, object)>(("Handle", (object)handle)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[PortalRenderController] 注销捕获实例", new ReadOnlySpan<(string, object)>(("Handle", (object)handle)));
 	}
 
 	public void SetCaptureRenderTexture(int handle, UTextureRenderTarget2D rt)
@@ -149,58 +148,6 @@ public class PortalRenderController : ControllerBase
 		}
 	}
 
-	public void SwitchMeshMaterialTexture(SceneInteractionActor interactionActor, string meshActorKey, string paramName, UTexture texture)
-	{
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		AActor? actorByKey = interactionActor.GetActorByKey(meshActorKey);
-		AActor? obj = ((actorByKey is AStaticMeshActor) ? actorByKey : null);
-		UStaticMeshComponent val = ((obj != null) ? ((AStaticMeshActor)obj).StaticMeshComponent : null);
-		if (val == null)
-		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 切换Mesh材质纹理失败,取不到StaticMeshComponent", new ReadOnlySpan<(string, object)>(("MeshActorKey", (object)meshActorKey)));
-			return;
-		}
-		UMaterialInterface material = ((UPrimitiveComponent)val).GetMaterial(0);
-		if (material == null)
-		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 切换Mesh材质纹理失败,取不到源材质", new ReadOnlySpan<(string, object)>(("MeshActorKey", (object)meshActorKey)));
-			return;
-		}
-		UMaterialInstanceDynamic val2 = ((UPrimitiveComponent)val).CreateDynamicMaterialInstance(0, material, default(FName));
-		if (val2 == null)
-		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 切换Mesh材质纹理失败,创建动态材质失败", new ReadOnlySpan<(string, object)>(("MeshActorKey", (object)meshActorKey)));
-		}
-		else
-		{
-			val2.SetTextureParameterValue(FNameUtil.GetDynamicFName(paramName).Value, texture);
-		}
-	}
-
-	public bool SwitchEffectNiagaraTexture(SceneInteractionActor interactionActor, string effectActorKey, string userParameterName, UTexture texture)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		if (!(interactionActor.GetActorByKey(effectActorKey) is BP_EffectActor_C bP_EffectActor_C) || !((UnrealObject)bP_EffectActor_C).IsValid() || bP_EffectActor_C.EffectComponent == 0)
-		{
-			return false;
-		}
-		OneOf<KuroEffectNiagaraComponentHandle, UNiagaraComponent> niagaraComponent = EffectSystem.Instance.GetNiagaraComponent(bP_EffectActor_C.EffectComponent);
-		if (!niagaraComponent.IsValid())
-		{
-			return false;
-		}
-		niagaraComponent.SetVariableTypedObject(FNameUtil.GetDynamicFName(userParameterName).Value, UTexture.StaticClass(), (UObject?)(object)texture);
-		return true;
-	}
-
 	protected override void OnTick(float delta)
 	{
 		for (int num = RetiringRenderTargets.Count - 1; num >= 0; num--)
@@ -224,7 +171,7 @@ public class PortalRenderController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Handle", portalRenderCaptureEntry.Handle);
 				buffer[1] = ("OwnerEntityId", portalRenderCaptureEntry.OwnerEntityId);
-				instance.Warn((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 捕获实例所属实体已销毁,自动注销捕获", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)40, "[PortalRenderController] 捕获实例所属实体已销毁,自动注销捕获", (ReadOnlySpan<(string, object)>)buffer);
 				UnregisterCapture(portalRenderCaptureEntry.Handle);
 			}
 		}
@@ -316,7 +263,7 @@ public class PortalRenderController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Before", consoleVariableIntValue);
 			buffer[1] = ("After", num);
-			instance.Info((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 扩大RenderTargetPool", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)40, "[PortalRenderController] 扩大RenderTargetPool", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -325,7 +272,7 @@ public class PortalRenderController : ControllerBase
 		if (CaptureEntries.Count == 0 && RetiringRenderTargets.Count == 0 && RenderTargetPoolMinBeforeCapture.HasValue)
 		{
 			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("r.RenderTargetPoolMin", RenderTargetPoolMinBeforeCapture.Value);
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[PortalRenderController] 恢复RenderTargetPool", new ReadOnlySpan<(string, object)>(("Value", (object)RenderTargetPoolMinBeforeCapture.Value)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[PortalRenderController] 恢复RenderTargetPool", new ReadOnlySpan<(string, object)>(("Value", (object)RenderTargetPoolMinBeforeCapture.Value)));
 			RenderTargetPoolMinBeforeCapture = null;
 		}
 	}

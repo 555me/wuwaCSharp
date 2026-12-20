@@ -29,15 +29,15 @@ public class PayGiftController : UiControllerBase
 
 		private void MoveNext()
 		{
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -53,6 +53,11 @@ public class PayGiftController : UiControllerBase
 						{
 							PayPackageData current = enumerator.Current;
 							list.Add(current.ProductId);
+							string oriProductId = current.OriProductId;
+							if (!string.IsNullOrWhiteSpace(oriProductId) && !list.Contains(oriProductId))
+							{
+								list.Add(oriProductId);
+							}
 						}
 					}
 					finally
@@ -142,7 +147,7 @@ public class PayGiftController : UiControllerBase
 				{
 					PayGiftInfoRequest val = PayGiftInfoRequest.Create();
 					val.Version = PayGiftModel.Instance.Version;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21361, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15050, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -166,7 +171,7 @@ public class PayGiftController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21829);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16126);
 					}
 					if (val3.Version == "" || val3.Infos == null)
 					{
@@ -215,12 +220,12 @@ public class PayGiftController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23351, (Action<IMessage, CallbackStatus>)PayGiftSuccessNotify);
+		Net.Instance.Register((ENotifyMessageId)21355, (Action<IMessage, CallbackStatus>)PayGiftSuccessNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23351);
+		Net.Instance.UnRegister((ENotifyMessageId)21355);
 	}
 
 	protected override void OnAddEvents()
@@ -305,19 +310,19 @@ public class PayGiftController : UiControllerBase
 	{
 		PayGiftInfoRequest val = PayGiftInfoRequest.Create();
 		val.Version = PayGiftModel.Instance.Version;
-		Net.Instance.Call((ERequestMessageId)21361, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15050, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 			PayGiftInfoResponse val2 = (PayGiftInfoResponse)msg;
 			if (val2 != null)
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21829);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16126);
 				}
 				if (!(val2.Version == "") && val2.Infos != null)
 				{
@@ -328,6 +333,11 @@ public class PayGiftController : UiControllerBase
 					foreach (PayPackageData item in dataList)
 					{
 						list.Add(item.ProductId);
+						string oriProductId = item.OriProductId;
+						if (!string.IsNullOrWhiteSpace(oriProductId) && !list.Contains(oriProductId))
+						{
+							list.Add(oriProductId);
+						}
 					}
 					PayItemController.Instance.QueryProductInfoAsync(list);
 				}
@@ -340,7 +350,7 @@ public class PayGiftController : UiControllerBase
 		PayGiftRequest val = PayGiftRequest.Create();
 		val.Id = payGiftId;
 		val.Version = PayGiftModel.Instance.Version;
-		Net.Instance.Call((ERequestMessageId)16617, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20233, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -367,7 +377,7 @@ public class PayGiftController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29388);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27853);
 			}
 		}), 0);
 	}
@@ -407,7 +417,7 @@ public class PayGiftController : UiControllerBase
 			string text = PayGiftModel.Instance.GetPayShopGoodsById(payGiftId)?.GetGetPayGiftData()?.ProductId;
 			if (text == null)
 			{
-				Log.Instance.Error((ELogModule)155, (ELogAuthor)16, "PayGiftController SdkPay failed, productId is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)158, (ELogAuthor)16, "PayGiftController SdkPay failed, productId is null", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			PlatformSdkNew platformSdk = PlatformSdkManagerNew.Instance.GetPlatformSdk();

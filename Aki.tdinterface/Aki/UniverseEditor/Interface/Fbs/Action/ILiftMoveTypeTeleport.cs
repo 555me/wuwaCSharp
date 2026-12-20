@@ -73,11 +73,6 @@ public struct ILiftMoveTypeTeleport : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiftMoveTypeTeleport GetRootAsILiftMoveTypeTeleport(ByteBuffer _bb)
 	{
 		return GetRootAsILiftMoveTypeTeleport(_bb, default);
@@ -99,81 +94,5 @@ public struct ILiftMoveTypeTeleport : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiftMoveTypeTeleport> CreateILiftMoveTypeTeleport(FlatBufferBuilder builder, ELiftMoveType Type = ELiftMoveType.Default, float StartTeleportOffsetDistance = 0f, float EndTeleportOffsetDistance = 0f, bool SendTeleportEvent = false, float TeleportStartEventOffsetDistance = 0f)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddTeleportStartEventOffsetDistance(builder, TeleportStartEventOffsetDistance);
-		AddEndTeleportOffsetDistance(builder, EndTeleportOffsetDistance);
-		AddStartTeleportOffsetDistance(builder, StartTeleportOffsetDistance);
-		AddSendTeleportEvent(builder, SendTeleportEvent);
-		AddType(builder, Type);
-		return EndILiftMoveTypeTeleport(builder);
-	}
-
-	public static void StartILiftMoveTypeTeleport(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiftMoveType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddStartTeleportOffsetDistance(FlatBufferBuilder builder, float startTeleportOffsetDistance)
-	{
-		builder.AddFloat(1, startTeleportOffsetDistance, 0.0);
-	}
-
-	public static void AddEndTeleportOffsetDistance(FlatBufferBuilder builder, float endTeleportOffsetDistance)
-	{
-		builder.AddFloat(2, endTeleportOffsetDistance, 0.0);
-	}
-
-	public static void AddSendTeleportEvent(FlatBufferBuilder builder, bool sendTeleportEvent)
-	{
-		builder.AddBool(3, sendTeleportEvent, false);
-	}
-
-	public static void AddTeleportStartEventOffsetDistance(FlatBufferBuilder builder, float teleportStartEventOffsetDistance)
-	{
-		builder.AddFloat(4, teleportStartEventOffsetDistance, 0.0);
-	}
-
-	public static Offset<ILiftMoveTypeTeleport> EndILiftMoveTypeTeleport(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiftMoveTypeTeleport>(builder.EndTable());
-	}
-
-	public ILiftMoveTypeTeleportT UnPack()
-	{
-		ILiftMoveTypeTeleportT liftMoveTypeTeleportT = new ILiftMoveTypeTeleportT();
-		UnPackTo(liftMoveTypeTeleportT);
-		return liftMoveTypeTeleportT;
-	}
-
-	public void UnPackTo(ILiftMoveTypeTeleportT _o)
-	{
-		_o.Type = Type;
-		_o.StartTeleportOffsetDistance = StartTeleportOffsetDistance;
-		_o.EndTeleportOffsetDistance = EndTeleportOffsetDistance;
-		_o.SendTeleportEvent = SendTeleportEvent;
-		_o.TeleportStartEventOffsetDistance = TeleportStartEventOffsetDistance;
-	}
-
-	public static Offset<ILiftMoveTypeTeleport> Pack(FlatBufferBuilder builder, ILiftMoveTypeTeleportT _o)
-	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiftMoveTypeTeleport(builder, _o.Type, _o.StartTeleportOffsetDistance, _o.EndTeleportOffsetDistance, _o.SendTeleportEvent, _o.TeleportStartEventOffsetDistance);
 	}
 }

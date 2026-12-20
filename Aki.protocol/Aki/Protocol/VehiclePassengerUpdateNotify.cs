@@ -11,19 +11,19 @@ public sealed class VehiclePassengerUpdateNotify : IMessage<VehiclePassengerUpda
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 6;
+	public const int PlayerIdFieldNumber = 5;
 
 	private int playerId_;
 
-	public const int RoleIdFieldNumber = 10;
+	public const int RoleIdFieldNumber = 14;
 
 	private int roleId_;
 
-	public const int SeatIdFieldNumber = 14;
+	public const int SeatIdFieldNumber = 10;
 
 	private int seatId_;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 6;
 
 	private long entityId_;
 
@@ -207,23 +207,23 @@ public sealed class VehiclePassengerUpdateNotify : IMessage<VehiclePassengerUpda
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(PlayerId);
-		}
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(RoleId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(EntityId);
 		}
 		if (SeatId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(SeatId);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class VehiclePassengerUpdateNotify : IMessage<VehiclePassengerUpda
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 40u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 80u:
-				RoleId = input.ReadInt32();
-				break;
-			case 96u:
+			case 48u:
 				EntityId = input.ReadInt64();
 				break;
-			case 112u:
+			case 80u:
 				SeatId = input.ReadInt32();
+				break;
+			case 112u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

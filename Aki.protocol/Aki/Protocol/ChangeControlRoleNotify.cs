@@ -11,23 +11,23 @@ public sealed class ChangeControlRoleNotify : IMessage<ChangeControlRoleNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UpIdFieldNumber = 13;
+	public const int UpIdFieldNumber = 8;
 
 	private long upId_;
 
-	public const int DownIdFieldNumber = 9;
+	public const int DownIdFieldNumber = 4;
 
 	private long downId_;
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 1;
 
 	private int playerId_;
 
-	public const int NeedSetLocationFieldNumber = 5;
+	public const int NeedSetLocationFieldNumber = 9;
 
 	private bool needSetLocation_;
 
-	public const int LocationFieldNumber = 4;
+	public const int LocationFieldNumber = 2;
 
 	private Vector location_;
 
@@ -234,28 +234,28 @@ public sealed class ChangeControlRoleNotify : IMessage<ChangeControlRoleNotify>,
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(PlayerId);
 		}
 		if (location_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Location);
-		}
-		if (NeedSetLocation)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteBool(NeedSetLocation);
 		}
 		if (DownId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(DownId);
 		}
 		if (UpId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(UpId);
+		}
+		if (NeedSetLocation)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(NeedSetLocation);
 		}
 		if (_unknownFields != null)
 		{
@@ -349,24 +349,24 @@ public sealed class ChangeControlRoleNotify : IMessage<ChangeControlRoleNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 34u:
+			case 18u:
 				if (location_ == null)
 				{
 					Location = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Location);
 				break;
-			case 40u:
-				NeedSetLocation = input.ReadBool();
-				break;
-			case 72u:
+			case 32u:
 				DownId = input.ReadInt64();
 				break;
-			case 104u:
+			case 64u:
 				UpId = input.ReadInt64();
+				break;
+			case 72u:
+				NeedSetLocation = input.ReadBool();
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class PlayerEnterWorldTeamNotify : IMessage<PlayerEnterWorldTeamNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerInfoFieldNumber = 10;
+	public const int PlayerInfoFieldNumber = 7;
 
 	private WorldTeamPlayerInfo playerInfo_;
 
@@ -126,7 +126,7 @@ public sealed class PlayerEnterWorldTeamNotify : IMessage<PlayerEnterWorldTeamNo
 	{
 		if (playerInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)PlayerInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PlayerEnterWorldTeamNotify : IMessage<PlayerEnterWorldTeamNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

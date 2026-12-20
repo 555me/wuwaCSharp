@@ -11,11 +11,11 @@ public sealed class ConsumptiveActivityInfoResponse : IMessage<ConsumptiveActivi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int ConsumptiveActivityInfoFieldNumber = 12;
+	public const int ConsumptiveActivityInfoFieldNumber = 13;
 
 	private ConsumptiveActivityInfo consumptiveActivityInfo_;
 
@@ -151,15 +151,15 @@ public sealed class ConsumptiveActivityInfoResponse : IMessage<ConsumptiveActivi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (consumptiveActivityInfo_ != null)
-		{
-			output.WriteRawTag((byte)98);
-			output.WriteMessage((IMessage)(object)ConsumptiveActivityInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (consumptiveActivityInfo_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)ConsumptiveActivityInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class ConsumptiveActivityInfoResponse : IMessage<ConsumptiveActivi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
 				if (consumptiveActivityInfo_ == null)
 				{
 					ConsumptiveActivityInfo = new ConsumptiveActivityInfo();
 				}
 				input.ReadMessage((IMessage)(object)ConsumptiveActivityInfo);
-				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

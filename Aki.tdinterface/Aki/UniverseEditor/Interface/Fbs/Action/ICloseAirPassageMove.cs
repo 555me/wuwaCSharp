@@ -47,11 +47,6 @@ public struct ICloseAirPassageMove : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICloseAirPassageMove GetRootAsICloseAirPassageMove(ByteBuffer _bb)
 	{
 		return GetRootAsICloseAirPassageMove(_bb, default);
@@ -73,67 +68,5 @@ public struct ICloseAirPassageMove : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICloseAirPassageMove> CreateICloseAirPassageMove(FlatBufferBuilder builder, ESplineMovePattern Type = ESplineMovePattern.PathLine, float GravitySwitchAngularVelocity = 0f, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddGravitySwitchAngularVelocity(builder, GravitySwitchAngularVelocity);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndICloseAirPassageMove(builder);
-	}
-
-	public static void StartICloseAirPassageMove(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESplineMovePattern type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddGravitySwitchAngularVelocity(FlatBufferBuilder builder, float gravitySwitchAngularVelocity)
-	{
-		builder.AddFloat(1, gravitySwitchAngularVelocity, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ICloseAirPassageMove> EndICloseAirPassageMove(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICloseAirPassageMove>(builder.EndTable());
-	}
-
-	public ICloseAirPassageMoveT UnPack()
-	{
-		ICloseAirPassageMoveT closeAirPassageMoveT = new ICloseAirPassageMoveT();
-		UnPackTo(closeAirPassageMoveT);
-		return closeAirPassageMoveT;
-	}
-
-	public void UnPackTo(ICloseAirPassageMoveT _o)
-	{
-		_o.Type = Type;
-		_o.GravitySwitchAngularVelocity = GravitySwitchAngularVelocity;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICloseAirPassageMove> Pack(FlatBufferBuilder builder, ICloseAirPassageMoveT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICloseAirPassageMove(builder, _o.Type, _o.GravitySwitchAngularVelocity, _o.NullMask);
 	}
 }

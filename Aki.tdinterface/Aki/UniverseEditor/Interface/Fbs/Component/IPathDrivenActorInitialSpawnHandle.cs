@@ -34,11 +34,6 @@ public struct IPathDrivenActorInitialSpawnHandle : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPathDrivenActorInitialSpawnHandle GetRootAsIPathDrivenActorInitialSpawnHandle(ByteBuffer _bb)
 	{
 		return GetRootAsIPathDrivenActorInitialSpawnHandle(_bb, default);
@@ -60,60 +55,5 @@ public struct IPathDrivenActorInitialSpawnHandle : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPathDrivenActorInitialSpawnHandle> CreateIPathDrivenActorInitialSpawnHandle(FlatBufferBuilder builder, int Index = 0, EPathDrivenActorInitialSpawnHandleType HandleType = EPathDrivenActorInitialSpawnHandleType.WaterBoxStagnation)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddIndex(builder, Index);
-		AddHandleType(builder, HandleType);
-		return EndIPathDrivenActorInitialSpawnHandle(builder);
-	}
-
-	public static void StartIPathDrivenActorInitialSpawnHandle(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddIndex(FlatBufferBuilder builder, int index)
-	{
-		builder.AddInt(0, index, 0);
-	}
-
-	public static void AddHandleType(FlatBufferBuilder builder, EPathDrivenActorInitialSpawnHandleType handleType)
-	{
-		builder.AddByte(1, (byte)handleType, (byte)0);
-	}
-
-	public static Offset<IPathDrivenActorInitialSpawnHandle> EndIPathDrivenActorInitialSpawnHandle(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPathDrivenActorInitialSpawnHandle>(builder.EndTable());
-	}
-
-	public IPathDrivenActorInitialSpawnHandleT UnPack()
-	{
-		IPathDrivenActorInitialSpawnHandleT pathDrivenActorInitialSpawnHandleT = new IPathDrivenActorInitialSpawnHandleT();
-		UnPackTo(pathDrivenActorInitialSpawnHandleT);
-		return pathDrivenActorInitialSpawnHandleT;
-	}
-
-	public void UnPackTo(IPathDrivenActorInitialSpawnHandleT _o)
-	{
-		_o.Index = Index;
-		_o.HandleType = HandleType;
-	}
-
-	public static Offset<IPathDrivenActorInitialSpawnHandle> Pack(FlatBufferBuilder builder, IPathDrivenActorInitialSpawnHandleT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPathDrivenActorInitialSpawnHandle(builder, _o.Index, _o.HandleType);
 	}
 }

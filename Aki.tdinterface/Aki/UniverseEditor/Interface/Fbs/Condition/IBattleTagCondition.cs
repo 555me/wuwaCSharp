@@ -47,11 +47,6 @@ public struct IBattleTagCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBattleTagCondition GetRootAsIBattleTagCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIBattleTagCondition(_bb, default);
@@ -73,67 +68,5 @@ public struct IBattleTagCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBattleTagCondition> CreateIBattleTagCondition(FlatBufferBuilder builder, EBattleConditionType Type = EBattleConditionType.BattleTag, int EntityId = 0, int TagConfigId = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTagConfigId(builder, TagConfigId);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIBattleTagCondition(builder);
-	}
-
-	public static void StartIBattleTagCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBattleConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddTagConfigId(FlatBufferBuilder builder, int tagConfigId)
-	{
-		builder.AddInt(2, tagConfigId, 0);
-	}
-
-	public static Offset<IBattleTagCondition> EndIBattleTagCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBattleTagCondition>(builder.EndTable());
-	}
-
-	public IBattleTagConditionT UnPack()
-	{
-		IBattleTagConditionT battleTagConditionT = new IBattleTagConditionT();
-		UnPackTo(battleTagConditionT);
-		return battleTagConditionT;
-	}
-
-	public void UnPackTo(IBattleTagConditionT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.TagConfigId = TagConfigId;
-	}
-
-	public static Offset<IBattleTagCondition> Pack(FlatBufferBuilder builder, IBattleTagConditionT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBattleTagCondition(builder, _o.Type, _o.EntityId, _o.TagConfigId);
 	}
 }

@@ -12,7 +12,7 @@ public sealed class TimeStopPush : IMessage<TimeStopPush>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TimeDilationFieldNumber = 11;
+	public const int TimeDilationFieldNumber = 15;
 
 	private float timeDilation_;
 
@@ -127,7 +127,7 @@ public sealed class TimeStopPush : IMessage<TimeStopPush>, IMessage, IEquatable<
 	{
 		if (TimeDilation != 0f)
 		{
-			output.WriteRawTag((byte)93);
+			output.WriteRawTag((byte)125);
 			output.WriteFloat(TimeDilation);
 		}
 		if (_unknownFields != null)
@@ -180,7 +180,7 @@ public sealed class TimeStopPush : IMessage<TimeStopPush>, IMessage, IEquatable<
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 93)
+			if (num != 125)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

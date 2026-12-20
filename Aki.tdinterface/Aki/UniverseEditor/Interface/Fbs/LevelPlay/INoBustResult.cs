@@ -34,11 +34,6 @@ public struct INoBustResult : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INoBustResult GetRootAsINoBustResult(ByteBuffer _bb)
 	{
 		return GetRootAsINoBustResult(_bb, default);
@@ -60,60 +55,5 @@ public struct INoBustResult : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<INoBustResult> CreateINoBustResult(FlatBufferBuilder builder, EDartSkillResultType Type = EDartSkillResultType.NoBust, int Probability = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddProbability(builder, Probability);
-		AddType(builder, Type);
-		return EndINoBustResult(builder);
-	}
-
-	public static void StartINoBustResult(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartSkillResultType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddProbability(FlatBufferBuilder builder, int probability)
-	{
-		builder.AddInt(1, probability, 0);
-	}
-
-	public static Offset<INoBustResult> EndINoBustResult(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INoBustResult>(builder.EndTable());
-	}
-
-	public INoBustResultT UnPack()
-	{
-		INoBustResultT noBustResultT = new INoBustResultT();
-		UnPackTo(noBustResultT);
-		return noBustResultT;
-	}
-
-	public void UnPackTo(INoBustResultT _o)
-	{
-		_o.Type = Type;
-		_o.Probability = Probability;
-	}
-
-	public static Offset<INoBustResult> Pack(FlatBufferBuilder builder, INoBustResultT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateINoBustResult(builder, _o.Type, _o.Probability);
 	}
 }

@@ -13,13 +13,13 @@ public sealed class LinkageCheckInRewardRequest : IMessage<LinkageCheckInRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdsFieldNumber = 10;
+	public const int TaskIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
-	public const int TypeFieldNumber = 11;
+	public const int TypeFieldNumber = 6;
 
 	private LinkageCheckInType type_;
 
@@ -142,12 +142,12 @@ public sealed class LinkageCheckInRewardRequest : IMessage<LinkageCheckInRewardR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (Type != LinkageCheckInType.NormalCheckIn)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Type);
 		}
+		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class LinkageCheckInRewardRequest : IMessage<LinkageCheckInRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-			case 82u:
-				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
-				break;
-			case 88u:
+			case 48u:
 				Type = (LinkageCheckInType)input.ReadEnum();
+				break;
+			case 104u:
+			case 106u:
+				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class RoleTowerChallengeSettleNotify : IMessage<RoleTowerChallenge
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeSettleInfoFieldNumber = 1;
+	public const int ChallengeSettleInfoFieldNumber = 15;
 
 	private RoleTowerChallengeSettleInfo challengeSettleInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RoleTowerChallengeSettleNotify : IMessage<RoleTowerChallenge
 	{
 		if (challengeSettleInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)ChallengeSettleInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoleTowerChallengeSettleNotify : IMessage<RoleTowerChallenge
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

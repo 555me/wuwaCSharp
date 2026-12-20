@@ -37,8 +37,6 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 
 	private Quat TmpQuat = Quat.Create(0.0, 0.0, 0.0, 1.0);
 
-	private Vector LastDestination = Vector.Create();
-
 	private bool PreForward;
 
 	private bool TsDebugLog;
@@ -50,6 +48,8 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 	private double NextCheckSkillTime;
 
 	private Nullable SelectedSkillPrecondition;
+
+	private AiRootMotionSuppressState RootMotionSuppressState;
 
 	public new const string __ObjectPath = "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/TsTaskSkillWander.TsTaskSkillWander_C";
 
@@ -164,7 +164,6 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 			TmpBackward = Vector.Create();
 			TmpVector2 = Vector.Create();
 			TmpQuat = Quat.Create(0.0, 0.0, 0.0, 1.0);
-			LastDestination = Vector.Create();
 		}
 	}
 
@@ -193,15 +192,27 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 	protected virtual void ReceiveExecuteAI_Implementation(AAIController? ownerController, APawn? controlledPawn)
 	{
 		NavigationInterval = 3f;
+		NextCheckSkillTime = 0.0;
+		SelectedSkillPrecondition = null;
 		InitTsVariables();
 		AiController aiController = (ownerController as TsAiController)?.AiController;
-		if (aiController != null)
+		if (aiController != null && aiController.CharAiDesignComp != null)
 		{
 			if (!TsWalkOff)
 			{
 				((EntityComponent)aiController.CharActorComp).Entity.GetComponent<CharacterMoveComponent>()?.SetWalkOffLedgeRecord(walkOff: false);
 			}
-			((EntityComponent)aiController.CharActorComp).Entity.GetComponent<CharacterUnifiedStateComponent>()?.SetMoveState(TsMoveState);
+			CharacterActorComponent charActorComp = aiController.CharActorComp;
+			CharacterUnifiedStateComponent component = ((EntityComponent)charActorComp).Entity.GetComponent<CharacterUnifiedStateComponent>();
+			if (aiController.CharAiDesignComp.Force3DMoveAndFacing)
+			{
+				AiControllerLibrary.Apply3DMoveState(charActorComp, ECharMoveState.Stand);
+			}
+			else
+			{
+				component?.SetMoveState(ECharMoveState.Stand);
+			}
+			AiControllerLibrary.SetRootMotionSuppressed(charActorComp, aiController.CharAiDesignComp.Force3DMoveAndFacing, ref RootMotionSuppressState);
 		}
 	}
 
@@ -232,19 +243,56 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 	{
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0237: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0256: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0403: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0270: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0307: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0413: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0420: Unknown result type (might be due to invalid IL or missing references)
+		//IL_042d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0432: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0353: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0360: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0540: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0545: Unknown result type (might be due to invalid IL or missing references)
+		//IL_054b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0550: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0558: Unknown result type (might be due to invalid IL or missing references)
+		//IL_055d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0561: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0566: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0736: Unknown result type (might be due to invalid IL or missing references)
 		NavigationInterval += deltaSeconds;
 		AiController aiController = (ownerController as TsAiController)?.AiController;
 		if (aiController == null)
@@ -262,21 +310,46 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 			Finish(bSuccess: false);
 			return;
 		}
+		if (aiController.CharAiDesignComp == null)
+		{
+			Finish(bSuccess: false);
+			return;
+		}
 		CharacterActorComponent charActorComp = aiController.CharActorComp;
+		CharacterAiComponent charAiDesignComp = aiController.CharAiDesignComp;
+		_ = charAiDesignComp.WaterMoveComp;
+		bool force3DMoveAndFacing = charAiDesignComp.Force3DMoveAndFacing;
+		AiControllerLibrary.SetRootMotionSuppressed(charActorComp, force3DMoveAndFacing, ref RootMotionSuppressState);
+		if (force3DMoveAndFacing)
+		{
+			StopMoveToLocation(charActorComp);
+		}
 		CharacterActorComponent component = ((Entity)currentTarget.Entity).GetComponent<CharacterActorComponent>();
 		MathUtils.Instance.InverseTransformPositionNoScale(component.FloorLocation, component.ActorRotationProxy, charActorComp.FloorLocation, TmpVector);
 		double angleByVector2D = MathUtils.Instance.GetAngleByVector2D((IVector)(object)TmpVector);
 		component.FloorLocation.Subtraction(charActorComp.FloorLocation, TmpSelfToTarget);
-		double height = GravityUtils.Instance.ConvertToPlanarVectorForActor(charActorComp, TmpSelfToTarget);
-		double num = TmpSelfToTarget.Size();
-		double num2 = Math.Max(num - (double)charActorComp.ScaledRadius - (double)component.ScaledRadius, 1E-08);
+		double num = GravityUtils.Instance.ConvertToPlanarVectorForActor(charActorComp, TmpSelfToTarget);
+		double num2 = TmpSelfToTarget.Size();
+		double num3 = Math.Max(num2 - (double)charActorComp.ScaledRadius - (double)component.ScaledRadius, 1E-08);
 		TmpVector.DeepCopy(TmpSelfToTarget);
-		TmpVector.DivisionEqual(num);
+		if (force3DMoveAndFacing)
+		{
+			FVectorDouble val2 = Vector.op_Implicit(TmpSelfToTarget);
+			if (val2.SizeSquared() > 9.99999993922529E-09)
+			{
+				val2.Normalize(9.99999993922529E-09);
+			}
+			TmpVector.FromUeVector(ref val2);
+		}
+		else
+		{
+			TmpVector.DivisionEqual(num2);
+		}
 		float angleOffsetInGravityForActor = GravityUtils.Instance.GetAngleOffsetInGravityForActor(charActorComp, charActorComp.ActorForwardProxy, TmpVector);
 		if (NextCheckSkillTime == 0.0 || NextCheckSkillTime < Time.Instance.WorldTime)
 		{
 			NextCheckSkillTime = Time.Instance.WorldTime + (double)TsCheckSkillPeriod;
-			if (!FindArea(aiController, num2, angleByVector2D, height, TmpVector))
+			if (!FindArea(aiController, num3, angleByVector2D, num, TmpVector))
 			{
 				Finish(bSuccess: false);
 				return;
@@ -289,45 +362,113 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 		}
 		MathUtils instance2 = MathUtils.Instance;
 		AiSkillPrecondition value = SelectedSkillPrecondition.Value;
-		bool flag = instance2.InRange(num2, value.DistanceRange.Value);
+		bool flag = instance2.InRange(num3, value.DistanceRange.Value);
 		MathUtils instance3 = MathUtils.Instance;
-		double num3 = angleOffsetInGravityForActor;
+		double num4 = angleOffsetInGravityForActor;
 		value = SelectedSkillPrecondition.Value;
-		bool flag2 = instance3.InRange(num3, value.AngleRange.Value);
-		if (flag & flag2)
+		bool flag2 = instance3.InRange(num4, value.AngleRange.Value);
+		value = SelectedSkillPrecondition.Value;
+		FloatRange value2 = value.HeightRange.Value;
+		bool flag3 = MathUtils.Instance.InRange(num, value2);
+		double num5 = num - MathUtils.Instance.Clamp(num, (double)value2.Min, (double)value2.Max);
+		if (charAiDesignComp.InWater && !IsHeightReachableInWater(charAiDesignComp, charActorComp, num, value2))
+		{
+			NextCheckSkillTime = Time.Instance.WorldTime + (double)TsCheckSkillPeriod;
+			if (!FindArea(aiController, num3, angleByVector2D, num, TmpVector))
+			{
+				Finish(bSuccess: false);
+				return;
+			}
+			value = SelectedSkillPrecondition.Value;
+			value2 = value.HeightRange.Value;
+			flag3 = MathUtils.Instance.InRange(num, value2);
+			num5 = num - MathUtils.Instance.Clamp(num, (double)value2.Min, (double)value2.Max);
+			MathUtils instance4 = MathUtils.Instance;
+			value = SelectedSkillPrecondition.Value;
+			flag = instance4.InRange(num3, value.DistanceRange.Value);
+			MathUtils instance5 = MathUtils.Instance;
+			double num6 = angleOffsetInGravityForActor;
+			value = SelectedSkillPrecondition.Value;
+			flag2 = instance5.InRange(num6, value.AngleRange.Value);
+		}
+		if ((flag & flag2) && (!force3DMoveAndFacing | flag3))
 		{
 			Finish(bSuccess: true);
 			return;
 		}
 		AiBattleWanderGroup currentBattleWander = aiController.AiWanderInfos.GetCurrentBattleWander();
 		value = SelectedSkillPrecondition.Value;
-		FloatRange value2 = value.DistanceRange.Value;
-		double num4 = (PreForward ? ((double)value2.Min * 0.6666666666666667 + (double)value2.Max * (1.0 / 3.0)) : ((double)value2.Min * (1.0 / 3.0) + (double)value2.Max * 0.6666666666666667));
+		FloatRange value3 = value.DistanceRange.Value;
+		double num7 = (PreForward ? ((double)value3.Min * 0.6666666666666667 + (double)value3.Max * (1.0 / 3.0)) : ((double)value3.Min * (1.0 / 3.0) + (double)value3.Max * 0.6666666666666667));
 		BaseUnifiedStateComponent component2 = ((EntityComponent)charActorComp).Entity.GetComponent<BaseUnifiedStateComponent>();
-		ECharMoveState eCharMoveState = TsMoveState;
-		if ((flag && !flag2) || num2 < num4)
-		{
-			eCharMoveState = ECharMoveState.Walk;
-		}
-		if (component2 == null || component2.MoveState != eCharMoveState)
-		{
-			component2?.SetMoveState(eCharMoveState);
-		}
 		float runTurnSpeed = currentBattleWander.RunTurnSpeed;
-		TmpVector.DeepCopy(TmpSelfToTarget);
-		if (num2 < num4)
+		if (force3DMoveAndFacing)
 		{
-			runTurnSpeed = ((eCharMoveState == ECharMoveState.Run) ? runTurnSpeed : currentBattleWander.TurnSpeeds(1));
+			FVectorDouble moveDirect = Vector.op_Implicit(TmpSelfToTarget);
+			if (moveDirect.SizeSquared() > 9.99999993922529E-09)
+			{
+				moveDirect.Normalize(9.99999993922529E-09);
+			}
+			FVectorDouble val4;
+			FVectorDouble val5;
+			if (flag & flag3)
+			{
+				if (num3 < num7)
+				{
+					moveDirect = -(ref moveDirect);
+					PreForward = false;
+				}
+				else
+				{
+					PreForward = true;
+				}
+			}
+			else
+			{
+				double num8 = num3 - MathUtils.Instance.Clamp(num3, (double)value3.Min, (double)value3.Max);
+				FVectorDouble val3 = Vector.op_Implicit(charActorComp.MoveComp?.GravityUp ?? Vector.UpVectorProxy);
+				val4 = (ref moveDirect) * num8;
+				val5 = (ref val3) * num5;
+				moveDirect = (ref val4) + (ref val5);
+				if (moveDirect.SizeSquared() > 9.99999993922529E-09)
+				{
+					moveDirect.Normalize(9.99999993922529E-09);
+				}
+			}
+			ECharMoveState eCharMoveState = (((flag && !flag2) || num3 < num7) ? ECharMoveState.Walk : TsMoveState);
+			float turnSpeed = ((eCharMoveState == ECharMoveState.Run) ? currentBattleWander.RunTurnSpeed : currentBattleWander.TurnSpeeds((!PreForward) ? 1 : 0));
+			val4 = component.ActorLocation;
+			val5 = charActorComp.ActorLocation;
+			AiControllerLibrary.Apply3DMoveInput(charAiDesignComp, charActorComp, eCharMoveState, in moveDirect, (ref val4) - (ref val5), turnSpeed);
+			return;
+		}
+		ECharMoveState eCharMoveState2 = TsMoveState;
+		if ((flag && !flag2) || num3 < num7)
+		{
+			eCharMoveState2 = ECharMoveState.Walk;
+		}
+		if (component2 == null || component2.MoveState != eCharMoveState2)
+		{
+			component2?.SetMoveState(eCharMoveState2);
+		}
+		TmpVector.DeepCopy(TmpSelfToTarget);
+		if (num3 < num7)
+		{
+			runTurnSpeed = ((eCharMoveState2 == ECharMoveState.Run) ? runTurnSpeed : currentBattleWander.TurnSpeeds(1));
 			TmpVector.UnaryNegation(TmpVector);
 			PreForward = false;
 		}
 		else
 		{
-			runTurnSpeed = ((eCharMoveState == ECharMoveState.Run) ? runTurnSpeed : currentBattleWander.TurnSpeeds(0));
+			runTurnSpeed = ((eCharMoveState2 == ECharMoveState.Run) ? runTurnSpeed : currentBattleWander.TurnSpeeds(0));
 			PreForward = true;
 		}
 		GravityUtils.Instance.ConvertToPlanarVectorForActor(charActorComp, TmpVector);
-		if (!flag && NavigationInterval > 3f)
+		if (flag)
+		{
+			StopMoveToLocation(charActorComp);
+		}
+		else if (NavigationInterval > 3f)
 		{
 			NavigationInterval = 0f;
 			if (SetMoveToLocation(TmpVector, charActorComp, runTurnSpeed, component.ActorLocationProxy))
@@ -342,7 +483,7 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 			if (component2 == null || component2.MoveState != ECharMoveState.Walk)
 			{
 				AiControllerLibrary.TurnToDirect(charActorComp, TmpVector, runTurnSpeed);
-				charActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(charActorComp.ActorForwardProxy));
+				charActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(charActorComp.ActorForwardProxy), clearGravityDirect: true);
 			}
 			else
 			{
@@ -351,17 +492,43 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 		}
 	}
 
+	private static bool IsHeightReachableInWater(CharacterAiComponent aiComp, CharacterActorComponent selfActorComp, double height, FloatRange heightRange)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		if (!aiComp.InWater)
+		{
+			return true;
+		}
+		FVectorDouble actorLocation = selfActorComp.ActorLocation;
+		double num = actorLocation.Z + height - (double)heightRange.Max;
+		double num2 = actorLocation.Z + height - (double)heightRange.Min;
+		FVectorDouble point = actorLocation;
+		point.Z = MathUtils.Instance.Clamp(actorLocation.Z, num, num2);
+		if (!AiWaterHelper.TryClampPoint(selfActorComp, ref point, 0f))
+		{
+			return true;
+		}
+		if (point.Z >= num)
+		{
+			return point.Z <= num2;
+		}
+		return false;
+	}
+
 	private void StopMoveToLocation(CharacterActorComponent character)
 	{
 		BaseMoveComponent component = ((EntityComponent)character).Entity.GetComponent<BaseMoveComponent>();
 		if (component != null && component.MoveController.IsMovingToLocation())
 		{
 			component.MoveController.StopMoveToLocation("TsTaskSkillWander.StopMoveToLocation");
-		}
-		Vector lastDestination = LastDestination;
-		if (lastDestination != null)
-		{
-			lastDestination.Reset();
 		}
 	}
 
@@ -374,12 +541,11 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 		{
 			return false;
 		}
-		if ((!LastDestination.IsNearlyZero(9.999999747378752E-05) || Vector.Dist(LastDestination, TmpVector2) < 100.0) && component.MoveController.IsMovingToLocation())
+		Vector val = component.MoveController.GetMoveToLocationLogic()?.GetLastMoveToLocation();
+		if (val != null && GravityUtils.Instance.GetDistSquared2dForActor(actorComp, val, TmpVector2) < 10000.0)
 		{
-			LastDestination.DeepCopy(TmpVector2);
 			return true;
 		}
-		LastDestination.DeepCopy(TmpVector2);
 		return component.MoveController.NavigateMoveToLocation(new MoveToPointConfigImpl
 		{
 			Position = TmpVector2,
@@ -392,14 +558,17 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 
 	private bool FindArea(AiController aiController, double distance, double targetAngle, double height, Vector selfToTarget)
 	{
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0509: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04fa: Unknown result type (might be due to invalid IL or missing references)
-		CharacterSkillComponent component = ((EntityComponent)aiController.CharAiDesignComp).Entity.GetComponent<CharacterSkillComponent>();
+		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
+		//IL_059b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0426: Unknown result type (might be due to invalid IL or missing references)
+		//IL_058c: Unknown result type (might be due to invalid IL or missing references)
+		CharacterAiComponent charAiDesignComp = aiController.CharAiDesignComp;
+		bool force3DMoveAndFacing = charAiDesignComp.Force3DMoveAndFacing;
+		CharacterSkillComponent component = ((EntityComponent)charAiDesignComp).Entity.GetComponent<CharacterSkillComponent>();
 		BaseTagComponent component2 = ((EntityComponent)component).Entity.GetComponent<BaseTagComponent>();
 		TmpForward.DeepCopy(selfToTarget);
 		GravityUtils.Instance.ConvertToPlanarVectorForActor(aiController.CharActorComp, TmpForward);
@@ -410,13 +579,14 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 		SelectedSkillPrecondition = null;
 		EMoveDirection eMoveDirection = EMoveDirection.None;
 		double num3 = 3.402823466E+38;
+		int num4 = 0;
 		if (TsDebugLog)
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Owner", ((UnrealUObject)aiController.CharActorComp.Actor).GetName());
 			buffer[1] = ("BT", ((UBTNode)this).TreeAsset);
-			instance.Info((ELogModule)95, (ELogAuthor)6, "SkillWander Find Area", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)97, (ELogAuthor)6, "SkillWander Find Area", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		foreach (int item in aiController.AiSkill.ActiveSkillGroup)
 		{
@@ -424,11 +594,11 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 			Span<int> arrayIntBytes = value.RandomSkills()[item].GetArrayIntBytes();
 			for (int i = 0; i < arrayIntBytes.Length; i++)
 			{
-				int num4 = arrayIntBytes[i];
+				int num5 = arrayIntBytes[i];
 				AiSkillPrecondition value3;
-				if (!aiController.AiSkill.SkillInfos.TryGetValue(num4, out var value2))
+				if (!aiController.AiSkill.SkillInfos.TryGetValue(num5, out var value2))
 				{
-					Log.Instance.Error((ELogModule)27, (ELogAuthor)6, "没有配置技能库", new ReadOnlySpan<(string, object)>(("Id", (object)num4)));
+					Log.Instance.Error((ELogModule)27, (ELogAuthor)6, "没有配置技能库", new ReadOnlySpan<(string, object)>(("Id", (object)num5)));
 				}
 				else if (!aiController.AiSkill.SkillPreconditionMap.TryGetValue(value2.SkillPreconditionId, out value3))
 				{
@@ -436,10 +606,19 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 				}
 				else
 				{
-					if (value2.SkillWeight <= 0 || !AiLibrary.IsSkillAvailable(aiController, num4, component, component2, TsSkillType, targetAngle, height, 0.0, 0.0, checkDistanceAndAngle: false, TsDebugLog))
+					if (value2.SkillWeight <= 0 || !AiLibrary.IsSkillAvailable(aiController, num5, component, component2, TsSkillType, targetAngle, height, 0.0, 0.0, checkDistanceAndAngle: false, TsDebugLog, !force3DMoveAndFacing))
 					{
 						continue;
 					}
+					if (charAiDesignComp.InWater && !IsHeightReachableInWater(charAiDesignComp, aiController.CharActorComp, height, value3.HeightRange.Value))
+					{
+						if (TsDebugLog)
+						{
+							Log.Instance.Info((ELogModule)97, (ELogAuthor)116, "[TaskSkillWander] Failed: HeightUnreachableInWater", new ReadOnlySpan<(string, object)>(("Actor", (object)((UnrealUObject)aiController.CharActorComp.Actor).GetName())));
+						}
+						continue;
+					}
+					num4++;
 					FloatRange value4 = value3.DistanceRange.Value;
 					if (distance < (double)value4.Min)
 					{
@@ -447,35 +626,35 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 						{
 							if (TsDebugLog)
 							{
-								Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "    Failed: ForwardFirst", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "    Failed: ForwardFirst", default(ReadOnlySpan<(string, object)>));
 							}
 							continue;
 						}
-						double num5 = (double)value4.Min - distance;
-						if (num3 < num5 || num2 < num5)
+						double num6 = (double)value4.Min - distance;
+						if (num3 < num6 || num2 < num6)
 						{
 							if (TsDebugLog)
 							{
 								Log instance2 = Log.Instance;
 								_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
-								buffer2[0] = ("MoveDist", num5);
+								buffer2[0] = ("MoveDist", num6);
 								buffer2[1] = ("MinDistance", num3);
 								buffer2[2] = ("MinBackwardBlock", num2);
-								instance2.Info((ELogModule)95, (ELogAuthor)6, "    Failed: BackwardBlock or MinDistance", (ReadOnlySpan<(string, object)>)buffer2);
+								instance2.Info((ELogModule)97, (ELogAuthor)6, "    Failed: BackwardBlock or MinDistance", (ReadOnlySpan<(string, object)>)buffer2);
 							}
 						}
-						else if (AiControllerLibrary.NavigationBlockDirection(((UBTTask_BlueprintBase)this).AIOwner, aiController.CharActorComp.ActorLocationProxy, TmpBackward, (float)num5))
+						else if (!force3DMoveAndFacing && AiControllerLibrary.NavigationBlockDirection(((UBTTask_BlueprintBase)this).AIOwner, aiController.CharActorComp.ActorLocationProxy, TmpBackward, (float)num6))
 						{
-							num2 = num5;
+							num2 = num6;
 							if (TsDebugLog)
 							{
-								Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "    Failed: BackwardBlock", new ReadOnlySpan<(string, object)>(("MoveDist", (object)num5)));
+								Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "    Failed: BackwardBlock", new ReadOnlySpan<(string, object)>(("MoveDist", (object)num6)));
 							}
 						}
 						else
 						{
 							eMoveDirection = EMoveDirection.Backward;
-							num3 = num5;
+							num3 = num6;
 							SelectedSkillPrecondition = value3;
 						}
 						continue;
@@ -489,39 +668,50 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 					{
 						if (TsDebugLog)
 						{
-							Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "    Failed: BackwardFirst", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "    Failed: BackwardFirst", default(ReadOnlySpan<(string, object)>));
 						}
 						continue;
 					}
-					double num6 = distance - (double)value4.Max;
-					if (num3 < num6 || num < num6)
+					double num7 = distance - (double)value4.Max;
+					if (num3 < num7 || num < num7)
 					{
 						if (TsDebugLog)
 						{
 							Log instance3 = Log.Instance;
 							_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
-							buffer3[0] = ("MoveDist", num6);
+							buffer3[0] = ("MoveDist", num7);
 							buffer3[1] = ("MinDistance", num3);
 							buffer3[2] = ("MinForwardBlock", num);
-							instance3.Info((ELogModule)95, (ELogAuthor)6, "    Failed: ForwardBlock or MinDistance", (ReadOnlySpan<(string, object)>)buffer3);
+							instance3.Info((ELogModule)97, (ELogAuthor)6, "    Failed: ForwardBlock or MinDistance", (ReadOnlySpan<(string, object)>)buffer3);
 						}
 					}
-					else if (AiControllerLibrary.NavigationBlockDirection(((UBTTask_BlueprintBase)this).AIOwner, aiController.CharActorComp.ActorLocationProxy, TmpForward, (float)num6))
+					else if (!force3DMoveAndFacing && AiControllerLibrary.NavigationBlockDirection(((UBTTask_BlueprintBase)this).AIOwner, aiController.CharActorComp.ActorLocationProxy, TmpForward, (float)num7))
 					{
-						num = num6;
+						num = num7;
 						if (TsDebugLog)
 						{
-							Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "    Failed: ForwardBlock", new ReadOnlySpan<(string, object)>(("MoveDist", (object)num6)));
+							Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "    Failed: ForwardBlock", new ReadOnlySpan<(string, object)>(("MoveDist", (object)num7)));
 						}
 					}
 					else
 					{
 						eMoveDirection = EMoveDirection.Forward;
-						num3 = num6;
+						num3 = num7;
 						SelectedSkillPrecondition = value3;
 					}
 				}
 			}
+		}
+		if (TsDebugLog)
+		{
+			Log instance4 = Log.Instance;
+			_003C_003Ey__InlineArray5<(string, object)> buffer4 = default;
+			buffer4[0] = ("Owner", ((UnrealUObject)aiController.CharActorComp.Actor).GetName());
+			buffer4[1] = ("Examined", num4);
+			buffer4[2] = ("Selected", SelectedSkillPrecondition.HasValue);
+			buffer4[3] = ("Direction", eMoveDirection.ToString());
+			buffer4[4] = ("MinDistance", num3);
+			instance4.Info((ELogModule)97, (ELogAuthor)116, "[SkillWander] Find Area Result", (ReadOnlySpan<(string, object)>)buffer4);
 		}
 		return SelectedSkillPrecondition.HasValue;
 	}
@@ -532,12 +722,8 @@ public class TsTaskSkillWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 		{
 			BaseMoveComponent component = ((EntityComponent)tsAiController.AiController.CharActorComp).Entity.GetComponent<BaseMoveComponent>();
 			component?.MoveController.StopMoveToLocation("TsTaskSkillWander.OnClear");
-			Vector lastDestination = LastDestination;
-			if (lastDestination != null)
-			{
-				lastDestination.Reset();
-			}
 			AiControllerLibrary.ClearInput(tsAiController);
+			AiControllerLibrary.RestoreRootMotion(tsAiController.AiController?.CharActorComp, ref RootMotionSuppressState);
 			if (!TsWalkOff)
 			{
 				component?.SetWalkOffLedgeRecord(walkOff: true);

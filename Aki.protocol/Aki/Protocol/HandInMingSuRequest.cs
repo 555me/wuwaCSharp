@@ -11,11 +11,11 @@ public sealed class HandInMingSuRequest : IMessage<HandInMingSuRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DragonPoolIdFieldNumber = 5;
+	public const int DragonPoolIdFieldNumber = 14;
 
 	private int dragonPoolId_;
 
-	public const int InteractEntityIdFieldNumber = 3;
+	public const int InteractEntityIdFieldNumber = 15;
 
 	private long interactEntityId_;
 
@@ -151,15 +151,15 @@ public sealed class HandInMingSuRequest : IMessage<HandInMingSuRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InteractEntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(InteractEntityId);
-		}
 		if (DragonPoolId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(DragonPoolId);
+		}
+		if (InteractEntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(InteractEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HandInMingSuRequest : IMessage<HandInMingSuRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				InteractEntityId = input.ReadInt64();
-				break;
-			case 40u:
+			case 112u:
 				DragonPoolId = input.ReadInt32();
+				break;
+			case 120u:
+				InteractEntityId = input.ReadInt64();
 				break;
 			}
 		}

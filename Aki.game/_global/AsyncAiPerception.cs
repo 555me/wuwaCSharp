@@ -203,7 +203,7 @@ public class AsyncAiPerception : IAiPerception, IStaticVariableResetter
 			ref(string, object) reference2 = ref buffer[1];
 			value = AiSenseGroup.Value;
 			reference2 = ("AiSenseGroup", value.Id);
-			instance.Warn((ELogModule)95, (ELogAuthor)6, "共享感知距离应该不需要再是用了", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)6, "共享感知距离应该不需要再是用了", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		OnLastDemotableTickHandle = TickProcessSystem.Instance.RegisterTickProcess((ETickingGroup)6, true, (Action<float>)OnLastDemotableTick, "AsyncAiPerception");
 	}
@@ -227,7 +227,7 @@ public class AsyncAiPerception : IAiPerception, IStaticVariableResetter
 		{
 			if (LastTickFrame == Time.Instance.Frame)
 			{
-				Log.Instance.Info((ELogModule)95, (ELogAuthor)37, "[AsyncAiPerception::Tick] Execute twice or more in one frame. Error!!!!", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)97, (ELogAuthor)37, "[AsyncAiPerception::Tick] Execute twice or more in one frame. Error!!!!", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			LastTickFrame = Time.Instance.Frame;
@@ -619,7 +619,7 @@ public class AsyncAiPerception : IAiPerception, IStaticVariableResetter
 		aiSense = aiSenseObject.AiSense;
 		reference = ("AiSenseObject", aiSense.Id);
 		buffer[2] = ("enable", enable);
-		instance.Info((ELogModule)95, (ELogAuthor)6, "EnableAiSense", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)97, (ELogAuthor)6, "EnableAiSense", (ReadOnlySpan<(string, object)>)buffer);
 		if (enable)
 		{
 			if (((FAiSenseObject)aiSenseObject.AiSenseObjectData).WithAngleHorizontal)

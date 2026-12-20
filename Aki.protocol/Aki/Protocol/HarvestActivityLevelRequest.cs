@@ -11,11 +11,11 @@ public sealed class HarvestActivityLevelRequest : IMessage<HarvestActivityLevelR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 15;
 
 	private int activityId_;
 
-	public const int InstIdFieldNumber = 14;
+	public const int InstIdFieldNumber = 2;
 
 	private int instId_;
 
@@ -151,15 +151,15 @@ public sealed class HarvestActivityLevelRequest : IMessage<HarvestActivityLevelR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(ActivityId);
-		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(InstId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HarvestActivityLevelRequest : IMessage<HarvestActivityLevelR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 112u:
+			case 16u:
 				InstId = input.ReadInt32();
+				break;
+			case 120u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

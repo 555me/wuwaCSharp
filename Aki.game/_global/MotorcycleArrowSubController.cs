@@ -58,7 +58,7 @@ public class MotorcycleArrowSubController : KscSubControllerBase
 					val.SubLevelIndex = viewModel.SubLevelIndex;
 					val.WaveGroupIndex = viewModel.WaveGroupIndex;
 					val.BossId = viewModel.BossId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22653, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16022, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -186,7 +186,7 @@ public class MotorcycleArrowSubController : KscSubControllerBase
 					{
 						_003Crequest_003E5__2.PlayerHp = 0;
 					}
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19245, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18008, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -295,29 +295,29 @@ public class MotorcycleArrowSubController : KscSubControllerBase
 
 	protected override void OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)22478, (Action<IMessage, CallbackStatus>)MotorFightRefreshSubLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)26380, (Action<IMessage, CallbackStatus>)MotorFightRoundInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)15088, (Action<IMessage, CallbackStatus>)MotorFightBossDropNotify);
-		Net.Instance.Register((ENotifyMessageId)18613, (Action<IMessage, CallbackStatus>)MotorFightScoreNotify);
-		Net.Instance.Register((ENotifyMessageId)27596, (Action<IMessage, CallbackStatus>)MotorFightMonsterDropNotify);
-		Net.Instance.Register((ENotifyMessageId)18353, (Action<IMessage, CallbackStatus>)MotorFightAddBuffNotify);
-		Net.Instance.Register((ENotifyMessageId)17969, (Action<IMessage, CallbackStatus>)MotorFightAddEnemyBuffNotify);
-		Net.Instance.Register((ENotifyMessageId)27020, (Action<IMessage, CallbackStatus>)MotorFightAddCollectionNotify);
-		Net.Instance.Register((ENotifyMessageId)16712, (Action<IMessage, CallbackStatus>)MotorFightRefreshCollectionTimesChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)17501, (Action<IMessage, CallbackStatus>)MotorFightRefreshSubLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)18802, (Action<IMessage, CallbackStatus>)MotorFightRoundInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)15865, (Action<IMessage, CallbackStatus>)MotorFightBossDropNotify);
+		Net.Instance.Register((ENotifyMessageId)24280, (Action<IMessage, CallbackStatus>)MotorFightScoreNotify);
+		Net.Instance.Register((ENotifyMessageId)20580, (Action<IMessage, CallbackStatus>)MotorFightMonsterDropNotify);
+		Net.Instance.Register((ENotifyMessageId)16451, (Action<IMessage, CallbackStatus>)MotorFightAddBuffNotify);
+		Net.Instance.Register((ENotifyMessageId)26828, (Action<IMessage, CallbackStatus>)MotorFightAddEnemyBuffNotify);
+		Net.Instance.Register((ENotifyMessageId)27318, (Action<IMessage, CallbackStatus>)MotorFightAddCollectionNotify);
+		Net.Instance.Register((ENotifyMessageId)25626, (Action<IMessage, CallbackStatus>)MotorFightRefreshCollectionTimesChangeNotify);
 		TemptTransformDouble.SetScale3D(ref Vector.OneVectorDouble);
 	}
 
 	protected override void OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22478);
-		Net.Instance.UnRegister((ENotifyMessageId)26380);
-		Net.Instance.UnRegister((ENotifyMessageId)15088);
-		Net.Instance.UnRegister((ENotifyMessageId)18613);
-		Net.Instance.UnRegister((ENotifyMessageId)27596);
-		Net.Instance.UnRegister((ENotifyMessageId)18353);
-		Net.Instance.UnRegister((ENotifyMessageId)17969);
-		Net.Instance.UnRegister((ENotifyMessageId)27020);
-		Net.Instance.UnRegister((ENotifyMessageId)16712);
+		Net.Instance.UnRegister((ENotifyMessageId)17501);
+		Net.Instance.UnRegister((ENotifyMessageId)18802);
+		Net.Instance.UnRegister((ENotifyMessageId)15865);
+		Net.Instance.UnRegister((ENotifyMessageId)24280);
+		Net.Instance.UnRegister((ENotifyMessageId)20580);
+		Net.Instance.UnRegister((ENotifyMessageId)16451);
+		Net.Instance.UnRegister((ENotifyMessageId)26828);
+		Net.Instance.UnRegister((ENotifyMessageId)27318);
+		Net.Instance.UnRegister((ENotifyMessageId)25626);
 	}
 
 	protected override void OnInitMap()
@@ -771,7 +771,7 @@ public class MotorcycleArrowSubController : KscSubControllerBase
 		}
 		MotorFightEnterSubLevelRequest val2 = MotorFightEnterSubLevelRequest.Create();
 		val2.SubLevelIndex = levelIndex;
-		Net.Instance.Call((ERequestMessageId)28999, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29988, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1481,7 +1481,7 @@ public class MotorcycleArrowSubController : KscSubControllerBase
 		MotorFightPlayerDeadRequest val = MotorFightPlayerDeadRequest.Create();
 		KscLog.Info(KscLog.EModule.Common, (ELogAuthor)86, (UObject?)(object)KscEnv.Instance.KscWorld, "[摩托战斗]通知玩家死亡", default(ReadOnlySpan<(string, object)>));
 		OnMotorArrowGameOver(delayRemove: true);
-		Net.Instance.Call((ERequestMessageId)22425, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19315, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1511,7 +1511,7 @@ public class MotorcycleArrowSubController : KscSubControllerBase
 		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
 		MotorFightCtx val = MotorFightCtx.Create();
 		Nullable levelByLevelId = MotorcycleArrowConfig.Instance.GetLevelByLevelId(levelId);
 		if (!levelByLevelId.HasValue)

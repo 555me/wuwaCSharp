@@ -113,14 +113,14 @@ public class TsAnimNotifyStateFoleyAudioEvent : TsAnimNotifyStateBase, IUnrealUO
 		}
 		CharacterActorComponent characterActorComponent = (owner as TsBaseCharacter).CharacterActorComponent;
 		Entity? entityNoBlueprint2 = (owner as TsBaseCharacter).GetEntityNoBlueprint();
-		RoleAudioComponent roleAudioComponent = ((entityNoBlueprint2 != null) ? entityNoBlueprint2.GetComponent<RoleAudioComponent>() : null);
-		if (characterActorComponent == null || roleAudioComponent == null)
+		CharacterAudioComponent characterAudioComponent = ((entityNoBlueprint2 != null) ? entityNoBlueprint2.GetComponent<CharacterAudioComponent>() : null);
+		if (characterActorComponent == null || characterAudioComponent == null || !characterAudioComponent.IsCharacterAudioEnabled())
 		{
 			return false;
 		}
-		roleAudioComponent.ChangeFoleyVariant(Variant);
-		UAkComponent val = roleAudioComponent?.GetAkComponent();
-		string foleyEvent = roleAudioComponent.GetFoleyEvent();
+		characterAudioComponent.ChangeFoleyVariant(Variant);
+		UAkComponent val = characterAudioComponent?.GetAkComponent();
+		string foleyEvent = characterAudioComponent.GetFoleyEvent();
 		if (val != null && foleyEvent != null)
 		{
 			int id = AudioSystem.Instance.PostEvent(foleyEvent, val, (Nullable)null);

@@ -32,6 +32,7 @@ public static class EControlMatchTypeExtensions
 			EControlMatchType.Keystone => "关卡.Common.被控物.钥石", 
 			EControlMatchType.StainedGlass => "关卡.Common.被控物.彩窗", 
 			EControlMatchType.Radio => "关卡.Common.被控物.收音机", 
+			EControlMatchType.Mascot => "关卡.Common.被控物.小艾星", 
 			_ => value.ToString(), 
 		};
 	}
@@ -126,6 +127,9 @@ public static class EControlMatchTypeExtensions
 		case "关卡.Common.被控物.收音机":
 			value = EControlMatchType.Radio;
 			return true;
+		case "关卡.Common.被控物.小艾星":
+			value = EControlMatchType.Mascot;
+			return true;
 		default:
 			value = EControlMatchType.GrowSolution;
 			return false;
@@ -134,17 +138,17 @@ public static class EControlMatchTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[24]
+		return new string[25]
 		{
 			"关卡.Common.被控物.递质原液", "关卡.Common.被控物.电池", "关卡.Common.被控物.爆炸桶", "关卡.Common.被控物.爆裂鸣晶", "关卡.Common.被控物.战斗可控物", "关卡.Common.被控物.悲叹花种", "关卡.Common.被控物.鸣化递质", "关卡.Common.被控物.控物拼图", "关卡.Common.被控物.脉冲装置", "关卡.Common.被控物.副本开启道具",
 			"关卡.Common.被控物.控物壁画", "关卡.Common.被控物.爆炸长矛", "关卡.Common.被控物.控物管道", "关卡.Common.被控物.共鸣装置", "关卡.Common.被控物.怪物扭蛋", "关卡.Common.被控物.重力方块", "关卡.Common.被控物.爆炸果实", "关卡.Common.被控物.光线传导水晶", "关卡.Common.被控物.中继器", "关卡.Common.被控物.污染核心",
-			"关卡.Common.被控物.油画", "关卡.Common.被控物.钥石", "关卡.Common.被控物.彩窗", "关卡.Common.被控物.收音机"
+			"关卡.Common.被控物.油画", "关卡.Common.被控物.钥石", "关卡.Common.被控物.彩窗", "关卡.Common.被控物.收音机", "关卡.Common.被控物.小艾星"
 		};
 	}
 
 	public static EControlMatchType[] GetValues()
 	{
-		return new EControlMatchType[24]
+		return new EControlMatchType[25]
 		{
 			EControlMatchType.GrowSolution,
 			EControlMatchType.Battery,
@@ -169,17 +173,18 @@ public static class EControlMatchTypeExtensions
 			EControlMatchType.OilPainting,
 			EControlMatchType.Keystone,
 			EControlMatchType.StainedGlass,
-			EControlMatchType.Radio
+			EControlMatchType.Radio,
+			EControlMatchType.Mascot
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[24]
+		return new string[25]
 		{
 			"GrowSolution", "Battery", "ExplosiveBarrel", "BurstCrystal", "FightControl", "BemoanFlower", "GrowthStoste", "JigsawItem", "PulseDevice", "DungeonOpenItem",
 			"MuralItem", "ExplosiveLance", "Pipeline", "ResonanceDevice", "MonsterCallItem", "GravityCube", "ExplodingFruit", "BeamCrystal", "Repeater", "PolluteCore",
-			"OilPainting", "Keystone", "StainedGlass", "Radio"
+			"OilPainting", "Keystone", "StainedGlass", "Radio", "Mascot"
 		};
 	}
 }

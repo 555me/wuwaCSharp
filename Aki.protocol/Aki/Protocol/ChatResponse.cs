@@ -13,19 +13,19 @@ public sealed class ChatResponse : IMessage<ChatResponse>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 7;
+	public const int ErrorParamsFieldNumber = 1;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(58u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(10u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
-	public const int DataFieldNumber = 14;
+	public const int DataFieldNumber = 6;
 
-	private static readonly Codec<int, string> _map_data_codec = new Codec<int, string>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForString(18u, ""), 114u);
+	private static readonly Codec<int, string> _map_data_codec = new Codec<int, string>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForString(18u, ""), 50u);
 
 	private readonly MapField<int, string> data_ = new MapField<int, string>();
 
@@ -161,7 +161,7 @@ public sealed class ChatResponse : IMessage<ChatResponse>, IMessage, IEquatable<
 		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		data_.WriteTo(ref output, _map_data_codec);
@@ -224,13 +224,13 @@ public sealed class ChatResponse : IMessage<ChatResponse>, IMessage, IEquatable<
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 10u:
 				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
 				break;
-			case 80u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 114u:
+			case 50u:
 				data_.AddEntriesFrom(ref input, _map_data_codec);
 				break;
 			}

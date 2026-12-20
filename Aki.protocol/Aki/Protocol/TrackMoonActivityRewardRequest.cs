@@ -11,11 +11,11 @@ public sealed class TrackMoonActivityRewardRequest : IMessage<TrackMoonActivityR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 8;
 
 	private int id_;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
@@ -151,15 +151,15 @@ public sealed class TrackMoonActivityRewardRequest : IMessage<TrackMoonActivityR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(Id);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class TrackMoonActivityRewardRequest : IMessage<TrackMoonActivityR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				Id = input.ReadInt32();
-				break;
-			case 112u:
+			case 40u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 64u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

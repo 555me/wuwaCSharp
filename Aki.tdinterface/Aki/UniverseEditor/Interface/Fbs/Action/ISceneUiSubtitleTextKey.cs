@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -35,11 +34,6 @@ public struct ISceneUiSubtitleTextKey : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISceneUiSubtitleTextKey GetRootAsISceneUiSubtitleTextKey(ByteBuffer _bb)
 	{
 		return GetRootAsISceneUiSubtitleTextKey(_bb, default);
@@ -61,78 +55,5 @@ public struct ISceneUiSubtitleTextKey : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetTextKeyBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetTextKeyArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<ISceneUiSubtitleTextKey> CreateISceneUiSubtitleTextKey(FlatBufferBuilder builder, ESceneUiSubtitleTextType Type = ESceneUiSubtitleTextType.Flow, StringOffset TextKeyOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTextKey(builder, TextKeyOffset);
-		AddType(builder, Type);
-		return EndISceneUiSubtitleTextKey(builder);
-	}
-
-	public static void StartISceneUiSubtitleTextKey(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESceneUiSubtitleTextType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTextKey(FlatBufferBuilder builder, StringOffset textKeyOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, textKeyOffset.Value, 0);
-	}
-
-	public static Offset<ISceneUiSubtitleTextKey> EndISceneUiSubtitleTextKey(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISceneUiSubtitleTextKey>(builder.EndTable());
-	}
-
-	public ISceneUiSubtitleTextKeyT UnPack()
-	{
-		ISceneUiSubtitleTextKeyT sceneUiSubtitleTextKeyT = new ISceneUiSubtitleTextKeyT();
-		UnPackTo(sceneUiSubtitleTextKeyT);
-		return sceneUiSubtitleTextKeyT;
-	}
-
-	public void UnPackTo(ISceneUiSubtitleTextKeyT _o)
-	{
-		_o.Type = Type;
-		_o.TextKey = TextKey;
-	}
-
-	public static Offset<ISceneUiSubtitleTextKey> Pack(FlatBufferBuilder builder, ISceneUiSubtitleTextKeyT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset textKeyOffset = ((_o.TextKey == null) ? default(StringOffset) : builder.CreateString(_o.TextKey));
-		return CreateISceneUiSubtitleTextKey(builder, _o.Type, textKeyOffset);
 	}
 }

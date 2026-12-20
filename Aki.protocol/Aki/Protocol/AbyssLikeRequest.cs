@@ -11,7 +11,7 @@ public sealed class AbyssLikeRequest : IMessage<AbyssLikeRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 14;
+	public const int PlayerIdFieldNumber = 10;
 
 	private int playerId_;
 
@@ -126,7 +126,7 @@ public sealed class AbyssLikeRequest : IMessage<AbyssLikeRequest>, IMessage, IEq
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AbyssLikeRequest : IMessage<AbyssLikeRequest>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

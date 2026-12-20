@@ -29,7 +29,7 @@ public class DangoAbyssActorManager : IStaticVariableResetter
 	{
 		if (!DangoSkeletalObserverHandleMap.TryGetValue(index, out SkeletalObserverHandle value))
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "初始化 DangoActorObserver", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "初始化 DangoActorObserver", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 			value = SkeletalObserverManager.NewSkeletalObserver(CreateUseWay);
 			DangoSkeletalObserverHandleMap.Add(index, value);
 		}
@@ -47,7 +47,7 @@ public class DangoAbyssActorManager : IStaticVariableResetter
 			buffer[0] = ("index", index);
 			buffer[1] = ("handleExist", value != null);
 			buffer[2] = ("modelExist", value?.Model != null);
-			instance.Error((ELogModule)199, (ELogAuthor)28, "RefreshDangoSkeletalObserverHandle使用错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)202, (ELogAuthor)28, "RefreshDangoSkeletalObserverHandle使用错误", (ReadOnlySpan<(string, object)>)buffer);
 			DangoSkeletalObserverHandleMap.TryGetValue(index, out value);
 		}
 		UiModelActorComponent actorComponent;
@@ -92,7 +92,7 @@ public class DangoAbyssActorManager : IStaticVariableResetter
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)28, "没有初始化index observer", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)28, "没有初始化index observer", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 		}
 		void loadFinishCallBack(UAnimationAsset asset)
 		{
@@ -127,7 +127,7 @@ public class DangoAbyssActorManager : IStaticVariableResetter
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)28, "没有初始化index observer", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)28, "没有初始化index observer", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 		}
 	}
 
@@ -144,7 +144,7 @@ public class DangoAbyssActorManager : IStaticVariableResetter
 	{
 		if (DangoSkeletalObserverHandleMap.TryGetValue(index, out SkeletalObserverHandle value))
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "销毁 DangoActorObserver", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "销毁 DangoActorObserver", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 			SkeletalObserverManager.DestroySkeletalObserver(value);
 			DangoSkeletalObserverHandleMap.Remove(index);
 		}

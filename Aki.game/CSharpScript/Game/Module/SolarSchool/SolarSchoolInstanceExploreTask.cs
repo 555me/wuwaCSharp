@@ -158,8 +158,8 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 		buffer[0] = ("instanceId", instanceId);
 		buffer[1] = ("instanceType", instance.InstanceType);
 		buffer[2] = ("endLocationId", EndLocationId);
-		instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本进入探索", (ReadOnlySpan<(string, object)>)buffer);
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本探索中（GM: 进地点#locId / 选选项#optionId）", default(ReadOnlySpan<(string, object)>));
+		instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本进入探索", (ReadOnlySpan<(string, object)>)buffer);
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本探索中（GM: 进地点#locId / 选选项#optionId）", default(ReadOnlySpan<(string, object)>));
 		List<SolarSchoolActionBase> list = new List<SolarSchoolActionBase>();
 		SolarSchoolActionBase solarSchoolActionBase = instance.CreateAction(EActivityActionType.SolarSchoolTimeSlotSwitch, new Dictionary<string, string> { 
 		{
@@ -210,15 +210,15 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			}
 			if (num > 0)
 			{
-				Log.Instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本没配地点，MapActionIdList 不会播，剧情要挪到 Enter/EndActionIdList", new ReadOnlySpan<(string, object)>(("instanceId", (object)instance.InstanceId)));
+				Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本没配地点，MapActionIdList 不会播，剧情要挪到 Enter/EndActionIdList", new ReadOnlySpan<(string, object)>(("instanceId", (object)instance.InstanceId)));
 			}
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本没配地点，开场剧情播完直接结束这一天", new ReadOnlySpan<(string, object)>(("instanceId", (object)instance.InstanceId)));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本没配地点，开场剧情播完直接结束这一天", new ReadOnlySpan<(string, object)>(("instanceId", (object)instance.InstanceId)));
 			BeginEnd();
 		}
 		else
 		{
 			Phase = ESolarSchoolInstancePhase.WaitGoOut;
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本入场流程结束，等待玩家【前往】", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本入场流程结束，等待玩家【前往】", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -233,7 +233,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			SolarSchoolActionBase solarSchoolActionBase = SolarSchoolGamePlayModel.Instance.CreateAction(num);
 			if (solarSchoolActionBase == null)
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本流程 action 造失败", new ReadOnlySpan<(string, object)>(("actionId", (object)num)));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本流程 action 造失败", new ReadOnlySpan<(string, object)>(("actionId", (object)num)));
 			}
 			else
 			{
@@ -247,15 +247,15 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsExecuting)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本未激活，无法【前往】", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本未激活，无法【前往】", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (Phase == ESolarSchoolInstancePhase.Enter)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本开场播放中，忽略【前往】", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本开场播放中，忽略【前往】", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 【前往】副本：打开地图界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 【前往】副本：打开地图界面", default(ReadOnlySpan<(string, object)>));
 		if (Phase != ESolarSchoolInstancePhase.WaitGoOut)
 		{
 			SolarSchoolGamePlayModel.Instance.OpenMapView();
@@ -291,7 +291,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("instanceId", instanceId);
 		buffer[1] = ("nodeId", nodeId);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本地图流程结束触发 QuestNode 剧情线", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本地图流程结束触发 QuestNode 剧情线", (ReadOnlySpan<(string, object)>)buffer);
 		RunThen(new List<SolarSchoolActionBase> { action }, () =>
 		{
 			SolarSchoolQuestNodeData? nodeData = SolarSchoolGamePlayModel.Instance.QuestData.GetNodeData(nodeId);
@@ -321,14 +321,14 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			buffer[1] = ("executing", IsExecuting);
 			buffer[2] = ("handlerBusy", HandlerHasWork);
 			buffer[3] = ("phase", Phase);
-			instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前不可进地点", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前不可进地点", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (EndLocationId != 0 && locationId == EndLocationId)
 		{
 			if (!IsAllLocationCompleted())
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 有地点未完成，结束地点不可点", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 有地点未完成，结束地点不可点", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
 			}
 			else
 			{
@@ -338,7 +338,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 		}
 		if (!IsLocationOpen(locationId))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 该地点当前显示/解锁条件不满足，不可进入", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 该地点当前显示/解锁条件不满足，不可进入", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
 			return;
 		}
 		SolarSchoolGamePlayModel instance2 = SolarSchoolGamePlayModel.Instance;
@@ -377,12 +377,12 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 		}
 		if (HasOptions(locationId))
 		{
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 地点剧情已播完，进入地点界面选选项", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 地点剧情已播完，进入地点界面选选项", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
 			UniTaskExtensions.Forget(instance2.OpenLocationViewAsync(locationId));
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 地点剧情已播完且无选项，点了没内容，检查该地点的显示条件是否漏配", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
+			Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 地点剧情已播完且无选项，点了没内容，检查该地点的显示条件是否漏配", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
 		}
 		return;
 		IL_01b0:
@@ -403,7 +403,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("locationId", locationId);
 			buffer[1] = ("optionId", optionId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本忙碌中或未激活，忽略选项 action", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本忙碌中或未激活，忽略选项 action", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (SolarSchoolGamePlayModel.Instance.TryGetOptionAction(locationId, optionId, out action) && action != null)
 		{
@@ -429,7 +429,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			SolarSchoolActionBase solarSchoolActionBase = SolarSchoolGamePlayModel.Instance.CreateAction(actionIds[i]);
 			if (solarSchoolActionBase == null)
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本地点 action 造失败", new ReadOnlySpan<(string, object)>(("actionId", (object)actionIds[i])));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本地点 action 造失败", new ReadOnlySpan<(string, object)>(("actionId", (object)actionIds[i])));
 			}
 			else
 			{
@@ -453,7 +453,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			int pendingOptionLocation = PendingOptionLocation;
 			PendingOptionLocation = 0;
 			PendingSettleLocation = 0;
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 选项执行完，停留地点", new ReadOnlySpan<(string, object)>(("locationId", (object)pendingOptionLocation)));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 选项执行完，停留地点", new ReadOnlySpan<(string, object)>(("locationId", (object)pendingOptionLocation)));
 			UniTaskExtensions.Forget(SolarSchoolGamePlayModel.Instance.OpenLocationViewAsync(pendingOptionLocation));
 			EvaluateProgress();
 		}
@@ -498,7 +498,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			buffer[0] = ("locationId", locationId);
 			buffer[1] = ("played", valueOrDefault3);
 			buffer[2] = ("total", valueOrDefault2);
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] AVG 段播完，返回地图等待续播", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] AVG 段播完，返回地图等待续播", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -506,7 +506,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("locationId", locationId);
 			buffer2[1] = ("total", valueOrDefault2);
-			instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 地点剧情全部播完", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 地点剧情全部播完", (ReadOnlySpan<(string, object)>)buffer2);
 			if (location.HasValue)
 			{
 				valueOrDefault = location.GetValueOrDefault();
@@ -517,7 +517,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			}
 			if (HasOptions(locationId))
 			{
-				Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 地点不分段：剧情连播完直接进选项界面", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
+				Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 地点不分段：剧情连播完直接进选项界面", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
 				UniTaskExtensions.Forget(SolarSchoolGamePlayModel.Instance.OpenLocationViewAsync(locationId));
 			}
 		}
@@ -533,7 +533,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			SolarSchoolGamePlayModel.Instance.RefreshMapView();
 			if (IsAllLocationCompleted() && EndLocationId == 0)
 			{
-				Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 无结束地点：地点全部完成，自动结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 无结束地点：地点全部完成，自动结束", default(ReadOnlySpan<(string, object)>));
 				BeginEnd();
 			}
 		}
@@ -545,7 +545,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 		confirmBoxDataNew.FunctionMap[2] = BeginEnd;
 		if (!ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本结束确认框弹出失败，检查 ConfirmBox 配表", new ReadOnlySpan<(string, object)>(("configId", (object)577)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本结束确认框弹出失败，检查 ConfirmBox 配表", new ReadOnlySpan<(string, object)>(("configId", (object)577)));
 		}
 	}
 
@@ -574,7 +574,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("instanceId", instance.InstanceId);
 			buffer[1] = ("endActionCount", list.Count);
-			instance3.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本结束流程开始", (ReadOnlySpan<(string, object)>)buffer);
+			instance3.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本结束流程开始", (ReadOnlySpan<(string, object)>)buffer);
 			RunThen(list, DrainInstanceEndNodes);
 		}
 	}
@@ -591,7 +591,7 @@ public class SolarSchoolInstanceExploreTask : SolarSchoolTaskBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("instanceId", instanceId);
 		buffer[1] = ("nodeId", nodeId);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本结束触发 QuestNode 剧情线", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本结束触发 QuestNode 剧情线", (ReadOnlySpan<(string, object)>)buffer);
 		RunThen(new List<SolarSchoolActionBase> { action }, DrainInstanceEndNodes);
 	}
 

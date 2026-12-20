@@ -13,13 +13,13 @@ public sealed class MotorOnlineRankRuleIdsNotify : IMessage<MotorOnlineRankRuleI
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 5;
+	public const int InstIdFieldNumber = 4;
 
 	private int instId_;
 
-	public const int MotorOnlinePlayerInfoListFieldNumber = 13;
+	public const int MotorOnlinePlayerInfoListFieldNumber = 12;
 
-	private static readonly FieldCodec<MotorOnlineParkPlayerRuleInfo> _repeated_motorOnlinePlayerInfoList_codec = FieldCodec.ForMessage<MotorOnlineParkPlayerRuleInfo>(106u, MotorOnlineParkPlayerRuleInfo.Parser);
+	private static readonly FieldCodec<MotorOnlineParkPlayerRuleInfo> _repeated_motorOnlinePlayerInfoList_codec = FieldCodec.ForMessage<MotorOnlineParkPlayerRuleInfo>(98u, MotorOnlineParkPlayerRuleInfo.Parser);
 
 	private readonly RepeatedField<MotorOnlineParkPlayerRuleInfo> motorOnlinePlayerInfoList_ = new RepeatedField<MotorOnlineParkPlayerRuleInfo>();
 
@@ -144,7 +144,7 @@ public sealed class MotorOnlineRankRuleIdsNotify : IMessage<MotorOnlineRankRuleI
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(InstId);
 		}
 		motorOnlinePlayerInfoList_.WriteTo(ref output, _repeated_motorOnlinePlayerInfoList_codec);
@@ -205,10 +205,10 @@ public sealed class MotorOnlineRankRuleIdsNotify : IMessage<MotorOnlineRankRuleI
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 32u:
 				InstId = input.ReadInt32();
 				break;
-			case 106u:
+			case 98u:
 				motorOnlinePlayerInfoList_.AddEntriesFrom(ref input, _repeated_motorOnlinePlayerInfoList_codec);
 				break;
 			}

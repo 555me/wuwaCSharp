@@ -11,11 +11,11 @@ public sealed class TimelineTraceControlResponse : IMessage<TimelineTraceControl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 11;
+	public const int CodeFieldNumber = 9;
 
 	private ErrorCode code_;
 
-	public const int ControlPointFieldNumber = 8;
+	public const int ControlPointFieldNumber = 6;
 
 	private int controlPoint_;
 
@@ -153,12 +153,12 @@ public sealed class TimelineTraceControlResponse : IMessage<TimelineTraceControl
 	{
 		if (ControlPoint != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ControlPoint);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TimelineTraceControlResponse : IMessage<TimelineTraceControl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 48u:
 				ControlPoint = input.ReadInt32();
 				break;
-			case 88u:
+			case 72u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

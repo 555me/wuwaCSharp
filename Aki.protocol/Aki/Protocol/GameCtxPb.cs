@@ -82,7 +82,9 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 		CasketTrigger = 3501,
 		FoundationOperateAction = 3502,
 		TargetGearActionByHitTypeAction = 3701,
-		LongPressInteractActionCtxPb = 3702
+		LongPressInteractActionCtxPb = 3702,
+		FollowShooterInteractPointAction = 4001,
+		ExploreSkillActionGroup = 4002
 	}
 
 	private UnknownFieldSet _unknownFields;
@@ -234,6 +236,10 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 	public const int TargetGearActionByHitTypeActionFieldNumber = 3701;
 
 	public const int LongPressInteractActionCtxPbFieldNumber = 3702;
+
+	public const int FollowShooterInteractPointActionFieldNumber = 4001;
+
+	public const int ExploreSkillActionGroupFieldNumber = 4002;
 
 	private object ctxInfo_;
 
@@ -1631,6 +1637,44 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public FollowShooterInteractPointActionCtxPb FollowShooterInteractPointAction
+	{
+		get
+		{
+			if (ctxInfoCase_ != CtxInfoOneofCase.FollowShooterInteractPointAction)
+			{
+				return null;
+			}
+			return (FollowShooterInteractPointActionCtxPb)ctxInfo_;
+		}
+		set
+		{
+			ctxInfo_ = value;
+			ctxInfoCase_ = ((value != null) ? CtxInfoOneofCase.FollowShooterInteractPointAction : CtxInfoOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ExploreSkillActionGroupCtxPb ExploreSkillActionGroup
+	{
+		get
+		{
+			if (ctxInfoCase_ != CtxInfoOneofCase.ExploreSkillActionGroup)
+			{
+				return null;
+			}
+			return (ExploreSkillActionGroupCtxPb)ctxInfo_;
+		}
+		set
+		{
+			ctxInfo_ = value;
+			ctxInfoCase_ = ((value != null) ? CtxInfoOneofCase.ExploreSkillActionGroup : CtxInfoOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public CtxInfoOneofCase CtxInfoCase => ctxInfoCase_;
 
 	public static GameCtxPb Create()
@@ -1867,6 +1911,12 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 			break;
 		case CtxInfoOneofCase.LongPressInteractActionCtxPb:
 			LongPressInteractActionCtxPb = other.LongPressInteractActionCtxPb.Clone();
+			break;
+		case CtxInfoOneofCase.FollowShooterInteractPointAction:
+			FollowShooterInteractPointAction = other.FollowShooterInteractPointAction.Clone();
+			break;
+		case CtxInfoOneofCase.ExploreSkillActionGroup:
+			ExploreSkillActionGroup = other.ExploreSkillActionGroup.Clone();
 			break;
 		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
@@ -2198,6 +2248,14 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 		{
 			return false;
 		}
+		if (!object.Equals(FollowShooterInteractPointAction, other.FollowShooterInteractPointAction))
+		{
+			return false;
+		}
+		if (!object.Equals(ExploreSkillActionGroup, other.ExploreSkillActionGroup))
+		{
+			return false;
+		}
 		if (CtxInfoCase != other.CtxInfoCase)
 		{
 			return false;
@@ -2501,6 +2559,14 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 		if (ctxInfoCase_ == CtxInfoOneofCase.LongPressInteractActionCtxPb)
 		{
 			num ^= LongPressInteractActionCtxPb.GetHashCode();
+		}
+		if (ctxInfoCase_ == CtxInfoOneofCase.FollowShooterInteractPointAction)
+		{
+			num ^= FollowShooterInteractPointAction.GetHashCode();
+		}
+		if (ctxInfoCase_ == CtxInfoOneofCase.ExploreSkillActionGroup)
+		{
+			num ^= ExploreSkillActionGroup.GetHashCode();
 		}
 		num ^= (int)ctxInfoCase_;
 		if (_unknownFields != null)
@@ -2893,6 +2959,16 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 			output.WriteRawTag((byte)178, (byte)231, (byte)1);
 			output.WriteMessage((IMessage)(object)LongPressInteractActionCtxPb);
 		}
+		if (ctxInfoCase_ == CtxInfoOneofCase.FollowShooterInteractPointAction)
+		{
+			output.WriteRawTag((byte)138, (byte)250, (byte)1);
+			output.WriteMessage((IMessage)(object)FollowShooterInteractPointAction);
+		}
+		if (ctxInfoCase_ == CtxInfoOneofCase.ExploreSkillActionGroup)
+		{
+			output.WriteRawTag((byte)146, (byte)250, (byte)1);
+			output.WriteMessage((IMessage)(object)ExploreSkillActionGroup);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -3195,6 +3271,14 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 		if (ctxInfoCase_ == CtxInfoOneofCase.LongPressInteractActionCtxPb)
 		{
 			num += 3 + CodedOutputStream.ComputeMessageSize((IMessage)(object)LongPressInteractActionCtxPb);
+		}
+		if (ctxInfoCase_ == CtxInfoOneofCase.FollowShooterInteractPointAction)
+		{
+			num += 3 + CodedOutputStream.ComputeMessageSize((IMessage)(object)FollowShooterInteractPointAction);
+		}
+		if (ctxInfoCase_ == CtxInfoOneofCase.ExploreSkillActionGroup)
+		{
+			num += 3 + CodedOutputStream.ComputeMessageSize((IMessage)(object)ExploreSkillActionGroup);
 		}
 		if (_unknownFields != null)
 		{
@@ -3720,6 +3804,20 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 				LongPressInteractActionCtxPb = new LongPressInteractActionCtxPb();
 			}
 			LongPressInteractActionCtxPb.MergeFrom(other.LongPressInteractActionCtxPb);
+			break;
+		case CtxInfoOneofCase.FollowShooterInteractPointAction:
+			if (FollowShooterInteractPointAction == null)
+			{
+				FollowShooterInteractPointAction = new FollowShooterInteractPointActionCtxPb();
+			}
+			FollowShooterInteractPointAction.MergeFrom(other.FollowShooterInteractPointAction);
+			break;
+		case CtxInfoOneofCase.ExploreSkillActionGroup:
+			if (ExploreSkillActionGroup == null)
+			{
+				ExploreSkillActionGroup = new ExploreSkillActionGroupCtxPb();
+			}
+			ExploreSkillActionGroup.MergeFrom(other.ExploreSkillActionGroup);
 			break;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -4537,6 +4635,28 @@ public sealed class GameCtxPb : IMessage<GameCtxPb>, IMessage, IEquatable<GameCt
 				}
 				input.ReadMessage((IMessage)(object)longPressInteractActionCtxPb);
 				LongPressInteractActionCtxPb = longPressInteractActionCtxPb;
+				break;
+			}
+			case 32010u:
+			{
+				FollowShooterInteractPointActionCtxPb followShooterInteractPointActionCtxPb = new FollowShooterInteractPointActionCtxPb();
+				if (ctxInfoCase_ == CtxInfoOneofCase.FollowShooterInteractPointAction)
+				{
+					followShooterInteractPointActionCtxPb.MergeFrom(FollowShooterInteractPointAction);
+				}
+				input.ReadMessage((IMessage)(object)followShooterInteractPointActionCtxPb);
+				FollowShooterInteractPointAction = followShooterInteractPointActionCtxPb;
+				break;
+			}
+			case 32018u:
+			{
+				ExploreSkillActionGroupCtxPb exploreSkillActionGroupCtxPb = new ExploreSkillActionGroupCtxPb();
+				if (ctxInfoCase_ == CtxInfoOneofCase.ExploreSkillActionGroup)
+				{
+					exploreSkillActionGroupCtxPb.MergeFrom(ExploreSkillActionGroup);
+				}
+				input.ReadMessage((IMessage)(object)exploreSkillActionGroupCtxPb);
+				ExploreSkillActionGroup = exploreSkillActionGroupCtxPb;
 				break;
 			}
 			}

@@ -134,6 +134,16 @@ public class ULGUIBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnreal
 		__SetAllTextFont_Internal(WorldContext?.NativePtr ?? IntPtr.Zero, FontData?.NativePtr ?? IntPtr.Zero);
 	}
 
+	public static void RetainPrefabDiscreteSpriteAtlasesExtraRef(UPrefabAsset? PrefabAsset, ref TArray<FSoftObjectPath>? InAtlasSprites, ref TArray<FSoftObjectPath>? NotInAtlasSprites)
+	{
+		__RetainPrefabDiscreteSpriteAtlasesExtraRef_Internal(PrefabAsset?.NativePtr ?? IntPtr.Zero, (InAtlasSprites ?? new TArray<FSoftObjectPath>()).NativePtr, (NotInAtlasSprites ?? new TArray<FSoftObjectPath>()).NativePtr);
+	}
+
+	public static bool RetainDiscreteSpriteAtlasesExtraRef(in FSoftObjectPath? AtlasPath, ULGUISpriteData_BaseObject? Sprite)
+	{
+		return __RetainDiscreteSpriteAtlasesExtraRef_Internal((AtlasPath ?? new FSoftObjectPath()).NativePtr, Sprite?.NativePtr ?? IntPtr.Zero);
+	}
+
 	public static void ResetGlobalBlurUIItem(UWorld? World)
 	{
 		__ResetGlobalBlurUIItem_Internal(World?.NativePtr ?? IntPtr.Zero);
@@ -142,6 +152,16 @@ public class ULGUIBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnreal
 	public static void RemoveInstanceComponent(AActor? Actor, UActorComponent? Component)
 	{
 		__RemoveInstanceComponent_Internal(Actor?.NativePtr ?? IntPtr.Zero, Component?.NativePtr ?? IntPtr.Zero);
+	}
+
+	public static void ReleaseDiscreteSpriteAtlasesExtraRef(in FSoftObjectPath? SpriteAtlas)
+	{
+		__ReleaseDiscreteSpriteAtlasesExtraRef_Internal((SpriteAtlas ?? new FSoftObjectPath()).NativePtr);
+	}
+
+	public static void ReleaseBatchDiscreteSpriteAtlasesExtraRef(in TArray<FSoftObjectPath>? InAtlasSprites)
+	{
+		__ReleaseBatchDiscreteSpriteAtlasesExtraRef_Internal((InAtlasSprites ?? new TArray<FSoftObjectPath>()).NativePtr);
 	}
 
 	public unsafe static void PrintUIItemLog(string Content, UUIItem? UIItem, int LogDepth = 5)
@@ -236,6 +256,82 @@ public class ULGUIBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnreal
 		return result;
 	}
 
+	public unsafe static void GetSpriteUV(in FLGUISpriteInfo? SpriteInfo, ref float UV0X, ref float UV0Y, ref float UV3X, ref float UV3Y)
+	{
+		fixed (float* ptr = &UV0X)
+		{
+			void* ptr2 = ptr;
+			fixed (float* ptr3 = &UV0Y)
+			{
+				void* ptr4 = ptr3;
+				fixed (float* ptr5 = &UV3X)
+				{
+					void* ptr6 = ptr5;
+					fixed (float* ptr7 = &UV3Y)
+					{
+						void* ptr8 = ptr7;
+						__GetSpriteUV_Internal((SpriteInfo ?? new FLGUISpriteInfo()).NativePtr, ref UV0X, ref UV0Y, ref UV3X, ref UV3Y);
+					}
+				}
+			}
+		}
+	}
+
+	public unsafe static void GetSpriteSize(in FLGUISpriteInfo? SpriteInfo, ref int width, ref int height)
+	{
+		fixed (int* ptr = &width)
+		{
+			void* ptr2 = ptr;
+			fixed (int* ptr3 = &height)
+			{
+				void* ptr4 = ptr3;
+				__GetSpriteSize_Internal((SpriteInfo ?? new FLGUISpriteInfo()).NativePtr, ref width, ref height);
+			}
+		}
+	}
+
+	public unsafe static void GetSpriteBorderUV(in FLGUISpriteInfo? SpriteInfo, ref float borderUV0X, ref float borderUV0Y, ref float borderUV3X, ref float borderUV3Y)
+	{
+		fixed (float* ptr = &borderUV0X)
+		{
+			void* ptr2 = ptr;
+			fixed (float* ptr3 = &borderUV0Y)
+			{
+				void* ptr4 = ptr3;
+				fixed (float* ptr5 = &borderUV3X)
+				{
+					void* ptr6 = ptr5;
+					fixed (float* ptr7 = &borderUV3Y)
+					{
+						void* ptr8 = ptr7;
+						__GetSpriteBorderUV_Internal((SpriteInfo ?? new FLGUISpriteInfo()).NativePtr, ref borderUV0X, ref borderUV0Y, ref borderUV3X, ref borderUV3Y);
+					}
+				}
+			}
+		}
+	}
+
+	public unsafe static void GetSpriteBorderSize(in FLGUISpriteInfo? SpriteInfo, ref int borderLeft, ref int borderRight, ref int borderTop, ref int borderBottom)
+	{
+		fixed (int* ptr = &borderLeft)
+		{
+			void* ptr2 = ptr;
+			fixed (int* ptr3 = &borderRight)
+			{
+				void* ptr4 = ptr3;
+				fixed (int* ptr5 = &borderTop)
+				{
+					void* ptr6 = ptr5;
+					fixed (int* ptr7 = &borderBottom)
+					{
+						void* ptr8 = ptr7;
+						__GetSpriteBorderSize_Internal((SpriteInfo ?? new FLGUISpriteInfo()).NativePtr, ref borderLeft, ref borderRight, ref borderTop, ref borderBottom);
+					}
+				}
+			}
+		}
+	}
+
 	public static TArray<UUIItem> GetSortedItemsWithFlattenHierarchyIndex(in TArray<UUIItem>? Items, bool bUpSorted)
 	{
 		return new TArray<UUIItem>(__GetSortedItemsWithFlattenHierarchyIndex_Internal((Items ?? new TArray<UUIItem>()).NativePtr, bUpSorted), null);
@@ -254,6 +350,16 @@ public class ULGUIBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnreal
 	public static UUIItem? GetPrefabRoot(UUIItem? InUiItem)
 	{
 		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UUIItem>(__GetPrefabRoot_Internal(InUiItem?.NativePtr ?? IntPtr.Zero));
+	}
+
+	public static TMap<FSoftObjectPath, ULGUISpriteData_BaseObject> GetPrefabRefDiscreteSpriteAtlases(UPrefabAsset? PrefabAsset)
+	{
+		return new TMap<FSoftObjectPath, ULGUISpriteData_BaseObject>(__GetPrefabRefDiscreteSpriteAtlases_Internal(PrefabAsset?.NativePtr ?? IntPtr.Zero), null);
+	}
+
+	public static FSoftObjectPath GetNotInDynamicAtlasDiscreteAtlas(ULGUISpriteData_BaseObject? SpriteData)
+	{
+		return new FSoftObjectPath(__GetNotInDynamicAtlasDiscreteAtlas_Internal(SpriteData?.NativePtr ?? IntPtr.Zero), null);
 	}
 
 	public unsafe static bool GetFullPathOfActor(UObject? WorldContextObject, AActor? Actor, ref string PathString)
@@ -482,10 +588,22 @@ public class ULGUIBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnreal
 	private static extern void __SetAllTextFont_Internal(nint WorldContext, nint FontData);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __RetainPrefabDiscreteSpriteAtlasesExtraRef_Internal(nint PrefabAsset, nint InAtlasSprites, nint NotInAtlasSprites);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __RetainDiscreteSpriteAtlasesExtraRef_Internal(nint AtlasPath, nint Sprite);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __ResetGlobalBlurUIItem_Internal(nint World);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __RemoveInstanceComponent_Internal(nint Actor, nint Component);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ReleaseDiscreteSpriteAtlasesExtraRef_Internal(nint SpriteAtlas);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ReleaseBatchDiscreteSpriteAtlasesExtraRef_Internal(nint InAtlasSprites);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __PrintUIItemLog_Internal(in FString Content, nint UIItem, int LogDepth);
@@ -533,6 +651,18 @@ public class ULGUIBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnreal
 	private static extern long __GetStringHashValue_Internal(in FString Str);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GetSpriteUV_Internal(nint SpriteInfo, ref float UV0X, ref float UV0Y, ref float UV3X, ref float UV3Y);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GetSpriteSize_Internal(nint SpriteInfo, ref int width, ref int height);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GetSpriteBorderUV_Internal(nint SpriteInfo, ref float borderUV0X, ref float borderUV0Y, ref float borderUV3X, ref float borderUV3Y);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GetSpriteBorderSize_Internal(nint SpriteInfo, ref int borderLeft, ref int borderRight, ref int borderTop, ref int borderBottom);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetSortedItemsWithFlattenHierarchyIndex_Internal(nint Items, bool bUpSorted);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -543,6 +673,12 @@ public class ULGUIBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnreal
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetPrefabRoot_Internal(nint InUiItem);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetPrefabRefDiscreteSpriteAtlases_Internal(nint PrefabAsset);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetNotInDynamicAtlasDiscreteAtlas_Internal(nint SpriteData);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __GetFullPathOfActor_Internal(nint WorldContextObject, nint Actor, ref FString PathString);

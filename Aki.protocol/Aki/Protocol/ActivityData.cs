@@ -117,8 +117,13 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 		QingXiaoActivityInfo = 118,
 		MatchThreeActivityInfo = 120,
 		GiantActivityInfo = 121,
-		SolarSchoolActivityPb = 122,
-		RoleTowerActivityData = 123
+		DiceGameActivityData = 122,
+		SolarSchoolActivityPb = 123,
+		RoleTowerActivityData = 125,
+		ArchipelagoActivityInfo = 126,
+		MechaSyncActivityInfo = 127,
+		GeographActivityInfo = 128,
+		MainlineRewardActivityInfo = 132
 	}
 
 	private static readonly MessageParser<ActivityData> _parser = new MessageParser<ActivityData>((Func<ActivityData>)(() => new ActivityData()));
@@ -401,9 +406,19 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 
 	public const int GiantActivityInfoFieldNumber = 121;
 
-	public const int SolarSchoolActivityPbFieldNumber = 122;
+	public const int DiceGameActivityDataFieldNumber = 122;
 
-	public const int RoleTowerActivityDataFieldNumber = 123;
+	public const int SolarSchoolActivityPbFieldNumber = 123;
+
+	public const int RoleTowerActivityDataFieldNumber = 125;
+
+	public const int ArchipelagoActivityInfoFieldNumber = 126;
+
+	public const int MechaSyncActivityInfoFieldNumber = 127;
+
+	public const int GeographActivityInfoFieldNumber = 128;
+
+	public const int MainlineRewardActivityInfoFieldNumber = 132;
 
 	private object data_;
 
@@ -2603,6 +2618,25 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public DiceGameActivityData DiceGameActivityData
+	{
+		get
+		{
+			if (dataCase_ != DataOneofCase.DiceGameActivityData)
+			{
+				return null;
+			}
+			return (DiceGameActivityData)data_;
+		}
+		set
+		{
+			data_ = value;
+			dataCase_ = ((value != null) ? DataOneofCase.DiceGameActivityData : DataOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public SolarSchoolActivityPb SolarSchoolActivityPb
 	{
 		get
@@ -2636,6 +2670,82 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 		{
 			data_ = value;
 			dataCase_ = ((value != null) ? DataOneofCase.RoleTowerActivityData : DataOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ArchipelagoActivityInfo ArchipelagoActivityInfo
+	{
+		get
+		{
+			if (dataCase_ != DataOneofCase.ArchipelagoActivityInfo)
+			{
+				return null;
+			}
+			return (ArchipelagoActivityInfo)data_;
+		}
+		set
+		{
+			data_ = value;
+			dataCase_ = ((value != null) ? DataOneofCase.ArchipelagoActivityInfo : DataOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public MechaSyncActivityInfo MechaSyncActivityInfo
+	{
+		get
+		{
+			if (dataCase_ != DataOneofCase.MechaSyncActivityInfo)
+			{
+				return null;
+			}
+			return (MechaSyncActivityInfo)data_;
+		}
+		set
+		{
+			data_ = value;
+			dataCase_ = ((value != null) ? DataOneofCase.MechaSyncActivityInfo : DataOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public GeographActivityInfo GeographActivityInfo
+	{
+		get
+		{
+			if (dataCase_ != DataOneofCase.GeographActivityInfo)
+			{
+				return null;
+			}
+			return (GeographActivityInfo)data_;
+		}
+		set
+		{
+			data_ = value;
+			dataCase_ = ((value != null) ? DataOneofCase.GeographActivityInfo : DataOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public MainlineRewardActivityInfo MainlineRewardActivityInfo
+	{
+		get
+		{
+			if (dataCase_ != DataOneofCase.MainlineRewardActivityInfo)
+			{
+				return null;
+			}
+			return (MainlineRewardActivityInfo)data_;
+		}
+		set
+		{
+			data_ = value;
+			dataCase_ = ((value != null) ? DataOneofCase.MainlineRewardActivityInfo : DataOneofCase.None);
 		}
 	}
 
@@ -2989,11 +3099,26 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 		case DataOneofCase.GiantActivityInfo:
 			GiantActivityInfo = other.GiantActivityInfo.Clone();
 			break;
+		case DataOneofCase.DiceGameActivityData:
+			DiceGameActivityData = other.DiceGameActivityData.Clone();
+			break;
 		case DataOneofCase.SolarSchoolActivityPb:
 			SolarSchoolActivityPb = other.SolarSchoolActivityPb.Clone();
 			break;
 		case DataOneofCase.RoleTowerActivityData:
 			RoleTowerActivityData = other.RoleTowerActivityData.Clone();
+			break;
+		case DataOneofCase.ArchipelagoActivityInfo:
+			ArchipelagoActivityInfo = other.ArchipelagoActivityInfo.Clone();
+			break;
+		case DataOneofCase.MechaSyncActivityInfo:
+			MechaSyncActivityInfo = other.MechaSyncActivityInfo.Clone();
+			break;
+		case DataOneofCase.GeographActivityInfo:
+			GeographActivityInfo = other.GeographActivityInfo.Clone();
+			break;
+		case DataOneofCase.MainlineRewardActivityInfo:
+			MainlineRewardActivityInfo = other.MainlineRewardActivityInfo.Clone();
 			break;
 		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
@@ -3513,11 +3638,31 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 		{
 			return false;
 		}
+		if (!object.Equals(DiceGameActivityData, other.DiceGameActivityData))
+		{
+			return false;
+		}
 		if (!object.Equals(SolarSchoolActivityPb, other.SolarSchoolActivityPb))
 		{
 			return false;
 		}
 		if (!object.Equals(RoleTowerActivityData, other.RoleTowerActivityData))
+		{
+			return false;
+		}
+		if (!object.Equals(ArchipelagoActivityInfo, other.ArchipelagoActivityInfo))
+		{
+			return false;
+		}
+		if (!object.Equals(MechaSyncActivityInfo, other.MechaSyncActivityInfo))
+		{
+			return false;
+		}
+		if (!object.Equals(GeographActivityInfo, other.GeographActivityInfo))
+		{
+			return false;
+		}
+		if (!object.Equals(MainlineRewardActivityInfo, other.MainlineRewardActivityInfo))
 		{
 			return false;
 		}
@@ -4007,6 +4152,10 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 		{
 			num ^= GiantActivityInfo.GetHashCode();
 		}
+		if (dataCase_ == DataOneofCase.DiceGameActivityData)
+		{
+			num ^= DiceGameActivityData.GetHashCode();
+		}
 		if (dataCase_ == DataOneofCase.SolarSchoolActivityPb)
 		{
 			num ^= SolarSchoolActivityPb.GetHashCode();
@@ -4014,6 +4163,22 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 		if (dataCase_ == DataOneofCase.RoleTowerActivityData)
 		{
 			num ^= RoleTowerActivityData.GetHashCode();
+		}
+		if (dataCase_ == DataOneofCase.ArchipelagoActivityInfo)
+		{
+			num ^= ArchipelagoActivityInfo.GetHashCode();
+		}
+		if (dataCase_ == DataOneofCase.MechaSyncActivityInfo)
+		{
+			num ^= MechaSyncActivityInfo.GetHashCode();
+		}
+		if (dataCase_ == DataOneofCase.GeographActivityInfo)
+		{
+			num ^= GeographActivityInfo.GetHashCode();
+		}
+		if (dataCase_ == DataOneofCase.MainlineRewardActivityInfo)
+		{
+			num ^= MainlineRewardActivityInfo.GetHashCode();
 		}
 		num ^= (int)dataCase_;
 		if (_unknownFields != null)
@@ -4633,15 +4798,40 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 			output.WriteRawTag((byte)202, (byte)7);
 			output.WriteMessage((IMessage)(object)GiantActivityInfo);
 		}
-		if (dataCase_ == DataOneofCase.SolarSchoolActivityPb)
+		if (dataCase_ == DataOneofCase.DiceGameActivityData)
 		{
 			output.WriteRawTag((byte)210, (byte)7);
+			output.WriteMessage((IMessage)(object)DiceGameActivityData);
+		}
+		if (dataCase_ == DataOneofCase.SolarSchoolActivityPb)
+		{
+			output.WriteRawTag((byte)218, (byte)7);
 			output.WriteMessage((IMessage)(object)SolarSchoolActivityPb);
 		}
 		if (dataCase_ == DataOneofCase.RoleTowerActivityData)
 		{
-			output.WriteRawTag((byte)218, (byte)7);
+			output.WriteRawTag((byte)234, (byte)7);
 			output.WriteMessage((IMessage)(object)RoleTowerActivityData);
+		}
+		if (dataCase_ == DataOneofCase.ArchipelagoActivityInfo)
+		{
+			output.WriteRawTag((byte)242, (byte)7);
+			output.WriteMessage((IMessage)(object)ArchipelagoActivityInfo);
+		}
+		if (dataCase_ == DataOneofCase.MechaSyncActivityInfo)
+		{
+			output.WriteRawTag((byte)250, (byte)7);
+			output.WriteMessage((IMessage)(object)MechaSyncActivityInfo);
+		}
+		if (dataCase_ == DataOneofCase.GeographActivityInfo)
+		{
+			output.WriteRawTag((byte)130, (byte)8);
+			output.WriteMessage((IMessage)(object)GeographActivityInfo);
+		}
+		if (dataCase_ == DataOneofCase.MainlineRewardActivityInfo)
+		{
+			output.WriteRawTag((byte)162, (byte)8);
+			output.WriteMessage((IMessage)(object)MainlineRewardActivityInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -5128,6 +5318,10 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)GiantActivityInfo);
 		}
+		if (dataCase_ == DataOneofCase.DiceGameActivityData)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)DiceGameActivityData);
+		}
 		if (dataCase_ == DataOneofCase.SolarSchoolActivityPb)
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)SolarSchoolActivityPb);
@@ -5135,6 +5329,22 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 		if (dataCase_ == DataOneofCase.RoleTowerActivityData)
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)RoleTowerActivityData);
+		}
+		if (dataCase_ == DataOneofCase.ArchipelagoActivityInfo)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)ArchipelagoActivityInfo);
+		}
+		if (dataCase_ == DataOneofCase.MechaSyncActivityInfo)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)MechaSyncActivityInfo);
+		}
+		if (dataCase_ == DataOneofCase.GeographActivityInfo)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)GeographActivityInfo);
+		}
+		if (dataCase_ == DataOneofCase.MainlineRewardActivityInfo)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)MainlineRewardActivityInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -5939,6 +6149,13 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 			}
 			GiantActivityInfo.MergeFrom(other.GiantActivityInfo);
 			break;
+		case DataOneofCase.DiceGameActivityData:
+			if (DiceGameActivityData == null)
+			{
+				DiceGameActivityData = new DiceGameActivityData();
+			}
+			DiceGameActivityData.MergeFrom(other.DiceGameActivityData);
+			break;
 		case DataOneofCase.SolarSchoolActivityPb:
 			if (SolarSchoolActivityPb == null)
 			{
@@ -5952,6 +6169,34 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 				RoleTowerActivityData = new RoleTowerActivityData();
 			}
 			RoleTowerActivityData.MergeFrom(other.RoleTowerActivityData);
+			break;
+		case DataOneofCase.ArchipelagoActivityInfo:
+			if (ArchipelagoActivityInfo == null)
+			{
+				ArchipelagoActivityInfo = new ArchipelagoActivityInfo();
+			}
+			ArchipelagoActivityInfo.MergeFrom(other.ArchipelagoActivityInfo);
+			break;
+		case DataOneofCase.MechaSyncActivityInfo:
+			if (MechaSyncActivityInfo == null)
+			{
+				MechaSyncActivityInfo = new MechaSyncActivityInfo();
+			}
+			MechaSyncActivityInfo.MergeFrom(other.MechaSyncActivityInfo);
+			break;
+		case DataOneofCase.GeographActivityInfo:
+			if (GeographActivityInfo == null)
+			{
+				GeographActivityInfo = new GeographActivityInfo();
+			}
+			GeographActivityInfo.MergeFrom(other.GeographActivityInfo);
+			break;
+		case DataOneofCase.MainlineRewardActivityInfo:
+			if (MainlineRewardActivityInfo == null)
+			{
+				MainlineRewardActivityInfo = new MainlineRewardActivityInfo();
+			}
+			MainlineRewardActivityInfo.MergeFrom(other.MainlineRewardActivityInfo);
 			break;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -7172,6 +7417,17 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 			}
 			case 978u:
 			{
+				DiceGameActivityData diceGameActivityData = new DiceGameActivityData();
+				if (dataCase_ == DataOneofCase.DiceGameActivityData)
+				{
+					diceGameActivityData.MergeFrom(DiceGameActivityData);
+				}
+				input.ReadMessage((IMessage)(object)diceGameActivityData);
+				DiceGameActivityData = diceGameActivityData;
+				break;
+			}
+			case 986u:
+			{
 				SolarSchoolActivityPb solarSchoolActivityPb = new SolarSchoolActivityPb();
 				if (dataCase_ == DataOneofCase.SolarSchoolActivityPb)
 				{
@@ -7181,7 +7437,7 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 				SolarSchoolActivityPb = solarSchoolActivityPb;
 				break;
 			}
-			case 986u:
+			case 1002u:
 			{
 				RoleTowerActivityData roleTowerActivityData = new RoleTowerActivityData();
 				if (dataCase_ == DataOneofCase.RoleTowerActivityData)
@@ -7190,6 +7446,50 @@ public sealed class ActivityData : IMessage<ActivityData>, IMessage, IEquatable<
 				}
 				input.ReadMessage((IMessage)(object)roleTowerActivityData);
 				RoleTowerActivityData = roleTowerActivityData;
+				break;
+			}
+			case 1010u:
+			{
+				ArchipelagoActivityInfo archipelagoActivityInfo = new ArchipelagoActivityInfo();
+				if (dataCase_ == DataOneofCase.ArchipelagoActivityInfo)
+				{
+					archipelagoActivityInfo.MergeFrom(ArchipelagoActivityInfo);
+				}
+				input.ReadMessage((IMessage)(object)archipelagoActivityInfo);
+				ArchipelagoActivityInfo = archipelagoActivityInfo;
+				break;
+			}
+			case 1018u:
+			{
+				MechaSyncActivityInfo mechaSyncActivityInfo = new MechaSyncActivityInfo();
+				if (dataCase_ == DataOneofCase.MechaSyncActivityInfo)
+				{
+					mechaSyncActivityInfo.MergeFrom(MechaSyncActivityInfo);
+				}
+				input.ReadMessage((IMessage)(object)mechaSyncActivityInfo);
+				MechaSyncActivityInfo = mechaSyncActivityInfo;
+				break;
+			}
+			case 1026u:
+			{
+				GeographActivityInfo geographActivityInfo = new GeographActivityInfo();
+				if (dataCase_ == DataOneofCase.GeographActivityInfo)
+				{
+					geographActivityInfo.MergeFrom(GeographActivityInfo);
+				}
+				input.ReadMessage((IMessage)(object)geographActivityInfo);
+				GeographActivityInfo = geographActivityInfo;
+				break;
+			}
+			case 1058u:
+			{
+				MainlineRewardActivityInfo mainlineRewardActivityInfo = new MainlineRewardActivityInfo();
+				if (dataCase_ == DataOneofCase.MainlineRewardActivityInfo)
+				{
+					mainlineRewardActivityInfo.MergeFrom(MainlineRewardActivityInfo);
+				}
+				input.ReadMessage((IMessage)(object)mainlineRewardActivityInfo);
+				MainlineRewardActivityInfo = mainlineRewardActivityInfo;
 				break;
 			}
 			}

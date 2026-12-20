@@ -21,11 +21,6 @@ public struct IClientChangeTeamPosition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientChangeTeamPosition GetRootAsIClientChangeTeamPosition(ByteBuffer _bb)
 	{
 		return GetRootAsIClientChangeTeamPosition(_bb, default);
@@ -47,53 +42,5 @@ public struct IClientChangeTeamPosition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IClientChangeTeamPosition> CreateIClientChangeTeamPosition(FlatBufferBuilder builder, int PositionId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddPositionId(builder, PositionId);
-		return EndIClientChangeTeamPosition(builder);
-	}
-
-	public static void StartIClientChangeTeamPosition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddPositionId(FlatBufferBuilder builder, int positionId)
-	{
-		builder.AddInt(0, positionId, 0);
-	}
-
-	public static Offset<IClientChangeTeamPosition> EndIClientChangeTeamPosition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientChangeTeamPosition>(builder.EndTable());
-	}
-
-	public IClientChangeTeamPositionT UnPack()
-	{
-		IClientChangeTeamPositionT clientChangeTeamPositionT = new IClientChangeTeamPositionT();
-		UnPackTo(clientChangeTeamPositionT);
-		return clientChangeTeamPositionT;
-	}
-
-	public void UnPackTo(IClientChangeTeamPositionT _o)
-	{
-		_o.PositionId = PositionId;
-	}
-
-	public static Offset<IClientChangeTeamPosition> Pack(FlatBufferBuilder builder, IClientChangeTeamPositionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIClientChangeTeamPosition(builder, _o.PositionId);
 	}
 }

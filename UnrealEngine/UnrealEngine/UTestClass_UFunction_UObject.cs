@@ -9,7 +9,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/SharpherealTest.TestClass_UFunction_UObject")]
-[UnrealStructLayout(992, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 992)]
+[UnrealStructLayout(1000, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1000)]
 public class UTestClass_UFunction_UObject : UObject, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 64)]
@@ -358,6 +358,13 @@ public class UTestClass_UFunction_UObject : UObject, IUnrealUObject, IUnrealObje
 		public nint InObject;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 8)]
+	protected ref struct __GetWeakObject_FunctionParams
+	{
+		[FieldOffset(0)]
+		public TWeakObjectPtr<USharpherealTestSimpleClass> __Result;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 80)]
 	protected ref struct __GetSoftObjectSet_FunctionParams
 	{
@@ -524,6 +531,8 @@ public class UTestClass_UFunction_UObject : UObject, IUnrealUObject, IUnrealObje
 
 	private TMap<USharpherealTestSimpleClass, int>? _SimpleObjectMap;
 
+	internal static int __PropertyOffset_WeakObject;
+
 	internal static int __PropertyOffset_SoftObject;
 
 	internal static int __PropertyOffset_SoftObjectArray;
@@ -651,6 +660,8 @@ public class UTestClass_UFunction_UObject : UObject, IUnrealUObject, IUnrealObje
 	private static nint __InObjectArray_NativeFunctionPtr;
 
 	private static nint __InObject_NativeFunctionPtr;
+
+	private static nint __GetWeakObject_NativeFunctionPtr;
 
 	private static nint __GetSoftObjectSet_NativeFunctionPtr;
 
@@ -903,6 +914,18 @@ public class UTestClass_UFunction_UObject : UObject, IUnrealUObject, IUnrealObje
 		set
 		{
 			SimpleObjectMap.CopyAssign(value);
+		}
+	}
+
+	public unsafe TWeakObjectPtr<USharpherealTestSimpleClass> WeakObject
+	{
+		get
+		{
+			return *(TWeakObjectPtr<USharpherealTestSimpleClass>*)(NativePtr + __PropertyOffset_WeakObject);
+		}
+		set
+		{
+			*(TWeakObjectPtr<USharpherealTestSimpleClass>*)(NativePtr + __PropertyOffset_WeakObject) = value;
 		}
 	}
 
@@ -1662,6 +1685,15 @@ public class UTestClass_UFunction_UObject : UObject, IUnrealUObject, IUnrealObje
 		UnrealReflectionUtils.InitializeStruct(__InObject_NativeFunctionPtr, ptr);
 		ptr->InObject = InObject?.NativePtr ?? IntPtr.Zero;
 		UnrealReflectionUtils.CallUFunction(NativePtr, __InObject_NativeFunctionPtr, ptr);
+	}
+
+	[SkipLocalsInit]
+	public unsafe TWeakObjectPtr<USharpherealTestSimpleClass> GetWeakObject()
+	{
+		__GetWeakObject_FunctionParams* ptr = (__GetWeakObject_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(__GetWeakObject_NativeFunctionPtr, ptr);
+		UnrealReflectionUtils.CallUFunction(NativePtr, __GetWeakObject_NativeFunctionPtr, ptr);
+		return ptr->__Result;
 	}
 
 	[SkipLocalsInit]

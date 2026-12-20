@@ -11,7 +11,7 @@ public sealed class VisionTriggerPush : IMessage<VisionTriggerPush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NumberIdFieldNumber = 10;
+	public const int NumberIdFieldNumber = 2;
 
 	private int numberId_;
 
@@ -126,7 +126,7 @@ public sealed class VisionTriggerPush : IMessage<VisionTriggerPush>, IMessage, I
 	{
 		if (NumberId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(NumberId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class VisionTriggerPush : IMessage<VisionTriggerPush>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

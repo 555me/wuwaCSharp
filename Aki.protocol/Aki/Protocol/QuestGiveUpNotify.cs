@@ -17,13 +17,13 @@ public sealed class QuestGiveUpNotify : IMessage<QuestGiveUpNotify>, IMessage, I
 
 	private int questId_;
 
-	public const int TreeIncIdFieldNumber = 15;
+	public const int TreeIncIdFieldNumber = 3;
 
 	private long treeIncId_;
 
-	public const int FlowIncIdsFieldNumber = 1;
+	public const int FlowIncIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<long> _repeated_flowIncIds_codec = FieldCodec.ForInt64(10u);
+	private static readonly FieldCodec<long> _repeated_flowIncIds_codec = FieldCodec.ForInt64(90u);
 
 	private readonly RepeatedField<long> flowIncIds_ = new RepeatedField<long>();
 
@@ -169,16 +169,16 @@ public sealed class QuestGiveUpNotify : IMessage<QuestGiveUpNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (TreeIncId != 0L)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt64(TreeIncId);
+		}
 		flowIncIds_.WriteTo(ref output, _repeated_flowIncIds_codec);
 		if (QuestId != 0)
 		{
 			output.WriteRawTag((byte)96);
 			output.WriteInt32(QuestId);
-		}
-		if (TreeIncId != 0L)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,15 +245,15 @@ public sealed class QuestGiveUpNotify : IMessage<QuestGiveUpNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
+			case 24u:
+				TreeIncId = input.ReadInt64();
+				break;
+			case 88u:
+			case 90u:
 				flowIncIds_.AddEntriesFrom(ref input, _repeated_flowIncIds_codec);
 				break;
 			case 96u:
 				QuestId = input.ReadInt32();
-				break;
-			case 120u:
-				TreeIncId = input.ReadInt64();
 				break;
 			}
 		}

@@ -24,7 +24,7 @@ public static class PieceComponentFactory
 		Nullable componentConfig = MatchThreeConfig.Instance.GetComponentConfig(componentId);
 		if (!componentConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "组件配置缺失", new ReadOnlySpan<(string, object)>(("Id", (object)componentId)));
+			Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "组件配置缺失", new ReadOnlySpan<(string, object)>(("Id", (object)componentId)));
 			return null;
 		}
 		MatchThreeComponent value = componentConfig.Value;
@@ -74,7 +74,7 @@ public static class PieceComponentFactory
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("type", (int)type);
 			buffer[1] = ("Id", componentId);
-			instance.Error((ELogModule)346, (ELogAuthor)88, "未知组件类型", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)349, (ELogAuthor)88, "未知组件类型", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		}

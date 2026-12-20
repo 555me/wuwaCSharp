@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Protocol;
+using CSharpScript.Game.Module.Audio;
 using UnrealEngine;
 
 public class BaseAudioComponent : EntityComponent
@@ -13,6 +14,10 @@ public class BaseAudioComponent : EntityComponent
 
 	protected BaseActorComponent? ActorComp;
 
+	private bool? UnderwaterState;
+
+	private bool IsUnderwaterAudioReady;
+
 	public override Type[] Dependencies => new Type[2]
 	{
 		typeof(CreatureDataComponent),
@@ -23,7 +28,13 @@ public class BaseAudioComponent : EntityComponent
 
 	public override bool NeedStartInternal => true;
 
+	public override bool NeedPostActivateInternal => true;
+
 	public override bool NeedEndInternal => true;
+
+	public override bool NeedEnableInternal => true;
+
+	public override bool NeedDisableInternal => true;
 
 	static BaseAudioComponent()
 	{
@@ -49,6 +60,7 @@ public class BaseAudioComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
+		ClearUnderwaterAudio();
 		AkComponentMap.Clear();
 		return true;
 	}
@@ -60,7 +72,26 @@ public class BaseAudioComponent : EntityComponent
 		{
 			return false;
 		}
+		IsUnderwaterAudioReady = true;
 		return true;
+	}
+
+	protected override void OnPostActivate()
+	{
+		((EntityComponent)this).OnPostActivate();
+		RefreshUnderwaterState();
+	}
+
+	protected override void OnEnable()
+	{
+		((EntityComponent)this).OnEnable();
+		RefreshUnderwaterState();
+	}
+
+	protected override void OnDisable(string reason)
+	{
+		((EntityComponent)this).OnDisable(reason);
+		GameAudioController.Instance.OnUnderwaterAudioChanged(this, null);
 	}
 
 	public UAkComponent? GetAkComponent(Nullable socketName = null)
@@ -176,6 +207,14 @@ public class BaseAudioComponent : EntityComponent
 
 	protected virtual void OnAkComponentCreated()
 	{
+		if (UnderwaterState.HasValue)
+		{
+			ApplyUnderwaterRtpc();
+		}
+		else
+		{
+			RefreshUnderwaterState();
+		}
 	}
 
 	private void SetEntityTypeVolumeControl()
@@ -215,6 +254,91 @@ public class BaseAudioComponent : EntityComponent
 		instance.Info((ELogModule)34, (ELogAuthor)56, "实体类型设置音量控制: SOLO此类型, 静音其他类型", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
+	private void ClearUnderwaterAudio()
+	{
+		if (IsUnderwaterAudioReady)
+		{
+			IsUnderwaterAudioReady = false;
+			GameAudioController.Instance.OnUnderwaterAudioEnded(this);
+		}
+		UnderwaterState = null;
+	}
+
+	internal bool? RefreshUnderwaterState(bool notifyController = true)
+	{
+		if (!IsUnderwaterAudioReady || !((ObjectBase)((EntityComponent)this).Entity).Valid)
+		{
+			UnderwaterState = null;
+			return null;
+		}
+		UnderwaterState = QueryUnderwaterState();
+		ApplyUnderwaterRtpc();
+		if (notifyController)
+		{
+			GameAudioController.Instance.OnUnderwaterAudioChanged(this, ((EntityComponent)this).Active ? UnderwaterState : ((bool?)null));
+		}
+		return UnderwaterState;
+	}
+
+	internal void OnUnderwaterStateChanged(bool underwater)
+	{
+		if (IsUnderwaterAudioReady && ((ObjectBase)((EntityComponent)this).Entity).Valid && UnderwaterState != underwater)
+		{
+			UnderwaterState = underwater;
+			ApplyUnderwaterRtpc();
+			GameAudioController.Instance.OnUnderwaterAudioChanged(this, ((EntityComponent)this).Active ? new bool?(underwater) : ((bool?)null));
+		}
+	}
+
+	private bool? QueryUnderwaterState()
+	{
+		MechaWaterComponent component = ((EntityComponent)this).Entity.GetComponent<MechaWaterComponent>();
+		if (component != null && ((EntityComponent)component).Valid)
+		{
+			if (!component.TryRefreshUnderwaterState(out var inWater))
+			{
+				return null;
+			}
+			return inWater;
+		}
+		CharacterDivingComponent component2 = ((EntityComponent)this).Entity.GetComponent<CharacterDivingComponent>();
+		if (component2 != null && ((EntityComponent)component2).Valid)
+		{
+			if (!component2.TryGetUnderwaterState(out var underwater))
+			{
+				return null;
+			}
+			return underwater;
+		}
+		MonsterWaterMoveComponent component3 = ((EntityComponent)this).Entity.GetComponent<MonsterWaterMoveComponent>();
+		if (component3 != null && ((EntityComponent)component3).Valid)
+		{
+			if (!component3.TryGetUnderwaterState(out var underwater2))
+			{
+				return null;
+			}
+			return underwater2;
+		}
+		return null;
+	}
+
+	private void ApplyUnderwaterRtpc()
+	{
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		if (UnderwaterState.HasValue)
+		{
+			AActor val = ActorComp?.Owner;
+			if (val != null && ((UnrealObject)val).IsValid())
+			{
+				AudioSystem.Instance.SetRtpcValue("role_underwater", UnderwaterState.Value ? 1f : 0f, (Nullable)new SetRtpcValueArgs
+				{
+					Actor = val
+				});
+			}
+		}
+	}
+
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
@@ -242,6 +366,8 @@ public class BaseAudioComponent : EntityComponent
 		{
 			return false;
 		}
+		UnderwaterState = baseAudioComponent.UnderwaterState;
+		IsUnderwaterAudioReady = baseAudioComponent.IsUnderwaterAudioReady;
 		return true;
 	}
 }

@@ -21,11 +21,6 @@ public struct ILiveUiConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveUiConfig GetRootAsILiveUiConfig(ByteBuffer _bb)
 	{
 		return GetRootAsILiveUiConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct ILiveUiConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveUiConfig> CreateILiveUiConfig(FlatBufferBuilder builder, ELiveUiType Type = ELiveUiType.Start)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndILiveUiConfig(builder);
-	}
-
-	public static void StartILiveUiConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiveUiType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILiveUiConfig> EndILiveUiConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveUiConfig>(builder.EndTable());
-	}
-
-	public ILiveUiConfigT UnPack()
-	{
-		ILiveUiConfigT liveUiConfigT = new ILiveUiConfigT();
-		UnPackTo(liveUiConfigT);
-		return liveUiConfigT;
-	}
-
-	public void UnPackTo(ILiveUiConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ILiveUiConfig> Pack(FlatBufferBuilder builder, ILiveUiConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveUiConfig(builder, _o.Type);
 	}
 }

@@ -173,6 +173,7 @@ public class BattleSkillGamepadItem : BattleSkillItem
 		RefreshSkillName();
 		ResetSkillCoolDown();
 		SetTextureHandleId = 0;
+		SetSpriteHandleId = 0;
 		OnCoolDownFinishedCallback = null;
 		KeyActionName = null;
 		KeyOperationType = null;
@@ -264,6 +265,7 @@ public class BattleSkillGamepadItem : BattleSkillItem
 		}
 		ResetSkillCoolDown();
 		SetTextureHandleId = 0;
+		SetSpriteHandleId = 0;
 		OnCoolDownFinishedCallback = null;
 		PressActionType = EInputAction.None;
 		RefreshDynamicEffect();

@@ -11,7 +11,7 @@ public sealed class KurotatoReChallengeRequest : IMessage<KurotatoReChallengeReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsFromCurWaveFieldNumber = 10;
+	public const int IsFromCurWaveFieldNumber = 12;
 
 	private bool isFromCurWave_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoReChallengeRequest : IMessage<KurotatoReChallengeReq
 	{
 		if (IsFromCurWave)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(IsFromCurWave);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class KurotatoReChallengeRequest : IMessage<KurotatoReChallengeReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

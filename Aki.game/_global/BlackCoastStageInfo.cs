@@ -147,7 +147,7 @@ public class BlackCoastStageInfo
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("StageId", StageId);
 				buffer[1] = ("TaskId", task.Id);
-				instance.Warn((ELogModule)199, (ELogAuthor)38, "[BlackCoastActivity] 活动Task不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)202, (ELogAuthor)38, "[BlackCoastActivity] 活动Task不存在", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		IsUnlockInternal = true;

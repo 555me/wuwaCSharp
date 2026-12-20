@@ -34,11 +34,6 @@ public struct IUniformMotion : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUniformMotion GetRootAsIUniformMotion(ByteBuffer _bb)
 	{
 		return GetRootAsIUniformMotion(_bb, default);
@@ -60,60 +55,5 @@ public struct IUniformMotion : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUniformMotion> CreateIUniformMotion(FlatBufferBuilder builder, EMoveMotion Type = EMoveMotion.UniformMotion, float Time = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTime(builder, Time);
-		AddType(builder, Type);
-		return EndIUniformMotion(builder);
-	}
-
-	public static void StartIUniformMotion(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMoveMotion type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTime(FlatBufferBuilder builder, float time)
-	{
-		builder.AddFloat(1, time, 0.0);
-	}
-
-	public static Offset<IUniformMotion> EndIUniformMotion(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUniformMotion>(builder.EndTable());
-	}
-
-	public IUniformMotionT UnPack()
-	{
-		IUniformMotionT uniformMotionT = new IUniformMotionT();
-		UnPackTo(uniformMotionT);
-		return uniformMotionT;
-	}
-
-	public void UnPackTo(IUniformMotionT _o)
-	{
-		_o.Type = Type;
-		_o.Time = Time;
-	}
-
-	public static Offset<IUniformMotion> Pack(FlatBufferBuilder builder, IUniformMotionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUniformMotion(builder, _o.Type, _o.Time);
 	}
 }

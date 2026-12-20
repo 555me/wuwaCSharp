@@ -40,7 +40,7 @@ public class TrapDefenseBattleGuideManager : IStaticVariableResetter
 		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 		if (param.IsConstrained)
 		{
-			Log.Instance.Info((ELogModule)281, (ELogAuthor)10, "注册塔防行为约束", new ReadOnlySpan<(string, object)>(("Type", (object)param.DisableOperation.Type)));
+			Log.Instance.Info((ELogModule)284, (ELogAuthor)10, "注册塔防行为约束", new ReadOnlySpan<(string, object)>(("Type", (object)param.DisableOperation.Type)));
 			TrapDefenseBattleGuideData trapDefenseBattleGuideData = new TrapDefenseBattleGuideData();
 			trapDefenseBattleGuideData.BanType = param.DisableOperation.Type;
 			trapDefenseBattleGuideData.Tips = param.TidPromptTxt;
@@ -48,7 +48,7 @@ public class TrapDefenseBattleGuideManager : IStaticVariableResetter
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)281, (ELogAuthor)10, "删除塔防行为约束", new ReadOnlySpan<(string, object)>(("Type", (object)param.DisableOperation.Type)));
+			Log.Instance.Info((ELogModule)284, (ELogAuthor)10, "删除塔防行为约束", new ReadOnlySpan<(string, object)>(("Type", (object)param.DisableOperation.Type)));
 			CurrentDataMap.Remove(param.DisableOperation.Type);
 		}
 	}

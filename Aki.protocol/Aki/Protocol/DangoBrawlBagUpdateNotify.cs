@@ -11,11 +11,11 @@ public sealed class DangoBrawlBagUpdateNotify : IMessage<DangoBrawlBagUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BagFieldNumber = 6;
+	public const int BagFieldNumber = 8;
 
 	private DangoBrawlBagInfo bag_;
 
-	public const int ShopFieldNumber = 5;
+	public const int ShopFieldNumber = 4;
 
 	private DangoBrawlShopInfo shop_;
 
@@ -153,12 +153,12 @@ public sealed class DangoBrawlBagUpdateNotify : IMessage<DangoBrawlBagUpdateNoti
 	{
 		if (shop_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Shop);
 		}
 		if (bag_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)Bag);
 		}
 		if (_unknownFields != null)
@@ -233,14 +233,14 @@ public sealed class DangoBrawlBagUpdateNotify : IMessage<DangoBrawlBagUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 34u:
 				if (shop_ == null)
 				{
 					Shop = new DangoBrawlShopInfo();
 				}
 				input.ReadMessage((IMessage)(object)Shop);
 				break;
-			case 50u:
+			case 66u:
 				if (bag_ == null)
 				{
 					Bag = new DangoBrawlBagInfo();

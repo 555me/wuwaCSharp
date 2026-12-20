@@ -2,6 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using AkiClient.Game.Aki.Character.BaseCharacter;
+using AkiClient.Game.Aki.Character.BaseCharacter.Camera;
 using UnrealEngine;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -32,6 +33,19 @@ public class ABP_MultiStateNPC_C : UKuroAnimInstance, IUnrealUObject, IUnrealObj
 	{
 		[FieldOffset(0)]
 		public bool Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __InterfaceSetBodyPitch_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float TargetPitch;
+
+		[FieldOffset(4)]
+		public float Time;
+
+		[FieldOffset(8)]
+		public byte Curve;
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 12)]
@@ -170,6 +184,8 @@ public class ABP_MultiStateNPC_C : UKuroAnimInstance, IUnrealUObject, IUnrealObj
 	private static nint __更新视线_NativeFunctionPtr;
 
 	private static nint __更新角色信息_NativeFunctionPtr;
+
+	private static nint __InterfaceSetBodyPitch_NativeFunctionPtr;
 
 	private static nint __InterfaceControlPoint_NativeFunctionPtr;
 
@@ -727,6 +743,22 @@ public class ABP_MultiStateNPC_C : UKuroAnimInstance, IUnrealUObject, IUnrealObj
 	public unsafe virtual void 更新角色信息()
 	{
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __更新角色信息_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void InterfaceSetBodyPitch(float TargetPitch, float Time, SBaseCurve? Curve)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		__InterfaceSetBodyPitch_FunctionParams* ptr = (__InterfaceSetBodyPitch_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__InterfaceSetBodyPitch_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->TargetPitch = TargetPitch;
+		ptr->Time = Time;
+		if ((UnrealScriptStructProxy)(object)Curve != (UnrealScriptStructProxy)null)
+		{
+			UnrealReflectionUtils.CopyNativeStruct(SBaseCurve.StaticStruct(), (nint)(&ptr->Curve), ((UnrealObject)Curve).NativePtr, 1, false);
+		}
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __InterfaceSetBodyPitch_NativeFunctionPtr, (void*)ptr);
 	}
 
 	[SkipLocalsInit]

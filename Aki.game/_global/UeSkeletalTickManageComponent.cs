@@ -10,7 +10,13 @@ public class UeSkeletalTickManageComponent : EntityComponent
 
 	public const float MAX_COLLECT_PERIOD_DELAY_ANIM = 0.125f;
 
+	private static readonly FName TrailChainAfterMovementTag = new FName("KuroTrailChainAfterMovement");
+
+	private const string PaperClusterMeshPath = "/Game/Aki/Character/Monster/Ordinary/MRO1MeiTiFeiPuMd00001/Model/SK_PaperClusterMain.SK_PaperClusterMain";
+
 	private bool EnableFirstFrame;
+
+	private int SkillStartCatchUpFrame = -1;
 
 	private BaseActorComponent? ActorComp;
 
@@ -27,6 +33,8 @@ public class UeSkeletalTickManageComponent : EntityComponent
 	public USkeletalMeshComponent? MainSkelComp;
 
 	private UAnimInstance? MainAnimInstance;
+
+	private readonly Dictionary<USkeletalMeshComponent, (bool UpdateRateOptimizations, EVisibilityBasedAnimTickOption VisibilityTickOption)> AfterMovementSettings = new Dictionary<USkeletalMeshComponent, (bool, EVisibilityBasedAnimTickOption)>();
 
 	protected readonly HashSet<EForceDisableAnimDelayReason> ForceDisableAnimDelaySet = new HashSet<EForceDisableAnimDelayReason>();
 
@@ -55,6 +63,10 @@ public class UeSkeletalTickManageComponent : EntityComponent
 				return;
 			}
 			ESkeletalMeshTickMode tickModeInternal = TickModeInternal;
+			if (tickModeInternal == ESkeletalMeshTickMode.TsAfterMovement)
+			{
+				RestoreAfterMovementSettings();
+			}
 			TickModeInternal = value;
 			switch (value)
 			{
@@ -111,7 +123,7 @@ public class UeSkeletalTickManageComponent : EntityComponent
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("EntityId", ((ObjectBase)(((EntityComponent)this).Entity?)).Id);
 						buffer[1] = ("Actor", ActorComp?.Owner);
-						instance.Error((ELogModule)84, (ELogAuthor)6, "NoSkeletalMesh", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)86, (ELogAuthor)6, "NoSkeletalMesh", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					TickSystem.Instance.CleanSkeletalMeshProxyTickFunction(skeletalComp3);
 				}
@@ -123,46 +135,59 @@ public class UeSkeletalTickManageComponent : EntityComponent
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("EntityId", ((ObjectBase)(((EntityComponent)this).Entity?)).Id);
 						buffer2[1] = ("Actor", ActorComp?.Owner);
-						instance2.Error((ELogModule)84, (ELogAuthor)6, "NoSkeletalMesh", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)86, (ELogAuthor)6, "NoSkeletalMesh", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 					TickSystem.Instance.CleanSkeletalMeshProxyTickFunction(followSkeletalComp3);
 				}
 				break;
 			}
 			UeSkeletalTickController.DeleteManager(this);
-			if (value == ESkeletalMeshTickMode.TsProxy || value == ESkeletalMeshTickMode.TsProxyMainMeshNotParallel || value == ESkeletalMeshTickMode.TsProxyEvaluateOnTick)
+			if (value == ESkeletalMeshTickMode.TsProxy || value == ESkeletalMeshTickMode.TsProxyMainMeshNotParallel || value == ESkeletalMeshTickMode.TsProxyEvaluateOnTick || value == ESkeletalMeshTickMode.TsAfterMovement)
 			{
 				UeSkeletalTickController.AddManager(this);
 			}
-			if (value == ESkeletalMeshTickMode.UeUpdate)
+			switch (value)
 			{
+			case ESkeletalMeshTickMode.TsAfterMovement:
 				foreach (USkeletalMeshComponent skeletalComp4 in SkeletalComps)
 				{
-					((UActorComponent)skeletalComp4).SetTickGroup((ETickingGroup)1);
-					((UActorComponent)skeletalComp4).SetComponentTickEnabled(((EntityComponent)this).Active && !DisabledSet.Contains(skeletalComp4));
-					((UActorComponent)skeletalComp4).SetKuroOnlyTickOutside(false);
+					ConfigureAfterMovementComponent(skeletalComp4);
 				}
 				{
 					foreach (USkeletalMeshComponent followSkeletalComp4 in FollowSkeletalComps)
 					{
-						((UActorComponent)followSkeletalComp4).SetTickGroup((ETickingGroup)1);
-						((UActorComponent)followSkeletalComp4).SetComponentTickEnabled(((EntityComponent)this).Active && !DisabledSet.Contains(followSkeletalComp4));
-						((UActorComponent)followSkeletalComp4).SetKuroOnlyTickOutside(false);
+						ConfigureAfterMovementComponent(followSkeletalComp4);
+					}
+					return;
+				}
+			case ESkeletalMeshTickMode.UeUpdate:
+				foreach (USkeletalMeshComponent skeletalComp5 in SkeletalComps)
+				{
+					((UActorComponent)skeletalComp5).SetTickGroup((ETickingGroup)1);
+					((UActorComponent)skeletalComp5).SetComponentTickEnabled(((EntityComponent)this).Active && !DisabledSet.Contains(skeletalComp5));
+					((UActorComponent)skeletalComp5).SetKuroOnlyTickOutside(false);
+				}
+				{
+					foreach (USkeletalMeshComponent followSkeletalComp5 in FollowSkeletalComps)
+					{
+						((UActorComponent)followSkeletalComp5).SetTickGroup((ETickingGroup)1);
+						((UActorComponent)followSkeletalComp5).SetComponentTickEnabled(((EntityComponent)this).Active && !DisabledSet.Contains(followSkeletalComp5));
+						((UActorComponent)followSkeletalComp5).SetKuroOnlyTickOutside(false);
 					}
 					return;
 				}
 			}
-			foreach (USkeletalMeshComponent skeletalComp5 in SkeletalComps)
+			foreach (USkeletalMeshComponent skeletalComp6 in SkeletalComps)
 			{
-				((UActorComponent)skeletalComp5).SetTickGroup((ETickingGroup)0);
-				((UActorComponent)skeletalComp5).SetComponentTickEnabled(false);
-				((UActorComponent)skeletalComp5).SetKuroOnlyTickOutside(true);
+				((UActorComponent)skeletalComp6).SetTickGroup((ETickingGroup)0);
+				((UActorComponent)skeletalComp6).SetComponentTickEnabled(false);
+				((UActorComponent)skeletalComp6).SetKuroOnlyTickOutside(true);
 			}
-			foreach (USkeletalMeshComponent followSkeletalComp5 in FollowSkeletalComps)
+			foreach (USkeletalMeshComponent followSkeletalComp6 in FollowSkeletalComps)
 			{
-				((UActorComponent)followSkeletalComp5).SetTickGroup((ETickingGroup)4);
-				((UActorComponent)followSkeletalComp5).SetComponentTickEnabled(false);
-				((UActorComponent)followSkeletalComp5).SetKuroOnlyTickOutside(true);
+				((UActorComponent)followSkeletalComp6).SetTickGroup((ETickingGroup)4);
+				((UActorComponent)followSkeletalComp6).SetComponentTickEnabled(false);
+				((UActorComponent)followSkeletalComp6).SetKuroOnlyTickOutside(true);
 			}
 		}
 	}
@@ -230,7 +255,7 @@ public class UeSkeletalTickManageComponent : EntityComponent
 		{
 			MainAnimInstance.SetDelayAnimTime(0f, 0f);
 		}
-		if (PerformanceController.Instance.IsEntityTickPerformanceTest)
+		if (PerformanceController.Instance.IsEntityTickPerformanceTest && !RequiresAfterMovementTick())
 		{
 			TickMode = ESkeletalMeshTickMode.TsProxy;
 		}
@@ -259,6 +284,11 @@ public class UeSkeletalTickManageComponent : EntityComponent
 
 	protected override void OnTick(float delta)
 	{
+		if (TickMode == ESkeletalMeshTickMode.TsAfterMovement)
+		{
+			RefreshTickMode();
+			return;
+		}
 		float num = delta * 0.001f * (((EntityComponent)this).Entity.GetComponent<PawnTimeScaleComponent>()?.CurrentTimeScale ?? 1f);
 		if (((EntityComponent)this).Entity.GetTickInterval() > 1 && ForceDisableAnimDelaySet.Count == 0)
 		{
@@ -299,6 +329,116 @@ public class UeSkeletalTickManageComponent : EntityComponent
 		RefreshTickMode();
 	}
 
+	public void TickAfterMovement(float deltaSeconds)
+	{
+		if (TickMode != ESkeletalMeshTickMode.TsAfterMovement || LastTickFrame == Time.Instance.Frame)
+		{
+			return;
+		}
+		LastTickFrame = Time.Instance.Frame;
+		EnableFirstFrame = false;
+		CleanupInvalidSkeletalComps();
+		if (!RequiresAfterMovementTick())
+		{
+			RefreshTickMode();
+		}
+		else
+		{
+			if (TickType != ESkeletalMeshTickType.AlwaysTick && TickType != ESkeletalMeshTickType.OnlyMainMeshTick)
+			{
+				return;
+			}
+			USkeletalMeshComponent mainSkelComp = MainSkelComp;
+			if (DisabledSet.Contains(mainSkelComp))
+			{
+				return;
+			}
+			float num = ((EntityComponent)this).Entity.GetComponent<PawnTimeScaleComponent>()?.CurrentTimeScale ?? 1f;
+			float num2 = deltaSeconds * ((EntityComponent)this).TimeDilation * num;
+			if (num2 <= 0f)
+			{
+				return;
+			}
+			try
+			{
+				MainAnimInstance = mainSkelComp.GetAnimInstance();
+				UAnimInstance? mainAnimInstance = MainAnimInstance;
+				if (mainAnimInstance != null)
+				{
+					mainAnimInstance.SetDelayAnimTime(0f, 0f);
+				}
+				UAnimInstance? mainAnimInstance2 = MainAnimInstance;
+				if (mainAnimInstance2 != null)
+				{
+					mainAnimInstance2.AddDeltaForDelayAnim(num2);
+				}
+				ConfigureAfterMovementComponent(mainSkelComp);
+				((UActorComponent)mainSkelComp).KuroTickComponentOutside(num2);
+				mainSkelComp.DealCompleteParallelEvaluation();
+				if (TickType != ESkeletalMeshTickType.AlwaysTick)
+				{
+					return;
+				}
+				foreach (USkeletalMeshComponent followSkeletalComp in FollowSkeletalComps)
+				{
+					if (!DisabledSet.Contains(followSkeletalComp))
+					{
+						ConfigureAfterMovementComponent(followSkeletalComp);
+						((UActorComponent)followSkeletalComp).KuroTickComponentOutside(num2);
+						followSkeletalComp.DealCompleteParallelEvaluation();
+					}
+				}
+			}
+			finally
+			{
+			}
+		}
+	}
+
+	private bool RequiresAfterMovementTick()
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		USkeletalMeshComponent mainSkelComp = MainSkelComp;
+		if (SkeletalComps.Count == 1 && ((UnrealObject)mainSkelComp).IsValid() && CheckMainMesh(mainSkelComp) && ((UActorComponent)mainSkelComp).ComponentHasTag(TrailChainAfterMovementTag))
+		{
+			return UKismetSystemLibrary.GetPathName((UObject)(object)((USkinnedMeshComponent)mainSkelComp).SkeletalMesh) == "/Game/Aki/Character/Monster/Ordinary/MRO1MeiTiFeiPuMd00001/Model/SK_PaperClusterMain.SK_PaperClusterMain";
+		}
+		return false;
+	}
+
+	private void ConfigureAfterMovementComponent(USkeletalMeshComponent component)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		if (!AfterMovementSettings.ContainsKey(component))
+		{
+			AfterMovementSettings.Add(component, (((USkinnedMeshComponent)component).bEnableUpdateRateOptimizations, ((USkinnedMeshComponent)component).VisibilityBasedAnimTickOption));
+			TickSystem.Instance.CleanSkeletalMeshProxyTickFunction(component);
+			component.SetUseProxyDataBuffer(false);
+			component.bUseDelayComplete = false;
+			component.bUseKuroParallel = false;
+			component.bUseParallelSkelCtrlNodeEval = false;
+			((UActorComponent)component).SetComponentTickEnabled(false);
+			((UActorComponent)component).SetKuroOnlyTickOutside(true);
+			((UActorComponent)component).SetTickGroup((ETickingGroup)4);
+		}
+		((USkinnedMeshComponent)component).bEnableUpdateRateOptimizations = false;
+		((USkinnedMeshComponent)component).VisibilityBasedAnimTickOption = (EVisibilityBasedAnimTickOption)0;
+	}
+
+	private void RestoreAfterMovementSettings()
+	{
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		foreach (var (val2, tuple2) in AfterMovementSettings)
+		{
+			if (((UnrealObject)val2).IsValid())
+			{
+				((USkinnedMeshComponent)val2).bEnableUpdateRateOptimizations = tuple2.Item1;
+				((USkinnedMeshComponent)val2).VisibilityBasedAnimTickOption = tuple2.Item2;
+			}
+		}
+		AfterMovementSettings.Clear();
+	}
+
 	protected void TakeOverModeTick(float realTimeSeconds)
 	{
 		if (TickMode != ESkeletalMeshTickMode.TsTakeOver)
@@ -332,7 +472,7 @@ public class UeSkeletalTickManageComponent : EntityComponent
 		}
 	}
 
-	public void TickStep1(float deltaSeconds, bool delayCompleteParallel = false)
+	public void ProxyTick(float deltaSeconds, bool delayCompleteParallel = false)
 	{
 		if (TickType != ESkeletalMeshTickType.AlwaysTick && TickType != ESkeletalMeshTickType.OnlyMainMeshTick)
 		{
@@ -398,6 +538,17 @@ public class UeSkeletalTickManageComponent : EntityComponent
 				}
 			}
 		}
+		if (SkillStartCatchUpFrame == Time.Instance.Frame)
+		{
+			SkillStartCatchUpFrame = -1;
+			foreach (USkeletalMeshComponent skeletalComp2 in SkeletalComps)
+			{
+				if (!DisabledSet.Contains(skeletalComp2))
+				{
+					skeletalComp2.ForceUpdateAnimation(num2, false);
+				}
+			}
+		}
 		USkeletalMeshComponent? mainSkelComp = MainSkelComp;
 		if (mainSkelComp == null || !((USkinnedMeshComponent)mainSkelComp).RenderedAndNotSkipUpdate())
 		{
@@ -409,6 +560,14 @@ public class UeSkeletalTickManageComponent : EntityComponent
 			{
 				((UActorComponent)followSkeletalComp).KuroTickComponentOutside(num2);
 			}
+		}
+	}
+
+	public void RequestSkillStartCatchUpTick()
+	{
+		if (LastTickFrame == Time.Instance.Frame)
+		{
+			SkillStartCatchUpFrame = Time.Instance.Frame;
 		}
 	}
 
@@ -430,6 +589,7 @@ public class UeSkeletalTickManageComponent : EntityComponent
 
 	protected override void OnDisable(string reason)
 	{
+		SkillStartCatchUpFrame = -1;
 		if (TickMode == ESkeletalMeshTickMode.UeUpdate)
 		{
 			foreach (USkeletalMeshComponent skeletalComp in SkeletalComps)
@@ -491,7 +651,11 @@ public class UeSkeletalTickManageComponent : EntityComponent
 		{
 			TickMode = ESkeletalMeshTickMode.TsTakeOver;
 		}
-		else if (!UeTickManageDefine.MainRoleParallel && IsMainRole())
+		else if (RequiresAfterMovementTick())
+		{
+			TickMode = ESkeletalMeshTickMode.TsAfterMovement;
+		}
+		else if (!UeSkeletalTickController.MainRoleParallel && IsMainRole())
 		{
 			TickMode = ESkeletalMeshTickMode.TsProxyMainMeshNotParallel;
 		}
@@ -547,20 +711,20 @@ public class UeSkeletalTickManageComponent : EntityComponent
 	{
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
 		if (ActorComp == null)
 		{
 			return;
 		}
 		if (((UActorComponent)component).GetOwner() != ActorComp.Owner)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)6, "只能添加自身Actor的Component", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)6, "只能添加自身Actor的Component", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (MainSkelComp == null)
 		{
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)6, "在初始化前不能添加SkelComp。会在OnActivate时自动加入", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)6, "在初始化前不能添加SkelComp。会在OnActivate时自动加入", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (((USkinnedMeshComponent)component).MasterPoseComponent.IsValid(false, false))
@@ -590,6 +754,15 @@ public class UeSkeletalTickManageComponent : EntityComponent
 				FollowSkeletalComps[num2] = FollowSkeletalComps[FollowSkeletalComps.Count - 1];
 				FollowSkeletalComps.RemoveAt(FollowSkeletalComps.Count - 1);
 			}
+		}
+		if (TickMode == ESkeletalMeshTickMode.TsAfterMovement)
+		{
+			if (RequiresAfterMovementTick())
+			{
+				ConfigureAfterMovementComponent(component);
+				return;
+			}
+			RefreshTickMode();
 		}
 		if (TickMode == ESkeletalMeshTickMode.UeUpdate)
 		{
@@ -657,6 +830,7 @@ public class UeSkeletalTickManageComponent : EntityComponent
 		}
 		UeSkeletalTickManageComponent ueSkeletalTickManageComponent = (UeSkeletalTickManageComponent)(object)componentTemplate;
 		EnableFirstFrame = ueSkeletalTickManageComponent.EnableFirstFrame;
+		SkillStartCatchUpFrame = ueSkeletalTickManageComponent.SkillStartCatchUpFrame;
 		if (ueSkeletalTickManageComponent.ActorComp == null)
 		{
 			ActorComp = null;
@@ -700,6 +874,10 @@ public class UeSkeletalTickManageComponent : EntityComponent
 		{
 			return false;
 		}
+		if (ueSkeletalTickManageComponent.AfterMovementSettings != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AfterMovementSettings), "AfterMovementSettings"))
+		{
+			return false;
+		}
 		if (ueSkeletalTickManageComponent.ForceDisableAnimDelaySet != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<EForceDisableAnimDelayReason>(ForceDisableAnimDelaySet), "ForceDisableAnimDelaySet"))
 		{
 			return false;
@@ -728,5 +906,7 @@ public class UeSkeletalTickManageComponent : EntityComponent
 	{
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

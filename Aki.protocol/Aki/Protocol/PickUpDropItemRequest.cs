@@ -11,11 +11,11 @@ public sealed class PickUpDropItemRequest : IMessage<PickUpDropItemRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DropEntityIdFieldNumber = 2;
+	public const int DropEntityIdFieldNumber = 7;
 
 	private long dropEntityId_;
 
-	public const int ItemGetFlowFieldNumber = 11;
+	public const int ItemGetFlowFieldNumber = 2;
 
 	private SecItemGetFlowData itemGetFlow_;
 
@@ -151,15 +151,15 @@ public sealed class PickUpDropItemRequest : IMessage<PickUpDropItemRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DropEntityId != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(DropEntityId);
-		}
 		if (itemGetFlow_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)ItemGetFlow);
+		}
+		if (DropEntityId != 0L)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt64(DropEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PickUpDropItemRequest : IMessage<PickUpDropItemRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				DropEntityId = input.ReadInt64();
-				break;
-			case 90u:
+			case 18u:
 				if (itemGetFlow_ == null)
 				{
 					ItemGetFlow = new SecItemGetFlowData();
 				}
 				input.ReadMessage((IMessage)(object)ItemGetFlow);
+				break;
+			case 56u:
+				DropEntityId = input.ReadInt64();
 				break;
 			}
 		}

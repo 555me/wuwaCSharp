@@ -29,12 +29,12 @@ public class LevelEventNewMoveWithSpline : LevelEventBase
 		//IL_000c: Invalid comparison between Unknown and I4
 		if ((int)@params.MoveTarget.Type != 2)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 新样条运动客户端先行: 非SceneItem目标，跳过客户端先行", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)@params.SplineEntityId)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 新样条运动客户端先行: 非SceneItem目标，跳过客户端先行", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)@params.SplineEntityId)));
 			return;
 		}
 		if (!IsAsync)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 新样条运动客户端先行: 不支持同步行为，跳过客户端先行", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)@params.SplineEntityId)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 新样条运动客户端先行: 不支持同步行为，跳过客户端先行", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)@params.SplineEntityId)));
 			return;
 		}
 		INewSplineMoveTarget moveTarget = @params.MoveTarget;
@@ -53,7 +53,7 @@ public class LevelEventNewMoveWithSpline : LevelEventBase
 		SceneItemMoveComponent sceneItemMoveComponent = (SceneItemMoveComponent)obj;
 		if (sceneItemMoveComponent == null || !((EntityComponent)sceneItemMoveComponent).Valid)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] SceneItemMoveComponent无效，跳过客户端先行移动", new ReadOnlySpan<(string, object)>(("PbDataId", (object)val.EntityId)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] SceneItemMoveComponent无效，跳过客户端先行移动", new ReadOnlySpan<(string, object)>(("PbDataId", (object)val.EntityId)));
 			return;
 		}
 		ISceneItemSplineMoveConfig sceneItemSplineMoveConfig = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
@@ -63,7 +63,7 @@ public class LevelEventNewMoveWithSpline : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", val.EntityId);
 			buffer[1] = ("SplineEntityId", @params.SplineEntityId);
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 解析新样条配置失败，跳过客户端先行", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 解析新样条配置失败，跳过客户端先行", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		SceneItemSplineMoveRuntimeData sceneItemSplineMoveRuntimeData = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData();
@@ -92,7 +92,7 @@ public class LevelEventNewMoveWithSpline : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("PbDataId", val.EntityId);
 			buffer2[1] = ("SplineEntityId", @params.SplineEntityId);
-			instance2.Info((ELogModule)74, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 样条运动中，客户端先行切轨", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)76, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 样条运动中，客户端先行切轨", (ReadOnlySpan<(string, object)>)buffer2);
 			sceneItemMoveComponent.SwitchSplineMoveTask(new SceneItemSplineMoveTaskParam
 			{
 				SplineId = @params.SplineEntityId,
@@ -110,7 +110,7 @@ public class LevelEventNewMoveWithSpline : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("PbDataId", val.EntityId);
 			buffer3[1] = ("SplineEntityId", @params.SplineEntityId);
-			instance3.Info((ELogModule)74, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 未在样条运动中，客户端先行启动新样条", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)76, (ELogAuthor)40, "[LevelEventNewMoveWithSpline] 未在样条运动中，客户端先行启动新样条", (ReadOnlySpan<(string, object)>)buffer3);
 			sceneItemMoveComponent.StartSplineMoveTask(new SceneItemSplineMoveTaskParam
 			{
 				SplineId = @params.SplineEntityId,

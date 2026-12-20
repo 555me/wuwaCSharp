@@ -34,11 +34,6 @@ public struct IRollBlockComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRollBlockComponent GetRootAsIRollBlockComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIRollBlockComponent(_bb, default);
@@ -60,60 +55,5 @@ public struct IRollBlockComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRollBlockComponent> CreateIRollBlockComponent(FlatBufferBuilder builder, bool Disabled = false, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIRollBlockComponent(builder);
-	}
-
-	public static void StartIRollBlockComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IRollBlockComponent> EndIRollBlockComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRollBlockComponent>(builder.EndTable());
-	}
-
-	public IRollBlockComponentT UnPack()
-	{
-		IRollBlockComponentT rollBlockComponentT = new IRollBlockComponentT();
-		UnPackTo(rollBlockComponentT);
-		return rollBlockComponentT;
-	}
-
-	public void UnPackTo(IRollBlockComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IRollBlockComponent> Pack(FlatBufferBuilder builder, IRollBlockComponentT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRollBlockComponent(builder, _o.Disabled, _o.NullMask);
 	}
 }

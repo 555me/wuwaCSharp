@@ -49,7 +49,7 @@ public class BattleSkillItem : BattleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__85 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__95 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -94,7 +94,7 @@ public class BattleSkillItem : BattleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__85>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__95>(ref val, ref this);
 						return;
 					}
 					goto IL_00bb;
@@ -138,6 +138,27 @@ public class BattleSkillItem : BattleChildView
 	private const double SKILL_COOLDOWN_LOOP_INTERVAL = 0.1;
 
 	private const int EQUIP_EFFECT_TIME = 500;
+
+	[StaticVariableRuleIgnore]
+	private static Dictionary<CSharpScript.Game.Input.EInputAction, int> LinkHighLightTypeMap = new Dictionary<CSharpScript.Game.Input.EInputAction, int>
+	{
+		{
+			CSharpScript.Game.Input.EInputAction.大招,
+			1
+		},
+		{
+			CSharpScript.Game.Input.EInputAction.技能1,
+			2
+		},
+		{
+			CSharpScript.Game.Input.EInputAction.攻击,
+			3
+		},
+		{
+			CSharpScript.Game.Input.EInputAction.幻象2,
+			4
+		}
+	};
 
 	[StaticVariableRuleIgnore]
 	private static readonly EBattleSkillItem[] DISAPPEAR_HIDE_ITEMS = new EBattleSkillItem[2]
@@ -197,6 +218,8 @@ public class BattleSkillItem : BattleChildView
 
 	protected int SetTextureHandleId;
 
+	protected int SetSpriteHandleId;
+
 	private int? LoadCdCompletedNiagaraHandleId = 0;
 
 	protected string? KeyActionName;
@@ -204,6 +227,20 @@ public class BattleSkillItem : BattleChildView
 	protected Nullable KeyOperationType;
 
 	protected BattleUiNiagaraItem? ClickEffect;
+
+	private const float INPUT_FEEDBACK_MIN_DURATION_MS = 80f;
+
+	private bool IsInputFeedbackOnly;
+
+	private readonly Dictionary<UUIItem, bool> InputFeedbackRaycastStates = new Dictionary<UUIItem, bool>();
+
+	private bool IsInputFeedbackPressed;
+
+	private string? InputFeedbackActionName;
+
+	private double InputFeedbackPressTime;
+
+	private TimerHandle? InputFeedbackReleaseTimer;
 
 	protected UUISprite? CombinePressTipSprite;
 
@@ -264,6 +301,8 @@ public class BattleSkillItem : BattleChildView
 	protected SkillItemDisappear? ButtonDisappearComponent;
 
 	protected BattleSkillSwitchComponent? SwitchComponent;
+
+	private BattleSkillVehicleIntegrationCircleItem? VehicleIntegrationCircleComponent;
 
 	protected BattleSkillLongPressItem? LongPressComponent;
 
@@ -355,11 +394,12 @@ public class BattleSkillItem : BattleChildView
 	{
 		get
 		{
-			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 			if (ConfigLongPressComponent == null)
 			{
 				UUIItem item = GetItem(8);
 				ConfigLongPressComponent = new BattleSkillConfigLongPressItem();
+				ConfigLongPressComponent.SetInputFeedbackOnly(IsInputFeedbackOnly);
 				UniTaskExtensions.Forget(ConfigLongPressComponent.CreateByResourceIdAsync("UiItem_BattleSkillLongPressItem", item));
 			}
 			return ConfigLongPressComponent;
@@ -475,17 +515,17 @@ public class BattleSkillItem : BattleChildView
 		AddEvents();
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__85))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__95))]
 	protected override UniTask InitializeAsync(object? param = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__85 obj = default;
+		_003CInitializeAsync_003Ed__95 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__85>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__95>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -493,6 +533,7 @@ public class BattleSkillItem : BattleChildView
 	{
 		if (SkillButtonData != skillButtonData)
 		{
+			ResetInputFeedback();
 			TryReleaseButton();
 			ClickEffect?.Stop();
 			ExtraEffectComponent?.Stop();
@@ -530,6 +571,7 @@ public class BattleSkillItem : BattleChildView
 
 	public virtual void Deactivate()
 	{
+		ResetInputFeedback();
 		TryReleaseButton();
 		ResetSkillCoolDown();
 		RemoveLongPressTimer();
@@ -538,6 +580,7 @@ public class BattleSkillItem : BattleChildView
 		ResetButtonDisappearStateForReuse();
 		SkillButtonData = null;
 		SetTextureHandleId = 0;
+		SetSpriteHandleId = 0;
 		OnCoolDownFinishedCallback = null;
 		KeyItem?.SetActive(visibility: false);
 		KeyItem?.ResetLongPress();
@@ -571,6 +614,12 @@ public class BattleSkillItem : BattleChildView
 			SwitchComponent.Destroy();
 			SwitchComponent = null;
 		}
+		if (VehicleIntegrationCircleComponent != null)
+		{
+			VehicleIntegrationCircleComponent.SetComponentActive(visibility: false);
+			VehicleIntegrationCircleComponent.Destroy();
+			VehicleIntegrationCircleComponent = null;
+		}
 		if (LongPressComponent != null)
 		{
 			LongPressComponent.Destroy();
@@ -597,6 +646,7 @@ public class BattleSkillItem : BattleChildView
 
 	protected override void OnHideBattleChildView()
 	{
+		ResetInputFeedback();
 		UUIItem? parentItem = ParentItem;
 		if (parentItem != null)
 		{
@@ -619,6 +669,7 @@ public class BattleSkillItem : BattleChildView
 
 	public override void Reset()
 	{
+		SetInputFeedbackOnly(enabled: false);
 		RemoveEvents();
 		Deactivate();
 		SkillButton = null;
@@ -644,23 +695,24 @@ public class BattleSkillItem : BattleChildView
 
 	protected void AddEvents()
 	{
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsAddedEvents)
 		{
-			GetPointEventButton().OnPointDownCallBack.Bind((Action)OnSkillButtonPressed);
+			GetPointEventButton().OnPointDownCallBack.Bind((Action)OnPlayerButtonPressed);
 			GetPointEventButton().OnPointUpCallBack.Bind((Action)OnSkillButtonPointUp);
 			GetPointEventButton().OnPointCancelCallBack.Bind((Action)OnSkillButtonCancel);
 			UActorComponent componentByClass = ((UActorComponent)GetPointEventButton()).GetOwner().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIDraggableComponent.StaticClass()));
 			DraggableComponent = (UUIDraggableComponent?)(object)((componentByClass is UUIDraggableComponent) ? componentByClass : null);
 			int[] touchIdList = new int[10] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-			InputDistributeController.Instance.BindTouches(touchIdList, OnTouch);
+			InputDistributeController.Instance.BindTouches(touchIdList, OnPlayerTouch);
 			if (BattleLinkModel.Instance.CheckInBattleLink())
 			{
 				HasBattleLinkEvent = true;
 				EventSystem.Instance.Add<ELinkStatus>(EEventName.OnBattleLinkStatusChanged, OnBattleLinkStatusChanged);
 			}
 			EventSystem.Instance.Add(EEventName.OnSwitchSelfCenteredMode, (Delegate)new Action<ESelfCenteredMode, float>(OnSelfCenteredMode));
+			EventSystem.Instance.Add(EEventName.OnChangeSelectedExploreId, (Action)RefreshVehicleIntegrationCircleIcon);
 			IsAddedEvents = true;
 		}
 	}
@@ -676,13 +728,14 @@ public class BattleSkillItem : BattleChildView
 				((FScriptDelegate)GetPointEventButton().OnPointCancelCallBack).Unbind();
 			}
 			int[] touchIdList = new int[10] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
-			InputDistributeController.Instance.UnBindTouches(touchIdList, OnTouch);
+			InputDistributeController.Instance.UnBindTouches(touchIdList, OnPlayerTouch);
 			if (HasBattleLinkEvent)
 			{
 				HasBattleLinkEvent = false;
 				EventSystem.Instance.Remove(EEventName.OnBattleLinkStatusChanged, (Delegate)new Action<ELinkStatus>(OnBattleLinkStatusChanged));
 			}
 			EventSystem.Instance.Remove(EEventName.OnSwitchSelfCenteredMode, (Delegate)new Action<ESelfCenteredMode, float>(OnSelfCenteredMode));
+			EventSystem.Instance.Remove(EEventName.OnChangeSelectedExploreId, (Action)RefreshVehicleIntegrationCircleIcon);
 			IsAddedEvents = false;
 		}
 	}
@@ -700,6 +753,46 @@ public class BattleSkillItem : BattleChildView
 		RefreshLinkStatus((int)status);
 	}
 
+	protected bool AllowShowLinkEffect()
+	{
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		if (SkillButtonData == null)
+		{
+			return false;
+		}
+		CSharpScript.Game.Input.EInputAction actionType = SkillButtonData.GetActionType();
+		int valueOrDefault = LinkHighLightTypeMap.GetValueOrDefault(actionType, -1);
+		if (valueOrDefault == -1)
+		{
+			return false;
+		}
+		Nullable linkConfig = BattleLinkModel.Instance.GetLinkConfig();
+		object obj;
+		if (!linkConfig.HasValue)
+		{
+			obj = null;
+		}
+		else
+		{
+			LinkData valueOrDefault2 = linkConfig.GetValueOrDefault();
+			obj = valueOrDefault2.GetHighLightButtonsArray();
+		}
+		if (obj == null)
+		{
+			obj = Array.Empty<int>();
+		}
+		int[] array = (int[])obj;
+		foreach (int num in array)
+		{
+			if (valueOrDefault == num || num == 0)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	protected void RefreshLinkStatus(int? status = null)
 	{
 		int num = (LinkStatus = status ?? LinkStatus);
@@ -708,7 +801,7 @@ public class BattleSkillItem : BattleChildView
 			return;
 		}
 		CSharpScript.Game.Input.EInputAction actionType = SkillButtonData.GetActionType();
-		if (actionType != CSharpScript.Game.Input.EInputAction.大招 && actionType != CSharpScript.Game.Input.EInputAction.技能1 && actionType != CSharpScript.Game.Input.EInputAction.攻击 && actionType != CSharpScript.Game.Input.EInputAction.幻象2)
+		if (!AllowShowLinkEffect())
 		{
 			if (IsPlayingLinkEffect)
 			{
@@ -730,6 +823,22 @@ public class BattleSkillItem : BattleChildView
 		{
 			GetUiNiagara(12).SetNiagaraUIActive(false, true);
 			IsPlayingLinkEffect = false;
+		}
+	}
+
+	private void OnPlayerButtonPressed()
+	{
+		if (!IsInputFeedbackOnly)
+		{
+			OnSkillButtonPressed();
+		}
+	}
+
+	private void OnPlayerTouch(string touchIdName, InputDistributeDefine.ITouchData touchData, InputIdentification inputIdentification)
+	{
+		if (!IsInputFeedbackOnly)
+		{
+			OnTouch(touchIdName, touchData, inputIdentification);
 		}
 	}
 
@@ -778,8 +887,8 @@ public class BattleSkillItem : BattleChildView
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b7: Invalid comparison between Unknown and I4
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Expected Obj, but got Unknown
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Expected Obj, but got Unknown
 		if (SkillButtonData == null)
 		{
 			return;
@@ -800,8 +909,12 @@ public class BattleSkillItem : BattleChildView
 			PressActionType = actionType;
 			if ((int)Info.Instance.OperationType == 1)
 			{
-				string inputAction = SkillButtonData.GetInputAction();
-				InputDistributeController.Instance.InputAction(inputAction, bPress: true);
+				string text = SkillButtonData.GetInputAction();
+				if (text == "走跑切换")
+				{
+					text = "下降";
+				}
+				InputDistributeController.Instance.InputAction(text, bPress: true);
 			}
 			else
 			{
@@ -830,13 +943,16 @@ public class BattleSkillItem : BattleChildView
 
 	protected void OnSkillButtonPointUp()
 	{
-		OnSkillButtonReleased();
+		if (!IsInputFeedbackOnly)
+		{
+			OnSkillButtonReleased();
+		}
 	}
 
 	protected virtual void OnSkillButtonReleased()
 	{
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Invalid comparison between Unknown and I4
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Invalid comparison between Unknown and I4
 		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0067: Invalid comparison between Unknown and I4
 		if (SkillButtonData == null)
@@ -855,8 +971,12 @@ public class BattleSkillItem : BattleChildView
 			{
 				if ((int)Info.Instance.OperationType == 1)
 				{
-					string inputAction = SkillButtonData.GetInputAction();
-					InputDistributeController.Instance.InputAction(inputAction, bPress: false);
+					string text = SkillButtonData.GetInputAction();
+					if (text == "走跑切换")
+					{
+						text = "下降";
+					}
+					InputDistributeController.Instance.InputAction(text, bPress: false);
 				}
 				else
 				{
@@ -879,7 +999,10 @@ public class BattleSkillItem : BattleChildView
 
 	protected virtual void OnSkillButtonCancel()
 	{
-		OnSkillButtonReleased();
+		if (!IsInputFeedbackOnly)
+		{
+			OnSkillButtonReleased();
+		}
 	}
 
 	public void TryReleaseButton()
@@ -902,6 +1025,7 @@ public class BattleSkillItem : BattleChildView
 
 	public void SetSkillIcon(string? skillIconPath)
 	{
+		RefreshVehicleIntegrationCircleIcon();
 		if (string.IsNullOrEmpty(skillIconPath) || SkillIconPath == skillIconPath)
 		{
 			return;
@@ -909,6 +1033,10 @@ public class BattleSkillItem : BattleChildView
 		if (SetTextureHandleId != 0)
 		{
 			ResourceSystem.Instance.CancelAsyncLoad(SetTextureHandleId);
+		}
+		if (SetSpriteHandleId != 0)
+		{
+			LguiSpriteManager.Instance.CancelAsyncLoad(SetSpriteHandleId);
 		}
 		IsLoadingSkillIcon = true;
 		UUITexture skillTexture = SkillTexture;
@@ -943,7 +1071,7 @@ public class BattleSkillItem : BattleChildView
 			return;
 		}
 		HideAndClearSkillTexture();
-		SetTextureHandleId = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(skillIconPath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? skillIconSprite, string _) =>
+		SetSpriteHandleId = LguiSpriteManager.Instance.LoadAsync(skillIconPath, (ULGUISpriteData_BaseObject? skillIconSprite) =>
 		{
 			IsLoadingSkillIcon = false;
 			if (skillSprite != null && !(SkillIconPath != skillIconPath))
@@ -957,7 +1085,7 @@ public class BattleSkillItem : BattleChildView
 					ShowAndSetSkillSprite(skillIconSprite);
 				}
 			}
-		}), 103, "js_undefined");
+		}, 103);
 		if (IsLoadingSkillIcon)
 		{
 			((UUIItem)skillSprite).SetUIActive(false);
@@ -1031,6 +1159,23 @@ public class BattleSkillItem : BattleChildView
 		((UUIItem)SkillSprite).SetUIActive(true);
 	}
 
+	private void RefreshVehicleIntegrationCircleIcon()
+	{
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = (SkillButtonData as SkillButtonData)?.IsVehicleIntegrationSkill() ?? false;
+		if (flag && VehicleIntegrationCircleComponent == null)
+		{
+			UUIItem extraContainer = GetExtraContainer();
+			if (extraContainer == null)
+			{
+				return;
+			}
+			VehicleIntegrationCircleComponent = new BattleSkillVehicleIntegrationCircleItem();
+			UniTaskExtensions.Forget(VehicleIntegrationCircleComponent.CreateByResourceIdAsync("UiItem_SkillChange", extraContainer));
+		}
+		VehicleIntegrationCircleComponent?.SetComponentActive(flag);
+	}
+
 	public virtual void RefreshSkillIcon()
 	{
 		if (SkillButtonData != null)
@@ -1077,15 +1222,15 @@ public class BattleSkillItem : BattleChildView
 
 	protected void SetSkillItemEnable(bool bVisible, bool bForce = false)
 	{
-		if (SkillButton != null)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		if (SkillButton != null && (bForce || ((UUISelectableComponent)SkillButton).GetSelfInteractive() != bVisible))
 		{
-			if (bForce)
+			((UUISelectableComponent)SkillButton).SetSelfInteractive(bVisible);
+			if (IsInputFeedbackOnly)
 			{
-				((UUISelectableComponent)SkillButton).SetSelfInteractive(bVisible);
-			}
-			else if (((UUISelectableComponent)SkillButton).GetSelfInteractive() != bVisible)
-			{
-				((UUISelectableComponent)SkillButton).SetSelfInteractive(bVisible);
+				UUIItem val = ((ULGUIBehaviour)SkillButton).RootUIComp.Get();
+				SetInputRaycastTarget(val, val.IsRaycastTarget());
 			}
 		}
 	}
@@ -1408,10 +1553,19 @@ public class BattleSkillItem : BattleChildView
 
 	public virtual void RefreshEnable(bool bForce = false)
 	{
-		if (SkillButtonData != null)
+		if (SkillButtonData == null)
 		{
-			bool bVisible = IsInputEnable();
-			SetSkillItemEnable(bVisible, bForce);
+			return;
+		}
+		bool flag = IsInputEnable();
+		SetSkillItemEnable(flag, bForce);
+		if (IsInputFeedbackPressed & flag)
+		{
+			UUIButtonComponent? skillButton = SkillButton;
+			if (skillButton != null)
+			{
+				((UUISelectableComponent)skillButton).SetSelectionState((EUISelectableSelectionState)2);
+			}
 		}
 	}
 
@@ -2335,6 +2489,143 @@ public class BattleSkillItem : BattleChildView
 		return InputIndex;
 	}
 
+	public void SetInputFeedbackOnly(bool enabled)
+	{
+		if (IsInputFeedbackOnly == enabled)
+		{
+			return;
+		}
+		ResetInputFeedback();
+		if (enabled)
+		{
+			BlockInputFeedbackRaycasts(RootItem);
+		}
+		else
+		{
+			foreach (var (val2, raycastTarget) in InputFeedbackRaycastStates)
+			{
+				if (((UnrealObject)val2).IsValid())
+				{
+					val2.SetRaycastTarget(raycastTarget);
+				}
+			}
+			InputFeedbackRaycastStates.Clear();
+		}
+		IsInputFeedbackOnly = enabled;
+		ConfigLongPressComponent?.SetInputFeedbackOnly(enabled);
+	}
+
+	private void BlockInputFeedbackRaycasts(UUIItem item)
+	{
+		InputFeedbackRaycastStates[item] = item.IsRaycastTarget();
+		item.SetRaycastTarget(false);
+		TArray<UUIItem> attachUIChildren = item.GetAttachUIChildren();
+		int i = 0;
+		for (int num = attachUIChildren.Num(); i < num; i++)
+		{
+			BlockInputFeedbackRaycasts(attachUIChildren.Get(i));
+		}
+	}
+
+	private void SetInputRaycastTarget(UUIItem item, bool raycast)
+	{
+		if (IsInputFeedbackOnly)
+		{
+			InputFeedbackRaycastStates[item] = raycast;
+			item.SetRaycastTarget(false);
+		}
+		else
+		{
+			item.SetRaycastTarget(raycast);
+		}
+	}
+
+	public void SetInputFeedback(string actionName, bool isPressed)
+	{
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Expected Obj, but got Unknown
+		if (SkillButtonData == null)
+		{
+			return;
+		}
+		ConfigLongPressComponent?.SetInputFeedback(actionName, isPressed);
+		if ((isPressed ? SkillButtonData.GetActionName() : InputFeedbackActionName) != actionName)
+		{
+			return;
+		}
+		if (isPressed)
+		{
+			if (SkillButtonData.IsEnable() && SkillButtonData.IsVisible() && TargetAlpha != 0f)
+			{
+				if (InputFeedbackReleaseTimer != null)
+				{
+					RemoveInputFeedbackReleaseTimer();
+					ReleaseInputFeedback();
+				}
+				IsInputFeedbackPressed = true;
+				InputFeedbackActionName = actionName;
+				InputFeedbackPressTime = Time.Instance.SystemNow;
+				OnInputAction();
+				UUIButtonComponent? skillButton = SkillButton;
+				if (skillButton != null)
+				{
+					((UUISelectableComponent)skillButton).SetSelectionState((EUISelectableSelectionState)2);
+				}
+			}
+		}
+		else
+		{
+			if (!IsInputFeedbackPressed)
+			{
+				return;
+			}
+			RemoveInputFeedbackReleaseTimer();
+			double num = 80.0 - (Time.Instance.SystemNow - InputFeedbackPressTime);
+			if (num > 0.0)
+			{
+				InputFeedbackReleaseTimer = TimerSystem.RealTimeInstance.Delay((TTimerAction)((float _) =>
+				{
+					InputFeedbackReleaseTimer = null;
+					ReleaseInputFeedback();
+				}), (float)Math.Max(num, 20.0), (Stat)null, (string)null, true, 1f);
+			}
+			else
+			{
+				ReleaseInputFeedback();
+			}
+		}
+	}
+
+	public void ResetInputFeedback()
+	{
+		RemoveInputFeedbackReleaseTimer();
+		ReleaseInputFeedback();
+		ConfigLongPressComponent?.ResetInputFeedback();
+	}
+
+	private void ReleaseInputFeedback()
+	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		if (IsInputFeedbackPressed)
+		{
+			IsInputFeedbackPressed = false;
+			InputFeedbackActionName = null;
+			if (SkillButton != null)
+			{
+				((UUISelectableComponent)SkillButton).SetSelectionState(((UUISelectableComponent)SkillButton).GetSelectionState());
+			}
+		}
+	}
+
+	private void RemoveInputFeedbackReleaseTimer()
+	{
+		if (InputFeedbackReleaseTimer != null)
+		{
+			TimerSystem.RealTimeInstance.Remove(InputFeedbackReleaseTimer);
+			InputFeedbackReleaseTimer = null;
+		}
+	}
+
 	public virtual void OnInputAction(bool bForcePlayClickEffect = false)
 	{
 		if (bForcePlayClickEffect || (SkillButtonData != null && SkillButtonData.IsEnable() && SkillButtonData.IsVisible()))
@@ -2345,13 +2636,13 @@ public class BattleSkillItem : BattleChildView
 
 	public void SetVisibleByExploreMode(bool visible, bool anim = false)
 	{
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		bool raycastTarget = false;
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		bool raycast = false;
 		if (visible)
 		{
 			TargetAlpha = BaseAlpha;
-			raycastTarget = true;
+			raycast = true;
 		}
 		else
 		{
@@ -2361,7 +2652,7 @@ public class BattleSkillItem : BattleChildView
 		{
 			return;
 		}
-		RootItem.SetRaycastTarget(raycastTarget);
+		SetInputRaycastTarget(RootItem, raycast);
 		GetItem(8).SetUIActive(visible);
 		if (!anim)
 		{

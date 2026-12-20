@@ -13,11 +13,11 @@ public sealed class LeaveWorldTeamRequest : IMessage<LeaveWorldTeamRequest>, IMe
 
 	private int _hasBits0;
 
-	public const int PlayerIdFieldNumber = 7;
+	public const int PlayerIdFieldNumber = 1;
 
 	private int playerId_;
 
-	public const int ReasonFieldNumber = 13;
+	public const int ReasonFieldNumber = 3;
 
 	private static readonly WorldTeamLeaveReason ReasonDefaultValue;
 
@@ -174,12 +174,12 @@ public sealed class LeaveWorldTeamRequest : IMessage<LeaveWorldTeamRequest>, IMe
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(PlayerId);
 		}
 		if (HasReason)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
@@ -245,10 +245,10 @@ public sealed class LeaveWorldTeamRequest : IMessage<LeaveWorldTeamRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 104u:
+			case 24u:
 				Reason = (WorldTeamLeaveReason)input.ReadEnum();
 				break;
 			}

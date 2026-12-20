@@ -23,6 +23,10 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 
 	private bool _OptionsInited;
 
+	private ITalkOptionHintText _OptionHintTextCache;
+
+	private bool _OptionHintTextInited;
+
 	private PlayMontage _MontageCache;
 
 	private bool _MontageInited;
@@ -427,11 +431,42 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 	}
 
-	public override PlayMontage? Montage
+	public override ITalkOptionHintText? OptionHintText
 	{
 		get
 		{
 			if ((_SetMark & 0x4000) != 0L)
+			{
+				return PocoInterface.OptionHintText;
+			}
+			if (_OptionHintTextInited)
+			{
+				return _OptionHintTextCache;
+			}
+			_OptionHintTextInited = true;
+			if (FbInstance != null)
+			{
+				_OptionHintTextCache = ITalkOptionHintText.Create(FbInstance.OptionHintText);
+			}
+			else
+			{
+				_OptionHintTextCache = PocoInterface?.OptionHintText;
+			}
+			return _OptionHintTextCache;
+		}
+		set
+		{
+			_SetMark |= 16384uL;
+			GetOrCreatePoco().OptionHintText = value;
+			_OptionHintTextInited = false;
+		}
+	}
+
+	public override PlayMontage? Montage
+	{
+		get
+		{
+			if ((_SetMark & 0x8000) != 0L)
 			{
 				return PocoInterface.Montage;
 			}
@@ -452,7 +487,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 16384uL;
+			_SetMark |= 32768uL;
 			GetOrCreatePoco().Montage = value;
 			_MontageInited = false;
 		}
@@ -462,7 +497,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x8000) != 0L)
+			if ((_SetMark & 0x10000) != 0L)
 			{
 				return PocoInterface.CameraData;
 			}
@@ -483,7 +518,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 32768uL;
+			_SetMark |= 65536uL;
 			GetOrCreatePoco().CameraData = value;
 			_CameraDataInited = false;
 		}
@@ -493,7 +528,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x10000) != 0L)
+			if ((_SetMark & 0x20000) != 0L)
 			{
 				return PocoInterface.FlowTemplate;
 			}
@@ -514,7 +549,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 65536uL;
+			_SetMark |= 131072uL;
 			GetOrCreatePoco().FlowTemplate = value;
 			_FlowTemplateInited = false;
 		}
@@ -524,7 +559,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x20000) != 0L)
+			if ((_SetMark & 0x40000) != 0L)
 			{
 				return PocoInterface.FlowTemplateList;
 			}
@@ -553,7 +588,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 131072uL;
+			_SetMark |= 262144uL;
 			GetOrCreatePoco().FlowTemplateList = value;
 			_FlowTemplateListInited = false;
 		}
@@ -563,7 +598,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x40000) != 0L)
+			if ((_SetMark & 0x80000) != 0L)
 			{
 				return PocoInterface.ActorMontageArray;
 			}
@@ -592,7 +627,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 262144uL;
+			_SetMark |= 524288uL;
 			GetOrCreatePoco().ActorMontageArray = value;
 			_ActorMontageArrayInited = false;
 		}
@@ -602,7 +637,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x80000) != 0L)
+			if ((_SetMark & 0x100000) != 0L)
 			{
 				return PocoInterface.ActorFaceExpressionArray;
 			}
@@ -631,7 +666,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 524288uL;
+			_SetMark |= 1048576uL;
 			GetOrCreatePoco().ActorFaceExpressionArray = value;
 			_ActorFaceExpressionArrayInited = false;
 		}
@@ -641,7 +676,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x100000) != 0L)
+			if ((_SetMark & 0x200000) != 0L)
 			{
 				return PocoInterface.ActorLookAtArray;
 			}
@@ -670,7 +705,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 1048576uL;
+			_SetMark |= 2097152uL;
 			GetOrCreatePoco().ActorLookAtArray = value;
 			_ActorLookAtArrayInited = false;
 		}
@@ -680,7 +715,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x200000) != 0L)
+			if ((_SetMark & 0x400000) != 0L)
 			{
 				return PocoInterface.ActorTurnToArray;
 			}
@@ -709,7 +744,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 2097152uL;
+			_SetMark |= 4194304uL;
 			GetOrCreatePoco().ActorTurnToArray = value;
 			_ActorTurnToArrayInited = false;
 		}
@@ -719,7 +754,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x400000) != 0L)
+			if ((_SetMark & 0x800000) != 0L)
 			{
 				return PocoInterface.TalkAkEvent;
 			}
@@ -731,7 +766,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 4194304uL;
+			_SetMark |= 8388608uL;
 			GetOrCreatePoco().TalkAkEvent = value;
 		}
 	}
@@ -740,7 +775,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x800000) != 0L)
+			if ((_SetMark & 0x1000000) != 0L)
 			{
 				return PocoInterface.TalkEndAkEvent;
 			}
@@ -752,7 +787,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 8388608uL;
+			_SetMark |= 16777216uL;
 			GetOrCreatePoco().TalkEndAkEvent = value;
 		}
 	}
@@ -761,7 +796,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x1000000) != 0L)
+			if ((_SetMark & 0x2000000) != 0L)
 			{
 				return PocoInterface.UniversalTone;
 			}
@@ -782,7 +817,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 16777216uL;
+			_SetMark |= 33554432uL;
 			GetOrCreatePoco().UniversalTone = value;
 			_UniversalToneInited = false;
 		}
@@ -792,7 +827,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x2000000) != 0L)
+			if ((_SetMark & 0x4000000) != 0L)
 			{
 				return PocoInterface.BackgroundConfig;
 			}
@@ -804,7 +839,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 33554432uL;
+			_SetMark |= 67108864uL;
 			GetOrCreatePoco().BackgroundConfig = value;
 		}
 	}
@@ -813,7 +848,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x4000000) != 0L)
+			if ((_SetMark & 0x8000000) != 0L)
 			{
 				return PocoInterface.PlayVoice;
 			}
@@ -825,7 +860,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 67108864uL;
+			_SetMark |= 134217728uL;
 			GetOrCreatePoco().PlayVoice = value;
 		}
 	}
@@ -834,7 +869,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x8000000) != 0L)
+			if ((_SetMark & 0x10000000) != 0L)
 			{
 				return PocoInterface.TimeLimitOptionGroup;
 			}
@@ -855,7 +890,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 134217728uL;
+			_SetMark |= 268435456uL;
 			GetOrCreatePoco().TimeLimitOptionGroup = value;
 			_TimeLimitOptionGroupInited = false;
 		}
@@ -865,7 +900,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x10000000) != 0L)
+			if ((_SetMark & 0x20000000) != 0L)
 			{
 				return PocoInterface.GamepadShake;
 			}
@@ -886,7 +921,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 268435456uL;
+			_SetMark |= 536870912uL;
 			GetOrCreatePoco().GamepadShake = value;
 			_GamepadShakeInited = false;
 		}
@@ -896,7 +931,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x20000000) != 0L)
+			if ((_SetMark & 0x40000000) != 0L)
 			{
 				return PocoInterface.IntroActions;
 			}
@@ -925,7 +960,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 536870912uL;
+			_SetMark |= 1073741824uL;
 			GetOrCreatePoco().IntroActions = value;
 			_IntroActionsInited = false;
 		}
@@ -935,7 +970,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x40000000) != 0L)
+			if ((_SetMark & 0x80000000u) != 0L)
 			{
 				return PocoInterface.ActorFxEmoteArray;
 			}
@@ -964,7 +999,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 1073741824uL;
+			_SetMark |= 2147483648uL;
 			GetOrCreatePoco().ActorFxEmoteArray = value;
 			_ActorFxEmoteArrayInited = false;
 		}
@@ -974,7 +1009,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x80000000u) != 0L)
+			if ((_SetMark & 0x100000000L) != 0L)
 			{
 				return PocoInterface.TalkEffectArray;
 			}
@@ -986,7 +1021,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 2147483648uL;
+			_SetMark |= 4294967296uL;
 			GetOrCreatePoco().TalkEffectArray = value;
 		}
 	}
@@ -995,7 +1030,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x100000000L) != 0L)
+			if ((_SetMark & 0x200000000L) != 0L)
 			{
 				return PocoInterface.ActorVisibilityArray;
 			}
@@ -1024,7 +1059,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 4294967296uL;
+			_SetMark |= 8589934592uL;
 			GetOrCreatePoco().ActorVisibilityArray = value;
 			_ActorVisibilityArrayInited = false;
 		}
@@ -1034,7 +1069,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x200000000L) != 0L)
+			if ((_SetMark & 0x400000000L) != 0L)
 			{
 				return PocoInterface.OptionInteractionType;
 			}
@@ -1046,7 +1081,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 8589934592uL;
+			_SetMark |= 17179869184uL;
 			GetOrCreatePoco().OptionInteractionType = value;
 		}
 	}
@@ -1055,7 +1090,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x400000000L) != 0L)
+			if ((_SetMark & 0x800000000L) != 0L)
 			{
 				return PocoInterface.OptionGroup;
 			}
@@ -1067,7 +1102,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 17179869184uL;
+			_SetMark |= 34359738368uL;
 			GetOrCreatePoco().OptionGroup = value;
 		}
 	}
@@ -1076,7 +1111,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 	{
 		get
 		{
-			if ((_SetMark & 0x800000000L) != 0L)
+			if ((_SetMark & 0x1000000000L) != 0L)
 			{
 				return PocoInterface.PlotKeyId;
 			}
@@ -1088,7 +1123,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 		}
 		set
 		{
-			_SetMark |= 34359738368uL;
+			_SetMark |= 68719476736uL;
 			GetOrCreatePoco().PlotKeyId = value;
 		}
 	}
@@ -1140,6 +1175,7 @@ public class ITalkItemVisualNovelCenterText : ITalkItem
 			CaptionParams = CaptionParams,
 			Actions = Actions,
 			Options = Options,
+			OptionHintText = OptionHintText,
 			Montage = Montage,
 			CameraData = CameraData,
 			FlowTemplate = FlowTemplate,

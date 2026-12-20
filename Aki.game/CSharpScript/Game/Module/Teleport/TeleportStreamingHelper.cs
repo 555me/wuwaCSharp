@@ -253,9 +253,9 @@ public class TeleportStreamingHelper : TeleportContextHolder
 			UWorldPartitionSubsystem val = (UWorldPartitionSubsystem)(object)((subsystem is UWorldPartitionSubsystem) ? subsystem : null);
 			if (val != null)
 			{
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)61, "清理卸载流送单元(开始)", new ReadOnlySpan<(string, object)>(("PhysicalMemory", (object)GameSettingsDeviceRender.Instance.PhysicalGBRam)));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)61, "清理卸载流送单元(开始)", new ReadOnlySpan<(string, object)>(("PhysicalMemory", (object)GameSettingsDeviceRender.Instance.PhysicalGBRam)));
 				val.FlushUnloadingStreamingCells();
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)61, "清理卸载流送单元(结束)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)61, "清理卸载流送单元(结束)", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -340,7 +340,7 @@ public class TeleportStreamingHelper : TeleportContextHolder
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("dataLayers", (dataLayerLabels != null && dataLayerLabels.Num() > 0) ? ((object)dataLayerLabels.Get(0)/*cast due to constrained. prefix*/).ToString() : null);
 		buffer[1] = ("targetGrids", (targetGrids != null && targetGrids.Num() > 0) ? ((object)targetGrids.Get(0)/*cast due to constrained. prefix*/).ToString() : null);
-		instance.Info((ELogModule)200, (ELogAuthor)61, "传送:检测参数", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)203, (ELogAuthor)61, "传送:检测参数", (ReadOnlySpan<(string, object)>)buffer);
 		UWorldSubsystem subsystem = UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UWorldPartitionSubsystem.StaticClass()));
 		UWorldPartitionSubsystem worldPartitionSubsystem = (UWorldPartitionSubsystem)(object)((subsystem is UWorldPartitionSubsystem) ? subsystem : null);
 		UWorldPartitionSubsystem val = worldPartitionSubsystem;
@@ -373,7 +373,7 @@ public class TeleportStreamingHelper : TeleportContextHolder
 						isCheckingPhysics = checkPhysics;
 						if (isCheckingPhysics)
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)61, "传送:检测场景物理体(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)61, "传送:检测场景物理体(开始)", default(ReadOnlySpan<(string, object)>));
 						}
 					}
 					if (isCheckingPhysics)
@@ -384,7 +384,7 @@ public class TeleportStreamingHelper : TeleportContextHolder
 							checkingCall();
 							return;
 						}
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)61, "传送:检测场景物理体(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)61, "传送:检测场景物理体(完成)", default(ReadOnlySpan<(string, object)>));
 					}
 					TimerSystem.GameplayTimeInstance.Remove(timerId);
 					completed.SetResult(value: true);

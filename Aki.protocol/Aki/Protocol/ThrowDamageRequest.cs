@@ -11,11 +11,11 @@ public sealed class ThrowDamageRequest : IMessage<ThrowDamageRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 4;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int CalculateIdFieldNumber = 7;
+	public const int CalculateIdFieldNumber = 1;
 
 	private long calculateId_;
 
@@ -151,15 +151,15 @@ public sealed class ThrowDamageRequest : IMessage<ThrowDamageRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(EntityId);
-		}
 		if (CalculateId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(CalculateId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ThrowDamageRequest : IMessage<ThrowDamageRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				EntityId = input.ReadInt64();
-				break;
-			case 56u:
+			case 8u:
 				CalculateId = input.ReadInt64();
+				break;
+			case 104u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -21,11 +21,6 @@ public struct IFindSunSpiritGridBeginFloor : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFindSunSpiritGridBeginFloor GetRootAsIFindSunSpiritGridBeginFloor(ByteBuffer _bb)
 	{
 		return GetRootAsIFindSunSpiritGridBeginFloor(_bb, default);
@@ -47,53 +42,5 @@ public struct IFindSunSpiritGridBeginFloor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFindSunSpiritGridBeginFloor> CreateIFindSunSpiritGridBeginFloor(FlatBufferBuilder builder, EFindSunSpiritGridType Type = EFindSunSpiritGridType.Empty)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIFindSunSpiritGridBeginFloor(builder);
-	}
-
-	public static void StartIFindSunSpiritGridBeginFloor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EFindSunSpiritGridType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IFindSunSpiritGridBeginFloor> EndIFindSunSpiritGridBeginFloor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFindSunSpiritGridBeginFloor>(builder.EndTable());
-	}
-
-	public IFindSunSpiritGridBeginFloorT UnPack()
-	{
-		IFindSunSpiritGridBeginFloorT findSunSpiritGridBeginFloorT = new IFindSunSpiritGridBeginFloorT();
-		UnPackTo(findSunSpiritGridBeginFloorT);
-		return findSunSpiritGridBeginFloorT;
-	}
-
-	public void UnPackTo(IFindSunSpiritGridBeginFloorT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IFindSunSpiritGridBeginFloor> Pack(FlatBufferBuilder builder, IFindSunSpiritGridBeginFloorT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFindSunSpiritGridBeginFloor(builder, _o.Type);
 	}
 }

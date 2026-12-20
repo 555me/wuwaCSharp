@@ -13,9 +13,9 @@ public sealed class RogueWhiteCatLimitedUpdateNotify : IMessage<RogueWhiteCatLim
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RogueLimitedAwardsFieldNumber = 10;
+	public const int RogueLimitedAwardsFieldNumber = 13;
 
-	private static readonly FieldCodec<RogueLimitedAward> _repeated_rogueLimitedAwards_codec = FieldCodec.ForMessage<RogueLimitedAward>(82u, RogueLimitedAward.Parser);
+	private static readonly FieldCodec<RogueLimitedAward> _repeated_rogueLimitedAwards_codec = FieldCodec.ForMessage<RogueLimitedAward>(106u, RogueLimitedAward.Parser);
 
 	private readonly RepeatedField<RogueLimitedAward> rogueLimitedAwards_ = new RepeatedField<RogueLimitedAward>();
 
@@ -160,7 +160,7 @@ public sealed class RogueWhiteCatLimitedUpdateNotify : IMessage<RogueWhiteCatLim
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

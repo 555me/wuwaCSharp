@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIBaseRenderable")]
-[UnrealStructLayout(1696, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1696)]
+[UnrealStructLayout(1712, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1712)]
 public abstract class UUIBaseRenderable : UUIItem, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIBaseRenderable";

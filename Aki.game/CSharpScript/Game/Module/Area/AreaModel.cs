@@ -69,7 +69,7 @@ public class AreaModel : ModelBase
 				Log instance = Log.Instance;
 				Area value = CurAreaInfo.Value;
 				(string, object) reference = ("区域id", value.AreaId);
-				instance.Error((ELogModule)134, (ELogAuthor)7, "[区域.xlsx]当前需要显示的区域提示没有配置对应文本", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)137, (ELogAuthor)7, "[区域.xlsx]当前需要显示的区域提示没有配置对应文本", new ReadOnlySpan<(string, object)>(in reference));
 				return null;
 			}
 			return AreaConfig.Instance.GetAreaLocalName(CurAreaDisplayNameId);
@@ -289,7 +289,7 @@ public class AreaModel : ModelBase
 			reference = ("CurAreaId", num);
 			buffer[1] = ("BlockedAreaId", inAreaId);
 			buffer[2] = ("StreamingBlockedAreas", StreamingBlockedAreas);
-			instance.Error((ELogModule)134, (ELogAuthor)73, "传送时应该完成流送的Volume加载完成并触发BeginPlay", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)137, (ELogAuthor)73, "传送时应该完成流送的Volume加载完成并触发BeginPlay", (ReadOnlySpan<(string, object)>)buffer);
 			StreamingBlockedAreas.Remove(inAreaId);
 		}
 		Areas[inAreaId] = inArea;
@@ -316,7 +316,7 @@ public class AreaModel : ModelBase
 		reference = ("CurAreaId", num);
 		buffer[1] = ("BlockedAreaId", inAreaId);
 		buffer[2] = ("StreamingBlockedAreas", StreamingBlockedAreas);
-		instance.Error((ELogModule)134, (ELogAuthor)73, "传送时应该完成流送的Volume实际上没有加载出来", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)137, (ELogAuthor)73, "传送时应该完成流送的Volume实际上没有加载出来", (ReadOnlySpan<(string, object)>)buffer);
 		StreamingBlockedAreas.Add(inAreaId);
 	}
 
@@ -350,7 +350,7 @@ public class AreaModel : ModelBase
 			reference = ("CurAreaId", num);
 			buffer[1] = ("BlockedAreaId", inAreaId);
 			buffer[2] = ("StreamingBlockedAreas", StreamingBlockedAreas);
-			instance.Error((ELogModule)134, (ELogAuthor)73, "传送时应该完成流送的Volume触发了EndPlay", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)137, (ELogAuthor)73, "传送时应该完成流送的Volume触发了EndPlay", (ReadOnlySpan<(string, object)>)buffer);
 			StreamingBlockedAreas.Remove(inAreaId);
 		}
 	}
@@ -416,7 +416,7 @@ public class AreaModel : ModelBase
 		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		if (!CurAreaInfo.HasValue)
 		{
-			Log.Instance.Error((ELogModule)134, (ELogAuthor)10, "区域数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)137, (ELogAuthor)10, "区域数据为空", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		Area value = CurAreaInfo.Value;
@@ -425,7 +425,7 @@ public class AreaModel : ModelBase
 			Log instance = Log.Instance;
 			value = CurAreaInfo.Value;
 			(string, object) reference = ("区域id", value.AreaId);
-			instance.Error((ELogModule)134, (ELogAuthor)10, "[区域.xlsx]当前区域没有配置所属国家id", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)137, (ELogAuthor)10, "[区域.xlsx]当前区域没有配置所属国家id", new ReadOnlySpan<(string, object)>(in reference));
 			return null;
 		}
 		value = CurAreaInfo.Value;

@@ -67,7 +67,7 @@ public class RoguelikeEntranceViewModel
 				RogueInstExtraInfoResponse result = val.GetResult();
 				if (result == null)
 				{
-					Log.Instance.Error((ELogModule)217, (ELogAuthor)38, "RoguelikeInstExtraInfoRequest失败,RoguelikeEntranceView界面初始化失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)220, (ELogAuthor)38, "RoguelikeInstExtraInfoRequest失败,RoguelikeEntranceView界面初始化失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -93,7 +93,7 @@ public class RoguelikeEntranceViewModel
 					}
 					if (list.Count != 1)
 					{
-						Log.Instance.Error((ELogModule)217, (ELogAuthor)38, "RoguelikeInstExtraInfoRequest失败,不存在对应副本信息", new ReadOnlySpan<(string, object)>(("InstanceId", (object)roguelikeEntranceViewModel.InstanceId)));
+						Log.Instance.Error((ELogModule)220, (ELogAuthor)38, "RoguelikeInstExtraInfoRequest失败,不存在对应副本信息", new ReadOnlySpan<(string, object)>(("InstanceId", (object)roguelikeEntranceViewModel.InstanceId)));
 					}
 					else
 					{
@@ -489,7 +489,7 @@ public class RoguelikeEntranceViewModel
 			Nullable rogueCharacterConfig = RoguelikeConfig.Instance.GetRogueCharacterConfig(validRole2);
 			if (!rogueCharacterConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)217, (ELogAuthor)38, "RoguelikeEntranceViewModel初始化失败,角色配置不存在", new ReadOnlySpan<(string, object)>(("RogueRoleId", (object)validRole2)));
+				Log.Instance.Error((ELogModule)220, (ELogAuthor)38, "RoguelikeEntranceViewModel初始化失败,角色配置不存在", new ReadOnlySpan<(string, object)>(("RogueRoleId", (object)validRole2)));
 				continue;
 			}
 			Dictionary<int, int> roleId2ValidRoleId = RoleId2ValidRoleId;

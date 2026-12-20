@@ -11,7 +11,7 @@ public sealed class PlayerPsnInfoGetRequest : IMessage<PlayerPsnInfoGetRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PsnOnlineIdFieldNumber = 13;
+	public const int PsnOnlineIdFieldNumber = 1;
 
 	private string psnOnlineId_ = "";
 
@@ -126,7 +126,7 @@ public sealed class PlayerPsnInfoGetRequest : IMessage<PlayerPsnInfoGetRequest>,
 	{
 		if (PsnOnlineId.Length != 0)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)10);
 			output.WriteString(PsnOnlineId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerPsnInfoGetRequest : IMessage<PlayerPsnInfoGetRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

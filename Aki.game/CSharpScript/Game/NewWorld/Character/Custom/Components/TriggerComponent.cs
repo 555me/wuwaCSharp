@@ -34,7 +34,7 @@ public class TriggerComponent : EntityComponent
 					{
 						foreach (ActionInfo action in Config.Actions)
 						{
-							if ((int)action.Name != 57)
+							if ((int)action.Name != 58)
 							{
 								list.Add(action);
 							}
@@ -79,7 +79,7 @@ public class TriggerComponent : EntityComponent
 					{
 						foreach (ActionInfo action in Config.ExitConfig.Actions)
 						{
-							if ((int)action.Name != 57)
+							if ((int)action.Name != 58)
 							{
 								list.Add(action);
 							}
@@ -127,7 +127,7 @@ public class TriggerComponent : EntityComponent
 		RangeComp = ((EntityComponent)this).Entity.GetComponent<RangeComponent>();
 		if (RangeComp == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[TriggerComponent] RangeComp缺失", new ReadOnlySpan<(string, object)>(("ConfigId", (object)EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[TriggerComponent] RangeComp缺失", new ReadOnlySpan<(string, object)>(("ConfigId", (object)EntityConfigId)));
 			return false;
 		}
 		TriggerComponent? config = Config;

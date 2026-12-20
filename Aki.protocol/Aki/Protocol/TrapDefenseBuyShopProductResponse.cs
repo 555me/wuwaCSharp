@@ -11,11 +11,11 @@ public sealed class TrapDefenseBuyShopProductResponse : IMessage<TrapDefenseBuyS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int ShopInfoFieldNumber = 10;
+	public const int ShopInfoFieldNumber = 2;
 
 	private TrapDefenseShopPanelInfo shopInfo_;
 
@@ -151,15 +151,15 @@ public sealed class TrapDefenseBuyShopProductResponse : IMessage<TrapDefenseBuyS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (shopInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)ShopInfo);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class TrapDefenseBuyShopProductResponse : IMessage<TrapDefenseBuyS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 82u:
+			case 18u:
 				if (shopInfo_ == null)
 				{
 					ShopInfo = new TrapDefenseShopPanelInfo();
 				}
 				input.ReadMessage((IMessage)(object)ShopInfo);
+				break;
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

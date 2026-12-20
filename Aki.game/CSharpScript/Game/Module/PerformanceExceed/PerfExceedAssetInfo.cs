@@ -10,6 +10,10 @@ public class PerfExceedAssetInfo
 
 	public int Emitters;
 
+	public int? MaxInstanceParticles;
+
+	public int? MaxInstanceEmitters;
+
 	public int ActiveInstances;
 
 	public int ScalabilityInstances;

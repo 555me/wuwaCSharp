@@ -10,6 +10,7 @@ public static class TEditorObjectTypeExtensions
 		{
 			TEditorObjectType.BehaviorTreeFragment => "BehaviorTreeFragment", 
 			TEditorObjectType.CommonBt => "CommonBt", 
+			TEditorObjectType.Csv => "Csv", 
 			TEditorObjectType.Entity => "Entity", 
 			TEditorObjectType.EntityTemplate => "EntityTemplate", 
 			TEditorObjectType.Flow => "Flow", 
@@ -46,6 +47,9 @@ public static class TEditorObjectTypeExtensions
 		case "CommonBt":
 			value = TEditorObjectType.CommonBt;
 			return true;
+		case "Csv":
+			value = TEditorObjectType.Csv;
+			return true;
 		case "Entity":
 			value = TEditorObjectType.Entity;
 			return true;
@@ -78,15 +82,20 @@ public static class TEditorObjectTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[10] { "BehaviorTreeFragment", "CommonBt", "Entity", "EntityTemplate", "Flow", "FlowState", "LevelPlay", "Prefab", "PrefabElement", "Quest" };
+		return new string[11]
+		{
+			"BehaviorTreeFragment", "CommonBt", "Csv", "Entity", "EntityTemplate", "Flow", "FlowState", "LevelPlay", "Prefab", "PrefabElement",
+			"Quest"
+		};
 	}
 
 	public static TEditorObjectType[] GetValues()
 	{
-		return new TEditorObjectType[10]
+		return new TEditorObjectType[11]
 		{
 			TEditorObjectType.BehaviorTreeFragment,
 			TEditorObjectType.CommonBt,
+			TEditorObjectType.Csv,
 			TEditorObjectType.Entity,
 			TEditorObjectType.EntityTemplate,
 			TEditorObjectType.Flow,
@@ -100,6 +109,10 @@ public static class TEditorObjectTypeExtensions
 
 	public static string[] GetNames()
 	{
-		return new string[10] { "BehaviorTreeFragment", "CommonBt", "Entity", "EntityTemplate", "Flow", "FlowState", "LevelPlay", "Prefab", "PrefabElement", "Quest" };
+		return new string[11]
+		{
+			"BehaviorTreeFragment", "CommonBt", "Csv", "Entity", "EntityTemplate", "Flow", "FlowState", "LevelPlay", "Prefab", "PrefabElement",
+			"Quest"
+		};
 	}
 }

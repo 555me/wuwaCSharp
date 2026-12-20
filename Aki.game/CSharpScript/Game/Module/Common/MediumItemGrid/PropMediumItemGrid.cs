@@ -30,6 +30,10 @@ public class PropMediumItemGrid : MediumItemGridBase
 
 	public bool? IsProhibit;
 
+	public bool? IsProhibitB;
+
+	public bool? IsBanVisible;
+
 	public LongPressButton? ReduceButtonInfo;
 
 	public bool? IsGreenSelected;
@@ -39,6 +43,8 @@ public class PropMediumItemGrid : MediumItemGridBase
 	public bool? IsCheckTick;
 
 	public bool? IsTimeFlagVisible;
+
+	public long EndTime;
 
 	public bool? IsReceivedFlagVisible;
 

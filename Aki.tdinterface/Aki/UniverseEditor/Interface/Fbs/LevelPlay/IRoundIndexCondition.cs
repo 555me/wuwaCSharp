@@ -34,11 +34,6 @@ public struct IRoundIndexCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRoundIndexCondition GetRootAsIRoundIndexCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIRoundIndexCondition(_bb, default);
@@ -60,60 +55,5 @@ public struct IRoundIndexCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRoundIndexCondition> CreateIRoundIndexCondition(FlatBufferBuilder builder, EDartSkillConditionType Type = EDartSkillConditionType.RemainScoreGe, int Round = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRound(builder, Round);
-		AddType(builder, Type);
-		return EndIRoundIndexCondition(builder);
-	}
-
-	public static void StartIRoundIndexCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartSkillConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRound(FlatBufferBuilder builder, int round)
-	{
-		builder.AddInt(1, round, 0);
-	}
-
-	public static Offset<IRoundIndexCondition> EndIRoundIndexCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRoundIndexCondition>(builder.EndTable());
-	}
-
-	public IRoundIndexConditionT UnPack()
-	{
-		IRoundIndexConditionT roundIndexConditionT = new IRoundIndexConditionT();
-		UnPackTo(roundIndexConditionT);
-		return roundIndexConditionT;
-	}
-
-	public void UnPackTo(IRoundIndexConditionT _o)
-	{
-		_o.Type = Type;
-		_o.Round = Round;
-	}
-
-	public static Offset<IRoundIndexCondition> Pack(FlatBufferBuilder builder, IRoundIndexConditionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRoundIndexCondition(builder, _o.Type, _o.Round);
 	}
 }

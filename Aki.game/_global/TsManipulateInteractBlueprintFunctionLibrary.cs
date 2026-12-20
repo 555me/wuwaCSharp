@@ -158,19 +158,19 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 		CharacterManipulateInteractComponent manipulateInteractComp = GetManipulateInteractComp(entityId);
 		if (manipulateInteractComp == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[StartMechascoutDragInteract] 组件无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[StartMechascoutDragInteract] 组件无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SceneItemExploreInteractComponent getCurrentTarget = manipulateInteractComp.GetCurrentTarget;
 		if (getCurrentTarget == null || (int)getCurrentTarget.Type.GetValueOrDefault() != 8)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[StartMechascoutDragInteract] 无有效交互点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[StartMechascoutDragInteract] 无有效交互点", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		EMechascoutDragType dragType = getCurrentTarget.GetUeDragType();
 		if (dragType == EMechascoutDragType.EMechascoutDragType_MAX)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[StartMechascoutDragInteract] 无效拉拽类型", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[StartMechascoutDragInteract] 无效拉拽类型", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CharacterActorComponent component = EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId);
@@ -181,7 +181,7 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 		Vector val = getCurrentTarget.FindNearestTriggerPoint(component.ActorLocationProxy);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[StartMechascoutDragInteract] 未找到有效触发点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[StartMechascoutDragInteract] 未找到有效触发点", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CharacterCustomActionComponent customActionComp = EntitySystem.Instance.GetComponent<CharacterCustomActionComponent>(entityId);
@@ -230,13 +230,13 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 		CharacterManipulateInteractComponent manipulateInteractComp = GetManipulateInteractComp(entityId);
 		if (manipulateInteractComp == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutInteractActorToSocket] 组件无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutInteractActorToSocket] 组件无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SceneItemExploreInteractComponent sceneItemExploreInteractComponent = manipulateInteractComp.SelectedTargetInternal ?? manipulateInteractComp.BestTargetInternal;
 		if (sceneItemExploreInteractComponent == null || !((EntityComponent)sceneItemExploreInteractComponent).Valid)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutInteractActorToSocket] 无有效交互点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutInteractActorToSocket] 无有效交互点", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CharacterActorComponent component = EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId);
@@ -248,7 +248,7 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 				AActor val = ((EntityComponent)sceneItemExploreInteractComponent).Entity.GetComponent<BaseActorComponent>()?.Owner;
 				if (val == null || !((UnrealObject)val).IsValid())
 				{
-					Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutInteractActorToSocket] 目标Actor无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutInteractActorToSocket] 目标Actor无效", default(ReadOnlySpan<(string, object)>));
 					return false;
 				}
 				val.K2_AttachToComponent((USceneComponent)(object)((ACharacter)component.Actor).Mesh, MechascoutAttachSocket.Value, (EAttachmentRule)1, (EAttachmentRule)1, (EAttachmentRule)1, false, true);
@@ -256,7 +256,7 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 				return true;
 			}
 		}
-		Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutInteractActorToSocket] 角色Mesh无效", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutInteractActorToSocket] 角色Mesh无效", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 
@@ -266,19 +266,19 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 		CharacterManipulateInteractComponent manipulateInteractComp = GetManipulateInteractComp(entityId);
 		if (manipulateInteractComp == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[DetachMechascoutInteractActor] 组件无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[DetachMechascoutInteractActor] 组件无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SceneItemExploreInteractComponent sceneItemExploreInteractComponent = manipulateInteractComp.SelectedTargetInternal ?? manipulateInteractComp.BestTargetInternal;
 		if (sceneItemExploreInteractComponent == null || !((EntityComponent)sceneItemExploreInteractComponent).Valid)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[DetachMechascoutInteractActor] 无有效交互点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[DetachMechascoutInteractActor] 无有效交互点", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		AActor val = ((EntityComponent)sceneItemExploreInteractComponent).Entity.GetComponent<BaseActorComponent>()?.Owner;
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[DetachMechascoutInteractActor] 目标Actor无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[DetachMechascoutInteractActor] 目标Actor无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		val.K2_DetachFromActor((EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
@@ -294,19 +294,19 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 		CharacterManipulateComponent component = EntitySystem.Instance.GetComponent<CharacterManipulateComponent>(entityId);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 组件无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 组件无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		Entity holdingEntity = component.GetHoldingEntity();
 		if (holdingEntity == null || !((ObjectBase)holdingEntity).Valid)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 无有效交互点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 无有效交互点", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SceneItemManipulatableComponent component2 = holdingEntity.GetComponent<SceneItemManipulatableComponent>();
 		if (component2 == null || !((EntityComponent)component2).Valid)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 控物组件无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 控物组件无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CharacterActorComponent component3 = EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId);
@@ -318,7 +318,7 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 				AActor val = holdingEntity.GetComponent<BaseActorComponent>()?.Owner;
 				if (val == null || !((UnrealObject)val).IsValid())
 				{
-					Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 目标Actor无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 目标Actor无效", default(ReadOnlySpan<(string, object)>));
 					return false;
 				}
 				val.K2_AttachToComponent((USceneComponent)(object)((ACharacter)component3.Actor).Mesh, MechascoutManipulateAttachSocket ?? FNameUtil.NONE, (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)2, false, true);
@@ -332,7 +332,7 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 				return true;
 			}
 		}
-		Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 角色Mesh无效", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 角色Mesh无效", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 
@@ -342,25 +342,25 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 		CharacterManipulateComponent component = EntitySystem.Instance.GetComponent<CharacterManipulateComponent>(entityId);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 组件无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[AttachMechascoutManipulateActorToSocket] 组件无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		Entity holdingEntity = component.GetHoldingEntity();
 		if (holdingEntity == null || !((ObjectBase)holdingEntity).Valid)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[DetachMechascoutInteractActor] 无有效交互点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[DetachMechascoutInteractActor] 无有效交互点", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SceneItemManipulatableComponent component2 = holdingEntity.GetComponent<SceneItemManipulatableComponent>();
 		if (component2 == null || !((EntityComponent)component2).Valid)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[DetachMechascoutManipulateActor] 控物组件无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[DetachMechascoutManipulateActor] 控物组件无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		AActor val = holdingEntity.GetComponent<BaseActorComponent>()?.Owner;
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[DetachMechascoutInteractActor] 目标Actor无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[DetachMechascoutInteractActor] 目标Actor无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		val.K2_DetachFromActor((EDetachmentRule)1, (EDetachmentRule)1, (EDetachmentRule)1);
@@ -390,7 +390,7 @@ public class TsManipulateInteractBlueprintFunctionLibrary : UBlueprintFunctionLi
 		CharacterManipulateInteractComponent manipulateInteractComp = GetManipulateInteractComp(entityId);
 		if (manipulateInteractComp == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[EndMechascoutDragInteract] 组件无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[EndMechascoutDragInteract] 组件无效", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

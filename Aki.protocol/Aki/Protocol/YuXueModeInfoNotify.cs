@@ -13,7 +13,7 @@ public sealed class YuXueModeInfoNotify : IMessage<YuXueModeInfoNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GlobalSettingFieldNumber = 1;
+	public const int GlobalSettingFieldNumber = 5;
 
 	private int globalSetting_;
 
@@ -144,7 +144,7 @@ public sealed class YuXueModeInfoNotify : IMessage<YuXueModeInfoNotify>, IMessag
 	{
 		if (GlobalSetting != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(GlobalSetting);
 		}
 		btObjYuXueModeInfos_.WriteTo(ref output, _repeated_btObjYuXueModeInfos_codec);
@@ -205,7 +205,7 @@ public sealed class YuXueModeInfoNotify : IMessage<YuXueModeInfoNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 40u:
 				GlobalSetting = input.ReadInt32();
 				break;
 			case 122u:

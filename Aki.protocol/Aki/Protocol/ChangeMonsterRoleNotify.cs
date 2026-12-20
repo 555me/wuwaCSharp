@@ -11,11 +11,11 @@ public sealed class ChangeMonsterRoleNotify : IMessage<ChangeMonsterRoleNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 2;
+	public const int IdFieldNumber = 1;
 
 	private long id_;
 
-	public const int PlayerIdFieldNumber = 4;
+	public const int PlayerIdFieldNumber = 7;
 
 	private int playerId_;
 
@@ -153,12 +153,12 @@ public sealed class ChangeMonsterRoleNotify : IMessage<ChangeMonsterRoleNotify>,
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(Id);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ChangeMonsterRoleNotify : IMessage<ChangeMonsterRoleNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				Id = input.ReadInt64();
 				break;
-			case 32u:
+			case 56u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

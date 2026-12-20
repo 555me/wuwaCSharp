@@ -69,7 +69,7 @@ internal class WuWaGoMontagePlayer(UAnimInstance animInstance, UAnimMontage mont
 					}
 					goto IL_0157;
 				}
-				Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "Montage_Play 返回长度<=0，未播放", new ReadOnlySpan<(string, object)>(("montage", (object)wuWaGoMontagePlayer.montage)));
+				Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "Montage_Play 返回长度<=0，未播放", new ReadOnlySpan<(string, object)>(("montage", (object)wuWaGoMontagePlayer.montage)));
 				goto end_IL_000e;
 				IL_0157:
 				val.GetResult();
@@ -166,7 +166,7 @@ internal class WuWaGoMontagePlayer(UAnimInstance animInstance, UAnimMontage mont
 
 	private void OnTimeout(float delta)
 	{
-		Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "Montage 超时兜底触发", new ReadOnlySpan<(string, object)>(("montage", (object)montage)));
+		Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "Montage 超时兜底触发", new ReadOnlySpan<(string, object)>(("montage", (object)montage)));
 		Finish();
 	}
 

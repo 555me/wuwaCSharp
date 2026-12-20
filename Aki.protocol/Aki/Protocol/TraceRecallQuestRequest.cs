@@ -11,15 +11,15 @@ public sealed class TraceRecallQuestRequest : IMessage<TraceRecallQuestRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TraceTypeFieldNumber = 7;
+	public const int TraceTypeFieldNumber = 5;
 
 	private int traceType_;
 
-	public const int RecallQuestIdFieldNumber = 2;
+	public const int RecallQuestIdFieldNumber = 12;
 
 	private int recallQuestId_;
 
-	public const int OperateFieldNumber = 11;
+	public const int OperateFieldNumber = 13;
 
 	private int operate_;
 
@@ -178,19 +178,19 @@ public sealed class TraceRecallQuestRequest : IMessage<TraceRecallQuestRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RecallQuestId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(RecallQuestId);
-		}
 		if (TraceType != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(TraceType);
+		}
+		if (RecallQuestId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(RecallQuestId);
 		}
 		if (Operate != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Operate);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class TraceRecallQuestRequest : IMessage<TraceRecallQuestRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				RecallQuestId = input.ReadInt32();
-				break;
-			case 56u:
+			case 40u:
 				TraceType = input.ReadInt32();
 				break;
-			case 88u:
+			case 96u:
+				RecallQuestId = input.ReadInt32();
+				break;
+			case 104u:
 				Operate = input.ReadInt32();
 				break;
 			}

@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,32 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(128, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 128)]
 public class UKuroUiSceneInfo : UObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetLevelVisible_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool InIsVisible;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 64)]
-	protected ref struct __Init_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint InLevelStreaming;
-
-		[FieldOffset(8)]
-		public FString InLevelName;
-
-		[FieldOffset(24)]
-		public FString OptionalName;
-
-		[FieldOffset(40)]
-		public FVector InLocation;
-
-		[FieldOffset(56)]
-		public nint InWorld;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroRenderingRuntimeBPPlugin.KuroUiSceneInfo";
 
 	private static nint _ClassPtr;
@@ -58,18 +31,6 @@ public class UKuroUiSceneInfo : UObject, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_LevelStreaming;
 
 	internal static int __PropertyOffset_World;
-
-	private static nint __SetLevelVisible_NativeFunctionPtr;
-
-	private static nint __OnLevelVisible_NativeFunctionPtr;
-
-	private static nint __OnLevelLoad_NativeFunctionPtr;
-
-	private static nint __OnLevelInVisible_NativeFunctionPtr;
-
-	private static nint __Init_NativeFunctionPtr;
-
-	private static nint __Destroy_NativeFunctionPtr;
 
 	public unsafe FVector Location
 	{
@@ -182,55 +143,63 @@ public class UKuroUiSceneInfo : UObject, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetLevelVisible(bool InIsVisible)
+	public void SetLevelVisible(bool InIsVisible)
 	{
-		__SetLevelVisible_FunctionParams* ptr = (__SetLevelVisible_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetLevelVisible_NativeFunctionPtr, ptr);
-		ptr->InIsVisible = InIsVisible;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetLevelVisible_NativeFunctionPtr, ptr);
+		__SetLevelVisible_Internal(NativePtr, InIsVisible);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void OnLevelVisible()
+	public void OnLevelVisible()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnLevelVisible_NativeFunctionPtr, null);
+		__OnLevelVisible_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void OnLevelLoad()
+	public void OnLevelLoad()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnLevelLoad_NativeFunctionPtr, null);
+		__OnLevelLoad_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void OnLevelInVisible()
+	public void OnLevelInVisible()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnLevelInVisible_NativeFunctionPtr, null);
+		__OnLevelInVisible_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
 	public unsafe void Init(ULevelStreamingDynamic? InLevelStreaming, ref string InLevelName, ref string OptionalName, ref FVector InLocation, UWorld? InWorld)
 	{
-		__Init_FunctionParams* ptr = (__Init_FunctionParams*)(((long)stackalloc byte[79] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Init_NativeFunctionPtr, ptr);
-		ptr->InLevelStreaming = InLevelStreaming?.NativePtr ?? IntPtr.Zero;
-		FString.CopyFrom(&ptr->InLevelName, InLevelName);
-		FString.CopyFrom(&ptr->OptionalName, OptionalName);
-		ptr->InLocation = InLocation;
-		ptr->InWorld = InWorld?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Init_NativeFunctionPtr, ptr);
-		InLevelName = FString.ToString(&ptr->InLevelName);
-		OptionalName = FString.ToString(&ptr->OptionalName);
-		InLocation = ptr->InLocation;
-		UnrealReflectionUtils.DestroyStruct(__Init_NativeFunctionPtr, ptr);
+		FString InLevelName2 = FString.AllocTemp(InLevelName);
+		FString OptionalName2 = FString.AllocTemp(OptionalName);
+		fixed (FVector* ptr = &InLocation)
+		{
+			void* ptr2 = ptr;
+			__Init_Internal(NativePtr, InLevelStreaming?.NativePtr ?? IntPtr.Zero, ref InLevelName2, ref OptionalName2, ref InLocation, InWorld?.NativePtr ?? IntPtr.Zero);
+			InLevelName = FString.ToString(in InLevelName2);
+			FString.NativeDestruct(&InLevelName2);
+			OptionalName = FString.ToString(in OptionalName2);
+			FString.NativeDestruct(&OptionalName2);
+		}
 	}
 
-	[SkipLocalsInit]
-	public unsafe void Destroy()
+	public void Destroy()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Destroy_NativeFunctionPtr, null);
+		__Destroy_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetLevelVisible_Internal(nint @this, bool InIsVisible);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnLevelVisible_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnLevelLoad_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnLevelInVisible_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Init_Internal(nint @this, nint InLevelStreaming, ref FString InLevelName, ref FString OptionalName, ref FVector InLocation, nint InWorld);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Destroy_Internal(nint @this);
 
 	static UKuroUiSceneInfo()
 	{

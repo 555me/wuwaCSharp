@@ -34,11 +34,6 @@ public struct IBaseTime : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBaseTime GetRootAsIBaseTime(ByteBuffer _bb)
 	{
 		return GetRootAsIBaseTime(_bb, default);
@@ -60,60 +55,5 @@ public struct IBaseTime : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBaseTime> CreateIBaseTime(FlatBufferBuilder builder, int Hour = 0, int Minute = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMinute(builder, Minute);
-		AddHour(builder, Hour);
-		return EndIBaseTime(builder);
-	}
-
-	public static void StartIBaseTime(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddHour(FlatBufferBuilder builder, int hour)
-	{
-		builder.AddInt(0, hour, 0);
-	}
-
-	public static void AddMinute(FlatBufferBuilder builder, int minute)
-	{
-		builder.AddInt(1, minute, 0);
-	}
-
-	public static Offset<IBaseTime> EndIBaseTime(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBaseTime>(builder.EndTable());
-	}
-
-	public IBaseTimeT UnPack()
-	{
-		IBaseTimeT baseTimeT = new IBaseTimeT();
-		UnPackTo(baseTimeT);
-		return baseTimeT;
-	}
-
-	public void UnPackTo(IBaseTimeT _o)
-	{
-		_o.Hour = Hour;
-		_o.Minute = Minute;
-	}
-
-	public static Offset<IBaseTime> Pack(FlatBufferBuilder builder, IBaseTimeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBaseTime(builder, _o.Hour, _o.Minute);
 	}
 }

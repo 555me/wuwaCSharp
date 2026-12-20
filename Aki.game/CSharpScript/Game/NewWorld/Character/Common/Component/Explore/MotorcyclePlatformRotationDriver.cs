@@ -39,7 +39,7 @@ public class MotorcyclePlatformRotationDriver : IClear
 		BaseActorComponent actorComponent = exploreComp.ActorComponent;
 		if (component == null || actorComponent == null)
 		{
-			Log.Instance.Warn((ELogModule)243, (ELogAuthor)101, LOG_CONTEXT, new ReadOnlySpan<(string, object)>(("reason", (object)"初始化所需的关键引用缺失")));
+			Log.Instance.Warn((ELogModule)246, (ELogAuthor)101, LOG_CONTEXT, new ReadOnlySpan<(string, object)>(("reason", (object)"初始化所需的关键引用缺失")));
 			return false;
 		}
 		PlatformActorComp = component;
@@ -47,7 +47,7 @@ public class MotorcyclePlatformRotationDriver : IClear
 		PlatformYawInterpSpeed = hook.GetMotorEjectHookInterpSpeed();
 		CaptureMotorAnchor();
 		IsActive = true;
-		Log.Instance.Info((ELogModule)243, (ELogAuthor)101, "[摩托弹射钩锁启动跟随相机]", new ReadOnlySpan<(string, object)>(("InterpSpeed", (object)PlatformYawInterpSpeed)));
+		Log.Instance.Info((ELogModule)246, (ELogAuthor)101, "[摩托弹射钩锁启动跟随相机]", new ReadOnlySpan<(string, object)>(("InterpSpeed", (object)PlatformYawInterpSpeed)));
 		return true;
 	}
 

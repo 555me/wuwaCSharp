@@ -13,15 +13,15 @@ public sealed class BuffItemNotify : IMessage<BuffItemNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemBuffListFieldNumber = 10;
+	public const int ItemBuffListFieldNumber = 8;
 
-	private static readonly FieldCodec<BuffItem> _repeated_itemBuffList_codec = FieldCodec.ForMessage<BuffItem>(82u, BuffItem.Parser);
+	private static readonly FieldCodec<BuffItem> _repeated_itemBuffList_codec = FieldCodec.ForMessage<BuffItem>(66u, BuffItem.Parser);
 
 	private readonly RepeatedField<BuffItem> itemBuffList_ = new RepeatedField<BuffItem>();
 
-	public const int EquipItemListFieldNumber = 8;
+	public const int EquipItemListFieldNumber = 14;
 
-	private static readonly FieldCodec<EquipBuffItem> _repeated_equipItemList_codec = FieldCodec.ForMessage<EquipBuffItem>(66u, EquipBuffItem.Parser);
+	private static readonly FieldCodec<EquipBuffItem> _repeated_equipItemList_codec = FieldCodec.ForMessage<EquipBuffItem>(114u, EquipBuffItem.Parser);
 
 	private readonly RepeatedField<EquipBuffItem> equipItemList_ = new RepeatedField<EquipBuffItem>();
 
@@ -131,8 +131,8 @@ public sealed class BuffItemNotify : IMessage<BuffItemNotify>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		equipItemList_.WriteTo(ref output, _repeated_equipItemList_codec);
 		itemBuffList_.WriteTo(ref output, _repeated_itemBuffList_codec);
+		equipItemList_.WriteTo(ref output, _repeated_equipItemList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -185,10 +185,10 @@ public sealed class BuffItemNotify : IMessage<BuffItemNotify>, IMessage, IEquata
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 66u:
-				equipItemList_.AddEntriesFrom(ref input, _repeated_equipItemList_codec);
-				break;
-			case 82u:
 				itemBuffList_.AddEntriesFrom(ref input, _repeated_itemBuffList_codec);
+				break;
+			case 114u:
+				equipItemList_.AddEntriesFrom(ref input, _repeated_equipItemList_codec);
 				break;
 			}
 		}

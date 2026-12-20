@@ -11,11 +11,11 @@ public sealed class UseSkillFailResponse : IMessage<UseSkillFailResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 11;
+	public const int SkillIdFieldNumber = 9;
 
 	private long skillId_;
 
-	public const int ErrorFieldNumber = 3;
+	public const int ErrorFieldNumber = 2;
 
 	private DErrorResult error_;
 
@@ -153,12 +153,12 @@ public sealed class UseSkillFailResponse : IMessage<UseSkillFailResponse>, IMess
 	{
 		if (error_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Error);
 		}
 		if (SkillId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(SkillId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class UseSkillFailResponse : IMessage<UseSkillFailResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 18u:
 				if (error_ == null)
 				{
 					Error = new DErrorResult();
 				}
 				input.ReadMessage((IMessage)(object)Error);
 				break;
-			case 88u:
+			case 72u:
 				SkillId = input.ReadInt64();
 				break;
 			}

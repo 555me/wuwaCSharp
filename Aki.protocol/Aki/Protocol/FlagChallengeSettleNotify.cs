@@ -15,7 +15,7 @@ public sealed class FlagChallengeSettleNotify : IMessage<FlagChallengeSettleNoti
 
 	private int challengeLevelId_;
 
-	public const int FlagChallengePerRoleLevelInfoFieldNumber = 10;
+	public const int FlagChallengePerRoleLevelInfoFieldNumber = 8;
 
 	private FlagChallengeRoleLevelInfo flagChallengePerRoleLevelInfo_;
 
@@ -158,7 +158,7 @@ public sealed class FlagChallengeSettleNotify : IMessage<FlagChallengeSettleNoti
 		}
 		if (flagChallengePerRoleLevelInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)FlagChallengePerRoleLevelInfo);
 		}
 		if (_unknownFields != null)
@@ -232,7 +232,7 @@ public sealed class FlagChallengeSettleNotify : IMessage<FlagChallengeSettleNoti
 			case 16u:
 				ChallengeLevelId = input.ReadInt32();
 				break;
-			case 82u:
+			case 66u:
 				if (flagChallengePerRoleLevelInfo_ == null)
 				{
 					FlagChallengePerRoleLevelInfo = new FlagChallengeRoleLevelInfo();

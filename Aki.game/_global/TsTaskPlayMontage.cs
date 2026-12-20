@@ -280,7 +280,7 @@ public class TsTaskPlayMontage : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Tree", ((UBTNode)this).TreeAsset);
 			buffer[1] = ("TsMontage", TsMontage);
-			instance2.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayMontage", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayMontage", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (TsMontage == "")
 		{
@@ -404,7 +404,7 @@ public class TsTaskPlayMontage : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 						{
 							if (ServerGmController.Instance.AnimalDebug)
 							{
-								Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayMontage3", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayMontage3", default(ReadOnlySpan<(string, object)>));
 							}
 							StopMontageEmotionBubble();
 							((UBTTask_BlueprintBase)this).FinishExecute(true);
@@ -412,7 +412,7 @@ public class TsTaskPlayMontage : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 					});
 					if (ServerGmController.Instance.AnimalDebug)
 					{
-						Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayMontage2", new ReadOnlySpan<(string, object)>(("PlayingMontageId", (object)PlayingMontageId)));
+						Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayMontage2", new ReadOnlySpan<(string, object)>(("PlayingMontageId", (object)PlayingMontageId)));
 					}
 					if (PlayingMontageId < 0)
 					{
@@ -441,14 +441,14 @@ public class TsTaskPlayMontage : TsTaskAbortImmediatelyBase, IUnrealUObject, IUn
 		{
 			if (ServerGmController.Instance.AnimalDebug)
 			{
-				Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayMontage3", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayMontage3", default(ReadOnlySpan<(string, object)>));
 			}
 			StopMontageEmotionBubble();
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 		}, TsLoopDuration, TsRepeatTimes, false, TsIsAdditiveMontage, TsEndOnBlendOut);
 		if (animalDebug)
 		{
-			Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug PlayMontage2", new ReadOnlySpan<(string, object)>(("PlayingMontageId", (object)PlayingMontageId)));
+			Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug PlayMontage2", new ReadOnlySpan<(string, object)>(("PlayingMontageId", (object)PlayingMontageId)));
 		}
 		if (PlayingMontageId < 0)
 		{

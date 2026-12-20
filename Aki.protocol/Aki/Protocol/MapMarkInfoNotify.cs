@@ -13,39 +13,39 @@ public sealed class MapMarkInfoNotify : IMessage<MapMarkInfoNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoListFieldNumber = 5;
+	public const int InfoListFieldNumber = 11;
 
-	private static readonly FieldCodec<MarkPointInfo> _repeated_infoList_codec = FieldCodec.ForMessage<MarkPointInfo>(42u, MarkPointInfo.Parser);
+	private static readonly FieldCodec<MarkPointInfo> _repeated_infoList_codec = FieldCodec.ForMessage<MarkPointInfo>(90u, MarkPointInfo.Parser);
 
 	private readonly RepeatedField<MarkPointInfo> infoList_ = new RepeatedField<MarkPointInfo>();
 
-	public const int ShowMarkIdsFieldNumber = 6;
+	public const int ShowMarkIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<MapMarkShowInfo> _repeated_showMarkIds_codec = FieldCodec.ForMessage<MapMarkShowInfo>(50u, MapMarkShowInfo.Parser);
+	private static readonly FieldCodec<MapMarkShowInfo> _repeated_showMarkIds_codec = FieldCodec.ForMessage<MapMarkShowInfo>(66u, MapMarkShowInfo.Parser);
 
 	private readonly RepeatedField<MapMarkShowInfo> showMarkIds_ = new RepeatedField<MapMarkShowInfo>();
 
-	public const int UnlockMarkIdsFieldNumber = 9;
+	public const int UnlockMarkIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_unlockMarkIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_unlockMarkIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> unlockMarkIds_ = new RepeatedField<int>();
 
-	public const int EntityMapMarkInfoFieldNumber = 14;
+	public const int EntityMapMarkInfoFieldNumber = 7;
 
-	private static readonly FieldCodec<EntityMapMarkInfoPb> _repeated_entityMapMarkInfo_codec = FieldCodec.ForMessage<EntityMapMarkInfoPb>(114u, EntityMapMarkInfoPb.Parser);
+	private static readonly FieldCodec<EntityMapMarkInfoPb> _repeated_entityMapMarkInfo_codec = FieldCodec.ForMessage<EntityMapMarkInfoPb>(58u, EntityMapMarkInfoPb.Parser);
 
 	private readonly RepeatedField<EntityMapMarkInfoPb> entityMapMarkInfo_ = new RepeatedField<EntityMapMarkInfoPb>();
 
-	public const int SystemMarkHideInfoFieldNumber = 2;
+	public const int SystemMarkHideInfoFieldNumber = 4;
 
-	private static readonly FieldCodec<SystemMarkHideInfoPb> _repeated_systemMarkHideInfo_codec = FieldCodec.ForMessage<SystemMarkHideInfoPb>(18u, SystemMarkHideInfoPb.Parser);
+	private static readonly FieldCodec<SystemMarkHideInfoPb> _repeated_systemMarkHideInfo_codec = FieldCodec.ForMessage<SystemMarkHideInfoPb>(34u, SystemMarkHideInfoPb.Parser);
 
 	private readonly RepeatedField<SystemMarkHideInfoPb> systemMarkHideInfo_ = new RepeatedField<SystemMarkHideInfoPb>();
 
-	public const int CompleteMarkIdsFieldNumber = 4;
+	public const int CompleteMarkIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_completeMarkIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_completeMarkIds_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> completeMarkIds_ = new RepeatedField<int>();
 
@@ -196,11 +196,11 @@ public sealed class MapMarkInfoNotify : IMessage<MapMarkInfoNotify>, IMessage, I
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		systemMarkHideInfo_.WriteTo(ref output, _repeated_systemMarkHideInfo_codec);
-		completeMarkIds_.WriteTo(ref output, _repeated_completeMarkIds_codec);
-		infoList_.WriteTo(ref output, _repeated_infoList_codec);
-		showMarkIds_.WriteTo(ref output, _repeated_showMarkIds_codec);
 		unlockMarkIds_.WriteTo(ref output, _repeated_unlockMarkIds_codec);
 		entityMapMarkInfo_.WriteTo(ref output, _repeated_entityMapMarkInfo_codec);
+		showMarkIds_.WriteTo(ref output, _repeated_showMarkIds_codec);
+		completeMarkIds_.WriteTo(ref output, _repeated_completeMarkIds_codec);
+		infoList_.WriteTo(ref output, _repeated_infoList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -260,25 +260,25 @@ public sealed class MapMarkInfoNotify : IMessage<MapMarkInfoNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 34u:
 				systemMarkHideInfo_.AddEntriesFrom(ref input, _repeated_systemMarkHideInfo_codec);
 				break;
-			case 32u:
-			case 34u:
-				completeMarkIds_.AddEntriesFrom(ref input, _repeated_completeMarkIds_codec);
-				break;
-			case 42u:
-				infoList_.AddEntriesFrom(ref input, _repeated_infoList_codec);
-				break;
+			case 48u:
 			case 50u:
+				unlockMarkIds_.AddEntriesFrom(ref input, _repeated_unlockMarkIds_codec);
+				break;
+			case 58u:
+				entityMapMarkInfo_.AddEntriesFrom(ref input, _repeated_entityMapMarkInfo_codec);
+				break;
+			case 66u:
 				showMarkIds_.AddEntriesFrom(ref input, _repeated_showMarkIds_codec);
 				break;
 			case 72u:
 			case 74u:
-				unlockMarkIds_.AddEntriesFrom(ref input, _repeated_unlockMarkIds_codec);
+				completeMarkIds_.AddEntriesFrom(ref input, _repeated_completeMarkIds_codec);
 				break;
-			case 114u:
-				entityMapMarkInfo_.AddEntriesFrom(ref input, _repeated_entityMapMarkInfo_codec);
+			case 90u:
+				infoList_.AddEntriesFrom(ref input, _repeated_infoList_codec);
 				break;
 			}
 		}

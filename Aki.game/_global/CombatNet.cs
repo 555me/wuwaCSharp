@@ -64,7 +64,7 @@ public class CombatNet : Singleton
 			buffer[0] = ("MessageKey", notifyId);
 			buffer[1] = ("MessageId", notifyId);
 			buffer[2] = ("FunctionName", callBack);
-			instance.Error((ELogModule)143, (ELogAuthor)20, "重复注册函数监听或类型不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)146, (ELogAuthor)20, "重复注册函数监听或类型不匹配", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -103,7 +103,7 @@ public class CombatNet : Singleton
 			buffer[0] = ("MessageKey", notifyId);
 			buffer[1] = ("MessageId", notifyId);
 			buffer[2] = ("FunctionName", callBack);
-			instance.Error((ELogModule)143, (ELogAuthor)20, "不能为组件listener注册预处理函数或类型不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)146, (ELogAuthor)20, "不能为组件listener注册预处理函数或类型不匹配", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -125,7 +125,7 @@ public class CombatNet : Singleton
 			buffer[0] = ("MessageKey", notifyKey);
 			buffer[1] = ("MessageId", notifyId);
 			buffer[2] = ("FunctionName", property);
-			instance.Error((ELogModule)143, (ELogAuthor)20, "CombatMessage notify callback should be static function", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)146, (ELogAuthor)20, "CombatMessage notify callback should be static function", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Common.Proxy;
 
 namespace Aki.Config;
@@ -104,9 +103,9 @@ public class ConfigCommonParamById : IConfigQuery, IStaticVariableResetter
 			ConfigCommon.Reset(HandleId, new LogList<(string, object)>());
 			return (false, null);
 		}
-		var (item, source) = ConfigCommon.GetValue(HandleId, 0, (LogList<(string, object)>)(object)LogPair);
+		var (item, array) = ConfigCommon.GetValue(HandleId, 0, (LogList<(string, object)>)(object)LogPair);
 		ConfigCommon.Reset(HandleId, new LogList<(string, object)>());
-		return (item, source.ToArray());
+		return (item, NoLinq.ToArray<byte>((IEnumerable<byte>)array));
 	}
 
 	public static int? GetIntConfig(string id)

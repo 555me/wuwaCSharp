@@ -13,9 +13,9 @@ public sealed class RollBlockSyncInfoNotify : IMessage<RollBlockSyncInfoNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FullInfosFieldNumber = 9;
+	public const int FullInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<RollBlockGamePlayPbInfo> _repeated_fullInfos_codec = FieldCodec.ForMessage<RollBlockGamePlayPbInfo>(74u, RollBlockGamePlayPbInfo.Parser);
+	private static readonly FieldCodec<RollBlockGamePlayPbInfo> _repeated_fullInfos_codec = FieldCodec.ForMessage<RollBlockGamePlayPbInfo>(122u, RollBlockGamePlayPbInfo.Parser);
 
 	private readonly RepeatedField<RollBlockGamePlayPbInfo> fullInfos_ = new RepeatedField<RollBlockGamePlayPbInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RollBlockSyncInfoNotify : IMessage<RollBlockSyncInfoNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

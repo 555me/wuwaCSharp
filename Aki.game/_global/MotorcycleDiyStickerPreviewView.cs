@@ -34,6 +34,8 @@ public class MotorcycleDiyStickerPreviewView(UiViewInfo viewInfo) : UiViewBase(v
 		public const int TxtItemRewardTitle = 9;
 	}
 
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
+
 	private bool IsNotHidingUi = true;
 
 	private PopupCaptionItem? CaptionItem;
@@ -134,9 +136,19 @@ public class MotorcycleDiyStickerPreviewView(UiViewInfo viewInfo) : UiViewBase(v
 		}
 	}
 
-	protected override void OnHandleLoadScene()
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
 	{
-		InitMotorModel();
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+			InitMotorModel();
+		}
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
 	}
 
 	protected override void OnBeforeShow()
@@ -147,13 +159,8 @@ public class MotorcycleDiyStickerPreviewView(UiViewInfo viewInfo) : UiViewBase(v
 		{
 			MotorGeneralPreview value = PreviewConfig.Value;
 			InitCameraInputData(value.FreeCameraConfig);
-			MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+			MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
 		}
-	}
-
-	protected override void OnHandleReleaseScene()
-	{
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
 	}
 
 	protected override void OnAfterShow()
@@ -174,7 +181,7 @@ public class MotorcycleDiyStickerPreviewView(UiViewInfo viewInfo) : UiViewBase(v
 	protected override void OnBeforeHide()
 	{
 		CameraInputBinding.Unbind();
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: false);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: false);
 	}
 
 	private SkinRewardItemGrid InitGridItem()
@@ -184,11 +191,10 @@ public class MotorcycleDiyStickerPreviewView(UiViewInfo viewInfo) : UiViewBase(v
 
 	private void InitMotorModel()
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		MotorcycleUiModelUtil.Instance.CreateMotor();
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		if (PreviewConfig.HasValue)
 		{
 			MotorGeneralPreview value = PreviewConfig.Value;
@@ -200,7 +206,7 @@ public class MotorcycleDiyStickerPreviewView(UiViewInfo viewInfo) : UiViewBase(v
 				FrameId = frame,
 				StickerIds = stickerArray
 			};
-			MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+			MotorcycleUiModelUtil.Instance.LoadMotorByParam(VehicleSkeletalHandle, param);
 		}
 	}
 

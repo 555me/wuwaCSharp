@@ -11,7 +11,7 @@ public sealed class MatchChangePlayerUiStateRequest : IMessage<MatchChangePlayer
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MatchUiStateFieldNumber = 11;
+	public const int MatchUiStateFieldNumber = 1;
 
 	private EMatchPlayerUiState matchUiState_;
 
@@ -126,7 +126,7 @@ public sealed class MatchChangePlayerUiStateRequest : IMessage<MatchChangePlayer
 	{
 		if (MatchUiState != EMatchPlayerUiState.Wait)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)MatchUiState);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MatchChangePlayerUiStateRequest : IMessage<MatchChangePlayer
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

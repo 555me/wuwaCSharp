@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct WeatherSwitch : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? WeatherCache;
+	private Dictionary<int, int>? WeatherCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -312,13 +311,7 @@ public struct WeatherSwitch : IFlatbufferObject
 	{
 		if (WeatherCache == null)
 		{
-			WeatherCache = WeatherIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WeatherCache = WeatherIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetWeatherFrozenDict()
-	{
-		EnsureWeatherCacheIfNeeded();
-		return WeatherCache;
 	}
 }

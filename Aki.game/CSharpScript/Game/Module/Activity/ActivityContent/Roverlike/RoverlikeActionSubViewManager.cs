@@ -115,7 +115,7 @@ public class RoverlikeActionSubViewManager
 						buffer[0] = ("IncId", obj.incId);
 						buffer[1] = ("Type", obj.subView.SubViewType.ToEnumString());
 						buffer[2] = ("StackSize", obj._003C_003E4__this.SubViewStack.Count);
-						instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 新增行为子界面", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 新增行为子界面", (ReadOnlySpan<(string, object)>)buffer);
 						val3 = obj.subView.CreateByResourceIdAsync(obj.subView.ResourceId, obj._003C_003E4__this.HostParentItem);
 						val2 = val3.GetAwaiter();
 						if (!val2.IsCompleted)
@@ -257,7 +257,7 @@ public class RoverlikeActionSubViewManager
 						buffer[0] = ("IncId", obj.incId);
 						buffer[1] = ("Type", obj.subView.SubViewType.ToEnumString());
 						buffer[2] = ("StackSize", obj._003C_003E4__this.SubViewStack.Count);
-						instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 行为子界面完成", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 行为子界面完成", (ReadOnlySpan<(string, object)>)buffer);
 						if (obj.subView.IsShowOrShowing)
 						{
 							val = obj.subView.HideAsync().GetAwaiter();
@@ -420,7 +420,7 @@ public class RoverlikeActionSubViewManager
 		CS_0024_003C_003E8__locals14.subView = RoverlikeActionSubViewFactory.CreateSubView(type);
 		if (CS_0024_003C_003E8__locals14.subView == null)
 		{
-			Log.Instance.Error((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 未注册的子界面类型", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+			Log.Instance.Error((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 未注册的子界面类型", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 			return -1;
 		}
 		CS_0024_003C_003E8__locals14.subView.IncId = CS_0024_003C_003E8__locals14.incId;
@@ -508,7 +508,7 @@ public class RoverlikeActionSubViewManager
 					buffer[0] = ("IncId", roverlikeActionSubViewBase.IncId);
 					buffer[1] = ("Type", roverlikeActionSubViewBase.SubViewType.ToEnumString());
 					buffer[2] = ("StackSize", SubViewStack.Count);
-					instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 完成行为子界面", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 完成行为子界面", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -600,7 +600,7 @@ public class RoverlikeActionSubViewManager
 		buffer[0] = ("IncId", incId);
 		buffer[1] = ("Type", subView.SubViewType.ToEnumString());
 		buffer[2] = ("StackSize", SubViewStack.Count);
-		instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 取消未创建的子界面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 取消未创建的子界面", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void RemoveFromStack(RoverlikeActionSubViewBase subView)

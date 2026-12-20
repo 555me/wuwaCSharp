@@ -13,6 +13,7 @@ public static class EPreloadObjectTypeExtensions
 			EPreloadObjectType.PreloadFlows => "PreloadFlows", 
 			EPreloadObjectType.PreloadMp4s => "PreloadMp4s", 
 			EPreloadObjectType.PreloadLinkResource => "PreloadLinkResource", 
+			EPreloadObjectType.PreloadFightDataTable => "PreloadFightDataTable", 
 			_ => value.ToString(), 
 		};
 	}
@@ -50,6 +51,9 @@ public static class EPreloadObjectTypeExtensions
 		case "PreloadLinkResource":
 			value = EPreloadObjectType.PreloadLinkResource;
 			return true;
+		case "PreloadFightDataTable":
+			value = EPreloadObjectType.PreloadFightDataTable;
+			return true;
 		default:
 			value = EPreloadObjectType.PreloadTrialCharacterForSkill;
 			return false;
@@ -58,23 +62,24 @@ public static class EPreloadObjectTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[5] { "PreloadTrialCharacterForSkill", "PreloadPhantomCharacterForSkill", "PreloadFlows", "PreloadMp4s", "PreloadLinkResource" };
+		return new string[6] { "PreloadTrialCharacterForSkill", "PreloadPhantomCharacterForSkill", "PreloadFlows", "PreloadMp4s", "PreloadLinkResource", "PreloadFightDataTable" };
 	}
 
 	public static EPreloadObjectType[] GetValues()
 	{
-		return new EPreloadObjectType[5]
+		return new EPreloadObjectType[6]
 		{
 			EPreloadObjectType.PreloadTrialCharacterForSkill,
 			EPreloadObjectType.PreloadPhantomCharacterForSkill,
 			EPreloadObjectType.PreloadFlows,
 			EPreloadObjectType.PreloadMp4s,
-			EPreloadObjectType.PreloadLinkResource
+			EPreloadObjectType.PreloadLinkResource,
+			EPreloadObjectType.PreloadFightDataTable
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[5] { "PreloadTrialCharacterForSkill", "PreloadPhantomCharacterForSkill", "PreloadFlows", "PreloadMp4s", "PreloadLinkResource" };
+		return new string[6] { "PreloadTrialCharacterForSkill", "PreloadPhantomCharacterForSkill", "PreloadFlows", "PreloadMp4s", "PreloadLinkResource", "PreloadFightDataTable" };
 	}
 }

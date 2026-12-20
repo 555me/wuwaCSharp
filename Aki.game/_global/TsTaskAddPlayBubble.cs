@@ -42,6 +42,8 @@ public class TsTaskAddPlayBubble : TsTaskAbortImmediatelyBase, IUnrealUObject, I
 
 	private static int __PropertyOffset_StateId;
 
+	private static int __PropertyOffset_WaitTime;
+
 	private static int __PropertyOffset_PbDataIds;
 
 	private TArray<int>? _PbDataIds;
@@ -92,6 +94,19 @@ public class TsTaskAddPlayBubble : TsTaskAbortImmediatelyBase, IUnrealUObject, I
 		set
 		{
 			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_StateId) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe int WaitTime
+	{
+		get
+		{
+			return *(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_WaitTime);
+		}
+		set
+		{
+			*(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_WaitTime) = value;
 		}
 	}
 
@@ -284,7 +299,7 @@ public class TsTaskAddPlayBubble : TsTaskAbortImmediatelyBase, IUnrealUObject, I
 			buffer[1] = ("FlowName", TsFlowListName);
 			buffer[2] = ("FlowId", TsFlowId);
 			buffer[3] = ("StateId", TsStateId);
-			instance4.Error((ELogModule)96, (ELogAuthor)51, "禁止添加非自身参与的多人冒泡", (ReadOnlySpan<(string, object)>)buffer);
+			instance4.Error((ELogModule)98, (ELogAuthor)51, "禁止添加非自身参与的多人冒泡", (ReadOnlySpan<(string, object)>)buffer);
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 		}
 		else
@@ -324,8 +339,8 @@ public class TsTaskAddPlayBubble : TsTaskAbortImmediatelyBase, IUnrealUObject, I
 		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0127: Expected Obj, but got Unknown
 		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0141: Expected Obj, but got Unknown
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Expected Obj, but got Unknown
 		List<int> list = new List<int>(TsPbDataIds);
 		CharacterDynamicFlowData characterDynamicFlowData = new CharacterDynamicFlowData();
 		IFlowIndex val = (IFlowIndex)new IBubbleIndex
@@ -357,7 +372,7 @@ public class TsTaskAddPlayBubble : TsTaskAbortImmediatelyBase, IUnrealUObject, I
 			IsRangeFollowEntity = TsIsRangeFollowEntity,
 			TriggerCylinderConfig = ((TsLeaveHeight != 0f) ? val2 : null),
 			Flow = (IBubbleIndex)val,
-			WaitTime = 0,
+			WaitTime = WaitTime,
 			RedDot = false
 		};
 		characterDynamicFlowData.MasterInfo = new DynamicFlowActorInfo

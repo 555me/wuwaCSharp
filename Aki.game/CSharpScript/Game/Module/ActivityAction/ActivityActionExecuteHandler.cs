@@ -101,7 +101,7 @@ public class ActivityActionExecuteHandler
 				buffer[1] = ("ActionId", current.ActionId);
 				buffer[2] = ("Type", current.GetType().Name);
 				buffer[3] = ("DroppedPending", Pending.Size);
-				instance.Error((ELogModule)199, (ELogAuthor)79, "ActivityActionExecuteHandler action 执行失败，中断队列后续条目", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)202, (ELogAuthor)79, "ActivityActionExecuteHandler action 执行失败，中断队列后续条目", (ReadOnlySpan<(string, object)>)buffer);
 				ClearPending();
 				NotifyWorkFinished();
 			}

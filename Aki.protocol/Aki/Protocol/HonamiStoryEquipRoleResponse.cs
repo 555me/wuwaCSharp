@@ -13,7 +13,7 @@ public sealed class HonamiStoryEquipRoleResponse : IMessage<HonamiStoryEquipRole
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
@@ -21,9 +21,9 @@ public sealed class HonamiStoryEquipRoleResponse : IMessage<HonamiStoryEquipRole
 
 	private int activityId_;
 
-	public const int RoleIdFieldNumber = 5;
+	public const int RoleIdFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> roleId_ = new RepeatedField<int>();
 
@@ -169,12 +169,12 @@ public sealed class HonamiStoryEquipRoleResponse : IMessage<HonamiStoryEquipRole
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		roleId_.WriteTo(ref output, _repeated_roleId_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
+		roleId_.WriteTo(ref output, _repeated_roleId_codec);
 		if (ActivityId != 0)
 		{
 			output.WriteRawTag((byte)64);
@@ -246,11 +246,11 @@ public sealed class HonamiStoryEquipRoleResponse : IMessage<HonamiStoryEquipRole
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 40u:
-			case 42u:
-				roleId_.AddEntriesFrom(ref input, _repeated_roleId_codec);
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 58u:
+				roleId_.AddEntriesFrom(ref input, _repeated_roleId_codec);
 				break;
 			case 64u:
 				ActivityId = input.ReadInt32();

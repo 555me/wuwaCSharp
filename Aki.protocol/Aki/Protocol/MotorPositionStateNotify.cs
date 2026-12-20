@@ -11,11 +11,11 @@ public sealed class MotorPositionStateNotify : IMessage<MotorPositionStateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PositionStateFieldNumber = 5;
+	public const int PositionStateFieldNumber = 12;
 
 	private int positionState_;
 
-	public const int EntityIdFieldNumber = 4;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
@@ -153,12 +153,12 @@ public sealed class MotorPositionStateNotify : IMessage<MotorPositionStateNotify
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
 		}
 		if (PositionState != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(PositionState);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MotorPositionStateNotify : IMessage<MotorPositionStateNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 56u:
 				EntityId = input.ReadInt64();
 				break;
-			case 40u:
+			case 96u:
 				PositionState = input.ReadInt32();
 				break;
 			}

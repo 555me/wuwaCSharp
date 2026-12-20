@@ -11,11 +11,11 @@ public sealed class PlayerHandFoundationCoreChangeNotify : IMessage<PlayerHandFo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FromFoundationEntityIdFieldNumber = 13;
+	public const int FromFoundationEntityIdFieldNumber = 3;
 
 	private int fromFoundationEntityId_;
 
-	public const int FoundationCoreInfoFieldNumber = 3;
+	public const int FoundationCoreInfoFieldNumber = 4;
 
 	private FoundationCoreInfo foundationCoreInfo_;
 
@@ -151,15 +151,15 @@ public sealed class PlayerHandFoundationCoreChangeNotify : IMessage<PlayerHandFo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (foundationCoreInfo_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)FoundationCoreInfo);
-		}
 		if (FromFoundationEntityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(FromFoundationEntityId);
+		}
+		if (foundationCoreInfo_ != null)
+		{
+			output.WriteRawTag((byte)34);
+			output.WriteMessage((IMessage)(object)FoundationCoreInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PlayerHandFoundationCoreChangeNotify : IMessage<PlayerHandFo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 24u:
+				FromFoundationEntityId = input.ReadInt32();
+				break;
+			case 34u:
 				if (foundationCoreInfo_ == null)
 				{
 					FoundationCoreInfo = new FoundationCoreInfo();
 				}
 				input.ReadMessage((IMessage)(object)FoundationCoreInfo);
-				break;
-			case 104u:
-				FromFoundationEntityId = input.ReadInt32();
 				break;
 			}
 		}

@@ -155,7 +155,7 @@ public class MotorFightRankData
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
 		if (!roleConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗排行榜角色数据异常", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗排行榜角色数据异常", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return roleConfig;

@@ -17,13 +17,13 @@ public sealed class EntityLivingStatusNotify : IMessage<EntityLivingStatusNotify
 
 	private long id_;
 
-	public const int LivingStatusFieldNumber = 7;
+	public const int LivingStatusFieldNumber = 14;
 
 	private LivingStatus livingStatus_;
 
-	public const int DropVisionItemFieldNumber = 9;
+	public const int DropVisionItemFieldNumber = 4;
 
-	private static readonly FieldCodec<DropVisionItemResult> _repeated_dropVisionItem_codec = FieldCodec.ForMessage<DropVisionItemResult>(74u, DropVisionItemResult.Parser);
+	private static readonly FieldCodec<DropVisionItemResult> _repeated_dropVisionItem_codec = FieldCodec.ForMessage<DropVisionItemResult>(34u, DropVisionItemResult.Parser);
 
 	private readonly RepeatedField<DropVisionItemResult> dropVisionItem_ = new RepeatedField<DropVisionItemResult>();
 
@@ -169,6 +169,7 @@ public sealed class EntityLivingStatusNotify : IMessage<EntityLivingStatusNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		dropVisionItem_.WriteTo(ref output, _repeated_dropVisionItem_codec);
 		if (Id != 0L)
 		{
 			output.WriteRawTag((byte)48);
@@ -176,10 +177,9 @@ public sealed class EntityLivingStatusNotify : IMessage<EntityLivingStatusNotify
 		}
 		if (LivingStatus != LivingStatus.Alive)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)LivingStatus);
 		}
-		dropVisionItem_.WriteTo(ref output, _repeated_dropVisionItem_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class EntityLivingStatusNotify : IMessage<EntityLivingStatusNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 34u:
+				dropVisionItem_.AddEntriesFrom(ref input, _repeated_dropVisionItem_codec);
+				break;
 			case 48u:
 				Id = input.ReadInt64();
 				break;
-			case 56u:
+			case 112u:
 				LivingStatus = (LivingStatus)input.ReadEnum();
-				break;
-			case 74u:
-				dropVisionItem_.AddEntriesFrom(ref input, _repeated_dropVisionItem_codec);
 				break;
 			}
 		}

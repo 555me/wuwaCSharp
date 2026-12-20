@@ -13,9 +13,9 @@ public sealed class FishingNetCabinUpdateNotify : IMessage<FishingNetCabinUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NetCabinItemsFieldNumber = 13;
+	public const int NetCabinItemsFieldNumber = 11;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_netCabinItems_codec = FieldCodec.ForMessage<FishingItemInfo>(106u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_netCabinItems_codec = FieldCodec.ForMessage<FishingItemInfo>(90u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> netCabinItems_ = new RepeatedField<FishingItemInfo>();
 
@@ -160,7 +160,7 @@ public sealed class FishingNetCabinUpdateNotify : IMessage<FishingNetCabinUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

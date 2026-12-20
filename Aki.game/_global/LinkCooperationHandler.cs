@@ -6,7 +6,7 @@ public class LinkCooperationHandler : ICooperationHandler
 {
 	private readonly Dictionary<int, long> TriggerCd = new Dictionary<int, long>();
 
-	public bool Trigger(SceneTeamItem goDownRole, SceneTeamItem goBattleRole)
+	public bool Trigger(SceneTeamItem goDownRole, SceneTeamItem goBattleRole, ICooperationParams? @params = null)
 	{
 		if (!goBattleRole.IsAutoRole())
 		{

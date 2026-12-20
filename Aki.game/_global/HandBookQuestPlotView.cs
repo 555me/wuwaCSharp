@@ -291,7 +291,7 @@ public class HandBookQuestPlotView : UiViewBase
 		int num = ConfigIdList?.Length ?? 0;
 		if (CurrentSelectIndex >= num || CurrentSelectIndex < 0)
 		{
-			Log.Instance.Error((ELogModule)183, (ELogAuthor)5, "HandBookPlot_剧情图鉴选择任务出错", new ReadOnlySpan<(string, object)>(("index:", (object)CurrentSelectIndex)));
+			Log.Instance.Error((ELogModule)186, (ELogAuthor)5, "HandBookPlot_剧情图鉴选择任务出错", new ReadOnlySpan<(string, object)>(("index:", (object)CurrentSelectIndex)));
 			return;
 		}
 		UUIButtonComponent? button = GetButton(5);
@@ -358,7 +358,7 @@ public class HandBookQuestPlotView : UiViewBase
 			IPlotHandBookItem val2 = PlotHandBookFbLru.Get(num4);
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)183, (ELogAuthor)5, "HandBookPlot_剧情图鉴获取任务对应剧情配置出错", new ReadOnlySpan<(string, object)>(("questId:", (object)num4)));
+				Log.Instance.Error((ELogModule)186, (ELogAuthor)5, "HandBookPlot_剧情图鉴获取任务对应剧情配置出错", new ReadOnlySpan<(string, object)>(("questId:", (object)num4)));
 				return;
 			}
 			if (val2.Nodes != null)
@@ -515,14 +515,15 @@ public class HandBookQuestPlotView : UiViewBase
 					List<ActionInfo> flowStateActions = FlowConfig.Instance.GetFlowStateActions(((IFlowIndex)item3.Flow).FlowListName, ((IFlowIndex)item3.Flow).FlowId, item3.Flow.StateId);
 					if (flowStateActions != null)
 					{
-						HandlePlotActions(flowStateActions, num++, key);
+						bool flowStateUseConditionalText = FlowConfig.Instance.GetFlowStateUseConditionalText(((IFlowIndex)item3.Flow).FlowListName, ((IFlowIndex)item3.Flow).FlowId, item3.Flow.StateId);
+						HandlePlotActions(flowStateActions, num++, key, flowStateUseConditionalText);
 					}
 				}
 			}
 		}
 	}
 
-	private void HandlePlotActions(List<ActionInfo> plotActions, int flowIndex, string tidText)
+	private void HandlePlotActions(List<ActionInfo> plotActions, int flowIndex, string tidText, bool useConditionalText)
 	{
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0023: Invalid comparison between Unknown and I4
@@ -540,7 +541,7 @@ public class HandBookQuestPlotView : UiViewBase
 		JumpToTalkId = 0;
 		foreach (ActionInfo plotAction in plotActions)
 		{
-			if ((int)plotAction.Name == 56 || (int)plotAction.Name != 85)
+			if ((int)plotAction.Name == 57 || (int)plotAction.Name != 87)
 			{
 				continue;
 			}
@@ -592,6 +593,7 @@ public class HandBookQuestPlotView : UiViewBase
 						Speaker value2 = val.Value;
 						text = instance.GetConfigTextByTable(ETableText.SpeakerName, value2.Id) ?? "";
 					}
+					text = PublicUtil.Instance.ReplaceFixedText(text, useConditionalText);
 					if (text != " " && text != "")
 					{
 						text += TalkTagString;

@@ -15,7 +15,7 @@ public sealed class FarmGoldLevelPlayRequest : IMessage<FarmGoldLevelPlayRequest
 
 	private int activityId_;
 
-	public const int InstIdFieldNumber = 13;
+	public const int InstIdFieldNumber = 4;
 
 	private int instId_;
 
@@ -158,7 +158,7 @@ public sealed class FarmGoldLevelPlayRequest : IMessage<FarmGoldLevelPlayRequest
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class FarmGoldLevelPlayRequest : IMessage<FarmGoldLevelPlayRequest
 			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 104u:
+			case 32u:
 				InstId = input.ReadInt32();
 				break;
 			}

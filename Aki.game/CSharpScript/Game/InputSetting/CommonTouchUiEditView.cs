@@ -170,7 +170,7 @@ public class CommonTouchUiEditView : UiTickViewBase, ITouchUiEditView
 	{
 		if (openParam == null)
 		{
-			Log.Instance.Error((ELogModule)282, (ELogAuthor)75, "打开CommonTouchUiEditView时未指定OpenParam", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)285, (ELogAuthor)75, "打开CommonTouchUiEditView时未指定OpenParam", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (openParam is TouchUiEditProxy)

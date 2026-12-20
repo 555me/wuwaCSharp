@@ -24,7 +24,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAddControllers_003Ed__12 : IAsyncStateMachine
+	private struct _003CAddControllers_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -63,7 +63,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleQuestUpdateTipsView>, _003CAddControllers_003Ed__12>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleQuestUpdateTipsView>, _003CAddControllers_003Ed__15>(ref val, ref this);
 						return;
 					}
 				}
@@ -110,7 +110,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckPendingShowViews_003Ed__25 : IAsyncStateMachine
+	private struct _003CCheckPendingShowViews_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -189,7 +189,7 @@ public class MissionPanel : BattleChildViewPanel
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckPendingShowViews_003Ed__25>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckPendingShowViews_003Ed__28>(ref val, ref this);
 								return;
 							}
 							goto IL_010a;
@@ -207,7 +207,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckPendingShowViews_003Ed__25>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckPendingShowViews_003Ed__28>(ref val, ref this);
 						return;
 					}
 					goto IL_019a;
@@ -251,7 +251,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitMissionItemView_003Ed__9 : IAsyncStateMachine
+	private struct _003CInitMissionItemView_003Ed__11 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -348,7 +348,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MissionViewItem>, _003CInitMissionItemView_003Ed__9>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MissionViewItem>, _003CInitMissionItemView_003Ed__11>(ref val2, ref this);
 						return;
 					}
 					goto IL_00d3;
@@ -393,7 +393,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitMissionItemView_003Ed__9>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitMissionItemView_003Ed__11>(ref val, ref this);
 						return;
 					}
 					goto IL_0233;
@@ -405,7 +405,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitMissionItemView_003Ed__9>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitMissionItemView_003Ed__11>(ref val, ref this);
 						return;
 					}
 					goto IL_0142;
@@ -417,7 +417,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 5);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitMissionItemView_003Ed__9>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitMissionItemView_003Ed__11>(ref val, ref this);
 						return;
 					}
 					break;
@@ -429,7 +429,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MissionViewItem>, _003CInitMissionItemView_003Ed__9>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MissionViewItem>, _003CInitMissionItemView_003Ed__11>(ref val2, ref this);
 						return;
 					}
 					goto IL_01c4;
@@ -441,7 +441,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 4);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MissionViewItem>, _003CInitMissionItemView_003Ed__9>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MissionViewItem>, _003CInitMissionItemView_003Ed__11>(ref val2, ref this);
 						return;
 					}
 					goto IL_02b5;
@@ -490,7 +490,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__8 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__10 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -502,35 +502,35 @@ public class MissionPanel : BattleChildViewPanel
 
 		private void MoveNext()
 		{
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			MissionPanel missionPanel = _003C_003E4__this;
 			try
@@ -540,26 +540,27 @@ public class MissionPanel : BattleChildViewPanel
 				switch (num)
 				{
 				default:
+					missionPanel.RestoreTrackedQuestWhenReady = missionPanel.RestoreWhenInit && BattleUiModel.Instance.NeedRestoreMissionViewOnLogin;
 					val2 = missionPanel.AddControllers();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__8>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_0077;
+					goto IL_0092;
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0077;
+					goto IL_0092;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e7;
+					goto IL_0102;
 				case 2:
 					{
 						val = _003C_003Eu__1;
@@ -567,7 +568,7 @@ public class MissionPanel : BattleChildViewPanel
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_00e7:
+					IL_0102:
 					val.GetResult();
 					val2 = missionPanel.InitMissionItemView();
 					val = val2.GetAwaiter();
@@ -575,11 +576,11 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__8>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__10>(ref val, ref this);
 						return;
 					}
 					break;
-					IL_0077:
+					IL_0092:
 					val.GetResult();
 					val2 = UniTask.WhenAll(new UniTask[1] { missionPanel.NewDangoAbyssInfo() });
 					val = val2.GetAwaiter();
@@ -587,10 +588,10 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__8>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_00e7;
+					goto IL_0102;
 				}
 				val.GetResult();
 				if (missionPanel.RestoreWhenInit)
@@ -636,7 +637,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CMissionItemViewEndTrackHandle_003Ed__24 : IAsyncStateMachine
+	private struct _003CMissionItemViewEndTrackHandle_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -696,7 +697,7 @@ public class MissionPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewEndTrackHandle_003Ed__24>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewEndTrackHandle_003Ed__27>(ref val, ref this);
 							return;
 						}
 						goto IL_0109;
@@ -706,7 +707,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewEndTrackHandle_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewEndTrackHandle_003Ed__27>(ref val, ref this);
 						return;
 					}
 					goto IL_0178;
@@ -736,7 +737,7 @@ public class MissionPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewEndTrackHandle_003Ed__24>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewEndTrackHandle_003Ed__27>(ref val, ref this);
 							return;
 						}
 						break;
@@ -781,7 +782,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CMissionItemViewRefreshHandle_003Ed__23 : IAsyncStateMachine
+	private struct _003CMissionItemViewRefreshHandle_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -795,15 +796,15 @@ public class MissionPanel : BattleChildViewPanel
 
 		private void MoveNext()
 		{
-			//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0162: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0182: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			MissionPanel missionPanel = _003C_003E4__this;
 			bool result;
@@ -815,8 +816,9 @@ public class MissionPanel : BattleChildViewPanel
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01a3;
+					goto IL_01b4;
 				}
+				missionPanel.UpdatePendingShowViews(process.ShowData);
 				MissionViewItem[] missionItemViews = missionPanel.MissionItemViews;
 				int num2 = 0;
 				while (true)
@@ -831,20 +833,19 @@ public class MissionPanel : BattleChildViewPanel
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewRefreshHandle_003Ed__23>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewRefreshHandle_003Ed__26>(ref val, ref this);
 								return;
 							}
-							goto IL_01a3;
+							goto IL_01b4;
 						}
 						num2++;
 						continue;
 					}
-					missionPanel.UpdatePendingShowViews(process.ShowData);
 					result = true;
 					break;
 				}
 				goto end_IL_000e;
-				IL_01a3:
+				IL_01b4:
 				result = val.GetResult();
 				end_IL_000e:;
 			}
@@ -879,7 +880,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CMissionItemViewStartTrackHandle_003Ed__22 : IAsyncStateMachine
+	private struct _003CMissionItemViewStartTrackHandle_003Ed__25 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -950,7 +951,7 @@ public class MissionPanel : BattleChildViewPanel
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewStartTrackHandle_003Ed__22>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewStartTrackHandle_003Ed__25>(ref val, ref this);
 								return;
 							}
 							goto IL_0185;
@@ -963,7 +964,7 @@ public class MissionPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewStartTrackHandle_003Ed__22>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CMissionItemViewStartTrackHandle_003Ed__25>(ref val, ref this);
 							return;
 						}
 						goto IL_0102;
@@ -1009,7 +1010,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewDangoAbyssInfo_003Ed__36 : IAsyncStateMachine
+	private struct _003CNewDangoAbyssInfo_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1057,7 +1058,7 @@ public class MissionPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<DangoAbyssBattlePanel>, _003CNewDangoAbyssInfo_003Ed__36>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<DangoAbyssBattlePanel>, _003CNewDangoAbyssInfo_003Ed__39>(ref val, ref this);
 							return;
 						}
 						goto IL_00bf;
@@ -1101,7 +1102,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowQuestUpdateTipsHandle_003Ed__30 : IAsyncStateMachine
+	private struct _003CShowQuestUpdateTipsHandle_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1137,7 +1138,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowQuestUpdateTipsHandle_003Ed__30>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowQuestUpdateTipsHandle_003Ed__33>(ref val, ref this);
 						return;
 					}
 				}
@@ -1180,7 +1181,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CStepConditionIndexChange_003Ed__31 : IAsyncStateMachine
+	private struct _003CStepConditionIndexChange_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1217,7 +1218,7 @@ public class MissionPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStepConditionIndexChange_003Ed__31>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStepConditionIndexChange_003Ed__34>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1261,7 +1262,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTryUsePendingViewShow_003Ed__28 : IAsyncStateMachine
+	private struct _003CTryUsePendingViewShow_003Ed__31 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1329,7 +1330,7 @@ public class MissionPanel : BattleChildViewPanel
 				{
 					num = (_003C_003E1__state = 0);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTryUsePendingViewShow_003Ed__28>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTryUsePendingViewShow_003Ed__31>(ref val, ref this);
 					return;
 				}
 				goto IL_011b;
@@ -1366,7 +1367,7 @@ public class MissionPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUpdatePendingShowView_003Ed__29 : IAsyncStateMachine
+	private struct _003CUpdatePendingShowView_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1423,7 +1424,7 @@ public class MissionPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdatePendingShowView_003Ed__29>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdatePendingShowView_003Ed__32>(ref val, ref this);
 							return;
 						}
 						goto IL_00d1;
@@ -1469,6 +1470,8 @@ public class MissionPanel : BattleChildViewPanel
 
 	private bool RestoreWhenInit = true;
 
+	private bool RestoreTrackedQuestWhenReady;
+
 	private readonly MissionPanelControllerBase[] Controllers = new MissionPanelControllerBase[2];
 
 	private readonly MissionViewItem[] MissionItemViews = new MissionViewItem[3];
@@ -1476,6 +1479,11 @@ public class MissionPanel : BattleChildViewPanel
 	private readonly Dictionary<EMissionItemView, List<IMissionItemViewShowData>> PendingShowViewsMap = new Dictionary<EMissionItemView, List<IMissionItemViewShowData>>();
 
 	private DangoAbyssBattlePanel? DangoAbyssBattlePanel;
+
+	protected override void OnStart()
+	{
+		UseRenderableOnStart();
+	}
 
 	protected override void OnRegisterComponent()
 	{
@@ -1494,31 +1502,31 @@ public class MissionPanel : BattleChildViewPanel
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__8))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__10))]
 	public override UniTask InitializeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__8 obj = default;
+		_003CInitializeAsync_003Ed__10 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__8>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__10>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitMissionItemView_003Ed__9))]
+	[AsyncStateMachine(typeof(_003CInitMissionItemView_003Ed__11))]
 	private UniTask InitMissionItemView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitMissionItemView_003Ed__9 obj = default;
+		_003CInitMissionItemView_003Ed__11 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitMissionItemView_003Ed__9>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitMissionItemView_003Ed__11>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1549,17 +1557,42 @@ public class MissionPanel : BattleChildViewPanel
 		RestoreWhenInit = restoreWhenInit;
 	}
 
-	[AsyncStateMachine(typeof(_003CAddControllers_003Ed__12))]
+	private bool TryRestoreTrackedQuestOnLogin()
+	{
+		if (!RestoreTrackedQuestWhenReady)
+		{
+			return true;
+		}
+		if (!GeneralLogicTreeModel.Instance.IsWakeUp)
+		{
+			return false;
+		}
+		Quest? curTrackedQuest = QuestNewModel.Instance.GetCurTrackedQuest();
+		BaseBehaviorTree baseBehaviorTree = curTrackedQuest?.Tree;
+		if (curTrackedQuest != null && (baseBehaviorTree == null || baseBehaviorTree.GetBlackBoard().IsSleeping))
+		{
+			return false;
+		}
+		RestoreTrackedQuestWhenReady = false;
+		BattleUiModel.Instance.NeedRestoreMissionViewOnLogin = false;
+		if (baseBehaviorTree != null)
+		{
+			((PendingProcessController)Controllers[0]).RestoreTrackedQuestOnLogin(baseBehaviorTree.GetBlackBoard().CreateShowData(), baseBehaviorTree.TreeIncId);
+		}
+		return true;
+	}
+
+	[AsyncStateMachine(typeof(_003CAddControllers_003Ed__15))]
 	private UniTask AddControllers()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CAddControllers_003Ed__12 obj = default;
+		_003CAddControllers_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAddControllers_003Ed__12>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAddControllers_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1631,8 +1664,8 @@ public class MissionPanel : BattleChildViewPanel
 
 	public override void OnTickBattleChildViewPanel(float delta)
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		if (GameModeModel.Instance.WorldDoneAndLoadingClosed)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		if (GameModeModel.Instance.WorldDoneAndLoadingClosed && TryRestoreTrackedQuestOnLogin())
 		{
 			UniTaskExtensions.Forget(((PendingProcessController)Controllers[0]).ProcessCacheList());
 			TreeViewTick(delta);
@@ -1665,64 +1698,64 @@ public class MissionPanel : BattleChildViewPanel
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CMissionItemViewStartTrackHandle_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CMissionItemViewStartTrackHandle_003Ed__25))]
 	private UniTask<bool> MissionItemViewStartTrackHandle(MissionItemViewStartTrackProcess processInfo)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CMissionItemViewStartTrackHandle_003Ed__22 obj = default;
+		_003CMissionItemViewStartTrackHandle_003Ed__25 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.processInfo = processInfo;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CMissionItemViewStartTrackHandle_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CMissionItemViewStartTrackHandle_003Ed__25>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CMissionItemViewRefreshHandle_003Ed__23))]
+	[AsyncStateMachine(typeof(_003CMissionItemViewRefreshHandle_003Ed__26))]
 	private UniTask<bool> MissionItemViewRefreshHandle(MissionItemViewRefreshProcess process)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CMissionItemViewRefreshHandle_003Ed__23 obj = default;
+		_003CMissionItemViewRefreshHandle_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.process = process;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CMissionItemViewRefreshHandle_003Ed__23>(ref obj);
+		obj._003C_003Et__builder.Start<_003CMissionItemViewRefreshHandle_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CMissionItemViewEndTrackHandle_003Ed__24))]
+	[AsyncStateMachine(typeof(_003CMissionItemViewEndTrackHandle_003Ed__27))]
 	private UniTask<bool> MissionItemViewEndTrackHandle(MissionItemViewEndTrackProcess processInfo)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CMissionItemViewEndTrackHandle_003Ed__24 obj = default;
+		_003CMissionItemViewEndTrackHandle_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.processInfo = processInfo;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CMissionItemViewEndTrackHandle_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003CMissionItemViewEndTrackHandle_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckPendingShowViews_003Ed__25))]
+	[AsyncStateMachine(typeof(_003CCheckPendingShowViews_003Ed__28))]
 	private UniTask<bool> CheckPendingShowViews(EMissionItemView viewType, MissionItemViewEndTrackProcess processInfo)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckPendingShowViews_003Ed__25 obj = default;
+		_003CCheckPendingShowViews_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.viewType = viewType;
 		obj.processInfo = processInfo;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckPendingShowViews_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckPendingShowViews_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1731,7 +1764,7 @@ public class MissionPanel : BattleChildViewPanel
 		foreach (var (viewType, list2) in PendingShowViewsMap)
 		{
 			int num = FindInPendingViewIndex(viewType, showData.Id);
-			if (num >= 1)
+			if (num >= 0)
 			{
 				list2[num] = showData;
 			}
@@ -1747,13 +1780,13 @@ public class MissionPanel : BattleChildViewPanel
 		return -1;
 	}
 
-	[AsyncStateMachine(typeof(_003CTryUsePendingViewShow_003Ed__28))]
+	[AsyncStateMachine(typeof(_003CTryUsePendingViewShow_003Ed__31))]
 	private UniTask<bool> TryUsePendingViewShow(EMissionItemView viewType, int processId, IMissionItemViewShowData showData, bool bSkipAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CTryUsePendingViewShow_003Ed__28 obj = default;
+		_003CTryUsePendingViewShow_003Ed__31 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.viewType = viewType;
@@ -1761,54 +1794,54 @@ public class MissionPanel : BattleChildViewPanel
 		obj.showData = showData;
 		obj.bSkipAnim = bSkipAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTryUsePendingViewShow_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTryUsePendingViewShow_003Ed__31>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CUpdatePendingShowView_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CUpdatePendingShowView_003Ed__32))]
 	private UniTask<bool> UpdatePendingShowView(EMissionItemView viewType, int processId, bool bSkipAnim)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CUpdatePendingShowView_003Ed__29 obj = default;
+		_003CUpdatePendingShowView_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.viewType = viewType;
 		obj.processId = processId;
 		obj.bSkipAnim = bSkipAnim;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUpdatePendingShowView_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUpdatePendingShowView_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CShowQuestUpdateTipsHandle_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CShowQuestUpdateTipsHandle_003Ed__33))]
 	private UniTask<bool> ShowQuestUpdateTipsHandle(ShowQuestUpdateTipsProcess process)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowQuestUpdateTipsHandle_003Ed__30 obj = default;
+		_003CShowQuestUpdateTipsHandle_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.process = process;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowQuestUpdateTipsHandle_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowQuestUpdateTipsHandle_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CStepConditionIndexChange_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CStepConditionIndexChange_003Ed__34))]
 	private UniTask<bool> StepConditionIndexChange(StepConditionIndexChangeProcess process)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CStepConditionIndexChange_003Ed__31 obj = default;
+		_003CStepConditionIndexChange_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.process = process;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CStepConditionIndexChange_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CStepConditionIndexChange_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1830,11 +1863,11 @@ public class MissionPanel : BattleChildViewPanel
 		TPendingProcess currentProcess = ((PendingProcessController)Controllers[0]).GetCurrentProcess();
 		if (currentProcess == null)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "MissionPanel:任务更新提示结束动画开始时找不到当前正在处理的操作", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "MissionPanel:任务更新提示结束动画开始时找不到当前正在处理的操作", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!(currentProcess is ShowQuestUpdateTipsProcess showQuestUpdateTipsProcess))
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "MissionPanel:任务更新提示结束动画开始时当前正在处理的操作类型异常", new ReadOnlySpan<(string, object)>(("processType", (object)currentProcess.ProcessType)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "MissionPanel:任务更新提示结束动画开始时当前正在处理的操作类型异常", new ReadOnlySpan<(string, object)>(("processType", (object)currentProcess.ProcessType)));
 		}
 		else
 		{
@@ -1852,17 +1885,17 @@ public class MissionPanel : BattleChildViewPanel
 		BattleUiModel.Instance.CheckAndUpdateRule();
 	}
 
-	[AsyncStateMachine(typeof(_003CNewDangoAbyssInfo_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CNewDangoAbyssInfo_003Ed__39))]
 	private UniTask NewDangoAbyssInfo()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewDangoAbyssInfo_003Ed__36 obj = default;
+		_003CNewDangoAbyssInfo_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewDangoAbyssInfo_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewDangoAbyssInfo_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

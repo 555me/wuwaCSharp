@@ -93,13 +93,13 @@ public class PathCurveInfo
 		IEntityData val = CreatureModel.Instance?.GetCompleteEntityData(splineId);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 获取不到样条实体数据", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 获取不到样条实体数据", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
 			return false;
 		}
 		SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)98);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 样条没有启用组件", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 样条没有启用组件", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
 			return false;
 		}
 		if ((int)component.Option.Type != 7)
@@ -108,14 +108,14 @@ public class PathCurveInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("SplineId", splineId);
 			buffer[1] = ("Type", component.Option.Type);
-			instance.Error((ELogModule)74, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 用于初始化载具移动任务的样条不是变速样条", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 用于初始化载具移动任务的样条不是变速样条", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ISplineType option = component.Option;
 		IContinuesVariableSpeedMovementSpline val2 = (IContinuesVariableSpeedMovementSpline)(object)((option is IContinuesVariableSpeedMovementSpline) ? option : null);
 		if (val2 == null || val2.Points.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 样条没有配置移动点", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 样条没有配置移动点", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
 			return false;
 		}
 		SplineConfig = val2;
@@ -126,7 +126,7 @@ public class PathCurveInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("SplineId", splineId);
 			buffer2[1] = ("Type", component.Option.Type);
-			instance2.Error((ELogModule)74, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 变速样条未配置时间路径曲线", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 变速样条未配置时间路径曲线", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		TimeControlCurve = ResourceSystem.Instance.Load<UCurveFloat>(SplineConfig.EntireTimePathConfig.TimePathCurve, "js_undefined");
@@ -137,7 +137,7 @@ public class PathCurveInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("SplineId", splineId);
 			buffer3[1] = ("Type", component.Option.Type);
-			instance3.Error((ELogModule)74, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 时间路径曲线加载失败", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)76, (ELogAuthor)51, "[PathCurveInfo.InitFromSplineId] 时间路径曲线加载失败", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		SplineId = splineId;

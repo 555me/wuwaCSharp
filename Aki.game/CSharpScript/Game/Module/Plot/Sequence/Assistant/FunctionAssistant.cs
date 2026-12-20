@@ -10,7 +10,6 @@ using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Module.Plot.Sequence.Assistant;
 
@@ -742,6 +741,10 @@ public class FunctionAssistant : SeqBaseAssistant
 			ShowLogoTimer.Remove();
 			UiManager.Instance.CloseView(EUiViewName.PlotLogoView);
 		}
+		if (UiManager.Instance.IsViewOpen(EUiViewName.PlotNameView))
+		{
+			UiManager.Instance.CloseView(EUiViewName.PlotNameView);
+		}
 		PlotModel.Instance.PlotWeather.StopAllWeather();
 		PlotModel.Instance.PlotTimeOfDay.OnSeqEnd();
 		Model.FrameEvents.Clear();
@@ -837,12 +840,12 @@ public class FunctionAssistant : SeqBaseAssistant
 		List<ActionInfo> frameEvents = Model.GetFrameEvents(key);
 		if (Model.ActionQueue == null || Model.ActionQueue.Size <= 0)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "ActionQueue为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "ActionQueue为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (Model.ActionQueue.Pop() != key)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "编辑器与Seq帧事件顺序不一致，可能会导致跳过的表现错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "编辑器与Seq帧事件顺序不一致，可能会导致跳过的表现错误", default(ReadOnlySpan<(string, object)>));
 		}
 		if (frameEvents == null || frameEvents.Count == 0)
 		{
@@ -874,7 +877,7 @@ public class FunctionAssistant : SeqBaseAssistant
 		int num = (int)(time * 1000f);
 		if (num < 20)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "展示logo时间过短，不展示", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "展示logo时间过短，不展示", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UiManager.Instance.OpenView(EUiViewName.PlotLogoView);
@@ -952,7 +955,7 @@ public class FunctionAssistant : SeqBaseAssistant
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		if (string.IsNullOrEmpty(spineName))
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:SpineName为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:SpineName为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PlotController.Instance.PlotViewManager.RunWithPlotSubtitleView("PlaySpineAnim", (PlotSubtitleView view) =>
@@ -968,7 +971,7 @@ public class FunctionAssistant : SeqBaseAssistant
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		if (spineArray.Num() <= 0)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:spineArray为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:spineArray为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PlotController.Instance.PlotViewManager.RunWithPlotSubtitleView("PlaySpineAnimInArray", (PlotSubtitleView view) =>
@@ -995,7 +998,7 @@ public class FunctionAssistant : SeqBaseAssistant
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		if (stringArray.Num() <= 0)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:未填入数组，关闭失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:未填入数组，关闭失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PlotController.Instance.PlotViewManager.RunWithPlotSubtitleView("CloseSpineAnimationInArray", (PlotSubtitleView view) =>
@@ -1019,14 +1022,14 @@ public class FunctionAssistant : SeqBaseAssistant
 		buffer[0] = ("levelSequence", levelSequence);
 		buffer[1] = ("boneName", boneName);
 		buffer[2] = ("frame", frame);
-		instance.Info((ELogModule)112, (ELogAuthor)46, "[额外Seq播放]AdditionSeqPlay:", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)46, "[额外Seq播放]AdditionSeqPlay:", (ReadOnlySpan<(string, object)>)buffer);
 		AdditionGenerateDirector(levelSequence, componentName, boneName, frame);
 	}
 
 	public void AdditionSeqEnd()
 	{
 		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[额外Seq播放]AdditionSeqEnd:", new ReadOnlySpan<(string, object)>(("levelSequence", (object)Model.AdditionSeqDirector)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[额外Seq播放]AdditionSeqEnd:", new ReadOnlySpan<(string, object)>(("levelSequence", (object)Model.AdditionSeqDirector)));
 		if (Model.AdditionSeqDirector == null || Model.AdditionSeqDirector.SequencePlayer == null)
 		{
 			return;
@@ -1039,7 +1042,7 @@ public class FunctionAssistant : SeqBaseAssistant
 			{
 				UObject val2 = val.Get(i);
 				AActor val3 = (AActor)(object)((val2 is AActor) ? val2 : null);
-				if (val3 != null && UObjectExtensions.GetWorld((UObject)(object)val3) != null)
+				if (val3 != null && UObjectGlobals.GetWorld((UObject)(object)val3) != null)
 				{
 					val3.K2_DetachFromActor((EDetachmentRule)0, (EDetachmentRule)0, (EDetachmentRule)0);
 				}
@@ -1053,7 +1056,7 @@ public class FunctionAssistant : SeqBaseAssistant
 		ALevelSequenceActor additionSeqDirector = Model.AdditionSeqDirector;
 		if (additionSeqDirector != null && ((UnrealObject)additionSeqDirector).IsValid())
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector 销毁", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector 销毁", default(ReadOnlySpan<(string, object)>));
 			ActorSystem.Instance.Put("AdditionSeqEnd", (AActor)(object)additionSeqDirector, (TClearFunction)null);
 			Model.AdditionSeqDirector = null;
 		}
@@ -1104,7 +1107,7 @@ public class FunctionAssistant : SeqBaseAssistant
 		ULevelSequencePlayer sequencePlayer = Model.AdditionSeqDirector.SequencePlayer;
 		if (sequencePlayer == null || !((UnrealObject)sequencePlayer).IsValid())
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector 没找到Player", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector 没找到Player", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Model.AdditionSeqDirector.PlaybackSettings = val;
@@ -1125,7 +1128,7 @@ public class FunctionAssistant : SeqBaseAssistant
 		TArray<UObject> bindingByTag = Model.AdditionSeqDirector.GetBindingByTag(new FName("Target"), true);
 		if (bindingByTag.Num() <= 0)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector 获取绑定目标 Target", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector 获取绑定目标 Target", default(ReadOnlySpan<(string, object)>));
 			ULevelSequencePlayer sequencePlayer2 = Model.AdditionSeqDirector.SequencePlayer;
 			if (sequencePlayer2 != null)
 			{
@@ -1139,7 +1142,7 @@ public class FunctionAssistant : SeqBaseAssistant
 		TArray<UObject> val4 = ((curLevelSeqActor != null) ? curLevelSeqActor.GetBindingByTag(new FName("Dart"), true) : null);
 		if (val4 == null || val4.Num() <= 0)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector 获取不到要绑定的物品 Dart", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector 获取不到要绑定的物品 Dart", default(ReadOnlySpan<(string, object)>));
 			ULevelSequencePlayer sequencePlayer3 = Model.AdditionSeqDirector.SequencePlayer;
 			if (sequencePlayer3 != null)
 			{
@@ -1159,7 +1162,7 @@ public class FunctionAssistant : SeqBaseAssistant
 			{
 				continue;
 			}
-			if (UObjectExtensions.GetWorld((UObject)(object)val6) != null)
+			if (UObjectGlobals.GetWorld((UObject)(object)val6) != null)
 			{
 				TArray<UActorComponent> val7 = val3.K2_GetComponentsByClass(TSubclassOf<UActorComponent>.op_Implicit(USkeletalMeshComponent.StaticClass()));
 				USkeletalMeshComponent val8 = null;
@@ -1169,7 +1172,7 @@ public class FunctionAssistant : SeqBaseAssistant
 					USkeletalMeshComponent val10 = (USkeletalMeshComponent)(object)((val9 is USkeletalMeshComponent) ? val9 : null);
 					if (val10 != null && ((UnrealUObject)val10).GetFName() == componentName)
 					{
-						Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[额外Seq播放]找到了skeletalComp", new ReadOnlySpan<(string, object)>(("skeletalCompName", (object)val10)));
+						Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[额外Seq播放]找到了skeletalComp", new ReadOnlySpan<(string, object)>(("skeletalCompName", (object)val10)));
 						val8 = val10;
 						break;
 					}
@@ -1185,7 +1188,7 @@ public class FunctionAssistant : SeqBaseAssistant
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector actor NotValid", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[额外Seq播放]AdditionGenerateDirector actor NotValid", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}

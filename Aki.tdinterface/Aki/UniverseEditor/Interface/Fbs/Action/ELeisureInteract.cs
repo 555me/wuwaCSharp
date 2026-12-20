@@ -55,5 +55,7 @@ public enum ELeisureInteract : byte
 	FoxReversePush,
 	FoxAutoJump,
 	MechStunt,
-	MechEscortFly
+	MechEscortFly,
+	PickUpPhoto,
+	BezierMove
 }

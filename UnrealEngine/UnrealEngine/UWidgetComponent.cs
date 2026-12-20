@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/UMG.WidgetComponent")]
-[UnrealStructLayout(1920, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1920)]
+[UnrealStructLayout(2000, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2000)]
 public class UWidgetComponent : UMeshComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/UMG.WidgetComponent";

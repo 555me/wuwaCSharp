@@ -47,11 +47,6 @@ public struct ICustomAoizRadius : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICustomAoizRadius GetRootAsICustomAoizRadius(ByteBuffer _bb)
 	{
 		return GetRootAsICustomAoizRadius(_bb, default);
@@ -73,67 +68,5 @@ public struct ICustomAoizRadius : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICustomAoizRadius> CreateICustomAoizRadius(FlatBufferBuilder builder, int Up = 0, int Down = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDown(builder, Down);
-		AddUp(builder, Up);
-		AddNullMask(builder, NullMask);
-		return EndICustomAoizRadius(builder);
-	}
-
-	public static void StartICustomAoizRadius(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddUp(FlatBufferBuilder builder, int up)
-	{
-		builder.AddInt(0, up, 0);
-	}
-
-	public static void AddDown(FlatBufferBuilder builder, int down)
-	{
-		builder.AddInt(1, down, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ICustomAoizRadius> EndICustomAoizRadius(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICustomAoizRadius>(builder.EndTable());
-	}
-
-	public ICustomAoizRadiusT UnPack()
-	{
-		ICustomAoizRadiusT customAoizRadiusT = new ICustomAoizRadiusT();
-		UnPackTo(customAoizRadiusT);
-		return customAoizRadiusT;
-	}
-
-	public void UnPackTo(ICustomAoizRadiusT _o)
-	{
-		_o.Up = Up;
-		_o.Down = Down;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICustomAoizRadius> Pack(FlatBufferBuilder builder, ICustomAoizRadiusT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICustomAoizRadius(builder, _o.Up, _o.Down, _o.NullMask);
 	}
 }

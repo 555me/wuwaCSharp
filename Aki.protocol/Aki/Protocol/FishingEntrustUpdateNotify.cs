@@ -13,13 +13,13 @@ public sealed class FishingEntrustUpdateNotify : IMessage<FishingEntrustUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntrustsFieldNumber = 1;
+	public const int EntrustsFieldNumber = 9;
 
-	private static readonly Codec<int, FishingEntrustStatus> _map_entrusts_codec = new Codec<int, FishingEntrustStatus>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<FishingEntrustStatus>(16u, (Func<FishingEntrustStatus, int>)((FishingEntrustStatus x) => (int)x), (Func<int, FishingEntrustStatus>)((int x) => (FishingEntrustStatus)x), FishingEntrustStatus.Created), 10u);
+	private static readonly Codec<int, FishingEntrustStatus> _map_entrusts_codec = new Codec<int, FishingEntrustStatus>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<FishingEntrustStatus>(16u, (Func<FishingEntrustStatus, int>)((FishingEntrustStatus x) => (int)x), (Func<int, FishingEntrustStatus>)((int x) => (FishingEntrustStatus)x), FishingEntrustStatus.Created), 74u);
 
 	private readonly MapField<int, FishingEntrustStatus> entrusts_ = new MapField<int, FishingEntrustStatus>();
 
-	public const int TraceEntrustsFieldNumber = 5;
+	public const int TraceEntrustsFieldNumber = 12;
 
 	private int traceEntrusts_;
 
@@ -169,15 +169,15 @@ public sealed class FishingEntrustUpdateNotify : IMessage<FishingEntrustUpdateNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		entrusts_.WriteTo(ref output, _map_entrusts_codec);
 		if (EntrustRefreshRatio != 0)
 		{
 			output.WriteRawTag((byte)16);
 			output.WriteInt32(EntrustRefreshRatio);
 		}
+		entrusts_.WriteTo(ref output, _map_entrusts_codec);
 		if (TraceEntrusts != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TraceEntrusts);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class FishingEntrustUpdateNotify : IMessage<FishingEntrustUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				entrusts_.AddEntriesFrom(ref input, _map_entrusts_codec);
-				break;
 			case 16u:
 				EntrustRefreshRatio = input.ReadInt32();
 				break;
-			case 40u:
+			case 74u:
+				entrusts_.AddEntriesFrom(ref input, _map_entrusts_codec);
+				break;
+			case 96u:
 				TraceEntrusts = input.ReadInt32();
 				break;
 			}

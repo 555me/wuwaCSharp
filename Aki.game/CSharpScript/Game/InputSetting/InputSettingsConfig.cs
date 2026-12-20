@@ -11,6 +11,11 @@ public class InputSettingsConfig : ConfigBase
 
 	public static InputSettingsConfig Instance => _Instance;
 
+	public IReadOnlyList<ActionDefaultKeys>? GetAllActionDefaultKeysConfig()
+	{
+		return ConfigActionDefaultKeysAll.GetConfigList(true);
+	}
+
 	public IReadOnlyList<ActionMapping>? GetAllActionMappingConfig()
 	{
 		return ConfigActionMappingAll.GetConfigList(true);

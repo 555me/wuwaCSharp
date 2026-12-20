@@ -12,15 +12,15 @@ public sealed class EdgeRunnerUpdateNotify : IMessage<EdgeRunnerUpdateNotify>, I
 	public enum DataOneofCase
 	{
 		None = 0,
-		FunctionId = 1,
-		Task = 11
+		FunctionId = 5,
+		Task = 1
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int FunctionIdFieldNumber = 1;
+	public const int FunctionIdFieldNumber = 5;
 
-	public const int TaskFieldNumber = 11;
+	public const int TaskFieldNumber = 1;
 
 	private object data_;
 
@@ -206,15 +206,15 @@ public sealed class EdgeRunnerUpdateNotify : IMessage<EdgeRunnerUpdateNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HasFunctionId)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(FunctionId);
-		}
 		if (dataCase_ == DataOneofCase.Task)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)Task);
+		}
+		if (HasFunctionId)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(FunctionId);
 		}
 		if (_unknownFields != null)
 		{
@@ -285,10 +285,7 @@ public sealed class EdgeRunnerUpdateNotify : IMessage<EdgeRunnerUpdateNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				FunctionId = input.ReadInt32();
-				break;
-			case 90u:
+			case 10u:
 			{
 				ConditionTask conditionTask = new ConditionTask();
 				if (dataCase_ == DataOneofCase.Task)
@@ -299,6 +296,9 @@ public sealed class EdgeRunnerUpdateNotify : IMessage<EdgeRunnerUpdateNotify>, I
 				Task = conditionTask;
 				break;
 			}
+			case 40u:
+				FunctionId = input.ReadInt32();
+				break;
 			}
 		}
 	}

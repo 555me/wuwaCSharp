@@ -11,11 +11,11 @@ public sealed class RoleTowerChallengeSettleResponse : IMessage<RoleTowerChallen
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int ChallengeSettleInfoFieldNumber = 10;
+	public const int ChallengeSettleInfoFieldNumber = 11;
 
 	private RoleTowerChallengeSettleInfo challengeSettleInfo_;
 
@@ -153,12 +153,12 @@ public sealed class RoleTowerChallengeSettleResponse : IMessage<RoleTowerChallen
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (challengeSettleInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)ChallengeSettleInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class RoleTowerChallengeSettleResponse : IMessage<RoleTowerChallen
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 90u:
 				if (challengeSettleInfo_ == null)
 				{
 					ChallengeSettleInfo = new RoleTowerChallengeSettleInfo();

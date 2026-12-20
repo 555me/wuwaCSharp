@@ -11,7 +11,7 @@ public sealed class LivenessResponse : IMessage<LivenessResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LivenessInfoFieldNumber = 1;
+	public const int LivenessInfoFieldNumber = 5;
 
 	private LivenessInfo livenessInfo_;
 
@@ -126,7 +126,7 @@ public sealed class LivenessResponse : IMessage<LivenessResponse>, IMessage, IEq
 	{
 		if (livenessInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)LivenessInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class LivenessResponse : IMessage<LivenessResponse>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

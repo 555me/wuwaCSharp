@@ -22,11 +22,6 @@ public struct IModifyActorMaterialParamByPlayerSplineProgress : IFlatbufferObjec
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IModifyActorMaterialParamByPlayerSplineProgress GetRootAsIModifyActorMaterialParamByPlayerSplineProgress(ByteBuffer _bb)
 	{
 		return GetRootAsIModifyActorMaterialParamByPlayerSplineProgress(_bb, default);
@@ -48,53 +43,5 @@ public struct IModifyActorMaterialParamByPlayerSplineProgress : IFlatbufferObjec
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IModifyActorMaterialParamByPlayerSplineProgress> CreateIModifyActorMaterialParamByPlayerSplineProgress(FlatBufferBuilder builder, ECommonTargetType Type = ECommonTargetType.Player)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIModifyActorMaterialParamByPlayerSplineProgress(builder);
-	}
-
-	public static void StartIModifyActorMaterialParamByPlayerSplineProgress(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IModifyActorMaterialParamByPlayerSplineProgress> EndIModifyActorMaterialParamByPlayerSplineProgress(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IModifyActorMaterialParamByPlayerSplineProgress>(builder.EndTable());
-	}
-
-	public IModifyActorMaterialParamByPlayerSplineProgressT UnPack()
-	{
-		IModifyActorMaterialParamByPlayerSplineProgressT modifyActorMaterialParamByPlayerSplineProgressT = new IModifyActorMaterialParamByPlayerSplineProgressT();
-		UnPackTo(modifyActorMaterialParamByPlayerSplineProgressT);
-		return modifyActorMaterialParamByPlayerSplineProgressT;
-	}
-
-	public void UnPackTo(IModifyActorMaterialParamByPlayerSplineProgressT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IModifyActorMaterialParamByPlayerSplineProgress> Pack(FlatBufferBuilder builder, IModifyActorMaterialParamByPlayerSplineProgressT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIModifyActorMaterialParamByPlayerSplineProgress(builder, _o.Type);
 	}
 }

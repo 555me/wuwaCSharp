@@ -253,7 +253,7 @@ public class ItemHintItem : ItemHintItemBase<ItemRewardInfo>
 				buffer[0] = ("itemId", Data?.ItemId);
 				buffer[1] = ("status", Status);
 				buffer[2] = ("sequence", CurSequencePlayer);
-				instance.Info((ELogModule)53, (ELogAuthor)44, "[ItemHintItem]奖励列表重新可见时暂停条目动画", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)55, (ELogAuthor)44, "[ItemHintItem]奖励列表重新可见时暂停条目动画", (ReadOnlySpan<(string, object)>)buffer);
 				LevelSequencePlayer.PauseSequence();
 			}
 			else
@@ -263,7 +263,7 @@ public class ItemHintItem : ItemHintItemBase<ItemRewardInfo>
 				buffer2[0] = ("itemId", Data?.ItemId);
 				buffer2[1] = ("status", Status);
 				buffer2[2] = ("sequence", CurSequencePlayer);
-				instance2.Info((ELogModule)53, (ELogAuthor)44, "[ItemHintItem]奖励列表不可见时恢复条目动画", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)55, (ELogAuthor)44, "[ItemHintItem]奖励列表不可见时恢复条目动画", (ReadOnlySpan<(string, object)>)buffer2);
 				LevelSequencePlayer.ResumeSequence();
 			}
 		}

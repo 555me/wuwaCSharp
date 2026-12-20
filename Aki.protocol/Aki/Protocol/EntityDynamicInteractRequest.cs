@@ -11,11 +11,11 @@ public sealed class EntityDynamicInteractRequest : IMessage<EntityDynamicInterac
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int OptionGuidFieldNumber = 8;
+	public const int OptionGuidFieldNumber = 1;
 
 	private string optionGuid_ = "";
 
@@ -153,12 +153,12 @@ public sealed class EntityDynamicInteractRequest : IMessage<EntityDynamicInterac
 	{
 		if (OptionGuid.Length != 0)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)10);
 			output.WriteString(OptionGuid);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EntityDynamicInteractRequest : IMessage<EntityDynamicInterac
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 10u:
 				OptionGuid = input.ReadString();
 				break;
-			case 96u:
+			case 24u:
 				EntityId = input.ReadInt64();
 				break;
 			}

@@ -11,11 +11,11 @@ public sealed class RemoveGameplayEffectResponse : IMessage<RemoveGameplayEffect
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 9;
+	public const int ErrCodeFieldNumber = 10;
 
 	private ErrorCode errCode_;
 
-	public const int HandleFieldNumber = 3;
+	public const int HandleFieldNumber = 6;
 
 	private int handle_;
 
@@ -153,12 +153,12 @@ public sealed class RemoveGameplayEffectResponse : IMessage<RemoveGameplayEffect
 	{
 		if (Handle != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Handle);
 		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RemoveGameplayEffectResponse : IMessage<RemoveGameplayEffect
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 48u:
 				Handle = input.ReadInt32();
 				break;
-			case 72u:
+			case 80u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

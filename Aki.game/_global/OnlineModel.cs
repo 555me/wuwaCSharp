@@ -437,6 +437,10 @@ public class OnlineModel : ModelBase
 
 	public void DisableOnline(EDisableOnlineType type, bool enable, int treeId = 0, int nodeId = 0)
 	{
+		if (DisableOnlineSource == null)
+		{
+			return;
+		}
 		if (enable)
 		{
 			bool flag = false;

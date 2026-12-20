@@ -15,7 +15,7 @@ public class LevelConditionPawnInRange : LevelConditionBase
 		}
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		string limitParams = inConditionInfo.GetLimitParams("PawnId");

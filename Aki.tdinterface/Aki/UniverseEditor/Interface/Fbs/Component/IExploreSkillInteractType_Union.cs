@@ -18,5 +18,6 @@ public enum IExploreSkillInteractType_Union : byte
 	IFoxJumpInteractPoint,
 	IMonsterSummonInteractPoint,
 	IExploreSkillEavesdrop,
-	IExploreSkillGraffitiPuzzle
+	IExploreSkillGraffitiPuzzle,
+	IExploreSkillMechaRailParkour
 }

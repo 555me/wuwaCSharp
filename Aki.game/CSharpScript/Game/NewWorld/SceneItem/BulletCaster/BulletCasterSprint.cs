@@ -45,7 +45,7 @@ public class BulletCasterSprint : BulletCasterCommon
 		//IL_02d3: Expected Obj, but got Unknown
 		if (CasterConfig.FlyTime < 20)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "Bullet飞行时间<=0", new ReadOnlySpan<(string, object)>(("OwnerEntityId", (object)((ObjectBase)OwnerEntity).Id)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "Bullet飞行时间<=0", new ReadOnlySpan<(string, object)>(("OwnerEntityId", (object)((ObjectBase)OwnerEntity).Id)));
 			return;
 		}
 		FTransformDouble actorTransform = OwnerEntity.GetComponent<BaseActorComponent>().ActorTransform;
@@ -59,7 +59,7 @@ public class BulletCasterSprint : BulletCasterCommon
 		EntityHandle sceneBulletOwner = BulletController.Instance.GetSceneBulletOwner();
 		if (sceneBulletOwner == null || !sceneBulletOwner.IsInit)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "Bullet生成错误, 找不到场景子弹owner", new ReadOnlySpan<(string, object)>(("OwnerEntityId", (object)((ObjectBase)OwnerEntity).Id)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "Bullet生成错误, 找不到场景子弹owner", new ReadOnlySpan<(string, object)>(("OwnerEntityId", (object)((ObjectBase)OwnerEntity).Id)));
 			return;
 		}
 		val2 = value.GetLocation();

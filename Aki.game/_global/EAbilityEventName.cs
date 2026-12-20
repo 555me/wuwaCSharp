@@ -9,5 +9,6 @@ public enum EAbilityEventName
 	OnGameplayTagChanged,
 	OnAttributeChange,
 	OnBuffMaxStackModifier,
-	BuffStackMaxChanged
+	BuffStackMaxChanged,
+	CustomBattleEvent
 }

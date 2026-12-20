@@ -47,7 +47,7 @@ public abstract class PhantomArenaSkillInteractBase
 				Awaiter<EPhantomArenaSkillInteractExecuteResult> val;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "开始执行Buff交互操作", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "开始执行Buff交互操作", default(ReadOnlySpan<(string, object)>));
 					phantomArenaSkillInteractBase.BattleProxy = proxy;
 					phantomArenaSkillInteractBase.Info = info;
 					phantomArenaSkillInteractBase.Data = phantomArenaSkillInteractBase.Info.GetData();

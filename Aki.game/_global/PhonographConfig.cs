@@ -14,6 +14,11 @@ public class PhonographConfig : ConfigBase
 		return ConfigPhonographMusicAll.GetConfigList(true);
 	}
 
+	public IReadOnlyList<PhonographMusic>? GetMusicListByAlbumId(int albumId)
+	{
+		return ConfigPhonographMusicByAlbumId.GetConfigList(albumId, true);
+	}
+
 	public Nullable GetMusicById(int id)
 	{
 		return ConfigPhonographMusicById.GetConfig(id, true);

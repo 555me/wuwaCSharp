@@ -104,7 +104,7 @@ public class VehicleSceneItemPerformComponent : BaseVehiclePerformComponent
 			buffer[0] = ("VehiclePbDataId", ActorComp?.CreatureData.GetPbDataId());
 			buffer[1] = ("PassengerId", num);
 			buffer[2] = ("Tags", PassengerTagMap[info.PassengerEntity]);
-			instance.Error((ELogModule)243, (ELogAuthor)43, "上次离开载具时Tag未清理", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)43, "上次离开载具时Tag未清理", (ReadOnlySpan<(string, object)>)buffer);
 			RemoveAllTagsForPassenger(info.PassengerEntity);
 		}
 		else
@@ -233,7 +233,7 @@ public class VehicleSceneItemPerformComponent : BaseVehiclePerformComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ConfigId", EntityHandle?.PbDataId);
 		buffer[1] = ("Reason", reason);
-		instance.Info((ELogModule)243, (ELogAuthor)40, "提高载具Tick频率", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)246, (ELogAuthor)40, "提高载具Tick频率", (ReadOnlySpan<(string, object)>)buffer);
 		if (((EntityComponent)this).Entity.GameBudgetManagedToken != 0)
 		{
 			UKuroGameBudgetAllocatorCSharpInterface.MarkActorInFighting(ref ((TsGameBudgetGroupConfig)GameBudgetAllocatorConfigCreator.Instance.TsNormalEntityGroupConfig).GroupName, ((EntityComponent)this).Entity.GameBudgetManagedToken, true);
@@ -246,7 +246,7 @@ public class VehicleSceneItemPerformComponent : BaseVehiclePerformComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ConfigId", EntityHandle?.PbDataId);
 		buffer[1] = ("Reason", reason);
-		instance.Info((ELogModule)243, (ELogAuthor)40, "降低载具Tick频率", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)246, (ELogAuthor)40, "降低载具Tick频率", (ReadOnlySpan<(string, object)>)buffer);
 		if (((EntityComponent)this).Entity.GameBudgetManagedToken != 0)
 		{
 			UKuroGameBudgetAllocatorCSharpInterface.MarkActorInFighting(ref ((TsGameBudgetGroupConfig)GameBudgetAllocatorConfigCreator.Instance.TsNormalEntityGroupConfig).GroupName, ((EntityComponent)this).Entity.GameBudgetManagedToken, false);

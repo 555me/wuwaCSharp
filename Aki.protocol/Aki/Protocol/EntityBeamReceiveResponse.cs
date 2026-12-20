@@ -11,15 +11,15 @@ public sealed class EntityBeamReceiveResponse : IMessage<EntityBeamReceiveRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int ReceiveTypeFieldNumber = 9;
+	public const int ReceiveTypeFieldNumber = 5;
 
 	private EntityBeamReceiveType receiveType_;
 
@@ -178,20 +178,20 @@ public sealed class EntityBeamReceiveResponse : IMessage<EntityBeamReceiveRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt64(EntityId);
+		}
 		if (ReceiveType != EntityBeamReceiveType.BeginAction)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ReceiveType);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class EntityBeamReceiveResponse : IMessage<EntityBeamReceiveRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 8u:
+				EntityId = input.ReadInt64();
+				break;
+			case 40u:
 				ReceiveType = (EntityBeamReceiveType)input.ReadEnum();
 				break;
-			case 80u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 112u:
-				EntityId = input.ReadInt64();
 				break;
 			}
 		}

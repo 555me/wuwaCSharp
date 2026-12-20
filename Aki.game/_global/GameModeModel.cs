@@ -104,6 +104,12 @@ public class GameModeModel : ModelBase
 
 	private readonly Dictionary<EStreamingSourceScaleType, float> StreamingSourceScalingTypes = new Dictionary<EStreamingSourceScaleType, float>();
 
+	private bool SeparateCameraStreamingShapeOverridden;
+
+	private int SeparateCameraStreamingAngle;
+
+	private float SeparateCameraStreamingRadiusCm;
+
 	private readonly Dictionary<EDisableHLODStreamingType, int> DisableHLODStreamingTypes = new Dictionary<EDisableHLODStreamingType, int>();
 
 	private TransitionWithSpineLoadingPb? SpecialTransitionPbInternal;
@@ -676,7 +682,7 @@ public class GameModeModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("loadMapMode", value);
 				buffer[1] = ("MapPath", MapPath);
-				instance.Error((ELogModule)81, (ELogAuthor)73, "f.副本.xlsx表AkiMapSource Sheet 填错LoadMapMode值", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)83, (ELogAuthor)73, "f.副本.xlsx表AkiMapSource Sheet 填错LoadMapMode值", (ReadOnlySpan<(string, object)>)buffer);
 				LoadMapModeInternal = ELoadMapMode.ClientTravel;
 			}
 			else
@@ -733,7 +739,7 @@ public class GameModeModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("添加的Handle", handle);
 		buffer[1] = ("Size", LoadMapHandleMap.Count);
-		instance.Info((ELogModule)81, (ELogAuthor)3, "添加LoadMapHandle", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)3, "添加LoadMapHandle", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
@@ -746,7 +752,7 @@ public class GameModeModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Handle", handle);
 			buffer[1] = ("Size", LoadMapHandleMap?.Count);
-			instance.Error((ELogModule)81, (ELogAuthor)3, "删除LoadMapHandle失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)3, "删除LoadMapHandle失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		int num = LoadMapHandleMap[handle];
@@ -763,7 +769,7 @@ public class GameModeModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("删除的Handle", handle);
 		buffer2[1] = ("Size", LoadMapHandleMap.Count);
-		instance2.Info((ELogModule)81, (ELogAuthor)3, "删除LoadMapHandle", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)83, (ELogAuthor)3, "删除LoadMapHandle", (ReadOnlySpan<(string, object)>)buffer2);
 		return true;
 	}
 
@@ -812,21 +818,23 @@ public class GameModeModel : ModelBase
 		PlayerStartsInternal.Clear();
 	}
 
-	public AActor CreateShapedStreamingSource(int sectorAngle = 100, float loadingRangeScale = 1f)
+	public AActor CreateShapedStreamingSource(int sectorAngle = 100, float loadingRangeScale = 1f, float? radius = null)
 	{
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Expected Obj, but got Unknown
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Expected Obj, but got Unknown
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		FStreamingSourceShape[] shapes = new FStreamingSourceShape[1]
 		{
 			new FStreamingSourceShape
 			{
-				bUseGridLoadingRange = true,
+				bUseGridLoadingRange = !radius.HasValue,
 				LoadingRangeScale = loadingRangeScale,
+				Radius = radius.GetValueOrDefault(),
 				bIsSector = true,
 				SectorAngle = sectorAngle
 			}
@@ -919,7 +927,7 @@ public class GameModeModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Type", type);
 			buffer[1] = ("Scale", scale);
-			instance.Info((ELogModule)82, (ELogAuthor)61, "缩放流送源", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)84, (ELogAuthor)61, "缩放流送源", (ReadOnlySpan<(string, object)>)buffer);
 			StreamingSourceScalingTypes[type] = scale;
 			UpdateStreamingSourceScale();
 		}
@@ -929,7 +937,7 @@ public class GameModeModel : ModelBase
 	{
 		if ((UKuroStaticLibrary.IsLowMemoryDevice() || type != EStreamingSourceScaleType.Plot) && StreamingSourceScalingTypes.Remove(type))
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "清理缩放流送源", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "清理缩放流送源", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 			UpdateStreamingSourceScale(forceUpdate: true);
 		}
 	}
@@ -949,21 +957,99 @@ public class GameModeModel : ModelBase
 		return result;
 	}
 
+	public void SetSeparateCameraStreamingShapeOverride(bool enable, int angle, float radiusCm)
+	{
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		if (enable)
+		{
+			if (!SeparateCameraStreamingShapeOverridden || SeparateCameraStreamingAngle != angle || SeparateCameraStreamingRadiusCm != radiusCm)
+			{
+				SeparateCameraStreamingShapeOverridden = true;
+				SeparateCameraStreamingAngle = angle;
+				SeparateCameraStreamingRadiusCm = radiusCm;
+				ApplySeparateCameraStreamingShapeOverride();
+			}
+		}
+		else
+		{
+			if (!SeparateCameraStreamingShapeOverridden)
+			{
+				return;
+			}
+			SeparateCameraStreamingShapeOverridden = false;
+			AActor? streamingSourceInternal = StreamingSourceInternal;
+			if (streamingSourceInternal != null && ((UnrealObject)streamingSourceInternal).IsValid())
+			{
+				UActorComponent componentByClass = StreamingSourceInternal.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UWorldPartitionStreamingSourceComponent.StaticClass()));
+				UWorldPartitionStreamingSourceComponent val = (UWorldPartitionStreamingSourceComponent)(object)((componentByClass is UWorldPartitionStreamingSourceComponent) ? componentByClass : null);
+				if (val != null && ((UnrealObject)val).IsValid())
+				{
+					WpSlowStreamingControl.Instance.BeforeRestoreMainStreamingSource();
+					val.Shapes.Empty(true);
+				}
+			}
+			UpdateStreamingSourceScale(forceUpdate: true);
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)10, "恢复分屏主流送源配置", new ReadOnlySpan<(string, object)>(("scale", (object)GetStreamingSourceScale())));
+		}
+	}
+
+	private void ApplySeparateCameraStreamingShapeOverride()
+	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Expected Obj, but got Unknown
+		if (!SeparateCameraStreamingShapeOverridden)
+		{
+			return;
+		}
+		AActor? streamingSourceInternal = StreamingSourceInternal;
+		if (streamingSourceInternal != null && ((UnrealObject)streamingSourceInternal).IsValid())
+		{
+			UActorComponent componentByClass = StreamingSourceInternal.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UWorldPartitionStreamingSourceComponent.StaticClass()));
+			UWorldPartitionStreamingSourceComponent val = (UWorldPartitionStreamingSourceComponent)(object)((componentByClass is UWorldPartitionStreamingSourceComponent) ? componentByClass : null);
+			if (val != null && ((UnrealObject)val).IsValid())
+			{
+				val.Shapes.Empty(true);
+				val.Shapes.Add(new FStreamingSourceShape
+				{
+					bUseGridLoadingRange = false,
+					LoadingRangeScale = 1f,
+					Radius = SeparateCameraStreamingRadiusCm,
+					bIsSector = true,
+					SectorAngle = SeparateCameraStreamingAngle
+				});
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("source", ((UnrealUObject)StreamingSourceInternal).GetName());
+				buffer[1] = ("angle", SeparateCameraStreamingAngle);
+				buffer[2] = ("radiusMeters", SeparateCameraStreamingRadiusCm / 100f);
+				instance.Info((ELogModule)84, (ELogAuthor)10, "修改分屏主流送源配置", (ReadOnlySpan<(string, object)>)buffer);
+			}
+		}
+	}
+
 	private void UpdateStreamingSourceScale(bool forceUpdate = false)
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Expected Obj, but got Unknown
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0139: Expected Obj, but got Unknown
-		if (!forceUpdate && StreamingSourceScalingTypes.Count == 0)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Expected Obj, but got Unknown
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Expected Obj, but got Unknown
+		if (SeparateCameraStreamingShapeOverridden || (!forceUpdate && StreamingSourceScalingTypes.Count == 0))
 		{
 			return;
 		}
@@ -981,7 +1067,7 @@ public class GameModeModel : ModelBase
 		if (StreamingSourceScalingTypes.Count > 0)
 		{
 			float streamingSourceScale = GetStreamingSourceScale();
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "更新流送源缩放", new ReadOnlySpan<(string, object)>(("Scale", (object)streamingSourceScale)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "更新流送源缩放", new ReadOnlySpan<(string, object)>(("Scale", (object)streamingSourceScale)));
 			int num = val.Shapes.Num();
 			FStreamingSourceShape val2 = null;
 			FStreamingSourceShape val3 = null;
@@ -1020,7 +1106,7 @@ public class GameModeModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "重置流送源缩放", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "重置流送源缩放", default(ReadOnlySpan<(string, object)>));
 			val.Shapes.Empty(true);
 		}
 	}
@@ -1033,7 +1119,7 @@ public class GameModeModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Type", type);
 			buffer[1] = ("Level", level);
-			instance.Info((ELogModule)82, (ELogAuthor)61, "禁用流送HLOD", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)84, (ELogAuthor)61, "禁用流送HLOD", (ReadOnlySpan<(string, object)>)buffer);
 			DisableHLODStreamingTypes[type] = level;
 			UpdateHLODStreamingToggle();
 		}
@@ -1043,7 +1129,7 @@ public class GameModeModel : ModelBase
 	{
 		if (DisableHLODStreamingTypes.Remove(type))
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "开启流送HLOD", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "开启流送HLOD", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 			UpdateHLODStreamingToggle(forceUpdate: true);
 		}
 	}
@@ -1109,7 +1195,7 @@ public class GameModeModel : ModelBase
 		int hLODStreamingToggleLevel = GetHLODStreamingToggleLevel();
 		if (hLODStreamingToggleLevel > 1)
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "重置HLOD流送", new ReadOnlySpan<(string, object)>(("Level", (object)hLODStreamingToggleLevel)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "重置HLOD流送", new ReadOnlySpan<(string, object)>(("Level", (object)hLODStreamingToggleLevel)));
 			FName[] firstHLODGridNames = WorldDefine.firstHLODGridNames;
 			foreach (FName item in firstHLODGridNames)
 			{
@@ -1123,7 +1209,7 @@ public class GameModeModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "更新HLOD流送", new ReadOnlySpan<(string, object)>(("Level", (object)hLODStreamingToggleLevel)));
+			Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "更新HLOD流送", new ReadOnlySpan<(string, object)>(("Level", (object)hLODStreamingToggleLevel)));
 			FName[] firstHLODGridNames = WorldDefine.secondHLODGridNames;
 			foreach (FName item3 in firstHLODGridNames)
 			{
@@ -1151,7 +1237,7 @@ public class GameModeModel : ModelBase
 		{
 			val.TargetGrids.Add(item6);
 		}
-		Log.Instance.Info((ELogModule)82, (ELogAuthor)61, "更新HLOD流送", new ReadOnlySpan<(string, object)>(("Enabled", (object)(DisableHLODStreamingTypes.Count == 0))));
+		Log.Instance.Info((ELogModule)84, (ELogAuthor)61, "更新HLOD流送", new ReadOnlySpan<(string, object)>(("Enabled", (object)(DisableHLODStreamingTypes.Count == 0))));
 	}
 
 	public void InitStreamingSources()
@@ -1215,6 +1301,7 @@ public class GameModeModel : ModelBase
 			UpdateStreamingSourceScale();
 			UpdateHLODStreamingToggle();
 		}
+		ApplySeparateCameraStreamingShapeOverride();
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 		buffer[0] = ("Location", BornLocation);
@@ -1450,8 +1537,9 @@ public class GameModeModel : ModelBase
 
 	protected override bool OnLeaveLevel()
 	{
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+		WpSlowStreamingControl.Instance.Reset();
 		TempDataLayer.Clear();
 		foreach (string item in DataLayerSet)
 		{
@@ -1484,6 +1572,12 @@ public class GameModeModel : ModelBase
 		CheckRenderAssetsStreamingCompletedTimerIdInternal = null;
 		CheckRenderAssetsTimeoutIdInternal = null;
 		return true;
+	}
+
+	protected override bool OnClear()
+	{
+		WpSlowStreamingControl.Instance.Reset();
+		return ((ModelBase)this).OnClear();
 	}
 
 	protected override bool OnChangeMode()

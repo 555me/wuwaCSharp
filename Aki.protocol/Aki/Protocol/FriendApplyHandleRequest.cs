@@ -13,13 +13,13 @@ public sealed class FriendApplyHandleRequest : IMessage<FriendApplyHandleRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdsFieldNumber = 7;
+	public const int IdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
-	public const int OperatorFieldNumber = 13;
+	public const int OperatorFieldNumber = 11;
 
 	private FriendApplyOperator operator_;
 
@@ -142,12 +142,12 @@ public sealed class FriendApplyHandleRequest : IMessage<FriendApplyHandleRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (Operator != FriendApplyOperator.Approve)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)Operator);
 		}
+		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class FriendApplyHandleRequest : IMessage<FriendApplyHandleRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-			case 58u:
-				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
-				break;
-			case 104u:
+			case 88u:
 				Operator = (FriendApplyOperator)input.ReadEnum();
+				break;
+			case 96u:
+			case 98u:
+				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
 			}
 		}

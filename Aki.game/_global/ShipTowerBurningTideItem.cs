@@ -79,7 +79,7 @@ public class ShipTowerBurningTideItem : UiPanelBase
 
 	private void PlayLevelSequence(string sequenceName)
 	{
-		Log.Instance.Info((ELogModule)260, (ELogAuthor)79, "ShipTowerBurningTideItem 播放序列", new ReadOnlySpan<(string, object)>(("sequenceName", (object)sequenceName)));
+		Log.Instance.Info((ELogModule)263, (ELogAuthor)79, "ShipTowerBurningTideItem 播放序列", new ReadOnlySpan<(string, object)>(("sequenceName", (object)sequenceName)));
 		LevelSequencePlayer?.StopCurrentSequence();
 		LevelSequencePlayer?.PlaySequencePurely(sequenceName);
 	}

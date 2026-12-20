@@ -13,7 +13,7 @@ public class SignalDecodeConfig : ConfigBase
 		Nullable config = ConfigCatchSignalGameplayById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "无法找到捕捉信号的配置", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "无法找到捕捉信号的配置", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -23,7 +23,7 @@ public class SignalDecodeConfig : ConfigBase
 		Nullable config = ConfigCatchSignalDifficultyById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "无法找到捕捉信号难度的配置", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "无法找到捕捉信号难度的配置", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}

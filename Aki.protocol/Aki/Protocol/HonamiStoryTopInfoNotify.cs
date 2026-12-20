@@ -13,13 +13,13 @@ public sealed class HonamiStoryTopInfoNotify : IMessage<HonamiStoryTopInfoNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HonamiStoryTopInfosFieldNumber = 12;
+	public const int HonamiStoryTopInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<HonamiStoryTopInfo> _repeated_honamiStoryTopInfos_codec = FieldCodec.ForMessage<HonamiStoryTopInfo>(98u, HonamiStoryTopInfo.Parser);
+	private static readonly FieldCodec<HonamiStoryTopInfo> _repeated_honamiStoryTopInfos_codec = FieldCodec.ForMessage<HonamiStoryTopInfo>(50u, HonamiStoryTopInfo.Parser);
 
 	private readonly RepeatedField<HonamiStoryTopInfo> honamiStoryTopInfos_ = new RepeatedField<HonamiStoryTopInfo>();
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class HonamiStoryTopInfoNotify : IMessage<HonamiStoryTopInfoNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		honamiStoryTopInfos_.WriteTo(ref output, _repeated_honamiStoryTopInfos_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
 		}
+		honamiStoryTopInfos_.WriteTo(ref output, _repeated_honamiStoryTopInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class HonamiStoryTopInfoNotify : IMessage<HonamiStoryTopInfoNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
-				honamiStoryTopInfos_.AddEntriesFrom(ref input, _repeated_honamiStoryTopInfos_codec);
-				break;
-			case 104u:
+			case 8u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 50u:
+				honamiStoryTopInfos_.AddEntriesFrom(ref input, _repeated_honamiStoryTopInfos_codec);
 				break;
 			}
 		}

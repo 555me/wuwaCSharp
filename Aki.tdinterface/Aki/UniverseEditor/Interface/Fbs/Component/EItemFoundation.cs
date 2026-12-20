@@ -5,5 +5,6 @@ public enum EItemFoundation : byte
 	CategoryMatching,
 	BuildingBlock,
 	PulseDevice,
-	RangeAdsorption
+	RangeAdsorption,
+	ThrowArea
 }

@@ -103,7 +103,7 @@ public class HonamiStoryBackpackLogicController
 					}
 					goto IL_01b6;
 				}
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "Enter TipsWithPlugins Error", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "Enter TipsWithPlugins Error", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_01be:

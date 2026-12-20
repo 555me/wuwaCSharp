@@ -48,7 +48,7 @@ public class GuideStepViewData
 			}
 			if (ViewConfInner == null)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "引导步骤id找不到引导类型数据, 清检查配置", new ReadOnlySpan<(string, object)>(("this.Owner!.Id", (object)Owner.Id)));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "引导步骤id找不到引导类型数据, 清检查配置", new ReadOnlySpan<(string, object)>(("this.Owner!.Id", (object)Owner.Id)));
 			}
 			return ViewConfInner;
 		}
@@ -81,7 +81,7 @@ public class GuideStepViewData
 		GuideStep config = Owner.Config;
 		if (config.ContentType != 4)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, $"引导步骤 {Owner.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, $"引导步骤 {Owner.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -96,7 +96,7 @@ public class GuideStepViewData
 		GuideStep config = Owner.Config;
 		if (config.ContentType != 4)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, $"引导步骤 {Owner.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点(显示用)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, $"引导步骤 {Owner.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点(显示用)", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -111,7 +111,7 @@ public class GuideStepViewData
 		GuideStep config = Owner.Config;
 		if (config.ContentType != 4)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, $"引导步骤 {Owner.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, $"引导步骤 {Owner.Id} 的界面类型不是聚焦引导, 无法添加依附的Ui节点", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

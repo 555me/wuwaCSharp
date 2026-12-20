@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct FishingItem : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ConvertItemCache;
+	private Dictionary<int, int>? ConvertItemCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -573,13 +572,7 @@ public struct FishingItem : IFlatbufferObject
 	{
 		if (ConvertItemCache == null)
 		{
-			ConvertItemCache = ConvertItemIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ConvertItemCache = ConvertItemIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetConvertItemFrozenDict()
-	{
-		EnsureConvertItemCacheIfNeeded();
-		return ConvertItemCache;
 	}
 }

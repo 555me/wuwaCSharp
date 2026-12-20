@@ -11,11 +11,11 @@ public sealed class HonamiStoryPollutionUpdateNotify : IMessage<HonamiStoryPollu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PollutionLevelFieldNumber = 5;
+	public const int PollutionLevelFieldNumber = 14;
 
 	private int pollutionLevel_;
 
-	public const int PollutionStartTimeFieldNumber = 3;
+	public const int PollutionStartTimeFieldNumber = 6;
 
 	private long pollutionStartTime_;
 
@@ -153,12 +153,12 @@ public sealed class HonamiStoryPollutionUpdateNotify : IMessage<HonamiStoryPollu
 	{
 		if (PollutionStartTime != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(PollutionStartTime);
 		}
 		if (PollutionLevel != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(PollutionLevel);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class HonamiStoryPollutionUpdateNotify : IMessage<HonamiStoryPollu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 48u:
 				PollutionStartTime = input.ReadInt64();
 				break;
-			case 40u:
+			case 112u:
 				PollutionLevel = input.ReadInt32();
 				break;
 			}

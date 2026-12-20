@@ -11,11 +11,11 @@ public sealed class MapReplaceMarkRequest : IMessage<MapReplaceMarkRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkIdFieldNumber = 10;
+	public const int MarkIdFieldNumber = 12;
 
 	private int markId_;
 
-	public const int ConfigIdFieldNumber = 6;
+	public const int ConfigIdFieldNumber = 9;
 
 	private int configId_;
 
@@ -153,12 +153,12 @@ public sealed class MapReplaceMarkRequest : IMessage<MapReplaceMarkRequest>, IMe
 	{
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ConfigId);
 		}
 		if (MarkId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(MarkId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MapReplaceMarkRequest : IMessage<MapReplaceMarkRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 72u:
 				ConfigId = input.ReadInt32();
 				break;
-			case 80u:
+			case 96u:
 				MarkId = input.ReadInt32();
 				break;
 			}

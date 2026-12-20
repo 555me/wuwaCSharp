@@ -1,4 +1,4 @@
-using CSharpScript.Game.LevelGamePlay.SceneInteract;
+using Aki.Game.LevelGamePlay.SceneInteract;
 
 namespace CSharpScript.Game.NewWorld.SceneItem.Common.Component;
 

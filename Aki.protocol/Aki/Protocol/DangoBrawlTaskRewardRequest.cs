@@ -13,13 +13,13 @@ public sealed class DangoBrawlTaskRewardRequest : IMessage<DangoBrawlTaskRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 15;
 
 	private int activityId_;
 
-	public const int TaskIdsFieldNumber = 10;
+	public const int TaskIdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class DangoBrawlTaskRewardRequest : IMessage<DangoBrawlTaskRewardR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ActivityId);
 		}
-		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class DangoBrawlTaskRewardRequest : IMessage<DangoBrawlTaskRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 80u:
-			case 82u:
+			case 24u:
+			case 26u:
 				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
+				break;
+			case 120u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

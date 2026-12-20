@@ -11,7 +11,7 @@ public sealed class QuestFocusInfoNotify : IMessage<QuestFocusInfoNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FocusQuestIdFieldNumber = 9;
+	public const int FocusQuestIdFieldNumber = 10;
 
 	private int focusQuestId_;
 
@@ -126,7 +126,7 @@ public sealed class QuestFocusInfoNotify : IMessage<QuestFocusInfoNotify>, IMess
 	{
 		if (FocusQuestId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(FocusQuestId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class QuestFocusInfoNotify : IMessage<QuestFocusInfoNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

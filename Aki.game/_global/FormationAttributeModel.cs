@@ -174,7 +174,7 @@ public class FormationAttributeModel : ModelBase, IFormationAttributeModel
 	{
 		if (!AttributeSet.ContainsKey(attrId))
 		{
-			Log.Instance.Error((ELogModule)144, (ELogAuthor)20, "尝试读取不存在的队伍属性。", new ReadOnlySpan<(string, object)>(("typeId", (object)attrId)));
+			Log.Instance.Error((ELogModule)147, (ELogAuthor)20, "尝试读取不存在的队伍属性。", new ReadOnlySpan<(string, object)>(("typeId", (object)attrId)));
 			return null;
 		}
 		return AttributeSet[attrId];

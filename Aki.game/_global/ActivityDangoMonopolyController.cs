@@ -50,7 +50,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					_003Cdata_003E5__2 = activityDangoMonopolyController.Data;
 					DangoMonopolyDiceRequest val = DangoMonopolyDiceRequest.Create();
 					val.ActivityId = _003Cdata_003E5__2?.Id ?? 0;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19414, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28719, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -66,7 +66,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				DangoMonopolyDiceResponse val3 = (DangoMonopolyDiceResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24491, isShowTip: false))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19760, isShowTip: false))
 				{
 					_003Cdata_003E5__2?.SetIsDangoMoveProcess(isProcess: false);
 				}
@@ -145,7 +145,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					_003Cdata_003E5__2 = activityDangoMonopolyController.Data;
 					DangoMonopolyNextBoardRequest val = DangoMonopolyNextBoardRequest.Create();
 					val.ActivityId = _003Cdata_003E5__2?.Id ?? 0;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19220, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25531, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -161,7 +161,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				DangoMonopolyNextBoardResponse val3 = (DangoMonopolyNextBoardResponse)val2.GetResult();
-				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)18128))
+				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)17475))
 				{
 					_003Cdata_003E5__2?.ProtoEnterNextBoardResponse(val3);
 					activityDangoMonopolyController.RefreshActivityRedDot();
@@ -239,7 +239,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					DangoMonopolyBoardRewardRequest val = DangoMonopolyBoardRewardRequest.Create();
 					val.ActivityId = _003Cdata_003E5__2?.Id ?? 0;
 					val.BoardIds.AddRange((IEnumerable<int>)boardIdList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29315, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17856, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -255,7 +255,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				DangoMonopolyBoardRewardResponse val3 = (DangoMonopolyBoardRewardResponse)val2.GetResult();
-				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26889))
+				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16244))
 				{
 					_003Cdata_003E5__2?.ProtoReceiveBoardRewardResponse(boardIdList);
 					activityDangoMonopolyController.RefreshActivityRedDot();
@@ -330,7 +330,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					_003Cdata_003E5__2 = activityDangoMonopolyController.Data;
 					DangoMonopolyGridRewardRequest val = DangoMonopolyGridRewardRequest.Create();
 					val.ActivityId = _003Cdata_003E5__2?.Id ?? 0;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22355, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22816, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -346,7 +346,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				DangoMonopolyGridRewardResponse val3 = (DangoMonopolyGridRewardResponse)val2.GetResult();
-				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)18776))
+				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19958))
 				{
 					_003Cdata_003E5__2?.ProtoReceiveGridRewardResponse();
 				}
@@ -421,7 +421,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					DangoMonopolyTaskRewardRequest val = DangoMonopolyTaskRewardRequest.Create();
 					val.ActivityId = data?.Id ?? 0;
 					val.TaskIds.AddRange((IEnumerable<int>)taskIdList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28152, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17488, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -437,7 +437,7 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				DangoMonopolyTaskRewardResponse val3 = (DangoMonopolyTaskRewardResponse)val2.GetResult();
-				ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)20830);
+				ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24459);
 			}
 			catch (Exception exception)
 			{
@@ -501,35 +501,35 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22180, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)19431, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoMonopolyTaskUpdateNotify val = (DangoMonopolyTaskUpdateNotify)msg;
 			Data?.ProtoTaskUpdateNotify(new List<DangoMonopolyTaskData>((IEnumerable<DangoMonopolyTaskData>)val.TaskDatas));
 		}));
-		Net.Instance.Register((ENotifyMessageId)23339, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)16860, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoMonopolySceneGridInfoNotify info = (DangoMonopolySceneGridInfoNotify)msg;
 			Data?.ProtoSceneGridInfoNotify(info);
 		}));
-		Net.Instance.Register((ENotifyMessageId)18048, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)26682, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoMonopolyTaskAddNotify val = (DangoMonopolyTaskAddNotify)msg;
 			Data?.ProtoTaskAddNotify((IEnumerable<DangoMonopolyTaskData>)val.TaskDatas);
 		}));
-		Net.Instance.Register((ENotifyMessageId)22199, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)26204, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DangoMonopolyTaskRemoveNotify val = (DangoMonopolyTaskRemoveNotify)msg;
 			Data?.ProtoTaskRemoveNotify((IEnumerable<int>)val.TaskIds);
 		}));
-		Net.Instance.Register((ENotifyMessageId)18485, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)16666, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -540,11 +540,11 @@ public class ActivityDangoMonopolyController : ActivityControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22180);
-		Net.Instance.UnRegister((ENotifyMessageId)23339);
-		Net.Instance.UnRegister((ENotifyMessageId)18048);
-		Net.Instance.UnRegister((ENotifyMessageId)22199);
-		Net.Instance.UnRegister((ENotifyMessageId)18485);
+		Net.Instance.UnRegister((ENotifyMessageId)19431);
+		Net.Instance.UnRegister((ENotifyMessageId)16860);
+		Net.Instance.UnRegister((ENotifyMessageId)26682);
+		Net.Instance.UnRegister((ENotifyMessageId)26204);
+		Net.Instance.UnRegister((ENotifyMessageId)16666);
 	}
 
 	protected override void OnAddEvents()

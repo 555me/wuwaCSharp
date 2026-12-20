@@ -11,6 +11,7 @@ using CSharpScript.Game.Module.Teleport;
 using CSharpScript.Game.Module.WorldMap;
 using CSharpScript.Game.Ui;
 using Google.Protobuf;
+using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Area;
 
@@ -105,14 +106,14 @@ public class AreaController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)15646, (Action<IMessage, CallbackStatus>)AreaStatesChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)25064, (Action<IMessage, CallbackStatus>)OnPlayerEnterAreaNotify);
+		Net.Instance.Register((ENotifyMessageId)18413, (Action<IMessage, CallbackStatus>)AreaStatesChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)24497, (Action<IMessage, CallbackStatus>)OnPlayerEnterAreaNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)15646);
-		Net.Instance.UnRegister((ENotifyMessageId)25064);
+		Net.Instance.UnRegister((ENotifyMessageId)18413);
+		Net.Instance.UnRegister((ENotifyMessageId)24497);
 	}
 
 	protected override void OnAddEvents()
@@ -135,7 +136,7 @@ public class AreaController : UiControllerBase
 		EnterAreaRequest val = EnterAreaRequest.Create();
 		val.Id = areaId;
 		val.LeaveId = 0;
-		Net.Instance.Call((ERequestMessageId)22737, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29189, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -152,7 +153,7 @@ public class AreaController : UiControllerBase
 				{
 					if ((int)val2.ErrorCode != 0 && (int)val2.ErrorCode != 61)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17162);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20736);
 					}
 					else
 					{
@@ -179,7 +180,7 @@ public class AreaController : UiControllerBase
 						buffer[0] = ("CurArea", preAreaId);
 						buffer[1] = ("EnterArea", val2.Id);
 						buffer[2] = ("reason", reason);
-						instance.Info((ELogModule)134, (ELogAuthor)73, "[AreaController.EnterAreaRequest]", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)137, (ELogAuthor)73, "[AreaController.EnterAreaRequest]", (ReadOnlySpan<(string, object)>)buffer);
 						AreaModel.Instance.SetAreaName(val2.Id);
 					}
 				}
@@ -201,7 +202,7 @@ public class AreaController : UiControllerBase
 		EnterAreaRequest val = EnterAreaRequest.Create();
 		val.Id = 0;
 		val.LeaveId = areaId;
-		Net.Instance.Call((ERequestMessageId)22737, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29189, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -216,7 +217,7 @@ public class AreaController : UiControllerBase
 				{
 					if ((int)val2.ErrorCode != 0 && (int)val2.ErrorCode != 61)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17162);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20736);
 					}
 					else
 					{
@@ -226,7 +227,7 @@ public class AreaController : UiControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("LeaveArea", areaId);
 						buffer[1] = ("EnterArea", val2.Id);
-						instance.Info((ELogModule)134, (ELogAuthor)7, "[AreaController.EndOverlap] 离开区域", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)137, (ELogAuthor)7, "[AreaController.EndOverlap] 离开区域", (ReadOnlySpan<(string, object)>)buffer);
 					}
 				}
 			}
@@ -250,7 +251,7 @@ public class AreaController : UiControllerBase
 		SceneAreaStateNotify val = (SceneAreaStateNotify)msg;
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)134, (ELogAuthor)7, "[AreaController.AreaStatesChangeNotify] Notify Info Error", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)137, (ELogAuthor)7, "[AreaController.AreaStatesChangeNotify] Notify Info Error", default(ReadOnlySpan<(string, object)>));
 		}
 		AreaModel.Instance.ToggleAreaState(val.AreaState.AreaId, val.AreaState.State);
 		UnopenedAreaController.Instance.AreaCheckStatesChange(val);
@@ -263,8 +264,8 @@ public class AreaController : UiControllerBase
 
 	private void OnTeleportComplete(TeleportContext? teleportContext)
 	{
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
 		IsTeleporting = false;
 		int? num = teleportContext?.TeleportCfgId;
 		if ((!num.HasValue || num.GetValueOrDefault() == 0) ? true : false)
@@ -285,6 +286,7 @@ public class AreaController : UiControllerBase
 		if (AreaModel.Instance.GetArea(num2.Value) == null)
 		{
 			AreaModel.Instance.AddWatchArea(num2.Value);
+			LogMissingTeleportVolumeStreamingInfo(num.Value, num2.Value);
 			return;
 		}
 		int? num3 = num2;
@@ -302,6 +304,33 @@ public class AreaController : UiControllerBase
 		if (num3 == num4)
 		{
 			AreaModel.Instance.SetAreaName(num2.Value, timerIgnore: true);
+		}
+	}
+
+	private void LogMissingTeleportVolumeStreamingInfo(int teleportCfgId, int areaId)
+	{
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		GameModeModel instance = GameModeModel.Instance;
+		if (instance == null || !instance.UseWorldPartition)
+		{
+			return;
+		}
+		AActor streamingSource = instance.StreamingSource;
+		if (streamingSource != null && ((UnrealObject)streamingSource).IsValid())
+		{
+			UActorComponent componentByClass = streamingSource.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UWorldPartitionStreamingSourceComponent.StaticClass()));
+			UWorldPartitionStreamingSourceComponent val = (UWorldPartitionStreamingSourceComponent)(object)((componentByClass is UWorldPartitionStreamingSourceComponent) ? componentByClass : null);
+			if (val != null && ((UnrealObject)val).IsValid())
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("TeleportCfgId", teleportCfgId);
+				buffer[1] = ("BlockedAreaId", areaId);
+				buffer[2] = ("EngineFrame", UKismetSystemLibrary.GetFrameCount());
+				instance2.Warn((ELogModule)137, (ELogAuthor)61, "传送完成时区域Volume缺失，记录当前WP流送现场", (ReadOnlySpan<(string, object)>)buffer);
+				GameModeController.Instance.PrintWorldPartitionDebugInfo(val, null, bUseGridLoadingRange: false, 7000f, bRequirePhysics: false);
+			}
 		}
 	}
 

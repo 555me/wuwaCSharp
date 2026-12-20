@@ -150,7 +150,7 @@ public class SkillAssetManager : IStaticVariableResetter
 		SkillAssetMap.ContainsKey(skillId);
 		if (assetElement == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[预加载] assetElement无效，添加技能失败", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[预加载] assetElement无效，添加技能失败", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 			return false;
 		}
 		SkillAssetMap[skillId] = assetElement;

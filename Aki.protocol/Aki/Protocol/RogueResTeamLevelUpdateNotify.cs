@@ -11,7 +11,7 @@ public sealed class RogueResTeamLevelUpdateNotify : IMessage<RogueResTeamLevelUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TeamLevelFieldNumber = 7;
+	public const int TeamLevelFieldNumber = 13;
 
 	private int teamLevel_;
 
@@ -19,7 +19,7 @@ public sealed class RogueResTeamLevelUpdateNotify : IMessage<RogueResTeamLevelUp
 
 	private int roleLevel_;
 
-	public const int EventTypeFieldNumber = 6;
+	public const int EventTypeFieldNumber = 7;
 
 	private int eventType_;
 
@@ -180,12 +180,12 @@ public sealed class RogueResTeamLevelUpdateNotify : IMessage<RogueResTeamLevelUp
 	{
 		if (EventType != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(EventType);
 		}
 		if (TeamLevel != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(TeamLevel);
 		}
 		if (RoleLevel != 0)
@@ -264,10 +264,10 @@ public sealed class RogueResTeamLevelUpdateNotify : IMessage<RogueResTeamLevelUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 56u:
 				EventType = input.ReadInt32();
 				break;
-			case 56u:
+			case 104u:
 				TeamLevel = input.ReadInt32();
 				break;
 			case 120u:

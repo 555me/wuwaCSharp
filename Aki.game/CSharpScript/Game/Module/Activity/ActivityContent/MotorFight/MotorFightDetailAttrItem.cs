@@ -110,7 +110,7 @@ public class MotorFightDetailAttrItem : GridProxyAbstract<MotorFightDetailAttrDe
 		val2 = ((type != EMotorFightAttrShowType.Wingman) ? KuroSimpleCombatController.Instance.CurSubModel?.KscPlayerEntity : (KuroSimpleCombatController.Instance.CurSubModel as MotorcycleArrowSubModel).MotorcycleKscEntity);
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "实体不存在", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "实体不存在", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return;
 		}
 		UKSC_SkillComp skillComp = val2.GetSkillComp();
@@ -127,7 +127,7 @@ public class MotorFightDetailAttrItem : GridProxyAbstract<MotorFightDetailAttrDe
 		TMap<EKSC_AttrType, int> val3 = (TMap<EKSC_AttrType, int>)obj;
 		if (val3 == null)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "实体属性不存在", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "实体属性不存在", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return;
 		}
 		int num = default;

@@ -287,7 +287,7 @@ public class CharacterLockOnComponent : BaseLockOnComponent
 		return SetShowTarget(target, socketName);
 	}
 
-	protected override void ClearLockOnTarget()
+	public override void ClearLockOnTarget()
 	{
 		base.ClearLockOnTarget();
 		ExitLockDirection();
@@ -430,11 +430,11 @@ public class CharacterLockOnComponent : BaseLockOnComponent
 
 	private void TickCurrentInfo()
 	{
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		if (IsLookAt)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		if (IsLookAt || IsInSpecialLock)
 		{
 			return;
 		}
@@ -457,8 +457,12 @@ public class CharacterLockOnComponent : BaseLockOnComponent
 			{
 				ExitLockDirection();
 			}
+			else if (!IsCurrentLockOnPartEnabled())
+			{
+				DetectHardLockTargets(clearCache: true);
+			}
 		}
-		else if (IsEntityContainsDisableSoftLockTag(GetCurrentInfo.EntityHandle) || CannotBeDetected(value, GetCurrentInfo.EntityHandle, ((Entity)GetCurrentInfo.EntityHandle.Entity).GetComponent<BaseActorComponent>().ActorLocationProxy))
+		else if (!IsCurrentLockOnPartEnabled() || IsEntityContainsDisableSoftLockTag(GetCurrentInfo.EntityHandle) || CannotBeDetected(value, GetCurrentInfo.EntityHandle, ((Entity)GetCurrentInfo.EntityHandle.Entity).GetComponent<BaseActorComponent>().ActorLocationProxy))
 		{
 			SetCurrentInfo(null);
 			SetShowTarget(null);
@@ -574,10 +578,10 @@ public class CharacterLockOnComponent : BaseLockOnComponent
 
 	private void DetectHardLockTargets(bool clearCache)
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		if (!HardLockConfig.HasValue)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		if (IsInSpecialLock || !HardLockConfig.HasValue)
 		{
 			return;
 		}
@@ -742,7 +746,7 @@ public class CharacterLockOnComponent : BaseLockOnComponent
 		if (IsHardLockInternal != isHardLock)
 		{
 			CombatNet instance = CombatNet.Instance;
-			int num = (isHardLock ? 19916 : 16646);
+			int num = (isHardLock ? 21165 : 16590);
 			Entity entity = ((EntityComponent)this).Entity;
 			IMessage message;
 			if (!isHardLock)
@@ -798,8 +802,14 @@ public class CharacterLockOnComponent : BaseLockOnComponent
 
 	public bool SpeedUpCleanTarget()
 	{
+		bool flag = TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]);
+		bool flag2 = TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.移动不移除锁定"]);
+		if (flag | flag2)
+		{
+			return false;
+		}
 		CharacterMoveComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterMoveComponent>();
-		if (component != null && ((EntityComponent)component).Valid && component.Speed > 70f && !TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]))
+		if (component != null && ((EntityComponent)component).Valid && component.Speed > 70f)
 		{
 			return true;
 		}

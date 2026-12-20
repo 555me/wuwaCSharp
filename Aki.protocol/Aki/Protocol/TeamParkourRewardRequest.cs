@@ -11,7 +11,7 @@ public sealed class TeamParkourRewardRequest : IMessage<TeamParkourRewardRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
@@ -151,15 +151,15 @@ public sealed class TeamParkourRewardRequest : IMessage<TeamParkourRewardRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(ActivityId);
+		}
 		if (RewardId != 0)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteInt32(RewardId);
-		}
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class TeamParkourRewardRequest : IMessage<TeamParkourRewardRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 48u:
+				ActivityId = input.ReadInt32();
+				break;
 			case 72u:
 				RewardId = input.ReadInt32();
-				break;
-			case 112u:
-				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

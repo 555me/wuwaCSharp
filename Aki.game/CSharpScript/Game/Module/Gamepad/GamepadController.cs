@@ -17,7 +17,7 @@ namespace CSharpScript.Game.Module.Gamepad;
 public class GamepadController : ControllerBase
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass32_0
+	private sealed class _003C_003Ec__DisplayClass35_0
 	{
 		public IStopGamepadShake stopGamepadShake;
 
@@ -43,7 +43,7 @@ public class GamepadController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadFeedbackAttenuationAsset_003Ed__36 : IAsyncStateMachine
+	private struct _003CLoadFeedbackAttenuationAsset_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -83,7 +83,7 @@ public class GamepadController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UForceFeedbackAttenuation>, _003CLoadFeedbackAttenuationAsset_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UForceFeedbackAttenuation>, _003CLoadFeedbackAttenuationAsset_003Ed__39>(ref val, ref this);
 						return;
 					}
 				}
@@ -126,7 +126,7 @@ public class GamepadController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadGamepadShakeAsset_003Ed__35 : IAsyncStateMachine
+	private struct _003CLoadGamepadShakeAsset_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -173,7 +173,7 @@ public class GamepadController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UKuroForceFeedbackEffect>, _003CLoadGamepadShakeAsset_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UKuroForceFeedbackEffect>, _003CLoadGamepadShakeAsset_003Ed__38>(ref val, ref this);
 						return;
 					}
 					goto IL_00b7;
@@ -215,7 +215,7 @@ public class GamepadController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTriggerGamepadShakeEvent_003Ed__32 : IAsyncStateMachine
+	private struct _003CTriggerGamepadShakeEvent_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -227,7 +227,7 @@ public class GamepadController : ControllerBase
 
 		public IGamepadShakeOptions config;
 
-		private _003C_003Ec__DisplayClass32_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass35_0 _003C_003E8__1;
 
 		private IStopGamepadShake _003C_003E7__wrap1;
 
@@ -316,7 +316,7 @@ public class GamepadController : ControllerBase
 					num = (_003C_003E1__state = -1);
 					goto IL_03a7;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass32_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass35_0();
 				if (Info.Instance.IsInGamepad() && Global.PlayerController != null)
 				{
 					_003C_003E8__1.stopGamepadShake = stopGamepadShakeParam;
@@ -326,7 +326,7 @@ public class GamepadController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UKuroForceFeedbackEffect>, _003CTriggerGamepadShakeEvent_003Ed__32>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UKuroForceFeedbackEffect>, _003CTriggerGamepadShakeEvent_003Ed__35>(ref val, ref this);
 						return;
 					}
 					goto IL_00cb;
@@ -388,7 +388,7 @@ public class GamepadController : ControllerBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UForceFeedbackAttenuation>, _003CTriggerGamepadShakeEvent_003Ed__32>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UForceFeedbackAttenuation>, _003CTriggerGamepadShakeEvent_003Ed__35>(ref val2, ref this);
 							return;
 						}
 						break;
@@ -403,37 +403,37 @@ public class GamepadController : ControllerBase
 					}
 					goto IL_03a7;
 				}
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，加载手柄震动资产失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，加载手柄震动资产失败", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_03a7:
 				UForceFeedbackAttenuation result2 = val2.GetResult();
 				if (result2 == null)
 				{
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，找不到FeedbackAttenuationAsset", new ReadOnlySpan<(string, object)>(("path", (object)_003CattenuatedConfig_003E5__3.ForceFeedbackAttenuation)));
+					Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，找不到FeedbackAttenuationAsset", new ReadOnlySpan<(string, object)>(("path", (object)_003CattenuatedConfig_003E5__3.ForceFeedbackAttenuation)));
 				}
 				else
 				{
 					EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(_003CpbDataId_003E5__4);
 					if (entityByPbDataId == null || !entityByPbDataId.Valid || entityByPbDataId.Entity == null || !((ObjectBase)entityByPbDataId.Entity).Valid)
 					{
-						_003C_003Ec__DisplayClass32_0 obj3 = _003C_003E8__1;
+						_003C_003Ec__DisplayClass35_0 obj3 = _003C_003E8__1;
 						if (_003CattenuatedConfig_003E5__3.IsFollowEntityMovement)
 						{
-							Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，找不到想要跟随的实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
+							Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，找不到想要跟随的实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
 						}
 						else
 						{
 							IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(_003CpbDataId_003E5__4);
 							if (completeEntityData == null || completeEntityData.Transform == null)
 							{
-								Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，找不到实体配置", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
+								Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，找不到实体配置", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
 							}
 							else
 							{
 								obj3.stopGamepadShake.FeedbackComponent = UGameplayStatics.D_SpawnForceFeedbackAtLocation((UObject)(object)GlobalData.World, (UForceFeedbackEffect)(object)obj3.stopGamepadShake.GamepadShakeAsset, Vector.ZeroVectorDouble, Rotator.ZeroRotator, _003CattenuatedConfig_003E5__3.IsLoop, 1f, 0f, result2, true);
 								if (!((UnrealObject)obj3.stopGamepadShake.FeedbackComponent).IsValid())
 								{
-									Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake，创建FeedbackComponent失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
+									Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake，创建FeedbackComponent失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
 								}
 								else
 								{
@@ -450,7 +450,7 @@ public class GamepadController : ControllerBase
 									AActor actor = ActorSystem.Instance.Get<AActor>(AActor.StaticClass(), val6, (AActor)null, true);
 									if (actor == null)
 									{
-										Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake，创建Actor失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
+										Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake，创建Actor失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
 									}
 									else
 									{
@@ -479,7 +479,7 @@ public class GamepadController : ControllerBase
 						BaseActorComponent component = ((Entity)entityByPbDataId.Entity).GetComponent<BaseActorComponent>();
 						if (component == null || component.Owner == null)
 						{
-							Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，找不到Attach的Actor", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
+							Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，找不到Attach的Actor", new ReadOnlySpan<(string, object)>(("pbDataId", (object)_003CpbDataId_003E5__4.ToString())));
 						}
 						else
 						{
@@ -550,7 +550,13 @@ public class GamepadController : ControllerBase
 
 	private GamepadLightBarListenTagModule LightBarListenTagModule = new GamepadLightBarListenTagModule();
 
+	private GamepadAudioHapticContextModule AudioHapticContextModule = new GamepadAudioHapticContextModule();
+
+	private GamepadAudioHapticScaleModule AudioHapticScaleModule = new GamepadAudioHapticScaleModule();
+
 	private int GamepadActorIndex;
+
+	private bool bPushedHapticAmpFloorMin;
 
 	private static GamepadController? _Instance;
 
@@ -561,8 +567,16 @@ public class GamepadController : ControllerBase
 		HitForceFeedbackPaths.Add(ConfigCommonParamById.GetStringConfig("FKHitForceFeedbackPath"));
 		HitForceFeedbackPaths.Add(ConfigCommonParamById.GetStringConfig("LightHitForceFeedbackPath"));
 		HitForceFeedbackPaths.Add(ConfigCommonParamById.GetStringConfig("HeavyHitForceFeedbackPath"));
+		float? floatConfig = ConfigCommonParamById.GetFloatConfig("HapticAmpFloorMin");
+		if (floatConfig.HasValue)
+		{
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("kuro.HapticAmpFloorMin", floatConfig.Value);
+			bPushedHapticAmpFloorMin = true;
+		}
 		GamepadPsFeedbackListenTagModule.Init();
 		LightBarListenTagModule.Init();
+		AudioHapticContextModule.Init();
+		AudioHapticScaleModule.Init();
 		return true;
 	}
 
@@ -572,7 +586,14 @@ public class GamepadController : ControllerBase
 		GamepadPsFeedbackLoadModule.Clear();
 		GamepadPsFeedbackListenTagModule.Clear();
 		LightBarListenTagModule.Clear();
+		AudioHapticContextModule.Clear();
+		AudioHapticScaleModule.Clear();
 		LightBarModule.ClearAll();
+		if (bPushedHapticAmpFloorMin)
+		{
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Float("kuro.HapticAmpFloorMin", -1f);
+			bPushedHapticAmpFloorMin = false;
+		}
 		return true;
 	}
 
@@ -804,8 +825,8 @@ public class GamepadController : ControllerBase
 
 	public void TriggerGamepadShakeByQte(ECommonQteContextType qteType, UKuroForceFeedbackEffect gamepadShakeAsset)
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		Nullable dynamicFName = FNameUtil.GetDynamicFName("Qte_GamepadShake");
 		if (dynamicFName.HasValue)
 		{
@@ -813,11 +834,15 @@ public class GamepadController : ControllerBase
 			{
 			case ECommonQteContextType.SingleButtonSingleClick:
 			case ECommonQteContextType.SingleButtonContinuousClick:
+			case ECommonQteContextType.SingleButtonContinuousInput:
 				PlayKuroForceFeedback(gamepadShakeAsset, dynamicFName.Value, bLooping: false, bIgnoreTimeDilation: true, bPlayWhilePaused: false);
 				break;
 			case ECommonQteContextType.SingleButtonLongPress:
 			case ECommonQteContextType.SingleButtonDrag:
 				PlayKuroForceFeedback(gamepadShakeAsset, dynamicFName.Value, bLooping: false, bIgnoreTimeDilation: false, bPlayWhilePaused: false);
+				break;
+			case ECommonQteContextType.SelectOption:
+			case ECommonQteContextType.QteGroup:
 				break;
 			}
 		}
@@ -862,19 +887,19 @@ public class GamepadController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CTriggerGamepadShakeEvent_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CTriggerGamepadShakeEvent_003Ed__35))]
 	public UniTask TriggerGamepadShakeEvent(IGamepadShakeOptions config, IStopGamepadShake? stopGamepadShakeParam = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CTriggerGamepadShakeEvent_003Ed__32 obj = default;
+		_003CTriggerGamepadShakeEvent_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.config = config;
 		obj.stopGamepadShakeParam = stopGamepadShakeParam;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTriggerGamepadShakeEvent_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTriggerGamepadShakeEvent_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -907,7 +932,7 @@ public class GamepadController : ControllerBase
 		double startMs;
 		if (feedbackComponent == null || !((UnrealObject)feedbackComponent).IsValid())
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，MP4手柄震动创建FeedbackComponent失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventTriggerGamepadShake失败，MP4手柄震动创建FeedbackComponent失败", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (flag)
 		{
@@ -960,31 +985,31 @@ public class GamepadController : ControllerBase
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadGamepadShakeAsset_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CLoadGamepadShakeAsset_003Ed__38))]
 	public UniTask<UKuroForceFeedbackEffect?> LoadGamepadShakeAsset(string path)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadGamepadShakeAsset_003Ed__35 obj = default;
+		_003CLoadGamepadShakeAsset_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UKuroForceFeedbackEffect>.Create();
 		obj.path = path;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadGamepadShakeAsset_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadGamepadShakeAsset_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadFeedbackAttenuationAsset_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CLoadFeedbackAttenuationAsset_003Ed__39))]
 	private UniTask<UForceFeedbackAttenuation> LoadFeedbackAttenuationAsset(string path)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadFeedbackAttenuationAsset_003Ed__36 obj = default;
+		_003CLoadFeedbackAttenuationAsset_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UForceFeedbackAttenuation>.Create();
 		obj.path = path;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadFeedbackAttenuationAsset_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadFeedbackAttenuationAsset_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

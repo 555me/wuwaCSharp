@@ -21,11 +21,6 @@ public struct IPasserbyNpcExitTimingBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPasserbyNpcExitTimingBase GetRootAsIPasserbyNpcExitTimingBase(ByteBuffer _bb)
 	{
 		return GetRootAsIPasserbyNpcExitTimingBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IPasserbyNpcExitTimingBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPasserbyNpcExitTimingBase> CreateIPasserbyNpcExitTimingBase(FlatBufferBuilder builder, EPasserbyNpcExitTimingType Type = EPasserbyNpcExitTimingType.LiftStop)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPasserbyNpcExitTimingBase(builder);
-	}
-
-	public static void StartIPasserbyNpcExitTimingBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPasserbyNpcExitTimingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPasserbyNpcExitTimingBase> EndIPasserbyNpcExitTimingBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPasserbyNpcExitTimingBase>(builder.EndTable());
-	}
-
-	public IPasserbyNpcExitTimingBaseT UnPack()
-	{
-		IPasserbyNpcExitTimingBaseT passerbyNpcExitTimingBaseT = new IPasserbyNpcExitTimingBaseT();
-		UnPackTo(passerbyNpcExitTimingBaseT);
-		return passerbyNpcExitTimingBaseT;
-	}
-
-	public void UnPackTo(IPasserbyNpcExitTimingBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPasserbyNpcExitTimingBase> Pack(FlatBufferBuilder builder, IPasserbyNpcExitTimingBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPasserbyNpcExitTimingBase(builder, _o.Type);
 	}
 }

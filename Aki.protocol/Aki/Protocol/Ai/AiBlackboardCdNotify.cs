@@ -13,21 +13,21 @@ public sealed class AiBlackboardCdNotify : IMessage<AiBlackboardCdNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AiBlackboardCdDelFieldNumber = 12;
+	public const int AiBlackboardCdDelFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_aiBlackboardCdDel_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_aiBlackboardCdDel_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> aiBlackboardCdDel_ = new RepeatedField<int>();
 
-	public const int AiBlackboardCdModifyFieldNumber = 15;
+	public const int AiBlackboardCdModifyFieldNumber = 12;
 
-	private static readonly FieldCodec<Int2Long> _repeated_aiBlackboardCdModify_codec = FieldCodec.ForMessage<Int2Long>(122u, Int2Long.Parser);
+	private static readonly FieldCodec<Int2Long> _repeated_aiBlackboardCdModify_codec = FieldCodec.ForMessage<Int2Long>(98u, Int2Long.Parser);
 
 	private readonly RepeatedField<Int2Long> aiBlackboardCdModify_ = new RepeatedField<Int2Long>();
 
-	public const int AiBlackboardCdCompleteFieldNumber = 5;
+	public const int AiBlackboardCdCompleteFieldNumber = 6;
 
-	private static readonly FieldCodec<Int2Bool> _repeated_aiBlackboardCdComplete_codec = FieldCodec.ForMessage<Int2Bool>(42u, Int2Bool.Parser);
+	private static readonly FieldCodec<Int2Bool> _repeated_aiBlackboardCdComplete_codec = FieldCodec.ForMessage<Int2Bool>(50u, Int2Bool.Parser);
 
 	private readonly RepeatedField<Int2Bool> aiBlackboardCdComplete_ = new RepeatedField<Int2Bool>();
 
@@ -148,8 +148,8 @@ public sealed class AiBlackboardCdNotify : IMessage<AiBlackboardCdNotify>, IMess
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		aiBlackboardCdComplete_.WriteTo(ref output, _repeated_aiBlackboardCdComplete_codec);
-		aiBlackboardCdDel_.WriteTo(ref output, _repeated_aiBlackboardCdDel_codec);
 		aiBlackboardCdModify_.WriteTo(ref output, _repeated_aiBlackboardCdModify_codec);
+		aiBlackboardCdDel_.WriteTo(ref output, _repeated_aiBlackboardCdDel_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -203,15 +203,15 @@ public sealed class AiBlackboardCdNotify : IMessage<AiBlackboardCdNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 50u:
 				aiBlackboardCdComplete_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdComplete_codec);
 				break;
-			case 96u:
 			case 98u:
-				aiBlackboardCdDel_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdDel_codec);
-				break;
-			case 122u:
 				aiBlackboardCdModify_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdModify_codec);
+				break;
+			case 112u:
+			case 114u:
+				aiBlackboardCdDel_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdDel_codec);
 				break;
 			}
 		}

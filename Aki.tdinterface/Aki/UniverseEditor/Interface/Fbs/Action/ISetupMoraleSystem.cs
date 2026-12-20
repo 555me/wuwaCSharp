@@ -34,11 +34,6 @@ public struct ISetupMoraleSystem : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetupMoraleSystem GetRootAsISetupMoraleSystem(ByteBuffer _bb)
 	{
 		return GetRootAsISetupMoraleSystem(_bb, default);
@@ -60,60 +55,5 @@ public struct ISetupMoraleSystem : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetupMoraleSystem> CreateISetupMoraleSystem(FlatBufferBuilder builder, int MoralePlayId = 0, bool IsOn = false)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMoralePlayId(builder, MoralePlayId);
-		AddIsOn(builder, IsOn);
-		return EndISetupMoraleSystem(builder);
-	}
-
-	public static void StartISetupMoraleSystem(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddMoralePlayId(FlatBufferBuilder builder, int moralePlayId)
-	{
-		builder.AddInt(0, moralePlayId, 0);
-	}
-
-	public static void AddIsOn(FlatBufferBuilder builder, bool isOn)
-	{
-		builder.AddBool(1, isOn, false);
-	}
-
-	public static Offset<ISetupMoraleSystem> EndISetupMoraleSystem(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetupMoraleSystem>(builder.EndTable());
-	}
-
-	public ISetupMoraleSystemT UnPack()
-	{
-		ISetupMoraleSystemT setupMoraleSystemT = new ISetupMoraleSystemT();
-		UnPackTo(setupMoraleSystemT);
-		return setupMoraleSystemT;
-	}
-
-	public void UnPackTo(ISetupMoraleSystemT _o)
-	{
-		_o.MoralePlayId = MoralePlayId;
-		_o.IsOn = IsOn;
-	}
-
-	public static Offset<ISetupMoraleSystem> Pack(FlatBufferBuilder builder, ISetupMoraleSystemT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetupMoraleSystem(builder, _o.MoralePlayId, _o.IsOn);
 	}
 }

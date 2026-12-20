@@ -13,9 +13,9 @@ public sealed class RoverRogueTaskUpdateNotify : IMessage<RoverRogueTaskUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TasksFieldNumber = 8;
+	public const int TasksFieldNumber = 13;
 
-	private static readonly FieldCodec<ConditionTask> _repeated_tasks_codec = FieldCodec.ForMessage<ConditionTask>(66u, ConditionTask.Parser);
+	private static readonly FieldCodec<ConditionTask> _repeated_tasks_codec = FieldCodec.ForMessage<ConditionTask>(106u, ConditionTask.Parser);
 
 	private readonly RepeatedField<ConditionTask> tasks_ = new RepeatedField<ConditionTask>();
 
@@ -160,7 +160,7 @@ public sealed class RoverRogueTaskUpdateNotify : IMessage<RoverRogueTaskUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

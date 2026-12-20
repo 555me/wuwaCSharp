@@ -11,7 +11,7 @@ public sealed class SurvivorsSpawnMonsterWaveEndNotify : IMessage<SurvivorsSpawn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CountdownSecondFieldNumber = 11;
+	public const int CountdownSecondFieldNumber = 8;
 
 	private int countdownSecond_;
 
@@ -126,7 +126,7 @@ public sealed class SurvivorsSpawnMonsterWaveEndNotify : IMessage<SurvivorsSpawn
 	{
 		if (CountdownSecond != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(CountdownSecond);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SurvivorsSpawnMonsterWaveEndNotify : IMessage<SurvivorsSpawn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

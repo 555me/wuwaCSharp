@@ -1685,6 +1685,45 @@ public struct BaseProperty : IFlatbufferObject
 		}
 	}
 
+	public int RealDamageReduce
+	{
+		get
+		{
+			int num = __p.__offset(262);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int ServerSpecialEnergy1Max
+	{
+		get
+		{
+			int num = __p.__offset(264);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int ServerSpecialEnergy1
+	{
+		get
+		{
+			int num = __p.__offset(266);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();

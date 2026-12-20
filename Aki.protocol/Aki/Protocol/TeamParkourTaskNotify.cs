@@ -11,7 +11,7 @@ public sealed class TeamParkourTaskNotify : IMessage<TeamParkourTaskNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityTaskFieldNumber = 10;
+	public const int ActivityTaskFieldNumber = 1;
 
 	private ActivityTask activityTask_;
 
@@ -126,7 +126,7 @@ public sealed class TeamParkourTaskNotify : IMessage<TeamParkourTaskNotify>, IMe
 	{
 		if (activityTask_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)ActivityTask);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class TeamParkourTaskNotify : IMessage<TeamParkourTaskNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -13,13 +13,13 @@ public sealed class MapRemoveMarkResponse : IMessage<MapRemoveMarkResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int MarkIdsFieldNumber = 2;
+	public const int MarkIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_markIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_markIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> markIds_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class MapRemoveMarkResponse : IMessage<MapRemoveMarkResponse>, IMe
 		markIds_.WriteTo(ref output, _repeated_markIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class MapRemoveMarkResponse : IMessage<MapRemoveMarkResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
+			case 48u:
+			case 50u:
 				markIds_.AddEntriesFrom(ref input, _repeated_markIds_codec);
 				break;
-			case 72u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -32,12 +32,12 @@ public class ChargeSlashGameplayController : ControllerBase
 	{
 		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01df: Expected Obj, but got Unknown
-		Log.Instance.Info((ELogModule)273, (ELogAuthor)32, "[ChargeSlashGameplayController] StartChargeSlash", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)276, (ELogAuthor)32, "[ChargeSlashGameplayController] StartChargeSlash", default(ReadOnlySpan<(string, object)>));
 		IHookInteractType? hookInteractConfig = targetHook.GetHookInteractConfig();
 		IChargeSlashHook val = (IChargeSlashHook)(object)((hookInteractConfig is IChargeSlashHook) ? hookInteractConfig : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StartChargeSlash] interactConfig is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StartChargeSlash] interactConfig is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		float num = val.MaxRandomDelayTime ?? 1f;
@@ -46,18 +46,18 @@ public class ChargeSlashGameplayController : ControllerBase
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(id);
 			if (entityByPbDataId?.Entity == null)
 			{
-				Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StartChargeSlash] cannont find entity", new ReadOnlySpan<(string, object)>(("pbDataId", (object)id)));
+				Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StartChargeSlash] cannont find entity", new ReadOnlySpan<(string, object)>(("pbDataId", (object)id)));
 				continue;
 			}
 			if (!entityByPbDataId.IsInit || !((Entity)entityByPbDataId.Entity).IsInit)
 			{
-				Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StartChargeSlash] entity is not init", new ReadOnlySpan<(string, object)>(("pbDataId", (object)id)));
+				Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StartChargeSlash] entity is not init", new ReadOnlySpan<(string, object)>(("pbDataId", (object)id)));
 				continue;
 			}
 			SceneItemCurveControlComponent curveControlComp = ((Entity)entityByPbDataId.Entity).GetComponent<SceneItemCurveControlComponent>();
 			if (curveControlComp == null)
 			{
-				Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StartChargeSlash] Entity has no curveControlComp", new ReadOnlySpan<(string, object)>(("pbDataId", (object)id)));
+				Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StartChargeSlash] Entity has no curveControlComp", new ReadOnlySpan<(string, object)>(("pbDataId", (object)id)));
 				continue;
 			}
 			float randomTime = Math.Max(Random.Shared.NextSingle() * num, 0.02f);
@@ -68,7 +68,7 @@ public class ChargeSlashGameplayController : ControllerBase
 			}), randomTime * 1000f, (Stat)null, (string)null, true, 1f);
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StartChargeSlash] timerHandle is null", new ReadOnlySpan<(string, object)>(("pbDataId", (object)id)));
+				Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StartChargeSlash] timerHandle is null", new ReadOnlySpan<(string, object)>(("pbDataId", (object)id)));
 			}
 			else
 			{
@@ -79,12 +79,12 @@ public class ChargeSlashGameplayController : ControllerBase
 
 	public void StopChargeSlash(GrapplingHookPointComponent targetHook)
 	{
-		Log.Instance.Info((ELogModule)273, (ELogAuthor)32, "[ChargeSlashGameplayController] StopChargeSlash", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)276, (ELogAuthor)32, "[ChargeSlashGameplayController] StopChargeSlash", default(ReadOnlySpan<(string, object)>));
 		IHookInteractType? hookInteractConfig = targetHook.GetHookInteractConfig();
 		IChargeSlashHook val = (IChargeSlashHook)(object)((hookInteractConfig is IChargeSlashHook) ? hookInteractConfig : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StopChargeSlash] interactConfig is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StopChargeSlash] interactConfig is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (int targetEntityId in val.TargetEntityIds)
@@ -92,18 +92,18 @@ public class ChargeSlashGameplayController : ControllerBase
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(targetEntityId);
 			if (entityByPbDataId?.Entity == null)
 			{
-				Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StopChargeSlash] cannont find entity", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
+				Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StopChargeSlash] cannont find entity", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
 				continue;
 			}
 			if (!entityByPbDataId.IsInit || !((Entity)entityByPbDataId.Entity).IsInit)
 			{
-				Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StopChargeSlash] entity is not init", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
+				Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StopChargeSlash] entity is not init", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
 				continue;
 			}
 			SceneItemCurveControlComponent component = ((Entity)entityByPbDataId.Entity).GetComponent<SceneItemCurveControlComponent>();
 			if (component == null)
 			{
-				Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StopChargeSlash] Entity has no curveControlComp", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
+				Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StopChargeSlash] Entity has no curveControlComp", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
 			}
 			else if (TimerHandlesMap.ContainsKey(targetEntityId))
 			{
@@ -167,7 +167,7 @@ public class ChargeSlashGameplayController : ControllerBase
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)273, (ELogAuthor)32, "[ChargeSlashGameplayController] StartChargeSlashScanEffect", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)276, (ELogAuthor)32, "[ChargeSlashGameplayController] StartChargeSlashScanEffect", default(ReadOnlySpan<(string, object)>));
 		Uid++;
 		ResourceSystem.Instance.LoadAsync<UClass>("/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_DistortionWave.BP_DistortionWave_C", (Action<UClass, string>)((UClass? result, string _) =>
 		{
@@ -177,7 +177,7 @@ public class ChargeSlashGameplayController : ControllerBase
 			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 			if (result == null)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "加载ChargeSlash扫描特效失败", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_DistortionWave.BP_DistortionWave_C")));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "加载ChargeSlash扫描特效失败", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Effect/BluePrint/BP_FX_Common/BP_DistortionWave.BP_DistortionWave_C")));
 			}
 			else
 			{
@@ -200,7 +200,7 @@ public class ChargeSlashGameplayController : ControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)273, (ELogAuthor)32, "[StopChargeSlashScanEffect] data is null", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)276, (ELogAuthor)32, "[StopChargeSlashScanEffect] data is null", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 	}
 

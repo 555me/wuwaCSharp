@@ -15,19 +15,19 @@ public class LevelEventHonamiStoryInteractPickUp : LevelEventBase
 	{
 		if (!(context is EntityContext entityContext))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)59, "[LevelEventHonamiStoryInteractPickUp] 上下文不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)59, "[LevelEventHonamiStoryInteractPickUp] 上下文不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Entity val = EntitySystem.Instance.Get(entityContext.EntityId.Value);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)59, "[LevelEventHonamiStoryInteractPickUp] 实体不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)59, "[LevelEventHonamiStoryInteractPickUp] 实体不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CreatureDataComponent creatureDataComponent = val.CheckGetComponent<CreatureDataComponent>();
 		if (creatureDataComponent.HonamiStoryItemInfo == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)59, "[LevelEventHonamiStoryInteractPickUp] 非HonamiStoryItem", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)59, "[LevelEventHonamiStoryInteractPickUp] 非HonamiStoryItem", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (HonamiStoryModel.Instance.GetBackPackData(2) != null && !HonamiStoryModel.Instance.IsPickUpViewOpened())
 		{

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using Aki.Protocol;
 
 namespace CSharpScript.Game.Module.RoleUi;
 
@@ -114,6 +115,96 @@ public class TrialRoleConfig : ConfigBase
 		}
 		TrialRoleInfo valueOrDefault = trialRoleConfig.GetValueOrDefault();
 		return valueOrDefault.GroupId;
+	}
+
+	public int? GetLowestWorldLevelTrialRoleIdByGroupId(int groupId)
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		IReadOnlyList<TrialRoleInfo> trialRoleConfigsByGroupId = GetTrialRoleConfigsByGroupId(groupId);
+		if (trialRoleConfigsByGroupId == null || trialRoleConfigsByGroupId.Count == 0)
+		{
+			return null;
+		}
+		TrialRoleInfo val = trialRoleConfigsByGroupId[0];
+		for (int i = 1; i < trialRoleConfigsByGroupId.Count; i++)
+		{
+			TrialRoleInfo val2 = trialRoleConfigsByGroupId[i];
+			if (val2.WorldLevel < val.WorldLevel)
+			{
+				val = trialRoleConfigsByGroupId[i];
+			}
+		}
+		return val.Id;
+	}
+
+	public List<ITrialRoleCreateData> BuildTrialRoleCreateDataList(IEnumerable<NewTrialRoleInfo> unlockedRoleList, IEnumerable<int> activityGroupIds)
+	{
+		Dictionary<int, int> dictionary = new Dictionary<int, int>();
+		List<int> list = new List<int>();
+		foreach (NewTrialRoleInfo unlockedRole in unlockedRoleList)
+		{
+			int? trialRoleGroupId = GetTrialRoleGroupId(unlockedRole.TrialRoleId);
+			if (trialRoleGroupId.HasValue)
+			{
+				dictionary[trialRoleGroupId.Value] = unlockedRole.TrialRoleId;
+			}
+			else
+			{
+				list.Add(unlockedRole.TrialRoleId);
+			}
+		}
+		List<ITrialRoleCreateData> list2 = new List<ITrialRoleCreateData>();
+		HashSet<int> hashSet = new HashSet<int>();
+		foreach (int activityGroupId in activityGroupIds)
+		{
+			if (activityGroupId == 0 || !hashSet.Add(activityGroupId))
+			{
+				continue;
+			}
+			if (dictionary.TryGetValue(activityGroupId, out var value))
+			{
+				list2.Add(new TrialRoleCreateData
+				{
+					TrialRoleId = value,
+					IsUnlocked = true
+				});
+				continue;
+			}
+			int? lowestWorldLevelTrialRoleIdByGroupId = GetLowestWorldLevelTrialRoleIdByGroupId(activityGroupId);
+			if (lowestWorldLevelTrialRoleIdByGroupId.HasValue)
+			{
+				list2.Add(new TrialRoleCreateData
+				{
+					TrialRoleId = lowestWorldLevelTrialRoleIdByGroupId.Value,
+					IsUnlocked = false
+				});
+			}
+		}
+		foreach (KeyValuePair<int, int> item in dictionary)
+		{
+			if (hashSet.Add(item.Key))
+			{
+				list2.Add(new TrialRoleCreateData
+				{
+					TrialRoleId = item.Value,
+					IsUnlocked = true
+				});
+			}
+		}
+		foreach (int item2 in list)
+		{
+			list2.Add(new TrialRoleCreateData
+			{
+				TrialRoleId = item2,
+				IsUnlocked = true
+			});
+		}
+		return list2;
 	}
 
 	public static TrialRoleConfig GetOrCreateInstance()

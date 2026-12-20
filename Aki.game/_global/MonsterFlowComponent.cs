@@ -32,9 +32,9 @@ public class MonsterFlowComponent : CharacterFlowComponent
 		return true;
 	}
 
-	protected override bool CheckCondition()
+	protected override bool CheckCondition(bool ignoreFlowSource = false)
 	{
-		if (!base.CheckCondition())
+		if (!base.CheckCondition(ignoreFlowSource))
 		{
 			return false;
 		}

@@ -11,7 +11,7 @@ public sealed class MapCancelTraceNotify : IMessage<MapCancelTraceNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkIdFieldNumber = 5;
+	public const int MarkIdFieldNumber = 14;
 
 	private int markId_;
 
@@ -126,7 +126,7 @@ public sealed class MapCancelTraceNotify : IMessage<MapCancelTraceNotify>, IMess
 	{
 		if (MarkId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(MarkId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MapCancelTraceNotify : IMessage<MapCancelTraceNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

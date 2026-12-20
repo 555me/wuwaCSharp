@@ -13,13 +13,13 @@ public sealed class ActivityResultRewardResponse : IMessage<ActivityResultReward
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int TakeRewardResultIdsFieldNumber = 10;
+	public const int TakeRewardResultIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_takeRewardResultIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_takeRewardResultIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> takeRewardResultIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class ActivityResultRewardResponse : IMessage<ActivityResultReward
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		takeRewardResultIds_.WriteTo(ref output, _repeated_takeRewardResultIds_codec);
@@ -205,11 +205,11 @@ public sealed class ActivityResultRewardResponse : IMessage<ActivityResultReward
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 80u:
-			case 82u:
+			case 104u:
+			case 106u:
 				takeRewardResultIds_.AddEntriesFrom(ref input, _repeated_takeRewardResultIds_codec);
 				break;
 			}

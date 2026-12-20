@@ -47,11 +47,6 @@ public struct IWoodenBoxProliferateRandomInRange : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWoodenBoxProliferateRandomInRange GetRootAsIWoodenBoxProliferateRandomInRange(ByteBuffer _bb)
 	{
 		return GetRootAsIWoodenBoxProliferateRandomInRange(_bb, default);
@@ -73,67 +68,5 @@ public struct IWoodenBoxProliferateRandomInRange : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWoodenBoxProliferateRandomInRange> CreateIWoodenBoxProliferateRandomInRange(FlatBufferBuilder builder, EWoodenBoxProliferateSpawnType Type = EWoodenBoxProliferateSpawnType.RandomInRange, float RangeRadius = 0f, int Count = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCount(builder, Count);
-		AddRangeRadius(builder, RangeRadius);
-		AddType(builder, Type);
-		return EndIWoodenBoxProliferateRandomInRange(builder);
-	}
-
-	public static void StartIWoodenBoxProliferateRandomInRange(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EWoodenBoxProliferateSpawnType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRangeRadius(FlatBufferBuilder builder, float rangeRadius)
-	{
-		builder.AddFloat(1, rangeRadius, 0.0);
-	}
-
-	public static void AddCount(FlatBufferBuilder builder, int count)
-	{
-		builder.AddInt(2, count, 0);
-	}
-
-	public static Offset<IWoodenBoxProliferateRandomInRange> EndIWoodenBoxProliferateRandomInRange(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWoodenBoxProliferateRandomInRange>(builder.EndTable());
-	}
-
-	public IWoodenBoxProliferateRandomInRangeT UnPack()
-	{
-		IWoodenBoxProliferateRandomInRangeT woodenBoxProliferateRandomInRangeT = new IWoodenBoxProliferateRandomInRangeT();
-		UnPackTo(woodenBoxProliferateRandomInRangeT);
-		return woodenBoxProliferateRandomInRangeT;
-	}
-
-	public void UnPackTo(IWoodenBoxProliferateRandomInRangeT _o)
-	{
-		_o.Type = Type;
-		_o.RangeRadius = RangeRadius;
-		_o.Count = Count;
-	}
-
-	public static Offset<IWoodenBoxProliferateRandomInRange> Pack(FlatBufferBuilder builder, IWoodenBoxProliferateRandomInRangeT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWoodenBoxProliferateRandomInRange(builder, _o.Type, _o.RangeRadius, _o.Count);
 	}
 }

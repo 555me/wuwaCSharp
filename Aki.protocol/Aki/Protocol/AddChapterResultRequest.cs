@@ -11,15 +11,15 @@ public sealed class AddChapterResultRequest : IMessage<AddChapterResultRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 14;
 
 	private int activityId_;
 
-	public const int ChapterIdFieldNumber = 10;
+	public const int ChapterIdFieldNumber = 6;
 
 	private int chapterId_;
 
-	public const int ResultIdFieldNumber = 11;
+	public const int ResultIdFieldNumber = 8;
 
 	private int resultId_;
 
@@ -178,20 +178,20 @@ public sealed class AddChapterResultRequest : IMessage<AddChapterResultRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(ActivityId);
-		}
 		if (ChapterId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ChapterId);
 		}
 		if (ResultId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ResultId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class AddChapterResultRequest : IMessage<AddChapterResultRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 80u:
+			case 48u:
 				ChapterId = input.ReadInt32();
 				break;
-			case 88u:
+			case 64u:
 				ResultId = input.ReadInt32();
+				break;
+			case 112u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

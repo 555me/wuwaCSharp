@@ -1,4 +1,4 @@
-public class BeginSkillBehaviorActionParam : IBeginSkillBehaviorActionParam
+public class BeginSkillBehaviorActionParam : IBeginSkillBehaviorActionParam, ISkillBehaviorTransformParam
 {
 	public Entity Entity { get; set; }
 

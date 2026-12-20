@@ -11,11 +11,11 @@ public sealed class ArtemisNodeUpdateRequest : IMessage<ArtemisNodeUpdateRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int IndexFieldNumber = 4;
+	public const int IndexFieldNumber = 9;
 
 	private int index_;
 
@@ -151,15 +151,15 @@ public sealed class ArtemisNodeUpdateRequest : IMessage<ArtemisNodeUpdateRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Index);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
+		}
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class ArtemisNodeUpdateRequest : IMessage<ArtemisNodeUpdateRequest
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				Index = input.ReadInt32();
-				break;
-			case 112u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 72u:
+				Index = input.ReadInt32();
 				break;
 			}
 		}

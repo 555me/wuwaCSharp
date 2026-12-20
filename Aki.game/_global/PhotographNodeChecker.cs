@@ -317,7 +317,7 @@ public class PhotographNodeChecker
 				List<Vector> allCheckPoints = PhotographController.Instance.GetAllCheckPoints(config.EntityId);
 				if (allCheckPoints == null || allCheckPoints.Count == 0)
 				{
-					Log.Instance.Error((ELogModule)292, (ELogAuthor)27, "[PhotographNodeChecker] 获取拍照目标实体检查点失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)config.EntityId)));
+					Log.Instance.Error((ELogModule)295, (ELogAuthor)27, "[PhotographNodeChecker] 获取拍照目标实体检查点失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)config.EntityId)));
 					return false;
 				}
 				List<int> rayCastIgnoreSourceIds = BuildRayCastIgnoreSourceIds(photoTargetCandidate, (ITakePhoto2Target)(object)config);

@@ -11,15 +11,15 @@ public sealed class FoundationCoreOperateResponse : IMessage<FoundationCoreOpera
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int FromFoundationEntityIdFieldNumber = 4;
+	public const int FromFoundationEntityIdFieldNumber = 1;
 
 	private int fromFoundationEntityId_;
 
-	public const int FoundationCoreInfoFieldNumber = 3;
+	public const int FoundationCoreInfoFieldNumber = 6;
 
 	private FoundationCoreInfo foundationCoreInfo_;
 
@@ -178,20 +178,20 @@ public sealed class FoundationCoreOperateResponse : IMessage<FoundationCoreOpera
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (foundationCoreInfo_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)FoundationCoreInfo);
-		}
 		if (FromFoundationEntityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(FromFoundationEntityId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (foundationCoreInfo_ != null)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteMessage((IMessage)(object)FoundationCoreInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class FoundationCoreOperateResponse : IMessage<FoundationCoreOpera
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 8u:
+				FromFoundationEntityId = input.ReadInt32();
+				break;
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 50u:
 				if (foundationCoreInfo_ == null)
 				{
 					FoundationCoreInfo = new FoundationCoreInfo();
 				}
 				input.ReadMessage((IMessage)(object)FoundationCoreInfo);
-				break;
-			case 32u:
-				FromFoundationEntityId = input.ReadInt32();
-				break;
-			case 96u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

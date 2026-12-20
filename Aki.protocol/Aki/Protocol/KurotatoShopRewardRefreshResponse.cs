@@ -11,11 +11,11 @@ public sealed class KurotatoShopRewardRefreshResponse : IMessage<KurotatoShopRew
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int PanelPbDataFieldNumber = 2;
+	public const int PanelPbDataFieldNumber = 12;
 
 	private KurotatoShopPanelPbData panelPbData_;
 
@@ -151,15 +151,15 @@ public sealed class KurotatoShopRewardRefreshResponse : IMessage<KurotatoShopRew
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (panelPbData_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)PanelPbData);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (panelPbData_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)PanelPbData);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class KurotatoShopRewardRefreshResponse : IMessage<KurotatoShopRew
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 98u:
 				if (panelPbData_ == null)
 				{
 					PanelPbData = new KurotatoShopPanelPbData();
 				}
 				input.ReadMessage((IMessage)(object)PanelPbData);
-				break;
-			case 104u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

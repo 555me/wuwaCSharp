@@ -11,11 +11,11 @@ public sealed class FishingHandInResponse : IMessage<FishingHandInResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int HandInCompleteFieldNumber = 13;
+	public const int HandInCompleteFieldNumber = 14;
 
 	private bool handInComplete_;
 
@@ -151,15 +151,15 @@ public sealed class FishingHandInResponse : IMessage<FishingHandInResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HandInComplete)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteBool(HandInComplete);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (HandInComplete)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(HandInComplete);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FishingHandInResponse : IMessage<FishingHandInResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
-				HandInComplete = input.ReadBool();
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+				HandInComplete = input.ReadBool();
 				break;
 			}
 		}

@@ -34,11 +34,6 @@ public struct IConnectorLogicType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IConnectorLogicType GetRootAsIConnectorLogicType(ByteBuffer _bb)
 	{
 		return GetRootAsIConnectorLogicType(_bb, default);
@@ -60,68 +55,5 @@ public struct IConnectorLogicType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IConnectorLogicType> CreateIConnectorLogicType(FlatBufferBuilder builder, EConnectorLogicType Type = EConnectorLogicType.Range, Offset<IConnectorEffectConfig> EffectConfigOffset = default(Offset<IConnectorEffectConfig>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEffectConfig(builder, EffectConfigOffset);
-		AddType(builder, Type);
-		return EndIConnectorLogicType(builder);
-	}
-
-	public static void StartIConnectorLogicType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EConnectorLogicType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEffectConfig(FlatBufferBuilder builder, Offset<IConnectorEffectConfig> effectConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, effectConfigOffset.Value, 0);
-	}
-
-	public static Offset<IConnectorLogicType> EndIConnectorLogicType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IConnectorLogicType>(builder.EndTable());
-	}
-
-	public IConnectorLogicTypeT UnPack()
-	{
-		IConnectorLogicTypeT connectorLogicTypeT = new IConnectorLogicTypeT();
-		UnPackTo(connectorLogicTypeT);
-		return connectorLogicTypeT;
-	}
-
-	public void UnPackTo(IConnectorLogicTypeT _o)
-	{
-		_o.Type = Type;
-		_o.EffectConfig = (EffectConfig.HasValue ? EffectConfig.Value.UnPack() : null);
-	}
-
-	public static Offset<IConnectorLogicType> Pack(FlatBufferBuilder builder, IConnectorLogicTypeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConnectorEffectConfig> effectConfigOffset = ((_o.EffectConfig == null) ? default(Offset<IConnectorEffectConfig>) : IConnectorEffectConfig.Pack(builder, _o.EffectConfig));
-		return CreateIConnectorLogicType(builder, _o.Type, effectConfigOffset);
 	}
 }

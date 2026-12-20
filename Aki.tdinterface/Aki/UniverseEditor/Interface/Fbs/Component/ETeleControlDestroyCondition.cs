@@ -4,5 +4,6 @@ public enum ETeleControlDestroyCondition : byte
 {
 	LetGo,
 	CreateBullet,
-	Throw
+	Throw,
+	ThrowNotMatched
 }

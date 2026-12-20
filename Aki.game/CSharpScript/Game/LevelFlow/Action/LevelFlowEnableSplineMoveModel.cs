@@ -55,7 +55,7 @@ public class LevelFlowEnableSplineMoveModel : LevelFlowActionBase
 		{
 			if ((int)type != 3)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)6, "EnableSplineMoveModel不接受此对象类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Target.Type)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)6, "EnableSplineMoveModel不接受此对象类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Target.Type)));
 				FinishExecute(isSuccess: false);
 				return;
 			}
@@ -78,7 +78,7 @@ public class LevelFlowEnableSplineMoveModel : LevelFlowActionBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Type", config.Target.Type);
 				buffer[1] = ("ContextType", context.Type);
-				instance.Error((ELogModule)119, (ELogAuthor)6, "EnableSplineMoveModel: Triggered类型必须对应TriggerContext", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)6, "EnableSplineMoveModel: Triggered类型必须对应TriggerContext", (ReadOnlySpan<(string, object)>)buffer);
 				FinishExecute(isSuccess: false);
 				return;
 			}
@@ -89,7 +89,7 @@ public class LevelFlowEnableSplineMoveModel : LevelFlowActionBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Type", config.Target.Type);
 				buffer2[1] = ("ContextType", context.Type);
-				instance2.Error((ELogModule)119, (ELogAuthor)6, "EnableSplineMoveModel: 未找到合法的触发者实体", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)122, (ELogAuthor)6, "EnableSplineMoveModel: 未找到合法的触发者实体", (ReadOnlySpan<(string, object)>)buffer2);
 				FinishExecute(isSuccess: false);
 				return;
 			}

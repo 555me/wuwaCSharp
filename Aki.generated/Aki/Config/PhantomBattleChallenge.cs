@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct PhantomBattleChallenge : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? DialogMapCache;
+	private Dictionary<int, int>? DialogMapCache;
 
-	private FrozenDictionary<int, int>? PassDropIdCache;
+	private Dictionary<int, int>? PassDropIdCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -1256,7 +1255,7 @@ public struct PhantomBattleChallenge : IFlatbufferObject
 	{
 		if (DialogMapCache == null)
 		{
-			DialogMapCache = DialogMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DialogMapCache = DialogMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1264,19 +1263,7 @@ public struct PhantomBattleChallenge : IFlatbufferObject
 	{
 		if (PassDropIdCache == null)
 		{
-			PassDropIdCache = PassDropIdIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PassDropIdCache = PassDropIdIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetDialogMapFrozenDict()
-	{
-		EnsureDialogMapCacheIfNeeded();
-		return DialogMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetPassDropIdFrozenDict()
-	{
-		EnsurePassDropIdCacheIfNeeded();
-		return PassDropIdCache;
 	}
 }

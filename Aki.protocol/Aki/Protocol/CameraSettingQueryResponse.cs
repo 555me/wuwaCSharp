@@ -15,7 +15,7 @@ public sealed class CameraSettingQueryResponse : IMessage<CameraSettingQueryResp
 
 	private ErrorCode errorCode_;
 
-	public const int CameraSettingFieldNumber = 7;
+	public const int CameraSettingFieldNumber = 12;
 
 	private CameraSettingInfo cameraSetting_;
 
@@ -153,7 +153,7 @@ public sealed class CameraSettingQueryResponse : IMessage<CameraSettingQueryResp
 	{
 		if (cameraSetting_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)CameraSetting);
 		}
 		if (ErrorCode != ErrorCode.Success)
@@ -229,7 +229,7 @@ public sealed class CameraSettingQueryResponse : IMessage<CameraSettingQueryResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 98u:
 				if (cameraSetting_ == null)
 				{
 					CameraSetting = new CameraSettingInfo();

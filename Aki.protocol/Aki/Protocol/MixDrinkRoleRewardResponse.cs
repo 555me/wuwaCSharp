@@ -11,7 +11,7 @@ public sealed class MixDrinkRoleRewardResponse : IMessage<MixDrinkRoleRewardResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
@@ -126,7 +126,7 @@ public sealed class MixDrinkRoleRewardResponse : IMessage<MixDrinkRoleRewardResp
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MixDrinkRoleRewardResponse : IMessage<MixDrinkRoleRewardResp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

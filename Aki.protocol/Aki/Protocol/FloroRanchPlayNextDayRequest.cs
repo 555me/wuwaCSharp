@@ -11,11 +11,11 @@ public sealed class FloroRanchPlayNextDayRequest : IMessage<FloroRanchPlayNextDa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 13;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 4;
+	public const int SubInsIdFieldNumber = 12;
 
 	private int subInsId_;
 
@@ -151,15 +151,15 @@ public sealed class FloroRanchPlayNextDayRequest : IMessage<FloroRanchPlayNextDa
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ActivityId);
-		}
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(SubInsId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FloroRanchPlayNextDayRequest : IMessage<FloroRanchPlayNextDa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 32u:
+			case 96u:
 				SubInsId = input.ReadInt32();
+				break;
+			case 104u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

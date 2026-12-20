@@ -6,5 +6,7 @@ internal enum _003CWheelTowerResultTeamItem_003EFC1181D2AE5BF204E254708CACDE515C
 	ItemBuffEmptyPanel,
 	ItemBuffPanel,
 	TextureBuffIcon,
-	TextScore
+	TextScore,
+	SprBgNor,
+	SprBgRed
 }

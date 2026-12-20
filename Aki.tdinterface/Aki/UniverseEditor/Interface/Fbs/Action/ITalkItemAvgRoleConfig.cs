@@ -60,11 +60,6 @@ public struct ITalkItemAvgRoleConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkItemAvgRoleConfig GetRootAsITalkItemAvgRoleConfig(ByteBuffer _bb)
 	{
 		return GetRootAsITalkItemAvgRoleConfig(_bb, default);
@@ -86,74 +81,5 @@ public struct ITalkItemAvgRoleConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkItemAvgRoleConfig> CreateITalkItemAvgRoleConfig(FlatBufferBuilder builder, EAvgVisualEffect VisualEffect = EAvgVisualEffect.Default, EAvgRoleAnimationType AnimationType = EAvgRoleAnimationType.Idle, bool IsAnimationLoop = false, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddNullMask(builder, NullMask);
-		AddIsAnimationLoop(builder, IsAnimationLoop);
-		AddAnimationType(builder, AnimationType);
-		AddVisualEffect(builder, VisualEffect);
-		return EndITalkItemAvgRoleConfig(builder);
-	}
-
-	public static void StartITalkItemAvgRoleConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddVisualEffect(FlatBufferBuilder builder, EAvgVisualEffect visualEffect)
-	{
-		builder.AddByte(0, (byte)visualEffect, (byte)0);
-	}
-
-	public static void AddAnimationType(FlatBufferBuilder builder, EAvgRoleAnimationType animationType)
-	{
-		builder.AddByte(1, (byte)animationType, (byte)0);
-	}
-
-	public static void AddIsAnimationLoop(FlatBufferBuilder builder, bool isAnimationLoop)
-	{
-		builder.AddBool(2, isAnimationLoop, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<ITalkItemAvgRoleConfig> EndITalkItemAvgRoleConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkItemAvgRoleConfig>(builder.EndTable());
-	}
-
-	public ITalkItemAvgRoleConfigT UnPack()
-	{
-		ITalkItemAvgRoleConfigT talkItemAvgRoleConfigT = new ITalkItemAvgRoleConfigT();
-		UnPackTo(talkItemAvgRoleConfigT);
-		return talkItemAvgRoleConfigT;
-	}
-
-	public void UnPackTo(ITalkItemAvgRoleConfigT _o)
-	{
-		_o.VisualEffect = VisualEffect;
-		_o.AnimationType = AnimationType;
-		_o.IsAnimationLoop = IsAnimationLoop;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ITalkItemAvgRoleConfig> Pack(FlatBufferBuilder builder, ITalkItemAvgRoleConfigT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkItemAvgRoleConfig(builder, _o.VisualEffect, _o.AnimationType, _o.IsAnimationLoop, _o.NullMask);
 	}
 }

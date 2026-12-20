@@ -11,11 +11,11 @@ public sealed class TriggerExitSkillRequest : IMessage<TriggerExitSkillRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EnterEntityIdFieldNumber = 3;
+	public const int EnterEntityIdFieldNumber = 10;
 
 	private long enterEntityId_;
 
-	public const int LeaveEntityIdFieldNumber = 1;
+	public const int LeaveEntityIdFieldNumber = 9;
 
 	private long leaveEntityId_;
 
@@ -153,12 +153,12 @@ public sealed class TriggerExitSkillRequest : IMessage<TriggerExitSkillRequest>,
 	{
 		if (LeaveEntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(LeaveEntityId);
 		}
 		if (EnterEntityId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EnterEntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TriggerExitSkillRequest : IMessage<TriggerExitSkillRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				LeaveEntityId = input.ReadInt64();
 				break;
-			case 24u:
+			case 80u:
 				EnterEntityId = input.ReadInt64();
 				break;
 			}

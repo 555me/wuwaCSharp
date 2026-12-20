@@ -13,9 +13,9 @@ public sealed class MailInfosNotify : IMessage<MailInfosNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MailInfosFieldNumber = 7;
+	public const int MailInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<PbMailInfo> _repeated_mailInfos_codec = FieldCodec.ForMessage<PbMailInfo>(58u, PbMailInfo.Parser);
+	private static readonly FieldCodec<PbMailInfo> _repeated_mailInfos_codec = FieldCodec.ForMessage<PbMailInfo>(82u, PbMailInfo.Parser);
 
 	private readonly RepeatedField<PbMailInfo> mailInfos_ = new RepeatedField<PbMailInfo>();
 
@@ -160,7 +160,7 @@ public sealed class MailInfosNotify : IMessage<MailInfosNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

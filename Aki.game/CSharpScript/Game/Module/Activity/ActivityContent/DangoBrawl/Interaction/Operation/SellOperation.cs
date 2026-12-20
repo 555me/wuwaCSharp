@@ -121,7 +121,7 @@ public sealed class SellOperation : IInteractionOperation
 					_003CfollowerItems_003E5__5 = dangoBrawlBackpackData.GetBagFollowerItems(targetUid);
 					if (!dangoBrawlBenchData.HasCapacityFor(_003CfollowerItems_003E5__5.Count))
 					{
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[Sell] 售卖背包取消：备战席容量不足以容纳 {_003CfollowerItems_003E5__5.Count} 个 followers", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[Sell] 售卖背包取消：备战席容量不足以容纳 {_003CfollowerItems_003E5__5.Count} 个 followers", default(ReadOnlySpan<(string, object)>));
 						result = false;
 						break;
 					}
@@ -185,7 +185,7 @@ public sealed class SellOperation : IInteractionOperation
 					if (!val2.GetResult())
 					{
 						_003CbackpackView_003E5__2?.CancelSell(_003Ctoken_003E5__4);
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[Sell] 售卖背包主体失败", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[Sell] 售卖背包主体失败", default(ReadOnlySpan<(string, object)>));
 						result = false;
 						break;
 					}

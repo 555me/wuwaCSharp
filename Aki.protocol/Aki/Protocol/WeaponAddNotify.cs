@@ -11,7 +11,7 @@ public sealed class WeaponAddNotify : IMessage<WeaponAddNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponInfoFieldNumber = 2;
+	public const int WeaponInfoFieldNumber = 15;
 
 	private OneWeaponItemInfo weaponInfo_;
 
@@ -126,7 +126,7 @@ public sealed class WeaponAddNotify : IMessage<WeaponAddNotify>, IMessage, IEqua
 	{
 		if (weaponInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)WeaponInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class WeaponAddNotify : IMessage<WeaponAddNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

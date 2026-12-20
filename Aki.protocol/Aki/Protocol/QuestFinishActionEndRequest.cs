@@ -13,9 +13,9 @@ public sealed class QuestFinishActionEndRequest : IMessage<QuestFinishActionEndR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 7;
+	public const int QuestIdFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_questId_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_questId_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> questId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class QuestFinishActionEndRequest : IMessage<QuestFinishActionEndR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56 && num != 58)
+			if (num != 16 && num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

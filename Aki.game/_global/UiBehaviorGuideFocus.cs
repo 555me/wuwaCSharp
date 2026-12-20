@@ -146,17 +146,22 @@ public class UiBehaviorGuideFocus : IUiBehavior
 
 	public void OnDestroy()
 	{
-		if (GuideStepInfo != null)
+		if (GuideStepInfo == null)
 		{
-			RealViewName = null;
-			FocusConfViewName = null;
-			EGuideStepState? eGuideStepState = GuideStepInfo?.StateMachine?.CurrentState;
-			if (eGuideStepState.HasValue && eGuideStepState == EGuideStepState.Executing)
-			{
-				GuideStepInfo.SwitchState(EGuideStepState.Break);
-			}
-			GuideStepInfo = null;
+			return;
 		}
+		RealViewName = null;
+		FocusConfViewName = null;
+		GuideStepInfo guideStepInfo = GuideStepInfo;
+		if (guideStepInfo != null && guideStepInfo.StateMachine?.CurrentState == EGuideStepState.Executing)
+		{
+			GuideBaseView? guideView = guideStepInfo.GuideView;
+			if (guideView == null || !guideView.IsFinish)
+			{
+				guideStepInfo.SwitchState(EGuideStepState.Break);
+			}
+		}
+		GuideStepInfo = null;
 	}
 
 	public bool PrepareForOpenGuideFocus()
@@ -170,18 +175,18 @@ public class UiBehaviorGuideFocus : IUiBehavior
 			buffer[1] = ("引导应该依附的界面", FocusConfViewName);
 			buffer[2] = ("引导组id", GuideStepInfo.OwnerGroup.Id);
 			buffer[3] = ("聚焦引导Id", GuideStepInfo.Id);
-			instance.Warn((ELogModule)50, (ELogAuthor)16, "聚焦引导配置依附的界面与实际打开的界面不一致", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)52, (ELogAuthor)16, "聚焦引导配置依附的界面与实际打开的界面不一致", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!TryAttachUiItem())
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "聚焦引导步骤  因找不到挂点ui而挂起", new ReadOnlySpan<(string, object)>(("GuideStepInfo!.Id", (object)GuideStepInfo.Id)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "聚焦引导步骤  因找不到挂点ui而挂起", new ReadOnlySpan<(string, object)>(("GuideStepInfo!.Id", (object)GuideStepInfo.Id)));
 			return false;
 		}
 		UiPanelBase attachedView = GuideStepInfo.ViewData.GetAttachedView();
 		if (attachedView?.GetRootActor() == null || (attachedView != null && !attachedView.GetActive()))
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "聚焦引导步骤  附着界面不可见而挂起", new ReadOnlySpan<(string, object)>(("GuideStepInfo!.Id", (object)GuideStepInfo.Id)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "聚焦引导步骤  附着界面不可见而挂起", new ReadOnlySpan<(string, object)>(("GuideStepInfo!.Id", (object)GuideStepInfo.Id)));
 			return false;
 		}
 		return true;
@@ -240,17 +245,17 @@ public class UiBehaviorGuideFocus : IUiBehavior
 		}
 		if (UiGuideMark == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)75, "未挂载UiGuideMark组件", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)75, "未挂载UiGuideMark组件", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		if ((int)UiGuideMark.Type != 0)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)75, "UiGuideMark组件类型错误, 应为Parent, 请检查预制体", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)75, "UiGuideMark组件类型错误, 应为Parent, 请检查预制体", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		if (UiGuideMark.Children.Num() == 0)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)75, "UiGuideMark组件下节点列表为空@2,这可能是对应节点还未生成", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)75, "UiGuideMark组件下节点列表为空@2,这可能是对应节点还未生成", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		List<UUIItem> list = new List<UUIItem>();
@@ -264,7 +269,7 @@ public class UiBehaviorGuideFocus : IUiBehavior
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("步骤Id", guideStepInfo.Id);
 				buffer[1] = ("节点名称", text);
-				instance.Error((ELogModule)50, (ELogAuthor)75, "UiGuideMark组件下未找到指定名称的节点", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)52, (ELogAuthor)75, "UiGuideMark组件下未找到指定名称的节点", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 			UUIItem uIItem = ((AUIBaseActor)val).GetUIItem();
@@ -301,17 +306,17 @@ public class UiBehaviorGuideFocus : IUiBehavior
 		}
 		if (UiGuideMark == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)75, "未挂载UiGuideMark组件, 尝试其他方式获取聚焦控件", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)75, "未挂载UiGuideMark组件, 尝试其他方式获取聚焦控件", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		if ((int)UiGuideMark.Type != 0)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)75, "UiGuideMark组件类型错误, 应为Parent, 请检查预制体", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)75, "UiGuideMark组件类型错误, 应为Parent, 请检查预制体", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		if (UiGuideMark.Children.Num() == 0)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)75, "UiGuideMark组件下节点列表为空@1,这可能是对应节点还未生成", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)75, "UiGuideMark组件下节点列表为空@1,这可能是对应节点还未生成", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		AActor val = DictionaryExtension.GetValueOrNull<string, TWeakObjectPtr<AActor>>((IReadOnlyDictionary<string, TWeakObjectPtr<AActor>>)UiGuideMark.Children, configName)?.Get();
@@ -321,26 +326,26 @@ public class UiBehaviorGuideFocus : IUiBehavior
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("步骤Id", guideStepInfo.Id);
 			buffer[1] = ("要寻找的Mark名字", configName);
-			instance.Warn((ELogModule)50, (ELogAuthor)96, "UiGuideMark索引-没找到对应目标或目标无效,这可能是对应节点还未生成", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)52, (ELogAuthor)96, "UiGuideMark索引-没找到对应目标或目标无效,这可能是对应节点还未生成", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		UUIItem uIItem = ((AUIBaseActor)val).GetUIItem();
 		if (uIItem == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "UiGuideMark索引-目标无效@2", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "UiGuideMark索引-目标无效@2", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		guideStepInfo.ViewData.SetAttachedUiItem(uIItem);
 		AActor val2 = DictionaryExtension.GetValueOrNull<string, TWeakObjectPtr<AActor>>((IReadOnlyDictionary<string, TWeakObjectPtr<AActor>>)UiGuideMark.Children, text)?.Get();
 		if (val2 == null || !((UnrealObject)val2).IsValid())
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "UiGuideMark索引-目标无效@3", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "UiGuideMark索引-目标无效@3", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		UUIItem uIItem2 = ((AUIBaseActor)val2).GetUIItem();
 		if (uIItem2 == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "UiGuideMark索引-目标无效@4", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "UiGuideMark索引-目标无效@4", new ReadOnlySpan<(string, object)>(("步骤Id", (object)guideStepInfo.Id)));
 			return false;
 		}
 		guideStepInfo.ViewData.SetAttachedUiItemForShow(uIItem2);
@@ -355,7 +360,7 @@ public class UiBehaviorGuideFocus : IUiBehavior
 			UUIItem[] guideUiItemAndUiItemForShowEx = Owner.GetGuideUiItemAndUiItemForShowEx(configExtraParams);
 			if (guideUiItemAndUiItemForShowEx == null || guideUiItemAndUiItemForShowEx.Length != 2)
 			{
-				Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "聚焦引导  额外参数解析失败", new ReadOnlySpan<(string, object)>(("stepInfo!.Id", (object)guideStepInfo.Id)));
+				Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "聚焦引导  额外参数解析失败", new ReadOnlySpan<(string, object)>(("stepInfo!.Id", (object)guideStepInfo.Id)));
 				return false;
 			}
 			GuideStepViewData viewData = guideStepInfo.ViewData;
@@ -390,7 +395,7 @@ public class UiBehaviorGuideFocus : IUiBehavior
 			buffer[2] = ("引导组id", guideStepInfo.OwnerGroup.Id);
 			buffer[3] = ("聚焦引导Id", guideStepInfo.Id);
 			buffer[4] = ("出错的挂点名称", configHookName);
-			instance.Warn((ELogModule)50, (ELogAuthor)16, "挂接组件(GuideHookRegistry)未找到该挂接点名称，可能是等待出现或配置错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)52, (ELogAuthor)16, "挂接组件(GuideHookRegistry)未找到该挂接点名称，可能是等待出现或配置错误", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		UUIItem guideUiItem2 = Owner.GetGuideUiItem(text);
@@ -403,7 +408,7 @@ public class UiBehaviorGuideFocus : IUiBehavior
 			buffer2[2] = ("引导组id", guideStepInfo.OwnerGroup.Id);
 			buffer2[3] = ("聚焦引导Id", guideStepInfo.Id);
 			buffer2[4] = ("出错的挂点名称", text);
-			instance2.Warn((ELogModule)50, (ELogAuthor)16, "挂接组件(GuideHookRegistry)未找到该挂接点（展示用）名称，可能是等待出现或配置错误", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)52, (ELogAuthor)16, "挂接组件(GuideHookRegistry)未找到该挂接点（展示用）名称，可能是等待出现或配置错误", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		guideStepInfo.ViewData.SetAttachedUiItem(guideUiItem);

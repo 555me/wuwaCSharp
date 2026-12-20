@@ -14,7 +14,7 @@ public class LevelEventChangeNpcPerformState(int id) : LevelEventBase(id)
 		ChangeNpcPerformState val = (ChangeNpcPerformState)(object)((inParams is ChangeNpcPerformState) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventChangeNpcPerformState失败，参数错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventChangeNpcPerformState失败，参数错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		State = val.State;
@@ -45,7 +45,7 @@ public class LevelEventChangeNpcPerformState(int id) : LevelEventBase(id)
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventChangeNpcPerformState失败，实体没有Activate", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventChangeNpcPerformState失败，实体没有Activate", default(ReadOnlySpan<(string, object)>));
 	}
 
 	protected override void OnReset()

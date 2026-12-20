@@ -11,7 +11,7 @@ public sealed class KurotatoSettlementNotify : IMessage<KurotatoSettlementNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int KurotatoSettlementInfoFieldNumber = 1;
+	public const int KurotatoSettlementInfoFieldNumber = 6;
 
 	private KurotatoSettlementInfo kurotatoSettlementInfo_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoSettlementNotify : IMessage<KurotatoSettlementNotify
 	{
 		if (kurotatoSettlementInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)KurotatoSettlementInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class KurotatoSettlementNotify : IMessage<KurotatoSettlementNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -13,9 +13,9 @@ public sealed class RecallQuestListNotify : IMessage<RecallQuestListNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallQuestInfosFieldNumber = 15;
+	public const int RecallQuestInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<RecallQuestInfo> _repeated_recallQuestInfos_codec = FieldCodec.ForMessage<RecallQuestInfo>(122u, RecallQuestInfo.Parser);
+	private static readonly FieldCodec<RecallQuestInfo> _repeated_recallQuestInfos_codec = FieldCodec.ForMessage<RecallQuestInfo>(18u, RecallQuestInfo.Parser);
 
 	private readonly RepeatedField<RecallQuestInfo> recallQuestInfos_ = new RepeatedField<RecallQuestInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RecallQuestListNotify : IMessage<RecallQuestListNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

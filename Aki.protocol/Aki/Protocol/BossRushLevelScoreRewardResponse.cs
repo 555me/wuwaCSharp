@@ -11,7 +11,7 @@ public sealed class BossRushLevelScoreRewardResponse : IMessage<BossRushLevelSco
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorFieldNumber = 7;
+	public const int ErrorFieldNumber = 4;
 
 	private ErrorCode error_;
 
@@ -126,7 +126,7 @@ public sealed class BossRushLevelScoreRewardResponse : IMessage<BossRushLevelSco
 	{
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)Error);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BossRushLevelScoreRewardResponse : IMessage<BossRushLevelSco
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -21,11 +21,6 @@ public struct IScoreDisplayParams : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IScoreDisplayParams GetRootAsIScoreDisplayParams(ByteBuffer _bb)
 	{
 		return GetRootAsIScoreDisplayParams(_bb, default);
@@ -47,53 +42,5 @@ public struct IScoreDisplayParams : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IScoreDisplayParams> CreateIScoreDisplayParams(FlatBufferBuilder builder, EScoreDisplayDataSource Type = EScoreDisplayDataSource.Var)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIScoreDisplayParams(builder);
-	}
-
-	public static void StartIScoreDisplayParams(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EScoreDisplayDataSource type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IScoreDisplayParams> EndIScoreDisplayParams(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IScoreDisplayParams>(builder.EndTable());
-	}
-
-	public IScoreDisplayParamsT UnPack()
-	{
-		IScoreDisplayParamsT scoreDisplayParamsT = new IScoreDisplayParamsT();
-		UnPackTo(scoreDisplayParamsT);
-		return scoreDisplayParamsT;
-	}
-
-	public void UnPackTo(IScoreDisplayParamsT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IScoreDisplayParams> Pack(FlatBufferBuilder builder, IScoreDisplayParamsT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIScoreDisplayParams(builder, _o.Type);
 	}
 }

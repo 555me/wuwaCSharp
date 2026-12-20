@@ -13,21 +13,21 @@ public sealed class FurnitureDiySaveRequest : IMessage<FurnitureDiySaveRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
-	public const int AreaIdFieldNumber = 12;
+	public const int AreaIdFieldNumber = 11;
 
 	private int areaId_;
 
-	public const int FurnitureDiySlotInfosFieldNumber = 11;
+	public const int FurnitureDiySlotInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<FurnitureDiySlotInfo> _repeated_furnitureDiySlotInfos_codec = FieldCodec.ForMessage<FurnitureDiySlotInfo>(90u, FurnitureDiySlotInfo.Parser);
+	private static readonly FieldCodec<FurnitureDiySlotInfo> _repeated_furnitureDiySlotInfos_codec = FieldCodec.ForMessage<FurnitureDiySlotInfo>(26u, FurnitureDiySlotInfo.Parser);
 
 	private readonly RepeatedField<FurnitureDiySlotInfo> furnitureDiySlotInfos_ = new RepeatedField<FurnitureDiySlotInfo>();
 
-	public const int IsOneClickPresetFieldNumber = 5;
+	public const int IsOneClickPresetFieldNumber = 7;
 
 	private bool isOneClickPreset_;
 
@@ -196,20 +196,20 @@ public sealed class FurnitureDiySaveRequest : IMessage<FurnitureDiySaveRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		furnitureDiySlotInfos_.WriteTo(ref output, _repeated_furnitureDiySlotInfos_codec);
 		if (IsOneClickPreset)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(IsOneClickPreset);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ActivityId);
 		}
-		furnitureDiySlotInfos_.WriteTo(ref output, _repeated_furnitureDiySlotInfos_codec);
 		if (AreaId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(AreaId);
 		}
 		if (_unknownFields != null)
@@ -285,16 +285,16 @@ public sealed class FurnitureDiySaveRequest : IMessage<FurnitureDiySaveRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				IsOneClickPreset = input.ReadBool();
-				break;
-			case 48u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 90u:
+			case 26u:
 				furnitureDiySlotInfos_.AddEntriesFrom(ref input, _repeated_furnitureDiySlotInfos_codec);
 				break;
-			case 96u:
+			case 56u:
+				IsOneClickPreset = input.ReadBool();
+				break;
+			case 72u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 88u:
 				AreaId = input.ReadInt32();
 				break;
 			}

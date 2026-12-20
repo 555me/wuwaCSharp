@@ -11,7 +11,7 @@ public sealed class MotorOutlookEditPresetRequest : IMessage<MotorOutlookEditPre
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PresetPlanFieldNumber = 14;
+	public const int PresetPlanFieldNumber = 12;
 
 	private MotorOutlookPresetPlanPb presetPlan_;
 
@@ -126,7 +126,7 @@ public sealed class MotorOutlookEditPresetRequest : IMessage<MotorOutlookEditPre
 	{
 		if (presetPlan_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)PresetPlan);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MotorOutlookEditPresetRequest : IMessage<MotorOutlookEditPre
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

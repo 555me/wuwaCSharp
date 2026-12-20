@@ -15,11 +15,11 @@ public sealed class SeamlessTeleportVehicleRequest : IMessage<SeamlessTeleportVe
 
 	private long vehicleEntityId_;
 
-	public const int LocationFieldNumber = 5;
+	public const int LocationFieldNumber = 7;
 
 	private Vector location_;
 
-	public const int RotationFieldNumber = 7;
+	public const int RotationFieldNumber = 13;
 
 	private Rotator rotation_;
 
@@ -185,12 +185,12 @@ public sealed class SeamlessTeleportVehicleRequest : IMessage<SeamlessTeleportVe
 		}
 		if (location_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)Location);
 		}
 		if (rotation_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)Rotation);
 		}
 		if (_unknownFields != null)
@@ -276,14 +276,14 @@ public sealed class SeamlessTeleportVehicleRequest : IMessage<SeamlessTeleportVe
 			case 32u:
 				VehicleEntityId = input.ReadInt64();
 				break;
-			case 42u:
+			case 58u:
 				if (location_ == null)
 				{
 					Location = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Location);
 				break;
-			case 58u:
+			case 106u:
 				if (rotation_ == null)
 				{
 					Rotation = new Rotator();

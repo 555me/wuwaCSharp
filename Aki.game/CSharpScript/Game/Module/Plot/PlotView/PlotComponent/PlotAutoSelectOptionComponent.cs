@@ -220,7 +220,7 @@ public class PlotAutoSelectOptionComponent
 			buffer[0] = ("id", content.Id);
 			buffer[1] = ("timeoutOptionIndex", style.TimeoutOptionIndex);
 			buffer[2] = ("timeLimit", style.TimeLimit);
-			instance.Error((ELogModule)112, (ELogAuthor)27, "[PlotAutoSelectOption] 限时选项配置错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)27, "[PlotAutoSelectOption] 限时选项配置错误", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		StartCountdown(EPlotOptionCountdownMode.TimeLimit, style.TimeoutOptionIndex, style.TimeLimit * 1000f);
@@ -247,13 +247,13 @@ public class PlotAutoSelectOptionComponent
 		PlotOptionItem autoSelectOptionItem = GetAutoSelectOptionItem(content);
 		if (autoSelectOptionItem == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotAutoSelectOption] 找不到可自动选择的选项", new ReadOnlySpan<(string, object)>(("id", (object)content.Id)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotAutoSelectOption] 找不到可自动选择的选项", new ReadOnlySpan<(string, object)>(("id", (object)content.Id)));
 			return false;
 		}
 		float autoSelectOptionCharPerSec = PlotModel.Instance.PlotGlobalConfig.AutoSelectOptionCharPerSec;
 		if (autoSelectOptionCharPerSec <= 0f)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "[PlotAutoSelectOption] 自动选择选项速度配置错误", new ReadOnlySpan<(string, object)>(("AutoSelectOptionCharPerSec", (object)autoSelectOptionCharPerSec)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "[PlotAutoSelectOption] 自动选择选项速度配置错误", new ReadOnlySpan<(string, object)>(("AutoSelectOptionCharPerSec", (object)autoSelectOptionCharPerSec)));
 			return false;
 		}
 		float val = Math.Max((float)GetTotalDisplayCharLengthOfVisibleOptions() / autoSelectOptionCharPerSec * 1000f, 3000f);
@@ -273,7 +273,7 @@ public class PlotAutoSelectOptionComponent
 		PlotOptionItem autoSelectOptionItem = GetAutoSelectOptionItem(content);
 		if (autoSelectOptionItem == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotAutoSelectOption] 找不到可自动选择的选项", new ReadOnlySpan<(string, object)>(("id", (object)content.Id)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotAutoSelectOption] 找不到可自动选择的选项", new ReadOnlySpan<(string, object)>(("id", (object)content.Id)));
 			return false;
 		}
 		CountdownOptionIndex = autoSelectOptionItem.OptionIndex;

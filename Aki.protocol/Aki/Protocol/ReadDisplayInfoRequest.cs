@@ -11,7 +11,7 @@ public sealed class ReadDisplayInfoRequest : IMessage<ReadDisplayInfoRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DisplayIdFieldNumber = 1;
+	public const int DisplayIdFieldNumber = 12;
 
 	private int displayId_;
 
@@ -126,7 +126,7 @@ public sealed class ReadDisplayInfoRequest : IMessage<ReadDisplayInfoRequest>, I
 	{
 		if (DisplayId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(DisplayId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ReadDisplayInfoRequest : IMessage<ReadDisplayInfoRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

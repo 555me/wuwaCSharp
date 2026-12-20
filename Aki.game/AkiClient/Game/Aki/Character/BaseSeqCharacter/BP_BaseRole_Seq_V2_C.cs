@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using AkiClient.Game.Aki.Effect.BluePrint.BP_FX_Common;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using AkiClient.Game.Aki.Sequence.Interface;
+using AkiClient.Game.Aki.Sequence.Manager;
 using UnrealEngine;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -13,8 +14,15 @@ namespace AkiClient.Game.Aki.Character.BaseSeqCharacter;
 
 [UnrealObjectPath("/Game/Aki/Character/BaseSeqCharacter/BP_BaseRole_Seq_V2.BP_BaseRole_Seq_V2_C")]
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
-public class BP_BaseRole_Seq_V2_C : APawn, IUnrealUObject, IUnrealObject, IBPI_SeqAudio_C, IUnrealBlueprintInterface, IUnrealInterface, IBPI_SeqBindingActor_C, IBPI_SeqBlendActor_C, IBPI_SeqTalkActor_C, IBPI_SeqCostumeState_C, IBPI_SeqRoleMesh_C
+public class BP_BaseRole_Seq_V2_C : APawn, IUnrealUObject, IUnrealObject, IBPI_SeqAudio_C, IUnrealBlueprintInterface, IUnrealInterface, IBPI_SeqBindingActor_C, IBPI_SeqBlendActor_C, IBPI_SeqTalkActor_C, IBPI_SeqCostumeState_C, IBPI_SeqRoleMesh_C, IBPI_SequenceVelocity_C
 {
+	[StructLayout(LayoutKind.Explicit, Size = 4)]
+	protected ref struct __GetSequenceVelocity_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float Velocity;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 48)]
 	protected ref struct __GetSeqMeshRef_FunctionParams
 	{
@@ -240,6 +248,13 @@ public class BP_BaseRole_Seq_V2_C : APawn, IUnrealUObject, IUnrealObject, IBPI_S
 		public int State;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 4)]
+	protected ref struct __ReceiveTick_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float DeltaSeconds;
+	}
+
 	public const string __ObjectPath = "/Game/Aki/Character/BaseSeqCharacter/BP_BaseRole_Seq_V2.BP_BaseRole_Seq_V2_C";
 
 	private static nint _ClassPtr;
@@ -289,6 +304,10 @@ public class BP_BaseRole_Seq_V2_C : APawn, IUnrealUObject, IUnrealObject, IBPI_S
 	private TMap<FName, FTransform>? _CustomData;
 
 	internal static int __PropertyOffset_MeshRef;
+
+	internal static int __PropertyOffset_SequenceVelocity;
+
+	private static nint __GetSequenceVelocity_NativeFunctionPtr;
 
 	private static nint __GetSeqMeshRef_NativeFunctionPtr;
 
@@ -359,6 +378,8 @@ public class BP_BaseRole_Seq_V2_C : APawn, IUnrealUObject, IUnrealObject, IBPI_S
 	private static nint __ApplySeqCostumeState_NativeFunctionPtr;
 
 	private static nint __ClearSeqCostumeState_NativeFunctionPtr;
+
+	private static nint __ReceiveTick_NativeFunctionPtr;
 
 	public unsafe SeqAudio_Seq_V2_C? SeqAudio_Seq_V2
 	{
@@ -616,6 +637,18 @@ public class BP_BaseRole_Seq_V2_C : APawn, IUnrealUObject, IUnrealObject, IBPI_S
 		}
 	}
 
+	public unsafe float SequenceVelocity
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_SequenceVelocity);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_SequenceVelocity) = value;
+		}
+	}
+
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -642,6 +675,17 @@ public class BP_BaseRole_Seq_V2_C : APawn, IUnrealUObject, IUnrealObject, IBPI_S
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void GetSequenceVelocity(ref float Velocity)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__GetSequenceVelocity_FunctionParams* ptr = (__GetSequenceVelocity_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__GetSequenceVelocity_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->Velocity = Velocity;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __GetSequenceVelocity_NativeFunctionPtr, (void*)ptr);
+		Velocity = ptr->Velocity;
 	}
 
 	[SkipLocalsInit]
@@ -1169,6 +1213,26 @@ public class BP_BaseRole_Seq_V2_C : APawn, IUnrealUObject, IUnrealObject, IBPI_S
 	public unsafe virtual void ClearSeqCostumeState()
 	{
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __ClearSeqCostumeState_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override void ReceiveTick(float DeltaSeconds)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__ReceiveTick_FunctionParams* ptr = (__ReceiveTick_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__ReceiveTick_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->DeltaSeconds = DeltaSeconds;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __ReceiveTick_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	protected unsafe virtual void ReceiveTick_Implementation(float DeltaSeconds)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__ReceiveTick_FunctionParams* ptr = (__ReceiveTick_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__ReceiveTick_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->DeltaSeconds = DeltaSeconds;
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __ReceiveTick_NativeFunctionPtr, (void*)ptr);
 	}
 
 	protected BP_BaseRole_Seq_V2_C(nint NativeObjectPtr)

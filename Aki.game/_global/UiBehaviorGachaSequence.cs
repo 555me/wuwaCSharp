@@ -9,7 +9,6 @@ using CSharpScript.Core.Common;
 using CSharpScript.Core.Extension;
 using CSharpScript.Game.Camera;
 using CSharpScript.Game.Module.Menu;
-using CSharpScript.Game.Render;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -127,7 +126,7 @@ public class UiBehaviorGachaSequence : IUiBehavior
 				}
 				if (roleId <= 0)
 				{
-					Log.Instance.Error((ELogModule)89, (ELogAuthor)59, "Invalid roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+					Log.Instance.Error((ELogModule)91, (ELogAuthor)59, "Invalid roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 				}
 				else
 				{
@@ -144,7 +143,7 @@ public class UiBehaviorGachaSequence : IUiBehavior
 						}
 						goto IL_0103;
 					}
-					Log.Instance.Error((ELogModule)89, (ELogAuthor)59, "LevelSequenceActor already cached", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+					Log.Instance.Error((ELogModule)91, (ELogAuthor)59, "LevelSequenceActor already cached", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 				}
 				goto end_IL_000e;
 				IL_0103:
@@ -395,7 +394,7 @@ public class UiBehaviorGachaSequence : IUiBehavior
 		}
 		if (!LevelSequenceActorCache.TryGetValue(roleId, out ALevelSequenceActor sequenceActor) || sequenceActor == null)
 		{
-			Log.Instance.Error((ELogModule)89, (ELogAuthor)59, "UiBehaviorGachaSequence 未找到SequenceActor", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)91, (ELogAuthor)59, "UiBehaviorGachaSequence 未找到SequenceActor", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 		}
 		else if (RoleShowSequence != null)
 		{
@@ -459,38 +458,30 @@ public class UiBehaviorGachaSequence : IUiBehavior
 	private void StartPlaySequence(int roleId, ALevelSequenceActor sequenceActor)
 	{
 		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d4: Expected Obj, but got Unknown
+		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0204: Expected Obj, but got Unknown
-		//IL_020a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0235: Expected Obj, but got Unknown
 		if (SceneSequenceCamera == null)
 		{
-			Log.Instance.Error((ELogModule)89, (ELogAuthor)59, "未设置SceneSequenceCamera", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)91, (ELogAuthor)59, "未设置SceneSequenceCamera", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Nullable gachaTextureInfo = GachaConfig.Instance.GetGachaTextureInfo(roleId);
@@ -512,8 +503,6 @@ public class UiBehaviorGachaSequence : IUiBehavior
 		{
 			return;
 		}
-		FTransform transformOrigin = UKismetMathLibrary.Conv_TransformDoubleToTransform(RenderModuleController.Instance.GetKuroCurrentUiSceneTransform().Value);
-		val.TransformOrigin = transformOrigin;
 		GachaTextureInfo value = gachaTextureInfo.Value;
 		if (value.BindPoint != null)
 		{
@@ -522,17 +511,16 @@ public class UiBehaviorGachaSequence : IUiBehavior
 			{
 				value = gachaTextureInfo.Value;
 				val.TransformOriginActor = UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName(value.BindPoint).Value, (ECollectActorType)1);
-				goto IL_017e;
+				goto IL_0150;
 			}
 		}
 		AActor actorWithTag = UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName("KuroUiSceneRoot").Value, (ECollectActorType)1);
 		if (actorWithTag != null)
 		{
-			FTransform transformOrigin2 = UKismetMathLibrary.Conv_TransformDoubleToTransform(actorWithTag.D_GetTransform());
-			val.TransformOrigin = transformOrigin2;
+			val.TransformOriginActor = actorWithTag;
 		}
-		goto IL_017e;
-		IL_017e:
+		goto IL_0150;
+		IL_0150:
 		Nullable roleInfoById = GachaConfig.Instance.GetRoleInfoById(roleId);
 		if (roleInfoById.HasValue)
 		{
@@ -568,7 +556,7 @@ public class UiBehaviorGachaSequence : IUiBehavior
 	{
 		if (SceneEmptyCamera == null)
 		{
-			Log.Instance.Error((ELogModule)89, (ELogAuthor)59, "未设置SceneEmptyCamera", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)91, (ELogAuthor)59, "未设置SceneEmptyCamera", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		StopCurrentSequence();
@@ -590,7 +578,7 @@ public class UiBehaviorGachaSequence : IUiBehavior
 	{
 		if (!LevelSequenceActorCache.TryGetValue(roleId, out ALevelSequenceActor value) || value == null)
 		{
-			Log.Instance.Error((ELogModule)89, (ELogAuthor)59, "UiBehaviorGachaSequence 未找到SequenceActor", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)91, (ELogAuthor)59, "UiBehaviorGachaSequence 未找到SequenceActor", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 		}
 		else
 		{

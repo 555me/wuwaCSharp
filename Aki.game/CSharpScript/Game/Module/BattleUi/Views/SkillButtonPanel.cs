@@ -7,6 +7,7 @@ using Aki.Config;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.InputSetting;
+using CSharpScript.Game.Module.ComboTimeline;
 using CSharpScript.Game.Module.SkillButtonUi;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -49,7 +50,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__18 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -91,7 +92,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__18>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__20>(ref val2, ref this);
 						return;
 					}
 				}
@@ -145,7 +146,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewAllBattleSkillItems_003Ed__26 : IAsyncStateMachine
+	private struct _003CNewAllBattleSkillItems_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -239,7 +240,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillItem[]>, _003CNewAllBattleSkillItems_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillItem[]>, _003CNewAllBattleSkillItems_003Ed__28>(ref val, ref this);
 						return;
 					}
 				}
@@ -282,7 +283,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewAllBehaviorButton_003Ed__30 : IAsyncStateMachine
+	private struct _003CNewAllBehaviorButton_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -351,7 +352,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(BehaviorButton, BehaviorButton)>, _003CNewAllBehaviorButton_003Ed__30>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(BehaviorButton, BehaviorButton)>, _003CNewAllBehaviorButton_003Ed__32>(ref val, ref this);
 						return;
 					}
 					goto IL_00b3;
@@ -365,7 +366,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(BehaviorButton, BehaviorButton)>, _003CNewAllBehaviorButton_003Ed__30>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(BehaviorButton, BehaviorButton)>, _003CNewAllBehaviorButton_003Ed__32>(ref val, ref this);
 						return;
 					}
 					goto IL_0150;
@@ -409,7 +410,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewBattleSkillItem_003Ed__27 : IAsyncStateMachine
+	private struct _003CNewBattleSkillItem_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -432,9 +433,9 @@ public class SkillButtonPanel : BattleChildViewPanel
 			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
@@ -466,7 +467,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillExploreItem>, _003CNewBattleSkillItem_003Ed__27>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillExploreItem>, _003CNewBattleSkillItem_003Ed__29>(ref val, ref this);
 								return;
 							}
 							goto IL_0095;
@@ -476,7 +477,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillItem>, _003CNewBattleSkillItem_003Ed__27>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BattleSkillItem>, _003CNewBattleSkillItem_003Ed__29>(ref val2, ref this);
 							return;
 						}
 					}
@@ -487,23 +488,24 @@ public class SkillButtonPanel : BattleChildViewPanel
 						num = (_003C_003E1__state = -1);
 					}
 					result = val2.GetResult();
-					goto IL_0110;
+					goto IL_0113;
 				}
 				val = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
 				goto IL_0095;
-				IL_0110:
+				IL_0113:
 				if (!isMobile)
 				{
 					result?.SetOnVisibleChangedCallback(skillButtonPanel.OnSkillItemVisibleChanged);
 				}
 				skillButtonPanel.BattleSkillItemList.Add(result);
+				result.SetInputFeedbackOnly(ComboTimelineReplayController.IsReplaying);
 				result2 = result;
 				goto end_IL_000e;
 				IL_0095:
 				result = val.GetResult();
-				goto IL_0110;
+				goto IL_0113;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -537,7 +539,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewBehaviorButton_003Ed__31 : IAsyncStateMachine
+	private struct _003CNewBehaviorButton_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -560,8 +562,8 @@ public class SkillButtonPanel : BattleChildViewPanel
 			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009e: Invalid comparison between Unknown and I4
+			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Invalid comparison between Unknown and I4
 			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -577,7 +579,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BehaviorButton>, _003CNewBehaviorButton_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BehaviorButton>, _003CNewBehaviorButton_003Ed__33>(ref val, ref this);
 						return;
 					}
 				}
@@ -589,6 +591,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 				}
 				BehaviorButton result = val.GetResult();
 				skillButtonPanel.BehaviorButtonMap[inputActionType] = result;
+				result.SetInputFeedbackOnly(ComboTimelineReplayController.IsReplaying);
 				if ((int)skillButtonPanel.GetOperationType() == 2)
 				{
 					result?.SetOnVisibleChangedCallback(skillButtonPanel.OnSkillItemVisibleChanged);
@@ -649,6 +652,8 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	private bool IsInExploreMode;
 
+	private bool OnlyReplayFeedback;
+
 	private readonly List<SkillItemLayout> SkillItemLayoutList = new List<SkillItemLayout>();
 
 	private float AspectRatio = 1.77778f;
@@ -656,6 +661,11 @@ public class SkillButtonPanel : BattleChildViewPanel
 	private float AspectRatioThreshold = 1.33333f;
 
 	private TimerHandle? RefreshLayoutTimer;
+
+	protected override void OnStart()
+	{
+		UseRenderableOnStart();
+	}
 
 	protected override void OnRegisterComponent()
 	{
@@ -731,23 +741,25 @@ public class SkillButtonPanel : BattleChildViewPanel
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__20))]
 	public override UniTask InitializeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__18 obj = default;
+		_003CInitializeAsync_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public override void Reset()
 	{
+		OnlyReplayFeedback = false;
 		BattleSkillItemList.Clear();
+		BehaviorButtonMap.Clear();
 		base.Reset();
 		OffsetTweenComp = null;
 		ClearRefreshLayoutTimer();
@@ -769,6 +781,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 	{
 		foreach (BattleSkillItem battleSkillItem in BattleSkillItemList)
 		{
+			battleSkillItem.ResetInputFeedback();
 			if (battleSkillItem.IsShowOrShowing)
 			{
 				battleSkillItem.TryReleaseButton();
@@ -839,34 +852,34 @@ public class SkillButtonPanel : BattleChildViewPanel
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNewAllBattleSkillItems_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CNewAllBattleSkillItems_003Ed__28))]
 	public UniTask NewAllBattleSkillItems()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewAllBattleSkillItems_003Ed__26 obj = default;
+		_003CNewAllBattleSkillItems_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewAllBattleSkillItems_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewAllBattleSkillItems_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewBattleSkillItem_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CNewBattleSkillItem_003Ed__29))]
 	private UniTask<BattleSkillItem> NewBattleSkillItem(AActor rootActor, int inputIndex, bool isMobile)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewBattleSkillItem_003Ed__27 obj = default;
+		_003CNewBattleSkillItem_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<BattleSkillItem>.Create();
 		obj._003C_003E4__this = this;
 		obj.rootActor = rootActor;
 		obj.inputIndex = inputIndex;
 		obj.isMobile = isMobile;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewBattleSkillItem_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewBattleSkillItem_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -889,33 +902,33 @@ public class SkillButtonPanel : BattleChildViewPanel
 		return GetBattleSkillItem(skillButtonIndexByButton);
 	}
 
-	[AsyncStateMachine(typeof(_003CNewAllBehaviorButton_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CNewAllBehaviorButton_003Ed__32))]
 	private UniTask NewAllBehaviorButton()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewAllBehaviorButton_003Ed__30 obj = default;
+		_003CNewAllBehaviorButton_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewAllBehaviorButton_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewAllBehaviorButton_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewBehaviorButton_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CNewBehaviorButton_003Ed__33))]
 	private UniTask<BehaviorButton> NewBehaviorButton(AActor rootActor, EBehaviorType inputActionType, bool isToggle = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewBehaviorButton_003Ed__31 obj = default;
+		_003CNewBehaviorButton_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<BehaviorButton>.Create();
 		obj._003C_003E4__this = this;
 		obj.rootActor = rootActor;
 		obj.inputActionType = inputActionType;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewBehaviorButton_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewBehaviorButton_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -939,8 +952,8 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	protected override void AddEvents()
 	{
-		//IL_030b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0311: Invalid comparison between Unknown and I4
+		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0354: Invalid comparison between Unknown and I4
 		EventSystem.Instance.Add<bool>(EEventName.OnUiScreenRootVisibleChange, OnSetUiVisible);
 		EventSystem.Instance.Add<ESkillButtonRefreshReason>(EEventName.OnSkillButtonDataRefresh, OnSkillButtonDataRefresh);
 		EventSystem.Instance.Add(EEventName.OnSkillButtonDataClear, (Action)OnSkillButtonDataClear);
@@ -969,6 +982,9 @@ public class SkillButtonPanel : BattleChildViewPanel
 		EventSystem.Instance.Add<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, InputControllerChange);
 		EventSystem.Instance.Add<bool>(EEventName.BattleUiExploreModeChanged, OnBattleUiExploreModeChanged);
 		EventSystem.Instance.Add<bool>(EEventName.BattleUiMotorcycleStateChanged, OnMotorcycleStateChanged);
+		EventSystem.Instance.Add<string, bool>(EEventName.OnComboTimelineReplayInput, OnReplayInput);
+		EventSystem.Instance.Add<bool>(EEventName.OnComboTimelineReplayStateChanged, OnReplayStateChanged);
+		OnReplayStateChanged(ComboTimelineReplayController.IsReplaying);
 		if ((int)GetOperationType() == 2)
 		{
 			EventSystem.Instance.Add<bool>(EEventName.BattleUiPressMotorcycleCombineButtonChanged, OnPressMotorcycleCombineButtonChanged);
@@ -979,8 +995,8 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	protected override void RemoveEvents()
 	{
-		//IL_030b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0311: Invalid comparison between Unknown and I4
+		//IL_0343: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0349: Invalid comparison between Unknown and I4
 		EventSystem.Instance.Remove(EEventName.OnUiScreenRootVisibleChange, (Delegate)new Action<bool>(OnSetUiVisible));
 		EventSystem.Instance.Remove(EEventName.OnSkillButtonDataRefresh, (Delegate)new Action<ESkillButtonRefreshReason>(OnSkillButtonDataRefresh));
 		EventSystem.Instance.Remove(EEventName.OnSkillButtonDataClear, (Action)OnSkillButtonDataClear);
@@ -1009,6 +1025,8 @@ public class SkillButtonPanel : BattleChildViewPanel
 		EventSystem.Instance.Remove(EEventName.InputControllerChange, (Delegate)new Action<EInputControllerType, EInputControllerType>(InputControllerChange));
 		EventSystem.Instance.Remove(EEventName.BattleUiExploreModeChanged, (Delegate)new Action<bool>(OnBattleUiExploreModeChanged));
 		EventSystem.Instance.Remove(EEventName.BattleUiMotorcycleStateChanged, (Delegate)new Action<bool>(OnMotorcycleStateChanged));
+		EventSystem.Instance.Remove(EEventName.OnComboTimelineReplayInput, (Delegate)new Action<string, bool>(OnReplayInput));
+		EventSystem.Instance.Remove(EEventName.OnComboTimelineReplayStateChanged, (Delegate)new Action<bool>(OnReplayStateChanged));
 		if ((int)GetOperationType() == 2)
 		{
 			EventSystem.Instance.Remove(EEventName.BattleUiPressMotorcycleCombineButtonChanged, (Delegate)new Action<bool>(OnPressMotorcycleCombineButtonChanged));
@@ -1418,12 +1436,58 @@ public class SkillButtonPanel : BattleChildViewPanel
 		}
 	}
 
-	private void OnInputAction(string actionName, InputDistributeDefine.EActionType actionType, InputIdentification inputIdentification)
+	private void OnReplayStateChanged(bool isReplaying)
 	{
-		if (actionType != InputDistributeDefine.EActionType.Press)
+		UUIItem? rootItem = RootItem;
+		if (rootItem != null)
+		{
+			rootItem.SetAlpha(isReplaying ? 0.75f : 1f);
+		}
+		OnlyReplayFeedback = isReplaying;
+		foreach (BattleSkillItem battleSkillItem in BattleSkillItemList)
+		{
+			battleSkillItem.SetInputFeedbackOnly(isReplaying);
+		}
+		foreach (BehaviorButton value in BehaviorButtonMap.Values)
+		{
+			value.SetInputFeedbackOnly(isReplaying);
+		}
+	}
+
+	private void OnReplayInput(string actionName, bool isPressed)
+	{
+		if ((isPressed && (!IsEnable || !Visible)) || (isPressed && TryPlayBehaviorButtonFeedback(actionName)))
 		{
 			return;
 		}
+		foreach (BattleSkillItem battleSkillItem in BattleSkillItemList)
+		{
+			if (!isPressed || battleSkillItem.IsShowOrShowing)
+			{
+				battleSkillItem.SetInputFeedback(actionName, isPressed);
+			}
+		}
+	}
+
+	private void OnInputAction(string actionName, InputDistributeDefine.EActionType actionType, InputIdentification inputIdentification)
+	{
+		if (OnlyReplayFeedback || actionType != InputDistributeDefine.EActionType.Press || TryPlayBehaviorButtonFeedback(actionName))
+		{
+			return;
+		}
+		foreach (BattleSkillItem battleSkillItem in BattleSkillItemList)
+		{
+			SkillButtonData skillButtonData = battleSkillItem.GetSkillButtonData();
+			if (skillButtonData != null && !(skillButtonData.GetActionName() != actionName))
+			{
+				battleSkillItem.OnInputAction();
+				break;
+			}
+		}
+	}
+
+	private bool TryPlayBehaviorButtonFeedback(string actionName)
+	{
 		switch (actionName)
 		{
 		case "瞄准":
@@ -1434,7 +1498,7 @@ public class SkillButtonPanel : BattleChildViewPanel
 			{
 				valueOrDefault2.OnInputAction();
 			}
-			return;
+			return true;
 		}
 		case "锁定目标":
 		case "载具锁定目标":
@@ -1444,17 +1508,10 @@ public class SkillButtonPanel : BattleChildViewPanel
 			{
 				valueOrDefault.OnInputAction();
 			}
-			return;
+			return true;
 		}
-		}
-		foreach (BattleSkillItem battleSkillItem in BattleSkillItemList)
-		{
-			SkillButtonData skillButtonData = battleSkillItem.GetSkillButtonData();
-			if (skillButtonData != null && !(skillButtonData.GetActionName() != actionName))
-			{
-				battleSkillItem.OnInputAction();
-				break;
-			}
+		default:
+			return false;
 		}
 	}
 
@@ -1538,12 +1595,14 @@ public class SkillButtonPanel : BattleChildViewPanel
 
 	static SkillButtonPanel()
 	{
-		int num = 18;
+		int num = 28;
 		List<string> list = new List<string>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<string> span = CollectionsMarshal.AsSpan(list);
 		int num2 = 0;
 		span[num2] = "跳跃";
+		num2++;
+		span[num2] = "走跑切换";
 		num2++;
 		span[num2] = "攻击";
 		num2++;
@@ -1578,6 +1637,24 @@ public class SkillButtonPanel : BattleChildViewPanel
 		span[num2] = "载具视角切换";
 		num2++;
 		span[num2] = "载具锁定目标";
+		num2++;
+		span[num2] = "机甲普攻";
+		num2++;
+		span[num2] = "机甲闪避";
+		num2++;
+		span[num2] = "机甲跳跃";
+		num2++;
+		span[num2] = "机甲技能";
+		num2++;
+		span[num2] = "机甲大招";
+		num2++;
+		span[num2] = "机甲下降";
+		num2++;
+		span[num2] = "机甲飞行";
+		num2++;
+		span[num2] = "机甲探索工具";
+		num2++;
+		span[num2] = "机甲特技";
 		ActionNameList = list;
 		RefreshAllBattleSkillItemObject = Stat.Create("[SkillButton]RefreshAllBattleSkillItem", "", "");
 		RefreshSkillItemLayoutStat = Stat.Create("[SkillButton]RefreshSkillItemLayoutStat", "", "");

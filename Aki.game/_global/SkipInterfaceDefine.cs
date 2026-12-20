@@ -230,6 +230,18 @@ public class SkipInterfaceDefine : IStaticVariableResetter
 			{
 				ESkipName.SkipToSummonShowView,
 				typeof(SkipToSummonShowView)
+			},
+			{
+				ESkipName.SkipToItemRewardSelectPreview,
+				typeof(SkipToItemRewardSelectPreview)
+			},
+			{
+				ESkipName.SkipToDiceGameMap,
+				typeof(SkipTaskDiceGameMap)
+			},
+			{
+				ESkipName.SkipToMechaDiyPreview,
+				typeof(SkipToMechaDiyPreview)
 			}
 		};
 	}

@@ -23,6 +23,8 @@ public class MathCommon
 
 	public const int MaxInt16 = 32767;
 
+	public const float Sqrt2 = 1.4142135f;
+
 	public const int RightAngle = 90;
 
 	public const int FlatAngle = 180;

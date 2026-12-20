@@ -13,9 +13,9 @@ public sealed class CommonUiSettingNotify : IMessage<CommonUiSettingNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CommonUiButtonSettingFieldNumber = 7;
+	public const int CommonUiButtonSettingFieldNumber = 12;
 
-	private static readonly FieldCodec<MobileButtonSetting> _repeated_commonUiButtonSetting_codec = FieldCodec.ForMessage<MobileButtonSetting>(58u, MobileButtonSetting.Parser);
+	private static readonly FieldCodec<MobileButtonSetting> _repeated_commonUiButtonSetting_codec = FieldCodec.ForMessage<MobileButtonSetting>(98u, MobileButtonSetting.Parser);
 
 	private readonly RepeatedField<MobileButtonSetting> commonUiButtonSetting_ = new RepeatedField<MobileButtonSetting>();
 
@@ -160,7 +160,7 @@ public sealed class CommonUiSettingNotify : IMessage<CommonUiSettingNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

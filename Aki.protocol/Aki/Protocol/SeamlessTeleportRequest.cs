@@ -11,23 +11,23 @@ public sealed class SeamlessTeleportRequest : IMessage<SeamlessTeleportRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TeleportTypeFieldNumber = 10;
+	public const int TeleportTypeFieldNumber = 15;
 
 	private SeamlessTeleportType teleportType_;
 
-	public const int TeleportArgsFieldNumber = 7;
+	public const int TeleportArgsFieldNumber = 14;
 
 	private SeamlessTeleportArgs teleportArgs_;
 
-	public const int LocationFieldNumber = 15;
+	public const int LocationFieldNumber = 12;
 
 	private Vector location_;
 
-	public const int RotationFieldNumber = 4;
+	public const int RotationFieldNumber = 5;
 
 	private Rotator rotation_;
 
-	public const int VehicleIdFieldNumber = 14;
+	public const int VehicleIdFieldNumber = 13;
 
 	private long vehicleId_;
 
@@ -234,28 +234,28 @@ public sealed class SeamlessTeleportRequest : IMessage<SeamlessTeleportRequest>,
 	{
 		if (rotation_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)Rotation);
+		}
+		if (location_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)Location);
+		}
+		if (VehicleId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(VehicleId);
 		}
 		if (teleportArgs_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)TeleportArgs);
 		}
 		if (TeleportType != SeamlessTeleportType.ClientTriggerAction)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)TeleportType);
-		}
-		if (VehicleId != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(VehicleId);
-		}
-		if (location_ != null)
-		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)Location);
 		}
 		if (_unknownFields != null)
 		{
@@ -357,32 +357,32 @@ public sealed class SeamlessTeleportRequest : IMessage<SeamlessTeleportRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 42u:
 				if (rotation_ == null)
 				{
 					Rotation = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rotation);
 				break;
-			case 58u:
+			case 98u:
+				if (location_ == null)
+				{
+					Location = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)Location);
+				break;
+			case 104u:
+				VehicleId = input.ReadInt64();
+				break;
+			case 114u:
 				if (teleportArgs_ == null)
 				{
 					TeleportArgs = new SeamlessTeleportArgs();
 				}
 				input.ReadMessage((IMessage)(object)TeleportArgs);
 				break;
-			case 80u:
+			case 120u:
 				TeleportType = (SeamlessTeleportType)input.ReadEnum();
-				break;
-			case 112u:
-				VehicleId = input.ReadInt64();
-				break;
-			case 122u:
-				if (location_ == null)
-				{
-					Location = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)Location);
 				break;
 			}
 		}

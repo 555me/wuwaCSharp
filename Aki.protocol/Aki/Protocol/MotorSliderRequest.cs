@@ -11,11 +11,11 @@ public sealed class MotorSliderRequest : IMessage<MotorSliderRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int InteractTypeFieldNumber = 1;
+	public const int InteractTypeFieldNumber = 11;
 
 	private MotorSliderInteractType interactType_;
 
@@ -151,15 +151,15 @@ public sealed class MotorSliderRequest : IMessage<MotorSliderRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InteractType != MotorSliderInteractType.Enter)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)InteractType);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
+		}
+		if (InteractType != MotorSliderInteractType.Enter)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)InteractType);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class MotorSliderRequest : IMessage<MotorSliderRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				InteractType = (MotorSliderInteractType)input.ReadEnum();
-				break;
-			case 112u:
+			case 32u:
 				EntityId = input.ReadInt64();
+				break;
+			case 88u:
+				InteractType = (MotorSliderInteractType)input.ReadEnum();
 				break;
 			}
 		}

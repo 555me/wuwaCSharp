@@ -34,11 +34,6 @@ public struct ISetStateMachineBlendAnimType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetStateMachineBlendAnimType GetRootAsISetStateMachineBlendAnimType(ByteBuffer _bb)
 	{
 		return GetRootAsISetStateMachineBlendAnimType(_bb, default);
@@ -60,60 +55,5 @@ public struct ISetStateMachineBlendAnimType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetStateMachineBlendAnimType> CreateISetStateMachineBlendAnimType(FlatBufferBuilder builder, EBlendAnimType Type = EBlendAnimType.StateMachine, EBlendAnimState State = EBlendAnimState.CombatIdle)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddState(builder, State);
-		AddType(builder, Type);
-		return EndISetStateMachineBlendAnimType(builder);
-	}
-
-	public static void StartISetStateMachineBlendAnimType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBlendAnimType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddState(FlatBufferBuilder builder, EBlendAnimState state)
-	{
-		builder.AddByte(1, (byte)state, (byte)0);
-	}
-
-	public static Offset<ISetStateMachineBlendAnimType> EndISetStateMachineBlendAnimType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetStateMachineBlendAnimType>(builder.EndTable());
-	}
-
-	public ISetStateMachineBlendAnimTypeT UnPack()
-	{
-		ISetStateMachineBlendAnimTypeT setStateMachineBlendAnimTypeT = new ISetStateMachineBlendAnimTypeT();
-		UnPackTo(setStateMachineBlendAnimTypeT);
-		return setStateMachineBlendAnimTypeT;
-	}
-
-	public void UnPackTo(ISetStateMachineBlendAnimTypeT _o)
-	{
-		_o.Type = Type;
-		_o.State = State;
-	}
-
-	public static Offset<ISetStateMachineBlendAnimType> Pack(FlatBufferBuilder builder, ISetStateMachineBlendAnimTypeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetStateMachineBlendAnimType(builder, _o.Type, _o.State);
 	}
 }

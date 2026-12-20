@@ -34,6 +34,22 @@ public class ICameraLockTargetPosition : ICameraLockTargetBase
 		}
 	}
 
+	public override bool? IsDisableSoftLock
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.IsDisableSoftLock;
+			}
+			return PocoInterface?.IsDisableSoftLock;
+		}
+		set
+		{
+			GetOrCreatePoco().IsDisableSoftLock = value;
+		}
+	}
+
 	public virtual VectorInfo Pos
 	{
 		get
@@ -64,7 +80,7 @@ public class ICameraLockTargetPosition : ICameraLockTargetBase
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ICameraLockTargetPosition 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ICameraLockTargetPosition_SetValue());
 	}
@@ -98,6 +114,7 @@ public class ICameraLockTargetPosition : ICameraLockTargetBase
 		return new ICameraLockTargetPosition_SetValue
 		{
 			Type = Type,
+			IsDisableSoftLock = IsDisableSoftLock,
 			Pos = Pos
 		};
 	}

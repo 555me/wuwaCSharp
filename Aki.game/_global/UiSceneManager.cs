@@ -22,7 +22,7 @@ using UnrealEngine;
 public class UiSceneManager : Singleton, ITickable
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass128_0
+	private sealed class _003C_003Ec__DisplayClass137_0
 	{
 		public UiSceneManager _003C_003E4__this;
 
@@ -32,7 +32,7 @@ public class UiSceneManager : Singleton, ITickable
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass18_0
+	private sealed class _003C_003Ec__DisplayClass19_0
 	{
 		public bool isDone;
 
@@ -47,7 +47,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExitScene_003Ed__129 : IAsyncStateMachine
+	private struct _003CExitScene_003Ed__138 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -81,7 +81,7 @@ public class UiSceneManager : Singleton, ITickable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitScene_003Ed__129>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExitScene_003Ed__138>(ref val2, ref this);
 						return;
 					}
 				}
@@ -136,7 +136,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadDangoActorList_003Ed__110 : IAsyncStateMachine
+	private struct _003CLoadDangoActorList_003Ed__114 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -219,7 +219,7 @@ public class UiSceneManager : Singleton, ITickable
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CLoadDangoActorList_003Ed__110>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CLoadDangoActorList_003Ed__114>(ref val, ref this);
 						return;
 					}
 					goto IL_01ac;
@@ -264,7 +264,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadScene_003Ed__128 : IAsyncStateMachine
+	private struct _003CLoadScene_003Ed__137 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -274,9 +274,9 @@ public class UiSceneManager : Singleton, ITickable
 
 		public Action callBack;
 
-		private _003C_003Ec__DisplayClass128_0 _003C_003E8__1;
-
 		public string sceneId;
+
+		private _003C_003Ec__DisplayClass137_0 _003C_003E8__1;
 
 		private bool _003CisSuccess_003E5__2;
 
@@ -286,24 +286,25 @@ public class UiSceneManager : Singleton, ITickable
 
 		private void MoveNext()
 		{
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0164: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0175: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiSceneManager uiSceneManager = _003C_003E4__this;
 			try
@@ -317,20 +318,20 @@ public class UiSceneManager : Singleton, ITickable
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0180;
+						goto IL_0191;
 					}
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass128_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass137_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.callBack = callBack;
 					UKuroRenderingRuntimeBPPluginBPLibrary.SetDisableEffectPostProcessVolume((UObject)(object)GlobalData.World, true, 10f);
 					RenderUtil.BeginPSOSyncMode();
-					UniTask val2 = WorldController.Instance.StartWorldOriginInUiMode();
+					UniTask val2 = WorldController.Instance.StartWorldOriginInUiMode(uiSceneManager.GetUiSceneWorldOrigin(sceneId));
 					val3 = val2.GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__128>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__137>(ref val3, ref this);
 						return;
 					}
 				}
@@ -353,11 +354,11 @@ public class UiSceneManager : Singleton, ITickable
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadScene_003Ed__128>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadScene_003Ed__137>(ref val, ref this);
 					return;
 				}
-				goto IL_0180;
-				IL_0180:
+				goto IL_0191;
+				IL_0191:
 				val.GetResult();
 				uiSceneManager.RecordAndLandscapeValue();
 				if (_003CisSuccess_003E5__2 && uiSceneManager.CurUiSceneId == sceneId)
@@ -385,9 +386,9 @@ public class UiSceneManager : Singleton, ITickable
 			_003C_003Et__builder.SetResult();
 			void UiSceneLoadedFinish()
 			{
-				((_003C_003Ec__DisplayClass128_0)(object)this)._003C_003E4__this.SetEnterSceneCamera();
-				((_003C_003Ec__DisplayClass128_0)(object)this).callBack();
-				((_003C_003Ec__DisplayClass128_0)(object)this).customPromise.SetResult(false);
+				((_003C_003Ec__DisplayClass137_0)(object)this)._003C_003E4__this.SetEnterSceneCamera();
+				((_003C_003Ec__DisplayClass137_0)(object)this).callBack();
+				((_003C_003Ec__DisplayClass137_0)(object)this).customPromise.SetResult(false);
 			}
 		}
 
@@ -412,7 +413,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSwitchUiSceneWithBlackScreen_003Ed__18 : IAsyncStateMachine
+	private struct _003CSwitchUiSceneWithBlackScreen_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -422,7 +423,7 @@ public class UiSceneManager : Singleton, ITickable
 
 		public Func<bool, UniTask> callBack;
 
-		private _003C_003Ec__DisplayClass18_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass19_0 _003C_003E8__1;
 
 		public UiSceneManager _003C_003E4__this;
 
@@ -432,55 +433,78 @@ public class UiSceneManager : Singleton, ITickable
 
 		private int _003C_003E7__wrap2;
 
+		private HashSet<string> _003CwaitingRemovedLevelNames_003E5__4;
+
+		private bool _003CisSuccess_003E5__5;
+
 		private Awaiter<bool> _003C_003Eu__2;
 
 		private void MoveNext()
 		{
-			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0308: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0424: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0428: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_045d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0462: Unknown result type (might be due to invalid IL or missing references)
+			//IL_046a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0442: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0444: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0297: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0304: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0309: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0311: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0341: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0346: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0326: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0328: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0264: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0379: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0386: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0251: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0255: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0271: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0226: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0340: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0344: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0349: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0360: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiSceneManager uiSceneManager = _003C_003E4__this;
 			try
@@ -490,7 +514,7 @@ public class UiSceneManager : Singleton, ITickable
 				switch (num)
 				{
 				default:
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass18_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass19_0();
 					if (!StringUtils.IsBlank(sceneId))
 					{
 						val2 = BlackScreenController.Instance.AddBlackScreenAsync("Start", "SwitchScene");
@@ -499,12 +523,12 @@ public class UiSceneManager : Singleton, ITickable
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__18>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
 							return;
 						}
-						goto IL_0147;
+						goto IL_014f;
 					}
-					Log.Instance.Error((ELogModule)123, (ELogAuthor)44, "[UiSceneManager.SwitchUiSceneWithBlackScreen] sceneId 为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)126, (ELogAuthor)44, "[UiSceneManager.SwitchUiSceneWithBlackScreen] sceneId 为空", default(ReadOnlySpan<(string, object)>));
 					if (callBack != null)
 					{
 						val2 = callBack(arg: false);
@@ -513,59 +537,94 @@ public class UiSceneManager : Singleton, ITickable
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__18>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
 							return;
 						}
-						goto IL_00c8;
+						goto IL_00d0;
 					}
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00c8;
+					goto IL_00d0;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0147;
+					goto IL_014f;
 				case 2:
 				case 3:
 				case 4:
+				case 5:
+				case 6:
 					break;
-					IL_0147:
+					IL_014f:
 					val.GetResult();
 					_003C_003E8__1.isDone = false;
 					break;
-					IL_00c8:
+					IL_00d0:
 					val.GetResult();
 					goto end_IL_000e;
 				}
 				try
 				{
-					if ((uint)(num - 2) > 1u)
+					if ((uint)(num - 2) > 3u)
 					{
-						if (num == 4)
+						if (num == 6)
 						{
 							val = _003C_003Eu__1;
 							_003C_003Eu__1 = default;
 							num = (_003C_003E1__state = -1);
-							goto IL_035d;
+							goto IL_0479;
 						}
 						_003C_003E7__wrap2 = 0;
 					}
 					try
 					{
 						Awaiter<bool> val3;
-						if (num != 2)
+						bool result;
+						switch (num)
 						{
-							if (num == 3)
+						default:
+							val2 = WorldController.Instance.UpdateWorldOriginInUiMode(uiSceneManager.GetUiSceneWorldOrigin(sceneId));
+							val = val2.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 2);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
+								return;
+							}
+							goto IL_01fb;
+						case 2:
+							val = _003C_003Eu__1;
+							_003C_003Eu__1 = default;
+							num = (_003C_003E1__state = -1);
+							goto IL_01fb;
+						case 3:
+							val3 = _003C_003Eu__2;
+							_003C_003Eu__2 = default;
+							num = (_003C_003E1__state = -1);
+							goto IL_02a6;
+						case 4:
+							val = _003C_003Eu__1;
+							_003C_003Eu__1 = default;
+							num = (_003C_003E1__state = -1);
+							goto IL_0320;
+						case 5:
 							{
 								val = _003C_003Eu__1;
 								_003C_003Eu__1 = default;
 								num = (_003C_003E1__state = -1);
-								goto IL_0280;
+								goto IL_0395;
 							}
+							IL_0395:
+							val.GetResult();
+							break;
+							IL_01fb:
+							val.GetResult();
+							_003CwaitingRemovedLevelNames_003E5__4 = uiSceneManager.CollectWaitingRemovedLevelNames(sceneId);
 							_003C_003E8__1.customPromise = new CustomPromise<bool>();
 							uiSceneManager.SwitchUiScene(sceneId, (bool isSuccess) =>
 							{
@@ -575,36 +634,49 @@ public class UiSceneManager : Singleton, ITickable
 							val3 = _003C_003E8__1.customPromise.Promise.GetAwaiter();
 							if (!val3.IsCompleted)
 							{
-								num = (_003C_003E1__state = 2);
+								num = (_003C_003E1__state = 3);
 								_003C_003Eu__2 = val3;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSwitchUiSceneWithBlackScreen_003Ed__18>(ref val3, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val3, ref this);
 								return;
 							}
-						}
-						else
-						{
-							val3 = _003C_003Eu__2;
-							_003C_003Eu__2 = default;
-							num = (_003C_003E1__state = -1);
-						}
-						bool result = val3.GetResult();
-						if (callBack != null)
-						{
-							val2 = callBack(result);
+							goto IL_02a6;
+							IL_0320:
+							val.GetResult();
+							goto IL_0327;
+							IL_02a6:
+							result = val3.GetResult();
+							_003CisSuccess_003E5__5 = result;
+							if (_003CisSuccess_003E5__5)
+							{
+								val2 = uiSceneManager.WaitOldLevelsRemovedAsync(_003CwaitingRemovedLevelNames_003E5__4);
+								val = val2.GetAwaiter();
+								if (!val.IsCompleted)
+								{
+									num = (_003C_003E1__state = 4);
+									_003C_003Eu__1 = val;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
+									return;
+								}
+								goto IL_0320;
+							}
+							goto IL_0327;
+							IL_0327:
+							if (callBack == null)
+							{
+								break;
+							}
+							val2 = callBack(_003CisSuccess_003E5__5);
 							val = val2.GetAwaiter();
 							if (!val.IsCompleted)
 							{
-								num = (_003C_003E1__state = 3);
+								num = (_003C_003E1__state = 5);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__18>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
 								return;
 							}
-							goto IL_0280;
+							goto IL_0395;
 						}
-						goto end_IL_0170;
-						IL_0280:
-						val.GetResult();
-						end_IL_0170:;
+						_003CwaitingRemovedLevelNames_003E5__4 = null;
 					}
 					catch (Exception ex)
 					{
@@ -615,26 +687,26 @@ public class UiSceneManager : Singleton, ITickable
 					if (num2 == 1)
 					{
 						Exception ex2 = (Exception)_003C_003E7__wrap1;
-						Log.Instance.ErrorWithStack((ELogModule)123, (ELogAuthor)44, "[UiSceneManager.SwitchUiSceneWithBlackScreen] 切换3d ui场景失败", ex2, new ReadOnlySpan<(string, object)>(("error", (object)ex2.Message)));
+						Log.Instance.ErrorWithStack((ELogModule)126, (ELogAuthor)44, "[UiSceneManager.SwitchUiSceneWithBlackScreen] 切换3d ui场景失败", ex2, new ReadOnlySpan<(string, object)>(("error", (object)ex2.Message)));
 						if (!_003C_003E8__1.isDone && callBack != null)
 						{
 							val2 = callBack(arg: false);
 							val = val2.GetAwaiter();
 							if (!val.IsCompleted)
 							{
-								num = (_003C_003E1__state = 4);
+								num = (_003C_003E1__state = 6);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__18>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref val, ref this);
 								return;
 							}
-							goto IL_035d;
+							goto IL_0479;
 						}
 					}
-					goto IL_0364;
-					IL_035d:
+					goto IL_0480;
+					IL_0479:
 					val.GetResult();
-					goto IL_0364;
-					IL_0364:
+					goto IL_0480;
+					IL_0480:
 					_003C_003E7__wrap1 = null;
 				}
 				finally
@@ -677,9 +749,110 @@ public class UiSceneManager : Singleton, ITickable
 		}
 	}
 
-	private readonly HashSet<string> DisableClvUiSceneIds = new HashSet<string> { "Instance_ChouKa_01", "UL_UIMap_ChallengeUI", "UL_UIMap_Bosslevel", "UL_UIMap_DaoGuanUI", "UL_UIMap_HologramUI" };
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CWaitOldLevelsRemovedAsync_003Ed__22 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public HashSet<string> waitingRemovedLevelNames;
+
+		public UiSceneManager _003C_003E4__this;
+
+		private long _003CstartTick_003E5__2;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			UiSceneManager uiSceneManager = _003C_003E4__this;
+			try
+			{
+				if (num == 0 || (waitingRemovedLevelNames != null && waitingRemovedLevelNames.Count != 0))
+				{
+					try
+					{
+						if (num != 0)
+						{
+							_003CstartTick_003E5__2 = Environment.TickCount64;
+							goto IL_00e9;
+						}
+						Awaiter val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_00e2;
+						IL_00e2:
+						val.GetResult();
+						goto IL_00e9;
+						IL_00e9:
+						if (uiSceneManager.IsAnyWaitingLevelLoaded(waitingRemovedLevelNames))
+						{
+							if (Environment.TickCount64 - _003CstartTick_003E5__2 < 2000)
+							{
+								YieldAwaitable val2 = UniTask.Yield();
+								val = val2.GetAwaiter();
+								if (!val.IsCompleted)
+								{
+									num = (_003C_003E1__state = 0);
+									_003C_003Eu__1 = val;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitOldLevelsRemovedAsync_003Ed__22>(ref val, ref this);
+									return;
+								}
+								goto IL_00e2;
+							}
+							Log.Instance.Warn((ELogModule)126, (ELogAuthor)98, "[UiSceneManager.SwitchUiSceneWithBlackScreen] 等待旧场景卸载超时", new ReadOnlySpan<(string, object)>(("timeoutMs", (object)2000L)));
+						}
+					}
+					catch (Exception ex)
+					{
+						Log.Instance.ErrorWithStack((ELogModule)126, (ELogAuthor)98, "[UiSceneManager.SwitchUiSceneWithBlackScreen] 等待旧场景卸载异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
 
 	private int? LastClvEnableValue;
+
+	private const long OldLevelRemoveMaxWaitMs = 2000L;
 
 	public string CurUiSceneId = string.Empty;
 
@@ -731,7 +904,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	private SkeletalObserverHandle? SpecialItemSummonSkeletalHandle;
 
-	private SkeletalObserverHandle? MotorSkeletalHandle;
+	private readonly Stack<SkeletalObserverHandle> VehicleModelStack = new Stack<SkeletalObserverHandle>();
 
 	private int LastStencilFixedValue;
 
@@ -793,19 +966,19 @@ public class UiSceneManager : Singleton, ITickable
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("sceneId", sceneId);
 		buffer[1] = ("GlobalGIMainScene", GlobalGiMainScene);
-		instance.Info((ELogModule)123, (ELogAuthor)87, "当前应用到GlobalGI的场景路径", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)126, (ELogAuthor)87, "当前应用到GlobalGI的场景路径", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void PreloadAllUiScene()
 	{
 		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		UKuroUiSceneSystem kuroUiSceneSystem = UKuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData.World);
 		FVectorDouble kuroUiSceneLoadOffset = RenderModuleController.Instance.GetKuroUiSceneLoadOffset();
 		foreach (string item in CurUiScenePathSet)
 		{
-			kuroUiSceneSystem.PreloadUiScene(item, FVectorDouble.op_Implicit(ref kuroUiSceneLoadOffset));
+			kuroUiSceneSystem.D_PreloadUiScene(item, kuroUiSceneLoadOffset);
 		}
 	}
 
@@ -816,7 +989,7 @@ public class UiSceneManager : Singleton, ITickable
 		{
 			if (kuroUiSceneSystem.AllStreamingLevelInfo.Get(item) == null)
 			{
-				Log.Instance.Error((ELogModule)123, (ELogAuthor)87, "退出3d ui 关卡，关卡不存在", new ReadOnlySpan<(string, object)>(("ScenePath", (object)item)));
+				Log.Instance.Error((ELogModule)126, (ELogAuthor)87, "退出3d ui 关卡，关卡不存在", new ReadOnlySpan<(string, object)>(("ScenePath", (object)item)));
 				break;
 			}
 		}
@@ -832,7 +1005,7 @@ public class UiSceneManager : Singleton, ITickable
 		{
 			if (kuroUiSceneSystem.AllStreamingLevelInfo.Get(item) == null)
 			{
-				Log.Instance.Error((ELogModule)123, (ELogAuthor)87, "渲染3d ui 场景，关卡不存在", new ReadOnlySpan<(string, object)>(("ScenePath", (object)item)));
+				Log.Instance.Error((ELogModule)126, (ELogAuthor)87, "渲染3d ui 场景，关卡不存在", new ReadOnlySpan<(string, object)>(("ScenePath", (object)item)));
 				break;
 			}
 		}
@@ -851,10 +1024,34 @@ public class UiSceneManager : Singleton, ITickable
 		}
 		if (UiViewConfig.Instance.GetScenePathList(sceneId).Length == 0)
 		{
-			Log.Instance.Error((ELogModule)123, (ELogAuthor)87, "检查ui场景id配置，场景列表不存在", new ReadOnlySpan<(string, object)>(("sceneId", (object)sceneId)));
+			Log.Instance.Error((ELogModule)126, (ELogAuthor)87, "检查ui场景id配置，场景列表不存在", new ReadOnlySpan<(string, object)>(("sceneId", (object)sceneId)));
 			return false;
 		}
 		return true;
+	}
+
+	private FVectorDouble GetUiSceneWorldOrigin(string sceneId)
+	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		Nullable sceneConfig = UiViewConfig.Instance.GetSceneConfig(sceneId);
+		if (sceneConfig.HasValue)
+		{
+			UiSceneCsv value = sceneConfig.Value;
+			if (value.WorldOrigin.HasValue)
+			{
+				value = sceneConfig.Value;
+				IntVector value2 = value.WorldOrigin.Value;
+				return new FVectorDouble((double)value2.X, (double)value2.Y, (double)value2.Z);
+			}
+		}
+		return FVectorDouble.ZeroVector;
 	}
 
 	private void SetKuroUiSceneLoadOffset(string sceneId)
@@ -891,35 +1088,45 @@ public class UiSceneManager : Singleton, ITickable
 
 	private bool DisableClvForUiScene(string sceneId)
 	{
-		if (!DisableClvUiSceneIds.Contains(sceneId))
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		Nullable sceneConfig = UiViewConfig.Instance.GetSceneConfig(sceneId);
+		if (sceneConfig.HasValue)
 		{
-			return false;
+			UiSceneCsv value = sceneConfig.Value;
+			if (value.DisableClv)
+			{
+				if (!LastClvEnableValue.HasValue)
+				{
+					LastClvEnableValue = UKismetSystemLibrary.GetConsoleVariableIntValue("r.CLV.Enable");
+				}
+				UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("r.CLV.Enable", 0);
+				return true;
+			}
 		}
-		if (!LastClvEnableValue.HasValue)
-		{
-			LastClvEnableValue = UKismetSystemLibrary.GetConsoleVariableIntValue("r.clv.enable");
-		}
-		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.clv.enable 0", (APlayerController)null);
-		return true;
+		return false;
 	}
 
 	private void RestoreClvEnableValue()
 	{
 		if (LastClvEnableValue.HasValue)
 		{
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.clv.enable {LastClvEnableValue.Value}", (APlayerController)null);
+			if (UKismetSystemLibrary.GetConsoleVariableIntValue("r.CLV.Enable") == 0)
+			{
+				UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("r.CLV.Enable", LastClvEnableValue.Value);
+			}
 			LastClvEnableValue = null;
 		}
 	}
 
 	public bool OpenUiScene(string sceneId, Action? successCallBack = null)
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
 		if (!CheckOpenUiScene(sceneId))
 		{
 			return false;
@@ -927,6 +1134,12 @@ public class UiSceneManager : Singleton, ITickable
 		UiSceneUtils.RecordSceneFloorReflection();
 		if (CurUiSceneId == sceneId)
 		{
+			if (!HandleEnterUiSceneParams())
+			{
+				LoadSuccessFunction = successCallBack;
+				GlobalData.SetUiState((EKuroUI3DState)1);
+				return true;
+			}
 			successCallBack?.Invoke();
 			return true;
 		}
@@ -939,7 +1152,6 @@ public class UiSceneManager : Singleton, ITickable
 			RestoreClvEnableValue();
 		}
 		PreloadAllUiScene();
-		HandleEnterUiSceneParams();
 		CurUiSceneId = sceneId;
 		FTransformDouble value = RenderModuleController.Instance.UiSceneOffsetTransform.Value;
 		value.SetLocation(ref kuroUiSceneLoadOffset);
@@ -957,30 +1169,109 @@ public class UiSceneManager : Singleton, ITickable
 		SwitchUiSceneFunction = callBack;
 		if (!OpenUiScene(sceneId, () =>
 		{
-			Log.Instance.Info((ELogModule)123, (ELogAuthor)44, "切换3d ui场景成功", new ReadOnlySpan<(string, object)>(("sceneId", (object)sceneId)));
+			Log.Instance.Info((ELogModule)126, (ELogAuthor)44, "切换3d ui场景成功", new ReadOnlySpan<(string, object)>(("sceneId", (object)sceneId)));
 			SwitchUiSceneFunction?.Invoke(obj: true);
 			SwitchUiSceneFunction = null;
 		}))
 		{
-			Log.Instance.Error((ELogModule)123, (ELogAuthor)44, "切换3d ui场景失败", new ReadOnlySpan<(string, object)>(("sceneId", (object)sceneId)));
+			Log.Instance.Error((ELogModule)126, (ELogAuthor)44, "切换3d ui场景失败", new ReadOnlySpan<(string, object)>(("sceneId", (object)sceneId)));
 			SwitchUiSceneFunction?.Invoke(obj: false);
 			SwitchUiSceneFunction = null;
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSwitchUiSceneWithBlackScreen_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CSwitchUiSceneWithBlackScreen_003Ed__19))]
 	public UniTask SwitchUiSceneWithBlackScreen(string sceneId, Func<bool, UniTask>? callBack = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSwitchUiSceneWithBlackScreen_003Ed__18 obj = default;
+		_003CSwitchUiSceneWithBlackScreen_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sceneId = sceneId;
 		obj.callBack = callBack;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSwitchUiSceneWithBlackScreen_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSwitchUiSceneWithBlackScreen_003Ed__19>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private HashSet<string>? CollectWaitingRemovedLevelNames(string sceneId)
+	{
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		if (CurUiScenePathSet.Count == 0 || CurUiSceneId == sceneId)
+		{
+			return null;
+		}
+		UKuroUiSceneSystem kuroUiSceneSystem = UKuroUiSceneSystem.GetKuroUiSceneSystem(GlobalData.World);
+		Nullable sceneConfig = UiViewConfig.Instance.GetSceneConfig(sceneId);
+		if (kuroUiSceneSystem == null || !sceneConfig.HasValue)
+		{
+			return null;
+		}
+		UiSceneCsv value = sceneConfig.Value;
+		HashSet<string> hashSet = new HashSet<string>(value.SceneList());
+		HashSet<string> hashSet2 = null;
+		UKuroUiSceneInfo val = default;
+		foreach (string item in CurUiScenePathSet)
+		{
+			if (hashSet.Contains(item) || !kuroUiSceneSystem.AllStreamingLevelInfo.TryGetValue(item, ref val) || ((val != null) ? val.LevelStreaming : null) == null)
+			{
+				continue;
+			}
+			string text = ((object)((ULevelStreaming)val.LevelStreaming).GetWorldAssetPackageFName()/*cast due to constrained. prefix*/).ToString();
+			if (!string.IsNullOrEmpty(text))
+			{
+				if (hashSet2 == null)
+				{
+					hashSet2 = new HashSet<string>();
+				}
+				hashSet2.Add(text);
+			}
+		}
+		return hashSet2;
+	}
+
+	private bool IsAnyWaitingLevelLoaded(HashSet<string> waitingRemovedLevelNames)
+	{
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		UWorld world = GlobalData.World;
+		if (world == null || waitingRemovedLevelNames.Count == 0)
+		{
+			return false;
+		}
+		TArray<ULevelStreaming> streamingLevels = world.StreamingLevels;
+		for (int i = 0; i < streamingLevels.Num(); i++)
+		{
+			ULevelStreaming val = streamingLevels.Get(i);
+			if (val != null && (val.IsLevelLoaded() || val.IsLevelVisible()))
+			{
+				string item = ((object)val.GetWorldAssetPackageFName()/*cast due to constrained. prefix*/).ToString();
+				if (waitingRemovedLevelNames.Contains(item))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	[AsyncStateMachine(typeof(_003CWaitOldLevelsRemovedAsync_003Ed__22))]
+	private UniTask WaitOldLevelsRemovedAsync(HashSet<string>? waitingRemovedLevelNames)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CWaitOldLevelsRemovedAsync_003Ed__22 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.waitingRemovedLevelNames = waitingRemovedLevelNames;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CWaitOldLevelsRemovedAsync_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1002,10 +1293,10 @@ public class UiSceneManager : Singleton, ITickable
 			CurUiSceneId = string.Empty;
 			if (GlobalData.World != null)
 			{
-				HandleExitUiSceneParams();
 				RenderModuleController.Instance.DebugInUiSceneRendering = false;
 				RenderModuleController.Instance.DebugStartShowingUiSceneRendering = false;
 				EndAllUiSceneRendering();
+				HandleExitUiSceneParams();
 				RestoreClvEnableValue();
 				GlobalData.SetUiState((EKuroUI3DState)0);
 			}
@@ -1051,6 +1342,10 @@ public class UiSceneManager : Singleton, ITickable
 		}
 		else if ((int)allUiSceneLoadingState == 3)
 		{
+			if (!HandleEnterUiSceneParams())
+			{
+				return;
+			}
 			GlobalData.SetUiState((EKuroUI3DState)2);
 			LoadSuccessFunction?.Invoke();
 			if (!Info.Instance.IsPcOrGamepadPlatform())
@@ -1074,35 +1369,32 @@ public class UiSceneManager : Singleton, ITickable
 		}
 	}
 
-	private void HandleEnterUiSceneParams()
+	private bool HandleEnterUiSceneParams()
 	{
 		UKuroGISystem kuroGISystem = UKuroGISystem.GetKuroGISystem(GlobalData.World);
-		if (kuroGISystem != null)
+		if (kuroGISystem == null)
 		{
-			BP_GlobalGI_C bP_GlobalGI_C = kuroGISystem.GetKuroGlobalGIActor() as BP_GlobalGI_C;
-			bP_GlobalGI_C.UINeedLerpData = true;
-			if (bP_GlobalGI_C.GlobalUiScenePostProcess != null)
-			{
-				((UPostProcessComponent)bP_GlobalGI_C.GlobalUiScenePostProcess).bEnabled = false;
-			}
-			if (bP_GlobalGI_C.GlobalPostProcessVolume != null)
-			{
-				bP_GlobalGI_C.GlobalPostProcessVolume.bIsUISceneRendering = true;
-			}
+			return false;
 		}
+		if (!(kuroGISystem.GetKuroGlobalGIActor() is BP_GlobalGI_C { GlobalPostProcessVolume: not null } bP_GlobalGI_C))
+		{
+			return false;
+		}
+		bP_GlobalGI_C.UINeedLerpData = true;
+		if (bP_GlobalGI_C.GlobalUiScenePostProcess != null)
+		{
+			((UPostProcessComponent)bP_GlobalGI_C.GlobalUiScenePostProcess).bEnabled = false;
+		}
+		bP_GlobalGI_C.GlobalPostProcessVolume.bIsUISceneRendering = true;
+		return true;
 	}
 
 	private void HandleExitUiSceneParams()
 	{
 		UKuroGISystem kuroGISystem = UKuroGISystem.GetKuroGISystem(GlobalData.World);
-		if (kuroGISystem != null)
+		if (kuroGISystem != null && kuroGISystem.GetKuroGlobalGIActor() is BP_GlobalGI_C bP_GlobalGI_C)
 		{
-			BP_GlobalGI_C bP_GlobalGI_C = kuroGISystem.GetKuroGlobalGIActor() as BP_GlobalGI_C;
 			bP_GlobalGI_C.UINeedLerpData = false;
-			if (bP_GlobalGI_C.GlobalUiScenePostProcess != null)
-			{
-				((UPostProcessComponent)bP_GlobalGI_C.GlobalUiScenePostProcess).bEnabled = true;
-			}
 			if (bP_GlobalGI_C.GlobalPostProcessVolume != null)
 			{
 				bP_GlobalGI_C.GlobalPostProcessVolume.bIsUISceneRendering = false;
@@ -1114,7 +1406,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (GlobalData.World == null)
 		{
-			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "SpawnSkeletalObserverHandle failed, GlobalData.World is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)126, (ELogAuthor)16, "SpawnSkeletalObserverHandle failed, GlobalData.World is null", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return SkeletalObserverManager.NewSkeletalObserver(useWay);
@@ -1132,7 +1424,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (WeaponObserverStack.Empty)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[WeaponObserverStack]为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[WeaponObserverStack]为空", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return WeaponObserverStack.Peek();
@@ -1167,7 +1459,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (WeaponScabbardStack.Empty)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[WeaponScabbardStack]为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[WeaponScabbardStack]为空", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return WeaponScabbardStack.Peek();
@@ -1195,7 +1487,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (PhantomObserver != null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[PhantomObserver]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[PhantomObserver]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1207,7 +1499,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (PhantomObserver == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[PhantomObserver]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[PhantomObserver]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return PhantomObserver;
@@ -1232,7 +1524,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (HuluObserver == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[HuluObserver]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[HuluObserver]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return HuluObserver;
@@ -1251,7 +1543,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (HandBookObserver != null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[HandBookObserver]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[HandBookObserver]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1263,7 +1555,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (HandBookObserver == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[HandBookObserver]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[HandBookObserver]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return HandBookObserver;
@@ -1290,7 +1582,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (RoleSystemActorStack.Empty)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[RoleSystemActorStack]为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[RoleSystemActorStack]为空", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return RoleSystemActorStack.Peek();
@@ -1354,7 +1646,7 @@ public class UiSceneManager : Singleton, ITickable
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ActorIndex", tsUiSceneRoleActor.GetRoleActorIndex());
 		buffer[1] = ("UseWay", useWay);
-		instance.Info((ELogModule)123, (ELogAuthor)59, "InitRoleFormationRoleActor", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)126, (ELogAuthor)59, "InitRoleFormationRoleActor", (ReadOnlySpan<(string, object)>)buffer);
 		return tsUiSceneRoleActor;
 	}
 
@@ -1365,7 +1657,7 @@ public class UiSceneManager : Singleton, ITickable
 		{
 			RoleFormationActorList.RemoveAt(num);
 		}
-		Log.Instance.Info((ELogModule)123, (ELogAuthor)59, "DestroyRoleFormationRoleActor", new ReadOnlySpan<(string, object)>(("ActorIndex", (object)num)));
+		Log.Instance.Info((ELogModule)126, (ELogAuthor)59, "DestroyRoleFormationRoleActor", new ReadOnlySpan<(string, object)>(("ActorIndex", (object)num)));
 		return UiSceneRoleActorManager.Instance.DestroyUiSceneRoleActor(roleActor.GetRoleActorIndex());
 	}
 
@@ -1418,7 +1710,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (GachaItemObserver != null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[GachaItemObserver]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[GachaItemObserver]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1431,7 +1723,7 @@ public class UiSceneManager : Singleton, ITickable
 		SkeletalObserverHandle gachaItemObserver = GachaItemObserver;
 		if (gachaItemObserver == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[GachaItemObserver]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[GachaItemObserver]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return gachaItemObserver;
@@ -1450,7 +1742,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (DreamLinkRoleSkeletalHandle != null)
 		{
-			Log.Instance.Warn((ELogModule)249, (ELogAuthor)35, "[DreamLinkRoleSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)252, (ELogAuthor)35, "[DreamLinkRoleSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1462,7 +1754,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (DreamLinkRoleSkeletalHandle == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)35, "[DreamLinkRoleSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)35, "[DreamLinkRoleSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return DreamLinkRoleSkeletalHandle;
@@ -1611,7 +1903,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (VisionSkeletalHandle != null)
 		{
-			Log.Instance.Warn((ELogModule)59, (ELogAuthor)16, "[VisionSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)61, (ELogAuthor)16, "[VisionSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1629,7 +1921,7 @@ public class UiSceneManager : Singleton, ITickable
 		SkeletalObserverHandle visionSkeletalHandle = VisionSkeletalHandle;
 		if (visionSkeletalHandle == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)16, "[VisionSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)16, "[VisionSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return visionSkeletalHandle;
@@ -1648,7 +1940,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (AbyssDangoObserver != null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)28, "[AbyssDangoObserver]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)28, "[AbyssDangoObserver]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1661,7 +1953,7 @@ public class UiSceneManager : Singleton, ITickable
 		SkeletalObserverHandle abyssDangoObserver = AbyssDangoObserver;
 		if (abyssDangoObserver == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)28, "[AbyssDangoObserver]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)28, "[AbyssDangoObserver]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return abyssDangoObserver;
@@ -1680,7 +1972,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (LordSkeletalHandle != null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)44, "[LordSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)44, "[LordSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1698,7 +1990,7 @@ public class UiSceneManager : Singleton, ITickable
 		SkeletalObserverHandle lordSkeletalHandle = LordSkeletalHandle;
 		if (lordSkeletalHandle == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)44, "[LordSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)44, "[LordSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return lordSkeletalHandle;
@@ -1717,7 +2009,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (AdamSmasherSkeletalHandle != null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)100, "[AdamSmasherSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)100, "[AdamSmasherSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1735,7 +2027,7 @@ public class UiSceneManager : Singleton, ITickable
 		SkeletalObserverHandle adamSmasherSkeletalHandle = AdamSmasherSkeletalHandle;
 		if (adamSmasherSkeletalHandle == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)100, "[AdamSmasherSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)100, "[AdamSmasherSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return adamSmasherSkeletalHandle;
@@ -1830,19 +2122,19 @@ public class UiSceneManager : Singleton, ITickable
 		return null;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadDangoActorList_003Ed__110))]
+	[AsyncStateMachine(typeof(_003CLoadDangoActorList_003Ed__114))]
 	public UniTask<List<TsUiSceneDangoActor>> LoadDangoActorList(List<IRacingBetsDangoActorData> dangoOddsList, Action<TsUiSceneDangoActor> createCallback = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadDangoActorList_003Ed__110 obj = default;
+		_003CLoadDangoActorList_003Ed__114 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<List<TsUiSceneDangoActor>>.Create();
 		obj._003C_003E4__this = this;
 		obj.dangoOddsList = dangoOddsList;
 		obj.createCallback = createCallback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadDangoActorList_003Ed__110>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadDangoActorList_003Ed__114>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1850,7 +2142,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (GliderSkeletalHandle != null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)44, "[GliderSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)44, "[GliderSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1868,7 +2160,7 @@ public class UiSceneManager : Singleton, ITickable
 		SkeletalObserverHandle gliderSkeletalHandle = GliderSkeletalHandle;
 		if (gliderSkeletalHandle == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)44, "[GliderSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)44, "[GliderSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return gliderSkeletalHandle;
@@ -1887,7 +2179,7 @@ public class UiSceneManager : Singleton, ITickable
 	{
 		if (SpecialItemSummonSkeletalHandle != null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)44, "[SpecialItemSummonSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)44, "[SpecialItemSummonSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1905,7 +2197,7 @@ public class UiSceneManager : Singleton, ITickable
 		SkeletalObserverHandle specialItemSummonSkeletalHandle = SpecialItemSummonSkeletalHandle;
 		if (specialItemSummonSkeletalHandle == null)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)44, "[SpecialItemSummonSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)126, (ELogAuthor)44, "[SpecialItemSummonSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return specialItemSummonSkeletalHandle;
@@ -1920,35 +2212,108 @@ public class UiSceneManager : Singleton, ITickable
 		}
 	}
 
-	public void InitMotorSkeletalHandle(EUiModelUseWay useWay = EUiModelUseWay.MotorInMotorView)
+	public bool InitMotorSkeletalHandle(ref SkeletalObserverHandle? handle, EUiModelUseWay useWay = EUiModelUseWay.MotorInMotorView)
 	{
-		if (MotorSkeletalHandle != null)
-		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)44, "[MotorSkeletalHandle]重复初始化", default(ReadOnlySpan<(string, object)>));
-			return;
-		}
-		Log.Instance.Info((ELogModule)123, (ELogAuthor)44, "InitMotorSkeletalHandle", default(ReadOnlySpan<(string, object)>));
-		MotorSkeletalHandle = SpawnSkeletalObserverHandle(useWay);
+		return InitVehicleSkeletalHandle(ref handle, useWay);
 	}
 
-	public SkeletalObserverHandle? GetMotorSkeletalHandle()
+	public bool InitMechaSkeletalHandle(ref SkeletalObserverHandle? handle, EUiModelUseWay useWay = EUiModelUseWay.MechaInMechaView)
 	{
-		SkeletalObserverHandle motorSkeletalHandle = MotorSkeletalHandle;
-		if (motorSkeletalHandle == null)
+		return InitVehicleSkeletalHandle(ref handle, useWay);
+	}
+
+	private SkeletalObserverHandle? InitVehicleSkeletalHandle(EUiModelUseWay useWay)
+	{
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		SkeletalObserverHandle skeletalObserverHandle = null;
+		foreach (SkeletalObserverHandle item in VehicleModelStack)
 		{
-			Log.Instance.Warn((ELogModule)123, (ELogAuthor)44, "[MotorSkeletalHandle]未初始化", default(ReadOnlySpan<(string, object)>));
+			UiModelBase? model = item.Model;
+			if (model != null && model.UseWay == useWay)
+			{
+				skeletalObserverHandle = item;
+				break;
+			}
+		}
+		if (skeletalObserverHandle == null)
+		{
+			skeletalObserverHandle = SpawnSkeletalObserverHandle(useWay);
+		}
+		if (skeletalObserverHandle?.Model == null)
+		{
+			if (skeletalObserverHandle != null)
+			{
+				SkeletalObserverManager.DestroySkeletalObserver(skeletalObserverHandle);
+			}
 			return null;
 		}
-		return motorSkeletalHandle;
+		if (VehicleModelStack.Peek() != skeletalObserverHandle)
+		{
+			AActor? obj = VehicleModelStack.Peek()?.Model?.CheckGetComponent<UiModelActorComponent>()?.Actor;
+			if (obj != null)
+			{
+				obj.D_K2_SetActorLocation(FVectorDouble.ZeroVector, false, ref WorldGlobal.SweepHitResult, false);
+			}
+			VehicleModelStack.Delete(skeletalObserverHandle);
+			VehicleModelStack.Push(skeletalObserverHandle);
+		}
+		skeletalObserverHandle.ReferenceCount++;
+		return skeletalObserverHandle;
 	}
 
-	public void DestroyMotorSkeletalHandle()
+	private bool InitVehicleSkeletalHandle(ref SkeletalObserverHandle? handle, EUiModelUseWay useWay)
 	{
-		if (MotorSkeletalHandle != null)
+		SkeletalObserverHandle skeletalObserverHandle = InitVehicleSkeletalHandle(useWay);
+		if (skeletalObserverHandle == null)
 		{
-			Log.Instance.Info((ELogModule)123, (ELogAuthor)44, "DestroyMotorSkeletalHandle", default(ReadOnlySpan<(string, object)>));
-			SkeletalObserverManager.DestroySkeletalObserver(MotorSkeletalHandle);
-			MotorSkeletalHandle = null;
+			return false;
+		}
+		DestroyVehicleSkeletalHandle(handle);
+		handle = skeletalObserverHandle;
+		return true;
+	}
+
+	public void DestroyMotorSkeletalHandle(SkeletalObserverHandle? handle)
+	{
+		DestroyVehicleSkeletalHandle(handle);
+	}
+
+	public void DestroyMechaSkeletalHandle(SkeletalObserverHandle? handle)
+	{
+		DestroyVehicleSkeletalHandle(handle);
+	}
+
+	private void DestroyVehicleSkeletalHandle(SkeletalObserverHandle? handle)
+	{
+		if (handle == null || handle.ReferenceCount <= 0)
+		{
+			return;
+		}
+		bool flag = false;
+		foreach (SkeletalObserverHandle item in VehicleModelStack)
+		{
+			if (item == handle)
+			{
+				flag = true;
+				break;
+			}
+		}
+		if (flag)
+		{
+			handle.ReferenceCount--;
+			if (handle.ReferenceCount == 0)
+			{
+				VehicleModelStack.Delete(handle);
+				SkeletalObserverManager.DestroySkeletalObserver(handle);
+			}
+		}
+	}
+
+	private void ClearVehicleModels()
+	{
+		while (!VehicleModelStack.Empty)
+		{
+			SkeletalObserverManager.DestroySkeletalObserver(VehicleModelStack.Pop());
 		}
 	}
 
@@ -1959,7 +2324,7 @@ public class UiSceneManager : Singleton, ITickable
 		BP_UIShowRoom_C bP_UIShowRoom_C = ((!dynamicFName.HasValue) ? null : (UKuroCollectActorComponent.GetActorWithTag(dynamicFName.Value, (ECollectActorType)1) as BP_UIShowRoom_C));
 		if (bP_UIShowRoom_C == null)
 		{
-			Log.Instance.Error((ELogModule)123, (ELogAuthor)10, "当前场景找不到反射地板蓝图类BP_UIShowRoom", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)126, (ELogAuthor)10, "当前场景找不到反射地板蓝图类BP_UIShowRoom", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1974,7 +2339,7 @@ public class UiSceneManager : Singleton, ITickable
 		BP_UIShowRoom_C bP_UIShowRoom_C = ((!dynamicFName.HasValue) ? null : (UKuroCollectActorComponent.GetActorWithTag(dynamicFName.Value, (ECollectActorType)1) as BP_UIShowRoom_C));
 		if (bP_UIShowRoom_C == null)
 		{
-			Log.Instance.Error((ELogModule)123, (ELogAuthor)108, "当前场景找不到反射地板蓝图类BP_UIShowRoom", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)126, (ELogAuthor)108, "当前场景找不到反射地板蓝图类BP_UIShowRoom", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UPlanarReflectionComponent planarReflection = bP_UIShowRoom_C.PlanarReflection;
@@ -1992,33 +2357,33 @@ public class UiSceneManager : Singleton, ITickable
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadScene_003Ed__128))]
+	[AsyncStateMachine(typeof(_003CLoadScene_003Ed__137))]
 	public UniTask LoadScene(string sceneId, Action callBack)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadScene_003Ed__128 obj = default;
+		_003CLoadScene_003Ed__137 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sceneId = sceneId;
 		obj.callBack = callBack;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadScene_003Ed__128>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadScene_003Ed__137>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExitScene_003Ed__129))]
+	[AsyncStateMachine(typeof(_003CExitScene_003Ed__138))]
 	public UniTask ExitScene()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExitScene_003Ed__129 obj = default;
+		_003CExitScene_003Ed__138 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExitScene_003Ed__129>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExitScene_003Ed__138>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2115,6 +2480,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	public void Clear()
 	{
+		ClearVehicleModels();
 		SkeletalObserverManager.ClearAllSkeletalObserver();
 		UiSceneRoleActorManager.Instance.ClearAllUiSceneRoleActor();
 		UiSceneDangoActorManager.ClearAllUiSceneDangoActor();
@@ -2151,7 +2517,7 @@ public class UiSceneManager : Singleton, ITickable
 
 	public UiSceneManager()
 	{
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

@@ -11,15 +11,15 @@ public sealed class IllustratedUnlockNotify : IMessage<IllustratedUnlockNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 4;
+	public const int TypeFieldNumber = 9;
 
 	private IllustratedType type_;
 
-	public const int EntryFieldNumber = 3;
+	public const int EntryFieldNumber = 11;
 
 	private IllustratedEntry entry_;
 
-	public const int IsNewFieldNumber = 1;
+	public const int IsNewFieldNumber = 4;
 
 	private bool isNew_;
 
@@ -180,18 +180,18 @@ public sealed class IllustratedUnlockNotify : IMessage<IllustratedUnlockNotify>,
 	{
 		if (IsNew)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsNew);
-		}
-		if (entry_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)Entry);
 		}
 		if (Type != IllustratedType.Monster)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Type);
+		}
+		if (entry_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)Entry);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class IllustratedUnlockNotify : IMessage<IllustratedUnlockNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 32u:
 				IsNew = input.ReadBool();
 				break;
-			case 26u:
+			case 72u:
+				Type = (IllustratedType)input.ReadEnum();
+				break;
+			case 90u:
 				if (entry_ == null)
 				{
 					Entry = new IllustratedEntry();
 				}
 				input.ReadMessage((IMessage)(object)Entry);
-				break;
-			case 32u:
-				Type = (IllustratedType)input.ReadEnum();
 				break;
 			}
 		}

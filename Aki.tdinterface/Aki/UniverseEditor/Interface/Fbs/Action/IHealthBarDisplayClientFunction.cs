@@ -47,11 +47,6 @@ public struct IHealthBarDisplayClientFunction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHealthBarDisplayClientFunction GetRootAsIHealthBarDisplayClientFunction(ByteBuffer _bb)
 	{
 		return GetRootAsIHealthBarDisplayClientFunction(_bb, default);
@@ -73,67 +68,5 @@ public struct IHealthBarDisplayClientFunction : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHealthBarDisplayClientFunction> CreateIHealthBarDisplayClientFunction(FlatBufferBuilder builder, EEnableClientFunctionType Type = EEnableClientFunctionType.HealthBarDisplay, int EntityId = 0, bool IsVisible = false)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddEntityId(builder, EntityId);
-		AddIsVisible(builder, IsVisible);
-		AddType(builder, Type);
-		return EndIHealthBarDisplayClientFunction(builder);
-	}
-
-	public static void StartIHealthBarDisplayClientFunction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEnableClientFunctionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddIsVisible(FlatBufferBuilder builder, bool isVisible)
-	{
-		builder.AddBool(2, isVisible, false);
-	}
-
-	public static Offset<IHealthBarDisplayClientFunction> EndIHealthBarDisplayClientFunction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHealthBarDisplayClientFunction>(builder.EndTable());
-	}
-
-	public IHealthBarDisplayClientFunctionT UnPack()
-	{
-		IHealthBarDisplayClientFunctionT healthBarDisplayClientFunctionT = new IHealthBarDisplayClientFunctionT();
-		UnPackTo(healthBarDisplayClientFunctionT);
-		return healthBarDisplayClientFunctionT;
-	}
-
-	public void UnPackTo(IHealthBarDisplayClientFunctionT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.IsVisible = IsVisible;
-	}
-
-	public static Offset<IHealthBarDisplayClientFunction> Pack(FlatBufferBuilder builder, IHealthBarDisplayClientFunctionT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHealthBarDisplayClientFunction(builder, _o.Type, _o.EntityId, _o.IsVisible);
 	}
 }

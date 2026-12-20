@@ -27,6 +27,30 @@ public class ISubScreenModeInit : ISubScreenModeConfig
 		}
 	}
 
+	public virtual bool? EnableExtraStreamingSource
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.EnableExtraStreamingSource;
+		}
+	}
+
+	public virtual int? StreamingSourcePosEntityId
+	{
+		get
+		{
+			if ((Instance.NullMask & 2) == 0)
+			{
+				return null;
+			}
+			return Instance.StreamingSourcePosEntityId;
+		}
+	}
+
 	public static ISubScreenModeInit Create(Aki.UniverseEditor.Interface.Fbs.Action.ISubScreenModeInit? instance)
 	{
 		if (!instance.HasValue)

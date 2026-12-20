@@ -26,13 +26,13 @@ public class SyncSplineMoveController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)17431, (Action<IMessage, CallbackStatus>)OnMoveSplineStatusNotify);
+		Net.Instance.Register((ENotifyMessageId)19802, (Action<IMessage, CallbackStatus>)OnMoveSplineStatusNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17431);
+		Net.Instance.UnRegister((ENotifyMessageId)19802);
 		return true;
 	}
 
@@ -58,7 +58,7 @@ public class SyncSplineMoveController : ControllerBase
 				buffer[0] = ("CreatureId", creatureId);
 				buffer[1] = ("SplineId", data.SplineEntityId);
 				buffer[2] = ("Status", SplineMoveStatusLogString[data.MoveStatus]);
-				instance.Error((ELogModule)83, (ELogAuthor)40, "[MoveSplineStatusNotify] 实体等待出错", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)85, (ELogAuthor)40, "[MoveSplineStatusNotify] 实体等待出错", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -70,7 +70,7 @@ public class SyncSplineMoveController : ControllerBase
 					buffer2[0] = ("CreatureId", creatureId);
 					buffer2[1] = ("SplineId", data.SplineEntityId);
 					buffer2[2] = ("Status", SplineMoveStatusLogString[data.MoveStatus]);
-					instance2.Error((ELogModule)83, (ELogAuthor)40, "[MoveSplineStatusNotify] 无法获取对应实体", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)85, (ELogAuthor)40, "[MoveSplineStatusNotify] 无法获取对应实体", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				else if (entity == null || !entity.IsInit)
 				{
@@ -79,7 +79,7 @@ public class SyncSplineMoveController : ControllerBase
 					buffer3[0] = ("CreatureId", creatureId);
 					buffer3[1] = ("SplineId", data.SplineEntityId);
 					buffer3[2] = ("Status", SplineMoveStatusLogString[data.MoveStatus]);
-					instance3.Error((ELogModule)83, (ELogAuthor)40, "[MoveSplineStatusNotify] 实体未初始化", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Error((ELogModule)85, (ELogAuthor)40, "[MoveSplineStatusNotify] 实体未初始化", (ReadOnlySpan<(string, object)>)buffer3);
 				}
 				else
 				{
@@ -168,7 +168,7 @@ public class SyncSplineMoveController : ControllerBase
 			val.RuntimeData.CurRot.Pitch = curRot.Pitch;
 			val.RuntimeData.CurRot.Yaw = curRot.Yaw;
 		}
-		Net.Instance.Call((ERequestMessageId)28835, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26731, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -182,7 +182,7 @@ public class SyncSplineMoveController : ControllerBase
 				buffer[0] = ("CreatureDataId", creatureDataId);
 				buffer[1] = ("SplineId", splineId);
 				buffer[2] = ("ErrorCode", (val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null));
-				instance.Error((ELogModule)74, (ELogAuthor)40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning] 发送同步场景物件样条移动运行中信息: 失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveRunning] 发送同步场景物件样条移动运行中信息: 失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}
@@ -210,7 +210,7 @@ public class SyncSplineMoveController : ControllerBase
 			val.RuntimeData.CurRot.Pitch = curRot.Pitch;
 			val.RuntimeData.CurRot.Yaw = curRot.Yaw;
 		}
-		Net.Instance.Call((ERequestMessageId)28835, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26731, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -224,7 +224,7 @@ public class SyncSplineMoveController : ControllerBase
 				buffer[0] = ("CreatureDataId", creatureDataId);
 				buffer[1] = ("SplineId", splineId);
 				buffer[2] = ("ErrorCode", (val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null));
-				instance.Error((ELogModule)74, (ELogAuthor)40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveEnd] 发送同步场景物件样条移动中断/结束信息: 失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveEnd] 发送同步场景物件样条移动中断/结束信息: 失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}
@@ -253,7 +253,7 @@ public class SyncSplineMoveController : ControllerBase
 			val.RuntimeData.CurRot.Pitch = curRot.Pitch;
 			val.RuntimeData.CurRot.Yaw = curRot.Yaw;
 		}
-		Net.Instance.Call((ERequestMessageId)28835, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26731, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -267,7 +267,7 @@ public class SyncSplineMoveController : ControllerBase
 				buffer[0] = ("CreatureDataId", creatureDataId);
 				buffer[1] = ("NewSplineId", newSplineId);
 				buffer[2] = ("ErrorCode", (val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null));
-				instance.Error((ELogModule)74, (ELogAuthor)40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveSwitch] 发送同步场景物件样条移动切换样条信息: 失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "[SyncSplineMoveController.SendSyncSceneItemSplineMoveSwitch] 发送同步场景物件样条移动切换样条信息: 失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}
@@ -301,7 +301,7 @@ public class SyncSplineMoveController : ControllerBase
 			buffer[0] = ("EntityId", ((ObjectBase)entity).Id);
 			buffer[1] = ("SplineId", splineId);
 			buffer[2] = ("IsInterrupt", bInterrupt);
-			instance.Error((ELogModule)83, (ELogAuthor)51, "[SyncSplineMoveController.MoveSplineStatusNotify] 结束时无法获取对应实体CreatureData", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)51, "[SyncSplineMoveController.MoveSplineStatusNotify] 结束时无法获取对应实体CreatureData", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -310,7 +310,7 @@ public class SyncSplineMoveController : ControllerBase
 			val.EntityId = MathUtils.Instance.NumberToLong(creatureDataId);
 			val.SplineEntityId = splineId;
 			val.IsInterrupt = bInterrupt;
-			Net.Instance.Call((ERequestMessageId)28704, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+			Net.Instance.Call((ERequestMessageId)23489, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 		}
 	}
 

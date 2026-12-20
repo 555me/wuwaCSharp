@@ -22,4 +22,6 @@ public interface ISkillParam
 	bool? IsAsync { get; set; }
 
 	Nullable ExtraTargetLocation { get; set; }
+
+	bool? SkipReplaceSkill { get; set; }
 }

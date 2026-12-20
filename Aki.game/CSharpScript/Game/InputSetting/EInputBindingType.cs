@@ -3,5 +3,7 @@ namespace CSharpScript.Game.InputSetting;
 public enum EInputBindingType
 {
 	Original,
-	Motor
+	Motor,
+	MeleeMecha,
+	RemoteMecha
 }

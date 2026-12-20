@@ -216,7 +216,7 @@ public class SolarSchoolExamView(UiViewInfo viewInfo) : SolarSchoolHideHudViewBa
 					}
 					goto IL_0105;
 				}
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考试界面缺少 SpineItem 组件", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考试界面缺少 SpineItem 组件", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0165:
 				val.GetResult();

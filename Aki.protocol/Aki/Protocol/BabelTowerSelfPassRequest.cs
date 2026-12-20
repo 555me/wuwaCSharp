@@ -11,7 +11,7 @@ public sealed class BabelTowerSelfPassRequest : IMessage<BabelTowerSelfPassReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class BabelTowerSelfPassRequest : IMessage<BabelTowerSelfPassReque
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BabelTowerSelfPassRequest : IMessage<BabelTowerSelfPassReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

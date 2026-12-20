@@ -21,20 +21,20 @@ public class FlagChallengeController : UiControllerBase
 
 	protected override void OnAddEvents()
 	{
-		Net.Instance.Register((ENotifyMessageId)28118, (Action<IMessage, CallbackStatus>)OnTaskInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)27954, (Action<IMessage, CallbackStatus>)OnLevelInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)22966, (Action<IMessage, CallbackStatus>)OnStrongholdInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)25423, (Action<IMessage, CallbackStatus>)OnPerRoleLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)27289, (Action<IMessage, CallbackStatus>)UnlockTeleporterNotify);
+		Net.Instance.Register((ENotifyMessageId)17116, (Action<IMessage, CallbackStatus>)OnTaskInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18138, (Action<IMessage, CallbackStatus>)OnLevelInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29916, (Action<IMessage, CallbackStatus>)OnStrongholdInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20038, (Action<IMessage, CallbackStatus>)OnPerRoleLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)16296, (Action<IMessage, CallbackStatus>)UnlockTeleporterNotify);
 	}
 
 	protected override void OnRemoveEvents()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28118);
-		Net.Instance.UnRegister((ENotifyMessageId)27954);
-		Net.Instance.UnRegister((ENotifyMessageId)22966);
-		Net.Instance.UnRegister((ENotifyMessageId)25423);
-		Net.Instance.UnRegister((ENotifyMessageId)27289);
+		Net.Instance.UnRegister((ENotifyMessageId)17116);
+		Net.Instance.UnRegister((ENotifyMessageId)18138);
+		Net.Instance.UnRegister((ENotifyMessageId)29916);
+		Net.Instance.UnRegister((ENotifyMessageId)20038);
+		Net.Instance.UnRegister((ENotifyMessageId)16296);
 	}
 
 	public void RequestFlagChallengeReward(int activityId, List<int> taskIds)
@@ -42,7 +42,7 @@ public class FlagChallengeController : UiControllerBase
 		FlagChallengeRewardRequest val = FlagChallengeRewardRequest.Create();
 		val.ActivityId = activityId;
 		val.FlagChallengeTaskIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)19079, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24823, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -51,14 +51,14 @@ public class FlagChallengeController : UiControllerBase
 			FlagChallengeRewardResponse val2 = (FlagChallengeRewardResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20586);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19633);
 			}
 		}), 0);
 	}
 
 	public void RequestChallenge(int instId, int strongholdId, List<int> roleIdList)
 	{
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		FlagChallengeCtx val = FlagChallengeCtx.Create();
 		val.FlagStrongholdId = strongholdId;
 		InstanceDungeonModel.Instance.InstanceEnterContentText.FlagChallengeCtx = val;

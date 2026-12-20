@@ -21,11 +21,6 @@ public struct IRangeCheck : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRangeCheck GetRootAsIRangeCheck(ByteBuffer _bb)
 	{
 		return GetRootAsIRangeCheck(_bb, default);
@@ -47,53 +42,5 @@ public struct IRangeCheck : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRangeCheck> CreateIRangeCheck(FlatBufferBuilder builder, ERangeCheckType Type = ERangeCheckType.Cone)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIRangeCheck(builder);
-	}
-
-	public static void StartIRangeCheck(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERangeCheckType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IRangeCheck> EndIRangeCheck(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRangeCheck>(builder.EndTable());
-	}
-
-	public IRangeCheckT UnPack()
-	{
-		IRangeCheckT rangeCheckT = new IRangeCheckT();
-		UnPackTo(rangeCheckT);
-		return rangeCheckT;
-	}
-
-	public void UnPackTo(IRangeCheckT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IRangeCheck> Pack(FlatBufferBuilder builder, IRangeCheckT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRangeCheck(builder, _o.Type);
 	}
 }

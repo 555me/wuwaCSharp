@@ -13,13 +13,13 @@ public sealed class SheriffZoneInfoResponse : IMessage<SheriffZoneInfoResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ZoneInfosFieldNumber = 6;
+	public const int ZoneInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<SheriffZoneInfo> _repeated_zoneInfos_codec = FieldCodec.ForMessage<SheriffZoneInfo>(50u, SheriffZoneInfo.Parser);
+	private static readonly FieldCodec<SheriffZoneInfo> _repeated_zoneInfos_codec = FieldCodec.ForMessage<SheriffZoneInfo>(26u, SheriffZoneInfo.Parser);
 
 	private readonly RepeatedField<SheriffZoneInfo> zoneInfos_ = new RepeatedField<SheriffZoneInfo>();
 
@@ -145,7 +145,7 @@ public sealed class SheriffZoneInfoResponse : IMessage<SheriffZoneInfoResponse>,
 		zoneInfos_.WriteTo(ref output, _repeated_zoneInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class SheriffZoneInfoResponse : IMessage<SheriffZoneInfoResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 26u:
 				zoneInfos_.AddEntriesFrom(ref input, _repeated_zoneInfos_codec);
 				break;
-			case 96u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

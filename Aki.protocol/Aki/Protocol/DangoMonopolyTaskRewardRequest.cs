@@ -13,13 +13,13 @@ public sealed class DangoMonopolyTaskRewardRequest : IMessage<DangoMonopolyTaskR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
-	public const int TaskIdsFieldNumber = 7;
+	public const int TaskIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class DangoMonopolyTaskRewardRequest : IMessage<DangoMonopolyTaskR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActivityId);
 		}
+		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -206,11 +206,11 @@ public sealed class DangoMonopolyTaskRewardRequest : IMessage<DangoMonopolyTaskR
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 56u:
-			case 58u:
-				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
+				ActivityId = input.ReadInt32();
 				break;
 			case 112u:
-				ActivityId = input.ReadInt32();
+			case 114u:
+				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
 			}
 		}

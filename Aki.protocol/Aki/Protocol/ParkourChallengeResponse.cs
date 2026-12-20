@@ -13,15 +13,15 @@ public sealed class ParkourChallengeResponse : IMessage<ParkourChallengeResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengesFieldNumber = 5;
+	public const int ChallengesFieldNumber = 6;
 
-	private static readonly FieldCodec<ParkourChallenge> _repeated_challenges_codec = FieldCodec.ForMessage<ParkourChallenge>(42u, ParkourChallenge.Parser);
+	private static readonly FieldCodec<ParkourChallenge> _repeated_challenges_codec = FieldCodec.ForMessage<ParkourChallenge>(50u, ParkourChallenge.Parser);
 
 	private readonly RepeatedField<ParkourChallenge> challenges_ = new RepeatedField<ParkourChallenge>();
 
-	public const int OpenIdsFieldNumber = 2;
+	public const int OpenIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_openIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_openIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> openIds_ = new RepeatedField<int>();
 
@@ -184,11 +184,11 @@ public sealed class ParkourChallengeResponse : IMessage<ParkourChallengeResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
+			case 32u:
+			case 34u:
 				openIds_.AddEntriesFrom(ref input, _repeated_openIds_codec);
 				break;
-			case 42u:
+			case 50u:
 				challenges_.AddEntriesFrom(ref input, _repeated_challenges_codec);
 				break;
 			}

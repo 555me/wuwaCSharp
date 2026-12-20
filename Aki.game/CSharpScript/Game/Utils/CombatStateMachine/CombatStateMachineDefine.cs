@@ -129,6 +129,8 @@ public class CombatStateMachineDefine
 			public int MoveState;
 
 			public bool OpenDebugMode;
+
+			public int SplineIndex = -1;
 		}
 
 		public class TaskBeHitMontage

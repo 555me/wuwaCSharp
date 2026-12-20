@@ -11,11 +11,11 @@ public sealed class HarvestActivityPointRequest : IMessage<HarvestActivityPointR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 8;
 
 	private int id_;
 
@@ -153,12 +153,12 @@ public sealed class HarvestActivityPointRequest : IMessage<HarvestActivityPointR
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Id);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class HarvestActivityPointRequest : IMessage<HarvestActivityPointR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 64u:
 				Id = input.ReadInt32();
 				break;
-			case 72u:
+			case 96u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

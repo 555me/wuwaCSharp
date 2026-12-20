@@ -100,7 +100,7 @@ public class WeatherActor
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("targetId", targetId);
 		buffer[1] = ("tweentime", tweenTime);
-		instance.Info((ELogModule)162, (ELogAuthor)28, "改变天气", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)165, (ELogAuthor)28, "改变天气", (ReadOnlySpan<(string, object)>)buffer);
 		if (BanState)
 		{
 			return;
@@ -246,7 +246,7 @@ public class WeatherActor
 		ExternalWeightScale = scale;
 		ApplyWeight(CurrentComponent);
 		ApplyWeight(TargetComponent);
-		Log.Instance.Info((ELogModule)162, (ELogAuthor)72, "世界天气后处理权重外部倍率变更", new ReadOnlySpan<(string, object)>(("scale", (object)scale)));
+		Log.Instance.Info((ELogModule)165, (ELogAuthor)72, "世界天气后处理权重外部倍率变更", new ReadOnlySpan<(string, object)>(("scale", (object)scale)));
 	}
 
 	private void ApplyWeight(WeatherComponent? component)

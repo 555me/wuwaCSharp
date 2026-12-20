@@ -34,7 +34,7 @@ public class SequenceController : ControllerWithAssistantBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckSwitchSubLevelWithTimeout_003Ed__38 : IAsyncStateMachine
+	private struct _003CCheckSwitchSubLevelWithTimeout_003Ed__43 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -95,7 +95,7 @@ public class SequenceController : ControllerWithAssistantBase
 				}
 				if (SubLevelLoadingModel.Instance.LoadSubLevelPromise != null)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Sequence间等待子关卡切换开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Sequence间等待子关卡切换开始", default(ReadOnlySpan<(string, object)>));
 					int timeoutS = 10;
 					int num2 = timeoutS * 1000;
 					if (num2 > 0)
@@ -103,7 +103,7 @@ public class SequenceController : ControllerWithAssistantBase
 						CustomPromise timeoutPromise = new CustomPromise();
 						_003Chandle_003E5__2 = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 						{
-							Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Sequence间等待子关卡切换超时", new ReadOnlySpan<(string, object)>(("timeoutS", (object)timeoutS)));
+							Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Sequence间等待子关卡切换超时", new ReadOnlySpan<(string, object)>(("timeoutS", (object)timeoutS)));
 							timeoutPromise.SetResult();
 						}), (float)num2, (Stat)null, (string)null, true, 1f);
 						val = UniTask.WhenAny(new UniTask[2]
@@ -115,7 +115,7 @@ public class SequenceController : ControllerWithAssistantBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCheckSwitchSubLevelWithTimeout_003Ed__38>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCheckSwitchSubLevelWithTimeout_003Ed__43>(ref val, ref this);
 							return;
 						}
 						goto IL_0117;
@@ -126,14 +126,14 @@ public class SequenceController : ControllerWithAssistantBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckSwitchSubLevelWithTimeout_003Ed__38>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckSwitchSubLevelWithTimeout_003Ed__43>(ref val2, ref this);
 						return;
 					}
 					goto IL_01af;
 				}
 				goto end_IL_0007;
 				IL_01b6:
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Sequence间等待子关卡切换完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Sequence间等待子关卡切换完成", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_0007;
 				IL_0117:
 				val.GetResult();
@@ -179,7 +179,7 @@ public class SequenceController : ControllerWithAssistantBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitSubLevelThenContinue_003Ed__37 : IAsyncStateMachine
+	private struct _003CWaitSubLevelThenContinue_003Ed__42 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -227,7 +227,7 @@ public class SequenceController : ControllerWithAssistantBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitSubLevelThenContinue_003Ed__37>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitSubLevelThenContinue_003Ed__42>(ref val, ref this);
 						return;
 					}
 					goto IL_00a3;
@@ -289,6 +289,12 @@ public class SequenceController : ControllerWithAssistantBase
 
 	private TimerHandle? CheckRenderDataTimeoutHandle;
 
+	private int PostPhysicsAfterTickId;
+
+	private long LastPostPhysicsFrame = -1L;
+
+	private TimerHandle? DelayPlayTimerHandle;
+
 	public bool GmForceCollectExtraTexture;
 
 	private static SequenceController? _Instance;
@@ -309,7 +315,7 @@ public class SequenceController : ControllerWithAssistantBase
 
 	private UiAssistant UiAssistant => Assistants[6] as UiAssistant;
 
-	public Event<ESequenceEventName, Delegate> Event => UiAssistant.Event;
+	public Event<ESequenceEventName> Event => UiAssistant.Event;
 
 	public static SequenceController Instance => _Instance;
 
@@ -318,11 +324,15 @@ public class SequenceController : ControllerWithAssistantBase
 		bool result = base.OnInit();
 		Model = SequenceModel.Instance;
 		SequenceRenderSettings.SetupSequenceSetting();
+		PostPhysicsAfterTickId = PlotController.Instance.AddAfterTick(OnPostPhysicsTick);
 		return result;
 	}
 
 	protected override bool OnClear()
 	{
+		PlotController.Instance.RemoveAfterTick(PostPhysicsAfterTickId);
+		LastPostPhysicsFrame = -1L;
+		ClearDelayPlayTimer();
 		if (Model != null)
 		{
 			Model.State = ESequenceState.Ending;
@@ -331,6 +341,20 @@ public class SequenceController : ControllerWithAssistantBase
 		}
 		Model = null;
 		return base.OnClear();
+	}
+
+	private void OnPostPhysicsTick(float delta)
+	{
+		LastPostPhysicsFrame = UKismetSystemLibrary.GetFrameCount();
+	}
+
+	private bool IsPastPostPhysicsThisFrame()
+	{
+		if (LastPostPhysicsFrame >= 0)
+		{
+			return UKismetSystemLibrary.GetFrameCount() == LastPostPhysicsFrame;
+		}
+		return false;
 	}
 
 	protected override void OnTick(float delta)
@@ -371,7 +395,7 @@ public class SequenceController : ControllerWithAssistantBase
 				}
 				else
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)39, "SwitchPose 失败!", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)39, "SwitchPose 失败!", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 		}
@@ -501,7 +525,7 @@ public class SequenceController : ControllerWithAssistantBase
 			return;
 		}
 		SequenceModel.Instance.IsSeamless = false;
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "剧情Sequence强制停止", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "剧情Sequence强制停止", default(ReadOnlySpan<(string, object)>));
 		EndPlay();
 		Model.Reset();
 	}
@@ -517,7 +541,7 @@ public class SequenceController : ControllerWithAssistantBase
 		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[剧情加载等待] Sequence加载-开始", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[剧情加载等待] Sequence加载-开始", default(ReadOnlySpan<(string, object)>));
 		if (StringUtils.IsEmpty(Model.Config.Path))
 		{
 			return;
@@ -582,7 +606,7 @@ public class SequenceController : ControllerWithAssistantBase
 				{
 					ForceStreamPromise = null;
 				}
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[剧情加载等待] Sequence加载-完成", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[剧情加载等待] Sequence加载-完成", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
 				callback(flag);
 			}
 		})));
@@ -607,13 +631,13 @@ public class SequenceController : ControllerWithAssistantBase
 		UKuroActorStreamingHandle handle = UKuroSequenceRuntimeFunctionLibrary.RequestActorExternalStreaming((UObject)(object)GlobalData.World, ref val);
 		if (handle == null)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[剧情加载等待] 强制流送Actor跳过：非PartitionedWorld或子系统不可用", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[剧情加载等待] 强制流送Actor跳过：非PartitionedWorld或子系统不可用", default(ReadOnlySpan<(string, object)>));
 			forceStreamPromise.SetResult(true);
 			return;
 		}
 		Model.ForceStreamHandle = handle;
 		int num = val.Num();
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[剧情加载等待] 强制流送Actor-开始", new ReadOnlySpan<(string, object)>(("count", (object)num)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[剧情加载等待] 强制流送Actor-开始", new ReadOnlySpan<(string, object)>(("count", (object)num)));
 		TimerHandle timeoutHandle = null;
 		Action onCompleted = null;
 		onCompleted = () =>
@@ -629,7 +653,7 @@ public class SequenceController : ControllerWithAssistantBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("loaded", handle.GetLoadedCount());
 				buffer[1] = ("requested", handle.GetRequestedCount());
-				instance.Info((ELogModule)112, (ELogAuthor)7, "[剧情加载等待] 强制流送Actor-完成", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)115, (ELogAuthor)7, "[剧情加载等待] 强制流送Actor-完成", (ReadOnlySpan<(string, object)>)buffer);
 				forceStreamPromise.SetResult(true);
 			}
 		};
@@ -648,7 +672,7 @@ public class SequenceController : ControllerWithAssistantBase
 				buffer[0] = ("timeoutMs", ForceStreamTimeoutMs);
 				buffer[1] = ("loaded", handle.GetLoadedCount());
 				buffer[2] = ("requested", handle.GetRequestedCount());
-				instance.Warn((ELogModule)112, (ELogAuthor)7, "[剧情加载等待] 强制流送Actor-超时", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)115, (ELogAuthor)7, "[剧情加载等待] 强制流送Actor-超时", (ReadOnlySpan<(string, object)>)buffer);
 				forceStreamPromise.SetResult(true);
 			}
 		}), (float)ForceStreamTimeoutMs, (Stat)null, (string)null, true, 1f);
@@ -676,12 +700,19 @@ public class SequenceController : ControllerWithAssistantBase
 		{
 			ActorAssistant.PreAllPlay((bool result) =>
 			{
-				//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-				//IL_003e: Expected Obj, but got Unknown
-				if (Model.ShouldDelayToNextFrame)
+				//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+				//IL_008d: Expected Obj, but got Unknown
+				bool shouldDelayToNextFrame = Model.ShouldDelayToNextFrame;
+				bool flag = IsPastPostPhysicsThisFrame();
+				if (shouldDelayToNextFrame | flag)
 				{
-					TimerSystem.Instance.Next((TTimerAction)((float _) =>
+					if (!shouldDelayToNextFrame)
 					{
+						Log.Instance.Info((ELogModule)115, (ELogAuthor)75, "[SequencePlay] 回调晚于本帧相机更新，延迟到下一帧播放", new ReadOnlySpan<(string, object)>(("Frame", (object)LastPostPhysicsFrame)));
+					}
+					DelayPlayTimerHandle = TimerSystem.Instance.Next((TTimerAction)((float _) =>
+					{
+						DelayPlayTimerHandle = null;
 						Model.TwiceAnimFlag = true;
 						Handle();
 						Model.TwiceAnimFlag = false;
@@ -695,7 +726,7 @@ public class SequenceController : ControllerWithAssistantBase
 				}
 				void Handle()
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)39, "[SequencePlay] 开始演出", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)39, "[SequencePlay] 开始演出", default(ReadOnlySpan<(string, object)>));
 					if (!result)
 					{
 						callback(obj: false);
@@ -732,7 +763,8 @@ public class SequenceController : ControllerWithAssistantBase
 		CameraAssistant.PreEachPlay();
 		SequenceAssistant.Play(() =>
 		{
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			ActorAssistant.CaptureSequenceMotion();
 			RenderAssistant.EachStop();
 			SequenceAssistant.EachStop();
 			UiAssistant.EachStop();
@@ -750,31 +782,31 @@ public class SequenceController : ControllerWithAssistantBase
 		});
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitSubLevelThenContinue_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CWaitSubLevelThenContinue_003Ed__42))]
 	private UniTask WaitSubLevelThenContinue(Action<bool> callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitSubLevelThenContinue_003Ed__37 obj = default;
+		_003CWaitSubLevelThenContinue_003Ed__42 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitSubLevelThenContinue_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitSubLevelThenContinue_003Ed__42>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckSwitchSubLevelWithTimeout_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CCheckSwitchSubLevelWithTimeout_003Ed__43))]
 	private UniTask CheckSwitchSubLevelWithTimeout()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckSwitchSubLevelWithTimeout_003Ed__38 obj = default;
+		_003CCheckSwitchSubLevelWithTimeout_003Ed__43 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckSwitchSubLevelWithTimeout_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckSwitchSubLevelWithTimeout_003Ed__43>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -811,18 +843,19 @@ public class SequenceController : ControllerWithAssistantBase
 
 	private void EndPlay()
 	{
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Expected Obj, but got Unknown
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Expected Obj, but got Unknown
 		if (Model.IsEnding)
 		{
 			return;
 		}
 		Model.State = ESequenceState.Ending;
 		FinishCheckRenderDataWait(null);
+		ClearDelayPlayTimer();
 		if (ForceStreamPromise != null)
 		{
 			ForceStreamPromise.SetResult(false);
@@ -854,6 +887,7 @@ public class SequenceController : ControllerWithAssistantBase
 			}
 		}
 		Model.State = ESequenceState.Null;
+		EventSystem.Instance.Emit(EEventName.PlotSequenceEnded);
 	}
 
 	private void DoCallback(bool result)
@@ -952,7 +986,7 @@ public class SequenceController : ControllerWithAssistantBase
 				buffer[2] = ("flowIncId", flowIncId);
 				buffer[3] = ("plotLevel", plotLevel);
 				buffer[4] = ("timeoutMs", WaitRenderDataTimeoutMs);
-				instance.Warn((ELogModule)112, (ELogAuthor)27, "[剧情加载等待] 手动流送等待超时，放行Sequence加载", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)115, (ELogAuthor)27, "[剧情加载等待] 手动流送等待超时，放行Sequence加载", (ReadOnlySpan<(string, object)>)buffer);
 				FinishCheckRenderDataWait(true);
 			}
 		}), (float)WaitRenderDataTimeoutMs, (Stat)null, (string)null, true, 1f);
@@ -965,6 +999,15 @@ public class SequenceController : ControllerWithAssistantBase
 			TimerSystem.Instance.Remove(CheckRenderDataTimeoutHandle);
 		}
 		CheckRenderDataTimeoutHandle = null;
+	}
+
+	private void ClearDelayPlayTimer()
+	{
+		if (DelayPlayTimerHandle != null && TimerSystem.Instance.Has(DelayPlayTimerHandle))
+		{
+			TimerSystem.Instance.Remove(DelayPlayTimerHandle);
+		}
+		DelayPlayTimerHandle = null;
 	}
 
 	private void FinishCheckRenderDataWait(bool? result)
@@ -989,7 +1032,7 @@ public class SequenceController : ControllerWithAssistantBase
 	{
 		if (ActorAssistant == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "StopMouthAnim失败,this.ActorAssistant为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "StopMouthAnim失败,this.ActorAssistant为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1097,6 +1140,12 @@ public class SequenceController : ControllerWithAssistantBase
 		{
 			CameraAssistant.StopCameraShake(cameraShakePtr);
 		}
+	}
+
+	public void PlayCameraShake(TSubclassOf<UMatineeCameraShake> shakeClass, float scale = 1f)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		CameraAssistant.PlayCameraShake(shakeClass, scale);
 	}
 
 	public string GetCurrentSequenceDebugInfo()

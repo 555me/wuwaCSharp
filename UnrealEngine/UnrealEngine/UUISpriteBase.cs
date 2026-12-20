@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UISpriteBase")]
-[UnrealStructLayout(2224, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2224)]
+[UnrealStructLayout(2240, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2240)]
 public abstract class UUISpriteBase : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UISpriteBase";

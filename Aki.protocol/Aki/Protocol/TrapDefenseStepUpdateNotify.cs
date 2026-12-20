@@ -12,21 +12,21 @@ public sealed class TrapDefenseStepUpdateNotify : IMessage<TrapDefenseStepUpdate
 	public enum StepPbDataOneofCase
 	{
 		None = 0,
-		MapChangeStepPbData = 6,
-		PreviewStepPbData = 5,
-		MonsterStepPbData = 14,
-		RewardStepPbData = 12
+		MapChangeStepPbData = 5,
+		PreviewStepPbData = 3,
+		MonsterStepPbData = 15,
+		RewardStepPbData = 14
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int MapChangeStepPbDataFieldNumber = 6;
+	public const int MapChangeStepPbDataFieldNumber = 5;
 
-	public const int PreviewStepPbDataFieldNumber = 5;
+	public const int PreviewStepPbDataFieldNumber = 3;
 
-	public const int MonsterStepPbDataFieldNumber = 14;
+	public const int MonsterStepPbDataFieldNumber = 15;
 
-	public const int RewardStepPbDataFieldNumber = 12;
+	public const int RewardStepPbDataFieldNumber = 14;
 
 	private object stepPbData_;
 
@@ -260,22 +260,22 @@ public sealed class TrapDefenseStepUpdateNotify : IMessage<TrapDefenseStepUpdate
 	{
 		if (stepPbDataCase_ == StepPbDataOneofCase.PreviewStepPbData)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)PreviewStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.MapChangeStepPbData)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)MapChangeStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.RewardStepPbData)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)RewardStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.MonsterStepPbData)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)MonsterStepPbData);
 		}
 		if (_unknownFields != null)
@@ -373,7 +373,7 @@ public sealed class TrapDefenseStepUpdateNotify : IMessage<TrapDefenseStepUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 26u:
 			{
 				TrapDefensePreviewStepPbData trapDefensePreviewStepPbData = new TrapDefensePreviewStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.PreviewStepPbData)
@@ -384,7 +384,7 @@ public sealed class TrapDefenseStepUpdateNotify : IMessage<TrapDefenseStepUpdate
 				PreviewStepPbData = trapDefensePreviewStepPbData;
 				break;
 			}
-			case 50u:
+			case 42u:
 			{
 				TrapDefenseMapChangeStepPbData trapDefenseMapChangeStepPbData = new TrapDefenseMapChangeStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.MapChangeStepPbData)
@@ -395,7 +395,7 @@ public sealed class TrapDefenseStepUpdateNotify : IMessage<TrapDefenseStepUpdate
 				MapChangeStepPbData = trapDefenseMapChangeStepPbData;
 				break;
 			}
-			case 98u:
+			case 114u:
 			{
 				TrapDefenseRewardStepPbData trapDefenseRewardStepPbData = new TrapDefenseRewardStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.RewardStepPbData)
@@ -406,7 +406,7 @@ public sealed class TrapDefenseStepUpdateNotify : IMessage<TrapDefenseStepUpdate
 				RewardStepPbData = trapDefenseRewardStepPbData;
 				break;
 			}
-			case 114u:
+			case 122u:
 			{
 				TrapDefenseSpawnMonsterStepPbData trapDefenseSpawnMonsterStepPbData = new TrapDefenseSpawnMonsterStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.MonsterStepPbData)

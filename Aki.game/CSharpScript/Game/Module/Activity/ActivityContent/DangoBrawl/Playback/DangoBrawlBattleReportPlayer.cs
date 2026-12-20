@@ -124,7 +124,7 @@ public class DangoBrawlBattleReportPlayer
 		DangoBrawlBattleManager battleManager = DangoBrawlModel.Instance.GetBattleManager();
 		if (battleManager == null || !battleManager.IsWin.HasValue)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[DriveTerminalAnimation] 无法确定胜负（IsWin 为空），跳过终结态动画", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[DriveTerminalAnimation] 无法确定胜负（IsWin 为空），跳过终结态动画", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool value = battleManager.IsWin.Value;
@@ -174,7 +174,7 @@ public class DangoBrawlBattleReportPlayer
 			num = ((fightingClock.Elapsed - TerminalStartMs >= 5000f) ? 1 : 0);
 			if (num != 0)
 			{
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)78, "[TryChangeToRoundSettle] 终结态动画等待超时，强制切 RoundSettle", new ReadOnlySpan<(string, object)>(("winnerDone", (object)flag)));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)78, "[TryChangeToRoundSettle] 终结态动画等待超时，强制切 RoundSettle", new ReadOnlySpan<(string, object)>(("winnerDone", (object)flag)));
 			}
 		}
 		else
@@ -442,7 +442,7 @@ public class DangoBrawlBattleReportPlayer
 	{
 		if (manager.GetEntity(isSelf)?.GetComponent<DangoBrawlMontageComponent>() == null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[BuildAnimTrack] 取不到 MontageComponent", new ReadOnlySpan<(string, object)>(("isSelf", (object)isSelf)));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[BuildAnimTrack] 取不到 MontageComponent", new ReadOnlySpan<(string, object)>(("isSelf", (object)isSelf)));
 			return;
 		}
 		bool flag = false;
@@ -599,7 +599,7 @@ public class DangoBrawlBattleReportPlayer
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("idx", j);
 				buffer[1] = ("groupUid", dangoBrawlBattleAction.ActionGroupUid);
-				instance.Error((ELogModule)345, (ELogAuthor)78, "[DispatchToTracks] action 找不到所属 group", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)348, (ELogAuthor)78, "[DispatchToTracks] action 找不到所属 group", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			if (dangoBrawlBattleAction.AttrChange != null)
@@ -791,7 +791,7 @@ public class DangoBrawlBattleReportPlayer
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("reflect", num3);
 				buffer[1] = ("skill", num2);
-				instance.Warn((ELogModule)345, (ELogAuthor)78, "[DispatchVisualForAction] ReflectDamage 段数与 SkillCast 不一致", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)348, (ELogAuthor)78, "[DispatchVisualForAction] ReflectDamage 段数与 SkillCast 不一致", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			int num4 = (flag ? Math.Min(num3, num2) : num3);
 			for (int i = 0; i < num4; i++)
@@ -817,7 +817,7 @@ public class DangoBrawlBattleReportPlayer
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("heal", num5);
 					buffer2[1] = ("skill", num2);
-					instance2.Warn((ELogModule)345, (ELogAuthor)78, "[DispatchVisualForAction] Heal 段数与 SkillCast 不一致", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Warn((ELogModule)348, (ELogAuthor)78, "[DispatchVisualForAction] Heal 段数与 SkillCast 不一致", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				int num6 = Math.Min(num5, num2);
 				for (int j = 0; j < num6; j++)
@@ -858,7 +858,7 @@ public class DangoBrawlBattleReportPlayer
 					_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 					buffer3[0] = ("lifesteal", num7);
 					buffer3[1] = ("skill", num2);
-					instance3.Warn((ELogModule)345, (ELogAuthor)78, "[DispatchVisualForAction] Lifesteal 段数与 SkillCast 不一致", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Warn((ELogModule)348, (ELogAuthor)78, "[DispatchVisualForAction] Lifesteal 段数与 SkillCast 不一致", (ReadOnlySpan<(string, object)>)buffer3);
 				}
 				int num8 = Math.Min(num7, num2);
 				for (int l = 0; l < num8; l++)
@@ -985,7 +985,7 @@ public class DangoBrawlBattleReportPlayer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("isSelf", cue.IsSelf);
 			buffer[1] = ("state", cue.State);
-			instance.Error((ELogModule)345, (ELogAuthor)78, "[PlayAnimCue] 取不到 MontageComponent", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)348, (ELogAuthor)78, "[PlayAnimCue] 取不到 MontageComponent", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		dangoBrawlMontageComponent.PlayMontage(cue.State);

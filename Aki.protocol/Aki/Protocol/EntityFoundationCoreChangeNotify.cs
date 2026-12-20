@@ -11,15 +11,15 @@ public sealed class EntityFoundationCoreChangeNotify : IMessage<EntityFoundation
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FoundationEntityIdFieldNumber = 12;
+	public const int FoundationEntityIdFieldNumber = 3;
 
 	private int foundationEntityId_;
 
-	public const int HasFoundationCoreFieldNumber = 14;
+	public const int HasFoundationCoreFieldNumber = 1;
 
 	private bool hasFoundationCore_;
 
-	public const int FoundationCoreInfoFieldNumber = 3;
+	public const int FoundationCoreInfoFieldNumber = 11;
 
 	private FoundationCoreInfo foundationCoreInfo_;
 
@@ -178,20 +178,20 @@ public sealed class EntityFoundationCoreChangeNotify : IMessage<EntityFoundation
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (foundationCoreInfo_ != null)
+		if (HasFoundationCore)
 		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)FoundationCoreInfo);
+			output.WriteRawTag((byte)8);
+			output.WriteBool(HasFoundationCore);
 		}
 		if (FoundationEntityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(FoundationEntityId);
 		}
-		if (HasFoundationCore)
+		if (foundationCoreInfo_ != null)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(HasFoundationCore);
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)FoundationCoreInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class EntityFoundationCoreChangeNotify : IMessage<EntityFoundation
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 8u:
+				HasFoundationCore = input.ReadBool();
+				break;
+			case 24u:
+				FoundationEntityId = input.ReadInt32();
+				break;
+			case 90u:
 				if (foundationCoreInfo_ == null)
 				{
 					FoundationCoreInfo = new FoundationCoreInfo();
 				}
 				input.ReadMessage((IMessage)(object)FoundationCoreInfo);
-				break;
-			case 96u:
-				FoundationEntityId = input.ReadInt32();
-				break;
-			case 112u:
-				HasFoundationCore = input.ReadBool();
 				break;
 			}
 		}

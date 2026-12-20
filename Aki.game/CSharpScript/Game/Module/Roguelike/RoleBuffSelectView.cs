@@ -173,7 +173,7 @@ public class RoleBuffSelectView : RogueSelectBaseView
 			RoguelikeChooseDataResultRequest val = new RoguelikeChooseDataResultRequest();
 			val.BindId = RoguelikeChooseData?.Index ?? 0;
 			val.Layer = RoguelikeModel.Instance.CurRoomCount;
-			Net.Instance.Call((ERequestMessageId)18731, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? val2, CallbackStatus? val3) =>
+			Net.Instance.Call((ERequestMessageId)24318, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? val2, CallbackStatus? val3) =>
 			{
 				UiManager.Instance.CloseView(ViewInfo.Name, (bool flag) =>
 				{
@@ -186,7 +186,7 @@ public class RoleBuffSelectView : RogueSelectBaseView
 			RoleBuffSelectItem roleBuffSelectItem = GetRoleBuffSelectItem();
 			if (roleBuffSelectItem == null)
 			{
-				Log.Instance.Error((ELogModule)217, (ELogAuthor)8, "当前没有选中的角色Buff", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)220, (ELogAuthor)8, "当前没有选中的角色Buff", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			RoguelikeModel.Instance.CurrentRogueGainEntry = roleBuffSelectItem.RogueGainEntry;

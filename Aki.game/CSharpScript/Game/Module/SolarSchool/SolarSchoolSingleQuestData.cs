@@ -272,7 +272,7 @@ public class SolarSchoolSingleQuestData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("questId", QuestId);
 			buffer[1] = ("questRewardId", questRewardId);
-			instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 奖励进度存档找不到对应奖励行，跳过", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 奖励进度存档找不到对应奖励行，跳过", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -334,7 +334,7 @@ public class SolarSchoolSingleQuestData
 			buffer[2] = ("conditionId", reward.ConditionId);
 			buffer[3] = ("进度", GetRewardProgress());
 			buffer[4] = ("目标", GetTargetProgress());
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 任务奖励条件达成", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 任务奖励条件达成", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.SolarSchoolQuestProgressChanged, QuestId);
 			SolarSchoolGamePlayModel instance2 = SolarSchoolGamePlayModel.Instance;
 			int questRewardId = reward.QuestRewardId;
@@ -399,7 +399,7 @@ public class SolarSchoolSingleQuestData
 				buffer[0] = ("nodeId", num2);
 				buffer[1] = ("questId", QuestId);
 				buffer[2] = ("已归属questId", value2.QuestId);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode 归属重复：同一节点被多个 Quest 引用，只归先建的那个", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode 归属重复：同一节点被多个 Quest 引用，只归先建的那个", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			if (!SolarSchoolConfig.Instance.GetQuestNode(num2).HasValue)
@@ -408,7 +408,7 @@ public class SolarSchoolSingleQuestData
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("nodeId", num2);
 				buffer2[1] = ("questId", QuestId);
-				instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode 配表缺失，跳过", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode 配表缺失，跳过", (ReadOnlySpan<(string, object)>)buffer2);
 				continue;
 			}
 			SolarSchoolQuestNodeData value3 = new SolarSchoolQuestNodeData(num2, QuestId);
@@ -539,7 +539,7 @@ public class SolarSchoolSingleQuestData
 			num2 = valueOrDefault.TriggerParam;
 		}
 		reference2 = ("triggerParam", num2);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] QuestNode 命中 → 进 pending", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] QuestNode 命中 → 进 pending", (ReadOnlySpan<(string, object)>)buffer);
 		SolarSchoolQuestCenter.Instance.TryDeliverPending();
 	}
 

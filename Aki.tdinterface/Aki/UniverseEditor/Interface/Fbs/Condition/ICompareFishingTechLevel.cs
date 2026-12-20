@@ -60,11 +60,6 @@ public struct ICompareFishingTechLevel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICompareFishingTechLevel GetRootAsICompareFishingTechLevel(ByteBuffer _bb)
 	{
 		return GetRootAsICompareFishingTechLevel(_bb, default);
@@ -86,74 +81,5 @@ public struct ICompareFishingTechLevel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICompareFishingTechLevel> CreateICompareFishingTechLevel(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int TechId = 0, ECompare Compare = ECompare.Eq, int TechLevel = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddTechLevel(builder, TechLevel);
-		AddTechId(builder, TechId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICompareFishingTechLevel(builder);
-	}
-
-	public static void StartICompareFishingTechLevel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTechId(FlatBufferBuilder builder, int techId)
-	{
-		builder.AddInt(1, techId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static void AddTechLevel(FlatBufferBuilder builder, int techLevel)
-	{
-		builder.AddInt(3, techLevel, 0);
-	}
-
-	public static Offset<ICompareFishingTechLevel> EndICompareFishingTechLevel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICompareFishingTechLevel>(builder.EndTable());
-	}
-
-	public ICompareFishingTechLevelT UnPack()
-	{
-		ICompareFishingTechLevelT compareFishingTechLevelT = new ICompareFishingTechLevelT();
-		UnPackTo(compareFishingTechLevelT);
-		return compareFishingTechLevelT;
-	}
-
-	public void UnPackTo(ICompareFishingTechLevelT _o)
-	{
-		_o.Type = Type;
-		_o.TechId = TechId;
-		_o.Compare = Compare;
-		_o.TechLevel = TechLevel;
-	}
-
-	public static Offset<ICompareFishingTechLevel> Pack(FlatBufferBuilder builder, ICompareFishingTechLevelT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICompareFishingTechLevel(builder, _o.Type, _o.TechId, _o.Compare, _o.TechLevel);
 	}
 }

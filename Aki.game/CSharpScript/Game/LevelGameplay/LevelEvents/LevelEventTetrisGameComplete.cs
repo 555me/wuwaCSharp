@@ -16,7 +16,7 @@ public class LevelEventTetrisGameComplete : LevelEventBase
 		TetrisGameComplete val = (TetrisGameComplete)(object)((inParams is TetrisGameComplete) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "TetrisGameComplete配置类型不支持", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "TetrisGameComplete配置类型不支持", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

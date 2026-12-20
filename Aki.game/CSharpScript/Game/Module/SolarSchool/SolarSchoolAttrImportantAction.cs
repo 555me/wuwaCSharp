@@ -15,7 +15,7 @@ public class SolarSchoolAttrImportantAction : SolarSchoolActionBase
 		{
 			if (!int.TryParse(text.Trim(), out var result) || result == 0 || !Enum.IsDefined(typeof(ESolarSchoolSecondAttr), result))
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 属性重要性 Action 的 AttrType 非法，已跳过", new ReadOnlySpan<(string, object)>(("attrType", (object)text)));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 属性重要性 Action 的 AttrType 非法，已跳过", new ReadOnlySpan<(string, object)>(("attrType", (object)text)));
 			}
 			else
 			{

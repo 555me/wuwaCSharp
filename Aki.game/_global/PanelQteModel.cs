@@ -239,7 +239,7 @@ public class PanelQteModel : ModelBase
 		SPanelQte? dataTableRow = DataTableUtil.GetDataTableRow<SPanelQte>(CommonDt, qteId.ToString());
 		if ((UnrealScriptStructProxy)(object)dataTableRow == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)196, (ELogAuthor)17, "找不到界面QTE配置", new ReadOnlySpan<(string, object)>(("qteId", (object)qteId)));
+			Log.Instance.Error((ELogModule)199, (ELogAuthor)17, "找不到界面QTE配置", new ReadOnlySpan<(string, object)>(("qteId", (object)qteId)));
 		}
 		return dataTableRow;
 	}

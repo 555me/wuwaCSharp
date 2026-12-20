@@ -14,6 +14,8 @@ public class IMotorCatapultParam_SetValue
 
 	public string? MotionCurve;
 
+	public bool? InheritVelocityOnRedirect;
+
 	public VectorInfo? P2Rot;
 
 	public string? P2RotCurve;

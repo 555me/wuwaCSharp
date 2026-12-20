@@ -9,5 +9,6 @@ public enum ERoleSpecialState
 	ForbidWeakness,
 	MotorcycleFirstPersonDisabled,
 	OnlyAllowFightInput,
-	PetalMechanic
+	PetalMechanic,
+	HuntBulbs
 }

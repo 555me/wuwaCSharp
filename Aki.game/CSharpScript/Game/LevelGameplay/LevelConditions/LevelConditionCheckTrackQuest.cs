@@ -12,7 +12,7 @@ public class LevelConditionCheckTrackQuest : LevelConditionBase
 		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Invalid comparison between Unknown and I4
 		GeneralContext generalContext = ((eventArgs.Length != 0) ? (eventArgs[0] as GeneralContext) : null);
-		if ((int)inConditionInfo.Type != 96 || generalContext == null || generalContext.Type != EGeneralContextType.GeneralLogicTree || !(generalContext is GeneralLogicTreeContext generalLogicTreeContext) || (int)generalLogicTreeContext.BtType != 1)
+		if ((int)inConditionInfo.Type != 97 || generalContext == null || generalContext.Type != EGeneralContextType.GeneralLogicTree || !(generalContext is GeneralLogicTreeContext generalLogicTreeContext) || (int)generalLogicTreeContext.BtType != 1)
 		{
 			return false;
 		}

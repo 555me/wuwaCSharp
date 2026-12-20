@@ -32,9 +32,9 @@ public class AutoPilotLine
 
 		private void MoveNext()
 		{
-			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
@@ -65,10 +65,14 @@ public class AutoPilotLine
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				autoPilotLine.SetComponentWidthAndHeight();
-				autoPilotLine.RefreshFindPathLine();
-				autoPilotLine.RefreshCirclePathHighLightLine();
-				autoPilotLine.RefreshDebugLine();
+				AutoPilotLineComponent autoPilotLineComponent = autoPilotLine.AutoPilotLineComponent;
+				if (autoPilotLineComponent != null && !autoPilotLineComponent.WaitToDestroy && !autoPilotLineComponent.IsDestroyOrDestroying)
+				{
+					autoPilotLine.SetComponentWidthAndHeight();
+					autoPilotLine.RefreshFindPathLine();
+					autoPilotLine.RefreshCirclePathHighLightLine();
+					autoPilotLine.RefreshDebugLine();
+				}
 			}
 			catch (Exception exception)
 			{
@@ -141,12 +145,12 @@ public class AutoPilotLine
 			//IL_00e6: Expected Obj, but got Unknown
 			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AutoPilotLine autoPilotLine = _003C_003E4__this;
 			try
@@ -219,8 +223,12 @@ public class AutoPilotLine
 					_003CcomponentPromise_003E5__2.TrySetException(ex);
 					throw;
 				}
-				int hierarchyIndex = (autoPilotLine.Map.IsT1 ? autoPilotLine.Map.AsT1.MarkContainer : autoPilotLine.Map.AsT2.MarkContainer()).GetHierarchyIndex();
-				autoPilotLine.AutoPilotLineComponent.GetRootItem().SetHierarchyIndex(hierarchyIndex);
+				AutoPilotLineComponent autoPilotLineComponent = autoPilotLine.AutoPilotLineComponent;
+				if (autoPilotLineComponent != null && !autoPilotLineComponent.WaitToDestroy && !autoPilotLineComponent.IsDestroyOrDestroying)
+				{
+					int hierarchyIndex = (autoPilotLine.Map.IsT1 ? autoPilotLine.Map.AsT1.MarkContainer : autoPilotLine.Map.AsT2.MarkContainer()).GetHierarchyIndex();
+					autoPilotLine.AutoPilotLineComponent.GetRootItem().SetHierarchyIndex(hierarchyIndex);
+				}
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -920,7 +928,11 @@ public class AutoPilotLine
 
 	public void OnMiniMapTick()
 	{
-		CheckAutoPilotLineInfo();
+		AutoPilotModel instance = AutoPilotModel.Instance;
+		if (instance.GetFindPathResult() != null || instance.GetCirclePathResult() != null)
+		{
+			CheckAutoPilotLineInfo();
+		}
 	}
 
 	public void DrawDebugLine(int[] roadWayIds)

@@ -60,11 +60,6 @@ public struct ISetTime : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetTime GetRootAsISetTime(ByteBuffer _bb)
 	{
 		return GetRootAsISetTime(_bb, default);
@@ -86,74 +81,5 @@ public struct ISetTime : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetTime> CreateISetTime(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode, int Hour = 0, int Minute = 0, bool ShowUi = false)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddMinute(builder, Minute);
-		AddHour(builder, Hour);
-		AddShowUi(builder, ShowUi);
-		AddType(builder, Type);
-		return EndISetTime(builder);
-	}
-
-	public static void StartISetTime(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddHour(FlatBufferBuilder builder, int hour)
-	{
-		builder.AddInt(1, hour, 0);
-	}
-
-	public static void AddMinute(FlatBufferBuilder builder, int minute)
-	{
-		builder.AddInt(2, minute, 0);
-	}
-
-	public static void AddShowUi(FlatBufferBuilder builder, bool showUi)
-	{
-		builder.AddBool(3, showUi, false);
-	}
-
-	public static Offset<ISetTime> EndISetTime(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetTime>(builder.EndTable());
-	}
-
-	public ISetTimeT UnPack()
-	{
-		ISetTimeT setTimeT = new ISetTimeT();
-		UnPackTo(setTimeT);
-		return setTimeT;
-	}
-
-	public void UnPackTo(ISetTimeT _o)
-	{
-		_o.Type = Type;
-		_o.Hour = Hour;
-		_o.Minute = Minute;
-		_o.ShowUi = ShowUi;
-	}
-
-	public static Offset<ISetTime> Pack(FlatBufferBuilder builder, ISetTimeT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetTime(builder, _o.Type, _o.Hour, _o.Minute, _o.ShowUi);
 	}
 }

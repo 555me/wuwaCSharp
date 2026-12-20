@@ -199,7 +199,7 @@ public class PinballShopExchangePopViewProxy : AbstractGameplayShopExchangePopVi
 		val.Id = goodsData.Id;
 		val.Count = BuyCount;
 		val.Version = PayShopModel.Instance.Version;
-		Net.Instance.Call((ERequestMessageId)28780, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17574, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -231,7 +231,7 @@ public class PinballShopExchangePopViewProxy : AbstractGameplayShopExchangePopVi
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19539);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16089);
 				callBack?.Invoke(arg1: false, null);
 			}
 		}), 0);

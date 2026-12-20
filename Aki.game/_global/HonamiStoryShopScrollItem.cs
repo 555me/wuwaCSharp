@@ -139,7 +139,7 @@ public class HonamiStoryShopScrollItem<TGrid> : UiPanelBase where TGrid : Activi
 		};
 		confirmBoxDataNew.FunctionMap.Add(1, value);
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
 	}
 
 	protected override void OnStart()

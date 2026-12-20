@@ -680,4 +680,32 @@ public class FilterTypeFunctionLibrary
 		}
 		return list.ToArray();
 	}
+
+	public static FilterItemData[] GetDiceGameRarityData(int[] idList)
+	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		List<FilterItemData> list = new List<FilterItemData>();
+		foreach (int num in idList)
+		{
+			Nullable rarity = DiceGameConfig.Instance.GetRarity(num);
+			object obj;
+			if (!rarity.HasValue)
+			{
+				obj = null;
+			}
+			else
+			{
+				DiceGameRarity valueOrDefault = rarity.GetValueOrDefault();
+				obj = valueOrDefault.Name;
+			}
+			if (obj == null)
+			{
+				obj = string.Empty;
+			}
+			string localTextNew = ConfigMultiTextLang.GetLocalTextNew((string)obj, (string)null);
+			list.Add(new FilterItemData(num, localTextNew ?? string.Empty));
+		}
+		return list.ToArray();
+	}
 }

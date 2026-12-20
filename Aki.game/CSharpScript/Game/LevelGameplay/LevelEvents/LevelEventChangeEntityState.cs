@@ -41,7 +41,7 @@ public class LevelEventChangeEntityState : LevelEventBase
 			break;
 		}
 		case 2:
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)27, "不支持的切换实体状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)27, "不支持的切换实体状态", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: true);
 			return;
 		case 1:

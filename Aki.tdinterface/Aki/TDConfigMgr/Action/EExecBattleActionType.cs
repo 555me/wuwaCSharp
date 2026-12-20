@@ -11,7 +11,5 @@ public enum EExecBattleActionType
 	SetMonsterMoveTarget,
 	ExitMonsterMoveTarget,
 	SetMonsterMoveWithSpline,
-	ExitMonsterMoveWithSpline,
-	AssistCharacterMoveToPoint,
-	AssistCharacterStopMoveToPoint
+	ExitMonsterMoveWithSpline
 }

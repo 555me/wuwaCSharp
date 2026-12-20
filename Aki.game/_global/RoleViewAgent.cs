@@ -98,7 +98,7 @@ public class RoleViewAgent
 		}
 		if (roleSystemRoleList.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "取不到角色数据！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "取不到角色数据！", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		return roleSystemRoleList[0];

@@ -32,7 +32,7 @@ public class PanoramicUiDeferController : ControllerBase
 			EUiViewName eUiViewName = (EUiViewName)panoramicUiDeferWhite;
 			if (UiConfig.Instance.TryGetViewInfo(eUiViewName) == null)
 			{
-				Log.Instance.Warn((ELogModule)307, (ELogAuthor)75, "[环视] 重放白名单配置了无效界面名", new ReadOnlySpan<(string, object)>(("name", (object)panoramicUiDeferWhite)));
+				Log.Instance.Warn((ELogModule)310, (ELogAuthor)75, "[环视] 重放白名单配置了无效界面名", new ReadOnlySpan<(string, object)>(("name", (object)panoramicUiDeferWhite)));
 			}
 			else
 			{
@@ -40,7 +40,7 @@ public class PanoramicUiDeferController : ControllerBase
 			}
 		}
 		UiManager.Instance.AddOpenViewCheckFunction(EUiViewName.All, CheckCanOpen, "环视期间延迟打开界面");
-		Log.Instance.Info((ELogModule)307, (ELogAuthor)75, "[环视] 开始拦截并延迟其他UI的打开", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)310, (ELogAuthor)75, "[环视] 开始拦截并延迟其他UI的打开", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void StopDeferAndReplay()
@@ -56,7 +56,7 @@ public class PanoramicUiDeferController : ControllerBase
 			for (int i = 0; i < array2.Length; i++)
 			{
 				(EUiViewName, object) tuple = array2[i];
-				Log.Instance.Info((ELogModule)307, (ELogAuthor)75, "[环视] 重放延迟打开的UI", new ReadOnlySpan<(string, object)>(("name", (object)tuple.Item1)));
+				Log.Instance.Info((ELogModule)310, (ELogAuthor)75, "[环视] 重放延迟打开的UI", new ReadOnlySpan<(string, object)>(("name", (object)tuple.Item1)));
 				UiManager.Instance.OpenView(tuple.Item1, tuple.Item2);
 			}
 		}
@@ -68,7 +68,7 @@ public class PanoramicUiDeferController : ControllerBase
 		{
 			Registered = false;
 			UiManager.Instance.RemoveOpenViewCheckFunction(EUiViewName.All, CheckCanOpen);
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)75, "[环视] 清理延迟队列(不重放)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)75, "[环视] 清理延迟队列(不重放)", default(ReadOnlySpan<(string, object)>));
 		}
 		DeferredQueue.Clear();
 		DeferredNameSet.Clear();
@@ -103,7 +103,7 @@ public class PanoramicUiDeferController : ControllerBase
 		}
 		if (!ReplayWhiteSet.Contains(viewName))
 		{
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)75, "[环视] 拦截UI(不在重放白名单, 不重放)", new ReadOnlySpan<(string, object)>(("name", (object)viewName)));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)75, "[环视] 拦截UI(不在重放白名单, 不重放)", new ReadOnlySpan<(string, object)>(("name", (object)viewName)));
 			return false;
 		}
 		if (!DeferredNameSet.Contains(viewName))
@@ -111,7 +111,7 @@ public class PanoramicUiDeferController : ControllerBase
 			DeferredNameSet.Add(viewName);
 			DeferredQueue.Add((viewName, param));
 		}
-		Log.Instance.Info((ELogModule)307, (ELogAuthor)75, "[环视] 拦截UI并加入延迟队列", new ReadOnlySpan<(string, object)>(("name", (object)viewName)));
+		Log.Instance.Info((ELogModule)310, (ELogAuthor)75, "[环视] 拦截UI并加入延迟队列", new ReadOnlySpan<(string, object)>(("name", (object)viewName)));
 		return false;
 	}
 

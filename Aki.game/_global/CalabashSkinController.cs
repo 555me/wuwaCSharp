@@ -47,7 +47,7 @@ public class CalabashSkinController : UiControllerBase
 					CustomPromise<bool> customPromise = new CustomPromise<bool>();
 					CalabashSkinTakeOnRequest val = CalabashSkinTakeOnRequest.Create();
 					val.SkinId = skinId;
-					Net.Instance.Call((ERequestMessageId)27489, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)16591, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -60,7 +60,7 @@ public class CalabashSkinController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28468);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21152);
 							customPromise.SetResult(false);
 						}
 						else
@@ -136,7 +136,7 @@ public class CalabashSkinController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18523, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)24662, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -150,14 +150,14 @@ public class CalabashSkinController : UiControllerBase
 			val.SkinIds.CopyTo(array2, 0);
 			InventoryController.Instance.AddCalabashSkinItemData(array2);
 		}));
-		Net.Instance.Register((ENotifyMessageId)22784, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)26705, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			CalabashSkinTakeOnNotify val = (CalabashSkinTakeOnNotify)msg;
 			CalabashSkinModel.Instance.NotifyCurrentEquippedSkinId(val.SkinId);
 		}));
-		Net.Instance.Register((ENotifyMessageId)25793, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)19946, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -171,7 +171,7 @@ public class CalabashSkinController : UiControllerBase
 			CalabashSkinComponentPb calabashSkinComponent2 = val.CalabashSkinComponent;
 			reference = ("CalabashSkinId", (calabashSkinComponent2 != null) ? new int?(calabashSkinComponent2.CalabashSkinId) : ((int?)null));
 			buffer[1] = ("ServerEntityId", num);
-			instance.Info((ELogModule)294, (ELogAuthor)10, "服务器下发葫芦皮肤", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)297, (ELogAuthor)10, "服务器下发葫芦皮肤", (ReadOnlySpan<(string, object)>)buffer);
 			EntityHandle? entity = CreatureModel.Instance.GetEntity(num);
 			CreatureDataComponent creatureDataComponent = ((entity != null) ? ((Entity)entity.Entity).GetComponent<CreatureDataComponent>() : null);
 			if (creatureDataComponent != null && ((EntityComponent)creatureDataComponent).Valid)
@@ -188,15 +188,15 @@ public class CalabashSkinController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18523);
-		Net.Instance.UnRegister((ENotifyMessageId)22784);
-		Net.Instance.UnRegister((ENotifyMessageId)25793);
+		Net.Instance.UnRegister((ENotifyMessageId)24662);
+		Net.Instance.UnRegister((ENotifyMessageId)26705);
+		Net.Instance.UnRegister((ENotifyMessageId)19946);
 	}
 
 	private void RequestLoadCalabashSkinInfo()
 	{
 		LoadCalabashSkinInfoRequest val = LoadCalabashSkinInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)20817, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19709, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -207,7 +207,7 @@ public class CalabashSkinController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18646);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24727);
 				}
 				else
 				{

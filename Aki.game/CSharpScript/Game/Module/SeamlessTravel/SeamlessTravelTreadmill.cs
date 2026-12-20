@@ -164,7 +164,7 @@ public class SeamlessTravelTreadmill
 		ActorComp = Global.BaseCharacter?.CharacterActorComponent;
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)51, "[万向跑步机]初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)51, "[万向跑步机]初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
 			return;
 		}
 		IsActiveInternal = false;
@@ -388,7 +388,7 @@ public class SeamlessTravelTreadmill
 
 	protected void LockActorMove()
 	{
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
 		if (ActorComp != null && IsLockMove)
 		{
 			((EntityComponent)ActorComp).Entity.GetComponent<BaseGravityComponent>()?.SetGravityByPriority(0, (IVector)(object)LockOnGravityDirect, clearGround: true, -1f, withoutRotate: true);
@@ -482,7 +482,7 @@ public class SeamlessTravelTreadmill
 			ref(string, object) reference = ref buffer[1];
 			AStaticMeshActor? floor3 = Floor;
 			reference = ("FloorMeshLocation", (floor3 != null) ? new Nullable(((AActor)floor3).D_K2_GetActorLocation()) : ((Nullable)null));
-			instance.Info((ELogModule)83, (ELogAuthor)51, "[万向跑步机]重置Lock位置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)51, "[万向跑步机]重置Lock位置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

@@ -3,6 +3,8 @@ using CSharpScript.Game.Input;
 
 public class InputEvent : IInputBase
 {
+	public InputCommand? Command;
+
 	public CSharpScript.Game.Input.EInputAction Action { get; set; }
 
 	public EInputState State { get; set; }

@@ -11,15 +11,15 @@ public sealed class PbUpLevelSkillRequest : IMessage<PbUpLevelSkillRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 2;
+	public const int RoleIdFieldNumber = 13;
 
 	private int roleId_;
 
-	public const int SkillIdFieldNumber = 12;
+	public const int SkillIdFieldNumber = 14;
 
 	private int skillId_;
 
-	public const int UseBoxFieldNumber = 9;
+	public const int UseBoxFieldNumber = 15;
 
 	private bool useBox_;
 
@@ -180,18 +180,18 @@ public sealed class PbUpLevelSkillRequest : IMessage<PbUpLevelSkillRequest>, IMe
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(RoleId);
-		}
-		if (UseBox)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteBool(UseBox);
 		}
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(SkillId);
+		}
+		if (UseBox)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(UseBox);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PbUpLevelSkillRequest : IMessage<PbUpLevelSkillRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 104u:
 				RoleId = input.ReadInt32();
 				break;
-			case 72u:
-				UseBox = input.ReadBool();
-				break;
-			case 96u:
+			case 112u:
 				SkillId = input.ReadInt32();
+				break;
+			case 120u:
+				UseBox = input.ReadBool();
 				break;
 			}
 		}

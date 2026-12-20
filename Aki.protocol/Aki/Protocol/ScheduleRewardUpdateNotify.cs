@@ -13,13 +13,13 @@ public sealed class ScheduleRewardUpdateNotify : IMessage<ScheduleRewardUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 1;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int ScheduleRewardDatasFieldNumber = 5;
+	public const int ScheduleRewardDatasFieldNumber = 4;
 
-	private static readonly FieldCodec<CiacconaScheduleRewardPbData> _repeated_scheduleRewardDatas_codec = FieldCodec.ForMessage<CiacconaScheduleRewardPbData>(42u, CiacconaScheduleRewardPbData.Parser);
+	private static readonly FieldCodec<CiacconaScheduleRewardPbData> _repeated_scheduleRewardDatas_codec = FieldCodec.ForMessage<CiacconaScheduleRewardPbData>(34u, CiacconaScheduleRewardPbData.Parser);
 
 	private readonly RepeatedField<CiacconaScheduleRewardPbData> scheduleRewardDatas_ = new RepeatedField<CiacconaScheduleRewardPbData>();
 
@@ -142,12 +142,12 @@ public sealed class ScheduleRewardUpdateNotify : IMessage<ScheduleRewardUpdateNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		scheduleRewardDatas_.WriteTo(ref output, _repeated_scheduleRewardDatas_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
 		}
-		scheduleRewardDatas_.WriteTo(ref output, _repeated_scheduleRewardDatas_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ScheduleRewardUpdateNotify : IMessage<ScheduleRewardUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 42u:
+			case 34u:
 				scheduleRewardDatas_.AddEntriesFrom(ref input, _repeated_scheduleRewardDatas_codec);
+				break;
+			case 48u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

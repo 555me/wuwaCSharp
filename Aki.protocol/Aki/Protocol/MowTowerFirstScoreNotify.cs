@@ -11,15 +11,15 @@ public sealed class MowTowerFirstScoreNotify : IMessage<MowTowerFirstScoreNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelsIdFieldNumber = 1;
+	public const int LevelsIdFieldNumber = 6;
 
 	private int levelsId_;
 
-	public const int FirstKilMonsterScoreFieldNumber = 4;
+	public const int FirstKilMonsterScoreFieldNumber = 13;
 
 	private int firstKilMonsterScore_;
 
-	public const int FirstTimerScoreFieldNumber = 8;
+	public const int FirstTimerScoreFieldNumber = 2;
 
 	private int firstTimerScore_;
 
@@ -178,20 +178,20 @@ public sealed class MowTowerFirstScoreNotify : IMessage<MowTowerFirstScoreNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (FirstTimerScore != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(FirstTimerScore);
+		}
 		if (LevelsId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(LevelsId);
 		}
 		if (FirstKilMonsterScore != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(FirstKilMonsterScore);
-		}
-		if (FirstTimerScore != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(FirstTimerScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class MowTowerFirstScoreNotify : IMessage<MowTowerFirstScoreNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
+				FirstTimerScore = input.ReadInt32();
+				break;
+			case 48u:
 				LevelsId = input.ReadInt32();
 				break;
-			case 32u:
+			case 104u:
 				FirstKilMonsterScore = input.ReadInt32();
-				break;
-			case 64u:
-				FirstTimerScore = input.ReadInt32();
 				break;
 			}
 		}

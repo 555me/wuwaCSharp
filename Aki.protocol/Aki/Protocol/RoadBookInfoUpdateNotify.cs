@@ -12,24 +12,24 @@ public sealed class RoadBookInfoUpdateNotify : IMessage<RoadBookInfoUpdateNotify
 	public enum DataOneofCase
 	{
 		None = 0,
-		ActivityTask = 4,
-		UnLockMonsterId = 14,
-		UnLockArea = 3,
-		MotorcycleLevel = 11,
-		UnlockTask = 12
+		ActivityTask = 12,
+		UnLockMonsterId = 11,
+		UnLockArea = 2,
+		MotorcycleLevel = 5,
+		UnlockTask = 6
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityTaskFieldNumber = 4;
+	public const int ActivityTaskFieldNumber = 12;
 
-	public const int UnLockMonsterIdFieldNumber = 14;
+	public const int UnLockMonsterIdFieldNumber = 11;
 
-	public const int UnLockAreaFieldNumber = 3;
+	public const int UnLockAreaFieldNumber = 2;
 
-	public const int MotorcycleLevelFieldNumber = 11;
+	public const int MotorcycleLevelFieldNumber = 5;
 
-	public const int UnlockTaskFieldNumber = 12;
+	public const int UnlockTaskFieldNumber = 6;
 
 	private object data_;
 
@@ -335,28 +335,28 @@ public sealed class RoadBookInfoUpdateNotify : IMessage<RoadBookInfoUpdateNotify
 	{
 		if (HasUnLockArea)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(UnLockArea);
-		}
-		if (dataCase_ == DataOneofCase.ActivityTask)
-		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)ActivityTask);
 		}
 		if (dataCase_ == DataOneofCase.MotorcycleLevel)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)MotorcycleLevel);
 		}
 		if (HasUnlockTask)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(UnlockTask);
 		}
 		if (HasUnLockMonsterId)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(UnLockMonsterId);
+		}
+		if (dataCase_ == DataOneofCase.ActivityTask)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)ActivityTask);
 		}
 		if (_unknownFields != null)
 		{
@@ -452,21 +452,10 @@ public sealed class RoadBookInfoUpdateNotify : IMessage<RoadBookInfoUpdateNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 16u:
 				UnLockArea = input.ReadInt32();
 				break;
-			case 34u:
-			{
-				ConditionTask conditionTask = new ConditionTask();
-				if (dataCase_ == DataOneofCase.ActivityTask)
-				{
-					conditionTask.MergeFrom(ActivityTask);
-				}
-				input.ReadMessage((IMessage)(object)conditionTask);
-				ActivityTask = conditionTask;
-				break;
-			}
-			case 90u:
+			case 42u:
 			{
 				RoadBookMotorcycleInfo roadBookMotorcycleInfo = new RoadBookMotorcycleInfo();
 				if (dataCase_ == DataOneofCase.MotorcycleLevel)
@@ -477,12 +466,23 @@ public sealed class RoadBookInfoUpdateNotify : IMessage<RoadBookInfoUpdateNotify
 				MotorcycleLevel = roadBookMotorcycleInfo;
 				break;
 			}
-			case 96u:
+			case 48u:
 				UnlockTask = input.ReadInt32();
 				break;
-			case 112u:
+			case 88u:
 				UnLockMonsterId = input.ReadInt32();
 				break;
+			case 98u:
+			{
+				ConditionTask conditionTask = new ConditionTask();
+				if (dataCase_ == DataOneofCase.ActivityTask)
+				{
+					conditionTask.MergeFrom(ActivityTask);
+				}
+				input.ReadMessage((IMessage)(object)conditionTask);
+				ActivityTask = conditionTask;
+				break;
+			}
 			}
 		}
 	}

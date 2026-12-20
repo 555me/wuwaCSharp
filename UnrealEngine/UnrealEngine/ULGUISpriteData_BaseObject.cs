@@ -25,6 +25,11 @@ public abstract class ULGUISpriteData_BaseObject : UObject, IUnrealUObject, IUnr
 		return __IsIndividual_Internal(NativePtr);
 	}
 
+	public FLGUISpriteInfo GetSpriteInfo()
+	{
+		return new FLGUISpriteInfo(__GetSpriteInfo_Internal(NativePtr), null);
+	}
+
 	public UTexture2D? GetAtlasTexture()
 	{
 		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UTexture2D>(__GetAtlasTexture_Internal(NativePtr));
@@ -32,6 +37,9 @@ public abstract class ULGUISpriteData_BaseObject : UObject, IUnrealUObject, IUnr
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __IsIndividual_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetSpriteInfo_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetAtlasTexture_Internal(nint @this);

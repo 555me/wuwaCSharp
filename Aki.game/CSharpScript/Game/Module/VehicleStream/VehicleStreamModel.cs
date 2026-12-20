@@ -96,7 +96,7 @@ public class VehicleStreamModel : ModelBase
 	{
 		if (VehicleTeamMemberDict.TryGetValue(vehicleCreatureDataId, out VehicleTeamMember _))
 		{
-			Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStream]VehicleStreamModel.OnAddVehicleTeamMember:同一个载具重复添加", new ReadOnlySpan<(string, object)>(("vehicleCreatureDataId", (object)vehicleCreatureDataId)));
+			Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStream]VehicleStreamModel.OnAddVehicleTeamMember:同一个载具重复添加", new ReadOnlySpan<(string, object)>(("vehicleCreatureDataId", (object)vehicleCreatureDataId)));
 		}
 		else
 		{
@@ -153,7 +153,7 @@ public class VehicleStreamModel : ModelBase
 		Nullable config = ConfigVehicleTeamById.GetConfig(teamConfigId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStream]VehicleStreamModel.GetRelativePosition:找不到车队配置", new ReadOnlySpan<(string, object)>(("id", (object)teamConfigId)));
+			Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStream]VehicleStreamModel.GetRelativePosition:找不到车队配置", new ReadOnlySpan<(string, object)>(("id", (object)teamConfigId)));
 			return null;
 		}
 		Nullable val;

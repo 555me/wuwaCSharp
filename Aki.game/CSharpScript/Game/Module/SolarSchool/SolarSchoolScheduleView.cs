@@ -1101,7 +1101,7 @@ public class SolarSchoolScheduleView : UiViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("behaviorId", data.BehaviorId);
 			buffer[1] = ("slotCount", data.AvailableSlots.Length);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批行为的 AvailableTimeSlot 必须且只能配一个时段", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批行为的 AvailableTimeSlot 必须且只能配一个时段", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		slot = data.AvailableSlots[0];
@@ -1135,7 +1135,7 @@ public class SolarSchoolScheduleView : UiViewBase
 		weekdays = (int[])obj;
 		if (weekdays.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批行为未配 OccupyDayOfWeek", new ReadOnlySpan<(string, object)>(("behaviorId", (object)data.BehaviorId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批行为未配 OccupyDayOfWeek", new ReadOnlySpan<(string, object)>(("behaviorId", (object)data.BehaviorId)));
 			return false;
 		}
 		return true;
@@ -1875,7 +1875,7 @@ public class SolarSchoolScheduleView : UiViewBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("behaviorId", lastWeekBehaviorId);
 						buffer[1] = ("slotCount", availableSlots.Length);
-						instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批行为的 AvailableTimeSlot 必须且只能配一个时段", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批行为的 AvailableTimeSlot 必须且只能配一个时段", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{

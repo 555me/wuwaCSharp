@@ -74,7 +74,7 @@ public class FaceExpressionConfig : ConfigBase
 		}
 		if (!UBlueprintPathsLibrary.FileExists(configPath))
 		{
-			Log.Instance.Error((ELogModule)186, (ELogAuthor)51, "[FaceExpressionConfig] 不存在FaceExpressionConfig.json文件。", new ReadOnlySpan<(string, object)>(("Path", (object)configPath)));
+			Log.Instance.Error((ELogModule)189, (ELogAuthor)51, "[FaceExpressionConfig] 不存在FaceExpressionConfig.json文件。", new ReadOnlySpan<(string, object)>(("Path", (object)configPath)));
 			return;
 		}
 		string text = "";

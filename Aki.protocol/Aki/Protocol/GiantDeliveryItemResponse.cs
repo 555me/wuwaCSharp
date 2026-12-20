@@ -11,19 +11,19 @@ public sealed class GiantDeliveryItemResponse : IMessage<GiantDeliveryItemRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int GiantEcoInfoFieldNumber = 14;
+	public const int GiantEcoInfoFieldNumber = 5;
 
 	private GiantEcoInfoPb giantEcoInfo_;
 
-	public const int TopQualityFieldNumber = 10;
+	public const int TopQualityFieldNumber = 15;
 
 	private int topQuality_;
 
-	public const int HasRewardFieldNumber = 3;
+	public const int HasRewardFieldNumber = 11;
 
 	private bool hasReward_;
 
@@ -205,25 +205,25 @@ public sealed class GiantDeliveryItemResponse : IMessage<GiantDeliveryItemRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HasReward)
+		if (giantEcoInfo_ != null)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(HasReward);
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)GiantEcoInfo);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (HasReward)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(HasReward);
 		}
 		if (TopQuality != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(TopQuality);
-		}
-		if (giantEcoInfo_ != null)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)GiantEcoInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class GiantDeliveryItemResponse : IMessage<GiantDeliveryItemRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				HasReward = input.ReadBool();
-				break;
-			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 80u:
-				TopQuality = input.ReadInt32();
-				break;
-			case 114u:
+			case 42u:
 				if (giantEcoInfo_ == null)
 				{
 					GiantEcoInfo = new GiantEcoInfoPb();
 				}
 				input.ReadMessage((IMessage)(object)GiantEcoInfo);
+				break;
+			case 72u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 88u:
+				HasReward = input.ReadBool();
+				break;
+			case 120u:
+				TopQuality = input.ReadInt32();
 				break;
 			}
 		}

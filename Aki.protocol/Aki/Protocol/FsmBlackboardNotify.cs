@@ -13,9 +13,9 @@ public sealed class FsmBlackboardNotify : IMessage<FsmBlackboardNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmBlackBoardsFieldNumber = 5;
+	public const int FsmBlackBoardsFieldNumber = 4;
 
-	private static readonly FieldCodec<DFsmBlackBoard> _repeated_fsmBlackBoards_codec = FieldCodec.ForMessage<DFsmBlackBoard>(42u, DFsmBlackBoard.Parser);
+	private static readonly FieldCodec<DFsmBlackBoard> _repeated_fsmBlackBoards_codec = FieldCodec.ForMessage<DFsmBlackBoard>(34u, DFsmBlackBoard.Parser);
 
 	private readonly RepeatedField<DFsmBlackBoard> fsmBlackBoards_ = new RepeatedField<DFsmBlackBoard>();
 
@@ -160,7 +160,7 @@ public sealed class FsmBlackboardNotify : IMessage<FsmBlackboardNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

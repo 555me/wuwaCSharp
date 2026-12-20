@@ -11,11 +11,11 @@ public sealed class TrapDefenseEntityDataChangeNotify : IMessage<TrapDefenseEnti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int NewComponentDataFieldNumber = 14;
+	public const int NewComponentDataFieldNumber = 15;
 
 	private TrapDefenseComponentPb newComponentData_;
 
@@ -153,12 +153,12 @@ public sealed class TrapDefenseEntityDataChangeNotify : IMessage<TrapDefenseEnti
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
 		}
 		if (newComponentData_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)NewComponentData);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class TrapDefenseEntityDataChangeNotify : IMessage<TrapDefenseEnti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 8u:
 				EntityId = input.ReadInt64();
 				break;
-			case 114u:
+			case 122u:
 				if (newComponentData_ == null)
 				{
 					NewComponentData = new TrapDefenseComponentPb();

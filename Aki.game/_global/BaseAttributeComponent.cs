@@ -4,11 +4,11 @@ using Aki.Protocol;
 
 public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVariableResetter
 {
-	protected readonly float[] BaseValues = new float[143];
+	protected float[][] BaseValuesBySeg = CreateNumberSegContainer();
 
-	protected readonly float[] CurrentValues = new float[143];
+	protected float[][] CurrentValuesBySeg = CreateNumberSegContainer();
 
-	protected readonly Dictionary<int, CharacterAttributeTypes.IModifier>[] ModifierLists = new Dictionary<int, CharacterAttributeTypes.IModifier>[143];
+	protected Dictionary<int, CharacterAttributeTypes.IModifier>[][] ModifierListsBySeg = CreateModifierSegContainer();
 
 	private readonly List<CharacterAttributeTypes.IModifier> ModifierScratch = new List<CharacterAttributeTypes.IModifier>();
 
@@ -81,6 +81,79 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 		ModifierHandleGenerator = 100;
 	}
 
+	internal static float[][] CreateNumberSegContainer()
+	{
+		float[][] array = new float[CharacterAttributeTypes.SEGMENT_COUNT][];
+		for (int i = 0; i < CharacterAttributeTypes.SEGMENT_COUNT; i++)
+		{
+			array[i] = new float[CharacterAttributeTypes.segmentLengths[i]];
+		}
+		return array;
+	}
+
+	private static Dictionary<int, CharacterAttributeTypes.IModifier>[][] CreateModifierSegContainer()
+	{
+		Dictionary<int, CharacterAttributeTypes.IModifier>[][] array = new Dictionary<int, CharacterAttributeTypes.IModifier>[CharacterAttributeTypes.SEGMENT_COUNT][];
+		for (int i = 0; i < CharacterAttributeTypes.SEGMENT_COUNT; i++)
+		{
+			array[i] = new Dictionary<int, CharacterAttributeTypes.IModifier>[CharacterAttributeTypes.segmentLengths[i]];
+		}
+		return array;
+	}
+
+	protected float GetBaseRaw(EAttributeType attrId)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Expected I4, but got Unknown
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Expected I4, but got Unknown
+		return BaseValuesBySeg[CharacterAttributeTypes.segmentOfAttr[(int)attrId]][CharacterAttributeTypes.localIndexOfAttr[(int)attrId]];
+	}
+
+	protected void SetBaseRaw(EAttributeType attrId, float value)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Expected I4, but got Unknown
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Expected I4, but got Unknown
+		BaseValuesBySeg[CharacterAttributeTypes.segmentOfAttr[(int)attrId]][CharacterAttributeTypes.localIndexOfAttr[(int)attrId]] = value;
+	}
+
+	protected float GetCurrentRaw(EAttributeType attrId)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Expected I4, but got Unknown
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Expected I4, but got Unknown
+		return CurrentValuesBySeg[CharacterAttributeTypes.segmentOfAttr[(int)attrId]][CharacterAttributeTypes.localIndexOfAttr[(int)attrId]];
+	}
+
+	protected void SetCurrentRaw(EAttributeType attrId, float value)
+	{
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Expected I4, but got Unknown
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Expected I4, but got Unknown
+		CurrentValuesBySeg[CharacterAttributeTypes.segmentOfAttr[(int)attrId]][CharacterAttributeTypes.localIndexOfAttr[(int)attrId]] = value;
+	}
+
+	protected Dictionary<int, CharacterAttributeTypes.IModifier>? GetModifierMap(EAttributeType attrId, bool createIfMissing = false)
+	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Expected I4, but got Unknown
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Expected I4, but got Unknown
+		int num = CharacterAttributeTypes.segmentOfAttr[(int)attrId];
+		int num2 = CharacterAttributeTypes.localIndexOfAttr[(int)attrId];
+		Dictionary<int, CharacterAttributeTypes.IModifier> dictionary = ModifierListsBySeg[num][num2];
+		if ((dictionary == null) & createIfMissing)
+		{
+			dictionary = new Dictionary<int, CharacterAttributeTypes.IModifier>();
+			ModifierListsBySeg[num][num2] = dictionary;
+		}
+		return dictionary;
+	}
+
 	protected override bool OnInit()
 	{
 		((EntityComponent)this).OnInit();
@@ -89,19 +162,26 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 		return true;
 	}
 
+	protected virtual IReadOnlyList<EAttributeType> GetActiveAttributeIds()
+	{
+		return CharacterAttributeTypes.allAttributeIds;
+	}
+
 	protected override bool OnCreate(IEntityArgs? args = null)
 	{
-		for (int i = 0; i < 143; i++)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		BaseValuesBySeg = CreateNumberSegContainer();
+		CurrentValuesBySeg = CreateNumberSegContainer();
+		ModifierListsBySeg = CreateModifierSegContainer();
+		foreach (EAttributeType activeAttributeId in GetActiveAttributeIds())
 		{
-			BaseValues[i] = 0f;
-		}
-		for (int j = 0; j < 143; j++)
-		{
-			CurrentValues[j] = 0f;
-		}
-		for (int k = 0; k < 143; k++)
-		{
-			ModifierLists[k] = new Dictionary<int, CharacterAttributeTypes.IModifier>();
+			SetBaseRaw(activeAttributeId, 0f);
+			SetCurrentRaw(activeAttributeId, 0f);
+			GetModifierMap(activeAttributeId, createIfMissing: true);
 		}
 		return true;
 	}
@@ -162,53 +242,53 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 	public void SetBaseValue(EAttributeType attrId, float value)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000c: Expected I4, but got Unknown
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		if (IsWritableAttribute(attrId))
 		{
-			int num = (int)attrId;
-			float num2 = value;
+			float num = value;
 			float? maxValue = GetMaxValue(attrId);
 			if (maxValue.HasValue && CharacterAttributeTypes.stateAttributeIds.Contains(attrId))
 			{
-				num2 = RefreshBounds(attrId, num2, maxValue.Value);
+				num = RefreshBounds(attrId, num, maxValue.Value);
 			}
 			if (Array.IndexOf(CharacterAttributeTypes.attrsNotClampZero, attrId) < 0)
 			{
-				num2 = Math.Max(num2, 0f);
+				num = Math.Max(num, 0f);
 			}
-			num2 = (float)Math.Floor(num2);
-			BaseValues[num] = num2;
-			float oldValue = CurrentValues[num];
+			num = (float)Math.Floor(num);
+			SetBaseRaw(attrId, num);
+			float currentRaw = GetCurrentRaw(attrId);
 			UpdateCurrentValue(attrId);
-			float newValue = CurrentValues[num];
-			DispatchCurrentValueEvent(attrId, newValue, oldValue);
+			float currentRaw2 = GetCurrentRaw(attrId);
+			DispatchCurrentValueEvent(attrId, currentRaw2, currentRaw);
 		}
 	}
 
 	public void AddBaseValue(EAttributeType attrId, float value)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		SetBaseValue(attrId, BaseValues[attrId] + value);
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		SetBaseValue(attrId, GetBaseRaw(attrId) + value);
 	}
 
 	public float GetBaseValue(EAttributeType attrId)
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return BaseValues[attrId];
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		return GetBaseRaw(attrId);
 	}
 
 	public float GetCurrentValue(EAttributeType attrId)
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return CurrentValues[attrId];
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		return GetCurrentRaw(attrId);
 	}
 
 	public virtual void SeamlessTravelingRefresh()
@@ -235,40 +315,44 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Expected I4, but got Unknown
-		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
 		if (IsLocalAttribute(attrId))
 		{
 			return;
 		}
 		int num = (int)attrId;
-		if (num < 0 || num >= 143)
+		if (!CharacterAttributeTypes.IsValidAttributeId(attrId))
 		{
 			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray6<(string, object)> buffer = default;
+			_003C_003Ey__InlineArray5<(string, object)> buffer = default;
 			buffer[0] = ("CreatureDataId", CreatureDataComponent?.GetCreatureDataId());
 			buffer[1] = ("PbDataId", CreatureDataComponent?.GetPbDataId());
 			buffer[2] = ("AttributeType", num);
 			buffer[3] = ("BaseValue", baseValue);
 			buffer[4] = ("CurrentValue", currentValue);
-			buffer[5] = ("Max", 143);
 			instance.Warn((ELogModule)35, (ELogAuthor)36, "[属性同步]服务端下发越界属性Id，已跳过", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
-		if (BaseValues[num] != baseValue)
+		if (GetBaseRaw(attrId) != baseValue)
 		{
-			BaseValues[num] = baseValue;
+			SetBaseRaw(attrId, baseValue);
 			AutoRecoverFractions.Remove(attrId);
 		}
-		float oldValue = CurrentValues[num];
-		CurrentValues[num] = currentValue;
-		DispatchCurrentValueEvent(attrId, currentValue, oldValue);
+		float currentRaw = GetCurrentRaw(attrId);
+		SetCurrentRaw(attrId, currentValue);
+		DispatchCurrentValueEvent(attrId, currentValue, currentRaw);
 		if (CharacterAttributeTypes.AttributeIdsMaxToAttrId.TryGetValue(attrId, out var value))
 		{
-			SetBaseValue(value, BaseValues[value]);
+			SetBaseValue(value, GetBaseRaw(value));
 		}
 	}
 
@@ -276,16 +360,16 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Expected I4, but got Unknown
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		if (IsWritableAttribute(attrId))
 		{
-			float num = (CharacterAttributeTypes.stateAttributeIds.Contains(attrId) ? BaseValues[attrId] : RefreshNonStateBounds(attrId, EvaluateModifiers(attrId)));
+			float num = (CharacterAttributeTypes.stateAttributeIds.Contains(attrId) ? GetBaseRaw(attrId) : RefreshNonStateBounds(attrId, EvaluateModifiers(attrId)));
 			if (CharacterAttributeTypes.attrsCurrentValueClamp.TryGetValue(attrId, out var value))
 			{
 				num = Math.Min(num, value);
@@ -294,10 +378,9 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 			{
 				num = Math.Max(num, 0f);
 			}
-			int num2 = (int)attrId;
-			if (CurrentValues[num2] != num)
+			if (GetCurrentRaw(attrId) != num)
 			{
-				CurrentValues[num2] = num;
+				SetCurrentRaw(attrId, num);
 			}
 		}
 	}
@@ -305,8 +388,7 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 	public AttributeSnapshot TakeSnapshot()
 	{
 		AttributeSnapshot attributeSnapshot = new AttributeSnapshot();
-		Array.Copy(BaseValues, attributeSnapshot.BaseValues, 143);
-		Array.Copy(CurrentValues, attributeSnapshot.CurrentValues, 143);
+		attributeSnapshot.CopyFrom(BaseValuesBySeg, CurrentValuesBySeg);
 		return attributeSnapshot;
 	}
 
@@ -314,20 +396,18 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000d: Invalid comparison between Unknown and I4
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0015: Invalid comparison between Unknown and I4
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Expected I4, but got Unknown
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsWritableAttribute(attrId))
 		{
 			return -1;
 		}
-		if ((int)attrId <= 0 || (int)attrId >= 143)
+		if (!CharacterAttributeTypes.IsValidAttributeId(attrId))
 		{
 			return -1;
 		}
@@ -335,42 +415,41 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 		{
 			Log.Instance.Error((ELogModule)35, (ELogAuthor)103, "禁止给状态属性添加Modifier（状态属性CurrentValue直接取BaseValue，Modifier不会生效）", new ReadOnlySpan<(string, object)>(("attrId", (object)attrId)));
 		}
-		int num = (int)attrId;
-		int num2 = ModifierHandleGenerator++;
-		ModifierLists[num] = ModifierLists[num] ?? new Dictionary<int, CharacterAttributeTypes.IModifier>();
-		ModifierLists[num][num2] = modifier;
-		float oldValue = CurrentValues[num];
+		int num = ModifierHandleGenerator++;
+		GetModifierMap(attrId, createIfMissing: true)[num] = modifier;
+		float currentRaw = GetCurrentRaw(attrId);
 		UpdateCurrentValue(attrId);
-		float newValue = CurrentValues[num];
-		DispatchCurrentValueEvent(attrId, newValue, oldValue);
-		return num2;
+		float currentRaw2 = GetCurrentRaw(attrId);
+		DispatchCurrentValueEvent(attrId, currentRaw2, currentRaw);
+		return num;
 	}
 
 	public void RemoveModifier(EAttributeType attrId, int handle)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0002: Expected I4, but got Unknown
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		int num = (int)attrId;
-		if (ModifierLists[num] != null && ModifierLists[num].Remove(handle))
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		Dictionary<int, CharacterAttributeTypes.IModifier> modifierMap = GetModifierMap(attrId);
+		if (modifierMap != null && modifierMap.Remove(handle))
 		{
-			float oldValue = CurrentValues[num];
+			float currentRaw = GetCurrentRaw(attrId);
 			UpdateCurrentValue(attrId);
-			float newValue = CurrentValues[num];
-			DispatchCurrentValueEvent(attrId, newValue, oldValue);
+			float currentRaw2 = GetCurrentRaw(attrId);
+			DispatchCurrentValueEvent(attrId, currentRaw2, currentRaw);
 		}
 	}
 
 	public virtual void CollectModifiers(EAttributeType attrId, List<CharacterAttributeTypes.IModifier> output)
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		Dictionary<int, CharacterAttributeTypes.IModifier> dictionary = ModifierLists[attrId];
-		if (dictionary == null)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		Dictionary<int, CharacterAttributeTypes.IModifier> modifierMap = GetModifierMap(attrId);
+		if (modifierMap == null)
 		{
 			return;
 		}
-		foreach (CharacterAttributeTypes.IModifier value in dictionary.Values)
+		foreach (CharacterAttributeTypes.IModifier value in modifierMap.Values)
 		{
 			output.Add(value);
 		}
@@ -378,20 +457,19 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 
 	private float EvaluateModifiers(EAttributeType attrId)
 	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0002: Expected I4, but got Unknown
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		int num = (int)attrId;
-		float num2 = BaseValues[num];
-		if (ModifierLists[num] == null)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		float baseRaw = GetBaseRaw(attrId);
+		if (GetModifierMap(attrId) == null)
 		{
-			return num2;
+			return baseRaw;
 		}
-		float num3 = 0f;
-		float num4 = 0f;
-		float num5 = 1f;
+		float num = 0f;
+		float num2 = 0f;
+		float num3 = 1f;
 		bool flag = CheckIfNeedAdvanceMultiply(attrId);
 		ModifierScratch.Clear();
 		CollectModifiers(attrId, ModifierScratch);
@@ -401,21 +479,21 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 			{
 				continue;
 			}
-			float num6 = 0f;
+			float num4 = 0f;
 			switch (attributeModifier.Type)
 			{
 			case ECalculationPolicyType.AddValue:
-				num6 = attributeModifier.Value1;
+				num4 = attributeModifier.Value1;
 				break;
 			case ECalculationPolicyType.AddRate:
-				num4 += attributeModifier.Value1;
+				num2 += attributeModifier.Value1;
 				break;
 			case ECalculationPolicyType.AddFromAttr:
 			case ECalculationPolicyType.OverrideFromAttr:
 			case ECalculationPolicyType.AddFromAttrRate:
 			{
-				float num7 = attributeModifier.SnapshotSource.GetValueOrDefault();
-				if (num7 == 0f)
+				float num5 = attributeModifier.SnapshotSource.GetValueOrDefault();
+				if (num5 == 0f)
 				{
 					object attrSet;
 					if (attributeModifier.SourceEntity != 0L)
@@ -435,13 +513,13 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 					{
 						attrSet = this;
 					}
-					num7 = AbilityUtils.GetAttrValue((IAttributeSet?)attrSet, attributeModifier.SourceAttributeId, attributeModifier.SourceCalculationType);
+					num5 = AbilityUtils.GetAttrValue((IAttributeSet?)attrSet, attributeModifier.SourceAttributeId, attributeModifier.SourceCalculationType);
 				}
 				float valueOrDefault = attributeModifier.Min.GetValueOrDefault();
 				if (valueOrDefault != 0f)
 				{
-					num7 -= valueOrDefault;
-					if (num7 <= 0f)
+					num5 -= valueOrDefault;
+					if (num5 <= 0f)
 					{
 						break;
 					}
@@ -449,48 +527,48 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 				float valueOrDefault2 = attributeModifier.Ratio.GetValueOrDefault();
 				if (valueOrDefault2 != 0f)
 				{
-					num7 /= valueOrDefault2;
+					num5 /= valueOrDefault2;
 					if (attributeModifier.FloorAfterRatio)
 					{
-						num7 = (float)Math.Floor(num7);
+						num5 = (float)Math.Floor(num5);
 					}
 				}
 				if (attributeModifier.Type == ECalculationPolicyType.AddFromAttrRate)
 				{
-					num4 += num7 * attributeModifier.Value1 * 0.0001f;
+					num2 += num5 * attributeModifier.Value1 * 0.0001f;
 					break;
 				}
-				num6 = num7 * attributeModifier.Value1 * 0.0001f + attributeModifier.Value2;
+				num4 = num5 * attributeModifier.Value1 * 0.0001f + attributeModifier.Value2;
 				float valueOrDefault3 = attributeModifier.Max.GetValueOrDefault();
-				if (valueOrDefault3 != 0f && num6 > valueOrDefault3)
+				if (valueOrDefault3 != 0f && num4 > valueOrDefault3)
 				{
-					num6 = valueOrDefault3;
+					num4 = valueOrDefault3;
 				}
 				if (attributeModifier.Type != ECalculationPolicyType.OverrideFromAttr)
 				{
 					break;
 				}
-				return num6;
+				return num4;
 			}
 			case ECalculationPolicyType.OverrideValue:
 				return attributeModifier.Value1;
 			case ECalculationPolicyType.AdvancedMultiplyMagnitude1:
-				num5 *= attributeModifier.Value1 * 0.0001f;
+				num3 *= attributeModifier.Value1 * 0.0001f;
 				break;
 			}
-			if (num6 != 0f)
+			if (num4 != 0f)
 			{
 				if (!flag)
 				{
-					num3 += num6;
+					num += num4;
 				}
 				else
 				{
-					num5 *= num6 * 0.0001f + 1f;
+					num3 *= num4 * 0.0001f + 1f;
 				}
 			}
 		}
-		return (float)Math.Floor((num2 * (num4 * 0.0001f + 1f) + num3) * num5);
+		return (float)Math.Floor((baseRaw * (num2 * 0.0001f + 1f) + num) * num3);
 	}
 
 	public void SyncRecoverPropFromServer(EAttributeType attrId, float currentValue, float maxValue, float speed, double deltaTime)
@@ -548,7 +626,7 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsWritableAttribute(attrId))
 		{
@@ -569,7 +647,7 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 			return lockerHandle;
 		}
 		value[lockerHandle] = locker;
-		SetBaseValue(attrId, BaseValues[attrId]);
+		SetBaseValue(attrId, GetBaseRaw(attrId));
 		return lockerHandle;
 	}
 
@@ -577,14 +655,14 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		if (!BoundsLockerMap.TryGetValue(attrId, out Dictionary<int, IBoundsLocker> value))
 		{
 			return false;
 		}
 		if (value.Remove(lockerHandle))
 		{
-			SetBaseValue(attrId, BaseValues[attrId]);
+			SetBaseValue(attrId, GetBaseRaw(attrId));
 			return true;
 		}
 		return false;
@@ -596,7 +674,7 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
 		if (!BoundsLockerMap.TryGetValue(attrId, out Dictionary<int, IBoundsLocker> value))
 		{
 			return false;
@@ -624,7 +702,7 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 			value2.LowerPercent = num;
 			value2.LowerOffset = offset;
 		}
-		SetBaseValue(attrId, BaseValues[attrId]);
+		SetBaseValue(attrId, GetBaseRaw(attrId));
 		return true;
 	}
 
@@ -918,15 +996,19 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 
 	public string GetDebugString()
 	{
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		List<string> list = new List<string>();
-		for (int i = 1; i < 143; i++)
+		foreach (EAttributeType activeAttributeId in GetActiveAttributeIds())
 		{
-			EAttributeType value = (EAttributeType)i;
-			if (BaseValues[i] != 0f || CurrentValues[i] != 0f)
+			float baseRaw = GetBaseRaw(activeAttributeId);
+			float currentRaw = GetCurrentRaw(activeAttributeId);
+			if (baseRaw != 0f || currentRaw != 0f)
 			{
-				list.Add($"{value} {BaseValues[i]} {CurrentValues[i]}");
+				list.Add($"{activeAttributeId} {baseRaw} {currentRaw}");
 			}
 		}
 		return string.Join("|", list);
@@ -1003,6 +1085,30 @@ public class BaseAttributeComponent : EntityComponent, IAttributeSet, IStaticVar
 			return false;
 		}
 		BaseAttributeComponent baseAttributeComponent = (BaseAttributeComponent)(object)componentTemplate;
+		if (baseAttributeComponent.BaseValuesBySeg == null)
+		{
+			BaseValuesBySeg = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BaseValuesBySeg), "BaseValuesBySeg"))
+		{
+			return false;
+		}
+		if (baseAttributeComponent.CurrentValuesBySeg == null)
+		{
+			CurrentValuesBySeg = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)CurrentValuesBySeg), "CurrentValuesBySeg"))
+		{
+			return false;
+		}
+		if (baseAttributeComponent.ModifierListsBySeg == null)
+		{
+			ModifierListsBySeg = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ModifierListsBySeg), "ModifierListsBySeg"))
+		{
+			return false;
+		}
 		if (baseAttributeComponent.ModifierScratch != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ModifierScratch), "ModifierScratch"))
 		{
 			return false;

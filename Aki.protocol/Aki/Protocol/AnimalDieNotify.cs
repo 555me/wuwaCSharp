@@ -11,11 +11,11 @@ public sealed class AnimalDieNotify : IMessage<AnimalDieNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int PlayerIdFieldNumber = 9;
+	public const int PlayerIdFieldNumber = 4;
 
 	private int playerId_;
 
@@ -151,15 +151,15 @@ public sealed class AnimalDieNotify : IMessage<AnimalDieNotify>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(EntityId);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PlayerId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AnimalDieNotify : IMessage<AnimalDieNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				EntityId = input.ReadInt64();
-				break;
-			case 72u:
+			case 32u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 64u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

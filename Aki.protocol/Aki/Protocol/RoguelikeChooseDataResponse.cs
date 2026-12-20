@@ -13,17 +13,17 @@ public sealed class RoguelikeChooseDataResponse : IMessage<RoguelikeChooseDataRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 4;
+	public const int ErrorParamsFieldNumber = 2;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(34u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(18u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
-	public const int RoguelikeChooseDataFieldNumber = 1;
+	public const int RoguelikeChooseDataFieldNumber = 12;
 
 	private RoguelikeChooseData roguelikeChooseData_;
 
@@ -169,16 +169,16 @@ public sealed class RoguelikeChooseDataResponse : IMessage<RoguelikeChooseDataRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (roguelikeChooseData_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)RoguelikeChooseData);
-		}
 		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (roguelikeChooseData_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)RoguelikeChooseData);
 		}
 		if (_unknownFields != null)
 		{
@@ -250,18 +250,18 @@ public sealed class RoguelikeChooseDataResponse : IMessage<RoguelikeChooseDataRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 18u:
+				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
+				break;
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 98u:
 				if (roguelikeChooseData_ == null)
 				{
 					RoguelikeChooseData = new RoguelikeChooseData();
 				}
 				input.ReadMessage((IMessage)(object)RoguelikeChooseData);
-				break;
-			case 34u:
-				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
-				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

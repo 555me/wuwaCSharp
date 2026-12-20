@@ -11,7 +11,7 @@ public sealed class CookFormulaRequest : IMessage<CookFormulaRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CookFormulaIdFieldNumber = 6;
+	public const int CookFormulaIdFieldNumber = 3;
 
 	private int cookFormulaId_;
 
@@ -126,7 +126,7 @@ public sealed class CookFormulaRequest : IMessage<CookFormulaRequest>, IMessage,
 	{
 		if (CookFormulaId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(CookFormulaId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CookFormulaRequest : IMessage<CookFormulaRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

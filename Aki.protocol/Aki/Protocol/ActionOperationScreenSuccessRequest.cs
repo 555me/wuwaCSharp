@@ -11,7 +11,7 @@ public sealed class ActionOperationScreenSuccessRequest : IMessage<ActionOperati
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 10;
+	public const int PlayerIdFieldNumber = 5;
 
 	private int playerId_;
 
@@ -19,7 +19,7 @@ public sealed class ActionOperationScreenSuccessRequest : IMessage<ActionOperati
 
 	private int incId_;
 
-	public const int TypeFieldNumber = 14;
+	public const int TypeFieldNumber = 1;
 
 	private ActionScreenOperationType type_;
 
@@ -178,20 +178,20 @@ public sealed class ActionOperationScreenSuccessRequest : IMessage<ActionOperati
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Type != ActionScreenOperationType.Close)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteEnum((int)Type);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(PlayerId);
+		}
 		if (IncId != 0)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt32(IncId);
-		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(PlayerId);
-		}
-		if (Type != ActionScreenOperationType.Close)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)Type);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ActionOperationScreenSuccessRequest : IMessage<ActionOperati
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				IncId = input.ReadInt32();
+			case 8u:
+				Type = (ActionScreenOperationType)input.ReadEnum();
 				break;
-			case 80u:
+			case 40u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 112u:
-				Type = (ActionScreenOperationType)input.ReadEnum();
+			case 64u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

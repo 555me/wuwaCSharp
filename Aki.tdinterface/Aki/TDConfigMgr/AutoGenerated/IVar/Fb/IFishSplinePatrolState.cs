@@ -8,13 +8,25 @@ public class IFishSplinePatrolState : IFishState
 
 	public override EFishState Type => (EFishState)Instance.Type;
 
+	public override int? FishCount
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.FishCount;
+		}
+	}
+
 	public virtual int SplineId => Instance.SplineId;
 
 	public virtual float? NiagaraOrbitSpeed
 	{
 		get
 		{
-			if ((Instance.NullMask & 1) == 0)
+			if ((Instance.NullMask & 2) == 0)
 			{
 				return null;
 			}
@@ -28,7 +40,7 @@ public class IFishSplinePatrolState : IFishState
 	{
 		get
 		{
-			if ((Instance.NullMask & 2) == 0)
+			if ((Instance.NullMask & 4) == 0)
 			{
 				return null;
 			}
@@ -40,7 +52,7 @@ public class IFishSplinePatrolState : IFishState
 	{
 		get
 		{
-			if ((Instance.NullMask & 4) == 0)
+			if ((Instance.NullMask & 8) == 0)
 			{
 				return null;
 			}
@@ -52,7 +64,7 @@ public class IFishSplinePatrolState : IFishState
 	{
 		get
 		{
-			if ((Instance.NullMask & 8) == 0)
+			if ((Instance.NullMask & 0x10) == 0)
 			{
 				return null;
 			}

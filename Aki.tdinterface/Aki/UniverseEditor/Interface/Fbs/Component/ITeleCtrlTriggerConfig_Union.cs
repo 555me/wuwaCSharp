@@ -5,5 +5,6 @@ public enum ITeleCtrlTriggerConfig_Union : byte
 	NONE,
 	ITeleCtrlTriggerConfig,
 	IMechascoutJavelinTriggerConfig,
-	IMechascoutExplosiveBarrelTriggerConfig
+	IMechascoutExplosiveBarrelTriggerConfig,
+	ISpecialItemProjectileTriggerConfig
 }

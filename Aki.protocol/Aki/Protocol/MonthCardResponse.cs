@@ -11,11 +11,11 @@ public sealed class MonthCardResponse : IMessage<MonthCardResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DaysFieldNumber = 7;
+	public const int DaysFieldNumber = 2;
 
 	private int days_;
 
-	public const int IsDailyGotFieldNumber = 11;
+	public const int IsDailyGotFieldNumber = 1;
 
 	private bool isDailyGot_;
 
@@ -178,15 +178,15 @@ public sealed class MonthCardResponse : IMessage<MonthCardResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Days != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Days);
-		}
 		if (IsDailyGot)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsDailyGot);
+		}
+		if (Days != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(Days);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
@@ -264,11 +264,11 @@ public sealed class MonthCardResponse : IMessage<MonthCardResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				Days = input.ReadInt32();
-				break;
-			case 88u:
+			case 8u:
 				IsDailyGot = input.ReadBool();
+				break;
+			case 16u:
+				Days = input.ReadInt32();
 				break;
 			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();

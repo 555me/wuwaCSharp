@@ -13,13 +13,13 @@ public sealed class LevelPlayVarResponse : IMessage<LevelPlayVarResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int VarsFieldNumber = 14;
+	public const int VarsFieldNumber = 1;
 
-	private static readonly Codec<string, VarDefinePb> _map_vars_codec = new Codec<string, VarDefinePb>(FieldCodec.ForString(10u, ""), FieldCodec.ForMessage<VarDefinePb>(18u, VarDefinePb.Parser), 114u);
+	private static readonly Codec<string, VarDefinePb> _map_vars_codec = new Codec<string, VarDefinePb>(FieldCodec.ForString(10u, ""), FieldCodec.ForMessage<VarDefinePb>(18u, VarDefinePb.Parser), 10u);
 
 	private readonly MapField<string, VarDefinePb> vars_ = new MapField<string, VarDefinePb>();
 
@@ -142,12 +142,12 @@ public sealed class LevelPlayVarResponse : IMessage<LevelPlayVarResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		vars_.WriteTo(ref output, _map_vars_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
-		vars_.WriteTo(ref output, _map_vars_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class LevelPlayVarResponse : IMessage<LevelPlayVarResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 114u:
+			case 10u:
 				vars_.AddEntriesFrom(ref input, _map_vars_codec);
+				break;
+			case 24u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

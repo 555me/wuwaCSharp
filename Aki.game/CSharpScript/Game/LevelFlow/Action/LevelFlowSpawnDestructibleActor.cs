@@ -52,14 +52,14 @@ public class LevelFlowSpawnDestructibleActor : LevelFlowActionBase
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(EntityId);
 		if (entityById == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "Entity加载超时或已被移除", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "Entity加载超时或已被移除", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		BaseActorComponent component = ((Entity)entityById.Entity).GetComponent<BaseActorComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "Entity没有ActorComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "Entity没有ActorComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
 			FinishExecute(isSuccess: false);
 			return;
 		}
@@ -68,7 +68,7 @@ public class LevelFlowSpawnDestructibleActor : LevelFlowActionBase
 			DestructibleStruct dataTableRowFromName = DataTableUtil.GetDataTableRowFromName<DestructibleStruct>(EDataTable.DestructibleTable, destructibleId2.ToString());
 			if ((UnrealScriptStructProxy)(object)dataTableRowFromName == (UnrealScriptStructProxy)null)
 			{
-				Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "DestructibleId not found in DestructibleTable", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "DestructibleId not found in DestructibleTable", default(ReadOnlySpan<(string, object)>));
 				FinishExecute(isSuccess: false);
 				return;
 			}
@@ -76,7 +76,7 @@ public class LevelFlowSpawnDestructibleActor : LevelFlowActionBase
 			Nullable val = ((baseCharacter != null) ? new Nullable(((AActor)baseCharacter).D_GetTransform()) : ((Nullable)null));
 			if (!val.HasValue)
 			{
-				Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "BaseCharacter Transform 为空", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
+				Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "BaseCharacter Transform 为空", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
 				FinishExecute(isSuccess: false);
 				return;
 			}
@@ -129,6 +129,6 @@ public class LevelFlowSpawnDestructibleActor : LevelFlowActionBase
 		buffer[1] = ("ActionName", GetType().Name);
 		buffer[2] = ("EntityId", EntityId);
 		buffer[3] = ("DestructibleIdList", string.Join(",", DestructibleIdList));
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

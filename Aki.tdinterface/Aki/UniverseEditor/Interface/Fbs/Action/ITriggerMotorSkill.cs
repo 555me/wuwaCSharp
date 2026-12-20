@@ -34,11 +34,6 @@ public struct ITriggerMotorSkill : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITriggerMotorSkill GetRootAsITriggerMotorSkill(ByteBuffer _bb)
 	{
 		return GetRootAsITriggerMotorSkill(_bb, default);
@@ -60,60 +55,5 @@ public struct ITriggerMotorSkill : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITriggerMotorSkill> CreateITriggerMotorSkill(FlatBufferBuilder builder, EExecClientBattleActionType Type = EExecClientBattleActionType.SendTagEventToControlCharacter, int MotorSkillId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMotorSkillId(builder, MotorSkillId);
-		AddType(builder, Type);
-		return EndITriggerMotorSkill(builder);
-	}
-
-	public static void StartITriggerMotorSkill(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EExecClientBattleActionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMotorSkillId(FlatBufferBuilder builder, int motorSkillId)
-	{
-		builder.AddInt(1, motorSkillId, 0);
-	}
-
-	public static Offset<ITriggerMotorSkill> EndITriggerMotorSkill(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITriggerMotorSkill>(builder.EndTable());
-	}
-
-	public ITriggerMotorSkillT UnPack()
-	{
-		ITriggerMotorSkillT triggerMotorSkillT = new ITriggerMotorSkillT();
-		UnPackTo(triggerMotorSkillT);
-		return triggerMotorSkillT;
-	}
-
-	public void UnPackTo(ITriggerMotorSkillT _o)
-	{
-		_o.Type = Type;
-		_o.MotorSkillId = MotorSkillId;
-	}
-
-	public static Offset<ITriggerMotorSkill> Pack(FlatBufferBuilder builder, ITriggerMotorSkillT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITriggerMotorSkill(builder, _o.Type, _o.MotorSkillId);
 	}
 }

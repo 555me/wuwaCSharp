@@ -21,11 +21,6 @@ public struct ISendBattleStateType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISendBattleStateType GetRootAsISendBattleStateType(ByteBuffer _bb)
 	{
 		return GetRootAsISendBattleStateType(_bb, default);
@@ -47,53 +42,5 @@ public struct ISendBattleStateType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISendBattleStateType> CreateISendBattleStateType(FlatBufferBuilder builder, ESetBattleStateType Type = ESetBattleStateType.SetBattleTag)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISendBattleStateType(builder);
-	}
-
-	public static void StartISendBattleStateType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetBattleStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISendBattleStateType> EndISendBattleStateType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISendBattleStateType>(builder.EndTable());
-	}
-
-	public ISendBattleStateTypeT UnPack()
-	{
-		ISendBattleStateTypeT sendBattleStateTypeT = new ISendBattleStateTypeT();
-		UnPackTo(sendBattleStateTypeT);
-		return sendBattleStateTypeT;
-	}
-
-	public void UnPackTo(ISendBattleStateTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISendBattleStateType> Pack(FlatBufferBuilder builder, ISendBattleStateTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISendBattleStateType(builder, _o.Type);
 	}
 }

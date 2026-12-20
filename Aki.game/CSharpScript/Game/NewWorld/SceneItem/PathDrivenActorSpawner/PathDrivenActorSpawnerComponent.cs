@@ -81,7 +81,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 				}
 				catch
 				{
-					Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 构建轨道时异常", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ownerPbDataId)));
+					Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 构建轨道时异常", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ownerPbDataId)));
 					if (pathDrivenActorSpawnerComponent.State == EPathDrivenActorSpawnerState.PreparingTracks)
 					{
 						pathDrivenActorSpawnerComponent.DesiredRunning = false;
@@ -240,7 +240,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 			ref(string, object) reference = ref buffer[1];
 			IIntervalSplineSpawn? spawnRule2 = SpawnRule;
 			reference = ("SpawnType", (spawnRule2 != null) ? new Nullable(((IPathDrivenActorSpawnBase)spawnRule2).Type) : ((Nullable)null));
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 不支持的生成规则类型", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 不支持的生成规则类型", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		IPathDrivenActorSplineMove moveMode = SpawnRule.MoveMode;
@@ -250,7 +250,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("PbDataId", GetOwnerPbDataId());
 			buffer2[1] = ("MoveType", ((IPathDrivenActorMoveBase)SpawnRule.MoveMode).Type);
-			instance2.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 当前仅支持样条运动模式", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 当前仅支持样条运动模式", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		IsChainMode = moveMode.IsChainedSpline == true;
@@ -260,7 +260,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("PbDataId", GetOwnerPbDataId());
 			buffer3[1] = ("TrackCount", moveMode.SplineEntityIds.Count);
-			instance3.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 链式轨道暂不支持闭环循环", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 链式轨道暂不支持闭环循环", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		ActorClassPath = NormalizeActorClassPath(SpawnRule.ActorBlueprintPath);
@@ -292,7 +292,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 			EventSystem.Instance.AddWithTargetUseHoldKey<BulletHitActorData>(this, ((EntityComponent)this).Entity, EEventName.OnSceneItemEntityHitByHitActorData, OnEntityHitByHitActorData);
 			if (HasStagnationHandleConfig() && ((EntityComponent)this).Entity.GetComponent<SceneItemHitComponent>() == null)
 			{
-				Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 配置了凝滞初始处理但实体未配置HitComponent，击打解冻不会生效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)GetOwnerPbDataId())));
+				Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 配置了凝滞初始处理但实体未配置HitComponent，击打解冻不会生效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)GetOwnerPbDataId())));
 			}
 		}
 	}
@@ -611,7 +611,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 	{
 		if (string.IsNullOrEmpty(actorBlueprintPath))
 		{
-			Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] ActorBlueprintPath为空", new ReadOnlySpan<(string, object)>(("PbDataId", (object)GetOwnerPbDataId())));
+			Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] ActorBlueprintPath为空", new ReadOnlySpan<(string, object)>(("PbDataId", (object)GetOwnerPbDataId())));
 			return null;
 		}
 		string text = actorBlueprintPath;
@@ -651,7 +651,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 						ref(string, object) reference2 = ref buffer2[1];
 						IIntervalSplineSpawn? spawnRule2 = SpawnRule;
 						reference2 = ("ActorBlueprintPath", (spawnRule2 != null) ? spawnRule2.ActorBlueprintPath : null);
-						instance2.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] Actor类异步加载失败", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] Actor类异步加载失败", (ReadOnlySpan<(string, object)>)buffer2);
 						DesiredRunning = false;
 						EnterState(EPathDrivenActorSpawnerState.Idle);
 					}
@@ -666,7 +666,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 							ref(string, object) reference3 = ref buffer3[1];
 							IIntervalSplineSpawn? spawnRule3 = SpawnRule;
 							reference3 = ("ActorBlueprintPath", (spawnRule3 != null) ? spawnRule3.ActorBlueprintPath : null);
-							instance3.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 异步加载结果不是Actor类", (ReadOnlySpan<(string, object)>)buffer3);
+							instance3.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 异步加载结果不是Actor类", (ReadOnlySpan<(string, object)>)buffer3);
 							DesiredRunning = false;
 							EnterState(EPathDrivenActorSpawnerState.Idle);
 						}
@@ -702,7 +702,7 @@ public class PathDrivenActorSpawnerComponent : EntityComponent, IDynamicDetectab
 			ref(string, object) reference = ref buffer[1];
 			IIntervalSplineSpawn? spawnRule = SpawnRule;
 			reference = ("ActorBlueprintPath", (spawnRule != null) ? spawnRule.ActorBlueprintPath : null);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] Actor类异步加载请求失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] Actor类异步加载请求失败", (ReadOnlySpan<(string, object)>)buffer);
 			DesiredRunning = false;
 			EnterState(EPathDrivenActorSpawnerState.Idle);
 		}

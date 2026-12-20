@@ -11,11 +11,11 @@ public sealed class PhantomSettingUpdateRequest : IMessage<PhantomSettingUpdateR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SettingFieldNumber = 8;
+	public const int SettingFieldNumber = 10;
 
 	private OnePhantomSetting setting_;
 
-	public const int SettingTypeFieldNumber = 1;
+	public const int SettingTypeFieldNumber = 12;
 
 	private PhantomSettingType settingType_;
 
@@ -151,15 +151,15 @@ public sealed class PhantomSettingUpdateRequest : IMessage<PhantomSettingUpdateR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SettingType != PhantomSettingType.AutoLock)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)SettingType);
-		}
 		if (setting_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Setting);
+		}
+		if (SettingType != PhantomSettingType.AutoLock)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)SettingType);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PhantomSettingUpdateRequest : IMessage<PhantomSettingUpdateR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SettingType = (PhantomSettingType)input.ReadEnum();
-				break;
-			case 66u:
+			case 82u:
 				if (setting_ == null)
 				{
 					Setting = new OnePhantomSetting();
 				}
 				input.ReadMessage((IMessage)(object)Setting);
+				break;
+			case 96u:
+				SettingType = (PhantomSettingType)input.ReadEnum();
 				break;
 			}
 		}

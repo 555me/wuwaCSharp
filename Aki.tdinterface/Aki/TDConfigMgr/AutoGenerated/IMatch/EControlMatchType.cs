@@ -52,5 +52,7 @@ public enum EControlMatchType
 	[EnumStringMember("关卡.Common.被控物.彩窗")]
 	StainedGlass,
 	[EnumStringMember("关卡.Common.被控物.收音机")]
-	Radio
+	Radio,
+	[EnumStringMember("关卡.Common.被控物.小艾星")]
+	Mascot
 }

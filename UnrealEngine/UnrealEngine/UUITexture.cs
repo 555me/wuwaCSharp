@@ -1,3 +1,4 @@
+#define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -6,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UITexture")]
-[UnrealStructLayout(2528, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2528)]
+[UnrealStructLayout(2544, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2544)]
 public class UUITexture : UUITextureBase, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UITexture";
@@ -16,6 +17,10 @@ public class UUITexture : UUITextureBase, IUnrealUObject, IUnrealObject
 	private static nint _ClassDefaultObjectPtr;
 
 	internal static int __PropertyOffset_type;
+
+	internal static int __PropertyOffset_spriteData;
+
+	private FLGUISpriteInfo? _spriteData;
 
 	internal static int __PropertyOffset_uvRect;
 
@@ -64,6 +69,19 @@ public class UUITexture : UUITextureBase, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(UITextureType*)(NativePtr + __PropertyOffset_type) = value;
+		}
+	}
+
+	public FLGUISpriteInfo spriteData
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _spriteData ?? (_spriteData = new FLGUISpriteInfo(NativePtr + __PropertyOffset_spriteData, this));
+		}
+		set
+		{
+			UnrealReflectionUtils.CopyNativeStruct(FLGUISpriteInfo.StaticStruct(), NativePtr + __PropertyOffset_spriteData, value.NativePtr);
 		}
 	}
 
@@ -322,6 +340,11 @@ public class UUITexture : UUITextureBase, IUnrealUObject, IUnrealObject
 		__SetTextureType_Internal(NativePtr, newType);
 	}
 
+	public void SetSpriteData(FLGUISpriteInfo? newSpriteData)
+	{
+		__SetSpriteData_Internal(NativePtr, (newSpriteData ?? new FLGUISpriteInfo()).NativePtr);
+	}
+
 	public void SetFillOrigin(byte newValue)
 	{
 		__SetFillOrigin_Internal(NativePtr, newValue);
@@ -357,6 +380,11 @@ public class UUITexture : UUITextureBase, IUnrealUObject, IUnrealObject
 		return __GetTextureType_Internal(NativePtr);
 	}
 
+	public FLGUISpriteInfo GetSpriteData()
+	{
+		return new FLGUISpriteInfo(__GetSpriteData_Internal(NativePtr), null);
+	}
+
 	public byte GetFillOrigin()
 	{
 		return __GetFillOrigin_Internal(NativePtr);
@@ -384,6 +412,9 @@ public class UUITexture : UUITextureBase, IUnrealUObject, IUnrealObject
 	private static extern void __SetTextureType_Internal(nint @this, UITextureType newType);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetSpriteData_Internal(nint @this, nint newSpriteData);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetFillOrigin_Internal(nint @this, byte newValue);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -403,6 +434,9 @@ public class UUITexture : UUITextureBase, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern UITextureType __GetTextureType_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetSpriteData_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern byte __GetFillOrigin_Internal(nint @this);

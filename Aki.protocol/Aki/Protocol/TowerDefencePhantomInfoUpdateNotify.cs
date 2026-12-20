@@ -13,9 +13,9 @@ public sealed class TowerDefencePhantomInfoUpdateNotify : IMessage<TowerDefenceP
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomsFieldNumber = 8;
+	public const int PhantomsFieldNumber = 15;
 
-	private static readonly FieldCodec<TowerDefencePhantomInfo> _repeated_phantoms_codec = FieldCodec.ForMessage<TowerDefencePhantomInfo>(66u, TowerDefencePhantomInfo.Parser);
+	private static readonly FieldCodec<TowerDefencePhantomInfo> _repeated_phantoms_codec = FieldCodec.ForMessage<TowerDefencePhantomInfo>(122u, TowerDefencePhantomInfo.Parser);
 
 	private readonly RepeatedField<TowerDefencePhantomInfo> phantoms_ = new RepeatedField<TowerDefencePhantomInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TowerDefencePhantomInfoUpdateNotify : IMessage<TowerDefenceP
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

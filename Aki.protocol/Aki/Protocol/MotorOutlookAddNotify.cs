@@ -13,27 +13,27 @@ public sealed class MotorOutlookAddNotify : IMessage<MotorOutlookAddNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorSkinFieldNumber = 11;
+	public const int MotorSkinFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_motorSkin_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_motorSkin_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> motorSkin_ = new RepeatedField<int>();
 
-	public const int MotorStickerFieldNumber = 7;
+	public const int MotorStickerFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_motorSticker_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_motorSticker_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> motorSticker_ = new RepeatedField<int>();
 
-	public const int MotorDecorationFieldNumber = 5;
+	public const int MotorDecorationFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_motorDecoration_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_motorDecoration_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> motorDecoration_ = new RepeatedField<int>();
 
-	public const int MotorFrameFieldNumber = 8;
+	public const int MotorFrameFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_motorFrame_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_motorFrame_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> motorFrame_ = new RepeatedField<int>();
 
@@ -163,10 +163,10 @@ public sealed class MotorOutlookAddNotify : IMessage<MotorOutlookAddNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		motorDecoration_.WriteTo(ref output, _repeated_motorDecoration_codec);
-		motorSticker_.WriteTo(ref output, _repeated_motorSticker_codec);
-		motorFrame_.WriteTo(ref output, _repeated_motorFrame_codec);
 		motorSkin_.WriteTo(ref output, _repeated_motorSkin_codec);
+		motorFrame_.WriteTo(ref output, _repeated_motorFrame_codec);
+		motorSticker_.WriteTo(ref output, _repeated_motorSticker_codec);
+		motorDecoration_.WriteTo(ref output, _repeated_motorDecoration_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -222,21 +222,21 @@ public sealed class MotorOutlookAddNotify : IMessage<MotorOutlookAddNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				motorDecoration_.AddEntriesFrom(ref input, _repeated_motorDecoration_codec);
+			case 8u:
+			case 10u:
+				motorSkin_.AddEntriesFrom(ref input, _repeated_motorSkin_codec);
 				break;
-			case 56u:
-			case 58u:
-				motorSticker_.AddEntriesFrom(ref input, _repeated_motorSticker_codec);
-				break;
-			case 64u:
-			case 66u:
+			case 16u:
+			case 18u:
 				motorFrame_.AddEntriesFrom(ref input, _repeated_motorFrame_codec);
 				break;
-			case 88u:
-			case 90u:
-				motorSkin_.AddEntriesFrom(ref input, _repeated_motorSkin_codec);
+			case 80u:
+			case 82u:
+				motorSticker_.AddEntriesFrom(ref input, _repeated_motorSticker_codec);
+				break;
+			case 112u:
+			case 114u:
+				motorDecoration_.AddEntriesFrom(ref input, _repeated_motorDecoration_codec);
 				break;
 			}
 		}

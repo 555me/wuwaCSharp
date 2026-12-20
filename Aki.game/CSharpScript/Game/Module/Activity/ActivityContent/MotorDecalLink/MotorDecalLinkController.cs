@@ -62,7 +62,7 @@ public class MotorDecalLinkController : ActivityControllerBase
 				{
 					MotorDecalTaskRequest val2 = MotorDecalTaskRequest.Create();
 					val2.MotorIp = ipId;
-					val = Net.Instance.CallAsync((ERequestMessageId)17341, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)19557, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -79,7 +79,7 @@ public class MotorDecalLinkController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)22439);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)20483);
 					}
 					else
 					{
@@ -175,7 +175,7 @@ public class MotorDecalLinkController : ActivityControllerBase
 				{
 					MotorDecalMotorIpRequest val2 = MotorDecalMotorIpRequest.Create();
 					val2.ActivityId = activityId;
-					val = Net.Instance.CallAsync((ERequestMessageId)27551, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)28316, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -192,7 +192,7 @@ public class MotorDecalLinkController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)27523);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)18767);
 					}
 					else
 					{
@@ -248,12 +248,12 @@ public class MotorDecalLinkController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20711, (Action<IMessage, CallbackStatus>)OnMotorDecalUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15176, (Action<IMessage, CallbackStatus>)OnMotorDecalUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20711);
+		Net.Instance.UnRegister((ENotifyMessageId)15176);
 	}
 
 	private void OnMotorDecalUpdateNotify(IMessage? msg, CallbackStatus? status)

@@ -11,7 +11,7 @@ public sealed class MotorInfoResponse : IMessage<MotorInfoResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
@@ -158,7 +158,7 @@ public sealed class MotorInfoResponse : IMessage<MotorInfoResponse>, IMessage, I
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -236,7 +236,7 @@ public sealed class MotorInfoResponse : IMessage<MotorInfoResponse>, IMessage, I
 				}
 				input.ReadMessage((IMessage)(object)Motor);
 				break;
-			case 24u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

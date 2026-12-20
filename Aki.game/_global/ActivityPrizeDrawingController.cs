@@ -52,7 +52,7 @@ public class ActivityPrizeDrawingController : ActivityControllerBase
 				{
 					WuWuKujiGachaRequest val = new WuWuKujiGachaRequest();
 					val.ActivityId = activityPrizeDrawingController.ActivityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24138, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28734, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -74,7 +74,7 @@ public class ActivityPrizeDrawingController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17008);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25337);
 					result = null;
 				}
 				else

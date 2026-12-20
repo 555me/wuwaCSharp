@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Condition;
@@ -62,11 +60,6 @@ public struct IEntityGroupCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityGroupCondition GetRootAsIEntityGroupCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityGroupCondition(_bb, default);
@@ -98,136 +91,5 @@ public struct IEntityGroupCondition : IFlatbufferObject
 			return null;
 		}
 		return default(IEntityEventCondition).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IEntityGroupCondition> CreateIEntityGroupCondition(FlatBufferBuilder builder, int Count = 0, ECompare Compare = ECompare.Eq, VectorOffset ConditionsOffset = default(VectorOffset), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddConditions(builder, ConditionsOffset);
-		AddCount(builder, Count);
-		AddNullMask(builder, NullMask);
-		AddCompare(builder, Compare);
-		return EndIEntityGroupCondition(builder);
-	}
-
-	public static void StartIEntityGroupCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddCount(FlatBufferBuilder builder, int count)
-	{
-		builder.AddInt(0, count, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddConditions(FlatBufferBuilder builder, VectorOffset conditionsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, conditionsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateConditionsVector(FlatBufferBuilder builder, Offset<IEntityEventCondition>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateConditionsVectorBlock(FlatBufferBuilder builder, Offset<IEntityEventCondition>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<IEntityEventCondition>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateConditionsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<IEntityEventCondition>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<IEntityEventCondition>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateConditionsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<IEntityEventCondition>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartConditionsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IEntityGroupCondition> EndIEntityGroupCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityGroupCondition>(builder.EndTable());
-	}
-
-	public IEntityGroupConditionT UnPack()
-	{
-		IEntityGroupConditionT entityGroupConditionT = new IEntityGroupConditionT();
-		UnPackTo(entityGroupConditionT);
-		return entityGroupConditionT;
-	}
-
-	public void UnPackTo(IEntityGroupConditionT _o)
-	{
-		_o.Count = Count;
-		_o.Compare = Compare;
-		_o.Conditions = new List<IEntityEventConditionT>();
-		for (int i = 0; i < ConditionsLength; i++)
-		{
-			_o.Conditions.Add(Conditions(i).HasValue ? Conditions(i).Value.UnPack() : null);
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IEntityGroupCondition> Pack(FlatBufferBuilder builder, IEntityGroupConditionT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset conditionsOffset = default;
-		if (_o.Conditions != null)
-		{
-			Offset<IEntityEventCondition>[] array = new Offset<IEntityEventCondition>[_o.Conditions.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = IEntityEventCondition.Pack(builder, _o.Conditions[i]);
-			}
-			conditionsOffset = CreateConditionsVector(builder, array);
-		}
-		return CreateIEntityGroupCondition(builder, _o.Count, _o.Compare, conditionsOffset, _o.NullMask);
 	}
 }

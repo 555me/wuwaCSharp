@@ -455,7 +455,7 @@ public class DangoBrawlBackpackTalkController
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("talkId", randomItem);
 			buffer[1] = ("priority", priority);
-			instance.Error((ELogModule)345, (ELogAuthor)107, "[ShopTalk] ConfigDangoTrashTalk 不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)348, (ELogAuthor)107, "[ShopTalk] ConfigDangoTrashTalk 不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		DangoTrashTalk value = config.Value;

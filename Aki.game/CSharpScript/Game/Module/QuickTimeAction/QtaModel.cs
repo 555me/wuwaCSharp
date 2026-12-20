@@ -701,7 +701,7 @@ public class QtaModel : ModelBase
 			if (!string.IsNullOrEmpty(text) && text != "None")
 			{
 				screenEffectPath = text;
-				ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)15), (Action)LoadEffect, "js_undefined");
+				ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)18), (Action)LoadEffect, "js_undefined");
 			}
 			text = ((FSoftObjectPtr)sQtaPrompt.PromptContent.CameraShake).ToAssetPathName();
 			if (!string.IsNullOrEmpty(text) && text != "None")

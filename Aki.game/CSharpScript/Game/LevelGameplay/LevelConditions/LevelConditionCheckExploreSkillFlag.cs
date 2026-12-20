@@ -11,13 +11,13 @@ public class LevelConditionCheckExploreSkillFlag : LevelConditionBase
 	{
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)96, "LevelConditionCheckExploreSkillFlag配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)96, "LevelConditionCheckExploreSkillFlag配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		int num = int.Parse(inConditionInfo.GetLimitParams("SkillId"));
 		if (num == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)96, $"配置错误！条件{inConditionInfo.Id}的SkillId应该是数字", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)96, $"配置错误！条件{inConditionInfo.Id}的SkillId应该是数字", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		bool flag = int.Parse(inConditionInfo.GetLimitParams("Value")) != 0;

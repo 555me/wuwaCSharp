@@ -25,7 +25,7 @@ public abstract class GridAppearAnimationBase
 	{
 		if (gridPreserver == null)
 		{
-			Log.Instance.Error((ELogModule)87, (ELogAuthor)25, "设置错误，gridPreserver为空!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)89, (ELogAuthor)25, "设置错误，gridPreserver为空!", default(ReadOnlySpan<(string, object)>));
 		}
 		GridPreserver = gridPreserver;
 	}

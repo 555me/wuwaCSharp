@@ -29,7 +29,7 @@ public class HonamiStoryPlayerBackpackData
 	{
 		if (bagInfo.EquipRack == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "Proto_EquipRack is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "Proto_EquipRack is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Config = HonamiStoryConfig.Instance.GetHonamiStoryBackPack(bagInfo.EquipRack.BagConfigId);
@@ -83,7 +83,7 @@ public class HonamiStoryPlayerBackpackData
 	{
 		if (position < 0 || position >= RoleEquipDataList.Count)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "RefreshRoleInfoByPosition 无效position", new ReadOnlySpan<(string, object)>(("position", (object)position)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "RefreshRoleInfoByPosition 无效position", new ReadOnlySpan<(string, object)>(("position", (object)position)));
 			return;
 		}
 		RoleEquipDataList[position].SetRoleInfo(roleId);
@@ -95,7 +95,7 @@ public class HonamiStoryPlayerBackpackData
 		HonamiStoryRoleEquipData roleEquipDataByPosition = GetRoleEquipDataByPosition(position);
 		if (roleEquipDataByPosition == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "RefreshWeaponInfoByPosition 无效position", new ReadOnlySpan<(string, object)>(("position", (object)position)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "RefreshWeaponInfoByPosition 无效position", new ReadOnlySpan<(string, object)>(("position", (object)position)));
 			return;
 		}
 		roleEquipDataByPosition.SetWeaponInfo(weaponId);
@@ -114,7 +114,7 @@ public class HonamiStoryPlayerBackpackData
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("itemId", honamiStoryEquipItemData?.GetItemId() ?? 0);
 				buffer[1] = ("itemType", honamiStoryEquipItemData?.GetItemType() ?? EHonamiStoryItemType.Normal);
-				instance.Error((ELogModule)284, (ELogAuthor)59, "Invalid EquipItemType", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)287, (ELogAuthor)59, "Invalid EquipItemType", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -224,7 +224,7 @@ public class HonamiStoryPlayerBackpackData
 		int num = (int)Math.Floor((double)position / 100.0) - 1;
 		if (num < 0 || num >= RoleEquipDataList.Count)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryPlayerBackpackData Invalid position", new ReadOnlySpan<(string, object)>(("position", (object)position)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryPlayerBackpackData Invalid position", new ReadOnlySpan<(string, object)>(("position", (object)position)));
 			return null;
 		}
 		return RoleEquipDataList[num];

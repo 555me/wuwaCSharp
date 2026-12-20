@@ -12,7 +12,7 @@ namespace CSharpScript.Game.Ui;
 
 public class PopupCaptionItem : UiPanelBase
 {
-	private class EComponents
+	private static class EComponents
 	{
 		public const int TitleIcon = 0;
 
@@ -33,7 +33,7 @@ public class PopupCaptionItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateCaptionStateItem_003Ed__37 : IAsyncStateMachine
+	private struct _003CCreateCaptionStateItem_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -70,7 +70,7 @@ public class PopupCaptionItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateCaptionStateItem_003Ed__37>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateCaptionStateItem_003Ed__38>(ref val2, ref this);
 						return;
 					}
 				}
@@ -114,7 +114,7 @@ public class PopupCaptionItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateToggleTab_003Ed__32 : IAsyncStateMachine
+	private struct _003CCreateToggleTab_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -151,7 +151,7 @@ public class PopupCaptionItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateToggleTab_003Ed__32>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateToggleTab_003Ed__33>(ref val2, ref this);
 						return;
 					}
 				}
@@ -195,7 +195,7 @@ public class PopupCaptionItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetCurrencyItemList_003Ed__28 : IAsyncStateMachine
+	private struct _003CSetCurrencyItemList_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -238,7 +238,7 @@ public class PopupCaptionItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetCurrencyItemList_003Ed__28>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetCurrencyItemList_003Ed__29>(ref val, ref this);
 						return;
 					}
 					goto IL_0078;
@@ -247,6 +247,85 @@ public class PopupCaptionItem : UiPanelBase
 				IL_0078:
 				val.GetResult();
 				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CSetTitleIconAsync_003Ed__25 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public PopupCaptionItem _003C_003E4__this;
+
+		public string iconPath;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PopupCaptionItem popupCaptionItem = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					UniTask val = popupCaptionItem.SetSpriteAsync(iconPath, popupCaptionItem.GetSprite(0), setSize: false);
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetTitleIconAsync_003Ed__25>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
 			}
 			catch (Exception exception)
 			{
@@ -536,33 +615,60 @@ public class PopupCaptionItem : UiPanelBase
 		SetSpriteByPath(iconPath, GetSprite(0), setSize: false);
 	}
 
+	[AsyncStateMachine(typeof(_003CSetTitleIconAsync_003Ed__25))]
+	public UniTask SetTitleIconAsync(string iconPath)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CSetTitleIconAsync_003Ed__25 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.iconPath = iconPath;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CSetTitleIconAsync_003Ed__25>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
 	public void SetTitleTextActive(bool value)
 	{
-		((UUIItem)GetText(1)).SetUIActive(value);
+		UUIText? text = GetText(1);
+		if (text != null)
+		{
+			((UUIItem)text).SetUIActive(value);
+		}
 	}
 
 	public void SetTitleIconVisible(bool bVisible)
 	{
-		((UUIItem)GetSprite(0)).SetUIActive(bVisible);
+		UUISprite? sprite = GetSprite(0);
+		if (sprite != null)
+		{
+			((UUIItem)sprite).SetUIActive(bVisible);
+		}
 	}
 
 	public void SetCurrencyItemVisible(bool bVisible)
 	{
-		GetItem(4).SetUIActive(bVisible);
+		UUIItem? item = GetItem(4);
+		if (item != null)
+		{
+			item.SetUIActive(bVisible);
+		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSetCurrencyItemList_003Ed__28))]
+	[AsyncStateMachine(typeof(_003CSetCurrencyItemList_003Ed__29))]
 	public UniTask SetCurrencyItemList(int[] itemIdList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetCurrencyItemList_003Ed__28 obj = default;
+		_003CSetCurrencyItemList_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.itemIdList = itemIdList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetCurrencyItemList_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetCurrencyItemList_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -593,18 +699,18 @@ public class PopupCaptionItem : UiPanelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateToggleTab_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CCreateToggleTab_003Ed__33))]
 	public UniTask CreateToggleTab(Action<EToggleState> callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateToggleTab_003Ed__32 obj = default;
+		_003CCreateToggleTab_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateToggleTab_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateToggleTab_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -633,18 +739,18 @@ public class PopupCaptionItem : UiPanelBase
 		return GetItem(4);
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateCaptionStateItem_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CCreateCaptionStateItem_003Ed__38))]
 	public UniTask CreateCaptionStateItem(Action callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateCaptionStateItem_003Ed__37 obj = default;
+		_003CCreateCaptionStateItem_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateCaptionStateItem_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateCaptionStateItem_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

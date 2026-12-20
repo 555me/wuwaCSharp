@@ -11,15 +11,15 @@ public sealed class AgreeJoinResultRequest : IMessage<AgreeJoinResultRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 14;
+	public const int PlayerIdFieldNumber = 9;
 
 	private int playerId_;
 
-	public const int ResultFieldNumber = 13;
+	public const int ResultFieldNumber = 8;
 
 	private bool result_;
 
-	public const int WayFieldNumber = 6;
+	public const int WayFieldNumber = 15;
 
 	private AgreeJoinWay way_;
 
@@ -178,20 +178,20 @@ public sealed class AgreeJoinResultRequest : IMessage<AgreeJoinResultRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Way != AgreeJoinWay.ClientActive)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)Way);
-		}
 		if (Result)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(Result);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(PlayerId);
+		}
+		if (Way != AgreeJoinWay.ClientActive)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)Way);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class AgreeJoinResultRequest : IMessage<AgreeJoinResultRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				Way = (AgreeJoinWay)input.ReadEnum();
-				break;
-			case 104u:
+			case 64u:
 				Result = input.ReadBool();
 				break;
-			case 112u:
+			case 72u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 120u:
+				Way = (AgreeJoinWay)input.ReadEnum();
 				break;
 			}
 		}

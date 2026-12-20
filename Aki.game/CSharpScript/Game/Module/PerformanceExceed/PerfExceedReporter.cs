@@ -11,29 +11,229 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.PerformanceExceed;
 
-public class PerfExceedReporter
+public class PerfExceedReporter : IStaticVariableResetter
 {
+	public const int INSTANCE_INDEX = 299;
+
+	public const string APP_ID = "773a58b321b8462e8431e0b3010bb3d3";
+
+	public const string SERVER_URL = "https://aki-cn-sdklog.kurogames.com";
+
+	private bool OwnsInstance;
+
+	[StaticVariableRuleIgnore]
+	private static readonly string[] IgnoredMapPrefixes;
+
+	[StaticVariableRuleIgnore]
+	private static readonly string[] IgnoredMapPaths;
+
+	private static string? CachedMapPath;
+
+	private static bool CachedMapIgnored;
+
+	static PerfExceedReporter()
+	{
+		IgnoredMapPrefixes = new string[3] { "/Game/Aki/Map/WPMapTest/", "/Game/Aki/Map/FightTest/", "/Game/Aki/Map/NotInFinalPackage/" };
+		IgnoredMapPaths = new string[3] { "/Game/Aki/Map/Startup/NetTest", "/Game/Aki/Map/LevelWB/FightPlayTest", "/Game/Aki/Map/NPCTestMap" };
+		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+
+	public static void CreateStaticDefaultValue()
+	{
+		CachedMapPath = null;
+		CachedMapIgnored = false;
+	}
+
+	public static void ResetStaticDefaultValue()
+	{
+		CachedMapPath = null;
+		CachedMapIgnored = false;
+	}
+
+	public static bool IsIgnoredMap(string? mapPath)
+	{
+		if (string.Equals(mapPath, CachedMapPath, StringComparison.Ordinal))
+		{
+			return CachedMapIgnored;
+		}
+		CachedMapPath = mapPath;
+		CachedMapIgnored = MatchesIgnoredMap(mapPath);
+		return CachedMapIgnored;
+	}
+
+	private static bool MatchesIgnoredMap(string? mapPath)
+	{
+		if (string.IsNullOrWhiteSpace(mapPath))
+		{
+			return false;
+		}
+		string text = mapPath.Trim().Replace('\\', '/');
+		int num = text.IndexOf('\'');
+		string text2;
+		int num2;
+		if (num >= 0)
+		{
+			text2 = text;
+			num2 = num + 1;
+			text = text2.Substring(num2, text2.Length - num2).TrimEnd('\'');
+		}
+		int num3 = text.LastIndexOf('/');
+		text2 = text;
+		num2 = num3 + 1;
+		string text3 = text2.Substring(num2, text2.Length - num2).Split('.')[0];
+		if (text3.StartsWith("UEDPIE_", StringComparison.OrdinalIgnoreCase))
+		{
+			int num4 = text3.IndexOf('_', "UEDPIE_".Length);
+			if (num4 >= 0)
+			{
+				string text4 = text3;
+				int length = "UEDPIE_".Length;
+				if (int.TryParse(text4.Substring(length, num4 - length), out num2))
+				{
+					text2 = text3;
+					num2 = num4 + 1;
+					text3 = text2.Substring(num2, text2.Length - num2);
+				}
+			}
+		}
+		text = text.Substring(0, num3 + 1) + text3;
+		string[] ignoredMapPrefixes = IgnoredMapPrefixes;
+		foreach (string value in ignoredMapPrefixes)
+		{
+			if (text.StartsWith(value, StringComparison.OrdinalIgnoreCase))
+			{
+				return true;
+			}
+		}
+		ignoredMapPrefixes = IgnoredMapPaths;
+		foreach (string value2 in ignoredMapPrefixes)
+		{
+			if (text.Equals(value2, StringComparison.OrdinalIgnoreCase))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public bool Report(PerfExceedSubMetric subMetric, PerfExceedPayload payload, double durationMs)
 	{
-		if (!UKuroAnalytics.HasInstanceInitialized(0))
+		if (!PerfExceedDefaults.IsEnabled || IsIgnoredMap(GameModeModel.Instance.MapPath) || !EnsureInstance())
 		{
-			Log.Instance.Info((ELogModule)137, (ELogAuthor)37, "性能超标上报跳过：KuroData实例未初始化", new ReadOnlySpan<(string, object)>(("eventName", (object)payload.EventName)));
 			return false;
 		}
 		string text = Json.Stringify((object)AssembleData(subMetric, payload, durationMs), (JsonSerializerOptions)null);
 		if (string.IsNullOrEmpty(text))
 		{
-			Log.Instance.Error((ELogModule)137, (ELogAuthor)37, "性能超标上报序列化失败", new ReadOnlySpan<(string, object)>(("eventName", (object)payload.EventName)));
+			Log.Instance.Error((ELogModule)140, (ELogAuthor)37, "性能超标上报序列化失败", new ReadOnlySpan<(string, object)>(("eventName", (object)payload.EventName)));
 			return false;
 		}
-		bool flag = FKuroAnalyticsForCSharp.Track(payload.EventName, text, 0);
+		bool flag = FKuroAnalyticsForCSharp.Track(payload.EventName, text, 299);
 		Log instance = Log.Instance;
-		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		_003C_003Ey__InlineArray5<(string, object)> buffer = default;
 		buffer[0] = ("eventName", payload.EventName);
 		buffer[1] = ("result", flag);
-		buffer[2] = ("json", (text.Length > 2000) ? (text.Substring(0, 2000) + "...") : text);
-		instance.Info((ELogModule)137, (ELogAuthor)37, "性能超标上报", (ReadOnlySpan<(string, object)>)buffer);
+		buffer[2] = ("instanceIndex", 299);
+		buffer[3] = ("appId", "773a58b321b8462e8431e0b3010bb3d3");
+		buffer[4] = ("json", (text.Length > 2000) ? (text.Substring(0, 2000) + "...") : text);
+		instance.Info((ELogModule)140, (ELogAuthor)37, "性能超标上报提交SDK", (ReadOnlySpan<(string, object)>)buffer);
 		return flag;
+	}
+
+	private bool EnsureInstance()
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Expected Obj, but got Unknown
+		if (!UKuroAnalytics.HasInstanceInitialized(299))
+		{
+			FKACreateInstanceParam val = new FKACreateInstanceParam
+			{
+				Index = 299,
+				ServerUrl = "https://aki-cn-sdklog.kurogames.com",
+				AppId = "773a58b321b8462e8431e0b3010bb3d3",
+				DistinctId = UKuroAnalytics.GetMachineID(),
+				LogDisplayName = "PerfExceed",
+				Mode = (KAMode)0,
+				SaveMode = (EKASaveMode)0,
+				MaxNumInBatch = 20,
+				FlushTimeInterval = 30f,
+				bUseUtf8 = true,
+				bLogInitEnable = true,
+				bRuntimeInstance = true,
+				ExitWaitTime = 1f,
+				MaxPendingLog = 1000,
+				SendHttpTimeout = 10000f,
+				bExitFlush = true,
+				CalibrateIntervalTime = 10f,
+				bCalibratedStopTimer = true,
+				bEnableCompressPlusOneLen = false
+			};
+			if (!UKuroAnalytics.CreateSimpleInstance(ref val))
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("instanceIndex", 299);
+				buffer[1] = ("appId", "773a58b321b8462e8431e0b3010bb3d3");
+				instance.Error((ELogModule)140, (ELogAuthor)37, "性能超标KuroData实例创建失败", (ReadOnlySpan<(string, object)>)buffer);
+				return false;
+			}
+			OwnsInstance = true;
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+			buffer2[0] = ("instanceIndex", 299);
+			buffer2[1] = ("appId", "773a58b321b8462e8431e0b3010bb3d3");
+			buffer2[2] = ("serverUrl", "https://aki-cn-sdklog.kurogames.com");
+			instance2.Info((ELogModule)140, (ELogAuthor)37, "性能超标KuroData实例已创建", (ReadOnlySpan<(string, object)>)buffer2);
+		}
+		if (!MatchesDestination())
+		{
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer3 = default;
+			buffer3[0] = ("instanceIndex", 299);
+			buffer3[1] = ("expectedAppId", "773a58b321b8462e8431e0b3010bb3d3");
+			buffer3[2] = ("actualAppId", UKuroAnalytics.GetAppId(299));
+			buffer3[3] = ("actualServerUrl", UKuroAnalytics.GetServerUrl(299));
+			instance3.Error((ELogModule)140, (ELogAuthor)37, "性能超标上报跳过：KuroData实例目标冲突", (ReadOnlySpan<(string, object)>)buffer3);
+			return false;
+		}
+		return true;
+	}
+
+	private static bool MatchesDestination()
+	{
+		if (UKuroAnalytics.GetAppId(299) == "773a58b321b8462e8431e0b3010bb3d3")
+		{
+			return UKuroAnalytics.GetServerUrl(299) == "https://aki-cn-sdklog.kurogames.com";
+		}
+		return false;
+	}
+
+	public void Clear()
+	{
+		if (OwnsInstance && UKuroAnalytics.HasInstanceInitialized(299) && MatchesDestination())
+		{
+			UKuroAnalytics.DestroyInstance(299, true);
+		}
+		OwnsInstance = false;
 	}
 
 	public static PerfExceedDataBase AssembleData(PerfExceedSubMetric subMetric, PerfExceedPayload payload, double durationMs)
@@ -200,7 +400,7 @@ public class PerfExceedReporter
 			data.s_top10_json = value.ToString() ?? "";
 			break;
 		default:
-			Log.Instance.Warn((ELogModule)137, (ELogAuthor)37, "性能超标上报未知字段忽略", new ReadOnlySpan<(string, object)>(("field", (object)key)));
+			Log.Instance.Warn((ELogModule)140, (ELogAuthor)37, "性能超标上报未知字段忽略", new ReadOnlySpan<(string, object)>(("field", (object)key)));
 			break;
 		}
 	}

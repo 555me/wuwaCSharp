@@ -60,11 +60,6 @@ public struct ICheckSyncLevelPlayCompleteNumber : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckSyncLevelPlayCompleteNumber GetRootAsICheckSyncLevelPlayCompleteNumber(ByteBuffer _bb)
 	{
 		return GetRootAsICheckSyncLevelPlayCompleteNumber(_bb, default);
@@ -86,74 +81,5 @@ public struct ICheckSyncLevelPlayCompleteNumber : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckSyncLevelPlayCompleteNumber> CreateICheckSyncLevelPlayCompleteNumber(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int SyncId = 0, ECompare Compare = ECompare.Eq, int Number = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddNumber(builder, Number);
-		AddSyncId(builder, SyncId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckSyncLevelPlayCompleteNumber(builder);
-	}
-
-	public static void StartICheckSyncLevelPlayCompleteNumber(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSyncId(FlatBufferBuilder builder, int syncId)
-	{
-		builder.AddInt(1, syncId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static void AddNumber(FlatBufferBuilder builder, int number)
-	{
-		builder.AddInt(3, number, 0);
-	}
-
-	public static Offset<ICheckSyncLevelPlayCompleteNumber> EndICheckSyncLevelPlayCompleteNumber(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckSyncLevelPlayCompleteNumber>(builder.EndTable());
-	}
-
-	public ICheckSyncLevelPlayCompleteNumberT UnPack()
-	{
-		ICheckSyncLevelPlayCompleteNumberT checkSyncLevelPlayCompleteNumberT = new ICheckSyncLevelPlayCompleteNumberT();
-		UnPackTo(checkSyncLevelPlayCompleteNumberT);
-		return checkSyncLevelPlayCompleteNumberT;
-	}
-
-	public void UnPackTo(ICheckSyncLevelPlayCompleteNumberT _o)
-	{
-		_o.Type = Type;
-		_o.SyncId = SyncId;
-		_o.Compare = Compare;
-		_o.Number = Number;
-	}
-
-	public static Offset<ICheckSyncLevelPlayCompleteNumber> Pack(FlatBufferBuilder builder, ICheckSyncLevelPlayCompleteNumberT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckSyncLevelPlayCompleteNumber(builder, _o.Type, _o.SyncId, _o.Compare, _o.Number);
 	}
 }

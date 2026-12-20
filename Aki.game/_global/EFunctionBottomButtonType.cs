@@ -5,5 +5,6 @@ public enum EFunctionBottomButtonType
 	Photograph,
 	Setting,
 	Time,
-	PreDownload
+	PreDownload,
+	GameIntroduction
 }

@@ -159,7 +159,7 @@ public class AchievementModel : ModelBase
 
 	public void PhraseBaseData(AchievementInfoResponse response)
 	{
-		Log.Instance.Info((ELogModule)188, (ELogAuthor)28, "Achievement PhraseBaseData response", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)191, (ELogAuthor)28, "Achievement PhraseBaseData response", default(ReadOnlySpan<(string, object)>));
 		CanGetRewardAchievements = new List<AchievementData>();
 		HasGetRewardAchievements = new List<AchievementData>();
 		AchievementMap.Clear();
@@ -243,7 +243,7 @@ public class AchievementModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("id", achievementData.GetId());
 			buffer[1] = ("currentState", finishState2);
-			instance.Info((ELogModule)188, (ELogAuthor)28, "OnAchievementGroupProgressNotify", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)191, (ELogAuthor)28, "OnAchievementGroupProgressNotify", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.RefreshAchievementRedPoint);
 		}
 		ClearCacheIds(achievementData);
@@ -273,7 +273,7 @@ public class AchievementModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("id", achievementGroupData.GetId());
 			buffer[1] = ("currentState", finishState2);
-			instance.Info((ELogModule)188, (ELogAuthor)28, "OnAchievementGroupProgressNotify", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)191, (ELogAuthor)28, "OnAchievementGroupProgressNotify", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		EventSystem.Instance.Emit(EEventName.OnAchievementGroupDataNotify, achievementGroupData.GetId());
 	}
@@ -349,7 +349,7 @@ public class AchievementModel : ModelBase
 			}
 			catch (Exception ex)
 			{
-				Log.Instance.ErrorWithStack((ELogModule)188, (ELogAuthor)59, "成就初始化异常", ex, new ReadOnlySpan<(string, object)>(("id", (object)id)));
+				Log.Instance.ErrorWithStack((ELogModule)191, (ELogAuthor)59, "成就初始化异常", ex, new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			}
 		}
 		return AchievementMap[id];

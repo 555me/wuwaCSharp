@@ -6,6 +6,10 @@ public class IPostAkEventMusicSubtitle : IPostAkEventType
 {
 	private Aki.UniverseEditor.Interface.Fbs.Action.IPostAkEventMusicSubtitle Instance;
 
+	private IMusicSubtitleFadeInOutEffect? _SubtitleFadeEffectCache;
+
+	private bool _SubtitleFadeEffectInited;
+
 	public override EPostAkEvent Type => (EPostAkEvent)Instance.Type;
 
 	public virtual string MusicSubtitleGroupTag => Instance.MusicSubtitleGroupTag;
@@ -33,6 +37,20 @@ public class IPostAkEventMusicSubtitle : IPostAkEventType
 				return null;
 			}
 			return Instance.IsEndAkEvent;
+		}
+	}
+
+	public virtual IMusicSubtitleFadeInOutEffect? SubtitleFadeEffect
+	{
+		get
+		{
+			if (_SubtitleFadeEffectInited)
+			{
+				return _SubtitleFadeEffectCache;
+			}
+			_SubtitleFadeEffectInited = true;
+			_SubtitleFadeEffectCache = IMusicSubtitleFadeInOutEffect.Create(Instance.SubtitleFadeEffect);
+			return _SubtitleFadeEffectCache;
 		}
 	}
 

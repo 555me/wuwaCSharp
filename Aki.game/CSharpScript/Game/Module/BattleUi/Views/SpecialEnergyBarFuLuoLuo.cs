@@ -517,6 +517,7 @@ public class SpecialEnergyBarFuLuoLuo : SpecialEnergyBarBase
 			BurstKeyItem?.Destroy();
 			BurstKeyItem = null;
 		}
+		RemovePerformTimer();
 		base.OnBeforeDestroy();
 	}
 

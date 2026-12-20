@@ -26,12 +26,12 @@ public class ActivityCorniceMeetingController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18364, (Action<IMessage, CallbackStatus>)OnChallengeEndNotify);
+		Net.Instance.Register((ENotifyMessageId)25024, (Action<IMessage, CallbackStatus>)OnChallengeEndNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18364);
+		Net.Instance.UnRegister((ENotifyMessageId)25024);
 	}
 
 	private void OnChallengeEndNotify(IMessage? msg, CallbackStatus? _)
@@ -99,7 +99,7 @@ public class ActivityCorniceMeetingController : ActivityControllerBase
 			val2.ScoreIndexes.AddRange((IEnumerable<int>)value);
 			val.CorniceMeetingRewardScoreLists[key] = val2;
 		}
-		Net.Instance.Call((ERequestMessageId)20556, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22668, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -108,7 +108,7 @@ public class ActivityCorniceMeetingController : ActivityControllerBase
 			MulCorniceMeetingRewardResponse val3 = (MulCorniceMeetingRewardResponse)msg;
 			if (val3 != null && (int)val3.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20556);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22668);
 			}
 			else
 			{
@@ -131,7 +131,7 @@ public class ActivityCorniceMeetingController : ActivityControllerBase
 	{
 		CorniceChallengeTransRequest val = CorniceChallengeTransRequest.Create();
 		val.LevelPlayId = levelPlayId;
-		Net.Instance.Call((ERequestMessageId)23951, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27194, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -142,7 +142,7 @@ public class ActivityCorniceMeetingController : ActivityControllerBase
 			CorniceChallengeTransResponse val2 = (CorniceChallengeTransResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0 && (int)val2.ErrorCode != 300196)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23951);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27194);
 			}
 		}), 0);
 	}

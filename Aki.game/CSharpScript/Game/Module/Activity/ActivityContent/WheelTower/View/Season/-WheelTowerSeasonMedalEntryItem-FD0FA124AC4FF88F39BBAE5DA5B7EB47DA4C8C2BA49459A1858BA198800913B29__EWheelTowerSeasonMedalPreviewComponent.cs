@@ -5,5 +5,7 @@ internal enum _003CWheelTowerSeasonMedalEntryItem_003EFD0FA124AC4FF88F39BBAE5DA5
 	MedalBgTex,
 	MedalIconTex,
 	HighlightTex,
-	DarkTex
+	DarkPnl,
+	DarkBgTex,
+	DarkBgATex
 }

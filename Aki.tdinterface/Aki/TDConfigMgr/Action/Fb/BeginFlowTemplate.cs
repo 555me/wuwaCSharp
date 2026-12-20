@@ -15,6 +15,10 @@ public class BeginFlowTemplate : ActionParams
 
 	private bool _MontageIdsInited;
 
+	private IFaceShadowRangeLock? _FaceShadowRangeLockCache;
+
+	private bool _FaceShadowRangeLockInited;
+
 	public virtual bool? _Folded
 	{
 		get
@@ -78,6 +82,20 @@ public class BeginFlowTemplate : ActionParams
 				return null;
 			}
 			return Instance.UseFreeCamera;
+		}
+	}
+
+	public virtual IFaceShadowRangeLock? FaceShadowRangeLock
+	{
+		get
+		{
+			if (_FaceShadowRangeLockInited)
+			{
+				return _FaceShadowRangeLockCache;
+			}
+			_FaceShadowRangeLockInited = true;
+			_FaceShadowRangeLockCache = IFaceShadowRangeLock.Create(Instance.FaceShadowRangeLock);
+			return _FaceShadowRangeLockCache;
 		}
 	}
 

@@ -495,9 +495,9 @@ public class ToggleActionItem : UiPanelBase
 
 	public void SetToggleTexture(string path, bool isTracking = false)
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		UUITexture iconTexture = GetTexture(2);
 		if (iconTexture == null)
 		{
@@ -519,7 +519,10 @@ public class ToggleActionItem : UiPanelBase
 				}
 			};
 		}
-		SetTextureByPath(path, iconTexture, null, callback);
+		if (!string.IsNullOrEmpty(path))
+		{
+			SetTextureByPath(path, iconTexture, null, callback);
+		}
 	}
 
 	public void SetToggleTextGray(bool flag)

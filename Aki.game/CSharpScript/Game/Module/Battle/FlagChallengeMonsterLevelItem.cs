@@ -65,7 +65,7 @@ public class FlagChallengeMonsterLevelItem : StateExtraItemBase
 					{
 						if (obj == null)
 						{
-							Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "怪物士气等级差图标加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+							Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "怪物士气等级差图标加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 						}
 						else
 						{

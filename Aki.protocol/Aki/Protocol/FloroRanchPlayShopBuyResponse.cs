@@ -12,38 +12,38 @@ public sealed class FloroRanchPlayShopBuyResponse : IMessage<FloroRanchPlayShopB
 	public enum DataOneofCase
 	{
 		None = 0,
-		Card = 3,
-		CardGroup = 5,
-		Toy = 10
+		Card = 13,
+		CardGroup = 6,
+		Toy = 1
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int TypeFieldNumber = 2;
+	public const int TypeFieldNumber = 12;
 
 	private FloroRanchPlayShopBuyType type_;
 
-	public const int CurCoinFieldNumber = 6;
+	public const int CurCoinFieldNumber = 8;
 
 	private long curCoin_;
 
-	public const int CurDiamondFieldNumber = 9;
+	public const int CurDiamondFieldNumber = 2;
 
 	private long curDiamond_;
 
-	public const int ShopFieldNumber = 4;
+	public const int ShopFieldNumber = 14;
 
 	private FloroRanchShop shop_;
 
-	public const int CardFieldNumber = 3;
+	public const int CardFieldNumber = 13;
 
-	public const int CardGroupFieldNumber = 5;
+	public const int CardGroupFieldNumber = 6;
 
-	public const int ToyFieldNumber = 10;
+	public const int ToyFieldNumber = 1;
 
 	private object data_;
 
@@ -360,45 +360,45 @@ public sealed class FloroRanchPlayShopBuyResponse : IMessage<FloroRanchPlayShopB
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Type != FloroRanchPlayShopBuyType.BuyCard)
+		if (dataCase_ == DataOneofCase.Toy)
+		{
+			output.WriteRawTag((byte)10);
+			output.WriteMessage((IMessage)(object)Toy);
+		}
+		if (CurDiamond != 0L)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)Type);
+			output.WriteInt64(CurDiamond);
 		}
-		if (dataCase_ == DataOneofCase.Card)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)Card);
-		}
-		if (shop_ != null)
-		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)Shop);
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (dataCase_ == DataOneofCase.CardGroup)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)CardGroup);
 		}
 		if (CurCoin != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(CurCoin);
 		}
-		if (CurDiamond != 0L)
+		if (Type != FloroRanchPlayShopBuyType.BuyCard)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(CurDiamond);
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)Type);
 		}
-		if (dataCase_ == DataOneofCase.Toy)
+		if (dataCase_ == DataOneofCase.Card)
 		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)Toy);
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)Card);
 		}
-		if (ErrorCode != ErrorCode.Success)
+		if (shop_ != null)
 		{
-			output.WriteRawTag((byte)104);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)Shop);
 		}
 		if (_unknownFields != null)
 		{
@@ -528,45 +528,7 @@ public sealed class FloroRanchPlayShopBuyResponse : IMessage<FloroRanchPlayShopB
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Type = (FloroRanchPlayShopBuyType)input.ReadEnum();
-				break;
-			case 26u:
-			{
-				FloroRanchPlayShopBuyCard floroRanchPlayShopBuyCard = new FloroRanchPlayShopBuyCard();
-				if (dataCase_ == DataOneofCase.Card)
-				{
-					floroRanchPlayShopBuyCard.MergeFrom(Card);
-				}
-				input.ReadMessage((IMessage)(object)floroRanchPlayShopBuyCard);
-				Card = floroRanchPlayShopBuyCard;
-				break;
-			}
-			case 34u:
-				if (shop_ == null)
-				{
-					Shop = new FloroRanchShop();
-				}
-				input.ReadMessage((IMessage)(object)Shop);
-				break;
-			case 42u:
-			{
-				FloroRanchPlayShopBuyCardGroup floroRanchPlayShopBuyCardGroup = new FloroRanchPlayShopBuyCardGroup();
-				if (dataCase_ == DataOneofCase.CardGroup)
-				{
-					floroRanchPlayShopBuyCardGroup.MergeFrom(CardGroup);
-				}
-				input.ReadMessage((IMessage)(object)floroRanchPlayShopBuyCardGroup);
-				CardGroup = floroRanchPlayShopBuyCardGroup;
-				break;
-			}
-			case 48u:
-				CurCoin = input.ReadInt64();
-				break;
-			case 72u:
-				CurDiamond = input.ReadInt64();
-				break;
-			case 82u:
+			case 10u:
 			{
 				FloroRanchPlayShopBuyToy floroRanchPlayShopBuyToy = new FloroRanchPlayShopBuyToy();
 				if (dataCase_ == DataOneofCase.Toy)
@@ -577,8 +539,46 @@ public sealed class FloroRanchPlayShopBuyResponse : IMessage<FloroRanchPlayShopB
 				Toy = floroRanchPlayShopBuyToy;
 				break;
 			}
-			case 104u:
+			case 16u:
+				CurDiamond = input.ReadInt64();
+				break;
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 50u:
+			{
+				FloroRanchPlayShopBuyCardGroup floroRanchPlayShopBuyCardGroup = new FloroRanchPlayShopBuyCardGroup();
+				if (dataCase_ == DataOneofCase.CardGroup)
+				{
+					floroRanchPlayShopBuyCardGroup.MergeFrom(CardGroup);
+				}
+				input.ReadMessage((IMessage)(object)floroRanchPlayShopBuyCardGroup);
+				CardGroup = floroRanchPlayShopBuyCardGroup;
+				break;
+			}
+			case 64u:
+				CurCoin = input.ReadInt64();
+				break;
+			case 96u:
+				Type = (FloroRanchPlayShopBuyType)input.ReadEnum();
+				break;
+			case 106u:
+			{
+				FloroRanchPlayShopBuyCard floroRanchPlayShopBuyCard = new FloroRanchPlayShopBuyCard();
+				if (dataCase_ == DataOneofCase.Card)
+				{
+					floroRanchPlayShopBuyCard.MergeFrom(Card);
+				}
+				input.ReadMessage((IMessage)(object)floroRanchPlayShopBuyCard);
+				Card = floroRanchPlayShopBuyCard;
+				break;
+			}
+			case 114u:
+				if (shop_ == null)
+				{
+					Shop = new FloroRanchShop();
+				}
+				input.ReadMessage((IMessage)(object)Shop);
 				break;
 			}
 		}

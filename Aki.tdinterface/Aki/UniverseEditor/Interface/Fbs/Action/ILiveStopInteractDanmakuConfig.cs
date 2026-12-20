@@ -34,11 +34,6 @@ public struct ILiveStopInteractDanmakuConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveStopInteractDanmakuConfig GetRootAsILiveStopInteractDanmakuConfig(ByteBuffer _bb)
 	{
 		return GetRootAsILiveStopInteractDanmakuConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct ILiveStopInteractDanmakuConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveStopInteractDanmakuConfig> CreateILiveStopInteractDanmakuConfig(FlatBufferBuilder builder, ELiveDanmakuOperationType Type = ELiveDanmakuOperationType.Load, ELiveDanmakuClearType ClearType = ELiveDanmakuClearType.FinishCurrent)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddClearType(builder, ClearType);
-		AddType(builder, Type);
-		return EndILiveStopInteractDanmakuConfig(builder);
-	}
-
-	public static void StartILiveStopInteractDanmakuConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiveDanmakuOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddClearType(FlatBufferBuilder builder, ELiveDanmakuClearType clearType)
-	{
-		builder.AddByte(1, (byte)clearType, (byte)0);
-	}
-
-	public static Offset<ILiveStopInteractDanmakuConfig> EndILiveStopInteractDanmakuConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveStopInteractDanmakuConfig>(builder.EndTable());
-	}
-
-	public ILiveStopInteractDanmakuConfigT UnPack()
-	{
-		ILiveStopInteractDanmakuConfigT liveStopInteractDanmakuConfigT = new ILiveStopInteractDanmakuConfigT();
-		UnPackTo(liveStopInteractDanmakuConfigT);
-		return liveStopInteractDanmakuConfigT;
-	}
-
-	public void UnPackTo(ILiveStopInteractDanmakuConfigT _o)
-	{
-		_o.Type = Type;
-		_o.ClearType = ClearType;
-	}
-
-	public static Offset<ILiveStopInteractDanmakuConfig> Pack(FlatBufferBuilder builder, ILiveStopInteractDanmakuConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveStopInteractDanmakuConfig(builder, _o.Type, _o.ClearType);
 	}
 }

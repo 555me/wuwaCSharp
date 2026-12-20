@@ -9,7 +9,6 @@ using CSharpScript.Game.Module.Season;
 using CSharpScript.Game.Module.Teleport;
 using CSharpScript.Game.Utils;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class CharacterFootEffectComponent : EntityComponent
 {
@@ -793,7 +792,7 @@ public class CharacterFootEffectComponent : EntityComponent
 			buffer[0] = ("location", ActorComp?.ActorLocationProxy);
 			buffer[1] = ("start", StartLocation);
 			buffer[2] = ("end", EndLocation);
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "Detect Footprint Failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "Detect Footprint Failed", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		TraceElementCommon.Instance.GetHitLocation(element.HitResult, 0, (IVector)(object)TmpHitLocation);
@@ -810,7 +809,7 @@ public class CharacterFootEffectComponent : EntityComponent
 			buffer2[0] = ("location", ActorComp?.ActorLocationProxy);
 			buffer2[1] = ("start", StartLocation);
 			buffer2[2] = ("end", EndLocation);
-			instance2.Warn((ELogModule)84, (ELogAuthor)6, "Detect TriggerEffect Failed", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)86, (ELogAuthor)6, "Detect TriggerEffect Failed", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		WorldController.Instance.EnvironmentInfoUpdate(TmpHitLocation.ToUeVector(false), ActorComp.IsRoleAndCtrlByMe);
 	}
@@ -829,7 +828,7 @@ public class CharacterFootEffectComponent : EntityComponent
 			buffer[0] = ("location", ActorComp?.ActorLocationProxy);
 			buffer[1] = ("start", StartLocation);
 			buffer[2] = ("end", EndLocation);
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "Detect Footprint Failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "Detect Footprint Failed", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		TraceElementCommon.Instance.GetHitLocation(element.HitResult, 0, (IVector)(object)TmpHitLocation);
@@ -846,7 +845,7 @@ public class CharacterFootEffectComponent : EntityComponent
 			buffer2[0] = ("location", ActorComp?.ActorLocationProxy);
 			buffer2[1] = ("start", StartLocation);
 			buffer2[2] = ("end", EndLocation);
-			instance2.Warn((ELogModule)84, (ELogAuthor)6, "Detect TriggerEffect Failed", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)86, (ELogAuthor)6, "Detect TriggerEffect Failed", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		if (ActorComp == null)
 		{
@@ -872,7 +871,7 @@ public class CharacterFootEffectComponent : EntityComponent
 			buffer[0] = ("location", ActorComp?.ActorLocationProxy);
 			buffer[1] = ("start", StartLocation);
 			buffer[2] = ("end", EndLocation);
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "Detect Footprint Failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "Detect Footprint Failed", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -920,7 +919,7 @@ public class CharacterFootEffectComponent : EntityComponent
 	private void PostFootstepAudio()
 	{
 		EFootstepTexture footstepTexture = GetFootstepTexture();
-		((EntityComponent)this).Entity.GetComponent<RoleAudioComponent>()?.PostFootstepAudio(footstepTexture);
+		((EntityComponent)this).Entity.GetComponent<CharacterAudioComponent>()?.PostFootstepAudio(footstepTexture);
 	}
 
 	private void UpdateEnvironmentInfoAtFootLocation()
@@ -947,7 +946,7 @@ public class CharacterFootEffectComponent : EntityComponent
 		UKuroEnviInteractionComponent val = (UKuroEnviInteractionComponent)(object)((obj is UKuroEnviInteractionComponent) ? obj : null);
 		if (val != null && ActorComp.Owner != null)
 		{
-			UKuroInteractionEffectSystem kuroInteractionEffectSystem = UKuroInteractionEffectSystem.GetKuroInteractionEffectSystem(UObjectExtensions.GetWorld((UObject)(object)ActorComp.Owner));
+			UKuroInteractionEffectSystem kuroInteractionEffectSystem = UKuroInteractionEffectSystem.GetKuroInteractionEffectSystem(UObjectGlobals.GetWorld((UObject)(object)ActorComp.Owner));
 			if (kuroInteractionEffectSystem != null)
 			{
 				TWeakObjectPtr<UKuroEnviInteractionComponent> val2 = new TWeakObjectPtr<UKuroEnviInteractionComponent>(val);

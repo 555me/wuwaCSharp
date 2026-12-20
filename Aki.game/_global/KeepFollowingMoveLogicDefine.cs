@@ -57,4 +57,6 @@ public static class KeepFollowingMoveLogicDefine
 	public const float HEIGHT_LIMIT = 800f;
 
 	public const int END_DISTANCE = 80;
+
+	public const int FIND_FLOOR_OFFSET = 3;
 }

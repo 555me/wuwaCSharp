@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Render.RuntimeBP.Effect.Enum;
@@ -108,6 +109,18 @@ public class AnimNotifyEffect : UKuroEffectMakerAN, IStaticVariableResetter, IUn
 	private static int __PropertyOffset_IgnoreWhenInvisible;
 
 	private static int __PropertyOffset_DisableOnVehicle;
+
+	private static int __PropertyOffset_LockInitialBoneTarget;
+
+	private static int __PropertyOffset_InitialTargetBone;
+
+	private static int __PropertyOffset_InitialBoneTransform;
+
+	private static int __PropertyOffset_InitialTargetOffset;
+
+	private static int __PropertyOffset_InitialTargetUseCharacterForward;
+
+	private static int __PropertyOffset_InitialTargetParameter;
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe bool NeedAnyTag
@@ -330,6 +343,96 @@ public class AnimNotifyEffect : UKuroEffectMakerAN, IStaticVariableResetter, IUn
 		}
 	}
 
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool LockInitialBoneTarget
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_LockInitialBoneTarget);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_LockInitialBoneTarget) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe FName InitialTargetBone
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FName>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialTargetBone));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialTargetBone), value);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe FTransform InitialBoneTransform
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FTransform>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialBoneTransform));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialBoneTransform), value);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe FVector InitialTargetOffset
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FVector>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialTargetOffset));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialTargetOffset), value);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool InitialTargetUseCharacterForward
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialTargetUseCharacterForward);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialTargetUseCharacterForward) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe FName InitialTargetParameter
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FName>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialTargetParameter));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_InitialTargetParameter), value);
+		}
+	}
+
 	static AnimNotifyEffect()
 	{
 		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
@@ -410,7 +513,49 @@ public class AnimNotifyEffect : UKuroEffectMakerAN, IStaticVariableResetter, IUn
 		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0119: Invalid comparison between Unknown and I4
 		//IL_0349: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0454: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0658: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0458: Unknown result type (might be due to invalid IL or missing references)
+		//IL_045d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_046d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0472: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0483: Unknown result type (might be due to invalid IL or missing references)
+		//IL_049b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_062c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0631: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0564: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0569: Unknown result type (might be due to invalid IL or missing references)
+		//IL_056e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_057b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0587: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0592: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0597: Unknown result type (might be due to invalid IL or missing references)
+		//IL_059b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0603: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0617: Unknown result type (might be due to invalid IL or missing references)
+		//IL_061f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0624: Unknown result type (might be due to invalid IL or missing references)
 		LastSkeletalMesh = meshComp;
 		if (IgnoreWhenInvisible && !((USceneComponent)meshComp).IsVisible())
 		{
@@ -425,7 +570,7 @@ public class AnimNotifyEffect : UKuroEffectMakerAN, IStaticVariableResetter, IUn
 			buffer[0] = ("meshComp", meshComp);
 			buffer[1] = ("outer", owner);
 			buffer[2] = ("animation", animation);
-			instance.Error((ELogModule)77, (ELogAuthor)3, "特效路径无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)3, "特效路径无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!Info.Instance.IsInCg() && owner is TsBaseCharacter outer && !GameplayTagsCheck(outer))
@@ -443,7 +588,7 @@ public class AnimNotifyEffect : UKuroEffectMakerAN, IStaticVariableResetter, IUn
 				buffer2[0] = ("meshComp", meshComp);
 				buffer2[1] = ("outer", owner);
 				buffer2[2] = ("animation", animation);
-				instance2.Info((ELogModule)77, (ELogAuthor)51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)79, (ELogAuthor)51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", (ReadOnlySpan<(string, object)>)buffer2);
 				return false;
 			}
 		}
@@ -541,10 +686,86 @@ public class AnimNotifyEffect : UKuroEffectMakerAN, IStaticVariableResetter, IUn
 			buffer3[0] = ("meshComp", meshComp);
 			buffer3[1] = ("outer", owner);
 			buffer3[2] = ("animation", animation);
-			instance3.Error((ELogModule)77, (ELogAuthor)37, "[特效框架][AN]特效路径无效", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)79, (ELogAuthor)37, "[特效框架][AN]特效路径无效", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
-		int num = EffectSystem.Instance.SpawnUnloopedEffect((UObject?)(object)owner, new Nullable(MathUtils.Instance.DefaultTransformDouble), text3, "[AnimNotifyEffect.K2_Notify]", skeletalMeshEffectContext, effectType);
+		Action<int> beforePlayCallback = null;
+		if (LockInitialBoneTarget && InitialTargetBone != NameNone && InitialTargetParameter != NameNone && ((USkinnedMeshComponent)meshComp).GetBoneIndex(InitialTargetBone) >= 0)
+		{
+			FTransform initialBoneTransform = InitialBoneTransform;
+			FVector val3 = (InitialTargetUseCharacterForward ? FVector.ZeroVector : InitialTargetOffset);
+			FVector val4 = initialBoneTransform.TransformPosition(ref val3);
+			FTransformDouble val5 = ((USceneComponent)meshComp).D_K2_GetComponentToWorld();
+			FVectorDouble val6 = new FVectorDouble(ref val4);
+			FVectorDouble targetWorld = val5.TransformPosition(ref val6);
+			if (InitialTargetUseCharacterForward)
+			{
+				USkeletalMeshComponent val7 = meshComp;
+				AActor owner2 = ((UActorComponent)meshComp).GetOwner();
+				ACharacter val8 = (ACharacter)(object)((owner2 is ACharacter) ? owner2 : null);
+				bool flag = false;
+				USceneComponent attachParent = ((USceneComponent)meshComp).GetAttachParent();
+				for (int i = 0; i < 32; i++)
+				{
+					if (!((UnrealObject)attachParent).IsValid())
+					{
+						break;
+					}
+					if (!flag)
+					{
+						USkeletalMeshComponent val9 = (USkeletalMeshComponent)(object)((attachParent is USkeletalMeshComponent) ? attachParent : null);
+						if (val9 != null)
+						{
+							val7 = val9;
+							flag = true;
+						}
+					}
+					AActor owner3 = ((UActorComponent)attachParent).GetOwner();
+					ACharacter val10 = (ACharacter)(object)((owner3 is ACharacter) ? owner3 : null);
+					if (val10 != null)
+					{
+						val8 = val10;
+						break;
+					}
+					attachParent = attachParent.GetAttachParent();
+				}
+				FVectorDouble val11;
+				if (val8 == null)
+				{
+					val5 = ((USceneComponent)val7).D_K2_GetComponentToWorld();
+					val6 = new FVectorDouble((double)(0f - InitialTargetOffset.X), (double)InitialTargetOffset.Y, (double)InitialTargetOffset.Z);
+					val11 = val5.TransformVectorNoScale(ref val6);
+				}
+				else
+				{
+					val5 = ((AActor)val8).D_GetTransform();
+					FVectorDouble val12 = new FVectorDouble((double)InitialTargetOffset.Y, (double)InitialTargetOffset.X, (double)InitialTargetOffset.Z);
+					val11 = val5.TransformVectorNoScale(ref val12);
+				}
+				FVectorDouble val13 = val11;
+				targetWorld = new FVectorDouble(targetWorld.X + val13.X, targetWorld.Y + val13.Y, targetWorld.Z + val13.Z);
+			}
+			FName targetParameter = InitialTargetParameter;
+			USkeletalMeshComponent targetWorldContext = meshComp;
+			beforePlayCallback = (int handle) =>
+			{
+				//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+				//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+				//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+				//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+				if (((UnrealObject)targetWorldContext).IsValid() && EffectSystem.Instance.IsValid(handle))
+				{
+					FVector item = UKismetMathLibrary.WD_WorldToLocal((UObject)(object)targetWorldContext, targetWorld);
+					EffectParameterNiagara parameter = new EffectParameterNiagara
+					{
+						UserParameterVector = new List<(FName, FVector)> { (targetParameter, item) }
+					};
+					EffectSystem.Instance.SetEffectParameterNiagara(handle, parameter);
+				}
+			};
+		}
+		int num = EffectSystem.Instance.SpawnUnloopedEffect((UObject?)(object)owner, new Nullable(MathUtils.Instance.DefaultTransformDouble), text3, "[AnimNotifyEffect.K2_Notify]", skeletalMeshEffectContext, effectType, null, null, beforePlayCallback);
 		EffectSystem.Instance.SetEffectNotRecord(num);
 		AttachEffectAndSetupTransform(owner, num);
 		return true;
@@ -1136,7 +1357,7 @@ public class AnimNotifyEffect : UKuroEffectMakerAN, IStaticVariableResetter, IUn
 		}
 		if (CreatureModel.Instance == null)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)6, "TsBaseCharacter Approach in Editor.", new ReadOnlySpan<(string, object)>(("owner", (object)owner)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)6, "TsBaseCharacter Approach in Editor.", new ReadOnlySpan<(string, object)>(("owner", (object)owner)));
 			return false;
 		}
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(((TsBaseCharacter)(object)owner).EntityId);

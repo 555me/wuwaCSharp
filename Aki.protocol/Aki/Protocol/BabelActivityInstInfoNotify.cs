@@ -13,31 +13,31 @@ public sealed class BabelActivityInstInfoNotify : IMessage<BabelActivityInstInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 11;
+	public const int LevelIdFieldNumber = 2;
 
 	private int levelId_;
 
-	public const int UseReviveCountFieldNumber = 6;
+	public const int UseReviveCountFieldNumber = 4;
 
 	private int useReviveCount_;
 
-	public const int BuffSelectionFieldNumber = 10;
+	public const int BuffSelectionFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_buffSelection_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_buffSelection_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> buffSelection_ = new RepeatedField<int>();
 
-	public const int BabelDeTermIdFieldNumber = 15;
+	public const int BabelDeTermIdFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_babelDeTermId_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_babelDeTermId_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> babelDeTermId_ = new RepeatedField<int>();
 
-	public const int RoleCDFieldNumber = 4;
+	public const int RoleCDFieldNumber = 13;
 
 	private int roleCD_;
 
-	public const int CurStarFieldNumber = 7;
+	public const int CurStarFieldNumber = 9;
 
 	private int curStar_;
 
@@ -239,28 +239,28 @@ public sealed class BabelActivityInstInfoNotify : IMessage<BabelActivityInstInfo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleCD != 0)
+		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(RoleCD);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(LevelId);
 		}
 		if (UseReviveCount != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(UseReviveCount);
 		}
+		buffSelection_.WriteTo(ref output, _repeated_buffSelection_codec);
 		if (CurStar != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CurStar);
 		}
-		buffSelection_.WriteTo(ref output, _repeated_buffSelection_codec);
-		if (LevelId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(LevelId);
-		}
 		babelDeTermId_.WriteTo(ref output, _repeated_babelDeTermId_codec);
+		if (RoleCD != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(RoleCD);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -344,25 +344,25 @@ public sealed class BabelActivityInstInfoNotify : IMessage<BabelActivityInstInfo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				RoleCD = input.ReadInt32();
+			case 16u:
+				LevelId = input.ReadInt32();
 				break;
-			case 48u:
+			case 32u:
 				UseReviveCount = input.ReadInt32();
 				break;
 			case 56u:
-				CurStar = input.ReadInt32();
-				break;
-			case 80u:
-			case 82u:
+			case 58u:
 				buffSelection_.AddEntriesFrom(ref input, _repeated_buffSelection_codec);
 				break;
-			case 88u:
-				LevelId = input.ReadInt32();
+			case 72u:
+				CurStar = input.ReadInt32();
 				break;
-			case 120u:
-			case 122u:
+			case 96u:
+			case 98u:
 				babelDeTermId_.AddEntriesFrom(ref input, _repeated_babelDeTermId_codec);
+				break;
+			case 104u:
+				RoleCD = input.ReadInt32();
 				break;
 			}
 		}

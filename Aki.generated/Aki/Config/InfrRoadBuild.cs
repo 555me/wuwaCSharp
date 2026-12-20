@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct InfrRoadBuild : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RequirementCache;
+	private Dictionary<int, int>? RequirementCache;
 
-	private FrozenDictionary<int, int>? WeightPasserCache;
+	private Dictionary<int, int>? WeightPasserCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -615,7 +614,7 @@ public struct InfrRoadBuild : IFlatbufferObject
 	{
 		if (RequirementCache == null)
 		{
-			RequirementCache = RequirementIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RequirementCache = RequirementIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -623,19 +622,7 @@ public struct InfrRoadBuild : IFlatbufferObject
 	{
 		if (WeightPasserCache == null)
 		{
-			WeightPasserCache = WeightPasserIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WeightPasserCache = WeightPasserIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRequirementFrozenDict()
-	{
-		EnsureRequirementCacheIfNeeded();
-		return RequirementCache;
-	}
-
-	public FrozenDictionary<int, int> GetWeightPasserFrozenDict()
-	{
-		EnsureWeightPasserCacheIfNeeded();
-		return WeightPasserCache;
 	}
 }

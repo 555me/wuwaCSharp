@@ -1,4 +1,5 @@
 using System;
+using AkiClient.Game.Aki.Core.Fight;
 using UnrealEngine;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -41,6 +42,10 @@ public class SCharacterMorphInfo : UnrealUserDefinedStructProxy, IUnrealScriptSt
 	internal static int __PropertyOffset_MontageSubPathNames;
 
 	private TArray<string>? _MontageSubPathNames;
+
+	internal static int __PropertyOffset_BpInputMap;
+
+	private TMap<TEnumAsByte<ECharacterLoadType>, FSoftClassPath>? _BpInputMap;
 
 	public unsafe int ModelId
 	{
@@ -165,6 +170,19 @@ public class SCharacterMorphInfo : UnrealUserDefinedStructProxy, IUnrealScriptSt
 		set
 		{
 			TArrayExtensions.CopyAssign<string>(MontageSubPathNames, value);
+		}
+	}
+
+	public TMap<TEnumAsByte<ECharacterLoadType>, FSoftClassPath> BpInputMap
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _BpInputMap ?? (_BpInputMap = new TMap<TEnumAsByte<ECharacterLoadType>, FSoftClassPath>(((UnrealObject)this).NativePtr + __PropertyOffset_BpInputMap, (UnrealObject)(((object)((UnrealProxyObject)this).MemoryOwner) ?? ((object)this))));
+		}
+		set
+		{
+			TMapExtensions.CopyAssign<TEnumAsByte<ECharacterLoadType>, FSoftClassPath>(BpInputMap, value);
 		}
 	}
 

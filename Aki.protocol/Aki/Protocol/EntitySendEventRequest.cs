@@ -11,11 +11,11 @@ public sealed class EntitySendEventRequest : IMessage<EntitySendEventRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 5;
 
 	private long entityId_;
 
-	public const int EventKeyFieldNumber = 5;
+	public const int EventKeyFieldNumber = 11;
 
 	private string eventKey_ = "";
 
@@ -151,15 +151,15 @@ public sealed class EntitySendEventRequest : IMessage<EntitySendEventRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EventKey.Length != 0)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteString(EventKey);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(EntityId);
+		}
+		if (EventKey.Length != 0)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteString(EventKey);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntitySendEventRequest : IMessage<EntitySendEventRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
-				EventKey = input.ReadString();
-				break;
-			case 104u:
+			case 40u:
 				EntityId = input.ReadInt64();
+				break;
+			case 90u:
+				EventKey = input.ReadString();
 				break;
 			}
 		}

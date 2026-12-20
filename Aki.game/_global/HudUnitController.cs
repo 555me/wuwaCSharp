@@ -12,6 +12,12 @@ public class HudUnitController : UiControllerBase
 {
 	private readonly HashSet<EHudUnitType> DelayCreateHudList = new HashSet<EHudUnitType>();
 
+	private readonly Dictionary<EHudUnitType, int> HudCount = new Dictionary<EHudUnitType, int>();
+
+	private readonly Dictionary<EHudUnitType, Func<bool>> PendingDestroyHudMap = new Dictionary<EHudUnitType, Func<bool>>();
+
+	private readonly List<EHudUnitType> PendingDestroyHudTempList = new List<EHudUnitType>();
+
 	private static HudUnitController? _Instance;
 
 	public static HudUnitController Instance => _Instance;
@@ -25,6 +31,8 @@ public class HudUnitController : UiControllerBase
 	{
 		HudUnitManager.Instance.Clear();
 		DelayCreateHudList.Clear();
+		HudCount.Clear();
+		PendingDestroyHudMap.Clear();
 		return true;
 	}
 
@@ -32,6 +40,8 @@ public class HudUnitController : UiControllerBase
 	{
 		HudUnitManager.Instance.Clear();
 		DelayCreateHudList.Clear();
+		HudCount.Clear();
+		PendingDestroyHudMap.Clear();
 		return true;
 	}
 
@@ -43,6 +53,7 @@ public class HudUnitController : UiControllerBase
 	protected override void OnAfterTick(float delta)
 	{
 		HudUnitManager.Instance.AfterTick(delta);
+		CheckPendingDestroyHud();
 	}
 
 	protected override void OnAddEvents()
@@ -146,6 +157,80 @@ public class HudUnitController : UiControllerBase
 				HudUnitManager.Instance.Destroy(value);
 			}
 		}
+	}
+
+	public void TryCreateHudWithCount(EHudUnitType hudUnitType)
+	{
+		if (!HudCount.ContainsKey(hudUnitType) || HudCount[hudUnitType] <= 0)
+		{
+			PendingDestroyHudMap.Remove(hudUnitType);
+			TryCreateHud(hudUnitType);
+			HudCount[hudUnitType] = 1;
+		}
+		else
+		{
+			HudCount[hudUnitType]++;
+		}
+	}
+
+	public void TryDestroyHudWithCount(EHudUnitType hudUnitType, Func<bool>? shouldDelayDestroy = null)
+	{
+		if (!HudCount.ContainsKey(hudUnitType) || HudCount[hudUnitType] <= 0)
+		{
+			return;
+		}
+		HudCount[hudUnitType]--;
+		if (HudCount[hudUnitType] <= 0)
+		{
+			if (shouldDelayDestroy != null)
+			{
+				PendingDestroyHudMap[hudUnitType] = shouldDelayDestroy;
+			}
+			else
+			{
+				DestroyHudWithCountImmediately(hudUnitType);
+			}
+		}
+	}
+
+	public void CancelDelayAndDestroyHud(EHudUnitType hudUnitType)
+	{
+		if (PendingDestroyHudMap.ContainsKey(hudUnitType))
+		{
+			DestroyHudWithCountImmediately(hudUnitType);
+		}
+	}
+
+	private void DestroyHudWithCountImmediately(EHudUnitType hudUnitType)
+	{
+		PendingDestroyHudMap.Remove(hudUnitType);
+		TryDestroyHud(hudUnitType);
+		HudCount.Remove(hudUnitType);
+	}
+
+	private void CheckPendingDestroyHud()
+	{
+		if (PendingDestroyHudMap.Count == 0)
+		{
+			return;
+		}
+		PendingDestroyHudTempList.Clear();
+		PendingDestroyHudTempList.AddRange(PendingDestroyHudMap.Keys);
+		foreach (EHudUnitType pendingDestroyHudTemp in PendingDestroyHudTempList)
+		{
+			if (PendingDestroyHudMap.TryGetValue(pendingDestroyHudTemp, out Func<bool> value))
+			{
+				if (HudCount.TryGetValue(pendingDestroyHudTemp, out var value2) && value2 > 0)
+				{
+					PendingDestroyHudMap.Remove(pendingDestroyHudTemp);
+				}
+				else if (!value())
+				{
+					DestroyHudWithCountImmediately(pendingDestroyHudTemp);
+				}
+			}
+		}
+		PendingDestroyHudTempList.Clear();
 	}
 
 	public bool GetIsInitHud()

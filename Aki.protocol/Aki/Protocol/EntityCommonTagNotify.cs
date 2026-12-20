@@ -13,13 +13,13 @@ public sealed class EntityCommonTagNotify : IMessage<EntityCommonTagNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 13;
+	public const int IdFieldNumber = 8;
 
 	private long id_;
 
-	public const int TagsFieldNumber = 10;
+	public const int TagsFieldNumber = 11;
 
-	private static readonly FieldCodec<CommonTagData> _repeated_tags_codec = FieldCodec.ForMessage<CommonTagData>(82u, CommonTagData.Parser);
+	private static readonly FieldCodec<CommonTagData> _repeated_tags_codec = FieldCodec.ForMessage<CommonTagData>(90u, CommonTagData.Parser);
 
 	private readonly RepeatedField<CommonTagData> tags_ = new RepeatedField<CommonTagData>();
 
@@ -142,12 +142,12 @@ public sealed class EntityCommonTagNotify : IMessage<EntityCommonTagNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		tags_.WriteTo(ref output, _repeated_tags_codec);
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(Id);
 		}
+		tags_.WriteTo(ref output, _repeated_tags_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class EntityCommonTagNotify : IMessage<EntityCommonTagNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
-				tags_.AddEntriesFrom(ref input, _repeated_tags_codec);
-				break;
-			case 104u:
+			case 64u:
 				Id = input.ReadInt64();
+				break;
+			case 90u:
+				tags_.AddEntriesFrom(ref input, _repeated_tags_codec);
 				break;
 			}
 		}

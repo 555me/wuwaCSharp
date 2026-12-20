@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using Aki.Game.Module.Roulette.Data;
 using Aki.Protocol;
 using CSharpScript.Core.Common;
 using CSharpScript.Game;
@@ -16,6 +17,8 @@ using CSharpScript.Game.NewWorld.Character.Common.Component.Explore;
 [Model(0)]
 public class RouletteModel : ModelBase
 {
+	private List<int>? MechaRouletteBanActivateTagIds;
+
 	public Dictionary<ERouletteType, RouletteListDataBase> RouletteListDataMap = new Dictionary<ERouletteType, RouletteListDataBase>();
 
 	private int EquipExploreSkillId;
@@ -69,8 +72,26 @@ public class RouletteModel : ModelBase
 		{
 			ERouletteActionType.Action2,
 			"轮盘2"
+		},
+		{
+			ERouletteActionType.Action3,
+			"机甲特技"
 		}
 	};
+
+	public HashSet<int> AllRouletteVehicleIds = new HashSet<int>();
+
+	public List<int> OwnedVehicleIds = new List<int>();
+
+	public List<VehicleIntegration> OwnedVehicleIntegrations = new List<VehicleIntegration>();
+
+	private PlayerTagComponent? VehicleTagComponent;
+
+	private readonly List<ITagTask> VehicleTagTasks = new List<ITagTask>();
+
+	private Dictionary<int, int> PermittedTagIdToVehicleId = new Dictionary<int, int>();
+
+	private readonly List<int> CurrentPermittedTags = new List<int>();
 
 	private static RouletteModel? _Instance;
 
@@ -86,7 +107,7 @@ public class RouletteModel : ModelBase
 			{
 				EquipExploreSkillId = value;
 				SendExploreToolSwitchLogData(EquipExploreSkillId);
-				Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "设置新探索技能Id成功", new ReadOnlySpan<(string, object)>(("Id", (object)EquipExploreSkillId)));
+				Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "设置新探索技能Id成功", new ReadOnlySpan<(string, object)>(("Id", (object)EquipExploreSkillId)));
 				EventSystem.Instance.Emit(EEventName.OnChangeSelectedExploreId);
 			}
 		}
@@ -96,10 +117,12 @@ public class RouletteModel : ModelBase
 	{
 		get
 		{
-			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 			if (EquipExploreSkillId == 0)
 			{
 				return null;
@@ -118,6 +141,16 @@ public class RouletteModel : ModelBase
 				ItemInfo valueOrDefault = itemConfig.GetValueOrDefault();
 				return valueOrDefault.Icon;
 			}
+			ExploreTools val;
+			if (EquipExploreSkillId == 7013)
+			{
+				Nullable config = ConfigExploreToolsByPhantomSkillId.GetConfig(GetCurrentAreaVehicleId(), true);
+				if (config.HasValue)
+				{
+					val = config.Value;
+					return val.BattleViewIcon;
+				}
+			}
 			if (UnlockExploreSkillDataMap.TryGetValue(EquipExploreSkillId, out var value))
 			{
 				return value.BattleViewIcon;
@@ -127,12 +160,12 @@ public class RouletteModel : ModelBase
 			{
 				return null;
 			}
-			ExploreTools valueOrDefault2 = exploreConfigById.GetValueOrDefault();
-			return valueOrDefault2.BattleViewIcon;
+			val = exploreConfigById.GetValueOrDefault();
+			return val.BattleViewIcon;
 		}
 	}
 
-	public int CurrentEquipItemId => RouletteListDataMap[ERouletteType.Explore].GetExtraItemId();
+	public int CurrentEquipItemId => GetCurrentExploreRouletteListData().GetExtraItemId();
 
 	public bool IsEquipItemSelectOn => CurrentExploreSkillId == 3001;
 
@@ -151,6 +184,14 @@ public class RouletteModel : ModelBase
 			return InventoryDefine.EItemType.Common;
 		}
 	}
+
+	public int CurrentAreaPermittedVehicleTag { get; set; }
+
+	public int CurrentAreaPermittedVehicleId { get; set; }
+
+	public int LastUsableVehicleId { get; set; }
+
+	public bool LastUsableVehicleIsCurrentAreaPermittedVehicle => LastUsableVehicleId == CurrentAreaPermittedVehicleId;
 
 	public static RouletteModel Instance => _Instance;
 
@@ -197,6 +238,7 @@ public class RouletteModel : ModelBase
 		InitFunctionData();
 		AddEvents();
 		OnSettingExploreSkillIdList.Clear();
+		GenerateAllRouletteVehicleIds();
 		return true;
 	}
 
@@ -204,6 +246,9 @@ public class RouletteModel : ModelBase
 	{
 		ClearAllRouletteListData();
 		RemoveEvents();
+		ClearVehicleTagTasks();
+		LastUsableVehicleId = 0;
+		MechaRouletteBanActivateTagIds = null;
 		return true;
 	}
 
@@ -233,7 +278,7 @@ public class RouletteModel : ModelBase
 			int? num3 = GameplayTagUtils.GetTagIdByName(text);
 			if (!num3.HasValue)
 			{
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)38, "探索工具轮盘禁用Tag不存在,请检查配置", new ReadOnlySpan<(string, object)>(("tagName", (object)text)));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)38, "探索工具轮盘禁用Tag不存在,请检查配置", new ReadOnlySpan<(string, object)>(("tagName", (object)text)));
 			}
 			else
 			{
@@ -244,16 +289,58 @@ public class RouletteModel : ModelBase
 		return list;
 	}
 
+	public bool IsMechaRouletteActivateBanned()
+	{
+		EntityHandle? getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+		object obj;
+		if (getCurrentEntity == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = getCurrentEntity.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<BaseTagComponent>() : null);
+		}
+		return ((BaseTagComponent)obj)?.HasAnyTag((IEnumerable<int>)GetMechaRouletteBanActivateTagIds()) ?? false;
+	}
+
+	public List<int> GetMechaRouletteBanActivateTagIds()
+	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		if (MechaRouletteBanActivateTagIds != null)
+		{
+			return MechaRouletteBanActivateTagIds;
+		}
+		List<int> list = new List<int>();
+		IReadOnlyList<ExploreRoulette> exploreRouletteConfig = RouletteConfig.Instance.GetExploreRouletteConfig();
+		if (exploreRouletteConfig.Count > 0)
+		{
+			ExploreRoulette val = exploreRouletteConfig[0];
+			for (int i = 0; i < val.MechaRouletteBanActivateTagsLength; i++)
+			{
+				list.Add(GameplayTagUtils.GetTagIdByName(val.MechaRouletteBanActivateTags(i)));
+			}
+		}
+		MechaRouletteBanActivateTagIds = list;
+		return list;
+	}
+
 	protected void AddEvents()
 	{
 		EventSystem.Instance.Add(EEventName.OnFunctionOpenSet, UnlockFunction1);
 		EventSystem.Instance.Add(EEventName.OnFunctionOpenUpdate, UnlockFunction2);
+		EventSystem.Instance.Add<int, Entity>(EEventName.PlayerEntityStarted, OnPlayerEntityStarted);
+		EventSystem.Instance.Add<int, Entity>(EEventName.PlayerEntityEnded, OnPlayerEntityEnded);
 	}
 
 	protected void RemoveEvents()
 	{
 		EventSystem.Instance.Remove(EEventName.OnFunctionOpenSet, UnlockFunction1);
 		EventSystem.Instance.Remove(EEventName.OnFunctionOpenUpdate, UnlockFunction2);
+		EventSystem.Instance.Remove<int, Entity>(EEventName.PlayerEntityStarted, OnPlayerEntityStarted);
+		EventSystem.Instance.Remove<int, Entity>(EEventName.PlayerEntityEnded, OnPlayerEntityEnded);
 	}
 
 	public List<RouletteListDataBase> GetActivatedRouletteList()
@@ -289,9 +376,13 @@ public class RouletteModel : ModelBase
 		RouletteListDataMap[ERouletteType.Function] = value2;
 		RouletteListDataMotor value3 = new RouletteListDataMotor();
 		RouletteListDataMap[ERouletteType.Motor] = value3;
-		foreach (RouletteListDataBase value4 in RouletteListDataMap.Values)
+		RouletteListDataMecha value4 = new RouletteListDataMecha();
+		RouletteListDataMap[ERouletteType.Mecha] = value4;
+		RouletteListDataStunt value5 = new RouletteListDataStunt();
+		RouletteListDataMap[ERouletteType.Stunt] = value5;
+		foreach (RouletteListDataBase value6 in RouletteListDataMap.Values)
 		{
-			value4.Init();
+			value6.Init();
 		}
 	}
 
@@ -315,7 +406,7 @@ public class RouletteModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("启用轮盘类型", activatedRoulette.RouletteType);
 				buffer[1] = ("SkillId", equipExploreSkillId);
-				instance.Info((ELogModule)59, (ELogAuthor)38, "还原当前状态装备探索技能Id", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)61, (ELogAuthor)38, "还原当前状态装备探索技能Id", (ReadOnlySpan<(string, object)>)buffer);
 				CharacterExploreModel.Instance.SetExploreSkillId(equipExploreSkillId, EExploreSkillLayer.Roulette, "RecoverEquipExploreSkillId");
 				RouletteController.Instance.ExploreSkillSetRequest(equipExploreSkillId);
 				break;
@@ -343,6 +434,11 @@ public class RouletteModel : ModelBase
 		}
 		if (isNew)
 		{
+			if (IsVehicle(id))
+			{
+				NewFlagModel.Instance.AddNewFlag(ELocalStoragePlayerKey.RouletteVehicleIntegrationNew, id);
+				NewFlagModel.Instance.SaveNewFlagConfig(ELocalStoragePlayerKey.RouletteVehicleIntegrationNew);
+			}
 			TryAddNewItem(id);
 			EventSystem.Instance.Emit(EEventName.AddExploreVisionSkill, id);
 		}
@@ -355,7 +451,7 @@ public class RouletteModel : ModelBase
 		{
 			UnlockExploreSkill(id, isNew: false);
 		}
-		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "设置当前解锁的探索技能", new ReadOnlySpan<(string, object)>(("技能列表", (object)idList)));
+		Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "设置当前解锁的探索技能", new ReadOnlySpan<(string, object)>(("技能列表", (object)idList)));
 	}
 
 	public Nullable GetFuncDataByFuncId(int id)
@@ -657,7 +753,7 @@ public class RouletteModel : ModelBase
 	{
 		if (exploreList.Count == 0)
 		{
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "当前不存在保存的轮盘数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "当前不存在保存的轮盘数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		for (int i = 0; i < exploreList.Count; i++)
@@ -671,7 +767,7 @@ public class RouletteModel : ModelBase
 				buffer[1] = ("List", value.RouletteIdListServer);
 				buffer[2] = ("ItemId", value.ExtraItemIdServer);
 				buffer[3] = ("EquipId", value.EquipExploreSkillIdServer);
-				instance.Info((ELogModule)59, (ELogAuthor)38, "轮盘列表数据", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)61, (ELogAuthor)38, "轮盘列表数据", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		EventSystem.Instance.Emit(EEventName.OnRouletteSaveDataChange);
@@ -689,7 +785,7 @@ public class RouletteModel : ModelBase
 			buffer[1] = ("List", value.RouletteIdListServer);
 			buffer[2] = ("ItemId", value.ExtraItemIdServer);
 			buffer[3] = ("EquipId", value.EquipExploreSkillIdServer);
-			instance.Info((ELogModule)59, (ELogAuthor)38, "轮盘列表数据", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)61, (ELogAuthor)38, "轮盘列表数据", (ReadOnlySpan<(string, object)>)buffer);
 			if (GetCurrentExploreRouletteListData().RouletteType == (ERouletteType)type)
 			{
 				RouletteController.RefreshExploreSkillButton();
@@ -709,7 +805,7 @@ public class RouletteModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Type", currentExploreRouletteListData.RouletteType);
 			buffer[1] = ("EquipId", equipExploreSkillId);
-			instance.Info((ELogModule)59, (ELogAuthor)38, "TryEquipActivateRoulette", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)61, (ELogAuthor)38, "TryEquipActivateRoulette", (ReadOnlySpan<(string, object)>)buffer);
 			CharacterExploreModel.Instance.SetExploreSkillId(equipExploreSkillId, EExploreSkillLayer.Roulette, "TryEquipActivateRouletteExploreSkillId");
 			RouletteController.Instance.ExploreSkillSetRequest(equipExploreSkillId, null, autoChange: true);
 		}
@@ -756,17 +852,34 @@ public class RouletteModel : ModelBase
 
 	public ERouletteType GetRouletteActionOpenConfig(ERouletteActionType actionType)
 	{
-		ERouletteType eRouletteType = ((actionType != ERouletteActionType.Action1) ? ERouletteType.Function : ERouletteType.Explore);
+		ERouletteType eRouletteType = actionType switch
+		{
+			ERouletteActionType.Action1 => ERouletteType.Explore, 
+			ERouletteActionType.Action2 => ERouletteType.Function, 
+			ERouletteActionType.Action3 => ERouletteType.Stunt, 
+			_ => ERouletteType.Explore, 
+		};
 		if (!Info.Instance.IsInGamepad())
 		{
 			return eRouletteType;
 		}
-		return LocalStorage.GetPlayer<ERouletteType?>((actionType == ERouletteActionType.Action1) ? ELocalStoragePlayerKey.RouletteAction01OpenConfig : ELocalStoragePlayerKey.RouletteAction02OpenConfig) ?? eRouletteType;
+		return LocalStorage.GetPlayer<ERouletteType?>(GetActionOpenConfigKey(actionType)) ?? eRouletteType;
 	}
 
 	public void SaveRouletteActionOpenConfig(ERouletteActionType actionType, ERouletteType type)
 	{
-		LocalStorage.SetPlayer((actionType == ERouletteActionType.Action1) ? ELocalStoragePlayerKey.RouletteAction01OpenConfig : ELocalStoragePlayerKey.RouletteAction02OpenConfig, type);
+		LocalStorage.SetPlayer(GetActionOpenConfigKey(actionType), type);
+	}
+
+	private static ELocalStoragePlayerKey GetActionOpenConfigKey(ERouletteActionType actionType)
+	{
+		return actionType switch
+		{
+			ERouletteActionType.Action1 => ELocalStoragePlayerKey.RouletteAction01OpenConfig, 
+			ERouletteActionType.Action2 => ELocalStoragePlayerKey.RouletteAction02OpenConfig, 
+			ERouletteActionType.Action3 => ELocalStoragePlayerKey.RouletteAction03OpenConfig, 
+			_ => ELocalStoragePlayerKey.RouletteAction01OpenConfig, 
+		};
 	}
 
 	private void SendExploreToolSwitchLogData(int id)
@@ -882,6 +995,292 @@ public class RouletteModel : ModelBase
 				LogReportModel.Instance.SetTimerAssemblyLogData(text, new ExploreToolAssemblyLogData(exploreSkillId.ToString()));
 			}
 			LogReportController.Instance.UnitLogReport(exploreToolGeneralUseLogData);
+		}
+	}
+
+	public void AddRouletteVehicleId(int id)
+	{
+		AllRouletteVehicleIds.Add(id);
+	}
+
+	public void ClearRouletteVehicleId()
+	{
+		AllRouletteVehicleIds.Clear();
+	}
+
+	private void GenerateAllRouletteVehicleIds()
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		ClearRouletteVehicleId();
+		foreach (VehicleIntegration config in ConfigVehicleIntegrationAll.GetConfigList(true))
+		{
+			VehicleIntegration current = config;
+			AddRouletteVehicleId(current.Id);
+		}
+	}
+
+	public bool IsVehicle(int id)
+	{
+		return AllRouletteVehicleIds.Contains(id);
+	}
+
+	private void AddOwnedVehicle(int id)
+	{
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		OwnedVehicleIntegrations.Add(ConfigVehicleIntegrationById.GetConfig(id, true).Value);
+	}
+
+	private void ClearOwnedVehicle()
+	{
+		OwnedVehicleIntegrations.Clear();
+	}
+
+	private void SortOwnedVehicles()
+	{
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		OwnedVehicleIntegrations.Sort((VehicleIntegration a, VehicleIntegration b) => a.SortId - b.SortId);
+		OwnedVehicleIds.Clear();
+		foreach (VehicleIntegration ownedVehicleIntegration in OwnedVehicleIntegrations)
+		{
+			VehicleIntegration current = ownedVehicleIntegration;
+			OwnedVehicleIds.Add(current.Id);
+		}
+	}
+
+	public void GenerateOwnedVehicles()
+	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		ClearOwnedVehicle();
+		foreach (ExploreTools value in UnlockExploreSkillDataMap.Values)
+		{
+			ExploreTools current = value;
+			if (IsVehicle(current.PhantomSkillId))
+			{
+				AddOwnedVehicle(current.PhantomSkillId);
+			}
+		}
+		SortOwnedVehicles();
+		EventSystem.Instance.Emit(EEventName.OnRouletteOwnedVehiclesChanged);
+		if (HasOwnedVehicle(CurrentAreaPermittedVehicleId))
+		{
+			LastUsableVehicleId = CurrentAreaPermittedVehicleId;
+		}
+		RefreshVehicleIntegration();
+	}
+
+	public bool HasOwnedVehicle(int id)
+	{
+		if (IsVehicle(id))
+		{
+			return UnlockExploreSkillDataMap.ContainsKey(id);
+		}
+		return false;
+	}
+
+	private int GetFallbackLastUsableVehicleId()
+	{
+		if (OwnedVehicleIds.Count == 0)
+		{
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)121, "当前未拥有载具", default(ReadOnlySpan<(string, object)>));
+			return 0;
+		}
+		return OwnedVehicleIds[OwnedVehicleIds.Count - 1];
+	}
+
+	public int GetCurrentAreaVehicleId()
+	{
+		int result = ((LastUsableVehicleId == 0) ? GetFallbackLastUsableVehicleId() : LastUsableVehicleId);
+		if (CurrentAreaPermittedVehicleTag == 0)
+		{
+			return result;
+		}
+		if (HasOwnedVehicle(CurrentAreaPermittedVehicleId))
+		{
+			return CurrentAreaPermittedVehicleId;
+		}
+		return result;
+	}
+
+	public int ResolveExploreSkillId(int id)
+	{
+		if (id != 7013)
+		{
+			return id;
+		}
+		return GetCurrentAreaVehicleId();
+	}
+
+	public ERouletteComponentType GetRouletteComponentType(ERouletteType rouletteType)
+	{
+		if (rouletteType == ERouletteType.Stunt)
+		{
+			return ERouletteComponentType.FourDirections;
+		}
+		return ERouletteComponentType.EightDirections;
+	}
+
+	public List<string> GetVehicleUsableArea(int vehicleId)
+	{
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		if (vehicleId == 0)
+		{
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)121, "载具id为0，无可用区域", default(ReadOnlySpan<(string, object)>));
+			return new List<string>();
+		}
+		VehicleIntegration value = ConfigVehicleIntegrationById.GetConfig(vehicleId, true).Value;
+		List<string> list = new List<string>(value.UsableCountryIdsLength + value.UsableStateIdsLength);
+		foreach (int item in value.UsableCountryIdsIter())
+		{
+			string countryTitle = InfluenceConfig.Instance.GetCountryTitle(item);
+			list.Add(countryTitle);
+		}
+		foreach (int item2 in value.UsableStateIdsIter())
+		{
+			State value2 = ConfigStateByStateId.GetConfig(item2, true).Value;
+			string localTextNew = ConfigMultiTextLang.GetLocalTextNew(value2.StateName, (string)null);
+			list.Add(localTextNew);
+		}
+		return list;
+	}
+
+	public bool IsVehicleNew(int vehicleId)
+	{
+		return NewFlagModel.Instance.HasNewFlag(ELocalStoragePlayerKey.RouletteVehicleIntegrationNew, vehicleId);
+	}
+
+	public bool HasAnyVehicleIsNew()
+	{
+		foreach (int ownedVehicleId in OwnedVehicleIds)
+		{
+			if (IsVehicleNew(ownedVehicleId))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public void RemoveVehicleNew(int vehicleId)
+	{
+		if (NewFlagModel.Instance.RemoveNewFlag(ELocalStoragePlayerKey.RouletteVehicleIntegrationNew, vehicleId))
+		{
+			NewFlagModel.Instance.SaveNewFlagConfig(ELocalStoragePlayerKey.RouletteVehicleIntegrationNew);
+			EventSystem.Instance.Emit(EEventName.RouletteRefreshNew);
+		}
+	}
+
+	private void BindVehicleTags()
+	{
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		WorldEntity? playerEntity = FormationDataController.Instance.GetPlayerEntity(CreatureModel.Instance.GetPlayerId());
+		PlayerTagComponent playerTagComponent = ((playerEntity != null) ? ((Entity)playerEntity).GetComponent<PlayerTagComponent>() : null);
+		if (VehicleTagComponent != playerTagComponent)
+		{
+			ClearVehicleTagTasks();
+			VehicleTagComponent = playerTagComponent;
+			PermittedTagIdToVehicleId.Clear();
+			if (playerTagComponent != null)
+			{
+				List<int> list = new List<int>();
+				foreach (VehicleIntegration config in ConfigVehicleIntegrationAll.GetConfigList(true))
+				{
+					VehicleIntegration current = config;
+					foreach (string item in current.PermittedTagsIter())
+					{
+						int tagIdByName = GameplayTagUtils.GetTagIdByName(item);
+						if (tagIdByName != 0)
+						{
+							list.Add(tagIdByName);
+							PermittedTagIdToVehicleId.Add(tagIdByName, current.Id);
+						}
+					}
+				}
+				foreach (int item2 in list)
+				{
+					ITagTask tagTask = playerTagComponent.ListenForTagAddOrRemove(item2, OnPermittedVehicleTagChanged);
+					if (tagTask != null)
+					{
+						VehicleTagTasks.Add(tagTask);
+					}
+					if (playerTagComponent.TagContainerHasTag(item2) && !CurrentPermittedTags.Contains(item2))
+					{
+						CurrentPermittedTags.Add(item2);
+					}
+				}
+			}
+		}
+		if (playerTagComponent != null)
+		{
+			RefreshCurrentPermittedVehicle();
+			RefreshVehicleIntegration();
+		}
+	}
+
+	private void OnPermittedVehicleTagChanged(int tagId, bool tagExist)
+	{
+		if (tagExist)
+		{
+			if (!CurrentPermittedTags.Contains(tagId))
+			{
+				CurrentPermittedTags.Add(tagId);
+			}
+		}
+		else
+		{
+			CurrentPermittedTags.Remove(tagId);
+		}
+		RefreshCurrentPermittedVehicle();
+		RefreshVehicleIntegration();
+	}
+
+	private void RefreshCurrentPermittedVehicle()
+	{
+		CurrentAreaPermittedVehicleTag = ((CurrentPermittedTags.Count > 0) ? CurrentPermittedTags[CurrentPermittedTags.Count - 1] : 0);
+		CurrentAreaPermittedVehicleId = (PermittedTagIdToVehicleId.TryGetValue(CurrentAreaPermittedVehicleTag, out var value) ? value : 0);
+		if (HasOwnedVehicle(CurrentAreaPermittedVehicleId))
+		{
+			LastUsableVehicleId = CurrentAreaPermittedVehicleId;
+		}
+	}
+
+	private void RefreshVehicleIntegration()
+	{
+		EventSystem.Instance.Emit(EEventName.OnRouletteVehicleIntegrationChanged);
+	}
+
+	private void ClearVehicleTagTasks()
+	{
+		foreach (ITagTask vehicleTagTask in VehicleTagTasks)
+		{
+			vehicleTagTask.EndTask();
+		}
+		VehicleTagTasks.Clear();
+		VehicleTagComponent = null;
+		CurrentPermittedTags.Clear();
+		CurrentAreaPermittedVehicleTag = 0;
+		CurrentAreaPermittedVehicleId = 0;
+	}
+
+	private void OnPlayerEntityStarted(int playerId, Entity playerEntity)
+	{
+		if (playerId == CreatureModel.Instance.GetPlayerId())
+		{
+			BindVehicleTags();
+		}
+	}
+
+	private void OnPlayerEntityEnded(int playerId, Entity playerEntity)
+	{
+		if (playerId == CreatureModel.Instance.GetPlayerId() && playerEntity.GetComponent<PlayerTagComponent>() == VehicleTagComponent)
+		{
+			ClearVehicleTagTasks();
 		}
 	}
 

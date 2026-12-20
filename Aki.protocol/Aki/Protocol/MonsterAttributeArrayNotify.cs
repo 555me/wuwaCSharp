@@ -13,9 +13,9 @@ public sealed class MonsterAttributeArrayNotify : IMessage<MonsterAttributeArray
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MonstersFieldNumber = 10;
+	public const int MonstersFieldNumber = 2;
 
-	private static readonly FieldCodec<MonsterAttributeNotify> _repeated_monsters_codec = FieldCodec.ForMessage<MonsterAttributeNotify>(82u, MonsterAttributeNotify.Parser);
+	private static readonly FieldCodec<MonsterAttributeNotify> _repeated_monsters_codec = FieldCodec.ForMessage<MonsterAttributeNotify>(18u, MonsterAttributeNotify.Parser);
 
 	private readonly RepeatedField<MonsterAttributeNotify> monsters_ = new RepeatedField<MonsterAttributeNotify>();
 
@@ -160,7 +160,7 @@ public sealed class MonsterAttributeArrayNotify : IMessage<MonsterAttributeArray
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

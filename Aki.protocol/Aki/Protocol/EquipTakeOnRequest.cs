@@ -11,7 +11,7 @@ public sealed class EquipTakeOnRequest : IMessage<EquipTakeOnRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DataFieldNumber = 8;
+	public const int DataFieldNumber = 15;
 
 	private RoleLoadEquipData data_;
 
@@ -126,7 +126,7 @@ public sealed class EquipTakeOnRequest : IMessage<EquipTakeOnRequest>, IMessage,
 	{
 		if (data_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)Data);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class EquipTakeOnRequest : IMessage<EquipTakeOnRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

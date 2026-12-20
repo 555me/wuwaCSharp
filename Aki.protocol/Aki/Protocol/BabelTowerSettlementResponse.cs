@@ -11,7 +11,7 @@ public sealed class BabelTowerSettlementResponse : IMessage<BabelTowerSettlement
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
@@ -126,7 +126,7 @@ public sealed class BabelTowerSettlementResponse : IMessage<BabelTowerSettlement
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BabelTowerSettlementResponse : IMessage<BabelTowerSettlement
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

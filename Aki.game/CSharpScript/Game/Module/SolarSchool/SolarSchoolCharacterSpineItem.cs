@@ -320,7 +320,7 @@ public sealed class SolarSchoolCharacterSpineItem : UiPanelBase
 						ref(string, object) reference = ref buffer[1];
 						value = roleSpine.Value;
 						reference = ("roleId", value.RoleId);
-						instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 角色表现对应的角色没配 SpeakerId", (ReadOnlySpan<(string, object)>)buffer);
+						instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 角色表现对应的角色没配 SpeakerId", (ReadOnlySpan<(string, object)>)buffer);
 						val3 = solarSchoolCharacterSpineItem.HideInternalAsync(0f);
 						val2 = val3.GetAwaiter();
 						if (!val2.IsCompleted)
@@ -538,7 +538,7 @@ public sealed class SolarSchoolCharacterSpineItem : UiPanelBase
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 角色立绘 Spine 资源加载失败", new ReadOnlySpan<(string, object)>(("speakerId", (object)speakerId)));
+						Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 角色立绘 Spine 资源加载失败", new ReadOnlySpan<(string, object)>(("speakerId", (object)speakerId)));
 						result = false;
 					}
 				}

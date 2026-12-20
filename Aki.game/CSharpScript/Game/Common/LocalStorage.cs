@@ -104,7 +104,7 @@ public class LocalStorage : IStaticVariableResetter
 	{
 		if (!IsInited)
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)16, "GetGlobal LocalStorage未初始化", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)16, "GetGlobal LocalStorage未初始化", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return defaultValue;
 		}
 		string text = CheckAndGetGlobalKeyName(key);
@@ -142,7 +142,7 @@ public class LocalStorage : IStaticVariableResetter
 	{
 		if (!IsInited)
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)16, "GetGlobal LocalStorage未初始化", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)16, "GetGlobal LocalStorage未初始化", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return false;
 		}
 		string text = CheckAndGetGlobalKeyName(key);
@@ -156,7 +156,7 @@ public class LocalStorage : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("keyName", text);
 			buffer[1] = ("value", value);
-			instance.Error((ELogModule)181, (ELogAuthor)31, "value值非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)184, (ELogAuthor)31, "value值非法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		using (LocalStorageJsonContext.EnterScope(key))
@@ -231,7 +231,7 @@ public class LocalStorage : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("keyName", text);
 			buffer[1] = ("value", value);
-			instance.Error((ELogModule)181, (ELogAuthor)31, "value值非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)184, (ELogAuthor)31, "value值非法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		using (LocalStorageJsonContext.EnterScope(key))
@@ -306,7 +306,7 @@ public class LocalStorage : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("keyName", text);
 			buffer[1] = ("value", value);
-			instance.Error((ELogModule)181, (ELogAuthor)31, "value值非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)184, (ELogAuthor)31, "value值非法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		using (LocalStorageJsonContext.EnterScope(key))
@@ -351,7 +351,7 @@ public class LocalStorage : IStaticVariableResetter
 		bool flag = UKuroSqliteLibrary.OpenCreateDB(text, true);
 		if (!flag)
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)31, "打开DB失败！", new ReadOnlySpan<(string, object)>(("dbFilePath", (object)text)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)31, "打开DB失败！", new ReadOnlySpan<(string, object)>(("dbFilePath", (object)text)));
 			for (int i = 2; i <= 10; i++)
 			{
 				text = UKuroLauncherLibrary.GameSavedDir() + "LocalStorage/LocalStorage" + i + ".db";
@@ -364,7 +364,7 @@ public class LocalStorage : IStaticVariableResetter
 			}
 			if (!flag)
 			{
-				Log.Instance.Error((ELogModule)181, (ELogAuthor)31, "创建10次DB都失败！", new ReadOnlySpan<(string, object)>(("dbFilePath", (object)text)));
+				Log.Instance.Error((ELogModule)184, (ELogAuthor)31, "创建10次DB都失败！", new ReadOnlySpan<(string, object)>(("dbFilePath", (object)text)));
 				return false;
 			}
 		}
@@ -373,7 +373,7 @@ public class LocalStorage : IStaticVariableResetter
 		flag = UKuroSqliteLibrary.OpenCreateDB(text2, true);
 		if (!flag)
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)2, "打开DB失败！", new ReadOnlySpan<(string, object)>(("deviceDbPath", (object)text2)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)2, "打开DB失败！", new ReadOnlySpan<(string, object)>(("deviceDbPath", (object)text2)));
 			for (int j = 2; j <= 10; j++)
 			{
 				text2 = UKuroLauncherLibrary.GameSavedDir() + "DeviceSaved/DeviceStorage" + j + ".db";
@@ -386,7 +386,7 @@ public class LocalStorage : IStaticVariableResetter
 			}
 			if (!flag)
 			{
-				Log.Instance.Error((ELogModule)181, (ELogAuthor)2, "创建10次DB都失败！", new ReadOnlySpan<(string, object)>(("deviceDbPath", (object)text2)));
+				Log.Instance.Error((ELogModule)184, (ELogAuthor)2, "创建10次DB都失败！", new ReadOnlySpan<(string, object)>(("deviceDbPath", (object)text2)));
 				return false;
 			}
 		}
@@ -400,12 +400,12 @@ public class LocalStorage : IStaticVariableResetter
 		string text = "create table if not exists LocalStorage(key text primary key not null , value text not null)";
 		if (!UKuroSqliteLibrary.Execute(dbPath, text))
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)31, "创建DbTable失败！", new ReadOnlySpan<(string, object)>(("command", (object)text)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)31, "创建DbTable失败！", new ReadOnlySpan<(string, object)>(("command", (object)text)));
 		}
 		bool flag = UKuroSqliteLibrary.Execute(DeviceDbPath, text);
 		if (!flag)
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)2, "创建DeviceDbTable失败！", new ReadOnlySpan<(string, object)>(("command", (object)text)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)2, "创建DeviceDbTable失败！", new ReadOnlySpan<(string, object)>(("command", (object)text)));
 		}
 		return flag;
 	}
@@ -470,7 +470,7 @@ public class LocalStorage : IStaticVariableResetter
 		string text = key.ToString();
 		if (string.IsNullOrEmpty(text))
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)31, "keyName值非法", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)31, "keyName值非法", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return null;
 		}
 		return text;
@@ -481,7 +481,7 @@ public class LocalStorage : IStaticVariableResetter
 		string text = key.ToString();
 		if (string.IsNullOrEmpty(text))
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)31, "keyName值非法", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)31, "keyName值非法", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return null;
 		}
 		return text;
@@ -496,12 +496,12 @@ public class LocalStorage : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", key);
 			buffer[1] = ("keyName", text);
-			instance.Error((ELogModule)181, (ELogAuthor)31, "keyName值非法！", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)184, (ELogAuthor)31, "keyName值非法！", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		if (!PlayerId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)181, (ELogAuthor)31, "尚未获取到playerId，无法操作Player相关的存储值！", new ReadOnlySpan<(string, object)>(("keyName", (object)text)));
+			Log.Instance.Error((ELogModule)184, (ELogAuthor)31, "尚未获取到playerId，无法操作Player相关的存储值！", new ReadOnlySpan<(string, object)>(("keyName", (object)text)));
 			return null;
 		}
 		return $"{text}_{PlayerId}";

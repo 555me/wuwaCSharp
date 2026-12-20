@@ -13,13 +13,13 @@ public sealed class RoguelikeRoleRoomNotify : IMessage<RoguelikeRoleRoomNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 4;
+	public const int IndexFieldNumber = 14;
 
 	private int index_;
 
-	public const int RoleRoomIdsFieldNumber = 7;
+	public const int RoleRoomIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_roleRoomIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_roleRoomIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> roleRoomIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class RoguelikeRoleRoomNotify : IMessage<RoguelikeRoleRoomNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		roleRoomIds_.WriteTo(ref output, _repeated_roleRoomIds_codec);
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(Index);
 		}
-		roleRoomIds_.WriteTo(ref output, _repeated_roleRoomIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class RoguelikeRoleRoomNotify : IMessage<RoguelikeRoleRoomNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Index = input.ReadInt32();
-				break;
-			case 56u:
-			case 58u:
+			case 96u:
+			case 98u:
 				roleRoomIds_.AddEntriesFrom(ref input, _repeated_roleRoomIds_codec);
+				break;
+			case 112u:
+				Index = input.ReadInt32();
 				break;
 			}
 		}

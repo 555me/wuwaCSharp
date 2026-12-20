@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,20 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(152, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 152)]
 public class UKuroGameBudgetSubSystem : UWorldSubsystem, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetGamePaused_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bPaused;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetEnvInteractChange_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bEnableEnvInteract;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroGameBudget.KuroGameBudgetSubSystem";
 
 	private static nint _ClassPtr;
@@ -46,10 +31,6 @@ public class UKuroGameBudgetSubSystem : UWorldSubsystem, IUnrealUObject, IUnreal
 	internal static int __PropertyOffset_OnceTickWithPausedGameBudgets;
 
 	private TArray<TWeakObjectPtr<UObject>>? _OnceTickWithPausedGameBudgets;
-
-	private static nint __SetGamePaused_NativeFunctionPtr;
-
-	private static nint __SetEnvInteractChange_NativeFunctionPtr;
 
 	public TArray<TWeakObjectPtr<UObject>> ListenEnvInteractGameBudgets
 	{
@@ -118,23 +99,21 @@ public class UKuroGameBudgetSubSystem : UWorldSubsystem, IUnrealUObject, IUnreal
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetGamePaused(bool bPaused)
+	public void SetGamePaused(bool bPaused)
 	{
-		__SetGamePaused_FunctionParams* ptr = (__SetGamePaused_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetGamePaused_NativeFunctionPtr, ptr);
-		ptr->bPaused = bPaused;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetGamePaused_NativeFunctionPtr, ptr);
+		__SetGamePaused_Internal(NativePtr, bPaused);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetEnvInteractChange(bool bEnableEnvInteract)
+	public void SetEnvInteractChange(bool bEnableEnvInteract)
 	{
-		__SetEnvInteractChange_FunctionParams* ptr = (__SetEnvInteractChange_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetEnvInteractChange_NativeFunctionPtr, ptr);
-		ptr->bEnableEnvInteract = bEnableEnvInteract;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetEnvInteractChange_NativeFunctionPtr, ptr);
+		__SetEnvInteractChange_Internal(NativePtr, bEnableEnvInteract);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetGamePaused_Internal(nint @this, bool bPaused);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetEnvInteractChange_Internal(nint @this, bool bEnableEnvInteract);
 
 	static UKuroGameBudgetSubSystem()
 	{

@@ -236,7 +236,7 @@ public abstract class HeadStateViewBase : BattleVisibleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadExtraItem_003Ed__52 : IAsyncStateMachine
+	private struct _003CLoadExtraItem_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -291,7 +291,7 @@ public abstract class HeadStateViewBase : BattleVisibleChildView
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadExtraItem_003Ed__52>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadExtraItem_003Ed__53>(ref val, ref this);
 							return;
 						}
 						goto IL_00eb;
@@ -619,6 +619,10 @@ public abstract class HeadStateViewBase : BattleVisibleChildView
 		{
 			ClearChildViewData();
 		}
+		if (IsHideOrHiding)
+		{
+			TryApplyRecycleCallback();
+		}
 	}
 
 	public void DestroyHeadStateView()
@@ -668,6 +672,11 @@ public abstract class HeadStateViewBase : BattleVisibleChildView
 
 	protected override void OnAfterHide()
 	{
+		TryApplyRecycleCallback();
+	}
+
+	protected void TryApplyRecycleCallback()
+	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		if (HeadStateData == null && RecycleCallback != null)
 		{
@@ -693,18 +702,18 @@ public abstract class HeadStateViewBase : BattleVisibleChildView
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadExtraItem_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CLoadExtraItem_003Ed__53))]
 	protected UniTask<bool> LoadExtraItem(ExtraItemParams? param)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadExtraItem_003Ed__52 obj = default;
+		_003CLoadExtraItem_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.param = param;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadExtraItem_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadExtraItem_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -988,6 +997,8 @@ public abstract class HeadStateViewBase : BattleVisibleChildView
 		HeadStateData.BindOnHardnessHideChanged(OnHardnessHideChanged);
 		HeadStateData.BindOnHardnessActivated(OnHardnessActivated);
 		HeadStateData.BindOnRageActivated(OnRageActivated);
+		HeadStateData.BindOnFightTagChanged(OnFightTagChanged);
+		HeadStateData.BindOnScanTagChanged(OnScanTagChanged);
 		HeadStateData.BindOnHardnessChanged(OnHardnessChanged);
 		HeadStateData.BindOnVulnerabilityActivated(VulnerabilityActivated);
 		HeadStateData.BindOnLevelChanged(OnLevelChanged);
@@ -1075,6 +1086,14 @@ public abstract class HeadStateViewBase : BattleVisibleChildView
 	private void OnHardnessActivated(bool bTagExists)
 	{
 		OnHardnessAttributeChanged();
+	}
+
+	protected virtual void OnFightTagChanged(bool bTagExists)
+	{
+	}
+
+	protected virtual void OnScanTagChanged(bool bTagExists)
+	{
 	}
 
 	private void OnRageActivated(bool bTagExists)

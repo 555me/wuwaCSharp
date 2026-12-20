@@ -21,11 +21,6 @@ public struct IPlayerNewSplineMoveTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlayerNewSplineMoveTarget GetRootAsIPlayerNewSplineMoveTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIPlayerNewSplineMoveTarget(_bb, default);
@@ -47,53 +42,5 @@ public struct IPlayerNewSplineMoveTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPlayerNewSplineMoveTarget> CreateIPlayerNewSplineMoveTarget(FlatBufferBuilder builder, ENewSplineMoveTargetType Type = ENewSplineMoveTargetType.Player)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPlayerNewSplineMoveTarget(builder);
-	}
-
-	public static void StartIPlayerNewSplineMoveTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENewSplineMoveTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPlayerNewSplineMoveTarget> EndIPlayerNewSplineMoveTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlayerNewSplineMoveTarget>(builder.EndTable());
-	}
-
-	public IPlayerNewSplineMoveTargetT UnPack()
-	{
-		IPlayerNewSplineMoveTargetT playerNewSplineMoveTargetT = new IPlayerNewSplineMoveTargetT();
-		UnPackTo(playerNewSplineMoveTargetT);
-		return playerNewSplineMoveTargetT;
-	}
-
-	public void UnPackTo(IPlayerNewSplineMoveTargetT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPlayerNewSplineMoveTarget> Pack(FlatBufferBuilder builder, IPlayerNewSplineMoveTargetT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPlayerNewSplineMoveTarget(builder, _o.Type);
 	}
 }

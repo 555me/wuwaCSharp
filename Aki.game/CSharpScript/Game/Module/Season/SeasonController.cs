@@ -5,7 +5,6 @@ using AkiClient.Game.Aki.Core;
 using CSharpScript.Core.Framework;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Module.Season;
 
@@ -219,7 +218,7 @@ public class SeasonController : ControllerBase
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)349, (ELogAuthor)19, "切换回调抛异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)352, (ELogAuthor)19, "切换回调抛异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 		}
 	}
 
@@ -438,7 +437,7 @@ public class SeasonController : ControllerBase
 		UMaterialParameterCollection materialAsset = model.MaterialAsset;
 		Nullable timelineParamName = model.TimelineParamName;
 		BP_MainGameInstance_C? gameInstance = GlobalData.GameInstance;
-		UWorld val = ((gameInstance != null) ? UObjectExtensions.GetWorld((UObject)(object)gameInstance) : null);
+		UWorld val = ((gameInstance != null) ? UObjectGlobals.GetWorld((UObject)(object)gameInstance) : null);
 		if (materialAsset == null || !timelineParamName.HasValue || val == null)
 		{
 			return;
@@ -455,7 +454,7 @@ public class SeasonController : ControllerBase
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)349, (ELogAuthor)19, "写 MPC 失败", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)352, (ELogAuthor)19, "写 MPC 失败", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 		}
 	}
 

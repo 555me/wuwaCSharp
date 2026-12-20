@@ -85,7 +85,7 @@ public class TsAnimNotifyTriggerGuide : TsAnimNotifyBase, IUnrealUObject, IUnrea
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("EventGroupId", EventGroupId);
 		buffer[1] = ("GuideGroupId", num);
-		instance.Info((ELogModule)50, (ELogAuthor)65, "由蒙太奇触发的引导", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)52, (ELogAuthor)65, "由蒙太奇触发的引导", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 

@@ -4,9 +4,11 @@ public class ISkipToLevelPlayNode_SetValue
 {
 	public EGmCommand Type;
 
-	public int LevelPlayId;
+	public string LevelPlayId;
 
 	public int ChildQuestId;
 
 	public bool IsTeleport;
+
+	public bool? IsFastMode;
 }

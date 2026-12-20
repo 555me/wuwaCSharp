@@ -87,11 +87,11 @@ public class RealThinkingAnalyticsReporter : Singleton
 				OnCalibrateDelegate = DelegateUtils.ToManualReleaseDelegate<FOnTimeCalibrated>((Delegate)new Action<int>(OnCalibrate));
 			}
 			UThinkingAnalytics.CalibrateTime(ref OnCalibrateDelegate, 0);
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)9, "数数上报实例已重新创建！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)9, "数数上报实例已重新创建！", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)9, "未找到 " + text + " 对应的数数上报配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)9, "未找到 " + text + " 对应的数数上报配置", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -104,7 +104,7 @@ public class RealThinkingAnalyticsReporter : Singleton
 	{
 		if (!UThinkingAnalytics.HasInstanceTimeCalibrated(index))
 		{
-			Log.Instance.Info((ELogModule)137, (ELogAuthor)9, "数数上报时间校准失败，可以因为以下问题导致：1.CDN数数上报配置错误；2.网络原因连接不上。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)140, (ELogAuthor)9, "数数上报时间校准失败，可以因为以下问题导致：1.CDN数数上报配置错误；2.网络原因连接不上。", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

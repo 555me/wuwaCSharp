@@ -65,7 +65,7 @@ public class EffectManagerBusinessProxy : Singleton
 		{
 			if (EffectSystem.Instance.IsValid(item))
 			{
-				Log.Instance.Info((ELogModule)77, (ELogAuthor)26, "Effect Recycled By Burst", new ReadOnlySpan<(string, object)>(("path", (object)EffectSystem.Instance.GetPath(item))));
+				Log.Instance.Info((ELogModule)79, (ELogAuthor)26, "Effect Recycled By Burst", new ReadOnlySpan<(string, object)>(("path", (object)EffectSystem.Instance.GetPath(item))));
 				EffectSystem.Instance.StopEffectById(item, "[EffectManagerBusinessProxy.OnCharUseSkill]", immediately: true);
 			}
 		}

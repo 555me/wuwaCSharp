@@ -224,7 +224,7 @@ public class RoguelikeController : UiControllerBase
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("unloads", _003C_003E8__1.unloads);
 								buffer[1] = ("newLoads", _003C_003E8__1.newLoads);
-								instance.Error((ELogModule)217, (ELogAuthor)8, "肉鸽副本子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)220, (ELogAuthor)8, "肉鸽副本子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
 							}
 							else
 							{
@@ -352,7 +352,7 @@ public class RoguelikeController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("unloads", unloads);
 				buffer[1] = ("newLoads", newLoads);
-				instance.Error((ELogModule)217, (ELogAuthor)8, "肉鸽副本子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)220, (ELogAuthor)8, "肉鸽副本子关卡加载失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -403,7 +403,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikeChooseData roguelikeChooseDataById = RoguelikeModel.Instance.GetRoguelikeChooseDataById(index);
 				if (roguelikeChooseDataById == null)
 				{
-					Log.Instance.Error((ELogModule)217, (ELogAuthor)8, "没有肉鸽界面数据!", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)220, (ELogAuthor)8, "没有肉鸽界面数据!", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -415,7 +415,7 @@ public class RoguelikeController : UiControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("BindId:", index);
 						buffer[1] = ("Data:", roguelikeChooseDataById);
-						instance.Info((ELogModule)217, (ELogAuthor)35, "肉鸽选择界面数据:", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)220, (ELogAuthor)35, "肉鸽选择界面数据:", (ReadOnlySpan<(string, object)>)buffer);
 						val = UiManager.Instance.OpenViewAsync(viewNameByGainType.Value, roguelikeChooseDataById).GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -529,7 +529,7 @@ public class RoguelikeController : UiControllerBase
 					{
 						val2.Index = -1;
 					}
-					val3 = Net.Instance.CallAsync((ERequestMessageId)25554, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)15003, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -826,7 +826,7 @@ public class RoguelikeController : UiControllerBase
 				{
 					RogueArchiveListRequest val = RogueArchiveListRequest.Create();
 					val.SeasonId = seasonId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28324, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27755, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -848,7 +848,7 @@ public class RoguelikeController : UiControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26762);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20413);
 					result = new List<RogueArchiveInfoData>();
 				}
 				else
@@ -930,7 +930,7 @@ public class RoguelikeController : UiControllerBase
 				{
 					RogueArchiveSaveRequest val = RogueArchiveSaveRequest.Create();
 					val.SlotId = slotId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20091, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24484, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -948,7 +948,7 @@ public class RoguelikeController : UiControllerBase
 				RogueArchiveSaveResponse val3 = (RogueArchiveSaveResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29633);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26562);
 					result = false;
 				}
 				else
@@ -1022,7 +1022,7 @@ public class RoguelikeController : UiControllerBase
 					RoguelikeGiveUpGainRequest val = RoguelikeGiveUpGainRequest.Create();
 					val.BindId = bindId;
 					val.Layer = RoguelikeModel.Instance.CurRoomCount;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29402, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23211, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1040,7 +1040,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikeGiveUpGainResponse val3 = (RoguelikeGiveUpGainResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29402);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23211);
 				}
 				else
 				{
@@ -1109,7 +1109,7 @@ public class RoguelikeController : UiControllerBase
 				if (num != 0)
 				{
 					RoguelikeGotoNextRoomRequest val = new RoguelikeGotoNextRoomRequest();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20444, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23373, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1127,7 +1127,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikeGotoNextRoomResponse val3 = (RoguelikeGotoNextRoomResponse)val2.GetResult();
 				if (val3 == null || (int)val3.ErrorCode != 0)
 				{
-					Log.Instance.Error((ELogModule)217, (ELogAuthor)8, "肉鸽副本进入下个房间失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)220, (ELogAuthor)8, "肉鸽副本进入下个房间失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else if (RoguelikeModel.Instance.CheckInRoguelike())
 				{
@@ -1199,7 +1199,7 @@ public class RoguelikeController : UiControllerBase
 				{
 					RogueInstExtraInfoRequest val = RogueInstExtraInfoRequest.Create();
 					val.SeasonId = seasonId ?? ActivityRogueController.Instance.GetCurrentActivityData().SeasonData.SeasonId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28775, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16038, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1217,7 +1217,7 @@ public class RoguelikeController : UiControllerBase
 				RogueInstExtraInfoResponse val3 = (RogueInstExtraInfoResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28775);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16038);
 					result = null;
 				}
 				else
@@ -1285,7 +1285,7 @@ public class RoguelikeController : UiControllerBase
 				if (num != 0)
 				{
 					RoguelikeLastInfoRequest val = RoguelikeLastInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17013, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24375, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1371,7 +1371,7 @@ public class RoguelikeController : UiControllerBase
 					val.InstId = instanceId;
 					val.Entries.AddRange((IEnumerable<int>)entries);
 					val.SeasonId = ActivityRogueController.Instance.GetCurrentActivityData().SeasonData.SeasonId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24745, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17397, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1389,7 +1389,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikePopularEntriesChangeResponse val3 = (RoguelikePopularEntriesChangeResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24745);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17397);
 				}
 				EventSystem.Instance.Emit(EEventName.RoguelikePopularEntriesChange, (IReadOnlyList<int>)entries);
 			}
@@ -1459,7 +1459,7 @@ public class RoguelikeController : UiControllerBase
 					RoguelikePopularEntriesInfoRequest val = RoguelikePopularEntriesInfoRequest.Create();
 					val.InstId = instanceId;
 					val.SeasonId = ActivityRogueController.Instance.GetCurrentActivityData().SeasonData.SeasonId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26192, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29960, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1477,7 +1477,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikePopularEntriesInfoResponse val3 = (RoguelikePopularEntriesInfoResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26192);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29960);
 					result = val3;
 				}
 				else
@@ -1553,7 +1553,7 @@ public class RoguelikeController : UiControllerBase
 					RoguelikeRoleRoomSelectRequest val = RoguelikeRoleRoomSelectRequest.Create();
 					val.RoleRoomId = roomId;
 					val.Index = index;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18165, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16612, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1571,7 +1571,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikeRoleRoomSelectResponse val3 = (RoguelikeRoleRoomSelectResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15944);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24885);
 					result = false;
 				}
 				else
@@ -1647,7 +1647,7 @@ public class RoguelikeController : UiControllerBase
 					RoguelikeSeasonRewardReceiveRequest val = RoguelikeSeasonRewardReceiveRequest.Create();
 					val.SeasonId = seasonId.GetValueOrDefault();
 					val.Index.AddRange((IEnumerable<int>)indexList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20035, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17572, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1665,7 +1665,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikeSeasonRewardReceiveResponse val3 = (RoguelikeSeasonRewardReceiveResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18258);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18363);
 					result = false;
 				}
 				else
@@ -1750,7 +1750,7 @@ public class RoguelikeController : UiControllerBase
 					val.SeasonId = ActivityRogueController.Instance.GetCurrentActivityData().SeasonData.SeasonId;
 					RoguelikeModel.Instance.CurDungeonId = instanceId;
 					BlackScreenController.Instance.AddBlackScreen("None", "LeaveScene");
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22052, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25017, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1769,7 +1769,7 @@ public class RoguelikeController : UiControllerBase
 				BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22991);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26761);
 					InstanceDungeonEntranceController.Instance.RevertEntranceFlowStep();
 					result = false;
 				}
@@ -1844,7 +1844,7 @@ public class RoguelikeController : UiControllerBase
 				{
 					RoguelikeTalentInfoRequest val = RoguelikeTalentInfoRequest.Create();
 					val.SeasonId = seasonId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17548, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28921, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1862,7 +1862,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikeTalentInfoResponse val3 = (RoguelikeTalentInfoResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29814);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16949);
 				}
 				else
 				{
@@ -1949,7 +1949,7 @@ public class RoguelikeController : UiControllerBase
 				{
 					RoguelikeTalentLevelUpRequest val = RoguelikeTalentLevelUpRequest.Create();
 					val.SkillId = skillId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29178, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18502, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1967,7 +1967,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikeTalentLevelUpResponse val3 = (RoguelikeTalentLevelUpResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24087);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22974);
 				}
 				else
 				{
@@ -2043,7 +2043,7 @@ public class RoguelikeController : UiControllerBase
 					RoguelikeTokenReceiveRequest val = RoguelikeTokenReceiveRequest.Create();
 					val.SeasonId = seasonId;
 					val.Id = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18099, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29833, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -2061,7 +2061,7 @@ public class RoguelikeController : UiControllerBase
 				RoguelikeTokenReceiveResponse val3 = (RoguelikeTokenReceiveResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18099);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29833);
 					result = false;
 				}
 				else
@@ -2156,7 +2156,7 @@ public class RoguelikeController : UiControllerBase
 					RoguelikeTrialRoleInfoRequest val2 = RoguelikeTrialRoleInfoRequest.Create();
 					val2.SeasonId = ActivityRogueController.Instance.GetCurrentActivityData().SeasonData.SeasonId;
 					val2.InstIds.AddRange((IEnumerable<int>)instanceIdList);
-					val3 = Net.Instance.CallAsync((ERequestMessageId)19261, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)17022, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -2175,7 +2175,7 @@ public class RoguelikeController : UiControllerBase
 				_003Cresponse_003E5__2 = (RoguelikeTrialRoleInfoResponse)result;
 				if ((int)_003Cresponse_003E5__2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(_003Cresponse_003E5__2.ErrorCode, 19261);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(_003Cresponse_003E5__2.ErrorCode, 17022);
 				}
 				List<int> list = new List<int>();
 				IEnumerator<RogueInstRoleData> enumerator = _003Cresponse_003E5__2.RogueInstRoleDatas.GetEnumerator();
@@ -2495,7 +2495,7 @@ public class RoguelikeController : UiControllerBase
 		case 7:
 			return EUiViewName.RoguelikeSelectSpecialView;
 		default:
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)8, "当前增益类型没有对应的界面数据", new ReadOnlySpan<(string, object)>(("type", (object)((object)type/*cast due to constrained. prefix*/).ToString())));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)8, "当前增益类型没有对应的界面数据", new ReadOnlySpan<(string, object)>(("type", (object)((object)type/*cast due to constrained. prefix*/).ToString())));
 			return null;
 		}
 	}
@@ -2610,7 +2610,7 @@ public class RoguelikeController : UiControllerBase
 		RoguelikeRefreshGainRequest val = RoguelikeRefreshGainRequest.Create();
 		val.BindId = bindId;
 		val.Layer = RoguelikeModel.Instance.CurRoomCount;
-		Net.Instance.Call((ERequestMessageId)20860, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17206, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2652,7 +2652,7 @@ public class RoguelikeController : UiControllerBase
 		RogueSeasonData seasonData = ActivityRogueController.Instance.GetCurrentActivityData().SeasonData;
 		if (seasonData == null)
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)35, "打开副本选择界面时肉鸽赛季数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)35, "打开副本选择界面时肉鸽赛季数据为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Nullable rogueSeasonConfigById = RoguelikeConfig.Instance.GetRogueSeasonConfigById(seasonData.SeasonId);
@@ -2880,7 +2880,7 @@ public class RoguelikeController : UiControllerBase
 		}
 		bool isGuideDungeon = RoguelikeModel.Instance.CheckIsGuideDungeon();
 		RoguelikeQuitRequest val = RoguelikeQuitRequest.Create();
-		Net.Instance.Call((ERequestMessageId)18528, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20350, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2889,7 +2889,7 @@ public class RoguelikeController : UiControllerBase
 			RoguelikeQuitResponse val2 = (RoguelikeQuitResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18512);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18384);
 			}
 			IsFromRogueToNormal = !isGuideDungeon;
 			InstanceDungeonModel.Instance.ClearInstanceDungeonInfo();
@@ -2905,7 +2905,7 @@ public class RoguelikeController : UiControllerBase
 		}
 		RoguelikeResultRequest val = RoguelikeResultRequest.Create();
 		val.InstId = instId;
-		Net.Instance.Call((ERequestMessageId)20242, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26410, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2914,7 +2914,7 @@ public class RoguelikeController : UiControllerBase
 			RoguelikeResultResponse val2 = (RoguelikeResultResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15568);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16736);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -2982,7 +2982,7 @@ public class RoguelikeController : UiControllerBase
 		{
 			request.BindId = -2;
 		}
-		Net.Instance.Call((ERequestMessageId)18731, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24318, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2994,11 +2994,11 @@ public class RoguelikeController : UiControllerBase
 			RoguelikeChooseDataResultResponse val = (RoguelikeChooseDataResultResponse)msg;
 			if ((int)val.ErrorCode == 1100238)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 18731, (IReadOnlyList<string>?)val.ErrorParams, showToScreen: false);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 24318, (IReadOnlyList<string>?)val.ErrorParams, showToScreen: false);
 			}
 			else if ((int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 18731, (IReadOnlyList<string>?)val.ErrorParams);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 24318, (IReadOnlyList<string>?)val.ErrorParams);
 			}
 			else
 			{
@@ -3058,7 +3058,7 @@ public class RoguelikeController : UiControllerBase
 	public void RoguelikeAchieveGiveUpRequest(Action<bool>? callback = null)
 	{
 		RogueTowerTrialGiveUpTempArchiveRequest val = RogueTowerTrialGiveUpTempArchiveRequest.Create();
-		Net.Instance.Call((ERequestMessageId)20363, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26327, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3067,7 +3067,7 @@ public class RoguelikeController : UiControllerBase
 			RogueTowerTrialGiveUpTempArchiveResponse val2 = (RogueTowerTrialGiveUpTempArchiveResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25299);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23975);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -3096,7 +3096,7 @@ public class RoguelikeController : UiControllerBase
 		RogueTowerTrialStartRequest val = RogueTowerTrialStartRequest.Create();
 		val.InstId = instId;
 		val.SlotId = slotId;
-		Net.Instance.Call((ERequestMessageId)24725, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28171, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3105,7 +3105,7 @@ public class RoguelikeController : UiControllerBase
 			RogueTowerTrialStartResponse val2 = (RogueTowerTrialStartResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23092);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29139);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -3119,7 +3119,7 @@ public class RoguelikeController : UiControllerBase
 	{
 		RogueTowerTrialSelectBossRequest val = RogueTowerTrialSelectBossRequest.Create();
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)22870, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20492, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3128,7 +3128,7 @@ public class RoguelikeController : UiControllerBase
 			RogueTowerTrialSelectBossResponse val2 = (RogueTowerTrialSelectBossResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28302);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17744);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -3142,7 +3142,7 @@ public class RoguelikeController : UiControllerBase
 	{
 		RogueTowerTrialResultRequest val = RogueTowerTrialResultRequest.Create();
 		val.InstId = instId;
-		Net.Instance.Call((ERequestMessageId)19883, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28308, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3151,7 +3151,7 @@ public class RoguelikeController : UiControllerBase
 			RogueTowerTrialResultResponse val2 = (RogueTowerTrialResultResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19217);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16171);
 				OpenRoguelikeBossChallengeResultView(instId, null);
 				callback?.Invoke(obj: false);
 			}
@@ -3165,37 +3165,37 @@ public class RoguelikeController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29131, (Action<IMessage, CallbackStatus>)RoguelikeSubLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)15467, (Action<IMessage, CallbackStatus>)OnRogueInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)26262, (Action<IMessage, CallbackStatus>)RoguelikeChooseDataNotify);
-		Net.Instance.Register((ENotifyMessageId)18663, (Action<IMessage, CallbackStatus>)RoguelikeRoomInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)22995, (Action<IMessage, CallbackStatus>)RoguelikeResultNotify);
-		Net.Instance.Register((ENotifyMessageId)17875, (Action<IMessage, CallbackStatus>)RoguelikeTalentUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)29861, (Action<IMessage, CallbackStatus>)RoguelikeCurrencyNotify);
-		Net.Instance.Register((ENotifyMessageId)24300, (Action<IMessage, CallbackStatus>)RoguelikeCurrencyUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17169, (Action<IMessage, CallbackStatus>)OnRoguelikeEventGainNotify);
-		Net.Instance.Register((ENotifyMessageId)22913, (Action<IMessage, CallbackStatus>)RoguelikeGainDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26103, (Action<IMessage, CallbackStatus>)RoguelikeRoleRoomNotify);
-		Net.Instance.Register((ENotifyMessageId)24206, (Action<IMessage, CallbackStatus>)OnRogueBlackFlowerNotify);
-		Net.Instance.Register((ENotifyMessageId)16751, (Action<IMessage, CallbackStatus>)OnRogueTowerTrialSelectBossNotify);
-		Net.Instance.Register((ENotifyMessageId)20375, (Action<IMessage, CallbackStatus>)OnRogueTowerTrialResultNotify);
+		Net.Instance.Register((ENotifyMessageId)27290, (Action<IMessage, CallbackStatus>)RoguelikeSubLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)27208, (Action<IMessage, CallbackStatus>)OnRogueInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)20546, (Action<IMessage, CallbackStatus>)RoguelikeChooseDataNotify);
+		Net.Instance.Register((ENotifyMessageId)17458, (Action<IMessage, CallbackStatus>)RoguelikeRoomInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)25457, (Action<IMessage, CallbackStatus>)RoguelikeResultNotify);
+		Net.Instance.Register((ENotifyMessageId)17156, (Action<IMessage, CallbackStatus>)RoguelikeTalentUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)19024, (Action<IMessage, CallbackStatus>)RoguelikeCurrencyNotify);
+		Net.Instance.Register((ENotifyMessageId)22344, (Action<IMessage, CallbackStatus>)RoguelikeCurrencyUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)21590, (Action<IMessage, CallbackStatus>)OnRoguelikeEventGainNotify);
+		Net.Instance.Register((ENotifyMessageId)27118, (Action<IMessage, CallbackStatus>)RoguelikeGainDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15645, (Action<IMessage, CallbackStatus>)RoguelikeRoleRoomNotify);
+		Net.Instance.Register((ENotifyMessageId)24936, (Action<IMessage, CallbackStatus>)OnRogueBlackFlowerNotify);
+		Net.Instance.Register((ENotifyMessageId)26553, (Action<IMessage, CallbackStatus>)OnRogueTowerTrialSelectBossNotify);
+		Net.Instance.Register((ENotifyMessageId)17667, (Action<IMessage, CallbackStatus>)OnRogueTowerTrialResultNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29131);
-		Net.Instance.UnRegister((ENotifyMessageId)15467);
-		Net.Instance.UnRegister((ENotifyMessageId)26262);
-		Net.Instance.UnRegister((ENotifyMessageId)18663);
-		Net.Instance.UnRegister((ENotifyMessageId)22995);
-		Net.Instance.UnRegister((ENotifyMessageId)17875);
-		Net.Instance.UnRegister((ENotifyMessageId)29861);
-		Net.Instance.UnRegister((ENotifyMessageId)24300);
-		Net.Instance.UnRegister((ENotifyMessageId)17169);
-		Net.Instance.UnRegister((ENotifyMessageId)26103);
-		Net.Instance.UnRegister((ENotifyMessageId)22913);
-		Net.Instance.UnRegister((ENotifyMessageId)16751);
-		Net.Instance.UnRegister((ENotifyMessageId)20375);
+		Net.Instance.UnRegister((ENotifyMessageId)27290);
+		Net.Instance.UnRegister((ENotifyMessageId)27208);
+		Net.Instance.UnRegister((ENotifyMessageId)20546);
+		Net.Instance.UnRegister((ENotifyMessageId)17458);
+		Net.Instance.UnRegister((ENotifyMessageId)25457);
+		Net.Instance.UnRegister((ENotifyMessageId)17156);
+		Net.Instance.UnRegister((ENotifyMessageId)19024);
+		Net.Instance.UnRegister((ENotifyMessageId)22344);
+		Net.Instance.UnRegister((ENotifyMessageId)21590);
+		Net.Instance.UnRegister((ENotifyMessageId)15645);
+		Net.Instance.UnRegister((ENotifyMessageId)27118);
+		Net.Instance.UnRegister((ENotifyMessageId)26553);
+		Net.Instance.UnRegister((ENotifyMessageId)17667);
 	}
 
 	private void OnRogueBlackFlowerNotify(IMessage? msg, CallbackStatus? status)
@@ -3206,7 +3206,7 @@ public class RoguelikeController : UiControllerBase
 		RogueSeasonData val = ActivityRogueController.Instance.GetCurrentActivityData()?.SeasonData;
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)35, "领取黒石花奖励失败，赛季数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)35, "领取黒石花奖励失败，赛季数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int num = val.BlackFlowerMaxCount - val.BlackFlowerUseCount;
@@ -3399,7 +3399,7 @@ public class RoguelikeController : UiControllerBase
 		}
 		reference = ("RoomType", item);
 		buffer[3] = ("Progress", val.CurLayer + "/" + val.MaxLayer);
-		instance5.Info((ELogModule)217, (ELogAuthor)38, "[经典肉鸽] 房间信息变更", (ReadOnlySpan<(string, object)>)buffer);
+		instance5.Info((ELogModule)220, (ELogAuthor)38, "[经典肉鸽] 房间信息变更", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void OnRogueInfoNotify(IMessage? msg, CallbackStatus? _)
@@ -3419,7 +3419,7 @@ public class RoguelikeController : UiControllerBase
 			ref(string, object) reference = ref buffer[1];
 			RogueGainEntry roleEntry = val.RoguelikeInstInfo.RoleEntry;
 			reference = ("Role", (roleEntry != null) ? new int?(roleEntry.ConfigId) : ((int?)null));
-			instance.Info((ELogModule)217, (ELogAuthor)38, "[经典肉鸽] 进入玩法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)220, (ELogAuthor)38, "[经典肉鸽] 进入玩法", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -3480,7 +3480,7 @@ public class RoguelikeController : UiControllerBase
 		RogueBlackFlowerRequest val = RogueBlackFlowerRequest.Create();
 		val.EntityConfigId = entityId;
 		val.Ret = isReceive;
-		Net.Instance.Call((ERequestMessageId)24506, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28406, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3489,7 +3489,7 @@ public class RoguelikeController : UiControllerBase
 			RogueBlackFlowerResponse val2 = (RogueBlackFlowerResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19376);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28733);
 			}
 		}), 0);
 	}
@@ -3625,7 +3625,7 @@ public class RoguelikeController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("index", index);
 				buffer[1] = ("notify", notify);
-				instance.Error((ELogModule)217, (ELogAuthor)8, "CreateCloseViewCallBack err", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)220, (ELogAuthor)8, "CreateCloseViewCallBack err", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (index >= rogueUnits.Count)
 			{

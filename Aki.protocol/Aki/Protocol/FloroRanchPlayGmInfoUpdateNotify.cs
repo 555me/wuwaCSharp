@@ -13,9 +13,9 @@ public sealed class FloroRanchPlayGmInfoUpdateNotify : IMessage<FloroRanchPlayGm
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 9;
+	public const int TaskFieldNumber = 8;
 
-	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(74u, FloroRanchPlayTask.Parser);
+	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(66u, FloroRanchPlayTask.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayTask> task_ = new RepeatedField<FloroRanchPlayTask>();
 
@@ -160,7 +160,7 @@ public sealed class FloroRanchPlayGmInfoUpdateNotify : IMessage<FloroRanchPlayGm
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -73,7 +73,7 @@ public class CharacterTriggerComponent : EntityComponent, IStaticVariableResette
 		return true;
 	}
 
-	public int AddTrigger(ITriggerConfig? config, TTriggerCallback callback, TTriggerChecker? checker = null)
+	public int AddTrigger(ITriggerConfig? config, TTriggerCallback callback, TTriggerChecker? checker = null, long instigatorId = 0L)
 	{
 		if (config == null)
 		{
@@ -105,6 +105,7 @@ public class CharacterTriggerComponent : EntityComponent, IStaticVariableResette
 				return -1;
 			}
 			trigger.OnInitParams(config.Preset);
+			trigger.SetInstigatorId(instigatorId);
 			TriggerMap[num] = trigger;
 			return num;
 		}
@@ -480,6 +481,11 @@ public class CharacterTriggerComponent : EntityComponent, IStaticVariableResette
 					num = Math.Min(num, (double)args[i]);
 				}
 				return TFormulaValue.FromDouble(num);
+			},
+			["GetVirtualHp"] = (TFormulaValue[] args) =>
+			{
+				CombatValComponent component = ((Entity)args[0]).GetComponent<CombatValComponent>();
+				return (component != null) ? TFormulaValue.FromInt((int)component.GetValue((CombatValType)1)) : TFormulaValue.FromInt(0);
 			}
 		};
 	}

@@ -8,5 +8,6 @@ public enum ETurntableConnectorDisk
 	Disk0,
 	Disk1,
 	Disk2,
-	Disk3
+	Disk3,
+	DiskOuter
 }

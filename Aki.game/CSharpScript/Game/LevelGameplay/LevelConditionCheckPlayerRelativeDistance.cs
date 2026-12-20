@@ -17,26 +17,26 @@ public class LevelConditionCheckPlayerRelativeDistance : LevelConditionBase
 		WorldEntity worldEntity = CreatureModel.Instance.GetEntityByPbDataId(targetEntityId)?.Entity;
 		if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeDistance: 未找到目标实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeDistance: 未找到目标实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
 			return false;
 		}
 		BaseActorComponent component = ((Entity)worldEntity).GetComponent<BaseActorComponent>();
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeDistance: 目标实体缺少BaseActorComponent组件", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeDistance: 目标实体缺少BaseActorComponent组件", new ReadOnlySpan<(string, object)>(("pbDataId", (object)targetEntityId)));
 			return false;
 		}
 		Vector val2 = Vector.Create((IVector)(object)component.ActorLocationProxy);
 		WorldEntity worldEntity2 = SceneTeamModel.Instance?.GetCurrentEntity?.Entity;
 		if (worldEntity2 == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeDistance: 未找到当前角色实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeDistance: 未找到当前角色实体", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		BaseActorComponent component2 = ((Entity)worldEntity2).GetComponent<BaseActorComponent>();
 		if (component2 == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeDistance: 当前角色实体缺少BaseActorComponent组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)32, "LevelConditionCheckPlayerRelativeDistance: 当前角色实体缺少BaseActorComponent组件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		double num = Vector.Distance(Vector.Create((IVector)(object)component2.ActorLocationProxy), val2);

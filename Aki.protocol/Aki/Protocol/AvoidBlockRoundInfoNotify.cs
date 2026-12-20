@@ -21,13 +21,13 @@ public sealed class AvoidBlockRoundInfoNotify : IMessage<AvoidBlockRoundInfoNoti
 
 	private int historyScore_;
 
-	public const int RewardIdFieldNumber = 1;
+	public const int RewardIdFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_rewardId_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_rewardId_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> rewardId_ = new RepeatedField<int>();
 
-	public const int HistoryPassFieldNumber = 13;
+	public const int HistoryPassFieldNumber = 11;
 
 	private bool historyPass_;
 
@@ -204,7 +204,7 @@ public sealed class AvoidBlockRoundInfoNotify : IMessage<AvoidBlockRoundInfoNoti
 		}
 		if (HistoryPass)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(HistoryPass);
 		}
 		if (HistoryScore != 0)
@@ -285,14 +285,14 @@ public sealed class AvoidBlockRoundInfoNotify : IMessage<AvoidBlockRoundInfoNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
+			case 48u:
+			case 50u:
 				rewardId_.AddEntriesFrom(ref input, _repeated_rewardId_codec);
 				break;
 			case 64u:
 				InstId = input.ReadInt32();
 				break;
-			case 104u:
+			case 88u:
 				HistoryPass = input.ReadBool();
 				break;
 			case 120u:

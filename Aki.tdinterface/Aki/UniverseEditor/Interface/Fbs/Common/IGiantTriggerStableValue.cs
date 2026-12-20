@@ -34,11 +34,6 @@ public struct IGiantTriggerStableValue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGiantTriggerStableValue GetRootAsIGiantTriggerStableValue(ByteBuffer _bb)
 	{
 		return GetRootAsIGiantTriggerStableValue(_bb, default);
@@ -80,78 +75,5 @@ public struct IGiantTriggerStableValue : IFlatbufferObject
 	public IGiantStableValueTotal StableValueOptionAsIGiantStableValueTotal()
 	{
 		return this.StableValueOption<IGiantStableValueTotal>().Value;
-	}
-
-	public static Offset<IGiantTriggerStableValue> CreateIGiantTriggerStableValue(FlatBufferBuilder builder, EGiantTriggerType Type = EGiantTriggerType.RoleState, TGiantStableValue StableValueOption_type = TGiantStableValue.NONE, int StableValueOptionOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddStableValueOption(builder, StableValueOptionOffset);
-		AddStableValueOptionType(builder, StableValueOption_type);
-		AddType(builder, Type);
-		return EndIGiantTriggerStableValue(builder);
-	}
-
-	public static void StartIGiantTriggerStableValue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGiantTriggerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddStableValueOptionType(FlatBufferBuilder builder, TGiantStableValue stableValueOptionType)
-	{
-		builder.AddByte(1, (byte)stableValueOptionType, (byte)0);
-	}
-
-	public static void AddStableValueOption(FlatBufferBuilder builder, int stableValueOptionOffset)
-	{
-		builder.AddOffset(2, stableValueOptionOffset, 0);
-	}
-
-	public static Offset<IGiantTriggerStableValue> EndIGiantTriggerStableValue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGiantTriggerStableValue>(builder.EndTable());
-	}
-
-	public IGiantTriggerStableValueT UnPack()
-	{
-		IGiantTriggerStableValueT giantTriggerStableValueT = new IGiantTriggerStableValueT();
-		UnPackTo(giantTriggerStableValueT);
-		return giantTriggerStableValueT;
-	}
-
-	public void UnPackTo(IGiantTriggerStableValueT _o)
-	{
-		_o.Type = Type;
-		_o.StableValueOption = new TGiantStableValueUnion();
-		_o.StableValueOption.Type = StableValueOptionType;
-		switch (StableValueOptionType)
-		{
-		case TGiantStableValue.IGiantStableValueRegion:
-			_o.StableValueOption.Value = (this.StableValueOption<IGiantStableValueRegion>().HasValue ? this.StableValueOption<IGiantStableValueRegion>().Value.UnPack() : null);
-			break;
-		case TGiantStableValue.IGiantStableValueTotal:
-			_o.StableValueOption.Value = (this.StableValueOption<IGiantStableValueTotal>().HasValue ? this.StableValueOption<IGiantStableValueTotal>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IGiantTriggerStableValue> Pack(FlatBufferBuilder builder, IGiantTriggerStableValueT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TGiantStableValue stableValueOption_type = ((_o.StableValueOption != null) ? _o.StableValueOption.Type : TGiantStableValue.NONE);
-		int stableValueOptionOffset = ((_o.StableValueOption != null) ? TGiantStableValueUnion.Pack(builder, _o.StableValueOption) : 0);
-		return CreateIGiantTriggerStableValue(builder, _o.Type, stableValueOption_type, stableValueOptionOffset);
 	}
 }

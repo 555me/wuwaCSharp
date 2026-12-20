@@ -1,4 +1,5 @@
 using System;
+using Aki.Game.LevelGamePlay.SceneInteractEntityPart.View;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.LevelGamePlay.LevelPickControl;
 using CSharpScript.Game.Module.BattleUi;
@@ -54,7 +55,7 @@ public class InteractionInputDistribute : InputDistributeSetup
 			SetInputDistributeTags(new string[2] { "UiInputRoot.MouseInputTag", "UiInputRoot.Navigation" });
 			return true;
 		}
-		if (!UiManager.Instance.IsViewOpen(EUiViewName.InteractionHintView) && !BattleUiModel.Instance.ExistBattleInteract())
+		if (!UiManager.Instance.IsViewOpen(EUiViewName.InteractionHintView) && !BattleUiModel.Instance.ExistBattleInteract() && !EntityPartMultiPointViewController.Instance.HasInteractionInput())
 		{
 			return false;
 		}

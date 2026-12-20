@@ -13,9 +13,9 @@ public sealed class AiControlSwitchNotify : IMessage<AiControlSwitchNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AiControlSwitchInfosFieldNumber = 6;
+	public const int AiControlSwitchInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<AiControlSwitch> _repeated_aiControlSwitchInfos_codec = FieldCodec.ForMessage<AiControlSwitch>(50u, AiControlSwitch.Parser);
+	private static readonly FieldCodec<AiControlSwitch> _repeated_aiControlSwitchInfos_codec = FieldCodec.ForMessage<AiControlSwitch>(122u, AiControlSwitch.Parser);
 
 	private readonly RepeatedField<AiControlSwitch> aiControlSwitchInfos_ = new RepeatedField<AiControlSwitch>();
 
@@ -160,7 +160,7 @@ public sealed class AiControlSwitchNotify : IMessage<AiControlSwitchNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,13 +13,13 @@ public sealed class UpdatePlayerAllFightRoleNotify : IMessage<UpdatePlayerAllFig
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 15;
+	public const int PlayerIdFieldNumber = 11;
 
 	private int playerId_;
 
-	public const int FightRoleInfosFieldNumber = 14;
+	public const int FightRoleInfosFieldNumber = 13;
 
-	private static readonly FieldCodec<FightRoleInformation> _repeated_fightRoleInfos_codec = FieldCodec.ForMessage<FightRoleInformation>(114u, FightRoleInformation.Parser);
+	private static readonly FieldCodec<FightRoleInformation> _repeated_fightRoleInfos_codec = FieldCodec.ForMessage<FightRoleInformation>(106u, FightRoleInformation.Parser);
 
 	private readonly RepeatedField<FightRoleInformation> fightRoleInfos_ = new RepeatedField<FightRoleInformation>();
 
@@ -142,12 +142,12 @@ public sealed class UpdatePlayerAllFightRoleNotify : IMessage<UpdatePlayerAllFig
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		fightRoleInfos_.WriteTo(ref output, _repeated_fightRoleInfos_codec);
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(PlayerId);
 		}
+		fightRoleInfos_.WriteTo(ref output, _repeated_fightRoleInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class UpdatePlayerAllFightRoleNotify : IMessage<UpdatePlayerAllFig
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 114u:
-				fightRoleInfos_.AddEntriesFrom(ref input, _repeated_fightRoleInfos_codec);
-				break;
-			case 120u:
+			case 88u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 106u:
+				fightRoleInfos_.AddEntriesFrom(ref input, _repeated_fightRoleInfos_codec);
 				break;
 			}
 		}

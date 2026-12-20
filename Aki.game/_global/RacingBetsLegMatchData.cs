@@ -138,7 +138,7 @@ public class RacingBetsLegMatchData
 		buffer[4] = ("BetsEndTimeInternal", BetsEndTimeInternal);
 		buffer[5] = ("MatchStartTimeInternal", MatchStartTimeInternal);
 		buffer[6] = ("MatchEndTimeInternal", MatchEndTimeInternal);
-		instance.Info((ELogModule)239, (ELogAuthor)79, "RacingBetsLegMatchData Init", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)242, (ELogAuthor)79, "RacingBetsLegMatchData Init", (ReadOnlySpan<(string, object)>)buffer);
 		Refresh(legMatchInfo);
 	}
 
@@ -154,7 +154,7 @@ public class RacingBetsLegMatchData
 		buffer[5] = ("OddsVersion", info.OddsVersion);
 		buffer[6] = ("LeaveCancelNum", info.LeaveCancelNum);
 		buffer[7] = ("OddsReward", info.OddsReward);
-		instance.Info((ELogModule)239, (ELogAuthor)59, "RacingBetsLegMatchData刷新下注信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)242, (ELogAuthor)59, "RacingBetsLegMatchData刷新下注信息", (ReadOnlySpan<(string, object)>)buffer);
 		HasBettingInternal = info.DangoId > 0;
 		BetDangoIdInternal = info.DangoId;
 		BetGearIdInternal = info.BettingGearId;
@@ -394,7 +394,7 @@ public class RacingBetsLegMatchData
 	{
 		if (DangoRank.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "半场赛没有排名数据", new ReadOnlySpan<(string, object)>(("LegMatchId", (object)Id)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "半场赛没有排名数据", new ReadOnlySpan<(string, object)>(("LegMatchId", (object)Id)));
 			return 0;
 		}
 		return DangoRank[0];
@@ -413,7 +413,7 @@ public class RacingBetsLegMatchData
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("MatchId", Id);
 		buffer[1] = ("DangoId", dangoId);
-		instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsLegMatchData Invalid DangoId", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsLegMatchData Invalid DangoId", (ReadOnlySpan<(string, object)>)buffer);
 		return null;
 	}
 
@@ -453,7 +453,7 @@ public class RacingBetsLegMatchData
 	{
 		if (DangoRank.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "半场赛没有排名数据", new ReadOnlySpan<(string, object)>(("LegMatchId", (object)Id)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "半场赛没有排名数据", new ReadOnlySpan<(string, object)>(("LegMatchId", (object)Id)));
 			return null;
 		}
 		return new RacingBetsDangoActorData

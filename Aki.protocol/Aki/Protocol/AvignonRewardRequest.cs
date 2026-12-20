@@ -11,11 +11,11 @@ public sealed class AvignonRewardRequest : IMessage<AvignonRewardRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 12;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int TaskIdFieldNumber = 7;
+	public const int TaskIdFieldNumber = 14;
 
 	private int taskId_;
 
@@ -151,15 +151,15 @@ public sealed class AvignonRewardRequest : IMessage<AvignonRewardRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TaskId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(TaskId);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
+		}
+		if (TaskId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(TaskId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AvignonRewardRequest : IMessage<AvignonRewardRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				TaskId = input.ReadInt32();
-				break;
-			case 96u:
+			case 40u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 112u:
+				TaskId = input.ReadInt32();
 				break;
 			}
 		}

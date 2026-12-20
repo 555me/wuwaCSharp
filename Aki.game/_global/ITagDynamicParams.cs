@@ -1,8 +1,8 @@
 public interface ITagDynamicParams
 {
-	int N { get; set; }
+	long N { get; set; }
 
-	int M { get; set; }
+	long M { get; set; }
 
-	int P { get; set; }
+	long P { get; set; }
 }

@@ -13,9 +13,9 @@ public sealed class CalabashSkinUpdateNotify : IMessage<CalabashSkinUpdateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdsFieldNumber = 12;
+	public const int SkinIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> skinIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class CalabashSkinUpdateNotify : IMessage<CalabashSkinUpdateNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96 && num != 98)
+			if (num != 56 && num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

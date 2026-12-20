@@ -13,9 +13,9 @@ public sealed class PhantomBattleSelectReserveCardRequest : IMessage<PhantomBatt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReserveCardUIdsFieldNumber = 2;
+	public const int ReserveCardUIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_reserveCardUIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_reserveCardUIds_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> reserveCardUIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleSelectReserveCardRequest : IMessage<PhantomBatt
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16 && num != 18)
+			if (num != 72 && num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

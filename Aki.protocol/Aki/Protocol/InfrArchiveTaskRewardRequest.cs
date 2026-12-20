@@ -13,9 +13,9 @@ public sealed class InfrArchiveTaskRewardRequest : IMessage<InfrArchiveTaskRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetIdsFieldNumber = 3;
+	public const int TargetIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_targetIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_targetIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> targetIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class InfrArchiveTaskRewardRequest : IMessage<InfrArchiveTaskRewar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24 && num != 26)
+			if (num != 104 && num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

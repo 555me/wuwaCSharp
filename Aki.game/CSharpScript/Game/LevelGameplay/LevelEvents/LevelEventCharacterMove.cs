@@ -35,7 +35,7 @@ public class LevelEventCharacterMove : LevelEventBase
 		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
 		if (inParams == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] 参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] 参数不合法", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}
@@ -63,14 +63,14 @@ public class LevelEventCharacterMove : LevelEventBase
 		case 2:
 			if (!(context is TriggerContext triggerContext) || !triggerContext.OtherEntityId.HasValue)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] context数据异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] context数据异常", default(ReadOnlySpan<(string, object)>));
 				FinishExecute(value: false);
 				return;
 			}
 			TargetEntityHandle = CreatureModel.Instance?.GetEntityById(triggerContext.OtherEntityId.Value);
 			break;
 		default:
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] 不支持的目标类型", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] 不支持的目标类型", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		case 3:
@@ -104,7 +104,7 @@ public class LevelEventCharacterMove : LevelEventBase
 		//IL_012c: Expected I4, but got Unknown
 		if (inParams == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] 参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] 参数不合法", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}
@@ -165,7 +165,7 @@ public class LevelEventCharacterMove : LevelEventBase
 			}
 			break;
 		default:
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] 不支持的目标类型", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] 不支持的目标类型", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}
@@ -182,7 +182,7 @@ public class LevelEventCharacterMove : LevelEventBase
 		EntityHandle? targetEntityHandle = TargetEntityHandle;
 		if (targetEntityHandle == null || !targetEntityHandle.Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] 找不到玩家目标", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] 找不到玩家目标", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CharacterMoveComponent component = ((Entity)TargetEntityHandle.Entity).GetComponent<CharacterMoveComponent>();
@@ -209,14 +209,14 @@ public class LevelEventCharacterMove : LevelEventBase
 		EntityHandle? targetEntityHandle = TargetEntityHandle;
 		if (targetEntityHandle == null || !targetEntityHandle.Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] 找不到有效目标实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] 找不到有效目标实体", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		BaseMoveComponent component = ((Entity)TargetEntityHandle.Entity).GetComponent<BaseMoveComponent>();
 		CreatureDataComponent component2 = ((Entity)TargetEntityHandle.Entity).GetComponent<CreatureDataComponent>();
 		if (component2 == null || !component2.IsCharacter() || component == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] 目标实体非可移动角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] 目标实体非可移动角色", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (((ObjectBase)TargetEntityHandle.Entity).Id == Global.BaseCharacter?.GetEntityIdNoBlueprint())
@@ -250,7 +250,7 @@ public class LevelEventCharacterMove : LevelEventBase
 				return HandleMoveEntity();
 			}
 		}
-		Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] context数据异常", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] context数据异常", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 

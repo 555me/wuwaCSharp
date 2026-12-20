@@ -34,11 +34,6 @@ public struct IHardBattleModeSetting : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHardBattleModeSetting GetRootAsIHardBattleModeSetting(ByteBuffer _bb)
 	{
 		return GetRootAsIHardBattleModeSetting(_bb, default);
@@ -60,60 +55,5 @@ public struct IHardBattleModeSetting : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHardBattleModeSetting> CreateIHardBattleModeSetting(FlatBufferBuilder builder, bool CanOpenHardBattleMode = false, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddCanOpenHardBattleMode(builder, CanOpenHardBattleMode);
-		return EndIHardBattleModeSetting(builder);
-	}
-
-	public static void StartIHardBattleModeSetting(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddCanOpenHardBattleMode(FlatBufferBuilder builder, bool canOpenHardBattleMode)
-	{
-		builder.AddBool(0, canOpenHardBattleMode, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IHardBattleModeSetting> EndIHardBattleModeSetting(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHardBattleModeSetting>(builder.EndTable());
-	}
-
-	public IHardBattleModeSettingT UnPack()
-	{
-		IHardBattleModeSettingT hardBattleModeSettingT = new IHardBattleModeSettingT();
-		UnPackTo(hardBattleModeSettingT);
-		return hardBattleModeSettingT;
-	}
-
-	public void UnPackTo(IHardBattleModeSettingT _o)
-	{
-		_o.CanOpenHardBattleMode = CanOpenHardBattleMode;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IHardBattleModeSetting> Pack(FlatBufferBuilder builder, IHardBattleModeSettingT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHardBattleModeSetting(builder, _o.CanOpenHardBattleMode, _o.NullMask);
 	}
 }

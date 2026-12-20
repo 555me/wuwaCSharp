@@ -81,7 +81,7 @@ public class OpenSystemGuessJokerGamePlayView : OpenSystemBase
 					{
 						if (!InteractionModel.Instance.CurrentInteractEntityId.HasValue)
 						{
-							Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到交互对象，直接关闭界面", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到交互对象，直接关闭界面", default(ReadOnlySpan<(string, object)>));
 							customPromise.SetResult(false);
 							val = customPromise.Promise.GetAwaiter();
 							if (!val.IsCompleted)
@@ -96,7 +96,7 @@ public class OpenSystemGuessJokerGamePlayView : OpenSystemBase
 						EntityHandle entityById = CreatureModel.Instance.GetEntityById(InteractionModel.Instance.CurrentInteractEntityId.Value);
 						if (entityById == null)
 						{
-							Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到实体，直接关闭界面", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到实体，直接关闭界面", default(ReadOnlySpan<(string, object)>));
 							customPromise.SetResult(false);
 							val = customPromise.Promise.GetAwaiter();
 							if (!val.IsCompleted)
@@ -113,7 +113,7 @@ public class OpenSystemGuessJokerGamePlayView : OpenSystemBase
 					}
 					if (num2 == -1)
 					{
-						Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到关卡配置，直接关闭界面", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "[LevelEventOpenSystem] 打开猜鬼牌游戏界面时找不到关卡配置，直接关闭界面", default(ReadOnlySpan<(string, object)>));
 						customPromise.SetResult(false);
 						val = customPromise.Promise.GetAwaiter();
 						if (!val.IsCompleted)

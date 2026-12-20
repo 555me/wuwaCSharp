@@ -11,7 +11,7 @@ public sealed class RoleTowerTokenUpdateNotify : IMessage<RoleTowerTokenUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TokenPanelInfoFieldNumber = 3;
+	public const int TokenPanelInfoFieldNumber = 2;
 
 	private RoleTowerTokenPanelInfo tokenPanelInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RoleTowerTokenUpdateNotify : IMessage<RoleTowerTokenUpdateNo
 	{
 		if (tokenPanelInfo_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)TokenPanelInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoleTowerTokenUpdateNotify : IMessage<RoleTowerTokenUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

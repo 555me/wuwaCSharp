@@ -11,7 +11,7 @@ public sealed class QuestActionResponse : IMessage<QuestActionResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 1;
+	public const int ErrorIdFieldNumber = 8;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class QuestActionResponse : IMessage<QuestActionResponse>, IMessag
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class QuestActionResponse : IMessage<QuestActionResponse>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

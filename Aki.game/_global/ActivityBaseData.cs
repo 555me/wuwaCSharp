@@ -162,7 +162,7 @@ public class ActivityBaseData
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("id", Id);
 				buffer[1] = ("error", ex.Message);
-				instance.ErrorWithStack((ELogModule)199, (ELogAuthor)38, "[Activity] 活动完成状态异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)202, (ELogAuthor)38, "[Activity] 活动完成状态异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return true;
 		}
@@ -228,11 +228,11 @@ public class ActivityBaseData
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("id", Id);
 					buffer[1] = ("error", ex.Message);
-					instance.ErrorWithStack((ELogModule)199, (ELogAuthor)38, "[Activity] 活动红点异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+					instance.ErrorWithStack((ELogModule)202, (ELogAuthor)38, "[Activity] 活动红点异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[Activity] 活动红点异常", new ReadOnlySpan<(string, object)>(("id", (object)Id)));
+					Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[Activity] 活动红点异常", new ReadOnlySpan<(string, object)>(("id", (object)Id)));
 				}
 			}
 			return false;
@@ -826,12 +826,11 @@ public class ActivityBaseData
 		buffer[3] = ("ShowTime", (BeginShowTimeInternal, EndShowTimeInternal));
 		buffer[4] = ("OpenTime", (BeginOpenTimeInternal, EndOpenTimeInternal));
 		buffer[5] = ("HasRedDot", RedPointShowState);
-		instance.Info((ELogModule)199, (ELogAuthor)38, "活动数据刷新", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)202, (ELogAuthor)38, "活动数据刷新", (ReadOnlySpan<(string, object)>)buffer);
 		EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, IdInternal);
-		TryReportFinishSinkLog();
 	}
 
-	private void TryReportFinishSinkLog()
+	public void TryReportFinishSinkLog()
 	{
 		bool finishSinkState = FinishSinkState;
 		if (finishSinkState && !_finishSinkStateCache)

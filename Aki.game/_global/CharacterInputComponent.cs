@@ -51,6 +51,11 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	private const float FACING_INPUT_THRESHOLD_IN_LOCK_MODE = 60f;
 
+	private HashSet<EDisableInputReason> DisableReasonSet = new HashSet<EDisableInputReason>();
+
+	[StaticVariableRuleIgnore]
+	private static readonly HashSet<ECharPositionState> SPRINT_POSITION_STATES;
+
 	[StaticVariableRuleIgnore]
 	private static readonly ESkillGenre[] interruptAutoMoving;
 
@@ -104,6 +109,8 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	private ExtraInputLayer? ExtraInputLayer;
 
+	private bool IsGameplayOverrideExtraInputLayer;
+
 	private readonly List<InputEvent> InputEvents = new List<InputEvent>();
 
 	private readonly HashSet<ICharacterInputObserver> InputObservers = new HashSet<ICharacterInputObserver>();
@@ -113,6 +120,17 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 	private readonly Dictionary<EInputAxis, float> AxisValues = new Dictionary<EInputAxis, float>();
 
 	private InputFilter? InputGroup;
+
+	[StaticVariableRuleIgnore]
+	private static readonly int[] PlayerAiControlTagIds;
+
+	private bool IsPlayerAiInputActive;
+
+	private PlayerAiControlInputLayer? PlayerAiInputLayer;
+
+	public bool IsPlayerAiExitPressed;
+
+	public float PlayerAiExitPressedTime = 1f;
 
 	private readonly Vector MoveVectorCache = Vector.Create();
 
@@ -126,11 +144,19 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	private readonly Vector WorldMoveDirectionCache = Vector.Create();
 
-	private bool IsLocalInputInternal;
+	private EInputDirectSpace InputDirectSpaceInternal;
 
 	private bool IsOnlyAllowFightInputInternal;
 
 	private double LastMovementInputTime = -1.0;
+
+	private bool IsJumpPressingInternal;
+
+	private bool IsDropPressingInternal;
+
+	private int LastDropCommandFrame = -1;
+
+	private bool LastDropCommandIsPressing;
 
 	private static Dictionary<CSharpScript.Game.Input.EInputAction, bool> HoldPressMap;
 
@@ -230,6 +256,20 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	private bool InvertMoveRight;
 
+	private bool UseScreenRelativeMoveInput;
+
+	private Vector screenRelativeVector = Vector.Create();
+
+	private Vector ScreenRelativeRight = Vector.Create();
+
+	private Quat ScreenRelativeQuat = Quat.Create(0.0, 0.0, 0.0, 1.0);
+
+	private readonly Vector ScreenRelativeInputDirectionCache = Vector.Create();
+
+	private readonly Vector ScreenRelativeCurrentInputDirection = Vector.Create();
+
+	private bool IsInputCameraSpaceLocked;
+
 	private InputContinuously? AutoMovingConfigInternal;
 
 	private float AutoSprintTime;
@@ -248,17 +288,23 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	public override Type[] Dependencies => new Type[1] { typeof(CharacterActorComponent) };
 
-	public bool IsLocalInput
+	public bool HasPlayerAiExitInputLayer => PlayerAiInputLayer != null;
+
+	public EInputDirectSpace InputDirectSpace
 	{
 		get
 		{
-			return IsLocalInputInternal;
+			return InputDirectSpaceInternal;
 		}
 		set
 		{
-			IsLocalInputInternal = value;
+			InputDirectSpaceInternal = value;
 		}
 	}
+
+	public bool IsJumpPressing => IsJumpPressingInternal;
+
+	public bool IsDropPressing => IsDropPressingInternal;
 
 	public BP_CharacterController_C CharacterController => CharacterControllerInternal;
 
@@ -283,16 +329,29 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		}
 	}
 
+	public QuadrupedControlLogic? QuadrupedControl { get; private set; }
+
 	public override bool NeedClearInternal => true;
 
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedEndInternal => true;
 
+	public override bool NeedEnableInternal => true;
+
+	public override bool NeedDisableInternal => true;
+
 	public override bool NeedTickInternal => true;
 
 	static CharacterInputComponent()
 	{
+		SPRINT_POSITION_STATES = new HashSet<ECharPositionState>
+		{
+			ECharPositionState.Ground,
+			ECharPositionState.Air,
+			ECharPositionState.Water,
+			ECharPositionState.MechAllTerrain
+		};
 		interruptAutoMoving = new ESkillGenre[9]
 		{
 			ESkillGenre.普攻0,
@@ -311,6 +370,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		DispatchReleaseEventStat = Stat.Create("CharacterInputComponent.DispatchReleaseEvent", "", "");
 		HandlePressStat = Stat.Create("CharacterInputComponent.HandlePress", "", "");
 		HandleReleaseStat = Stat.Create("CharacterInputComponent.HandleRelease", "", "");
+		PlayerAiControlTagIds = new int[1] { GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.AI控制"] };
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
 
@@ -336,17 +396,27 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	private void OnCharPossessed(Entity entity, AController? newController)
 	{
+		EndPlayerAiInput();
 		SetCharacterController(newController as BP_CharacterController_C);
 		InputController.Instance.AddInputHandler(this);
 	}
 
 	private void OnCharUnpossessed(Entity entity, AController? oldController)
 	{
+		EndPlayerAiInput();
 		InputEvents.Clear();
 		InputCaches.Clear();
 		AxisValues.Clear();
 		SetCharacterController(null);
 		InputController.Instance.RemoveInputHandler(this);
+	}
+
+	private void OnPlayerAiRoleChanged(EntityHandle newEntityHandle, EntityHandle? oldEntityHandle)
+	{
+		if (IsPlayerAiInputActive && newEntityHandle.Id != ((ObjectBase)((EntityComponent)this).Entity).Id)
+		{
+			EndPlayerAiInput();
+		}
 	}
 
 	private void OnPositionStateChanged(ECharPositionState oldPositionState, ECharPositionState newPositionState)
@@ -367,12 +437,47 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			{
 				BP_InputBase_C bpInputComp = entity.GetComponent<CharacterMorphComponent>()?.GetMorphBpInputComp(morphType);
 				InputLayer.SetBpInputComp(bpInputComp);
-				ExtraInputLayer?.SetEnable(enable: false);
 			}
 			else
 			{
 				InputLayer.ResetBpInputComp();
-				ExtraInputLayer?.SetEnable(enable: true);
+			}
+		}
+		RefreshMorphExtraBpInput(morphType);
+	}
+
+	public void RefreshMorphExtraBpInput(EMorphType morphType)
+	{
+		if (IsGameplayOverrideExtraInputLayer)
+		{
+			return;
+		}
+		if (ExtraInputLayer == null)
+		{
+			AddExtraInputLayer();
+			if (ExtraInputLayer == null)
+			{
+				return;
+			}
+		}
+		if (morphType == EMorphType.默认形态)
+		{
+			ExtraInputLayer.ResetBpInputComp();
+			return;
+		}
+		BP_InputBase_C bpInputComp = ((EntityComponent)this).Entity.GetComponent<CharacterMorphComponent>()?.GetMorphExtraBpInputComp(morphType);
+		ExtraInputLayer.SetBpInputComp(bpInputComp);
+	}
+
+	private void OnStateInherit(Entity other, bool notInheritMoveAndAnim)
+	{
+		if (other != null && ((ObjectBase)other).Valid)
+		{
+			CharacterInputComponent component = other.GetComponent<CharacterInputComponent>();
+			if (component != null && ((EntityComponent)component).Valid)
+			{
+				IsJumpPressingInternal = component.IsJumpPressing;
+				IsDropPressingInternal = component.IsDropPressing;
 			}
 		}
 	}
@@ -457,6 +562,18 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 	public void HandleInputAxis(EInputAxis axis, float value)
 	{
 		float num = value;
+		List<InputLayer> inputLayers = InputController.Instance.GetInputLayers(((ObjectBase)((EntityComponent)this).Entity).Id);
+		if (inputLayers != null)
+		{
+			for (int i = 0; i < inputLayers.Count; i++)
+			{
+				if (inputLayers[i].BlockAxis(axis))
+				{
+					AxisValues[axis] = 0f;
+					return;
+				}
+			}
+		}
 		if (Info.Instance.IsInKeyBoard())
 		{
 			byte value2 = axis.Value;
@@ -555,6 +672,8 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 	{
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
 		UpdateMoveCache();
 		UpdateMoveAxisToButton();
 		List<InputCommand> list = new List<InputCommand>();
@@ -564,7 +683,11 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			SInputCommand command = GetCommand(deltaTime, inputEvent);
 			if ((UnrealScriptStructProxy)(object)command != (UnrealScriptStructProxy)null && command.CommandType != TEnumAsByte<ECommandType>.op_Implicit(ECommandType.None))
 			{
-				list.Add(new InputCommand(inputEvent.Action, inputEvent.State, inputEvent.Time, command, i));
+				list.Add(inputEvent.Command = new InputCommand(inputEvent.Action, inputEvent.State, inputEvent.Time, command, i));
+			}
+			else
+			{
+				inputEvent.Command = null;
 			}
 		}
 		if (TestInputEvent.Count > 0)
@@ -594,6 +717,30 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			_ = SundryModel.Instance.SceneCheckOn;
 			ExecuteInputCommand(bestInputCommand, "PostProcessInput");
+		}
+		for (int k = 0; k < InputCaches.Count; k++)
+		{
+			InputCache inputCache = InputCaches[k];
+			if (!inputCache.TimeOut || !IsForceCacheCommandType(inputCache.Command))
+			{
+				continue;
+			}
+			bool flag = false;
+			for (int l = 0; l < k; l++)
+			{
+				SInputCommand command3 = InputCaches[l].Command;
+				if ((UnrealScriptStructProxy)(object)command3 != (UnrealScriptStructProxy)null && command3.IntValue == 1 && command3.CommandType == inputCache.Command.CommandType)
+				{
+					flag = true;
+					break;
+				}
+			}
+			if (!flag)
+			{
+				InputCaches.RemoveAt(k);
+				ExecuteDiscardedRelease(inputCache.Command, "PostProcessInput.ExecuteDiscardedRelease");
+				break;
+			}
 		}
 	}
 
@@ -635,10 +782,24 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		for (int i = 0; i < InputEvents.Count; i++)
 		{
 			InputEvent inputEvent = InputEvents[i];
-			if (i != num && !(inputEvent.Action == CSharpScript.Game.Input.EInputAction.None) && GetCacheTime(inputEvent.Action, inputEvent.State) != 0f)
+			if (i == num || inputEvent.Action == CSharpScript.Game.Input.EInputAction.None)
 			{
-				InputCaches.Add(new InputCache(inputEvent.Action, inputEvent.State, inputEvent.Time, worldTime, 0f, -1, inputEvent.MoveInputYaw));
+				continue;
 			}
+			float cacheTime = GetCacheTime(inputEvent.Action, inputEvent.State);
+			bool timeOut = false;
+			if (cacheTime == 0f)
+			{
+				if (!IsForceCacheCommandType(inputEvent.Command?.Command))
+				{
+					continue;
+				}
+				timeOut = true;
+			}
+			InputCaches.Add(new InputCache(inputEvent.Action, inputEvent.State, inputEvent.Time, worldTime, 0f, -1, inputEvent.MoveInputYaw, timeOut)
+			{
+				Command = inputEvent.Command?.Command
+			});
 		}
 	}
 
@@ -661,9 +822,94 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		CharacterControllerInternal = controller;
 	}
 
+	public void BeginPlayerAiInput(BP_CharacterController_C controller)
+	{
+		EndPlayerAiInput();
+		if (((UnrealObject)controller).IsValid())
+		{
+			IsPlayerAiInputActive = true;
+			SetCharacterController(controller);
+			InputEvents.Clear();
+			InputCaches.Clear();
+			TestInputEvent.Clear();
+			AxisValues.Clear();
+			NextFrameClear = false;
+			NextFrameClearAxis.Clear();
+			ClearMoveVectorCache();
+			InputController instance = InputController.Instance;
+			if (instance.Model != null && instance.CreateInputLayer(EInputLayer.PlayerAiControl) is PlayerAiControlInputLayer playerAiControlInputLayer)
+			{
+				playerAiControlInputLayer.Init(this);
+				instance.AddInputLayer(((ObjectBase)((EntityComponent)this).Entity).Id, playerAiControlInputLayer);
+				PlayerAiInputLayer = playerAiControlInputLayer;
+				EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharPlayerAiExitInputLayerChanged);
+			}
+			instance.AddInputHandler(this);
+			int[] playerAiControlTagIds = PlayerAiControlTagIds;
+			foreach (int value in playerAiControlTagIds)
+			{
+				TagComp?.AddTag(value);
+			}
+		}
+	}
+
+	public bool IsPlayerAiExitButton(ESkillButtonType buttonType, CSharpScript.Game.Input.EInputAction actionType)
+	{
+		if (buttonType == ESkillButtonType.技能1 && actionType == CSharpScript.Game.Input.EInputAction.技能1)
+		{
+			return HasPlayerAiExitInputLayer;
+		}
+		return false;
+	}
+
+	public void OnPlayerAiInputLayerCleared()
+	{
+		PlayerAiInputLayer = null;
+		SetPlayerAiExitPressed(pressed: false);
+		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharPlayerAiExitInputLayerChanged);
+	}
+
+	public void SetPlayerAiExitPressed(bool pressed)
+	{
+		if (IsPlayerAiExitPressed != pressed)
+		{
+			IsPlayerAiExitPressed = pressed;
+			EventSystem.Instance.Emit(pressed ? EEventName.SkillLongPressStart : EEventName.SkillLongPressEnd, CSharpScript.Game.Input.EInputAction.技能1);
+		}
+	}
+
+	public void EndPlayerAiInput()
+	{
+		if (IsPlayerAiInputActive)
+		{
+			IsPlayerAiInputActive = false;
+			PlayerAiControlInputLayer playerAiInputLayer = PlayerAiInputLayer;
+			if (playerAiInputLayer != null)
+			{
+				InputController.Instance.RemoveInputLayer(playerAiInputLayer);
+				playerAiInputLayer.Clear();
+			}
+			InputController.Instance.RemoveInputHandler(this);
+			SetCharacterController(null);
+			InputEvents.Clear();
+			InputCaches.Clear();
+			TestInputEvent.Clear();
+			AxisValues.Clear();
+			NextFrameClear = false;
+			NextFrameClearAxis.Clear();
+			ClearMoveVectorCache();
+			int[] playerAiControlTagIds = PlayerAiControlTagIds;
+			foreach (int value in playerAiControlTagIds)
+			{
+				TagComp?.RemoveTag(value);
+			}
+		}
+	}
+
 	public void SetCharacter(TsBaseCharacter character)
 	{
 		CharacterInternal = character;
+		IsInputCameraSpaceLocked = false;
 	}
 
 	public Vector GetMoveVectorCache()
@@ -694,20 +940,20 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		return MoveDirectionCache;
 	}
 
-	public Vector GetWorldMoveDirectionCache()
+	public Vector GetWorldMoveDirectionCache(bool keepVerticalDirect = false)
 	{
 		if (!ActorComp.IsAutonomousProxy)
 		{
 			return WorldMoveDirectionCache;
 		}
-		ConvertMoveDirectionToWorld(MoveDirectionCache, WorldMoveDirectionCache);
+		ConvertMoveDirectionToWorld(MoveDirectionCache, WorldMoveDirectionCache, keepVerticalDirect);
 		return WorldMoveDirectionCache;
 	}
 
 	public bool TryGetManualWorldMoveDirection(Vector @out)
 	{
 		CharacterActorComponent? actorComp = ActorComp;
-		if (actorComp != null && actorComp.IsAutonomousProxy && !IsLocalInputInternal && !AutomaticFlightMode && !CameraDrivenAutoFlightMode)
+		if (actorComp != null && actorComp.IsAutonomousProxy && InputDirectSpaceInternal == EInputDirectSpace.World && !AutomaticFlightMode && !CameraDrivenAutoFlightMode)
 		{
 			CharacterMoveComponent? moveComp = MoveComp;
 			if (moveComp == null || !moveComp.MoveController.IsMoving())
@@ -744,7 +990,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		return true;
 	}
 
-	private void ConvertMoveDirectionToWorld(Vector direction, Vector @out)
+	private void ConvertMoveDirectionToWorld(Vector direction, Vector @out, bool keepVerticalDirect = false)
 	{
 		if (IsActorRelativeMove())
 		{
@@ -762,8 +1008,20 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			CameraInputQuat.RotateVector(PhotoMoveInput, @out);
 			return;
 		}
+		if (UseScreenRelativeMoveInput)
+		{
+			ScreenRelativeQuat.RotateVector(direction, @out);
+			return;
+		}
 		CameraController.Instance.GetCameraRotation(TempRotator);
-		GravityUtils.Instance.GetQuatFromRotatorAndGravityForActor(ActorComp, TempRotator, CameraInputQuat);
+		if (keepVerticalDirect)
+		{
+			TempRotator.Quaternion(CameraInputQuat);
+		}
+		else
+		{
+			GravityUtils.Instance.GetQuatFromRotatorAndGravityForActor(ActorComp, TempRotator, CameraInputQuat);
+		}
 		CharacterUnifiedStateComponent? unifiedComp = UnifiedComp;
 		if (unifiedComp != null && unifiedComp.DirectionState == ECharDirectionState.LockDirection)
 		{
@@ -783,6 +1041,15 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			outVector.Reset();
 			return;
+		}
+		if (Info.Instance.IsInGamepad())
+		{
+			SkillButtonUiGamepadDataBase? gamepadData = SkillButtonUiModel.Instance.GamepadData;
+			if (gamepadData != null && gamepadData.ControlCameraByMoveAxis)
+			{
+				outVector.Reset();
+				return;
+			}
 		}
 		outVector.X = QueryInputAxis(EInputAxis.MoveForward).GetValueOrDefault();
 		outVector.Y = QueryInputAxis(EInputAxis.MoveRight).GetValueOrDefault();
@@ -804,8 +1071,8 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			SkillButtonUiGamepadDataBase gamepadData = SkillButtonUiModel.Instance.GamepadData;
 			if (gamepadData != null && gamepadData.ControlCameraByMoveAxis)
 			{
-				num = gamepadData.GetInputAxis(in EInputAxis.MoveRight);
-				num2 = 0f - gamepadData.GetInputAxis(in EInputAxis.MoveForward);
+				num = gamepadData.GetInputAxis(in EInputAxis.MoveRight) * gamepadData.ControlCameraByMoveAxisScale;
+				num2 = (0f - gamepadData.GetInputAxis(in EInputAxis.MoveForward)) * gamepadData.ControlCameraByMoveAxisScale;
 			}
 		}
 		return (num, num2);
@@ -840,6 +1107,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	public void ClearMoveVectorCache()
 	{
+		IsInputCameraSpaceLocked = false;
 		MoveVectorCache.Reset();
 		MoveDirectionCache.Reset();
 		WorldMoveDirectionCache.Reset();
@@ -867,6 +1135,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			if (inputCache.Action == (CSharpScript.Game.Input.EInputAction)(byte)action && (inputCache.State == EInputState.None || inputCache.State == state))
 			{
 				InputCaches.RemoveAt(num);
+				ExecuteDiscardedRelease(inputCache.Command, "ClearInputCache");
 			}
 		}
 	}
@@ -887,7 +1156,11 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	protected override bool OnClear()
 	{
+		DisableQuadrupedControl();
+		IsInputCameraSpaceLocked = false;
 		MoveInputOuterRingEnableCount = 0;
+		LastDropCommandFrame = -1;
+		LastDropCommandIsPressing = false;
 		return true;
 	}
 
@@ -913,7 +1186,9 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		EventSystem.Instance.AddWithTarget<int, int, bool>(((EntityComponent)this).Entity, EEventName.CharUseSkill, OnCharUseSkill);
 		EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.CharPossessed, (Delegate)new Action<Entity, AController>(OnCharPossessed));
 		EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.CharUnpossessed, (Delegate)new Action<Entity, AController>(OnCharUnpossessed));
+		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnPlayerAiRoleChanged);
 		EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, (Delegate)new Action<ECharPositionState, ECharPositionState>(OnPositionStateChanged));
+		EventSystem.Instance.AddWithTarget<Entity, bool>(((EntityComponent)this).Entity, EEventName.RoleOnStateInherit, OnStateInherit);
 		EventSystem.Instance.Add<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, CameraModeChanged);
 		EventSystem.Instance.Add<EUiViewName, int>(EEventName.OpenView, OnViewShow);
 		EventSystem.Instance.Add<PlotInfo>(EEventName.PlotNetworkStart, OnSequenceNetworkStart);
@@ -933,14 +1208,18 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	protected override bool OnEnd()
 	{
+		DisableQuadrupedControl();
 		RemoveCharacterInputLayer();
 		RemoveExtraInputLayer();
+		EndPlayerAiInput();
 		InputController.Instance.RemoveInputHandler(this);
 		EventSystem.Instance.Remove(EEventName.CharAnimBreakPoint, (Delegate)new Action<int>(HandleAnimBreakPoint));
 		EventSystem.Instance.RemoveWithTarget<int, int, bool>(((EntityComponent)this).Entity, EEventName.CharUseSkill, OnCharUseSkill);
 		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharPossessed, (Delegate)new Action<Entity, AController>(OnCharPossessed));
 		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharUnpossessed, (Delegate)new Action<Entity, AController>(OnCharUnpossessed));
+		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnPlayerAiRoleChanged);
 		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, (Delegate)new Action<ECharPositionState, ECharPositionState>(OnPositionStateChanged));
+		EventSystem.Instance.RemoveWithTarget<Entity, bool>(((EntityComponent)this).Entity, EEventName.RoleOnStateInherit, OnStateInherit);
 		EventSystem.Instance.Remove<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, CameraModeChanged);
 		EventSystem.Instance.Remove(EEventName.OpenView, (Delegate)new Action<EUiViewName, int>(OnViewShow));
 		EventSystem.Instance.Remove(EEventName.PlotNetworkStart, (Delegate)new Action<PlotInfo>(OnSequenceNetworkStart));
@@ -969,26 +1248,46 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		return true;
 	}
 
+	protected override void OnEnable()
+	{
+		if (QuadrupedControl != null)
+		{
+			((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>()?.SetQuadrupedControl(QuadrupedControl);
+		}
+	}
+
+	protected override void OnDisable(string reason)
+	{
+		if (QuadrupedControl != null)
+		{
+			QuadrupedControl.ResetRuntimeState();
+			((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>()?.SetQuadrupedControl(null);
+		}
+	}
+
 	protected override void OnTick(float deltaTime)
 	{
 		AccumulateCacheInputs(deltaTime);
-		IsLocalInputInternal = false;
+		InputDirectSpaceInternal = EInputDirectSpace.World;
+		QuadrupedControl?.BeginUpdate();
 		if (AutomaticFlightMode)
 		{
 			UpdateCharacterInputDirectAndFacingAutomaticFlightMode(deltaTime);
 			StandInputDelayCountDown = 0f;
-			return;
 		}
-		if (IsOverShoulderMode)
+		else if (IsOverShoulderMode)
 		{
 			UpdateCharacterInputDirectAndFacingOverShoulderMode(deltaTime);
-			return;
 		}
-		UpdateCharacterInputDirectAndFacing(deltaTime);
-		if (CameraDrivenAutoFlightMode)
+		else
 		{
-			UpdateCharacterInputDirectInCameraDrivenAutoFlightMode(deltaTime);
+			UpdateCharacterInputDirectAndFacing(deltaTime);
+			if (CameraDrivenAutoFlightMode)
+			{
+				UpdateCharacterInputDirectInCameraDrivenAutoFlightMode(deltaTime);
+			}
 		}
+		QuadrupedControl?.EndUpdate(deltaTime);
 	}
 
 	private void AccumulateCacheInputs(float deltaTime)
@@ -1106,9 +1405,11 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 	public void ApplyInputAngleRanges(IVector direction, Vector @out)
 	{
 		@out.DeepCopy(direction);
-		if (ActorComp != null && InputAngleRanges != null && !@out.IsNearlyZero(9.999999747378752E-05))
+		QuadrupedControlLogic? quadrupedControl = QuadrupedControl;
+		InputAngleRange[] array = ((quadrupedControl != null && quadrupedControl.ControlsInputRanges) ? QuadrupedControl.InputRanges : InputAngleRanges);
+		if (ActorComp != null && array != null && !@out.IsNearlyZero(9.999999747378752E-05))
 		{
-			ClampInputByAngleRanges(direction, @out);
+			ClampInputByAngleRanges(direction, @out, array);
 		}
 	}
 
@@ -1135,15 +1436,14 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		return Math.Min(num, 360f - num);
 	}
 
-	private void ClampInputByAngleRanges(IVector direction, Vector @out)
+	private void ClampInputByAngleRanges(IVector direction, Vector @out, InputAngleRange[] ranges)
 	{
 		Vector actorForwardProxy = ActorComp.ActorForwardProxy;
 		Vector actorUpProxy = ActorComp.ActorUpProxy;
 		float num = ((float)MathUtils.Instance.SignedAngleOnPlaneDeg((IVector)(object)actorForwardProxy, direction, (IVector)(object)actorUpProxy) % 360f + 360f) % 360f;
-		InputAngleRange[] inputAngleRanges = InputAngleRanges;
-		for (int i = 0; i < inputAngleRanges.Length; i++)
+		for (int i = 0; i < ranges.Length; i++)
 		{
-			InputAngleRange inputAngleRange = inputAngleRanges[i];
+			InputAngleRange inputAngleRange = ranges[i];
 			if (IsAngleInRange(num, inputAngleRange.PassRangeStart, inputAngleRange.PassRangeEnd))
 			{
 				if (!IsAngleInRange(num, inputAngleRange.ClampRangeStart, inputAngleRange.ClampRangeEnd))
@@ -1159,10 +1459,15 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		}
 	}
 
-	private void CommitMoveInput(Vector direction, bool clearGravityDirect)
+	private void CommitMoveInput(Vector direction, bool clearGravityDirect, EInputDirectSpace space = EInputDirectSpace.World)
 	{
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (IsLocalInputInternal)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		QuadrupedControlLogic? quadrupedControl = QuadrupedControl;
+		if (quadrupedControl != null && quadrupedControl.ControlsInputRanges && space == EInputDirectSpace.World)
+		{
+			CaptureQuadrupedInput(direction, space);
+		}
+		if (space != EInputDirectSpace.World)
 		{
 			ProcessedMoveInput.DeepCopy(direction);
 		}
@@ -1170,15 +1475,15 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			ApplyInputAngleRanges((IVector)(object)direction, ProcessedMoveInput);
 		}
-		ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(ProcessedMoveInput), clearGravityDirect);
+		ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(ProcessedMoveInput), clearGravityDirect, space);
 	}
 
 	private void UpdateCharacterInputDirectAndFacing(float delta)
 	{
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_045d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0462: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0527: Unknown result type (might be due to invalid IL or missing references)
+		//IL_052c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04e2: Unknown result type (might be due to invalid IL or missing references)
 		Vector zeroVectorProxy = Vector.ZeroVectorProxy;
 		BaseTagComponent? tagComp = TagComp;
 		if (tagComp == null || !((EntityComponent)tagComp).Valid || !((EntityComponent)StateComp).Valid)
@@ -1214,7 +1519,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		bool autoMovingState;
 		if (unifiedComp != null && unifiedComp.PositionState == ECharPositionState.Climb)
 		{
-			IsLocalInputInternal = true;
+			InputDirectSpaceInternal = EInputDirectSpace.Relative;
 			zeroVectorProxy = GetMoveDirectionCache();
 			UpdateAutoMovingCheck(zeroVectorProxy, delta);
 			if (AutoMovingConfig.GetAutoMovingState())
@@ -1225,115 +1530,140 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		else
 		{
 			CharacterUnifiedStateComponent? unifiedComp2 = UnifiedComp;
-			if (unifiedComp2 != null && unifiedComp2.MoveState == ECharMoveState.Soar)
+			if (unifiedComp2 != null && unifiedComp2.MoveState == ECharMoveState.MechJetFlight)
 			{
-				IsLocalInputInternal = true;
-				TempVector.DeepCopy(GetMoveVectorCache());
-				if (GameSettingsManager.Instance.GetCurrentValueSafely(EFunction.FlyControlMode) == 0)
+				InputDirectSpaceInternal = EInputDirectSpace.Relative;
+				zeroVectorProxy = GetMoveDirectionCache();
+				if (GameSettingsManager.Instance.GetCurrentValue(EFunction.MechaFlyVerticalInputRevert, isLog: false) == 1)
 				{
+					TempVector.DeepCopy(zeroVectorProxy);
 					TempVector.X = 0.0 - TempVector.X;
+					zeroVectorProxy = TempVector;
 				}
-				double num = zeroVectorProxy.SizeSquared();
-				if (num > 1.0)
-				{
-					TempVector.DivisionEqual(Math.Sqrt(num));
-				}
-				zeroVectorProxy = TempVector;
-				InterruptAutoMoving("翱翔状态");
 			}
 			else
 			{
 				CharacterUnifiedStateComponent? unifiedComp3 = UnifiedComp;
-				if (unifiedComp3 == null || unifiedComp3.MoveState != ECharMoveState.FlowerFlying)
+				if (unifiedComp3 != null && unifiedComp3.MoveState == ECharMoveState.Soar)
 				{
-					zeroVectorProxy = GetWorldMoveDirectionCache();
-					UpdateAutoMovingCheck(zeroVectorProxy, delta);
-					autoMovingState = AutoMovingConfig.GetAutoMovingState();
-					if (zeroVectorProxy.IsNearlyZero(9.999999747378752E-05) && (TagComp.HasTag(GameplayTagDefine.EGameplayTagId["战斗状态.行为改变.保持输入"]) | autoMovingState))
+					InputDirectSpaceInternal = EInputDirectSpace.Relative;
+					TempVector.DeepCopy(GetMoveVectorCache());
+					if (GameSettingsManager.Instance.GetCurrentValueSafely(EFunction.FlyControlMode) == 0)
 					{
-						zeroVectorProxy = ActorComp.InputDirectProxy;
-						if (zeroVectorProxy.IsNearlyZero(9.999999747378752E-05))
-						{
-							zeroVectorProxy = ActorComp.ActorForwardProxy;
-						}
-						if (autoMovingState)
-						{
-							CalculateMoveDirection(TempVector2);
-							if (!TempVector2.IsNearlyZero(9.999999747378752E-05))
-							{
-								TempVector2.Normalize(9.99999993922529E-09);
-								zeroVectorProxy.DeepCopy(TempVector2);
-							}
-						}
+						TempVector.X = 0.0 - TempVector.X;
 					}
-					if (!zeroVectorProxy.IsNearlyZero(9.999999747378752E-05))
+					double num = zeroVectorProxy.SizeSquared();
+					if (num > 1.0)
 					{
-						if (FormationDataController.Instance.GlobalIsInFight)
-						{
-							goto IL_0366;
-						}
-						if (!autoMovingState)
-						{
-							BattleUiFormationData? formationData = BattleUiModel.Instance.FormationData;
-							if (formationData == null || !formationData.AutoSprintSettingEnable)
-							{
-								goto IL_0366;
-							}
-						}
-						goto IL_036e;
+						TempVector.DivisionEqual(Math.Sqrt(num));
 					}
-					goto IL_0378;
+					zeroVectorProxy = TempVector;
+					InterruptAutoMoving("翱翔状态");
 				}
-				IsLocalInputInternal = true;
-				TempVector.DeepCopy(GetMoveVectorCache());
-				if (GameSettingsManager.Instance.GetCurrentValueSafely(EFunction.FlyControlMode) != 0)
+				else
 				{
-					TempVector.X = 0.0 - TempVector.X;
+					CharacterUnifiedStateComponent? unifiedComp4 = UnifiedComp;
+					if (unifiedComp4 != null && unifiedComp4.MoveState == ECharMoveState.Diving)
+					{
+						InputDirectSpaceInternal = EInputDirectSpace.World3D;
+						zeroVectorProxy = GetWorldMoveDirectionCache(keepVerticalDirect: true);
+					}
+					else
+					{
+						CharacterUnifiedStateComponent? unifiedComp5 = UnifiedComp;
+						if (unifiedComp5 == null || unifiedComp5.MoveState != ECharMoveState.FlowerFlying)
+						{
+							zeroVectorProxy = GetWorldMoveDirectionCache();
+							UpdateAutoMovingCheck(zeroVectorProxy, delta);
+							autoMovingState = AutoMovingConfig.GetAutoMovingState();
+							if (zeroVectorProxy.IsNearlyZero(9.999999747378752E-05) && (TagComp.HasTag(GameplayTagDefine.EGameplayTagId["战斗状态.行为改变.保持输入"]) | autoMovingState))
+							{
+								zeroVectorProxy = ActorComp.InputDirectProxy;
+								if (zeroVectorProxy.IsNearlyZero(9.999999747378752E-05))
+								{
+									zeroVectorProxy = ActorComp.ActorForwardProxy;
+								}
+								if (autoMovingState)
+								{
+									CalculateMoveDirection(TempVector2);
+									if (!TempVector2.IsNearlyZero(9.999999747378752E-05))
+									{
+										TempVector2.Normalize(9.99999993922529E-09);
+										zeroVectorProxy.DeepCopy(TempVector2);
+									}
+								}
+							}
+							if (!zeroVectorProxy.IsNearlyZero(9.999999747378752E-05))
+							{
+								if (FormationDataController.Instance.GlobalIsInFight)
+								{
+									goto IL_040f;
+								}
+								if (!autoMovingState)
+								{
+									BattleUiFormationData? formationData = BattleUiModel.Instance.FormationData;
+									if (formationData == null || !formationData.AutoSprintSettingEnable)
+									{
+										goto IL_040f;
+									}
+								}
+								goto IL_0417;
+							}
+							goto IL_0422;
+						}
+						InputDirectSpaceInternal = EInputDirectSpace.Relative;
+						TempVector.DeepCopy(GetMoveVectorCache());
+						if (GameSettingsManager.Instance.GetCurrentValueSafely(EFunction.FlyControlMode) != 0)
+						{
+							TempVector.X = 0.0 - TempVector.X;
+						}
+						double num2 = TempVector.SizeSquared();
+						if (num2 > 1.0)
+						{
+							TempVector.DivisionEqual(Math.Sqrt(num2));
+						}
+						zeroVectorProxy = TempVector;
+					}
 				}
-				double num2 = TempVector.SizeSquared();
-				if (num2 > 1.0)
-				{
-					TempVector.DivisionEqual(Math.Sqrt(num2));
-				}
-				zeroVectorProxy = TempVector;
 			}
 		}
-		goto IL_0383;
-		IL_0378:
+		goto IL_042d;
+		IL_0422:
 		AutoSprintTime = 0f;
-		goto IL_0383;
-		IL_0366:
+		goto IL_042d;
+		IL_040f:
 		if (CheckAutoSprintTag())
 		{
-			goto IL_036e;
+			goto IL_0417;
 		}
-		goto IL_0378;
-		IL_036e:
-		UpdateAutoSprint(autoMovingState, delta);
-		goto IL_0383;
-		IL_0383:
-		CharacterUnifiedStateComponent? unifiedComp4 = UnifiedComp;
-		if (unifiedComp4 != null && unifiedComp4.MoveState == ECharMoveState.Stand)
+		goto IL_0422;
+		IL_042d:
+		QuadrupedControlLogic? quadrupedControl = QuadrupedControl;
+		if (quadrupedControl == null || !quadrupedControl.ControlsInputRanges)
 		{
-			CharacterUnifiedStateComponent? unifiedComp5 = UnifiedComp;
-			if (unifiedComp5 != null && unifiedComp5.IsWalkMode)
+			CharacterUnifiedStateComponent? unifiedComp6 = UnifiedComp;
+			if (unifiedComp6 != null && unifiedComp6.MoveState == ECharMoveState.Stand)
 			{
-				if (zeroVectorProxy.IsNearlyZero(9.999999747378752E-05))
+				CharacterUnifiedStateComponent? unifiedComp7 = UnifiedComp;
+				if (unifiedComp7 != null && unifiedComp7.IsWalkMode)
 				{
-					StandInputDelayCountDown = 150f;
-				}
-				else if (StandInputDelayCountDown > 0f)
-				{
-					StandInputDelayCountDown -= delta;
-					if (!zeroVectorProxy.IsNearlyZero(9.999999747378752E-05) && Vector.DotProduct(ActorComp.ActorForwardProxy, zeroVectorProxy) < 0.5)
+					if (zeroVectorProxy.IsNearlyZero(9.999999747378752E-05))
 					{
-						ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit((IVector)(object)zeroVectorProxy));
-						return;
+						StandInputDelayCountDown = 150f;
+					}
+					else if (StandInputDelayCountDown > 0f)
+					{
+						StandInputDelayCountDown -= delta;
+						if (!zeroVectorProxy.IsNearlyZero(9.999999747378752E-05) && Vector.DotProduct(ActorComp.ActorForwardProxy, zeroVectorProxy) < 0.5)
+						{
+							ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit((IVector)(object)zeroVectorProxy));
+							return;
+						}
 					}
 				}
 			}
 		}
-		CommitMoveInput(zeroVectorProxy, !IsLocalInputInternal);
+		CommitMoveInput(zeroVectorProxy, InputDirectSpaceInternal == EInputDirectSpace.World, InputDirectSpaceInternal);
 		if (ActorComp.UseControllerRotation)
 		{
 			ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit(((AActor)((APawn)ActorComp.Actor).Controller).GetActorForwardVector()), clearGravityDirect: true);
@@ -1358,10 +1688,20 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			SetInputFacingFromInputDirect();
 			break;
 		case ECharPositionState.Floating:
+		case ECharPositionState.MechAllTerrain:
 		case ECharPositionState.FlowerAllTerrain:
 			SetInputFacingOnGround();
 			break;
+		case ECharPositionState.Climb:
+		case ECharPositionState.Ski:
+		case ECharPositionState.Ride:
+		case ECharPositionState.RailSlide:
+			break;
 		}
+		return;
+		IL_0417:
+		UpdateAutoSprint(autoMovingState, delta);
+		goto IL_042d;
 	}
 
 	public bool CheckAutoSprintTag()
@@ -1491,7 +1831,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			IsInCameraDrivenAutoFlight = true;
 			float num2 = MathUtils.Instance.RangeClamp(Math.Abs(num), CameraDrivenAutoFlightDataAsset.AutoFlightInputAngleMin, CameraDrivenAutoFlightDataAsset.AutoFlightInputAngleMax, CameraDrivenAutoFlightDataAsset.AutoFlightInputMin, CameraDrivenAutoFlightDataAsset.AutoFlightInputMax);
-			ActorComp.SetInputDirectByNumber(ActorComp.InputDirectProxy.X, num2 * (float)((!(num > 0f)) ? 1 : (-1)), 0.0);
+			ActorComp.SetInputDirectByNumber(ActorComp.InputDirectProxy.X, num2 * (float)((!(num > 0f)) ? 1 : (-1)), 0.0, EInputDirectSpace.Relative);
 		}
 	}
 
@@ -1536,9 +1876,9 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 	private void SetInputFacingFromInputDirect(bool clearWhenNoInput = true)
 	{
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
 		if (IsActorRelativeMove())
 		{
 			ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit((IVector)(object)ActorComp.ActorForwardProxy), clearWhenNoInput);
@@ -1547,7 +1887,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			CameraFollowInputCompensate();
 		}
-		else if (IsLocalInputInternal)
+		else if (InputDirectSpaceInternal == EInputDirectSpace.Relative)
 		{
 			ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit((IVector)(object)ActorComp.ActorForwardProxy), clearWhenNoInput);
 		}
@@ -1588,6 +1928,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 	private void UpdateMoveCache()
 	{
 		GetMoveVector(MoveVectorCache);
+		UpdateScreenRelativeInputRotation();
 		if (MoveInputOuterRingEnableCount > 0 && !MoveVectorCache.IsNearlyZero(9.999999747378752E-05) && IsSmallInput(MoveVectorCache))
 		{
 			MoveVectorCache.Normalize(9.99999993922529E-09);
@@ -1702,14 +2043,51 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			float cacheTime = GetCacheTime(inputCache.Action, inputCache.State);
 			if (inputCache.AccumulateTime > (double)cacheTime)
 			{
-				InputCaches.RemoveAt(num);
+				if (IsForceCacheCommandType(inputCache.Command))
+				{
+					inputCache.TimeOut = true;
+				}
+				else
+				{
+					InputCaches.RemoveAt(num);
+				}
 			}
 		}
 	}
 
+	private bool IsForceCacheCommandType(SInputCommand? command, int commandIntValue = 0)
+	{
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		if ((UnrealScriptStructProxy)(object)command != (UnrealScriptStructProxy)null && command.IntValue == commandIntValue && (command.CommandType == TEnumAsByte<ECommandType>.op_Implicit(ECommandType.Jump) || command.CommandType == TEnumAsByte<ECommandType>.op_Implicit(ECommandType.Drop)))
+		{
+			return true;
+		}
+		return false;
+	}
+
 	private void ClearInputCaches(string? reason = null)
 	{
-		InputCaches.Clear();
+		if (InputCaches.Count > 0)
+		{
+			InputCache[] array = InputCaches.ToArray();
+			InputCaches.Clear();
+			InputCache[] array2 = array;
+			foreach (InputCache inputCache in array2)
+			{
+				ExecuteDiscardedRelease(inputCache.Command, reason ?? "ClearInputCaches");
+			}
+		}
+	}
+
+	private void ExecuteDiscardedRelease(SInputCommand? command, string context)
+	{
+		if (IsForceCacheCommandType(command))
+		{
+			ExecuteInputCommandInternal(command, context);
+		}
 	}
 
 	private bool QueryInputCaches()
@@ -1739,7 +2117,13 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			}
 			if ((UnrealScriptStructProxy)(object)sInputCommand != (UnrealScriptStructProxy)null && sInputCommand.CommandType != TEnumAsByte<ECommandType>.op_Implicit(ECommandType.None))
 			{
-				list.Add(new InputCommand(inputCache.Action, inputCache.State, inputCache.Time, sInputCommand, i));
+				InputCommand inputCommand = new InputCommand(inputCache.Action, inputCache.State, inputCache.Time, sInputCommand, i);
+				inputCache.Command = inputCommand.Command;
+				list.Add(inputCommand);
+			}
+			else
+			{
+				inputCache.Command = null;
 			}
 		}
 		InputCommand bestInputCommand = GetBestInputCommand(list);
@@ -1751,6 +2135,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			HoldPressMap[bestInputCommand.Action] = true;
 		}
+		InputCaches[bestInputCommand.Index].Command = null;
 		ExecuteInputCommand(bestInputCommand, "QueryInputCaches");
 		return true;
 	}
@@ -1838,20 +2223,26 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 	private void ExecuteInputCommand(InputCommand inputCommand, string context)
 	{
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
 		SInputCommand command = inputCommand.Command;
+		if (TEnumAsByte<ECommandType>.op_Implicit(command.CommandType) == ECommandType.Skill && Info.Instance.IsInGamepad() && inputCommand.Action == CSharpScript.Game.Input.EInputAction.攻击 && inputCommand.State == EInputState.Release && GetCommandInterval(ECommandType.Climb) < 0.25f)
+		{
+			RemoveCommandInterval(ECommandType.Climb);
+		}
+		else
+		{
+			ExecuteInputCommandInternal(command, context);
+		}
+	}
+
+	private void ExecuteInputCommandInternal(SInputCommand command, string context)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 		ECommandType eCommandType = TEnumAsByte<ECommandType>.op_Implicit(command.CommandType);
 		switch (eCommandType)
 		{
 		case ECommandType.Skill:
-			if (Info.Instance.IsInGamepad() && inputCommand.Action == CSharpScript.Game.Input.EInputAction.攻击 && inputCommand.State == EInputState.Release && GetCommandInterval(ECommandType.Climb) < 0.25f)
-			{
-				RemoveCommandInterval(ECommandType.Climb);
-			}
-			else
-			{
-				ExecuteSkill(command.IntValue, context);
-			}
+			ExecuteSkill(command.IntValue, context);
 			break;
 		case ECommandType.Jump:
 			ExecuteJump(command);
@@ -1889,6 +2280,27 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		}
 	}
 
+	public void ExecuteInputCommandDirectly(SInputCommand inputCommand, string context)
+	{
+		if (IsAllowExecuteDirectly(inputCommand))
+		{
+			ExecuteInputCommandInternal(inputCommand, context);
+		}
+	}
+
+	protected bool IsAllowExecuteDirectly(SInputCommand command)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		if (command.CommandType == TEnumAsByte<ECommandType>.op_Implicit(ECommandType.Jump) || command.CommandType == TEnumAsByte<ECommandType>.op_Implicit(ECommandType.Drop))
+		{
+			return true;
+		}
+		return false;
+	}
+
 	private void ExecuteJump(SInputCommand command)
 	{
 		CharacterMoveComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterMoveComponent>();
@@ -1896,12 +2308,28 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			if (command.IntValue == 1)
 			{
+				IsJumpPressingInternal = true;
 				component.JumpPress();
 			}
 			else
 			{
+				IsJumpPressingInternal = false;
 				component.JumpRelease();
 			}
+		}
+	}
+
+	internal void ReleaseVerticalMoveInput()
+	{
+		if (IsJumpPressingInternal)
+		{
+			IsJumpPressingInternal = false;
+			MoveComp?.JumpRelease();
+		}
+		if (IsDropPressingInternal)
+		{
+			IsDropPressingInternal = false;
+			MoveComp?.OnDropRelease();
 		}
 	}
 
@@ -1944,14 +2372,24 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	private void ExecuteDrop(SInputCommand command)
 	{
-		if (!(!(EntityComponent)(object)MoveComp))
+		if (!(EntityComponent)(object)MoveComp)
 		{
-			if (command.IntValue == 1)
+			return;
+		}
+		int frame = Time.Instance.Frame;
+		bool flag = command.IntValue == 1;
+		if (LastDropCommandFrame != frame || LastDropCommandIsPressing != flag)
+		{
+			LastDropCommandFrame = frame;
+			LastDropCommandIsPressing = flag;
+			if (flag)
 			{
+				IsDropPressingInternal = true;
 				MoveComp.OnDropPress();
 			}
 			else
 			{
+				IsDropPressingInternal = false;
 				MoveComp.OnDropRelease();
 			}
 		}
@@ -1975,19 +2413,29 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		return UGameplayStatics.GetTimeSeconds((UObject)(object)GlobalData.World);
 	}
 
-	public void SetActive(bool value)
+	public bool IsDisableByReason(EDisableInputReason reason)
+	{
+		return DisableReasonSet.Contains(reason);
+	}
+
+	public void SetActive(bool value, EDisableInputReason reason = EDisableInputReason.Default)
 	{
 		if (value)
 		{
-			if (DisableHandle.HasValue)
+			DisableReasonSet.Remove(reason);
+			if (DisableHandle.HasValue && DisableReasonSet.Count <= 0)
 			{
 				((EntityComponent)this).Enable((int?)DisableHandle.Value, "[CharacterInputComponent.SetActive] this.DisableHandle=true");
 				DisableHandle = null;
 			}
 		}
-		else if (!DisableHandle.HasValue)
+		else
 		{
-			DisableHandle = ((EntityComponent)this).Disable("[CharacterInputComponent.SetActive] this.DisableHandle=false");
+			DisableReasonSet.Add(reason);
+			if (!DisableHandle.HasValue)
+			{
+				DisableHandle = ((EntityComponent)this).Disable("[CharacterInputComponent.SetActive] this.DisableHandle=false");
+			}
 		}
 		MoveAxisToButtonLogic?.Reset();
 	}
@@ -2140,7 +2588,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 				item = ((actor != null) ? ((UnrealUObject)actor).GetName() : null);
 			}
 			(string, object) reference = ("Actor", item);
-			instance.Error((ELogModule)84, (ELogAuthor)6, "Error TurnOnAutomaticFlightMode", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)86, (ELogAuthor)6, "Error TurnOnAutomaticFlightMode", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else
 		{
@@ -2157,7 +2605,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 				item2 = ((actor2 != null) ? ((UnrealUObject)actor2).GetName() : null);
 			}
 			(string, object) reference2 = ("Actor", item2);
-			instance2.Info((ELogModule)84, (ELogAuthor)6, "TurnOnAutomaticFlightMode", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Info((ELogModule)86, (ELogAuthor)6, "TurnOnAutomaticFlightMode", new ReadOnlySpan<(string, object)>(in reference2));
 		}
 		AutomaticFlightMode = true;
 		AutomaticFlightDataAsset = new AutomaticFlightData(dataAsset);
@@ -2257,15 +2705,29 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			return;
 		}
 		string bpInputClassPath = global::ExtraInputLayer.GetBpInputClassPath(handleByEntity);
-		if (!string.IsNullOrEmpty(bpInputClassPath) && InputController.Instance.CreateInputLayer(EInputLayer.Extra) is ExtraInputLayer extraInputLayer)
+		CharacterMorphComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterMorphComponent>();
+		if (!string.IsNullOrEmpty(bpInputClassPath) || (component != null && component.HasAnyMorphExtraBpInput()))
 		{
-			extraInputLayer.Init(handleByEntity, bpInputClassPath);
+			BuildExtraInputLayer(handleByEntity, bpInputClassPath, isOverride: false);
+			if (component != null && component.IsMorphing())
+			{
+				RefreshMorphExtraBpInput(component.GetMorphType());
+			}
+		}
+	}
+
+	private void BuildExtraInputLayer(EntityHandle entityHandle, string? bpInputClassPath, bool isOverride)
+	{
+		if (InputController.Instance.CreateInputLayer(EInputLayer.Extra) is ExtraInputLayer extraInputLayer)
+		{
+			extraInputLayer.Init(entityHandle, bpInputClassPath);
 			if (ExtraInputLayer != null)
 			{
 				RemoveExtraInputLayer();
 			}
 			ExtraInputLayer = extraInputLayer;
 			InputController.Instance.AddInputLayer(((ObjectBase)((EntityComponent)this).Entity).Id, ExtraInputLayer);
+			IsGameplayOverrideExtraInputLayer = isOverride;
 		}
 	}
 
@@ -2276,6 +2738,28 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			InputController.Instance.RemoveInputLayer(ExtraInputLayer);
 			ExtraInputLayer.Clear();
 			ExtraInputLayer = null;
+		}
+		IsGameplayOverrideExtraInputLayer = false;
+	}
+
+	public void AddGameplayOverrideExtraInputLayer(string classPath)
+	{
+		if (!string.IsNullOrEmpty(classPath))
+		{
+			EntityHandle handleByEntity = CharacterModel.Instance.GetHandleByEntity(((EntityComponent)this).Entity);
+			if (handleByEntity != null)
+			{
+				BuildExtraInputLayer(handleByEntity, classPath, isOverride: true);
+			}
+		}
+	}
+
+	public void RemoveGameplayOverrideExtraInputLayer()
+	{
+		if (IsGameplayOverrideExtraInputLayer)
+		{
+			RemoveExtraInputLayer();
+			AddExtraInputLayer();
 		}
 	}
 
@@ -2475,24 +2959,15 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	private void CameraFollowInputCompensate()
 	{
-		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
-		CharacterUnifiedStateComponent? unifiedComp = UnifiedComp;
-		if (unifiedComp == null || unifiedComp.PositionState != ECharPositionState.Ground)
+		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+		if (UnifiedComp == null || !SPRINT_POSITION_STATES.Contains(UnifiedComp.PositionState))
 		{
-			CharacterUnifiedStateComponent? unifiedComp2 = UnifiedComp;
-			if (unifiedComp2 == null || unifiedComp2.PositionState != ECharPositionState.Air)
-			{
-				CharacterUnifiedStateComponent? unifiedComp3 = UnifiedComp;
-				if (unifiedComp3 == null || unifiedComp3.PositionState != ECharPositionState.Water)
-				{
-					SetMoveSprint(value: false);
-					return;
-				}
-			}
+			SetMoveSprint(value: false);
+			return;
 		}
-		CharacterUnifiedStateComponent? unifiedComp4 = UnifiedComp;
-		if (unifiedComp4 == null || unifiedComp4.MoveState != ECharMoveState.Sprint)
+		CharacterUnifiedStateComponent? unifiedComp = UnifiedComp;
+		if (unifiedComp == null || unifiedComp.MoveState != ECharMoveState.Sprint)
 		{
 			SetMoveSprint(value: false);
 		}
@@ -2505,8 +2980,8 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 				entity.GetComponent<BaseMoveComponent>()?.SetLockedRotation(@lock: true);
 			}
 		}
-		CharacterUnifiedStateComponent? unifiedComp5 = UnifiedComp;
-		if (unifiedComp5 != null && unifiedComp5.PositionState == ECharPositionState.Ground && !TempVector2.IsNearlyZero(9.999999747378752E-05) && SkillComponent?.CurrentSkill == null)
+		CharacterUnifiedStateComponent? unifiedComp2 = UnifiedComp;
+		if (unifiedComp2 != null && unifiedComp2.PositionState == ECharPositionState.Ground && !TempVector2.IsNearlyZero(9.999999747378752E-05) && SkillComponent?.CurrentSkill == null)
 		{
 			CameraFollowInputConfig? cameraFollowInputConfig = CameraFollowInputConfig;
 			if (cameraFollowInputConfig != null && cameraFollowInputConfig.DashInForwardAngle)
@@ -2519,12 +2994,12 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 				{
 					SetMoveSprint(value: false);
 				}
-				goto IL_0165;
+				goto IL_0139;
 			}
 		}
 		SetMoveSprint(value: false);
-		goto IL_0165;
-		IL_0165:
+		goto IL_0139;
+		IL_0139:
 		if (CameraFollowInputConfig != null)
 		{
 			BaseTagComponent? tagComp = TagComp;
@@ -2565,6 +3040,54 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 	private bool IsActorRelativeMove()
 	{
 		return UseActorRelativeMoveInput;
+	}
+
+	public void SetUseScreenRelativeMoveInput(bool value)
+	{
+		UseScreenRelativeMoveInput = value;
+		IsInputCameraSpaceLocked = false;
+		if (value)
+		{
+			RefreshScreenRelativeInputRotation();
+		}
+	}
+
+	private void UpdateScreenRelativeInputRotation()
+	{
+		if (!UseScreenRelativeMoveInput)
+		{
+			IsInputCameraSpaceLocked = false;
+			return;
+		}
+		ScreenRelativeCurrentInputDirection.DeepCopy(MoveVectorCache);
+		if (!ScreenRelativeCurrentInputDirection.Normalize(9.99999993922529E-09))
+		{
+			IsInputCameraSpaceLocked = false;
+		}
+		else if (!IsInputCameraSpaceLocked || !(MathUtils.Instance.ClampedAcos(Vector.DotProduct(ScreenRelativeCurrentInputDirection, ScreenRelativeInputDirectionCache)) < 0.08730000257492065))
+		{
+			RefreshScreenRelativeInputRotation();
+			ScreenRelativeInputDirectionCache.DeepCopy(ScreenRelativeCurrentInputDirection);
+			IsInputCameraSpaceLocked = true;
+		}
+	}
+
+	private void RefreshScreenRelativeInputRotation()
+	{
+		CameraController.Instance.GetCameraRotation(TempRotator);
+		TempRotator.Quaternion(ScreenRelativeQuat);
+		Vector gravityUpForActor = GravityUtils.Instance.GetGravityUpForActor(ActorComp);
+		ScreenRelativeQuat.RotateVector(Vector.RightVectorProxy, screenRelativeVector);
+		Vector.VectorPlaneProject(screenRelativeVector, gravityUpForActor, ScreenRelativeRight);
+		if (ScreenRelativeRight.Normalize(9.99999993922529E-09))
+		{
+			Vector.CrossProduct(ScreenRelativeRight, gravityUpForActor, screenRelativeVector);
+			MathUtils.Instance.LookRotationUpFirst(screenRelativeVector, gravityUpForActor, (object)ScreenRelativeQuat);
+		}
+		else
+		{
+			Log.Instance.Warn((ELogModule)28, (ELogAuthor)104, "屏幕空间下的相机右向量无法归一化，使用完整相机旋转", default(ReadOnlySpan<(string, object)>));
+		}
 	}
 
 	private void UpdateAutoMovingCheck(Vector moveDirection, float delta)
@@ -2977,7 +3500,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 
 	private void UpdateCharacterInputDirectAndFacingOverShoulderMode(float delta)
 	{
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
 		Vector zeroVectorProxy = Vector.ZeroVectorProxy;
 		BaseTagComponent? tagComp = TagComp;
 		if (tagComp != null && ((EntityComponent)tagComp).Valid)
@@ -3026,7 +3549,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 				}
 				if (!flag3)
 				{
-					CommitMoveInput(zeroVectorProxy, !IsLocalInputInternal);
+					CommitMoveInput(zeroVectorProxy, InputDirectSpaceInternal == EInputDirectSpace.World, InputDirectSpaceInternal);
 				}
 				switch (StateComp.PositionState)
 				{
@@ -3084,6 +3607,62 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		HoldPressMap = null;
 	}
 
+	public bool EnableQuadrupedControl(FQuadrupedControlConfig config)
+	{
+		CharacterActorComponent? actorComp = ActorComp;
+		if (actorComp != null && ((EntityComponent)actorComp).Valid)
+		{
+			CharacterMoveComponent? moveComp = MoveComp;
+			if (moveComp != null && ((EntityComponent)moveComp).Valid)
+			{
+				CharacterUnifiedStateComponent? stateComp = StateComp;
+				if (stateComp != null && ((EntityComponent)stateComp).Valid)
+				{
+					CharacterAnimationComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
+					if (component == null || !((EntityComponent)component).Valid)
+					{
+						return false;
+					}
+					if (!QuadrupedControlLogic.IsValidConfig(config))
+					{
+						Log.Instance.Warn((ELogModule)31, (ELogAuthor)43, "[QuadrupedControl] 四足操控参数无效", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+						return false;
+					}
+					if (QuadrupedControl == null)
+					{
+						QuadrupedControl = new QuadrupedControlLogic(ActorComp, MoveComp, StateComp, config);
+					}
+					else
+					{
+						QuadrupedControl.Configure(config);
+					}
+					if (((EntityComponent)this).Active)
+					{
+						component.SetQuadrupedControl(QuadrupedControl);
+					}
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	public void DisableQuadrupedControl()
+	{
+		if (QuadrupedControl != null)
+		{
+			QuadrupedControl.ResetRuntimeState();
+			QuadrupedControl = null;
+			((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>()?.SetQuadrupedControl(null);
+		}
+	}
+
+	private void CaptureQuadrupedInput(Vector direction, EInputDirectSpace space)
+	{
+		bool flag = TryGetManualWorldMoveDirection(ProcessedMoveInput);
+		QuadrupedControl.CaptureInput(flag ? ProcessedMoveInput : direction, space);
+	}
+
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
@@ -3091,6 +3670,14 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			return false;
 		}
 		CharacterInputComponent characterInputComponent = (CharacterInputComponent)(object)componentTemplate;
+		if (characterInputComponent.DisableReasonSet == null)
+		{
+			DisableReasonSet = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<EDisableInputReason>(DisableReasonSet), "DisableReasonSet"))
+		{
+			return false;
+		}
 		if (characterInputComponent.TempVector != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TempVector), "TempVector"))
 		{
 			return false;
@@ -3199,6 +3786,7 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			return false;
 		}
+		IsGameplayOverrideExtraInputLayer = characterInputComponent.IsGameplayOverrideExtraInputLayer;
 		if (characterInputComponent.InputEvents != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)InputEvents), "InputEvents"))
 		{
 			return false;
@@ -3223,6 +3811,17 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			return false;
 		}
+		IsPlayerAiInputActive = characterInputComponent.IsPlayerAiInputActive;
+		if (characterInputComponent.PlayerAiInputLayer == null)
+		{
+			PlayerAiInputLayer = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PlayerAiInputLayer), "PlayerAiInputLayer"))
+		{
+			return false;
+		}
+		IsPlayerAiExitPressed = characterInputComponent.IsPlayerAiExitPressed;
+		PlayerAiExitPressedTime = characterInputComponent.PlayerAiExitPressedTime;
 		if (characterInputComponent.MoveVectorCache != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)MoveVectorCache), "MoveVectorCache"))
 		{
 			return false;
@@ -3248,9 +3847,13 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		{
 			return false;
 		}
-		IsLocalInputInternal = characterInputComponent.IsLocalInputInternal;
+		InputDirectSpaceInternal = characterInputComponent.InputDirectSpaceInternal;
 		IsOnlyAllowFightInputInternal = characterInputComponent.IsOnlyAllowFightInputInternal;
 		LastMovementInputTime = characterInputComponent.LastMovementInputTime;
+		IsJumpPressingInternal = characterInputComponent.IsJumpPressingInternal;
+		IsDropPressingInternal = characterInputComponent.IsDropPressingInternal;
+		LastDropCommandFrame = characterInputComponent.LastDropCommandFrame;
+		LastDropCommandIsPressing = characterInputComponent.LastDropCommandIsPressing;
 		if (characterInputComponent.CommandTimeMap != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)CommandTimeMap), "CommandTimeMap"))
 		{
 			return false;
@@ -3463,6 +4066,40 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 		UseActorRelativeMoveInput = characterInputComponent.UseActorRelativeMoveInput;
 		InvertMoveForward = characterInputComponent.InvertMoveForward;
 		InvertMoveRight = characterInputComponent.InvertMoveRight;
+		UseScreenRelativeMoveInput = characterInputComponent.UseScreenRelativeMoveInput;
+		if (characterInputComponent.screenRelativeVector == null)
+		{
+			screenRelativeVector = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)screenRelativeVector), "screenRelativeVector"))
+		{
+			return false;
+		}
+		if (characterInputComponent.ScreenRelativeRight == null)
+		{
+			ScreenRelativeRight = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ScreenRelativeRight), "ScreenRelativeRight"))
+		{
+			return false;
+		}
+		if (characterInputComponent.ScreenRelativeQuat == null)
+		{
+			ScreenRelativeQuat = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ScreenRelativeQuat), "ScreenRelativeQuat"))
+		{
+			return false;
+		}
+		if (characterInputComponent.ScreenRelativeInputDirectionCache != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ScreenRelativeInputDirectionCache), "ScreenRelativeInputDirectionCache"))
+		{
+			return false;
+		}
+		if (characterInputComponent.ScreenRelativeCurrentInputDirection != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ScreenRelativeCurrentInputDirection), "ScreenRelativeCurrentInputDirection"))
+		{
+			return false;
+		}
+		IsInputCameraSpaceLocked = characterInputComponent.IsInputCameraSpaceLocked;
 		if (characterInputComponent.AutoMovingConfigInternal == null)
 		{
 			AutoMovingConfigInternal = null;
@@ -3496,6 +4133,14 @@ public class CharacterInputComponent : EntityComponent, IInputHandler, IStaticVa
 			LastCameraDir = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LastCameraDir), "LastCameraDir"))
+		{
+			return false;
+		}
+		if (characterInputComponent.QuadrupedControl == null)
+		{
+			QuadrupedControl = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)QuadrupedControl), "QuadrupedControl"))
 		{
 			return false;
 		}

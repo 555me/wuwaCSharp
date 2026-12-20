@@ -31,7 +31,7 @@ public class LevelEventClientPlayFlow : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Params", inParams);
 			buffer[1] = ("Context", context);
-			instance.Error((ELogModule)119, (ELogAuthor)7, "LevelEventClientPlayFlow: 目标流程未标记为客户端剧情(IsClientFlow=false)", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)7, "LevelEventClientPlayFlow: 目标流程未标记为客户端剧情(IsClientFlow=false)", (ReadOnlySpan<(string, object)>)buffer);
 			FinishExecute(value: true);
 			return;
 		}
@@ -48,7 +48,7 @@ public class LevelEventClientPlayFlow : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("Params", inParams);
 			buffer3[1] = ("Context", context);
-			instance3.Error((ELogModule)119, (ELogAuthor)7, "非客户端触发器触发了客户端剧情(不播放)，请检查配置", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)122, (ELogAuthor)7, "非客户端触发器触发了客户端剧情(不播放)，请检查配置", (ReadOnlySpan<(string, object)>)buffer3);
 			FinishExecute(value: true);
 			break;
 		}
@@ -62,7 +62,7 @@ public class LevelEventClientPlayFlow : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Params", inParams);
 			buffer2[1] = ("Context", context);
-			instance2.Error((ELogModule)119, (ELogAuthor)7, text, (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)122, (ELogAuthor)7, text, (ReadOnlySpan<(string, object)>)buffer2);
 			FinishExecute(value: true);
 			break;
 		}

@@ -87,7 +87,7 @@ public class LoginGateWayBatchDetection
 				val2.GetResult();
 				if (CS_0024_003C_003E8__locals11.Result == ELoginGateWayBatchDetection.Timeout)
 				{
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)64, "[登录网关]->网关批量检测超时", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)64, "[登录网关]->网关批量检测超时", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -195,7 +195,7 @@ public class LoginGateWayBatchDetection
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("测速结果", Result);
 		buffer[1] = ("测速详情:", stringBuilder);
-		instance.Info((ELogModule)55, (ELogAuthor)64, "[登录网关]->网关批量检测完成, 结果: ", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)64, "[登录网关]->网关批量检测完成, 结果: ", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void Stop()

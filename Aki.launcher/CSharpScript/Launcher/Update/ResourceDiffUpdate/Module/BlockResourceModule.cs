@@ -631,7 +631,7 @@ public class BlockResourceModule : BaseResourceModule
 
 	public void Delete(IReadOnlyList<string> pakNames, ETier tier)
 	{
-		if (tier == ETier.None)
+		if (tier == ETier.None && RemoteInfo.Instance.IsResourceQualityTierEnabled())
 		{
 			LauncherLog.Instance.Error("Optional package 删除地块资源时无法确定目标档位", default(ReadOnlySpan<(string, object)>));
 			return;
@@ -665,7 +665,7 @@ public class BlockResourceModule : BaseResourceModule
 
 	public long GetLocalSize(IReadOnlyList<string> pakNames, ETier tier)
 	{
-		if (tier == ETier.None)
+		if (tier == ETier.None && RemoteInfo.Instance.IsResourceQualityTierEnabled())
 		{
 			LauncherLog.Instance.Error("Optional package 获取地块资源大小时无法确定目标档位", default(ReadOnlySpan<(string, object)>));
 			return 0L;

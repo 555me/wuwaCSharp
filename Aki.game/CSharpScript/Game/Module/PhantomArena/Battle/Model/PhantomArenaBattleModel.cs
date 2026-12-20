@@ -346,7 +346,7 @@ public class PhantomArenaBattleModel : ModelBase
 		PhantomBattleBoardSettleNotify phantomBattleSettleNotify = GetPhantomBattleSettleNotify();
 		Log instance = Log.Instance;
 		(string, object) reference = ("canNext", dealCardNotify != null || phantomBattleSettleNotify != null);
-		instance.Info((ELogModule)269, (ELogAuthor)78, "声骸竞技场BvB结算表现结束", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)272, (ELogAuthor)78, "声骸竞技场BvB结算表现结束", new ReadOnlySpan<(string, object)>(in reference));
 		if (dealCardNotify != null)
 		{
 			PhantomArenaBattleController.PhantomBattleDealCardNotify((IMessage?)(object)dealCardNotify, null);
@@ -395,7 +395,7 @@ public class PhantomArenaBattleModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("CardIdList", cardIdList);
 		buffer[1] = ("WaitCallCardIdMap", WaitCallCardIdMap.Count);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "添加等待召唤卡牌ID列表", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "添加等待召唤卡牌ID列表", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void RemoveWaitCallCardIdList(List<int> cardIdList)
@@ -408,7 +408,7 @@ public class PhantomArenaBattleModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("CardIdList", cardIdList);
 		buffer[1] = ("WaitCallCardIdMap", WaitCallCardIdMap.Count);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "移除等待召唤卡牌ID列表", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "移除等待召唤卡牌ID列表", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool InWaitCallCardIdList(int cardId)
@@ -419,7 +419,7 @@ public class PhantomArenaBattleModel : ModelBase
 	private void ClearWaitCallCardIdList()
 	{
 		WaitCallCardIdMap.Clear();
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "清空等待召唤卡牌ID列表", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "清空等待召唤卡牌ID列表", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void AddWaitReconstructCardIdList(IEnumerable<int> cardIdList)
@@ -433,7 +433,7 @@ public class PhantomArenaBattleModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("CardIdList", cardIdList);
 		buffer[1] = ("WaitReconstructCardIdSet", WaitReconstructCardIdMap.Count);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "添加等待重构卡牌ID列表", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "添加等待重构卡牌ID列表", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void RemoveWaitReconstructCardIdList(IEnumerable<int> cardIdList)
@@ -446,7 +446,7 @@ public class PhantomArenaBattleModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("CardIdList", cardIdList);
 		buffer[1] = ("WaitReconstructCardIdMap", WaitReconstructCardIdMap.Count);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "移除等待重构卡牌ID列表", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "移除等待重构卡牌ID列表", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool InWaitReconstructCardIdList(int cardId)
@@ -457,7 +457,7 @@ public class PhantomArenaBattleModel : ModelBase
 	private void ClearWaitReconstructCardIdList()
 	{
 		WaitReconstructCardIdMap.Clear();
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "清空等待重构卡牌ID列表", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "清空等待重构卡牌ID列表", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public bool CanSetSlotIndex(int slotIndex)

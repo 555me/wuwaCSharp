@@ -1,5 +1,6 @@
 using System;
 using Aki.Config;
+using CSharpScript.Game.Module.SkipInterface;
 
 [Config(0)]
 public class GetWayConfig : ConfigBase
@@ -10,12 +11,12 @@ public class GetWayConfig : ConfigBase
 
 	public string? GetWayName(int getWayId)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		Nullable config = ConfigAccessPathById.GetConfig(getWayId, true);
-		if (config.HasValue)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		Nullable accessPathConfig = SkipInterfaceConfig.Instance.GetAccessPathConfig(getWayId);
+		if (accessPathConfig.HasValue)
 		{
-			AccessPath value = config.Value;
+			AccessPath value = accessPathConfig.Value;
 			return ConfigMultiTextLang.GetLocalTextNew(value.Description, (string)null);
 		}
 		return null;
@@ -23,7 +24,7 @@ public class GetWayConfig : ConfigBase
 
 	public Nullable GetConfigById(int getWayId)
 	{
-		return ConfigAccessPathById.GetConfig(getWayId, true);
+		return SkipInterfaceConfig.Instance.GetAccessPathConfig(getWayId);
 	}
 
 	public static GetWayConfig GetOrCreateInstance()

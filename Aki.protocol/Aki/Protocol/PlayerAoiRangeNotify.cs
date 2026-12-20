@@ -11,19 +11,19 @@ public sealed class PlayerAoiRangeNotify : IMessage<PlayerAoiRangeNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MinXFieldNumber = 9;
+	public const int MinXFieldNumber = 2;
 
 	private int minX_;
 
-	public const int MaxXFieldNumber = 10;
+	public const int MaxXFieldNumber = 15;
 
 	private int maxX_;
 
-	public const int MinYFieldNumber = 3;
+	public const int MinYFieldNumber = 12;
 
 	private int minY_;
 
-	public const int MaxYFieldNumber = 1;
+	public const int MaxYFieldNumber = 11;
 
 	private int maxY_;
 
@@ -205,24 +205,24 @@ public sealed class PlayerAoiRangeNotify : IMessage<PlayerAoiRangeNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (MinX != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(MinX);
+		}
 		if (MaxY != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(MaxY);
 		}
 		if (MinY != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(MinY);
-		}
-		if (MinX != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(MinX);
 		}
 		if (MaxX != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(MaxX);
 		}
 		if (_unknownFields != null)
@@ -304,16 +304,16 @@ public sealed class PlayerAoiRangeNotify : IMessage<PlayerAoiRangeNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				MaxY = input.ReadInt32();
-				break;
-			case 24u:
-				MinY = input.ReadInt32();
-				break;
-			case 72u:
+			case 16u:
 				MinX = input.ReadInt32();
 				break;
-			case 80u:
+			case 88u:
+				MaxY = input.ReadInt32();
+				break;
+			case 96u:
+				MinY = input.ReadInt32();
+				break;
+			case 120u:
 				MaxX = input.ReadInt32();
 				break;
 			}

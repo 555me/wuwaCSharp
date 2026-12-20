@@ -21,11 +21,6 @@ public struct IDisableAlertAreaCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDisableAlertAreaCondition GetRootAsIDisableAlertAreaCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIDisableAlertAreaCondition(_bb, default);
@@ -47,53 +42,5 @@ public struct IDisableAlertAreaCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDisableAlertAreaCondition> CreateIDisableAlertAreaCondition(FlatBufferBuilder builder, EDisableAlertAreaCondition Type = EDisableAlertAreaCondition.DungeonCondition)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIDisableAlertAreaCondition(builder);
-	}
-
-	public static void StartIDisableAlertAreaCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDisableAlertAreaCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IDisableAlertAreaCondition> EndIDisableAlertAreaCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDisableAlertAreaCondition>(builder.EndTable());
-	}
-
-	public IDisableAlertAreaConditionT UnPack()
-	{
-		IDisableAlertAreaConditionT disableAlertAreaConditionT = new IDisableAlertAreaConditionT();
-		UnPackTo(disableAlertAreaConditionT);
-		return disableAlertAreaConditionT;
-	}
-
-	public void UnPackTo(IDisableAlertAreaConditionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IDisableAlertAreaCondition> Pack(FlatBufferBuilder builder, IDisableAlertAreaConditionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDisableAlertAreaCondition(builder, _o.Type);
 	}
 }

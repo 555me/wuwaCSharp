@@ -21,7 +21,7 @@ public class NewSoundAreaView : UiTabViewBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFocusJumpGridAsync_003Ed__46 : IAsyncStateMachine
+	private struct _003CFocusJumpGridAsync_003Ed__50 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -57,7 +57,7 @@ public class NewSoundAreaView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFocusJumpGridAsync_003Ed__46>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFocusJumpGridAsync_003Ed__50>(ref val2, ref this);
 						return;
 					}
 				}
@@ -108,7 +108,7 @@ public class NewSoundAreaView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__41 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -120,27 +120,34 @@ public class NewSoundAreaView : UiTabViewBase
 
 		private void MoveNext()
 		{
-			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
 			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0175: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0164: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0184: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			NewSoundAreaView newSoundAreaView = _003C_003E4__this;
 			try
 			{
-				Awaiter val2;
-				if (num != 0)
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_01b6;
+				}
+				if (!newSoundAreaView.IsLordGymContentOnly)
 				{
 					List<UniTask> list = new List<UniTask>();
 					newSoundAreaView.LevelDropDown = new CommonDropDown<TableTextArgNew, int>(newSoundAreaView.GetItem(15), newSoundAreaView.CreateLevelDropDownItem, newSoundAreaView.CreateLevelTitleItem);
@@ -158,23 +165,21 @@ public class NewSoundAreaView : UiTabViewBase
 					{
 						list.Add(ActivityRegressController.Instance.NewTrialRoleGetNightmarePhantomInstInfoRequest());
 					}
-					UniTask val = UniTask.WhenAll((IEnumerable<UniTask>)list);
-					val2 = val.GetAwaiter();
-					if (!val2.IsCompleted)
+					UniTask val2 = UniTask.WhenAll((IEnumerable<UniTask>)list);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val2, ref this);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__44>(ref val, ref this);
 						return;
 					}
+					goto IL_01b6;
 				}
-				else
-				{
-					val2 = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val2.GetResult();
+				goto end_IL_000e;
+				IL_01b6:
+				val.GetResult();
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -207,7 +212,7 @@ public class NewSoundAreaView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSelectToggleAfterRefreshAsync_003Ed__66 : IAsyncStateMachine
+	private struct _003CSelectToggleAfterRefreshAsync_003Ed__70 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -245,7 +250,7 @@ public class NewSoundAreaView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSelectToggleAfterRefreshAsync_003Ed__66>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSelectToggleAfterRefreshAsync_003Ed__70>(ref val2, ref this);
 						return;
 					}
 				}
@@ -301,6 +306,8 @@ public class NewSoundAreaView : UiTabViewBase
 
 	private const int PRE_OPEN_TAB_SORT = 9999;
 
+	private bool IsLordGymContentOnly;
+
 	private AdventureGuideViewOpenData? CurrentData;
 
 	private MultiTemplateScrollView? TypeScroll;
@@ -354,6 +361,23 @@ public class NewSoundAreaView : UiTabViewBase
 	private RoleDevelopOverviewPanel? RoleDevelopPanel;
 
 	private bool HaveRefreshTypeScroll;
+
+	public void SetAsLordGymContent()
+	{
+		IsLordGymContentOnly = true;
+		CurrentType = EDungeonType.LordGym;
+	}
+
+	public void RefreshLordGymContent(AdventureGuideViewOpenData? openData)
+	{
+		CurrentData = openData;
+		JumpToGridId = openData?.JumpToGridId;
+		IsNavigationJumpToGrid = JumpToGridId.HasValue;
+		RefreshDungeonType();
+		BuildDungeonList();
+		IsNavigationJumpToGrid = false;
+		StartLevelSequencePlayer?.PlayLevelSequenceByName("Start");
+	}
 
 	protected override void OnRegisterComponent()
 	{
@@ -517,26 +541,31 @@ public class NewSoundAreaView : UiTabViewBase
 		return new NewSoundWeaponDropDownItem(uiItem);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__41))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__44))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__41 obj = default;
+		_003COnBeforeStartAsync_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnStart()
 	{
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		if (IsLordGymContentOnly)
+		{
+			InitLordGymContent();
+			return;
+		}
 		Action<int, UUIExtendToggle> typeToggleFunc = (int currentType, UUIExtendToggle toggle) =>
 		{
 			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
@@ -729,6 +758,28 @@ public class NewSoundAreaView : UiTabViewBase
 		EventSystem.Instance.Add(EEventName.RoleDevTargetRoleIdChange, (Action)OnRoleDevTargetRoleIdChange);
 	}
 
+	private void InitLordGymContent()
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		((ULGUIBehaviour)GetMultiTemplateScrollViewComponent(1)).RootUIComp.Get().GetParentAsUIItem().SetUIActive(false);
+		ENodeDefine[] array = new ENodeDefine[5]
+		{
+			ENodeDefine.PowerItemViewer,
+			ENodeDefine.DropDownParentItem,
+			ENodeDefine.DoubleActivity,
+			ENodeDefine.RegressPanel,
+			ENodeDefine.RoleDevelopItem
+		};
+		foreach (ENodeDefine name in array)
+		{
+			GetItem((int)name).SetUIActive(false);
+		}
+		SoundAreaScroll = new MultiTemplateScrollView(GetMultiTemplateScrollViewComponent(24));
+		StartLevelSequencePlayer = new LevelSequencePlayer(RootItem);
+		RefreshDungeonType();
+	}
+
 	private void InitNavigationParam()
 	{
 		AdventureGuideViewOpenData adventureGuideViewOpenData = ExtraParams as AdventureGuideViewOpenData;
@@ -763,18 +814,18 @@ public class NewSoundAreaView : UiTabViewBase
 		return dataList.FindIndex((IMultiTemplateGridData d) => (d.Data as NewSoundDetectTabItemData)?.Dungeon?.DetectRecordData?.Id == JumpToGridId.Value);
 	}
 
-	[AsyncStateMachine(typeof(_003CFocusJumpGridAsync_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CFocusJumpGridAsync_003Ed__50))]
 	private UniTask FocusJumpGridAsync(int gridIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFocusJumpGridAsync_003Ed__46 obj = default;
+		_003CFocusJumpGridAsync_003Ed__50 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.gridIndex = gridIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFocusJumpGridAsync_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFocusJumpGridAsync_003Ed__50>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1259,19 +1310,19 @@ public class NewSoundAreaView : UiTabViewBase
 		UniTaskExtensions.Forget(SelectToggleAfterRefreshAsync(selectIndex, isSelectingRoleDev));
 	}
 
-	[AsyncStateMachine(typeof(_003CSelectToggleAfterRefreshAsync_003Ed__66))]
+	[AsyncStateMachine(typeof(_003CSelectToggleAfterRefreshAsync_003Ed__70))]
 	private UniTask SelectToggleAfterRefreshAsync(int selectIndex, bool isSelectingRoleDev)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSelectToggleAfterRefreshAsync_003Ed__66 obj = default;
+		_003CSelectToggleAfterRefreshAsync_003Ed__70 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.selectIndex = selectIndex;
 		obj.isSelectingRoleDev = isSelectingRoleDev;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSelectToggleAfterRefreshAsync_003Ed__66>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSelectToggleAfterRefreshAsync_003Ed__70>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1553,7 +1604,7 @@ public class NewSoundAreaView : UiTabViewBase
 	{
 		if (configParams.Length != 1 || !int.TryParse(configParams[0], out var result))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		if (result == 0)

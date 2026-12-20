@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -192,7 +191,7 @@ public class WheelTowerEnhanceRoleView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		}
 		if (flag && roleTagByRoleInfo != null)
 		{
-			TagLayout?.RefreshByData(new _003C_003Ez__ReadOnlyArray<int>(roleTagByRoleInfo.ToArray()));
+			TagLayout?.RefreshByData(NoLinq.ToArray<int>((IEnumerable<int>)roleTagByRoleInfo));
 		}
 		List<WheelTowerRoleEnhanceSkillData> enhanceSkillInfoList = WheelTowerModel.Instance.GetEnhanceSkillInfoList(SelectedRoleId);
 		SkillLayout?.RefreshByData(enhanceSkillInfoList);

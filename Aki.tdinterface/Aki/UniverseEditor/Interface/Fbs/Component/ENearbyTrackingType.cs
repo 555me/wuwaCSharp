@@ -5,6 +5,6 @@ public enum ENearbyTrackingType : byte
 	Icon,
 	AudioPoint,
 	Compass,
-	DarkTide,
-	Stealth
+	Stealth,
+	MainlineGuide
 }

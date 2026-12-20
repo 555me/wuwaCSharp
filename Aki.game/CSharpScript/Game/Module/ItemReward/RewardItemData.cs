@@ -39,7 +39,7 @@ public class RewardItemData
 		Config = instance.GetItemConfigData(configId);
 		if (Config == null)
 		{
-			Log.Instance.Error((ELogModule)62, (ELogAuthor)38, "生成奖励物品数据时，没有在d.道具中找到", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
+			Log.Instance.Error((ELogModule)64, (ELogAuthor)38, "生成奖励物品数据时，没有在d.道具中找到", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
 			return;
 		}
 		TypeConfig = (Config.ItemType.HasValue ? instance.GetItemTypeConfig((int)Config.ItemType.Value) : ((Nullable)null));

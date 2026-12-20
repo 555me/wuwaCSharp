@@ -11,11 +11,11 @@ public sealed class RoverRogueEventSelectRequest : IMessage<RoverRogueEventSelec
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EventIncIdFieldNumber = 10;
+	public const int EventIncIdFieldNumber = 11;
 
 	private int eventIncId_;
 
-	public const int ChoiceIdFieldNumber = 7;
+	public const int ChoiceIdFieldNumber = 1;
 
 	private int choiceId_;
 
@@ -153,12 +153,12 @@ public sealed class RoverRogueEventSelectRequest : IMessage<RoverRogueEventSelec
 	{
 		if (ChoiceId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ChoiceId);
 		}
 		if (EventIncId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(EventIncId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoverRogueEventSelectRequest : IMessage<RoverRogueEventSelec
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				ChoiceId = input.ReadInt32();
 				break;
-			case 80u:
+			case 88u:
 				EventIncId = input.ReadInt32();
 				break;
 			}

@@ -132,7 +132,11 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 			ECharMoveState.Flying,
 			ECharMoveState.Roll,
 			ECharMoveState.WalkOnAir,
-			ECharMoveState.Glide
+			ECharMoveState.Glide,
+			ECharMoveState.MechHover,
+			ECharMoveState.MechHoverMoving,
+			ECharMoveState.MechHoverMoveStop,
+			ECharMoveState.MechJetFlight
 		};
 		RefreshFightStateStat = Stat.Create("OnAggroChanged.RefreshFightState", "", "");
 		FightBuffStat = Stat.Create("OnAggroChanged.FightBuff", "", "");
@@ -267,6 +271,10 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 			case ECharMoveState.Captured:
 			case ECharMoveState.Flying:
 			case ECharMoveState.Roll:
+			case ECharMoveState.MechHover:
+			case ECharMoveState.MechJetFlight:
+			case ECharMoveState.MechHoverMoving:
+			case ECharMoveState.MechHoverMoveStop:
 				break;
 			}
 		}
@@ -329,6 +337,11 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 				break;
 			case 1:
 				SetPositionState(ECharPositionState.Water);
+				SetMoveState(ECharMoveState.Other);
+				break;
+			case 18:
+				SetPositionState(ECharPositionState.Water);
+				SetMoveState(ECharMoveState.Diving);
 				break;
 			case 2:
 				SetPositionState(ECharPositionState.Air);
@@ -374,6 +387,18 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 			case 19:
 				SetPositionState(ECharPositionState.FlowerAllTerrain);
 				SetMoveState(ECharMoveState.FlowerFlying);
+				break;
+			case 16:
+				SetPositionState(ECharPositionState.MechAllTerrain);
+				SetMoveState(ECharMoveState.MechHover);
+				break;
+			case 17:
+				SetPositionState(ECharPositionState.MechAllTerrain);
+				SetMoveState(ECharMoveState.MechJetFlight);
+				break;
+			case 20:
+				SetPositionState(ECharPositionState.BudClimbing);
+				SetMoveState(ECharMoveState.BudClimbing);
 				break;
 			default:
 				SetPositionState(ECharPositionState.Air);
@@ -512,7 +537,7 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 			reference = ("Actor", item);
 			buffer[1] = ("PositionState", PositionState);
 			buffer[2] = ("MoveState", newMoveState);
-			instance.Error((ELogModule)83, (ELogAuthor)6, "Error Move State", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)6, "Error Move State", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		CombatLog instance2 = CombatLog.Instance;
@@ -766,10 +791,24 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 
 	public void SwitchFastSwim(bool fastSwim)
 	{
-		SetMoveState(fastSwim ? ECharMoveState.FastSwim : ECharMoveState.NormalSwim);
-		if (fastSwim)
+		CharacterMoveComponent? moveComponent = MoveComponent;
+		byte? b;
+		if (moveComponent == null)
 		{
-			EnterSprintRetain();
+			b = null;
+		}
+		else
+		{
+			UCharacterMovementComponent? characterMovement = moveComponent.CharacterMovement;
+			b = ((characterMovement != null) ? new byte?(characterMovement.CustomMovementMode) : ((byte?)null));
+		}
+		if (b == 1)
+		{
+			SetMoveState(fastSwim ? ECharMoveState.FastSwim : ECharMoveState.NormalSwim);
+			if (fastSwim)
+			{
+				EnterSprintRetain();
+			}
 		}
 	}
 
@@ -871,6 +910,23 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 			return true;
 		}
 		return false;
+	}
+
+	public bool SetPlayerWalkOrRun(ECharMoveState state)
+	{
+		bool flag = !((EntityComponent)this).Valid;
+		if (!flag)
+		{
+			bool flag2 = ((state == ECharMoveState.Walk || state == ECharMoveState.Run) ? true : false);
+			flag = !flag2;
+		}
+		if (flag)
+		{
+			return false;
+		}
+		bool flag3 = state == ECharMoveState.Walk;
+		MarkWalkOrRun(flag3);
+		return IsWalkBaseMode == flag3;
 	}
 
 	public bool MarkWalkOrRun(bool isWalk, bool showUi = true, bool? lockValue = null)
@@ -996,8 +1052,8 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 		}
 		if ((!IsInFighting && !FormationDataController.Instance.GlobalIsInFight) & addOrRemove & flag)
 		{
-			float num = (float)Vector.Dist(ActorComponent.ActorLocationProxy, from.CharActorComp.ActorLocationProxy);
-			RoleAudioController.Instance.OnPlayerEnterFight(((EntityComponent)this).Entity, num);
+			float p = (float)Vector.Dist(ActorComponent.ActorLocationProxy, from.CharActorComp.ActorLocationProxy);
+			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharFirstEnemyAggro, p);
 		}
 	}
 
@@ -1025,10 +1081,15 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 	public void OnUpdateSceneTeam()
 	{
 		CreatureDataComponent component = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
-		if (component != null && component.IsRole() && PlayerInfoModel.Instance.GetId() == component.GetPlayerId() && FormationDataController.Instance.GlobalIsInFight)
+		if (component != null && component.IsRole() && PlayerInfoModel.Instance.GetId() == component.GetPlayerId())
 		{
-			RefreshFightState(true);
-			OnInFight(inFight: true);
+			bool globalIsInFight = FormationDataController.Instance.GlobalIsInFight;
+			bool flag = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"]) ?? false;
+			if (globalIsInFight != flag)
+			{
+				RefreshFightState(globalIsInFight);
+				OnInFight(globalIsInFight);
+			}
 		}
 	}
 
@@ -1036,7 +1097,7 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 	{
 		if (NeedLoad)
 		{
-			PositionTagList = new int[10]
+			PositionTagList = new int[11]
 			{
 				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.地面"],
 				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.攀爬"],
@@ -1047,9 +1108,10 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.滑轨"],
 				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.悬浮"],
 				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.机甲全天候"],
-				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.花瓣飞行"]
+				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.花瓣飞行"],
+				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.花苞抓握"]
 			};
-			MoveTagList = new int[43]
+			MoveTagList = new int[46]
 			{
 				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.其他"],
 				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.站立"],
@@ -1090,10 +1152,13 @@ public class CharacterUnifiedStateComponent : BaseUnifiedStateComponent
 				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.悬浮.上升"],
 				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.悬浮.下降"],
 				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.悬浮.常规移动"],
-				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲悬浮"],
+				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲悬浮.站立"],
 				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲喷射飞行"],
-				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲喷射飞行"],
-				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.花瓣飞行"]
+				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.正常潜水"],
+				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.花瓣飞行"],
+				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.花苞抓握"],
+				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲悬浮.移动"],
+				GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲悬浮.移动停止"]
 			};
 			DirectionTagList = new int[5]
 			{

@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGAS.BaseAttributeSet")]
-[UnrealStructLayout(3536, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3536)]
+[UnrealStructLayout(3584, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3584)]
 public class UBaseAttributeSet : UAttributeSet, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroGAS.BaseAttributeSet";
@@ -580,6 +580,14 @@ public class UBaseAttributeSet : UAttributeSet, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_WeaknessTotalResist;
 
 	private FGameplayAttributeData? _WeaknessTotalResist;
+
+	internal static int __PropertyOffset_ServerSpecialEnergy1Max;
+
+	private FGameplayAttributeData? _ServerSpecialEnergy1Max;
+
+	internal static int __PropertyOffset_ServerSpecialEnergy1;
+
+	private FGameplayAttributeData? _ServerSpecialEnergy1;
 
 	public FGameplayAttributeData Lv
 	{
@@ -2411,6 +2419,32 @@ public class UBaseAttributeSet : UAttributeSet, IUnrealUObject, IUnrealObject
 		set
 		{
 			UnrealReflectionUtils.CopyNativeStruct(FGameplayAttributeData.StaticStruct(), NativePtr + __PropertyOffset_WeaknessTotalResist, value.NativePtr);
+		}
+	}
+
+	public FGameplayAttributeData ServerSpecialEnergy1Max
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _ServerSpecialEnergy1Max ?? (_ServerSpecialEnergy1Max = new FGameplayAttributeData(NativePtr + __PropertyOffset_ServerSpecialEnergy1Max, this));
+		}
+		set
+		{
+			UnrealReflectionUtils.CopyNativeStruct(FGameplayAttributeData.StaticStruct(), NativePtr + __PropertyOffset_ServerSpecialEnergy1Max, value.NativePtr);
+		}
+	}
+
+	public FGameplayAttributeData ServerSpecialEnergy1
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _ServerSpecialEnergy1 ?? (_ServerSpecialEnergy1 = new FGameplayAttributeData(NativePtr + __PropertyOffset_ServerSpecialEnergy1, this));
+		}
+		set
+		{
+			UnrealReflectionUtils.CopyNativeStruct(FGameplayAttributeData.StaticStruct(), NativePtr + __PropertyOffset_ServerSpecialEnergy1, value.NativePtr);
 		}
 	}
 

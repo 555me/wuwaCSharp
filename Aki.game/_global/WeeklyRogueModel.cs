@@ -85,7 +85,7 @@ public class WeeklyRogueModel : ModelBase
 		{
 			if (!(ActivityModel.Instance.GetActivityById(CurrentActivityId) is WeeklyRogueData result))
 			{
-				Log.Instance.Error((ELogModule)262, (ELogAuthor)38, "周常肉鸽数据未创建,请检查调用时机", new ReadOnlySpan<(string, object)>(("Id", (object)CurrentActivityId)));
+				Log.Instance.Error((ELogModule)265, (ELogAuthor)38, "周常肉鸽数据未创建,请检查调用时机", new ReadOnlySpan<(string, object)>(("Id", (object)CurrentActivityId)));
 				return new WeeklyRogueData();
 			}
 			return result;

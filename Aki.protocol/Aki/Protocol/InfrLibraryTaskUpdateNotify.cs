@@ -19,9 +19,9 @@ public sealed class InfrLibraryTaskUpdateNotify : IMessage<InfrLibraryTaskUpdate
 
 	private readonly RepeatedField<InfrTaskPb> archiveTasks_ = new RepeatedField<InfrTaskPb>();
 
-	public const int PhoneTasksFieldNumber = 14;
+	public const int PhoneTasksFieldNumber = 4;
 
-	private static readonly FieldCodec<InfrTaskPb> _repeated_phoneTasks_codec = FieldCodec.ForMessage<InfrTaskPb>(114u, InfrTaskPb.Parser);
+	private static readonly FieldCodec<InfrTaskPb> _repeated_phoneTasks_codec = FieldCodec.ForMessage<InfrTaskPb>(34u, InfrTaskPb.Parser);
 
 	private readonly RepeatedField<InfrTaskPb> phoneTasks_ = new RepeatedField<InfrTaskPb>();
 
@@ -131,8 +131,8 @@ public sealed class InfrLibraryTaskUpdateNotify : IMessage<InfrLibraryTaskUpdate
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		archiveTasks_.WriteTo(ref output, _repeated_archiveTasks_codec);
 		phoneTasks_.WriteTo(ref output, _repeated_phoneTasks_codec);
+		archiveTasks_.WriteTo(ref output, _repeated_archiveTasks_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class InfrLibraryTaskUpdateNotify : IMessage<InfrLibraryTaskUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 34u:
+				phoneTasks_.AddEntriesFrom(ref input, _repeated_phoneTasks_codec);
+				break;
 			case 82u:
 				archiveTasks_.AddEntriesFrom(ref input, _repeated_archiveTasks_codec);
-				break;
-			case 114u:
-				phoneTasks_.AddEntriesFrom(ref input, _repeated_phoneTasks_codec);
 				break;
 			}
 		}

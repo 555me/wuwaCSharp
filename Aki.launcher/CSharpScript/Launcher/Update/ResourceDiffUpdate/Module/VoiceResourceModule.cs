@@ -293,6 +293,11 @@ public class VoiceResourceModule : BaseResourceModule
 		return false;
 	}
 
+	public bool IsVoiceClearEnable()
+	{
+		return !CSharpScript.Launcher.Platform.Platform.Instance.IsMacPlatform();
+	}
+
 	public override long GetLocalSize(IReadOnlyList<string> pakNames)
 	{
 		long num = 0L;
@@ -350,6 +355,10 @@ public class VoiceResourceModule : BaseResourceModule
 
 	public void DeleteByAudioCode(string audioCode)
 	{
+		if (!IsVoiceClearEnable())
+		{
+			return;
+		}
 		ResPackageInfo languageInfo = ResPackageInfo.GetLanguageInfo(audioCode);
 		if (languageInfo != null)
 		{

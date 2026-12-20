@@ -891,7 +891,7 @@ public class PayShopBigItem : GridProxyAbstract<IPayShopUnionData>
 			buffer[0] = ("订单号", notify.OrderId);
 			buffer[1] = ("道具id", notify.ItemId);
 			buffer[2] = ("道具数量", notify.ItemCount);
-			instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 充值成功,道具到账", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 充值成功,道具到账", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -904,13 +904,13 @@ public class PayShopBigItem : GridProxyAbstract<IPayShopUnionData>
 	{
 		if (Data is PayItemData payItemData)
 		{
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 点击充值", new ReadOnlySpan<(string, object)>(("Id", (object)payItemData.PayItemId)));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 点击充值", new ReadOnlySpan<(string, object)>(("Id", (object)payItemData.PayItemId)));
 			PayItemController.Instance.SdkPay(payItemData.PayItemId);
 			OnClickRechargeCallback?.Invoke(payItemData);
 		}
 		else if (Data is PayShopGoods payShopGoods)
 		{
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 点击商品", new ReadOnlySpan<(string, object)>(("Id", (object)payShopGoods.GetGoodsData().Id)));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 点击商品", new ReadOnlySpan<(string, object)>(("Id", (object)payShopGoods.GetGoodsData().Id)));
 			PayShopController.Instance.OpenBuyViewByGoodsId(payShopGoods);
 		}
 	}

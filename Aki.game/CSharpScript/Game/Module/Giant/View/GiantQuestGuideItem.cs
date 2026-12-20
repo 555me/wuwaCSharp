@@ -8,7 +8,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Giant.View;
 
-public class GiantQuestGuideItem : UiPanelBase, IGridProxy<IGiantQuestGuideData>
+public class GiantQuestGuideItem : UiPanelBase, IGridProxy<IGiantQuestGuideData>, IGridProxy
 {
 	private IGiantQuestGuideData? CurrentData;
 
@@ -16,7 +16,7 @@ public class GiantQuestGuideItem : UiPanelBase, IGridProxy<IGiantQuestGuideData>
 
 	private GenericLayout<CommonItemSmallItemGrid, TItem>? IconLayout;
 
-	public IScrollViewDelegate<IGridProxy<IGiantQuestGuideData>, IGiantQuestGuideData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

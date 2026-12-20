@@ -7,7 +7,7 @@ public class FollowShooterComponent : IComponentBase
 {
 	private IFollowShooterComponent Instance;
 
-	private IFollowShooterJellyFishConfig? _TypeConfigCache;
+	private Aki.TDConfigMgr.Component.IFollowShooterConfig _TypeConfigCache;
 
 	private bool _TypeConfigInited;
 
@@ -31,7 +31,7 @@ public class FollowShooterComponent : IComponentBase
 
 	public virtual string Config => Instance.Config;
 
-	public virtual IFollowShooterJellyFishConfig? TypeConfig
+	public virtual Aki.TDConfigMgr.Component.IFollowShooterConfig TypeConfig
 	{
 		get
 		{
@@ -40,7 +40,7 @@ public class FollowShooterComponent : IComponentBase
 				return _TypeConfigCache;
 			}
 			_TypeConfigInited = true;
-			_TypeConfigCache = IFollowShooterJellyFishConfig.Create(Instance.TypeConfig);
+			_TypeConfigCache = ComponentReadHelper.ReadFollowShooterComponent_TypeConfig(Instance);
 			return _TypeConfigCache;
 		}
 	}

@@ -74,7 +74,7 @@ public class UiCameraDisplayComponent : UiCameraComponent
 		buffer[4] = ("TargetAperture", data.GetTargetAperture());
 		buffer[5] = ("OutputAperture", (cineCameraComponent != null) ? new float?(cineCameraComponent.CurrentAperture) : ((float?)null));
 		buffer[6] = ("CameraOutputTakenOver", IsCameraOutputTakenOver());
-		instance.Info((ELogModule)67, (ELogAuthor)59, "应用Ui相机输出参数", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)69, (ELogAuthor)59, "应用Ui相机输出参数", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public override void Tick(float deltaTime)

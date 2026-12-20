@@ -48,11 +48,6 @@ public struct IEnableFollowShooterAbility : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnableFollowShooterAbility GetRootAsIEnableFollowShooterAbility(ByteBuffer _bb)
 	{
 		return GetRootAsIEnableFollowShooterAbility(_bb, default);
@@ -74,75 +69,5 @@ public struct IEnableFollowShooterAbility : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnableFollowShooterAbility> CreateIEnableFollowShooterAbility(FlatBufferBuilder builder, bool Enable = false, int Id = 0, Offset<IFollowShooterJellyFishAbility> AbilityTypeOffset = default(Offset<IFollowShooterJellyFishAbility>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddAbilityType(builder, AbilityTypeOffset);
-		AddId(builder, Id);
-		AddEnable(builder, Enable);
-		return EndIEnableFollowShooterAbility(builder);
-	}
-
-	public static void StartIEnableFollowShooterAbility(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddEnable(FlatBufferBuilder builder, bool enable)
-	{
-		builder.AddBool(0, enable, false);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static void AddAbilityType(FlatBufferBuilder builder, Offset<IFollowShooterJellyFishAbility> abilityTypeOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, abilityTypeOffset.Value, 0);
-	}
-
-	public static Offset<IEnableFollowShooterAbility> EndIEnableFollowShooterAbility(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnableFollowShooterAbility>(builder.EndTable());
-	}
-
-	public IEnableFollowShooterAbilityT UnPack()
-	{
-		IEnableFollowShooterAbilityT enableFollowShooterAbilityT = new IEnableFollowShooterAbilityT();
-		UnPackTo(enableFollowShooterAbilityT);
-		return enableFollowShooterAbilityT;
-	}
-
-	public void UnPackTo(IEnableFollowShooterAbilityT _o)
-	{
-		_o.Enable = Enable;
-		_o.Id = Id;
-		_o.AbilityType = (AbilityType.HasValue ? AbilityType.Value.UnPack() : null);
-	}
-
-	public static Offset<IEnableFollowShooterAbility> Pack(FlatBufferBuilder builder, IEnableFollowShooterAbilityT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IFollowShooterJellyFishAbility> abilityTypeOffset = ((_o.AbilityType == null) ? default(Offset<IFollowShooterJellyFishAbility>) : IFollowShooterJellyFishAbility.Pack(builder, _o.AbilityType));
-		return CreateIEnableFollowShooterAbility(builder, _o.Enable, _o.Id, abilityTypeOffset);
 	}
 }

@@ -13,9 +13,9 @@ public sealed class MiniWriteLetterLoginNotify : IMessage<MiniWriteLetterLoginNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LetterContentFieldNumber = 11;
+	public const int LetterContentFieldNumber = 4;
 
-	private static readonly FieldCodec<MiniLetterContentPb> _repeated_letterContent_codec = FieldCodec.ForMessage<MiniLetterContentPb>(90u, MiniLetterContentPb.Parser);
+	private static readonly FieldCodec<MiniLetterContentPb> _repeated_letterContent_codec = FieldCodec.ForMessage<MiniLetterContentPb>(34u, MiniLetterContentPb.Parser);
 
 	private readonly RepeatedField<MiniLetterContentPb> letterContent_ = new RepeatedField<MiniLetterContentPb>();
 
@@ -160,7 +160,7 @@ public sealed class MiniWriteLetterLoginNotify : IMessage<MiniWriteLetterLoginNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

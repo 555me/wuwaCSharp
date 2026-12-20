@@ -67,6 +67,8 @@ public class SReBulletDataMove : UnrealUserDefinedStructProxy, IUnrealScriptStru
 
 	internal static int __PropertyOffset_运动轨迹目标骨骼;
 
+	internal static int __PropertyOffset_DestroyOnReachDest;
+
 	public unsafe TEnumAsByte<EBulletFollowType> 子弹跟随类型
 	{
 		get
@@ -373,6 +375,18 @@ public class SReBulletDataMove : UnrealUserDefinedStructProxy, IUnrealScriptStru
 		set
 		{
 			FString.CopyFrom((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_运动轨迹目标骨骼), value);
+		}
+	}
+
+	public unsafe bool DestroyOnReachDest
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_DestroyOnReachDest);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_DestroyOnReachDest) = value;
 		}
 	}
 

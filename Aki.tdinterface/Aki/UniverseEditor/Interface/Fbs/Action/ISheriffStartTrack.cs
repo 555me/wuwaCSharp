@@ -34,11 +34,6 @@ public struct ISheriffStartTrack : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISheriffStartTrack GetRootAsISheriffStartTrack(ByteBuffer _bb)
 	{
 		return GetRootAsISheriffStartTrack(_bb, default);
@@ -60,60 +55,5 @@ public struct ISheriffStartTrack : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISheriffStartTrack> CreateISheriffStartTrack(FlatBufferBuilder builder, ECommonTipType Type = ECommonTipType.ChallengeCondition, int AnomalyId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddAnomalyId(builder, AnomalyId);
-		AddType(builder, Type);
-		return EndISheriffStartTrack(builder);
-	}
-
-	public static void StartISheriffStartTrack(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonTipType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddAnomalyId(FlatBufferBuilder builder, int anomalyId)
-	{
-		builder.AddInt(1, anomalyId, 0);
-	}
-
-	public static Offset<ISheriffStartTrack> EndISheriffStartTrack(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISheriffStartTrack>(builder.EndTable());
-	}
-
-	public ISheriffStartTrackT UnPack()
-	{
-		ISheriffStartTrackT sheriffStartTrackT = new ISheriffStartTrackT();
-		UnPackTo(sheriffStartTrackT);
-		return sheriffStartTrackT;
-	}
-
-	public void UnPackTo(ISheriffStartTrackT _o)
-	{
-		_o.Type = Type;
-		_o.AnomalyId = AnomalyId;
-	}
-
-	public static Offset<ISheriffStartTrack> Pack(FlatBufferBuilder builder, ISheriffStartTrackT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISheriffStartTrack(builder, _o.Type, _o.AnomalyId);
 	}
 }

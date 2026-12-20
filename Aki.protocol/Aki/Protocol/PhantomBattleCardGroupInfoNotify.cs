@@ -13,9 +13,9 @@ public sealed class PhantomBattleCardGroupInfoNotify : IMessage<PhantomBattleCar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleCardGroupInfosFieldNumber = 8;
+	public const int PhantomBattleCardGroupInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<PhantomBattleCardGroupInfo> _repeated_phantomBattleCardGroupInfos_codec = FieldCodec.ForMessage<PhantomBattleCardGroupInfo>(66u, PhantomBattleCardGroupInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleCardGroupInfo> _repeated_phantomBattleCardGroupInfos_codec = FieldCodec.ForMessage<PhantomBattleCardGroupInfo>(98u, PhantomBattleCardGroupInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleCardGroupInfo> phantomBattleCardGroupInfos_ = new RepeatedField<PhantomBattleCardGroupInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleCardGroupInfoNotify : IMessage<PhantomBattleCar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

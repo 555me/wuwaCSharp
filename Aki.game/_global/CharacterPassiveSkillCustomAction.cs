@@ -4,6 +4,7 @@ using System.Text.Json;
 using Aki.Config;
 using AkiClient.Game.Aki.Character.Vision;
 using CSharpScript.Utils;
+using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
 public class CharacterPassiveSkillCustomAction : IStaticVariableResetter
@@ -335,6 +336,122 @@ public class CharacterPassiveSkillCustomAction : IStaticVariableResetter
 		return TFormulaValue.FromBool(value: true);
 	}
 
+	private static TFormulaValue DispatchCustomBattleEvent(TFormulaValue[] args)
+	{
+		ContextParam contextParam = ((args.Length != 0) ? GetContext(args[0]) : null);
+		if (args.Length < 3 || args.Length > 5 || contextParam == null)
+		{
+			CombatLog instance = CombatLog.Instance;
+			Entity entity = contextParam?.Owner;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("skillId", contextParam?.SkillId);
+			buffer[1] = ("argumentCount", Math.Max(0, args.Length - 1));
+			instance.Error(CombatLog.EDebugModule.PassiveSkill, entity, "DispatchCustomBattleEvent参数错误，target和事件类型必填，子类型和行为可选", buffer);
+			return TFormulaValue.FromBool(value: false);
+		}
+		Entity entityOrNull = GetEntityOrNull(args[1]);
+		if (entityOrNull == null || !((ObjectBase)entityOrNull).Valid)
+		{
+			CombatLog instance2 = CombatLog.Instance;
+			Entity owner = contextParam.Owner;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("skillId", contextParam.SkillId);
+			buffer2[1] = ("targetEntity", ((ObjectBase)(entityOrNull?)).Id);
+			instance2.Warn(CombatLog.EDebugModule.PassiveSkill, owner, "DispatchCustomBattleEvent派发失败，实体无效", buffer2);
+			return TFormulaValue.FromBool(value: false);
+		}
+		int num = (int)args[2];
+		int num2 = ((args.Length > 3) ? ((int)args[3]) : 0);
+		int num3 = ((args.Length > 4) ? ((int)args[4]) : 0);
+		if (num <= 0 || num2 < 0 || num3 < 0)
+		{
+			CombatLog instance3 = CombatLog.Instance;
+			Entity owner2 = contextParam.Owner;
+			_003C_003Ey__InlineArray4<(string, object)> buffer3 = default;
+			buffer3[0] = ("skillId", contextParam.SkillId);
+			buffer3[1] = ("eventType", num);
+			buffer3[2] = ("eventSubType", num2);
+			buffer3[3] = ("eventAction", num3);
+			instance3.Error(CombatLog.EDebugModule.PassiveSkill, owner2, "DispatchCustomBattleEvent参数错误，事件类型必须大于0，子类型和行为必须大于等于0", buffer3);
+			return TFormulaValue.FromBool(value: false);
+		}
+		SceneTeamController instance4 = SceneTeamController.Instance;
+		if (GameModeModel.Instance.IsMulti)
+		{
+			long? preMessageId = contextParam.PassiveSkillComp.GetSKill(contextParam.SkillId)?.CombatMessageId;
+			instance4.TryPushCustomBattleEvent(contextParam.Owner, entityOrNull, num, num2, num3, preMessageId);
+		}
+		instance4.EmitAbilityEvent<int, int, int, Entity>(entityOrNull, EAbilityEventName.CustomBattleEvent, num, num, num2, num3, entityOrNull);
+		return TFormulaValue.FromBool(value: true);
+	}
+
+	private static TFormulaValue StartMechaSkill(TFormulaValue[] args)
+	{
+		//IL_0241: Unknown result type (might be due to invalid IL or missing references)
+		ContextParam context = GetContext(args[0]);
+		if (context == null)
+		{
+			return TFormulaValue.FromBool(value: false);
+		}
+		int skillId = (int)args[1];
+		int num = (int)args[2];
+		int num2 = (int)args[3];
+		EntityHandle entityHandle = null;
+		bool flag = context.Owner.GetComponent<CreatureDataComponent>().IsMecha();
+		switch (num)
+		{
+		case 0:
+			if (flag)
+			{
+				return TFormulaValue.FromBool(value: false);
+			}
+			entityHandle = CharacterUtils.GetPlayerMecha();
+			break;
+		case 1:
+		{
+			if (!flag)
+			{
+				return TFormulaValue.FromBool(value: false);
+			}
+			long valueOrDefault = (context.Owner.GetComponent<MechaPerformComponent>()?.GetDriver()).GetValueOrDefault();
+			entityHandle = CreatureModel.Instance.GetEntity(valueOrDefault);
+			break;
+		}
+		}
+		if (entityHandle == null || !entityHandle.Valid)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("skillId", context.SkillId);
+			buffer[1] = ("ownerId", ((ObjectBase)context.Owner).Id);
+			instance.Warn((ELogModule)35, (ELogAuthor)114, "被动技能 StartMechaSkill 未找到技能释放者", (ReadOnlySpan<(string, object)>)buffer);
+			return TFormulaValue.FromBool(value: false);
+		}
+		WorldEntity? entity = entityHandle.Entity;
+		CharacterSkillComponent characterSkillComponent = ((entity != null) ? ((Entity)entity).GetComponent<CharacterSkillComponent>() : null);
+		if (characterSkillComponent == null)
+		{
+			return TFormulaValue.FromBool(value: false);
+		}
+		LockOnInfo lockOnInfo = null;
+		switch (num2)
+		{
+		case 0:
+			lockOnInfo = context.Owner.GetComponent<CharacterLockOnComponent>()?.GetCurrentInfo;
+			break;
+		case 2:
+			lockOnInfo = new LockOnInfo(CreatureModel.Instance.GetEntityById(((ObjectBase)context.Owner).Id));
+			break;
+		}
+		UniTaskExtensions.Forget<bool>(characterSkillComponent.BeginSkillAsync(skillId, new SkillParam
+		{
+			Target = (Entity?)(object)lockOnInfo?.EntityHandle?.Entity,
+			SocketName = lockOnInfo?.SocketName,
+			Reason = $"PassiveSkillAction: StartMechaSkill, Owner Entity: {((ObjectBase)context.Owner).Id}, SkillId: {context.SkillId}"
+		}));
+		return TFormulaValue.FromBool(value: true);
+	}
+
 	public static Formula? AddCustomAction(Nullable config, Entity owner, Dictionary<string, Func<TFormulaValue[], TFormulaValue>> buildInFunctions)
 	{
 		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
@@ -368,7 +485,9 @@ public class CharacterPassiveSkillCustomAction : IStaticVariableResetter
 			["EndAbilityVision"] = EndAbilityVision,
 			["AddCustomBullet"] = AddCustomBullet,
 			["ExecDamage"] = ExecDamage,
-			["RemoveBuffStack"] = RemoveBuffStack
+			["RemoveBuffStack"] = RemoveBuffStack,
+			["DispatchCustomBattleEvent"] = DispatchCustomBattleEvent,
+			["StartMechaSkill"] = StartMechaSkill
 		};
 	}
 

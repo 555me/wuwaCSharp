@@ -21,11 +21,6 @@ public struct IExitVehicleStandUp : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IExitVehicleStandUp GetRootAsIExitVehicleStandUp(ByteBuffer _bb)
 	{
 		return GetRootAsIExitVehicleStandUp(_bb, default);
@@ -47,53 +42,5 @@ public struct IExitVehicleStandUp : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IExitVehicleStandUp> CreateIExitVehicleStandUp(FlatBufferBuilder builder, EExitVehicleType Type = EExitVehicleType.Launch)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIExitVehicleStandUp(builder);
-	}
-
-	public static void StartIExitVehicleStandUp(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EExitVehicleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IExitVehicleStandUp> EndIExitVehicleStandUp(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IExitVehicleStandUp>(builder.EndTable());
-	}
-
-	public IExitVehicleStandUpT UnPack()
-	{
-		IExitVehicleStandUpT exitVehicleStandUpT = new IExitVehicleStandUpT();
-		UnPackTo(exitVehicleStandUpT);
-		return exitVehicleStandUpT;
-	}
-
-	public void UnPackTo(IExitVehicleStandUpT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IExitVehicleStandUp> Pack(FlatBufferBuilder builder, IExitVehicleStandUpT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIExitVehicleStandUp(builder, _o.Type);
 	}
 }

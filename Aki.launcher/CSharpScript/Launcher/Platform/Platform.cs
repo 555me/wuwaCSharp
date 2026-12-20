@@ -215,12 +215,12 @@ public class Platform : Singleton
 
 	public bool IsFoldingScreen()
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		if (IsOpenHarmonyPlatform())
 		{
 			LauncherSdkBase launcherSdkBase = LauncherSdk.Get();
@@ -228,7 +228,6 @@ public class Platform : Singleton
 			{
 				return !launcherSdkBase.IsScreenFolded();
 			}
-			return false;
 		}
 		FVector2D androidRawResolution = UKuroRenderingRuntimeBPPluginBPLibrary.GetAndroidRawResolution();
 		float num = androidRawResolution.X / androidRawResolution.Y;

@@ -191,7 +191,7 @@ public class PhantomInteractSummonView(UiViewInfo viewInfo) : UiViewBase(viewInf
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("result", result);
 							buffer[1] = ("handle", handle);
-							instance.Warn((ELogModule)315, (ELogAuthor)96, "[PhantomInteractSummonView.PreloadSceneEffect] 特效预加载失败", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Warn((ELogModule)318, (ELogAuthor)96, "[PhantomInteractSummonView.PreloadSceneEffect] 特效预加载失败", (ReadOnlySpan<(string, object)>)buffer);
 							customPromise.TrySetResult();
 						}
 					});

@@ -21,7 +21,7 @@ public class AutoPilotAreaCheck
 		IReadOnlyList<int> intArrayConfig = ConfigCommonParamById.GetIntArrayConfig("AutoPilotAreas");
 		if (intArrayConfig == null || intArrayConfig.Count == 0)
 		{
-			Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "AutoPilotAreas为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "AutoPilotAreas为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (int areaId in intArrayConfig)
@@ -46,7 +46,7 @@ public class AutoPilotAreaCheck
 			{
 				if (newBinItem == null || newBinItem.BinSet == null || newBinItem.TestPoints == null)
 				{
-					Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "BinMap添加边界出错", new ReadOnlySpan<(string, object)>(("Path", (object)filePath)));
+					Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "BinMap添加边界出错", new ReadOnlySpan<(string, object)>(("Path", (object)filePath)));
 				}
 				else
 				{
@@ -57,7 +57,7 @@ public class AutoPilotAreaCheck
 						BinMap[mapId] = value2;
 					}
 					value2[areaId] = newBinItem;
-					Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "BinMap添加边界", new ReadOnlySpan<(string, object)>(("Path", (object)filePath)));
+					Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "BinMap添加边界", new ReadOnlySpan<(string, object)>(("Path", (object)filePath)));
 				}
 			};
 			newBinItem.Init(filePath);

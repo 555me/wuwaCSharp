@@ -57,7 +57,7 @@ public class EvolveCardOperation : NpcAiOperation
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("进化索引", val2.SlotIndex);
 					buffer[1] = ("CardId", val2.CardUid);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "执行进化卡牌操作", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "执行进化卡牌操作", (ReadOnlySpan<(string, object)>)buffer);
 					PhantomArenaOpponentData opponentData = PhantomArenaBattleModel.Instance.OpponentData;
 					opponentData.RefreshCanEvolveNum(evolveCardOperation.Info.CanEvolveNum);
 					if (evolveCardOperation.Info.PhantomBattleFighterInfo != null)

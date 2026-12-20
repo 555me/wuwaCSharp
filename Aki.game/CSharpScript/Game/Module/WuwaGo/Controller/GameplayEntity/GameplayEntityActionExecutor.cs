@@ -514,7 +514,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 					}
 					goto IL_00be;
 				}
-				Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "即时联动找不到目标Controller", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+				Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "即时联动找不到目标Controller", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 				goto end_IL_0007;
 				IL_00be:
 				val.GetResult();
@@ -653,7 +653,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 									}
 									goto IL_0198;
 								}
-								Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "检测到联通拉杆递归循环，跳过执行", new ReadOnlySpan<(string, object)>(("groupRootPbDataId", (object)_003CpullRodGroupRootPbDataId_003E5__3)));
+								Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "检测到联通拉杆递归循环，跳过执行", new ReadOnlySpan<(string, object)>(("groupRootPbDataId", (object)_003CpullRodGroupRootPbDataId_003E5__3)));
 							}
 							goto IL_032f;
 						}
@@ -688,7 +688,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 						buffer[2] = ("previousState", _003CinteractResult_003E5__7.PreviousState);
 						buffer[3] = ("currentState", _003CinteractResult_003E5__7.CurrentState);
 						buffer[4] = ("groupRootPbDataId", _003CpullRodGroupRootPbDataId_003E5__3);
-						instance.Info((ELogModule)348, (ELogAuthor)19, "立即执行拉杆联动", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)351, (ELogAuthor)19, "立即执行拉杆联动", (ReadOnlySpan<(string, object)>)buffer);
 						val3 = ExecuteActionListInternal(actionList);
 						val = val3.GetAwaiter();
 						if (!val.IsCompleted)
@@ -816,7 +816,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 				EGameplayEntityState value;
 				if (wuWaGoGameplayEntityBase == null)
 				{
-					Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "Action目标实体不存在", new ReadOnlySpan<(string, object)>(("targetEntityId", (object)entityId)));
+					Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "Action目标实体不存在", new ReadOnlySpan<(string, object)>(("targetEntityId", (object)entityId)));
 				}
 				else if (!EGameplayEntityStateExtensions.TryFromString(stateTag, out value))
 				{
@@ -824,7 +824,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("targetEntityId", entityId);
 					buffer[1] = ("stateTag", stateTag);
-					instance.Warn((ELogModule)348, (ELogAuthor)19, "Action 目标状态 tag 解析失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)351, (ELogAuthor)19, "Action 目标状态 tag 解析失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -833,7 +833,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 					buffer2[0] = ("targetEntityId", entityId);
 					buffer2[1] = ("targetState", value);
 					buffer2[2] = ("entityType", wuWaGoGameplayEntityBase.EntityType);
-					instance2.Info((ELogModule)348, (ELogAuthor)19, "执行Action切换状态", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)351, (ELogAuthor)19, "执行Action切换状态", (ReadOnlySpan<(string, object)>)buffer2);
 					bool flag = wuWaGoGameplayEntityBase.SetState(value);
 					EWuWaGoEntityType entityType = wuWaGoGameplayEntityBase.EntityType;
 					if ((int)entityType != 1)
@@ -847,7 +847,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 						}
 						else
 						{
-							Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "即时联动仅支持弓箭和移动板", new ReadOnlySpan<(string, object)>(("targetEntityId", (object)entityId)));
+							Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "即时联动仅支持弓箭和移动板", new ReadOnlySpan<(string, object)>(("targetEntityId", (object)entityId)));
 						}
 					}
 					else if (flag)
@@ -927,7 +927,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 					_003C_003E7__wrap2 = _003Cparams_003E5__2.EntityIds.GetEnumerator();
 					goto IL_00a5;
 				}
-				Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "Action参数不完整", new ReadOnlySpan<(string, object)>(("params", (object)_003Cparams_003E5__2)));
+				Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "Action参数不完整", new ReadOnlySpan<(string, object)>(("params", (object)_003Cparams_003E5__2)));
 				goto end_IL_0007;
 				IL_00a5:
 				try
@@ -1507,7 +1507,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 		IGameplayEntityExecutionContext currentExecutionContext = GetCurrentExecutionContext();
 		if (currentExecutionContext == null)
 		{
-			Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "弓箭批量执行上下文不存在", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+			Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "弓箭批量执行上下文不存在", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 		}
 		else
 		{
@@ -1520,7 +1520,7 @@ public class GameplayEntityActionExecutor : IStaticVariableResetter
 		IGameplayEntityExecutionContext currentExecutionContext = GetCurrentExecutionContext();
 		if (currentExecutionContext == null)
 		{
-			Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "移动板批量执行上下文不存在", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+			Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "移动板批量执行上下文不存在", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 		}
 		else
 		{

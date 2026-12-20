@@ -13,13 +13,13 @@ public sealed class PassiveSkillRemoveNotify : IMessage<PassiveSkillRemoveNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int SkillIdListFieldNumber = 7;
+	public const int SkillIdListFieldNumber = 10;
 
-	private static readonly FieldCodec<long> _repeated_skillIdList_codec = FieldCodec.ForInt64(58u);
+	private static readonly FieldCodec<long> _repeated_skillIdList_codec = FieldCodec.ForInt64(82u);
 
 	private readonly RepeatedField<long> skillIdList_ = new RepeatedField<long>();
 
@@ -142,12 +142,12 @@ public sealed class PassiveSkillRemoveNotify : IMessage<PassiveSkillRemoveNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		skillIdList_.WriteTo(ref output, _repeated_skillIdList_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
-		skillIdList_.WriteTo(ref output, _repeated_skillIdList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class PassiveSkillRemoveNotify : IMessage<PassiveSkillRemoveNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				EntityId = input.ReadInt64();
-				break;
-			case 56u:
-			case 58u:
+			case 80u:
+			case 82u:
 				skillIdList_.AddEntriesFrom(ref input, _repeated_skillIdList_codec);
+				break;
+			case 88u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

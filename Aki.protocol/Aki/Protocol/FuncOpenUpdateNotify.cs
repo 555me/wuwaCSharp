@@ -13,13 +13,13 @@ public sealed class FuncOpenUpdateNotify : IMessage<FuncOpenUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FuncFieldNumber = 12;
+	public const int FuncFieldNumber = 4;
 
-	private static readonly FieldCodec<Function> _repeated_func_codec = FieldCodec.ForMessage<Function>(98u, Function.Parser);
+	private static readonly FieldCodec<Function> _repeated_func_codec = FieldCodec.ForMessage<Function>(34u, Function.Parser);
 
 	private readonly RepeatedField<Function> func_ = new RepeatedField<Function>();
 
-	public const int SilentFieldNumber = 8;
+	public const int SilentFieldNumber = 3;
 
 	private bool silent_;
 
@@ -144,7 +144,7 @@ public sealed class FuncOpenUpdateNotify : IMessage<FuncOpenUpdateNotify>, IMess
 	{
 		if (Silent)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(Silent);
 		}
 		func_.WriteTo(ref output, _repeated_func_codec);
@@ -205,10 +205,10 @@ public sealed class FuncOpenUpdateNotify : IMessage<FuncOpenUpdateNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 24u:
 				Silent = input.ReadBool();
 				break;
-			case 98u:
+			case 34u:
 				func_.AddEntriesFrom(ref input, _repeated_func_codec);
 				break;
 			}

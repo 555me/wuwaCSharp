@@ -34,11 +34,6 @@ public struct ISunSpiritDifficultyReduction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISunSpiritDifficultyReduction GetRootAsISunSpiritDifficultyReduction(ByteBuffer _bb)
 	{
 		return GetRootAsISunSpiritDifficultyReduction(_bb, default);
@@ -60,60 +55,5 @@ public struct ISunSpiritDifficultyReduction : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISunSpiritDifficultyReduction> CreateISunSpiritDifficultyReduction(FlatBufferBuilder builder, int LoseTimes = 0, int SubstituteId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSubstituteId(builder, SubstituteId);
-		AddLoseTimes(builder, LoseTimes);
-		return EndISunSpiritDifficultyReduction(builder);
-	}
-
-	public static void StartISunSpiritDifficultyReduction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddLoseTimes(FlatBufferBuilder builder, int loseTimes)
-	{
-		builder.AddInt(0, loseTimes, 0);
-	}
-
-	public static void AddSubstituteId(FlatBufferBuilder builder, int substituteId)
-	{
-		builder.AddInt(1, substituteId, 0);
-	}
-
-	public static Offset<ISunSpiritDifficultyReduction> EndISunSpiritDifficultyReduction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISunSpiritDifficultyReduction>(builder.EndTable());
-	}
-
-	public ISunSpiritDifficultyReductionT UnPack()
-	{
-		ISunSpiritDifficultyReductionT sunSpiritDifficultyReductionT = new ISunSpiritDifficultyReductionT();
-		UnPackTo(sunSpiritDifficultyReductionT);
-		return sunSpiritDifficultyReductionT;
-	}
-
-	public void UnPackTo(ISunSpiritDifficultyReductionT _o)
-	{
-		_o.LoseTimes = LoseTimes;
-		_o.SubstituteId = SubstituteId;
-	}
-
-	public static Offset<ISunSpiritDifficultyReduction> Pack(FlatBufferBuilder builder, ISunSpiritDifficultyReductionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISunSpiritDifficultyReduction(builder, _o.LoseTimes, _o.SubstituteId);
 	}
 }

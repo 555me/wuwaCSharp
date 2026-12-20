@@ -11,7 +11,7 @@ public sealed class GetChapterRewardRequest : IMessage<GetChapterRewardRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChapterFieldNumber = 1;
+	public const int ChapterFieldNumber = 5;
 
 	private int chapter_;
 
@@ -126,7 +126,7 @@ public sealed class GetChapterRewardRequest : IMessage<GetChapterRewardRequest>,
 	{
 		if (Chapter != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Chapter);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GetChapterRewardRequest : IMessage<GetChapterRewardRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

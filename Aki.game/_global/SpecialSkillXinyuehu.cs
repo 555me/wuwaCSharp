@@ -194,7 +194,7 @@ public class SpecialSkillXinyuehu : SpecialSkillMorphBase
 				UAnimInstance? mainAnimInstance = charAnimComp.MainAnimInstance;
 				if (((mainAnimInstance != null) ? new bool?(mainAnimInstance.HasKuroRootMotionAnim()) : ((bool?)null)) == true)
 				{
-					goto IL_007e;
+					goto IL_007f;
 				}
 			}
 			Vector actorForwardProxy = ActorComp.ActorForwardProxy;
@@ -233,8 +233,8 @@ public class SpecialSkillXinyuehu : SpecialSkillMorphBase
 			ActorComp.MoveComp.SetOverrideMaxSpeed(baseSpeed.Value * SpeedRatioByAngle);
 			return;
 		}
-		goto IL_007e;
-		IL_007e:
+		goto IL_007f;
+		IL_007f:
 		ResetSpeedReduction();
 	}
 

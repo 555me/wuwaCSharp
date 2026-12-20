@@ -45,7 +45,7 @@ public class ThirdPartySdkManager : Singleton
 				AceDataTransferTimerId = null;
 			}
 			InitDataTransferTimerForTpSafe();
-			Net.Instance.Register((ENotifyMessageId)24754, (Action<IMessage, CallbackStatus>)AceAntiDataNotify);
+			Net.Instance.Register((ENotifyMessageId)18756, (Action<IMessage, CallbackStatus>)AceAntiDataNotify);
 		}
 		if (Platform.Instance.IsAndroidPlatform())
 		{
@@ -59,7 +59,7 @@ public class ThirdPartySdkManager : Singleton
 	{
 		if (UBlueprintPathsLibrary.FileExists(UKuroLauncherLibrary.GameSavedDir() + "crashes/trigger"))
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)22, "崩溃测试！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)22, "崩溃测试！", default(ReadOnlySpan<(string, object)>));
 			FCrashSightProxy.Test();
 		}
 	}
@@ -116,7 +116,7 @@ public class ThirdPartySdkManager : Singleton
 			{
 				AceAntiDataPush val = AceAntiDataPush.Create();
 				val.AntiData = ByteString.CopyFrom(ArrayBufferExtension.ToByteArray(antiData));
-				Net.Instance.Send((EPushMessageId)21559, (IMessage)(object)val);
+				Net.Instance.Send((EPushMessageId)27745, (IMessage)(object)val);
 			}
 		}
 	}

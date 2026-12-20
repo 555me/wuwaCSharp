@@ -29,7 +29,7 @@ public class GameModePromise
 		Result = value;
 		if (GlobalData.Networking() && !Net.Instance.IsServerConnected())
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "账号已经登出", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "账号已经登出", default(ReadOnlySpan<(string, object)>));
 			promiseSource.TrySetCanceled();
 		}
 		else

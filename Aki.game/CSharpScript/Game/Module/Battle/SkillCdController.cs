@@ -18,15 +18,15 @@ public class SkillCdController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)29311, (Action<IMessage, CallbackStatus>)HandlePlayerSkillInfoPbNotify);
-		Net.Instance.Register((ENotifyMessageId)17786, (Action<IMessage, CallbackStatus>)HandlePassiveSkillNotify);
+		Net.Instance.Register((ENotifyMessageId)24981, (Action<IMessage, CallbackStatus>)HandlePlayerSkillInfoPbNotify);
+		Net.Instance.Register((ENotifyMessageId)25136, (Action<IMessage, CallbackStatus>)HandlePassiveSkillNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29311);
-		Net.Instance.UnRegister((ENotifyMessageId)17786);
+		Net.Instance.UnRegister((ENotifyMessageId)24981);
+		Net.Instance.UnRegister((ENotifyMessageId)25136);
 		return true;
 	}
 

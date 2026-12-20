@@ -275,7 +275,7 @@ public class RogueBattlePhantomItem : GridProxyAbstract<RogueResGainData>
 		CS_0024_003C_003E8__locals7.data = data;
 		if (CS_0024_003C_003E8__locals7.data.RogueResPhantom == null)
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "不是声骸类型的数据", new ReadOnlySpan<(string, object)>(("Type", (object)CS_0024_003C_003E8__locals7.data.RogueResDataType)));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "不是声骸类型的数据", new ReadOnlySpan<(string, object)>(("Type", (object)CS_0024_003C_003E8__locals7.data.RogueResDataType)));
 			return;
 		}
 		Data = CS_0024_003C_003E8__locals7.data;

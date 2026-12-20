@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,9 +8,9 @@ public struct GiftPackage : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ContentCache;
+	private Dictionary<int, int>? ContentCache;
 
-	private FrozenDictionary<int, int>? WeightCache;
+	private Dictionary<int, int>? WeightCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -214,7 +213,7 @@ public struct GiftPackage : IFlatbufferObject
 	{
 		if (ContentCache == null)
 		{
-			ContentCache = ContentIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ContentCache = ContentIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -222,19 +221,7 @@ public struct GiftPackage : IFlatbufferObject
 	{
 		if (WeightCache == null)
 		{
-			WeightCache = WeightIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WeightCache = WeightIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetContentFrozenDict()
-	{
-		EnsureContentCacheIfNeeded();
-		return ContentCache;
-	}
-
-	public FrozenDictionary<int, int> GetWeightFrozenDict()
-	{
-		EnsureWeightCacheIfNeeded();
-		return WeightCache;
 	}
 }

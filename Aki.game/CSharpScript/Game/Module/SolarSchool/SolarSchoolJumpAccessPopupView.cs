@@ -96,7 +96,7 @@ public class SolarSchoolJumpAccessPopupView : UiViewBase
 		}
 		catch (Exception item)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 途径跳转弹窗关闭回调异常", new ReadOnlySpan<(string, object)>(("exception", (object)item)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 途径跳转弹窗关闭回调异常", new ReadOnlySpan<(string, object)>(("exception", (object)item)));
 		}
 	}
 }

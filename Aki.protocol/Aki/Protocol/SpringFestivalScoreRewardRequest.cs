@@ -13,13 +13,13 @@ public sealed class SpringFestivalScoreRewardRequest : IMessage<SpringFestivalSc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int ScoreIdsFieldNumber = 9;
+	public const int ScoreIdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_scoreIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_scoreIds_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> scoreIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class SpringFestivalScoreRewardRequest : IMessage<SpringFestivalSc
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		scoreIds_.WriteTo(ref output, _repeated_scoreIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
 		}
-		scoreIds_.WriteTo(ref output, _repeated_scoreIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class SpringFestivalScoreRewardRequest : IMessage<SpringFestivalSc
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 72u:
-			case 74u:
+			case 24u:
+			case 26u:
 				scoreIds_.AddEntriesFrom(ref input, _repeated_scoreIds_codec);
+				break;
+			case 48u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

@@ -173,7 +173,7 @@ public abstract class PhantomArenaCardLogic
 					if (_003CskillTriggerInfo_003E5__2 != null)
 					{
 						phantomArenaCardLogic.ViewProxy?.HideCardTips();
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行卡牌技能", new ReadOnlySpan<(string, object)>(("卡牌配置id", (object)phantomArenaCardLogic.Card.Data.ConfigId)));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行卡牌技能", new ReadOnlySpan<(string, object)>(("卡牌配置id", (object)phantomArenaCardLogic.Card.Data.ConfigId)));
 						val2 = PhantomArenaSkillInteractFactory.GetSkillInteract((int)_003CskillTriggerInfo_003E5__2.InteractType).Execute(info: phantomArenaCardLogic.ViewProxy.OwnArea.FunctionalArea.GetCardProxyByIndex(phantomArenaCardLogic.Card.Data.Index) as PhantomArenaAreaMonsterProxy, proxy: phantomArenaCardLogic.ViewProxy).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -184,7 +184,7 @@ public abstract class PhantomArenaCardLogic
 						}
 						goto IL_027e;
 					}
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "卡牌技能触发信息不存在", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "卡牌技能触发信息不存在", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_027e:

@@ -21,11 +21,6 @@ public struct ISetBattleTagType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetBattleTagType GetRootAsISetBattleTagType(ByteBuffer _bb)
 	{
 		return GetRootAsISetBattleTagType(_bb, default);
@@ -47,53 +42,5 @@ public struct ISetBattleTagType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetBattleTagType> CreateISetBattleTagType(FlatBufferBuilder builder, ESetBattleTagType Type = ESetBattleTagType.BattleMonsterLanding)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISetBattleTagType(builder);
-	}
-
-	public static void StartISetBattleTagType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetBattleTagType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISetBattleTagType> EndISetBattleTagType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetBattleTagType>(builder.EndTable());
-	}
-
-	public ISetBattleTagTypeT UnPack()
-	{
-		ISetBattleTagTypeT setBattleTagTypeT = new ISetBattleTagTypeT();
-		UnPackTo(setBattleTagTypeT);
-		return setBattleTagTypeT;
-	}
-
-	public void UnPackTo(ISetBattleTagTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISetBattleTagType> Pack(FlatBufferBuilder builder, ISetBattleTagTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetBattleTagType(builder, _o.Type);
 	}
 }

@@ -8,5 +8,6 @@ public enum ESplineMovePattern : byte
 	AirPassage,
 	MotorcycleTrack,
 	MechaAirPassage,
-	PetalGrabMove
+	PetalGrabMove,
+	DivingPassage
 }

@@ -41,17 +41,17 @@ public class PlayerPerceptionEvent
 		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
 		if (EventTokenInternal != 0)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "重复初始化主角感知事件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "重复初始化主角感知事件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (onEnter == null && onLeave == null)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化的主角感知事件没有意义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化的主角感知事件没有意义", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (entityToken == 0)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化的主角感知事件时传入的时间预算管理Token非法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化的主角感知事件时传入的时间预算管理Token非法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!EventGCHandle.IsAllocated)
@@ -81,7 +81,7 @@ public class PlayerPerceptionEvent
 		EventTokenInternal = FKuroPerceptionCSharpInterface.RegisterPlayerPerceptionEvent(enterDistance, leaveDistance, entityToken2, in LocationOffset, GCHandle.ToIntPtr(EventGCHandle), OnEnter != null, OnLeave != null, EnterCondition != null, bOnDestroy: true);
 		if (EventTokenInternal == 0)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化感知事件失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化感知事件失败", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -94,7 +94,7 @@ public class PlayerPerceptionEvent
 		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
 		if (EventTokenInternal != 0)
 		{
-			Log.Instance.Info((ELogModule)232, (ELogAuthor)37, "重新注册时，仍然还存在感知事件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)235, (ELogAuthor)37, "重新注册时，仍然还存在感知事件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EntityToken = entityToken;
@@ -119,7 +119,7 @@ public class PlayerPerceptionEvent
 		EventTokenInternal = FKuroPerceptionCSharpInterface.RegisterPlayerPerceptionEvent(enterDistance, leaveDistance, entityToken2, in LocationOffset, GCHandle.ToIntPtr(EventGCHandle), OnEnter != null, OnLeave != null, EnterCondition != null, bOnDestroy: true);
 		if (EventTokenInternal == 0)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "重新注册感知事件失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "重新注册感知事件失败", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -127,7 +127,7 @@ public class PlayerPerceptionEvent
 	{
 		if (EventTokenInternal == 0)
 		{
-			Log.Instance.Info((ELogModule)232, (ELogAuthor)37, "临时注销感知事件时，感知事件不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)235, (ELogAuthor)37, "临时注销感知事件时，感知事件不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UKuroPerceptionInterface.UnregisterPlayerPerceptionEvent(EventTokenInternal);

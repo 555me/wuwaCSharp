@@ -11,7 +11,7 @@ public class FPointerToUberGraphFrame : UnrealScriptStructProxy, IUnrealScriptSt
 
 	private static nint _ScriptStructPtr;
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/Engine.PointerToUberGraphFrame", ref _ScriptStructPtr);
 	}
@@ -35,12 +35,12 @@ public class FPointerToUberGraphFrame : UnrealScriptStructProxy, IUnrealScriptSt
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FPointerToUberGraphFrame(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FPointerToUberGraphFrame(Pointer, MemoryOwner);
 	}

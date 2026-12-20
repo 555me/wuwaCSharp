@@ -13,65 +13,65 @@ public sealed class DangoBrawlInstBaseNotify : IMessage<DangoBrawlInstBaseNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 7;
+	public const int ChallengeIdFieldNumber = 10;
 
 	private int challengeId_;
 
-	public const int RoleIdFieldNumber = 11;
+	public const int RoleIdFieldNumber = 3;
 
 	private int roleId_;
 
-	public const int RoundNumFieldNumber = 12;
+	public const int RoundNumFieldNumber = 2;
 
 	private int roundNum_;
 
-	public const int OpponentIdFieldNumber = 8;
+	public const int OpponentIdFieldNumber = 12;
 
 	private int opponentId_;
 
-	public const int LoseCountFieldNumber = 14;
+	public const int LoseCountFieldNumber = 1;
 
 	private int loseCount_;
 
-	public const int WinCountFieldNumber = 15;
+	public const int WinCountFieldNumber = 13;
 
 	private int winCount_;
 
-	public const int CoinFieldNumber = 2;
+	public const int CoinFieldNumber = 5;
 
 	private int coin_;
 
-	public const int ActiveEventIdsFieldNumber = 4;
+	public const int ActiveEventIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_activeEventIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_activeEventIds_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> activeEventIds_ = new RepeatedField<int>();
 
-	public const int BagFieldNumber = 3;
+	public const int BagFieldNumber = 14;
 
 	private DangoBrawlBagInfo bag_;
 
-	public const int PhaseFieldNumber = 5;
+	public const int PhaseFieldNumber = 6;
 
 	private DangoBrawlPhase phase_;
 
-	public const int EventFieldNumber = 13;
+	public const int EventFieldNumber = 8;
 
 	private DangoBrawlEventInfo event_;
 
-	public const int ShopFieldNumber = 1;
+	public const int ShopFieldNumber = 15;
 
 	private DangoBrawlShopInfo shop_;
 
-	public const int FightersFieldNumber = 9;
+	public const int FightersFieldNumber = 11;
 
-	private static readonly FieldCodec<DangoBrawlFighterInfo> _repeated_fighters_codec = FieldCodec.ForMessage<DangoBrawlFighterInfo>(74u, DangoBrawlFighterInfo.Parser);
+	private static readonly FieldCodec<DangoBrawlFighterInfo> _repeated_fighters_codec = FieldCodec.ForMessage<DangoBrawlFighterInfo>(90u, DangoBrawlFighterInfo.Parser);
 
 	private readonly RepeatedField<DangoBrawlFighterInfo> fighters_ = new RepeatedField<DangoBrawlFighterInfo>();
 
-	public const int OpponentBagItemsFieldNumber = 6;
+	public const int OpponentBagItemsFieldNumber = 4;
 
-	private static readonly FieldCodec<DangoBrawlNormalBagItemInfo> _repeated_opponentBagItems_codec = FieldCodec.ForMessage<DangoBrawlNormalBagItemInfo>(50u, DangoBrawlNormalBagItemInfo.Parser);
+	private static readonly FieldCodec<DangoBrawlNormalBagItemInfo> _repeated_opponentBagItems_codec = FieldCodec.ForMessage<DangoBrawlNormalBagItemInfo>(34u, DangoBrawlNormalBagItemInfo.Parser);
 
 	private readonly RepeatedField<DangoBrawlNormalBagItemInfo> opponentBagItems_ = new RepeatedField<DangoBrawlNormalBagItemInfo>();
 
@@ -444,63 +444,63 @@ public sealed class DangoBrawlInstBaseNotify : IMessage<DangoBrawlInstBaseNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (shop_ != null)
+		if (LoseCount != 0)
 		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)Shop);
-		}
-		if (Coin != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(Coin);
-		}
-		if (bag_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)Bag);
-		}
-		activeEventIds_.WriteTo(ref output, _repeated_activeEventIds_codec);
-		if (Phase != DangoBrawlPhase.EventSelect)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)Phase);
-		}
-		opponentBagItems_.WriteTo(ref output, _repeated_opponentBagItems_codec);
-		if (ChallengeId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(ChallengeId);
-		}
-		if (OpponentId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(OpponentId);
-		}
-		fighters_.WriteTo(ref output, _repeated_fighters_codec);
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(RoleId);
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(LoseCount);
 		}
 		if (RoundNum != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RoundNum);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(RoleId);
+		}
+		opponentBagItems_.WriteTo(ref output, _repeated_opponentBagItems_codec);
+		if (Coin != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(Coin);
+		}
+		if (Phase != DangoBrawlPhase.EventSelect)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)Phase);
 		}
 		if (event_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)Event);
 		}
-		if (LoseCount != 0)
+		activeEventIds_.WriteTo(ref output, _repeated_activeEventIds_codec);
+		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(LoseCount);
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ChallengeId);
+		}
+		fighters_.WriteTo(ref output, _repeated_fighters_codec);
+		if (OpponentId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(OpponentId);
 		}
 		if (WinCount != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(WinCount);
+		}
+		if (bag_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)Bag);
+		}
+		if (shop_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)Shop);
 		}
 		if (_unknownFields != null)
 		{
@@ -656,60 +656,60 @@ public sealed class DangoBrawlInstBaseNotify : IMessage<DangoBrawlInstBaseNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				if (shop_ == null)
-				{
-					Shop = new DangoBrawlShopInfo();
-				}
-				input.ReadMessage((IMessage)(object)Shop);
+			case 8u:
+				LoseCount = input.ReadInt32();
 				break;
 			case 16u:
-				Coin = input.ReadInt32();
-				break;
-			case 26u:
-				if (bag_ == null)
-				{
-					Bag = new DangoBrawlBagInfo();
-				}
-				input.ReadMessage((IMessage)(object)Bag);
-				break;
-			case 32u:
-			case 34u:
-				activeEventIds_.AddEntriesFrom(ref input, _repeated_activeEventIds_codec);
-				break;
-			case 40u:
-				Phase = (DangoBrawlPhase)input.ReadEnum();
-				break;
-			case 50u:
-				opponentBagItems_.AddEntriesFrom(ref input, _repeated_opponentBagItems_codec);
-				break;
-			case 56u:
-				ChallengeId = input.ReadInt32();
-				break;
-			case 64u:
-				OpponentId = input.ReadInt32();
-				break;
-			case 74u:
-				fighters_.AddEntriesFrom(ref input, _repeated_fighters_codec);
-				break;
-			case 88u:
-				RoleId = input.ReadInt32();
-				break;
-			case 96u:
 				RoundNum = input.ReadInt32();
 				break;
-			case 106u:
+			case 24u:
+				RoleId = input.ReadInt32();
+				break;
+			case 34u:
+				opponentBagItems_.AddEntriesFrom(ref input, _repeated_opponentBagItems_codec);
+				break;
+			case 40u:
+				Coin = input.ReadInt32();
+				break;
+			case 48u:
+				Phase = (DangoBrawlPhase)input.ReadEnum();
+				break;
+			case 66u:
 				if (event_ == null)
 				{
 					Event = new DangoBrawlEventInfo();
 				}
 				input.ReadMessage((IMessage)(object)Event);
 				break;
-			case 112u:
-				LoseCount = input.ReadInt32();
+			case 72u:
+			case 74u:
+				activeEventIds_.AddEntriesFrom(ref input, _repeated_activeEventIds_codec);
 				break;
-			case 120u:
+			case 80u:
+				ChallengeId = input.ReadInt32();
+				break;
+			case 90u:
+				fighters_.AddEntriesFrom(ref input, _repeated_fighters_codec);
+				break;
+			case 96u:
+				OpponentId = input.ReadInt32();
+				break;
+			case 104u:
 				WinCount = input.ReadInt32();
+				break;
+			case 114u:
+				if (bag_ == null)
+				{
+					Bag = new DangoBrawlBagInfo();
+				}
+				input.ReadMessage((IMessage)(object)Bag);
+				break;
+			case 122u:
+				if (shop_ == null)
+				{
+					Shop = new DangoBrawlShopInfo();
+				}
+				input.ReadMessage((IMessage)(object)Shop);
 				break;
 			}
 		}

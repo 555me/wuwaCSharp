@@ -13,19 +13,19 @@ public sealed class RogueWeeklyStartRequest : IMessage<RogueWeeklyStartRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CycleIdFieldNumber = 1;
+	public const int CycleIdFieldNumber = 9;
 
 	private int cycleId_;
 
-	public const int RolesFieldNumber = 13;
+	public const int RolesFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_roles_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_roles_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> roles_ = new RepeatedField<int>();
 
-	public const int SkillBranchIdsFieldNumber = 2;
+	public const int SkillBranchIdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_skillBranchIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_skillBranchIds_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> skillBranchIds_ = new RepeatedField<int>();
 
@@ -158,12 +158,12 @@ public sealed class RogueWeeklyStartRequest : IMessage<RogueWeeklyStartRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		skillBranchIds_.WriteTo(ref output, _repeated_skillBranchIds_codec);
 		if (CycleId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CycleId);
 		}
-		skillBranchIds_.WriteTo(ref output, _repeated_skillBranchIds_codec);
 		roles_.WriteTo(ref output, _repeated_roles_codec);
 		if (_unknownFields != null)
 		{
@@ -224,15 +224,15 @@ public sealed class RogueWeeklyStartRequest : IMessage<RogueWeeklyStartRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				CycleId = input.ReadInt32();
-				break;
-			case 16u:
-			case 18u:
+			case 24u:
+			case 26u:
 				skillBranchIds_.AddEntriesFrom(ref input, _repeated_skillBranchIds_codec);
 				break;
-			case 104u:
-			case 106u:
+			case 72u:
+				CycleId = input.ReadInt32();
+				break;
+			case 120u:
+			case 122u:
 				roles_.AddEntriesFrom(ref input, _repeated_roles_codec);
 				break;
 			}

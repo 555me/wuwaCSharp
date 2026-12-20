@@ -161,6 +161,10 @@ public static class CommonDefine
 
 	public const int FOUR = 4;
 
+	public const int TWELVE = 12;
+
+	public const int THIRTY_SIX = 36;
+
 	public const int THOUSAND = 1000;
 
 	public const int MILLION = 1000000;

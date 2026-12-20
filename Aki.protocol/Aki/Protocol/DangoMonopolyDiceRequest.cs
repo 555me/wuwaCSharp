@@ -11,7 +11,7 @@ public sealed class DangoMonopolyDiceRequest : IMessage<DangoMonopolyDiceRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class DangoMonopolyDiceRequest : IMessage<DangoMonopolyDiceRequest
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DangoMonopolyDiceRequest : IMessage<DangoMonopolyDiceRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

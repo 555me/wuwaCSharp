@@ -1,3 +1,4 @@
+using System;
 using AkiClient.Game.Aki.Character.Role.Common;
 using AkiClient.Game.Aki.Character.Role.Common.Data.Enum;
 using CSharpScript.Game.Common.Event;
@@ -20,6 +21,8 @@ public class UiRoleStateMachineComponent : UiModelComponentBase
 
 	private bool InstantAttributeBlend;
 
+	public event Action<EPerformanceRoleState, bool, bool, bool>? OnAnimationStateApplied;
+
 	protected override void OnInit()
 	{
 		ModelDataComponent = Owner.CheckGetComponent<UiModelDataComponent>();
@@ -34,6 +37,7 @@ public class UiRoleStateMachineComponent : UiModelComponentBase
 	protected override void OnEnd()
 	{
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.OnUiModelLoadComplete, OnRoleMeshLoadComplete);
+		OnAnimationStateApplied = null;
 	}
 
 	public void SetState(EPerformanceRoleState roleState, bool reLoop = false, bool reLoopFromLoopToStart = false, bool waitLaseStateEnd = false)
@@ -65,7 +69,13 @@ public class UiRoleStateMachineComponent : UiModelComponentBase
 		if (ModelDataComponent.GetModelLoadState() == EUiModelLoadState.LoadComplete)
 		{
 			USkeletalMeshComponent mainMeshComponent = ActorComponent.MainMeshComponent;
-			ActorComponent.GetAnimInstanceFromSkeletalMesh(mainMeshComponent)?.SetState(RoleState, ReLoop, ReLoopFromLoopToStart, WaitLaseStateEnd);
+			ABP_PerformanceRole_C animInstanceFromSkeletalMesh = ActorComponent.GetAnimInstanceFromSkeletalMesh(mainMeshComponent);
+			if (animInstanceFromSkeletalMesh != null)
+			{
+				EPerformanceRoleState roleState = RoleState;
+				animInstanceFromSkeletalMesh.SetState(roleState, ReLoop, ReLoopFromLoopToStart, WaitLaseStateEnd);
+				OnAnimationStateApplied?.Invoke(roleState, animInstanceFromSkeletalMesh.DirectEnterLoop, animInstanceFromSkeletalMesh.reLoop, animInstanceFromSkeletalMesh.reLoopFromLoopToStart);
+			}
 		}
 	}
 

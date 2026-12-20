@@ -11,11 +11,11 @@ public sealed class RoleFavorTalkScoreRequest : IMessage<RoleFavorTalkScoreReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ScoreFieldNumber = 5;
+	public const int ScoreFieldNumber = 12;
 
 	private int score_;
 
-	public const int ErrorCountFieldNumber = 9;
+	public const int ErrorCountFieldNumber = 11;
 
 	private int errorCount_;
 
@@ -151,15 +151,15 @@ public sealed class RoleFavorTalkScoreRequest : IMessage<RoleFavorTalkScoreReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Score != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(Score);
-		}
 		if (ErrorCount != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ErrorCount);
+		}
+		if (Score != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(Score);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoleFavorTalkScoreRequest : IMessage<RoleFavorTalkScoreReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				Score = input.ReadInt32();
-				break;
-			case 72u:
+			case 88u:
 				ErrorCount = input.ReadInt32();
+				break;
+			case 96u:
+				Score = input.ReadInt32();
 				break;
 			}
 		}

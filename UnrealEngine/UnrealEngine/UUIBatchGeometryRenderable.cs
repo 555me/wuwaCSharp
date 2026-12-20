@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIBatchGeometryRenderable")]
-[UnrealStructLayout(2192, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2192)]
+[UnrealStructLayout(2208, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2208)]
 public abstract class UUIBatchGeometryRenderable : UUIBaseRenderable, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIBatchGeometryRenderable";

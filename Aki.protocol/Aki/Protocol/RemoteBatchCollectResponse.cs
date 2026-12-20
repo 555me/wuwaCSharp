@@ -13,13 +13,13 @@ public sealed class RemoteBatchCollectResponse : IMessage<RemoteBatchCollectResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 14;
+	public const int ErrCodeFieldNumber = 9;
 
 	private ErrorCode errCode_;
 
-	public const int EntityIdsFieldNumber = 2;
+	public const int EntityIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(18u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(66u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
@@ -145,7 +145,7 @@ public sealed class RemoteBatchCollectResponse : IMessage<RemoteBatchCollectResp
 		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class RemoteBatchCollectResponse : IMessage<RemoteBatchCollectResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
+			case 64u:
+			case 66u:
 				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
-			case 112u:
+			case 72u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

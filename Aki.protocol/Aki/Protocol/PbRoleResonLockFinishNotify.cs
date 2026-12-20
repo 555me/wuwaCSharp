@@ -11,11 +11,11 @@ public sealed class PbRoleResonLockFinishNotify : IMessage<PbRoleResonLockFinish
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 8;
+	public const int RoleIdFieldNumber = 1;
 
 	private int roleId_;
 
-	public const int ResonIdFieldNumber = 5;
+	public const int ResonIdFieldNumber = 3;
 
 	private int resonId_;
 
@@ -151,15 +151,15 @@ public sealed class PbRoleResonLockFinishNotify : IMessage<PbRoleResonLockFinish
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ResonId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ResonId);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(RoleId);
+		}
+		if (ResonId != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(ResonId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PbRoleResonLockFinishNotify : IMessage<PbRoleResonLockFinish
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ResonId = input.ReadInt32();
-				break;
-			case 64u:
+			case 8u:
 				RoleId = input.ReadInt32();
+				break;
+			case 24u:
+				ResonId = input.ReadInt32();
 				break;
 			}
 		}

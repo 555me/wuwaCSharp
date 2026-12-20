@@ -4,6 +4,9 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using Aki.Game.Module.Chronicle;
+using Aki.Game.Module.MainLineProgress;
+using Aki.Game.Module.VehicleSystem;
 using Aki.Protocol;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
@@ -82,11 +85,11 @@ public class FunctionController : UiControllerBase
 							FunctionInstance functionInstance = FunctionModel.Instance.GetFunctionInstance(num2);
 							if (functionInstance == null || !functionInstance.GetIsOpen())
 							{
-								Log.Instance.Info((ELogModule)48, (ELogAuthor)10, "传入的id还未开启", new ReadOnlySpan<(string, object)>(("FunctionId", (object)num2)));
+								Log.Instance.Info((ELogModule)50, (ELogAuthor)10, "传入的id还未开启", new ReadOnlySpan<(string, object)>(("FunctionId", (object)num2)));
 							}
 							else if (functionInstance.GetHasManualShowUi())
 							{
-								Log.Instance.Info((ELogModule)48, (ELogAuthor)10, "传入的id已经手动开启过了,不允许再次开启", new ReadOnlySpan<(string, object)>(("FunctionId", (object)num2)));
+								Log.Instance.Info((ELogModule)50, (ELogAuthor)10, "传入的id已经手动开启过了,不允许再次开启", new ReadOnlySpan<(string, object)>(("FunctionId", (object)num2)));
 							}
 							else
 							{
@@ -95,7 +98,7 @@ public class FunctionController : UiControllerBase
 							continue;
 						}
 					}
-					Log.Instance.Error((ELogModule)48, (ELogAuthor)10, "传入的id表格不支持手动开启,详细查功能开启表", new ReadOnlySpan<(string, object)>(("FunctionId", (object)num2)));
+					Log.Instance.Error((ELogModule)50, (ELogAuthor)10, "传入的id表格不支持手动开启,详细查功能开启表", new ReadOnlySpan<(string, object)>(("FunctionId", (object)num2)));
 				}
 				if (list.Count > 0)
 				{
@@ -283,7 +286,7 @@ public class FunctionController : UiControllerBase
 					}
 					FuncShowRequest val2 = FuncShowRequest.Create();
 					val2.FuncId.AddRange((IEnumerable<int>)functionIdList);
-					val3 = Net.Instance.CallAsync((ERequestMessageId)25127, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)17511, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -312,7 +315,7 @@ public class FunctionController : UiControllerBase
 					}
 					goto IL_0134;
 				}
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 21232);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 26209);
 				result = false;
 				goto end_IL_000e;
 				IL_0134:
@@ -357,6 +360,8 @@ public class FunctionController : UiControllerBase
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
 		public FunctionController _003C_003E4__this;
+
+		public FriendViewOpenParam openParam;
 
 		private Awaiter<ESdkCommunicationRestricted> _003C_003Eu__1;
 
@@ -408,7 +413,7 @@ public class FunctionController : UiControllerBase
 				}
 				else
 				{
-					UiManager.Instance.OpenView(EUiViewName.FriendView);
+					UiManager.Instance.OpenView(EUiViewName.FriendView, openParam);
 				}
 				end_IL_000e:;
 			}
@@ -703,6 +708,9 @@ public class FunctionController : UiControllerBase
 		OpenFunctionViewMap[EFunctionType.SheriffAnomaly] = OpenSheriffAnomaly;
 		OpenFunctionViewMap[EFunctionType.FeedbackReward] = OpenFeedbackReward;
 		OpenFunctionViewMap[EFunctionType.MoonChasingMain] = OpenMoonChasingMain;
+		OpenFunctionViewMap[EFunctionType.Chronicle] = OpenChronicle;
+		OpenFunctionViewMap[EFunctionType.MainLineProgress] = OpenMainLineProgress;
+		OpenFunctionViewMap[EFunctionType.Vehicle] = OpenVehicle;
 		return true;
 	}
 
@@ -737,7 +745,7 @@ public class FunctionController : UiControllerBase
 		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		if (tagExist)
 		{
-			Log.Instance.Info((ELogModule)48, (ELogAuthor)38, "功能开启界面打开时InputTag限制解除", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)50, (ELogAuthor)38, "功能开启界面打开时InputTag限制解除", default(ReadOnlySpan<(string, object)>));
 			InputDistributeModel.Instance.RemoveInputDistributeTagChangedListener("UiInputRoot", OnInputDistributeTagChanged);
 			TryOpenFunctionOpenView();
 		}
@@ -748,7 +756,7 @@ public class FunctionController : UiControllerBase
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		if (!tagExist)
 		{
-			Log.Instance.Info((ELogModule)48, (ELogAuthor)38, "功能开启界面打开时Tag限制解除", new ReadOnlySpan<(string, object)>(("TagId", (object)tagId)));
+			Log.Instance.Info((ELogModule)50, (ELogAuthor)38, "功能开启界面打开时Tag限制解除", new ReadOnlySpan<(string, object)>(("TagId", (object)tagId)));
 			BattleUiModel.Instance.GetCurRoleData()?.GameplayTagComponent?.RemoveTagAddOrRemoveListener(tagId, OnCharacterTagChanged);
 			TryOpenFunctionOpenView();
 		}
@@ -824,7 +832,7 @@ public class FunctionController : UiControllerBase
 		}
 		if (!InputDistributeModel.Instance.IsAllowUiInput())
 		{
-			Log.Instance.Info((ELogModule)48, (ELogAuthor)38, "功能开启界面打开时UI输入存在限制,不打开", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)50, (ELogAuthor)38, "功能开启界面打开时UI输入存在限制,不打开", default(ReadOnlySpan<(string, object)>));
 			InputDistributeModel.Instance.AddInputDistributeTagChangedListener("UiInputRoot", OnInputDistributeTagChanged);
 			return false;
 		}
@@ -841,7 +849,7 @@ public class FunctionController : UiControllerBase
 			if (curRoleData != null && curRoleData.GameplayTagComponent?.HasTag(num) == true)
 			{
 				curRoleData?.GameplayTagComponent?.AddTagAddOrRemoveListener(num, OnCharacterTagChanged);
-				Log.Instance.Info((ELogModule)48, (ELogAuthor)38, "功能开启界面打开时存在Tag限制", new ReadOnlySpan<(string, object)>(("TagId", (object)num)));
+				Log.Instance.Info((ELogModule)50, (ELogAuthor)38, "功能开启界面打开时存在Tag限制", new ReadOnlySpan<(string, object)>(("TagId", (object)num)));
 				flag2 = false;
 			}
 		}
@@ -870,14 +878,14 @@ public class FunctionController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)19093, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)27777, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			FuncOpenNotify functionOpenInfo = (FuncOpenNotify)msg;
 			FunctionModel.Instance.SetFunctionOpenInfo(functionOpenInfo);
 		}));
-		Net.Instance.Register((ENotifyMessageId)18542, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)17017, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -890,8 +898,8 @@ public class FunctionController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19093);
-		Net.Instance.UnRegister((ENotifyMessageId)18542);
+		Net.Instance.UnRegister((ENotifyMessageId)27777);
+		Net.Instance.UnRegister((ENotifyMessageId)17017);
 	}
 
 	private void OpenRoleView()
@@ -940,19 +948,20 @@ public class FunctionController : UiControllerBase
 
 	private void OpenFriendView()
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		TryOpenFriendView();
 	}
 
 	[AsyncStateMachine(typeof(_003CTryOpenFriendView_003Ed__26))]
-	private UniTask TryOpenFriendView()
+	public UniTask TryOpenFriendView(FriendViewOpenParam? openParam = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		_003CTryOpenFriendView_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
+		obj.openParam = openParam;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CTryOpenFriendView_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
@@ -1091,7 +1100,7 @@ public class FunctionController : UiControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)48, (ELogAuthor)10, "原因：查找不到对应按钮打开界面的实现方式 解决：在FunctionController.OpenFunctionViewMap注册打开界面方法", new ReadOnlySpan<(string, object)>(("功能ID", (object)functionType)));
+			Log.Instance.Error((ELogModule)50, (ELogAuthor)10, "原因：查找不到对应按钮打开界面的实现方式 解决：在FunctionController.OpenFunctionViewMap注册打开界面方法", new ReadOnlySpan<(string, object)>(("功能ID", (object)functionType)));
 		}
 	}
 
@@ -1172,6 +1181,26 @@ public class FunctionController : UiControllerBase
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		MoonChasingMainViewModel data = new MoonChasingMainViewModel();
 		UniTaskExtensions.Forget<bool>(MoonChasingController.Instance.OpenMainView(data));
+	}
+
+	private void OpenChronicle()
+	{
+		ChronicleController.Instance.OpenMainView();
+	}
+
+	private static void OpenVehicle()
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		int lastAccessedVehicleFunctionId = VehicleSystemModel.Instance.LastAccessedVehicleFunctionId;
+		if (lastAccessedVehicleFunctionId != 0)
+		{
+			UniTaskExtensions.Forget<bool>(VehicleSystemController.Instance.OpenView(lastAccessedVehicleFunctionId));
+		}
+	}
+
+	private void OpenMainLineProgress()
+	{
+		MainLineProgressController.Instance.OpenRegionSwitchView();
 	}
 
 	protected override bool OnClear()

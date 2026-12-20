@@ -7,7 +7,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.RoleUi.RoleDevelop.View;
 
-public class RoleDevelopSelectTargetHintItem : UiPanelBase, IGridProxy<RoleDevelopSelectTargetHintItemData>
+public class RoleDevelopSelectTargetHintItem : UiPanelBase, IGridProxy<RoleDevelopSelectTargetHintItemData>, IGridProxy
 {
 	private enum EComponentType
 	{
@@ -15,7 +15,7 @@ public class RoleDevelopSelectTargetHintItem : UiPanelBase, IGridProxy<RoleDevel
 		DescText
 	}
 
-	public IScrollViewDelegate<IGridProxy<RoleDevelopSelectTargetHintItemData>, RoleDevelopSelectTargetHintItemData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

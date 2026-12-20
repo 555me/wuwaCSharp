@@ -11,7 +11,7 @@ public sealed class RogueResPlayerStatusUpdateNotify : IMessage<RogueResPlayerSt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InBattleFieldNumber = 12;
+	public const int InBattleFieldNumber = 8;
 
 	private bool inBattle_;
 
@@ -126,7 +126,7 @@ public sealed class RogueResPlayerStatusUpdateNotify : IMessage<RogueResPlayerSt
 	{
 		if (InBattle)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(InBattle);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueResPlayerStatusUpdateNotify : IMessage<RogueResPlayerSt
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

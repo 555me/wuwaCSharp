@@ -8,6 +8,18 @@ public class ICameraLockTargetBase
 
 	public virtual ECameraLockTargetType Type => (ECameraLockTargetType)Instance.Type;
 
+	public virtual bool? IsDisableSoftLock
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.IsDisableSoftLock;
+		}
+	}
+
 	public static ICameraLockTargetBase Create(Aki.UniverseEditor.Interface.Fbs.Action.ICameraLockTargetBase? instance)
 	{
 		if (!instance.HasValue)

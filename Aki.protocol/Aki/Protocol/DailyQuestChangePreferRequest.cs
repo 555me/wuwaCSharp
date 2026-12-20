@@ -11,11 +11,11 @@ public sealed class DailyQuestChangePreferRequest : IMessage<DailyQuestChangePre
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetAreaFieldNumber = 6;
+	public const int TargetAreaFieldNumber = 15;
 
 	private int targetArea_;
 
-	public const int TargetInfluenceFieldNumber = 12;
+	public const int TargetInfluenceFieldNumber = 2;
 
 	private int targetInfluence_;
 
@@ -151,15 +151,15 @@ public sealed class DailyQuestChangePreferRequest : IMessage<DailyQuestChangePre
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TargetArea != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(TargetArea);
-		}
 		if (TargetInfluence != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TargetInfluence);
+		}
+		if (TargetArea != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(TargetArea);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DailyQuestChangePreferRequest : IMessage<DailyQuestChangePre
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				TargetArea = input.ReadInt32();
-				break;
-			case 96u:
+			case 16u:
 				TargetInfluence = input.ReadInt32();
+				break;
+			case 120u:
+				TargetArea = input.ReadInt32();
 				break;
 			}
 		}

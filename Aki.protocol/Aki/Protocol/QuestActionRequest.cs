@@ -11,11 +11,11 @@ public sealed class QuestActionRequest : IMessage<QuestActionRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 14;
+	public const int QuestIdFieldNumber = 8;
 
 	private int questId_;
 
-	public const int NodeIdFieldNumber = 2;
+	public const int NodeIdFieldNumber = 7;
 
 	private int nodeId_;
 
@@ -23,7 +23,7 @@ public sealed class QuestActionRequest : IMessage<QuestActionRequest>, IMessage,
 
 	private int actionId_;
 
-	public const int ActTimeFieldNumber = 13;
+	public const int ActTimeFieldNumber = 14;
 
 	private ActionTime actTime_;
 
@@ -205,25 +205,25 @@ public sealed class QuestActionRequest : IMessage<QuestActionRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (NodeId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(NodeId);
-		}
 		if (ActionId != 0)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActionId);
 		}
-		if (ActTime != ActionTime.Enter)
+		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)104);
-			output.WriteEnum((int)ActTime);
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(NodeId);
 		}
 		if (QuestId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(QuestId);
+		}
+		if (ActTime != ActionTime.Enter)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ActTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class QuestActionRequest : IMessage<QuestActionRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				NodeId = input.ReadInt32();
-				break;
 			case 24u:
 				ActionId = input.ReadInt32();
 				break;
-			case 104u:
-				ActTime = (ActionTime)input.ReadEnum();
+			case 56u:
+				NodeId = input.ReadInt32();
+				break;
+			case 64u:
+				QuestId = input.ReadInt32();
 				break;
 			case 112u:
-				QuestId = input.ReadInt32();
+				ActTime = (ActionTime)input.ReadEnum();
 				break;
 			}
 		}

@@ -13,6 +13,8 @@ public class AiStateMachineConditionAttribute : AiStateMachineCondition
 
 	private float Max;
 
+	private bool Listening;
+
 	public AiStateMachineConditionAttribute(AiStateMachineTransition transition, CombatStateMachineDefine.Fsm.Condition condition, int index)
 		: base(transition, condition, index)
 	{
@@ -21,15 +23,59 @@ public class AiStateMachineConditionAttribute : AiStateMachineCondition
 	protected override bool OnInit(CombatStateMachineDefine.Fsm.Condition condition)
 	{
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		AttributeId = (EAttributeType)condition.CondAttribute.AttributeId;
 		Min = condition.CondAttribute.Min;
 		Max = condition.CondAttribute.Max;
-		Node.AttributeComponent.AddListener(AttributeId, OnAttrChanged, "AiConditionEvent");
+		if (Node.IsAnyStateNode)
+		{
+			RegisterAttributeListener();
+		}
+		UpdateResult();
+		return true;
+	}
+
+	private void RegisterAttributeListener()
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		if (!Listening)
+		{
+			Node.AttributeComponent.AddListener(AttributeId, OnAttrChanged, "AiConditionEvent");
+			Listening = true;
+		}
+	}
+
+	private void UnregisterAttributeListener()
+	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		if (Listening)
+		{
+			Node.AttributeComponent?.RemoveListener(AttributeId, OnAttrChanged);
+			Listening = false;
+		}
+	}
+
+	private void UpdateResult()
+	{
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		float currentValue = Node.AttributeComponent.GetCurrentValue(AttributeId);
 		ResultSelf = currentValue >= Min && currentValue <= Max;
-		return true;
+	}
+
+	protected override void OnEnter()
+	{
+		if (!Node.IsAnyStateNode)
+		{
+			RegisterAttributeListener();
+		}
+		UpdateResult();
+	}
+
+	protected override void OnExit()
+	{
+		if (!Node.IsAnyStateNode)
+		{
+			UnregisterAttributeListener();
+		}
 	}
 
 	private void OnAttrChanged(EAttributeType attributeId, float newValue, float oldValue)
@@ -44,8 +90,7 @@ public class AiStateMachineConditionAttribute : AiStateMachineCondition
 
 	protected override void OnClear()
 	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		Node.AttributeComponent?.RemoveListener(AttributeId, OnAttrChanged);
+		UnregisterAttributeListener();
 	}
 
 	public override void ToString(StringBuilder outBuilder, int depth = 0)

@@ -1,4 +1,7 @@
 using System;
+using Aki.Game.LevelGamePlay.SceneInteract;
+using Aki.Game.NewWorld.Character.Common.Component.Input.Processor;
+using Aki.Game.NewWorld.Character.Common.Component.Input.Processor.FixedHook;
 using CSharpScript.Game.Module.CombatMessage;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Explore;
 using UnrealEngine;
@@ -19,47 +22,87 @@ public class TsAnimNotifyAddHookBuff : TsAnimNotifyBase, IUnrealUObject, IUnreal
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public override bool K2_Notify(USkeletalMeshComponent? meshComp, UAnimSequenceBase? animation)
 	{
-		if (((UActorComponent)meshComp).GetOwner() is TsBaseCharacter { CharacterActorComponent: var characterActorComponent })
+		if (!(((meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null) is TsBaseCharacter { CharacterActorComponent: var characterActorComponent }))
 		{
-			Entity val = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity : null);
-			CreatureDataComponent creatureDataComponent = ((val != null) ? val.GetComponent<CreatureDataComponent>() : null);
-			CharacterBuffComponent component = val.GetComponent<CharacterBuffComponent>();
-			if (component == null)
-			{
-				return true;
-			}
-			if (!component.HasBuffAuthority() && !SkillMessageController.Instance.CloseMonsterServerLogic)
-			{
-				return true;
-			}
-			if (creatureDataComponent.IsRole() && !component.HasBuffAuthority())
-			{
-				return true;
-			}
-			CharacterExploreComponent component2 = val.GetComponent<CharacterExploreComponent>();
-			if (component2 == null || !((EntityComponent)component2).Valid)
-			{
-				Log instance = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-				buffer[0] = ("CharacterEntityId", val);
-				buffer[1] = ("ExploreComponent", (component2 != null) ? new bool?(((EntityComponent)component2).Valid) : ((bool?)null));
-				instance.Info((ELogModule)29, (ELogAuthor)80, "[TsAnimNotifyAddHookBuff] 角色获取定点钩锁BuffId失败", (ReadOnlySpan<(string, object)>)buffer);
-				return true;
-			}
-			long fixHookBuffIdByTarget = component2.GetFixHookBuffIdByTarget();
-			component.AddBuff(fixHookBuffIdByTarget, new AddBuffParam
-			{
-				InstigatorId = component.CreatureDataId,
-				Reason = "动画" + ((animation != null) ? ((UnrealUObject)animation).GetName() : null) + "的AN添加"
-			});
+			return true;
 		}
+		Entity val = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity : null);
+		CreatureDataComponent creatureDataComponent = ((val != null) ? val.GetComponent<CreatureDataComponent>() : null);
+		CharacterBuffComponent component = val.GetComponent<CharacterBuffComponent>();
+		if (component == null)
+		{
+			return true;
+		}
+		if (!component.HasBuffAuthority() && !SkillMessageController.Instance.CloseMonsterServerLogic)
+		{
+			return true;
+		}
+		if (creatureDataComponent.IsRole() && !component.HasBuffAuthority())
+		{
+			return true;
+		}
+		if (!TryGetHookBuffId(val, out var buffId))
+		{
+			Log.Instance.Info((ELogModule)29, (ELogAuthor)80, "[TsAnimNotifyAddHookBuff] 角色获取定点钩锁BuffId失败", new ReadOnlySpan<(string, object)>(("CharacterEntityId", (object)((ObjectBase)val).Id)));
+			return true;
+		}
+		long? preMessageId = component.CreateAnimNotifyContent(((animation != null) ? ((UnrealUObject)animation).GetName() : null) ?? "", ((UKuroAnimNotify)this).exportIndex);
+		component.AddBuff(buffId, new AddBuffParam
+		{
+			InstigatorId = component.CreatureDataId,
+			PreMessageId = preMessageId,
+			Reason = "动画" + ((animation != null) ? ((UnrealUObject)animation).GetName() : null) + "的AN添加"
+		});
+		return true;
+	}
+
+	private static bool TryGetHookBuffId(Entity entity, out long buffId)
+	{
+		buffId = 0L;
+		SceneInteractSessionHostComponent sceneInteractSessionHostComponent = SceneInteractSessionHostResolver.ResolveForOwner(entity);
+		if (sceneInteractSessionHostComponent != null)
+		{
+			int valueOrDefault = (entity.GetComponent<BaseSkillComponent>()?.CurrentSkill?.SkillId).GetValueOrDefault();
+			if (TryGetBuffIdFromSession(sceneInteractSessionHostComponent, entity, valueOrDefault, ESceneInteractType.MechaFixedHook, out buffId) || TryGetBuffIdFromSession(sceneInteractSessionHostComponent, entity, valueOrDefault, ESceneInteractType.MechaBurrowHook, out buffId))
+			{
+				return true;
+			}
+		}
+		CharacterExploreComponent component = entity.GetComponent<CharacterExploreComponent>();
+		if (component == null || !((EntityComponent)component).Valid)
+		{
+			return false;
+		}
+		buffId = component.GetFixHookBuffIdByTarget();
+		return true;
+	}
+
+	private static bool TryGetBuffIdFromSession(SceneInteractSessionHostComponent host, Entity entity, int currentSkillId, ESceneInteractType interactType, out long buffId)
+	{
+		buffId = 0L;
+		IFixedHookService fixedHookService = host.FindFixedHookService(((ObjectBase)entity).Id, interactType);
+		if (fixedHookService == null || !fixedHookService.TryGetTargetSnapshot(out var snapshot))
+		{
+			return false;
+		}
+		if (currentSkillId == 0 || snapshot.SkillId != currentSkillId)
+		{
+			return false;
+		}
+		buffId = FixedHookBuffDefine.GetMechaHookBuffId(snapshot);
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("InteractType", interactType);
+		buffer[1] = ("TargetEntityId", snapshot.EntityId);
+		buffer[2] = ("BuffId", buffId);
+		instance.Info((ELogModule)29, (ELogAuthor)80, "[TsAnimNotifyAddHookBuff] 从钩锁会话获取BuffId", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public override string GetNotifyName()
 	{
-		return "添加BUFF";
+		return "添加钩锁特效BUFF";
 	}
 
 	public new static UClassStackOnlyPtr StaticClass()

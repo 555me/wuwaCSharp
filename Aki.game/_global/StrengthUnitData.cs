@@ -14,7 +14,7 @@ public class StrengthUnitData
 		},
 		{
 			EStrengthItemType.StrengthForAimisi,
-			new StrengthItemConfig(1, 201, typeof(StrengthItemForAimisi), destroyWhenLowPriority: true)
+			new StrengthItemConfig(1, 201, typeof(StrengthItemForAimisi), destroyWhenLowPriority: false)
 		},
 		{
 			EStrengthItemType.Fly,

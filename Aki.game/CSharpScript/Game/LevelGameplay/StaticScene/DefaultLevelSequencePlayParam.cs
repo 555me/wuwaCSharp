@@ -30,9 +30,9 @@ public class DefaultLevelSequencePlayParam
 
 	public FollowTargetSetting FollowSetting { get; set; }
 
-	public TsBaseCharacter Target { get; set; }
+	public BaseActorComponent Target { get; set; }
 
-	public DefaultLevelSequencePlayParam(float inTime, float outTime, float smoothFactor, float smoothDelta, BindTargetSetting bindSetting, FollowTargetSetting followSetting, TsBaseCharacter target)
+	public DefaultLevelSequencePlayParam(float inTime, float outTime, float smoothFactor, float smoothDelta, BindTargetSetting bindSetting, FollowTargetSetting followSetting, BaseActorComponent target)
 	{
 		InTime = inTime;
 		OutTime = outTime;

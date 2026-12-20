@@ -25,6 +25,10 @@ public class BeamCastComponent : IComponentBase
 
 	private bool _TriggerActionsInited;
 
+	private List<int>? _SupportPortalDeliverCache;
+
+	private bool _SupportPortalDeliverInited;
+
 	public override bool? Disabled
 	{
 		get
@@ -145,6 +149,29 @@ public class BeamCastComponent : IComponentBase
 				return null;
 			}
 			return Instance.DisableDynamicRange;
+		}
+	}
+
+	public virtual List<int>? SupportPortalDeliver
+	{
+		get
+		{
+			if (_SupportPortalDeliverInited)
+			{
+				return _SupportPortalDeliverCache;
+			}
+			_SupportPortalDeliverInited = true;
+			if ((Instance.NullMask & 0x20) == 0)
+			{
+				return null;
+			}
+			int supportPortalDeliverLength = Instance.SupportPortalDeliverLength;
+			_SupportPortalDeliverCache = new List<int>(supportPortalDeliverLength);
+			for (int i = 0; i < supportPortalDeliverLength; i++)
+			{
+				_SupportPortalDeliverCache.Add(Instance.SupportPortalDeliver(i));
+			}
+			return _SupportPortalDeliverCache;
 		}
 	}
 

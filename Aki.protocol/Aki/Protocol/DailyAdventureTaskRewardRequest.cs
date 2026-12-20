@@ -11,7 +11,7 @@ public sealed class DailyAdventureTaskRewardRequest : IMessage<DailyAdventureTas
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 8;
+	public const int IdFieldNumber = 15;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class DailyAdventureTaskRewardRequest : IMessage<DailyAdventureTas
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DailyAdventureTaskRewardRequest : IMessage<DailyAdventureTas
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

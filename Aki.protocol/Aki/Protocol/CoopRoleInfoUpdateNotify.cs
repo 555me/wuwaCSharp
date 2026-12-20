@@ -12,20 +12,20 @@ public sealed class CoopRoleInfoUpdateNotify : IMessage<CoopRoleInfoUpdateNotify
 	public enum DataOneofCase
 	{
 		None = 0,
-		CoopRoleInfo = 8,
-		CoopTaskCompleteInfo = 3,
+		CoopRoleInfo = 11,
+		CoopTaskCompleteInfo = 5,
 		PreCompleteId = 9
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
-	public const int CoopRoleInfoFieldNumber = 8;
+	public const int CoopRoleInfoFieldNumber = 11;
 
-	public const int CoopTaskCompleteInfoFieldNumber = 3;
+	public const int CoopTaskCompleteInfoFieldNumber = 5;
 
 	public const int PreCompleteIdFieldNumber = 9;
 
@@ -268,23 +268,23 @@ public sealed class CoopRoleInfoUpdateNotify : IMessage<CoopRoleInfoUpdateNotify
 	{
 		if (dataCase_ == DataOneofCase.CoopTaskCompleteInfo)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)CoopTaskCompleteInfo);
 		}
-		if (dataCase_ == DataOneofCase.CoopRoleInfo)
+		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)CoopRoleInfo);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(ActivityId);
 		}
 		if (HasPreCompleteId)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteInt32(PreCompleteId);
 		}
-		if (ActivityId != 0)
+		if (dataCase_ == DataOneofCase.CoopRoleInfo)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(ActivityId);
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)CoopRoleInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -374,7 +374,7 @@ public sealed class CoopRoleInfoUpdateNotify : IMessage<CoopRoleInfoUpdateNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 42u:
 			{
 				CoopTaskCompleteInfo coopTaskCompleteInfo = new CoopTaskCompleteInfo();
 				if (dataCase_ == DataOneofCase.CoopTaskCompleteInfo)
@@ -385,7 +385,13 @@ public sealed class CoopRoleInfoUpdateNotify : IMessage<CoopRoleInfoUpdateNotify
 				CoopTaskCompleteInfo = coopTaskCompleteInfo;
 				break;
 			}
-			case 66u:
+			case 64u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 72u:
+				PreCompleteId = input.ReadInt32();
+				break;
+			case 90u:
 			{
 				CoopRoleInfo coopRoleInfo = new CoopRoleInfo();
 				if (dataCase_ == DataOneofCase.CoopRoleInfo)
@@ -396,12 +402,6 @@ public sealed class CoopRoleInfoUpdateNotify : IMessage<CoopRoleInfoUpdateNotify
 				CoopRoleInfo = coopRoleInfo;
 				break;
 			}
-			case 72u:
-				PreCompleteId = input.ReadInt32();
-				break;
-			case 120u:
-				ActivityId = input.ReadInt32();
-				break;
 			}
 		}
 	}

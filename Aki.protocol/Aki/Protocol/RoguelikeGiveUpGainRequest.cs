@@ -11,11 +11,11 @@ public sealed class RoguelikeGiveUpGainRequest : IMessage<RoguelikeGiveUpGainReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BindIdFieldNumber = 5;
+	public const int BindIdFieldNumber = 1;
 
 	private int bindId_;
 
-	public const int LayerFieldNumber = 8;
+	public const int LayerFieldNumber = 13;
 
 	private int layer_;
 
@@ -153,12 +153,12 @@ public sealed class RoguelikeGiveUpGainRequest : IMessage<RoguelikeGiveUpGainReq
 	{
 		if (BindId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(BindId);
 		}
 		if (Layer != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Layer);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoguelikeGiveUpGainRequest : IMessage<RoguelikeGiveUpGainReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 8u:
 				BindId = input.ReadInt32();
 				break;
-			case 64u:
+			case 104u:
 				Layer = input.ReadInt32();
 				break;
 			}

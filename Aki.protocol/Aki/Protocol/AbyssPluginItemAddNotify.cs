@@ -13,9 +13,9 @@ public sealed class AbyssPluginItemAddNotify : IMessage<AbyssPluginItemAddNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PluginItemsFieldNumber = 13;
+	public const int PluginItemsFieldNumber = 2;
 
-	private static readonly FieldCodec<AbyssPluginItemInfo> _repeated_pluginItems_codec = FieldCodec.ForMessage<AbyssPluginItemInfo>(106u, AbyssPluginItemInfo.Parser);
+	private static readonly FieldCodec<AbyssPluginItemInfo> _repeated_pluginItems_codec = FieldCodec.ForMessage<AbyssPluginItemInfo>(18u, AbyssPluginItemInfo.Parser);
 
 	private readonly RepeatedField<AbyssPluginItemInfo> pluginItems_ = new RepeatedField<AbyssPluginItemInfo>();
 
@@ -160,7 +160,7 @@ public sealed class AbyssPluginItemAddNotify : IMessage<AbyssPluginItemAddNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

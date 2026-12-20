@@ -11,15 +11,15 @@ public sealed class WeaponBreachResponse : IMessage<WeaponBreachResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int IncIdFieldNumber = 4;
+	public const int IncIdFieldNumber = 9;
 
 	private int incId_;
 
-	public const int WeaponBreachFieldNumber = 12;
+	public const int WeaponBreachFieldNumber = 4;
 
 	private int weaponBreach_;
 
@@ -178,19 +178,19 @@ public sealed class WeaponBreachResponse : IMessage<WeaponBreachResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(IncId);
-		}
 		if (WeaponBreach != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(WeaponBreach);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(IncId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -265,12 +265,12 @@ public sealed class WeaponBreachResponse : IMessage<WeaponBreachResponse>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				IncId = input.ReadInt32();
-				break;
-			case 96u:
 				WeaponBreach = input.ReadInt32();
 				break;
-			case 104u:
+			case 72u:
+				IncId = input.ReadInt32();
+				break;
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

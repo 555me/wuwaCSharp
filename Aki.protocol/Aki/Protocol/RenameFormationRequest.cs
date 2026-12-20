@@ -11,11 +11,11 @@ public sealed class RenameFormationRequest : IMessage<RenameFormationRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FormationIdFieldNumber = 8;
+	public const int FormationIdFieldNumber = 3;
 
 	private int formationId_;
 
-	public const int NameFieldNumber = 1;
+	public const int NameFieldNumber = 13;
 
 	private string name_ = "";
 
@@ -151,15 +151,15 @@ public sealed class RenameFormationRequest : IMessage<RenameFormationRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Name.Length != 0)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteString(Name);
-		}
 		if (FormationId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(FormationId);
+		}
+		if (Name.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(Name);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RenameFormationRequest : IMessage<RenameFormationRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				Name = input.ReadString();
-				break;
-			case 64u:
+			case 24u:
 				FormationId = input.ReadInt32();
+				break;
+			case 106u:
+				Name = input.ReadString();
 				break;
 			}
 		}

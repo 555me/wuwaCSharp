@@ -78,7 +78,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					buffer[0] = ("RoleId", skinShowView.RoleId);
 					buffer[1] = ("SkinId", skinShowView.SkinId);
 					buffer[2] = ("Component", "SpineRole");
-					instance.Error((ELogModule)250, (ELogAuthor)118, "[RefreshRoleSpine] Spine预览组件无效", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)253, (ELogAuthor)118, "[RefreshRoleSpine] Spine预览组件无效", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				goto end_IL_000e;
 				IL_00e9:
@@ -114,7 +114,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 							buffer2[2] = ("SkinId", skinShowView.SkinId);
 							buffer2[3] = ("SmallSpineAtlas", _003Cresources_003E5__2.AtlasPath);
 							buffer2[4] = ("SpineSkeletonData", _003Cresources_003E5__2.SkeletonPath);
-							instance2.Error((ELogModule)250, (ELogAuthor)118, "[RefreshRoleSpine] Spine预览资源加载失败", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Error((ELogModule)253, (ELogAuthor)118, "[RefreshRoleSpine] Spine预览资源加载失败", (ReadOnlySpan<(string, object)>)buffer2);
 						}
 						else
 						{
@@ -138,7 +138,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					buffer3[2] = ("SmallSpineAtlas", _003Cresources_003E5__2.AtlasPath);
 					buffer3[3] = ("SpineSkeletonData", _003Cresources_003E5__2.SkeletonPath);
 					buffer3[4] = ("Exception", item);
-					instance3.Error((ELogModule)250, (ELogAuthor)118, "[RefreshRoleSpine] Spine预览资源加载或播放发生异常", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Error((ELogModule)253, (ELogAuthor)118, "[RefreshRoleSpine] Spine预览资源加载或播放发生异常", (ReadOnlySpan<(string, object)>)buffer3);
 				}
 				end_IL_000e:;
 			}
@@ -253,7 +253,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
 		if (!(OpenParam is int))
 		{
-			Log.Instance.Error((ELogModule)250, (ELogAuthor)118, "[OnStart] Spine预览打开参数必须是皮肤编号", new ReadOnlySpan<(string, object)>(("OpenParam", OpenParam)));
+			Log.Instance.Error((ELogModule)253, (ELogAuthor)118, "[OnStart] Spine预览打开参数必须是皮肤编号", new ReadOnlySpan<(string, object)>(("OpenParam", OpenParam)));
 			return;
 		}
 		SkinId = (int)OpenParam;
@@ -264,7 +264,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Table", "RoleSkin");
 			buffer[1] = ("SkinId", SkinId);
-			instance.Error((ELogModule)250, (ELogAuthor)118, "[OnStart] Spine预览的角色皮肤配置缺失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)253, (ELogAuthor)118, "[OnStart] Spine预览的角色皮肤配置缺失", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		RoleSkin value = roleSkinConfig.Value;
@@ -370,7 +370,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				buffer[0] = ("RoleId", RoleId);
 				buffer[1] = ("SkinId", SkinId);
 				buffer[2] = ("Component", eComponent);
-				instance.Error((ELogModule)250, (ELogAuthor)118, "[RefreshFrameTextureColor] Spine预览底色组件无效", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)253, (ELogAuthor)118, "[RefreshFrameTextureColor] Spine预览底色组件无效", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (!IsValidColor(text))
 			{
@@ -383,7 +383,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				buffer2[3] = ("Component", eComponent);
 				buffer2[4] = ("RoleObtainColor1", color1);
 				buffer2[5] = ("RoleObtainColor2", color2);
-				instance2.Error((ELogModule)250, (ELogAuthor)118, "[RefreshFrameTextureColor] Spine预览底色配置无效，隐藏对应底色", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)253, (ELogAuthor)118, "[RefreshFrameTextureColor] Spine预览底色配置无效，隐藏对应底色", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -440,7 +440,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				buffer[1] = ("SkinId", SkinId);
 				buffer[2] = ("Component", "PnlDrag");
 				buffer[3] = ("RegistryIndex", 4);
-				instance.Error((ELogModule)250, (ELogAuthor)118, "[InitializeDrag] Spine拖拽节点、父节点或拖拽组件无效，禁用拖拽", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)253, (ELogAuthor)118, "[InitializeDrag] Spine拖拽节点、父节点或拖拽组件无效，禁用拖拽", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -478,7 +478,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			buffer[3] = (text, floatConfig);
 			buffer[4] = (text2, floatConfig2);
 			buffer[5] = (text3, floatConfig3);
-			instance.Error((ELogModule)250, (ELogAuthor)118, "[ReadDragConfig] Spine回弹时长、弹性距离和拖动比例必须是有限正数，禁用拖拽", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)253, (ELogAuthor)118, "[ReadDragConfig] Spine回弹时长、弹性距离和拖动比例必须是有限正数，禁用拖拽", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		MinimumOffset = new FVector2D((float)(-skinConfig.SpinePreviewBoundary(2)), (float)(-skinConfig.SpinePreviewBoundary(1)));
@@ -511,7 +511,7 @@ public class SkinShowView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			buffer[1] = ("RoleId", RoleId);
 			buffer[2] = ("SkinId", SkinId);
 			buffer[3] = (text, floatConfig);
-			instance.Error((ELogModule)250, (ELogAuthor)118, "[ReadGamepadDragConfig] Spine轴拖拽速度必须是有限正数，禁用轴拖拽", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)253, (ELogAuthor)118, "[ReadGamepadDragConfig] Spine轴拖拽速度必须是有限正数，禁用轴拖拽", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

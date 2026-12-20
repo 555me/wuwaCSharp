@@ -58,4 +58,8 @@ public class IEntityCategory_SetValue
 	public EGenderType? GenderType;
 
 	public int? CollectiblesDetectionId;
+
+	public EMonsterChaseType? MonsterChaseType;
+
+	public EAbilityTransferGameplay? AbilityTransferType;
 }

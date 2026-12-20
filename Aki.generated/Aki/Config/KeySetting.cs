@@ -206,11 +206,37 @@ public struct KeySetting : IFlatbufferObject
 		}
 	}
 
-	public float PcAxisValue
+	public int FollowConnectedKeySettingId
 	{
 		get
 		{
 			int num = __p.__offset(34);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int SubKeySetting
+	{
+		get
+		{
+			int num = __p.__offset(36);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public float PcAxisValue
+	{
+		get
+		{
+			int num = __p.__offset(38);
 			if (num == 0)
 			{
 				return 0f;
@@ -223,7 +249,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(36);
+			int num = __p.__offset(40);
 			if (num == 0)
 			{
 				return 0f;
@@ -236,7 +262,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(38);
+			int num = __p.__offset(42);
 			if (num == 0)
 			{
 				return false;
@@ -249,7 +275,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(40);
+			int num = __p.__offset(44);
 			if (num == 0)
 			{
 				return 0;
@@ -262,7 +288,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(42);
+			int num = __p.__offset(46);
 			if (num == 0)
 			{
 				return false;
@@ -275,7 +301,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(44);
+			int num = __p.__offset(48);
 			if (num == 0)
 			{
 				return true;
@@ -288,7 +314,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(46);
+			int num = __p.__offset(50);
 			if (num == 0)
 			{
 				return false;
@@ -301,7 +327,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(48);
+			int num = __p.__offset(52);
 			if (num == 0)
 			{
 				return 0;
@@ -314,7 +340,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(50);
+			int num = __p.__offset(54);
 			if (num == 0)
 			{
 				return 0;
@@ -327,7 +353,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(52);
+			int num = __p.__offset(56);
 			if (num == 0)
 			{
 				return 0;
@@ -340,7 +366,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(54);
+			int num = __p.__offset(58);
 			if (num == 0)
 			{
 				return null;
@@ -353,7 +379,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(56);
+			int num = __p.__offset(60);
 			if (num == 0)
 			{
 				return null;
@@ -366,7 +392,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(58);
+			int num = __p.__offset(62);
 			if (num == 0)
 			{
 				return null;
@@ -379,7 +405,7 @@ public struct KeySetting : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(60);
+			int num = __p.__offset(64);
 			if (num == 0)
 			{
 				return null;
@@ -388,11 +414,24 @@ public struct KeySetting : IFlatbufferObject
 		}
 	}
 
+	public bool ShowLongPress
+	{
+		get
+		{
+			int num = __p.__offset(66);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
 	public bool OnlyWorkNotShow
 	{
 		get
 		{
-			int num = __p.__offset(62);
+			int num = __p.__offset(68);
 			if (num == 0)
 			{
 				return false;
@@ -481,7 +520,7 @@ public struct KeySetting : IFlatbufferObject
 
 	public string BothActionName(int j)
 	{
-		int num = __p.__offset(40);
+		int num = __p.__offset(44);
 		if (num == 0)
 		{
 			return null;
@@ -491,7 +530,7 @@ public struct KeySetting : IFlatbufferObject
 
 	public string AllowKeys(int j)
 	{
-		int num = __p.__offset(48);
+		int num = __p.__offset(52);
 		if (num == 0)
 		{
 			return null;
@@ -501,7 +540,7 @@ public struct KeySetting : IFlatbufferObject
 
 	public string AllowMainKeys(int j)
 	{
-		int num = __p.__offset(50);
+		int num = __p.__offset(54);
 		if (num == 0)
 		{
 			return null;
@@ -511,7 +550,7 @@ public struct KeySetting : IFlatbufferObject
 
 	public string AllowSecondKeys(int j)
 	{
-		int num = __p.__offset(52);
+		int num = __p.__offset(56);
 		if (num == 0)
 		{
 			return null;
@@ -521,42 +560,42 @@ public struct KeySetting : IFlatbufferObject
 
 	public Span<byte> GetAllowKeysPoolBytes()
 	{
-		return __p.__vector_as_span<byte>(54, 1);
+		return __p.__vector_as_span<byte>(58, 1);
 	}
 
 	public byte[] GetAllowKeysPoolArray()
 	{
-		return __p.__vector_as_array<byte>(54) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(58) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetAllowMainKeysPoolBytes()
 	{
-		return __p.__vector_as_span<byte>(56, 1);
+		return __p.__vector_as_span<byte>(60, 1);
 	}
 
 	public byte[] GetAllowMainKeysPoolArray()
 	{
-		return __p.__vector_as_array<byte>(56) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(60) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetAllowSecondKeysPoolBytes()
 	{
-		return __p.__vector_as_span<byte>(58, 1);
+		return __p.__vector_as_span<byte>(62, 1);
 	}
 
 	public byte[] GetAllowSecondKeysPoolArray()
 	{
-		return __p.__vector_as_array<byte>(58) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(62) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetDetailTextIdBytes()
 	{
-		return __p.__vector_as_span<byte>(60, 1);
+		return __p.__vector_as_span<byte>(64, 1);
 	}
 
 	public byte[] GetDetailTextIdArray()
 	{
-		return __p.__vector_as_array<byte>(60) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(64) ?? Array.Empty<byte>();
 	}
 
 	public string[] AllowKeys()

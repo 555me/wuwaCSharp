@@ -13,9 +13,9 @@ public sealed class FlagChallengeLevelInfoUpdateNotify : IMessage<FlagChallengeL
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlagChallengeLevelInfoFieldNumber = 13;
+	public const int FlagChallengeLevelInfoFieldNumber = 14;
 
-	private static readonly FieldCodec<FlagChallengeLevelInfo> _repeated_flagChallengeLevelInfo_codec = FieldCodec.ForMessage<FlagChallengeLevelInfo>(106u, Aki.Protocol.FlagChallengeLevelInfo.Parser);
+	private static readonly FieldCodec<FlagChallengeLevelInfo> _repeated_flagChallengeLevelInfo_codec = FieldCodec.ForMessage<FlagChallengeLevelInfo>(114u, Aki.Protocol.FlagChallengeLevelInfo.Parser);
 
 	private readonly RepeatedField<FlagChallengeLevelInfo> flagChallengeLevelInfo_ = new RepeatedField<FlagChallengeLevelInfo>();
 
@@ -160,7 +160,7 @@ public sealed class FlagChallengeLevelInfoUpdateNotify : IMessage<FlagChallengeL
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

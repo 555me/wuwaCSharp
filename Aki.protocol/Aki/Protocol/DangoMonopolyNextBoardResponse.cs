@@ -13,21 +13,21 @@ public sealed class DangoMonopolyNextBoardResponse : IMessage<DangoMonopolyNextB
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int BoardIdFieldNumber = 11;
+	public const int BoardIdFieldNumber = 9;
 
 	private int boardId_;
 
-	public const int PropertyIdsFieldNumber = 10;
+	public const int PropertyIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_propertyIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_propertyIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> propertyIds_ = new RepeatedField<int>();
 
-	public const int BoardUnlockTimeFieldNumber = 7;
+	public const int BoardUnlockTimeFieldNumber = 15;
 
 	private long boardUnlockTime_;
 
@@ -196,21 +196,21 @@ public sealed class DangoMonopolyNextBoardResponse : IMessage<DangoMonopolyNextB
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		propertyIds_.WriteTo(ref output, _repeated_propertyIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (BoardId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(BoardId);
 		}
 		if (BoardUnlockTime != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(BoardUnlockTime);
-		}
-		propertyIds_.WriteTo(ref output, _repeated_propertyIds_codec);
-		if (BoardId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(BoardId);
 		}
 		if (_unknownFields != null)
 		{
@@ -285,18 +285,18 @@ public sealed class DangoMonopolyNextBoardResponse : IMessage<DangoMonopolyNextB
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
 			case 56u:
-				BoardUnlockTime = input.ReadInt64();
-				break;
-			case 80u:
-			case 82u:
+			case 58u:
 				propertyIds_.AddEntriesFrom(ref input, _repeated_propertyIds_codec);
 				break;
-			case 88u:
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 72u:
 				BoardId = input.ReadInt32();
+				break;
+			case 120u:
+				BoardUnlockTime = input.ReadInt64();
 				break;
 			}
 		}

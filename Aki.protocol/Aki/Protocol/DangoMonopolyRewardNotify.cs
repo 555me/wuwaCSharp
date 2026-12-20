@@ -13,13 +13,13 @@ public sealed class DangoMonopolyRewardNotify : IMessage<DangoMonopolyRewardNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReasonFieldNumber = 1;
+	public const int ReasonFieldNumber = 11;
 
 	private int reason_;
 
-	public const int RewardDatasFieldNumber = 3;
+	public const int RewardDatasFieldNumber = 4;
 
-	private static readonly FieldCodec<DangoMonopolyRewardPb> _repeated_rewardDatas_codec = FieldCodec.ForMessage<DangoMonopolyRewardPb>(26u, DangoMonopolyRewardPb.Parser);
+	private static readonly FieldCodec<DangoMonopolyRewardPb> _repeated_rewardDatas_codec = FieldCodec.ForMessage<DangoMonopolyRewardPb>(34u, DangoMonopolyRewardPb.Parser);
 
 	private readonly RepeatedField<DangoMonopolyRewardPb> rewardDatas_ = new RepeatedField<DangoMonopolyRewardPb>();
 
@@ -142,12 +142,12 @@ public sealed class DangoMonopolyRewardNotify : IMessage<DangoMonopolyRewardNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		rewardDatas_.WriteTo(ref output, _repeated_rewardDatas_codec);
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(Reason);
 		}
-		rewardDatas_.WriteTo(ref output, _repeated_rewardDatas_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class DangoMonopolyRewardNotify : IMessage<DangoMonopolyRewardNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Reason = input.ReadInt32();
-				break;
-			case 26u:
+			case 34u:
 				rewardDatas_.AddEntriesFrom(ref input, _repeated_rewardDatas_codec);
+				break;
+			case 88u:
+				Reason = input.ReadInt32();
 				break;
 			}
 		}

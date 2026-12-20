@@ -15,7 +15,7 @@ public sealed class GetDetectionTargetRequest : IMessage<GetDetectionTargetReque
 
 	private int detectionId_;
 
-	public const int TypeFieldNumber = 10;
+	public const int TypeFieldNumber = 8;
 
 	private DetectionType type_;
 
@@ -158,7 +158,7 @@ public sealed class GetDetectionTargetRequest : IMessage<GetDetectionTargetReque
 		}
 		if (Type != DetectionType.NormalMonster)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)Type);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class GetDetectionTargetRequest : IMessage<GetDetectionTargetReque
 			case 48u:
 				DetectionId = input.ReadInt32();
 				break;
-			case 80u:
+			case 64u:
 				Type = (DetectionType)input.ReadEnum();
 				break;
 			}

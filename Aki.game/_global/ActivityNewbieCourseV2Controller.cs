@@ -26,12 +26,12 @@ public class ActivityNewbieCourseV2Controller : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28195, (Action<IMessage, CallbackStatus>)OnRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)25811, (Action<IMessage, CallbackStatus>)OnRewardNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28195);
+		Net.Instance.UnRegister((ENotifyMessageId)25811);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)
@@ -78,7 +78,7 @@ public class ActivityNewbieCourseV2Controller : ActivityControllerBase
 		{
 			val.Level.Add(targetLevel);
 		}
-		Net.Instance.Call((ERequestMessageId)27099, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21379, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -94,7 +94,7 @@ public class ActivityNewbieCourseV2Controller : ActivityControllerBase
 				ErrorCode errorCode = val2.ErrorCode;
 				if ((int)errorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(errorCode, 16170);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(errorCode, 21220);
 				}
 				else if (ActivityModel.Instance.GetActivityById(dataId) is ActivityNewbieCourseV2Data activityNewbieCourseV2Data && (int)activityNewbieCourseV2Data.Type == 110)
 				{

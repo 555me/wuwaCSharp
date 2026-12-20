@@ -17,9 +17,9 @@ public sealed class LevelPlayStateResponse : IMessage<LevelPlayStateResponse>, I
 
 	private ErrorCode errorCode_;
 
-	public const int LevelPlayStateDictFieldNumber = 5;
+	public const int LevelPlayStateDictFieldNumber = 9;
 
-	private static readonly Codec<int, LevelPlayStateMsg> _map_levelPlayStateDict_codec = new Codec<int, LevelPlayStateMsg>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<LevelPlayStateMsg>(18u, LevelPlayStateMsg.Parser), 42u);
+	private static readonly Codec<int, LevelPlayStateMsg> _map_levelPlayStateDict_codec = new Codec<int, LevelPlayStateMsg>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<LevelPlayStateMsg>(18u, LevelPlayStateMsg.Parser), 74u);
 
 	private readonly MapField<int, LevelPlayStateMsg> levelPlayStateDict_ = new MapField<int, LevelPlayStateMsg>();
 
@@ -205,7 +205,7 @@ public sealed class LevelPlayStateResponse : IMessage<LevelPlayStateResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 74u:
 				levelPlayStateDict_.AddEntriesFrom(ref input, _map_levelPlayStateDict_codec);
 				break;
 			case 88u:

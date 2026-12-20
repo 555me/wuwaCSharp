@@ -34,11 +34,6 @@ public struct IPrefabConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPrefabConfig GetRootAsIPrefabConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIPrefabConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IPrefabConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPrefabConfig> CreateIPrefabConfig(FlatBufferBuilder builder, ECreatePrefabType Type = ECreatePrefabType.PrefabId, int PrefabId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPrefabId(builder, PrefabId);
-		AddType(builder, Type);
-		return EndIPrefabConfig(builder);
-	}
-
-	public static void StartIPrefabConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECreatePrefabType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPrefabId(FlatBufferBuilder builder, int prefabId)
-	{
-		builder.AddInt(1, prefabId, 0);
-	}
-
-	public static Offset<IPrefabConfig> EndIPrefabConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPrefabConfig>(builder.EndTable());
-	}
-
-	public IPrefabConfigT UnPack()
-	{
-		IPrefabConfigT prefabConfigT = new IPrefabConfigT();
-		UnPackTo(prefabConfigT);
-		return prefabConfigT;
-	}
-
-	public void UnPackTo(IPrefabConfigT _o)
-	{
-		_o.Type = Type;
-		_o.PrefabId = PrefabId;
-	}
-
-	public static Offset<IPrefabConfig> Pack(FlatBufferBuilder builder, IPrefabConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPrefabConfig(builder, _o.Type, _o.PrefabId);
 	}
 }

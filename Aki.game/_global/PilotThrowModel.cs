@@ -44,7 +44,7 @@ public class PilotThrowModel : ModelBase
 		{
 			if (SettingDataAsset == null)
 			{
-				Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowModel] SettingDataAsset is undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowModel] SettingDataAsset is undefined", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			return SettingDataAsset;
@@ -112,7 +112,7 @@ public class PilotThrowModel : ModelBase
 			{
 				if (result == null)
 				{
-					Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowModel] Load DA_PilotThrowSetting Failed", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/PilotThrow/DA_PilotThrowSetting.DA_PilotThrowSetting")));
+					Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowModel] Load DA_PilotThrowSetting Failed", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/PilotThrow/DA_PilotThrowSetting.DA_PilotThrowSetting")));
 				}
 				else
 				{

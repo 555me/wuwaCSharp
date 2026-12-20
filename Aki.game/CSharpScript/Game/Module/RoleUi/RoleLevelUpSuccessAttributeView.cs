@@ -170,7 +170,7 @@ public class RoleLevelUpSuccessAttributeView : UiViewBase
 	{
 		if (OpenParam == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)38, "RoleLevelUpSuccessAttributeView 打开失败,未传入界面数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)38, "RoleLevelUpSuccessAttributeView 打开失败,未传入界面数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Data = (ILevelUpSuccessAttributeData)OpenParam;

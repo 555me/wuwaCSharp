@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Aki.Config;
 using CSharpScript.Game.Module.Activity.ActivityContent.Roverlike;
 using CSharpScript.Game.Module.RoleUi;
+using CSharpScript.Game.Module.SkipInterface;
 using Google.FlatBuffers;
 
 namespace CSharpScript.Game.Module.Inventory;
@@ -58,7 +59,7 @@ public class InventoryConfig : ConfigBase
 
 	public Nullable GetAccessPathConfig(int accessPathId)
 	{
-		return ConfigAccessPathById.GetConfig(accessPathId, true);
+		return SkipInterfaceConfig.Instance.GetAccessPathConfig(accessPathId);
 	}
 
 	public Nullable GetItemQualityConfig(int qualityId)
@@ -101,19 +102,19 @@ public class InventoryConfig : ConfigBase
 		case "IconBig":
 			return itemConfigDataRef.IconBig;
 		default:
-			Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
+			Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
 			return null;
 		}
 	}
 
 	private ItemConfig? GetItemConfigDataRef(int configId)
 	{
-		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
 		IFlatbufferObject val = null;
 		InventoryDefine.EItemDataType itemDataTypeByConfigId = GetItemDataTypeByConfigId(configId);
 		switch (itemDataTypeByConfigId)
@@ -238,6 +239,27 @@ public class InventoryConfig : ConfigBase
 			break;
 		case InventoryDefine.EItemDataType.DangoBrawlRoleItem:
 			val = (IFlatbufferObject)(object)ConfigDangoBrawlRoleById.GetConfig(configId, true);
+			break;
+		case InventoryDefine.EItemDataType.MechaModelItem:
+			val = (IFlatbufferObject)(object)ConfigMechaModelById.GetConfig(configId, true);
+			break;
+		case InventoryDefine.EItemDataType.MechaPartItem:
+			val = (IFlatbufferObject)(object)ConfigMechaPartById.GetConfig(configId, true);
+			break;
+		case InventoryDefine.EItemDataType.MechaDyeColorItem:
+			val = (IFlatbufferObject)(object)ConfigMechaDyeColorById.GetConfig(configId, true);
+			break;
+		case InventoryDefine.EItemDataType.MechaChromaItem:
+			val = (IFlatbufferObject)(object)ConfigMechaChromaById.GetConfig(configId, true);
+			break;
+		case InventoryDefine.EItemDataType.DiceGameDiceItem:
+			val = (IFlatbufferObject)(object)DiceGameConfig.Instance.GetDice(configId);
+			break;
+		case InventoryDefine.EItemDataType.DiceGameBadgeItem:
+			val = (IFlatbufferObject)(object)DiceGameConfig.Instance.GetBadge(configId);
+			break;
+		case InventoryDefine.EItemDataType.DiceGameCoreBadgeItem:
+			val = (IFlatbufferObject)(object)DiceGameConfig.Instance.GetCoreBadge(configId);
 			break;
 		}
 		if (val == null)
@@ -410,6 +432,34 @@ public class InventoryConfig : ConfigBase
 		if (configId >= InventoryDefine.PinballWeaponItemRange[0] && configId < InventoryDefine.PinballWeaponItemRange[1])
 		{
 			return InventoryDefine.EItemDataType.PinballWeaponItem;
+		}
+		if (configId >= InventoryDefine.MechaModelItemRange[0] && configId <= InventoryDefine.MechaModelItemRange[1])
+		{
+			return InventoryDefine.EItemDataType.MechaModelItem;
+		}
+		if (configId >= InventoryDefine.MechaPartItemRange[0] && configId <= InventoryDefine.MechaPartItemRange[1])
+		{
+			return InventoryDefine.EItemDataType.MechaPartItem;
+		}
+		if (configId >= InventoryDefine.MechaDyeColorItemRange[0] && configId <= InventoryDefine.MechaDyeColorItemRange[1])
+		{
+			return InventoryDefine.EItemDataType.MechaDyeColorItem;
+		}
+		if (configId >= InventoryDefine.MechaChromaItemRange[0] && configId <= InventoryDefine.MechaChromaItemRange[1])
+		{
+			return InventoryDefine.EItemDataType.MechaChromaItem;
+		}
+		if (configId >= InventoryDefine.DiceGameDiceItemRange[0] && configId <= InventoryDefine.DiceGameDiceItemRange[1])
+		{
+			return InventoryDefine.EItemDataType.DiceGameDiceItem;
+		}
+		if (configId >= InventoryDefine.DiceGameCoreBadgeItemRange[0] && configId <= InventoryDefine.DiceGameCoreBadgeItemRange[1])
+		{
+			return InventoryDefine.EItemDataType.DiceGameCoreBadgeItem;
+		}
+		if (configId >= InventoryDefine.DiceGameBadgeItemRange[0] && configId <= InventoryDefine.DiceGameBadgeItemRange[1])
+		{
+			return InventoryDefine.EItemDataType.DiceGameBadgeItem;
 		}
 		return InventoryDefine.EItemDataType.CommonItem;
 	}

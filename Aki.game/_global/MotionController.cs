@@ -33,18 +33,18 @@ public class MotionController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29340, (Action<IMessage, CallbackStatus>)OnRoleMotionNewCanUnLockNotify);
-		Net.Instance.Register((ENotifyMessageId)23591, (Action<IMessage, CallbackStatus>)OnRoleMotionActiveNotify);
-		Net.Instance.Register((ENotifyMessageId)16046, (Action<IMessage, CallbackStatus>)OnRoleMotionListNotify);
-		Net.Instance.Register((ENotifyMessageId)25957, (Action<IMessage, CallbackStatus>)OnRoleMotionFinishConditionNotify);
+		Net.Instance.Register((ENotifyMessageId)17901, (Action<IMessage, CallbackStatus>)OnRoleMotionNewCanUnLockNotify);
+		Net.Instance.Register((ENotifyMessageId)19386, (Action<IMessage, CallbackStatus>)OnRoleMotionActiveNotify);
+		Net.Instance.Register((ENotifyMessageId)22629, (Action<IMessage, CallbackStatus>)OnRoleMotionListNotify);
+		Net.Instance.Register((ENotifyMessageId)29655, (Action<IMessage, CallbackStatus>)OnRoleMotionFinishConditionNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29340);
-		Net.Instance.UnRegister((ENotifyMessageId)23591);
-		Net.Instance.UnRegister((ENotifyMessageId)16046);
-		Net.Instance.UnRegister((ENotifyMessageId)25957);
+		Net.Instance.UnRegister((ENotifyMessageId)17901);
+		Net.Instance.UnRegister((ENotifyMessageId)19386);
+		Net.Instance.UnRegister((ENotifyMessageId)22629);
+		Net.Instance.UnRegister((ENotifyMessageId)29655);
 	}
 
 	public void RequestUnlockMotion(int roleId, int motionId)
@@ -52,7 +52,7 @@ public class MotionController : ControllerBase
 		RoleMotionUnLockRequest val = RoleMotionUnLockRequest.Create();
 		val.RoleId = roleId;
 		val.UnLockId = motionId;
-		Net.Instance.Call((ERequestMessageId)29130, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16440, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -63,7 +63,7 @@ public class MotionController : ControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 24424);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 17270);
 				}
 				else
 				{

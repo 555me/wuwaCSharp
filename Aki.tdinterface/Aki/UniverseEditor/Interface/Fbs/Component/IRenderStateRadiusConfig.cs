@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -35,9 +34,30 @@ public struct IRenderStateRadiusConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
+	public float TransitionDuration
 	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
+		get
+		{
+			int num = __p.__offset(8);
+			if (num == 0)
+			{
+				return 0f;
+			}
+			return __p.bb.GetFloat(num + __p.bb_pos);
+		}
+	}
+
+	public byte NullMask
+	{
+		get
+		{
+			int num = __p.__offset(10);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.Get(num + __p.bb_pos);
+		}
 	}
 
 	public static IRenderStateRadiusConfig GetRootAsIRenderStateRadiusConfig(ByteBuffer _bb)
@@ -61,78 +81,5 @@ public struct IRenderStateRadiusConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetStateBytes()
-	{
-		return __p.__vector_as_span<byte>(4, 1);
-	}
-
-	public byte[] GetStateArray()
-	{
-		return __p.__vector_as_array<byte>(4);
-	}
-
-	public static Offset<IRenderStateRadiusConfig> CreateIRenderStateRadiusConfig(FlatBufferBuilder builder, StringOffset StateOffset = default(StringOffset), float Radius = 0f)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRadius(builder, Radius);
-		AddState(builder, StateOffset);
-		return EndIRenderStateRadiusConfig(builder);
-	}
-
-	public static void StartIRenderStateRadiusConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddState(FlatBufferBuilder builder, StringOffset stateOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, stateOffset.Value, 0);
-	}
-
-	public static void AddRadius(FlatBufferBuilder builder, float radius)
-	{
-		builder.AddFloat(1, radius, 0.0);
-	}
-
-	public static Offset<IRenderStateRadiusConfig> EndIRenderStateRadiusConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRenderStateRadiusConfig>(builder.EndTable());
-	}
-
-	public IRenderStateRadiusConfigT UnPack()
-	{
-		IRenderStateRadiusConfigT renderStateRadiusConfigT = new IRenderStateRadiusConfigT();
-		UnPackTo(renderStateRadiusConfigT);
-		return renderStateRadiusConfigT;
-	}
-
-	public void UnPackTo(IRenderStateRadiusConfigT _o)
-	{
-		_o.State = State;
-		_o.Radius = Radius;
-	}
-
-	public static Offset<IRenderStateRadiusConfig> Pack(FlatBufferBuilder builder, IRenderStateRadiusConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset stateOffset = ((_o.State == null) ? default(StringOffset) : builder.CreateString(_o.State));
-		return CreateIRenderStateRadiusConfig(builder, stateOffset, _o.Radius);
 	}
 }

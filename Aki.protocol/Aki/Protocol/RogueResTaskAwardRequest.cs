@@ -11,7 +11,7 @@ public sealed class RogueResTaskAwardRequest : IMessage<RogueResTaskAwardRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigIdFieldNumber = 10;
+	public const int ConfigIdFieldNumber = 1;
 
 	private int configId_;
 
@@ -126,7 +126,7 @@ public sealed class RogueResTaskAwardRequest : IMessage<RogueResTaskAwardRequest
 	{
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ConfigId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueResTaskAwardRequest : IMessage<RogueResTaskAwardRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

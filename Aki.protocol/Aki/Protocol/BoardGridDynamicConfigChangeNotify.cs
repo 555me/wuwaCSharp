@@ -13,13 +13,13 @@ public sealed class BoardGridDynamicConfigChangeNotify : IMessage<BoardGridDynam
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BoardEntityIdFieldNumber = 10;
+	public const int BoardEntityIdFieldNumber = 7;
 
 	private long boardEntityId_;
 
-	public const int ChangedConfigsFieldNumber = 6;
+	public const int ChangedConfigsFieldNumber = 13;
 
-	private static readonly FieldCodec<BoardGridDynamicConfig> _repeated_changedConfigs_codec = FieldCodec.ForMessage<BoardGridDynamicConfig>(50u, BoardGridDynamicConfig.Parser);
+	private static readonly FieldCodec<BoardGridDynamicConfig> _repeated_changedConfigs_codec = FieldCodec.ForMessage<BoardGridDynamicConfig>(106u, BoardGridDynamicConfig.Parser);
 
 	private readonly RepeatedField<BoardGridDynamicConfig> changedConfigs_ = new RepeatedField<BoardGridDynamicConfig>();
 
@@ -142,12 +142,12 @@ public sealed class BoardGridDynamicConfigChangeNotify : IMessage<BoardGridDynam
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		changedConfigs_.WriteTo(ref output, _repeated_changedConfigs_codec);
 		if (BoardEntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(BoardEntityId);
 		}
+		changedConfigs_.WriteTo(ref output, _repeated_changedConfigs_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class BoardGridDynamicConfigChangeNotify : IMessage<BoardGridDynam
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				changedConfigs_.AddEntriesFrom(ref input, _repeated_changedConfigs_codec);
-				break;
-			case 80u:
+			case 56u:
 				BoardEntityId = input.ReadInt64();
+				break;
+			case 106u:
+				changedConfigs_.AddEntriesFrom(ref input, _repeated_changedConfigs_codec);
 				break;
 			}
 		}

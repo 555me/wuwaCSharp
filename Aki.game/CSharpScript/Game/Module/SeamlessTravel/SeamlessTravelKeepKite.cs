@@ -79,11 +79,11 @@ public class SeamlessTravelKeepKite
 
 	public void Init(SeamlessTravelContext context, Action<bool>? callback = null)
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepKite] 初始化KeepKite(开始)", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepKite] 初始化KeepKite(开始)", default(ReadOnlySpan<(string, object)>));
 		ActorComp = Global.BaseCharacter?.CharacterActorComponent;
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepKite] 初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepKite] 初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
 			callback?.Invoke(obj: false);
 			return;
 		}
@@ -285,7 +285,7 @@ public class SeamlessTravelKeepKite
 							BallActor.SetActorHiddenInGame(true);
 							UpdateKeepKite();
 							IsInitInternal = true;
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepKite] 初始化KeepKite(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepKite] 初始化KeepKite(完成)", default(ReadOnlySpan<(string, object)>));
 							SuccessInit();
 							return;
 						}
@@ -342,7 +342,7 @@ public class SeamlessTravelKeepKite
 
 	public void Destroy()
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepKite] 清理KeepKite", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepKite] 清理KeepKite", default(ReadOnlySpan<(string, object)>));
 		IsInitInternal = false;
 		BeamEffectAsset = null;
 		BeamEffectNiagaraComp = null;
@@ -381,7 +381,7 @@ public class SeamlessTravelKeepKite
 			CharacterActorComponent? actorComp = ActorComp;
 			if (actorComp != null && ((UnrealObject)actorComp.Actor).IsValid())
 			{
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepKite] 显示效果", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepKite] 显示效果", default(ReadOnlySpan<(string, object)>));
 				IsActiveInternal = true;
 				RoleSceneInteractComponent component = ((EntityComponent)ActorComp).Entity.GetComponent<RoleSceneInteractComponent>();
 				if (component != null && component.GetIsHooking())
@@ -455,7 +455,7 @@ public class SeamlessTravelKeepKite
 			callback?.Invoke(obj: true);
 			return;
 		}
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepKite] 隐藏效果", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepKite] 隐藏效果", default(ReadOnlySpan<(string, object)>));
 		IsActiveInternal = false;
 		ASkeletalMeshActor? kiteActor = KiteActor;
 		if (kiteActor != null)

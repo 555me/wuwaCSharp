@@ -13,7 +13,7 @@ public class QuestTreeNodeItemPool
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadItems_003Ed__14 : IAsyncStateMachine
+	private struct _003CLoadItems_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -67,7 +67,7 @@ public class QuestTreeNodeItemPool
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadItems_003Ed__14>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadItems_003Ed__15>(ref val2, ref this);
 						return;
 					}
 				}
@@ -110,7 +110,7 @@ public class QuestTreeNodeItemPool
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CProcessTask_003Ed__15 : IAsyncStateMachine
+	private struct _003CProcessTask_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -154,7 +154,7 @@ public class QuestTreeNodeItemPool
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CProcessTask_003Ed__15>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CProcessTask_003Ed__16>(ref val, ref this);
 						return;
 					}
 				}
@@ -591,33 +591,42 @@ public class QuestTreeNodeItemPool
 		return value;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadItems_003Ed__14))]
+	public bool AreNodesReady(List<QuestTreeNodeData> dataList)
+	{
+		if (!IsCleared)
+		{
+			return NoLinq.All<QuestTreeNodeData>((IEnumerable<QuestTreeNodeData>)dataList, (Func<QuestTreeNodeData, bool>)((QuestTreeNodeData data) => (!DataItemMap.TryGetValue(data, out IQuestTreeNodeItem value)) ? (data.State == EQuestTreeNodeState.None) : value.IsNodeTreeReady));
+		}
+		return false;
+	}
+
+	[AsyncStateMachine(typeof(_003CLoadItems_003Ed__15))]
 	private UniTask LoadItems(List<(QuestTreeNodeData, int)> loadTasks)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadItems_003Ed__14 obj = default;
+		_003CLoadItems_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.loadTasks = loadTasks;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadItems_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadItems_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CProcessTask_003Ed__15))]
+	[AsyncStateMachine(typeof(_003CProcessTask_003Ed__16))]
 	private UniTask ProcessTask((QuestTreeNodeData, int) task)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CProcessTask_003Ed__15 obj = default;
+		_003CProcessTask_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.task = task;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CProcessTask_003Ed__15>(ref obj);
+		obj._003C_003Et__builder.Start<_003CProcessTask_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

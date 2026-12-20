@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct PhantomQuality : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? IdentifyCostCache;
+	private Dictionary<int, int>? IdentifyCostCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -206,13 +205,7 @@ public struct PhantomQuality : IFlatbufferObject
 	{
 		if (IdentifyCostCache == null)
 		{
-			IdentifyCostCache = IdentifyCostIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			IdentifyCostCache = IdentifyCostIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetIdentifyCostFrozenDict()
-	{
-		EnsureIdentifyCostCacheIfNeeded();
-		return IdentifyCostCache;
 	}
 }

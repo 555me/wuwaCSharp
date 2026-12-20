@@ -11,7 +11,7 @@ public sealed class NewTowerCycleStartRequest : IMessage<NewTowerCycleStartReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ParamFieldNumber = 7;
+	public const int ParamFieldNumber = 13;
 
 	private NewTowerCycleStartParam param_;
 
@@ -126,7 +126,7 @@ public sealed class NewTowerCycleStartRequest : IMessage<NewTowerCycleStartReque
 	{
 		if (param_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)Param);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class NewTowerCycleStartRequest : IMessage<NewTowerCycleStartReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

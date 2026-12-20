@@ -11,19 +11,19 @@ public sealed class RacingBetLegMatchResultNotify : IMessage<RacingBetLegMatchRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityIdFieldNumber = 4;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 14;
+	public const int LegMatchIdFieldNumber = 15;
 
 	private int legMatchId_;
 
-	public const int BetDangoIdFieldNumber = 15;
+	public const int BetDangoIdFieldNumber = 14;
 
 	private int betDangoId_;
 
@@ -31,15 +31,15 @@ public sealed class RacingBetLegMatchResultNotify : IMessage<RacingBetLegMatchRe
 
 	private int betCount_;
 
-	public const int OddsFieldNumber = 11;
+	public const int OddsFieldNumber = 10;
 
 	private int odds_;
 
-	public const int RewardFieldNumber = 9;
+	public const int RewardFieldNumber = 1;
 
 	private int reward_;
 
-	public const int WinnerDangoIdFieldNumber = 12;
+	public const int WinnerDangoIdFieldNumber = 4;
 
 	private int winnerDangoId_;
 
@@ -47,7 +47,7 @@ public sealed class RacingBetLegMatchResultNotify : IMessage<RacingBetLegMatchRe
 
 	private int betDangoRank_;
 
-	public const int PromoteInfoFieldNumber = 5;
+	public const int PromoteInfoFieldNumber = 11;
 
 	private RacingBetsPromoteInfo promoteInfo_;
 
@@ -367,55 +367,55 @@ public sealed class RacingBetLegMatchResultNotify : IMessage<RacingBetLegMatchRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
+		if (Reward != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(Reward);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActivityId);
 		}
-		if (promoteInfo_ != null)
+		if (WinnerDangoId != 0)
 		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)PromoteInfo);
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(WinnerDangoId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (BetDangoRank != 0)
 		{
 			output.WriteRawTag((byte)56);
 			output.WriteInt32(BetDangoRank);
 		}
-		if (Reward != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(Reward);
-		}
 		if (Odds != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(Odds);
 		}
-		if (WinnerDangoId != 0)
+		if (promoteInfo_ != null)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(WinnerDangoId);
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)PromoteInfo);
 		}
 		if (BetCount != 0)
 		{
 			output.WriteRawTag((byte)104);
 			output.WriteInt32(BetCount);
 		}
-		if (LegMatchId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(LegMatchId);
-		}
 		if (BetDangoId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(BetDangoId);
+		}
+		if (LegMatchId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(LegMatchId);
 		}
 		if (_unknownFields != null)
 		{
@@ -549,39 +549,39 @@ public sealed class RacingBetLegMatchResultNotify : IMessage<RacingBetLegMatchRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 8u:
+				Reward = input.ReadInt32();
 				break;
-			case 32u:
+			case 16u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 42u:
+			case 32u:
+				WinnerDangoId = input.ReadInt32();
+				break;
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 56u:
+				BetDangoRank = input.ReadInt32();
+				break;
+			case 80u:
+				Odds = input.ReadInt32();
+				break;
+			case 90u:
 				if (promoteInfo_ == null)
 				{
 					PromoteInfo = new RacingBetsPromoteInfo();
 				}
 				input.ReadMessage((IMessage)(object)PromoteInfo);
 				break;
-			case 56u:
-				BetDangoRank = input.ReadInt32();
-				break;
-			case 72u:
-				Reward = input.ReadInt32();
-				break;
-			case 88u:
-				Odds = input.ReadInt32();
-				break;
-			case 96u:
-				WinnerDangoId = input.ReadInt32();
-				break;
 			case 104u:
 				BetCount = input.ReadInt32();
 				break;
 			case 112u:
-				LegMatchId = input.ReadInt32();
+				BetDangoId = input.ReadInt32();
 				break;
 			case 120u:
-				BetDangoId = input.ReadInt32();
+				LegMatchId = input.ReadInt32();
 				break;
 			}
 		}

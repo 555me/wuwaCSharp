@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIGridLayout")]
-[UnrealStructLayout(480, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 480)]
+[UnrealStructLayout(488, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 488)]
 public class UUIGridLayout : UUILayoutWithAnimation, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIGridLayout";
@@ -38,6 +38,8 @@ public class UUIGridLayout : UUILayoutWithAnimation, IUnrealUObject, IUnrealObje
 	internal static int __PropertyOffset_HeightFitToChildren;
 
 	internal static int __PropertyOffset_CellScale;
+
+	internal static int __PropertyOffset_bForceSyncChildScale;
 
 	public unsafe FMargin Padding
 	{
@@ -180,6 +182,18 @@ public class UUIGridLayout : UUILayoutWithAnimation, IUnrealUObject, IUnrealObje
 		set
 		{
 			*(FVector2D*)(NativePtr + __PropertyOffset_CellScale) = value;
+		}
+	}
+
+	public unsafe bool bForceSyncChildScale
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bForceSyncChildScale);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bForceSyncChildScale) = value;
 		}
 	}
 

@@ -41,7 +41,7 @@ public class RhythmGameRoleInfoPanel : UiPanelBase
 		int? num = OpenParam as int?;
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)59, "RhythmGameRoleInfoPanel OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)59, "RhythmGameRoleInfoPanel OpenParam is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		roleId = num.Value;

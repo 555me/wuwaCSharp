@@ -11,19 +11,19 @@ public sealed class FloroRanchPlayGachaRefreshResponse : IMessage<FloroRanchPlay
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int TaskFieldNumber = 15;
+	public const int TaskFieldNumber = 8;
 
 	private FloroRanchGacha task_;
 
-	public const int CurCoinFieldNumber = 9;
+	public const int CurCoinFieldNumber = 1;
 
 	private long curCoin_;
 
-	public const int CurDiamondFieldNumber = 6;
+	public const int CurDiamondFieldNumber = 5;
 
 	private long curDiamond_;
 
@@ -205,25 +205,25 @@ public sealed class FloroRanchPlayGachaRefreshResponse : IMessage<FloroRanchPlay
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CurDiamond != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(CurDiamond);
-		}
 		if (CurCoin != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(CurCoin);
 		}
-		if (ErrorCode != ErrorCode.Success)
+		if (CurDiamond != 0L)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(CurDiamond);
 		}
 		if (task_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)Task);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class FloroRanchPlayGachaRefreshResponse : IMessage<FloroRanchPlay
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				CurDiamond = input.ReadInt64();
-				break;
-			case 72u:
+			case 8u:
 				CurCoin = input.ReadInt64();
 				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 40u:
+				CurDiamond = input.ReadInt64();
 				break;
-			case 122u:
+			case 66u:
 				if (task_ == null)
 				{
 					Task = new FloroRanchGacha();
 				}
 				input.ReadMessage((IMessage)(object)Task);
+				break;
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

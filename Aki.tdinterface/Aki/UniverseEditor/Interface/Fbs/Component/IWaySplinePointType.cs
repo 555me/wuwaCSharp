@@ -21,11 +21,6 @@ public struct IWaySplinePointType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWaySplinePointType GetRootAsIWaySplinePointType(ByteBuffer _bb)
 	{
 		return GetRootAsIWaySplinePointType(_bb, default);
@@ -47,53 +42,5 @@ public struct IWaySplinePointType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWaySplinePointType> CreateIWaySplinePointType(FlatBufferBuilder builder, EWaySplinePointType Type = EWaySplinePointType.Common)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIWaySplinePointType(builder);
-	}
-
-	public static void StartIWaySplinePointType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EWaySplinePointType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IWaySplinePointType> EndIWaySplinePointType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWaySplinePointType>(builder.EndTable());
-	}
-
-	public IWaySplinePointTypeT UnPack()
-	{
-		IWaySplinePointTypeT waySplinePointTypeT = new IWaySplinePointTypeT();
-		UnPackTo(waySplinePointTypeT);
-		return waySplinePointTypeT;
-	}
-
-	public void UnPackTo(IWaySplinePointTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IWaySplinePointType> Pack(FlatBufferBuilder builder, IWaySplinePointTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWaySplinePointType(builder, _o.Type);
 	}
 }

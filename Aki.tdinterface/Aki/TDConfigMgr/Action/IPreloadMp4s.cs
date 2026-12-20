@@ -50,7 +50,7 @@ public class IPreloadMp4s : IPreloadCharacterType
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IPreloadMp4s 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IPreloadMp4s_SetValue());
 	}

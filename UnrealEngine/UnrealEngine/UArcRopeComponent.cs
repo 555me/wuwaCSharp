@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRopeEffect.ArcRopeComponent")]
-[UnrealStructLayout(2160, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2160)]
+[UnrealStructLayout(2240, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2240)]
 public class UArcRopeComponent : USplineComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRopeEffect.ArcRopeComponent";

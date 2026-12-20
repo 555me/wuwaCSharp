@@ -21,11 +21,6 @@ public struct IInputDrivenMoveDriveMode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInputDrivenMoveDriveMode GetRootAsIInputDrivenMoveDriveMode(ByteBuffer _bb)
 	{
 		return GetRootAsIInputDrivenMoveDriveMode(_bb, default);
@@ -47,53 +42,5 @@ public struct IInputDrivenMoveDriveMode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInputDrivenMoveDriveMode> CreateIInputDrivenMoveDriveMode(FlatBufferBuilder builder, ESplineMoveDriveMode Type = ESplineMoveDriveMode.InputDriven)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIInputDrivenMoveDriveMode(builder);
-	}
-
-	public static void StartIInputDrivenMoveDriveMode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESplineMoveDriveMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IInputDrivenMoveDriveMode> EndIInputDrivenMoveDriveMode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInputDrivenMoveDriveMode>(builder.EndTable());
-	}
-
-	public IInputDrivenMoveDriveModeT UnPack()
-	{
-		IInputDrivenMoveDriveModeT inputDrivenMoveDriveModeT = new IInputDrivenMoveDriveModeT();
-		UnPackTo(inputDrivenMoveDriveModeT);
-		return inputDrivenMoveDriveModeT;
-	}
-
-	public void UnPackTo(IInputDrivenMoveDriveModeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IInputDrivenMoveDriveMode> Pack(FlatBufferBuilder builder, IInputDrivenMoveDriveModeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInputDrivenMoveDriveMode(builder, _o.Type);
 	}
 }

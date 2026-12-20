@@ -12,21 +12,25 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuffIdFieldNumber = 1;
+	public const int BuffIdFieldNumber = 13;
 
 	private long buffId_;
 
-	public const int StackCountFieldNumber = 14;
+	public const int StackCountFieldNumber = 7;
 
 	private int stackCount_;
 
-	public const int InstigatorIdFieldNumber = 3;
+	public const int InstigatorIdFieldNumber = 10;
 
 	private long instigatorId_;
 
-	public const int TransferContextIdFieldNumber = 5;
+	public const int TransferContextIdFieldNumber = 2;
 
 	private TransferContextId transferContextId_;
+
+	public const int SourceStackKeyFieldNumber = 4;
+
+	private long sourceStackKey_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -92,6 +96,20 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public long SourceStackKey
+	{
+		get
+		{
+			return sourceStackKey_;
+		}
+		set
+		{
+			sourceStackKey_ = value;
+		}
+	}
+
 	public static ApplyBuffFailedNotify Create()
 	{
 		return new ApplyBuffFailedNotify();
@@ -112,6 +130,7 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 		stackCount_ = other.stackCount_;
 		instigatorId_ = other.instigatorId_;
 		transferContextId_ = ((other.transferContextId_ != null) ? other.transferContextId_.Clone() : null);
+		sourceStackKey_ = other.sourceStackKey_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -157,6 +176,10 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 		{
 			return false;
 		}
+		if (SourceStackKey != other.SourceStackKey)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -180,6 +203,10 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 		if (transferContextId_ != null)
 		{
 			num ^= TransferContextId.GetHashCode();
+		}
+		if (SourceStackKey != 0L)
+		{
+			num ^= SourceStackKey.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -206,25 +233,30 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BuffId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(BuffId);
-		}
-		if (InstigatorId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(InstigatorId);
-		}
 		if (transferContextId_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)TransferContextId);
+		}
+		if (SourceStackKey != 0L)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(SourceStackKey);
 		}
 		if (StackCount != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(StackCount);
+		}
+		if (InstigatorId != 0L)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(InstigatorId);
+		}
+		if (BuffId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(BuffId);
 		}
 		if (_unknownFields != null)
 		{
@@ -252,6 +284,10 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 		if (transferContextId_ != null)
 		{
 			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)TransferContextId);
+		}
+		if (SourceStackKey != 0L)
+		{
+			num += 1 + CodedOutputStream.ComputeInt64Size(SourceStackKey);
 		}
 		if (_unknownFields != null)
 		{
@@ -288,6 +324,10 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 			}
 			TransferContextId.MergeFrom(other.TransferContextId);
 		}
+		if (other.SourceStackKey != 0L)
+		{
+			SourceStackKey = other.SourceStackKey;
+		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
@@ -310,21 +350,24 @@ public sealed class ApplyBuffFailedNotify : IMessage<ApplyBuffFailedNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				BuffId = input.ReadInt64();
-				break;
-			case 24u:
-				InstigatorId = input.ReadInt64();
-				break;
-			case 42u:
+			case 18u:
 				if (transferContextId_ == null)
 				{
 					TransferContextId = new TransferContextId();
 				}
 				input.ReadMessage((IMessage)(object)TransferContextId);
 				break;
-			case 112u:
+			case 32u:
+				SourceStackKey = input.ReadInt64();
+				break;
+			case 56u:
 				StackCount = input.ReadInt32();
+				break;
+			case 80u:
+				InstigatorId = input.ReadInt64();
+				break;
+			case 104u:
+				BuffId = input.ReadInt64();
 				break;
 			}
 		}

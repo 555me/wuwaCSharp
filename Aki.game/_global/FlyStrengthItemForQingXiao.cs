@@ -76,7 +76,7 @@ public class FlyStrengthItemForQingXiao : StrengthItemBase
 					}
 					goto IL_00e6;
 				}
-				Log.Instance.Warn((ELogModule)170, (ELogAuthor)17, "重复隐藏清宵翱翔体力条", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)173, (ELogAuthor)17, "重复隐藏清宵翱翔体力条", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00e6:
 				val.GetResult();

@@ -11,7 +11,7 @@ public sealed class InstEntranceDetailRequest : IMessage<InstEntranceDetailReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntranceIdFieldNumber = 11;
+	public const int EntranceIdFieldNumber = 13;
 
 	private int entranceId_;
 
@@ -126,7 +126,7 @@ public sealed class InstEntranceDetailRequest : IMessage<InstEntranceDetailReque
 	{
 		if (EntranceId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(EntranceId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class InstEntranceDetailRequest : IMessage<InstEntranceDetailReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

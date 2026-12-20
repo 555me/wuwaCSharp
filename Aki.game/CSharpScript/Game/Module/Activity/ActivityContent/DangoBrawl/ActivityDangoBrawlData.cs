@@ -603,7 +603,7 @@ public class ActivityDangoBrawlData : ActivityBaseData
 		battleManager.CacheRoundSwitch(resp);
 		if (battleManager.GetBattleFsm()?.GetCurrentStateType() == EDangoBrawlFsmState.ShopState)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[ProtoRoundSwitchNotify] Shipping 包出现 ShopState→ShopState 非法流程", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[ProtoRoundSwitchNotify] Shipping 包出现 ShopState→ShopState 非法流程", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (battleManager.IsForceEnterFinalState)
 		{

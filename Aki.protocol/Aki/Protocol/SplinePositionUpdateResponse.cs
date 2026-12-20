@@ -11,7 +11,7 @@ public sealed class SplinePositionUpdateResponse : IMessage<SplinePositionUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 9;
+	public const int ErrCodeFieldNumber = 2;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class SplinePositionUpdateResponse : IMessage<SplinePositionUpdate
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SplinePositionUpdateResponse : IMessage<SplinePositionUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

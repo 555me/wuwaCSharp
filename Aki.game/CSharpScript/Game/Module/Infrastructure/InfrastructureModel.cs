@@ -443,7 +443,7 @@ public class InfrastructureModel : ModelBase
 	{
 		if (ActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)302, (ELogAuthor)87, "InfrastructureActivityData is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)305, (ELogAuthor)87, "InfrastructureActivityData is undefined", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return ActivityData;
@@ -642,7 +642,7 @@ public class InfrastructureModel : ModelBase
 		if (LoadingPanel != null)
 		{
 			DestroyLoadingPanel();
-			Log.Instance.Error((ELogModule)302, (ELogAuthor)87, "LoadingPanel is not undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)305, (ELogAuthor)87, "LoadingPanel is not undefined", default(ReadOnlySpan<(string, object)>));
 		}
 		LoadingPanel = new InfrastructureLoadingPanel();
 		return LoadingPanel;

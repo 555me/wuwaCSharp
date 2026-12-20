@@ -11,11 +11,11 @@ public sealed class EntranceStateNotify : IMessage<EntranceStateNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 15;
+	public const int IdFieldNumber = 13;
 
 	private long id_;
 
-	public const int StateFieldNumber = 12;
+	public const int StateFieldNumber = 4;
 
 	private EntranceState state_;
 
@@ -153,12 +153,12 @@ public sealed class EntranceStateNotify : IMessage<EntranceStateNotify>, IMessag
 	{
 		if (State != EntranceState.NotUnlock)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)State);
 		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EntranceStateNotify : IMessage<EntranceStateNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 32u:
 				State = (EntranceState)input.ReadEnum();
 				break;
-			case 120u:
+			case 104u:
 				Id = input.ReadInt64();
 				break;
 			}

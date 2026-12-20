@@ -13,7 +13,7 @@ public sealed class PhantomBattleDebugInfoResponse : IMessage<PhantomBattleDebug
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
@@ -142,12 +142,12 @@ public sealed class PhantomBattleDebugInfoResponse : IMessage<PhantomBattleDebug
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		phantomBattleDebugGamerInfos_.WriteTo(ref output, _repeated_phantomBattleDebugGamerInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
-		phantomBattleDebugGamerInfos_.WriteTo(ref output, _repeated_phantomBattleDebugGamerInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PhantomBattleDebugInfoResponse : IMessage<PhantomBattleDebug
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
 			case 90u:
 				phantomBattleDebugGamerInfos_.AddEntriesFrom(ref input, _repeated_phantomBattleDebugGamerInfos_codec);
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

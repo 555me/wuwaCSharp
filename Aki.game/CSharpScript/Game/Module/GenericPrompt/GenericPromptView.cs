@@ -218,7 +218,7 @@ public class GenericPromptView : UiTickViewBase
 	{
 		if (!WaitingTipsList.Empty)
 		{
-			Log.Instance.Info((ELogModule)100, (ELogAuthor)10, "获取下一个显示数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)102, (ELogAuthor)10, "获取下一个显示数据", default(ReadOnlySpan<(string, object)>));
 			InvokeShow();
 		}
 	}

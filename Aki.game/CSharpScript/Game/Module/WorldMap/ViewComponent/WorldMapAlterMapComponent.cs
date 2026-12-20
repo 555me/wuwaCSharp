@@ -24,53 +24,78 @@ public class WorldMapAlterMapComponent : MapComponent
 
 		public WorldMapAlterMapComponent _003C_003E4__this;
 
-		public EMapGravityDirection? gravity;
-
 		public int mapId;
 
+		public EMapGravityDirection? gravity;
+
 		public int navigateAreaId;
+
+		private EWorldMapScaleTier? _003CtargetTier_003E5__2;
+
+		private bool _003CneedAreaRebuild_003E5__3;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0262: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0277: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			WorldMapAlterMapComponent CS_0024_003C_003E8__locals10 = _003C_003E4__this;
+			WorldMapAlterMapComponent CS_0024_003C_003E8__locals11 = _003C_003E4__this;
 			try
 			{
-				Awaiter val2;
+				Awaiter val;
+				UniTask val2;
 				if (num != 0)
 				{
-					BaseMap map = CS_0024_003C_003E8__locals10.WorldMapUiComponent.Map;
+					if (num == 1)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_02ab;
+					}
+					BaseMap map = CS_0024_003C_003E8__locals11.WorldMapUiComponent.Map;
+					WorldMapModel instance = WorldMapModel.Instance;
+					bool flag = mapId != map.MapId || (gravity.HasValue && gravity != map.MapGravity);
+					_003CtargetTier_003E5__2 = WorldMapModel.GetAreaScaleTier(navigateAreaId);
+					_003CneedAreaRebuild_003E5__3 = !flag && navigateAreaId != 0 && _003CtargetTier_003E5__2.HasValue && (_003CtargetTier_003E5__2 != instance.ScaleTier || (WorldMapModel.IsBoxMapId(mapId) && _003CtargetTier_003E5__2 == EWorldMapScaleTier.Other && !instance.IsAreaInDisplay(mapId, navigateAreaId)));
 					map.UnBindMapTileDelegate();
 					WorldMapController.Instance.ClearFocalMarkItem();
-					CS_0024_003C_003E8__locals10.WorldMapUiComponent.CancelAllTasks();
-					CS_0024_003C_003E8__locals10.WorldMapUiComponent.ReloadComponent<WorldMapStreamingComponent>(EMapComponent.WorldMapStreaming);
+					CS_0024_003C_003E8__locals11.WorldMapUiComponent.CancelAllTasks();
+					CS_0024_003C_003E8__locals11.WorldMapUiComponent.ReloadComponent<WorldMapStreamingComponent>(EMapComponent.WorldMapStreaming);
 					if (gravity.HasValue && mapId == map.MapId && gravity != map.MapGravity)
 					{
-						UUIItem? inverseTowerCtrlRoot = CS_0024_003C_003E8__locals10.InverseTowerCtrlRoot;
+						UUIItem? inverseTowerCtrlRoot = CS_0024_003C_003E8__locals11.InverseTowerCtrlRoot;
 						if (inverseTowerCtrlRoot != null)
 						{
 							inverseTowerCtrlRoot.SetUIActive(true);
 						}
-						CS_0024_003C_003E8__locals10.CancelWaitSequence();
-						CS_0024_003C_003E8__locals10.WaitSequencePromise = new CustomPromise<bool>();
-						if (CS_0024_003C_003E8__locals10.WorldMapViewPlaySequenceFunction != null)
+						CS_0024_003C_003E8__locals11.CancelWaitSequence();
+						CS_0024_003C_003E8__locals11.WaitSequencePromise = new CustomPromise<bool>();
+						if (CS_0024_003C_003E8__locals11.WorldMapViewPlaySequenceFunction != null)
 						{
-							UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(CS_0024_003C_003E8__locals10.WorldMapViewPlaySequenceFunction("InverTower", blockClick: true), (Action)(() =>
+							UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(CS_0024_003C_003E8__locals11.WorldMapViewPlaySequenceFunction("InverTower", blockClick: true), (Action)(() =>
 							{
-								UUIItem? inverseTowerCtrlRoot2 = CS_0024_003C_003E8__locals10.InverseTowerCtrlRoot;
+								UUIItem? inverseTowerCtrlRoot2 = CS_0024_003C_003E8__locals11.InverseTowerCtrlRoot;
 								if (inverseTowerCtrlRoot2 != null)
 								{
 									inverseTowerCtrlRoot2.SetUIActive(false);
@@ -78,23 +103,40 @@ public class WorldMapAlterMapComponent : MapComponent
 							})));
 						}
 					}
-					UniTask val = CS_0024_003C_003E8__locals10.ResolveChangeMap(mapId, gravity, navigateAreaId);
-					val2 = val.GetAwaiter();
-					if (!val2.IsCompleted)
+					val2 = CS_0024_003C_003E8__locals11.ResolveChangeMap(mapId, gravity, navigateAreaId);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsync_003Ed__11>(ref val2, ref this);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsync_003Ed__11>(ref val, ref this);
 						return;
 					}
 				}
 				else
 				{
-					val2 = _003C_003Eu__1;
+					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val2.GetResult();
+				val.GetResult();
+				if (_003CneedAreaRebuild_003E5__3)
+				{
+					val2 = CS_0024_003C_003E8__locals11.WorldMapUiComponent.NavigateSwitchTierAsync(_003CtargetTier_003E5__2.Value, navigateAreaId, null);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsync_003Ed__11>(ref val, ref this);
+						return;
+					}
+					goto IL_02ab;
+				}
+				goto end_IL_000e;
+				IL_02ab:
+				val.GetResult();
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{

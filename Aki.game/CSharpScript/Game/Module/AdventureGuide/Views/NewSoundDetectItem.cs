@@ -28,7 +28,7 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__15 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -96,7 +96,7 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__15>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__16>(ref val, ref this);
 						return;
 					}
 				}
@@ -134,7 +134,7 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__15>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__16>(ref val, ref this);
 					return;
 				}
 				goto IL_0293;
@@ -173,6 +173,8 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 	private GenericScrollViewNew<NewSoundDetectRewardItem, INewSoundDetectRewardItemData>? RewardScroll;
 
 	private SoundAreaDetectionRecord? Data;
+
+	private bool IsRequestingLockConditions;
 
 	private ButtonItem? ConfirmButton;
 
@@ -254,17 +256,17 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__15))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__16))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__15 obj = default;
+		_003COnBeforeStartAsync_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__15>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -584,23 +586,26 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
 		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0301: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0306: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0329: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0236: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0335: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_035d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038e: Unknown result type (might be due to invalid IL or missing references)
 		if (GameModeController.Instance.IsInInstance())
 		{
 			GenericPromptController.Instance.ShowPromptByCode("DungeonDetection");
@@ -621,7 +626,7 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 				//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 				//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-				//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+				//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
 				InstanceDungeon value4 = InstanceDungeonConfig.Instance.GetConfig(dungeonId).Value;
 				int fightFormationId = value4.FightFormationId;
 				Nullable fightFormationConfig = FormationConfig.Instance.GetFightFormationConfig(fightFormationId);
@@ -659,7 +664,7 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)63, (ELogAuthor)5, "未配置出战人物", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)65, (ELogAuthor)5, "未配置出战人物", default(ReadOnlySpan<(string, object)>));
 				}
 			});
 			ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
@@ -670,7 +675,7 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 			WeeklyRogueData activityData = WeeklyRogueModel.Instance.ActivityData;
 			if (activityData == null)
 			{
-				Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "点击周常肉鸽追踪 活动数据为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "点击周常肉鸽追踪 活动数据为空", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			Nullable cycleConfig = activityData.GetCycleConfig();
@@ -693,6 +698,15 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 			{
 				ScrollingTipsController.Instance.ShowTipsByTextId("ErrorCode_200172_Text");
 				return;
+			}
+			if (GetJumpTye() == EDetectionJumpType.MarkThenEntrance)
+			{
+				int? markIdForJumpType = GetMarkIdForJumpType();
+				if (!markIdForJumpType.HasValue || !MapModel.Instance.MapMarkIsCanTeleport(markIdForJumpType.Value))
+				{
+					OpenMapForDetection();
+					return;
+				}
 			}
 			SilentAreaDetection val2 = (SilentAreaDetection)Data.Conf.Value;
 			int additionalId = val2.AdditionalId;
@@ -740,6 +754,13 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 			{
 				LordGymModel.Instance.SkipBossSelectInFlow = true;
 				InstanceDungeonEntranceController.Instance.EnterEntrance(3925);
+				return;
+			}
+			value3 = lordGymConfig.Value;
+			if (value3.Version == 5)
+			{
+				LordGymModel.Instance.SkipBossSelectInFlow = true;
+				InstanceDungeonEntranceController.Instance.EnterEntrance(4100);
 				return;
 			}
 		}
@@ -984,21 +1005,40 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 
 	private void OnClickLockBtn()
 	{
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		List<IActivityConditionData> list = new List<IActivityConditionData>();
-		int[] groupConditionIds = ConditionConfig.Instance.GetGroupConditionIds(Data.LockCon);
-		foreach (int conditionId in groupConditionIds)
+		if (Data == null || IsRequestingLockConditions)
 		{
-			Nullable conditionConfig = ConditionConfig.Instance.GetConditionConfig(conditionId);
+			return;
+		}
+		SoundAreaDetectionRecord detectionData = Data;
+		int conditionGroupId = detectionData.LockCon;
+		IsRequestingLockConditions = true;
+		AdventureGuideController.Instance.RequestDetectionConditionGroupState(conditionGroupId, (HashSet<int>? finishedConditionIds) =>
+		{
+			IsRequestingLockConditions = false;
+			if (finishedConditionIds != null && !IsDestroyOrDestroying && IsUiActiveInHierarchy() && Data == detectionData && detectionData.LockCon == conditionGroupId)
+			{
+				OpenLockConditionView(conditionGroupId, finishedConditionIds);
+			}
+		});
+	}
+
+	private void OpenLockConditionView(int conditionGroupId, HashSet<int> finishedConditionIds)
+	{
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		List<IActivityConditionData> list = new List<IActivityConditionData>();
+		int[] groupConditionIds = ConditionConfig.Instance.GetGroupConditionIds(conditionGroupId);
+		foreach (int num in groupConditionIds)
+		{
+			Nullable conditionConfig = ConditionConfig.Instance.GetConditionConfig(num);
 			int accessType = -1;
 			Condition value = conditionConfig.Value;
 			if (value.AccessId != 0)
@@ -1010,18 +1050,18 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 			}
 			ActivityConditionData activityConditionData = new ActivityConditionData
 			{
-				ConditionId = conditionId
+				ConditionId = num
 			};
 			value = conditionConfig.Value;
 			activityConditionData.ConditionTextId = value.Description;
-			activityConditionData.IsFinished = false;
+			activityConditionData.IsFinished = finishedConditionIds.Contains(num);
 			value = conditionConfig.Value;
 			activityConditionData.AccessId = value.AccessId;
 			activityConditionData.AccessType = accessType;
 			ActivityConditionData item = activityConditionData;
 			list.Add(item);
 		}
-		ConditionGroupData param = new ConditionGroupData(Data.LockCon, list, null);
+		ConditionGroupData param = new ConditionGroupData(conditionGroupId, list, null);
 		UiManager.Instance.OpenView(EUiViewName.CommonConditionView, param);
 	}
 
@@ -1078,20 +1118,25 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 
 	private void OnMapClick()
 	{
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
 		if (GameModeController.Instance.IsInInstance())
 		{
 			GenericPromptController.Instance.ShowPromptByCode("DungeonDetection");
 			return;
 		}
 		AdventureGuideModel.Instance.SendAdventureGuideBtnClickLogData(EAdventureGuideBtnClickType.MapJump, Data.Id, Data.Secondary, GetLogComboType());
+		OpenMapForDetection();
+	}
+
+	private void OpenMapForDetection()
+	{
+		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
 		int? markIdForJumpType = GetMarkIdForJumpType();
 		if (!markIdForJumpType.HasValue || markIdForJumpType.Value == 0)
 		{
-			Log.Instance.Error((ELogModule)160, (ELogAuthor)109, "点击地图跳转按钮但未找到对应地图标记", new ReadOnlySpan<(string, object)>(("Id:", (object)Data.Id)));
+			Log.Instance.Error((ELogModule)163, (ELogAuthor)109, "点击地图跳转按钮但未找到对应地图标记", new ReadOnlySpan<(string, object)>(("Id:", (object)Data.Id)));
 			return;
 		}
 		Nullable val = MapConfig.Instance?.GetConfigMark(markIdForJumpType.Value);
@@ -1101,7 +1146,7 @@ public class NewSoundDetectItem : GridProxyAbstract<NewSoundDetectItemData>
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id:", Data.Id);
 			buffer[1] = ("MarkId:", markIdForJumpType.Value);
-			instance.Error((ELogModule)160, (ELogAuthor)109, "地图标记配置不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)163, (ELogAuthor)109, "地图标记配置不存在", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

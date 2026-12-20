@@ -16,9 +16,9 @@ public class SceneItemHitUtils
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Expected I4, but got Unknown
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Expected Obj, but got Unknown
+		//IL_0029: Expected I4, but got Unknown
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Expected Obj, but got Unknown
 		EHitBulletType type = matchedBullet.Type;
 		return (int)type switch
 		{
@@ -26,6 +26,7 @@ public class SceneItemHitUtils
 			1 => CheckHitDataMatchCrystalAttack(hitData), 
 			2 => CheckHitDataMatchPlayerAttack(hitData), 
 			3 => CheckHitDataMatchFixedBulletId((IHitBulletTypeFixedBulletId)matchedBullet, hitData), 
+			6 => CheckHitDataMatchMechaAttack(hitData), 
 			_ => true, 
 		};
 	}
@@ -75,6 +76,16 @@ public class SceneItemHitUtils
 			return CheckHitDataMatchPlayerAttack(hitData);
 		}
 		return true;
+	}
+
+	public static bool CheckHitDataMatchMechaAttack(HitInformation hitData)
+	{
+		Entity attacker = hitData.Attacker;
+		if (attacker == null || !((ObjectBase)attacker).Valid)
+		{
+			return false;
+		}
+		return hitData.Attacker.GetComponent<CreatureDataComponent>()?.IsMecha() ?? false;
 	}
 
 	public static bool CheckHitDataMatchPlayerAttack(HitInformation hitData)

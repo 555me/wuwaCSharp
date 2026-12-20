@@ -11,7 +11,7 @@ public sealed class SneakNotify : IMessage<SneakNotify>, IMessage, IEquatable<Sn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 2;
+	public const int TreeOwnerIdFieldNumber = 11;
 
 	private int treeOwnerId_;
 
@@ -19,11 +19,11 @@ public sealed class SneakNotify : IMessage<SneakNotify>, IMessage, IEquatable<Sn
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 4;
+	public const int NodeIdFieldNumber = 10;
 
 	private int nodeId_;
 
-	public const int EndTimeFieldNumber = 9;
+	public const int EndTimeFieldNumber = 14;
 
 	private long endTime_;
 
@@ -205,19 +205,19 @@ public sealed class SneakNotify : IMessage<SneakNotify>, IMessage, IEquatable<Sn
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(TreeOwnerId);
-		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(NodeId);
+		}
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (EndTime != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(EndTime);
 		}
 		if (TreeIncId != 0L)
@@ -304,13 +304,13 @@ public sealed class SneakNotify : IMessage<SneakNotify>, IMessage, IEquatable<Sn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				TreeOwnerId = input.ReadInt32();
-				break;
-			case 32u:
+			case 80u:
 				NodeId = input.ReadInt32();
 				break;
-			case 72u:
+			case 88u:
+				TreeOwnerId = input.ReadInt32();
+				break;
+			case 112u:
 				EndTime = input.ReadInt64();
 				break;
 			case 120u:

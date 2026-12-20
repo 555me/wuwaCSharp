@@ -34,11 +34,6 @@ public struct ISkillUseTypeRoleSkill : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISkillUseTypeRoleSkill GetRootAsISkillUseTypeRoleSkill(ByteBuffer _bb)
 	{
 		return GetRootAsISkillUseTypeRoleSkill(_bb, default);
@@ -60,60 +55,5 @@ public struct ISkillUseTypeRoleSkill : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISkillUseTypeRoleSkill> CreateISkillUseTypeRoleSkill(FlatBufferBuilder builder, ESkillUseType Type = ESkillUseType.RoleSkill, int SkillId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSkillId(builder, SkillId);
-		AddType(builder, Type);
-		return EndISkillUseTypeRoleSkill(builder);
-	}
-
-	public static void StartISkillUseTypeRoleSkill(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESkillUseType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSkillId(FlatBufferBuilder builder, int skillId)
-	{
-		builder.AddInt(1, skillId, 0);
-	}
-
-	public static Offset<ISkillUseTypeRoleSkill> EndISkillUseTypeRoleSkill(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISkillUseTypeRoleSkill>(builder.EndTable());
-	}
-
-	public ISkillUseTypeRoleSkillT UnPack()
-	{
-		ISkillUseTypeRoleSkillT skillUseTypeRoleSkillT = new ISkillUseTypeRoleSkillT();
-		UnPackTo(skillUseTypeRoleSkillT);
-		return skillUseTypeRoleSkillT;
-	}
-
-	public void UnPackTo(ISkillUseTypeRoleSkillT _o)
-	{
-		_o.Type = Type;
-		_o.SkillId = SkillId;
-	}
-
-	public static Offset<ISkillUseTypeRoleSkill> Pack(FlatBufferBuilder builder, ISkillUseTypeRoleSkillT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISkillUseTypeRoleSkill(builder, _o.Type, _o.SkillId);
 	}
 }

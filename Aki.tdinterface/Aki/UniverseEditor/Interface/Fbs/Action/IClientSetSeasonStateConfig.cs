@@ -21,11 +21,6 @@ public struct IClientSetSeasonStateConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientSetSeasonStateConfig GetRootAsIClientSetSeasonStateConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIClientSetSeasonStateConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IClientSetSeasonStateConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IClientSetSeasonStateConfig> CreateIClientSetSeasonStateConfig(FlatBufferBuilder builder, EClientSetSeasonStateType Type = EClientSetSeasonStateType.SwitchSeason)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIClientSetSeasonStateConfig(builder);
-	}
-
-	public static void StartIClientSetSeasonStateConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EClientSetSeasonStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IClientSetSeasonStateConfig> EndIClientSetSeasonStateConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientSetSeasonStateConfig>(builder.EndTable());
-	}
-
-	public IClientSetSeasonStateConfigT UnPack()
-	{
-		IClientSetSeasonStateConfigT clientSetSeasonStateConfigT = new IClientSetSeasonStateConfigT();
-		UnPackTo(clientSetSeasonStateConfigT);
-		return clientSetSeasonStateConfigT;
-	}
-
-	public void UnPackTo(IClientSetSeasonStateConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IClientSetSeasonStateConfig> Pack(FlatBufferBuilder builder, IClientSetSeasonStateConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIClientSetSeasonStateConfig(builder, _o.Type);
 	}
 }

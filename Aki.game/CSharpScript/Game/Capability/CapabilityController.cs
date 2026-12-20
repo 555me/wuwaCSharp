@@ -403,7 +403,7 @@ public class CapabilityController : ControllerBase
 			buffer[0] = ("stage", stage);
 			buffer[1] = ("capability", cap.GetCapabilityId());
 			buffer[2] = ("error", ex.Message);
-			instance.ErrorWithStack((ELogModule)343, (ELogAuthor)73, "Capability 生命周期回调异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)346, (ELogAuthor)73, "Capability 生命周期回调异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -412,7 +412,7 @@ public class CapabilityController : ControllerBase
 			buffer2[0] = ("stage", stage);
 			buffer2[1] = ("capability", cap.GetCapabilityId());
 			buffer2[2] = ("error", err.ToString());
-			instance2.Error((ELogModule)343, (ELogAuthor)73, "Capability 生命周期回调异常", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)346, (ELogAuthor)73, "Capability 生命周期回调异常", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 

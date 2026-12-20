@@ -15,11 +15,11 @@ public sealed class NewLinkNotify : IMessage<NewLinkNotify>, IMessage, IEquatabl
 
 	private int linkId_;
 
-	public const int CurrentFieldNumber = 1;
+	public const int CurrentFieldNumber = 7;
 
 	private ENewLinkStage current_;
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 6;
 
 	private int playerId_;
 
@@ -178,15 +178,15 @@ public sealed class NewLinkNotify : IMessage<NewLinkNotify>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Current != ENewLinkStage.NewLinkStageNone)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)Current);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(PlayerId);
+		}
+		if (Current != ENewLinkStage.NewLinkStageNone)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteEnum((int)Current);
 		}
 		if (LinkId != 0)
 		{
@@ -264,11 +264,11 @@ public sealed class NewLinkNotify : IMessage<NewLinkNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Current = (ENewLinkStage)input.ReadEnum();
-				break;
-			case 24u:
+			case 48u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 56u:
+				Current = (ENewLinkStage)input.ReadEnum();
 				break;
 			case 80u:
 				LinkId = input.ReadInt32();

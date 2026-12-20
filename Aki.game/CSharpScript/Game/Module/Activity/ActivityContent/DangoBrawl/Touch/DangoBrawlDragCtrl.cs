@@ -71,13 +71,13 @@ public class DangoBrawlDragCtrl
 				_003CconfigId_003E5__3 = view.MyConfigId;
 				if (_003Cuid_003E5__2 <= 0 || _003CconfigId_003E5__3 <= 0)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[DragCtrl] BeginDrag 非法入参 uid={_003Cuid_003E5__2} configId={_003CconfigId_003E5__3} source={source}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[DragCtrl] BeginDrag 非法入参 uid={_003Cuid_003E5__2} configId={_003CconfigId_003E5__3} source={source}", default(ReadOnlySpan<(string, object)>));
 				}
 				else if (dangoBrawlDragCtrl.Modes.Current.AllowInteract(_003CconfigId_003E5__3))
 				{
 					if (dangoBrawlDragCtrl.Session != null)
 					{
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[DragCtrl] BeginDrag 重入，已存在 Session（uid={_003Cuid_003E5__2} source={source}）", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[DragCtrl] BeginDrag 重入，已存在 Session（uid={_003Cuid_003E5__2} source={source}）", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -109,7 +109,7 @@ public class DangoBrawlDragCtrl
 								}
 								goto IL_02b6;
 							}
-							Log.Instance.Error((ELogModule)345, (ELogAuthor)107, $"[DragCtrl] BeginDrag 取不到源适配器 source={source} uid={_003Cuid_003E5__2}", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)348, (ELogAuthor)107, $"[DragCtrl] BeginDrag 取不到源适配器 source={source} uid={_003Cuid_003E5__2}", default(ReadOnlySpan<(string, object)>));
 						}
 					}
 				}
@@ -118,7 +118,7 @@ public class DangoBrawlDragCtrl
 				BuildResult result = val.GetResult();
 				if (result == null)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[DragCtrl] BeginDrag adapter.Build 返回 null source={source} uid={_003Cuid_003E5__2} configId={_003CconfigId_003E5__3}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[DragCtrl] BeginDrag adapter.Build 返回 null source={source} uid={_003Cuid_003E5__2} configId={_003CconfigId_003E5__3}", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -382,7 +382,7 @@ public class DangoBrawlDragCtrl
 			InteractionPayload payLoad = InteractionFsm.GetPayLoad();
 			if (payLoad?.SourceView == null)
 			{
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[DragCtrl] ResumeBlockingSession no-op：SourceView 为 null（payLoad={((payLoad == null) ? "null" : "非null")} uid={payLoad?.Visual.SourceUid ?? (-1)}）", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[DragCtrl] ResumeBlockingSession no-op：SourceView 为 null（payLoad={((payLoad == null) ? "null" : "非null")} uid={payLoad?.Visual.SourceUid ?? (-1)}）", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

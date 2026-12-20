@@ -15,11 +15,11 @@ public sealed class DamageRecordNotify : IMessage<DamageRecordNotify>, IMessage,
 
 	private long timestampMs_;
 
-	public const int DamageConfIdFieldNumber = 12;
+	public const int DamageConfIdFieldNumber = 7;
 
 	private long damageConfId_;
 
-	public const int DamageValueFieldNumber = 5;
+	public const int DamageValueFieldNumber = 14;
 
 	private int damageValue_;
 
@@ -27,7 +27,7 @@ public sealed class DamageRecordNotify : IMessage<DamageRecordNotify>, IMessage,
 
 	private long skillId_;
 
-	public const int SkillLevelFieldNumber = 6;
+	public const int SkillLevelFieldNumber = 2;
 
 	private int skillLevel_;
 
@@ -35,27 +35,27 @@ public sealed class DamageRecordNotify : IMessage<DamageRecordNotify>, IMessage,
 
 	private long bulletId_;
 
-	public const int DamageSourceTypeFieldNumber = 4;
+	public const int DamageSourceTypeFieldNumber = 1;
 
 	private DamageSourceType damageSourceType_;
 
-	public const int IsCriticalFieldNumber = 15;
+	public const int IsCriticalFieldNumber = 11;
 
 	private bool isCritical_;
 
-	public const int AttackerFieldNumber = 7;
+	public const int AttackerFieldNumber = 12;
 
 	private DamageRecordEntity attacker_;
 
-	public const int VictimFieldNumber = 11;
+	public const int VictimFieldNumber = 10;
 
 	private DamageRecordEntity victim_;
 
-	public const int DamageCalculationDetailsFieldNumber = 10;
+	public const int DamageCalculationDetailsFieldNumber = 6;
 
 	private DamageCalculationDetails damageCalculationDetails_;
 
-	public const int IsWeaknessFieldNumber = 2;
+	public const int IsWeaknessFieldNumber = 4;
 
 	private bool isWeakness_;
 
@@ -421,65 +421,65 @@ public sealed class DamageRecordNotify : IMessage<DamageRecordNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsWeakness)
+		if (DamageSourceType != DamageSourceType.FromBullet)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteEnum((int)DamageSourceType);
+		}
+		if (SkillLevel != 0)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteBool(IsWeakness);
+			output.WriteInt32(SkillLevel);
 		}
 		if (SkillId != 0L)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteInt64(SkillId);
 		}
-		if (DamageSourceType != DamageSourceType.FromBullet)
+		if (IsWeakness)
 		{
 			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)DamageSourceType);
+			output.WriteBool(IsWeakness);
 		}
-		if (DamageValue != 0)
+		if (damageCalculationDetails_ != null)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(DamageValue);
+			output.WriteRawTag((byte)50);
+			output.WriteMessage((IMessage)(object)DamageCalculationDetails);
 		}
-		if (SkillLevel != 0)
+		if (DamageConfId != 0L)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(SkillLevel);
-		}
-		if (attacker_ != null)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)Attacker);
+			output.WriteRawTag((byte)56);
+			output.WriteInt64(DamageConfId);
 		}
 		if (BulletId != 0L)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt64(BulletId);
 		}
-		if (damageCalculationDetails_ != null)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)DamageCalculationDetails);
-		}
 		if (victim_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Victim);
 		}
-		if (DamageConfId != 0L)
+		if (IsCritical)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(DamageConfId);
+			output.WriteRawTag((byte)88);
+			output.WriteBool(IsCritical);
+		}
+		if (attacker_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)Attacker);
 		}
 		if (TimestampMs != 0L)
 		{
 			output.WriteRawTag((byte)104);
 			output.WriteInt64(TimestampMs);
 		}
-		if (IsCritical)
+		if (DamageValue != 0)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteBool(IsCritical);
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(DamageValue);
 		}
 		if (_unknownFields != null)
 		{
@@ -637,53 +637,53 @@ public sealed class DamageRecordNotify : IMessage<DamageRecordNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				DamageSourceType = (DamageSourceType)input.ReadEnum();
+				break;
 			case 16u:
-				IsWeakness = input.ReadBool();
+				SkillLevel = input.ReadInt32();
 				break;
 			case 24u:
 				SkillId = input.ReadInt64();
 				break;
 			case 32u:
-				DamageSourceType = (DamageSourceType)input.ReadEnum();
+				IsWeakness = input.ReadBool();
 				break;
-			case 40u:
-				DamageValue = input.ReadInt32();
-				break;
-			case 48u:
-				SkillLevel = input.ReadInt32();
-				break;
-			case 58u:
-				if (attacker_ == null)
-				{
-					Attacker = new DamageRecordEntity();
-				}
-				input.ReadMessage((IMessage)(object)Attacker);
-				break;
-			case 64u:
-				BulletId = input.ReadInt64();
-				break;
-			case 82u:
+			case 50u:
 				if (damageCalculationDetails_ == null)
 				{
 					DamageCalculationDetails = new DamageCalculationDetails();
 				}
 				input.ReadMessage((IMessage)(object)DamageCalculationDetails);
 				break;
-			case 90u:
+			case 56u:
+				DamageConfId = input.ReadInt64();
+				break;
+			case 64u:
+				BulletId = input.ReadInt64();
+				break;
+			case 82u:
 				if (victim_ == null)
 				{
 					Victim = new DamageRecordEntity();
 				}
 				input.ReadMessage((IMessage)(object)Victim);
 				break;
-			case 96u:
-				DamageConfId = input.ReadInt64();
+			case 88u:
+				IsCritical = input.ReadBool();
+				break;
+			case 98u:
+				if (attacker_ == null)
+				{
+					Attacker = new DamageRecordEntity();
+				}
+				input.ReadMessage((IMessage)(object)Attacker);
 				break;
 			case 104u:
 				TimestampMs = input.ReadInt64();
 				break;
-			case 120u:
-				IsCritical = input.ReadBool();
+			case 112u:
+				DamageValue = input.ReadInt32();
 				break;
 			}
 		}

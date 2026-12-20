@@ -237,7 +237,7 @@ public class DangoAbyssPluginEquipView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		AttributeScrollData = new List<DangoAbyssDefine.EquipViewAttributeData>();
 		LastSlotIndexForList = ViewModel.GetSlotIndex();
 		int dangoId = ViewModel.GetDangoId();
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)76, "打开装备页", new ReadOnlySpan<(string, object)>(("dangoId", (object)dangoId)));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)76, "打开装备页", new ReadOnlySpan<(string, object)>(("dangoId", (object)dangoId)));
 		bool recoveryAvailable = DangoAbyssModel.Instance.GetRecoveryAvailable();
 		((ULGUIBehaviour)GetButton(2)).RootUIComp.Get().SetUIActive(recoveryAvailable);
 		SetButtonUiActive(13, value: false);
@@ -394,7 +394,7 @@ public class DangoAbyssPluginEquipView(UiViewInfo viewInfo) : UiViewBase(viewInf
 	private void OnSlotIndexUpdate()
 	{
 		int slotIndex = ViewModel.GetSlotIndex();
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)76, "EquipView OnSlotIndexUpdate", new ReadOnlySpan<(string, object)>(("index", (object)slotIndex)));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)76, "EquipView OnSlotIndexUpdate", new ReadOnlySpan<(string, object)>(("index", (object)slotIndex)));
 		RefreshPlugin();
 		int dangoId = ViewModel.GetDangoId();
 		int pluginItemIncIdBySlotIndex = DangoAbyssModel.Instance.GetPluginItemIncIdBySlotIndex(dangoId, slotIndex);

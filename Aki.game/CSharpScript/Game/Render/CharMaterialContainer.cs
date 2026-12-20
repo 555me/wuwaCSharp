@@ -55,7 +55,7 @@ public class CharMaterialContainer : CharRenderBase
 		AActor owner = ((UActorComponent)RenderComponent).GetOwner();
 		if (owner == null || !((UnrealObject)owner).IsValid())
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)13, "Actor 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)13, "Actor 为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		OwnerActorName = ((UnrealUObject)owner).GetName();
@@ -71,7 +71,7 @@ public class CharMaterialContainer : CharRenderBase
 			USkeletalMeshComponent val3 = (USkeletalMeshComponent)(object)((val2 is USkeletalMeshComponent) ? val2 : null);
 			if (val3 == null || !((UnrealObject)val3).IsValid())
 			{
-				Log.Instance.Error((ELogModule)75, (ELogAuthor)41, "材质容器初始化失败，组件不可用", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
+				Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "材质容器初始化失败，组件不可用", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
 				continue;
 			}
 			string name = ((UnrealUObject)val3).GetName();
@@ -81,7 +81,7 @@ public class CharMaterialContainer : CharRenderBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Actor", OwnerActorName);
 				buffer[1] = ("SkeletalName", name);
-				instance.Warn((ELogModule)75, (ELogAuthor)41, "资产的SkeletalMeshComponent的SkeletalMesh为空", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)77, (ELogAuthor)41, "资产的SkeletalMeshComponent的SkeletalMesh为空", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -103,7 +103,7 @@ public class CharMaterialContainer : CharRenderBase
 		}
 		if (!flag)
 		{
-			Log.Instance.Info((ELogModule)75, (ELogAuthor)13, "无Mesh类型材质控制器初始化", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
+			Log.Instance.Info((ELogModule)77, (ELogAuthor)13, "无Mesh类型材质控制器初始化", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
 		}
 		OnInitSuccess();
 		string text = "Render_CharMaterialContainer_" + OwnerActorName;
@@ -114,17 +114,17 @@ public class CharMaterialContainer : CharRenderBase
 	{
 		if (string.IsNullOrEmpty(skelName))
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)13, "角色骨骼名称错误", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)13, "角色骨骼名称错误", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
 			return false;
 		}
 		if (skeletalComp == null)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)13, "外部传入了空的SkeletalMeshComponent", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)13, "外部传入了空的SkeletalMeshComponent", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
 			return false;
 		}
 		if (((UActorComponent)skeletalComp).GetOwner() == null)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)41, "外部传入的SkeletalMeshComponent的Owner为空", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "外部传入的SkeletalMeshComponent的Owner为空", new ReadOnlySpan<(string, object)>(("Actor", (object)OwnerActorName)));
 			return false;
 		}
 		if (((USkinnedMeshComponent)skeletalComp).SkeletalMesh == null)
@@ -133,7 +133,7 @@ public class CharMaterialContainer : CharRenderBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", OwnerActorName);
 			buffer[1] = ("SkeletalName", skelName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "外部传入的SkeletalMeshComponent的SkeletalMesh为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "外部传入的SkeletalMeshComponent的SkeletalMesh为空", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		bool bHiddenInGame = ((USceneComponent)skeletalComp).bHiddenInGame;
@@ -284,7 +284,7 @@ public class CharMaterialContainer : CharRenderBase
 		}
 		if (sectionIndex >= 0)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)41, "SetColor: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)41, "SetColor: 不支持指定SectionIndex", default(ReadOnlySpan<(string, object)>));
 		}
 		string[] bodyNamesByBodyType = RenderConfig.GetBodyNamesByBodyType(specifiedBodyType);
 		foreach (string key in bodyNamesByBodyType)
@@ -483,7 +483,7 @@ public class CharMaterialContainer : CharRenderBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", OwnerActorName);
 			buffer[1] = ("DataAsset", dataCache.DataName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "已经执行过Revert逻辑", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "已经执行过Revert逻辑", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		runtimeData.HasReverted = true;
@@ -547,13 +547,13 @@ public class CharMaterialContainer : CharRenderBase
 		CharMaterialControlDataCache dataCache = runtimeData.DataCache;
 		if (dataCache.ReplaceMaterialInterface == null)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)13, "材质替换失败，不存在替换材质", new ReadOnlySpan<(string, object)>(("替换材质名称", (object)dataCache.DataName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)13, "材质替换失败，不存在替换材质", new ReadOnlySpan<(string, object)>(("替换材质名称", (object)dataCache.DataName)));
 			return;
 		}
 		runtimeData.ReplaceMaterial = UKismetMaterialLibrary.CreateDynamicMaterialInstance((UObject)(object)GetRenderingComponent(), dataCache.ReplaceMaterialInterface, default(FName), (EMIDCreationFlags)0);
 		if (runtimeData.ReplaceMaterial == null)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)13, "材质替换失败，不存在替换材质:", new ReadOnlySpan<(string, object)>(("替换材质名称", (object)dataCache.DataName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)13, "材质替换失败，不存在替换材质:", new ReadOnlySpan<(string, object)>(("替换材质名称", (object)dataCache.DataName)));
 			return;
 		}
 		TempReplaceMaterialBodies.Clear();

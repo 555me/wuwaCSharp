@@ -209,15 +209,15 @@ public class WeeklyChallengeItem : GridProxyAbstract<WeeklyChallengeTaskData>
 		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0237: Unknown result type (might be due to invalid IL or missing references)
 		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0241: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0245: Unknown result type (might be due to invalid IL or missing references)
 		//IL_024a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
 		int configId = data.ConfigId;
 		if (configId == 0)
 		{
@@ -228,7 +228,7 @@ public class WeeklyChallengeItem : GridProxyAbstract<WeeklyChallengeTaskData>
 		Nullable playConfigById = WeeklyChallengeConfig.Instance.GetPlayConfigById(configId);
 		if (!playConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)335, (ELogAuthor)79, "WeeklyChallengeItem Config not found", new ReadOnlySpan<(string, object)>(("ConfigId", (object)data.ConfigId)));
+			Log.Instance.Error((ELogModule)338, (ELogAuthor)79, "WeeklyChallengeItem Config not found", new ReadOnlySpan<(string, object)>(("ConfigId", (object)data.ConfigId)));
 			return;
 		}
 		ConfigData = playConfigById.Value;
@@ -248,7 +248,7 @@ public class WeeklyChallengeItem : GridProxyAbstract<WeeklyChallengeTaskData>
 		string[] array = value.Tag();
 		if (array != null && array.Length != 0)
 		{
-			TagItemLayout.RefreshByData(new List<string>(array));
+			TagItemLayout.RefreshByData(array);
 		}
 		GetItem(10).SetUIActive(!data.IsUnlocked);
 		if (!data.IsUnlocked)
@@ -258,7 +258,7 @@ public class WeeklyChallengeItem : GridProxyAbstract<WeeklyChallengeTaskData>
 			Nullable conditionGroupConfig = ConditionConfig.Instance.GetConditionGroupConfig(unlockCondition);
 			if (!conditionGroupConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)335, (ELogAuthor)79, "WeeklyChallengeItem ConditionInfo not found", new ReadOnlySpan<(string, object)>(("ConditionId", (object)unlockCondition)));
+				Log.Instance.Error((ELogModule)338, (ELogAuthor)79, "WeeklyChallengeItem ConditionInfo not found", new ReadOnlySpan<(string, object)>(("ConditionId", (object)unlockCondition)));
 			}
 			else
 			{

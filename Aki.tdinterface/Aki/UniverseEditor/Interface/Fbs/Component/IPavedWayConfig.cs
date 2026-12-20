@@ -22,36 +22,4 @@ public struct IPavedWayConfig : IFlatbufferObject
 		__init(_i, _bb);
 		return this;
 	}
-
-	public static Offset<IPavedWayConfig> CreateIPavedWayConfig(FlatBufferBuilder builder, bool AutoSprint)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		builder.Prep(1, 1);
-		builder.PutBool(AutoSprint);
-		return new Offset<IPavedWayConfig>(builder.Offset);
-	}
-
-	public IPavedWayConfigT UnPack()
-	{
-		IPavedWayConfigT pavedWayConfigT = new IPavedWayConfigT();
-		UnPackTo(pavedWayConfigT);
-		return pavedWayConfigT;
-	}
-
-	public void UnPackTo(IPavedWayConfigT _o)
-	{
-		_o.AutoSprint = AutoSprint;
-	}
-
-	public static Offset<IPavedWayConfig> Pack(FlatBufferBuilder builder, IPavedWayConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPavedWayConfig(builder, _o.AutoSprint);
-	}
 }

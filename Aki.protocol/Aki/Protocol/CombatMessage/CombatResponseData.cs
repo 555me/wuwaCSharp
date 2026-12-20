@@ -78,6 +78,7 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 		ClientCurrentRoleReportResponse = 71,
 		GaSwitchCommonEnemyProCampResponse = 72,
 		ChangeSummonEntityStateResponse = 73,
+		RoleTrialSceneRollbackResponse = 74,
 		CombatDataMaxResponse = 100
 	}
 
@@ -222,6 +223,8 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 	public const int GaSwitchCommonEnemyProCampResponseFieldNumber = 72;
 
 	public const int ChangeSummonEntityStateResponseFieldNumber = 73;
+
+	public const int RoleTrialSceneRollbackResponseFieldNumber = 74;
 
 	public const int CombatDataMaxResponseFieldNumber = 100;
 
@@ -1521,6 +1524,25 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public RoleTrialSceneRollbackResponse RoleTrialSceneRollbackResponse
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.RoleTrialSceneRollbackResponse)
+			{
+				return null;
+			}
+			return (RoleTrialSceneRollbackResponse)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.RoleTrialSceneRollbackResponse : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public CombatDataMaxResponse CombatDataMaxResponse
 	{
 		get
@@ -1759,6 +1781,9 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 			break;
 		case MessageOneofCase.ChangeSummonEntityStateResponse:
 			ChangeSummonEntityStateResponse = other.ChangeSummonEntityStateResponse.Clone();
+			break;
+		case MessageOneofCase.RoleTrialSceneRollbackResponse:
+			RoleTrialSceneRollbackResponse = other.RoleTrialSceneRollbackResponse.Clone();
 			break;
 		case MessageOneofCase.CombatDataMaxResponse:
 			CombatDataMaxResponse = other.CombatDataMaxResponse.Clone();
@@ -2073,6 +2098,10 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 		{
 			return false;
 		}
+		if (!object.Equals(RoleTrialSceneRollbackResponse, other.RoleTrialSceneRollbackResponse))
+		{
+			return false;
+		}
 		if (!object.Equals(CombatDataMaxResponse, other.CombatDataMaxResponse))
 		{
 			return false;
@@ -2360,6 +2389,10 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 		if (messageCase_ == MessageOneofCase.ChangeSummonEntityStateResponse)
 		{
 			num ^= ChangeSummonEntityStateResponse.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.RoleTrialSceneRollbackResponse)
+		{
+			num ^= RoleTrialSceneRollbackResponse.GetHashCode();
 		}
 		if (messageCase_ == MessageOneofCase.CombatDataMaxResponse)
 		{
@@ -2731,6 +2764,11 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 			output.WriteRawTag((byte)202, (byte)4);
 			output.WriteMessage((IMessage)(object)ChangeSummonEntityStateResponse);
 		}
+		if (messageCase_ == MessageOneofCase.RoleTrialSceneRollbackResponse)
+		{
+			output.WriteRawTag((byte)210, (byte)4);
+			output.WriteMessage((IMessage)(object)RoleTrialSceneRollbackResponse);
+		}
 		if (messageCase_ == MessageOneofCase.CombatDataMaxResponse)
 		{
 			output.WriteRawTag((byte)162, (byte)6);
@@ -3018,6 +3056,10 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 		if (messageCase_ == MessageOneofCase.ChangeSummonEntityStateResponse)
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)ChangeSummonEntityStateResponse);
+		}
+		if (messageCase_ == MessageOneofCase.RoleTrialSceneRollbackResponse)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)RoleTrialSceneRollbackResponse);
 		}
 		if (messageCase_ == MessageOneofCase.CombatDataMaxResponse)
 		{
@@ -3513,6 +3555,13 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 				ChangeSummonEntityStateResponse = new ChangeSummonEntityStateResponse();
 			}
 			ChangeSummonEntityStateResponse.MergeFrom(other.ChangeSummonEntityStateResponse);
+			break;
+		case MessageOneofCase.RoleTrialSceneRollbackResponse:
+			if (RoleTrialSceneRollbackResponse == null)
+			{
+				RoleTrialSceneRollbackResponse = new RoleTrialSceneRollbackResponse();
+			}
+			RoleTrialSceneRollbackResponse.MergeFrom(other.RoleTrialSceneRollbackResponse);
 			break;
 		case MessageOneofCase.CombatDataMaxResponse:
 			if (CombatDataMaxResponse == null)
@@ -4278,6 +4327,17 @@ public sealed class CombatResponseData : IMessage<CombatResponseData>, IMessage,
 				}
 				input.ReadMessage((IMessage)(object)changeSummonEntityStateResponse);
 				ChangeSummonEntityStateResponse = changeSummonEntityStateResponse;
+				break;
+			}
+			case 594u:
+			{
+				RoleTrialSceneRollbackResponse roleTrialSceneRollbackResponse = new RoleTrialSceneRollbackResponse();
+				if (messageCase_ == MessageOneofCase.RoleTrialSceneRollbackResponse)
+				{
+					roleTrialSceneRollbackResponse.MergeFrom(RoleTrialSceneRollbackResponse);
+				}
+				input.ReadMessage((IMessage)(object)roleTrialSceneRollbackResponse);
+				RoleTrialSceneRollbackResponse = roleTrialSceneRollbackResponse;
 				break;
 			}
 			case 802u:

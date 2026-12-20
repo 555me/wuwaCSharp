@@ -89,7 +89,7 @@ public class FreezeOnSightController : ControllerBase
 		WorldEntity worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
 		if (worldEntity == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)32, "[FreezeOnSightController] 玩家不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)32, "[FreezeOnSightController] 玩家不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CharacterActorComponent component = ((Entity)worldEntity).GetComponent<CharacterActorComponent>();
@@ -159,7 +159,7 @@ public class FreezeOnSightController : ControllerBase
 			{
 				if (!component.HasBuff(640031030L))
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)32, "[FreezeOnSightController] 发现目标", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)32, "[FreezeOnSightController] 发现目标", default(ReadOnlySpan<(string, object)>));
 					component?.AddBuff(640031030L, new AddBuffParam
 					{
 						InstigatorId = component.CreatureDataId,
@@ -169,7 +169,7 @@ public class FreezeOnSightController : ControllerBase
 			}
 			else if (component.HasBuff(640031030L))
 			{
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)32, "[FreezeOnSightController] 失去目标", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)32, "[FreezeOnSightController] 失去目标", default(ReadOnlySpan<(string, object)>));
 				component?.RemoveBuff(640031030L, -1, "ActorAssistant.ControlBindingEntity");
 			}
 		}
@@ -206,14 +206,14 @@ public class FreezeOnSightController : ControllerBase
 	{
 		((ControllerBase)this).ResumeTick();
 		AudioSystem.Instance.PostEvent("play_gp_woodman_heartbeat_loop");
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)32, "开启木头人玩法", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)32, "开启木头人玩法", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void CloseFreezeOnSightGameplay()
 	{
 		((ControllerBase)this).PauseTick();
 		AudioSystem.Instance.PostEvent("stop_gp_woodman_heartbeat_loop");
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)32, "关闭木头人玩法", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)32, "关闭木头人玩法", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public bool IsBlock(CharacterActorComponent monsterActorComponent, CharacterActorComponent playerActorComponent)

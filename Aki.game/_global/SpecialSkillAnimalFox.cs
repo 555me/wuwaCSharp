@@ -5,12 +5,8 @@ using Aki.TDConfigMgr.Component;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
 
-public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillComponent) : SpecialSkillBase(specialSkillComponent)
+public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillComponent) : SpecialSkillBase(specialSkillComponent), IAnimalJumpSkill
 {
-	private const string GROUND_TRACE_PROFILE = "FoxJumpGround";
-
-	private const float DEFAULT_GRAVITY_SCALE = 2f;
-
 	private const float SPEED_REDUCE_ANGLE_THRESHOLD = 60f;
 
 	private const float SPEED_REDUCE_MIN_RATIO = 0.3f;
@@ -87,9 +83,7 @@ public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillCo
 
 	private float BaseMaxSpeed;
 
-	private readonly Vector JumpTmpVec = Vector.Create();
-
-	private float JumpSavedGravityScale = 2f;
+	private readonly AnimalJumpMovement JumpMovement = new AnimalJumpMovement();
 
 	public int PickUpItemId;
 
@@ -148,6 +142,10 @@ public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillCo
 	private bool SavedIsWalkBeforeGaitRestriction;
 
 	private bool GaitRestrictionLockActive;
+
+	bool IAnimalJumpSkill.HasJumpTarget => HasJumpTarget;
+
+	Vector IAnimalJumpSkill.JumpTarget => JumpTarget;
 
 	public override void OnStart()
 	{
@@ -464,7 +462,7 @@ public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillCo
 				UAnimInstance? mainAnimInstance = animComp.MainAnimInstance;
 				if (((mainAnimInstance != null) ? new bool?(mainAnimInstance.HasKuroRootMotionAnim()) : ((bool?)null)) == true)
 				{
-					goto IL_007e;
+					goto IL_007f;
 				}
 			}
 			Vector actorForwardProxy = ActorComp.ActorForwardProxy;
@@ -499,8 +497,8 @@ public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillCo
 			}
 			return;
 		}
-		goto IL_007e;
-		IL_007e:
+		goto IL_007f;
+		IL_007f:
 		if (SpeedRatioByAngle != 1f)
 		{
 			SpeedRatioByAngle = 1f;
@@ -773,39 +771,15 @@ public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillCo
 
 	public float TraceJumpGroundZ(Vector endPos)
 	{
-		CharacterActorComponent actorComp = ActorComp;
-		if (actorComp == null)
-		{
-			return (float)endPos.Z;
-		}
-		UTraceSphereElement actorTrace = TraceElementModel.Instance.GetActorTrace();
-		((UTraceBaseElement)actorTrace).WorldContextObject = (UObject)(object)actorComp.Actor;
-		actorTrace.Radius = actorComp.ScaledRadius;
-		((UTraceBaseElement)actorTrace).ActorsToIgnore.Empty(true);
-		float num = actorComp.ScaledHalfHeight * 2f;
-		JumpTmpVec.Set(endPos.X, endPos.Y, endPos.Z);
-		GravityUtils.Instance.AddZnInGravityForActor(actorComp, JumpTmpVec, num);
-		TraceElementCommon.Instance.SetStartLocation((UTraceBaseElement)(object)actorTrace, (IVector)(object)JumpTmpVec);
-		JumpTmpVec.Set(endPos.X, endPos.Y, endPos.Z);
-		GravityUtils.Instance.AddZnInGravityForActor(actorComp, JumpTmpVec, 0f - num);
-		TraceElementCommon.Instance.SetEndLocation((UTraceBaseElement)(object)actorTrace, (IVector)(object)JumpTmpVec);
-		if (TraceElementCommon.Instance.ShapeTrace((UShapeComponent)(object)((ACharacter)actorComp.Actor).CapsuleComponent, (UTraceBaseElement)(object)actorTrace, "FoxJumpGround", "FoxJumpGround") && ((UTraceBaseElement)actorTrace).HitResult.bBlockingHit && !((UTraceBaseElement)actorTrace).HitResult.bStartPenetrating)
-		{
-			TraceElementCommon.Instance.GetImpactPoint(((UTraceBaseElement)actorTrace).HitResult, 0, (IVector)(object)JumpTmpVec);
-			return (float)JumpTmpVec.Z;
-		}
-		Log instance = Log.Instance;
-		(string, object) reference = ("endPos", $"{Math.Round(endPos.X)},{Math.Round(endPos.Y)},{Math.Round(endPos.Z)}");
-		instance.Warn((ELogModule)29, (ELogAuthor)43, "[FoxJump] TraceGroundZ failed, no ground detected", new ReadOnlySpan<(string, object)>(in reference));
-		return (float)endPos.Z;
+		return JumpMovement.TraceJumpGroundZ(ActorComp, endPos, "[FoxJump] TraceGroundZ failed, no ground detected");
 	}
 
 	public void PrepareJumpMovement()
 	{
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 		CharacterActorComponent actorComp = ActorComp;
 		BaseMoveComponent baseMoveComponent = actorComp?.MoveComp;
 		UCharacterMovementComponent val = baseMoveComponent?.CharacterMovement;
@@ -816,7 +790,7 @@ public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillCo
 		((ACharacter)actorComp.Actor).SetAnimRootMotionTranslationScale(0f);
 		if (val != null)
 		{
-			JumpSavedGravityScale = val.GravityScale;
+			JumpMovement.SavedGravityScale = val.GravityScale;
 			val.GravityScale = 0f;
 			if (val.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)1) || val.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)2))
 			{
@@ -835,7 +809,7 @@ public class SpecialSkillAnimalFox(CharacterSpecialSkillComponent specialSkillCo
 			UCharacterMovementComponent characterMovement = baseMoveComponent.CharacterMovement;
 			if (characterMovement != null)
 			{
-				characterMovement.GravityScale = JumpSavedGravityScale;
+				characterMovement.GravityScale = JumpMovement.SavedGravityScale;
 			}
 		}
 	}

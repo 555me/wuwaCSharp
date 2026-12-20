@@ -133,6 +133,14 @@ public class BP_FightCameraConfig_C : UPrimaryDataAsset, IUnrealUObject, IUnreal
 
 	private TMap<TEnumAsByte<EFightCameraGravity>, SBaseCurve>? _镜头重力曲线配置;
 
+	internal static int __PropertyOffset_潜水镜头;
+
+	private TMap<TEnumAsByte<EFightCameraDive>, float>? _潜水镜头;
+
+	internal static int __PropertyOffset_潜水镜头曲线配置;
+
+	private TMap<TEnumAsByte<EFightCameraDive>, SBaseCurve>? _潜水镜头曲线配置;
+
 	public TMap<TEnumAsByte<EFightCameraDefault>, float> 基础
 	{
 		get
@@ -508,6 +516,32 @@ public class BP_FightCameraConfig_C : UPrimaryDataAsset, IUnrealUObject, IUnreal
 		set
 		{
 			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraGravity>, SBaseCurve>(镜头重力曲线配置, value);
+		}
+	}
+
+	public TMap<TEnumAsByte<EFightCameraDive>, float> 潜水镜头
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _潜水镜头 ?? (_潜水镜头 = new TMap<TEnumAsByte<EFightCameraDive>, float>(((UnrealObject)this).NativePtr + __PropertyOffset_潜水镜头, (UnrealObject)(object)this));
+		}
+		set
+		{
+			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraDive>, float>(潜水镜头, value);
+		}
+	}
+
+	public TMap<TEnumAsByte<EFightCameraDive>, SBaseCurve> 潜水镜头曲线配置
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _潜水镜头曲线配置 ?? (_潜水镜头曲线配置 = new TMap<TEnumAsByte<EFightCameraDive>, SBaseCurve>(((UnrealObject)this).NativePtr + __PropertyOffset_潜水镜头曲线配置, (UnrealObject)(object)this));
+		}
+		set
+		{
+			TMapExtensions.CopyAssign<TEnumAsByte<EFightCameraDive>, SBaseCurve>(潜水镜头曲线配置, value);
 		}
 	}
 

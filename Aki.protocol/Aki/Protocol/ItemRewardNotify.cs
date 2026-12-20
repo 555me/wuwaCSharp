@@ -13,25 +13,25 @@ public sealed class ItemRewardNotify : IMessage<ItemRewardNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DropIdFieldNumber = 2;
+	public const int DropIdFieldNumber = 7;
 
 	private int dropId_;
 
-	public const int ReasonFieldNumber = 14;
+	public const int ReasonFieldNumber = 1;
 
 	private int reason_;
 
-	public const int MagnificationFieldNumber = 4;
+	public const int MagnificationFieldNumber = 14;
 
 	private int magnification_;
 
-	public const int FromFieldNumber = 9;
+	public const int FromFieldNumber = 6;
 
 	private DoubleDropFrom from_;
 
-	public const int RewardItemsFieldNumber = 7;
+	public const int RewardItemsFieldNumber = 10;
 
-	private static readonly Codec<int, RewardItemInfoList> _map_rewardItems_codec = new Codec<int, RewardItemInfoList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RewardItemInfoList>(18u, RewardItemInfoList.Parser), 58u);
+	private static readonly Codec<int, RewardItemInfoList> _map_rewardItems_codec = new Codec<int, RewardItemInfoList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RewardItemInfoList>(18u, RewardItemInfoList.Parser), 82u);
 
 	private readonly MapField<int, RewardItemInfoList> rewardItems_ = new MapField<int, RewardItemInfoList>();
 
@@ -223,26 +223,26 @@ public sealed class ItemRewardNotify : IMessage<ItemRewardNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DropId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(DropId);
-		}
-		if (Magnification != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Magnification);
-		}
-		rewardItems_.WriteTo(ref output, _map_rewardItems_codec);
-		if (From != DoubleDropFrom.UnDefineDouble)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteEnum((int)From);
-		}
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Reason);
+		}
+		if (From != DoubleDropFrom.UnDefineDouble)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)From);
+		}
+		if (DropId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(DropId);
+		}
+		rewardItems_.WriteTo(ref output, _map_rewardItems_codec);
+		if (Magnification != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(Magnification);
 		}
 		if (_unknownFields != null)
 		{
@@ -325,20 +325,20 @@ public sealed class ItemRewardNotify : IMessage<ItemRewardNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				DropId = input.ReadInt32();
+			case 8u:
+				Reason = input.ReadInt32();
 				break;
-			case 32u:
-				Magnification = input.ReadInt32();
-				break;
-			case 58u:
-				rewardItems_.AddEntriesFrom(ref input, _map_rewardItems_codec);
-				break;
-			case 72u:
+			case 48u:
 				From = (DoubleDropFrom)input.ReadEnum();
 				break;
+			case 56u:
+				DropId = input.ReadInt32();
+				break;
+			case 82u:
+				rewardItems_.AddEntriesFrom(ref input, _map_rewardItems_codec);
+				break;
 			case 112u:
-				Reason = input.ReadInt32();
+				Magnification = input.ReadInt32();
 				break;
 			}
 		}

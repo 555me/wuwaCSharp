@@ -689,7 +689,7 @@ public class BaseActorComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("location:", value);
 			buffer2[1] = ("owner", Owner);
-			instance2.Error((ELogModule)84, (ELogAuthor)58, "[SetActorLocation]", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)86, (ELogAuthor)58, "[SetActorLocation]", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		return result;
 	}
@@ -731,7 +731,7 @@ public class BaseActorComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("location:", value);
 			buffer2[1] = ("owner", Owner);
-			instance2.Error((ELogModule)84, (ELogAuthor)58, "[SetActorLocation]", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)86, (ELogAuthor)58, "[SetActorLocation]", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		return result;
 	}
@@ -776,7 +776,7 @@ public class BaseActorComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("location:", location);
 			buffer2[1] = ("owner", Owner);
-			instance2.Error((ELogModule)84, (ELogAuthor)58, "[TeleportTo]", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)86, (ELogAuthor)58, "[TeleportTo]", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		return result;
 	}
@@ -849,7 +849,7 @@ public class BaseActorComponent : EntityComponent
 			buffer2[0] = ("location:", location);
 			buffer2[1] = ("rotation:", rotation);
 			buffer2[2] = ("owner", Owner);
-			instance2.Error((ELogModule)84, (ELogAuthor)58, "[SetActorLocationAndRotation]", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)86, (ELogAuthor)58, "[SetActorLocationAndRotation]", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		return result;
 	}
@@ -1056,7 +1056,7 @@ public class BaseActorComponent : EntityComponent
 			buffer[1] = ("CreatureId", CreatureData.GetCreatureDataId());
 			buffer[2] = ("TargetLoc", ActorLocationProxy);
 			buffer[3] = ("TargetRot", ActorRotationProxy);
-			instance.Error((ELogModule)84, (ELogAuthor)51, "[BaseActorComp] 检测到异常的设置位置或旋转行为", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)86, (ELogAuthor)51, "[BaseActorComp] 检测到异常的设置位置或旋转行为", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return true;
 	}

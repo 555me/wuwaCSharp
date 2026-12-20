@@ -11,7 +11,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Cook.View;
 
-public class MainTypeItem : UiPanelBase, IGridProxy<ECookListType>
+public class MainTypeItem : UiPanelBase, IGridProxy<ECookListType>, IGridProxy
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
@@ -175,7 +175,7 @@ public class MainTypeItem : UiPanelBase, IGridProxy<ECookListType>
 
 	private Action<int>? OnClickedCallback;
 
-	public IScrollViewDelegate<IGridProxy<ECookListType>, ECookListType>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

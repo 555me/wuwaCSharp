@@ -28,7 +28,7 @@ public sealed class SolarSchoolPrizeDrawingGameplay : SolarSchoolGameplayBase, I
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 一番赏奖池为空，无法开启", new ReadOnlySpan<(string, object)>(("kujiId", (object)GameplayId)));
+		Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 一番赏奖池为空，无法开启", new ReadOnlySpan<(string, object)>(("kujiId", (object)GameplayId)));
 		MarkFailed();
 	}
 

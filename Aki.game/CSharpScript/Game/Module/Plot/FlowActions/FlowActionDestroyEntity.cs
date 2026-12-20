@@ -41,7 +41,7 @@ public class FlowActionDestroyEntity : FlowActionServerAction
 				buffer[0] = ("pbDataId", entityId);
 				buffer[1] = ("flow", Context.FormatId);
 				buffer[2] = ("id", ActionInfo.ActionId);
-				instance.Warn((ELogModule)112, (ELogAuthor)27, "剧情中销毁实体过远，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)115, (ELogAuthor)27, "剧情中销毁实体过远，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 				flag = true;
 			}
 		}
@@ -72,7 +72,7 @@ public class FlowActionDestroyEntity : FlowActionServerAction
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(entityId);
 			if (entityByPbDataId == null)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "实体未下发，联系服务端检查配置", new ReadOnlySpan<(string, object)>(("ids", (object)entityId)));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "实体未下发，联系服务端检查配置", new ReadOnlySpan<(string, object)>(("ids", (object)entityId)));
 				flag = true;
 				continue;
 			}

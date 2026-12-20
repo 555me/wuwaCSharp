@@ -13,17 +13,17 @@ public sealed class TowerRewardResponse : IMessage<TowerRewardResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int NeedUpdateSeasonFieldNumber = 3;
+	public const int NeedUpdateSeasonFieldNumber = 11;
 
 	private bool needUpdateSeason_;
 
-	public const int RewardIndexListFieldNumber = 15;
+	public const int RewardIndexListFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_rewardIndexList_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_rewardIndexList_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> rewardIndexList_ = new RepeatedField<int>();
 
@@ -169,17 +169,17 @@ public sealed class TowerRewardResponse : IMessage<TowerRewardResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		rewardIndexList_.WriteTo(ref output, _repeated_rewardIndexList_codec);
 		if (NeedUpdateSeason)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(NeedUpdateSeason);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
-		rewardIndexList_.WriteTo(ref output, _repeated_rewardIndexList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class TowerRewardResponse : IMessage<TowerRewardResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
+			case 42u:
+				rewardIndexList_.AddEntriesFrom(ref input, _repeated_rewardIndexList_codec);
+				break;
+			case 88u:
 				NeedUpdateSeason = input.ReadBool();
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
 			case 120u:
-			case 122u:
-				rewardIndexList_.AddEntriesFrom(ref input, _repeated_rewardIndexList_codec);
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

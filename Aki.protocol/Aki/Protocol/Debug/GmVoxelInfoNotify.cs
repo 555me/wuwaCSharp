@@ -13,13 +13,13 @@ public sealed class GmVoxelInfoNotify : IMessage<GmVoxelInfoNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CellSizeFieldNumber = 8;
+	public const int CellSizeFieldNumber = 10;
 
 	private float cellSize_;
 
-	public const int SpansFieldNumber = 7;
+	public const int SpansFieldNumber = 1;
 
-	private static readonly FieldCodec<VoxelSpan> _repeated_spans_codec = FieldCodec.ForMessage<VoxelSpan>(58u, VoxelSpan.Parser);
+	private static readonly FieldCodec<VoxelSpan> _repeated_spans_codec = FieldCodec.ForMessage<VoxelSpan>(10u, VoxelSpan.Parser);
 
 	private readonly RepeatedField<VoxelSpan> spans_ = new RepeatedField<VoxelSpan>();
 
@@ -145,7 +145,7 @@ public sealed class GmVoxelInfoNotify : IMessage<GmVoxelInfoNotify>, IMessage, I
 		spans_.WriteTo(ref output, _repeated_spans_codec);
 		if (CellSize != 0f)
 		{
-			output.WriteRawTag((byte)69);
+			output.WriteRawTag((byte)85);
 			output.WriteFloat(CellSize);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class GmVoxelInfoNotify : IMessage<GmVoxelInfoNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 10u:
 				spans_.AddEntriesFrom(ref input, _repeated_spans_codec);
 				break;
-			case 69u:
+			case 85u:
 				CellSize = input.ReadFloat();
 				break;
 			}

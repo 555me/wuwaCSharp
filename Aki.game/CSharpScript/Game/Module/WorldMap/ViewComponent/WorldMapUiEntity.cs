@@ -885,29 +885,29 @@ public class WorldMapUiEntity : MapEntity
 				if (markItem.View != null)
 				{
 					float mapScale = param.MapScale;
-					Vector2D val3 = Vector2D.Create(markItem.UiPosition.X, markItem.UiPosition.Y);
+					Vector2D displayUiPosition = markItem.GetDisplayUiPosition(mapScale);
 					if (!markItem.CanOutOfBound)
 					{
 						markItem.IsOutOfBound = false;
-						markItem.SetAnchorOffset(val3);
+						markItem.SetAnchorOffset(displayUiPosition);
 					}
 					else
 					{
 						Vector2D mapUiPosition = param.MapUiPosition;
-						Vector2D val4 = Vector2D.Create();
-						val3.Multiply((double)mapScale, val4).Addition(mapUiPosition, val4);
-						(Vector2D, bool) tuple = worldMapUiEntity.ClampToMarkEdge(val4);
-						var (val5, _) = tuple;
+						Vector2D val3 = Vector2D.Create();
+						displayUiPosition.Multiply((double)mapScale, val3).Addition(mapUiPosition, val3);
+						(Vector2D, bool) tuple = worldMapUiEntity.ClampToMarkEdge(val3);
+						var (val4, _) = tuple;
 						if (tuple.Item2)
 						{
-							markItem.SetOutOfBoundDirection(val5);
-							markItem.SetAnchorOffset(val5.Subtraction(mapUiPosition, val5).Division((double)mapScale, val5));
+							markItem.SetOutOfBoundDirection(val4);
+							markItem.SetAnchorOffset(val4.Subtraction(mapUiPosition, val4).Division((double)mapScale, val4));
 							markItem.IsOutOfBound = true;
 						}
 						else
 						{
 							markItem.IsOutOfBound = false;
-							markItem.SetAnchorOffset(val3);
+							markItem.SetAnchorOffset(displayUiPosition);
 						}
 					}
 				}

@@ -69,6 +69,18 @@ public class ICatapultParam
 
 	public virtual string? MotionCurve => Instance.MotionCurve;
 
+	public virtual bool? InheritVelocityOnRedirect
+	{
+		get
+		{
+			if ((Instance.NullMask & 4) == 0)
+			{
+				return null;
+			}
+			return Instance.InheritVelocityOnRedirect;
+		}
+	}
+
 	public static ICatapultParam Create(Aki.UniverseEditor.Interface.Fbs.Action.ICatapultParam? instance)
 	{
 		if (!instance.HasValue)

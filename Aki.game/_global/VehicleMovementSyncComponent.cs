@@ -6,8 +6,6 @@ using UnrealEngine;
 
 public class VehicleMovementSyncComponent : BaseMovementSyncComponent
 {
-	private const float MOTORCYCLE_MOVE_SYNC_INTERVAL = 0.3f;
-
 	public static readonly float VehiclePathRatioSyncInterval = 2f;
 
 	protected VehicleInputComponent? InputComp;
@@ -37,7 +35,6 @@ public class VehicleMovementSyncComponent : BaseMovementSyncComponent
 		InputComp = ((EntityComponent)this).Entity.GetComponent<VehicleInputComponent>();
 		VehicleMoveComp = ((EntityComponent)this).Entity.GetComponent<VehicleMoveComponent>();
 		PerformComp = ((EntityComponent)this).Entity.GetComponent<BaseVehiclePerformComponent>();
-		SingleModeSendInterval = GetSingleModeMoveSyncInterval();
 		return true;
 	}
 
@@ -105,7 +102,7 @@ public class VehicleMovementSyncComponent : BaseMovementSyncComponent
 					};
 					CombatLog.Instance.Info(CombatLog.EDebugModule.Move, ((EntityComponent)this).Entity, "SendSplineMove", ("Ratio", (object)entitySplineMoveInfo.Value.Item2.PathRatio));
 					LastSendRatioTime = (float)Time.Instance.NowSeconds;
-					Net.Instance.Call((ERequestMessageId)26613, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+					Net.Instance.Call((ERequestMessageId)17162, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 				}
 				return;
 			}
@@ -141,19 +138,6 @@ public class VehicleMovementSyncComponent : BaseMovementSyncComponent
 		{
 			base.CustomPreTickInternal(delta);
 		}
-	}
-
-	protected float GetSingleModeMoveSyncInterval()
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Invalid comparison between Unknown and I4
-		Nullable val = PerformComp?.VehicleType;
-		if (val.HasValue && (int)val.GetValueOrDefault() == 5)
-		{
-			return 0.3f;
-		}
-		return 1f;
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)

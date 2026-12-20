@@ -11,7 +11,7 @@ public sealed class LanguageSettingUpdateRequest : IMessage<LanguageSettingUpdat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LanguageFieldNumber = 15;
+	public const int LanguageFieldNumber = 7;
 
 	private int language_;
 
@@ -126,7 +126,7 @@ public sealed class LanguageSettingUpdateRequest : IMessage<LanguageSettingUpdat
 	{
 		if (Language != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Language);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class LanguageSettingUpdateRequest : IMessage<LanguageSettingUpdat
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

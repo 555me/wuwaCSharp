@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -31,17 +30,18 @@ public class WheelTowerResultTeamItem : GridProxyAbstract<NewTowerTeamRecordPb>
 
 		private void MoveNext()
 		{
+			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WheelTowerResultTeamItem wheelTowerResultTeamItem = _003C_003E4__this;
 			try
@@ -55,11 +55,11 @@ public class WheelTowerResultTeamItem : GridProxyAbstract<NewTowerTeamRecordPb>
 					{
 						text.SetText((num2 >= 10) ? $"{num2}" : $"0{num2}", true);
 					}
-					if (wheelTowerResultTeamItem.RoleLayout == null)
+					if (wheelTowerResultTeamItem._roleLayout == null)
 					{
-						goto IL_0105;
+						goto IL_0100;
 					}
-					UniTask val = wheelTowerResultTeamItem.RoleLayout.RefreshByDataAsync(new _003C_003Ez__ReadOnlyArray<int>(((IEnumerable<int>)data.Roles).ToArray()));
+					UniTask val = wheelTowerResultTeamItem._roleLayout.RefreshByDataAsync(NoLinq.ToArray<int>((IEnumerable<int>)data.Roles));
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -76,8 +76,8 @@ public class WheelTowerResultTeamItem : GridProxyAbstract<NewTowerTeamRecordPb>
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				goto IL_0105;
-				IL_0105:
+				goto IL_0100;
+				IL_0100:
 				int num3 = ((data.Buffs.Count > 0) ? data.Buffs[0] : 0);
 				UUIItem? item = wheelTowerResultTeamItem.GetItem(3);
 				if (item != null)
@@ -96,6 +96,24 @@ public class WheelTowerResultTeamItem : GridProxyAbstract<NewTowerTeamRecordPb>
 					{
 						NewTowerBuff value = buffConfigById.Value;
 						wheelTowerResultTeamItem.SetTextureByPath(value.Icon, wheelTowerResultTeamItem.GetTexture(5));
+					}
+					bool flag = WheelTowerModel.Instance.IsSpecialBuff(num3);
+					UUISprite? sprite = wheelTowerResultTeamItem.GetSprite(7);
+					if (sprite != null)
+					{
+						((UUIItem)sprite).SetUIActive(!flag);
+					}
+					UUISprite? sprite2 = wheelTowerResultTeamItem.GetSprite(8);
+					if (sprite2 != null)
+					{
+						((UUIItem)sprite2).SetUIActive(flag);
+					}
+					UUITexture texture = wheelTowerResultTeamItem.GetTexture(5);
+					if (texture != null)
+					{
+						bool flag2 = flag;
+						Nullable val3 = ((UUIItem)texture).changeColor;
+						((UUIItem)texture).SetChangeColor(flag2, ref val3);
 					}
 				}
 				UUIText? text2 = wheelTowerResultTeamItem.GetText(6);
@@ -133,11 +151,11 @@ public class WheelTowerResultTeamItem : GridProxyAbstract<NewTowerTeamRecordPb>
 		}
 	}
 
-	private GenericLayout<WheelTowerResultRoleItem, int>? RoleLayout;
+	private GenericLayout<WheelTowerResultRoleItem, int>? _roleLayout;
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 7;
+		int num = 9;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -155,12 +173,16 @@ public class WheelTowerResultTeamItem : GridProxyAbstract<NewTowerTeamRecordPb>
 		span[num2] = (5, typeof(UUITexture));
 		num2++;
 		span[num2] = (6, typeof(UUIText));
+		num2++;
+		span[num2] = (7, typeof(UUISprite));
+		num2++;
+		span[num2] = (8, typeof(UUISprite));
 		ComponentRegisterInfos = list;
 	}
 
 	protected override void OnStart()
 	{
-		RoleLayout = new GenericLayout<WheelTowerResultRoleItem, int>((UUILayoutBase)(object)GetHorizontalLayout(1), () => new WheelTowerResultRoleItem());
+		_roleLayout = new GenericLayout<WheelTowerResultRoleItem, int>((UUILayoutBase)(object)GetHorizontalLayout(1), () => new WheelTowerResultRoleItem());
 	}
 
 	[AsyncStateMachine(typeof(_003CRefreshAsync_003Ed__3))]

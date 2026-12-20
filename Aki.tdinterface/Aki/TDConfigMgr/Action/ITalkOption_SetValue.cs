@@ -34,5 +34,7 @@ public class ITalkOption_SetValue
 
 	public bool? HiddenOption;
 
+	public ITalkOptionFocusPerformance? FocusPerformance;
+
 	public string? EdOptionComment;
 }

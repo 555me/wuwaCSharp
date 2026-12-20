@@ -12,19 +12,19 @@ public sealed class TrapDefenseBuyShopProductRequest : IMessage<TrapDefenseBuySh
 	public enum ProductOneofCase
 	{
 		None = 0,
-		BdGroupConfigId = 3,
-		ItemConfigId = 13
+		BdGroupConfigId = 10,
+		ItemConfigId = 14
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuyCountFieldNumber = 7;
+	public const int BuyCountFieldNumber = 8;
 
 	private int buyCount_;
 
-	public const int BdGroupConfigIdFieldNumber = 3;
+	public const int BdGroupConfigIdFieldNumber = 10;
 
-	public const int ItemConfigIdFieldNumber = 13;
+	public const int ItemConfigIdFieldNumber = 14;
 
 	private object product_;
 
@@ -247,19 +247,19 @@ public sealed class TrapDefenseBuyShopProductRequest : IMessage<TrapDefenseBuySh
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HasBdGroupConfigId)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(BdGroupConfigId);
-		}
 		if (BuyCount != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(BuyCount);
+		}
+		if (HasBdGroupConfigId)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(BdGroupConfigId);
 		}
 		if (HasItemConfigId)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(ItemConfigId);
 		}
 		if (_unknownFields != null)
@@ -334,13 +334,13 @@ public sealed class TrapDefenseBuyShopProductRequest : IMessage<TrapDefenseBuySh
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				BdGroupConfigId = input.ReadInt32();
-				break;
-			case 56u:
+			case 64u:
 				BuyCount = input.ReadInt32();
 				break;
-			case 104u:
+			case 80u:
+				BdGroupConfigId = input.ReadInt32();
+				break;
+			case 112u:
 				ItemConfigId = input.ReadInt32();
 				break;
 			}

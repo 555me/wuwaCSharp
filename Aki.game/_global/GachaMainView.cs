@@ -76,7 +76,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEnsureDiscountItems_003Ed__71 : IAsyncStateMachine
+	private struct _003CEnsureDiscountItems_003Ed__74 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -134,7 +134,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnsureDiscountItems_003Ed__71>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnsureDiscountItems_003Ed__74>(ref val, ref this);
 						return;
 					}
 					goto IL_00ff;
@@ -515,7 +515,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitBackGroundItem_003Ed__74 : IAsyncStateMachine
+	private struct _003CInitBackGroundItem_003Ed__77 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -556,7 +556,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<GachaPoolItem>, _003CInitBackGroundItem_003Ed__74>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<GachaPoolItem>, _003CInitBackGroundItem_003Ed__77>(ref val, ref this);
 						return;
 					}
 				}
@@ -618,7 +618,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitSpineBackgroundItem_003Ed__75 : IAsyncStateMachine
+	private struct _003CInitSpineBackgroundItem_003Ed__78 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -659,7 +659,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<GachaPoolItem>, _003CInitSpineBackgroundItem_003Ed__75>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<GachaPoolItem>, _003CInitSpineBackgroundItem_003Ed__78>(ref val, ref this);
 						return;
 					}
 				}
@@ -721,7 +721,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__55 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__57 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -793,7 +793,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__57>(ref val, ref this);
 						return;
 					}
 					goto IL_00fe;
@@ -829,7 +829,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__57>(ref val, ref this);
 						return;
 					}
 					break;
@@ -850,7 +850,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__57>(ref val, ref this);
 						return;
 					}
 					goto IL_01eb;
@@ -891,7 +891,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshCurrency_003Ed__67 : IAsyncStateMachine
+	private struct _003CRefreshCurrency_003Ed__70 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -937,7 +937,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCurrency_003Ed__67>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCurrency_003Ed__70>(ref val, ref this);
 						return;
 					}
 					goto IL_00bc;
@@ -987,7 +987,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshDiscountList_003Ed__70 : IAsyncStateMachine
+	private struct _003CRefreshDiscountList_003Ed__73 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1037,7 +1037,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshDiscountList_003Ed__70>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshDiscountList_003Ed__73>(ref val, ref this);
 							return;
 						}
 						goto IL_0119;
@@ -1109,7 +1109,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshGachaAccumulateBtn_003Ed__63 : IAsyncStateMachine
+	private struct _003CRefreshGachaAccumulateBtn_003Ed__66 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1185,7 +1185,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaAccumulateBtn_003Ed__63>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaAccumulateBtn_003Ed__66>(ref val, ref this);
 									return;
 								}
 								goto IL_00e3;
@@ -1209,7 +1209,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaAccumulateBtn_003Ed__63>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaAccumulateBtn_003Ed__66>(ref val, ref this);
 					return;
 				}
 				goto IL_0153;
@@ -1246,7 +1246,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshGachaInfoAsync_003Ed__62 : IAsyncStateMachine
+	private struct _003CRefreshGachaInfoAsync_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1256,57 +1256,69 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 		public bool gachaAccumulateAnimate;
 
+		private Nullable _003CgachaViewInfoConfig_003E5__2;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0252: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0184: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
 			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0212: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0217: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0233: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			GachaMainView gachaMainView = _003C_003E4__this;
 			try
 			{
 				UniTask val2;
 				Awaiter val;
-				Nullable gachaViewInfo;
 				GachaViewInfo value;
 				switch (num)
 				{
@@ -1318,36 +1330,65 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__62>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__64>(ref val, ref this);
 						return;
 					}
-					goto IL_008c;
+					goto IL_008f;
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_008c;
+					goto IL_008f;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00f1;
+					goto IL_00f3;
 				case 2:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0178;
+					goto IL_017b;
 				case 3:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_01f4;
+				case 4:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_01e6;
+						goto IL_0268;
 					}
-					IL_0178:
+					IL_017b:
 					val.GetResult();
-					break;
-					IL_008c:
+					value = _003CgachaViewInfoConfig_003E5__2.Value;
+					if (StringUtils.IsBlank(value.SpinePrefabResource))
+					{
+						val2 = gachaMainView.InitBackGroundItem();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 3);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__64>(ref val, ref this);
+							return;
+						}
+						goto IL_01f4;
+					}
+					value = _003CgachaViewInfoConfig_003E5__2.Value;
+					val2 = gachaMainView.InitSpineBackgroundItem(value.SpinePrefabResource);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 4);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__64>(ref val, ref this);
+						return;
+					}
+					goto IL_0268;
+					IL_008f:
 					val.GetResult();
 					val2 = gachaMainView.RefreshGachaAccumulateBtn(gachaAccumulateAnimate);
 					val = val2.GetAwaiter();
@@ -1355,41 +1396,30 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__62>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__64>(ref val, ref this);
 						return;
 					}
-					goto IL_00f1;
-					IL_01e6:
+					goto IL_00f3;
+					IL_01f4:
 					val.GetResult();
 					break;
-					IL_00f1:
+					IL_00f3:
 					val.GetResult();
-					gachaViewInfo = GachaConfig.Instance.GetGachaViewInfo(gachaMainView.CurShowPoolId);
-					value = gachaViewInfo.Value;
-					if (StringUtils.IsBlank(value.SpinePrefabResource))
-					{
-						val2 = gachaMainView.InitBackGroundItem();
-						val = val2.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 2);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__62>(ref val, ref this);
-							return;
-						}
-						goto IL_0178;
-					}
-					value = gachaViewInfo.Value;
-					val2 = gachaMainView.InitSpineBackgroundItem(value.SpinePrefabResource);
+					_003CgachaViewInfoConfig_003E5__2 = GachaConfig.Instance.GetGachaViewInfo(gachaMainView.CurShowPoolId);
+					value = _003CgachaViewInfoConfig_003E5__2.Value;
+					val2 = gachaMainView.RefreshShopIconAsync(value.ShopPrefabPath);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
-						num = (_003C_003E1__state = 3);
+						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__62>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaInfoAsync_003Ed__64>(ref val, ref this);
 						return;
 					}
-					goto IL_01e6;
+					goto IL_017b;
+					IL_0268:
+					val.GetResult();
+					break;
 				}
 				gachaMainView.RefreshGachaBtn();
 				gachaMainView.RefreshDetail();
@@ -1400,10 +1430,12 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
+				_003CgachaViewInfoConfig_003E5__2 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003CgachaViewInfoConfig_003E5__2 = null;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -1428,7 +1460,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshGachaTagAsync_003Ed__79 : IAsyncStateMachine
+	private struct _003CRefreshGachaTagAsync_003Ed__82 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1505,7 +1537,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaTagAsync_003Ed__79>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaTagAsync_003Ed__82>(ref val, ref this);
 						return;
 					}
 					goto IL_0128;
@@ -1519,7 +1551,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaTagAsync_003Ed__79>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaTagAsync_003Ed__82>(ref val, ref this);
 					return;
 				}
 				goto IL_018d;
@@ -1558,7 +1590,139 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSelectGachaTagByIndexAsync_003Ed__84 : IAsyncStateMachine
+	private struct _003CRefreshShopIconAsync_003Ed__65 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public GachaMainView _003C_003E4__this;
+
+		public string path;
+
+		private UiPanelBase _003Citem_003E5__2;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			GachaMainView gachaMainView = _003C_003E4__this;
+			try
+			{
+				if (num == 0)
+				{
+					goto IL_00b9;
+				}
+				gachaMainView.CurrentShopPrefabPath = path;
+				Dictionary<string, UiPanelBase>.Enumerator enumerator = gachaMainView.ShopIconItems.GetEnumerator();
+				try
+				{
+					while (enumerator.MoveNext())
+					{
+						KeyValuePair<string, UiPanelBase> current = enumerator.Current;
+						current.Value.SetUiActive(current.Key == path);
+					}
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+					}
+				}
+				if (!StringUtils.IsBlank(path) && !gachaMainView.ShopIconItems.ContainsKey(path))
+				{
+					_003Citem_003E5__2 = new UiPanelBase();
+					gachaMainView.ShopIconItems.Add(path, _003Citem_003E5__2);
+					goto IL_00b9;
+				}
+				goto end_IL_000e;
+				IL_00b9:
+				try
+				{
+					Awaiter val2;
+					if (num != 0)
+					{
+						UniTask val = _003Citem_003E5__2.CreateThenShowByPathAsync(path, ((ULGUIBehaviour)gachaMainView.GetButton(1)).RootUIComp.Get());
+						val2 = val.GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshShopIconAsync_003Ed__65>(ref val2, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val2 = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					val2.GetResult();
+				}
+				catch
+				{
+					gachaMainView.ShopIconItems.Remove(path);
+					_003Citem_003E5__2.Destroy();
+					throw;
+				}
+				if (gachaMainView.IsDestroyOrDestroying)
+				{
+					_003Citem_003E5__2.Destroy();
+				}
+				else
+				{
+					_003Citem_003E5__2.SetUiActive(path == gachaMainView.CurrentShopPrefabPath);
+				}
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003Citem_003E5__2 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003Citem_003E5__2 = null;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CSelectGachaTagByIndexAsync_003Ed__87 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1602,7 +1766,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSelectGachaTagByIndexAsync_003Ed__84>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSelectGachaTagByIndexAsync_003Ed__87>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1657,6 +1821,10 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private readonly Dictionary<GachaDefine.EGachaViewType, GachaPoolItem> GachaPoolItemMap = new Dictionary<GachaDefine.EGachaViewType, GachaPoolItem>();
 
 	private readonly Dictionary<int, GachaPoolItem> SpineGachaPoolItemMap = new Dictionary<int, GachaPoolItem>();
+
+	private readonly Dictionary<string, UiPanelBase> ShopIconItems = new Dictionary<string, UiPanelBase>();
+
+	private string? CurrentShopPrefabPath;
 
 	private GenericScrollViewNew<GachaTagItem, GachaPoolData>? GachaTagScrollView;
 
@@ -1944,7 +2112,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		if (CurGachaInfo == null)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)35, "OnHelpBtnClick CurGachaInfo is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)35, "OnHelpBtnClick CurGachaInfo is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (CurGachaInfo.UsePoolId == 0)
@@ -1984,7 +2152,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			string url = CdnServerDebugConfig.Instance.TryGetGachaRecordDebugUrl(urlPattern, gachaRecordUrlPrefix, LoginModel.Instance.GetServerId());
 			if (KuroSdkController.Instance.CanUseSdk())
 			{
-				KuroSdkController.Instance.OpenWebView("", url, isLandscape: true, transparent: true);
+				KuroSdkController.Instance.OpenWebView("", url, isLandscape: true, WebViewOpenSource.GachaRecord);
 			}
 			else
 			{
@@ -2091,17 +2259,17 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__55))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__57))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__55 obj = default;
+		_003COnBeforeStartAsync_003Ed__57 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__57>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2192,43 +2360,65 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshGachaInfoAsync_003Ed__62))]
+	[AsyncStateMachine(typeof(_003CRefreshGachaInfoAsync_003Ed__64))]
 	private UniTask RefreshGachaInfoAsync(bool gachaAccumulateAnimate = true)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshGachaInfoAsync_003Ed__62 obj = default;
+		_003CRefreshGachaInfoAsync_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.gachaAccumulateAnimate = gachaAccumulateAnimate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshGachaInfoAsync_003Ed__62>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshGachaInfoAsync_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshGachaAccumulateBtn_003Ed__63))]
+	[AsyncStateMachine(typeof(_003CRefreshShopIconAsync_003Ed__65))]
+	private UniTask RefreshShopIconAsync(string? path)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CRefreshShopIconAsync_003Ed__65 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.path = path;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CRefreshShopIconAsync_003Ed__65>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CRefreshGachaAccumulateBtn_003Ed__66))]
 	private UniTask RefreshGachaAccumulateBtn(bool needAnimate = true)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshGachaAccumulateBtn_003Ed__63 obj = default;
+		_003CRefreshGachaAccumulateBtn_003Ed__66 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.needAnimate = needAnimate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshGachaAccumulateBtn_003Ed__63>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshGachaAccumulateBtn_003Ed__66>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	private void AutoOpenGachaAccumulateTips()
 	{
 		int gachaAccumulateId = CurGachaInfo.GachaAccumulateId;
-		if (gachaAccumulateId != 0 && GachaAccumulateModel.Instance.IfGachaAccumulateNeedAutoOpenTips(gachaAccumulateId))
+		if (gachaAccumulateId != 0)
 		{
-			UiManager.Instance.OpenView(EUiViewName.GachaAccumulateBonusView, gachaAccumulateId);
-			GachaAccumulateModel.Instance.SaveGachaAccumulateAutoOpenTips(gachaAccumulateId);
+			if (GachaAccumulateModel.Instance.IfGachaAccumulateNeedAutoOpenTips(gachaAccumulateId))
+			{
+				UiManager.Instance.OpenView(EUiViewName.GachaAccumulateBonusView, gachaAccumulateId);
+				GachaAccumulateModel.Instance.SaveGachaAccumulateAutoOpenTips(gachaAccumulateId);
+			}
+			else if (GachaAccumulateModel.Instance.IfGachaAccumulateNeedAutoOpenTipsByReward(gachaAccumulateId))
+			{
+				UiManager.Instance.OpenView(EUiViewName.GachaAccumulateBonusView, gachaAccumulateId);
+			}
 		}
 	}
 
@@ -2272,17 +2462,17 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshCurrency_003Ed__67))]
+	[AsyncStateMachine(typeof(_003CRefreshCurrency_003Ed__70))]
 	private UniTask RefreshCurrency()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshCurrency_003Ed__67 obj = default;
+		_003CRefreshCurrency_003Ed__70 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshCurrency_003Ed__67>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshCurrency_003Ed__70>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2369,32 +2559,32 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		SelectBtnTagItemA.SetLocalText("SaleTag_2", gachaTagInfo.DiscountPct.Value);
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshDiscountList_003Ed__70))]
+	[AsyncStateMachine(typeof(_003CRefreshDiscountList_003Ed__73))]
 	private UniTask RefreshDiscountList()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshDiscountList_003Ed__70 obj = default;
+		_003CRefreshDiscountList_003Ed__73 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshDiscountList_003Ed__70>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshDiscountList_003Ed__73>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CEnsureDiscountItems_003Ed__71))]
+	[AsyncStateMachine(typeof(_003CEnsureDiscountItems_003Ed__74))]
 	private UniTask EnsureDiscountItems(int count)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CEnsureDiscountItems_003Ed__71 obj = default;
+		_003CEnsureDiscountItems_003Ed__74 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.count = count;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEnsureDiscountItems_003Ed__71>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEnsureDiscountItems_003Ed__74>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2446,32 +2636,32 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInitBackGroundItem_003Ed__74))]
+	[AsyncStateMachine(typeof(_003CInitBackGroundItem_003Ed__77))]
 	private UniTask InitBackGroundItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitBackGroundItem_003Ed__74 obj = default;
+		_003CInitBackGroundItem_003Ed__77 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitBackGroundItem_003Ed__74>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitBackGroundItem_003Ed__77>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitSpineBackgroundItem_003Ed__75))]
+	[AsyncStateMachine(typeof(_003CInitSpineBackgroundItem_003Ed__78))]
 	private UniTask InitSpineBackgroundItem(string resourceId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitSpineBackgroundItem_003Ed__75 obj = default;
+		_003CInitSpineBackgroundItem_003Ed__78 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.resourceId = resourceId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitSpineBackgroundItem_003Ed__75>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitSpineBackgroundItem_003Ed__78>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2613,17 +2803,17 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshGachaTagAsync_003Ed__79))]
+	[AsyncStateMachine(typeof(_003CRefreshGachaTagAsync_003Ed__82))]
 	private UniTask RefreshGachaTagAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshGachaTagAsync_003Ed__79 obj = default;
+		_003CRefreshGachaTagAsync_003Ed__82 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshGachaTagAsync_003Ed__79>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshGachaTagAsync_003Ed__82>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2662,18 +2852,18 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSelectGachaTagByIndexAsync_003Ed__84))]
+	[AsyncStateMachine(typeof(_003CSelectGachaTagByIndexAsync_003Ed__87))]
 	private UniTask SelectGachaTagByIndexAsync(int gridIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSelectGachaTagByIndexAsync_003Ed__84 obj = default;
+		_003CSelectGachaTagByIndexAsync_003Ed__87 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.gridIndex = gridIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSelectGachaTagByIndexAsync_003Ed__84>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSelectGachaTagByIndexAsync_003Ed__87>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2749,6 +2939,12 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnBeforeDestroy()
 	{
+		CurrentShopPrefabPath = null;
+		foreach (UiPanelBase value in ShopIconItems.Values)
+		{
+			value.Destroy();
+		}
+		ShopIconItems.Clear();
 		if (CountDownTimerHandle != null)
 		{
 			TimerSystem.Instance.Remove(CountDownTimerHandle);
@@ -2776,7 +2972,7 @@ public class GachaMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			UUIItem rootItem = GachaBtn1.GetRootItem();
 			return new UUIItem[2] { rootItem, rootItem };
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 		return null;
 	}
 }

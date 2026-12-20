@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class AudioController : Singleton, ITickable
 {
@@ -159,7 +158,7 @@ public class AudioController : Singleton, ITickable
 		}
 		else
 		{
-			value = (isFollow ? UAkGameplayStatics.PostEvent(audioEvent, rootActor, callbackMask.GetValueOrDefault(), ref postEventCallback, bStopWhenAttachedToDestroyed == true, eventName) : UAkGameplayStatics.D_PostEventAtLocation(audioEvent, rootActor.D_K2_GetActorLocation(), new FRotator(0f, 0f, 0f), eventName, (UObject)(object)UObjectExtensions.GetWorld((UObject)(object)rootActor)));
+			value = (isFollow ? UAkGameplayStatics.PostEvent(audioEvent, rootActor, callbackMask.GetValueOrDefault(), ref postEventCallback, bStopWhenAttachedToDestroyed == true, eventName) : UAkGameplayStatics.D_PostEventAtLocation(audioEvent, rootActor.D_K2_GetActorLocation(), new FRotator(0f, 0f, 0f), eventName, (UObject)(object)UObjectGlobals.GetWorld((UObject)(object)rootActor)));
 		}
 		return value;
 	}
@@ -181,7 +180,7 @@ public class AudioController : Singleton, ITickable
 		}
 		if (!isFollow)
 		{
-			return UAkGameplayStatics.D_PostEventAtLocation(audioEvent, ((USceneComponent)component).D_K2_GetComponentLocation(), new FRotator(0f, 0f, 0f), "", (UObject)(object)UObjectExtensions.GetWorld((UObject)(object)component));
+			return UAkGameplayStatics.D_PostEventAtLocation(audioEvent, ((USceneComponent)component).D_K2_GetComponentLocation(), new FRotator(0f, 0f, 0f), "", (UObject)(object)UObjectGlobals.GetWorld((UObject)(object)component));
 		}
 		return ((UAkGameObject)component).PostAkEvent(audioEvent, callbackMask.Value, ref postEventCallback, ((UnrealUObject)audioEvent).GetName());
 	}
@@ -313,7 +312,7 @@ public class AudioController : Singleton, ITickable
 			else
 			{
 				int num = 0;
-				num = ((rootActor == null) ? audioEvent.PostOnActor((AActor)null, ref postEventCallback, callbackMask.GetValueOrDefault(), false) : (isFollow ? UAkGameplayStatics.PostEvent(audioEvent, rootActor, callbackMask.Value, ref postEventCallback, bStopWhenAttachedToDestroyed == true, "") : UAkGameplayStatics.D_PostEventAtLocation(audioEvent, rootActor.D_K2_GetActorLocation(), new FRotator(0f, 0f, 0f), "", (UObject)(object)UObjectExtensions.GetWorld((UObject)(object)rootActor))));
+				num = ((rootActor == null) ? audioEvent.PostOnActor((AActor)null, ref postEventCallback, callbackMask.GetValueOrDefault(), false) : (isFollow ? UAkGameplayStatics.PostEvent(audioEvent, rootActor, callbackMask.Value, ref postEventCallback, bStopWhenAttachedToDestroyed == true, "") : UAkGameplayStatics.D_PostEventAtLocation(audioEvent, rootActor.D_K2_GetActorLocation(), new FRotator(0f, 0f, 0f), "", (UObject)(object)UObjectGlobals.GetWorld((UObject)(object)rootActor))));
 				if (callback != null)
 				{
 					callback(audioEvent, num);

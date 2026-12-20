@@ -11,7 +11,7 @@ public sealed class FishingEntrustTraceRequest : IMessage<FishingEntrustTraceReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntrustIdFieldNumber = 15;
+	public const int EntrustIdFieldNumber = 11;
 
 	private int entrustId_;
 
@@ -126,7 +126,7 @@ public sealed class FishingEntrustTraceRequest : IMessage<FishingEntrustTraceReq
 	{
 		if (EntrustId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(EntrustId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FishingEntrustTraceRequest : IMessage<FishingEntrustTraceReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

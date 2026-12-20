@@ -13,9 +13,9 @@ public sealed class MotorParkourLevelRewardUpdateNotify : IMessage<MotorParkourL
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorParkourLevelInfosFieldNumber = 12;
+	public const int MotorParkourLevelInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<MotorParkourLevelInfo> _repeated_motorParkourLevelInfos_codec = FieldCodec.ForMessage<MotorParkourLevelInfo>(98u, MotorParkourLevelInfo.Parser);
+	private static readonly FieldCodec<MotorParkourLevelInfo> _repeated_motorParkourLevelInfos_codec = FieldCodec.ForMessage<MotorParkourLevelInfo>(26u, MotorParkourLevelInfo.Parser);
 
 	private readonly RepeatedField<MotorParkourLevelInfo> motorParkourLevelInfos_ = new RepeatedField<MotorParkourLevelInfo>();
 
@@ -160,7 +160,7 @@ public sealed class MotorParkourLevelRewardUpdateNotify : IMessage<MotorParkourL
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

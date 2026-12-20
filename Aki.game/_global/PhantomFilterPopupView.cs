@@ -46,7 +46,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteBatchDeprecate_003Ed__52 : IAsyncStateMachine
+	private struct _003CExecuteBatchDeprecate_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -83,7 +83,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteBatchDeprecate_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteBatchDeprecate_003Ed__53>(ref val, ref this);
 						return;
 					}
 				}
@@ -130,7 +130,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteBatchLock_003Ed__53 : IAsyncStateMachine
+	private struct _003CExecuteBatchLock_003Ed__54 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -167,7 +167,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteBatchLock_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteBatchLock_003Ed__54>(ref val, ref this);
 						return;
 					}
 				}
@@ -214,7 +214,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitSuitFilter_003Ed__40 : IAsyncStateMachine
+	private struct _003CInitSuitFilter_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -249,7 +249,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitSuitFilter_003Ed__40>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitSuitFilter_003Ed__41>(ref val2, ref this);
 						return;
 					}
 				}
@@ -292,7 +292,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__18 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -344,7 +344,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__17>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val2, ref this);
 						return;
 					}
 				}
@@ -398,6 +398,8 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	private readonly List<int> FetterSuitFilterArray = new List<int>();
 
 	private readonly Dictionary<int, int> FetterSortIdMap = new Dictionary<int, int>();
+
+	private readonly Dictionary<int, int> FetterCountMap = new Dictionary<int, int>();
 
 	private int CurrentSelectSuitIndex;
 
@@ -457,17 +459,17 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__17))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__18))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__17 obj = default;
+		_003COnBeforeStartAsync_003Ed__18 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__18>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -834,17 +836,17 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		MainPropertiesLayout?.RefreshByData(list);
 	}
 
-	[AsyncStateMachine(typeof(_003CInitSuitFilter_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CInitSuitFilter_003Ed__41))]
 	private UniTask InitSuitFilter()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitSuitFilter_003Ed__40 obj = default;
+		_003CInitSuitFilter_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitSuitFilter_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitSuitFilter_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -886,6 +888,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 		CommonDropDown.SetOnSelectCall(OnDropDownSelectCall);
 		CommonDropDown.SetShowType(ECommonDropDownShowType.Down);
+		PhantomBattleModel.Instance.FillVisionSortUseCountMap(FetterCountMap);
 		CommonDropDown.InitScroll(FetterSuitFilterArray, GetDropDownTextId, CurrentSelectSuitIndex);
 	}
 
@@ -906,7 +909,7 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private VisionEquipmentDropDownItem CreateDropDownItem(UUIItem uiItem, int data)
 	{
-		return new VisionEquipmentDropDownItem(uiItem);
+		return new VisionEquipmentDropDownItem(uiItem, FetterCountMap);
 	}
 
 	private VisionEquipmentDropDownTitleItem CreateTitleItem(UUIItem uiItem)
@@ -1054,33 +1057,33 @@ public class PhantomFilterPopupView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		UiManager.Instance.OpenView(EUiViewName.PhantomBatchConfirmPopupView, param);
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteBatchDeprecate_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CExecuteBatchDeprecate_003Ed__53))]
 	private UniTask ExecuteBatchDeprecate(List<int> uniqueIdList, bool isDeprecate)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteBatchDeprecate_003Ed__52 obj = default;
+		_003CExecuteBatchDeprecate_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.uniqueIdList = uniqueIdList;
 		obj.isDeprecate = isDeprecate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteBatchDeprecate_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteBatchDeprecate_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteBatchLock_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CExecuteBatchLock_003Ed__54))]
 	private UniTask ExecuteBatchLock(List<int> uniqueIdList, bool isLock)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteBatchLock_003Ed__53 obj = default;
+		_003CExecuteBatchLock_003Ed__54 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.uniqueIdList = uniqueIdList;
 		obj.isLock = isLock;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteBatchLock_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteBatchLock_003Ed__54>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

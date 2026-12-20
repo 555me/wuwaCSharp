@@ -60,7 +60,7 @@ public class LevelFuncFlagModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("funcFlagId", funcFlagId);
 			buffer[1] = ("enable", enable);
-			instance.Info((ELogModule)48, (ELogAuthor)40, "关卡功能标记更新", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)50, (ELogAuthor)40, "关卡功能标记更新", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.OnLevelFuncFlagChanged, funcFlagId, enable);
 		}
 	}

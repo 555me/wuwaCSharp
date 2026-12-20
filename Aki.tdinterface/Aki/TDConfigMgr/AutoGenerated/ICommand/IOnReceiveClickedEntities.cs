@@ -7,4 +7,6 @@ public class IOnReceiveClickedEntities : IEditorCommandBase
 	public int LevelId;
 
 	public List<int> Entities;
+
+	public List<IRuntimePrefabEntityId> RuntimePrefabEntities;
 }

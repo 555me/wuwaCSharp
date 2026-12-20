@@ -11,11 +11,11 @@ public sealed class RogueArchiveSaveResponse : IMessage<RogueArchiveSaveResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int SaveTimeFieldNumber = 9;
+	public const int SaveTimeFieldNumber = 13;
 
 	private long saveTime_;
 
@@ -151,15 +151,15 @@ public sealed class RogueArchiveSaveResponse : IMessage<RogueArchiveSaveResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SaveTime != 0L)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(SaveTime);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (SaveTime != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(SaveTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueArchiveSaveResponse : IMessage<RogueArchiveSaveResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				SaveTime = input.ReadInt64();
-				break;
-			case 120u:
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 104u:
+				SaveTime = input.ReadInt64();
 				break;
 			}
 		}

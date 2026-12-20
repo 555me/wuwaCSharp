@@ -13,13 +13,13 @@ public sealed class BuffItemUpdateNotify : IMessage<BuffItemUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuffItemFieldNumber = 3;
+	public const int BuffItemFieldNumber = 15;
 
 	private BuffItem buffItem_;
 
-	public const int EquipItemListFieldNumber = 9;
+	public const int EquipItemListFieldNumber = 7;
 
-	private static readonly FieldCodec<EquipBuffItem> _repeated_equipItemList_codec = FieldCodec.ForMessage<EquipBuffItem>(74u, EquipBuffItem.Parser);
+	private static readonly FieldCodec<EquipBuffItem> _repeated_equipItemList_codec = FieldCodec.ForMessage<EquipBuffItem>(58u, EquipBuffItem.Parser);
 
 	private readonly RepeatedField<EquipBuffItem> equipItemList_ = new RepeatedField<EquipBuffItem>();
 
@@ -142,12 +142,12 @@ public sealed class BuffItemUpdateNotify : IMessage<BuffItemUpdateNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		equipItemList_.WriteTo(ref output, _repeated_equipItemList_codec);
 		if (buffItem_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)BuffItem);
 		}
-		equipItemList_.WriteTo(ref output, _repeated_equipItemList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -210,15 +210,15 @@ public sealed class BuffItemUpdateNotify : IMessage<BuffItemUpdateNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 58u:
+				equipItemList_.AddEntriesFrom(ref input, _repeated_equipItemList_codec);
+				break;
+			case 122u:
 				if (buffItem_ == null)
 				{
 					BuffItem = new BuffItem();
 				}
 				input.ReadMessage((IMessage)(object)BuffItem);
-				break;
-			case 74u:
-				equipItemList_.AddEntriesFrom(ref input, _repeated_equipItemList_codec);
 				break;
 			}
 		}

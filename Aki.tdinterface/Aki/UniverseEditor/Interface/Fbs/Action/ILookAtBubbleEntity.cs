@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -36,11 +34,6 @@ public struct ILookAtBubbleEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILookAtBubbleEntity GetRootAsILookAtBubbleEntity(ByteBuffer _bb)
 	{
 		return GetRootAsILookAtBubbleEntity(_bb, default);
@@ -72,122 +65,5 @@ public struct ILookAtBubbleEntity : IFlatbufferObject
 			return null;
 		}
 		return default(ILookAtBubbleEntityConfig).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<ILookAtBubbleEntity> CreateILookAtBubbleEntity(FlatBufferBuilder builder, EDefaultLookAtType Type = EDefaultLookAtType.LookAtBubbleEntity, VectorOffset BubbleEntityConfigOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddBubbleEntityConfig(builder, BubbleEntityConfigOffset);
-		AddType(builder, Type);
-		return EndILookAtBubbleEntity(builder);
-	}
-
-	public static void StartILookAtBubbleEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDefaultLookAtType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBubbleEntityConfig(FlatBufferBuilder builder, VectorOffset bubbleEntityConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, bubbleEntityConfigOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateBubbleEntityConfigVector(FlatBufferBuilder builder, Offset<ILookAtBubbleEntityConfig>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBubbleEntityConfigVectorBlock(FlatBufferBuilder builder, Offset<ILookAtBubbleEntityConfig>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<ILookAtBubbleEntityConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBubbleEntityConfigVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<ILookAtBubbleEntityConfig>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<ILookAtBubbleEntityConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBubbleEntityConfigVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<ILookAtBubbleEntityConfig>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartBubbleEntityConfigVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<ILookAtBubbleEntity> EndILookAtBubbleEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILookAtBubbleEntity>(builder.EndTable());
-	}
-
-	public ILookAtBubbleEntityT UnPack()
-	{
-		ILookAtBubbleEntityT lookAtBubbleEntityT = new ILookAtBubbleEntityT();
-		UnPackTo(lookAtBubbleEntityT);
-		return lookAtBubbleEntityT;
-	}
-
-	public void UnPackTo(ILookAtBubbleEntityT _o)
-	{
-		_o.Type = Type;
-		_o.BubbleEntityConfig = new List<ILookAtBubbleEntityConfigT>();
-		for (int i = 0; i < BubbleEntityConfigLength; i++)
-		{
-			_o.BubbleEntityConfig.Add(BubbleEntityConfig(i).HasValue ? BubbleEntityConfig(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<ILookAtBubbleEntity> Pack(FlatBufferBuilder builder, ILookAtBubbleEntityT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset bubbleEntityConfigOffset = default;
-		if (_o.BubbleEntityConfig != null)
-		{
-			Offset<ILookAtBubbleEntityConfig>[] array = new Offset<ILookAtBubbleEntityConfig>[_o.BubbleEntityConfig.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = ILookAtBubbleEntityConfig.Pack(builder, _o.BubbleEntityConfig[i]);
-			}
-			bubbleEntityConfigOffset = CreateBubbleEntityConfigVector(builder, array);
-		}
-		return CreateILookAtBubbleEntity(builder, _o.Type, bubbleEntityConfigOffset);
 	}
 }

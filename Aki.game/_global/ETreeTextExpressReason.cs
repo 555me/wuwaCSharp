@@ -6,5 +6,6 @@ public enum ETreeTextExpressReason
 	TextOccupation,
 	Online,
 	DrivingStateChange,
-	OnFishingSailing
+	OnFishingSailing,
+	UpdateShow
 }

@@ -50,7 +50,7 @@ public class GamepadPsFeedbackData
 			buffer[0] = ("reason", reason.ToString());
 			buffer[1] = ("mode", ((object)mode/*cast due to constrained. prefix*/).ToString());
 			buffer[2] = ("path", path);
-			instance.Info((ELogModule)283, (ELogAuthor)10, "添加Ps5手柄高级震动", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)286, (ELogAuthor)10, "添加Ps5手柄高级震动", (ReadOnlySpan<(string, object)>)buffer);
 			value = new FeedbackInfo(reason, mode, path);
 		}
 		else
@@ -60,7 +60,7 @@ public class GamepadPsFeedbackData
 			buffer2[0] = ("reason", reason.ToString());
 			buffer2[1] = ("mode", ((object)mode/*cast due to constrained. prefix*/).ToString());
 			buffer2[2] = ("path", path);
-			instance2.Info((ELogModule)283, (ELogAuthor)10, "刷新Ps5手柄高级震动", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)286, (ELogAuthor)10, "刷新Ps5手柄高级震动", (ReadOnlySpan<(string, object)>)buffer2);
 			value.Mode = mode;
 			value.Path = path;
 		}
@@ -72,14 +72,14 @@ public class GamepadPsFeedbackData
 		bool flag = FeedbackReasonSet.Remove(reason);
 		if (flag)
 		{
-			Log.Instance.Info((ELogModule)283, (ELogAuthor)10, "移除Ps5手柄高级震动", new ReadOnlySpan<(string, object)>(("reason", (object)reason.ToString())));
+			Log.Instance.Info((ELogModule)286, (ELogAuthor)10, "移除Ps5手柄高级震动", new ReadOnlySpan<(string, object)>(("reason", (object)reason.ToString())));
 		}
 		return flag;
 	}
 
 	public void ClearFeedbackReason()
 	{
-		Log.Instance.Info((ELogModule)283, (ELogAuthor)10, "清除Ps5手柄高级震动", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)286, (ELogAuthor)10, "清除Ps5手柄高级震动", default(ReadOnlySpan<(string, object)>));
 		FeedbackReasonSet.Clear();
 	}
 

@@ -11,7 +11,7 @@ public sealed class RogueResInstStartRequest : IMessage<RogueResInstStartRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 2;
+	public const int InstIdFieldNumber = 6;
 
 	private int instId_;
 
@@ -126,7 +126,7 @@ public sealed class RogueResInstStartRequest : IMessage<RogueResInstStartRequest
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueResInstStartRequest : IMessage<RogueResInstStartRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

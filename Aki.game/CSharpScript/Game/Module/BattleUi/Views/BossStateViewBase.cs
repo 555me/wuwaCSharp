@@ -30,6 +30,8 @@ public abstract class BossStateViewBase : BattleEntityChildView
 
 	protected bool HasFightTag;
 
+	protected bool HasScanTag;
+
 	protected bool OnlyShowInBattleState;
 
 	private Action<BossStateViewBase>? CheckValidCallback;
@@ -98,10 +100,8 @@ public abstract class BossStateViewBase : BattleEntityChildView
 		ListenForTagSignificantChanged(entity, GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪中"], OnFallDownTagChanged);
 		ListenForTagSignificantChanged(entity, GameplayTagDefine.EGameplayTagId["功能.功能制作.白条生效"], OnHardnessActivated);
 		ListenForTagSignificantChanged(entity, GameplayTagDefine.EGameplayTagId["功能.功能制作.狂暴生效"], OnRageActivated);
-		if (OnlyShowInBattleState)
-		{
-			ListenForTagSignificantChanged(entity, GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"], OnFightTagChanged);
-		}
+		ListenForTagSignificantChanged(entity, GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"], OnFightTagChanged);
+		ListenForTagSignificantChanged(entity, GameplayTagDefine.EGameplayTagId["角色.BaseRole.技能通用标识.扫描感应中"], OnScanTagChanged);
 		ListenForAttributeChanged(entity, (EAttributeType)79, OnHardnessChanged);
 		ListenForAttributeChanged(entity, (EAttributeType)128, OnHardnessChanged);
 		ListenForAttributeChanged(entity, (EAttributeType)127, OnHardnessChanged);
@@ -192,6 +192,23 @@ public abstract class BossStateViewBase : BattleEntityChildView
 	{
 		HasFightTag = bTagExists;
 		RefreshHidden();
+		if (bTagExists)
+		{
+			OnFightOrScanTagActivated();
+		}
+	}
+
+	private void OnScanTagChanged(int tagId, bool bTagExists)
+	{
+		HasScanTag = bTagExists;
+		if (bTagExists)
+		{
+			OnFightOrScanTagActivated();
+		}
+	}
+
+	protected virtual void OnFightOrScanTagActivated()
+	{
 	}
 
 	protected void OnHardnessAttributeChanged()
@@ -270,6 +287,7 @@ public abstract class BossStateViewBase : BattleEntityChildView
 		HasHiddenTag = baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.隐藏状态条"]) ?? false;
 		HasFallDownTag = baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪中"]) ?? false;
 		HasFightTag = baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"]) ?? false;
+		HasScanTag = baseTagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.BaseRole.技能通用标识.扫描感应中"]) ?? false;
 	}
 
 	public void RefreshHidden()

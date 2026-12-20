@@ -40,6 +40,10 @@ public readonly struct EAddHatredReason : IEquatable<EAddHatredReason>
 
 	public static readonly EAddHatredReason Shared = new EAddHatredReason("Shared");
 
+	public const string SyncFromPlayer_Value = "SyncFromPlayer";
+
+	public static readonly EAddHatredReason SyncFromPlayer = new EAddHatredReason("SyncFromPlayer");
+
 	private EAddHatredReason(string value)
 	{
 		_Value = value;

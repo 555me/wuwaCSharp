@@ -5,6 +5,50 @@ using Aki.Protocol;
 
 public class CharacterAttributeTypes : IStaticVariableResetter
 {
+	public enum ESegmentIndex
+	{
+		Normal
+	}
+
+	public readonly struct AttributeSegment
+	{
+		public string Name { get; }
+
+		public ESegmentIndex Index { get; }
+
+		public EAttributeType Base
+		{
+			[CompilerGenerated]
+			get
+			{
+				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+				return field;
+			}
+		}
+
+		public EAttributeType Max
+		{
+			[CompilerGenerated]
+			get
+			{
+				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+				return field;
+			}
+		}
+
+		public AttributeSegment(string name, ESegmentIndex index, EAttributeType baseId, EAttributeType maxId)
+		{
+			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+			Name = name;
+			Index = index;
+			Base = baseId;
+			Max = maxId;
+		}
+	}
+
 	public interface IModifier
 	{
 		ECalculationPolicyType Type { get; }
@@ -236,11 +280,39 @@ public class CharacterAttributeTypes : IStaticVariableResetter
 
 	public delegate void AttributeChangeListener(EAttributeType attrId, float newValue, float oldValue);
 
-	public const int ATTRIBUTE_ID_MAX = 143;
-
 	public const int PER_TEN_THOUSAND = 10000;
 
 	public const float DIVIDED_TEN_THOUSAND = 0.0001f;
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlyList<AttributeSegment> attributeSegments;
+
+	[StaticVariableRuleIgnore]
+	public static readonly int SEGMENT_COUNT;
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlyList<EAttributeType> normalAttributeIds;
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlyList<EAttributeType> allAttributeIds;
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlySet<EAttributeType> validAttributeIdSet;
+
+	[StaticVariableRuleIgnore]
+	private static readonly int ROUTE_TABLE_LENGTH;
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlyList<int> segmentLengths;
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlyList<int> segmentOfAttr;
+
+	[StaticVariableRuleIgnore]
+	public static readonly IReadOnlyList<int> localIndexOfAttr;
+
+	[StaticVariableRuleIgnore]
+	public static readonly int ATTRIBUTE_COUNT;
 
 	[StaticVariableRuleIgnore]
 	public static readonly List<EAttributeType> specialEnergyIds;
@@ -276,6 +348,21 @@ public class CharacterAttributeTypes : IStaticVariableResetter
 
 	static CharacterAttributeTypes()
 	{
+		//IL_0413: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041a: Expected I4, but got Unknown
+		//IL_041c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0423: Expected I4, but got Unknown
+		attributeSegments = new AttributeSegment[1]
+		{
+			new AttributeSegment("Normal", ESegmentIndex.Normal, (EAttributeType)0, (EAttributeType)148)
+		};
+		SEGMENT_COUNT = attributeSegments.Count;
+		normalAttributeIds = BuildSegmentIds(ESegmentIndex.Normal);
+		allAttributeIds = BuildAllAttributeIds();
+		validAttributeIdSet = new HashSet<EAttributeType>(allAttributeIds);
+		ROUTE_TABLE_LENGTH = ComputeRouteTableLength();
+		segmentLengths = BuildSegmentLengths();
+		ATTRIBUTE_COUNT = allAttributeIds.Count;
 		EAttributeType[] array = new EAttributeType[5];
 		RuntimeHelpers.InitializeArray(array, __ldtoken(_003CPrivateImplementationDetails_003E._7A8C53659DAEA03A0F1DCC578123D27F8B6457456D695A1E4C7037CC9247B374));
 		specialEnergyIds = new List<EAttributeType>(new _003C_003Ez__ReadOnlyArray<EAttributeType>(array));
@@ -308,7 +395,8 @@ public class CharacterAttributeTypes : IStaticVariableResetter
 			(EAttributeType)68,
 			(EAttributeType)45,
 			(EAttributeType)136,
-			(EAttributeType)138
+			(EAttributeType)138,
+			(EAttributeType)147
 		};
 		attributeIdsWithMax = new Dictionary<EAttributeType, EAttributeType>
 		{
@@ -411,6 +499,10 @@ public class CharacterAttributeTypes : IStaticVariableResetter
 			{
 				(EAttributeType)138,
 				(EAttributeType)139
+			},
+			{
+				(EAttributeType)147,
+				(EAttributeType)146
 			}
 		};
 		EAttributeType[] array3 = new EAttributeType[18];
@@ -466,10 +558,6 @@ public class CharacterAttributeTypes : IStaticVariableResetter
 				(EAttributeType)80
 			},
 			{
-				(EAttributeType)128,
-				(EAttributeType)129
-			},
-			{
 				(EAttributeType)85,
 				(EAttributeType)86
 			},
@@ -485,10 +573,6 @@ public class CharacterAttributeTypes : IStaticVariableResetter
 				(EAttributeType)78
 			},
 			{
-				(EAttributeType)128,
-				(EAttributeType)127
-			},
-			{
 				(EAttributeType)85,
 				(EAttributeType)84
 			},
@@ -497,7 +581,88 @@ public class CharacterAttributeTypes : IStaticVariableResetter
 				(EAttributeType)135
 			}
 		};
+		int[] array4 = new int[ROUTE_TABLE_LENGTH];
+		int[] array5 = new int[ROUTE_TABLE_LENGTH];
+		for (int i = 0; i < ROUTE_TABLE_LENGTH; i++)
+		{
+			array4[i] = -1;
+			array5[i] = -1;
+		}
+		foreach (AttributeSegment attributeSegment in attributeSegments)
+		{
+			int num = (int)attributeSegment.Base;
+			int num2 = (int)attributeSegment.Max;
+			for (int j = num + 1; j < num2; j++)
+			{
+				array4[j] = (int)attributeSegment.Index;
+				array5[j] = j - num - 1;
+			}
+		}
+		segmentOfAttr = array4;
+		localIndexOfAttr = array5;
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+
+	private static EAttributeType[] BuildSegmentIds(ESegmentIndex segIndex)
+	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Expected I4, but got Unknown
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Invalid comparison between I4 and Unknown
+		foreach (AttributeSegment attributeSegment in attributeSegments)
+		{
+			if (attributeSegment.Index == segIndex)
+			{
+				List<EAttributeType> list = new List<EAttributeType>();
+				for (int i = attributeSegment.Base + 1; i < (int)attributeSegment.Max; i++)
+				{
+					list.Add((EAttributeType)i);
+				}
+				return list.ToArray();
+			}
+		}
+		return Array.Empty<EAttributeType>();
+	}
+
+	private static EAttributeType[] BuildAllAttributeIds()
+	{
+		List<EAttributeType> list = new List<EAttributeType>(normalAttributeIds.Count);
+		list.AddRange(normalAttributeIds);
+		return list.ToArray();
+	}
+
+	public static bool IsValidAttributeId(EAttributeType attrId)
+	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		return validAttributeIdSet.Contains(attrId);
+	}
+
+	private static int ComputeRouteTableLength()
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Expected I4, but got Unknown
+		int num = 0;
+		foreach (AttributeSegment attributeSegment in attributeSegments)
+		{
+			num = Math.Max(num, (int)attributeSegment.Max);
+		}
+		return num;
+	}
+
+	private static int[] BuildSegmentLengths()
+	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Expected I4, but got Unknown
+		int[] array = new int[attributeSegments.Count];
+		foreach (AttributeSegment attributeSegment in attributeSegments)
+		{
+			array[(int)attributeSegment.Index] = attributeSegment.Max - attributeSegment.Base - 1;
+		}
+		return array;
 	}
 
 	public static void CreateStaticDefaultValue()

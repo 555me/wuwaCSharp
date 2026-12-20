@@ -14,13 +14,13 @@ public class ServerStorageController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)17245, (Action<IMessage, CallbackStatus>)OnStorageInfoInitNotify);
+		Net.Instance.Register((ENotifyMessageId)19659, (Action<IMessage, CallbackStatus>)OnStorageInfoInitNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17245);
+		Net.Instance.UnRegister((ENotifyMessageId)19659);
 		return true;
 	}
 
@@ -38,7 +38,7 @@ public class ServerStorageController : ControllerBase
 
 	public void SendStorageInfoUpdateRequest(StorageInfoUpdateRequest request, Action<bool> onResult)
 	{
-		Net.Instance.Call((ERequestMessageId)22023, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15421, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -51,7 +51,7 @@ public class ServerStorageController : ControllerBase
 			}
 			else if ((int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 24640);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20451);
 				onResult?.Invoke(obj: false);
 			}
 			else

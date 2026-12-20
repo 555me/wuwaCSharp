@@ -117,7 +117,7 @@ public class SvInfo : UiPanelBase
 	{
 		if (itemData == null)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "缺少itemData数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "缺少itemData数据", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;

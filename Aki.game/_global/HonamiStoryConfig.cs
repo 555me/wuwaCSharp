@@ -15,7 +15,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryBackPackById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryBackPack表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryBackPack表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -27,7 +27,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryItemById.GetConfig(itemId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryItem表无效itemId", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryItem表无效itemId", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			return null;
 		}
 		return config.Value;
@@ -39,7 +39,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryEquipById.GetConfig(itemId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryEquip表无效itemId", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryEquip表无效itemId", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			return null;
 		}
 		return config.Value;
@@ -54,7 +54,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryPropLibraryById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryPropLibrary表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryPropLibrary表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return new int[0];
 		}
 		HonamiStoryPropLibrary value = config.Value;
@@ -75,7 +75,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryPropById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryProp表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryProp表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -88,7 +88,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryBuffTempLibraryById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryBuffTempLibrary表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryBuffTempLibrary表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		HonamiStoryBuffTempLibrary value = config.Value;
@@ -107,7 +107,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryBuffTempById.GetConfig(honamiStoryBuffTempLibrary.Value, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryBuffTemp表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)honamiStoryBuffTempLibrary)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryBuffTemp表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)honamiStoryBuffTempLibrary)));
 			return null;
 		}
 		HonamiStoryBuffTemp value = config.Value;
@@ -120,7 +120,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryBuffTempById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryBuffTemp表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryBuffTemp表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -132,7 +132,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryItemQualityById.GetConfig(quality, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryItemQuality表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)quality)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryItemQuality表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)quality)));
 			return null;
 		}
 		return config.Value;
@@ -144,7 +144,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryActivityByActivityId.GetConfig(activityId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryActivity表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryActivity表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return null;
 		}
 		return config.Value;
@@ -155,7 +155,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryActivity> configList = ConfigHonamiStoryActivityAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "HonamiStoryActivity表无效All", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "HonamiStoryActivity表无效All", default(ReadOnlySpan<(string, object)>));
 			return Array.Empty<HonamiStoryActivity>();
 		}
 		return configList;
@@ -167,7 +167,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryMascotById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryMascot表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryMascot表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -178,7 +178,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryMascot> configList = ConfigHonamiStoryMascotByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryMascot表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryMascot表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryMascot>();
 		}
 		return configList;
@@ -194,7 +194,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryAreaById.GetConfig(areaId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryArea表无效areaId", new ReadOnlySpan<(string, object)>(("areaId", (object)areaId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryArea表无效areaId", new ReadOnlySpan<(string, object)>(("areaId", (object)areaId)));
 			return null;
 		}
 		return config.Value;
@@ -205,7 +205,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryArea> configList = ConfigHonamiStoryAreaByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryArea表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryArea表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryArea>();
 		}
 		return configList;
@@ -216,7 +216,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryLimitTask> configList = ConfigHonamiStoryLimitTaskByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryLimitTask表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryLimitTask表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryLimitTask>();
 		}
 		return configList;
@@ -227,7 +227,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryResidentTask> configList = ConfigHonamiStoryResidentTaskByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryResidentTask表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryResidentTask表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryResidentTask>();
 		}
 		return configList;
@@ -238,7 +238,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryScoreReward> configList = ConfigHonamiStoryScoreRewardByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryScoreReward表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryScoreReward表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryScoreReward>();
 		}
 		return configList;
@@ -249,7 +249,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryTalent> configList = ConfigHonamiStoryTalentByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryTalent表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryTalent表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryTalent>();
 		}
 		return configList;
@@ -260,7 +260,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryItemCollection> configList = ConfigHonamiStoryItemCollectionByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryItemCollection表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryItemCollection表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryItemCollection>();
 		}
 		return configList;
@@ -272,7 +272,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryAreaTaskById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryAreaTask表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryAreaTask表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -284,7 +284,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryLimitTaskById.GetConfig(configId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryLimitTask表无效id", new ReadOnlySpan<(string, object)>(("id", (object)configId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryLimitTask表无效id", new ReadOnlySpan<(string, object)>(("id", (object)configId)));
 			return null;
 		}
 		return config.Value;
@@ -296,7 +296,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryResidentTaskById.GetConfig(configId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryResidentTask表无效id", new ReadOnlySpan<(string, object)>(("id", (object)configId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryResidentTask表无效id", new ReadOnlySpan<(string, object)>(("id", (object)configId)));
 			return null;
 		}
 		return config.Value;
@@ -308,7 +308,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryScoreRewardById.GetConfig(configId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryScoreReward表无效id", new ReadOnlySpan<(string, object)>(("id", (object)configId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryScoreReward表无效id", new ReadOnlySpan<(string, object)>(("id", (object)configId)));
 			return null;
 		}
 		return config.Value;
@@ -320,7 +320,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryWeaponSuitById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryWeaponSuit表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryWeaponSuit表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -332,7 +332,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryPluginSubTypeById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryPluginSubType表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryPluginSubType表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -344,7 +344,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryPluginTagById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryPluginTag表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryPluginTag表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -356,7 +356,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryLifeSupportById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryLifeSupport表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryLifeSupport表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -367,7 +367,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryLifeSupport> configList = ConfigHonamiStoryLifeSupportByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryLifeSupport表无效id", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryLifeSupport表无效id", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryLifeSupport>();
 		}
 		return configList;
@@ -397,7 +397,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryWeapon> configList = ConfigHonamiStoryWeaponByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryWeapon表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryWeapon表无效activityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryWeapon>();
 		}
 		return configList;
@@ -408,7 +408,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryOutDialog> configList = ConfigHonamiStoryOutDialogByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryOutDialog表无效id", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryOutDialog表无效id", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryOutDialog>();
 		}
 		return configList;
@@ -420,7 +420,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryEffectById.GetConfig(id, true);
 		if (id > 0 && !config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryEffect表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryEffect表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		if (!config.HasValue)
@@ -441,7 +441,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryPluginSlotById.GetConfig(id, true);
 		if (id > 0 && !config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryPluginSlot表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryPluginSlot表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		if (!config.HasValue)
@@ -457,7 +457,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryDangerLevelById.GetConfig(id, true);
 		if (id > 0 && !config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryEffect表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryEffect表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		if (!config.HasValue)
@@ -473,7 +473,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryLoadingPerformById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryLoadingPerform表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryLoadingPerform表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -489,7 +489,7 @@ public class HonamiStoryConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BtId", mainBtId);
 			buffer[1] = ("Timing", timing);
-			instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryLoadingPerform表无效BtId/timing", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryLoadingPerform表无效BtId/timing", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return config.Value;
@@ -500,7 +500,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryLoadingPerform> configList = ConfigHonamiStoryLoadingPerformByTiming.GetConfigList(timing, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryLoadingPerform表无效timing", new ReadOnlySpan<(string, object)>(("timing", (object)timing)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryLoadingPerform表无效timing", new ReadOnlySpan<(string, object)>(("timing", (object)timing)));
 			return new List<HonamiStoryLoadingPerform>();
 		}
 		return configList;
@@ -511,7 +511,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryMapMark> configList = ConfigHonamiStoryMapMarkAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)87, "HonamiStoryMapMark表无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)87, "HonamiStoryMapMark表无效", default(ReadOnlySpan<(string, object)>));
 			return new List<HonamiStoryMapMark>();
 		}
 		return configList;
@@ -523,7 +523,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryMapMarkById.GetConfig(id, true);
 		if (id > 0 && !config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)87, "HonamiStoryMapMark表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)87, "HonamiStoryMapMark表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		if (!config.HasValue)
@@ -568,7 +568,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryPluginBoxItemById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryPluginBoxItem表无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryPluginBoxItem表无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			return null;
 		}
 		return config.Value;
@@ -579,7 +579,7 @@ public class HonamiStoryConfig : ConfigBase
 		IReadOnlyList<HonamiStoryPluginBoxItem> configList = ConfigHonamiStoryPluginBoxItemByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryPluginBoxItem表无效ActivityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryPluginBoxItem表无效ActivityId", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return new List<HonamiStoryPluginBoxItem>();
 		}
 		return configList;
@@ -617,7 +617,7 @@ public class HonamiStoryConfig : ConfigBase
 		Nullable config = ConfigHonamiStoryScanMachineById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)87, "HonamiStoryScanMachine表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)87, "HonamiStoryScanMachine表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config.Value;

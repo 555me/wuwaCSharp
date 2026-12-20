@@ -15,7 +15,7 @@ public class MailUnReadDropDownItem : MailDropDownItem
 		List<MailData> unScanMails = MailModel.Instance.GetUnScanMails();
 		Log instance = Log.Instance;
 		(string, object) reference = ("length", unScanMails?.Count);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：获取未读邮件", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：获取未读邮件", new ReadOnlySpan<(string, object)>(in reference));
 		return unScanMails.ToArray();
 	}
 

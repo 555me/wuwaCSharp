@@ -87,11 +87,6 @@ public struct IHideRangeSource : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHideRangeSource GetRootAsIHideRangeSource(ByteBuffer _bb)
 	{
 		return GetRootAsIHideRangeSource(_bb, default);
@@ -113,88 +108,5 @@ public struct IHideRangeSource : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHideRangeSource> CreateIHideRangeSource(FlatBufferBuilder builder, TBehaviorTreeType TreeType = TBehaviorTreeType.BehaviorTreeFragment, int TreeId = 0, int LevelId = 0, int NodeId = 0, int ActionId = 0, byte NullMask = 0)
-	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(6);
-		AddActionId(builder, ActionId);
-		AddNodeId(builder, NodeId);
-		AddLevelId(builder, LevelId);
-		AddTreeId(builder, TreeId);
-		AddNullMask(builder, NullMask);
-		AddTreeType(builder, TreeType);
-		return EndIHideRangeSource(builder);
-	}
-
-	public static void StartIHideRangeSource(FlatBufferBuilder builder)
-	{
-		builder.StartTable(6);
-	}
-
-	public static void AddTreeType(FlatBufferBuilder builder, TBehaviorTreeType treeType)
-	{
-		builder.AddByte(0, (byte)treeType, (byte)0);
-	}
-
-	public static void AddTreeId(FlatBufferBuilder builder, int treeId)
-	{
-		builder.AddInt(1, treeId, 0);
-	}
-
-	public static void AddLevelId(FlatBufferBuilder builder, int levelId)
-	{
-		builder.AddInt(2, levelId, 0);
-	}
-
-	public static void AddNodeId(FlatBufferBuilder builder, int nodeId)
-	{
-		builder.AddInt(3, nodeId, 0);
-	}
-
-	public static void AddActionId(FlatBufferBuilder builder, int actionId)
-	{
-		builder.AddInt(4, actionId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(5, nullMask, (byte)0);
-	}
-
-	public static Offset<IHideRangeSource> EndIHideRangeSource(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHideRangeSource>(builder.EndTable());
-	}
-
-	public IHideRangeSourceT UnPack()
-	{
-		IHideRangeSourceT hideRangeSourceT = new IHideRangeSourceT();
-		UnPackTo(hideRangeSourceT);
-		return hideRangeSourceT;
-	}
-
-	public void UnPackTo(IHideRangeSourceT _o)
-	{
-		_o.TreeType = TreeType;
-		_o.TreeId = TreeId;
-		_o.LevelId = LevelId;
-		_o.NodeId = NodeId;
-		_o.ActionId = ActionId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IHideRangeSource> Pack(FlatBufferBuilder builder, IHideRangeSourceT _o)
-	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHideRangeSource(builder, _o.TreeType, _o.TreeId, _o.LevelId, _o.NodeId, _o.ActionId, _o.NullMask);
 	}
 }

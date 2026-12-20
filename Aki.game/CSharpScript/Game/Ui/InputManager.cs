@@ -134,19 +134,6 @@ public class InputManager : Singleton
 		ViewHotKeyHandleContainer.Add(viewHotKeyHandle);
 	}
 
-	private void RemoveViewHotKeyHandle(OpenAndCloseViewHotKey config)
-	{
-		ViewHotKeyHandle[] array = ViewHotKeyHandleContainer.Get((EUiViewName)config.ViewName);
-		if (array != null)
-		{
-			ViewHotKeyHandle[] array2 = array;
-			foreach (ViewHotKeyHandle viewHotKeyHandle in array2)
-			{
-				ViewHotKeyHandleContainer.Remove(viewHotKeyHandle);
-			}
-		}
-	}
-
 	private bool DefaultLockShortcutKeyDelegate(string actionName, InputDistributeDefine.EActionType actionType)
 	{
 		return true;
@@ -176,7 +163,6 @@ public class InputManager : Singleton
 	{
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		IReadOnlyList<OpenAndCloseViewHotKey> allOpenAndCloseViewHotKeyConfig = ViewHotKeyConfig.Instance.GetAllOpenAndCloseViewHotKeyConfig();
 		if (allOpenAndCloseViewHotKeyConfig == null)
 		{
@@ -187,7 +173,7 @@ public class InputManager : Singleton
 			OpenAndCloseViewHotKey current = item;
 			if (current.GetEffectiveTypeListBytes().Contains((int)type))
 			{
-				RemoveViewHotKeyHandle(current);
+				ViewHotKeyHandleContainer.RemoveByConfigId(current.Id);
 			}
 		}
 	}
@@ -199,13 +185,13 @@ public class InputManager : Singleton
 			delegateItem = DefaultLockShortcutKeyDelegate;
 		}
 		LockShortcutKeyDelegateMap[reason] = delegateItem;
-		Log.Instance.Info((ELogModule)127, (ELogAuthor)10, "锁定快捷键输入的原因", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+		Log.Instance.Info((ELogModule)130, (ELogAuthor)10, "锁定快捷键输入的原因", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 	}
 
 	public void RemoveLockShortcutKeyReason(string reason)
 	{
 		LockShortcutKeyDelegateMap.Remove(reason);
-		Log.Instance.Info((ELogModule)127, (ELogAuthor)10, "解锁快捷键输入的原因", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+		Log.Instance.Info((ELogModule)130, (ELogAuthor)10, "解锁快捷键输入的原因", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 	}
 
 	public void RegisterOpenViewFunc(EUiViewName name, Action delegateItem)
@@ -377,7 +363,7 @@ public class InputManager : Singleton
 			buffer[0] = ("viewName", viewName);
 			buffer[1] = ("length", DisableShortcutKeyViewRecord.Size());
 			buffer[2] = ("count", num);
-			instance.Info((ELogModule)127, (ELogAuthor)10, "添加不允许打开界面快捷键的界面", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)130, (ELogAuthor)10, "添加不允许打开界面快捷键的界面", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -391,7 +377,7 @@ public class InputManager : Singleton
 			buffer[0] = ("viewName", viewName);
 			buffer[1] = ("length", DisableShortcutKeyViewRecord.Size());
 			buffer[2] = ("count", num);
-			instance.Info((ELogModule)127, (ELogAuthor)10, "删除不允许打开界面快捷键的界面", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)130, (ELogAuthor)10, "删除不允许打开界面快捷键的界面", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -461,12 +447,12 @@ public class InputManager : Singleton
 		}
 		if (uiViewInfo.ShowCursorType == EShowCursorType.NotSet)
 		{
-			Log.Instance.Info((ELogModule)127, (ELogAuthor)10, "打开界面时显示鼠标 失败，原因是因为此界面的显示鼠标类型为：不影响鼠标显隐", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+			Log.Instance.Info((ELogModule)130, (ELogAuthor)10, "打开界面时显示鼠标 失败，原因是因为此界面的显示鼠标类型为：不影响鼠标显隐", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 			return false;
 		}
 		if (uiViewInfo.ShowCursorType == EShowCursorType.Hidden)
 		{
-			Log.Instance.Info((ELogModule)127, (ELogAuthor)10, "打开界面时显示鼠标 失败，原因是因为此界面的显示鼠标类型为：隐藏鼠标", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+			Log.Instance.Info((ELogModule)130, (ELogAuthor)10, "打开界面时显示鼠标 失败，原因是因为此界面的显示鼠标类型为：隐藏鼠标", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 			RefreshAlwaysCursorVisibleByViewRecord();
 			return false;
 		}
@@ -480,7 +466,7 @@ public class InputManager : Singleton
 		buffer[0] = ("ViewName", viewName);
 		buffer[1] = ("ShowCursorType", uiViewInfo.ShowCursorType);
 		buffer[2] = ("count", num);
-		instance.Info((ELogModule)127, (ELogAuthor)10, "打开界面时尝试显示鼠标成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)130, (ELogAuthor)10, "打开界面时尝试显示鼠标成功", (ReadOnlySpan<(string, object)>)buffer);
 		RefreshAlwaysCursorVisibleByViewRecord();
 		return true;
 	}
@@ -492,12 +478,12 @@ public class InputManager : Singleton
 		{
 			if (uiViewInfo.ShowCursorType == EShowCursorType.NotSet)
 			{
-				Log.Instance.Info((ELogModule)127, (ELogAuthor)10, "关闭界面时尝试隐藏失败，原因是因为UI表中，此界面的显示鼠标类型为：不影响鼠标显隐藏", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+				Log.Instance.Info((ELogModule)130, (ELogAuthor)10, "关闭界面时尝试隐藏失败，原因是因为UI表中，此界面的显示鼠标类型为：不影响鼠标显隐藏", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 			}
 			else if (MouseCursorVisibleType != EMouseCursorVisibleType.None)
 			{
 				ShowMouseViewRecord.Remove(viewName);
-				Log.Instance.Info((ELogModule)127, (ELogAuthor)10, "关闭界面时尝试隐藏失败，原因是因为运行了总是显示鼠标的GM指令", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)130, (ELogAuthor)10, "关闭界面时尝试隐藏失败，原因是因为运行了总是显示鼠标的GM指令", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (!ShowMouseViewRecord.Has(viewName))
 			{
@@ -505,7 +491,7 @@ public class InputManager : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("viewName", viewName);
 				buffer[1] = ("ShowMouseViewList", ShowMouseViewRecord);
-				instance.Info((ELogModule)127, (ELogAuthor)10, "关闭界面时尝试隐藏失败，原因是因为此界面没有再显示鼠标界面列表中", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)130, (ELogAuthor)10, "关闭界面时尝试隐藏失败，原因是因为此界面没有再显示鼠标界面列表中", (ReadOnlySpan<(string, object)>)buffer);
 				RefreshAlwaysCursorVisibleByViewRecord();
 			}
 			else
@@ -515,7 +501,7 @@ public class InputManager : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("viewName", viewName);
 				buffer2[1] = ("ShowCursorType", uiViewInfo.ShowCursorType);
-				instance2.Info((ELogModule)127, (ELogAuthor)10, "关闭界面时尝试隐藏鼠标成功", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)130, (ELogAuthor)10, "关闭界面时尝试隐藏鼠标成功", (ReadOnlySpan<(string, object)>)buffer2);
 				RefreshAlwaysCursorVisibleByViewRecord();
 			}
 		}
@@ -581,7 +567,7 @@ public class InputManager : Singleton
 	{
 		if (!IsPlayerControllerIsValid())
 		{
-			Log.Instance.Info((ELogModule)127, (ELogAuthor)10, "设置鼠标可见性失败，因为PlayerController不可用", new ReadOnlySpan<(string, object)>(("value", (object)value)));
+			Log.Instance.Info((ELogModule)130, (ELogAuthor)10, "设置鼠标可见性失败，因为PlayerController不可用", new ReadOnlySpan<(string, object)>(("value", (object)value)));
 			return;
 		}
 		ManagerMouseStatus = value;
@@ -590,7 +576,7 @@ public class InputManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("realSetValue", flag);
 		buffer[1] = ("value", value);
-		instance.Info((ELogModule)127, (ELogAuthor)10, "实际设置鼠标可见性", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)130, (ELogAuthor)10, "实际设置鼠标可见性", (ReadOnlySpan<(string, object)>)buffer);
 		APlayerController playerController = Global.PlayerController;
 		if (flag)
 		{
@@ -785,7 +771,7 @@ public class InputManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ViewName", viewName);
 		buffer[1] = ("count", num);
-		instance.Info((ELogModule)127, (ELogAuthor)114, "增加动态显示鼠标界面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)130, (ELogAuthor)114, "增加动态显示鼠标界面", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void RemoveDynamicShowMouseView(EUiViewName viewName)
@@ -796,7 +782,7 @@ public class InputManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ViewName", viewName);
 		buffer[1] = ("count", num);
-		instance.Info((ELogModule)127, (ELogAuthor)114, "移除动态显示鼠标界面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)130, (ELogAuthor)114, "移除动态显示鼠标界面", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public static void CreateStaticDefaultValue()

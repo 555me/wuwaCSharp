@@ -61,7 +61,7 @@ public class SceneItemBeamReceiveComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[BeamReceiveComp] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[BeamReceiveComp] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		Config = val;
@@ -98,7 +98,7 @@ public class SceneItemBeamReceiveComponent : EntityComponent
 				buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer[1] = ("CreatureDataId", CreatureDataComp?.GetCreatureDataId());
 				buffer[2] = ("ReceiveTarget", Config.ReceiveTarget);
-				instance.Warn((ELogModule)74, (ELogAuthor)94, "[BeamReceiveComp] 限定光线接收对象不存在，将不设置接收对象限制", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)94, "[BeamReceiveComp] 限定光线接收对象不存在，将不设置接收对象限制", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -412,7 +412,7 @@ public class SceneItemBeamReceiveComponent : EntityComponent
 		EntityBeamReceiveRequest val = EntityBeamReceiveRequest.Create();
 		val.EntityId = CreatureDataComp.GetCreatureDataId();
 		val.ReceiveType = actionType;
-		Net.Instance.Call((ERequestMessageId)22992, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19603, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -427,7 +427,7 @@ public class SceneItemBeamReceiveComponent : EntityComponent
 				buffer[1] = ("CreatureDataId", CreatureDataComp?.GetCreatureDataId());
 				buffer[2] = ("EntityBeamReceiveType", actionType);
 				buffer[3] = ("Response", val2);
-				instance.Warn((ELogModule)74, (ELogAuthor)40, "[BeamReceiveComp] 请求执行光线接收行为出错", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)40, "[BeamReceiveComp] 请求执行光线接收行为出错", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}

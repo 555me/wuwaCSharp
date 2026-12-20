@@ -13,13 +13,13 @@ public sealed class AttributeChangedRequest : IMessage<AttributeChangedRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 10;
 
 	private long id_;
 
-	public const int AttributesFieldNumber = 1;
+	public const int AttributesFieldNumber = 15;
 
-	private static readonly FieldCodec<GameplayAttributeData> _repeated_attributes_codec = FieldCodec.ForMessage<GameplayAttributeData>(10u, GameplayAttributeData.Parser);
+	private static readonly FieldCodec<GameplayAttributeData> _repeated_attributes_codec = FieldCodec.ForMessage<GameplayAttributeData>(122u, GameplayAttributeData.Parser);
 
 	private readonly RepeatedField<GameplayAttributeData> attributes_ = new RepeatedField<GameplayAttributeData>();
 
@@ -142,12 +142,12 @@ public sealed class AttributeChangedRequest : IMessage<AttributeChangedRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		attributes_.WriteTo(ref output, _repeated_attributes_codec);
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(Id);
 		}
+		attributes_.WriteTo(ref output, _repeated_attributes_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class AttributeChangedRequest : IMessage<AttributeChangedRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
-				break;
-			case 88u:
+			case 80u:
 				Id = input.ReadInt64();
+				break;
+			case 122u:
+				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
 				break;
 			}
 		}

@@ -24,7 +24,7 @@ public class UiMask
 		//IL_0037: Expected Obj, but got Unknown
 		return TimerSystem.Instance.Delay((TTimerAction)((float arg) =>
 		{
-			Log.Instance.Info((ELogModule)205, (ELogAuthor)10, "[UiMask]超过保底时间,定时器执行逻辑,解除遮罩", new ReadOnlySpan<(string, object)>(("MaskTag", (object)maskTag)));
+			Log.Instance.Info((ELogModule)208, (ELogAuthor)10, "[UiMask]超过保底时间,定时器执行逻辑,解除遮罩", new ReadOnlySpan<(string, object)>(("MaskTag", (object)maskTag)));
 			ClearMaskData(maskTag);
 		}), 2000f, (Stat)null, (string)null, true, 1f);
 	}

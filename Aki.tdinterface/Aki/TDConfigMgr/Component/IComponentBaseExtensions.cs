@@ -67,6 +67,19 @@ public static class IComponentBaseExtensions
 		return conditionListenerComponent.Listeners;
 	}
 
+	public static IReadOnlyList<object> GetStateConfigs(this IComponentBase p)
+	{
+		if (!(p is EntityStateComponent entityStateComponent))
+		{
+			if (p is AbilityTransferComponent abilityTransferComponent)
+			{
+				return abilityTransferComponent.StateConfigs;
+			}
+			throw new NotImplementedException("获取类型:" + p.GetType().Name + "的StateConfigs的字段失败");
+		}
+		return entityStateComponent.StateConfigs;
+	}
+
 	public static IReadOnlyList<ActionInfo> GetTriggerActions(this IComponentBase p)
 	{
 		if (!(p is TrampleUe5Component { TriggerActions: var triggerActions }))

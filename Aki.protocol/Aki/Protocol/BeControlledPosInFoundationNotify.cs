@@ -11,21 +11,25 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FoundationEntityIdFieldNumber = 6;
+	public const int FoundationEntityIdFieldNumber = 4;
 
 	private long foundationEntityId_;
 
-	public const int BeControlledEntityIdFieldNumber = 7;
+	public const int BeControlledEntityIdFieldNumber = 15;
 
 	private long beControlledEntityId_;
 
-	public const int InstIdFieldNumber = 9;
+	public const int InstIdFieldNumber = 5;
 
 	private int instId_;
 
 	public const int MatchIndexFieldNumber = 14;
 
 	private int matchIndex_;
+
+	public const int ReasonFieldNumber = 3;
+
+	private FoundationLeaveReason reason_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -91,6 +95,20 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public FoundationLeaveReason Reason
+	{
+		get
+		{
+			return reason_;
+		}
+		set
+		{
+			reason_ = value;
+		}
+	}
+
 	public static BeControlledPosInFoundationNotify Create()
 	{
 		return new BeControlledPosInFoundationNotify();
@@ -111,6 +129,7 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 		beControlledEntityId_ = other.beControlledEntityId_;
 		instId_ = other.instId_;
 		matchIndex_ = other.matchIndex_;
+		reason_ = other.reason_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -156,6 +175,10 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 		{
 			return false;
 		}
+		if (Reason != other.Reason)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -179,6 +202,10 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 		if (MatchIndex != 0)
 		{
 			num ^= MatchIndex.GetHashCode();
+		}
+		if (Reason != FoundationLeaveReason.None)
+		{
+			num ^= Reason.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -205,25 +232,30 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Reason != FoundationLeaveReason.None)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)Reason);
+		}
 		if (FoundationEntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(FoundationEntityId);
-		}
-		if (BeControlledEntityId != 0L)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt64(BeControlledEntityId);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(InstId);
 		}
 		if (MatchIndex != 0)
 		{
 			output.WriteRawTag((byte)112);
 			output.WriteInt32(MatchIndex);
+		}
+		if (BeControlledEntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(BeControlledEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -251,6 +283,10 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 		if (MatchIndex != 0)
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(MatchIndex);
+		}
+		if (Reason != FoundationLeaveReason.None)
+		{
+			num += 1 + CodedOutputStream.ComputeEnumSize((int)Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -281,6 +317,10 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 			{
 				MatchIndex = other.MatchIndex;
 			}
+			if (other.Reason != FoundationLeaveReason.None)
+			{
+				Reason = other.Reason;
+			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -304,17 +344,20 @@ public sealed class BeControlledPosInFoundationNotify : IMessage<BeControlledPos
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 24u:
+				Reason = (FoundationLeaveReason)input.ReadEnum();
+				break;
+			case 32u:
 				FoundationEntityId = input.ReadInt64();
 				break;
-			case 56u:
-				BeControlledEntityId = input.ReadInt64();
-				break;
-			case 72u:
+			case 40u:
 				InstId = input.ReadInt32();
 				break;
 			case 112u:
 				MatchIndex = input.ReadInt32();
+				break;
+			case 120u:
+				BeControlledEntityId = input.ReadInt64();
 				break;
 			}
 		}

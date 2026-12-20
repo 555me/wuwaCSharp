@@ -13,17 +13,17 @@ public sealed class RoleTowerAttributeQueryResponse : IMessage<RoleTowerAttribut
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomLevelFieldNumber = 13;
+	public const int PhantomLevelFieldNumber = 11;
 
 	private int phantomLevel_;
 
-	public const int RoleInfosFieldNumber = 8;
+	public const int RoleInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<RoleTowerRoleAttributeInfo> _repeated_roleInfos_codec = FieldCodec.ForMessage<RoleTowerRoleAttributeInfo>(66u, RoleTowerRoleAttributeInfo.Parser);
+	private static readonly FieldCodec<RoleTowerRoleAttributeInfo> _repeated_roleInfos_codec = FieldCodec.ForMessage<RoleTowerRoleAttributeInfo>(74u, RoleTowerRoleAttributeInfo.Parser);
 
 	private readonly RepeatedField<RoleTowerRoleAttributeInfo> roleInfos_ = new RepeatedField<RoleTowerRoleAttributeInfo>();
 
@@ -170,15 +170,15 @@ public sealed class RoleTowerAttributeQueryResponse : IMessage<RoleTowerAttribut
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		roleInfos_.WriteTo(ref output, _repeated_roleInfos_codec);
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (PhantomLevel != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(PhantomLevel);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class RoleTowerAttributeQueryResponse : IMessage<RoleTowerAttribut
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 74u:
 				roleInfos_.AddEntriesFrom(ref input, _repeated_roleInfos_codec);
 				break;
-			case 80u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
+			case 88u:
 				PhantomLevel = input.ReadInt32();
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

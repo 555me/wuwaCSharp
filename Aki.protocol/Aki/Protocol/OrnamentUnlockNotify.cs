@@ -13,9 +13,9 @@ public sealed class OrnamentUnlockNotify : IMessage<OrnamentUnlockNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockOrnamentIdsFieldNumber = 2;
+	public const int UnlockOrnamentIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_unlockOrnamentIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_unlockOrnamentIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> unlockOrnamentIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class OrnamentUnlockNotify : IMessage<OrnamentUnlockNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16 && num != 18)
+			if (num != 56 && num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

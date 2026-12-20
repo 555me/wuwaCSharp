@@ -9,6 +9,7 @@ using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.LevelGamePlay.LevelAi.BehaviorTree;
+using CSharpScript.Game.LevelGamePlay.NpcSequencePerform;
 using CSharpScript.Game.NewWorld.Common.Component;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.NewWorld.Pawn.SensoryInfo;
@@ -281,6 +282,8 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 	protected override bool OnClear()
 	{
 		TurnActionController = null;
+		SightController?.Clear();
+		SightController = null;
 		if (!HasNpcPerformConfig)
 		{
 			return true;
@@ -439,7 +442,7 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ConfigId", ConfigId);
 			buffer[1] = ("CurrentState", StateMachine.CurrentState);
-			instance.Warn((ELogModule)186, (ELogAuthor)43, "NPC退出Attack状态失败 [OnPlayerAttackEnd]", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)189, (ELogAuthor)43, "NPC退出Attack状态失败 [OnPlayerAttackEnd]", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -469,7 +472,7 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ConfigId", ConfigId);
 			buffer[1] = ("CurrentState", StateMachine.CurrentState);
-			instance.Warn((ELogModule)186, (ELogAuthor)43, "NPC退出Impact状态失败 [OnPlayerImpactEnd]", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)189, (ELogAuthor)43, "NPC退出Impact状态失败 [OnPlayerImpactEnd]", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -495,7 +498,7 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ConfigId", ConfigId);
 				buffer[1] = ("CurrentState", StateMachine.CurrentState);
-				instance.Warn((ELogModule)186, (ELogAuthor)51, "NPC退出RideVehicle状态失败 [OnLeaveVehicle]", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)189, (ELogAuthor)51, "NPC退出RideVehicle状态失败 [OnLeaveVehicle]", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -516,12 +519,12 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 		}
 		if (StateMachine == null)
 		{
-			Log.Instance.Error((ELogModule)186, (ELogAuthor)51, "没有勾选NpcPerformComp, 无法交互转身", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ConfigId)));
+			Log.Instance.Error((ELogModule)189, (ELogAuthor)51, "没有勾选NpcPerformComp, 无法交互转身", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ConfigId)));
 			return false;
 		}
 		Log instance = Log.Instance;
 		(string, object) reference = ("PbDataID", ActorComp?.CreatureData.GetPbDataId());
-		instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcPerformComp.OnPlayerInteractStart] 开始执行交互转身", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcPerformComp.OnPlayerInteractStart] 开始执行交互转身", new ReadOnlySpan<(string, object)>(in reference));
 		TurnActionController.NeedTurn = needTurn;
 		TurnActionController.WaitTurnEnd = waitTurnComplete;
 		TurnActionController.OnTurnToInteractTargetEndHandle = onTurnEndHandle;
@@ -615,6 +618,11 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 		}
 	}
 
+	public void SetSightChangeEnabled(bool enabled, EEnableNpcSightChangeReason reason)
+	{
+		SightController?.EnableSightChange(enabled, reason);
+	}
+
 	public void HandleCachedStareAction()
 	{
 		foreach (KeyValuePair<EStareActionType, Nullable> item in CachedStareTargetMap)
@@ -646,7 +654,7 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 			buffer[0] = ("ConfigID", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetPbDataId());
 			buffer[1] = ("已开启系统UI", uiViewName);
 			buffer[2] = ("正在开启系统UI", SystemUiState.SystemUiViewName);
-			instance.Error((ELogModule)186, (ELogAuthor)30, "开启系统UI失败，剧情中开启系统UI", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)30, "开启系统UI失败，剧情中开启系统UI", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (StateMachine.CurrentState == ENpcPerformState.SystemUi)
@@ -656,7 +664,7 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 			buffer2[0] = ("ConfigID", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetPbDataId());
 			buffer2[1] = ("已开启系统UI", uiViewName);
 			buffer2[2] = ("正在开启系统UI", SystemUiState.SystemUiViewName);
-			instance2.Error((ELogModule)186, (ELogAuthor)30, "开启系统UI失败，系统UI已开启", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)189, (ELogAuthor)30, "开启系统UI失败，系统UI已开启", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		SystemUiState.SystemUiViewName = uiViewName;
@@ -861,6 +869,7 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 		if (isInPlot)
 		{
 			PauseAi("OnNpcInPlot");
+			NpcSequencePerformController.Instance.ForceExitByEntity(((EntityComponent)this).Entity, "OnNpcInPlot");
 		}
 		else
 		{
@@ -872,7 +881,7 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 	{
 		if (CurrentController == EAiController.LevelAi)
 		{
-			Log.Instance.Error((ELogModule)186, (ELogAuthor)30, "关卡Ai控制中，与行为树不兼容", new ReadOnlySpan<(string, object)>(("ConfigID", (object)((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetPbDataId())));
+			Log.Instance.Error((ELogModule)189, (ELogAuthor)30, "关卡Ai控制中，与行为树不兼容", new ReadOnlySpan<(string, object)>(("ConfigID", (object)((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetPbDataId())));
 		}
 		else if (IsInPlot)
 		{
@@ -884,7 +893,7 @@ public class CommonNpcPerformComponent : NpcPerformComponent
 	{
 		if (CurrentController == EAiController.Ai)
 		{
-			Log.Instance.Error((ELogModule)186, (ELogAuthor)30, "行为树控制中，与关卡Ai不兼容", new ReadOnlySpan<(string, object)>(("ConfigID", (object)((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetPbDataId())));
+			Log.Instance.Error((ELogModule)189, (ELogAuthor)30, "行为树控制中，与关卡Ai不兼容", new ReadOnlySpan<(string, object)>(("ConfigID", (object)((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetPbDataId())));
 			return false;
 		}
 		if (IsInPlot)

@@ -47,11 +47,6 @@ public struct ICheckRoverRogueAbilitySelectCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckRoverRogueAbilitySelectCondition GetRootAsICheckRoverRogueAbilitySelectCondition(ByteBuffer _bb)
 	{
 		return GetRootAsICheckRoverRogueAbilitySelectCondition(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckRoverRogueAbilitySelectCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckRoverRogueAbilitySelectCondition> CreateICheckRoverRogueAbilitySelectCondition(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, ERoverRogueAbilitySelectType SelectType = ERoverRogueAbilitySelectType.Shop, bool IsReceived = false)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddIsReceived(builder, IsReceived);
-		AddSelectType(builder, SelectType);
-		AddType(builder, Type);
-		return EndICheckRoverRogueAbilitySelectCondition(builder);
-	}
-
-	public static void StartICheckRoverRogueAbilitySelectCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSelectType(FlatBufferBuilder builder, ERoverRogueAbilitySelectType selectType)
-	{
-		builder.AddByte(1, (byte)selectType, (byte)0);
-	}
-
-	public static void AddIsReceived(FlatBufferBuilder builder, bool isReceived)
-	{
-		builder.AddBool(2, isReceived, false);
-	}
-
-	public static Offset<ICheckRoverRogueAbilitySelectCondition> EndICheckRoverRogueAbilitySelectCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckRoverRogueAbilitySelectCondition>(builder.EndTable());
-	}
-
-	public ICheckRoverRogueAbilitySelectConditionT UnPack()
-	{
-		ICheckRoverRogueAbilitySelectConditionT checkRoverRogueAbilitySelectConditionT = new ICheckRoverRogueAbilitySelectConditionT();
-		UnPackTo(checkRoverRogueAbilitySelectConditionT);
-		return checkRoverRogueAbilitySelectConditionT;
-	}
-
-	public void UnPackTo(ICheckRoverRogueAbilitySelectConditionT _o)
-	{
-		_o.Type = Type;
-		_o.SelectType = SelectType;
-		_o.IsReceived = IsReceived;
-	}
-
-	public static Offset<ICheckRoverRogueAbilitySelectCondition> Pack(FlatBufferBuilder builder, ICheckRoverRogueAbilitySelectConditionT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckRoverRogueAbilitySelectCondition(builder, _o.Type, _o.SelectType, _o.IsReceived);
 	}
 }

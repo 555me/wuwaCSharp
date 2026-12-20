@@ -11,7 +11,7 @@ public sealed class BuffEffectExecutePush : IMessage<BuffEffectExecutePush>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleIdFieldNumber = 8;
+	public const int HandleIdFieldNumber = 1;
 
 	private int handleId_;
 
@@ -153,7 +153,7 @@ public sealed class BuffEffectExecutePush : IMessage<BuffEffectExecutePush>, IMe
 	{
 		if (HandleId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(HandleId);
 		}
 		if (Index != 0)
@@ -224,7 +224,7 @@ public sealed class BuffEffectExecutePush : IMessage<BuffEffectExecutePush>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 8u:
 				HandleId = input.ReadInt32();
 				break;
 			case 88u:

@@ -11,15 +11,15 @@ public sealed class PbUpLevelSkillResponse : IMessage<PbUpLevelSkillResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 7;
+	public const int CodeFieldNumber = 10;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 10;
+	public const int RoleIdFieldNumber = 7;
 
 	private int roleId_;
 
-	public const int SkillInfoFieldNumber = 1;
+	public const int SkillInfoFieldNumber = 5;
 
 	private ArrayIntInt skillInfo_;
 
@@ -180,18 +180,18 @@ public sealed class PbUpLevelSkillResponse : IMessage<PbUpLevelSkillResponse>, I
 	{
 		if (skillInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)SkillInfo);
-		}
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)Code);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RoleId);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,7 +269,7 @@ public sealed class PbUpLevelSkillResponse : IMessage<PbUpLevelSkillResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 42u:
 				if (skillInfo_ == null)
 				{
 					SkillInfo = new ArrayIntInt();
@@ -277,10 +277,10 @@ public sealed class PbUpLevelSkillResponse : IMessage<PbUpLevelSkillResponse>, I
 				input.ReadMessage((IMessage)(object)SkillInfo);
 				break;
 			case 56u:
-				Code = (ErrorCode)input.ReadEnum();
+				RoleId = input.ReadInt32();
 				break;
 			case 80u:
-				RoleId = input.ReadInt32();
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

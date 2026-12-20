@@ -11,7 +11,7 @@ public sealed class SceneLoadingFinishNotify : IMessage<SceneLoadingFinishNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 7;
+	public const int PlayerIdFieldNumber = 13;
 
 	private int playerId_;
 
@@ -126,7 +126,7 @@ public sealed class SceneLoadingFinishNotify : IMessage<SceneLoadingFinishNotify
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SceneLoadingFinishNotify : IMessage<SceneLoadingFinishNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

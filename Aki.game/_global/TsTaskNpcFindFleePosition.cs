@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -154,7 +153,7 @@ public class TsTaskNpcFindFleePosition : TsTaskAbortImmediatelyBase, IUnrealUObj
 			((UTraceBaseElement)TraceElement).bIgnoreSelf = true;
 			((UTraceBaseElement)TraceElement).SetTraceTypeQuery(KuroTraceTypeQuery.Visible);
 		}
-		((UTraceBaseElement)TraceElement).WorldContextObject = (UObject)(object)UObjectExtensions.GetWorld((UObject)(object)this);
+		((UTraceBaseElement)TraceElement).WorldContextObject = (UObject)(object)UObjectGlobals.GetWorld((UObject)(object)this);
 	}
 
 	private void FindEnemies(IAiPerception aiPerception)

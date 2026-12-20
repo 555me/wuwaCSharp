@@ -33,7 +33,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__0(bool res)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:地板资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:地板资产加载(完成)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.TreadmillLoaded?.SetResult(res);
 			Vector val = Vector.Create();
 			SeamlessTravelContext? seamlessConfig = _003C_003E4__this.TeleportContext.SeamlessConfig;
@@ -51,17 +51,17 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__1(bool _)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:保持运动模式开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:保持运动模式开始", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.KeepMovementMode?.AppearEffect();
 		}
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__5(bool res)
 		{
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "传送:风筝资产加载(完成)", default(ReadOnlySpan<(string, object)>));
-			Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "传送:伪风筝显形(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "传送:风筝资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "传送:伪风筝显形(开始)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.KeepKite?.AppearEffect((bool result) =>
 			{
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "传送:伪风筝显形(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "传送:伪风筝显形(完成)", default(ReadOnlySpan<(string, object)>));
 				_003C_003E4__this.TeleportContext.KeepMovementMode?.CheckAndKeepMoveState();
 				_003C_003E4__this.TeleportContext.KiteAppeared?.SetResult(res);
 			});
@@ -69,70 +69,70 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__2(bool result)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:后处理资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:后处理资产加载(完成)", default(ReadOnlySpan<(string, object)>));
 			if (!result)
 			{
-				Log.Instance.Warn((ELogModule)200, (ELogAuthor)40, "传送:后处理资产加载(失败)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)203, (ELogAuthor)40, "传送:后处理资产加载(失败)", default(ReadOnlySpan<(string, object)>));
 				_003C_003E4__this.TeleportContext.PostProcessBlendedIn?.SetResult(value: false);
 				return;
 			}
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:后处理混入(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:后处理混入(开始)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.PostProcess?.AppearEffect((bool result2) =>
 			{
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:后处理混入(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:后处理混入(完成)", default(ReadOnlySpan<(string, object)>));
 				_003C_003E4__this.TeleportContext.PostProcessBlendedIn?.SetResult(result2);
 			});
 		}
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__7(bool result2)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:后处理混入(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:后处理混入(完成)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.PostProcessBlendedIn?.SetResult(result2);
 		}
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__3(bool result)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效资产加载(完成)", default(ReadOnlySpan<(string, object)>));
 			if (!result)
 			{
-				Log.Instance.Warn((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效资产加载(失败)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效资产加载(失败)", default(ReadOnlySpan<(string, object)>));
 				_003C_003E4__this.TeleportContext.ScreenEffectStarted.SetResult(value: false);
 				return;
 			}
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效Start(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效Start(开始)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.ScreenEffect?.AppearEffect((bool result2) =>
 			{
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效Start(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效Start(完成)", default(ReadOnlySpan<(string, object)>));
 				_003C_003E4__this.TeleportContext.ScreenEffectStarted.SetResult(result2);
 			});
 		}
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__8(bool result2)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效Start(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效Start(完成)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.ScreenEffectStarted.SetResult(result2);
 		}
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__4(bool result)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效资产加载(完成)", default(ReadOnlySpan<(string, object)>));
 			if (!result)
 			{
-				Log.Instance.Warn((ELogModule)200, (ELogAuthor)40, "传送:场景特效资产加载(失败)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)203, (ELogAuthor)40, "传送:场景特效资产加载(失败)", default(ReadOnlySpan<(string, object)>));
 				_003C_003E4__this.TeleportContext.SceneEffectStarted.SetResult(value: false);
 				return;
 			}
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效Start(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效Start(开始)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.SceneEffect?.AppearEffect((bool result2) =>
 			{
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效Start(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效Start(完成)", default(ReadOnlySpan<(string, object)>));
 				_003C_003E4__this.TeleportContext.SceneEffectStarted.SetResult(result2);
 			});
 		}
 
 		internal void _003CSeamlessTeleportPreStart_003Eb__9(bool result2)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效Start(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效Start(完成)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.TeleportContext.SceneEffectStarted.SetResult(result2);
 		}
 	}
@@ -190,34 +190,34 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					{
 						if (!string.IsNullOrEmpty(CS_0024_003C_003E8__locals23.TeleportContext.SeamlessConfig?.EffectPath))
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效结束(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效结束(开始)", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals23.TeleportContext.ScreenEffect?.DisappearEffect((bool result) =>
 							{
-								Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效结束(完成)", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效结束(完成)", default(ReadOnlySpan<(string, object)>));
 								CS_0024_003C_003E8__locals23.TeleportContext.ScreenEffectEnded?.SetResult(result);
 							});
 						}
 						if (!string.IsNullOrEmpty(CS_0024_003C_003E8__locals23.TeleportContext.SeamlessConfig?.SceneEffectDaPath))
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效结束(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效结束(开始)", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals23.TeleportContext.SceneEffect?.DisappearEffect((bool result) =>
 							{
-								Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效结束(完成)", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效结束(完成)", default(ReadOnlySpan<(string, object)>));
 								CS_0024_003C_003E8__locals23.TeleportContext.SceneEffectEnded?.SetResult(result);
 							});
 						}
 						if (!string.IsNullOrEmpty(CS_0024_003C_003E8__locals23.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath))
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:后处理混出(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:后处理混出(开始)", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals23.TeleportContext.PostProcess?.DisappearEffect((bool result) =>
 							{
-								Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:后处理混出(完成)", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:后处理混出(完成)", default(ReadOnlySpan<(string, object)>));
 								CS_0024_003C_003E8__locals23.TeleportContext.PostProcessBlendedOut?.SetResult(result);
 							});
 						}
 						if (!string.IsNullOrEmpty(CS_0024_003C_003E8__locals23.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath))
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:等待后处理混出(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:等待后处理混出(开始)", default(ReadOnlySpan<(string, object)>));
 							val = CS_0024_003C_003E8__locals23.TeleportContext.PostProcessBlendedOut.Promise.GetAwaiter();
 							if (!val.IsCompleted)
 							{
@@ -281,7 +281,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					goto IL_033a;
 					IL_01f1:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:等待后处理混出(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:等待后处理混出(完成)", default(ReadOnlySpan<(string, object)>));
 					goto IL_0218;
 					IL_033a:
 					val.GetResult();
@@ -289,7 +289,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 				}
 				if (CS_0024_003C_003E8__locals23.TeleportContext.UseKeepKite)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:保持风筝关闭", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:保持风筝关闭", default(ReadOnlySpan<(string, object)>));
 					CS_0024_003C_003E8__locals23.TeleportContext.KeepKite?.DisappearEffect();
 				}
 				if (CS_0024_003C_003E8__locals23.TeleportContext.UseKeepMovementMode)
@@ -374,7 +374,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 						goto IL_0189;
 					}
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待过渡最小停留时长(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待过渡最小停留时长(开始)", default(ReadOnlySpan<(string, object)>));
 					val = CS_0024_003C_003E8__locals5.TeleportContext.LeastTimeFinished.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -391,16 +391,16 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待过渡最小停留时长(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待过渡最小停留时长(完成)", default(ReadOnlySpan<(string, object)>));
 				if (CS_0024_003C_003E8__locals5.TeleportContext.UseTreadmill)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:地板隐形(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:地板隐形(开始)", default(ReadOnlySpan<(string, object)>));
 					CS_0024_003C_003E8__locals5.TeleportContext.Treadmill.DisappearEffect(() =>
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:地板隐形(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:地板隐形(完成)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals5.TeleportContext.TreadmillDisappeared.SetResult(value: true);
 					});
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待地板隐形(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待地板隐形(开始)", default(ReadOnlySpan<(string, object)>));
 					val = CS_0024_003C_003E8__locals5.TeleportContext.TreadmillDisappeared.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -414,7 +414,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 				goto end_IL_000e;
 				IL_0189:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待地板隐形(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待地板隐形(完成)", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -496,7 +496,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					{
 						goto IL_0141;
 					}
-					Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[传送:等待当前正在加载的编队(开始)]", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[传送:等待当前正在加载的编队(开始)]", default(ReadOnlySpan<(string, object)>));
 					val = SceneTeamModel.Instance.LoadTeamPromise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -513,7 +513,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
-				Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "[传送:等待当前正在加载的编队(完成)]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "[传送:等待当前正在加载的编队(完成)]", default(ReadOnlySpan<(string, object)>));
 				goto IL_0141;
 				IL_0141:
 				WorldEntity worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
@@ -569,10 +569,10 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 				if (teleportSeamlessHelper.TeleportContext.UseTreadmill)
 				{
 					teleportSeamlessHelper.TeleportContext.Treadmill = new SeamlessTravelTreadmill();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:地板资产加载(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:地板资产加载(开始)", default(ReadOnlySpan<(string, object)>));
 					teleportSeamlessHelper.TeleportContext.Treadmill.Init(teleportSeamlessHelper.TeleportContext.SeamlessConfig, (bool res) =>
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:地板资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:地板资产加载(完成)", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1._003C_003E4__this.TeleportContext.TreadmillLoaded?.SetResult(res);
 						Vector val3 = Vector.Create();
 						SeamlessTravelContext? seamlessConfig3 = _003C_003E8__1._003C_003E4__this.TeleportContext.SeamlessConfig;
@@ -594,7 +594,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					teleportSeamlessHelper.TeleportContext.KeepMovementMode.SetInitDataWithTargetMode(val2.Value, targetCustomMode);
 					teleportSeamlessHelper.TeleportContext.KeepMovementMode.Init(teleportSeamlessHelper.TeleportContext.SeamlessConfig, (bool _) =>
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:保持运动模式开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:保持运动模式开始", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1._003C_003E4__this.TeleportContext.KeepMovementMode?.AppearEffect();
 					});
 				}
@@ -605,15 +605,15 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					if (worldEntity2 != null && worldEntity != null)
 					{
 						teleportSeamlessHelper.TeleportContext.KeepKite.SetInitData((Entity)(object)worldEntity2, (Entity)(object)worldEntity);
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "传送:风筝资产加载(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "传送:风筝资产加载(开始)", default(ReadOnlySpan<(string, object)>));
 						teleportSeamlessHelper.TeleportContext.KeepKite.Init(teleportSeamlessHelper.TeleportContext.SeamlessConfig, (bool res) =>
 						{
 							_003C_003Ec__DisplayClass1_0 obj = _003C_003E8__1;
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)40, "传送:风筝资产加载(完成)", default(ReadOnlySpan<(string, object)>));
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "传送:伪风筝显形(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)40, "传送:风筝资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "传送:伪风筝显形(开始)", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1._003C_003E4__this.TeleportContext.KeepKite?.AppearEffect((bool result) =>
 							{
-								Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "传送:伪风筝显形(完成)", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "传送:伪风筝显形(完成)", default(ReadOnlySpan<(string, object)>));
 								obj._003C_003E4__this.TeleportContext.KeepMovementMode?.CheckAndKeepMoveState();
 								obj._003C_003E4__this.TeleportContext.KiteAppeared?.SetResult(res);
 							});
@@ -647,28 +647,28 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 							num3 = 1;
 						}
 						reference2 = ("TargetEntityValid", (byte)num3 != 0);
-						instance.Info((ELogModule)209, (ELogAuthor)40, "传送:风筝表现失败，关联实体出错", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)212, (ELogAuthor)40, "传送:风筝表现失败，关联实体出错", (ReadOnlySpan<(string, object)>)buffer);
 						teleportSeamlessHelper.TeleportContext.UseKeepKite = false;
 					}
 				}
 				if (!string.IsNullOrEmpty(teleportSeamlessHelper.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath))
 				{
 					teleportSeamlessHelper.TeleportContext.PostProcess = new SeamlessTravelPostProcess();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:后处理资产加载(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:后处理资产加载(开始)", default(ReadOnlySpan<(string, object)>));
 					teleportSeamlessHelper.TeleportContext.PostProcess.Init(teleportSeamlessHelper.TeleportContext.SeamlessConfig, (bool result) =>
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:后处理资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:后处理资产加载(完成)", default(ReadOnlySpan<(string, object)>));
 						if (!result)
 						{
-							Log.Instance.Warn((ELogModule)200, (ELogAuthor)40, "传送:后处理资产加载(失败)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)203, (ELogAuthor)40, "传送:后处理资产加载(失败)", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1._003C_003E4__this.TeleportContext.PostProcessBlendedIn?.SetResult(value: false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:后处理混入(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:后处理混入(开始)", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1._003C_003E4__this.TeleportContext.PostProcess?.AppearEffect((bool result2) =>
 							{
-								Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:后处理混入(完成)", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:后处理混入(完成)", default(ReadOnlySpan<(string, object)>));
 								_003C_003E8__1._003C_003E4__this.TeleportContext.PostProcessBlendedIn?.SetResult(result2);
 							});
 						}
@@ -677,21 +677,21 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 				if (!string.IsNullOrEmpty(teleportSeamlessHelper.TeleportContext.SeamlessConfig?.EffectPath))
 				{
 					teleportSeamlessHelper.TeleportContext.ScreenEffect = new SeamlessTravelScreenEffect();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效资产加载(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效资产加载(开始)", default(ReadOnlySpan<(string, object)>));
 					teleportSeamlessHelper.TeleportContext.ScreenEffect.Init(teleportSeamlessHelper.TeleportContext.SeamlessConfig, (bool result) =>
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效资产加载(完成)", default(ReadOnlySpan<(string, object)>));
 						if (!result)
 						{
-							Log.Instance.Warn((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效资产加载(失败)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效资产加载(失败)", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1._003C_003E4__this.TeleportContext.ScreenEffectStarted.SetResult(value: false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效Start(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效Start(开始)", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1._003C_003E4__this.TeleportContext.ScreenEffect?.AppearEffect((bool result2) =>
 							{
-								Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:屏幕特效Start(完成)", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:屏幕特效Start(完成)", default(ReadOnlySpan<(string, object)>));
 								_003C_003E8__1._003C_003E4__this.TeleportContext.ScreenEffectStarted.SetResult(result2);
 							});
 						}
@@ -700,21 +700,21 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 				if (!string.IsNullOrEmpty(teleportSeamlessHelper.TeleportContext.SeamlessConfig?.SceneEffectDaPath))
 				{
 					teleportSeamlessHelper.TeleportContext.SceneEffect = new SeamlessTravelSceneEffect();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效资产加载(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效资产加载(开始)", default(ReadOnlySpan<(string, object)>));
 					teleportSeamlessHelper.TeleportContext.SceneEffect.Init(teleportSeamlessHelper.TeleportContext.SeamlessConfig, (bool result) =>
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效资产加载(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效资产加载(完成)", default(ReadOnlySpan<(string, object)>));
 						if (!result)
 						{
-							Log.Instance.Warn((ELogModule)200, (ELogAuthor)40, "传送:场景特效资产加载(失败)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)203, (ELogAuthor)40, "传送:场景特效资产加载(失败)", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1._003C_003E4__this.TeleportContext.SceneEffectStarted.SetResult(value: false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效Start(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效Start(开始)", default(ReadOnlySpan<(string, object)>));
 							_003C_003E8__1._003C_003E4__this.TeleportContext.SceneEffect?.AppearEffect((bool result2) =>
 							{
-								Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:场景特效Start(完成)", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:场景特效Start(完成)", default(ReadOnlySpan<(string, object)>));
 								_003C_003E8__1._003C_003E4__this.TeleportContext.SceneEffectStarted.SetResult(result2);
 							});
 						}
@@ -829,7 +829,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					InputDistributeController.Instance.RefreshInputTag();
 					if (!string.IsNullOrEmpty(CS_0024_003C_003E8__locals16.TeleportContext.SeamlessConfig?.EffectPath))
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待屏幕特效Start(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待屏幕特效Start(开始)", default(ReadOnlySpan<(string, object)>));
 						val = CS_0024_003C_003E8__locals16.TeleportContext.ScreenEffectStarted.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -870,13 +870,13 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					}
 					IL_03d6:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待地板资产加载完成(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待地板资产加载完成(完成)", default(ReadOnlySpan<(string, object)>));
 					TimerSystem.GameplayTimeInstance.Next((TTimerAction)((float _) =>
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:地板显形(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:地板显形(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals16.TeleportContext.Treadmill.AppearEffect(() =>
 						{
-							Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:地板显形(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:地板显形(完成)", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals16.TeleportContext.TreadmillAppeared?.SetResult(value: true);
 							delayLeastTime();
 						});
@@ -889,19 +889,19 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 						buffer[0] = ("角色中间位置", val2);
 						buffer[1] = ("角色当前旋转", component.ActorRotationProxy);
 						buffer[2] = ("相机当前旋转", CameraController.Instance.MainModel.FightCamera.LogicComponent.CameraRotation);
-						instance.Info((ELogModule)200, (ELogAuthor)40, "无缝传送:计算中间场景信息", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)203, (ELogAuthor)40, "无缝传送:计算中间场景信息", (ReadOnlySpan<(string, object)>)buffer);
 						component.TeleportAndFindStandLocation(val2);
 						CameraController.Instance.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(bRestoreAdjust: false, bTeleport: true);
 					}), (Stat)null, (string)null);
 					break;
 					IL_031e:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:等待风筝出现(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:等待风筝出现(完成)", default(ReadOnlySpan<(string, object)>));
 					goto IL_0345;
 					IL_028d:
 					if (CS_0024_003C_003E8__locals16.TeleportContext.UseKeepKite)
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:等待风筝出现(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:等待风筝出现(开始)", default(ReadOnlySpan<(string, object)>));
 						val = CS_0024_003C_003E8__locals16.TeleportContext.KiteAppeared.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -915,12 +915,12 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					goto IL_0345;
 					IL_019d:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待场景特效Start(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待场景特效Start(完成)", default(ReadOnlySpan<(string, object)>));
 					goto IL_01c4;
 					IL_01c4:
 					if (!string.IsNullOrEmpty(CS_0024_003C_003E8__locals16.TeleportContext.SeamlessConfig?.TransitionWeatherDaPath))
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:等待后处理混入(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:等待后处理混入(开始)", default(ReadOnlySpan<(string, object)>));
 						val = CS_0024_003C_003E8__locals16.TeleportContext.PostProcessBlendedIn.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -934,12 +934,12 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					goto IL_028d;
 					IL_00d4:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待屏幕特效Start(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待屏幕特效Start(完成)", default(ReadOnlySpan<(string, object)>));
 					goto IL_00fb;
 					IL_00fb:
 					if (!string.IsNullOrEmpty(CS_0024_003C_003E8__locals16.TeleportContext.SeamlessConfig?.SceneEffectDaPath))
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待场景特效Start(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待场景特效Start(开始)", default(ReadOnlySpan<(string, object)>));
 						val = CS_0024_003C_003E8__locals16.TeleportContext.SceneEffectStarted.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -954,7 +954,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					IL_0345:
 					if (CS_0024_003C_003E8__locals16.TeleportContext.UseTreadmill)
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)51, "传送:等待地板资产加载完成(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)51, "传送:等待地板资产加载完成(开始)", default(ReadOnlySpan<(string, object)>));
 						val = CS_0024_003C_003E8__locals16.TeleportContext.TreadmillLoaded.Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -969,7 +969,7 @@ public class TeleportSeamlessHelper : TeleportContextHolder
 					break;
 					IL_0266:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "传送:等待后处理混入(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "传送:等待后处理混入(完成)", default(ReadOnlySpan<(string, object)>));
 					goto IL_028d;
 				}
 			}

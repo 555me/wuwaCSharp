@@ -64,6 +64,10 @@ public readonly struct EUiTabViewName(string value) : IEquatable<EUiTabViewName>
 
 	public static readonly EUiTabViewName BabelTowerShopTabView = new EUiTabViewName("BabelTowerShopTabView");
 
+	public static readonly EUiTabViewName MechaSkinTabView = new EUiTabViewName("MechaSkinTabView");
+
+	public static readonly EUiTabViewName MechaSkinRecommendView = new EUiTabViewName("MechaSkinRecommendView");
+
 	public static readonly EUiTabViewName RolePreviewDescribeTabView = new EUiTabViewName("RolePreviewDescribeTabView");
 
 	public static readonly EUiTabViewName RolePreviewSkillTabView = new EUiTabViewName("RolePreviewSkillTabView");
@@ -81,6 +85,8 @@ public readonly struct EUiTabViewName(string value) : IEquatable<EUiTabViewName>
 	public static readonly EUiTabViewName MonsterDetectView = new EUiTabViewName("MonsterDetectView");
 
 	public static readonly EUiTabViewName DisposableChallengeView = new EUiTabViewName("DisposableChallengeView");
+
+	public static readonly EUiTabViewName RoleTeachingView = new EUiTabViewName("RoleTeachingView");
 
 	public static readonly EUiTabViewName NewSoundAreaView = new EUiTabViewName("NewSoundAreaView");
 
@@ -279,6 +285,32 @@ public readonly struct EUiTabViewName(string value) : IEquatable<EUiTabViewName>
 	public static readonly EUiTabViewName SolarSchoolGalleryCgTabView = new EUiTabViewName("SolarSchoolGalleryCgTabView");
 
 	public static readonly EUiTabViewName SolarSchoolGalleryOpTabView = new EUiTabViewName("SolarSchoolGalleryOpTabView");
+
+	public static readonly EUiTabViewName MechaAttributeTabView = new EUiTabViewName("MechaAttributeTabView");
+
+	public static readonly EUiTabViewName MechaDiyTabView = new EUiTabViewName("MechaDiyTabView");
+
+	public static readonly EUiTabViewName MechaSkillTabView = new EUiTabViewName("MechaSkillTabView");
+
+	public static readonly EUiTabViewName MechaStuntTabView = new EUiTabViewName("MechaStuntTabView");
+
+	public static readonly EUiTabViewName DiceGameBpRewardView = new EUiTabViewName("DiceGameBpRewardView");
+
+	public static readonly EUiTabViewName DiceGameTaskRewardView = new EUiTabViewName("DiceGameTaskRewardView");
+
+	public static readonly EUiTabViewName DiceGameDiceCollectView = new EUiTabViewName("DiceGameDiceCollectView");
+
+	public static readonly EUiTabViewName DiceGameCoreBadgeCollectView = new EUiTabViewName("DiceGameCoreBadgeCollectView");
+
+	public static readonly EUiTabViewName DiceGameBadgeCollectView = new EUiTabViewName("DiceGameBadgeCollectView");
+
+	public static readonly EUiTabViewName DiceGameWeatherCollectView = new EUiTabViewName("DiceGameWeatherCollectView");
+
+	public static readonly EUiTabViewName DiceGameRuleCollectView = new EUiTabViewName("DiceGameRuleCollectView");
+
+	public static readonly EUiTabViewName ChronicleFunFactRoleTabView = new EUiTabViewName("ChronicleFunFactRoleTabView");
+
+	public static readonly EUiTabViewName ChronicleFunFactLevelTabView = new EUiTabViewName("ChronicleFunFactLevelTabView");
 
 	public override string ToString()
 	{

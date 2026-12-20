@@ -39,7 +39,7 @@ public class CenterPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__30 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -93,7 +93,7 @@ public class CenterPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__30>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__36>(ref val2, ref this);
 						return;
 					}
 				}
@@ -111,6 +111,9 @@ public class CenterPanel : BattleChildViewPanel
 				centerPanel.GetItem(2).SetUIActive(false);
 				centerPanel.UpdateHookPointMarker();
 				centerPanel.RefreshMotorcycleControl();
+				centerPanel.MechaHudExist = HudUnitManager.Instance.Get(typeof(MechaHudHandle)) != null;
+				centerPanel.RefreshMechaMusicPlayer();
+				centerPanel.RefreshMechaSkillButtonMobilePanel();
 			}
 			catch (Exception exception)
 			{
@@ -143,7 +146,7 @@ public class CenterPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewAlterMarksView_003Ed__53 : IAsyncStateMachine
+	private struct _003CNewAlterMarksView_003Ed__63 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -177,7 +180,7 @@ public class CenterPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AlterMarksView>, _003CNewAlterMarksView_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AlterMarksView>, _003CNewAlterMarksView_003Ed__63>(ref val, ref this);
 						return;
 					}
 				}
@@ -189,6 +192,8 @@ public class CenterPanel : BattleChildViewPanel
 				}
 				AlterMarksView result = val.GetResult();
 				centerPanel.AlterMarksView = result;
+				bool childVisible = centerPanel.ChildViewData.GetChildVisible(EBattleUiChild.BattleHud);
+				centerPanel.AlterMarksView?.OnBattleHudVisibleChanged(childVisible);
 			}
 			catch (Exception exception)
 			{
@@ -221,7 +226,7 @@ public class CenterPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewAutoPilotTrackedMarksView_003Ed__54 : IAsyncStateMachine
+	private struct _003CNewAutoPilotTrackedMarksView_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -255,7 +260,7 @@ public class CenterPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AutoPilotTrackedMarksView>, _003CNewAutoPilotTrackedMarksView_003Ed__54>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AutoPilotTrackedMarksView>, _003CNewAutoPilotTrackedMarksView_003Ed__64>(ref val, ref this);
 						return;
 					}
 				}
@@ -299,7 +304,7 @@ public class CenterPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewJoysticks_003Ed__56 : IAsyncStateMachine
+	private struct _003CNewJoysticks_003Ed__66 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -339,7 +344,7 @@ public class CenterPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Joystick>, _003CNewJoysticks_003Ed__56>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Joystick>, _003CNewJoysticks_003Ed__66>(ref val, ref this);
 						return;
 					}
 				}
@@ -386,7 +391,90 @@ public class CenterPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewQuickHackMarksView_003Ed__55 : IAsyncStateMachine
+	private struct _003CNewMechaSkillButtonMobilePanel_003Ed__75 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public MechaSkillButtonMobilePanel panel;
+
+		public CenterPanel _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			CenterPanel centerPanel = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					UniTask val = panel.CreateByResourceIdAsync("UiItem_MechaMobileKey", centerPanel.GetRootItem());
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewMechaSkillButtonMobilePanel_003Ed__75>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+				if (centerPanel.MechaSkillButtonMobilePanel == panel)
+				{
+					panel.SetVisible(0, bVisible: true);
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CNewQuickHackMarksView_003Ed__65 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -419,7 +507,7 @@ public class CenterPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<QuickHackMarksView>, _003CNewQuickHackMarksView_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<QuickHackMarksView>, _003CNewQuickHackMarksView_003Ed__65>(ref val, ref this);
 						return;
 					}
 				}
@@ -463,7 +551,7 @@ public class CenterPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewScanTrackedMarksView_003Ed__52 : IAsyncStateMachine
+	private struct _003CNewScanTrackedMarksView_003Ed__62 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -497,7 +585,7 @@ public class CenterPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ScanTrackedMarksView>, _003CNewScanTrackedMarksView_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ScanTrackedMarksView>, _003CNewScanTrackedMarksView_003Ed__62>(ref val, ref this);
 						return;
 					}
 				}
@@ -541,7 +629,7 @@ public class CenterPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewTrackedMarksView_003Ed__51 : IAsyncStateMachine
+	private struct _003CNewTrackedMarksView_003Ed__61 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -575,7 +663,7 @@ public class CenterPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<TrackedMarksView>, _003CNewTrackedMarksView_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<TrackedMarksView>, _003CNewTrackedMarksView_003Ed__61>(ref val, ref this);
 						return;
 					}
 				}
@@ -620,6 +708,10 @@ public class CenterPanel : BattleChildViewPanel
 	[StaticVariableRuleIgnore]
 	private static int ForbidMoveTagId = GameplayTagDefine.EGameplayTagId["战斗状态.输入限制.禁止移动"];
 
+	private const int MECHA_MUSIC_PLAYER_SUB_REASON = 1;
+
+	private const int MECHA_MOBILE_SKILL_BUTTON_SUB_REASON = 2;
+
 	private TrackedMarksView? TrackedMarksView;
 
 	private ScanTrackedMarksView? ScanTrackedMarksView;
@@ -634,7 +726,7 @@ public class CenterPanel : BattleChildViewPanel
 
 	private GrapplingHookPoint? HookPointMakerPanel;
 
-	private ExecutionPanel? ExecutionPanel;
+	private ExecutionPanelBase? ExecutionPanel;
 
 	private BreakWeaknessPanel? BreakWeaknessPanel;
 
@@ -643,6 +735,12 @@ public class CenterPanel : BattleChildViewPanel
 	private MotorcycleControlTopPanel? MotorcycleControlTopPanel;
 
 	private MotorcycleControlHudPanel? MotorcycleControlHudPanel;
+
+	private MechaMusicPlayerPanel? MechaMusicPlayerPanel;
+
+	private MechaSkillButtonMobilePanel? MechaSkillButtonMobilePanel;
+
+	private bool MechaHudExist;
 
 	private BattleSkillSlideControlItem? SlideControlComponent;
 
@@ -676,6 +774,11 @@ public class CenterPanel : BattleChildViewPanel
 
 	[StaticVariableRuleIgnore]
 	private static readonly Stat BattleViewTickStatsObject9 = Stat.Create("[BattleView]CenterPanelTick9", "", "");
+
+	protected override void OnStart()
+	{
+		UseRenderableOnStart();
+	}
 
 	protected override void OnRegisterComponent()
 	{
@@ -726,17 +829,17 @@ public class CenterPanel : BattleChildViewPanel
 		CurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__36))]
 	public override UniTask InitializeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__30 obj = default;
+		_003CInitializeAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -789,6 +892,20 @@ public class CenterPanel : BattleChildViewPanel
 			MotorcycleControlHudPanel.Destroy();
 			MotorcycleControlHudPanel = null;
 		}
+		MechaHudExist = false;
+		if (MechaMusicPlayerPanel != null)
+		{
+			MechaMusicPlayerPanel.Destroy();
+			MechaMusicPlayerPanel = null;
+		}
+		ChildViewData?.SetChildVisible(EBattleUiVisibleReason.Default, EBattleUiChild.MechaMusicPlayer, bVisible: false, dispatchEvent: false, 1);
+		if (MechaSkillButtonMobilePanel != null)
+		{
+			MechaSkillButtonMobilePanel.Destroy();
+			MechaSkillButtonMobilePanel = null;
+		}
+		ChildViewData?.SetChildVisible(EBattleUiVisibleReason.Default, EBattleUiChild.MechaMobileSkillButton, bVisible: false, dispatchEvent: false, 2);
+		ChildViewData?.SetChildVisible(EBattleUiVisibleReason.DriveMecha, EBattleUiChild.SkillButton, bVisible: true, dispatchEvent: false);
 		if (SlideControlComponent != null)
 		{
 			SlideControlComponent.Destroy();
@@ -812,6 +929,9 @@ public class CenterPanel : BattleChildViewPanel
 		EventSystem.Instance.Add<bool>(EEventName.BattleUiSlideControlVisibleChanged, OnSlideControlVisibleChanged);
 		EventSystem.Instance.Add<bool>(EEventName.OnMotorcycleRoundJoystickChanged, OnMotorcycleRoundJoystickChanged);
 		EventSystem.Instance.Add(EEventName.OnAutoPilotTrackMarkVisibleChanged, (Delegate)new Action<bool>(OnAutoPilotTrackMarkVisibleChanged));
+		EventSystem.Instance.Add<EOperationType, EOperationType>(EEventName.ShowTypeChange, OnShowTypeChange);
+		EventSystem.Instance.Add(EEventName.MechaHudHandleCreated, (Action)OnMechaHudHandleCreated);
+		EventSystem.Instance.Add(EEventName.MechaHudHandleDestroyed, (Action)OnMechaHudHandleDestroyed);
 		ChildViewData.AddCallback(EBattleUiChild.BattleHud, OnBattleHudVisibleChanged);
 	}
 
@@ -828,7 +948,29 @@ public class CenterPanel : BattleChildViewPanel
 		EventSystem.Instance.Remove(EEventName.BattleUiSlideControlVisibleChanged, (Delegate)new Action<bool>(OnSlideControlVisibleChanged));
 		EventSystem.Instance.Remove(EEventName.OnMotorcycleRoundJoystickChanged, (Delegate)new Action<bool>(OnMotorcycleRoundJoystickChanged));
 		EventSystem.Instance.Remove(EEventName.OnAutoPilotTrackMarkVisibleChanged, (Delegate)new Action<bool>(OnAutoPilotTrackMarkVisibleChanged));
+		EventSystem.Instance.Remove(EEventName.ShowTypeChange, (Delegate)new Action<EOperationType, EOperationType>(OnShowTypeChange));
+		EventSystem.Instance.Remove(EEventName.MechaHudHandleCreated, (Action)OnMechaHudHandleCreated);
+		EventSystem.Instance.Remove(EEventName.MechaHudHandleDestroyed, (Action)OnMechaHudHandleDestroyed);
 		ChildViewData.RemoveCallback(EBattleUiChild.BattleHud, OnBattleHudVisibleChanged);
+	}
+
+	private void OnMechaHudHandleCreated()
+	{
+		MechaHudExist = true;
+		RefreshMechaMusicPlayer();
+		RefreshMechaSkillButtonMobilePanel();
+	}
+
+	private void OnMechaHudHandleDestroyed()
+	{
+		MechaHudExist = false;
+		RefreshMechaMusicPlayer();
+		RefreshMechaSkillButtonMobilePanel();
+	}
+
+	private void OnShowTypeChange(EOperationType last, EOperationType now)
+	{
+		RefreshMechaSkillButtonMobilePanel();
 	}
 
 	public override void OnTickBattleChildViewPanel(float delta)
@@ -838,10 +980,13 @@ public class CenterPanel : BattleChildViewPanel
 		MotorcycleControlPanel?.Tick(delta);
 		MotorcycleControlTopPanel?.Tick(delta);
 		MotorcycleControlHudPanel?.Tick(delta);
+		MechaMusicPlayerPanel?.Tick(delta);
+		MechaSkillButtonMobilePanel?.Tick(delta);
 		SlideControlComponent?.Tick(delta);
 		AlterMarksView.Update(delta);
 		UpdateHookPointPosition();
 		BreakWeaknessPanel?.Tick(delta);
+		ExecutionPanel?.Tick(delta);
 	}
 
 	public override void OnAfterTickBattleChildViewPanel(float delta)
@@ -875,48 +1020,71 @@ public class CenterPanel : BattleChildViewPanel
 		UUIItem? item = GetItem(2);
 		item.SetUIActive(bVisible);
 		item.SetRaycastTarget(bVisible);
-		Log.Instance.Info((ELogModule)192, (ELogAuthor)38, "轮盘界面显隐，设置CenterPanel遮罩", new ReadOnlySpan<(string, object)>(("bVisible", (object)bVisible)));
+		Log.Instance.Info((ELogModule)195, (ELogAuthor)38, "轮盘界面显隐，设置CenterPanel遮罩", new ReadOnlySpan<(string, object)>(("bVisible", (object)bVisible)));
 	}
 
 	private void OnEnterOrExitExecutionRange(bool isEnter, int entityId, ECustomOptionType? optionType)
 	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		if (isEnter)
 		{
 			if (optionType == ECustomOptionType.Execution)
 			{
-				if (ExecutionPanel == null)
-				{
-					ExecutionPanel = new ExecutionPanel();
-					ExecutionPanel.Init(RootItem);
-				}
-				ExecutionPanel.ShowByEntity(entityId, optionType);
-			}
-			else
-			{
-				if (optionType != ECustomOptionType.BreakWeakness)
+				Nullable executionConfByEntityId = GetExecutionConfByEntityId(entityId);
+				if (!executionConfByEntityId.HasValue)
 				{
 					return;
 				}
+				ExecutionConf value = executionConfByEntityId.Value;
+				int uIType = value.UIType;
+				if (ExecutionPanel != null)
+				{
+					if (ExecutionPanel.ExecutionUiType == uIType)
+					{
+						ExecutionPanel.ShowByEntity(entityId, optionType);
+						return;
+					}
+					ExecutionPanel.Destroy();
+					ExecutionPanel = null;
+				}
+				if (uIType == 2)
+				{
+					ExecutionPanel = new LawlessZoneExecutionPanel();
+				}
+				else
+				{
+					ExecutionPanel = new ExecutionPanel();
+				}
+				ExecutionPanel.ExecutionUiType = uIType;
+				ExecutionPanel.Init(RootItem);
+				ExecutionPanel.ShowByEntity(entityId, optionType);
+			}
+			else if (optionType == ECustomOptionType.BreakWeakness)
+			{
 				if (BreakWeaknessPanel == null)
 				{
-					BreakWeaknessPanel = new BreakWeaknessPanel();
-					if (Info.Instance.IsInTouch())
-					{
-						BreakWeaknessPanel.Init(RootItem, GetItem(4));
-					}
-					else
-					{
-						BreakWeaknessPanel.Init(UiLayer.Instance.GetBattleViewUnit(1), null);
-					}
+					CreateBreakWeaknessPanelIfNeeded();
 				}
 				BreakWeaknessPanel.ShowByEntity(entityId, optionType);
 			}
 		}
 		else
 		{
+			_ = ExecutionPanel;
 			ExecutionPanel?.HideByEntity(entityId);
 			BreakWeaknessPanel?.HideByEntity(entityId);
 		}
+	}
+
+	private Nullable GetExecutionConfByEntityId(int entityId)
+	{
+		EntityHandle handle = CharacterModel.Instance.GetHandle(entityId);
+		if (handle == null || !handle.Valid)
+		{
+			return null;
+		}
+		return ((Entity)handle.Entity).GetComponent<ExecutionComponent>()?.GetExecutionConf();
 	}
 
 	private void OnGmOnlyShowJoyStick(bool isVisible)
@@ -1019,87 +1187,87 @@ public class CenterPanel : BattleChildViewPanel
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNewTrackedMarksView_003Ed__51))]
+	[AsyncStateMachine(typeof(_003CNewTrackedMarksView_003Ed__61))]
 	private UniTask NewTrackedMarksView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewTrackedMarksView_003Ed__51 obj = default;
+		_003CNewTrackedMarksView_003Ed__61 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewTrackedMarksView_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewTrackedMarksView_003Ed__61>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewScanTrackedMarksView_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CNewScanTrackedMarksView_003Ed__62))]
 	private UniTask NewScanTrackedMarksView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewScanTrackedMarksView_003Ed__52 obj = default;
+		_003CNewScanTrackedMarksView_003Ed__62 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewScanTrackedMarksView_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewScanTrackedMarksView_003Ed__62>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewAlterMarksView_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CNewAlterMarksView_003Ed__63))]
 	private UniTask NewAlterMarksView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewAlterMarksView_003Ed__53 obj = default;
+		_003CNewAlterMarksView_003Ed__63 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewAlterMarksView_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewAlterMarksView_003Ed__63>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewAutoPilotTrackedMarksView_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CNewAutoPilotTrackedMarksView_003Ed__64))]
 	private UniTask NewAutoPilotTrackedMarksView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewAutoPilotTrackedMarksView_003Ed__54 obj = default;
+		_003CNewAutoPilotTrackedMarksView_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewAutoPilotTrackedMarksView_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewAutoPilotTrackedMarksView_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewQuickHackMarksView_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CNewQuickHackMarksView_003Ed__65))]
 	private UniTask NewQuickHackMarksView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewQuickHackMarksView_003Ed__55 obj = default;
+		_003CNewQuickHackMarksView_003Ed__65 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewQuickHackMarksView_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewQuickHackMarksView_003Ed__65>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewJoysticks_003Ed__56))]
+	[AsyncStateMachine(typeof(_003CNewJoysticks_003Ed__66))]
 	private UniTask NewJoysticks()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewJoysticks_003Ed__56 obj = default;
+		_003CNewJoysticks_003Ed__66 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewJoysticks_003Ed__56>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewJoysticks_003Ed__66>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1189,6 +1357,137 @@ public class CenterPanel : BattleChildViewPanel
 		CurrentEntity = curRoleData.EntityHandle;
 		RefreshJoystick();
 		BreakWeaknessPanel?.ChangeRole();
+		RefreshMechaMusicPlayer();
+		RefreshMechaSkillButtonMobilePanel();
+	}
+
+	private bool IsMechaExecutionActive()
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Invalid comparison between Unknown and I4
+		if ((int)GetOperationType() == 1)
+		{
+			BattleUiRoleData? curRoleData = BattleUiModel.Instance.GetCurRoleData();
+			if (curRoleData == null)
+			{
+				return false;
+			}
+			return curRoleData.CreatureDataComponent?.IsMecha() == true;
+		}
+		return false;
+	}
+
+	private void RefreshBreakWeaknessVisible()
+	{
+		if (!Info.Instance.IsInTouch())
+		{
+			return;
+		}
+		if (IsMechaExecutionActive())
+		{
+			BreakWeaknessPanel?.SetFormVisible(value: false);
+			return;
+		}
+		int breakWeaknessTargetEntityId = GetBreakWeaknessTargetEntityId();
+		if (breakWeaknessTargetEntityId == 0)
+		{
+			BreakWeaknessPanel?.SetFormVisible(value: true);
+			return;
+		}
+		CreateBreakWeaknessPanelIfNeeded();
+		BreakWeaknessPanel.SetFormVisible(value: true);
+		BreakWeaknessPanel.ShowByEntity(breakWeaknessTargetEntityId, ECustomOptionType.BreakWeakness);
+	}
+
+	private int GetBreakWeaknessTargetEntityId()
+	{
+		WorldEntity? worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
+		return ((worldEntity == null) ? ((int?)null) : ((Entity)worldEntity).GetComponent<RoleBreakWeaknessComponent>()?.GetBreakWeaknessTargetEntityId()).GetValueOrDefault();
+	}
+
+	private void CreateBreakWeaknessPanelIfNeeded()
+	{
+		if (BreakWeaknessPanel == null)
+		{
+			BreakWeaknessPanel = new BreakWeaknessPanel();
+			if (Info.Instance.IsInTouch())
+			{
+				BreakWeaknessPanel.Init(RootItem, GetItem(4));
+			}
+			else
+			{
+				BreakWeaknessPanel.Init(UiLayer.Instance.GetBattleViewUnit(1), null);
+			}
+			BreakWeaknessPanel.SetFormVisible(!IsMechaExecutionActive());
+		}
+	}
+
+	private void RefreshMechaSkillButtonMobilePanel()
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Invalid comparison between Unknown and I4
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = (int)GetOperationType() == 1;
+		int num;
+		if (flag)
+		{
+			BattleUiRoleData? curRoleData = BattleUiModel.Instance.GetCurRoleData();
+			num = ((curRoleData != null && curRoleData.CreatureDataComponent?.IsMecha() == true) ? 1 : 0);
+		}
+		else
+		{
+			num = 0;
+		}
+		bool flag2 = (byte)num != 0;
+		BattleUiModel.Instance.ChildViewData?.SetChildVisible(EBattleUiVisibleReason.Default, EBattleUiChild.MechaMobileSkillButton, flag2, dispatchEvent: true, 2);
+		BattleUiModel.Instance.ChildViewData?.SetChildVisible(EBattleUiVisibleReason.DriveMecha, EBattleUiChild.SkillButton, !flag2);
+		if ((MechaHudExist & flag) && Info.Instance.IsInTouch())
+		{
+			if (MechaSkillButtonMobilePanel == null)
+			{
+				MechaSkillButtonMobilePanel = new MechaSkillButtonMobilePanel();
+				UniTaskExtensions.Forget(NewMechaSkillButtonMobilePanel(MechaSkillButtonMobilePanel));
+			}
+		}
+		else if (MechaSkillButtonMobilePanel != null)
+		{
+			MechaSkillButtonMobilePanel.Destroy();
+			MechaSkillButtonMobilePanel = null;
+		}
+		RefreshBreakWeaknessVisible();
+	}
+
+	[AsyncStateMachine(typeof(_003CNewMechaSkillButtonMobilePanel_003Ed__75))]
+	private UniTask NewMechaSkillButtonMobilePanel(MechaSkillButtonMobilePanel panel)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CNewMechaSkillButtonMobilePanel_003Ed__75 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.panel = panel;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CNewMechaSkillButtonMobilePanel_003Ed__75>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private void RefreshMechaMusicPlayer()
+	{
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		BattleUiRoleData? curRoleData = BattleUiModel.Instance.GetCurRoleData();
+		bool bVisible = curRoleData != null && curRoleData.CreatureDataComponent?.IsMecha() == true;
+		if (!MechaHudExist && MechaMusicPlayerPanel != null)
+		{
+			MechaMusicPlayerPanel.Destroy();
+			MechaMusicPlayerPanel = null;
+		}
+		BattleUiModel.Instance.ChildViewData?.SetChildVisible(EBattleUiVisibleReason.Default, EBattleUiChild.MechaMusicPlayer, bVisible, dispatchEvent: true, 1);
+		if (MechaHudExist && MechaMusicPlayerPanel == null)
+		{
+			MechaMusicPlayerPanel = new MechaMusicPlayerPanel();
+			UniTaskExtensions.Forget(MechaMusicPlayerPanel.Init(GetRootItem(), "UiItem_MechHUDMusicPlayer"));
+		}
 	}
 
 	private void OnMotorcycleStateChanged(bool b)

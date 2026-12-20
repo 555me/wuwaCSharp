@@ -967,7 +967,7 @@ public abstract class GameMainViewProxy
 				JoystickPanel.GetOriginalItem().SetHierarchyIndex(JoystickPanelOriginalIndex);
 				JoystickPanelOriginalIndex = 0;
 			}
-			Log.Instance.Info((ELogModule)279, (ELogAuthor)10, "轮盘界面显隐，调整摇杆面板层级", new ReadOnlySpan<(string, object)>(("visible", (object)visible)));
+			Log.Instance.Info((ELogModule)282, (ELogAuthor)10, "轮盘界面显隐，调整摇杆面板层级", new ReadOnlySpan<(string, object)>(("visible", (object)visible)));
 		}
 		View.SetMaskItemActive(visible);
 		OnRouletteViewVisibleChangedInner(visible);

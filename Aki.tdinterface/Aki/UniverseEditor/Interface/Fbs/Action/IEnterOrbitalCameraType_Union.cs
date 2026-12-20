@@ -4,5 +4,6 @@ public enum IEnterOrbitalCameraType_Union : byte
 {
 	NONE,
 	IEnterOrbitalCameraType,
-	IEnterOrbitalCameraControlByMove
+	IEnterOrbitalCameraControlByMove,
+	IEnterOrbitalCameraControlBySpline
 }

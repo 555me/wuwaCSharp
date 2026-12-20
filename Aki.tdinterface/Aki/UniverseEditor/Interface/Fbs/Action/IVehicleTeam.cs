@@ -34,11 +34,6 @@ public struct IVehicleTeam : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleTeam GetRootAsIVehicleTeam(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleTeam(_bb, default);
@@ -60,60 +55,5 @@ public struct IVehicleTeam : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehicleTeam> CreateIVehicleTeam(FlatBufferBuilder builder, ETargetVehicle Type = ETargetVehicle.Current, int TeamId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTeamId(builder, TeamId);
-		AddType(builder, Type);
-		return EndIVehicleTeam(builder);
-	}
-
-	public static void StartIVehicleTeam(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetVehicle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTeamId(FlatBufferBuilder builder, int teamId)
-	{
-		builder.AddInt(1, teamId, 0);
-	}
-
-	public static Offset<IVehicleTeam> EndIVehicleTeam(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleTeam>(builder.EndTable());
-	}
-
-	public IVehicleTeamT UnPack()
-	{
-		IVehicleTeamT vehicleTeamT = new IVehicleTeamT();
-		UnPackTo(vehicleTeamT);
-		return vehicleTeamT;
-	}
-
-	public void UnPackTo(IVehicleTeamT _o)
-	{
-		_o.Type = Type;
-		_o.TeamId = TeamId;
-	}
-
-	public static Offset<IVehicleTeam> Pack(FlatBufferBuilder builder, IVehicleTeamT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehicleTeam(builder, _o.Type, _o.TeamId);
 	}
 }

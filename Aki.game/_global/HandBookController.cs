@@ -45,7 +45,7 @@ public class HandBookController : UiControllerBase
 				if (num != 0)
 				{
 					RoleIllustratedInfoRequest val = RoleIllustratedInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23991, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24455, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -134,7 +134,7 @@ public class HandBookController : UiControllerBase
 				{
 					IllustratedInfoRequest val = IllustratedInfoRequest.Create();
 					val.TypeList.AddRange((IEnumerable<IllustratedType>)HandBookModel.Instance.GetServerHandBookTypeList(typeList));
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15484, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20418, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -243,7 +243,7 @@ public class HandBookController : UiControllerBase
 					}
 					IllustratedInfoRequest val2 = IllustratedInfoRequest.Create();
 					val2.TypeList.AddRange((IEnumerable<IllustratedType>)HandBookModel.Instance.GetServerHandBookTypeList(typeList));
-					val3 = Net.Instance.CallAsync((ERequestMessageId)15484, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)20418, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -344,7 +344,7 @@ public class HandBookController : UiControllerBase
 				if (num != 0)
 				{
 					IllustratedRedDotRequest val = IllustratedRedDotRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17930, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17636, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -429,7 +429,7 @@ public class HandBookController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29822, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)23077, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -563,7 +563,7 @@ public class HandBookController : UiControllerBase
 		IllustratedReadRequest request = IllustratedReadRequest.Create();
 		request.Type = HandBookModel.Instance.GetServerHandBookType(type);
 		request.Id = id;
-		Net.Instance.Call((ERequestMessageId)19077, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17710, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -574,7 +574,7 @@ public class HandBookController : UiControllerBase
 			{
 				if ((int)val.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 27163, (IReadOnlyList<string>?)val.ErrorParams);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20992, (IReadOnlyList<string>?)val.ErrorParams);
 				}
 				else
 				{
@@ -590,7 +590,7 @@ public class HandBookController : UiControllerBase
 		IllustratedUnlockRequest val = IllustratedUnlockRequest.Create();
 		val.Type = HandBookModel.Instance.GetServerHandBookType(type);
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)19831, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28387, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -599,7 +599,7 @@ public class HandBookController : UiControllerBase
 			IllustratedUnlockResponse val2 = (IllustratedUnlockResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20078, (IReadOnlyList<string>?)val2.ErrorParams);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21961, (IReadOnlyList<string>?)val2.ErrorParams);
 			}
 		}), 0);
 	}

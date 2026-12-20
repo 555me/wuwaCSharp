@@ -97,7 +97,7 @@ public class PortalController : ControllerBase
 			buffer[2] = ("IsAddToCache", isAddToCache);
 			buffer[3] = ("APortalComp Valid", sceneItemPortalComponent != null);
 			buffer[4] = ("BPortalComp Valid", sceneItemPortalComponent2 != null);
-			instance.Error((ELogModule)74, (ELogAuthor)40, "传送门: RegisterPair出错，PortalComp找不到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "传送门: RegisterPair出错，PortalComp找不到", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (!HasDynamicPortal)

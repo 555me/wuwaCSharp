@@ -10,6 +10,8 @@ public class WorldMapChangeMapParams
 
 	public int MapId;
 
+	public int? AreaId;
+
 	public bool? Focal;
 
 	public bool? FocusTween;

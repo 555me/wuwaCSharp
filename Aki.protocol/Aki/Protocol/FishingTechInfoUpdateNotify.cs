@@ -11,7 +11,7 @@ public sealed class FishingTechInfoUpdateNotify : IMessage<FishingTechInfoUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TechInfoFieldNumber = 6;
+	public const int TechInfoFieldNumber = 5;
 
 	private FishingTechInfo techInfo_;
 
@@ -126,7 +126,7 @@ public sealed class FishingTechInfoUpdateNotify : IMessage<FishingTechInfoUpdate
 	{
 		if (techInfo_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)TechInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class FishingTechInfoUpdateNotify : IMessage<FishingTechInfoUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

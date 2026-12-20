@@ -17,17 +17,17 @@ public sealed class LstBattleRecordResponse : IMessage<LstBattleRecordResponse>,
 
 	private ErrorCode errorCode_;
 
-	public const int LstLevelInfosFieldNumber = 11;
+	public const int LstLevelInfosFieldNumber = 8;
 
-	private static readonly FieldCodec<LstLevelInfo> _repeated_lstLevelInfos_codec = FieldCodec.ForMessage<LstLevelInfo>(90u, LstLevelInfo.Parser);
+	private static readonly FieldCodec<LstLevelInfo> _repeated_lstLevelInfos_codec = FieldCodec.ForMessage<LstLevelInfo>(66u, LstLevelInfo.Parser);
 
 	private readonly RepeatedField<LstLevelInfo> lstLevelInfos_ = new RepeatedField<LstLevelInfo>();
 
-	public const int LastTotalRewardCountFieldNumber = 13;
+	public const int LastTotalRewardCountFieldNumber = 3;
 
 	private int lastTotalRewardCount_;
 
-	public const int LastCanRewardCountFieldNumber = 5;
+	public const int LastCanRewardCountFieldNumber = 6;
 
 	private int lastCanRewardCount_;
 
@@ -196,17 +196,17 @@ public sealed class LstBattleRecordResponse : IMessage<LstBattleRecordResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (LastTotalRewardCount != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(LastTotalRewardCount);
+		}
 		if (LastCanRewardCount != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(LastCanRewardCount);
 		}
 		lstLevelInfos_.WriteTo(ref output, _repeated_lstLevelInfos_codec);
-		if (LastTotalRewardCount != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(LastTotalRewardCount);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)120);
@@ -285,14 +285,14 @@ public sealed class LstBattleRecordResponse : IMessage<LstBattleRecordResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 24u:
+				LastTotalRewardCount = input.ReadInt32();
+				break;
+			case 48u:
 				LastCanRewardCount = input.ReadInt32();
 				break;
-			case 90u:
+			case 66u:
 				lstLevelInfos_.AddEntriesFrom(ref input, _repeated_lstLevelInfos_codec);
-				break;
-			case 104u:
-				LastTotalRewardCount = input.ReadInt32();
 				break;
 			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();

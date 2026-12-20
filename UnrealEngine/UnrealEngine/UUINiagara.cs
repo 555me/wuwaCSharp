@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UINiagara")]
-[UnrealStructLayout(3936, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3936)]
+[UnrealStructLayout(3968, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3968)]
 public class UUINiagara : UUIBaseRenderable, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UINiagara";

@@ -21,22 +21,24 @@ public class QuickHackSkillPanel
 
 		public List<UUIItem> items;
 
+		public Func<bool> canRespondToPlayerInput;
+
 		public QuickHackSkillPanel _003C_003E4__this;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuickHackSkillPanel quickHackSkillPanel = _003C_003E4__this;
 			try
@@ -51,7 +53,7 @@ public class QuickHackSkillPanel
 						while (enumerator.MoveNext())
 						{
 							UUIItem current = enumerator.Current;
-							QuickHackSkillItem quickHackSkillItem = new QuickHackSkillItem();
+							QuickHackSkillItem quickHackSkillItem = new QuickHackSkillItem(canRespondToPlayerInput);
 							quickHackSkillPanel.SkillItemList.Add(quickHackSkillItem);
 							list.Add(quickHackSkillItem.CreateByActorAsync(((UActorComponent)current).GetOwner()));
 						}
@@ -117,15 +119,16 @@ public class QuickHackSkillPanel
 	private int CurrentIndex = -1;
 
 	[AsyncStateMachine(typeof(_003CInitSkillItemsAsync_003Ed__3))]
-	public UniTask InitSkillItemsAsync(List<UUIItem> items)
+	public UniTask InitSkillItemsAsync(List<UUIItem> items, Func<bool> canRespondToPlayerInput)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		_003CInitSkillItemsAsync_003Ed__3 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.items = items;
+		obj.canRespondToPlayerInput = canRespondToPlayerInput;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CInitSkillItemsAsync_003Ed__3>(ref obj);
 		return obj._003C_003Et__builder.Task;

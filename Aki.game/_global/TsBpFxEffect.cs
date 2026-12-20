@@ -117,7 +117,7 @@ public class TsBpFxEffect : AActor, IUnrealUObject, IUnrealObject
 		}
 	}
 
-	protected void ReceiveBeginPlay_Implementation()
+	protected virtual void ReceiveBeginPlay_Implementation()
 	{
 		OnPlay();
 	}

@@ -84,7 +84,7 @@ public class LivingCharMeteorController : ControllerBase
 		}
 		if (tempTargetInfos.Count == 0 && CandidateEntityIds.Count > 0)
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石索敌失败：候选陨石均未通过筛选", new ReadOnlySpan<(string, object)>(("candidateCount", (object)CandidateEntityIds.Count)));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石索敌失败：候选陨石均未通过筛选", new ReadOnlySpan<(string, object)>(("candidateCount", (object)CandidateEntityIds.Count)));
 		}
 		RefreshSelectedTargetTags(tempTargetInfos);
 		foreach (LivingCharMeteorTargetInfo item in tempTargetInfos)
@@ -103,7 +103,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石索敌失败：Controller未唤醒", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石索敌失败：Controller未唤醒", default(ReadOnlySpan<(string, object)>));
 			}
 			ClearSelectedTargetTags();
 			return false;
@@ -113,7 +113,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石索敌失败：玩家Controller无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石索敌失败：玩家Controller无效", default(ReadOnlySpan<(string, object)>));
 			}
 			RemoveSelectedTargetTagsFromCandidates();
 			ClearSelectedTargetTags();
@@ -123,7 +123,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石索敌失败：候选陨石为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石索敌失败：候选陨石为空", default(ReadOnlySpan<(string, object)>));
 			}
 			ClearSelectedTargetTags();
 			return true;
@@ -138,7 +138,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石索敌失败：玩家相机无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石索敌失败：玩家相机无效", default(ReadOnlySpan<(string, object)>));
 			}
 			RemoveSelectedTargetTagsFromCandidates();
 			ClearSelectedTargetTags();
@@ -188,7 +188,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石候选过滤：Actor不在屏幕内", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石候选过滤：Actor不在屏幕内", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			}
 			return null;
 		}
@@ -215,7 +215,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石候选过滤：实体无效", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石候选过滤：实体无效", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			}
 			CandidateEntityIds.Remove(entityId);
 			return null;
@@ -225,7 +225,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石候选过滤：实体数据无效或类型不匹配", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石候选过滤：实体数据无效或类型不匹配", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			}
 			CandidateEntityIds.Remove(entityId);
 			return null;
@@ -235,7 +235,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石候选过滤：实体处于Destroy状态", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石候选过滤：实体处于Destroy状态", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			}
 			CandidateEntityIds.Remove(entityId);
 			return null;
@@ -244,7 +244,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石候选过滤：实体处于Completed状态", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石候选过滤：实体处于Completed状态", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			}
 			return null;
 		}
@@ -253,7 +253,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石候选过滤：缺少可成为GA目标Tag", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石候选过滤：缺少可成为GA目标Tag", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			}
 			return null;
 		}
@@ -339,7 +339,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石候选过滤：Actor无效", new ReadOnlySpan<(string, object)>(("entityId", (object)((ObjectBase)entity).Id)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石候选过滤：Actor无效", new ReadOnlySpan<(string, object)>(("entityId", (object)((ObjectBase)entity).Id)));
 			}
 			return null;
 		}
@@ -350,7 +350,7 @@ public class LivingCharMeteorController : ControllerBase
 		{
 			if (needLog)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)105, "活字陨石候选过滤：Actor未在屏幕渲染", new ReadOnlySpan<(string, object)>(("entityId", (object)((ObjectBase)entity).Id)));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)105, "活字陨石候选过滤：Actor未在屏幕渲染", new ReadOnlySpan<(string, object)>(("entityId", (object)((ObjectBase)entity).Id)));
 			}
 			return null;
 		}
@@ -404,7 +404,7 @@ public class LivingCharMeteorController : ControllerBase
 			return false;
 		}
 		IBlueprintItem? pbModelConfig = obj.GetPbModelConfig();
-		return (int)((pbModelConfig != null) ? new Nullable(pbModelConfig.EntityType) : ((Nullable)null)).GetValueOrDefault() == 301;
+		return (int)((pbModelConfig != null) ? new Nullable(pbModelConfig.EntityType) : ((Nullable)null)).GetValueOrDefault() == 303;
 	}
 
 	private void AddEntityEvents()
@@ -504,7 +504,7 @@ public class LivingCharMeteorController : ControllerBase
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Invalid comparison between Unknown and I4
 		IBlueprintItem? pbModelConfig = creatureData.GetPbModelConfig();
-		if (pbModelConfig != null && (int)pbModelConfig.EntityType == 301)
+		if (pbModelConfig != null && (int)pbModelConfig.EntityType == 303)
 		{
 			CandidateEntityIds.Add(handle.Id);
 		}

@@ -21,11 +21,6 @@ public struct IClientSetPlayerOperationRestriction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientSetPlayerOperationRestriction GetRootAsIClientSetPlayerOperationRestriction(ByteBuffer _bb)
 	{
 		return GetRootAsIClientSetPlayerOperationRestriction(_bb, default);
@@ -47,53 +42,5 @@ public struct IClientSetPlayerOperationRestriction : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IClientSetPlayerOperationRestriction> CreateIClientSetPlayerOperationRestriction(FlatBufferBuilder builder, EPlayerOperationType Type = EPlayerOperationType.EnableAll)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIClientSetPlayerOperationRestriction(builder);
-	}
-
-	public static void StartIClientSetPlayerOperationRestriction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPlayerOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IClientSetPlayerOperationRestriction> EndIClientSetPlayerOperationRestriction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientSetPlayerOperationRestriction>(builder.EndTable());
-	}
-
-	public IClientSetPlayerOperationRestrictionT UnPack()
-	{
-		IClientSetPlayerOperationRestrictionT clientSetPlayerOperationRestrictionT = new IClientSetPlayerOperationRestrictionT();
-		UnPackTo(clientSetPlayerOperationRestrictionT);
-		return clientSetPlayerOperationRestrictionT;
-	}
-
-	public void UnPackTo(IClientSetPlayerOperationRestrictionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IClientSetPlayerOperationRestriction> Pack(FlatBufferBuilder builder, IClientSetPlayerOperationRestrictionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIClientSetPlayerOperationRestriction(builder, _o.Type);
 	}
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Character.BaseCharacter;
+using CSharpScript.Game.Effect;
 using UnrealEngine;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -95,8 +96,7 @@ public class TsAnimNotifyStateCleanBurstCamera : TsAnimNotifyStateBase, IUnrealU
 
 	protected virtual bool K2_NotifyBegin_Implementation(USkeletalMeshComponent? meshComp, UAnimSequenceBase? animation, float totalDuration)
 	{
-		AActor owner = ((UActorComponent)meshComp).GetOwner();
-		if (!(owner is TsBaseCharacter { CharacterActorComponent: var characterActorComponent } tsBaseCharacter))
+		if (!(((UActorComponent)meshComp).GetOwner() is TsBaseCharacter { CharacterActorComponent: var characterActorComponent } tsBaseCharacter))
 		{
 			return false;
 		}
@@ -107,36 +107,14 @@ public class TsAnimNotifyStateCleanBurstCamera : TsAnimNotifyStateBase, IUnrealU
 		TsHideMesh = 隐藏敌对目标Mesh;
 		TsHideEffect = 隐藏敌对目标特效;
 		TsNoHitEffect = 不接受命中特效;
-		foreach (EntityHandle allEntity in CreatureModel.Instance.GetAllEntities())
+		CreatureModel instance = CreatureModel.Instance;
+		foreach (EntityHandle allEntity in instance.GetAllEntities())
 		{
-			if (!allEntity.IsInit)
-			{
-				continue;
-			}
-			WorldEntity? entity = allEntity.Entity;
-			if (entity == null || !((Entity)entity).Active)
-			{
-				continue;
-			}
-			CharacterActorComponent component = ((Entity)allEntity.Entity).GetComponent<CharacterActorComponent>();
-			TsBaseCharacter tsBaseCharacter2 = component?.Actor;
-			if (tsBaseCharacter2 != null && (object)tsBaseCharacter2 != owner && CampUtils.GetCampRelationship(tsBaseCharacter2.Camp, tsBaseCharacter.Camp) != ERelation.Friend)
-			{
-				if (TsHiddenMap == null)
-				{
-					TsHiddenMap = new Dictionary<EntityHandle, int>();
-				}
-				if (TsHideEffect)
-				{
-					HideEffect(allEntity, hidden: true);
-					TsHiddenMap[allEntity] = -1;
-				}
-				if (TsHideMesh)
-				{
-					int value = component.DisableActor("[TsAnimNotifyStateCleanBurstCamera] 大招镜头帧事件隐藏Mesh");
-					TsHiddenMap[allEntity] = value;
-				}
-			}
+			HideActor(allEntity, tsBaseCharacter);
+		}
+		foreach (EntityHandle allEntity2 in instance.DelayRemoveContainer.GetAllEntities())
+		{
+			HideActor(allEntity2, tsBaseCharacter);
 		}
 		if (TsNoHitEffect)
 		{
@@ -147,7 +125,7 @@ public class TsAnimNotifyStateCleanBurstCamera : TsAnimNotifyStateBase, IUnrealU
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)21, "No Entity for TsBaseCharacter ANS CleanBurstCamera Begin", new ReadOnlySpan<(string, object)>(("Name", (object)tsBaseCharacter)));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)21, "No Entity for TsBaseCharacter ANS CleanBurstCamera Begin", new ReadOnlySpan<(string, object)>(("Name", (object)tsBaseCharacter)));
 			}
 		}
 		return true;
@@ -226,7 +204,7 @@ public class TsAnimNotifyStateCleanBurstCamera : TsAnimNotifyStateBase, IUnrealU
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)21, "No Entity for TsBaseCharacter ANS CleanBurstCamera End", new ReadOnlySpan<(string, object)>(("Name", (object)tsBaseCharacter)));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)21, "No Entity for TsBaseCharacter ANS CleanBurstCamera End", new ReadOnlySpan<(string, object)>(("Name", (object)tsBaseCharacter)));
 			}
 		}
 		if (TsHiddenMap == null)
@@ -279,10 +257,43 @@ public class TsAnimNotifyStateCleanBurstCamera : TsAnimNotifyStateBase, IUnrealU
 		return "大招时显隐Mesh和特效";
 	}
 
+	private void HideActor(EntityHandle handle, TsBaseCharacter me)
+	{
+		Dictionary<EntityHandle, int>? tsHiddenMap = TsHiddenMap;
+		if ((tsHiddenMap != null && tsHiddenMap.ContainsKey(handle)) || !handle.IsInit)
+		{
+			return;
+		}
+		WorldEntity? entity = handle.Entity;
+		if (entity == null || !((Entity)entity).Active)
+		{
+			return;
+		}
+		CharacterActorComponent component = ((Entity)handle.Entity).GetComponent<CharacterActorComponent>();
+		TsBaseCharacter tsBaseCharacter = component?.Actor;
+		if (tsBaseCharacter != null && tsBaseCharacter != me && CampUtils.GetCampRelationship(tsBaseCharacter.Camp, me.Camp) != ERelation.Friend)
+		{
+			if (TsHiddenMap == null)
+			{
+				TsHiddenMap = new Dictionary<EntityHandle, int>();
+			}
+			if (TsHideEffect)
+			{
+				HideEffect(handle, hidden: true);
+				TsHiddenMap[handle] = -1;
+			}
+			if (TsHideMesh)
+			{
+				int value = component.DisableActor("[TsAnimNotifyStateCleanBurstCamera] 大招镜头帧事件隐藏Mesh");
+				TsHiddenMap[handle] = value;
+			}
+		}
+	}
+
 	private void HideEffect(EntityHandle handle, bool hidden)
 	{
-		((Entity)handle.Entity).GetComponent<CharacterSkillComponent>()?.CurrentSkill?.SetEffectHidden(hidden);
-		((Entity)handle.Entity).GetComponent<CharacterGameplayCueComponent>()?.SetHidden(hidden);
+		((Entity)handle.Entity).GetComponent<CharacterSkillComponent>()?.CurrentSkill?.SetEffectHidden(hidden, EEffectHiddenReason.CleanBurstCamera);
+		((Entity)handle.Entity).GetComponent<CharacterGameplayCueComponent>()?.SetHidden(hidden, EEffectHiddenReason.CleanBurstCamera);
 	}
 
 	public new static UClassStackOnlyPtr StaticClass()

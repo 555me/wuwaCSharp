@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.Define;
 using CSharpScript.Launcher.DiffPatch.Data;
@@ -21,7 +23,7 @@ namespace CSharpScript.Launcher.DiffPatch.Update;
 public class DiffUpdate
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass27_0
+	private sealed class _003C_003Ec__DisplayClass28_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CDownloadManifests_003Eb__0_003Ed : IAsyncStateMachine
@@ -32,7 +34,7 @@ public class DiffUpdate
 
 			public object result;
 
-			public _003C_003Ec__DisplayClass27_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass28_0 _003C_003E4__this;
 
 			public Func<UniTask<IDoResult>> doFunc;
 
@@ -74,7 +76,7 @@ public class DiffUpdate
 				//IL_025a: Unknown result type (might be due to invalid IL or missing references)
 				//IL_025c: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass27_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass28_0 obj = _003C_003E4__this;
 				IDoResult doResult;
 				try
 				{
@@ -226,7 +228,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass27_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass28_0 _003C_003E4__this;
 
 			private Awaiter<IDownloadResult> _003C_003Eu__1;
 
@@ -242,7 +244,7 @@ public class DiffUpdate
 				//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 				//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass27_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass28_0 obj = _003C_003E4__this;
 				IDoResult result2;
 				try
 				{
@@ -338,10 +340,47 @@ public class DiffUpdate
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass36_0
+	private sealed class _003C_003Ec__DisplayClass38_0
+	{
+		public float lastProgress;
+
+		public DiffUpdate _003C_003E4__this;
+
+		public long totalSize;
+
+		public int totalFiles;
+
+		public int completedFiles;
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass38_1
+	{
+		public long mergeOffset;
+
+		public long packageSize;
+
+		public int fileOffset;
+
+		public _003C_003Ec__DisplayClass38_0 CS_0024_003C_003E8__locals1;
+
+		internal void _003CExecutePatch_003Eb__1(long current)
+		{
+			CS_0024_003C_003E8__locals1._003CExecutePatch_003Eg__UpdatePatchProgress_007C0(((CS_0024_003C_003E8__locals1.totalSize > 0) ? (0.8f * Math.Min(1f, (float)(mergeOffset + Math.Min(current, packageSize)) / (float)CS_0024_003C_003E8__locals1.totalSize)) : 0.8f) + ((CS_0024_003C_003E8__locals1.totalFiles > 0) ? (0.19f * (float)CS_0024_003C_003E8__locals1.completedFiles / (float)CS_0024_003C_003E8__locals1.totalFiles) : 0.19f));
+		}
+
+		internal void _003CExecutePatch_003Eb__2(int current, int total)
+		{
+			CS_0024_003C_003E8__locals1.completedFiles = Math.Min(CS_0024_003C_003E8__locals1.totalFiles, fileOffset + current);
+			CS_0024_003C_003E8__locals1._003CExecutePatch_003Eg__UpdatePatchProgress_007C0(((CS_0024_003C_003E8__locals1.totalSize > 0) ? (0.8f * (float)(mergeOffset + packageSize) / (float)CS_0024_003C_003E8__locals1.totalSize) : 0.8f) + ((CS_0024_003C_003E8__locals1.totalFiles > 0) ? (0.19f * (float)CS_0024_003C_003E8__locals1.completedFiles / (float)CS_0024_003C_003E8__locals1.totalFiles) : 0.19f));
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass39_0
 	{
 		[StructLayout(LayoutKind.Auto)]
-		private struct _003C_003CExecutePatch_003Eb__1_003Ed : IAsyncStateMachine
+		private struct _003C_003CExecutePatchLegacy_003Eb__1_003Ed : IAsyncStateMachine
 		{
 			public int _003C_003E1__state;
 
@@ -349,7 +388,7 @@ public class DiffUpdate
 
 			public object result;
 
-			public _003C_003Ec__DisplayClass36_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass39_0 _003C_003E4__this;
 
 			public Func<UniTask<IDoResult>> doFunc;
 
@@ -391,7 +430,7 @@ public class DiffUpdate
 				//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
 				//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass36_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass39_0 obj = _003C_003E4__this;
 				IDoResult doResult;
 				try
 				{
@@ -420,7 +459,7 @@ public class DiffUpdate
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val3;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003C_003CExecutePatch_003Eb__1_003Ed>(ref val3, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003C_003CExecutePatchLegacy_003Eb__1_003Ed>(ref val3, ref this);
 									return;
 								}
 							}
@@ -459,7 +498,7 @@ public class DiffUpdate
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__2 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IDoResult>, _003C_003CExecutePatch_003Eb__1_003Ed>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IDoResult>, _003C_003CExecutePatchLegacy_003Eb__1_003Ed>(ref val2, ref this);
 								return;
 							}
 							goto IL_0196;
@@ -479,7 +518,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__3 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CExecutePatch_003Eb__1_003Ed>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CExecutePatchLegacy_003Eb__1_003Ed>(ref val, ref this);
 							return;
 						}
 						goto IL_023a;
@@ -541,7 +580,7 @@ public class DiffUpdate
 
 		public List<LocalFileInfo> list;
 
-		internal void _003CExecutePatch_003Eb__0(long cur)
+		internal void _003CExecutePatchLegacy_003Eb__0(long cur)
 		{
 			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 			if ((cur < curSize) & bNew)
@@ -562,50 +601,50 @@ public class DiffUpdate
 			}
 		}
 
-		[AsyncStateMachine(typeof(_003C_003CExecutePatch_003Eb__1_003Ed))]
-		internal UniTask<IDoResult> _003CExecutePatch_003Eb__1(object? result, Func<UniTask<IDoResult>> doFunc)
+		[AsyncStateMachine(typeof(_003C_003CExecutePatchLegacy_003Eb__1_003Ed))]
+		internal UniTask<IDoResult> _003CExecutePatchLegacy_003Eb__1(object? result, Func<UniTask<IDoResult>> doFunc)
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CExecutePatch_003Eb__1_003Ed obj = default;
+			_003C_003CExecutePatchLegacy_003Eb__1_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 			obj._003C_003E4__this = this;
 			obj.result = result;
 			obj.doFunc = doFunc;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CExecutePatch_003Eb__1_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CExecutePatchLegacy_003Eb__1_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass36_1
+	private sealed class _003C_003Ec__DisplayClass39_1
 	{
 		[StructLayout(LayoutKind.Auto)]
-		private struct _003C_003CExecutePatch_003Eb__2_003Ed : IAsyncStateMachine
+		private struct _003C_003CExecutePatchLegacy_003Eb__2_003Ed : IAsyncStateMachine
 		{
 			public int _003C_003E1__state;
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass36_1 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass39_1 _003C_003E4__this;
 
 			private Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)> _003C_003Eu__1;
 
 			private void MoveNext()
 			{
-				//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-				//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-				//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+				//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+				//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass36_1 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass39_1 obj = _003C_003E4__this;
 				IDoResult result;
 				try
 				{
@@ -617,7 +656,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)>, _003C_003CExecutePatch_003Eb__2_003Ed>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)>, _003C_003CExecutePatchLegacy_003Eb__2_003Ed>(ref val, ref this);
 							return;
 						}
 					}
@@ -669,25 +708,25 @@ public class DiffUpdate
 
 		public ResPackageInfo item;
 
-		public _003C_003Ec__DisplayClass36_0 CS_0024_003C_003E8__locals1;
+		public _003C_003Ec__DisplayClass39_0 CS_0024_003C_003E8__locals1;
 
-		[AsyncStateMachine(typeof(_003C_003CExecutePatch_003Eb__2_003Ed))]
-		internal UniTask<IDoResult> _003CExecutePatch_003Eb__2()
+		[AsyncStateMachine(typeof(_003C_003CExecutePatchLegacy_003Eb__2_003Ed))]
+		internal UniTask<IDoResult> _003CExecutePatchLegacy_003Eb__2()
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CExecutePatch_003Eb__2_003Ed obj = default;
+			_003C_003CExecutePatchLegacy_003Eb__2_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 			obj._003C_003E4__this = this;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CExecutePatch_003Eb__2_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CExecutePatchLegacy_003Eb__2_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass38_0
+	private sealed class _003C_003Ec__DisplayClass41_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CMoveSameFiles_003Eb__0_003Ed : IAsyncStateMachine
@@ -696,7 +735,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass38_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass41_0 _003C_003E4__this;
 
 			public Func<IDoResult> doFunc;
 
@@ -727,7 +766,7 @@ public class DiffUpdate
 				//IL_0169: Unknown result type (might be due to invalid IL or missing references)
 				//IL_016b: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass38_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass41_0 obj = _003C_003E4__this;
 				IDoResult result2;
 				try
 				{
@@ -861,11 +900,11 @@ public class DiffUpdate
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass38_1
+	private sealed class _003C_003Ec__DisplayClass41_1
 	{
 		public ResPackageInfo item;
 
-		public _003C_003Ec__DisplayClass38_0 CS_0024_003C_003E8__locals1;
+		public _003C_003Ec__DisplayClass41_0 CS_0024_003C_003E8__locals1;
 
 		internal IDoResult _003CMoveSameFiles_003Eb__1()
 		{
@@ -878,7 +917,7 @@ public class DiffUpdate
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass48_0
+	private sealed class _003C_003Ec__DisplayClass51_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CForegroundDownload_003Eb__1_003Ed : IAsyncStateMachine
@@ -887,7 +926,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass48_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass51_0 _003C_003E4__this;
 
 			public object result;
 
@@ -931,7 +970,7 @@ public class DiffUpdate
 				//IL_029b: Unknown result type (might be due to invalid IL or missing references)
 				//IL_029d: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass48_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass51_0 obj = _003C_003E4__this;
 				IDoResult doResult;
 				try
 				{
@@ -1092,7 +1131,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass48_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass51_0 _003C_003E4__this;
 
 			private Awaiter<IDownloadResult> _003C_003Eu__1;
 
@@ -1108,7 +1147,7 @@ public class DiffUpdate
 				//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0050: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass48_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass51_0 obj = _003C_003E4__this;
 				IDoResult result2;
 				try
 				{
@@ -1273,7 +1312,7 @@ public class DiffUpdate
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass49_0
+	private sealed class _003C_003Ec__DisplayClass52_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CUseBgDownload_003Eb__3_003Ed : IAsyncStateMachine
@@ -1282,7 +1321,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<IDownloadResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass49_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass52_0 _003C_003E4__this;
 
 			private Awaiter<IEvaluateResult> _003C_003Eu__1;
 
@@ -1298,7 +1337,7 @@ public class DiffUpdate
 				//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 				//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass49_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass52_0 obj = _003C_003E4__this;
 				IDownloadResult result2;
 				try
 				{
@@ -1387,7 +1426,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass49_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass52_0 _003C_003E4__this;
 
 			public string text;
 
@@ -1414,7 +1453,7 @@ public class DiffUpdate
 				//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 				//IL_009d: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass49_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass52_0 obj = _003C_003E4__this;
 				bool result2;
 				try
 				{
@@ -1510,7 +1549,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<IDownloadResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass49_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass52_0 _003C_003E4__this;
 
 			public bool retry;
 
@@ -1529,7 +1568,7 @@ public class DiffUpdate
 				//IL_0170: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0172: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass49_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass52_0 obj = _003C_003E4__this;
 				IDownloadResult result;
 				try
 				{
@@ -1624,7 +1663,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass49_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass52_0 _003C_003E4__this;
 
 			public string text;
 
@@ -1651,7 +1690,7 @@ public class DiffUpdate
 				//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass49_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass52_0 obj = _003C_003E4__this;
 				bool result2;
 				try
 				{
@@ -1776,6 +1815,8 @@ public class DiffUpdate
 		public bool evaluateSkipped;
 
 		public bool allDownloadSuccess;
+
+		public List<RequestFileInfo> pendingRequests;
 
 		public object myOwner;
 
@@ -1933,13 +1974,18 @@ public class DiffUpdate
 
 		internal void _003CUseBgDownload_003Eb__6(int requestIndex, long savedSize)
 		{
-			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-			string text = requestList[requestIndex]?.FileName;
-			if (text == null)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			if (requestIndex < 0 || requestIndex >= pendingRequests.Count)
 			{
 				return;
 			}
-			text = ((!KuroApplication.IsBuildShipping()) ? text : requestList[requestIndex]?.HashString);
+			RequestFileInfo requestFileInfo = pendingRequests[requestIndex];
+			string fileName = requestFileInfo.FileName;
+			if (fileName == null)
+			{
+				return;
+			}
+			fileName = (KuroApplication.IsBuildShipping() ? requestFileInfo.HashString : fileName);
 			long num = DateTime.Now.Ticks / 10000;
 			long num2 = num - lastUpdateTime;
 			speedUpdateInterval -= num2;
@@ -1955,7 +2001,7 @@ public class DiffUpdate
 			{
 				try
 				{
-					_003C_003E4__this.UiEvent.UpdatePatchDownProgress(bNeedWait: false, num3, text, LauncherTextLib.DownloadSpeedFormat(downloadSpeed), LauncherTextLib.SpaceSizeFormat(totalReceive), LauncherTextLib.SpaceSizeFormat(totalFileSize));
+					_003C_003E4__this.UiEvent.UpdatePatchDownProgress(bNeedWait: false, num3, fileName, LauncherTextLib.DownloadSpeedFormat(downloadSpeed), LauncherTextLib.SpaceSizeFormat(totalReceive), LauncherTextLib.SpaceSizeFormat(totalFileSize));
 				}
 				catch (Exception item)
 				{
@@ -2033,7 +2079,7 @@ public class DiffUpdate
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass50_0
+	private sealed class _003C_003Ec__DisplayClass53_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CDownloadRestrictByNetwork_003Eb__0_003Ed : IAsyncStateMachine
@@ -2042,7 +2088,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass50_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass53_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -2080,7 +2126,7 @@ public class DiffUpdate
 				//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
 				//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass50_0 CS_0024_003C_003E8__locals17 = _003C_003E4__this;
+				_003C_003Ec__DisplayClass53_0 CS_0024_003C_003E8__locals17 = _003C_003E4__this;
 				IDoResult result;
 				try
 				{
@@ -2239,7 +2285,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<IDoResult> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass50_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass53_0 _003C_003E4__this;
 
 			public object result;
 
@@ -2319,7 +2365,7 @@ public class DiffUpdate
 				//IL_01df: Unknown result type (might be due to invalid IL or missing references)
 				//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass50_0 CS_0024_003C_003E8__locals26 = _003C_003E4__this;
+				_003C_003Ec__DisplayClass53_0 CS_0024_003C_003E8__locals26 = _003C_003E4__this;
 				IDoResult doResult;
 				try
 				{
@@ -2613,7 +2659,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass50_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass53_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -2629,7 +2675,7 @@ public class DiffUpdate
 				//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass50_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass53_0 obj = _003C_003E4__this;
 				bool result;
 				try
 				{
@@ -2695,7 +2741,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass50_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass53_0 _003C_003E4__this;
 
 			private Awaiter<bool> _003C_003Eu__1;
 
@@ -2711,7 +2757,7 @@ public class DiffUpdate
 				//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass50_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass53_0 obj = _003C_003E4__this;
 				bool result;
 				try
 				{
@@ -2844,7 +2890,7 @@ public class DiffUpdate
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass51_0
+	private sealed class _003C_003Ec__DisplayClass54_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003CBackgroundDownload_003Eb__0_003Ed : IAsyncStateMachine
@@ -2853,7 +2899,7 @@ public class DiffUpdate
 
 			public AsyncUniTaskMethodBuilder<(int, int)> _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass51_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass54_0 _003C_003E4__this;
 
 			private Awaiter<(int, int)> _003C_003Eu__1;
 
@@ -2869,7 +2915,7 @@ public class DiffUpdate
 				//IL_0129: Unknown result type (might be due to invalid IL or missing references)
 				//IL_012b: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass51_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass54_0 obj = _003C_003E4__this;
 				(int, int) result;
 				try
 				{
@@ -2969,7 +3015,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAnalyzeRequireFiles_003Ed__32 : IAsyncStateMachine
+	private struct _003CAnalyzeRequireFiles_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3009,9 +3055,9 @@ public class DiffUpdate
 			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
@@ -3024,12 +3070,12 @@ public class DiffUpdate
 			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-			//IL_059e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ca: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiffUpdate diffUpdate = _003C_003E4__this;
 			(bool, List<RequireFileInfo>, long, EUpdateMode, long, long) result;
@@ -3076,7 +3122,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAnalyzeRequireFiles_003Ed__32>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAnalyzeRequireFiles_003Ed__34>(ref val2, ref this);
 							return;
 						}
 						goto IL_013f;
@@ -3098,9 +3144,9 @@ public class DiffUpdate
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_05f8;
+						goto IL_05ff;
 					}
-					IL_051e:
+					IL_0525:
 					if (!(CSharpScript.Launcher.Platform.Platform.Instance.IsMobilePlatform() & firstTimeUpdate) || bIsLauncher || updateMode != EUpdateMode.All)
 					{
 						break;
@@ -3128,11 +3174,11 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAnalyzeRequireFiles_003Ed__32>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAnalyzeRequireFiles_003Ed__34>(ref val, ref this);
 						return;
 					}
-					goto IL_05f8;
-					IL_05f8:
+					goto IL_05ff;
+					IL_05ff:
 					if (!val.GetResult())
 					{
 						break;
@@ -3183,11 +3229,11 @@ public class DiffUpdate
 					totalAndFreeSpace = ResPackageInfo.GetTotalAndFreeSpace(_003CsaveDir_003E5__7);
 					item3 = totalAndFreeSpace.Item1;
 					item4 = totalAndFreeSpace.Item2;
-					_003CneedSize_003E5__8 = _003CtotalNeed_003E5__5 - _003CsavedSize_003E5__6 + 10485760;
+					_003CneedSize_003E5__8 = Math.Max(0L, _003CtotalNeed_003E5__5 - _003CsavedSize_003E5__6) + 10485760;
 					flag = item4 > _003CneedSize_003E5__8;
 					if (updateMode != EUpdateMode.All && updateMode != EUpdateMode.Diff)
 					{
-						goto IL_051e;
+						goto IL_0525;
 					}
 					if (flag)
 					{
@@ -3225,7 +3271,7 @@ public class DiffUpdate
 							{
 								diffUpdate.ReportEvent.Event(log2);
 							}
-							goto IL_051e;
+							goto IL_0525;
 						}
 						LauncherLog.Instance.Info("only analyze resource files for diff path.", default(ReadOnlySpan<(string, object)>));
 						if (diffUpdate.ReportEvent != null)
@@ -3247,7 +3293,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAnalyzeRequireFiles_003Ed__32>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAnalyzeRequireFiles_003Ed__34>(ref val2, ref this);
 							return;
 						}
 						goto IL_01b8;
@@ -3284,16 +3330,18 @@ public class DiffUpdate
 				(long, long) totalAndFreeSpace2 = ResPackageInfo.GetTotalAndFreeSpace(_003CsaveDir_003E5__7);
 				item3 = totalAndFreeSpace2.Item1;
 				item4 = totalAndFreeSpace2.Item2;
-				_003CneedSize_003E5__8 = _003CtotalNeed_003E5__5 - _003CsavedSize_003E5__6 + 10485760;
+				_003CneedSize_003E5__8 = Math.Max(0L, _003CtotalNeed_003E5__5 - _003CsavedSize_003E5__6) + 10485760;
 				flag = item4 > _003CneedSize_003E5__8;
 				LauncherLog instance3 = LauncherLog.Instance;
-				_003C_003Ey__InlineArray6<(string, object)> buffer3 = default;
+				_003C_003Ey__InlineArray8<(string, object)> buffer3 = default;
 				buffer3[0] = ("path", _003CsaveDir_003E5__7);
 				buffer3[1] = ("totalSpace", item3);
 				buffer3[2] = ("freeSpace", item4);
 				buffer3[3] = ("needSpace", _003CneedSize_003E5__8);
-				buffer3[4] = ("forceUpdate", diffUpdate.ForceUpdate);
-				buffer3[5] = ("updateType", Enum.GetName(typeof(EUpdateType), diffUpdate.UpdateType));
+				buffer3[4] = ("savedSize", _003CsavedSize_003E5__6);
+				buffer3[5] = ("totalNeed", _003CtotalNeed_003E5__5);
+				buffer3[6] = ("forceUpdate", diffUpdate.ForceUpdate);
+				buffer3[7] = ("updateType", Enum.GetName(typeof(EUpdateType), diffUpdate.UpdateType));
 				instance3.Info("analyze space of all resource files is not enough.", buffer3);
 				if (diffUpdate.ReportEvent != null)
 				{
@@ -3341,7 +3389,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBackgroundDownload_003Ed__51 : IAsyncStateMachine
+	private struct _003CBackgroundDownload_003Ed__54 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3379,30 +3427,30 @@ public class DiffUpdate
 				Awaiter<(int, int)> val;
 				if (num != 0)
 				{
-					_003C_003Ec__DisplayClass51_0 obj = new _003C_003Ec__DisplayClass51_0();
+					_003C_003Ec__DisplayClass54_0 obj = new _003C_003Ec__DisplayClass54_0();
 					obj.bgDownloader = bgDownloader;
 					obj.cb = cb;
 					obj.retry = retry;
 					obj.prefixList = prefixList;
 					obj.requestInfos = requestInfos;
 					obj._003C_003E4__this = _003C_003E4__this;
-					val = UniTask.Create<(int, int)>((Func<UniTask<(int, int)>>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass51_0._003C_003CBackgroundDownload_003Eb__0_003Ed))] () =>
+					val = UniTask.Create<(int, int)>((Func<UniTask<(int, int)>>)([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass54_0._003C_003CBackgroundDownload_003Eb__0_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass51_0._003C_003CBackgroundDownload_003Eb__0_003Ed obj2 = default;
+						_003C_003Ec__DisplayClass54_0._003C_003CBackgroundDownload_003Eb__0_003Ed obj2 = default;
 						obj2._003C_003Et__builder = AsyncUniTaskMethodBuilder<(int, int)>.Create();
 						obj2._003C_003E4__this = obj;
 						obj2._003C_003E1__state = -1;
-						obj2._003C_003Et__builder.Start<_003C_003Ec__DisplayClass51_0._003C_003CBackgroundDownload_003Eb__0_003Ed>(ref obj2);
+						obj2._003C_003Et__builder.Start<_003C_003Ec__DisplayClass54_0._003C_003CBackgroundDownload_003Eb__0_003Ed>(ref obj2);
 						return obj2._003C_003Et__builder.Task;
 					})).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, int)>, _003CBackgroundDownload_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(int, int)>, _003CBackgroundDownload_003Ed__54>(ref val, ref this);
 						return;
 					}
 				}
@@ -3445,7 +3493,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckUsedPatch_003Ed__52 : IAsyncStateMachine
+	private struct _003CCheckUsedPatch_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3515,7 +3563,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckUsedPatch_003Ed__52>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckUsedPatch_003Ed__55>(ref val, ref this);
 							return;
 						}
 						goto IL_0128;
@@ -3525,7 +3573,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckUsedPatch_003Ed__52>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCheckUsedPatch_003Ed__55>(ref val, ref this);
 						return;
 					}
 				}
@@ -3578,7 +3626,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDoesSavedDirHaveEnoughSpace_003Ed__53 : IAsyncStateMachine
+	private struct _003CDoesSavedDirHaveEnoughSpace_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3707,7 +3755,7 @@ public class DiffUpdate
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoesSavedDirHaveEnoughSpace_003Ed__53>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoesSavedDirHaveEnoughSpace_003Ed__56>(ref val2, ref this);
 								return;
 							}
 							goto IL_0207;
@@ -3717,7 +3765,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoesSavedDirHaveEnoughSpace_003Ed__53>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoesSavedDirHaveEnoughSpace_003Ed__56>(ref val2, ref this);
 							return;
 						}
 						goto IL_029f;
@@ -3746,7 +3794,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoesSavedDirHaveEnoughSpace_003Ed__53>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDoesSavedDirHaveEnoughSpace_003Ed__56>(ref val, ref this);
 							return;
 						}
 						goto IL_0328;
@@ -3793,7 +3841,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDownloadFiles_003Ed__35 : IAsyncStateMachine
+	private struct _003CDownloadFiles_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -3819,60 +3867,60 @@ public class DiffUpdate
 
 		private void MoveNext()
 		{
-			//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0353: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0358: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0360: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0449: Unknown result type (might be due to invalid IL or missing references)
-			//IL_044e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0456: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0567: Unknown result type (might be due to invalid IL or missing references)
-			//IL_040b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0410: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0414: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0419: Unknown result type (might be due to invalid IL or missing references)
-			//IL_051c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0521: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0525: Unknown result type (might be due to invalid IL or missing references)
-			//IL_052a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0499: Unknown result type (might be due to invalid IL or missing references)
-			//IL_049e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0388: Unknown result type (might be due to invalid IL or missing references)
 			//IL_038d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0391: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0396: Unknown result type (might be due to invalid IL or missing references)
-			//IL_042e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0430: Unknown result type (might be due to invalid IL or missing references)
-			//IL_053f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0541: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0315: Unknown result type (might be due to invalid IL or missing references)
-			//IL_031a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_031e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0323: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0271: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0276: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0338: Unknown result type (might be due to invalid IL or missing references)
-			//IL_033a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0294: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0296: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0395: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0431: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0439: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0522: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0527: Unknown result type (might be due to invalid IL or missing references)
+			//IL_052f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0633: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0638: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0640: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0603: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0572: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0577: Unknown result type (might be due to invalid IL or missing references)
+			//IL_057b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0580: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0461: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0466: Unknown result type (might be due to invalid IL or missing references)
+			//IL_046a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_046f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0507: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0509: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0618: Unknown result type (might be due to invalid IL or missing references)
+			//IL_061a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0595: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0597: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0484: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0486: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0411: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0413: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0353: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0358: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiffUpdate diffUpdate = _003C_003E4__this;
 			bool result;
@@ -3904,6 +3952,25 @@ public class DiffUpdate
 					}
 					_003CendLog_003E5__2 = new CSharpScript.Launcher.Define.HotPatchLog();
 					_003CendLog_003E5__2.s_step_id = s_step_id;
+					if (diffUpdate.UpdateType != EUpdateType.PreDownload && diffUpdate.ResPackageInfos.Count > 1 && !diffUpdate.bReportNeedDownload)
+					{
+						diffUpdate.bReportNeedDownload = diffUpdate.bReportNeedDownload || requireFiles.Count > 0;
+						if (diffUpdate.bReportNeedDownload)
+						{
+							CSharpScript.Launcher.Define.HotPatchLog log2 = new CSharpScript.Launcher.Define.HotPatchLog
+							{
+								s_step_id = "kuro_hotfix_update_need_download",
+								i_need_update = 1
+							};
+							if (diffUpdate.ReportEvent != null)
+							{
+								diffUpdate.ReportEvent.Event(log2);
+							}
+						}
+						string stepResult = (diffUpdate.bReportNeedDownload ? "NeedDownload" : "SkipDownload");
+						HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchSkippedEnterGame, stepResult);
+						LauncherLog.Instance.Info("kuro_hotfix_update_need_download", ("i_need_update", (object)(diffUpdate.bReportNeedDownload ? 1 : 0)));
+					}
 					if (requireFiles.Count > 0)
 					{
 						(long need, long localSaved, long extra) tuple = diffUpdate.CalcRealtimeNeedSpace(requireFiles, bIncludePatchExtra: true);
@@ -3934,10 +4001,10 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadFiles_003Ed__35>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadFiles_003Ed__37>(ref val2, ref this);
 							return;
 						}
-						goto IL_02cb;
+						goto IL_03a4;
 					}
 					if (diffUpdate.ReportEvent != null)
 					{
@@ -3950,111 +4017,35 @@ public class DiffUpdate
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02cb;
+					goto IL_03a4;
 				case 1:
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_036f;
+					goto IL_0448;
 				case 2:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03e2;
+					goto IL_04bb;
 				case 3:
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0465;
+					goto IL_053e;
 				case 4:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_04f3;
+					goto IL_05cc;
 				case 5:
 					{
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0576;
+						goto IL_064f;
 					}
-					IL_02cb:
-					if (val2.GetResult())
-					{
-						CSharpScript.Launcher.Define.HotPatchLog log2 = new CSharpScript.Launcher.Define.HotPatchLog
-						{
-							s_step_id = "diffUpdate_download_files_spaceEnough"
-						};
-						if (diffUpdate.ReportEvent != null)
-						{
-							diffUpdate.ReportEvent.Event(log2);
-						}
-						if (diffUpdate.UiEvent != null)
-						{
-							val3 = diffUpdate.UiEvent.ShowInfo(bWithProgress: true, null);
-							val = val3.GetAwaiter();
-							if (!val.IsCompleted)
-							{
-								num = (_003C_003E1__state = 1);
-								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadFiles_003Ed__35>(ref val, ref this);
-								return;
-							}
-							goto IL_036f;
-						}
-						goto IL_0376;
-					}
-					result = false;
-					goto end_IL_000e;
-					IL_036f:
-					val.GetResult();
-					goto IL_0376;
-					IL_0376:
-					if (bUseBgDownload)
-					{
-						val2 = diffUpdate.UseBgDownload(requireFiles).GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 2);
-							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadFiles_003Ed__35>(ref val2, ref this);
-							return;
-						}
-						goto IL_03e2;
-					}
-					val2 = diffUpdate.ForegroundDownload(requireFiles).GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 4);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadFiles_003Ed__35>(ref val2, ref this);
-						return;
-					}
-					goto IL_04f3;
-					IL_0576:
-					val.GetResult();
-					break;
-					IL_03e2:
-					result2 = val2.GetResult();
-					_003Cret_003E5__4 = result2;
-					if (diffUpdate.UiEvent != null)
-					{
-						val3 = diffUpdate.UiEvent.WaitFrame();
-						val = val3.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 3);
-							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadFiles_003Ed__35>(ref val, ref this);
-							return;
-						}
-						goto IL_0465;
-					}
-					goto IL_046c;
-					IL_0465:
-					val.GetResult();
-					goto IL_046c;
-					IL_04f3:
+					IL_05cc:
 					result2 = val2.GetResult();
 					_003Csuccess_003E5__3 = result2;
 					if (diffUpdate.UiEvent == null)
@@ -4067,17 +4058,93 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 5);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadFiles_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadFiles_003Ed__37>(ref val, ref this);
 						return;
 					}
-					goto IL_0576;
-					IL_046c:
+					goto IL_064f;
+					IL_053e:
+					val.GetResult();
+					goto IL_0545;
+					IL_0448:
+					val.GetResult();
+					goto IL_044f;
+					IL_03a4:
+					if (val2.GetResult())
+					{
+						CSharpScript.Launcher.Define.HotPatchLog log3 = new CSharpScript.Launcher.Define.HotPatchLog
+						{
+							s_step_id = "diffUpdate_download_files_spaceEnough"
+						};
+						if (diffUpdate.ReportEvent != null)
+						{
+							diffUpdate.ReportEvent.Event(log3);
+						}
+						if (diffUpdate.UiEvent != null)
+						{
+							val3 = diffUpdate.UiEvent.ShowInfo(bWithProgress: true, null);
+							val = val3.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 1);
+								_003C_003Eu__2 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadFiles_003Ed__37>(ref val, ref this);
+								return;
+							}
+							goto IL_0448;
+						}
+						goto IL_044f;
+					}
+					result = false;
+					goto end_IL_000e;
+					IL_0545:
 					if (diffUpdate.ReportEvent != null)
 					{
 						diffUpdate.ReportEvent.End(_003CendLog_003E5__2);
 					}
 					result = _003Cret_003E5__4;
 					goto end_IL_000e;
+					IL_044f:
+					if (bUseBgDownload)
+					{
+						val2 = diffUpdate.UseBgDownload(requireFiles).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 2);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadFiles_003Ed__37>(ref val2, ref this);
+							return;
+						}
+						goto IL_04bb;
+					}
+					val2 = diffUpdate.ForegroundDownload(requireFiles).GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 4);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadFiles_003Ed__37>(ref val2, ref this);
+						return;
+					}
+					goto IL_05cc;
+					IL_064f:
+					val.GetResult();
+					break;
+					IL_04bb:
+					result2 = val2.GetResult();
+					_003Cret_003E5__4 = result2;
+					if (diffUpdate.UiEvent != null)
+					{
+						val3 = diffUpdate.UiEvent.WaitFrame();
+						val = val3.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 3);
+							_003C_003Eu__2 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadFiles_003Ed__37>(ref val, ref this);
+							return;
+						}
+						goto IL_053e;
+					}
+					goto IL_0545;
 				}
 				if (diffUpdate.ReportEvent != null)
 				{
@@ -4119,7 +4186,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDownloadManifests_003Ed__27 : IAsyncStateMachine
+	private struct _003CDownloadManifests_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4129,7 +4196,7 @@ public class DiffUpdate
 
 		public List<RequestFileInfo> requests;
 
-		private _003C_003Ec__DisplayClass27_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass28_0 _003C_003E8__1;
 
 		private CSharpScript.Launcher.Define.HotPatchLog _003CendLog_003E5__2;
 
@@ -4178,7 +4245,7 @@ public class DiffUpdate
 					num = (_003C_003E1__state = -1);
 					goto IL_0263;
 				}
-				_003C_003E8__1 = new _003C_003Ec__DisplayClass27_0();
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass28_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				_003C_003E8__1.requests = requests;
 				LauncherLog instance = LauncherLog.Instance;
@@ -4206,7 +4273,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadManifests_003Ed__27>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadManifests_003Ed__28>(ref val, ref this);
 						return;
 					}
 					goto IL_01a1;
@@ -4228,30 +4295,30 @@ public class DiffUpdate
 					{
 						diffUpdate.ReportEvent.Event(log2);
 					}
-					Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>> postDoFailed = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass27_0._003C_003CDownloadManifests_003Eb__0_003Ed))] (object? result2, Func<UniTask<IDoResult>> doFunc) =>
+					Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>> postDoFailed = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass28_0._003C_003CDownloadManifests_003Eb__0_003Ed))] (object? result2, Func<UniTask<IDoResult>> doFunc) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass27_0._003C_003CDownloadManifests_003Eb__0_003Ed obj = default;
+						_003C_003Ec__DisplayClass28_0._003C_003CDownloadManifests_003Eb__0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj.result = result2;
 						obj.doFunc = doFunc;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass27_0._003C_003CDownloadManifests_003Eb__0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass28_0._003C_003CDownloadManifests_003Eb__0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					};
-					UniTask val3 = ProcedureUtil.whetherRepeatDoOnFailedAsync([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass27_0._003C_003CDownloadManifests_003Eb__1_003Ed))] () =>
+					UniTask val3 = ProcedureUtil.whetherRepeatDoOnFailedAsync([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass28_0._003C_003CDownloadManifests_003Eb__1_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass27_0._003C_003CDownloadManifests_003Eb__1_003Ed obj = default;
+						_003C_003Ec__DisplayClass28_0._003C_003CDownloadManifests_003Eb__1_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass27_0._003C_003CDownloadManifests_003Eb__1_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass28_0._003C_003CDownloadManifests_003Eb__1_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					}, postDoFailed, diffUpdate.UpdateType != EUpdateType.NormalUpdate);
 					val2 = val3.GetAwaiter();
@@ -4259,7 +4326,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadManifests_003Ed__27>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadManifests_003Ed__28>(ref val2, ref this);
 						return;
 					}
 					goto IL_0263;
@@ -4310,7 +4377,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDownloadMissFiles_003Ed__37 : IAsyncStateMachine
+	private struct _003CDownloadMissFiles_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4336,60 +4403,60 @@ public class DiffUpdate
 
 		private void MoveNext()
 		{
-			//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_035d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0362: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0467: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_056b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0570: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0578: Unknown result type (might be due to invalid IL or missing references)
-			//IL_041c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0421: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0425: Unknown result type (might be due to invalid IL or missing references)
-			//IL_042a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_052d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0532: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0536: Unknown result type (might be due to invalid IL or missing references)
-			//IL_053b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0391: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0399: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0430: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0435: Unknown result type (might be due to invalid IL or missing references)
+			//IL_043d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_04aa: Unknown result type (might be due to invalid IL or missing references)
 			//IL_04af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0399: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_043f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0441: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0550: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0552: Unknown result type (might be due to invalid IL or missing references)
-			//IL_031f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0324: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0328: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0342: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0344: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0280: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0284: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0289: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_052d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0532: Unknown result type (might be due to invalid IL or missing references)
+			//IL_053a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_063e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0643: Unknown result type (might be due to invalid IL or missing references)
+			//IL_064b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0600: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0605: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0609: Unknown result type (might be due to invalid IL or missing references)
+			//IL_060e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_057d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0582: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0586: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_046c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0471: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0475: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0512: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0514: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0623: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0625: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0400: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_048f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0491: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0415: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0417: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0353: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0357: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0371: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0373: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiffUpdate diffUpdate = _003C_003E4__this;
 			bool result;
@@ -4405,7 +4472,7 @@ public class DiffUpdate
 				{
 					LauncherLog instance = LauncherLog.Instance;
 					_003C_003Ey__InlineArray4<(string, object)> buffer = default;
-					buffer[0] = ("fileCount", requireFiles);
+					buffer[0] = ("fileCount", requireFiles.Count);
 					buffer[1] = ("bgDownload", bUseBgDownload);
 					buffer[2] = ("forceUpdate", diffUpdate.ForceUpdate);
 					buffer[3] = ("updateType", Enum.GetName(typeof(EUpdateType), diffUpdate.UpdateType));
@@ -4421,6 +4488,20 @@ public class DiffUpdate
 					}
 					_003CendLog_003E5__2 = new CSharpScript.Launcher.Define.HotPatchLog();
 					_003CendLog_003E5__2.s_step_id = s_step_id;
+					if (diffUpdate.UpdateType != EUpdateType.PreDownload && diffUpdate.ResPackageInfos.Count > 1 && !diffUpdate.bReportNeedDownload)
+					{
+						CSharpScript.Launcher.Define.HotPatchLog hotPatchLog = new CSharpScript.Launcher.Define.HotPatchLog
+						{
+							s_step_id = "kuro_hotfix_update_need_download",
+							i_need_update = ((requireFiles.Count > 0) ? 1 : 0)
+						};
+						if (diffUpdate.ReportEvent != null)
+						{
+							diffUpdate.ReportEvent.Event(hotPatchLog);
+						}
+						diffUpdate.bReportNeedDownload = diffUpdate.bReportNeedDownload || hotPatchLog.i_need_update > 0;
+						LauncherLog.Instance.Info("kuro_hotfix_update_need_download", ("i_need_update", (object)hotPatchLog.i_need_update));
+					}
 					if (!bHasMiss)
 					{
 						if (diffUpdate.ReportEvent != null)
@@ -4442,7 +4523,7 @@ public class DiffUpdate
 							buffer2[1] = ("realtimeNeed", item);
 							buffer2[2] = ("localSaved", item2);
 							instance2.Info("will download miss files, space info.", buffer2);
-							CSharpScript.Launcher.Define.HotPatchLog hotPatchLog = new CSharpScript.Launcher.Define.HotPatchLog
+							CSharpScript.Launcher.Define.HotPatchLog hotPatchLog2 = new CSharpScript.Launcher.Define.HotPatchLog
 							{
 								s_step_id = "diffUpdate_download_missing_files_space_info"
 							};
@@ -4452,17 +4533,17 @@ public class DiffUpdate
 								{ "LocalSaved", item2 },
 								{ "RealtimeNeed", item }
 							};
-							hotPatchLog.s_step_result = LauncherJson.Stringify(value);
-							diffUpdate.ReportEvent?.Event(hotPatchLog);
+							hotPatchLog2.s_step_result = LauncherJson.Stringify(value);
+							diffUpdate.ReportEvent?.Event(hotPatchLog2);
 							val2 = diffUpdate.DoesSavedDirHaveEnoughSpace(item).GetAwaiter();
 							if (!val2.IsCompleted)
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadMissFiles_003Ed__37>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadMissFiles_003Ed__40>(ref val2, ref this);
 								return;
 							}
-							goto IL_02d5;
+							goto IL_03a8;
 						}
 						if (diffUpdate.ReportEvent != null)
 						{
@@ -4476,55 +4557,41 @@ public class DiffUpdate
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_02d5;
+					goto IL_03a8;
 				case 1:
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0379;
+					goto IL_044c;
 				case 2:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03f3;
+					goto IL_04c6;
 				case 3:
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0476;
+					goto IL_0549;
 				case 4:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0504;
+					goto IL_05d7;
 				case 5:
 					{
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0587;
+						goto IL_065a;
 					}
-					IL_0476:
+					IL_065a:
 					val.GetResult();
-					goto IL_047d;
-					IL_03f3:
-					result2 = val2.GetResult();
-					_003Cret_003E5__3 = result2;
-					if (diffUpdate.UiEvent != null)
-					{
-						val3 = diffUpdate.UiEvent.WaitFrame();
-						val = val3.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 3);
-							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadMissFiles_003Ed__37>(ref val, ref this);
-							return;
-						}
-						goto IL_0476;
-					}
-					goto IL_047d;
-					IL_0504:
+					break;
+					IL_0549:
+					val.GetResult();
+					goto IL_0550;
+					IL_05d7:
 					result2 = val2.GetResult();
 					_003Cret_003E5__3 = result2;
 					if (diffUpdate.UiEvent == null)
@@ -4537,11 +4604,11 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 5);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadMissFiles_003Ed__37>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadMissFiles_003Ed__40>(ref val, ref this);
 						return;
 					}
-					goto IL_0587;
-					IL_02d5:
+					goto IL_065a;
+					IL_03a8:
 					if (val2.GetResult())
 					{
 						CSharpScript.Launcher.Define.HotPatchLog log2 = new CSharpScript.Launcher.Define.HotPatchLog
@@ -4560,26 +4627,19 @@ public class DiffUpdate
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadMissFiles_003Ed__37>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadMissFiles_003Ed__40>(ref val, ref this);
 								return;
 							}
-							goto IL_0379;
+							goto IL_044c;
 						}
-						goto IL_0380;
+						goto IL_0453;
 					}
 					result = false;
 					goto end_IL_000e;
-					IL_0379:
+					IL_044c:
 					val.GetResult();
-					goto IL_0380;
-					IL_047d:
-					if (diffUpdate.ReportEvent != null)
-					{
-						diffUpdate.ReportEvent.End(_003CendLog_003E5__2);
-					}
-					result = _003Cret_003E5__3;
-					goto end_IL_000e;
-					IL_0380:
+					goto IL_0453;
+					IL_0453:
 					_003Cret_003E5__3 = true;
 					if (bUseBgDownload)
 					{
@@ -4588,23 +4648,44 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadMissFiles_003Ed__37>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadMissFiles_003Ed__40>(ref val2, ref this);
 							return;
 						}
-						goto IL_03f3;
+						goto IL_04c6;
 					}
 					val2 = diffUpdate.ForegroundDownload(requireFiles).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 4);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadMissFiles_003Ed__37>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadMissFiles_003Ed__40>(ref val2, ref this);
 						return;
 					}
-					goto IL_0504;
-					IL_0587:
-					val.GetResult();
-					break;
+					goto IL_05d7;
+					IL_0550:
+					if (diffUpdate.ReportEvent != null)
+					{
+						diffUpdate.ReportEvent.End(_003CendLog_003E5__2);
+					}
+					result = _003Cret_003E5__3;
+					goto end_IL_000e;
+					IL_04c6:
+					result2 = val2.GetResult();
+					_003Cret_003E5__3 = result2;
+					if (diffUpdate.UiEvent != null)
+					{
+						val3 = diffUpdate.UiEvent.WaitFrame();
+						val = val3.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 3);
+							_003C_003Eu__2 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadMissFiles_003Ed__40>(ref val, ref this);
+							return;
+						}
+						goto IL_0549;
+					}
+					goto IL_0550;
 				}
 				if (diffUpdate.ReportEvent != null)
 				{
@@ -4646,7 +4727,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDownloadRestrictByNetwork_003Ed__50 : IAsyncStateMachine
+	private struct _003CDownloadRestrictByNetwork_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4658,7 +4739,7 @@ public class DiffUpdate
 
 		public Func<string, UniTask<bool>> showFailedDialog;
 
-		private _003C_003Ec__DisplayClass50_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass53_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -4681,36 +4762,36 @@ public class DiffUpdate
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass50_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass53_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.downloadFunc = downloadFunc;
 					_003C_003E8__1.showFailedDialog = showFailedDialog;
 					_003C_003E8__1.success = false;
 					_003C_003E8__1.retry = false;
-					Func<UniTask<IDoResult>> doSomething = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass50_0._003C_003CDownloadRestrictByNetwork_003Eb__0_003Ed))] () =>
+					Func<UniTask<IDoResult>> doSomething = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass53_0._003C_003CDownloadRestrictByNetwork_003Eb__0_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass50_0._003C_003CDownloadRestrictByNetwork_003Eb__0_003Ed obj = default;
+						_003C_003Ec__DisplayClass53_0._003C_003CDownloadRestrictByNetwork_003Eb__0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass50_0._003C_003CDownloadRestrictByNetwork_003Eb__0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass53_0._003C_003CDownloadRestrictByNetwork_003Eb__0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					};
-					Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>> postDoFailed = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass50_0._003C_003CDownloadRestrictByNetwork_003Eb__1_003Ed))] (object? result2, Func<UniTask<IDoResult>> doFunc) =>
+					Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>> postDoFailed = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass53_0._003C_003CDownloadRestrictByNetwork_003Eb__1_003Ed))] (object? result2, Func<UniTask<IDoResult>> doFunc) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass50_0._003C_003CDownloadRestrictByNetwork_003Eb__1_003Ed obj = default;
+						_003C_003Ec__DisplayClass53_0._003C_003CDownloadRestrictByNetwork_003Eb__1_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj.result = result2;
 						obj.doFunc = doFunc;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass50_0._003C_003CDownloadRestrictByNetwork_003Eb__1_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass53_0._003C_003CDownloadRestrictByNetwork_003Eb__1_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					};
 					UniTask val = ProcedureUtil.whetherRepeatDoOnFailedAsync(doSomething, postDoFailed, diffUpdate.UpdateType != EUpdateType.NormalUpdate);
@@ -4719,7 +4800,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadRestrictByNetwork_003Ed__50>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDownloadRestrictByNetwork_003Ed__53>(ref val2, ref this);
 						return;
 					}
 				}
@@ -4765,7 +4846,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecutePatch_003Ed__36 : IAsyncStateMachine
+	private struct _003CExecutePatch_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -4773,7 +4854,410 @@ public class DiffUpdate
 
 		public DiffUpdate _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass36_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass38_0 _003C_003E8__1;
+
+		private _003C_003Ec__DisplayClass38_1 _003C_003E8__2;
+
+		private string _003CstepId_003E5__2;
+
+		private bool _003Csuccess_003E5__3;
+
+		private List<LocalFileInfo> _003Clist_003E5__4;
+
+		private bool _003CreportStartupMerge_003E5__5;
+
+		private List<ResPackageInfo> _003CpatchPackages_003E5__6;
+
+		private long _003CcompletedMerge_003E5__7;
+
+		private Awaiter<(bool, List<RequireFileInfo>, long)> _003C_003Eu__1;
+
+		private List<ResPackageInfo>.Enumerator _003C_003E7__wrap7;
+
+		private ResPackageInfo _003Citem_003E5__9;
+
+		private Awaiter _003C_003Eu__2;
+
+		private int _003CpackageFiles_003E5__10;
+
+		private Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)> _003C_003Eu__3;
+
+		private void MoveNext()
+		{
+			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_066b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0670: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0678: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0495: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0457: Unknown result type (might be due to invalid IL or missing references)
+			//IL_045c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0460: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0465: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_062d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0632: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0636: Unknown result type (might be due to invalid IL or missing references)
+			//IL_063b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0213: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0650: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0652: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			DiffUpdate diffUpdate = _003C_003E4__this;
+			(bool, List<RequireFileInfo>, long) result;
+			try
+			{
+				Awaiter<(bool, List<RequireFileInfo>, long)> val2;
+				bool flag = default;
+				Awaiter val;
+				UniTask val4;
+				switch (num)
+				{
+				default:
+				{
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass38_0();
+					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
+					if (!BaseConfigController.Instance.IsPatchRecoveryEnabled())
+					{
+						val2 = diffUpdate.ExecutePatchLegacy().GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, List<RequireFileInfo>, long)>, _003CExecutePatch_003Ed__38>(ref val2, ref this);
+							return;
+						}
+						goto IL_00a7;
+					}
+					LauncherLog instance = LauncherLog.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("forceUpdate", diffUpdate.ForceUpdate);
+					buffer[1] = ("updateType", Enum.GetName(typeof(EUpdateType), diffUpdate.UpdateType));
+					instance.Info("begin to execute patch res.", buffer);
+					_003CstepId_003E5__2 = "diffUpdate_bin_patch";
+					CSharpScript.Launcher.Define.HotPatchLog log = new CSharpScript.Launcher.Define.HotPatchLog
+					{
+						s_step_id = _003CstepId_003E5__2
+					};
+					if (diffUpdate.ReportEvent != null)
+					{
+						diffUpdate.ReportEvent.Start(log);
+					}
+					_003Csuccess_003E5__3 = true;
+					_003C_003E8__1.totalSize = 0L;
+					_003Clist_003E5__4 = new List<LocalFileInfo>();
+					flag = false;
+					_003C_003E7__wrap7 = diffUpdate.EnumeratePacksWithActiveTierChild().GetEnumerator();
+					goto case 1;
+				}
+				case 0:
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00a7;
+				case 1:
+				{
+					try
+					{
+						if (num != 1)
+						{
+							goto IL_027b;
+						}
+						val = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0248;
+						IL_0248:
+						val.GetResult();
+						goto IL_024f;
+						IL_027b:
+						while (_003C_003E7__wrap7.MoveNext())
+						{
+							_003Citem_003E5__9 = _003C_003E7__wrap7.Current;
+							if (!_003Citem_003E5__9.NeedProcessUpdate(diffUpdate.ForceUpdate) || !_003Citem_003E5__9.NeedPatch())
+							{
+								continue;
+							}
+							goto IL_01d9;
+						}
+						goto end_IL_0196;
+						IL_024f:
+						flag = true;
+						goto IL_0252;
+						IL_0252:
+						_003C_003E8__1.totalSize += _003Citem_003E5__9.PatchTotalSize();
+						_003Citem_003E5__9 = null;
+						goto IL_027b;
+						IL_01d9:
+						if (!flag)
+						{
+							if (diffUpdate.UiEvent != null)
+							{
+								val4 = diffUpdate.UiEvent.ShowInfo(bWithProgress: true, null);
+								val = val4.GetAwaiter();
+								if (!val.IsCompleted)
+								{
+									num = (_003C_003E1__state = 1);
+									_003C_003Eu__2 = val;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecutePatch_003Ed__38>(ref val, ref this);
+									return;
+								}
+								goto IL_0248;
+							}
+							goto IL_024f;
+						}
+						goto IL_0252;
+						end_IL_0196:;
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)_003C_003E7__wrap7/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					_003C_003E7__wrap7 = default;
+					_003CreportStartupMerge_003E5__5 = _003C_003E8__1.totalSize > 0 && diffUpdate.UpdateType == EUpdateType.NormalUpdate;
+					if (_003CreportStartupMerge_003E5__5)
+					{
+						HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.PatchMergeStart);
+					}
+					_003CpatchPackages_003E5__6 = new List<ResPackageInfo>();
+					_003C_003E8__1.totalFiles = 0;
+					List<ResPackageInfo>.Enumerator enumerator = diffUpdate.EnumeratePacksWithActiveTierChild().GetEnumerator();
+					try
+					{
+						while (enumerator.MoveNext())
+						{
+							ResPackageInfo current2 = enumerator.Current;
+							if (current2.NeedProcessUpdate(diffUpdate.ForceUpdate) && current2.NeedPatch())
+							{
+								_003CpatchPackages_003E5__6.Add(current2);
+								_003C_003E8__1.totalFiles += current2.PatchTargetCount;
+							}
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					_003C_003E8__1.completedFiles = 0;
+					_003CcompletedMerge_003E5__7 = 0L;
+					_003C_003E8__1.lastProgress = 0f;
+					_003C_003E7__wrap7 = _003CpatchPackages_003E5__6.GetEnumerator();
+					goto case 2;
+				}
+				case 2:
+					try
+					{
+						if (num != 2)
+						{
+							goto IL_055d;
+						}
+						Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)> val3 = _003C_003Eu__3;
+						_003C_003Eu__3 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_04b1;
+						IL_04b1:
+						var (flag2, eKuroPatchResult, collection) = val3.GetResult();
+						if (flag2)
+						{
+							_003Clist_003E5__4.AddRange(collection);
+							_003CcompletedMerge_003E5__7 += _003C_003E8__2.packageSize;
+							_003C_003E8__2.CS_0024_003C_003E8__locals1.completedFiles = _003C_003E8__2.fileOffset + _003CpackageFiles_003E5__10;
+							_003C_003E8__2 = null;
+							goto IL_055d;
+						}
+						LauncherLog.Instance.Error("[PatchTask] Patch 后处理失败，不重试合成", ("result", (object)eKuroPatchResult));
+						result = (false, new List<RequireFileInfo>(), 0L);
+						goto end_IL_000e;
+						IL_055d:
+						if (_003C_003E7__wrap7.MoveNext())
+						{
+							ResPackageInfo current = _003C_003E7__wrap7.Current;
+							_003C_003E8__2 = new _003C_003Ec__DisplayClass38_1();
+							_003C_003E8__2.CS_0024_003C_003E8__locals1 = _003C_003E8__1;
+							_003C_003E8__2.packageSize = current.PatchTotalSize();
+							_003CpackageFiles_003E5__10 = current.PatchTargetCount;
+							_003C_003E8__2.fileOffset = _003C_003E8__2.CS_0024_003C_003E8__locals1.completedFiles;
+							_003C_003E8__2.mergeOffset = _003CcompletedMerge_003E5__7;
+							val3 = current.ExecutePatch((long val5) =>
+							{
+								_003C_003E8__2.CS_0024_003C_003E8__locals1._003CExecutePatch_003Eg__UpdatePatchProgress_007C0(((_003C_003E8__2.CS_0024_003C_003E8__locals1.totalSize > 0) ? (0.8f * Math.Min(1f, (float)(_003C_003E8__2.mergeOffset + Math.Min(val5, _003C_003E8__2.packageSize)) / (float)_003C_003E8__2.CS_0024_003C_003E8__locals1.totalSize)) : 0.8f) + ((_003C_003E8__2.CS_0024_003C_003E8__locals1.totalFiles > 0) ? (0.19f * (float)_003C_003E8__2.CS_0024_003C_003E8__locals1.completedFiles / (float)_003C_003E8__2.CS_0024_003C_003E8__locals1.totalFiles) : 0.19f));
+							}, (int num4, int total) =>
+							{
+								_003C_003E8__2.CS_0024_003C_003E8__locals1.completedFiles = Math.Min(_003C_003E8__2.CS_0024_003C_003E8__locals1.totalFiles, _003C_003E8__2.fileOffset + num4);
+								_003C_003E8__2.CS_0024_003C_003E8__locals1._003CExecutePatch_003Eg__UpdatePatchProgress_007C0(((_003C_003E8__2.CS_0024_003C_003E8__locals1.totalSize > 0) ? (0.8f * (float)(_003C_003E8__2.mergeOffset + _003C_003E8__2.packageSize) / (float)_003C_003E8__2.CS_0024_003C_003E8__locals1.totalSize) : 0.8f) + ((_003C_003E8__2.CS_0024_003C_003E8__locals1.totalFiles > 0) ? (0.19f * (float)_003C_003E8__2.CS_0024_003C_003E8__locals1.completedFiles / (float)_003C_003E8__2.CS_0024_003C_003E8__locals1.totalFiles) : 0.19f));
+							}).GetAwaiter();
+							if (!val3.IsCompleted)
+							{
+								num = (_003C_003E1__state = 2);
+								_003C_003Eu__3 = val3;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, EKuroPatchResult, List<LocalFileInfo>)>, _003CExecutePatch_003Ed__38>(ref val3, ref this);
+								return;
+							}
+							goto IL_04b1;
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)_003C_003E7__wrap7/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					_003C_003E7__wrap7 = default;
+					if (_003CpatchPackages_003E5__6.Count > 0)
+					{
+						diffUpdate.UiEvent?.UpdateProgress(true, 1f, "BinPatchProgress", "100");
+						if (diffUpdate.UiEvent != null && diffUpdate.UiEvent.IsCompatible())
+						{
+							diffUpdate.UiEvent.UpdatePatchProgress(0L, 10000L, 10000L, 0L);
+						}
+					}
+					if (_003CreportStartupMerge_003E5__5 & _003Csuccess_003E5__3)
+					{
+						HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.PatchMergeEnd);
+					}
+					if (diffUpdate.UiEvent == null)
+					{
+						break;
+					}
+					val4 = diffUpdate.UiEvent.WaitFrame();
+					val = val4.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 3);
+						_003C_003Eu__2 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecutePatch_003Ed__38>(ref val, ref this);
+						return;
+					}
+					goto IL_0687;
+				case 3:
+					{
+						val = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0687;
+					}
+					IL_00a7:
+					result = val2.GetResult();
+					goto end_IL_000e;
+					IL_0687:
+					val.GetResult();
+					break;
+				}
+				if (_003Clist_003E5__4.Count > 0)
+				{
+					LauncherLog instance2 = LauncherLog.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+					buffer2[0] = ("forceUpdate", diffUpdate.ForceUpdate);
+					buffer2[1] = ("updateType", Enum.GetName(typeof(EUpdateType), diffUpdate.UpdateType));
+					instance2.Info("has miss files after patch.", buffer2);
+				}
+				List<RequireFileInfo> list = new List<RequireFileInfo>();
+				long num2 = 0L;
+				long num3 = 0L;
+				List<LocalFileInfo>.Enumerator enumerator2 = _003Clist_003E5__4.GetEnumerator();
+				try
+				{
+					while (enumerator2.MoveNext())
+					{
+						LocalFileInfo current3 = enumerator2.Current;
+						num3 += current3.GetLocalSize();
+						num2 += current3.ExpectSize;
+						list.Add(current3.GetRequireInfo());
+					}
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+					}
+				}
+				long item = num2 - num3 + 10485760;
+				CSharpScript.Launcher.Define.HotPatchLog log2 = new CSharpScript.Launcher.Define.HotPatchLog
+				{
+					s_step_id = _003CstepId_003E5__2
+				};
+				if (diffUpdate.ReportEvent != null)
+				{
+					diffUpdate.ReportEvent.End(log2);
+				}
+				result = (_003Csuccess_003E5__3, list, item);
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003E8__1 = null;
+				_003CstepId_003E5__2 = null;
+				_003Clist_003E5__4 = null;
+				_003CpatchPackages_003E5__6 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003E8__1 = null;
+			_003CstepId_003E5__2 = null;
+			_003Clist_003E5__4 = null;
+			_003CpatchPackages_003E5__6 = null;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CExecutePatchLegacy_003Ed__39 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<(bool, List<RequireFileInfo>, long)> _003C_003Et__builder;
+
+		public DiffUpdate _003C_003E4__this;
+
+		private _003C_003Ec__DisplayClass39_0 _003C_003E8__1;
 
 		private string _003CstepId_003E5__2;
 
@@ -4828,13 +5312,13 @@ public class DiffUpdate
 				{
 				default:
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass36_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass39_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					LauncherLog instance = LauncherLog.Instance;
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("forceUpdate", diffUpdate.ForceUpdate);
 					buffer[1] = ("updateType", Enum.GetName(typeof(EUpdateType), diffUpdate.UpdateType));
-					instance.Info("begin to execute patch res.", buffer);
+					instance.Info("begin to execute old patch res func.", buffer);
 					_003CstepId_003E5__2 = "diffUpdate_bin_patch";
 					CSharpScript.Launcher.Define.HotPatchLog log = new CSharpScript.Launcher.Define.HotPatchLog
 					{
@@ -4894,7 +5378,7 @@ public class DiffUpdate
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecutePatch_003Ed__36>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecutePatchLegacy_003Ed__39>(ref val, ref this);
 									return;
 								}
 								goto IL_01d9;
@@ -4940,18 +5424,18 @@ public class DiffUpdate
 							_003C_003E8__1._003C_003E4__this.UiEvent.UpdatePatchProgress(0L, _003C_003E8__1.lastSize + _003C_003E8__1.curSize, _003C_003E8__1.totalSize, 0L);
 						}
 					};
-					_003CpatchFailedAsync_003E5__4 = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass36_0._003C_003CExecutePatch_003Eb__1_003Ed))] (object? result2, Func<UniTask<IDoResult>> doFunc) =>
+					_003CpatchFailedAsync_003E5__4 = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass39_0._003C_003CExecutePatchLegacy_003Eb__1_003Ed))] (object? result2, Func<UniTask<IDoResult>> doFunc) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass36_0._003C_003CExecutePatch_003Eb__1_003Ed obj = default;
+						_003C_003Ec__DisplayClass39_0._003C_003CExecutePatchLegacy_003Eb__1_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj.result = result2;
 						obj.doFunc = doFunc;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass36_0._003C_003CExecutePatch_003Eb__1_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass39_0._003C_003CExecutePatchLegacy_003Eb__1_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					};
 					_003C_003E7__wrap4 = diffUpdate.EnumeratePacksWithActiveTierChild().GetEnumerator();
@@ -4973,7 +5457,7 @@ public class DiffUpdate
 						IL_03ce:
 						while (_003C_003E7__wrap4.MoveNext())
 						{
-							_003C_003Ec__DisplayClass36_1 CS_0024_003C_003E8__locals6 = new _003C_003Ec__DisplayClass36_1();
+							_003C_003Ec__DisplayClass39_1 CS_0024_003C_003E8__locals6 = new _003C_003Ec__DisplayClass39_1();
 							CS_0024_003C_003E8__locals6.CS_0024_003C_003E8__locals1 = _003C_003E8__1;
 							CS_0024_003C_003E8__locals6.item = _003C_003E7__wrap4.Current;
 							if (!CS_0024_003C_003E8__locals6.item.NeedProcessUpdate(diffUpdate.ForceUpdate) || !CS_0024_003C_003E8__locals6.item.NeedPatch())
@@ -4981,16 +5465,16 @@ public class DiffUpdate
 								continue;
 							}
 							CS_0024_003C_003E8__locals6.CS_0024_003C_003E8__locals1.bNew = true;
-							val2 = ProcedureUtil.whetherRepeatDoOnFailedAsync([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass36_1._003C_003CExecutePatch_003Eb__2_003Ed))] () =>
+							val2 = ProcedureUtil.whetherRepeatDoOnFailedAsync([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass39_1._003C_003CExecutePatchLegacy_003Eb__2_003Ed))] () =>
 							{
 								//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 								//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 								//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-								_003C_003Ec__DisplayClass36_1._003C_003CExecutePatch_003Eb__2_003Ed obj = default;
+								_003C_003Ec__DisplayClass39_1._003C_003CExecutePatchLegacy_003Eb__2_003Ed obj = default;
 								obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 								obj._003C_003E4__this = CS_0024_003C_003E8__locals6;
 								obj._003C_003E1__state = -1;
-								obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass36_1._003C_003CExecutePatch_003Eb__2_003Ed>(ref obj);
+								obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass39_1._003C_003CExecutePatchLegacy_003Eb__2_003Ed>(ref obj);
 								return obj._003C_003Et__builder.Task;
 							}, _003CpatchFailedAsync_003E5__4, diffUpdate.UpdateType != EUpdateType.NormalUpdate);
 							val = val2.GetAwaiter();
@@ -4998,7 +5482,7 @@ public class DiffUpdate
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecutePatch_003Ed__36>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecutePatchLegacy_003Ed__39>(ref val, ref this);
 								return;
 							}
 							goto IL_03c7;
@@ -5026,7 +5510,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecutePatch_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CExecutePatchLegacy_003Ed__39>(ref val, ref this);
 						return;
 					}
 					goto IL_0494;
@@ -5118,7 +5602,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CForegroundDownload_003Ed__48 : IAsyncStateMachine
+	private struct _003CForegroundDownload_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5128,7 +5612,7 @@ public class DiffUpdate
 
 		public List<RequireFileInfo> requireFiles;
 
-		private _003C_003Ec__DisplayClass48_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass51_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -5151,7 +5635,7 @@ public class DiffUpdate
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass48_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass51_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.totalSize = 0L;
 					_003C_003E8__1.requests = new List<RequestFileInfo>();
@@ -5234,32 +5718,32 @@ public class DiffUpdate
 					_003C_003E8__1.startDownloadTime = now.Ticks / 10000;
 					_003C_003E8__1.lastUpdateTime = _003C_003E8__1.startDownloadTime;
 					_003C_003E8__1.success = true;
-					Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>> postDoFailed = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass48_0._003C_003CForegroundDownload_003Eb__1_003Ed))] (object? result2, Func<UniTask<IDoResult>> doFunc) =>
+					Func<object, Func<UniTask<IDoResult>>, UniTask<IDoResult>> postDoFailed = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass51_0._003C_003CForegroundDownload_003Eb__1_003Ed))] (object? result2, Func<UniTask<IDoResult>> doFunc) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass48_0._003C_003CForegroundDownload_003Eb__1_003Ed obj = default;
+						_003C_003Ec__DisplayClass51_0._003C_003CForegroundDownload_003Eb__1_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj.result = result2;
 						obj.doFunc = doFunc;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass48_0._003C_003CForegroundDownload_003Eb__1_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass51_0._003C_003CForegroundDownload_003Eb__1_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					};
 					_003C_003E8__1.log = new CSharpScript.Launcher.Define.HotPatchLog();
 					_003C_003E8__1.log.s_step_id = "download_files_failed";
-					UniTask val = ProcedureUtil.whetherRepeatDoOnFailedAsync([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass48_0._003C_003CForegroundDownload_003Eb__2_003Ed))] () =>
+					UniTask val = ProcedureUtil.whetherRepeatDoOnFailedAsync([AsyncStateMachine(typeof(_003C_003Ec__DisplayClass51_0._003C_003CForegroundDownload_003Eb__2_003Ed))] () =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass48_0._003C_003CForegroundDownload_003Eb__2_003Ed obj = default;
+						_003C_003Ec__DisplayClass51_0._003C_003CForegroundDownload_003Eb__2_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass48_0._003C_003CForegroundDownload_003Eb__2_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass51_0._003C_003CForegroundDownload_003Eb__2_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					}, postDoFailed, diffUpdate.UpdateType != EUpdateType.NormalUpdate);
 					val2 = val.GetAwaiter();
@@ -5267,7 +5751,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CForegroundDownload_003Ed__48>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CForegroundDownload_003Ed__51>(ref val2, ref this);
 						return;
 					}
 				}
@@ -5313,7 +5797,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHasContentOnRemote_003Ed__26 : IAsyncStateMachine
+	private struct _003CHasContentOnRemote_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5385,7 +5869,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHasContentOnRemote_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHasContentOnRemote_003Ed__27>(ref val, ref this);
 						return;
 					}
 				}
@@ -5406,7 +5890,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHasContentOnRemote_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHasContentOnRemote_003Ed__27>(ref val, ref this);
 						return;
 					}
 					goto IL_01aa;
@@ -5500,7 +5984,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CMoveSameFiles_003Ed__38 : IAsyncStateMachine
+	private struct _003CMoveSameFiles_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5508,9 +5992,9 @@ public class DiffUpdate
 
 		public DiffUpdate _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass38_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass41_0 _003C_003E8__1;
 
-		private _003C_003Ec__DisplayClass38_1 _003C_003E8__2;
+		private _003C_003Ec__DisplayClass41_1 _003C_003E8__2;
 
 		private CSharpScript.Launcher.Define.HotPatchLog _003CendLog_003E5__2;
 
@@ -5538,7 +6022,7 @@ public class DiffUpdate
 			{
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass38_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass41_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					LauncherLog instance = LauncherLog.Instance;
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
@@ -5557,17 +6041,17 @@ public class DiffUpdate
 					_003CendLog_003E5__2 = new CSharpScript.Launcher.Define.HotPatchLog();
 					_003CendLog_003E5__2.s_step_id = s_step_id;
 					_003C_003E8__1.success = true;
-					_003CmoveFailedAsync_003E5__3 = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass38_0._003C_003CMoveSameFiles_003Eb__0_003Ed))] (object? obj2, Func<IDoResult> doFunc) =>
+					_003CmoveFailedAsync_003E5__3 = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass41_0._003C_003CMoveSameFiles_003Eb__0_003Ed))] (object? obj2, Func<IDoResult> doFunc) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass38_0._003C_003CMoveSameFiles_003Eb__0_003Ed obj = default;
+						_003C_003Ec__DisplayClass41_0._003C_003CMoveSameFiles_003Eb__0_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj.doFunc = doFunc;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass38_0._003C_003CMoveSameFiles_003Eb__0_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass41_0._003C_003CMoveSameFiles_003Eb__0_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					};
 					_003C_003E7__wrap3 = diffUpdate.EnumeratePacksWithActiveTierChild().GetEnumerator();
@@ -5598,7 +6082,7 @@ public class DiffUpdate
 					IL_0236:
 					while (_003C_003E7__wrap3.MoveNext())
 					{
-						_003C_003E8__2 = new _003C_003Ec__DisplayClass38_1();
+						_003C_003E8__2 = new _003C_003Ec__DisplayClass41_1();
 						_003C_003E8__2.CS_0024_003C_003E8__locals1 = _003C_003E8__1;
 						_003C_003E8__2.item = _003C_003E7__wrap3.Current;
 						if (!_003C_003E8__2.item.NeedProcessUpdate(diffUpdate.ForceUpdate))
@@ -5618,7 +6102,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CMoveSameFiles_003Ed__38>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CMoveSameFiles_003Ed__41>(ref val, ref this);
 							return;
 						}
 						goto IL_01f5;
@@ -5676,7 +6160,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPromptNetwork_003Ed__47 : IAsyncStateMachine
+	private struct _003CPromptNetwork_003Ed__50 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5741,7 +6225,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPromptNetwork_003Ed__47>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPromptNetwork_003Ed__50>(ref val2, ref this);
 						return;
 					}
 				}
@@ -5774,7 +6258,7 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPromptNetwork_003Ed__47>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPromptNetwork_003Ed__50>(ref val, ref this);
 							return;
 						}
 						goto IL_015d;
@@ -5818,7 +6302,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CResolveManifests_003Ed__29 : IAsyncStateMachine
+	private struct _003CResolveManifests_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -5890,7 +6374,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResolveManifests_003Ed__29>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResolveManifests_003Ed__30>(ref val, ref this);
 						return;
 					}
 				}
@@ -5911,7 +6395,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResolveManifests_003Ed__29>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResolveManifests_003Ed__30>(ref val, ref this);
 						return;
 					}
 					goto IL_01a7;
@@ -6017,6 +6501,18 @@ public class DiffUpdate
 						((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 					}
 				}
+				if (BaseConfigController.Instance.IsPatchRecoveryEnabled())
+				{
+					try
+					{
+						PatchTaskRecord.ClearUnrecordedDirectories();
+						LauncherLog.Instance.Info("[PatchTask] 已清理无任务记录的 Patch 暂存目录", default(ReadOnlySpan<(string, object)>));
+					}
+					catch (Exception item)
+					{
+						LauncherLog.Instance.Error("[PatchTask] 清理无任务记录的 Patch 暂存目录失败，继续资源更新", ("exception", (object)item));
+					}
+				}
 				CSharpScript.Launcher.Define.HotPatchLog log2 = new CSharpScript.Launcher.Define.HotPatchLog
 				{
 					s_step_id = _003CstepId_003E5__2
@@ -6065,7 +6561,7 @@ public class DiffUpdate
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUseBgDownload_003Ed__49 : IAsyncStateMachine
+	private struct _003CUseBgDownload_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -6075,7 +6571,7 @@ public class DiffUpdate
 
 		public List<RequireFileInfo> requireFiles;
 
-		private _003C_003Ec__DisplayClass49_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass52_0 _003C_003E8__1;
 
 		private string _003CevaluateStep_003E5__2;
 
@@ -6088,23 +6584,23 @@ public class DiffUpdate
 			//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_089e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0a01: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0a09: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0392: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0397: Unknown result type (might be due to invalid IL or missing references)
 			//IL_039b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03a0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0769: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0770: Expected Obj, but got Unknown
-			//IL_0860: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0865: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0869: Unknown result type (might be due to invalid IL or missing references)
-			//IL_086e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0883: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0885: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08d1: Expected Obj, but got Unknown
+			//IL_09be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09e3: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			DiffUpdate diffUpdate = _003C_003E4__this;
 			bool result2;
@@ -6118,9 +6614,9 @@ public class DiffUpdate
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_08ba;
+						goto IL_0a18;
 					}
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass49_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass52_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.myOwner = new object();
 					diffUpdate.BgDownloadOwner = _003C_003E8__1.myOwner;
@@ -6226,57 +6722,57 @@ public class DiffUpdate
 						//IL_014b: Unknown result type (might be due to invalid IL or missing references)
 						_003C_003E8__1.sizeMap[fileName] = savedSize;
 						_003C_003E8__1.totalReceive = 0L;
-						using (Dictionary<string, long>.Enumerator enumerator4 = _003C_003E8__1.sizeMap.GetEnumerator())
+						using (Dictionary<string, long>.Enumerator enumerator5 = _003C_003E8__1.sizeMap.GetEnumerator())
 						{
-							while (enumerator4.MoveNext())
+							while (enumerator5.MoveNext())
 							{
-								_003C_003E8__1.totalReceive += enumerator4.Current.Value;
+								_003C_003E8__1.totalReceive += enumerator5.Current.Value;
 							}
 						}
 						_003C_003E8__1.lastTotalDownSize = _003C_003E8__1.totalReceive;
 						_003C_003E8__1.totalDownloadSize += thisTimeReceive;
-						long num5 = DateTime.Now.Ticks / 10000;
-						long num6 = num5 - _003C_003E8__1.lastUpdateTime;
-						_003C_003E8__1.speedUpdateInterval -= num6;
-						if (_003C_003E8__1.speedUpdateInterval < 0 && num5 != _003C_003E8__1.startDownloadTime)
+						long num6 = DateTime.Now.Ticks / 10000;
+						long num7 = num6 - _003C_003E8__1.lastUpdateTime;
+						_003C_003E8__1.speedUpdateInterval -= num7;
+						if (_003C_003E8__1.speedUpdateInterval < 0 && num6 != _003C_003E8__1.startDownloadTime)
 						{
 							_003C_003E8__1.speedUpdateInterval = 500L;
-							_003C_003E8__1.downloadSpeed = _003C_003E8__1.totalDownloadSize * 1000 / (num5 - _003C_003E8__1.startDownloadTime);
+							_003C_003E8__1.downloadSpeed = _003C_003E8__1.totalDownloadSize * 1000 / (num6 - _003C_003E8__1.startDownloadTime);
 							_003C_003E8__1.totalDownloadSize = 0L;
-							_003C_003E8__1.startDownloadTime = num5;
+							_003C_003E8__1.startDownloadTime = num6;
 						}
-						_003C_003E8__1.lastUpdateTime = num5;
-						float num7 = (float)(_003C_003E8__1.totalReceive * 100 / _003C_003E8__1.totalFileSize) / 100f;
+						_003C_003E8__1.lastUpdateTime = num6;
+						float num8 = (float)(_003C_003E8__1.totalReceive * 100 / _003C_003E8__1.totalFileSize) / 100f;
 						if (_003C_003E8__1._003C_003E4__this.UiEvent != null)
 						{
 							try
 							{
-								_003C_003E8__1._003C_003E4__this.UiEvent.UpdatePatchDownProgress(bNeedWait: false, num7, showName, LauncherTextLib.DownloadSpeedFormat(_003C_003E8__1.downloadSpeed), LauncherTextLib.SpaceSizeFormat(_003C_003E8__1.totalReceive), LauncherTextLib.SpaceSizeFormat(_003C_003E8__1.totalFileSize));
+								_003C_003E8__1._003C_003E4__this.UiEvent.UpdatePatchDownProgress(bNeedWait: false, num8, showName, LauncherTextLib.DownloadSpeedFormat(_003C_003E8__1.downloadSpeed), LauncherTextLib.SpaceSizeFormat(_003C_003E8__1.totalReceive), LauncherTextLib.SpaceSizeFormat(_003C_003E8__1.totalFileSize));
 							}
 							catch (Exception item)
 							{
 								LauncherLog.Instance.Error("ui显示评估进度出现异常", ("exception", (object)item));
 							}
 							bool flag = false;
-							if (num7 >= 1f && _003C_003E8__1.progressStep < 4)
+							if (num8 >= 1f && _003C_003E8__1.progressStep < 4)
 							{
 								flag = true;
 								_003C_003E8__1.progressStep = 4;
 								_003C_003E8__1.slog.i_type = 100;
 							}
-							else if ((double)num7 >= 0.75 && _003C_003E8__1.progressStep < 3)
+							else if ((double)num8 >= 0.75 && _003C_003E8__1.progressStep < 3)
 							{
 								flag = true;
 								_003C_003E8__1.progressStep = 3;
 								_003C_003E8__1.slog.i_type = 75;
 							}
-							else if ((double)num7 >= 0.5 && _003C_003E8__1.progressStep < 2)
+							else if ((double)num8 >= 0.5 && _003C_003E8__1.progressStep < 2)
 							{
 								flag = true;
 								_003C_003E8__1.progressStep = 2;
 								_003C_003E8__1.slog.i_type = 50;
 							}
-							else if ((double)num7 >= 0.25 && _003C_003E8__1.progressStep < 1)
+							else if ((double)num8 >= 0.25 && _003C_003E8__1.progressStep < 1)
 							{
 								flag = true;
 								_003C_003E8__1.progressStep = 1;
@@ -6284,7 +6780,7 @@ public class DiffUpdate
 							}
 							if (flag)
 							{
-								_003C_003E8__1.slog.i_download_time = (int)((num5 - _003C_003E8__1.startTime) / 1000);
+								_003C_003E8__1.slog.i_download_time = (int)((num6 - _003C_003E8__1.startTime) / 1000);
 								_003C_003E8__1.slog.i_avg_speed = (int)((!(_003C_003E8__1.slog.i_download_time <= 0)) ? (_003C_003E8__1.totalReceive / (1024 * _003C_003E8__1.slog.i_download_time)).Value : 0);
 								_003C_003E8__1.slog.i_resource_size = (int)(_003C_003E8__1.totalReceive / 1048576);
 								_003C_003E8__1._003C_003E4__this.ReportEvent?.Event(_003C_003E8__1.slog);
@@ -6295,29 +6791,29 @@ public class DiffUpdate
 					_003C_003E8__1.allDownloadSuccess = false;
 					_003C_003E8__1.startIndex = 0;
 					_003C_003E8__1.evaluateSkipped = false;
-					Func<bool, UniTask<IDownloadResult>> downloadFunc = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__3_003Ed))] (bool retry) =>
+					Func<bool, UniTask<IDownloadResult>> downloadFunc = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__3_003Ed))] (bool retry) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__3_003Ed obj = default;
+						_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__3_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDownloadResult>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__3_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__3_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					};
-					Func<string, UniTask<bool>> showFailedDialog = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__4_003Ed))] (string text2) =>
+					Func<string, UniTask<bool>> showFailedDialog = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__4_003Ed))] (string text2) =>
 					{
 						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__4_003Ed obj = default;
+						_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__4_003Ed obj = default;
 						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 						obj._003C_003E4__this = _003C_003E8__1;
 						obj.text = text2;
 						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__4_003Ed>(ref obj);
+						obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__4_003Ed>(ref obj);
 						return obj._003C_003Et__builder.Task;
 					};
 					diffUpdate.DialogCb = (bool v) =>
@@ -6329,7 +6825,7 @@ public class DiffUpdate
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUseBgDownload_003Ed__49>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUseBgDownload_003Ed__52>(ref val, ref this);
 						return;
 					}
 				}
@@ -6384,7 +6880,7 @@ public class DiffUpdate
 								((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
 							}
 						}
-						_003C_003E8__1.rDownloadInfoList = new TArray<FKuroRequestDownloadInfo>();
+						_003C_003E8__1.pendingRequests = new List<RequestFileInfo>();
 						int num2 = 0;
 						_003C_003E8__1.lastTotalDownSize = 0L;
 						List<RequestFileInfo>.Enumerator enumerator3 = _003C_003E8__1.requestList.GetEnumerator();
@@ -6397,19 +6893,77 @@ public class DiffUpdate
 								if (num2 < _003C_003E8__1.startIndex)
 								{
 									_003C_003E8__1.lastTotalDownSize += current3.Size.Value;
-									continue;
 								}
-								if (num2 == _003C_003E8__1.startIndex && _003C_003E8__1.totalReceive - _003C_003E8__1.lastTotalDownSize == current3.Size)
+								else if (num2 == _003C_003E8__1.startIndex && _003C_003E8__1.totalReceive - _003C_003E8__1.lastTotalDownSize == current3.Size)
 								{
 									_003C_003E8__1.lastTotalDownSize += current3.Size.Value;
-									continue;
 								}
+								else
+								{
+									_003C_003E8__1.pendingRequests.Add(current3);
+								}
+							}
+						}
+						finally
+						{
+							if (num < 0)
+							{
+								((IDisposable)enumerator3/*cast due to constrained. prefix*/).Dispose();
+							}
+						}
+						if (diffUpdate.UpdateType == EUpdateType.NormalUpdate)
+						{
+							List<(RequestFileInfo, int)> list = new List<(RequestFileInfo, int)>();
+							List<RequestFileInfo> list2 = new List<RequestFileInfo>();
+							for (int num3 = 0; num3 < _003C_003E8__1.pendingRequests.Count; num3++)
+							{
+								RequestFileInfo requestFileInfo2 = _003C_003E8__1.pendingRequests[num3];
+								if (_003CUseBgDownload_003Eg__IsPriorityPakFile_007C52_11(requestFileInfo2.SavePath))
+								{
+									list.Add((requestFileInfo2, num3));
+								}
+								else
+								{
+									list2.Add(requestFileInfo2);
+								}
+							}
+							list.Sort(((RequestFileInfo Request, int Index) a, (RequestFileInfo Request, int Index) b) =>
+							{
+								int num6 = b.Request.Size.GetValueOrDefault().CompareTo(a.Request.Size.GetValueOrDefault());
+								return (num6 == 0) ? a.Index.CompareTo(b.Index) : num6;
+							});
+							_003C_003E8__1.pendingRequests.Clear();
+							List<(RequestFileInfo, int)>.Enumerator enumerator4 = list.GetEnumerator();
+							try
+							{
+								while (enumerator4.MoveNext())
+								{
+									(RequestFileInfo, int) current4 = enumerator4.Current;
+									_003C_003E8__1.pendingRequests.Add(current4.Item1);
+								}
+							}
+							finally
+							{
+								if (num < 0)
+								{
+									((IDisposable)enumerator4/*cast due to constrained. prefix*/).Dispose();
+								}
+							}
+							_003C_003E8__1.pendingRequests.AddRange(list2);
+						}
+						_003C_003E8__1.rDownloadInfoList = new TArray<FKuroRequestDownloadInfo>();
+						enumerator3 = _003C_003E8__1.pendingRequests.GetEnumerator();
+						try
+						{
+							while (enumerator3.MoveNext())
+							{
+								RequestFileInfo current5 = enumerator3.Current;
 								FKuroRequestDownloadInfo val2 = new FKuroRequestDownloadInfo();
-								val2.FileName = current3.FileName;
-								val2.HashString = current3.HashString;
-								val2.SavePath = current3.SavePath;
-								val2.Size = current3.Size.Value;
-								val2.Url = current3.Url;
+								val2.FileName = current5.FileName;
+								val2.HashString = current5.HashString;
+								val2.SavePath = current5.SavePath;
+								val2.Size = current5.Size.Value;
+								val2.Url = current5.Url;
 								_003C_003E8__1.rDownloadInfoList.Add(val2);
 							}
 						}
@@ -6423,96 +6977,100 @@ public class DiffUpdate
 						diffUpdate.BgDownloader = null;
 						_003C_003E8__1.bgCb = (int requestIndex, long savedSize) =>
 						{
-							//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-							string text2 = _003C_003E8__1.requestList[requestIndex]?.FileName;
-							if (text2 != null)
+							//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+							if (requestIndex >= 0 && requestIndex < _003C_003E8__1.pendingRequests.Count)
 							{
-								text2 = ((!KuroApplication.IsBuildShipping()) ? text2 : _003C_003E8__1.requestList[requestIndex]?.HashString);
-								long num5 = DateTime.Now.Ticks / 10000;
-								long num6 = num5 - _003C_003E8__1.lastUpdateTime;
-								_003C_003E8__1.speedUpdateInterval -= num6;
-								if (_003C_003E8__1.speedUpdateInterval < 0)
+								RequestFileInfo requestFileInfo3 = _003C_003E8__1.pendingRequests[requestIndex];
+								string fileName = requestFileInfo3.FileName;
+								if (fileName != null)
 								{
-									_003C_003E8__1.speedUpdateInterval = 500L;
-									_003C_003E8__1.downloadSpeed = _003C_003E8__1._003C_003E4__this.BgDownloader.GetBpsSpeed();
-								}
-								_003C_003E8__1.lastUpdateTime = num5;
-								_003C_003E8__1.totalReceive = _003C_003E8__1.lastTotalDownSize + savedSize;
-								float num7 = (float)(_003C_003E8__1.totalReceive * 100 / _003C_003E8__1.totalFileSize) / 100f;
-								if (_003C_003E8__1._003C_003E4__this.UiEvent != null)
-								{
-									try
+									fileName = (KuroApplication.IsBuildShipping() ? requestFileInfo3.HashString : fileName);
+									long num6 = DateTime.Now.Ticks / 10000;
+									long num7 = num6 - _003C_003E8__1.lastUpdateTime;
+									_003C_003E8__1.speedUpdateInterval -= num7;
+									if (_003C_003E8__1.speedUpdateInterval < 0)
 									{
-										_003C_003E8__1._003C_003E4__this.UiEvent.UpdatePatchDownProgress(bNeedWait: false, num7, text2, LauncherTextLib.DownloadSpeedFormat(_003C_003E8__1.downloadSpeed), LauncherTextLib.SpaceSizeFormat(_003C_003E8__1.totalReceive), LauncherTextLib.SpaceSizeFormat(_003C_003E8__1.totalFileSize));
+										_003C_003E8__1.speedUpdateInterval = 500L;
+										_003C_003E8__1.downloadSpeed = _003C_003E8__1._003C_003E4__this.BgDownloader.GetBpsSpeed();
 									}
-									catch (Exception item)
+									_003C_003E8__1.lastUpdateTime = num6;
+									_003C_003E8__1.totalReceive = _003C_003E8__1.lastTotalDownSize + savedSize;
+									float num8 = (float)(_003C_003E8__1.totalReceive * 100 / _003C_003E8__1.totalFileSize) / 100f;
+									if (_003C_003E8__1._003C_003E4__this.UiEvent != null)
 									{
-										LauncherLog.Instance.Error("ui显示下载进度出现异常", ("exception", (object)item));
+										try
+										{
+											_003C_003E8__1._003C_003E4__this.UiEvent.UpdatePatchDownProgress(bNeedWait: false, num8, fileName, LauncherTextLib.DownloadSpeedFormat(_003C_003E8__1.downloadSpeed), LauncherTextLib.SpaceSizeFormat(_003C_003E8__1.totalReceive), LauncherTextLib.SpaceSizeFormat(_003C_003E8__1.totalFileSize));
+										}
+										catch (Exception item)
+										{
+											LauncherLog.Instance.Error("ui显示下载进度出现异常", ("exception", (object)item));
+										}
+										bool flag = false;
+										if (num8 >= 1f && _003C_003E8__1.progressStep < 4)
+										{
+											flag = true;
+											_003C_003E8__1.progressStep = 4;
+											_003C_003E8__1.slog.i_type = 100;
+										}
+										else if ((double)num8 >= 0.75 && _003C_003E8__1.progressStep < 3)
+										{
+											flag = true;
+											_003C_003E8__1.progressStep = 3;
+											_003C_003E8__1.slog.i_type = 75;
+										}
+										else if ((double)num8 >= 0.5 && _003C_003E8__1.progressStep < 2)
+										{
+											flag = true;
+											_003C_003E8__1.progressStep = 2;
+											_003C_003E8__1.slog.i_type = 50;
+										}
+										else if ((double)num8 >= 0.25 && _003C_003E8__1.progressStep < 1)
+										{
+											flag = true;
+											_003C_003E8__1.progressStep = 1;
+											_003C_003E8__1.slog.i_type = 25;
+										}
+										if (flag)
+										{
+											_003C_003E8__1.slog.i_download_time = (int)((num6 - _003C_003E8__1.startTime) / 1000);
+											_003C_003E8__1.slog.i_avg_speed = (int)((!(_003C_003E8__1.slog.i_download_time <= 0)) ? (_003C_003E8__1.totalReceive / (1024 * _003C_003E8__1.slog.i_download_time)).Value : 0);
+											_003C_003E8__1.slog.i_resource_size = (int)(_003C_003E8__1.totalReceive / 1048576);
+											_003C_003E8__1._003C_003E4__this.ReportEvent?.Event(_003C_003E8__1.slog);
+										}
 									}
-									bool flag = false;
-									if (num7 >= 1f && _003C_003E8__1.progressStep < 4)
+									if (_003C_003E8__1._003C_003E4__this.UiEvent?.TryShowNoticeWindowOnce != null)
 									{
-										flag = true;
-										_003C_003E8__1.progressStep = 4;
-										_003C_003E8__1.slog.i_type = 100;
+										string arg = "调用位置: DiffUpdate.UseBgDownload";
+										_003C_003E8__1._003C_003E4__this.UiEvent.TryShowNoticeWindowOnce(_003C_003E8__1.totalFileSize, arg);
 									}
-									else if ((double)num7 >= 0.75 && _003C_003E8__1.progressStep < 3)
-									{
-										flag = true;
-										_003C_003E8__1.progressStep = 3;
-										_003C_003E8__1.slog.i_type = 75;
-									}
-									else if ((double)num7 >= 0.5 && _003C_003E8__1.progressStep < 2)
-									{
-										flag = true;
-										_003C_003E8__1.progressStep = 2;
-										_003C_003E8__1.slog.i_type = 50;
-									}
-									else if ((double)num7 >= 0.25 && _003C_003E8__1.progressStep < 1)
-									{
-										flag = true;
-										_003C_003E8__1.progressStep = 1;
-										_003C_003E8__1.slog.i_type = 25;
-									}
-									if (flag)
-									{
-										_003C_003E8__1.slog.i_download_time = (int)((num5 - _003C_003E8__1.startTime) / 1000);
-										_003C_003E8__1.slog.i_avg_speed = (int)((!(_003C_003E8__1.slog.i_download_time <= 0)) ? (_003C_003E8__1.totalReceive / (1024 * _003C_003E8__1.slog.i_download_time)).Value : 0);
-										_003C_003E8__1.slog.i_resource_size = (int)(_003C_003E8__1.totalReceive / 1048576);
-										_003C_003E8__1._003C_003E4__this.ReportEvent?.Event(_003C_003E8__1.slog);
-									}
-								}
-								if (_003C_003E8__1._003C_003E4__this.UiEvent?.TryShowNoticeWindowOnce != null)
-								{
-									string arg = "调用位置: DiffUpdate.UseBgDownload";
-									_003C_003E8__1._003C_003E4__this.UiEvent.TryShowNoticeWindowOnce(_003C_003E8__1.totalFileSize, arg);
 								}
 							}
 						};
-						Func<bool, UniTask<IDownloadResult>> downloadFunc2 = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__7_003Ed))] (bool retry) =>
+						Func<bool, UniTask<IDownloadResult>> downloadFunc2 = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__7_003Ed))] (bool retry) =>
 						{
 							//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-							_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__7_003Ed obj = default;
+							_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__7_003Ed obj = default;
 							obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDownloadResult>.Create();
 							obj._003C_003E4__this = _003C_003E8__1;
 							obj.retry = retry;
 							obj._003C_003E1__state = -1;
-							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__7_003Ed>(ref obj);
+							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__7_003Ed>(ref obj);
 							return obj._003C_003Et__builder.Task;
 						};
-						Func<string, UniTask<bool>> showFailedDialog2 = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__8_003Ed))] (string text2) =>
+						Func<string, UniTask<bool>> showFailedDialog2 = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__8_003Ed))] (string text2) =>
 						{
 							//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-							_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__8_003Ed obj = default;
+							_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__8_003Ed obj = default;
 							obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 							obj._003C_003E4__this = _003C_003E8__1;
 							obj.text = text2;
 							obj._003C_003E1__state = -1;
-							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass49_0._003C_003CUseBgDownload_003Eb__8_003Ed>(ref obj);
+							obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass52_0._003C_003CUseBgDownload_003Eb__8_003Ed>(ref obj);
 							return obj._003C_003Et__builder.Task;
 						};
 						diffUpdate.DialogCb = (bool v) =>
@@ -6524,17 +7082,17 @@ public class DiffUpdate
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUseBgDownload_003Ed__49>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUseBgDownload_003Ed__52>(ref val, ref this);
 							return;
 						}
-						goto IL_08ba;
+						goto IL_0a18;
 					}
 					if (_003C_003E8__1.progressStep < 4)
 					{
-						long num3 = DateTime.Now.Ticks / 10000;
+						long num4 = DateTime.Now.Ticks / 10000;
 						_003C_003E8__1.progressStep = 4;
 						_003C_003E8__1.slog.i_type = 100;
-						_003C_003E8__1.slog.i_download_time = (int)((num3 - _003C_003E8__1.startTime) / 1000);
+						_003C_003E8__1.slog.i_download_time = (int)((num4 - _003C_003E8__1.startTime) / 1000);
 						_003C_003E8__1.slog.i_avg_speed = (int)((!(_003C_003E8__1.slog.i_download_time <= 0)) ? (_003C_003E8__1.totalFileSize / (1024 * _003C_003E8__1.slog.i_download_time)).Value : 0);
 						_003C_003E8__1.slog.i_resource_size = (int)(_003C_003E8__1.totalFileSize / 1048576);
 						diffUpdate.ReportEvent?.Event(_003C_003E8__1.slog);
@@ -6543,14 +7101,14 @@ public class DiffUpdate
 					result2 = true;
 				}
 				goto end_IL_000e;
-				IL_08ba:
+				IL_0a18:
 				bool result3 = val.GetResult();
 				if (result3 && _003C_003E8__1.progressStep < 4)
 				{
-					long num4 = DateTime.Now.Ticks / 10000;
+					long num5 = DateTime.Now.Ticks / 10000;
 					_003C_003E8__1.progressStep = 4;
 					_003C_003E8__1.slog.i_type = 100;
-					_003C_003E8__1.slog.i_download_time = (int)((num4 - _003C_003E8__1.startTime) / 1000);
+					_003C_003E8__1.slog.i_download_time = (int)((num5 - _003C_003E8__1.startTime) / 1000);
 					_003C_003E8__1.slog.i_avg_speed = (int)((!(_003C_003E8__1.slog.i_download_time <= 0)) ? (_003C_003E8__1.totalFileSize / (1024 * _003C_003E8__1.slog.i_download_time)).Value : 0);
 					_003C_003E8__1.slog.i_resource_size = (int)(_003C_003E8__1.totalFileSize / 1048576);
 					diffUpdate.ReportEvent?.Event(_003C_003E8__1.slog);
@@ -6640,6 +7198,8 @@ public class DiffUpdate
 
 	public bool HadDiskChange;
 
+	private bool bReportNeedDownload;
+
 	private readonly EUpdateType UpdateType;
 
 	protected UKuroNetworkChange NetworkListener
@@ -6709,32 +7269,32 @@ public class DiffUpdate
 		return ResPackageInfo.EnumerateWithTierChild(ResPackageInfos, tier ?? RemoteInfo.Instance.ActiveTier);
 	}
 
-	[AsyncStateMachine(typeof(_003CHasContentOnRemote_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CHasContentOnRemote_003Ed__27))]
 	public UniTask<List<RequestFileInfo>> HasContentOnRemote()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHasContentOnRemote_003Ed__26 obj = default;
+		_003CHasContentOnRemote_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<List<RequestFileInfo>>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHasContentOnRemote_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHasContentOnRemote_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDownloadManifests_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CDownloadManifests_003Ed__28))]
 	public UniTask<bool> DownloadManifests(List<RequestFileInfo> requests)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CDownloadManifests_003Ed__27 obj = default;
+		_003CDownloadManifests_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.requests = requests;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDownloadManifests_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDownloadManifests_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6756,17 +7316,17 @@ public class DiffUpdate
 		return (true, item);
 	}
 
-	[AsyncStateMachine(typeof(_003CResolveManifests_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CResolveManifests_003Ed__30))]
 	public UniTask<bool> ResolveManifests()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CResolveManifests_003Ed__29 obj = default;
+		_003CResolveManifests_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CResolveManifests_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CResolveManifests_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6777,6 +7337,21 @@ public class DiffUpdate
 			if (resPackageInfo.NeedProcessUpdate(ForceUpdate))
 			{
 				resPackageInfo.EnumerateExpectedTargetFiles(visitor);
+			}
+		}
+	}
+
+	public void ForEachShaderPak(Action<ChangedShaderPak> visitor)
+	{
+		foreach (ResPackageInfo item in EnumeratePacksWithActiveTierChild())
+		{
+			if (!item.NeedProcessUpdate(ForceUpdate))
+			{
+				continue;
+			}
+			foreach (ChangedShaderPak shaderPak in item.GetShaderPaks())
+			{
+				visitor(shaderPak);
 			}
 		}
 	}
@@ -6796,20 +7371,20 @@ public class DiffUpdate
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CAnalyzeRequireFiles_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CAnalyzeRequireFiles_003Ed__34))]
 	public UniTask<(bool, List<RequireFileInfo>, long, EUpdateMode, long, long)> AnalyzeRequireFiles(EUpdateMode updateMode = EUpdateMode.All, bool firstTimeUpdate = false, bool bIsLauncher = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CAnalyzeRequireFiles_003Ed__32 obj = default;
+		_003CAnalyzeRequireFiles_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(bool, List<RequireFileInfo>, long, EUpdateMode, long, long)>.Create();
 		obj._003C_003E4__this = this;
 		obj.updateMode = updateMode;
 		obj.firstTimeUpdate = firstTimeUpdate;
 		obj.bIsLauncher = bIsLauncher;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAnalyzeRequireFiles_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAnalyzeRequireFiles_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6871,51 +7446,66 @@ public class DiffUpdate
 		long num6 = 0L;
 		if (bIncludePatchExtra)
 		{
-			num6 = CalcTotalNeedAndSaved(new List<LocalFileInfo>()).extra;
+			long item = CalcTotalNeedAndSaved(new List<LocalFileInfo>()).extra;
+			num6 = Math.Max(0L, item);
 			num3 += num6;
 		}
 		num3 += num2;
 		return (need: (num3 >= num) ? num3 : num, localSaved: num4, extra: num6);
 	}
 
-	[AsyncStateMachine(typeof(_003CDownloadFiles_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CDownloadFiles_003Ed__37))]
 	public UniTask<bool> DownloadFiles(List<RequireFileInfo> requireFiles, long needSpace, bool bUseBgDownload = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CDownloadFiles_003Ed__35 obj = default;
+		_003CDownloadFiles_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.requireFiles = requireFiles;
 		obj.needSpace = needSpace;
 		obj.bUseBgDownload = bUseBgDownload;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDownloadFiles_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDownloadFiles_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecutePatch_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CExecutePatch_003Ed__38))]
 	public UniTask<(bool, List<RequireFileInfo>, long)> ExecutePatch()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecutePatch_003Ed__36 obj = default;
+		_003CExecutePatch_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(bool, List<RequireFileInfo>, long)>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecutePatch_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecutePatch_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDownloadMissFiles_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CExecutePatchLegacy_003Ed__39))]
+	private UniTask<(bool, List<RequireFileInfo>, long)> ExecutePatchLegacy()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CExecutePatchLegacy_003Ed__39 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(bool, List<RequireFileInfo>, long)>.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CExecutePatchLegacy_003Ed__39>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CDownloadMissFiles_003Ed__40))]
 	public UniTask<bool> DownloadMissFiles(List<RequireFileInfo> requireFiles, long needSpace, bool bHasMiss, bool bUseBgDownload = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CDownloadMissFiles_003Ed__37 obj = default;
+		_003CDownloadMissFiles_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.requireFiles = requireFiles;
@@ -6923,21 +7513,21 @@ public class DiffUpdate
 		obj.bHasMiss = bHasMiss;
 		obj.bUseBgDownload = bUseBgDownload;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDownloadMissFiles_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDownloadMissFiles_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CMoveSameFiles_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CMoveSameFiles_003Ed__41))]
 	public UniTask<bool> MoveSameFiles()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CMoveSameFiles_003Ed__38 obj = default;
+		_003CMoveSameFiles_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CMoveSameFiles_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CMoveSameFiles_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -6963,6 +7553,16 @@ public class DiffUpdate
 				if (item.HadDeletion)
 				{
 					HadDiskChange = true;
+				}
+			}
+		}
+		if (BaseConfigController.Instance.IsPatchRecoveryEnabled())
+		{
+			foreach (ResPackageInfo item2 in EnumeratePacksWithActiveTierChild())
+			{
+				if (item2.NeedProcessUpdate(ForceUpdate))
+				{
+					item2.CompletePatchTasks();
 				}
 			}
 		}
@@ -7105,7 +7705,7 @@ public class DiffUpdate
 		}
 		string resSaveDir = ResPackageInfo.GetResSaveDir();
 		long item4 = ResPackageInfo.GetTotalAndFreeSpace(resSaveDir).Item2;
-		long num2 = item2 - item3 + 10485760;
+		long num2 = Math.Max(0L, item2 - item3) + 10485760;
 		LauncherLog instance = LauncherLog.Instance;
 		_003C_003Ey__InlineArray6<(string, object)> buffer = default;
 		buffer[0] = ("path", resSaveDir);
@@ -7136,74 +7736,74 @@ public class DiffUpdate
 		IsStopped = false;
 	}
 
-	[AsyncStateMachine(typeof(_003CPromptNetwork_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CPromptNetwork_003Ed__50))]
 	public UniTask<bool> PromptNetwork(long updateSize)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPromptNetwork_003Ed__47 obj = default;
+		_003CPromptNetwork_003Ed__50 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.updateSize = updateSize;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPromptNetwork_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPromptNetwork_003Ed__50>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CForegroundDownload_003Ed__48))]
+	[AsyncStateMachine(typeof(_003CForegroundDownload_003Ed__51))]
 	private UniTask<bool> ForegroundDownload(List<RequireFileInfo> requireFiles)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CForegroundDownload_003Ed__48 obj = default;
+		_003CForegroundDownload_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.requireFiles = requireFiles;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CForegroundDownload_003Ed__48>(ref obj);
+		obj._003C_003Et__builder.Start<_003CForegroundDownload_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CUseBgDownload_003Ed__49))]
+	[AsyncStateMachine(typeof(_003CUseBgDownload_003Ed__52))]
 	private UniTask<bool> UseBgDownload(List<RequireFileInfo> requireFiles)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CUseBgDownload_003Ed__49 obj = default;
+		_003CUseBgDownload_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.requireFiles = requireFiles;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUseBgDownload_003Ed__49>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUseBgDownload_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDownloadRestrictByNetwork_003Ed__50))]
+	[AsyncStateMachine(typeof(_003CDownloadRestrictByNetwork_003Ed__53))]
 	private UniTask<bool> DownloadRestrictByNetwork(Func<bool, UniTask<IDownloadResult>> downloadFunc, Func<string, UniTask<bool>> showFailedDialog)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CDownloadRestrictByNetwork_003Ed__50 obj = default;
+		_003CDownloadRestrictByNetwork_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.downloadFunc = downloadFunc;
 		obj.showFailedDialog = showFailedDialog;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDownloadRestrictByNetwork_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDownloadRestrictByNetwork_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CBackgroundDownload_003Ed__51))]
+	[AsyncStateMachine(typeof(_003CBackgroundDownload_003Ed__54))]
 	private UniTask<(int, int)> BackgroundDownload(UKuroBgPrefixDownload bgDownloader, TArray<string> prefixList, TArray<FKuroRequestDownloadInfo> requestInfos, Action<int, long> cb, bool retry = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CBackgroundDownload_003Ed__51 obj = default;
+		_003CBackgroundDownload_003Ed__54 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(int, int)>.Create();
 		obj._003C_003E4__this = this;
 		obj.bgDownloader = bgDownloader;
@@ -7212,39 +7812,39 @@ public class DiffUpdate
 		obj.cb = cb;
 		obj.retry = retry;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBackgroundDownload_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBackgroundDownload_003Ed__54>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckUsedPatch_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CCheckUsedPatch_003Ed__55))]
 	protected UniTask<bool> CheckUsedPatch(long needSize, long patchDownloadSize, long allDownloadSize)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckUsedPatch_003Ed__52 obj = default;
+		_003CCheckUsedPatch_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.needSize = needSize;
 		obj.patchDownloadSize = patchDownloadSize;
 		obj.allDownloadSize = allDownloadSize;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckUsedPatch_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckUsedPatch_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDoesSavedDirHaveEnoughSpace_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CDoesSavedDirHaveEnoughSpace_003Ed__56))]
 	protected UniTask<bool> DoesSavedDirHaveEnoughSpace(long needSize)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CDoesSavedDirHaveEnoughSpace_003Ed__53 obj = default;
+		_003CDoesSavedDirHaveEnoughSpace_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.needSize = needSize;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDoesSavedDirHaveEnoughSpace_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDoesSavedDirHaveEnoughSpace_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -7284,5 +7884,20 @@ public class DiffUpdate
 		{
 			spaceNotEnoughHandler(needSize, freeSize, isRetry);
 		}
+	}
+
+	[CompilerGenerated]
+	internal static bool _003CUseBgDownload_003Eg__IsPriorityPakFile_007C52_11(string path)
+	{
+		string fileName = Path.GetFileName(path.Replace('\\', '/'));
+		if (Regex.IsMatch(fileName, "^pakchunk(?:0|1|19)(?=[-_.])", RegexOptions.IgnoreCase))
+		{
+			if (!fileName.EndsWith(".pak", StringComparison.OrdinalIgnoreCase) && !fileName.EndsWith(".sig", StringComparison.OrdinalIgnoreCase) && !fileName.EndsWith(".utoc", StringComparison.OrdinalIgnoreCase))
+			{
+				return fileName.EndsWith(".ucas", StringComparison.OrdinalIgnoreCase);
+			}
+			return true;
+		}
+		return false;
 	}
 }

@@ -145,7 +145,7 @@ public class MultipleHotKeyItem : HotKeyItem
 					HotKeyView value = hotKeyViewConfig.Value;
 					if (value.FunctionButtonArrayLength <= 0)
 					{
-						Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "快捷键界面配置错误, 快捷键类型的数量为0", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "快捷键界面配置错误, 快捷键类型的数量为0", default(ReadOnlySpan<(string, object)>));
 					}
 					GenericLayoutNew<UniTask<HotKeyTypeBase?>>? layout = multipleHotKeyItem.Layout;
 					value = hotKeyViewConfig.Value;

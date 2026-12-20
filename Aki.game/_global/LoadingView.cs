@@ -139,8 +139,8 @@ public class LoadingView : LoadingViewBase
 	{
 		SetTextureProgressRate(0, rate);
 		float anchorOffsetX = FillWidth * rate;
-		UUIItem? item = GetItem(8);
-		if (item != null)
+		UUIItem item = GetItem(8);
+		if (item != null && ((UnrealObject)item).IsValid())
 		{
 			item.SetAnchorOffsetX(anchorOffsetX);
 		}

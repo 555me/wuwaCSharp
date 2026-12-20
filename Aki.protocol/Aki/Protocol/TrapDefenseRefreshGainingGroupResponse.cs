@@ -11,11 +11,11 @@ public sealed class TrapDefenseRefreshGainingGroupResponse : IMessage<TrapDefens
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int NewRewardInfoFieldNumber = 5;
+	public const int NewRewardInfoFieldNumber = 13;
 
 	private RewardGainingPanelInfo newRewardInfo_;
 
@@ -153,12 +153,12 @@ public sealed class TrapDefenseRefreshGainingGroupResponse : IMessage<TrapDefens
 	{
 		if (newRewardInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)NewRewardInfo);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class TrapDefenseRefreshGainingGroupResponse : IMessage<TrapDefens
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 106u:
 				if (newRewardInfo_ == null)
 				{
 					NewRewardInfo = new RewardGainingPanelInfo();
 				}
 				input.ReadMessage((IMessage)(object)NewRewardInfo);
 				break;
-			case 88u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

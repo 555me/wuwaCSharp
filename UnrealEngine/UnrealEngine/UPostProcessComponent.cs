@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.PostProcessComponent")]
-[UnrealStructLayout(3248, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3248)]
+[UnrealStructLayout(3264, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3264)]
 public class UPostProcessComponent : USceneComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.PostProcessComponent";

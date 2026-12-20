@@ -35,11 +35,6 @@ public struct IMonsterHpPointTypeConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterHpPointTypeConfig GetRootAsIMonsterHpPointTypeConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterHpPointTypeConfig(_bb, default);
@@ -61,60 +56,5 @@ public struct IMonsterHpPointTypeConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterHpPointTypeConfig> CreateIMonsterHpPointTypeConfig(FlatBufferBuilder builder, EMonsterMatchType MonsterType = EMonsterMatchType.Normal, int PointOfEveryOnePercentHp = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPointOfEveryOnePercentHp(builder, PointOfEveryOnePercentHp);
-		AddMonsterType(builder, MonsterType);
-		return EndIMonsterHpPointTypeConfig(builder);
-	}
-
-	public static void StartIMonsterHpPointTypeConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddMonsterType(FlatBufferBuilder builder, EMonsterMatchType monsterType)
-	{
-		builder.AddByte(0, (byte)monsterType, (byte)0);
-	}
-
-	public static void AddPointOfEveryOnePercentHp(FlatBufferBuilder builder, int pointOfEveryOnePercentHp)
-	{
-		builder.AddInt(1, pointOfEveryOnePercentHp, 0);
-	}
-
-	public static Offset<IMonsterHpPointTypeConfig> EndIMonsterHpPointTypeConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterHpPointTypeConfig>(builder.EndTable());
-	}
-
-	public IMonsterHpPointTypeConfigT UnPack()
-	{
-		IMonsterHpPointTypeConfigT monsterHpPointTypeConfigT = new IMonsterHpPointTypeConfigT();
-		UnPackTo(monsterHpPointTypeConfigT);
-		return monsterHpPointTypeConfigT;
-	}
-
-	public void UnPackTo(IMonsterHpPointTypeConfigT _o)
-	{
-		_o.MonsterType = MonsterType;
-		_o.PointOfEveryOnePercentHp = PointOfEveryOnePercentHp;
-	}
-
-	public static Offset<IMonsterHpPointTypeConfig> Pack(FlatBufferBuilder builder, IMonsterHpPointTypeConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterHpPointTypeConfig(builder, _o.MonsterType, _o.PointOfEveryOnePercentHp);
 	}
 }

@@ -141,19 +141,19 @@ public class ActivityFeiXuePreheatController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21876, (Action<IMessage, CallbackStatus>)OnFeiXuePreheatInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28399, (Action<IMessage, CallbackStatus>)OnFeiXuePreheatInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21876);
+		Net.Instance.UnRegister((ENotifyMessageId)28399);
 	}
 
 	public ActivityFeiXuePreheatData? GetActivityData()
 	{
 		if (!(ActivityModel.Instance.GetActivityById(ActivityId) is ActivityFeiXuePreheatData result))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)44, "飞雪预热活动数据更新错误，没有活动数据:", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)ActivityId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "飞雪预热活动数据更新错误，没有活动数据:", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)ActivityId)));
 			return null;
 		}
 		return result;
@@ -187,7 +187,7 @@ public class ActivityFeiXuePreheatController : ActivityControllerBase
 		val.ActivityId = actId;
 		List<int> claimableTaskIdList = activityData.GetClaimableTaskIdList();
 		val.FeiXuePreheatInfoIds.AddRange((IEnumerable<int>)claimableTaskIdList);
-		Net.Instance.Call((ERequestMessageId)17951, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26791, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -198,7 +198,7 @@ public class ActivityFeiXuePreheatController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26680);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16693);
 				}
 				else
 				{

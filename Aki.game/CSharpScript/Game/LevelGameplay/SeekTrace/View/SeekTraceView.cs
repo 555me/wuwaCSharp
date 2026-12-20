@@ -103,7 +103,7 @@ public class SeekTraceView : UiTickViewBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Width", panelWidth);
 					buffer[1] = ("Height", panelHeight);
-					instance2.Error((ELogModule)107, (ELogAuthor)49, "SeekTrace尺寸不符合规格", (ReadOnlySpan<(string, object)>)buffer);
+					instance2.Error((ELogModule)109, (ELogAuthor)49, "SeekTrace尺寸不符合规格", (ReadOnlySpan<(string, object)>)buffer);
 					goto end_IL_000e;
 				}
 				case 0:

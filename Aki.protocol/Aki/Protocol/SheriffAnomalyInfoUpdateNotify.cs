@@ -13,9 +13,9 @@ public sealed class SheriffAnomalyInfoUpdateNotify : IMessage<SheriffAnomalyInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AnomalyInfosFieldNumber = 14;
+	public const int AnomalyInfosFieldNumber = 5;
 
-	private static readonly FieldCodec<SheriffAnomalyInfo> _repeated_anomalyInfos_codec = FieldCodec.ForMessage<SheriffAnomalyInfo>(114u, SheriffAnomalyInfo.Parser);
+	private static readonly FieldCodec<SheriffAnomalyInfo> _repeated_anomalyInfos_codec = FieldCodec.ForMessage<SheriffAnomalyInfo>(42u, SheriffAnomalyInfo.Parser);
 
 	private readonly RepeatedField<SheriffAnomalyInfo> anomalyInfos_ = new RepeatedField<SheriffAnomalyInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SheriffAnomalyInfoUpdateNotify : IMessage<SheriffAnomalyInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,13 +13,13 @@ public sealed class RogueWeeklyBlackFlowerNotify : IMessage<RogueWeeklyBlackFlow
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityConfigIdFieldNumber = 8;
+	public const int EntityConfigIdFieldNumber = 12;
 
 	private int entityConfigId_;
 
-	public const int SilentAreaIdsFieldNumber = 3;
+	public const int SilentAreaIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_silentAreaIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_silentAreaIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> silentAreaIds_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class RogueWeeklyBlackFlowerNotify : IMessage<RogueWeeklyBlackFlow
 		silentAreaIds_.WriteTo(ref output, _repeated_silentAreaIds_codec);
 		if (EntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(EntityConfigId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class RogueWeeklyBlackFlowerNotify : IMessage<RogueWeeklyBlackFlow
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
+			case 32u:
+			case 34u:
 				silentAreaIds_.AddEntriesFrom(ref input, _repeated_silentAreaIds_codec);
 				break;
-			case 64u:
+			case 96u:
 				EntityConfigId = input.ReadInt32();
 				break;
 			}

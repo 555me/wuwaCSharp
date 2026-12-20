@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct PhantomBattleCard : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? InitAttackCache;
+	private Dictionary<int, int>? InitAttackCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -1530,13 +1529,7 @@ public struct PhantomBattleCard : IFlatbufferObject
 	{
 		if (InitAttackCache == null)
 		{
-			InitAttackCache = InitAttackIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			InitAttackCache = InitAttackIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetInitAttackFrozenDict()
-	{
-		EnsureInitAttackCacheIfNeeded();
-		return InitAttackCache;
 	}
 }

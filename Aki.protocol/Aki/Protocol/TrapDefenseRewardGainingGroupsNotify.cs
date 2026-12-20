@@ -11,7 +11,7 @@ public sealed class TrapDefenseRewardGainingGroupsNotify : IMessage<TrapDefenseR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardInfoFieldNumber = 11;
+	public const int RewardInfoFieldNumber = 3;
 
 	private RewardGainingPanelInfo rewardInfo_;
 
@@ -126,7 +126,7 @@ public sealed class TrapDefenseRewardGainingGroupsNotify : IMessage<TrapDefenseR
 	{
 		if (rewardInfo_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)RewardInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class TrapDefenseRewardGainingGroupsNotify : IMessage<TrapDefenseR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

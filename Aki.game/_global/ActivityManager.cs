@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using Aki.Game.Game.Module.Activity.ActivityContent.Archipelago;
 using Aki.Game.Module.Activity.ActivityContent.Encircle;
+using Aki.Game.Module.Activity.ActivityContent.MechaSync;
+using Aki.Game.Module.Activity.ActivityContent.RedNameMonster;
 using Aki.Game.Module.Activity.ActivityContent.Tetris.Activity;
 using Aki.Protocol;
 using CSharpScript.Game.Module.Activity;
@@ -18,8 +21,10 @@ using CSharpScript.Game.Module.Activity.ActivityContent.FeiXue;
 using CSharpScript.Game.Module.Activity.ActivityContent.Fishing;
 using CSharpScript.Game.Module.Activity.ActivityContent.FlagChallenge;
 using CSharpScript.Game.Module.Activity.ActivityContent.FunPlay;
+using CSharpScript.Game.Module.Activity.ActivityContent.Geograph;
 using CSharpScript.Game.Module.Activity.ActivityContent.LineCross;
 using CSharpScript.Game.Module.Activity.ActivityContent.LinkageReward;
+using CSharpScript.Game.Module.Activity.ActivityContent.MainLineReward;
 using CSharpScript.Game.Module.Activity.ActivityContent.MatchThree.Activity;
 using CSharpScript.Game.Module.Activity.ActivityContent.MoonSignIn;
 using CSharpScript.Game.Module.Activity.ActivityContent.MotoDevelop;
@@ -85,7 +90,7 @@ public class ActivityManager : IStaticVariableResetter
 		{
 			if (!ActivityControllerInstance.TryGetValue(value2, out IActivityControllerBase _))
 			{
-				Log.Instance.Warn((ELogModule)199, (ELogAuthor)28, "没有注册活动类型", new ReadOnlySpan<(string, object)>(("type", (object)value2)));
+				Log.Instance.Warn((ELogModule)202, (ELogAuthor)28, "没有注册活动类型", new ReadOnlySpan<(string, object)>(("type", (object)value2)));
 			}
 		}
 	}
@@ -175,6 +180,7 @@ public class ActivityManager : IStaticVariableResetter
 		ActivityControllerInstance[(ActivityType)70] = PhantomArenaController.Instance;
 		ActivityControllerInstance[(ActivityType)76] = ActivityRoadBookController.Instance;
 		ActivityControllerInstance[(ActivityType)105] = ActivityRealmBetweenController.Instance;
+		ActivityControllerInstance[(ActivityType)122] = ActivityArchipelagoController.Instance;
 		ActivityControllerInstance[(ActivityType)72] = PhantomArenaGuideController.Instance;
 		ActivityControllerInstance[(ActivityType)91] = ActivityTetrisController.Instance;
 		ActivityControllerInstance[(ActivityType)116] = ActivityMatchThreeController.Instance;
@@ -201,6 +207,7 @@ public class ActivityManager : IStaticVariableResetter
 		ActivityControllerInstance[(ActivityType)94] = PinballController.Instance;
 		ActivityControllerInstance[(ActivityType)93] = KurotatoActivityController.Instance;
 		ActivityControllerInstance[(ActivityType)106] = SheriffController.Instance;
+		ActivityControllerInstance[(ActivityType)130] = ActivityMainLineRewardController.Instance;
 		ActivityControllerInstance[(ActivityType)111] = NewbieMainController.Instance;
 		ActivityControllerInstance[(ActivityType)109] = ActivityNewcomerJourneyController.Instance;
 		ActivityControllerInstance[(ActivityType)114] = GuQinActivityController.Instance;
@@ -209,6 +216,10 @@ public class ActivityManager : IStaticVariableResetter
 		ActivityControllerInstance[(ActivityType)10] = ActivityPoiController.Instance;
 		ActivityControllerInstance[(ActivityType)118] = GiantActivityController.Instance;
 		ActivityControllerInstance[(ActivityType)117] = SolarSchoolController.Instance;
+		ActivityControllerInstance[(ActivityType)123] = ActivityRedNameMonsterController.Instance;
+		ActivityControllerInstance[(ActivityType)125] = ActivityMechaSyncController.Instance;
+		ActivityControllerInstance[(ActivityType)121] = DiceGameController.Instance;
+		ActivityControllerInstance[(ActivityType)126] = ActivityGeographController.Instance;
 	}
 
 	public static IActivityControllerBase GetActivityController(ActivityType type)

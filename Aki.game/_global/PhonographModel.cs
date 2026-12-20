@@ -14,7 +14,7 @@ public class PhonographModel : ModelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetMusicDuration_003Ed__30 : IAsyncStateMachine
+	private struct _003CGetMusicDuration_003Ed__31 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -59,7 +59,7 @@ public class PhonographModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UAkAudioEvent>, _003CGetMusicDuration_003Ed__30>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UAkAudioEvent>, _003CGetMusicDuration_003Ed__31>(ref val, ref this);
 						return;
 					}
 					goto IL_00b0;
@@ -209,18 +209,22 @@ public class PhonographModel : ModelBase
 
 	public bool IsUnlockMusic(int musicId)
 	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 		Nullable val = PhonographConfig.Instance?.GetMusicById(musicId);
-		if (val.HasValue)
+		if (!val.HasValue)
 		{
-			PhonographMusic value = val.Value;
-			if (value.Lock)
-			{
-				return true;
-			}
+			return UnlockMusicIds.Contains(musicId);
 		}
-		return UnlockMusicIds.Contains(musicId);
+		return IsUnlockMusic(val.Value);
+	}
+
+	public bool IsUnlockMusic(PhonographMusic music)
+	{
+		if (!music.Lock)
+		{
+			return UnlockMusicIds.Contains(music.Id);
+		}
+		return true;
 	}
 
 	public bool IsNewMusic(int musicId)
@@ -239,18 +243,19 @@ public class PhonographModel : ModelBase
 
 	public bool CheckAlbumHasNewMusic(int albumId)
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		foreach (PhonographMusic item in PhonographConfig.Instance?.GetMusicList() ?? new List<PhonographMusic>())
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		IReadOnlyList<PhonographMusic> readOnlyList = PhonographConfig.Instance?.GetMusicListByAlbumId(albumId);
+		if (readOnlyList == null)
+		{
+			return false;
+		}
+		foreach (PhonographMusic item in readOnlyList)
 		{
 			PhonographMusic current = item;
 			if (IsNewMusic(current.Id))
 			{
-				int[] albumArray = current.GetAlbumArray();
-				if (albumArray != null && Array.IndexOf(albumArray, albumId) >= 0)
-				{
-					return true;
-				}
+				return true;
 			}
 		}
 		return false;
@@ -264,17 +269,17 @@ public class PhonographModel : ModelBase
 		CurrentPlayMusicTotalTime = 0;
 	}
 
-	[AsyncStateMachine(typeof(_003CGetMusicDuration_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CGetMusicDuration_003Ed__31))]
 	public UniTask<float> GetMusicDuration(int musicId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetMusicDuration_003Ed__30 obj = default;
+		_003CGetMusicDuration_003Ed__31 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<float>.Create();
 		obj.musicId = musicId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetMusicDuration_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetMusicDuration_003Ed__31>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

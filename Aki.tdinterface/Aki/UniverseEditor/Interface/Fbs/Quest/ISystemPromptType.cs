@@ -21,11 +21,6 @@ public struct ISystemPromptType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISystemPromptType GetRootAsISystemPromptType(ByteBuffer _bb)
 	{
 		return GetRootAsISystemPromptType(_bb, default);
@@ -47,53 +42,5 @@ public struct ISystemPromptType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISystemPromptType> CreateISystemPromptType(FlatBufferBuilder builder, ESystemPromptType Type = ESystemPromptType.AreaName)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISystemPromptType(builder);
-	}
-
-	public static void StartISystemPromptType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemPromptType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISystemPromptType> EndISystemPromptType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISystemPromptType>(builder.EndTable());
-	}
-
-	public ISystemPromptTypeT UnPack()
-	{
-		ISystemPromptTypeT systemPromptTypeT = new ISystemPromptTypeT();
-		UnPackTo(systemPromptTypeT);
-		return systemPromptTypeT;
-	}
-
-	public void UnPackTo(ISystemPromptTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISystemPromptType> Pack(FlatBufferBuilder builder, ISystemPromptTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISystemPromptType(builder, _o.Type);
 	}
 }

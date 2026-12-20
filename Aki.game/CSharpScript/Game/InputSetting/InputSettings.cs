@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Aki.Config;
 using UnrealEngine;
 
@@ -8,6 +9,170 @@ namespace CSharpScript.Game.InputSetting;
 
 public class InputSettings : Singleton
 {
+	private sealed class NativeActionChange : IDisposable
+	{
+		private readonly InputSettings Owner;
+
+		private readonly UInputSettings Settings;
+
+		private readonly FName ActionName;
+
+		private readonly bool TraceDetails;
+
+		private TArray<FInputActionKeyMapping>? OldRemoval;
+
+		private TArray<FInputActionKeyMapping>? TargetRemoval;
+
+		private TArray<FInputActionKeyMapping>? Added;
+
+		private bool OriginalPath;
+
+		private bool Finished;
+
+		private bool NativeCallStarted;
+
+		internal NativeActionChange(InputSettings owner, UInputSettings settings, FName actionName, bool traceDetails)
+		{
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+			Owner = owner;
+			Settings = settings;
+			ActionName = actionName;
+			TraceDetails = traceDetails;
+		}
+
+		internal bool CollectOldRemoval(TArray<FInputActionKeyMapping> mappings)
+		{
+			if (OriginalPath)
+			{
+				return false;
+			}
+			if (OldRemoval != null || TargetRemoval != null || Added != null)
+			{
+				UseOriginalPath();
+				return false;
+			}
+			OldRemoval = mappings;
+			return true;
+		}
+
+		internal bool CollectTargetRemoval(TArray<FInputActionKeyMapping> mappings)
+		{
+			if (OriginalPath)
+			{
+				return false;
+			}
+			if (TargetRemoval != null || Added != null)
+			{
+				UseOriginalPath();
+				return false;
+			}
+			TargetRemoval = mappings;
+			return true;
+		}
+
+		internal bool CollectAdd(TArray<FInputActionKeyMapping> mappings)
+		{
+			if (OriginalPath)
+			{
+				return false;
+			}
+			if (Added != null)
+			{
+				UseOriginalPath();
+				return false;
+			}
+			Added = mappings;
+			return true;
+		}
+
+		internal void Complete()
+		{
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			if (OriginalPath)
+			{
+				Finished = true;
+				return;
+			}
+			TArray<FInputActionKeyMapping> val = OldRemoval ?? new TArray<FInputActionKeyMapping>();
+			TArray<FInputActionKeyMapping> val2 = TargetRemoval ?? new TArray<FInputActionKeyMapping>();
+			TArray<FInputActionKeyMapping>? obj = Added ?? new TArray<FInputActionKeyMapping>();
+			nint nativePtr = ((UnrealObject)Settings).NativePtr;
+			nint nativePtr2 = ((UnrealObject)val).NativePtr;
+			nint nativePtr3 = ((UnrealObject)val2).NativePtr;
+			nint nativePtr4 = ((UnrealObject)obj).NativePtr;
+			NativeCallStarted = true;
+			bool flag = ApplyNativeActionMappingChange_Internal(nativePtr, ActionName, nativePtr2, nativePtr3, nativePtr4, TraceDetails);
+			NativeCallStarted = false;
+			if (!flag)
+			{
+				UseOriginalPath();
+			}
+			Finished = true;
+			GC.KeepAlive(val);
+			GC.KeepAlive(val2);
+			GC.KeepAlive(obj);
+			GC.KeepAlive(Settings);
+		}
+
+		internal void UseOriginalPath()
+		{
+			if (!OriginalPath)
+			{
+				OriginalPath = true;
+				TArray<FInputActionKeyMapping> oldRemoval = OldRemoval;
+				OldRemoval = null;
+				if (oldRemoval != null)
+				{
+					Settings.RemoveActionMappings(ref oldRemoval, true);
+				}
+				TArray<FInputActionKeyMapping> targetRemoval = TargetRemoval;
+				TargetRemoval = null;
+				if (targetRemoval != null)
+				{
+					Settings.RemoveActionMappings(ref targetRemoval, true);
+				}
+				TArray<FInputActionKeyMapping> added = Added;
+				Added = null;
+				if (added != null)
+				{
+					Settings.AddActionMappings(ref added, true);
+				}
+			}
+		}
+
+		public void Dispose()
+		{
+			try
+			{
+				if (!Finished && !NativeCallStarted)
+				{
+					try
+					{
+						UseOriginalPath();
+						return;
+					}
+					catch (Exception ex)
+					{
+						Log.Instance.ErrorWithStack((ELogModule)32, (ELogAuthor)10, "输入切换失败后的原映射提交异常", ex, default(ReadOnlySpan<(string, object)>));
+						return;
+					}
+				}
+				if (!Finished)
+				{
+					SetNativeActionMutationEnabled(enabled: false);
+				}
+			}
+			finally
+			{
+				if (Owner.PendingNativeActionChange == this)
+				{
+					Owner.PendingNativeActionChange = null;
+				}
+			}
+		}
+	}
+
 	private UInputSettings? InputSettingsInstance;
 
 	private readonly Dictionary<string, InputKey> InputKeyMap = new Dictionary<string, InputKey>();
@@ -23,6 +188,23 @@ public class InputSettings : Singleton
 	private readonly List<InputActionKey> InputActionKeyPool = new List<InputActionKey>();
 
 	private readonly List<InputAxisKey> InputAxisKeyPool = new List<InputAxisKey>();
+
+	private int GamepadDeadZoneRestoreBatchDepth;
+
+	private bool GamepadDeadZoneRestoreRequested;
+
+	private readonly Stat? GamepadDeadZoneRestoreStat = Stat.Create("InputSettings.ReApplyGamepadDeadZone", "", "");
+
+	[StaticVariableRuleIgnore]
+	private static bool NativeActionMutationEnabled;
+
+	[StaticVariableRuleIgnore]
+	private static bool NativeActionMutationTrace;
+
+	[StaticVariableRuleIgnore]
+	private static bool? NativeActionMutationBridgeAvailable;
+
+	private NativeActionChange? PendingNativeActionChange;
 
 	private static InputSettings? _instance;
 
@@ -108,17 +290,28 @@ public class InputSettings : Singleton
 
 	private void ReApplyGamepadDeadZone()
 	{
-		ReApplyIfValid(EFunction.GamepadLeftStickDeadZone);
-		ReApplyIfValid(EFunction.GamepadRightStickDeadZone);
-		ReApplyIfValid(EFunction.GamepadLeftTriggerDeadZone);
-		ReApplyIfValid(EFunction.GamepadRightTriggerDeadZone);
+		if (GamepadDeadZoneRestoreBatchDepth > 0)
+		{
+			GamepadDeadZoneRestoreRequested = true;
+			return;
+		}
+		try
+		{
+			ReApplyIfValid(EFunction.GamepadLeftStickDeadZone);
+			ReApplyIfValid(EFunction.GamepadRightStickDeadZone);
+			ReApplyIfValid(EFunction.GamepadLeftTriggerDeadZone);
+			ReApplyIfValid(EFunction.GamepadRightTriggerDeadZone);
+		}
+		finally
+		{
+		}
 	}
 
 	private void ReApplyIfValid(EFunction id)
 	{
 		if (GameSettingsManager.Instance.IsValid(id, allowRebuild: false))
 		{
-			GameSettingsManager.Instance.ReApply(id, EGameSettingsApplyReason.AnyTime, isLog: false);
+			GameSettingsManager.Instance.ReApplyForInputMapping(id, EGameSettingsApplyReason.AnyTime);
 		}
 	}
 
@@ -512,6 +705,7 @@ public class InputSettings : Singleton
 			Log.Instance.Error((ELogModule)32, (ELogAuthor)10, "设置Action按键映射时，InputSetting不可用", new ReadOnlySpan<(string, object)>(("actionName", (object)actionName)));
 			return;
 		}
+		using NativeActionChange nativeActionChange = BeginNativeActionMutation(actionName, keys);
 		if (lastBindingType != bindingType)
 		{
 			Dictionary<string, InputActionKey> inputActionKeyMapByBindingType = GetInputActionKeyMapByBindingType(actionName, lastBindingType);
@@ -522,10 +716,11 @@ public class InputSettings : Singleton
 				{
 					val.Add(value.ToUeInputActionKeyMapping());
 				}
-				InputSettingsInstance.RemoveActionMappings(ref val, true);
+				SubmitOldActionRemoval(val);
 			}
 		}
 		SetActionMappingApplyInputSettings(actionName, keys, bindingType, applyRemoveInputSettings: true, applyAddInputSettings: true);
+		nativeActionChange?.Complete();
 		ReApplyGamepadDeadZone();
 	}
 
@@ -556,7 +751,7 @@ public class InputSettings : Singleton
 				InputActionKey inputActionKey = AddActionMappingInternal(actionName, key, bindingType, needApply: false);
 				val.Add(inputActionKey.ToUeInputActionKeyMapping());
 			}
-			InputSettingsInstance.AddActionMappings(ref val, true);
+			SubmitNewActionMappings(val);
 			ReApplyGamepadDeadZone();
 			return;
 		}
@@ -682,7 +877,7 @@ public class InputSettings : Singleton
 				val.Add(value2.ToUeInputActionKeyMapping());
 				RecycleInputActionKey(value2);
 			}
-			InputSettingsInstance.RemoveActionMappings(ref val, true);
+			SubmitTargetActionRemoval(val);
 			ReApplyGamepadDeadZone();
 		}
 		else
@@ -1064,6 +1259,104 @@ public class InputSettings : Singleton
 		return EKeyboardPrimaryLangId.Default;
 	}
 
+	internal void BeginGamepadDeadZoneRestoreBatch()
+	{
+		GamepadDeadZoneRestoreBatchDepth++;
+	}
+
+	internal void EndGamepadDeadZoneRestoreBatch(bool switchCompleted)
+	{
+		GamepadDeadZoneRestoreBatchDepth--;
+		if (GamepadDeadZoneRestoreBatchDepth != 0 || !GamepadDeadZoneRestoreRequested)
+		{
+			return;
+		}
+		GamepadDeadZoneRestoreRequested = false;
+		try
+		{
+			ReApplyGamepadDeadZone();
+		}
+		catch (Exception ex) when (!switchCompleted)
+		{
+			Log.Instance.ErrorWithStack((ELogModule)32, (ELogAuthor)10, "输入切换失败后的死区恢复异常", ex, default(ReadOnlySpan<(string, object)>));
+		}
+	}
+
+	public static void SetNativeActionMutationEnabled(bool enabled)
+	{
+		NativeActionMutationEnabled = enabled;
+	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool ApplyNativeActionMappingChange_Internal(nint settings, FName actionName, nint oldMappings, nint targetMappings, nint newMappings, bool traceDetails);
+
+	private static bool HasNativeActionMutationBridge()
+	{
+		bool? nativeActionMutationBridgeAvailable = NativeActionMutationBridgeAvailable;
+		if (nativeActionMutationBridgeAvailable.HasValue)
+		{
+			return nativeActionMutationBridgeAvailable == true;
+		}
+		int num = 0;
+		bool flag = UConsoleCommandBPL.GetConsoleIntVariable("Kuro.Input.ActionMutationBridgeVersion", ref num) && num == 1;
+		NativeActionMutationBridgeAvailable = flag;
+		if (!flag)
+		{
+			Log.Instance.Warn((ELogModule)32, (ELogAuthor)10, "Input Native Action mutation bridge unavailable; using original mapping path", default(ReadOnlySpan<(string, object)>));
+		}
+		return flag;
+	}
+
+	private NativeActionChange? BeginNativeActionMutation(string actionName, IList<string> keys)
+	{
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		if (PendingNativeActionChange != null)
+		{
+			PendingNativeActionChange.UseOriginalPath();
+			return null;
+		}
+		if (NativeActionMutationEnabled && GamepadDeadZoneRestoreBatchDepth != 0 && keys.Count != 0 && !string.IsNullOrEmpty(actionName))
+		{
+			UInputSettings? inputSettingsInstance = InputSettingsInstance;
+			if (inputSettingsInstance != null && ((UnrealObject)inputSettingsInstance).IsValid())
+			{
+				if (!HasNativeActionMutationBridge())
+				{
+					return null;
+				}
+				return PendingNativeActionChange = new NativeActionChange(this, InputSettingsInstance, FNameUtil.GetCheckDynamicFName(actionName), NativeActionMutationTrace);
+			}
+		}
+		return null;
+	}
+
+	private void SubmitOldActionRemoval(TArray<FInputActionKeyMapping> mappings)
+	{
+		NativeActionChange? pendingNativeActionChange = PendingNativeActionChange;
+		if (pendingNativeActionChange == null || !pendingNativeActionChange.CollectOldRemoval(mappings))
+		{
+			InputSettingsInstance.RemoveActionMappings(ref mappings, true);
+		}
+	}
+
+	private void SubmitTargetActionRemoval(TArray<FInputActionKeyMapping> mappings)
+	{
+		NativeActionChange? pendingNativeActionChange = PendingNativeActionChange;
+		if (pendingNativeActionChange == null || !pendingNativeActionChange.CollectTargetRemoval(mappings))
+		{
+			InputSettingsInstance.RemoveActionMappings(ref mappings, true);
+		}
+	}
+
+	private void SubmitNewActionMappings(TArray<FInputActionKeyMapping> mappings)
+	{
+		NativeActionChange? pendingNativeActionChange = PendingNativeActionChange;
+		if (pendingNativeActionChange == null || !pendingNativeActionChange.CollectAdd(mappings))
+		{
+			InputSettingsInstance.AddActionMappings(ref mappings, true);
+		}
+	}
+
 	public static void CreateStaticDefaultValue()
 	{
 	}
@@ -1080,6 +1373,7 @@ public class InputSettings : Singleton
 
 	static InputSettings()
 	{
+		NativeActionMutationEnabled = true;
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
 }

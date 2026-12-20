@@ -11,7 +11,7 @@ public sealed class RemoveSummonEntityResponse : IMessage<RemoveSummonEntityResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 14;
+	public const int ErrCodeFieldNumber = 10;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class RemoveSummonEntityResponse : IMessage<RemoveSummonEntityResp
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RemoveSummonEntityResponse : IMessage<RemoveSummonEntityResp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -5,7 +5,7 @@ public enum TNearbyTracking : byte
 	NONE,
 	IAudioPointNearbyTracking,
 	ICompassTracking,
-	IDarkTideNearbyTracking,
 	IIconNearbyTracking,
+	IMainlineGuideNearbyTracking,
 	IStealthNearbyTracking
 }

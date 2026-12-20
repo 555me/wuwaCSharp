@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Aki.Config;
 using Aki.TDConfigMgr.Action;
 using AkiClient.Game.Aki.Data.Parkour;
@@ -152,7 +153,7 @@ public class PublicUtil : Singleton
 			if (!GlobalData.IsPlayInEditor)
 			{
 				string appReleaseType = KuroApplication.GetAppReleaseType();
-				Log.Instance.Error((ELogModule)141, (ELogAuthor)8, "找不到cdn", new ReadOnlySpan<(string, object)>(("Apptype", (object)appReleaseType)));
+				Log.Instance.Error((ELogModule)144, (ELogAuthor)8, "找不到cdn", new ReadOnlySpan<(string, object)>(("Apptype", (object)appReleaseType)));
 			}
 			return null;
 		}
@@ -209,7 +210,7 @@ public class PublicUtil : Singleton
 
 	public string? GetExternalUrl(string rootUrl, EExternalUrlReason reason)
 	{
-		Log.Instance.Info((ELogModule)141, (ELogAuthor)8, "GetExternalUrl", new ReadOnlySpan<(string, object)>(("rootUrl", (object)rootUrl)));
+		Log.Instance.Info((ELogModule)144, (ELogAuthor)8, "GetExternalUrl", new ReadOnlySpan<(string, object)>(("rootUrl", (object)rootUrl)));
 		if (!string.IsNullOrEmpty(rootUrl) && !string.IsNullOrWhiteSpace(rootUrl))
 		{
 			string publicInfo = GetPublicInfo();
@@ -329,6 +330,15 @@ public class PublicUtil : Singleton
 	public string? GetFlowConfigLocalText(string key)
 	{
 		return ConfigMultiTextLang.GetLocalTextNew(key, (string)null);
+	}
+
+	public string ReplaceFixedText(string? text, bool useFixedText)
+	{
+		if (string.IsNullOrEmpty(text))
+		{
+			return text ?? string.Empty;
+		}
+		return Regex.Replace(text, "\\{Cus:Fix,(?<params>[^}\\r\\n]+)\\}", (Match match) => RichTextUtils.FixFunc(match.Groups["params"].Value, useFixedText));
 	}
 
 	public void RegisterEditorLocalConfig(bool isReload = false)

@@ -11,15 +11,15 @@ public sealed class SceneTestNotify : IMessage<SceneTestNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorMsgFieldNumber = 7;
+	public const int ErrorMsgFieldNumber = 11;
 
 	private string errorMsg_ = "";
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 12;
 
 	private int playerId_;
 
@@ -178,20 +178,20 @@ public sealed class SceneTestNotify : IMessage<SceneTestNotify>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(PlayerId);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (ErrorMsg.Length != 0)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)90);
 			output.WriteString(ErrorMsg);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class SceneTestNotify : IMessage<SceneTestNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 48u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 58u:
+			case 90u:
 				ErrorMsg = input.ReadString();
+				break;
+			case 96u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

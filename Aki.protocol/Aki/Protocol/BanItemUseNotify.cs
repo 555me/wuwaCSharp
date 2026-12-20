@@ -11,11 +11,11 @@ public sealed class BanItemUseNotify : IMessage<BanItemUseNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BanEndTimeFieldNumber = 2;
+	public const int BanEndTimeFieldNumber = 11;
 
 	private long banEndTime_;
 
-	public const int BanItemUseTypeFieldNumber = 8;
+	public const int BanItemUseTypeFieldNumber = 14;
 
 	private BanItemUseType banItemUseType_;
 
@@ -153,12 +153,12 @@ public sealed class BanItemUseNotify : IMessage<BanItemUseNotify>, IMessage, IEq
 	{
 		if (BanEndTime != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(BanEndTime);
 		}
 		if (BanItemUseType != BanItemUseType.BanItemUseNone)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)BanItemUseType);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class BanItemUseNotify : IMessage<BanItemUseNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 88u:
 				BanEndTime = input.ReadInt64();
 				break;
-			case 64u:
+			case 112u:
 				BanItemUseType = (BanItemUseType)input.ReadEnum();
 				break;
 			}

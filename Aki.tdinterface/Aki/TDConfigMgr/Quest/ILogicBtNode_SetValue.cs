@@ -84,6 +84,8 @@ public class ILogicBtNode_SetValue
 
 	public bool? DisableGlobalTraffic;
 
+	public IDisableSceneMusic? DisableSceneMusic;
+
 	public List<IAreaNameSystemPrompt>? DisableSystemPrompt;
 
 	public ITrackCustomBoardOnBtLogicNode? TrackCustomBoard;

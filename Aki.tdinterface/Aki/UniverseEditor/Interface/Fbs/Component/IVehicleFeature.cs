@@ -21,11 +21,6 @@ public struct IVehicleFeature : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleFeature GetRootAsIVehicleFeature(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleFeature(_bb, default);
@@ -47,53 +42,5 @@ public struct IVehicleFeature : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehicleFeature> CreateIVehicleFeature(FlatBufferBuilder builder, EVehicleFeatureFlag Type = EVehicleFeatureFlag.None)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIVehicleFeature(builder);
-	}
-
-	public static void StartIVehicleFeature(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleFeatureFlag type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IVehicleFeature> EndIVehicleFeature(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleFeature>(builder.EndTable());
-	}
-
-	public IVehicleFeatureT UnPack()
-	{
-		IVehicleFeatureT vehicleFeatureT = new IVehicleFeatureT();
-		UnPackTo(vehicleFeatureT);
-		return vehicleFeatureT;
-	}
-
-	public void UnPackTo(IVehicleFeatureT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IVehicleFeature> Pack(FlatBufferBuilder builder, IVehicleFeatureT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehicleFeature(builder, _o.Type);
 	}
 }

@@ -23,7 +23,7 @@ public class HandBookQuestPlotTalkAudioUtil : IStaticVariableResetter
 
 		internal void _003CPlayAudio_003Eb__12_1(float _)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)5, "加载剧情音频超时", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)5, "加载剧情音频超时", default(ReadOnlySpan<(string, object)>));
 			ClearCurPlayAudio();
 		}
 	}
@@ -124,7 +124,7 @@ public class HandBookQuestPlotTalkAudioUtil : IStaticVariableResetter
 		{
 			TTimerAction val2 = (float _) =>
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)5, "加载剧情音频超时", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)5, "加载剧情音频超时", default(ReadOnlySpan<(string, object)>));
 				ClearCurPlayAudio();
 			};
 			_003C_003Ec._003C_003E9__12_1 = val2;

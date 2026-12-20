@@ -11,11 +11,11 @@ public sealed class RoleQuestPointStateResponse : IMessage<RoleQuestPointStateRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurrPointFieldNumber = 4;
+	public const int CurrPointFieldNumber = 9;
 
 	private int currPoint_;
 
-	public const int MaxPointFieldNumber = 5;
+	public const int MaxPointFieldNumber = 8;
 
 	private int maxPoint_;
 
@@ -178,15 +178,15 @@ public sealed class RoleQuestPointStateResponse : IMessage<RoleQuestPointStateRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CurrPoint != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(CurrPoint);
-		}
 		if (MaxPoint != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(MaxPoint);
+		}
+		if (CurrPoint != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(CurrPoint);
 		}
 		if (LastAddPointTime != 0L)
 		{
@@ -264,11 +264,11 @@ public sealed class RoleQuestPointStateResponse : IMessage<RoleQuestPointStateRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				CurrPoint = input.ReadInt32();
-				break;
-			case 40u:
+			case 64u:
 				MaxPoint = input.ReadInt32();
+				break;
+			case 72u:
+				CurrPoint = input.ReadInt32();
 				break;
 			case 104u:
 				LastAddPointTime = input.ReadInt64();

@@ -13,9 +13,9 @@ public sealed class PlayerHeadUpdateNotify : IMessage<PlayerHeadUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerHeadIdsFieldNumber = 9;
+	public const int PlayerHeadIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_playerHeadIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_playerHeadIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> playerHeadIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PlayerHeadUpdateNotify : IMessage<PlayerHeadUpdateNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 8 && num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

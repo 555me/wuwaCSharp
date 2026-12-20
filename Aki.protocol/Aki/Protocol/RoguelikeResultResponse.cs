@@ -11,11 +11,11 @@ public sealed class RoguelikeResultResponse : IMessage<RoguelikeResultResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int RoguelikeResultInfoFieldNumber = 7;
+	public const int RoguelikeResultInfoFieldNumber = 3;
 
 	private RoguelikeResultInfo roguelikeResultInfo_;
 
@@ -151,15 +151,15 @@ public sealed class RoguelikeResultResponse : IMessage<RoguelikeResultResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (roguelikeResultInfo_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)RoguelikeResultInfo);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RoguelikeResultResponse : IMessage<RoguelikeResultResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 58u:
+			case 26u:
 				if (roguelikeResultInfo_ == null)
 				{
 					RoguelikeResultInfo = new RoguelikeResultInfo();
 				}
 				input.ReadMessage((IMessage)(object)RoguelikeResultInfo);
+				break;
+			case 32u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

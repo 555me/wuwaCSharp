@@ -11,11 +11,11 @@ public sealed class FloroRanchPlayRemoveUnitRequest : IMessage<FloroRanchPlayRem
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 5;
+	public const int SubInsIdFieldNumber = 6;
 
 	private int subInsId_;
 
@@ -178,15 +178,15 @@ public sealed class FloroRanchPlayRemoveUnitRequest : IMessage<FloroRanchPlayRem
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ActivityId);
-		}
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(SubInsId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(ActivityId);
 		}
 		if (UnitIncId != 0)
 		{
@@ -264,11 +264,11 @@ public sealed class FloroRanchPlayRemoveUnitRequest : IMessage<FloroRanchPlayRem
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 40u:
+			case 48u:
 				SubInsId = input.ReadInt32();
+				break;
+			case 56u:
+				ActivityId = input.ReadInt32();
 				break;
 			case 80u:
 				UnitIncId = input.ReadInt32();

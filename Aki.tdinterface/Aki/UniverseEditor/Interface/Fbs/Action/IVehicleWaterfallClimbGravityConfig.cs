@@ -35,11 +35,6 @@ public struct IVehicleWaterfallClimbGravityConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleWaterfallClimbGravityConfig GetRootAsIVehicleWaterfallClimbGravityConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleWaterfallClimbGravityConfig(_bb, default);
@@ -61,60 +56,5 @@ public struct IVehicleWaterfallClimbGravityConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehicleWaterfallClimbGravityConfig> CreateIVehicleWaterfallClimbGravityConfig(FlatBufferBuilder builder, int SafePositionEntityId = 0, EWorldAxisType GravityDirection = EWorldAxisType.PositiveX)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSafePositionEntityId(builder, SafePositionEntityId);
-		AddGravityDirection(builder, GravityDirection);
-		return EndIVehicleWaterfallClimbGravityConfig(builder);
-	}
-
-	public static void StartIVehicleWaterfallClimbGravityConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddSafePositionEntityId(FlatBufferBuilder builder, int safePositionEntityId)
-	{
-		builder.AddInt(0, safePositionEntityId, 0);
-	}
-
-	public static void AddGravityDirection(FlatBufferBuilder builder, EWorldAxisType gravityDirection)
-	{
-		builder.AddByte(1, (byte)gravityDirection, (byte)0);
-	}
-
-	public static Offset<IVehicleWaterfallClimbGravityConfig> EndIVehicleWaterfallClimbGravityConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleWaterfallClimbGravityConfig>(builder.EndTable());
-	}
-
-	public IVehicleWaterfallClimbGravityConfigT UnPack()
-	{
-		IVehicleWaterfallClimbGravityConfigT vehicleWaterfallClimbGravityConfigT = new IVehicleWaterfallClimbGravityConfigT();
-		UnPackTo(vehicleWaterfallClimbGravityConfigT);
-		return vehicleWaterfallClimbGravityConfigT;
-	}
-
-	public void UnPackTo(IVehicleWaterfallClimbGravityConfigT _o)
-	{
-		_o.SafePositionEntityId = SafePositionEntityId;
-		_o.GravityDirection = GravityDirection;
-	}
-
-	public static Offset<IVehicleWaterfallClimbGravityConfig> Pack(FlatBufferBuilder builder, IVehicleWaterfallClimbGravityConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehicleWaterfallClimbGravityConfig(builder, _o.SafePositionEntityId, _o.GravityDirection);
 	}
 }

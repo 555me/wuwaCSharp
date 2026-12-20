@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using Aki.Config;
 using Aki.Protocol;
 
 public class PhantomBattleData : PhantomDataBase
@@ -28,58 +26,17 @@ public class PhantomBattleData : PhantomDataBase
 		return UniqueId;
 	}
 
-	public List<PhantomSortStruct> GetMainPropArray()
-	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		List<PhantomSortStruct> list = new List<PhantomSortStruct>();
-		foreach (PhantomPropInfo item in GetPhantomMainProp())
-		{
-			PhantomMainPropItem phantomMainPropertyItemId = PhantomBattleConfig.Instance.GetPhantomMainPropertyItemId(item.PhantomPropId);
-			PhantomSortStruct phantomSortStruct = new PhantomSortStruct();
-			phantomSortStruct.PhantomPropId = phantomMainPropertyItemId.PropId;
-			phantomSortStruct.Value = item.Value;
-			phantomSortStruct.IfPercentage = phantomMainPropertyItemId.AddType == 2;
-			list.Add(phantomSortStruct);
-		}
-		return list;
-	}
-
-	public List<PhantomSortStruct> GetSubPropArray()
-	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		List<PhantomSortStruct> list = new List<PhantomSortStruct>();
-		foreach (PhantomPropInfo item in GetPhantomSubProp())
-		{
-			Nullable propertyIndexInfo = PropertyIndexConfig.Instance.GetPropertyIndexInfo(item.PhantomPropId);
-			PhantomSubProperty phantomSubPropertyById = PhantomBattleConfig.Instance.GetPhantomSubPropertyById(item.PhantomPropId);
-			PhantomSortStruct phantomSortStruct = new PhantomSortStruct();
-			PropertyIndex value = propertyIndexInfo.Value;
-			phantomSortStruct.PhantomPropId = value.Id;
-			phantomSortStruct.Value = item.Value;
-			phantomSortStruct.IfPercentage = phantomSubPropertyById.AddType == 2;
-			list.Add(phantomSortStruct);
-		}
-		return list;
-	}
-
 	public bool GetIfHaveRecommendMainProp(int roleId)
 	{
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 		List<AttrRecommendInfo> list = VisionRecommendModel.Instance.GetRoleCostAttrRecommendInfo(roleId, GetCost())?.GetMainAttrRecommendInfo();
 		if (list != null)
 		{
-			foreach (PhantomPropInfo item in GetPhantomMainProp())
+			foreach (PhantomSortStruct item in GetMainPropArray())
 			{
-				PhantomMainPropItem phantomMainPropertyItemId = PhantomBattleConfig.Instance.GetPhantomMainPropertyItemId(item.PhantomPropId);
 				int count = list.Count;
 				for (int i = 0; i < count; i++)
 				{
-					if (phantomMainPropertyItemId.AddType == list[i].GetAddType() && phantomMainPropertyItemId.PropId == list[i].GetAttrId())
+					if (item.AddType == list[i].GetAddType() && item.PhantomPropId == list[i].GetAttrId())
 					{
 						return true;
 					}
@@ -91,18 +48,15 @@ public class PhantomBattleData : PhantomDataBase
 
 	public bool GetIfHaveRecommendSubProp(int roleId)
 	{
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 		List<AttrRecommendInfo> list = VisionRecommendModel.Instance.GetRoleCostAttrRecommendInfo(roleId, GetCost())?.GetSubAttrRecommendInfo();
 		if (list != null)
 		{
-			foreach (PhantomPropInfo item in GetPhantomSubProp())
+			foreach (PhantomSortStruct item in GetSubPropArray())
 			{
-				PhantomSubProperty phantomSubPropertyById = PhantomBattleConfig.Instance.GetPhantomSubPropertyById(item.PhantomPropId);
 				int count = list.Count;
 				for (int i = 0; i < count; i++)
 				{
-					if (phantomSubPropertyById.AddType == list[i].GetAddType() && phantomSubPropertyById.PropId == list[i].GetAttrId())
+					if (item.AddType == list[i].GetAddType() && item.PhantomPropId == list[i].GetAttrId())
 					{
 						return true;
 					}

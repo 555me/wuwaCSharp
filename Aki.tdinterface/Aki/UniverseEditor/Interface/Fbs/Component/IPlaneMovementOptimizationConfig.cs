@@ -21,11 +21,6 @@ public struct IPlaneMovementOptimizationConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlaneMovementOptimizationConfig GetRootAsIPlaneMovementOptimizationConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIPlaneMovementOptimizationConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IPlaneMovementOptimizationConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPlaneMovementOptimizationConfig> CreateIPlaneMovementOptimizationConfig(FlatBufferBuilder builder, EPerformanceOptimizationType Type = EPerformanceOptimizationType.PlaneMovementOptimization)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPlaneMovementOptimizationConfig(builder);
-	}
-
-	public static void StartIPlaneMovementOptimizationConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPerformanceOptimizationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPlaneMovementOptimizationConfig> EndIPlaneMovementOptimizationConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlaneMovementOptimizationConfig>(builder.EndTable());
-	}
-
-	public IPlaneMovementOptimizationConfigT UnPack()
-	{
-		IPlaneMovementOptimizationConfigT planeMovementOptimizationConfigT = new IPlaneMovementOptimizationConfigT();
-		UnPackTo(planeMovementOptimizationConfigT);
-		return planeMovementOptimizationConfigT;
-	}
-
-	public void UnPackTo(IPlaneMovementOptimizationConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPlaneMovementOptimizationConfig> Pack(FlatBufferBuilder builder, IPlaneMovementOptimizationConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPlaneMovementOptimizationConfig(builder, _o.Type);
 	}
 }

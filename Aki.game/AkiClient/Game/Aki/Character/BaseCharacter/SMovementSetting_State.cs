@@ -56,10 +56,6 @@ public class SMovementSetting_State : UnrealUserDefinedStructProxy, IUnrealScrip
 
 	internal static int __PropertyOffset_WalkableFloorAngle;
 
-	internal static int __PropertyOffset_CustomMovementDataTableMap;
-
-	private TMap<int, TSoftObjectPtr<UDataTable>>? _CustomMovementDataTableMap;
-
 	internal static int __PropertyOffset_CustomMovementDTMap;
 
 	private TMap<EKuroCustomMovementMode, TSoftObjectPtr<UDataTable>>? _CustomMovementDTMap;
@@ -229,19 +225,6 @@ public class SMovementSetting_State : UnrealUserDefinedStructProxy, IUnrealScrip
 		set
 		{
 			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_WalkableFloorAngle) = value;
-		}
-	}
-
-	public TMap<int, TSoftObjectPtr<UDataTable>> CustomMovementDataTableMap
-	{
-		get
-		{
-			((UnrealObject)this).FastCheckIsValid();
-			return _CustomMovementDataTableMap ?? (_CustomMovementDataTableMap = new TMap<int, TSoftObjectPtr<UDataTable>>(((UnrealObject)this).NativePtr + __PropertyOffset_CustomMovementDataTableMap, (UnrealObject)(((object)((UnrealProxyObject)this).MemoryOwner) ?? ((object)this))));
-		}
-		set
-		{
-			TMapExtensions.CopyAssign<int, TSoftObjectPtr<UDataTable>>(CustomMovementDataTableMap, value);
 		}
 	}
 

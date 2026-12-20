@@ -8,13 +8,25 @@ public class IFishIdleState : IFishState
 
 	public override EFishState Type => (EFishState)Instance.Type;
 
+	public override int? FishCount
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.FishCount;
+		}
+	}
+
 	public virtual bool EnableFlee => Instance.EnableFlee;
 
 	public virtual float? FleeRadius
 	{
 		get
 		{
-			if ((Instance.NullMask & 1) == 0)
+			if ((Instance.NullMask & 2) == 0)
 			{
 				return null;
 			}

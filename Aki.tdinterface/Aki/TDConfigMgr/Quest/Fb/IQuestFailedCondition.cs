@@ -72,6 +72,10 @@ public class IQuestFailedCondition
 
 	private bool _RecallVehicleInited;
 
+	private IExternalNotifyFailureSurfingActivityGiveUp? _ExternalNotifyFailureCache;
+
+	private bool _ExternalNotifyFailureInited;
+
 	public virtual ITimerConfig? Timer
 	{
 		get
@@ -140,11 +144,23 @@ public class IQuestFailedCondition
 		}
 	}
 
-	public virtual bool? IsNonAiTeamDeathFailure
+	public virtual bool? IsDisconnectFailure
 	{
 		get
 		{
 			if ((Instance.NullMask & 8) == 0)
+			{
+				return null;
+			}
+			return Instance.IsDisconnectFailure;
+		}
+	}
+
+	public virtual bool? IsNonAiTeamDeathFailure
+	{
+		get
+		{
+			if ((Instance.NullMask & 0x10) == 0)
 			{
 				return null;
 			}
@@ -156,7 +172,7 @@ public class IQuestFailedCondition
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x10) == 0)
+			if ((Instance.NullMask & 0x20) == 0)
 			{
 				return null;
 			}
@@ -173,7 +189,7 @@ public class IQuestFailedCondition
 				return _CheckDungeonFailureCache;
 			}
 			_CheckDungeonFailureInited = true;
-			if ((Instance.NullMask & 0x20) == 0)
+			if ((Instance.NullMask & 0x40) == 0)
 			{
 				return null;
 			}
@@ -373,11 +389,37 @@ public class IQuestFailedCondition
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x40) == 0)
+			if ((Instance.NullMask & 0x80) == 0)
 			{
 				return null;
 			}
 			return Instance.SwitchGameDifficulty;
+		}
+	}
+
+	public virtual bool? SwitchHardBattleMode
+	{
+		get
+		{
+			if ((Instance.NullMask & 0x100) == 0)
+			{
+				return null;
+			}
+			return Instance.SwitchHardBattleMode;
+		}
+	}
+
+	public virtual IExternalNotifyFailureSurfingActivityGiveUp? ExternalNotifyFailure
+	{
+		get
+		{
+			if (_ExternalNotifyFailureInited)
+			{
+				return _ExternalNotifyFailureCache;
+			}
+			_ExternalNotifyFailureInited = true;
+			_ExternalNotifyFailureCache = IExternalNotifyFailureSurfingActivityGiveUp.Create(Instance.ExternalNotifyFailure);
+			return _ExternalNotifyFailureCache;
 		}
 	}
 

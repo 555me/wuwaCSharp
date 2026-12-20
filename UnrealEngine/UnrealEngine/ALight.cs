@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.Light")]
-[UnrealStructLayout(1064, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1064)]
+[UnrealStructLayout(1080, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1080)]
 public abstract class ALight : AActor, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.Light";
@@ -19,6 +19,12 @@ public abstract class ALight : AActor, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_LightComponent;
 
 	internal static int __PropertyOffset_KuroGroupFadeInitialIntensity;
+
+	internal static int __PropertyOffset_KuroGroupFadeInitialToonIntensity;
+
+	internal static int __PropertyOffset_KuroGroupFadeInitialToonHardShadowIntensity;
+
+	internal static int __PropertyOffset_KuroGroupFadeInitialToonDistanceBlendIntensity;
 
 	internal static int __PropertyOffset_bEnabled;
 
@@ -45,6 +51,42 @@ public abstract class ALight : AActor, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_KuroGroupFadeInitialIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroGroupFadeInitialToonIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroGroupFadeInitialToonIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroGroupFadeInitialToonIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroGroupFadeInitialToonHardShadowIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroGroupFadeInitialToonHardShadowIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroGroupFadeInitialToonHardShadowIntensity) = value;
+		}
+	}
+
+	public unsafe float KuroGroupFadeInitialToonDistanceBlendIntensity
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_KuroGroupFadeInitialToonDistanceBlendIntensity);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_KuroGroupFadeInitialToonDistanceBlendIntensity) = value;
 		}
 	}
 

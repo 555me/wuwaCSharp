@@ -280,7 +280,7 @@ public class MotorcycleFreezeWaterComponent : EntityComponent
 				if (num != 0)
 				{
 					CustomPromise promise = new CustomPromise();
-					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)13), (Action)(() =>
+					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)16), (Action)(() =>
 					{
 						promise.SetResult();
 					}), "js_undefined");
@@ -691,7 +691,7 @@ public class MotorcycleFreezeWaterComponent : EntityComponent
 				string value = item2.Value;
 				if (StringUtils.IsBlank(key) || StringUtils.IsBlank(value))
 				{
-					Log.Instance.Error((ELogModule)308, (ELogAuthor)73, "FreezeWaterEffectComponentNames 配置错误, 格式为 ComponentName:SocketName", new ReadOnlySpan<(string, object)>(("Content", (object)item)));
+					Log.Instance.Error((ELogModule)311, (ELogAuthor)73, "FreezeWaterEffectComponentNames 配置错误, 格式为 ComponentName:SocketName", new ReadOnlySpan<(string, object)>(("Content", (object)item)));
 					continue;
 				}
 				IEffectConfig[] freezeWaterEffectConfigs = FreezeWaterEffectConfigs;
@@ -1233,7 +1233,7 @@ public class MotorcycleFreezeWaterComponent : EntityComponent
 		UKuroTrailCollisionAsset val = ResourceSystem.Instance.Load<UKuroTrailCollisionAsset>(text, "js_undefined");
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)73, "MotorcycleFreezeWaterComponent: kuroTrailCollisionAsset is invalid", new ReadOnlySpan<(string, object)>(("path", (object)text)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)73, "MotorcycleFreezeWaterComponent: kuroTrailCollisionAsset is invalid", new ReadOnlySpan<(string, object)>(("path", (object)text)));
 			return;
 		}
 		FreezeWaterRenderCapability1 = new FreezeWaterRenderCapability(ActorComp.Owner, val);

@@ -139,15 +139,15 @@ public class MapUiActorFactory
 
 		private void MoveNext()
 		{
-			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			MapUiActorFactory mapUiActorFactory = _003C_003E4__this;
 			AActor result2;
@@ -157,10 +157,10 @@ public class MapUiActorFactory
 				if (num != 0)
 				{
 					CustomPromise<AActor> customPromise = new CustomPromise<AActor>();
-					_003CresourceId_003E5__2 = LguiResourceManager.Instance.LoadPrefab(mapUiActorFactory.PathInternal, mapUiActorFactory.PoolRootInternal, (AActor? actor, string _, ELguiLoadResultType _) =>
+					_003CresourceId_003E5__2 = LguiPrefabManager.Instance.LoadPrefabAsync(mapUiActorFactory.PathInternal, mapUiActorFactory.PoolRootInternal, (AActor? actor, string _, ELguiLoadResultType _) =>
 					{
 						customPromise.SetResult(actor);
-					});
+					}, "js_undefined", (EResourceLoadPriority)100);
 					if (_003CresourceId_003E5__2 != -1)
 					{
 						mapUiActorFactory.ResourceIdSet.Add(_003CresourceId_003E5__2);
@@ -243,7 +243,7 @@ public class MapUiActorFactory
 	{
 		foreach (int item in ResourceIdSet)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(item);
+			LguiPrefabManager.Instance.CancelAsyncLoad(item);
 		}
 		ResourceIdSet.Clear();
 	}

@@ -23,9 +23,9 @@ public sealed class RoleSkillLevelUpViewResponse : IMessage<RoleSkillLevelUpView
 
 	private readonly RepeatedField<SkillEffect> skillEffectList_ = new RepeatedField<SkillEffect>();
 
-	public const int CostListFieldNumber = 6;
+	public const int CostListFieldNumber = 3;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_costList_codec = FieldCodec.ForMessage<ArrayIntInt>(50u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_costList_codec = FieldCodec.ForMessage<ArrayIntInt>(26u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> costList_ = new RepeatedField<ArrayIntInt>();
 
@@ -227,7 +227,7 @@ public sealed class RoleSkillLevelUpViewResponse : IMessage<RoleSkillLevelUpView
 			case 16u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 50u:
+			case 26u:
 				costList_.AddEntriesFrom(ref input, _repeated_costList_codec);
 				break;
 			case 98u:

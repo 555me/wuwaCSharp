@@ -21,11 +21,6 @@ public struct IEnableMoveOperation : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnableMoveOperation GetRootAsIEnableMoveOperation(ByteBuffer _bb)
 	{
 		return GetRootAsIEnableMoveOperation(_bb, default);
@@ -47,53 +42,5 @@ public struct IEnableMoveOperation : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnableMoveOperation> CreateIEnableMoveOperation(FlatBufferBuilder builder, EMoveOperationType Type = EMoveOperationType.Enable)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIEnableMoveOperation(builder);
-	}
-
-	public static void StartIEnableMoveOperation(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMoveOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IEnableMoveOperation> EndIEnableMoveOperation(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnableMoveOperation>(builder.EndTable());
-	}
-
-	public IEnableMoveOperationT UnPack()
-	{
-		IEnableMoveOperationT enableMoveOperationT = new IEnableMoveOperationT();
-		UnPackTo(enableMoveOperationT);
-		return enableMoveOperationT;
-	}
-
-	public void UnPackTo(IEnableMoveOperationT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IEnableMoveOperation> Pack(FlatBufferBuilder builder, IEnableMoveOperationT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEnableMoveOperation(builder, _o.Type);
 	}
 }

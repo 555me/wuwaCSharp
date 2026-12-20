@@ -13,9 +13,9 @@ public sealed class InfrV2ScoreRewardRequest : IMessage<InfrV2ScoreRewardRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ScoreIdsFieldNumber = 6;
+	public const int ScoreIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_scoreIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_scoreIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> scoreIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class InfrV2ScoreRewardRequest : IMessage<InfrV2ScoreRewardRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48 && num != 50)
+			if (num != 104 && num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

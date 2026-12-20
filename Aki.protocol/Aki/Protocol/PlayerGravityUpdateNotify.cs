@@ -11,11 +11,11 @@ public sealed class PlayerGravityUpdateNotify : IMessage<PlayerGravityUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PreGravityDirectionFieldNumber = 14;
+	public const int PreGravityDirectionFieldNumber = 4;
 
 	private Vector preGravityDirection_;
 
-	public const int CurGravityDirectionFieldNumber = 15;
+	public const int CurGravityDirectionFieldNumber = 1;
 
 	private Vector curGravityDirection_;
 
@@ -151,15 +151,15 @@ public sealed class PlayerGravityUpdateNotify : IMessage<PlayerGravityUpdateNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (preGravityDirection_ != null)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)PreGravityDirection);
-		}
 		if (curGravityDirection_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)CurGravityDirection);
+		}
+		if (preGravityDirection_ != null)
+		{
+			output.WriteRawTag((byte)34);
+			output.WriteMessage((IMessage)(object)PreGravityDirection);
 		}
 		if (_unknownFields != null)
 		{
@@ -233,19 +233,19 @@ public sealed class PlayerGravityUpdateNotify : IMessage<PlayerGravityUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 114u:
-				if (preGravityDirection_ == null)
-				{
-					PreGravityDirection = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)PreGravityDirection);
-				break;
-			case 122u:
+			case 10u:
 				if (curGravityDirection_ == null)
 				{
 					CurGravityDirection = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)CurGravityDirection);
+				break;
+			case 34u:
+				if (preGravityDirection_ == null)
+				{
+					PreGravityDirection = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)PreGravityDirection);
 				break;
 			}
 		}

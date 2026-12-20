@@ -34,7 +34,7 @@ public class DataLayerSwitchContext
 
 	public void ResetDataLayerSwitchAbort()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "DataLayerSwitchContext:重置打断标志并新建打断信号", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "DataLayerSwitchContext:重置打断标志并新建打断信号", default(ReadOnlySpan<(string, object)>));
 		DataLayerSwitchAbortedInternal = false;
 		DataLayerSwitchAbortPromiseInternal = new CustomPromise<bool>();
 	}
@@ -45,14 +45,14 @@ public class DataLayerSwitchContext
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("InstId", CurrentSwitchInstIdInternal);
 		buffer[1] = ("已打断", DataLayerSwitchAbortedInternal);
-		instance.Info((ELogModule)81, (ELogAuthor)40, "DataLayerSwitchContext:打断DataLayer切换", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)40, "DataLayerSwitchContext:打断DataLayer切换", (ReadOnlySpan<(string, object)>)buffer);
 		DataLayerSwitchAbortedInternal = true;
 		DataLayerSwitchAbortPromiseInternal?.SetResult(true);
 	}
 
 	public void InitDataLayerStreamingData()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "DataLayerSwitchContext:初始化流送数据", new ReadOnlySpan<(string, object)>(("InstId", (object)CurrentSwitchInstIdInternal)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "DataLayerSwitchContext:初始化流送数据", new ReadOnlySpan<(string, object)>(("InstId", (object)CurrentSwitchInstIdInternal)));
 		DataLayerStreamingInternal = true;
 		DataLayerChangeVoxelPromiseInternal = new CustomPromise<bool>();
 		DataLayerChangeStreamingPromiseInternal = new CustomPromise<bool>();
@@ -60,7 +60,7 @@ public class DataLayerSwitchContext
 
 	public void ClearDataLayerStreamingData()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "DataLayerSwitchContext:清理流送数据", new ReadOnlySpan<(string, object)>(("InstId", (object)CurrentSwitchInstIdInternal)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "DataLayerSwitchContext:清理流送数据", new ReadOnlySpan<(string, object)>(("InstId", (object)CurrentSwitchInstIdInternal)));
 		DataLayerStreamingInternal = false;
 		DataLayerChangeVoxelPromiseInternal?.SetResult(true);
 		DataLayerChangeStreamingPromiseInternal?.SetResult(true);
@@ -68,14 +68,14 @@ public class DataLayerSwitchContext
 
 	public void BeginDataLayerSwitch(int currentSwitchInstId)
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "DataLayerSwitchContext:开始DataLayer切换", new ReadOnlySpan<(string, object)>(("InstId", (object)currentSwitchInstId)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "DataLayerSwitchContext:开始DataLayer切换", new ReadOnlySpan<(string, object)>(("InstId", (object)currentSwitchInstId)));
 		DataLayerSwitchingInternal = true;
 		CurrentSwitchInstIdInternal = currentSwitchInstId;
 	}
 
 	public void FinishDataLayerSwitch()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "DataLayerSwitchContext:结束DataLayer切换", new ReadOnlySpan<(string, object)>(("InstId", (object)CurrentSwitchInstIdInternal)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "DataLayerSwitchContext:结束DataLayer切换", new ReadOnlySpan<(string, object)>(("InstId", (object)CurrentSwitchInstIdInternal)));
 		DataLayerSwitchingInternal = false;
 		CurrentSwitchInstIdInternal = 0;
 	}

@@ -13,13 +13,13 @@ public sealed class EntityAddNotify : IMessage<EntityAddNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityPbsFieldNumber = 1;
+	public const int EntityPbsFieldNumber = 5;
 
-	private static readonly FieldCodec<EntityPb> _repeated_entityPbs_codec = FieldCodec.ForMessage<EntityPb>(10u, EntityPb.Parser);
+	private static readonly FieldCodec<EntityPb> _repeated_entityPbs_codec = FieldCodec.ForMessage<EntityPb>(42u, EntityPb.Parser);
 
 	private readonly RepeatedField<EntityPb> entityPbs_ = new RepeatedField<EntityPb>();
 
-	public const int IsAddFieldNumber = 9;
+	public const int IsAddFieldNumber = 13;
 
 	private bool isAdd_;
 
@@ -145,7 +145,7 @@ public sealed class EntityAddNotify : IMessage<EntityAddNotify>, IMessage, IEqua
 		entityPbs_.WriteTo(ref output, _repeated_entityPbs_codec);
 		if (IsAdd)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(IsAdd);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class EntityAddNotify : IMessage<EntityAddNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 42u:
 				entityPbs_.AddEntriesFrom(ref input, _repeated_entityPbs_codec);
 				break;
-			case 72u:
+			case 104u:
 				IsAdd = input.ReadBool();
 				break;
 			}

@@ -11,11 +11,11 @@ public sealed class UpdateFormationResponse : IMessage<UpdateFormationResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int FormationFieldNumber = 15;
+	public const int FormationFieldNumber = 10;
 
 	private FightFormation formation_;
 
@@ -153,12 +153,12 @@ public sealed class UpdateFormationResponse : IMessage<UpdateFormationResponse>,
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (formation_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Formation);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class UpdateFormationResponse : IMessage<UpdateFormationResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 122u:
+			case 82u:
 				if (formation_ == null)
 				{
 					Formation = new FightFormation();

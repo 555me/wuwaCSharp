@@ -11,15 +11,15 @@ public sealed class RoadNetworkEntityUpdateCurRoadPush : IMessage<RoadNetworkEnt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 5;
 
 	private long entityId_;
 
-	public const int CurRoadIdFieldNumber = 1;
+	public const int CurRoadIdFieldNumber = 11;
 
 	private int curRoadId_;
 
-	public const int CurRoadIndexFieldNumber = 7;
+	public const int CurRoadIndexFieldNumber = 8;
 
 	private int curRoadIndex_;
 
@@ -178,20 +178,20 @@ public sealed class RoadNetworkEntityUpdateCurRoadPush : IMessage<RoadNetworkEnt
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CurRoadId != 0)
+		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(CurRoadId);
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(EntityId);
 		}
 		if (CurRoadIndex != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(CurRoadIndex);
 		}
-		if (EntityId != 0L)
+		if (CurRoadId != 0)
 		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt64(EntityId);
+			output.WriteInt32(CurRoadId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoadNetworkEntityUpdateCurRoadPush : IMessage<RoadNetworkEnt
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				CurRoadId = input.ReadInt32();
+			case 40u:
+				EntityId = input.ReadInt64();
 				break;
-			case 56u:
+			case 64u:
 				CurRoadIndex = input.ReadInt32();
 				break;
 			case 88u:
-				EntityId = input.ReadInt64();
+				CurRoadId = input.ReadInt32();
 				break;
 			}
 		}

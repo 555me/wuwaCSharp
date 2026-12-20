@@ -2,15 +2,15 @@ using System;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public abstract class DropDownItemBase<TData> : UiPanelBase
+public abstract class DropDownItemBase : UiPanelBase
 {
-	private int Index;
+	protected int Index;
 
 	private Action<int>? ToggleFunction;
 
 	private Func<int, bool>? CanExecuteFunction;
 
-	public DropDownItemBase(UUIItem uiItem)
+	protected DropDownItemBase(UUIItem uiItem)
 	{
 		CreateThenShowByActor(((UActorComponent)uiItem).GetOwner());
 	}
@@ -41,12 +41,6 @@ public abstract class DropDownItemBase<TData> : UiPanelBase
 		((FScriptDelegate)dropDownToggle.CanExecuteChange).Unbind();
 	}
 
-	public void ShowDropDownItemBase(TData data, int index)
-	{
-		Index = index;
-		OnShowDropDownItemBase(data);
-	}
-
 	public void SetToggleFunction(Action<int> callback)
 	{
 		ToggleFunction = callback;
@@ -74,7 +68,20 @@ public abstract class DropDownItemBase<TData> : UiPanelBase
 		GetDropDownToggle().SetToggleStateForce(val, bSelected, false, false);
 	}
 
-	protected abstract void OnShowDropDownItemBase(TData data);
-
 	protected abstract UUIExtendToggle? GetDropDownToggle();
+}
+public abstract class DropDownItemBase<TData> : DropDownItemBase
+{
+	protected DropDownItemBase(UUIItem uiItem)
+		: base(uiItem)
+	{
+	}
+
+	public void ShowDropDownItemBase(TData data, int index)
+	{
+		Index = index;
+		OnShowDropDownItemBase(data);
+	}
+
+	protected abstract void OnShowDropDownItemBase(TData data);
 }

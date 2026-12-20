@@ -4,13 +4,13 @@ namespace Google.FlatBuffers;
 
 public class Verifier
 {
-	private ByteBuffer verifier_buffer = null;
+	private ByteBuffer verifier_buffer;
 
-	private Options verifier_options = null;
+	private Options verifier_options;
 
-	private int depth_cnt = 0;
+	private int depth_cnt;
 
-	private int num_tables_cnt = 0;
+	private int num_tables_cnt;
 
 	public const int SIZE_BYTE = 1;
 
@@ -176,22 +176,38 @@ public class Verifier
 
 	private bool CheckComplexity()
 	{
-		return depth <= options.maxDepth && numTables <= options.maxTables;
+		if (depth <= options.maxDepth)
+		{
+			return numTables <= options.maxTables;
+		}
+		return false;
 	}
 
 	private bool CheckAlignment(uint element, ulong align)
 	{
-		return (element & (align - 1)) == 0L || !options.alignmentCheck;
+		if ((element & (align - 1)) != 0L)
+		{
+			return !options.alignmentCheck;
+		}
+		return true;
 	}
 
 	private bool CheckElement(uint pos, ulong elementSize)
 	{
-		return elementSize < Convert.ToUInt64(verifier_buffer.Length) && pos <= Convert.ToUInt32(verifier_buffer.Length) - elementSize;
+		if (elementSize < Convert.ToUInt64(verifier_buffer.Length))
+		{
+			return pos <= Convert.ToUInt32(verifier_buffer.Length) - elementSize;
+		}
+		return false;
 	}
 
 	private bool CheckScalar(uint pos, ulong elementSize)
 	{
-		return CheckAlignment(pos, elementSize) && CheckElement(pos, elementSize);
+		if (CheckAlignment(pos, elementSize))
+		{
+			return CheckElement(pos, elementSize);
+		}
+		return false;
 	}
 
 	private bool CheckOffset(uint offset)
@@ -316,7 +332,11 @@ public class Verifier
 			return false;
 		}
 		uint num = (uint)(tablePos - ReadSOffsetT(verifier_buffer, Convert.ToInt32(tablePos)));
-		return CheckComplexity() && CheckScalar(num, 2uL) && CheckAlignment(Convert.ToUInt32(ReadVOffsetT(verifier_buffer, Convert.ToInt32(num))), 2uL) && CheckElement(num, Convert.ToUInt64(ReadVOffsetT(verifier_buffer, Convert.ToInt32(num))));
+		if (CheckComplexity() && CheckScalar(num, 2uL) && CheckAlignment(Convert.ToUInt32(ReadVOffsetT(verifier_buffer, Convert.ToInt32(num))), 2uL))
+		{
+			return CheckElement(num, Convert.ToUInt64(ReadVOffsetT(verifier_buffer, Convert.ToInt32(num))));
+		}
+		return false;
 	}
 
 	public bool VerifyTableEnd(uint tablePos)
@@ -330,7 +350,11 @@ public class Verifier
 		uint vOffset = GetVOffset(tablePos, offsetId);
 		if (vOffset != 0)
 		{
-			return CheckAlignment(vOffset, align) && CheckElement(vOffset, elementSize);
+			if (CheckAlignment(vOffset, align))
+			{
+				return CheckElement(vOffset, elementSize);
+			}
+			return false;
 		}
 		return !required;
 	}
@@ -426,9 +450,7 @@ public class Verifier
 		{
 			uint value = ReadUOffsetT(verifier_buffer, indirectOffset);
 			uint value2 = indirectOffset + 4;
-			ByteBuffer buf = new ByteBuffer(verifier_buffer.ToArray(Convert.ToInt32(value2), Convert.ToInt32(value)));
-			Verifier verifier = new Verifier(buf, options);
-			if (!verifier.CheckBufferFromStart("", 0u, verifyAction))
+			if (!new Verifier(new ByteBuffer(verifier_buffer.ToArray(Convert.ToInt32(value2), Convert.ToInt32(value))), options).CheckBufferFromStart("", 0u, verifyAction))
 			{
 				return false;
 			}
@@ -438,7 +460,11 @@ public class Verifier
 
 	public bool VerifyUnionData(uint pos, ulong elementSize, ulong align)
 	{
-		return CheckAlignment(pos, align) && CheckElement(pos, elementSize);
+		if (CheckAlignment(pos, align))
+		{
+			return CheckElement(pos, elementSize);
+		}
+		return false;
 	}
 
 	public bool VerifyUnionString(uint pos)
@@ -457,8 +483,8 @@ public class Verifier
 		{
 			return false;
 		}
-		vOffset = GetVOffset(tablePos, valueVOffset);
 		byte typeId = verifier_buffer.Get(Convert.ToInt32(vOffset));
+		vOffset = GetVOffset(tablePos, valueVOffset);
 		if (vOffset == 0)
 		{
 			return verifyAction(this, typeId, Convert.ToUInt32(verifier_buffer.Length));
@@ -530,8 +556,7 @@ public class Verifier
 			{
 				return false;
 			}
-			uint num2 = ReadUOffsetT(verifier_buffer, (uint)verifier_buffer.Position);
-			if (num2 != (uint)(verifier_buffer.Length - (int)num))
+			if (ReadUOffsetT(verifier_buffer, (uint)verifier_buffer.Position) != (uint)(verifier_buffer.Length - (int)num))
 			{
 				return false;
 			}

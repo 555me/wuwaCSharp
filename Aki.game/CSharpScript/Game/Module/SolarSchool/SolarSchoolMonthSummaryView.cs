@@ -351,7 +351,7 @@ public class SolarSchoolMonthSummaryView(UiViewInfo viewInfo) : SolarSchoolHideH
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		if (!int.TryParse(GetSpanParam(span, "MinValue"), out var result) || !int.TryParse(GetSpanParam(span, "MaxValue"), out var result2))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 月度评语区间缺少 MinValue/MaxValue 参数，检查 SolarSchoolSpan 的 ModifierParams", new ReadOnlySpan<(string, object)>(("spanId", (object)span.Id)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 月度评语区间缺少 MinValue/MaxValue 参数，检查 SolarSchoolSpan 的 ModifierParams", new ReadOnlySpan<(string, object)>(("spanId", (object)span.Id)));
 			return false;
 		}
 		if (value >= result)

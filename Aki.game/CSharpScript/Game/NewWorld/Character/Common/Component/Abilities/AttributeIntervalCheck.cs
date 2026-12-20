@@ -30,27 +30,30 @@ public class AttributeIntervalCheck
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		ListenAttributeId = listenId;
 		LowerBound = lowerBound;
 		UpperBound = upperBound;
 		IsPerTenThousand = isPerTenThousandth;
-		if (IsPerTenThousand)
+		if (IsPerTenThousand && CharacterAttributeTypes.attributeIdsWithMax.TryGetValue(ListenAttributeId, out var value))
 		{
-			CharacterAttributeTypes.attributeIdsWithMax.TryGetValue(ListenAttributeId, out var value);
 			MaxAttributeId = value;
 		}
 	}
 
 	public bool CheckListenActiveness(float newValue, BaseAttributeComponent listenAttributeComponent)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsPerTenThousand)
 		{
 			if (newValue <= UpperBound)
 			{
 				return newValue > LowerBound;
 			}
+			return false;
+		}
+		if (!MaxAttributeId.HasValue)
+		{
 			return false;
 		}
 		float currentValue = listenAttributeComponent.GetCurrentValue(MaxAttributeId.Value);
@@ -65,7 +68,7 @@ public class AttributeIntervalCheck
 	public bool CheckActiveness(BaseAttributeComponent? targetAttributeComponent)
 	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		if (targetAttributeComponent == null)
 		{
 			return false;
@@ -77,6 +80,10 @@ public class AttributeIntervalCheck
 			{
 				return currentValue > LowerBound;
 			}
+			return false;
+		}
+		if (!MaxAttributeId.HasValue)
+		{
 			return false;
 		}
 		float currentValue2 = targetAttributeComponent.GetCurrentValue(MaxAttributeId.Value);

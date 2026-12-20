@@ -11,11 +11,11 @@ public sealed class LobbyQueryPlayersResponse : IMessage<LobbyQueryPlayersRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemFieldNumber = 14;
+	public const int ItemFieldNumber = 13;
 
 	private PlayerDetails item_;
 
@@ -151,15 +151,15 @@ public sealed class LobbyQueryPlayersResponse : IMessage<LobbyQueryPlayersRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (item_ != null)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)Item);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (item_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)Item);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class LobbyQueryPlayersResponse : IMessage<LobbyQueryPlayersRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 114u:
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
 				if (item_ == null)
 				{
 					Item = new PlayerDetails();
 				}
 				input.ReadMessage((IMessage)(object)Item);
-				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

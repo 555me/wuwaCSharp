@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct ExchangeShared : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? CostCache;
+	private Dictionary<int, int>? CostCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -135,13 +134,7 @@ public struct ExchangeShared : IFlatbufferObject
 	{
 		if (CostCache == null)
 		{
-			CostCache = CostIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CostCache = CostIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetCostFrozenDict()
-	{
-		EnsureCostCacheIfNeeded();
-		return CostCache;
 	}
 }

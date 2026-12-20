@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
-using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 
 namespace CSharpScript.Game.Module.Gamepad;
@@ -14,11 +13,14 @@ public class GamepadLightBarListenTagModule
 
 	private bool isInitListenTags;
 
+	private bool hadPsGamepadConnected;
+
 	public void Init()
 	{
 		AddEvents();
-		if (Info.Instance.IsInGamepad())
+		if (PlatformModel.Instance.HasPsGamepadConnected())
 		{
+			hadPsGamepadConnected = true;
 			InitListenTagSettings();
 			TsBaseCharacter? baseCharacter = Global.BaseCharacter;
 			object entity;
@@ -39,17 +41,18 @@ public class GamepadLightBarListenTagModule
 	{
 		RemoveEvents();
 		ClearListenTagData();
+		hadPsGamepadConnected = false;
 	}
 
 	private void AddEvents()
 	{
-		EventSystem.Instance.Add<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, OnInputControllerChange);
+		EventSystem.Instance.Add<bool, int, int>(EEventName.ControllerConnectChange, OnControllerConnectChange);
 		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
 	}
 
 	private void RemoveEvents()
 	{
-		EventSystem.Instance.Remove<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, OnInputControllerChange);
+		EventSystem.Instance.Remove<bool, int, int>(EEventName.ControllerConnectChange, OnControllerConnectChange);
 		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
 	}
 
@@ -61,13 +64,13 @@ public class GamepadLightBarListenTagModule
 		{
 			return;
 		}
-		isInitListenTags = true;
 		IReadOnlyList<DualSenseLightBar> configList = ConfigDualSenseLightBarAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)283, (ELogAuthor)82, "DualSenseLightBar 全表查询失败, ListenTag 灯带功能不生效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)286, (ELogAuthor)82, "DualSenseLightBar 全表查询失败, ListenTag 灯带功能暂未生效, 将在后续连接状态跳变时重试", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
+		isInitListenTags = true;
 		foreach (DualSenseLightBar item in configList)
 		{
 			DualSenseLightBar current = item;
@@ -85,7 +88,7 @@ public class GamepadLightBarListenTagModule
 					buffer[0] = ("ListenTag", current.ListenTag);
 					buffer[1] = ("Old", value);
 					buffer[2] = ("New", current.Id);
-					instance.Error((ELogModule)283, (ELogAuthor)82, "DualSenseLightBar 多行配了同一 ListenTag, 后行覆盖前行", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)286, (ELogAuthor)82, "DualSenseLightBar 多行配了同一 ListenTag, 后行覆盖前行", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				lightBarListenTagsMap[tagIdByName] = current.Id;
 			}
@@ -132,16 +135,22 @@ public class GamepadLightBarListenTagModule
 		}
 	}
 
+	private void StopListenTasks()
+	{
+		if (listenTasks == null)
+		{
+			return;
+		}
+		foreach (ITagTask listenTask in listenTasks)
+		{
+			listenTask.EndTask();
+		}
+		listenTasks.Clear();
+	}
+
 	private void ClearListenTagData()
 	{
-		if (listenTasks != null)
-		{
-			foreach (ITagTask listenTask in listenTasks)
-			{
-				listenTask.EndTask();
-			}
-			listenTasks.Clear();
-		}
+		StopListenTasks();
 		if (lightBarListenTagsMap == null)
 		{
 			return;
@@ -152,10 +161,16 @@ public class GamepadLightBarListenTagModule
 		}
 	}
 
-	private void OnInputControllerChange(EInputControllerType last, EInputControllerType now)
+	private void OnControllerConnectChange(bool bIsConnected, int platformUserId, int controllerId)
 	{
-		if (Info.Instance.IsInGamepad())
+		if (!PlatformModel.Instance.HasPsGamepadConnected())
 		{
+			hadPsGamepadConnected = false;
+			StopListenTasks();
+		}
+		else if (bIsConnected && !hadPsGamepadConnected)
+		{
+			hadPsGamepadConnected = true;
 			InitListenTagSettings();
 			ClearListenTagData();
 			TsBaseCharacter? baseCharacter = Global.BaseCharacter;
@@ -171,16 +186,12 @@ public class GamepadLightBarListenTagModule
 			}
 			InitEntityListenTags((Entity?)entity);
 		}
-		else
-		{
-			ClearListenTagData();
-		}
 	}
 
 	private void OnChangeRole(EntityHandle newEntity, EntityHandle oldEntity)
 	{
 		ClearListenTagData();
-		if (Info.Instance.IsInGamepad())
+		if (PlatformModel.Instance.HasPsGamepadConnected())
 		{
 			InitEntityListenTags((Entity?)(object)newEntity.Entity);
 		}

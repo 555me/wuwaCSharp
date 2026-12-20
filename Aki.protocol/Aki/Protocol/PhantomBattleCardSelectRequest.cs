@@ -13,9 +13,9 @@ public sealed class PhantomBattleCardSelectRequest : IMessage<PhantomBattleCardS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardUidFieldNumber = 11;
+	public const int CardUidFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_cardUid_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_cardUid_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> cardUid_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleCardSelectRequest : IMessage<PhantomBattleCardS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88 && num != 90)
+			if (num != 40 && num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

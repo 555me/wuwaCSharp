@@ -68,11 +68,11 @@ public class GuessJokerNpcPerformAction : GuessJokerActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("notify state", state);
 			buffer[1] = ("this.State", State);
-			instance.Error((ELogModule)322, (ELogAuthor)79, "OnGuessJokerFinishPokerPerformAction state is not match", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)325, (ELogAuthor)79, "OnGuessJokerFinishPokerPerformAction state is not match", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "OnGuessJokerFinishPokerPerformAction!!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "OnGuessJokerFinishPokerPerformAction!!", default(ReadOnlySpan<(string, object)>));
 			Done = true;
 		}
 	}

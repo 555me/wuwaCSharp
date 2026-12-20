@@ -13,9 +13,9 @@ public sealed class SystemMarkHideInfoNotify : IMessage<SystemMarkHideInfoNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SystemMarkHideInfoFieldNumber = 8;
+	public const int SystemMarkHideInfoFieldNumber = 14;
 
-	private static readonly FieldCodec<SystemMarkHideInfoPb> _repeated_systemMarkHideInfo_codec = FieldCodec.ForMessage<SystemMarkHideInfoPb>(66u, SystemMarkHideInfoPb.Parser);
+	private static readonly FieldCodec<SystemMarkHideInfoPb> _repeated_systemMarkHideInfo_codec = FieldCodec.ForMessage<SystemMarkHideInfoPb>(114u, SystemMarkHideInfoPb.Parser);
 
 	private readonly RepeatedField<SystemMarkHideInfoPb> systemMarkHideInfo_ = new RepeatedField<SystemMarkHideInfoPb>();
 
@@ -160,7 +160,7 @@ public sealed class SystemMarkHideInfoNotify : IMessage<SystemMarkHideInfoNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

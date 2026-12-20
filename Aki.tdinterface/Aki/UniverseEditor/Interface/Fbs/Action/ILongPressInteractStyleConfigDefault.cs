@@ -21,11 +21,6 @@ public struct ILongPressInteractStyleConfigDefault : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILongPressInteractStyleConfigDefault GetRootAsILongPressInteractStyleConfigDefault(ByteBuffer _bb)
 	{
 		return GetRootAsILongPressInteractStyleConfigDefault(_bb, default);
@@ -47,53 +42,5 @@ public struct ILongPressInteractStyleConfigDefault : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILongPressInteractStyleConfigDefault> CreateILongPressInteractStyleConfigDefault(FlatBufferBuilder builder, ELongPressInteractStyle Type = ELongPressInteractStyle.Default)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndILongPressInteractStyleConfigDefault(builder);
-	}
-
-	public static void StartILongPressInteractStyleConfigDefault(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELongPressInteractStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILongPressInteractStyleConfigDefault> EndILongPressInteractStyleConfigDefault(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILongPressInteractStyleConfigDefault>(builder.EndTable());
-	}
-
-	public ILongPressInteractStyleConfigDefaultT UnPack()
-	{
-		ILongPressInteractStyleConfigDefaultT longPressInteractStyleConfigDefaultT = new ILongPressInteractStyleConfigDefaultT();
-		UnPackTo(longPressInteractStyleConfigDefaultT);
-		return longPressInteractStyleConfigDefaultT;
-	}
-
-	public void UnPackTo(ILongPressInteractStyleConfigDefaultT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ILongPressInteractStyleConfigDefault> Pack(FlatBufferBuilder builder, ILongPressInteractStyleConfigDefaultT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILongPressInteractStyleConfigDefault(builder, _o.Type);
 	}
 }

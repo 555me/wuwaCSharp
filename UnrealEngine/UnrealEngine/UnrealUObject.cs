@@ -1,16 +1,42 @@
-#define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
 using UnrealEngine.Interface;
+using UnrealEngine.Service;
 using UnrealEngine.Utils;
 
 namespace UnrealEngine;
 
+[ConsoleVariableBool("cs.IsValidFast", true, "Enable Fast IsValid", EConsoleVariableFlags.ECVF_Default)]
 public abstract class UnrealUObject : UnrealObject
 {
-	public int ObjectIndex => Internal_ObjectIndex(_NativePtr);
+	private static readonly bool bEnableIsValidFast = Get_cs_IsValidFast();
 
-	public int ObjectSerialNumber => Internal_ObjectSerialNumber(_NativePtr);
+	public int ObjectIndex
+	{
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		get
+		{
+			return UObjectGlobals.Internal_ObjectIndex(NativePtr);
+		}
+	}
+
+	public int ObjectSerialNumber
+	{
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		get
+		{
+			return UObjectGlobals.Internal_ObjectSerialNumber(NativePtr);
+		}
+	}
+
+	public EObjectFlags ObjectFlags
+	{
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		get
+		{
+			return UObjectGlobals.GetObjectFlags(NativePtr);
+		}
+	}
 
 	protected UnrealUObject()
 	{
@@ -31,48 +57,79 @@ public abstract class UnrealUObject : UnrealObject
 		}
 	}
 
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public override bool IsValid()
 	{
 		if (_NativePtr != IntPtr.Zero)
 		{
-			return UObjectGlobals.IsValid(_NativePtr);
+			if (!bEnableIsValidFast)
+			{
+				return UObjectGlobals.Internal_IsValid(_NativePtr);
+			}
+			return UObjectGlobals.Internal_IsValidFast(_NativePtr);
 		}
 		return false;
 	}
 
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public bool IsValidFast()
+	{
+		if (_NativePtr != IntPtr.Zero)
+		{
+			return UObjectGlobals.Internal_IsValidFast(_NativePtr);
+		}
+		return false;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public bool IsValidNative()
+	{
+		if (_NativePtr != IntPtr.Zero)
+		{
+			return UObjectGlobals.Internal_IsValid(_NativePtr);
+		}
+		return false;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public UClassStackOnlyPtr GetClass()
 	{
-		FastCheckIsValid();
-		return Internal_GetClass(_NativePtr);
+		return UObjectGlobals.Internal_GetClass(NativePtr);
 	}
 
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public string GetName()
 	{
-		FastCheckIsValid();
-		return Internal_GetName(_NativePtr);
+		return UObjectGlobals.GetName(NativePtr);
 	}
 
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public FName GetFName()
 	{
-		FastCheckIsValid();
-		return Internal_GetFName(_NativePtr);
+		return UObjectGlobals.GetFName(NativePtr);
 	}
 
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public string GetPathName()
 	{
-		FastCheckIsValid();
-		return Internal_GetPathName(_NativePtr);
+		return UObjectGlobals.Internal_GetPathName(NativePtr);
 	}
 
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool IsA(UClassStackOnlyPtr ClassPtr)
 	{
-		FastCheckIsValid();
-		return Internal_IsA(_NativePtr, ClassPtr);
+		return UObjectGlobals.Internal_IsA(NativePtr, ClassPtr);
 	}
 
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public bool IsA<T>() where T : UnrealUObject, IUnrealUObject
 	{
 		return IsA(T.StaticClass());
+	}
+
+	public UnrealUObject? GetDefaultObject(bool bCreateIfNeeded = true)
+	{
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer(UnrealReflectionUtils.GetDefaultObject(GetClass(), bCreateIfNeeded));
 	}
 
 	public sealed override string ToString()
@@ -84,24 +141,13 @@ public abstract class UnrealUObject : UnrealObject
 		return GetName();
 	}
 
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	internal static extern int Internal_ObjectIndex(nint ObjectPtr);
+	public static bool Get_cs_IsValidFast()
+	{
+		return IConsoleManager.GetConsoleBoolVariable("cs.IsValidFast");
+	}
 
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	internal static extern int Internal_ObjectSerialNumber(nint ObjectPtr);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	internal static extern UClassStackOnlyPtr Internal_GetClass(nint ObjectPtr);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	internal static extern string Internal_GetName(nint ObjectPtr);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	internal static extern FName Internal_GetFName(nint ObjectPtr);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	internal static extern string Internal_GetPathName(nint ObjectPtr);
-
-	[MethodImpl(MethodImplOptions.InternalCall)]
-	internal static extern bool Internal_IsA(nint ObjectPtr, UClassStackOnlyPtr ClassPtr);
+	public static bool Set_cs_IsValidFast(bool Value, EConsoleVariableFlags Flags = EConsoleVariableFlags.ECVF_SetByCode)
+	{
+		return IConsoleManager.SetConsoleVariable("cs.IsValidFast", Value, Flags);
+	}
 }

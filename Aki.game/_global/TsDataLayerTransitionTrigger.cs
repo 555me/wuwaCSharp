@@ -777,7 +777,7 @@ public class TsDataLayerTransitionTrigger : AActor, IUnrealUObject, IUnrealObjec
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Volume", UKismetSystemLibrary.GetPathName((UObject)(object)Volume));
 			buffer[1] = ("TriggerState", TriggerState);
-			instance.Error((ELogModule)99, (ELogAuthor)40, "[TsDataLayerTransitionTrigger] 暂时不支持同时控制DataLayer显示的过渡和DataLayer隐藏的过渡, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)101, (ELogAuthor)40, "[TsDataLayerTransitionTrigger] 暂时不支持同时控制DataLayer显示的过渡和DataLayer隐藏的过渡, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (((hashSet.Count > 0 && WasMatForActivatingDataLayersSet()) || (hashSet2.Count > 0 && WasMatForDeactivatingDataLayersSet())) && !(TriggerState ? WasSeqForSourceInSet() : WasSeqForSourceOutSet()))
 		{
@@ -785,7 +785,7 @@ public class TsDataLayerTransitionTrigger : AActor, IUnrealUObject, IUnrealObjec
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Volume", UKismetSystemLibrary.GetPathName((UObject)(object)Volume));
 			buffer2[1] = ("TriggerState", TriggerState);
-			instance2.Warn((ELogModule)99, (ELogAuthor)40, "[TsDataLayerTransitionTrigger] 设置了过渡DA和DataLayer, 但是没有设置过渡Seq, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)101, (ELogAuthor)40, "[TsDataLayerTransitionTrigger] 设置了过渡DA和DataLayer, 但是没有设置过渡Seq, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		DataLayersTransitionTask dataLayersTransitionTask = new DataLayersTransitionTask();
 		dataLayersTransitionTask.ToActivateDataLayerNames = hashSet;
@@ -821,7 +821,7 @@ public class TsDataLayerTransitionTrigger : AActor, IUnrealUObject, IUnrealObjec
 		buffer3[1] = ("TriggerState", TriggerState);
 		buffer3[2] = ("DataLayersToActivate", dataLayersTransitionTask.ToActivateDataLayerNames);
 		buffer3[3] = ("DataLayersToDeactivate", dataLayersTransitionTask.ToDeactivateDataLayerNames);
-		instance3.Info((ELogModule)99, (ELogAuthor)40, "[TsDataLayerTransitionTrigger] 添加DataLayer过渡切换Task", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)101, (ELogAuthor)40, "[TsDataLayerTransitionTrigger] 添加DataLayer过渡切换Task", (ReadOnlySpan<(string, object)>)buffer3);
 		TransitionTaskQueue.Push(dataLayersTransitionTask);
 		TryStartNextTask();
 	}

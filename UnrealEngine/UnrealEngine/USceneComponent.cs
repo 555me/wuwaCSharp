@@ -41,6 +41,8 @@ public class USceneComponent : UActorComponent, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_bKuroMoveDebugLog;
 
+	internal static int __PropertyOffset_bKuroDeferMovementChildTransforms;
+
 	internal static int __PropertyOffset_bComponentToWorldUpdated;
 
 	internal static byte __PropertyMask_bComponentToWorldUpdated;
@@ -214,6 +216,18 @@ public class USceneComponent : UActorComponent, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(bool*)(NativePtr + __PropertyOffset_bKuroMoveDebugLog) = value;
+		}
+	}
+
+	public unsafe bool bKuroDeferMovementChildTransforms
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bKuroDeferMovementChildTransforms);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bKuroDeferMovementChildTransforms) = value;
 		}
 	}
 

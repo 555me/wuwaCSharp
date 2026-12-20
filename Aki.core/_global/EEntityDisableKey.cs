@@ -10,5 +10,7 @@ public enum EEntityDisableKey
 	PlotSequence,
 	ResetPlayer,
 	QuickHack,
-	RoverlikeDeath
+	RoverlikeDeath,
+	PlotHideAiRole,
+	AiRoleOutOfRange
 }

@@ -48,11 +48,6 @@ public struct IEntityPos2 : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityPos2 GetRootAsIEntityPos2(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityPos2(_bb, default);
@@ -74,75 +69,5 @@ public struct IEntityPos2 : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEntityPos2> CreateIEntityPos2(FlatBufferBuilder builder, EPos2 Type = EPos2.Player, int EntityId = 0, Offset<IVectorInfo> OffsetOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddOffset(builder, OffsetOffset);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIEntityPos2(builder);
-	}
-
-	public static void StartIEntityPos2(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPos2 type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddOffset(FlatBufferBuilder builder, Offset<IVectorInfo> offsetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, offsetOffset.Value, 0);
-	}
-
-	public static Offset<IEntityPos2> EndIEntityPos2(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityPos2>(builder.EndTable());
-	}
-
-	public IEntityPos2T UnPack()
-	{
-		IEntityPos2T entityPos2T = new IEntityPos2T();
-		UnPackTo(entityPos2T);
-		return entityPos2T;
-	}
-
-	public void UnPackTo(IEntityPos2T _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.Offset = (Offset.HasValue ? Offset.Value.UnPack() : null);
-	}
-
-	public static Offset<IEntityPos2> Pack(FlatBufferBuilder builder, IEntityPos2T _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> offsetOffset = ((_o.Offset == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Offset));
-		return CreateIEntityPos2(builder, _o.Type, _o.EntityId, offsetOffset);
 	}
 }

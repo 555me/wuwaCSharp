@@ -183,7 +183,7 @@ public abstract class KeyBaseComponent : UiPanelBase
 							keyBaseComponent.KeyIconPath = keyIconPath;
 							if (keyIconPath == "0")
 							{
-								Log.Instance.Error((ELogModule)150, (ELogAuthor)10, "读取到图片路径为0的情况", new ReadOnlySpan<(string, object)>(("keyName", (object)keyName)));
+								Log.Instance.Error((ELogModule)153, (ELogAuthor)10, "读取到图片路径为0的情况", new ReadOnlySpan<(string, object)>(("keyName", (object)keyName)));
 							}
 							UniTaskCompletionSource promise = new UniTaskCompletionSource();
 							keyBaseComponent.SetKeyIconVisible(bVisible: false);

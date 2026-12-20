@@ -11,15 +11,15 @@ public sealed class ResonantChainUnlockResponse : IMessage<ResonantChainUnlockRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 7;
+	public const int ErrCodeFieldNumber = 9;
 
 	private ErrorCode errCode_;
 
-	public const int RoleIdFieldNumber = 10;
+	public const int RoleIdFieldNumber = 1;
 
 	private int roleId_;
 
-	public const int ResonantChainGroupIndexFieldNumber = 11;
+	public const int ResonantChainGroupIndexFieldNumber = 4;
 
 	private int resonantChainGroupIndex_;
 
@@ -178,20 +178,20 @@ public sealed class ResonantChainUnlockResponse : IMessage<ResonantChainUnlockRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)ErrCode);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(RoleId);
 		}
 		if (ResonantChainGroupIndex != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ResonantChainGroupIndex);
+		}
+		if (ErrCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ResonantChainUnlockResponse : IMessage<ResonantChainUnlockRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				ErrCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 80u:
+			case 8u:
 				RoleId = input.ReadInt32();
 				break;
-			case 88u:
+			case 32u:
 				ResonantChainGroupIndex = input.ReadInt32();
+				break;
+			case 72u:
+				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

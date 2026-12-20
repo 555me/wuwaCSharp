@@ -289,7 +289,7 @@ public class LevelSequencePlayer : IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("停止节点", UiItem.GetDisplayName());
 				buffer[1] = ("关卡序列", CurrentSequenceName);
-				instance.Info((ELogModule)88, (ELogAuthor)10, "异步加载暂停关卡序列", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)90, (ELogAuthor)10, "异步加载暂停关卡序列", (ReadOnlySpan<(string, object)>)buffer);
 				value.TryStop();
 			}
 		}
@@ -310,7 +310,7 @@ public class LevelSequencePlayer : IStaticVariableResetter
 			UUIItem? uiItem = UiItem;
 			reference = ("停止节点", (uiItem != null) ? uiItem.GetDisplayName() : null);
 			buffer[1] = ("关卡序列", CurrentSequenceName);
-			instance.Info((ELogModule)88, (ELogAuthor)10, "恢复关卡序列动画", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)90, (ELogAuthor)10, "恢复关卡序列动画", (ReadOnlySpan<(string, object)>)buffer);
 			ULevelSequencePlayer sequencePlayer = levelSequenceActor.SequencePlayer;
 			if (sequencePlayer != null)
 			{
@@ -325,7 +325,7 @@ public class LevelSequencePlayer : IStaticVariableResetter
 			UUIItem? uiItem2 = UiItem;
 			reference2 = ("停止节点", (uiItem2 != null) ? uiItem2.GetDisplayName() : null);
 			buffer2[1] = ("关卡序列", CurrentSequenceName);
-			instance2.Info((ELogModule)88, (ELogAuthor)10, "异步恢复关卡序列动画", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)90, (ELogAuthor)10, "异步恢复关卡序列动画", (ReadOnlySpan<(string, object)>)buffer2);
 			if (PlayContextMap.TryGetValue(CurrentSequenceName, out USequencePlayContext value))
 			{
 				value.ExecutePlay();
@@ -628,7 +628,7 @@ public class LevelSequencePlayer : IStaticVariableResetter
 
 	public static void SetBanned(bool value)
 	{
-		Log.Instance.Info((ELogModule)88, (ELogAuthor)16, "[LevelSequencePlayer.SetBanned] 设置禁用动画", new ReadOnlySpan<(string, object)>(("value", (object)value.ToString())));
+		Log.Instance.Info((ELogModule)90, (ELogAuthor)16, "[LevelSequencePlayer.SetBanned] 设置禁用动画", new ReadOnlySpan<(string, object)>(("value", (object)value.ToString())));
 		if (value)
 		{
 			Banned = true;

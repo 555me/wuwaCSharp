@@ -252,7 +252,7 @@ public class Mino : IStaticVariableResetter
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("coordinate", $"{Coord.X},{Coord.Y}");
-			instance.Error((ELogModule)326, (ELogAuthor)19, "更新Cube坐标失败：CubeActor不存在", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)329, (ELogAuthor)19, "更新Cube坐标失败：CubeActor不存在", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else
 		{

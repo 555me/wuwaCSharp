@@ -11,7 +11,7 @@ public sealed class ReadCardRequest : IMessage<ReadCardRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardIdFieldNumber = 10;
+	public const int CardIdFieldNumber = 8;
 
 	private int cardId_;
 
@@ -126,7 +126,7 @@ public sealed class ReadCardRequest : IMessage<ReadCardRequest>, IMessage, IEqua
 	{
 		if (CardId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(CardId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ReadCardRequest : IMessage<ReadCardRequest>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

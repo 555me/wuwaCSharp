@@ -153,7 +153,7 @@ public class AvignonStageInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("StageId", StageId);
 			buffer[1] = ("TaskId", taskInfo.Id);
-			instance.Warn((ELogModule)199, (ELogAuthor)72, "[AvignonActivity] 活动Task不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)202, (ELogAuthor)72, "[AvignonActivity] 活动Task不存在", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

@@ -19,8 +19,8 @@
     <Reference Include="Aki.Generated" />
     <Reference Include="Aki.Launcher" />
     <Reference Include="Google.FlatBuffers" />
-    <Reference Include="Aki.Protocol" />
     <Reference Include="Google.Protobuf" />
+    <Reference Include="Aki.Protocol" />
     <Reference Include="Aki.TdInterface" />
   </ItemGroup>
 </Project>

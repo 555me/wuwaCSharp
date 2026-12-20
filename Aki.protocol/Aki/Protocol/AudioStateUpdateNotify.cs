@@ -13,9 +13,9 @@ public sealed class AudioStateUpdateNotify : IMessage<AudioStateUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AudioStatesFieldNumber = 12;
+	public const int AudioStatesFieldNumber = 13;
 
-	private static readonly FieldCodec<AudioStatePb> _repeated_audioStates_codec = FieldCodec.ForMessage<AudioStatePb>(98u, AudioStatePb.Parser);
+	private static readonly FieldCodec<AudioStatePb> _repeated_audioStates_codec = FieldCodec.ForMessage<AudioStatePb>(106u, AudioStatePb.Parser);
 
 	private readonly RepeatedField<AudioStatePb> audioStates_ = new RepeatedField<AudioStatePb>();
 
@@ -160,7 +160,7 @@ public sealed class AudioStateUpdateNotify : IMessage<AudioStateUpdateNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

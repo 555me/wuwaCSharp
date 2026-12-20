@@ -20,7 +20,7 @@ public class ResetPlayerController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)27087, (Action<IMessage, CallbackStatus>)ActionResetPosPrePerformanceNotify);
+		Net.Instance.Register((ENotifyMessageId)18972, (Action<IMessage, CallbackStatus>)ActionResetPosPrePerformanceNotify);
 		return true;
 	}
 
@@ -38,7 +38,7 @@ public class ResetPlayerController : ControllerBase
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27087);
+		Net.Instance.UnRegister((ENotifyMessageId)18972);
 		return true;
 	}
 
@@ -68,29 +68,29 @@ public class ResetPlayerController : ControllerBase
 			obj = ((entity != null) ? ((Entity)entity).GetComponent<BaseTagComponent>() : null);
 		}
 		BaseTagComponent baseTagComponent = (BaseTagComponent)obj;
-		if (SceneTeamModel.Instance.IsAllDid() || (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.溺水"])))
+		if (SceneTeamModel.Instance.IsAllNormalRoleDid() || (baseTagComponent != null && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.溺水"])))
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "玩家重置时正在溺水或已死亡，不执行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "玩家重置时正在溺水或已死亡，不执行", default(ReadOnlySpan<(string, object)>));
 			InterruptExecuteRequest(replyData);
 			return;
 		}
 		ResetPlayerModel instance = ResetPlayerModel.Instance;
 		if (instance.IsReseting)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "玩家重置中，不可重复执行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "玩家重置中，不可重复执行", default(ReadOnlySpan<(string, object)>));
 			InterruptExecuteRequest(replyData);
 			return;
 		}
 		if (GetPlayerCueComp() == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "执行重置时，玩家实体不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "执行重置时，玩家实体不存在", default(ReadOnlySpan<(string, object)>));
 			InterruptExecuteRequest(replyData);
 			return;
 		}
 		ResetPlayerPosWithPresentation val2 = Json.Parse<ResetPlayerPosWithPresentation>(val.Params, (JsonSerializerOptions)null);
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "执行重置时，参数错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "执行重置时，参数错误", default(ReadOnlySpan<(string, object)>));
 			InterruptExecuteRequest(replyData);
 			return;
 		}
@@ -148,7 +148,7 @@ public class ResetPlayerController : ControllerBase
 		val.PlayerId = data.PlayerId;
 		val.IncId = data.IncId;
 		val.Index = data.Index;
-		Net.Instance.Call((ERequestMessageId)19745, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)26847, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private void ContinueExecuteRequest(IActionResetReplyData data)
@@ -160,7 +160,7 @@ public class ResetPlayerController : ControllerBase
 		val.PlayerId = data.PlayerId;
 		val.IncId = data.IncId;
 		val.Index = data.Index;
-		Net.Instance.Call((ERequestMessageId)19745, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26847, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -168,7 +168,7 @@ public class ResetPlayerController : ControllerBase
 			ActionResetPosPrePerformanceEndResponse val2 = (ActionResetPosPrePerformanceEndResponse)msg;
 			if (val2 == null || (int)val2.Code != 0)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "玩家重置请求传送失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "玩家重置请求传送失败", default(ReadOnlySpan<(string, object)>));
 				StopReset();
 			}
 			else if (!TeleportModel.Instance.IsTeleport)

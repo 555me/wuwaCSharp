@@ -27,17 +27,17 @@ public class RouletteGridEquipItem : RouletteGridBase
 			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
 			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0205: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
 			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
@@ -63,7 +63,7 @@ public class RouletteGridEquipItem : RouletteGridBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0214;
+					goto IL_0215;
 				}
 				Nullable itemConfig;
 				UniTask val3;
@@ -77,7 +77,7 @@ public class RouletteGridEquipItem : RouletteGridBase
 						Nullable config = SpecialItemConfig.Instance.GetConfig(id);
 						if (!itemConfig.HasValue)
 						{
-							Log.Instance.Error((ELogModule)59, (ELogAuthor)38, "[FuncMenuWheel]轮盘道具格子对应ItemId不存在", new ReadOnlySpan<(string, object)>(("ItemId", (object)id)));
+							Log.Instance.Error((ELogModule)61, (ELogAuthor)38, "[FuncMenuWheel]轮盘道具格子对应ItemId不存在", new ReadOnlySpan<(string, object)>(("ItemId", (object)id)));
 						}
 						Nullable val2 = config;
 						if (val2.HasValue)
@@ -95,7 +95,7 @@ public class RouletteGridEquipItem : RouletteGridBase
 					}
 					if (rouletteGridEquipItem.Data.State == EGridBehavior.Normal)
 					{
-						rouletteGridEquipItem.Data.Name = "ExploreTools_10001_Name";
+						rouletteGridEquipItem.Data.Name = rouletteGridEquipItem.GetItemEmptyNameTextIdByRouletteType();
 						rouletteGridEquipItem.IsIconTexture = false;
 						string stringConfig = ConfigCommonParamById.GetStringConfig("Roulette_EmptyItem_Sprite");
 						if (stringConfig != "")
@@ -109,7 +109,7 @@ public class RouletteGridEquipItem : RouletteGridBase
 								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__0>(ref val, ref this);
 								return;
 							}
-							goto IL_0214;
+							goto IL_0215;
 						}
 					}
 				}
@@ -135,7 +135,7 @@ public class RouletteGridEquipItem : RouletteGridBase
 					return;
 				}
 				goto IL_016c;
-				IL_0214:
+				IL_0215:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -207,5 +207,15 @@ public class RouletteGridEquipItem : RouletteGridBase
 				}
 			});
 		}
+	}
+
+	private string GetItemEmptyNameTextIdByRouletteType()
+	{
+		return RouletteModel.Instance.GetCurrentExploreRouletteListData().RouletteType switch
+		{
+			ERouletteType.Explore => "ExploreTools_10001_Name", 
+			ERouletteType.Mecha => "ExploreTools_10002_Name", 
+			_ => "ExploreTools_10001_Name", 
+		};
 	}
 }

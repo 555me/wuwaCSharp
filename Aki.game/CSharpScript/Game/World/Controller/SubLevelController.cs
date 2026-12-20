@@ -128,7 +128,7 @@ public class SubLevelController : ControllerWithAssistantBase
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("unloads", unloads);
 								buffer[1] = ("newLoads", newLoads);
-								instance.Error((ELogModule)103, (ELogAuthor)3, "SubLevelController.加载或者卸载子关卡失败", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)105, (ELogAuthor)3, "SubLevelController.加载或者卸载子关卡失败", (ReadOnlySpan<(string, object)>)buffer);
 							}
 							ReleaseHandle();
 							promise.SetResult(flag);
@@ -237,9 +237,11 @@ public class SubLevelController : ControllerWithAssistantBase
 
 		public Action beforeWaitTeam;
 
-		private SubLevelLoadingModel _003CsubLevelLoadingModel_003E5__2;
+		private GameModeModel _003CgameModeModel_003E5__2;
 
-		private bool _003CsetToLodeMode_003E5__3;
+		private SubLevelLoadingModel _003CsubLevelLoadingModel_003E5__3;
+
+		private bool _003CsetToLodeMode_003E5__4;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -247,70 +249,70 @@ public class SubLevelController : ControllerWithAssistantBase
 
 		private void MoveNext()
 		{
-			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0384: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0389: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0391: Unknown result type (might be due to invalid IL or missing references)
-			//IL_048a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_048f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0497: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0554: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0559: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0561: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05fa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0602: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0346: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0354: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0369: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0677: Unknown result type (might be due to invalid IL or missing references)
-			//IL_067c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0680: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0685: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0516: Unknown result type (might be due to invalid IL or missing references)
-			//IL_051b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_051f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0524: Unknown result type (might be due to invalid IL or missing references)
-			//IL_069a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_069c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0539: Unknown result type (might be due to invalid IL or missing references)
-			//IL_053b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_041b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_044c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0451: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0455: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_046f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0471: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0331: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0339: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0599: Unknown result type (might be due to invalid IL or missing references)
+			//IL_059e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_063a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_063f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0647: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0707: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0390: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0394: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0399: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0601: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0605: Unknown result type (might be due to invalid IL or missing references)
+			//IL_060a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+			//IL_061f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0621: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_055b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0560: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0564: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0569: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_057e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0580: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0460: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0491: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0496: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0311: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0313: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			SubLevelController subLevelController = _003C_003E4__this;
 			bool result;
@@ -319,28 +321,29 @@ public class SubLevelController : ControllerWithAssistantBase
 				UniTask val3;
 				Awaiter val;
 				Awaiter<bool> val2;
-				IList<string> list;
 				Dictionary<string, bool> dictionary;
+				IList<string> list;
+				bool flag;
+				Dictionary<string, bool>.KeyCollection.Enumerator enumerator2;
 				switch (num)
 				{
 				default:
-				{
-					GameModeModel instance = GameModeModel.Instance;
-					_003CsubLevelLoadingModel_003E5__2 = SubLevelLoadingModel.Instance;
-					if (instance.WorldDone)
+					_003CgameModeModel_003E5__2 = GameModeModel.Instance;
+					_003CsubLevelLoadingModel_003E5__3 = SubLevelLoadingModel.Instance;
+					if (_003CgameModeModel_003E5__2.WorldDone)
 					{
-						Log instance2 = Log.Instance;
+						Log instance = Log.Instance;
 						_003C_003Ey__InlineArray4<(string, object)> buffer = default;
 						buffer[0] = ("卸载的子关卡", unloadLevels);
 						buffer[1] = ("加载的子关卡", levels);
 						buffer[2] = ("位置", location);
 						buffer[3] = ("旋转", rotator);
-						instance2.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:(开始)", (ReadOnlySpan<(string, object)>)buffer);
-						_003CsubLevelLoadingModel_003E5__2.LoadSubLevelPromise = new GameModePromise();
+						instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:(开始)", (ReadOnlySpan<(string, object)>)buffer);
+						_003CsubLevelLoadingModel_003E5__3.LoadSubLevelPromise = new GameModePromise();
 						SubLevelLoadingModel.Instance.ScreenEffect = screenEffect;
 						if (screenEffect != EScreenEffectType.ScreenEffectNone)
 						{
-							Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:打开黑幕Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:打开黑幕Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 							val3 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.SubLevelLoading, ELoadingPerform.CameraFade, "SubLevelController_ChangeSubLevel");
 							val = val3.GetAwaiter();
 							if (!val.IsCompleted)
@@ -350,52 +353,67 @@ public class SubLevelController : ControllerWithAssistantBase
 								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeSubLevelInternal_003Ed__12>(ref val, ref this);
 								return;
 							}
-							goto IL_01b3;
+							goto IL_01bf;
 						}
-						goto IL_01d6;
+						goto IL_01e2;
 					}
-					Log.Instance.Error((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:WorldDone为false,切换子关卡失败。", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:WorldDone为false,切换子关卡失败。", default(ReadOnlySpan<(string, object)>));
 					result = false;
 					goto end_IL_000e;
-				}
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01b3;
+					goto IL_01bf;
 				case 1:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0303;
+					goto IL_0348;
 				case 2:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03a0;
+					goto IL_03e5;
 				case 3:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_04a6;
+					goto IL_04eb;
 				case 4:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0570;
+					goto IL_05b5;
 				case 5:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0611;
+					goto IL_0656;
 				case 6:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_06d1;
+						goto IL_0716;
 					}
-					IL_05a4:
+					IL_051e:
+					dictionary = levels;
+					if (dictionary != null && dictionary.Count > 0)
+					{
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:加载子关卡列表(开始)", default(ReadOnlySpan<(string, object)>));
+						val2 = subLevelController.LoadSubLevels(levels).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 4);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeSubLevelInternal_003Ed__12>(ref val2, ref this);
+							return;
+						}
+						goto IL_05b5;
+					}
+					goto IL_05e9;
+					IL_05e9:
 					val3 = subLevelController.SetLocationAndRotatorInChangeSubLevel(location, rotator, beforeWaitTeam);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -405,18 +423,18 @@ public class SubLevelController : ControllerWithAssistantBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeSubLevelInternal_003Ed__12>(ref val, ref this);
 						return;
 					}
-					goto IL_0611;
-					IL_06d1:
+					goto IL_0656;
+					IL_0716:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
 					break;
-					IL_03a0:
+					IL_03e5:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(结束)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(结束)", default(ReadOnlySpan<(string, object)>));
 					list = unloadLevels;
 					if (list != null && list.Count > 0)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:卸载子关卡列表(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:卸载子关卡列表(开始)", default(ReadOnlySpan<(string, object)>));
 						IEnumerator<string> enumerator = unloadLevels.GetEnumerator();
 						try
 						{
@@ -442,91 +460,45 @@ public class SubLevelController : ControllerWithAssistantBase
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeSubLevelInternal_003Ed__12>(ref val2, ref this);
 							return;
 						}
-						goto IL_04a6;
+						goto IL_04eb;
 					}
-					goto IL_04d9;
-					IL_0570:
-					val2.GetResult();
-					EventSystem.Instance.Emit(EEventName.OnSubLevelAdded);
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:加载子关卡列表(完成)", default(ReadOnlySpan<(string, object)>));
-					goto IL_05a4;
-					IL_01b3:
+					goto IL_051e;
+					IL_01bf:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:打开黑幕Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
-					goto IL_01d6;
-					IL_01d6:
-					if (location == null || !TeleportMisc.BackToGameIfTargetPositionInvalid(location, "SubLevelController.ChangeSubLevelInternal"))
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:打开黑幕Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+					goto IL_01e2;
+					IL_01e2:
+					if (location == null)
 					{
-						bool flag = false;
-						Dictionary<string, bool>.KeyCollection.Enumerator enumerator2 = levels.Keys.GetEnumerator();
-						try
-						{
-							while (enumerator2.MoveNext())
-							{
-								string current2 = enumerator2.Current;
-								SubLevel preloadOrLoadedSubLevel = SubLevelModel.Instance.GetPreloadOrLoadedSubLevel(current2);
-								if (preloadOrLoadedSubLevel == null || preloadOrLoadedSubLevel.LoadState == ELoadLevelType.Loading)
-								{
-									flag = true;
-									break;
-								}
-							}
-						}
-						finally
-						{
-							if (num < 0)
-							{
-								((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
-							}
-						}
-						_003CsetToLodeMode_003E5__3 = false;
-						if (flag && !LevelLoadingModel.Instance.CheckLoadingPerformsEmpty())
-						{
-							LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)3, (ELoadModeReason)11);
-							_003CsetToLodeMode_003E5__3 = true;
-						}
-						if (location != null)
-						{
-							CharacterTeleportLockHelper.Lock(ECharacterTeleportLockReason.ChangeSubLevel);
-						}
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(开始)", default(ReadOnlySpan<(string, object)>));
-						val2 = subLevelController.WaitSubLevelsUnLoad().GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeSubLevelInternal_003Ed__12>(ref val2, ref this);
-							return;
-						}
-						goto IL_0303;
+						goto IL_023c;
+					}
+					if (_003CgameModeModel_003E5__2.UseWorldPartition)
+					{
+						Log.Instance.Error((ELogModule)84, (ELogAuthor)40, "SubLevelController.切换子关卡:WP地图不支持通过切子关卡直接设置玩家位置，可能导致不等流送穿地，请改走TeleportController", new ReadOnlySpan<(string, object)>(("Location", (object)location)));
+					}
+					if (!TeleportMisc.BackToGameIfTargetPositionInvalid(location, "SubLevelController.ChangeSubLevelInternal"))
+					{
+						goto IL_023c;
 					}
 					result = false;
 					goto end_IL_000e;
-					IL_04a6:
+					IL_05b5:
+					val2.GetResult();
+					EventSystem.Instance.Emit(EEventName.OnSubLevelAdded);
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:加载子关卡列表(完成)", default(ReadOnlySpan<(string, object)>));
+					goto IL_05e9;
+					IL_04eb:
 					val2.GetResult();
 					UiTimeDilation.Instance.DeleteWaitSetTimeDilationTag("SubLevelController.ChangeSubLevelInternal.WaitSubLevelsUnLoad");
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:卸载子关卡列表(完成)", default(ReadOnlySpan<(string, object)>));
-					goto IL_04d9;
-					IL_0303:
-					val2.GetResult();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(结束)", default(ReadOnlySpan<(string, object)>));
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(开始)", default(ReadOnlySpan<(string, object)>));
-					val2 = subLevelController.WaitSubLevelsLoad().GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 2);
-						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeSubLevelInternal_003Ed__12>(ref val2, ref this);
-						return;
-					}
-					goto IL_03a0;
-					IL_0611:
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:卸载子关卡列表(完成)", default(ReadOnlySpan<(string, object)>));
+					goto IL_051e;
+					IL_0656:
 					val.GetResult();
 					if (location != null)
 					{
 						CharacterTeleportLockHelper.Unlock(ECharacterTeleportLockReason.ChangeSubLevel);
 					}
-					if (_003CsetToLodeMode_003E5__3)
+					if (_003CsetToLodeMode_003E5__4)
 					{
 						LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)11);
 					}
@@ -534,7 +506,7 @@ public class SubLevelController : ControllerWithAssistantBase
 					{
 						break;
 					}
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:关闭黑幕Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 					val3 = LevelLoadingController.Instance.WaitCloseLoading(ELoadingReason.SubLevelLoading, "SubLevelController_ChangeSubLevel", 1f);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -544,39 +516,81 @@ public class SubLevelController : ControllerWithAssistantBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeSubLevelInternal_003Ed__12>(ref val, ref this);
 						return;
 					}
-					goto IL_06d1;
-					IL_04d9:
-					dictionary = levels;
-					if (dictionary != null && dictionary.Count > 0)
+					goto IL_0716;
+					IL_0348:
+					val2.GetResult();
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(结束)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "SubLevelController.切换子关卡:等待之前的子关卡列表加载(开始)", default(ReadOnlySpan<(string, object)>));
+					val2 = subLevelController.WaitSubLevelsLoad().GetAwaiter();
+					if (!val2.IsCompleted)
 					{
-						Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:加载子关卡列表(开始)", default(ReadOnlySpan<(string, object)>));
-						val2 = subLevelController.LoadSubLevels(levels).GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 4);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeSubLevelInternal_003Ed__12>(ref val2, ref this);
-							return;
-						}
-						goto IL_0570;
+						num = (_003C_003E1__state = 2);
+						_003C_003Eu__2 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeSubLevelInternal_003Ed__12>(ref val2, ref this);
+						return;
 					}
-					goto IL_05a4;
+					goto IL_03e5;
+					IL_023c:
+					flag = false;
+					enumerator2 = levels.Keys.GetEnumerator();
+					try
+					{
+						while (enumerator2.MoveNext())
+						{
+							string current2 = enumerator2.Current;
+							SubLevel preloadOrLoadedSubLevel = SubLevelModel.Instance.GetPreloadOrLoadedSubLevel(current2);
+							if (preloadOrLoadedSubLevel == null || preloadOrLoadedSubLevel.LoadState == ELoadLevelType.Loading)
+							{
+								flag = true;
+								break;
+							}
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					_003CsetToLodeMode_003E5__4 = false;
+					if (flag && !LevelLoadingModel.Instance.CheckLoadingPerformsEmpty())
+					{
+						LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)3, (ELoadModeReason)11);
+						_003CsetToLodeMode_003E5__4 = true;
+					}
+					if (location != null)
+					{
+						CharacterTeleportLockHelper.Lock(ECharacterTeleportLockReason.ChangeSubLevel);
+					}
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "SubLevelController.切换子关卡:等待之前的子关卡列表卸载(开始)", default(ReadOnlySpan<(string, object)>));
+					val2 = subLevelController.WaitSubLevelsUnLoad().GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__2 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CChangeSubLevelInternal_003Ed__12>(ref val2, ref this);
+						return;
+					}
+					goto IL_0348;
 				}
-				_003CsubLevelLoadingModel_003E5__2.LoadSubLevelPromise.SetResult(value: true);
-				_003CsubLevelLoadingModel_003E5__2.LoadSubLevelPromise = null;
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:(完成)", default(ReadOnlySpan<(string, object)>));
+				_003CsubLevelLoadingModel_003E5__3.LoadSubLevelPromise.SetResult(value: true);
+				_003CsubLevelLoadingModel_003E5__3.LoadSubLevelPromise = null;
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:(完成)", default(ReadOnlySpan<(string, object)>));
 				result = true;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
-				_003CsubLevelLoadingModel_003E5__2 = null;
+				_003CgameModeModel_003E5__2 = null;
+				_003CsubLevelLoadingModel_003E5__3 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003CsubLevelLoadingModel_003E5__2 = null;
+			_003CgameModeModel_003E5__2 = null;
+			_003CsubLevelLoadingModel_003E5__3 = null;
 			_003C_003Et__builder.SetResult(result);
 		}
 
@@ -977,7 +991,7 @@ public class SubLevelController : ControllerWithAssistantBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("Path", levelPath);
 						buffer[1] = ("LinkId", num2);
-						instance2.Info((ELogModule)81, (ELogAuthor)3, "SubLevelController:加载子关卡", (ReadOnlySpan<(string, object)>)buffer);
+						instance2.Info((ELogModule)83, (ELogAuthor)3, "SubLevelController:加载子关卡", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					UiTimeDilation.Instance.AddWaitSetTimeDilationTag("SubLevelController.LoadSubLevel" + _003CsubLevel_003E5__2.LinkId);
 					val = _003CsubLevel_003E5__2.LoadPromise.Promise.GetAwaiter();
@@ -1252,7 +1266,7 @@ public class SubLevelController : ControllerWithAssistantBase
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("Path", subLevel.Path);
 								buffer[1] = ("LinkId", num2);
-								instance2.Info((ELogModule)81, (ELogAuthor)3, "SubLevelController.切换子关卡:加载子关卡(预加载)", (ReadOnlySpan<(string, object)>)buffer);
+								instance2.Info((ELogModule)83, (ELogAuthor)3, "SubLevelController.切换子关卡:加载子关卡(预加载)", (ReadOnlySpan<(string, object)>)buffer);
 							}
 						}
 					}
@@ -1351,7 +1365,7 @@ public class SubLevelController : ControllerWithAssistantBase
 				SubLevelModel instance = SubLevelModel.Instance;
 				if (GameModeModel.Instance.WorldDone)
 				{
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "SubLevelController.预加载子关卡:(开始)", new ReadOnlySpan<(string, object)>(("加载的子关卡", (object)string.Join(",", levels))));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "SubLevelController.预加载子关卡:(开始)", new ReadOnlySpan<(string, object)>(("加载的子关卡", (object)string.Join(",", levels))));
 					List<string> list = new List<string>();
 					IEnumerator<string> enumerator = levels.GetEnumerator();
 					try
@@ -1386,11 +1400,11 @@ public class SubLevelController : ControllerWithAssistantBase
 					}
 					goto IL_0139;
 				}
-				Log.Instance.Error((ELogModule)82, (ELogAuthor)30, "SubLevelController.预加载子关卡:WorldDone为false,预加载子关卡失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)84, (ELogAuthor)30, "SubLevelController.预加载子关卡:WorldDone为false,预加载子关卡失败", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_0139:
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)30, "SubLevelController.预加载子关卡:(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)30, "SubLevelController.预加载子关卡:(完成)", default(ReadOnlySpan<(string, object)>));
 				result = true;
 				goto end_IL_000e;
 				IL_0131:
@@ -1452,8 +1466,8 @@ public class SubLevelController : ControllerWithAssistantBase
 			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
@@ -1467,7 +1481,7 @@ public class SubLevelController : ControllerWithAssistantBase
 					{
 						goto IL_00d8;
 					}
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController:等待加载编队(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController:等待加载编队(开始)", default(ReadOnlySpan<(string, object)>));
 					if (SceneTeamModel.Instance.LoadTeamPromise == null)
 					{
 						goto IL_00bc;
@@ -1490,25 +1504,26 @@ public class SubLevelController : ControllerWithAssistantBase
 				val.GetResult();
 				goto IL_00bc;
 				IL_00bc:
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController:等待加载编队(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController:等待加载编队(完成)", default(ReadOnlySpan<(string, object)>));
 				goto IL_00d8;
 				IL_00d8:
 				if (location != null)
 				{
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(开始)", new ReadOnlySpan<(string, object)>(("Location", (object)location)));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(开始)", new ReadOnlySpan<(string, object)>(("Location", (object)location)));
 					EventSystem.Instance.Emit(EEventName.TeleportStart, p1: true);
 					EventSystem.Instance.EmitWithTarget(((EntityComponent)Global.BaseCharacter.CharacterActorComponent).Entity, EEventName.TeleportStartEntity, p1: true);
 					GameModeController.Instance.FixBornLocation(location, resetMovementMode: false);
+					EventSystem.Instance.EmitWithTarget(((EntityComponent)Global.BaseCharacter.CharacterActorComponent).Entity, EEventName.TeleportChangeLocation);
 					EventSystem.Instance.Emit<TeleportContext>(EEventName.TeleportComplete, null);
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(结束)", new ReadOnlySpan<(string, object)>(("修正后的Location", (object)Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy)));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:设置玩家位置、地面修正(结束)", new ReadOnlySpan<(string, object)>(("修正后的Location", (object)Global.BaseCharacter.CharacterActorComponent.ActorLocationProxy)));
 				}
 				if (rotator != null)
 				{
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:设置玩家旋转(开始)", new ReadOnlySpan<(string, object)>(("Rotator", (object)rotator)));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:设置玩家旋转(开始)", new ReadOnlySpan<(string, object)>(("Rotator", (object)rotator)));
 					Global.BaseCharacter.CharacterActorComponent.SetInputRotator((IRotator)(object)rotator);
 					Global.BaseCharacter.CharacterActorComponent.SetActorRotation(new FRotator(rotator.Pitch, rotator.Yaw, rotator.Roll), "SubLevelController.切换子关卡:设置玩家旋转", sweep: false);
 					CameraController.Instance.MainModel.FightCamera.LogicComponent.SetRotation(CameraUtility.GetCameraDefaultFocusUeRotator());
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:设置玩家旋转(结束)", new ReadOnlySpan<(string, object)>(("Rotator", (object)Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy)));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:设置玩家旋转(结束)", new ReadOnlySpan<(string, object)>(("Rotator", (object)Global.BaseCharacter.CharacterActorComponent.ActorRotationProxy)));
 				}
 			}
 			catch (Exception exception)
@@ -1589,7 +1604,7 @@ public class SubLevelController : ControllerWithAssistantBase
 							SubLevel current = enumerator.Current;
 							if (current.LoadState == ELoadLevelType.Loading)
 							{
-								Log.Instance.Info((ELogModule)82, (ELogAuthor)19, "SubLevelController.切换子关卡:等待之前的预加载的关卡", new ReadOnlySpan<(string, object)>(("path", (object)current.Path)));
+								Log.Instance.Info((ELogModule)84, (ELogAuthor)19, "SubLevelController.切换子关卡:等待之前的预加载的关卡", new ReadOnlySpan<(string, object)>(("path", (object)current.Path)));
 								list.Add(current.LoadPromise.Promise);
 							}
 						}
@@ -1609,7 +1624,7 @@ public class SubLevelController : ControllerWithAssistantBase
 							SubLevel current2 = enumerator.Current;
 							if (current2.LoadState == ELoadLevelType.Loading)
 							{
-								Log.Instance.Info((ELogModule)82, (ELogAuthor)19, "SubLevelController.切换子关卡:等待之前的加载的关卡", new ReadOnlySpan<(string, object)>(("path", (object)current2.Path)));
+								Log.Instance.Info((ELogModule)84, (ELogAuthor)19, "SubLevelController.切换子关卡:等待之前的加载的关卡", new ReadOnlySpan<(string, object)>(("path", (object)current2.Path)));
 								list.Add(current2.LoadPromise.Promise);
 							}
 						}
@@ -1804,14 +1819,14 @@ public class SubLevelController : ControllerWithAssistantBase
 	protected override void OnRegisterNetEvent()
 	{
 		base.OnRegisterNetEvent();
-		Net.Instance.Register((ENotifyMessageId)22107, (Action<IMessage, CallbackStatus>)SceneSubLevelsChangedNotify);
-		Net.Instance.Register((ENotifyMessageId)21860, (Action<IMessage, CallbackStatus>)SceneSubLevelsNotify);
+		Net.Instance.Register((ENotifyMessageId)21459, (Action<IMessage, CallbackStatus>)SceneSubLevelsChangedNotify);
+		Net.Instance.Register((ENotifyMessageId)17495, (Action<IMessage, CallbackStatus>)SceneSubLevelsNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22107);
-		Net.Instance.UnRegister((ENotifyMessageId)21860);
+		Net.Instance.UnRegister((ENotifyMessageId)21459);
+		Net.Instance.UnRegister((ENotifyMessageId)17495);
 		base.OnUnRegisterNetEvent();
 	}
 
@@ -1854,7 +1869,7 @@ public class SubLevelController : ControllerWithAssistantBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[SubLevelController.SceneSubLevelsChangedNotify] 要传送的TeleportEntityId不存在。", new ReadOnlySpan<(string, object)>(("TeleportEntityId", (object)val.TeleportEntityId)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[SubLevelController.SceneSubLevelsChangedNotify] 要传送的TeleportEntityId不存在。", new ReadOnlySpan<(string, object)>(("TeleportEntityId", (object)val.TeleportEntityId)));
 				if (!instance.IsInAfterRunningState())
 				{
 					return;
@@ -1912,7 +1927,7 @@ public class SubLevelController : ControllerWithAssistantBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("unloads", unloads);
 				buffer[1] = ("newLoads", newLoads);
-				instance2.Error((ELogModule)103, (ELogAuthor)40, "SubLevelController 加载子关卡失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)105, (ELogAuthor)40, "SubLevelController 加载子关卡失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (AutoRunModel.Instance.IsInAfterRunningState())
 			{
@@ -2166,7 +2181,7 @@ public class SubLevelController : ControllerWithAssistantBase
 			ref(string, object) reference = ref buffer[2];
 			ULevelStreaming val2 = level;
 			reference = ("LevelStreaming", val2 != null && ((UnrealObject)val2).IsValid());
-			instance2.Warn((ELogModule)82, (ELogAuthor)3, "SubLevelController:加载的子关卡不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Warn((ELogModule)84, (ELogAuthor)3, "SubLevelController:加载的子关卡不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		UniTaskExtensions.ContinueWith(subLevel.OnLevelLoad(level), (Action)(() =>
@@ -2178,7 +2193,7 @@ public class SubLevelController : ControllerWithAssistantBase
 			ref(string, object) reference2 = ref buffer2[2];
 			ULevelStreaming val3 = level;
 			reference2 = ("LevelStreaming", val3 != null && ((UnrealObject)val3).IsValid());
-			instance3.Info((ELogModule)82, (ELogAuthor)19, "SubLevelController:子关卡加载完成", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)84, (ELogAuthor)19, "SubLevelController:子关卡加载完成", (ReadOnlySpan<(string, object)>)buffer2);
 		}));
 	}
 
@@ -2192,7 +2207,7 @@ public class SubLevelController : ControllerWithAssistantBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("LinkId", linkId);
 			buffer[1] = ("Level", levelPath);
-			instance2.Warn((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:卸载的子关卡不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Warn((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:卸载的子关卡不存在", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -2203,7 +2218,7 @@ public class SubLevelController : ControllerWithAssistantBase
 			buffer2[0] = ("Level", levelPath);
 			buffer2[1] = ("unloadLinkId", linkId);
 			buffer2[2] = ("LoadLinkId", unloadSubLevel.LinkId);
-			instance3.Info((ELogModule)82, (ELogAuthor)3, "SubLevelController.切换子关卡:子关卡卸载完成", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)84, (ELogAuthor)3, "SubLevelController.切换子关卡:子关卡卸载完成", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 

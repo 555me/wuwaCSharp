@@ -34,11 +34,6 @@ public struct IChangeTeamPosition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IChangeTeamPosition GetRootAsIChangeTeamPosition(ByteBuffer _bb)
 	{
 		return GetRootAsIChangeTeamPosition(_bb, default);
@@ -85,81 +80,5 @@ public struct IChangeTeamPosition : IFlatbufferObject
 	public IFlowTeam TeamTypeAsIFlowTeam()
 	{
 		return this.TeamType<IFlowTeam>().Value;
-	}
-
-	public static Offset<IChangeTeamPosition> CreateIChangeTeamPosition(FlatBufferBuilder builder, int PositionId = 0, TTeamType TeamType_type = TTeamType.NONE, int TeamTypeOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTeamType(builder, TeamTypeOffset);
-		AddPositionId(builder, PositionId);
-		AddTeamTypeType(builder, TeamType_type);
-		return EndIChangeTeamPosition(builder);
-	}
-
-	public static void StartIChangeTeamPosition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddPositionId(FlatBufferBuilder builder, int positionId)
-	{
-		builder.AddInt(0, positionId, 0);
-	}
-
-	public static void AddTeamTypeType(FlatBufferBuilder builder, TTeamType teamTypeType)
-	{
-		builder.AddByte(1, (byte)teamTypeType, (byte)0);
-	}
-
-	public static void AddTeamType(FlatBufferBuilder builder, int teamTypeOffset)
-	{
-		builder.AddOffset(2, teamTypeOffset, 0);
-	}
-
-	public static Offset<IChangeTeamPosition> EndIChangeTeamPosition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IChangeTeamPosition>(builder.EndTable());
-	}
-
-	public IChangeTeamPositionT UnPack()
-	{
-		IChangeTeamPositionT changeTeamPositionT = new IChangeTeamPositionT();
-		UnPackTo(changeTeamPositionT);
-		return changeTeamPositionT;
-	}
-
-	public void UnPackTo(IChangeTeamPositionT _o)
-	{
-		_o.PositionId = PositionId;
-		_o.TeamType = new TTeamTypeUnion();
-		_o.TeamType.Type = TeamTypeType;
-		switch (TeamTypeType)
-		{
-		case TTeamType.IBattleTeam:
-			_o.TeamType.Value = (this.TeamType<IBattleTeam>().HasValue ? this.TeamType<IBattleTeam>().Value.UnPack() : null);
-			break;
-		case TTeamType.ICurrentTeam:
-			_o.TeamType.Value = (this.TeamType<ICurrentTeam>().HasValue ? this.TeamType<ICurrentTeam>().Value.UnPack() : null);
-			break;
-		case TTeamType.IFlowTeam:
-			_o.TeamType.Value = (this.TeamType<IFlowTeam>().HasValue ? this.TeamType<IFlowTeam>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IChangeTeamPosition> Pack(FlatBufferBuilder builder, IChangeTeamPositionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TTeamType teamType_type = ((_o.TeamType != null) ? _o.TeamType.Type : TTeamType.NONE);
-		int teamTypeOffset = ((_o.TeamType != null) ? TTeamTypeUnion.Pack(builder, _o.TeamType) : 0);
-		return CreateIChangeTeamPosition(builder, _o.PositionId, teamType_type, teamTypeOffset);
 	}
 }

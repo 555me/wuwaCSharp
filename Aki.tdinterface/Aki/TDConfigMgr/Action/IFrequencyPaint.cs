@@ -29,11 +29,27 @@ public class IFrequencyPaint : IUiGame
 		}
 	}
 
+	public virtual bool? HideCloseButton
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.HideCloseButton;
+			}
+			return PocoInterface?.HideCloseButton;
+		}
+		set
+		{
+			GetOrCreatePoco().HideCloseButton = value;
+		}
+	}
+
 	private IFrequencyPaint_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IFrequencyPaint 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IFrequencyPaint_SetValue());
 	}
@@ -66,7 +82,8 @@ public class IFrequencyPaint : IUiGame
 	{
 		return new IFrequencyPaint_SetValue
 		{
-			Type = Type
+			Type = Type,
+			HideCloseButton = HideCloseButton
 		};
 	}
 }

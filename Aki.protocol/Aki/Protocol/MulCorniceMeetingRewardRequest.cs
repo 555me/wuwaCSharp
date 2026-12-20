@@ -13,13 +13,13 @@ public sealed class MulCorniceMeetingRewardRequest : IMessage<MulCorniceMeetingR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
-	public const int CorniceMeetingRewardScoreListsFieldNumber = 13;
+	public const int CorniceMeetingRewardScoreListsFieldNumber = 11;
 
-	private static readonly Codec<int, CorniceMeetingRewardScoreList> _map_corniceMeetingRewardScoreLists_codec = new Codec<int, CorniceMeetingRewardScoreList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<CorniceMeetingRewardScoreList>(18u, CorniceMeetingRewardScoreList.Parser), 106u);
+	private static readonly Codec<int, CorniceMeetingRewardScoreList> _map_corniceMeetingRewardScoreLists_codec = new Codec<int, CorniceMeetingRewardScoreList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<CorniceMeetingRewardScoreList>(18u, CorniceMeetingRewardScoreList.Parser), 90u);
 
 	private readonly MapField<int, CorniceMeetingRewardScoreList> corniceMeetingRewardScoreLists_ = new MapField<int, CorniceMeetingRewardScoreList>();
 
@@ -144,7 +144,7 @@ public sealed class MulCorniceMeetingRewardRequest : IMessage<MulCorniceMeetingR
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ActivityId);
 		}
 		corniceMeetingRewardScoreLists_.WriteTo(ref output, _map_corniceMeetingRewardScoreLists_codec);
@@ -205,10 +205,10 @@ public sealed class MulCorniceMeetingRewardRequest : IMessage<MulCorniceMeetingR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 72u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 106u:
+			case 90u:
 				corniceMeetingRewardScoreLists_.AddEntriesFrom(ref input, _map_corniceMeetingRewardScoreLists_codec);
 				break;
 			}

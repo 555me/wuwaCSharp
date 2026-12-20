@@ -94,6 +94,8 @@ public class PlotModel : ModelBase
 
 	public bool KeepBgAudio;
 
+	public bool UseFixedText;
+
 	private bool IsAudioStateChanged;
 
 	public PlotCenterText CenterText = new PlotCenterText();
@@ -107,6 +109,8 @@ public class PlotModel : ModelBase
 	public readonly PlotWeather PlotWeather = new PlotWeather();
 
 	public readonly PlotTimeOfDay PlotTimeOfDay = new PlotTimeOfDay();
+
+	public readonly PlotRenderConfigAssistant PlotRenderConfigAssistant = new PlotRenderConfigAssistant();
 
 	public PlotCleanRange PlotCleanRange = new PlotCleanRange();
 
@@ -247,7 +251,7 @@ public class PlotModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("filePath", text);
 			buffer[1] = ("id", id);
-			instance.Error((ELogModule)112, (ELogAuthor)19, "LoadCameraTemplateFromFb的相机模板配置不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)19, "LoadCameraTemplateFromFb的相机模板配置不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return ICameraTemplate.Create(ICameraTemplate.Create((Nullable)ICameraTemplate.GetRootAsICameraTemplate(val)));
@@ -264,6 +268,7 @@ public class PlotModel : ModelBase
 		AnsPreloadMark = false;
 		PlotGlobalConfig.Init();
 		PlotWeather.Init();
+		PlotRenderConfigAssistant.Init();
 		ResetAudioState();
 		ShouldShowDebugInfoOnViewInternal = LocalStorage.GetGlobal(ELocalStorageGlobalKey.ShowPlotDebugInfo, defaultValue: false);
 		return true;
@@ -273,6 +278,7 @@ public class PlotModel : ModelBase
 	{
 		PlotTextReplacer.Clear();
 		PlotWeather.Clear();
+		PlotRenderConfigAssistant.Clear();
 		PlotProgressSequence.Stop();
 		SeamlessLockState = false;
 		AnsPreloadMark = false;
@@ -284,7 +290,7 @@ public class PlotModel : ModelBase
 	{
 		if (plotInfo.StateActions == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotModel.PlotSetupHandle] 无法找到对应剧情状态", new ReadOnlySpan<(string, object)>(("PlotStateId", (object)plotInfo.StateId)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotModel.PlotSetupHandle] 无法找到对应剧情状态", new ReadOnlySpan<(string, object)>(("PlotStateId", (object)plotInfo.StateId)));
 			return false;
 		}
 		if (!IsInPlot)
@@ -298,7 +304,6 @@ public class PlotModel : ModelBase
 		}
 		if (!PendingPlot(plotInfo))
 		{
-			HandleBlockPlot(plotInfo);
 			return false;
 		}
 		if (PlotConfig.PlotLevel == EPlotLevel.LevelD || PlotConfig.PlotLevel == EPlotLevel.LevelE)
@@ -310,7 +315,7 @@ public class PlotModel : ModelBase
 			buffer[2] = ("FlowListName", PlotResult.FlowListName);
 			buffer[3] = ("FlowId", PlotResult.FlowId);
 			buffer[4] = ("PlotState", PlotResult.StateId);
-			instance.Info((ELogModule)112, (ELogAuthor)27, "打断当前DE级剧情", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)27, "打断当前DE级剧情", (ReadOnlySpan<(string, object)>)buffer);
 			if (IsServerNotify == true)
 			{
 				FlowController.Instance.BackgroundFlow("被别的剧情打断当前的D级剧情", useFade: false);
@@ -325,24 +330,77 @@ public class PlotModel : ModelBase
 
 	private void HandleBlockPlot(PlotInfo plotInfo)
 	{
+		try
+		{
+			PlayBlockPlotAudio(plotInfo);
+		}
+		finally
+		{
+			FinishUnstartedPlot(plotInfo, "剧情被阻断");
+		}
+	}
+
+	private void FinishUnstartedPlot(PlotInfo plotInfo, string reason)
+	{
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Expected Obj, but got Unknown
+		long flowIncId = plotInfo.FlowIncId;
+		string formatId = plotInfo.FormatId;
+		Action callback = plotInfo.Callback;
+		plotInfo.Callback = null;
+		plotInfo.Recycle();
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("reason", reason);
+		buffer[1] = ("incId", flowIncId);
+		buffer[2] = ("id", formatId);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "未开始的剧情结束", (ReadOnlySpan<(string, object)>)buffer);
+		if (callback == null)
+		{
+			return;
+		}
+		TimerSystem.Instance.Next((TTimerAction)((float _) =>
+		{
+			try
+			{
+				callback();
+			}
+			catch (Exception item)
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+				buffer2[0] = ("incId", flowIncId);
+				buffer2[1] = ("id", formatId);
+				buffer2[2] = ("error", item);
+				instance2.Error((ELogModule)115, (ELogAuthor)27, "未开始的剧情结束回调异常", (ReadOnlySpan<(string, object)>)buffer2);
+			}
+		}), (Stat)null, (string)null);
+	}
+
+	private void PlayBlockPlotAudio(PlotInfo plotInfo)
+	{
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
 		if (string.IsNullOrEmpty(plotInfo.BlockAudio))
 		{
 			return;
 		}
 		Nullable config = ConfigPlotAudioById.GetConfig(plotInfo.BlockAudio, true);
-		if (config.HasValue)
+		if (!config.HasValue)
 		{
-			PlotAudio value = config.Value;
-			Nullable config2 = ConfigExternalSourceSettingById.GetConfig(value.ExternalSourceSetting, true);
+			return;
+		}
+		PlotAudio value = config.Value;
+		Nullable config2 = ConfigExternalSourceSettingById.GetConfig(value.ExternalSourceSetting, true);
+		if (config2.HasValue)
+		{
 			string externalSourcesMediaName = PlotAudioModel.Instance.GetExternalSourcesMediaName(config.Value);
 			AudioSystem instance = AudioSystem.Instance;
 			ExternalSourceSetting value2 = config2.Value;
@@ -437,6 +495,7 @@ public class PlotModel : ModelBase
 			PlotInfo plotInfo2 = PlotPendingList[num];
 			if (plotInfo2.PlotLevel != EPlotLevel.LevelE && plotInfo.PlotLevel == EPlotLevel.LevelE)
 			{
+				HandleBlockPlot(plotInfo);
 				return false;
 			}
 			if (plotInfo2.PlotLevel != EPlotLevel.LevelD && plotInfo2.PlotLevel != EPlotLevel.LevelE)
@@ -450,7 +509,7 @@ public class PlotModel : ModelBase
 			buffer[2] = ("FlowId", plotInfo2.FlowId);
 			buffer[3] = ("PlotState", plotInfo2.StateId);
 			buffer[4] = ("IsServer", plotInfo2.IsServerNotify);
-			instance.Info((ELogModule)112, (ELogAuthor)27, "缓存队列中的D级剧情被中断/后台播放", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)27, "缓存队列中的D级剧情被中断/后台播放", (ReadOnlySpan<(string, object)>)buffer);
 			if (plotInfo2.IsServerNotify)
 			{
 				plotInfo2.IsBackground = true;
@@ -458,7 +517,8 @@ public class PlotModel : ModelBase
 			}
 			else
 			{
-				PlotPendingList.RemoveAt(PlotPendingList.Count - 1);
+				PlotPendingList.RemoveAt(num);
+				FinishUnstartedPlot(plotInfo2, "缓存剧情被新的剧情替换");
 			}
 		}
 		PlotPendingList.Add(plotInfo);
@@ -468,7 +528,7 @@ public class PlotModel : ModelBase
 		buffer2[1] = ("FlowListName", plotInfo.FlowListName);
 		buffer2[2] = ("FlowId", plotInfo.FlowId);
 		buffer2[3] = ("PlotState", plotInfo.StateId);
-		instance2.Info((ELogModule)112, (ELogAuthor)27, "剧情被缓存", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)115, (ELogAuthor)27, "剧情被缓存", (ReadOnlySpan<(string, object)>)buffer2);
 		return true;
 	}
 
@@ -567,15 +627,21 @@ public class PlotModel : ModelBase
 	public void ApplyPlotConfig(bool delayBlendInDialogueCamera = false)
 	{
 		StopMainCharacterSkill();
+		StopMainCharacterMovement();
 		SetupTimeOfDay();
 		SetupSequenceCamera(delayBlendInDialogueCamera);
 		SetupInput();
 		SetAudioState();
+		PlotRenderConfigAssistant.OnPlotModeChanged(PlotConfig.PlotLevel, PlotConfig.RenderConfig);
 		EventSystem.Instance.Emit(EEventName.PlotConfigChanged);
 	}
 
 	public void SetRender(bool enable)
 	{
+		if (!enable)
+		{
+			PlotRenderConfigAssistant.OnPlotEnd();
+		}
 		if (HasSetRender != enable)
 		{
 			HasSetRender = enable;
@@ -620,7 +686,7 @@ public class PlotModel : ModelBase
 			buffer[0] = ("FlowListName", PlotResult.FlowListName);
 			buffer[1] = ("FlowId", PlotResult.FlowId);
 			buffer[2] = ("PlotState", PlotResult.StateId);
-			instance.Error((ELogModule)112, (ELogAuthor)27, "没有配置关闭模板，已做保底处理，请策划修改", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)27, "没有配置关闭模板，已做保底处理，请策划修改", (ReadOnlySpan<(string, object)>)buffer);
 			UniTaskExtensions.Forget(PlotTemplate.EndTemplateNew());
 		}
 	}
@@ -697,6 +763,23 @@ public class PlotModel : ModelBase
 			if (characterHoldingHandsComponent != null)
 			{
 				characterHoldingHandsComponent.CanSkillInterrupt = true;
+			}
+		}
+	}
+
+	private void StopMainCharacterMovement()
+	{
+		if (PlotConfig.PlotLevel != EPlotLevel.LevelC)
+		{
+			return;
+		}
+		TsBaseCharacter? baseCharacter = Global.BaseCharacter;
+		if (baseCharacter != null)
+		{
+			CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
+			if (characterActorComponent != null)
+			{
+				((EntityComponent)characterActorComponent).Entity.GetComponent<BaseMoveComponent>()?.StopToIdleMovement("PlotModel.StopMainCharacterMovement");
 			}
 		}
 	}
@@ -1326,7 +1409,7 @@ public class PlotModel : ModelBase
 		if (TeleportModel.Instance.TeleportContext?.CgTeleportCompleted != null)
 		{
 			TeleportModel.Instance.TeleportContext.CgTeleportCompleted.SetResult(value: true);
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)46, "ModelManager.TeleportModel!.CgTeleportCompleted!.SetResult(true)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)46, "ModelManager.TeleportModel!.CgTeleportCompleted!.SetResult(true)", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

@@ -11,19 +11,19 @@ public sealed class MessageDecodeFailNotify : IMessage<MessageDecodeFailNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 8;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
-	public const int ConvFieldNumber = 2;
+	public const int ConvFieldNumber = 14;
 
 	private uint conv_;
 
-	public const int ChannelIdFieldNumber = 11;
+	public const int ChannelIdFieldNumber = 2;
 
 	private string channelId_ = "";
 
-	public const int SeqNoFieldNumber = 13;
+	public const int SeqNoFieldNumber = 1;
 
 	private int seqNo_;
 
@@ -205,25 +205,25 @@ public sealed class MessageDecodeFailNotify : IMessage<MessageDecodeFailNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (SeqNo != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(SeqNo);
+		}
+		if (ChannelId.Length != 0)
+		{
+			output.WriteRawTag((byte)18);
+			output.WriteString(ChannelId);
+		}
 		if (Conv != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)112);
 			output.WriteUInt32(Conv);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)Code);
-		}
-		if (ChannelId.Length != 0)
-		{
-			output.WriteRawTag((byte)90);
-			output.WriteString(ChannelId);
-		}
-		if (SeqNo != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(SeqNo);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class MessageDecodeFailNotify : IMessage<MessageDecodeFailNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Conv = input.ReadUInt32();
+			case 8u:
+				SeqNo = input.ReadInt32();
 				break;
-			case 64u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 18u:
 				ChannelId = input.ReadString();
 				break;
-			case 104u:
-				SeqNo = input.ReadInt32();
+			case 112u:
+				Conv = input.ReadUInt32();
+				break;
+			case 120u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

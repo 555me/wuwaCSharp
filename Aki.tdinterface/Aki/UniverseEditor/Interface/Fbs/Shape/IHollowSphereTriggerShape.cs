@@ -61,11 +61,6 @@ public struct IHollowSphereTriggerShape : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHollowSphereTriggerShape GetRootAsIHollowSphereTriggerShape(ByteBuffer _bb)
 	{
 		return GetRootAsIHollowSphereTriggerShape(_bb, default);
@@ -87,82 +82,5 @@ public struct IHollowSphereTriggerShape : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHollowSphereTriggerShape> CreateIHollowSphereTriggerShape(FlatBufferBuilder builder, ETriggerShape Type = ETriggerShape.Box, Offset<IVectorInfo> CenterOffset = default(Offset<IVectorInfo>), int Radius = 0, int InnerRadius = 0)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddInnerRadius(builder, InnerRadius);
-		AddRadius(builder, Radius);
-		AddCenter(builder, CenterOffset);
-		AddType(builder, Type);
-		return EndIHollowSphereTriggerShape(builder);
-	}
-
-	public static void StartIHollowSphereTriggerShape(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETriggerShape type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCenter(FlatBufferBuilder builder, Offset<IVectorInfo> centerOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, centerOffset.Value, 0);
-	}
-
-	public static void AddRadius(FlatBufferBuilder builder, int radius)
-	{
-		builder.AddInt(2, radius, 0);
-	}
-
-	public static void AddInnerRadius(FlatBufferBuilder builder, int innerRadius)
-	{
-		builder.AddInt(3, innerRadius, 0);
-	}
-
-	public static Offset<IHollowSphereTriggerShape> EndIHollowSphereTriggerShape(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHollowSphereTriggerShape>(builder.EndTable());
-	}
-
-	public IHollowSphereTriggerShapeT UnPack()
-	{
-		IHollowSphereTriggerShapeT hollowSphereTriggerShapeT = new IHollowSphereTriggerShapeT();
-		UnPackTo(hollowSphereTriggerShapeT);
-		return hollowSphereTriggerShapeT;
-	}
-
-	public void UnPackTo(IHollowSphereTriggerShapeT _o)
-	{
-		_o.Type = Type;
-		_o.Center = (Center.HasValue ? Center.Value.UnPack() : null);
-		_o.Radius = Radius;
-		_o.InnerRadius = InnerRadius;
-	}
-
-	public static Offset<IHollowSphereTriggerShape> Pack(FlatBufferBuilder builder, IHollowSphereTriggerShapeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> centerOffset = ((_o.Center == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Center));
-		return CreateIHollowSphereTriggerShape(builder, _o.Type, centerOffset, _o.Radius, _o.InnerRadius);
 	}
 }

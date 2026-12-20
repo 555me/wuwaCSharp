@@ -10,7 +10,7 @@ public class FollowShooterComponent_SetValue
 
 	public string Config;
 
-	public IFollowShooterJellyFishConfig? TypeConfig;
+	public IFollowShooterConfig? TypeConfig;
 
 	public List<IEntityCategory>? LockableCategories;
 }

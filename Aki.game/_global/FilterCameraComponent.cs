@@ -549,7 +549,7 @@ public class FilterCameraComponent
 		if (PlotModel.Instance.IsInPlot)
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:在剧情中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:在剧情中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		WorldEntity? entity = getCurrentEntity.Entity;
@@ -561,49 +561,49 @@ public class FilterCameraComponent
 		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.空中"]))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:在空中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:在空中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:在水中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:在水中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.攀爬"]))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:在攀爬", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:在攀爬", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"]))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:在战斗中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:在战斗中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:在技能中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:在技能中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.BaseRole.状态通用标识.驾驶载具"]))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:在驾驶载具", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:在驾驶载具", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (UiManager.Instance.IsViewOpen(EUiViewName.FilterSettingView) || UiManager.Instance.IsViewOpen(EUiViewName.EyeProtectView))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:已经在滤镜界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:已经在滤镜界面", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (SceneTeamModel.Instance.IsPhantomTeam || SceneTeamModel.Instance.HasPhantomRole())
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:在声骸编队", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:在声骸编队", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		WorldEntity? entity2 = getCurrentEntity.Entity;
@@ -615,7 +615,7 @@ public class FilterCameraComponent
 		if (!(characterAnimationComponent.MainAnimInstance is ABP_BaseRole_C))
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("GlobalFliterOpenTips");
-			Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "无法设置滤镜:实体状态机找不到", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "无法设置滤镜:实体状态机找不到", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;

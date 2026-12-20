@@ -13,7 +13,7 @@ public sealed class NewbieFetchScoreRewardRequest : IMessage<NewbieFetchScoreRew
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
@@ -144,7 +144,7 @@ public sealed class NewbieFetchScoreRewardRequest : IMessage<NewbieFetchScoreRew
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
 		}
 		scoreRewardIds_.WriteTo(ref output, _repeated_scoreRewardIds_codec);
@@ -205,7 +205,7 @@ public sealed class NewbieFetchScoreRewardRequest : IMessage<NewbieFetchScoreRew
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
+			case 88u:
 				ActivityId = input.ReadInt32();
 				break;
 			case 120u:

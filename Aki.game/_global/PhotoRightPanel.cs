@@ -133,7 +133,7 @@ public class PhotoRightPanel : UiPanelBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)227, (ELogAuthor)72, "拍照预览截图异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.ErrorWithStack((ELogModule)230, (ELogAuthor)72, "拍照预览截图异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 				}
 				finally
 				{
@@ -145,7 +145,7 @@ public class PhotoRightPanel : UiPanelBase
 						photoRightPanel.IsCapturing = false;
 					}
 				}
-				Net.Instance.Send((EPushMessageId)27304, (IMessage)(object)PhotographPush.Create());
+				Net.Instance.Send((EPushMessageId)27667, (IMessage)(object)PhotographPush.Create());
 				photoRightPanel.ReportTakePhoto();
 				UiManager.Instance.OpenView(EUiViewName.PhotoSaveView, new PhotoSaveViewParam
 				{

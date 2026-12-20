@@ -11,11 +11,11 @@ public sealed class RegressBuyBonusLvResponse : IMessage<RegressBuyBonusLvRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int BonusNumFieldNumber = 13;
+	public const int BonusNumFieldNumber = 4;
 
 	private int bonusNum_;
 
@@ -151,15 +151,15 @@ public sealed class RegressBuyBonusLvResponse : IMessage<RegressBuyBonusLvRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (BonusNum != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(BonusNum);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RegressBuyBonusLvResponse : IMessage<RegressBuyBonusLvRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 32u:
+				BonusNum = input.ReadInt32();
 				break;
 			case 104u:
-				BonusNum = input.ReadInt32();
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

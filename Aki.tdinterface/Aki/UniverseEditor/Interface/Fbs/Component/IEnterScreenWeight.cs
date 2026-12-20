@@ -34,11 +34,6 @@ public struct IEnterScreenWeight : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnterScreenWeight GetRootAsIEnterScreenWeight(ByteBuffer _bb)
 	{
 		return GetRootAsIEnterScreenWeight(_bb, default);
@@ -60,60 +55,5 @@ public struct IEnterScreenWeight : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnterScreenWeight> CreateIEnterScreenWeight(FlatBufferBuilder builder, EExploreSkillSearchTargetCfg Type = EExploreSkillSearchTargetCfg.AngleWeight, int Weight = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddWeight(builder, Weight);
-		AddType(builder, Type);
-		return EndIEnterScreenWeight(builder);
-	}
-
-	public static void StartIEnterScreenWeight(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EExploreSkillSearchTargetCfg type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddWeight(FlatBufferBuilder builder, int weight)
-	{
-		builder.AddInt(1, weight, 0);
-	}
-
-	public static Offset<IEnterScreenWeight> EndIEnterScreenWeight(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnterScreenWeight>(builder.EndTable());
-	}
-
-	public IEnterScreenWeightT UnPack()
-	{
-		IEnterScreenWeightT enterScreenWeightT = new IEnterScreenWeightT();
-		UnPackTo(enterScreenWeightT);
-		return enterScreenWeightT;
-	}
-
-	public void UnPackTo(IEnterScreenWeightT _o)
-	{
-		_o.Type = Type;
-		_o.Weight = Weight;
-	}
-
-	public static Offset<IEnterScreenWeight> Pack(FlatBufferBuilder builder, IEnterScreenWeightT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEnterScreenWeight(builder, _o.Type, _o.Weight);
 	}
 }

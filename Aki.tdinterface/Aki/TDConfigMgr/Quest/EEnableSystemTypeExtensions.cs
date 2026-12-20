@@ -22,7 +22,6 @@ public static class EEnableSystemTypeExtensions
 			EEnableSystemType.RogueTowerTrial => "RogueTowerTrial", 
 			EEnableSystemType.KuroSimpleCombatKillMonster => "KuroSimpleCombatKillMonster", 
 			EEnableSystemType.RoleTower => "RoleTower", 
-			EEnableSystemType.DarkTide => "DarkTide", 
 			_ => value.ToString(), 
 		};
 	}
@@ -87,9 +86,6 @@ public static class EEnableSystemTypeExtensions
 		case "RoleTower":
 			value = EEnableSystemType.RoleTower;
 			return true;
-		case "DarkTide":
-			value = EEnableSystemType.DarkTide;
-			return true;
 		default:
 			value = EEnableSystemType.GradingSystem;
 			return false;
@@ -98,16 +94,16 @@ public static class EEnableSystemTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[15]
+		return new string[14]
 		{
 			"GradingSystem", "TrapDefense", "SurvivorsRouge", "GameDifficulty", "LinkSystem", "MotorRacing", "NightmareSettlement", "MotorFight", "Kurotato", "FlagChallenge",
-			"Flipper", "RogueTowerTrial", "KuroSimpleCombatKillMonster", "RoleTower", "DarkTide"
+			"Flipper", "RogueTowerTrial", "KuroSimpleCombatKillMonster", "RoleTower"
 		};
 	}
 
 	public static EEnableSystemType[] GetValues()
 	{
-		return new EEnableSystemType[15]
+		return new EEnableSystemType[14]
 		{
 			EEnableSystemType.GradingSystem,
 			EEnableSystemType.TrapDefense,
@@ -122,17 +118,16 @@ public static class EEnableSystemTypeExtensions
 			EEnableSystemType.Flipper,
 			EEnableSystemType.RogueTowerTrial,
 			EEnableSystemType.KuroSimpleCombatKillMonster,
-			EEnableSystemType.RoleTower,
-			EEnableSystemType.DarkTide
+			EEnableSystemType.RoleTower
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[15]
+		return new string[14]
 		{
 			"GradingSystem", "TrapDefense", "SurvivorsRouge", "GameDifficulty", "LinkSystem", "MotorRacing", "NightmareSettlement", "MotorFight", "Kurotato", "FlagChallenge",
-			"Flipper", "RogueTowerTrial", "KuroSimpleCombatKillMonster", "RoleTower", "DarkTide"
+			"Flipper", "RogueTowerTrial", "KuroSimpleCombatKillMonster", "RoleTower"
 		};
 	}
 }

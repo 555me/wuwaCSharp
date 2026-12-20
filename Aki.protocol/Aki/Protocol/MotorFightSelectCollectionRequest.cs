@@ -11,15 +11,15 @@ public sealed class MotorFightSelectCollectionRequest : IMessage<MotorFightSelec
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIndexFieldNumber = 10;
+	public const int SubLevelIndexFieldNumber = 6;
 
 	private int subLevelIndex_;
 
-	public const int WaveGroupIndexFieldNumber = 9;
+	public const int WaveGroupIndexFieldNumber = 15;
 
 	private int waveGroupIndex_;
 
-	public const int BossIdFieldNumber = 13;
+	public const int BossIdFieldNumber = 8;
 
 	private int bossId_;
 
@@ -27,7 +27,7 @@ public sealed class MotorFightSelectCollectionRequest : IMessage<MotorFightSelec
 
 	private MotorFightCollectionPos pos_;
 
-	public const int PlayerHpFieldNumber = 2;
+	public const int PlayerHpFieldNumber = 9;
 
 	private int playerHp_;
 
@@ -232,30 +232,30 @@ public sealed class MotorFightSelectCollectionRequest : IMessage<MotorFightSelec
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerHp != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(PlayerHp);
-		}
 		if (Pos != MotorFightCollectionPos.First)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)Pos);
 		}
-		if (WaveGroupIndex != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(WaveGroupIndex);
-		}
 		if (SubLevelIndex != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(SubLevelIndex);
 		}
 		if (BossId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(BossId);
+		}
+		if (PlayerHp != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(PlayerHp);
+		}
+		if (WaveGroupIndex != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(WaveGroupIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class MotorFightSelectCollectionRequest : IMessage<MotorFightSelec
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				PlayerHp = input.ReadInt32();
-				break;
 			case 24u:
 				Pos = (MotorFightCollectionPos)input.ReadEnum();
 				break;
-			case 72u:
-				WaveGroupIndex = input.ReadInt32();
-				break;
-			case 80u:
+			case 48u:
 				SubLevelIndex = input.ReadInt32();
 				break;
-			case 104u:
+			case 64u:
 				BossId = input.ReadInt32();
+				break;
+			case 72u:
+				PlayerHp = input.ReadInt32();
+				break;
+			case 120u:
+				WaveGroupIndex = input.ReadInt32();
 				break;
 			}
 		}

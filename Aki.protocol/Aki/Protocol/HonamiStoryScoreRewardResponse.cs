@@ -13,17 +13,17 @@ public sealed class HonamiStoryScoreRewardResponse : IMessage<HonamiStoryScoreRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int ScoreRewardIdFieldNumber = 8;
+	public const int ScoreRewardIdFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_scoreRewardId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_scoreRewardId_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> scoreRewardId_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
@@ -172,12 +172,12 @@ public sealed class HonamiStoryScoreRewardResponse : IMessage<HonamiStoryScoreRe
 		scoreRewardId_.WriteTo(ref output, _repeated_scoreRewardId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -245,14 +245,14 @@ public sealed class HonamiStoryScoreRewardResponse : IMessage<HonamiStoryScoreRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-			case 66u:
+			case 8u:
+			case 10u:
 				scoreRewardId_.AddEntriesFrom(ref input, _repeated_scoreRewardId_codec);
 				break;
-			case 104u:
+			case 64u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

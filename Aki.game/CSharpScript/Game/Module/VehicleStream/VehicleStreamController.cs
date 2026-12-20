@@ -25,12 +25,12 @@ public class VehicleStreamController : ControllerWithAssistantBase
 	protected override void OnRegisterNetEvent()
 	{
 		base.OnRegisterNetEvent();
-		Net.Instance.Register((ENotifyMessageId)28943, (Action<IMessage, CallbackStatus>)OnRoadNetworkEntityStartNavNotify);
+		Net.Instance.Register((ENotifyMessageId)29251, (Action<IMessage, CallbackStatus>)OnRoadNetworkEntityStartNavNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28943);
+		Net.Instance.UnRegister((ENotifyMessageId)29251);
 		base.OnUnRegisterNetEvent();
 	}
 
@@ -76,7 +76,7 @@ public class VehicleStreamController : ControllerWithAssistantBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("creatureDataId", creatureDataId);
 				buffer[1] = ("EntityId", notify.EntityId);
-				instance.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]实体等待出错", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]实体等待出错", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -87,7 +87,7 @@ public class VehicleStreamController : ControllerWithAssistantBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("creatureDataId", creatureDataId);
 					buffer2[1] = ("EntityId", notify.EntityId);
-					instance2.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]无法获取对应实体", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStreamController.OnRoadNetworkEntityStartNavNotify]无法获取对应实体", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				else
 				{
@@ -121,7 +121,7 @@ public class VehicleStreamController : ControllerWithAssistantBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("creatureDataId", vehicleCreatureDataId);
 			buffer[1] = ("enableMoveSyncReason", enableMoveSyncReason);
-			instance.Error((ELogModule)306, (ELogAuthor)19, "无法获取对应实体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)309, (ELogAuthor)19, "无法获取对应实体", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!RegisterVehicleTeamMember(vehicleCreatureDataId, vehiclePbDataId, startRoadId, startRoadIndex, destRoadId, destIndex, actorLocation, actorRotator, baseConfig))
@@ -171,7 +171,7 @@ public class VehicleStreamController : ControllerWithAssistantBase
 		VehicleTeamMember vehicleMember = vehicleTeam.GetVehicleMember(vehicleCreatureDataId);
 		if (vehicleMember != null)
 		{
-			Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.RegisterVehicleTeamMember:载具实体在车队中已存在", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)vehicleCreatureDataId)));
+			Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.RegisterVehicleTeamMember:载具实体在车队中已存在", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)vehicleCreatureDataId)));
 			return false;
 		}
 		Vector splinePointWorldLocation = GetSplinePointWorldLocation(startRoadId, startRoadIndex);
@@ -190,7 +190,7 @@ public class VehicleStreamController : ControllerWithAssistantBase
 			buffer[2] = ("destRoadId", destRoadId);
 			buffer[3] = ("startLocation", splinePointWorldLocation);
 			buffer[4] = ("destinationLocation", splinePointWorldLocation2);
-			instance2.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.RegisterVehicleTeamMember:查找路径失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.RegisterVehicleTeamMember:查找路径失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		vehicleMember = new VehicleTeamMember(vehicleTeam.TeamId, 0, vehicleCreatureDataId, vehiclePbDataId, actorLocation, actorRotator, splinePointWorldLocation2, destRoadId, destIndex, baseConfig, transportFindPathResult);
@@ -217,13 +217,13 @@ public class VehicleStreamController : ControllerWithAssistantBase
 		IEntityData val = CreatureModel.Instance?.GetCompleteEntityData(splineId);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:无法找到Spline EntityData", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
+			Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:无法找到Spline EntityData", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
 			return null;
 		}
 		SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)98);
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)306, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:无法找到SplineComponent配置", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
+			Log.Instance.Warn((ELogModule)309, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:无法找到SplineComponent配置", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
 			return null;
 		}
 		ISplineType option = component.Option;
@@ -234,7 +234,7 @@ public class VehicleStreamController : ControllerWithAssistantBase
 			{
 				if (val2.Points.Count <= pointIndex)
 				{
-					Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:splineData配置与服务端对不上", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
+					Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:splineData配置与服务端对不上", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
 					return null;
 				}
 				VehicleStreamModel instance = VehicleStreamModel.Instance;
@@ -263,7 +263,7 @@ public class VehicleStreamController : ControllerWithAssistantBase
 				return val3;
 			}
 		}
-		Log.Instance.Error((ELogModule)306, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:SplineComp配置类型不是Way", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
+		Log.Instance.Error((ELogModule)309, (ELogAuthor)19, "[VehicleStream]VehicleStreamController.GetSplinePointWorldLocation:SplineComp配置类型不是Way", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
 		return null;
 	}
 
@@ -273,7 +273,7 @@ public class VehicleStreamController : ControllerWithAssistantBase
 		val.EntityId = creatureDataId;
 		val.CurRoadId = roadId;
 		val.CurRoadIndex = keyPointIndex;
-		Net.Instance.Send((EPushMessageId)17914, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)19554, (IMessage)(object)val);
 	}
 
 	public static VehicleStreamController GetOrCreateInstance()

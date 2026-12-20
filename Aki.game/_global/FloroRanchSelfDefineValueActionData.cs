@@ -26,14 +26,14 @@ public class FloroRanchSelfDefineValueActionData : FloroRanchActionDataBase
 				FloroRanchEntityBase entity = FloroRanchGamePlayModel.Instance.GetEntity(floroRanchSelfDefineValueActionData.ActionData.UnitIncId);
 				if (entity == null)
 				{
-					Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "FloroRanchSelfDefineValueActionData OnExecute 实体不存在", new ReadOnlySpan<(string, object)>(("UnitIncId", (object)floroRanchSelfDefineValueActionData.ActionData.UnitIncId)));
+					Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanchSelfDefineValueActionData OnExecute 实体不存在", new ReadOnlySpan<(string, object)>(("UnitIncId", (object)floroRanchSelfDefineValueActionData.ActionData.UnitIncId)));
 				}
 				else
 				{
 					FloroRanchEntityDataComponent? floroRanchEntityDataComponent = entity.CheckGetComponent<FloroRanchEntityDataComponent>();
-					int n = (int)MathUtils.Instance.LongToBigInt(floroRanchSelfDefineValueActionData.ActionData.N);
-					int m = (int)MathUtils.Instance.LongToBigInt(floroRanchSelfDefineValueActionData.ActionData.M);
-					int p = (int)MathUtils.Instance.LongToBigInt(floroRanchSelfDefineValueActionData.ActionData.P);
+					long n = floroRanchSelfDefineValueActionData.ActionData.N;
+					long m = floroRanchSelfDefineValueActionData.ActionData.M;
+					long p = floroRanchSelfDefineValueActionData.ActionData.P;
 					floroRanchEntityDataComponent.TagData.SetDynamicParams(n, m, p);
 					FloroRanchDebugLogUtil.LogSelfDefineValueActionInfo(entity, n, m, p);
 				}

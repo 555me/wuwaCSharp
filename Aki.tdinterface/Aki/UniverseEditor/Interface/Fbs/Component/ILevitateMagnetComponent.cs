@@ -60,11 +60,6 @@ public struct ILevitateMagnetComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILevitateMagnetComponent GetRootAsILevitateMagnetComponent(ByteBuffer _bb)
 	{
 		return GetRootAsILevitateMagnetComponent(_bb, default);
@@ -86,74 +81,5 @@ public struct ILevitateMagnetComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILevitateMagnetComponent> CreateILevitateMagnetComponent(FlatBufferBuilder builder, bool Disabled = false, int MoveSpeed = 0, int Test = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddTest(builder, Test);
-		AddMoveSpeed(builder, MoveSpeed);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndILevitateMagnetComponent(builder);
-	}
-
-	public static void StartILevitateMagnetComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddMoveSpeed(FlatBufferBuilder builder, int moveSpeed)
-	{
-		builder.AddInt(1, moveSpeed, 0);
-	}
-
-	public static void AddTest(FlatBufferBuilder builder, int test)
-	{
-		builder.AddInt(2, test, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<ILevitateMagnetComponent> EndILevitateMagnetComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILevitateMagnetComponent>(builder.EndTable());
-	}
-
-	public ILevitateMagnetComponentT UnPack()
-	{
-		ILevitateMagnetComponentT levitateMagnetComponentT = new ILevitateMagnetComponentT();
-		UnPackTo(levitateMagnetComponentT);
-		return levitateMagnetComponentT;
-	}
-
-	public void UnPackTo(ILevitateMagnetComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.MoveSpeed = MoveSpeed;
-		_o.Test = Test;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ILevitateMagnetComponent> Pack(FlatBufferBuilder builder, ILevitateMagnetComponentT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILevitateMagnetComponent(builder, _o.Disabled, _o.MoveSpeed, _o.Test, _o.NullMask);
 	}
 }

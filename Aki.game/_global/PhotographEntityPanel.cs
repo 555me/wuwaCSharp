@@ -1,10 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using CSharpScript.Game.Module.Activity.ActivityContent.Geograph;
 using CSharpScript.Game.Module.GeneralLogicTree.BehaviorNode.ChildQuestNode;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Module.Util.Layout;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
 public class PhotographEntityPanel : UiPanelBase
@@ -16,12 +21,211 @@ public class PhotographEntityPanel : UiPanelBase
 		ItemInfo,
 		PanelArea,
 		PanelAreaGreen,
-		TargetIcon
+		TargetIcon,
+		PnlTaskContent
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CCreateTargetPhotoAsync_003Ed__13 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public PhotographEntityPanel _003C_003E4__this;
+
+		public UUIItem parent;
+
+		private GeographPhotoItem _003Citem_003E5__2;
+
+		private object _003C_003E7__wrap2;
+
+		private int _003C_003E7__wrap3;
+
+		private Awaiter _003C_003Eu__1;
+
+		private Awaiter<bool> _003C_003Eu__2;
+
+		private void MoveNext()
+		{
+			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PhotographEntityPanel photographEntityPanel = _003C_003E4__this;
+			try
+			{
+				if ((uint)num > 2u)
+				{
+					photographEntityPanel.IsCreatingTargetPhoto = true;
+					_003Citem_003E5__2 = new GeographPhotoItem();
+				}
+				try
+				{
+					Awaiter<bool> val;
+					if ((uint)num > 1u)
+					{
+						if (num == 2)
+						{
+							val = _003C_003Eu__2;
+							_003C_003Eu__2 = default;
+							num = (_003C_003E1__state = -1);
+							goto IL_01fd;
+						}
+						_003C_003E7__wrap3 = 0;
+					}
+					try
+					{
+						Awaiter val3;
+						if (num != 0)
+						{
+							if (num == 1)
+							{
+								val = _003C_003Eu__2;
+								_003C_003Eu__2 = default;
+								num = (_003C_003E1__state = -1);
+								goto IL_012d;
+							}
+							UniTask val2 = _003Citem_003E5__2.InitAsync("UiItem_PhotoTaskPhotoActivityItem", parent);
+							val3 = val2.GetAwaiter();
+							if (!val3.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val3;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateTargetPhotoAsync_003Ed__13>(ref val3, ref this);
+								return;
+							}
+						}
+						else
+						{
+							val3 = _003C_003Eu__1;
+							_003C_003Eu__1 = default;
+							num = (_003C_003E1__state = -1);
+						}
+						val3.GetResult();
+						if (photographEntityPanel.IsTargetPhotoDisposed || photographEntityPanel.IsDestroyOrDestroying || !((UnrealObject)parent).IsValid())
+						{
+							val = _003Citem_003E5__2.DestroyAsync().GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 1);
+								_003C_003Eu__2 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateTargetPhotoAsync_003Ed__13>(ref val, ref this);
+								return;
+							}
+							goto IL_012d;
+						}
+						photographEntityPanel.TargetPhotoItem = _003Citem_003E5__2;
+						photographEntityPanel.RefreshTargetPhoto();
+						goto end_IL_0038;
+						IL_012d:
+						val.GetResult();
+						goto end_IL_0025;
+						end_IL_0038:;
+					}
+					catch (Exception ex)
+					{
+						_003C_003E7__wrap2 = ex;
+						_003C_003E7__wrap3 = 1;
+					}
+					int num2 = _003C_003E7__wrap3;
+					if (num2 == 1)
+					{
+						Exception ex2 = (Exception)_003C_003E7__wrap2;
+						Log.Instance.ErrorWithStack((ELogModule)230, (ELogAuthor)124, "实体拍照目标预览创建失败", ex2, default(ReadOnlySpan<(string, object)>));
+						val = _003Citem_003E5__2.DestroyAsync().GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 2);
+							_003C_003Eu__2 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateTargetPhotoAsync_003Ed__13>(ref val, ref this);
+							return;
+						}
+						goto IL_01fd;
+					}
+					goto IL_0205;
+					IL_01fd:
+					val.GetResult();
+					goto IL_0205;
+					IL_0205:
+					_003C_003E7__wrap2 = null;
+					end_IL_0025:;
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						photographEntityPanel.IsCreatingTargetPhoto = false;
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003Citem_003E5__2 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003Citem_003E5__2 = null;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
 	}
 
 	private GenericLayoutNew<EntityInfoItem>? InfoLayout;
 
 	private UUIItem? FatherIcon;
+
+	private GeographPhotoItem? TargetPhotoItem;
+
+	private bool IsCreatingTargetPhoto;
+
+	private bool IsTargetPhotoDisposed;
+
+	private string? TargetPhotoPath;
 
 	private readonly Dictionary<string, int> MissionsInfoMap = new Dictionary<string, int>();
 
@@ -38,7 +242,8 @@ public class PhotographEntityPanel : UiPanelBase
 			(2, typeof(UUIItem)),
 			(3, typeof(UUIItem)),
 			(4, typeof(UUIItem)),
-			(5, typeof(UUIItem))
+			(5, typeof(UUIItem)),
+			(6, typeof(UUIItem))
 		};
 	}
 
@@ -48,10 +253,63 @@ public class PhotographEntityPanel : UiPanelBase
 		InfoLayout = new GenericLayoutNew<EntityInfoItem>((UUILayoutBase)(object)GetVerticalLayout(1), CreateInfoItem);
 		FatherIcon = GetItem(5);
 		UniTaskExtensions.Forget(PhotographController.Instance.CloseBlackScreen());
+		PhotographController.Instance.TargetPreviewChanged += RefreshTargetPhoto;
+		RefreshTargetPhoto();
+	}
+
+	private void RefreshTargetPhoto()
+	{
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		if (IsTargetPhotoDisposed || IsDestroyOrDestroying)
+		{
+			return;
+		}
+		TargetPhotoPath = PhotographController.Instance.GetTargetPreviewImagePath();
+		UUIItem item = GetItem(6);
+		if (item == null || !((UnrealObject)item).IsValid())
+		{
+			return;
+		}
+		item.SetUIActive(!string.IsNullOrEmpty(TargetPhotoPath));
+		if (!string.IsNullOrEmpty(TargetPhotoPath))
+		{
+			if (TargetPhotoItem != null)
+			{
+				TargetPhotoItem.SetPhotoPath(TargetPhotoPath);
+			}
+			else if (!IsCreatingTargetPhoto)
+			{
+				UniTaskExtensions.Forget(CreateTargetPhotoAsync(item));
+			}
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CCreateTargetPhotoAsync_003Ed__13))]
+	private UniTask CreateTargetPhotoAsync(UUIItem parent)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CCreateTargetPhotoAsync_003Ed__13 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.parent = parent;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CCreateTargetPhotoAsync_003Ed__13>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnBeforeDestroy()
 	{
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		IsTargetPhotoDisposed = true;
+		PhotographController.Instance.TargetPreviewChanged -= RefreshTargetPhoto;
+		GeographPhotoItem? targetPhotoItem = TargetPhotoItem;
+		if (targetPhotoItem != null)
+		{
+			UniTaskExtensions.Forget<bool>(targetPhotoItem.DestroyAsync());
+		}
+		TargetPhotoItem = null;
 		if (InfoLayout != null)
 		{
 			InfoLayout.ClearChildren();
@@ -69,7 +327,7 @@ public class PhotographEntityPanel : UiPanelBase
 		int count = infoList.Count;
 		for (int i = 0; i < count; i++)
 		{
-			MissionsInfoMap.Add(infoList[i].Text, i);
+			MissionsInfoMap.TryAdd(infoList[i].Text, i);
 		}
 		InfoLayout.RebuildLayoutByDataNew(infoList);
 	}
@@ -99,7 +357,7 @@ public class PhotographEntityPanel : UiPanelBase
 				UniTaskExtensions.Forget(entityIconItem.CreateByActorAsync(((UActorComponent)entityIconItem.GetItsItem()).GetOwner()));
 				if (entityIconItem == null)
 				{
-					Log.Instance.Info((ELogModule)227, (ELogAuthor)46, "tempUiItem为空", new ReadOnlySpan<(string, object)>(("名称：", (object)position2.Id)));
+					Log.Instance.Info((ELogModule)230, (ELogAuthor)46, "tempUiItem为空", new ReadOnlySpan<(string, object)>(("名称：", (object)position2.Id)));
 					continue;
 				}
 				entityIconItem.SetUiActive(visibility: true);
@@ -161,7 +419,7 @@ public class PhotographEntityPanel : UiPanelBase
 			return;
 		}
 		bool value = false;
-		if (node.RangeEntity != 0 && PhotographController.Instance.PhotoMissionFinishMap.TryGetValue(node.RangeEntity, out value))
+		if (PhotographController.Instance.PhotoMissionFinishMap.TryGetValue(PhotoNodeKey.Create(node), out value))
 		{
 			entityIcon.UpdateNowIcon((!value) ? ESprColor.Yellow : ESprColor.Green);
 		}

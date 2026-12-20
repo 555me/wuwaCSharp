@@ -11,7 +11,7 @@ public sealed class MatchFailNotify : IMessage<MatchFailNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReasonFieldNumber = 2;
+	public const int ReasonFieldNumber = 11;
 
 	private MatchFailReason reason_;
 
@@ -126,7 +126,7 @@ public sealed class MatchFailNotify : IMessage<MatchFailNotify>, IMessage, IEqua
 	{
 		if (Reason != MatchFailReason.TimeOut)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MatchFailNotify : IMessage<MatchFailNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

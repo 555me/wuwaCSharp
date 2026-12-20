@@ -176,7 +176,7 @@ public class FlowActionSetPlotMode : FlowActionBase
 					Vector val2 = Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
 					if (CS_0024_003C_003E8__locals8.Context?.Pos == null)
 					{
-						Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "无剧情保底坐标点", new ReadOnlySpan<(string, object)>(("curPos", (object)val2)));
+						Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "无剧情保底坐标点", new ReadOnlySpan<(string, object)>(("curPos", (object)val2)));
 					}
 					else
 					{
@@ -186,10 +186,10 @@ public class FlowActionSetPlotMode : FlowActionBase
 						buffer[0] = ("dist", num2);
 						buffer[1] = ("cur", val2);
 						buffer[2] = ("target", CS_0024_003C_003E8__locals8.Context.Pos);
-						instance.Info((ELogModule)112, (ELogAuthor)27, "剧情坐标检查", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)115, (ELogAuthor)27, "剧情坐标检查", (ReadOnlySpan<(string, object)>)buffer);
 						if (num2 > 3000.0)
 						{
-							Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "剧情前保底传送 -开始", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "剧情前保底传送 -开始", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals8.TeleportPromise = new CustomPromise();
 							FlowNetworks.RequestSafeTeleport(CS_0024_003C_003E8__locals8.Context.FlowIncId, (bool result) =>
 							{
@@ -488,7 +488,7 @@ public class FlowActionSetPlotMode : FlowActionBase
 				if (!PlotModel.Instance.HasLoadEventType)
 				{
 					UniTaskCompletionSource promise = new UniTaskCompletionSource();
-					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)14), (Action)(() =>
+					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)17), (Action)(() =>
 					{
 						PlotModel.Instance.HasLoadEventType = true;
 						promise.TrySetResult();
@@ -832,7 +832,7 @@ public class FlowActionSetPlotMode : FlowActionBase
 					{
 						ActionInfo = new ActionInfo
 						{
-							Name = (EAction)181,
+							Name = (EAction)185,
 							Params = (ActionParams)(object)flowActionSetPlotMode.NeedFade
 						}
 					};
@@ -1146,11 +1146,11 @@ public class FlowActionSetPlotMode : FlowActionBase
 		buffer[0] = ("Level", val2.Mode);
 		buffer[1] = ("ChangeRole", val2.IsSwitchMainRole);
 		buffer[2] = ("DisableAutoFadeOut", val2.DisableAutoFadeOut);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "SetPlotMode", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "SetPlotMode", (ReadOnlySpan<(string, object)>)buffer);
 		UiParam? uiParam = Context.UiParam;
 		if (uiParam != null && uiParam.ViewName.HasValue && !UiManager.Instance.IsViewShow(Context.UiParam.ViewName.Value))
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "剧情界面所依赖的界面未打开，本段剧情跳过", new ReadOnlySpan<(string, object)>(("ViewName", (object)Context.UiParam.ViewName)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "剧情界面所依赖的界面未打开，本段剧情跳过", new ReadOnlySpan<(string, object)>(("ViewName", (object)Context.UiParam.ViewName)));
 			Context.IsBackground = true;
 			FinishExecute(isSuccess: true);
 			return;
@@ -1302,7 +1302,7 @@ public class FlowActionSetPlotMode : FlowActionBase
 
 	private void OnTeleportComplete(TeleportContext? context = null)
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "剧情前保底传送 -结束", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "剧情前保底传送 -结束", default(ReadOnlySpan<(string, object)>));
 		CustomPromise? teleportPromise = TeleportPromise;
 		TeleportPromise = null;
 		teleportPromise.SetResult();

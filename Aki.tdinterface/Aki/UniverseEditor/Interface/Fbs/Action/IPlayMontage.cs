@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -87,11 +86,6 @@ public struct IPlayMontage : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlayMontage GetRootAsIPlayMontage(ByteBuffer _bb)
 	{
 		return GetRootAsIPlayMontage(_bb, default);
@@ -113,132 +107,5 @@ public struct IPlayMontage : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetExpressionMontageBytes()
-	{
-		return __p.__vector_as_span<byte>(8, 1);
-	}
-
-	public byte[] GetExpressionMontageArray()
-	{
-		return __p.__vector_as_array<byte>(8);
-	}
-
-	public Span<byte> GetMouthSequenceBytes()
-	{
-		return __p.__vector_as_span<byte>(10, 1);
-	}
-
-	public byte[] GetMouthSequenceArray()
-	{
-		return __p.__vector_as_array<byte>(10);
-	}
-
-	public static Offset<IPlayMontage> CreateIPlayMontage(FlatBufferBuilder builder, int EntityId = 0, Offset<IActionMontage> ActionMontageOffset = default(Offset<IActionMontage>), StringOffset ExpressionMontageOffset = default(StringOffset), StringOffset MouthSequenceOffset = default(StringOffset), int Duration = 0, byte NullMask = 0)
-	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(6);
-		AddDuration(builder, Duration);
-		AddMouthSequence(builder, MouthSequenceOffset);
-		AddExpressionMontage(builder, ExpressionMontageOffset);
-		AddActionMontage(builder, ActionMontageOffset);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		return EndIPlayMontage(builder);
-	}
-
-	public static void StartIPlayMontage(FlatBufferBuilder builder)
-	{
-		builder.StartTable(6);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddActionMontage(FlatBufferBuilder builder, Offset<IActionMontage> actionMontageOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, actionMontageOffset.Value, 0);
-	}
-
-	public static void AddExpressionMontage(FlatBufferBuilder builder, StringOffset expressionMontageOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, expressionMontageOffset.Value, 0);
-	}
-
-	public static void AddMouthSequence(FlatBufferBuilder builder, StringOffset mouthSequenceOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, mouthSequenceOffset.Value, 0);
-	}
-
-	public static void AddDuration(FlatBufferBuilder builder, int duration)
-	{
-		builder.AddInt(4, duration, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(5, nullMask, (byte)0);
-	}
-
-	public static Offset<IPlayMontage> EndIPlayMontage(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlayMontage>(builder.EndTable());
-	}
-
-	public IPlayMontageT UnPack()
-	{
-		IPlayMontageT playMontageT = new IPlayMontageT();
-		UnPackTo(playMontageT);
-		return playMontageT;
-	}
-
-	public void UnPackTo(IPlayMontageT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.ActionMontage = (ActionMontage.HasValue ? ActionMontage.Value.UnPack() : null);
-		_o.ExpressionMontage = ExpressionMontage;
-		_o.MouthSequence = MouthSequence;
-		_o.Duration = Duration;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPlayMontage> Pack(FlatBufferBuilder builder, IPlayMontageT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IActionMontage> actionMontageOffset = ((_o.ActionMontage == null) ? default(Offset<IActionMontage>) : IActionMontage.Pack(builder, _o.ActionMontage));
-		StringOffset expressionMontageOffset = ((_o.ExpressionMontage == null) ? default(StringOffset) : builder.CreateString(_o.ExpressionMontage));
-		StringOffset mouthSequenceOffset = ((_o.MouthSequence == null) ? default(StringOffset) : builder.CreateString(_o.MouthSequence));
-		return CreateIPlayMontage(builder, _o.EntityId, actionMontageOffset, expressionMontageOffset, mouthSequenceOffset, _o.Duration, _o.NullMask);
 	}
 }

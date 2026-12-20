@@ -45,6 +45,16 @@ public class BlackScreenFadeView : UiPanelBase
 
 	private UUITexture? TextureWidget2;
 
+	private bool IsTransitionImageMode;
+
+	private bool IsTransitionImageReady;
+
+	private bool HasOriginTexture2;
+
+	private UTexture? OriginTexture2;
+
+	private int TransitionImageVersion;
+
 	private const float GUARANTEED_TIME = 10000f;
 
 	private const float MAX_FADE_VALUE = 0.9f;
@@ -90,6 +100,7 @@ public class BlackScreenFadeView : UiPanelBase
 		FadeInAlphaFloor = 0f;
 		FullFadeTime = 0f;
 		FadeTime = 0f;
+		ClearTransitionImage();
 		TextureWidget = null;
 		TextureWidget2 = null;
 		RemoveTick(TickIdFade);
@@ -102,16 +113,17 @@ public class BlackScreenFadeView : UiPanelBase
 	{
 		if (IsFadeIn)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "黑幕FadeIn结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "黑幕FadeIn结束", default(ReadOnlySpan<(string, object)>));
 			LevelLoadingModel.Instance.FinishCameraShowPromise();
 			return;
 		}
-		Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "黑幕FadeOut结束", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "黑幕FadeOut结束", default(ReadOnlySpan<(string, object)>));
 		LevelLoadingModel.Instance.FinishCameraHidePromise();
 		SetActive(visibility: false);
+		ClearTransitionImage();
 		BlackScreenFadeController.Instance.NeedInputDis = false;
 		InputDistributeModel.Instance.RefreshInputDistributeTag();
-		Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "黑幕输入恢复", new ReadOnlySpan<(string, object)>(("BlackScreenFadeController.NeedInputDis", (object)BlackScreenFadeController.Instance.NeedInputDis)));
+		Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "黑幕输入恢复", new ReadOnlySpan<(string, object)>(("BlackScreenFadeController.NeedInputDis", (object)BlackScreenFadeController.Instance.NeedInputDis)));
 		UiManager.Instance.RemoveOpenViewCheckFunction(EUiViewName.All, BlackScreenFadeController.Instance.CheckCanOpen);
 		EventSystem.Instance.Emit(EEventName.OnBlackFadeScreenFinish);
 		GameSettingsDeviceRender.Instance.CancelTemporaryDisableFrameGeneration("BlackScreen");
@@ -137,7 +149,7 @@ public class BlackScreenFadeView : UiPanelBase
 
 	private void UpdateTextureWidgetVisibility()
 	{
-		if (PlotModel.Instance.LastPlotColor == 1)
+		if (IsTransitionImageMode || PlotModel.Instance.LastPlotColor == 1)
 		{
 			UUITexture? textureWidget = TextureWidget;
 			if (textureWidget != null)
@@ -266,8 +278,8 @@ public class BlackScreenFadeView : UiPanelBase
 		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0005: Invalid comparison between Unknown and I4
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)screenType != 0)
 		{
 			if ((int)screenType == 1)
@@ -289,10 +301,13 @@ public class BlackScreenFadeView : UiPanelBase
 			}
 			PlotModel.Instance.LastPlotColor = 0;
 		}
-		UUITexture? textureWidget3 = TextureWidget2;
-		if (textureWidget3 != null)
+		if (!IsTransitionImageMode)
 		{
-			((UUIItem)textureWidget3).SetColor(ColorUtils.ColorBlack);
+			UUITexture? textureWidget3 = TextureWidget2;
+			if (textureWidget3 != null)
+			{
+				((UUIItem)textureWidget3).SetColor(ColorUtils.ColorBlack);
+			}
 		}
 	}
 
@@ -302,8 +317,8 @@ public class BlackScreenFadeView : UiPanelBase
 		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0005: Invalid comparison between Unknown and I4
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)screenType != 0)
 		{
 			if ((int)screenType == 1)
@@ -325,10 +340,13 @@ public class BlackScreenFadeView : UiPanelBase
 			}
 			PlotModel.Instance.LastPlotColor = 0;
 		}
-		UUITexture? textureWidget3 = TextureWidget2;
-		if (textureWidget3 != null)
+		if (!IsTransitionImageMode)
 		{
-			((UUIItem)textureWidget3).SetColor(ColorUtils.ColorBlack);
+			UUITexture? textureWidget3 = TextureWidget2;
+			if (textureWidget3 != null)
+			{
+				((UUIItem)textureWidget3).SetColor(ColorUtils.ColorBlack);
+			}
 		}
 		UpdateTextureWidgetVisibility();
 	}
@@ -354,10 +372,13 @@ public class BlackScreenFadeView : UiPanelBase
 			int num2 = ConfigCommonParamById.GetIntConfig("BlackScreenFadeLerpFullTime") ?? 3;
 			LerpTime = num2 * 1000;
 			FullLerpTime = num2 * 1000;
-			UUITexture? textureWidget = TextureWidget;
-			if (textureWidget != null)
+			if (!IsTransitionImageMode)
 			{
-				((UUIItem)textureWidget).SetUIActive(true);
+				UUITexture? textureWidget = TextureWidget;
+				if (textureWidget != null)
+				{
+					((UUIItem)textureWidget).SetUIActive(true);
+				}
 			}
 			return true;
 		}
@@ -385,15 +406,16 @@ public class BlackScreenFadeView : UiPanelBase
 
 	private void ExpandBackTexture()
 	{
+		float num = ((IsTransitionImageMode && IsTransitionImageReady) ? 1f : 3f);
 		UUITexture? textureWidget = TextureWidget2;
 		if (textureWidget != null)
 		{
-			((UUIItem)textureWidget).SetWidth(RootItem.GetWidth() * 3f);
+			((UUIItem)textureWidget).SetWidth(RootItem.GetWidth() * num);
 		}
 		UUITexture? textureWidget2 = TextureWidget2;
 		if (textureWidget2 != null)
 		{
-			((UUIItem)textureWidget2).SetHeight(RootItem.GetHeight() * 3f);
+			((UUIItem)textureWidget2).SetHeight(RootItem.GetHeight() * num);
 		}
 	}
 
@@ -461,10 +483,124 @@ public class BlackScreenFadeView : UiPanelBase
 		return (EFadeInScreenShowType)(color.Equals(ColorUtils.ColorBlack) ? 1 : 0);
 	}
 
+	public void PrepareTransitionImage(string path)
+	{
+		if (TextureWidget2 == null)
+		{
+			return;
+		}
+		ClearTransitionImage();
+		OriginTexture2 = ((UUITextureBase)TextureWidget2).GetTexture();
+		HasOriginTexture2 = true;
+		int version = ++TransitionImageVersion;
+		Log.Instance.Info((ELogModule)218, (ELogAuthor)75, "预加载衔接图", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+		SetTextureByPath(path, TextureWidget2, null, (bool result) =>
+		{
+			if (version != TransitionImageVersion)
+			{
+				if (TextureWidget2 != null && !HasOriginTexture2)
+				{
+					((UUITextureBase)TextureWidget2).SetTexture(OriginTexture2);
+				}
+			}
+			else if (!result)
+			{
+				Log.Instance.Error((ELogModule)218, (ELogAuthor)75, "衔接图加载失败,按纯黑黑幕处理", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+			}
+			else
+			{
+				IsTransitionImageReady = true;
+				if (IsTransitionImageMode)
+				{
+					ShowTransitionImage();
+				}
+			}
+		});
+	}
+
+	public void ApplyTransitionImage()
+	{
+		if (HasOriginTexture2)
+		{
+			IsTransitionImageMode = true;
+			UUITexture? textureWidget = TextureWidget;
+			if (textureWidget != null)
+			{
+				((UUIItem)textureWidget).SetUIActive(false);
+			}
+			if (IsTransitionImageReady)
+			{
+				ShowTransitionImage();
+			}
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)75, "进入衔接图模式", new ReadOnlySpan<(string, object)>(("Ready", (object)IsTransitionImageReady)));
+		}
+	}
+
+	public void CancelPreparedTransitionImage()
+	{
+		if (!IsTransitionImageMode)
+		{
+			ClearTransitionImage();
+		}
+	}
+
+	private void ShowTransitionImage()
+	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		if (TextureWidget2 != null)
+		{
+			float alpha = ((UUIItem)TextureWidget2).GetAlpha();
+			((UUIItem)TextureWidget2).SetColor(ColorUtils.ColorWhile);
+			((UUIItem)TextureWidget2).SetAlpha(alpha);
+			ExpandBackTexture();
+			UpdateTransitionImageUV();
+		}
+	}
+
+	private void UpdateTransitionImageUV()
+	{
+		if (TextureWidget2 != null)
+		{
+			LguiUtil.Instance.SetTextureFillViewUV(TextureWidget2, ((UUIItem)TextureWidget2).GetWidth(), ((UUIItem)TextureWidget2).GetHeight(), RootItem.GetWidth(), RootItem.GetHeight());
+		}
+	}
+
+	private void ClearTransitionImage()
+	{
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		if (HasOriginTexture2)
+		{
+			TransitionImageVersion++;
+			if (TextureWidget2 != null)
+			{
+				float alpha = ((UUIItem)TextureWidget2).GetAlpha();
+				((UUITextureBase)TextureWidget2).SetTexture(OriginTexture2);
+				TextureWidget2.SetUVRect(new FVector4(0f, 0f, 1f, 1f));
+				((UUIItem)TextureWidget2).SetColor(ColorUtils.ColorBlack);
+				((UUIItem)TextureWidget2).SetAlpha(alpha);
+			}
+			bool isTransitionImageMode = IsTransitionImageMode;
+			IsTransitionImageMode = false;
+			IsTransitionImageReady = false;
+			HasOriginTexture2 = false;
+			if (isTransitionImageMode)
+			{
+				ExpandBackTexture();
+				UpdateTextureWidgetVisibility();
+			}
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)75, "还原衔接图", new ReadOnlySpan<(string, object)>(("wasMode", (object)isTransitionImageMode)));
+		}
+	}
+
 	private void OnUiViewPortSizeChanged()
 	{
 		ExpandBackTexture();
 		SetAspect(PlotModel.Instance.BlackScreenNowAspect);
+		if (IsTransitionImageMode && IsTransitionImageReady)
+		{
+			UpdateTransitionImageUV();
+		}
 	}
 
 	private void OnMovieModeAspectOffsetUpdate(IMovieModeAspectOffset offset)

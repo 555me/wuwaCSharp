@@ -76,7 +76,7 @@ public class PlotAvg
 					}
 					goto IL_0114;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] 角色进场失败，角色已存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] 角色进场失败，角色已存在", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_0114:
@@ -249,7 +249,7 @@ public class PlotAvg
 					}
 					goto IL_00a5;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] 角色退场失败，角色不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] 角色退场失败，角色不存在", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_00a5:
@@ -332,7 +332,7 @@ public class PlotAvg
 				}
 				if (!plotAvg.CharacterMap.TryGetValue(context.CharacterId, out PlotAvgCharacter value))
 				{
-					Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] 角色移动失败，角色不存在", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] 角色移动失败，角色不存在", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -351,7 +351,7 @@ public class PlotAvg
 						}
 						goto IL_00ec;
 					}
-					Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] 角色移动失败，目标位置与当前位置相同", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] 角色移动失败，目标位置与当前位置相同", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_00ec:
@@ -437,7 +437,7 @@ public class PlotAvg
 					}
 					goto IL_009a;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] PerformHandler 未设置，跳过角色进场表现", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] PerformHandler 未设置，跳过角色进场表现", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_009a:
 				val.GetResult();
@@ -522,7 +522,7 @@ public class PlotAvg
 					}
 					goto IL_009a;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] PerformHandler 未设置，跳过角色退场表现", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] PerformHandler 未设置，跳过角色退场表现", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_009a:
 				val.GetResult();
@@ -607,7 +607,7 @@ public class PlotAvg
 					}
 					goto IL_009a;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] PerformHandler 未设置，跳过角色移动表现", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] PerformHandler 未设置，跳过角色移动表现", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_009a:
 				val.GetResult();
@@ -755,14 +755,14 @@ public class PlotAvg
 		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
 		if (!CharacterMap.TryGetValue(characterId, out PlotAvgCharacter value))
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] 角色动画失败，角色不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] 角色动画失败，角色不存在", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (value.AnimationType != animationType)
 		{
 			value.AnimationType = animationType;
 			if (PerformHandler == null)
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)44, "[PlotAvg] PerformHandler 未设置，跳过角色动画表现", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)44, "[PlotAvg] PerformHandler 未设置，跳过角色动画表现", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -824,7 +824,7 @@ public class PlotAvg
 		ShowTalk val = null;
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name == 85)
+			if ((int)item.Name == 87)
 			{
 				ActionParams val2 = item.Params;
 				val = (ShowTalk)(object)((val2 is ShowTalk) ? val2 : null);
@@ -887,7 +887,7 @@ public class PlotAvg
 		//IL_000b: Invalid comparison between Unknown and I4
 		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Expected Obj, but got Unknown
-		if ((int)actionInfo.Name == 390)
+		if ((int)actionInfo.Name == 395)
 		{
 			AvgPlayRoleAction avgPlayRoleAction = (AvgPlayRoleAction)actionInfo.Params;
 			CollectCharactersFromRoleActions(avgPlayRoleAction, characterIdSet);

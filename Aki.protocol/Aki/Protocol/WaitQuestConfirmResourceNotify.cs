@@ -13,9 +13,9 @@ public sealed class WaitQuestConfirmResourceNotify : IMessage<WaitQuestConfirmRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LackResourceQuestIdsFieldNumber = 5;
+	public const int LackResourceQuestIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_lackResourceQuestIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_lackResourceQuestIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> lackResourceQuestIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class WaitQuestConfirmResourceNotify : IMessage<WaitQuestConfirmRe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40 && num != 42)
+			if (num != 120 && num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

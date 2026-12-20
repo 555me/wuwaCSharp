@@ -440,6 +440,14 @@ public class GameSettingsDefine : IStaticVariableResetter
 		DumpCallback = () => "[DumpVoicePackManager]this is just a switch entry"
 	};
 
+	private readonly GameSettings BlockNonCombatMechaVoice = new GameSettings
+	{
+		GameSettingId = EFunction.BlockNonCombatMechaVoice,
+		GetCallbackOrGlobalKey = ELocalStorageGlobalKey.BlockNonCombatMechaVoice,
+		ApplyCallback = (int value, EGameSettingsApplyReason reason) => GameSettingsUtils.ApplyBlockNonCombatMechaVoice(value),
+		DumpCallback = () => $"[BlockNonCombatMechaVoice] {GameSettingsUtils.IsNonCombatMechaVoiceBlocked}"
+	};
+
 	public GameSettings adviceSetting = new GameSettings
 	{
 		GameSettingId = EFunction.ADVICESETTING,
@@ -691,6 +699,22 @@ public class GameSettingsDefine : IStaticVariableResetter
 		DumpCallback = () => "[DumpJoystickShakeType]no way to dump"
 	};
 
+	public GameSettings gamepadSpeakerSwitch = new GameSettings
+	{
+		GameSettingId = EFunction.GamepadSpeakerSwitch,
+		GetCallbackOrGlobalKey = ELocalStorageGlobalKey.GamepadSpeakerSwitch,
+		ApplyCallback = (int value, EGameSettingsApplyReason reason) => GameSettingsUtils.ApplyGamepadSpeakerSwitch(value),
+		DumpCallback = () => "[DumpGamepadSpeakerSwitch]no way to dump"
+	};
+
+	public GameSettings gamepadSpeakerVolume = new GameSettings
+	{
+		GameSettingId = EFunction.GamepadSpeakerVolume,
+		GetCallbackOrGlobalKey = ELocalStorageGlobalKey.GamepadSpeakerVolume,
+		ApplyCallback = (int value, EGameSettingsApplyReason reason) => GameSettingsUtils.ApplyGamepadSpeakerVolume(value),
+		DumpCallback = () => "[DumpGamepadSpeakerVolume]no way to dump"
+	};
+
 	public GameSettings walkOrRunRate = new GameSettings
 	{
 		GameSettingId = EFunction.WalkOrRunRate,
@@ -914,6 +938,30 @@ public class GameSettingsDefine : IStaticVariableResetter
 		GetCallbackOrGlobalKey = ELocalStorageGlobalKey.FlyControlMode,
 		ApplyCallback = (int value, EGameSettingsApplyReason reason) => true,
 		DumpCallback = () => "[DumpFlyControlMode]same to getter"
+	};
+
+	public GameSettings mechaFlyDefaultControlMode = new GameSettings
+	{
+		GameSettingId = EFunction.MechaFlyDefaultControlMode,
+		GetCallbackOrGlobalKey = ELocalStorageGlobalKey.MechaFlyDefaultControlMode,
+		ApplyCallback = (int value, EGameSettingsApplyReason reason) => true,
+		DumpCallback = () => "[DumpMechaFlyDefaultControlMode]same to getter"
+	};
+
+	public GameSettings mechaFlySprintToggle = new GameSettings
+	{
+		GameSettingId = EFunction.MechaFlySprintToggle,
+		GetCallbackOrGlobalKey = ELocalStorageGlobalKey.MechaFlySprintToggle,
+		ApplyCallback = (int value, EGameSettingsApplyReason reason) => true,
+		DumpCallback = () => "[DumpMechaFlySprintToggle]same to getter"
+	};
+
+	public GameSettings mechaFlyVerticalInputRevert = new GameSettings
+	{
+		GameSettingId = EFunction.MechaFlyVerticalInputRevert,
+		GetCallbackOrGlobalKey = ELocalStorageGlobalKey.MechaFlyVerticalInputRevert,
+		ApplyCallback = (int value, EGameSettingsApplyReason reason) => true,
+		DumpCallback = () => "[DumpMechaFlyVerticalInputRevert]same to getter"
 	};
 
 	public GameSettings dolbyAtmos = new GameSettings
@@ -1436,6 +1484,13 @@ public class GameSettingsDefine : IStaticVariableResetter
 		DumpCallback = () => "[motorMobileButtonCustom]this is just a switch entry"
 	};
 
+	public GameSettings mechaMobileButtonCustom = new GameSettings
+	{
+		GameSettingId = EFunction.MechaMobileButtonCustom,
+		GetCallbackOrGlobalKey = (Func<int>)(() => 0),
+		DumpCallback = () => "[mechaMobileButtonCustom]this is just a switch entry"
+	};
+
 	public GameSettings motorMobileButtonLayout = new GameSettings
 	{
 		GameSettingId = EFunction.MotorMobileButtonLayout,
@@ -1738,6 +1793,10 @@ public class GameSettingsDefine : IStaticVariableResetter
 				gameSettingsDefine.voiceRoleCustomManager
 			},
 			{
+				EFunction.BlockNonCombatMechaVoice,
+				gameSettingsDefine.BlockNonCombatMechaVoice
+			},
+			{
 				EFunction.ADVICESETTING,
 				gameSettingsDefine.adviceSetting
 			},
@@ -1808,6 +1867,14 @@ public class GameSettingsDefine : IStaticVariableResetter
 			{
 				EFunction.JoystickShakeType,
 				gameSettingsDefine.joystickShakeType
+			},
+			{
+				EFunction.GamepadSpeakerSwitch,
+				gameSettingsDefine.gamepadSpeakerSwitch
+			},
+			{
+				EFunction.GamepadSpeakerVolume,
+				gameSettingsDefine.gamepadSpeakerVolume
 			},
 			{
 				EFunction.WalkOrRunRate,
@@ -1932,6 +1999,18 @@ public class GameSettingsDefine : IStaticVariableResetter
 			{
 				EFunction.FlyControlMode,
 				gameSettingsDefine.flyControlMode
+			},
+			{
+				EFunction.MechaFlyDefaultControlMode,
+				gameSettingsDefine.mechaFlyDefaultControlMode
+			},
+			{
+				EFunction.MechaFlySprintToggle,
+				gameSettingsDefine.mechaFlySprintToggle
+			},
+			{
+				EFunction.MechaFlyVerticalInputRevert,
+				gameSettingsDefine.mechaFlyVerticalInputRevert
 			},
 			{
 				EFunction.DOLBYATOMS,
@@ -2120,6 +2199,10 @@ public class GameSettingsDefine : IStaticVariableResetter
 			{
 				EFunction.MotorMobileButtonCustom,
 				gameSettingsDefine.motorMobileButtonCustom
+			},
+			{
+				EFunction.MechaMobileButtonCustom,
+				gameSettingsDefine.mechaMobileButtonCustom
 			},
 			{
 				EFunction.MotorMobileButtonLayout,

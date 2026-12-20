@@ -52,16 +52,16 @@ public class MailController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20632, (Action<IMessage, CallbackStatus>)OnMailInfosNotify);
-		Net.Instance.Register((ENotifyMessageId)29079, (Action<IMessage, CallbackStatus>)OnMailDeleteNotify);
-		Net.Instance.Register((ENotifyMessageId)21273, (Action<IMessage, CallbackStatus>)OnMailAddNotify);
+		Net.Instance.Register((ENotifyMessageId)21469, (Action<IMessage, CallbackStatus>)OnMailInfosNotify);
+		Net.Instance.Register((ENotifyMessageId)20782, (Action<IMessage, CallbackStatus>)OnMailDeleteNotify);
+		Net.Instance.Register((ENotifyMessageId)24863, (Action<IMessage, CallbackStatus>)OnMailAddNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20632);
-		Net.Instance.UnRegister((ENotifyMessageId)29079);
-		Net.Instance.UnRegister((ENotifyMessageId)21273);
+		Net.Instance.UnRegister((ENotifyMessageId)21469);
+		Net.Instance.UnRegister((ENotifyMessageId)20782);
+		Net.Instance.UnRegister((ENotifyMessageId)24863);
 	}
 
 	private static void OnMailInfosNotify(IMessage? msg, CallbackStatus? status)
@@ -69,12 +69,12 @@ public class MailController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		MailInfosNotify val = (MailInfosNotify)msg;
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件控制器：OnMailInfosNotify [Mail]6100 Mails response, length: ", new ReadOnlySpan<(string, object)>(("response.MailInfos.length", (object)val.MailInfos.Count)));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件控制器：OnMailInfosNotify [Mail]6100 Mails response, length: ", new ReadOnlySpan<(string, object)>(("response.MailInfos.length", (object)val.MailInfos.Count)));
 		foreach (PbMailInfo mailInfo in val.MailInfos)
 		{
 			if (MailModel.Instance.GetMailListLength() >= MailModel.Instance.GetMailCapacity())
 			{
-				Log.Instance.Error((ELogModule)56, (ELogAuthor)28, "[MailError]MailBox is fulfilled", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)58, (ELogAuthor)28, "[MailError]MailBox is fulfilled", default(ReadOnlySpan<(string, object)>));
 			}
 			MailModel.Instance.AddMail(mailInfo, reloadList: false);
 		}
@@ -92,7 +92,7 @@ public class MailController : UiControllerBase
 		MailDeleteNotify val = (MailDeleteNotify)msg;
 		string id = val.Id;
 		MailModel.Instance.DeleteMail(id);
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件控制器：OnMailDeleteNotify A mail was deleted, id: ", new ReadOnlySpan<(string, object)>(("deletingMailId", (object)id)));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件控制器：OnMailDeleteNotify A mail was deleted, id: ", new ReadOnlySpan<(string, object)>(("deletingMailId", (object)id)));
 		if (UiManager.Instance.IsViewShow(EUiViewName.MailContentView))
 		{
 			UiManager.Instance.CloseView(EUiViewName.MailContentView);
@@ -124,15 +124,15 @@ public class MailController : UiControllerBase
 		}
 		if (MailModel.Instance.GetMailListLength() >= MailModel.Instance.GetMailCapacity())
 		{
-			Log.Instance.Error((ELogModule)56, (ELogAuthor)28, "邮件控制器：MailBox is fulfilled!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)58, (ELogAuthor)28, "邮件控制器：MailBox is fulfilled!", default(ReadOnlySpan<(string, object)>));
 		}
 		PbMailInfo newMail = val.NewMail;
 		if (MailModel.Instance.GetMailInstanceById(newMail.Id) != null)
 		{
-			Log.Instance.Error((ELogModule)56, (ELogAuthor)28, "邮件控制器：This mail exist! id: ", new ReadOnlySpan<(string, object)>(("newMailInfo.Id", (object)newMail.Id)));
+			Log.Instance.Error((ELogModule)58, (ELogAuthor)28, "邮件控制器：This mail exist! id: ", new ReadOnlySpan<(string, object)>(("newMailInfo.Id", (object)newMail.Id)));
 			return;
 		}
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件控制器：OnMailAddNotify New mail added, id: ", new ReadOnlySpan<(string, object)>(("newMailInfo.Id", (object)newMail.Id)));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件控制器：OnMailAddNotify New mail added, id: ", new ReadOnlySpan<(string, object)>(("newMailInfo.Id", (object)newMail.Id)));
 		MailModel.Instance.AddMail(newMail);
 		MailModel.Instance.GetMailInstanceById(newMail.Id)?.SetAddReason((int)val.Reason);
 		MailModel.Instance.RefreshLocalNewMailMap();
@@ -190,8 +190,8 @@ public class MailController : UiControllerBase
 	{
 		MailReadRequest val = MailReadRequest.Create();
 		val.Id = mailId;
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件控制器：RequestReadMail 未阅读邮件，申请阅读", new ReadOnlySpan<(string, object)>(("mailId", (object)mailId)));
-		Net.Instance.Call((ERequestMessageId)20227, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件控制器：RequestReadMail 未阅读邮件，申请阅读", new ReadOnlySpan<(string, object)>(("mailId", (object)mailId)));
+		Net.Instance.Call((ERequestMessageId)18676, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0011: Expected Obj, but got Unknown
@@ -209,7 +209,7 @@ public class MailController : UiControllerBase
 		}
 		if ((int)response.ErrorCode != 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 23666);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 16001);
 			return;
 		}
 		MailData mailInstanceById = MailModel.Instance.GetMailInstanceById(response.Id);
@@ -222,7 +222,7 @@ public class MailController : UiControllerBase
 				mailInstanceById.IntervalExpiryTime = mailInstanceById.ExpiryTime;
 			}
 			MailModel.Instance.SetMailStatusByStatusCode(response.State, mailInstanceById);
-			Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件控制器：OnReadMailResponse 阅读选中，状态码", new ReadOnlySpan<(string, object)>(("response.State", (object)response.State)));
+			Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件控制器：OnReadMailResponse 阅读选中，状态码", new ReadOnlySpan<(string, object)>(("response.State", (object)response.State)));
 			EventSystem.Instance.Emit(EEventName.SelectedMail, response.Id, configId);
 			EventSystem.Instance.Emit(EEventName.SwitchUnfinishedFlag);
 		}
@@ -237,8 +237,8 @@ public class MailController : UiControllerBase
 		{
 			val.MailIds.Add(attachmentIds[i]);
 		}
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件控制器：RequestPickAttachment 申请领取附件", new ReadOnlySpan<(string, object)>(("attachmentIds", (object)val.MailIds)));
-		Net.Instance.Call((ERequestMessageId)15409, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件控制器：RequestPickAttachment 申请领取附件", new ReadOnlySpan<(string, object)>(("attachmentIds", (object)val.MailIds)));
+		Net.Instance.Call((ERequestMessageId)22282, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0011: Expected Obj, but got Unknown
@@ -281,7 +281,7 @@ public class MailController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 26747);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 19182);
 			}
 		}
 		else
@@ -301,7 +301,7 @@ public class MailController : UiControllerBase
 		MailFavoriteRequest val = MailFavoriteRequest.Create();
 		val.Id = mailId;
 		val.IsFavorite = isFavorite;
-		Net.Instance.Call((ERequestMessageId)20816, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25889, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -317,7 +317,7 @@ public class MailController : UiControllerBase
 				long expiryTime = MathUtils.Instance.LongToNumber(val2.ExpiryTime);
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17919);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24045);
 					onFailed?.Invoke();
 				}
 				else
@@ -351,8 +351,8 @@ public class MailController : UiControllerBase
 	{
 		MailDeleteRequest val = MailDeleteRequest.Create();
 		val.MailIds.AddRange((IEnumerable<string>)mailIds);
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件控制器：RequestDeleteMail请求删除邮件", new ReadOnlySpan<(string, object)>(("mailId", (object)mailIds)));
-		Net.Instance.Call((ERequestMessageId)23960, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件控制器：RequestDeleteMail请求删除邮件", new ReadOnlySpan<(string, object)>(("mailId", (object)mailIds)));
+		Net.Instance.Call((ERequestMessageId)27716, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -370,7 +370,7 @@ public class MailController : UiControllerBase
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)response.ErrorCode != 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 22089);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 28819);
 		}
 		else
 		{
@@ -382,7 +382,7 @@ public class MailController : UiControllerBase
 			{
 				MailModel.Instance.DeleteMail(successId);
 			}
-			Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件控制器：删除邮件", new ReadOnlySpan<(string, object)>(("邮件id", (object)response.SuccessIds)));
+			Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件控制器：删除邮件", new ReadOnlySpan<(string, object)>(("邮件id", (object)response.SuccessIds)));
 			GenericPromptController.Instance.ShowPromptByCode("MailDelete");
 			EventSystem.Instance.Emit(EEventName.DeletingMail, (IReadOnlyList<string>)response.SuccessIds);
 		}

@@ -1,8 +1,8 @@
 public class TagDynamicParams : ITagDynamicParams
 {
-	public int N { get; set; }
+	public long N { get; set; }
 
-	public int M { get; set; }
+	public long M { get; set; }
 
-	public int P { get; set; }
+	public long P { get; set; }
 }

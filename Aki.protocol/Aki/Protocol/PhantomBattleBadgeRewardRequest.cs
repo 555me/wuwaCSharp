@@ -13,13 +13,13 @@ public sealed class PhantomBattleBadgeRewardRequest : IMessage<PhantomBattleBadg
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int BadgeRewardIdFieldNumber = 8;
+	public const int BadgeRewardIdFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_badgeRewardId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_badgeRewardId_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> badgeRewardId_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class PhantomBattleBadgeRewardRequest : IMessage<PhantomBattleBadg
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
 		badgeRewardId_.WriteTo(ref output, _repeated_badgeRewardId_codec);
@@ -205,11 +205,11 @@ public sealed class PhantomBattleBadgeRewardRequest : IMessage<PhantomBattleBadg
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 32u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 64u:
-			case 66u:
+			case 120u:
+			case 122u:
 				badgeRewardId_.AddEntriesFrom(ref input, _repeated_badgeRewardId_codec);
 				break;
 			}

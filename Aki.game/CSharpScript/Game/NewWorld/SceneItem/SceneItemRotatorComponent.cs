@@ -11,6 +11,15 @@ namespace CSharpScript.Game.NewWorld.SceneItem;
 
 public class SceneItemRotatorComponent : EntityComponent
 {
+	private enum ERotatorRunPhase
+	{
+		None,
+		RotatingToStart,
+		PlayingRotationList
+	}
+
+	private const double START_ROTATION_TOLERANCE = 0.1;
+
 	private CreatureDataComponent? CreatureDataComp;
 
 	private SceneItemActorComponent? ActorComp;
@@ -45,6 +54,12 @@ public class SceneItemRotatorComponent : EntityComponent
 
 	private bool NeedTickOutside;
 
+	private ERotatorRunPhase RunPhase;
+
+	private int RotatingToStartStateId;
+
+	private bool IsStoppingForStateSwitch;
+
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedActivateInternal => true;
@@ -68,26 +83,29 @@ public class SceneItemRotatorComponent : EntityComponent
 			int tagIdByName = GameplayTagUtils.GetTagIdByName(item.State);
 			if (tagIdByName == 0)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 配置出错，找不到" + item.State + "对应的状态Id", new ReadOnlySpan<(string, object)>(("PbDataId", (object)CreatureDataComp?.GetPbDataId())));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 配置出错，找不到" + item.State + "对应的状态Id", new ReadOnlySpan<(string, object)>(("PbDataId", (object)CreatureDataComp?.GetPbDataId())));
 				return false;
 			}
-			List<IRotationConfig> list = ((item.RotationConfig != null && item.RotationConfig.Count > 0) ? item.RotationConfig : null);
-			List<IKeyRotatorConfig> list2 = ((item.KeyRotatorConfig != null && item.KeyRotatorConfig.Count > 0) ? item.KeyRotatorConfig : null);
-			if (list != null && list2 != null)
+			List<IRotationConfig> obj2 = ((item.RotationConfig != null && item.RotationConfig.Count > 0) ? item.RotationConfig : null);
+			List<IKeyRotatorConfig> list = ((item.KeyRotatorConfig != null && item.KeyRotatorConfig.Count > 0) ? item.KeyRotatorConfig : null);
+			List<IAxisAngleMethodConfig> axisAngleMethodConfig = item.AxisAngleMethodConfig;
+			List<IAxisAngleMethodConfig> list2 = ((axisAngleMethodConfig != null && axisAngleMethodConfig.Count > 0) ? item.AxisAngleMethodConfig : null);
+			int num = ((obj2 != null) ? 1 : 0) + ((list != null) ? 1 : 0) + ((list2 != null) ? 1 : 0);
+			if (num > 1)
 			{
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer[1] = ("State", item.State);
-				instance.Warn((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 该状态同时存在两种旋转配置列表，配置有误，跳过该状态的配置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 该状态同时存在多种旋转配置列表，配置有误，跳过该状态的配置", (ReadOnlySpan<(string, object)>)buffer);
 			}
-			else if (list == null && list2 == null)
+			else if (num == 0)
 			{
 				Log instance2 = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer2[1] = ("State", item.State);
-				instance2.Warn((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 该状态的旋转配置列表为空，跳过该状态的配置", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 该状态的旋转配置列表为空，跳过该状态的配置", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -117,14 +135,14 @@ public class SceneItemRotatorComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体缺少SceneItemActorComponent", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		if (ActorComp.Owner == null)
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance2.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体的SceneItemActorComponent.Owner不可用", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体的SceneItemActorComponent.Owner不可用", new ReadOnlySpan<(string, object)>(in reference2));
 			return false;
 		}
 		FName groupName = ((EntityComponent)this).Entity.GameBudgetConfig.GroupName;
@@ -148,7 +166,7 @@ public class SceneItemRotatorComponent : EntityComponent
 			{
 				Log instance3 = Log.Instance;
 				(string, object) reference3 = ("PbDataId", CreatureDataComp?.GetPbDataId());
-				instance3.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体Actor缺少KuroSceneItemMoveComponent，且动态创建失败", new ReadOnlySpan<(string, object)>(in reference3));
+				instance3.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体Actor缺少KuroSceneItemMoveComponent，且动态创建失败", new ReadOnlySpan<(string, object)>(in reference3));
 				return false;
 			}
 			UeMoveComp.Kuro_SetGravityDirect(ActorComp.ActorGravityDirectProxy.ToUeVectorOld());
@@ -163,7 +181,7 @@ public class SceneItemRotatorComponent : EntityComponent
 		{
 			Log instance4 = Log.Instance;
 			(string, object) reference4 = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance4.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体缺少SceneItemStateComponent", new ReadOnlySpan<(string, object)>(in reference4));
+			instance4.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体缺少SceneItemStateComponent", new ReadOnlySpan<(string, object)>(in reference4));
 			return false;
 		}
 		TagComp = ((EntityComponent)this).Entity.GetComponent<LevelTagComponent>();
@@ -171,7 +189,7 @@ public class SceneItemRotatorComponent : EntityComponent
 		{
 			Log instance5 = Log.Instance;
 			(string, object) reference5 = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance5.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体缺少LevelTagComponent", new ReadOnlySpan<(string, object)>(in reference5));
+			instance5.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体缺少LevelTagComponent", new ReadOnlySpan<(string, object)>(in reference5));
 			return false;
 		}
 		UeTickComp = ((EntityComponent)this).Entity.GetComponent<UeSceneItemMoveTickManagerComponent>();
@@ -179,7 +197,7 @@ public class SceneItemRotatorComponent : EntityComponent
 		{
 			Log instance6 = Log.Instance;
 			(string, object) reference6 = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance6.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", new ReadOnlySpan<(string, object)>(in reference6));
+			instance6.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 实体缺少UeSceneItemMoveTickManagerComponent", new ReadOnlySpan<(string, object)>(in reference6));
 			return false;
 		}
 		return true;
@@ -212,11 +230,14 @@ public class SceneItemRotatorComponent : EntityComponent
 		IsRotationDataInit = false;
 		CurStateTagId = 0;
 		PauseRotateStateId = 0;
+		RunPhase = ERotatorRunPhase.None;
+		RotatingToStartStateId = 0;
 		UKuroSceneItemMoveComponent? ueMoveComp = UeMoveComp;
 		if (ueMoveComp != null && ueMoveComp.IsRotating())
 		{
 			UeMoveComp.StopRotate((EKuroSceneItemStopRotateMethod)0, true);
 		}
+		ResetRotationRunState();
 	}
 
 	protected override void OnEnable()
@@ -238,7 +259,17 @@ public class SceneItemRotatorComponent : EntityComponent
 		{
 			List<IRotationConfig> list = ((val2.RotationConfig != null && val2.RotationConfig.Count > 0) ? val2.RotationConfig : null);
 			List<IKeyRotatorConfig> list2 = ((val2.KeyRotatorConfig != null && val2.KeyRotatorConfig.Count > 0) ? val2.KeyRotatorConfig : null);
-			IEnumerable<ICommonRotationConfig> enumerable = (IEnumerable<ICommonRotationConfig>)((list == null) ? ((IList)list2) : ((IList)list));
+			List<IAxisAngleMethodConfig> axisAngleMethodConfig = val2.AxisAngleMethodConfig;
+			List<IAxisAngleMethodConfig> list3 = ((axisAngleMethodConfig != null && axisAngleMethodConfig.Count > 0) ? val2.AxisAngleMethodConfig : null);
+			IEnumerable<ICommonRotationConfig> enumerable;
+			if (list != null)
+			{
+				enumerable = (IEnumerable<ICommonRotationConfig>)list;
+			}
+			else
+			{
+				enumerable = (IEnumerable<ICommonRotationConfig>)((list2 == null) ? ((IList)list3) : ((IList)list2));
+			}
 			if (enumerable == null)
 			{
 				continue;
@@ -311,6 +342,7 @@ public class SceneItemRotatorComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
+		ResetRotationRunState();
 		if (EventSystem.Instance.HasWithTarget<int, bool>(((EntityComponent)this).Entity, EEventName.OnSceneItemStateChange, OnSceneItemStateChange))
 		{
 			EventSystem.Instance.RemoveWithTarget<int, bool>(((EntityComponent)this).Entity, EEventName.OnSceneItemStateChange, OnSceneItemStateChange);
@@ -332,6 +364,18 @@ public class SceneItemRotatorComponent : EntityComponent
 		return true;
 	}
 
+	private void ResetRotationRunState()
+	{
+		RunPhase = ERotatorRunPhase.None;
+		RotatingToStartStateId = 0;
+		IsStoppingForStateSwitch = false;
+		UKuroSceneItemMoveComponent? ueMoveComp = UeMoveComp;
+		if (ueMoveComp != null)
+		{
+			ueMoveComp.OnRotateStopCallback.Remove((Action)OnRotateStop);
+		}
+	}
+
 	private void SetupSingleCurve(UCurveFloat? asset, string path)
 	{
 		LoadCurveHandleMap.Remove(path);
@@ -341,7 +385,7 @@ public class SceneItemRotatorComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CurvePath", path);
 			buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 曲线加载失败，请检查实体配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 曲线加载失败，请检查实体配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CurveMap[path] = asset;
@@ -374,7 +418,7 @@ public class SceneItemRotatorComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 找不到对应的场景交互物MainActor，请检查实体配置和预制体", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 找不到对应的场景交互物MainActor，请检查实体配置和预制体", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		string key;
@@ -390,7 +434,7 @@ public class SceneItemRotatorComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ActorKey", text);
 				buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-				instance2.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 找不到对应的旋转Actor，请检查实体配置和预制体", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 找不到对应的旋转Actor，请检查实体配置和预制体", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			RotatePointMap[text] = val;
@@ -448,19 +492,6 @@ public class SceneItemRotatorComponent : EntityComponent
 
 	private void SwitchToState(int newStateId, bool isInit)
 	{
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0316: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0322: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0327: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ea: Invalid comparison between Unknown and I4
-		//IL_0419: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0424: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0429: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsRotationDataInit || (!isInit && CurStateTagId == newStateId))
 		{
 			return;
@@ -484,90 +515,348 @@ public class SceneItemRotatorComponent : EntityComponent
 		bool flag = newStateId != 0 && StateRotationConfigMap.ContainsKey(newStateId);
 		if (UeMoveComp.IsRotating())
 		{
+			IsStoppingForStateSwitch = true;
 			UeMoveComp.StopRotate((EKuroSceneItemStopRotateMethod)0, !flag);
+			IsStoppingForStateSwitch = false;
 		}
 		CurStateTagId = newStateId;
-		if (!flag || UeMoveComp.IsRotating())
+		if (flag && !UeMoveComp.IsRotating())
+		{
+			StartStateRotation(newStateId);
+		}
+	}
+
+	private void StartStateRotation(int stateId)
+	{
+		if (!TryStartConfiguredStartRotation(stateId))
+		{
+			StartRotationList(stateId);
+		}
+	}
+
+	private bool TryStartConfiguredStartRotation(int stateId)
+	{
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0280: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
+		StateRotationConfigMap.TryGetValue(stateId, out IStateRotationConfig value);
+		IStartRotationConfig val = ((value != null) ? value.StartRotationConfig : null);
+		if (value == null || val == null)
+		{
+			return false;
+		}
+		if (val.AngularSpeed <= 0f)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("StateId", stateId);
+			buffer[1] = ("AngularSpeed", val.AngularSpeed);
+			buffer[2] = ("PbDataId", CreatureDataComp?.GetPbDataId());
+			instance.Error((ELogModule)76, (ELogAuthor)101, "[SceneItemRotatorComponent] 起始朝向角速度必须大于0", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		AActor val2 = ((!string.IsNullOrEmpty(value.RotatePoint)) ? RotatePointMap.GetValueOrDefault(value.RotatePoint) : ActorComp.GetInteractionMainActor());
+		Rotator val3 = ActorBornRotationMap[value.RotatePoint ?? ""];
+		Rotator val4 = Rotator.Create(val.TargetRotation.Y.GetValueOrDefault(), val.TargetRotation.Z.GetValueOrDefault(), val.TargetRotation.X.GetValueOrDefault()).AdditionEqual((IRotator)(object)val3);
+		FTransformDouble val5 = val2.RootComponent.D_GetRelativeTransform();
+		Rotator val6 = Rotator.Create((IRotator)(object)val5.Rotator());
+		float num = (float)(Quat.AngularDistance(val6.Quaternion((Quat)null), val4.Quaternion((Quat)null)) * 57.295780181884766);
+		if ((double)num <= 0.1)
+		{
+			return false;
+		}
+		if (!UeMoveComp.InitRotationData(val2, false))
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
+			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
+			buffer2[2] = ("StateId", stateId);
+			instance2.Error((ELogModule)76, (ELogAuthor)101, "[SceneItemRotatorComponent] 初始化起始朝向旋转数据失败", (ReadOnlySpan<(string, object)>)buffer2);
+			return true;
+		}
+		float num2 = num / val.AngularSpeed;
+		UKuroSceneItemMoveComponent? ueMoveComp = UeMoveComp;
+		FRotator val7 = val6.ToUeRotator();
+		FRotator val8 = val4.ToUeRotator();
+		if (!ueMoveComp.AddRotationStep(ref val7, ref val8, num2, 0f, (UCurveFloat)null))
+		{
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+			buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
+			buffer3[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
+			buffer3[2] = ("StateId", stateId);
+			instance3.Error((ELogModule)76, (ELogAuthor)101, "[SceneItemRotatorComponent] 添加起始朝向旋转步骤失败", (ReadOnlySpan<(string, object)>)buffer3);
+			return true;
+		}
+		RunPhase = ERotatorRunPhase.RotatingToStart;
+		RotatingToStartStateId = stateId;
+		UeMoveComp.OnRotateStopCallback.Remove((Action)OnRotateStop);
+		UeMoveComp.OnRotateStopCallback.Add((Action)OnRotateStop);
+		if (!UeMoveComp.StartRotate())
+		{
+			UeMoveComp.OnRotateStopCallback.Remove((Action)OnRotateStop);
+			RunPhase = ERotatorRunPhase.None;
+			RotatingToStartStateId = 0;
+			return true;
+		}
+		return true;
+	}
+
+	private void StartRotationList(int stateId)
+	{
+		if (CurStateTagId != stateId || UeMoveComp.IsRotating() || !StateRotationConfigMap.TryGetValue(stateId, out IStateRotationConfig value))
 		{
 			return;
 		}
-		IStateRotationConfig val = StateRotationConfigMap[newStateId];
-		AActor val2 = ((!string.IsNullOrEmpty(val.RotatePoint)) ? RotatePointMap.GetValueOrDefault(val.RotatePoint) : ActorComp.GetInteractionMainActor());
-		if (!UeMoveComp.InitRotationData(val2, val.IsLoop))
+		AActor val = ((!string.IsNullOrEmpty(value.RotatePoint)) ? RotatePointMap.GetValueOrDefault(value.RotatePoint) : ActorComp.GetInteractionMainActor());
+		if (!UeMoveComp.InitRotationData(val, value.IsLoop))
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("StateId", newStateId);
+			buffer[0] = ("StateId", stateId);
 			buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 初始化旋转数据失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 初始化旋转数据失败", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
-		Rotator val3 = ActorBornRotationMap[val.RotatePoint ?? ""];
-		FTransformDouble val4 = val2.RootComponent.D_GetRelativeTransform();
-		Rotator val5 = Rotator.Create((IRotator)(object)val4.Rotator());
-		List<IRotationConfig> rotationConfig = val.RotationConfig;
-		List<IRotationConfig> list = ((rotationConfig != null && rotationConfig.Count > 0) ? val.RotationConfig : null);
-		List<IKeyRotatorConfig> keyRotatorConfig = val.KeyRotatorConfig;
-		List<IKeyRotatorConfig> list2 = ((keyRotatorConfig != null && keyRotatorConfig.Count > 0) ? val.KeyRotatorConfig : null);
-		int? num = ((list != null) ? new int?(list.Count) : list2?.Count);
-		if (!num.HasValue)
+		Rotator targetBornRotation = ActorBornRotationMap[value.RotatePoint ?? ""];
+		List<IRotationConfig> rotationConfig = value.RotationConfig;
+		if (rotationConfig != null && rotationConfig.Count > 0)
 		{
-			return;
+			AddAxisAngleRotationSteps(rotationConfig, val, targetBornRotation, stateId);
 		}
-		for (int i = 0; i < num; i++)
+		else
 		{
-			ICommonRotationConfig val6 = null;
-			Rotator val7 = Rotator.Create();
-			if (list != null)
+			List<IKeyRotatorConfig> keyRotatorConfig = value.KeyRotatorConfig;
+			if (keyRotatorConfig != null && keyRotatorConfig.Count > 0)
 			{
-				IRotationConfig val8 = list[i];
-				val6 = (ICommonRotationConfig)(object)val8;
-				Vector val9 = Vector.Create((double)val8.Axis.X.GetValueOrDefault(), (double)val8.Axis.Y.GetValueOrDefault(), (double)val8.Axis.Z.GetValueOrDefault());
-				FRotator val10 = UKismetMathLibrary.D_RotatorFromAxisAndAngle(val9.ToUeVector(false), val8.Angle);
-				val7.FromUeRotator(ref val10);
+				AddKeyRotatorRotationSteps(keyRotatorConfig, val, targetBornRotation, stateId);
 			}
-			else if (list2 != null)
+			else
 			{
-				IKeyRotatorConfig val11 = list2[i];
-				val6 = (ICommonRotationConfig)(object)val11;
-				val7.Set(val11.KeyRotator.Y.GetValueOrDefault(), val11.KeyRotator.Z.GetValueOrDefault(), val11.KeyRotator.X.GetValueOrDefault());
+				List<IAxisAngleMethodConfig> axisAngleMethodConfig = value.AxisAngleMethodConfig;
+				if (axisAngleMethodConfig == null || axisAngleMethodConfig.Count <= 0)
+				{
+					return;
+				}
+				AddFullAxisAngleRotationSteps(axisAngleMethodConfig, val, targetBornRotation, stateId);
 			}
-			UCurveFloat val12 = ((!string.IsNullOrEmpty(val6.Curve)) ? CurveMap.GetValueOrDefault(val6.Curve) : null);
-			Rotator val13 = null;
-			Rotator val14 = null;
-			if ((int)val6.Type == 0)
+		}
+		RunPhase = ERotatorRunPhase.PlayingRotationList;
+		UeMoveComp.OnRotateStopCallback.Remove((Action)OnRotateStop);
+		UeMoveComp.OnRotateStopCallback.Add((Action)OnRotateStop);
+		if (!UeMoveComp.StartRotate())
+		{
+			UeMoveComp.OnRotateStopCallback.Remove((Action)OnRotateStop);
+			RunPhase = ERotatorRunPhase.None;
+		}
+	}
+
+	private void AddAxisAngleRotationSteps(List<IRotationConfig> configs, AActor targetActor, Rotator targetBornRotation, int stateId)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Invalid comparison between Unknown and I4
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		FTransformDouble val = targetActor.RootComponent.D_GetRelativeTransform();
+		Rotator val2 = Rotator.Create((IRotator)(object)val.Rotator());
+		for (int i = 0; i < configs.Count; i++)
+		{
+			IRotationConfig val3 = configs[i];
+			Rotator val4 = Rotator.Create((IRotator)(object)UKismetMathLibrary.D_RotatorFromAxisAndAngle(Vector.Create((double)val3.Axis.X.GetValueOrDefault(), (double)val3.Axis.Y.GetValueOrDefault(), (double)val3.Axis.Z.GetValueOrDefault()).ToUeVector(false), val3.Angle));
+			UCurveFloat val5 = ((!string.IsNullOrEmpty(((ICommonRotationConfig)val3).Curve)) ? CurveMap.GetValueOrDefault(((ICommonRotationConfig)val3).Curve) : null);
+			Rotator val6 = null;
+			Rotator val7 = null;
+			if ((int)((ICommonRotationConfig)val3).Type == 0)
 			{
-				val13 = Rotator.Create((IRotator)(object)val5);
-				Rotator val15 = val7;
-				val14 = Rotator.Create((IRotator)(object)val13).AdditionEqual((IRotator)(object)val15);
-				val5 = val14;
+				val6 = Rotator.Create((IRotator)(object)val2);
+				Rotator val8 = val4;
+				val7 = Rotator.Create((IRotator)(object)val6).AdditionEqual((IRotator)(object)val8);
+				val2 = val7;
 			}
-			else if ((int)val6.Type == 1)
+			else if ((int)((ICommonRotationConfig)val3).Type == 1)
 			{
-				val13 = Rotator.Create((IRotator)(object)val5);
-				val14 = Rotator.Create((IRotator)(object)val7).AdditionEqual((IRotator)(object)val3);
-				val5 = val14;
+				val6 = Rotator.Create((IRotator)(object)val2);
+				val7 = Rotator.Create((IRotator)(object)val4).AdditionEqual((IRotator)(object)targetBornRotation);
+				val2 = val7;
 			}
-			if (val13 != null && val14 != null)
+			if (val6 != null && val7 != null)
 			{
 				UKuroSceneItemMoveComponent? ueMoveComp = UeMoveComp;
-				FRotator val10 = val13.ToUeRotator();
-				FRotator val16 = val14.ToUeRotator();
-				if (ueMoveComp.AddRotationStep(ref val10, ref val16, val6.Time, val6.Cd.GetValueOrDefault(), val12))
+				FRotator val9 = val6.ToUeRotator();
+				FRotator val10 = val7.ToUeRotator();
+				if (ueMoveComp.AddRotationStep(ref val9, ref val10, ((ICommonRotationConfig)val3).Time, ((ICommonRotationConfig)val3).Cd.GetValueOrDefault(), val5))
 				{
 					continue;
 				}
 			}
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("StateId", stateId);
+			buffer[1] = ("StepIndex", i);
+			buffer[2] = ("PbDataId", CreatureDataComp?.GetPbDataId());
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 添加旋转步骤失败", (ReadOnlySpan<(string, object)>)buffer);
+		}
+	}
+
+	private void AddKeyRotatorRotationSteps(List<IKeyRotatorConfig> configs, AActor targetActor, Rotator targetBornRotation, int stateId)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Invalid comparison between Unknown and I4
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		FTransformDouble val = targetActor.RootComponent.D_GetRelativeTransform();
+		Rotator val2 = Rotator.Create((IRotator)(object)val.Rotator());
+		for (int i = 0; i < configs.Count; i++)
+		{
+			IKeyRotatorConfig val3 = configs[i];
+			Rotator val4 = Rotator.Create(val3.KeyRotator.Y.GetValueOrDefault(), val3.KeyRotator.Z.GetValueOrDefault(), val3.KeyRotator.X.GetValueOrDefault());
+			UCurveFloat val5 = ((!string.IsNullOrEmpty(((ICommonRotationConfig)val3).Curve)) ? CurveMap.GetValueOrDefault(((ICommonRotationConfig)val3).Curve) : null);
+			Rotator val6 = null;
+			Rotator val7 = null;
+			if ((int)((ICommonRotationConfig)val3).Type == 0)
+			{
+				val6 = Rotator.Create((IRotator)(object)val2);
+				Rotator val8 = val4;
+				val7 = Rotator.Create((IRotator)(object)val6).AdditionEqual((IRotator)(object)val8);
+				val2 = val7;
+			}
+			else if ((int)((ICommonRotationConfig)val3).Type == 1)
+			{
+				val6 = Rotator.Create((IRotator)(object)val2);
+				val7 = Rotator.Create((IRotator)(object)val4).AdditionEqual((IRotator)(object)targetBornRotation);
+				val2 = val7;
+			}
+			if (val6 != null && val7 != null)
+			{
+				UKuroSceneItemMoveComponent? ueMoveComp = UeMoveComp;
+				FRotator val9 = val6.ToUeRotator();
+				FRotator val10 = val7.ToUeRotator();
+				if (ueMoveComp.AddRotationStep(ref val9, ref val10, ((ICommonRotationConfig)val3).Time, ((ICommonRotationConfig)val3).Cd.GetValueOrDefault(), val5))
+				{
+					continue;
+				}
+			}
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("StateId", stateId);
+			buffer[1] = ("StepIndex", i);
+			buffer[2] = ("PbDataId", CreatureDataComp?.GetPbDataId());
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 添加旋转步骤失败", (ReadOnlySpan<(string, object)>)buffer);
+		}
+	}
+
+	private void AddFullAxisAngleRotationSteps(List<IAxisAngleMethodConfig> configs, AActor targetActor, Rotator targetBornRotation, int stateId)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ef: Invalid comparison between Unknown and I4
+		//IL_0303: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0311: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0324: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0329: Unknown result type (might be due to invalid IL or missing references)
+		FTransformDouble val = targetActor.RootComponent.D_GetRelativeTransform();
+		Rotator val2 = Rotator.Create((IRotator)(object)val.Rotator());
+		FRotator val3 = val2.ToUeRotator();
+		FQuat val4 = val3.Quaternion();
+		for (int i = 0; i < configs.Count; i++)
+		{
+			IAxisAngleMethodConfig val5 = configs[i];
+			UCurveFloat val6 = ((!string.IsNullOrEmpty(((ICommonRotationConfig)val5).Curve)) ? CurveMap.GetValueOrDefault(((ICommonRotationConfig)val5).Curve) : null);
+			if ((int)((ICommonRotationConfig)val5).Type == 0)
+			{
+				FVector val7 = new FVector(val5.Axis.X.GetValueOrDefault(), val5.Axis.Y.GetValueOrDefault(), val5.Axis.Z.GetValueOrDefault());
+				if (UeMoveComp.AddFullAxisAngleRotationStep(ref val4, ref val7, val5.Angle, ((ICommonRotationConfig)val5).Time, ((ICommonRotationConfig)val5).Cd.GetValueOrDefault(), val6))
+				{
+					val7.Normalize(1E-08f);
+					FQuat val8 = new FQuat(ref val7, val5.Angle * ((float)Math.PI / 180f));
+					FQuat normalized = val4.GetNormalized(1E-08f);
+					FQuat val9 = (ref normalized) * (ref val8);
+					val4 = val9.GetNormalized(1E-08f);
+					Rotator val10 = val2;
+					val3 = val4.Rotator();
+					val10.FromUeRotator(ref val3);
+				}
+				else
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+					buffer[0] = ("StateId", stateId);
+					buffer[1] = ("StepIndex", i);
+					buffer[2] = ("PbDataId", CreatureDataComp?.GetPbDataId());
+					instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 添加完整轴角旋转步骤失败，请检查轴、角度和时间配置", (ReadOnlySpan<(string, object)>)buffer);
+				}
+				continue;
+			}
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
-			buffer2[0] = ("StateId", newStateId);
+			buffer2[0] = ("StateId", stateId);
 			buffer2[1] = ("StepIndex", i);
 			buffer2[2] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance2.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemRotatorComponent] 添加旋转步骤失败", (ReadOnlySpan<(string, object)>)buffer2);
-		}
-		if (UeMoveComp.StartRotate())
-		{
-			UeMoveComp.OnRotateStopCallback.Add((Action)OnRotateStop);
+			instance2.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 轴角法旋转配置只支持相对旋转，当前步骤按旧旋转方式执行", (ReadOnlySpan<(string, object)>)buffer2);
+			Rotator val11 = Rotator.Create((IRotator)(object)UKismetMathLibrary.D_RotatorFromAxisAndAngle(Vector.Create((double)val5.Axis.X.GetValueOrDefault(), (double)val5.Axis.Y.GetValueOrDefault(), (double)val5.Axis.Z.GetValueOrDefault()).ToUeVector(false), val5.Angle));
+			if ((int)((ICommonRotationConfig)val5).Type == 1)
+			{
+				Rotator val12 = Rotator.Create((IRotator)(object)val2);
+				val2 = val11.AdditionEqual((IRotator)(object)targetBornRotation);
+				val3 = val2.ToUeRotator();
+				val4 = val3.Quaternion();
+				UKuroSceneItemMoveComponent? ueMoveComp = UeMoveComp;
+				val3 = val12.ToUeRotator();
+				FRotator val13 = val2.ToUeRotator();
+				if (ueMoveComp.AddRotationStep(ref val3, ref val13, ((ICommonRotationConfig)val5).Time, ((ICommonRotationConfig)val5).Cd.GetValueOrDefault(), val6))
+				{
+					continue;
+				}
+			}
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+			buffer3[0] = ("StateId", stateId);
+			buffer3[1] = ("StepIndex", i);
+			buffer3[2] = ("PbDataId", CreatureDataComp?.GetPbDataId());
+			instance3.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemRotatorComponent] 添加旋转步骤失败", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 	}
 
@@ -578,7 +867,27 @@ public class SceneItemRotatorComponent : EntityComponent
 		{
 			ueMoveComp.OnRotateStopCallback.Remove((Action)OnRotateStop);
 		}
-		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneItemRotateStopped);
+		if (IsStoppingForStateSwitch)
+		{
+			RunPhase = ERotatorRunPhase.None;
+			RotatingToStartStateId = 0;
+			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneItemRotateStopped);
+		}
+		else if (RunPhase == ERotatorRunPhase.RotatingToStart)
+		{
+			int rotatingToStartStateId = RotatingToStartStateId;
+			RunPhase = ERotatorRunPhase.None;
+			RotatingToStartStateId = 0;
+			if (CurStateTagId == rotatingToStartStateId)
+			{
+				StartRotationList(rotatingToStartStateId);
+			}
+		}
+		else
+		{
+			RunPhase = ERotatorRunPhase.None;
+			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneItemRotateStopped);
+		}
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
@@ -682,6 +991,9 @@ public class SceneItemRotatorComponent : EntityComponent
 		}
 		PauseRotateStateId = sceneItemRotatorComponent.PauseRotateStateId;
 		NeedTickOutside = sceneItemRotatorComponent.NeedTickOutside;
+		RunPhase = sceneItemRotatorComponent.RunPhase;
+		RotatingToStartStateId = sceneItemRotatorComponent.RotatingToStartStateId;
+		IsStoppingForStateSwitch = sceneItemRotatorComponent.IsStoppingForStateSwitch;
 		return true;
 	}
 }

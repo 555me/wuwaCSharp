@@ -13,7 +13,7 @@ public sealed class NewbieAdventureTaskRewardRequest : IMessage<NewbieAdventureT
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
@@ -144,7 +144,7 @@ public sealed class NewbieAdventureTaskRewardRequest : IMessage<NewbieAdventureT
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
 		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
@@ -205,7 +205,7 @@ public sealed class NewbieAdventureTaskRewardRequest : IMessage<NewbieAdventureT
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
 			case 72u:

@@ -11,11 +11,11 @@ public sealed class MotorOutlookCreatePresetRequest : IMessage<MotorOutlookCreat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PresetFieldNumber = 4;
+	public const int PresetFieldNumber = 5;
 
 	private MotorOutlookEquippedPb preset_;
 
-	public const int NameFieldNumber = 9;
+	public const int NameFieldNumber = 15;
 
 	private string name_ = "";
 
@@ -153,12 +153,12 @@ public sealed class MotorOutlookCreatePresetRequest : IMessage<MotorOutlookCreat
 	{
 		if (preset_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)Preset);
 		}
 		if (Name.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)122);
 			output.WriteString(Name);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class MotorOutlookCreatePresetRequest : IMessage<MotorOutlookCreat
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 42u:
 				if (preset_ == null)
 				{
 					Preset = new MotorOutlookEquippedPb();
 				}
 				input.ReadMessage((IMessage)(object)Preset);
 				break;
-			case 74u:
+			case 122u:
 				Name = input.ReadString();
 				break;
 			}

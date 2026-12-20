@@ -11,11 +11,11 @@ public sealed class NewTowerLastCycleInfoResponse : IMessage<NewTowerLastCycleIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int NewTowerCycleRecordPbFieldNumber = 7;
+	public const int NewTowerCycleRecordPbFieldNumber = 1;
 
 	private NewTowerCycleRecordPb newTowerCycleRecordPb_;
 
@@ -153,12 +153,12 @@ public sealed class NewTowerLastCycleInfoResponse : IMessage<NewTowerLastCycleIn
 	{
 		if (newTowerCycleRecordPb_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)NewTowerCycleRecordPb);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class NewTowerLastCycleInfoResponse : IMessage<NewTowerLastCycleIn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 10u:
 				if (newTowerCycleRecordPb_ == null)
 				{
 					NewTowerCycleRecordPb = new NewTowerCycleRecordPb();
 				}
 				input.ReadMessage((IMessage)(object)NewTowerCycleRecordPb);
 				break;
-			case 72u:
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

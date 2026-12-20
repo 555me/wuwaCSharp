@@ -8,11 +8,6 @@ public struct ITrampleRayDetection : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITrampleRayDetection GetRootAsITrampleRayDetection(ByteBuffer _bb)
 	{
 		return GetRootAsITrampleRayDetection(_bb, default);
@@ -34,40 +29,5 @@ public struct ITrampleRayDetection : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartITrampleRayDetection(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<ITrampleRayDetection> EndITrampleRayDetection(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITrampleRayDetection>(builder.EndTable());
-	}
-
-	public ITrampleRayDetectionT UnPack()
-	{
-		ITrampleRayDetectionT trampleRayDetectionT = new ITrampleRayDetectionT();
-		UnPackTo(trampleRayDetectionT);
-		return trampleRayDetectionT;
-	}
-
-	public void UnPackTo(ITrampleRayDetectionT _o)
-	{
-	}
-
-	public static Offset<ITrampleRayDetection> Pack(FlatBufferBuilder builder, ITrampleRayDetectionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartITrampleRayDetection(builder);
-		return EndITrampleRayDetection(builder);
 	}
 }

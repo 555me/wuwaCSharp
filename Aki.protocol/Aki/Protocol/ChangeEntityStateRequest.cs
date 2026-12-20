@@ -11,11 +11,11 @@ public sealed class ChangeEntityStateRequest : IMessage<ChangeEntityStateRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 11;
 
 	private int entityId_;
 
-	public const int StateTagIdFieldNumber = 10;
+	public const int StateTagIdFieldNumber = 3;
 
 	private int stateTagId_;
 
@@ -153,12 +153,12 @@ public sealed class ChangeEntityStateRequest : IMessage<ChangeEntityStateRequest
 	{
 		if (StateTagId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(StateTagId);
 		}
 		if (EntityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(EntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ChangeEntityStateRequest : IMessage<ChangeEntityStateRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 24u:
 				StateTagId = input.ReadInt32();
 				break;
-			case 120u:
+			case 88u:
 				EntityId = input.ReadInt32();
 				break;
 			}

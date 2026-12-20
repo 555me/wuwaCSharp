@@ -88,7 +88,7 @@ public class ReConnectModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("old", LastNetworkTypeInternal);
 			buffer[1] = ("new", value);
-			instance.Info((ELogModule)60, (ELogAuthor)31, "set LastNetworkType", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)62, (ELogAuthor)31, "set LastNetworkType", (ReadOnlySpan<(string, object)>)buffer);
 			LastNetworkTypeInternal = value;
 		}
 	}
@@ -124,7 +124,7 @@ public class ReConnectModel : ModelBase
 		else
 		{
 			DebugForeverTryReconnect = true;
-			Log.Instance.Info((ELogModule)60, (ELogAuthor)42, "[InfinityReconnect] Enable infinity reconnect.", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)62, (ELogAuthor)42, "[InfinityReconnect] Enable infinity reconnect.", default(ReadOnlySpan<(string, object)>));
 		}
 		return true;
 	}

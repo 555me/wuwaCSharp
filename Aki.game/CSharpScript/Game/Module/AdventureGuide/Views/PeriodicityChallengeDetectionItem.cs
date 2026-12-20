@@ -19,7 +19,7 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__7 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__8 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -71,7 +71,7 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__7>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__8>(ref val, ref this);
 						return;
 					}
 				}
@@ -89,7 +89,7 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__7>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__8>(ref val, ref this);
 					return;
 				}
 				goto IL_0106;
@@ -126,6 +126,8 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 	}
 
 	private SoundAreaDetectionRecord? Data;
+
+	private bool IsRequestingLockConditions;
 
 	private EPeriodicityChallengeType Type;
 
@@ -197,17 +199,17 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__7))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__8))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__7 obj = default;
+		_003COnBeforeStartAsync_003Ed__8 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__7>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__8>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -405,7 +407,7 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 			WeeklyRogueData activityData = WeeklyRogueModel.Instance.ActivityData;
 			if (activityData == null)
 			{
-				Log.Instance.Error((ELogModule)262, (ELogAuthor)5, "点击周常肉鸽追踪 活动数据为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)265, (ELogAuthor)5, "点击周常肉鸽追踪 活动数据为空", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (!activityData.GetPreGuideQuestFinishState())
 			{
@@ -528,23 +530,42 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 
 	private void OnClickLockBtn()
 	{
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		List<IActivityConditionData> list = new List<IActivityConditionData>();
-		int[] groupConditionIds = ConditionConfig.Instance.GetGroupConditionIds(Data.LockCon);
-		foreach (int conditionId in groupConditionIds)
+		if (Data == null || IsRequestingLockConditions)
 		{
-			Nullable conditionConfig = ConditionConfig.Instance.GetConditionConfig(conditionId);
+			return;
+		}
+		SoundAreaDetectionRecord detectionData = Data;
+		int conditionGroupId = detectionData.LockCon;
+		IsRequestingLockConditions = true;
+		AdventureGuideController.Instance.RequestDetectionConditionGroupState(conditionGroupId, (HashSet<int>? finishedConditionIds) =>
+		{
+			IsRequestingLockConditions = false;
+			if (finishedConditionIds != null && !IsDestroyOrDestroying && IsUiActiveInHierarchy() && Data == detectionData && detectionData.LockCon == conditionGroupId)
+			{
+				OpenLockConditionView(conditionGroupId, finishedConditionIds);
+			}
+		});
+	}
+
+	private void OpenLockConditionView(int conditionGroupId, HashSet<int> finishedConditionIds)
+	{
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		List<IActivityConditionData> list = new List<IActivityConditionData>();
+		int[] groupConditionIds = ConditionConfig.Instance.GetGroupConditionIds(conditionGroupId);
+		foreach (int num in groupConditionIds)
+		{
+			Nullable conditionConfig = ConditionConfig.Instance.GetConditionConfig(num);
 			int accessType = -1;
 			Condition value = conditionConfig.Value;
 			if (!StringUtils.IsEmpty(value.Description))
@@ -559,11 +580,11 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 				}
 				ActivityConditionData activityConditionData = new ActivityConditionData
 				{
-					ConditionId = conditionId
+					ConditionId = num
 				};
 				value = conditionConfig.Value;
 				activityConditionData.ConditionTextId = value.Description;
-				activityConditionData.IsFinished = false;
+				activityConditionData.IsFinished = finishedConditionIds.Contains(num);
 				value = conditionConfig.Value;
 				activityConditionData.AccessId = value.AccessId;
 				activityConditionData.AccessType = accessType;
@@ -571,7 +592,7 @@ public class PeriodicityChallengeDetectionItem : UiPanelBase
 				list.Add(item);
 			}
 		}
-		ConditionGroupData param = new ConditionGroupData(Data.LockCon, list, null);
+		ConditionGroupData param = new ConditionGroupData(conditionGroupId, list, null);
 		UiManager.Instance.OpenView(EUiViewName.CommonConditionView, param);
 	}
 }

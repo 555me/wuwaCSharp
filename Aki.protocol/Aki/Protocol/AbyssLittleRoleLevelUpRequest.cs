@@ -11,11 +11,11 @@ public sealed class AbyssLittleRoleLevelUpRequest : IMessage<AbyssLittleRoleLeve
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
-	public const int LevelFieldNumber = 3;
+	public const int LevelFieldNumber = 5;
 
 	private int level_;
 
@@ -153,12 +153,12 @@ public sealed class AbyssLittleRoleLevelUpRequest : IMessage<AbyssLittleRoleLeve
 	{
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Level);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class AbyssLittleRoleLevelUpRequest : IMessage<AbyssLittleRoleLeve
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
 				Level = input.ReadInt32();
 				break;
-			case 40u:
+			case 56u:
 				Id = input.ReadInt32();
 				break;
 			}

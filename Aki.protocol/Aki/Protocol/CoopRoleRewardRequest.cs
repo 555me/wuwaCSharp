@@ -11,7 +11,7 @@ public sealed class CoopRoleRewardRequest : IMessage<CoopRoleRewardRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CoopIdFieldNumber = 2;
+	public const int CoopIdFieldNumber = 15;
 
 	private int coopId_;
 
@@ -126,7 +126,7 @@ public sealed class CoopRoleRewardRequest : IMessage<CoopRoleRewardRequest>, IMe
 	{
 		if (CoopId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(CoopId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CoopRoleRewardRequest : IMessage<CoopRoleRewardRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

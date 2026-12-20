@@ -62,6 +62,8 @@ public class AnimLogicParamsSetter
 
 	public Rotator InputRotator = Rotator.Create();
 
+	public Rotator ExtraFaceBSRotator = Rotator.Create();
+
 	public float ClimbOnWallAngle;
 
 	public float SprintSwimOffset;
@@ -165,6 +167,16 @@ public class AnimLogicParamsSetter
 	public bool UseLandAnimation;
 
 	public ERailSlideAnimType RailSlideAnimType;
+
+	public float QuadrupedFrontTurnAngle;
+
+	public float QuadrupedTurnStartAngle;
+
+	public float QuadrupedLeanAlpha;
+
+	public float QuadrupedSmoothedTurnAngle;
+
+	public float QuadrupedRawTurnAngleNormalized;
 
 	public AnimLogicParamsSetter()
 	{

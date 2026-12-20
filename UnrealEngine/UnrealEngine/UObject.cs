@@ -23,21 +23,18 @@ public abstract class UObject : UnrealUObject, IUnrealUObject, IUnrealObject
 
 	private static nint _ClassDefaultObjectPtr;
 
-	private static nint __ExecuteUbergraph_NativeFunctionPtr;
-
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		return _ClassPtr;
 	}
 
-	[SkipLocalsInit]
-	public unsafe virtual void ExecuteUbergraph(int EntryPoint)
+	public virtual void ExecuteUbergraph(int EntryPoint)
 	{
-		__ExecuteUbergraph_FunctionParams* ptr = (__ExecuteUbergraph_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ExecuteUbergraph_NativeFunctionPtr, ptr);
-		ptr->EntryPoint = EntryPoint;
-		UnrealReflectionUtils.CallVirtualUFunction(NativePtr, __ExecuteUbergraph_NativeFunctionPtr, ptr);
+		__ExecuteUbergraph_Internal(NativePtr, EntryPoint);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ExecuteUbergraph_Internal(nint @this, int EntryPoint);
 
 	static UObject()
 	{

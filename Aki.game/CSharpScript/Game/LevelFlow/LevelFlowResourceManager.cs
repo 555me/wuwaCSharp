@@ -184,7 +184,7 @@ public class LevelFlowResourceManager : IStaticVariableResetter
 						}
 						goto IL_00e4;
 					}
-					Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "DestructibleActor已经存在", new ReadOnlySpan<(string, object)>(("Key", (object)_003C_003E8__1.key)));
+					Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "DestructibleActor已经存在", new ReadOnlySpan<(string, object)>(("Key", (object)_003C_003E8__1.key)));
 					goto end_IL_0007;
 				case 0:
 					val3 = _003C_003Eu__1;
@@ -232,13 +232,13 @@ public class LevelFlowResourceManager : IStaticVariableResetter
 						}
 						goto IL_01f0;
 					}
-					Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "DestructibleActor加载失败", new ReadOnlySpan<(string, object)>(("Key", (object)_003C_003E8__1.key)));
+					Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "DestructibleActor加载失败", new ReadOnlySpan<(string, object)>(("Key", (object)_003C_003E8__1.key)));
 					goto end_IL_0007;
 				}
 				UKuroDestructibleDestructionAsset result2 = val.GetResult();
 				if (_003CdestructibleAsset_003E5__3 == null || result2 == null)
 				{
-					Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "DestructibleAsset加载失败", new ReadOnlySpan<(string, object)>(("Key", (object)_003C_003E8__1.key)));
+					Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "DestructibleAsset加载失败", new ReadOnlySpan<(string, object)>(("Key", (object)_003C_003E8__1.key)));
 					ReleaseDestructibleActor(_003C_003E8__1.key);
 				}
 				else
@@ -361,7 +361,7 @@ public class LevelFlowResourceManager : IStaticVariableResetter
 				}
 				goto end_IL_0007;
 				IL_033b:
-				Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "DestructibleActor加载失败", new ReadOnlySpan<(string, object)>(("Key", (object)_003C_003E8__1.key)));
+				Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "DestructibleActor加载失败", new ReadOnlySpan<(string, object)>(("Key", (object)_003C_003E8__1.key)));
 				ReleaseDestructibleActor(_003C_003E8__1.key);
 				end_IL_0007:;
 			}
@@ -697,7 +697,7 @@ public class LevelFlowResourceManager : IStaticVariableResetter
 	{
 		if (string.IsNullOrEmpty(inSequenceConfig.LevelSequencePath) || inSequenceConfig.LevelSequencePath == "None")
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)7, "LevelSequence", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)7, "LevelSequence", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SimpleSequenceActorMap.TryGetValue(inSequenceConfig.LevelSequencePath, out SimpleLevelSequenceActor sequenceActor);
@@ -709,7 +709,7 @@ public class LevelFlowResourceManager : IStaticVariableResetter
 				//IL_0039: Expected Obj, but got Unknown
 				if (data == null || !((UnrealObject)data).IsValid())
 				{
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -1012,37 +1012,37 @@ public class LevelFlowResourceManager : IStaticVariableResetter
 		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
 		if (HookCueMap.ContainsKey(entityId))
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "HookCue已经存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "HookCue已经存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		AActor actorWithTag = UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName(targetTag) ?? FName.NAME_None, (ECollectActorType)0);
 		if (actorWithTag == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "Actor加载超时或已被移除", new ReadOnlySpan<(string, object)>(("TargetTag", (object)targetTag)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "Actor加载超时或已被移除", new ReadOnlySpan<(string, object)>(("TargetTag", (object)targetTag)));
 			return;
 		}
 		Nullable config = ConfigGameplayCueById.GetConfig((long)cueId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "Invalid GamePlayCue Id", new ReadOnlySpan<(string, object)>(("CueId", (object)cueId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "Invalid GamePlayCue Id", new ReadOnlySpan<(string, object)>(("CueId", (object)cueId)));
 			return;
 		}
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(entityId);
 		if (entityById == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "Entity加载超时或已被移除", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "Entity加载超时或已被移除", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		CreatureDataComponent component = ((Entity)entityById.Entity).GetComponent<CreatureDataComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "Entity没有ActorComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "Entity没有ActorComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		EEntityType entityType = component.GetEntityType();
 		if ((int)entityType != 0 && (int)entityType != 10)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "Entity不是Character或Vehicle", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "Entity不是Character或Vehicle", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		GameplayCue value;

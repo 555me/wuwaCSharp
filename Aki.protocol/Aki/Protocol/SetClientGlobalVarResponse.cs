@@ -11,7 +11,7 @@ public sealed class SetClientGlobalVarResponse : IMessage<SetClientGlobalVarResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 8;
+	public const int ErrorIdFieldNumber = 14;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class SetClientGlobalVarResponse : IMessage<SetClientGlobalVarResp
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SetClientGlobalVarResponse : IMessage<SetClientGlobalVarResp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

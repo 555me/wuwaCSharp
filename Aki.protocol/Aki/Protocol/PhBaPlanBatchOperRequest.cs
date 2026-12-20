@@ -13,9 +13,9 @@ public sealed class PhBaPlanBatchOperRequest : IMessage<PhBaPlanBatchOperRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BatchOperFieldNumber = 5;
+	public const int BatchOperFieldNumber = 11;
 
-	private static readonly FieldCodec<PhBaPlanBatchOper> _repeated_batchOper_codec = FieldCodec.ForMessage<PhBaPlanBatchOper>(42u, PhBaPlanBatchOper.Parser);
+	private static readonly FieldCodec<PhBaPlanBatchOper> _repeated_batchOper_codec = FieldCodec.ForMessage<PhBaPlanBatchOper>(90u, PhBaPlanBatchOper.Parser);
 
 	private readonly RepeatedField<PhBaPlanBatchOper> batchOper_ = new RepeatedField<PhBaPlanBatchOper>();
 
@@ -160,7 +160,7 @@ public sealed class PhBaPlanBatchOperRequest : IMessage<PhBaPlanBatchOperRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

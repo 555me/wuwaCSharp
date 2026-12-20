@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,36 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(80, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 80)]
 public class UAutopilotRoute : UObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetRoadSegmentInfoByKey_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float Key;
-
-		[FieldOffset(8)]
-		public nint __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetRoadSegmentInfoByAlongDistance_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float Distance;
-
-		[FieldOffset(8)]
-		public nint __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 32)]
-	protected ref struct __D_GetRoadSegmentInfoByWorldPosition_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVectorDouble Position;
-
-		[FieldOffset(24)]
-		public nint __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroGameplay.AutopilotRoute";
 
 	private static nint _ClassPtr;
@@ -52,14 +21,6 @@ public class UAutopilotRoute : UObject, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_RoadSegmentInfos;
 
 	private TArray<FRoadSegmentInfo>? _RoadSegmentInfos;
-
-	private static nint __GetRoadSegmentInfoByKey_NativeFunctionPtr;
-
-	private static nint __GetRoadSegmentInfoByAlongDistance_NativeFunctionPtr;
-
-	private static nint __D_GetRoadSegmentInfoByWorldPosition_NativeFunctionPtr;
-
-	private static nint __Clear_NativeFunctionPtr;
 
 	public unsafe USplineComponent? RoadSpline
 	{
@@ -101,41 +62,37 @@ public class UAutopilotRoute : UObject, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe UKuroRoadway? GetRoadSegmentInfoByKey(float Key)
+	public UKuroRoadway? GetRoadSegmentInfoByKey(float Key)
 	{
-		__GetRoadSegmentInfoByKey_FunctionParams* ptr = (__GetRoadSegmentInfoByKey_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetRoadSegmentInfoByKey_NativeFunctionPtr, ptr);
-		ptr->Key = Key;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetRoadSegmentInfoByKey_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UKuroRoadway>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UKuroRoadway>(__GetRoadSegmentInfoByKey_Internal(NativePtr, Key));
 	}
 
-	[SkipLocalsInit]
-	public unsafe UKuroRoadway? GetRoadSegmentInfoByAlongDistance(float Distance)
+	public UKuroRoadway? GetRoadSegmentInfoByAlongDistance(float Distance)
 	{
-		__GetRoadSegmentInfoByAlongDistance_FunctionParams* ptr = (__GetRoadSegmentInfoByAlongDistance_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetRoadSegmentInfoByAlongDistance_NativeFunctionPtr, ptr);
-		ptr->Distance = Distance;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetRoadSegmentInfoByAlongDistance_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UKuroRoadway>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UKuroRoadway>(__GetRoadSegmentInfoByAlongDistance_Internal(NativePtr, Distance));
 	}
 
-	[SkipLocalsInit]
-	public unsafe UKuroRoadway? D_GetRoadSegmentInfoByWorldPosition(FVectorDouble Position)
+	public UKuroRoadway? D_GetRoadSegmentInfoByWorldPosition(FVectorDouble Position)
 	{
-		__D_GetRoadSegmentInfoByWorldPosition_FunctionParams* ptr = (__D_GetRoadSegmentInfoByWorldPosition_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__D_GetRoadSegmentInfoByWorldPosition_NativeFunctionPtr, ptr);
-		ptr->Position = Position;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __D_GetRoadSegmentInfoByWorldPosition_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UKuroRoadway>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UKuroRoadway>(__D_GetRoadSegmentInfoByWorldPosition_Internal(NativePtr, Position));
 	}
 
-	[SkipLocalsInit]
-	public unsafe void Clear()
+	public void Clear()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Clear_NativeFunctionPtr, null);
+		__Clear_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetRoadSegmentInfoByKey_Internal(nint @this, float Key);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetRoadSegmentInfoByAlongDistance_Internal(nint @this, float Distance);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __D_GetRoadSegmentInfoByWorldPosition_Internal(nint @this, FVectorDouble Position);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Clear_Internal(nint @this);
 
 	static UAutopilotRoute()
 	{

@@ -11,7 +11,7 @@ public sealed class BuildingLevelUpRequest : IMessage<BuildingLevelUpRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuildingIdFieldNumber = 10;
+	public const int BuildingIdFieldNumber = 13;
 
 	private int buildingId_;
 
@@ -126,7 +126,7 @@ public sealed class BuildingLevelUpRequest : IMessage<BuildingLevelUpRequest>, I
 	{
 		if (BuildingId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(BuildingId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BuildingLevelUpRequest : IMessage<BuildingLevelUpRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

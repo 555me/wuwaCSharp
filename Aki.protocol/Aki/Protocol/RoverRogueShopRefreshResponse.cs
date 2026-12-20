@@ -11,11 +11,11 @@ public sealed class RoverRogueShopRefreshResponse : IMessage<RoverRogueShopRefre
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int SnapshotFieldNumber = 6;
+	public const int SnapshotFieldNumber = 11;
 
 	private RoverRogueShopSnapshot snapshot_;
 
@@ -151,15 +151,15 @@ public sealed class RoverRogueShopRefreshResponse : IMessage<RoverRogueShopRefre
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (snapshot_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Snapshot);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RoverRogueShopRefreshResponse : IMessage<RoverRogueShopRefre
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 50u:
+			case 90u:
 				if (snapshot_ == null)
 				{
 					Snapshot = new RoverRogueShopSnapshot();
 				}
 				input.ReadMessage((IMessage)(object)Snapshot);
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

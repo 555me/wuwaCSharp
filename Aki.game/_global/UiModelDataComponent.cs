@@ -54,6 +54,11 @@ public class UiModelDataComponent : UiModelComponentBase
 		return LoadingVisible;
 	}
 
+	public void SetLoadingVisible(bool visible)
+	{
+		LoadingVisible = visible;
+	}
+
 	public void ClearLoadingVisible()
 	{
 		LoadingVisible = null;
@@ -75,7 +80,7 @@ public class UiModelDataComponent : UiModelComponentBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ModelUseWay", Owner.UseWay);
 		buffer[1] = ("Visible", visible);
-		instance.Info((ELogModule)69, (ELogAuthor)59, "设置Ui模型显隐", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)71, (ELogAuthor)59, "设置Ui模型显隐", (ReadOnlySpan<(string, object)>)buffer);
 		Owner.OnVisibleChange(visible);
 		return true;
 	}

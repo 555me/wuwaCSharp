@@ -34,11 +34,6 @@ public struct IAvgShakeUi : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAvgShakeUi GetRootAsIAvgShakeUi(ByteBuffer _bb)
 	{
 		return GetRootAsIAvgShakeUi(_bb, default);
@@ -60,60 +55,5 @@ public struct IAvgShakeUi : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAvgShakeUi> CreateIAvgShakeUi(FlatBufferBuilder builder, EAvgShakeUiIntensity Intensity = EAvgShakeUiIntensity.Weak, int RepeatCount = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRepeatCount(builder, RepeatCount);
-		AddIntensity(builder, Intensity);
-		return EndIAvgShakeUi(builder);
-	}
-
-	public static void StartIAvgShakeUi(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddIntensity(FlatBufferBuilder builder, EAvgShakeUiIntensity intensity)
-	{
-		builder.AddByte(0, (byte)intensity, (byte)0);
-	}
-
-	public static void AddRepeatCount(FlatBufferBuilder builder, int repeatCount)
-	{
-		builder.AddInt(1, repeatCount, 0);
-	}
-
-	public static Offset<IAvgShakeUi> EndIAvgShakeUi(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAvgShakeUi>(builder.EndTable());
-	}
-
-	public IAvgShakeUiT UnPack()
-	{
-		IAvgShakeUiT avgShakeUiT = new IAvgShakeUiT();
-		UnPackTo(avgShakeUiT);
-		return avgShakeUiT;
-	}
-
-	public void UnPackTo(IAvgShakeUiT _o)
-	{
-		_o.Intensity = Intensity;
-		_o.RepeatCount = RepeatCount;
-	}
-
-	public static Offset<IAvgShakeUi> Pack(FlatBufferBuilder builder, IAvgShakeUiT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAvgShakeUi(builder, _o.Intensity, _o.RepeatCount);
 	}
 }

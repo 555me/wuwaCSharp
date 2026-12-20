@@ -20,5 +20,8 @@ public enum EExploreSkillType
 	ShowVision2 = 2100081,
 	MotorcycleCollect = 10001006,
 	MotorcycleCruise = 10001007,
-	MotorcycleHook = 10001027
+	MotorcycleHook = 10001027,
+	MechStuntHook = 71014501,
+	MechBurrowStunt = 71014502,
+	MechRemoteCollect = 71014601
 }

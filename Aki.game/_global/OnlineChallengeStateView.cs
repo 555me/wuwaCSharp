@@ -82,7 +82,7 @@ public class OnlineChallengeStateView(UiViewInfo viewInfo) : UiTickViewBase(view
 	public void RefreshView()
 	{
 		string item = OnlineModel.Instance.GetCurrentTeamListById(OnlineModel.Instance.OwnerId)?.Name;
-		if (!SceneTeamModel.Instance.IsAllDid())
+		if (!SceneTeamModel.Instance.IsAllNormalRoleDid())
 		{
 			LguiUtil.Instance.SetLocalText(GetText(0), "ContinueChallenge");
 			LguiUtil.Instance.SetLocalText(GetText(2), "HasInviteContinueChallenge", new _003C_003Ez__ReadOnlySingleElementList<object>(item));

@@ -13,9 +13,9 @@ public sealed class SunSpiritListNotify : IMessage<SunSpiritListNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SpiritInfoFieldNumber = 11;
+	public const int SpiritInfoFieldNumber = 10;
 
-	private static readonly FieldCodec<SunSpiritPb> _repeated_spiritInfo_codec = FieldCodec.ForMessage<SunSpiritPb>(90u, SunSpiritPb.Parser);
+	private static readonly FieldCodec<SunSpiritPb> _repeated_spiritInfo_codec = FieldCodec.ForMessage<SunSpiritPb>(82u, SunSpiritPb.Parser);
 
 	private readonly RepeatedField<SunSpiritPb> spiritInfo_ = new RepeatedField<SunSpiritPb>();
 
@@ -160,7 +160,7 @@ public sealed class SunSpiritListNotify : IMessage<SunSpiritListNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

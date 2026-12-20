@@ -47,11 +47,6 @@ public struct IDartCompetitorStrategies : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDartCompetitorStrategies GetRootAsIDartCompetitorStrategies(ByteBuffer _bb)
 	{
 		return GetRootAsIDartCompetitorStrategies(_bb, default);
@@ -73,67 +68,5 @@ public struct IDartCompetitorStrategies : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDartCompetitorStrategies> CreateIDartCompetitorStrategies(FlatBufferBuilder builder, int Mode301Strategy = 0, int Mode501Strategy = 0, int Mode701Strategy = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddMode701Strategy(builder, Mode701Strategy);
-		AddMode501Strategy(builder, Mode501Strategy);
-		AddMode301Strategy(builder, Mode301Strategy);
-		return EndIDartCompetitorStrategies(builder);
-	}
-
-	public static void StartIDartCompetitorStrategies(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddMode301Strategy(FlatBufferBuilder builder, int mode301Strategy)
-	{
-		builder.AddInt(0, mode301Strategy, 0);
-	}
-
-	public static void AddMode501Strategy(FlatBufferBuilder builder, int mode501Strategy)
-	{
-		builder.AddInt(1, mode501Strategy, 0);
-	}
-
-	public static void AddMode701Strategy(FlatBufferBuilder builder, int mode701Strategy)
-	{
-		builder.AddInt(2, mode701Strategy, 0);
-	}
-
-	public static Offset<IDartCompetitorStrategies> EndIDartCompetitorStrategies(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDartCompetitorStrategies>(builder.EndTable());
-	}
-
-	public IDartCompetitorStrategiesT UnPack()
-	{
-		IDartCompetitorStrategiesT dartCompetitorStrategiesT = new IDartCompetitorStrategiesT();
-		UnPackTo(dartCompetitorStrategiesT);
-		return dartCompetitorStrategiesT;
-	}
-
-	public void UnPackTo(IDartCompetitorStrategiesT _o)
-	{
-		_o.Mode301Strategy = Mode301Strategy;
-		_o.Mode501Strategy = Mode501Strategy;
-		_o.Mode701Strategy = Mode701Strategy;
-	}
-
-	public static Offset<IDartCompetitorStrategies> Pack(FlatBufferBuilder builder, IDartCompetitorStrategiesT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDartCompetitorStrategies(builder, _o.Mode301Strategy, _o.Mode501Strategy, _o.Mode701Strategy);
 	}
 }

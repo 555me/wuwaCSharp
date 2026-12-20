@@ -64,6 +64,10 @@ public class OpenSystemBoard : ActionParams
 
 	private bool _DeliverItemProbeCollectiblesConfigInited;
 
+	private INewspaperConfig? _NewspaperConfigCache;
+
+	private bool _NewspaperConfigInited;
+
 	public virtual ESystemType SystemType => (ESystemType)Instance.SystemType;
 
 	public virtual int BoardId => Instance.BoardId;
@@ -444,6 +448,20 @@ public class OpenSystemBoard : ActionParams
 			_DeliverItemProbeCollectiblesConfigInited = true;
 			_DeliverItemProbeCollectiblesConfigCache = IDeliverItemProbeCollectiblesConfig.Create(Instance.DeliverItemProbeCollectiblesConfig);
 			return _DeliverItemProbeCollectiblesConfigCache;
+		}
+	}
+
+	public virtual INewspaperConfig? NewspaperConfig
+	{
+		get
+		{
+			if (_NewspaperConfigInited)
+			{
+				return _NewspaperConfigCache;
+			}
+			_NewspaperConfigInited = true;
+			_NewspaperConfigCache = INewspaperConfig.Create(Instance.NewspaperConfig);
+			return _NewspaperConfigCache;
 		}
 	}
 

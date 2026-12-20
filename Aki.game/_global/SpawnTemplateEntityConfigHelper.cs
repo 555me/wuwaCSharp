@@ -1,5 +1,7 @@
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
+using System.Text;
 using System.Text.Json;
 using UnrealEngine;
 
@@ -11,6 +13,8 @@ public class SpawnTemplateEntityConfigHelper : IStaticVariableResetter
 
 	private static ulong CachedBlueprintHash;
 
+	private static string[]? CachedIndexEntries;
+
 	static SpawnTemplateEntityConfigHelper()
 	{
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
@@ -21,6 +25,7 @@ public class SpawnTemplateEntityConfigHelper : IStaticVariableResetter
 		CachedEntries = null;
 		CachedTemplateHash = 0uL;
 		CachedBlueprintHash = 0uL;
+		CachedIndexEntries = null;
 	}
 
 	public static void ResetStaticDefaultValue()
@@ -28,6 +33,7 @@ public class SpawnTemplateEntityConfigHelper : IStaticVariableResetter
 		CachedEntries = null;
 		CachedTemplateHash = 0uL;
 		CachedBlueprintHash = 0uL;
+		CachedIndexEntries = null;
 	}
 
 	public static string[]? GetEntityStrings()
@@ -148,6 +154,50 @@ public class SpawnTemplateEntityConfigHelper : IStaticVariableResetter
 		CachedTemplateHash = num;
 		CachedBlueprintHash = num2;
 		return result;
+	}
+
+	public static string[]? GetEntityStringsFromIndex()
+	{
+		if (CachedIndexEntries != null)
+		{
+			return CachedIndexEntries;
+		}
+		string text = UBlueprintPathsLibrary.ProjectContentDir() + "Aki/Config/UniverseEditorConfig/TemplateIndex.bytes";
+		if (!UBlueprintPathsLibrary.FileExists(text))
+		{
+			return null;
+		}
+		TArray<byte> val = new TArray<byte>();
+		UKuroStaticLibrary.LoadFileToArray(text, ref val);
+		Span<byte> span = TArrayExtensions.AsSpan<byte>(val);
+		if (span.Length < 4)
+		{
+			return null;
+		}
+		int num = BinaryPrimitives.ReadInt32LittleEndian(span);
+		if (num <= 0)
+		{
+			return null;
+		}
+		string[] array = new string[num];
+		int num2 = 4;
+		for (int i = 0; i < num; i++)
+		{
+			if (num2 + 4 > span.Length)
+			{
+				return null;
+			}
+			int num3 = BinaryPrimitives.ReadInt32LittleEndian(span.Slice(num2));
+			num2 += 4;
+			if (num3 < 0 || num2 + num3 > span.Length)
+			{
+				return null;
+			}
+			array[i] = Encoding.UTF8.GetString(span.Slice(num2, num3));
+			num2 += num3;
+		}
+		CachedIndexEntries = array;
+		return array;
 	}
 
 	private static ulong Fnv1a64(ReadOnlySpan<byte> data)

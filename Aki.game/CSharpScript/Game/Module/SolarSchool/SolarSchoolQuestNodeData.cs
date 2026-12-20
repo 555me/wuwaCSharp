@@ -88,7 +88,7 @@ public class SolarSchoolQuestNodeData
 			buffer[0] = ("nodeId", NodeId);
 			buffer[1] = ("questId", QuestId);
 			buffer[2] = ("unlockConditionGroupId", unlockConditionGroupId);
-			instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] QuestNode 注册监听失败，请检查条件是否可监听及条件构建日志", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] QuestNode 注册监听失败，请检查条件是否可监听及条件构建日志", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ConditionHandleId = num;

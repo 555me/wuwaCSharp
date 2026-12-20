@@ -11,7 +11,7 @@ public sealed class FishingShipForceBackNotify : IMessage<FishingShipForceBackNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ShipInfoFieldNumber = 10;
+	public const int ShipInfoFieldNumber = 6;
 
 	private FishingShipInfo shipInfo_;
 
@@ -126,7 +126,7 @@ public sealed class FishingShipForceBackNotify : IMessage<FishingShipForceBackNo
 	{
 		if (shipInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)ShipInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class FishingShipForceBackNotify : IMessage<FishingShipForceBackNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

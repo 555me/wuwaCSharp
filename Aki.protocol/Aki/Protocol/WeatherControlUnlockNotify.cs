@@ -11,7 +11,7 @@ public sealed class WeatherControlUnlockNotify : IMessage<WeatherControlUnlockNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeatherSwitchIdFieldNumber = 7;
+	public const int WeatherSwitchIdFieldNumber = 12;
 
 	private int weatherSwitchId_;
 
@@ -126,7 +126,7 @@ public sealed class WeatherControlUnlockNotify : IMessage<WeatherControlUnlockNo
 	{
 		if (WeatherSwitchId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(WeatherSwitchId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class WeatherControlUnlockNotify : IMessage<WeatherControlUnlockNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

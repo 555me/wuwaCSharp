@@ -21,11 +21,6 @@ public struct ISelfEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISelfEntity GetRootAsISelfEntity(ByteBuffer _bb)
 	{
 		return GetRootAsISelfEntity(_bb, default);
@@ -47,53 +42,5 @@ public struct ISelfEntity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISelfEntity> CreateISelfEntity(FlatBufferBuilder builder, ETargetEntityType Type = ETargetEntityType.Target)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISelfEntity(builder);
-	}
-
-	public static void StartISelfEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetEntityType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISelfEntity> EndISelfEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISelfEntity>(builder.EndTable());
-	}
-
-	public ISelfEntityT UnPack()
-	{
-		ISelfEntityT selfEntityT = new ISelfEntityT();
-		UnPackTo(selfEntityT);
-		return selfEntityT;
-	}
-
-	public void UnPackTo(ISelfEntityT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISelfEntity> Pack(FlatBufferBuilder builder, ISelfEntityT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISelfEntity(builder, _o.Type);
 	}
 }

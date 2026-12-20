@@ -31,5 +31,7 @@ public class ITakePhoto2Condition_SetValue
 
 	public bool? CanDetectWhenNotTracking;
 
+	public ITakePhoto2CustomFovRange? CustomFovRange;
+
 	public string? EdTidConditionDescription;
 }

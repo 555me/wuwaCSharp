@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct DrinksParam : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? WaterHighProcessMapCache;
+	private Dictionary<int, int>? WaterHighProcessMapCache;
 
-	private FrozenDictionary<int, int>? WaterMaskCenterOffsetMapCache;
+	private Dictionary<int, int>? WaterMaskCenterOffsetMapCache;
 
-	private FrozenDictionary<int, int>? WaterMaskWidthMapCache;
+	private Dictionary<int, int>? WaterMaskWidthMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -735,7 +734,7 @@ public struct DrinksParam : IFlatbufferObject
 	{
 		if (WaterHighProcessMapCache == null)
 		{
-			WaterHighProcessMapCache = WaterHighProcessMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WaterHighProcessMapCache = WaterHighProcessMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -743,7 +742,7 @@ public struct DrinksParam : IFlatbufferObject
 	{
 		if (WaterMaskCenterOffsetMapCache == null)
 		{
-			WaterMaskCenterOffsetMapCache = WaterMaskCenterOffsetMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WaterMaskCenterOffsetMapCache = WaterMaskCenterOffsetMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -751,25 +750,7 @@ public struct DrinksParam : IFlatbufferObject
 	{
 		if (WaterMaskWidthMapCache == null)
 		{
-			WaterMaskWidthMapCache = WaterMaskWidthMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			WaterMaskWidthMapCache = WaterMaskWidthMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetWaterHighProcessMapFrozenDict()
-	{
-		EnsureWaterHighProcessMapCacheIfNeeded();
-		return WaterHighProcessMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetWaterMaskCenterOffsetMapFrozenDict()
-	{
-		EnsureWaterMaskCenterOffsetMapCacheIfNeeded();
-		return WaterMaskCenterOffsetMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetWaterMaskWidthMapFrozenDict()
-	{
-		EnsureWaterMaskWidthMapCacheIfNeeded();
-		return WaterMaskWidthMapCache;
 	}
 }

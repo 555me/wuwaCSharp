@@ -60,11 +60,6 @@ public struct ILiveDanmakuPool : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveDanmakuPool GetRootAsILiveDanmakuPool(ByteBuffer _bb)
 	{
 		return GetRootAsILiveDanmakuPool(_bb, default);
@@ -86,74 +81,5 @@ public struct ILiveDanmakuPool : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveDanmakuPool> CreateILiveDanmakuPool(FlatBufferBuilder builder, int DanmakuPoolId = 0, float Weight = 0f, float DelayTime = 0f, ELiveDanmakuLoopType LoopType = ELiveDanmakuLoopType.OrderOnce)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddDelayTime(builder, DelayTime);
-		AddWeight(builder, Weight);
-		AddDanmakuPoolId(builder, DanmakuPoolId);
-		AddLoopType(builder, LoopType);
-		return EndILiveDanmakuPool(builder);
-	}
-
-	public static void StartILiveDanmakuPool(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDanmakuPoolId(FlatBufferBuilder builder, int danmakuPoolId)
-	{
-		builder.AddInt(0, danmakuPoolId, 0);
-	}
-
-	public static void AddWeight(FlatBufferBuilder builder, float weight)
-	{
-		builder.AddFloat(1, weight, 0.0);
-	}
-
-	public static void AddDelayTime(FlatBufferBuilder builder, float delayTime)
-	{
-		builder.AddFloat(2, delayTime, 0.0);
-	}
-
-	public static void AddLoopType(FlatBufferBuilder builder, ELiveDanmakuLoopType loopType)
-	{
-		builder.AddByte(3, (byte)loopType, (byte)0);
-	}
-
-	public static Offset<ILiveDanmakuPool> EndILiveDanmakuPool(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveDanmakuPool>(builder.EndTable());
-	}
-
-	public ILiveDanmakuPoolT UnPack()
-	{
-		ILiveDanmakuPoolT liveDanmakuPoolT = new ILiveDanmakuPoolT();
-		UnPackTo(liveDanmakuPoolT);
-		return liveDanmakuPoolT;
-	}
-
-	public void UnPackTo(ILiveDanmakuPoolT _o)
-	{
-		_o.DanmakuPoolId = DanmakuPoolId;
-		_o.Weight = Weight;
-		_o.DelayTime = DelayTime;
-		_o.LoopType = LoopType;
-	}
-
-	public static Offset<ILiveDanmakuPool> Pack(FlatBufferBuilder builder, ILiveDanmakuPoolT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveDanmakuPool(builder, _o.DanmakuPoolId, _o.Weight, _o.DelayTime, _o.LoopType);
 	}
 }

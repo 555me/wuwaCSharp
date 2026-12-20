@@ -93,7 +93,7 @@ public class SolarSchoolChooseEndingView(UiViewInfo info) : SolarSchoolHideHudVi
 				UCurveFloat result2 = val.GetResult();
 				if (result2 == null || !((UnrealObject)result2).IsValid())
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 结局卡片滑动曲线加载失败", new ReadOnlySpan<(string, object)>(("path", (object)_003Cpath_003E5__2)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 结局卡片滑动曲线加载失败", new ReadOnlySpan<(string, object)>(("path", (object)_003Cpath_003E5__2)));
 					result = null;
 				}
 				else
@@ -197,7 +197,7 @@ public class SolarSchoolChooseEndingView(UiViewInfo info) : SolarSchoolHideHudVi
 				}
 				if (!(solarSchoolChooseEndingView.OpenParam is SolarSchoolChooseEndingViewParam solarSchoolChooseEndingViewParam))
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 结局选择界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 结局选择界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 					solarSchoolChooseEndingView.CancelAndClose();
 				}
 				else
@@ -457,7 +457,7 @@ public class SolarSchoolChooseEndingView(UiViewInfo info) : SolarSchoolHideHudVi
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("activityId", param.ActivityId);
 			buffer[1] = ("endingType", param.EndingType);
-			instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 当前没有可选的结局", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 当前没有可选的结局", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return list2;
 	}

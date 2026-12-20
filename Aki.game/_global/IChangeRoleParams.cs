@@ -11,4 +11,8 @@ public interface IChangeRoleParams
 	bool? ForceInheritTransform { get; set; }
 
 	bool? ForceChangeRole { get; set; }
+
+	bool? AiPossessWhenGoDown { get; set; }
+
+	EMechaDriverUpdatePoly? MechaDriverPoly { get; set; }
 }

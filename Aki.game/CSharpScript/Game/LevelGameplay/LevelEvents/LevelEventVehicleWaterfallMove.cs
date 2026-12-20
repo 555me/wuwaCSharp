@@ -56,14 +56,14 @@ public class LevelEventVehicleWaterfallMove : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("RolePbDataId", characterActorComponent?.CreatureData.GetPbDataId());
 			buffer[1] = ("IsOnVehicle", characterDriveVehicleComponent?.VehicleEntity != null);
-			instance.Error((ELogModule)243, (ELogAuthor)51, "[LevelEventExecVehicleAction] 无法获取玩家角色，或玩家角色未乘坐载具", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)51, "[LevelEventExecVehicleAction] 无法获取玩家角色，或玩家角色未乘坐载具", (ReadOnlySpan<(string, object)>)buffer);
 			FinishExecute(value: false);
 			return;
 		}
 		GameSplineComponent gameSplineComponent = new GameSplineComponent(config.SplineEntityId);
 		if (!gameSplineComponent.Initialize())
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)51, "[LevelEventExecVehicleAction] 攀瀑样条数据获取失败", new ReadOnlySpan<(string, object)>(("SplineId", (object)config.SplineEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)51, "[LevelEventExecVehicleAction] 攀瀑样条数据获取失败", new ReadOnlySpan<(string, object)>(("SplineId", (object)config.SplineEntityId)));
 			FinishExecute(value: false);
 			return;
 		}
@@ -74,7 +74,7 @@ public class LevelEventVehicleWaterfallMove : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("SplineId", config.SplineEntityId);
 			buffer2[1] = ("PointNum", numberOfSplinePoints);
-			instance2.Error((ELogModule)243, (ELogAuthor)51, "[LevelEventExecVehicleAction] 攀瀑样条点数量不合法", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)246, (ELogAuthor)51, "[LevelEventExecVehicleAction] 攀瀑样条点数量不合法", (ReadOnlySpan<(string, object)>)buffer2);
 			FinishExecute(value: false);
 			return;
 		}
@@ -88,7 +88,7 @@ public class LevelEventVehicleWaterfallMove : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("SplineId", config.SplineEntityId);
 			buffer3[1] = ("PointNum", numberOfSplinePoints);
-			instance3.Error((ELogModule)243, (ELogAuthor)51, "[LevelEventExecVehicleAction] 无法从计算得到攀瀑方向", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)246, (ELogAuthor)51, "[LevelEventExecVehicleAction] 无法从计算得到攀瀑方向", (ReadOnlySpan<(string, object)>)buffer3);
 			FinishExecute(value: false);
 		}
 		else

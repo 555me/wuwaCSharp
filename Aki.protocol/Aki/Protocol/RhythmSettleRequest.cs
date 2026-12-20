@@ -11,15 +11,15 @@ public sealed class RhythmSettleRequest : IMessage<RhythmSettleRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIdFieldNumber = 6;
+	public const int SubLevelIdFieldNumber = 11;
 
 	private int subLevelId_;
 
-	public const int SettleReasonFieldNumber = 3;
+	public const int SettleReasonFieldNumber = 2;
 
 	private RhythmSettleReasonPb settleReason_;
 
-	public const int PayloadFieldNumber = 15;
+	public const int PayloadFieldNumber = 3;
 
 	private RhythmResultPayload payload_;
 
@@ -180,18 +180,18 @@ public sealed class RhythmSettleRequest : IMessage<RhythmSettleRequest>, IMessag
 	{
 		if (SettleReason != RhythmSettleReasonPb.Complete)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)SettleReason);
-		}
-		if (SubLevelId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(SubLevelId);
 		}
 		if (payload_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Payload);
+		}
+		if (SubLevelId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(SubLevelId);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class RhythmSettleRequest : IMessage<RhythmSettleRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 16u:
 				SettleReason = (RhythmSettleReasonPb)input.ReadEnum();
 				break;
-			case 48u:
-				SubLevelId = input.ReadInt32();
-				break;
-			case 122u:
+			case 26u:
 				if (payload_ == null)
 				{
 					Payload = new RhythmResultPayload();
 				}
 				input.ReadMessage((IMessage)(object)Payload);
+				break;
+			case 88u:
+				SubLevelId = input.ReadInt32();
 				break;
 			}
 		}

@@ -30,7 +30,7 @@ public class VideoConfig : ConfigBase
 		Nullable config = ConfigVideoDataByCgNameAndGirlOrBoy.GetConfig(videoName, (int)ePlayerGender, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)133, (ELogAuthor)39, "找不到cg视频配置！", new ReadOnlySpan<(string, object)>(("名称", (object)videoName)));
+			Log.Instance.Error((ELogModule)136, (ELogAuthor)39, "找不到cg视频配置！", new ReadOnlySpan<(string, object)>(("名称", (object)videoName)));
 		}
 		return config;
 	}
@@ -48,7 +48,7 @@ public class VideoConfig : ConfigBase
 		IReadOnlyList<VideoCaption> configList = ConfigVideoCaptionByCgName.GetConfigList(videoName, true);
 		if (configList == null || configList.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)133, (ELogAuthor)39, "找不到cg字幕配置！", new ReadOnlySpan<(string, object)>(("名称", (object)videoName)));
+			Log.Instance.Warn((ELogModule)136, (ELogAuthor)39, "找不到cg字幕配置！", new ReadOnlySpan<(string, object)>(("名称", (object)videoName)));
 			return new List<VideoSubtitle>();
 		}
 		List<VideoSubtitle> list = new List<VideoSubtitle>();
@@ -178,7 +178,7 @@ public class VideoConfig : ConfigBase
 		}
 		if (configList == null || configList.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)133, (ELogAuthor)39, "找不到cg字幕配置！", new ReadOnlySpan<(string, object)>(("名称", (object)videoName)));
+			Log.Instance.Warn((ELogModule)136, (ELogAuthor)39, "找不到cg字幕配置！", new ReadOnlySpan<(string, object)>(("名称", (object)videoName)));
 			return new List<VideoSound>();
 		}
 		return configList;

@@ -13,9 +13,9 @@ public sealed class ControlInfoNotify : IMessage<ControlInfoNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ForbidListFieldNumber = 2;
+	public const int ForbidListFieldNumber = 7;
 
-	private static readonly FieldCodec<ControlParam> _repeated_forbidList_codec = FieldCodec.ForMessage<ControlParam>(18u, ControlParam.Parser);
+	private static readonly FieldCodec<ControlParam> _repeated_forbidList_codec = FieldCodec.ForMessage<ControlParam>(58u, ControlParam.Parser);
 
 	private readonly RepeatedField<ControlParam> forbidList_ = new RepeatedField<ControlParam>();
 
@@ -160,7 +160,7 @@ public sealed class ControlInfoNotify : IMessage<ControlInfoNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -34,6 +34,8 @@ public class SSkillInfo : UnrealUserDefinedStructProxy, IUnrealScriptStructProxy
 
 	private FSoftClassPath? _SkillGA;
 
+	internal static int __PropertyOffset_CodeId;
+
 	internal static int __PropertyOffset_Animations;
 
 	private TArray<FSoftObjectPath>? _Animations;
@@ -229,6 +231,21 @@ public class SSkillInfo : UnrealUserDefinedStructProxy, IUnrealScriptStructProxy
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 			UnrealReflectionUtils.CopyNativeStruct(FSoftClassPath.StaticStruct(), ((UnrealObject)this).NativePtr + __PropertyOffset_SkillGA, ((UnrealObject)value).NativePtr, 1, false);
+		}
+	}
+
+	public unsafe FName CodeId
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<FName>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_CodeId));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_CodeId), value);
 		}
 	}
 

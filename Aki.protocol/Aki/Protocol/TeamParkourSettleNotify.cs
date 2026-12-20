@@ -13,13 +13,13 @@ public sealed class TeamParkourSettleNotify : IMessage<TeamParkourSettleNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 11;
+	public const int LevelIdFieldNumber = 12;
 
 	private int levelId_;
 
-	public const int PlayerSettleInfosFieldNumber = 13;
+	public const int PlayerSettleInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<PlayerSettleInfo> _repeated_playerSettleInfos_codec = FieldCodec.ForMessage<PlayerSettleInfo>(106u, PlayerSettleInfo.Parser);
+	private static readonly FieldCodec<PlayerSettleInfo> _repeated_playerSettleInfos_codec = FieldCodec.ForMessage<PlayerSettleInfo>(122u, PlayerSettleInfo.Parser);
 
 	private readonly RepeatedField<PlayerSettleInfo> playerSettleInfos_ = new RepeatedField<PlayerSettleInfo>();
 
@@ -144,7 +144,7 @@ public sealed class TeamParkourSettleNotify : IMessage<TeamParkourSettleNotify>,
 	{
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(LevelId);
 		}
 		playerSettleInfos_.WriteTo(ref output, _repeated_playerSettleInfos_codec);
@@ -205,10 +205,10 @@ public sealed class TeamParkourSettleNotify : IMessage<TeamParkourSettleNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 96u:
 				LevelId = input.ReadInt32();
 				break;
-			case 106u:
+			case 122u:
 				playerSettleInfos_.AddEntriesFrom(ref input, _repeated_playerSettleInfos_codec);
 				break;
 			}

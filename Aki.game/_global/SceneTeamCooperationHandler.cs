@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class SceneTeamCooperationHandler : ICooperationHandler
 {
-	public bool Trigger(SceneTeamItem goDownRole, SceneTeamItem goBattleRole)
+	public bool Trigger(SceneTeamItem goDownRole, SceneTeamItem goBattleRole, ICooperationParams? @params = null)
 	{
 		EntityHandle? entityHandle = goBattleRole.EntityHandle;
 		bool isInQte = ((Entity)entityHandle.Entity).GetComponent<RoleQteComponent>().IsInQte;
@@ -22,13 +22,31 @@ public class SceneTeamCooperationHandler : ICooperationHandler
 				return false;
 			}
 		}
+		bool value = ((@params == null || @params.Source != ECooperationActionSource.MechaCommonSkill) && goDownRole.IsMecha() && !goBattleRole.IsMecha()) || @params?.ShouldAiPossess == true;
 		SceneTeamController.Instance.RequestChangeRole(goBattleRole.GetCreatureDataId(), new RequestChangeRoleParams
 		{
 			FilterSameRole = true,
 			GoDownWaitSkillEnd = true,
-			ForceInheritTransform = false
+			ForceInheritTransform = (@params?.ForceInheritTransform == true),
+			AiPossessWhenGoDown = value,
+			MechaDriverPoly = CalcMechaDriverChangeMethod(goDownRole, goBattleRole, @params),
+			CanUseGoBattleSkill = @params?.UseGoBattleSkill
 		});
 		return true;
+	}
+
+	private EMechaDriverUpdatePoly CalcMechaDriverChangeMethod(SceneTeamItem goDownRole, SceneTeamItem goBattleRole, ICooperationParams? @params = null)
+	{
+		bool flag = @params != null && @params.Source == ECooperationActionSource.MechaCommonSkill;
+		if (goDownRole.IsMecha())
+		{
+			return EMechaDriverUpdatePoly.Clear;
+		}
+		if (flag && !goDownRole.IsMecha() && goBattleRole.IsMecha())
+		{
+			return EMechaDriverUpdatePoly.UseGoDown;
+		}
+		return EMechaDriverUpdatePoly.Keep;
 	}
 
 	public void Clear()

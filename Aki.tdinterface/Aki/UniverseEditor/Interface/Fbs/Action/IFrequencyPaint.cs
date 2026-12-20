@@ -21,9 +21,30 @@ public struct IFrequencyPaint : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
+	public bool HideCloseButton
 	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
+		get
+		{
+			int num = __p.__offset(6);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
+	public byte NullMask
+	{
+		get
+		{
+			int num = __p.__offset(8);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.Get(num + __p.bb_pos);
+		}
 	}
 
 	public static IFrequencyPaint GetRootAsIFrequencyPaint(ByteBuffer _bb)
@@ -47,53 +68,5 @@ public struct IFrequencyPaint : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFrequencyPaint> CreateIFrequencyPaint(FlatBufferBuilder builder, ESimpleGameplayType Type = ESimpleGameplayType.Cipher)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIFrequencyPaint(builder);
-	}
-
-	public static void StartIFrequencyPaint(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESimpleGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IFrequencyPaint> EndIFrequencyPaint(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFrequencyPaint>(builder.EndTable());
-	}
-
-	public IFrequencyPaintT UnPack()
-	{
-		IFrequencyPaintT frequencyPaintT = new IFrequencyPaintT();
-		UnPackTo(frequencyPaintT);
-		return frequencyPaintT;
-	}
-
-	public void UnPackTo(IFrequencyPaintT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IFrequencyPaint> Pack(FlatBufferBuilder builder, IFrequencyPaintT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFrequencyPaint(builder, _o.Type);
 	}
 }

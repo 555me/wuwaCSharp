@@ -11,15 +11,15 @@ public sealed class FsmStateBehaviorResponse : IMessage<FsmStateBehaviorResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmIdFieldNumber = 14;
+	public const int FsmIdFieldNumber = 11;
 
 	private int fsmId_;
 
-	public const int StateFieldNumber = 15;
+	public const int StateFieldNumber = 7;
 
 	private int state_;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
@@ -178,20 +178,20 @@ public sealed class FsmStateBehaviorResponse : IMessage<FsmStateBehaviorResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
+		if (State != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(State);
 		}
 		if (FsmId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(FsmId);
 		}
-		if (State != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(State);
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class FsmStateBehaviorResponse : IMessage<FsmStateBehaviorResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 56u:
+				State = input.ReadInt32();
 				break;
-			case 112u:
+			case 88u:
 				FsmId = input.ReadInt32();
 				break;
-			case 120u:
-				State = input.ReadInt32();
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

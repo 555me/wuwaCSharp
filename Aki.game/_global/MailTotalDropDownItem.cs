@@ -15,7 +15,7 @@ public class MailTotalDropDownItem : MailDropDownItem
 		List<MailData> mailList = MailModel.Instance.GetMailList();
 		Log instance = Log.Instance;
 		(string, object) reference = ("length", mailList?.Count);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：获取全部邮件", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：获取全部邮件", new ReadOnlySpan<(string, object)>(in reference));
 		return mailList.ToArray();
 	}
 

@@ -45,7 +45,7 @@ public class DataTableCacheData : Singleton
 			buffer[0] = ("RowName", rowName);
 			buffer[1] = ("CachedType", ((object)target).GetType().Name);
 			buffer[2] = ("RequestedType", typeof(T).Name);
-			instance.Warn((ELogModule)195, (ELogAuthor)37, "DataTable 行被不同类型查询，拒绝覆盖", buffer);
+			instance.Warn((ELogModule)198, (ELogAuthor)37, "DataTable 行被不同类型查询，拒绝覆盖", buffer);
 			return default;
 		}
 		T val2 = factory();

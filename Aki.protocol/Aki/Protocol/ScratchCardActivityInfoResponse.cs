@@ -11,11 +11,11 @@ public sealed class ScratchCardActivityInfoResponse : IMessage<ScratchCardActivi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 7;
+	public const int InfoFieldNumber = 6;
 
 	private ScratchCardActivityInfo info_;
 
-	public const int ErrorFieldNumber = 5;
+	public const int ErrorFieldNumber = 15;
 
 	private ErrorCode error_;
 
@@ -151,15 +151,15 @@ public sealed class ScratchCardActivityInfoResponse : IMessage<ScratchCardActivi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Error != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)Error);
-		}
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)Info);
+		}
+		if (Error != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)Error);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class ScratchCardActivityInfoResponse : IMessage<ScratchCardActivi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				Error = (ErrorCode)input.ReadEnum();
-				break;
-			case 58u:
+			case 50u:
 				if (info_ == null)
 				{
 					Info = new ScratchCardActivityInfo();
 				}
 				input.ReadMessage((IMessage)(object)Info);
+				break;
+			case 120u:
+				Error = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

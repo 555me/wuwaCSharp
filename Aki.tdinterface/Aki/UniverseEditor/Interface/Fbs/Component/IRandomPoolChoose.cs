@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -36,11 +34,6 @@ public struct IRandomPoolChoose : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRandomPoolChoose GetRootAsIRandomPoolChoose(ByteBuffer _bb)
 	{
 		return GetRootAsIRandomPoolChoose(_bb, default);
@@ -72,122 +65,5 @@ public struct IRandomPoolChoose : IFlatbufferObject
 			return null;
 		}
 		return default(IRandomPoolConfig).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IRandomPoolChoose> CreateIRandomPoolChoose(FlatBufferBuilder builder, EMonsterChooseType Type = EMonsterChooseType.RandomPoolChoose, VectorOffset RandomPoolConfigsOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRandomPoolConfigs(builder, RandomPoolConfigsOffset);
-		AddType(builder, Type);
-		return EndIRandomPoolChoose(builder);
-	}
-
-	public static void StartIRandomPoolChoose(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMonsterChooseType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRandomPoolConfigs(FlatBufferBuilder builder, VectorOffset randomPoolConfigsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, randomPoolConfigsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateRandomPoolConfigsVector(FlatBufferBuilder builder, Offset<IRandomPoolConfig>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateRandomPoolConfigsVectorBlock(FlatBufferBuilder builder, Offset<IRandomPoolConfig>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<IRandomPoolConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateRandomPoolConfigsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<IRandomPoolConfig>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<IRandomPoolConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateRandomPoolConfigsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<IRandomPoolConfig>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartRandomPoolConfigsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IRandomPoolChoose> EndIRandomPoolChoose(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRandomPoolChoose>(builder.EndTable());
-	}
-
-	public IRandomPoolChooseT UnPack()
-	{
-		IRandomPoolChooseT randomPoolChooseT = new IRandomPoolChooseT();
-		UnPackTo(randomPoolChooseT);
-		return randomPoolChooseT;
-	}
-
-	public void UnPackTo(IRandomPoolChooseT _o)
-	{
-		_o.Type = Type;
-		_o.RandomPoolConfigs = new List<IRandomPoolConfigT>();
-		for (int i = 0; i < RandomPoolConfigsLength; i++)
-		{
-			_o.RandomPoolConfigs.Add(RandomPoolConfigs(i).HasValue ? RandomPoolConfigs(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<IRandomPoolChoose> Pack(FlatBufferBuilder builder, IRandomPoolChooseT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset randomPoolConfigsOffset = default;
-		if (_o.RandomPoolConfigs != null)
-		{
-			Offset<IRandomPoolConfig>[] array = new Offset<IRandomPoolConfig>[_o.RandomPoolConfigs.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = IRandomPoolConfig.Pack(builder, _o.RandomPoolConfigs[i]);
-			}
-			randomPoolConfigsOffset = CreateRandomPoolConfigsVector(builder, array);
-		}
-		return CreateIRandomPoolChoose(builder, _o.Type, randomPoolConfigsOffset);
 	}
 }

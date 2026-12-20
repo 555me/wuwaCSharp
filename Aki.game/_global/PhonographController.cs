@@ -77,7 +77,7 @@ public class PhonographController : UiControllerBase
 				{
 					PhantomMusicUnlockRequest val3 = PhantomMusicUnlockRequest.Create();
 					val3.Items.AddRange((IEnumerable<int>)itemList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25144, (IMessage)(object)val3, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24241, (IMessage)(object)val3, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -183,12 +183,12 @@ public class PhonographController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)19275, (Action<IMessage, CallbackStatus>)OnPhantomMusicNotify);
+		Net.Instance.Register((ENotifyMessageId)27048, (Action<IMessage, CallbackStatus>)OnPhantomMusicNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19275);
+		Net.Instance.UnRegister((ENotifyMessageId)27048);
 	}
 
 	protected override bool OnLeaveLevel()
@@ -217,7 +217,7 @@ public class PhonographController : UiControllerBase
 	{
 		PhantomMusicSaveRequest val = PhantomMusicSaveRequest.Create();
 		val.Music = musicId;
-		Net.Instance.Call((ERequestMessageId)17072, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19773, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -226,7 +226,7 @@ public class PhonographController : UiControllerBase
 			PhantomMusicSaveResponse val2 = (PhantomMusicSaveResponse)msg;
 			if (val2 != null && (int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 17072);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 19773);
 			}
 		}), 0);
 	}
@@ -250,7 +250,7 @@ public class PhonographController : UiControllerBase
 	{
 		PhantomMusicSwitchRequest val = PhantomMusicSwitchRequest.Create();
 		val.MusicId = musicId;
-		Net.Instance.Call((ERequestMessageId)23417, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24520, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -388,22 +388,16 @@ public class PhonographController : UiControllerBase
 
 	public bool IsMusicAlbumExpired(int musicId)
 	{
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		Nullable val = PhonographConfig.Instance?.GetMusicById(musicId);
 		if (!val.HasValue)
 		{
 			return false;
 		}
+		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
 		PhonographMusic value = val.Value;
-		for (int i = 0; i < value.AlbumLength; i++)
-		{
-			if (MotorcycleMusicPlayerModel.Instance.ShouldFallbackForExpired(value.Album(i)))
-			{
-				return true;
-			}
-		}
-		return false;
+		return instance.ShouldFallbackForExpired(value.AlbumId);
 	}
 
 	private void ContinuePlayAfterMusicEnd()

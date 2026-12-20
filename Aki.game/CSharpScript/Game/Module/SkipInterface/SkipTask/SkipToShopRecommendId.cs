@@ -14,7 +14,7 @@ public class SkipToShopRecommendId : global::SkipTask
 			_ = (string)data[2];
 		}
 		Finish();
-		if (UiManager.Instance.IsViewShow(EUiViewName.PayShopRootView))
+		if (UiManager.Instance.IsViewShow(EUiViewName.PayShopRootView) || UiManager.Instance.IsViewShow(EUiViewName.MechaSkinBuyDetailView))
 		{
 			GenericPromptController.Instance.ShowPromptByCode("IsInView");
 			return;

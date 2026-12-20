@@ -11,11 +11,11 @@ public sealed class FormationSwitchRoleResponse : IMessage<FormationSwitchRoleRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIndexFieldNumber = 10;
+	public const int RoleIndexFieldNumber = 14;
 
 	private int roleIndex_;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class FormationSwitchRoleResponse : IMessage<FormationSwitchRoleRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleIndex != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(RoleIndex);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (RoleIndex != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(RoleIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FormationSwitchRoleResponse : IMessage<FormationSwitchRoleRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				RoleIndex = input.ReadInt32();
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+				RoleIndex = input.ReadInt32();
 				break;
 			}
 		}

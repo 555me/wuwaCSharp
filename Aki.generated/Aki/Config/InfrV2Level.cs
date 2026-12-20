@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct InfrV2Level : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RequirementCache;
+	private Dictionary<int, int>? RequirementCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -228,13 +227,7 @@ public struct InfrV2Level : IFlatbufferObject
 	{
 		if (RequirementCache == null)
 		{
-			RequirementCache = RequirementIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RequirementCache = RequirementIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRequirementFrozenDict()
-	{
-		EnsureRequirementCacheIfNeeded();
-		return RequirementCache;
 	}
 }

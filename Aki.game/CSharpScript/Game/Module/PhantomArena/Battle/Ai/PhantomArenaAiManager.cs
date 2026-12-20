@@ -68,7 +68,7 @@ public class PhantomArenaAiManager
 				if (!phantomArenaAiManager.OperationQueue.Empty)
 				{
 					_003Coperation_003E5__2 = phantomArenaAiManager.OperationQueue.Pop();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "开始执行Npc操作", new ReadOnlySpan<(string, object)>(("operationName", (object)_003Coperation_003E5__2.GetType().Name)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "开始执行Npc操作", new ReadOnlySpan<(string, object)>(("operationName", (object)_003Coperation_003E5__2.GetType().Name)));
 					val2 = _003Coperation_003E5__2.ExecuteAiOperation(phantomArenaAiManager.BattleProxy);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -86,7 +86,7 @@ public class PhantomArenaAiManager
 				goto end_IL_000e;
 				IL_00dc:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "完成执行Npc操作", new ReadOnlySpan<(string, object)>(("operationName", (object)_003Coperation_003E5__2.GetType().Name)));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "完成执行Npc操作", new ReadOnlySpan<(string, object)>(("operationName", (object)_003Coperation_003E5__2.GetType().Name)));
 				phantomArenaAiManager.ExecCount++;
 				val2 = phantomArenaAiManager.ExecuteAllOperation();
 				val = val2.GetAwaiter();

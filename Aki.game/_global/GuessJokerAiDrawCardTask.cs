@@ -22,7 +22,7 @@ public class GuessJokerAiDrawCardTask : GuessJokerTaskBase
 			FinishTask();
 			return;
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, $"【task】Ai抽牌：{CardId}，技能ID：{SkillId}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, $"【task】Ai抽牌：{CardId}，技能ID：{SkillId}", default(ReadOnlySpan<(string, object)>));
 		if (SkillId == 0)
 		{
 			guessJokerGamePlayView.UpdateCurrentPlayer(EGuessJokerPlayerType.Ai);

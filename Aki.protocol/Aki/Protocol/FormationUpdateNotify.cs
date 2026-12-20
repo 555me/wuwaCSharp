@@ -13,19 +13,19 @@ public sealed class FormationUpdateNotify : IMessage<FormationUpdateNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RemoveFormationIdsFieldNumber = 13;
+	public const int RemoveFormationIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_removeFormationIds_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_removeFormationIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> removeFormationIds_ = new RepeatedField<int>();
 
-	public const int FormationFieldNumber = 12;
+	public const int FormationFieldNumber = 15;
 
-	private static readonly FieldCodec<FightFormation> _repeated_formation_codec = FieldCodec.ForMessage<FightFormation>(98u, FightFormation.Parser);
+	private static readonly FieldCodec<FightFormation> _repeated_formation_codec = FieldCodec.ForMessage<FightFormation>(122u, FightFormation.Parser);
 
 	private readonly RepeatedField<FightFormation> formation_ = new RepeatedField<FightFormation>();
 
-	public const int FormationIdFieldNumber = 6;
+	public const int FormationIdFieldNumber = 9;
 
 	private int formationId_;
 
@@ -158,13 +158,13 @@ public sealed class FormationUpdateNotify : IMessage<FormationUpdateNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		removeFormationIds_.WriteTo(ref output, _repeated_removeFormationIds_codec);
 		if (FormationId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(FormationId);
 		}
 		formation_.WriteTo(ref output, _repeated_formation_codec);
-		removeFormationIds_.WriteTo(ref output, _repeated_removeFormationIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,15 +224,15 @@ public sealed class FormationUpdateNotify : IMessage<FormationUpdateNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 8u:
+			case 10u:
+				removeFormationIds_.AddEntriesFrom(ref input, _repeated_removeFormationIds_codec);
+				break;
+			case 72u:
 				FormationId = input.ReadInt32();
 				break;
-			case 98u:
+			case 122u:
 				formation_.AddEntriesFrom(ref input, _repeated_formation_codec);
-				break;
-			case 104u:
-			case 106u:
-				removeFormationIds_.AddEntriesFrom(ref input, _repeated_removeFormationIds_codec);
 				break;
 			}
 		}

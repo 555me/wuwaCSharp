@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,13 +9,15 @@ public struct MenuConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? AffectedFunctionCache;
+	private Dictionary<int, int>? AffectedFunctionCache;
 
-	private FrozenDictionary<int, int>? ClickedTipsMapCache;
+	private Dictionary<int, int>? ClickedTipsMapCache;
 
-	private FrozenDictionary<int, string>? DisableOverrideTextCache;
+	private Dictionary<int, string>? DisableOverrideTextCache;
 
-	private FrozenDictionary<int, string>? ValueTipsMapCache;
+	private Dictionary<int, StringArray>? OptionsNameOverrideMapCache;
+
+	private Dictionary<int, string>? ValueTipsMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -423,7 +424,7 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public int AffectedValueLength
+	public int OptionsNameSourceFunctionId
 	{
 		get
 		{
@@ -432,11 +433,11 @@ public struct MenuConfig : IFlatbufferObject
 			{
 				return 0;
 			}
-			return __p.__vector_len(num);
+			return __p.bb.GetInt(num + __p.bb_pos);
 		}
 	}
 
-	public int AffectedFunctionLength
+	public int OptionsNameOverrideMapLength
 	{
 		get
 		{
@@ -449,7 +450,7 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public int ValueTipsMapLength
+	public int AffectedValueLength
 	{
 		get
 		{
@@ -462,7 +463,7 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public int ClickedTipsMapLength
+	public int AffectedFunctionLength
 	{
 		get
 		{
@@ -475,33 +476,33 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public string ClickedTips
+	public int ValueTipsMapLength
 	{
 		get
 		{
 			int num = __p.__offset(74);
 			if (num == 0)
 			{
-				return null;
+				return 0;
 			}
-			return __p.__string(num + __p.bb_pos);
+			return __p.__vector_len(num);
 		}
 	}
 
-	public bool BlockOnIosCheckServer
+	public int ClickedTipsMapLength
 	{
 		get
 		{
 			int num = __p.__offset(76);
 			if (num == 0)
 			{
-				return false;
+				return 0;
 			}
-			return __p.bb.Get(num + __p.bb_pos) != 0;
+			return __p.__vector_len(num);
 		}
 	}
 
-	public string DetailText
+	public string ClickedTips
 	{
 		get
 		{
@@ -514,24 +515,11 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public int DetailPop
+	public bool BlockOnIosCheckServer
 	{
 		get
 		{
 			int num = __p.__offset(80);
-			if (num == 0)
-			{
-				return 0;
-			}
-			return __p.bb.GetInt(num + __p.bb_pos);
-		}
-	}
-
-	public bool CanDisableDetailShow
-	{
-		get
-		{
-			int num = __p.__offset(82);
 			if (num == 0)
 			{
 				return false;
@@ -540,7 +528,20 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public int ConditionGroup
+	public string DetailText
+	{
+		get
+		{
+			int num = __p.__offset(82);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public int DetailPop
 	{
 		get
 		{
@@ -553,24 +554,11 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public int Ps5Hide
+	public bool CanDisableDetailShow
 	{
 		get
 		{
 			int num = __p.__offset(86);
-			if (num == 0)
-			{
-				return 0;
-			}
-			return __p.bb.GetInt(num + __p.bb_pos);
-		}
-	}
-
-	public bool CanShowInLogin
-	{
-		get
-		{
-			int num = __p.__offset(88);
 			if (num == 0)
 			{
 				return false;
@@ -579,7 +567,20 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public int XboxHide
+	public int ConditionGroup
+	{
+		get
+		{
+			int num = __p.__offset(88);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int Ps5Hide
 	{
 		get
 		{
@@ -592,11 +593,37 @@ public struct MenuConfig : IFlatbufferObject
 		}
 	}
 
-	public int WinGDKHide
+	public bool CanShowInLogin
 	{
 		get
 		{
 			int num = __p.__offset(92);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
+	public int XboxHide
+	{
+		get
+		{
+			int num = __p.__offset(94);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int WinGDKHide
+	{
+		get
+		{
+			int num = __p.__offset(96);
 			if (num == 0)
 			{
 				return 0;
@@ -609,7 +636,7 @@ public struct MenuConfig : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(94);
+			int num = __p.__offset(98);
 			if (num == 0)
 			{
 				return 0;
@@ -876,9 +903,19 @@ public struct MenuConfig : IFlatbufferObject
 		return default(DicIntString).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
 	}
 
+	public DicIntStringArray? OptionsNameOverrideMap(int j)
+	{
+		int num = __p.__offset(68);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(DicIntStringArray).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
 	public int AffectedValue(int j)
 	{
-		int num = __p.__offset(66);
+		int num = __p.__offset(70);
 		if (num == 0)
 		{
 			return 0;
@@ -888,35 +925,15 @@ public struct MenuConfig : IFlatbufferObject
 
 	public Span<int> GetAffectedValueBytes()
 	{
-		return __p.__vector_as_span<int>(66, 4);
+		return __p.__vector_as_span<int>(70, 4);
 	}
 
 	public int[] GetAffectedValueArray()
 	{
-		return __p.__vector_as_array<int>(66) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(70) ?? Array.Empty<int>();
 	}
 
 	public DicIntInt? AffectedFunction(int j)
-	{
-		int num = __p.__offset(68);
-		if (num == 0)
-		{
-			return null;
-		}
-		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public DicIntString? ValueTipsMap(int j)
-	{
-		int num = __p.__offset(70);
-		if (num == 0)
-		{
-			return null;
-		}
-		return default(DicIntString).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public DicIntInt? ClickedTipsMap(int j)
 	{
 		int num = __p.__offset(72);
 		if (num == 0)
@@ -926,29 +943,49 @@ public struct MenuConfig : IFlatbufferObject
 		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
 	}
 
+	public DicIntString? ValueTipsMap(int j)
+	{
+		int num = __p.__offset(74);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(DicIntString).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
+	public DicIntInt? ClickedTipsMap(int j)
+	{
+		int num = __p.__offset(76);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
 	public Span<byte> GetClickedTipsBytes()
-	{
-		return __p.__vector_as_span<byte>(74, 1);
-	}
-
-	public byte[] GetClickedTipsArray()
-	{
-		return __p.__vector_as_array<byte>(74) ?? Array.Empty<byte>();
-	}
-
-	public Span<byte> GetDetailTextBytes()
 	{
 		return __p.__vector_as_span<byte>(78, 1);
 	}
 
-	public byte[] GetDetailTextArray()
+	public byte[] GetClickedTipsArray()
 	{
 		return __p.__vector_as_array<byte>(78) ?? Array.Empty<byte>();
 	}
 
+	public Span<byte> GetDetailTextBytes()
+	{
+		return __p.__vector_as_span<byte>(82, 1);
+	}
+
+	public byte[] GetDetailTextArray()
+	{
+		return __p.__vector_as_array<byte>(82) ?? Array.Empty<byte>();
+	}
+
 	public string SpecifyHideConsoles(int j)
 	{
-		int num = __p.__offset(94);
+		int num = __p.__offset(98);
 		if (num == 0)
 		{
 			return null;
@@ -1066,6 +1103,24 @@ public struct MenuConfig : IFlatbufferObject
 			if (text != null)
 			{
 				yield return text;
+			}
+		}
+	}
+
+	public Dictionary<int, StringArray> OptionsNameOverrideMap()
+	{
+		return OptionsNameOverrideMapIter().ToDictionary((DicIntStringArray element) => element.Key, (DicIntStringArray element) => element.Value.Value);
+	}
+
+	public IEnumerable<DicIntStringArray> OptionsNameOverrideMapIter()
+	{
+		int length = OptionsNameOverrideMapLength;
+		for (int i = 0; i < length; i++)
+		{
+			DicIntStringArray? dicIntStringArray = OptionsNameOverrideMap(i);
+			if (dicIntStringArray.HasValue)
+			{
+				yield return dicIntStringArray.Value;
 			}
 		}
 	}
@@ -1192,6 +1247,16 @@ public struct MenuConfig : IFlatbufferObject
 		return value;
 	}
 
+	public StringArray? GetOptionsNameOverrideMap(int key)
+	{
+		EnsureOptionsNameOverrideMapCacheIfNeeded();
+		if (!OptionsNameOverrideMapCache.TryGetValue(key, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
 	public string? GetValueTipsMap(int key)
 	{
 		EnsureValueTipsMapCacheIfNeeded();
@@ -1206,7 +1271,7 @@ public struct MenuConfig : IFlatbufferObject
 	{
 		if (AffectedFunctionCache == null)
 		{
-			AffectedFunctionCache = AffectedFunctionIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			AffectedFunctionCache = AffectedFunctionIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1214,7 +1279,7 @@ public struct MenuConfig : IFlatbufferObject
 	{
 		if (ClickedTipsMapCache == null)
 		{
-			ClickedTipsMapCache = ClickedTipsMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ClickedTipsMapCache = ClickedTipsMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1222,7 +1287,15 @@ public struct MenuConfig : IFlatbufferObject
 	{
 		if (DisableOverrideTextCache == null)
 		{
-			DisableOverrideTextCache = DisableOverrideTextIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			DisableOverrideTextCache = DisableOverrideTextIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+		}
+	}
+
+	private void EnsureOptionsNameOverrideMapCacheIfNeeded()
+	{
+		if (OptionsNameOverrideMapCache == null)
+		{
+			OptionsNameOverrideMapCache = OptionsNameOverrideMapIter().ToDictionary((DicIntStringArray kvp) => kvp.Key, (DicIntStringArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -1230,31 +1303,7 @@ public struct MenuConfig : IFlatbufferObject
 	{
 		if (ValueTipsMapCache == null)
 		{
-			ValueTipsMapCache = ValueTipsMapIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			ValueTipsMapCache = ValueTipsMapIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetAffectedFunctionFrozenDict()
-	{
-		EnsureAffectedFunctionCacheIfNeeded();
-		return AffectedFunctionCache;
-	}
-
-	public FrozenDictionary<int, int> GetClickedTipsMapFrozenDict()
-	{
-		EnsureClickedTipsMapCacheIfNeeded();
-		return ClickedTipsMapCache;
-	}
-
-	public FrozenDictionary<int, string> GetDisableOverrideTextFrozenDict()
-	{
-		EnsureDisableOverrideTextCacheIfNeeded();
-		return DisableOverrideTextCache;
-	}
-
-	public FrozenDictionary<int, string> GetValueTipsMapFrozenDict()
-	{
-		EnsureValueTipsMapCacheIfNeeded();
-		return ValueTipsMapCache;
 	}
 }

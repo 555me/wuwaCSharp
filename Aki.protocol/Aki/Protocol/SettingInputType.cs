@@ -7,5 +7,9 @@ public enum SettingInputType
 	[OriginalName("Normal")]
 	Normal,
 	[OriginalName("Motorcycle")]
-	Motorcycle
+	Motorcycle,
+	[OriginalName("MeleeMecha")]
+	MeleeMecha,
+	[OriginalName("RemoteMecha")]
+	RemoteMecha
 }

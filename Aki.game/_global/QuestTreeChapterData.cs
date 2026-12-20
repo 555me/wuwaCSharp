@@ -16,7 +16,7 @@ public class QuestTreeChapterData
 		{
 			foreach (QuestTreeNodeData value in NodeMap.Values)
 			{
-				if (value.State > EQuestTreeNodeState.Locked)
+				if (value.IsMainOrRoleQuest && value.State > EQuestTreeNodeState.Locked)
 				{
 					return true;
 				}
@@ -31,7 +31,7 @@ public class QuestTreeChapterData
 		{
 			foreach (QuestTreeNodeData value in NodeMap.Values)
 			{
-				if (value.IsTracking)
+				if (value.IsMainOrRoleQuest && value.IsTracking)
 				{
 					return true;
 				}
@@ -46,7 +46,7 @@ public class QuestTreeChapterData
 		{
 			foreach (QuestTreeNodeData value in NodeMap.Values)
 			{
-				if (value.State == EQuestTreeNodeState.Available)
+				if (value.IsMainOrRoleQuest && value.State == EQuestTreeNodeState.Available)
 				{
 					return true;
 				}
@@ -59,27 +59,24 @@ public class QuestTreeChapterData
 	{
 		get
 		{
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 			int num = 0;
-			int num2 = NodeMap.Count;
+			int num2 = 0;
 			foreach (QuestTreeNodeData value in NodeMap.Values)
 			{
-				QuestTreeNode config;
-				if (value.State == EQuestTreeNodeState.Finished)
+				if (!value.IsMainOrRoleQuest)
 				{
-					config = value.Config;
-					if (config.NodeType != 3)
+					continue;
+				}
+				QuestTreeNode config = value.Config;
+				if (config.NodeType != 3 && (!value.IsMoonChasingQuest() || value.State != EQuestTreeNodeState.None))
+				{
+					num2++;
+					if (value.State == EQuestTreeNodeState.Finished)
 					{
 						num++;
 					}
-				}
-				config = value.Config;
-				if (config.NodeType == 3 || (value.IsMoonChasingQuest() && value.State == EQuestTreeNodeState.None))
-				{
-					num2--;
 				}
 			}
 			return (num, num2);
@@ -212,7 +209,7 @@ public class QuestTreeChapterData
 		foreach (QuestTreeNodeData value in NodeMap.Values)
 		{
 			QuestTreeNode config = value.Config;
-			if (config.QuestType == 1 || value.BelongedNode != null || value.PreQuestNodes.Count > 0)
+			if (config.QuestType != 2 || value.BelongedNode != null || value.PreQuestNodes.Count > 0)
 			{
 				continue;
 			}
@@ -284,12 +281,10 @@ public class QuestTreeChapterData
 
 	public QuestTreeNodeData? GetDefaultLocatingNode()
 	{
-		foreach (QuestTreeNodeData value in NodeMap.Values)
+		QuestTreeNodeData curTrackingNode = GetCurTrackingNode();
+		if (curTrackingNode != null)
 		{
-			if (value.IsTracking)
-			{
-				return value;
-			}
+			return curTrackingNode;
 		}
 		List<QuestTreeNodeData> mainNodeList = GetMainNodeList();
 		if (mainNodeList.Count <= 0)
@@ -299,12 +294,12 @@ public class QuestTreeChapterData
 		return mainNodeList[mainNodeList.Count - 1];
 	}
 
-	public List<QuestTreeNodeData> GetAcceptableNodeList()
+	public List<QuestTreeNodeData> GetAcceptableNodeList(bool onlyMainAndRole = false)
 	{
 		List<QuestTreeNodeData> list = new List<QuestTreeNodeData>();
 		foreach (QuestTreeNodeData value in NodeMap.Values)
 		{
-			if (value.State == EQuestTreeNodeState.Available)
+			if ((!onlyMainAndRole || value.IsMainOrRoleQuest) && value.State == EQuestTreeNodeState.Available)
 			{
 				list.Add(value);
 			}
@@ -316,7 +311,7 @@ public class QuestTreeChapterData
 	{
 		foreach (QuestTreeNodeData value in NodeMap.Values)
 		{
-			if (value.IsTracking)
+			if (value.IsMainOrRoleQuest && value.IsTracking)
 			{
 				return value;
 			}

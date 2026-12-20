@@ -26,6 +26,11 @@ public abstract class BattleInputData
 		return null;
 	}
 
+	public bool HasAction(string actionName)
+	{
+		return OnGetActionMap().ContainsKey(actionName);
+	}
+
 	public EInputAxis? GetAxis(string axisName)
 	{
 		Dictionary<string, EInputAxis> dictionary = OnGetAxisMap();

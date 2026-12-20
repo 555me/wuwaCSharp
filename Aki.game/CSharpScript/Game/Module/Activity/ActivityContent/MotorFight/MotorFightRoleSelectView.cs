@@ -40,7 +40,7 @@ public class MotorFightRoleSelectView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__8 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__9 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -87,7 +87,7 @@ public class MotorFightRoleSelectView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__8>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__9>(ref val2, ref this);
 						return;
 					}
 				}
@@ -129,6 +129,8 @@ public class MotorFightRoleSelectView : UiViewBase
 	}
 
 	private MotorFightLevelDetailViewModel ViewModel;
+
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
 
 	private MotorFightRoleData RoleData;
 
@@ -179,18 +181,29 @@ public class MotorFightRoleSelectView : UiViewBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__8))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__9))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__8 obj = default;
+		_003COnBeforeStartAsync_003Ed__9 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__8>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__9>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
+	{
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle, EUiModelUseWay.MotorTakeRole))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+			RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(RoleData.TrialRoleId);
+			MotorcycleUiModelUtil.Instance.LoadEquippedMotorAndRole(VehicleSkeletalHandle, roleDataById.GetRoleId(), roleDataById.GetRoleSkinId(), RoleData.AnimPath);
+			MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
+		}
 	}
 
 	protected override void OnBeforeShow()
@@ -203,6 +216,12 @@ public class MotorFightRoleSelectView : UiViewBase
 		SetTextureByPath(value.SelectLevelStateBg, GetTexture(0));
 		RoleLayout?.SelectGridProxyByKey(RoleData.Id);
 		RefreshView(RoleData);
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
 	}
 
 	private void RefreshView(MotorFightRoleData roleData)
@@ -245,7 +264,7 @@ public class MotorFightRoleSelectView : UiViewBase
 		PlayOrReplaySequence("Switch");
 		RoleLayout?.SelectGridProxyByKey(data.Id);
 		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(data.TrialRoleId);
-		MotorcycleUiModelUtil.Instance.RefreshRoleInMotor(roleDataById.GetRoleId(), roleDataById.GetRoleSkinId(), data.AnimPath);
+		MotorcycleUiModelUtil.Instance.RefreshRoleInMotor(VehicleSkeletalHandle, roleDataById.GetRoleId(), roleDataById.GetRoleSkinId(), data.AnimPath);
 	}
 
 	private MotorFightRoleItem CreateRoleItem()

@@ -21,11 +21,6 @@ public struct IClientExecEntityPrefabOption : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientExecEntityPrefabOption GetRootAsIClientExecEntityPrefabOption(ByteBuffer _bb)
 	{
 		return GetRootAsIClientExecEntityPrefabOption(_bb, default);
@@ -47,53 +42,5 @@ public struct IClientExecEntityPrefabOption : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IClientExecEntityPrefabOption> CreateIClientExecEntityPrefabOption(FlatBufferBuilder builder, EClientExecEntityPrefabOption Type = EClientExecEntityPrefabOption.ModifyPrefabParams)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIClientExecEntityPrefabOption(builder);
-	}
-
-	public static void StartIClientExecEntityPrefabOption(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EClientExecEntityPrefabOption type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IClientExecEntityPrefabOption> EndIClientExecEntityPrefabOption(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientExecEntityPrefabOption>(builder.EndTable());
-	}
-
-	public IClientExecEntityPrefabOptionT UnPack()
-	{
-		IClientExecEntityPrefabOptionT clientExecEntityPrefabOptionT = new IClientExecEntityPrefabOptionT();
-		UnPackTo(clientExecEntityPrefabOptionT);
-		return clientExecEntityPrefabOptionT;
-	}
-
-	public void UnPackTo(IClientExecEntityPrefabOptionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IClientExecEntityPrefabOption> Pack(FlatBufferBuilder builder, IClientExecEntityPrefabOptionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIClientExecEntityPrefabOption(builder, _o.Type);
 	}
 }

@@ -102,7 +102,7 @@ public class PlotWordArtView : UiViewBase
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "PlotWordArtView未配置有效Duration，不会自动关闭", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "PlotWordArtView未配置有效Duration，不会自动关闭", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

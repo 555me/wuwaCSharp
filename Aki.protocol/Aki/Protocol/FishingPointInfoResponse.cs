@@ -11,11 +11,11 @@ public sealed class FishingPointInfoResponse : IMessage<FishingPointInfoResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int FishPointInfoFieldNumber = 5;
+	public const int FishPointInfoFieldNumber = 13;
 
 	private OneFishPointInfo fishPointInfo_;
 
@@ -151,15 +151,15 @@ public sealed class FishingPointInfoResponse : IMessage<FishingPointInfoResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (fishPointInfo_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)FishPointInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (fishPointInfo_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)FishPointInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class FishingPointInfoResponse : IMessage<FishingPointInfoResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
 				if (fishPointInfo_ == null)
 				{
 					FishPointInfo = new OneFishPointInfo();
 				}
 				input.ReadMessage((IMessage)(object)FishPointInfo);
-				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -13,13 +13,13 @@ public sealed class HarvestActivityPointNotify : IMessage<HarvestActivityPointNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int HarvestPointRewardFieldNumber = 2;
+	public const int HarvestPointRewardFieldNumber = 8;
 
-	private static readonly FieldCodec<HarvestPointReward> _repeated_harvestPointReward_codec = FieldCodec.ForMessage<HarvestPointReward>(18u, Aki.Protocol.HarvestPointReward.Parser);
+	private static readonly FieldCodec<HarvestPointReward> _repeated_harvestPointReward_codec = FieldCodec.ForMessage<HarvestPointReward>(66u, Aki.Protocol.HarvestPointReward.Parser);
 
 	private readonly RepeatedField<HarvestPointReward> harvestPointReward_ = new RepeatedField<HarvestPointReward>();
 
@@ -142,12 +142,12 @@ public sealed class HarvestActivityPointNotify : IMessage<HarvestActivityPointNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		harvestPointReward_.WriteTo(ref output, _repeated_harvestPointReward_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
 		}
+		harvestPointReward_.WriteTo(ref output, _repeated_harvestPointReward_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class HarvestActivityPointNotify : IMessage<HarvestActivityPointNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				harvestPointReward_.AddEntriesFrom(ref input, _repeated_harvestPointReward_codec);
-				break;
-			case 24u:
+			case 48u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 66u:
+				harvestPointReward_.AddEntriesFrom(ref input, _repeated_harvestPointReward_codec);
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class InspirationUpdateNotify : IMessage<InspirationUpdateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 12;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
-	public const int InspirationDataFieldNumber = 4;
+	public const int InspirationDataFieldNumber = 2;
 
 	private CiacconaInspirationPbData inspirationData_;
 
@@ -153,12 +153,12 @@ public sealed class InspirationUpdateNotify : IMessage<InspirationUpdateNotify>,
 	{
 		if (inspirationData_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)InspirationData);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class InspirationUpdateNotify : IMessage<InspirationUpdateNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 18u:
 				if (inspirationData_ == null)
 				{
 					InspirationData = new CiacconaInspirationPbData();
 				}
 				input.ReadMessage((IMessage)(object)InspirationData);
 				break;
-			case 96u:
+			case 80u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

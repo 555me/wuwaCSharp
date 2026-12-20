@@ -13,13 +13,13 @@ public sealed class CaptureBatchEntityRequest : IMessage<CaptureBatchEntityReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 7;
+	public const int InstIdFieldNumber = 4;
 
 	private int instId_;
 
-	public const int IdsFieldNumber = 11;
+	public const int IdsFieldNumber = 8;
 
-	private static readonly FieldCodec<long> _repeated_ids_codec = FieldCodec.ForInt64(90u);
+	private static readonly FieldCodec<long> _repeated_ids_codec = FieldCodec.ForInt64(66u);
 
 	private readonly RepeatedField<long> ids_ = new RepeatedField<long>();
 
@@ -144,7 +144,7 @@ public sealed class CaptureBatchEntityRequest : IMessage<CaptureBatchEntityReque
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(InstId);
 		}
 		ids_.WriteTo(ref output, _repeated_ids_codec);
@@ -205,11 +205,11 @@ public sealed class CaptureBatchEntityRequest : IMessage<CaptureBatchEntityReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 32u:
 				InstId = input.ReadInt32();
 				break;
-			case 88u:
-			case 90u:
+			case 64u:
+			case 66u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
 			}

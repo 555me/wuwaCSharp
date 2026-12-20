@@ -11,23 +11,23 @@ public sealed class MotorExpAddNotify : IMessage<MotorExpAddNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurExpFieldNumber = 12;
+	public const int CurExpFieldNumber = 15;
 
 	private int curExp_;
 
-	public const int AddExpFieldNumber = 13;
+	public const int AddExpFieldNumber = 14;
 
 	private int addExp_;
 
-	public const int CurLevelFieldNumber = 14;
+	public const int CurLevelFieldNumber = 5;
 
 	private int curLevel_;
 
-	public const int MotorExpLimitGainDailyFieldNumber = 4;
+	public const int MotorExpLimitGainDailyFieldNumber = 7;
 
 	private int motorExpLimitGainDaily_;
 
-	public const int MotorExpMonsterDropDailyLimitFieldNumber = 15;
+	public const int MotorExpMonsterDropDailyLimitFieldNumber = 3;
 
 	private int motorExpMonsterDropDailyLimit_;
 
@@ -232,30 +232,30 @@ public sealed class MotorExpAddNotify : IMessage<MotorExpAddNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (MotorExpLimitGainDaily != 0)
+		if (MotorExpMonsterDropDailyLimit != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(MotorExpLimitGainDaily);
-		}
-		if (CurExp != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(CurExp);
-		}
-		if (AddExp != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(AddExp);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(MotorExpMonsterDropDailyLimit);
 		}
 		if (CurLevel != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(CurLevel);
 		}
-		if (MotorExpMonsterDropDailyLimit != 0)
+		if (MotorExpLimitGainDaily != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(MotorExpLimitGainDaily);
+		}
+		if (AddExp != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(AddExp);
+		}
+		if (CurExp != 0)
 		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt32(MotorExpMonsterDropDailyLimit);
+			output.WriteInt32(CurExp);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class MotorExpAddNotify : IMessage<MotorExpAddNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				MotorExpLimitGainDaily = input.ReadInt32();
+			case 24u:
+				MotorExpMonsterDropDailyLimit = input.ReadInt32();
 				break;
-			case 96u:
-				CurExp = input.ReadInt32();
-				break;
-			case 104u:
-				AddExp = input.ReadInt32();
-				break;
-			case 112u:
+			case 40u:
 				CurLevel = input.ReadInt32();
 				break;
+			case 56u:
+				MotorExpLimitGainDaily = input.ReadInt32();
+				break;
+			case 112u:
+				AddExp = input.ReadInt32();
+				break;
 			case 120u:
-				MotorExpMonsterDropDailyLimit = input.ReadInt32();
+				CurExp = input.ReadInt32();
 				break;
 			}
 		}

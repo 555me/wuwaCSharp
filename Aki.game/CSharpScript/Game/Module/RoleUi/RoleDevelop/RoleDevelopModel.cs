@@ -40,6 +40,8 @@ public class RoleDevelopModel : ModelBase
 
 	private Dictionary<int, int>? NeedItemCache;
 
+	private HashSet<int>? NeedItemIdSetCache;
+
 	private HashSet<int>? NeedItemChainItemSet;
 
 	private HashSet<int>? DeficitDetectionIdSetCache;
@@ -47,6 +49,12 @@ public class RoleDevelopModel : ModelBase
 	private Dictionary<EItemMaterialType, RoleDevelopItemGroup>? NeedItemGroupByTypeCache;
 
 	private Dictionary<EItemMaterialType, List<int>>? ItemIdsByMaterialTypeCache;
+
+	private readonly HashSet<int> ItemJumpGroupItemIdSet = new HashSet<int>();
+
+	private readonly Dictionary<(int LevelConsumeId, int Level), int> RoleLevelUpExpCache = new Dictionary<(int, int), int>();
+
+	private readonly Dictionary<(int SkillNodeId, int Level), List<(int ItemId, int Count)>> SkillTreeConsumeCache = new Dictionary<(int, int), List<(int, int)>>();
 
 	private List<RoleDevelopWorldDropTipEntry> WorldDropTipQueue = new List<RoleDevelopWorldDropTipEntry>();
 
@@ -235,6 +243,7 @@ public class RoleDevelopModel : ModelBase
 	{
 		SetDevTargetRoleId(roleId);
 		InvalidateNeedItemCache();
+		PrebuildNeedItemCaches();
 	}
 
 	private void SetDevTargetRoleId(int roleId)
@@ -346,15 +355,15 @@ public class RoleDevelopModel : ModelBase
 			{
 				if (RoleDevelopUtil.IsProspectRole(id) && RoleDevConfig.Instance.GetRoleDevProsProjectConfig(id) == null)
 				{
-					Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "跨版本前瞻角色未配置RoleDevProsProject", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+					Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "跨版本前瞻角色未配置RoleDevProsProject", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 				}
 				else if (roleDevProsListConfig.TypeId == 2 && RoleDevelopUtil.IsRoleInProspectTime(id) && RoleDevConfig.Instance.GetRoleDevProsProjectConfig(id) == null)
 				{
-					Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "在前瞻时间内的当前版本前瞻角色未配置RoleDevProsProject", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+					Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "在前瞻时间内的当前版本前瞻角色未配置RoleDevProsProject", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 				}
 				else if (!RoleDevelopUtil.IsProspectRole(id) && !RoleDevConfig.Instance.GetRoleDevProjectConfig(id).HasValue)
 				{
-					Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "非前瞻的热门角色未配置RoleDevProject", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+					Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "非前瞻的热门角色未配置RoleDevProject", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 				}
 				else
 				{
@@ -368,7 +377,7 @@ public class RoleDevelopModel : ModelBase
 			{
 				if (!RoleDevConfig.Instance.GetRoleDevProjectConfig(allConfigRoleId).HasValue)
 				{
-					Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "角色未配置RoleDevProject", new ReadOnlySpan<(string, object)>(("id", (object)allConfigRoleId)));
+					Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "角色未配置RoleDevProject", new ReadOnlySpan<(string, object)>(("id", (object)allConfigRoleId)));
 				}
 				else
 				{
@@ -583,10 +592,10 @@ public class RoleDevelopModel : ModelBase
 
 	private static int ConsumeFromSynthesisTree(int needed, int itemId, Dictionary<int, ItemCalcInfo> itemCalcMap, HashSet<int> visited, IReadOnlyDictionary<int, int>? excludeCountMap = null)
 	{
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
 		ComposePopupModel instance = ComposePopupModel.Instance;
 		List<IComposeItemData> composeMaterialList = instance.GetComposeMaterialList(itemId);
 		if (composeMaterialList == null || composeMaterialList.Count == 0)
@@ -596,6 +605,7 @@ public class RoleDevelopModel : ModelBase
 		InventoryModel instance2 = InventoryModel.Instance;
 		RoleDevConfig instance3 = RoleDevConfig.Instance;
 		CSharpScript.Game.Module.Item.ItemConfig instance4 = CSharpScript.Game.Module.Item.ItemConfig.Instance;
+		RoleDevelopModel instance5 = Instance;
 		int num = needed;
 		foreach (IComposeItemData item in composeMaterialList)
 		{
@@ -610,6 +620,10 @@ public class RoleDevelopModel : ModelBase
 			visited.Add(item.ItemId);
 			if (!itemCalcMap.TryGetValue(item.ItemId, out ItemCalcInfo value))
 			{
+				if (!instance5.IsItemInJumpGroup(item.ItemId))
+				{
+					continue;
+				}
 				Nullable itemJumpGroupConfig = instance3.GetItemJumpGroupConfig(item.ItemId);
 				if (!itemJumpGroupConfig.HasValue)
 				{
@@ -703,10 +717,10 @@ public class RoleDevelopModel : ModelBase
 
 	private int BorrowSynthesisPointsFromMaterials(int parentId, int neededPoints, HashSet<int> visited)
 	{
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
 		ComposePopupModel instance = ComposePopupModel.Instance;
 		InventoryModel instance2 = InventoryModel.Instance;
 		RoleDevConfig instance3 = RoleDevConfig.Instance;
@@ -727,6 +741,10 @@ public class RoleDevelopModel : ModelBase
 				continue;
 			}
 			visited.Add(item.ItemId);
+			if (!IsItemInJumpGroup(item.ItemId))
+			{
+				continue;
+			}
 			Nullable itemJumpGroupConfig = instance3.GetItemJumpGroupConfig(item.ItemId);
 			if (!itemJumpGroupConfig.HasValue)
 			{
@@ -784,8 +802,8 @@ public class RoleDevelopModel : ModelBase
 
 	private void AccumulateComposeChainPoints(int currentItemId, HashSet<int> visited, RoleDevConfig roleDevConfig, ComposePopupModel composePopupModel, InventoryModel inventoryModel, ref long totalAvailablePoints)
 	{
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 		List<IComposeItemData> composeMaterialList = composePopupModel.GetComposeMaterialList(currentItemId);
 		if (composeMaterialList == null || composeMaterialList.Count == 0)
 		{
@@ -793,9 +811,13 @@ public class RoleDevelopModel : ModelBase
 		}
 		foreach (IComposeItemData item in composeMaterialList)
 		{
-			if (!visited.Contains(item.ItemId))
+			if (visited.Contains(item.ItemId))
 			{
-				visited.Add(item.ItemId);
+				continue;
+			}
+			visited.Add(item.ItemId);
+			if (IsItemInJumpGroup(item.ItemId))
+			{
 				Nullable itemJumpGroupConfig = roleDevConfig.GetItemJumpGroupConfig(item.ItemId);
 				if (itemJumpGroupConfig.HasValue)
 				{
@@ -1166,6 +1188,7 @@ public class RoleDevelopModel : ModelBase
 	public void InvalidateNeedItemCache()
 	{
 		NeedItemCache = null;
+		NeedItemIdSetCache = null;
 		NeedItemChainItemSet = null;
 		NeedItemGroupByTypeCache = null;
 		DeficitDetectionIdSetCache = null;
@@ -1173,17 +1196,30 @@ public class RoleDevelopModel : ModelBase
 		EventSystem.Instance.Emit(EEventName.RoleDevelopNeedItemsChanged);
 	}
 
+	private void InvalidateNeedItemCountCache()
+	{
+		NeedItemCache = null;
+		NeedItemGroupByTypeCache = null;
+		DeficitDetectionIdSetCache = null;
+	}
+
 	private void OnCommonItemCountAnyChange(int configId, int count)
 	{
-		if (DevTargetRoleIdInternal != 0 && GetNeedItemChainItemSet().Contains(configId))
+		if (DevTargetRoleIdInternal == 0 || (NeedItemChainItemSet == null && DeficitDetectionIdSetCache == null))
 		{
-			InvalidateNeedItemCache();
+			return;
 		}
-		if (DevTargetRoleIdInternal != 0 && (IsDevelopRoleNeedItem(configId) || GetNeedItemChainItemSet().Contains(configId)))
+		bool flag = GetNeedItemChainItemSet().Contains(configId);
+		bool num = NeedItemIdSetCache?.Contains(configId) ?? false;
+		if (flag && IsExperienceItem(configId))
+		{
+			InvalidateNeedItemCountCache();
+		}
+		if (num | flag)
 		{
 			DeficitDetectionIdSetCache = null;
 		}
-		if (!WorldDropTipShownItemIds.Contains(configId) || DevTargetRoleIdInternal == 0 || !IsDevelopRoleNeedItem(configId))
+		if (!WorldDropTipShownItemIds.Contains(configId) || !IsDevelopRoleNeedItem(configId))
 		{
 			return;
 		}
@@ -1202,6 +1238,28 @@ public class RoleDevelopModel : ModelBase
 				WorldDropTipShownItemIds.Remove(configId);
 			}
 		}
+	}
+
+	private bool IsExperienceItem(int configId)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsItemInJumpGroup(configId))
+		{
+			return false;
+		}
+		Nullable itemJumpGroupConfig = RoleDevConfig.Instance.GetItemJumpGroupConfig(configId);
+		if (!itemJumpGroupConfig.HasValue)
+		{
+			return false;
+		}
+		RoleDevItemJumpGroup value = itemJumpGroupConfig.Value;
+		EItemMaterialType itemType = (EItemMaterialType)value.ItemType;
+		if (itemType != EItemMaterialType.RoleExp)
+		{
+			return itemType == EItemMaterialType.WeaponExp;
+		}
+		return true;
 	}
 
 	private void OnItemRewardNotify(ItemRewardNotify notify)
@@ -1418,6 +1476,14 @@ public class RoleDevelopModel : ModelBase
 		IsWorldDropTipShowing = false;
 	}
 
+	public void PrebuildNeedItemCaches()
+	{
+		if (DevTargetRoleIdInternal != 0 && (NeedItemCache == null || NeedItemChainItemSet == null))
+		{
+			BuildNeedItemCaches();
+		}
+	}
+
 	private Dictionary<int, int> GetNeedItemCache()
 	{
 		if (NeedItemCache == null)
@@ -1436,21 +1502,70 @@ public class RoleDevelopModel : ModelBase
 		return NeedItemChainItemSet;
 	}
 
+	public int GetRoleLevelUpExpCached(int levelConsumeId, int level)
+	{
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		if (RoleLevelUpExpCache.TryGetValue((levelConsumeId, level), out var value))
+		{
+			return value;
+		}
+		Nullable roleLevelConsume = RoleConfig.Instance.GetRoleLevelConsume(levelConsumeId, level);
+		int num;
+		if (!roleLevelConsume.HasValue)
+		{
+			num = 1;
+		}
+		else
+		{
+			RoleLevelConsume value2 = roleLevelConsume.Value;
+			num = value2.ExpCount;
+		}
+		value = num;
+		RoleLevelUpExpCache[(levelConsumeId, level)] = value;
+		return value;
+	}
+
+	public IReadOnlyList<(int ItemId, int Count)> GetSkillTreeConsumeCached(int skillNodeId, int level)
+	{
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		if (SkillTreeConsumeCache.TryGetValue((skillNodeId, level), out List<(int, int)> value))
+		{
+			return value;
+		}
+		value = new List<(int, int)>();
+		foreach (Nullable item in RoleSkillConfig.Instance.GetRoleSkillTreeConsume(skillNodeId, level))
+		{
+			List<(int, int)> list = value;
+			DicIntInt value2 = item.Value;
+			int key = value2.Key;
+			value2 = item.Value;
+			list.Add((key, value2.Value));
+		}
+		SkillTreeConsumeCache[(skillNodeId, level)] = value;
+		return value;
+	}
+
 	private Dictionary<EItemMaterialType, List<int>> GetItemIdsByMaterialType()
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		if (ItemIdsByMaterialTypeCache != null)
 		{
 			return ItemIdsByMaterialTypeCache;
 		}
 		Dictionary<EItemMaterialType, List<int>> dictionary = new Dictionary<EItemMaterialType, List<int>>();
+		ItemJumpGroupItemIdSet.Clear();
 		IReadOnlyList<RoleDevItemJumpGroup> allItemJumpGroupConfigs = RoleDevConfig.Instance.GetAllItemJumpGroupConfigs();
 		if (allItemJumpGroupConfigs != null)
 		{
 			foreach (RoleDevItemJumpGroup item in allItemJumpGroupConfigs)
 			{
 				RoleDevItemJumpGroup current = item;
+				ItemJumpGroupItemIdSet.Add(current.ItemId);
 				EItemMaterialType itemType = (EItemMaterialType)current.ItemType;
 				if (!dictionary.TryGetValue(itemType, out var value))
 				{
@@ -1463,17 +1578,31 @@ public class RoleDevelopModel : ModelBase
 		return dictionary;
 	}
 
+	private bool IsItemInJumpGroup(int itemId)
+	{
+		GetItemIdsByMaterialType();
+		return ItemJumpGroupItemIdSet.Contains(itemId);
+	}
+
 	private void BuildNeedItemCaches()
 	{
-		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0232: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = NeedItemChainItemSet == null;
 		Dictionary<int, int> dictionary = new Dictionary<int, int>();
-		HashSet<int> hashSet = new HashSet<int>();
 		RoleDevelopData roleDevelopData = GetRoleDevelopData(DevTargetRoleIdInternal);
 		if (roleDevelopData == null)
 		{
 			NeedItemCache = dictionary;
-			NeedItemChainItemSet = hashSet;
+			if (NeedItemIdSetCache == null)
+			{
+				NeedItemIdSetCache = new HashSet<int>();
+			}
+			NeedItemIdSetCache.Clear();
+			if (flag)
+			{
+				NeedItemChainItemSet = new HashSet<int>();
+			}
 			return;
 		}
 		RoleDevelopProjectBaseData projectData = roleDevelopData.GetProjectData();
@@ -1495,19 +1624,34 @@ public class RoleDevelopModel : ModelBase
 				}
 			}
 		}
+		NeedItemCache = dictionary;
+		if (NeedItemIdSetCache == null)
+		{
+			NeedItemIdSetCache = new HashSet<int>();
+		}
+		NeedItemIdSetCache.Clear();
+		foreach (int key in dictionary.Keys)
+		{
+			NeedItemIdSetCache.Add(key);
+		}
+		if (!flag)
+		{
+			return;
+		}
 		ComposePopupModel instance = ComposePopupModel.Instance;
 		ItemAccessedFromGiftPathConfig instance2 = ItemAccessedFromGiftPathConfig.Instance;
 		RoleDevConfig instance3 = RoleDevConfig.Instance;
-		HashSet<int> hashSet2 = new HashSet<int>(dictionary.Keys);
+		HashSet<int> hashSet = new HashSet<int>(dictionary.Keys);
+		HashSet<int> hashSet2 = new HashSet<int>();
 		Queue<int> val = new Queue<int>(4);
-		foreach (int key in dictionary.Keys)
-		{
-			val.Push(key);
-		}
-		HashSet<EItemMaterialType> hashSet3 = new HashSet<EItemMaterialType>();
 		foreach (int key2 in dictionary.Keys)
 		{
-			Nullable itemJumpGroupConfig = instance3.GetItemJumpGroupConfig(key2);
+			val.Push(key2);
+		}
+		HashSet<EItemMaterialType> hashSet3 = new HashSet<EItemMaterialType>();
+		foreach (int key3 in dictionary.Keys)
+		{
+			Nullable itemJumpGroupConfig = instance3.GetItemJumpGroupConfig(key3);
 			if (itemJumpGroupConfig.HasValue)
 			{
 				RoleDevItemJumpGroup value2 = itemJumpGroupConfig.Value;
@@ -1529,8 +1673,8 @@ public class RoleDevelopModel : ModelBase
 				}
 				foreach (int item4 in value3)
 				{
-					hashSet.Add(item4);
-					if (hashSet2.Add(item4))
+					hashSet2.Add(item4);
+					if (hashSet.Add(item4))
 					{
 						val.Push(item4);
 					}
@@ -1545,24 +1689,23 @@ public class RoleDevelopModel : ModelBase
 			{
 				foreach (IComposeItemData item5 in composeMaterialList)
 				{
-					if (hashSet2.Add(item5.ItemId))
+					if (hashSet.Add(item5.ItemId))
 					{
-						hashSet.Add(item5.ItemId);
+						hashSet2.Add(item5.ItemId);
 						val.Push(item5.ItemId);
 					}
 				}
 			}
 			foreach (int item6 in instance2.GetGiftItemGroupById(num, ignoreNotExistError: true))
 			{
-				if (hashSet2.Add(item6))
+				if (hashSet.Add(item6))
 				{
-					hashSet.Add(item6);
+					hashSet2.Add(item6);
 					val.Push(item6);
 				}
 			}
 		}
-		NeedItemCache = dictionary;
-		NeedItemChainItemSet = hashSet;
+		NeedItemChainItemSet = hashSet2;
 	}
 
 	public HashSet<int> GetDevelopRoleDeficitDetectionIdSet()

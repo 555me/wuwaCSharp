@@ -30,7 +30,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewAllBattleSkillItems_003Ed__17 : IAsyncStateMachine
+	private struct _003CNewAllBattleSkillItems_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -75,7 +75,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem)>, _003CNewAllBattleSkillItems_003Ed__17>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem, BattleSkillItem)>, _003CNewAllBattleSkillItems_003Ed__19>(ref val, ref this);
 						return;
 					}
 				}
@@ -118,7 +118,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewAllBehaviorButton_003Ed__21 : IAsyncStateMachine
+	private struct _003CNewAllBehaviorButton_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -168,7 +168,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BehaviorButton>, _003CNewAllBehaviorButton_003Ed__21>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BehaviorButton>, _003CNewAllBehaviorButton_003Ed__23>(ref val, ref this);
 						return;
 					}
 				}
@@ -185,7 +185,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BehaviorButton>, _003CNewAllBehaviorButton_003Ed__21>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BehaviorButton>, _003CNewAllBehaviorButton_003Ed__23>(ref val, ref this);
 					return;
 				}
 				goto IL_00f3;
@@ -223,7 +223,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewBattleSkillItem_003Ed__18 : IAsyncStateMachine
+	private struct _003CNewBattleSkillItem_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -272,7 +272,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewBattleSkillItem_003Ed__18>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewBattleSkillItem_003Ed__20>(ref val2, ref this);
 						return;
 					}
 				}
@@ -319,7 +319,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewBehaviorButton_003Ed__22 : IAsyncStateMachine
+	private struct _003CNewBehaviorButton_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -361,7 +361,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewBehaviorButton_003Ed__22>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewBehaviorButton_003Ed__24>(ref val2, ref this);
 						return;
 					}
 				}
@@ -408,7 +408,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__9 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__11 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -450,7 +450,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__9>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__11>(ref val2, ref this);
 						return;
 					}
 				}
@@ -510,6 +510,10 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 
 	private bool DataDirty;
 
+	protected bool CurActive;
+
+	protected bool CurRenderable;
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 10;
@@ -539,17 +543,17 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__9))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__11))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__9 obj = default;
+		_003COnBeforeStartAsync_003Ed__11 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__9>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__11>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -649,33 +653,33 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNewAllBattleSkillItems_003Ed__17))]
+	[AsyncStateMachine(typeof(_003CNewAllBattleSkillItems_003Ed__19))]
 	public UniTask NewAllBattleSkillItems()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewAllBattleSkillItems_003Ed__17 obj = default;
+		_003CNewAllBattleSkillItems_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewAllBattleSkillItems_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewAllBattleSkillItems_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewBattleSkillItem_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CNewBattleSkillItem_003Ed__20))]
 	private UniTask<BattleSkillItem> NewBattleSkillItem(AActor rootActor, int inputIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewBattleSkillItem_003Ed__18 obj = default;
+		_003CNewBattleSkillItem_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<BattleSkillItem>.Create();
 		obj._003C_003E4__this = this;
 		obj.rootActor = rootActor;
 		obj.inputIndex = inputIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewBattleSkillItem_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewBattleSkillItem_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -694,33 +698,33 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 		return GetBattleSkillItem(motorPadSkillButtonIndexByButton);
 	}
 
-	[AsyncStateMachine(typeof(_003CNewAllBehaviorButton_003Ed__21))]
+	[AsyncStateMachine(typeof(_003CNewAllBehaviorButton_003Ed__23))]
 	private UniTask NewAllBehaviorButton()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewAllBehaviorButton_003Ed__21 obj = default;
+		_003CNewAllBehaviorButton_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewAllBehaviorButton_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewAllBehaviorButton_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewBehaviorButton_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CNewBehaviorButton_003Ed__24))]
 	private UniTask<BehaviorButton> NewBehaviorButton(AActor rootActor, EBehaviorType inputActionType)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewBehaviorButton_003Ed__22 obj = default;
+		_003CNewBehaviorButton_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<BehaviorButton>.Create();
 		obj._003C_003E4__this = this;
 		obj.rootActor = rootActor;
 		obj.inputActionType = inputActionType;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewBehaviorButton_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewBehaviorButton_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -971,10 +975,42 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 		if (GetVisible() != visibility)
 		{
 			Log.Instance.Error((ELogModule)35, (ELogAuthor)17, "战斗子界面不要直接调用SetActive, 请调用SetVisible", default(ReadOnlySpan<(string, object)>));
+			return;
+		}
+		CurActive = visibility;
+		base.SetActive(visibility);
+	}
+
+	protected void SetActiveOrRenderable(bool visibility)
+	{
+		if (!CurActive)
+		{
+			if (visibility)
+			{
+				SetActive(visibility: true);
+				SetRenderable(visibility: true);
+			}
 		}
 		else
 		{
-			base.SetActive(visibility);
+			SetRenderable(visibility);
+		}
+	}
+
+	protected void SetRenderable(bool visibility)
+	{
+		if (RootItem == null)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("ComponentName", GetType().Name);
+			buffer[1] = ("ComponentId", ComponentId);
+			instance.Warn((ELogModule)35, (ELogAuthor)17, "SetRenderable时RootItem为空", (ReadOnlySpan<(string, object)>)buffer);
+		}
+		else
+		{
+			CurRenderable = visibility;
+			ULGUIBPLibrary.SetUIRenderable(RootItem, visibility);
 		}
 	}
 
@@ -1004,7 +1040,7 @@ public class MotorcycleSkillButtonMobilePanel : UiPanelBase
 		bool visible = GetVisible();
 		if (oldVisible != visible)
 		{
-			SetActive(visible);
+			SetActiveOrRenderable(visible);
 		}
 	}
 }

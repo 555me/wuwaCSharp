@@ -8,10 +8,6 @@ public class BulletDataLogic
 {
 	public readonly BulletLogicType_C? Data;
 
-	private string? ComponentNameInternal;
-
-	private bool ComponentNameInit;
-
 	private EBulletHitDirectionType? HitDirectionTypeInternal;
 
 	private bool? DestroyOnHitCharacterInternal;
@@ -51,19 +47,6 @@ public class BulletDataLogic
 	private bool? IgnoreWaterInternal;
 
 	private bool? DestroyOnFrozenInternal;
-
-	public string ComponentName
-	{
-		get
-		{
-			if (!ComponentNameInit)
-			{
-				ComponentNameInit = true;
-				ComponentNameInternal = Data.只碰撞胶囊体;
-			}
-			return ComponentNameInternal;
-		}
-	}
 
 	public EBulletHitDirectionType HitDirectionType
 	{
@@ -319,6 +302,8 @@ public class BulletDataLogic
 
 	public void Preload()
 	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		InitPresetTag();
+		_ = ProfileName;
 	}
 }

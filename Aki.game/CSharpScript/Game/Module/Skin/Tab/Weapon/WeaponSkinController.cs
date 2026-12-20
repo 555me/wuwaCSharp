@@ -31,7 +31,7 @@ public class WeaponSkinController : UiControllerBase
 	private void EquipSkinDataRequest()
 	{
 		LoadEquipInfoRequest val = LoadEquipInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)28824, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29826, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -45,7 +45,7 @@ public class WeaponSkinController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17173, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)27225, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -62,7 +62,7 @@ public class WeaponSkinController : UiControllerBase
 				}
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)17893, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)17822, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -70,10 +70,10 @@ public class WeaponSkinController : UiControllerBase
 			if (val != null)
 			{
 				WeaponSkinModel.Instance.DeleteWeaponSkinData(val.RoleId);
-				Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "武器皮肤卸载成功", new ReadOnlySpan<(string, object)>(("roleId", (object)val.RoleId)));
+				Log.Instance.Info((ELogModule)254, (ELogAuthor)10, "武器皮肤卸载成功", new ReadOnlySpan<(string, object)>(("roleId", (object)val.RoleId)));
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)17965, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)15390, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -81,7 +81,7 @@ public class WeaponSkinController : UiControllerBase
 			int num = (int)MathUtils.Instance.LongToNumber(val.EntityId);
 			((Entity)CreatureModel.Instance.GetEntity(num).Entity).GetComponent<CharacterWeaponComponent>()?.OnEntityEquipSkinChangeNotify(val);
 		}));
-		Net.Instance.Register((ENotifyMessageId)16196, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)20351, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			foreach (EntityFlySkin skinChange in ((EntityFlyEquipChangeNotify)msg).SkinChanges)
@@ -95,16 +95,16 @@ public class WeaponSkinController : UiControllerBase
 				component.OnEntitySoarWingOrParaglidingSkinChangeNotify(skinChange);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)20115, (Action<IMessage, CallbackStatus>)OnWeaponSkinUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23678, (Action<IMessage, CallbackStatus>)OnWeaponSkinUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17173);
-		Net.Instance.UnRegister((ENotifyMessageId)17893);
-		Net.Instance.UnRegister((ENotifyMessageId)17965);
-		Net.Instance.UnRegister((ENotifyMessageId)16196);
-		Net.Instance.UnRegister((ENotifyMessageId)20115);
+		Net.Instance.UnRegister((ENotifyMessageId)27225);
+		Net.Instance.UnRegister((ENotifyMessageId)17822);
+		Net.Instance.UnRegister((ENotifyMessageId)15390);
+		Net.Instance.UnRegister((ENotifyMessageId)20351);
+		Net.Instance.UnRegister((ENotifyMessageId)23678);
 	}
 
 	private void SendEquipSkinTakeOnRequest(int roleId, int skinId)
@@ -113,7 +113,7 @@ public class WeaponSkinController : UiControllerBase
 		val.Data = RoleSkinEquipData.Create();
 		val.Data.RoleID = roleId;
 		val.Data.SkinItemId = skinId;
-		Net.Instance.Call((ERequestMessageId)16426, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18284, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -129,11 +129,11 @@ public class WeaponSkinController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("roleId", roleId);
 					buffer[1] = ("skinId", skinId);
-					instance.Info((ELogModule)251, (ELogAuthor)10, "武器皮肤装备成功", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)254, (ELogAuthor)10, "武器皮肤装备成功", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26442);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24441);
 				}
 			}
 		}), 0);
@@ -147,7 +147,7 @@ public class WeaponSkinController : UiControllerBase
 		}
 		EquipSkinUnLoadRequest val = EquipSkinUnLoadRequest.Create();
 		val.RoleID = roleId;
-		Net.Instance.Call((ERequestMessageId)25017, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24976, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -156,7 +156,7 @@ public class WeaponSkinController : UiControllerBase
 			EquipSkinUnLoadResponse val2 = (EquipSkinUnLoadResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15525);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29031);
 			}
 		}), 0);
 	}

@@ -186,7 +186,7 @@ public class FishingTimeLimitShopTabView : UiTabViewBase
 		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.PayShopRefresh);
 		confirmBoxDataNew.FunctionMap.Add(1, confirmFunction);
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)38, "[FishingActivity] PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)38, "[FishingActivity] PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
 		static void confirmFunction()
 		{
 			UiManager.Instance.CloseView(EUiViewName.FishingTimeLimitView);

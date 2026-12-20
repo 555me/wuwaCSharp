@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using CSharpScript.Game.Module.RoleUi;
+using CSharpScript.Game.Module.Skin;
 using CSharpScript.Game.Module.Util;
 using UnrealEngine;
 
@@ -29,12 +30,10 @@ public class TowerRoleSimpleItem : GridProxyAbstract<RoleDataWithBranch>
 
 	public override void Refresh(RoleDataWithBranch data, bool isSelected, int gridIndex)
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
 		if (data.RoleId == 0)
 		{
 			GetItem(1).SetUIActive(false);
@@ -42,9 +41,7 @@ public class TowerRoleSimpleItem : GridProxyAbstract<RoleDataWithBranch>
 			return;
 		}
 		((UUIItem)GetTexture(0)).SetUIActive(true);
-		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(data.RoleId);
-		RoleInfo value = roleConfig.Value;
-		SetRoleIcon(value.RoleHeadIcon, GetTexture(0), data.RoleId);
+		RefreshRoleIcon(data.RoleId);
 		UUIItem item = GetItem(1);
 		bool flag = data.SkillBranchId > 0;
 		item.SetUIActive(flag);
@@ -54,6 +51,28 @@ public class TowerRoleSimpleItem : GridProxyAbstract<RoleDataWithBranch>
 			FVector val = new FVector(0f, (float)(roleBranchIndexById * 180), 0f);
 			FRotator val2 = FRotator.MakeFromEuler(ref val);
 			item.SetUIRelativeRotation(ref val2);
+		}
+	}
+
+	private void RefreshRoleIcon(int roleId)
+	{
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		UUITexture texture = GetTexture(0);
+		int num = RoleModel.Instance.GetRoleDataById(roleId)?.GetRoleSkinId() ?? 0;
+		Nullable val = ((num > 0) ? SkinConfig.Instance.GetRoleSkinConfig(num) : ((Nullable)null));
+		if (val.HasValue)
+		{
+			RoleSkin value = val.Value;
+			SetRoleIconByRoleIdOrSkinId(value.RoleHeadIcon, texture, roleId, num);
+		}
+		else
+		{
+			Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
+			RoleInfo value2 = roleConfig.Value;
+			SetRoleIcon(value2.RoleHeadIcon, texture, roleId);
 		}
 	}
 }

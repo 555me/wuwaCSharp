@@ -17,9 +17,9 @@ public sealed class FloroRanchCloseTaskResponse : IMessage<FloroRanchCloseTaskRe
 
 	private ErrorCode errorCode_;
 
-	public const int TaskFieldNumber = 13;
+	public const int TaskFieldNumber = 15;
 
-	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(106u, FloroRanchPlayTask.Parser);
+	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(122u, FloroRanchPlayTask.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayTask> task_ = new RepeatedField<FloroRanchPlayTask>();
 
@@ -208,7 +208,7 @@ public sealed class FloroRanchCloseTaskResponse : IMessage<FloroRanchCloseTaskRe
 			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 106u:
+			case 122u:
 				task_.AddEntriesFrom(ref input, _repeated_task_codec);
 				break;
 			}

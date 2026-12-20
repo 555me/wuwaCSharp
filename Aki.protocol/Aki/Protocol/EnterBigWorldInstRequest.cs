@@ -11,7 +11,7 @@ public sealed class EnterBigWorldInstRequest : IMessage<EnterBigWorldInstRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EnterBigWorldInstContextFieldNumber = 10;
+	public const int EnterBigWorldInstContextFieldNumber = 5;
 
 	private EnterBigWorldInstContext enterBigWorldInstContext_;
 
@@ -126,7 +126,7 @@ public sealed class EnterBigWorldInstRequest : IMessage<EnterBigWorldInstRequest
 	{
 		if (enterBigWorldInstContext_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)EnterBigWorldInstContext);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class EnterBigWorldInstRequest : IMessage<EnterBigWorldInstRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

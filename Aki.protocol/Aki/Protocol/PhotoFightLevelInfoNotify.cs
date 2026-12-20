@@ -13,9 +13,9 @@ public sealed class PhotoFightLevelInfoNotify : IMessage<PhotoFightLevelInfoNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhotoFightLevelInfosFieldNumber = 12;
+	public const int PhotoFightLevelInfosFieldNumber = 11;
 
-	private static readonly FieldCodec<PhotoFightLevelPb> _repeated_photoFightLevelInfos_codec = FieldCodec.ForMessage<PhotoFightLevelPb>(98u, PhotoFightLevelPb.Parser);
+	private static readonly FieldCodec<PhotoFightLevelPb> _repeated_photoFightLevelInfos_codec = FieldCodec.ForMessage<PhotoFightLevelPb>(90u, PhotoFightLevelPb.Parser);
 
 	private readonly RepeatedField<PhotoFightLevelPb> photoFightLevelInfos_ = new RepeatedField<PhotoFightLevelPb>();
 
@@ -160,7 +160,7 @@ public sealed class PhotoFightLevelInfoNotify : IMessage<PhotoFightLevelInfoNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

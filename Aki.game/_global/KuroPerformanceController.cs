@@ -37,13 +37,13 @@ public class KuroPerformanceController : ControllerBase
 	protected override bool OnInit()
 	{
 		IsEnable = UKuroPerformanceBPLibrary.IsPerformanceAdaptiveInitialize();
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "KuroPerformanceController.OnInit", new ReadOnlySpan<(string, object)>(("IsEnable", (object)IsEnable)));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "KuroPerformanceController.OnInit", new ReadOnlySpan<(string, object)>(("IsEnable", (object)IsEnable)));
 		if (!IsEnable)
 		{
 			return true;
 		}
 		string currentActivePerformanceAdaptiveModuleName = UKuroPerformanceBPLibrary.GetCurrentActivePerformanceAdaptiveModuleName();
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "KuroPerformanceController.OnInit", new ReadOnlySpan<(string, object)>(("name", (object)currentActivePerformanceAdaptiveModuleName)));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "KuroPerformanceController.OnInit", new ReadOnlySpan<(string, object)>(("name", (object)currentActivePerformanceAdaptiveModuleName)));
 		UKuroPerformanceBPLibrary.StartService(79);
 		UKuroPerformanceBPLibrary.InitGameConfigFPS(GameSettingsDeviceRender.Instance.FrameRate);
 		UKuroPerformanceBPLibrary.InitGameConfigSceneTransition(false);
@@ -60,13 +60,13 @@ public class KuroPerformanceController : ControllerBase
 	private void ApplicationHasEnteredForeground()
 	{
 		bool flag = UKuroPerformanceBPLibrary.SetForeground(true);
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "ApplicationHasEnteredForeground设置前台", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "ApplicationHasEnteredForeground设置前台", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
 	}
 
 	private void ApplicationWillEnterBackground()
 	{
 		bool flag = UKuroPerformanceBPLibrary.SetForeground(false);
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "ApplicationWillEnterBackground取消设置前台", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "ApplicationWillEnterBackground取消设置前台", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
 	}
 
 	protected override bool OnClear()
@@ -136,13 +136,13 @@ public class KuroPerformanceController : ControllerBase
 	private void OnTeleportStart(bool _)
 	{
 		bool flag = UKuroPerformanceBPLibrary.UpdateGameConfigSceneTransition(true);
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "KuroPerformanceController.OnTeleportStart", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "KuroPerformanceController.OnTeleportStart", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
 	}
 
 	private void OnTeleportComplete(TeleportContext? _)
 	{
 		bool flag = UKuroPerformanceBPLibrary.UpdateGameConfigSceneTransition(false);
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "KuroPerformanceController.OnTeleportComplete", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "KuroPerformanceController.OnTeleportComplete", new ReadOnlySpan<(string, object)>(("result", (object)flag)));
 	}
 
 	public int Open(string reason)
@@ -158,7 +158,7 @@ public class KuroPerformanceController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Reason", reason);
 		buffer[1] = ("Handle", num);
-		instance.Info((ELogModule)153, (ELogAuthor)29, "KuroPerformanceController.Open", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)156, (ELogAuthor)29, "KuroPerformanceController.Open", (ReadOnlySpan<(string, object)>)buffer);
 		return num;
 	}
 
@@ -166,7 +166,7 @@ public class KuroPerformanceController : ControllerBase
 	{
 		if (!PerformanceMap.TryGetValue(handle, out string value))
 		{
-			Log.Instance.Error((ELogModule)153, (ELogAuthor)29, "性能模式句柄不存在", new ReadOnlySpan<(string, object)>(("Handle", (object)handle)));
+			Log.Instance.Error((ELogModule)156, (ELogAuthor)29, "性能模式句柄不存在", new ReadOnlySpan<(string, object)>(("Handle", (object)handle)));
 			return;
 		}
 		PerformanceMap.Remove(handle);
@@ -177,7 +177,7 @@ public class KuroPerformanceController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Reason", value);
 			buffer[1] = ("Handle", handle);
-			instance.Info((ELogModule)153, (ELogAuthor)29, "KuroPerformanceController.Close", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)156, (ELogAuthor)29, "KuroPerformanceController.Close", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

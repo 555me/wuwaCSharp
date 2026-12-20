@@ -13,9 +13,9 @@ public sealed class RoleFavorFinishConditionNotify : IMessage<RoleFavorFinishCon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleConditionInfoMapFieldNumber = 1;
+	public const int RoleConditionInfoMapFieldNumber = 12;
 
-	private static readonly Codec<int, ConditionInfo> _map_roleConditionInfoMap_codec = new Codec<int, ConditionInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<ConditionInfo>(18u, ConditionInfo.Parser), 10u);
+	private static readonly Codec<int, ConditionInfo> _map_roleConditionInfoMap_codec = new Codec<int, ConditionInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<ConditionInfo>(18u, ConditionInfo.Parser), 98u);
 
 	private readonly MapField<int, ConditionInfo> roleConditionInfoMap_ = new MapField<int, ConditionInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RoleFavorFinishConditionNotify : IMessage<RoleFavorFinishCon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

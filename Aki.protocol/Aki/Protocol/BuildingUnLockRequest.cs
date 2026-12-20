@@ -11,7 +11,7 @@ public sealed class BuildingUnLockRequest : IMessage<BuildingUnLockRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuildingIdFieldNumber = 14;
+	public const int BuildingIdFieldNumber = 2;
 
 	private int buildingId_;
 
@@ -126,7 +126,7 @@ public sealed class BuildingUnLockRequest : IMessage<BuildingUnLockRequest>, IMe
 	{
 		if (BuildingId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(BuildingId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BuildingUnLockRequest : IMessage<BuildingUnLockRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

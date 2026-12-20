@@ -16,11 +16,11 @@ public sealed class TimeCheckRequest : IMessage<TimeCheckRequest>, IMessage, IEq
 
 	private long clientTime_;
 
-	public const int DilationFieldNumber = 15;
+	public const int DilationFieldNumber = 6;
 
 	private float dilation_;
 
-	public const int RDilationFieldNumber = 7;
+	public const int RDilationFieldNumber = 5;
 
 	private float rDilation_;
 
@@ -181,18 +181,18 @@ public sealed class TimeCheckRequest : IMessage<TimeCheckRequest>, IMessage, IEq
 	{
 		if (RDilation != 0f)
 		{
-			output.WriteRawTag((byte)61);
+			output.WriteRawTag((byte)45);
 			output.WriteFloat(RDilation);
+		}
+		if (Dilation != 0f)
+		{
+			output.WriteRawTag((byte)53);
+			output.WriteFloat(Dilation);
 		}
 		if (ClientTime != 0L)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt64(ClientTime);
-		}
-		if (Dilation != 0f)
-		{
-			output.WriteRawTag((byte)125);
-			output.WriteFloat(Dilation);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,14 +265,14 @@ public sealed class TimeCheckRequest : IMessage<TimeCheckRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 61u:
+			case 45u:
 				RDilation = input.ReadFloat();
+				break;
+			case 53u:
+				Dilation = input.ReadFloat();
 				break;
 			case 64u:
 				ClientTime = input.ReadInt64();
-				break;
-			case 125u:
-				Dilation = input.ReadFloat();
 				break;
 			}
 		}

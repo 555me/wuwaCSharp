@@ -13,13 +13,13 @@ public sealed class GachaResponse : IMessage<GachaResponse>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int GachaResultsFieldNumber = 10;
+	public const int GachaResultsFieldNumber = 4;
 
-	private static readonly FieldCodec<GachaResult> _repeated_gachaResults_codec = FieldCodec.ForMessage<GachaResult>(82u, GachaResult.Parser);
+	private static readonly FieldCodec<GachaResult> _repeated_gachaResults_codec = FieldCodec.ForMessage<GachaResult>(34u, GachaResult.Parser);
 
 	private readonly RepeatedField<GachaResult> gachaResults_ = new RepeatedField<GachaResult>();
 
@@ -142,12 +142,12 @@ public sealed class GachaResponse : IMessage<GachaResponse>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		gachaResults_.WriteTo(ref output, _repeated_gachaResults_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
-		gachaResults_.WriteTo(ref output, _repeated_gachaResults_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class GachaResponse : IMessage<GachaResponse>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 82u:
+			case 34u:
 				gachaResults_.AddEntriesFrom(ref input, _repeated_gachaResults_codec);
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

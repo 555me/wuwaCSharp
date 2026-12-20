@@ -13,9 +13,9 @@ public sealed class RemoveOccupationInfoNotify : IMessage<RemoveOccupationInfoNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResourceFieldNumber = 15;
+	public const int ResourceFieldNumber = 7;
 
-	private static readonly FieldCodec<string> _repeated_resource_codec = FieldCodec.ForString(122u);
+	private static readonly FieldCodec<string> _repeated_resource_codec = FieldCodec.ForString(58u);
 
 	private readonly RepeatedField<string> resource_ = new RepeatedField<string>();
 
@@ -160,7 +160,7 @@ public sealed class RemoveOccupationInfoNotify : IMessage<RemoveOccupationInfoNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

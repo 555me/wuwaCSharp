@@ -164,7 +164,7 @@ public class DangoBrawlBattleBuffManager
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BuffUId", info.BuffUId);
 			buffer[1] = ("TargetFighterUId", info.TargetFighterUId);
-			instance.Warn((ELogModule)345, (ELogAuthor)78, "[BuffManager] ApplyBuffRemove 找不到对应 Buff", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)348, (ELogAuthor)78, "[BuffManager] ApplyBuffRemove 找不到对应 Buff", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		PendingRemovals.Add((info.TargetFighterUId, info.BuffUId));
@@ -203,7 +203,7 @@ public class DangoBrawlBattleBuffManager
 		BuffInfo buffInfo = FindBuffByUid(buffTick.BuffUId);
 		if (buffInfo == null)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)78, "[ReportBuffTick] 找不到对应 Buff，跳过飘字", new ReadOnlySpan<(string, object)>(("BuffUId", (object)buffTick.BuffUId)));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)78, "[ReportBuffTick] 找不到对应 Buff，跳过飘字", new ReadOnlySpan<(string, object)>(("BuffUId", (object)buffTick.BuffUId)));
 			return;
 		}
 		if (buffTick.NextReadyMs > 0 && DangoBrawlUtil.ShouldTriggerItemUIEffect(buffInfo.SourceItemUId, EDangoBrawlUIEffectSource.BuffTick))

@@ -11,15 +11,15 @@ public sealed class ChangePhantomEquipGroupNameRequest : IMessage<ChangePhantomE
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 9;
+	public const int IndexFieldNumber = 4;
 
 	private int index_;
 
-	public const int NameFieldNumber = 13;
+	public const int NameFieldNumber = 7;
 
 	private string name_ = "";
 
-	public const int RoleIdFieldNumber = 6;
+	public const int RoleIdFieldNumber = 2;
 
 	private int roleId_;
 
@@ -180,17 +180,17 @@ public sealed class ChangePhantomEquipGroupNameRequest : IMessage<ChangePhantomE
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RoleId);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Index);
 		}
 		if (Name.Length != 0)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)58);
 			output.WriteString(Name);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ChangePhantomEquipGroupNameRequest : IMessage<ChangePhantomE
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 16u:
 				RoleId = input.ReadInt32();
 				break;
-			case 72u:
+			case 32u:
 				Index = input.ReadInt32();
 				break;
-			case 106u:
+			case 58u:
 				Name = input.ReadString();
 				break;
 			}

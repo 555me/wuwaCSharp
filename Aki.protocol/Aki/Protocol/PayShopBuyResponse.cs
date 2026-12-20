@@ -11,15 +11,15 @@ public sealed class PayShopBuyResponse : IMessage<PayShopBuyResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 9;
+	public const int IdFieldNumber = 5;
 
 	private int id_;
 
-	public const int CountFieldNumber = 4;
+	public const int CountFieldNumber = 13;
 
 	private int count_;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
@@ -178,20 +178,20 @@ public sealed class PayShopBuyResponse : IMessage<PayShopBuyResponse>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Count != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Count);
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Id);
 		}
-		if (ErrorCode != ErrorCode.Success)
+		if (Count != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(Count);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PayShopBuyResponse : IMessage<PayShopBuyResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Count = input.ReadInt32();
+			case 24u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
+			case 40u:
 				Id = input.ReadInt32();
 				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 104u:
+				Count = input.ReadInt32();
 				break;
 			}
 		}

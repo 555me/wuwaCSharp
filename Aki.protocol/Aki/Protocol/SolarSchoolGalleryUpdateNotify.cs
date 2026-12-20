@@ -13,17 +13,17 @@ public sealed class SolarSchoolGalleryUpdateNotify : IMessage<SolarSchoolGallery
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
-	public const int GalleryFieldNumber = 7;
+	public const int GalleryFieldNumber = 5;
 
-	private static readonly FieldCodec<SolarSchoolGalleryPb> _repeated_gallery_codec = FieldCodec.ForMessage<SolarSchoolGalleryPb>(58u, SolarSchoolGalleryPb.Parser);
+	private static readonly FieldCodec<SolarSchoolGalleryPb> _repeated_gallery_codec = FieldCodec.ForMessage<SolarSchoolGalleryPb>(42u, SolarSchoolGalleryPb.Parser);
 
 	private readonly RepeatedField<SolarSchoolGalleryPb> gallery_ = new RepeatedField<SolarSchoolGalleryPb>();
 
-	public const int GalleryEntryUnlockedFieldNumber = 6;
+	public const int GalleryEntryUnlockedFieldNumber = 8;
 
 	private bool galleryEntryUnlocked_;
 
@@ -171,15 +171,15 @@ public sealed class SolarSchoolGalleryUpdateNotify : IMessage<SolarSchoolGallery
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActivityId);
 		}
+		gallery_.WriteTo(ref output, _repeated_gallery_codec);
 		if (GalleryEntryUnlocked)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(GalleryEntryUnlocked);
 		}
-		gallery_.WriteTo(ref output, _repeated_gallery_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class SolarSchoolGalleryUpdateNotify : IMessage<SolarSchoolGallery
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 16u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 48u:
-				GalleryEntryUnlocked = input.ReadBool();
-				break;
-			case 58u:
+			case 42u:
 				gallery_.AddEntriesFrom(ref input, _repeated_gallery_codec);
+				break;
+			case 64u:
+				GalleryEntryUnlocked = input.ReadBool();
 				break;
 			}
 		}

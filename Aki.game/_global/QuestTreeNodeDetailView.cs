@@ -414,9 +414,9 @@ public class QuestTreeNodeDetailView : UiViewBase, IPopViewWithCustomUiBlurItem
 			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0427: Unknown result type (might be due to invalid IL or missing references)
-			//IL_042c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0434: Unknown result type (might be due to invalid IL or missing references)
+			//IL_043a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_043f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0447: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
@@ -424,8 +424,8 @@ public class QuestTreeNodeDetailView : UiViewBase, IPopViewWithCustomUiBlurItem
 			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
 			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
@@ -436,12 +436,12 @@ public class QuestTreeNodeDetailView : UiViewBase, IPopViewWithCustomUiBlurItem
 			//IL_017e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0193: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_040c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_040e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0401: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0405: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0421: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuestTreeNodeDetailView questTreeNodeDetailView = _003C_003E4__this;
 			try
@@ -456,7 +456,7 @@ public class QuestTreeNodeDetailView : UiViewBase, IPopViewWithCustomUiBlurItem
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0443;
+						goto IL_0456;
 					}
 					_003Cquest_003E5__2 = QuestNewModel.Instance.GetQuest(questTreeNodeDetailView.Data.QuestId);
 					_003Cpromises_003E5__3 = new List<UniTask>();
@@ -534,10 +534,11 @@ public class QuestTreeNodeDetailView : UiViewBase, IPopViewWithCustomUiBlurItem
 				((UUIScrollViewComponent)questTreeNodeDetailView.GetScrollViewWithScrollbar(24)).SetScrollProgress(0f);
 				((UUIItem)questTreeNodeDetailView.GetText(11)).SetUIActive(questTreeNodeDetailView.Data.State >= EQuestTreeNodeState.InProgress);
 				LguiUtil.Instance.SetLocalTextNew(questTreeNodeDetailView.GetText(11), questTreeNodeDetailView.Data.Desc);
+				List<TItem> rewardList = questTreeNodeDetailView.Data.RewardList;
 				UUIItem? item = questTreeNodeDetailView.GetItem(12);
 				config = questTreeNodeDetailView.Data.Config;
-				item.SetUIActive(config.ShowQuestReward);
-				questTreeNodeDetailView.ScrollRewards.RefreshByData(questTreeNodeDetailView.Data.RewardList);
+				item.SetUIActive(config.ShowQuestReward && rewardList.Count > 0);
+				questTreeNodeDetailView.ScrollRewards.RefreshByData(rewardList);
 				Quest quest = _003Cquest_003E5__2;
 				_003CisSuspendByOnline_003E5__4 = quest != null && quest.IsSuspend() && _003Cquest_003E5__2.GetSuspendType() == EBehaviorTreeSuspendType.Online;
 				questTreeNodeDetailView.GetItem(19).SetUIActive(questTreeNodeDetailView.Data.State == EQuestTreeNodeState.Finished && questTreeNodeDetailView.Data.RecallId == 0);
@@ -557,8 +558,8 @@ public class QuestTreeNodeDetailView : UiViewBase, IPopViewWithCustomUiBlurItem
 					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshInfos_003Ed__23>(ref val, ref this);
 					return;
 				}
-				goto IL_0443;
-				IL_0443:
+				goto IL_0456;
+				IL_0456:
 				val.GetResult();
 				questTreeNodeDetailView.BtnCancel.SetLocalTextNew("QuestTree_Status_Ongoing_CancelTrack");
 				questTreeNodeDetailView.RefreshGotoBtnText();

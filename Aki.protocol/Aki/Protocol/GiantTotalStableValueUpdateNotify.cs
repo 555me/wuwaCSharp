@@ -11,7 +11,7 @@ public sealed class GiantTotalStableValueUpdateNotify : IMessage<GiantTotalStabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TotalCountFieldNumber = 3;
+	public const int TotalCountFieldNumber = 4;
 
 	private int totalCount_;
 
@@ -153,7 +153,7 @@ public sealed class GiantTotalStableValueUpdateNotify : IMessage<GiantTotalStabl
 	{
 		if (TotalCount != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(TotalCount);
 		}
 		if (NewRedDot)
@@ -224,7 +224,7 @@ public sealed class GiantTotalStableValueUpdateNotify : IMessage<GiantTotalStabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 32u:
 				TotalCount = input.ReadInt32();
 				break;
 			case 104u:

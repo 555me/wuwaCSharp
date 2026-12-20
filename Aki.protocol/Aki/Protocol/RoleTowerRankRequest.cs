@@ -11,7 +11,7 @@ public sealed class RoleTowerRankRequest : IMessage<RoleTowerRankRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class RoleTowerRankRequest : IMessage<RoleTowerRankRequest>, IMess
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleTowerRankRequest : IMessage<RoleTowerRankRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

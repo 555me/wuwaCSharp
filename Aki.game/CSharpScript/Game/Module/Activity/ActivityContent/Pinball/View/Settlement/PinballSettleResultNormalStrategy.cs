@@ -44,7 +44,7 @@ public class PinballSettleResultNormalStrategy : PinballSettleResultStrategyBase
 			Nullable pinballLevelConfigById = PinballConfig.Instance.GetPinballLevelConfigById(Context.GetOpenParam().LevelId);
 			if (!pinballLevelConfigById.HasValue)
 			{
-				Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游关卡配置不存在", new ReadOnlySpan<(string, object)>(("LevelId", (object)Context.GetOpenParam().LevelId)));
+				Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游关卡配置不存在", new ReadOnlySpan<(string, object)>(("LevelId", (object)Context.GetOpenParam().LevelId)));
 				return;
 			}
 			RewardConfig instance = RewardConfig.Instance;
@@ -100,13 +100,13 @@ public class PinballSettleResultNormalStrategy : PinballSettleResultStrategyBase
 		Nullable pinballLevelConfigById = PinballConfig.Instance.GetPinballLevelConfigById(levelId);
 		if (!pinballLevelConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游关卡配置不存在", new ReadOnlySpan<(string, object)>(("LevelId", (object)levelId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游关卡配置不存在", new ReadOnlySpan<(string, object)>(("LevelId", (object)levelId)));
 			return;
 		}
 		PinballLevelConfig value = pinballLevelConfigById.Value;
 		if (value.NextLevelId == 0)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游关卡配置不存在下一关", new ReadOnlySpan<(string, object)>(("LevelId", (object)levelId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游关卡配置不存在下一关", new ReadOnlySpan<(string, object)>(("LevelId", (object)levelId)));
 			return;
 		}
 		PinballController instance = PinballController.Instance;

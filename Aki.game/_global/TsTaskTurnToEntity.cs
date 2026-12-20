@@ -17,6 +17,8 @@ public class TsTaskTurnToEntity : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 
 	private int TsTargetEntityId;
 
+	private string TsTargetBlackboardKey = "";
+
 	private Vector? TsTargetPos;
 
 	private float TsTurnSpeed = 180f;
@@ -40,6 +42,8 @@ public class TsTaskTurnToEntity : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 	private static int __PropertyOffset_TurnMode;
 
 	private static int __PropertyOffset_TargetEntityId;
+
+	private static int __PropertyOffset_TargetBlackboardKey;
 
 	private static int __PropertyOffset_TargetPos;
 
@@ -70,6 +74,19 @@ public class TsTaskTurnToEntity : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 		set
 		{
 			*(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_TargetEntityId) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe string TargetBlackboardKey
+	{
+		get
+		{
+			return FString.ToString((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_TargetBlackboardKey));
+		}
+		set
+		{
+			FString.CopyFrom((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_TargetBlackboardKey), value);
 		}
 	}
 
@@ -117,14 +134,15 @@ public class TsTaskTurnToEntity : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 
 	private void InitTsVariables()
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsInitTsVariables || GlobalData.IsPlayInEditor)
 		{
 			IsInitTsVariables = true;
 			TsTurnMode = TurnMode;
 			TsTargetEntityId = TargetEntityId;
+			TsTargetBlackboardKey = TargetBlackboardKey;
 			TsTargetPos = Vector.Create((double)TargetPos.X, (double)TargetPos.Y, (double)TargetPos.Z);
 			TsTurnSpeed = TurnSpeed;
 			TsUseLookAtForSmallAngle = UseLookAtForSmallAngle;
@@ -178,7 +196,7 @@ public class TsTaskTurnToEntity : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 		CreatureDataComponent component = entity.GetComponent<CreatureDataComponent>();
 		if (entity == null || !((ObjectBase)entity).Valid)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "执行转向动作时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "执行转向动作时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 			return;
 		}
@@ -186,7 +204,7 @@ public class TsTaskTurnToEntity : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 		UCharacterMovementComponent val2 = entity.GetComponent<BaseMoveComponent>()?.CharacterMovement;
 		if (val2 == null || !((UnrealObject)val2).IsValid())
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)51, "[TsTaskTurnToEntity]无效的CharacterMovement", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)51, "[TsTaskTurnToEntity]无效的CharacterMovement", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 			return;
 		}
@@ -254,9 +272,26 @@ public class TsTaskTurnToEntity : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 
 	private bool GetTurnToPosition(Vector outPosition)
 	{
-		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+		if (!string.IsNullOrEmpty(TsTargetBlackboardKey))
+		{
+			int? entityIdByEntity = BlackboardController.Instance.GetEntityIdByEntity(((ObjectBase)((EntityComponent)Character).Entity).Id, TsTargetBlackboardKey);
+			if (!entityIdByEntity.HasValue)
+			{
+				return false;
+			}
+			BaseActorComponent component = EntitySystem.Instance.GetComponent<BaseActorComponent>(entityIdByEntity.Value);
+			if (component == null || !((EntityComponent)component).Valid)
+			{
+				return false;
+			}
+			outPosition.DeepCopy(component.ActorLocationProxy);
+			SightTarget = OneOf<BaseActorComponent, Vector, AActor>.op_Implicit(component);
+			return true;
+		}
 		switch (TsTurnMode)
 		{
 		case 2:
@@ -266,9 +301,9 @@ public class TsTaskTurnToEntity : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 			{
 				return false;
 			}
-			BaseActorComponent component = ((Entity)entityHandle.Entity).GetComponent<BaseActorComponent>();
-			outPosition.DeepCopy(component.ActorLocationProxy);
-			SightTarget = OneOf<BaseActorComponent, Vector, AActor>.op_Implicit(component);
+			BaseActorComponent component2 = ((Entity)entityHandle.Entity).GetComponent<BaseActorComponent>();
+			outPosition.DeepCopy(component2.ActorLocationProxy);
+			SightTarget = OneOf<BaseActorComponent, Vector, AActor>.op_Implicit(component2);
 			break;
 		}
 		case 4:

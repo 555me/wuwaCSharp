@@ -4,7 +4,7 @@ using UnrealEngine.Service;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroInteractionEffect.KuroBushIEParameter")]
-[UnrealStructLayout(64, 4, UnrealReflectionPropertyTypeCode.UnrealScriptStructProxy, PropertiesSize = 64)]
+[UnrealStructLayout(72, 4, UnrealReflectionPropertyTypeCode.UnrealScriptStructProxy, PropertiesSize = 72)]
 public class FKuroBushIEParameter : UnrealScriptStructProxy, IUnrealScriptStructProxy, IUnrealScriptStruct, IUnrealObject
 {
 	public const string __ObjectPath = "/Script/KuroInteractionEffect.KuroBushIEParameter";
@@ -34,6 +34,10 @@ public class FKuroBushIEParameter : UnrealScriptStructProxy, IUnrealScriptStruct
 	internal static int __PropertyOffset_TreeEffectTypeIndex;
 
 	internal static int __PropertyOffset_BushEffectTypeIndex;
+
+	internal static int __PropertyOffset_LeafTextureIndex;
+
+	internal static int __PropertyOffset_LUTTextureIndex;
 
 	public unsafe float SpawnCountScale
 	{
@@ -179,7 +183,31 @@ public class FKuroBushIEParameter : UnrealScriptStructProxy, IUnrealScriptStruct
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public unsafe int LeafTextureIndex
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_LeafTextureIndex);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_LeafTextureIndex) = value;
+		}
+	}
+
+	public unsafe int LUTTextureIndex
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_LUTTextureIndex);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_LUTTextureIndex) = value;
+		}
+	}
+
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/KuroInteractionEffect.KuroBushIEParameter", ref _ScriptStructPtr);
 	}
@@ -203,12 +231,12 @@ public class FKuroBushIEParameter : UnrealScriptStructProxy, IUnrealScriptStruct
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FKuroBushIEParameter(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FKuroBushIEParameter(Pointer, MemoryOwner);
 	}

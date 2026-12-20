@@ -70,7 +70,7 @@ public class WaitSceneReferenceEntityPlaySequenceNode(int nodeId) : TickBehavior
 				buffer[0] = ("treeConfigId", TreeConfigId);
 				buffer[1] = ("nodeId", NodeId);
 				buffer[2] = ("pbDataId", PbDataId);
-				instance.Error((ELogModule)154, (ELogAuthor)19, "WaitSceneReferenceEntityPlaySequenceNode.OnTick:找不到实体身上的SceneItemReferenceComponent组件", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)157, (ELogAuthor)19, "WaitSceneReferenceEntityPlaySequenceNode.OnTick:找不到实体身上的SceneItemReferenceComponent组件", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (component.IsPlayToMarkFinished(Mark))
 			{

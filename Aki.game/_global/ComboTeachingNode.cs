@@ -29,12 +29,13 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 		DescriptionText,
 		HoldEffectItem,
 		KeyItem,
-		CdItem
+		CdItem,
+		IconBg
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitAsync_003Ed__12 : IAsyncStateMachine
+	private struct _003CInitAsync_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -46,24 +47,24 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 
 		private void MoveNext()
 		{
-			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ComboTeachingNode comboTeachingNode = _003C_003E4__this;
 			try
@@ -74,10 +75,11 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00c8;
+					goto IL_00ce;
 				}
 				if (num != 1)
 				{
+					comboTeachingNode.CacheBackgroundLayout();
 					comboTeachingNode.LevelSequencePlayer = new LevelSequencePlayer(comboTeachingNode.RootItem);
 					comboTeachingNode.GetItem(9).SetUIActive(Info.Instance.IsInKeyBoard());
 					comboTeachingNode.KeyComponent = new InputMultiKeyItem();
@@ -90,10 +92,10 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitAsync_003Ed__12>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitAsync_003Ed__15>(ref val, ref this);
 							return;
 						}
-						goto IL_00c8;
+						goto IL_00ce;
 					}
 					val2 = comboTeachingNode.KeyComponent.CreateThenShowByActorAsync(((UActorComponent)comboTeachingNode.GetItem(9)).GetOwner());
 					val = val2.GetAwaiter();
@@ -101,7 +103,7 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitAsync_003Ed__12>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitAsync_003Ed__15>(ref val, ref this);
 						return;
 					}
 				}
@@ -113,7 +115,7 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 				}
 				val.GetResult();
 				goto end_IL_000e;
-				IL_00c8:
+				IL_00ce:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -158,6 +160,12 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 
 	private LevelSequencePlayer? LevelSequencePlayer;
 
+	private bool Selected;
+
+	private float OriginalBackgroundWidth;
+
+	private float BackgroundNodeSpacing;
+
 	public InputMultiKeyItem? KeyComponent;
 
 	protected override void OnRegisterComponent()
@@ -174,7 +182,8 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 			(7, typeof(UUIText)),
 			(8, typeof(UUIItem)),
 			(9, typeof(UUIItem)),
-			(10, typeof(UUIItem))
+			(10, typeof(UUIItem)),
+			(11, typeof(UUISprite))
 		};
 	}
 
@@ -193,18 +202,53 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 		HasAdd = false;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitAsync_003Ed__12))]
+	[AsyncStateMachine(typeof(_003CInitAsync_003Ed__15))]
 	protected UniTask InitAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitAsync_003Ed__12 obj = default;
+		_003CInitAsync_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitAsync_003Ed__12>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitAsync_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	private void CacheBackgroundLayout()
+	{
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		UUISprite sprite = GetSprite(11);
+		OriginalBackgroundWidth = ((UUIItem)sprite).GetWidth();
+		FTransform val = ((USceneComponent)sprite).GetRelativeTransform();
+		USceneComponent attachParent = ((USceneComponent)RootItem).GetAttachParent();
+		for (USceneComponent attachParent2 = ((USceneComponent)sprite).GetAttachParent(); attachParent2 != attachParent; attachParent2 = attachParent2.GetAttachParent())
+		{
+			FTransform relativeTransform = attachParent2.GetRelativeTransform();
+			val = (ref val) * (ref relativeTransform);
+		}
+		float num = SourceView.GetItemSize() + SourceView.GetGap();
+		FVector val2 = new FVector(num, 0f, 0f);
+		BackgroundNodeSpacing = val.InverseTransformVector(ref val2).X;
+		((UUIItem)sprite).SetPivot(new FVector2D(0f, ((UUIItem)sprite).GetPivot().Y));
+	}
+
+	private void RefreshGroupBackground(int nodeCount)
+	{
+		UUISprite? sprite = GetSprite(11);
+		((UUIItem)sprite).SetWidth(OriginalBackgroundWidth + (float)Math.Max(0, nodeCount - 1) * BackgroundNodeSpacing);
+		((UUIItem)sprite).SetUIActive(nodeCount > 0);
 	}
 
 	protected override void OnBeforeDestroy()
@@ -228,9 +272,10 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 
 	protected override void OnRefreshItem(IComboTeachingInfo? data)
 	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
+		((UUIItem)GetText(7)).SetUIActive(false);
 		if (LevelSequencePlayer == null)
 		{
 			UniTaskExtensions.ContinueWith(InitAsync(), (Action)(() =>
@@ -248,10 +293,12 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 
 	public void InitNode()
 	{
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		Selected = false;
+		LevelSequencePlayer.StopSequenceByKey("UI_Show", needEvent: false, toLastFrame: true);
 		if (!HasInit && !HasAdd)
 		{
 			HasAdd = true;
@@ -261,18 +308,18 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 		int index = Data.Index;
 		ComboTeaching config = Data.Config;
 		bool isHoldAction = Data.IsHoldAction;
+		RefreshGroupBackground(Data.BackgroundNodeCount);
 		if (index >= config.KeyIDLength || string.IsNullOrEmpty(config.KeyID(index)))
 		{
 			RootItem.SetAlpha(0f);
 			return;
 		}
-		string[] array = config.KeyID(index).Split(';');
-		string obj = array[0];
-		string text = ((array.Length > 1) ? array[1] : null);
-		string key = obj.Split('#')[0];
-		ComboTeachingNodeDefine.KeyMap.TryGetValue(key, out var value);
+		RootItem.SetAlpha(1f);
+		string actionInfo = Data.ActionInfo;
+		int? displaySkillId = Data.DisplaySkillId;
+		ComboTeachingNodeDefine.KeyMap.TryGetValue(actionInfo, out var value);
 		CheckAction = value;
-		ComboTeachingNodeDefine.ActionMap.TryGetValue(key, out string value2);
+		ComboTeachingNodeDefine.ActionMap.TryGetValue(actionInfo, out string value2);
 		if (value2 == null)
 		{
 			value2 = "";
@@ -289,10 +336,10 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 		}
 		LevelSequencePlayer.StopCurrentSequence(needEvent: false, toLastFrame: true);
 		LevelSequencePlayer.PlayLevelSequenceByName("Start");
-		if (text != null && text.Length > 0)
+		if (displaySkillId.HasValue)
 		{
 			int entityIdNoBlueprint = Global.BaseCharacter.GetEntityIdNoBlueprint();
-			SSkillInfo skillInfo = EntitySystem.Instance.Get(entityIdNoBlueprint).GetComponent<CharacterSkillComponent>().GetSkillInfo(int.Parse(text));
+			SSkillInfo skillInfo = EntitySystem.Instance.Get(entityIdNoBlueprint).GetComponent<CharacterSkillComponent>().GetSkillInfo(displaySkillId.Value);
 			if ((UnrealScriptStructProxy)(object)skillInfo != (UnrealScriptStructProxy)null)
 			{
 				FSoftObjectPath skillIcon = skillInfo.SkillIcon;
@@ -303,8 +350,6 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 		{
 			LguiUtil.Instance.SetLocalTextNew(GetText(5), config.IconTagText(index));
 		}
-		LguiUtil.Instance.SetLocalTextNew(GetText(7), (index < config.IconTextLength) ? config.IconText(index) : null);
-		LguiUtil.Instance.ReplaceWildCard(GetText(7));
 		GetSprite(3).SetFillAmount(0f);
 		UUIItem? item = GetItem(4);
 		if (item != null)
@@ -320,6 +365,13 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 		if (Data != null)
 		{
 			int currentNodeIndex = ComboTeachingModel.Instance.CurrentNodeIndex;
+			bool flag = currentNodeIndex == Data.Index;
+			bool num = flag && !Selected;
+			if (Selected != flag)
+			{
+				LevelSequencePlayer.StopSequenceByKey("UI_Show", needEvent: false, toLastFrame: true);
+			}
+			Selected = flag;
 			if (currentNodeIndex == Data.Index)
 			{
 				((UUIItem)GetSprite(1)).SetUIActive(false);
@@ -337,6 +389,10 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 				((UUIItem)GetSprite(1)).SetUIActive(true);
 				((UUIItem)GetSprite(2)).SetUIActive(false);
 				GetItem(6).SetUIActive(false);
+			}
+			if (num)
+			{
+				LevelSequencePlayer.PlayLevelSequenceByName("UI_Show");
 			}
 		}
 	}
@@ -609,10 +665,10 @@ public class ComboTeachingNode(AActor? uiItem = null) : AutoAttachItem<IComboTea
 		ComboTeaching config = Data.Config;
 		if (index < config.KeyIDLength && !string.IsNullOrEmpty(config.KeyID(index)))
 		{
-			string key = config.KeyID(index).Split(';')[0].Split('#')[0];
-			ComboTeachingNodeDefine.KeyMap.TryGetValue(key, out var value);
+			string actionInfo = Data.ActionInfo;
+			ComboTeachingNodeDefine.KeyMap.TryGetValue(actionInfo, out var value);
 			CheckAction = value;
-			ComboTeachingNodeDefine.ActionMap.TryGetValue(key, out string value2);
+			ComboTeachingNodeDefine.ActionMap.TryGetValue(actionInfo, out string value2);
 			if (value2 == null)
 			{
 				value2 = "";

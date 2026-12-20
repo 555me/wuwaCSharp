@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct SurvivorsLevel : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? InstDescCache;
+	private Dictionary<int, string>? InstDescCache;
 
-	private FrozenDictionary<int, string>? TargetDescCache;
+	private Dictionary<int, string>? TargetDescCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -511,7 +510,7 @@ public struct SurvivorsLevel : IFlatbufferObject
 	{
 		if (InstDescCache == null)
 		{
-			InstDescCache = InstDescIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			InstDescCache = InstDescIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -519,19 +518,7 @@ public struct SurvivorsLevel : IFlatbufferObject
 	{
 		if (TargetDescCache == null)
 		{
-			TargetDescCache = TargetDescIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TargetDescCache = TargetDescIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetInstDescFrozenDict()
-	{
-		EnsureInstDescCacheIfNeeded();
-		return InstDescCache;
-	}
-
-	public FrozenDictionary<int, string> GetTargetDescFrozenDict()
-	{
-		EnsureTargetDescCacheIfNeeded();
-		return TargetDescCache;
 	}
 }

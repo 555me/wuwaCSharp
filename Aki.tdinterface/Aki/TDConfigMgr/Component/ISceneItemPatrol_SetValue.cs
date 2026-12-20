@@ -12,5 +12,5 @@ public class ISceneItemPatrol_SetValue
 
 	public bool HideWhenDisable;
 
-	public ISceneItemAiPatrolByGameTime PatrolType;
+	public ISceneItemAiPatrolType PatrolType;
 }

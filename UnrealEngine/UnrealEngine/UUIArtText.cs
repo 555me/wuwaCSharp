@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIArtText")]
-[UnrealStructLayout(2384, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2384)]
+[UnrealStructLayout(2400, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2400)]
 public class UUIArtText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIArtText";

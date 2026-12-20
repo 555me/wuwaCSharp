@@ -23,4 +23,6 @@ public class PasserbyNpcSpawnComponent_SetValue
 	public IPasserbyNpcDeviceGradeConfig? DeviceGradeConfig;
 
 	public IConditionGroup? VisibleConditions;
+
+	public bool? DestroyImmediatelyOutOfAoi;
 }

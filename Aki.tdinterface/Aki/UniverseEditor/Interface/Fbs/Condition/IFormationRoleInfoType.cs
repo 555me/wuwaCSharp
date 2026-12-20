@@ -21,11 +21,6 @@ public struct IFormationRoleInfoType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFormationRoleInfoType GetRootAsIFormationRoleInfoType(ByteBuffer _bb)
 	{
 		return GetRootAsIFormationRoleInfoType(_bb, default);
@@ -47,53 +42,5 @@ public struct IFormationRoleInfoType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFormationRoleInfoType> CreateIFormationRoleInfoType(FlatBufferBuilder builder, EFormationRoleInfoType Type = EFormationRoleInfoType.RoleLevel)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIFormationRoleInfoType(builder);
-	}
-
-	public static void StartIFormationRoleInfoType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EFormationRoleInfoType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IFormationRoleInfoType> EndIFormationRoleInfoType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFormationRoleInfoType>(builder.EndTable());
-	}
-
-	public IFormationRoleInfoTypeT UnPack()
-	{
-		IFormationRoleInfoTypeT formationRoleInfoTypeT = new IFormationRoleInfoTypeT();
-		UnPackTo(formationRoleInfoTypeT);
-		return formationRoleInfoTypeT;
-	}
-
-	public void UnPackTo(IFormationRoleInfoTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IFormationRoleInfoType> Pack(FlatBufferBuilder builder, IFormationRoleInfoTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFormationRoleInfoType(builder, _o.Type);
 	}
 }

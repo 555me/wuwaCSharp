@@ -7,6 +7,7 @@ public class GeneratedUtils
 	public static void Init()
 	{
 		Log.SetInstance((ILog)(object)Log.Instance);
+		Stat.CreateNoFlameGraphFunc = Stat.CreateNoFlameGraph;
 		ConfigCommon.InitDataStatementFunc = ConfigCommon.InitDataStatement;
 		ConfigCommon.CheckStatementFunc = ConfigCommon.CheckStatement;
 		ConfigCommon.BindIntFunc = ConfigCommon.BindInt;
@@ -52,5 +53,6 @@ public class GeneratedUtils
 		DeserializeConfig.SetInstance((IDeserializeConfigProxy)null);
 		LanguageSystem.SetInstance((ILanguageSystemProxy)null);
 		Log.SetInstance((ILog)null);
+		Stat.CreateNoFlameGraphFunc = null;
 	}
 }

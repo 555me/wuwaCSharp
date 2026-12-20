@@ -11,7 +11,7 @@ public sealed class DollGrabPauseStartRequest : IMessage<DollGrabPauseStartReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIncIdFieldNumber = 4;
+	public const int EntityIncIdFieldNumber = 13;
 
 	private long entityIncId_;
 
@@ -126,7 +126,7 @@ public sealed class DollGrabPauseStartRequest : IMessage<DollGrabPauseStartReque
 	{
 		if (EntityIncId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityIncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DollGrabPauseStartRequest : IMessage<DollGrabPauseStartReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

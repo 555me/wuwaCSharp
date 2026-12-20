@@ -11,15 +11,15 @@ public sealed class TeamMatchAcceptInviteRequest : IMessage<TeamMatchAcceptInvit
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AcceptResultFieldNumber = 3;
+	public const int AcceptResultFieldNumber = 5;
 
 	private EMatchAcceptInviteResult acceptResult_;
 
-	public const int HostIdFieldNumber = 10;
+	public const int HostIdFieldNumber = 15;
 
 	private int hostId_;
 
-	public const int InstIdFieldNumber = 13;
+	public const int InstIdFieldNumber = 4;
 
 	private int instId_;
 
@@ -178,20 +178,20 @@ public sealed class TeamMatchAcceptInviteRequest : IMessage<TeamMatchAcceptInvit
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (InstId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(InstId);
+		}
 		if (AcceptResult != EMatchAcceptInviteResult.Accept)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)AcceptResult);
 		}
 		if (HostId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(HostId);
-		}
-		if (InstId != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class TeamMatchAcceptInviteRequest : IMessage<TeamMatchAcceptInvit
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 32u:
+				InstId = input.ReadInt32();
+				break;
+			case 40u:
 				AcceptResult = (EMatchAcceptInviteResult)input.ReadEnum();
 				break;
-			case 80u:
+			case 120u:
 				HostId = input.ReadInt32();
-				break;
-			case 104u:
-				InstId = input.ReadInt32();
 				break;
 			}
 		}

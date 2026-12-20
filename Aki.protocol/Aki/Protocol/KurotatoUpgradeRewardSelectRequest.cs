@@ -11,7 +11,7 @@ public sealed class KurotatoUpgradeRewardSelectRequest : IMessage<KurotatoUpgrad
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SelectionIdFieldNumber = 14;
+	public const int SelectionIdFieldNumber = 5;
 
 	private int selectionId_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoUpgradeRewardSelectRequest : IMessage<KurotatoUpgrad
 	{
 		if (SelectionId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(SelectionId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class KurotatoUpgradeRewardSelectRequest : IMessage<KurotatoUpgrad
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

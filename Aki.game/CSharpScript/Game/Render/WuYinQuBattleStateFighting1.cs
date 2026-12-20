@@ -1,7 +1,6 @@
 using System;
 using AkiClient.Game.Aki.Render.RuntimeBP.Battle;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Render;
 
@@ -25,7 +24,7 @@ public class WuYinQuBattleStateFighting1 : WuYinQuBattleStateBase
 		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "进入战斗阶段", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "进入战斗阶段", default(ReadOnlySpan<(string, object)>));
 		((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner.当前状态 = "战斗阶段1";
 		PDA_WuYinQuBattleFightingData_C? fightingData = GetFightingData();
 		Timer = 0f;
@@ -35,16 +34,16 @@ public class WuYinQuBattleStateFighting1 : WuYinQuBattleStateBase
 			PDA_WuYinQuBattleData_C wuYinQuFightingData = ((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner.WuYinQuFightingData;
 			if (globalMPC != null)
 			{
-				UWorld world = UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
+				UWorld world = UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner);
 				FName globalLandscapeRadiusAndHardness = WuYinQuBattleNameDefines.GlobalLandscapeRadiusAndHardness;
 				FLinearColor val = new FLinearColor(wuYinQuFightingData.LandscapeShowingRadiusCurve.GetFloatValue(1f), 0.0001f, 0f, 0f);
 				UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)world, globalMPC, globalLandscapeRadiusAndHardness, ref val);
-				UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner), globalMPC, WuYinQuBattleNameDefines.GlobalBlackStoneErosion, 1f);
+				UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner), globalMPC, WuYinQuBattleNameDefines.GlobalBlackStoneErosion, 1f);
 			}
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)76, (ELogAuthor)11, "没有配置有效的战斗氛围数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)78, (ELogAuthor)11, "没有配置有效的战斗氛围数据", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -54,6 +53,6 @@ public class WuYinQuBattleStateFighting1 : WuYinQuBattleStateBase
 
 	protected override void OnExit(EWuYinQuBattleState lastState)
 	{
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "退出战斗阶段", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "退出战斗阶段", default(ReadOnlySpan<(string, object)>));
 	}
 }

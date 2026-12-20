@@ -1,9 +1,10 @@
 using System;
+using UnrealEngine.Interface;
 using UnrealEngine.Utils;
 
 namespace UnrealEngine;
 
-public abstract class UnrealScriptStructProxy : UnrealProxyObject
+public abstract class UnrealScriptStructProxy : UnrealProxyObject, IUnrealScriptStructProxy, IUnrealScriptStruct, IUnrealObject
 {
 	public sealed override bool AllowMoveAssign => false;
 
@@ -41,9 +42,9 @@ public abstract class UnrealScriptStructProxy : UnrealProxyObject
 		UnrealReflectionUtils.CopyNativeStruct(GetUStructPtr(), _NativePtr, FromNativePtr);
 	}
 
-	public sealed override void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
+	public sealed override void CopyTo(nint DestPtr)
 	{
-		UnrealReflectionUtils.CopyNativeStruct(NativeUStructPtr, DestPtr, _NativePtr);
+		UnrealReflectionUtils.CopyNativeStruct(GetUStructPtr(), DestPtr, _NativePtr);
 	}
 
 	public static bool operator ==(UnrealScriptStructProxy? Self, UnrealScriptStructProxy? Other)
@@ -70,5 +71,20 @@ public abstract class UnrealScriptStructProxy : UnrealProxyObject
 	public static bool operator !=(UnrealScriptStructProxy? Self, UnrealScriptStructProxy? Other)
 	{
 		return !(Self == Other);
+	}
+
+	public static UScriptStructStackOnlyPtr StaticStruct()
+	{
+		throw new NotImplementedException();
+	}
+
+	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	{
+		throw new NotImplementedException();
+	}
+
+	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	{
+		throw new NotImplementedException();
 	}
 }

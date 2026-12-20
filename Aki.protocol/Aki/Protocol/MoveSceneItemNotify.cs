@@ -13,7 +13,7 @@ public sealed class MoveSceneItemNotify : IMessage<MoveSceneItemNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 14;
+	public const int CombatCommonFieldNumber = 4;
 
 	private CombatCommon combatCommon_;
 
@@ -145,7 +145,7 @@ public sealed class MoveSceneItemNotify : IMessage<MoveSceneItemNotify>, IMessag
 		moveInfos_.WriteTo(ref output, _repeated_moveInfos_codec);
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (_unknownFields != null)
@@ -213,7 +213,7 @@ public sealed class MoveSceneItemNotify : IMessage<MoveSceneItemNotify>, IMessag
 			case 10u:
 				moveInfos_.AddEntriesFrom(ref input, _repeated_moveInfos_codec);
 				break;
-			case 114u:
+			case 34u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();

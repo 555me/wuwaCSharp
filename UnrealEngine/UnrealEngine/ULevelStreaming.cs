@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.LevelStreaming")]
-[UnrealStructLayout(480, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 480)]
+[UnrealStructLayout(496, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 496)]
 public abstract class ULevelStreaming : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.LevelStreaming";

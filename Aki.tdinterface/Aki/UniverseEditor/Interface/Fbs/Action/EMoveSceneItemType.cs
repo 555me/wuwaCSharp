@@ -5,5 +5,6 @@ public enum EMoveSceneItemType : byte
 	MoveToPoint,
 	CycleMoveToPoints,
 	MoveToRelativePosition,
-	MoveToEntity
+	MoveToEntity,
+	MoveLimitedByDirection
 }

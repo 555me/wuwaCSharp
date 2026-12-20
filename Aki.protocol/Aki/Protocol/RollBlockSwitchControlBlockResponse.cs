@@ -11,15 +11,15 @@ public sealed class RollBlockSwitchControlBlockResponse : IMessage<RollBlockSwit
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 13;
+	public const int CodeFieldNumber = 11;
 
 	private ErrorCode code_;
 
-	public const int PreMainControlBlockEntityIdFieldNumber = 14;
+	public const int PreMainControlBlockEntityIdFieldNumber = 7;
 
 	private long preMainControlBlockEntityId_;
 
-	public const int CurMainControlBlockEntityIdFieldNumber = 12;
+	public const int CurMainControlBlockEntityIdFieldNumber = 3;
 
 	private long curMainControlBlockEntityId_;
 
@@ -180,18 +180,18 @@ public sealed class RollBlockSwitchControlBlockResponse : IMessage<RollBlockSwit
 	{
 		if (CurMainControlBlockEntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(CurMainControlBlockEntityId);
-		}
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteEnum((int)Code);
 		}
 		if (PreMainControlBlockEntityId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(PreMainControlBlockEntityId);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RollBlockSwitchControlBlockResponse : IMessage<RollBlockSwit
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 24u:
 				CurMainControlBlockEntityId = input.ReadInt64();
 				break;
-			case 104u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 112u:
+			case 56u:
 				PreMainControlBlockEntityId = input.ReadInt64();
+				break;
+			case 88u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

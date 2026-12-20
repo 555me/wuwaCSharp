@@ -16,6 +16,11 @@ public class ViewHotKeyConfig : ConfigBase
 		return ConfigOpenAndCloseViewHotKeyAll.GetConfigList(true);
 	}
 
+	public IReadOnlyList<OpenAndCloseViewHotKey>? GetOpenAndCloseViewHotKeyConfigListByActionName(string actionName)
+	{
+		return ConfigOpenAndCloseViewHotKeyByActionName.GetConfigList(actionName, true);
+	}
+
 	public static ViewHotKeyConfig GetOrCreateInstance()
 	{
 		if (_Instance == null)

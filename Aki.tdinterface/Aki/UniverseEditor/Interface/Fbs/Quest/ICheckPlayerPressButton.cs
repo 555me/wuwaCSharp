@@ -34,11 +34,6 @@ public struct ICheckPlayerPressButton : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckPlayerPressButton GetRootAsICheckPlayerPressButton(ByteBuffer _bb)
 	{
 		return GetRootAsICheckPlayerPressButton(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckPlayerPressButton : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckPlayerPressButton> CreateICheckPlayerPressButton(FlatBufferBuilder builder, ECheckPlayerInputType Type = ECheckPlayerInputType.PressButton, EPlayerButtonType ButtonType = EPlayerButtonType.ChallengeAgain)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddButtonType(builder, ButtonType);
-		AddType(builder, Type);
-		return EndICheckPlayerPressButton(builder);
-	}
-
-	public static void StartICheckPlayerPressButton(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckPlayerInputType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddButtonType(FlatBufferBuilder builder, EPlayerButtonType buttonType)
-	{
-		builder.AddByte(1, (byte)buttonType, (byte)0);
-	}
-
-	public static Offset<ICheckPlayerPressButton> EndICheckPlayerPressButton(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckPlayerPressButton>(builder.EndTable());
-	}
-
-	public ICheckPlayerPressButtonT UnPack()
-	{
-		ICheckPlayerPressButtonT checkPlayerPressButtonT = new ICheckPlayerPressButtonT();
-		UnPackTo(checkPlayerPressButtonT);
-		return checkPlayerPressButtonT;
-	}
-
-	public void UnPackTo(ICheckPlayerPressButtonT _o)
-	{
-		_o.Type = Type;
-		_o.ButtonType = ButtonType;
-	}
-
-	public static Offset<ICheckPlayerPressButton> Pack(FlatBufferBuilder builder, ICheckPlayerPressButtonT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckPlayerPressButton(builder, _o.Type, _o.ButtonType);
 	}
 }

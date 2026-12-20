@@ -308,15 +308,15 @@ public class NpcTimetableComponent : EntityComponent
 				val.Dir = LastSavedPatrolData.Direction;
 				val.EntityId = MathUtils.Instance.NumberToLong(creatureDataId);
 				val.SplineType = (NpcTimeScheduleSplineType)(LastSavedPatrolIsAiSpline ? 1 : 0);
-				Net.Instance.Call((ERequestMessageId)24134, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+				Net.Instance.Call((ERequestMessageId)16709, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 			}
 		}
 	}
 
 	public void SwitchTimetable(TimetableConfigData timetableData, string reason = "", bool bDelay = false)
 	{
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Expected Obj, but got Unknown
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Expected Obj, but got Unknown
 		TimerHandle? delaySwitchHandle = DelaySwitchHandle;
 		if (delaySwitchHandle != null)
 		{
@@ -324,8 +324,8 @@ public class NpcTimetableComponent : EntityComponent
 		}
 		DelaySwitchHandle = null;
 		float num = (bDelay ? NpcTimetableController.Instance.GetMaxDelaySwitchTime() : 0f);
-		float randomFloatNumber = MathUtils.Instance.GetRandomFloatNumber(0f, num);
-		if (randomFloatNumber < 20f)
+		float num2 = MathUtils.Instance.GetRandomFloatNumber(0f, num) * 1000f;
+		if (num2 < 20f)
 		{
 			SwitchTimetableInternal(timetableData);
 			return;
@@ -334,7 +334,7 @@ public class NpcTimetableComponent : EntityComponent
 		{
 			DelaySwitchHandle = null;
 			SwitchTimetableInternal(timetableData);
-		}), randomFloatNumber, (Stat)null, (string)null, true, 1f);
+		}), num2, (Stat)null, (string)null, true, 1f);
 	}
 
 	protected void SwitchTimetableInternal(TimetableConfigData timetableData)
@@ -395,8 +395,8 @@ public class NpcTimetableComponent : EntityComponent
 
 	public void StopTimetable(string reason = "", bool bDelay = false)
 	{
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Expected Obj, but got Unknown
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Expected Obj, but got Unknown
 		if (CurTimetableData == null)
 		{
 			return;
@@ -408,8 +408,8 @@ public class NpcTimetableComponent : EntityComponent
 		}
 		DelaySwitchHandle = null;
 		float num = (bDelay ? NpcTimetableController.Instance.GetMaxDelaySwitchTime() : 0f);
-		float randomFloatNumber = MathUtils.Instance.GetRandomFloatNumber(0f, num);
-		if (randomFloatNumber < 20f)
+		float num2 = MathUtils.Instance.GetRandomFloatNumber(0f, num) * 1000f;
+		if (num2 < 20f)
 		{
 			StopTimetableInternal();
 			return;
@@ -418,7 +418,32 @@ public class NpcTimetableComponent : EntityComponent
 		{
 			DelaySwitchHandle = null;
 			StopTimetableInternal();
-		}), randomFloatNumber, (Stat)null, (string)null, true, 1f);
+		}), num2, (Stat)null, (string)null, true, 1f);
+	}
+
+	public void InterruptTimetableSpline(string reason = "")
+	{
+		int num = CurTimetableData?.SplineId ?? 0;
+		if (num == 0)
+		{
+			return;
+		}
+		CharacterPatrolComponent? patrolComp = PatrolComp;
+		if (patrolComp != null && patrolComp.GetCurrentPatrolSplineId() == num)
+		{
+			TimerHandle? delaySwitchHandle = DelaySwitchHandle;
+			if (delaySwitchHandle != null)
+			{
+				delaySwitchHandle.Remove();
+			}
+			DelaySwitchHandle = null;
+			PerformComp?.PerformStopMove(EPerformMode.Ecology, new IStopMoveParams
+			{
+				SplineId = num,
+				Context = reason
+			});
+			AiComp?.EnableAi("NpcTimetableComp.SwitchTimetable");
+		}
 	}
 
 	private void StopTimetableInternal()
@@ -440,7 +465,7 @@ public class NpcTimetableComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 			buffer[1] = ("EntityID", ((ObjectBase)((EntityComponent)this).Entity).Id);
-			instance.Warn((ELogModule)96, (ELogAuthor)116, "[NpcTimetable] 回退Levelai失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)98, (ELogAuthor)116, "[NpcTimetable] 回退Levelai失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

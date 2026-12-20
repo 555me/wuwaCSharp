@@ -13,21 +13,21 @@ public sealed class BattlePassTaskResponse : IMessage<BattlePassTaskResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DayEndFieldNumber = 15;
+	public const int DayEndFieldNumber = 11;
 
 	private long dayEnd_;
 
-	public const int WeekEndFieldNumber = 6;
+	public const int WeekEndFieldNumber = 1;
 
 	private long weekEnd_;
 
-	public const int TasksFieldNumber = 2;
+	public const int TasksFieldNumber = 10;
 
-	private static readonly FieldCodec<PbBattlePassTask> _repeated_tasks_codec = FieldCodec.ForMessage<PbBattlePassTask>(18u, PbBattlePassTask.Parser);
+	private static readonly FieldCodec<PbBattlePassTask> _repeated_tasks_codec = FieldCodec.ForMessage<PbBattlePassTask>(82u, PbBattlePassTask.Parser);
 
 	private readonly RepeatedField<PbBattlePassTask> tasks_ = new RepeatedField<PbBattlePassTask>();
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
@@ -196,21 +196,21 @@ public sealed class BattlePassTaskResponse : IMessage<BattlePassTaskResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
-		tasks_.WriteTo(ref output, _repeated_tasks_codec);
 		if (WeekEnd != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(WeekEnd);
 		}
+		tasks_.WriteTo(ref output, _repeated_tasks_codec);
 		if (DayEnd != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(DayEnd);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -286,16 +286,16 @@ public sealed class BattlePassTaskResponse : IMessage<BattlePassTaskResponse>, I
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 18u:
-				tasks_.AddEntriesFrom(ref input, _repeated_tasks_codec);
-				break;
-			case 48u:
 				WeekEnd = input.ReadInt64();
 				break;
-			case 120u:
+			case 82u:
+				tasks_.AddEntriesFrom(ref input, _repeated_tasks_codec);
+				break;
+			case 88u:
 				DayEnd = input.ReadInt64();
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

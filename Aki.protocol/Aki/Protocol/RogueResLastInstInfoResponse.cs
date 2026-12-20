@@ -11,11 +11,11 @@ public sealed class RogueResLastInstInfoResponse : IMessage<RogueResLastInstInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int InstIdFieldNumber = 3;
+	public const int InstIdFieldNumber = 11;
 
 	private int instId_;
 
@@ -153,12 +153,12 @@ public sealed class RogueResLastInstInfoResponse : IMessage<RogueResLastInstInfo
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(InstId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RogueResLastInstInfoResponse : IMessage<RogueResLastInstInfo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 88u:
 				InstId = input.ReadInt32();
 				break;
-			case 80u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

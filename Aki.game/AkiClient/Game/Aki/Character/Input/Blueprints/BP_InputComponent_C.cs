@@ -15,6 +15,40 @@ namespace AkiClient.Game.Aki.Character.Input.Blueprints;
 public class BP_InputComponent_C : BP_InputBase_C, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected new ref struct __下降抬起事件_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float time;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected new ref struct __下降按下事件_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float time;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected new ref struct __下降抬起_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float time;
+
+		[FieldOffset(4)]
+		public byte __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected new ref struct __下降按下_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float time;
+
+		[FieldOffset(4)]
+		public byte __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
 	protected ref struct __特殊探索技能_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -290,6 +324,14 @@ public class BP_InputComponent_C : BP_InputBase_C, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_通用_攻击长按;
 
+	private static nint __下降抬起事件_NativeFunctionPtr;
+
+	private static nint __下降按下事件_NativeFunctionPtr;
+
+	private static nint __下降抬起_NativeFunctionPtr;
+
+	private static nint __下降按下_NativeFunctionPtr;
+
 	private static nint __特殊探索技能_NativeFunctionPtr;
 
 	private static nint __瞄准按下事件_NativeFunctionPtr;
@@ -478,6 +520,48 @@ public class BP_InputComponent_C : BP_InputBase_C, IUnrealUObject, IUnrealObject
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	[SkipLocalsInit]
+	public unsafe override void 下降抬起事件(float time)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__下降抬起事件_FunctionParams* ptr = (__下降抬起事件_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__下降抬起事件_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->time = time;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __下降抬起事件_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override void 下降按下事件(float time)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__下降按下事件_FunctionParams* ptr = (__下降按下事件_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__下降按下事件_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->time = time;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __下降按下事件_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override SInputCommand 下降抬起(float time)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__下降抬起_FunctionParams* ptr = (__下降抬起_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__下降抬起_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->time = time;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __下降抬起_NativeFunctionPtr, (void*)ptr);
+		return new SInputCommand((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override SInputCommand 下降按下(float time)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__下降按下_FunctionParams* ptr = (__下降按下_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__下降按下_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->time = time;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __下降按下_NativeFunctionPtr, (void*)ptr);
+		return new SInputCommand((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
 	}
 
 	[SkipLocalsInit]

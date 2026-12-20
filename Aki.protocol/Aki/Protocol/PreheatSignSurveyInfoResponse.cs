@@ -11,11 +11,11 @@ public sealed class PreheatSignSurveyInfoResponse : IMessage<PreheatSignSurveyIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PreheatSignSurveyInfoFieldNumber = 11;
+	public const int PreheatSignSurveyInfoFieldNumber = 15;
 
 	private PreheatSignSurveyInfo preheatSignSurveyInfo_;
 
-	public const int ErrorFieldNumber = 1;
+	public const int ErrorFieldNumber = 7;
 
 	private ErrorCode error_;
 
@@ -153,12 +153,12 @@ public sealed class PreheatSignSurveyInfoResponse : IMessage<PreheatSignSurveyIn
 	{
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)Error);
 		}
 		if (preheatSignSurveyInfo_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)PreheatSignSurveyInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class PreheatSignSurveyInfoResponse : IMessage<PreheatSignSurveyIn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 56u:
 				Error = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 122u:
 				if (preheatSignSurveyInfo_ == null)
 				{
 					PreheatSignSurveyInfo = new PreheatSignSurveyInfo();

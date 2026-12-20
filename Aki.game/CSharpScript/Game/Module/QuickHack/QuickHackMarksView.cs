@@ -392,4 +392,9 @@ public class QuickHackMarksView : BattleChildView
 			value.Destroy();
 		}
 	}
+
+	protected override bool DestroyOverride()
+	{
+		return true;
+	}
 }

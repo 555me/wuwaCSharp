@@ -47,11 +47,6 @@ public struct ICheckDartLevelComplete : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckDartLevelComplete GetRootAsICheckDartLevelComplete(ByteBuffer _bb)
 	{
 		return GetRootAsICheckDartLevelComplete(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckDartLevelComplete : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckDartLevelComplete> CreateICheckDartLevelComplete(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, bool IsCompleted = false, int LevelId = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddLevelId(builder, LevelId);
-		AddIsCompleted(builder, IsCompleted);
-		AddType(builder, Type);
-		return EndICheckDartLevelComplete(builder);
-	}
-
-	public static void StartICheckDartLevelComplete(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddIsCompleted(FlatBufferBuilder builder, bool isCompleted)
-	{
-		builder.AddBool(1, isCompleted, false);
-	}
-
-	public static void AddLevelId(FlatBufferBuilder builder, int levelId)
-	{
-		builder.AddInt(2, levelId, 0);
-	}
-
-	public static Offset<ICheckDartLevelComplete> EndICheckDartLevelComplete(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckDartLevelComplete>(builder.EndTable());
-	}
-
-	public ICheckDartLevelCompleteT UnPack()
-	{
-		ICheckDartLevelCompleteT checkDartLevelCompleteT = new ICheckDartLevelCompleteT();
-		UnPackTo(checkDartLevelCompleteT);
-		return checkDartLevelCompleteT;
-	}
-
-	public void UnPackTo(ICheckDartLevelCompleteT _o)
-	{
-		_o.Type = Type;
-		_o.IsCompleted = IsCompleted;
-		_o.LevelId = LevelId;
-	}
-
-	public static Offset<ICheckDartLevelComplete> Pack(FlatBufferBuilder builder, ICheckDartLevelCompleteT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckDartLevelComplete(builder, _o.Type, _o.IsCompleted, _o.LevelId);
 	}
 }

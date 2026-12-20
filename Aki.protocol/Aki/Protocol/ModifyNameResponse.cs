@@ -11,15 +11,15 @@ public sealed class ModifyNameResponse : IMessage<ModifyNameResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NameFieldNumber = 2;
+	public const int NameFieldNumber = 10;
 
 	private string name_ = "";
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int LastModifyNameTimeFieldNumber = 11;
+	public const int LastModifyNameTimeFieldNumber = 8;
 
 	private long lastModifyNameTime_;
 
@@ -205,25 +205,25 @@ public sealed class ModifyNameResponse : IMessage<ModifyNameResponse>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Name.Length != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)18);
-			output.WriteString(Name);
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (LastModifyNameTime != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(LastModifyNameTime);
+		}
+		if (Name.Length != 0)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteString(Name);
 		}
 		if (ModifyName.Length != 0)
 		{
 			output.WriteRawTag((byte)98);
 			output.WriteString(ModifyName);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class ModifyNameResponse : IMessage<ModifyNameResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				Name = input.ReadString();
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 88u:
+			case 64u:
 				LastModifyNameTime = input.ReadInt64();
+				break;
+			case 82u:
+				Name = input.ReadString();
 				break;
 			case 98u:
 				ModifyName = input.ReadString();
-				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

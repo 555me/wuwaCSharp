@@ -13,9 +13,9 @@ public sealed class MonsterDetectionInfoRequest : IMessage<MonsterDetectionInfoR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ParamsFieldNumber = 1;
+	public const int ParamsFieldNumber = 3;
 
-	private static readonly FieldCodec<DetectionTarget> _repeated_params_codec = FieldCodec.ForMessage<DetectionTarget>(10u, DetectionTarget.Parser);
+	private static readonly FieldCodec<DetectionTarget> _repeated_params_codec = FieldCodec.ForMessage<DetectionTarget>(26u, DetectionTarget.Parser);
 
 	private readonly RepeatedField<DetectionTarget> params_ = new RepeatedField<DetectionTarget>();
 
@@ -160,7 +160,7 @@ public sealed class MonsterDetectionInfoRequest : IMessage<MonsterDetectionInfoR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

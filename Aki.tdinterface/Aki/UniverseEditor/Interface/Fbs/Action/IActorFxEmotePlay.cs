@@ -99,11 +99,6 @@ public struct IActorFxEmotePlay : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorFxEmotePlay GetRootAsIActorFxEmotePlay(ByteBuffer _bb)
 	{
 		return GetRootAsIActorFxEmotePlay(_bb, default);
@@ -125,103 +120,5 @@ public struct IActorFxEmotePlay : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorFxEmotePlay> CreateIActorFxEmotePlay(FlatBufferBuilder builder, EActorFxEmoteType Type = EActorFxEmoteType.Play, long FxEmoteId = 0L, Offset<IActorFxEmoteOverrideConfig> OverrideConfigOffset = default(Offset<IActorFxEmoteOverrideConfig>), float DelayTime = 0f, bool LoopPlay = false, bool KeepPlay = false, byte NullMask = 0)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(7);
-		AddFxEmoteId(builder, FxEmoteId);
-		AddDelayTime(builder, DelayTime);
-		AddOverrideConfig(builder, OverrideConfigOffset);
-		AddNullMask(builder, NullMask);
-		AddKeepPlay(builder, KeepPlay);
-		AddLoopPlay(builder, LoopPlay);
-		AddType(builder, Type);
-		return EndIActorFxEmotePlay(builder);
-	}
-
-	public static void StartIActorFxEmotePlay(FlatBufferBuilder builder)
-	{
-		builder.StartTable(7);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorFxEmoteType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddFxEmoteId(FlatBufferBuilder builder, long fxEmoteId)
-	{
-		builder.AddLong(1, fxEmoteId, 0L);
-	}
-
-	public static void AddOverrideConfig(FlatBufferBuilder builder, Offset<IActorFxEmoteOverrideConfig> overrideConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, overrideConfigOffset.Value, 0);
-	}
-
-	public static void AddDelayTime(FlatBufferBuilder builder, float delayTime)
-	{
-		builder.AddFloat(3, delayTime, 0.0);
-	}
-
-	public static void AddLoopPlay(FlatBufferBuilder builder, bool loopPlay)
-	{
-		builder.AddBool(4, loopPlay, false);
-	}
-
-	public static void AddKeepPlay(FlatBufferBuilder builder, bool keepPlay)
-	{
-		builder.AddBool(5, keepPlay, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(6, nullMask, (byte)0);
-	}
-
-	public static Offset<IActorFxEmotePlay> EndIActorFxEmotePlay(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorFxEmotePlay>(builder.EndTable());
-	}
-
-	public IActorFxEmotePlayT UnPack()
-	{
-		IActorFxEmotePlayT actorFxEmotePlayT = new IActorFxEmotePlayT();
-		UnPackTo(actorFxEmotePlayT);
-		return actorFxEmotePlayT;
-	}
-
-	public void UnPackTo(IActorFxEmotePlayT _o)
-	{
-		_o.Type = Type;
-		_o.FxEmoteId = FxEmoteId;
-		_o.OverrideConfig = (OverrideConfig.HasValue ? OverrideConfig.Value.UnPack() : null);
-		_o.DelayTime = DelayTime;
-		_o.LoopPlay = LoopPlay;
-		_o.KeepPlay = KeepPlay;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IActorFxEmotePlay> Pack(FlatBufferBuilder builder, IActorFxEmotePlayT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IActorFxEmoteOverrideConfig> overrideConfigOffset = ((_o.OverrideConfig == null) ? default(Offset<IActorFxEmoteOverrideConfig>) : IActorFxEmoteOverrideConfig.Pack(builder, _o.OverrideConfig));
-		return CreateIActorFxEmotePlay(builder, _o.Type, _o.FxEmoteId, overrideConfigOffset, _o.DelayTime, _o.LoopPlay, _o.KeepPlay, _o.NullMask);
 	}
 }

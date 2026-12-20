@@ -1,0 +1,5 @@
+internal enum _003CWheelTowerBuffModeItem_003EF0B124D232F3668E2064C08A3AC9B2FF02A7A47BE2877582884C6C631ADD74E21__EWheelTowerBuffModeItemComponent
+{
+	TogItem,
+	TxtTitle
+}

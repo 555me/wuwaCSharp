@@ -12,7 +12,7 @@ public class LevelConditionCheckPickUpHonamiStoryItemType : LevelConditionBase
 		string limitParams = inConditionInfo.GetLimitParams("ItemType");
 		if (limitParams == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)96, "条件：检查穗波物语拾取物品类型 需要配置目标类型作为参数", new ReadOnlySpan<(string, object)>(("condition id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)96, "条件：检查穗波物语拾取物品类型 需要配置目标类型作为参数", new ReadOnlySpan<(string, object)>(("condition id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		if (!int.TryParse(limitParams, out var result))
@@ -24,7 +24,7 @@ public class LevelConditionCheckPickUpHonamiStoryItemType : LevelConditionBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("eventArg", honamiStoryItemDataBase?.GetType().ToString() ?? "null");
-			instance.Error((ELogModule)120, (ELogAuthor)96, "条件：检查穗波物语拾取物品类型 事件参数类型错误", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)123, (ELogAuthor)96, "条件：检查穗波物语拾取物品类型 事件参数类型错误", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		return honamiStoryItemDataBase.GetItemType() == (EHonamiStoryItemType)result;

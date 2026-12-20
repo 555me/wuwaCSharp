@@ -419,7 +419,7 @@ public class ChessController : ControllerBase
 		IChessManager chessManager = ChessModel.Instance.GetChessManager();
 		if (chessManager == null)
 		{
-			Log.Instance.Error((ELogModule)263, (ELogAuthor)49, "ChessManager 不支持 BatchTeleportItemsToPointSorted 操作", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)266, (ELogAuthor)49, "ChessManager 不支持 BatchTeleportItemsToPointSorted 操作", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		chessManager.BatchTeleportItemsToPointSorted(transmitDataList);
@@ -441,7 +441,7 @@ public class ChessController : ControllerBase
 		ChessboardPoint terminalPoint = ChessModel.Instance.GetTerminalPoint();
 		if (terminalPoint == null)
 		{
-			Log.Instance.Error((ELogModule)263, (ELogAuthor)49, "未设置终点，无法比较优先级", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)266, (ELogAuthor)49, "未设置终点，无法比较优先级", default(ReadOnlySpan<(string, object)>));
 			return ChessModel.Instance.GetChessItemIdList();
 		}
 		int terminalSortIndex = terminalPoint.GetSortIndex();
@@ -457,7 +457,7 @@ public class ChessController : ControllerBase
 			ChessboardPoint currentPoint2 = b.GetCurrentPoint();
 			if (currentPoint == null || currentPoint2 == null)
 			{
-				Log.Instance.Error((ELogModule)263, (ELogAuthor)49, "棋子所在点位不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)266, (ELogAuthor)49, "棋子所在点位不存在", default(ReadOnlySpan<(string, object)>));
 				return 0;
 			}
 			if (currentPoint.GetId() == currentPoint2.GetId())

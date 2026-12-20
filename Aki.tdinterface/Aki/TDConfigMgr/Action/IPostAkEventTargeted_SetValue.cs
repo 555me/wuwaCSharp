@@ -7,4 +7,6 @@ public class IPostAkEventTargeted_SetValue
 	public int EntityId;
 
 	public string AkEvent;
+
+	public bool? PersistWhenEntityDestroyed;
 }

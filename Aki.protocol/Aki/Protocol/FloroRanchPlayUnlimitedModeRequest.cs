@@ -11,11 +11,11 @@ public sealed class FloroRanchPlayUnlimitedModeRequest : IMessage<FloroRanchPlay
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 1;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 7;
+	public const int SubInsIdFieldNumber = 15;
 
 	private int subInsId_;
 
@@ -153,12 +153,12 @@ public sealed class FloroRanchPlayUnlimitedModeRequest : IMessage<FloroRanchPlay
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActivityId);
 		}
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(SubInsId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class FloroRanchPlayUnlimitedModeRequest : IMessage<FloroRanchPlay
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 56u:
+			case 120u:
 				SubInsId = input.ReadInt32();
 				break;
 			}

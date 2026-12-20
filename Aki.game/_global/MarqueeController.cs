@@ -137,7 +137,7 @@ public class MarqueeController : UiControllerBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("incId", curMarquee?.Id);
-			instance.Warn((ELogModule)111, (ELogAuthor)28, "跑马灯数据异常, 数据重复删除", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)114, (ELogAuthor)28, "跑马灯数据异常, 数据重复删除", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		MarqueeModel.Instance.CurMarquee = null;
 		if (UiManager.Instance.IsViewShow(EUiViewName.MarqueeView))
@@ -146,14 +146,14 @@ public class MarqueeController : UiControllerBase
 			{
 				if (checkMarquee)
 				{
-					Log.Instance.Info((ELogModule)111, (ELogAuthor)28, "关闭跑马灯检查下一个跑马灯", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)114, (ELogAuthor)28, "关闭跑马灯检查下一个跑马灯", default(ReadOnlySpan<(string, object)>));
 					CheckMarquee();
 				}
 			});
 		}
 		else if (checkMarquee)
 		{
-			Log.Instance.Info((ELogModule)111, (ELogAuthor)28, "检查下一个跑马灯", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)114, (ELogAuthor)28, "检查下一个跑马灯", default(ReadOnlySpan<(string, object)>));
 			CheckMarquee();
 		}
 	}
@@ -166,7 +166,7 @@ public class MarqueeController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("IsViewShow", UiManager.Instance.IsViewShow(EUiViewName.MarqueeView));
 			buffer[1] = ("IsViewOpen", UiManager.Instance.IsViewOpen(EUiViewName.MarqueeView));
-			instance.Info((ELogModule)111, (ELogAuthor)28, "CheckMarquee", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)114, (ELogAuthor)28, "CheckMarquee", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		MarqueeModel.Instance.SortMarqueeQueue();

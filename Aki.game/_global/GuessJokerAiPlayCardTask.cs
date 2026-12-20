@@ -31,7 +31,7 @@ public class GuessJokerAiPlayCardTask : GuessJokerTaskBase
 			return;
 		}
 		GuessJokerGamePlayView gameplayView = GuessJokerGamePlayModel.Instance.GetGamePlayView();
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, string.Format("Ai出牌：{0}", string.Join(",", CardIdList)), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, string.Format("Ai出牌：{0}", string.Join(",", CardIdList)), default(ReadOnlySpan<(string, object)>));
 		List<GuessJokerActionBase> list = new List<GuessJokerActionBase>();
 		if (roundNumber == 0)
 		{

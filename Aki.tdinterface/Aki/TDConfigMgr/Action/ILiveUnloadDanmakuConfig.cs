@@ -53,7 +53,7 @@ public class ILiveUnloadDanmakuConfig : ILiveDanmakuOperation
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ILiveUnloadDanmakuConfig 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ILiveUnloadDanmakuConfig_SetValue());
 	}

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using CSharpScript.Game.Module.RoleUi;
+using CSharpScript.Game.Module.Skin;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -45,12 +46,14 @@ public class TowerRoleComplexItem : UiPanelBase
 
 	public void RefreshRoleId(int roleId)
 	{
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
 		UUITexture texture = GetTexture(1);
 		UUISprite sprite = GetSprite(0);
 		if (roleId == 0)
@@ -62,12 +65,23 @@ public class TowerRoleComplexItem : UiPanelBase
 		((UUIItem)texture).SetUIActive(true);
 		((UUIItem)sprite).SetUIActive(true);
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
-		RoleInfo value = roleConfig.Value;
-		SetRoleIcon(value.RoleHeadIconBig, texture, roleId);
+		int num = RoleModel.Instance.GetRoleDataById(roleId)?.GetRoleSkinId() ?? 0;
+		Nullable val = ((num > 0) ? SkinConfig.Instance.GetRoleSkinConfig(num) : ((Nullable)null));
+		RoleInfo value2;
+		if (val.HasValue)
+		{
+			RoleSkin value = val.Value;
+			SetRoleIconByRoleIdOrSkinId(value.RoleHeadIconBig, texture, roleId, num);
+		}
+		else
+		{
+			value2 = roleConfig.Value;
+			SetRoleIcon(value2.RoleHeadIconBig, texture, roleId);
+		}
 		RoleConfig instance = RoleConfig.Instance;
-		value = roleConfig.Value;
-		Nullable roleQualityInfo = instance.GetRoleQualityInfo(value.QualityId);
-		RoleQualityInfo value2 = roleQualityInfo.Value;
-		SetSpriteByPath(value2.Image, sprite, setSize: false);
+		value2 = roleConfig.Value;
+		Nullable roleQualityInfo = instance.GetRoleQualityInfo(value2.QualityId);
+		RoleQualityInfo value3 = roleQualityInfo.Value;
+		SetSpriteByPath(value3.Image, sprite, setSize: false);
 	}
 }

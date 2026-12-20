@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,13 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(776, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 776)]
 public class UAnimMontage : UAnimCompositeBase, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetDefaultBlendOutTime_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/Engine.AnimMontage";
 
 	private static nint _ClassPtr;
@@ -61,8 +53,6 @@ public class UAnimMontage : UAnimCompositeBase, IUnrealUObject, IUnrealObject
 	private TArray<int>? _BranchingPointStateNotifyIndices;
 
 	internal static int __PropertyOffset_TimeStretchCurveName;
-
-	private static nint __GetDefaultBlendOutTime_NativeFunctionPtr;
 
 	public FAlphaBlend BlendIn
 	{
@@ -252,14 +242,13 @@ public class UAnimMontage : UAnimCompositeBase, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe float GetDefaultBlendOutTime()
+	public float GetDefaultBlendOutTime()
 	{
-		__GetDefaultBlendOutTime_FunctionParams* ptr = (__GetDefaultBlendOutTime_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetDefaultBlendOutTime_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetDefaultBlendOutTime_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetDefaultBlendOutTime_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetDefaultBlendOutTime_Internal(nint @this);
 
 	static UAnimMontage()
 	{

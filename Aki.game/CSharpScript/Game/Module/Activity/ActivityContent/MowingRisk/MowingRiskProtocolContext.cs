@@ -28,7 +28,7 @@ public class MowingRiskProtocolContext : ActivityBaseData, IMowingRiskContextDis
 		{
 			if (ArtifactInfoCache == null)
 			{
-				Log.Instance.Error((ELogModule)234, (ELogAuthor)65, "尚未获得割草局内buff数据", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)237, (ELogAuthor)65, "尚未获得割草局内buff数据", default(ReadOnlySpan<(string, object)>));
 			}
 			return ArtifactInfoCache;
 		}

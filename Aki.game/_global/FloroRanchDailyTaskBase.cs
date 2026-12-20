@@ -100,7 +100,7 @@ public class FloroRanchDailyTaskBase : IStaticVariableResetter
 	{
 		if (!IsExecute)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "Pause 任务未执行 只能暂停正在执行的任务！", new ReadOnlySpan<(string, object)>(("taskId", (object)TaskId)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "Pause 任务未执行 只能暂停正在执行的任务！", new ReadOnlySpan<(string, object)>(("taskId", (object)TaskId)));
 			return;
 		}
 		IsExecute = false;
@@ -111,7 +111,7 @@ public class FloroRanchDailyTaskBase : IStaticVariableResetter
 	{
 		if (!IsPauseInternal)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "Resume 任务未暂停 不能恢复！", new ReadOnlySpan<(string, object)>(("taskId", (object)TaskId)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "Resume 任务未暂停 不能恢复！", new ReadOnlySpan<(string, object)>(("taskId", (object)TaskId)));
 			return;
 		}
 		IsExecute = true;

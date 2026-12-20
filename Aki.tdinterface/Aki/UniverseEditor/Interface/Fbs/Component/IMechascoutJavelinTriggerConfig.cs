@@ -21,11 +21,6 @@ public struct IMechascoutJavelinTriggerConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMechascoutJavelinTriggerConfig GetRootAsIMechascoutJavelinTriggerConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMechascoutJavelinTriggerConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IMechascoutJavelinTriggerConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMechascoutJavelinTriggerConfig> CreateIMechascoutJavelinTriggerConfig(FlatBufferBuilder builder, ETeleCtrlTriggerType Type = ETeleCtrlTriggerType.MechascoutJavelin)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMechascoutJavelinTriggerConfig(builder);
-	}
-
-	public static void StartIMechascoutJavelinTriggerConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeleCtrlTriggerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMechascoutJavelinTriggerConfig> EndIMechascoutJavelinTriggerConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMechascoutJavelinTriggerConfig>(builder.EndTable());
-	}
-
-	public IMechascoutJavelinTriggerConfigT UnPack()
-	{
-		IMechascoutJavelinTriggerConfigT mechascoutJavelinTriggerConfigT = new IMechascoutJavelinTriggerConfigT();
-		UnPackTo(mechascoutJavelinTriggerConfigT);
-		return mechascoutJavelinTriggerConfigT;
-	}
-
-	public void UnPackTo(IMechascoutJavelinTriggerConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMechascoutJavelinTriggerConfig> Pack(FlatBufferBuilder builder, IMechascoutJavelinTriggerConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMechascoutJavelinTriggerConfig(builder, _o.Type);
 	}
 }

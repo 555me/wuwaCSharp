@@ -96,7 +96,7 @@ public class OnlineHallView : UiTickViewBase
 							OnlineTeamItem onlineTeamItem = CS_0024_003C_003E8__locals6.TeamLoopScroll.UnsafeGetGridProxy(0);
 							if (onlineTeamItem != null)
 							{
-								Log.Instance.Info((ELogModule)69, (ELogAuthor)5, "TeamLoopScroll_Item_Alpha:" + onlineTeamItem.GetRootItem().GetAlpha(), default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Info((ELogModule)71, (ELogAuthor)5, "TeamLoopScroll_Item_Alpha:" + onlineTeamItem.GetRootItem().GetAlpha(), default(ReadOnlySpan<(string, object)>));
 							}
 						}
 					}, playGridAnim: true);
@@ -520,7 +520,7 @@ public class OnlineHallView : UiTickViewBase
 								OnlineHallItem onlineHallItem = CS_0024_003C_003E8__locals7.HallLoopScroll.UnsafeGetGridProxy(0);
 								if (onlineHallItem != null)
 								{
-									Log.Instance.Info((ELogModule)69, (ELogAuthor)5, "HallLoopScroll_Item_Alpha:" + onlineHallItem.GetRootItem().GetAlpha(), default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Info((ELogModule)71, (ELogAuthor)5, "HallLoopScroll_Item_Alpha:" + onlineHallItem.GetRootItem().GetAlpha(), default(ReadOnlySpan<(string, object)>));
 								}
 							}
 						}, playGridAnim: true);

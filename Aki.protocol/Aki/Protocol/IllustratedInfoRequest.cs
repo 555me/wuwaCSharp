@@ -13,9 +13,9 @@ public sealed class IllustratedInfoRequest : IMessage<IllustratedInfoRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeListFieldNumber = 9;
+	public const int TypeListFieldNumber = 14;
 
-	private static readonly FieldCodec<IllustratedType> _repeated_typeList_codec = FieldCodec.ForEnum<IllustratedType>(74u, (Func<IllustratedType, int>)((IllustratedType x) => (int)x), (Func<int, IllustratedType>)((int x) => (IllustratedType)x));
+	private static readonly FieldCodec<IllustratedType> _repeated_typeList_codec = FieldCodec.ForEnum<IllustratedType>(114u, (Func<IllustratedType, int>)((IllustratedType x) => (int)x), (Func<int, IllustratedType>)((int x) => (IllustratedType)x));
 
 	private readonly RepeatedField<IllustratedType> typeList_ = new RepeatedField<IllustratedType>();
 
@@ -160,7 +160,7 @@ public sealed class IllustratedInfoRequest : IMessage<IllustratedInfoRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 112 && num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

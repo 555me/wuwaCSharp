@@ -1,6 +1,5 @@
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,116 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(144, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 144)]
 public class UKuroRhythmGameShipController : UObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __StartTrackSwitch_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float TargetLateralOffset;
-
-		[FieldOffset(4)]
-		public float SwitchDuration;
-
-		[FieldOffset(8)]
-		public bool bInterrupt;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __StartJump_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float JumpDurationMs;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsTrackSwitching_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsMoving_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 24)]
-	protected ref struct __Initialize_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint InShipActor;
-
-		[FieldOffset(8)]
-		public nint InSpline;
-
-		[FieldOffset(16)]
-		public nint InGameManager;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetSplineLength_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __GetShipUpVector_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVector __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __GetShipRotation_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FRotator __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __GetShipRightVector_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVector __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __GetShipPosition_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVector __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __GetShipForwardVector_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVector __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetMovementSpeed_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetCurrentSplineDistance_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetCurrentHorizontalRotation_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroRhythmGame.KuroRhythmGameShipController";
 
 	private static nint _ClassPtr;
@@ -160,44 +49,6 @@ public class UKuroRhythmGameShipController : UObject, IUnrealUObject, IUnrealObj
 	internal static int __PropertyOffset_TrackSwitchStartOffset;
 
 	internal static int __PropertyOffset_CurrentLateralOffset;
-
-	private static nint __StopMovement_NativeFunctionPtr;
-
-	private static nint __StartTrackSwitch_NativeFunctionPtr;
-
-	private static nint __StartMovement_NativeFunctionPtr;
-
-	private static nint __StartJump_NativeFunctionPtr;
-
-	private static nint __ResumeMovement_NativeFunctionPtr;
-
-	private static nint __ResetToStart_NativeFunctionPtr;
-
-	private static nint __PauseMovement_NativeFunctionPtr;
-
-	private static nint __IsTrackSwitching_NativeFunctionPtr;
-
-	private static nint __IsMoving_NativeFunctionPtr;
-
-	private static nint __Initialize_NativeFunctionPtr;
-
-	private static nint __GetSplineLength_NativeFunctionPtr;
-
-	private static nint __GetShipUpVector_NativeFunctionPtr;
-
-	private static nint __GetShipRotation_NativeFunctionPtr;
-
-	private static nint __GetShipRightVector_NativeFunctionPtr;
-
-	private static nint __GetShipPosition_NativeFunctionPtr;
-
-	private static nint __GetShipForwardVector_NativeFunctionPtr;
-
-	private static nint __GetMovementSpeed_NativeFunctionPtr;
-
-	private static nint __GetCurrentSplineDistance_NativeFunctionPtr;
-
-	private static nint __GetCurrentHorizontalRotation_NativeFunctionPtr;
 
 	public unsafe AActor? ShipActor
 	{
@@ -418,165 +269,157 @@ public class UKuroRhythmGameShipController : UObject, IUnrealUObject, IUnrealObj
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StopMovement()
+	public void StopMovement()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StopMovement_NativeFunctionPtr, null);
+		__StopMovement_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StartTrackSwitch(float TargetLateralOffset, float SwitchDuration = 0.3f, bool bInterrupt = false)
+	public void StartTrackSwitch(float TargetLateralOffset, float SwitchDuration = 0.3f, bool bInterrupt = false)
 	{
-		__StartTrackSwitch_FunctionParams* ptr = (__StartTrackSwitch_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartTrackSwitch_NativeFunctionPtr, ptr);
-		ptr->TargetLateralOffset = TargetLateralOffset;
-		ptr->SwitchDuration = SwitchDuration;
-		ptr->bInterrupt = bInterrupt;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartTrackSwitch_NativeFunctionPtr, ptr);
+		__StartTrackSwitch_Internal(NativePtr, TargetLateralOffset, SwitchDuration, bInterrupt);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StartMovement()
+	public void StartMovement()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartMovement_NativeFunctionPtr, null);
+		__StartMovement_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StartJump(float JumpDurationMs)
+	public void StartJump(float JumpDurationMs)
 	{
-		__StartJump_FunctionParams* ptr = (__StartJump_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartJump_NativeFunctionPtr, ptr);
-		ptr->JumpDurationMs = JumpDurationMs;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartJump_NativeFunctionPtr, ptr);
+		__StartJump_Internal(NativePtr, JumpDurationMs);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void ResumeMovement()
+	public void ResumeMovement()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ResumeMovement_NativeFunctionPtr, null);
+		__ResumeMovement_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void ResetToStart()
+	public void ResetToStart()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ResetToStart_NativeFunctionPtr, null);
+		__ResetToStart_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void PauseMovement()
+	public void PauseMovement()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __PauseMovement_NativeFunctionPtr, null);
+		__PauseMovement_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsTrackSwitching()
+	public bool IsTrackSwitching()
 	{
-		__IsTrackSwitching_FunctionParams* ptr = (__IsTrackSwitching_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsTrackSwitching_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsTrackSwitching_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsTrackSwitching_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsMoving()
+	public bool IsMoving()
 	{
-		__IsMoving_FunctionParams* ptr = (__IsMoving_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsMoving_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsMoving_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsMoving_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void Initialize(AActor? InShipActor, USplineComponent? InSpline, UKuroRhythmGameManager? InGameManager)
+	public void Initialize(AActor? InShipActor, USplineComponent? InSpline, UKuroRhythmGameManager? InGameManager)
 	{
-		__Initialize_FunctionParams* ptr = (__Initialize_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Initialize_NativeFunctionPtr, ptr);
-		ptr->InShipActor = InShipActor?.NativePtr ?? IntPtr.Zero;
-		ptr->InSpline = InSpline?.NativePtr ?? IntPtr.Zero;
-		ptr->InGameManager = InGameManager?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Initialize_NativeFunctionPtr, ptr);
+		__Initialize_Internal(NativePtr, InShipActor?.NativePtr ?? IntPtr.Zero, InSpline?.NativePtr ?? IntPtr.Zero, InGameManager?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe float GetSplineLength()
+	public float GetSplineLength()
 	{
-		__GetSplineLength_FunctionParams* ptr = (__GetSplineLength_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetSplineLength_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetSplineLength_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetSplineLength_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FVector GetShipUpVector()
+	public FVector GetShipUpVector()
 	{
-		__GetShipUpVector_FunctionParams* ptr = (__GetShipUpVector_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetShipUpVector_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetShipUpVector_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetShipUpVector_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FRotator GetShipRotation()
+	public FRotator GetShipRotation()
 	{
-		__GetShipRotation_FunctionParams* ptr = (__GetShipRotation_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetShipRotation_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetShipRotation_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetShipRotation_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FVector GetShipRightVector()
+	public FVector GetShipRightVector()
 	{
-		__GetShipRightVector_FunctionParams* ptr = (__GetShipRightVector_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetShipRightVector_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetShipRightVector_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetShipRightVector_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FVector GetShipPosition()
+	public FVector GetShipPosition()
 	{
-		__GetShipPosition_FunctionParams* ptr = (__GetShipPosition_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetShipPosition_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetShipPosition_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetShipPosition_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FVector GetShipForwardVector()
+	public FVector GetShipForwardVector()
 	{
-		__GetShipForwardVector_FunctionParams* ptr = (__GetShipForwardVector_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetShipForwardVector_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetShipForwardVector_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetShipForwardVector_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe float GetMovementSpeed()
+	public float GetMovementSpeed()
 	{
-		__GetMovementSpeed_FunctionParams* ptr = (__GetMovementSpeed_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetMovementSpeed_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetMovementSpeed_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetMovementSpeed_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe float GetCurrentSplineDistance()
+	public float GetCurrentSplineDistance()
 	{
-		__GetCurrentSplineDistance_FunctionParams* ptr = (__GetCurrentSplineDistance_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetCurrentSplineDistance_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetCurrentSplineDistance_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetCurrentSplineDistance_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe float GetCurrentHorizontalRotation()
+	public float GetCurrentHorizontalRotation()
 	{
-		__GetCurrentHorizontalRotation_FunctionParams* ptr = (__GetCurrentHorizontalRotation_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetCurrentHorizontalRotation_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetCurrentHorizontalRotation_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetCurrentHorizontalRotation_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StopMovement_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StartTrackSwitch_Internal(nint @this, float TargetLateralOffset, float SwitchDuration, bool bInterrupt);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StartMovement_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StartJump_Internal(nint @this, float JumpDurationMs);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ResumeMovement_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ResetToStart_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __PauseMovement_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsTrackSwitching_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsMoving_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Initialize_Internal(nint @this, nint InShipActor, nint InSpline, nint InGameManager);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetSplineLength_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FVector __GetShipUpVector_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FRotator __GetShipRotation_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FVector __GetShipRightVector_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FVector __GetShipPosition_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FVector __GetShipForwardVector_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetMovementSpeed_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetCurrentSplineDistance_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetCurrentHorizontalRotation_Internal(nint @this);
 
 	static UKuroRhythmGameShipController()
 	{

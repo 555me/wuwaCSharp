@@ -11,7 +11,7 @@ public sealed class AnimalCollectStateNotify : IMessage<AnimalCollectStateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StateTypeFieldNumber = 14;
+	public const int StateTypeFieldNumber = 4;
 
 	private AnimalCollectStateType stateType_;
 
@@ -19,7 +19,7 @@ public sealed class AnimalCollectStateNotify : IMessage<AnimalCollectStateNotify
 
 	private long entityId_;
 
-	public const int PartIdFieldNumber = 6;
+	public const int PartIdFieldNumber = 8;
 
 	private int partId_;
 
@@ -178,20 +178,20 @@ public sealed class AnimalCollectStateNotify : IMessage<AnimalCollectStateNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (StateType != AnimalCollectStateType.SlotCollected)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)StateType);
+		}
 		if (PartId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(PartId);
 		}
 		if (EntityId != 0L)
 		{
 			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
-		}
-		if (StateType != AnimalCollectStateType.SlotCollected)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)StateType);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class AnimalCollectStateNotify : IMessage<AnimalCollectStateNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 32u:
+				StateType = (AnimalCollectStateType)input.ReadEnum();
+				break;
+			case 64u:
 				PartId = input.ReadInt32();
 				break;
 			case 96u:
 				EntityId = input.ReadInt64();
-				break;
-			case 112u:
-				StateType = (AnimalCollectStateType)input.ReadEnum();
 				break;
 			}
 		}

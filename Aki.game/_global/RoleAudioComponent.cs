@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using Aki.Config;
 using Aki.Protocol;
-using AkiClient.Game.Aki.Audio;
 using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Audio;
@@ -10,47 +8,17 @@ using CSharpScript.Game.Module.Common;
 using CSharpScript.Game.Module.RoleUi;
 using UnrealEngine;
 
-public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResetter
+public class RoleAudioComponent : CharacterAudioComponent
 {
-	private static Dictionary<E_FootstepVariant, string> FootstepVariantMap;
-
-	private static Dictionary<E_FoleyVariant, string> FoleyVariantMap;
-
 	private const string ROLE_GO_DOWN_FINISH_EVENT = "scene_role_switched_behind";
-
-	private const string ROLE_INTERACT_SHR = "play_amb_role_interact_shr";
-
-	private const string ROLE_MOVE = "role_move";
-
-	private const int TICK_INTERVAL = 250;
-
-	private const int LOCATION_TOLERANCE = 32;
-
-	private EMoveState LastMoveState = EMoveState.None;
 
 	private Nullable Config;
 
 	private string CurrentRoleName = "chixia";
 
-	private string CurrentFootstepTexture = "DirtSurface";
-
-	private string CurrentFootstepVariant = "walk";
-
-	private string CurrentFoleyVariant = "weak";
-
-	private string CurrentWaterType = "default";
-
-	private static double LastTickTime;
-
-	private static Vector LocationCache;
-
 	private CharacterUnifiedStateComponent? StateComp;
 
 	private BaseAttributeComponent? AttributeComponent;
-
-	protected bool IsInAudioShrubOverride;
-
-	protected Nullable AudioShrubTagNameOverride;
 
 	private string? FootstepEvent;
 
@@ -62,105 +30,26 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 
 	public override bool NeedStartInternal => true;
 
+	public override bool NeedPostActivateInternal => true;
+
 	public override bool NeedEndInternal => true;
 
+	public override bool NeedEnableInternal => true;
+
+	public override bool NeedDisableInternal => true;
+
 	public override bool NeedTickInternal => true;
-
-	static RoleAudioComponent()
-	{
-		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
-	}
-
-	public static void CreateStaticDefaultValue()
-	{
-		FootstepVariantMap = new Dictionary<E_FootstepVariant, string>
-		{
-			{
-				E_FootstepVariant.land,
-				"land"
-			},
-			{
-				E_FootstepVariant.run,
-				"run"
-			},
-			{
-				E_FootstepVariant.runstop,
-				"runstop"
-			},
-			{
-				E_FootstepVariant.sprint,
-				"sprint"
-			},
-			{
-				E_FootstepVariant.sprintstop,
-				"sprintstop"
-			},
-			{
-				E_FootstepVariant.walk,
-				"walk"
-			},
-			{
-				E_FootstepVariant.walkstop,
-				"walkstop"
-			},
-			{
-				E_FootstepVariant.turnback,
-				"turnback"
-			}
-		};
-		FoleyVariantMap = new Dictionary<E_FoleyVariant, string>
-		{
-			{
-				E_FoleyVariant.bodyfall,
-				"bodyfall"
-			},
-			{
-				E_FoleyVariant.fly,
-				"fly"
-			},
-			{
-				E_FoleyVariant.run,
-				"run"
-			},
-			{
-				E_FoleyVariant.sprint,
-				"sprint"
-			},
-			{
-				E_FoleyVariant.hard,
-				"hard"
-			},
-			{
-				E_FoleyVariant.hardfast,
-				"hardfast"
-			},
-			{
-				E_FoleyVariant.weak,
-				"weak"
-			},
-			{
-				E_FoleyVariant.weakfast,
-				"weakfast"
-			}
-		};
-		LastTickTime = 0.0;
-		LocationCache = Vector.Create();
-	}
-
-	public static void ResetStaticDefaultValue()
-	{
-		FootstepVariantMap = null;
-		FoleyVariantMap = null;
-		LastTickTime = 0.0;
-		LocationCache = null;
-	}
 
 	protected override bool OnInit()
 	{
 		base.OnInit();
+		InitializeCharacterAudioState();
 		LoadConfig();
 		StateComp = ((EntityComponent)this).Entity.CheckGetComponent<CharacterUnifiedStateComponent>();
 		AttributeComponent = ((EntityComponent)this).Entity.CheckGetComponent<BaseAttributeComponent>();
+		EventSystem.Instance.AddWithTarget<float>(((EntityComponent)this).Entity, EEventName.CharFirstEnemyAggro, OnFirstEnemyAggro);
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.CharDodgeVoice, OnDodgeVoice);
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.CharDeathVoice, OnDeathVoice);
 		if (Config.HasValue)
 		{
 			EventSystem.Instance.Add(EEventName.OnRoleSkinChange, (Delegate)new Action<int>(OnRoleSkinChanged));
@@ -168,10 +57,7 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 			EventSystem.Instance.AddWithTarget<int, int, bool>(((EntityComponent)this).Entity, EEventName.CharUseSkill, OnUseSkill);
 			EventSystem.Instance.AddWithTarget<int, int>(((EntityComponent)this).Entity, EEventName.CharUseSkillRemote, OnUseSkillRemote);
 			EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinish, OnGoDownFinish);
-			EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.CharPossessed, (Delegate)new Action<Entity, AController>(OnCharPossessed));
-			EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.CharUnpossessed, (Delegate)new Action<Entity, AController>(OnCharUnpossessed));
-			EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.OnInteractionWaterTypeChange, (Delegate)new Action<EInteractionWaterType>(OnInteractionWaterTypeChange));
-			EventSystem.Instance.AddWithTarget<int, EMovementMode, EMovementMode, byte, byte>(((EntityComponent)this).Entity, EEventName.CharMovementModeChanged, OnCharacterMovementModeChanged);
+			EnableControlledAudioBinding();
 		}
 		return true;
 	}
@@ -185,7 +71,10 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 
 	protected override bool OnClear()
 	{
-		((EntityComponent)this).OnClear();
+		base.OnClear();
+		EventSystem.Instance.RemoveWithTarget<float>(((EntityComponent)this).Entity, EEventName.CharFirstEnemyAggro, OnFirstEnemyAggro);
+		EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.CharDodgeVoice, OnDodgeVoice);
+		EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.CharDeathVoice, OnDeathVoice);
 		if (Config.HasValue)
 		{
 			EventSystem.Instance.Remove(EEventName.OnRoleSkinChange, (Delegate)new Action<int>(OnRoleSkinChanged));
@@ -193,10 +82,6 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 			EventSystem.Instance.RemoveWithTarget<int, int, bool>(((EntityComponent)this).Entity, EEventName.CharUseSkill, OnUseSkill);
 			EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharUseSkillRemote, (Delegate)new Action<int, int>(OnUseSkillRemote));
 			EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinish, OnGoDownFinish);
-			EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharPossessed, (Delegate)new Action<Entity, AController>(OnCharPossessed));
-			EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharUnpossessed, (Delegate)new Action<Entity, AController>(OnCharUnpossessed));
-			EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.OnInteractionWaterTypeChange, (Delegate)new Action<EInteractionWaterType>(OnInteractionWaterTypeChange));
-			EventSystem.Instance.RemoveWithTarget<int, EMovementMode, EMovementMode, byte, byte>(((EntityComponent)this).Entity, EEventName.CharMovementModeChanged, OnCharacterMovementModeChanged);
 		}
 		return true;
 	}
@@ -231,29 +116,20 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 			name = val.Name;
 		}
 		ChangeRoleName(name);
-		SetAudioMoveState(EMoveState.None);
+		SetAudioMoveState(EAudioMoveState.None);
 		return true;
 	}
 
 	protected override void OnTick(float delta)
 	{
-		if (((ObjectBase)((EntityComponent)this).Entity).Id == Global.BaseCharacter?.EntityId && Time.Instance.Now - LastTickTime > 250.0)
-		{
-			LastTickTime = Time.Instance.Now;
-			UpdateEnvironment();
-		}
+		UpdatePlayerAudioEnvironment();
 	}
 
-	protected override void OnAkComponentCreated()
+	protected override void ApplyAudioIdentity()
 	{
-		base.OnAkComponentCreated();
 		if (ActorComp?.Owner != null)
 		{
 			AudioSystem.Instance.SetSwitch("role_name", CurrentRoleName, ActorComp.Owner);
-			AudioSystem.Instance.SetSwitch("footstep_texture", CurrentFootstepTexture, ActorComp.Owner);
-			AudioSystem.Instance.SetSwitch("footstep_variant", CurrentFootstepVariant, ActorComp.Owner);
-			AudioSystem.Instance.SetSwitch("foley_variant", CurrentFoleyVariant, ActorComp.Owner);
-			AudioSystem.Instance.SetSwitch("role_interact_water", CurrentWaterType, ActorComp.Owner);
 		}
 	}
 
@@ -263,43 +139,6 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 		{
 			CurrentRoleName = name;
 			AudioSystem.Instance.SetSwitch("role_name", CurrentRoleName, ActorComp.Owner);
-		}
-	}
-
-	public void ChangeFootstepTexture(CharacterFootEffectComponent.EFootstepTexture texture)
-	{
-		if (ActorComp?.Owner != null)
-		{
-			CurrentFootstepTexture = texture.ToEnumString();
-			AudioSystem.Instance.SetSwitch("footstep_texture", CurrentFootstepTexture, ActorComp.Owner);
-		}
-	}
-
-	public void ChangeFootstepVariant(E_FootstepVariant variant)
-	{
-		if (ActorComp?.Owner != null)
-		{
-			if (!FootstepVariantMap.TryGetValue(variant, out string value))
-			{
-				Log.Instance.Error((ELogModule)34, (ELogAuthor)43, "[ChangeFootstepVariant] Map里不含指定枚举类型E_FootstepVariant项,需要更新Map", new ReadOnlySpan<(string, object)>(("Variant", (object)variant)));
-				return;
-			}
-			CurrentFootstepVariant = value;
-			AudioSystem.Instance.SetSwitch("footstep_variant", CurrentFootstepVariant, ActorComp.Owner);
-		}
-	}
-
-	public void ChangeFoleyVariant(E_FoleyVariant variant)
-	{
-		if (ActorComp?.Owner != null)
-		{
-			if (!FoleyVariantMap.TryGetValue(variant, out string value))
-			{
-				Log.Instance.Error((ELogModule)34, (ELogAuthor)43, "[ChangeFoleyVariant] Map里不含指定枚举类型E_FoleyVariant项,需要更新Map", new ReadOnlySpan<(string, object)>(("Variant", (object)variant)));
-				return;
-			}
-			CurrentFoleyVariant = value;
-			AudioSystem.Instance.SetSwitch("foley_variant", CurrentFoleyVariant, ActorComp.Owner);
 		}
 	}
 
@@ -364,117 +203,45 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 		}
 	}
 
-	private void UpdateEnvironment()
+	protected override EAudioMoveState? ResolveAudioMoveState(EMovementMode movementMode, byte customMode)
 	{
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		CharacterActorComponent? actorComp = ActorComp;
-		if (actorComp == null || !((EntityComponent)actorComp).Valid)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Expected I4, but got Unknown
+		if (StateComp == null)
 		{
-			return;
+			return null;
 		}
-		Vector actorLocationProxy = ActorComp.ActorLocationProxy;
-		if (actorLocationProxy.Equals(LocationCache, 32.0))
-		{
-			return;
-		}
-		LocationCache.DeepCopy(actorLocationProxy);
-		GameAudioController.Instance.UpdatePlayerLocation(actorLocationProxy);
-		FVectorDouble actorLocation = ActorComp.ActorLocation;
-		if (GetInAudioShr())
-		{
-			FName audioShrubTag = GetAudioShrubTag();
-			if (audioShrubTag != FNameUtil.NONE)
-			{
-				AudioSystem.Instance.PostEvent(((object)audioShrubTag/*cast due to constrained. prefix*/).ToString(), (Nullable)new FTransformDouble(ref actorLocation), (Nullable)null);
-			}
-			else
-			{
-				AudioSystem.Instance.PostEvent("play_amb_role_interact_shr", (Nullable)new FTransformDouble(ref actorLocation), (Nullable)null);
-			}
-		}
-	}
-
-	private void OnCharPossessed(Entity entity, AController? oldController)
-	{
-		if (ActorComp?.Owner != null)
-		{
-			GameAudioController.Instance.SetRolePriority(ERoleAudioPriorityType.PlayerControl, ActorComp.Owner);
-			GameAudioController.Instance.RoleChangeController(((ObjectBase)((EntityComponent)this).Entity).Id, possessed: true);
-		}
-	}
-
-	private void OnCharUnpossessed(Entity entity, AController? oldController)
-	{
-		if (ActorComp?.Owner != null)
-		{
-			GameAudioController.Instance.SetRolePriority(ERoleAudioPriorityType.PlayerBackstage, ActorComp.Owner);
-			GameAudioController.Instance.RoleChangeController(((ObjectBase)((EntityComponent)this).Entity).Id, possessed: false);
-		}
-		SetAudioMoveState(EMoveState.None);
-	}
-
-	private void OnInteractionWaterTypeChange(EInteractionWaterType type)
-	{
-		if (ActorComp?.Owner != null)
-		{
-			if (type == EInteractionWaterType.CloudSea)
-			{
-				CurrentWaterType = "cloud";
-			}
-			else
-			{
-				CurrentWaterType = "default";
-			}
-			AudioSystem.Instance.SetSwitch("role_interact_water", CurrentWaterType, ActorComp.Owner);
-		}
-	}
-
-	private void OnCharacterMovementModeChanged(int charId, EMovementMode prevMovementMode, EMovementMode newMovementMode, byte prevCustomMode, byte newCustomMode)
-	{
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Expected I4, but got Unknown
-		if (((ObjectBase)((EntityComponent)this).Entity).Id != Global.BaseCharacter?.EntityId || StateComp == null)
-		{
-			return;
-		}
-		EMoveState audioMoveState = EMoveState.None;
-		switch (newMovementMode - 3)
+		EAudioMoveState value = EAudioMoveState.None;
+		switch (movementMode - 3)
 		{
 		case 0:
 			if (StateComp.MoveState != ECharMoveState.KnockUp && StateComp.MoveState != ECharMoveState.Captured)
 			{
-				audioMoveState = EMoveState.Fall;
+				value = EAudioMoveState.Fall;
 			}
 			break;
 		case 2:
 			if (StateComp.MoveState != ECharMoveState.Captured)
 			{
-				audioMoveState = EMoveState.Hook;
+				value = EAudioMoveState.Hook;
 			}
 			break;
 		case 3:
-			switch (newCustomMode)
+			switch (customMode)
 			{
 			case 2:
-				audioMoveState = EMoveState.Fly;
+				value = EAudioMoveState.Fly;
 				break;
 			case 4:
 			case 12:
-				audioMoveState = EMoveState.Slide;
+				value = EAudioMoveState.Slide;
 				break;
 			case 8:
-				audioMoveState = EMoveState.Ski;
+				value = EAudioMoveState.Ski;
 				break;
 			default:
-				audioMoveState = EMoveState.Fall;
+				value = EAudioMoveState.Fall;
 				break;
 			case 0:
 			case 1:
@@ -486,16 +253,22 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 			}
 			break;
 		}
-		SetAudioMoveState(audioMoveState);
+		return value;
 	}
 
-	private void SetAudioMoveState(EMoveState moveState)
+	private void OnFirstEnemyAggro(float distance)
 	{
-		if (!(LastMoveState == moveState))
-		{
-			LastMoveState = moveState;
-			AudioSystem.Instance.SetState("role_move", moveState.Value, true);
-		}
+		RoleAudioController.Instance.OnPlayerEnterFight(((EntityComponent)this).Entity, distance);
+	}
+
+	private void OnDodgeVoice()
+	{
+		RoleAudioController.Instance.PlayRoleAudio(((EntityComponent)this).Entity, ERoleAudioType.Dodge);
+	}
+
+	private void OnDeathVoice()
+	{
+		RoleAudioController.Instance.OnPlayerDies(((EntityComponent)this).Entity);
 	}
 
 	private void OnBeDamage(Entity attacker, Entity victim, RequirementPayload requirements, DamageResult damageResult, FVectorDouble damagePosition)
@@ -629,17 +402,6 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 		}
 	}
 
-	public void PostFootstepAudio(CharacterFootEffectComponent.EFootstepTexture texture)
-	{
-		ChangeFootstepTexture(texture);
-		UAkComponent akComponent = GetAkComponent();
-		string footstepEvent = GetFootstepEvent();
-		if (akComponent != null && !string.IsNullOrEmpty(footstepEvent))
-		{
-			AudioSystem.Instance.PostEvent(footstepEvent, akComponent, (Nullable)null);
-		}
-	}
-
 	public bool IsConfig()
 	{
 		return Config.HasValue;
@@ -735,7 +497,7 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 		}
 	}
 
-	public string? GetFootstepEvent()
+	public override string? GetFootstepEvent()
 	{
 		return FootstepEvent;
 	}
@@ -786,52 +548,9 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 		}
 	}
 
-	public string? GetFoleyEvent()
+	public override string? GetFoleyEvent()
 	{
 		return FoleyEvent;
-	}
-
-	public void UpdateIsInAudioShrubEvent(bool bIsInAudioShrub, FName audioShrubTag)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		IsInAudioShrubOverride = bIsInAudioShrub;
-		AudioShrubTagNameOverride = audioShrubTag;
-	}
-
-	public bool GetInAudioShr()
-	{
-		bool flag = IsInAudioShrubOverride;
-		CharRenderingComponent charRenderingComponent = (ActorComp?.Actor)?.CharRenderingComponent;
-		if (charRenderingComponent != null)
-		{
-			flag = flag || charRenderingComponent.GetInAudioShr();
-		}
-		return flag;
-	}
-
-	public FName GetAudioShrubTag()
-	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		Nullable val = AudioShrubTagNameOverride;
-		CharRenderingComponent charRenderingComponent = (ActorComp?.Actor)?.CharRenderingComponent;
-		Nullable val2 = charRenderingComponent?.GetAudioShrTag();
-		FName nONE = FNameUtil.NONE;
-		if (!val2.HasValue || val2.GetValueOrDefault() != nONE)
-		{
-			val = charRenderingComponent.GetAudioShrTag();
-		}
-		if (!val.HasValue)
-		{
-			return FNameUtil.NONE;
-		}
-		return val.Value;
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
@@ -841,13 +560,8 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 			return false;
 		}
 		RoleAudioComponent roleAudioComponent = (RoleAudioComponent)(object)componentTemplate;
-		LastMoveState = roleAudioComponent.LastMoveState;
 		Config = roleAudioComponent.Config;
 		CurrentRoleName = roleAudioComponent.CurrentRoleName;
-		CurrentFootstepTexture = roleAudioComponent.CurrentFootstepTexture;
-		CurrentFootstepVariant = roleAudioComponent.CurrentFootstepVariant;
-		CurrentFoleyVariant = roleAudioComponent.CurrentFoleyVariant;
-		CurrentWaterType = roleAudioComponent.CurrentWaterType;
 		if (roleAudioComponent.StateComp == null)
 		{
 			StateComp = null;
@@ -864,8 +578,6 @@ public class RoleAudioComponent : CharacterAudioComponent, IStaticVariableResett
 		{
 			return false;
 		}
-		IsInAudioShrubOverride = roleAudioComponent.IsInAudioShrubOverride;
-		AudioShrubTagNameOverride = roleAudioComponent.AudioShrubTagNameOverride;
 		FootstepEvent = roleAudioComponent.FootstepEvent;
 		FoleyEvent = roleAudioComponent.FoleyEvent;
 		return true;

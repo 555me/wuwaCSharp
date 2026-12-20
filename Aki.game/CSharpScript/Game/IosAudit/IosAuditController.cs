@@ -35,7 +35,6 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using Google.Protobuf;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.IosAudit;
 
@@ -96,7 +95,7 @@ public class IosAuditController : ControllerBase
 								{
 									if (!flag)
 									{
-										Log.Instance.Error((ELogModule)82, (ELogAuthor)3, "加载场景:执行Controller预加载失败", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
+										Log.Instance.Error((ELogModule)84, (ELogAuthor)3, "加载场景:执行Controller预加载失败", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
 									}
 								}));
 								list2.Add(val2.Promise);
@@ -293,7 +292,7 @@ public class IosAuditController : ControllerBase
 		internal UniTask _003CNormalSwitchDataLayerInternal_003Eb__40_3(SequenceContext _)
 		{
 			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:步骤-创建待生成实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:步骤-创建待生成实体", default(ReadOnlySpan<(string, object)>));
 			CreatureController.Instance.CreateEntityFromPending((EAddEntityType)1);
 			return UniTask.CompletedTask;
 		}
@@ -317,7 +316,7 @@ public class IosAuditController : ControllerBase
 			ChangeDataLayerFinishResponse val = (ChangeDataLayerFinishResponse)msg;
 			if ((int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)20475);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)29509);
 			}
 		}
 
@@ -325,7 +324,7 @@ public class IosAuditController : ControllerBase
 		{
 			TeleportFlowEndRequest val = TeleportFlowEndRequest.Create();
 			val.FlowName = GameModeModel.Instance.TravelMp4Path ?? "";
-			Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -334,7 +333,7 @@ public class IosAuditController : ControllerBase
 				TeleportFlowEndResponse val2 = (TeleportFlowEndResponse)msg;
 				if (val2 == null || (int)val2.Code != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
 				}
 				GameModeModel.Instance.VideoStartPromise.SetResult(value: true);
 			}), 0);
@@ -349,7 +348,7 @@ public class IosAuditController : ControllerBase
 			TeleportFlowEndResponse val = (TeleportFlowEndResponse)msg;
 			if (val == null || (int)val.Code != 0)
 			{
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val.Code)));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val.Code)));
 			}
 			GameModeModel.Instance.VideoStartPromise.SetResult(value: true);
 		}
@@ -869,7 +868,7 @@ public class IosAuditController : ControllerBase
 						val.GetResult();
 						LoadingModel.Instance.SetIsLoading(isLoading: false);
 						GameModeModel.Instance.SpecialTransitionPb = null;
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)88, "加载场景:关闭特殊过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "加载场景:关闭特殊过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_1ed0;
 						IL_0157:
 						val2.GetResult();
@@ -891,11 +890,11 @@ public class IosAuditController : ControllerBase
 							LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)3, (ELoadModeReason)8);
 							CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:SetLoadModeInLoading End");
 							AActor.SetKuroNetMode((EKuroNetMode)1);
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)10, "加载场景:暂停网络消息处理并缓存", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)10, "加载场景:暂停网络消息处理并缓存", default(ReadOnlySpan<(string, object)>));
 							Net.Instance.PauseAllNotifyCallback();
 							UiManager.Instance.LockOpen();
 							ALGUIManagerActor.ForceClearBatchDestroyUIBaseActors();
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:加载地图(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:加载地图(开始)", default(ReadOnlySpan<(string, object)>));
 							GameModeModel.Instance.AddLoadMapHandle("IosAuditController.Load");
 							CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:OpenLevel Start");
 							bool flag = true;
@@ -936,7 +935,7 @@ public class IosAuditController : ControllerBase
 						result = false;
 						goto end_IL_000e;
 						IL_11a3:
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)17, "加载场景:等待场景战斗实体加载(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)17, "加载场景:等待场景战斗实体加载(完成)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132.gameModeModel.CreateEntitiesProfiler.Stop();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CreateEntities End");
 						LoadingController.Instance.SetProgress(80);
@@ -957,7 +956,7 @@ public class IosAuditController : ControllerBase
 							goto IL_129c;
 						}
 						CS_0024_003C_003E8__locals132.gameModeModel.RenderAssetDone = true;
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)42, "加载场景:编辑器跳过等待Streaming阶段，加速进入场景。你可以在UGS勾选发布模式来恢复等待。", new ReadOnlySpan<(string, object)>(("DoWaitStreamingCompleted", (object)flag2)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)42, "加载场景:编辑器跳过等待Streaming阶段，加速进入场景。你可以在UGS勾选发布模式来恢复等待。", new ReadOnlySpan<(string, object)>(("DoWaitStreamingCompleted", (object)flag2)));
 						goto IL_12de;
 						IL_129c:
 						val2.GetResult();
@@ -966,11 +965,11 @@ public class IosAuditController : ControllerBase
 						val.GetResult();
 						GameModeModel.Instance.PlayFlowPb = null;
 						LoadingModel.Instance.SetIsLoading(isLoading: false);
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)75, "加载场景:关闭剧情过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)75, "加载场景:关闭剧情过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_1ed0;
 						IL_1ed0:
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.CloseLoadingEnd;
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:通知服务端加载完成（开始）", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:通知服务端加载完成（开始）", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:SceneLoadingFinishRequest Start");
 						val3 = CreatureController.Instance.SceneLoadingFinishRequest(CS_0024_003C_003E8__locals132.sceneInformation.SceneId);
 						val = val3.GetAwaiter();
@@ -985,7 +984,7 @@ public class IosAuditController : ControllerBase
 						IL_12de:
 						CS_0024_003C_003E8__locals132.gameModeModel.WaitRenderAssetsProfiler.Stop();
 						EventSystem.Instance.Emit(EEventName.FixBornLocation);
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:修正主控玩家地面位置(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:修正主控玩家地面位置(开始)", default(ReadOnlySpan<(string, object)>));
 						if (CS_0024_003C_003E8__locals132.isSeamlessTravel)
 						{
 							SeamlessTravelController.Instance.SetCurrentEntityAction(CS_0024_003C_003E8__locals132.instanceDungeonConfig.Value);
@@ -1002,7 +1001,7 @@ public class IosAuditController : ControllerBase
 						{
 							CS_0024_003C_003E8__locals132._003C_003E4__this.FixBornLocation();
 						}
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:修正主控玩家地面位置(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:修正主控玩家地面位置(完成)", default(ReadOnlySpan<(string, object)>));
 						RoleTriggerController.Instance.UpdateTransform();
 						CS_0024_003C_003E8__locals132.gameModeModel.AttachStreamingSourcesToActor(RoleTriggerController.Instance.GetMyRoleTriggerOrUndefined());
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.CreateEntityEnd;
@@ -1016,7 +1015,7 @@ public class IosAuditController : ControllerBase
 						LevelEventLockInputState.Instance.Unlock();
 						InputDistributeController.Instance.RefreshInputTag();
 						GlobalData.BpEventManager.WorldDoneNotify.Broadcast();
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:派发WorldDone事件通知", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:派发WorldDone事件通知", default(ReadOnlySpan<(string, object)>));
 						EventSystem.Instance.Emit(EEventName.WorldDone);
 						val3 = CS_0024_003C_003E8__locals132._003C_003E4__this.ExecuteWorldDoneBlockers();
 						val = val3.GetAwaiter();
@@ -1033,7 +1032,7 @@ public class IosAuditController : ControllerBase
 						GameModeModel.Instance.ShowCenterTextFlow = null;
 						GameModeModel.Instance.UseShowCenterText = false;
 						LoadingModel.Instance.SetIsLoading(isLoading: false);
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:关闭黑幕白字界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:关闭黑幕白字界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_1ed0;
 						IL_1969:
 						CS_0024_003C_003E8__locals132.gameModeModel.CloseLoadingPhaseOpenBattleViewProfiler.Stop();
@@ -1079,7 +1078,7 @@ public class IosAuditController : ControllerBase
 						IL_0965:
 						val2.GetResult();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:Preload End");
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:预加载(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:预加载(完成)", default(ReadOnlySpan<(string, object)>));
 						LoadingController.Instance.SetProgress(35);
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.PreloadEnd;
 						FKuroPerfSightHelper.EndExtTag("Load.Preload");
@@ -1087,15 +1086,15 @@ public class IosAuditController : ControllerBase
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadDataLayerAndSubLevelProfiler.Restart();
 						FKuroPerfSightHelper.BeginExtTag("Load.SetDataLayerAndLoadSubLevel");
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.SetDataLayerAndLoadSubLevelStart;
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:检测加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:检测加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:LoadDataLayer Start");
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadDataLayerProfiler.Restart();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.LoadDataLayers(CS_0024_003C_003E8__locals132.sceneInformation);
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadDataLayerProfiler.Stop();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:LoadDataLayer End");
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:检测加载DataLayer(结束)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:检测加载DataLayer(结束)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132._003C_003E4__this.UpdateStreamingQualityLevel();
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:检测加载子关卡(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:检测加载子关卡(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:LoadSubLevel Start");
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadSubLevelProfiler.Start();
 						val2 = SubLevelController.Instance.CheckLoadSubLevels(CS_0024_003C_003E8__locals132.sceneInformation).GetAwaiter();
@@ -1112,19 +1111,19 @@ public class IosAuditController : ControllerBase
 						GameModeModel.Instance.UseAsBlackScreen = false;
 						GameModeModel.Instance.BlackScreenColor = (EFadeInScreenShowType)1;
 						LoadingModel.Instance.SetIsLoading(isLoading: false);
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:关闭纯黑幕界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:关闭纯黑幕界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_1ed0;
 						IL_19f9:
 						val.GetResult();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CloseLoading End");
 						CS_0024_003C_003E8__locals132._003C_003E4__this.SetTravelMp4(play: false);
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:等待CG结束(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:等待CG结束(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_1ed0;
 						IL_0b37:
 						val2.GetResult();
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadSubLevelProfiler.Stop();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:LoadSubLevel End");
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:检测加载子关卡(结束)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:检测加载子关卡(结束)", default(ReadOnlySpan<(string, object)>));
 						LoadingController.Instance.SetProgress(40);
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.SetDataLayerAndLoadSubLevelEnd;
 						FKuroPerfSightHelper.EndExtTag("Load.SetDataLayerAndLoadSubLevel");
@@ -1135,7 +1134,7 @@ public class IosAuditController : ControllerBase
 						CS_0024_003C_003E8__locals132.gameModeModel.StartIndependentStreaming();
 						FKuroPerfSightHelper.BeginExtTag("Load.CheckVoxelStreaming");
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.CheckVoxelStreamingStart;
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:检测体素流送(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:检测体素流送(开始)", default(ReadOnlySpan<(string, object)>));
 						WorldController.Instance.ManuallyClearStreamingPool();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.AddOrRemoveRenderAssetsQueryViewInfo(CS_0024_003C_003E8__locals132.gameModeModel.BornLocation.Value, 42f);
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CheckVoxelStreamingCompleted Start");
@@ -1187,7 +1186,7 @@ public class IosAuditController : ControllerBase
 						IL_0cca:
 						val.GetResult();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CheckVoxelStreamingCompleted End");
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:检测体素流送(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:检测体素流送(完成)", default(ReadOnlySpan<(string, object)>));
 						WorldController.Instance.ForceGarbageCollection(bFullPurge: false);
 						LoadingController.Instance.SetProgress(50);
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.CheckVoxelStreamingEnd;
@@ -1254,7 +1253,7 @@ public class IosAuditController : ControllerBase
 						CS_0024_003C_003E8__locals132.gameModeModel.CheckStreamingSourceProfiler.Restart();
 						FKuroPerfSightHelper.BeginExtTag("Load.CheckStreaming");
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.CheckStreamingStart;
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)7, "加载场景:检测场景流送(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)7, "加载场景:检测场景流送(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CheckStreamingCompleted Start");
 						val3 = CS_0024_003C_003E8__locals132._003C_003E4__this.CheckStreamingCompleted(25f, 75);
 						val = val3.GetAwaiter();
@@ -1270,7 +1269,7 @@ public class IosAuditController : ControllerBase
 						val2.GetResult();
 						if (CS_0024_003C_003E8__locals132.isSeamlessTravel)
 						{
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]等待进入目标场景(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]等待进入目标场景(开始)", default(ReadOnlySpan<(string, object)>));
 							val2 = SeamlessTravelModel.Instance.EnterDestinationMapPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1285,12 +1284,12 @@ public class IosAuditController : ControllerBase
 						IL_1e9a:
 						val.GetResult();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CloseLoading End");
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:关闭Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:关闭Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_1ed0;
 						IL_0e90:
 						val.GetResult();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CheckStreamingCompleted End");
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)7, "加载场景:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)7, "加载场景:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
 						WorldController.Instance.ForceGarbageCollection(bFullPurge: false);
 						WorldController.Instance.ManuallyResetStreamingPool();
 						LoadingController.Instance.SetProgress(75);
@@ -1306,7 +1305,7 @@ public class IosAuditController : ControllerBase
 						CreatureController.Instance.CreateEntityFromPending((EAddEntityType)0);
 						if (CS_0024_003C_003E8__locals132.isSeamlessTravel && SeamlessTravelModel.Instance.UseTreadmill)
 						{
-							Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]等待地板消失(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]等待地板消失(开始)", default(ReadOnlySpan<(string, object)>));
 							val2 = SeamlessTravelModel.Instance.TransitionFloorUnloadedPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1320,11 +1319,11 @@ public class IosAuditController : ControllerBase
 						goto IL_1043;
 						IL_0504:
 						val2.GetResult();
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]等待进入目标场景(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]等待进入目标场景(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_052c;
 						IL_052c:
 						ActorSystem.Instance.State = (EActorSystemState)1;
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:加载地图，BeginLoadMap完成", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:加载地图，BeginLoadMap完成", default(ReadOnlySpan<(string, object)>));
 						val2 = CS_0024_003C_003E8__locals132.gameModeModel.OpenLevelPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1354,14 +1353,14 @@ public class IosAuditController : ControllerBase
 						}
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:OpenLevel End");
 						UiManager.Instance.UnLockOpen();
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)10, "加载场景:恢复网络消息处理", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)10, "加载场景:恢复网络消息处理", default(ReadOnlySpan<(string, object)>));
 						Net.Instance.ResumeAllNotifyCallback();
 						LevelSequencePlayer.SetBanned(value: false);
 						LguiEventSystemManager.Instance.RefreshCurrentInputModule();
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:加载地图(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:加载地图(完成)", default(ReadOnlySpan<(string, object)>));
 						LoadingController.Instance.SetProgress(30);
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.OpenLevelEnd;
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:等待AfterJoinSceneNotify(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:等待AfterJoinSceneNotify(开始)", default(ReadOnlySpan<(string, object)>));
 						val2 = CS_0024_003C_003E8__locals132.gameModeModel.AfterJoinSceneNotifyPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1393,24 +1392,24 @@ public class IosAuditController : ControllerBase
 						goto IL_1969;
 						IL_101b:
 						val2.GetResult();
-						Log.Instance.Info((ELogModule)209, (ELogAuthor)51, "[无缝加载]等待地板消失(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)212, (ELogAuthor)51, "[无缝加载]等待地板消失(完成)", default(ReadOnlySpan<(string, object)>));
 						goto IL_1043;
 						IL_06e8:
 						val2.GetResult();
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:等待AfterJoinSceneNotify(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:等待AfterJoinSceneNotify(完成)", default(ReadOnlySpan<(string, object)>));
 						FKuroPerfSightHelper.EndExtTag("Load.OpenLevel");
 						CS_0024_003C_003E8__locals132.gameModeModel.OpenLevelProfiler.Stop();
 						obj = CS_0024_003C_003E8__locals132;
 						CS_0024_003C_003E8__locals132.gameModeModel.PreloadProfiler.Restart();
 						FKuroPerfSightHelper.BeginExtTag("Load.Preload");
 						CS_0024_003C_003E8__locals132.gameModeModel.LoadingPhase = ELoadingPhase.PreloadStart;
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:预加载(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:预加载(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:Preload Start");
 						loadGroup = new LoadGroup("Preload阶段");
 						relativeProgress = 5f;
 						loadGroup.Add("应用MPC", () =>
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:应用MPC(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:应用MPC(开始)", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:ApplyMaterialParameterCollection Start");
 							CS_0024_003C_003E8__locals132.gameModeModel.PreloadApplyMaterialParameterCollectionProfiler.Restart();
 							CS_0024_003C_003E8__locals132._003C_003E4__this.ApplyMaterialParameterCollection((IDictionary<int, int>)CS_0024_003C_003E8__locals132.sceneInformation.AreaMpc);
@@ -1434,11 +1433,11 @@ public class IosAuditController : ControllerBase
 							}
 							obj.gameModeModel.PreloadApplyMaterialParameterCollectionProfiler.Stop();
 							obj._003C_003E4__this.CreateStat("IosAuditController.Load:ApplyMaterialParameterCollection End");
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:应用MPC(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:应用MPC(完成)", default(ReadOnlySpan<(string, object)>));
 						});
 						loadGroup.Add("预加载Common、Entity资源", () =>
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(开始)", default(ReadOnlySpan<(string, object)>));
 							CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CommonAndEntityAsset Start");
 							CS_0024_003C_003E8__locals132.gameModeModel.PreloadCommonAndEntityProfiler.Restart();
 							CS_0024_003C_003E8__locals132._003C_003E4__this.CheckPreload((bool _) =>
@@ -1467,7 +1466,7 @@ public class IosAuditController : ControllerBase
 							}
 							obj.gameModeModel.PreloadCommonAndEntityProfiler.Stop();
 							obj._003C_003E4__this.CreateStat("IosAuditController.Load:CommonAndEntityAsset End");
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(完成)", new ReadOnlySpan<(string, object)>(("结果", (object)flag3)));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(完成)", new ReadOnlySpan<(string, object)>(("结果", (object)flag3)));
 						});
 						loadGroup.Add("LoadBattleView", () =>
 						{
@@ -1529,7 +1528,7 @@ public class IosAuditController : ControllerBase
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:OpenBattleViewFromLoading End");
 						goto IL_15b2;
 						IL_1043:
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:加载编队(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:加载编队(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:LoadFormation Start");
 						val2 = SceneTeamModel.Instance.LoadTeamPromise.Promise.GetAwaiter();
 						if (!val2.IsCompleted)
@@ -1570,7 +1569,7 @@ public class IosAuditController : ControllerBase
 						}
 						if (GameModeModel.Instance.UseAsBlackScreen)
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:关闭纯黑幕界面(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:关闭纯黑幕界面(开始)", default(ReadOnlySpan<(string, object)>));
 							val3 = LoadingController.Instance.GameModeCloseLoading();
 							val = val3.GetAwaiter();
 							if (!val.IsCompleted)
@@ -1584,7 +1583,7 @@ public class IosAuditController : ControllerBase
 						}
 						if (GameModeModel.Instance.PlayTravelMp4)
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:等待CG结束(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:等待CG结束(开始)", default(ReadOnlySpan<(string, object)>));
 							val2 = GameModeModel.Instance.VideoStartPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1597,7 +1596,7 @@ public class IosAuditController : ControllerBase
 						}
 						if (GameModeModel.Instance.UseShowCenterText)
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:关闭黑幕白字界面(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:关闭黑幕白字界面(开始)", default(ReadOnlySpan<(string, object)>));
 							val3 = LoadingController.Instance.GameModeCloseLoading();
 							val = val3.GetAwaiter();
 							if (!val.IsCompleted)
@@ -1611,7 +1610,7 @@ public class IosAuditController : ControllerBase
 						}
 						if (GameModeModel.Instance.PlayFlowPb != null)
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)75, "加载场景:关闭剧情过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)75, "加载场景:关闭剧情过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
 							val2 = GameModeModel.Instance.PlayFlowEndPromise.Promise.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -1624,7 +1623,7 @@ public class IosAuditController : ControllerBase
 						}
 						if (GameModeModel.Instance.SpecialTransitionPb != null)
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)88, "加载场景:关闭特殊过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "加载场景:关闭特殊过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
 							val3 = SpecialTransitionController.Instance.CloseSpecialTransitionLoading();
 							val = val3.GetAwaiter();
 							if (!val.IsCompleted)
@@ -1636,7 +1635,7 @@ public class IosAuditController : ControllerBase
 							}
 							goto IL_1dc9;
 						}
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:关闭Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:关闭Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:CloseLoading Start");
 						val3 = LoadingController.Instance.GameModeCloseLoading();
 						val = val3.GetAwaiter();
@@ -1651,8 +1650,8 @@ public class IosAuditController : ControllerBase
 						IL_10d7:
 						val2.GetResult();
 						CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:LoadFormation End");
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:加载编队(完成)", default(ReadOnlySpan<(string, object)>));
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)17, "加载场景:等待场景战斗实体加载(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:加载编队(完成)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)17, "加载场景:等待场景战斗实体加载(开始)", default(ReadOnlySpan<(string, object)>));
 						val6 = BulletModel.Instance.WaitSceneBulletOwnerInit();
 						if (val6 != null)
 						{
@@ -1673,7 +1672,7 @@ public class IosAuditController : ControllerBase
 					}
 					val.GetResult();
 					CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load:SceneLoadingFinishRequest End");
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:通知服务端加载完成（完成）", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:通知服务端加载完成（完成）", default(ReadOnlySpan<(string, object)>));
 					InstanceDungeon value = GameModeModel.Instance.InstanceDungeon.Value;
 					int mapConfigId = value.MapConfigId;
 					value = GameModeModel.Instance.InstanceDungeon.Value;
@@ -1681,9 +1680,9 @@ public class IosAuditController : ControllerBase
 					Vector inputP = Vector.Create((IVector)(object)CS_0024_003C_003E8__locals132.gameModeModel.BornLocation);
 					if (!UnopenedAreaController.Instance.OnCheckUnopenedArea(inputP, mapConfigId, id))
 					{
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:检测到处于未开放区域，请求传送", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:检测到处于未开放区域，请求传送", default(ReadOnlySpan<(string, object)>));
 						UnOpenedAreaPullbackRequest val7 = UnOpenedAreaPullbackRequest.Create();
-						Net.Instance.Call((ERequestMessageId)17532, (IMessage)(object)val7, (Action<IMessage, CallbackStatus>)null, 0);
+						Net.Instance.Call((ERequestMessageId)29247, (IMessage)(object)val7, (Action<IMessage, CallbackStatus>)null, 0);
 					}
 					AkiMapSource mapConfig = GameModeModel.Instance.MapConfig;
 					if (mapConfig.IgnoreWorldOrigin != 0)
@@ -1704,7 +1703,7 @@ public class IosAuditController : ControllerBase
 					EventSystem.Instance.Emit(EEventName.WorldDoneAndCloseLoading);
 					CS_0024_003C_003E8__locals132.gameModeModel.ResetPromise();
 					CS_0024_003C_003E8__locals132._003C_003E4__this.CreateStat("IosAuditController.Load: End");
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:加载完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:加载完成", default(ReadOnlySpan<(string, object)>));
 					string s_device_type = "Unknown";
 					FBasicInfo basicInfo = KuroSdkModel.Instance.GetBasicInfo();
 					if ((UnrealScriptStructProxy)(object)basicInfo != (UnrealScriptStructProxy)null)
@@ -1713,7 +1712,7 @@ public class IosAuditController : ControllerBase
 					}
 					if (CloudGameManagerLauncher.Instance.IsPreLaunch)
 					{
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)16, "CloudGame 进入游戏", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)16, "CloudGame 进入游戏", default(ReadOnlySpan<(string, object)>));
 						UKuroCloudGameWrapper.SendDataToPipeBinary("HotPatchEnterGame");
 					}
 					GameModeModel.Instance.CloseLoadingProfiler.Stop();
@@ -1955,7 +1954,7 @@ public class IosAuditController : ControllerBase
 
 		internal bool _003CLoad_003Eb__2()
 		{
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:应用MPC(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:应用MPC(开始)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.CreateStat("IosAuditController.Load:ApplyMaterialParameterCollection Start");
 			gameModeModel.PreloadApplyMaterialParameterCollectionProfiler.Restart();
 			_003C_003E4__this.ApplyMaterialParameterCollection((IDictionary<int, int>)sceneInformation.AreaMpc);
@@ -1978,7 +1977,7 @@ public class IosAuditController : ControllerBase
 
 		internal bool _003CLoad_003Eb__5()
 		{
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:预加载公共资源、实体资源(开始)", default(ReadOnlySpan<(string, object)>));
 			_003C_003E4__this.CreateStat("IosAuditController.Load:CommonAndEntityAsset Start");
 			gameModeModel.PreloadCommonAndEntityProfiler.Restart();
 			_003C_003E4__this.CheckPreload((bool _) =>
@@ -2188,7 +2187,7 @@ public class IosAuditController : ControllerBase
 						goto IL_00f0;
 					}
 					_003C_003Ec__DisplayClass40_0 obj2 = obj;
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:检测场景流送(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:检测场景流送(开始)", default(ReadOnlySpan<(string, object)>));
 					obj._003C_003E4__this.CreateStat("IosAuditController.SwitchDataLayer:CheckStreaming Start");
 					if (obj.actorComponent != null)
 					{
@@ -2202,7 +2201,7 @@ public class IosAuditController : ControllerBase
 							buffer[0] = ("提前结束", flag);
 							buffer[1] = ("距离变动", obj2._003C_003E4__this.TmpLocation.Size());
 							buffer[2] = ("强制打断", obj2.switchCtx.DataLayerSwitchAborted);
-							instance.Info((ELogModule)81, (ELogAuthor)80, "切换DataLayer:检测场景流送是否提前结束", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)83, (ELogAuthor)80, "切换DataLayer:检测场景流送是否提前结束", (ReadOnlySpan<(string, object)>)buffer);
 							return flag;
 						});
 						val = val2.GetAwaiter();
@@ -2219,7 +2218,7 @@ public class IosAuditController : ControllerBase
 					IL_00f0:
 					val.GetResult();
 					obj._003C_003E4__this.CreateStat("IosAuditController.SwitchDataLayer:CheckStreaming End");
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:检测场景流送(完成)", default(ReadOnlySpan<(string, object)>));
 					obj.cleanupLoadScaffold();
 					end_IL_000e:;
 				}
@@ -2288,7 +2287,7 @@ public class IosAuditController : ControllerBase
 						goto IL_00df;
 					}
 					_003C_003Ec__DisplayClass40_0 obj2 = obj;
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:步骤-等待渲染资源流送完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:步骤-等待渲染资源流送完成", default(ReadOnlySpan<(string, object)>));
 					if (obj.bWaitingRenderAssetDone && obj.actorComponent != null)
 					{
 						Vector startLocation = obj.actorComponent.ActorLocationProxy;
@@ -2301,7 +2300,7 @@ public class IosAuditController : ControllerBase
 							buffer[0] = ("提前结束", flag);
 							buffer[1] = ("距离变动", obj2._003C_003E4__this.TmpLocation.Size());
 							buffer[2] = ("强制打断", obj2.switchCtx.DataLayerSwitchAborted);
-							instance.Info((ELogModule)81, (ELogAuthor)80, "切换DataLayer:检测渲染资源流送是否提前结束", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)83, (ELogAuthor)80, "切换DataLayer:检测渲染资源流送是否提前结束", (ReadOnlySpan<(string, object)>)buffer);
 							return flag;
 						}).GetAwaiter();
 						if (!val.IsCompleted)
@@ -2372,7 +2371,7 @@ public class IosAuditController : ControllerBase
 			if (!loadScaffoldCleaned)
 			{
 				loadScaffoldCleaned = true;
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:清理切换脚手架(LoadMode/LoadMapHandle)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:清理切换脚手架(LoadMode/LoadMapHandle)", default(ReadOnlySpan<(string, object)>));
 				if (bEnterLoadingMode)
 				{
 					LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)9);
@@ -2399,24 +2398,24 @@ public class IosAuditController : ControllerBase
 			string[] array3 = unloadDataLayers;
 			if (array3 != null && array3.Length != 0)
 			{
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 				string[] array4 = unloadDataLayers;
 				foreach (string dataLayerPath in array4)
 				{
 					_003C_003E4__this.UnloadDataLayer(dataLayerPath);
 				}
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
 			}
 			string[] array5 = activateDataLayers;
 			if (array5 != null && array5.Length != 0)
 			{
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 				string[] array4 = activateDataLayers;
 				foreach (string dataLayerPath2 in array4)
 				{
 					_003C_003E4__this.ActivateDataLayer(dataLayerPath2);
 				}
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:加载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:加载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
 			}
 			if (bWaitingRenderAssetDone)
 			{
@@ -2461,7 +2460,7 @@ public class IosAuditController : ControllerBase
 				EventSystem.Instance.Emit(EEventName.FixBornLocation);
 			}
 			switchCtx.ClearDataLayerStreamingData();
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
 			return UniTask.CompletedTask;
 		}
 
@@ -2471,7 +2470,7 @@ public class IosAuditController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("卸载的DataLayer", string.Join(",", unloadDataLayers ?? Array.Empty<string>()));
 			buffer[1] = ("加载的DataLayer", string.Join(",", activateDataLayers ?? Array.Empty<string>()));
-			instance.Info((ELogModule)337, (ELogAuthor)40, "切换DataLayer:被打断，强制收到终态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)340, (ELogAuthor)40, "切换DataLayer:被打断，强制收到终态", (ReadOnlySpan<(string, object)>)buffer);
 			string[] array = unloadDataLayers;
 			if (array != null && array.Length != 0)
 			{
@@ -2547,7 +2546,7 @@ public class IosAuditController : ControllerBase
 							goto IL_005a;
 						}
 					}
-					Log.Instance.Warn((ELogModule)337, (ELogAuthor)40, "切换DataLayer时正在传送/加载中，会被TaskSystem按序延后处理", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)340, (ELogAuthor)40, "切换DataLayer时正在传送/加载中，会被TaskSystem按序延后处理", default(ReadOnlySpan<(string, object)>));
 					goto IL_005a;
 				}
 				Awaiter<bool> val = _003C_003Eu__1;
@@ -2563,7 +2562,7 @@ public class IosAuditController : ControllerBase
 				buffer[0] = ("卸载", string.Join(",", unloadDataLayers ?? Array.Empty<string>()));
 				buffer[1] = ("加载", string.Join(",", activateDataLayers ?? Array.Empty<string>()));
 				buffer[2] = ("sequencePath", sequencePath ?? "");
-				instance3.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:请求切换DataLayer", (ReadOnlySpan<(string, object)>)buffer);
+				instance3.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:请求切换DataLayer", (ReadOnlySpan<(string, object)>)buffer);
 				AsyncTask asyncTask = iosAuditController.CreateSwitchDataLayerTask(unloadDataLayers, activateDataLayers, callback, sequencePath, sequenceMarkBeforeModifyMaterial, materialDataForLoadedLayers, materialDataForUnloadLayers);
 				TaskSystem.Instance.AddTask(asyncTask);
 				TaskSystem.Instance.Run();
@@ -2673,14 +2672,14 @@ public class IosAuditController : ControllerBase
 				IosAuditController iosAuditController2 = _003C_003E4__this;
 				Func<bool> abortCheckCondition = this.abortCheckCondition;
 				GameModeModel gameModeModel = GameModeModel.Instance;
-				if (UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
+				if (UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
 				{
 					UWorldPartitionSubsystem worldPartitionSubsystem = (UWorldPartitionSubsystem)UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UWorldPartitionSubsystem.StaticClass()));
 					Log instance = Log.Instance;
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Reason", reason);
 					buffer[1] = ("坐标", viewOrigin);
-					instance.Info((ELogModule)81, (ELogAuthor)3, "检查渲染资源(开始)", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)83, (ELogAuthor)3, "检查渲染资源(开始)", (ReadOnlySpan<(string, object)>)buffer);
 					FWorldPartitionStreamingQuerySource querySource = new FWorldPartitionStreamingQuerySource
 					{
 						Location = FVectorDouble.op_Implicit(ref viewOrigin),
@@ -2712,7 +2711,7 @@ public class IosAuditController : ControllerBase
 							buffer2[3] = ("画质", GameSettingsDeviceRender.Instance.GameQualitySettingLevel);
 							buffer2[4] = ("相机位置", ((object)CameraController.Instance.MainModel.CameraLocation).ToString());
 							buffer2[5] = ("相机旋转", ((object)CameraController.Instance.MainModel.CameraRotator).ToString());
-							instance2.Error((ELogModule)81, (ELogAuthor)3, "检查渲染资源(完成)", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Error((ELogModule)83, (ELogAuthor)3, "检查渲染资源(完成)", (ReadOnlySpan<(string, object)>)buffer2);
 							iosAuditController2.ResetRenderAssetsQuery(worldPartitionSubsystem, querySource);
 							gameModeModel.RenderAssetDone = true;
 							renderAssetsCompletedInternal.SetResult(value: true);
@@ -2725,7 +2724,7 @@ public class IosAuditController : ControllerBase
 						Func<bool> func = abortCheckCondition;
 						if (func != null && func())
 						{
-							Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "检查渲染资源提前结束", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "检查渲染资源提前结束", default(ReadOnlySpan<(string, object)>));
 						}
 						else
 						{
@@ -2740,7 +2739,7 @@ public class IosAuditController : ControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("Reason", reason);
 						buffer2[1] = ("是否超时:", false);
-						instance2.Info((ELogModule)81, (ELogAuthor)3, "检查渲染资源(完成)", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)83, (ELogAuthor)3, "检查渲染资源(完成)", (ReadOnlySpan<(string, object)>)buffer2);
 						TimerHandle? checkRenderAssetsTimeoutId2 = gameModeModel.CheckRenderAssetsTimeoutId;
 						if (checkRenderAssetsTimeoutId2 != null && checkRenderAssetsTimeoutId2.Valid())
 						{
@@ -2866,7 +2865,7 @@ public class IosAuditController : ControllerBase
 					Nullable bornLocation = _003CgameModeModel_003E5__2.BornLocation;
 					if (bornLocation.HasValue)
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)7, "[SoloGameMode.CheckStreamingCompleted] 玩家出生点。", new ReadOnlySpan<(string, object)>(("Location", (object)bornLocation)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)7, "[SoloGameMode.CheckStreamingCompleted] 玩家出生点。", new ReadOnlySpan<(string, object)>(("Location", (object)bornLocation)));
 						UWorldPartitionStreamingSourceComponent val2 = (UWorldPartitionStreamingSourceComponent)GameModeModel.Instance.StreamingSource.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UWorldPartitionStreamingSourceComponent.StaticClass()));
 						val2.EnableStreamingSource();
 						TArray<FName> val3 = new TArray<FName>();
@@ -2878,7 +2877,7 @@ public class IosAuditController : ControllerBase
 						else
 						{
 							bool flag = true;
-							Log.Instance.Info((ELogModule)81, (ELogAuthor)42, "Wait HLOD data layers in loading", new ReadOnlySpan<(string, object)>(("DoWaitHLODDataLayers", (object)flag)));
+							Log.Instance.Info((ELogModule)83, (ELogAuthor)42, "Wait HLOD data layers in loading", new ReadOnlySpan<(string, object)>(("DoWaitHLODDataLayers", (object)flag)));
 							if (flag)
 							{
 								string[] dataLayerRuntimeHLOD = WorldDefine.dataLayerRuntimeHLOD;
@@ -2916,7 +2915,7 @@ public class IosAuditController : ControllerBase
 					ref(string, object) reference2 = ref buffer[1];
 					InstanceDungeon value = _003CgameModeModel_003E5__2.InstanceDungeon.Value;
 					reference2 = ("副本Id", value.Id);
-					instance.Error((ELogModule)337, (ELogAuthor)3, "[SoloGameMode.CheckStreamingCompleted] 无法找到出生点。", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)340, (ELogAuthor)3, "[SoloGameMode.CheckStreamingCompleted] 无法找到出生点。", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				goto end_IL_000e;
 				IL_02c6:
@@ -3008,7 +3007,7 @@ public class IosAuditController : ControllerBase
 				float relativeProgress = this.relativeProgress;
 				int maxProgress = this.maxProgress;
 				_003CgameModeModel_003E5__2 = GameModeModel.Instance;
-				if (!UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
+				if (!UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
 				{
 					_003CgameModeModel_003E5__2.UseWorldPartition = false;
 					_003CgameModeModel_003E5__2.VoxelStreamingCompleted.SetResult(value: true);
@@ -3020,7 +3019,7 @@ public class IosAuditController : ControllerBase
 					Nullable bornLocation = _003CgameModeModel_003E5__2.BornLocation;
 					if (bornLocation.HasValue)
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[SoloGameMode.CheckVoxelStreamingCompleted] 玩家出生点。", new ReadOnlySpan<(string, object)>(("Location", (object)bornLocation)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[SoloGameMode.CheckVoxelStreamingCompleted] 玩家出生点。", new ReadOnlySpan<(string, object)>(("Location", (object)bornLocation)));
 						UWorldPartitionStreamingSourceComponent val2 = (UWorldPartitionStreamingSourceComponent)GameModeModel.Instance.VoxelStreamingSource.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UWorldPartitionStreamingSourceComponent.StaticClass()));
 						val2.EnableStreamingSource();
 						GameModePromise voxelStreamingCompleted = _003CgameModeModel_003E5__2.VoxelStreamingCompleted;
@@ -3046,7 +3045,7 @@ public class IosAuditController : ControllerBase
 					ref(string, object) reference2 = ref buffer[1];
 					InstanceDungeon value = _003CgameModeModel_003E5__2.InstanceDungeon.Value;
 					reference2 = ("副本Id", value.Id);
-					instance.Error((ELogModule)337, (ELogAuthor)3, "[SoloGameMode.CheckVoxelStreamingCompleted] 无法找到出生点。", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)340, (ELogAuthor)3, "[SoloGameMode.CheckVoxelStreamingCompleted] 无法找到出生点。", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				goto end_IL_000e;
 				IL_0223:
@@ -3170,7 +3169,7 @@ public class IosAuditController : ControllerBase
 					ref(string, object) reference2 = ref buffer[1];
 					InstanceDungeon value = _003CgameModeModel_003E5__2.InstanceDungeon.Value;
 					reference2 = ("副本Id", value.Id);
-					instance.Error((ELogModule)337, (ELogAuthor)30, "[CheckWorldPartitionStreamingCompleted] 重复检查场景流送", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)340, (ELogAuthor)30, "[CheckWorldPartitionStreamingCompleted] 重复检查场景流送", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else if (_003CgameModeModel_003E5__2.UseWorldPartition)
 				{
@@ -3280,7 +3279,7 @@ public class IosAuditController : ControllerBase
 				{
 					List<(Func<UniTask>, int)> list = new List<(Func<UniTask>, int)>(iosAuditController.WorldDoneBlockers);
 					iosAuditController.WorldDoneBlockers.Clear();
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)32, $"开始执行 WorldDone 阻塞器，共 {list.Count} 个", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)32, $"开始执行 WorldDone 阻塞器，共 {list.Count} 个", default(ReadOnlySpan<(string, object)>));
 					List<UniTask> list2 = new List<UniTask>();
 					for (int i = 0; i < list.Count; i++)
 					{
@@ -3302,7 +3301,7 @@ public class IosAuditController : ControllerBase
 				goto end_IL_000e;
 				IL_0126:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)32, "所有 WorldDone 阻塞器执行完毕", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)32, "所有 WorldDone 阻塞器执行完毕", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -3398,10 +3397,10 @@ public class IosAuditController : ControllerBase
 				buffer[4] = ("出生点位置", CS_0024_003C_003E8__locals23.gameModeModel.BornLocation);
 				buffer[5] = ("出生点旋转", CS_0024_003C_003E8__locals23.gameModeModel.BornRotator);
 				buffer[6] = ("LoadingPhase", CS_0024_003C_003E8__locals23.gameModeModel.LoadingPhase);
-				instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:开始", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:开始", (ReadOnlySpan<(string, object)>)buffer);
 				if (!CS_0024_003C_003E8__locals23.gameModeModel.BornLocation.HasValue)
 				{
-					Log.Instance.Error((ELogModule)337, (ELogAuthor)3, "加载场景:出生点坐标无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)340, (ELogAuthor)3, "加载场景:出生点坐标无效", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -3437,7 +3436,7 @@ public class IosAuditController : ControllerBase
 						}
 						goto IL_030c;
 					}
-					Log.Instance.Error((ELogModule)337, (ELogAuthor)3, "加载场景:出生点旋转无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)340, (ELogAuthor)3, "加载场景:出生点旋转无效", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_030c:
@@ -3522,7 +3521,7 @@ public class IosAuditController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("卸载的DataLayer", string.Join(",", CS_0024_003C_003E8__locals43.unloadDataLayers ?? Array.Empty<string>()));
 					buffer[1] = ("加载的DataLayer", string.Join(",", CS_0024_003C_003E8__locals43.activateDataLayers ?? Array.Empty<string>()));
-					instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:(开始)", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:(开始)", (ReadOnlySpan<(string, object)>)buffer);
 					CS_0024_003C_003E8__locals43.switchCtx.InitDataLayerStreamingData();
 					GameModeModel.Instance.AddLoadMapHandle("SwitchDataLayerInternal");
 					if (CS_0024_003C_003E8__locals43.bEnterLoadingMode)
@@ -3535,7 +3534,7 @@ public class IosAuditController : ControllerBase
 						if (!CS_0024_003C_003E8__locals43.loadScaffoldCleaned)
 						{
 							CS_0024_003C_003E8__locals43.loadScaffoldCleaned = true;
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:清理切换脚手架(LoadMode/LoadMapHandle)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:清理切换脚手架(LoadMode/LoadMapHandle)", default(ReadOnlySpan<(string, object)>));
 							if (CS_0024_003C_003E8__locals43.bEnterLoadingMode)
 							{
 								LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)9);
@@ -3562,24 +3561,24 @@ public class IosAuditController : ControllerBase
 						string[] array3 = CS_0024_003C_003E8__locals43.unloadDataLayers;
 						if (array3 != null && array3.Length != 0)
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 							string[] array4 = CS_0024_003C_003E8__locals43.unloadDataLayers;
 							foreach (string dataLayerPath in array4)
 							{
 								CS_0024_003C_003E8__locals43._003C_003E4__this.UnloadDataLayer(dataLayerPath);
 							}
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:卸载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
 						}
 						string[] array5 = CS_0024_003C_003E8__locals43.activateDataLayers;
 						if (array5 != null && array5.Length != 0)
 						{
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:加载DataLayer(开始)", default(ReadOnlySpan<(string, object)>));
 							string[] array4 = CS_0024_003C_003E8__locals43.activateDataLayers;
 							foreach (string dataLayerPath2 in array4)
 							{
 								CS_0024_003C_003E8__locals43._003C_003E4__this.ActivateDataLayer(dataLayerPath2);
 							}
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:加载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:加载DataLayer(完成)", default(ReadOnlySpan<(string, object)>));
 						}
 						if (CS_0024_003C_003E8__locals43.bWaitingRenderAssetDone)
 						{
@@ -3600,7 +3599,7 @@ public class IosAuditController : ControllerBase
 					}).AddStep((SequenceContext _) =>
 					{
 						//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:步骤-创建待生成实体", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:步骤-创建待生成实体", default(ReadOnlySpan<(string, object)>));
 						CreatureController.Instance.CreateEntityFromPending((EAddEntityType)1);
 						return UniTask.CompletedTask;
 					})
@@ -3624,7 +3623,7 @@ public class IosAuditController : ControllerBase
 								EventSystem.Instance.Emit(EEventName.FixBornLocation);
 							}
 							CS_0024_003C_003E8__locals43.switchCtx.ClearDataLayerStreamingData();
-							Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
 							return UniTask.CompletedTask;
 						})
 						.SetOnAbort(() =>
@@ -3633,7 +3632,7 @@ public class IosAuditController : ControllerBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 							buffer2[0] = ("卸载的DataLayer", string.Join(",", CS_0024_003C_003E8__locals43.unloadDataLayers ?? Array.Empty<string>()));
 							buffer2[1] = ("加载的DataLayer", string.Join(",", CS_0024_003C_003E8__locals43.activateDataLayers ?? Array.Empty<string>()));
-							instance2.Info((ELogModule)337, (ELogAuthor)40, "切换DataLayer:被打断，强制收到终态", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Info((ELogModule)340, (ELogAuthor)40, "切换DataLayer:被打断，强制收到终态", (ReadOnlySpan<(string, object)>)buffer2);
 							string[] array = CS_0024_003C_003E8__locals43.unloadDataLayers;
 							if (array != null && array.Length != 0)
 							{
@@ -3890,12 +3889,12 @@ public class IosAuditController : ControllerBase
 					UniTask val3;
 					if (GameModeModel.Instance.PlayTravelMp4)
 					{
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:播放CG(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:播放CG(开始)", default(ReadOnlySpan<(string, object)>));
 						val3 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.CG, ELoadingPerform.CG, null, GameModeModel.Instance.TravelMp4Path, (Action)(() =>
 						{
 							TeleportFlowEndRequest val4 = TeleportFlowEndRequest.Create();
 							val4.FlowName = GameModeModel.Instance.TravelMp4Path ?? "";
-							Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val4, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+							Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val4, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 							{
 								//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 								//IL_0007: Expected Obj, but got Unknown
@@ -3904,7 +3903,7 @@ public class IosAuditController : ControllerBase
 								TeleportFlowEndResponse val5 = (TeleportFlowEndResponse)msg;
 								if (val5 == null || (int)val5.Code != 0)
 								{
-									Log.Instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val5.Code)));
+									Log.Instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val5.Code)));
 								}
 								GameModeModel.Instance.VideoStartPromise.SetResult(value: true);
 							}), 0);
@@ -3921,7 +3920,7 @@ public class IosAuditController : ControllerBase
 					}
 					if (GameModeModel.Instance.UseAsBlackScreen)
 					{
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:打开纯黑幕界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:打开纯黑幕界面(开始)", default(ReadOnlySpan<(string, object)>));
 						LoadingModel.Instance.SetIsLoading(isLoading: true);
 						bool isBanMapSound = InstanceDungeonEntranceModel.Instance.IsBanMapSound;
 						InstanceDungeonEntranceModel.Instance.IsBanMapSound = false;
@@ -3938,7 +3937,7 @@ public class IosAuditController : ControllerBase
 					}
 					if (GameModeModel.Instance.UseShowCenterText)
 					{
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:打开黑幕白字界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:打开黑幕白字界面(开始)", default(ReadOnlySpan<(string, object)>));
 						LoadingModel.Instance.SetIsLoading(isLoading: true);
 						val3 = TeleportTransitionHelper.PlayTransitionCenterText(GameModeModel.Instance.ShowCenterTextFlow);
 						val2 = val3.GetAwaiter();
@@ -3954,7 +3953,7 @@ public class IosAuditController : ControllerBase
 					TransitionWithSpineLoadingPb specialTransitionPb = GameModeModel.Instance.SpecialTransitionPb;
 					if (specialTransitionPb != null)
 					{
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)88, "加载场景:打开特殊过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "加载场景:打开特殊过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
 						val3 = TeleportTransitionHelper.PlayTransitionSpecial(specialTransitionPb, "IosAuditProcedure");
 						val2 = val3.GetAwaiter();
 						if (!val2.IsCompleted)
@@ -3969,7 +3968,7 @@ public class IosAuditController : ControllerBase
 					TransitionPlayFlowPb playFlowPb = GameModeModel.Instance.PlayFlowPb;
 					if (playFlowPb != null)
 					{
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)75, "加载场景:打开剧情过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)75, "加载场景:打开剧情过渡界面(开始)", default(ReadOnlySpan<(string, object)>));
 						LoadingModel.Instance.SetIsLoading(isLoading: true);
 						GameModePromise playFlowEndPromise = GameModeModel.Instance.PlayFlowEndPromise;
 						val3 = TeleportTransitionHelper.PlayTransitionWithPlayFlow(playFlowPb, () =>
@@ -3986,7 +3985,7 @@ public class IosAuditController : ControllerBase
 						}
 						goto IL_086c;
 					}
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:打开Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:打开Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 					val3 = LoadingController.Instance.GameModeOpenLoading();
 					val2 = val3.GetAwaiter();
 					if (!val2.IsCompleted)
@@ -4072,7 +4071,7 @@ public class IosAuditController : ControllerBase
 					}
 					IL_099e:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:打开Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:打开Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
@@ -4096,7 +4095,7 @@ public class IosAuditController : ControllerBase
 					IL_0597:
 					val2.GetResult();
 					BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:打开黑幕白字界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:打开黑幕白字界面(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
@@ -4112,7 +4111,7 @@ public class IosAuditController : ControllerBase
 					val2.GetResult();
 					BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
 					LevelLoadingController.Instance.ReleaseMuteForLeaveScene();
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:打开纯黑幕界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:打开纯黑幕界面(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
@@ -4135,7 +4134,7 @@ public class IosAuditController : ControllerBase
 					goto end_IL_0007;
 					IL_06f2:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)88, "加载场景:打开特殊过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "加载场景:打开特殊过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
 					LoadingModel.Instance.SetIsLoading(isLoading: true);
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
@@ -4150,7 +4149,7 @@ public class IosAuditController : ControllerBase
 					goto IL_07a2;
 					IL_086c:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)75, "加载场景:打开剧情过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)75, "加载场景:打开剧情过渡界面(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
@@ -4169,7 +4168,7 @@ public class IosAuditController : ControllerBase
 					val2.GetResult();
 					_003CgameModel_003E5__3.OpenLoadingEnd.SetResult(value: true);
 					BlackScreenController.Instance.RemoveBlackScreen("None", "LeaveScene");
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)46, "加载场景:播放CG(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)46, "加载场景:播放CG(完成)", default(ReadOnlySpan<(string, object)>));
 					_003Cpromise_003E5__2.SetResult(value: true);
 					val = _003Cpromise_003E5__2.Promise.GetAwaiter();
 					if (!val.IsCompleted)
@@ -4251,7 +4250,7 @@ public class IosAuditController : ControllerBase
 				if (num != 0)
 				{
 					string text = UBlueprintPathsLibrary.ProjectContentDir() + "Aki/Config/Json/IosAudit/IosAuditSetting.json";
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "[IosAudit] 加载场景:预加载IosAudit (开始)", new ReadOnlySpan<(string, object)>(("Path", (object)text)));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "[IosAudit] 加载场景:预加载IosAudit (开始)", new ReadOnlySpan<(string, object)>(("Path", (object)text)));
 					string text2 = "";
 					UKuroStaticLibrary.LoadFileToString(ref text2, text);
 					string text3 = text2;
@@ -4306,7 +4305,7 @@ public class IosAuditController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("数量", _003CiosAuditSetting_003E5__2.AssetsToInclude.Count);
 				buffer[1] = ("Result", result);
-				instance.Info((ELogModule)337, (ELogAuthor)3, "[IosAudit] 加载场景:预加载IosAudit (结束)", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)340, (ELogAuthor)3, "[IosAudit] 加载场景:预加载IosAudit (结束)", (ReadOnlySpan<(string, object)>)buffer);
 				result2 = result;
 			}
 			catch (Exception exception)
@@ -4469,7 +4468,7 @@ public class IosAuditController : ControllerBase
 				}
 				catch (Exception item)
 				{
-					Log.Instance.Error((ELogModule)337, (ELogAuthor)32, $"WorldDone 阻塞器 [{index}] 执行失败", new ReadOnlySpan<(string, object)>(("error", (object)item)));
+					Log.Instance.Error((ELogModule)340, (ELogAuthor)32, $"WorldDone 阻塞器 [{index}] 执行失败", new ReadOnlySpan<(string, object)>(("error", (object)item)));
 				}
 			}
 			catch (Exception exception)
@@ -4550,7 +4549,7 @@ public class IosAuditController : ControllerBase
 					num = (_003C_003E1__state = -1);
 					goto IL_020c;
 				}
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:执行序列切换Task", new ReadOnlySpan<(string, object)>(("sequencePath", (object)sequencePath)));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:执行序列切换Task", new ReadOnlySpan<(string, object)>(("sequencePath", (object)sequencePath)));
 				iosAuditController.PrepareSwitchDataLayer();
 				if (!iosAuditController.CheckAndTryFakeSwitchDataLayer(unloadDataLayers, activateDataLayers, callback))
 				{
@@ -4587,7 +4586,7 @@ public class IosAuditController : ControllerBase
 						tcs.TrySetResult();
 					};
 					dataLayersTransitionTask.AbortSignal = new DataLayerSwitchAbortSignal();
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:序列切换transitionTask启动", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:序列切换transitionTask启动", default(ReadOnlySpan<(string, object)>));
 					dataLayersTransitionTask.StartTask();
 					UniTask task = tcs.Task;
 					val = task.GetAwaiter();
@@ -4727,7 +4726,7 @@ public class IosAuditController : ControllerBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("name", handles[num3].Name);
 							buffer[1] = ("index", num3);
-							instance.Error((ELogModule)82, (ELogAuthor)3, "执行函数Handle失败", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Error((ELogModule)84, (ELogAuthor)3, "执行函数Handle失败", (ReadOnlySpan<(string, object)>)buffer);
 							result = false;
 							break;
 						}
@@ -4827,7 +4826,7 @@ public class IosAuditController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("MatPathForActivating", materialDataForLoadedLayers ?? "");
 				buffer[1] = ("MatPathForDeactivating", materialDataForUnloadLayers ?? "");
-				instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:执行材质过渡切换Task", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:执行材质过渡切换Task", (ReadOnlySpan<(string, object)>)buffer);
 				iosAuditController.PrepareSwitchDataLayer();
 				if (!iosAuditController.CheckAndTryFakeSwitchDataLayer(unloadDataLayers, activateDataLayers, callback))
 				{
@@ -4859,7 +4858,7 @@ public class IosAuditController : ControllerBase
 						tcs.TrySetResult();
 					};
 					dataLayersTransitionTask.AbortSignal = new DataLayerSwitchAbortSignal();
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:材质过渡切换transitionTask启动", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:材质过渡切换transitionTask启动", default(ReadOnlySpan<(string, object)>));
 					dataLayersTransitionTask.StartTask();
 					UniTask task = tcs.Task;
 					val = task.GetAwaiter();
@@ -4954,11 +4953,11 @@ public class IosAuditController : ControllerBase
 					num = (_003C_003E1__state = -1);
 					goto IL_0111;
 				}
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:执行普通切换Task", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:执行普通切换Task", default(ReadOnlySpan<(string, object)>));
 				_003CswitchCtx_003E5__2 = GameModeModel.Instance.SwitchDataLayerContext;
 				if (_003CswitchCtx_003E5__2.DataLayerStreaming)
 				{
-					Log.Instance.Error((ELogModule)337, (ELogAuthor)30, "当前正在切换DataLayer", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)340, (ELogAuthor)30, "当前正在切换DataLayer", default(ReadOnlySpan<(string, object)>));
 					callback?.Invoke(obj: false);
 				}
 				else
@@ -5070,7 +5069,7 @@ public class IosAuditController : ControllerBase
 					UniTaskCompletionSource timeoutTcs = new UniTaskCompletionSource();
 					_003CtimerHandle_003E5__2 = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 					{
-						Log.Instance.Warn((ELogModule)337, (ELogAuthor)32, $"WorldDone 阻塞器 [{index}] 执行超时 ({timeout}ms)，强制继续", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)340, (ELogAuthor)32, $"WorldDone 阻塞器 [{index}] 执行超时 ({timeout}ms)，强制继续", default(ReadOnlySpan<(string, object)>));
 						timeoutTcs.TrySetResult();
 					}), (float)timeout, (Stat)null, (string)null, true, 1f);
 					UniTask val = iosAuditController.RunBlockerWithCatch(item, index);
@@ -5249,7 +5248,7 @@ public class IosAuditController : ControllerBase
 				}
 				if (actor == null)
 				{
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)62, "SwitchStreamingSource：Actor为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)62, "SwitchStreamingSource：Actor为空", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -5261,7 +5260,7 @@ public class IosAuditController : ControllerBase
 						}
 						goto IL_0175;
 					}
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)62, "SwitchStreamingSource：AttachStreamingSourcesToActor异常", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)62, "SwitchStreamingSource：AttachStreamingSourcesToActor异常", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_0175:
@@ -5306,7 +5305,7 @@ public class IosAuditController : ControllerBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)337, (ELogAuthor)62, "SwitchStreamingSource：等待流送源流送，发生异常", ex, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.ErrorWithStack((ELogModule)340, (ELogAuthor)62, "SwitchStreamingSource：等待流送源流送，发生异常", ex, default(ReadOnlySpan<(string, object)>));
 					if (bLockMovementDuringStreaming)
 					{
 						MovementLockController.Instance.Unlock();
@@ -5394,7 +5393,7 @@ public class IosAuditController : ControllerBase
 				bool result = val.GetResult();
 				if (!result)
 				{
-					Log.Instance.Error((ELogModule)331, (ELogAuthor)3, "加载场景:执行Controller预加载失败", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
+					Log.Instance.Error((ELogModule)334, (ELogAuthor)3, "加载场景:执行Controller预加载失败", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
 				}
 				result2 = result;
 			}
@@ -5666,11 +5665,11 @@ public class IosAuditController : ControllerBase
 				RenderModuleController.Instance.SetWorldPartitionDataLayerState(((object)WorldDefine.SpecificVolumeDatalayer2/*cast due to constrained. prefix*/).ToString(), isEnable: false);
 			}
 			val.OnGlobalDataLayerActivationStateChanged.Add((Action<FName, bool>)OnDatalayerChange);
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)71, "注册DataLayer变化监听", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)71, "注册DataLayer变化监听", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)337, (ELogAuthor)71, "注册DataLayer变化监听失败", new ReadOnlySpan<(string, object)>(("DatalayerSubSystem", (object)val)));
+			Log.Instance.Error((ELogModule)340, (ELogAuthor)71, "注册DataLayer变化监听失败", new ReadOnlySpan<(string, object)>(("DatalayerSubSystem", (object)val)));
 		}
 	}
 
@@ -5685,7 +5684,7 @@ public class IosAuditController : ControllerBase
 		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		if (bIsActive && datalayerLabel != FName.op_Implicit((string)null) && (datalayerLabel == WorldDefine.SpecificVolumeDatalayer1 || datalayerLabel == WorldDefine.SpecificVolumeDatalayer2) && !GameModeModel.Instance.HasDataLayer(((object)datalayerLabel/*cast due to constrained. prefix*/).ToString()))
 		{
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)71, "DataLayer在业务端未激活", new ReadOnlySpan<(string, object)>(("Datalayer", (object)datalayerLabel)));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)71, "DataLayer在业务端未激活", new ReadOnlySpan<(string, object)>(("Datalayer", (object)datalayerLabel)));
 			RenderModuleController.Instance.SetWorldPartitionDataLayerState(((object)datalayerLabel/*cast due to constrained. prefix*/).ToString(), isEnable: false);
 		}
 	}
@@ -5757,12 +5756,12 @@ public class IosAuditController : ControllerBase
 		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 		if (streamingSourceComponent == null)
 		{
-			Log.Instance.Error((ELogModule)337, (ELogAuthor)71, "WorldPartitionStreamingSourceComponent不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)340, (ELogAuthor)71, "WorldPartitionStreamingSourceComponent不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if ((int)(UWorldPartitionSubsystem)UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UWorldPartitionSubsystem.StaticClass())) == 0)
 		{
-			Log.Instance.Error((ELogModule)337, (ELogAuthor)71, "WorldPartitionSubsystem不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)340, (ELogAuthor)71, "WorldPartitionSubsystem不存在", default(ReadOnlySpan<(string, object)>));
 		}
 		streamingSourceComponent.LogStreamingStuckInfo2(inDataLayerLabels, bUseGridLoadingRange, radius, bRequirePhysics);
 	}
@@ -5775,13 +5774,13 @@ public class IosAuditController : ControllerBase
 
 	private static void OnInterruptDataLayerSwitchTask()
 	{
-		Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:Task被打断,触发OnInterrupt收尾", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:Task被打断,触发OnInterrupt收尾", default(ReadOnlySpan<(string, object)>));
 		InterruptDataLayerSwitch();
 	}
 
 	public static void InterruptDataLayerSwitch()
 	{
-		Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:打断DataLayer切换(InterruptDataLayerSwitch)", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:打断DataLayer切换(InterruptDataLayerSwitch)", default(ReadOnlySpan<(string, object)>));
 		GameModeModel.Instance?.SwitchDataLayerContext.AbortDataLayerSwitch();
 	}
 
@@ -5819,7 +5818,7 @@ public class IosAuditController : ControllerBase
 		CS_0024_003C_003E8__locals32.materialDataForUnloadLayers = materialDataForUnloadLayers;
 		if (!StringUtils.IsBlank(CS_0024_003C_003E8__locals32.materialDataForLoadedLayers) || !StringUtils.IsBlank(CS_0024_003C_003E8__locals32.materialDataForUnloadLayers))
 		{
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:选择材质过渡切换模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:选择材质过渡切换模式", default(ReadOnlySpan<(string, object)>));
 			CS_0024_003C_003E8__locals32.runner = () =>
 			{
 				//IL_0030: Unknown result type (might be due to invalid IL or missing references)
@@ -5828,7 +5827,7 @@ public class IosAuditController : ControllerBase
 		}
 		else if (!StringUtils.IsBlank(CS_0024_003C_003E8__locals32.sequencePath))
 		{
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:选择序列切换模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:选择序列切换模式", default(ReadOnlySpan<(string, object)>));
 			CS_0024_003C_003E8__locals32.runner = () =>
 			{
 				//IL_001e: Unknown result type (might be due to invalid IL or missing references)
@@ -5837,7 +5836,7 @@ public class IosAuditController : ControllerBase
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:选择普通切换模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:选择普通切换模式", default(ReadOnlySpan<(string, object)>));
 			CS_0024_003C_003E8__locals32.runner = () =>
 			{
 				//IL_0018: Unknown result type (might be due to invalid IL or missing references)
@@ -5882,7 +5881,7 @@ public class IosAuditController : ControllerBase
 			num = valueOrDefault.Id;
 		}
 		(string, object) reference = ("InstId", num);
-		instance.Info((ELogModule)337, (ELogAuthor)40, "IosAudit:准备切换DataLayer", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)340, (ELogAuthor)40, "IosAudit:准备切换DataLayer", new ReadOnlySpan<(string, object)>(in reference));
 		instanceDungeon = GameModeModel.Instance.InstanceDungeon;
 		int? num2;
 		if (!instanceDungeon.HasValue)
@@ -5910,7 +5909,7 @@ public class IosAuditController : ControllerBase
 				num4 = valueOrDefault.Id;
 			}
 			(string, object) reference2 = ("InstId", num4);
-			instance2.Error((ELogModule)337, (ELogAuthor)40, "切换DataLayer:InstId为0或空", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)340, (ELogAuthor)40, "切换DataLayer:InstId为0或空", new ReadOnlySpan<(string, object)>(in reference2));
 		}
 		DataLayerSwitchContext switchDataLayerContext = GameModeModel.Instance.SwitchDataLayerContext;
 		switchDataLayerContext.ResetDataLayerSwitchAbort();
@@ -6019,12 +6018,12 @@ public class IosAuditController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("卸载的DataLayer", string.Join(",", unloadDataLayers ?? Array.Empty<string>()));
 		buffer[1] = ("加载的DataLayer", string.Join(",", activateDataLayers ?? Array.Empty<string>()));
-		instance.Info((ELogModule)337, (ELogAuthor)30, "伪切换DataLayer:(开始)", (ReadOnlySpan<(string, object)>)buffer);
-		Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "伪切换DataLayer:更新缓存的DataLayer变更信息", default(ReadOnlySpan<(string, object)>));
+		instance.Info((ELogModule)340, (ELogAuthor)30, "伪切换DataLayer:(开始)", (ReadOnlySpan<(string, object)>)buffer);
+		Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "伪切换DataLayer:更新缓存的DataLayer变更信息", default(ReadOnlySpan<(string, object)>));
 		AutoRunModel.Instance?.UpdateCachedDataLayerInfo(activateDataLayers, unloadDataLayers);
-		Log.Instance.Info((ELogModule)337, (ELogAuthor)40, "伪切换DataLayer:通知服务器切换完成", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)340, (ELogAuthor)40, "伪切换DataLayer:通知服务器切换完成", default(ReadOnlySpan<(string, object)>));
 		ChangeDataLayerFinishRequest(instId);
-		Log.Instance.Info((ELogModule)337, (ELogAuthor)30, "伪切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)340, (ELogAuthor)30, "伪切换DataLayer:(完成)", default(ReadOnlySpan<(string, object)>));
 		GameModeModel.Instance?.SwitchDataLayerContext.FinishDataLayerSwitch();
 		callback?.Invoke(obj: true);
 	}
@@ -6074,7 +6073,7 @@ public class IosAuditController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("MapPath", GameModeModel.Instance.MapPath);
 		buffer[1] = ("耗时", ((object)loadWorldProfiler).ToString());
-		instance.Info((ELogModule)81, (ELogAuthor)3, "加载详情", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)3, "加载详情", (ReadOnlySpan<(string, object)>)buffer);
 		List<(string, int)> resourcesLoadTime = PreloadModelNew.Instance.ResourcesLoadTime;
 		resourcesLoadTime.Sort(((string, int) a, (string, int) b) => b.Item2 - a.Item2);
 		if (UKuroStaticLibrary.IsWithEditor())
@@ -6093,7 +6092,7 @@ public class IosAuditController : ControllerBase
 				["TestName"] = value2,
 				["PipelineTag"] = value
 			}, (JsonSerializerOptions)null);
-			Log.Instance.Info((ELogModule)337, (ELogAuthor)77, "UE_TraceProfile_Event", new ReadOnlySpan<(string, object)>(("value", (object)text)));
+			Log.Instance.Info((ELogModule)340, (ELogAuthor)77, "UE_TraceProfile_Event", new ReadOnlySpan<(string, object)>(("value", (object)text)));
 			if (FThinkingAnalyticsForCSharp.Track("UE_TraceProfile_Event", text, 21))
 			{
 				TimerSystemInstance instance2 = TimerSystem.Instance;
@@ -6111,7 +6110,7 @@ public class IosAuditController : ControllerBase
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)337, (ELogAuthor)77, "TraceProfile report fail", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)340, (ELogAuthor)77, "TraceProfile report fail", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		if (PreloadModelNew.Instance.LoadAssetOneByOneState)
@@ -6125,7 +6124,7 @@ public class IosAuditController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("耗时", item2);
 				buffer2[1] = ("资源路径", tuple.Item1);
-				instance3.Info((ELogModule)81, (ELogAuthor)3, "资源耗时Top20", (ReadOnlySpan<(string, object)>)buffer2);
+				instance3.Info((ELogModule)83, (ELogAuthor)3, "资源耗时Top20", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			PreloadModelNew.Instance.ClearResourcesLoadTime();
 		}
@@ -6147,7 +6146,7 @@ public class IosAuditController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("timeDilation", timeDilation);
 		buffer[1] = ("timeDilationType", timeDilationType);
-		instance.Info((ELogModule)337, (ELogAuthor)55, "时停:调用假时停", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)340, (ELogAuthor)55, "时停:调用假时停", (ReadOnlySpan<(string, object)>)buffer);
 		Dictionary<ETimeDilationType, float> timeDilationMap = GameModeModel.Instance.TimeDilationMap;
 		if (timeDilation == 1f)
 		{
@@ -6163,7 +6162,7 @@ public class IosAuditController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("timeDilation", timeDilation);
 			buffer2[1] = ("timeDilationType", timeDilationType);
-			instance2.Info((ELogModule)337, (ELogAuthor)46, "时停:由于在传送过程中，不执行假时停，只保存", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)340, (ELogAuthor)46, "时停:由于在传送过程中，不执行假时停，只保存", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		float num = 1f;
@@ -6195,7 +6194,7 @@ public class IosAuditController : ControllerBase
 		buffer3[0] = ("finalDilation", num);
 		buffer3[1] = ("finalDilationWithoutPause", num2);
 		buffer3[2] = ("Time.OriginTimeDilation", Time.Instance.OriginTimeDilation);
-		instance3.Info((ELogModule)337, (ELogAuthor)55, "时停:假时停计算后的值", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)340, (ELogAuthor)55, "时停:假时停计算后的值", (ReadOnlySpan<(string, object)>)buffer3);
 		if (TickSystem.Instance.IsSetPaused && !TickSystem.Instance.IsPaused)
 		{
 			GameModeModel.Instance.SetCacheTimeDilationValue(num);
@@ -6219,7 +6218,7 @@ public class IosAuditController : ControllerBase
 		EffectEnvironment.Instance.GlobalTimeScale = finalDilation;
 		TimeStopPush val = TimeStopPush.Create();
 		val.TimeDilation = finalDilation;
-		Net.Instance.Send((EPushMessageId)16707, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)23501, (IMessage)(object)val);
 		if (finalDilation == 0f)
 		{
 			EventSystem.Instance.Emit(EEventName.PauseGame, 1);
@@ -6287,7 +6286,7 @@ public class IosAuditController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PhysicalMemory", flag2);
 			buffer[1] = ("totalMemoryGB", physicalGBRam);
-			instance.Info((ELogModule)337, (ELogAuthor)95, "判断Android低内存", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)340, (ELogAuthor)95, "判断Android低内存", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		RenderModuleController.Instance.SetWorldPartitionDataLayerState("DatalayerRuntime_HideInLowMemDevice", !flag);
 		if (((sceneInformation != null) ? sceneInformation.DataLayers : null) == null)
@@ -6300,7 +6299,7 @@ public class IosAuditController : ControllerBase
 			Nullable config = ConfigDataLayerConfigById.GetConfig(dataLayer2, true);
 			if (!config.HasValue)
 			{
-				Log.Instance.Error((ELogModule)337, (ELogAuthor)3, "加载场景:加载DataLayer失败,不存在的配置Id", new ReadOnlySpan<(string, object)>(("DataLayerId:", (object)dataLayer2)));
+				Log.Instance.Error((ELogModule)340, (ELogAuthor)3, "加载场景:加载DataLayer失败,不存在的配置Id", new ReadOnlySpan<(string, object)>(("DataLayerId:", (object)dataLayer2)));
 				continue;
 			}
 			DataLayerConfig value = config.Value;
@@ -6315,7 +6314,7 @@ public class IosAuditController : ControllerBase
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)337, (ELogAuthor)3, "加载场景:加载DataLayer", new ReadOnlySpan<(string, object)>(("DataLayer", (object)dataLayer)));
+				Log.Instance.Info((ELogModule)340, (ELogAuthor)3, "加载场景:加载DataLayer", new ReadOnlySpan<(string, object)>(("DataLayer", (object)dataLayer)));
 				ActivateDataLayer(dataLayer);
 			}
 		}
@@ -6341,7 +6340,7 @@ public class IosAuditController : ControllerBase
 	{
 		ChangeDataLayerFinishRequest val = ChangeDataLayerFinishRequest.Create();
 		val.InstId = instId;
-		Net.Instance.Call((ERequestMessageId)16648, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21449, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -6350,7 +6349,7 @@ public class IosAuditController : ControllerBase
 			ChangeDataLayerFinishResponse val2 = (ChangeDataLayerFinishResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20475);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29509);
 			}
 		}), 0);
 	}
@@ -6371,7 +6370,7 @@ public class IosAuditController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("AreaId", key);
 				buffer[1] = ("MpcData", mpcData);
-				instance.Error((ELogModule)337, (ELogAuthor)30, "加载场景: 未配置对应区域的MPCData", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)340, (ELogAuthor)30, "加载场景: 未配置对应区域的MPCData", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -6389,7 +6388,7 @@ public class IosAuditController : ControllerBase
 			{
 				if (data == null || !((UnrealObject)data).IsValid())
 				{
-					Log.Instance.Error((ELogModule)337, (ELogAuthor)30, "加载场景: MPCData无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)340, (ELogAuthor)30, "加载场景: MPCData无效", default(ReadOnlySpan<(string, object)>));
 					GameModeModel.Instance.MaterialParameterCollectionMap[inPath] = true;
 					CheckMaterialParameterCollectionLoaded();
 				}
@@ -6466,7 +6465,7 @@ public class IosAuditController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("dataLayers", (dataLayerLabels != null && dataLayerLabels.Num() > 0) ? ((object)dataLayerLabels.Get(0)/*cast due to constrained. prefix*/).ToString() : null);
 		buffer[1] = ("targetGrids", (targetGrids != null && targetGrids.Num() > 0) ? ((object)targetGrids.Get(0)/*cast due to constrained. prefix*/).ToString() : null);
-		instance.Info((ELogModule)81, (ELogAuthor)61, "[CheckTargetStreamingCompleted] 检测参数", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)61, "[CheckTargetStreamingCompleted] 检测参数", (ReadOnlySpan<(string, object)>)buffer);
 		bool isCheckingPhysics = false;
 		int streamingStuckLogInternal = 0;
 		TimerHandle timerId = null;
@@ -6475,7 +6474,7 @@ public class IosAuditController : ControllerBase
 			Func<bool>? func = abortCheckCondition;
 			if (func != null && func())
 			{
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "检查加载场景提前结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "检查加载场景提前结束", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -6494,7 +6493,7 @@ public class IosAuditController : ControllerBase
 					isCheckingPhysics = checkPhysics;
 					if (isCheckingPhysics)
 					{
-						Log.Instance.Info((ELogModule)337, (ELogAuthor)61, "加载场景:检测场景物理体(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)340, (ELogAuthor)61, "加载场景:检测场景物理体(开始)", default(ReadOnlySpan<(string, object)>));
 					}
 				}
 				if (isCheckingPhysics)
@@ -6504,7 +6503,7 @@ public class IosAuditController : ControllerBase
 						TimerStreamingStuckLog(isCheckingPhysics);
 						return;
 					}
-					Log.Instance.Info((ELogModule)337, (ELogAuthor)61, "加载场景:检测场景物理体(结束)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)340, (ELogAuthor)61, "加载场景:检测场景物理体(结束)", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			if (timerId != null)
@@ -6535,7 +6534,7 @@ public class IosAuditController : ControllerBase
 	public void InitStreamingSources()
 	{
 		GameModeModel instance = GameModeModel.Instance;
-		if (UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition && instance.BornLocation.HasValue)
+		if (UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition && instance.BornLocation.HasValue)
 		{
 			instance.InitStreamingSources();
 		}
@@ -6591,7 +6590,7 @@ public class IosAuditController : ControllerBase
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Expected Obj, but got Unknown
-		if (UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
+		if (UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
 		{
 			UWorldPartitionSubsystem val = (UWorldPartitionSubsystem)UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UWorldPartitionSubsystem.StaticClass()));
 			if (val != null && ((UnrealObject)val).IsValid())
@@ -6626,7 +6625,7 @@ public class IosAuditController : ControllerBase
 			worldPartitionSubsystem.IsRenderAssetsStreamingCompleted(ref querySource, false, false, true);
 			if (raiseError == true)
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)61, "检查渲染资源(异常结束)", new ReadOnlySpan<(string, object)>(("是否超时:", (object)false)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)61, "检查渲染资源(异常结束)", new ReadOnlySpan<(string, object)>(("是否超时:", (object)false)));
 			}
 		}
 	}
@@ -6692,7 +6691,7 @@ public class IosAuditController : ControllerBase
 		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		AWorldSettings val = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
+		AWorldSettings val = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
 		DeviceRenderFeature valueOrDefault;
 		Nullable currentDeviceRenderFeature;
 		if (val == null || !val.bEnableWorldPartition)
@@ -6713,7 +6712,7 @@ public class IosAuditController : ControllerBase
 				num = valueOrDefault.StreamLevel;
 			}
 			reference = ("streamLevel", num);
-			instance.Info((ELogModule)81, (ELogAuthor)3, "UpdateStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)3, "UpdateStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		currentDeviceRenderFeature = GameSettingsDeviceRender.Instance.GetCurrentDeviceRenderFeature();
@@ -6738,7 +6737,7 @@ public class IosAuditController : ControllerBase
 		buffer2[1] = ("modifyQualityLevelStreamingValue", text);
 		buffer2[2] = ("curStreamingQualityLevel", text2);
 		buffer2[3] = ("streamLevel", num3);
-		instance2.Info((ELogModule)81, (ELogAuthor)3, "UpdateStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)83, (ELogAuthor)3, "UpdateStreamingQualityLevel", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	private void LoadAssetAsyncInternal(string path, EResourceLoadPriority priority, Action<bool, string, UObject?> loadCallback)

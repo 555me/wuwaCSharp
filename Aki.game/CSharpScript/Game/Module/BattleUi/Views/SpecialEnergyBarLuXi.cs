@@ -388,12 +388,12 @@ public class SpecialEnergyBarLuXi : SpecialEnergyBarBase
 		{
 			float currentValue = AttributeComponent.GetCurrentValue((EAttributeType)64);
 			float currentValue2 = AttributeComponent.GetCurrentValue((EAttributeType)63);
-			float targetPercent = 0f;
+			float percent = 0f;
 			if (currentValue2 > 0f)
 			{
-				targetPercent = currentValue / currentValue2;
+				percent = currentValue / currentValue2;
 			}
-			WeakPercentMachine.SetTargetPercent(targetPercent);
+			WeakPercentMachine.SetTargetPercent(percent);
 			OnWeakPercentChanged();
 		}
 	}
@@ -438,7 +438,7 @@ public class SpecialEnergyBarLuXi : SpecialEnergyBarBase
 
 	protected override void OnStart()
 	{
-		WeakPercentMachine.Duration = RedConfig.ExtraFloatParams[0] * 1000f;
+		WeakPercentMachine.Init(0f, RedConfig.ExtraFloatParams[0] * 1000f);
 		LineFlowDensityCurveAsset = ResourceSystem.Instance.Load<UCurveFloat>(UiResourceConfig.Instance.GetResourcePath("Curve_LIneFlow01_Luxi"), "js_undefined");
 		LineFlowIntensityCurveAsset = ResourceSystem.Instance.Load<UCurveFloat>(UiResourceConfig.Instance.GetResourcePath("Curve_LIneFlow02_Luxi"), "js_undefined");
 		InitTweenAnim(13);

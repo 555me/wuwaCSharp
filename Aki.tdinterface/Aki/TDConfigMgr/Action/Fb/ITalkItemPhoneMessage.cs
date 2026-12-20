@@ -19,6 +19,10 @@ public class ITalkItemPhoneMessage : ITalkItem
 
 	private bool _OptionsInited;
 
+	private ITalkOptionHintText? _OptionHintTextCache;
+
+	private bool _OptionHintTextInited;
+
 	private PlayMontage? _MontageCache;
 
 	private bool _MontageInited;
@@ -248,6 +252,20 @@ public class ITalkItemPhoneMessage : ITalkItem
 				_OptionsCache.Add(ITalkOption.Create(Instance.Options(i)));
 			}
 			return _OptionsCache;
+		}
+	}
+
+	public override ITalkOptionHintText? OptionHintText
+	{
+		get
+		{
+			if (_OptionHintTextInited)
+			{
+				return _OptionHintTextCache;
+			}
+			_OptionHintTextInited = true;
+			_OptionHintTextCache = ITalkOptionHintText.Create(Instance.OptionHintText);
+			return _OptionHintTextCache;
 		}
 	}
 

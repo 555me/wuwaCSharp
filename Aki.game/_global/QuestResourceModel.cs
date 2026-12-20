@@ -86,9 +86,9 @@ public class QuestResourceModel : ModelBase
 				}
 				if (!questResourceModel.LoginQuestsInitialed || !questResourceModel.LoginFinishedQuestsInitialed)
 				{
-					Log.Instance.Warn((ELogModule)105, (ELogAuthor)71, "检查任务数据，登录任务数据还没有准备好", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)107, (ELogAuthor)71, "检查任务数据，登录任务数据还没有准备好", default(ReadOnlySpan<(string, object)>));
 					ClientPullResourcePackageRequest val2 = ClientPullResourcePackageRequest.Create();
-					val = Net.Instance.CallAsync((ERequestMessageId)28300, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)24217, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -98,7 +98,7 @@ public class QuestResourceModel : ModelBase
 					}
 					goto IL_00ad;
 				}
-				Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "检查任务数据，登录任务数据已经准备好", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "检查任务数据，登录任务数据已经准备好", default(ReadOnlySpan<(string, object)>));
 				result = true;
 				goto end_IL_000e;
 				IL_00ad:
@@ -172,7 +172,7 @@ public class QuestResourceModel : ModelBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "登录后，尝试检查任务数据", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "登录后，尝试检查任务数据", default(ReadOnlySpan<(string, object)>));
 					ResourceManagerController.Instance.ChangeHttpTickFrequency();
 					List<UniTask> list = new List<UniTask>();
 					questResourceModel.UserClickPromise = new CustomPromise();
@@ -274,7 +274,7 @@ public class QuestResourceModel : ModelBase
 					VideoResUpdate.Instance.SetVideoResPak((EVideoResSizeType)5, CS_0024_003C_003E8__locals8.toDoList);
 					CS_0024_003C_003E8__locals8.gender = PlayerInfoModel.Instance.GetPlayerGender();
 					CS_0024_003C_003E8__locals8.videoUpdater = VideoUpdateManager.Instance.GetVideoUpdater((EVideoResSizeType)5);
-					Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "开始 下载缺失视频", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "开始 下载缺失视频", default(ReadOnlySpan<(string, object)>));
 					if (questResourceModel.UpdateProxy == null)
 					{
 						questResourceModel.UpdateProxy = new QuestResourceUpdateProxy();
@@ -291,13 +291,13 @@ public class QuestResourceModel : ModelBase
 					}
 					goto IL_013e;
 				}
-				Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "没有任务需要检查", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "没有任务需要检查", default(ReadOnlySpan<(string, object)>));
 				questResourceModel.UserDownloadSuc();
 				goto end_IL_000e;
 				IL_013e:
 				val.GetResult();
 				questResourceModel.UpdateProxy = null;
-				Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "结束 下载缺失视频", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "结束 下载缺失视频", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:
 				[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass45_0._003C_003CTryCheckQuestResource_003Eg__DownloadVideo_007C2_003Ed))]
 				UniTask<IDoResult> DownloadVideo()
@@ -394,7 +394,7 @@ public class QuestResourceModel : ModelBase
 				}
 				if (questResourceModel.WaitUserConfirmNetworkTypePromise != null)
 				{
-					Log.Instance.Info((ELogModule)105, (ELogAuthor)40, "检查网络：等待用户确认蜂窝网络下载", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)107, (ELogAuthor)40, "检查网络：等待用户确认蜂窝网络下载", default(ReadOnlySpan<(string, object)>));
 					val = questResourceModel.WaitUserConfirmNetworkTypePromise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -410,12 +410,12 @@ public class QuestResourceModel : ModelBase
 				IL_009c:
 				if (!val.GetResult())
 				{
-					Log.Instance.Info((ELogModule)105, (ELogAuthor)40, "检查网络：用户拒绝蜂窝网络下载", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)107, (ELogAuthor)40, "检查网络：用户拒绝蜂窝网络下载", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)105, (ELogAuthor)40, "检查网络：用户同意蜂窝网络下载", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)107, (ELogAuthor)40, "检查网络：用户同意蜂窝网络下载", default(ReadOnlySpan<(string, object)>));
 					result = true;
 				}
 				end_IL_000e:;
@@ -508,7 +508,7 @@ public class QuestResourceModel : ModelBase
 		IReadOnlyList<QuestRefVideoConfig> configList = ConfigQuestRefVideoConfigAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)39, "找不到任务视频对照配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)39, "找不到任务视频对照配置", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		HashSet<string> hashSet = new HashSet<string>();
@@ -567,7 +567,7 @@ public class QuestResourceModel : ModelBase
 		VideoResUpdate.Instance.SetAllSpecialVideoResPak((EVideoResSizeType)4, new List<string>(hashSet));
 		VideoResUpdate.Instance.CheckVideoManifestsData();
 		UserFirstSelectedVideoUpdate = LauncherStorageLib.Instance.GetDeviceSaved<int>((ELauncherStorageDeviceKey)17, 0);
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "用户最初选择任务资源状态", new ReadOnlySpan<(string, object)>(("state", (object)UserFirstSelectedVideoUpdate)));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "用户最初选择任务资源状态", new ReadOnlySpan<(string, object)>(("state", (object)UserFirstSelectedVideoUpdate)));
 		return true;
 	}
 
@@ -589,7 +589,7 @@ public class QuestResourceModel : ModelBase
 		{
 			LoginQuests.Add(item);
 		}
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "收到登录任务通知，填充任务视频检查数据", new ReadOnlySpan<(string, object)>(("questIds", (object)LoginQuests)));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "收到登录任务通知，填充任务视频检查数据", new ReadOnlySpan<(string, object)>(("questIds", (object)LoginQuests)));
 		LoginQuestsInitialed = true;
 	}
 
@@ -600,7 +600,7 @@ public class QuestResourceModel : ModelBase
 		{
 			LoginFinishedQuests.Add(item);
 		}
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "收到登录任务通知，填充已完成任务视频检查数据", new ReadOnlySpan<(string, object)>(("questIds", (object)LoginFinishedQuests)));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "收到登录任务通知，填充已完成任务视频检查数据", new ReadOnlySpan<(string, object)>(("questIds", (object)LoginFinishedQuests)));
 		LoginFinishedQuestsInitialed = true;
 	}
 
@@ -709,7 +709,7 @@ public class QuestResourceModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)39, "检查任务数据点击回调错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)39, "检查任务数据点击回调错误", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -721,7 +721,7 @@ public class QuestResourceModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)39, "检查任务下载回调错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)39, "检查任务下载回调错误", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -733,7 +733,7 @@ public class QuestResourceModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)39, "检查任务硬盘不足回调错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)39, "检查任务硬盘不足回调错误", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -745,7 +745,7 @@ public class QuestResourceModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)39, "检查任务网络异常回调错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)39, "检查任务网络异常回调错误", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -775,11 +775,11 @@ public class QuestResourceModel : ModelBase
 
 	private void OpenWaitNetworkTypeUserConfirm()
 	{
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)40, "检查网络: 打开蜂窝网络下载同意弹窗", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)40, "检查网络: 打开蜂窝网络下载同意弹窗", default(ReadOnlySpan<(string, object)>));
 		CustomPromise<bool> waitUserConfirmNetworkTypePromise = WaitUserConfirmNetworkTypePromise;
 		if (waitUserConfirmNetworkTypePromise != null && waitUserConfirmNetworkTypePromise.IsPending)
 		{
-			Log.Instance.Warn((ELogModule)105, (ELogAuthor)40, "检查网络: 已存在蜂窝网络下载同意弹窗的Promise, 不重复打开", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)107, (ELogAuthor)40, "检查网络: 已存在蜂窝网络下载同意弹窗的Promise, 不重复打开", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		WaitUserConfirmNetworkTypePromise = new CustomPromise<bool>();
@@ -791,7 +791,7 @@ public class QuestResourceModel : ModelBase
 		{
 			if (!success)
 			{
-				Log.Instance.Error((ELogModule)105, (ELogAuthor)40, "检查网络: 蜂窝网络下载同意弹窗打开失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)107, (ELogAuthor)40, "检查网络: 蜂窝网络下载同意弹窗打开失败", default(ReadOnlySpan<(string, object)>));
 				OnCancelOrClose();
 			}
 			else
@@ -834,7 +834,7 @@ public class QuestResourceModel : ModelBase
 
 	private void CloseWaitNetworkTypeUserConfirm(bool bConfirm)
 	{
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)40, "检查网络: 程序主动关闭蜂窝网络下载同意弹窗", new ReadOnlySpan<(string, object)>(("bConfirm", (object)bConfirm)));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)40, "检查网络: 程序主动关闭蜂窝网络下载同意弹窗", new ReadOnlySpan<(string, object)>(("bConfirm", (object)bConfirm)));
 		CustomPromise<bool> waitUserConfirmNetworkTypePromise = WaitUserConfirmNetworkTypePromise;
 		WaitUserConfirmNetworkTypePromise = null;
 		ConfirmBoxController.Instance.CloseNetWorkConfirmBoxView(WaitUserConfirmNetworkTypeViewId);
@@ -889,12 +889,12 @@ public class QuestResourceModel : ModelBase
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 		if (response == null)
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)71, "检查任务数据，拉取登录任务数据失败，response为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)71, "检查任务数据，拉取登录任务数据失败，response为空", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if ((int)response.ErrorId != 0)
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)71, "检查任务数据，拉取登录任务数据失败", new ReadOnlySpan<(string, object)>(("errCode", (object)response.ErrorId)));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)71, "检查任务数据，拉取登录任务数据失败", new ReadOnlySpan<(string, object)>(("errCode", (object)response.ErrorId)));
 			return false;
 		}
 		int[] array = new int[response.NeedConfirmQuestIds.Count];
@@ -929,7 +929,7 @@ public class QuestResourceModel : ModelBase
 			buffer[0] = ("questId", item5.Key);
 			buffer[1] = ("isQuestFinished", flag);
 			buffer[2] = ("isLoginFinished", flag2);
-			instance.Info((ELogModule)105, (ELogAuthor)71, "CalcPrepareResource Female", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)107, (ELogAuthor)71, "CalcPrepareResource Female", (ReadOnlySpan<(string, object)>)buffer);
 			if (flag || flag2)
 			{
 				continue;
@@ -953,7 +953,7 @@ public class QuestResourceModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("needSize", item);
 		buffer2[1] = ("savedSize", item2);
-		instance2.Info((ELogModule)105, (ELogAuthor)39, "VideoDown CalcPrepareRes Female", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)107, (ELogAuthor)39, "VideoDown CalcPrepareRes Female", (ReadOnlySpan<(string, object)>)buffer2);
 		HashSet<string> hashSet2 = new HashSet<string>();
 		foreach (KeyValuePair<int, List<string>> item7 in MaleQuestRef)
 		{
@@ -964,7 +964,7 @@ public class QuestResourceModel : ModelBase
 			buffer3[0] = ("questId", item7.Key);
 			buffer3[1] = ("isQuestFinished", flag3);
 			buffer3[2] = ("isLoginFinished", flag4);
-			instance3.Info((ELogModule)105, (ELogAuthor)71, "CalcPrepareResource Male", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)107, (ELogAuthor)71, "CalcPrepareResource Male", (ReadOnlySpan<(string, object)>)buffer3);
 			if (flag3 || flag4)
 			{
 				continue;
@@ -988,7 +988,7 @@ public class QuestResourceModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 		buffer4[0] = ("needSize", item3);
 		buffer4[1] = ("savedSize", item4);
-		instance4.Info((ELogModule)105, (ELogAuthor)39, "VideoDown CalcPrepareRes Male", (ReadOnlySpan<(string, object)>)buffer4);
+		instance4.Info((ELogModule)107, (ELogAuthor)39, "VideoDown CalcPrepareRes Male", (ReadOnlySpan<(string, object)>)buffer4);
 		UseCachePrepareResourceSize = true;
 	}
 
@@ -1071,7 +1071,7 @@ public class QuestResourceModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("inputVideos", videoIds);
 		buffer[1] = ("outputVideos", list);
-		instance.Info((ELogModule)105, (ELogAuthor)71, "过滤已完成任务视频", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)107, (ELogAuthor)71, "过滤已完成任务视频", (ReadOnlySpan<(string, object)>)buffer);
 		return list;
 	}
 

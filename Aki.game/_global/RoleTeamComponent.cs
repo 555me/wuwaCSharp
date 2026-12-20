@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Character.BaseCharacter;
+using AkiClient.Game.Aki.Character.BaseCharacter.Camera;
 using AkiClient.Game.Aki.Character.Role.Common;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using CSharpScript.Game;
@@ -68,6 +69,14 @@ public class RoleTeamComponent : EntityComponent
 
 	private ITagTask? IsStiffTagTask;
 
+	private ITagTask? AiNotHideTagTask;
+
+	private ITagTask? AiIsStiffTagTask;
+
+	private ITagTask? AiPossessTagTask;
+
+	private ITagTask? CanAiPossessTagTask;
+
 	private int QuitEffectHandle;
 
 	private TimerHandle? WaitQuitEffectTimer;
@@ -81,6 +90,18 @@ public class RoleTeamComponent : EntityComponent
 	private readonly Rotator TempRotator = Rotator.Create();
 
 	private readonly Quat TempQuat = Quat.Create(0.0, 0.0, 0.0, 1.0);
+
+	private bool ShouldRestoreMoveState;
+
+	private TEnumAsByte<EMovementMode> CachedMoveMode;
+
+	private byte CachedCustomMoveMode;
+
+	[StaticVariableRuleIgnore]
+	private static readonly float DetectHeight = 50f;
+
+	[StaticVariableRuleIgnore]
+	private static readonly int[] TagsShouldClearWhenGoDown = new int[1] { GameplayTagDefine.EGameplayTagId["角色.Common.寻路模式"] };
 
 	public override bool NeedInitInternal => true;
 
@@ -135,6 +156,16 @@ public class RoleTeamComponent : EntityComponent
 
 	protected override void OnPostActivate()
 	{
+		ListenForAiPossessTag();
+		if (ShouldAiPossessWhenActive() && ActorComp.IsAutonomousProxy)
+		{
+			DelayOutOfControl = false;
+			if (TrySetControlByAi("ai possess when active", sync: true))
+			{
+				EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoBattleWithAi);
+			}
+			return;
+		}
 		RefreshTeamTag();
 		if (DelayOutOfControl)
 		{
@@ -143,23 +174,95 @@ public class RoleTeamComponent : EntityComponent
 		}
 	}
 
+	protected void ListenForAiPossessTag()
+	{
+		if (!ActorComp.IsAutonomousProxy)
+		{
+			return;
+		}
+		AiPossessTagTask = TagComponent.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["角色.Common.入队Ai接管"], (int tagId, bool tagExist) =>
+		{
+			if (tagExist && (GetTeamState() == ETeamState.UnderStage || GetTeamState() == ETeamState.OnStageWithoutControl))
+			{
+				GoBattleWithAi();
+			}
+		});
+		CanAiPossessTagTask = TagComponent.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["角色.Common.Ai可接管"], (int tagId, bool tagExist) =>
+		{
+			if (GetTeamState() != ETeamState.OnStage)
+			{
+				if (!tagExist && GetTeamState() == ETeamState.OnStageWithAi)
+				{
+					OnGoDownAction();
+				}
+				else if (tagExist && GetTeamState() != ETeamState.OnStageWithAi)
+				{
+					BaseTagComponent? tagComponent = TagComponent;
+					if (tagComponent != null && tagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.入队Ai接管"]))
+					{
+						GoBattleWithAi();
+					}
+				}
+			}
+		});
+	}
+
+	private void GoBattleWithAi()
+	{
+		if (GetTeamState() != ETeamState.OnStageWithAi && CanPossessedByAi())
+		{
+			EntityHandle entityHandle = SceneTeamModel.Instance.GetCurrentTeamItem?.EntityHandle;
+			bool? flag;
+			if (entityHandle == null)
+			{
+				flag = null;
+			}
+			else
+			{
+				WorldEntity? entity = entityHandle.Entity;
+				flag = ((entity == null) ? ((bool?)null) : ((Entity)entity).GetComponent<BaseTagComponent>()?.HasAllTag(new int[2]
+				{
+					GameplayTagDefine.EGameplayTagId["行为状态.位置状态.空中"],
+					GameplayTagDefine.EGameplayTagId["行为状态.动作状态.特殊滚动"]
+				}));
+			}
+			bool? flag2 = flag;
+			bool valueOrDefault = flag2 == true;
+			RefreshPosition(entityHandle, valueOrDefault, allowRefresh: true, forceInherit: false, doHeightDetect: false);
+			if (TrySetControlByAi("Tag添加", sync: true))
+			{
+				EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoBattleWithAi);
+			}
+		}
+	}
+
 	protected override bool OnEnd()
 	{
+		AiPossessTagTask?.EndTask();
+		AiPossessTagTask = null;
+		CanAiPossessTagTask?.EndTask();
+		CanAiPossessTagTask = null;
+		ShouldRestoreMoveState = false;
 		ClearWaiters();
 		return true;
 	}
 
-	private void ClearWaiters()
+	private void ClearTagWaiters()
 	{
 		NotHideTagTask?.EndTask();
 		NotHideTagTask = null;
 		IsStiffTagTask?.EndTask();
 		IsStiffTagTask = null;
-		if (WaitQuitEffectTimer != null)
-		{
-			TimerSystem.Instance.Remove(WaitQuitEffectTimer);
-			WaitQuitEffectTimer = null;
-		}
+		AiNotHideTagTask?.EndTask();
+		AiNotHideTagTask = null;
+		AiIsStiffTagTask?.EndTask();
+		AiIsStiffTagTask = null;
+	}
+
+	private void ClearWaiters()
+	{
+		ClearTagWaiters();
+		InterruptDisableWithEffect();
 	}
 
 	public bool NeedSyncTransform()
@@ -167,7 +270,7 @@ public class RoleTeamComponent : EntityComponent
 		return !InheritedTransform;
 	}
 
-	public static void OnChangeRole(EntityHandle? lastRole, EntityHandle newRole, bool useGoBattleSkill, double coolDownTime, bool goDownWaitSkillEnd, bool allowRefreshTransform, bool forceInheritTransform)
+	public static void OnChangeRole(EntityHandle? lastRole, EntityHandle newRole, bool useGoBattleSkill, double coolDownTime, bool goDownWaitSkillEnd, bool allowRefreshTransform, bool forceInheritTransform, bool aiPossessWhenGoDown)
 	{
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
@@ -224,7 +327,7 @@ public class RoleTeamComponent : EntityComponent
 		BaseTagComponent baseTagComponent = roleTeamComponent?.TagComponent;
 		if (baseTagComponent != null)
 		{
-			flag2 = baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.攀爬"]) || baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]);
+			flag2 = baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.攀爬"]) || baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]) || baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.机甲通用.状态.水中"]);
 			specialRollInAir = baseTagComponent.HasAllTag(new int[2]
 			{
 				GameplayTagDefine.EGameplayTagId["行为状态.位置状态.空中"],
@@ -247,22 +350,101 @@ public class RoleTeamComponent : EntityComponent
 			component.RoleSceneInteractComp?.SetDataFromOldRole(lastRole);
 			roleTeamComponent.ManipulateInteractComp?.ClearTarget();
 			roleTeamComponent.ClearMovePlatformAttach();
-			if (flag || !roleTeamComponent.TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.切人不隐藏"]))
+			bool num = (roleTeamComponent.ShouldAiPossessWhenGoDown() | aiPossessWhenGoDown) && CharacterUtils.CanEntityPossessedByAi(lastRole) && !SceneTeamController.Instance.IsAiPossessDisabledByOnline();
+			bool flag3 = roleTeamComponent.TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.切人不隐藏"]);
+			if (!num && (flag || !flag3))
 			{
 				roleTeamComponent.SkillComp.StopGroup1Skill("RoleTeamComponent.OnChangeRole");
 			}
-			bool skill = roleTeamComponent.TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]) && !roleTeamComponent.SkillComp.IsMainSkillReadyEnd;
-			RoleInheritComponent.StateInherit(roleTeamComponent.InheritComp, component.InheritComp, component.QteComp.IsInQte ? ERoleInheritType.QTE : ERoleInheritType.NORMAL, skill);
-			roleTeamComponent.GoDown(flag);
+			RoleInheritComponent.StateInherit(skill: roleTeamComponent.TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]) && !roleTeamComponent.SkillComp.IsMainSkillReadyEnd, last: roleTeamComponent.InheritComp, newly: component.InheritComp, inheritType: component.QteComp.IsInQte ? ERoleInheritType.QTE : ERoleInheritType.NORMAL);
+			if (num)
+			{
+				roleTeamComponent.GoDownWithAi(flag);
+			}
+			else
+			{
+				roleTeamComponent.GoDown(flag);
+			}
 			roleTeamComponent.CommitChangeRoleCoolDown(coolDownTime);
 		}
+		ETeamState? eTeamState = component?.GetTeamState();
 		bool forceInherit = flag2 | forceInheritTransform | flag;
-		component.RefreshPosition(lastRole, specialRollInAir, allowRefreshTransform, forceInherit);
-		component.GoBattle(!flag2 & useGoBattleSkill);
+		bool? flag4;
+		if (roleTeamComponent == null)
+		{
+			flag4 = null;
+		}
+		else
+		{
+			Entity entity4 = ((EntityComponent)roleTeamComponent).Entity;
+			flag4 = ((entity4 == null) ? ((bool?)null) : entity4.GetComponent<CreatureDataComponent>()?.IsMecha());
+		}
+		bool? flag5 = flag4;
+		bool? flag6;
+		if (component == null)
+		{
+			flag6 = null;
+		}
+		else
+		{
+			Entity entity5 = ((EntityComponent)component).Entity;
+			flag6 = ((entity5 == null) ? ((bool?)null) : entity5.GetComponent<CreatureDataComponent>()?.IsMecha());
+		}
+		bool doHeightDetect = flag5 != flag6;
+		component.RefreshPosition(lastRole, specialRollInAir, allowRefreshTransform, forceInherit, doHeightDetect);
+		component.GoBattle(!flag2 & useGoBattleSkill, doHeightDetect);
+		FightCameraLogicComponent component2 = ((Entity)CameraController.Instance.MainModel.FightCamera).GetComponent<FightCameraLogicComponent>();
+		if (component != null && component.TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.QTE"]) == true)
+		{
+			component2.ResetArmLocation(fading: true, component2.CameraLocationFadeTime, component2.DefaultCurveConfigs.GetValueOrDefault(EFightCameraDefault.QTE技能切人相机平滑曲线));
+		}
+		else if (component != null && component.GoBattleSkill)
+		{
+			component2.ResetArmLocation(fading: true, component2.CameraLocationFadeTime, component2.DefaultCurveConfigs.GetValueOrDefault(EFightCameraDefault.入场技切人相机平滑曲线));
+		}
+		else if (eTeamState == ETeamState.OnStageWithAi || eTeamState == ETeamState.OnStageWithoutControl)
+		{
+			component2.ResetArmLocation(fading: true, component2.CameraLocationFadeTime, component2.DefaultCurveConfigs.GetValueOrDefault(EFightCameraDefault.切场上角色时相机平滑曲线));
+		}
+	}
+
+	public void OnGoDownAction()
+	{
+		ETeamGroupType valueOrDefault = SceneTeamModel.Instance.CurrentGroupType.GetValueOrDefault();
+		bool flag = SceneTeamDefine.needInheritTypeSet.Contains(valueOrDefault);
+		CharacterSkillComponent skillComp = SkillComp;
+		if (skillComp != null && skillComp.CurrentSkill != null && !skillComp.IsMainSkillReadyEnd)
+		{
+			EntityHandle entityHandle = skillComp.SkillTarget;
+			if (entityHandle == null && FormationDataController.Instance.GlobalIsInFight)
+			{
+				CharacterLockOnComponent? lockOnComp = LockOnComp;
+				lockOnComp?.DetectSoftLockTarget(new SkillTargetImpl());
+				entityHandle = lockOnComp?.GetCurrentTarget();
+			}
+			CharacterBuffComponent buffComponent = BuffComponent;
+			if (entityHandle != null && buffComponent != null && buffComponent.HasBuffAuthority())
+			{
+				buffComponent.AddBuff(1101006002L, new AddBuffParam
+				{
+					InstigatorId = buffComponent.CreatureDataId,
+					Reason = "战斗换人"
+				});
+			}
+		}
+		Log.Instance.Info((ELogModule)43, (ELogAuthor)114, "角色下场", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		ManipulateInteractComp?.ClearTarget();
+		ClearMovePlatformAttach();
+		if (flag || !TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.切人不隐藏"]))
+		{
+			SkillComp.StopGroup1Skill("RoleTeamComponent.OnChangeRole");
+		}
+		GoDown(flag, useEffect: true);
 	}
 
 	private void PerformPossess()
 	{
+		((EntityComponent)this).Entity.GetComponent<CharacterAiComponent>()?.SetAiEnableByPlayerControl(enable: false);
 		AController characterController = (AController)(object)Global.CharacterController;
 		TsBaseCharacter actor = ActorComp.Actor;
 		Log instance = Log.Instance;
@@ -272,6 +454,7 @@ public class RoleTeamComponent : EntityComponent
 		instance.Info((ELogModule)35, (ELogAuthor)114, "RoleTeam PerformPossess", (ReadOnlySpan<(string, object)>)buffer);
 		if ((object)characterController.Pawn != actor)
 		{
+			CacheSpecialMoveMode();
 			((UActorComponent)((ACharacter)actor).Mesh).AddTickPrerequisiteActor((AActor)(object)characterController);
 			characterController.Possess((APawn)(object)actor);
 			MoveComp.StopMove(isStop: false, "RoleTeamComponent.PerformPossess");
@@ -280,14 +463,59 @@ public class RoleTeamComponent : EntityComponent
 			{
 				InputComp?.SetActive(value: true);
 			}
+			RestoreSpecialMoveState();
 		}
 	}
 
-	private void RefreshPosition(EntityHandle? lastRole, bool specialRollInAir, bool allowRefresh, bool forceInherit)
+	private void CacheSpecialMoveMode()
 	{
-		//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0240: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		CharacterActorComponent? actorComp = ActorComp;
+		UCharacterMovementComponent val = ((actorComp != null) ? ((ACharacter)actorComp.Actor).CharacterMovement : null);
+		if (val == null || !((UnrealObject)val).IsValid())
+		{
+			ShouldRestoreMoveState = false;
+			return;
+		}
+		bool flag = GetTeamState() == ETeamState.OnStageWithAi || GetTeamState() == ETeamState.OnStage;
+		bool flag2 = InputComp?.IsDisableByReason(EDisableInputReason.SpecialMove) ?? false;
+		ShouldRestoreMoveState = flag & flag2;
+		if (ShouldRestoreMoveState)
+		{
+			CachedCustomMoveMode = val.CustomMovementMode;
+			CachedMoveMode = val.MovementMode;
+		}
+	}
+
+	private void RestoreSpecialMoveState()
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		CharacterActorComponent? actorComp = ActorComp;
+		UCharacterMovementComponent val = ((actorComp != null) ? ((ACharacter)actorComp.Actor).CharacterMovement : null);
+		if (val == null || !((UnrealObject)val).IsValid())
+		{
+			ShouldRestoreMoveState = false;
+		}
+		if (ShouldRestoreMoveState)
+		{
+			ActorComp?.Actor.KuroSetMovementMode(new SetMovementModeInfo
+			{
+				Mode = TEnumAsByte<EMovementMode>.op_Implicit(CachedMoveMode),
+				CustomMode = CachedCustomMoveMode,
+				Context = "[RoleTeamComponent Restore Special Move State]"
+			});
+		}
+		ShouldRestoreMoveState = false;
+	}
+
+	private void RefreshPosition(EntityHandle? lastRole, bool specialRollInAir, bool allowRefresh, bool forceInherit, bool doHeightDetect)
+	{
+		//IL_02cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
 		InheritedTransform = false;
 		bool clearInputFacing = lastRole == null;
 		if (AutoRunModel.Instance.IsInLogicTreeGmMode())
@@ -323,9 +551,11 @@ public class RoleTeamComponent : EntityComponent
 			obj = ((entity != null) ? ((Entity)entity).GetComponent<BaseTagComponent>() : null);
 		}
 		BaseTagComponent baseTagComponent = (BaseTagComponent)obj;
-		if (baseTagComponent == null || !baseTagComponent.HasAnyTag((IEnumerable<int>)new int[4]
+		if (baseTagComponent == null || !baseTagComponent.HasAnyTag((IEnumerable<int>)new int[6]
 		{
 			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"],
+			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"],
+			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台"],
 			GameplayTagDefine.EGameplayTagId["角色.BaseRole.技能通用标识.幻象变身中"],
 			GameplayTagDefine.EGameplayTagId["角色.Common.切人不隐藏"],
 			GameplayTagDefine.EGameplayTagId["功能.功能制作.被击硬直时间"]
@@ -336,16 +566,33 @@ public class RoleTeamComponent : EntityComponent
 			return;
 		}
 		Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "人物上场，上个角色还在场，进行寻点", default(ReadOnlySpan<(string, object)>));
-		bool flag = specialRollInAir || (!baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.BUFF通用标识.切人强制地面寻点"]) && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.空中"]));
+		bool flag = baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.BUFF通用标识.切人强制地面寻点"]);
+		bool flag2 = specialRollInAir || (!flag && baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.空中"]));
+		if (doHeightDetect)
+		{
+			float? num;
+			if (lastRole == null)
+			{
+				num = null;
+			}
+			else
+			{
+				WorldEntity? entity2 = lastRole.Entity;
+				num = ((entity2 == null) ? ((float?)null) : ((Entity)entity2).GetComponent<BaseMoveComponent>()?.GetHeightAboveGround(DetectHeight));
+			}
+			float? num2 = num;
+			bool flag3 = num2.HasValue && num2 >= DetectHeight;
+			flag2 = (!flag & flag3) | flag2;
+		}
 		((EntityComponent)this).Entity.GetComponent<RoleQteComponent>().SetQtePosition(new IOffsetParam
 		{
-			Rotate = (flag ? 35f : 80f),
-			Length = (flag ? 150f : 200f),
-			Height = (flag ? (-100f) : 0f),
+			Rotate = (flag2 ? 35f : 80f),
+			Length = (flag2 ? 150f : 200f),
+			Height = (flag2 ? (-100f) : 0f),
 			ReferenceTarget = false,
-			QteType = (flag ? EQteType.InAir : EQteType.OnLand)
+			QteType = (flag2 ? EQteType.InAir : EQteType.OnLand)
 		});
-		EMovementMode mode = (EMovementMode)((!flag) ? 1 : 3);
+		EMovementMode mode = (EMovementMode)((!flag2) ? 1 : 3);
 		MoveComp?.ActorComp?.Actor.KuroSetMovementMode(new SetMovementModeInfo
 		{
 			Mode = mode,
@@ -402,6 +649,10 @@ public class RoleTeamComponent : EntityComponent
 			ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit((IVector)(object)ActorComp.ActorForwardProxy));
 		}
 		SceneTeamModel.Instance.SetLastTransform(null);
+		if (FixMechaFeetLocation(lastRole))
+		{
+			return true;
+		}
 		CharacterUnifiedStateComponent stateComp = StateComp;
 		CharacterFloatingComponent characterFloatingComponent = ((lastRole != null && lastRole.Valid) ? ((Entity)lastRole.Entity).GetComponent<CharacterFloatingComponent>() : null);
 		bool flag = characterFloatingComponent != null && ((EntityComponent)characterFloatingComponent).Valid && characterFloatingComponent.WasNearGround;
@@ -420,13 +671,13 @@ public class RoleTeamComponent : EntityComponent
 				CharacterFloatingComponent? floatingComp = FloatingComp;
 				if (floatingComp == null || !floatingComp.InFloatingState)
 				{
-					goto IL_0231;
+					goto IL_023c;
 				}
 			}
 			FixSwitchLocation("换人.悬浮修正", lastRole);
 		}
-		goto IL_0231;
-		IL_0231:
+		goto IL_023c;
+		IL_023c:
 		return true;
 	}
 
@@ -446,9 +697,46 @@ public class RoleTeamComponent : EntityComponent
 		ActorComp.FixSwitchLocation(context, showLog: true, ignoreHalfHeight: true, num);
 	}
 
-	private void GoBattle(bool useGoBattleSkill)
+	private bool FixMechaFeetLocation(EntityHandle? lastRole = null)
 	{
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		if (lastRole != null)
+		{
+			WorldEntity? entity = lastRole.Entity;
+			if (((entity != null) ? new bool?(((ObjectBase)entity).Valid) : ((bool?)null)) == true)
+			{
+				CreatureDataComponent component = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
+				if (component == null || !component.IsMecha())
+				{
+					if (lastRole != null)
+					{
+						WorldEntity? entity2 = lastRole.Entity;
+						if (((entity2 == null) ? ((bool?)null) : ((Entity)entity2).GetComponent<CreatureDataComponent>()?.IsMecha()) == true)
+						{
+							goto IL_0098;
+						}
+					}
+					return false;
+				}
+				goto IL_0098;
+			}
+		}
+		return false;
+		IL_0098:
+		if (ActorComp == null)
+		{
+			return false;
+		}
+		float halfHeight = ActorComp.HalfHeight;
+		float num = ((Entity)lastRole.Entity).GetComponent<CharacterActorComponent>()?.HalfHeight ?? 0f;
+		Vector actorLocationProxy = ActorComp.ActorLocationProxy;
+		ActorComp.SetActorLocation(new FVectorDouble(actorLocationProxy.X, actorLocationProxy.Y, actorLocationProxy.Z - (double)num + (double)halfHeight), "机甲换人，同步FeetLocation");
+		return true;
+	}
+
+	private void GoBattle(bool useGoBattleSkill, bool doHeightDetect)
+	{
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
 		if (QteComp.IsInQte)
 		{
 			GoBattleSkill = false;
@@ -459,14 +747,11 @@ public class RoleTeamComponent : EntityComponent
 			LockOnComp.DetectSoftLockTarget(new SkillTargetImpl());
 			EntityHandle currentTarget = LockOnComp.GetCurrentTarget();
 			bool flag2 = TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.后台"]);
-			GoBattleSkill = flag || ((useGoBattleSkill & flag2) && currentTarget != null);
+			bool flag3 = TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]);
+			GoBattleSkill = flag || (useGoBattleSkill && (flag2 | flag3) && currentTarget != null);
 		}
 		ClearWaiters();
-		int[] outGameRoleTags = CharacterUnifiedStateComponent.outGameRoleTags;
-		foreach (int value in outGameRoleTags)
-		{
-			TagComponent.RemoveTag(value);
-		}
+		ClearOutGameRoleTags();
 		SetTeamTag(ETeamState.OnStage);
 		if (!PlotModel.Instance.InSeamlessFormation)
 		{
@@ -476,6 +761,7 @@ public class RoleTeamComponent : EntityComponent
 		{
 			((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)1, true);
 		}
+		EnableByOutOfRange();
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoUpEnable);
 		TickProcessSystem.Instance.RegisterOnceTickProcess((ETickingGroup)5, true, (Action<float>)NextSpawnGoBattleMaterial);
 		ActorComp.KuroMoveAlongFloor(Vector.ZeroVector, 0f, "GoBattle");
@@ -485,7 +771,7 @@ public class RoleTeamComponent : EntityComponent
 		}
 		if (GoBattleSkill)
 		{
-			bool flag3 = StateComp.PositionState == ECharPositionState.Air;
+			bool flag4 = StateComp.PositionState == ECharPositionState.Air;
 			int num;
 			if (StateComp.PositionState == ECharPositionState.Floating)
 			{
@@ -496,8 +782,13 @@ public class RoleTeamComponent : EntityComponent
 			{
 				num = 0;
 			}
-			bool flag4 = (byte)num != 0;
-			ActorComp.Actor.FightCommand(flag3 | flag4);
+			bool flag5 = (byte)num != 0;
+			if (doHeightDetect)
+			{
+				float? num2 = ((EntityComponent)this).Entity.GetComponent<BaseMoveComponent>()?.GetHeightAboveGround(DetectHeight);
+				flag4 = flag4 || num2.GetValueOrDefault() >= DetectHeight;
+			}
+			ActorComp.Actor.FightCommand(flag4 | flag5);
 		}
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoUp);
 	}
@@ -544,7 +835,35 @@ public class RoleTeamComponent : EntityComponent
 		}
 	}
 
-	private void GoDown(bool forceGoDown)
+	public void ReplayExitSkillGoDown(EntityHandle myHandle)
+	{
+		if (!((EntityComponent)this).Entity.Active)
+		{
+			((EntityComponent)this).Entity.EnableByKey((EEntityDisableKey)1, true);
+			if (!((EntityComponent)this).Entity.Active)
+			{
+				((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)1, true);
+				Log.Instance.Info((ELogModule)43, (ELogAuthor)103, "延奏重放：解除GoDown后实体仍未激活，跳过退场技重放", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+				return;
+			}
+			EventSystem.Instance.Emit(EEventName.OnReplayExitSkillStart, ((ObjectBase)((EntityComponent)this).Entity).Id);
+		}
+		QteComp.UseExitSkill(myHandle);
+		ClearWaiters();
+		InterruptDisableWithEffect();
+		CharacterBuffComponent? buffComponent = BuffComponent;
+		if (buffComponent != null && buffComponent.HasBuffAuthority())
+		{
+			BuffComponent.AddBuff(1101006002L, new AddBuffParam
+			{
+				InstigatorId = BuffComponent.CreatureDataId,
+				Reason = "延奏重放退场技等待隐藏"
+			});
+		}
+		GoDown(forceGoDown: false);
+	}
+
+	private void GoDown(bool forceGoDown, bool useEffect = false)
 	{
 		bool flag = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.切人不隐藏"]) ?? false;
 		bool flag2 = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["功能.功能制作.被击硬直时间"]) ?? false;
@@ -552,12 +871,21 @@ public class RoleTeamComponent : EntityComponent
 		{
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "角色下场，立即隐藏", default(ReadOnlySpan<(string, object)>));
 			SetTeamTag(ETeamState.UnderStage);
-			((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)1, true);
 			ActorComp.RestoreDefaultController();
 			MoveComp?.StopAllAddMove();
+			if (useEffect)
+			{
+				DisableRoleWithEffect();
+				return;
+			}
+			((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)1, true);
 			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinish);
 			return;
 		}
+		AiIsStiffTagTask?.EndTask();
+		AiIsStiffTagTask = null;
+		AiNotHideTagTask?.EndTask();
+		AiNotHideTagTask = null;
 		Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "角色下场，等待切人不隐藏Tag、硬直时间Tag移除再隐藏角色", default(ReadOnlySpan<(string, object)>));
 		if (flag && NotHideTagTask == null)
 		{
@@ -598,6 +926,86 @@ public class RoleTeamComponent : EntityComponent
 		}
 	}
 
+	private void GoDownWithAi(bool forceGoDown, bool useEffect = false)
+	{
+		bool flag = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.切人不隐藏"]) ?? false;
+		bool flag2 = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["功能.功能制作.被击硬直时间"]) ?? false;
+		if (forceGoDown || (!flag && !flag2))
+		{
+			if (!TrySetControlByAi("go down with ai"))
+			{
+				Log.Instance.Info((ELogModule)43, (ELogAuthor)114, "角色下场，AI接管失败，隐藏", default(ReadOnlySpan<(string, object)>));
+				SetTeamTag(ETeamState.UnderStage);
+				ActorComp.RestoreDefaultController();
+				MoveComp?.StopAllAddMove();
+				if (useEffect)
+				{
+					DisableRoleWithEffect();
+					return;
+				}
+				((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)1, true);
+				EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinish);
+			}
+			else
+			{
+				EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinishWithAi);
+			}
+			return;
+		}
+		IsStiffTagTask?.EndTask();
+		IsStiffTagTask = null;
+		NotHideTagTask?.EndTask();
+		NotHideTagTask = null;
+		Log.Instance.Info((ELogModule)43, (ELogAuthor)114, "角色下场，等待切人不隐藏Tag、硬直时间Tag移除再使用Ai接管", default(ReadOnlySpan<(string, object)>));
+		if (flag && AiNotHideTagTask == null)
+		{
+			AiNotHideTagTask = TagComponent.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["角色.Common.切人不隐藏"], (int tagId, bool tagExist) =>
+			{
+				if (!tagExist)
+				{
+					AiNotHideTagTask?.EndTask();
+					AiNotHideTagTask = null;
+					TryGoDownWithAi();
+				}
+			});
+		}
+		if (flag2 && AiIsStiffTagTask == null)
+		{
+			AiIsStiffTagTask = TagComponent.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["功能.功能制作.被击硬直时间"], (int tagId, bool tagExist) =>
+			{
+				if (!tagExist)
+				{
+					AiIsStiffTagTask?.EndTask();
+					AiIsStiffTagTask = null;
+					TryGoDownWithAi();
+				}
+			});
+		}
+		SetTeamTag(ETeamState.OnStageWithAi);
+		ActorComp.RestoreDefaultController();
+		MoveComp?.StopAllAddMove();
+	}
+
+	private void TryGoDownWithAi()
+	{
+		bool flag = AiNotHideTagTask == null && AiIsStiffTagTask == null;
+		Log.Instance.Info((ELogModule)43, (ELogAuthor)114, "角色下场，尝试ai接管角色", new ReadOnlySpan<(string, object)>(("CanGoDown", (object)flag)));
+		if (!flag)
+		{
+			return;
+		}
+		if (TrySetControlByAi("go down with ai"))
+		{
+			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinishWithAi);
+			return;
+		}
+		Log.Instance.Warn((ELogModule)43, (ELogAuthor)114, "角色下场，AI接管失败，隐藏", new ReadOnlySpan<(string, object)>(("CanGoDown", (object)flag)));
+		if (SceneTeamModel.Instance.GetCurrentEntity?.Id != ((ObjectBase)((EntityComponent)this).Entity).Id)
+		{
+			DisableRoleWithEffect();
+		}
+	}
+
 	public void InterruptDisableWithEffect()
 	{
 		if (WaitQuitEffectTimer != null)
@@ -615,8 +1023,19 @@ public class RoleTeamComponent : EntityComponent
 
 	public void DisableRoleWithEffect()
 	{
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Expected Obj, but got Unknown
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Expected Obj, but got Unknown
+		BaseTagComponent? tagComponent = TagComponent;
+		if (tagComponent != null && tagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.禁用下场特效"]))
+		{
+			DisableRoleWithoutEffect();
+			return;
+		}
+		if (!((EntityComponent)this).Entity.Active)
+		{
+			DisableRoleWithoutEffect();
+			return;
+		}
 		if (WaitQuitEffectTimer != null)
 		{
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "角色下场，正在播放特效等待隐藏", default(ReadOnlySpan<(string, object)>));
@@ -677,7 +1096,7 @@ public class RoleTeamComponent : EntityComponent
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinish);
 	}
 
-	private void CommitChangeRoleCoolDown(double coolDown)
+	public void CommitChangeRoleCoolDown(double coolDown)
 	{
 		double num = coolDown * 1000.0;
 		ChangeRoleCdEndTime = num + Time.Instance.PlayerWorldTime;
@@ -710,6 +1129,10 @@ public class RoleTeamComponent : EntityComponent
 		{
 			RefreshTeamTag();
 		}
+		if (state == ETeamState.OnStageWithAi)
+		{
+			CameraModel.Instance.MainModel.FightCamera?.LogicComponent?.CameraCollision?.RemoveAiControlCharacterFromIgnoreList(ActorComp.Actor);
+		}
 	}
 
 	private void RefreshTeamTag()
@@ -736,6 +1159,10 @@ public class RoleTeamComponent : EntityComponent
 			{
 				TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"]);
 			}
+			if (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]))
+			{
+				TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]);
+			}
 			break;
 		case ETeamState.OnStageWithoutControl:
 			TagComponent.AddTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"]);
@@ -748,11 +1175,39 @@ public class RoleTeamComponent : EntityComponent
 			{
 				TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台"]);
 			}
+			if (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]))
+			{
+				TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]);
+			}
 			break;
 		case ETeamState.UnderStage:
 			if (ActorComp.IsAutonomousProxy)
 			{
 				TagComponent.AddTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.后台"]);
+			}
+			if (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台"]))
+			{
+				TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台"]);
+			}
+			if (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"]))
+			{
+				TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"]);
+			}
+			if (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]))
+			{
+				TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]);
+			}
+			ClearWhenGoDown();
+			break;
+		case ETeamState.OnStageWithAi:
+			if (ActorComp.IsAutonomousProxy)
+			{
+				TagComponent.AddTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]);
+			}
+			UpdateStealthTag(onStageWithoutControl: false);
+			if (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.后台"]))
+			{
+				TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.后台"]);
 			}
 			if (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台"]))
 			{
@@ -867,30 +1322,32 @@ public class RoleTeamComponent : EntityComponent
 
 	public void SimulateGoDown(bool onStageWithoutControl)
 	{
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d3: Expected Obj, but got Unknown
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Expected Obj, but got Unknown
 		if (onStageWithoutControl)
 		{
-			if (WaitQuitEffectTimer != null)
+			BaseTagComponent? tagComponent = TagComponent;
+			if ((tagComponent == null || !tagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.禁用下场特效"])) && ((EntityComponent)this).Entity.Active)
 			{
-				Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "模拟端角色下场，正在播放特效等待隐藏", default(ReadOnlySpan<(string, object)>));
+				if (WaitQuitEffectTimer != null)
+				{
+					Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "模拟端角色下场，正在播放特效等待隐藏", default(ReadOnlySpan<(string, object)>));
+					return;
+				}
+				Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "模拟端角色下场，播放特效后再隐藏", default(ReadOnlySpan<(string, object)>));
+				if (GoDownMaterial != null)
+				{
+					QuitEffectHandle = (ActorComp?.Actor?.CharRenderingComponent?.AddMaterialControllerData((UObject?)(object)GoDownMaterial)).GetValueOrDefault();
+				}
+				WaitQuitEffectTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+				{
+					WaitQuitEffectTimer = null;
+					SimulateDisableRole();
+				}), 300f, (Stat)null, (string)null, true, CharacterModel.Instance.InverseSelfCenteredTimeDilation);
 				return;
 			}
-			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "模拟端角色下场，播放特效后再隐藏", default(ReadOnlySpan<(string, object)>));
-			if (GoDownMaterial != null)
-			{
-				QuitEffectHandle = (ActorComp?.Actor?.CharRenderingComponent?.AddMaterialControllerData((UObject?)(object)GoDownMaterial)).GetValueOrDefault();
-			}
-			WaitQuitEffectTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
-			{
-				WaitQuitEffectTimer = null;
-				SimulateDisableRole();
-			}), 300f, (Stat)null, (string)null, true, CharacterModel.Instance.InverseSelfCenteredTimeDilation);
 		}
-		else
-		{
-			SimulateDisableRole();
-		}
+		SimulateDisableRole();
 	}
 
 	private void SimulateDisableRole()
@@ -917,8 +1374,223 @@ public class RoleTeamComponent : EntityComponent
 		MovementSyncComp?.ClearBasePlatform();
 	}
 
+	public bool IsOutOfRangeDisabled()
+	{
+		return ((EntityComponent)this).Entity.HasDisableKey((EEntityDisableKey)12);
+	}
+
+	public void DisableByOutOfRange()
+	{
+		if (!IsOutOfRangeDisabled())
+		{
+			SkillComp?.StopAllSkills("RoleTeamComponent.DisableByOutOfRange");
+			((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)12, true);
+		}
+	}
+
+	public void EnableByOutOfRange()
+	{
+		if (IsOutOfRangeDisabled())
+		{
+			((EntityComponent)this).Entity.EnableByKey((EEntityDisableKey)12, true);
+		}
+	}
+
+	public void ForceGoDownFromAiWithoutEffect(string reason)
+	{
+		ForceGoDownFromAi(reason, needEffect: false);
+	}
+
+	public void ForceGoDownFromAi(string reason, bool needEffect)
+	{
+		if (TeamState != ETeamState.OnStageWithAi)
+		{
+			return;
+		}
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("Entity", ((ObjectBase)((EntityComponent)this).Entity).Id);
+		buffer[1] = ("Reason", reason);
+		buffer[2] = ("NeedEffect", needEffect);
+		instance.Info((ELogModule)43, (ELogAuthor)114, "前台Ai接管角色强制下场", (ReadOnlySpan<(string, object)>)buffer);
+		EnableByOutOfRange();
+		ClearWaiters();
+		InterruptDisableWithEffect();
+		ShouldRestoreMoveState = false;
+		ManipulateInteractComp?.ClearTarget();
+		ClearMovePlatformAttach();
+		SkillComp?.StopAllSkills("RoleTeamComponent.ForceGoDownFromAi");
+		UpdateStealthTag(onStageWithoutControl: false);
+		SetTeamTag(ETeamState.UnderStage);
+		ActorComp.RestoreDefaultController();
+		MoveComp?.StopAllAddMove();
+		CharacterMoveComponent? moveComp = MoveComp;
+		if (moveComp != null)
+		{
+			UCharacterMovementComponent? characterMovement = moveComp.CharacterMovement;
+			if (characterMovement != null)
+			{
+				characterMovement.SetDefaultMovementMode();
+			}
+		}
+		if (needEffect)
+		{
+			DisableRoleWithEffect();
+			return;
+		}
+		((EntityComponent)this).Entity.DisableByKey((EEntityDisableKey)1, true);
+		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoDownFinish);
+	}
+
+	public bool TryRestoreAiPossessAfterOnline()
+	{
+		if (!ActorComp.IsAutonomousProxy)
+		{
+			return false;
+		}
+		if (SceneTeamModel.Instance.GetCurrentTeamItem?.EntityHandle?.Id == ((ObjectBase)((EntityComponent)this).Entity).Id)
+		{
+			return false;
+		}
+		ETeamState? teamState = GetTeamState();
+		if (teamState != ETeamState.UnderStage && teamState != ETeamState.OnStageWithoutControl)
+		{
+			return false;
+		}
+		BaseTagComponent? tagComponent = TagComponent;
+		if (tagComponent != null && tagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.入队Ai接管"]))
+		{
+			BaseTagComponent? tagComponent2 = TagComponent;
+			if (tagComponent2 != null && tagComponent2.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.Ai可接管"]))
+			{
+				GoBattleWithAi();
+				return GetTeamState() == ETeamState.OnStageWithAi;
+			}
+		}
+		return false;
+	}
+
+	protected bool ShouldAiPossessWhenGoDown()
+	{
+		if (SceneTeamController.Instance.IsAiPossessDisabledByOnline())
+		{
+			return false;
+		}
+		return TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.切人Ai接管"]) ?? false;
+	}
+
+	protected bool ShouldAiPossessWhenActive()
+	{
+		if (SceneTeamModel.Instance.GetCurrentTeamItem?.EntityHandle?.Id == ((ObjectBase)((EntityComponent)this).Entity).Id)
+		{
+			return false;
+		}
+		BaseTagComponent? tagComponent = TagComponent;
+		if (tagComponent == null || !tagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.入队Ai接管"]))
+		{
+			return false;
+		}
+		return CanPossessedByAi();
+	}
+
+	protected bool CanPossessedByAi()
+	{
+		if (!ActorComp.IsAutonomousProxy)
+		{
+			return false;
+		}
+		if (SceneTeamController.Instance.IsAiPossessDisabledByOnline())
+		{
+			return false;
+		}
+		BaseDeathComponent component = ((EntityComponent)this).Entity.GetComponent<BaseDeathComponent>();
+		if (component == null || component.IsDead())
+		{
+			return false;
+		}
+		CharacterAiComponent component2 = ((EntityComponent)this).Entity.GetComponent<CharacterAiComponent>();
+		if (component2 == null)
+		{
+			return false;
+		}
+		if (TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.Ai可接管"]) != true)
+		{
+			return false;
+		}
+		return component2.HasAiConfig();
+	}
+
+	private void ClearOutGameRoleTags()
+	{
+		int[] outGameRoleTags = CharacterUnifiedStateComponent.outGameRoleTags;
+		foreach (int value in outGameRoleTags)
+		{
+			TagComponent.RemoveTag(value);
+		}
+	}
+
+	public bool TrySetControlByAi(string reason, bool sync = false)
+	{
+		CharacterAiComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterAiComponent>();
+		if (component == null)
+		{
+			return false;
+		}
+		if (component.IsActorUnderControl() && TeamState == ETeamState.OnStageWithAi)
+		{
+			return true;
+		}
+		if (!CanPossessedByAi())
+		{
+			return false;
+		}
+		CacheSpecialMoveMode();
+		ClearWaiters();
+		InterruptDisableWithEffect();
+		ClearOutGameRoleTags();
+		SetTeamTag(ETeamState.OnStageWithAi);
+		long creatureDataId = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
+		EntityHandle entity = CreatureModel.Instance.GetEntity(creatureDataId);
+		if (entity == null)
+		{
+			return false;
+		}
+		bool flag = CharacterUtils.SetEntityPossessedByAi(entity, reason);
+		if (flag)
+		{
+			RestoreSpecialMoveState();
+			((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().SetVisible(visible: true);
+			((EntityComponent)this).Entity.EnableByKey((EEntityDisableKey)1, true);
+			if (GameModeModel.Instance.IsMulti & sync)
+			{
+				SceneTeamController.Instance.AiTakeControlPush(((EntityComponent)this).Entity);
+				return flag;
+			}
+		}
+		else
+		{
+			ShouldRestoreMoveState = false;
+		}
+		return flag;
+	}
+
+	public void ClearWhenGoDown()
+	{
+		int[] tagsShouldClearWhenGoDown = TagsShouldClearWhenGoDown;
+		foreach (int num in tagsShouldClearWhenGoDown)
+		{
+			BaseTagComponent? tagComponent = TagComponent;
+			if (tagComponent != null && tagComponent.HasTag(num))
+			{
+				TagComponent.RemoveTag(num);
+			}
+		}
+	}
+
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
+		//IL_052c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0531: Unknown result type (might be due to invalid IL or missing references)
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
 		{
 			return false;
@@ -1095,6 +1767,38 @@ public class RoleTeamComponent : EntityComponent
 		{
 			return false;
 		}
+		if (roleTeamComponent.AiNotHideTagTask == null)
+		{
+			AiNotHideTagTask = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AiNotHideTagTask), "AiNotHideTagTask"))
+		{
+			return false;
+		}
+		if (roleTeamComponent.AiIsStiffTagTask == null)
+		{
+			AiIsStiffTagTask = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AiIsStiffTagTask), "AiIsStiffTagTask"))
+		{
+			return false;
+		}
+		if (roleTeamComponent.AiPossessTagTask == null)
+		{
+			AiPossessTagTask = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AiPossessTagTask), "AiPossessTagTask"))
+		{
+			return false;
+		}
+		if (roleTeamComponent.CanAiPossessTagTask == null)
+		{
+			CanAiPossessTagTask = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)CanAiPossessTagTask), "CanAiPossessTagTask"))
+		{
+			return false;
+		}
 		QuitEffectHandle = roleTeamComponent.QuitEffectHandle;
 		if (roleTeamComponent.WaitQuitEffectTimer == null)
 		{
@@ -1118,6 +1822,9 @@ public class RoleTeamComponent : EntityComponent
 		{
 			return false;
 		}
+		ShouldRestoreMoveState = roleTeamComponent.ShouldRestoreMoveState;
+		CachedMoveMode = roleTeamComponent.CachedMoveMode;
+		CachedCustomMoveMode = roleTeamComponent.CachedCustomMoveMode;
 		return true;
 	}
 }

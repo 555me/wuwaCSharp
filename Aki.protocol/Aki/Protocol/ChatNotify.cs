@@ -11,7 +11,7 @@ public sealed class ChatNotify : IMessage<ChatNotify>, IMessage, IEquatable<Chat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ContentFieldNumber = 14;
+	public const int ContentFieldNumber = 15;
 
 	private string content_ = "";
 
@@ -126,7 +126,7 @@ public sealed class ChatNotify : IMessage<ChatNotify>, IMessage, IEquatable<Chat
 	{
 		if (Content.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)122);
 			output.WriteString(Content);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ChatNotify : IMessage<ChatNotify>, IMessage, IEquatable<Chat
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

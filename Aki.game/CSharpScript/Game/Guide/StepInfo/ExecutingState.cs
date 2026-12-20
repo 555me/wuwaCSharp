@@ -8,8 +8,6 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 {
 	private bool IsValid = true;
 
-	private bool IsLimitDistribute;
-
 	private TimerHandle? TimeDilationCheckTimer;
 
 	private TimerHandle? ShowDelayTimer;
@@ -25,7 +23,7 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 		GuideStepInfo stepInfo = base.Owner;
 		if (stepInfo.GuideView != null)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "重复打开引导界面", new ReadOnlySpan<(string, object)>(("步骤Id", (object)stepInfo.Id)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "重复打开引导界面", new ReadOnlySpan<(string, object)>(("步骤Id", (object)stepInfo.Id)));
 			return;
 		}
 		GuideStep config = stepInfo.Config;
@@ -41,16 +39,16 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 			{
 				if (!success)
 				{
-					Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, $"打开教学引导失败, 教学目录请求解锁协议返回失败, 触发打断, 步骤ID: {stepInfo.Id}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, $"打开教学引导失败, 教学目录请求解锁协议返回失败, 触发打断, 步骤ID: {stepInfo.Id}", default(ReadOnlySpan<(string, object)>));
 					base.Owner.SwitchState(EGuideStepState.Break);
 				}
 				else if (!IsValid)
 				{
-					Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, $"打开教学引导失败, 当前已退出执行状态, 步骤ID: {stepInfo.Id}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, $"打开教学引导失败, 当前已退出执行状态, 步骤ID: {stepInfo.Id}", default(ReadOnlySpan<(string, object)>));
 				}
 				else if (isSilentUnlock)
 				{
-					Log.Instance.Info((ELogModule)50, (ELogAuthor)75, "图文引导静默解锁", new ReadOnlySpan<(string, object)>(("步骤Id", (object)stepInfo.Id)));
+					Log.Instance.Info((ELogModule)52, (ELogAuthor)75, "图文引导静默解锁", new ReadOnlySpan<(string, object)>(("步骤Id", (object)stepInfo.Id)));
 					base.Owner.SwitchState(EGuideStepState.Finish);
 				}
 				else if (!isPreExecute)
@@ -98,8 +96,8 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 	{
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010c: Expected Obj, but got Unknown
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Expected Obj, but got Unknown
 		GuideStep config = base.Owner.Config;
 		int duration = config.Duration;
 		if (duration == 0 || TimeDilationCheckTimer != null)
@@ -114,9 +112,10 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 			buffer[0] = ("步骤Id", base.Owner.Id);
 			buffer[1] = ("组Id", base.Owner.OwnerGroup.Id);
 			buffer[2] = ("新保底时间", duration);
-			instance.Info((ELogModule)50, (ELogAuthor)16, "引导保底时间被配置修改", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)52, (ELogAuthor)16, "引导保底时间被配置修改", (ReadOnlySpan<(string, object)>)buffer);
 			realGuaranteedTime = duration + 2000;
 		}
+		realGuaranteedTime = Math.Min(realGuaranteedTime, 180000);
 		TimeDilationCheckTimer = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 		{
 			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
@@ -129,7 +128,7 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)16, $"[引导步骤][时停设置超过保底时长({realGuaranteedTime}秒)未清除, 触发保底机制恢复时停, 请检查引导配置触发流程是否合理！]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)base.Owner.Id)));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)16, $"[引导步骤][时停设置超过保底时长({realGuaranteedTime}秒)未清除, 触发保底机制恢复时停, 请检查引导配置触发流程是否合理！]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)base.Owner.Id)));
 				base.Owner.SwitchState(EGuideStepState.Break);
 			}
 		}), (float)realGuaranteedTime, (Stat)null, (string)null, true, 1f);
@@ -140,7 +139,7 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Expected Obj, but got Unknown
+		//IL_00c1: Expected Obj, but got Unknown
 		IsValid = true;
 		GuideStep config = base.Owner.Config;
 		float timeScale = config.TimeScale;
@@ -166,7 +165,7 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 			{
 				ShowDelayTimer = null;
 				OnOpenGuideView();
-			}), (float)showDelay, (Stat)null, (string)null, true, 1f);
+			}), (float)Math.Min(showDelay, 180000), (Stat)null, (string)null, true, 1f);
 		}
 		else
 		{
@@ -178,7 +177,6 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 	{
 		OpenGuideView();
 		base.Owner.ViewData.IsAttachToBattleView = UiManager.Instance.IsViewOpen(EUiViewName.BattleView);
-		IsLimitDistribute = base.Owner.SetLimitInputDistribute();
 	}
 
 	protected override void OnExit(EGuideStepState nextState)
@@ -214,10 +212,6 @@ internal class ExecutingState(GuideStepInfo owner, EGuideStepState state, StateM
 		GuideModel.Instance.RemoveStepViewSingletonMap(owner);
 		owner.ClearGuideFocusBehavior();
 		owner.ViewData.Clear();
-		if (IsLimitDistribute)
-		{
-			InputDistributeModel.Instance.ClearLimitInputDistributeActions();
-		}
 		owner.IsExitingFromExecuting = false;
 	}
 }

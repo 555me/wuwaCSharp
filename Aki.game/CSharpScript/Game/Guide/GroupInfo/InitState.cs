@@ -12,13 +12,23 @@ public class InitState : StateBase<GuideGroupInfo, EGuideGroupState>
 
 	protected override void OnStart()
 	{
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		base.Owner.BreakExcludeStepIdSet = GuideConfig.Instance.GetBreakExcludeStepIdSetOfGroup(base.Owner.Id);
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		base.Owner.BreakExcludeStepIdSet = (base.Owner.IsStandalone ? null : GuideConfig.Instance.GetBreakExcludeStepIdSetOfGroup(base.Owner.Id));
 		base.Owner.StepInfoList.Clear();
-		int[] orderedStepIdsOfGroup = GuideConfig.Instance.GetOrderedStepIdsOfGroup(base.Owner.Id, Info.Instance.InputControllerMainType);
-		foreach (int stepId in orderedStepIdsOfGroup)
+		if (base.Owner.StandaloneStepIds != null)
 		{
-			base.Owner.StepInfoList.Add(new GuideStepInfo(stepId, base.Owner));
+			foreach (int standaloneStepId in base.Owner.StandaloneStepIds)
+			{
+				base.Owner.StepInfoList.Add(new GuideStepInfo(standaloneStepId, base.Owner));
+			}
+		}
+		else
+		{
+			int[] orderedStepIdsOfGroup = GuideConfig.Instance.GetOrderedStepIdsOfGroup(base.Owner.Id, Info.Instance.InputControllerMainType);
+			foreach (int stepId in orderedStepIdsOfGroup)
+			{
+				base.Owner.StepInfoList.Add(new GuideStepInfo(stepId, base.Owner));
+			}
 		}
 		base.Owner.CurrentStepIndex = -1;
 		base.Owner.IsFake = false;

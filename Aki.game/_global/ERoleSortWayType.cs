@@ -18,5 +18,7 @@ public enum ERoleSortWayType
 	TowerCost,
 	RoguelikeDefault,
 	WeeklyRogueRecommend,
-	IsRecommend
+	IsRecommend,
+	TeachingComplete,
+	TeachingPriority
 }

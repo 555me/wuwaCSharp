@@ -33,7 +33,7 @@ public class ActivityNewcomerJourneyController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27178, (Action<IMessage, CallbackStatus>)OnNewbieAdventureTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23781, (Action<IMessage, CallbackStatus>)OnNewbieAdventureTaskUpdateNotify);
 	}
 
 	private void OnReceiveActivityData(int type, IReadOnlyList<int> activityIds)
@@ -138,7 +138,7 @@ public class ActivityNewcomerJourneyController : ActivityControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27178);
+		Net.Instance.UnRegister((ENotifyMessageId)23781);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)
@@ -186,7 +186,7 @@ public class ActivityNewcomerJourneyController : ActivityControllerBase
 		NewbieAdventureTaskRewardRequest val = NewbieAdventureTaskRewardRequest.Create();
 		val.ActivityId = activityId;
 		val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)29376, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24686, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -195,7 +195,7 @@ public class ActivityNewcomerJourneyController : ActivityControllerBase
 			NewbieAdventureTaskRewardResponse val2 = (NewbieAdventureTaskRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15720);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19690);
 			}
 		}), 0);
 	}
@@ -205,7 +205,7 @@ public class ActivityNewcomerJourneyController : ActivityControllerBase
 		NewbieAdventureChapterDropRequest val = NewbieAdventureChapterDropRequest.Create();
 		val.ActivityId = activityId;
 		val.ChapterId = chapterId;
-		Net.Instance.Call((ERequestMessageId)16662, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23786, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -214,7 +214,7 @@ public class ActivityNewcomerJourneyController : ActivityControllerBase
 			NewbieAdventureChapterDropResponse val2 = (NewbieAdventureChapterDropResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19337);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28215);
 			}
 		}), 0);
 	}
@@ -225,7 +225,7 @@ public class ActivityNewcomerJourneyController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.ChapterId = chapterId;
 		val.RoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)16825, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20766, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -234,7 +234,7 @@ public class ActivityNewcomerJourneyController : ActivityControllerBase
 			NewbieAdventureRoleRewardResponse val2 = (NewbieAdventureRoleRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17073);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15922);
 			}
 		}), 0);
 	}

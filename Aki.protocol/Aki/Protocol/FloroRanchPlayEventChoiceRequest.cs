@@ -11,19 +11,19 @@ public sealed class FloroRanchPlayEventChoiceRequest : IMessage<FloroRanchPlayEv
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 2;
+	public const int SubInsIdFieldNumber = 10;
 
 	private int subInsId_;
 
-	public const int EventIdFieldNumber = 14;
+	public const int EventIdFieldNumber = 13;
 
 	private int eventId_;
 
-	public const int ChoiceIdFieldNumber = 1;
+	public const int ChoiceIdFieldNumber = 15;
 
 	private int choiceId_;
 
@@ -205,25 +205,25 @@ public sealed class FloroRanchPlayEventChoiceRequest : IMessage<FloroRanchPlayEv
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChoiceId != 0)
+		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ChoiceId);
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(ActivityId);
 		}
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(SubInsId);
-		}
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ActivityId);
 		}
 		if (EventId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(EventId);
+		}
+		if (ChoiceId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ChoiceId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class FloroRanchPlayEventChoiceRequest : IMessage<FloroRanchPlayEv
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ChoiceId = input.ReadInt32();
-				break;
-			case 16u:
-				SubInsId = input.ReadInt32();
-				break;
-			case 72u:
+			case 32u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 112u:
+			case 80u:
+				SubInsId = input.ReadInt32();
+				break;
+			case 104u:
 				EventId = input.ReadInt32();
+				break;
+			case 120u:
+				ChoiceId = input.ReadInt32();
 				break;
 			}
 		}

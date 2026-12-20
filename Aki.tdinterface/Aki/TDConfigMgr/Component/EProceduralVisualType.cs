@@ -6,5 +6,6 @@ namespace Aki.TDConfigMgr.Component;
 public enum EProceduralVisualType
 {
 	LookAt,
-	SearchlightRotate
+	SearchlightRotate,
+	SyncPlayerCameraRotation
 }

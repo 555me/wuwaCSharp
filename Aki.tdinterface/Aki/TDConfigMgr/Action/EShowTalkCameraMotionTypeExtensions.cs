@@ -10,6 +10,7 @@ public static class EShowTalkCameraMotionTypeExtensions
 		{
 			EShowTalkCameraMotionType.Preset => "Preset", 
 			EShowTalkCameraMotionType.Tween => "Tween", 
+			EShowTalkCameraMotionType.TweenFromCurrent => "TweenFromCurrent", 
 			_ => value.ToString(), 
 		};
 	}
@@ -30,36 +31,40 @@ public static class EShowTalkCameraMotionTypeExtensions
 			value = EShowTalkCameraMotionType.Preset;
 			return false;
 		}
-		if (!(name == "Preset"))
+		switch (name)
 		{
-			if (name == "Tween")
-			{
-				value = EShowTalkCameraMotionType.Tween;
-				return true;
-			}
+		case "Preset":
+			value = EShowTalkCameraMotionType.Preset;
+			return true;
+		case "Tween":
+			value = EShowTalkCameraMotionType.Tween;
+			return true;
+		case "TweenFromCurrent":
+			value = EShowTalkCameraMotionType.TweenFromCurrent;
+			return true;
+		default:
 			value = EShowTalkCameraMotionType.Preset;
 			return false;
 		}
-		value = EShowTalkCameraMotionType.Preset;
-		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[2] { "Preset", "Tween" };
+		return new string[3] { "Preset", "Tween", "TweenFromCurrent" };
 	}
 
 	public static EShowTalkCameraMotionType[] GetValues()
 	{
-		return new EShowTalkCameraMotionType[2]
+		return new EShowTalkCameraMotionType[3]
 		{
 			EShowTalkCameraMotionType.Preset,
-			EShowTalkCameraMotionType.Tween
+			EShowTalkCameraMotionType.Tween,
+			EShowTalkCameraMotionType.TweenFromCurrent
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[2] { "Preset", "Tween" };
+		return new string[3] { "Preset", "Tween", "TweenFromCurrent" };
 	}
 }

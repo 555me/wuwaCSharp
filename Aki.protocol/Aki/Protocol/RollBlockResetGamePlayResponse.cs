@@ -11,7 +11,7 @@ public sealed class RollBlockResetGamePlayResponse : IMessage<RollBlockResetGame
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 4;
+	public const int CodeFieldNumber = 5;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class RollBlockResetGamePlayResponse : IMessage<RollBlockResetGame
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RollBlockResetGamePlayResponse : IMessage<RollBlockResetGame
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

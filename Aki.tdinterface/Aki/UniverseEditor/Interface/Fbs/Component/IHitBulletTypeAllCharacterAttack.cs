@@ -21,11 +21,6 @@ public struct IHitBulletTypeAllCharacterAttack : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHitBulletTypeAllCharacterAttack GetRootAsIHitBulletTypeAllCharacterAttack(ByteBuffer _bb)
 	{
 		return GetRootAsIHitBulletTypeAllCharacterAttack(_bb, default);
@@ -47,53 +42,5 @@ public struct IHitBulletTypeAllCharacterAttack : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHitBulletTypeAllCharacterAttack> CreateIHitBulletTypeAllCharacterAttack(FlatBufferBuilder builder, EHitBulletType Type = EHitBulletType.OnlyDropAttack)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIHitBulletTypeAllCharacterAttack(builder);
-	}
-
-	public static void StartIHitBulletTypeAllCharacterAttack(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EHitBulletType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IHitBulletTypeAllCharacterAttack> EndIHitBulletTypeAllCharacterAttack(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHitBulletTypeAllCharacterAttack>(builder.EndTable());
-	}
-
-	public IHitBulletTypeAllCharacterAttackT UnPack()
-	{
-		IHitBulletTypeAllCharacterAttackT hitBulletTypeAllCharacterAttackT = new IHitBulletTypeAllCharacterAttackT();
-		UnPackTo(hitBulletTypeAllCharacterAttackT);
-		return hitBulletTypeAllCharacterAttackT;
-	}
-
-	public void UnPackTo(IHitBulletTypeAllCharacterAttackT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IHitBulletTypeAllCharacterAttack> Pack(FlatBufferBuilder builder, IHitBulletTypeAllCharacterAttackT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHitBulletTypeAllCharacterAttack(builder, _o.Type);
 	}
 }

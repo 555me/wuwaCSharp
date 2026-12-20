@@ -11,7 +11,7 @@ public sealed class SimpleCombatEntityBuffLayerCountNotify : IMessage<SimpleComb
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
@@ -19,7 +19,7 @@ public sealed class SimpleCombatEntityBuffLayerCountNotify : IMessage<SimpleComb
 
 	private int layerCount_;
 
-	public const int BuffIdFieldNumber = 5;
+	public const int BuffIdFieldNumber = 9;
 
 	private int buffId_;
 
@@ -185,12 +185,12 @@ public sealed class SimpleCombatEntityBuffLayerCountNotify : IMessage<SimpleComb
 		}
 		if (BuffId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(BuffId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -267,10 +267,10 @@ public sealed class SimpleCombatEntityBuffLayerCountNotify : IMessage<SimpleComb
 			case 8u:
 				LayerCount = input.ReadInt32();
 				break;
-			case 40u:
+			case 72u:
 				BuffId = input.ReadInt32();
 				break;
-			case 64u:
+			case 120u:
 				EntityId = input.ReadInt64();
 				break;
 			}

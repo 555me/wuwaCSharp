@@ -11,7 +11,7 @@ public sealed class WeekCardRewardRequest : IMessage<WeekCardRewardRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeekCardContentIdFieldNumber = 14;
+	public const int WeekCardContentIdFieldNumber = 13;
 
 	private int weekCardContentId_;
 
@@ -126,7 +126,7 @@ public sealed class WeekCardRewardRequest : IMessage<WeekCardRewardRequest>, IMe
 	{
 		if (WeekCardContentId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(WeekCardContentId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class WeekCardRewardRequest : IMessage<WeekCardRewardRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

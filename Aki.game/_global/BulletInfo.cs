@@ -617,7 +617,7 @@ public class BulletInfo : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BulletEntityId", BulletEntityId);
 			buffer[1] = ("BulletRowName", BulletRowName);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "GetCollisionLocation只能在AfterTick中使用", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "GetCollisionLocation只能在AfterTick中使用", (ReadOnlySpan<(string, object)>)buffer);
 			return CollisionLocationInternal;
 		}
 		if (GetCollisionLocationFrame < Time.Instance.Frame)
@@ -917,7 +917,7 @@ public class BulletInfo : IStaticVariableResetter
 			{
 				if (!val.IsZero())
 				{
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "BulletInfo回收时，Vector没重置", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "BulletInfo回收时，Vector没重置", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
 				}
 				continue;
 			}
@@ -926,7 +926,7 @@ public class BulletInfo : IStaticVariableResetter
 			{
 				if (!val2.IsNearlyZero())
 				{
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "BulletInfo回收时，Rotator没重置", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "BulletInfo回收时，Rotator没重置", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
 				}
 				continue;
 			}
@@ -935,28 +935,28 @@ public class BulletInfo : IStaticVariableResetter
 			{
 				if (!val3.GetLocation().IsZero() || !val3.GetScale3D().IsZero() || val3.GetRotation().X != 0.0 || val3.GetRotation().Y != 0.0 || val3.GetRotation().Z != 0.0 || val3.GetRotation().W != 1.0)
 				{
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "BulletInfo回收时，Transform没重置", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "BulletInfo回收时，Transform没重置", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
 				}
 			}
 			else if (value is IList list)
 			{
 				if (list.Count != 0)
 				{
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "BulletInfo回收时，Array没清空", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "BulletInfo回收时，Array没清空", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
 				}
 			}
 			else if (value is IDictionary dictionary)
 			{
 				if (dictionary.Count != 0)
 				{
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "BulletInfo回收时，Map没清空", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "BulletInfo回收时，Map没清空", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
 				}
 			}
 			else if (value is ICollection collection)
 			{
 				if (collection.Count != 0)
 				{
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "BulletInfo回收时，Set没清空", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "BulletInfo回收时，Set没清空", new ReadOnlySpan<(string, object)>(("key", (object)propertyInfo.Name)));
 				}
 			}
 			else
@@ -965,7 +965,7 @@ public class BulletInfo : IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("type", type.Name);
 				buffer[1] = ("key", propertyInfo.Name);
-				instance.Error((ELogModule)72, (ELogAuthor)17, "BulletInfo回收时，该变量不为undefined", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)74, (ELogAuthor)17, "BulletInfo回收时，该变量不为undefined", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}

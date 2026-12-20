@@ -13,13 +13,13 @@ public sealed class SummonRandomNotify : IMessage<SummonRandomNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SummonerIdFieldNumber = 9;
+	public const int SummonerIdFieldNumber = 8;
 
 	private long summonerId_;
 
-	public const int SummonIdsFieldNumber = 10;
+	public const int SummonIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<long> _repeated_summonIds_codec = FieldCodec.ForInt64(82u);
+	private static readonly FieldCodec<long> _repeated_summonIds_codec = FieldCodec.ForInt64(90u);
 
 	private readonly RepeatedField<long> summonIds_ = new RepeatedField<long>();
 
@@ -144,7 +144,7 @@ public sealed class SummonRandomNotify : IMessage<SummonRandomNotify>, IMessage,
 	{
 		if (SummonerId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(SummonerId);
 		}
 		summonIds_.WriteTo(ref output, _repeated_summonIds_codec);
@@ -205,11 +205,11 @@ public sealed class SummonRandomNotify : IMessage<SummonRandomNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 64u:
 				SummonerId = input.ReadInt64();
 				break;
-			case 80u:
-			case 82u:
+			case 88u:
+			case 90u:
 				summonIds_.AddEntriesFrom(ref input, _repeated_summonIds_codec);
 				break;
 			}

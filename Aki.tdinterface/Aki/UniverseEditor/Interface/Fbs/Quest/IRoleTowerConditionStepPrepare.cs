@@ -21,11 +21,6 @@ public struct IRoleTowerConditionStepPrepare : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRoleTowerConditionStepPrepare GetRootAsIRoleTowerConditionStepPrepare(ByteBuffer _bb)
 	{
 		return GetRootAsIRoleTowerConditionStepPrepare(_bb, default);
@@ -47,53 +42,5 @@ public struct IRoleTowerConditionStepPrepare : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRoleTowerConditionStepPrepare> CreateIRoleTowerConditionStepPrepare(FlatBufferBuilder builder, ERoleTowerConditionStep Type = ERoleTowerConditionStep.Prepare)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIRoleTowerConditionStepPrepare(builder);
-	}
-
-	public static void StartIRoleTowerConditionStepPrepare(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERoleTowerConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IRoleTowerConditionStepPrepare> EndIRoleTowerConditionStepPrepare(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRoleTowerConditionStepPrepare>(builder.EndTable());
-	}
-
-	public IRoleTowerConditionStepPrepareT UnPack()
-	{
-		IRoleTowerConditionStepPrepareT roleTowerConditionStepPrepareT = new IRoleTowerConditionStepPrepareT();
-		UnPackTo(roleTowerConditionStepPrepareT);
-		return roleTowerConditionStepPrepareT;
-	}
-
-	public void UnPackTo(IRoleTowerConditionStepPrepareT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IRoleTowerConditionStepPrepare> Pack(FlatBufferBuilder builder, IRoleTowerConditionStepPrepareT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRoleTowerConditionStepPrepare(builder, _o.Type);
 	}
 }

@@ -21,11 +21,6 @@ public struct IDefaultLookAtType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDefaultLookAtType GetRootAsIDefaultLookAtType(ByteBuffer _bb)
 	{
 		return GetRootAsIDefaultLookAtType(_bb, default);
@@ -47,53 +42,5 @@ public struct IDefaultLookAtType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDefaultLookAtType> CreateIDefaultLookAtType(FlatBufferBuilder builder, EDefaultLookAtType Type = EDefaultLookAtType.LookAtBubbleEntity)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIDefaultLookAtType(builder);
-	}
-
-	public static void StartIDefaultLookAtType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDefaultLookAtType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IDefaultLookAtType> EndIDefaultLookAtType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDefaultLookAtType>(builder.EndTable());
-	}
-
-	public IDefaultLookAtTypeT UnPack()
-	{
-		IDefaultLookAtTypeT defaultLookAtTypeT = new IDefaultLookAtTypeT();
-		UnPackTo(defaultLookAtTypeT);
-		return defaultLookAtTypeT;
-	}
-
-	public void UnPackTo(IDefaultLookAtTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IDefaultLookAtType> Pack(FlatBufferBuilder builder, IDefaultLookAtTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDefaultLookAtType(builder, _o.Type);
 	}
 }

@@ -40,12 +40,12 @@ public class CommonH5Controller : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28624, (Action<IMessage, CallbackStatus>)HandleActivityDataNotify);
+		Net.Instance.Register((ENotifyMessageId)29757, (Action<IMessage, CallbackStatus>)HandleActivityDataNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28624);
+		Net.Instance.UnRegister((ENotifyMessageId)29757);
 	}
 
 	private void HandleActivityDataNotify(IMessage? msg, CallbackStatus? status)
@@ -59,7 +59,7 @@ public class CommonH5Controller : ActivityControllerBase
 	private void RequestSaveReadState()
 	{
 		H5ViewActivityReadRequest val = H5ViewActivityReadRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22263, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26720, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -79,11 +79,11 @@ public class CommonH5Controller : ActivityControllerBase
 		string rootUrl = data.GetRootUrl();
 		if (rootUrl == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "无法获取根链接", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "无法获取根链接", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		rootUrl = PublicUtil.Instance.GetExternalUrl(rootUrl, PublicUtil.EExternalUrlReason.CommonH5);
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "打开外部链接", new ReadOnlySpan<(string, object)>(("url", (object)rootUrl)));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "打开外部链接", new ReadOnlySpan<(string, object)>(("url", (object)rootUrl)));
 		if (rootUrl != null)
 		{
 			CommonH5Model.Instance.SaveClickRedDotState();
@@ -93,7 +93,7 @@ public class CommonH5Controller : ActivityControllerBase
 			if (KuroSdkController.Instance.CanUseSdk())
 			{
 				rootUrl = PublicUtil.Instance.GetExtendExternalUrl(rootUrl);
-				KuroSdkController.Instance.OpenWebView("", rootUrl, isLandscape: true, transparent: true);
+				KuroSdkController.Instance.OpenWebView("", rootUrl, isLandscape: true, WebViewOpenSource.H5Activity(data.Id));
 			}
 			else
 			{

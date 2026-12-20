@@ -360,6 +360,19 @@ public class InputBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealU
 		public byte __Result;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __ExecuteCommandForInputEvent_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public byte command;
+
+		[FieldOffset(24)]
+		public nint __WorldContext;
+	}
+
 	public const string __ObjectPath = "/Game/Aki/TypeScript/Game/Input/InputBlueprintFunctionLibrary.InputBlueprintFunctionLibrary_C";
 
 	private static nint _ClassPtr;
@@ -637,6 +650,24 @@ public class InputBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealU
 		return sInputCommand;
 	}
 
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void ExecuteCommandForInputEvent(int entityId, SInputCommand command)
+	{
+		Entity val = EntitySystem.Instance.Get(entityId);
+		if (val != null)
+		{
+			CreatureDataComponent component = val.GetComponent<CreatureDataComponent>();
+			if (component != null && component.IsVehicle())
+			{
+				val.GetComponent<VehicleInputComponent>()?.ExecuteInputCommandDirectly(command, "InputBlueprintFunctionLibrary.ExecuteCommandDirectly");
+			}
+			else
+			{
+				val.GetComponent<CharacterInputComponent>()?.ExecuteInputCommandDirectly(command, "InputBlueprintFunctionLibrary.ExecuteCommandDirectly");
+			}
+		}
+	}
+
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -715,12 +746,10 @@ public class InputBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealU
 
 	protected unsafe static void __CPPCALL_GetAllInputDistributeTag_Implementation(__GetAllInputDistributeTag_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> allInputDistributeTag = GetAllInputDistributeTag();
 		if (allInputDistributeTag != null)
 		{
-			((UnrealProxyObject)allInputDistributeTag).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)allInputDistributeTag).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -857,5 +886,11 @@ public class InputBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealU
 		byte* num = &__Params->__Result;
 		SInputCommand sInputCommand = MotorcycleVisionSkill1OnRelease(__Params->time, parentCommand);
 		UnrealReflectionUtils.CopyNativeStruct(val, (nint)num, (sInputCommand != null) ? ((UnrealObject)sInputCommand).NativePtr : 0, 1, false);
+	}
+
+	protected unsafe static void __CPPCALL_ExecuteCommandForInputEvent_Implementation(__ExecuteCommandForInputEvent_FunctionParams* __Params)
+	{
+		SInputCommand command = new SInputCommand((nint)(&__Params->command), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
+		ExecuteCommandForInputEvent(__Params->entityId, command);
 	}
 }

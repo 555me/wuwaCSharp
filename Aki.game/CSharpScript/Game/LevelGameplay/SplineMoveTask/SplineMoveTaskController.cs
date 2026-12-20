@@ -9,6 +9,8 @@ namespace CSharpScript.Game.LevelGamePlay.SplineMoveTask;
 [TickController(0)]
 public class SplineMoveTaskController : ControllerBase
 {
+	private readonly List<SplineMoveTaskBase> TickTasks = new List<SplineMoveTaskBase>();
+
 	private readonly Dictionary<long, List<SplineMoveTaskBase>> EntitySplineMoveTasks = new Dictionary<long, List<SplineMoveTaskBase>>();
 
 	private static SplineMoveTaskController? _Instance;
@@ -17,13 +19,16 @@ public class SplineMoveTaskController : ControllerBase
 
 	protected override void OnTick(float delta)
 	{
-		foreach (KeyValuePair<long, List<SplineMoveTaskBase>> entitySplineMoveTask in EntitySplineMoveTasks)
+		TickTasks.Clear();
+		foreach (List<SplineMoveTaskBase> value in EntitySplineMoveTasks.Values)
 		{
-			foreach (SplineMoveTaskBase item in entitySplineMoveTask.Value)
-			{
-				item.TickTask(delta);
-			}
+			TickTasks.AddRange(value);
 		}
+		foreach (SplineMoveTaskBase tickTask in TickTasks)
+		{
+			tickTask.TickTask(delta);
+		}
+		TickTasks.Clear();
 	}
 
 	protected override bool OnInit()
@@ -76,7 +81,7 @@ public class SplineMoveTaskController : ControllerBase
 	{
 		if (!task.EntityHandle.Valid)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)40, "[SplineMoveTaskController] Task所属实体非valid，不允许注册", new ReadOnlySpan<(string, object)>(("EntityId", (object)task.EntityHandle.Id)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)40, "[SplineMoveTaskController] Task所属实体非valid，不允许注册", new ReadOnlySpan<(string, object)>(("EntityId", (object)task.EntityHandle.Id)));
 			return false;
 		}
 		if (!EntitySplineMoveTasks.TryGetValue(task.EntityHandle.Id, out List<SplineMoveTaskBase> value) || value == null)
@@ -86,7 +91,7 @@ public class SplineMoveTaskController : ControllerBase
 		}
 		else if (value.Contains(task))
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)40, "[SplineMoveTaskController] Task已注册过，可能存在错误导致重复注册", new ReadOnlySpan<(string, object)>(("EntityId", (object)task.EntityHandle.Id)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)40, "[SplineMoveTaskController] Task已注册过，可能存在错误导致重复注册", new ReadOnlySpan<(string, object)>(("EntityId", (object)task.EntityHandle.Id)));
 			return true;
 		}
 		value.Add(task);
@@ -116,7 +121,7 @@ public class SplineMoveTaskController : ControllerBase
 
 	protected void OnRemoveEntity(ERemoveEntityType removeType, EntityHandle handle)
 	{
-		Log.Instance.Warn((ELogModule)107, (ELogAuthor)40, "[SplineMoveTaskController] 检测到移动实体被销毁，直接结束Task", new ReadOnlySpan<(string, object)>(("EntityId", (object)handle.Id)));
+		Log.Instance.Warn((ELogModule)109, (ELogAuthor)40, "[SplineMoveTaskController] 检测到移动实体被销毁，直接结束Task", new ReadOnlySpan<(string, object)>(("EntityId", (object)handle.Id)));
 		List<SplineMoveTaskBase> entitySplineMoveTasks = GetEntitySplineMoveTasks(handle.Id);
 		if (entitySplineMoveTasks == null || entitySplineMoveTasks.Count == 0)
 		{
@@ -130,7 +135,7 @@ public class SplineMoveTaskController : ControllerBase
 
 	protected void OnClearWorld()
 	{
-		Log.Instance.Warn((ELogModule)107, (ELogAuthor)40, "[SplineMoveTaskController]检测到世界清理，结束所有Task", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)109, (ELogAuthor)40, "[SplineMoveTaskController]检测到世界清理，结束所有Task", default(ReadOnlySpan<(string, object)>));
 		List<SplineMoveTaskBase> list = new List<SplineMoveTaskBase>();
 		foreach (KeyValuePair<long, List<SplineMoveTaskBase>> entitySplineMoveTask in EntitySplineMoveTasks)
 		{

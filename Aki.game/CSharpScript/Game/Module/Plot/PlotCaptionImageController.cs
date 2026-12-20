@@ -77,7 +77,7 @@ public class PlotCaptionImageController : ControllerBase
 				UniTask val2;
 				if (string.IsNullOrEmpty(uiPrefabId))
 				{
-					Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "[PlotCaptionController] OpenAsync 参数缺失", new ReadOnlySpan<(string, object)>(("uiPrefabId", (object)uiPrefabId)));
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "[PlotCaptionController] OpenAsync 参数缺失", new ReadOnlySpan<(string, object)>(("uiPrefabId", (object)uiPrefabId)));
 				}
 				else
 				{
@@ -97,7 +97,7 @@ public class PlotCaptionImageController : ControllerBase
 						}
 						goto IL_0115;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[PlotCaptionController] 上一次报幕未结束", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[PlotCaptionController] 上一次报幕未结束", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_0115:

@@ -11,11 +11,11 @@ public sealed class RTimeStopAnimPush : IMessage<RTimeStopAnimPush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DurationFieldNumber = 6;
+	public const int DurationFieldNumber = 5;
 
 	private int duration_;
 
-	public const int DilationFieldNumber = 14;
+	public const int DilationFieldNumber = 15;
 
 	private int dilation_;
 
@@ -153,12 +153,12 @@ public sealed class RTimeStopAnimPush : IMessage<RTimeStopAnimPush>, IMessage, I
 	{
 		if (Duration != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Duration);
 		}
 		if (Dilation != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Dilation);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RTimeStopAnimPush : IMessage<RTimeStopAnimPush>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 40u:
 				Duration = input.ReadInt32();
 				break;
-			case 112u:
+			case 120u:
 				Dilation = input.ReadInt32();
 				break;
 			}

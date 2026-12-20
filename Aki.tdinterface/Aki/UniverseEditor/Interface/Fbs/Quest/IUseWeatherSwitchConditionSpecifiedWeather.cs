@@ -34,11 +34,6 @@ public struct IUseWeatherSwitchConditionSpecifiedWeather : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUseWeatherSwitchConditionSpecifiedWeather GetRootAsIUseWeatherSwitchConditionSpecifiedWeather(ByteBuffer _bb)
 	{
 		return GetRootAsIUseWeatherSwitchConditionSpecifiedWeather(_bb, default);
@@ -60,60 +55,5 @@ public struct IUseWeatherSwitchConditionSpecifiedWeather : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUseWeatherSwitchConditionSpecifiedWeather> CreateIUseWeatherSwitchConditionSpecifiedWeather(FlatBufferBuilder builder, EUseWeatherSwitchCheckType Type = EUseWeatherSwitchCheckType.SpecifiedWeather, int WeatherSwitchId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddWeatherSwitchId(builder, WeatherSwitchId);
-		AddType(builder, Type);
-		return EndIUseWeatherSwitchConditionSpecifiedWeather(builder);
-	}
-
-	public static void StartIUseWeatherSwitchConditionSpecifiedWeather(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EUseWeatherSwitchCheckType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddWeatherSwitchId(FlatBufferBuilder builder, int weatherSwitchId)
-	{
-		builder.AddInt(1, weatherSwitchId, 0);
-	}
-
-	public static Offset<IUseWeatherSwitchConditionSpecifiedWeather> EndIUseWeatherSwitchConditionSpecifiedWeather(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUseWeatherSwitchConditionSpecifiedWeather>(builder.EndTable());
-	}
-
-	public IUseWeatherSwitchConditionSpecifiedWeatherT UnPack()
-	{
-		IUseWeatherSwitchConditionSpecifiedWeatherT useWeatherSwitchConditionSpecifiedWeatherT = new IUseWeatherSwitchConditionSpecifiedWeatherT();
-		UnPackTo(useWeatherSwitchConditionSpecifiedWeatherT);
-		return useWeatherSwitchConditionSpecifiedWeatherT;
-	}
-
-	public void UnPackTo(IUseWeatherSwitchConditionSpecifiedWeatherT _o)
-	{
-		_o.Type = Type;
-		_o.WeatherSwitchId = WeatherSwitchId;
-	}
-
-	public static Offset<IUseWeatherSwitchConditionSpecifiedWeather> Pack(FlatBufferBuilder builder, IUseWeatherSwitchConditionSpecifiedWeatherT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUseWeatherSwitchConditionSpecifiedWeather(builder, _o.Type, _o.WeatherSwitchId);
 	}
 }

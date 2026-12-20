@@ -13,9 +13,9 @@ public sealed class LoadingLevelAreaResponse : IMessage<LoadingLevelAreaResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LimitConfigsFieldNumber = 2;
+	public const int LimitConfigsFieldNumber = 1;
 
-	private static readonly FieldCodec<LoadingAreaConfig> _repeated_limitConfigs_codec = FieldCodec.ForMessage<LoadingAreaConfig>(18u, LoadingAreaConfig.Parser);
+	private static readonly FieldCodec<LoadingAreaConfig> _repeated_limitConfigs_codec = FieldCodec.ForMessage<LoadingAreaConfig>(10u, LoadingAreaConfig.Parser);
 
 	private readonly RepeatedField<LoadingAreaConfig> limitConfigs_ = new RepeatedField<LoadingAreaConfig>();
 
@@ -160,7 +160,7 @@ public sealed class LoadingLevelAreaResponse : IMessage<LoadingLevelAreaResponse
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -28,7 +28,8 @@ public class LoginDefine
 		EnterGameRet,
 		PatchVerifyFail,
 		SDKLoginBefore,
-		SDKLoginAfter
+		SDKLoginAfter,
+		KcpTimeoutFallback
 	}
 
 	public enum ELoginSex

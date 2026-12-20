@@ -11,11 +11,11 @@ public sealed class PreheatSignRewardResponse : IMessage<PreheatSignRewardRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorFieldNumber = 14;
+	public const int ErrorFieldNumber = 13;
 
 	private ErrorCode error_;
 
-	public const int PreheatSignSurveyInfoFieldNumber = 15;
+	public const int PreheatSignSurveyInfoFieldNumber = 2;
 
 	private PreheatSignSurveyInfo preheatSignSurveyInfo_;
 
@@ -151,15 +151,15 @@ public sealed class PreheatSignRewardResponse : IMessage<PreheatSignRewardRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Error != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)Error);
-		}
 		if (preheatSignSurveyInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)PreheatSignSurveyInfo);
+		}
+		if (Error != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)Error);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PreheatSignRewardResponse : IMessage<PreheatSignRewardRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
-				Error = (ErrorCode)input.ReadEnum();
-				break;
-			case 122u:
+			case 18u:
 				if (preheatSignSurveyInfo_ == null)
 				{
 					PreheatSignSurveyInfo = new PreheatSignSurveyInfo();
 				}
 				input.ReadMessage((IMessage)(object)PreheatSignSurveyInfo);
+				break;
+			case 104u:
+				Error = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

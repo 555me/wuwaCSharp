@@ -13,7 +13,7 @@ public sealed class TeleportDataResponse : IMessage<TeleportDataResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 10;
+	public const int ErrCodeFieldNumber = 15;
 
 	private ErrorCode errCode_;
 
@@ -145,7 +145,7 @@ public sealed class TeleportDataResponse : IMessage<TeleportDataResponse>, IMess
 		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -209,7 +209,7 @@ public sealed class TeleportDataResponse : IMessage<TeleportDataResponse>, IMess
 			case 26u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
-			case 80u:
+			case 120u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

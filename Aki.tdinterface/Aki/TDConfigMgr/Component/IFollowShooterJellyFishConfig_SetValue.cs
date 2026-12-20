@@ -11,7 +11,7 @@ public class IFollowShooterJellyFishConfig_SetValue
 
 	public float? ShineRadius;
 
-	public int? ShineEffect;
+	public List<int>? ShineEffects;
 
 	public List<IFollowShooterMontage>? MontageList;
 }

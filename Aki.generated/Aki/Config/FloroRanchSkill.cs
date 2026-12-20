@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct FloroRanchSkill : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? ParamCache;
+	private Dictionary<string, string>? ParamCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -244,13 +243,7 @@ public struct FloroRanchSkill : IFlatbufferObject
 	{
 		if (ParamCache == null)
 		{
-			ParamCache = ParamIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			ParamCache = ParamIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetParamFrozenDict()
-	{
-		EnsureParamCacheIfNeeded();
-		return ParamCache;
 	}
 }

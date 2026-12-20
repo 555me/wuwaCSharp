@@ -34,11 +34,6 @@ public struct IDartMissJudge : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDartMissJudge GetRootAsIDartMissJudge(ByteBuffer _bb)
 	{
 		return GetRootAsIDartMissJudge(_bb, default);
@@ -60,60 +55,5 @@ public struct IDartMissJudge : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDartMissJudge> CreateIDartMissJudge(FlatBufferBuilder builder, int Probability = 0, int Range = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRange(builder, Range);
-		AddProbability(builder, Probability);
-		return EndIDartMissJudge(builder);
-	}
-
-	public static void StartIDartMissJudge(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddProbability(FlatBufferBuilder builder, int probability)
-	{
-		builder.AddInt(0, probability, 0);
-	}
-
-	public static void AddRange(FlatBufferBuilder builder, int range)
-	{
-		builder.AddInt(1, range, 0);
-	}
-
-	public static Offset<IDartMissJudge> EndIDartMissJudge(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDartMissJudge>(builder.EndTable());
-	}
-
-	public IDartMissJudgeT UnPack()
-	{
-		IDartMissJudgeT dartMissJudgeT = new IDartMissJudgeT();
-		UnPackTo(dartMissJudgeT);
-		return dartMissJudgeT;
-	}
-
-	public void UnPackTo(IDartMissJudgeT _o)
-	{
-		_o.Probability = Probability;
-		_o.Range = Range;
-	}
-
-	public static Offset<IDartMissJudge> Pack(FlatBufferBuilder builder, IDartMissJudgeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDartMissJudge(builder, _o.Probability, _o.Range);
 	}
 }

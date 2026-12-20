@@ -27,6 +27,8 @@ public class LordGymLoadingChecker : ISpecialCustomLoadingTypeChecker
 		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		IReadOnlyList<LordGymEntranceSet> configList = ConfigLordGymEntranceSetAll.GetConfigList(true);
 		if (configList == null)
 		{
@@ -50,6 +52,11 @@ public class LordGymLoadingChecker : ISpecialCustomLoadingTypeChecker
 		if (value.Id == 200104)
 		{
 			return EUiViewName.LordGymThird5LoadingView;
+		}
+		value = val.Value;
+		if (value.Id == 200106)
+		{
+			return EUiViewName.LordGymFourthLoadingView;
 		}
 		value = val.Value;
 		if (value.Id != 200103 && LordGymModel.Instance.LastChallengeEntryFromGuide)

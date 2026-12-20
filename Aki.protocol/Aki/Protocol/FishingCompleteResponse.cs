@@ -13,25 +13,25 @@ public sealed class FishingCompleteResponse : IMessage<FishingCompleteResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemsFieldNumber = 2;
+	public const int ItemsFieldNumber = 5;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_items_codec = FieldCodec.ForMessage<FishingItemInfo>(18u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_items_codec = FieldCodec.ForMessage<FishingItemInfo>(42u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> items_ = new RepeatedField<FishingItemInfo>();
 
-	public const int ExtraItemsFieldNumber = 1;
+	public const int ExtraItemsFieldNumber = 9;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_extraItems_codec = FieldCodec.ForMessage<FishingItemInfo>(10u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_extraItems_codec = FieldCodec.ForMessage<FishingItemInfo>(74u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> extraItems_ = new RepeatedField<FishingItemInfo>();
 
-	public const int DoubleItemsFieldNumber = 13;
+	public const int DoubleItemsFieldNumber = 3;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_doubleItems_codec = FieldCodec.ForMessage<FishingItemInfo>(106u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_doubleItems_codec = FieldCodec.ForMessage<FishingItemInfo>(26u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> doubleItems_ = new RepeatedField<FishingItemInfo>();
 
@@ -174,14 +174,14 @@ public sealed class FishingCompleteResponse : IMessage<FishingCompleteResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		extraItems_.WriteTo(ref output, _repeated_extraItems_codec);
+		doubleItems_.WriteTo(ref output, _repeated_doubleItems_codec);
 		items_.WriteTo(ref output, _repeated_items_codec);
+		extraItems_.WriteTo(ref output, _repeated_extraItems_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
-		doubleItems_.WriteTo(ref output, _repeated_doubleItems_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -243,17 +243,17 @@ public sealed class FishingCompleteResponse : IMessage<FishingCompleteResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				extraItems_.AddEntriesFrom(ref input, _repeated_extraItems_codec);
+			case 26u:
+				doubleItems_.AddEntriesFrom(ref input, _repeated_doubleItems_codec);
 				break;
-			case 18u:
+			case 42u:
 				items_.AddEntriesFrom(ref input, _repeated_items_codec);
 				break;
-			case 80u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 74u:
+				extraItems_.AddEntriesFrom(ref input, _repeated_extraItems_codec);
 				break;
-			case 106u:
-				doubleItems_.AddEntriesFrom(ref input, _repeated_doubleItems_codec);
+			case 88u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

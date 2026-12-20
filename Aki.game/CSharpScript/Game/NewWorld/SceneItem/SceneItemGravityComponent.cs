@@ -1,17 +1,16 @@
 using System;
 using System.Collections.Generic;
+using Aki.Game.Module.GenericPrompt.CountDown;
 using Aki.Game.NewWorld.Character.Custom.Components.Range;
 using Aki.Protocol;
 using Aki.TDConfigMgr.Action;
 using Aki.TDConfigMgr.Component;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
-using CSharpScript.Game.Module.GenericPrompt.View;
 using CSharpScript.Game.NewWorld.Character.Common.Component;
 using CSharpScript.Game.NewWorld.Common.Component;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.NewWorld.SceneItem.Common.Component;
-using CSharpScript.Game.Ui;
 using UnrealEngine;
 
 namespace CSharpScript.Game.NewWorld.SceneItem;
@@ -52,7 +51,7 @@ public class SceneItemGravityComponent : EntityComponent
 
 	private float CustomTimeDilation = 1f;
 
-	private bool IsCountDownTipOpen;
+	private CountDownTipHandle TipHandle = CountDownTipHandle.Invalid;
 
 	private float ShowLandTipRange = -1f;
 
@@ -202,7 +201,7 @@ public class SceneItemGravityComponent : EntityComponent
 			TimerSystem.Instance.Remove(CheckDistanceTimerHandle);
 			CheckDistanceTimerHandle = null;
 		}
-		CloseCountDownTip();
+		ForceCloseCountDownTip();
 		return true;
 	}
 
@@ -213,8 +212,7 @@ public class SceneItemGravityComponent : EntityComponent
 
 	protected override void OnChangeTimeDilation(float timeDilation)
 	{
-		PawnTimeScaleComponent component = ((EntityComponent)this).Entity.GetComponent<PawnTimeScaleComponent>();
-		CustomTimeDilation = ((component != null) ? (timeDilation * component.CurrentTimeScale) : 1f);
+		CustomTimeDilation = timeDilation * (((EntityComponent)this).Entity.GetComponent<PawnTimeScaleComponent>()?.CurrentTimeScale ?? 1f);
 	}
 
 	private void OnSceneItemStateChange(int stateId, bool isReady)
@@ -252,7 +250,7 @@ public class SceneItemGravityComponent : EntityComponent
 			ChangeAnimState(ESceneItemGravityState.AtBottom);
 			break;
 		case SceneItemStateComponent.ESceneItemState.Completed:
-			CloseCountDownTip();
+			CloseCountDownTip(force: false);
 			DisableStateTick("[SceneItemGravityComponent] 重力机关处于完成态");
 			break;
 		case SceneItemStateComponent.ESceneItemState.Custom:
@@ -302,7 +300,8 @@ public class SceneItemGravityComponent : EntityComponent
 		buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 		buffer[1] = ("FromAnimState", AnimState);
 		buffer[2] = ("ToAnimState", targetAnimState);
-		instance.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemGravityComponent] ChangeAnimState", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemGravityComponent] ChangeAnimState", (ReadOnlySpan<(string, object)>)buffer);
+		TrySyncDownProgressFromAnimation();
 		if (targetAnimState == ESceneItemGravityState.Rising && UpAnimConfigMsTime <= 0f)
 		{
 			CloseCountDownTip();
@@ -311,16 +310,17 @@ public class SceneItemGravityComponent : EntityComponent
 			TickState();
 			return;
 		}
-		if (targetAnimState == ESceneItemGravityState.Falling)
-		{
-			OpenCountDownTip();
-		}
 		if (targetAnimState == ESceneItemGravityState.Rising)
 		{
 			CloseCountDownTip();
 		}
 		ChangePerformTagByState(AnimState, targetAnimState);
 		AnimState = targetAnimState;
+		if (targetAnimState == ESceneItemGravityState.Falling)
+		{
+			TrySyncDownProgressFromAnimation();
+			OpenCountDownTip();
+		}
 		TickState();
 	}
 
@@ -363,18 +363,17 @@ public class SceneItemGravityComponent : EntityComponent
 	private void TickAtBottom(float delta)
 	{
 		DownAnimPlayedMsTime = AnimConfigMsTime;
-		if (IsCountDownTipOpen)
-		{
-			EventSystem.Instance.Emit(EEventName.OnUnOpenedAreaCountDownUpdate, 0f);
-			IsCountDownTipOpen = false;
-		}
+		CloseCountDownTip(force: false);
 		DisableStateTick("[SceneItemGravityComponent] 到达底部");
 	}
 
 	private void TickRising(float delta)
 	{
-		float num = ((AnimConfigMsTime > 0f) ? (delta * (AnimConfigMsTime / UpAnimConfigMsTime)) : delta);
-		DownAnimPlayedMsTime = MathUtils.Instance.Clamp(DownAnimPlayedMsTime - num, 0f, AnimConfigMsTime);
+		if (!TrySyncDownProgressFromAnimation())
+		{
+			float num = ((AnimConfigMsTime > 0f && UpAnimConfigMsTime > 0f) ? (delta * (AnimConfigMsTime / UpAnimConfigMsTime)) : delta);
+			DownAnimPlayedMsTime = MathUtils.Instance.Clamp(DownAnimPlayedMsTime - num, 0f, AnimConfigMsTime);
+		}
 		EnableStateTick("[SceneItemGravityComponent] 上升中");
 		if (DownAnimPlayedMsTime <= 0f)
 		{
@@ -384,9 +383,49 @@ public class SceneItemGravityComponent : EntityComponent
 
 	private void TickFalling(float delta)
 	{
-		DownAnimPlayedMsTime = MathUtils.Instance.Clamp(DownAnimPlayedMsTime + delta, 0f, AnimConfigMsTime);
+		if (!TrySyncDownProgressFromAnimation())
+		{
+			DownAnimPlayedMsTime = MathUtils.Instance.Clamp(DownAnimPlayedMsTime + delta, 0f, AnimConfigMsTime);
+		}
 		UpdateCountDownTip();
 		EnableStateTick("[SceneItemGravityComponent] 下降中");
+	}
+
+	private bool TrySyncDownProgressFromAnimation()
+	{
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		if (AnimState == ESceneItemGravityState.AtTop)
+		{
+			DownAnimPlayedMsTime = 0f;
+			return true;
+		}
+		if (AnimState == ESceneItemGravityState.AtBottom || AnimConfigMsTime <= 0f)
+		{
+			DownAnimPlayedMsTime = AnimConfigMsTime;
+			return true;
+		}
+		if (ActorComp == null || TagComp == null)
+		{
+			return false;
+		}
+		int num = ((AnimState == ESceneItemGravityState.Falling) ? GameplayTagDefine.EGameplayTagId["关卡.Common.表现.踩踏机关.下降"] : GameplayTagDefine.EGameplayTagId["关卡.Common.表现.踩踏机关.上升"]);
+		if (!TagComp.HasTag(num))
+		{
+			return false;
+		}
+		Nullable gameplayTagById = GameplayTagUtils.GetGameplayTagById(num);
+		if (!gameplayTagById.HasValue)
+		{
+			return false;
+		}
+		float? activeTagSequencePlaybackProgress = ActorComp.GetActiveTagSequencePlaybackProgress(gameplayTagById.Value);
+		if (!activeTagSequencePlaybackProgress.HasValue || !float.IsFinite(activeTagSequencePlaybackProgress.Value))
+		{
+			return false;
+		}
+		float num2 = ((AnimState == ESceneItemGravityState.Falling) ? activeTagSequencePlaybackProgress.Value : (1f - activeTagSequencePlaybackProgress.Value));
+		DownAnimPlayedMsTime = MathUtils.Instance.Clamp(num2, 0f, 1f) * AnimConfigMsTime;
+		return true;
 	}
 
 	private void ChangePerformTagByState(ESceneItemGravityState fromState, ESceneItemGravityState toState)
@@ -397,11 +436,10 @@ public class SceneItemGravityComponent : EntityComponent
 
 	private void ChangeRiseAndFallPerformByState(ESceneItemGravityState toState)
 	{
-		//IL_0215: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0284: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
 		if (TagComp == null)
 		{
 			return;
@@ -425,26 +463,21 @@ public class SceneItemGravityComponent : EntityComponent
 			}
 			bool flag = TagComp.HasTag(num2.Value);
 			bool flag2 = !TagComp.HasTag(num.Value);
-			if (!flag && !flag2)
+			if (flag || flag2)
 			{
-				return;
-			}
-			float? num3 = null;
-			if (flag)
-			{
-				num3 = ActorComp.GetActiveTagSequencePlaybackProgress(GameplayTagUtils.GetGameplayTagById(num2.Value).Value);
-				TagComp.RemoveTag(num2);
-			}
-			if (flag2)
-			{
-				TagComp.AddTag(num);
-				if (num3.HasValue && num3.GetValueOrDefault() != 0f && num3 < 1f)
+				if (flag)
 				{
-					float progress = MathUtils.Instance.Clamp(1f - num3.Value, 0f, 1f);
+					TagComp.RemoveTag(num2);
+				}
+				if (flag2)
+				{
+					TagComp.AddTag(num);
+					float durationSecond = ((toState == ESceneItemGravityState.Rising) ? GetUpTimeSec() : CompConfig.DownTime);
+					ActorComp.SetActiveTagSequenceDurationTime(GameplayTagUtils.GetGameplayTagById(num.Value).Value, durationSecond);
+					float num3 = ((AnimConfigMsTime > 0f) ? MathUtils.Instance.Clamp(DownAnimPlayedMsTime / AnimConfigMsTime, 0f, 1f) : 1f);
+					float progress = ((toState == ESceneItemGravityState.Falling) ? num3 : (1f - num3));
 					ActorComp.SetActiveTagSequencePlaybackProgress(GameplayTagUtils.GetGameplayTagById(num.Value).Value, progress);
 				}
-				float durationSecond = ((toState == ESceneItemGravityState.Rising) ? GetUpTimeSec() : CompConfig.DownTime);
-				ActorComp.SetActiveTagSequenceDurationTime(GameplayTagUtils.GetGameplayTagById(num.Value).Value, durationSecond);
 			}
 			return;
 		}
@@ -618,38 +651,82 @@ public class SceneItemGravityComponent : EntityComponent
 
 	private void OpenCountDownTip()
 	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Invalid comparison between Unknown and I4
 		TrampleComponent? compConfig = CompConfig;
 		ITrampleTipType val = ((compConfig != null) ? compConfig.TrampleTipOption : null);
-		if (val != null && (int)val.Type == 0 && !IsCountDownTipOpen)
+		if (val == null || TipHandle.IsValid)
 		{
-			ICountDownTextTip val2 = (ICountDownTextTip)(object)((val is ICountDownTextTip) ? val : null);
-			float remainSec = (AnimConfigMsTime - DownAnimPlayedMsTime) * 0.001f;
-			UnOpenedAreaCountDownFloatTipsParam param = new UnOpenedAreaCountDownFloatTipsParam
+			return;
+		}
+		ETrampleTipType type = val.Type;
+		if ((int)type != 0)
+		{
+			if ((int)type == 1)
 			{
-				TidCountDownTip = val2.TidCountDownTip,
-				RemainSec = remainSec
-			};
-			UiManager.Instance.OpenView(EUiViewName.UnOpenedAreaCountDownFloatTips, param);
-			IsCountDownTipOpen = true;
+				IMechaTrackCountDownTip val2 = (IMechaTrackCountDownTip)(object)((val is IMechaTrackCountDownTip) ? val : null);
+				OpenCountDownTipView(ECountDownTipStyle.MechaScorePrepare, val2.TidCountDownTip);
+			}
+		}
+		else
+		{
+			ICountDownTextTip val3 = (ICountDownTextTip)(object)((val is ICountDownTextTip) ? val : null);
+			OpenCountDownTipView(ECountDownTipStyle.UnopenedAreaWarning, val3.TidCountDownTip);
 		}
 	}
 
-	private void CloseCountDownTip()
+	private void OpenCountDownTipView(ECountDownTipStyle style, string? tidTip)
 	{
-		if (IsCountDownTipOpen)
+		float remainSec = (AnimConfigMsTime - DownAnimPlayedMsTime) * 0.001f;
+		CountDownTipService instance = CountDownTipService.Instance;
+		CountDownTipOpenReq req = new CountDownTipOpenReq
 		{
-			UiManager.Instance.CloseView(EUiViewName.UnOpenedAreaCountDownFloatTips);
-			IsCountDownTipOpen = false;
+			Style = style,
+			TidTip = tidTip,
+			RemainSec = remainSec,
+			OnClosed = ClearCountDownTipHandle
+		};
+		TipHandle = instance.Open(in req);
+	}
+
+	private void ClearCountDownTipHandle()
+	{
+		TipHandle = CountDownTipHandle.Invalid;
+	}
+
+	private void CloseCountDownTip(bool force = true)
+	{
+		if (TipHandle.IsValid)
+		{
+			if (force)
+			{
+				CountDownTipService.Instance.Close(TipHandle);
+			}
+			else
+			{
+				CountDownTipService.Instance.CloseAfterFinish(TipHandle);
+			}
+		}
+	}
+
+	private void ForceCloseCountDownTip()
+	{
+		if (TipHandle.IsValid)
+		{
+			CountDownTipService.Instance.Close(TipHandle);
+			TipHandle = CountDownTipHandle.Invalid;
 		}
 	}
 
 	private void UpdateCountDownTip()
 	{
-		if (IsCountDownTipOpen)
+		if (TipHandle.IsValid)
 		{
-			float p = (AnimConfigMsTime - DownAnimPlayedMsTime) * 0.001f;
-			EventSystem.Instance.Emit(EEventName.OnUnOpenedAreaCountDownUpdate, p);
+			float remainSec = (AnimConfigMsTime - DownAnimPlayedMsTime) * 0.001f;
+			CountDownTipService.Instance.Update(TipHandle, remainSec);
 		}
 	}
 
@@ -714,7 +791,7 @@ public class SceneItemGravityComponent : EntityComponent
 		DownAnimPlayedMsTime = sceneItemGravityComponent.DownAnimPlayedMsTime;
 		TickDisableHandle = sceneItemGravityComponent.TickDisableHandle;
 		CustomTimeDilation = sceneItemGravityComponent.CustomTimeDilation;
-		IsCountDownTipOpen = sceneItemGravityComponent.IsCountDownTipOpen;
+		TipHandle = sceneItemGravityComponent.TipHandle;
 		ShowLandTipRange = sceneItemGravityComponent.ShowLandTipRange;
 		HideLandTipRange = sceneItemGravityComponent.HideLandTipRange;
 		ShowingLandTip = sceneItemGravityComponent.ShowingLandTip;

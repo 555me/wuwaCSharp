@@ -11,7 +11,7 @@ public sealed class InfrV2TaskDataUpdateNotify : IMessage<InfrV2TaskDataUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 10;
+	public const int TaskFieldNumber = 1;
 
 	private ConditionTask task_;
 
@@ -126,7 +126,7 @@ public sealed class InfrV2TaskDataUpdateNotify : IMessage<InfrV2TaskDataUpdateNo
 	{
 		if (task_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)Task);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class InfrV2TaskDataUpdateNotify : IMessage<InfrV2TaskDataUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

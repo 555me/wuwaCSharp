@@ -38,5 +38,6 @@ public enum ECommonTipType
 	RoleTowerStrongEnemyWarning = 36,
 	TeachAutoShowStart = 37,
 	TeachAutoShowEnd = 38,
-	FrequencyDetectionTip = 39
+	FrequencyDetectionTip = 39,
+	RandomEventStartTip = 40
 }

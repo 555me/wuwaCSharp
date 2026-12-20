@@ -11,7 +11,7 @@ public sealed class ModifyBulletParamsRequest : IMessage<ModifyBulletParamsReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ModifyBulletParamsFieldNumber = 11;
+	public const int ModifyBulletParamsFieldNumber = 13;
 
 	private ModifyBulletParams modifyBulletParams_;
 
@@ -126,7 +126,7 @@ public sealed class ModifyBulletParamsRequest : IMessage<ModifyBulletParamsReque
 	{
 		if (modifyBulletParams_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)ModifyBulletParams);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class ModifyBulletParamsRequest : IMessage<ModifyBulletParamsReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

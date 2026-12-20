@@ -114,7 +114,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (CurrentActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "FloroRanch获取当前活动数据失败：当前活动数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanch获取当前活动数据失败：当前活动数据为空", default(ReadOnlySpan<(string, object)>));
 		}
 		return CurrentActivityData;
 	}
@@ -148,7 +148,7 @@ public class FloroRanchGamePlayModel : ModelBase
 		}
 		if (InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch进入游戏失败：游戏已经开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch进入游戏失败：游戏已经开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		InitData(gameData.PlayInfo);
@@ -187,12 +187,12 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch暂停游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch暂停游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (IsPause)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch暂停游戏失败：游戏已经暂停", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch暂停游戏失败：游戏已经暂停", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IsPause = true;
@@ -208,12 +208,12 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch恢复游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch恢复游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!IsPause)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch恢复游戏失败：游戏未暂停", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch恢复游戏失败：游戏未暂停", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IsPause = false;
@@ -229,7 +229,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch退出游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch退出游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		NeedSettle = needSettle;
@@ -245,7 +245,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch退出游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch退出游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		NeedReStart = true;
@@ -257,7 +257,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch退出游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch退出游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ClearTimerSystem();
@@ -338,7 +338,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (EntityMap.ContainsKey(entityData.PlayIncId))
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch实体Id重复", new ReadOnlySpan<(string, object)>(("entityId", (object)entityData.PlayIncId)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch实体Id重复", new ReadOnlySpan<(string, object)>(("entityId", (object)entityData.PlayIncId)));
 			return null;
 		}
 		FloroRanchEntityBase floroRanchEntityBase = FloroRanchEntityCreateSystem.CreateFloroRanchEntity(entityData);
@@ -377,11 +377,11 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (entityId <= 0)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch获取实体数据失败：实体Id错误", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch获取实体数据失败：实体Id错误", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 		}
 		if (!EntityMap.ContainsKey(entityId))
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch获取实体数据失败：实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch获取实体数据失败：实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			return null;
 		}
 		EntityMap.TryGetValue(entityId, out FloroRanchEntityBase value);
@@ -393,7 +393,7 @@ public class FloroRanchGamePlayModel : ModelBase
 		FloroRanchEntityDataComponent floroRanchEntityDataComponent = entity.CheckGetComponent<FloroRanchEntityDataComponent>();
 		if (!floroRanchEntityDataComponent.IsValid)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "FloroRanch移除实体数据失败：实体重复移除", new ReadOnlySpan<(string, object)>(("entityId", (object)entity.EntityId)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanch移除实体数据失败：实体重复移除", new ReadOnlySpan<(string, object)>(("entityId", (object)entity.EntityId)));
 			return;
 		}
 		floroRanchEntityDataComponent.Remove();
@@ -476,7 +476,7 @@ public class FloroRanchGamePlayModel : ModelBase
 		{
 			if (!isSuccess)
 			{
-				Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanch打开界面失败", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+				Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanch打开界面失败", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 			}
 			else
 			{
@@ -599,7 +599,7 @@ public class FloroRanchGamePlayModel : ModelBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "FloroRanch添加实体失败：DungeonEntity已存在 不可重复添加", new ReadOnlySpan<(string, object)>(("entityId", (object)entity.EntityId)));
+				Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanch添加实体失败：DungeonEntity已存在 不可重复添加", new ReadOnlySpan<(string, object)>(("entityId", (object)entity.EntityId)));
 			}
 			break;
 		case EFloroRanchEntityType.Role:
@@ -609,11 +609,11 @@ public class FloroRanchGamePlayModel : ModelBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "FloroRanch添加实体失败：RoleEntity已存在 不可重复添加", new ReadOnlySpan<(string, object)>(("entityId", (object)entity.EntityId)));
+				Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanch添加实体失败：RoleEntity已存在 不可重复添加", new ReadOnlySpan<(string, object)>(("entityId", (object)entity.EntityId)));
 			}
 			break;
 		default:
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "FloroRanch添加实体失败：EntityType错误", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanch添加实体失败：EntityType错误", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			break;
 		}
 	}
@@ -651,13 +651,13 @@ public class FloroRanchGamePlayModel : ModelBase
 			RoleEntity = null;
 			break;
 		default:
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "RemoveEntityByType失败：EntityType错误", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "RemoveEntityByType失败：EntityType错误", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			break;
 		}
 		bool flag = num != -1;
 		if (!flag)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "RemoveEntityByType失败：实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)entity.EntityId)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "RemoveEntityByType失败：实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)entity.EntityId)));
 		}
 		return flag;
 	}
@@ -860,7 +860,7 @@ public class FloroRanchGamePlayModel : ModelBase
 		UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.FloroRanchGamePlayView);
 		if (viewByName == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "GetGamePlayView失败：view不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "GetGamePlayView失败：view不存在", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return viewByName as FloroRanchGamePlayView;
@@ -927,7 +927,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!FloroRanchDefine.FloroRanchSpeedTimeMap.ContainsKey(TimeDilation))
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "GetPopupRewardStayTime失败：TimeDilation错误", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)TimeDilation)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "GetPopupRewardStayTime失败：TimeDilation错误", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)TimeDilation)));
 			return 500f;
 		}
 		return FloroRanchDefine.FloroRanchSpeedTimeMap[TimeDilation].PopupRewardStayTime;
@@ -937,7 +937,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!FloroRanchDefine.FloroRanchSpeedTimeMap.ContainsKey(TimeDilation))
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "GetPopupRewardWaitTime失败：TimeDilation错误", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)TimeDilation)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "GetPopupRewardWaitTime失败：TimeDilation错误", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)TimeDilation)));
 			return 200f;
 		}
 		return FloroRanchDefine.FloroRanchSpeedTimeMap[TimeDilation].PopupRewardWaitTime;
@@ -947,7 +947,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!FloroRanchDefine.FloroRanchSpeedTimeMap.ContainsKey(TimeDilation))
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "GetBezierCurveTime失败：TimeDilation错误", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)TimeDilation)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "GetBezierCurveTime失败：TimeDilation错误", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)TimeDilation)));
 			return 500f;
 		}
 		return FloroRanchDefine.FloroRanchSpeedTimeMap[TimeDilation].BezierCurveTime;
@@ -957,7 +957,7 @@ public class FloroRanchGamePlayModel : ModelBase
 	{
 		if (!FloroRanchDefine.FloroRanchSpeedTimeMap.ContainsKey(TimeDilation))
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "GetWageSettleWaitTime失败：TimeDilation错误", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)TimeDilation)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "GetWageSettleWaitTime失败：TimeDilation错误", new ReadOnlySpan<(string, object)>(("TimeDilation", (object)TimeDilation)));
 			return 2500f;
 		}
 		return FloroRanchDefine.FloroRanchSpeedTimeMap[TimeDilation].WageSettleWaitTime;

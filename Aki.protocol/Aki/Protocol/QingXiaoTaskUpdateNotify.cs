@@ -11,7 +11,7 @@ public sealed class QingXiaoTaskUpdateNotify : IMessage<QingXiaoTaskUpdateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 15;
+	public const int TaskFieldNumber = 2;
 
 	private ConditionTask task_;
 
@@ -126,7 +126,7 @@ public sealed class QingXiaoTaskUpdateNotify : IMessage<QingXiaoTaskUpdateNotify
 	{
 		if (task_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Task);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class QingXiaoTaskUpdateNotify : IMessage<QingXiaoTaskUpdateNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

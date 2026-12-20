@@ -78,7 +78,7 @@ public class RoleBreachSuccessView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_0134;
 				}
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)79, "RoleBreachSuccessView OpenParam is not valid", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)79, "RoleBreachSuccessView OpenParam is not valid", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0134:
 				val.GetResult();

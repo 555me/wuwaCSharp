@@ -11,7 +11,7 @@ public sealed class TrackMoonTokenCoinNotify : IMessage<TrackMoonTokenCoinNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TokenCoinFieldNumber = 5;
+	public const int TokenCoinFieldNumber = 8;
 
 	private int tokenCoin_;
 
@@ -126,7 +126,7 @@ public sealed class TrackMoonTokenCoinNotify : IMessage<TrackMoonTokenCoinNotify
 	{
 		if (TokenCoin != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(TokenCoin);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrackMoonTokenCoinNotify : IMessage<TrackMoonTokenCoinNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

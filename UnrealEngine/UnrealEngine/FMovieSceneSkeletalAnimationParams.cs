@@ -307,7 +307,7 @@ public class FMovieSceneSkeletalAnimationParams : UnrealScriptStructProxy, IUnre
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/MovieSceneTracks.MovieSceneSkeletalAnimationParams", ref _ScriptStructPtr);
 	}
@@ -331,12 +331,12 @@ public class FMovieSceneSkeletalAnimationParams : UnrealScriptStructProxy, IUnre
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FMovieSceneSkeletalAnimationParams(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FMovieSceneSkeletalAnimationParams(Pointer, MemoryOwner);
 	}

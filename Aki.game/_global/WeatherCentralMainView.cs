@@ -416,7 +416,7 @@ public class WeatherCentralMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		if (SelectedConfigId < 0)
 		{
-			Log.Instance.Error((ELogModule)162, (ELogAuthor)91, "选择的天气非法或没有选择天气！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)165, (ELogAuthor)91, "选择的天气非法或没有选择天气！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int currentAreaId = AreaModel.Instance.GetCurrentAreaId();
@@ -472,7 +472,7 @@ public class WeatherCentralMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		int accelerateWeatherTime = WeatherModel.Instance.GetAccelerateWeatherTime(SelectedConfigId);
 		if (accelerateWeatherTime <= 0)
 		{
-			Log.Instance.Info((ELogModule)162, (ELogAuthor)91, "无需时间加速", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)165, (ELogAuthor)91, "无需时间加速", default(ReadOnlySpan<(string, object)>));
 			OnAccelerateTimeFinished();
 			WeatherModel.Instance.ObservatoryModule.PlayWeatherControlSequence(OnAllSequencePlayCompleted);
 		}

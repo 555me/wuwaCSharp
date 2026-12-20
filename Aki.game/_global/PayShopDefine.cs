@@ -72,7 +72,8 @@ public class PayShopDefine : IStaticVariableResetter
 		MonthCard = 2,
 		RoleSkinRecommendView,
 		WeekCard,
-		MotorSkin
+		MotorSkin,
+		MechaSkin
 	}
 
 	public enum ESkinTabType
@@ -80,7 +81,8 @@ public class PayShopDefine : IStaticVariableResetter
 		RoleSkinTabView = 1,
 		FlySkinTabView,
 		MotorSkinTabView,
-		RoleOrnamentTabView
+		RoleOrnamentTabView,
+		MechaSkinTabView
 	}
 
 	public enum EPayShopTagType
@@ -247,14 +249,16 @@ public class PayShopDefine : IStaticVariableResetter
 			[ESkinTabType.RoleSkinTabView] = EUiTabViewName.RoleShopSkinTabView,
 			[ESkinTabType.FlySkinTabView] = EUiTabViewName.ShopFlySkinTabView,
 			[ESkinTabType.MotorSkinTabView] = EUiTabViewName.MotorSkinTabView,
-			[ESkinTabType.RoleOrnamentTabView] = EUiTabViewName.RoleShopOrnamentTabView
+			[ESkinTabType.RoleOrnamentTabView] = EUiTabViewName.RoleShopOrnamentTabView,
+			[ESkinTabType.MechaSkinTabView] = EUiTabViewName.MechaSkinTabView
 		};
 		_recommendTabView = new Dictionary<ERecommendTabType, EUiTabViewName>
 		{
 			[ERecommendTabType.MonthCard] = EUiTabViewName.MonthCardView,
 			[ERecommendTabType.RoleSkinRecommendView] = EUiTabViewName.RoleSkinRecommendView,
 			[ERecommendTabType.WeekCard] = EUiTabViewName.WeekCardView,
-			[ERecommendTabType.MotorSkin] = EUiTabViewName.MotorSkinRecommendView
+			[ERecommendTabType.MotorSkin] = EUiTabViewName.MotorSkinRecommendView,
+			[ERecommendTabType.MechaSkin] = EUiTabViewName.MechaSkinRecommendView
 		};
 		_payShopTagTypeToExtraConstructor = new Dictionary<EPayShopTagType, Func<PayShopExtraTagItem>> { [EPayShopTagType.TotalTopUp] = () => new TotalTopUpPayShopTagItem() };
 	}

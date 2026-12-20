@@ -146,7 +146,7 @@ public class SceneItemProgressControlComponent : EntityComponent
 		{
 			if (type - 2 > 2)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)40, "[SceneItemProgressControlComponent.OnCreate] 不支持的进度控制类型", new ReadOnlySpan<(string, object)>(("PbDataId", (object)CreatureDataComp.GetPbDataId())));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)40, "[SceneItemProgressControlComponent.OnCreate] 不支持的进度控制类型", new ReadOnlySpan<(string, object)>(("PbDataId", (object)CreatureDataComp.GetPbDataId())));
 				return false;
 			}
 		}
@@ -342,7 +342,7 @@ public class SceneItemProgressControlComponent : EntityComponent
 	{
 		ProgressBarFinishRequest val = ProgressBarFinishRequest.Create();
 		val.EntityId = CreatureDataComp.GetCreatureDataId();
-		Net.Instance.Call((ERequestMessageId)24347, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)26549, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private void CheckProgressDataAndChangeState()

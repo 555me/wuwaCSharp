@@ -11,7 +11,7 @@ public sealed class GetDetectionLabelInfoResponse : IMessage<GetDetectionLabelIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockLabelInfoFieldNumber = 8;
+	public const int UnlockLabelInfoFieldNumber = 12;
 
 	private UnlockDetectionLabelInfo unlockLabelInfo_;
 
@@ -126,7 +126,7 @@ public sealed class GetDetectionLabelInfoResponse : IMessage<GetDetectionLabelIn
 	{
 		if (unlockLabelInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)UnlockLabelInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class GetDetectionLabelInfoResponse : IMessage<GetDetectionLabelIn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

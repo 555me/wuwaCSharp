@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 using Aki.Config;
+using Aki.Game.Module.Activity.ActivityContent.MechaSync;
 using Aki.Protocol;
 using AkiClient.Game.Aki.Data.Entity.Struct;
 using AkiClient.Game.Aki.Sequence.Common_Seq.Video.SplitScreen;
@@ -14,10 +16,12 @@ using CSharpScript.Game.Module.DreamLink;
 using CSharpScript.Game.Module.Plot.Sequence;
 using CSharpScript.Game.Module.RogueBattle;
 using CSharpScript.Game.Module.RoleUi;
+using CSharpScript.Game.Module.Skin;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 using UnrealEngine.Extension;
+using UnrealEngine.Interface;
 
 namespace CSharpScript.Game.Module.Battle;
 
@@ -58,262 +62,79 @@ public class BattleLinkModel : ModelBase
 		public LinkRoleData? LinkRoleData;
 	}
 
-	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadAnim_003Ed__46 : IAsyncStateMachine
+	private sealed class _003C_003Ec__DisplayClass65_0<T> where T : notnull, UObject, IUnrealUObject
 	{
-		public int _003C_003E1__state;
+		public bool callbackCompleted;
 
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+		public int handle;
 
-		public int roleId;
+		public UniTaskCompletionSource completion;
+
+		public CancellationToken token;
 
 		public string path;
 
-		public BattleLinkModel _003C_003E4__this;
+		public Action<T> onLoaded;
 
-		public int? modelId;
-
-		public bool isWeapon;
-
-		public string weaponKey;
-
-		private Awaiter _003C_003Eu__1;
-
-		private void MoveNext()
+		internal void _003CLoadLinkAsset_003Eb__1(T? asset, string _)
 		{
-			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Expected Obj, but got Unknown
-			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
+			callbackCompleted = true;
+			if (token.IsCancellationRequested)
+			{
+				completion.TrySetCanceled(token);
+				return;
+			}
 			try
 			{
-				Awaiter val;
-				if (num != 0)
+				object obj = asset;
+				if (obj == null || !((UnrealObject)obj).IsValid())
 				{
-					int roleId = this.roleId;
-					string path = this.path;
-					BattleLinkModel battleLinkModel = _003C_003E4__this;
-					int? modelId = this.modelId;
-					bool isWeapon = this.isWeapon;
-					string weaponKey = this.weaponKey;
-					CustomPromise tcs = new CustomPromise();
-					ResourceSystem.Instance.LoadAsync<UAnimSequence>(path, (Action<UAnimSequence, string>)((UAnimSequence? obj, string _) =>
-					{
-						if (obj == null)
-						{
-							Log instance = Log.Instance;
-							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-							buffer[0] = ("roleId", roleId);
-							buffer[1] = ("path", path);
-							instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]加载anim失败", (ReadOnlySpan<(string, object)>)buffer);
-						}
-						else
-						{
-							LinkRoleData linkRoleData = battleLinkModel.GetLinkRoleData(roleId, modelId);
-							if (linkRoleData != null)
-							{
-								if (!isWeapon)
-								{
-									linkRoleData.Anim = obj;
-								}
-								else
-								{
-									LinkRoleData linkRoleData2 = linkRoleData;
-									if (linkRoleData2.WeaponAnimMap == null)
-									{
-										linkRoleData2.WeaponAnimMap = new Dictionary<string, UAnimSequence>();
-									}
-									linkRoleData.WeaponAnimMap[weaponKey] = obj;
-								}
-							}
-						}
-						tcs.SetResult();
-					}), 100, "js_undefined");
-					UniTask promise = tcs.Promise;
-					val = promise.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAnim_003Ed__46>(ref val, ref this);
-						return;
-					}
+					Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]预加载资源失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+					completion.TrySetResult();
 				}
 				else
 				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
+					onLoaded(asset);
+					completion.TrySetResult();
 				}
-				val.GetResult();
 			}
-			catch (Exception exception)
+			catch (Exception ex)
 			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
+				completion.TrySetException(ex);
 			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
 		}
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadCharacterDataAsset_003Ed__45 : IAsyncStateMachine
+	private struct _003CLoadCharacterRes_003Ed__75 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-		public BattleLinkModel _003C_003E4__this;
-
-		public int roleId;
-
-		public int modelId;
-
-		public string path;
-
-		private Awaiter _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0042: Expected Obj, but got Unknown
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			try
-			{
-				Awaiter val;
-				if (num != 0)
-				{
-					BattleLinkModel battleLinkModel = _003C_003E4__this;
-					int roleId = this.roleId;
-					int modelId = this.modelId;
-					CustomPromise tcs = new CustomPromise();
-					ResourceSystem.Instance.LoadAsync<BP_SplitScreenCharacterData_C>(path, (Action<BP_SplitScreenCharacterData_C, string>)((BP_SplitScreenCharacterData_C? obj, string _) =>
-					{
-						if (obj == null)
-						{
-							Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]加载角色DA失败", default(ReadOnlySpan<(string, object)>));
-						}
-						else
-						{
-							LinkRoleData linkRoleData = battleLinkModel.GetLinkRoleData(roleId, modelId);
-							if (linkRoleData != null)
-							{
-								linkRoleData.DataAsset = obj;
-							}
-						}
-						tcs.SetResult();
-					}), 100, "js_undefined");
-					UniTask promise = tcs.Promise;
-					val = promise.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadCharacterDataAsset_003Ed__45>(ref val, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val.GetResult();
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct _003CLoadCharacterRes_003Ed__42 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+		public EBattlleLinkType type;
 
 		public BattleLinkModel _003C_003E4__this;
 
 		public List<int> roleIdList;
 
+		public CancellationToken token;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattleLinkModel battleLinkModel = _003C_003E4__this;
 			try
@@ -321,8 +142,8 @@ public class BattleLinkModel : ModelBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					battleLinkModel.LoadCharacterPromises = new List<UniTask>();
-					bool flag = !battleLinkModel.CheckInDreamLink();
+					List<UniTask> list = new List<UniTask>();
+					bool flag = type == EBattlleLinkType.AnimNotify || !battleLinkModel.CheckInDreamLink();
 					List<int>.Enumerator enumerator = roleIdList.GetEnumerator();
 					try
 					{
@@ -333,16 +154,16 @@ public class BattleLinkModel : ModelBase
 							{
 								if (battleLinkModel.ModelIdMap != null && battleLinkModel.ModelIdMap.TryGetValue(current, out var value))
 								{
-									battleLinkModel.PushLoadCharacterResPromise(current, value, isNewLink: true);
+									battleLinkModel.PushLoadCharacterResPromise(list, type, token, current, value, isNewLink: true);
 								}
 								if (battleLinkModel.MorphModelIdMap != null && battleLinkModel.MorphModelIdMap.TryGetValue(current, out var value2))
 								{
-									battleLinkModel.PushLoadCharacterResPromise(current, value2, isNewLink: true);
+									battleLinkModel.PushLoadCharacterResPromise(list, type, token, current, value2, isNewLink: true);
 								}
 							}
 							else
 							{
-								battleLinkModel.PushLoadCharacterResPromise(current);
+								battleLinkModel.PushLoadCharacterResPromise(list, type, token, current);
 							}
 						}
 					}
@@ -353,13 +174,13 @@ public class BattleLinkModel : ModelBase
 							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 						}
 					}
-					UniTask val = UniTask.WhenAll((IEnumerable<UniTask>)battleLinkModel.LoadCharacterPromises);
+					UniTask val = UniTask.WhenAll((IEnumerable<UniTask>)list);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadCharacterRes_003Ed__42>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadCharacterRes_003Ed__75>(ref val2, ref this);
 						return;
 					}
 				}
@@ -370,7 +191,6 @@ public class BattleLinkModel : ModelBase
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				battleLinkModel.LoadCharacterPromises = null;
 			}
 			catch (Exception exception)
 			{
@@ -403,7 +223,7 @@ public class BattleLinkModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadDataAsset_003Ed__41 : IAsyncStateMachine
+	private struct _003CLoadDataAsset_003Ed__74 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -413,34 +233,42 @@ public class BattleLinkModel : ModelBase
 
 		public BattleLinkModel _003C_003E4__this;
 
+		public EBattlleLinkType type;
+
+		public CancellationToken token;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0190: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattleLinkModel battleLinkModel = _003C_003E4__this;
 			try
@@ -455,25 +283,27 @@ public class BattleLinkModel : ModelBase
 						while (enumerator.MoveNext())
 						{
 							int current = enumerator.Current;
-							battleLinkModel.GetRoleConfig(current, out var linkConfig, out var battleLinkCharacter);
+							battleLinkModel.GetRoleConfig(current, type, out var linkConfig, out var battleLinkCharacter);
 							LinkCharacter value;
 							if (linkConfig.HasValue)
 							{
 								value = linkConfig.Value;
 								int id = value.Id;
 								value = linkConfig.Value;
-								list.Add(battleLinkModel.LoadCharacterDataAsset(current, id, value.CharacterDataAsset));
+								string path = battleLinkModel.ResolveCharacterDataAssetPath(id, value.CharacterDataAsset);
+								value = linkConfig.Value;
+								list.Add(battleLinkModel.LoadCharacterDataAsset(current, value.Id, path, token));
 							}
 							else if (battleLinkCharacter.HasValue)
 							{
 								BattleLinkCharacter value2 = battleLinkCharacter.Value;
 								int id2 = value2.Id;
 								value2 = battleLinkCharacter.Value;
-								list.Add(battleLinkModel.LoadCharacterDataAsset(current, id2, value2.CharacterDataAsset));
+								list.Add(battleLinkModel.LoadCharacterDataAsset(current, id2, value2.CharacterDataAsset, token));
 							}
 							else
 							{
-								Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]找不到roleId的配置", new ReadOnlySpan<(string, object)>(("roleid", (object)current)));
+								Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][LoadDataAsset]找不到roleId的配置", new ReadOnlySpan<(string, object)>(("roleid", (object)current)));
 							}
 							Dictionary<int, int>? morphModelIdMap = battleLinkModel.MorphModelIdMap;
 							if (morphModelIdMap != null && morphModelIdMap.ContainsKey(current))
@@ -484,11 +314,13 @@ public class BattleLinkModel : ModelBase
 									value = morphRoleConfig.Value;
 									int id3 = value.Id;
 									value = morphRoleConfig.Value;
-									list.Add(battleLinkModel.LoadCharacterDataAsset(current, id3, value.CharacterDataAsset));
+									string path2 = battleLinkModel.ResolveCharacterDataAssetPath(id3, value.CharacterDataAsset);
+									value = morphRoleConfig.Value;
+									list.Add(battleLinkModel.LoadCharacterDataAsset(current, value.Id, path2, token));
 								}
 								else
 								{
-									Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]找不到roleId的变身配置", new ReadOnlySpan<(string, object)>(("roleid", (object)current)));
+									Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][LoadDataAsset]找不到roleId的变身配置", new ReadOnlySpan<(string, object)>(("roleid", (object)current)));
 								}
 							}
 						}
@@ -506,7 +338,7 @@ public class BattleLinkModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadDataAsset_003Ed__41>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadDataAsset_003Ed__74>(ref val2, ref this);
 						return;
 					}
 				}
@@ -549,334 +381,161 @@ public class BattleLinkModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadMainBp_003Ed__44 : IAsyncStateMachine
+	private struct _003CLoadLinkAsset_003Ed__65<T> : IAsyncStateMachine where T : notnull, UObject, IUnrealUObject
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-		public BattleLinkModel _003C_003E4__this;
-
-		private Awaiter _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0031: Expected Obj, but got Unknown
-			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			BattleLinkModel battleLinkModel = _003C_003E4__this;
-			try
-			{
-				Awaiter val;
-				if (num != 0)
-				{
-					BattleLinkModel battleLinkModel2 = _003C_003E4__this;
-					CustomPromise tcs = new CustomPromise();
-					bool checkInDreamLink = battleLinkModel.CheckInDreamLink();
-					string text = (checkInDreamLink ? "/Game/Aki/Sequence/Common_Seq/Video/SplitScreen/BP_SplitScreen.BP_SplitScreen_C" : "/Game/Aki/Sequence/Common_Seq/Video/SplitScreen/BP_SplitScreen_New.BP_SplitScreen_New_C");
-					ResourceSystem.Instance.LoadAsync<UClass>(text, (Action<UClass, string>)((UClass? obj, string _) =>
-					{
-						//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-						//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-						//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-						//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-						//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-						//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-						if (obj == null)
-						{
-							Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]加载BP_SplitScreen失败", default(ReadOnlySpan<(string, object)>));
-						}
-						else
-						{
-							if (battleLinkModel2.MainBp.HasValue)
-							{
-								if (battleLinkModel2.MainBp.IsT1)
-								{
-									ActorSystem.Instance.Put("BattleLinkModel.LoadMainBp", (AActor)(object)battleLinkModel2.MainBp.AsT1, (TClearFunction)null);
-								}
-								else if (battleLinkModel2.MainBp.IsT2)
-								{
-									ActorSystem.Instance.Put("BattleLinkModel.LoadMainBp", (AActor)(object)battleLinkModel2.MainBp.AsT2, (TClearFunction)null);
-								}
-							}
-							AActor val2 = ActorSystem.Instance.Get(obj.ClassStackOnlyPtr, MathUtils.Instance.DefaultTransformDouble, (AActor)null, true);
-							if (checkInDreamLink)
-							{
-								battleLinkModel2.MainBp = OneOf<BP_SplitScreen_C, BP_SplitScreen_New_C>.op_Implicit((BP_SplitScreen_C)(object)val2);
-							}
-							else
-							{
-								battleLinkModel2.MainBp = OneOf<BP_SplitScreen_C, BP_SplitScreen_New_C>.op_Implicit((BP_SplitScreen_New_C)(object)val2);
-							}
-						}
-						tcs.SetResult();
-					}), 100, "js_undefined");
-					UniTask promise = tcs.Promise;
-					val = promise.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadMainBp_003Ed__44>(ref val, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val.GetResult();
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct _003CLoadMesh_003Ed__49 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
-
-		public int roleId;
+		public CancellationToken token;
 
 		public string path;
 
-		public BattleLinkModel _003C_003E4__this;
+		public Action<T> onLoaded;
 
-		public int? modelId;
+		private _003C_003Ec__DisplayClass65_0<T> _003C_003E8__1;
 
-		public bool isWeapon;
-
-		public string weaponKey;
+		private CancellationTokenRegistration _003Cregistration_003E5__2;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Expected Obj, but got Unknown
-			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009e: Expected Obj, but got Unknown
+			//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0169: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
-				Awaiter val;
-				if (num != 0)
+				if (num == 0)
 				{
-					int roleId = this.roleId;
-					string path = this.path;
-					BattleLinkModel battleLinkModel = _003C_003E4__this;
-					int? modelId = this.modelId;
-					bool isWeapon = this.isWeapon;
-					string weaponKey = this.weaponKey;
-					CustomPromise tcs = new CustomPromise();
-					ResourceSystem.Instance.LoadAsync<USkeletalMesh>(path, (Action<USkeletalMesh, string>)((USkeletalMesh? obj, string _) =>
+					goto IL_00de;
+				}
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass65_0<T>();
+				_003C_003E8__1.token = token;
+				_003C_003E8__1.path = path;
+				_003C_003E8__1.onLoaded = onLoaded;
+				_003C_003E8__1.token.ThrowIfCancellationRequested();
+				if (!string.IsNullOrEmpty(_003C_003E8__1.path))
+				{
+					_003C_003E8__1.completion = new UniTaskCompletionSource();
+					_003C_003E8__1.handle = -1;
+					_003C_003E8__1.callbackCompleted = false;
+					_003Cregistration_003E5__2 = _003C_003E8__1.token.Register(CancelLoad);
+					goto IL_00de;
+				}
+				Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]预加载资源路径为空", default(ReadOnlySpan<(string, object)>));
+				goto end_IL_0007;
+				IL_00de:
+				try
+				{
+					Awaiter val;
+					if (num != 0)
 					{
-						if (obj == null)
+						_003C_003E8__1.handle = ResourceSystem.Instance.LoadAsync<T>(_003C_003E8__1.path, (Action<T, string>)((T? asset, string _) =>
 						{
-							Log instance = Log.Instance;
-							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-							buffer[0] = ("roleId", roleId);
-							buffer[1] = ("path", path);
-							instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]加载Mesh失败", (ReadOnlySpan<(string, object)>)buffer);
-						}
-						else
-						{
-							LinkRoleData linkRoleData = battleLinkModel.GetLinkRoleData(roleId, modelId);
-							if (linkRoleData != null)
+							_003C_003E8__1.callbackCompleted = true;
+							if (_003C_003E8__1.token.IsCancellationRequested)
 							{
-								if (!isWeapon)
+								_003C_003E8__1.completion.TrySetCanceled(_003C_003E8__1.token);
+								return;
+							}
+							try
+							{
+								object obj2 = asset;
+								if (obj2 == null || !((UnrealObject)obj2).IsValid())
 								{
-									linkRoleData.Mesh = obj;
+									Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]预加载资源失败", new ReadOnlySpan<(string, object)>(("path", (object)_003C_003E8__1.path)));
+									_003C_003E8__1.completion.TrySetResult();
 								}
 								else
 								{
-									LinkRoleData linkRoleData2 = linkRoleData;
-									if (linkRoleData2.WeaponMeshMap == null)
-									{
-										linkRoleData2.WeaponMeshMap = new Dictionary<string, USkeletalMesh>();
-									}
-									linkRoleData.WeaponMeshMap[weaponKey] = obj;
+									_003C_003E8__1.onLoaded(asset);
+									_003C_003E8__1.completion.TrySetResult();
 								}
 							}
-						}
-						tcs.SetResult();
-					}), 100, "js_undefined");
-					UniTask promise = tcs.Promise;
-					val = promise.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadMesh_003Ed__49>(ref val, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val.GetResult();
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct _003CLoadRoleBp_003Ed__47 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
-
-		public BattleLinkModel _003C_003E4__this;
-
-		public int roleId;
-
-		public int? modelId;
-
-		public string path;
-
-		private Awaiter _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0042: Expected Obj, but got Unknown
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			try
-			{
-				Awaiter val;
-				if (num != 0)
-				{
-					BattleLinkModel battleLinkModel = _003C_003E4__this;
-					int roleId = this.roleId;
-					int? modelId = this.modelId;
-					CustomPromise tcs = new CustomPromise();
-					ResourceSystem.Instance.LoadAsync<UClass>(path, (Action<UClass, string>)((UClass? obj, string _) =>
-					{
-						if (obj == null)
-						{
-							Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]加载角色SeqBp失败", default(ReadOnlySpan<(string, object)>));
-						}
-						else
-						{
-							LinkRoleData linkRoleData = battleLinkModel.GetLinkRoleData(roleId, modelId);
-							if (linkRoleData != null)
+							catch (Exception ex)
 							{
-								linkRoleData.SeqBpClass = obj;
+								_003C_003E8__1.completion.TrySetException(ex);
 							}
+						}), 100, "js_undefined");
+						if (_003C_003E8__1.token.IsCancellationRequested)
+						{
+							CancelLoad();
 						}
-						tcs.SetResult();
-					}), 100, "js_undefined");
-					UniTask promise = tcs.Promise;
-					val = promise.GetAwaiter();
-					if (!val.IsCompleted)
+						UniTask task = _003C_003E8__1.completion.Task;
+						val = task.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLinkAsset_003Ed__65<T>>(ref val, ref this);
+							return;
+						}
+					}
+					else
 					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadRoleBp_003Ed__47>(ref val, ref this);
-						return;
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					val.GetResult();
+				}
+				catch
+				{
+					if (!_003C_003E8__1.callbackCompleted && _003C_003E8__1.handle != -1)
+					{
+						int num2 = _003C_003E8__1.handle;
+						_003C_003E8__1.handle = -1;
+						ResourceSystem.Instance.CancelAsyncLoad(num2);
+					}
+					throw;
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						((IDisposable)_003Cregistration_003E5__2/*cast due to constrained. prefix*/).Dispose();
 					}
 				}
-				else
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val.GetResult();
+				end_IL_0007:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
+				_003C_003E8__1 = null;
+				_003Cregistration_003E5__2 = default;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003C_003E8__1 = null;
+			_003Cregistration_003E5__2 = default;
 			_003C_003Et__builder.SetResult();
+			void CancelLoad()
+			{
+				try
+				{
+					if (!((_003C_003Ec__DisplayClass65_0<T>)(object)this).callbackCompleted && ((_003C_003Ec__DisplayClass65_0<T>)(object)this).handle != -1)
+					{
+						int num3 = ((_003C_003Ec__DisplayClass65_0<T>)(object)this).handle;
+						((_003C_003Ec__DisplayClass65_0<T>)(object)this).handle = -1;
+						ResourceSystem.Instance.CancelAsyncLoad(num3);
+					}
+				}
+				finally
+				{
+					((_003C_003Ec__DisplayClass65_0<T>)(object)this).completion.TrySetCanceled(((_003C_003Ec__DisplayClass65_0<T>)(object)this).token);
+				}
+			}
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -900,131 +559,40 @@ public class BattleLinkModel : ModelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadSeq_003Ed__48 : IAsyncStateMachine
+	private struct _003CLoadSplitScreenRes_003Ed__72 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-		public string path;
+		public EBattlleLinkType type;
 
 		public BattleLinkModel _003C_003E4__this;
+
+		public CancellationToken token;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0036: Expected Obj, but got Unknown
-			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			try
-			{
-				Awaiter val;
-				if (num != 0)
-				{
-					string path = this.path;
-					BattleLinkModel battleLinkModel = _003C_003E4__this;
-					CustomPromise tcs = new CustomPromise();
-					ResourceSystem.Instance.LoadAsync<ULevelSequence>(path, (Action<ULevelSequence, string>)((ULevelSequence? obj, string _) =>
-					{
-						if (obj == null)
-						{
-							Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]加载Seq失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
-						}
-						else if (path == "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC3_Connect_Skill.SC3_Connect_Skill" || path == "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC3_Connect_Skill_New.SC3_Connect_Skill_New")
-						{
-							battleLinkModel.ThreeRoleSeq = obj;
-						}
-						else
-						{
-							battleLinkModel.TwoRoleSeq = obj;
-						}
-						tcs.SetResult();
-					}), 100, "js_undefined");
-					UniTask promise = tcs.Promise;
-					val = promise.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSeq_003Ed__48>(ref val, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val.GetResult();
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct _003CLoadSplitScreenRes_003Ed__40 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
-
-		public BattleLinkModel _003C_003E4__this;
-
-		private Awaiter _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0343: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0348: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0350: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0231: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0308: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0311: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0316: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattleLinkModel battleLinkModel = _003C_003E4__this;
 			try
@@ -1032,16 +600,94 @@ public class BattleLinkModel : ModelBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					List<UniTask> list = new List<UniTask>(3) { battleLinkModel.LoadMainBp() };
-					if (battleLinkModel.CheckInDreamLink())
+					List<UniTask> list = new List<UniTask>(3);
+					HashSet<string> hashSet;
+					HashSet<string>.Enumerator enumerator;
+					switch (type)
 					{
-						list.Add(battleLinkModel.LoadSeq("/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC3_Connect_Skill.SC3_Connect_Skill"));
-						list.Add(battleLinkModel.LoadSeq("/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC2_Connect_Skill.SC2_Connect_Skill"));
+					case EBattlleLinkType.Normal:
+					{
+						list.Add(battleLinkModel.LoadMainBp(type, token));
+						bool flag = battleLinkModel.CheckInDreamLink();
+						list.Add(battleLinkModel.LoadSeq(flag ? "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC3_Connect_Skill.SC3_Connect_Skill" : "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC3_Connect_Skill_New.SC3_Connect_Skill_New", token));
+						list.Add(battleLinkModel.LoadSeq(flag ? "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC2_Connect_Skill.SC2_Connect_Skill" : "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC2_Connect_Skill_New.SC2_Connect_Skill_New", token));
+						break;
 					}
-					else
+					case EBattlleLinkType.AnimNotify:
 					{
-						list.Add(battleLinkModel.LoadSeq("/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC3_Connect_Skill_New.SC3_Connect_Skill_New"));
-						list.Add(battleLinkModel.LoadSeq("/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC2_Connect_Skill_New.SC2_Connect_Skill_New"));
+						list.Add(battleLinkModel.LoadMainBp(type, token));
+						hashSet = new HashSet<string> { "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC2_Connect_Skill_New.SC2_Connect_Skill_New", "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC3_Connect_Skill_New.SC3_Connect_Skill_New" };
+						Nullable linkPreloadConfig = BattleLinkConfig.Instance.GetLinkPreloadConfig(battleLinkModel.PreloadConfigId);
+						if (linkPreloadConfig.HasValue)
+						{
+							LinkPreload valueOrDefault = linkPreloadConfig.GetValueOrDefault();
+							if (valueOrDefault.LinkPreloadType == 1)
+							{
+								for (int i = 0; i < valueOrDefault.ExtraSequencePathsLength; i++)
+								{
+									string text = valueOrDefault.ExtraSequencePaths(i);
+									if (string.IsNullOrWhiteSpace(text) || text == "None")
+									{
+										Log instance2 = Log.Instance;
+										_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+										buffer2[0] = ("configId", battleLinkModel.PreloadConfigId);
+										buffer2[1] = ("index", i);
+										buffer2[2] = ("path", text);
+										instance2.Error((ELogModule)35, (ELogAuthor)18, "[BattleLink][LoadSplitScreenRes]AN额外Sequence路径无效，跳过该项加载", (ReadOnlySpan<(string, object)>)buffer2);
+									}
+									else
+									{
+										hashSet.Add(text);
+									}
+								}
+								goto IL_025b;
+							}
+						}
+						Log instance3 = Log.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+						buffer3[0] = ("configId", battleLinkModel.PreloadConfigId);
+						ref(string, object) reference = ref buffer3[1];
+						int? num2;
+						if (!linkPreloadConfig.HasValue)
+						{
+							num2 = null;
+						}
+						else
+						{
+							LinkPreload valueOrDefault2 = linkPreloadConfig.GetValueOrDefault();
+							num2 = valueOrDefault2.LinkPreloadType;
+						}
+						reference = ("preloadType", num2);
+						instance3.Error((ELogModule)35, (ELogAuthor)18, "[BattleLink][LoadSplitScreenRes]帧事件 Link 预加载配置不存在或类型不匹配", (ReadOnlySpan<(string, object)>)buffer3);
+						goto IL_025b;
+					}
+					default:
+						{
+							Log instance = Log.Instance;
+							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+							buffer[0] = ("configId", battleLinkModel.PreloadConfigId);
+							buffer[1] = ("type", type);
+							instance.Error((ELogModule)35, (ELogAuthor)18, "[BattleLink][LoadSplitScreenRes]无效预加载类型", (ReadOnlySpan<(string, object)>)buffer);
+							break;
+						}
+						IL_025b:
+						enumerator = hashSet.GetEnumerator();
+						try
+						{
+							while (enumerator.MoveNext())
+							{
+								string current = enumerator.Current;
+								list.Add(battleLinkModel.LoadSeq(current, token));
+							}
+						}
+						finally
+						{
+							if (num < 0)
+							{
+								((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+							}
+						}
+						break;
 					}
 					UniTask val = UniTask.WhenAll((IEnumerable<UniTask>)list);
 					val2 = val.GetAwaiter();
@@ -1049,7 +695,7 @@ public class BattleLinkModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenRes_003Ed__40>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadSplitScreenRes_003Ed__72>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1068,6 +714,327 @@ public class BattleLinkModel : ModelBase
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CRunLinkPreload_003Ed__63 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public CancellationTokenSource cancellation;
+
+		public EBattlleLinkType type;
+
+		public BattleLinkModel _003C_003E4__this;
+
+		public int configId;
+
+		public bool preloadTeam;
+
+		public bool canReuse;
+
+		public CustomPromise<bool> completion;
+
+		private CancellationToken _003Ctoken_003E5__2;
+
+		private bool _003Csuccess_003E5__3;
+
+		private List<int> _003CroleIds_003E5__4;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0307: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0314: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0386: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0393: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0405: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0412: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0348: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0351: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0356: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			BattleLinkModel battleLinkModel = _003C_003E4__this;
+			try
+			{
+				if ((uint)num > 2u)
+				{
+					_003Ctoken_003E5__2 = cancellation.Token;
+					_003Csuccess_003E5__3 = false;
+				}
+				try
+				{
+					bool flag;
+					Awaiter val;
+					Nullable linkPreloadConfig;
+					UniTask val2;
+					switch (num)
+					{
+					default:
+						flag = false;
+						switch (type)
+						{
+						case EBattlleLinkType.Normal:
+							goto IL_0059;
+						case EBattlleLinkType.AnimNotify:
+							goto IL_0186;
+						}
+						goto end_IL_002b;
+					case 0:
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0323;
+					case 1:
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_03a2;
+					case 2:
+						{
+							val = _003C_003Eu__1;
+							_003C_003Eu__1 = default;
+							num = (_003C_003E1__state = -1);
+							goto IL_0421;
+						}
+						IL_0186:
+						linkPreloadConfig = BattleLinkConfig.Instance.GetLinkPreloadConfig(configId);
+						if (linkPreloadConfig.HasValue)
+						{
+							battleLinkModel.PreloadConfigId = configId;
+							if (battleLinkModel.PrepareAnPreloadRoles(linkPreloadConfig.Value, out _003CroleIds_003E5__4))
+							{
+								goto IL_01cc;
+							}
+						}
+						goto end_IL_002b;
+						IL_0323:
+						val.GetResult();
+						_003Ctoken_003E5__2.ThrowIfCancellationRequested();
+						val2 = battleLinkModel.LoadDataAsset(_003CroleIds_003E5__4, type, _003Ctoken_003E5__2);
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 1);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLinkPreload_003Ed__63>(ref val, ref this);
+							return;
+						}
+						goto IL_03a2;
+						IL_0059:
+						battleLinkModel.ResetAnResourcesForNormal();
+						if (configId != 0)
+						{
+							battleLinkModel.SetPreloadConfigId(configId);
+						}
+						else
+						{
+							battleLinkModel.PreloadConfigId = 0;
+						}
+						if (preloadTeam)
+						{
+							List<int> teamRoleConfigIdList = SceneTeamModel.Instance.GetTeamRoleConfigIdList(onlyMyRole: false, getBaseRoleId: true);
+							if (battleLinkModel.CheckInMechaSyncLink())
+							{
+								if (!teamRoleConfigIdList.Contains(7101))
+								{
+									teamRoleConfigIdList.Add(7101);
+								}
+							}
+							else
+							{
+								teamRoleConfigIdList.Remove(7101);
+							}
+							battleLinkModel.SetRoleIdList(teamRoleConfigIdList);
+							battleLinkModel.ClearRoleRes(teamRoleConfigIdList);
+						}
+						else if (battleLinkModel.CheckInNewBattleLink() && (battleLinkModel.RoleIdList == null || battleLinkModel.ModelIdMap == null || battleLinkModel.ModelIdMap.Count == 0))
+						{
+							battleLinkModel.SetRoleIdList(SceneTeamModel.Instance.GetTeamRoleConfigIdList(onlyMyRole: false, getBaseRoleId: true));
+						}
+						flag = canReuse && battleLinkModel.PreloadRoleIds != null && battleLinkModel.RoleIdList != null && battleLinkModel.PreloadRoleIds.Count >= battleLinkModel.RoleIdList.Count && NoLinq.All<int>((IEnumerable<int>)battleLinkModel.RoleIdList, (Func<int, bool>)battleLinkModel.PreloadRoleIds.Contains);
+						_003CroleIds_003E5__4 = (flag ? new List<int>(battleLinkModel.PreloadRoleIds) : (battleLinkModel.GetPreloadRoleIds() ?? new List<int>()));
+						goto IL_01cc;
+						IL_01cc:
+						if (type != EBattlleLinkType.AnimNotify)
+						{
+							goto IL_025d;
+						}
+						if (_003CroleIds_003E5__4.Count != 0)
+						{
+							_003CroleIds_003E5__4 = new List<int>(NoLinq.Distinct<int>((IEnumerable<int>)_003CroleIds_003E5__4));
+							flag = canReuse && battleLinkModel.CheckPreloadedRoles(_003CroleIds_003E5__4, type) && battleLinkModel.CheckPreloadedSequences(type);
+							goto IL_025d;
+						}
+						Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][RunLinkPreload]预加载角色列表为空", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
+						goto end_IL_002b;
+						IL_0421:
+						val.GetResult();
+						_003Ctoken_003E5__2.ThrowIfCancellationRequested();
+						if (type != EBattlleLinkType.AnimNotify || (battleLinkModel.CheckPreloadedRoles(_003CroleIds_003E5__4, type) && battleLinkModel.CheckPreloadedSequences(type)))
+						{
+							battleLinkModel.InitMainBp();
+							if (type == EBattlleLinkType.Normal)
+							{
+								List<int>? roleIdList = battleLinkModel.RoleIdList;
+								if (roleIdList != null && roleIdList.Count > 0)
+								{
+									battleLinkModel.ResetMainBp();
+								}
+							}
+							break;
+						}
+						Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][RunLinkPreload]预加载资源不完整", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
+						goto end_IL_002b;
+						IL_03a2:
+						val.GetResult();
+						_003Ctoken_003E5__2.ThrowIfCancellationRequested();
+						val2 = battleLinkModel.LoadCharacterRes(_003CroleIds_003E5__4, type, _003Ctoken_003E5__2);
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 2);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLinkPreload_003Ed__63>(ref val, ref this);
+							return;
+						}
+						goto IL_0421;
+						IL_025d:
+						if (flag)
+						{
+							break;
+						}
+						if (type == EBattlleLinkType.AnimNotify)
+						{
+							battleLinkModel.ClearRoleRes(_003CroleIds_003E5__4);
+						}
+						battleLinkModel.PreloadRoleIds = null;
+						if (type == EBattlleLinkType.AnimNotify || !canReuse)
+						{
+							battleLinkModel.PreloadedSequences.Clear();
+							battleLinkModel.ThreeRoleSeq = null;
+							battleLinkModel.TwoRoleSeq = null;
+						}
+						battleLinkModel.PrepareRoleResourceCache(_003CroleIds_003E5__4, type);
+						val2 = battleLinkModel.LoadSplitScreenRes(type, _003Ctoken_003E5__2);
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRunLinkPreload_003Ed__63>(ref val, ref this);
+							return;
+						}
+						goto IL_0323;
+					}
+					_003Ctoken_003E5__2.ThrowIfCancellationRequested();
+					if (battleLinkModel.PreloadCancellation == cancellation)
+					{
+						battleLinkModel.PreloadRoleIds = _003CroleIds_003E5__4;
+						battleLinkModel.PreloadConfigId = configId;
+						battleLinkModel.PreloadedLinkType = type;
+						_003Csuccess_003E5__3 = true;
+						_003CroleIds_003E5__4 = null;
+					}
+					end_IL_002b:;
+				}
+				catch (OperationCanceledException) when (_003Ctoken_003E5__2.IsCancellationRequested)
+				{
+				}
+				catch (Exception ex2)
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("configId", configId);
+					buffer[1] = ("error", ex2.ToString());
+					instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][RunLinkPreload]预加载异常", (ReadOnlySpan<(string, object)>)buffer);
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						try
+						{
+							cancellation.Cancel();
+						}
+						finally
+						{
+							if (num < 0)
+							{
+								bool flag2 = false;
+								if (battleLinkModel.PreloadCancellation == cancellation)
+								{
+									if (!_003Csuccess_003E5__3)
+									{
+										battleLinkModel.PreloadedLinkType = EBattlleLinkType.Max;
+										battleLinkModel.PreloadRoleIds = null;
+									}
+									battleLinkModel.PreloadCancellation = null;
+									flag2 = _003Csuccess_003E5__3;
+								}
+								cancellation.Dispose();
+								if (flag2 && battleLinkModel.CheckPreloadComplete(configId, type))
+								{
+									BattleLinkController.Instance.NotifyResourceComplete(configId);
+								}
+								completion.SetResult(flag2);
+							}
+						}
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003Ctoken_003E5__2 = default;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003Ctoken_003E5__2 = default;
 			_003C_003Et__builder.SetResult();
 		}
 
@@ -1136,11 +1103,17 @@ public class BattleLinkModel : ModelBase
 
 	private Dictionary<int, int>? MorphModelIdMap;
 
-	private List<UniTask>? LoadCharacterPromises;
-
 	private int PreloadConfigId;
 
+	private CancellationTokenSource? PreloadCancellation;
+
+	private bool IsUnloadingLinkResources;
+
+	private readonly Dictionary<string, ULevelSequence> PreloadedSequences = new Dictionary<string, ULevelSequence>();
+
 	public bool NewLinkGmTest;
+
+	private ULevelSequence? AnSeq;
 
 	private ELinkStatus LinkStatus;
 
@@ -1149,6 +1122,22 @@ public class BattleLinkModel : ModelBase
 	private int NewLinkId;
 
 	private static BattleLinkModel? _Instance;
+
+	public EBattlleLinkType BattleLinkType { get; private set; }
+
+	public EBattlleLinkType PreloadedLinkType { get; private set; } = EBattlleLinkType.Max;
+
+	public bool IsLinkPreloading
+	{
+		get
+		{
+			if (PreloadCancellation == null)
+			{
+				return IsUnloadingLinkResources;
+			}
+			return true;
+		}
+	}
 
 	public static BattleLinkModel Instance => _Instance;
 
@@ -1159,6 +1148,21 @@ public class BattleLinkModel : ModelBase
 
 	protected override bool OnLeaveLevel()
 	{
+		try
+		{
+			BattleLinkController.Instance.UnloadResources("BattleLinkModel.OnLeaveLevel");
+		}
+		catch (Exception ex)
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][OnLeaveLevel]离场收尾异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+		}
+		ResetLevelState();
+		return true;
+	}
+
+	private void ClearPreloadedResourceReferences()
+	{
+		PreloadedSequences.Clear();
 		if (MainBp.HasValue)
 		{
 			if (MainBp.IsT1)
@@ -1175,23 +1179,37 @@ public class BattleLinkModel : ModelBase
 		TwoRoleSeq = null;
 		LinkRoleDataMap?.Clear();
 		LinkRoleMorphDataMap?.Clear();
+		ModelIdMap?.Clear();
+		MorphModelIdMap?.Clear();
+		RoleIdList = null;
 		InstanceId = -1;
 		PlayerRoleId = -1;
 		IsThreeRoleTeam = false;
 		IsTwoRoleTeam = false;
 		PreloadRoleIds = null;
+		PreloadConfigId = 0;
+		AnSeq = null;
+	}
+
+	private void ResetLevelState()
+	{
 		IsLinkSkillInCd = false;
 		LinkEntityIds = null;
 		LinkStatus = ELinkStatus.None;
 		NewLinkStatus = ENewLinkStatus.None;
 		NewLinkId = 0;
 		NewLinkGmTest = false;
-		PreloadConfigId = 0;
-		return true;
+		ResetBattleLinkType();
+	}
+
+	protected override bool OnClear()
+	{
+		return ((ModelBase)this).OnLeaveLevel();
 	}
 
 	private void ClearRoleRes(List<int> roleIdList)
 	{
+		PreloadedLinkType = EBattlleLinkType.Max;
 		if (PreloadRoleIds != null)
 		{
 			List<int> list = new List<int>();
@@ -1218,8 +1236,8 @@ public class BattleLinkModel : ModelBase
 
 	private List<int>? GetPreloadRoleIds()
 	{
-		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0251: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
@@ -1228,6 +1246,8 @@ public class BattleLinkModel : ModelBase
 		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
 		if (CheckInNewBattleLink())
 		{
 			return RoleIdList;
@@ -1287,7 +1307,19 @@ public class BattleLinkModel : ModelBase
 							num3 = valueOrDefault2.MeshId;
 						}
 						int? num4 = num3;
-						if (num4 != 0)
+						if (!num4.HasValue || num4 == 0)
+						{
+							Nullable roleConfig2 = BattleLinkConfig.Instance.GetRoleConfig(num2);
+							if (roleConfig2.HasValue)
+							{
+								LinkCharacter valueOrDefault3 = roleConfig2.GetValueOrDefault();
+								if (valueOrDefault3.RoleId == num2)
+								{
+									num4 = num2;
+								}
+							}
+						}
+						if (num4.HasValue && num4 != 0)
 						{
 							if (ModelIdMap == null)
 							{
@@ -1332,16 +1364,69 @@ public class BattleLinkModel : ModelBase
 
 	public void SetRoleIdList(List<int> roleIdList)
 	{
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
 		RoleIdList = new List<int>(roleIdList);
 		bool flag = true;
+		switch (BattleLinkType)
+		{
+		default:
+			return;
+		case EBattlleLinkType.Normal:
+			flag = PrepareNormalRoleModels(roleIdList);
+			break;
+		case EBattlleLinkType.AnimNotify:
+			flag = false;
+			break;
+		}
+		IsThreeRoleTeam = false;
+		IsTwoRoleTeam = false;
+		if (roleIdList.Count == 3)
+		{
+			IsThreeRoleTeam = true;
+		}
+		else if (roleIdList.Count == 2)
+		{
+			IsTwoRoleTeam = true;
+		}
+		if (IsThreeRoleTeam || IsTwoRoleTeam)
+		{
+			if (CheckInAnLink())
+			{
+				PlayerRoleId = roleIdList[0];
+				return;
+			}
+			int num = roleIdList[0];
+			if (flag)
+			{
+				SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
+				if (getCurrentTeamItem != null)
+				{
+					num = RoleConfig.Instance.GetBaseRoleId(getCurrentTeamItem.GetConfigId);
+				}
+			}
+			List<int> list = new List<int>(roleIdList);
+			list.Remove(num);
+			list.Insert(1, num);
+			RoleIdList = list;
+			PlayerRoleId = num;
+		}
+		else
+		{
+			PlayerRoleId = -1;
+		}
+	}
+
+	private bool PrepareNormalRoleModels(List<int> roleIdList)
+	{
+		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0228: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		ResetAnResourcesForNormal();
+		bool result = true;
 		if (CheckInNewBattleLink())
 		{
 			List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
@@ -1352,7 +1437,7 @@ public class BattleLinkModel : ModelBase
 			foreach (SceneTeamItem item in teamItems)
 			{
 				int baseRoleId = RoleConfig.Instance.GetBaseRoleId(item.GetConfigId);
-				if (!roleIdList.Contains(baseRoleId))
+				if (!roleIdList.Contains(baseRoleId) || baseRoleId == 7101)
 				{
 					continue;
 				}
@@ -1380,7 +1465,23 @@ public class BattleLinkModel : ModelBase
 					MorphModelIdMap[baseRoleId] = value;
 				}
 			}
-			if (teamItems.Count == 1)
+			if (CheckInMechaSyncLink())
+			{
+				Dictionary<int, int>? modelIdMap = ModelIdMap;
+				if (modelIdMap == null || !modelIdMap.ContainsKey(7101))
+				{
+					if (ModelIdMap == null)
+					{
+						ModelIdMap = new Dictionary<int, int>();
+					}
+					ModelIdMap[7101] = 710100101;
+				}
+			}
+			else
+			{
+				ModelIdMap?.Remove(7101);
+			}
+			if (teamItems.Count == 1 && !CheckInMechaSyncLink())
 			{
 				int linkIdByRoleIdList = RogueBattleModel.Instance.GetLinkIdByRoleIdList(roleIdList);
 				Nullable linkDataConfig = BattleLinkConfig.Instance.GetLinkDataConfig(linkIdByRoleIdList);
@@ -1409,140 +1510,572 @@ public class BattleLinkModel : ModelBase
 		}
 		else if (CheckInSpecialBattleLink())
 		{
-			flag = false;
+			result = false;
 		}
-		IsThreeRoleTeam = false;
-		IsTwoRoleTeam = false;
-		if (roleIdList.Count == 3)
-		{
-			IsThreeRoleTeam = true;
-		}
-		else if (roleIdList.Count == 2)
-		{
-			IsTwoRoleTeam = true;
-		}
-		if (IsThreeRoleTeam || IsTwoRoleTeam)
-		{
-			int num = roleIdList[0];
-			if (flag)
-			{
-				SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
-				if (getCurrentTeamItem != null)
-				{
-					num = RoleConfig.Instance.GetBaseRoleId(getCurrentTeamItem.GetConfigId);
-				}
-			}
-			List<int> list = new List<int>(roleIdList);
-			list.Remove(num);
-			list.Insert(1, num);
-			RoleIdList = list;
-			PlayerRoleId = num;
-		}
-		else
-		{
-			PlayerRoleId = -1;
-		}
+		return result;
 	}
 
 	public CustomPromise<bool> PreloadRes()
 	{
-		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
-		CustomPromise<bool> tcs = new CustomPromise<bool>();
-		if (PreloadRoleIds != null && RoleIdList != null && PreloadRoleIds.Count >= RoleIdList.Count)
+		return StartLinkPreload(EBattlleLinkType.Normal, GetNormalPreloadConfigId(), preloadTeam: false);
+	}
+
+	public CustomPromise<bool> PreloadRes(int configId, EBattlleLinkType type)
+	{
+		return StartLinkPreload(type, configId, preloadTeam: false);
+	}
+
+	public CustomPromise<bool> PreloadTeamRoleRes()
+	{
+		return StartLinkPreload(EBattlleLinkType.Normal, GetNormalPreloadConfigId(), preloadTeam: true);
+	}
+
+	private int GetNormalPreloadConfigId()
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		if (PreloadConfigId != 0)
 		{
-			bool flag = true;
-			int count = RoleIdList.Count;
-			for (int i = 0; i < count; i++)
+			Nullable linkPreloadConfig = BattleLinkConfig.Instance.GetLinkPreloadConfig(PreloadConfigId);
+			if (linkPreloadConfig.HasValue)
 			{
-				if (!PreloadRoleIds.Contains(RoleIdList[i]))
+				LinkPreload valueOrDefault = linkPreloadConfig.GetValueOrDefault();
+				if (valueOrDefault.LinkPreloadType == 0)
 				{
-					flag = false;
-					break;
+					return PreloadConfigId;
 				}
 			}
-			if (flag)
+		}
+		return 0;
+	}
+
+	public bool CheckPreloadComplete(int configId, EBattlleLinkType type)
+	{
+		if (configId > 0 && PreloadConfigId == configId && HasPreloadedResources(type) && PreloadRoleIds != null && CheckPreloadedRoles(PreloadRoleIds, type))
+		{
+			return CheckPreloadedSequences(type);
+		}
+		return false;
+	}
+
+	public bool BeginUnloadPreloadedResources(out int configId)
+	{
+		configId = PreloadConfigId;
+		if (IsUnloadingLinkResources)
+		{
+			return false;
+		}
+		IsUnloadingLinkResources = true;
+		CancellationTokenSource? preloadCancellation = PreloadCancellation;
+		PreloadedLinkType = EBattlleLinkType.Max;
+		PreloadRoleIds = null;
+		preloadCancellation?.Cancel();
+		return true;
+	}
+
+	public void FinishUnloadPreloadedResources()
+	{
+		try
+		{
+			ClearPreloadedResourceReferences();
+		}
+		finally
+		{
+			PreloadCancellation = null;
+			IsUnloadingLinkResources = false;
+		}
+	}
+
+	private void ResetAnResourcesForNormal()
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		if (PreloadConfigId == 0)
+		{
+			return;
+		}
+		Nullable linkPreloadConfig = BattleLinkConfig.Instance.GetLinkPreloadConfig(PreloadConfigId);
+		if (linkPreloadConfig.HasValue)
+		{
+			LinkPreload valueOrDefault = linkPreloadConfig.GetValueOrDefault();
+			if (valueOrDefault.LinkPreloadType == 0)
 			{
-				tcs.SetResult(true);
-				return tcs;
+				return;
 			}
 		}
-		PreloadRoleIds = GetPreloadRoleIds() ?? new List<int>();
-		List<int> roleIdList = PreloadRoleIds;
+		PreloadConfigId = 0;
+		PreloadedLinkType = EBattlleLinkType.Max;
+		ModelIdMap?.Clear();
+		MorphModelIdMap?.Clear();
+		OneRoleTeammateRoleId = 0;
+	}
+
+	private CustomPromise<bool> StartLinkPreload(EBattlleLinkType type, int configId, bool preloadTeam)
+	{
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		CustomPromise<bool> val = new CustomPromise<bool>();
+		if ((type != EBattlleLinkType.Normal && type != EBattlleLinkType.AnimNotify) || IsLinkPreloading || BattleLinkController.Instance.GetIsInLinkExplosion() || CheckInAnLink())
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("type", type);
+			buffer[1] = ("configId", configId);
+			instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][StartLinkPreload]拒绝无效类型、重复加载或演出期间预加载", (ReadOnlySpan<(string, object)>)buffer);
+			val.SetResult(false);
+			return val;
+		}
+		bool canReuse = PreloadedLinkType == type && PreloadRoleIds != null;
+		CancellationTokenSource cancellation = (PreloadCancellation = new CancellationTokenSource());
+		PreloadedLinkType = EBattlleLinkType.Max;
+		UniTaskExtensions.Forget(RunLinkPreload(type, configId, preloadTeam, canReuse, cancellation, val));
+		return val;
+	}
+
+	[AsyncStateMachine(typeof(_003CRunLinkPreload_003Ed__63))]
+	private UniTask RunLinkPreload(EBattlleLinkType type, int configId, bool preloadTeam, bool canReuse, CancellationTokenSource cancellation, CustomPromise<bool> completion)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		_003CRunLinkPreload_003Ed__63 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.type = type;
+		obj.configId = configId;
+		obj.preloadTeam = preloadTeam;
+		obj.canReuse = canReuse;
+		obj.cancellation = cancellation;
+		obj.completion = completion;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CRunLinkPreload_003Ed__63>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private void PrepareRoleResourceCache(List<int> roleIds, EBattlleLinkType type)
+	{
 		if (LinkRoleDataMap == null)
 		{
 			LinkRoleDataMap = new Dictionary<int, LinkRoleData>();
 		}
-		foreach (int item in roleIdList)
+		foreach (int roleId in roleIds)
 		{
-			LinkRoleData value = new LinkRoleData
+			LinkRoleDataMap[roleId] = new LinkRoleData
 			{
-				RoleId = item
+				RoleId = roleId
 			};
-			LinkRoleDataMap[item] = value;
 			Dictionary<int, int>? morphModelIdMap = MorphModelIdMap;
-			if (morphModelIdMap != null && morphModelIdMap.ContainsKey(item))
+			if (morphModelIdMap != null && morphModelIdMap.ContainsKey(roleId))
 			{
 				if (LinkRoleMorphDataMap == null)
 				{
 					LinkRoleMorphDataMap = new Dictionary<int, LinkRoleMorphData>();
 				}
-				if (!LinkRoleMorphDataMap.ContainsKey(item))
+				if (type != EBattlleLinkType.Normal || !LinkRoleMorphDataMap.ContainsKey(roleId))
 				{
-					LinkRoleData linkRoleData = new LinkRoleData
+					LinkRoleMorphDataMap[roleId] = new LinkRoleMorphData
 					{
-						RoleId = item
+						RoleId = roleId,
+						LinkRoleData = new LinkRoleData
+						{
+							RoleId = roleId
+						}
 					};
-					LinkRoleMorphData value2 = new LinkRoleMorphData
-					{
-						RoleId = item,
-						LinkRoleData = linkRoleData
-					};
-					LinkRoleMorphDataMap[item] = value2;
 				}
 			}
 		}
-		UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(LoadSplitScreenRes(), (Action)(() =>
-		{
-			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(LoadDataAsset(roleIdList), (Action)(() =>
-			{
-				//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-				UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(LoadCharacterRes(roleIdList), (Action)(() =>
-				{
-					InitMainBp();
-					ResetMainBp();
-					tcs.SetResult(true);
-				})), (Action<Exception>)((Exception _) =>
-				{
-					tcs.SetResult(false);
-				}), true);
-			})), (Action<Exception>)((Exception _) =>
-			{
-				tcs.SetResult(false);
-			}), true);
-		})), (Action<Exception>)((Exception _) =>
-		{
-			tcs.SetResult(false);
-		}), true);
-		return tcs;
 	}
 
-	public CustomPromise<bool> PreloadTeamRoleRes()
+	[AsyncStateMachine(typeof(_003CLoadLinkAsset_003Ed__65<>))]
+	private UniTask LoadLinkAsset<T>(string path, Action<T> onLoaded, CancellationToken token) where T : UObject, IUnrealUObject
 	{
-		List<int> teamRoleConfigIdList = SceneTeamModel.Instance.GetTeamRoleConfigIdList(onlyMyRole: false, getBaseRoleId: true);
-		if (teamRoleConfigIdList != null)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadLinkAsset_003Ed__65<T> obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj.path = path;
+		obj.onLoaded = onLoaded;
+		obj.token = token;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CLoadLinkAsset_003Ed__65<T>>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private bool PrepareAnPreloadRoles(LinkPreload config, out List<int> roleIds)
+	{
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		roleIds = new List<int>();
+		Dictionary<int, int> dictionary = new Dictionary<int, int>();
+		Dictionary<int, int> dictionary2 = new Dictionary<int, int>();
+		for (int i = 0; i < config.RoleIdListLength; i++)
 		{
-			SetRoleIdList(teamRoleConfigIdList);
-			ClearRoleRes(teamRoleConfigIdList);
+			if (!ResolveAnRole(config.RoleIdList(i), out var roleId, out var modelId))
+			{
+				return false;
+			}
+			if (dictionary.ContainsKey(roleId))
+			{
+				continue;
+			}
+			roleIds.Add(roleId);
+			dictionary[roleId] = modelId;
+			if (!BattleLinkDefine.MorphModelIdMap.TryGetValue(modelId, out var value))
+			{
+				continue;
+			}
+			Nullable roleConfig = BattleLinkConfig.Instance.GetRoleConfig(value);
+			if (roleConfig.HasValue)
+			{
+				LinkCharacter value2 = roleConfig.Value;
+				if (value2.RoleId == roleId)
+				{
+					dictionary2[roleId] = value;
+					continue;
+				}
+			}
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("roleId", roleId);
+			buffer[1] = ("modelId", value);
+			instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN变身模型配置不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
 		}
-		else
+		ModelIdMap = dictionary;
+		MorphModelIdMap = dictionary2;
+		OneRoleTeammateRoleId = 0;
+		return true;
+	}
+
+	private bool ResolveAnRole(int inputId, out int roleId, out int modelId)
+	{
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0399: Unknown result type (might be due to invalid IL or missing references)
+		//IL_039e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
+		roleId = inputId;
+		modelId = 0;
+		if (inputId <= 0)
 		{
-			ClearRoleRes(new List<int>());
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN角色Id无效", new ReadOnlySpan<(string, object)>(("inputId", (object)inputId)));
+			return false;
 		}
-		return PreloadRes();
+		IReadOnlyList<RoleInfo> roleList = RoleConfig.Instance.GetRoleList();
+		if (roleList == null || roleList.Count == 0)
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN角色配置列表不可用", new ReadOnlySpan<(string, object)>(("inputId", (object)inputId)));
+			return false;
+		}
+		bool flag = NoLinq.Any<RoleInfo>((IEnumerable<RoleInfo>)roleList, (Func<RoleInfo, bool>)((RoleInfo config) => config.Id == inputId));
+		if (!flag && RoleConfig.Instance.IsTrialRole(inputId))
+		{
+			IReadOnlyList<TrialRoleInfo> configList = ConfigTrialRoleInfoAll.GetConfigList(true);
+			if (configList == null)
+			{
+				Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN试用角色配置列表不可用", new ReadOnlySpan<(string, object)>(("inputId", (object)inputId)));
+				return false;
+			}
+			flag = NoLinq.Any<TrialRoleInfo>((IEnumerable<TrialRoleInfo>)configList, (Func<TrialRoleInfo, bool>)((TrialRoleInfo config) => config.Id == inputId || config.GroupId == inputId));
+		}
+		LinkCharacter value;
+		if (!flag)
+		{
+			Nullable roleConfig = BattleLinkConfig.Instance.GetRoleConfig(inputId);
+			if (roleConfig.HasValue)
+			{
+				value = roleConfig.Value;
+				if (value.Id == inputId)
+				{
+					value = roleConfig.Value;
+					if (value.RoleId == inputId)
+					{
+						modelId = inputId;
+						return true;
+					}
+				}
+			}
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN非角色对象缺少自映射配置", new ReadOnlySpan<(string, object)>(("inputId", (object)inputId)));
+			return false;
+		}
+		roleId = RoleConfig.Instance.GetBaseRoleId(inputId);
+		if (BattleLinkDefine.ChangeGenderMap.TryGetValue(roleId, out var value2))
+		{
+			Nullable mainRoleById = RoleConfig.Instance.GetMainRoleById(roleId);
+			if (mainRoleById.HasValue)
+			{
+				MainRoleConfig valueOrDefault = mainRoleById.GetValueOrDefault();
+				if (valueOrDefault.Gender != (int)PlayerInfoModel.Instance.GetPlayerGender())
+				{
+					roleId = value2;
+				}
+			}
+		}
+		Nullable roleConfig2 = RoleConfig.Instance.GetRoleConfig(roleId);
+		if (!roleConfig2.HasValue)
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN找不到RoleId配置", new ReadOnlySpan<(string, object)>(("roleId", (object)inputId)));
+			return false;
+		}
+		foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems())
+		{
+			if (RoleConfig.Instance.GetBaseRoleId(teamItem.GetConfigId) == roleId)
+			{
+				EntityHandle? entityHandle = teamItem.EntityHandle;
+				int? num;
+				if (entityHandle == null)
+				{
+					num = null;
+				}
+				else
+				{
+					WorldEntity? entity = entityHandle.Entity;
+					num = ((entity == null) ? ((int?)null) : ((Entity)entity).GetComponent<CreatureDataComponent>()?.GetModelId());
+				}
+				int? num2 = num;
+				modelId = num2.GetValueOrDefault();
+				if (modelId != 0)
+				{
+					break;
+				}
+			}
+		}
+		if (modelId == 0)
+		{
+			(long, EntityHandle)? preloadEntityData = SceneTeamModel.Instance.GetPreloadEntityData(roleId);
+			int? num3;
+			if (!preloadEntityData.HasValue)
+			{
+				num3 = null;
+			}
+			else
+			{
+				WorldEntity? entity2 = preloadEntityData.GetValueOrDefault().Item2.Entity;
+				num3 = ((entity2 == null) ? ((int?)null) : ((Entity)entity2).GetComponent<CreatureDataComponent>()?.GetModelId());
+			}
+			int? num2 = num3;
+			modelId = num2.GetValueOrDefault();
+		}
+		if (modelId == 0)
+		{
+			RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(roleId);
+			if (roleDataById != null)
+			{
+				Nullable roleSkinConfig = SkinConfig.Instance.GetRoleSkinConfig(roleDataById.GetRoleSkinId());
+				if (roleSkinConfig.HasValue)
+				{
+					RoleSkin value3 = roleSkinConfig.Value;
+					if (value3.RoleId == roleId)
+					{
+						value3 = roleSkinConfig.Value;
+						modelId = value3.MeshId;
+					}
+				}
+			}
+		}
+		if (modelId == 0)
+		{
+			RoleInfo value4 = roleConfig2.Value;
+			modelId = value4.MeshId;
+		}
+		Nullable roleConfig3 = BattleLinkConfig.Instance.GetRoleConfig(modelId);
+		if (roleConfig3.HasValue)
+		{
+			value = roleConfig3.Value;
+			if (value.RoleId == roleId)
+			{
+				return true;
+			}
+		}
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("roleId", roleId);
+		buffer[1] = ("modelId", modelId);
+		instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN角色模型缺少匹配的LinkCharacter配置", (ReadOnlySpan<(string, object)>)buffer);
+		return false;
+	}
+
+	private bool CheckPreloadedRoles(List<int> roleIds, EBattlleLinkType type)
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		foreach (int roleId in roleIds)
+		{
+			GetRoleConfig(roleId, type, out var linkConfig, out var battleLinkCharacter);
+			int num;
+			BattleLinkCharacter valueOrDefault;
+			LinkCharacter val;
+			if (!linkConfig.HasValue)
+			{
+				if (!battleLinkCharacter.HasValue)
+				{
+					num = 0;
+				}
+				else
+				{
+					valueOrDefault = battleLinkCharacter.GetValueOrDefault();
+					num = valueOrDefault.Id;
+				}
+			}
+			else
+			{
+				val = linkConfig.GetValueOrDefault();
+				num = val.Id;
+			}
+			int num2 = num;
+			if (num2 != 0)
+			{
+				LinkRoleData? linkRoleData = GetLinkRoleData(roleId, num2);
+				int needLoadMesh;
+				if (!linkConfig.HasValue)
+				{
+					if (!battleLinkCharacter.HasValue)
+					{
+						needLoadMesh = 0;
+					}
+					else
+					{
+						valueOrDefault = battleLinkCharacter.GetValueOrDefault();
+						needLoadMesh = valueOrDefault.NeedLoadMesh;
+					}
+				}
+				else
+				{
+					val = linkConfig.GetValueOrDefault();
+					needLoadMesh = val.NeedLoadMesh;
+				}
+				if (CheckRoleResource(linkRoleData, needLoadMesh))
+				{
+					if (MorphModelIdMap == null || !MorphModelIdMap.TryGetValue(roleId, out var value))
+					{
+						continue;
+					}
+					Nullable roleConfig = BattleLinkConfig.Instance.GetRoleConfig(value);
+					if (roleConfig.HasValue)
+					{
+						LinkRoleData? linkRoleData2 = GetLinkRoleData(roleId, value);
+						val = roleConfig.Value;
+						if (CheckRoleResource(linkRoleData2, val.NeedLoadMesh))
+						{
+							continue;
+						}
+					}
+				}
+			}
+			return false;
+		}
+		return true;
+	}
+
+	private bool CheckRoleResource(LinkRoleData? data, int needLoadMesh)
+	{
+		if (data != null)
+		{
+			BP_SplitScreenCharacterData_C? dataAsset = data.DataAsset;
+			if (dataAsset != null && ((UnrealObject)dataAsset).IsValid())
+			{
+				UClass? seqBpClass = data.SeqBpClass;
+				if (seqBpClass != null && ((UnrealObject)seqBpClass).IsValid())
+				{
+					if (data.DataAsset.Cos_Pose_AnimSequence != null)
+					{
+						UAnimSequence? anim = data.Anim;
+						if (anim == null || !((UnrealObject)anim).IsValid())
+						{
+							goto IL_00e3;
+						}
+					}
+					if (needLoadMesh == 1)
+					{
+						USkeletalMesh? mesh = data.Mesh;
+						if (mesh == null || !((UnrealObject)mesh).IsValid())
+						{
+							goto IL_00e3;
+						}
+					}
+					if (data.WeaponMeshMap == null || NoLinq.All<USkeletalMesh>((IEnumerable<USkeletalMesh>)data.WeaponMeshMap.Values, (Func<USkeletalMesh, bool>)((USkeletalMesh val) => ((UnrealObject)val).IsValid())))
+					{
+						if (data.WeaponAnimMap != null)
+						{
+							return NoLinq.All<UAnimSequence>((IEnumerable<UAnimSequence>)data.WeaponAnimMap.Values, (Func<UAnimSequence, bool>)((UAnimSequence val) => ((UnrealObject)val).IsValid()));
+						}
+						return true;
+					}
+				}
+			}
+		}
+		goto IL_00e3;
+		IL_00e3:
+		return false;
+	}
+
+	private bool CheckPreloadedSequences(EBattlleLinkType type)
+	{
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		if (!MainBp.HasValue || !((UnrealObject)(AActor)MainBp.GetValue()).IsValid())
+		{
+			return false;
+		}
+		switch (type)
+		{
+		case EBattlleLinkType.AnimNotify:
+		{
+			Nullable linkPreloadConfig = BattleLinkConfig.Instance.GetLinkPreloadConfig(PreloadConfigId);
+			if (MainBp.IsT2 && linkPreloadConfig.HasValue)
+			{
+				LinkPreload valueOrDefault = linkPreloadConfig.GetValueOrDefault();
+				if (valueOrDefault.LinkPreloadType == 1 && PreloadedSequences.TryGetValue("/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC2_Connect_Skill_New.SC2_Connect_Skill_New", out ULevelSequence value3) && ((UnrealObject)value3).IsValid() && PreloadedSequences.TryGetValue("/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC3_Connect_Skill_New.SC3_Connect_Skill_New", out ULevelSequence value4) && ((UnrealObject)value4).IsValid())
+				{
+					for (int i = 0; i < valueOrDefault.ExtraSequencePathsLength; i++)
+					{
+						string text = valueOrDefault.ExtraSequencePaths(i);
+						if (string.IsNullOrWhiteSpace(text) || text == "None" || !PreloadedSequences.TryGetValue(text, out ULevelSequence value5) || !((UnrealObject)value5).IsValid())
+						{
+							Log instance = Log.Instance;
+							_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+							buffer[0] = ("configId", PreloadConfigId);
+							buffer[1] = ("index", i);
+							buffer[2] = ("path", text);
+							instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink][CheckPreloadedSequences]AN额外Sequence校验失败：路径无效、未预加载或资源已失效", (ReadOnlySpan<(string, object)>)buffer);
+							return false;
+						}
+					}
+					return true;
+				}
+			}
+			return false;
+		}
+		case EBattlleLinkType.Normal:
+		{
+			bool flag = CheckInDreamLink();
+			if ((flag ? MainBp.IsT1 : MainBp.IsT2) && PreloadedSequences.TryGetValue(flag ? "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC2_Connect_Skill.SC2_Connect_Skill" : "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC2_Connect_Skill_New.SC2_Connect_Skill_New", out ULevelSequence value) && ((UnrealObject)value).IsValid() && PreloadedSequences.TryGetValue(flag ? "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC3_Connect_Skill.SC3_Connect_Skill" : "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC3_Connect_Skill_New.SC3_Connect_Skill_New", out ULevelSequence value2))
+			{
+				return ((UnrealObject)value2).IsValid();
+			}
+			return false;
+		}
+		default:
+			return false;
+		}
 	}
 
 	public void SetPreloadConfigId(int id)
@@ -1553,86 +2086,121 @@ public class BattleLinkModel : ModelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadSplitScreenRes_003Ed__40))]
-	private UniTask LoadSplitScreenRes()
+	[AsyncStateMachine(typeof(_003CLoadSplitScreenRes_003Ed__72))]
+	private UniTask LoadSplitScreenRes(EBattlleLinkType type, CancellationToken token)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadSplitScreenRes_003Ed__40 obj = default;
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadSplitScreenRes_003Ed__72 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
+		obj.type = type;
+		obj.token = token;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadSplitScreenRes_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadSplitScreenRes_003Ed__72>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadDataAsset_003Ed__41))]
-	private UniTask LoadDataAsset(List<int> roleIdList)
+	private string ResolveCharacterDataAssetPath(int modelId, string defaultPath)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		Nullable linkPreloadConfig = BattleLinkConfig.Instance.GetLinkPreloadConfig(PreloadConfigId);
+		if (linkPreloadConfig.HasValue)
+		{
+			LinkPreload valueOrDefault = linkPreloadConfig.GetValueOrDefault();
+			if (modelId > 0)
+			{
+				for (int i = 0; i < valueOrDefault.CharacterDataAssetOverrideMapLength; i++)
+				{
+					Nullable val = valueOrDefault.CharacterDataAssetOverrideMap(i);
+					if (val.HasValue)
+					{
+						DicIntString valueOrDefault2 = val.GetValueOrDefault();
+						if (valueOrDefault2.Key == modelId)
+						{
+							return valueOrDefault2.Value;
+						}
+					}
+				}
+				return defaultPath;
+			}
+		}
+		return defaultPath;
+	}
+
+	[AsyncStateMachine(typeof(_003CLoadDataAsset_003Ed__74))]
+	private UniTask LoadDataAsset(List<int> roleIdList, EBattlleLinkType type, CancellationToken token)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadDataAsset_003Ed__41 obj = default;
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadDataAsset_003Ed__74 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.roleIdList = roleIdList;
+		obj.type = type;
+		obj.token = token;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadDataAsset_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadDataAsset_003Ed__74>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadCharacterRes_003Ed__42))]
-	private UniTask LoadCharacterRes(List<int> roleIdList)
+	[AsyncStateMachine(typeof(_003CLoadCharacterRes_003Ed__75))]
+	private UniTask LoadCharacterRes(List<int> roleIdList, EBattlleLinkType type, CancellationToken token)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadCharacterRes_003Ed__42 obj = default;
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadCharacterRes_003Ed__75 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.roleIdList = roleIdList;
+		obj.type = type;
+		obj.token = token;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadCharacterRes_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadCharacterRes_003Ed__75>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	private void PushLoadCharacterResPromise(int roleId, int? modelId = null, bool isNewLink = false)
+	private void PushLoadCharacterResPromise(List<UniTask> promises, EBattlleLinkType type, CancellationToken token, int roleId, int? modelId = null, bool isNewLink = false)
 	{
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0338: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0370: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0375: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0306: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0456: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0296: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0208: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0242: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0413: Unknown result type (might be due to invalid IL or missing references)
-		List<UniTask> loadCharacterPromises = LoadCharacterPromises;
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0379: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0344: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0360: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0487: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0420: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0430: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0435: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0238: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0458: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0275: Unknown result type (might be due to invalid IL or missing references)
 		int num2;
 		BP_SplitScreenCharacterData_C? bP_SplitScreenCharacterData_C;
 		if (modelId.HasValue)
@@ -1643,7 +2211,7 @@ public class BattleLinkModel : ModelBase
 			if (num2 != 0)
 			{
 				bP_SplitScreenCharacterData_C = LinkRoleMorphDataMap?.GetValueOrDefault(roleId)?.LinkRoleData?.DataAsset;
-				goto IL_00a4;
+				goto IL_00a1;
 			}
 		}
 		else
@@ -1651,24 +2219,24 @@ public class BattleLinkModel : ModelBase
 			num2 = 0;
 		}
 		bP_SplitScreenCharacterData_C = LinkRoleDataMap?.GetValueOrDefault(roleId)?.DataAsset;
-		goto IL_00a4;
-		IL_00a4:
+		goto IL_00a1;
+		IL_00a1:
 		BP_SplitScreenCharacterData_C bP_SplitScreenCharacterData_C2 = bP_SplitScreenCharacterData_C;
 		if (bP_SplitScreenCharacterData_C2 != null)
 		{
 			UClassStackOnlyPtr val = bP_SplitScreenCharacterData_C2.CharacterActorClass.Get();
 			if (val.IsValid())
 			{
-				loadCharacterPromises.Add(LoadRoleBp(path: UKismetSystemLibrary.GetPathName((UObject)(object)ClassExtension.ToClass(val)), roleId: roleId, modelId: modelId));
+				promises.Add(LoadRoleBp(path: UKismetSystemLibrary.GetPathName((UObject)(object)ClassExtension.ToClass(val)), roleId: roleId, modelId: modelId, token: token));
 			}
 			if (bP_SplitScreenCharacterData_C2.Cos_Pose_AnimSequence != null)
 			{
-				loadCharacterPromises.Add(LoadAnim(path: UKismetSystemLibrary.GetPathName((UObject)(object)bP_SplitScreenCharacterData_C2.Cos_Pose_AnimSequence), roleId: roleId, modelId: modelId));
+				promises.Add(LoadAnim(path: UKismetSystemLibrary.GetPathName((UObject)(object)bP_SplitScreenCharacterData_C2.Cos_Pose_AnimSequence), roleId: roleId, modelId: modelId, token: token));
 			}
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]找不到角色对应的DA", new ReadOnlySpan<(string, object)>(("roleid", (object)roleId)));
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][PushLoadCharacterResPromise]找不到角色对应的DA", new ReadOnlySpan<(string, object)>(("roleid", (object)roleId)));
 		}
 		Nullable battleLinkCharacter = null;
 		Nullable linkConfig;
@@ -1678,7 +2246,7 @@ public class BattleLinkModel : ModelBase
 		}
 		else
 		{
-			GetRoleConfig(roleId, out linkConfig, out battleLinkCharacter);
+			GetRoleConfig(roleId, type, out linkConfig, out battleLinkCharacter);
 		}
 		RoleInfo valueOrDefault;
 		if (linkConfig.HasValue)
@@ -1686,27 +2254,37 @@ public class BattleLinkModel : ModelBase
 			LinkCharacter value = linkConfig.Value;
 			if (value.NeedLoadMesh == 1)
 			{
-				Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
 				int? num3;
-				if (!roleConfig.HasValue)
+				if (type != EBattlleLinkType.AnimNotify && !CheckInMechaSyncLink())
 				{
-					num3 = null;
+					Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
+					if (!roleConfig.HasValue)
+					{
+						num3 = null;
+					}
+					else
+					{
+						valueOrDefault = roleConfig.GetValueOrDefault();
+						num3 = valueOrDefault.MeshId;
+					}
 				}
 				else
 				{
-					valueOrDefault = roleConfig.GetValueOrDefault();
-					num3 = valueOrDefault.MeshId;
+					num3 = modelId;
 				}
 				int? num4 = num3;
-				if (num4 != 0)
+				if (num4.HasValue && num4 != 0)
 				{
 					SModelConfig? dataTableRowFromName = DataTableUtil.GetDataTableRowFromName<SModelConfig>(EDataTable.ModelConfig, num4.ToString());
 					Nullable val2 = ((dataTableRowFromName != null) ? new Nullable(((FSoftObjectPtr)dataTableRowFromName.网格体).GetAssetPathName()) : ((Nullable)null));
-					Nullable val3 = val2;
-					FName nAME_None = FName.NAME_None;
-					if (!val3.HasValue || val3.GetValueOrDefault() != nAME_None)
+					if (val2.HasValue)
 					{
-						loadCharacterPromises.Add(LoadMesh(roleId, modelId, val2.ToString()));
+						Nullable val3 = val2;
+						FName nAME_None = FName.NAME_None;
+						if (!val3.HasValue || val3.GetValueOrDefault() != nAME_None)
+						{
+							promises.Add(LoadMesh(roleId, modelId, val2.ToString(), token));
+						}
 					}
 				}
 			}
@@ -1717,17 +2295,17 @@ public class BattleLinkModel : ModelBase
 				int compNameListLength = value.CompNameListLength;
 				for (int i = 0; i < weaponMeshListLength; i++)
 				{
-					loadCharacterPromises.Add(LoadMesh(roleId, modelId, value.WeaponMeshList(i), isWeapon: true, (i < compNameListLength) ? value.CompNameList(i) : "WeaponCase"));
+					promises.Add(LoadMesh(roleId, modelId, value.WeaponMeshList(i), token, isWeapon: true, (i < compNameListLength) ? value.CompNameList(i) : "WeaponCase"));
 				}
 				for (int j = 0; j < weaponAnimListLength; j++)
 				{
-					loadCharacterPromises.Add(LoadAnim(roleId, modelId, value.WeaponAnimList(j), isWeapon: true, (j < compNameListLength) ? value.CompNameList(j) : "WeaponCase"));
+					promises.Add(LoadAnim(roleId, modelId, value.WeaponAnimList(j), token, isWeapon: true, (j < compNameListLength) ? value.CompNameList(j) : "WeaponCase"));
 				}
 			}
 			else if (roleId == 1105)
 			{
-				loadCharacterPromises.Add(LoadMesh(roleId, modelId, "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/Model/EZhezhiMaobixiaoMd10011.EZhezhiMaobixiaoMd10011", isWeapon: true));
-				loadCharacterPromises.Add(LoadAnim(roleId, modelId, "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/BaseAnim/Maobi_CosPose.Maobi_CosPose", isWeapon: true));
+				promises.Add(LoadMesh(roleId, modelId, "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/Model/EZhezhiMaobixiaoMd10011.EZhezhiMaobixiaoMd10011", token, isWeapon: true));
+				promises.Add(LoadAnim(roleId, modelId, "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/BaseAnim/Maobi_CosPose.Maobi_CosPose", token, isWeapon: true));
 			}
 		}
 		else if (battleLinkCharacter.HasValue)
@@ -1755,7 +2333,7 @@ public class BattleLinkModel : ModelBase
 					FName nAME_None = FName.NAME_None;
 					if (!val3.HasValue || val3.GetValueOrDefault() != nAME_None)
 					{
-						loadCharacterPromises.Add(LoadMesh(roleId, modelId, val4.ToString()));
+						promises.Add(LoadMesh(roleId, modelId, val4.ToString(), token));
 					}
 				}
 			}
@@ -1765,121 +2343,143 @@ public class BattleLinkModel : ModelBase
 			}
 			if (roleId == 1105)
 			{
-				loadCharacterPromises.Add(LoadMesh(roleId, modelId, "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/Model/EZhezhiMaobixiaoMd10011.EZhezhiMaobixiaoMd10011", isWeapon: true));
-				loadCharacterPromises.Add(LoadAnim(roleId, modelId, "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/BaseAnim/Maobi_CosPose.Maobi_CosPose", isWeapon: true));
+				promises.Add(LoadMesh(roleId, modelId, "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/Model/EZhezhiMaobixiaoMd10011.EZhezhiMaobixiaoMd10011", token, isWeapon: true));
+				promises.Add(LoadAnim(roleId, modelId, "/Game/Aki/Character/Weapon/Prop/Role/ZhezhiProp/EZhezhiMaobixiaoMd10011/BaseAnim/Maobi_CosPose.Maobi_CosPose", token, isWeapon: true));
 			}
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]找不到roleId的配置", new ReadOnlySpan<(string, object)>(("roleid", (object)roleId)));
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLinkRes][BattleLinkModel][PushLoadCharacterResPromise]找不到roleId的配置", new ReadOnlySpan<(string, object)>(("roleid", (object)roleId)));
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadMainBp_003Ed__44))]
-	private UniTask LoadMainBp()
+	private UniTask LoadMainBp(EBattlleLinkType type, CancellationToken token)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadMainBp_003Ed__44 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadMainBp_003Ed__44>(ref obj);
-		return obj._003C_003Et__builder.Task;
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		bool checkInDreamLink = type == EBattlleLinkType.Normal && CheckInDreamLink();
+		string path = (checkInDreamLink ? "/Game/Aki/Sequence/Common_Seq/Video/SplitScreen/BP_SplitScreen.BP_SplitScreen_C" : "/Game/Aki/Sequence/Common_Seq/Video/SplitScreen/BP_SplitScreen_New.BP_SplitScreen_New_C");
+		return LoadLinkAsset<UClass>(path, (Action<UClass>)((UClass obj) =>
+		{
+			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+			if (MainBp.HasValue)
+			{
+				if (MainBp.IsT1)
+				{
+					ActorSystem.Instance.Put("BattleLinkModel.LoadMainBp", (AActor)(object)MainBp.AsT1, (TClearFunction)null);
+				}
+				else if (MainBp.IsT2)
+				{
+					ActorSystem.Instance.Put("BattleLinkModel.LoadMainBp", (AActor)(object)MainBp.AsT2, (TClearFunction)null);
+				}
+			}
+			MainBp.Clear();
+			AActor val = ActorSystem.Instance.Get(obj.ClassStackOnlyPtr, MathUtils.Instance.DefaultTransformDouble, (AActor)null, true);
+			if (checkInDreamLink)
+			{
+				MainBp = OneOf<BP_SplitScreen_C, BP_SplitScreen_New_C>.op_Implicit((BP_SplitScreen_C)(object)val);
+			}
+			else
+			{
+				MainBp = OneOf<BP_SplitScreen_C, BP_SplitScreen_New_C>.op_Implicit((BP_SplitScreen_New_C)(object)val);
+			}
+		}), token);
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadCharacterDataAsset_003Ed__45))]
-	private UniTask LoadCharacterDataAsset(int roleId, int modelId, string path)
+	private UniTask LoadCharacterDataAsset(int roleId, int modelId, string path, CancellationToken token)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadCharacterDataAsset_003Ed__45 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.roleId = roleId;
-		obj.modelId = modelId;
-		obj.path = path;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadCharacterDataAsset_003Ed__45>(ref obj);
-		return obj._003C_003Et__builder.Task;
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		LinkRoleData data = GetLinkRoleData(roleId, modelId);
+		return LoadLinkAsset<BP_SplitScreenCharacterData_C>(path, (Action<BP_SplitScreenCharacterData_C>)((BP_SplitScreenCharacterData_C obj) =>
+		{
+			data.DataAsset = obj;
+		}), token);
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadAnim_003Ed__46))]
-	private UniTask LoadAnim(int roleId, int? modelId, string path, bool isWeapon = false, string weaponKey = "WeaponCase")
+	private UniTask LoadAnim(int roleId, int? modelId, string path, CancellationToken token, bool isWeapon = false, string weaponKey = "WeaponCase")
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadAnim_003Ed__46 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.roleId = roleId;
-		obj.modelId = modelId;
-		obj.path = path;
-		obj.isWeapon = isWeapon;
-		obj.weaponKey = weaponKey;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadAnim_003Ed__46>(ref obj);
-		return obj._003C_003Et__builder.Task;
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		LinkRoleData data = GetLinkRoleData(roleId, modelId);
+		return LoadLinkAsset<UAnimSequence>(path, (Action<UAnimSequence>)((UAnimSequence obj) =>
+		{
+			if (!isWeapon)
+			{
+				data.Anim = obj;
+			}
+			else
+			{
+				LinkRoleData linkRoleData = data;
+				if (linkRoleData.WeaponAnimMap == null)
+				{
+					linkRoleData.WeaponAnimMap = new Dictionary<string, UAnimSequence>();
+				}
+				data.WeaponAnimMap[weaponKey] = obj;
+			}
+		}), token);
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadRoleBp_003Ed__47))]
-	private UniTask LoadRoleBp(int roleId, int? modelId, string path)
+	private UniTask LoadRoleBp(int roleId, int? modelId, string path, CancellationToken token)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadRoleBp_003Ed__47 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.roleId = roleId;
-		obj.modelId = modelId;
-		obj.path = path;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadRoleBp_003Ed__47>(ref obj);
-		return obj._003C_003Et__builder.Task;
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		LinkRoleData data = GetLinkRoleData(roleId, modelId);
+		return LoadLinkAsset<UClass>(path, (Action<UClass>)((UClass obj) =>
+		{
+			data.SeqBpClass = obj;
+		}), token);
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadSeq_003Ed__48))]
-	private UniTask LoadSeq(string path)
+	private UniTask LoadSeq(string path, CancellationToken token)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadSeq_003Ed__48 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.path = path;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadSeq_003Ed__48>(ref obj);
-		return obj._003C_003Et__builder.Task;
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		return LoadLinkAsset<ULevelSequence>(path, (Action<ULevelSequence>)((ULevelSequence obj) =>
+		{
+			PreloadedSequences[path] = obj;
+			if (path == "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC3_Connect_Skill.SC3_Connect_Skill" || path == "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC3_Connect_Skill_New.SC3_Connect_Skill_New")
+			{
+				ThreeRoleSeq = obj;
+			}
+			else if (path == "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/SC2_Connect_Skill.SC2_Connect_Skill" || path == "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC2_Connect_Skill_New.SC2_Connect_Skill_New")
+			{
+				TwoRoleSeq = obj;
+			}
+		}), token);
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadMesh_003Ed__49))]
-	private UniTask LoadMesh(int roleId, int? modelId, string path, bool isWeapon = false, string weaponKey = "WeaponCase")
+	private UniTask LoadMesh(int roleId, int? modelId, string path, CancellationToken token, bool isWeapon = false, string weaponKey = "WeaponCase")
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadMesh_003Ed__49 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.roleId = roleId;
-		obj.modelId = modelId;
-		obj.path = path;
-		obj.isWeapon = isWeapon;
-		obj.weaponKey = weaponKey;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadMesh_003Ed__49>(ref obj);
-		return obj._003C_003Et__builder.Task;
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		LinkRoleData data = GetLinkRoleData(roleId, modelId);
+		return LoadLinkAsset<USkeletalMesh>(path, (Action<USkeletalMesh>)((USkeletalMesh obj) =>
+		{
+			if (!isWeapon)
+			{
+				data.Mesh = obj;
+			}
+			else
+			{
+				LinkRoleData linkRoleData = data;
+				if (linkRoleData.WeaponMeshMap == null)
+				{
+					linkRoleData.WeaponMeshMap = new Dictionary<string, USkeletalMesh>();
+				}
+				data.WeaponMeshMap[weaponKey] = obj;
+			}
+		}), token);
 	}
 
 	public bool CheckSplitScreenRes()
 	{
-		if (!MainBp.HasValue)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		if (!MainBp.HasValue || !((UnrealObject)(AActor)MainBp.GetValue()).IsValid())
 		{
+			if (CheckInAnLink())
+			{
+				PreloadedLinkType = EBattlleLinkType.Max;
+			}
 			Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]播放分屏时资源没准备好: MainBp", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
@@ -1888,15 +2488,34 @@ public class BattleLinkModel : ModelBase
 			Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]非三人或双人队伍, 播放分屏检查seq失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
-		if (IsThreeRoleTeam && ThreeRoleSeq == null)
+		if (CheckInAnLink())
 		{
-			Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]播放分屏时资源没准备好: ThreeRoleSeq", default(ReadOnlySpan<(string, object)>));
-			return false;
+			ULevelSequence? anSeq = AnSeq;
+			if (anSeq == null || !((UnrealObject)anSeq).IsValid())
+			{
+				PreloadedLinkType = EBattlleLinkType.Max;
+				Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]播放AN分屏时资源没准备好: AnSeq", default(ReadOnlySpan<(string, object)>));
+				return false;
+			}
+			return true;
 		}
-		if (IsTwoRoleTeam && TwoRoleSeq == null)
+		if (IsThreeRoleTeam)
 		{
-			Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]播放分屏时资源没准备好: TwoRoleSeq", default(ReadOnlySpan<(string, object)>));
-			return false;
+			ULevelSequence? threeRoleSeq = ThreeRoleSeq;
+			if (threeRoleSeq == null || !((UnrealObject)threeRoleSeq).IsValid())
+			{
+				Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]播放分屏时资源没准备好: ThreeRoleSeq", default(ReadOnlySpan<(string, object)>));
+				return false;
+			}
+		}
+		if (IsTwoRoleTeam)
+		{
+			ULevelSequence? twoRoleSeq = TwoRoleSeq;
+			if (twoRoleSeq == null || !((UnrealObject)twoRoleSeq).IsValid())
+			{
+				Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]播放分屏时资源没准备好: TwoRoleSeq", default(ReadOnlySpan<(string, object)>));
+				return false;
+			}
 		}
 		return true;
 	}
@@ -2249,7 +2868,7 @@ public class BattleLinkModel : ModelBase
 					WorldEntity? entity = entityHandle.Entity;
 					obj = ((entity != null) ? ((Entity)entity).GetComponent<CharacterMorphComponent>() : null);
 				}
-				return ((CharacterMorphComponent)obj)?.IsMorphing() ?? false;
+				return ((CharacterMorphComponent)obj)?.IsMorphingFirstType() ?? false;
 			}
 		}
 		return false;
@@ -2285,31 +2904,41 @@ public class BattleLinkModel : ModelBase
 
 	public void PlayRoleLinkAudio()
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		Nullable activityConfig = DreamLinkConfig.Instance.GetActivityConfig(102600001);
-		if (!activityConfig.HasValue)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		switch (BattleLinkType)
 		{
-			return;
-		}
-		RogueWhiteCat valueOrDefault = activityConfig.GetValueOrDefault();
-		int firstWhiteCatDungeonId = valueOrDefault.FirstWhiteCatDungeonId;
-		if (IsThreeRoleTeam && InstanceId == firstWhiteCatDungeonId)
+		case EBattlleLinkType.AnimNotify:
+			PlayCurrentRoleLinkAudio();
+			break;
+		case EBattlleLinkType.Normal:
 		{
-			bool flag = true;
-			int[] array = valueOrDefault.PlotRoleLinkTeam();
-			foreach (int roleId in RoleIdList)
+			Nullable activityConfig = DreamLinkConfig.Instance.GetActivityConfig(102600001);
+			if (!activityConfig.HasValue)
 			{
-				flag = flag && Array.IndexOf(array, roleId) >= 0;
+				break;
 			}
-			if (flag)
+			RogueWhiteCat valueOrDefault = activityConfig.GetValueOrDefault();
+			int firstWhiteCatDungeonId = valueOrDefault.FirstWhiteCatDungeonId;
+			if (IsThreeRoleTeam && InstanceId == firstWhiteCatDungeonId)
 			{
-				string plotRoleLinkAudio = valueOrDefault.PlotRoleLinkAudio;
-				AudioSystem.Instance.PostEvent(plotRoleLinkAudio);
-				return;
+				bool flag = true;
+				int[] array = valueOrDefault.PlotRoleLinkTeam();
+				foreach (int roleId in RoleIdList)
+				{
+					flag = flag && Array.IndexOf(array, roleId) >= 0;
+				}
+				if (flag)
+				{
+					string plotRoleLinkAudio = valueOrDefault.PlotRoleLinkAudio;
+					AudioSystem.Instance.PostEvent(plotRoleLinkAudio);
+					break;
+				}
 			}
+			PlayCurrentRoleLinkAudio();
+			break;
 		}
-		PlayCurrentRoleLinkAudio();
+		}
 	}
 
 	private void PlayCurrentRoleLinkAudio()
@@ -2342,7 +2971,10 @@ public class BattleLinkModel : ModelBase
 			roleLinkAudio = value2.RoleLinkAudio;
 		}
 		string text = roleLinkAudio;
-		AudioSystem.Instance.PostEvent(text);
+		if (!string.IsNullOrEmpty(text))
+		{
+			AudioSystem.Instance.PostEvent(text);
+		}
 	}
 
 	public void InitBeforeStart()
@@ -2371,15 +3003,23 @@ public class BattleLinkModel : ModelBase
 
 	public ULevelSequence? GetSplitScreenSeq()
 	{
-		if (IsThreeRoleTeam)
+		switch (BattleLinkType)
 		{
-			return ThreeRoleSeq;
+		case EBattlleLinkType.AnimNotify:
+			return AnSeq;
+		default:
+			return null;
+		case EBattlleLinkType.Normal:
+			if (IsThreeRoleTeam)
+			{
+				return ThreeRoleSeq;
+			}
+			if (IsTwoRoleTeam)
+			{
+				return TwoRoleSeq;
+			}
+			return null;
 		}
-		if (IsTwoRoleTeam)
-		{
-			return TwoRoleSeq;
-		}
-		return null;
 	}
 
 	public int GetLinkDuration()
@@ -2519,6 +3159,20 @@ public class BattleLinkModel : ModelBase
 		return false;
 	}
 
+	public bool CheckInMechaSyncLink()
+	{
+		if (NewLinkGmTest && PreloadConfigId == 0)
+		{
+			return true;
+		}
+		if (!GameModeController.Instance.IsInInstance())
+		{
+			return false;
+		}
+		int instanceId = CreatureModel.Instance.GetInstanceId();
+		return MechaSyncConfig.Instance.GetMechaSyncLevelsByInstId(instanceId).HasValue;
+	}
+
 	public string GetSpecialLinkEnergyButton()
 	{
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
@@ -2588,6 +3242,16 @@ public class BattleLinkModel : ModelBase
 	{
 		SetLinkSkillInCd(isInCd: false);
 		LinkEntityIds = null;
+	}
+
+	public void ForceStopLinkForResourceUnload()
+	{
+		LinkStatus = ELinkStatus.None;
+		NewLinkStatus = ENewLinkStatus.None;
+		NewLinkId = 0;
+		ResetLinkSkillStatus();
+		EventSystem.Instance.Emit(EEventName.OnBattleLinkStatusChanged, ELinkStatus.None);
+		EventSystem.Instance.Emit(EEventName.OnNewLinkStatusChanged, ENewLinkStatus.None);
 	}
 
 	public void UpdateLinkStatus(ELinkStatus status, double? param = null)
@@ -2701,23 +3365,120 @@ public class BattleLinkModel : ModelBase
 		return BattleLinkConfig.Instance.GetLinkDataConfig(NewLinkId);
 	}
 
+	public int GetNewLinkId()
+	{
+		return NewLinkId;
+	}
+
+	public bool CheckInAnLink()
+	{
+		return BattleLinkType == EBattlleLinkType.AnimNotify;
+	}
+
+	public bool HasPreloadedResources(EBattlleLinkType type)
+	{
+		if (type != EBattlleLinkType.Max && PreloadedLinkType == type)
+		{
+			return !IsLinkPreloading;
+		}
+		return false;
+	}
+
+	public bool PrepareAnLink(List<int> configuredRoleIds, string seqPath, int roleCount)
+	{
+		if (CheckInAnLink() || !HasPreloadedResources(EBattlleLinkType.AnimNotify))
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN预加载未完成或类型不匹配", new ReadOnlySpan<(string, object)>(("loadedType", (object)PreloadedLinkType)));
+			return false;
+		}
+		if (roleCount < 2 || roleCount > 3 || roleCount != configuredRoleIds.Count)
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN人数与角色配置不一致", new ReadOnlySpan<(string, object)>(("roleCount", (object)roleCount)));
+			return false;
+		}
+		List<int> list = new List<int>(roleCount);
+		foreach (int configuredRoleId in configuredRoleIds)
+		{
+			if (!ResolveAnRole(configuredRoleId, out var roleId, out var _))
+			{
+				return false;
+			}
+			List<int>? preloadRoleIds = PreloadRoleIds;
+			if (preloadRoleIds == null || !preloadRoleIds.Contains(roleId))
+			{
+				Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN角色未预加载", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+				return false;
+			}
+			if (list.Contains(roleId))
+			{
+				Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN角色经性别转换后重复", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+				return false;
+			}
+			list.Add(roleId);
+		}
+		if (string.IsNullOrEmpty(seqPath))
+		{
+			seqPath = ((roleCount == 3) ? "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC3_Connect_Skill_New.SC3_Connect_Skill_New" : "/Game/Aki/Character/SequenceCamera/Connet_Skill_Seq/NewLink/SC2_Connect_Skill_New.SC2_Connect_Skill_New");
+		}
+		if (!PreloadedSequences.TryGetValue(seqPath, out ULevelSequence value) || !((UnrealObject)value).IsValid())
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("预加载Id", PreloadConfigId);
+			buffer[1] = ("Seq资源路径", seqPath);
+			instance.Error((ELogModule)35, (ELogAuthor)18, "[BattleLink]帧事件Link使用的Sequence未预加载", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		if (!CheckPreloadedRoles(list, EBattlleLinkType.AnimNotify) || !CheckPreloadedSequences(EBattlleLinkType.AnimNotify))
+		{
+			PreloadedLinkType = EBattlleLinkType.Max;
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN预加载资源已失效", default(ReadOnlySpan<(string, object)>));
+			return false;
+		}
+		BattleLinkType = EBattlleLinkType.AnimNotify;
+		AnSeq = value;
+		SetRoleIdList(list);
+		return true;
+	}
+
+	public void ResetBattleLinkType()
+	{
+		if (CheckInAnLink())
+		{
+			RoleIdList = null;
+			IsTwoRoleTeam = false;
+			IsThreeRoleTeam = false;
+			PlayerRoleId = -1;
+		}
+		BattleLinkType = EBattlleLinkType.Normal;
+		AnSeq = null;
+	}
+
 	private void GetRoleConfig(int roleId, out Nullable linkConfig, out Nullable battleLinkCharacter, bool checkMorph = false)
 	{
-		if (CheckInNewBattleLink() || CheckInSpecialBattleLink())
+		GetRoleConfig(roleId, BattleLinkType, out linkConfig, out battleLinkCharacter, checkMorph);
+	}
+
+	private void GetRoleConfig(int roleId, EBattlleLinkType type, out Nullable linkConfig, out Nullable battleLinkCharacter, bool checkMorph = false)
+	{
+		if (type != EBattlleLinkType.Normal)
 		{
-			int id = ModelIdMap?.GetValueOrDefault(roleId) ?? 0;
-			if (checkMorph)
+			if (type != EBattlleLinkType.AnimNotify)
 			{
-				id = GetCurrentModelId(roleId);
+				linkConfig = null;
+				battleLinkCharacter = null;
+				return;
 			}
-			linkConfig = BattleLinkConfig.Instance.GetRoleConfig(id);
-			battleLinkCharacter = null;
 		}
-		else
+		else if (!CheckInNewBattleLink() && !CheckInSpecialBattleLink())
 		{
 			linkConfig = null;
 			battleLinkCharacter = DreamLinkConfig.Instance.GetRoleConfig(roleId);
+			return;
 		}
+		int id = (checkMorph ? GetCurrentModelId(roleId) : (ModelIdMap?.GetValueOrDefault(roleId) ?? 0));
+		linkConfig = BattleLinkConfig.Instance.GetRoleConfig(id);
+		battleLinkCharacter = null;
 	}
 
 	private Nullable GetMorphRoleConfig(int roleId)

@@ -11,7 +11,7 @@ public sealed class InfrFireUpdateNotify : IMessage<InfrFireUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FireInfoFieldNumber = 6;
+	public const int FireInfoFieldNumber = 8;
 
 	private InfrFirePb fireInfo_;
 
@@ -126,7 +126,7 @@ public sealed class InfrFireUpdateNotify : IMessage<InfrFireUpdateNotify>, IMess
 	{
 		if (fireInfo_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)FireInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class InfrFireUpdateNotify : IMessage<InfrFireUpdateNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

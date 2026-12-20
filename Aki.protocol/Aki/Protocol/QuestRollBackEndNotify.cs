@@ -11,11 +11,11 @@ public sealed class QuestRollBackEndNotify : IMessage<QuestRollBackEndNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 5;
+	public const int QuestIdFieldNumber = 14;
 
 	private int questId_;
 
-	public const int TreeIncIdFieldNumber = 1;
+	public const int TreeIncIdFieldNumber = 9;
 
 	private long treeIncId_;
 
@@ -153,12 +153,12 @@ public sealed class QuestRollBackEndNotify : IMessage<QuestRollBackEndNotify>, I
 	{
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(TreeIncId);
 		}
 		if (QuestId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(QuestId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class QuestRollBackEndNotify : IMessage<QuestRollBackEndNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 40u:
+			case 112u:
 				QuestId = input.ReadInt32();
 				break;
 			}

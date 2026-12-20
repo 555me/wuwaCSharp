@@ -11,7 +11,7 @@ public sealed class NewTowerRoundUpdateNotify : IMessage<NewTowerRoundUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoundFieldNumber = 5;
+	public const int RoundFieldNumber = 9;
 
 	private int round_;
 
@@ -126,7 +126,7 @@ public sealed class NewTowerRoundUpdateNotify : IMessage<NewTowerRoundUpdateNoti
 	{
 		if (Round != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(Round);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class NewTowerRoundUpdateNotify : IMessage<NewTowerRoundUpdateNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

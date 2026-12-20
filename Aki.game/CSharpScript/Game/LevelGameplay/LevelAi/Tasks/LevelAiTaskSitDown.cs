@@ -105,13 +105,13 @@ public class LevelAiTaskSitDown : LevelAiTask
 		ItemEntity = CreatureModel.Instance.GetEntityByPbDataId(posEntityId);
 		if (ItemEntity == null)
 		{
-			Log.Instance.Info((ELogModule)96, (ELogAuthor)51, $"[LevelAiTaskSitDown] Cannot Find Corresponding Item Entity for: {posEntityId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)98, (ELogAuthor)51, $"[LevelAiTaskSitDown] Cannot Find Corresponding Item Entity for: {posEntityId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PawnInteractNewComponent component = ((Entity)ItemEntity.Entity).GetComponent<PawnInteractNewComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)51, $"[LevelAiTaskSitDown] Item Entity {posEntityId} has no PawnInteractNewComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)51, $"[LevelAiTaskSitDown] Item Entity {posEntityId} has no PawnInteractNewComponent", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

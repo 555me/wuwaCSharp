@@ -11,19 +11,19 @@ public sealed class UpdateChildQuestNodeStatusNotify : IMessage<UpdateChildQuest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 10;
+	public const int TreeOwnerIdFieldNumber = 8;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 6;
+	public const int TreeIncIdFieldNumber = 13;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 11;
+	public const int NodeIdFieldNumber = 5;
 
 	private int nodeId_;
 
-	public const int StatusFieldNumber = 14;
+	public const int StatusFieldNumber = 4;
 
 	private ChildQuestNodeStatus status_;
 
@@ -205,25 +205,25 @@ public sealed class UpdateChildQuestNodeStatusNotify : IMessage<UpdateChildQuest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeIncId != 0L)
+		if (Status != ChildQuestNodeStatus.CqnsNotActive)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(TreeIncId);
-		}
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(TreeOwnerId);
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)Status);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(NodeId);
 		}
-		if (Status != ChildQuestNodeStatus.CqnsNotActive)
+		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)Status);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(TreeOwnerId);
+		}
+		if (TreeIncId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class UpdateChildQuestNodeStatusNotify : IMessage<UpdateChildQuest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				TreeIncId = input.ReadInt64();
+			case 32u:
+				Status = (ChildQuestNodeStatus)input.ReadEnum();
 				break;
-			case 80u:
-				TreeOwnerId = input.ReadInt32();
-				break;
-			case 88u:
+			case 40u:
 				NodeId = input.ReadInt32();
 				break;
-			case 112u:
-				Status = (ChildQuestNodeStatus)input.ReadEnum();
+			case 64u:
+				TreeOwnerId = input.ReadInt32();
+				break;
+			case 104u:
+				TreeIncId = input.ReadInt64();
 				break;
 			}
 		}

@@ -584,7 +584,8 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 			component.LearnPassiveSkill(passiveSkillId, new AddPassiveSkillParam
 			{
 				CombatMessageId = -1L,
-				PreMessageId = -1L
+				PreMessageId = -1L,
+				NeedBroadcast = true
 			});
 		}
 	}
@@ -595,7 +596,7 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 		CharacterPassiveSkillComponent component = EntitySystem.Instance.GetComponent<CharacterPassiveSkillComponent>(entityId);
 		if (component != null && ((EntityComponent)component).Valid)
 		{
-			component.ForgetPassiveSkill(passiveSkillId);
+			component.ForgetPassiveSkill(passiveSkillId, needBroadcast: true);
 		}
 	}
 
@@ -791,16 +792,17 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static string GetAttributeDebugString(int entityId, string filterStr = "")
 	{
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0281: Expected I4, but got Unknown
+		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0181: Expected I4, but got Unknown
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
 		HashSet<int> hashSet = new HashSet<int>();
 		foreach (object item in Regex.Matches(filterStr, "[0-9]+"))
 		{
@@ -821,42 +823,53 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 		StringBuilder stringBuilder = new StringBuilder();
 		EntityBattleInfoResponse? serverDebugInfo = component.ServerDebugInfo;
 		RepeatedField<GameplayAttributeData> val = ((serverDebugInfo != null) ? serverDebugInfo.Attributes : null);
-		GameplayAttributeData[] array = new GameplayAttributeData[143];
+		Dictionary<int, GameplayAttributeData> dictionary = new Dictionary<int, GameplayAttributeData>();
 		if (val != null)
 		{
 			foreach (GameplayAttributeData item2 in val)
 			{
-				array[item2.AttributeType] = item2;
+				if (!CharacterAttributeTypes.IsValidAttributeId((EAttributeType)item2.AttributeType))
+				{
+					CombatLog.Instance.Info(CombatLog.EDebugModule.Attribute, (long)entityId, $"[属性调试] 服务端下发非法属性id attrId={item2.AttributeType}", default(ReadOnlySpan<(string, object)>));
+				}
+				dictionary[item2.AttributeType] = item2;
 			}
 		}
-		for (int i = 1; i < 143; i++)
+		foreach (EAttributeType allAttributeId in CharacterAttributeTypes.allAttributeIds)
 		{
-			EAttributeType val2 = (EAttributeType)i;
-			if (!CharacterAttributeTypes.attributeIdsWithMax.ContainsKey(val2) && !hashSet2.Contains(val2) && !CharacterAttributeTypes.attrsAutoRecoverSpeedMap.ContainsKey(val2) && !hashSet3.Contains(val2) && !hashSet4.Contains(val2) && (hashSet.Count <= 0 || hashSet.Contains(i)))
+			int num = (int)allAttributeId;
+			if (!CharacterAttributeTypes.attributeIdsWithMax.ContainsKey(allAttributeId) && !hashSet2.Contains(allAttributeId) && !CharacterAttributeTypes.attrsAutoRecoverSpeedMap.ContainsKey(allAttributeId) && !hashSet3.Contains(allAttributeId) && !hashSet4.Contains(allAttributeId) && (hashSet.Count <= 0 || hashSet.Contains(num)))
 			{
-				string value = ((object)val2/*cast due to constrained. prefix*/).ToString();
-				float baseValue = component2.GetBaseValue(val2);
-				float currentValue = component2.GetCurrentValue(val2);
-				string value2 = currentValue.ToString("0");
-				string value3 = ((currentValue == baseValue) ? "" : (((currentValue > baseValue) ? "(+" : "(") + (currentValue - baseValue).ToString("0") + ")"));
-				GameplayAttributeData obj = array[i];
-				int num = ((obj != null) ? obj.BaseValue : 0);
-				int num2 = ((obj != null) ? obj.CurrentValue : 0);
-				string value4 = num2.ToString("0");
-				string value5 = ((num2 == num) ? "" : (((num2 > num) ? "(+" : "(") + (num2 - num).ToString("0") + ")"));
-				StringBuilder stringBuilder2 = stringBuilder;
-				StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(10, 6, stringBuilder2);
-				handler.AppendLiteral("#");
-				handler.AppendFormatted((int)val2);
-				handler.AppendLiteral(" ");
-				handler.AppendFormatted(value);
-				handler.AppendLiteral(" C:");
-				handler.AppendFormatted(value2);
-				handler.AppendFormatted(value3);
-				handler.AppendLiteral(" | S:");
-				handler.AppendFormatted(value4);
-				handler.AppendFormatted(value5);
-				stringBuilder2.AppendLine(ref handler);
+				try
+				{
+					string value = ((object)allAttributeId/*cast due to constrained. prefix*/).ToString();
+					float baseValue = component2.GetBaseValue(allAttributeId);
+					float currentValue = component2.GetCurrentValue(allAttributeId);
+					string value2 = currentValue.ToString("0");
+					string value3 = ((currentValue == baseValue) ? "" : (((currentValue > baseValue) ? "(+" : "(") + (currentValue - baseValue).ToString("0") + ")"));
+					dictionary.TryGetValue(num, out var value4);
+					int num2 = ((value4 != null) ? value4.BaseValue : 0);
+					int num3 = ((value4 != null) ? value4.CurrentValue : 0);
+					string value5 = num3.ToString("0");
+					string value6 = ((num3 == num2) ? "" : (((num3 > num2) ? "(+" : "(") + (num3 - num2).ToString("0") + ")"));
+					StringBuilder stringBuilder2 = stringBuilder;
+					StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(10, 6, stringBuilder2);
+					handler.AppendLiteral("#");
+					handler.AppendFormatted(num);
+					handler.AppendLiteral(" ");
+					handler.AppendFormatted(value);
+					handler.AppendLiteral(" C:");
+					handler.AppendFormatted(value2);
+					handler.AppendFormatted(value3);
+					handler.AppendLiteral(" | S:");
+					handler.AppendFormatted(value5);
+					handler.AppendFormatted(value6);
+					stringBuilder2.AppendLine(ref handler);
+				}
+				catch (Exception value7)
+				{
+					CombatLog.Instance.Info(CombatLog.EDebugModule.Attribute, (long)entityId, $"[GetAttributeDebugString] 单属性取值异常已跳过 i={num} err={value7}", default(ReadOnlySpan<(string, object)>));
+				}
 			}
 		}
 		return stringBuilder.ToString().Trim();
@@ -865,31 +878,33 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static string GetStateAttributeDebugString(int entityId, string filterStr = "")
 	{
-		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014e: Expected I4, but got Unknown
+		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0310: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0355: Expected I4, but got Unknown
-		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022b: Expected I4, but got Unknown
+		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0353: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0200: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0203: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0223: Expected I4, but got Unknown
+		//IL_0364: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0387: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038e: Expected I4, but got Unknown
+		//IL_0240: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0260: Expected I4, but got Unknown
 		HashSet<int> hashSet = new HashSet<int>();
 		foreach (object item in Regex.Matches(filterStr, "[0-9]+"))
 		{
@@ -907,78 +922,90 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 		StringBuilder stringBuilder = new StringBuilder();
 		EntityBattleInfoResponse? serverDebugInfo = component.ServerDebugInfo;
 		RepeatedField<GameplayAttributeData> val = ((serverDebugInfo != null) ? serverDebugInfo.Attributes : null);
-		GameplayAttributeData[] array = new GameplayAttributeData[143];
+		Dictionary<int, GameplayAttributeData> dictionary = new Dictionary<int, GameplayAttributeData>();
 		if (val != null)
 		{
 			foreach (GameplayAttributeData item2 in val)
 			{
-				array[item2.AttributeType] = item2;
+				if (!CharacterAttributeTypes.IsValidAttributeId((EAttributeType)item2.AttributeType))
+				{
+					CombatLog.Instance.Info(CombatLog.EDebugModule.Attribute, (long)entityId, $"[属性调试] 服务端下发非法属性id attrId={item2.AttributeType}", default(ReadOnlySpan<(string, object)>));
+				}
+				dictionary[item2.AttributeType] = item2;
 			}
 		}
-		for (int i = 1; i < 143; i++)
+		foreach (EAttributeType allAttributeId in CharacterAttributeTypes.allAttributeIds)
 		{
-			EAttributeType val2 = (EAttributeType)i;
-			if ((CharacterAttributeTypes.attributeIdsWithMax.ContainsKey(val2) || CharacterAttributeTypes.attrsAutoRecoverSpeedMap.ContainsKey(val2)) && (hashSet.Count <= 0 || hashSet.Contains(i)))
+			int num = (int)allAttributeId;
+			if ((!CharacterAttributeTypes.attributeIdsWithMax.ContainsKey(allAttributeId) && !CharacterAttributeTypes.attrsAutoRecoverSpeedMap.ContainsKey(allAttributeId)) || (hashSet.Count > 0 && !hashSet.Contains(num)))
 			{
-				string value = ((object)val2/*cast due to constrained. prefix*/).ToString();
-				string value2 = component2.GetBaseValue(val2).ToString("0");
-				GameplayAttributeData obj = array[i];
-				string value3 = ((obj != null) ? obj.BaseValue : 0).ToString("0");
-				if (CharacterAttributeTypes.attrsAutoRecoverSpeedMap.ContainsKey(val2))
+				continue;
+			}
+			try
+			{
+				string value = ((object)allAttributeId/*cast due to constrained. prefix*/).ToString();
+				string value2 = component2.GetBaseValue(allAttributeId).ToString("0");
+				dictionary.TryGetValue(num, out var value3);
+				string value4 = ((value3 != null) ? value3.BaseValue : 0).ToString("0");
+				if (CharacterAttributeTypes.attrsAutoRecoverSpeedMap.ContainsKey(allAttributeId))
 				{
-					EAttributeType val3 = CharacterAttributeTypes.attrsAutoRecoverSpeedMap[val2];
-					EAttributeType val4 = CharacterAttributeTypes.attrsAutoRecoverMaxMap[val2];
-					string value4 = component2.GetCurrentValue(val4).ToString("0");
-					GameplayAttributeData obj2 = array[val4];
-					string value5 = ((obj2 != null) ? obj2.CurrentValue : 0).ToString("0");
-					string value6 = component2.GetCurrentValue(val3).ToString("0");
-					GameplayAttributeData obj3 = array[val3];
-					string value7 = ((obj3 != null) ? obj3.CurrentValue : 0).ToString("0");
+					EAttributeType val2 = CharacterAttributeTypes.attrsAutoRecoverSpeedMap[allAttributeId];
+					EAttributeType val3 = CharacterAttributeTypes.attrsAutoRecoverMaxMap[allAttributeId];
+					string value5 = component2.GetCurrentValue(val3).ToString("0");
+					GameplayAttributeData? valueOrDefault = dictionary.GetValueOrDefault((int)val3);
+					string value6 = ((valueOrDefault != null) ? valueOrDefault.CurrentValue : 0).ToString("0");
+					string value7 = component2.GetCurrentValue(val2).ToString("0");
+					GameplayAttributeData? valueOrDefault2 = dictionary.GetValueOrDefault((int)val2);
+					string value8 = ((valueOrDefault2 != null) ? valueOrDefault2.CurrentValue : 0).ToString("0");
 					StringBuilder stringBuilder2 = stringBuilder;
 					StringBuilder stringBuilder3 = stringBuilder2;
 					StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(22, 8, stringBuilder2);
 					handler.AppendLiteral("#");
-					handler.AppendFormatted((int)val2);
+					handler.AppendFormatted(num);
 					handler.AppendLiteral(" ");
 					handler.AppendFormatted(value);
 					handler.AppendLiteral(" C:");
 					handler.AppendFormatted(value2);
-					handler.AppendLiteral("/");
-					handler.AppendFormatted(value4);
-					handler.AppendLiteral(" (");
-					handler.AppendFormatted(value6);
-					handler.AppendLiteral("/s) | S:");
-					handler.AppendFormatted(value3);
 					handler.AppendLiteral("/");
 					handler.AppendFormatted(value5);
 					handler.AppendLiteral(" (");
 					handler.AppendFormatted(value7);
+					handler.AppendLiteral("/s) | S:");
+					handler.AppendFormatted(value4);
+					handler.AppendLiteral("/");
+					handler.AppendFormatted(value6);
+					handler.AppendLiteral(" (");
+					handler.AppendFormatted(value8);
 					handler.AppendLiteral("/s)");
 					stringBuilder3.AppendLine(ref handler);
 				}
-				else if (CharacterAttributeTypes.attributeIdsWithMax.ContainsKey(val2))
+				else if (CharacterAttributeTypes.attributeIdsWithMax.ContainsKey(allAttributeId))
 				{
-					EAttributeType val5 = CharacterAttributeTypes.attributeIdsWithMax[val2];
-					string value8 = component2.GetCurrentValue(val5).ToString("0");
-					GameplayAttributeData obj4 = array[val5];
-					string value9 = ((obj4 != null) ? obj4.CurrentValue : 0).ToString("0");
+					EAttributeType val4 = CharacterAttributeTypes.attributeIdsWithMax[allAttributeId];
+					string value9 = component2.GetCurrentValue(val4).ToString("0");
+					GameplayAttributeData? valueOrDefault3 = dictionary.GetValueOrDefault((int)val4);
+					string value10 = ((valueOrDefault3 != null) ? valueOrDefault3.CurrentValue : 0).ToString("0");
 					StringBuilder stringBuilder2 = stringBuilder;
 					StringBuilder stringBuilder4 = stringBuilder2;
 					StringBuilder.AppendInterpolatedStringHandler handler = new StringBuilder.AppendInterpolatedStringHandler(12, 6, stringBuilder2);
 					handler.AppendLiteral("#");
-					handler.AppendFormatted((int)val2);
+					handler.AppendFormatted(num);
 					handler.AppendLiteral(" ");
 					handler.AppendFormatted(value);
 					handler.AppendLiteral(" C:");
 					handler.AppendFormatted(value2);
 					handler.AppendLiteral("/");
-					handler.AppendFormatted(value8);
-					handler.AppendLiteral(" | S:");
-					handler.AppendFormatted(value3);
-					handler.AppendLiteral("/");
 					handler.AppendFormatted(value9);
+					handler.AppendLiteral(" | S:");
+					handler.AppendFormatted(value4);
+					handler.AppendLiteral("/");
+					handler.AppendFormatted(value10);
 					stringBuilder4.AppendLine(ref handler);
 				}
+			}
+			catch (Exception value11)
+			{
+				CombatLog.Instance.Info(CombatLog.EDebugModule.Attribute, (long)entityId, $"[GetStateAttributeDebugString] 单属性取值异常已跳过 i={num} err={value11}", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		return stringBuilder.ToString().Trim();
@@ -2104,12 +2131,10 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 
 	protected unsafe static void __CPPCALL_GetCombatScriptIndexes_Implementation(__GetCombatScriptIndexes_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> combatScriptIndexes = GetCombatScriptIndexes();
 		if (combatScriptIndexes != null)
 		{
-			((UnrealProxyObject)combatScriptIndexes).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)combatScriptIndexes).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -2192,23 +2217,19 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 
 	protected unsafe static void __CPPCALL_ExtractInt64ArrayFromString_Implementation(__ExtractInt64ArrayFromString_FunctionParams* __Params)
 	{
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		TArray<long> val = ExtractInt64ArrayFromString(FString.ToString((void*)(&__Params->content)));
 		if (val != null)
 		{
-			((UnrealProxyObject)val).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)val).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
 	protected unsafe static void __CPPCALL_ExtractTagNameArrayFromString_Implementation(__ExtractTagNameArrayFromString_FunctionParams* __Params)
 	{
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> val = ExtractTagNameArrayFromString(FString.ToString((void*)(&__Params->content)));
 		if (val != null)
 		{
-			((UnrealProxyObject)val).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)val).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -2240,13 +2261,11 @@ public class CombatDebugBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 
 	protected unsafe static void __CPPCALL_GetDebugStateMachine_Implementation(__GetDebugStateMachine_FunctionParams* __Params)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FText> output = new TArray<FText>((nint)(&__Params->output), true, true);
 		GetDebugStateMachine(__Params->entityId, ref output);
 		if (output != null)
 		{
-			((UnrealProxyObject)output).CopyTo((nint)(&__Params->output), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)output).CopyTo((nint)(&__Params->output));
 		}
 	}
 

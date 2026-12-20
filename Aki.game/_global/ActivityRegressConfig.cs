@@ -22,7 +22,7 @@ public class ActivityRegressConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("activityId:", activityId);
 			buffer[1] = ("grade:", grade);
-			instance.Error((ELogModule)242, (ELogAuthor)64, "回归活动->获取回流签到奖励配置失败,请检查配置表RegressSignReward", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)245, (ELogAuthor)64, "回归活动->获取回流签到奖励配置失败,请检查配置表RegressSignReward", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		List<RegressSignReward> list = new List<RegressSignReward>();
 		IReadOnlyList<RegressSignReward> readOnlyList = configList;
@@ -48,7 +48,7 @@ public class ActivityRegressConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("type:", type);
 			buffer[1] = ("ifGlobal:", flag);
-			instance.Error((ELogModule)242, (ELogAuthor)64, "回归活动->获取回流调查问卷配置失败,请检查配置表RegressInvestigation", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)245, (ELogAuthor)64, "回归活动->获取回流调查问卷配置失败,请检查配置表RegressInvestigation", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return config.Value;
@@ -58,13 +58,13 @@ public class ActivityRegressConfig : ConfigBase
 	{
 		if (entryType == EActivityRegressEntranceType.NewRole2)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRecallBaseConfigByType->", new ReadOnlySpan<(string, object)>(("获取回流基础配置失败,请检查传入参数,请传入新角色1类型来获取配置，EntryType:", (object)entryType)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRecallBaseConfigByType->", new ReadOnlySpan<(string, object)>(("获取回流基础配置失败,请检查传入参数,请传入新角色1类型来获取配置，EntryType:", (object)entryType)));
 			return null;
 		}
 		IReadOnlyList<RegressBase> configList = ConfigRegressBaseByEntryType.GetConfigList((int)entryType, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRecallBaseConfigByType->", new ReadOnlySpan<(string, object)>(("获取回流基础配置失败,请检查配置表RegressBase: entryType:", (object)entryType)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRecallBaseConfigByType->", new ReadOnlySpan<(string, object)>(("获取回流基础配置失败,请检查配置表RegressBase: entryType:", (object)entryType)));
 		}
 		return configList;
 	}
@@ -74,7 +74,7 @@ public class ActivityRegressConfig : ConfigBase
 		Nullable config = ConfigRewardConfigById.GetConfig(rewardGroupId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRewardConfig->", new ReadOnlySpan<(string, object)>(("获取回归奖励配置失败,请检查配置表奖励档次|RewardConfig: rewardGroupId:", (object)rewardGroupId)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRewardConfig->", new ReadOnlySpan<(string, object)>(("获取回归奖励配置失败,请检查配置表奖励档次|RewardConfig: rewardGroupId:", (object)rewardGroupId)));
 			return null;
 		}
 		return config;
@@ -195,13 +195,13 @@ public class ActivityRegressConfig : ConfigBase
 	{
 		if (entryType == EActivityRegressEntranceType.NewRole2)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRegressEntryConfigByType->", new ReadOnlySpan<(string, object)>(("获取回流配置失败,请检查传入参数,请传入新角色1类型来获取配置,RegressEntry:entryType:", (object)entryType)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRegressEntryConfigByType->", new ReadOnlySpan<(string, object)>(("获取回流配置失败,请检查传入参数,请传入新角色1类型来获取配置,RegressEntry:entryType:", (object)entryType)));
 			return new List<RegressEntry>();
 		}
 		IReadOnlyList<RegressEntry> configList = ConfigRegressEntryByEntryType.GetConfigList((int)entryType, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRegressEntryConfigByType->", new ReadOnlySpan<(string, object)>(("获取回流配置失败,请检查配置表RegressEntry: entryType:", (object)entryType)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRecallConfig.GetRegressEntryConfigByType->", new ReadOnlySpan<(string, object)>(("获取回流配置失败,请检查配置表RegressEntry: entryType:", (object)entryType)));
 			return new List<RegressEntry>();
 		}
 		return new List<RegressEntry>(configList);
@@ -339,19 +339,44 @@ public class ActivityRegressConfig : ConfigBase
 		return null;
 	}
 
-	public IReadOnlyList<RegressTrialRole>? GetTrialRoleAll()
+	public IReadOnlyList<RegressTrialRole>? GetTrialRolesByActivityId(int activityId)
 	{
-		return ConfigRegressTrialRoleAll.GetConfigList(true);
+		return ConfigRegressTrialRoleByActivityId.GetConfigList(activityId, true);
 	}
 
-	public Dictionary<int, string> GetTrialRoleUnlockDesc()
+	public List<int> GetTrialRoleGroupIds(int activityId)
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		List<(int, int)> list = new List<(int, int)>();
+		foreach (RegressTrialRole item in GetTrialRolesByActivityId(activityId) ?? new List<RegressTrialRole>())
+		{
+			RegressTrialRole current = item;
+			if (current.TrialRoleGroupId != 0)
+			{
+				list.Add((current.Id, current.TrialRoleGroupId));
+			}
+		}
+		list.Sort(((int Id, int GroupId) a, (int Id, int GroupId) b) => a.Id.CompareTo(b.Id));
+		List<int> list2 = new List<int>(list.Count);
+		foreach (var item2 in list)
+		{
+			if (!list2.Contains(item2.Item2))
+			{
+				list2.Add(item2.Item2);
+			}
+		}
+		return list2;
+	}
+
+	public Dictionary<int, string> GetTrialRoleUnlockDesc(int activityId)
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		Dictionary<int, string> dictionary = new Dictionary<int, string>();
-		foreach (RegressTrialRole item in GetTrialRoleAll() ?? new List<RegressTrialRole>())
+		foreach (RegressTrialRole item in GetTrialRolesByActivityId(activityId) ?? new List<RegressTrialRole>())
 		{
 			RegressTrialRole current = item;
 			Nullable conditionGroupConfig = ConditionConfig.Instance.GetConditionGroupConfig(current.ConditionGroup);

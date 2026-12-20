@@ -11,11 +11,11 @@ public sealed class BeControlledShowRequest : IMessage<BeControlledShowRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 2;
 
 	private long entityId_;
 
-	public const int IsShowFieldNumber = 12;
+	public const int IsShowFieldNumber = 14;
 
 	private bool isShow_;
 
@@ -151,15 +151,15 @@ public sealed class BeControlledShowRequest : IMessage<BeControlledShowRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsShow)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteBool(IsShow);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(EntityId);
+		}
+		if (IsShow)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(IsShow);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BeControlledShowRequest : IMessage<BeControlledShowRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-				IsShow = input.ReadBool();
-				break;
-			case 120u:
+			case 16u:
 				EntityId = input.ReadInt64();
+				break;
+			case 112u:
+				IsShow = input.ReadBool();
 				break;
 			}
 		}

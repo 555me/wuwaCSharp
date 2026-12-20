@@ -47,11 +47,6 @@ public struct ICheckVehicleTriggerAngleCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckVehicleTriggerAngleCondition GetRootAsICheckVehicleTriggerAngleCondition(ByteBuffer _bb)
 	{
 		return GetRootAsICheckVehicleTriggerAngleCondition(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckVehicleTriggerAngleCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckVehicleTriggerAngleCondition> CreateICheckVehicleTriggerAngleCondition(FlatBufferBuilder builder, EVehicleConditionType Type = EVehicleConditionType.UsingVehicle, float HorizontalAngle = 0f, float VerticalAngle = 0f)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddVerticalAngle(builder, VerticalAngle);
-		AddHorizontalAngle(builder, HorizontalAngle);
-		AddType(builder, Type);
-		return EndICheckVehicleTriggerAngleCondition(builder);
-	}
-
-	public static void StartICheckVehicleTriggerAngleCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddHorizontalAngle(FlatBufferBuilder builder, float horizontalAngle)
-	{
-		builder.AddFloat(1, horizontalAngle, 0.0);
-	}
-
-	public static void AddVerticalAngle(FlatBufferBuilder builder, float verticalAngle)
-	{
-		builder.AddFloat(2, verticalAngle, 0.0);
-	}
-
-	public static Offset<ICheckVehicleTriggerAngleCondition> EndICheckVehicleTriggerAngleCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckVehicleTriggerAngleCondition>(builder.EndTable());
-	}
-
-	public ICheckVehicleTriggerAngleConditionT UnPack()
-	{
-		ICheckVehicleTriggerAngleConditionT checkVehicleTriggerAngleConditionT = new ICheckVehicleTriggerAngleConditionT();
-		UnPackTo(checkVehicleTriggerAngleConditionT);
-		return checkVehicleTriggerAngleConditionT;
-	}
-
-	public void UnPackTo(ICheckVehicleTriggerAngleConditionT _o)
-	{
-		_o.Type = Type;
-		_o.HorizontalAngle = HorizontalAngle;
-		_o.VerticalAngle = VerticalAngle;
-	}
-
-	public static Offset<ICheckVehicleTriggerAngleCondition> Pack(FlatBufferBuilder builder, ICheckVehicleTriggerAngleConditionT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckVehicleTriggerAngleCondition(builder, _o.Type, _o.HorizontalAngle, _o.VerticalAngle);
 	}
 }

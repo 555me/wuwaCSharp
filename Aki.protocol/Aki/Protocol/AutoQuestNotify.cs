@@ -11,7 +11,7 @@ public sealed class AutoQuestNotify : IMessage<AutoQuestNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsAutoFieldNumber = 6;
+	public const int IsAutoFieldNumber = 3;
 
 	private bool isAuto_;
 
@@ -126,7 +126,7 @@ public sealed class AutoQuestNotify : IMessage<AutoQuestNotify>, IMessage, IEqua
 	{
 		if (IsAuto)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsAuto);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AutoQuestNotify : IMessage<AutoQuestNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

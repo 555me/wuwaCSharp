@@ -47,7 +47,7 @@ public class LegacyDaDraggableStateApplier : IDraggableStateApplier
 		}
 		if (DaPath == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[LegacyDaDraggableStateApplier] AddSelectionMaterial: DraggableActorEffectDa is empty", new ReadOnlySpan<(string, object)>(("actor", (object)actor)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[LegacyDaDraggableStateApplier] AddSelectionMaterial: DraggableActorEffectDa is empty", new ReadOnlySpan<(string, object)>(("actor", (object)actor)));
 			return;
 		}
 		ISelectionMatCacheEntry selectionMatCacheEntry = SplineConstrainedDragModel.Instance.GetSelectionMatCacheEntry(DaPath);
@@ -57,7 +57,7 @@ public class LegacyDaDraggableStateApplier : IDraggableStateApplier
 			itemMaterialControllerActorData = ResourceSystem.Instance.Load<ItemMaterialControllerActorData>(DaPath, "js_undefined");
 			if (itemMaterialControllerActorData == null || !((UnrealObject)itemMaterialControllerActorData).IsValid())
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[LegacyDaDraggableStateApplier] AddSelectionMaterial sync load failed", new ReadOnlySpan<(string, object)>(("path", (object)DaPath)));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[LegacyDaDraggableStateApplier] AddSelectionMaterial sync load failed", new ReadOnlySpan<(string, object)>(("path", (object)DaPath)));
 				return;
 			}
 			if (selectionMatCacheEntry != null)

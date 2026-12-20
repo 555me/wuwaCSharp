@@ -13,9 +13,9 @@ public sealed class ExploreProgressRequest : IMessage<ExploreProgressRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AreaIdsFieldNumber = 2;
+	public const int AreaIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_areaIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_areaIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> areaIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class ExploreProgressRequest : IMessage<ExploreProgressRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16 && num != 18)
+			if (num != 56 && num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

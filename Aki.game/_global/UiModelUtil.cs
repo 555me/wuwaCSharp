@@ -393,6 +393,15 @@ public class UiModelUtil : Singleton
 		return null;
 	}
 
+	public static string GetValidAssetPath(string path)
+	{
+		if (!string.IsNullOrEmpty(path) && !(path == "None"))
+		{
+			return path;
+		}
+		return string.Empty;
+	}
+
 	public static void RefreshRoleOrnaments(UiModelBase model, OrnamentModelContext[]? contexts = null, bool forceRefresh = false)
 	{
 		model.CheckGetComponent<UiRoleOrnamentComponent>()?.RefreshModels(contexts, forceRefresh);
@@ -457,6 +466,14 @@ public class UiModelUtil : Singleton
 		if (!(ansContext is UiEffectAnsContext { EffectPath: not null } uiEffectAnsContext))
 		{
 			return false;
+		}
+		if (uiEffectAnsContext.AllowDelayedEnd)
+		{
+			return false;
+		}
+		if (uiEffectAnsContext.ForceImmediateStop && !uiEffectAnsContext.PlayOnEnd)
+		{
+			return true;
 		}
 		foreach (string preHideOnAnsEndEffect in UiModelAnsPreHideConfig.PreHideOnAnsEndEffects)
 		{

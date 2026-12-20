@@ -13,13 +13,13 @@ public sealed class ButtonIsEnableRequest : IMessage<ButtonIsEnableRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 9;
+	public const int TypeFieldNumber = 3;
 
 	private ButtonType type_;
 
-	public const int Types_FieldNumber = 1;
+	public const int Types_FieldNumber = 4;
 
-	private static readonly FieldCodec<ButtonType> _repeated_types_codec = FieldCodec.ForEnum<ButtonType>(10u, (Func<ButtonType, int>)((ButtonType x) => (int)x), (Func<int, ButtonType>)((int x) => (ButtonType)x));
+	private static readonly FieldCodec<ButtonType> _repeated_types_codec = FieldCodec.ForEnum<ButtonType>(34u, (Func<ButtonType, int>)((ButtonType x) => (int)x), (Func<int, ButtonType>)((int x) => (ButtonType)x));
 
 	private readonly RepeatedField<ButtonType> types_ = new RepeatedField<ButtonType>();
 
@@ -142,12 +142,12 @@ public sealed class ButtonIsEnableRequest : IMessage<ButtonIsEnableRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		types_.WriteTo(ref output, _repeated_types_codec);
 		if (Type != ButtonType.Home)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)Type);
 		}
+		types_.WriteTo(ref output, _repeated_types_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class ButtonIsEnableRequest : IMessage<ButtonIsEnableRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
-				types_.AddEntriesFrom(ref input, _repeated_types_codec);
-				break;
-			case 72u:
+			case 24u:
 				Type = (ButtonType)input.ReadEnum();
+				break;
+			case 32u:
+			case 34u:
+				types_.AddEntriesFrom(ref input, _repeated_types_codec);
 				break;
 			}
 		}

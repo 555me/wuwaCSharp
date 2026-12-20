@@ -287,7 +287,7 @@ public class InventoryView : UiViewBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("宽度", width);
 				buffer[1] = ("高度", height);
-				instance2.Info((ELogModule)51, (ELogAuthor)38, "背包物品滚动框ViewPort尺寸：", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Info((ELogModule)53, (ELogAuthor)38, "背包物品滚动框ViewPort尺寸：", (ReadOnlySpan<(string, object)>)buffer);
 				inventoryView.RefreshCurrencyShow();
 			}
 			catch (Exception exception)
@@ -2088,7 +2088,7 @@ public class InventoryView : UiViewBase
 		{
 			if (!TipsButtonRelationMap.TryGetValue(type, out IButtonInfo value))
 			{
-				Log.Instance.Error((ELogModule)51, (ELogAuthor)38, "背包Tips按钮功能设置错误", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)53, (ELogAuthor)38, "背包Tips按钮功能设置错误", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			value.Index = num;
@@ -2215,7 +2215,7 @@ public class InventoryView : UiViewBase
 			SetDestroyAllSelectedState(false);
 			break;
 		}
-		Log.Instance.Info((ELogModule)51, (ELogAuthor)38, "切换摧毁模式表现", new ReadOnlySpan<(string, object)>(("Mode", (object)DestroyViewMode.ToString())));
+		Log.Instance.Info((ELogModule)53, (ELogAuthor)38, "切换摧毁模式表现", new ReadOnlySpan<(string, object)>(("Mode", (object)DestroyViewMode.ToString())));
 	}
 
 	private void RefreshDestroyModeViewByItem(ItemViewData itemViewData, bool isReloadData)
@@ -2642,14 +2642,14 @@ public class InventoryView : UiViewBase
 		}
 		if (!(OpenParam is int))
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)88, "跳转参数类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)88, "跳转参数类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int num = (int)OpenParam;
 		AttributeItemData attributeItemData = InventoryModel.Instance.GetAttributeItemData(num);
 		if (attributeItemData == null)
 		{
-			Log.Instance.Warn((ELogModule)51, (ELogAuthor)88, "要定位的背包物品不存在", new ReadOnlySpan<(string, object)>(("uniqueId", (object)num)));
+			Log.Instance.Warn((ELogModule)53, (ELogAuthor)88, "要定位的背包物品不存在", new ReadOnlySpan<(string, object)>(("uniqueId", (object)num)));
 			return;
 		}
 		InventoryDefine.EItemMainTypeId? mainType = attributeItemData.GetMainType();
@@ -2663,7 +2663,7 @@ public class InventoryView : UiViewBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("uniqueId", num);
 		buffer[1] = ("mainType", mainType);
-		instance.Warn((ELogModule)51, (ELogAuthor)88, "要定位的物品找不到对应页签", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)53, (ELogAuthor)88, "要定位的物品找不到对应页签", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void SelectGridIndexByOpenParam(List<ItemViewData> itemViewDataList)
@@ -2674,7 +2674,7 @@ public class InventoryView : UiViewBase
 		}
 		if (!(OpenParam is int))
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)88, "跳转参数类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)88, "跳转参数类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int uniqueId = (int)OpenParam;
@@ -2685,7 +2685,7 @@ public class InventoryView : UiViewBase
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)51, (ELogAuthor)88, "要定位的物品找不到对应格子", new ReadOnlySpan<(string, object)>(("uniqueId", (object)uniqueId)));
+			Log.Instance.Warn((ELogModule)53, (ELogAuthor)88, "要定位的物品找不到对应格子", new ReadOnlySpan<(string, object)>(("uniqueId", (object)uniqueId)));
 		}
 		OpenParam = null;
 	}

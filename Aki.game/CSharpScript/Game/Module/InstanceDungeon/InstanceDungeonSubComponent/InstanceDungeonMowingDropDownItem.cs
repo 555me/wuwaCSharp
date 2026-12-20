@@ -295,7 +295,7 @@ public class InstanceDungeonMowingDropDownItem : UiPanelBase
 		ActivityMowingData mowingActivityData = ActivityMowingController.Instance.GetMowingActivityData();
 		if (mowingActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "当前没有割草活动数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "当前没有割草活动数据", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -311,11 +311,11 @@ public class InstanceDungeonMowingDropDownItem : UiPanelBase
 		TakeWeedsDifficulty val = data;
 		if (mowingActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "当前没有割草活动数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "当前没有割草活动数据", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!LevelData.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "当前没有割草活动副本数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "当前没有割草活动副本数据", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

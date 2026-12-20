@@ -21,11 +21,6 @@ public struct IPetalFlyConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPetalFlyConfig GetRootAsIPetalFlyConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIPetalFlyConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IPetalFlyConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPetalFlyConfig> CreateIPetalFlyConfig(FlatBufferBuilder builder, ESportStateType Type = ESportStateType.Slide)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPetalFlyConfig(builder);
-	}
-
-	public static void StartIPetalFlyConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESportStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPetalFlyConfig> EndIPetalFlyConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPetalFlyConfig>(builder.EndTable());
-	}
-
-	public IPetalFlyConfigT UnPack()
-	{
-		IPetalFlyConfigT petalFlyConfigT = new IPetalFlyConfigT();
-		UnPackTo(petalFlyConfigT);
-		return petalFlyConfigT;
-	}
-
-	public void UnPackTo(IPetalFlyConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPetalFlyConfig> Pack(FlatBufferBuilder builder, IPetalFlyConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPetalFlyConfig(builder, _o.Type);
 	}
 }

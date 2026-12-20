@@ -36,13 +36,13 @@ public class LogController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)26742, (Action<IMessage, CallbackStatus>)OutputDebugInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)23212, (Action<IMessage, CallbackStatus>)OutputDebugInfoNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)26742);
+		Net.Instance.UnRegister((ENotifyMessageId)23212);
 		return true;
 	}
 
@@ -393,7 +393,7 @@ public class LogController : ControllerBase
 		}
 		OutputDebugInfoRequest val = new OutputDebugInfoRequest();
 		val.ClientInfo = OutputDebugInfo();
-		Net.Instance.Call((ERequestMessageId)20551, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19721, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			if ((int)(OutputDebugInfoResponse)msg != 0)

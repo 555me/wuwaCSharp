@@ -63,7 +63,7 @@ public class CheckInRewardCard : ActivitySubViewBase
 						AActor val = ((button != null) ? ((UActorComponent)button).GetOwner() : null);
 						if (val == null)
 						{
-							Log.Instance.Error((ELogModule)199, (ELogAuthor)113, "[ActivitySubViewCheckInReward] 签到按钮组件缺失", new ReadOnlySpan<(string, object)>(("ComponentId", (object)checkInRewardCard.BtnComponentIds[i])));
+							Log.Instance.Error((ELogModule)202, (ELogAuthor)113, "[ActivitySubViewCheckInReward] 签到按钮组件缺失", new ReadOnlySpan<(string, object)>(("ComponentId", (object)checkInRewardCard.BtnComponentIds[i])));
 							continue;
 						}
 						CheckInRewardItem checkInRewardItem = new CheckInRewardItem();

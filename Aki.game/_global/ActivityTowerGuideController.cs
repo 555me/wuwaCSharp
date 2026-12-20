@@ -65,7 +65,7 @@ public class ActivityTowerGuideController : ActivityControllerBase
 	{
 		TowerGuideActivityRewardRequest val = TowerGuideActivityRewardRequest.Create();
 		val.TowerGuideId = (int)id;
-		Net.Instance.Call((ERequestMessageId)16778, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28738, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -76,7 +76,7 @@ public class ActivityTowerGuideController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22907);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16282);
 				}
 				else
 				{
@@ -89,7 +89,7 @@ public class ActivityTowerGuideController : ActivityControllerBase
 	public void RequestTowerRewardInfo()
 	{
 		TowerGuideActivityInfoRequest val = TowerGuideActivityInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)19610, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15255, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

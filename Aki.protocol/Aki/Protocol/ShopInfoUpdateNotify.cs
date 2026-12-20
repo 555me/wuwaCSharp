@@ -11,7 +11,7 @@ public sealed class ShopInfoUpdateNotify : IMessage<ShopInfoUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ShopInfoFieldNumber = 3;
+	public const int ShopInfoFieldNumber = 12;
 
 	private ShopInfo shopInfo_;
 
@@ -126,7 +126,7 @@ public sealed class ShopInfoUpdateNotify : IMessage<ShopInfoUpdateNotify>, IMess
 	{
 		if (shopInfo_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)ShopInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class ShopInfoUpdateNotify : IMessage<ShopInfoUpdateNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -4,5 +4,6 @@ public enum ISceneItemAiPatrolType_Union : byte
 {
 	NONE,
 	ISceneItemAiPatrolType,
-	ISceneItemAiPatrolByGameTime
+	ISceneItemAiPatrolByGameTime,
+	ISceneItemAiPatrolBySpline
 }

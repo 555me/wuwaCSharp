@@ -11,7 +11,7 @@ public sealed class MatchChangeReadyRequest : IMessage<MatchChangeReadyRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsReadyFieldNumber = 15;
+	public const int IsReadyFieldNumber = 3;
 
 	private bool isReady_;
 
@@ -126,7 +126,7 @@ public sealed class MatchChangeReadyRequest : IMessage<MatchChangeReadyRequest>,
 	{
 		if (IsReady)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsReady);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MatchChangeReadyRequest : IMessage<MatchChangeReadyRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

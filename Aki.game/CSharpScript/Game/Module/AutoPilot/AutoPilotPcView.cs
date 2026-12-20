@@ -121,32 +121,30 @@ public class AutoPilotPcView : AutoPilotView
 
 	private void RefreshMovieModePhotoBtnVisible()
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		bool isInMovieMode = AutoPilotModel.Instance.GetIsInMovieMode();
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		UUIButtonComponent? movieModePhotoBtn = MovieModePhotoBtn;
 		if (movieModePhotoBtn != null)
 		{
 			UUIItem val = ((ULGUIBehaviour)movieModePhotoBtn).RootUIComp.Get();
 			if (val != null)
 			{
-				val.SetUIActive(isInMovieMode && !IsMovieModeHideUi);
+				val.SetUIActive(IsInMovieMode && !IsMovieModeHideUi);
 			}
 		}
 	}
 
 	protected override void RefreshPhotoBtnVisible()
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		bool isInMovieMode = AutoPilotModel.Instance.GetIsInMovieMode();
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
 		UUIButtonComponent? photoBtn = PhotoBtn;
 		if (photoBtn != null)
 		{
 			UUIItem val = ((ULGUIBehaviour)photoBtn).RootUIComp.Get();
 			if (val != null)
 			{
-				val.SetUIActive(!isInMovieMode);
+				val.SetUIActive(!IsInMovieMode);
 			}
 		}
 	}

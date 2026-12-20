@@ -54,6 +54,8 @@ public class TeleportMarkItem : ConfigMarkItem
 		}
 	}
 
+	public override bool IsGamePlayFinishWithReward => false;
+
 	public bool IsActivity
 	{
 		get

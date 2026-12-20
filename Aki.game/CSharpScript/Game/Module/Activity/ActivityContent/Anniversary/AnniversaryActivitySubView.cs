@@ -429,13 +429,13 @@ public class AnniversaryActivitySubView : ActivitySubViewBase
 
 		private void MoveNext()
 		{
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			AnniversaryActivitySubView anniversaryActivitySubView = _003C_003E4__this;
 			try
@@ -444,7 +444,6 @@ public class AnniversaryActivitySubView : ActivitySubViewBase
 				if (num != 0)
 				{
 					anniversaryActivitySubView.WorldProgressStartSequenceClosed = false;
-					ActivityController.Instance.EnableRefreshTimer(TimeUtil.Instance.InverseMillisecond);
 					SplashScreenController.Instance.FinishCurTask(ESplashScreenSourceModuleType.AnniversaryActivity);
 					anniversaryActivitySubView.SetVisibleRewardProgressDisplay(anniversaryActivitySubView.ShowRewardProgressDisplay);
 					anniversaryActivitySubView.RefreshTaskItemLayout();

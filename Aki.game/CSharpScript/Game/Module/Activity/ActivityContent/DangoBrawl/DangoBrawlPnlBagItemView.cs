@@ -1209,7 +1209,7 @@ public class DangoBrawlPnlBagItemView : DangoBrawlViewItemBase, ICombineLineOwne
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
 		if (BagItemData != null && BenchItemData != null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)107, "[RefreshStars]：背包数据与备战席数据同时存在！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)107, "[RefreshStars]：背包数据与备战席数据同时存在！", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (BagItemData != null)
 		{
@@ -1325,7 +1325,7 @@ public class DangoBrawlPnlBagItemView : DangoBrawlViewItemBase, ICombineLineOwne
 		UUIItem item2 = GetItem(14);
 		if (item == null || item2 == null)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[BagItemView] InitCombineLines template or container null uid={ItemData?.MyUid}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[BagItemView] InitCombineLines template or container null uid={ItemData?.MyUid}", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

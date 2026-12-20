@@ -365,19 +365,32 @@ public class PlayerBuffComponent : BaseBuffComponent
 				continue;
 			}
 			CharacterBuffComponent characterBuffComponent = ((worldEntity != null) ? ((Entity)worldEntity).GetComponent<CharacterBuffComponent>() : null);
-			if (characterBuffComponent == null || config.RemoveBuffWithTags == null || config.RemoveBuffWithTags.Length == 0)
+			if (characterBuffComponent == null)
 			{
 				continue;
 			}
-			string reason2 = $"因为buff{buff.Id}(handle={buff.Handle})的RemoveBuffWithTags导致移除";
-			int[] removeBuffWithTags = config.RemoveBuffWithTags;
-			foreach (int value in removeBuffWithTags)
+			if (config.RemoveBuffWithTags != null && config.RemoveBuffWithTags.Length != 0)
 			{
-				if (characterBuffComponent.HasBuffAuthority())
+				string reason2 = $"因为buff{buff.Id}(handle={buff.Handle})的RemoveBuffWithTags导致移除";
+				int[] removeBuffWithTags = config.RemoveBuffWithTags;
+				foreach (int value in removeBuffWithTags)
 				{
-					characterBuffComponent.RemoveBuffByTag(value, reason2);
+					if (characterBuffComponent.HasBuffAuthority())
+					{
+						characterBuffComponent.RemoveBuffByTag(value, reason2);
+					}
+					characterBuffComponent.TagComponent.RemoveTag(value);
 				}
-				characterBuffComponent.TagComponent.RemoveTag(value);
+			}
+			if (config.RemoveBuffWithTags2 != null && config.RemoveBuffWithTags2.Length != 0 && characterBuffComponent.HasBuffAuthority())
+			{
+				string reason3 = $"因为buff{buff.Id}(handle={buff.Handle})的RemoveBuffWithTags2导致移除";
+				List<int> excludeHandles = new List<int> { buff.Handle };
+				int[] removeBuffWithTags = config.RemoveBuffWithTags2;
+				foreach (int value2 in removeBuffWithTags)
+				{
+					characterBuffComponent.RemoveBuffByTag(value2, reason3, null, excludeHandles);
+				}
 			}
 		}
 	}
@@ -493,7 +506,7 @@ public class PlayerBuffComponent : BaseBuffComponent
 				val.ConfBuffId = MathUtils.Instance.NumberToLong(id.Value);
 			}
 		}
-		CombatNet.Instance.Send((EPushMessageId)17445, ((EntityComponent)this).Entity, (IMessage)(object)val, buff.PreMessageId, buff.MessageId, isServerRequest);
+		CombatNet.Instance.Send((EPushMessageId)24034, ((EntityComponent)this).Entity, (IMessage)(object)val, buff.PreMessageId, buff.MessageId, isServerRequest);
 	}
 
 	protected override void BroadcastActivateBuff(ActiveBuffInternal buff, bool on)
@@ -503,7 +516,7 @@ public class PlayerBuffComponent : BaseBuffComponent
 			ActivateBuffPush val = ActivateBuffPush.Create();
 			val.Handle = buff.Handle;
 			val.On = on;
-			CombatNet.Instance.Send((EPushMessageId)16028, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)26852, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 
@@ -523,7 +536,7 @@ public class PlayerBuffComponent : BaseBuffComponent
 			{
 				val.Duration = remainDuration;
 			}
-			CombatNet.Instance.Send((EPushMessageId)17747, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)25122, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 
@@ -538,7 +551,7 @@ public class PlayerBuffComponent : BaseBuffComponent
 			val.IsPrematureRemoval = isPrematureRemoval;
 			val.Reason = reason ?? "";
 			val.InstigatorId = MathUtils.Instance.NumberToLong(instigatorId.GetValueOrDefault());
-			CombatNet.Instance.Send((EPushMessageId)29542, ((EntityComponent)this).Entity, (IMessage)(object)val, preMessageId, null, isServerRequest);
+			CombatNet.Instance.Send((EPushMessageId)20960, ((EntityComponent)this).Entity, (IMessage)(object)val, preMessageId, null, isServerRequest);
 		}
 	}
 

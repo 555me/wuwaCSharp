@@ -13,25 +13,25 @@ public sealed class RacingBetsRankResponse : IMessage<RacingBetsRankResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int PlayerInfoFieldNumber = 12;
+	public const int PlayerInfoFieldNumber = 3;
 
-	private static readonly FieldCodec<RacingBetRankPlayerInfo> _repeated_playerInfo_codec = FieldCodec.ForMessage<RacingBetRankPlayerInfo>(98u, RacingBetRankPlayerInfo.Parser);
+	private static readonly FieldCodec<RacingBetRankPlayerInfo> _repeated_playerInfo_codec = FieldCodec.ForMessage<RacingBetRankPlayerInfo>(26u, RacingBetRankPlayerInfo.Parser);
 
 	private readonly RepeatedField<RacingBetRankPlayerInfo> playerInfo_ = new RepeatedField<RacingBetRankPlayerInfo>();
 
-	public const int StatusFieldNumber = 7;
+	public const int StatusFieldNumber = 11;
 
 	private RacingBetsRankStatus status_;
 
-	public const int PercentScoreFieldNumber = 8;
+	public const int PercentScoreFieldNumber = 10;
 
 	private int percentScore_;
 
-	public const int SelfDataFieldNumber = 14;
+	public const int SelfDataFieldNumber = 7;
 
 	private RacingBetRankSelfData selfData_;
 
@@ -223,26 +223,26 @@ public sealed class RacingBetsRankResponse : IMessage<RacingBetsRankResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		playerInfo_.WriteTo(ref output, _repeated_playerInfo_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (Status != RacingBetsRankStatus.Rank)
+		if (selfData_ != null)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)Status);
+			output.WriteRawTag((byte)58);
+			output.WriteMessage((IMessage)(object)SelfData);
 		}
 		if (PercentScore != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(PercentScore);
 		}
-		playerInfo_.WriteTo(ref output, _repeated_playerInfo_codec);
-		if (selfData_ != null)
+		if (Status != RacingBetsRankStatus.Rank)
 		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)SelfData);
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)Status);
 		}
 		if (_unknownFields != null)
 		{
@@ -330,24 +330,24 @@ public sealed class RacingBetsRankResponse : IMessage<RacingBetsRankResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 56u:
-				Status = (RacingBetsRankStatus)input.ReadEnum();
-				break;
-			case 64u:
-				PercentScore = input.ReadInt32();
-				break;
-			case 98u:
+			case 26u:
 				playerInfo_.AddEntriesFrom(ref input, _repeated_playerInfo_codec);
 				break;
-			case 114u:
+			case 32u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 58u:
 				if (selfData_ == null)
 				{
 					SelfData = new RacingBetRankSelfData();
 				}
 				input.ReadMessage((IMessage)(object)SelfData);
+				break;
+			case 80u:
+				PercentScore = input.ReadInt32();
+				break;
+			case 88u:
+				Status = (RacingBetsRankStatus)input.ReadEnum();
 				break;
 			}
 		}

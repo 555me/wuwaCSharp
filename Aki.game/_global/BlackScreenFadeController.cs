@@ -65,7 +65,7 @@ public class BlackScreenFadeController : UiControllerBase
 		if (isMyTeam && groupType == ETeamGroupType.Battle && state == ETeamLivingState.Dead)
 		{
 			LevelLoadingController.Instance.CloseAllBlackScreenLoading();
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "OnAllDead关闭黑幕", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "OnAllDead关闭黑幕", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -92,13 +92,13 @@ public class BlackScreenFadeController : UiControllerBase
 		if (SceneTeamModel.Instance.GetGroupLivingState(playerId, ETeamGroupType.Battle) == ETeamLivingState.Dead)
 		{
 			LevelLoadingController.Instance.CloseAllBlackScreenLoading();
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "因复活界面打开,黑幕关闭", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "因复活界面打开,黑幕关闭", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (treeId.HasValue && LevelPlayModel.Instance.GetProcessingLevelPlayInfo(treeId.Value) == null)
 		{
 			LevelLoadingController.Instance.CloseAllBlackScreenLoading();
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "此玩法已经被销毁，不执行进入黑幕：", new ReadOnlySpan<(string, object)>(("treeId", (object)treeId)));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "此玩法已经被销毁，不执行进入黑幕：", new ReadOnlySpan<(string, object)>(("treeId", (object)treeId)));
 			return;
 		}
 		NeedInputDis = true;
@@ -115,7 +115,7 @@ public class BlackScreenFadeController : UiControllerBase
 		SetIsFadeIn(value: true);
 		SetFadeTime(num);
 		BlackScreen.ShowItem();
-		Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "开始显示黑幕", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+		Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "开始显示黑幕", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 	}
 
 	public void RemoveFadeBlackScreen(float num, string tag)
@@ -125,7 +125,7 @@ public class BlackScreenFadeController : UiControllerBase
 		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 		if (BlackScreen != null)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "触发结束黑屏", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "触发结束黑屏", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 			BlackScreenController.Instance.ConsumePendingBlackScreen((GetScreenColorType() == (Nullable)0) ? "White" : "Black");
 			SetIsFadeIn(value: false);
 			SetFadeTime(num);
@@ -221,6 +221,21 @@ public class BlackScreenFadeController : UiControllerBase
 	public Nullable GetScreenColorType()
 	{
 		return BlackScreen?.GetScreenColorType();
+	}
+
+	public void PrepareTransitionImage(string path)
+	{
+		BlackScreen?.PrepareTransitionImage(path);
+	}
+
+	public void ApplyTransitionImage()
+	{
+		BlackScreen?.ApplyTransitionImage();
+	}
+
+	public void CancelPreparedTransitionImage()
+	{
+		BlackScreen?.CancelPreparedTransitionImage();
 	}
 
 	public static BlackScreenFadeController GetOrCreateInstance()

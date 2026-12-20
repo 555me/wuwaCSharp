@@ -27,7 +27,7 @@ public class SolarSchoolScratchTicketRoundData
 	{
 		if (Data == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 推进下一轮失败：当前无进度", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 推进下一轮失败：当前无进度", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return LoadRound(CurrentRoundId + 1);

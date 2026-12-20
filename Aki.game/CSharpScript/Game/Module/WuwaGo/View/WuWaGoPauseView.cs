@@ -237,7 +237,7 @@ public class WuWaGoPauseView : UiViewBase
 	{
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)348, (ELogAuthor)19, "玩家主动退出玩法", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)351, (ELogAuthor)19, "玩家主动退出玩法", default(ReadOnlySpan<(string, object)>));
 		UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith<bool>(CloseMeAsync(), (Action<bool>)((bool _) =>
 		{
 			WuWaGoController.Instance.EndGameplay(isWin: false);

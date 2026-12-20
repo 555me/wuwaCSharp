@@ -15,11 +15,11 @@ public sealed class AccessForceClosedAreaNotify : IMessage<AccessForceClosedArea
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 5;
+	public const int TreeIncIdFieldNumber = 3;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 4;
+	public const int NodeIdFieldNumber = 12;
 
 	private int nodeId_;
 
@@ -215,15 +215,15 @@ public sealed class AccessForceClosedAreaNotify : IMessage<AccessForceClosedArea
 			output.WriteRawTag((byte)16);
 			output.WriteBool(IsEnter);
 		}
-		if (NodeId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(NodeId);
-		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(TreeIncId);
+		}
+		if (NodeId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(NodeId);
 		}
 		if (_unknownFields != null)
 		{
@@ -310,11 +310,11 @@ public sealed class AccessForceClosedAreaNotify : IMessage<AccessForceClosedArea
 			case 16u:
 				IsEnter = input.ReadBool();
 				break;
-			case 32u:
-				NodeId = input.ReadInt32();
-				break;
-			case 40u:
+			case 24u:
 				TreeIncId = input.ReadInt64();
+				break;
+			case 96u:
+				NodeId = input.ReadInt32();
 				break;
 			}
 		}

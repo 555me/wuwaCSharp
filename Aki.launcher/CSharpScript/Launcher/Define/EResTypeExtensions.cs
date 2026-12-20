@@ -10,6 +10,7 @@ public static class EResTypeExtensions
 		{
 			EResType.Launcher => "Launcher", 
 			EResType.Resource => "Resource", 
+			EResType.Shader => "Shader", 
 			EResType.Lang => "Lang", 
 			EResType.Video => "Video", 
 			EResType.Optional => "Option", 
@@ -41,6 +42,9 @@ public static class EResTypeExtensions
 		case "Resource":
 			value = EResType.Resource;
 			return true;
+		case "Shader":
+			value = EResType.Shader;
+			return true;
 		case "Lang":
 			value = EResType.Lang;
 			return true;
@@ -58,15 +62,16 @@ public static class EResTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[5] { "Launcher", "Resource", "Lang", "Video", "Option" };
+		return new string[6] { "Launcher", "Resource", "Shader", "Lang", "Video", "Option" };
 	}
 
 	public static EResType[] GetValues()
 	{
-		return new EResType[5]
+		return new EResType[6]
 		{
 			EResType.Launcher,
 			EResType.Resource,
+			EResType.Shader,
 			EResType.Lang,
 			EResType.Video,
 			EResType.Optional
@@ -75,6 +80,6 @@ public static class EResTypeExtensions
 
 	public static string[] GetNames()
 	{
-		return new string[5] { "Launcher", "Resource", "Lang", "Video", "Optional" };
+		return new string[6] { "Launcher", "Resource", "Shader", "Lang", "Video", "Optional" };
 	}
 }

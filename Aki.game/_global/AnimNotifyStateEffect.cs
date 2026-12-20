@@ -79,8 +79,6 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 
 	private static int __PropertyOffset_FasterStop;
 
-	private static int __PropertyOffset_EndInnerAnimNotifyStatesOnStop;
-
 	private static int __PropertyOffset_RecycleWhenEnd;
 
 	private static int __PropertyOffset_AlwaysLoop;
@@ -329,19 +327,6 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 	}
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
-	public unsafe bool EndInnerAnimNotifyStatesOnStop
-	{
-		get
-		{
-			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EndInnerAnimNotifyStatesOnStop);
-		}
-		set
-		{
-			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EndInnerAnimNotifyStatesOnStop) = value;
-		}
-	}
-
-	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe bool RecycleWhenEnd
 	{
 		get
@@ -524,6 +509,17 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 		return true;
 	}
 
+	private void InitDelayedEndTracking(AnimNotifyStateEffectParams param, UAnimSequenceBase? animation)
+	{
+		if (((UKuroEffectMakerANS)this).EndInnerAnimNotifyStatesOnStop && ((UKuroEffectMakerANS)this).DelayedEndStartFrame > 0 && animation != null)
+		{
+			UAnimSequence val = (UAnimSequence)(object)((animation is UAnimSequence) ? animation : null);
+			float num = ((val != null && ((UAnimSequenceBase)val).SequenceLength > 0f) ? ((float)Math.Max(val.NumFrames - 1, 1) / ((UAnimSequenceBase)val).SequenceLength) : 30f);
+			param.DelayedEndStartTime = (float)((UKuroEffectMakerANS)this).DelayedEndStartFrame / num;
+			param.LastNotifyTime = ((UAnimNotifyState)this).GetCurrentTimeLength();
+		}
+	}
+
 	private void CheckRealAttach()
 	{
 		NotRealAttach = ((UKuroEffectMakerANS)this).AttachLocationOnly || ((UKuroEffectMakerANS)this).AttachLocationTime > 0f || ((UKuroEffectMakerANS)this).AttachRotationTime > 0f;
@@ -616,20 +612,20 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 	{
 		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0350: Invalid comparison between Unknown and I4
-		//IL_029c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a2: Invalid comparison between Unknown and I4
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0370: Invalid comparison between Unknown and I4
+		//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c2: Invalid comparison between Unknown and I4
 		if (meshComp == null || !CanTriggerOnMesh(meshComp))
 		{
 			return false;
@@ -675,7 +671,8 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 			skeletalMeshEffectContext.SourceObject = (UObject?)(object)owner2;
 			skeletalMeshEffectContext.CreateFromType = EEffectCreateFromType.An;
 			skeletalMeshEffectContext.AnsSlotName = EffectSlotName;
-			skeletalMeshEffectContext.EndInnerAnimNotifyStatesOnStop = EndInnerAnimNotifyStatesOnStop;
+			skeletalMeshEffectContext.EndInnerAnimNotifyStatesOnStop = ((UKuroEffectMakerANS)this).EndInnerAnimNotifyStatesOnStop;
+			skeletalMeshEffectContext.EndInnerAnimNotifyStatesOnStopInUi = ((UKuroEffectMakerANS)this).EndInnerAnimNotifyStatesOnStopInUi;
 			FVectorDouble location = UKismetMathLibrary.Conv_VectorToVectorDouble(((UKuroEffectMakerANS)this).Location);
 			FName socketName = ((UKuroEffectMakerANS)this).SocketName;
 			bool attached = ((UKuroEffectMakerANS)this).Attached;
@@ -696,7 +693,9 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 			UiModelAnsControllerComponent uiModelAnsControllerComponent = null;
 			uiModelAnsControllerComponent = ((!flag) ? ((TsSkeletalObserver)(object)owner2).Model.CheckGetComponent<UiModelAnsControllerComponent>() : ((TsUiSceneRoleActor)(object)owner2).Model.CheckGetComponent<UiModelAnsControllerComponent>());
 			uiModelAnsControllerComponent.AddAns(uiEffectAnsContext);
-			ParamsMap[meshComp] = new AnimNotifyStateEffectParams(null, uiEffectAnsContext, hasSeekTo: false, continuousSeek: false, isInUi);
+			AnimNotifyStateEffectParams animNotifyStateEffectParams = new AnimNotifyStateEffectParams(null, uiEffectAnsContext, hasSeekTo: false, continuousSeek: false, isInUi, totalDuration);
+			InitDelayedEndTracking(animNotifyStateEffectParams, animation);
+			ParamsMap[meshComp] = animNotifyStateEffectParams;
 			return true;
 		}
 		if (PlayOnEnd)
@@ -729,7 +728,7 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 				buffer[0] = ("meshComp", meshComp);
 				buffer[1] = ("outer", owner);
 				buffer[2] = ("animation", animation);
-				instance.Info((ELogModule)77, (ELogAuthor)51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)79, (ELogAuthor)51, "AnimNotifyEffect: 特效不在骑乘摩托情况下播放", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 		}
@@ -747,21 +746,23 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 				continuousSeek = true;
 			}
 		}
-		ParamsMap[meshComp] = new AnimNotifyStateEffectParams(num, null, hasSeekTo: false, continuousSeek, isInUi)
+		AnimNotifyStateEffectParams animNotifyStateEffectParams2 = new AnimNotifyStateEffectParams(num, null, hasSeekTo: false, continuousSeek, isInUi, totalDuration)
 		{
 			EffectPath = effectPath
 		};
+		InitDelayedEndTracking(animNotifyStateEffectParams2, animation);
+		ParamsMap[meshComp] = animNotifyStateEffectParams2;
 		return true;
 	}
 
 	private int SpawnEffectInternal(USkeletalMeshComponent meshComp, UAnimSequenceBase animation, bool notCyclic = false, string? effectPath = null)
 	{
 		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0314: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0321: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_038b: Unknown result type (might be due to invalid IL or missing references)
 		AActor owner = ((UActorComponent)meshComp).GetOwner();
 		if (owner != null && !GameplayTagsCheck(owner))
 		{
@@ -816,7 +817,8 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 		skeletalMeshEffectContext.SourceObject = (UObject?)(object)owner2;
 		skeletalMeshEffectContext.CreateFromType = EEffectCreateFromType.An;
 		skeletalMeshEffectContext.AnsSlotName = EffectSlotName;
-		skeletalMeshEffectContext.EndInnerAnimNotifyStatesOnStop = EndInnerAnimNotifyStatesOnStop;
+		skeletalMeshEffectContext.EndInnerAnimNotifyStatesOnStop = ((UKuroEffectMakerANS)this).EndInnerAnimNotifyStatesOnStop;
+		skeletalMeshEffectContext.EndInnerAnimNotifyStatesOnStopInUi = ((UKuroEffectMakerANS)this).EndInnerAnimNotifyStatesOnStopInUi;
 		skeletalMeshEffectContext.IsSyncEventTimeToEffectTime = SyncEventTimeToEffectTime;
 		if (owner2 != null && owner2.ActorHasTag(TagFlagNoNiagara))
 		{
@@ -890,7 +892,7 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 			buffer[0] = ("meshComp", meshComp);
 			buffer[1] = ("outer", owner2);
 			buffer[2] = ("animation", animation);
-			instance.Error((ELogModule)77, (ELogAuthor)37, "[特效框架][ANS]特效路径无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)79, (ELogAuthor)37, "[特效框架][ANS]特效路径无效", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		int num = 0;
@@ -1056,35 +1058,39 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 
 	protected virtual bool K2_NotifyTick_Implementation(USkeletalMeshComponent? meshComp, UAnimSequenceBase? animation, float frameDeltaTime)
 	{
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Invalid comparison between Unknown and I4
-		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0205: Invalid comparison between Unknown and I4
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Invalid comparison between Unknown and I4
+		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021e: Invalid comparison between Unknown and I4
 		if (!ParamsMap.TryGetValue(meshComp, out AnimNotifyStateEffectParams value))
 		{
 			return false;
+		}
+		if (value.DelayedEndStartTime > 0f)
+		{
+			value.LastNotifyTime = ((UAnimNotifyState)this).GetCurrentTimeLength();
 		}
 		int? handleId = value.EffectHandle;
 		if (!handleId.HasValue || !EffectSystem.Instance.IsValid(handleId.Value))
@@ -1179,14 +1185,23 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 		{
 			return false;
 		}
+		ParamsMap.TryGetValue(meshComp, out AnimNotifyStateEffectParams value);
+		if (value != null && value.DelayedEndStartTime > 0f)
+		{
+			if (((UKuroEffectMakerANS)this).HasBranchingPointEndTime)
+			{
+				value.LastNotifyTime = ((UAnimNotifyState)this).GetCurrentTimeLength();
+			}
+			value.StopBeforeDelayedEnd = value.IsNotifyInterrupted(value.LastNotifyTime) && value.LastNotifyTime + 0.0001f < value.DelayedEndStartTime;
+		}
 		AActor owner = ((UActorComponent)meshComp).GetOwner();
 		if ((owner is TsUiSceneRoleActor || owner is TsSkeletalObserver) ? true : false)
 		{
-			if (!ParamsMap.TryGetValue(meshComp, out AnimNotifyStateEffectParams value))
+			if (value == null)
 			{
 				if (!IsUiModelTagChecked)
 				{
-					Log.Instance.Error((ELogModule)77, (ELogAuthor)44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)79, (ELogAuthor)44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空", default(ReadOnlySpan<(string, object)>));
 				}
 				return false;
 			}
@@ -1194,14 +1209,16 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 			{
 				if (!IsUiModelTagChecked)
 				{
-					Log.Instance.Error((ELogModule)77, (ELogAuthor)44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)79, (ELogAuthor)44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空", default(ReadOnlySpan<(string, object)>));
 				}
 				return false;
 			}
 			UiModelBase uiModelBase = ((owner is TsUiSceneRoleActor tsUiSceneRoleActor) ? tsUiSceneRoleActor.Model : ((TsSkeletalObserver)(object)owner).Model);
 			if (uiModelBase != null)
 			{
-				uiModelBase.CheckGetComponent<UiModelAnsControllerComponent>().ReduceAns(value.UiEffectAnsContext);
+				UiModelAnsControllerComponent? uiModelAnsControllerComponent = uiModelBase.CheckGetComponent<UiModelAnsControllerComponent>();
+				float currentTimeLength = ((value.DelayedEndStartTime > 0f) ? value.LastNotifyTime : ((UAnimNotifyState)this).GetCurrentTimeLength());
+				uiModelAnsControllerComponent.ReduceAns(value.UiEffectAnsContext, value.IsNotifyInterrupted(currentTimeLength), value.StopBeforeDelayedEnd);
 				ParamsMap.Remove(meshComp);
 				return true;
 			}
@@ -1209,12 +1226,11 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 		}
 		if (PlayOnEnd)
 		{
-			ParamsMap.TryGetValue(meshComp, out AnimNotifyStateEffectParams value2);
-			if (!string.IsNullOrEmpty(GetConfiguredMobileEffectDataAssetPath()) && value2 == null)
+			if (!string.IsNullOrEmpty(GetConfiguredMobileEffectDataAssetPath()) && value == null)
 			{
 				return false;
 			}
-			string effectPath = value2?.EffectPath;
+			string effectPath = value?.EffectPath;
 			ParamsMap.Remove(meshComp);
 			if (IgnoreWhenInvisible && !((USceneComponent)meshComp).IsVisible())
 			{
@@ -1260,7 +1276,12 @@ public class AnimNotifyStateEffect : UKuroEffectMakerANS, IUnrealUObject, IUnrea
 			{
 				EffectSystem.Instance.FreezeHandle(animNotifyStateEffectParams.EffectHandle.Value, freeze: false, force: true);
 			}
-			EffectSystem.Instance.StopEffectById(animNotifyStateEffectParams.EffectHandle.Value, reason, FasterStop);
+			bool stopBeforeDelayedEnd = animNotifyStateEffectParams.StopBeforeDelayedEnd;
+			if (stopBeforeDelayedEnd)
+			{
+				EffectSystem.Instance.SetEffectHidden(animNotifyStateEffectParams.EffectHandle.Value, bHidden: true);
+			}
+			EffectSystem.Instance.StopEffectById(animNotifyStateEffectParams.EffectHandle.Value, reason, FasterStop | stopBeforeDelayedEnd);
 		}
 		return true;
 	}

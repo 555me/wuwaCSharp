@@ -13,17 +13,17 @@ public sealed class SceneItemBlackboardNotify : IMessage<SceneItemBlackboardNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
-	public const int ParamsFieldNumber = 7;
+	public const int ParamsFieldNumber = 12;
 
-	private static readonly FieldCodec<SceneItemBlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<SceneItemBlackboardParam>(58u, SceneItemBlackboardParam.Parser);
+	private static readonly FieldCodec<SceneItemBlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<SceneItemBlackboardParam>(98u, SceneItemBlackboardParam.Parser);
 
 	private readonly RepeatedField<SceneItemBlackboardParam> params_ = new RepeatedField<SceneItemBlackboardParam>();
 
-	public const int FullUpdateFieldNumber = 14;
+	public const int FullUpdateFieldNumber = 2;
 
 	private bool fullUpdate_;
 
@@ -169,17 +169,17 @@ public sealed class SceneItemBlackboardNotify : IMessage<SceneItemBlackboardNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (FullUpdate)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteBool(FullUpdate);
+		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EntityId);
 		}
 		params_.WriteTo(ref output, _repeated_params_codec);
-		if (FullUpdate)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(FullUpdate);
-		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class SceneItemBlackboardNotify : IMessage<SceneItemBlackboardNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 16u:
+				FullUpdate = input.ReadBool();
+				break;
+			case 80u:
 				EntityId = input.ReadInt64();
 				break;
-			case 58u:
+			case 98u:
 				params_.AddEntriesFrom(ref input, _repeated_params_codec);
-				break;
-			case 112u:
-				FullUpdate = input.ReadBool();
 				break;
 			}
 		}

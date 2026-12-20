@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,15 +9,15 @@ public struct PhantomBattleActivity : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? CardMaxLimitCache;
+	private Dictionary<int, int>? CardMaxLimitCache;
 
-	private FrozenDictionary<int, int>? CardMinRequiredCache;
+	private Dictionary<int, int>? CardMinRequiredCache;
 
-	private FrozenDictionary<int, int>? FuncOpenChallengeCache;
+	private Dictionary<int, int>? FuncOpenChallengeCache;
 
-	private FrozenDictionary<int, int>? MainRoleSexChangeCache;
+	private Dictionary<int, int>? MainRoleSexChangeCache;
 
-	private FrozenDictionary<int, int>? MaxItemLimitCache;
+	private Dictionary<int, int>? MaxItemLimitCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -871,7 +870,7 @@ public struct PhantomBattleActivity : IFlatbufferObject
 	{
 		if (CardMaxLimitCache == null)
 		{
-			CardMaxLimitCache = CardMaxLimitIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CardMaxLimitCache = CardMaxLimitIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -879,7 +878,7 @@ public struct PhantomBattleActivity : IFlatbufferObject
 	{
 		if (CardMinRequiredCache == null)
 		{
-			CardMinRequiredCache = CardMinRequiredIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CardMinRequiredCache = CardMinRequiredIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -887,7 +886,7 @@ public struct PhantomBattleActivity : IFlatbufferObject
 	{
 		if (FuncOpenChallengeCache == null)
 		{
-			FuncOpenChallengeCache = FuncOpenChallengeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FuncOpenChallengeCache = FuncOpenChallengeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -895,7 +894,7 @@ public struct PhantomBattleActivity : IFlatbufferObject
 	{
 		if (MainRoleSexChangeCache == null)
 		{
-			MainRoleSexChangeCache = MainRoleSexChangeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MainRoleSexChangeCache = MainRoleSexChangeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -903,37 +902,7 @@ public struct PhantomBattleActivity : IFlatbufferObject
 	{
 		if (MaxItemLimitCache == null)
 		{
-			MaxItemLimitCache = MaxItemLimitIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MaxItemLimitCache = MaxItemLimitIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetCardMaxLimitFrozenDict()
-	{
-		EnsureCardMaxLimitCacheIfNeeded();
-		return CardMaxLimitCache;
-	}
-
-	public FrozenDictionary<int, int> GetCardMinRequiredFrozenDict()
-	{
-		EnsureCardMinRequiredCacheIfNeeded();
-		return CardMinRequiredCache;
-	}
-
-	public FrozenDictionary<int, int> GetFuncOpenChallengeFrozenDict()
-	{
-		EnsureFuncOpenChallengeCacheIfNeeded();
-		return FuncOpenChallengeCache;
-	}
-
-	public FrozenDictionary<int, int> GetMainRoleSexChangeFrozenDict()
-	{
-		EnsureMainRoleSexChangeCacheIfNeeded();
-		return MainRoleSexChangeCache;
-	}
-
-	public FrozenDictionary<int, int> GetMaxItemLimitFrozenDict()
-	{
-		EnsureMaxItemLimitCacheIfNeeded();
-		return MaxItemLimitCache;
 	}
 }

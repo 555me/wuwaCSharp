@@ -47,11 +47,6 @@ public struct ICheckDrinksPreferenceLevel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckDrinksPreferenceLevel GetRootAsICheckDrinksPreferenceLevel(ByteBuffer _bb)
 	{
 		return GetRootAsICheckDrinksPreferenceLevel(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckDrinksPreferenceLevel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckDrinksPreferenceLevel> CreateICheckDrinksPreferenceLevel(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, ECompare Compare = ECompare.Eq, EDrinksPreferenceLevel Level = EDrinksPreferenceLevel.DisLike)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddLevel(builder, Level);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckDrinksPreferenceLevel(builder);
-	}
-
-	public static void StartICheckDrinksPreferenceLevel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddLevel(FlatBufferBuilder builder, EDrinksPreferenceLevel level)
-	{
-		builder.AddByte(2, (byte)level, (byte)0);
-	}
-
-	public static Offset<ICheckDrinksPreferenceLevel> EndICheckDrinksPreferenceLevel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckDrinksPreferenceLevel>(builder.EndTable());
-	}
-
-	public ICheckDrinksPreferenceLevelT UnPack()
-	{
-		ICheckDrinksPreferenceLevelT checkDrinksPreferenceLevelT = new ICheckDrinksPreferenceLevelT();
-		UnPackTo(checkDrinksPreferenceLevelT);
-		return checkDrinksPreferenceLevelT;
-	}
-
-	public void UnPackTo(ICheckDrinksPreferenceLevelT _o)
-	{
-		_o.Type = Type;
-		_o.Compare = Compare;
-		_o.Level = Level;
-	}
-
-	public static Offset<ICheckDrinksPreferenceLevel> Pack(FlatBufferBuilder builder, ICheckDrinksPreferenceLevelT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckDrinksPreferenceLevel(builder, _o.Type, _o.Compare, _o.Level);
 	}
 }

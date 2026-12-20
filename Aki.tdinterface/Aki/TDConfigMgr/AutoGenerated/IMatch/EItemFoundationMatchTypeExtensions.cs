@@ -28,6 +28,7 @@ public static class EItemFoundationMatchTypeExtensions
 			EItemFoundationMatchType.StainedGlassFoundation => "关卡.Common.控物底座.彩窗底座", 
 			EItemFoundationMatchType.PullStatueFoundation => "关卡.Common.控物底座.雕像底座", 
 			EItemFoundationMatchType.RadioFoundation => "关卡.Common.控物底座.收音机底座", 
+			EItemFoundationMatchType.MascotFoundation => "关卡.Common.控物底座.小艾星底座", 
 			_ => value.ToString(), 
 		};
 	}
@@ -110,6 +111,9 @@ public static class EItemFoundationMatchTypeExtensions
 		case "关卡.Common.控物底座.收音机底座":
 			value = EItemFoundationMatchType.RadioFoundation;
 			return true;
+		case "关卡.Common.控物底座.小艾星底座":
+			value = EItemFoundationMatchType.MascotFoundation;
+			return true;
 		default:
 			value = EItemFoundationMatchType.Branch;
 			return false;
@@ -118,16 +122,17 @@ public static class EItemFoundationMatchTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[20]
+		return new string[21]
 		{
 			"关卡.Common.控物底座.黑石树枝", "关卡.Common.控物底座.电池底座", "关卡.Common.控物底座.变压器", "关卡.Common.控物底座.桥架底座", "关卡.Common.控物底座.爆裂鸣晶底座", "关卡.Common.控物底座.鸣化递质底座", "关卡.Common.控物底座.控物拼图底座", "关卡.Common.控物底座.脉冲装置底座", "关卡.Common.控物底座.副本入口底座", "关卡.Common.控物底座.控物壁画底座",
-			"关卡.Common.控物底座.爆炸长矛底座", "关卡.Common.控物底座.控物管道底座", "关卡.Common.控物底座.悲叹花种底座", "关卡.Common.控物底座.怪物扭蛋底座", "关卡.Common.控物底座.重力方块底座", "关卡.Common.控物底座.光线机关底座", "关卡.Common.控物底座.油画底座", "关卡.Common.控物底座.彩窗底座", "关卡.Common.控物底座.雕像底座", "关卡.Common.控物底座.收音机底座"
+			"关卡.Common.控物底座.爆炸长矛底座", "关卡.Common.控物底座.控物管道底座", "关卡.Common.控物底座.悲叹花种底座", "关卡.Common.控物底座.怪物扭蛋底座", "关卡.Common.控物底座.重力方块底座", "关卡.Common.控物底座.光线机关底座", "关卡.Common.控物底座.油画底座", "关卡.Common.控物底座.彩窗底座", "关卡.Common.控物底座.雕像底座", "关卡.Common.控物底座.收音机底座",
+			"关卡.Common.控物底座.小艾星底座"
 		};
 	}
 
 	public static EItemFoundationMatchType[] GetValues()
 	{
-		return new EItemFoundationMatchType[20]
+		return new EItemFoundationMatchType[21]
 		{
 			EItemFoundationMatchType.Branch,
 			EItemFoundationMatchType.BatteryFoundation,
@@ -148,16 +153,18 @@ public static class EItemFoundationMatchTypeExtensions
 			EItemFoundationMatchType.OilPaintingFoundation,
 			EItemFoundationMatchType.StainedGlassFoundation,
 			EItemFoundationMatchType.PullStatueFoundation,
-			EItemFoundationMatchType.RadioFoundation
+			EItemFoundationMatchType.RadioFoundation,
+			EItemFoundationMatchType.MascotFoundation
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[20]
+		return new string[21]
 		{
 			"Branch", "BatteryFoundation", "BatteryTransformer", "BridgeFoundation", "BurstCrystal", "GrowthStoste", "JigsawFoundation", "PulseDeviceFoundation", "DungeonEntryFoundation", "MuralFoundation",
-			"ExplosiveLanceFoundation", "PipelinFoundatione", "BemoanFlowerFoundation", "MonsterCallFoundation", "GravityCubeFoundation", "BeamFoundation", "OilPaintingFoundation", "StainedGlassFoundation", "PullStatueFoundation", "RadioFoundation"
+			"ExplosiveLanceFoundation", "PipelinFoundatione", "BemoanFlowerFoundation", "MonsterCallFoundation", "GravityCubeFoundation", "BeamFoundation", "OilPaintingFoundation", "StainedGlassFoundation", "PullStatueFoundation", "RadioFoundation",
+			"MascotFoundation"
 		};
 	}
 }

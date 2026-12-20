@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
@@ -131,33 +132,19 @@ public class PayShopSwitchItem : CommonTabItemBase, ITabViewRegister
 
 	private void RefreshSpriteBg(PayShopDefine.EPayShopTabType payShopId, int tabId)
 	{
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		PayShopTabData payShopTabDataByPayShopIdAndTabId = PayShopModel.Instance.GetPayShopTabDataByPayShopIdAndTabId(payShopId, tabId);
-		if (payShopTabDataByPayShopIdAndTabId == null || !(payShopTabDataByPayShopIdAndTabId.SpriteBgPath != ""))
+		if (payShopTabDataByPayShopIdAndTabId != null && payShopTabDataByPayShopIdAndTabId.SpriteBgPath != "")
 		{
-			return;
-		}
-		string resourcePath = UiResourceConfig.Instance.GetResourcePath(payShopTabDataByPayShopIdAndTabId.SpriteBgPath);
-		ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(resourcePath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
-		{
-			if (sprite != null)
+			string resourcePath = UiResourceConfig.Instance.GetResourcePath(payShopTabDataByPayShopIdAndTabId.SpriteBgPath);
+			UUIExtendToggleSpriteTransition uiExtendToggleSpriteTransition = GetUiExtendToggleSpriteTransition(3);
+			if (uiExtendToggleSpriteTransition != null)
 			{
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition = GetUiExtendToggleSpriteTransition(3);
-				if (uiExtendToggleSpriteTransition != null)
-				{
-					uiExtendToggleSpriteTransition.SetStateSprite((EToggleTransitionState)3, sprite, false);
-				}
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition2 = GetUiExtendToggleSpriteTransition(3);
-				if (uiExtendToggleSpriteTransition2 != null)
-				{
-					uiExtendToggleSpriteTransition2.SetStateSprite((EToggleTransitionState)5, sprite, false);
-				}
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition3 = GetUiExtendToggleSpriteTransition(3);
-				if (uiExtendToggleSpriteTransition3 != null)
-				{
-					uiExtendToggleSpriteTransition3.SetStateSprite((EToggleTransitionState)4, sprite, false);
-				}
+				EToggleTransitionState[] array = new EToggleTransitionState[3];
+				RuntimeHelpers.InitializeArray(array, __ldtoken(_003CPrivateImplementationDetails_003E._86BEA3946B11E12937757EA76951ADB8B0C3BDF071B47F2C277F387BA2BC20C9));
+				SetExtendToggleSpriteTransitionByStateList(resourcePath, uiExtendToggleSpriteTransition, array);
 			}
-		}), (EResourceLoadPriority)100, MemoryTag);
+		}
 	}
 
 	private void RefreshTextureBg(PayShopDefine.EPayShopTabType payShopId, int tabId)

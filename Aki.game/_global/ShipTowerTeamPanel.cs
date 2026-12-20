@@ -122,15 +122,15 @@ public class ShipTowerTeamPanel : UiPanelBase
 
 		private void MoveNext()
 		{
-			//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0164: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017b: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ShipTowerTeamPanel shipTowerTeamPanel = _003C_003E4__this;
 			try
@@ -324,7 +324,7 @@ public class ShipTowerTeamPanel : UiPanelBase
 		if (!IsStartOrStarting)
 		{
 			CurSelectTabIndex = index;
-			Log.Instance.Info((ELogModule)260, (ELogAuthor)70, "二级页签点击回调: " + CurSelectTabIndex, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)263, (ELogAuthor)70, "二级页签点击回调: " + CurSelectTabIndex, default(ReadOnlySpan<(string, object)>));
 			switch (CurSelectTabIndex)
 			{
 			case 0:

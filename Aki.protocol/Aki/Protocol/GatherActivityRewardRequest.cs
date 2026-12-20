@@ -11,7 +11,7 @@ public sealed class GatherActivityRewardRequest : IMessage<GatherActivityRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GatherTaskIdFieldNumber = 7;
+	public const int GatherTaskIdFieldNumber = 12;
 
 	private int gatherTaskId_;
 
@@ -126,7 +126,7 @@ public sealed class GatherActivityRewardRequest : IMessage<GatherActivityRewardR
 	{
 		if (GatherTaskId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(GatherTaskId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GatherActivityRewardRequest : IMessage<GatherActivityRewardR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

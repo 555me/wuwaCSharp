@@ -13,21 +13,21 @@ public sealed class TowerFormationRecommendResponse : IMessage<TowerFormationRec
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int NeedUpdateSeasonFieldNumber = 15;
+	public const int NeedUpdateSeasonFieldNumber = 1;
 
 	private bool needUpdateSeason_;
 
-	public const int TowerConfigIdFieldNumber = 12;
+	public const int TowerConfigIdFieldNumber = 15;
 
 	private int towerConfigId_;
 
-	public const int FormationsFieldNumber = 13;
+	public const int FormationsFieldNumber = 3;
 
-	private static readonly FieldCodec<TowerRecommendFormation> _repeated_formations_codec = FieldCodec.ForMessage<TowerRecommendFormation>(106u, TowerRecommendFormation.Parser);
+	private static readonly FieldCodec<TowerRecommendFormation> _repeated_formations_codec = FieldCodec.ForMessage<TowerRecommendFormation>(26u, TowerRecommendFormation.Parser);
 
 	private readonly RepeatedField<TowerRecommendFormation> formations_ = new RepeatedField<TowerRecommendFormation>();
 
@@ -196,21 +196,21 @@ public sealed class TowerFormationRecommendResponse : IMessage<TowerFormationRec
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (NeedUpdateSeason)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteBool(NeedUpdateSeason);
+		}
+		formations_.WriteTo(ref output, _repeated_formations_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (TowerConfigId != 0)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(TowerConfigId);
-		}
-		formations_.WriteTo(ref output, _repeated_formations_codec);
-		if (NeedUpdateSeason)
-		{
 			output.WriteRawTag((byte)120);
-			output.WriteBool(NeedUpdateSeason);
+			output.WriteInt32(TowerConfigId);
 		}
 		if (_unknownFields != null)
 		{
@@ -285,17 +285,17 @@ public sealed class TowerFormationRecommendResponse : IMessage<TowerFormationRec
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 8u:
+				NeedUpdateSeason = input.ReadBool();
 				break;
-			case 96u:
-				TowerConfigId = input.ReadInt32();
-				break;
-			case 106u:
+			case 26u:
 				formations_.AddEntriesFrom(ref input, _repeated_formations_codec);
 				break;
+			case 88u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
 			case 120u:
-				NeedUpdateSeason = input.ReadBool();
+				TowerConfigId = input.ReadInt32();
 				break;
 			}
 		}

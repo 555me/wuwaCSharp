@@ -21,11 +21,6 @@ public struct IBrokenRockHotFix : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBrokenRockHotFix GetRootAsIBrokenRockHotFix(ByteBuffer _bb)
 	{
 		return GetRootAsIBrokenRockHotFix(_bb, default);
@@ -47,53 +42,5 @@ public struct IBrokenRockHotFix : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBrokenRockHotFix> CreateIBrokenRockHotFix(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBrokenRockHotFix(builder);
-	}
-
-	public static void StartIBrokenRockHotFix(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBrokenRockHotFix> EndIBrokenRockHotFix(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBrokenRockHotFix>(builder.EndTable());
-	}
-
-	public IBrokenRockHotFixT UnPack()
-	{
-		IBrokenRockHotFixT brokenRockHotFixT = new IBrokenRockHotFixT();
-		UnPackTo(brokenRockHotFixT);
-		return brokenRockHotFixT;
-	}
-
-	public void UnPackTo(IBrokenRockHotFixT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBrokenRockHotFix> Pack(FlatBufferBuilder builder, IBrokenRockHotFixT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBrokenRockHotFix(builder, _o.Type);
 	}
 }

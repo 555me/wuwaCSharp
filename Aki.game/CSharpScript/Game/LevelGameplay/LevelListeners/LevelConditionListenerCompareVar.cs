@@ -24,15 +24,12 @@ public class LevelConditionListenerCompareVar : LevelListenerBase
 			return;
 		}
 		bool flag = false;
-		if (eventParams is Dictionary<string, object> dictionary)
+		foreach (string key in eventParams.Keys)
 		{
-			foreach (string key in dictionary.Keys)
+			if (PlayerVarListeningInfos.Contains(key))
 			{
-				if (PlayerVarListeningInfos.Contains(key))
-				{
-					flag = true;
-					break;
-				}
+				flag = true;
+				break;
 			}
 		}
 		if (flag)
@@ -123,7 +120,7 @@ public class LevelConditionListenerCompareVar : LevelListenerBase
 				WorldEntity worldEntity = CreatureModel.Instance?.GetEntityByPbDataId(refId)?.Entity;
 				if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
 				{
-					Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体变量条件监听失败: 实体无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体变量条件监听失败: 实体无效", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -137,7 +134,7 @@ public class LevelConditionListenerCompareVar : LevelListenerBase
 			BaseBehaviorTree baseBehaviorTree2 = QuestNewModel.Instance.GetQuest(targetVar.RefId)?.Tree;
 			if (baseBehaviorTree2 == null)
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体变量条件监听失败: 任务无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体变量条件监听失败: 任务无效", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -150,7 +147,7 @@ public class LevelConditionListenerCompareVar : LevelListenerBase
 			BaseBehaviorTree baseBehaviorTree = LevelPlayModel.Instance.GetLevelPlayInfo(targetVar.RefId)?.Tree;
 			if (baseBehaviorTree == null)
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体变量条件监听失败: 玩法无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体变量条件监听失败: 玩法无效", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -185,7 +182,7 @@ public class LevelConditionListenerCompareVar : LevelListenerBase
 			WorldEntity worldEntity = LevelGamePlayUtils.GetEntityHandle(null, Context)?.Entity;
 			if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体变量条件监听失败: 实体无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体变量条件监听失败: 实体无效", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -199,7 +196,7 @@ public class LevelConditionListenerCompareVar : LevelListenerBase
 			BaseBehaviorTree behaviorTree = GeneralLogicTreeModel.Instance.GetBehaviorTree(generalLogicTreeContext.TreeIncId, bContainPendingDestroy: true);
 			if (behaviorTree == null)
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体变量条件监听失败: 行为树无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体变量条件监听失败: 行为树无效", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

@@ -21,11 +21,6 @@ public struct IMoveSceneItemType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMoveSceneItemType GetRootAsIMoveSceneItemType(ByteBuffer _bb)
 	{
 		return GetRootAsIMoveSceneItemType(_bb, default);
@@ -47,53 +42,5 @@ public struct IMoveSceneItemType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMoveSceneItemType> CreateIMoveSceneItemType(FlatBufferBuilder builder, EMoveSceneItemType Type = EMoveSceneItemType.MoveToPoint)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMoveSceneItemType(builder);
-	}
-
-	public static void StartIMoveSceneItemType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMoveSceneItemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMoveSceneItemType> EndIMoveSceneItemType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMoveSceneItemType>(builder.EndTable());
-	}
-
-	public IMoveSceneItemTypeT UnPack()
-	{
-		IMoveSceneItemTypeT moveSceneItemTypeT = new IMoveSceneItemTypeT();
-		UnPackTo(moveSceneItemTypeT);
-		return moveSceneItemTypeT;
-	}
-
-	public void UnPackTo(IMoveSceneItemTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMoveSceneItemType> Pack(FlatBufferBuilder builder, IMoveSceneItemTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMoveSceneItemType(builder, _o.Type);
 	}
 }

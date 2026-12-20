@@ -36,6 +36,19 @@ public struct ExploreRoulette : IFlatbufferObject
 		}
 	}
 
+	public int MechaRouletteBanActivateTagsLength
+	{
+		get
+		{
+			int num = __p.__offset(8);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -74,6 +87,16 @@ public struct ExploreRoulette : IFlatbufferObject
 		return __p.__string(__p.__vector(num) + j * 4);
 	}
 
+	public string MechaRouletteBanActivateTags(int j)
+	{
+		int num = __p.__offset(8);
+		if (num == 0)
+		{
+			return null;
+		}
+		return __p.__string(__p.__vector(num) + j * 4);
+	}
+
 	public string[] BanTags()
 	{
 		return BanTagsIter().ToArray();
@@ -85,6 +108,24 @@ public struct ExploreRoulette : IFlatbufferObject
 		for (int i = 0; i < length; i++)
 		{
 			string text = BanTags(i);
+			if (text != null)
+			{
+				yield return text;
+			}
+		}
+	}
+
+	public string[] MechaRouletteBanActivateTags()
+	{
+		return MechaRouletteBanActivateTagsIter().ToArray();
+	}
+
+	public IEnumerable<string> MechaRouletteBanActivateTagsIter()
+	{
+		int length = MechaRouletteBanActivateTagsLength;
+		for (int i = 0; i < length; i++)
+		{
+			string text = MechaRouletteBanActivateTags(i);
 			if (text != null)
 			{
 				yield return text;

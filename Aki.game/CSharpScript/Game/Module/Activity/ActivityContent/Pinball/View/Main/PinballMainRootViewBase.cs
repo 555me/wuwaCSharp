@@ -609,7 +609,7 @@ public abstract class PinballMainRootViewBase : UiViewBase
 				pinballMainRootViewBase.OnRegisterContentItem();
 				if (pinballMainRootViewBase.DefaultChildViewName == null)
 				{
-					Log.Instance.Error((ELogModule)332, (ELogAuthor)44, "未注册默认界面", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)335, (ELogAuthor)44, "未注册默认界面", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -625,7 +625,7 @@ public abstract class PinballMainRootViewBase : UiViewBase
 						}
 						goto IL_00d0;
 					}
-					Log.Instance.Error((ELogModule)332, (ELogAuthor)44, "未注册内容节点", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)335, (ELogAuthor)44, "未注册内容节点", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_00d0:

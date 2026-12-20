@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Aki.Config;
-using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -19,11 +18,13 @@ public class CommonConditionView : UiViewBase
 		public const int ConditionLayout = 2;
 
 		public const int ConditionItem = 3;
+
+		public const int ConditionItemSmall = 4;
 	}
 
 	protected ConditionGroupData? ConditionGroupData;
 
-	private LoopScrollView<ActivityConditionItem, IActivityConditionData>? ConditionLayout;
+	private MultiTemplateScrollView? ConditionLayout;
 
 	protected Dictionary<string, string> TextIdMap = new Dictionary<string, string>();
 
@@ -38,7 +39,7 @@ public class CommonConditionView : UiViewBase
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 4;
+		int num = 5;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -47,9 +48,11 @@ public class CommonConditionView : UiViewBase
 		num2++;
 		span[num2] = (1, typeof(UUIText));
 		num2++;
-		span[num2] = (2, typeof(UUILoopScrollViewComponent));
+		span[num2] = (2, typeof(UUIMultiTemplateScrollViewComponent));
 		num2++;
 		span[num2] = (3, typeof(UUIItem));
+		num2++;
+		span[num2] = (4, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 	}
 
@@ -57,24 +60,45 @@ public class CommonConditionView : UiViewBase
 	{
 		ConditionGroupData = OpenParam as ConditionGroupData;
 		CreateConditionLayout();
+		UUIItem? item = GetItem(3);
+		if (item != null)
+		{
+			item.SetUIActive(false);
+		}
+		UUIItem? item2 = GetItem(4);
+		if (item2 != null)
+		{
+			item2.SetUIActive(false);
+		}
 	}
 
 	protected override void OnBeforeShow()
 	{
-		if (ConditionGroupData != null)
+		if (ConditionGroupData == null)
 		{
-			List<IActivityConditionData> dataList = ConditionGroupData.DataList;
-			ConditionLayout?.RefreshByData(dataList);
-			SetDescription();
+			return;
 		}
+		List<IMultiTemplateGridData> list = new List<IMultiTemplateGridData>();
+		foreach (IActivityConditionData data in ConditionGroupData.DataList)
+		{
+			list.Add(new ConditionGridData(data));
+			if (data.ChildDataList == null)
+			{
+				continue;
+			}
+			foreach (IActivityConditionData childData in data.ChildDataList)
+			{
+				list.Add(new ConditionGridData(childData));
+			}
+		}
+		ConditionLayout?.RefreshByData(new MultiTemplateScrollViewRefreshContext(list));
+		SetDescription();
 	}
 
 	protected void CreateConditionLayout()
 	{
-		UUILoopScrollViewComponent loopScrollViewComponent = GetLoopScrollViewComponent(2);
-		UUIItem item = GetItem(3);
-		AActor owner = ((UActorComponent)item).GetOwner();
-		ConditionLayout = new LoopScrollView<ActivityConditionItem, IActivityConditionData>(loopScrollViewComponent, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null), CreateConditionItem);
+		UUIMultiTemplateScrollViewComponent multiTemplateScrollViewComponent = GetMultiTemplateScrollViewComponent(2);
+		ConditionLayout = new MultiTemplateScrollView(multiTemplateScrollViewComponent);
 	}
 
 	private void SetDescription()
@@ -128,10 +152,5 @@ public class CommonConditionView : UiViewBase
 		IL_006d:
 		empty = text;
 		goto IL_00b4;
-	}
-
-	private ActivityConditionItem CreateConditionItem()
-	{
-		return new ActivityConditionItem();
 	}
 }

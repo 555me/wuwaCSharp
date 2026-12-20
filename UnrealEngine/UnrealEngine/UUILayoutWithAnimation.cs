@@ -16,11 +16,25 @@ public abstract class UUILayoutWithAnimation : UUILayoutBase, IUnrealUObject, IU
 
 	private static nint _ClassDefaultObjectPtr;
 
+	internal static int __PropertyOffset_AnimationType;
+
 	internal static int __PropertyOffset_AnimationDuration;
 
 	internal static int __PropertyOffset_TweenerArray;
 
 	private TArray<ULTweener>? _TweenerArray;
+
+	public unsafe EUILayoutChangePositionAnimationType AnimationType
+	{
+		get
+		{
+			return *(EUILayoutChangePositionAnimationType*)(NativePtr + __PropertyOffset_AnimationType);
+		}
+		set
+		{
+			*(EUILayoutChangePositionAnimationType*)(NativePtr + __PropertyOffset_AnimationType) = value;
+		}
+	}
 
 	public unsafe float AnimationDuration
 	{
@@ -52,9 +66,19 @@ public abstract class UUILayoutWithAnimation : UUILayoutBase, IUnrealUObject, IU
 		return _ClassPtr;
 	}
 
+	public void SetAnimationType(EUILayoutChangePositionAnimationType value)
+	{
+		__SetAnimationType_Internal(NativePtr, value);
+	}
+
 	public void SetAnimationDuration(float value)
 	{
 		__SetAnimationDuration_Internal(NativePtr, value);
+	}
+
+	public EUILayoutChangePositionAnimationType GetAnimationType()
+	{
+		return __GetAnimationType_Internal(NativePtr);
 	}
 
 	public float GetAnimationDuration()
@@ -68,7 +92,13 @@ public abstract class UUILayoutWithAnimation : UUILayoutBase, IUnrealUObject, IU
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetAnimationType_Internal(nint @this, EUILayoutChangePositionAnimationType value);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetAnimationDuration_Internal(nint @this, float value);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern EUILayoutChangePositionAnimationType __GetAnimationType_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern float __GetAnimationDuration_Internal(nint @this);

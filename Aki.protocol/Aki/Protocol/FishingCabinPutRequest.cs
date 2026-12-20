@@ -13,11 +13,11 @@ public sealed class FishingCabinPutRequest : IMessage<FishingCabinPutRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CabinTypeFieldNumber = 3;
+	public const int CabinTypeFieldNumber = 12;
 
 	private CabinType cabinType_;
 
-	public const int IdFieldNumber = 7;
+	public const int IdFieldNumber = 13;
 
 	private int id_;
 
@@ -27,13 +27,13 @@ public sealed class FishingCabinPutRequest : IMessage<FishingCabinPutRequest>, I
 
 	private readonly RepeatedField<FishingItemInfo> leftFishingItems_ = new RepeatedField<FishingItemInfo>();
 
-	public const int RightFishingItemsFieldNumber = 10;
+	public const int RightFishingItemsFieldNumber = 7;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_rightFishingItems_codec = FieldCodec.ForMessage<FishingItemInfo>(82u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_rightFishingItems_codec = FieldCodec.ForMessage<FishingItemInfo>(58u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> rightFishingItems_ = new RepeatedField<FishingItemInfo>();
 
-	public const int RemoveIncrIdFieldNumber = 8;
+	public const int RemoveIncrIdFieldNumber = 5;
 
 	private int removeIncrId_;
 
@@ -212,22 +212,22 @@ public sealed class FishingCabinPutRequest : IMessage<FishingCabinPutRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (RemoveIncrId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(RemoveIncrId);
+		}
+		rightFishingItems_.WriteTo(ref output, _repeated_rightFishingItems_codec);
 		if (CabinType != CabinType.ShipCabin)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)CabinType);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Id);
 		}
-		if (RemoveIncrId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(RemoveIncrId);
-		}
-		rightFishingItems_.WriteTo(ref output, _repeated_rightFishingItems_codec);
 		leftFishingItems_.WriteTo(ref output, _repeated_leftFishingItems_codec);
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class FishingCabinPutRequest : IMessage<FishingCabinPutRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				CabinType = (CabinType)input.ReadEnum();
-				break;
-			case 56u:
-				Id = input.ReadInt32();
-				break;
-			case 64u:
+			case 40u:
 				RemoveIncrId = input.ReadInt32();
 				break;
-			case 82u:
+			case 58u:
 				rightFishingItems_.AddEntriesFrom(ref input, _repeated_rightFishingItems_codec);
+				break;
+			case 96u:
+				CabinType = (CabinType)input.ReadEnum();
+				break;
+			case 104u:
+				Id = input.ReadInt32();
 				break;
 			case 122u:
 				leftFishingItems_.AddEntriesFrom(ref input, _repeated_leftFishingItems_codec);

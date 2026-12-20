@@ -16,7 +16,7 @@ public class LevelConditionCheckPlayerInOpenArea : LevelConditionBase
 		{
 			return MapModel.Instance.IsInMapPolygon(characterActorComponent.ActorLocationProxy);
 		}
-		Log.Instance.Warn((ELogModule)120, (ELogAuthor)80, "[CheckPlayerInOpenArea]无法获取玩家角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)123, (ELogAuthor)80, "[CheckPlayerInOpenArea]无法获取玩家角色", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 }

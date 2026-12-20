@@ -11,7 +11,7 @@ public sealed class RemoveInstanceTimerNotify : IMessage<RemoveInstanceTimerNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TimerIdFieldNumber = 12;
+	public const int TimerIdFieldNumber = 5;
 
 	private int timerId_;
 
@@ -126,7 +126,7 @@ public sealed class RemoveInstanceTimerNotify : IMessage<RemoveInstanceTimerNoti
 	{
 		if (TimerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(TimerId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RemoveInstanceTimerNotify : IMessage<RemoveInstanceTimerNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

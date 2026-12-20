@@ -35,11 +35,24 @@ public struct ExploreRouletteType : IFlatbufferObject
 		}
 	}
 
-	public bool ShowInPad
+	public bool ShowInAssemblyView
 	{
 		get
 		{
 			int num = __p.__offset(8);
+			if (num == 0)
+			{
+				return true;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
+	public bool ShowInPad
+	{
+		get
+		{
+			int num = __p.__offset(10);
 			if (num == 0)
 			{
 				return false;
@@ -52,7 +65,7 @@ public struct ExploreRouletteType : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(10);
+			int num = __p.__offset(12);
 			if (num == 0)
 			{
 				return 0;
@@ -65,7 +78,7 @@ public struct ExploreRouletteType : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(12);
+			int num = __p.__offset(14);
 			if (num == 0)
 			{
 				return null;
@@ -78,7 +91,7 @@ public struct ExploreRouletteType : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(14);
+			int num = __p.__offset(16);
 			if (num == 0)
 			{
 				return null;
@@ -117,21 +130,21 @@ public struct ExploreRouletteType : IFlatbufferObject
 
 	public Span<byte> GetTabNameBytes()
 	{
-		return __p.__vector_as_span<byte>(12, 1);
+		return __p.__vector_as_span<byte>(14, 1);
 	}
 
 	public byte[] GetTabNameArray()
 	{
-		return __p.__vector_as_array<byte>(12) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetTabIconBytes()
 	{
-		return __p.__vector_as_span<byte>(14, 1);
+		return __p.__vector_as_span<byte>(16, 1);
 	}
 
 	public byte[] GetTabIconArray()
 	{
-		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
 	}
 }

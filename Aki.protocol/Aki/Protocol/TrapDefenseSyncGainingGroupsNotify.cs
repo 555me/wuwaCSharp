@@ -13,9 +13,9 @@ public sealed class TrapDefenseSyncGainingGroupsNotify : IMessage<TrapDefenseSyn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GainingInfosFieldNumber = 4;
+	public const int GainingInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<TrapDefenseGainingInfo> _repeated_gainingInfos_codec = FieldCodec.ForMessage<TrapDefenseGainingInfo>(34u, TrapDefenseGainingInfo.Parser);
+	private static readonly FieldCodec<TrapDefenseGainingInfo> _repeated_gainingInfos_codec = FieldCodec.ForMessage<TrapDefenseGainingInfo>(98u, TrapDefenseGainingInfo.Parser);
 
 	private readonly RepeatedField<TrapDefenseGainingInfo> gainingInfos_ = new RepeatedField<TrapDefenseGainingInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TrapDefenseSyncGainingGroupsNotify : IMessage<TrapDefenseSyn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

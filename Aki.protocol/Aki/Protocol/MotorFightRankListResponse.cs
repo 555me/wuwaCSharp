@@ -13,17 +13,17 @@ public sealed class MotorFightRankListResponse : IMessage<MotorFightRankListResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int FriendDataFieldNumber = 2;
+	public const int FriendDataFieldNumber = 13;
 
-	private static readonly FieldCodec<MotorFightPlayerRankingInfo> _repeated_friendData_codec = FieldCodec.ForMessage<MotorFightPlayerRankingInfo>(18u, MotorFightPlayerRankingInfo.Parser);
+	private static readonly FieldCodec<MotorFightPlayerRankingInfo> _repeated_friendData_codec = FieldCodec.ForMessage<MotorFightPlayerRankingInfo>(106u, MotorFightPlayerRankingInfo.Parser);
 
 	private readonly RepeatedField<MotorFightPlayerRankingInfo> friendData_ = new RepeatedField<MotorFightPlayerRankingInfo>();
 
-	public const int SelfDataFieldNumber = 14;
+	public const int SelfDataFieldNumber = 12;
 
 	private MotorFightPlayerRankingInfo selfData_;
 
@@ -169,17 +169,17 @@ public sealed class MotorFightRankListResponse : IMessage<MotorFightRankListResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		friendData_.WriteTo(ref output, _repeated_friendData_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (selfData_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)SelfData);
 		}
+		friendData_.WriteTo(ref output, _repeated_friendData_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -250,18 +250,18 @@ public sealed class MotorFightRankListResponse : IMessage<MotorFightRankListResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				friendData_.AddEntriesFrom(ref input, _repeated_friendData_codec);
-				break;
-			case 104u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 114u:
+			case 98u:
 				if (selfData_ == null)
 				{
 					SelfData = new MotorFightPlayerRankingInfo();
 				}
 				input.ReadMessage((IMessage)(object)SelfData);
+				break;
+			case 106u:
+				friendData_.AddEntriesFrom(ref input, _repeated_friendData_codec);
 				break;
 			}
 		}

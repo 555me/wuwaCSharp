@@ -11,7 +11,7 @@ public sealed class ActionOperationScreenSuccessResponse : IMessage<ActionOperat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 12;
+	public const int CodeFieldNumber = 4;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class ActionOperationScreenSuccessResponse : IMessage<ActionOperat
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ActionOperationScreenSuccessResponse : IMessage<ActionOperat
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

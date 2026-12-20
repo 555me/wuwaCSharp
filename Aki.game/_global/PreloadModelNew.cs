@@ -32,6 +32,8 @@ public class PreloadModelNew : ModelBase
 
 	public readonly Dictionary<long, EntityAssetElement> AllEntityAssetMap = new Dictionary<long, EntityAssetElement>();
 
+	public bool IsClearingEntityAssets;
+
 	public readonly Dictionary<int, PbEntityAssetElement> AllPbEntityAssetMap = new Dictionary<int, PbEntityAssetElement>();
 
 	public readonly PlotAssetManager PlotAssetManager = new PlotAssetManager();
@@ -772,6 +774,11 @@ public class PreloadModelNew : ModelBase
 
 	public bool AddEntityAsset(long creatureDataId, EntityAssetElement entityAsset)
 	{
+		if (IsClearingEntityAssets)
+		{
+			Log.Instance.Error((ELogModule)25, (ELogAuthor)64, "[预加载] 清理期间新增实体预加载", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			return false;
+		}
 		if (AllEntityAssetMap.ContainsKey(creatureDataId))
 		{
 			return false;

@@ -36,7 +36,7 @@ public abstract class UnrealProxyObject : UnrealObject, IDisposable
 		throw new UnreachableException();
 	}
 
-	public abstract void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr));
+	public abstract void CopyTo(nint DestPtr);
 
 	protected UnrealProxyObject()
 	{

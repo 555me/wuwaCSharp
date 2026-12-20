@@ -124,9 +124,9 @@ public class Vector2D : IVector2D, IClearable, ILogFormattedPrint
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		AppendInterpolatedStringHandler val = new AppendInterpolatedStringHandler(6, 2, sb);
 		val.AppendLiteral("X=");
-		val.AppendFormatted<double>(X);
+		val.AppendFormatted(X);
 		val.AppendLiteral(", Y=");
-		val.AppendFormatted<double>(Y);
+		val.AppendFormatted(Y);
 		sb.Append(ref val);
 	}
 

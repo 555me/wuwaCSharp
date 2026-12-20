@@ -47,11 +47,6 @@ public struct IRenjuChess : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRenjuChess GetRootAsIRenjuChess(ByteBuffer _bb)
 	{
 		return GetRootAsIRenjuChess(_bb, default);
@@ -128,106 +123,5 @@ public struct IRenjuChess : IFlatbufferObject
 	public IAdjustZoneFollowCamera CameraConfigAsIAdjustZoneFollowCamera()
 	{
 		return this.CameraConfig<IAdjustZoneFollowCamera>().Value;
-	}
-
-	public static Offset<IRenjuChess> CreateIRenjuChess(FlatBufferBuilder builder, ESimpleGameplayType Type = ESimpleGameplayType.Cipher, int Chessboard = 0, TAdjustPlayerCameraOption CameraConfig_type = TAdjustPlayerCameraOption.NONE, int CameraConfigOffset = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddCameraConfig(builder, CameraConfigOffset);
-		AddChessboard(builder, Chessboard);
-		AddCameraConfigType(builder, CameraConfig_type);
-		AddType(builder, Type);
-		return EndIRenjuChess(builder);
-	}
-
-	public static void StartIRenjuChess(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESimpleGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddChessboard(FlatBufferBuilder builder, int chessboard)
-	{
-		builder.AddInt(1, chessboard, 0);
-	}
-
-	public static void AddCameraConfigType(FlatBufferBuilder builder, TAdjustPlayerCameraOption cameraConfigType)
-	{
-		builder.AddByte(2, (byte)cameraConfigType, (byte)0);
-	}
-
-	public static void AddCameraConfig(FlatBufferBuilder builder, int cameraConfigOffset)
-	{
-		builder.AddOffset(3, cameraConfigOffset, 0);
-	}
-
-	public static Offset<IRenjuChess> EndIRenjuChess(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRenjuChess>(builder.EndTable());
-	}
-
-	public IRenjuChessT UnPack()
-	{
-		IRenjuChessT renjuChessT = new IRenjuChessT();
-		UnPackTo(renjuChessT);
-		return renjuChessT;
-	}
-
-	public void UnPackTo(IRenjuChessT _o)
-	{
-		_o.Type = Type;
-		_o.Chessboard = Chessboard;
-		_o.CameraConfig = new TAdjustPlayerCameraOptionUnion();
-		_o.CameraConfig.Type = CameraConfigType;
-		switch (CameraConfigType)
-		{
-		case TAdjustPlayerCameraOption.IAdjustAxisLockCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustAxisLockCamera>().HasValue ? this.CameraConfig<IAdjustAxisLockCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustBasicCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustBasicCamera>().HasValue ? this.CameraConfig<IAdjustBasicCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustDialogCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustDialogCamera>().HasValue ? this.CameraConfig<IAdjustDialogCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustFirstPersonCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustFirstPersonCamera>().HasValue ? this.CameraConfig<IAdjustFirstPersonCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustFixedCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustFixedCamera>().HasValue ? this.CameraConfig<IAdjustFixedCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustFixedLookAtCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustFixedLookAtCamera>().HasValue ? this.CameraConfig<IAdjustFixedLookAtCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustFixedSurveillanceCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustFixedSurveillanceCamera>().HasValue ? this.CameraConfig<IAdjustFixedSurveillanceCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustHorizontalCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustHorizontalCamera>().HasValue ? this.CameraConfig<IAdjustHorizontalCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustZoneFollowCamera:
-			_o.CameraConfig.Value = (this.CameraConfig<IAdjustZoneFollowCamera>().HasValue ? this.CameraConfig<IAdjustZoneFollowCamera>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IRenjuChess> Pack(FlatBufferBuilder builder, IRenjuChessT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TAdjustPlayerCameraOption cameraConfig_type = ((_o.CameraConfig != null) ? _o.CameraConfig.Type : TAdjustPlayerCameraOption.NONE);
-		int cameraConfigOffset = ((_o.CameraConfig != null) ? TAdjustPlayerCameraOptionUnion.Pack(builder, _o.CameraConfig) : 0);
-		return CreateIRenjuChess(builder, _o.Type, _o.Chessboard, cameraConfig_type, cameraConfigOffset);
 	}
 }

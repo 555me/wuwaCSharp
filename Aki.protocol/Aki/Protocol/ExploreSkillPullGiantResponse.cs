@@ -11,11 +11,11 @@ public sealed class ExploreSkillPullGiantResponse : IMessage<ExploreSkillPullGia
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 5;
 
 	private long entityId_;
 
-	public const int CodeFieldNumber = 3;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
@@ -151,15 +151,15 @@ public sealed class ExploreSkillPullGiantResponse : IMessage<ExploreSkillPullGia
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)Code);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(EntityId);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ExploreSkillPullGiantResponse : IMessage<ExploreSkillPullGia
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
+			case 40u:
 				EntityId = input.ReadInt64();
+				break;
+			case 120u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

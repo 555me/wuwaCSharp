@@ -11,11 +11,11 @@ public sealed class PbRoleSkillLevelNotify : IMessage<PbRoleSkillLevelNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 12;
+	public const int RoleIdFieldNumber = 8;
 
 	private int roleId_;
 
-	public const int SkillInfoFieldNumber = 6;
+	public const int SkillInfoFieldNumber = 5;
 
 	private ArrayIntInt skillInfo_;
 
@@ -153,12 +153,12 @@ public sealed class PbRoleSkillLevelNotify : IMessage<PbRoleSkillLevelNotify>, I
 	{
 		if (skillInfo_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)SkillInfo);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class PbRoleSkillLevelNotify : IMessage<PbRoleSkillLevelNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 42u:
 				if (skillInfo_ == null)
 				{
 					SkillInfo = new ArrayIntInt();
 				}
 				input.ReadMessage((IMessage)(object)SkillInfo);
 				break;
-			case 96u:
+			case 64u:
 				RoleId = input.ReadInt32();
 				break;
 			}

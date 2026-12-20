@@ -13,7 +13,7 @@ public sealed class ConditionGroupStateResponse : IMessage<ConditionGroupStateRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class ConditionGroupStateResponse : IMessage<ConditionGroupStateRe
 		conditionGroupFinishInfos_.WriteTo(ref output, _repeated_conditionGroupFinishInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -208,7 +208,7 @@ public sealed class ConditionGroupStateResponse : IMessage<ConditionGroupStateRe
 			case 42u:
 				conditionGroupFinishInfos_.AddEntriesFrom(ref input, _repeated_conditionGroupFinishInfos_codec);
 				break;
-			case 64u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

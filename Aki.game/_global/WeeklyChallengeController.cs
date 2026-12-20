@@ -52,7 +52,7 @@ public class WeeklyChallengeController : UiControllerBase
 				if (FunctionModel.Instance.IsOpen(EFunctionType.WeeklyChallenge))
 				{
 					WeeklyFrameworkInfoRequest val2 = WeeklyFrameworkInfoRequest.Create();
-					val = Net.Instance.CallAsync((ERequestMessageId)29511, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25857, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -121,12 +121,12 @@ public class WeeklyChallengeController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24665, (Action<IMessage, CallbackStatus>)OnReceiveWeeklyFrameworkUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)27761, (Action<IMessage, CallbackStatus>)OnReceiveWeeklyFrameworkUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24665);
+		Net.Instance.UnRegister((ENotifyMessageId)27761);
 	}
 
 	protected override void OnAddEvents()
@@ -163,7 +163,7 @@ public class WeeklyChallengeController : UiControllerBase
 	{
 		WeeklyFrameworkScoreRewardRequest val = WeeklyFrameworkScoreRewardRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)27471, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ResponseAction, 0);
+		Net.Instance.Call((ERequestMessageId)29144, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)ResponseAction, 0);
 		void ResponseAction(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -175,7 +175,7 @@ public class WeeklyChallengeController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23966);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23338);
 				}
 				else
 				{

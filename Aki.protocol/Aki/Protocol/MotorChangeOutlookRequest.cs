@@ -19,13 +19,13 @@ public sealed class MotorChangeOutlookRequest : IMessage<MotorChangeOutlookReque
 
 	private readonly RepeatedField<int> stickerEquipped_ = new RepeatedField<int>();
 
-	public const int DecorationsEquippedFieldNumber = 7;
+	public const int DecorationsEquippedFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_decorationsEquipped_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_decorationsEquipped_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> decorationsEquipped_ = new RepeatedField<int>();
 
-	public const int FrameEquippedFieldNumber = 1;
+	public const int FrameEquippedFieldNumber = 7;
 
 	private int frameEquipped_;
 
@@ -158,12 +158,12 @@ public sealed class MotorChangeOutlookRequest : IMessage<MotorChangeOutlookReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		decorationsEquipped_.WriteTo(ref output, _repeated_decorationsEquipped_codec);
 		if (FrameEquipped != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(FrameEquipped);
 		}
-		decorationsEquipped_.WriteTo(ref output, _repeated_decorationsEquipped_codec);
 		stickerEquipped_.WriteTo(ref output, _repeated_stickerEquipped_codec);
 		if (_unknownFields != null)
 		{
@@ -225,11 +225,11 @@ public sealed class MotorChangeOutlookRequest : IMessage<MotorChangeOutlookReque
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				FrameEquipped = input.ReadInt32();
+			case 10u:
+				decorationsEquipped_.AddEntriesFrom(ref input, _repeated_decorationsEquipped_codec);
 				break;
 			case 56u:
-			case 58u:
-				decorationsEquipped_.AddEntriesFrom(ref input, _repeated_decorationsEquipped_codec);
+				FrameEquipped = input.ReadInt32();
 				break;
 			case 120u:
 			case 122u:

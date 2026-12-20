@@ -200,14 +200,14 @@ public class SolarSchoolBehaviorDonePopupView : UiTickViewBase
 		Closing = false;
 		if (!(OpenParam is SolarSchoolBehaviorDonePopupParam solarSchoolBehaviorDonePopupParam))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为完成弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为完成弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SolarSchoolPlayerData playerData = SolarSchoolGamePlayModel.Instance.PlayerData;
 		Nullable currentLevelRow = playerData.GetCurrentLevelRow(solarSchoolBehaviorDonePopupParam.BehaviorId);
 		if (!currentLevelRow.HasValue)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为完成弹窗取不到行为配置", new ReadOnlySpan<(string, object)>(("behaviorId", (object)solarSchoolBehaviorDonePopupParam.BehaviorId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为完成弹窗取不到行为配置", new ReadOnlySpan<(string, object)>(("behaviorId", (object)solarSchoolBehaviorDonePopupParam.BehaviorId)));
 			return;
 		}
 		string text = ConfigMultiTextLang.GetLocalTextNew(string.IsNullOrEmpty(solarSchoolBehaviorDonePopupParam.TextKey) ? "SolarSchool_BehaviorDone_DefaultTitle" : solarSchoolBehaviorDonePopupParam.TextKey, (string)null) ?? ConfigMultiTextLang.GetLocalTextNew("SolarSchool_BehaviorDone_DefaultTitle", (string)null) ?? string.Empty;

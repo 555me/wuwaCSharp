@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Condition;
@@ -36,11 +34,6 @@ public struct IItemCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IItemCondition GetRootAsIItemCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIItemCondition(_bb, default);
@@ -72,122 +65,5 @@ public struct IItemCondition : IFlatbufferObject
 			return null;
 		}
 		return default(IItemConfig).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IItemCondition> CreateIItemCondition(FlatBufferBuilder builder, EAccessQuestCondition Type = EAccessQuestCondition.ExploreLevel, VectorOffset ItemsOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddItems(builder, ItemsOffset);
-		AddType(builder, Type);
-		return EndIItemCondition(builder);
-	}
-
-	public static void StartIItemCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAccessQuestCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddItems(FlatBufferBuilder builder, VectorOffset itemsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, itemsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateItemsVector(FlatBufferBuilder builder, Offset<IItemConfig>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemsVectorBlock(FlatBufferBuilder builder, Offset<IItemConfig>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<IItemConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<IItemConfig>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<IItemConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<IItemConfig>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartItemsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IItemCondition> EndIItemCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IItemCondition>(builder.EndTable());
-	}
-
-	public IItemConditionT UnPack()
-	{
-		IItemConditionT itemConditionT = new IItemConditionT();
-		UnPackTo(itemConditionT);
-		return itemConditionT;
-	}
-
-	public void UnPackTo(IItemConditionT _o)
-	{
-		_o.Type = Type;
-		_o.Items = new List<IItemConfigT>();
-		for (int i = 0; i < ItemsLength; i++)
-		{
-			_o.Items.Add(Items(i).HasValue ? Items(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<IItemCondition> Pack(FlatBufferBuilder builder, IItemConditionT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset itemsOffset = default;
-		if (_o.Items != null)
-		{
-			Offset<IItemConfig>[] array = new Offset<IItemConfig>[_o.Items.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = IItemConfig.Pack(builder, _o.Items[i]);
-			}
-			itemsOffset = CreateItemsVector(builder, array);
-		}
-		return CreateIItemCondition(builder, _o.Type, itemsOffset);
 	}
 }

@@ -27,6 +27,8 @@ public class FlowSequence
 
 		public FlowSequence _003C_003E4__this;
 
+		public bool isForced;
+
 		private Awaiter _003C_003Eu__1;
 
 		private Transform _003CfinalTransform_003E5__2;
@@ -37,43 +39,52 @@ public class FlowSequence
 
 		private void MoveNext()
 		{
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0288: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0295: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0307: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0358: Unknown result type (might be due to invalid IL or missing references)
-			//IL_035d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0344: Unknown result type (might be due to invalid IL or missing references)
+			//IL_034a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0365: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0224: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0258: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0296: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			FlowSequence flowSequence = _003C_003E4__this;
 			try
@@ -94,25 +105,45 @@ public class FlowSequence
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStopPromise_003Ed__35>(ref val2, ref this);
 						return;
 					}
-					goto IL_007f;
+					goto IL_0083;
 				case 0:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_007f;
+					goto IL_0083;
 				case 1:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e5;
+					goto IL_00e9;
 				case 2:
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_015f;
+				case 3:
 					{
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_02a4;
+						goto IL_0316;
 					}
-					IL_02a4:
+					IL_03b2:
+					_003CfinalTransform_003E5__2 = null;
+					break;
+					IL_0083:
+					val2.GetResult();
+					val3 = PlotController.Instance.CheckSwitchSubLevel();
+					val2 = val3.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStopPromise_003Ed__35>(ref val2, ref this);
+						return;
+					}
+					goto IL_00e9;
+					IL_0316:
 					val.GetResult();
 					baseCharacter = Global.BaseCharacter;
 					if (_003CbGroundFixed_003E5__3 && ((baseCharacter != null) ? ((ACharacter)baseCharacter).CharacterMovement : null) != null && ((ACharacter)baseCharacter).CharacterMovement.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)3))
@@ -125,25 +156,26 @@ public class FlowSequence
 						});
 					}
 					FlowNetworks.RequestSeqEndPosition(flowSequence.Context, (IVector)(object)_003CfinalTransform_003E5__2.GetLocation(), (IRotator)(object)_003CfinalTransform_003E5__2.GetRotation().Rotator((Rotator)null));
-					goto IL_0340;
-					IL_007f:
+					goto IL_03b2;
+					IL_00e9:
 					val2.GetResult();
-					val3 = PlotController.Instance.CheckSwitchSubLevel();
-					val2 = val3.GetAwaiter();
-					if (!val2.IsCompleted)
+					if (!flowSequence.IsSkipping)
 					{
-						num = (_003C_003E1__state = 1);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStopPromise_003Ed__35>(ref val2, ref this);
-						return;
+						if (!isForced)
+						{
+							val3 = FlowController.Instance.WaitSubActionsFinishAsync();
+							val2 = val3.GetAwaiter();
+							if (!val2.IsCompleted)
+							{
+								num = (_003C_003E1__state = 2);
+								_003C_003Eu__1 = val2;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStopPromise_003Ed__35>(ref val2, ref this);
+								return;
+							}
+							goto IL_015f;
+						}
 					}
-					goto IL_00e5;
-					IL_0340:
-					_003CfinalTransform_003E5__2 = null;
-					break;
-					IL_00e5:
-					val2.GetResult();
-					if (flowSequence.IsSkipping && !AutoRunModel.Instance.IsInLogicTreeGmMode())
+					else if (!AutoRunModel.Instance.IsInLogicTreeGmMode())
 					{
 						int num2 = ((flowSequence.CurTalkItem != null && flowSequence.IdIndexMap.TryGetValue(flowSequence.CurTalkItem.Id, out var value)) ? value : 0);
 						if (num2 >= 0 && num2 < flowSequence.IsFadeEnd.Count && flowSequence.IsFadeEnd[num2])
@@ -157,8 +189,8 @@ public class FlowSequence
 						_003CfinalTransform_003E5__2 = ((num2 < flowSequence.FinalPos.Count) ? flowSequence.FinalPos[num2] : null);
 						if (_003CfinalTransform_003E5__2 == null)
 						{
-							Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "剧情SeqDA的FinalPos未配置，跳过时最终位置将不准确，联系策划修改", default(ReadOnlySpan<(string, object)>));
-							goto IL_0340;
+							Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "剧情SeqDA的FinalPos未配置，跳过时最终位置将不准确，联系策划修改", default(ReadOnlySpan<(string, object)>));
+							goto IL_03b2;
 						}
 						Vector val4 = _003CfinalTransform_003E5__2.GetLocation();
 						_003CbGroundFixed_003E5__3 = false;
@@ -175,13 +207,16 @@ public class FlowSequence
 						val = TeleportController.Instance.TeleportToPositionNoLoading(val4.ToUeVector(false), _003CfinalTransform_003E5__2.GetRotation().Rotator((Rotator)null).ToUeRotator(), "FlowSequence.Stop", bNeedRestoreCamera: false).GetAwaiter();
 						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 2);
+							num = (_003C_003E1__state = 3);
 							_003C_003Eu__2 = val;
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStopPromise_003Ed__35>(ref val, ref this);
 							return;
 						}
-						goto IL_02a4;
+						goto IL_0316;
 					}
+					goto end_IL_000e;
+					IL_015f:
+					val2.GetResult();
 					goto end_IL_000e;
 				}
 				List<FName>.Enumerator enumerator = flowSequence.NpcPerformArray.GetEnumerator();
@@ -192,7 +227,7 @@ public class FlowSequence
 						FName current = enumerator.Current;
 						if (!flowSequence.NpcPerformRelationMap.TryGetValue(current, out NpcRelation value2))
 						{
-							Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[FlowSequence] Relation快照获取失败", new ReadOnlySpan<(string, object)>(("Key", (object)((object)current/*cast due to constrained. prefix*/).ToString())));
+							Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[FlowSequence] Relation快照获取失败", new ReadOnlySpan<(string, object)>(("Key", (object)((object)current/*cast due to constrained. prefix*/).ToString())));
 						}
 						else
 						{
@@ -463,8 +498,8 @@ public class FlowSequence
 
 	public void Stop(bool isForced = false)
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		if (IsInit)
 		{
 			if (IsPlaying)
@@ -472,19 +507,20 @@ public class FlowSequence
 				IsPlayingInner = false;
 				SequenceController.Instance.ManualFinish();
 			}
-			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(StopPromise(), (Action)FinalHandle));
+			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(StopPromise(isForced), (Action)FinalHandle));
 		}
 	}
 
 	[AsyncStateMachine(typeof(_003CStopPromise_003Ed__35))]
-	private UniTask StopPromise()
+	private UniTask StopPromise(bool isForced)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		_003CStopPromise_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
+		obj.isForced = isForced;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CStopPromise_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
@@ -492,19 +528,22 @@ public class FlowSequence
 
 	private void FinalHandle()
 	{
-		Context.CurTalkId = -1;
-		Context.CurOptionId = -1;
-		Context.CurSubActionId = 0;
-		Context.CurShowTalk = null;
-		Context.CurShowTalkActionId = 0;
-		PlotModel.Instance.ClearOptionReadState();
-		PlotModel.Instance.CurShowTalk = null;
-		PlotModel.Instance.OptionEnable = true;
-		FlowController.Instance.EnableSkip(enable: false);
-		EventSystem.Instance.Remove<float>(EEventName.PlotSequencePlay, OnSequenceStart);
-		Clear();
-		EventSystem.Instance.Emit(EEventName.PlotEndShowTalk);
-		FlowController.Instance.RunNextAction();
+		if (IsInit && Context != null)
+		{
+			Context.CurTalkId = -1;
+			Context.CurOptionId = -1;
+			Context.CurSubActionId = 0;
+			Context.CurShowTalk = null;
+			Context.CurShowTalkActionId = 0;
+			PlotModel.Instance.ClearOptionReadState();
+			PlotModel.Instance.CurShowTalk = null;
+			PlotModel.Instance.OptionEnable = true;
+			FlowController.Instance.EnableSkip(enable: false);
+			EventSystem.Instance.Remove<float>(EEventName.PlotSequencePlay, OnSequenceStart);
+			Clear();
+			EventSystem.Instance.Emit(EEventName.PlotEndShowTalk);
+			FlowController.Instance.RunNextAction();
+		}
 	}
 
 	public void Skip()
@@ -722,7 +761,7 @@ public class FlowSequence
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowSequence][Subtitle] 字幕显示", new ReadOnlySpan<(string, object)>(("talkId", (object)talkId)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowSequence][Subtitle] 字幕显示", new ReadOnlySpan<(string, object)>(("talkId", (object)talkId)));
 		ITalkItem val = null;
 		foreach (ITalkItem talkItem in CurShowTalk.TalkItems)
 		{
@@ -778,7 +817,7 @@ public class FlowSequence
 		}
 		IsSubtitleShowed = false;
 		SubtitleActionPromise = new CustomPromise();
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowSequence][Subtitle] 字幕关闭", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowSequence][Subtitle] 字幕关闭", default(ReadOnlySpan<(string, object)>));
 		RunSubActions(CurTalkItem.Actions, SubtitleActionCallback);
 		return true;
 	}
@@ -807,7 +846,7 @@ public class FlowSequence
 		NextTalkIndex++;
 		ITalkItemQte val2 = (ITalkItemQte)(object)((val is ITalkItemQte) ? val : null);
 		CurrentQte[id] = val2;
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowSequence][Subtitle] Qte开启", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowSequence][Subtitle] Qte开启", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return val2.QteId;
 	}
 
@@ -844,7 +883,7 @@ public class FlowSequence
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("id", talkId);
 					buffer2[1] = ("optionIndex", i);
-					instance2.Info((ELogModule)112, (ELogAuthor)27, "[FlowSequence][Subtitle] Qte成功执行", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)115, (ELogAuthor)27, "[FlowSequence][Subtitle] Qte成功执行", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				break;
 			case 1:
@@ -855,7 +894,7 @@ public class FlowSequence
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("id", talkId);
 					buffer[1] = ("optionIndex", i);
-					instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowSequence][Subtitle] Qte失败执行", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowSequence][Subtitle] Qte失败执行", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				break;
 			case 2:
@@ -900,7 +939,7 @@ public class FlowSequence
 			buffer[0] = ("id", talkId);
 			buffer[1] = ("delay option index", num);
 			buffer[2] = ("delay no more", IsSkipping);
-			instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowSequence][Subtitle] Qte关闭", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowSequence][Subtitle] Qte关闭", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -925,7 +964,7 @@ public class FlowSequence
 		}
 		IsOptionSelected = true;
 		ITalkItem curTalkItem = CurTalkItem;
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowSequence] 选择选项", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowSequence] 选择选项", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 		int num = curTalkItem.Options?.Count ?? 0;
 		List<ActionInfo> actions = ((index < num) ? curTalkItem.Options[index].Actions : null);
 		if (index >= num)
@@ -991,7 +1030,7 @@ public class FlowSequence
 	{
 		if (!id.HasValue)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "RunSequenceFrameEventsWhenSkip 但id为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "RunSequenceFrameEventsWhenSkip 但id为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		HashSet<string> hashSet = null;
@@ -1011,7 +1050,7 @@ public class FlowSequence
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("id", id);
 				buffer[1] = ("key", item);
-				instance.Info((ELogModule)112, (ELogAuthor)46, "RunSequenceFrameEventsWhenSkip", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)115, (ELogAuthor)46, "RunSequenceFrameEventsWhenSkip", (ReadOnlySpan<(string, object)>)buffer);
 				FlowController.Instance.ExecuteSubActions(value2, (bool result) =>
 				{
 				});

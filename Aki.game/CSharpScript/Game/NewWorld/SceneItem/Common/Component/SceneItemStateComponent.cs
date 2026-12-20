@@ -73,6 +73,8 @@ public class SceneItemStateComponent : EntityComponent
 
 	private bool IsPerformanceStateControlledExternally;
 
+	public HashSet<int> ConfigPerformanceStateTagSet = new HashSet<int>();
+
 	public bool? IsInteractState => IsNotInPrepare == true && IsNotInInteractPerformance == true;
 
 	public bool PerformanceStateControlledExternally => IsPerformanceStateControlledExternally;
@@ -114,6 +116,22 @@ public class SceneItemStateComponent : EntityComponent
 		PbDataId = component.GetPbDataId();
 		LifeCycleConfig = TdUtils.GetComponent<SceneItemLifeCycleComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)68);
 		StateConfig = TdUtils.GetComponent<EntityStateComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)41);
+		EntityStateComponent? stateConfig = StateConfig;
+		if (((stateConfig != null) ? stateConfig.PrefabPerformanceType : null) != null)
+		{
+			Dictionary<string, string> valueOrDefault = IActionDefine.entityPrefabPerformanceConfig.GetValueOrDefault(StateConfig.PrefabPerformanceType);
+			if (valueOrDefault != null)
+			{
+				foreach (string value in valueOrDefault.Values)
+				{
+					int tagIdByName = GameplayTagUtils.GetTagIdByName(value);
+					if (tagIdByName != 0)
+					{
+						ConfigPerformanceStateTagSet.Add(tagIdByName);
+					}
+				}
+			}
+		}
 		EntityStateComponent component2 = TdUtils.GetComponent<EntityStateComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)41);
 		BehaviorMap = new Dictionary<int, List<ActionInfo>>();
 		bool flag = component2 != null;
@@ -127,13 +145,13 @@ public class SceneItemStateComponent : EntityComponent
 				num++;
 			}
 		}
-		EntityComponentPb? valueOrDefault = component.ComponentDataMap.GetValueOrDefault("StateTagComponentPb");
-		StateTagComponentPb val = ((valueOrDefault != null) ? valueOrDefault.StateTagComponentPb : null);
+		EntityComponentPb? valueOrDefault2 = component.ComponentDataMap.GetValueOrDefault("StateTagComponentPb");
+		StateTagComponentPb val = ((valueOrDefault2 != null) ? valueOrDefault2.StateTagComponentPb : null);
 		CurStateTagId = val.StateTagId;
-		EntityComponentPb valueOrDefault2 = component.ComponentDataMap.GetValueOrDefault("SceneItemLifeCycleComponentPb");
-		if (valueOrDefault2 != null)
+		EntityComponentPb valueOrDefault3 = component.ComponentDataMap.GetValueOrDefault("SceneItemLifeCycleComponentPb");
+		if (valueOrDefault3 != null)
 		{
-			ContextMessageId = valueOrDefault2.SceneItemLifeCycleComponentPb.ContextId;
+			ContextMessageId = valueOrDefault3.SceneItemLifeCycleComponentPb.ContextId;
 		}
 		return true;
 	}
@@ -473,6 +491,11 @@ public class SceneItemStateComponent : EntityComponent
 		}
 	}
 
+	public bool CheckPerformanceTagAllowUse(int tagId)
+	{
+		return ConfigPerformanceStateTagSet.Contains(tagId);
+	}
+
 	public List<ActionInfo>? GetLifeCycleStageActions(bool isCreateStage)
 	{
 		if (!isCreateStage)
@@ -650,6 +673,14 @@ public class SceneItemStateComponent : EntityComponent
 			return false;
 		}
 		IsPerformanceStateControlledExternally = sceneItemStateComponent.IsPerformanceStateControlledExternally;
+		if (sceneItemStateComponent.ConfigPerformanceStateTagSet == null)
+		{
+			ConfigPerformanceStateTagSet = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<int>(ConfigPerformanceStateTagSet), "ConfigPerformanceStateTagSet"))
+		{
+			return false;
+		}
 		return true;
 	}
 }

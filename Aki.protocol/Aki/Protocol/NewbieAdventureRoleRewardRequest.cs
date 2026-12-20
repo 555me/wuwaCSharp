@@ -11,15 +11,15 @@ public sealed class NewbieAdventureRoleRewardRequest : IMessage<NewbieAdventureR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
-	public const int ChapterIdFieldNumber = 2;
+	public const int ChapterIdFieldNumber = 10;
 
 	private int chapterId_;
 
-	public const int RoleIdFieldNumber = 5;
+	public const int RoleIdFieldNumber = 9;
 
 	private int roleId_;
 
@@ -178,20 +178,20 @@ public sealed class NewbieAdventureRoleRewardRequest : IMessage<NewbieAdventureR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChapterId != 0)
+		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ChapterId);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(ActivityId);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(RoleId);
 		}
-		if (ActivityId != 0)
+		if (ChapterId != 0)
 		{
 			output.WriteRawTag((byte)80);
-			output.WriteInt32(ActivityId);
+			output.WriteInt32(ChapterId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class NewbieAdventureRoleRewardRequest : IMessage<NewbieAdventureR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ChapterId = input.ReadInt32();
+			case 24u:
+				ActivityId = input.ReadInt32();
 				break;
-			case 40u:
+			case 72u:
 				RoleId = input.ReadInt32();
 				break;
 			case 80u:
-				ActivityId = input.ReadInt32();
+				ChapterId = input.ReadInt32();
 				break;
 			}
 		}

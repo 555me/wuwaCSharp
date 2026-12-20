@@ -27,7 +27,7 @@ public class BehaviorButton : BattleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__16 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -70,7 +70,7 @@ public class BehaviorButton : BattleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__16>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__22>(ref val, ref this);
 						return;
 					}
 					goto IL_0095;
@@ -135,6 +135,18 @@ public class BehaviorButton : BattleChildView
 
 	private BattleSkillItemDynamicEffect? DynamicEffect;
 
+	private bool IsInputFeedbackOnly;
+
+	private readonly Dictionary<UUIItem, bool> InputFeedbackRaycastStates = new Dictionary<UUIItem, bool>();
+
+	private IBehaviorButtonExtension? Extension;
+
+	private bool IsPressed;
+
+	private CSharpScript.Game.Input.EInputAction PressAction = CSharpScript.Game.Input.EInputAction.None;
+
+	private int? PressEntityId;
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 4;
@@ -174,29 +186,42 @@ public class BehaviorButton : BattleChildView
 		DynamicEffect = new BattleSkillItemDynamicEffect(GetUiNiagara(3));
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__16))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__22))]
 	protected override UniTask InitializeAsync(object? param = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__16 obj = default;
+		_003CInitializeAsync_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__16>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	public override void Reset()
+	{
+		CancelInteraction();
+		SetInputFeedbackOnly(enabled: false);
+		base.Reset();
+	}
+
+	protected override void OnHideBattleChildView()
+	{
+		CancelInteraction();
 	}
 
 	protected override void OnBeforeDestroy()
 	{
+		RegisterExtension(null);
 		BehaviorButtonData = null;
 		KeyItem = null;
 		ClickEffect?.Stop();
 		ClickEffect = null;
 		if (LoadIconHandleId.HasValue)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(LoadIconHandleId.Value);
+			LguiSpriteManager.Instance.CancelAsyncLoad(LoadIconHandleId.Value);
 			LoadIconHandleId = null;
 		}
 		DynamicEffect?.Reset();
@@ -211,13 +236,54 @@ public class BehaviorButton : BattleChildView
 		UUIButtonComponent? button = GetButton(0);
 		button.OnPointDownCallBack.Bind((Action)OnPressBehaviorButton);
 		button.OnPointUpCallBack.Bind((Action)OnReleaseBehaviorButton);
+		button.OnPointCancelCallBack.Bind((Action)CancelInteraction);
+		EventSystem.Instance.Add<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, OnInputControllerChanged);
 	}
 
 	private void RemoveEvents()
 	{
-		UUIButtonComponent? button = GetButton(0);
-		((FScriptDelegate)button.OnPointDownCallBack).Unbind();
-		((FScriptDelegate)button.OnPointUpCallBack).Unbind();
+		EventSystem.Instance.Remove(EEventName.InputControllerChange, (Delegate)new Action<EInputControllerType, EInputControllerType>(OnInputControllerChanged));
+		UUIButtonComponent button = GetButton(0);
+		if (button != null && ((UnrealObject)button).IsValid())
+		{
+			((FScriptDelegate)button.OnPointDownCallBack).Unbind();
+			((FScriptDelegate)button.OnPointUpCallBack).Unbind();
+			((FScriptDelegate)button.OnPointCancelCallBack).Unbind();
+		}
+	}
+
+	private void OnInputControllerChanged(EInputControllerType previous, EInputControllerType current)
+	{
+		CancelInteraction();
+	}
+
+	public void RegisterExtension(IBehaviorButtonExtension? extension)
+	{
+		if (Extension == extension)
+		{
+			return;
+		}
+		CancelInteraction();
+		Extension?.Detach();
+		Extension = extension;
+		if (Extension != null)
+		{
+			AActor owner = ((UActorComponent)GetButton(0)).GetOwner();
+			Extension.Attach(new BehaviorButtonContext(owner, () => IsPressed, CanInteract));
+		}
+	}
+
+	private bool CanInteract()
+	{
+		if (BehaviorButtonData == null || IsInputFeedbackOnly || TargetAlpha == 0f || IsDestroyOrDestroying)
+		{
+			return false;
+		}
+		if (IsPressed && (PressAction != BehaviorButtonData.InputAction || PressEntityId != ((ObjectBase)(BehaviorButtonData.EntityHandle?.Entity?)).Id))
+		{
+			return false;
+		}
+		return IsUiActiveInHierarchy();
 	}
 
 	public void UpdateAlpha()
@@ -235,35 +301,79 @@ public class BehaviorButton : BattleChildView
 
 	private void OnPressBehaviorButton()
 	{
-		if (TargetAlpha != 0f)
+		bool flag = CanInteract();
+		if (IsPressed || !flag)
 		{
-			CSharpScript.Game.Input.EInputAction? eInputAction = BehaviorButtonData?.InputAction;
-			if (eInputAction.HasValue)
-			{
-				InputAction(eInputAction.Value, EInputState.Press);
-			}
+			return;
+		}
+		IsPressed = true;
+		PressAction = BehaviorButtonData.InputAction;
+		PressEntityId = ((ObjectBase)(BehaviorButtonData.EntityHandle?.Entity?)).Id;
+		InputAction(PressAction, EInputState.Press);
+		if (IsPressed)
+		{
 			EventSystem.Instance.Emit(EEventName.OnPressOrReleaseBehaviorButton, p1: true, BehaviorType);
+			if (IsPressed)
+			{
+				Extension?.OnPressed();
+			}
 		}
 	}
 
 	private void OnReleaseBehaviorButton()
 	{
-		CSharpScript.Game.Input.EInputAction? eInputAction = BehaviorButtonData?.InputAction;
-		if (eInputAction.HasValue)
-		{
-			InputAction(eInputAction.Value, EInputState.Release);
-		}
-		EventSystem.Instance.Emit(EEventName.OnPressOrReleaseBehaviorButton, p1: false, BehaviorType);
+		EndInteraction(canceled: false);
 	}
 
-	public void Refresh(BehaviorButtonData behaviorButtonData)
+	public void CancelInteraction()
 	{
+		EndInteraction(canceled: true);
+	}
+
+	private void EndInteraction(bool canceled)
+	{
+		bool isPressed = IsPressed;
+		CSharpScript.Game.Input.EInputAction pressAction = PressAction;
+		IsPressed = false;
+		PressAction = CSharpScript.Game.Input.EInputAction.None;
+		PressEntityId = null;
+		if (canceled)
+		{
+			Extension?.Cancel();
+		}
+		else
+		{
+			Extension?.OnReleased();
+		}
+		if (isPressed)
+		{
+			if (canceled)
+			{
+				InputController.Instance.InputAction(pressAction, EInputState.Release);
+			}
+			else
+			{
+				InputAction(pressAction, EInputState.Release);
+			}
+			EventSystem.Instance.Emit(EEventName.OnPressOrReleaseBehaviorButton, p1: false, BehaviorType);
+		}
+	}
+
+	public void Refresh(BehaviorButtonData? behaviorButtonData)
+	{
+		if (IsPressed && (behaviorButtonData == null || BehaviorButtonData != behaviorButtonData || PressAction != behaviorButtonData.InputAction || PressEntityId != ((ObjectBase)(behaviorButtonData.EntityHandle?.Entity?)).Id))
+		{
+			CancelInteraction();
+		}
 		BehaviorButtonData = behaviorButtonData;
 		RefreshVisible();
-		RefreshEnable(bForce: true);
-		RefreshSkillIcon();
-		RefreshDynamicEffect();
-		RefreshKey();
+		if (behaviorButtonData != null)
+		{
+			RefreshEnable(bForce: true);
+			RefreshSkillIcon();
+			RefreshDynamicEffect();
+			RefreshKey();
+		}
 	}
 
 	public void RefreshAll()
@@ -288,6 +398,41 @@ public class BehaviorButton : BattleChildView
 		}
 	}
 
+	public void SetInputFeedbackOnly(bool enabled)
+	{
+		if (IsInputFeedbackOnly == enabled)
+		{
+			return;
+		}
+		IsInputFeedbackOnly = enabled;
+		if (enabled)
+		{
+			CancelInteraction();
+			BlockInputFeedbackRaycasts(RootItem);
+			return;
+		}
+		foreach (var (val2, raycastTarget) in InputFeedbackRaycastStates)
+		{
+			if (((UnrealObject)val2).IsValid())
+			{
+				val2.SetRaycastTarget(raycastTarget);
+			}
+		}
+		InputFeedbackRaycastStates.Clear();
+	}
+
+	private void BlockInputFeedbackRaycasts(UUIItem item)
+	{
+		InputFeedbackRaycastStates[item] = item.IsRaycastTarget();
+		item.SetRaycastTarget(false);
+		TArray<UUIItem> attachUIChildren = item.GetAttachUIChildren();
+		int i = 0;
+		for (int num = attachUIChildren.Num(); i < num; i++)
+		{
+			BlockInputFeedbackRaycasts(attachUIChildren.Get(i));
+		}
+	}
+
 	public void RefreshSkillIcon()
 	{
 		if (BehaviorButtonData != null)
@@ -305,11 +450,11 @@ public class BehaviorButton : BattleChildView
 		}
 		if (LoadIconHandleId.HasValue)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(LoadIconHandleId.Value);
+			LguiSpriteManager.Instance.CancelAsyncLoad(LoadIconHandleId.Value);
 		}
 		UUISprite skillSprite = GetSprite(1);
 		bool loading = true;
-		LoadIconHandleId = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(skillIconPath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? skillIconSprite, string _) =>
+		LoadIconHandleId = LguiSpriteManager.Instance.LoadAsync(skillIconPath, (ULGUISpriteData_BaseObject? skillIconSprite) =>
 		{
 			loading = false;
 			LoadIconHandleId = null;
@@ -325,7 +470,7 @@ public class BehaviorButton : BattleChildView
 					SpriteTransition.SetAllTransitionSprite(skillIconSprite);
 				}
 			}
-		}), 100, "js_undefined");
+		}, 100);
 		SkillIconPath = skillIconPath;
 		if (!loading)
 		{
@@ -375,23 +520,28 @@ public class BehaviorButton : BattleChildView
 
 	public void SetVisibleByExploreMode(bool visible, bool anim = false)
 	{
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		bool raycastTarget = false;
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = false;
 		if (visible)
 		{
 			TargetAlpha = BaseAlpha;
-			raycastTarget = true;
+			flag = true;
 		}
 		else
 		{
 			TargetAlpha = 0f;
+			CancelInteraction();
 		}
 		if (RootItem == null)
 		{
 			return;
 		}
-		RootItem.SetRaycastTarget(raycastTarget);
+		if (IsInputFeedbackOnly)
+		{
+			InputFeedbackRaycastStates[RootItem] = flag;
+		}
+		RootItem.SetRaycastTarget(flag && !IsInputFeedbackOnly);
 		if (!anim)
 		{
 			if (AlphaTweenComp != null)
@@ -444,14 +594,14 @@ public class BehaviorButton : BattleChildView
 
 	public void RefreshKey()
 	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Invalid comparison between Unknown and I4
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Invalid comparison between Unknown and I4
+		string actionName = BehaviorButtonData.GetActionName();
 		if ((int)Info.Instance.OperationType != 2)
 		{
-			return;
+			KeyActionName = actionName;
 		}
-		string actionName = BehaviorButtonData.GetActionName();
-		if (!(KeyActionName == actionName))
+		else if (!(KeyActionName == actionName))
 		{
 			if (KeyItem != null)
 			{

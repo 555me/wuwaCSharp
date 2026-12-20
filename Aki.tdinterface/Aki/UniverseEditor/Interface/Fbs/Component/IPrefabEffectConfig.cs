@@ -35,11 +35,6 @@ public struct IPrefabEffectConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPrefabEffectConfig GetRootAsIPrefabEffectConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIPrefabEffectConfig(_bb, default);
@@ -61,60 +56,5 @@ public struct IPrefabEffectConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPrefabEffectConfig> CreateIPrefabEffectConfig(FlatBufferBuilder builder, int LevelTag = 0, ESceneInteractionEffectState SceneInteractionEffectState = ESceneInteractionEffectState.Effect0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLevelTag(builder, LevelTag);
-		AddSceneInteractionEffectState(builder, SceneInteractionEffectState);
-		return EndIPrefabEffectConfig(builder);
-	}
-
-	public static void StartIPrefabEffectConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddLevelTag(FlatBufferBuilder builder, int levelTag)
-	{
-		builder.AddInt(0, levelTag, 0);
-	}
-
-	public static void AddSceneInteractionEffectState(FlatBufferBuilder builder, ESceneInteractionEffectState sceneInteractionEffectState)
-	{
-		builder.AddByte(1, (byte)sceneInteractionEffectState, (byte)0);
-	}
-
-	public static Offset<IPrefabEffectConfig> EndIPrefabEffectConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPrefabEffectConfig>(builder.EndTable());
-	}
-
-	public IPrefabEffectConfigT UnPack()
-	{
-		IPrefabEffectConfigT prefabEffectConfigT = new IPrefabEffectConfigT();
-		UnPackTo(prefabEffectConfigT);
-		return prefabEffectConfigT;
-	}
-
-	public void UnPackTo(IPrefabEffectConfigT _o)
-	{
-		_o.LevelTag = LevelTag;
-		_o.SceneInteractionEffectState = SceneInteractionEffectState;
-	}
-
-	public static Offset<IPrefabEffectConfig> Pack(FlatBufferBuilder builder, IPrefabEffectConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPrefabEffectConfig(builder, _o.LevelTag, _o.SceneInteractionEffectState);
 	}
 }

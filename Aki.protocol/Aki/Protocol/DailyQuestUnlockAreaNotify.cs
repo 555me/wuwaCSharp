@@ -13,19 +13,19 @@ public sealed class DailyQuestUnlockAreaNotify : IMessage<DailyQuestUnlockAreaNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockAreaIdsFieldNumber = 6;
+	public const int UnlockAreaIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_unlockAreaIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_unlockAreaIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> unlockAreaIds_ = new RepeatedField<int>();
 
-	public const int UnlockInfluenceIdsFieldNumber = 12;
+	public const int UnlockInfluenceIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_unlockInfluenceIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_unlockInfluenceIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> unlockInfluenceIds_ = new RepeatedField<int>();
 
-	public const int CurrChoosedAreaFieldNumber = 5;
+	public const int CurrChoosedAreaFieldNumber = 10;
 
 	private int currChoosedArea_;
 
@@ -33,7 +33,7 @@ public sealed class DailyQuestUnlockAreaNotify : IMessage<DailyQuestUnlockAreaNo
 
 	private int currChoosedInfluence_;
 
-	public const int IsInitFieldNumber = 9;
+	public const int IsInitFieldNumber = 3;
 
 	private bool isInit_;
 
@@ -212,16 +212,16 @@ public sealed class DailyQuestUnlockAreaNotify : IMessage<DailyQuestUnlockAreaNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CurrChoosedArea != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(CurrChoosedArea);
-		}
 		unlockAreaIds_.WriteTo(ref output, _repeated_unlockAreaIds_codec);
 		if (IsInit)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsInit);
+		}
+		if (CurrChoosedArea != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(CurrChoosedArea);
 		}
 		unlockInfluenceIds_.WriteTo(ref output, _repeated_unlockInfluenceIds_codec);
 		if (CurrChoosedInfluence != 0)
@@ -304,18 +304,18 @@ public sealed class DailyQuestUnlockAreaNotify : IMessage<DailyQuestUnlockAreaNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				CurrChoosedArea = input.ReadInt32();
-				break;
-			case 48u:
-			case 50u:
+			case 16u:
+			case 18u:
 				unlockAreaIds_.AddEntriesFrom(ref input, _repeated_unlockAreaIds_codec);
 				break;
-			case 72u:
+			case 24u:
 				IsInit = input.ReadBool();
 				break;
-			case 96u:
-			case 98u:
+			case 80u:
+				CurrChoosedArea = input.ReadInt32();
+				break;
+			case 88u:
+			case 90u:
 				unlockInfluenceIds_.AddEntriesFrom(ref input, _repeated_unlockInfluenceIds_codec);
 				break;
 			case 104u:

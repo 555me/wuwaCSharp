@@ -363,7 +363,7 @@ public class FloroRanchIncomeDetailView(UiViewInfo info) : UiViewBase(info)
 			SelectTipData.ChangeTipInfo(EFloroRanchTipType.Toy, floroRanchEntity, null);
 			break;
 		default:
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "SetTipType Invalid entity type:", new ReadOnlySpan<(string, object)>(("entityType", (object)entityType)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "SetTipType Invalid entity type:", new ReadOnlySpan<(string, object)>(("entityType", (object)entityType)));
 			break;
 		}
 	}

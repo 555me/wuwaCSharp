@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Condition;
@@ -61,11 +60,6 @@ public struct ICheckEntityPrefabPerformanceType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckEntityPrefabPerformanceType GetRootAsICheckEntityPrefabPerformanceType(ByteBuffer _bb)
 	{
 		return GetRootAsICheckEntityPrefabPerformanceType(_bb, default);
@@ -87,92 +81,5 @@ public struct ICheckEntityPrefabPerformanceType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetPerformanceTagBytes()
-	{
-		return __p.__vector_as_span<byte>(8, 1);
-	}
-
-	public byte[] GetPerformanceTagArray()
-	{
-		return __p.__vector_as_array<byte>(8);
-	}
-
-	public static Offset<ICheckEntityPrefabPerformanceType> CreateICheckEntityPrefabPerformanceType(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int EntityId = 0, StringOffset PerformanceTagOffset = default(StringOffset), ECompare Compare = ECompare.Eq)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddPerformanceTag(builder, PerformanceTagOffset);
-		AddEntityId(builder, EntityId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckEntityPrefabPerformanceType(builder);
-	}
-
-	public static void StartICheckEntityPrefabPerformanceType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddPerformanceTag(FlatBufferBuilder builder, StringOffset performanceTagOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, performanceTagOffset.Value, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(3, (byte)compare, (byte)0);
-	}
-
-	public static Offset<ICheckEntityPrefabPerformanceType> EndICheckEntityPrefabPerformanceType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckEntityPrefabPerformanceType>(builder.EndTable());
-	}
-
-	public ICheckEntityPrefabPerformanceTypeT UnPack()
-	{
-		ICheckEntityPrefabPerformanceTypeT checkEntityPrefabPerformanceTypeT = new ICheckEntityPrefabPerformanceTypeT();
-		UnPackTo(checkEntityPrefabPerformanceTypeT);
-		return checkEntityPrefabPerformanceTypeT;
-	}
-
-	public void UnPackTo(ICheckEntityPrefabPerformanceTypeT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.PerformanceTag = PerformanceTag;
-		_o.Compare = Compare;
-	}
-
-	public static Offset<ICheckEntityPrefabPerformanceType> Pack(FlatBufferBuilder builder, ICheckEntityPrefabPerformanceTypeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset performanceTagOffset = ((_o.PerformanceTag == null) ? default(StringOffset) : builder.CreateString(_o.PerformanceTag));
-		return CreateICheckEntityPrefabPerformanceType(builder, _o.Type, _o.EntityId, performanceTagOffset, _o.Compare);
 	}
 }

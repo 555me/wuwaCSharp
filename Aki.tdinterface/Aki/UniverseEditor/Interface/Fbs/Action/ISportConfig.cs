@@ -21,11 +21,6 @@ public struct ISportConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISportConfig GetRootAsISportConfig(ByteBuffer _bb)
 	{
 		return GetRootAsISportConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct ISportConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISportConfig> CreateISportConfig(FlatBufferBuilder builder, ESportStateType Type = ESportStateType.Slide)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISportConfig(builder);
-	}
-
-	public static void StartISportConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESportStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISportConfig> EndISportConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISportConfig>(builder.EndTable());
-	}
-
-	public ISportConfigT UnPack()
-	{
-		ISportConfigT sportConfigT = new ISportConfigT();
-		UnPackTo(sportConfigT);
-		return sportConfigT;
-	}
-
-	public void UnPackTo(ISportConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISportConfig> Pack(FlatBufferBuilder builder, ISportConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISportConfig(builder, _o.Type);
 	}
 }

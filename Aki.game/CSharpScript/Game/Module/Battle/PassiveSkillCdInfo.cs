@@ -21,6 +21,10 @@ public class PassiveSkillCdInfo
 
 	public readonly OrderedDictionary<int, double> SkillCdFinishStampMap = new OrderedDictionary<int, double>();
 
+	public int MaxUseCount = 1;
+
+	public Dictionary<int, int>? UsedCountMap;
+
 	public double GetCurRemainingCd(int entityId)
 	{
 		double valueOrDefault = SkillCdFinishStampMap.GetValueOrDefault(entityId, 0.0);
@@ -81,18 +85,32 @@ public class PassiveSkillCdInfo
 		{
 			return false;
 		}
-		float num = cdTime;
-		if (num == -1f)
+		if (MaxUseCount > 1)
 		{
-			num = SkillCd;
+			if (UsedCountMap == null)
+			{
+				UsedCountMap = new Dictionary<int, int>();
+			}
+			int num = UsedCountMap.GetValueOrDefault(entityId, 0) + 1;
+			if (num < MaxUseCount)
+			{
+				UsedCountMap[entityId] = num;
+				return false;
+			}
+			UsedCountMap.Remove(entityId);
 		}
-		if (num <= 0f)
+		float num2 = cdTime;
+		if (num2 == -1f)
+		{
+			num2 = SkillCd;
+		}
+		if (num2 <= 0f)
 		{
 			return true;
 		}
-		CurMaxCd = num;
+		CurMaxCd = num2;
 		double valueOrDefault = SkillCdFinishStampMap.GetValueOrDefault(entityId, 0.0);
-		double value = ((Time.Instance.FlowTime > valueOrDefault) ? Time.Instance.FlowTime : valueOrDefault) + (double)(num * (float)TimeUtil.Instance.InverseMillisecond);
+		double value = ((Time.Instance.FlowTime > valueOrDefault) ? Time.Instance.FlowTime : valueOrDefault) + (double)(num2 * (float)TimeUtil.Instance.InverseMillisecond);
 		RemoveInvalidCd();
 		SkillCdFinishStampMap.Remove(entityId);
 		SkillCdFinishStampMap.Add(entityId, value);
@@ -102,5 +120,6 @@ public class PassiveSkillCdInfo
 	public void ResetAllCd()
 	{
 		SkillCdFinishStampMap.Clear();
+		UsedCountMap?.Clear();
 	}
 }

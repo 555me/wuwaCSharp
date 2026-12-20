@@ -13,29 +13,29 @@ public sealed class SunSpiritActionOperationNotify : IMessage<SunSpiritActionOpe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 1;
+	public const int PlayerIdFieldNumber = 8;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 11;
+	public const int IncIdFieldNumber = 4;
 
 	private int incId_;
 
-	public const int IndexFieldNumber = 10;
+	public const int IndexFieldNumber = 7;
 
 	private int index_;
 
-	public const int OperationTypeFieldNumber = 9;
+	public const int OperationTypeFieldNumber = 5;
 
 	private SunSpiritOperationType operationType_;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int TakeUpInfoFieldNumber = 7;
+	public const int TakeUpInfoFieldNumber = 3;
 
-	private static readonly FieldCodec<SunSpiritPb> _repeated_takeUpInfo_codec = FieldCodec.ForMessage<SunSpiritPb>(58u, SunSpiritPb.Parser);
+	private static readonly FieldCodec<SunSpiritPb> _repeated_takeUpInfo_codec = FieldCodec.ForMessage<SunSpiritPb>(26u, SunSpiritPb.Parser);
 
 	private readonly RepeatedField<SunSpiritPb> takeUpInfo_ = new RepeatedField<SunSpiritPb>();
 
@@ -250,31 +250,31 @@ public sealed class SunSpiritActionOperationNotify : IMessage<SunSpiritActionOpe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(PlayerId);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(EntityId);
-		}
 		takeUpInfo_.WriteTo(ref output, _repeated_takeUpInfo_codec);
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(IncId);
+		}
 		if (OperationType != SunSpiritOperationType.Fly)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)OperationType);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Index);
 		}
-		if (IncId != 0)
+		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(IncId);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(PlayerId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -365,23 +365,23 @@ public sealed class SunSpiritActionOperationNotify : IMessage<SunSpiritActionOpe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 24u:
-				EntityId = input.ReadInt64();
-				break;
-			case 58u:
+			case 26u:
 				takeUpInfo_.AddEntriesFrom(ref input, _repeated_takeUpInfo_codec);
 				break;
-			case 72u:
+			case 32u:
+				IncId = input.ReadInt32();
+				break;
+			case 40u:
 				OperationType = (SunSpiritOperationType)input.ReadEnum();
 				break;
-			case 80u:
+			case 56u:
 				Index = input.ReadInt32();
 				break;
-			case 88u:
-				IncId = input.ReadInt32();
+			case 64u:
+				PlayerId = input.ReadInt32();
+				break;
+			case 104u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

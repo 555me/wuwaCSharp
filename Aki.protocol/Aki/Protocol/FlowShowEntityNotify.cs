@@ -13,13 +13,13 @@ public sealed class FlowShowEntityNotify : IMessage<FlowShowEntityNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsHideFieldNumber = 7;
+	public const int IsHideFieldNumber = 13;
 
 	private bool isHide_;
 
-	public const int EntityIdsFieldNumber = 2;
+	public const int EntityIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_entityIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_entityIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> entityIds_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class FlowShowEntityNotify : IMessage<FlowShowEntityNotify>, IMess
 		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (IsHide)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(IsHide);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class FlowShowEntityNotify : IMessage<FlowShowEntityNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
+			case 8u:
+			case 10u:
 				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
-			case 56u:
+			case 104u:
 				IsHide = input.ReadBool();
 				break;
 			}

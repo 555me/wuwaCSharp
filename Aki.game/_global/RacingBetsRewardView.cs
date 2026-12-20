@@ -92,7 +92,7 @@ public class RacingBetsRewardView : UiTickViewBase
 					}
 					goto IL_0119;
 				}
-				Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsRewardView invalid OpenParam", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsRewardView invalid OpenParam", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_01b4:
 				val.GetResult();

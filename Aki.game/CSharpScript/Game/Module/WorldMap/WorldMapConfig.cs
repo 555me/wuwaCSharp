@@ -40,7 +40,7 @@ public class WorldMapConfig : ConfigBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)64, "[地图系统]->不存在地图配置，请联系策划检查akiMap配置!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)64, "[地图系统]->不存在地图配置，请联系策划检查akiMap配置!", default(ReadOnlySpan<(string, object)>));
 		}
 		IReadOnlyList<InstanceDungeon> configList2 = ConfigInstanceDungeonAll.GetConfigList(true);
 		if (configList2 != null)
@@ -145,7 +145,7 @@ public class WorldMapConfig : ConfigBase
 		Nullable config = ConfigTeleporterById.GetConfig(teleportId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "传送表找不到配置", new ReadOnlySpan<(string, object)>(("Id", (object)teleportId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "传送表找不到配置", new ReadOnlySpan<(string, object)>(("Id", (object)teleportId)));
 			return 0;
 		}
 		Teleporter value = config.Value;
@@ -159,7 +159,7 @@ public class WorldMapConfig : ConfigBase
 		{
 			if (log)
 			{
-				Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "AkiMap表找不到配置", new ReadOnlySpan<(string, object)>(("MapId", (object)mapId)));
+				Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "AkiMap表找不到配置", new ReadOnlySpan<(string, object)>(("MapId", (object)mapId)));
 			}
 			return null;
 		}
@@ -171,7 +171,7 @@ public class WorldMapConfig : ConfigBase
 		Nullable config = ConfigAkiMapSourceByMapId.GetConfig(mapId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "AkiMapSource表找不到配置", new ReadOnlySpan<(string, object)>(("MapId", (object)mapId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "AkiMapSource表找不到配置", new ReadOnlySpan<(string, object)>(("MapId", (object)mapId)));
 		}
 		return config;
 	}
@@ -181,7 +181,7 @@ public class WorldMapConfig : ConfigBase
 		Nullable config = ConfigAudioById.GetConfig(audioName, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)19, "Audio表找不到配置", new ReadOnlySpan<(string, object)>(("Id", (object)audioName)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)19, "Audio表找不到配置", new ReadOnlySpan<(string, object)>(("Id", (object)audioName)));
 		}
 		return config;
 	}
@@ -194,7 +194,7 @@ public class WorldMapConfig : ConfigBase
 		int num = value.MarkId(areaId);
 		if (num == 0)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "d.地图便签表DailyMarkId列找不到对应配置", new ReadOnlySpan<(string, object)>(("国家Id", (object)areaId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "d.地图便签表DailyMarkId列找不到对应配置", new ReadOnlySpan<(string, object)>(("国家Id", (object)areaId)));
 		}
 		return num;
 	}
@@ -204,7 +204,7 @@ public class WorldMapConfig : ConfigBase
 		Nullable config = ConfigExploreProgressById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "t.探索度配置表找不到对应配置", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "t.探索度配置表找不到对应配置", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}

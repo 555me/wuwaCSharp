@@ -11,7 +11,7 @@ public sealed class ShortMessageReceivedRequest : IMessage<ShortMessageReceivedR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigIdFieldNumber = 9;
+	public const int ConfigIdFieldNumber = 14;
 
 	private int configId_;
 
@@ -126,7 +126,7 @@ public sealed class ShortMessageReceivedRequest : IMessage<ShortMessageReceivedR
 	{
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(ConfigId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ShortMessageReceivedRequest : IMessage<ShortMessageReceivedR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

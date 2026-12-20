@@ -70,6 +70,22 @@ public class AnimalComponent : IComponentBase
 		}
 	}
 
+	public virtual List<string>? InitGameplayTags
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.InitGameplayTags;
+			}
+			return PocoInterface?.InitGameplayTags;
+		}
+		set
+		{
+			GetOrCreatePoco().InitGameplayTags = value;
+		}
+	}
+
 	public virtual int? AnimalAttackRange
 	{
 		get
@@ -230,7 +246,7 @@ public class AnimalComponent : IComponentBase
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("AnimalComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new AnimalComponent_SetValue());
 	}
@@ -266,6 +282,7 @@ public class AnimalComponent : IComponentBase
 			Disabled = Disabled,
 			EdIsLocked = EdIsLocked,
 			IsStare = IsStare,
+			InitGameplayTags = InitGameplayTags,
 			AnimalAttackRange = AnimalAttackRange,
 			MoveRange = MoveRange,
 			UseRangeComponentAsMoveRange = UseRangeComponentAsMoveRange,

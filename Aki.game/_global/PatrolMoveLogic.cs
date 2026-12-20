@@ -17,6 +17,8 @@ public class PatrolMoveLogic
 
 	private BaseUnifiedStateComponent? StateComp;
 
+	private BaseTagComponent? TagComp;
+
 	private bool IsFly;
 
 	private float TurnSpeed;
@@ -51,6 +53,7 @@ public class PatrolMoveLogic
 		ActorComp = entity.CheckGetComponent<CharacterActorComponent>();
 		AnimComp = entity.CheckGetComponent<CharacterAnimationComponent>();
 		StateComp = entity.GetComponent<BaseUnifiedStateComponent>();
+		TagComp = entity.GetComponent<BaseTagComponent>();
 	}
 
 	public Vector? GetMovePoint(int index)
@@ -83,8 +86,8 @@ public class PatrolMoveLogic
 	public bool UpdateMove(float deltaSeconds)
 	{
 		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
 		if (GetMovePoint(CurrentIndex) == null)
 		{
 			StopMove();
@@ -118,17 +121,43 @@ public class PatrolMoveLogic
 			ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(DirectionVector), clearGravityDirect: false, EInputDirectSpace.Relative);
 			return true;
 		}
-		ActorComp.SetOverrideTurnSpeed(TurnSpeed);
+		CharacterActorComponent actorComp = ActorComp;
+		actorComp.SetOverrideTurnSpeed(TurnSpeed);
 		if (IsFly)
 		{
-			ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(ActorComp.ActorForwardProxy));
+			BaseTagComponent? tagComp = TagComp;
+			if (tagComp != null && tagComp.HasTag(MonsterDefine.LevitationPitchTrackingTagId))
+			{
+				ComposeFlyingInputDirection(actorComp.ActorForwardProxy, DirectionVector, actorComp.ActorGravityDirectProxy, CacheVector);
+				actorComp.SetInputDirectByNumber(CacheVector.X, CacheVector.Y, CacheVector.Z);
+			}
+			else
+			{
+				actorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(actorComp.ActorForwardProxy));
+			}
 		}
 		else
 		{
-			ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(DirectionVector));
+			actorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(DirectionVector));
 		}
-		AiControllerLibrary.TurnToDirect(ActorComp, DirectionVector, TurnSpeed, IsFly);
+		AiControllerLibrary.TurnToDirect(actorComp, DirectionVector, TurnSpeed, IsFly);
 		return true;
+	}
+
+	private static void ComposeFlyingInputDirection(Vector actorForward, Vector targetDirection, Vector gravityDirection, Vector output)
+	{
+		double num = MathUtils.Instance.Clamp(GravityUtils.Instance.GetZnInGravity(gravityDirection, targetDirection), -1.0, 1.0);
+		double num2 = Math.Sqrt(Math.Max(0.0, 1.0 - num * num));
+		output.DeepCopy(actorForward);
+		GravityUtils.Instance.SetZnInGravity(gravityDirection, output, 0.0);
+		if (!output.Normalize(9.99999993922529E-09))
+		{
+			output.DeepCopy(targetDirection);
+			GravityUtils.Instance.SetZnInGravity(gravityDirection, output, 0.0);
+			output.Normalize(9.99999993922529E-09);
+		}
+		output.MultiplyEqual(num2);
+		GravityUtils.Instance.SetZnInGravity(gravityDirection, output, num);
 	}
 
 	private void UpdateMovePoint(int newIndex)
@@ -170,9 +199,12 @@ public class PatrolMoveLogic
 			return true;
 		}
 		CurrentToLocation.Subtraction(MovePoint[PreviousIndex], CacheVector);
-		GravityUtils.Instance.SetZnInGravityForActor(ActorComp, CacheVector, 0.0);
 		CacheVector2.DeepCopy(CurrentToTargetVector);
-		GravityUtils.Instance.SetZnInGravityForActor(ActorComp, CacheVector2, 0.0);
+		if (!IsFly)
+		{
+			GravityUtils.Instance.SetZnInGravityForActor(ActorComp, CacheVector, 0.0);
+			GravityUtils.Instance.SetZnInGravityForActor(ActorComp, CacheVector2, 0.0);
+		}
 		float num = (float)CacheVector2.DotProduct(CacheVector);
 		if (num < 0f || CurrentDistance < Distance)
 		{
@@ -247,7 +279,7 @@ public class PatrolMoveLogic
 			buffer[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer[2] = ("LastPatrolPoint", LastPatrolPoint);
 			buffer[3] = ("ActorLocation", ActorComp.ActorLocationProxy);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "未能检测到地面，没设置拉回目标点", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "未能检测到地面，没设置拉回目标点", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

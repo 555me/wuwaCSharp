@@ -19,7 +19,7 @@ public class FlowActionSetNpcGroupPerform : FlowActionBase
 		FlowDefineNpcGroupPerform val2 = (FlowDefineNpcGroupPerform)(object)((val is FlowDefineNpcGroupPerform) ? val : null);
 		if (val2 == null || ((val2 != null) ? val2.PerformType : null) == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "FlowActionSetNpcGroupPerform", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "FlowActionSetNpcGroupPerform", default(ReadOnlySpan<(string, object)>));
 		}
 		IFlowDefineNpcGroupPerformType val3 = ((val2 != null) ? val2.PerformType : null);
 		IFlowDefineNpcHandInHandPerform val4 = (IFlowDefineNpcHandInHandPerform)(object)((val3 is IFlowDefineNpcHandInHandPerform) ? val3 : null);
@@ -63,7 +63,7 @@ public class FlowActionSetNpcGroupPerform : FlowActionBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("key", text2);
 		buffer[1] = ("keyName", val9);
-		instance.Info((ELogModule)112, (ELogAuthor)46, "FlowActionSetNpcGroupPerform", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)46, "FlowActionSetNpcGroupPerform", (ReadOnlySpan<(string, object)>)buffer);
 		NpcRelation npcRelation = SeqNpcPerformStateManager.Instance.Capture(val2.PerformType.Type, text2);
 		if (npcRelation == null)
 		{

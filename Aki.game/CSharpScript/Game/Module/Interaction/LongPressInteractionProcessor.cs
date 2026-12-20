@@ -213,7 +213,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 					{
 						if (effect == null || !((UnrealObject)effect).IsValid())
 						{
-							Log.Instance.Error((ELogModule)130, (ELogAuthor)80, errorMsg, new ReadOnlySpan<(string, object)>(("EffectPath", (object)effectPath)));
+							Log.Instance.Error((ELogModule)133, (ELogAuthor)80, errorMsg, new ReadOnlySpan<(string, object)>(("EffectPath", (object)effectPath)));
 							promise.SetResult(false);
 						}
 						else
@@ -308,7 +308,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 					{
 						if (cameraShake == null || !((UnrealObject)cameraShake).IsValid())
 						{
-							Log.Instance.Error((ELogModule)130, (ELogAuthor)80, "长按交互震屏效果加载失败", new ReadOnlySpan<(string, object)>(("BpPath", (object)bpPath)));
+							Log.Instance.Error((ELogModule)133, (ELogAuthor)80, "长按交互震屏效果加载失败", new ReadOnlySpan<(string, object)>(("BpPath", (object)bpPath)));
 							promise.SetResult(false);
 						}
 						else
@@ -536,7 +536,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 					{
 						if (asset == null || !((UnrealObject)asset).IsValid())
 						{
-							Log.Instance.Warn((ELogModule)130, (ELogAuthor)101, "长按交互屏幕特效预加载失败", new ReadOnlySpan<(string, object)>(("EffectPath", (object)path)));
+							Log.Instance.Warn((ELogModule)133, (ELogAuthor)101, "长按交互屏幕特效预加载失败", new ReadOnlySpan<(string, object)>(("EffectPath", (object)path)));
 						}
 						else
 						{
@@ -713,7 +713,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 		//IL_00b1: Expected Obj, but got Unknown
 		if (LongPressingEffectsReady && !IsPressing && !IsCompleteInternal)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)101, "[LongPress] 阶段=开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)101, "[LongPress] 阶段=开始", default(ReadOnlySpan<(string, object)>));
 			IsInterruptPending = true;
 			RunPhaseActions(StartActions);
 			IsPressing = true;
@@ -846,7 +846,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 			{
 				StopLongPressTick();
 				IsSuccessPending = true;
-				Log.Instance.Info((ELogModule)130, (ELogAuthor)101, "[LongPress] 阶段=等待完成校验", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)133, (ELogAuthor)101, "[LongPress] 阶段=等待完成校验", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -878,7 +878,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 		StopLongPressingScreenEffect();
 		StopLongPressingEffects();
 		PlayLongPressFinishedForceFeedback();
-		Log.Instance.Info((ELogModule)130, (ELogAuthor)101, "[LongPress] 阶段=完成校验通过", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)133, (ELogAuthor)101, "[LongPress] 阶段=完成校验通过", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void TryTriggerProgressActions(float previousProgress, float currentProgress)
@@ -912,7 +912,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 		if (IsInterruptPending)
 		{
 			IsInterruptPending = false;
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)101, "[LongPress] 阶段=打断", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)101, "[LongPress] 阶段=打断", default(ReadOnlySpan<(string, object)>));
 			RunPhaseActions(InterruptedActions);
 		}
 	}
@@ -1048,7 +1048,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)130, (ELogAuthor)101, "[LongPressInteractionProcessor] 预加载特效DA失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+				Log.Instance.Warn((ELogModule)133, (ELogAuthor)101, "[LongPressInteractionProcessor] 预加载特效DA失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 			}
 			promise.SetResult();
 		}), (EResourceLoadPriority)100, "js_undefined");
@@ -1081,13 +1081,13 @@ public class LongPressInteractionProcessor : InteractionProcessor
 		EffectScreenPlayData_C? preloadedScreenEffectAsset = PreloadedScreenEffectAsset;
 		if (preloadedScreenEffectAsset == null || !((UnrealObject)preloadedScreenEffectAsset).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)101, "[LongPressInteractionProcessor] 屏幕特效资源未就绪，跳过播放", new ReadOnlySpan<(string, object)>(("ScreenEffect", (object)text)));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)101, "[LongPressInteractionProcessor] 屏幕特效资源未就绪，跳过播放", new ReadOnlySpan<(string, object)>(("ScreenEffect", (object)text)));
 			return;
 		}
 		ScreenEffectModel instance = ScreenEffectModel.Instance;
 		if (instance == null)
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)101, "[LongPressInteractionProcessor] 屏幕特效未播放: ScreenEffectModel 不可用", new ReadOnlySpan<(string, object)>(("ScreenEffect", (object)text)));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)101, "[LongPressInteractionProcessor] 屏幕特效未播放: ScreenEffectModel 不可用", new ReadOnlySpan<(string, object)>(("ScreenEffect", (object)text)));
 			return;
 		}
 		StopLongPressingScreenEffect();
@@ -1124,7 +1124,7 @@ public class LongPressInteractionProcessor : InteractionProcessor
 		TsBaseCharacter baseCharacter = Global.BaseCharacter;
 		if (baseCharacter == null || !((UnrealObject)baseCharacter).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)101, "[LongPressInteractionProcessor] 播放长按特效失败: 取不到玩家", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)101, "[LongPressInteractionProcessor] 播放长按特效失败: 取不到玩家", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (string item in list)

@@ -6,11 +6,12 @@ public static class EAwakePosTypeExtensions
 {
 	public static string ToEnumString(this EAwakePosType value)
 	{
-		if (value == EAwakePosType.TransformVar)
+		return value switch
 		{
-			return "TransformVar";
-		}
-		return value.ToString();
+			EAwakePosType.TransformVar => "TransformVar", 
+			EAwakePosType.PositionEntity => "PositionEntity", 
+			_ => value.ToString(), 
+		};
 	}
 
 	public static EAwakePosType FromString(string name)
@@ -29,27 +30,36 @@ public static class EAwakePosTypeExtensions
 			value = EAwakePosType.TransformVar;
 			return false;
 		}
-		if (name == "TransformVar")
+		if (!(name == "TransformVar"))
 		{
+			if (name == "PositionEntity")
+			{
+				value = EAwakePosType.PositionEntity;
+				return true;
+			}
 			value = EAwakePosType.TransformVar;
-			return true;
+			return false;
 		}
 		value = EAwakePosType.TransformVar;
-		return false;
+		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[1] { "TransformVar" };
+		return new string[2] { "TransformVar", "PositionEntity" };
 	}
 
 	public static EAwakePosType[] GetValues()
 	{
-		return new EAwakePosType[1];
+		return new EAwakePosType[2]
+		{
+			EAwakePosType.TransformVar,
+			EAwakePosType.PositionEntity
+		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[1] { "TransformVar" };
+		return new string[2] { "TransformVar", "PositionEntity" };
 	}
 }

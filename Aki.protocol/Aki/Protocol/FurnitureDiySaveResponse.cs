@@ -11,11 +11,11 @@ public sealed class FurnitureDiySaveResponse : IMessage<FurnitureDiySaveResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 8;
+	public const int ErrCodeFieldNumber = 9;
 
 	private ErrorCode errCode_;
 
-	public const int AtmosphereFieldNumber = 1;
+	public const int AtmosphereFieldNumber = 13;
 
 	private int atmosphere_;
 
@@ -151,15 +151,15 @@ public sealed class FurnitureDiySaveResponse : IMessage<FurnitureDiySaveResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Atmosphere != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Atmosphere);
-		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrCode);
+		}
+		if (Atmosphere != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(Atmosphere);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FurnitureDiySaveResponse : IMessage<FurnitureDiySaveResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Atmosphere = input.ReadInt32();
-				break;
-			case 64u:
+			case 72u:
 				ErrCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 104u:
+				Atmosphere = input.ReadInt32();
 				break;
 			}
 		}

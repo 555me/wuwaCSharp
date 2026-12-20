@@ -193,7 +193,8 @@ public class OrnamentItemContent : GridProxyAbstract<OrnamentItemContentData>
 	{
 		if (CurrentOrnamentData != null)
 		{
-			CurrentOrnamentData.GetPayShopGoods()?.SaveRemindState((long)TimeUtil.Instance.GetServerTime());
+			PayShopGoods payShopGoods = CurrentOrnamentData.GetPayShopGoods();
+			payShopGoods?.SaveRemindState((long)TimeUtil.Instance.GetServerTime());
 			if (CurrentOrnamentData != null)
 			{
 				RefreshRedDotState(CurrentOrnamentData);
@@ -204,6 +205,7 @@ public class OrnamentItemContent : GridProxyAbstract<OrnamentItemContentData>
 				BuyDetailData = CurrentOrnamentData
 			};
 			UiManager.Instance.OpenView(EUiViewName.RoleOrnamentShowView, param);
+			PayShopController.Instance.SendSkinTabGiftClickLogData(payShopGoods.GetGoodsId(), (int)payShopGoods.PayShopId, payShopGoods.GetGoodsData().TabId, payShopGoods.IfPayGift());
 		}
 	}
 

@@ -13,9 +13,9 @@ public sealed class RegressTrialRoleUnlockNotify : IMessage<RegressTrialRoleUnlo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 2;
+	public const int RoleIdFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> roleId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RegressTrialRoleUnlockNotify : IMessage<RegressTrialRoleUnlo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16 && num != 18)
+			if (num != 56 && num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

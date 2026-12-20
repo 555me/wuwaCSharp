@@ -11,7 +11,7 @@ public sealed class RoleQuestAcceptResponse : IMessage<RoleQuestAcceptResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 9;
+	public const int ErrorIdFieldNumber = 6;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class RoleQuestAcceptResponse : IMessage<RoleQuestAcceptResponse>,
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleQuestAcceptResponse : IMessage<RoleQuestAcceptResponse>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -2,6 +2,7 @@ using System;
 using CSharpScript.Game.LevelGamePlay.PianoGameplay;
 using CSharpScript.Game.Module.Plot.PlotView;
 using CSharpScript.Game.Module.Plot.PlotView.PlotSceneView;
+using CSharpScript.Game.Module.SceneGuide;
 
 namespace CSharpScript.Game.Ui;
 
@@ -29,7 +30,7 @@ public class SceneUiViewManager : Singleton
 			("PlotSequenceSceneWordArtView", () => new PlotSequenceSceneWordArtView(), "UiView_MainStoryTextB"),
 			("PlotSceneArtWordView", () => new PlotSceneArtWordView(), "UiView_PopupTextAMain"),
 			("PianoSceneUiView", () => new PianoSceneUiView(), "UiItem_ScreenTxt"),
-			("PianoSceneUiViewCover", () => new PianoSceneUiView(), "UiItem_ScreenTxtCover")
+			("SceneGuideUiView", () => new SceneGuideUiView(), "UiItem_WorldKeyTip")
 		});
 	}
 

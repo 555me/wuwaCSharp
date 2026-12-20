@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using CSharpScript.Game.Effect;
+using CSharpScript.Game.NewWorld.Character.Common.Component;
 using UnrealEngine;
 
 namespace CSharpScript.Game.NewWorld.Common.Component;
@@ -469,6 +470,10 @@ public class SubMeshComponent : EntityComponent
 					item2.SetActorHiddenInGame(flag);
 				}
 			}
+		}
+		if (visible & withChild)
+		{
+			((EntityComponent)this).Entity.GetComponent<CharacterOutlookComponent>()?.RefreshDecorationVisibility("SubMeshComponent.SetHideMesh.ShowChildren");
 		}
 		return num;
 	}

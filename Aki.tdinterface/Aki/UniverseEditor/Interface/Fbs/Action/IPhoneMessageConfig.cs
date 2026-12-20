@@ -34,11 +34,6 @@ public struct IPhoneMessageConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhoneMessageConfig GetRootAsIPhoneMessageConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIPhoneMessageConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IPhoneMessageConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPhoneMessageConfig> CreateIPhoneMessageConfig(FlatBufferBuilder builder, bool IsJumpToFirstOption = false, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddIsJumpToFirstOption(builder, IsJumpToFirstOption);
-		return EndIPhoneMessageConfig(builder);
-	}
-
-	public static void StartIPhoneMessageConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddIsJumpToFirstOption(FlatBufferBuilder builder, bool isJumpToFirstOption)
-	{
-		builder.AddBool(0, isJumpToFirstOption, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IPhoneMessageConfig> EndIPhoneMessageConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhoneMessageConfig>(builder.EndTable());
-	}
-
-	public IPhoneMessageConfigT UnPack()
-	{
-		IPhoneMessageConfigT phoneMessageConfigT = new IPhoneMessageConfigT();
-		UnPackTo(phoneMessageConfigT);
-		return phoneMessageConfigT;
-	}
-
-	public void UnPackTo(IPhoneMessageConfigT _o)
-	{
-		_o.IsJumpToFirstOption = IsJumpToFirstOption;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPhoneMessageConfig> Pack(FlatBufferBuilder builder, IPhoneMessageConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPhoneMessageConfig(builder, _o.IsJumpToFirstOption, _o.NullMask);
 	}
 }

@@ -11,7 +11,7 @@ public sealed class AvoidBlockSubmitOverNodeResponse : IMessage<AvoidBlockSubmit
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 8;
+	public const int ErrorIdFieldNumber = 15;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class AvoidBlockSubmitOverNodeResponse : IMessage<AvoidBlockSubmit
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AvoidBlockSubmitOverNodeResponse : IMessage<AvoidBlockSubmit
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -73,11 +73,6 @@ public struct IPlayWalkingOverlayMontage : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlayWalkingOverlayMontage GetRootAsIPlayWalkingOverlayMontage(ByteBuffer _bb)
 	{
 		return GetRootAsIPlayWalkingOverlayMontage(_bb, default);
@@ -99,81 +94,5 @@ public struct IPlayWalkingOverlayMontage : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPlayWalkingOverlayMontage> CreateIPlayWalkingOverlayMontage(FlatBufferBuilder builder, int EntityId = 0, int OverlapMontageId = 0, float LoopDuration = 0f, int RepeatTimes = 0, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddRepeatTimes(builder, RepeatTimes);
-		AddLoopDuration(builder, LoopDuration);
-		AddOverlapMontageId(builder, OverlapMontageId);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		return EndIPlayWalkingOverlayMontage(builder);
-	}
-
-	public static void StartIPlayWalkingOverlayMontage(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddOverlapMontageId(FlatBufferBuilder builder, int overlapMontageId)
-	{
-		builder.AddInt(1, overlapMontageId, 0);
-	}
-
-	public static void AddLoopDuration(FlatBufferBuilder builder, float loopDuration)
-	{
-		builder.AddFloat(2, loopDuration, 0.0);
-	}
-
-	public static void AddRepeatTimes(FlatBufferBuilder builder, int repeatTimes)
-	{
-		builder.AddInt(3, repeatTimes, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IPlayWalkingOverlayMontage> EndIPlayWalkingOverlayMontage(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlayWalkingOverlayMontage>(builder.EndTable());
-	}
-
-	public IPlayWalkingOverlayMontageT UnPack()
-	{
-		IPlayWalkingOverlayMontageT playWalkingOverlayMontageT = new IPlayWalkingOverlayMontageT();
-		UnPackTo(playWalkingOverlayMontageT);
-		return playWalkingOverlayMontageT;
-	}
-
-	public void UnPackTo(IPlayWalkingOverlayMontageT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.OverlapMontageId = OverlapMontageId;
-		_o.LoopDuration = LoopDuration;
-		_o.RepeatTimes = RepeatTimes;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPlayWalkingOverlayMontage> Pack(FlatBufferBuilder builder, IPlayWalkingOverlayMontageT _o)
-	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPlayWalkingOverlayMontage(builder, _o.EntityId, _o.OverlapMontageId, _o.LoopDuration, _o.RepeatTimes, _o.NullMask);
 	}
 }

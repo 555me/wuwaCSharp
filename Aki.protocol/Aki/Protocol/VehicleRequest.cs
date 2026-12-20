@@ -13,19 +13,19 @@ public sealed class VehicleRequest : IMessage<VehicleRequest>, IMessage, IEquata
 
 	private int _hasBits0;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int HostPlayerIdFieldNumber = 9;
+	public const int HostPlayerIdFieldNumber = 1;
 
 	private int hostPlayerId_;
 
-	public const int IsGetOnFieldNumber = 8;
+	public const int IsGetOnFieldNumber = 12;
 
 	private bool isGetOn_;
 
-	public const int SeatIdFieldNumber = 11;
+	public const int SeatIdFieldNumber = 3;
 
 	private int seatId_;
 
@@ -35,7 +35,7 @@ public sealed class VehicleRequest : IMessage<VehicleRequest>, IMessage, IEquata
 
 	private ExitVehicleType exitType_;
 
-	public const int ClientPredictedFieldNumber = 5;
+	public const int ClientPredictedFieldNumber = 9;
 
 	private bool clientPredicted_;
 
@@ -307,35 +307,35 @@ public sealed class VehicleRequest : IMessage<VehicleRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
+		if (HostPlayerId != 0)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt64(EntityId);
+			output.WriteInt32(HostPlayerId);
+		}
+		if (SeatId != 0)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(SeatId);
 		}
 		if (HasExitType)
 		{
 			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ExitType);
 		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(EntityId);
+		}
 		if (ClientPredicted)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(ClientPredicted);
 		}
 		if (IsGetOn)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(IsGetOn);
-		}
-		if (HostPlayerId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(HostPlayerId);
-		}
-		if (SeatId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(SeatId);
 		}
 		if (ReasonMsg.Length != 0)
 		{
@@ -446,22 +446,22 @@ public sealed class VehicleRequest : IMessage<VehicleRequest>, IMessage, IEquata
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				EntityId = input.ReadInt64();
+				HostPlayerId = input.ReadInt32();
+				break;
+			case 24u:
+				SeatId = input.ReadInt32();
 				break;
 			case 32u:
 				ExitType = (ExitVehicleType)input.ReadEnum();
 				break;
-			case 40u:
-				ClientPredicted = input.ReadBool();
-				break;
 			case 64u:
-				IsGetOn = input.ReadBool();
+				EntityId = input.ReadInt64();
 				break;
 			case 72u:
-				HostPlayerId = input.ReadInt32();
+				ClientPredicted = input.ReadBool();
 				break;
-			case 88u:
-				SeatId = input.ReadInt32();
+			case 96u:
+				IsGetOn = input.ReadBool();
 				break;
 			case 114u:
 				ReasonMsg = input.ReadString();

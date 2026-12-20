@@ -36,26 +36,18 @@ public class ViewHotKeyHandleContainer
 		}
 	}
 
-	public void Remove(ViewHotKeyHandle viewHotKeyHandle)
+	public void RemoveByConfigId(int configId)
 	{
-		EUiViewName? viewName = viewHotKeyHandle.ViewName;
-		if (!viewName.HasValue)
+		(EUiViewName, int)? tuple = FindByConfigId(configId);
+		if (tuple.HasValue)
 		{
-			return;
-		}
-		EUiViewName value = viewName.Value;
-		if (!ViewNameViewHotKeyHandleMapping.TryGetValue(value, out List<ViewHotKeyHandle> value2))
-		{
-			return;
-		}
-		int num = value2.IndexOf(viewHotKeyHandle);
-		if (num >= 0)
-		{
-			viewHotKeyHandle.Destroy();
-			value2.RemoveAt(num);
-			if (value2.Count == 0)
+			(EUiViewName, int) valueOrDefault = tuple.GetValueOrDefault();
+			List<ViewHotKeyHandle> list = ViewNameViewHotKeyHandleMapping[valueOrDefault.Item1];
+			list[valueOrDefault.Item2].Destroy();
+			list.RemoveAt(valueOrDefault.Item2);
+			if (list.Count == 0)
 			{
-				ViewNameViewHotKeyHandleMapping.Remove(value);
+				ViewNameViewHotKeyHandleMapping.Remove(valueOrDefault.Item1);
 			}
 		}
 	}
@@ -107,17 +99,23 @@ public class ViewHotKeyHandleContainer
 
 	public bool IsDataExist(int configId)
 	{
-		foreach (List<ViewHotKeyHandle> value in ViewNameViewHotKeyHandleMapping.Values)
+		return FindByConfigId(configId).HasValue;
+	}
+
+	private (EUiViewName ViewName, int Index)? FindByConfigId(int configId)
+	{
+		foreach (KeyValuePair<EUiViewName, List<ViewHotKeyHandle>> item in ViewNameViewHotKeyHandleMapping)
 		{
-			foreach (ViewHotKeyHandle item in value)
+			List<ViewHotKeyHandle> value = item.Value;
+			for (int i = 0; i < value.Count; i++)
 			{
-				if (item.ConfigId == configId)
+				if (value[i].ConfigId == configId)
 				{
-					return true;
+					return (item.Key, i);
 				}
 			}
 		}
-		return false;
+		return null;
 	}
 
 	public void RegisterOpenViewFunc(EUiViewName viewName, Action @delegate)

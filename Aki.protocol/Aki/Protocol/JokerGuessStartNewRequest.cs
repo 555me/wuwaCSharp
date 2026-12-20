@@ -11,11 +11,11 @@ public sealed class JokerGuessStartNewRequest : IMessage<JokerGuessStartNewReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 10;
+	public const int LevelIdFieldNumber = 12;
 
 	private int levelId_;
 
-	public const int TraceIdFieldNumber = 2;
+	public const int TraceIdFieldNumber = 1;
 
 	private string traceId_ = "";
 
@@ -153,12 +153,12 @@ public sealed class JokerGuessStartNewRequest : IMessage<JokerGuessStartNewReque
 	{
 		if (TraceId.Length != 0)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)10);
 			output.WriteString(TraceId);
 		}
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(LevelId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class JokerGuessStartNewRequest : IMessage<JokerGuessStartNewReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 10u:
 				TraceId = input.ReadString();
 				break;
-			case 80u:
+			case 96u:
 				LevelId = input.ReadInt32();
 				break;
 			}

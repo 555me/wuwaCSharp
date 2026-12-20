@@ -56,10 +56,6 @@ public class TsTaskFindInteractionStandPoint : TsTaskAbortImmediatelyBase, IUnre
 
 	private readonly Vector TargetPos = Vector.Create();
 
-	private UTraceSphereElement? Element;
-
-	private readonly Vector TraceHitLocation = Vector.Create();
-
 	private readonly Vector TmpStart = Vector.Create();
 
 	private readonly Vector TmpEnd = Vector.Create();
@@ -224,8 +220,6 @@ public class TsTaskFindInteractionStandPoint : TsTaskAbortImmediatelyBase, IUnre
 
 	private void InitTsVariables()
 	{
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Expected Obj, but got Unknown
 		if (!IsInitTsVariables || GlobalData.IsPlayInEditor)
 		{
 			IsInitTsVariables = true;
@@ -239,7 +233,6 @@ public class TsTaskFindInteractionStandPoint : TsTaskAbortImmediatelyBase, IUnre
 			TsStandPointKey = StandPointKey;
 			TsInteractionEntityKey = InteractionEntityKey;
 			TsCanStandFarther = CanStandFarther;
-			Element = new UTraceSphereElement();
 		}
 	}
 
@@ -335,7 +328,15 @@ public class TsTaskFindInteractionStandPoint : TsTaskAbortImmediatelyBase, IUnre
 		Entity val = (currentInteractEntityId.HasValue ? EntitySystem.Instance.Get(currentInteractEntityId.Value) : null);
 		if (val != null && ((ObjectBase)val).Valid)
 		{
-			NpcPos.DeepCopy(AiControllerLibrary.GetLocationFromEntity(val));
+			CharacterActorComponent component = val.GetComponent<CharacterActorComponent>();
+			if (component != null)
+			{
+				NpcPos.DeepCopy(component.FloorLocation);
+			}
+			else
+			{
+				NpcPos.DeepCopy(AiControllerLibrary.GetLocationFromEntity(val));
+			}
 			if (TsInteractionEntityKey != "")
 			{
 				BlackboardController.Instance.SetEntityIdByEntity(ownerEntityId, TsInteractionEntityKey, currentInteractEntityId.Value);
@@ -417,18 +418,25 @@ public class TsTaskFindInteractionStandPoint : TsTaskAbortImmediatelyBase, IUnre
 		{
 			MidPoint.Subtraction(ScaledPerp, candidate);
 		}
+		candidate.Z = PlayerPos.Z;
 	}
 
 	private bool PickStandPointWithObstacle(CharacterActorComponent character)
 	{
-		UTraceSphereElement element = Element;
-		AiLibrary.SetupStandPointTraceElement(element, character, character.ScaledRadius * TsCapsuleRadiusScaleRate, TsDebugDraw);
-		double playerFloorZ = (Global.BaseCharacter?.CharacterActorComponent?.FloorLocation)?.Z ?? PlayerPos.Z;
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		UTraceSphereElement traceTypeElement = TraceElementModel.Instance.GetTraceTypeElement<UTraceSphereElement>(KuroTraceTypeQuery.IkGround, (UObject)(object)character.Actor, true, true);
+		AiLibrary.SetupStandPointTraceElement(traceTypeElement, character, character.ScaledRadius * TsCapsuleRadiusScaleRate, TsDebugDraw);
+		TsBaseCharacter tsBaseCharacter = Global.BaseCharacter?.CharacterActorComponent?.Actor;
+		if (tsBaseCharacter != null)
+		{
+			((UTraceBaseElement)traceTypeElement).ActorsToIgnore.Add((AActor)(object)tsBaseCharacter);
+		}
+		double referenceFloorZ = (Global.BaseCharacter?.CharacterActorComponent?.FloorLocation)?.Z ?? PlayerPos.Z;
 		int num = ((!TsCanStandFarther) ? 1 : 9);
 		for (int i = 0; i <= num; i++)
 		{
 			OffsetPoint(character, i, Candidate);
-			if (AiLibrary.TryValidateStandPoint(character, element, Candidate, TargetPos, playerFloorZ, TsFloorDetectRange, TsObstacleHeight, TsMaxHeightDiff, TsCheckHeightDiff, TsDebugDraw, "TsTaskFindInteractionStandPoint", TraceHitLocation, TmpStart, TmpEnd))
+			if (TsCheckHeightDiff ? AiLibrary.TryValidateStandPointWithHeightDiff(character, traceTypeElement, Candidate, TargetPos, referenceFloorZ, TsMaxHeightDiff, TsFloorDetectRange, TsObstacleHeight, TsDebugDraw, "TsTaskFindInteractionStandPoint", TmpStart, TmpEnd) : AiLibrary.TryValidateStandPoint(character, traceTypeElement, Candidate, TargetPos, TsFloorDetectRange, TsObstacleHeight, TsDebugDraw, "TsTaskFindInteractionStandPoint", TmpStart, TmpEnd))
 			{
 				return true;
 			}

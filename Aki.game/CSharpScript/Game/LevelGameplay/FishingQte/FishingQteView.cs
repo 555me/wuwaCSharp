@@ -518,7 +518,7 @@ public class FishingQteView : UiTickViewBase
 					}
 					goto IL_022a;
 				}
-				Log.Instance.Error((ELogModule)101, (ELogAuthor)38, "[FishingQte] 缺少玩法配置", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)103, (ELogAuthor)38, "[FishingQte] 缺少玩法配置", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_022a:
 				val.GetResult();

@@ -11,11 +11,11 @@ public sealed class PhantomBattleCardTargetInfoRequest : IMessage<PhantomBattleC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardUIdFieldNumber = 4;
+	public const int CardUIdFieldNumber = 10;
 
 	private int cardUId_;
 
-	public const int SkillIdFieldNumber = 14;
+	public const int SkillIdFieldNumber = 7;
 
 	private int skillId_;
 
@@ -151,15 +151,15 @@ public sealed class PhantomBattleCardTargetInfoRequest : IMessage<PhantomBattleC
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CardUId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(CardUId);
-		}
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SkillId);
+		}
+		if (CardUId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(CardUId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PhantomBattleCardTargetInfoRequest : IMessage<PhantomBattleC
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				CardUId = input.ReadInt32();
-				break;
-			case 112u:
+			case 56u:
 				SkillId = input.ReadInt32();
+				break;
+			case 80u:
+				CardUId = input.ReadInt32();
 				break;
 			}
 		}

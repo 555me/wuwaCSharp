@@ -126,7 +126,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 					behaviorTree.ClearFailNodeId();
 					if (_003CfailedNode_003E5__2 == null)
 					{
-						Log.Instance.Warn((ELogModule)154, (ELogAuthor)46, "服务器下发的失败回退节点并没在之前被保存，已走保底检测第一个失败节点，确认是否有问题", new ReadOnlySpan<(string, object)>(("treeId", (object)_003C_003E8__1.treeIncId)));
+						Log.Instance.Warn((ELogModule)157, (ELogAuthor)46, "服务器下发的失败回退节点并没在之前被保存，已走保底检测第一个失败节点，确认是否有问题", new ReadOnlySpan<(string, object)>(("treeId", (object)_003C_003E8__1.treeIncId)));
 						_003CfailedNode_003E5__2 = behaviorTree.GetProcessingCanGiveupFailedNode();
 					}
 					val = TaskSystem.Instance.Run().GetAwaiter();
@@ -139,7 +139,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 					}
 					goto IL_0182;
 				}
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "请求回退失败，行为树不存在", new ReadOnlySpan<(string, object)>(("treeId", (object)_003C_003E8__1.treeIncId)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "请求回退失败，行为树不存在", new ReadOnlySpan<(string, object)>(("treeId", (object)_003C_003E8__1.treeIncId)));
 				goto end_IL_000e;
 				IL_029e:
 				val.GetResult();
@@ -276,7 +276,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			buffer[0] = ("TreeType", GeneralLogicTreeDefine.btTypeLogString[context.BtType]);
 			buffer[1] = ("TreeId", context.TreeConfigId);
 			buffer[2] = ("NodeId", context.NodeId);
-			instance.Error((ELogModule)154, (ELogAuthor)19, "提交节点失败,找不到节点配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)157, (ELogAuthor)19, "提交节点失败,找不到节点配置", (ReadOnlySpan<(string, object)>)buffer);
 			callback(obj: false);
 			return;
 		}
@@ -298,7 +298,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		val2.TreeOwnerId = valueOrDefault;
 		val2.TreeIncId = context.TreeIncId;
 		val2.NodeId = context.NodeId;
-		Net.Instance.Call((ERequestMessageId)21759, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18135, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -313,7 +313,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			if ((int)errorId != 0 && (int)errorId != 500033)
 			{
 				string textByErrorId = ErrorCodeConfig.Instance.GetTextByErrorId(errorId);
-				Log.Instance.Info((ELogModule)154, (ELogAuthor)19, textByErrorId, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)157, (ELogAuthor)19, textByErrorId, default(ReadOnlySpan<(string, object)>));
 			}
 			callback((int)errorId == 0);
 		}), 0);
@@ -326,7 +326,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		val.TreeOwnerId = valueOrDefault;
 		val.TreeIncId = context.TreeIncId;
 		val.NodeId = context.NodeId;
-		Net.Instance.Call((ERequestMessageId)17608, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17212, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -341,7 +341,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			if ((int)val2.ErrorCode != 0)
 			{
 				string textByErrorId = ErrorCodeConfig.Instance.GetTextByErrorId(errorCode);
-				Log.Instance.Info((ELogModule)154, (ELogAuthor)19, textByErrorId, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)157, (ELogAuthor)19, textByErrorId, default(ReadOnlySpan<(string, object)>));
 			}
 			callback((int)errorCode == 0);
 		}), 0);
@@ -363,7 +363,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		val.TimerType = ETimerTypeExtensions.ToEnumString(timerType);
 		val.SetType = setType;
 		val.Second = seconds;
-		Net.Instance.Call((ERequestMessageId)19327, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18563, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -375,7 +375,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			ErrorCode errorId = ((BtSetTimerInfoResponse)msg).ErrorId;
 			if ((int)errorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(errorId, 20250);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(errorId, 15400);
 			}
 			EventSystem.Instance.Emit<long, ETimerType, TimerSetType, int>(EEventName.GeneralLogicTreeTimerInfoChanged, treeIncId, timerType, setType, seconds);
 		}), 0);
@@ -392,8 +392,8 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("treeIncId", treeIncId);
 		buffer[1] = ("nodeId", nodeId);
-		instance.Info((ELogModule)154, (ELogAuthor)75, "GeneralLogicTree:RequestQuestFastReturnPos", (ReadOnlySpan<(string, object)>)buffer);
-		Net.Instance.Call((ERequestMessageId)23769, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		instance.Info((ELogModule)157, (ELogAuthor)75, "GeneralLogicTree:RequestQuestFastReturnPos", (ReadOnlySpan<(string, object)>)buffer);
+		Net.Instance.Call((ERequestMessageId)19744, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -402,7 +402,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			QuestFastReturnPosResponse val2 = (QuestFastReturnPosResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28798);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26174);
 				callback(obj: false);
 			}
 			else
@@ -425,8 +425,8 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		buffer[0] = ("levelPlayId", levelPlayId);
 		buffer[1] = ("treeIncId", treeIncId);
 		buffer[2] = ("nodeId", nodeId);
-		instance.Info((ELogModule)154, (ELogAuthor)75, "GeneralLogicTree:RequestLevelPlayFastReturnPos", (ReadOnlySpan<(string, object)>)buffer);
-		Net.Instance.Call((ERequestMessageId)27495, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		instance.Info((ELogModule)157, (ELogAuthor)75, "GeneralLogicTree:RequestLevelPlayFastReturnPos", (ReadOnlySpan<(string, object)>)buffer);
+		Net.Instance.Call((ERequestMessageId)18477, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -435,7 +435,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			LevelPlayFastReturnPosResponse val2 = (LevelPlayFastReturnPosResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17289);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24559);
 				callback(obj: false);
 			}
 			else
@@ -458,8 +458,8 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("treeIncId", treeIncId);
 		buffer[1] = ("nodeId", nodeId);
-		instance.Info((ELogModule)154, (ELogAuthor)75, "GeneralLogicTree:RequestFastReturnDungeon", (ReadOnlySpan<(string, object)>)buffer);
-		Net.Instance.Call((ERequestMessageId)26812, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		instance.Info((ELogModule)157, (ELogAuthor)75, "GeneralLogicTree:RequestFastReturnDungeon", (ReadOnlySpan<(string, object)>)buffer);
+		Net.Instance.Call((ERequestMessageId)15853, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -468,7 +468,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			FastReturnDungeonResponse val2 = (FastReturnDungeonResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24553);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29819);
 				callback(obj: false);
 			}
 			else
@@ -498,7 +498,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		val.TreeOwnerId = behaviorTreeOwnerId.Value;
 		val.TreeIncId = treeIncId;
 		val.NodeId = processingCanGiveupFailedNode.NodeId;
-		Net.Instance.Call((ERequestMessageId)18051, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29004, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -512,11 +512,11 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			{
 				if ((int)errorId == 500044)
 				{
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "GeneralLogicTree:请求放弃失败,不是失败节点", new ReadOnlySpan<(string, object)>(("TreeIncId", (object)treeIncId)));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "GeneralLogicTree:请求放弃失败,不是失败节点", new ReadOnlySpan<(string, object)>(("TreeIncId", (object)treeIncId)));
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(errorId, 22791);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(errorId, 23086);
 				}
 				callback(obj: false);
 			}
@@ -548,7 +548,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		global::BaseBehaviorTree behaviorTree = GeneralLogicTreeModel.Instance.GetBehaviorTree(treeIncId);
 		if (behaviorTree == null)
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "请求回退失败，行为树不存在, 并离开黑幕", new ReadOnlySpan<(string, object)>(("treeId", (object)treeIncId)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "请求回退失败，行为树不存在, 并离开黑幕", new ReadOnlySpan<(string, object)>(("treeId", (object)treeIncId)));
 			LevelLoadingController.Instance.CloseLoading(ELoadingReason.BehaviorTreeRollback, "BehaviorTreeRollback");
 			return;
 		}
@@ -558,7 +558,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		val.TreeOwnerId = valueOrDefault;
 		val.TreeIncId = treeIncId;
 		val.Select = (bRollbackLocation ? 1 : 2);
-		Net.Instance.Call((ERequestMessageId)23225, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15914, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -573,7 +573,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 				LevelLoadingController.Instance.CloseLoading(ELoadingReason.BehaviorTreeRollback, "BehaviorTreeRollback");
 				if ((int)errorId != 500053)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(errorId, 22916, null, showToScreen: false);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(errorId, 24129, null, showToScreen: false);
 				}
 			}
 		}), 0);
@@ -586,7 +586,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		val.TreeOwnerId = valueOrDefault;
 		val.TreeIncId = treeId;
 		val.TimerType = timerType;
-		Net.Instance.Call((ERequestMessageId)28680, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15412, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -598,7 +598,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 			if ((int)errorId != 0)
 			{
 				string textByErrorId = ErrorCodeConfig.Instance.GetTextByErrorId(errorId);
-				Log.Instance.Info((ELogModule)154, (ELogAuthor)19, textByErrorId, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)157, (ELogAuthor)19, textByErrorId, default(ReadOnlySpan<(string, object)>));
 			}
 		}), 0);
 	}
@@ -609,7 +609,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		UiGamePlayRequest val = UiGamePlayRequest.Create();
 		val.GamePlayKey = gameplayId;
 		val.Type = type;
-		Net.Instance.Call((ERequestMessageId)24744, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15059, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -618,7 +618,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 	{
 		BtForcedOccupationRequest val = BtForcedOccupationRequest.Create();
 		val.TreeIncId = treeId;
-		Net.Instance.Call((ERequestMessageId)25189, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19745, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 			callback();
 		}), 0);
@@ -646,7 +646,7 @@ public class RequestToServerAssistant : ControllerAssistantBase
 		val2.ConfigId = pbDataId;
 		val2.DungeonId = dungeonId;
 		IsRequesting = true;
-		Net.Instance.Call((ERequestMessageId)21153, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18760, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

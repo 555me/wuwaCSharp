@@ -70,7 +70,7 @@ public class ProjectorPuzzleController
 						AActor attachActor = projectorComponent.AttachActor;
 						if (attachActor == null || !((UnrealObject)attachActor).IsValid())
 						{
-							Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle启动失败，挂点Actor无效", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle启动失败，挂点Actor无效", default(ReadOnlySpan<(string, object)>));
 							CloseGameplay(callFinishCallback: true);
 						}
 						else
@@ -209,7 +209,7 @@ public class ProjectorPuzzleController
 		return component;
 		ProjectorComponent? Fail(string message, scoped ReadOnlySpan<(string, object?)> pairs)
 		{
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, message, pairs);
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, message, pairs);
 			finishCallback(obj: false);
 			return null;
 		}
@@ -392,14 +392,14 @@ public class ProjectorPuzzleController
 		WorldEntity worldEntity = (CreatureModel.Instance?.GetEntityByPbDataId(backgroundEntityId))?.Entity;
 		if (worldEntity == null || !((Entity)worldEntity).IsInit)
 		{
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle背景板实体无效", new ReadOnlySpan<(string, object)>(("BackgroundEntityId", (object)backgroundEntityId)));
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle背景板实体无效", new ReadOnlySpan<(string, object)>(("BackgroundEntityId", (object)backgroundEntityId)));
 			return false;
 		}
 		SceneItemActorComponent component = ((Entity)worldEntity).GetComponent<SceneItemActorComponent>();
 		AActor val = component?.Owner;
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle背景板Actor无效", new ReadOnlySpan<(string, object)>(("BackgroundEntityId", (object)backgroundEntityId)));
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle背景板Actor无效", new ReadOnlySpan<(string, object)>(("BackgroundEntityId", (object)backgroundEntityId)));
 			return false;
 		}
 		AActor val2 = component?.GetActorInSceneInteraction("ProjectorDecalAttachActor");
@@ -409,7 +409,7 @@ public class ProjectorPuzzleController
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BackgroundEntityId", backgroundEntityId);
 			buffer[1] = ("AttachActorKey", "ProjectorDecalAttachActor");
-			instance2.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle背景贴花挂点Actor无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle背景贴花挂点Actor无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		FTransformDouble value = new FTransformDouble();
@@ -424,7 +424,7 @@ public class ProjectorPuzzleController
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("decalPath", decalPath);
 			buffer2[1] = ("BackgroundEntityId", backgroundEntityId);
-			instance3.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle背景贴花加载失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle背景贴花加载失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		EffectSystem.Instance.GetEffectActor(num).K2_AttachToActor(val2, (Nullable)null, (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)2, bWeldSimulatedBodies: false);
@@ -635,7 +635,7 @@ public class ProjectorPuzzleController
 		else
 		{
 			outValue.Set(0f, 0f, 0f);
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle缓存挂点初始相对旋转失败，RootComponent无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle缓存挂点初始相对旋转失败，RootComponent无效", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -733,7 +733,7 @@ public class ProjectorPuzzleController
 		AStaticMeshActor shadowActor = (AStaticMeshActor)(object)((val2 is AStaticMeshActor) ? val2 : null);
 		if (shadowActor == null || !((UnrealObject)shadowActor).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle阴影补偿Actor创建失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle阴影补偿Actor创建失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		UStaticMeshComponent shadowMeshComp = shadowActor.StaticMeshComponent;
@@ -768,12 +768,12 @@ public class ProjectorPuzzleController
 					}
 					else if (mat == null || !((UnrealObject)mat).IsValid())
 					{
-						Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle阴影补偿材质加载失败", new ReadOnlySpan<(string, object)>(("MaterialPath", (object)"/Game/Aki/Render/Shaders/Scene/Interaction/MaterialInstance/MI_SceneInteraction_PlaneShadow.MI_SceneInteraction_PlaneShadow")));
+						Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle阴影补偿材质加载失败", new ReadOnlySpan<(string, object)>(("MaterialPath", (object)"/Game/Aki/Render/Shaders/Scene/Interaction/MaterialInstance/MI_SceneInteraction_PlaneShadow.MI_SceneInteraction_PlaneShadow")));
 						ReleaseShadowCompensationActor(instance);
 					}
 					else if (!((EntityComponent)projectorComponent).Valid)
 					{
-						Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle阴影补偿材质回调时ProjectorComponent已失效", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle阴影补偿材质回调时ProjectorComponent已失效", default(ReadOnlySpan<(string, object)>));
 						ReleaseShadowCompensationActor(instance);
 					}
 					else
@@ -781,7 +781,7 @@ public class ProjectorPuzzleController
 						SceneItemActorComponent component = ((EntityComponent)projectorComponent).Entity.GetComponent<SceneItemActorComponent>();
 						if (component == null)
 						{
-							Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent找不到SceneItemActorComponent组件", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent找不到SceneItemActorComponent组件", default(ReadOnlySpan<(string, object)>));
 							ReleaseShadowCompensationActor(instance);
 						}
 						else
@@ -789,7 +789,7 @@ public class ProjectorPuzzleController
 							AActor actorInSceneInteraction = component.GetActorInSceneInteraction("SpotLight");
 							if (actorInSceneInteraction == null || !((UnrealObject)actorInSceneInteraction).IsValid())
 							{
-								Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent找不到Light挂点Actor", new ReadOnlySpan<(string, object)>(("Key", (object)"SpotLight")));
+								Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent找不到Light挂点Actor", new ReadOnlySpan<(string, object)>(("Key", (object)"SpotLight")));
 								ReleaseShadowCompensationActor(instance);
 							}
 							else
@@ -797,7 +797,7 @@ public class ProjectorPuzzleController
 								UMaterialInstanceDynamic val3 = UKismetMaterialLibrary.CreateDynamicMaterialInstance((UObject)(object)shadowActor, mat, default(FName), (EMIDCreationFlags)0);
 								if (val3 == null || !((UnrealObject)val3).IsValid())
 								{
-									Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorPuzzle阴影补偿动态材质实例创建失败", default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorPuzzle阴影补偿动态材质实例创建失败", default(ReadOnlySpan<(string, object)>));
 									ReleaseShadowCompensationActor(instance);
 								}
 								else

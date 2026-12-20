@@ -55,7 +55,7 @@ public class DragActorPlayComponent : EntityComponent
 			string[] array = config.DraggableActor.PathName.Split('.');
 			if (array.Length < 3)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[DragActorPlayComponent] OnInitData: Invalid DraggableActor PathName", new ReadOnlySpan<(string, object)>(("PathName", (object)config.DraggableActor.PathName)));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[DragActorPlayComponent] OnInitData: Invalid DraggableActor PathName", new ReadOnlySpan<(string, object)>(("PathName", (object)config.DraggableActor.PathName)));
 				continue;
 			}
 			string key = array[1] + "." + array[2];
@@ -238,7 +238,7 @@ public class DragActorPlayComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PathName", actorKey);
 			buffer[1] = ("ActorKeyToConfig", ActorKeyToConfig);
-			instance.Error((ELogModule)107, (ELogAuthor)73, "[DragActorPlayComponent] OnRefActorReady: Invalid DraggableActor PathName", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)73, "[DragActorPlayComponent] OnRefActorReady: Invalid DraggableActor PathName", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

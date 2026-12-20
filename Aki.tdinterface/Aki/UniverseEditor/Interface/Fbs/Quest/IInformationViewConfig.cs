@@ -21,11 +21,6 @@ public struct IInformationViewConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInformationViewConfig GetRootAsIInformationViewConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIInformationViewConfig(_bb, default);
@@ -72,74 +67,5 @@ public struct IInformationViewConfig : IFlatbufferObject
 	public ILevelPlayInformationView InformationViewAsILevelPlayInformationView()
 	{
 		return this.InformationView<ILevelPlayInformationView>().Value;
-	}
-
-	public static Offset<IInformationViewConfig> CreateIInformationViewConfig(FlatBufferBuilder builder, TInformationView InformationView_type = TInformationView.NONE, int InformationViewOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddInformationView(builder, InformationViewOffset);
-		AddInformationViewType(builder, InformationView_type);
-		return EndIInformationViewConfig(builder);
-	}
-
-	public static void StartIInformationViewConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddInformationViewType(FlatBufferBuilder builder, TInformationView informationViewType)
-	{
-		builder.AddByte(0, (byte)informationViewType, (byte)0);
-	}
-
-	public static void AddInformationView(FlatBufferBuilder builder, int informationViewOffset)
-	{
-		builder.AddOffset(1, informationViewOffset, 0);
-	}
-
-	public static Offset<IInformationViewConfig> EndIInformationViewConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInformationViewConfig>(builder.EndTable());
-	}
-
-	public IInformationViewConfigT UnPack()
-	{
-		IInformationViewConfigT informationViewConfigT = new IInformationViewConfigT();
-		UnPackTo(informationViewConfigT);
-		return informationViewConfigT;
-	}
-
-	public void UnPackTo(IInformationViewConfigT _o)
-	{
-		_o.InformationView = new TInformationViewUnion();
-		_o.InformationView.Type = InformationViewType;
-		switch (InformationViewType)
-		{
-		case TInformationView.IBossRushBuffInfoView:
-			_o.InformationView.Value = (this.InformationView<IBossRushBuffInfoView>().HasValue ? this.InformationView<IBossRushBuffInfoView>().Value.UnPack() : null);
-			break;
-		case TInformationView.IDangoAbyssInformationView:
-			_o.InformationView.Value = (this.InformationView<IDangoAbyssInformationView>().HasValue ? this.InformationView<IDangoAbyssInformationView>().Value.UnPack() : null);
-			break;
-		case TInformationView.ILevelPlayInformationView:
-			_o.InformationView.Value = (this.InformationView<ILevelPlayInformationView>().HasValue ? this.InformationView<ILevelPlayInformationView>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IInformationViewConfig> Pack(FlatBufferBuilder builder, IInformationViewConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TInformationView informationView_type = ((_o.InformationView != null) ? _o.InformationView.Type : TInformationView.NONE);
-		int informationViewOffset = ((_o.InformationView != null) ? TInformationViewUnion.Pack(builder, _o.InformationView) : 0);
-		return CreateIInformationViewConfig(builder, informationView_type, informationViewOffset);
 	}
 }

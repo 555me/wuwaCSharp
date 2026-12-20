@@ -127,7 +127,7 @@ public class InstanceDungeonEntrancePanel : WorldMapSecondaryUiLayoutA
 		EntranceId = ((num2 != 0) ? num2 : (InstanceDungeonEntranceConfig.Instance?.GetEntranceIdByMarkId(markConfigId) ?? 0));
 		if (EntranceId == 0)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)87, "副本入口弹窗打开错误，副本入口表中找不到对应的地图标记Id！", new ReadOnlySpan<(string, object)>(("MarkId", (object)markConfigId)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)87, "副本入口弹窗打开错误，副本入口表中找不到对应的地图标记Id！", new ReadOnlySpan<(string, object)>(("MarkId", (object)markConfigId)));
 			return;
 		}
 		InitView();

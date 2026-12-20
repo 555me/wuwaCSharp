@@ -11,7 +11,7 @@ public sealed class ThemeCeleWuWuTaskNotify : IMessage<ThemeCeleWuWuTaskNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 13;
+	public const int TaskFieldNumber = 3;
 
 	private ConditionTask task_;
 
@@ -126,7 +126,7 @@ public sealed class ThemeCeleWuWuTaskNotify : IMessage<ThemeCeleWuWuTaskNotify>,
 	{
 		if (task_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Task);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class ThemeCeleWuWuTaskNotify : IMessage<ThemeCeleWuWuTaskNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

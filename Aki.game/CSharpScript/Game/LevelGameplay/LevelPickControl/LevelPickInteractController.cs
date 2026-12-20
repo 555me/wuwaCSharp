@@ -281,7 +281,7 @@ public class LevelPickInteractController : ControllerBase
 		if (num.HasValue)
 		{
 			val.EntityId = MathUtils.Instance.NumberToLong(num.Value);
-			Net.Instance.Call((ERequestMessageId)25656, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)18088, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown

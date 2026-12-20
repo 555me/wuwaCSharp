@@ -11,11 +11,11 @@ public sealed class WeaponSkinUnLoadNotify : IMessage<WeaponSkinUnLoadNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 2;
+	public const int RoleIdFieldNumber = 3;
 
 	private int roleId_;
 
-	public const int SkinIdFieldNumber = 10;
+	public const int SkinIdFieldNumber = 7;
 
 	private int skinId_;
 
@@ -153,12 +153,12 @@ public sealed class WeaponSkinUnLoadNotify : IMessage<WeaponSkinUnLoadNotify>, I
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleId);
 		}
 		if (SkinId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SkinId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class WeaponSkinUnLoadNotify : IMessage<WeaponSkinUnLoadNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				RoleId = input.ReadInt32();
 				break;
-			case 80u:
+			case 56u:
 				SkinId = input.ReadInt32();
 				break;
 			}

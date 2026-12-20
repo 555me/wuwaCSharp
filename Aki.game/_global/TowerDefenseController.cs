@@ -39,15 +39,15 @@ public class TowerDefenseController : ActivityControllerBase
 
 		private void MoveNext()
 		{
-			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			bool result;
 			try
@@ -58,7 +58,7 @@ public class TowerDefenseController : ActivityControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_013a;
+					goto IL_013c;
 				}
 				InstanceDungeonEntranceModel instance = InstanceDungeonEntranceModel.Instance;
 				BattleTeamModel instance2 = BattleTeamModel.Instance;
@@ -70,7 +70,7 @@ public class TowerDefenseController : ActivityControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("instanceId", instanceId);
 					buffer[1] = ("RoleIdList", item);
-					instance3.Info((ELogModule)172, (ELogAuthor)10, "进入塔防副本", (ReadOnlySpan<(string, object)>)buffer);
+					instance3.Info((ELogModule)175, (ELogAuthor)10, "进入塔防副本", (ReadOnlySpan<(string, object)>)buffer);
 					val = InstanceDungeonController.Instance.PrewarTeamFightRequest(instanceId, item, instance.EntranceId, 0, null, TowerDefenseModel.Instance.GetProtocolPhantomIdList(item)).GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -79,12 +79,12 @@ public class TowerDefenseController : ActivityControllerBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEnterTowerDefense_003Ed__40>(ref val, ref this);
 						return;
 					}
-					goto IL_013a;
+					goto IL_013c;
 				}
-				Log.Instance.Error((ELogModule)172, (ELogAuthor)65, "进入副本失败，副本Id不存在", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
+				Log.Instance.Error((ELogModule)175, (ELogAuthor)65, "进入副本失败，副本Id不存在", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
 				result = false;
 				goto end_IL_0007;
-				IL_013a:
+				IL_013c:
 				result = val.GetResult();
 				end_IL_0007:;
 			}
@@ -262,7 +262,7 @@ public class TowerDefenseController : ActivityControllerBase
 				{
 					TowerDefenceRandListRequest val = TowerDefenceRandListRequest.Create();
 					val.Id = levelId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16075, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23544, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -287,7 +287,7 @@ public class TowerDefenseController : ActivityControllerBase
 					}
 					else if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29510);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15681);
 					}
 					else
 					{
@@ -359,7 +359,7 @@ public class TowerDefenseController : ActivityControllerBase
 				{
 					TowerDefenceSelfPassRequest val = TowerDefenceSelfPassRequest.Create();
 					val.Id = activityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15513, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17579, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -514,24 +514,24 @@ public class TowerDefenseController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20433, (Action<IMessage, CallbackStatus>)OnActivityInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18881, (Action<IMessage, CallbackStatus>)OnInstanceInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)19510, (Action<IMessage, CallbackStatus>)OnPhantomInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)21135, (Action<IMessage, CallbackStatus>)OnTowerDefenseBattleEndNotify);
-		Net.Instance.Register((ENotifyMessageId)29765, (Action<IMessage, CallbackStatus>)OnEnterInstNotify);
-		Net.Instance.Register((ENotifyMessageId)18859, (Action<IMessage, CallbackStatus>)OnRoleReviveNotify);
-		Net.Instance.Register((ENotifyMessageId)29503, (Action<IMessage, CallbackStatus>)OnPlayerReviveNotify);
+		Net.Instance.Register((ENotifyMessageId)22074, (Action<IMessage, CallbackStatus>)OnActivityInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)27362, (Action<IMessage, CallbackStatus>)OnInstanceInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29007, (Action<IMessage, CallbackStatus>)OnPhantomInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20624, (Action<IMessage, CallbackStatus>)OnTowerDefenseBattleEndNotify);
+		Net.Instance.Register((ENotifyMessageId)25133, (Action<IMessage, CallbackStatus>)OnEnterInstNotify);
+		Net.Instance.Register((ENotifyMessageId)22951, (Action<IMessage, CallbackStatus>)OnRoleReviveNotify);
+		Net.Instance.Register((ENotifyMessageId)26009, (Action<IMessage, CallbackStatus>)OnPlayerReviveNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20433);
-		Net.Instance.UnRegister((ENotifyMessageId)18881);
-		Net.Instance.UnRegister((ENotifyMessageId)19510);
-		Net.Instance.UnRegister((ENotifyMessageId)21135);
-		Net.Instance.UnRegister((ENotifyMessageId)29765);
-		Net.Instance.UnRegister((ENotifyMessageId)18859);
-		Net.Instance.UnRegister((ENotifyMessageId)29503);
+		Net.Instance.UnRegister((ENotifyMessageId)22074);
+		Net.Instance.UnRegister((ENotifyMessageId)27362);
+		Net.Instance.UnRegister((ENotifyMessageId)29007);
+		Net.Instance.UnRegister((ENotifyMessageId)20624);
+		Net.Instance.UnRegister((ENotifyMessageId)25133);
+		Net.Instance.UnRegister((ENotifyMessageId)22951);
+		Net.Instance.UnRegister((ENotifyMessageId)26009);
 	}
 
 	public override bool GetActivityLevelUnlockState(int levelId)
@@ -584,7 +584,7 @@ public class TowerDefenseController : ActivityControllerBase
 			Nullable config2 = ConfigTowerDefenceInstanceByInstanceId.GetConfig(num, true);
 			if (!config2.HasValue)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)65, "副本ID配置错误，无法在塔防副本配置中找到，请检查联机塔防表和副本表", new ReadOnlySpan<(string, object)>(("选中的副本ID", (object)num)));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)65, "副本ID配置错误，无法在塔防副本配置中找到，请检查联机塔防表和副本表", new ReadOnlySpan<(string, object)>(("选中的副本ID", (object)num)));
 			}
 			int num2;
 			if (config2.HasValue)
@@ -1023,7 +1023,7 @@ public class TowerDefenseController : ActivityControllerBase
 		Nullable config = ConfigTowerDefenceInstanceByInstanceId.GetConfig(instanceId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)172, (ELogAuthor)65, "副本ID与塔防副本表不对应", new ReadOnlySpan<(string, object)>(("InstanceId", (object)instanceId)));
+			Log.Instance.Error((ELogModule)175, (ELogAuthor)65, "副本ID与塔防副本表不对应", new ReadOnlySpan<(string, object)>(("InstanceId", (object)instanceId)));
 			return null;
 		}
 		Dictionary<int, ITowerDefenseParsedStageMessage> stageMapCache = instance.PhantomMessageCache.StageMapCache;
@@ -1037,7 +1037,7 @@ public class TowerDefenseController : ActivityControllerBase
 			ref(string, object) reference = ref buffer[1];
 			value = config.Value;
 			reference = ("TowerDefenseInstanceId", value.Id);
-			instance2.Error((ELogModule)172, (ELogAuthor)65, "指定塔防副本协议数据不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)175, (ELogAuthor)65, "指定塔防副本协议数据不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		double num = (double)value2.UnlockTime * TimeUtil.Instance.Millisecond - TimeUtil.Instance.GetServerTime();
@@ -1134,7 +1134,7 @@ public class TowerDefenseController : ActivityControllerBase
 		for (int i = num; i < 3; i++)
 		{
 			instance.ResetPhantomOwnerDataByIndex(i);
-			Log.Instance.Error((ELogModule)172, (ELogAuthor)65, "同步匹配数据时，队伍不足3人，所以将不足的数据重置", new ReadOnlySpan<(string, object)>(("第几个角色是空缺", (object)i)));
+			Log.Instance.Error((ELogModule)175, (ELogAuthor)65, "同步匹配数据时，队伍不足3人，所以将不足的数据重置", new ReadOnlySpan<(string, object)>(("第几个角色是空缺", (object)i)));
 		}
 	}
 
@@ -1200,7 +1200,7 @@ public class TowerDefenseController : ActivityControllerBase
 		{
 			val.Ids.Add(rewardId);
 		}
-		UniTaskExtensions.ContinueWith<IMessage>(Net.Instance.CallAsync((ERequestMessageId)18725, (IMessage)(object)val, 0), (Action<IMessage>)((IMessage msg) =>
+		UniTaskExtensions.ContinueWith<IMessage>(Net.Instance.CallAsync((ERequestMessageId)27446, (IMessage)(object)val, 0), (Action<IMessage>)((IMessage msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1232,7 +1232,7 @@ public class TowerDefenseController : ActivityControllerBase
 		{
 			val.Ids.Add(instanceId);
 		}
-		UniTaskExtensions.ContinueWith<IMessage>(Net.Instance.CallAsync((ERequestMessageId)23941, (IMessage)(object)val, 0), (Action<IMessage>)((IMessage msg) =>
+		UniTaskExtensions.ContinueWith<IMessage>(Net.Instance.CallAsync((ERequestMessageId)21808, (IMessage)(object)val, 0), (Action<IMessage>)((IMessage msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1282,7 +1282,7 @@ public class TowerDefenseController : ActivityControllerBase
 	{
 		TowerDefenceRankShowNameRequest val = TowerDefenceRankShowNameRequest.Create();
 		val.ShowName = isShowName;
-		Net.Instance.Call((ERequestMessageId)16285, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29068, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1293,7 +1293,7 @@ public class TowerDefenseController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29510);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15681);
 				}
 				else
 				{
@@ -1554,7 +1554,7 @@ public class TowerDefenseController : ActivityControllerBase
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		TowerDefenceChallengeQuitRequest val = TowerDefenceChallengeQuitRequest.Create();
-		UniTaskExtensions.ContinueWith<IMessage>(Net.Instance.CallAsync((ERequestMessageId)27718, (IMessage)(object)val, 0), (Action<IMessage>)((IMessage msg) =>
+		UniTaskExtensions.ContinueWith<IMessage>(Net.Instance.CallAsync((ERequestMessageId)17582, (IMessage)(object)val, 0), (Action<IMessage>)((IMessage msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1565,7 +1565,7 @@ public class TowerDefenseController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16362);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26714);
 				}
 				else
 				{
@@ -1744,7 +1744,7 @@ public class TowerDefenseController : ActivityControllerBase
 		ITowerDefensePhantomDataOwner ownerData = instance.GetOwnerData(value, roleCfgId);
 		if (ownerData == null)
 		{
-			Log.Instance.Error((ELogModule)172, (ELogAuthor)65, "自己选择声骸后，找不到自己的OwnerData，声骸ID不进行同步", new ReadOnlySpan<(string, object)>(("roleCfgId", (object)roleCfgId)));
+			Log.Instance.Error((ELogModule)175, (ELogAuthor)65, "自己选择声骸后，找不到自己的OwnerData，声骸ID不进行同步", new ReadOnlySpan<(string, object)>(("roleCfgId", (object)roleCfgId)));
 			return;
 		}
 		ownerData.PhantomId = instance.CurrentSelfPhantomIdInUiTemp;
@@ -1994,7 +1994,7 @@ public class TowerDefenseController : ActivityControllerBase
 
 	public List<SceneTeamItem> GetAllOwnSceneTeamItems()
 	{
-		return SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
+		return SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
 	}
 
 	public int GetSuitableStageId()

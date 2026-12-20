@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RoleTowerBranch : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? BranchTokenListCache;
+	private Dictionary<int, int>? BranchTokenListCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -223,13 +222,7 @@ public struct RoleTowerBranch : IFlatbufferObject
 	{
 		if (BranchTokenListCache == null)
 		{
-			BranchTokenListCache = BranchTokenListIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BranchTokenListCache = BranchTokenListIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetBranchTokenListFrozenDict()
-	{
-		EnsureBranchTokenListCacheIfNeeded();
-		return BranchTokenListCache;
 	}
 }

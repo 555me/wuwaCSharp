@@ -99,8 +99,14 @@ public enum ERedDotName
 	FunctionPhoneMsg,
 	[EnumStringMember("FunctionWeatherCentral")]
 	FunctionWeatherCentral,
+	[EnumStringMember("FunctionVehicle")]
+	FunctionVehicle,
+	[EnumStringMember("VehicleSwitch")]
+	VehicleSwitch,
 	[EnumStringMember("FunctionMotorDevelop")]
 	FunctionMotorDevelop,
+	[EnumStringMember("FunctionMechaDevelop")]
+	FunctionMechaDevelop,
 	[EnumStringMember("PhoneMsgChatItemRedDot")]
 	PhoneMsgChatItemRedDot,
 	[EnumStringMember("PhoneMsgChatPartnerRedDot")]
@@ -644,5 +650,39 @@ public enum ERedDotName
 	[EnumStringMember("RedDotSolarSchoolQuest")]
 	RedDotSolarSchoolQuest,
 	[EnumStringMember("RedDotSolarSchoolQuestItem")]
-	RedDotSolarSchoolQuestItem
+	RedDotSolarSchoolQuestItem,
+	[EnumStringMember("FunctionChronicle")]
+	FunctionChronicle,
+	[EnumStringMember("ChronicleFirstOpen")]
+	ChronicleFirstOpen,
+	[EnumStringMember("ChronicleNewZone")]
+	ChronicleNewZone,
+	[EnumStringMember("ChronicleNewZoneItem")]
+	ChronicleNewZoneItem,
+	[EnumStringMember("FunctionMainLineProgress")]
+	FunctionMainLineProgress,
+	[EnumStringMember("MechaModel")]
+	MechaModel,
+	[EnumStringMember("MechaAttributeTab")]
+	MechaAttributeTab,
+	[EnumStringMember("MechaLevelUp")]
+	MechaLevelUp,
+	[EnumStringMember("MechaDiyTab")]
+	MechaDiyTab,
+	[EnumStringMember("MechaSkillTab")]
+	MechaSkillTab,
+	[EnumStringMember("MechaSkillItem")]
+	MechaSkillItem,
+	[EnumStringMember("MechaStuntTab")]
+	MechaStuntTab,
+	[EnumStringMember("MechaFreeStunt")]
+	MechaFreeStunt,
+	[EnumStringMember("MechaFreeStuntItem")]
+	MechaFreeStuntItem,
+	[EnumStringMember("MechaDynamicStunt")]
+	MechaDynamicStunt,
+	[EnumStringMember("MechaDynamicStuntItem")]
+	MechaDynamicStuntItem,
+	[EnumStringMember("MechaSceneButton")]
+	MechaSceneButton
 }

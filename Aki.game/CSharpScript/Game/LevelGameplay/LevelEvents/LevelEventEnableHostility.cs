@@ -20,7 +20,7 @@ public class LevelEventEnableHostility : LevelEventBase
 		EnableHostility val = (EnableHostility)(object)((inParams is EnableHostility) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)34, "参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)34, "参数不合法", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}
@@ -31,7 +31,7 @@ public class LevelEventEnableHostility : LevelEventBase
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(entityId);
 			if (entityByPbDataId == null || !entityByPbDataId.Valid)
 			{
-				Log.Instance.Info((ELogModule)119, (ELogAuthor)34, "实体不存在 可能已被销毁", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+				Log.Instance.Info((ELogModule)122, (ELogAuthor)34, "实体不存在 可能已被销毁", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 			}
 			else if (!IsEnable)
 			{

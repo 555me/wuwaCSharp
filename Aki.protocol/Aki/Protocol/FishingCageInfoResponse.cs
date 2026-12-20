@@ -11,11 +11,11 @@ public sealed class FishingCageInfoResponse : IMessage<FishingCageInfoResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int FishCageInfoFieldNumber = 2;
+	public const int FishCageInfoFieldNumber = 14;
 
 	private OneFishCage fishCageInfo_;
 
@@ -151,15 +151,15 @@ public sealed class FishingCageInfoResponse : IMessage<FishingCageInfoResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (fishCageInfo_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)FishCageInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (fishCageInfo_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)FishCageInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class FishingCageInfoResponse : IMessage<FishingCageInfoResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 114u:
 				if (fishCageInfo_ == null)
 				{
 					FishCageInfo = new OneFishCage();
 				}
 				input.ReadMessage((IMessage)(object)FishCageInfo);
-				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

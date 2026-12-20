@@ -11,15 +11,15 @@ public sealed class BuildingLevelUpResponse : IMessage<BuildingLevelUpResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int BuildingInfoFieldNumber = 4;
+	public const int BuildingInfoFieldNumber = 10;
 
 	private BuildingInfo buildingInfo_;
 
-	public const int PeopleLikeFieldNumber = 15;
+	public const int PeopleLikeFieldNumber = 11;
 
 	private int peopleLike_;
 
@@ -178,19 +178,19 @@ public sealed class BuildingLevelUpResponse : IMessage<BuildingLevelUpResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (buildingInfo_ != null)
-		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)BuildingInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (buildingInfo_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)BuildingInfo);
 		}
 		if (PeopleLike != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(PeopleLike);
 		}
 		if (_unknownFields != null)
@@ -269,17 +269,17 @@ public sealed class BuildingLevelUpResponse : IMessage<BuildingLevelUpResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 16u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 82u:
 				if (buildingInfo_ == null)
 				{
 					BuildingInfo = new BuildingInfo();
 				}
 				input.ReadMessage((IMessage)(object)BuildingInfo);
 				break;
-			case 96u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 120u:
+			case 88u:
 				PeopleLike = input.ReadInt32();
 				break;
 			}

@@ -78,7 +78,7 @@ public class PlatformSdkWindowsGlobal : PlatformSdkBase
 		string text = JsonSerializer.Serialize(value, options);
 		Log instance = Log.Instance;
 		(string, object) reference = ("sdkJson", text ?? "");
-		instance.Info((ELogModule)113, (ELogAuthor)28, "OpenWebView", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)116, (ELogAuthor)28, "OpenWebView", new ReadOnlySpan<(string, object)>(in reference));
 		UKuroSDKManager.OpenWebView(title, url, isLandscape, transparent, webAccelerated, identifier, text ?? "");
 	}
 
@@ -97,7 +97,7 @@ public class PlatformSdkWindowsGlobal : PlatformSdkBase
 		string text = JsonSerializer.Serialize(value, options);
 		Log instance = Log.Instance;
 		(string, object) reference = ("sdkJson", text ?? "");
-		instance.Info((ELogModule)113, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)116, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(in reference));
 		return text;
 	}
 
@@ -115,7 +115,7 @@ public class PlatformSdkWindowsGlobal : PlatformSdkBase
 		initializePostWebViewParam.cdn = new string[1] { PublicUtil.Instance.GetNoticeBaseUrl() + "/gamenotice/" + PublicUtil.Instance.GetGameId() + "/" };
 		initializePostWebViewParam.serverId = currentSelectServerId;
 		string text = Json.Stringify((object)initializePostWebViewParam, (JsonSerializerOptions)null);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
 		UKuroSDKEventType val = (UKuroSDKEventType)10;
 		UKuroSDKManager.KuroSDKEvent(ref val, text);
 	}
@@ -166,7 +166,7 @@ public class PlatformSdkWindowsGlobal : PlatformSdkBase
 	public override void SdkSelectRole()
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报选择角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报选择角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string roleInfo = GetRoleInfo();
@@ -178,7 +178,7 @@ public class PlatformSdkWindowsGlobal : PlatformSdkBase
 	public override void SdkCreateRole()
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报创建新角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报创建新角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string createRoleInfo = GetCreateRoleInfo();
@@ -190,7 +190,7 @@ public class PlatformSdkWindowsGlobal : PlatformSdkBase
 	public override void SdkLevelUpRole()
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报角色升级", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报角色升级", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string roleInfo = GetRoleInfo();
@@ -309,7 +309,7 @@ public class PlatformSdkWindowsGlobal : PlatformSdkBase
 			Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
 		};
 		string text = JsonSerializer.Serialize(setFontParamWindows, options);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("data", (object)text)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("data", (object)text)));
 		UKuroSDKManager.SetFont(text);
 	}
 
@@ -361,7 +361,7 @@ public class PlatformSdkWindowsGlobal : PlatformSdkBase
 		if (windowsPaymentSt != null && windowsPaymentSt.error == 0)
 		{
 			arg = true;
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "OnPaymentCallBack Windows Success", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "OnPaymentCallBack Windows Success", default(ReadOnlySpan<(string, object)>));
 		}
 		paymentFunction(arg, strResult);
 	}

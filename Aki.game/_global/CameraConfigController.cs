@@ -79,6 +79,8 @@ public class CameraConfigController : CameraControllerBase
 
 	public bool ClimbCamera = true;
 
+	public bool DiveCamera = true;
+
 	private bool HasChangedConfig = true;
 
 	public Dictionary<CameraConfig, Dictionary<string, (float Value, bool IsEffect)>>? DebugSubCameraModifications;
@@ -91,12 +93,13 @@ public class CameraConfigController : CameraControllerBase
 		}
 		set
 		{
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 			if (SelfCharacterEntityInternal == value)
 			{
 				return;
 			}
+			Log.Instance.CheckDebug();
 			EntityHandle? selfCharacterEntityInternal = SelfCharacterEntityInternal;
 			if (selfCharacterEntityInternal != null && selfCharacterEntityInternal.Valid)
 			{
@@ -133,12 +136,13 @@ public class CameraConfigController : CameraControllerBase
 		}
 		set
 		{
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 			if (FloatCharacterEntityInternal == value)
 			{
 				return;
 			}
+			Log.Instance.CheckDebug();
 			EntityHandle? floatCharacterEntityInternal = FloatCharacterEntityInternal;
 			if (floatCharacterEntityInternal != null && floatCharacterEntityInternal.Valid)
 			{
@@ -192,6 +196,7 @@ public class CameraConfigController : CameraControllerBase
 				CurrentConfigList.Insert(value);
 				CurrentSubTagSet.Add(gameplayTagId);
 				UpdateFadeInConfig(value);
+				Log.Instance.CheckDebug();
 			}
 		}
 		else if (SubConfigs.TryGetValue(gameplayTagId, out value2) && CurrentSubTagSet.Contains(gameplayTagId) && !Camera.ContainsTag(gameplayTagId))
@@ -199,6 +204,7 @@ public class CameraConfigController : CameraControllerBase
 			CurrentConfigList.Remove(value2);
 			CurrentSubTagSet.Remove(gameplayTagId);
 			UpdateFadeOutConfig(value2);
+			Log.Instance.CheckDebug();
 		}
 	}
 
@@ -212,6 +218,7 @@ public class CameraConfigController : CameraControllerBase
 				CurrentConfigList.Insert(value);
 				CurrentAccompanyTagSet.Add(gameplayTagId);
 				UpdateFadeInConfig(value);
+				Log.Instance.CheckDebug();
 			}
 		}
 		else if (AccompanyConfigs.TryGetValue(gameplayTagId, out value2) && CurrentAccompanyTagSet.Contains(gameplayTagId) && !Camera.AccompanyContainsTag(gameplayTagId))
@@ -219,6 +226,7 @@ public class CameraConfigController : CameraControllerBase
 			CurrentConfigList.Remove(value2);
 			CurrentAccompanyTagSet.Remove(gameplayTagId);
 			UpdateFadeOutConfig(value2);
+			Log.Instance.CheckDebug();
 		}
 	}
 
@@ -795,6 +803,7 @@ public class CameraConfigController : CameraControllerBase
 				CurrentConfigList.Remove(cameraConfig);
 				CurrentSubTagSet.Remove(num);
 				UpdateFadeOutConfig(cameraConfig);
+				Log.Instance.CheckDebug();
 			}
 		}
 		foreach (KeyValuePair<int, CameraConfig> subConfig in SubConfigs)
@@ -807,6 +816,7 @@ public class CameraConfigController : CameraControllerBase
 				CurrentConfigList.Insert(cameraConfig2);
 				CurrentSubTagSet.Add(num2);
 				UpdateFadeInConfig(cameraConfig2);
+				Log.Instance.CheckDebug();
 			}
 		}
 	}
@@ -826,6 +836,7 @@ public class CameraConfigController : CameraControllerBase
 				CurrentConfigList.Remove(cameraConfig);
 				CurrentAccompanyTagSet.Remove(num);
 				UpdateFadeOutConfig(cameraConfig);
+				Log.Instance.CheckDebug();
 			}
 		}
 		foreach (KeyValuePair<int, CameraConfig> accompanyConfig in AccompanyConfigs)
@@ -838,6 +849,7 @@ public class CameraConfigController : CameraControllerBase
 				CurrentConfigList.Insert(cameraConfig2);
 				CurrentAccompanyTagSet.Add(num2);
 				UpdateFadeInConfig(cameraConfig2);
+				Log.Instance.CheckDebug();
 			}
 		}
 	}
@@ -1025,12 +1037,17 @@ public class CameraConfigController : CameraControllerBase
 		{
 			Camera.CameraClimbController.Unlock(this);
 		}
+		if (!DiveCamera)
+		{
+			Camera.CameraDiveController.Unlock(this);
+		}
 		AutoCamera = true;
 		ModifyCamera = true;
 		AdjustCamera = true;
 		FocusCamera = true;
 		SidestepCamera = true;
 		ClimbCamera = true;
+		DiveCamera = true;
 		Camera.CameraCollision.IsOpenBlend = true;
 	}
 
@@ -1051,6 +1068,7 @@ public class CameraConfigController : CameraControllerBase
 		Camera.CameraRunningController.SetConfigsCore(config.ExploreConfig, config.CurveExploreConfig);
 		Camera.CameraDialogueController.SetConfigsCore(config.DialogueConfig, config.CurveDialogueConfig);
 		Camera.CameraClimbController.SetConfigsCore(config.ClimbConfig, config.CurveClimbConfig);
+		Camera.CameraDiveController.SetConfigsCore(config.DiveConfig, config.CurveDiveConfig);
 		Camera.CameraGravityController.SetConfigsCore(config.GravityConfig, config.GravityCurveConfig);
 	}
 
@@ -1086,6 +1104,11 @@ public class CameraConfigController : CameraControllerBase
 			Camera.CameraClimbController.Lock(this);
 			ClimbCamera = false;
 		}
+		if (!config.EnableDiveCamera)
+		{
+			Camera.CameraDiveController.Lock(this);
+			DiveCamera = false;
+		}
 		Camera.CameraCollision.IsOpenBlend = config.IsOpenMainLoop;
 	}
 
@@ -1102,6 +1125,7 @@ public class CameraConfigController : CameraControllerBase
 		Camera.CameraRunningController.ResetDefaultConfig();
 		Camera.CameraDialogueController.ResetDefaultConfig();
 		Camera.CameraClimbController.ResetDefaultConfig();
+		Camera.CameraDiveController.ResetDefaultConfig();
 		Camera.CameraGravityController.ResetDefaultConfig();
 	}
 
@@ -1228,6 +1252,9 @@ public class CameraConfigController : CameraControllerBase
 		case "ClimbCamera":
 			value = ClimbCamera;
 			return true;
+		case "DiveCamera":
+			value = DiveCamera;
+			return true;
 		case "HasChangedConfig":
 			value = HasChangedConfig;
 			return true;
@@ -1241,12 +1268,12 @@ public class CameraConfigController : CameraControllerBase
 
 	public override void SetMember(string key, object value)
 	{
-		//IL_046b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0475: Expected Obj, but got Unknown
-		//IL_04fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0504: Expected Obj, but got Unknown
-		//IL_03c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d0: Expected Obj, but got Unknown
+		//IL_0488: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0492: Expected Obj, but got Unknown
+		//IL_0517: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0521: Expected Obj, but got Unknown
+		//IL_03e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ed: Expected Obj, but got Unknown
 		switch (key)
 		{
 		case "ConfigsCache":
@@ -1356,6 +1383,9 @@ public class CameraConfigController : CameraControllerBase
 		case "ClimbCamera":
 			ClimbCamera = (bool)value;
 			break;
+		case "DiveCamera":
+			DiveCamera = (bool)value;
+			break;
 		case "HasChangedConfig":
 			HasChangedConfig = (bool)value;
 			break;
@@ -1404,6 +1434,7 @@ public class CameraConfigController : CameraControllerBase
 		yield return ("FocusCamera", FocusCamera);
 		yield return ("SidestepCamera", SidestepCamera);
 		yield return ("ClimbCamera", ClimbCamera);
+		yield return ("DiveCamera", DiveCamera);
 		yield return ("HasChangedConfig", HasChangedConfig);
 		yield return ("DebugSubCameraModifications", DebugSubCameraModifications);
 		foreach (var item in base.MemberIter())

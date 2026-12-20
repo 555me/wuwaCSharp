@@ -133,7 +133,7 @@ public class RoleQteComponent : EntityComponent
 			{
 				ParamType = ETeamParamType.EntityId
 			});
-			if (teamItem != null && teamItem.IsMyRole() && !teamItem.IsControl())
+			if (teamItem != null && teamItem.IsMyRole() && !teamItem.IsControl() && !teamItem.IsAiControl())
 			{
 				TeamComponent.DisableRoleWithEffect();
 			}
@@ -186,6 +186,11 @@ public class RoleQteComponent : EntityComponent
 		if (FormationDataController.Instance.IsBattleMulti())
 		{
 			if (component2.IsAutonomousProxy)
+			{
+				return false;
+			}
+			CreatureDataComponent component3 = ((Entity)goDownPlayerHandle.Entity).GetComponent<CreatureDataComponent>();
+			if (((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().IsMecha() || component3.IsMecha())
 			{
 				return false;
 			}
@@ -706,7 +711,7 @@ public class RoleQteComponent : EntityComponent
 		val.UpEntityId = CreatureModel.Instance.GetCreatureDataId(((ObjectBase)((EntityComponent)this).Entity).Id);
 		val.QteId = UGASBPLibrary.FnvHash(QteTagRowName);
 		long num = CombatMessageModel.Instance.GenMessageId();
-		CombatNet.Instance.Send((EPushMessageId)16952, ((EntityComponent)this).Entity, (IMessage)(object)val, null, num);
+		CombatNet.Instance.Send((EPushMessageId)23122, ((EntityComponent)this).Entity, (IMessage)(object)val, null, num);
 		return num;
 	}
 

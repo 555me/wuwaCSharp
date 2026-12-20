@@ -145,7 +145,7 @@ public class WaterBoxTransportBehavior : IPathDrivenActorBehavior, IStaticVariab
 						TeleportModel instance = TeleportModel.Instance;
 						if (instance != null && instance.IsTeleport)
 						{
-							Log.Instance.Error((ELogModule)342, (ELogAuthor)101, "[WaterBoxTransportBehavior] 切轨时已有传送进行中", new ReadOnlySpan<(string, object)>(("PbDataId", (object)waterBoxTransportBehavior.OwnerPbDataId)));
+							Log.Instance.Error((ELogModule)345, (ELogAuthor)101, "[WaterBoxTransportBehavior] 切轨时已有传送进行中", new ReadOnlySpan<(string, object)>(("PbDataId", (object)waterBoxTransportBehavior.OwnerPbDataId)));
 							result = false;
 						}
 						else
@@ -348,7 +348,7 @@ public class WaterBoxTransportBehavior : IPathDrivenActorBehavior, IStaticVariab
 				item = val2.GetName();
 			}
 			reference = ("ActorClass", item);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[WaterBoxTransportBehavior] Actor未配置水匣运输箱行为Tag", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[WaterBoxTransportBehavior] Actor未配置水匣运输箱行为Tag", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		BP_WaterBox_PhantomBox_C bP_WaterBox_PhantomBox_C = actor as BP_WaterBox_PhantomBox_C;
@@ -447,7 +447,7 @@ public class WaterBoxTransportBehavior : IPathDrivenActorBehavior, IStaticVariab
 			int num = ItemMaterialManager.Instance.AddMaterialData(StagnationMaterialActor, asset);
 			if (num < 0)
 			{
-				Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[WaterBoxTransportBehavior] 凝滞材质控制器挂载失败", new ReadOnlySpan<(string, object)>(("PbDataId", (object)OwnerPbDataId)));
+				Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[WaterBoxTransportBehavior] 凝滞材质控制器挂载失败", new ReadOnlySpan<(string, object)>(("PbDataId", (object)OwnerPbDataId)));
 			}
 			else
 			{
@@ -537,7 +537,7 @@ public class WaterBoxTransportBehavior : IPathDrivenActorBehavior, IStaticVariab
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", OwnerPbDataId);
 				buffer[1] = ("Path", TrailEffectPath);
-				instance2.Warn((ELogModule)342, (ELogAuthor)101, "[WaterBoxTransportBehavior] 拖尾特效生成失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Warn((ELogModule)345, (ELogAuthor)101, "[WaterBoxTransportBehavior] 拖尾特效生成失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -581,7 +581,7 @@ public class WaterBoxTransportBehavior : IPathDrivenActorBehavior, IStaticVariab
 		AActor val = runtimeData.OwnerEntity.GetComponent<BaseActorComponent>()?.Owner;
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[WaterBoxTransportBehavior] 找不到spawner实体Actor，箱子受击无法归属", new ReadOnlySpan<(string, object)>(("PbDataId", (object)OwnerPbDataId)));
+			Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[WaterBoxTransportBehavior] 找不到spawner实体Actor，箱子受击无法归属", new ReadOnlySpan<(string, object)>(("PbDataId", (object)OwnerPbDataId)));
 		}
 		else
 		{

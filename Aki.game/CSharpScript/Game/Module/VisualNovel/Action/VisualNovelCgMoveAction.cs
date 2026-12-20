@@ -93,7 +93,7 @@ public sealed class VisualNovelCgMoveAction : VisualNovelAction
 					}
 					goto IL_01e2;
 				}
-				Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说 CgMove 缺少 TargetTransform", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说 CgMove 缺少 TargetTransform", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_01e2:
 				UCurveFloat result = val.GetResult();

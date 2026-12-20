@@ -33,6 +33,8 @@ public class PayShopGoodsData
 
 	public int BuyLimit;
 
+	public int BuyLimitGroup;
+
 	public int OnceBuyLimit;
 
 	public int BoughtCount;
@@ -115,6 +117,12 @@ public class PayShopGoodsData
 
 	public long ShowEndTime;
 
+	public bool ShowBuyCondition;
+
+	public int BuyConditionCurrent;
+
+	public int BuyConditionTarget;
+
 	public void Phrase(PayShopItem data)
 	{
 		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
@@ -147,7 +155,7 @@ public class PayShopGoodsData
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("goodsId", Id);
 				buffer[1] = ("activityId", activityId);
-				instance.Warn((ELogModule)65, (ELogAuthor)72, "活动商品对应的活动数据为空", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)67, (ELogAuthor)72, "活动商品对应的活动数据为空", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			EndTime = activityById.EndShowTime;
@@ -170,6 +178,9 @@ public class PayShopGoodsData
 		ConfirmLimitCount = data.ConfirmLimitCount;
 		ShowBeginTime = data.ShowBeginTime;
 		ShowEndTime = data.ShowEndTime;
+		ShowBuyCondition = data.ShowBuyCondition;
+		BuyConditionCurrent = data.BuyConditionCurrent;
+		BuyConditionTarget = data.BuyConditionTarget;
 		ShowAfterSoldOut = data.SoldoutShowInShop;
 		NeedRemind = data.IsRemind;
 		StageImage = data.StageImage;
@@ -338,6 +349,7 @@ public class PayShopGoodsData
 		Locked = data.IsLock;
 		CanBuy = data.IsCanBuy;
 		BuyLimit = data.BuyLimit;
+		BuyLimitGroup = data.BuyLimitGroup;
 		BoughtCount = data.BoughtCount;
 		Price.Id = data.PayId;
 		BeginTime = data.BeginTime;
@@ -537,6 +549,21 @@ public class PayShopGoodsData
 		return BuyLimit > 0;
 	}
 
+	public bool HasBuyLimitGroup()
+	{
+		return BuyLimitGroup > 0;
+	}
+
+	public int GetGroupBoughtCount()
+	{
+		return PayGiftModel.Instance.GetGroupBoughtCount(BuyLimitGroup);
+	}
+
+	public int GetGroupRemainingCount()
+	{
+		return BuyLimit - GetGroupBoughtCount();
+	}
+
 	public bool HasOnceBuyLimit()
 	{
 		return OnceBuyLimit > 0;
@@ -710,7 +737,7 @@ public class PayShopGoodsData
 			buffer[0] = ("goodsId", Id);
 			buffer[1] = ("versionGroupId", VersionGroupId);
 			buffer[2] = ("updateType", UpdateType);
-			instance.Warn((ELogModule)65, (ELogAuthor)106, "版本礼包不应同时配置周期刷新", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)67, (ELogAuthor)106, "版本礼包不应同时配置周期刷新", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

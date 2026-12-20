@@ -93,7 +93,7 @@ public class FloroRanchDungeonEndlessSettleView : UiViewBase
 					}
 					goto IL_00e1;
 				}
-				Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "弗洛洛牧场副本成功结算界面参数错误", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "弗洛洛牧场副本成功结算界面参数错误", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00e1:
 				val.GetResult();

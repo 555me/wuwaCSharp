@@ -102,7 +102,7 @@ public class TsTaskNpcDismountVehicle : TsTaskAbortImmediatelyBase, IUnrealUObje
 		int? ridingVehicle = NpcVehicleRiderController.Instance.GetRidingVehicle(NpcEntityId);
 		if (!ridingVehicle.HasValue)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:NPC未绑定任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:NPC未绑定任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 			return;
 		}
@@ -114,7 +114,7 @@ public class TsTaskNpcDismountVehicle : TsTaskAbortImmediatelyBase, IUnrealUObje
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", NpcEntityId);
 			buffer[1] = ("VehicleEntityId", ridingVehicle);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 		}
 		else
@@ -157,7 +157,7 @@ public class TsTaskNpcDismountVehicle : TsTaskAbortImmediatelyBase, IUnrealUObje
 		Entity val = EntitySystem.Instance.Get(NpcEntityId);
 		if (val == null || !val.Active)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:NPC实体失效", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:NPC实体失效", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)NpcEntityId)));
 			NpcVehicleRiderController.Instance.ReleaseVehicle(NpcEntityId);
 			Finish(bSuccess: false);
 			return;
@@ -169,7 +169,7 @@ public class TsTaskNpcDismountVehicle : TsTaskAbortImmediatelyBase, IUnrealUObje
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", NpcEntityId);
 			buffer[1] = ("VehicleEntityId", VehicleEntityId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:载具实体失效", (ReadOnlySpan<(string, object)>)buffer);
 			NpcVehicleRiderController.Instance.NotifyRideEntityInvalid(VehicleEntityId);
 			Finish(bSuccess: false);
 		}
@@ -179,7 +179,7 @@ public class TsTaskNpcDismountVehicle : TsTaskAbortImmediatelyBase, IUnrealUObje
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("NpcEntityId", NpcEntityId);
 			buffer2[1] = ("VehicleEntityId", VehicleEntityId);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:下车超时", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:下车超时", (ReadOnlySpan<(string, object)>)buffer2);
 			Finish(bSuccess: false);
 		}
 		else
@@ -202,7 +202,7 @@ public class TsTaskNpcDismountVehicle : TsTaskAbortImmediatelyBase, IUnrealUObje
 						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 						buffer3[0] = ("NpcEntityId", NpcEntityId);
 						buffer3[1] = ("VehicleEntityId", VehicleEntityId);
-						instance3.Error((ELogModule)243, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:解绑NPC与载具失败", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Error((ELogModule)246, (ELogAuthor)104, "[TsTaskNpcDismountVehicle] 失败:解绑NPC与载具失败", (ReadOnlySpan<(string, object)>)buffer3);
 						Finish(bSuccess: false);
 					}
 					else

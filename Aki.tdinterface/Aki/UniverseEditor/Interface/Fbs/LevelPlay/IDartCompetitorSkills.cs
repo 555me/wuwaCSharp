@@ -47,11 +47,6 @@ public struct IDartCompetitorSkills : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDartCompetitorSkills GetRootAsIDartCompetitorSkills(ByteBuffer _bb)
 	{
 		return GetRootAsIDartCompetitorSkills(_bb, default);
@@ -73,67 +68,5 @@ public struct IDartCompetitorSkills : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDartCompetitorSkills> CreateIDartCompetitorSkills(FlatBufferBuilder builder, int Mode301Skill = 0, int Mode501Skill = 0, int Mode701Skill = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddMode701Skill(builder, Mode701Skill);
-		AddMode501Skill(builder, Mode501Skill);
-		AddMode301Skill(builder, Mode301Skill);
-		return EndIDartCompetitorSkills(builder);
-	}
-
-	public static void StartIDartCompetitorSkills(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddMode301Skill(FlatBufferBuilder builder, int mode301Skill)
-	{
-		builder.AddInt(0, mode301Skill, 0);
-	}
-
-	public static void AddMode501Skill(FlatBufferBuilder builder, int mode501Skill)
-	{
-		builder.AddInt(1, mode501Skill, 0);
-	}
-
-	public static void AddMode701Skill(FlatBufferBuilder builder, int mode701Skill)
-	{
-		builder.AddInt(2, mode701Skill, 0);
-	}
-
-	public static Offset<IDartCompetitorSkills> EndIDartCompetitorSkills(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDartCompetitorSkills>(builder.EndTable());
-	}
-
-	public IDartCompetitorSkillsT UnPack()
-	{
-		IDartCompetitorSkillsT dartCompetitorSkillsT = new IDartCompetitorSkillsT();
-		UnPackTo(dartCompetitorSkillsT);
-		return dartCompetitorSkillsT;
-	}
-
-	public void UnPackTo(IDartCompetitorSkillsT _o)
-	{
-		_o.Mode301Skill = Mode301Skill;
-		_o.Mode501Skill = Mode501Skill;
-		_o.Mode701Skill = Mode701Skill;
-	}
-
-	public static Offset<IDartCompetitorSkills> Pack(FlatBufferBuilder builder, IDartCompetitorSkillsT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDartCompetitorSkills(builder, _o.Mode301Skill, _o.Mode501Skill, _o.Mode701Skill);
 	}
 }

@@ -9,10 +9,15 @@ public class PhotoThing
 
 	public EMissionGetType? Type;
 
-	public PhotoThing(EntityPhotoBehaviorNode? behaviorNode, List<PhotoMission>? missions, EMissionGetType? type)
+	public int RangeEntity;
+
+	public int CollectOrder;
+
+	public PhotoThing(EntityPhotoBehaviorNode? behaviorNode, List<PhotoMission>? missions, EMissionGetType? type, int rangeEntity)
 	{
 		BehaviorNode = behaviorNode;
 		PhotoMissions = missions;
 		Type = type;
+		RangeEntity = rangeEntity;
 	}
 }

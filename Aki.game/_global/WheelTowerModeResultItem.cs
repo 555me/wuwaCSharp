@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -30,24 +29,24 @@ public class WheelTowerModeResultItem : GridProxyAbstract<NewTowerLevelRecordPb>
 
 		private void MoveNext()
 		{
-			//IL_031c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0314: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0319: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0321: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0329: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0201: Unknown result type (might be due to invalid IL or missing references)
 			//IL_020a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0304: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0306: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fe: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0223: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0228: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0231: Unknown result type (might be due to invalid IL or missing references)
@@ -70,7 +69,7 @@ public class WheelTowerModeResultItem : GridProxyAbstract<NewTowerLevelRecordPb>
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0338;
+					goto IL_0330;
 				}
 				Nullable levelConfigById = WheelTowerConfig.Instance.GetLevelConfigById(data.LevelId);
 				if (levelConfigById.HasValue)
@@ -158,7 +157,7 @@ public class WheelTowerModeResultItem : GridProxyAbstract<NewTowerLevelRecordPb>
 					}
 					if (wheelTowerModeResultItem.TeamLayout != null)
 					{
-						UniTask val3 = wheelTowerModeResultItem.TeamLayout.RefreshByDataAsync(new _003C_003Ez__ReadOnlyArray<NewTowerTeamRecordPb>(((IEnumerable<NewTowerTeamRecordPb>)data.NewTowerTeamRecordPbs).ToArray()));
+						UniTask val3 = wheelTowerModeResultItem.TeamLayout.RefreshByDataAsync(NoLinq.ToArray<NewTowerTeamRecordPb>((IEnumerable<NewTowerTeamRecordPb>)data.NewTowerTeamRecordPbs));
 						val = val3.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -167,11 +166,11 @@ public class WheelTowerModeResultItem : GridProxyAbstract<NewTowerLevelRecordPb>
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAsync_003Ed__3>(ref val, ref this);
 							return;
 						}
-						goto IL_0338;
+						goto IL_0330;
 					}
 				}
 				goto end_IL_000e;
-				IL_0338:
+				IL_0330:
 				val.GetResult();
 				end_IL_000e:;
 			}

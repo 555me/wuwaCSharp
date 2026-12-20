@@ -174,7 +174,7 @@ public class LanguageSettingViewBase<T> : UiViewBase where T : LanguageToggleBas
 		buffer[2] = ("languageCode", audioCodeById);
 		buffer[3] = ("updaterStatus", updater?.Status);
 		buffer[4] = ("isToggled", flag);
-		instance.Info((ELogModule)247, (ELogAuthor)96, "[语音下载] DoRefreshScrollView", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)96, "[语音下载] DoRefreshScrollView", (ReadOnlySpan<(string, object)>)buffer);
 		T val = CreateToggle(uiItem, (int)index, flag);
 		if (val == null)
 		{
@@ -195,7 +195,7 @@ public class LanguageSettingViewBase<T> : UiViewBase where T : LanguageToggleBas
 
 	protected virtual T? CreateToggle(UUIItem uiItem, int index, bool isToggled)
 	{
-		Log.Instance.Error((ELogModule)126, (ELogAuthor)65, "必须重写CreateToggle", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)129, (ELogAuthor)65, "必须重写CreateToggle", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 

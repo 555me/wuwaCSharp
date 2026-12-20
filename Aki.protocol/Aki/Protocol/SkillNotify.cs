@@ -11,11 +11,11 @@ public sealed class SkillNotify : IMessage<SkillNotify>, IMessage, IEquatable<Sk
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UseSkillInfoFieldNumber = 7;
+	public const int UseSkillInfoFieldNumber = 4;
 
 	private UseSkillInformation useSkillInfo_;
 
-	public const int SkillNodeInfosFieldNumber = 6;
+	public const int SkillNodeInfosFieldNumber = 3;
 
 	private SkillNodeInfo skillNodeInfos_;
 
@@ -153,12 +153,12 @@ public sealed class SkillNotify : IMessage<SkillNotify>, IMessage, IEquatable<Sk
 	{
 		if (skillNodeInfos_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)SkillNodeInfos);
 		}
 		if (useSkillInfo_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)UseSkillInfo);
 		}
 		if (_unknownFields != null)
@@ -233,14 +233,14 @@ public sealed class SkillNotify : IMessage<SkillNotify>, IMessage, IEquatable<Sk
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 26u:
 				if (skillNodeInfos_ == null)
 				{
 					SkillNodeInfos = new SkillNodeInfo();
 				}
 				input.ReadMessage((IMessage)(object)SkillNodeInfos);
 				break;
-			case 58u:
+			case 34u:
 				if (useSkillInfo_ == null)
 				{
 					UseSkillInfo = new UseSkillInformation();

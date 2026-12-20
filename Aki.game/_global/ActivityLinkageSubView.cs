@@ -412,7 +412,7 @@ public class ActivityLinkageSubView : ActivitySubViewBase
 		ActivityLinkageUrl value = UrlConfig.Value;
 		if (string.IsNullOrEmpty(value.LinkUrl))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)72, "联动页链接为空", new ReadOnlySpan<(string, object)>(("tabId", (object)TabId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)72, "联动页链接为空", new ReadOnlySpan<(string, object)>(("tabId", (object)TabId)));
 			return;
 		}
 		string text = PublicUtil.Instance.OverridePackageId ?? KuroSdkController.Instance.GetPackageId();
@@ -448,7 +448,7 @@ public class ActivityLinkageSubView : ActivitySubViewBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("url", text2);
 		buffer[1] = ("是否为国内包体", isNational);
-		instance2.Info((ELogModule)199, (ELogAuthor)72, "联动页打开链接", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)202, (ELogAuthor)72, "联动页打开链接", (ReadOnlySpan<(string, object)>)buffer);
 		LinkageClickGoEvent linkageClickGoEvent = new LinkageClickGoEvent();
 		linkageClickGoEvent.i_activity_id = ActivityData.Id;
 		linkageClickGoEvent.i_activity_type = (int)ActivityData.Type;

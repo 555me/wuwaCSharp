@@ -11,11 +11,11 @@ public sealed class LevelPlayOpenResponse : IMessage<LevelPlayOpenResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int LevelPlayIdFieldNumber = 6;
+	public const int LevelPlayIdFieldNumber = 15;
 
 	private int levelPlayId_;
 
@@ -151,15 +151,15 @@ public sealed class LevelPlayOpenResponse : IMessage<LevelPlayOpenResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (LevelPlayId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(LevelPlayId);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (LevelPlayId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(LevelPlayId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class LevelPlayOpenResponse : IMessage<LevelPlayOpenResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				LevelPlayId = input.ReadInt32();
-				break;
-			case 72u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 120u:
+				LevelPlayId = input.ReadInt32();
 				break;
 			}
 		}

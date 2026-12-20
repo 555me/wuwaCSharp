@@ -270,6 +270,8 @@ public class CharacterActionComponent : EntityComponent
 
 		public float time1;
 
+		public bool overrideVelocityDuringCatapult;
+
 		private CharacterCatapultComponent _003CcatapultComp_003E5__2;
 
 		private Awaiter<bool> _003C_003Eu__1;
@@ -343,7 +345,7 @@ public class CharacterActionComponent : EntityComponent
 				CatapultToTargetResult catapultResult = CatapultResult;
 				ActionUtils.CalcCatapultToTargetConfigByTime(characterActionComponent.ActorComp.ActorLocationProxy, targetLocation, locationOffset, time1, actorGravityDirectProxy, characterActionComponent.ActorComp.ActorForwardProxy, catapultResult);
 				_003CcatapultComp_003E5__2.SetConfig(catapultResult.Time1, catapultResult.StartPoint, catapultResult.MiddlePoint, catapultResult.EndPoint, string.Empty, catapultResult.GravityMagnitude, catapultResult.EndRotator, actorGravityDirectProxy);
-				_003CcatapultComp_003E5__2.StartCatapult();
+				_003CcatapultComp_003E5__2.StartCatapult(null, overrideVelocityDuringCatapult);
 				result = true;
 				end_IL_000e:;
 			}
@@ -935,7 +937,7 @@ public class CharacterActionComponent : EntityComponent
 			val.States.AddRange((IEnumerable<int>)states);
 			if (val.States.Count > 600)
 			{
-				Log.Instance.Error((ELogModule)130, (ELogAuthor)20, "RequestSitDownAction同步数据过大", new ReadOnlySpan<(string, object)>(("States", (object)val.States)));
+				Log.Instance.Error((ELogModule)133, (ELogAuthor)20, "RequestSitDownAction同步数据过大", new ReadOnlySpan<(string, object)>(("States", (object)val.States)));
 			}
 		}
 		if (specialStates != null)
@@ -1221,11 +1223,11 @@ public class CharacterActionComponent : EntityComponent
 	}
 
 	[AsyncStateMachine(typeof(_003CStartCatapultToTargetByTime_003Ed__96))]
-	public UniTask<bool> StartCatapultToTargetByTime(Vector targetLocation, Vector locationOffset, float time1, int skillId = 0)
+	public UniTask<bool> StartCatapultToTargetByTime(Vector targetLocation, Vector locationOffset, float time1, int skillId = 0, bool overrideVelocityDuringCatapult = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		_003CStartCatapultToTargetByTime_003Ed__96 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
@@ -1233,6 +1235,7 @@ public class CharacterActionComponent : EntityComponent
 		obj.locationOffset = locationOffset;
 		obj.time1 = time1;
 		obj.skillId = skillId;
+		obj.overrideVelocityDuringCatapult = overrideVelocityDuringCatapult;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CStartCatapultToTargetByTime_003Ed__96>(ref obj);
 		return obj._003C_003Et__builder.Task;
@@ -1365,7 +1368,7 @@ public class CharacterActionComponent : EntityComponent
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("Role", ActorComp?.CreatureData.GetPbDataId());
-				instance.Error((ELogModule)130, (ELogAuthor)43, "角色没有信仰之跃技能", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)133, (ELogAuthor)43, "角色没有信仰之跃技能", new ReadOnlySpan<(string, object)>(in reference));
 			}
 		}
 	}

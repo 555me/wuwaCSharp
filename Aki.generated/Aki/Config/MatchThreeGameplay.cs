@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct MatchThreeGameplay : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? EnviromentsCache;
+	private Dictionary<int, int>? EnviromentsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -339,13 +338,7 @@ public struct MatchThreeGameplay : IFlatbufferObject
 	{
 		if (EnviromentsCache == null)
 		{
-			EnviromentsCache = EnviromentsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			EnviromentsCache = EnviromentsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetEnviromentsFrozenDict()
-	{
-		EnsureEnviromentsCacheIfNeeded();
-		return EnviromentsCache;
 	}
 }

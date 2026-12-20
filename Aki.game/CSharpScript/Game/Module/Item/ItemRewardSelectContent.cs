@@ -17,7 +17,7 @@ internal class ItemRewardSelectContent : UiPanelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__16 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__18 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -54,7 +54,7 @@ internal class ItemRewardSelectContent : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__16>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val2, ref this);
 						return;
 					}
 				}
@@ -97,7 +97,7 @@ internal class ItemRewardSelectContent : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayCloseSequenceAsync_003Ed__31 : IAsyncStateMachine
+	private struct _003CPlayCloseSequenceAsync_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -132,7 +132,7 @@ internal class ItemRewardSelectContent : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayCloseSequenceAsync_003Ed__31>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayCloseSequenceAsync_003Ed__34>(ref val2, ref this);
 						return;
 					}
 				}
@@ -175,7 +175,7 @@ internal class ItemRewardSelectContent : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayStartSequenceAsync_003Ed__30 : IAsyncStateMachine
+	private struct _003CPlayStartSequenceAsync_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -210,7 +210,7 @@ internal class ItemRewardSelectContent : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayStartSequenceAsync_003Ed__30>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayStartSequenceAsync_003Ed__33>(ref val2, ref this);
 						return;
 					}
 				}
@@ -277,6 +277,8 @@ internal class ItemRewardSelectContent : UiPanelBase
 
 	private int GiftPackageId;
 
+	private bool IsPreview;
+
 	private readonly List<int> CurrentRewardList = new List<int>();
 
 	private ResonantChainOptionLimitInfo? LimitInfo;
@@ -294,6 +296,11 @@ internal class ItemRewardSelectContent : UiPanelBase
 	public void SetOnConfirmButtonCallBack(Action<int, int> callback)
 	{
 		OnConfirmButtonCallBack = callback;
+	}
+
+	public void SetPreviewMode(bool isPreview)
+	{
+		IsPreview = isPreview;
 	}
 
 	protected override void OnRegisterComponent()
@@ -323,17 +330,17 @@ internal class ItemRewardSelectContent : UiPanelBase
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__16))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__18))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__16 obj = default;
+		_003COnBeforeStartAsync_003Ed__18 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__16>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__18>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -418,7 +425,7 @@ internal class ItemRewardSelectContent : UiPanelBase
 		{
 			return;
 		}
-		if (IfHaveRoleCallBackItemNeedRole(num) && IfCanResonant(num))
+		if (IfHaveRoleCallBackItemNeedRole(num) && (IsPreview || IfCanResonant(num)))
 		{
 			int[] resonantItemRoleId = RoleModel.Instance.GetResonantItemRoleId(num);
 			if (resonantItemRoleId != null && resonantItemRoleId.Length != 0)
@@ -437,6 +444,11 @@ internal class ItemRewardSelectContent : UiPanelBase
 
 	private void RefreshInActiveItem()
 	{
+		if (IsPreview)
+		{
+			GetItem(5).SetUIActive(false);
+			return;
+		}
 		int itemId = CurrentRewardList[CurrentSelectIndex];
 		if (IfHaveRoleCallBackItemNeedRole(itemId) && IfCanResonant(itemId))
 		{
@@ -497,10 +509,21 @@ internal class ItemRewardSelectContent : UiPanelBase
 				RefreshRoleSpine();
 				RefreshRoleDescribe();
 				PlaySelectSequence();
+				RefreshPreviewConfirmButton();
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)51, (ELogAuthor)28, "找不到礼包配置", new ReadOnlySpan<(string, object)>(("GiftPackageId", (object)giftPackageId)));
+		Log.Instance.Error((ELogModule)53, (ELogAuthor)28, "找不到礼包配置", new ReadOnlySpan<(string, object)>(("GiftPackageId", (object)giftPackageId)));
+	}
+
+	private void RefreshPreviewConfirmButton()
+	{
+		if (IsPreview)
+		{
+			ButtonItem?.SetActive(visibility: true);
+			ButtonItem?.SetEnableClick(state: false);
+			ButtonItem?.SetLocalTextNew("SummonPreviewIng");
+		}
 	}
 
 	private void RefreshRoleSpine()
@@ -537,31 +560,31 @@ internal class ItemRewardSelectContent : UiPanelBase
 		UiSequencePlayerInstance.PlaySequencePurely("SwitchOut");
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayStartSequenceAsync_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CPlayStartSequenceAsync_003Ed__33))]
 	public UniTask PlayStartSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayStartSequenceAsync_003Ed__30 obj = default;
+		_003CPlayStartSequenceAsync_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayStartSequenceAsync_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayStartSequenceAsync_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayCloseSequenceAsync_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CPlayCloseSequenceAsync_003Ed__34))]
 	public UniTask PlayCloseSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayCloseSequenceAsync_003Ed__31 obj = default;
+		_003CPlayCloseSequenceAsync_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayCloseSequenceAsync_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayCloseSequenceAsync_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

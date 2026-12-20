@@ -10,7 +10,7 @@ namespace UnrealEngine;
 [UnrealStructLayout(80, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 80)]
 public class UCameraModifier : UObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 2656)]
+	[StructLayout(LayoutKind.Explicit, Size = 2672)]
 	protected ref struct __BlueprintModifyPostProcess_FunctionParams
 	{
 		[FieldOffset(0)]

@@ -15,7 +15,7 @@ public sealed class DragonPoolConfResponse : IMessage<DragonPoolConfResponse>, I
 
 	private ErrorCode errorCode_;
 
-	public const int DragonPoolConfFieldNumber = 7;
+	public const int DragonPoolConfFieldNumber = 2;
 
 	private DragonPoolConf dragonPoolConf_;
 
@@ -153,7 +153,7 @@ public sealed class DragonPoolConfResponse : IMessage<DragonPoolConfResponse>, I
 	{
 		if (dragonPoolConf_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)DragonPoolConf);
 		}
 		if (ErrorCode != ErrorCode.Success)
@@ -229,7 +229,7 @@ public sealed class DragonPoolConfResponse : IMessage<DragonPoolConfResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 18u:
 				if (dragonPoolConf_ == null)
 				{
 					DragonPoolConf = new DragonPoolConf();

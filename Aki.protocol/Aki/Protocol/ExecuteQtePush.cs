@@ -11,15 +11,15 @@ public sealed class ExecuteQtePush : IMessage<ExecuteQtePush>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DownEntityIdFieldNumber = 8;
+	public const int DownEntityIdFieldNumber = 7;
 
 	private long downEntityId_;
 
-	public const int UpEntityIdFieldNumber = 14;
+	public const int UpEntityIdFieldNumber = 12;
 
 	private long upEntityId_;
 
-	public const int QteIdFieldNumber = 13;
+	public const int QteIdFieldNumber = 1;
 
 	private int qteId_;
 
@@ -178,19 +178,19 @@ public sealed class ExecuteQtePush : IMessage<ExecuteQtePush>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DownEntityId != 0L)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt64(DownEntityId);
-		}
 		if (QteId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(QteId);
+		}
+		if (DownEntityId != 0L)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt64(DownEntityId);
 		}
 		if (UpEntityId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(UpEntityId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ExecuteQtePush : IMessage<ExecuteQtePush>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				DownEntityId = input.ReadInt64();
-				break;
-			case 104u:
+			case 8u:
 				QteId = input.ReadInt32();
 				break;
-			case 112u:
+			case 56u:
+				DownEntityId = input.ReadInt64();
+				break;
+			case 96u:
 				UpEntityId = input.ReadInt64();
 				break;
 			}

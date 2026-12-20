@@ -13,13 +13,13 @@ public sealed class PhantomVicePolishResponse : IMessage<PhantomVicePolishRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomSubPropFieldNumber = 6;
+	public const int PhantomSubPropFieldNumber = 11;
 
-	private static readonly FieldCodec<PhantomPropInfo> _repeated_phantomSubProp_codec = FieldCodec.ForMessage<PhantomPropInfo>(50u, PhantomPropInfo.Parser);
+	private static readonly FieldCodec<PhantomPropInfo> _repeated_phantomSubProp_codec = FieldCodec.ForMessage<PhantomPropInfo>(90u, PhantomPropInfo.Parser);
 
 	private readonly RepeatedField<PhantomPropInfo> phantomSubProp_ = new RepeatedField<PhantomPropInfo>();
 
@@ -142,12 +142,12 @@ public sealed class PhantomVicePolishResponse : IMessage<PhantomVicePolishRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		phantomSubProp_.WriteTo(ref output, _repeated_phantomSubProp_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
+		phantomSubProp_.WriteTo(ref output, _repeated_phantomSubProp_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PhantomVicePolishResponse : IMessage<PhantomVicePolishRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				phantomSubProp_.AddEntriesFrom(ref input, _repeated_phantomSubProp_codec);
-				break;
-			case 72u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 90u:
+				phantomSubProp_.AddEntriesFrom(ref input, _repeated_phantomSubProp_codec);
 				break;
 			}
 		}

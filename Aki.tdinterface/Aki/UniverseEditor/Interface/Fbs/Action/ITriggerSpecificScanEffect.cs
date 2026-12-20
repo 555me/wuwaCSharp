@@ -21,11 +21,6 @@ public struct ITriggerSpecificScanEffect : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITriggerSpecificScanEffect GetRootAsITriggerSpecificScanEffect(ByteBuffer _bb)
 	{
 		return GetRootAsITriggerSpecificScanEffect(_bb, default);
@@ -67,71 +62,5 @@ public struct ITriggerSpecificScanEffect : IFlatbufferObject
 	public IFlyingFeatherScanEffect ScanEffectAsIFlyingFeatherScanEffect()
 	{
 		return this.ScanEffect<IFlyingFeatherScanEffect>().Value;
-	}
-
-	public static Offset<ITriggerSpecificScanEffect> CreateITriggerSpecificScanEffect(FlatBufferBuilder builder, TSpecificScanEffect ScanEffect_type = TSpecificScanEffect.NONE, int ScanEffectOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddScanEffect(builder, ScanEffectOffset);
-		AddScanEffectType(builder, ScanEffect_type);
-		return EndITriggerSpecificScanEffect(builder);
-	}
-
-	public static void StartITriggerSpecificScanEffect(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddScanEffectType(FlatBufferBuilder builder, TSpecificScanEffect scanEffectType)
-	{
-		builder.AddByte(0, (byte)scanEffectType, (byte)0);
-	}
-
-	public static void AddScanEffect(FlatBufferBuilder builder, int scanEffectOffset)
-	{
-		builder.AddOffset(1, scanEffectOffset, 0);
-	}
-
-	public static Offset<ITriggerSpecificScanEffect> EndITriggerSpecificScanEffect(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITriggerSpecificScanEffect>(builder.EndTable());
-	}
-
-	public ITriggerSpecificScanEffectT UnPack()
-	{
-		ITriggerSpecificScanEffectT triggerSpecificScanEffectT = new ITriggerSpecificScanEffectT();
-		UnPackTo(triggerSpecificScanEffectT);
-		return triggerSpecificScanEffectT;
-	}
-
-	public void UnPackTo(ITriggerSpecificScanEffectT _o)
-	{
-		_o.ScanEffect = new TSpecificScanEffectUnion();
-		_o.ScanEffect.Type = ScanEffectType;
-		switch (ScanEffectType)
-		{
-		case TSpecificScanEffect.IChargeSlashScanEffect:
-			_o.ScanEffect.Value = (this.ScanEffect<IChargeSlashScanEffect>().HasValue ? this.ScanEffect<IChargeSlashScanEffect>().Value.UnPack() : null);
-			break;
-		case TSpecificScanEffect.IFlyingFeatherScanEffect:
-			_o.ScanEffect.Value = (this.ScanEffect<IFlyingFeatherScanEffect>().HasValue ? this.ScanEffect<IFlyingFeatherScanEffect>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ITriggerSpecificScanEffect> Pack(FlatBufferBuilder builder, ITriggerSpecificScanEffectT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TSpecificScanEffect scanEffect_type = ((_o.ScanEffect != null) ? _o.ScanEffect.Type : TSpecificScanEffect.NONE);
-		int scanEffectOffset = ((_o.ScanEffect != null) ? TSpecificScanEffectUnion.Pack(builder, _o.ScanEffect) : 0);
-		return CreateITriggerSpecificScanEffect(builder, scanEffect_type, scanEffectOffset);
 	}
 }

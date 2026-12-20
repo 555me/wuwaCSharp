@@ -568,7 +568,7 @@ public class PlotTransitionView(UiViewInfo info) : UiViewBase(info)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("timberId", valueOrDefault);
 		buffer[1] = ("universalToneId", universalToneId);
-		instance.Warn((ELogModule)112, (ELogAuthor)27, "通用语气配置无法获取，策划检查配置", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)115, (ELogAuthor)27, "通用语气配置无法获取，策划检查配置", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void PlayTalkInterjection(Interjection config)

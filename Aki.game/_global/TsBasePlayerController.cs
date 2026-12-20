@@ -745,7 +745,7 @@ public class TsBasePlayerController : ABasePlayerController, IUnrealUObject, IUn
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		if (ActionHandleClass == TSubclassOf<TsActionHandle>.op_Implicit((UClass)null))
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)10, "当前Controller中的ActionHandleClass不存在", new ReadOnlySpan<(string, object)>(("ControllerName", (object)this)));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)10, "当前Controller中的ActionHandleClass不存在", new ReadOnlySpan<(string, object)>(("ControllerName", (object)this)));
 			return null;
 		}
 		TsActionHandle tsActionHandle = new TsActionHandle();
@@ -885,7 +885,7 @@ public class TsBasePlayerController : ABasePlayerController, IUnrealUObject, IUn
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		if (AxisHandleClass == TSubclassOf<TsAxisHandle>.op_Implicit((UClass)null))
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)10, "当前Controller中的AxisHandleClass不存在", new ReadOnlySpan<(string, object)>(("ControllerName", (object)this)));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)10, "当前Controller中的AxisHandleClass不存在", new ReadOnlySpan<(string, object)>(("ControllerName", (object)this)));
 			return null;
 		}
 		TsAxisHandle tsAxisHandle = new TsAxisHandle();

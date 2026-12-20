@@ -52,7 +52,7 @@ public class PersonalCardView : UiViewBase
 		PersonalInfoData = OpenParam as PersonalInfoData;
 		if (PersonalInfoData == null)
 		{
-			Log.Instance.Error((ELogModule)64, (ELogAuthor)59, "PersonalCardView Invalid OpenParam", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)66, (ELogAuthor)59, "PersonalCardView Invalid OpenParam", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ConfirmBtn = new ButtonItem(((ULGUIBehaviour)GetButton(9)).RootUIComp.Get());

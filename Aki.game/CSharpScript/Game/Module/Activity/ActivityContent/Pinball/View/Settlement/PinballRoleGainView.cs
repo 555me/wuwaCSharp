@@ -102,7 +102,7 @@ public class PinballRoleGainView : UiViewBase
 					}
 					goto IL_0107;
 				}
-				Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)pinballRoleGainView.OpenParam.RoleId)));
+				Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)pinballRoleGainView.OpenParam.RoleId)));
 				goto end_IL_000e;
 				IL_0195:
 				val.GetResult();
@@ -221,7 +221,7 @@ public class PinballRoleGainView : UiViewBase
 		Nullable pinballRoleConfigById = PinballConfig.Instance.GetPinballRoleConfigById(OpenParam.RoleId);
 		if (!pinballRoleConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)OpenParam.RoleId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "星弹奇游角色配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)OpenParam.RoleId)));
 			return;
 		}
 		RoleConfig instance = RoleConfig.Instance;
@@ -232,7 +232,7 @@ public class PinballRoleGainView : UiViewBase
 			Log instance2 = Log.Instance;
 			value = pinballRoleConfigById.Value;
 			(string, object) reference = ("RoleId", value.RoleId);
-			instance2.Error((ELogModule)332, (ELogAuthor)88, "角色表角色配置不存在", new ReadOnlySpan<(string, object)>(in reference));
+			instance2.Error((ELogModule)335, (ELogAuthor)88, "角色表角色配置不存在", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else
 		{

@@ -34,6 +34,12 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 
 	private int teamScore_;
 
+	public const int BurnRoleIdsFieldNumber = 5;
+
+	private static readonly FieldCodec<int> _repeated_burnRoleIds_codec = FieldCodec.ForInt32(42u);
+
+	private readonly RepeatedField<int> burnRoleIds_ = new RepeatedField<int>();
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<TeamChallengeInfo> Parser => _parser;
@@ -82,6 +88,10 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<int> BurnRoleIds => burnRoleIds_;
+
 	public static TeamChallengeInfo Create()
 	{
 		return new TeamChallengeInfo();
@@ -102,6 +112,7 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 		buffIds_ = other.buffIds_.Clone();
 		lastMonsterInfoPreview_ = ((other.lastMonsterInfoPreview_ != null) ? other.lastMonsterInfoPreview_.Clone() : null);
 		teamScore_ = other.teamScore_;
+		burnRoleIds_ = other.burnRoleIds_.Clone();
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -147,6 +158,10 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 		{
 			return false;
 		}
+		if (!burnRoleIds_.Equals(other.burnRoleIds_))
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -165,6 +180,7 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 		{
 			num ^= TeamScore.GetHashCode();
 		}
+		num ^= ((object)burnRoleIds_).GetHashCode();
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -202,6 +218,7 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 			output.WriteRawTag((byte)32);
 			output.WriteInt32(TeamScore);
 		}
+		burnRoleIds_.WriteTo(ref output, _repeated_burnRoleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -223,6 +240,7 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(TeamScore);
 		}
+		num += burnRoleIds_.CalculateSize(_repeated_burnRoleIds_codec);
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -252,6 +270,7 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 		{
 			TeamScore = other.TeamScore;
 		}
+		burnRoleIds_.Add((IEnumerable<int>)other.burnRoleIds_);
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
@@ -290,6 +309,10 @@ public sealed class TeamChallengeInfo : IMessage<TeamChallengeInfo>, IMessage, I
 				break;
 			case 32u:
 				TeamScore = input.ReadInt32();
+				break;
+			case 40u:
+			case 42u:
+				burnRoleIds_.AddEntriesFrom(ref input, _repeated_burnRoleIds_codec);
 				break;
 			}
 		}

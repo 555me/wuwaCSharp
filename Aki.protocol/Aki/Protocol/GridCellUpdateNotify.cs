@@ -11,11 +11,11 @@ public sealed class GridCellUpdateNotify : IMessage<GridCellUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsAddFieldNumber = 8;
+	public const int IsAddFieldNumber = 15;
 
 	private bool isAdd_;
 
-	public const int LevelGridDataFieldNumber = 6;
+	public const int LevelGridDataFieldNumber = 2;
 
 	private LevelGridPbData levelGridData_;
 
@@ -153,12 +153,12 @@ public sealed class GridCellUpdateNotify : IMessage<GridCellUpdateNotify>, IMess
 	{
 		if (levelGridData_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)LevelGridData);
 		}
 		if (IsAdd)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(IsAdd);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class GridCellUpdateNotify : IMessage<GridCellUpdateNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 18u:
 				if (levelGridData_ == null)
 				{
 					LevelGridData = new LevelGridPbData();
 				}
 				input.ReadMessage((IMessage)(object)LevelGridData);
 				break;
-			case 64u:
+			case 120u:
 				IsAdd = input.ReadBool();
 				break;
 			}

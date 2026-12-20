@@ -2,7 +2,8 @@ namespace CSharpScript.Game.Module.ComboTimeline;
 
 public enum EReplayPhase
 {
-	CountingDown,
+	Preparing,
 	Replaying,
-	Finished
+	Finished,
+	Paused
 }

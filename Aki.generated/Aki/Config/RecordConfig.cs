@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct RecordConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? LimitParamsCache;
+	private Dictionary<string, string>? LimitParamsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -135,13 +134,7 @@ public struct RecordConfig : IFlatbufferObject
 	{
 		if (LimitParamsCache == null)
 		{
-			LimitParamsCache = LimitParamsIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			LimitParamsCache = LimitParamsIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetLimitParamsFrozenDict()
-	{
-		EnsureLimitParamsCacheIfNeeded();
-		return LimitParamsCache;
 	}
 }

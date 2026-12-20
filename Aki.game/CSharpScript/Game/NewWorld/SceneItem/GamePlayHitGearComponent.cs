@@ -215,7 +215,7 @@ public class GamePlayHitGearComponent : EntityComponent
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)30, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)30, "[SceneItemPatrolComponent.OnInit] SceneItemPatrolComponent初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SceneItemHitComp = ((EntityComponent)this).Entity.GetComponent<SceneItemHitComponent>();
@@ -316,7 +316,7 @@ public class GamePlayHitGearComponent : EntityComponent
 			{
 				if (result != true)
 				{
-					Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[GamePlayHitGearComponent.RegisterMoveCondition] WaitEntity失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[GamePlayHitGearComponent.RegisterMoveCondition] WaitEntity失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -340,7 +340,7 @@ public class GamePlayHitGearComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer[1] = ("ConditionEntityPbDataId", entityByPbDataId2.PbDataId);
-				instance.Error((ELogModule)74, (ELogAuthor)40, "[GamePlayHitGearComponent.TryRegisterMoveCondition] 监听的实体缺少tagComp", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "[GamePlayHitGearComponent.TryRegisterMoveCondition] 监听的实体缺少tagComp", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			new List<int>(entityCondition.TagListeners.Keys);
@@ -473,7 +473,7 @@ public class GamePlayHitGearComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("SplineMoveParam", SplineMoveParam);
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[GamePlayHitGearComponent.StartPatrol] 样条移动开始失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[GamePlayHitGearComponent.StartPatrol] 样条移动开始失败", (ReadOnlySpan<(string, object)>)buffer);
 			MovementSyncComp?.SetEnableMovementSync(enable: false, "GamePlayHitGearComponent StartPatrol Failed");
 		}
 	}
@@ -631,11 +631,11 @@ public class GamePlayHitGearComponent : EntityComponent
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("FrontFrameHitPartBuffer", FrontFrameHitPartBuffer);
 					buffer2[1] = ("BackFrameHitPartBuffer", BackFrameHitPartBuffer);
-					instance3.Error((ELogModule)81, (ELogAuthor)80, "打击机关部位命中缓冲区为undefined", (ReadOnlySpan<(string, object)>)buffer2);
+					instance3.Error((ELogModule)83, (ELogAuthor)80, "打击机关部位命中缓冲区为undefined", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "打击机关部位命中合并请求(结束)", new ReadOnlySpan<(string, object)>(("FrontFrameHitPartBuffer", (object)FrontFrameHitPartBuffer)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "打击机关部位命中合并请求(结束)", new ReadOnlySpan<(string, object)>(("FrontFrameHitPartBuffer", (object)FrontFrameHitPartBuffer)));
 					HandleHitGearRequest(hitData, bulletTypes, FrontFrameHitPartBuffer);
 					FrontFrameHitPartBuffer.Clear();
 					List<string> backFrameHitPartBuffer = BackFrameHitPartBuffer;
@@ -646,7 +646,7 @@ public class GamePlayHitGearComponent : EntityComponent
 				}
 			}), (Stat)null, (string)null);
 			AddNextFrameCallback = false;
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "打击机关部位命中合并请求(开始)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "打击机关部位命中合并请求(开始)", default(ReadOnlySpan<(string, object)>));
 		}
 		Nullable hitPart = hitData.HitPart;
 		if (hitPart.HasValue)
@@ -656,7 +656,7 @@ public class GamePlayHitGearComponent : EntityComponent
 			buffer[0] = ("HitPart", hitData.HitPart);
 			buffer[1] = ("CurrentFrame", CurrentFrame);
 			buffer[2] = ("Time.Frame", Time.Instance.Frame);
-			instance.Info((ELogModule)81, (ELogAuthor)80, "打击机关部位命中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)80, "打击机关部位命中", (ReadOnlySpan<(string, object)>)buffer);
 			List<string> list = ((CurrentFrame + 1 == Time.Instance.Frame) ? BackFrameHitPartBuffer : FrontFrameHitPartBuffer);
 			if (list.Count <= 10)
 			{
@@ -666,7 +666,7 @@ public class GamePlayHitGearComponent : EntityComponent
 			{
 				Log instance2 = Log.Instance;
 				(string, object) reference = ("PbDataId", ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-				instance2.Error((ELogModule)81, (ELogAuthor)80, "打击机关部位单次命中部位数量超过最大限制, 需要检查配置", new ReadOnlySpan<(string, object)>(in reference));
+				instance2.Error((ELogModule)83, (ELogAuthor)80, "打击机关部位单次命中部位数量超过最大限制, 需要检查配置", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			if (CurrentFrame + 1 != Time.Instance.Frame)
 			{
@@ -691,17 +691,17 @@ public class GamePlayHitGearComponent : EntityComponent
 			{
 				if ((int)response.ErrorCode == 700111)
 				{
-					Log.Instance.Warn((ELogModule)81, (ELogAuthor)32, "靶机关已完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)83, (ELogAuthor)32, "靶机关已完成", default(ReadOnlySpan<(string, object)>));
 				}
 				else if ((int)response.ErrorCode == 700106)
 				{
-					Log.Instance.Warn((ELogModule)81, (ELogAuthor)32, "靶机关不存在", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)83, (ELogAuthor)32, "靶机关不存在", default(ReadOnlySpan<(string, object)>));
 				}
 				else if ((int)response.ErrorCode != 0)
 				{
 					if ((int)response.ErrorCode != 700204)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)15616);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)18402);
 					}
 				}
 				else

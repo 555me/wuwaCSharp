@@ -70,7 +70,7 @@ public class SceneItemAttachTargetComponent : EntityComponent
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-				instance.Error((ELogModule)74, (ELogAuthor)7, "[SceneItemAttachTargetComponent]附加目标配置无效，请联系对应策划检查配置", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)76, (ELogAuthor)7, "[SceneItemAttachTargetComponent]附加目标配置无效，请联系对应策划检查配置", new ReadOnlySpan<(string, object)>(in reference));
 				return true;
 			}
 		}
@@ -133,7 +133,7 @@ public class SceneItemAttachTargetComponent : EntityComponent
 				{
 					Log instance2 = Log.Instance;
 					(string, object) reference2 = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-					instance2.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemAttachTargetComponent] Invalid ActorRefConfig", new ReadOnlySpan<(string, object)>(in reference2));
+					instance2.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemAttachTargetComponent] Invalid ActorRefConfig", new ReadOnlySpan<(string, object)>(in reference2));
 					return false;
 				}
 				TargetActorRef = array[1] + "." + array[2];
@@ -149,7 +149,7 @@ public class SceneItemAttachTargetComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)7, "[SceneItemAttachTargetComponent] Invalid ActorComp", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)7, "[SceneItemAttachTargetComponent] Invalid ActorComp", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		if (IsOnMoveWithSplineEndAttachTiming())
@@ -159,7 +159,7 @@ public class SceneItemAttachTargetComponent : EntityComponent
 			{
 				Log instance2 = Log.Instance;
 				(string, object) reference2 = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-				instance2.Error((ELogModule)74, (ELogAuthor)7, "[SceneItemAttachTargetComponent] Invalid MoveComp", new ReadOnlySpan<(string, object)>(in reference2));
+				instance2.Error((ELogModule)76, (ELogAuthor)7, "[SceneItemAttachTargetComponent] Invalid MoveComp", new ReadOnlySpan<(string, object)>(in reference2));
 				return false;
 			}
 		}
@@ -172,7 +172,7 @@ public class SceneItemAttachTargetComponent : EntityComponent
 		{
 			Log instance3 = Log.Instance;
 			(string, object) reference3 = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-			instance3.Error((ELogModule)74, (ELogAuthor)7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", new ReadOnlySpan<(string, object)>(in reference3));
+			instance3.Error((ELogModule)76, (ELogAuthor)7, "[SceneItemAttachTargetComponent] Invalid DynamicAttachComp", new ReadOnlySpan<(string, object)>(in reference3));
 			return false;
 		}
 		return true;
@@ -258,7 +258,7 @@ public class SceneItemAttachTargetComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId:", CreatureDataComp?.GetPbDataId());
 			buffer[1] = ("SplineEntityId", (onMoveWithSplineEndAttachTiming != null) ? new int?(onMoveWithSplineEndAttachTiming.SplineEntityId) : ((int?)null));
-			instance.Error((ELogModule)74, (ELogAuthor)7, "[SceneItemAttachTargetComponent] OnMoveWithSplineEnd AttachTiming SplineEntityId invalid", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)7, "[SceneItemAttachTargetComponent] OnMoveWithSplineEnd AttachTiming SplineEntityId invalid", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		UpdateLastSplineMoveTaskId();
@@ -320,7 +320,7 @@ public class SceneItemAttachTargetComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)7, "[SceneItemAttachTargetComponent] SceneItemActor invalid", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)7, "[SceneItemAttachTargetComponent] SceneItemActor invalid", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		EntityHandle? getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
@@ -339,7 +339,7 @@ public class SceneItemAttachTargetComponent : EntityComponent
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("PbDataId:", CreatureDataComp?.GetPbDataId());
-			instance2.Error((ELogModule)74, (ELogAuthor)7, "[SceneItemAttachTargetComponent] SpecialRuleSwordRail target actor invalid", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)76, (ELogAuthor)7, "[SceneItemAttachTargetComponent] SpecialRuleSwordRail target actor invalid", new ReadOnlySpan<(string, object)>(in reference2));
 		}
 		else
 		{

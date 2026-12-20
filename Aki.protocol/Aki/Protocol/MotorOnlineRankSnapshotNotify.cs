@@ -13,17 +13,17 @@ public sealed class MotorOnlineRankSnapshotNotify : IMessage<MotorOnlineRankSnap
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 15;
+	public const int InstIdFieldNumber = 5;
 
 	private int instId_;
 
-	public const int SnapShotVersionFieldNumber = 7;
+	public const int SnapShotVersionFieldNumber = 2;
 
 	private int snapShotVersion_;
 
-	public const int MotorOnlinePlayerInfoListFieldNumber = 8;
+	public const int MotorOnlinePlayerInfoListFieldNumber = 15;
 
-	private static readonly FieldCodec<MotorOnlineRankPlayerInfo> _repeated_motorOnlinePlayerInfoList_codec = FieldCodec.ForMessage<MotorOnlineRankPlayerInfo>(66u, MotorOnlineRankPlayerInfo.Parser);
+	private static readonly FieldCodec<MotorOnlineRankPlayerInfo> _repeated_motorOnlinePlayerInfoList_codec = FieldCodec.ForMessage<MotorOnlineRankPlayerInfo>(122u, MotorOnlineRankPlayerInfo.Parser);
 
 	private readonly RepeatedField<MotorOnlineRankPlayerInfo> motorOnlinePlayerInfoList_ = new RepeatedField<MotorOnlineRankPlayerInfo>();
 
@@ -171,15 +171,15 @@ public sealed class MotorOnlineRankSnapshotNotify : IMessage<MotorOnlineRankSnap
 	{
 		if (SnapShotVersion != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SnapShotVersion);
 		}
-		motorOnlinePlayerInfoList_.WriteTo(ref output, _repeated_motorOnlinePlayerInfoList_codec);
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(InstId);
 		}
+		motorOnlinePlayerInfoList_.WriteTo(ref output, _repeated_motorOnlinePlayerInfoList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class MotorOnlineRankSnapshotNotify : IMessage<MotorOnlineRankSnap
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 16u:
 				SnapShotVersion = input.ReadInt32();
 				break;
-			case 66u:
-				motorOnlinePlayerInfoList_.AddEntriesFrom(ref input, _repeated_motorOnlinePlayerInfoList_codec);
-				break;
-			case 120u:
+			case 40u:
 				InstId = input.ReadInt32();
+				break;
+			case 122u:
+				motorOnlinePlayerInfoList_.AddEntriesFrom(ref input, _repeated_motorOnlinePlayerInfoList_codec);
 				break;
 			}
 		}

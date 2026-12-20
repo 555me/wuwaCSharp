@@ -101,12 +101,12 @@ public class BulletLogicCurveMovementController : BulletLogicController<LogicDat
 		AActor val4 = ActorSystem.Instance.Get(splineTrace.ClassStackOnlyPtr, val3, (AActor)null, true);
 		if (!ObjectUtils.IsValid((UObject)(object)val4))
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "加载的Spline为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "加载的Spline为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!(val4 is BP_BasePathLineBullet_C bP_BasePathLineBullet_C))
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "加载的Spline不是BP_BasePathLineBullet_C类型", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "加载的Spline不是BP_BasePathLineBullet_C类型", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SplineComp = bP_BasePathLineBullet_C.Spline;

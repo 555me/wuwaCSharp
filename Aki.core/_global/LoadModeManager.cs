@@ -129,7 +129,7 @@ public class LoadModeManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("OldLoadMode", LoadMode);
 			buffer[1] = ("NewLoadMode", newLoadMode);
-			instance.Info((ELogModule)82, (ELogAuthor)40, "[LoadModeManager] UpdateLoadMode", buffer);
+			instance.Info((ELogModule)84, (ELogAuthor)40, "[LoadModeManager] UpdateLoadMode", buffer);
 			GetHandlerByLoadMode(LoadMode).ExitMode((UObject)(object)Info.Instance.GameInstance);
 			LoadMode = newLoadMode;
 			GetHandlerByLoadMode(newLoadMode).EnterMode((UObject)(object)Info.Instance.GameInstance);
@@ -153,7 +153,7 @@ public class LoadModeManager : Singleton
 		DisableLoadModeResetTimer();
 		LoadModeResetTimerHandle = TimerSystem.GameplayTimeInstance.Delay((float _) =>
 		{
-			Log.Instance.Error((ELogModule)82, (ELogAuthor)40, "[LoadModeManager] 长时间处于限时LoadMode中，触发超时重置保底", ("LoadMode", (object)LoadMode));
+			Log.Instance.Error((ELogModule)84, (ELogAuthor)40, "[LoadModeManager] 长时间处于限时LoadMode中，触发超时重置保底", ("LoadMode", (object)LoadMode));
 			DisableLoadModeResetTimer();
 			ClearReasonAndResetLoadMode("LoadModeManager内部超时重置保底");
 		}, timeLimit, null, "LoadModeResetTimer", needCheckMaxInterval: false);
@@ -179,11 +179,11 @@ public class LoadModeManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("LoadMode", mode);
 		buffer[1] = ("Reason", reason);
-		instance.Info((ELogModule)82, (ELogAuthor)40, "[LoadModeManager] SetLoadModeByReason", buffer);
+		instance.Info((ELogModule)84, (ELogAuthor)40, "[LoadModeManager] SetLoadModeByReason", buffer);
 		ELoadMode eLoadMode = mode;
 		if (mode == ELoadMode.None)
 		{
-			Log.Instance.Error((ELogModule)82, (ELogAuthor)40, "[LoadModeManager] SetLoadModeByReason时发现传入了不允许外部设置的LoadMode，自动转为InGame", ("Reason", (object)reason));
+			Log.Instance.Error((ELogModule)84, (ELogAuthor)40, "[LoadModeManager] SetLoadModeByReason时发现传入了不允许外部设置的LoadMode，自动转为InGame", ("Reason", (object)reason));
 			eLoadMode = ELoadMode.InGame;
 		}
 		if (eLoadMode == ELoadMode.InGame)
@@ -195,7 +195,7 @@ public class LoadModeManager : Singleton
 				buffer2[0] = ("TargetLoadMode", eLoadMode);
 				buffer2[1] = ("CurrentLoadMode", ReasonToLoadMode.GetValueOrDefault(reason, ELoadMode.None));
 				buffer2[2] = ("Reason", reason);
-				instance2.Error((ELogModule)82, (ELogAuthor)40, "[LoadModeManager] SetLoadModeByReason时发现不成对", buffer2);
+				instance2.Error((ELogModule)84, (ELogAuthor)40, "[LoadModeManager] SetLoadModeByReason时发现不成对", buffer2);
 			}
 			ReasonToLoadMode.Remove(reason);
 		}
@@ -225,7 +225,7 @@ public class LoadModeManager : Singleton
 			buffer[0] = ("DebugReason", debugReason);
 			buffer[1] = ("CurrentLoadMode", GetLoadMode());
 			buffer[2] = ("CurrentReasonMap", ReasonToLoadMode);
-			instance.Warn((ELogModule)82, (ELogAuthor)40, "[LoadModeManager] 调用了特殊接口清除所有设置LoadMode的原因并重置LoadMode", buffer);
+			instance.Warn((ELogModule)84, (ELogAuthor)40, "[LoadModeManager] 调用了特殊接口清除所有设置LoadMode的原因并重置LoadMode", buffer);
 		}
 		ReasonToLoadMode.Clear();
 		CheckAndUpdateLoadMode();

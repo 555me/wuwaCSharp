@@ -11,11 +11,11 @@ public sealed class GravityGearRequest : IMessage<GravityGearRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityConfIdFieldNumber = 14;
+	public const int EntityConfIdFieldNumber = 1;
 
 	private int entityConfId_;
 
-	public const int GravityGearOperateFieldNumber = 2;
+	public const int GravityGearOperateFieldNumber = 9;
 
 	private GravityGearOperate gravityGearOperate_;
 
@@ -151,15 +151,15 @@ public sealed class GravityGearRequest : IMessage<GravityGearRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (GravityGearOperate != GravityGearOperate.InActive)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)GravityGearOperate);
-		}
 		if (EntityConfId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(EntityConfId);
+		}
+		if (GravityGearOperate != GravityGearOperate.InActive)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)GravityGearOperate);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GravityGearRequest : IMessage<GravityGearRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				GravityGearOperate = (GravityGearOperate)input.ReadEnum();
-				break;
-			case 112u:
+			case 8u:
 				EntityConfId = input.ReadInt32();
+				break;
+			case 72u:
+				GravityGearOperate = (GravityGearOperate)input.ReadEnum();
 				break;
 			}
 		}

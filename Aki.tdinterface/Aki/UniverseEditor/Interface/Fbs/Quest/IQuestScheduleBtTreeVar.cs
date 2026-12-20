@@ -48,11 +48,6 @@ public struct IQuestScheduleBtTreeVar : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestScheduleBtTreeVar GetRootAsIQuestScheduleBtTreeVar(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestScheduleBtTreeVar(_bb, default);
@@ -109,102 +104,5 @@ public struct IQuestScheduleBtTreeVar : IFlatbufferObject
 	public ISystemVarRef VarAsISystemVarRef()
 	{
 		return this.Var<ISystemVarRef>().Value;
-	}
-
-	public static Offset<IQuestScheduleBtTreeVar> CreateIQuestScheduleBtTreeVar(FlatBufferBuilder builder, EQuestScheduleType Type = EQuestScheduleType.None, TVarRef Var_type = TVarRef.NONE, int VarOffset = 0, Offset<IWordArtConfig> ShowAsWordArtOffset = default(Offset<IWordArtConfig>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddShowAsWordArt(builder, ShowAsWordArtOffset);
-		AddVar(builder, VarOffset);
-		AddVarType(builder, Var_type);
-		AddType(builder, Type);
-		return EndIQuestScheduleBtTreeVar(builder);
-	}
-
-	public static void StartIQuestScheduleBtTreeVar(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EQuestScheduleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddVarType(FlatBufferBuilder builder, TVarRef varType)
-	{
-		builder.AddByte(1, (byte)varType, (byte)0);
-	}
-
-	public static void AddVar(FlatBufferBuilder builder, int varOffset)
-	{
-		builder.AddOffset(2, varOffset, 0);
-	}
-
-	public static void AddShowAsWordArt(FlatBufferBuilder builder, Offset<IWordArtConfig> showAsWordArtOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, showAsWordArtOffset.Value, 0);
-	}
-
-	public static Offset<IQuestScheduleBtTreeVar> EndIQuestScheduleBtTreeVar(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestScheduleBtTreeVar>(builder.EndTable());
-	}
-
-	public IQuestScheduleBtTreeVarT UnPack()
-	{
-		IQuestScheduleBtTreeVarT questScheduleBtTreeVarT = new IQuestScheduleBtTreeVarT();
-		UnPackTo(questScheduleBtTreeVarT);
-		return questScheduleBtTreeVarT;
-	}
-
-	public void UnPackTo(IQuestScheduleBtTreeVarT _o)
-	{
-		_o.Type = Type;
-		_o.Var = new TVarRefUnion();
-		_o.Var.Type = VarType;
-		switch (VarType)
-		{
-		case TVarRef.IConstVarRef:
-			_o.Var.Value = (this.Var<IConstVarRef>().HasValue ? this.Var<IConstVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IGlobalVarRef:
-			_o.Var.Value = (this.Var<IGlobalVarRef>().HasValue ? this.Var<IGlobalVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IOtherVarRef:
-			_o.Var.Value = (this.Var<IOtherVarRef>().HasValue ? this.Var<IOtherVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISelfVarRef:
-			_o.Var.Value = (this.Var<ISelfVarRef>().HasValue ? this.Var<ISelfVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISystemVarRef:
-			_o.Var.Value = (this.Var<ISystemVarRef>().HasValue ? this.Var<ISystemVarRef>().Value.UnPack() : null);
-			break;
-		}
-		_o.ShowAsWordArt = (ShowAsWordArt.HasValue ? ShowAsWordArt.Value.UnPack() : null);
-	}
-
-	public static Offset<IQuestScheduleBtTreeVar> Pack(FlatBufferBuilder builder, IQuestScheduleBtTreeVarT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TVarRef var_type = ((_o.Var != null) ? _o.Var.Type : TVarRef.NONE);
-		int varOffset = ((_o.Var != null) ? TVarRefUnion.Pack(builder, _o.Var) : 0);
-		Offset<IWordArtConfig> showAsWordArtOffset = ((_o.ShowAsWordArt == null) ? default(Offset<IWordArtConfig>) : IWordArtConfig.Pack(builder, _o.ShowAsWordArt));
-		return CreateIQuestScheduleBtTreeVar(builder, _o.Type, var_type, varOffset, showAsWordArtOffset);
 	}
 }

@@ -112,7 +112,7 @@ public class ImmediateCommitStrategy : ICommitStrategy
 				bool item = val.GetResult().Item1;
 				if (!item)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[ImmediateCommit] Bag 直落失败被回退 uid={visual.SourceUid} target=[{target.Bag.Value.LeftTopPos.RowIndex},{target.Bag.Value.LeftTopPos.ColIndex}]r{(int)target.Bag.Value.Rotate}（裁决 primaryMode=Direct 却提交失败）", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[ImmediateCommit] Bag 直落失败被回退 uid={visual.SourceUid} target=[{target.Bag.Value.LeftTopPos.RowIndex},{target.Bag.Value.LeftTopPos.ColIndex}]r{(int)target.Bag.Value.Rotate}（裁决 primaryMode=Direct 却提交失败）", default(ReadOnlySpan<(string, object)>));
 				}
 				result = ((!item) ? EPlaceResult.Reject : EPlaceResult.Success);
 				goto end_IL_000e;

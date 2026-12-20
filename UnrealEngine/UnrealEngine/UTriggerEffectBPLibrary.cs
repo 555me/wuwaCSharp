@@ -210,6 +210,25 @@ public class UTriggerEffectBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 		public FColor Color;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __SetLightEffectColorCycleDefaultController_FunctionParams
+	{
+		[FieldOffset(0)]
+		public byte CycleColors;
+
+		[FieldOffset(16)]
+		public bool bSine;
+
+		[FieldOffset(20)]
+		public float OnTimeSec;
+
+		[FieldOffset(24)]
+		public float OffTimeSec;
+
+		[FieldOffset(28)]
+		public float BrightnessScale;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 40)]
 	protected ref struct __SetLightEffectColorCycle_FunctionParams
 	{
@@ -329,6 +348,8 @@ public class UTriggerEffectBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 
 	private static nint __SetPadColor_NativeFunctionPtr;
 
+	private static nint __SetLightEffectColorCycleDefaultController_NativeFunctionPtr;
+
 	private static nint __SetLightEffectColorCycle_NativeFunctionPtr;
 
 	private static nint __SetLightEffect_NativeFunctionPtr;
@@ -336,6 +357,8 @@ public class UTriggerEffectBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 	private static nint __ResetPadColor_NativeFunctionPtr;
 
 	private static nint __Play_NativeFunctionPtr;
+
+	private static nint __ClearLightEffectColorCycleDefaultController_NativeFunctionPtr;
 
 	private static nint __ClearLightEffectColorCycle_NativeFunctionPtr;
 
@@ -492,6 +515,25 @@ public class UTriggerEffectBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 	}
 
 	[SkipLocalsInit]
+	public unsafe static void SetLightEffectColorCycleDefaultController(in TArray<FColor>? CycleColors, bool bSine = false, float OnTimeSec = 0f, float OffTimeSec = 0f, float BrightnessScale = 1f)
+	{
+		__SetLightEffectColorCycleDefaultController_FunctionParams* ptr = (__SetLightEffectColorCycleDefaultController_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(__SetLightEffectColorCycleDefaultController_NativeFunctionPtr, ptr);
+		TArray<FColor>? obj = CycleColors;
+		if (obj != null)
+		{
+			obj.MoveTo((nint)(&ptr->CycleColors));
+		}
+		ptr->bSine = bSine;
+		ptr->OnTimeSec = OnTimeSec;
+		ptr->OffTimeSec = OffTimeSec;
+		ptr->BrightnessScale = BrightnessScale;
+		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __SetLightEffectColorCycleDefaultController_NativeFunctionPtr, ptr);
+		CycleColors?.MoveAssign((nint)(&ptr->CycleColors));
+		UnrealReflectionUtils.DestroyStruct(__SetLightEffectColorCycleDefaultController_NativeFunctionPtr, ptr);
+	}
+
+	[SkipLocalsInit]
 	public unsafe static void SetLightEffectColorCycle(APlayerController? PlayerController, in TArray<FColor>? CycleColors, bool bSine = false, float OnTimeSec = 0f, float OffTimeSec = 0f, float BrightnessScale = 1f)
 	{
 		__SetLightEffectColorCycle_FunctionParams* ptr = (__SetLightEffectColorCycle_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
@@ -548,6 +590,12 @@ public class UTriggerEffectBPLibrary : UBlueprintFunctionLibrary, IUnrealUObject
 		ptr->TriggerSide = TriggerSide;
 		ptr->TriggerEffect = TriggerEffect?.NativePtr ?? IntPtr.Zero;
 		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __Play_NativeFunctionPtr, ptr);
+	}
+
+	[SkipLocalsInit]
+	public unsafe static void ClearLightEffectColorCycleDefaultController()
+	{
+		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __ClearLightEffectColorCycleDefaultController_NativeFunctionPtr, null);
 	}
 
 	[SkipLocalsInit]

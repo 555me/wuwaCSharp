@@ -1,5 +1,4 @@
 using System;
-using CSharpScript.Game.Module.Map.MapDefine;
 using CSharpScript.Game.Module.Map.Marks.MarkItem;
 using CSharpScript.Game.Module.WorldMap.SubViews.CustomMarkPanel;
 using CSharpScript.Game.Module.WorldMap.SubViews.TrackMenu;
@@ -32,7 +31,7 @@ public interface ISecondaryUiType
 
 	Action<TreasureBoxDetectorMarkItem> DetectorPanel { get; set; }
 
-	Action<IBoxMark> BoxPanel { get; set; }
+	Action<MarkItem> BoxPanel { get; set; }
 
 	Action<SceneGameplayMarkItem> LordGymPanel { get; set; }
 

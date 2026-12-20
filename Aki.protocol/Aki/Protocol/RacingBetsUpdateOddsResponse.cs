@@ -13,11 +13,11 @@ public sealed class RacingBetsUpdateOddsResponse : IMessage<RacingBetsUpdateOdds
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
@@ -25,17 +25,17 @@ public sealed class RacingBetsUpdateOddsResponse : IMessage<RacingBetsUpdateOdds
 
 	private int legMatchId_;
 
-	public const int OddsVersionFieldNumber = 7;
+	public const int OddsVersionFieldNumber = 6;
 
 	private string oddsVersion_ = "";
 
-	public const int DangoInfoFieldNumber = 4;
+	public const int DangoInfoFieldNumber = 2;
 
-	private static readonly FieldCodec<RacingBetsDangoInfo> _repeated_dangoInfo_codec = FieldCodec.ForMessage<RacingBetsDangoInfo>(34u, RacingBetsDangoInfo.Parser);
+	private static readonly FieldCodec<RacingBetsDangoInfo> _repeated_dangoInfo_codec = FieldCodec.ForMessage<RacingBetsDangoInfo>(18u, RacingBetsDangoInfo.Parser);
 
 	private readonly RepeatedField<RacingBetsDangoInfo> dangoInfo_ = new RepeatedField<RacingBetsDangoInfo>();
 
-	public const int NextOddsTimeFieldNumber = 11;
+	public const int NextOddsTimeFieldNumber = 3;
 
 	private long nextOddsTime_;
 
@@ -251,30 +251,30 @@ public sealed class RacingBetsUpdateOddsResponse : IMessage<RacingBetsUpdateOdds
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		dangoInfo_.WriteTo(ref output, _repeated_dangoInfo_codec);
+		if (NextOddsTime != 0L)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt64(NextOddsTime);
+		}
 		if (OddsVersion.Length != 0)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)50);
 			output.WriteString(OddsVersion);
 		}
-		if (ActivityId != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)64);
-			output.WriteInt32(ActivityId);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (LegMatchId != 0)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteInt32(LegMatchId);
 		}
-		if (NextOddsTime != 0L)
+		if (ActivityId != 0)
 		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt64(NextOddsTime);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -365,23 +365,23 @@ public sealed class RacingBetsUpdateOddsResponse : IMessage<RacingBetsUpdateOdds
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 18u:
 				dangoInfo_.AddEntriesFrom(ref input, _repeated_dangoInfo_codec);
 				break;
-			case 58u:
+			case 24u:
+				NextOddsTime = input.ReadInt64();
+				break;
+			case 50u:
 				OddsVersion = input.ReadString();
 				break;
 			case 64u:
-				ActivityId = input.ReadInt32();
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 80u:
 				LegMatchId = input.ReadInt32();
 				break;
 			case 88u:
-				NextOddsTime = input.ReadInt64();
-				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

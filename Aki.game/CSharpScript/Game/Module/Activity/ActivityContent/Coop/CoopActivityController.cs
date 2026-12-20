@@ -17,12 +17,12 @@ public class CoopActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27573, (Action<IMessage, CallbackStatus>)OnCoopActivityUpdate);
+		Net.Instance.Register((ENotifyMessageId)21106, (Action<IMessage, CallbackStatus>)OnCoopActivityUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27573);
+		Net.Instance.UnRegister((ENotifyMessageId)21106);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)
@@ -107,7 +107,7 @@ public class CoopActivityController : ActivityControllerBase
 	{
 		CoopRoleRewardRequest val = CoopRoleRewardRequest.Create();
 		val.CoopId = roleId;
-		Net.Instance.Call((ERequestMessageId)25686, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29125, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -118,7 +118,7 @@ public class CoopActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25354);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19525);
 				}
 				else
 				{
@@ -142,7 +142,7 @@ public class CoopActivityController : ActivityControllerBase
 			}
 		}
 		val.RewardIds.AddRange((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)22261, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24675, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -153,7 +153,7 @@ public class CoopActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19720);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15383);
 				}
 				else
 				{

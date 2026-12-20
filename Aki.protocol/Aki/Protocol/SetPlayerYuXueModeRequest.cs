@@ -11,7 +11,7 @@ public sealed class SetPlayerYuXueModeRequest : IMessage<SetPlayerYuXueModeReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GlobalSettingFieldNumber = 9;
+	public const int GlobalSettingFieldNumber = 6;
 
 	private int globalSetting_;
 
@@ -126,7 +126,7 @@ public sealed class SetPlayerYuXueModeRequest : IMessage<SetPlayerYuXueModeReque
 	{
 		if (GlobalSetting != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(GlobalSetting);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SetPlayerYuXueModeRequest : IMessage<SetPlayerYuXueModeReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

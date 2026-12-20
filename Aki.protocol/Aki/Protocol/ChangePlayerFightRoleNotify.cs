@@ -13,17 +13,17 @@ public sealed class ChangePlayerFightRoleNotify : IMessage<ChangePlayerFightRole
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 12;
+	public const int PlayerIdFieldNumber = 14;
 
 	private int playerId_;
 
-	public const int FightRoleInfosFieldNumber = 10;
+	public const int FightRoleInfosFieldNumber = 1;
 
-	private static readonly FieldCodec<FightRoleInformation> _repeated_fightRoleInfos_codec = FieldCodec.ForMessage<FightRoleInformation>(82u, FightRoleInformation.Parser);
+	private static readonly FieldCodec<FightRoleInformation> _repeated_fightRoleInfos_codec = FieldCodec.ForMessage<FightRoleInformation>(10u, FightRoleInformation.Parser);
 
 	private readonly RepeatedField<FightRoleInformation> fightRoleInfos_ = new RepeatedField<FightRoleInformation>();
 
-	public const int IsPhantomFieldNumber = 3;
+	public const int IsPhantomFieldNumber = 15;
 
 	private bool isPhantom_;
 
@@ -169,16 +169,16 @@ public sealed class ChangePlayerFightRoleNotify : IMessage<ChangePlayerFightRole
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsPhantom)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(IsPhantom);
-		}
 		fightRoleInfos_.WriteTo(ref output, _repeated_fightRoleInfos_codec);
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(PlayerId);
+		}
+		if (IsPhantom)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(IsPhantom);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class ChangePlayerFightRoleNotify : IMessage<ChangePlayerFightRole
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				IsPhantom = input.ReadBool();
-				break;
-			case 82u:
+			case 10u:
 				fightRoleInfos_.AddEntriesFrom(ref input, _repeated_fightRoleInfos_codec);
 				break;
-			case 96u:
+			case 112u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 120u:
+				IsPhantom = input.ReadBool();
 				break;
 			}
 		}

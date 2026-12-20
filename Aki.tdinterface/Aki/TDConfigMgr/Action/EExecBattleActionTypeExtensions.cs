@@ -15,8 +15,6 @@ public static class EExecBattleActionTypeExtensions
 			EExecBattleActionType.ExitMonsterMoveTarget => "ExitMonsterMoveTarget", 
 			EExecBattleActionType.SetMonsterMoveWithSpline => "SetMonsterMoveWithSpline", 
 			EExecBattleActionType.ExitMonsterMoveWithSpline => "ExitMonsterMoveWithSpline", 
-			EExecBattleActionType.AssistCharacterMoveToPoint => "AssistCharacterMoveToPoint", 
-			EExecBattleActionType.AssistCharacterStopMoveToPoint => "AssistCharacterStopMoveToPoint", 
 			_ => value.ToString(), 
 		};
 	}
@@ -60,12 +58,6 @@ public static class EExecBattleActionTypeExtensions
 		case "ExitMonsterMoveWithSpline":
 			value = EExecBattleActionType.ExitMonsterMoveWithSpline;
 			return true;
-		case "AssistCharacterMoveToPoint":
-			value = EExecBattleActionType.AssistCharacterMoveToPoint;
-			return true;
-		case "AssistCharacterStopMoveToPoint":
-			value = EExecBattleActionType.AssistCharacterStopMoveToPoint;
-			return true;
 		default:
 			value = EExecBattleActionType.SetBattleTags;
 			return false;
@@ -74,12 +66,12 @@ public static class EExecBattleActionTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[9] { "SetBattleTags", "SendBattleEvents", "SendBattleEventsForMonsterSummon", "SetMonsterMoveTarget", "ExitMonsterMoveTarget", "SetMonsterMoveWithSpline", "ExitMonsterMoveWithSpline", "AssistCharacterMoveToPoint", "AssistCharacterStopMoveToPoint" };
+		return new string[7] { "SetBattleTags", "SendBattleEvents", "SendBattleEventsForMonsterSummon", "SetMonsterMoveTarget", "ExitMonsterMoveTarget", "SetMonsterMoveWithSpline", "ExitMonsterMoveWithSpline" };
 	}
 
 	public static EExecBattleActionType[] GetValues()
 	{
-		return new EExecBattleActionType[9]
+		return new EExecBattleActionType[7]
 		{
 			EExecBattleActionType.SetBattleTags,
 			EExecBattleActionType.SendBattleEvents,
@@ -87,14 +79,12 @@ public static class EExecBattleActionTypeExtensions
 			EExecBattleActionType.SetMonsterMoveTarget,
 			EExecBattleActionType.ExitMonsterMoveTarget,
 			EExecBattleActionType.SetMonsterMoveWithSpline,
-			EExecBattleActionType.ExitMonsterMoveWithSpline,
-			EExecBattleActionType.AssistCharacterMoveToPoint,
-			EExecBattleActionType.AssistCharacterStopMoveToPoint
+			EExecBattleActionType.ExitMonsterMoveWithSpline
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[9] { "SetBattleTags", "SendBattleEvents", "SendBattleEventsForMonsterSummon", "SetMonsterMoveTarget", "ExitMonsterMoveTarget", "SetMonsterMoveWithSpline", "ExitMonsterMoveWithSpline", "AssistCharacterMoveToPoint", "AssistCharacterStopMoveToPoint" };
+		return new string[7] { "SetBattleTags", "SendBattleEvents", "SendBattleEventsForMonsterSummon", "SetMonsterMoveTarget", "ExitMonsterMoveTarget", "SetMonsterMoveWithSpline", "ExitMonsterMoveWithSpline" };
 	}
 }

@@ -11,11 +11,11 @@ public sealed class RogueResChangeFormationRequest : IMessage<RogueResChangeForm
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 3;
+	public const int IndexFieldNumber = 14;
 
 	private int index_;
 
-	public const int RogueResFormationFieldNumber = 4;
+	public const int RogueResFormationFieldNumber = 6;
 
 	private RogueResFormation rogueResFormation_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResChangeFormationRequest : IMessage<RogueResChangeForm
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(Index);
-		}
 		if (rogueResFormation_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)RogueResFormation);
+		}
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RogueResChangeFormationRequest : IMessage<RogueResChangeForm
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Index = input.ReadInt32();
-				break;
-			case 34u:
+			case 50u:
 				if (rogueResFormation_ == null)
 				{
 					RogueResFormation = new RogueResFormation();
 				}
 				input.ReadMessage((IMessage)(object)RogueResFormation);
+				break;
+			case 112u:
+				Index = input.ReadInt32();
 				break;
 			}
 		}

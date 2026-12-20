@@ -37,7 +37,7 @@ public class GongduolaSummonModel : ModelBase
 		{
 			if (result == null || !((UnrealObject)result).IsValid())
 			{
-				Log.Instance.Error((ELogModule)264, (ELogAuthor)32, "[GongduolaSummonModel] Load Config DA Failed", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)267, (ELogAuthor)32, "[GongduolaSummonModel] Load Config DA Failed", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

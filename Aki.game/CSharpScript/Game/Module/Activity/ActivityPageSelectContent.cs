@@ -157,13 +157,16 @@ public class ActivityPageSelectContent : GridProxyAbstract<ActivityBaseData>
 
 	private void OnTimerRefresh(float delta)
 	{
-		ActivityBubbleComponent.RefreshBubble(Data);
+		if (!ActivityBubbleComponent.RefreshTimer())
+		{
+			TryRemoveTimer();
+		}
 	}
 
 	protected override void OnBeforeDestroy()
 	{
 		UnBindRedDot();
-		RemoveTimer();
+		TryRemoveTimer();
 	}
 
 	private void OnRefreshActivityTab(int activityId)
@@ -272,13 +275,13 @@ public class ActivityPageSelectContent : GridProxyAbstract<ActivityBaseData>
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("id", Data?.Id ?? 0);
 				buffer[1] = ("error", ex.Message);
-				instance2.ErrorWithStack((ELogModule)199, (ELogAuthor)38, "[Activity] 活动页签状态异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance2.ErrorWithStack((ELogModule)202, (ELogAuthor)38, "[Activity] 活动页签状态异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
 				Log instance3 = Log.Instance;
 				(string, object) reference = ("id", Data?.Id ?? 0);
-				instance3.Error((ELogModule)199, (ELogAuthor)38, "[Activity] 活动页签状态异常", new ReadOnlySpan<(string, object)>(in reference));
+				instance3.Error((ELogModule)202, (ELogAuthor)38, "[Activity] 活动页签状态异常", new ReadOnlySpan<(string, object)>(in reference));
 			}
 		}
 	}
@@ -431,6 +434,11 @@ public class ActivityPageSelectContent : GridProxyAbstract<ActivityBaseData>
 		{
 			TryRemoveTimer();
 		}
+	}
+
+	public void RemoveBubbleTimer()
+	{
+		TryRemoveTimer();
 	}
 
 	private void UpdateBubbleClickStateAndRefresh()

@@ -58,5 +58,8 @@ public enum EFilterSortGroupId
 	PinballWeaponDecompose = 57,
 	PinballRoleSelect = 58,
 	PinballWeaponEquip = 59,
-	InventoryItemNew = 60
+	DiceGameAssemblyDice = 65,
+	DiceGameAssemblyBadge = 66,
+	InventoryItemNew = 60,
+	RoleTeaching = 61
 }

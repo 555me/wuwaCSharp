@@ -334,7 +334,7 @@ public class SolarSchoolBehaviorExecutePanel : SolarSchoolChildViewBase, IPanelT
 		PresentationVersion++;
 		if (!(OpenParam is SolarSchoolBehaviorExecuteParam solarSchoolBehaviorExecuteParam))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 执行行为界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 执行行为界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int activityId = SolarSchoolGamePlayModel.Instance.ActivityId;
@@ -623,7 +623,7 @@ public class SolarSchoolBehaviorExecutePanel : SolarSchoolChildViewBase, IPanelT
 				buffer[2] = ("spine", GetSpineBasePath(GetBehavior()));
 				buffer[3] = ("success", success);
 				buffer[4] = ("animation", text);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为配了 NeedSucShow 但 spine 资源缺成败动画", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为配了 NeedSucShow 但 spine 资源缺成败动画", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

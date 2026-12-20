@@ -35,11 +35,6 @@ public struct IAiGearStrategy : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAiGearStrategy GetRootAsIAiGearStrategy(ByteBuffer _bb)
 	{
 		return GetRootAsIAiGearStrategy(_bb, default);
@@ -61,68 +56,5 @@ public struct IAiGearStrategy : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAiGearStrategy> CreateIAiGearStrategy(FlatBufferBuilder builder, EAiGearStrategy Type = EAiGearStrategy.RenjuStrategy, Offset<IConditionGroup> ConditionOffset = default(Offset<IConditionGroup>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCondition(builder, ConditionOffset);
-		AddType(builder, Type);
-		return EndIAiGearStrategy(builder);
-	}
-
-	public static void StartIAiGearStrategy(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAiGearStrategy type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCondition(FlatBufferBuilder builder, Offset<IConditionGroup> conditionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, conditionOffset.Value, 0);
-	}
-
-	public static Offset<IAiGearStrategy> EndIAiGearStrategy(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAiGearStrategy>(builder.EndTable());
-	}
-
-	public IAiGearStrategyT UnPack()
-	{
-		IAiGearStrategyT aiGearStrategyT = new IAiGearStrategyT();
-		UnPackTo(aiGearStrategyT);
-		return aiGearStrategyT;
-	}
-
-	public void UnPackTo(IAiGearStrategyT _o)
-	{
-		_o.Type = Type;
-		_o.Condition = (Condition.HasValue ? Condition.Value.UnPack() : null);
-	}
-
-	public static Offset<IAiGearStrategy> Pack(FlatBufferBuilder builder, IAiGearStrategyT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConditionGroup> conditionOffset = ((_o.Condition == null) ? default(Offset<IConditionGroup>) : IConditionGroup.Pack(builder, _o.Condition));
-		return CreateIAiGearStrategy(builder, _o.Type, conditionOffset);
 	}
 }

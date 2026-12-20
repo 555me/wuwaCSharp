@@ -11,9 +11,10 @@ public class CooperationModel : ModelBase
 
 	protected override bool OnInit()
 	{
-		Handlers = new ICooperationHandler[3]
+		Handlers = new ICooperationHandler[4]
 		{
 			new LinkCooperationHandler(),
+			new MechaCooperationHandler(),
 			new QteCooperationHandler(),
 			new SceneTeamCooperationHandler()
 		};
@@ -36,6 +37,13 @@ public class CooperationModel : ModelBase
 	public ICooperationHandler[] GetHandlers()
 	{
 		return Handlers;
+	}
+
+	public void MechaGoDown(SceneTeamItem goDownRole)
+	{
+		RoleTeamComponent roleTeamComponent = ((Entity)goDownRole.EntityHandle.Entity).CheckGetComponent<RoleTeamComponent>();
+		MechaController.Instance.RequestChangeMechDriver(0L);
+		roleTeamComponent.OnGoDownAction();
 	}
 
 	public static CooperationModel GetOrCreateInstance()

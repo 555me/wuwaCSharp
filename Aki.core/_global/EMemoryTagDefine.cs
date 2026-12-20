@@ -214,6 +214,8 @@ public static class EMemoryTagDefine
 
 	public const string RoverlikeUi = "Ui.RoverlikeUi";
 
+	public const string MechaUI = "Ui.MechaUI";
+
 	public const string PreloadSimpleTypes = "PreloadSimpleTypes";
 
 	public const string PreloadOtherTypes = "PreloadOtherTypes";

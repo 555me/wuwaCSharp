@@ -5,13 +5,17 @@ using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Data.Level.AssistedWalk;
 using AkiClient.Game.Aki.Data.Level.AttachMove;
 using AkiClient.Game.Aki.Data.Level.KeepFollowing;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Move;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Move.AssistedWalk;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Move.AttachMove;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Move.SplineOrbitFollow;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Move.StrictSplineMove;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Move.Utils;
 using CSharpScript.Typing;
 using Google.Protobuf;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class MoveToLocationController : IStaticVariableResetter
 {
@@ -23,7 +27,9 @@ public class MoveToLocationController : IStaticVariableResetter
 		NavigateMoveToLocation,
 		KeepFollowing,
 		KeepFollowingSpline,
-		AttachMove
+		AttachMove,
+		StrictSplineMove,
+		SplineOrbitFollow
 	}
 
 	private static int? IS_WITH_EDITOR;
@@ -38,13 +44,29 @@ public class MoveToLocationController : IStaticVariableResetter
 
 	private readonly Queue<Vector> CacheQueue = new Queue<Vector>(4);
 
-	private MoveToLocation? MoveToLocationLogicInternal;
+	private MoveToLocation? MoveToLocationLogic;
 
-	private BaseMoveCharacter? MoveAlongPathLogicInternal;
+	private BaseMoveCharacter? MoveAlongPathLogic;
 
-	private KeepFollowingMoveLogic? KeepFollowingMoveLogicInternal;
+	private KeepFollowingMoveLogic? KeepFollowingMoveLogic;
 
-	private AttachMoveLogic? AttachMoveLogicInternal;
+	private AttachMoveLogic? AttachMoveLogic;
+
+	private StrictSplineMoveLogic? StrictSplineMoveLogic;
+
+	private SplineOrbitFollowLogic? SplineOrbitFollowLogic;
+
+	private SplineCurve? QuerySpline;
+
+	private int QuerySplineId;
+
+	private readonly Vector QueryLocation = Vector.Create();
+
+	private bool QueryWorldClearRegistered;
+
+	private bool IsDisposed;
+
+	private int MoveRequestVersion;
 
 	private readonly Entity? Entity;
 
@@ -74,42 +96,37 @@ public class MoveToLocationController : IStaticVariableResetter
 
 	private static List<Vector> CacheMovePath;
 
-	private BaseMoveCharacter MoveAlongPathLogic
+	private IMoveLogic? CurrentMoveLogic
 	{
 		get
 		{
-			if (MoveAlongPathLogicInternal == null)
+			SplineOrbitFollowLogic? splineOrbitFollowLogic = SplineOrbitFollowLogic;
+			if (splineOrbitFollowLogic == null || !splineOrbitFollowLogic.IsRunning)
 			{
-				MoveAlongPathLogicInternal = new BaseMoveCharacter();
-				MoveAlongPathLogicInternal.Init(((EntityComponent)ActorComp).Entity);
+				StrictSplineMoveLogic? strictSplineMoveLogic = StrictSplineMoveLogic;
+				if (strictSplineMoveLogic == null || !strictSplineMoveLogic.IsRunning)
+				{
+					BaseMoveCharacter? moveAlongPathLogic = MoveAlongPathLogic;
+					if (moveAlongPathLogic == null || !moveAlongPathLogic.IsRunning)
+					{
+						MoveToLocation? moveToLocationLogic = MoveToLocationLogic;
+						if (moveToLocationLogic == null || !moveToLocationLogic.IsRunning)
+						{
+							KeepFollowingMoveLogic? keepFollowingMoveLogic = KeepFollowingMoveLogic;
+							if (keepFollowingMoveLogic == null || !keepFollowingMoveLogic.IsRunning)
+							{
+								AttachMoveLogic? attachMoveLogic = AttachMoveLogic;
+								return (attachMoveLogic != null && attachMoveLogic.IsRunning) ? AttachMoveLogic : null;
+							}
+							return KeepFollowingMoveLogic;
+						}
+						return MoveToLocationLogic;
+					}
+					return MoveAlongPathLogic;
+				}
+				return StrictSplineMoveLogic;
 			}
-			return MoveAlongPathLogicInternal;
-		}
-	}
-
-	private MoveToLocation MoveToLocationLogic
-	{
-		get
-		{
-			if (MoveToLocationLogicInternal == null)
-			{
-				MoveToLocationLogicInternal = new MoveToLocation();
-				MoveToLocationLogicInternal.Init(((EntityComponent)ActorComp).Entity);
-			}
-			return MoveToLocationLogicInternal;
-		}
-	}
-
-	private KeepFollowingMoveLogic KeepFollowingMoveLogic
-	{
-		get
-		{
-			if (KeepFollowingMoveLogicInternal == null)
-			{
-				KeepFollowingMoveLogicInternal = new KeepFollowingMoveLogic();
-				KeepFollowingMoveLogicInternal.Init(((EntityComponent)ActorComp).Entity);
-			}
-			return KeepFollowingMoveLogicInternal;
+			return SplineOrbitFollowLogic;
 		}
 	}
 
@@ -125,109 +142,147 @@ public class MoveToLocationController : IStaticVariableResetter
 		StateComp = entity.GetComponent<BaseUnifiedStateComponent>();
 	}
 
+	private BaseMoveCharacter GetOrCreateMoveAlongPathLogic()
+	{
+		if (MoveAlongPathLogic == null)
+		{
+			MoveAlongPathLogic = new BaseMoveCharacter();
+			MoveAlongPathLogic.Init(Entity);
+		}
+		return MoveAlongPathLogic;
+	}
+
+	private MoveToLocation GetOrCreateMoveToLocationLogic()
+	{
+		if (MoveToLocationLogic == null)
+		{
+			MoveToLocationLogic = new MoveToLocation();
+			MoveToLocationLogic.Init(Entity);
+		}
+		return MoveToLocationLogic;
+	}
+
+	private KeepFollowingMoveLogic GetOrCreateKeepFollowingMoveLogic()
+	{
+		if (KeepFollowingMoveLogic == null)
+		{
+			KeepFollowingMoveLogic = new KeepFollowingMoveLogic();
+			KeepFollowingMoveLogic.Init(Entity);
+		}
+		return KeepFollowingMoveLogic;
+	}
+
 	public void UpdateMove(float deltaSeconds)
 	{
-		BaseMoveCharacter moveAlongPathLogic = MoveAlongPathLogic;
-		if (moveAlongPathLogic != null && moveAlongPathLogic.IsRunning)
-		{
-			MoveAlongPathLogic?.UpdateMove(deltaSeconds);
-		}
-		else if (MoveToLocationLogic?.GetCurrentMoveToLocation() != null)
-		{
-			MoveToLocationLogic?.UpdateMove(deltaSeconds);
-		}
-		else if (KeepFollowingMoveLogic.IsMoving())
-		{
-			KeepFollowingMoveLogic.UpdateMove(deltaSeconds);
-		}
-		else
-		{
-			AttachMoveLogic? attachMoveLogicInternal = AttachMoveLogicInternal;
-			if (attachMoveLogicInternal != null && attachMoveLogicInternal.IsMoving())
-			{
-				AttachMoveLogicInternal.UpdateMove(deltaSeconds);
-			}
-		}
+		CurrentMoveLogic?.UpdateMove(deltaSeconds);
 		UpdateAutoSync(deltaSeconds);
 	}
 
 	public bool IsMoving()
 	{
-		if (!KeepFollowingMoveLogic.IsMoving())
-		{
-			AttachMoveLogic? attachMoveLogicInternal = AttachMoveLogicInternal;
-			if (attachMoveLogicInternal == null || !attachMoveLogicInternal.IsMoving())
-			{
-				BaseMoveCharacter moveAlongPathLogic = MoveAlongPathLogic;
-				if (moveAlongPathLogic == null || !moveAlongPathLogic.IsRunning)
-				{
-					return MoveToLocationLogic?.GetCurrentMoveToLocation() != null;
-				}
-			}
-		}
-		return true;
+		return CurrentMoveLogic != null;
 	}
 
 	public void StopMoveWithCallback(ELevelEventState result, string? context = null)
 	{
-		BaseMoveCharacter moveAlongPathLogic = MoveAlongPathLogic;
-		if (moveAlongPathLogic != null && moveAlongPathLogic.IsRunning)
+		MoveRequestVersion++;
+		(IMoveLogic, Action)[] array = CaptureRunningMoveLogics();
+		for (int i = 0; i < array.Length; i++)
 		{
-			MoveAlongPathLogic.MoveEnd(result);
+			var (moveLogic, action) = array[i];
+			if (moveLogic == null || !moveLogic.IsRunning || (object)moveLogic.OnStopped != action)
+			{
+				continue;
+			}
+			if (!(moveLogic is SplineOrbitFollowLogic splineOrbitFollowLogic))
+			{
+				if (!(moveLogic is StrictSplineMoveLogic strictSplineMoveLogic))
+				{
+					if (!(moveLogic is BaseMoveCharacter baseMoveCharacter))
+					{
+						if (!(moveLogic is MoveToLocation moveToLocation))
+						{
+							if (!(moveLogic is KeepFollowingMoveLogic keepFollowingMoveLogic))
+							{
+								if (moveLogic is AttachMoveLogic attachMoveLogic)
+								{
+									attachMoveLogic.StopMoveWithCallback(result);
+								}
+							}
+							else
+							{
+								keepFollowingMoveLogic.MoveEnd(result);
+							}
+						}
+						else
+						{
+							moveToLocation.MoveEnd(result);
+						}
+					}
+					else
+					{
+						baseMoveCharacter.MoveEnd(result);
+					}
+				}
+				else
+				{
+					strictSplineMoveLogic.MoveEnd(result);
+				}
+			}
+			else
+			{
+				splineOrbitFollowLogic.MoveEnd(result);
+			}
 		}
-		if (MoveToLocationLogic?.GetCurrentMoveToLocation() != null)
-		{
-			MoveToLocationLogic.MoveEnd(result);
-		}
-		if (KeepFollowingMoveLogic.IsMoving())
-		{
-			KeepFollowingMoveLogic.MoveEnd(result);
-		}
-		AttachMoveLogic? attachMoveLogicInternal = AttachMoveLogicInternal;
-		if (attachMoveLogicInternal != null && attachMoveLogicInternal.IsMoving())
-		{
-			AttachMoveLogicInternal.StopMoveWithCallback(result);
-		}
-		ClearCurrentMoveHandle(context);
 	}
 
 	public void StopMove(string? context = null)
 	{
-		BaseMoveCharacter moveAlongPathLogic = MoveAlongPathLogic;
-		if (moveAlongPathLogic != null && moveAlongPathLogic.IsRunning)
-		{
-			MoveAlongPathLogic.StopMove();
-		}
-		if (MoveToLocationLogic?.GetCurrentMoveToLocation() != null)
-		{
-			MoveToLocationLogic.StopMove();
-		}
-		if (KeepFollowingMoveLogic.IsMoving())
-		{
-			KeepFollowingMoveLogic.StopMove();
-		}
-		AttachMoveLogic? attachMoveLogicInternal = AttachMoveLogicInternal;
-		if (attachMoveLogicInternal != null && attachMoveLogicInternal.IsMoving())
-		{
-			AttachMoveLogicInternal.StopMove();
-		}
+		MoveRequestVersion++;
+		(IMoveLogic? Logic, Action? OnStopped)[] array = CaptureRunningMoveLogics();
 		ClearCurrentMoveHandle(context);
+		(IMoveLogic, Action)[] array2 = array;
+		for (int i = 0; i < array2.Length; i++)
+		{
+			var (moveLogic, action) = array2[i];
+			if (moveLogic != null && moveLogic.IsRunning && (object)moveLogic.OnStopped == action)
+			{
+				moveLogic.StopMove();
+			}
+		}
 	}
 
 	public void Dispose()
 	{
-		MoveAlongPathLogicInternal?.Dispose();
-		MoveToLocationLogicInternal?.Dispose();
-		KeepFollowingMoveLogicInternal?.Dispose();
-		AttachMoveLogicInternal?.Dispose();
+		IsDisposed = true;
+		StopMove("Dispose");
+		SplineOrbitFollowLogic?.Dispose();
+		StrictSplineMoveLogic?.Dispose();
+		MoveAlongPathLogic?.Dispose();
+		MoveToLocationLogic?.Dispose();
+		KeepFollowingMoveLogic?.Dispose();
+		AttachMoveLogic?.Dispose();
 		DisableAutoSync();
-		ClearCurrentMoveHandle("Dispose");
+		ClearQuerySpline();
+		if (QueryWorldClearRegistered)
+		{
+			EventSystem.Instance.Remove(EEventName.ClearWorld, (Action)ClearQuerySpline);
+			QueryWorldClearRegistered = false;
+		}
 	}
 
 	public Vector? GetCurrentToLocation()
 	{
-		BaseMoveCharacter moveAlongPathLogic = MoveAlongPathLogic;
-		if (moveAlongPathLogic != null && moveAlongPathLogic.IsRunning)
+		SplineOrbitFollowLogic? splineOrbitFollowLogic = SplineOrbitFollowLogic;
+		if (splineOrbitFollowLogic != null && splineOrbitFollowLogic.IsRunning)
+		{
+			return SplineOrbitFollowLogic.CurrentToLocation;
+		}
+		if (IsStrictSplineMoving())
+		{
+			return StrictSplineMoveLogic.CurrentToLocation;
+		}
+		if (IsMovingAlongPath())
 		{
 			return MoveAlongPathLogic.CurrentToLocation;
 		}
@@ -307,7 +362,7 @@ public class MoveToLocationController : IStaticVariableResetter
 		val.Rotation.Roll = ActorComp.ActorRotationProxy.Roll;
 		EntitySimplyMoveInfoPackagePush val2 = EntitySimplyMoveInfoPackagePush.Create();
 		val2.MoveInfos.Add(val);
-		Net.Instance.Send((EPushMessageId)23337, (IMessage)(object)val2);
+		Net.Instance.Send((EPushMessageId)27962, (IMessage)(object)val2);
 	}
 
 	private void PushMonsterMoveInfoWithPointPos()
@@ -322,7 +377,7 @@ public class MoveToLocationController : IStaticVariableResetter
 		MovePackagePush val = MovePackagePush.Create();
 		val.SceneOwnerId = (GameModeModel.Instance.IsMulti ? OnlineModel.Instance.OwnerId : CreatureModel.Instance.GetPlayerId());
 		val.MovingEntities.Add(component.CollectPendingMoveInfos());
-		Net.Instance.Send((EPushMessageId)18855, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)26098, (IMessage)(object)val);
 	}
 
 	public void GetFollowingPosition(Vector out_, CharacterActorComponent leader)
@@ -330,15 +385,98 @@ public class MoveToLocationController : IStaticVariableResetter
 		KeepFollowingMoveLogic?.GetTargetFollowingPosition(out_, leader);
 	}
 
-	private int CreateMoveHandle(EMoveHandleKind kind, string? context = null)
+	private int CreateMoveHandle(EMoveHandleKind kind, string? context = null, bool dontStopMontage = false)
 	{
-		CheckStopMontage();
+		if (IsDisposed)
+		{
+			return 0;
+		}
+		int moveRequestVersion = MoveRequestVersion;
+		if (!dontStopMontage)
+		{
+			CheckStopMontage();
+		}
+		if (moveRequestVersion != MoveRequestVersion || IsDisposed)
+		{
+			return 0;
+		}
+		MoveRequestVersion++;
 		_ = CurrentMoveHandleId;
 		_ = CurrentMoveKind;
 		LastMoveHandleId++;
 		CurrentMoveHandleId = LastMoveHandleId;
 		CurrentMoveKind = kind;
 		return CurrentMoveHandleId;
+	}
+
+	private (IMoveLogic? Logic, Action? OnStopped)[] CaptureRunningMoveLogics()
+	{
+		return new (IMoveLogic, Action)[6]
+		{
+			Capture(SplineOrbitFollowLogic),
+			Capture(StrictSplineMoveLogic),
+			Capture(MoveAlongPathLogic),
+			Capture(MoveToLocationLogic),
+			Capture(KeepFollowingMoveLogic),
+			Capture(AttachMoveLogic)
+		};
+		static (IMoveLogic? Logic, Action? OnStopped) Capture(IMoveLogic? logic)
+		{
+			if (logic == null || !logic.IsRunning)
+			{
+				return default;
+			}
+			return (Logic: logic, OnStopped: logic.OnStopped);
+		}
+	}
+
+	private void ReleaseMoveHandle(IMoveLogic logic, int handle, string reason)
+	{
+		if (AttachMoveLogic == logic)
+		{
+			AttachMoveLogic = null;
+		}
+		ClearCurrentMoveHandle(reason, handle);
+	}
+
+	private Action CreateMoveStoppedCallback(IMoveLogic logic, int handle)
+	{
+		string reason = GetMoveKindDesc(CurrentMoveKind) + ".End";
+		return () =>
+		{
+			ReleaseMoveHandle(logic, handle, reason);
+		};
+	}
+
+	private void BindMoveHandle(IMoveLogic logic, int handle)
+	{
+		logic.OnStopped = CreateMoveStoppedCallback(logic, handle);
+	}
+
+	private int CompleteMoveStart(IMoveLogic logic, int handle)
+	{
+		if (CurrentMoveHandleId != handle)
+		{
+			return 0;
+		}
+		if (logic.IsRunning)
+		{
+			return handle;
+		}
+		logic.OnStopped = null;
+		ReleaseMoveHandle(logic, handle, "StartFailed");
+		return 0;
+	}
+
+	private int CompleteFollowingStart(KeepFollowingMoveLogic logic, EMoveHandleKind kind)
+	{
+		int num = CreateMoveHandle(kind);
+		if (num == 0)
+		{
+			return 0;
+		}
+		BindMoveHandle(logic, num);
+		return CompleteMoveStart(logic, num);
 	}
 
 	public int GetCurrentMoveHandleId()
@@ -356,125 +494,339 @@ public class MoveToLocationController : IStaticVariableResetter
 		{
 			return false;
 		}
-		StopMove(context);
+		ActorComp.MoveComp.StopMoveNew(context);
 		return true;
 	}
 
-	private void ClearCurrentMoveHandle(string? reason = null)
+	private void ClearCurrentMoveHandle(string? reason = null, int? expectedHandle = null)
 	{
-		if (CurrentMoveHandleId != 0)
+		if (CurrentMoveHandleId != 0 && (!expectedHandle.HasValue || CurrentMoveHandleId == expectedHandle.Value))
 		{
 			CurrentMoveHandleId = 0;
 			CurrentMoveKind = EMoveHandleKind.None;
 		}
 	}
 
+	internal bool PrepareForNewMove(string? context = null)
+	{
+		if (IsDisposed)
+		{
+			return false;
+		}
+		int num = MoveRequestVersion + 1;
+		StopMove(context);
+		if (!IsDisposed)
+		{
+			return MoveRequestVersion == num;
+		}
+		return false;
+	}
+
+	public bool TryGetSplineDistance(int splineId, out double distance, out int pointIndex)
+	{
+		distance = 0.0;
+		pointIndex = -1;
+		if (!IsDisposed)
+		{
+			CharacterActorComponent? actorComp = ActorComp;
+			if (actorComp != null && ((EntityComponent)actorComp).Valid)
+			{
+				if (CurrentMoveLogic is ISplineDistanceProvider splineDistanceProvider && splineDistanceProvider.TryGetSplineDistance(splineId, out distance) && double.IsFinite(distance) && distance >= 0.0)
+				{
+					if (distance > 0.0)
+					{
+						SplineCurve querySpline = GetQuerySpline(splineId);
+						if (querySpline == null)
+						{
+							return false;
+						}
+						float inputKeyAtDistanceAlongSpline = querySpline.GetInputKeyAtDistanceAlongSpline((float)Math.Min(distance, querySpline.GetSplineLength()));
+						pointIndex = querySpline.GetNearestPositionIndexAtInputKey(inputKeyAtDistanceAlongSpline);
+					}
+					return true;
+				}
+				return TryGetClosestSplineDistance(splineId, out distance, out pointIndex);
+			}
+		}
+		return false;
+	}
+
+	public bool TryGetClosestSplineDistance(int splineId, out double distance, out int pointIndex)
+	{
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		distance = 0.0;
+		pointIndex = -1;
+		if (!IsDisposed)
+		{
+			CharacterActorComponent? actorComp = ActorComp;
+			if (actorComp != null && ((EntityComponent)actorComp).Valid && ((UnrealObject)ActorComp.Actor).IsValid())
+			{
+				Vector queryLocation = QueryLocation;
+				FVectorDouble val = ((AActor)ActorComp.Actor).D_K2_GetActorLocation();
+				queryLocation.FromUeVector(ref val);
+				if (!SplineMoveUtils.IsFinite(QueryLocation))
+				{
+					return false;
+				}
+				SplineCurve querySpline = GetQuerySpline(splineId);
+				if (querySpline == null)
+				{
+					return false;
+				}
+				float num = querySpline.FindInputKeyClosestToWorldLocation(QueryLocation);
+				if (!float.IsFinite(num))
+				{
+					return false;
+				}
+				distance = querySpline.GetDistanceAlongSplineAtSplineInputKey(num);
+				if (double.IsFinite(distance) && distance > 0.0)
+				{
+					pointIndex = querySpline.GetNearestPositionIndexAtInputKey(num);
+				}
+				if (double.IsFinite(distance))
+				{
+					return distance >= 0.0;
+				}
+				return false;
+			}
+		}
+		return false;
+	}
+
+	private SplineCurve? GetQuerySpline(int splineId)
+	{
+		if (QuerySpline != null && QuerySplineId == splineId)
+		{
+			return QuerySpline;
+		}
+		SplineCurve val = SplineMoveUtils.LoadWorldSpline(splineId);
+		if (val == null)
+		{
+			return null;
+		}
+		QuerySpline = val;
+		QuerySplineId = splineId;
+		if (!QueryWorldClearRegistered)
+		{
+			EventSystem.Instance.Add(EEventName.ClearWorld, (Action)ClearQuerySpline);
+			QueryWorldClearRegistered = true;
+		}
+		return val;
+	}
+
+	private void ClearQuerySpline()
+	{
+		QuerySpline = null;
+		QuerySplineId = 0;
+	}
+
+	public int StartSplineOrbitFollow(SplineOrbitFollowConfig config, string? context = null)
+	{
+		if (IsDisposed)
+		{
+			return 0;
+		}
+		SplineOrbitFollowLogic splineOrbitFollowLogic = new SplineOrbitFollowLogic();
+		if (!splineOrbitFollowLogic.Prepare(Entity, config))
+		{
+			return 0;
+		}
+		if (!PrepareForNewMove(context))
+		{
+			splineOrbitFollowLogic.Dispose();
+			return 0;
+		}
+		int num = CreateMoveHandle(EMoveHandleKind.SplineOrbitFollow, context);
+		if (num == 0)
+		{
+			splineOrbitFollowLogic.Dispose();
+			return 0;
+		}
+		SplineOrbitFollowLogic = splineOrbitFollowLogic;
+		if (!splineOrbitFollowLogic.Start(num, CreateMoveStoppedCallback(splineOrbitFollowLogic, num)))
+		{
+			ClearCurrentMoveHandle("[SplineOrbit][Move] SplineOrbitFollow.StartFailed", num);
+			return 0;
+		}
+		if (CurrentMoveHandleId != num || !splineOrbitFollowLogic.IsRunning)
+		{
+			return 0;
+		}
+		return num;
+	}
+
+	public bool IsKeepFollowing()
+	{
+		return KeepFollowingMoveLogic?.IsMoving() ?? false;
+	}
+
 	public int StartKeepFollowingWithDataAsset(CharacterActorComponent leader, BP_KeepFollowingConfig_C da, EHandType? handType = null, bool followingOnce = false, Action<ELevelEventState>? onFinish = null, (double X, double Y)? walkOffset = null)
 	{
-		int result = CreateMoveHandle(EMoveHandleKind.KeepFollowing);
-		KeepFollowingMoveLogic.StartKeepFollowingWithDataAsset(leader, da, handType, followingOnce, onFinish, walkOffset);
-		return result;
+		KeepFollowingMoveLogic orCreateKeepFollowingMoveLogic = GetOrCreateKeepFollowingMoveLogic();
+		if (!orCreateKeepFollowingMoveLogic.StartKeepFollowingWithDataAsset(leader, da, handType, followingOnce, onFinish, walkOffset))
+		{
+			return 0;
+		}
+		return CompleteFollowingStart(orCreateKeepFollowingMoveLogic, EMoveHandleKind.KeepFollowing);
 	}
 
 	public int StartKeepFollowingWithDataAssetPath(CharacterActorComponent leader, string daPath, EHandType? handType = null, bool followingOnce = false, Action<ELevelEventState>? onFinish = null, (double X, double Y)? walkOffset = null)
 	{
-		int result = CreateMoveHandle(EMoveHandleKind.KeepFollowing);
-		KeepFollowingMoveLogic.StartKeepFollowingWithDataAssetPath(leader, daPath, handType, followingOnce, onFinish, walkOffset);
-		return result;
+		KeepFollowingMoveLogic orCreateKeepFollowingMoveLogic = GetOrCreateKeepFollowingMoveLogic();
+		if (!orCreateKeepFollowingMoveLogic.StartKeepFollowingWithDataAssetPath(leader, daPath, handType, followingOnce, onFinish, walkOffset))
+		{
+			return 0;
+		}
+		return CompleteFollowingStart(orCreateKeepFollowingMoveLogic, EMoveHandleKind.KeepFollowing);
 	}
 
 	public int StartSplineKeepFollowingWithDataAssetPath(CharacterActorComponent leader, string daPath, SplineDistanceParams param, Action<ELevelEventState>? onFinish = null)
 	{
-		int result = CreateMoveHandle(EMoveHandleKind.KeepFollowingSpline);
-		KeepFollowingMoveLogic.StartKeepFollowingWithDataAssetPath(leader, daPath, null, followingOnce: false, onFinish);
-		KeepFollowingMoveLogic.SetSplineDistanceParam(param);
-		return result;
+		KeepFollowingMoveLogic orCreateKeepFollowingMoveLogic = GetOrCreateKeepFollowingMoveLogic();
+		if (!orCreateKeepFollowingMoveLogic.StartKeepFollowingWithDataAssetPath(leader, daPath, null, followingOnce: false, onFinish))
+		{
+			return 0;
+		}
+		orCreateKeepFollowingMoveLogic.SetSplineDistanceParam(param);
+		return CompleteFollowingStart(orCreateKeepFollowingMoveLogic, EMoveHandleKind.KeepFollowingSpline);
 	}
 
 	public void StopKeepHoldingHands()
 	{
-		KeepFollowingMoveLogic.StopMove();
-		if (CurrentMoveKind == EMoveHandleKind.KeepFollowing || CurrentMoveKind == EMoveHandleKind.KeepFollowingSpline)
-		{
-			ClearCurrentMoveHandle("StopKeepHoldingHands");
-		}
+		EMoveHandleKind currentMoveKind = CurrentMoveKind;
+		bool flag = (uint)(currentMoveKind - 4) <= 1u;
+		int value = (flag ? CurrentMoveHandleId : 0);
+		KeepFollowingMoveLogic?.StopMove();
+		ClearCurrentMoveHandle("StopKeepHoldingHands", value);
 	}
 
 	public bool IsAttachMoving()
 	{
-		return AttachMoveLogicInternal?.IsMoving() ?? false;
+		return AttachMoveLogic?.IsMoving() ?? false;
 	}
 
 	public int StartAttachMoveWithData(CharacterActorComponent leader, BP_AttachMoveConfig_C data, Action? endCallback = null)
 	{
-		int result = CreateMoveHandle(EMoveHandleKind.AttachMove);
-		AttachMoveLogic? attachMoveLogicInternal = AttachMoveLogicInternal;
-		if (attachMoveLogicInternal != null && attachMoveLogicInternal.IsMoving())
+		if (!PrepareForNewMove())
 		{
-			AttachMoveLogicInternal.StopMove();
+			return 0;
 		}
-		AttachMoveLogicInternal = new AttachMoveLogic();
-		AttachMoveLogicInternal.StartHelpedAttachMoveWithData(((EntityComponent)ActorComp).Entity, leader, data, endCallback);
-		return result;
+		int num = CreateMoveHandle(EMoveHandleKind.AttachMove);
+		if (num == 0)
+		{
+			return 0;
+		}
+		AttachMoveLogic attachMoveLogic = (AttachMoveLogic = new AttachMoveLogic());
+		BindMoveHandle(attachMoveLogic, num);
+		attachMoveLogic.StartHelpedAttachMoveWithData(((EntityComponent)ActorComp).Entity, leader, data, endCallback);
+		return CompleteMoveStart(attachMoveLogic, num);
 	}
 
 	public void StopAttachMove()
 	{
-		AttachMoveLogicInternal?.StopMove();
-		AttachMoveLogicInternal = null;
-		if (CurrentMoveKind == EMoveHandleKind.AttachMove)
-		{
-			ClearCurrentMoveHandle("StopAttachMove");
-		}
+		int value = ((CurrentMoveKind == EMoveHandleKind.AttachMove) ? CurrentMoveHandleId : 0);
+		AttachMoveLogic?.StopMove();
+		ClearCurrentMoveHandle("StopAttachMove", value);
 	}
 
 	public void StartAssistedWalk()
 	{
-		AttachMoveLogicInternal?.StartAssistedWalk();
+		AttachMoveLogic? attachMoveLogic = AttachMoveLogic;
+		if (attachMoveLogic != null && attachMoveLogic.IsRunning)
+		{
+			AttachMoveLogic.StartAssistedWalk();
+		}
 	}
 
 	public void EnterAssistedWalkIdle()
 	{
-		AttachMoveLogicInternal?.EnterAssistedWalkIdle();
+		AttachMoveLogic? attachMoveLogic = AttachMoveLogic;
+		if (attachMoveLogic != null && attachMoveLogic.IsRunning)
+		{
+			AttachMoveLogic.EnterAssistedWalkIdle();
+		}
 	}
 
 	public void EnterAssistedWalking()
 	{
-		AttachMoveLogicInternal?.EnterAssistedWalking();
+		AttachMoveLogic? attachMoveLogic = AttachMoveLogic;
+		if (attachMoveLogic != null && attachMoveLogic.IsRunning)
+		{
+			AttachMoveLogic.EnterAssistedWalking();
+		}
 	}
 
 	public void LeftAssistedWalking()
 	{
-		AttachMoveLogicInternal?.LeftAssistedWalking();
+		AttachMoveLogic? attachMoveLogic = AttachMoveLogic;
+		if (attachMoveLogic != null && attachMoveLogic.IsRunning)
+		{
+			AttachMoveLogic.LeftAssistedWalking();
+		}
 	}
 
 	public int StartAssistedWalkWithData(CharacterActorComponent leader, BP_AssistedWalkConfig_C data, Action? endCallback = null, bool waitAnim = true)
 	{
-		int result = CreateMoveHandle(EMoveHandleKind.AttachMove);
-		AttachMoveLogic? attachMoveLogicInternal = AttachMoveLogicInternal;
-		if (attachMoveLogicInternal != null && attachMoveLogicInternal.IsMoving())
+		if (!PrepareForNewMove())
 		{
-			AttachMoveLogicInternal.StopMove();
+			return 0;
 		}
-		((AssistedWalkFollowerLogic)(AttachMoveLogicInternal = new AssistedWalkFollowerLogic())).StartHelpedAssistedWalkWithData(((EntityComponent)ActorComp).Entity, leader, data, endCallback, waitAnim);
-		return result;
+		int num = CreateMoveHandle(EMoveHandleKind.AttachMove);
+		if (num == 0)
+		{
+			return 0;
+		}
+		AssistedWalkFollowerLogic assistedWalkFollowerLogic = (AssistedWalkFollowerLogic)(AttachMoveLogic = new AssistedWalkFollowerLogic());
+		BindMoveHandle(AttachMoveLogic, num);
+		assistedWalkFollowerLogic.StartHelpedAssistedWalkWithData(((EntityComponent)ActorComp).Entity, leader, data, endCallback, waitAnim);
+		return CompleteMoveStart(assistedWalkFollowerLogic, num);
 	}
 
 	public int StartLeaderAssistedWalkWithData(BP_AssistedWalkConfig_C data, Action? endCallback = null, bool waitAnim = true)
 	{
-		int result = CreateMoveHandle(EMoveHandleKind.AttachMove);
-		AttachMoveLogic? attachMoveLogicInternal = AttachMoveLogicInternal;
-		if (attachMoveLogicInternal != null && attachMoveLogicInternal.IsMoving())
+		if (!PrepareForNewMove())
 		{
-			AttachMoveLogicInternal.StopMove();
+			return 0;
 		}
-		((AssistedWalkLeaderLogic)(AttachMoveLogicInternal = new AssistedWalkLeaderLogic())).StartLeaderAssistedWalkWithData(((EntityComponent)ActorComp).Entity, data, endCallback, waitAnim);
-		return result;
+		int num = CreateMoveHandle(EMoveHandleKind.AttachMove);
+		if (num == 0)
+		{
+			return 0;
+		}
+		AssistedWalkLeaderLogic assistedWalkLeaderLogic = (AssistedWalkLeaderLogic)(AttachMoveLogic = new AssistedWalkLeaderLogic());
+		BindMoveHandle(AttachMoveLogic, num);
+		assistedWalkLeaderLogic.StartLeaderAssistedWalkWithData(((EntityComponent)ActorComp).Entity, data, endCallback, waitAnim);
+		return CompleteMoveStart(assistedWalkLeaderLogic, num);
 	}
 
 	public void StopAssistedWalk()
 	{
 		StopAttachMove();
+	}
+
+	public bool IsStrictSplineMoving()
+	{
+		return StrictSplineMoveLogic?.IsRunning ?? false;
+	}
+
+	public int StrictSplineMove(StrictSplineMoveConfig config, string? context = null)
+	{
+		Vector val = Vector.Create();
+		val.DeepCopy(ActorComp.SafeActorVelocityProxy ?? Vector.ZeroVectorProxy);
+		if (!PrepareForNewMove(context))
+		{
+			return 0;
+		}
+		int num = CreateMoveHandle(EMoveHandleKind.StrictSplineMove, context, config.DontStopMontage);
+		if (num == 0)
+		{
+			return 0;
+		}
+		StrictSplineMoveLogic = new StrictSplineMoveLogic();
+		StrictSplineMoveLogic.Init(Entity);
+		StrictSplineMoveLogic.Start(config, num, val, CreateMoveStoppedCallback(StrictSplineMoveLogic, num));
+		return CompleteMoveStart(StrictSplineMoveLogic, num);
 	}
 
 	public int MoveAlongPath(MoveCharacterConfig config, string? context = null)
@@ -486,12 +838,21 @@ public class MoveToLocationController : IStaticVariableResetter
 			buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 			buffer[1] = ("Actor", ActorComp?.Owner);
 			buffer[2] = ("IsRunning", IsMovingAlongPath());
-			instance.Warn((ELogModule)83, (ELogAuthor)51, "[BaseMoveComponent.MoveAlongPath]正在移动中，停止当前移动", (ReadOnlySpan<(string, object)>)buffer);
-			StopMove(context);
+			instance.Warn((ELogModule)85, (ELogAuthor)51, "[BaseMoveComponent.MoveAlongPath]正在移动中，停止当前移动", (ReadOnlySpan<(string, object)>)buffer);
 		}
-		int result = CreateMoveHandle(EMoveHandleKind.MoveAlongPath, context);
-		MoveAlongPathLogic.MoveAlongPath(config);
-		return result;
+		if (!PrepareForNewMove(context))
+		{
+			return 0;
+		}
+		int num = CreateMoveHandle(EMoveHandleKind.MoveAlongPath, context);
+		if (num == 0)
+		{
+			return 0;
+		}
+		BaseMoveCharacter orCreateMoveAlongPathLogic = GetOrCreateMoveAlongPathLogic();
+		BindMoveHandle(orCreateMoveAlongPathLogic, num);
+		orCreateMoveAlongPathLogic.MoveAlongPath(config);
+		return CompleteMoveStart(orCreateMoveAlongPathLogic, num);
 	}
 
 	public bool IsMovingAlongPath()
@@ -501,11 +862,9 @@ public class MoveToLocationController : IStaticVariableResetter
 
 	public void StopMoveAlongPath()
 	{
+		int value = ((CurrentMoveKind == EMoveHandleKind.MoveAlongPath) ? CurrentMoveHandleId : 0);
 		MoveAlongPathLogic?.StopMove();
-		if (CurrentMoveKind == EMoveHandleKind.MoveAlongPath)
-		{
-			ClearCurrentMoveHandle("StopMoveAlongPath");
-		}
+		ClearCurrentMoveHandle("StopMoveAlongPath", value);
 	}
 
 	public bool IsMovingToLocation()
@@ -515,16 +874,16 @@ public class MoveToLocationController : IStaticVariableResetter
 
 	public void StopMoveToLocation(string? context = null)
 	{
-		MoveToLocationLogic.StopMove(context);
-		if (CurrentMoveKind == EMoveHandleKind.MoveToLocation || CurrentMoveKind == EMoveHandleKind.NavigateMoveToLocation)
-		{
-			ClearCurrentMoveHandle(context);
-		}
+		EMoveHandleKind currentMoveKind = CurrentMoveKind;
+		bool flag = (uint)(currentMoveKind - 2) <= 1u;
+		int value = (flag ? CurrentMoveHandleId : 0);
+		MoveToLocationLogic?.StopMove(context);
+		ClearCurrentMoveHandle(context, value);
 	}
 
 	public MoveToLocation? GetMoveToLocationLogic()
 	{
-		if (MoveToLocationLogic?.GetCurrentMoveToLocation() != null)
+		if (IsMovingToLocation())
 		{
 			return MoveToLocationLogic;
 		}
@@ -533,15 +892,15 @@ public class MoveToLocationController : IStaticVariableResetter
 
 	public void PullbackMoveToLocation()
 	{
-		if (MoveToLocationLogic?.GetCurrentMoveToLocation() != null)
+		if (IsMovingToLocation())
 		{
-			MoveToLocationLogic?.ResetPullbackLocation();
+			MoveToLocationLogic.ResetPullbackLocation();
 		}
 	}
 
 	public bool MoveToLocation(IMoveToPointConfig moveConfig, bool stopMove = true, string? context = null)
 	{
-		if (MoveToLocationLogic == null)
+		if (IsDisposed)
 		{
 			return false;
 		}
@@ -559,24 +918,31 @@ public class MoveToLocationController : IStaticVariableResetter
 			}
 			return true;
 		}
-		if (stopMove)
+		if (IsDisposed || (stopMove && !PrepareForNewMove(context)))
 		{
-			ClearLastMove();
+			return false;
 		}
-		bool flag = MoveToLocationLogic.SetMoveToLocation(moveConfig);
+		int num2 = CreateMoveHandle(EMoveHandleKind.MoveToLocation, context);
+		if (num2 == 0)
+		{
+			return false;
+		}
+		MoveToLocation orCreateMoveToLocationLogic = GetOrCreateMoveToLocationLogic();
+		BindMoveHandle(orCreateMoveToLocationLogic, num2);
+		bool flag = orCreateMoveToLocationLogic.SetMoveToLocation(moveConfig);
+		int num3 = CompleteMoveStart(orCreateMoveToLocationLogic, num2);
 		if (flag)
 		{
-			CreateMoveHandle(EMoveHandleKind.MoveToLocation, context);
 		}
-		return flag;
+		if (flag)
+		{
+			return num3 != 0;
+		}
+		return false;
 	}
 
 	public bool NavigateMoveToLocation(IMoveToPointConfig moveConfig, bool? navFailReturn = null, bool clear = true, string? context = null)
 	{
-		if (MoveToLocationLogic == null)
-		{
-			return false;
-		}
 		CharacterActorComponent? actorComp = ActorComp;
 		if (actorComp != null && actorComp.WanderDirectionType == EWanderDirectionType.LR)
 		{
@@ -610,38 +976,32 @@ public class MoveToLocationController : IStaticVariableResetter
 		{
 			return false;
 		}
-		if (clear)
+		if (IsDisposed || (clear && !PrepareForNewMove(context)))
 		{
-			ClearLastMove();
+			return false;
 		}
 		if (!CacheQueue.Empty)
 		{
 			moveConfig.Position.DeepCopy(CacheQueue.Pop());
 			moveConfig.NextMovePointConfig = CacheQueue;
 		}
-		bool flag = MoveToLocationLogic.SetMoveToLocation(moveConfig);
+		int num2 = CreateMoveHandle(EMoveHandleKind.NavigateMoveToLocation, context);
+		if (num2 == 0)
+		{
+			return false;
+		}
+		MoveToLocation orCreateMoveToLocationLogic = GetOrCreateMoveToLocationLogic();
+		BindMoveHandle(orCreateMoveToLocationLogic, num2);
+		bool flag = orCreateMoveToLocationLogic.SetMoveToLocation(moveConfig);
+		int num3 = CompleteMoveStart(orCreateMoveToLocationLogic, num2);
 		if (flag)
 		{
-			CreateMoveHandle(EMoveHandleKind.NavigateMoveToLocation, context);
 		}
-		return flag;
-	}
-
-	private void ClearLastMove()
-	{
-		if (MoveToLocationLogic?.GetCurrentMoveToLocation() != null)
+		if (flag)
 		{
-			MoveToLocationLogic.StopMove();
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
-			buffer[1] = ("EntityId", ((ObjectBase)((EntityComponent)ActorComp).Entity).Id);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "正在移动中，停止移动。", (ReadOnlySpan<(string, object)>)buffer);
-			if (CurrentMoveKind == EMoveHandleKind.MoveToLocation || CurrentMoveKind == EMoveHandleKind.NavigateMoveToLocation)
-			{
-				ClearCurrentMoveHandle("ClearLastMove");
-			}
+			return num3 != 0;
 		}
+		return false;
 	}
 
 	private string GetMoveKindDesc(EMoveHandleKind kind)
@@ -655,6 +1015,8 @@ public class MoveToLocationController : IStaticVariableResetter
 			EMoveHandleKind.KeepFollowing => "KeepFollowing", 
 			EMoveHandleKind.KeepFollowingSpline => "KeepFollowingSpline", 
 			EMoveHandleKind.AttachMove => "AttachMove", 
+			EMoveHandleKind.StrictSplineMove => "StrictSplineMove", 
+			EMoveHandleKind.SplineOrbitFollow => "SplineOrbitFollow", 
 			_ => string.Empty, 
 		};
 	}
@@ -698,7 +1060,7 @@ public class MoveToLocationController : IStaticVariableResetter
 		queue.Clear();
 		CacheMovePath.Clear();
 		Vector actorLocationProxy = actor.ActorLocationProxy;
-		if (!AiControllerLibrary.NavigationFindPath((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)actor.Owner), start.ToUeVector(false), target.ToUeVector(false), CacheMovePath, true, true) || CacheMovePath.Count == 0)
+		if (!AiControllerLibrary.NavigationFindPath((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)actor.Owner), start.ToUeVector(false), target.ToUeVector(false), CacheMovePath, true, true) || CacheMovePath.Count == 0)
 		{
 			return false;
 		}

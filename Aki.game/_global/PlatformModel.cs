@@ -15,6 +15,10 @@ public class PlatformModel : ModelBase
 {
 	public bool LastGamepadAttachedState;
 
+	private bool lightBarResidentOn;
+
+	private bool padColorApplied;
+
 	private static PlatformModel? _Instance;
 
 	public static PlatformModel Instance => _Instance;
@@ -33,12 +37,18 @@ public class PlatformModel : ModelBase
 		NotifyAudioStateChange();
 		NotifyCppInputControllerChange();
 		EventSystem.Instance.Add(EEventName.InitializeLguiEventSystemActor, (Action)OnNotifyCppInputControllerChange);
+		EventSystem.Instance.Add<bool, int, int>(EEventName.ControllerConnectChange, OnControllerConnectChange);
+		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDoneRefreshLightBar);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
 		EventSystem.Instance.Remove(EEventName.InitializeLguiEventSystemActor, (Action)OnNotifyCppInputControllerChange);
+		EventSystem.Instance.Remove(EEventName.ControllerConnectChange, (Delegate)new Action<bool, int, int>(OnControllerConnectChange));
+		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDoneRefreshLightBar);
+		lightBarResidentOn = false;
+		padColorApplied = false;
 		Info.Instance.ClearInputTypeChangeFunc();
 		Info.Instance.ClearShowTypeChangeFunc();
 		Info.Instance.ClearInputMainTypeChangeFunc();
@@ -47,26 +57,17 @@ public class PlatformModel : ModelBase
 
 	private void InputTypeChangeFunc(EInputControllerType last, EInputControllerType now)
 	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		NotifyAudioStateChange();
 		NotifyCppInputControllerChange();
-		TsCharacterController characterController = Global.CharacterController;
 		if (Info.Instance.CheckIsPsGamepad(now))
 		{
-			if (characterController != null)
-			{
-				UTriggerEffectBPLibrary.SetPadColor((APlayerController)(object)characterController, FColor.FromHex("#0000FF"));
-			}
-			GamepadController.Instance.SetLightBar("Normal");
 			UKuroAudioStatics.SetDualSenseSpeakerRouteEnabled(true);
 		}
 		else
 		{
-			GamepadController.Instance.ClearLightBar();
-			UTriggerEffectBPLibrary.ResetPadColor((APlayerController)(object)Global.CharacterController);
 			UKuroAudioStatics.SetDualSenseSpeakerRouteEnabled(false);
 		}
 		EventSystem.Instance.Emit<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, last, now);
@@ -81,8 +82,16 @@ public class PlatformModel : ModelBase
 
 	private void InputMainTypeChangeFunc(EInputControllerMainType last, EInputControllerMainType now)
 	{
-		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Invalid comparison between Unknown and I4
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Invalid comparison between Unknown and I4
+		if ((int)last == 3 && (int)now != 3)
+		{
+			InputSettingsManager.Instance.FlushPendingBindingType();
+		}
 		EventSystem.Instance.Emit<EInputControllerMainType, EInputControllerMainType>(EEventName.InputControllerMainTypeChange, last, now);
 	}
 
@@ -138,25 +147,82 @@ public class PlatformModel : ModelBase
 
 	private EInputControllerType GetCurrentPcDeviceInputController()
 	{
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FRegisteredDeviceInfo> registeredDevices = URawInputFunctionLibrary.GetRegisteredDevices();
 		if (registeredDevices == null || registeredDevices.Num() == 0)
 		{
-			Log.Instance.Info((ELogModule)139, (ELogAuthor)82, "RegisteredDevices为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)142, (ELogAuthor)82, "RegisteredDevices为空", default(ReadOnlySpan<(string, object)>));
 			return (EInputControllerType)0;
+		}
+		FRegisteredDeviceInfo val = registeredDevices.Get(0);
+		string key = $"{val.VendorID}_{val.ProductID}";
+		if (!PlatformDefine.DeviceIdMap.TryGetValue(key, out var value))
+		{
+			return (EInputControllerType)2;
+		}
+		return value;
+	}
+
+	public bool HasPsGamepadConnected()
+	{
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		TArray<FRegisteredDeviceInfo> registeredDevices = URawInputFunctionLibrary.GetRegisteredDevices();
+		if (registeredDevices == null)
+		{
+			return false;
 		}
 		for (int i = 0; i < registeredDevices.Num(); i++)
 		{
 			FRegisteredDeviceInfo val = registeredDevices.Get(i);
-			int vendorID = val.VendorID;
-			int productID = val.ProductID;
-			string key = $"{vendorID}_{productID}";
-			if (PlatformDefine.DeviceIdMap.TryGetValue(key, out var value))
+			string key = $"{val.VendorID}_{val.ProductID}";
+			if (PlatformDefine.DeviceIdMap.TryGetValue(key, out var value) && Info.Instance.CheckIsPsGamepad(value))
 			{
-				return value;
+				return true;
 			}
 		}
-		return (EInputControllerType)2;
+		return false;
+	}
+
+	private void OnControllerConnectChange(bool bIsConnected, int platformUserId, int controllerId)
+	{
+		RefreshLightBarByConnection();
+	}
+
+	private void OnWorldDoneRefreshLightBar()
+	{
+		RefreshLightBarByConnection();
+	}
+
+	private void RefreshLightBarByConnection()
+	{
+		if (!HasPsGamepadConnected())
+		{
+			if (lightBarResidentOn || padColorApplied)
+			{
+				lightBarResidentOn = false;
+				padColorApplied = false;
+				GamepadController.Instance.ClearLightBar();
+				UTriggerEffectBPLibrary.ResetPadColor((APlayerController)(object)Global.CharacterController);
+			}
+		}
+		else
+		{
+			ApplyLightBarOn();
+		}
+	}
+
+	private void ApplyLightBarOn()
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		if (!padColorApplied && Global.CharacterController != null)
+		{
+			UTriggerEffectBPLibrary.SetPadColor((APlayerController)(object)Global.CharacterController, FColor.FromHex("#0000FF"));
+			padColorApplied = true;
+		}
+		if (!lightBarResidentOn)
+		{
+			lightBarResidentOn = GamepadController.Instance.SetLightBar("Normal");
+		}
 	}
 
 	private EInputControllerType GetCurrentMacDeviceInputController()
@@ -216,7 +282,7 @@ public class PlatformModel : ModelBase
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "有手柄按钮输入但是识别不到对应的手柄设备", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "有手柄按钮输入但是识别不到对应的手柄设备", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -240,7 +306,7 @@ public class PlatformModel : ModelBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("key", ((object)key.KeyName/*cast due to constrained. prefix*/).ToString());
-			instance.Info((ELogModule)139, (ELogAuthor)88, "HandlePressAnyKeyInNotMobile:Touch", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Info((ELogModule)142, (ELogAuthor)88, "HandlePressAnyKeyInNotMobile:Touch", new ReadOnlySpan<(string, object)>(in reference));
 			Info.Instance.SwitchInputControllerType((EInputControllerType)5, "PressAnyKey");
 		}
 	}
@@ -355,7 +421,7 @@ public class PlatformModel : ModelBase
 			return GetCurrentPcDeviceInputController();
 		}
 		string currentActiveGamepadName = UKismetSystemLibrary.GetCurrentActiveGamepadName();
-		Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "当前激活的手柄", new ReadOnlySpan<(string, object)>(("设备名", (object)currentActiveGamepadName)));
+		Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "当前激活的手柄", new ReadOnlySpan<(string, object)>(("设备名", (object)currentActiveGamepadName)));
 		if (Platform.Instance.IsAndroidPlatform())
 		{
 			if (currentActiveGamepadName == "None")

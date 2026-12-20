@@ -13,19 +13,19 @@ public sealed class ItemObtainNotify : IMessage<ItemObtainNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReasonFieldNumber = 14;
+	public const int ReasonFieldNumber = 8;
 
 	private int reason_;
 
-	public const int ItemsFieldNumber = 6;
+	public const int ItemsFieldNumber = 4;
 
-	private static readonly FieldCodec<AddCountItemInfo> _repeated_items_codec = FieldCodec.ForMessage<AddCountItemInfo>(50u, AddCountItemInfo.Parser);
+	private static readonly FieldCodec<AddCountItemInfo> _repeated_items_codec = FieldCodec.ForMessage<AddCountItemInfo>(34u, AddCountItemInfo.Parser);
 
 	private readonly RepeatedField<AddCountItemInfo> items_ = new RepeatedField<AddCountItemInfo>();
 
-	public const int RewardItemPackagesFieldNumber = 10;
+	public const int RewardItemPackagesFieldNumber = 15;
 
-	private static readonly FieldCodec<RewardItemPackage> _repeated_rewardItemPackages_codec = FieldCodec.ForMessage<RewardItemPackage>(82u, RewardItemPackage.Parser);
+	private static readonly FieldCodec<RewardItemPackage> _repeated_rewardItemPackages_codec = FieldCodec.ForMessage<RewardItemPackage>(122u, RewardItemPackage.Parser);
 
 	private readonly RepeatedField<RewardItemPackage> rewardItemPackages_ = new RepeatedField<RewardItemPackage>();
 
@@ -159,12 +159,12 @@ public sealed class ItemObtainNotify : IMessage<ItemObtainNotify>, IMessage, IEq
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		items_.WriteTo(ref output, _repeated_items_codec);
-		rewardItemPackages_.WriteTo(ref output, _repeated_rewardItemPackages_codec);
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Reason);
 		}
+		rewardItemPackages_.WriteTo(ref output, _repeated_rewardItemPackages_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class ItemObtainNotify : IMessage<ItemObtainNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 34u:
 				items_.AddEntriesFrom(ref input, _repeated_items_codec);
 				break;
-			case 82u:
-				rewardItemPackages_.AddEntriesFrom(ref input, _repeated_rewardItemPackages_codec);
-				break;
-			case 112u:
+			case 64u:
 				Reason = input.ReadInt32();
+				break;
+			case 122u:
+				rewardItemPackages_.AddEntriesFrom(ref input, _repeated_rewardItemPackages_codec);
 				break;
 			}
 		}

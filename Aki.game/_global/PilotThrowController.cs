@@ -93,7 +93,7 @@ public class PilotThrowController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("autoLaunchType", autoThrowType);
 				buffer[1] = ("targetList.length", targetList.Count);
-				instance.Info((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] EnterInteractHookPoint ", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] EnterInteractHookPoint ", (ReadOnlySpan<(string, object)>)buffer);
 				if (autoThrowType.HasValue && targetList.Count == 1)
 				{
 					Vector val2 = Vector.Create((double)targetList[0].Position.X.GetValueOrDefault(), (double)targetList[0].Position.Y.GetValueOrDefault(), (double)targetList[0].Position.Z.GetValueOrDefault());
@@ -116,7 +116,7 @@ public class PilotThrowController : ControllerBase
 						EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 						if (getCurrentEntity == null || getCurrentEntity.Entity == null)
 						{
-							Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "PilotThrowController.EnterInteractHookPoint:当前编队实体为空", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "PilotThrowController.EnterInteractHookPoint:当前编队实体为空", default(ReadOnlySpan<(string, object)>));
 							return;
 						}
 						UniTaskExtensions.Forget<bool>(((Entity)getCurrentEntity.Entity).GetComponent<CharacterSkillComponent>().BeginSkillAsync(210043));
@@ -128,14 +128,14 @@ public class PilotThrowController : ControllerBase
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] EnterInteractHookPoint CalculateLaunchAngle result is null", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] EnterInteractHookPoint CalculateLaunchAngle result is null", default(ReadOnlySpan<(string, object)>));
 					}
 				}
 			}
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] EnterInteractHookPoint hookPointConfig is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] EnterInteractHookPoint hookPointConfig is null", default(ReadOnlySpan<(string, object)>));
 		}
 		PilotThrowModel.Instance.CurrentInRangePoint = null;
 		if (!NeedKeepCameraAndUi)
@@ -166,19 +166,19 @@ public class PilotThrowController : ControllerBase
 		BP_PilotThrowGameplaySetting_C setting = PilotThrowModel.Instance.Setting;
 		if (setting == null)
 		{
-			Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] GenerateProjectilePoints setting is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] GenerateProjectilePoints setting is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IGuideEffectSpline guideEffectSpline = GameSplineUtils.GenerateGuideEffect(CameraController.Instance.MainModel.CameraLocation, PathPositions, ((FSoftObjectPtr)setting.样条特效).ToAssetPathName());
 		if (guideEffectSpline == null)
 		{
-			Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] GenerateProjectilePoints projectileSpine is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] GenerateProjectilePoints projectileSpine is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null || getCurrentEntity.Entity == null)
 		{
-			Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] GenerateProjectilePoints currentEntity is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] GenerateProjectilePoints currentEntity is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CacheProjectileEffectHandle = guideEffectSpline.EffectHandle;
@@ -281,19 +281,19 @@ public class PilotThrowController : ControllerBase
 		BP_PilotThrowGameplaySetting_C setting = PilotThrowModel.Instance.Setting;
 		if (setting == null)
 		{
-			Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] UpdateProjectileSpline setting is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] UpdateProjectileSpline setting is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null || getCurrentEntity.Entity == null)
 		{
-			Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] UpdateProjectileSpline curEntity is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] UpdateProjectileSpline curEntity is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CharacterActorComponent component = ((Entity)getCurrentEntity.Entity).GetComponent<CharacterActorComponent>();
 		if (component == null || component.Owner == null || !((UnrealObject)component.Owner).IsValid())
 		{
-			Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] UpdateProjectileSpline actorComp is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] UpdateProjectileSpline actorComp is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int currentInteractHookPoint = PilotThrowModel.Instance.GetCurrentInteractHookPoint();
@@ -302,7 +302,7 @@ public class PilotThrowController : ControllerBase
 		IPilotThrow val = (IPilotThrow)(object)((obj is IPilotThrow) ? obj : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] UpdateProjectileSpline hookPointConfig is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] UpdateProjectileSpline hookPointConfig is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		float overrideGravityZ = val.Gravity ?? setting.重力加速度;
@@ -446,7 +446,7 @@ public class PilotThrowController : ControllerBase
 			buffer[1] = ("高度差", num3);
 			buffer[2] = ("初速度", v0);
 			buffer[3] = ("重力", num4);
-			instance.Error((ELogModule)309, (ELogAuthor)32, "[PilotThrowController] CalculateLaunchAngle 初速度不足或参数设置错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)312, (ELogAuthor)32, "[PilotThrowController] CalculateLaunchAngle 初速度不足或参数设置错误", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		float num7 = (float)Math.Sqrt(num6);
@@ -469,7 +469,7 @@ public class PilotThrowController : ControllerBase
 	{
 		PilotThrowOperationRequest val = PilotThrowOperationRequest.Create();
 		val.OpType = (PilotThrowOperationType)(!isLaunch);
-		Net.Instance.Call((ERequestMessageId)20827, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23471, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}

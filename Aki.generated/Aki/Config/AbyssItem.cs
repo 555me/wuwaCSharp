@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,9 +10,9 @@ public struct AbyssItem : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? AddTagCache;
+	private Dictionary<int, int>? AddTagCache;
 
-	private FrozenDictionary<int, int>? CertainTagCache;
+	private Dictionary<int, int>? CertainTagCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -655,7 +654,7 @@ public struct AbyssItem : IFlatbufferObject
 	{
 		if (AddTagCache == null)
 		{
-			AddTagCache = AddTagIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			AddTagCache = AddTagIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -663,19 +662,7 @@ public struct AbyssItem : IFlatbufferObject
 	{
 		if (CertainTagCache == null)
 		{
-			CertainTagCache = CertainTagIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CertainTagCache = CertainTagIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetAddTagFrozenDict()
-	{
-		EnsureAddTagCacheIfNeeded();
-		return AddTagCache;
-	}
-
-	public FrozenDictionary<int, int> GetCertainTagFrozenDict()
-	{
-		EnsureCertainTagCacheIfNeeded();
-		return CertainTagCache;
 	}
 }

@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroDestructibleActor")]
-[UnrealStructLayout(1408, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1408)]
+[UnrealStructLayout(1632, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1632)]
 public class AKuroDestructibleActor : AActor, IUnrealUObject, IUnrealObject, IBulletHitActorInterface, IUnrealNativeInterface, IUnrealInterface
 {
 	internal static int __InterfaceOffset_IBulletHitActorInterface;
@@ -238,14 +238,14 @@ public class AKuroDestructibleActor : AActor, IUnrealUObject, IUnrealObject, IBu
 		__OnProxyMeshBeginOverlap_Internal(NativePtr, OverlappedComponent?.NativePtr ?? IntPtr.Zero, OtherActor?.NativePtr ?? IntPtr.Zero, OtherComp?.NativePtr ?? IntPtr.Zero, OtherBodyIndex, bFromSweep, (SweepResult ?? new FHitResult()).NativePtr);
 	}
 
+	public bool IsTrunksInitialized()
+	{
+		return __IsTrunksInitialized_Internal(NativePtr);
+	}
+
 	public void InsertToGamePartition()
 	{
 		__InsertToGamePartition_Internal(NativePtr);
-	}
-
-	public TArray<UStaticMeshComponent> GetTrunks()
-	{
-		return new TArray<UStaticMeshComponent>(__GetTrunks_Internal(NativePtr), null);
 	}
 
 	public UStaticMeshComponent? GetProxyMeshComponent()
@@ -302,10 +302,10 @@ public class AKuroDestructibleActor : AActor, IUnrealUObject, IUnrealObject, IBu
 	private static extern void __OnProxyMeshBeginOverlap_Internal(nint @this, nint OverlappedComponent, nint OtherActor, nint OtherComp, int OtherBodyIndex, bool bFromSweep, nint SweepResult);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern void __InsertToGamePartition_Internal(nint @this);
+	private static extern bool __IsTrunksInitialized_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
-	private static extern nint __GetTrunks_Internal(nint @this);
+	private static extern void __InsertToGamePartition_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetProxyMeshComponent_Internal(nint @this);

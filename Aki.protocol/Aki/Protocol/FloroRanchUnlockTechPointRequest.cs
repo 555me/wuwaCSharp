@@ -11,11 +11,11 @@ public sealed class FloroRanchUnlockTechPointRequest : IMessage<FloroRanchUnlock
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 15;
 
 	private int activityId_;
 
-	public const int TechPointFieldNumber = 15;
+	public const int TechPointFieldNumber = 6;
 
 	private int techPoint_;
 
@@ -151,15 +151,15 @@ public sealed class FloroRanchUnlockTechPointRequest : IMessage<FloroRanchUnlock
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ActivityId);
-		}
 		if (TechPoint != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TechPoint);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FloroRanchUnlockTechPointRequest : IMessage<FloroRanchUnlock
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ActivityId = input.ReadInt32();
+			case 48u:
+				TechPoint = input.ReadInt32();
 				break;
 			case 120u:
-				TechPoint = input.ReadInt32();
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

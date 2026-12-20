@@ -15,7 +15,7 @@ public sealed class PreheatSignRewardRequest : IMessage<PreheatSignRewardRequest
 
 	private int preheatNodeId_;
 
-	public const int AnswerStatusFieldNumber = 7;
+	public const int AnswerStatusFieldNumber = 4;
 
 	private bool answerStatus_;
 
@@ -153,7 +153,7 @@ public sealed class PreheatSignRewardRequest : IMessage<PreheatSignRewardRequest
 	{
 		if (AnswerStatus)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(AnswerStatus);
 		}
 		if (PreheatNodeId != 0)
@@ -224,7 +224,7 @@ public sealed class PreheatSignRewardRequest : IMessage<PreheatSignRewardRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 32u:
 				AnswerStatus = input.ReadBool();
 				break;
 			case 104u:

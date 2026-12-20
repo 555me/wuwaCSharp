@@ -79,9 +79,9 @@ public class RoleLangCustomRoleItem : GridProxyAbstract<RoleInstance>
 		RoleData = roleData;
 		RoleId = roleId;
 		int roleSkinId = roleData.GetRoleSkinId();
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
 		bool uIActive = false;
-		foreach (SceneTeamItem item2 in teamItems)
+		foreach (SceneTeamItem item2 in teamNormalRoleItems)
 		{
 			if (item2.GetConfigId == roleId)
 			{

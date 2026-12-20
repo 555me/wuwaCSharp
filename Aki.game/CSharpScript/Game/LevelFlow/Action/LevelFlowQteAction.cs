@@ -64,7 +64,7 @@ public class LevelFlowQteAction : LevelFlowActionBase
 
 	private void OnQteSuccess(CommonQteContextBase? context)
 	{
-		Log.Instance.Info((ELogModule)275, (ELogAuthor)59, "Qte成功", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)278, (ELogAuthor)59, "Qte成功", default(ReadOnlySpan<(string, object)>));
 		IsQteFinished = true;
 		IsQteSuccess = true;
 		ActiveQteContext = null;
@@ -81,7 +81,7 @@ public class LevelFlowQteAction : LevelFlowActionBase
 
 	private void OnQteFailed(CommonQteContextBase? context)
 	{
-		Log.Instance.Info((ELogModule)275, (ELogAuthor)59, "Qte失败", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)278, (ELogAuthor)59, "Qte失败", default(ReadOnlySpan<(string, object)>));
 		IsQteFinished = true;
 		IsQteSuccess = false;
 		ActiveQteContext = null;

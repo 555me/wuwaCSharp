@@ -72,7 +72,7 @@ public static class InputFunctionMotorcycle
 				return null;
 			}
 		}
-		Log.Instance.Info((ELogModule)243, (ELogAuthor)80, "摩托车释放技能", new ReadOnlySpan<(string, object)>(("skillId", (object)num)));
+		Log.Instance.Info((ELogModule)246, (ELogAuthor)80, "摩托车释放技能", new ReadOnlySpan<(string, object)>(("skillId", (object)num)));
 		if (num != 0)
 		{
 			if (isForce || ExploreSkillFlagModel.Instance.GetExploreSkillFlagEnable((EExploreSkillType)num))

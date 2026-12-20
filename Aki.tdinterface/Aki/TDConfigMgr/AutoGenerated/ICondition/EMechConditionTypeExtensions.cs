@@ -6,11 +6,12 @@ public static class EMechConditionTypeExtensions
 {
 	public static string ToEnumString(this EMechConditionType value)
 	{
-		if (value == EMechConditionType.PlayerInMech)
+		return value switch
 		{
-			return "PlayerInMech";
-		}
-		return value.ToString();
+			EMechConditionType.PlayerInMech => "PlayerInMech", 
+			EMechConditionType.SprintMove => "SprintMove", 
+			_ => value.ToString(), 
+		};
 	}
 
 	public static EMechConditionType FromString(string name)
@@ -29,27 +30,36 @@ public static class EMechConditionTypeExtensions
 			value = EMechConditionType.PlayerInMech;
 			return false;
 		}
-		if (name == "PlayerInMech")
+		if (!(name == "PlayerInMech"))
 		{
+			if (name == "SprintMove")
+			{
+				value = EMechConditionType.SprintMove;
+				return true;
+			}
 			value = EMechConditionType.PlayerInMech;
-			return true;
+			return false;
 		}
 		value = EMechConditionType.PlayerInMech;
-		return false;
+		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[1] { "PlayerInMech" };
+		return new string[2] { "PlayerInMech", "SprintMove" };
 	}
 
 	public static EMechConditionType[] GetValues()
 	{
-		return new EMechConditionType[1];
+		return new EMechConditionType[2]
+		{
+			EMechConditionType.PlayerInMech,
+			EMechConditionType.SprintMove
+		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[1] { "PlayerInMech" };
+		return new string[2] { "PlayerInMech", "SprintMove" };
 	}
 }

@@ -32,7 +32,7 @@ public class VisionCaptureModel : ModelBase
 		{
 			if (VisionCache.ContainsKey(ownerId))
 			{
-				Log.Instance.Warn((ELogModule)101, (ELogAuthor)7, "[VisionCaptureModel]重复添加收服声骸", new ReadOnlySpan<(string, object)>(("Capture Owner ID:", (object)ownerId)));
+				Log.Instance.Warn((ELogModule)103, (ELogAuthor)7, "[VisionCaptureModel]重复添加收服声骸", new ReadOnlySpan<(string, object)>(("Capture Owner ID:", (object)ownerId)));
 			}
 			VisionCache[ownerId] = entityId;
 		}

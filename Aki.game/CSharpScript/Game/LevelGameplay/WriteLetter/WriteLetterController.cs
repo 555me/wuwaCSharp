@@ -32,12 +32,12 @@ public class WriteLetterController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21985, (Action<IMessage, CallbackStatus>)OnMiniWriteLetterLoginNotify);
+		Net.Instance.Register((ENotifyMessageId)26133, (Action<IMessage, CallbackStatus>)OnMiniWriteLetterLoginNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21985);
+		Net.Instance.UnRegister((ENotifyMessageId)26133);
 	}
 
 	public void OpenWriteLetter(IWriteLetter gameplayConfig)
@@ -201,7 +201,7 @@ public class WriteLetterController : ControllerBase
 		List<ITalkItem> list = new List<ITalkItem>();
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name != 85)
+			if ((int)item.Name != 87)
 			{
 				continue;
 			}
@@ -237,7 +237,7 @@ public class WriteLetterController : ControllerBase
 		UiGamePlayRequest val = UiGamePlayRequest.Create();
 		val.GamePlayKey = gameplayId;
 		val.Type = (UiGamePlayType)10;
-		Net.Instance.Call((ERequestMessageId)24744, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)15059, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	public void RecordWriteLetterContent(int letterId, ITalkItem talkItem)
@@ -259,7 +259,7 @@ public class WriteLetterController : ControllerBase
 		}
 		MiniWriteLetterSaveContentRequest val = MiniWriteLetterSaveContentRequest.Create();
 		val.LetterContent.Add(letterContentPb);
-		Net.Instance.Call((ERequestMessageId)26392, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22032, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

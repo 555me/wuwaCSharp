@@ -3,6 +3,9 @@ namespace Aki.UniverseEditor.Interface.Fbs.Action;
 public enum IActionParams_Union_1 : byte
 {
 	NONE,
+	IUsePhantomSkill,
+	IChangePhantomFormation,
+	IRestorePhantomFormation,
 	IEnterOrbitalCamera,
 	IExitOrbitalCamera,
 	IEnableSplineMoveModel,
@@ -18,6 +21,7 @@ public enum IActionParams_Union_1 : byte
 	ITriggerCameraShake,
 	ITriggerGamepadShake,
 	IPlayRegisteredMontage,
+	IPlayPlayerRoleMontage,
 	ICreatePrefab,
 	IDestroyPrefab,
 	ISetDataLayerTransitions,
@@ -202,11 +206,11 @@ public enum IActionParams_Union_1 : byte
 	ISetElementalBoxToTarget,
 	ISeasonWeatherSetRotationLock,
 	ISeasonWeatherChangeTo,
-	ISeasonWeatherUnlockSpecial,
 	IHandBookModifySystemProgress,
 	IClientExecEntityPrefabAction,
 	ILiveSetUi,
 	ILiveSetDanmaku,
 	ILiveSetParam,
-	ILiveSetSc
+	ILiveSetSc,
+	IAdjustRadioSystem
 }

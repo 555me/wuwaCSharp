@@ -13,17 +13,17 @@ public sealed class ConsumptiveRewardResponse : IMessage<ConsumptiveRewardRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int TaskInfoFieldNumber = 7;
+	public const int TaskInfoFieldNumber = 12;
 
 	private ConsumptiveTaskInfo taskInfo_;
 
-	public const int TaskInfosFieldNumber = 6;
+	public const int TaskInfosFieldNumber = 13;
 
-	private static readonly FieldCodec<ConsumptiveTaskInfo> _repeated_taskInfos_codec = FieldCodec.ForMessage<ConsumptiveTaskInfo>(50u, ConsumptiveTaskInfo.Parser);
+	private static readonly FieldCodec<ConsumptiveTaskInfo> _repeated_taskInfos_codec = FieldCodec.ForMessage<ConsumptiveTaskInfo>(106u, ConsumptiveTaskInfo.Parser);
 
 	private readonly RepeatedField<ConsumptiveTaskInfo> taskInfos_ = new RepeatedField<ConsumptiveTaskInfo>();
 
@@ -171,15 +171,15 @@ public sealed class ConsumptiveRewardResponse : IMessage<ConsumptiveRewardRespon
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
-		taskInfos_.WriteTo(ref output, _repeated_taskInfos_codec);
 		if (taskInfo_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)TaskInfo);
 		}
+		taskInfos_.WriteTo(ref output, _repeated_taskInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -250,18 +250,18 @@ public sealed class ConsumptiveRewardResponse : IMessage<ConsumptiveRewardRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 50u:
-				taskInfos_.AddEntriesFrom(ref input, _repeated_taskInfos_codec);
-				break;
-			case 58u:
+			case 98u:
 				if (taskInfo_ == null)
 				{
 					TaskInfo = new ConsumptiveTaskInfo();
 				}
 				input.ReadMessage((IMessage)(object)TaskInfo);
+				break;
+			case 106u:
+				taskInfos_.AddEntriesFrom(ref input, _repeated_taskInfos_codec);
 				break;
 			}
 		}

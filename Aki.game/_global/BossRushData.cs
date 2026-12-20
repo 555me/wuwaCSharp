@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Game.Common.Event;
@@ -40,7 +39,7 @@ public class BossRushData : ActivityBaseData
 
 	protected override void PhraseEx(ActivityData data)
 	{
-		CurrentBuffs = ((IEnumerable<int>)data.BossRushActivityData.UnlockedBuffIndices).ToArray();
+		CurrentBuffs = NoLinq.ToArray<int>((IEnumerable<int>)data.BossRushActivityData.UnlockedBuffIndices);
 		PhraseLevelInfo(CurrentBuffs, (IReadOnlyList<BossRushLevelData>)data.BossRushActivityData.BossRushLevelInfo);
 		CheckIfNewBossRushOpen();
 		PhraseRewardInfo((IReadOnlyList<BossRushScoreRewardData>)data.BossRushActivityData.BossRushScoreScoreRewardInfo);

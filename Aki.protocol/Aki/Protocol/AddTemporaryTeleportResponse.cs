@@ -15,7 +15,7 @@ public sealed class AddTemporaryTeleportResponse : IMessage<AddTemporaryTeleport
 
 	private ErrorCode code_;
 
-	public const int TemporaryTeleportIdFieldNumber = 11;
+	public const int TemporaryTeleportIdFieldNumber = 4;
 
 	private long temporaryTeleportId_;
 
@@ -153,7 +153,7 @@ public sealed class AddTemporaryTeleportResponse : IMessage<AddTemporaryTeleport
 	{
 		if (TemporaryTeleportId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(TemporaryTeleportId);
 		}
 		if (Code != ErrorCode.Success)
@@ -224,7 +224,7 @@ public sealed class AddTemporaryTeleportResponse : IMessage<AddTemporaryTeleport
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 32u:
 				TemporaryTeleportId = input.ReadInt64();
 				break;
 			case 120u:

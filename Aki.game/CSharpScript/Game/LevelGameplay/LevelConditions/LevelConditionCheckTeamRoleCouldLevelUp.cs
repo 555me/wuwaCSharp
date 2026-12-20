@@ -25,9 +25,9 @@ public class LevelConditionCheckTeamRoleCouldLevelUp : LevelConditionBase
 		{
 			return false;
 		}
-		foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true))
+		foreach (SceneTeamItem teamNormalRoleItem in SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true))
 		{
-			int getConfigId = teamItem.GetConfigId;
+			int getConfigId = teamNormalRoleItem.GetConfigId;
 			RoleLevelData levelData = RoleModel.Instance.GetRoleDataById(getConfigId).GetLevelData();
 			if (levelData.GetLevel() < levelData.GetCurrentMaxLevel())
 			{

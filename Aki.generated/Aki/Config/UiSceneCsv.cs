@@ -63,6 +63,32 @@ public struct UiSceneCsv : IFlatbufferObject
 		}
 	}
 
+	public IntVector? WorldOrigin
+	{
+		get
+		{
+			int num = __p.__offset(12);
+			if (num == 0)
+			{
+				return null;
+			}
+			return default(IntVector).__assign(__p.__indirect(num + __p.bb_pos), __p.bb);
+		}
+	}
+
+	public bool DisableClv
+	{
+		get
+		{
+			int num = __p.__offset(14);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();

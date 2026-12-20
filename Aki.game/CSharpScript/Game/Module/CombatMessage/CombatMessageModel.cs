@@ -124,7 +124,7 @@ public class CombatMessageModel : ModelBase
 		long num = ++LastMessageId | (Prefix << 60);
 		if (CombatMessageSwitch)
 		{
-			Log.Instance.Error((ELogModule)144, (ELogAuthor)36, "[GenMessageId]Debug", new ReadOnlySpan<(string, object)>(("messageId", (object)num)));
+			Log.Instance.Error((ELogModule)147, (ELogAuthor)36, "[GenMessageId]Debug", new ReadOnlySpan<(string, object)>(("messageId", (object)num)));
 		}
 		return num;
 	}

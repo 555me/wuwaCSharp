@@ -11,7 +11,7 @@ public sealed class MotorCreateRequest : IMessage<MotorCreateRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsCreateFieldNumber = 12;
+	public const int IsCreateFieldNumber = 4;
 
 	private bool isCreate_;
 
@@ -126,7 +126,7 @@ public sealed class MotorCreateRequest : IMessage<MotorCreateRequest>, IMessage,
 	{
 		if (IsCreate)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsCreate);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorCreateRequest : IMessage<MotorCreateRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

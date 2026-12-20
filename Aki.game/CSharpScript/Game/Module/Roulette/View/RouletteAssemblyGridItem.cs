@@ -1,5 +1,8 @@
+using System;
 using Aki.Config;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Common.MediumItemGrid;
+using CSharpScript.Game.Module.Roulette.View.Components;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Roulette.View;
@@ -29,10 +32,24 @@ public class RouletteAssemblyGridItem : LoopScrollMediumItemGrid<AssemblyGridDat
 		SetUseFixedAsync(bUseFixedAsync: true);
 	}
 
+	protected override void OnAddEvents()
+	{
+		base.OnAddEvents();
+		EventSystem.Instance.Add(EEventName.RouletteRefreshNew, (Action)OnRefreshNew);
+		EventSystem.Instance.Add(EEventName.OnRouletteVehicleIntegrationChanged, (Action)OnRouletteVehicleIntegrationChanged);
+	}
+
+	protected override void OnRemoveEvents()
+	{
+		EventSystem.Instance.Remove(EEventName.RouletteRefreshNew, (Action)OnRefreshNew);
+		EventSystem.Instance.Remove(EEventName.OnRouletteVehicleIntegrationChanged, (Action)OnRouletteVehicleIntegrationChanged);
+		base.OnRemoveEvents();
+	}
+
 	protected override void OnRefresh(AssemblyGridData data, bool isSelected, int gridIndex)
 	{
-		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
 		PropMediumItemGrid propMediumItemGrid = new PropMediumItemGrid
 		{
 			QualityType = (EQualityIconType)3,
@@ -106,8 +123,27 @@ public class RouletteAssemblyGridItem : LoopScrollMediumItemGrid<AssemblyGridDat
 		}
 		}
 		Apply(propMediumItemGrid);
+		bool flag = data.GridType == ERouletteGridType.Explore && data.Id == 7013;
+		RefreshComponent(typeof(RouletteAssemblyVehicleIntegrationCircleComponent), flag, flag);
+		RefreshComponentHierarchyIndex();
 		Data.Index = gridIndex;
 		SetSelected(isSelected);
+	}
+
+	private void OnRouletteVehicleIntegrationChanged()
+	{
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		if (Data is AssemblyExploreGridData assemblyExploreGridData && Data.Id == 7013)
+		{
+			Nullable config = ConfigExploreToolsByPhantomSkillId.GetConfig(RouletteModel.Instance.GetCurrentAreaVehicleId(), true);
+			if (config.HasValue)
+			{
+				ExploreTools value = config.Value;
+				assemblyExploreGridData.IconPath = value.BackGround;
+				SetIconSprite(assemblyExploreGridData.IconPath);
+			}
+		}
 	}
 
 	public override void OnSelected(bool fireEvent)
@@ -120,5 +156,15 @@ public class RouletteAssemblyGridItem : LoopScrollMediumItemGrid<AssemblyGridDat
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		GetItemGridExtendToggle().SetToggleState((EToggleState)0, fireEvent, false, false);
+	}
+
+	private void OnRefreshNew()
+	{
+		if (Data is AssemblyExploreGridData { Id: 7013 } assemblyExploreGridData)
+		{
+			SetNewVisible(assemblyExploreGridData.HasNew);
+			RefreshComponentVisible();
+			RefreshComponentHierarchyIndex();
+		}
 	}
 }

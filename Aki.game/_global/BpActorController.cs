@@ -87,13 +87,13 @@ public class BpActorController : ControllerBase
 					}
 					goto IL_00d9;
 				}
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)105, "[BpActorController] BP_SceneCapture_3To2_C未配置RTSoft", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)105, "[BpActorController] BP_SceneCapture_3To2_C未配置RTSoft", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
 				goto end_IL_0007;
 				IL_00d9:
 				UTextureRenderTarget2D result = val.GetResult();
 				if (!((UnrealObject)actor).IsValid())
 				{
-					Log.Instance.Warn((ELogModule)81, (ELogAuthor)105, "[BpActorController] RTSoft加载完成后BP_SceneCapture_3To2_C已失效", new ReadOnlySpan<(string, object)>(("RTSoft", (object)_003CrtPath_003E5__2)));
+					Log.Instance.Warn((ELogModule)83, (ELogAuthor)105, "[BpActorController] RTSoft加载完成后BP_SceneCapture_3To2_C已失效", new ReadOnlySpan<(string, object)>(("RTSoft", (object)_003CrtPath_003E5__2)));
 				}
 				else if (result == null || !((UnrealObject)result).IsValid())
 				{
@@ -101,7 +101,7 @@ public class BpActorController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Actor", actor);
 					buffer[1] = ("RTSoft", _003CrtPath_003E5__2);
-					instance.Error((ELogModule)81, (ELogAuthor)105, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)83, (ELogAuthor)105, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -111,7 +111,7 @@ public class BpActorController : ControllerBase
 					buffer2[0] = ("Actor", actor);
 					buffer2[1] = ("RTSoft", _003CrtPath_003E5__2);
 					buffer2[2] = ("RT", result);
-					instance2.Info((ELogModule)81, (ELogAuthor)105, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载完成", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)83, (ELogAuthor)105, "[BpActorController] BP_SceneCapture_3To2_C RTSoft加载完成", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				end_IL_0007:;
 			}
@@ -203,7 +203,7 @@ public class BpActorController : ControllerBase
 					bpActorController.SpecialActorAssetLoadCompleted = true;
 					if (result == null)
 					{
-						Log.Instance.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] LoadAsset失败: MediaAssetPool 加载失败", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] LoadAsset失败: MediaAssetPool 加载失败", default(ReadOnlySpan<(string, object)>));
 					}
 					else if (bpActorController.DebugSpecialMediaSingleModeEnabled)
 					{
@@ -217,7 +217,7 @@ public class BpActorController : ControllerBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("DebugFixedMediaPlayer", val2);
 							buffer[1] = ("DebugFixedMediaTexture", val3);
-							instance.Info((ELogModule)81, (ELogAuthor)80, "[BpActorController] TryLoadSpecialMediaActorAsset: 单资源调试模式, 已从DA直接加载固定资源", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)83, (ELogAuthor)80, "[BpActorController] TryLoadSpecialMediaActorAsset: 单资源调试模式, 已从DA直接加载固定资源", (ReadOnlySpan<(string, object)>)buffer);
 						}
 						else
 						{
@@ -225,7 +225,7 @@ public class BpActorController : ControllerBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 							buffer2[0] = ("MediaPlayerArrayNum", result.MediaPlayerArray.Num());
 							buffer2[1] = ("MediaTextureArrayNum", result.MediaTextureArray.Num());
-							instance2.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] TryLoadSpecialMediaActorAsset: 单资源调试模式, DA中没有可用的Player或Texture", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] TryLoadSpecialMediaActorAsset: 单资源调试模式, DA中没有可用的Player或Texture", (ReadOnlySpan<(string, object)>)buffer2);
 						}
 					}
 					else if (bpActorController.AvailableMediaPlayerPool.Count == 0)
@@ -412,14 +412,14 @@ public class BpActorController : ControllerBase
 			SpecialActorAssetLoadCompleted = false;
 			LoadingSpecialActorAsset = false;
 			UniTaskExtensions.Forget(TryLoadSpecialMediaActorAsset());
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "[BpActorController] 已开启单资源调试模式, 正在从DA直接加载固定资源", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "[BpActorController] 已开启单资源调试模式, 正在从DA直接加载固定资源", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
 			DebugFixedMediaPlayer = null;
 			DebugFixedMediaTexture = null;
 			WorldController.Instance.ForceGarbageCollection(bFullPurge: true);
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "[BpActorController] 已关闭单资源调试模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "[BpActorController] 已关闭单资源调试模式", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -431,7 +431,7 @@ public class BpActorController : ControllerBase
 		}
 		if (DebugFixedMediaPlayer == null || DebugFixedMediaTexture == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] DebugImmediatePlayMedia_Special: 固定资源尚未就绪(DA直接加载中)", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] DebugImmediatePlayMedia_Special: 固定资源尚未就绪(DA直接加载中)", new ReadOnlySpan<(string, object)>(("Actor", (object)actor)));
 			return false;
 		}
 		actor.AllocatePlayerAsset(DebugFixedMediaPlayer, DebugFixedMediaTexture);
@@ -451,7 +451,7 @@ public class BpActorController : ControllerBase
 			buffer[2] = ("DataAsset", dataAsset);
 			buffer[3] = ("Reason", (reason == EPendingStopReason.OutOfAOI) ? "OutOfAOI" : "ManualControl");
 			buffer[4] = ("IsMainPlayer", actor.IsMainPlayer);
-			instance.Warn((ELogModule)81, (ELogAuthor)80, "[BpActorController] DebugImmediateStopMedia_Special: Actor无需停止", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)83, (ELogAuthor)80, "[BpActorController] DebugImmediateStopMedia_Special: Actor无需停止", (ReadOnlySpan<(string, object)>)buffer);
 			return true;
 		}
 		value.Actors.Remove(actor);
@@ -571,14 +571,14 @@ public class BpActorController : ControllerBase
 		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
 		if (sceneBp == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "BpActorController sceneBp 是空的", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "BpActorController sceneBp 是空的", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (groupTag == MEDIA_ACTOR_GROUP)
 		{
 			AActor val = (AActor)((sceneBp is AActor) ? sceneBp : null);
 			if (val == null)
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "BpActorController MediaActor 只能放在Actor下实现接口", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "BpActorController MediaActor 只能放在Actor下实现接口", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			val.SetActorTickEnabled(false);
@@ -589,7 +589,7 @@ public class BpActorController : ControllerBase
 			AActor val2 = (AActor)((sceneBp is AActor) ? sceneBp : null);
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "BpActorController MediaActor_Extra 只能放在Actor下实现接口", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "BpActorController MediaActor_Extra 只能放在Actor下实现接口", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			val2.SetActorTickEnabled(false);
@@ -599,7 +599,7 @@ public class BpActorController : ControllerBase
 		{
 			if (!(sceneBp is MediaPlayForModel_Special_C mediaPlayForModel_Special_C))
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] RegisterBpActor 失败: Actor类型错误", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] RegisterBpActor 失败: Actor类型错误", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			((AActor)mediaPlayForModel_Special_C).SetActorTickEnabled(false);
@@ -611,7 +611,7 @@ public class BpActorController : ControllerBase
 			UObject item = (UObject)((sceneBp is UObject) ? sceneBp : null);
 			if (!(sceneBp is BP_SceneCapture_3To2_C actor))
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)105, "[BpActorController] SceneCapture_3To2 Actor类型错误", new ReadOnlySpan<(string, object)>(("SceneBpActor", (object)item)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)105, "[BpActorController] SceneCapture_3To2 Actor类型错误", new ReadOnlySpan<(string, object)>(("SceneBpActor", (object)item)));
 			}
 			else
 			{
@@ -620,7 +620,7 @@ public class BpActorController : ControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "SceneBp 注册失败,没有对应的处理类型", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "SceneBp 注册失败,没有对应的处理类型", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -651,7 +651,7 @@ public class BpActorController : ControllerBase
 		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
 		if (sceneBp == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "BpActorController sceneBp 是空的", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "BpActorController sceneBp 是空的", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (groupTag == MEDIA_ACTOR_GROUP)
 		{
@@ -697,7 +697,7 @@ public class BpActorController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("SceneBpActor", sceneBp);
 				buffer[1] = ("GroupTag", groupTag);
-				instance.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] UnregisterBpActor失败: Actor类型错误", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] UnregisterBpActor失败: Actor类型错误", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			RegisterMediaActors_Special.Remove(mediaPlayForModel_Special_C);
@@ -749,7 +749,7 @@ public class BpActorController : ControllerBase
 		}
 		else if (!(groupTag == SCENE_CAPTURE_3TO2_GROUP))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "SceneBp 反注册失败,没有对应的处理类型", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "SceneBp 反注册失败,没有对应的处理类型", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -807,7 +807,7 @@ public class BpActorController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", pbDataId);
 			buffer[1] = ("Actor", actor);
-			instance.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] PendingPlayMedia_Special失败: Actor无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] PendingPlayMedia_Special失败: Actor无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!RegisterMediaActors_Special.Contains(actor))
@@ -818,7 +818,7 @@ public class BpActorController : ControllerBase
 			buffer2[1] = ("Actor", actor);
 			buffer2[2] = ("DataAsset", actor.MediaPlayDataAsset);
 			buffer2[3] = ("IsMainPlayer", actor.IsMainPlayer);
-			instance2.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] PendingPlayMedia_Special失败: Actor未注册", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] PendingPlayMedia_Special失败: Actor未注册", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		PDA_MediaPlayDataAsset_C mediaPlayDataAsset = actor.MediaPlayDataAsset;
@@ -829,7 +829,7 @@ public class BpActorController : ControllerBase
 			buffer3[0] = ("PbDataId", pbDataId);
 			buffer3[1] = ("Actor", actor);
 			buffer3[2] = ("IsMainPlayer", actor.IsMainPlayer);
-			instance3.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] PendingPlayMedia_Special失败: Actor没有MediaPlayDataAsset", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] PendingPlayMedia_Special失败: Actor没有MediaPlayDataAsset", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		ActiveResourceGroups.TryGetValue(mediaPlayDataAsset, out ActiveResourceGroup value);
@@ -847,7 +847,7 @@ public class BpActorController : ControllerBase
 			buffer4[1] = ("Actor", actor);
 			buffer4[2] = ("DataAsset", mediaPlayDataAsset);
 			buffer4[3] = ("IsMainPlayer", actor.IsMainPlayer);
-			instance4.Warn((ELogModule)81, (ELogAuthor)80, "[BpActorController] PendingPlayMedia_Special忽略: Actor已在播放中", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Warn((ELogModule)83, (ELogAuthor)80, "[BpActorController] PendingPlayMedia_Special忽略: Actor已在播放中", (ReadOnlySpan<(string, object)>)buffer4);
 			return true;
 		}
 		if (DebugSpecialMediaSingleModeEnabled)
@@ -869,7 +869,7 @@ public class BpActorController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", pbDataId);
 			buffer[1] = ("Actor", actor);
-			instance.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] PendingStopMedia_Special失败: Actor无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] PendingStopMedia_Special失败: Actor无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		PDA_MediaPlayDataAsset_C mediaPlayDataAsset = actor.MediaPlayDataAsset;
@@ -880,7 +880,7 @@ public class BpActorController : ControllerBase
 			buffer2[0] = ("PbDataId", pbDataId);
 			buffer2[1] = ("Actor", actor);
 			buffer2[2] = ("IsMainPlayer", actor.IsMainPlayer);
-			instance2.Warn((ELogModule)81, (ELogAuthor)80, "[BpActorController] PendingStopMedia_Special失败: Actor没有MediaPlayDataAsset", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)83, (ELogAuthor)80, "[BpActorController] PendingStopMedia_Special失败: Actor没有MediaPlayDataAsset", (ReadOnlySpan<(string, object)>)buffer2);
 			return true;
 		}
 		if (DebugSpecialMediaSingleModeEnabled)
@@ -901,7 +901,7 @@ public class BpActorController : ControllerBase
 			buffer3[1] = ("Actor", actor);
 			buffer3[2] = ("DataAsset", mediaPlayDataAsset);
 			buffer3[3] = ("IsMainPlayer", actor.IsMainPlayer);
-			instance3.Warn((ELogModule)81, (ELogAuthor)80, "[BpActorController] PendingStopMedia_Special失败: Actor无需停止", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)83, (ELogAuthor)80, "[BpActorController] PendingStopMedia_Special失败: Actor无需停止", (ReadOnlySpan<(string, object)>)buffer3);
 			return true;
 		}
 		if (!PendingCloseMediaActors_Special.Contains(actor))
@@ -1066,7 +1066,7 @@ public class BpActorController : ControllerBase
 						buffer[2] = ("Distance", num);
 						buffer[3] = ("AoiRange", aoiRange);
 						buffer[4] = ("IsMainPlayer", actor.IsMainPlayer);
-						instance.Warn((ELogModule)81, (ELogAuthor)80, "[BpActorController] CheckMediaActor_Special_OutOfAOI: Actor超出AOI范围, 停止播放", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)83, (ELogAuthor)80, "[BpActorController] CheckMediaActor_Special_OutOfAOI: Actor超出AOI范围, 停止播放", (ReadOnlySpan<(string, object)>)buffer);
 					}
 				}
 			}
@@ -1163,7 +1163,7 @@ public class BpActorController : ControllerBase
 				buffer[0] = ("Actor", mediaPlayForModel_Special_C);
 				buffer[1] = ("DataAsset", mediaPlayForModel_Special_C.MediaPlayDataAsset);
 				buffer[2] = ("IsMainPlayer", mediaPlayForModel_Special_C.IsMainPlayer);
-				instance.Warn((ELogModule)81, (ELogAuthor)80, "[BpActorController] ProcessMediaActorOneAction: Actor已反注册, 跳过待播放请求", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)83, (ELogAuthor)80, "[BpActorController] ProcessMediaActorOneAction: Actor已反注册, 跳过待播放请求", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (!CheckMediaActor_Special_InAOI(mediaPlayForModel_Special_C))
 			{
@@ -1188,7 +1188,7 @@ public class BpActorController : ControllerBase
 				buffer2[2] = ("Actor", mediaPlayForModel_Special_C);
 				buffer2[3] = ("DataAsset", mediaPlayDataAsset2);
 				buffer2[4] = ("IsMainPlayer", mediaPlayForModel_Special_C.IsMainPlayer);
-				instance2.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] ProcessMediaActorOneAction: 资源组已满, 无法分配新资源", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] ProcessMediaActorOneAction: 资源组已满, 无法分配新资源", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else if ((AvailableMediaPlayerPool.Count == 0 || AvailableMediaTexturePool.Count == 0) && HasPendingReleaseMediaResource())
 			{
@@ -1217,7 +1217,7 @@ public class BpActorController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("AvailableMediaPlayerPool", AvailableMediaPlayerPool.Count);
 			buffer[1] = ("AvailableMediaTexturePool", AvailableMediaTexturePool.Count);
-			instance.Error((ELogModule)81, (ELogAuthor)80, "[BpActorController] AllocateToMediaPlayActor失败: 没有可用的资源", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)80, "[BpActorController] AllocateToMediaPlayActor失败: 没有可用的资源", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		UMediaPlayer val = AvailableMediaPlayerPool[AvailableMediaPlayerPool.Count - 1];
@@ -1233,7 +1233,7 @@ public class BpActorController : ControllerBase
 	{
 		if (!(sceneBpActor is MediaPlayForModel_Special_C mediaPlayForModel_Special_C) || !((UnrealObject)mediaPlayForModel_Special_C).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)81, (ELogAuthor)80, "[BpActorController] ReleaseFromMediaPlayActor失败: sceneBpActor类型错误", new ReadOnlySpan<(string, object)>(("SceneBpActor", (object)sceneBpActor)));
+			Log.Instance.Warn((ELogModule)83, (ELogAuthor)80, "[BpActorController] ReleaseFromMediaPlayActor失败: sceneBpActor类型错误", new ReadOnlySpan<(string, object)>(("SceneBpActor", (object)sceneBpActor)));
 			return;
 		}
 		PendingReleaseMediaActors_Special.Remove(mediaPlayForModel_Special_C);
@@ -1249,7 +1249,7 @@ public class BpActorController : ControllerBase
 			buffer[2] = ("ShareMediaPlayer", shareMediaPlayer);
 			buffer[3] = ("ShareMediaTexture", shareMediaTexture);
 			buffer[4] = ("IsMainPlayer", mediaPlayForModel_Special_C.IsMainPlayer);
-			instance.Warn((ELogModule)81, (ELogAuthor)80, "[BpActorController] ReleaseFromMediaPlayActor失败: player或texture为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)83, (ELogAuthor)80, "[BpActorController] ReleaseFromMediaPlayActor失败: player或texture为空", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (!DebugSpecialMediaSingleModeEnabled)
 		{

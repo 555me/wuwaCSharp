@@ -46,8 +46,8 @@ public class ExploreLevelController : UiControllerBase
 				{
 					CountryExploreScoreInfoRequest val = CountryExploreScoreInfoRequest.Create();
 					val.CountryId = countryId;
-					Log.Instance.Info((ELogModule)222, (ELogAuthor)64, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", new ReadOnlySpan<(string, object)>(("request", (object)val)));
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16184, (IMessage)(object)val, 0).GetAwaiter();
+					Log.Instance.Info((ELogModule)225, (ELogAuthor)64, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24803, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -65,7 +65,7 @@ public class ExploreLevelController : UiControllerBase
 				CountryExploreScoreInfoResponse val3 = (CountryExploreScoreInfoResponse)val2.GetResult();
 				if (val3 != null)
 				{
-					Log.Instance.Info((ELogModule)222, (ELogAuthor)64, "服务端返回国家探索评分信息 CountryExploreScoreInfoResponse", new ReadOnlySpan<(string, object)>(("response", (object)val3)));
+					Log.Instance.Info((ELogModule)225, (ELogAuthor)64, "服务端返回国家探索评分信息 CountryExploreScoreInfoResponse", new ReadOnlySpan<(string, object)>(("response", (object)val3)));
 					ExploreLevelModel instance = ExploreLevelModel.Instance;
 					IEnumerator<ExploreProgressRewardTake> enumerator = val3.ExploreProgressRewardTakes.GetEnumerator();
 					try
@@ -138,12 +138,12 @@ public class ExploreLevelController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24649, (Action<IMessage, CallbackStatus>)ExploreLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)26861, (Action<IMessage, CallbackStatus>)ExploreLevelNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24649);
+		Net.Instance.UnRegister((ENotifyMessageId)26861);
 	}
 
 	private void ExploreLevelNotify(IMessage? msg, CallbackStatus? _)
@@ -151,7 +151,7 @@ public class ExploreLevelController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		ExploreLevelNotify val = (ExploreLevelNotify)msg;
-		Log.Instance.Info((ELogModule)222, (ELogAuthor)64, "服务端通知探索等级 ExploreLevelNotify", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
+		Log.Instance.Info((ELogModule)225, (ELogAuthor)64, "服务端通知探索等级 ExploreLevelNotify", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
 		ExploreLevelModel instance = ExploreLevelModel.Instance;
 		foreach (CountryExploreLevel item in val.CountryExploreLevel)
 		{
@@ -167,8 +167,8 @@ public class ExploreLevelController : UiControllerBase
 		{
 			val.Rewards[item.Key] = item.Value;
 		}
-		Log.Instance.Info((ELogModule)222, (ELogAuthor)64, "客户端请求请求探索进度评分奖励 ExploreScoreRewardRequest", new ReadOnlySpan<(string, object)>(("request", (object)val)));
-		Net.Instance.Call((ERequestMessageId)20889, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)MultiExploreScoreRewardResponse, 0);
+		Log.Instance.Info((ELogModule)225, (ELogAuthor)64, "客户端请求请求探索进度评分奖励 ExploreScoreRewardRequest", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+		Net.Instance.Call((ERequestMessageId)18692, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)MultiExploreScoreRewardResponse, 0);
 	}
 
 	private void MultiExploreScoreRewardResponse(IMessage? msg, CallbackStatus? _)
@@ -177,7 +177,7 @@ public class ExploreLevelController : UiControllerBase
 		//IL_0007: Expected Obj, but got Unknown
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		MulExploreScoreRewardResponse val = (MulExploreScoreRewardResponse)msg;
-		Log.Instance.Info((ELogModule)222, (ELogAuthor)64, "服务端返回探索评分奖励 ExploreScoreRewardResponse", new ReadOnlySpan<(string, object)>(("response", (object)val)));
+		Log.Instance.Info((ELogModule)225, (ELogAuthor)64, "服务端返回探索评分奖励 ExploreScoreRewardResponse", new ReadOnlySpan<(string, object)>(("response", (object)val)));
 		if ((int)val.ErrorCode == 0)
 		{
 			EventSystem.Instance.Emit(EEventName.OnExploreScoreRewardResponse);
@@ -188,14 +188,14 @@ public class ExploreLevelController : UiControllerBase
 	{
 		CountryExploreScoreInfoRequest val = CountryExploreScoreInfoRequest.Create();
 		val.CountryId = countryId;
-		Log.Instance.Info((ELogModule)222, (ELogAuthor)64, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", new ReadOnlySpan<(string, object)>(("request", (object)val)));
-		Net.Instance.Call((ERequestMessageId)16184, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)CountryExploreScoreInfoResponse, 0);
+		Log.Instance.Info((ELogModule)225, (ELogAuthor)64, "客户端请求国家探索评分信息 CountryExploreScoreInfoRequest", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+		Net.Instance.Call((ERequestMessageId)24803, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)CountryExploreScoreInfoResponse, 0);
 		void CountryExploreScoreInfoResponse(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			CountryExploreScoreInfoResponse val2 = (CountryExploreScoreInfoResponse)msg;
-			Log.Instance.Info((ELogModule)222, (ELogAuthor)64, "服务端返回国家探索评分信息 CountryExploreScoreInfoResponse", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
+			Log.Instance.Info((ELogModule)225, (ELogAuthor)64, "服务端返回国家探索评分信息 CountryExploreScoreInfoResponse", new ReadOnlySpan<(string, object)>(("response", (object)val2)));
 			if (onResponse != null)
 			{
 				onResponse();

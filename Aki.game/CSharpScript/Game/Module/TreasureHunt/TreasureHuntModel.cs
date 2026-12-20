@@ -69,7 +69,7 @@ public class TreasureHuntModel : ModelBase
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
 		if (TreasureMap == null)
 		{
 			TreasureMap = new Dictionary<int, ITreasureData>();
@@ -84,12 +84,12 @@ public class TreasureHuntModel : ModelBase
 				Vector val3 = Vector.Create(0.0, 0.0, 0.0);
 				FVectorDouble value = val2.Value;
 				val3.FromUeVector(ref value);
-				int? showRange = sceneItemNearbyTrackingComponent.ShowRange;
-				int? compassNearbyShowRange = sceneItemNearbyTrackingComponent.CompassNearbyShowRange;
-				float num = ((compassNearbyShowRange.HasValue && compassNearbyShowRange.GetValueOrDefault() != 0) ? ((float)sceneItemNearbyTrackingComponent.CompassNearbyShowRange.Value) : NearbyTrackDist);
+				float? showRange = sceneItemNearbyTrackingComponent.ShowRange;
+				float? compassNearbyShowRange = sceneItemNearbyTrackingComponent.CompassNearbyShowRange;
+				float num = ((compassNearbyShowRange.HasValue && compassNearbyShowRange.GetValueOrDefault() != 0f) ? sceneItemNearbyTrackingComponent.CompassNearbyShowRange.Value : NearbyTrackDist);
 				compassNearbyShowRange = sceneItemNearbyTrackingComponent.CompassNearbyHideRange;
-				float num2 = ((compassNearbyShowRange.HasValue && compassNearbyShowRange.GetValueOrDefault() != 0) ? ((float)sceneItemNearbyTrackingComponent.CompassNearbyHideRange.Value) : NearbyTrackDist);
-				float? num3 = ((float?)showRange + num) * 0.5f;
+				float num2 = ((compassNearbyShowRange.HasValue && compassNearbyShowRange.GetValueOrDefault() != 0f) ? sceneItemNearbyTrackingComponent.CompassNearbyHideRange.Value : NearbyTrackDist);
+				float? num3 = (showRange + num) * 0.5f;
 				List<EVehicleType> compassDetectVehicleTypes = sceneItemNearbyTrackingComponent.CompassDetectVehicleTypes;
 				Nullable detectVehicleType = DetectVehicleType;
 				bool value2 = detectVehicleType.HasValue && (compassDetectVehicleTypes?.Contains(DetectVehicleType.Value) ?? false);

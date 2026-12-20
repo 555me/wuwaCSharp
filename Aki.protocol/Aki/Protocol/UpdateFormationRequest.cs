@@ -13,9 +13,9 @@ public sealed class UpdateFormationRequest : IMessage<UpdateFormationRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FormationsFieldNumber = 11;
+	public const int FormationsFieldNumber = 12;
 
-	private static readonly FieldCodec<FightFormation> _repeated_formations_codec = FieldCodec.ForMessage<FightFormation>(90u, FightFormation.Parser);
+	private static readonly FieldCodec<FightFormation> _repeated_formations_codec = FieldCodec.ForMessage<FightFormation>(98u, FightFormation.Parser);
 
 	private readonly RepeatedField<FightFormation> formations_ = new RepeatedField<FightFormation>();
 
@@ -160,7 +160,7 @@ public sealed class UpdateFormationRequest : IMessage<UpdateFormationRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

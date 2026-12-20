@@ -379,7 +379,7 @@ public class ActivityVersionPreheatController : ActivityControllerBase
 					PreheatSignRewardRequest val = PreheatSignRewardRequest.Create();
 					val.PreheatNodeId = id;
 					val.AnswerStatus = myAnswer;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20458, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27074, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -401,13 +401,13 @@ public class ActivityVersionPreheatController : ActivityControllerBase
 				}
 				else if ((int)val3.Error != 0)
 				{
-					Log.Instance.Error((ELogModule)235, (ELogAuthor)65, $"预热作答失败：RequestPreheatSignRewardRequest---{val3.Error}", default(ReadOnlySpan<(string, object)>));
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, 25323);
+					Log.Instance.Error((ELogModule)238, (ELogAuthor)65, $"预热作答失败：RequestPreheatSignRewardRequest---{val3.Error}", default(ReadOnlySpan<(string, object)>));
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, 22817);
 					EventSystem.Instance.Emit(EEventName.VersionPreheatRewardResponse, id);
 				}
 				else if (val3.PreheatSignSurveyInfo == null)
 				{
-					Log.Instance.Error((ELogModule)235, (ELogAuthor)65, "预热作答response中没有SurveyInfo", new ReadOnlySpan<(string, object)>(("TVersionPreheatId", (object)id)));
+					Log.Instance.Error((ELogModule)238, (ELogAuthor)65, "预热作答response中没有SurveyInfo", new ReadOnlySpan<(string, object)>(("TVersionPreheatId", (object)id)));
 					EventSystem.Instance.Emit(EEventName.VersionPreheatRewardResponse, id);
 				}
 				else
@@ -483,7 +483,7 @@ public class ActivityVersionPreheatController : ActivityControllerBase
 				{
 					PreheatSignSurveyInfoRequest val = PreheatSignSurveyInfoRequest.Create();
 					val.PreheatNodeId = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15013, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22345, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -503,12 +503,12 @@ public class ActivityVersionPreheatController : ActivityControllerBase
 				{
 					if ((int)val3.Error != 0)
 					{
-						Log.Instance.Error((ELogModule)235, (ELogAuthor)65, $"预热作答失败：RequestPreheatSignRewardRequest---{val3.Error}", default(ReadOnlySpan<(string, object)>));
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, 25323);
+						Log.Instance.Error((ELogModule)238, (ELogAuthor)65, $"预热作答失败：RequestPreheatSignRewardRequest---{val3.Error}", default(ReadOnlySpan<(string, object)>));
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, 22817);
 					}
 					else if (val3.PreheatSignSurveyInfo == null)
 					{
-						Log.Instance.Error((ELogModule)235, (ELogAuthor)65, "预热问卷数据response中没有SurveyInfo", new ReadOnlySpan<(string, object)>(("TVersionPreheatId", (object)id)));
+						Log.Instance.Error((ELogModule)238, (ELogAuthor)65, "预热问卷数据response中没有SurveyInfo", new ReadOnlySpan<(string, object)>(("TVersionPreheatId", (object)id)));
 					}
 					else
 					{

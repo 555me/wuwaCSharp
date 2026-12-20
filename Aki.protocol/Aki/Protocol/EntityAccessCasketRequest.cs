@@ -13,21 +13,21 @@ public sealed class EntityAccessCasketRequest : IMessage<EntityAccessCasketReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIncIdFieldNumber = 5;
+	public const int EntityIncIdFieldNumber = 6;
 
 	private long entityIncId_;
 
-	public const int AccessEntityIncIdsFieldNumber = 4;
+	public const int AccessEntityIncIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<long> _repeated_accessEntityIncIds_codec = FieldCodec.ForInt64(34u);
+	private static readonly FieldCodec<long> _repeated_accessEntityIncIds_codec = FieldCodec.ForInt64(58u);
 
 	private readonly RepeatedField<long> accessEntityIncIds_ = new RepeatedField<long>();
 
-	public const int IsEnterFieldNumber = 11;
+	public const int IsEnterFieldNumber = 14;
 
 	private bool isEnter_;
 
-	public const int CasketEntityIncIdFieldNumber = 14;
+	public const int CasketEntityIncIdFieldNumber = 3;
 
 	private long casketEntityIncId_;
 
@@ -196,21 +196,21 @@ public sealed class EntityAccessCasketRequest : IMessage<EntityAccessCasketReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		accessEntityIncIds_.WriteTo(ref output, _repeated_accessEntityIncIds_codec);
-		if (EntityIncId != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(EntityIncId);
-		}
-		if (IsEnter)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(IsEnter);
-		}
 		if (CasketEntityIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(CasketEntityIncId);
+		}
+		if (EntityIncId != 0L)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(EntityIncId);
+		}
+		accessEntityIncIds_.WriteTo(ref output, _repeated_accessEntityIncIds_codec);
+		if (IsEnter)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(IsEnter);
 		}
 		if (_unknownFields != null)
 		{
@@ -285,18 +285,18 @@ public sealed class EntityAccessCasketRequest : IMessage<EntityAccessCasketReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
-				accessEntityIncIds_.AddEntriesFrom(ref input, _repeated_accessEntityIncIds_codec);
+			case 24u:
+				CasketEntityIncId = input.ReadInt64();
 				break;
-			case 40u:
+			case 48u:
 				EntityIncId = input.ReadInt64();
 				break;
-			case 88u:
-				IsEnter = input.ReadBool();
+			case 56u:
+			case 58u:
+				accessEntityIncIds_.AddEntriesFrom(ref input, _repeated_accessEntityIncIds_codec);
 				break;
 			case 112u:
-				CasketEntityIncId = input.ReadInt64();
+				IsEnter = input.ReadBool();
 				break;
 			}
 		}

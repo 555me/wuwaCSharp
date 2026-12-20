@@ -11,27 +11,27 @@ public sealed class MonthCardUseNotify : IMessage<MonthCardUseNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdFieldNumber = 4;
+	public const int ItemIdFieldNumber = 3;
 
 	private int itemId_;
 
-	public const int CountFieldNumber = 14;
+	public const int CountFieldNumber = 7;
 
 	private int count_;
 
-	public const int DaysFieldNumber = 7;
+	public const int DaysFieldNumber = 9;
 
 	private int days_;
 
-	public const int DailyRewardItemIdFieldNumber = 8;
+	public const int DailyRewardItemIdFieldNumber = 2;
 
 	private int dailyRewardItemId_;
 
-	public const int DailyRewardItemCountFieldNumber = 9;
+	public const int DailyRewardItemCountFieldNumber = 13;
 
 	private int dailyRewardItemCount_;
 
-	public const int ExtendedDaysFieldNumber = 1;
+	public const int ExtendedDaysFieldNumber = 8;
 
 	private int extendedDays_;
 
@@ -259,35 +259,35 @@ public sealed class MonthCardUseNotify : IMessage<MonthCardUseNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ExtendedDays != 0)
+		if (DailyRewardItemId != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ExtendedDays);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(DailyRewardItemId);
 		}
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ItemId);
-		}
-		if (Days != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Days);
-		}
-		if (DailyRewardItemId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(DailyRewardItemId);
-		}
-		if (DailyRewardItemCount != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(DailyRewardItemCount);
 		}
 		if (Count != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Count);
+		}
+		if (ExtendedDays != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(ExtendedDays);
+		}
+		if (Days != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(Days);
+		}
+		if (DailyRewardItemCount != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(DailyRewardItemCount);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,23 +384,23 @@ public sealed class MonthCardUseNotify : IMessage<MonthCardUseNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ExtendedDays = input.ReadInt32();
+			case 16u:
+				DailyRewardItemId = input.ReadInt32();
 				break;
-			case 32u:
+			case 24u:
 				ItemId = input.ReadInt32();
 				break;
 			case 56u:
-				Days = input.ReadInt32();
+				Count = input.ReadInt32();
 				break;
 			case 64u:
-				DailyRewardItemId = input.ReadInt32();
+				ExtendedDays = input.ReadInt32();
 				break;
 			case 72u:
-				DailyRewardItemCount = input.ReadInt32();
+				Days = input.ReadInt32();
 				break;
-			case 112u:
-				Count = input.ReadInt32();
+			case 104u:
+				DailyRewardItemCount = input.ReadInt32();
 				break;
 			}
 		}

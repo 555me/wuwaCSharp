@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RoleSkinAudio : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? LostHealthEventMapCache;
+	private Dictionary<int, string>? LostHealthEventMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -313,6 +312,32 @@ public struct RoleSkinAudio : IFlatbufferObject
 		}
 	}
 
+	public string NatureEvent
+	{
+		get
+		{
+			int num = __p.__offset(50);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public float NatureDelay
+	{
+		get
+		{
+			int num = __p.__offset(52);
+			if (num == 0)
+			{
+				return -1f;
+			}
+			return __p.bb.GetFloat(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -561,6 +586,16 @@ public struct RoleSkinAudio : IFlatbufferObject
 		return __p.__vector_as_array<byte>(48) ?? Array.Empty<byte>();
 	}
 
+	public Span<byte> GetNatureEventBytes()
+	{
+		return __p.__vector_as_span<byte>(50, 1);
+	}
+
+	public byte[] GetNatureEventArray()
+	{
+		return __p.__vector_as_array<byte>(50) ?? Array.Empty<byte>();
+	}
+
 	public string[] BreakUpEventList()
 	{
 		return BreakUpEventListIter().ToArray();
@@ -611,13 +646,7 @@ public struct RoleSkinAudio : IFlatbufferObject
 	{
 		if (LostHealthEventMapCache == null)
 		{
-			LostHealthEventMapCache = LostHealthEventMapIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			LostHealthEventMapCache = LostHealthEventMapIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetLostHealthEventMapFrozenDict()
-	{
-		EnsureLostHealthEventMapCacheIfNeeded();
-		return LostHealthEventMapCache;
 	}
 }

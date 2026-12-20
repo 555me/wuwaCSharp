@@ -610,7 +610,7 @@ public class BigStuffedDollView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				BrokenRockConfig asT;
 				if (!config.HasValue)
 				{
-					Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]config == null", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]config == null", default(ReadOnlySpan<(string, object)>));
 				}
 				else if (config.Value.IsT1)
 				{
@@ -619,7 +619,7 @@ public class BigStuffedDollView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						goto IL_00f9;
 					}
-					Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]玩法配置的环数量为0", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]玩法配置的环数量为0", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -627,7 +627,7 @@ public class BigStuffedDollView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						goto IL_00f9;
 					}
-					Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]玩法配置的环数量为0", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]玩法配置的环数量为0", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_00f9:
@@ -1080,7 +1080,7 @@ public class BigStuffedDollView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						}
 						goto IL_01ac;
 					}
-					Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]找不到玩法配置", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]找不到玩法配置", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;
@@ -1877,13 +1877,13 @@ public class BigStuffedDollView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
 		if (!RingItems.TryGetValue(ringId, out BigStuffedRingItem value))
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]RingItemAreaClick:找不到当前的RingItem", new ReadOnlySpan<(string, object)>(("ringId", (object)ringId)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]RingItemAreaClick:找不到当前的RingItem", new ReadOnlySpan<(string, object)>(("ringId", (object)ringId)));
 			return;
 		}
 		OneOf<BrokenRockRing, BrokenRockRingConfig> config = value.Config;
 		if (config == OneOf<BrokenRockRing, BrokenRockRingConfig>.op_Implicit((BrokenRockRingConfig)null))
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]RingItemAreaClick:找不到当前的RingConfig", new ReadOnlySpan<(string, object)>(("ringId", (object)ringId)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]RingItemAreaClick:找不到当前的RingConfig", new ReadOnlySpan<(string, object)>(("ringId", (object)ringId)));
 			return;
 		}
 		BigStuffedDollModel instance = BigStuffedDollModel.Instance;
@@ -2018,13 +2018,13 @@ public class BigStuffedDollView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnClickCommonQte()
 	{
-		Log.Instance.Info((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]QteButton Click", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]QteButton Click", default(ReadOnlySpan<(string, object)>));
 		BigStuffedGameInfo gameInfo = BigStuffedDollModel.Instance.GameInfo;
 		int currentArrowStayRingId = gameInfo.CurrentArrowStayRingId;
 		BigStuffedRingInfo ringInfo = gameInfo.GetRingInfo(currentArrowStayRingId);
 		if (ringInfo == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]QteButtonClick:找不到当前所在的圆环", new ReadOnlySpan<(string, object)>(("ringId", (object)gameInfo.CurrentArrowStayRingId)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]QteButtonClick:找不到当前所在的圆环", new ReadOnlySpan<(string, object)>(("ringId", (object)gameInfo.CurrentArrowStayRingId)));
 			return;
 		}
 		int currentArrowStayCellIndex = gameInfo.CurrentArrowStayCellIndex;
@@ -2150,13 +2150,13 @@ public class BigStuffedDollView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		int currentArrowStayRingId = gameInfo.CurrentArrowStayRingId;
 		if (!RingItems.TryGetValue(currentArrowStayRingId, out BigStuffedRingItem value))
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]OnAreaClick:找不到当前的RingItem", new ReadOnlySpan<(string, object)>(("ringId", (object)gameInfo.CurrentArrowStayRingId)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]OnAreaClick:找不到当前的RingItem", new ReadOnlySpan<(string, object)>(("ringId", (object)gameInfo.CurrentArrowStayRingId)));
 			return;
 		}
 		OneOf<BrokenRockRing, BrokenRockRingConfig> config = value.Config;
 		if (config == OneOf<BrokenRockRing, BrokenRockRingConfig>.op_Implicit((BrokenRockRingConfig)null))
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]OnAreaClick:找不到当前的RingConfig", new ReadOnlySpan<(string, object)>(("ringId", (object)gameInfo.CurrentArrowStayRingId)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]OnAreaClick:找不到当前的RingConfig", new ReadOnlySpan<(string, object)>(("ringId", (object)gameInfo.CurrentArrowStayRingId)));
 			return;
 		}
 		int num = 0;

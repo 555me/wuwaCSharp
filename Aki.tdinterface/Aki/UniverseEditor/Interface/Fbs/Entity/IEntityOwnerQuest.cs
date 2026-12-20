@@ -34,11 +34,6 @@ public struct IEntityOwnerQuest : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityOwnerQuest GetRootAsIEntityOwnerQuest(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityOwnerQuest(_bb, default);
@@ -60,60 +55,5 @@ public struct IEntityOwnerQuest : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEntityOwnerQuest> CreateIEntityOwnerQuest(FlatBufferBuilder builder, EEntityOwnerType Type = EEntityOwnerType.Quest, int QuestId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddQuestId(builder, QuestId);
-		AddType(builder, Type);
-		return EndIEntityOwnerQuest(builder);
-	}
-
-	public static void StartIEntityOwnerQuest(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEntityOwnerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddQuestId(FlatBufferBuilder builder, int questId)
-	{
-		builder.AddInt(1, questId, 0);
-	}
-
-	public static Offset<IEntityOwnerQuest> EndIEntityOwnerQuest(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityOwnerQuest>(builder.EndTable());
-	}
-
-	public IEntityOwnerQuestT UnPack()
-	{
-		IEntityOwnerQuestT entityOwnerQuestT = new IEntityOwnerQuestT();
-		UnPackTo(entityOwnerQuestT);
-		return entityOwnerQuestT;
-	}
-
-	public void UnPackTo(IEntityOwnerQuestT _o)
-	{
-		_o.Type = Type;
-		_o.QuestId = QuestId;
-	}
-
-	public static Offset<IEntityOwnerQuest> Pack(FlatBufferBuilder builder, IEntityOwnerQuestT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEntityOwnerQuest(builder, _o.Type, _o.QuestId);
 	}
 }

@@ -13,17 +13,17 @@ public sealed class AchievementInfoResponse : IMessage<AchievementInfoResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AchievementGroupInfoListFieldNumber = 12;
+	public const int AchievementGroupInfoListFieldNumber = 4;
 
-	private static readonly FieldCodec<AchievementGroupInfo> _repeated_achievementGroupInfoList_codec = FieldCodec.ForMessage<AchievementGroupInfo>(98u, AchievementGroupInfo.Parser);
+	private static readonly FieldCodec<AchievementGroupInfo> _repeated_achievementGroupInfoList_codec = FieldCodec.ForMessage<AchievementGroupInfo>(34u, AchievementGroupInfo.Parser);
 
 	private readonly RepeatedField<AchievementGroupInfo> achievementGroupInfoList_ = new RepeatedField<AchievementGroupInfo>();
 
-	public const int StarCountFieldNumber = 10;
+	public const int StarCountFieldNumber = 8;
 
 	private int starCount_;
 
-	public const int FinishCountFieldNumber = 2;
+	public const int FinishCountFieldNumber = 3;
 
 	private int finishCount_;
 
@@ -171,15 +171,15 @@ public sealed class AchievementInfoResponse : IMessage<AchievementInfoResponse>,
 	{
 		if (FinishCount != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(FinishCount);
 		}
+		achievementGroupInfoList_.WriteTo(ref output, _repeated_achievementGroupInfoList_codec);
 		if (StarCount != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(StarCount);
 		}
-		achievementGroupInfoList_.WriteTo(ref output, _repeated_achievementGroupInfoList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class AchievementInfoResponse : IMessage<AchievementInfoResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				FinishCount = input.ReadInt32();
 				break;
-			case 80u:
-				StarCount = input.ReadInt32();
-				break;
-			case 98u:
+			case 34u:
 				achievementGroupInfoList_.AddEntriesFrom(ref input, _repeated_achievementGroupInfoList_codec);
+				break;
+			case 64u:
+				StarCount = input.ReadInt32();
 				break;
 			}
 		}

@@ -65,7 +65,7 @@ public class MarkAssistant : ControllerAssistantBase
 						MapReplaceMarkRequest val = MapReplaceMarkRequest.Create();
 						val.MarkId = obj.markId;
 						val.ConfigId = obj.configId;
-						val2 = Net.Instance.CallAsync((ERequestMessageId)28254, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)15897, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -83,7 +83,7 @@ public class MarkAssistant : ControllerAssistantBase
 					MapReplaceMarkResponse val3 = (MapReplaceMarkResponse)val2.GetResult();
 					if (val3 == null || (int)val3.ErrorCode > 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25551);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29032);
 					}
 					else
 					{
@@ -225,7 +225,7 @@ public class MarkAssistant : ControllerAssistantBase
 						}
 						MapRemoveMarkRequest val2 = MapRemoveMarkRequest.Create();
 						val2.MarkIds.AddRange((IEnumerable<int>)list);
-						val = Net.Instance.CallAsync((ERequestMessageId)16284, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)20867, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -240,7 +240,7 @@ public class MarkAssistant : ControllerAssistantBase
 					MapRemoveMarkResponse val3 = (MapRemoveMarkResponse)val.GetResult();
 					if (val3 == null || (int)val3.ErrorCode > 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29212);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19649);
 					}
 					end_IL_000e:;
 				}
@@ -331,7 +331,7 @@ public class MarkAssistant : ControllerAssistantBase
 					{
 						MapTraceRequest val = MapTraceRequest.Create();
 						val.MarkId = obj.markId;
-						val2 = Net.Instance.CallAsync((ERequestMessageId)24772, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)16416, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -349,7 +349,7 @@ public class MarkAssistant : ControllerAssistantBase
 					MapTraceResponse val3 = (MapTraceResponse)val2.GetResult();
 					if (val3 == null || (int)val3.ErrorCode > 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24396);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29806);
 						obj.resultCallBack?.Invoke(ETrackMapMarkResultType.Failed, arg2: true);
 					}
 					else
@@ -483,7 +483,7 @@ public class MarkAssistant : ControllerAssistantBase
 				if (num != 0)
 				{
 					MapTraceInfoRequest val = MapTraceInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20733, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24891, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -503,7 +503,7 @@ public class MarkAssistant : ControllerAssistantBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20456);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26766);
 					}
 					else
 					{
@@ -701,46 +701,46 @@ public class MarkAssistant : ControllerAssistantBase
 
 	public override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)26739, (Action<IMessage, CallbackStatus>)OnMapTrackNotify);
-		Net.Instance.Register((ENotifyMessageId)17682, (Action<IMessage, CallbackStatus>)OnMapCancelTrackNotify);
-		Net.Instance.Register((ENotifyMessageId)27725, (Action<IMessage, CallbackStatus>)OnMapMarkInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)19492, (Action<IMessage, CallbackStatus>)SystemMarkHideInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)19623, (Action<IMessage, CallbackStatus>)OnAddMarkInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)24503, (Action<IMessage, CallbackStatus>)OnMapCustomMarkUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)25945, (Action<IMessage, CallbackStatus>)OnUnlockMarkNotify);
-		Net.Instance.Register((ENotifyMessageId)26990, (Action<IMessage, CallbackStatus>)OnRemoveMarkInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)27094, (Action<IMessage, CallbackStatus>)OnTemporaryTeleportAllInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)22362, (Action<IMessage, CallbackStatus>)OnAddTemporaryTeleportInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)27789, (Action<IMessage, CallbackStatus>)OnTreasureBoxSlotAllInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)23149, (Action<IMessage, CallbackStatus>)OnTreasureChestCountNotify);
-		Net.Instance.Register((ENotifyMessageId)25587, (Action<IMessage, CallbackStatus>)OnTreasureChestCountIncrementNotify);
-		Net.Instance.Register((ENotifyMessageId)16700, (Action<IMessage, CallbackStatus>)MapMarkShowIdInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)16517, (Action<IMessage, CallbackStatus>)OnOccupationInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)19074, (Action<IMessage, CallbackStatus>)OnAddOccupationInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)23251, (Action<IMessage, CallbackStatus>)OnRemoveOccupationInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)27647, (Action<IMessage, CallbackStatus>)OnCompleteMarkNotify);
+		Net.Instance.Register((ENotifyMessageId)18069, (Action<IMessage, CallbackStatus>)OnMapTrackNotify);
+		Net.Instance.Register((ENotifyMessageId)28433, (Action<IMessage, CallbackStatus>)OnMapCancelTrackNotify);
+		Net.Instance.Register((ENotifyMessageId)19553, (Action<IMessage, CallbackStatus>)OnMapMarkInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)26048, (Action<IMessage, CallbackStatus>)SystemMarkHideInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)22244, (Action<IMessage, CallbackStatus>)OnAddMarkInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)20242, (Action<IMessage, CallbackStatus>)OnMapCustomMarkUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24307, (Action<IMessage, CallbackStatus>)OnUnlockMarkNotify);
+		Net.Instance.Register((ENotifyMessageId)27477, (Action<IMessage, CallbackStatus>)OnRemoveMarkInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)23462, (Action<IMessage, CallbackStatus>)OnTemporaryTeleportAllInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)19651, (Action<IMessage, CallbackStatus>)OnAddTemporaryTeleportInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)23310, (Action<IMessage, CallbackStatus>)OnTreasureBoxSlotAllInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)29847, (Action<IMessage, CallbackStatus>)OnTreasureChestCountNotify);
+		Net.Instance.Register((ENotifyMessageId)25097, (Action<IMessage, CallbackStatus>)OnTreasureChestCountIncrementNotify);
+		Net.Instance.Register((ENotifyMessageId)19108, (Action<IMessage, CallbackStatus>)MapMarkShowIdInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18430, (Action<IMessage, CallbackStatus>)OnOccupationInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)27468, (Action<IMessage, CallbackStatus>)OnAddOccupationInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)18568, (Action<IMessage, CallbackStatus>)OnRemoveOccupationInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)16823, (Action<IMessage, CallbackStatus>)OnCompleteMarkNotify);
 	}
 
 	public override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)26739);
-		Net.Instance.UnRegister((ENotifyMessageId)17682);
-		Net.Instance.UnRegister((ENotifyMessageId)27725);
-		Net.Instance.UnRegister((ENotifyMessageId)19623);
-		Net.Instance.UnRegister((ENotifyMessageId)19492);
-		Net.Instance.UnRegister((ENotifyMessageId)24503);
-		Net.Instance.UnRegister((ENotifyMessageId)25945);
-		Net.Instance.UnRegister((ENotifyMessageId)26990);
-		Net.Instance.UnRegister((ENotifyMessageId)27094);
-		Net.Instance.UnRegister((ENotifyMessageId)22362);
-		Net.Instance.UnRegister((ENotifyMessageId)27789);
-		Net.Instance.UnRegister((ENotifyMessageId)23149);
-		Net.Instance.UnRegister((ENotifyMessageId)25587);
-		Net.Instance.UnRegister((ENotifyMessageId)16700);
-		Net.Instance.UnRegister((ENotifyMessageId)16517);
-		Net.Instance.UnRegister((ENotifyMessageId)19074);
-		Net.Instance.UnRegister((ENotifyMessageId)23251);
-		Net.Instance.UnRegister((ENotifyMessageId)27647);
+		Net.Instance.UnRegister((ENotifyMessageId)18069);
+		Net.Instance.UnRegister((ENotifyMessageId)28433);
+		Net.Instance.UnRegister((ENotifyMessageId)19553);
+		Net.Instance.UnRegister((ENotifyMessageId)22244);
+		Net.Instance.UnRegister((ENotifyMessageId)26048);
+		Net.Instance.UnRegister((ENotifyMessageId)20242);
+		Net.Instance.UnRegister((ENotifyMessageId)24307);
+		Net.Instance.UnRegister((ENotifyMessageId)27477);
+		Net.Instance.UnRegister((ENotifyMessageId)23462);
+		Net.Instance.UnRegister((ENotifyMessageId)19651);
+		Net.Instance.UnRegister((ENotifyMessageId)23310);
+		Net.Instance.UnRegister((ENotifyMessageId)29847);
+		Net.Instance.UnRegister((ENotifyMessageId)25097);
+		Net.Instance.UnRegister((ENotifyMessageId)19108);
+		Net.Instance.UnRegister((ENotifyMessageId)18430);
+		Net.Instance.UnRegister((ENotifyMessageId)27468);
+		Net.Instance.UnRegister((ENotifyMessageId)18568);
+		Net.Instance.UnRegister((ENotifyMessageId)16823);
 	}
 
 	public override void OnAddEvents()
@@ -1008,7 +1008,7 @@ public class MarkAssistant : ControllerAssistantBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("markId", markId);
 		buffer[1] = ("isDisable", isDisable);
-		instance.Error((ELogModule)57, (ELogAuthor)87, "[地图系统]->MarkAssistant动态标记状态更新失败，没找到标记", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)59, (ELogAuthor)87, "[地图系统]->MarkAssistant动态标记状态更新失败，没找到标记", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void CreateMarkInternal(MarkPointInfo markPointInfo, MarkTreasureBoxInfo? treasureBoxMarkInfo = null)
@@ -1075,7 +1075,7 @@ public class MarkAssistant : ControllerAssistantBase
 			Nullable mapMarkByEntityConfigId = MapConfig.Instance.GetMapMarkByEntityConfigId(markPointInfo.EntityConfigId);
 			if (!mapMarkByEntityConfigId.HasValue)
 			{
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)87, "没有找到扫描仪标记配置", new ReadOnlySpan<(string, object)>(("markPointInfo.EntityConfigId", (object)markPointInfo.EntityConfigId)));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)87, "没有找到扫描仪标记配置", new ReadOnlySpan<(string, object)>(("markPointInfo.EntityConfigId", (object)markPointInfo.EntityConfigId)));
 				break;
 			}
 			HonamiStoryModel instance = HonamiStoryModel.Instance;
@@ -1137,7 +1137,7 @@ public class MarkAssistant : ControllerAssistantBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		RemoveMarkInfoNotify val = (RemoveMarkInfoNotify)msg;
-		Log.Instance.Info((ELogModule)57, (ELogAuthor)87, "移除标记列表", new ReadOnlySpan<(string, object)>(("notify.MarkIds", (object)val.MarkIds)));
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)87, "移除标记列表", new ReadOnlySpan<(string, object)>(("notify.MarkIds", (object)val.MarkIds)));
 		if (val.MarkIds.Count == 1)
 		{
 			int removeMarkId = val.MarkIds[0];
@@ -1255,7 +1255,7 @@ public class MarkAssistant : ControllerAssistantBase
 			buffer[0] = ("MarkId", usingInfo.MarkId);
 			buffer[1] = ("useAgain", useAgain);
 			buffer[2] = ("usingInfo", usingInfo);
-			instance.Info((ELogModule)59, (ELogAuthor)87, "[探索工具]->聚焦地图失败，不存在探索工具标记Id", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)61, (ELogAuthor)87, "[探索工具]->聚焦地图失败，不存在探索工具标记Id", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -1453,13 +1453,13 @@ public class MarkAssistant : ControllerAssistantBase
 		Vector2D val2 = (oneOfTrackPosition as TTrackTarget_Vector2D)?.Value;
 		if (val == null && val2 == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "向服务器请求创建标记时，坐标不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "向服务器请求创建标记时，坐标不存在", default(ReadOnlySpan<(string, object)>));
 			successCallBack?.Invoke(obj: false);
 			return;
 		}
 		if (new int?(MapModel.Instance.GetMarkCountByType(EMarkType.Custom)) >= WorldMapModel.Instance.CustomMarkSize)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "向服务器请求创建标记时，自定义标记数量已达上限", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "向服务器请求创建标记时，自定义标记数量已达上限", default(ReadOnlySpan<(string, object)>));
 			successCallBack?.Invoke(obj: false);
 			return;
 		}
@@ -1474,8 +1474,8 @@ public class MarkAssistant : ControllerAssistantBase
 		buffer[2] = ("trackPosition posZ:", num);
 		buffer[3] = ("configId", configId);
 		buffer[4] = ("request", val3);
-		instance.Info((ELogModule)57, (ELogAuthor)87, "[CustomMarkItem Debug]MarkAssistant.RequestCreateCustomMark->", (ReadOnlySpan<(string, object)>)buffer);
-		Net.Instance.Call((ERequestMessageId)16871, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		instance.Info((ELogModule)59, (ELogAuthor)87, "[CustomMarkItem Debug]MarkAssistant.RequestCreateCustomMark->", (ReadOnlySpan<(string, object)>)buffer);
+		Net.Instance.Call((ERequestMessageId)19537, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1485,14 +1485,14 @@ public class MarkAssistant : ControllerAssistantBase
 			MapMarkResponse val4 = (MapMarkResponse)msg;
 			if (val4 == null || (int)val4.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 18621);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 15940);
 				successCallBack?.Invoke(obj: false);
 			}
 			else
 			{
 				Log instance2 = Log.Instance;
 				(string, object) reference = ("response.Info", (val4 != null) ? val4.Info : null);
-				instance2.Info((ELogModule)57, (ELogAuthor)87, "[CustomMarkItem Debug]MarkAssistant.response->", new ReadOnlySpan<(string, object)>(in reference));
+				instance2.Info((ELogModule)59, (ELogAuthor)87, "[CustomMarkItem Debug]MarkAssistant.response->", new ReadOnlySpan<(string, object)>(in reference));
 				successCallBack?.Invoke(obj: true);
 			}
 		}), 0);
@@ -1502,13 +1502,13 @@ public class MarkAssistant : ControllerAssistantBase
 	{
 		if (EnrichmentRequestLock)
 		{
-			Log.Instance.Info((ELogModule)57, (ELogAuthor)87, "[地图系统]->过滤本次请求富集区信息,未收到上次返回", new ReadOnlySpan<(string, object)>(("锁定状态：", (object)EnrichmentRequestLock)));
+			Log.Instance.Info((ELogModule)59, (ELogAuthor)87, "[地图系统]->过滤本次请求富集区信息,未收到上次返回", new ReadOnlySpan<(string, object)>(("锁定状态：", (object)EnrichmentRequestLock)));
 			return;
 		}
 		EnrichmentAreaRequest val = EnrichmentAreaRequest.Create();
 		val.ItemId = itemId.GetValueOrDefault();
 		EnrichmentRequestLock = true;
-		Net.Instance.Call((ERequestMessageId)27870, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)27310, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1520,7 +1520,7 @@ public class MarkAssistant : ControllerAssistantBase
 			EnrichmentRequestLock = false;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27649);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27453);
 			}
 			if (val2 != null && (int)val2.ErrorCode == 0)
 			{
@@ -1568,7 +1568,7 @@ public class MarkAssistant : ControllerAssistantBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "[地图系统]富集区连续追踪找不到富集区配置", new ReadOnlySpan<(string, object)>(("EnrichmentAreaId:", (object)dynamicMarkCreateInfo.EntityConfigId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "[地图系统]富集区连续追踪找不到富集区配置", new ReadOnlySpan<(string, object)>(("EnrichmentAreaId:", (object)dynamicMarkCreateInfo.EntityConfigId)));
 		}
 	}
 
@@ -1714,7 +1714,7 @@ public class MarkAssistant : ControllerAssistantBase
 		val2.Yaw = rot.Yaw;
 		val.TemporaryTeleportId = teleportId;
 		val.Rot = val2;
-		Net.Instance.Call((ERequestMessageId)28616, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)16664, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1724,7 +1724,7 @@ public class MarkAssistant : ControllerAssistantBase
 			TeleportToTargetResponse val3 = (TeleportToTargetResponse)msg;
 			if (val3 == null || (int)val3.ErrCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 26282);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 17031);
 			}
 		}), 0);
 		successAction?.Invoke();
@@ -1740,7 +1740,7 @@ public class MarkAssistant : ControllerAssistantBase
 		val.Pos.X = (float)markUiPos.X;
 		val.Pos.Y = (float)markUiPos.Y;
 		val.Pos.Z = (float)markUiPos.Z;
-		Net.Instance.Call((ERequestMessageId)26212, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)17686, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1750,7 +1750,7 @@ public class MarkAssistant : ControllerAssistantBase
 			MapMarkInfoUpdateResponse val2 = (MapMarkInfoUpdateResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26030);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23936);
 			}
 		}), 0);
 	}

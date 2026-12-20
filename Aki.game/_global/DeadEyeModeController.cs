@@ -1011,7 +1011,7 @@ public class DeadEyeModeController : ControllerBase
 					}
 					_003C_003E8__1 = new _003C_003Ec__DisplayClass22_0();
 					_003C_003E8__1.waitLoadType = new UniTaskCompletionSource();
-					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)16), (Action)(() =>
+					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)19), (Action)(() =>
 					{
 						_003C_003E8__1.waitLoadType.TrySetResult();
 					}), "js_undefined");
@@ -1032,7 +1032,7 @@ public class DeadEyeModeController : ControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				if (ResourceSystem.Instance.GetLoadedType(EBpTypeNameExtensions.ToEnumString((EBpTypeName)16)) != null)
+				if (ResourceSystem.Instance.GetLoadedType(EBpTypeNameExtensions.ToEnumString((EBpTypeName)19)) != null)
 				{
 					_003C_003E8__1.waitLoadAsset = new CustomPromise<PD_CharacterControllerData_C>();
 					ResourceSystem.Instance.LoadAsync<PD_CharacterControllerData_C>(path, (Action<PD_CharacterControllerData_C, string>)((PD_CharacterControllerData_C? asset, string _) =>
@@ -1126,7 +1126,7 @@ public class DeadEyeModeController : ControllerBase
 				Entity entity = ((EntityComponent)Global.BaseCharacter.CharacterActorComponent).Entity;
 				if (entity == null)
 				{
-					Log.Instance.Error((ELogModule)311, (ELogAuthor)19, "PlayMotorSkill.找不到玩家实体", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)314, (ELogAuthor)19, "PlayMotorSkill.找不到玩家实体", default(ReadOnlySpan<(string, object)>));
 					result = 0;
 				}
 				else
@@ -1134,7 +1134,7 @@ public class DeadEyeModeController : ControllerBase
 					_003CdriveComp_003E5__2 = entity.GetComponent<CharacterDriveVehicleComponent>();
 					if (_003CdriveComp_003E5__2 == null || _003CdriveComp_003E5__2.VehicleEntity == null)
 					{
-						Log.Instance.Error((ELogModule)311, (ELogAuthor)19, "PlayMotorSkill.找不到载具实体", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)314, (ELogAuthor)19, "PlayMotorSkill.找不到载具实体", default(ReadOnlySpan<(string, object)>));
 						result = 0;
 					}
 					else
@@ -1152,7 +1152,7 @@ public class DeadEyeModeController : ControllerBase
 							}
 							goto IL_0129;
 						}
-						Log.Instance.Error((ELogModule)311, (ELogAuthor)19, "PlayMotorSkill.找不到vehicleSkillComponent", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)314, (ELogAuthor)19, "PlayMotorSkill.找不到vehicleSkillComponent", default(ReadOnlySpan<(string, object)>));
 						result = 0;
 					}
 				}
@@ -1320,7 +1320,7 @@ public class DeadEyeModeController : ControllerBase
 			})));
 			break;
 		}
-		Log.Instance.Info((ELogModule)311, (ELogAuthor)19, "死眼玩法：状态改变", new ReadOnlySpan<(string, object)>(("curStage", (object)deadEyeModeModel.CurDeadEyeModeStage)));
+		Log.Instance.Info((ELogModule)314, (ELogAuthor)19, "死眼玩法：状态改变", new ReadOnlySpan<(string, object)>(("curStage", (object)deadEyeModeModel.CurDeadEyeModeStage)));
 	}
 
 	public void OnDeadEyeModeShowShooter()
@@ -1577,7 +1577,7 @@ public class DeadEyeModeController : ControllerBase
 			IEntityData entityData = CreatureModel.Instance.GetEntityData(pbDataId.Value);
 			if (entityData == null)
 			{
-				Log.Instance.Error((ELogModule)311, (ELogAuthor)58, "[CameraLookAt]覆盖实体不存在", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId.Value)));
+				Log.Instance.Error((ELogModule)314, (ELogAuthor)58, "[CameraLookAt]覆盖实体不存在", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId.Value)));
 				return false;
 			}
 			ITransform transform = entityData.Transform;
@@ -1608,7 +1608,7 @@ public class DeadEyeModeController : ControllerBase
 				return true;
 			}
 		}
-		Log.Instance.Error((ELogModule)311, (ELogAuthor)19, "[DeadEyeModeController.GetEntityPosition]覆盖实体无法获取有效位置", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId.Value)));
+		Log.Instance.Error((ELogModule)314, (ELogAuthor)19, "[DeadEyeModeController.GetEntityPosition]覆盖实体无法获取有效位置", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId.Value)));
 		return false;
 	}
 
@@ -1724,7 +1724,7 @@ public class DeadEyeModeController : ControllerBase
 		DeadeyeShootHitRequest val = DeadeyeShootHitRequest.Create();
 		val.InstId = CreatureModel.Instance.GetInstanceId();
 		val.EntityIds.Add((IEnumerable<long>)entityCreatureDataIds);
-		Net.Instance.Call((ERequestMessageId)15008, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27624, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1733,7 +1733,7 @@ public class DeadEyeModeController : ControllerBase
 			DeadeyeShootHitResponse val2 = (DeadeyeShootHitResponse)msg;
 			if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 21965);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 25152);
 			}
 		}), 0);
 	}

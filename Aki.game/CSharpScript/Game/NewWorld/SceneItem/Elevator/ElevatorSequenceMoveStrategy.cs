@@ -14,6 +14,8 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 
 	private float AnnularMoveTargetTime;
 
+	private bool CircularMove;
+
 	private ULevelSequence? ElevatorSequence;
 
 	private ALevelSequenceActor? ElevatorSequenceActor;
@@ -66,6 +68,17 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 		}
 	}
 
+	private void SetSequencePositionSilently(float timeInSeconds)
+	{
+		ALevelSequenceActor? elevatorSequenceActor = ElevatorSequenceActor;
+		ULevelSequencePlayer val = ((elevatorSequenceActor != null) ? elevatorSequenceActor.SequencePlayer : null);
+		if (val != null)
+		{
+			UKuroAudioManualSequenceLibrary.Execute((UMovieSceneSequencePlayer)(object)val, false);
+			PlaySequenceTo(timeInSeconds);
+		}
+	}
+
 	private void DestroyAllSpawnedActors(ULevelSequencePlayer? player)
 	{
 		if (player == null)
@@ -93,10 +106,16 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 
 	private void TickSequenceMove(float deltaSeconds)
 	{
+		ALevelSequenceActor? elevatorSequenceActor = ElevatorSequenceActor;
+		ULevelSequencePlayer val = ((elevatorSequenceActor != null) ? elevatorSequenceActor.SequencePlayer : null);
+		if (val != null)
+		{
+			UKuroAudioManualSequenceLibrary.Execute((UMovieSceneSequencePlayer)(object)val, ElevatorSequence != null && deltaSeconds > 0f);
+		}
 		if (ElevatorSequenceActor == null || ElevatorSequence == null)
 		{
 			SeqPlayedTime = SeqTargetTime;
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "TickSequenceMove: ElevatorSequenceActor 或 ElevatorSequence 异常丢失", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "TickSequenceMove: ElevatorSequenceActor 或 ElevatorSequence 异常丢失", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
 			return;
 		}
 		float num = deltaSeconds * 0.001f;
@@ -142,18 +161,20 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 			SeekSequenceTo(timeInSeconds);
 			if (IsSequenceTimeReached(SeqPlayedTime, SeqTargetTime))
 			{
+				OnMovePaused();
 				ExitAnimTickState();
 				onMoveArrived();
 			}
 		}
 		else
 		{
+			OnMovePaused();
 			ExitAnimTickState();
 			onMoveArrived();
 		}
 	}
 
-	private bool PlayElevatorSequence(string targetMark)
+	private bool PlayElevatorSequence(string targetMark, bool circular)
 	{
 		if (ElevatorSequenceActor == null || ElevatorSequence == null)
 		{
@@ -165,7 +186,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 			buffer[3] = ("TargetMark", targetMark);
 			buffer[4] = ("SeqPlayedTime", SeqPlayedTime);
 			buffer[5] = ("SeqTargetTime", SeqTargetTime);
-			instance.Error((ELogModule)74, (ELogAuthor)80, "PlayElevatorSequence ElevatorSequenceActor未就绪", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)80, "PlayElevatorSequence ElevatorSequenceActor未就绪", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		float? markTimeInSeconds = SequenceDriveHelper.GetMarkTimeInSeconds(ElevatorSequence, targetMark);
@@ -179,10 +200,10 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 			buffer2[3] = ("TargetMark", targetMark);
 			buffer2[4] = ("SeqPlayedTime", SeqPlayedTime);
 			buffer2[5] = ("SeqTargetTime", SeqTargetTime);
-			instance2.Error((ELogModule)74, (ELogAuthor)80, "PlayElevatorSequence Mark配置非法", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)80, "PlayElevatorSequence Mark配置非法", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
-		if (Ctx.IsAnnular && ElevatorSequenceActor != null && markTimeInSeconds.Value < SeqPlayedTime - 0.001f)
+		if ((Ctx.IsAnnular | circular) && ElevatorSequenceActor != null && markTimeInSeconds.Value < SeqPlayedTime - 0.001f)
 		{
 			IsAnnularMoving = true;
 			AnnularMoveTargetTime = markTimeInSeconds.Value;
@@ -349,13 +370,17 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 
 	private void ReleaseElevatorSequenceActor()
 	{
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Expected Obj, but got Unknown
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Expected Obj, but got Unknown
 		ClearPendingRefActorReadyCallback();
 		SequenceLoadRequestId++;
 		if (ElevatorSequenceActor != null)
 		{
 			ULevelSequencePlayer sequencePlayer = ElevatorSequenceActor.SequencePlayer;
+			if (sequencePlayer != null)
+			{
+				UKuroAudioManualSequenceLibrary.TearDown((UMovieSceneSequencePlayer)(object)sequencePlayer);
+			}
 			if (sequencePlayer != null)
 			{
 				((UMovieSceneSequencePlayer)sequencePlayer).Stop();
@@ -377,7 +402,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 		string sequencePath = ((floorSeqMarkConfig != null) ? floorSeqMarkConfig.SequencePath : null);
 		if (string.IsNullOrEmpty(sequencePath))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "LoadSequenceAsync 缺少SequencePath", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "LoadSequenceAsync 缺少SequencePath", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
 			return;
 		}
 		int requestId = ++SequenceLoadRequestId;
@@ -391,7 +416,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("EntityConfigId", Ctx.EntityConfigId);
 					buffer[1] = ("SequencePath", sequencePath);
-					instance.Error((ELogModule)74, (ELogAuthor)80, "Sequence异步加载失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)76, (ELogAuthor)80, "Sequence异步加载失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -414,13 +439,19 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 		ElevatorSequenceActor = ActorSystem.Instance.Get<ALevelSequenceActor>(ALevelSequenceActor.StaticClass(), new FTransformDouble(), (AActor)null, false);
 		if (ElevatorSequenceActor == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "获取LevelSequenceActor失败", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "获取LevelSequenceActor失败", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
 			return false;
 		}
-		ElevatorSequenceActor.SetSequence(sequence);
 		ULevelSequencePlayer sequencePlayer = ElevatorSequenceActor.SequencePlayer;
 		if (sequencePlayer != null)
 		{
+			UKuroAudioManualSequenceLibrary.Execute((UMovieSceneSequencePlayer)(object)sequencePlayer, false);
+		}
+		ElevatorSequenceActor.SetSequence(sequence);
+		sequencePlayer = ElevatorSequenceActor.SequencePlayer;
+		if (sequencePlayer != null)
+		{
+			UKuroAudioManualSequenceLibrary.Execute((UMovieSceneSequencePlayer)(object)sequencePlayer, false);
 			((UMovieSceneSequencePlayer)sequencePlayer).Play();
 			((UMovieSceneSequencePlayer)sequencePlayer).SetPlayRate(0f);
 			((UMovieSceneSequencePlayer)sequencePlayer).Pause();
@@ -436,7 +467,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 		SceneItemReferenceComponent refComp = Ctx.Entity.GetComponent<SceneItemReferenceComponent>();
 		if (refComp == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "Sequence电梯不存在SceneItemReferenceComponent", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "Sequence电梯不存在SceneItemReferenceComponent", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
 			return;
 		}
 		if (refComp.AllActorReady)
@@ -444,7 +475,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 			onReady();
 			return;
 		}
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "Sequence电梯引用Actor未全部就绪, 等待加载完成", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "Sequence电梯引用Actor未全部就绪, 等待加载完成", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
 		PendingRefActorReadyCallback = Callback;
 		refComp.AddOnRefActorReadyCallback(PendingRefActorReadyCallback);
 		void Callback(string actorKey, AActor actor)
@@ -473,7 +504,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 		ILiftFloorSeqMarkConfig? floorSeqMarkConfig = FloorSeqMarkConfig;
 		if (string.IsNullOrEmpty((floorSeqMarkConfig != null) ? floorSeqMarkConfig.SequencePath : null) || FloorSeqMarkConfig.FloorMarks == null || FloorSeqMarkConfig.FloorMarks.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "UseFloorSeqMarkMapping开启但SceneItemReferenceComponent映射配置缺失", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "UseFloorSeqMarkMapping开启但SceneItemReferenceComponent映射配置缺失", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
 			return;
 		}
 		List<ILiftFloorSeqMark> list = new List<ILiftFloorSeqMark>();
@@ -487,7 +518,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 		list.Sort((ILiftFloorSeqMark a, ILiftFloorSeqMark b) => a.Floor - b.Floor);
 		if (list.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "FloorSeqMarkConfig中无有效楼层配置", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "FloorSeqMarkConfig中无有效楼层配置", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)Ctx.EntityConfigId)));
 			return;
 		}
 		for (int num = 0; num < list.Count; num++)
@@ -500,7 +531,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 				buffer[0] = ("EntityConfigId", Ctx.EntityConfigId);
 				buffer[1] = ("ExpectedFloor", num2);
 				buffer[2] = ("ActualFloor", list[num].Floor);
-				instance.Error((ELogModule)74, (ELogAuthor)80, "FloorSeqMarkConfig楼层配置非法, Floor必须从1开始且连续递增", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)80, "FloorSeqMarkConfig楼层配置非法, Floor必须从1开始且连续递增", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 		}
@@ -521,7 +552,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityConfigId", Ctx.EntityConfigId);
 			buffer[1] = ("InitFloor", initFloor);
-			instance.Warn((ELogModule)74, (ELogAuthor)80, "JumpElevatorSequenceToInitFloor 找不到初始楼层对应Mark", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)80, "JumpElevatorSequenceToInitFloor 找不到初始楼层对应Mark", (ReadOnlySpan<(string, object)>)buffer);
 			onComplete?.Invoke();
 			return;
 		}
@@ -542,20 +573,20 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("EntityConfigId", Ctx.EntityConfigId);
 						buffer2[1] = ("Mark", targetMark);
-						instance2.Error((ELogModule)74, (ELogAuthor)80, "JumpElevatorSequenceToInitFloor Mark配置非法", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)76, (ELogAuthor)80, "JumpElevatorSequenceToInitFloor Mark配置非法", (ReadOnlySpan<(string, object)>)buffer2);
 						onComplete?.Invoke();
 					}
 					else
 					{
 						SeqPlayedTime = markTimeInSeconds.Value;
 						SeqTargetTime = markTimeInSeconds.Value;
-						PlaySequenceTo(markTimeInSeconds.Value);
+						SetSequencePositionSilently(markTimeInSeconds.Value);
 						Log instance3 = Log.Instance;
 						_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
 						buffer3[0] = ("EntityConfigId", Ctx.EntityConfigId);
 						buffer3[1] = ("InitFloor", initFloor);
 						buffer3[2] = ("TargetTime", markTimeInSeconds);
-						instance3.Info((ELogModule)74, (ELogAuthor)80, "JumpElevatorSequenceToInitFloor 完成", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Info((ELogModule)76, (ELogAuthor)80, "JumpElevatorSequenceToInitFloor 完成", (ReadOnlySpan<(string, object)>)buffer3);
 						onComplete?.Invoke();
 					}
 				}
@@ -573,7 +604,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 			buffer[1] = ("CurFloor", Ctx.CurFloor);
 			buffer[2] = ("TargetFloor", targetFloor);
 			buffer[3] = ("FloorSeqMarkCount", FloorSeqMarks.Count);
-			instance.Error((ELogModule)74, (ELogAuthor)80, "电梯楼层-SeqMark映射缺少目标楼层Mark", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)80, "电梯楼层-SeqMark映射缺少目标楼层Mark", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		LoadSequenceAsync((ULevelSequence loadedSequence) =>
@@ -590,6 +621,8 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 
 	public override bool OnBeforeEnterMoving()
 	{
+		bool circularMove = CircularMove;
+		CircularMove = false;
 		int targetFloor = Ctx.TargetFloor;
 		string floorMark = GetFloorMark(targetFloor);
 		if (string.IsNullOrEmpty(floorMark))
@@ -600,10 +633,10 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 			buffer[1] = ("CurFloor", Ctx.CurFloor);
 			buffer[2] = ("TargetFloor", targetFloor);
 			buffer[3] = ("FloorSeqMarkCount", FloorSeqMarks.Count);
-			instance.Error((ELogModule)74, (ELogAuthor)80, "OnBeforeEnterMoving Failed, Missing Target Mark", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)80, "OnBeforeEnterMoving Failed, Missing Target Mark", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
-		return PlayElevatorSequence(floorMark);
+		return PlayElevatorSequence(floorMark, circularMove);
 	}
 
 	public override void OnEnterMovePhase()
@@ -625,7 +658,7 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 		Ctx = ctx;
 		if (config.StayPositions != null && config.StayPositions.Count > 0)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "Sequence电梯不应配置StayPositions, 已跳过", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)ctx.EntityConfigId)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "Sequence电梯不应配置StayPositions, 已跳过", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)ctx.EntityConfigId)));
 		}
 	}
 
@@ -647,6 +680,9 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 	public override void OnClear()
 	{
 		base.OnClear();
+		CircularMove = false;
+		IsAnnularMoving = false;
+		AnnularMoveTargetTime = 0f;
 		IsInitializingFlag = false;
 		ExitAnimTickState();
 		SequenceSkeletalMeshes.Clear();
@@ -656,6 +692,16 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 	public override void TickMove(float deltaSeconds)
 	{
 		TickSequenceMove(deltaSeconds);
+	}
+
+	public override void OnMovePaused()
+	{
+		ALevelSequenceActor? elevatorSequenceActor = ElevatorSequenceActor;
+		ULevelSequencePlayer val = ((elevatorSequenceActor != null) ? elevatorSequenceActor.SequencePlayer : null);
+		if (val != null)
+		{
+			UKuroAudioManualSequenceLibrary.Pause((UMovieSceneSequencePlayer)(object)val);
+		}
 	}
 
 	public override void CheckAndFinishMove(Action onMoveArrived)
@@ -689,5 +735,10 @@ public class ElevatorSequenceMoveStrategy : ElevatorMoveStrategyBase
 	public ALevelSequenceActor? GetPlayingSequenceActor()
 	{
 		return ElevatorSequenceActor;
+	}
+
+	public void SetCircularMove(bool circular)
+	{
+		CircularMove = circular;
 	}
 }

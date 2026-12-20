@@ -11,7 +11,7 @@ public sealed class CaughtRequest : IMessage<CaughtRequest>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 9;
+	public const int InfoFieldNumber = 7;
 
 	private CaughtInfo info_;
 
@@ -126,7 +126,7 @@ public sealed class CaughtRequest : IMessage<CaughtRequest>, IMessage, IEquatabl
 	{
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class CaughtRequest : IMessage<CaughtRequest>, IMessage, IEquatabl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

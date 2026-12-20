@@ -21,11 +21,6 @@ public struct IPhotographCameraTransformBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhotographCameraTransformBase GetRootAsIPhotographCameraTransformBase(ByteBuffer _bb)
 	{
 		return GetRootAsIPhotographCameraTransformBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IPhotographCameraTransformBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPhotographCameraTransformBase> CreateIPhotographCameraTransformBase(FlatBufferBuilder builder, EPhotographCameraTransform Type = EPhotographCameraTransform.Absolute)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPhotographCameraTransformBase(builder);
-	}
-
-	public static void StartIPhotographCameraTransformBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhotographCameraTransform type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPhotographCameraTransformBase> EndIPhotographCameraTransformBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhotographCameraTransformBase>(builder.EndTable());
-	}
-
-	public IPhotographCameraTransformBaseT UnPack()
-	{
-		IPhotographCameraTransformBaseT photographCameraTransformBaseT = new IPhotographCameraTransformBaseT();
-		UnPackTo(photographCameraTransformBaseT);
-		return photographCameraTransformBaseT;
-	}
-
-	public void UnPackTo(IPhotographCameraTransformBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPhotographCameraTransformBase> Pack(FlatBufferBuilder builder, IPhotographCameraTransformBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPhotographCameraTransformBase(builder, _o.Type);
 	}
 }

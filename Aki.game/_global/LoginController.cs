@@ -63,13 +63,13 @@ public class LoginController : UiControllerBase
 
 		public static Action _003C_003E9__71_0;
 
-		public static Action _003C_003E9__127_0;
+		public static Action _003C_003E9__128_0;
 
-		public static Action<object?> _003C_003E9__142_0;
+		public static Action<object?> _003C_003E9__143_0;
 
-		public static Action _003C_003E9__142_1;
+		public static Action _003C_003E9__143_1;
 
-		public static Action _003C_003E9__142_2;
+		public static Action _003C_003E9__143_2;
 
 		internal void _003CHandleLogoutNotify_003Eb__27_0()
 		{
@@ -101,24 +101,24 @@ public class LoginController : UiControllerBase
 			PlatformSdkManagerNew.Instance.GetPlatformSdk().ReportToThirdParty((PlatformSdkReportBaseData)(object)val);
 		}
 
-		internal void _003CTryOpenSdkChangeExitGameConfirmBoxView_003Eb__127_0()
+		internal void _003CTryOpenSdkChangeExitGameConfirmBoxView_003Eb__128_0()
 		{
 			ReConnectController.Instance.Logout(ELogoutReason.SdkLogoutAccount);
 		}
 
-		internal void _003C_002Ector_003Eb__142_0(object? error)
+		internal void _003C_002Ector_003Eb__143_0(object? error)
 		{
 			if (error is Exception ex)
 			{
-				Log.Instance.ErrorWithStack((ELogModule)55, (ELogAuthor)8, "登录异常发生异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+				Log.Instance.ErrorWithStack((ELogModule)57, (ELogAuthor)8, "登录异常发生异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "登录异常发生异常", new ReadOnlySpan<(string, object)>(("error", error)));
+				Log.Instance.Error((ELogModule)57, (ELogAuthor)8, "登录异常发生异常", new ReadOnlySpan<(string, object)>(("error", error)));
 			}
 		}
 
-		internal void _003C_002Ector_003Eb__142_1()
+		internal void _003C_002Ector_003Eb__143_1()
 		{
 			bool flag = LoginModel.Instance.IsSdkLoggedIn();
 			LoginModel.Instance.SetSdkLoginState(LoginDefine.ESdkLoginState.Logout);
@@ -131,7 +131,7 @@ public class LoginController : UiControllerBase
 			HotPatchLogReport.Instance.ReportLogin(5, "sdk_login_logout");
 		}
 
-		internal void _003C_002Ector_003Eb__142_2()
+		internal void _003C_002Ector_003Eb__143_2()
 		{
 			KuroSdkController.Instance.PostKuroSdkEvent(EKuroSdkEventKey.KUROSDKEXIT);
 		}
@@ -321,7 +321,7 @@ public class LoginController : UiControllerBase
 				bool? result = val.GetResult();
 				if (!result.HasValue || !result.Value)
 				{
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "玩家取消了登录排队, 不再排队", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "玩家取消了登录排队, 不再排队", default(ReadOnlySpan<(string, object)>));
 				}
 				LoginModel.Instance.ClearAutoLoginTimerId();
 				LoginModel.Instance.ClearAutoLoginPromise();
@@ -443,7 +443,7 @@ public class LoginController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("result", result);
 					buffer[1] = ("httpCode", httpCode);
-					instance.Error((ELogModule)55, (ELogAuthor)8, "LoginProcedure-Http-服务器返回http结果反序列化失败!", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)57, (ELogAuthor)8, "LoginProcedure-Http-服务器返回http结果反序列化失败!", (ReadOnlySpan<(string, object)>)buffer);
 					CS_0024_003C_003E8__locals13.LogLoginProcessLink(LoginDefine.ELoginStatus.LoginHttpRet, (ErrorCode)1100062);
 					CS_0024_003C_003E8__locals13.OnBackToGameResult(result: false);
 					_003ChttpConnectResultData_003E5__2.Success = false;
@@ -494,7 +494,7 @@ public class LoginController : UiControllerBase
 						buffer2[7] = ("rpcId", _003ChttpResult_003E5__3.userData);
 						buffer2[8] = ("errMessage", _003ChttpResult_003E5__3.errMessage);
 						buffer2[9] = ("httpCode", httpCode);
-						instance2.Error((ELogModule)55, (ELogAuthor)8, "LoginProcedure-Http-http请求返回超时", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)57, (ELogAuthor)8, "LoginProcedure-Http-http请求返回超时", (ReadOnlySpan<(string, object)>)buffer2);
 						CS_0024_003C_003E8__locals13.LogLoginProcessLink(LoginDefine.ELoginStatus.LoginHttpRet, (ErrorCode)1100061);
 						CS_0024_003C_003E8__locals13.OnBackToGameResult(result: false);
 						_003ChttpConnectResultData_003E5__2.Success = false;
@@ -515,7 +515,7 @@ public class LoginController : UiControllerBase
 						buffer3[8] = ("errMessage", _003ChttpResult_003E5__3.errMessage);
 						buffer3[9] = ("hasRpc", flag);
 						buffer3[10] = ("httpCode", httpCode);
-						instance3.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-Http-登录http请求返回", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-Http-登录http请求返回", (ReadOnlySpan<(string, object)>)buffer3);
 						if (CS_0024_003C_003E8__locals13.HttpResultCheck(_003ChttpResult_003E5__3))
 						{
 							_003ChttpConnectResultData_003E5__2.Success = true;
@@ -546,7 +546,7 @@ public class LoginController : UiControllerBase
 						buffer4[8] = ("errMessage", _003ChttpResult_003E5__3.errMessage);
 						buffer4[9] = ("hasRpc", flag);
 						buffer4[10] = ("httpCode", httpCode);
-						instance4.Error((ELogModule)55, (ELogAuthor)16, "http请求返回状态错误", (ReadOnlySpan<(string, object)>)buffer4);
+						instance4.Error((ELogModule)57, (ELogAuthor)16, "http请求返回状态错误", (ReadOnlySpan<(string, object)>)buffer4);
 						Log instance5 = Log.Instance;
 						_003C_003Ey__InlineArray11<(string, object)> buffer5 = default;
 						buffer5[0] = ("Token", item);
@@ -560,7 +560,7 @@ public class LoginController : UiControllerBase
 						buffer5[8] = ("errMessage", _003ChttpResult_003E5__3.errMessage);
 						buffer5[9] = ("hasRpc", flag);
 						buffer5[10] = ("httpCode", httpCode);
-						instance5.Error((ELogModule)55, (ELogAuthor)16, "http请求返回状态错误", (ReadOnlySpan<(string, object)>)buffer5);
+						instance5.Error((ELogModule)57, (ELogAuthor)16, "http请求返回状态错误", (ReadOnlySpan<(string, object)>)buffer5);
 						LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.Init);
 						CS_0024_003C_003E8__locals13.LogLoginProcessLink(LoginDefine.ELoginStatus.LoginHttpRet, (ErrorCode)_003ChttpResult_003E5__3.code);
 						CS_0024_003C_003E8__locals13.OnBackToGameResult(result: false);
@@ -698,7 +698,7 @@ public class LoginController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Sex", _003CcreateCharacterRequest_003E5__2.Sex);
 					buffer[1] = ("Name", _003CcreateCharacterRequest_003E5__2.Name);
-					instance.Info((ELogModule)55, (ELogAuthor)8, "请求创角", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)57, (ELogAuthor)8, "请求创角", (ReadOnlySpan<(string, object)>)buffer);
 					loginController.LogLoginProcessLink(LoginDefine.ELoginStatus.CreateReq, (ErrorCode)0);
 					val = Net.Instance.CallAsync((ERequestMessageId)101, (IMessage)(object)_003CcreateCharacterRequest_003E5__2, 13000).GetAwaiter();
 					if (!val.IsCompleted)
@@ -744,7 +744,7 @@ public class LoginController : UiControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("Sex", _003CcreateCharacterRequest_003E5__2.Sex);
 						buffer2[1] = ("Name", _003CcreateCharacterRequest_003E5__2.Name);
-						instance2.Info((ELogModule)55, (ELogAuthor)8, "请求创角失败", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)57, (ELogAuthor)8, "请求创角失败", (ReadOnlySpan<(string, object)>)buffer2);
 						loginController.LogLoginProcessLink(LoginDefine.ELoginStatus.CreateRet, code);
 						result = code;
 					}
@@ -914,11 +914,11 @@ public class LoginController : UiControllerBase
 							}
 							catch (Exception ex)
 							{
-								Log.Instance.ErrorWithStack((ELogModule)55, (ELogAuthor)16, "LoginProcedure-Http-登录Http请求 异常。", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+								Log.Instance.ErrorWithStack((ELogModule)57, (ELogAuthor)16, "LoginProcedure-Http-登录Http请求 异常。", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 							}
 							loginController.LogLoginProcessLink(LoginDefine.ELoginStatus.LoginHttp, (ErrorCode)0);
 							CrashCollectionController.RecordHttpInfo(_003Chttp_003E5__2);
-							Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-Http-登录Http请求", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-Http-登录Http请求", default(ReadOnlySpan<(string, object)>));
 							LoginModel.Instance.CacheCurrentSdkLoginConfig();
 							val4 = Http.GetAsync(_003Chttp_003E5__2, (Dictionary<string, string>)null, (float?)6f).GetAwaiter();
 							if (!val4.IsCompleted)
@@ -930,7 +930,7 @@ public class LoginController : UiControllerBase
 							}
 							goto IL_01b2;
 						}
-						Log.Instance.Warn((ELogModule)55, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)57, (ELogAuthor)8, "正在登录中, 请勿重复操作！", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 					goto end_IL_000e;
@@ -981,7 +981,7 @@ public class LoginController : UiControllerBase
 					buffer[1] = ("clientWaitingMode", httpResult.clientWaitingMode);
 					buffer[2] = ("clientWaitingTime", httpResult.clientWaitingTime);
 					buffer[3] = ("clientAutoInInterval", httpResult.clientAutoInInterval);
-					instance.Info((ELogModule)55, (ELogAuthor)44, "LoginProcedure-Http-重连Http请求", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)57, (ELogAuthor)44, "LoginProcedure-Http-重连Http请求", (ReadOnlySpan<(string, object)>)buffer);
 					val2 = loginController.AutoLoginPromise(httpResult.clientWaitingMode, httpResult.clientWaitingTime, httpResult.clientAutoInInterval).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -999,13 +999,13 @@ public class LoginController : UiControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("httpCode", result3.Code);
 						buffer2[1] = ("index", loginController.LoginUrlPollingIndex);
-						instance2.Error((ELogModule)55, (ELogAuthor)22, "LoginProcedure-Http-连接服务器失败!", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)57, (ELogAuthor)22, "LoginProcedure-Http-连接服务器失败!", (ReadOnlySpan<(string, object)>)buffer2);
 						List<string> currentServerLoginUrl = LoginServerModel.Instance.GetCurrentServerLoginUrl();
 						loginController.LoginUrlPollingIndex++;
 						int loginUrlPollingIndex = loginController.LoginUrlPollingIndex;
 						if (currentServerLoginUrl != null && currentServerLoginUrl.Count > loginUrlPollingIndex && loginUrlPollingIndex < 3)
 						{
-							Log.Instance.Info((ELogModule)55, (ELogAuthor)22, "LoginProcedure-Http-切换服务器", new ReadOnlySpan<(string, object)>(("index", (object)loginController.LoginUrlPollingIndex)));
+							Log.Instance.Info((ELogModule)57, (ELogAuthor)22, "LoginProcedure-Http-切换服务器", new ReadOnlySpan<(string, object)>(("index", (object)loginController.LoginUrlPollingIndex)));
 							LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.Init);
 							val = loginController.GetHttpAsync(isSmokeTest, genLoginTraceId).GetAwaiter();
 							if (!val.IsCompleted)
@@ -1127,14 +1127,14 @@ public class LoginController : UiControllerBase
 				HttpResponseData result = val.GetResult();
 				if (Http.IsConnectionInvalid(result))
 				{
-					Log.Instance.Error((ELogModule)55, (ELogAuthor)5, "Game阶段获取分包Http-连接服务器失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)57, (ELogAuthor)5, "Game阶段获取分包Http-连接服务器失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
 					HttpSubPackageResult val2 = LauncherJson.Parse<HttpSubPackageResult>(result.Data, (JsonSerializerOptions)null);
 					if (val2 == null)
 					{
-						Log.Instance.Error((ELogModule)55, (ELogAuthor)5, "Game阶段获取分包Http-反序列化失败", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)57, (ELogAuthor)5, "Game阶段获取分包Http-反序列化失败", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -1146,7 +1146,7 @@ public class LoginController : UiControllerBase
 						loginController.GameSubPackageHttpData.CurrentBlockIdSet = val2.currentBlockIdSet;
 						loginController.GameSubPackageHttpData.Positions = val2.positions;
 						loginController.GameSubPackageHttpData.Mp4FinishQuestFlag = val2.mp4FinishQuestFlag;
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "Game阶段获取分包Http-成功", new ReadOnlySpan<(string, object)>(("GamePackageHttpData", (object)loginController.GameSubPackageHttpData)));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "Game阶段获取分包Http-成功", new ReadOnlySpan<(string, object)>(("GamePackageHttpData", (object)loginController.GameSubPackageHttpData)));
 					}
 				}
 			}
@@ -1309,11 +1309,11 @@ public class LoginController : UiControllerBase
 					_003CloginRequest_003E5__2.GradedResourceVersion = loginController.GetGradedResourceVersion();
 					_003CloginRequest_003E5__2.ClientBasicInfo = PlatformController.Instance.PackageClientBasicInfo();
 					_003CloginRequest_003E5__2.DevLoginCheckData = DevLoginCheckData.Create();
-					_003CloginRequest_003E5__2.DevLoginCheckData.ConfigMd5 = "d41d8cd98f00b204e9800998ecf8427e";
-					_003CloginRequest_003E5__2.DevLoginCheckData.ConfigVersion = 9404194;
-					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoMd5 = "4f5540fe8d6421da5c603ff3c49a56f1";
-					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoSeedMd5 = "0ef9be7abf3b649be7666b00febb18bb";
-					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoVersion = 9403821;
+					_003CloginRequest_003E5__2.DevLoginCheckData.ConfigMd5 = "a6a292c5477156d6391ffe9ef33cb814";
+					_003CloginRequest_003E5__2.DevLoginCheckData.ConfigVersion = 9813573;
+					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoMd5 = "df8404ca239320f80789cccba5c27a17";
+					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoSeedMd5 = "0b98205b8e36322fb15800b95e2f3400";
+					_003CloginRequest_003E5__2.DevLoginCheckData.ProtoVersion = 9808659;
 					string packageConfigOrDefault = BaseConfigController.Instance.GetPackageConfigOrDefault("Stream", string.Empty);
 					_003CloginRequest_003E5__2.DevLoginCheckData.BranchName = packageConfigOrDefault;
 					_003C_003E7__wrap2 = _003CloginRequest_003E5__2;
@@ -1363,7 +1363,7 @@ public class LoginController : UiControllerBase
 					result = val3.GetResult();
 					if (result != null && (int)result.Code == 20)
 					{
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-LoginRequest-ServerFullLoadGate", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-LoginRequest-ServerFullLoadGate", default(ReadOnlySpan<(string, object)>));
 						val2 = loginController.AutoLoginPromise(result.ClientWaitingMode, result.ClientWaitingTime, result.ClientAutoInInterval).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -1394,7 +1394,7 @@ public class LoginController : UiControllerBase
 					buffer = default;
 					buffer[0] = ("account", _003CloginRequest_003E5__2.Account);
 					buffer[1] = ("token", _003CloginRequest_003E5__2.Token);
-					instance.Warn((ELogModule)55, (ELogAuthor)8, "请求登录失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)57, (ELogAuthor)8, "请求登录失败", (ReadOnlySpan<(string, object)>)buffer);
 					result2 = false;
 					goto end_IL_000e;
 					IL_01da:
@@ -1459,11 +1459,11 @@ public class LoginController : UiControllerBase
 					buffer2 = default;
 					buffer2[0] = ("ifRoot", flag);
 					buffer2[1] = ("ifSimulator", flag2);
-					instance2.Info((ELogModule)55, (ELogAuthor)28, "获取ACE信息", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)57, (ELogAuthor)28, "获取ACE信息", (ReadOnlySpan<(string, object)>)buffer2);
 					_003CloginRequest_003E5__2.AceBlackProductAccountInfo.IsRoot = flag;
 					_003CloginRequest_003E5__2.AceBlackProductAccountInfo.IsSimulator = flag2;
 					tdmDeviceInfo = loginController.GetTdmDeviceInfo();
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "设备信息", new ReadOnlySpan<(string, object)>(("tdm", (object)tdmDeviceInfo)));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "设备信息", new ReadOnlySpan<(string, object)>(("tdm", (object)tdmDeviceInfo)));
 					_003CloginRequest_003E5__2.AceBlackProductAccountInfo.TdmDeviceId = tdmDeviceInfo;
 					if (loginController.NeedVerifyConfigVersion())
 					{
@@ -1512,15 +1512,15 @@ public class LoginController : UiControllerBase
 					buffer3[3] = ("LauncherVersion", _003CloginRequest_003E5__2.LauncherVersion);
 					buffer3[4] = ("ResourceVersion", _003CloginRequest_003E5__2.ResourceVersion);
 					buffer3[5] = ("ClientBasicInfo", _003CloginRequest_003E5__2.ClientBasicInfo);
-					buffer3[6] = ("ConfigMd5", "d41d8cd98f00b204e9800998ecf8427e");
-					buffer3[7] = ("ConfigVersion", 9404194);
-					buffer3[8] = ("ProtoMd5", "4f5540fe8d6421da5c603ff3c49a56f1");
-					buffer3[9] = ("ProtoSeedMd5", "0ef9be7abf3b649be7666b00febb18bb");
-					buffer3[10] = ("ProtoVersion", 9403821);
+					buffer3[6] = ("ConfigMd5", "a6a292c5477156d6391ffe9ef33cb814");
+					buffer3[7] = ("ConfigVersion", 9813573);
+					buffer3[8] = ("ProtoMd5", "df8404ca239320f80789cccba5c27a17");
+					buffer3[9] = ("ProtoSeedMd5", "0b98205b8e36322fb15800b95e2f3400");
+					buffer3[10] = ("ProtoVersion", 9808659);
 					buffer3[11] = ("Proto_FsmVersion", _003CloginRequest_003E5__2.FsmVersion);
 					buffer3[12] = ("IsLowMemoryPlatform", _003CloginRequest_003E5__2.IsLowMemoryPlatform);
 					buffer3[13] = ("LoginTraceId", LoginModel.Instance.LoginTraceId ?? string.Empty);
-					instance3.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-LoginRequest-请求登录", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-LoginRequest-请求登录", (ReadOnlySpan<(string, object)>)buffer3);
 					val3 = loginController.TryLogin(_003CloginRequest_003E5__2).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
@@ -1539,7 +1539,7 @@ public class LoginController : UiControllerBase
 				}
 				EventSystem.Instance.Emit(EEventName.LoginSuccess, _003CloginRequest_003E5__2.Account);
 				Heartbeat.Instance.BeginHeartBeat(HeartbeatDefine.EBeginHeartbeat.GetLoginResponse);
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-LoginRequest-登录成功", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-LoginRequest-登录成功", default(ReadOnlySpan<(string, object)>));
 				result2 = true;
 				end_IL_000e:;
 			}
@@ -1676,7 +1676,7 @@ public class LoginController : UiControllerBase
 					buffer[2] = ("GatewayLatencyConfig", gatewayLatencyConfig);
 					buffer[3] = ("isSmokeTest", isSmokeTest);
 					buffer[4] = ("LoginTraceId", NetInfo.Instance.LoginTraceId);
-					instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-连接网关", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-连接网关", (ReadOnlySpan<(string, object)>)buffer);
 					val = LoginGatewayController.Instance.ConnectGateWay(token, hostInfos, gatewayLatencyConfig).GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -1734,7 +1734,7 @@ public class LoginController : UiControllerBase
 					result2 = val.GetResult();
 					if (result2)
 					{
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-请求密钥", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-请求密钥", default(ReadOnlySpan<(string, object)>));
 						val = loginController.AskProtoKey().GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -1753,7 +1753,7 @@ public class LoginController : UiControllerBase
 					{
 						if (!LoginModel.Instance.GetHasCharacter())
 						{
-							Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-请求创角", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-请求创角", default(ReadOnlySpan<(string, object)>));
 							if (!isSmokeTest)
 							{
 								if (loginController.IsLoginViewOpen())
@@ -1763,7 +1763,7 @@ public class LoginController : UiControllerBase
 								UiManager.Instance.OpenView(EUiViewName.CreateCharacterView);
 								if (CloudGameManagerLauncher.Instance.IsPreLaunch)
 								{
-									Log.Instance.Info((ELogModule)82, (ELogAuthor)16, "CloudGame 请求创角", default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Info((ELogModule)84, (ELogAuthor)16, "CloudGame 请求创角", default(ReadOnlySpan<(string, object)>));
 									GameSettingsManager.Instance.ApplyCloudGameResolution();
 									UKuroCloudGameWrapper.SendDataToPipeBinary("HotPatchEnterGame");
 								}
@@ -1779,7 +1779,7 @@ public class LoginController : UiControllerBase
 							}
 							goto IL_03b1;
 						}
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-已有角色, 跳过创角", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-已有角色, 跳过创角", default(ReadOnlySpan<(string, object)>));
 						LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.EnterGameReq);
 						val = loginController.HandleLoginGame(isSmokeTest, result: true).GetAwaiter();
 						if (!val.IsCompleted)
@@ -1815,10 +1815,10 @@ public class LoginController : UiControllerBase
 					{
 						if (QuestResourceModel.Instance.IsSeparateVideo)
 						{
-							Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "清理任务数据", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "清理任务数据", default(ReadOnlySpan<(string, object)>));
 							QuestResourceModel.Instance.ClearCheckQuests();
 						}
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-LoginRequest", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-LoginRequest", default(ReadOnlySpan<(string, object)>));
 						val = loginController.LoginRequest(token).GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -2048,7 +2048,7 @@ public class LoginController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRptAsync_003Ed__111 : IAsyncStateMachine
+	private struct _003CRptAsync_003Ed__112 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2138,7 +2138,7 @@ public class LoginController : UiControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<string>, _003CRptAsync_003Ed__111>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<string>, _003CRptAsync_003Ed__112>(ref val, ref this);
 							return;
 						}
 						goto IL_02a0;
@@ -2158,7 +2158,7 @@ public class LoginController : UiControllerBase
 					loginController.RptLocalIp = text3;
 				}
 				_003Cdata_003E5__2.IpLocal = (string.IsNullOrEmpty(text3) ? "127.0.0.1" : text3);
-				string data = LauncherJson.Stringify((object)_003Cdata_003E5__2, (JsonSerializerOptions)null);
+				string data = Json.Stringify((object)_003Cdata_003E5__2, JsonSettings.EncodeOptionsIncludeNull);
 				double value = Math.Floor(TimeUtil.Instance.GetServerTimeStamp());
 				loginController.RptInternal(data, "{}", $"{value}.txt", isResend: false);
 				goto end_IL_000e;
@@ -2432,7 +2432,7 @@ public class LoginController : UiControllerBase
 				buffer[0] = ("xsxUserId", _003CxsxUserId_003E5__6);
 				buffer[1] = ("xsxOnlineId", _003CxsxOnlineId_003E5__7);
 				buffer[2] = ("xsxAccountId", _003CxsxAccountId_003E5__8);
-				instance.Info((ELogModule)55, (ELogAuthor)28, "登录XSX信息", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)57, (ELogAuthor)28, "登录XSX信息", (ReadOnlySpan<(string, object)>)buffer);
 				goto IL_02d7;
 				IL_02d7:
 				request.PsnUserId = _003CpsnUserId_003E5__2;
@@ -2454,7 +2454,7 @@ public class LoginController : UiControllerBase
 				buffer2[0] = ("psnUserId", _003CpsnUserId_003E5__2);
 				buffer2[1] = ("psnOnlineId", _003CpsnOnlineId_003E5__3);
 				buffer2[2] = ("psnAccountId", _003CpsnAccountId_003E5__4);
-				instance2.Info((ELogModule)55, (ELogAuthor)28, "登录PSN信息", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)57, (ELogAuthor)28, "登录PSN信息", (ReadOnlySpan<(string, object)>)buffer2);
 				goto IL_02d7;
 				end_IL_0007:;
 			}
@@ -2608,9 +2608,9 @@ public class LoginController : UiControllerBase
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-LoginRequest-Response", new ReadOnlySpan<(string, object)>(("Code", (object)val3.Code)));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-LoginRequest-Response", new ReadOnlySpan<(string, object)>(("Code", (object)val3.Code)));
 					LoginModel.Instance.Platform = val3.Platform;
-					Log.Instance.Warn((ELogModule)55, (ELogAuthor)9, "当前登录的游戏服务器节点：", new ReadOnlySpan<(string, object)>(("response.Platform", (object)val3.Platform)));
+					Log.Instance.Warn((ELogModule)57, (ELogAuthor)9, "当前登录的游戏服务器节点：", new ReadOnlySpan<(string, object)>(("response.Platform", (object)val3.Platform)));
 					if ((int)val3.Code == 100009)
 					{
 						loginController.LogLoginProcessLink(LoginDefine.ELoginStatus.LoginRet, val3.Code);
@@ -2738,11 +2738,11 @@ public class LoginController : UiControllerBase
 	{
 		if (error is Exception ex)
 		{
-			Log.Instance.ErrorWithStack((ELogModule)55, (ELogAuthor)8, "登录异常发生异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.ErrorWithStack((ELogModule)57, (ELogAuthor)8, "登录异常发生异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "登录异常发生异常", new ReadOnlySpan<(string, object)>(("error", error)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)8, "登录异常发生异常", new ReadOnlySpan<(string, object)>(("error", error)));
 		}
 	};
 
@@ -2794,17 +2794,26 @@ public class LoginController : UiControllerBase
 			(ERequestMessageId)101,
 			(ERequestMessageId)105,
 			(ERequestMessageId)107,
-			(ERequestMessageId)15203,
-			(ERequestMessageId)15365,
-			(ERequestMessageId)19630,
-			(ERequestMessageId)24178,
-			(ERequestMessageId)24072,
-			(ERequestMessageId)20643,
-			(ERequestMessageId)21126,
-			(ERequestMessageId)18368,
-			(ERequestMessageId)16155,
-			(ERequestMessageId)22639,
-			(ERequestMessageId)20965
+			(ERequestMessageId)24984,
+			(ERequestMessageId)16908,
+			(ERequestMessageId)17916,
+			(ERequestMessageId)20473,
+			(ERequestMessageId)18871,
+			(ERequestMessageId)20529,
+			(ERequestMessageId)25033,
+			(ERequestMessageId)29365,
+			(ERequestMessageId)15101,
+			(ERequestMessageId)15873,
+			(ERequestMessageId)23398,
+			(ERequestMessageId)28178,
+			(ERequestMessageId)23711,
+			(ERequestMessageId)21069,
+			(ERequestMessageId)21271,
+			(ERequestMessageId)28498,
+			(ERequestMessageId)29308,
+			(ERequestMessageId)20453,
+			(ERequestMessageId)18194,
+			(ERequestMessageId)22273
 		});
 		AudioSystem.Instance.SetState("platform", KuroApplication.IniPlatformName(), true);
 		AudioSystem.Instance.SetRtpcValue("time_local", TimeUtil.Instance.GetHoursFloat(), (Nullable)null);
@@ -2815,18 +2824,19 @@ public class LoginController : UiControllerBase
 		buffer[0] = ("PublicJsonVersion", LoginModel.Instance.PublicJsonVersion);
 		buffer[1] = ("PublicMiscVersion", LoginModel.Instance.PublicMiscVersion);
 		buffer[2] = ("PublicUniverseEditorVersion", LoginModel.Instance.PublicUniverseEditorVersion);
-		instance.Info((ELogModule)55, (ELogAuthor)3, "ConfigVersion", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)3, "ConfigVersion", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
 	protected override void OnAddEvents()
 	{
-		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Expected Obj, but got Unknown
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Expected Obj, but got Unknown
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Expected Obj, but got Unknown
+		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Expected Obj, but got Unknown
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Expected Obj, but got Unknown
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Expected Obj, but got Unknown
+		Net.Instance.KcpTimeoutFallback += OnKcpTimeoutFallback;
 		EventSystem.Instance.Add(EEventName.UiManagerInit, (Action)UiManagerInit);
 		EventSystem.Instance.Add(EEventName.ExitGamePush, (Action)ExitGamePush);
 		EventSystem.Instance.Add(EEventName.OnGetPlayerBasicInfo, (Action)OnGetPlayerBasicInfo);
@@ -2843,6 +2853,7 @@ public class LoginController : UiControllerBase
 
 	protected override void OnRemoveEvents()
 	{
+		Net.Instance.KcpTimeoutFallback -= OnKcpTimeoutFallback;
 		EventSystem.Instance.Remove(EEventName.UiManagerInit, (Action)UiManagerInit);
 		EventSystem.Instance.Remove(EEventName.ExitGamePush, (Action)ExitGamePush);
 		EventSystem.Instance.Remove(EEventName.OnGetPlayerBasicInfo, (Action)OnGetPlayerBasicInfo);
@@ -2871,17 +2882,17 @@ public class LoginController : UiControllerBase
 	{
 		Net.Instance.Register((ENotifyMessageId)110, (Action<IMessage, CallbackStatus>)LogoutNotify);
 		Net.Instance.Register((ENotifyMessageId)115, (Action<IMessage, CallbackStatus>)SwitchNodeNotify);
-		Net.Instance.Register((ENotifyMessageId)22139, (Action<IMessage, CallbackStatus>)FightDataCheckNotify);
-		Net.Instance.Register((ENotifyMessageId)18602, (Action<IMessage, CallbackStatus>)ConfirmResourceQuestNotify);
-		Net.Instance.Register((ENotifyMessageId)20002, (Action<IMessage, CallbackStatus>)ConfirmCompleteRefMp4QuestNotify);
+		Net.Instance.Register((ENotifyMessageId)22502, (Action<IMessage, CallbackStatus>)FightDataCheckNotify);
+		Net.Instance.Register((ENotifyMessageId)18860, (Action<IMessage, CallbackStatus>)ConfirmResourceQuestNotify);
+		Net.Instance.Register((ENotifyMessageId)16795, (Action<IMessage, CallbackStatus>)ConfirmCompleteRefMp4QuestNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
 		Net.Instance.UnRegister((ENotifyMessageId)110);
 		Net.Instance.UnRegister((ENotifyMessageId)115);
-		Net.Instance.UnRegister((ENotifyMessageId)22139);
-		Net.Instance.UnRegister((ENotifyMessageId)18602);
+		Net.Instance.UnRegister((ENotifyMessageId)22502);
+		Net.Instance.UnRegister((ENotifyMessageId)18860);
 	}
 
 	private void LogoutNotify(IMessage? msg, CallbackStatus? status)
@@ -2894,7 +2905,7 @@ public class LoginController : UiControllerBase
 		LoginModel.Instance.LoginTimeStamp = 0.0;
 		if ((int)val.Code == 0)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "收到登出通知, 但没有登出原因!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)8, "收到登出通知, 但没有登出原因!", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (UiManager.Instance.IsInited)
 		{
@@ -2927,7 +2938,7 @@ public class LoginController : UiControllerBase
 		ConfirmResourceQuestNotify val = (ConfirmResourceQuestNotify)msg;
 		if (QuestResourceModel.Instance.IsSeparateVideo)
 		{
-			Log.Instance.Info((ELogModule)105, (ELogAuthor)39, "添加资源检查", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)107, (ELogAuthor)39, "添加资源检查", default(ReadOnlySpan<(string, object)>));
 			int[] array = new int[val.QuestIds.Count];
 			val.QuestIds.CopyTo(array, 0);
 			QuestResourceModel.Instance.FillCheckQuests(array);
@@ -2949,14 +2960,14 @@ public class LoginController : UiControllerBase
 		ConfirmCompleteRefMp4QuestNotify val = (ConfirmCompleteRefMp4QuestNotify)msg;
 		if (QuestResourceModel.Instance.IsSeparateVideo)
 		{
-			Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "视频分包: 添加已完成任务信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "视频分包: 添加已完成任务信息", default(ReadOnlySpan<(string, object)>));
 			int[] array = new int[val.QuestIds.Count];
 			val.QuestIds.CopyTo(array, 0);
 			QuestResourceModel.Instance.FillFinishedQuests(array);
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "视频分包: 功能未开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "视频分包: 功能未开启", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -3150,17 +3161,17 @@ public class LoginController : UiControllerBase
 
 	private void PlayOpenLoginSequence()
 	{
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-OpenLoginView-加载进入登录的镜头", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-OpenLoginView-加载进入登录的镜头", default(ReadOnlySpan<(string, object)>));
 		UiLoginSceneManager.Instance.LoadSequenceAsync("LevelSequence_Back", () =>
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-OpenLoginView-播放镜头结束，显示登录UI", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-OpenLoginView-播放镜头结束，显示登录UI", default(ReadOnlySpan<(string, object)>));
 			EnterLoginView();
 			RenderUtil.EndPSOSyncMode();
 		}, playReverse: false, () =>
 		{
 			CameraController.Instance.EnterCameraMode(ECustomCameraMode.Widget, 0.1f, (EViewTargetBlendFunction)0);
 			RenderUtil.BeginPSOSyncMode();
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-OpenLoginView-播放进入登录的镜头(拉远)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-OpenLoginView-播放进入登录的镜头(拉远)", default(ReadOnlySpan<(string, object)>));
 			GenerateLoginTraceId();
 			OpenSdkLoginView();
 			LoginServerController.Instance.PingAllRegion();
@@ -3185,7 +3196,7 @@ public class LoginController : UiControllerBase
 			KuroSdkReport.Instance.Report((SdkReportData)(object)new SdkReportGameInitFinish(null));
 			KuroSdkModel.Instance.ReportedInitState = true;
 		}
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-OpenLoginView-更换PlayerController，初始化登录场景", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-OpenLoginView-更换PlayerController，初始化登录场景", default(ReadOnlySpan<(string, object)>));
 		LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.Init);
 		AActor viewTarget = ((AController)UGameplayStatics.GetPlayerController((UObject)(object)GlobalData.World, 0)).GetViewTarget();
 		AActor obj = ((viewTarget is ACineCameraActor) ? viewTarget : null);
@@ -3221,7 +3232,7 @@ public class LoginController : UiControllerBase
 		}
 		UniTaskExtensions.ContinueWith(BlackScreenController.Instance.AddBlackScreenAsync("Start", "CreateCharacterViewToLoginView"), (Action)(() =>
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "CreateCharacterViewToLoginView - 播放镜头结束，显示登录UI", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "CreateCharacterViewToLoginView - 播放镜头结束，显示登录UI", default(ReadOnlySpan<(string, object)>));
 			EnterLoginView();
 			BlackScreenController.Instance.RemoveBlackScreen("Close", "CreateCharacterViewToLoginView");
 		}));
@@ -3264,14 +3275,14 @@ public class LoginController : UiControllerBase
 			if (loginServersByClientRegion == null || loginServersByClientRegion.Count == 0)
 			{
 				string packageConfigOrDefault = BaseConfigController.Instance.GetPackageConfigOrDefault("Stream", string.Empty);
-				Log.Instance.Error((ELogModule)55, (ELogAuthor)10, "LoginServers获取失败, 检查CDN是否正常", new ReadOnlySpan<(string, object)>(("stream", (object)packageConfigOrDefault)));
+				Log.Instance.Error((ELogModule)57, (ELogAuthor)10, "LoginServers获取失败, 检查CDN是否正常", new ReadOnlySpan<(string, object)>(("stream", (object)packageConfigOrDefault)));
 				return string.Empty;
 			}
 			string currentServerTargetIp = GetCurrentServerTargetIp();
 			if (StringUtils.IsEmpty(currentServerTargetIp))
 			{
 				string packageConfigOrDefault2 = BaseConfigController.Instance.GetPackageConfigOrDefault("Stream", string.Empty);
-				Log.Instance.Error((ELogModule)55, (ELogAuthor)10, "sdkIp获取失败, 检查CDN是否正常", new ReadOnlySpan<(string, object)>(("stream", (object)packageConfigOrDefault2)));
+				Log.Instance.Error((ELogModule)57, (ELogAuthor)10, "sdkIp获取失败, 检查CDN是否正常", new ReadOnlySpan<(string, object)>(("stream", (object)packageConfigOrDefault2)));
 				return string.Empty;
 			}
 			LoginModel.Instance.SetServerName(LoginServerModel.Instance.GetCurrentSelectServerName());
@@ -3294,7 +3305,7 @@ public class LoginController : UiControllerBase
 			buffer[2] = ("token", item);
 			buffer[3] = ("userData", num);
 			buffer[4] = ("deviceId", text2);
-			instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-Http-SDK环境", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-Http-SDK环境", (ReadOnlySpan<(string, object)>)buffer);
 			return $"{value}/api/login?loginType=1&userId={loginUid}&userName={loginUserNameWithUriEncode}&token={loginToken}&userData={num}&deviceId={text2}&loginTraceId={LoginModel.Instance.LoginTraceId}";
 		}
 		string account = LoginModel.Instance.GetAccount();
@@ -3302,7 +3313,7 @@ public class LoginController : UiControllerBase
 		string value2 = Uri.EscapeDataString(account);
 		if (!IsSdkLoginMode())
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-Http-非SDK环境", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-Http-非SDK环境", default(ReadOnlySpan<(string, object)>));
 			LoginDefine.EAccountLoginMode selectedAccountLoginMode = LoginModel.Instance.SelectedAccountLoginMode;
 			if (selectedAccountLoginMode == LoginDefine.EAccountLoginMode.CopyAccount || selectedAccountLoginMode == LoginDefine.EAccountLoginMode.CopyAccountQuickFormation)
 			{
@@ -3313,7 +3324,7 @@ public class LoginController : UiControllerBase
 				}
 				string stringToEscape = LoginModel.Instance.GetSourcePlayerAccount() ?? string.Empty;
 				string value3 = ((serverIp != null && serverIp.StartsWith("http", StringComparison.OrdinalIgnoreCase)) ? serverIp : ("http://" + serverIp + ":" + text));
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-Http-非SDK环境-IsCopyAccount", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-Http-非SDK环境-IsCopyAccount", default(ReadOnlySpan<(string, object)>));
 				return $"{value3}/api/CopyUserLogin?loginType=0&userId={value2}&userName={value2}&token=1&userData={num}&loginTraceId={LoginModel.Instance.LoginTraceId}&sourceAccount={Uri.EscapeDataString(stringToEscape)}&copyUserLoginMode={(int)val}";
 			}
 			string value4 = ((serverIp != null && serverIp.StartsWith("http", StringComparison.OrdinalIgnoreCase)) ? serverIp : ("http://" + serverIp + ":" + text));
@@ -3325,7 +3336,7 @@ public class LoginController : UiControllerBase
 		buffer2[0] = ("serverIp", serverIp ?? string.Empty);
 		buffer2[1] = ("serverPort", text);
 		buffer2[2] = ("userData", num);
-		instance2.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-Http-非SDK环境-非正式环境", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-Http-非SDK环境-非正式环境", (ReadOnlySpan<(string, object)>)buffer2);
 		return $"{value5}/api/login?loginType=0&userId={value2}&userName={value2}&token=1&userData={num}&loginTraceId={LoginModel.Instance.LoginTraceId}";
 	}
 
@@ -3355,7 +3366,7 @@ public class LoginController : UiControllerBase
 		buffer[2] = ("token", item);
 		buffer[3] = ("userData", num);
 		buffer[4] = ("deviceId", text);
-		instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-Http-GlobalSDK环境", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-Http-GlobalSDK环境", (ReadOnlySpan<(string, object)>)buffer);
 		return $"{value}/api/login?loginType=1&userId={loginUid}&userName={loginUserNameWithUriEncode}&token={loginToken}&userData={num}&deviceId={text}&loginTraceId={LoginModel.Instance.LoginTraceId}";
 	}
 
@@ -3392,7 +3403,7 @@ public class LoginController : UiControllerBase
 			buffer[1] = ("userName", loginUserNameWithUriEncode);
 			buffer[2] = ("token", item);
 			buffer[3] = ("deviceId", text2 ?? string.Empty);
-			instance.Info((ELogModule)55, (ELogAuthor)5, "BuildSubPackageHttp-Game-SDK环境", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)57, (ELogAuthor)5, "BuildSubPackageHttp-Game-SDK环境", (ReadOnlySpan<(string, object)>)buffer);
 			return $"{value}/api/getResourcePackageInfo?loginType=1&userId={loginUid}&userName={loginUserNameWithUriEncode}&token={loginToken}&deviceId={text2}&loginTraceId={LoginModel.Instance.LoginTraceId}";
 		}
 		string account = LoginModel.Instance.GetAccount();
@@ -3458,7 +3469,7 @@ public class LoginController : UiControllerBase
 		buffer[0] = ("Result", result);
 		buffer[1] = ("allowBackToGame", flag);
 		buffer[2] = ("backToGameFailCount", num);
-		instance.Info((ELogModule)55, (ELogAuthor)3, "[BackToGame] 重进游戏信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)3, "[BackToGame] 重进游戏信息", (ReadOnlySpan<(string, object)>)buffer);
 		if (result)
 		{
 			return;
@@ -3604,7 +3615,7 @@ public class LoginController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("登录结果", result);
 				buffer[1] = ("EnterGame结果", isSuccess);
-				instance.Info((ELogModule)55, (ELogAuthor)10, "正常登录流程", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)57, (ELogAuthor)10, "正常登录流程", (ReadOnlySpan<(string, object)>)buffer);
 				tcs.TrySetResult(isSuccess);
 			}
 			else
@@ -3613,7 +3624,7 @@ public class LoginController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("登录结果", result);
 				buffer2[1] = ("EnterGame结果", isSuccess);
-				instance2.Info((ELogModule)55, (ELogAuthor)10, "冒烟测试登录流程", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)57, (ELogAuthor)10, "冒烟测试登录流程", (ReadOnlySpan<(string, object)>)buffer2);
 				if (!isSuccess && !IsLoginViewOpen())
 				{
 					EnterLoginView();
@@ -3628,18 +3639,18 @@ public class LoginController : UiControllerBase
 	{
 		if (!UKuroStaticLibrary.IsModuleLoaded("KuroTDM"))
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "TDMStaticLibrary模块未加载", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "TDMStaticLibrary模块未加载", default(ReadOnlySpan<(string, object)>));
 			return string.Empty;
 		}
 		if (BaseConfigController.Instance.GetPublicValue("SdkArea") != "CN")
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "海外sdk不使用tdm", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "海外sdk不使用tdm", default(ReadOnlySpan<(string, object)>));
 			return string.Empty;
 		}
 		string deviceInfo = UTDMStaticLibrary.GetDeviceInfo();
 		if (deviceInfo.IndexOf("Error", StringComparison.OrdinalIgnoreCase) >= 0)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "TDMStaticLibrary获取设备信息失败", new ReadOnlySpan<(string, object)>(("tdm", (object)deviceInfo)));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "TDMStaticLibrary获取设备信息失败", new ReadOnlySpan<(string, object)>(("tdm", (object)deviceInfo)));
 			return string.Empty;
 		}
 		return deviceInfo;
@@ -3734,9 +3745,9 @@ public class LoginController : UiControllerBase
 		double serverTime = TimeUtil.Instance.GetServerTime();
 		DateTimeOffset now = DateTimeOffset.Now;
 		long num = new DateTimeOffset(now.Year, now.Month, now.Day, 4, 0, 0, now.Offset).ToUnixTimeSeconds();
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "当前时间", new ReadOnlySpan<(string, object)>(("time", (object)serverTime)));
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "之前时间", new ReadOnlySpan<(string, object)>(("time", (object)lastLoginTime)));
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "当天4点时间戳", new ReadOnlySpan<(string, object)>(("time", (object)num)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "当前时间", new ReadOnlySpan<(string, object)>(("time", (object)serverTime)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "之前时间", new ReadOnlySpan<(string, object)>(("time", (object)lastLoginTime)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "当天4点时间戳", new ReadOnlySpan<(string, object)>(("time", (object)num)));
 		if (serverTime >= (double)num && lastLoginTime < (double)num)
 		{
 			return true;
@@ -3752,7 +3763,7 @@ public class LoginController : UiControllerBase
 		{
 			if (TryOpenSdkChangeExitGameConfirmBoxView())
 			{
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "LoginProcedure-RequestEnterGame-SdkAccountChangeNeedExitFlag", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "LoginProcedure-RequestEnterGame-SdkAccountChangeNeedExitFlag", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			int? defaultSingleMapId = LoginConfig.Instance.GetDefaultSingleMapId();
@@ -3778,7 +3789,7 @@ public class LoginController : UiControllerBase
 		LoadingModel.Instance.SetIsLoginToWorld(isLoginToWorld: true);
 		LogLoginProcessLink(LoginDefine.ELoginStatus.EnterGameReq, (ErrorCode)0);
 		Net.Instance.ChangeStateEnterGame();
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-EnterGame-Call", new ReadOnlySpan<(string, object)>(("enterGameRequest", (object)val)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-EnterGame-Call", new ReadOnlySpan<(string, object)>(("enterGameRequest", (object)val)));
 		Net.Instance.Call((ERequestMessageId)105, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? callbackStatus) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -3793,7 +3804,7 @@ public class LoginController : UiControllerBase
 			EnterGameResponse val2 = (EnterGameResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Warn((ELogModule)55, (ELogAuthor)8, "请求进入游戏失败, 超时", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)57, (ELogAuthor)8, "请求进入游戏失败, 超时", default(ReadOnlySpan<(string, object)>));
 				LogLoginProcessLink(LoginDefine.ELoginStatus.EnterGameRet, (ErrorCode)1100066);
 				LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.Init);
 				ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.ErrorCodeTips);
@@ -3814,7 +3825,7 @@ public class LoginController : UiControllerBase
 				{
 					LoginModel.Instance.AddLoginFailCount();
 					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 106);
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "请求进入游戏失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "请求进入游戏失败", default(ReadOnlySpan<(string, object)>));
 					LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.Init);
 					resolve(obj: false);
 				}
@@ -3855,18 +3866,18 @@ public class LoginController : UiControllerBase
 
 	public void EnterGame(Action<bool> resolve)
 	{
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-EnterGame-进入游戏", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-EnterGame-进入游戏", default(ReadOnlySpan<(string, object)>));
 		if (!LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.EnterGameReq))
 		{
 			resolve(obj: false);
 			return;
 		}
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-EnterGame-请求进入游戏", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-EnterGame-请求进入游戏", default(ReadOnlySpan<(string, object)>));
 		ConsoleParallelVersionController.Instance.CheckOnEnterLoginServer((bool canEnter) =>
 		{
 			if (!canEnter)
 			{
-				Log.Instance.Warn((ELogModule)55, (ELogAuthor)16, "LoginProcedure-EnterGame-平行包版本不一致, 阻断进入游戏", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)57, (ELogAuthor)16, "LoginProcedure-EnterGame-平行包版本不一致, 阻断进入游戏", default(ReadOnlySpan<(string, object)>));
 				LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.Init);
 				resolve(obj: false);
 			}
@@ -3886,7 +3897,7 @@ public class LoginController : UiControllerBase
 			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 			if (!isRequestEnterGameSuccess)
 			{
-				Log.Instance.Warn((ELogModule)55, (ELogAuthor)16, "LoginProcedure-EnterGame-进入游戏失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)57, (ELogAuthor)16, "LoginProcedure-EnterGame-进入游戏失败", default(ReadOnlySpan<(string, object)>));
 				resolve(obj: false);
 			}
 			else
@@ -3901,7 +3912,7 @@ public class LoginController : UiControllerBase
 						LogLoginProcessLink(LoginDefine.ELoginStatus.EnterGameRet, (ErrorCode)0);
 						LoginModel.Instance.LoginTraceId = null;
 						EventSystem.Instance.Emit(EEventName.EnterGameSuccess);
-						Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-EnterGame-进入游戏成功", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-EnterGame-进入游戏成功", default(ReadOnlySpan<(string, object)>));
 						CreatureModel.Instance.SetGameplayTagHash(UGASBPLibrary.GetNetworkGameplayTagNodeIndexHash());
 						resolve(obj: true);
 					}));
@@ -3913,7 +3924,7 @@ public class LoginController : UiControllerBase
 					LogLoginProcessLink(LoginDefine.ELoginStatus.EnterGameRet, (ErrorCode)0);
 					LoginModel.Instance.LoginTraceId = null;
 					EventSystem.Instance.Emit(EEventName.EnterGameSuccess);
-					Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-EnterGame-进入游戏成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-EnterGame-进入游戏成功", default(ReadOnlySpan<(string, object)>));
 					CreatureModel.Instance.SetGameplayTagHash(UGASBPLibrary.GetNetworkGameplayTagNodeIndexHash());
 					resolve(obj: true);
 				}
@@ -3927,13 +3938,13 @@ public class LoginController : UiControllerBase
 	{
 		if (IsLoginViewOpen())
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)31, "不能重连 LoginViewOpen", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)31, "不能重连 LoginViewOpen", default(ReadOnlySpan<(string, object)>));
 			LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.Init);
 			return false;
 		}
 		if (TimeOutCreateCharacterViewToToLoginView())
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)31, "不能重连 CreateCharacterViewOpen", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)31, "不能重连 CreateCharacterViewOpen", default(ReadOnlySpan<(string, object)>));
 			ScrollingTipsController.Instance.ShowTipsById("ConnectGateWayFail");
 			LoginModel.Instance.SetLoginStatus(LoginDefine.ELoginStatus.Init);
 			return false;
@@ -3974,7 +3985,7 @@ public class LoginController : UiControllerBase
 			LoginModel.Instance.SetSdkLoginConfig(info.Uid, info.UserName, info.Token);
 			ThirdPartySdkManager.Instance.SetUserInfo(info.Uid);
 			LogLoginProcessLink(LoginDefine.ELoginStatus.SdkLoginSuccecc, (ErrorCode)0);
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-OnSdkLogin-SDK登录成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-OnSdkLogin-SDK登录成功", default(ReadOnlySpan<(string, object)>));
 			HotFixManager.SaveHotFixSdkLoginState(true);
 			TryOpenSdkChangeExitGameConfirmBoxView();
 			LoginServerController.Instance.TryGetServerPlayerInfo();
@@ -3988,7 +3999,7 @@ public class LoginController : UiControllerBase
 			LoginModel.Instance.SetSdkLoginState(LoginDefine.ESdkLoginState.Logout);
 			HotPatchLogReport.Instance.ReportLogin(5, "sdk_login_failed");
 			LogLoginProcessLink(LoginDefine.ELoginStatus.SdkLoginFail, (ErrorCode)0);
-			Log.Instance.Warn((ELogModule)55, (ELogAuthor)16, "LoginProcedure-OnSdkLogin-SDK登录失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)57, (ELogAuthor)16, "LoginProcedure-OnSdkLogin-SDK登录失败", default(ReadOnlySpan<(string, object)>));
 		}
 		UniTaskExtensions.Forget(OnAfterSdkLogin(info));
 	}
@@ -4013,7 +4024,7 @@ public class LoginController : UiControllerBase
 		{
 			ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.PlatformSdkTokenExpire);
 			ConfirmBoxController.Instance.ShowNetWorkConfirmBoxView(confirmBoxDataNew);
-			Log.Instance.Warn((ELogModule)55, (ELogAuthor)16, "[PlatformSdkNew] OnSdkServerFail PsnAuthFail", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
+			Log.Instance.Warn((ELogModule)57, (ELogAuthor)16, "[PlatformSdkNew] OnSdkServerFail PsnAuthFail", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
 		}
 		else if (msg == PlatformSdkServerMsgExtensions.ToEnumString((PlatformSdkServerMsg)0))
 		{
@@ -4023,7 +4034,7 @@ public class LoginController : UiControllerBase
 			{
 				confirmBoxDataNew2.SetCloseFunction(callback);
 			}
-			Log.Instance.Warn((ELogModule)55, (ELogAuthor)16, "[PlatformSdkNew] OnSdkServerFail BadHttp", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
+			Log.Instance.Warn((ELogModule)57, (ELogAuthor)16, "[PlatformSdkNew] OnSdkServerFail BadHttp", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
 		}
 		else if (needReLogin)
 		{
@@ -4038,7 +4049,7 @@ public class LoginController : UiControllerBase
 				PlatformSdkManagerNew.Instance.GetPlatformSdk().ReportToThirdParty((PlatformSdkReportBaseData)(object)val);
 			});
 			ConfirmBoxController.Instance.ShowNetWorkConfirmBoxView(confirmBoxDataNew3);
-			Log.Instance.Warn((ELogModule)55, (ELogAuthor)16, "[PlatformSdkNew] OnSdkServerFail needReLogin", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
+			Log.Instance.Warn((ELogModule)57, (ELogAuthor)16, "[PlatformSdkNew] OnSdkServerFail needReLogin", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
 		}
 		else
 		{
@@ -4048,7 +4059,7 @@ public class LoginController : UiControllerBase
 			{
 				confirmBoxDataNew4.SetCloseFunction(callback);
 			}
-			Log.Instance.Warn((ELogModule)55, (ELogAuthor)16, "[PlatformSdkNew] OnSdkServerFail MsgTip", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
+			Log.Instance.Warn((ELogModule)57, (ELogAuthor)16, "[PlatformSdkNew] OnSdkServerFail MsgTip", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
 			ConfirmBoxController.Instance.ShowNetWorkConfirmBoxView(confirmBoxDataNew4);
 		}
 	}
@@ -4082,7 +4093,7 @@ public class LoginController : UiControllerBase
 			{
 				LoginModel.Instance.SetSdkLoginState(LoginDefine.ESdkLoginState.Logout);
 				OnSdkServerFail(msg, needReLogin);
-				Log.Instance.Error((ELogModule)55, (ELogAuthor)16, "LoginProcedure-SdkLoginNew-SDK登录失败", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
+				Log.Instance.Error((ELogModule)57, (ELogAuthor)16, "LoginProcedure-SdkLoginNew-SDK登录失败", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
 				finishPromise.SetResult(false);
 			}
 			else
@@ -4121,7 +4132,7 @@ public class LoginController : UiControllerBase
 						//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 						SdkLoginNew();
 					});
-					Log.Instance.Error((ELogModule)55, (ELogAuthor)16, "LoginProcedure-ConnectToSdkServer-SDK服务器初始化失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)57, (ELogAuthor)16, "LoginProcedure-ConnectToSdkServer-SDK服务器初始化失败", default(ReadOnlySpan<(string, object)>));
 					finishPromise.SetResult(false);
 				}
 			}
@@ -4160,7 +4171,7 @@ public class LoginController : UiControllerBase
 		SdkLoginInfo sdkLoginInfo = LoginModel.Instance.GetSdkLoginInfo();
 		if (sdkLoginInfo == null)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)16, "LoginProcedure-GetAccessToken-SDK获取Token失败, sdkLoginInfo为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)16, "LoginProcedure-GetAccessToken-SDK获取Token失败, sdkLoginInfo为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PlatformSdkServer.Instance.GetAccessToken(sdkLoginInfo.LoginCode, (TSDKGetAccessTokenCallback)((string msg, bool needReLogin, IGetAccessTokenResponseData? data) =>
@@ -4228,7 +4239,7 @@ public class LoginController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("msg", msg);
 				buffer[1] = ("needReLogin", needReLogin);
-				instance.Warn((ELogModule)55, (ELogAuthor)16, "PlatformSdkServer.RenewAccessToken fail", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)57, (ELogAuthor)16, "PlatformSdkServer.RenewAccessToken fail", (ReadOnlySpan<(string, object)>)buffer);
 				if (needReLogin)
 				{
 					LoginModel.Instance.SdkAccessTokenCountingState = false;
@@ -4249,7 +4260,7 @@ public class LoginController : UiControllerBase
 		{
 			FLoginStruct cacheLoginData = LauncherSdk.Get().CacheLoginData;
 			OnSdkLogin(cacheLoginData);
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-OpenSdkLoginView-Launcher登录缓存", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-OpenSdkLoginView-Launcher登录缓存", default(ReadOnlySpan<(string, object)>));
 			LauncherSdk.Get().ClearCacheLoginData();
 			return;
 		}
@@ -4261,13 +4272,13 @@ public class LoginController : UiControllerBase
 		{
 			if (UKuroLauncherLibrary.IsFirstIntoLauncher())
 			{
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-SdkLogin-首次登录", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-SdkLogin-首次登录", default(ReadOnlySpan<(string, object)>));
 				LogLoginProcessLink(LoginDefine.ELoginStatus.SdkViewOpen, (ErrorCode)0);
 				KuroSdkController.Instance.PostKuroSdkEvent(EKuroSdkEventKey.KUROSDKLOGIN);
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)55, (ELogAuthor)16, "LoginProcedure-SdkLogin-非首次登录", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)57, (ELogAuthor)16, "LoginProcedure-SdkLogin-非首次登录", default(ReadOnlySpan<(string, object)>));
 				KuroSdkController.Instance.PostKuroSdkEvent(EKuroSdkEventKey.KUROSDKOPENLOGINWND);
 			}
 		}
@@ -4277,7 +4288,7 @@ public class LoginController : UiControllerBase
 	{
 		string currentLoginServerId = LoginServerModel.Instance.GetCurrentLoginServerId();
 		string text = PublicUtil.Instance.GetLoginNoticeUrl2(PublicUtil.Instance.GetGameId(), LanguageSystem.Instance.PackageLanguage, currentLoginServerId) ?? string.Empty;
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "获取登录公告", new ReadOnlySpan<(string, object)>(("http", (object)text)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "获取登录公告", new ReadOnlySpan<(string, object)>(("http", (object)text)));
 		Http.Get(text, (Dictionary<string, string>)null, (Action<bool, int, string>)SetLoginNoticeData, (float?)null);
 	}
 
@@ -4365,7 +4376,7 @@ public class LoginController : UiControllerBase
 		BackToGameData backToGameData = LoginModel.Instance.GetBackToGameData();
 		if (backToGameData == null || backToGameData.BackToGameLoginData == null)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)28, "LoginToCacheServer", new ReadOnlySpan<(string, object)>(("cacheSaveData", (object)backToGameData)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)28, "LoginToCacheServer", new ReadOnlySpan<(string, object)>(("cacheSaveData", (object)backToGameData)));
 			return;
 		}
 		LoginServerModel.Instance.SelectCurrentSelectServerByServerId(backToGameData.BackToGameLoginData.SelectServerIp, backToGameData.BackToGameLoginData.SelectServerId);
@@ -4378,12 +4389,12 @@ public class LoginController : UiControllerBase
 		BackToGameLoginData backToGameLoginData = backToGameData?.BackToGameLoginData;
 		if (backToGameData == null || backToGameLoginData == null)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)28, "RecoverSdkLoginData", new ReadOnlySpan<(string, object)>(("cacheSaveData", (object)backToGameData)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)28, "RecoverSdkLoginData", new ReadOnlySpan<(string, object)>(("cacheSaveData", (object)backToGameData)));
 			return;
 		}
 		LoginModel.Instance.SetSdkLoginConfig(backToGameLoginData.Uid, backToGameLoginData.UserName, backToGameLoginData.Token);
 		LoginModel.Instance.SetSdkLoginState(LoginDefine.ESdkLoginState.Login);
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "RecoverSdkLoginData", new ReadOnlySpan<(string, object)>(("loginData", (object)backToGameLoginData)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "RecoverSdkLoginData", new ReadOnlySpan<(string, object)>(("loginData", (object)backToGameLoginData)));
 		KuroSdkController.Instance.RecoverSdkData();
 	}
 
@@ -4437,7 +4448,7 @@ public class LoginController : UiControllerBase
 	{
 		if (CloudGameManager.Instance.IsCloudGame)
 		{
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "云游戏设置LoginTraceId", new ReadOnlySpan<(string, object)>(("trace", (object)CloudGameManager.Instance.CloudGameTraceId)));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "云游戏设置LoginTraceId", new ReadOnlySpan<(string, object)>(("trace", (object)CloudGameManager.Instance.CloudGameTraceId)));
 			LoginModel.Instance.LoginTraceId = CloudGameManager.Instance.CloudGameTraceId;
 		}
 		else if (string.IsNullOrEmpty(LoginModel.Instance.LoginTraceId))
@@ -4451,6 +4462,27 @@ public class LoginController : UiControllerBase
 				LoginModel.Instance.LoginTraceId = Launch.StartupTraceId;
 			}
 		}
+	}
+
+	private void OnKcpTimeoutFallback(bool isReconnecting)
+	{
+		string item = (isReconnecting ? ReConnectModel.Instance.ReconvTraceId : LoginModel.Instance.LoginTraceId);
+		if (isReconnecting)
+		{
+			ReconnectProcessReporter.ReportReconnectProcess(EReconnectProcessStep.KcpTimeoutFallback, (ErrorCode)0);
+		}
+		else
+		{
+			LogLoginProcessLink(LoginDefine.ELoginStatus.KcpTimeoutFallback, (ErrorCode)0);
+		}
+		Log instance = Log.Instance;
+		int num = (isReconnecting ? 62 : 57);
+		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+		buffer[0] = ("eventId", isReconnecting ? 18001 : 18000);
+		buffer[1] = ("TraceId", item);
+		buffer[2] = ("code", (object)(ErrorCode)0);
+		buffer[3] = ("TcpRetry", NetInfo.Instance.TcpRetry);
+		instance.Info((ELogModule)num, (ELogAuthor)64, "上报 KcpTimeoutFallback 埋点", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void LogLoginProcessLink(LoginDefine.ELoginStatus loginStep, ErrorCode code = (ErrorCode)0)
@@ -4512,7 +4544,7 @@ public class LoginController : UiControllerBase
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.ErrorWithStack((ELogModule)55, (ELogAuthor)88, "解析KuroConfigMonitor异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.ErrorWithStack((ELogModule)57, (ELogAuthor)88, "解析KuroConfigMonitor异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			return list;
 		}
 		empty = empty2;
@@ -4654,17 +4686,17 @@ public class LoginController : UiControllerBase
 		UniTaskExtensions.Forget(RptAsync());
 	}
 
-	[AsyncStateMachine(typeof(_003CRptAsync_003Ed__111))]
+	[AsyncStateMachine(typeof(_003CRptAsync_003Ed__112))]
 	private UniTask RptAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRptAsync_003Ed__111 obj = default;
+		_003CRptAsync_003Ed__112 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRptAsync_003Ed__111>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRptAsync_003Ed__112>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4714,13 +4746,13 @@ public class LoginController : UiControllerBase
 						UKuroLauncherLibrary.MakeDirectory(text);
 					}
 					string text2 = text + "/" + fileName;
-					string text3 = LauncherJson.Stringify((object)new RptExtra
+					string text3 = Json.Stringify((object)new RptExtra
 					{
 						FailedTime = Math.Floor(TimeUtil.Instance.GetServerTimeStamp()).ToString(),
 						LocalError = localErrorCode.ToString(),
 						RemoteError = remoteErrorCode.ToString(),
 						HttpCode = httpResponseCode.ToString()
-					}, (JsonSerializerOptions)null);
+					}, JsonSettings.EncodeOptionsIncludeNull);
 					string text4 = UKuroStaticLibrary.Base64Encode(data);
 					string text5 = UKuroStaticLibrary.Base64Encode(text3);
 					UKuroStaticLibrary.WriteStringToFile(text4 + "," + text5, text2, true, false);
@@ -4813,10 +4845,10 @@ public class LoginController : UiControllerBase
 				buffer2[2] = ("base64Data", text4);
 				instance2.Info((ELogModule)23, (ELogAuthor)31, "Aliyun", (ReadOnlySpan<(string, object)>)buffer2);
 				string empty2 = string.Empty;
-				empty2 = ((array.Length <= 1) ? LauncherJson.Stringify((object)new RptExtra
+				empty2 = ((array.Length <= 1) ? Json.Stringify((object)new RptExtra
 				{
 					FailedTime = text.Split('.')[0]
-				}, (JsonSerializerOptions)null) : UKuroStaticLibrary.Base64Decode(array[1]));
+				}, JsonSettings.EncodeOptionsIncludeNull) : UKuroStaticLibrary.Base64Decode(array[1]));
 				RptInternal(text4, empty2, text, isResend: true);
 			}
 		}

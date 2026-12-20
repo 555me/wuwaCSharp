@@ -11,7 +11,7 @@ public sealed class PayGiftInfoRequest : IMessage<PayGiftInfoRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VersionFieldNumber = 2;
+	public const int VersionFieldNumber = 6;
 
 	private string version_ = "";
 
@@ -126,7 +126,7 @@ public sealed class PayGiftInfoRequest : IMessage<PayGiftInfoRequest>, IMessage,
 	{
 		if (Version.Length != 0)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)50);
 			output.WriteString(Version);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PayGiftInfoRequest : IMessage<PayGiftInfoRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

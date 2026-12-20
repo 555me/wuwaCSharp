@@ -60,11 +60,6 @@ public struct ICheckDollGrabShowcaseItemComboAchieved : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckDollGrabShowcaseItemComboAchieved GetRootAsICheckDollGrabShowcaseItemComboAchieved(ByteBuffer _bb)
 	{
 		return GetRootAsICheckDollGrabShowcaseItemComboAchieved(_bb, default);
@@ -86,74 +81,5 @@ public struct ICheckDollGrabShowcaseItemComboAchieved : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckDollGrabShowcaseItemComboAchieved> CreateICheckDollGrabShowcaseItemComboAchieved(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int ShowcaseEntityId = 0, ECompare Compare = ECompare.Eq, int Count = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddCount(builder, Count);
-		AddShowcaseEntityId(builder, ShowcaseEntityId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckDollGrabShowcaseItemComboAchieved(builder);
-	}
-
-	public static void StartICheckDollGrabShowcaseItemComboAchieved(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddShowcaseEntityId(FlatBufferBuilder builder, int showcaseEntityId)
-	{
-		builder.AddInt(1, showcaseEntityId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static void AddCount(FlatBufferBuilder builder, int count)
-	{
-		builder.AddInt(3, count, 0);
-	}
-
-	public static Offset<ICheckDollGrabShowcaseItemComboAchieved> EndICheckDollGrabShowcaseItemComboAchieved(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckDollGrabShowcaseItemComboAchieved>(builder.EndTable());
-	}
-
-	public ICheckDollGrabShowcaseItemComboAchievedT UnPack()
-	{
-		ICheckDollGrabShowcaseItemComboAchievedT checkDollGrabShowcaseItemComboAchievedT = new ICheckDollGrabShowcaseItemComboAchievedT();
-		UnPackTo(checkDollGrabShowcaseItemComboAchievedT);
-		return checkDollGrabShowcaseItemComboAchievedT;
-	}
-
-	public void UnPackTo(ICheckDollGrabShowcaseItemComboAchievedT _o)
-	{
-		_o.Type = Type;
-		_o.ShowcaseEntityId = ShowcaseEntityId;
-		_o.Compare = Compare;
-		_o.Count = Count;
-	}
-
-	public static Offset<ICheckDollGrabShowcaseItemComboAchieved> Pack(FlatBufferBuilder builder, ICheckDollGrabShowcaseItemComboAchievedT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckDollGrabShowcaseItemComboAchieved(builder, _o.Type, _o.ShowcaseEntityId, _o.Compare, _o.Count);
 	}
 }

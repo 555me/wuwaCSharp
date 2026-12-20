@@ -808,7 +808,7 @@ public class SolarSchoolEventCheckView(UiViewInfo viewInfo) : SolarSchoolHideHud
 			buffer[0] = ("activityId", activityId);
 			buffer[1] = ("paramKey", paramKey);
 			buffer[2] = ("duration", paramInt);
-			instance.Error((ELogModule)352, (ELogAuthor)38, "SolarSchoolEventCheckView 动画时长参数无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)38, "SolarSchoolEventCheckView 动画时长参数无效", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return paramInt;

@@ -262,7 +262,7 @@ public class DropCatchGameplayResultView : UiViewBase
 		Nullable gameplayConfig = Proxy.GetGameplayConfig();
 		if (!gameplayConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "获取关卡配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)Proxy.GetCurGameplayId())));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "获取关卡配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)Proxy.GetCurGameplayId())));
 			return;
 		}
 		LguiUtil instance = LguiUtil.Instance;
@@ -285,7 +285,7 @@ public class DropCatchGameplayResultView : UiViewBase
 		List<float> list = Proxy.GetGameplayViewModel()?.GetScoreLevels();
 		if (list == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "获取关卡配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)Proxy.GetCurGameplayId())));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "获取关卡配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)Proxy.GetCurGameplayId())));
 			return;
 		}
 		StarLayout = new GenericLayout<DropCatchStarItemView, bool>((UUILayoutBase)(object)GetHorizontalLayout(1), () => new DropCatchStarItemView());
@@ -350,7 +350,7 @@ public class DropCatchGameplayResultView : UiViewBase
 		List<float> list = Proxy.GetGameplayViewModel()?.GetScoreLevels();
 		if (list == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "获取关卡配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)Proxy.GetCurGameplayId())));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "获取关卡配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)Proxy.GetCurGameplayId())));
 			return;
 		}
 		bool flag = true;

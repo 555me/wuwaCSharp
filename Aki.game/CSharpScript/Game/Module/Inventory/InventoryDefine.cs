@@ -68,7 +68,14 @@ public class InventoryDefine
 		PhoneChatBackGround = 60018,
 		Furniture = 60019,
 		PhoneChatTheme = 60020,
-		PhoneChatCharm = 60021
+		PhoneChatCharm = 60021,
+		MechaModel = 60022,
+		MechaPart = 60023,
+		MechaDyeColor = 60024,
+		MechaChroma = 60025,
+		DiceGameDice = 60026,
+		DiceGameBadge = 60027,
+		DiceGameCoreBadge = 60028
 	}
 
 	public enum EItemInfoDisplayType
@@ -119,7 +126,14 @@ public class InventoryDefine
 		PinballRoleItem,
 		PinballWeaponItem,
 		RoverRogueCurrency,
-		DangoBrawlRoleItem
+		DangoBrawlRoleItem,
+		MechaModelItem,
+		MechaPartItem,
+		MechaDyeColorItem,
+		MechaChromaItem,
+		DiceGameDiceItem,
+		DiceGameBadgeItem,
+		DiceGameCoreBadgeItem
 	}
 
 	public interface IItemViewDataInfo
@@ -619,6 +633,27 @@ public class InventoryDefine
 
 	[StaticVariableRuleIgnore]
 	public static readonly int[] dangoBrawlRoleIdRange = new int[2] { 80700016, 80700040 };
+
+	[StaticVariableRuleIgnore]
+	public static readonly int[] MechaModelItemRange = new int[2] { 90700000, 90709999 };
+
+	[StaticVariableRuleIgnore]
+	public static readonly int[] MechaPartItemRange = new int[2] { 90710000, 90719999 };
+
+	[StaticVariableRuleIgnore]
+	public static readonly int[] MechaDyeColorItemRange = new int[2] { 90720000, 90729999 };
+
+	[StaticVariableRuleIgnore]
+	public static readonly int[] MechaChromaItemRange = new int[2] { 90730000, 90739999 };
+
+	[StaticVariableRuleIgnore]
+	public static readonly int[] DiceGameDiceItemRange = new int[2] { 80893001, 80893999 };
+
+	[StaticVariableRuleIgnore]
+	public static readonly int[] DiceGameCoreBadgeItemRange = new int[2] { 80894001, 80894999 };
+
+	[StaticVariableRuleIgnore]
+	public static readonly int[] DiceGameBadgeItemRange = new int[2] { 80895001, 80895999 };
 
 	public const int MANAGE_CONFIG_FUNCTION_ID = 10096;
 

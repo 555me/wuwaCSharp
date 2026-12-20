@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.BattleUi;
@@ -29,11 +30,53 @@ public class StrengthHandle : HudUnitHandleBase
 
 	private readonly List<EStrengthItemType> ExtraStrengthItemList = new List<EStrengthItemType>();
 
+	[StaticVariableRuleIgnore]
+	private static readonly Dictionary<int, string> ConfigTagMap = new Dictionary<int, string>();
+
+	[StaticVariableRuleIgnore]
+	private static readonly List<int> ConfigTagArray = new List<int>();
+
+	[StaticVariableRuleIgnore]
+	private static readonly Dictionary<string, (float x, float y)> ConfigCacheMap = new Dictionary<string, (float, float)>();
+
+	[StaticVariableRuleIgnore]
+	private static bool HasInitTagConfig = false;
+
+	private string? CurOffsetConfig;
+
+	protected static void InitOffsetTagConfig()
+	{
+		if (HasInitTagConfig)
+		{
+			return;
+		}
+		HasInitTagConfig = true;
+		IReadOnlyList<string> stringArrayConfig = ConfigCommonParamById.GetStringArrayConfig("StrengthUnitOffsetTags");
+		IReadOnlyList<string> stringArrayConfig2 = ConfigCommonParamById.GetStringArrayConfig("StrengthUnitOffsetConfigNames");
+		if (stringArrayConfig == null || stringArrayConfig2 == null || stringArrayConfig.Count != stringArrayConfig2.Count)
+		{
+			Log.Instance.Warn((ELogModule)35, (ELogAuthor)114, "[StrengthHandle] 偏移Tag数量与配置数量不匹配", default(ReadOnlySpan<(string, object)>));
+			return;
+		}
+		for (int i = 0; i < stringArrayConfig.Count; i++)
+		{
+			int tagIdByName = GameplayTagUtils.GetTagIdByName(stringArrayConfig[i]);
+			if (ConfigTagMap.ContainsKey(tagIdByName))
+			{
+				Log.Instance.Warn((ELogModule)35, (ELogAuthor)114, "[StrengthHandle] 偏移Tag重复匹配", default(ReadOnlySpan<(string, object)>));
+				continue;
+			}
+			ConfigTagArray.Add(tagIdByName);
+			ConfigTagMap[tagIdByName] = stringArrayConfig2[i];
+		}
+	}
+
 	protected override void OnInitialize()
 	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
 		base.OnInitialize();
+		InitOffsetTagConfig();
 		UniTaskExtensions.ContinueWith<StrengthUnit>(NewHudUnit<StrengthUnit>(typeof(StrengthUnit), "UiItem_PhysicalBar"), (Action<StrengthUnit>)((StrengthUnit unit) =>
 		{
 			StrengthUnit = unit;
@@ -149,21 +192,27 @@ public class StrengthHandle : HudUnitHandleBase
 	private void AddEntityEvents(BattleUiRoleData roleData)
 	{
 		int id = roleData.EntityHandle.Id;
-		if (CurrentEntityId != id)
+		if (CurrentEntityId == id)
 		{
-			CurrentEntityId = id;
-			CurrentEntity = roleData.EntityHandle;
-			EventSystem.Instance.AddWithTargetUseHoldKey<ERemoveEntityType, EntityHandle>(this, roleData.EntityHandle, EEventName.RemoveEntity, OnRemoveEntity);
-			BaseTagComponent baseTagComponent = (TagComponent = roleData.GameplayTagComponent);
-			if (baseTagComponent != null)
-			{
-				ListenForTagAddOrRemove(baseTagComponent, FlyTag, OnFlyTagChanged);
-				ListenForTagAddOrRemove(baseTagComponent, FlyStrengthTag, OnFlyStrengthTagChanged);
-				ListenForTagAddOrRemove(baseTagComponent, MotorcycleFlyTag, OnMotorcycleFlyTagChanged);
-				ListenForTagAddOrRemove(baseTagComponent, GameplayTagDefine.EGameplayTagId["功能.功能制作.隐藏体力条"], OnHideChanged, checkExistImmediately: true);
-				ListenForTagAddOrRemove(baseTagComponent, GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.第一人称"], OnChangeToFirstPerson, checkExistImmediately: true);
-				ListenForTagAddOrRemove(baseTagComponent, GameplayTagDefine.EGameplayTagId["功能.功能制作.越肩模式"], OnOverShoulderView, checkExistImmediately: true);
-			}
+			return;
+		}
+		CurrentEntityId = id;
+		CurrentEntity = roleData.EntityHandle;
+		EventSystem.Instance.AddWithTargetUseHoldKey<ERemoveEntityType, EntityHandle>(this, roleData.EntityHandle, EEventName.RemoveEntity, OnRemoveEntity);
+		BaseTagComponent baseTagComponent = (TagComponent = roleData.GameplayTagComponent);
+		if (baseTagComponent == null)
+		{
+			return;
+		}
+		ListenForTagAddOrRemove(baseTagComponent, FlyTag, OnFlyTagChanged);
+		ListenForTagAddOrRemove(baseTagComponent, FlyStrengthTag, OnFlyStrengthTagChanged);
+		ListenForTagAddOrRemove(baseTagComponent, MotorcycleFlyTag, OnMotorcycleFlyTagChanged);
+		ListenForTagAddOrRemove(baseTagComponent, GameplayTagDefine.EGameplayTagId["功能.功能制作.隐藏体力条"], OnHideChanged, checkExistImmediately: true);
+		ListenForTagAddOrRemove(baseTagComponent, GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.第一人称"], OnChangeToFirstPerson, checkExistImmediately: true);
+		ListenForTagAddOrRemove(baseTagComponent, GameplayTagDefine.EGameplayTagId["功能.功能制作.越肩模式"], OnOverShoulderView, checkExistImmediately: true);
+		foreach (KeyValuePair<int, string> item in ConfigTagMap)
+		{
+			ListenForTagAddOrRemove(baseTagComponent, item.Key, OnOffsetTagChange, checkExistImmediately: true);
 		}
 	}
 
@@ -207,6 +256,56 @@ public class StrengthHandle : HudUnitHandleBase
 	private void OnOverShoulderView(int tagId, bool tagExists)
 	{
 		StrengthUnit?.SetOverShoulderState(tagExists);
+	}
+
+	private void OnOffsetTagChange(int tagId, bool tagExists)
+	{
+		RefreshUnitScreenOffset();
+	}
+
+	private void RefreshUnitScreenOffset()
+	{
+		foreach (int item in ConfigTagArray)
+		{
+			BaseTagComponent? tagComponent = TagComponent;
+			if (tagComponent != null && tagComponent.HasTag(item))
+			{
+				SetScreenOffset(ConfigTagMap[item]);
+				return;
+			}
+		}
+		SetScreenOffset(null);
+	}
+
+	private void SetScreenOffset(string? configName)
+	{
+		if (CurOffsetConfig == configName)
+		{
+			return;
+		}
+		if (configName == null)
+		{
+			StrengthUnit?.SetScreenOffset(0f, 0f);
+			CurOffsetConfig = null;
+			return;
+		}
+		CurOffsetConfig = configName;
+		if (ConfigCacheMap.TryGetValue(configName, out (float, float) value))
+		{
+			StrengthUnit?.SetScreenOffset(value.Item1, value.Item2);
+			return;
+		}
+		IReadOnlyList<float> readOnlyList = ConfigCommonParamById.GetFloatArrayConfig(configName) ?? new _003C_003Ez__ReadOnlyArray<float>(new float[2]);
+		if (readOnlyList.Count >= 2)
+		{
+			ConfigCacheMap[configName] = (readOnlyList[0], readOnlyList[1]);
+			StrengthUnit?.SetScreenOffset(readOnlyList[0], readOnlyList[1]);
+		}
+		else
+		{
+			ConfigCacheMap[configName] = (0f, 0f);
+			StrengthUnit?.SetScreenOffset(0f, 0f);
+		}
 	}
 
 	private void OnFlyTagChanged(int tagId, bool tagExists)
@@ -301,6 +400,17 @@ public class StrengthHandle : HudUnitHandleBase
 			RefreshFly();
 			RefreshMotorcycle();
 			RefreshMotorcycleFly();
+			RefreshUnitScreenOffset();
 		}
+	}
+
+	public void SetScreenOffsetGM(float x, float y)
+	{
+		StrengthUnit?.SetScreenOffsetGM(x, y);
+	}
+
+	public void ResetScreenOffsetGM()
+	{
+		StrengthUnit?.ResetScreenOffsetGM();
 	}
 }

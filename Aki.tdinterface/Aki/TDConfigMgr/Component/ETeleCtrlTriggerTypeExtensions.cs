@@ -10,6 +10,7 @@ public static class ETeleCtrlTriggerTypeExtensions
 		{
 			ETeleCtrlTriggerType.MechascoutJavelin => "MechascoutJavelin", 
 			ETeleCtrlTriggerType.MechascoutExplosiveBarrel => "MechascoutExplosiveBarrel", 
+			ETeleCtrlTriggerType.SpecialItemProjectile => "SpecialItemProjectile", 
 			_ => value.ToString(), 
 		};
 	}
@@ -30,36 +31,40 @@ public static class ETeleCtrlTriggerTypeExtensions
 			value = ETeleCtrlTriggerType.MechascoutJavelin;
 			return false;
 		}
-		if (!(name == "MechascoutJavelin"))
+		switch (name)
 		{
-			if (name == "MechascoutExplosiveBarrel")
-			{
-				value = ETeleCtrlTriggerType.MechascoutExplosiveBarrel;
-				return true;
-			}
+		case "MechascoutJavelin":
+			value = ETeleCtrlTriggerType.MechascoutJavelin;
+			return true;
+		case "MechascoutExplosiveBarrel":
+			value = ETeleCtrlTriggerType.MechascoutExplosiveBarrel;
+			return true;
+		case "SpecialItemProjectile":
+			value = ETeleCtrlTriggerType.SpecialItemProjectile;
+			return true;
+		default:
 			value = ETeleCtrlTriggerType.MechascoutJavelin;
 			return false;
 		}
-		value = ETeleCtrlTriggerType.MechascoutJavelin;
-		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[2] { "MechascoutJavelin", "MechascoutExplosiveBarrel" };
+		return new string[3] { "MechascoutJavelin", "MechascoutExplosiveBarrel", "SpecialItemProjectile" };
 	}
 
 	public static ETeleCtrlTriggerType[] GetValues()
 	{
-		return new ETeleCtrlTriggerType[2]
+		return new ETeleCtrlTriggerType[3]
 		{
 			ETeleCtrlTriggerType.MechascoutJavelin,
-			ETeleCtrlTriggerType.MechascoutExplosiveBarrel
+			ETeleCtrlTriggerType.MechascoutExplosiveBarrel,
+			ETeleCtrlTriggerType.SpecialItemProjectile
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[2] { "MechascoutJavelin", "MechascoutExplosiveBarrel" };
+		return new string[3] { "MechascoutJavelin", "MechascoutExplosiveBarrel", "SpecialItemProjectile" };
 	}
 }

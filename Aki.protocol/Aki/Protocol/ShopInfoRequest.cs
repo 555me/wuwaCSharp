@@ -11,7 +11,7 @@ public sealed class ShopInfoRequest : IMessage<ShopInfoRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VersionStrFieldNumber = 15;
+	public const int VersionStrFieldNumber = 8;
 
 	private string versionStr_ = "";
 
@@ -126,7 +126,7 @@ public sealed class ShopInfoRequest : IMessage<ShopInfoRequest>, IMessage, IEqua
 	{
 		if (VersionStr.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)66);
 			output.WriteString(VersionStr);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ShopInfoRequest : IMessage<ShopInfoRequest>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

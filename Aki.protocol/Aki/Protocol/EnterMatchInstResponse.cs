@@ -11,7 +11,7 @@ public sealed class EnterMatchInstResponse : IMessage<EnterMatchInstResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
@@ -126,7 +126,7 @@ public sealed class EnterMatchInstResponse : IMessage<EnterMatchInstResponse>, I
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EnterMatchInstResponse : IMessage<EnterMatchInstResponse>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

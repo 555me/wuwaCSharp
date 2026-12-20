@@ -16,11 +16,15 @@ public interface IMorphData
 
 	FSoftClassPath? InputComponentClass { get; set; }
 
+	FSoftClassPath? ExtraInputComponentClass { get; set; }
+
 	UDataTable? BaseMovementSetting { get; set; }
 
 	UDataTable? CameraConfig { get; set; }
 
 	BP_InputBase_C? InputComponent { get; set; }
+
+	BP_InputBase_C? ExtraInputComponent { get; set; }
 
 	Dictionary<string, Dictionary<string, float>>? ComponentFloatParams { get; set; }
 

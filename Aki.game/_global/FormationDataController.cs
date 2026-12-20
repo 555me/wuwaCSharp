@@ -43,14 +43,14 @@ public class FormationDataController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)27250, (Action<IMessage, CallbackStatus>)PlayerFollowerNotify);
+		Net.Instance.Register((ENotifyMessageId)24063, (Action<IMessage, CallbackStatus>)PlayerFollowerNotify);
 		EventSystem.Instance.Add<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, OnInputControllerChange);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27250);
+		Net.Instance.UnRegister((ENotifyMessageId)24063);
 		EventSystem.Instance.Remove(EEventName.InputControllerChange, (Delegate)new Action<EInputControllerType, EInputControllerType>(OnInputControllerChange));
 		return true;
 	}

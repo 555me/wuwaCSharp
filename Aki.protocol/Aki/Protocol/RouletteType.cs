@@ -11,5 +11,7 @@ public enum RouletteType
 	[OriginalName("TrapDefense")]
 	TrapDefense,
 	[OriginalName("Motorcycle")]
-	Motorcycle
+	Motorcycle,
+	[OriginalName("Mecha")]
+	Mecha
 }

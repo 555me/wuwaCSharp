@@ -56,6 +56,7 @@ public static class EActionExtensions
 			EAction.CharacterMoveToPoint => "CharacterMoveToPoint", 
 			EAction.PlayerMoveToPoint => "PlayerMoveToPoint", 
 			EAction.NpcMoveToPoint => "NpcMoveToPoint", 
+			EAction.AssistCharacterMoveToPoint => "AssistCharacterMoveToPoint", 
 			EAction.OpenSystemBoard => "OpenSystemBoard", 
 			EAction.OpenSystemFunction => "OpenSystemFunction", 
 			EAction.PlayCustomSequence => "PlayCustomSequence", 
@@ -70,6 +71,7 @@ public static class EActionExtensions
 			EAction.RemoveEffect => "RemoveEffect", 
 			EAction.PlayMontage => "PlayMontage", 
 			EAction.PlayRegisteredMontage => "PlayRegisteredMontage", 
+			EAction.PlayPlayerRoleMontage => "PlayPlayerRoleMontage", 
 			EAction.PlaySequenceData => "PlaySequenceData", 
 			EAction.PlayerInput => "PlayerInput", 
 			EAction.Prompt => "Prompt", 
@@ -115,6 +117,8 @@ public static class EActionExtensions
 			EAction.UnlockTeleportTrigger => "UnlockTeleportTrigger", 
 			EAction.ChangeTeamPosition => "ChangeTeamPosition", 
 			EAction.ClientChangeTeamPosition => "ClientChangeTeamPosition", 
+			EAction.ChangeTrialCharacterTeamUi => "ChangeTrialCharacterTeamUi", 
+			EAction.SwitchTargetAssistCharacter => "SwitchTargetAssistCharacter", 
 			EAction.ClaimLevelPlayReward => "ClaimLevelPlayReward", 
 			EAction.ClaimDynamicEntityReward => "ClaimDynamicEntityReward", 
 			EAction.SetReviveRegion => "SetReviveRegion", 
@@ -214,6 +218,7 @@ public static class EActionExtensions
 			EAction.EnableSystem => "EnableSystem", 
 			EAction.PostAkEvent => "PostAkEvent", 
 			EAction.MoveSceneItem => "MoveSceneItem", 
+			EAction.RotateSceneItem => "RotateSceneItem", 
 			EAction.StopSceneItemMove => "StopSceneItemMove", 
 			EAction.ChangeLiftTarget => "ChangeLiftTarget", 
 			EAction.HideByRangeInFlow => "HideByRangeInFlow", 
@@ -412,14 +417,12 @@ public static class EActionExtensions
 			EAction.ClientSetSeasonState => "ClientSetSeasonState", 
 			EAction.SeasonWeatherSetRotationLock => "SeasonWeatherSetRotationLock", 
 			EAction.SeasonWeatherChangeTo => "SeasonWeatherChangeTo", 
-			EAction.SeasonWeatherUnlockSpecial => "SeasonWeatherUnlockSpecial", 
 			EAction.ToggleDragActorPlay => "ToggleDragActorPlay", 
 			EAction.SetTargetElementalAbility => "SetTargetElementalAbility", 
 			EAction.ToggleEntityElementalAbility => "ToggleEntityElementalAbility", 
 			EAction.CaptureElementalBox => "CaptureElementalBox", 
 			EAction.ChangeElementalBoxState => "ChangeElementalBoxState", 
 			EAction.SetElementalBoxToTarget => "SetElementalBoxToTarget", 
-			EAction.DarkTideSetMapMarkState => "DarkTideSetMapMarkState", 
 			EAction.OverrideAbpAnimScheme => "OverrideAbpAnimScheme", 
 			EAction.HandBookModifySystemProgress => "HandBookModifySystemProgress", 
 			EAction.ClientExecEntityPrefabAction => "ClientExecEntityPrefabAction", 
@@ -427,6 +430,7 @@ public static class EActionExtensions
 			EAction.LiveSetDanmaku => "LiveSetDanmaku", 
 			EAction.LiveSetParam => "LiveSetParam", 
 			EAction.LiveSetSc => "LiveSetSc", 
+			EAction.AdjustRadioSystem => "AdjustRadioSystem", 
 			_ => value.ToString(), 
 		};
 	}
@@ -593,6 +597,9 @@ public static class EActionExtensions
 		case "NpcMoveToPoint":
 			value = EAction.NpcMoveToPoint;
 			return true;
+		case "AssistCharacterMoveToPoint":
+			value = EAction.AssistCharacterMoveToPoint;
+			return true;
 		case "OpenSystemBoard":
 			value = EAction.OpenSystemBoard;
 			return true;
@@ -634,6 +641,9 @@ public static class EActionExtensions
 			return true;
 		case "PlayRegisteredMontage":
 			value = EAction.PlayRegisteredMontage;
+			return true;
+		case "PlayPlayerRoleMontage":
+			value = EAction.PlayPlayerRoleMontage;
 			return true;
 		case "PlaySequenceData":
 			value = EAction.PlaySequenceData;
@@ -769,6 +779,12 @@ public static class EActionExtensions
 			return true;
 		case "ClientChangeTeamPosition":
 			value = EAction.ClientChangeTeamPosition;
+			return true;
+		case "ChangeTrialCharacterTeamUi":
+			value = EAction.ChangeTrialCharacterTeamUi;
+			return true;
+		case "SwitchTargetAssistCharacter":
+			value = EAction.SwitchTargetAssistCharacter;
 			return true;
 		case "ClaimLevelPlayReward":
 			value = EAction.ClaimLevelPlayReward;
@@ -1066,6 +1082,9 @@ public static class EActionExtensions
 			return true;
 		case "MoveSceneItem":
 			value = EAction.MoveSceneItem;
+			return true;
+		case "RotateSceneItem":
+			value = EAction.RotateSceneItem;
 			return true;
 		case "StopSceneItemMove":
 			value = EAction.StopSceneItemMove;
@@ -1661,9 +1680,6 @@ public static class EActionExtensions
 		case "SeasonWeatherChangeTo":
 			value = EAction.SeasonWeatherChangeTo;
 			return true;
-		case "SeasonWeatherUnlockSpecial":
-			value = EAction.SeasonWeatherUnlockSpecial;
-			return true;
 		case "ToggleDragActorPlay":
 			value = EAction.ToggleDragActorPlay;
 			return true;
@@ -1681,9 +1697,6 @@ public static class EActionExtensions
 			return true;
 		case "SetElementalBoxToTarget":
 			value = EAction.SetElementalBoxToTarget;
-			return true;
-		case "DarkTideSetMapMarkState":
-			value = EAction.DarkTideSetMapMarkState;
 			return true;
 		case "OverrideAbpAnimScheme":
 			value = EAction.OverrideAbpAnimScheme;
@@ -1706,6 +1719,9 @@ public static class EActionExtensions
 		case "LiveSetSc":
 			value = EAction.LiveSetSc;
 			return true;
+		case "AdjustRadioSystem":
+			value = EAction.AdjustRadioSystem;
+			return true;
 		default:
 			value = EAction.Undefined;
 			return false;
@@ -1714,56 +1730,57 @@ public static class EActionExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[419]
+		return new string[423]
 		{
 			"Undefined", "Activate", "AccpetCurrentQuest", "AddFlowInteractOption", "SetTime", "AwakeEntity", "CalculateVar", "RandomVar", "CallByCondition", "CallFunction",
 			"CameraLookAt", "StopCameraLookAt", "EnableHostility", "ChangeActorState", "ChangeBehaviorState", "ChangeEntityState", "ChangeNpcPerformState", "ChangeInteractOptionText", "ChangeOtherState", "ChangeRandomState",
 			"ChangeState", "Collect", "CompleteChildQuest", "Destroy", "DestroyAllChild", "DestroyEntity", "DestroySelf", "DoCalculate", "EnableFunction", "EnableClientFunction",
 			"FaceToPos", "FinishDoInteract", "FinishState", "FinishTalk", "GetItem", "DestroyQuestItem", "GuideTrigger", "CompleteGuide", "Invoke", "JumpTalk",
-			"Log", "MoveToPos", "MoveWithSpline", "NewMoveWithSpline", "StopNewMoveWithSpline", "CharacterMoveToPoint", "PlayerMoveToPoint", "NpcMoveToPoint", "OpenSystemBoard", "OpenSystemFunction",
-			"PlayCustomSequence", "PlayerLookAt", "EntityLookAt", "EntityTurnTo", "CharacterLookAt", "PlayFlow", "PlayMovie", "PlayEffect", "PlayEffect2", "RemoveEffect",
-			"PlayMontage", "PlayRegisteredMontage", "PlaySequenceData", "PlayerInput", "Prompt", "AddPlayBubble", "PlayBubble", "ClearPlayBubble", "EnableAI", "RemoveFlowInteractOption",
-			"SendNpcMail", "SetBehaviorIsPaused", "SetCameraMode", "SetEntityVisible", "SetEntityClientVisible", "SetEntityClientVisibleSave", "SetHeadIconVisible", "SetMoveSpeed", "SetNumberVar", "SetPlotMode",
-			"SetPos", "SetVar", "SetActorVar", "ShowCenterText", "ShowMessage", "ShowTalk", "ModifySceneUiSubtitle", "SimpleMove", "SpawnChild", "SpawnEntity",
-			"SyncVarToActorState", "Wait", "ModifyEntityDecoration", "AddBuffToEntity", "AddBuffToPlayer", "AddBuffToFollowShooter", "LockEntity", "UnlockEntity", "SetForceLock", "SetAreaState",
-			"SetWuYinQuState", "RemoveBuffFromEntity", "RemoveBuffFromPlayer", "SetPlayerMoveControl", "UnlockTeleportTrigger", "ChangeTeamPosition", "ClientChangeTeamPosition", "ClaimLevelPlayReward", "ClaimDynamicEntityReward", "SetReviveRegion",
-			"PromptQuestChapterUI", "FireBullet", "FireBulletEffect", "SetAssistCharacterPos", "SetPlayerPos", "ClientSetPlayerPos", "ClientPreEnableSubLevels", "ChangeSelfEntityState", "InterludeActions", "AddBuffToTriggeredEntity",
-			"RemoveBuffToTriggeredEntity", "DetectTrigger", "ItemFoundationMatch", "SetBattleState", "WaitBattleCondition", "SendBattleTag", "UnlockSystemItem", "ClientUnlockAchievementSystemItem", "RunActions", "CommonTip",
-			"EndCommonTip", "CommonTip2", "EnableNearbyTracking", "EnableLevelPlay", "UnLimitPlayerOperation", "LimitPlayerOperation", "SetPlayerOperationRestriction", "ClientSetPlayerOperationRestriction", "LeisureInteract", "NpcLeisureInteract",
-			"ChangePhantom", "RestorePhantom", "TakePlotPhoto", "OpenQte", "Preload", "RemovePreloadResource", "ExecAlertSystemAction", "RecordDungeonEvent", "ResetLevelPlay", "SetAreaTimeState",
-			"GetRewardByInteract", "WaitUntilLevelSequenceReachMark", "EnableKey4Func", "OpenQuickHackSystem", "GuestOperateUiAnimation", "VehicleEnter", "VehicleEnterNpc", "VehicleExitPlayer", "VehicleExitNpc", "VehicleTeleport",
-			"ClientVehicleTeleport", "VehiclePlayPassengerVoice", "VehicleWaterfallClimbing", "TeleportToAndEnterVehicle", "VehicleMoveWithPathLine", "VehicleSprint", "VehicleSetSpeedImmediately", "TeleportDungeon", "SettlementDungeon", "ClaimDungeonReward",
-			"ExitDungeon", "UnlockDungeonEntry", "FinishDungeon", "StopUiScreenEffect", "StartFlowTemplate", "BeginFlowTemplate", "ChangeFlowTemplate", "SetFlowTemplate", "EndFlowTemplate", "CloseFlowTemplate",
-			"SendAiEvent", "FadeInScreen", "FadeOutScreen", "ChangeFightTeam", "ManualOccupations", "AddTrialCharacter", "UpdateTrialCharacter", "RestoreTrialCharacter", "RemoveTrialCharacter", "AddGuestCharacter",
-			"RemoveGuestCharacter", "AddTrialFollowShooter", "RemoveTrialFollowShooter", "EnableFollowShooterAbility", "FollowShooterLeisureInteract", "ClientFollowShooterLeisureInteract", "DestroyQuest", "SetCameraAnim", "RotatorEntity", "TraceSpline",
-			"ToggleScanSplineEffect", "ChangeTimer", "ToggleTimerPauseState", "EnableSystem", "PostAkEvent", "MoveSceneItem", "StopSceneItemMove", "ChangeLiftTarget", "HideByRangeInFlow", "ShowAllHidedGroupInFlow",
-			"OpenSimpleGameplay", "ToggleRideFlyingCarUiGameplay", "ChangeActorTalker", "SwitchSubLevels", "SwitchDataLayers", "ActivateResetPoint", "TeleportToLatestResetPoint", "SetWeather", "SetTimeLockState", "SetWeatherLockState",
-			"AdjustPlayerCamera", "AdjustPlayerCameraGravity", "RestorePlayerCameraAdjustment", "EnterMovieCamera", "ExitMovieCamera", "ResetPlayerCameraFocus", "UsePhantomSkill", "ChangePhantomFormation", "RestorePhantomFormation", "EnterOrbitalCamera",
-			"ExitOrbitalCamera", "EnableSplineMoveModel", "SetSportsState", "PlayLevelSequence", "EnableTakePhotoClip", "SetExploreState", "EnableAoiNotify", "ChangeEntityPrefabPerformance", "ModifySceneItemAttributeTag", "ClientModifyTargetTag",
-			"ToggleMapMarkState", "FocusOnMapMark", "ToggleHighlightExploreUi", "EnableTemporaryTeleport", "SetTeleControl", "ActiveAntiGravitySafePoint", "TriggerSpecificScanEffect", "SendClientEvent", "ClearFishingCabinInSaleItems", "AcceptFishingEntrust",
-			"DestroyFishingBoat", "SlideRailStart", "SlideRailEnd", "SlidePerformStart", "BvbSendSystemEvent", "BvbSendAiEvent", "BvbPlayDialog", "BvbPlayerOperationConstraint", "BvbSkipChallenge", "SetSpineAnimation",
-			"ChangeEntityCamp", "TrapDefenseChangeMiniMap", "TrapDefensePlayerOperationConstraint", "RogueGotoNextFloor", "RogueSelectRoom", "RogueActivatePortal", "RogueReceiveReward", "ExecRiskHarvestEffect", "MowingTowerGotoNextFloor", "SlashAndTowerGotoNextFloor",
-			"RoleTowerGotoNextFloor", "DangoAbyssActivatePortal", "DangoAbyssGotoNextFloor", "DangoAbyssCreateRewardTreasureBox", "DangoAbyssReceiveReward", "RoverRogueRoomFinish", "RoverRogueActivate", "RoverRogueCreateRoomReward", "EnableActor", "ModifyActorMaterial",
-			"SpecialOpModifyActorMaterialParamBySplineProgress", "ModifyActorMedia", "ToggleAirWall", "SetDataLayerTransitions", "TriggerCameraShake", "TriggerGamepadShake", "CreatePrefab", "DestroyPrefab", "ExecBattleAction", "ExecClientBattleAction",
-			"RecoverDurability", "SetRegionConfig", "SetJigsawItem", "SetJigsawFoundation", "ResetEntity", "PlayDynamicSettlement", "SetInteractionLockState", "FinishCondition", "ClearEntityVisibleTag", "SetEntityPos",
-			"ResetEntityPos", "ServerSetPlayerPos", "FixTeleControllerPos", "CustomJson", "FixFoundationRelation", "FixShowTargetRange", "TraceCurrentQuest", "ForceOccupations", "ServerForceEnableLevelPlay", "TeleportDungeonPos",
-			"SetTimeScale", "FixGetItem", "SetAudioState", "PerformerAiSplineMove", "PerformerAiMoveTo", "EnterPatrolState", "PerformAiHideSelf", "ExecResurrection", "HideSpecificEntities", "ShowSpecificEntities",
-			"HideTargetRange", "ShowTargetRange", "HideGroup", "ShowHidedGroup", "ReignsSetPropertyVisible", "ReignsChangeBackground", "ReignsChangePlayerName", "ReignsCallCard", "ReignsTriggerGuide", "ReignsAddBuff",
-			"ReignsCheckSettle", "HonamiStoryInteractPickUp", "HonamiStoryReceiveCorruptedChestReward", "HonamiStoryActivateSafeEvacuation", "HonamiStoryGetItem", "HonamiStorySetFormation", "InfrActivityUpgradeInfrastructure", "SetNpcGroupPerform", "RemoveNpcGroupPerform", "EnableEntityLookAt",
-			"DisableEntityLookAt", "OverrideAiBehaviorTree", "RestoreAiBehaviorTree", "FlowDefineNpcGroupPerform", "SeqEventAddTagToSelf", "SeqEventFireBullet", "SetMotorSpeed", "StartMotorCruise", "StopMotorCruise", "DriveMotorInSpecConfig",
-			"MotorSoarInWindField", "CollectSunSpirit", "PerformSunSpiritGearRoundTrip", "TriggerDeadeyeMode", "OpenSystemBoardWithReturn", "ResumeSystemRewardPopup", "SummonEntity", "DestroySummonedEntities", "SetupMoraleSystem", "GiantToggleModel",
-			"GiantTriggerResponse", "ActivateGiantTotalProgressNode", "RunActorCustomEvent", "RequestSystemFunction", "PlayWalkingOverlayMontage", "ChangeNpcAbpState", "CloseWalkingOverlayMontage", "SetSkillButtonEffect", "ScanEnrichmentArea", "TriggerSystemRandomPlot",
-			"SetAudioEnable", "PhoneSystemInteract", "RollBlockGetReward", "EnterMovieMode", "ExitMovieMode", "StartRoadNetworkNavigation", "SetWayOccupancyState", "SendSceneActorsEvent", "ExecBpActorFunc", "ResetPlayerPosWithPresentation",
-			"PlayerLookTowards", "DrinksRollRoleRequirement", "SetBlendAnim", "ReportTrackingEvent", "TetrisThrowBlock", "TetrisGameComplete", "TetrisTriggerDelayFall", "BossPilingRandomBuff", "BossPilingEnterNextInst", "DollGrabItemDelivery",
-			"AvgPlayRoleAction", "AvgMoveRole", "AvgFocusRole", "AvgShakeUi", "DestroyDynamicEntities", "SheriffUnlockClue", "SheriffUnlockProgress", "SheriffChangeCriminalState", "SheriffChangeCriminalIdentity", "SheriffUnlockEnding",
-			"SetSubScreenMode", "ClientSetSeasonState", "SeasonWeatherSetRotationLock", "SeasonWeatherChangeTo", "SeasonWeatherUnlockSpecial", "ToggleDragActorPlay", "SetTargetElementalAbility", "ToggleEntityElementalAbility", "CaptureElementalBox", "ChangeElementalBoxState",
-			"SetElementalBoxToTarget", "DarkTideSetMapMarkState", "OverrideAbpAnimScheme", "HandBookModifySystemProgress", "ClientExecEntityPrefabAction", "LiveSetUi", "LiveSetDanmaku", "LiveSetParam", "LiveSetSc"
+			"Log", "MoveToPos", "MoveWithSpline", "NewMoveWithSpline", "StopNewMoveWithSpline", "CharacterMoveToPoint", "PlayerMoveToPoint", "NpcMoveToPoint", "AssistCharacterMoveToPoint", "OpenSystemBoard",
+			"OpenSystemFunction", "PlayCustomSequence", "PlayerLookAt", "EntityLookAt", "EntityTurnTo", "CharacterLookAt", "PlayFlow", "PlayMovie", "PlayEffect", "PlayEffect2",
+			"RemoveEffect", "PlayMontage", "PlayRegisteredMontage", "PlayPlayerRoleMontage", "PlaySequenceData", "PlayerInput", "Prompt", "AddPlayBubble", "PlayBubble", "ClearPlayBubble",
+			"EnableAI", "RemoveFlowInteractOption", "SendNpcMail", "SetBehaviorIsPaused", "SetCameraMode", "SetEntityVisible", "SetEntityClientVisible", "SetEntityClientVisibleSave", "SetHeadIconVisible", "SetMoveSpeed",
+			"SetNumberVar", "SetPlotMode", "SetPos", "SetVar", "SetActorVar", "ShowCenterText", "ShowMessage", "ShowTalk", "ModifySceneUiSubtitle", "SimpleMove",
+			"SpawnChild", "SpawnEntity", "SyncVarToActorState", "Wait", "ModifyEntityDecoration", "AddBuffToEntity", "AddBuffToPlayer", "AddBuffToFollowShooter", "LockEntity", "UnlockEntity",
+			"SetForceLock", "SetAreaState", "SetWuYinQuState", "RemoveBuffFromEntity", "RemoveBuffFromPlayer", "SetPlayerMoveControl", "UnlockTeleportTrigger", "ChangeTeamPosition", "ClientChangeTeamPosition", "ChangeTrialCharacterTeamUi",
+			"SwitchTargetAssistCharacter", "ClaimLevelPlayReward", "ClaimDynamicEntityReward", "SetReviveRegion", "PromptQuestChapterUI", "FireBullet", "FireBulletEffect", "SetAssistCharacterPos", "SetPlayerPos", "ClientSetPlayerPos",
+			"ClientPreEnableSubLevels", "ChangeSelfEntityState", "InterludeActions", "AddBuffToTriggeredEntity", "RemoveBuffToTriggeredEntity", "DetectTrigger", "ItemFoundationMatch", "SetBattleState", "WaitBattleCondition", "SendBattleTag",
+			"UnlockSystemItem", "ClientUnlockAchievementSystemItem", "RunActions", "CommonTip", "EndCommonTip", "CommonTip2", "EnableNearbyTracking", "EnableLevelPlay", "UnLimitPlayerOperation", "LimitPlayerOperation",
+			"SetPlayerOperationRestriction", "ClientSetPlayerOperationRestriction", "LeisureInteract", "NpcLeisureInteract", "ChangePhantom", "RestorePhantom", "TakePlotPhoto", "OpenQte", "Preload", "RemovePreloadResource",
+			"ExecAlertSystemAction", "RecordDungeonEvent", "ResetLevelPlay", "SetAreaTimeState", "GetRewardByInteract", "WaitUntilLevelSequenceReachMark", "EnableKey4Func", "OpenQuickHackSystem", "GuestOperateUiAnimation", "VehicleEnter",
+			"VehicleEnterNpc", "VehicleExitPlayer", "VehicleExitNpc", "VehicleTeleport", "ClientVehicleTeleport", "VehiclePlayPassengerVoice", "VehicleWaterfallClimbing", "TeleportToAndEnterVehicle", "VehicleMoveWithPathLine", "VehicleSprint",
+			"VehicleSetSpeedImmediately", "TeleportDungeon", "SettlementDungeon", "ClaimDungeonReward", "ExitDungeon", "UnlockDungeonEntry", "FinishDungeon", "StopUiScreenEffect", "StartFlowTemplate", "BeginFlowTemplate",
+			"ChangeFlowTemplate", "SetFlowTemplate", "EndFlowTemplate", "CloseFlowTemplate", "SendAiEvent", "FadeInScreen", "FadeOutScreen", "ChangeFightTeam", "ManualOccupations", "AddTrialCharacter",
+			"UpdateTrialCharacter", "RestoreTrialCharacter", "RemoveTrialCharacter", "AddGuestCharacter", "RemoveGuestCharacter", "AddTrialFollowShooter", "RemoveTrialFollowShooter", "EnableFollowShooterAbility", "FollowShooterLeisureInteract", "ClientFollowShooterLeisureInteract",
+			"DestroyQuest", "SetCameraAnim", "RotatorEntity", "TraceSpline", "ToggleScanSplineEffect", "ChangeTimer", "ToggleTimerPauseState", "EnableSystem", "PostAkEvent", "MoveSceneItem",
+			"RotateSceneItem", "StopSceneItemMove", "ChangeLiftTarget", "HideByRangeInFlow", "ShowAllHidedGroupInFlow", "OpenSimpleGameplay", "ToggleRideFlyingCarUiGameplay", "ChangeActorTalker", "SwitchSubLevels", "SwitchDataLayers",
+			"ActivateResetPoint", "TeleportToLatestResetPoint", "SetWeather", "SetTimeLockState", "SetWeatherLockState", "AdjustPlayerCamera", "AdjustPlayerCameraGravity", "RestorePlayerCameraAdjustment", "EnterMovieCamera", "ExitMovieCamera",
+			"ResetPlayerCameraFocus", "UsePhantomSkill", "ChangePhantomFormation", "RestorePhantomFormation", "EnterOrbitalCamera", "ExitOrbitalCamera", "EnableSplineMoveModel", "SetSportsState", "PlayLevelSequence", "EnableTakePhotoClip",
+			"SetExploreState", "EnableAoiNotify", "ChangeEntityPrefabPerformance", "ModifySceneItemAttributeTag", "ClientModifyTargetTag", "ToggleMapMarkState", "FocusOnMapMark", "ToggleHighlightExploreUi", "EnableTemporaryTeleport", "SetTeleControl",
+			"ActiveAntiGravitySafePoint", "TriggerSpecificScanEffect", "SendClientEvent", "ClearFishingCabinInSaleItems", "AcceptFishingEntrust", "DestroyFishingBoat", "SlideRailStart", "SlideRailEnd", "SlidePerformStart", "BvbSendSystemEvent",
+			"BvbSendAiEvent", "BvbPlayDialog", "BvbPlayerOperationConstraint", "BvbSkipChallenge", "SetSpineAnimation", "ChangeEntityCamp", "TrapDefenseChangeMiniMap", "TrapDefensePlayerOperationConstraint", "RogueGotoNextFloor", "RogueSelectRoom",
+			"RogueActivatePortal", "RogueReceiveReward", "ExecRiskHarvestEffect", "MowingTowerGotoNextFloor", "SlashAndTowerGotoNextFloor", "RoleTowerGotoNextFloor", "DangoAbyssActivatePortal", "DangoAbyssGotoNextFloor", "DangoAbyssCreateRewardTreasureBox", "DangoAbyssReceiveReward",
+			"RoverRogueRoomFinish", "RoverRogueActivate", "RoverRogueCreateRoomReward", "EnableActor", "ModifyActorMaterial", "SpecialOpModifyActorMaterialParamBySplineProgress", "ModifyActorMedia", "ToggleAirWall", "SetDataLayerTransitions", "TriggerCameraShake",
+			"TriggerGamepadShake", "CreatePrefab", "DestroyPrefab", "ExecBattleAction", "ExecClientBattleAction", "RecoverDurability", "SetRegionConfig", "SetJigsawItem", "SetJigsawFoundation", "ResetEntity",
+			"PlayDynamicSettlement", "SetInteractionLockState", "FinishCondition", "ClearEntityVisibleTag", "SetEntityPos", "ResetEntityPos", "ServerSetPlayerPos", "FixTeleControllerPos", "CustomJson", "FixFoundationRelation",
+			"FixShowTargetRange", "TraceCurrentQuest", "ForceOccupations", "ServerForceEnableLevelPlay", "TeleportDungeonPos", "SetTimeScale", "FixGetItem", "SetAudioState", "PerformerAiSplineMove", "PerformerAiMoveTo",
+			"EnterPatrolState", "PerformAiHideSelf", "ExecResurrection", "HideSpecificEntities", "ShowSpecificEntities", "HideTargetRange", "ShowTargetRange", "HideGroup", "ShowHidedGroup", "ReignsSetPropertyVisible",
+			"ReignsChangeBackground", "ReignsChangePlayerName", "ReignsCallCard", "ReignsTriggerGuide", "ReignsAddBuff", "ReignsCheckSettle", "HonamiStoryInteractPickUp", "HonamiStoryReceiveCorruptedChestReward", "HonamiStoryActivateSafeEvacuation", "HonamiStoryGetItem",
+			"HonamiStorySetFormation", "InfrActivityUpgradeInfrastructure", "SetNpcGroupPerform", "RemoveNpcGroupPerform", "EnableEntityLookAt", "DisableEntityLookAt", "OverrideAiBehaviorTree", "RestoreAiBehaviorTree", "FlowDefineNpcGroupPerform", "SeqEventAddTagToSelf",
+			"SeqEventFireBullet", "SetMotorSpeed", "StartMotorCruise", "StopMotorCruise", "DriveMotorInSpecConfig", "MotorSoarInWindField", "CollectSunSpirit", "PerformSunSpiritGearRoundTrip", "TriggerDeadeyeMode", "OpenSystemBoardWithReturn",
+			"ResumeSystemRewardPopup", "SummonEntity", "DestroySummonedEntities", "SetupMoraleSystem", "GiantToggleModel", "GiantTriggerResponse", "ActivateGiantTotalProgressNode", "RunActorCustomEvent", "RequestSystemFunction", "PlayWalkingOverlayMontage",
+			"ChangeNpcAbpState", "CloseWalkingOverlayMontage", "SetSkillButtonEffect", "ScanEnrichmentArea", "TriggerSystemRandomPlot", "SetAudioEnable", "PhoneSystemInteract", "RollBlockGetReward", "EnterMovieMode", "ExitMovieMode",
+			"StartRoadNetworkNavigation", "SetWayOccupancyState", "SendSceneActorsEvent", "ExecBpActorFunc", "ResetPlayerPosWithPresentation", "PlayerLookTowards", "DrinksRollRoleRequirement", "SetBlendAnim", "ReportTrackingEvent", "TetrisThrowBlock",
+			"TetrisGameComplete", "TetrisTriggerDelayFall", "BossPilingRandomBuff", "BossPilingEnterNextInst", "DollGrabItemDelivery", "AvgPlayRoleAction", "AvgMoveRole", "AvgFocusRole", "AvgShakeUi", "DestroyDynamicEntities",
+			"SheriffUnlockClue", "SheriffUnlockProgress", "SheriffChangeCriminalState", "SheriffChangeCriminalIdentity", "SheriffUnlockEnding", "SetSubScreenMode", "ClientSetSeasonState", "SeasonWeatherSetRotationLock", "SeasonWeatherChangeTo", "ToggleDragActorPlay",
+			"SetTargetElementalAbility", "ToggleEntityElementalAbility", "CaptureElementalBox", "ChangeElementalBoxState", "SetElementalBoxToTarget", "OverrideAbpAnimScheme", "HandBookModifySystemProgress", "ClientExecEntityPrefabAction", "LiveSetUi", "LiveSetDanmaku",
+			"LiveSetParam", "LiveSetSc", "AdjustRadioSystem"
 		};
 	}
 
 	public static EAction[] GetValues()
 	{
-		return new EAction[419]
+		return new EAction[423]
 		{
 			EAction.Undefined,
 			EAction.Activate,
@@ -1813,6 +1830,7 @@ public static class EActionExtensions
 			EAction.CharacterMoveToPoint,
 			EAction.PlayerMoveToPoint,
 			EAction.NpcMoveToPoint,
+			EAction.AssistCharacterMoveToPoint,
 			EAction.OpenSystemBoard,
 			EAction.OpenSystemFunction,
 			EAction.PlayCustomSequence,
@@ -1827,6 +1845,7 @@ public static class EActionExtensions
 			EAction.RemoveEffect,
 			EAction.PlayMontage,
 			EAction.PlayRegisteredMontage,
+			EAction.PlayPlayerRoleMontage,
 			EAction.PlaySequenceData,
 			EAction.PlayerInput,
 			EAction.Prompt,
@@ -1872,6 +1891,8 @@ public static class EActionExtensions
 			EAction.UnlockTeleportTrigger,
 			EAction.ChangeTeamPosition,
 			EAction.ClientChangeTeamPosition,
+			EAction.ChangeTrialCharacterTeamUi,
+			EAction.SwitchTargetAssistCharacter,
 			EAction.ClaimLevelPlayReward,
 			EAction.ClaimDynamicEntityReward,
 			EAction.SetReviveRegion,
@@ -1971,6 +1992,7 @@ public static class EActionExtensions
 			EAction.EnableSystem,
 			EAction.PostAkEvent,
 			EAction.MoveSceneItem,
+			EAction.RotateSceneItem,
 			EAction.StopSceneItemMove,
 			EAction.ChangeLiftTarget,
 			EAction.HideByRangeInFlow,
@@ -2169,70 +2191,70 @@ public static class EActionExtensions
 			EAction.ClientSetSeasonState,
 			EAction.SeasonWeatherSetRotationLock,
 			EAction.SeasonWeatherChangeTo,
-			EAction.SeasonWeatherUnlockSpecial,
 			EAction.ToggleDragActorPlay,
 			EAction.SetTargetElementalAbility,
 			EAction.ToggleEntityElementalAbility,
 			EAction.CaptureElementalBox,
 			EAction.ChangeElementalBoxState,
 			EAction.SetElementalBoxToTarget,
-			EAction.DarkTideSetMapMarkState,
 			EAction.OverrideAbpAnimScheme,
 			EAction.HandBookModifySystemProgress,
 			EAction.ClientExecEntityPrefabAction,
 			EAction.LiveSetUi,
 			EAction.LiveSetDanmaku,
 			EAction.LiveSetParam,
-			EAction.LiveSetSc
+			EAction.LiveSetSc,
+			EAction.AdjustRadioSystem
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[419]
+		return new string[423]
 		{
 			"Undefined", "Activate", "AccpetCurrentQuest", "AddFlowInteractOption", "SetTime", "AwakeEntity", "CalculateVar", "RandomVar", "CallByCondition", "CallFunction",
 			"CameraLookAt", "StopCameraLookAt", "EnableHostility", "ChangeActorState", "ChangeBehaviorState", "ChangeEntityState", "ChangeNpcPerformState", "ChangeInteractOptionText", "ChangeOtherState", "ChangeRandomState",
 			"ChangeState", "Collect", "CompleteChildQuest", "Destroy", "DestroyAllChild", "DestroyEntity", "DestroySelf", "DoCalculate", "EnableFunction", "EnableClientFunction",
 			"FaceToPos", "FinishDoInteract", "FinishState", "FinishTalk", "GetItem", "DestroyQuestItem", "GuideTrigger", "CompleteGuide", "Invoke", "JumpTalk",
-			"Log", "MoveToPos", "MoveWithSpline", "NewMoveWithSpline", "StopNewMoveWithSpline", "CharacterMoveToPoint", "PlayerMoveToPoint", "NpcMoveToPoint", "OpenSystemBoard", "OpenSystemFunction",
-			"PlayCustomSequence", "PlayerLookAt", "EntityLookAt", "EntityTurnTo", "CharacterLookAt", "PlayFlow", "PlayMovie", "PlayEffect", "PlayEffect2", "RemoveEffect",
-			"PlayMontage", "PlayRegisteredMontage", "PlaySequenceData", "PlayerInput", "Prompt", "AddPlayBubble", "PlayBubble", "ClearPlayBubble", "EnableAI", "RemoveFlowInteractOption",
-			"SendNpcMail", "SetBehaviorIsPaused", "SetCameraMode", "SetEntityVisible", "SetEntityClientVisible", "SetEntityClientVisibleSave", "SetHeadIconVisible", "SetMoveSpeed", "SetNumberVar", "SetPlotMode",
-			"SetPos", "SetVar", "SetActorVar", "ShowCenterText", "ShowMessage", "ShowTalk", "ModifySceneUiSubtitle", "SimpleMove", "SpawnChild", "SpawnEntity",
-			"SyncVarToActorState", "Wait", "ModifyEntityDecoration", "AddBuffToEntity", "AddBuffToPlayer", "AddBuffToFollowShooter", "LockEntity", "UnlockEntity", "SetForceLock", "SetAreaState",
-			"SetWuYinQuState", "RemoveBuffFromEntity", "RemoveBuffFromPlayer", "SetPlayerMoveControl", "UnlockTeleportTrigger", "ChangeTeamPosition", "ClientChangeTeamPosition", "ClaimLevelPlayReward", "ClaimDynamicEntityReward", "SetReviveRegion",
-			"PromptQuestChapterUI", "FireBullet", "FireBulletEffect", "SetAssistCharacterPos", "SetPlayerPos", "ClientSetPlayerPos", "ClientPreEnableSubLevels", "ChangeSelfEntityState", "InterludeActions", "AddBuffToTriggeredEntity",
-			"RemoveBuffToTriggeredEntity", "DetectTrigger", "ItemFoundationMatch", "SetBattleState", "WaitBattleCondition", "SendBattleTag", "UnlockSystemItem", "ClientUnlockAchievementSystemItem", "RunActions", "CommonTip",
-			"EndCommonTip", "CommonTip2", "EnableNearbyTracking", "EnableLevelPlay", "UnLimitPlayerOperation", "LimitPlayerOperation", "SetPlayerOperationRestriction", "ClientSetPlayerOperationRestriction", "LeisureInteract", "NpcLeisureInteract",
-			"ChangePhantom", "RestorePhantom", "TakePlotPhoto", "OpenQte", "Preload", "RemovePreloadResource", "ExecAlertSystemAction", "RecordDungeonEvent", "ResetLevelPlay", "SetAreaTimeState",
-			"GetRewardByInteract", "WaitUntilLevelSequenceReachMark", "EnableKey4Func", "OpenQuickHackSystem", "GuestOperateUiAnimation", "VehicleEnter", "VehicleEnterNpc", "VehicleExitPlayer", "VehicleExitNpc", "VehicleTeleport",
-			"ClientVehicleTeleport", "VehiclePlayPassengerVoice", "VehicleWaterfallClimbing", "TeleportToAndEnterVehicle", "VehicleMoveWithPathLine", "VehicleSprint", "VehicleSetSpeedImmediately", "TeleportDungeon", "SettlementDungeon", "ClaimDungeonReward",
-			"ExitDungeon", "UnlockDungeonEntry", "FinishDungeon", "StopUiScreenEffect", "StartFlowTemplate", "BeginFlowTemplate", "ChangeFlowTemplate", "SetFlowTemplate", "EndFlowTemplate", "CloseFlowTemplate",
-			"SendAiEvent", "FadeInScreen", "FadeOutScreen", "ChangeFightTeam", "ManualOccupations", "AddTrialCharacter", "UpdateTrialCharacter", "RestoreTrialCharacter", "RemoveTrialCharacter", "AddGuestCharacter",
-			"RemoveGuestCharacter", "AddTrialFollowShooter", "RemoveTrialFollowShooter", "EnableFollowShooterAbility", "FollowShooterLeisureInteract", "ClientFollowShooterLeisureInteract", "DestroyQuest", "SetCameraAnim", "RotatorEntity", "TraceSpline",
-			"ToggleScanSplineEffect", "ChangeTimer", "ToggleTimerPauseState", "EnableSystem", "PostAkEvent", "MoveSceneItem", "StopSceneItemMove", "ChangeLiftTarget", "HideByRangeInFlow", "ShowAllHidedGroupInFlow",
-			"OpenSimpleGameplay", "ToggleRideFlyingCarUiGameplay", "ChangeActorTalker", "SwitchSubLevels", "SwitchDataLayers", "ActivateResetPoint", "TeleportToLatestResetPoint", "SetWeather", "SetTimeLockState", "SetWeatherLockState",
-			"AdjustPlayerCamera", "AdjustPlayerCameraGravity", "RestorePlayerCameraAdjustment", "EnterMovieCamera", "ExitMovieCamera", "ResetPlayerCameraFocus", "UsePhantomSkill", "ChangePhantomFormation", "RestorePhantomFormation", "EnterOrbitalCamera",
-			"ExitOrbitalCamera", "EnableSplineMoveModel", "SetSportsState", "PlayLevelSequence", "EnableTakePhotoClip", "SetExploreState", "EnableAoiNotify", "ChangeEntityPrefabPerformance", "ModifySceneItemAttributeTag", "ClientModifyTargetTag",
-			"ToggleMapMarkState", "FocusOnMapMark", "ToggleHighlightExploreUi", "EnableTemporaryTeleport", "SetTeleControl", "ActiveAntiGravitySafePoint", "TriggerSpecificScanEffect", "SendClientEvent", "ClearFishingCabinInSaleItems", "AcceptFishingEntrust",
-			"DestroyFishingBoat", "SlideRailStart", "SlideRailEnd", "SlidePerformStart", "BvbSendSystemEvent", "BvbSendAiEvent", "BvbPlayDialog", "BvbPlayerOperationConstraint", "BvbSkipChallenge", "SetSpineAnimation",
-			"ChangeEntityCamp", "TrapDefenseChangeMiniMap", "TrapDefensePlayerOperationConstraint", "RogueGotoNextFloor", "RogueSelectRoom", "RogueActivatePortal", "RogueReceiveReward", "ExecRiskHarvestEffect", "MowingTowerGotoNextFloor", "SlashAndTowerGotoNextFloor",
-			"RoleTowerGotoNextFloor", "DangoAbyssActivatePortal", "DangoAbyssGotoNextFloor", "DangoAbyssCreateRewardTreasureBox", "DangoAbyssReceiveReward", "RoverRogueRoomFinish", "RoverRogueActivate", "RoverRogueCreateRoomReward", "EnableActor", "ModifyActorMaterial",
-			"SpecialOpModifyActorMaterialParamBySplineProgress", "ModifyActorMedia", "ToggleAirWall", "SetDataLayerTransitions", "TriggerCameraShake", "TriggerGamepadShake", "CreatePrefab", "DestroyPrefab", "ExecBattleAction", "ExecClientBattleAction",
-			"RecoverDurability", "SetRegionConfig", "SetJigsawItem", "SetJigsawFoundation", "ResetEntity", "PlayDynamicSettlement", "SetInteractionLockState", "FinishCondition", "ClearEntityVisibleTag", "SetEntityPos",
-			"ResetEntityPos", "ServerSetPlayerPos", "FixTeleControllerPos", "CustomJson", "FixFoundationRelation", "FixShowTargetRange", "TraceCurrentQuest", "ForceOccupations", "ServerForceEnableLevelPlay", "TeleportDungeonPos",
-			"SetTimeScale", "FixGetItem", "SetAudioState", "PerformerAiSplineMove", "PerformerAiMoveTo", "EnterPatrolState", "PerformAiHideSelf", "ExecResurrection", "HideSpecificEntities", "ShowSpecificEntities",
-			"HideTargetRange", "ShowTargetRange", "HideGroup", "ShowHidedGroup", "ReignsSetPropertyVisible", "ReignsChangeBackground", "ReignsChangePlayerName", "ReignsCallCard", "ReignsTriggerGuide", "ReignsAddBuff",
-			"ReignsCheckSettle", "HonamiStoryInteractPickUp", "HonamiStoryReceiveCorruptedChestReward", "HonamiStoryActivateSafeEvacuation", "HonamiStoryGetItem", "HonamiStorySetFormation", "InfrActivityUpgradeInfrastructure", "SetNpcGroupPerform", "RemoveNpcGroupPerform", "EnableEntityLookAt",
-			"DisableEntityLookAt", "OverrideAiBehaviorTree", "RestoreAiBehaviorTree", "FlowDefineNpcGroupPerform", "SeqEventAddTagToSelf", "SeqEventFireBullet", "SetMotorSpeed", "StartMotorCruise", "StopMotorCruise", "DriveMotorInSpecConfig",
-			"MotorSoarInWindField", "CollectSunSpirit", "PerformSunSpiritGearRoundTrip", "TriggerDeadeyeMode", "OpenSystemBoardWithReturn", "ResumeSystemRewardPopup", "SummonEntity", "DestroySummonedEntities", "SetupMoraleSystem", "GiantToggleModel",
-			"GiantTriggerResponse", "ActivateGiantTotalProgressNode", "RunActorCustomEvent", "RequestSystemFunction", "PlayWalkingOverlayMontage", "ChangeNpcAbpState", "CloseWalkingOverlayMontage", "SetSkillButtonEffect", "ScanEnrichmentArea", "TriggerSystemRandomPlot",
-			"SetAudioEnable", "PhoneSystemInteract", "RollBlockGetReward", "EnterMovieMode", "ExitMovieMode", "StartRoadNetworkNavigation", "SetWayOccupancyState", "SendSceneActorsEvent", "ExecBpActorFunc", "ResetPlayerPosWithPresentation",
-			"PlayerLookTowards", "DrinksRollRoleRequirement", "SetBlendAnim", "ReportTrackingEvent", "TetrisThrowBlock", "TetrisGameComplete", "TetrisTriggerDelayFall", "BossPilingRandomBuff", "BossPilingEnterNextInst", "DollGrabItemDelivery",
-			"AvgPlayRoleAction", "AvgMoveRole", "AvgFocusRole", "AvgShakeUi", "DestroyDynamicEntities", "SheriffUnlockClue", "SheriffUnlockProgress", "SheriffChangeCriminalState", "SheriffChangeCriminalIdentity", "SheriffUnlockEnding",
-			"SetSubScreenMode", "ClientSetSeasonState", "SeasonWeatherSetRotationLock", "SeasonWeatherChangeTo", "SeasonWeatherUnlockSpecial", "ToggleDragActorPlay", "SetTargetElementalAbility", "ToggleEntityElementalAbility", "CaptureElementalBox", "ChangeElementalBoxState",
-			"SetElementalBoxToTarget", "DarkTideSetMapMarkState", "OverrideAbpAnimScheme", "HandBookModifySystemProgress", "ClientExecEntityPrefabAction", "LiveSetUi", "LiveSetDanmaku", "LiveSetParam", "LiveSetSc"
+			"Log", "MoveToPos", "MoveWithSpline", "NewMoveWithSpline", "StopNewMoveWithSpline", "CharacterMoveToPoint", "PlayerMoveToPoint", "NpcMoveToPoint", "AssistCharacterMoveToPoint", "OpenSystemBoard",
+			"OpenSystemFunction", "PlayCustomSequence", "PlayerLookAt", "EntityLookAt", "EntityTurnTo", "CharacterLookAt", "PlayFlow", "PlayMovie", "PlayEffect", "PlayEffect2",
+			"RemoveEffect", "PlayMontage", "PlayRegisteredMontage", "PlayPlayerRoleMontage", "PlaySequenceData", "PlayerInput", "Prompt", "AddPlayBubble", "PlayBubble", "ClearPlayBubble",
+			"EnableAI", "RemoveFlowInteractOption", "SendNpcMail", "SetBehaviorIsPaused", "SetCameraMode", "SetEntityVisible", "SetEntityClientVisible", "SetEntityClientVisibleSave", "SetHeadIconVisible", "SetMoveSpeed",
+			"SetNumberVar", "SetPlotMode", "SetPos", "SetVar", "SetActorVar", "ShowCenterText", "ShowMessage", "ShowTalk", "ModifySceneUiSubtitle", "SimpleMove",
+			"SpawnChild", "SpawnEntity", "SyncVarToActorState", "Wait", "ModifyEntityDecoration", "AddBuffToEntity", "AddBuffToPlayer", "AddBuffToFollowShooter", "LockEntity", "UnlockEntity",
+			"SetForceLock", "SetAreaState", "SetWuYinQuState", "RemoveBuffFromEntity", "RemoveBuffFromPlayer", "SetPlayerMoveControl", "UnlockTeleportTrigger", "ChangeTeamPosition", "ClientChangeTeamPosition", "ChangeTrialCharacterTeamUi",
+			"SwitchTargetAssistCharacter", "ClaimLevelPlayReward", "ClaimDynamicEntityReward", "SetReviveRegion", "PromptQuestChapterUI", "FireBullet", "FireBulletEffect", "SetAssistCharacterPos", "SetPlayerPos", "ClientSetPlayerPos",
+			"ClientPreEnableSubLevels", "ChangeSelfEntityState", "InterludeActions", "AddBuffToTriggeredEntity", "RemoveBuffToTriggeredEntity", "DetectTrigger", "ItemFoundationMatch", "SetBattleState", "WaitBattleCondition", "SendBattleTag",
+			"UnlockSystemItem", "ClientUnlockAchievementSystemItem", "RunActions", "CommonTip", "EndCommonTip", "CommonTip2", "EnableNearbyTracking", "EnableLevelPlay", "UnLimitPlayerOperation", "LimitPlayerOperation",
+			"SetPlayerOperationRestriction", "ClientSetPlayerOperationRestriction", "LeisureInteract", "NpcLeisureInteract", "ChangePhantom", "RestorePhantom", "TakePlotPhoto", "OpenQte", "Preload", "RemovePreloadResource",
+			"ExecAlertSystemAction", "RecordDungeonEvent", "ResetLevelPlay", "SetAreaTimeState", "GetRewardByInteract", "WaitUntilLevelSequenceReachMark", "EnableKey4Func", "OpenQuickHackSystem", "GuestOperateUiAnimation", "VehicleEnter",
+			"VehicleEnterNpc", "VehicleExitPlayer", "VehicleExitNpc", "VehicleTeleport", "ClientVehicleTeleport", "VehiclePlayPassengerVoice", "VehicleWaterfallClimbing", "TeleportToAndEnterVehicle", "VehicleMoveWithPathLine", "VehicleSprint",
+			"VehicleSetSpeedImmediately", "TeleportDungeon", "SettlementDungeon", "ClaimDungeonReward", "ExitDungeon", "UnlockDungeonEntry", "FinishDungeon", "StopUiScreenEffect", "StartFlowTemplate", "BeginFlowTemplate",
+			"ChangeFlowTemplate", "SetFlowTemplate", "EndFlowTemplate", "CloseFlowTemplate", "SendAiEvent", "FadeInScreen", "FadeOutScreen", "ChangeFightTeam", "ManualOccupations", "AddTrialCharacter",
+			"UpdateTrialCharacter", "RestoreTrialCharacter", "RemoveTrialCharacter", "AddGuestCharacter", "RemoveGuestCharacter", "AddTrialFollowShooter", "RemoveTrialFollowShooter", "EnableFollowShooterAbility", "FollowShooterLeisureInteract", "ClientFollowShooterLeisureInteract",
+			"DestroyQuest", "SetCameraAnim", "RotatorEntity", "TraceSpline", "ToggleScanSplineEffect", "ChangeTimer", "ToggleTimerPauseState", "EnableSystem", "PostAkEvent", "MoveSceneItem",
+			"RotateSceneItem", "StopSceneItemMove", "ChangeLiftTarget", "HideByRangeInFlow", "ShowAllHidedGroupInFlow", "OpenSimpleGameplay", "ToggleRideFlyingCarUiGameplay", "ChangeActorTalker", "SwitchSubLevels", "SwitchDataLayers",
+			"ActivateResetPoint", "TeleportToLatestResetPoint", "SetWeather", "SetTimeLockState", "SetWeatherLockState", "AdjustPlayerCamera", "AdjustPlayerCameraGravity", "RestorePlayerCameraAdjustment", "EnterMovieCamera", "ExitMovieCamera",
+			"ResetPlayerCameraFocus", "UsePhantomSkill", "ChangePhantomFormation", "RestorePhantomFormation", "EnterOrbitalCamera", "ExitOrbitalCamera", "EnableSplineMoveModel", "SetSportsState", "PlayLevelSequence", "EnableTakePhotoClip",
+			"SetExploreState", "EnableAoiNotify", "ChangeEntityPrefabPerformance", "ModifySceneItemAttributeTag", "ClientModifyTargetTag", "ToggleMapMarkState", "FocusOnMapMark", "ToggleHighlightExploreUi", "EnableTemporaryTeleport", "SetTeleControl",
+			"ActiveAntiGravitySafePoint", "TriggerSpecificScanEffect", "SendClientEvent", "ClearFishingCabinInSaleItems", "AcceptFishingEntrust", "DestroyFishingBoat", "SlideRailStart", "SlideRailEnd", "SlidePerformStart", "BvbSendSystemEvent",
+			"BvbSendAiEvent", "BvbPlayDialog", "BvbPlayerOperationConstraint", "BvbSkipChallenge", "SetSpineAnimation", "ChangeEntityCamp", "TrapDefenseChangeMiniMap", "TrapDefensePlayerOperationConstraint", "RogueGotoNextFloor", "RogueSelectRoom",
+			"RogueActivatePortal", "RogueReceiveReward", "ExecRiskHarvestEffect", "MowingTowerGotoNextFloor", "SlashAndTowerGotoNextFloor", "RoleTowerGotoNextFloor", "DangoAbyssActivatePortal", "DangoAbyssGotoNextFloor", "DangoAbyssCreateRewardTreasureBox", "DangoAbyssReceiveReward",
+			"RoverRogueRoomFinish", "RoverRogueActivate", "RoverRogueCreateRoomReward", "EnableActor", "ModifyActorMaterial", "SpecialOpModifyActorMaterialParamBySplineProgress", "ModifyActorMedia", "ToggleAirWall", "SetDataLayerTransitions", "TriggerCameraShake",
+			"TriggerGamepadShake", "CreatePrefab", "DestroyPrefab", "ExecBattleAction", "ExecClientBattleAction", "RecoverDurability", "SetRegionConfig", "SetJigsawItem", "SetJigsawFoundation", "ResetEntity",
+			"PlayDynamicSettlement", "SetInteractionLockState", "FinishCondition", "ClearEntityVisibleTag", "SetEntityPos", "ResetEntityPos", "ServerSetPlayerPos", "FixTeleControllerPos", "CustomJson", "FixFoundationRelation",
+			"FixShowTargetRange", "TraceCurrentQuest", "ForceOccupations", "ServerForceEnableLevelPlay", "TeleportDungeonPos", "SetTimeScale", "FixGetItem", "SetAudioState", "PerformerAiSplineMove", "PerformerAiMoveTo",
+			"EnterPatrolState", "PerformAiHideSelf", "ExecResurrection", "HideSpecificEntities", "ShowSpecificEntities", "HideTargetRange", "ShowTargetRange", "HideGroup", "ShowHidedGroup", "ReignsSetPropertyVisible",
+			"ReignsChangeBackground", "ReignsChangePlayerName", "ReignsCallCard", "ReignsTriggerGuide", "ReignsAddBuff", "ReignsCheckSettle", "HonamiStoryInteractPickUp", "HonamiStoryReceiveCorruptedChestReward", "HonamiStoryActivateSafeEvacuation", "HonamiStoryGetItem",
+			"HonamiStorySetFormation", "InfrActivityUpgradeInfrastructure", "SetNpcGroupPerform", "RemoveNpcGroupPerform", "EnableEntityLookAt", "DisableEntityLookAt", "OverrideAiBehaviorTree", "RestoreAiBehaviorTree", "FlowDefineNpcGroupPerform", "SeqEventAddTagToSelf",
+			"SeqEventFireBullet", "SetMotorSpeed", "StartMotorCruise", "StopMotorCruise", "DriveMotorInSpecConfig", "MotorSoarInWindField", "CollectSunSpirit", "PerformSunSpiritGearRoundTrip", "TriggerDeadeyeMode", "OpenSystemBoardWithReturn",
+			"ResumeSystemRewardPopup", "SummonEntity", "DestroySummonedEntities", "SetupMoraleSystem", "GiantToggleModel", "GiantTriggerResponse", "ActivateGiantTotalProgressNode", "RunActorCustomEvent", "RequestSystemFunction", "PlayWalkingOverlayMontage",
+			"ChangeNpcAbpState", "CloseWalkingOverlayMontage", "SetSkillButtonEffect", "ScanEnrichmentArea", "TriggerSystemRandomPlot", "SetAudioEnable", "PhoneSystemInteract", "RollBlockGetReward", "EnterMovieMode", "ExitMovieMode",
+			"StartRoadNetworkNavigation", "SetWayOccupancyState", "SendSceneActorsEvent", "ExecBpActorFunc", "ResetPlayerPosWithPresentation", "PlayerLookTowards", "DrinksRollRoleRequirement", "SetBlendAnim", "ReportTrackingEvent", "TetrisThrowBlock",
+			"TetrisGameComplete", "TetrisTriggerDelayFall", "BossPilingRandomBuff", "BossPilingEnterNextInst", "DollGrabItemDelivery", "AvgPlayRoleAction", "AvgMoveRole", "AvgFocusRole", "AvgShakeUi", "DestroyDynamicEntities",
+			"SheriffUnlockClue", "SheriffUnlockProgress", "SheriffChangeCriminalState", "SheriffChangeCriminalIdentity", "SheriffUnlockEnding", "SetSubScreenMode", "ClientSetSeasonState", "SeasonWeatherSetRotationLock", "SeasonWeatherChangeTo", "ToggleDragActorPlay",
+			"SetTargetElementalAbility", "ToggleEntityElementalAbility", "CaptureElementalBox", "ChangeElementalBoxState", "SetElementalBoxToTarget", "OverrideAbpAnimScheme", "HandBookModifySystemProgress", "ClientExecEntityPrefabAction", "LiveSetUi", "LiveSetDanmaku",
+			"LiveSetParam", "LiveSetSc", "AdjustRadioSystem"
 		};
 	}
 }

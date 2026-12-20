@@ -91,7 +91,7 @@ public class QuickChatView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ChatRoom joinedChatRoom = ChatModel.Instance.GetJoinedChatRoom();
 		if (joinedChatRoom == null)
 		{
-			Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "当前没有加入任何一个聊天室", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "当前没有加入任何一个聊天室", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (joinedChatRoom is PrivateChatRoom privateChatRoom)
@@ -99,7 +99,7 @@ public class QuickChatView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			int targetPlayerId = privateChatRoom.GetTargetPlayerId();
 			if (targetPlayerId == 0)
 			{
-				Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
+				Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
 				return;
 			}
 		}
@@ -125,7 +125,7 @@ public class QuickChatView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ChatRoom joinedChatRoom = ChatModel.Instance.GetJoinedChatRoom();
 		if (joinedChatRoom == null)
 		{
-			Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "当前没有加入任何一个聊天室", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "当前没有加入任何一个聊天室", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		double lastTimeStamp = joinedChatRoom.GetLastTimeStamp();
@@ -138,7 +138,7 @@ public class QuickChatView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			int targetPlayerId = privateChatRoom.GetTargetPlayerId();
 			if (targetPlayerId == 0)
 			{
-				Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
+				Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
 			}
 			else if (FriendModel.Instance.HasBlockedPlayer(targetPlayerId))
 			{

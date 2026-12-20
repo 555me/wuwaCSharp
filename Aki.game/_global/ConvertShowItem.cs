@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using CSharpScript.Game.Module.Common.MediumItemGrid;
+using CSharpScript.Game.Module.Item;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
@@ -33,7 +35,14 @@ internal class ConvertShowItem : UiPanelBase
 
 	private CommonItemSmallItemGrid OnGridProxyCreate()
 	{
-		return new CommonItemSmallItemGrid();
+		CommonItemSmallItemGrid commonItemSmallItemGrid = new CommonItemSmallItemGrid();
+		commonItemSmallItemGrid.SetAllowClickBack(isAllow: false);
+		commonItemSmallItemGrid.BindOnExtendToggleClicked((MediumItemGridExtendCallback callback) =>
+		{
+			TItem tItem = (TItem)callback.Data;
+			ItemController.Instance.OpenItemTipsByItemId(tItem.ItemData.ItemId, canSkip: false);
+		});
+		return commonItemSmallItemGrid;
 	}
 
 	public void Refresh(string title, IReadOnlyList<TItem> itemList)

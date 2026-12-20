@@ -13,9 +13,9 @@ public sealed class RogueTowerTrialSelectBossNotify : IMessage<RogueTowerTrialSe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BossInfosFieldNumber = 12;
+	public const int BossInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<RogueTowerTrialBossInfo> _repeated_bossInfos_codec = FieldCodec.ForMessage<RogueTowerTrialBossInfo>(98u, RogueTowerTrialBossInfo.Parser);
+	private static readonly FieldCodec<RogueTowerTrialBossInfo> _repeated_bossInfos_codec = FieldCodec.ForMessage<RogueTowerTrialBossInfo>(82u, RogueTowerTrialBossInfo.Parser);
 
 	private readonly RepeatedField<RogueTowerTrialBossInfo> bossInfos_ = new RepeatedField<RogueTowerTrialBossInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RogueTowerTrialSelectBossNotify : IMessage<RogueTowerTrialSe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

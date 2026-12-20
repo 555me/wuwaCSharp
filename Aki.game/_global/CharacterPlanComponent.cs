@@ -95,7 +95,7 @@ public class CharacterPlanComponent : EntityComponent
 		VarComponent component = TdUtils.GetComponent<VarComponent>(((IEntityBase)pbEntityInitData).ComponentsData, (EConfigComponent)32);
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)96, (ELogAuthor)43, "实体未勾选VarComponent组件，请检查是否确定不使用配置变量。", new ReadOnlySpan<(string, object)>(("实体ID", (object)ConfigId)));
+			Log.Instance.Warn((ELogModule)98, (ELogAuthor)43, "实体未勾选VarComponent组件，请检查是否确定不使用配置变量。", new ReadOnlySpan<(string, object)>(("实体ID", (object)ConfigId)));
 			return true;
 		}
 		foreach (VarDefine var in component.Vars)
@@ -215,7 +215,7 @@ public class CharacterPlanComponent : EntityComponent
 			buffer[0] = ("entity", ((object)this).GetType().Name);
 			buffer[1] = ("PbDataId", ConfigId);
 			buffer[2] = ("Key", key);
-			instance.Warn((ELogModule)96, (ELogAuthor)51, "[CharacterPlanComponent] 重复使用关闭Ai的Key", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)98, (ELogAuthor)51, "[CharacterPlanComponent] 重复使用关闭Ai的Key", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		int value = DisableAiHandle.Disable(key, ((object)this).GetType().Name);

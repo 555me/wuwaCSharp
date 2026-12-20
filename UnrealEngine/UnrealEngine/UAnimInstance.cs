@@ -9,7 +9,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.AnimInstance")]
-[UnrealStructLayout(2176, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2176)]
+[UnrealStructLayout(2224, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2224)]
 public class UAnimInstance : UObject, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 4)]

@@ -11,15 +11,15 @@ public sealed class KurotatoChestRewardNotify : IMessage<KurotatoChestRewardNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdFieldNumber = 3;
+	public const int ItemIdFieldNumber = 5;
 
 	private int itemId_;
 
-	public const int SoldPriceFieldNumber = 10;
+	public const int SoldPriceFieldNumber = 11;
 
 	private int soldPrice_;
 
-	public const int RewardIndexFieldNumber = 6;
+	public const int RewardIndexFieldNumber = 8;
 
 	private int rewardIndex_;
 
@@ -207,17 +207,17 @@ public sealed class KurotatoChestRewardNotify : IMessage<KurotatoChestRewardNoti
 	{
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ItemId);
 		}
 		if (RewardIndex != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(RewardIndex);
 		}
 		if (SoldPrice != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(SoldPrice);
 		}
 		if (TotalRewardCount != 0)
@@ -304,13 +304,13 @@ public sealed class KurotatoChestRewardNotify : IMessage<KurotatoChestRewardNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
 				ItemId = input.ReadInt32();
 				break;
-			case 48u:
+			case 64u:
 				RewardIndex = input.ReadInt32();
 				break;
-			case 80u:
+			case 88u:
 				SoldPrice = input.ReadInt32();
 				break;
 			case 112u:

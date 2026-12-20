@@ -43,7 +43,7 @@ public class PhantomArenaStartView : UiViewBase, IUiViewResource
 		int round = PhantomArenaBattleModel.Instance.Round;
 		LguiUtil.Instance.SetLocalTextNew(GetText(1), Data.ContentTextId);
 		LguiUtil.Instance.SetLocalTextNew(GetText(0), "PhantomBattle_1030", new _003C_003Ez__ReadOnlySingleElementList<object>(round));
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "回合开始", new ReadOnlySpan<(string, object)>(("回合数", (object)round)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "回合开始", new ReadOnlySpan<(string, object)>(("回合数", (object)round)));
 		Handle = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 		{
 			RemoveHandle();

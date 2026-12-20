@@ -11,65 +11,81 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DamageIdFieldNumber = 12;
+	public const int DamageIdFieldNumber = 235;
 
 	private long damageId_;
 
-	public const int AttackerEntityIdFieldNumber = 10;
+	public const int AttackerEntityIdFieldNumber = 17;
 
 	private long attackerEntityId_;
 
-	public const int TargetEntityIdFieldNumber = 2;
+	public const int TargetEntityIdFieldNumber = 39;
 
 	private long targetEntityId_;
 
-	public const int DamageFieldNumber = 7;
+	public const int DamageFieldNumber = 176;
 
 	private int damage_;
 
-	public const int PartIdFieldNumber = 11;
+	public const int PartIdFieldNumber = 46;
 
 	private int partId_;
 
-	public const int IsCritFieldNumber = 3;
+	public const int IsCritFieldNumber = 246;
 
 	private bool isCrit_;
 
-	public const int KilledTargetFieldNumber = 14;
+	public const int KilledTargetFieldNumber = 250;
 
 	private bool killedTarget_;
 
-	public const int ShieldCoverDamageFieldNumber = 6;
+	public const int ShieldCoverDamageFieldNumber = 93;
 
 	private int shieldCoverDamage_;
 
-	public const int SkillLevelFieldNumber = 13;
+	public const int SkillLevelFieldNumber = 2;
 
 	private int skillLevel_;
 
-	public const int DamageContextFieldNumber = 5;
+	public const int DamageContextFieldNumber = 202;
 
 	private DamageContext damageContext_;
 
-	public const int ImmuneTypeFieldNumber = 15;
+	public const int ImmuneTypeFieldNumber = 110;
 
 	private EDamageImmune immuneType_;
 
-	public const int ElementTypeFieldNumber = 4;
+	public const int ElementTypeFieldNumber = 86;
 
 	private int elementType_;
 
-	public const int ChangeLifeFieldNumber = 1;
+	public const int ChangeLifeFieldNumber = 195;
 
 	private int changeLife_;
 
-	public const int ChangeWeaknessFieldNumber = 9;
+	public const int ChangeWeaknessFieldNumber = 158;
 
 	private int changeWeakness_;
 
-	public const int KillerEntityIdFieldNumber = 8;
+	public const int KillerEntityIdFieldNumber = 14;
 
 	private long killerEntityId_;
+
+	public const int ElementDamageFieldNumber = 227;
+
+	private int elementDamage_;
+
+	public const int ElementDamageAtkIdFieldNumber = 99;
+
+	private EAttributeType elementDamageAtkId_;
+
+	public const int DamageAtkIdFieldNumber = 43;
+
+	private EAttributeType damageAtkId_;
+
+	public const int IsExecuteKillAmplifyFieldNumber = 150;
+
+	private bool isExecuteKillAmplify_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -289,6 +305,62 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int ElementDamage
+	{
+		get
+		{
+			return elementDamage_;
+		}
+		set
+		{
+			elementDamage_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public EAttributeType ElementDamageAtkId
+	{
+		get
+		{
+			return elementDamageAtkId_;
+		}
+		set
+		{
+			elementDamageAtkId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public EAttributeType DamageAtkId
+	{
+		get
+		{
+			return damageAtkId_;
+		}
+		set
+		{
+			damageAtkId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool IsExecuteKillAmplify
+	{
+		get
+		{
+			return isExecuteKillAmplify_;
+		}
+		set
+		{
+			isExecuteKillAmplify_ = value;
+		}
+	}
+
 	public static DamageExecuteNotify Create()
 	{
 		return new DamageExecuteNotify();
@@ -320,6 +392,10 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 		changeLife_ = other.changeLife_;
 		changeWeakness_ = other.changeWeakness_;
 		killerEntityId_ = other.killerEntityId_;
+		elementDamage_ = other.elementDamage_;
+		elementDamageAtkId_ = other.elementDamageAtkId_;
+		damageAtkId_ = other.damageAtkId_;
+		isExecuteKillAmplify_ = other.isExecuteKillAmplify_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -409,6 +485,22 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 		{
 			return false;
 		}
+		if (ElementDamage != other.ElementDamage)
+		{
+			return false;
+		}
+		if (ElementDamageAtkId != other.ElementDamageAtkId)
+		{
+			return false;
+		}
+		if (DamageAtkId != other.DamageAtkId)
+		{
+			return false;
+		}
+		if (IsExecuteKillAmplify != other.IsExecuteKillAmplify)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -477,6 +569,22 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 		{
 			num ^= KillerEntityId.GetHashCode();
 		}
+		if (ElementDamage != 0)
+		{
+			num ^= ElementDamage.GetHashCode();
+		}
+		if (ElementDamageAtkId != EAttributeType.None)
+		{
+			num ^= ElementDamageAtkId.GetHashCode();
+		}
+		if (DamageAtkId != EAttributeType.None)
+		{
+			num ^= DamageAtkId.GetHashCode();
+		}
+		if (IsExecuteKillAmplify)
+		{
+			num ^= IsExecuteKillAmplify.GetHashCode();
+		}
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -502,80 +610,100 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChangeLife != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ChangeLife);
-		}
-		if (TargetEntityId != 0L)
+		if (SkillLevel != 0)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt64(TargetEntityId);
-		}
-		if (IsCrit)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(IsCrit);
-		}
-		if (ElementType != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(ElementType);
-		}
-		if (damageContext_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)DamageContext);
-		}
-		if (ShieldCoverDamage != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(ShieldCoverDamage);
-		}
-		if (Damage != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Damage);
+			output.WriteInt32(SkillLevel);
 		}
 		if (KillerEntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(KillerEntityId);
-		}
-		if (ChangeWeakness != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ChangeWeakness);
 		}
 		if (AttackerEntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)136, (byte)1);
 			output.WriteInt64(AttackerEntityId);
+		}
+		if (TargetEntityId != 0L)
+		{
+			output.WriteRawTag((byte)184, (byte)2);
+			output.WriteInt64(TargetEntityId);
+		}
+		if (DamageAtkId != EAttributeType.None)
+		{
+			output.WriteRawTag((byte)216, (byte)2);
+			output.WriteEnum((int)DamageAtkId);
 		}
 		if (PartId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)240, (byte)2);
 			output.WriteInt32(PartId);
 		}
-		if (DamageId != 0L)
+		if (ElementType != 0)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(DamageId);
+			output.WriteRawTag((byte)176, (byte)5);
+			output.WriteInt32(ElementType);
 		}
-		if (SkillLevel != 0)
+		if (ShieldCoverDamage != 0)
 		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(SkillLevel);
+			output.WriteRawTag((byte)232, (byte)5);
+			output.WriteInt32(ShieldCoverDamage);
 		}
-		if (KilledTarget)
+		if (ElementDamageAtkId != EAttributeType.None)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(KilledTarget);
+			output.WriteRawTag((byte)152, (byte)6);
+			output.WriteEnum((int)ElementDamageAtkId);
 		}
 		if (ImmuneType != EDamageImmune.Default)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)240, (byte)6);
 			output.WriteEnum((int)ImmuneType);
+		}
+		if (IsExecuteKillAmplify)
+		{
+			output.WriteRawTag((byte)176, (byte)9);
+			output.WriteBool(IsExecuteKillAmplify);
+		}
+		if (ChangeWeakness != 0)
+		{
+			output.WriteRawTag((byte)240, (byte)9);
+			output.WriteInt32(ChangeWeakness);
+		}
+		if (Damage != 0)
+		{
+			output.WriteRawTag((byte)128, (byte)11);
+			output.WriteInt32(Damage);
+		}
+		if (ChangeLife != 0)
+		{
+			output.WriteRawTag((byte)152, (byte)12);
+			output.WriteInt32(ChangeLife);
+		}
+		if (damageContext_ != null)
+		{
+			output.WriteRawTag((byte)210, (byte)12);
+			output.WriteMessage((IMessage)(object)DamageContext);
+		}
+		if (ElementDamage != 0)
+		{
+			output.WriteRawTag((byte)152, (byte)14);
+			output.WriteInt32(ElementDamage);
+		}
+		if (DamageId != 0L)
+		{
+			output.WriteRawTag((byte)216, (byte)14);
+			output.WriteInt64(DamageId);
+		}
+		if (IsCrit)
+		{
+			output.WriteRawTag((byte)176, (byte)15);
+			output.WriteBool(IsCrit);
+		}
+		if (KilledTarget)
+		{
+			output.WriteRawTag((byte)208, (byte)15);
+			output.WriteBool(KilledTarget);
 		}
 		if (_unknownFields != null)
 		{
@@ -590,35 +718,35 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 		int num = 0;
 		if (DamageId != 0L)
 		{
-			num += 1 + CodedOutputStream.ComputeInt64Size(DamageId);
+			num += 2 + CodedOutputStream.ComputeInt64Size(DamageId);
 		}
 		if (AttackerEntityId != 0L)
 		{
-			num += 1 + CodedOutputStream.ComputeInt64Size(AttackerEntityId);
+			num += 2 + CodedOutputStream.ComputeInt64Size(AttackerEntityId);
 		}
 		if (TargetEntityId != 0L)
 		{
-			num += 1 + CodedOutputStream.ComputeInt64Size(TargetEntityId);
+			num += 2 + CodedOutputStream.ComputeInt64Size(TargetEntityId);
 		}
 		if (Damage != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(Damage);
+			num += 2 + CodedOutputStream.ComputeInt32Size(Damage);
 		}
 		if (PartId != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(PartId);
+			num += 2 + CodedOutputStream.ComputeInt32Size(PartId);
 		}
 		if (IsCrit)
 		{
-			num += 2;
+			num += 3;
 		}
 		if (KilledTarget)
 		{
-			num += 2;
+			num += 3;
 		}
 		if (ShieldCoverDamage != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(ShieldCoverDamage);
+			num += 2 + CodedOutputStream.ComputeInt32Size(ShieldCoverDamage);
 		}
 		if (SkillLevel != 0)
 		{
@@ -626,27 +754,43 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 		}
 		if (damageContext_ != null)
 		{
-			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)DamageContext);
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)DamageContext);
 		}
 		if (ImmuneType != EDamageImmune.Default)
 		{
-			num += 1 + CodedOutputStream.ComputeEnumSize((int)ImmuneType);
+			num += 2 + CodedOutputStream.ComputeEnumSize((int)ImmuneType);
 		}
 		if (ElementType != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(ElementType);
+			num += 2 + CodedOutputStream.ComputeInt32Size(ElementType);
 		}
 		if (ChangeLife != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(ChangeLife);
+			num += 2 + CodedOutputStream.ComputeInt32Size(ChangeLife);
 		}
 		if (ChangeWeakness != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(ChangeWeakness);
+			num += 2 + CodedOutputStream.ComputeInt32Size(ChangeWeakness);
 		}
 		if (KillerEntityId != 0L)
 		{
 			num += 1 + CodedOutputStream.ComputeInt64Size(KillerEntityId);
+		}
+		if (ElementDamage != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeInt32Size(ElementDamage);
+		}
+		if (ElementDamageAtkId != EAttributeType.None)
+		{
+			num += 2 + CodedOutputStream.ComputeEnumSize((int)ElementDamageAtkId);
+		}
+		if (DamageAtkId != EAttributeType.None)
+		{
+			num += 2 + CodedOutputStream.ComputeEnumSize((int)DamageAtkId);
+		}
+		if (IsExecuteKillAmplify)
+		{
+			num += 3;
 		}
 		if (_unknownFields != null)
 		{
@@ -727,6 +871,22 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 		{
 			KillerEntityId = other.KillerEntityId;
 		}
+		if (other.ElementDamage != 0)
+		{
+			ElementDamage = other.ElementDamage;
+		}
+		if (other.ElementDamageAtkId != EAttributeType.None)
+		{
+			ElementDamageAtkId = other.ElementDamageAtkId;
+		}
+		if (other.DamageAtkId != EAttributeType.None)
+		{
+			DamageAtkId = other.DamageAtkId;
+		}
+		if (other.IsExecuteKillAmplify)
+		{
+			IsExecuteKillAmplify = other.IsExecuteKillAmplify;
+		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
@@ -749,54 +909,66 @@ public sealed class DamageExecuteNotify : IMessage<DamageExecuteNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ChangeLife = input.ReadInt32();
-				break;
 			case 16u:
+				SkillLevel = input.ReadInt32();
+				break;
+			case 112u:
+				KillerEntityId = input.ReadInt64();
+				break;
+			case 136u:
+				AttackerEntityId = input.ReadInt64();
+				break;
+			case 312u:
 				TargetEntityId = input.ReadInt64();
 				break;
-			case 24u:
-				IsCrit = input.ReadBool();
+			case 344u:
+				DamageAtkId = (EAttributeType)input.ReadEnum();
 				break;
-			case 32u:
+			case 368u:
+				PartId = input.ReadInt32();
+				break;
+			case 688u:
 				ElementType = input.ReadInt32();
 				break;
-			case 42u:
+			case 744u:
+				ShieldCoverDamage = input.ReadInt32();
+				break;
+			case 792u:
+				ElementDamageAtkId = (EAttributeType)input.ReadEnum();
+				break;
+			case 880u:
+				ImmuneType = (EDamageImmune)input.ReadEnum();
+				break;
+			case 1200u:
+				IsExecuteKillAmplify = input.ReadBool();
+				break;
+			case 1264u:
+				ChangeWeakness = input.ReadInt32();
+				break;
+			case 1408u:
+				Damage = input.ReadInt32();
+				break;
+			case 1560u:
+				ChangeLife = input.ReadInt32();
+				break;
+			case 1618u:
 				if (damageContext_ == null)
 				{
 					DamageContext = new DamageContext();
 				}
 				input.ReadMessage((IMessage)(object)DamageContext);
 				break;
-			case 48u:
-				ShieldCoverDamage = input.ReadInt32();
+			case 1816u:
+				ElementDamage = input.ReadInt32();
 				break;
-			case 56u:
-				Damage = input.ReadInt32();
-				break;
-			case 64u:
-				KillerEntityId = input.ReadInt64();
-				break;
-			case 72u:
-				ChangeWeakness = input.ReadInt32();
-				break;
-			case 80u:
-				AttackerEntityId = input.ReadInt64();
-				break;
-			case 88u:
-				PartId = input.ReadInt32();
-				break;
-			case 96u:
+			case 1880u:
 				DamageId = input.ReadInt64();
 				break;
-			case 104u:
-				SkillLevel = input.ReadInt32();
+			case 1968u:
+				IsCrit = input.ReadBool();
 				break;
-			case 112u:
+			case 2000u:
 				KilledTarget = input.ReadBool();
-				break;
-			case 120u:
-				ImmuneType = (EDamageImmune)input.ReadEnum();
 				break;
 			}
 		}

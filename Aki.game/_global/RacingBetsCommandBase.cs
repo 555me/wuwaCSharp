@@ -46,7 +46,7 @@ public abstract class RacingBetsCommandBase : IDangoDungeonCommand, IStaticVaria
 					buffer[0] = ("CommandInfo", racingBetsCommandBase.LogInfo());
 					buffer[1] = ("CommandIndex", racingBetsCommandBase.CommandIndex);
 					buffer[2] = ("CommandType", racingBetsCommandBase.CommandType);
-					instance.Info((ELogModule)240, (ELogAuthor)59, "Command Start", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)243, (ELogAuthor)59, "Command Start", (ReadOnlySpan<(string, object)>)buffer);
 					racingBetsCommandBase.OnActive();
 					UniTask val = racingBetsCommandBase.OnExecute();
 					val2 = val.GetAwaiter();
@@ -70,7 +70,7 @@ public abstract class RacingBetsCommandBase : IDangoDungeonCommand, IStaticVaria
 				buffer2[0] = ("CommandInfo", racingBetsCommandBase.LogInfo());
 				buffer2[1] = ("CommandIndex", racingBetsCommandBase.CommandIndex);
 				buffer2[2] = ("CommandType", racingBetsCommandBase.CommandType);
-				instance2.Info((ELogModule)240, (ELogAuthor)59, "Command Finish", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)243, (ELogAuthor)59, "Command Finish", (ReadOnlySpan<(string, object)>)buffer2);
 				racingBetsCommandBase.OnDeActive();
 			}
 			catch (Exception exception)

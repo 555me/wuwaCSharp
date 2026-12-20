@@ -681,8 +681,12 @@ public class MotorcycleInputComponent : VehicleInputComponent
 
 	public override void ExecuteInputCommand(InputCommand inputCommand, string context)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		SInputCommand command = inputCommand.Command;
+		ExecuteInputCommandInternal(inputCommand.Command, context);
+	}
+
+	protected override void ExecuteInputCommandInternal(SInputCommand command, string context)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		switch (TEnumAsByte<ECommandType>.op_Implicit(command.CommandType))
 		{
 		case 4:

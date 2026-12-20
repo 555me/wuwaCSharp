@@ -34,11 +34,6 @@ public struct ICustomAlertValue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICustomAlertValue GetRootAsICustomAlertValue(ByteBuffer _bb)
 	{
 		return GetRootAsICustomAlertValue(_bb, default);
@@ -60,60 +55,5 @@ public struct ICustomAlertValue : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICustomAlertValue> CreateICustomAlertValue(FlatBufferBuilder builder, EValueChangeType Type = EValueChangeType.AddOrSub, float CustomValue = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCustomValue(builder, CustomValue);
-		AddType(builder, Type);
-		return EndICustomAlertValue(builder);
-	}
-
-	public static void StartICustomAlertValue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EValueChangeType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCustomValue(FlatBufferBuilder builder, float customValue)
-	{
-		builder.AddFloat(1, customValue, 0.0);
-	}
-
-	public static Offset<ICustomAlertValue> EndICustomAlertValue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICustomAlertValue>(builder.EndTable());
-	}
-
-	public ICustomAlertValueT UnPack()
-	{
-		ICustomAlertValueT customAlertValueT = new ICustomAlertValueT();
-		UnPackTo(customAlertValueT);
-		return customAlertValueT;
-	}
-
-	public void UnPackTo(ICustomAlertValueT _o)
-	{
-		_o.Type = Type;
-		_o.CustomValue = CustomValue;
-	}
-
-	public static Offset<ICustomAlertValue> Pack(FlatBufferBuilder builder, ICustomAlertValueT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICustomAlertValue(builder, _o.Type, _o.CustomValue);
 	}
 }

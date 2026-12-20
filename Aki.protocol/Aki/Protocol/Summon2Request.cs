@@ -11,15 +11,15 @@ public sealed class Summon2Request : IMessage<Summon2Request>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SummonerEntityIdFieldNumber = 4;
+	public const int SummonerEntityIdFieldNumber = 14;
 
 	private long summonerEntityId_;
 
-	public const int SummonInfoFieldNumber = 14;
+	public const int SummonInfoFieldNumber = 8;
 
 	private SummonRequestInfo summonInfo_;
 
-	public const int VersionFieldNumber = 7;
+	public const int VersionFieldNumber = 4;
 
 	private int version_;
 
@@ -178,20 +178,20 @@ public sealed class Summon2Request : IMessage<Summon2Request>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SummonerEntityId != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(SummonerEntityId);
-		}
 		if (Version != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Version);
 		}
 		if (summonInfo_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)SummonInfo);
+		}
+		if (SummonerEntityId != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(SummonerEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -270,17 +270,17 @@ public sealed class Summon2Request : IMessage<Summon2Request>, IMessage, IEquata
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				SummonerEntityId = input.ReadInt64();
-				break;
-			case 56u:
 				Version = input.ReadInt32();
 				break;
-			case 114u:
+			case 66u:
 				if (summonInfo_ == null)
 				{
 					SummonInfo = new SummonRequestInfo();
 				}
 				input.ReadMessage((IMessage)(object)SummonInfo);
+				break;
+			case 112u:
+				SummonerEntityId = input.ReadInt64();
 				break;
 			}
 		}

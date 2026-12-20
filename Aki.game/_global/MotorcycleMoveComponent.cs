@@ -411,7 +411,7 @@ public class MotorcycleMoveComponent : VehicleMoveComponent
 				if (CurrentMoveBuffInternal > 0)
 				{
 					BuffComp?.RemoveBuff(CurrentMoveBuffInternal, -1, "摩托移动buff");
-					Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, $"MotorMoveBuff RemoveBuff {CurrentMoveBuffInternal}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, $"MotorMoveBuff RemoveBuff {CurrentMoveBuffInternal}", default(ReadOnlySpan<(string, object)>));
 				}
 				CurrentMoveBuffInternal = value;
 				if (CurrentMoveBuffInternal > 0)
@@ -421,7 +421,7 @@ public class MotorcycleMoveComponent : VehicleMoveComponent
 						InstigatorId = BuffComp.CreatureDataId,
 						Reason = "摩托移动buff"
 					});
-					Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, $"MotorMoveBuff AddBuff {CurrentMoveBuffInternal}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, $"MotorMoveBuff AddBuff {CurrentMoveBuffInternal}", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 		}
@@ -553,7 +553,7 @@ public class MotorcycleMoveComponent : VehicleMoveComponent
 		{
 			vehicleMovement.ResetMotorcycle();
 		}
-		Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "Motorcycle Move OnStart", new ReadOnlySpan<(string, object)>(("Result", (object)flag)));
+		Log.Instance.Info((ELogModule)85, (ELogAuthor)6, "Motorcycle Move OnStart", new ReadOnlySpan<(string, object)>(("Result", (object)flag)));
 		MotorSubState = (EMotorSubState)3;
 		PerformComp = ((EntityComponent)this).Entity.GetComponent<BaseVehiclePerformComponent>();
 		if (!(PerformComp?.Config?.Asset is BP_MotorConfig_C bP_MotorConfig_C))
@@ -927,7 +927,7 @@ public class MotorcycleMoveComponent : VehicleMoveComponent
 		CharacterActorComponent component = EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId);
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)243, (ELogAuthor)6, "SummonAndRideMotorcycle Error. No ActorComp.", new ReadOnlySpan<(string, object)>(("ActorEntityId", (object)entityId)));
+			Log.Instance.Warn((ELogModule)246, (ELogAuthor)6, "SummonAndRideMotorcycle Error. No ActorComp.", new ReadOnlySpan<(string, object)>(("ActorEntityId", (object)entityId)));
 			return null;
 		}
 		FTransform val = trans ?? DefaultSeatTrans.ToUeTransformOld();
@@ -954,7 +954,7 @@ public class MotorcycleMoveComponent : VehicleMoveComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", ((UnrealUObject)component.Actor).GetName());
 			buffer[1] = ("tmpTrans", tmpTrans);
-			instance.Warn((ELogModule)243, (ELogAuthor)6, "SummonAndRideMotorcycle  Error. Block.", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)246, (ELogAuthor)6, "SummonAndRideMotorcycle  Error. Block.", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		UKuroVehicleMovementComponent? vehicleMovement2 = VehicleMovement;
@@ -965,7 +965,7 @@ public class MotorcycleMoveComponent : VehicleMoveComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Actor", ((UnrealUObject)component.Actor).GetName());
 			buffer2[1] = ("tmpTrans", tmpTrans);
-			instance2.Warn((ELogModule)243, (ELogAuthor)6, "SummonAndRideMotorcycle Error. Not ValidTrans.", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)246, (ELogAuthor)6, "SummonAndRideMotorcycle Error. Not ValidTrans.", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		return tmpTrans;
@@ -1067,7 +1067,7 @@ public class MotorcycleMoveComponent : VehicleMoveComponent
 		{
 			BaseMovementArray = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<UPrimitiveComponent>(BaseMovementArray), "BaseMovementArray"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BaseMovementArray), "BaseMovementArray"))
 		{
 			return false;
 		}

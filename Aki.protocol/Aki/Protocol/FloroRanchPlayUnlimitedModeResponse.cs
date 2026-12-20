@@ -13,17 +13,17 @@ public sealed class FloroRanchPlayUnlimitedModeResponse : IMessage<FloroRanchPla
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int CurStageFieldNumber = 15;
+	public const int CurStageFieldNumber = 6;
 
 	private int curStage_;
 
-	public const int TaskFieldNumber = 12;
+	public const int TaskFieldNumber = 11;
 
-	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(98u, FloroRanchPlayTask.Parser);
+	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(90u, FloroRanchPlayTask.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayTask> task_ = new RepeatedField<FloroRanchPlayTask>();
 
@@ -169,17 +169,17 @@ public sealed class FloroRanchPlayUnlimitedModeResponse : IMessage<FloroRanchPla
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		task_.WriteTo(ref output, _repeated_task_codec);
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (CurStage != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(CurStage);
 		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)ErrorCode);
+		}
+		task_.WriteTo(ref output, _repeated_task_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class FloroRanchPlayUnlimitedModeResponse : IMessage<FloroRanchPla
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
-				task_.AddEntriesFrom(ref input, _repeated_task_codec);
+			case 48u:
+				CurStage = input.ReadInt32();
 				break;
-			case 112u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 120u:
-				CurStage = input.ReadInt32();
+			case 90u:
+				task_.AddEntriesFrom(ref input, _repeated_task_codec);
 				break;
 			}
 		}

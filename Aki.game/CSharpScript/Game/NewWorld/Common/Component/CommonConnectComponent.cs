@@ -1209,7 +1209,7 @@ public class CommonConnectComponent : EntityComponent, IStaticVariableResetter
 		}
 		val2.IsConnect = isConnect;
 		val.ConnectEntityInfo = val2;
-		Net.Instance.Call((ERequestMessageId)29745, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17349, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1234,7 +1234,7 @@ public class CommonConnectComponent : EntityComponent, IStaticVariableResetter
 					return;
 				}
 			}
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, (EResponseMessageId)15177);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, (EResponseMessageId)24294);
 		}), 0);
 	}
 
@@ -1431,7 +1431,7 @@ public class CommonConnectComponent : EntityComponent, IStaticVariableResetter
 		long creatureDataId = ActorComp.CreatureData.GetCreatureDataId();
 		val.EntityId = creatureDataId;
 		val.IsEnter = canInteract;
-		Net.Instance.Call((ERequestMessageId)27563, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22673, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1441,7 +1441,7 @@ public class CommonConnectComponent : EntityComponent, IStaticVariableResetter
 			ConnectorCanConnectResponse val2 = (ConnectorCanConnectResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)24551);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29276);
 			}
 		}), 0);
 	}

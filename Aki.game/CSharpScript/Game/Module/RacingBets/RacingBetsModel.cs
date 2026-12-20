@@ -265,7 +265,7 @@ public class RacingBetsModel : ModelBase
 	{
 		if (SeasonData == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "OnPlayerInfoUpdate SeasonData is not undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "OnPlayerInfoUpdate SeasonData is not undefined", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -345,7 +345,7 @@ public class RacingBetsModel : ModelBase
 	{
 		if (SeasonData != null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "SetRacingBetsSeasonData SeasonData is not undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "SetRacingBetsSeasonData SeasonData is not undefined", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -433,7 +433,7 @@ public class RacingBetsModel : ModelBase
 		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		if (IsDungeonPlaying)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBets玩法重复开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBets玩法重复开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IsDungeonPlaying = true;
@@ -504,7 +504,7 @@ public class RacingBetsModel : ModelBase
 		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
 		if (IsDungeonPlaying)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBets玩法重复开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBets玩法重复开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IsDungeonPlaying = true;
@@ -867,7 +867,7 @@ public class RacingBetsModel : ModelBase
 	{
 		if (!DungeonDangoMap.TryGetValue(dangoId, out RacingBetsDungeonDangoInfo value))
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "团子副本无团子数据", new ReadOnlySpan<(string, object)>(("dangoId", (object)dangoId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "团子副本无团子数据", new ReadOnlySpan<(string, object)>(("dangoId", (object)dangoId)));
 			return 0;
 		}
 		return (int)value.EntityId;
@@ -1062,7 +1062,7 @@ public class RacingBetsModel : ModelBase
 		RankData = new List<IRacingBetsRankData>();
 		if (data.SelfData == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "团子排行榜数据异常，没有自身数据", new ReadOnlySpan<(string, object)>(("data", (object)data)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "团子排行榜数据异常，没有自身数据", new ReadOnlySpan<(string, object)>(("data", (object)data)));
 			return;
 		}
 		RacingBetsRankStatus status = data.Status;

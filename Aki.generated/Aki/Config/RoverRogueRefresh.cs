@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct RoverRogueRefresh : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? CostGrowCache;
+	private Dictionary<int, int>? CostGrowCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -122,13 +121,7 @@ public struct RoverRogueRefresh : IFlatbufferObject
 	{
 		if (CostGrowCache == null)
 		{
-			CostGrowCache = CostGrowIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CostGrowCache = CostGrowIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetCostGrowFrozenDict()
-	{
-		EnsureCostGrowCacheIfNeeded();
-		return CostGrowCache;
 	}
 }

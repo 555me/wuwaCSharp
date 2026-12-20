@@ -11,11 +11,11 @@ public sealed class LeaveMatchTeamNotify : IMessage<LeaveMatchTeamNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 4;
+	public const int PlayerIdFieldNumber = 5;
 
 	private int playerId_;
 
-	public const int LeaveReasonFieldNumber = 15;
+	public const int LeaveReasonFieldNumber = 4;
 
 	private MatchPlayerLeaveReason leaveReason_;
 
@@ -151,15 +151,15 @@ public sealed class LeaveMatchTeamNotify : IMessage<LeaveMatchTeamNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(PlayerId);
-		}
 		if (LeaveReason != MatchPlayerLeaveReason.NotConfirm)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)LeaveReason);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class LeaveMatchTeamNotify : IMessage<LeaveMatchTeamNotify>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 120u:
 				LeaveReason = (MatchPlayerLeaveReason)input.ReadEnum();
+				break;
+			case 40u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

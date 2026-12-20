@@ -11,11 +11,11 @@ public sealed class BuffEffectExecuteRequest : IMessage<BuffEffectExecuteRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 14;
+	public const int IndexFieldNumber = 11;
 
 	private int index_;
 
-	public const int ContextFieldNumber = 7;
+	public const int ContextFieldNumber = 9;
 
 	private FightBuffEffectContext context_;
 
@@ -153,12 +153,12 @@ public sealed class BuffEffectExecuteRequest : IMessage<BuffEffectExecuteRequest
 	{
 		if (context_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)Context);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class BuffEffectExecuteRequest : IMessage<BuffEffectExecuteRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 74u:
 				if (context_ == null)
 				{
 					Context = new FightBuffEffectContext();
 				}
 				input.ReadMessage((IMessage)(object)Context);
 				break;
-			case 112u:
+			case 88u:
 				Index = input.ReadInt32();
 				break;
 			}

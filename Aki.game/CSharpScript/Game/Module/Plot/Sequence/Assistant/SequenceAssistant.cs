@@ -20,6 +20,8 @@ public class SequenceAssistant : SeqBaseAssistant
 
 	private TimerHandle? LastSubtitleDelay;
 
+	private bool HasJumpToEndLoading;
+
 	private bool IsSequencePlay;
 
 	private Action? OnStopCallBack;
@@ -56,7 +58,7 @@ public class SequenceAssistant : SeqBaseAssistant
 			SeqDataLoadingId = -1;
 			if (!ObjectUtils.IsValid((UObject)(object)data))
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)39, "DA加载失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)39, "DA加载失败", default(ReadOnlySpan<(string, object)>));
 				callback(obj: false);
 			}
 			else
@@ -79,7 +81,7 @@ public class SequenceAssistant : SeqBaseAssistant
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("CurTime", Model.EndLeastTime);
 				buffer[1] = ("MinTime", 20.0 * TimeUtil.Instance.Millisecond);
-				instance.Warn((ELogModule)112, (ELogAuthor)27, "配置的最后一句话淡出时间不能小于最小时间", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)115, (ELogAuthor)27, "配置的最后一句话淡出时间不能小于最小时间", (ReadOnlySpan<(string, object)>)buffer);
 				Model.EndLeastTime = 1f;
 			}
 		}
@@ -106,7 +108,7 @@ public class SequenceAssistant : SeqBaseAssistant
 		}
 		if (Model.Type == EPlotSequenceType.过场)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "过场生成SubSeuqenceMap", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "过场生成SubSeuqenceMap", default(ReadOnlySpan<(string, object)>));
 			MakeSubSequenceMap();
 		}
 		AspectLoadingTime = 0;
@@ -150,7 +152,7 @@ public class SequenceAssistant : SeqBaseAssistant
 
 	public void Play(Action endCallback)
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "开始播放剧情Sequence：", new ReadOnlySpan<(string, object)>(("Name", (object)Model.CurLevelSeqActor.GetSequence())));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "开始播放剧情Sequence：", new ReadOnlySpan<(string, object)>(("Name", (object)Model.CurLevelSeqActor.GetSequence())));
 		int aspectLoadingTime = AspectLoadingTime;
 		AspectLoadingTime = 0;
 		if (aspectLoadingTime > 0)
@@ -251,9 +253,16 @@ public class SequenceAssistant : SeqBaseAssistant
 			ActorSystem.Instance.Put("SequenceAssistant.End", (AActor)(object)Model.CurLevelSeqActor, (TClearFunction)null);
 			Model.CurLevelSeqActor = null;
 		}
-		if (LastSubtitleDelay != null)
+		TimerHandle? lastSubtitleDelay = LastSubtitleDelay;
+		if (lastSubtitleDelay != null)
 		{
-			LastSubtitleDelay.Remove();
+			lastSubtitleDelay.Remove();
+		}
+		LastSubtitleDelay = null;
+		if (HasJumpToEndLoading)
+		{
+			HasJumpToEndLoading = false;
+			LevelLoadingController.Instance.CloseLoading(ELoadingReason.SequenceJumpToEnd, "SequenceJumpToEnd", null, 0.25f);
 		}
 		Model.RelativeTransform = null;
 		Model.DurationOffset = 0f;
@@ -283,7 +292,7 @@ public class SequenceAssistant : SeqBaseAssistant
 			val.Add(SequenceDefine.FEMALE_TAG);
 			break;
 		default:
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Reattach获取不到性别", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Reattach获取不到性别", default(ReadOnlySpan<(string, object)>));
 			break;
 		}
 		val.Add(SequenceDefine.HERO_TAG);
@@ -348,7 +357,7 @@ public class SequenceAssistant : SeqBaseAssistant
 			UKuroSequenceRuntimeFunctionLibrary.MuteTrackByTag((UMovieSceneSequence)(object)currentSequence, SequenceDefine.MALE_TAG, true);
 			break;
 		default:
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "剧情Seq播放时无法获取性别", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "剧情Seq播放时无法获取性别", default(ReadOnlySpan<(string, object)>));
 			UKuroSequenceRuntimeFunctionLibrary.MuteTrackByTag((UMovieSceneSequence)(object)currentSequence, SequenceDefine.FEMALE_TAG, true);
 			UKuroSequenceRuntimeFunctionLibrary.MuteTrackByTag((UMovieSceneSequence)(object)currentSequence, SequenceDefine.MALE_TAG, true);
 			break;
@@ -402,7 +411,7 @@ public class SequenceAssistant : SeqBaseAssistant
 		Model.CurFrameRate = frameRate.Numerator / frameRate.Denominator;
 		if (Model.CurStartFrame != 0)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)17, "剧情Seq开始帧不规范，编号不是0", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)17, "剧情Seq开始帧不规范，编号不是0", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -668,7 +677,7 @@ public class SequenceAssistant : SeqBaseAssistant
 	{
 		if (Model.SequenceData.GeneratedData == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "使用了最终黑幕，却没有后处理", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "使用了最终黑幕，却没有后处理", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		for (int i = 0; i < Model.SequenceData.GeneratedData.IsFadeEnd.Num(); i++)
@@ -683,6 +692,7 @@ public class SequenceAssistant : SeqBaseAssistant
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		if (Model.SequenceData.GeneratedData != null)
 		{
 			TArray<FTransform> finalPos = Model.SequenceData.GeneratedData.FinalPos;
@@ -694,14 +704,14 @@ public class SequenceAssistant : SeqBaseAssistant
 				Vector val3 = Vector.Create((IVector)(object)val.GetLocation());
 				if (Model.GetType() == EPlotSequenceType.过场 || Model.GetType() == EPlotSequenceType.其他)
 				{
-					val2.Yaw += 90f;
+					val2 = ToBlendOutActorRotator(val.Rotator());
 				}
 				Model.AddFinalPos(Transform.Create((IQuat)(object)val2.Quaternion((Quat)null), (IVector)(object)val3, (IVector)(object)Vector.OneVectorProxy));
 			}
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)39, "使用了最终位置，但是没有后处理位置。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)39, "使用了最终位置，但是没有后处理位置。", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -723,16 +733,35 @@ public class SequenceAssistant : SeqBaseAssistant
 
 	private void GoToNextSubtitleOrChildSeq(bool useAccelerate)
 	{
+		ITalkItem subtitles = Model.CurSubtitle.Subtitles;
+		int num;
+		if (useAccelerate && Model.IsControlEntity)
+		{
+			List<ITalkOption> list = ((subtitles != null) ? subtitles.Options : null);
+			num = ((list != null && list.Count > 0) ? 1 : 0);
+		}
+		else
+		{
+			num = 0;
+		}
+		bool flag = (byte)num != 0;
 		if (Model.IsPaused == true)
 		{
-			Model.NeedJumpWhenResume = true;
+			if (flag)
+			{
+				StopAcceleratingSkip();
+			}
+			else
+			{
+				Model.NeedJumpWhenResume = true;
+			}
 			return;
 		}
 		Model.NeedJumpWhenResume = false;
 		ULevelSequencePlayer sequencePlayer = Model.CurLevelSeqActor.SequencePlayer;
 		int value = ((UMovieSceneSequencePlayer)sequencePlayer).GetCurrentTime().Time.FrameNumber.Value;
-		int? nextSubtitleOrChildSeqTargetFrame = GetNextSubtitleOrChildSeqTargetFrame(value);
-		if (!nextSubtitleOrChildSeqTargetFrame.HasValue)
+		int? num2 = ((flag && FlowController.Instance.FlowSequence.IsCurrentSubtitle(subtitles.Id)) ? GetOptionSubtitleTargetFrame(value) : GetNextSubtitleOrChildSeqTargetFrame(value));
+		if (!num2.HasValue)
 		{
 			if (useAccelerate)
 			{
@@ -740,7 +769,7 @@ public class SequenceAssistant : SeqBaseAssistant
 			}
 			return;
 		}
-		int value2 = nextSubtitleOrChildSeqTargetFrame.Value;
+		int value2 = num2.Value;
 		if (value2 == Model.CurEndFrame)
 		{
 			StopAcceleratingSkip();
@@ -760,6 +789,18 @@ public class SequenceAssistant : SeqBaseAssistant
 		{
 			StopAcceleratingSkip();
 		}
+	}
+
+	private int? GetOptionSubtitleTargetFrame(int curFrame)
+	{
+		foreach (int curSubtitleEndFrame in Model.CurSubtitleEndFrames)
+		{
+			if (curSubtitleEndFrame > curFrame)
+			{
+				return (curSubtitleEndFrame - 1 > curFrame && curSubtitleEndFrame < Model.CurEndFrame) ? new int?(curSubtitleEndFrame - 1) : ((int?)null);
+			}
+		}
+		return null;
 	}
 
 	private int? GetNextSubtitleOrChildSeqTargetFrame(int curFrame)
@@ -797,8 +838,8 @@ public class SequenceAssistant : SeqBaseAssistant
 
 	private void JumpToSequenceEnd(int curFrame, UMovieSceneSequencePlayer sequencePlayer)
 	{
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Expected Obj, but got Unknown
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Expected Obj, but got Unknown
 		_ = Model.CurEndFrame.Value;
 		if (!Model.WillFinish())
 		{
@@ -812,9 +853,10 @@ public class SequenceAssistant : SeqBaseAssistant
 				Model.TwiceAnimFlag = false;
 			}
 		}
-		else if ((float)(Model.CurEndFrame.Value - curFrame) / Model.CurFrameRate.Value > Model.EndLeastTime)
+		else if ((float)(Model.CurEndFrame.Value - curFrame) / Model.CurFrameRate.Value > Model.EndLeastTime && !HasJumpToEndLoading)
 		{
-			LevelLoadingController.Instance.OpenLoading(ELoadingReason.Common, ELoadingPerform.CameraFade, "SequenceJumpToEnd", null, Model.EndLeastTime);
+			HasJumpToEndLoading = true;
+			LevelLoadingController.Instance.OpenLoading(ELoadingReason.SequenceJumpToEnd, ELoadingPerform.CameraFade, "SequenceJumpToEnd", null, Model.EndLeastTime);
 			FlowController.Instance.EnableSkip(enable: false);
 			LastSubtitleDelay = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 			{
@@ -1011,7 +1053,7 @@ public class SequenceAssistant : SeqBaseAssistant
 	{
 		if (Model.State != ESequenceState.Playing)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "剧情Sequence未开始播放", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "剧情Sequence未开始播放", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (((UMovieSceneSequencePlayer)Model.CurLevelSeqActor.SequencePlayer).IsPlaying())
@@ -1031,7 +1073,7 @@ public class SequenceAssistant : SeqBaseAssistant
 	{
 		if (Model.State != ESequenceState.Playing)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "剧情Sequence未开始播放", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "剧情Sequence未开始播放", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		NeedGoToNextFrameWhenResume = NeedGoToNextFrameWhenResume || goToNextFrame == true;
@@ -1311,6 +1353,14 @@ public class SequenceAssistant : SeqBaseAssistant
 		return list;
 	}
 
+	private static Rotator ToBlendOutActorRotator(FRotator seqRotator)
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		return Rotator.Create((IRotator)(object)UKismetMathLibrary.ComposeRotators(new FRotator(0f, 90f, 0f), seqRotator));
+	}
+
 	private void ReadFinalPositionRuntime()
 	{
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
@@ -1327,6 +1377,9 @@ public class SequenceAssistant : SeqBaseAssistant
 		//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0226: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
 		//IL_020f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
@@ -1365,7 +1418,7 @@ public class SequenceAssistant : SeqBaseAssistant
 					buffer[0] = ("index", i);
 					buffer[1] = ("tag", val.Value);
 					buffer[2] = ("found", val3.HasValue);
-					instance.Info((ELogModule)112, (ELogAuthor)75, "[ReadFinalPositionRuntime] 按性别Tag提取最终坐标", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)115, (ELogAuthor)75, "[ReadFinalPositionRuntime] 按性别Tag提取最终坐标", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				Nullable val4 = val3;
 				if (!val4.HasValue)
@@ -1384,7 +1437,8 @@ public class SequenceAssistant : SeqBaseAssistant
 			Vector val6 = Vector.Create((IVector)(object)value.GetLocation());
 			if (sequenceData.类型 == TEnumAsByte<EPlotSequenceType>.op_Implicit(EPlotSequenceType.过场) || sequenceData.类型 == TEnumAsByte<EPlotSequenceType>.op_Implicit(EPlotSequenceType.其他))
 			{
-				val5.Yaw += 90f;
+				value = val3.Value;
+				val5 = ToBlendOutActorRotator(value.Rotator());
 			}
 			if (val6.IsNearlyZero(9.999999747378752E-05))
 			{
@@ -1823,7 +1877,7 @@ public class SequenceAssistant : SeqBaseAssistant
 				}
 				if (Model.Type == EPlotSequenceType.过场)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "过场生成SubSeuqenceMap", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "过场生成SubSeuqenceMap", default(ReadOnlySpan<(string, object)>));
 					MakeSubSequenceMap();
 				}
 				callback?.Invoke();
@@ -1836,12 +1890,12 @@ public class SequenceAssistant : SeqBaseAssistant
 		ULevelSequence currentSequence = SequenceModel.Instance.GetCurrentSequence();
 		if (currentSequence == null)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "读取现在的Seq失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "读取现在的Seq失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!SubSequenceMap.TryGetValue(currentSequence, out SubSeqInfo value))
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "不存在的subInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "不存在的subInfo", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		ALevelSequenceActor? curLevelSeqActor = Model.CurLevelSeqActor;
@@ -1909,7 +1963,7 @@ public class SequenceAssistant : SeqBaseAssistant
 				{
 					if (val4.SubSequence == null)
 					{
-						Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "失效的SubSequence", new ReadOnlySpan<(string, object)>(("name", (object)val4)));
+						Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "失效的SubSequence", new ReadOnlySpan<(string, object)>(("name", (object)val4)));
 						continue;
 					}
 					FGuid guid = val4.SubSequence.FindBindingByTag(SequenceDefine.HERO_TAG).Guid;

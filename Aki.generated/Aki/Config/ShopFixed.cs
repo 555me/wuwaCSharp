@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct ShopFixed : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? OriginalPriceCache;
+	private Dictionary<int, int>? OriginalPriceCache;
 
-	private FrozenDictionary<int, int>? PriceCache;
+	private Dictionary<int, int>? PriceCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -349,7 +348,7 @@ public struct ShopFixed : IFlatbufferObject
 	{
 		if (OriginalPriceCache == null)
 		{
-			OriginalPriceCache = OriginalPriceIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			OriginalPriceCache = OriginalPriceIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -357,19 +356,7 @@ public struct ShopFixed : IFlatbufferObject
 	{
 		if (PriceCache == null)
 		{
-			PriceCache = PriceIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PriceCache = PriceIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetOriginalPriceFrozenDict()
-	{
-		EnsureOriginalPriceCacheIfNeeded();
-		return OriginalPriceCache;
-	}
-
-	public FrozenDictionary<int, int> GetPriceFrozenDict()
-	{
-		EnsurePriceCacheIfNeeded();
-		return PriceCache;
 	}
 }

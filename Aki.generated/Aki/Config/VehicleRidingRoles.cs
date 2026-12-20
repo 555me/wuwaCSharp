@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct VehicleRidingRoles : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? SkinTemplatesCache;
+	private Dictionary<int, int>? SkinTemplatesCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -172,13 +171,7 @@ public struct VehicleRidingRoles : IFlatbufferObject
 	{
 		if (SkinTemplatesCache == null)
 		{
-			SkinTemplatesCache = SkinTemplatesIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SkinTemplatesCache = SkinTemplatesIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetSkinTemplatesFrozenDict()
-	{
-		EnsureSkinTemplatesCacheIfNeeded();
-		return SkinTemplatesCache;
 	}
 }

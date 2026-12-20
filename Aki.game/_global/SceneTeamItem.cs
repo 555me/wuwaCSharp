@@ -14,6 +14,8 @@ public class SceneTeamItem
 
 	private EntityHandle? EntityHandleInternal;
 
+	private bool? IsMechaInternal;
+
 	private bool RemoteIsControl;
 
 	public int GetConfigId => ConfigId;
@@ -59,10 +61,12 @@ public class SceneTeamItem
 			WorldEntity? entity = entityHandleInternal.Entity;
 			obj = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
 		}
-		if (obj != null && ((CreatureDataComponent)obj).IsAutoRole())
+		CreatureDataComponent creatureDataComponent = (CreatureDataComponent)obj;
+		if (creatureDataComponent != null && creatureDataComponent.IsAutoRole())
 		{
 			sceneTeamItem.IsAutoRoleInternal = true;
 		}
+		sceneTeamItem.IsMechaInternal = creatureDataComponent?.IsMecha();
 		return sceneTeamItem;
 	}
 
@@ -92,6 +96,27 @@ public class SceneTeamItem
 		return IsAutoRoleInternal;
 	}
 
+	public bool IsMecha()
+	{
+		if (IsMechaInternal.HasValue)
+		{
+			return IsMechaInternal.Value;
+		}
+		EntityHandle? entityHandleInternal = EntityHandleInternal;
+		object obj;
+		if (entityHandleInternal == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = entityHandleInternal.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
+		}
+		IsMechaInternal = ((CreatureDataComponent)obj)?.IsMecha();
+		return IsMechaInternal == true;
+	}
+
 	public bool IsControl()
 	{
 		if (!IsMyRoleInternal)
@@ -106,6 +131,30 @@ public class SceneTeamItem
 			return id == id2;
 		}
 		return false;
+	}
+
+	public bool IsAiControl()
+	{
+		if (!IsMyRoleInternal)
+		{
+			return IsAutoRole();
+		}
+		EntityHandle? entityHandleInternal = EntityHandleInternal;
+		object obj;
+		if (entityHandleInternal == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = entityHandleInternal.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<RoleTeamComponent>() : null);
+		}
+		if (obj == null || ((RoleTeamComponent)obj).GetTeamState() != ETeamState.OnStageWithAi)
+		{
+			return IsAutoRole();
+		}
+		return true;
 	}
 
 	public long GetCreatureDataId()
@@ -178,5 +227,10 @@ public class SceneTeamItem
 	public void SetRemoteIsControl(bool isControl)
 	{
 		RemoteIsControl = isControl;
+	}
+
+	public bool IsNormalRole()
+	{
+		return !IsMecha();
 	}
 }

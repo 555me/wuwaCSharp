@@ -13,5 +13,6 @@ public enum EVisionType : byte
 	驻场,
 	BossRush,
 	新探索,
+	黑潮化身技,
 	EVisionType_MAX
 }

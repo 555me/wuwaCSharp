@@ -128,7 +128,7 @@ public class TrapDefensePreparationPanel : BattleChildViewPanel
 				Awaiter<bool> val;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)281, (ELogAuthor)10, "开始挑战", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)284, (ELogAuthor)10, "开始挑战", default(ReadOnlySpan<(string, object)>));
 					val = TowerDefenseEventController.Instance.ExecuteStartFighting().GetAwaiter();
 					if (!val.IsCompleted)
 					{

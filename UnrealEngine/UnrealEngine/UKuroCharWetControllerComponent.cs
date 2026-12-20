@@ -26,6 +26,8 @@ public class UKuroCharWetControllerComponent : UActorComponent, IUnrealUObject, 
 
 	internal static int __PropertyOffset_CharacterHalfHeightParamName;
 
+	internal static int __PropertyOffset_bRequireEditorTick;
+
 	internal static int __PropertyOffset_bWetDebugMode;
 
 	internal static int __PropertyOffset_bWet26Scalar;
@@ -93,6 +95,18 @@ public class UKuroCharWetControllerComponent : UActorComponent, IUnrealUObject, 
 		set
 		{
 			*(FName*)(NativePtr + __PropertyOffset_CharacterHalfHeightParamName) = value;
+		}
+	}
+
+	public unsafe bool bRequireEditorTick
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bRequireEditorTick);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bRequireEditorTick) = value;
 		}
 	}
 
@@ -181,6 +195,11 @@ public class UKuroCharWetControllerComponent : UActorComponent, IUnrealUObject, 
 		__UpdateGlobalCharWetIntensity_Internal(NativePtr);
 	}
 
+	public void SetWaterWetRatioOverride(float WaterRatio)
+	{
+		__SetWaterWetRatioOverride_Internal(NativePtr, WaterRatio);
+	}
+
 	public void SetCharWetRenderBlackRain(bool bActive)
 	{
 		__SetCharWetRenderBlackRain_Internal(NativePtr, bActive);
@@ -221,6 +240,11 @@ public class UKuroCharWetControllerComponent : UActorComponent, IUnrealUObject, 
 		__InitFromOwner_Internal(NativePtr, InActor?.NativePtr ?? IntPtr.Zero);
 	}
 
+	public float GetWaterWetRatio()
+	{
+		return __GetWaterWetRatio_Internal(NativePtr);
+	}
+
 	public float GetWaterDepth()
 	{
 		return __GetWaterDepth_Internal(NativePtr);
@@ -234,6 +258,11 @@ public class UKuroCharWetControllerComponent : UActorComponent, IUnrealUObject, 
 	public void DebugWetValue()
 	{
 		__DebugWetValue_Internal(NativePtr);
+	}
+
+	public void ClearWaterWetRatioOverride()
+	{
+		__ClearWaterWetRatioOverride_Internal(NativePtr);
 	}
 
 	public bool CheckInit()
@@ -268,6 +297,9 @@ public class UKuroCharWetControllerComponent : UActorComponent, IUnrealUObject, 
 	private static extern void __UpdateGlobalCharWetIntensity_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetWaterWetRatioOverride_Internal(nint @this, float WaterRatio);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetCharWetRenderBlackRain_Internal(nint @this, bool bActive);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -292,6 +324,9 @@ public class UKuroCharWetControllerComponent : UActorComponent, IUnrealUObject, 
 	private static extern void __InitFromOwner_Internal(nint @this, nint InActor);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetWaterWetRatio_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern float __GetWaterDepth_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -299,6 +334,9 @@ public class UKuroCharWetControllerComponent : UActorComponent, IUnrealUObject, 
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __DebugWetValue_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ClearWaterWetRatioOverride_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __CheckInit_Internal(nint @this);

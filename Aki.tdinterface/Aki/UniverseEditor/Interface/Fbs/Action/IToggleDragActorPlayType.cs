@@ -21,11 +21,6 @@ public struct IToggleDragActorPlayType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IToggleDragActorPlayType GetRootAsIToggleDragActorPlayType(ByteBuffer _bb)
 	{
 		return GetRootAsIToggleDragActorPlayType(_bb, default);
@@ -47,53 +42,5 @@ public struct IToggleDragActorPlayType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IToggleDragActorPlayType> CreateIToggleDragActorPlayType(FlatBufferBuilder builder, EToggleDragActorPlayType Type = EToggleDragActorPlayType.Enable)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIToggleDragActorPlayType(builder);
-	}
-
-	public static void StartIToggleDragActorPlayType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EToggleDragActorPlayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IToggleDragActorPlayType> EndIToggleDragActorPlayType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IToggleDragActorPlayType>(builder.EndTable());
-	}
-
-	public IToggleDragActorPlayTypeT UnPack()
-	{
-		IToggleDragActorPlayTypeT toggleDragActorPlayTypeT = new IToggleDragActorPlayTypeT();
-		UnPackTo(toggleDragActorPlayTypeT);
-		return toggleDragActorPlayTypeT;
-	}
-
-	public void UnPackTo(IToggleDragActorPlayTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IToggleDragActorPlayType> Pack(FlatBufferBuilder builder, IToggleDragActorPlayTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIToggleDragActorPlayType(builder, _o.Type);
 	}
 }

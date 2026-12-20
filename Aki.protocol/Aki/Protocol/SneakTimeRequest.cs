@@ -11,11 +11,11 @@ public sealed class SneakTimeRequest : IMessage<SneakTimeRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 13;
+	public const int TreeOwnerIdFieldNumber = 10;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 11;
+	public const int TreeIncIdFieldNumber = 13;
 
 	private long treeIncId_;
 
@@ -151,15 +151,15 @@ public sealed class SneakTimeRequest : IMessage<SneakTimeRequest>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeIncId != 0L)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt64(TreeIncId);
-		}
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(TreeOwnerId);
+		}
+		if (TreeIncId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class SneakTimeRequest : IMessage<SneakTimeRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				TreeIncId = input.ReadInt64();
+			case 80u:
+				TreeOwnerId = input.ReadInt32();
 				break;
 			case 104u:
-				TreeOwnerId = input.ReadInt32();
+				TreeIncId = input.ReadInt64();
 				break;
 			}
 		}

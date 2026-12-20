@@ -67,6 +67,10 @@ public class SceneItemMoveComponent : EntityComponent
 		public float EndDis = -1f;
 
 		public USplineComponent Spline = spline;
+
+		public bool EnableSplineMoveSmoothing;
+
+		public float ObjectLength;
 	}
 
 	public class SceneItemSplineMoveAtConstantTimeParam : SceneItemSplineMoveBaseParam
@@ -458,7 +462,7 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "当前SceneItem移动时被删除，保底停止移动", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "当前SceneItem移动时被删除，保底停止移动", (ReadOnlySpan<(string, object)>)buffer);
 			StopMove();
 		}
 	}
@@ -507,7 +511,7 @@ public class SceneItemMoveComponent : EntityComponent
 		buffer[1] = ("moveTargetY", target.TargetPosData.Y);
 		buffer[2] = ("moveTargetZ", target.TargetPosData.Z);
 		buffer[3] = ("Time", target.MoveTime);
-		instance.Info((ELogModule)83, (ELogAuthor)32, "添加路径点", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)32, "添加路径点", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void AddMoveTarget(object targetData)
@@ -518,7 +522,7 @@ public class SceneItemMoveComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)32, "当前SceneItem正在巡逻中,不可再添加目标点", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)32, "当前SceneItem正在巡逻中,不可再添加目标点", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		MoveTarget moveTarget = null;
@@ -566,7 +570,7 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer[1] = ("IsEntityInit", ((EntityComponent)this).Entity.IsInit);
-			instance.Error((ELogModule)74, (ELogAuthor)32, "SceneItemMoveComponent不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)32, "SceneItemMoveComponent不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return (HasTarget: false, Target: new FVectorDouble(), Velocity: new FVectorDouble());
 		}
 		FVectorDouble item = new FVectorDouble();
@@ -594,7 +598,7 @@ public class SceneItemMoveComponent : EntityComponent
 		val.MoveInfo.StayTime = target.StayTime;
 		val.MoveInfo.MaxSpeed = target.MaxSpeed;
 		val.MoveInfo.Acceleration = target.Acceleration;
-		Net.Instance.Call((ERequestMessageId)24132, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)26391, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	public void HandleMoveToTarget(SceneItemMoveTargetNotify notify)
@@ -628,7 +632,7 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Warn((ELogModule)74, (ELogAuthor)49, "SceneItemMoveComponent 追踪当前角色失败，当前角色Actor无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)49, "SceneItemMoveComponent 追踪当前角色失败，当前角色Actor无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!StartTrackMoveInternal((AActor)(object)tsBaseCharacter, moveSpeed, initRotatorOffset, angleSpeed))
@@ -674,7 +678,7 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)49, "SceneItemMoveComponent 追踪移动开始失败，MoveComponent不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)49, "SceneItemMoveComponent 追踪移动开始失败，MoveComponent不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!((UnrealObject)targetActor).IsValid())
@@ -683,7 +687,7 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance2.Warn((ELogModule)74, (ELogAuthor)49, "SceneItemMoveComponent 追踪移动开始失败，目标Actor无效", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)76, (ELogAuthor)49, "SceneItemMoveComponent 追踪移动开始失败，目标Actor无效", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		if (!MoveComponent.StartTrackMove(targetActor, moveSpeed, initRotatorOffset, angleSpeed))
@@ -696,7 +700,7 @@ public class SceneItemMoveComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 		buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer3[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-		instance3.Info((ELogModule)74, (ELogAuthor)49, "SceneItemMoveComponent 追踪移动开始", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)76, (ELogAuthor)49, "SceneItemMoveComponent 追踪移动开始", (ReadOnlySpan<(string, object)>)buffer3);
 		return true;
 	}
 
@@ -713,7 +717,7 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)49, "SceneItemMoveComponent 切换追踪目标失败，目标Actor无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)49, "SceneItemMoveComponent 切换追踪目标失败，目标Actor无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return MoveComponent.SwitchTrackTarget(newTargetActor);
@@ -723,7 +727,7 @@ public class SceneItemMoveComponent : EntityComponent
 	{
 		if (GetCurSplineMoveTask() != null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动任务未结束时开始新任务，清除旧任务", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动任务未结束时开始新任务，清除旧任务", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			SplineMoveTaskController.Instance.EndEntityTasks(((ObjectBase)((EntityComponent)this).Entity).Id);
 		}
 		SceneItemSplineMoveTask.Create(CreatureModel.Instance.GetEntityById(((ObjectBase)((EntityComponent)this).Entity).Id), param).StartTask();
@@ -736,7 +740,7 @@ public class SceneItemMoveComponent : EntityComponent
 		bool flag = newParam?.EnableSplineMoveSync ?? false;
 		if (num & flag)
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.SwitchSplineMoveTask] 切换样条移动,新旧task都需要走样条协议同步，将使用Switch协议切换样条移动", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.SwitchSplineMoveTask] 切换样条移动,新旧task都需要走样条协议同步，将使用Switch协议切换样条移动", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			curSplineMoveTask.MarkSuppressSplineMoveSyncOnEnd();
 			curSplineMoveTask.EndTask(success: false);
 			StartSplineMoveTask(new SceneItemSplineMoveTaskParam
@@ -754,7 +758,7 @@ public class SceneItemMoveComponent : EntityComponent
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.SwitchSplineMoveTask] 切换样条移动,新旧task至少有一个不走样条协议同步，将使用Stop+Start的方式切换样条移动", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.SwitchSplineMoveTask] 切换样条移动,新旧task至少有一个不走样条协议同步，将使用Stop+Start的方式切换样条移动", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			curSplineMoveTask?.EndTask(success: false);
 			StartSplineMoveTask(new SceneItemSplineMoveTaskParam
 			{
@@ -790,16 +794,16 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureDataComp.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(ConstantTime)开始失败，Entity已删除", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(ConstantTime)开始失败，Entity已删除", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
-		if (!MoveComponent.StartMoveWithSplineAtConstantTime(param.Spline, param.IsRepeat, param.IsCycle, param.IsKeepLookAt, param.TimeSec, param.TimeDisCurve, param.StartTimeOffset, param.StartDis, param.EndDis))
+		if (!MoveComponent.StartMoveWithSplineAtConstantTime(param.Spline, param.IsRepeat, param.IsCycle, param.IsKeepLookAt, param.TimeSec, param.TimeDisCurve, param.StartTimeOffset, param.StartDis, param.EndDis, param.EnableSplineMoveSmoothing, param.ObjectLength))
 		{
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance2.Error((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(ConstantTime)开始失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(ConstantTime)开始失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		InPotral = true;
@@ -821,7 +825,7 @@ public class SceneItemMoveComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 		buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer3[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-		instance3.Info((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(ConstantTime)开始", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(ConstantTime)开始", (ReadOnlySpan<(string, object)>)buffer3);
 		EventSystem.Instance.EmitWithTarget<Entity>(((EntityComponent)this).Entity, EEventName.OnSceneItemSplineMoveStarted, ((EntityComponent)this).Entity);
 		return true;
 	}
@@ -835,16 +839,16 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureDataComp.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(DynamicSpeed)开始失败，Entity已删除", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(DynamicSpeed)开始失败，Entity已删除", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
-		if (!MoveComponent.StartMoveWithSplineAtDynamicSpeed(param.Spline, param.MaxMoveTimes, param.IsCycle, param.IsKeepLookAt, param.InitSpeed, param.Acceleration, param.TargetSpeed, param.StartDis, param.EndDis))
+		if (!MoveComponent.StartMoveWithSplineAtDynamicSpeed(param.Spline, param.MaxMoveTimes, param.IsCycle, param.IsKeepLookAt, param.InitSpeed, param.Acceleration, param.TargetSpeed, param.StartDis, param.EndDis, param.EnableSplineMoveSmoothing, param.ObjectLength))
 		{
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance2.Error((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(DynamicSpeed)开始失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(DynamicSpeed)开始失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		InPotral = true;
@@ -866,7 +870,7 @@ public class SceneItemMoveComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 		buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer3[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-		instance3.Info((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(DynamicSpeed)开始", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动(DynamicSpeed)开始", (ReadOnlySpan<(string, object)>)buffer3);
 		EventSystem.Instance.EmitWithTarget<Entity>(((EntityComponent)this).Entity, EEventName.OnSceneItemSplineMoveStarted, ((EntityComponent)this).Entity);
 		return true;
 	}
@@ -893,7 +897,7 @@ public class SceneItemMoveComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 更新样条移动动态参数失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 更新样条移动动态参数失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		SundryModel.Instance.GetModuleDebugLevel("SCENEITEM_MOVE_DEBUG");
@@ -935,7 +939,7 @@ public class SceneItemMoveComponent : EntityComponent
 				buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer[2] = ("OldDistanceAlongSpline", MoveComponent.GetDistanceAlongSpline());
 				buffer[3] = ("NewDistanceAlongSpline", splineMoveRuntimeData.DistanceAloneSpline);
-				instance.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveDistanceByRuntimeData] 更新样条移动进度", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveDistanceByRuntimeData] 更新样条移动进度", (ReadOnlySpan<(string, object)>)buffer);
 				UpdateSplineMoveDistance(splineMoveRuntimeData.DistanceAloneSpline.Value);
 				return true;
 			}
@@ -945,7 +949,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer2[2] = ("OldDistanceAlongSpline", MoveComponent.GetDistanceAlongSpline());
 			buffer2[3] = ("NewDistanceAlongSpline", splineMoveRuntimeData.DistanceAloneSpline);
-			instance2.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveDistanceByRuntimeData] 样条移动进度相差过小，不更新", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveDistanceByRuntimeData] 样条移动进度相差过小，不更新", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		if (splineMoveRuntimeData.CurPos != null)
@@ -958,7 +962,7 @@ public class SceneItemMoveComponent : EntityComponent
 				buffer3[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer3[2] = ("OldPos", ActorComp.ActorLocationProxy);
 				buffer3[3] = ("NewPos", splineMoveRuntimeData.CurPos);
-				instance3.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveDistanceByRuntimeData] 更新样条移动进度", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveDistanceByRuntimeData] 更新样条移动进度", (ReadOnlySpan<(string, object)>)buffer3);
 				UpdateSplineMoveDistanceByPos(splineMoveRuntimeData.CurPos);
 				return true;
 			}
@@ -968,7 +972,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer4[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer4[2] = ("OldPos", ActorComp.ActorLocationProxy);
 			buffer4[3] = ("NewPos", splineMoveRuntimeData.CurPos);
-			instance4.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveDistanceByRuntimeData] 样条移动进度相差过小，不更新", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveDistanceByRuntimeData] 样条移动进度相差过小，不更新", (ReadOnlySpan<(string, object)>)buffer4);
 		}
 		return false;
 	}
@@ -991,7 +995,7 @@ public class SceneItemMoveComponent : EntityComponent
 				buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer[2] = ("OldRot", ActorComp.ActorRotationProxy);
 				buffer[3] = ("NewRot", splineMoveRuntimeData.CurRot);
-				instance.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveRotationByRuntimeData] 更新样条移动旋转", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveRotationByRuntimeData] 更新样条移动旋转", (ReadOnlySpan<(string, object)>)buffer);
 				AActor owner = ((UActorComponent)MoveComponent).GetOwner();
 				if (owner != null)
 				{
@@ -1005,7 +1009,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer2[2] = ("OldRot", ActorComp.ActorRotationProxy);
 			buffer2[3] = ("NewRot", splineMoveRuntimeData.CurRot);
-			instance2.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveRotationByRuntimeData] 样条移动旋转相差过小，不更新", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.UpdateSplineMoveRotationByRuntimeData] 样条移动旋转相差过小，不更新", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		return false;
 	}
@@ -1031,7 +1035,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer[2] = ("SplineEntityId", protoSplineId);
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 解析样条移动协议中的样条移动配置失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 解析样条移动协议中的样条移动配置失败", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		SceneItemSplineMoveRuntimeData sceneItemSplineMoveRuntimeData = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData();
@@ -1042,7 +1046,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer2[2] = ("SplineEntityId", protoSplineId);
-			instance2.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 解析样条移动协议中的样条移动运行时数据失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 解析样条移动协议中的样条移动运行时数据失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		SceneItemSplineMoveTask curSplineMoveTask = GetCurSplineMoveTask();
@@ -1055,7 +1059,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer3[2] = ("SplineEntityId", protoSplineId);
 			buffer3[3] = ("SplineMoveRuntimeData", sceneItemSplineMoveRuntimeData);
 			buffer3[4] = ("SplineMoveConfig", sceneItemSplineMoveConfig);
-			instance3.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前没有样条移动task，直接开始新的样条移动task", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前没有样条移动task，直接开始新的样条移动task", (ReadOnlySpan<(string, object)>)buffer3);
 			StartSplineMoveTask(new SceneItemSplineMoveTaskParam
 			{
 				SplineId = protoSplineId,
@@ -1075,7 +1079,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer4[2] = ("SplineEntityId", protoSplineId);
 			buffer4[3] = ("SplineMoveRuntimeData", sceneItemSplineMoveRuntimeData);
 			buffer4[4] = ("SplineMoveConfig", sceneItemSplineMoveConfig);
-			instance4.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条ID或移动task参数与同步信息不同，中断并开始新的样条移动task", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条ID或移动task参数与同步信息不同，中断并开始新的样条移动task", (ReadOnlySpan<(string, object)>)buffer4);
 			curSplineMoveTask.EndTask(success: false);
 			StartSplineMoveTask(new SceneItemSplineMoveTaskParam
 			{
@@ -1095,7 +1099,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer5[1] = ("SplineEntityId", protoSplineId);
 			buffer5[2] = ("SplineMoveRuntimeData", sceneItemSplineMoveRuntimeData);
 			buffer5[3] = ("SplineMoveConfig", sceneItemSplineMoveConfig);
-			instance5.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条移动task未在进行样条移动，中断并开始新的样条移动task", (ReadOnlySpan<(string, object)>)buffer5);
+			instance5.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineMoving] 当前样条移动task未在进行样条移动，中断并开始新的样条移动task", (ReadOnlySpan<(string, object)>)buffer5);
 			curSplineMoveTask.EndTask(success: false);
 			StartSplineMoveTask(new SceneItemSplineMoveTaskParam
 			{
@@ -1125,7 +1129,7 @@ public class SceneItemMoveComponent : EntityComponent
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 		buffer[2] = ("SplineEntityId", protoSplineId);
-		instance.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 停止样条移动task", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 停止样条移动task", (ReadOnlySpan<(string, object)>)buffer);
 		ISceneItemSplineMoveConfig sceneItemSplineMoveConfig = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
 		if (!SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(protoSplineId, protoMoveSplineConfig, sceneItemSplineMoveConfig))
 		{
@@ -1134,7 +1138,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer2[2] = ("SplineEntityId", protoSplineId);
-			instance2.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 解析样条移动协议中的样条移动配置失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 解析样条移动协议中的样条移动配置失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		SceneItemSplineMoveRuntimeData sceneItemSplineMoveRuntimeData = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData();
@@ -1145,7 +1149,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer3[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer3[2] = ("SplineEntityId", protoSplineId);
-			instance3.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 解析样条移动协议中的样条移动运行时数据失败", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 解析样条移动协议中的样条移动运行时数据失败", (ReadOnlySpan<(string, object)>)buffer3);
 			return;
 		}
 		SceneItemSplineMoveTask curSplineMoveTask = GetCurSplineMoveTask();
@@ -1158,7 +1162,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer4[2] = ("SplineEntityId", protoSplineId);
 			buffer4[3] = ("SplineMoveRuntimeData", sceneItemSplineMoveRuntimeData);
 			buffer4[4] = ("SplineMoveConfig", sceneItemSplineMoveConfig);
-			instance4.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 当前没有样条移动task，不需要处理停止", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 当前没有样条移动task，不需要处理停止", (ReadOnlySpan<(string, object)>)buffer4);
 			return;
 		}
 		if (curSplineMoveTask.SplineEntityId != protoSplineId || !curSplineMoveTask.CheckSplineMoveConfigEqual(sceneItemSplineMoveConfig))
@@ -1170,7 +1174,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer5[2] = ("SplineEntityId", protoSplineId);
 			buffer5[3] = ("SplineMoveRuntimeData", sceneItemSplineMoveRuntimeData);
 			buffer5[4] = ("SplineMoveConfig", sceneItemSplineMoveConfig);
-			instance5.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 当前样条ID或移动task参数与同步信息不同，不处理停止", (ReadOnlySpan<(string, object)>)buffer5);
+			instance5.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineStop] 当前样条ID或移动task参数与同步信息不同，不处理停止", (ReadOnlySpan<(string, object)>)buffer5);
 			return;
 		}
 		if (MoveComponent != null && IsSplineMoving())
@@ -1192,7 +1196,7 @@ public class SceneItemMoveComponent : EntityComponent
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 		buffer[2] = ("SplineEntityId", protoSplineId);
-		instance.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 中断样条移动task", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 中断样条移动task", (ReadOnlySpan<(string, object)>)buffer);
 		ISceneItemSplineMoveConfig sceneItemSplineMoveConfig = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
 		if (!SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(protoSplineId, protoMoveSplineConfig, sceneItemSplineMoveConfig))
 		{
@@ -1201,7 +1205,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer2[2] = ("SplineEntityId", protoSplineId);
-			instance2.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 解析样条移动协议中的样条移动配置失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 解析样条移动协议中的样条移动配置失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		SceneItemSplineMoveRuntimeData sceneItemSplineMoveRuntimeData = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData();
@@ -1212,7 +1216,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer3[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer3[2] = ("SplineEntityId", protoSplineId);
-			instance3.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 解析样条移动协议中的样条移动运行时数据失败", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 解析样条移动协议中的样条移动运行时数据失败", (ReadOnlySpan<(string, object)>)buffer3);
 			return;
 		}
 		SceneItemSplineMoveTask curSplineMoveTask = GetCurSplineMoveTask();
@@ -1225,7 +1229,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer4[2] = ("SplineEntityId", protoSplineId);
 			buffer4[3] = ("SplineMoveRuntimeData", sceneItemSplineMoveRuntimeData);
 			buffer4[4] = ("SplineMoveConfig", sceneItemSplineMoveConfig);
-			instance4.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 当前没有样条移动task，不需要处理中断", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 当前没有样条移动task，不需要处理中断", (ReadOnlySpan<(string, object)>)buffer4);
 			return;
 		}
 		if (curSplineMoveTask.SplineEntityId != protoSplineId || !curSplineMoveTask.CheckSplineMoveConfigEqual(sceneItemSplineMoveConfig))
@@ -1237,7 +1241,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer5[2] = ("SplineEntityId", protoSplineId);
 			buffer5[3] = ("SplineMoveRuntimeData", sceneItemSplineMoveRuntimeData);
 			buffer5[4] = ("SplineMoveConfig", sceneItemSplineMoveConfig);
-			instance5.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 当前样条ID或移动task参数与同步信息不同，不处理中断", (ReadOnlySpan<(string, object)>)buffer5);
+			instance5.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineInterrupt] 当前样条ID或移动task参数与同步信息不同，不处理中断", (ReadOnlySpan<(string, object)>)buffer5);
 			return;
 		}
 		if (MoveComponent != null && IsSplineMoving())
@@ -1259,7 +1263,7 @@ public class SceneItemMoveComponent : EntityComponent
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 		buffer[2] = ("NewSplineEntityId", protoSplineId);
-		instance.Info((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineSwitch] 接收切换样条移动", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineSwitch] 接收切换样条移动", (ReadOnlySpan<(string, object)>)buffer);
 		ISceneItemSplineMoveConfig sceneItemSplineMoveConfig = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
 		if (!SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig(protoSplineId, protoMoveSplineConfig, sceneItemSplineMoveConfig))
 		{
@@ -1268,7 +1272,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer2[2] = ("NewSplineEntityId", protoSplineId);
-			instance2.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineSwitch] 解析样条移动协议中的新样条配置失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineSwitch] 解析样条移动协议中的新样条配置失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		SceneItemSplineMoveRuntimeData sceneItemSplineMoveRuntimeData = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralRuntimeData();
@@ -1279,7 +1283,7 @@ public class SceneItemMoveComponent : EntityComponent
 			buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer3[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer3[2] = ("NewSplineEntityId", protoSplineId);
-			instance3.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineSwitch] 解析样条移动协议中的运行时数据失败", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemMoveComponent.OnRecvSyncSplineSwitch] 解析样条移动协议中的运行时数据失败", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 		else
 		{
@@ -1339,7 +1343,7 @@ public class SceneItemMoveComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-				instance.Info((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 非样条移动中断", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 非样条移动中断", (ReadOnlySpan<(string, object)>)buffer);
 				EventSystem.Instance.EmitWithTarget<Entity>(((EntityComponent)this).Entity, EEventName.OnSceneItemMoveBroken, ((EntityComponent)this).Entity);
 			}
 			else
@@ -1348,7 +1352,7 @@ public class SceneItemMoveComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer2[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
-				instance2.Info((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动中断", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动中断", (ReadOnlySpan<(string, object)>)buffer2);
 				EventSystem.Instance.EmitWithTarget<Entity>(((EntityComponent)this).Entity, EEventName.OnSceneItemMoveBroken, ((EntityComponent)this).Entity);
 				EventSystem.Instance.EmitWithTarget<Entity>(((EntityComponent)this).Entity, EEventName.OnSceneItemSplineMoveBroken, ((EntityComponent)this).Entity);
 			}
@@ -1440,7 +1444,7 @@ public class SceneItemMoveComponent : EntityComponent
 
 	private void OnUeMoveStopCallbackForSplineMove()
 	{
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)40, "SceneItemMoveComponent 样条移动停止", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)40, "SceneItemMoveComponent 样条移动停止", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		ActorComp?.ResetAllCachedTime();
 		InPotral = false;
 		CallOnMoveStopCallbacksWithEntity();

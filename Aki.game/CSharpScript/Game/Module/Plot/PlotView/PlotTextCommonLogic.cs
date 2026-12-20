@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using Aki.Game.Module.Plot.PlotView;
 using Aki.TDConfigMgr.Action;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Module.Plot.Flow;
@@ -22,7 +23,7 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDestroyPortraitItem_003Ed__122 : IAsyncStateMachine
+	private struct _003CDestroyPortraitItem_003Ed__125 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -34,15 +35,15 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 
 		private void MoveNext()
 		{
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PlotTextCommonLogic plotTextCommonLogic = _003C_003E4__this;
 			try
@@ -53,26 +54,263 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0081;
+					goto IL_008e;
 				}
 				if (PlotModel.Instance.IsShowingHeadIcon)
 				{
 					PlotModel.Instance.IsShowingHeadIcon = false;
-					UniTask val2 = plotTextCommonLogic.PortraitItem.CloseAsync();
+					PlotPortraitItemBase portraitItem = plotTextCommonLogic.PortraitItem;
+					plotTextCommonLogic.PortraitItem = null;
+					if (portraitItem != null)
+					{
+						UniTask val2 = portraitItem.CloseAsync();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDestroyPortraitItem_003Ed__125>(ref val, ref this);
+							return;
+						}
+						goto IL_008e;
+					}
+				}
+				goto end_IL_000e;
+				IL_008e:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COpenPortraitItemAsync_003Ed__123 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public PlotTextCommonLogic _003C_003E4__this;
+
+		public bool useMecha;
+
+		public UUIItem rootItem;
+
+		public IHeadStyle headStyle;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PlotTextCommonLogic plotTextCommonLogic = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00df;
+				}
+				if (!plotTextCommonLogic.IsPortraitCleared)
+				{
+					if (useMecha)
+					{
+						PlotMechaPortraitItem plotMechaPortraitItem = new PlotMechaPortraitItem();
+						if (plotTextCommonLogic.Parent is PlotViewHud plotViewHud)
+						{
+							plotMechaPortraitItem.ParentItemGetter = plotViewHud.GetCommunicationParentAsync;
+							plotMechaPortraitItem.VisibilityGetter = plotViewHud.CanDisplayCommunication;
+						}
+						plotTextCommonLogic.PortraitItem = plotMechaPortraitItem;
+					}
+					else
+					{
+						plotTextCommonLogic.PortraitItem = new PlotPortraitItem();
+					}
+					UniTask val2 = plotTextCommonLogic.PortraitItem.OpenAsync(rootItem, headStyle);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDestroyPortraitItem_003Ed__122>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenPortraitItemAsync_003Ed__123>(ref val, ref this);
 						return;
 					}
-					goto IL_0081;
+					goto IL_00df;
 				}
 				goto end_IL_000e;
-				IL_0081:
+				IL_00df:
 				val.GetResult();
-				plotTextCommonLogic.PortraitItem = null;
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CRebuildPortraitItemAsync_003Ed__124 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public PlotTextCommonLogic _003C_003E4__this;
+
+		public Func<bool> shouldRebuild;
+
+		public UUIItem rootItem;
+
+		public IHeadStyle headStyle;
+
+		public bool useMecha;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PlotTextCommonLogic plotTextCommonLogic = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_009a;
+				}
+				if (num == 1)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0136;
+				}
+				UniTask val2;
+				if (!plotTextCommonLogic.IsPortraitCleared && PlotModel.Instance.IsShowingHeadIcon)
+				{
+					PlotPortraitItemBase portraitItem = plotTextCommonLogic.PortraitItem;
+					plotTextCommonLogic.PortraitItem = null;
+					if (portraitItem != null)
+					{
+						val2 = portraitItem.CloseAsync();
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRebuildPortraitItemAsync_003Ed__124>(ref val, ref this);
+							return;
+						}
+						goto IL_009a;
+					}
+					goto IL_00a1;
+				}
+				goto end_IL_000e;
+				IL_009a:
+				val.GetResult();
+				goto IL_00a1;
+				IL_00a1:
+				if (!plotTextCommonLogic.IsPortraitCleared && PlotModel.Instance.IsShowingHeadIcon && plotTextCommonLogic.PortraitItem == null && shouldRebuild())
+				{
+					val2 = plotTextCommonLogic.OpenPortraitItemAsync(rootItem, headStyle, useMecha);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRebuildPortraitItemAsync_003Ed__124>(ref val, ref this);
+						return;
+					}
+					goto IL_0136;
+				}
+				goto end_IL_000e;
+				IL_0136:
+				val.GetResult();
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -226,7 +464,9 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 
 	private Action<string>? PlotContentUpdateCallback;
 
-	private PlotPortraitItem? PortraitItem;
+	private PlotPortraitItemBase? PortraitItem;
+
+	private bool IsPortraitCleared;
 
 	public PlotOptionItem[]? Options => (OptionLayout?.GetLayoutItemList())?.ToArray();
 
@@ -392,6 +632,7 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 
 	public void Clear()
 	{
+		IsPortraitCleared = true;
 		RemoveSubtitleAnimationTimer();
 		ClearCurPlayAudio();
 		if (PlotModel.Instance.IsShowingHeadIcon)
@@ -695,7 +936,7 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("timberId", num2);
 			buffer[1] = ("universalToneId", universalToneId);
-			instance.Warn((ELogModule)112, (ELogAuthor)27, "通用语气配置无法获取，策划检查配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)115, (ELogAuthor)27, "通用语气配置无法获取，策划检查配置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return false;
 	}
@@ -885,7 +1126,7 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 		PlotPlayEventResult = instance2.PostEvent(text, val2, (Nullable)value3);
 		WaitAudioLoadTimer = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotTextLogic] 加载剧情音频超时，直接显示剧情文本", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotTextLogic] 加载剧情音频超时，直接显示剧情文本", default(ReadOnlySpan<(string, object)>));
 			ClearCurPlayAudio();
 			PlayDelayTime = null;
 			IsAudioEnd = true;
@@ -941,7 +1182,7 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 					buffer[0] = ("id", id);
 					buffer[1] = ("eventName", eventName);
 					buffer[2] = ("type", callbackType);
-					instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotViewHud] 废弃的音频回调", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotViewHud] 废弃的音频回调", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else if ((int)callbackType == 0)
 				{
@@ -970,7 +1211,7 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 		{
 			WaitAudioLoadTimer = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)17, "加载通用语气音频超时，直接显示剧情文本", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)17, "加载通用语气音频超时，直接显示剧情文本", default(ReadOnlySpan<(string, object)>));
 				ClearCurPlayAudio();
 				PlayDelayTime = null;
 				IsAudioEnd = true;
@@ -1070,7 +1311,7 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 			buffer[0] = ("textId", (inPlotSubtitleInfo != null) ? inPlotSubtitleInfo.TidTalk : null);
 			buffer[1] = ("id", (inPlotSubtitleInfo != null) ? new int?(inPlotSubtitleInfo.Id) : ((int?)null));
 			buffer[2] = ("param", (inPlotSubtitleInfo != null) ? inPlotSubtitleInfo.CaptionParams : null);
-			instance.Info((ELogModule)112, (ELogAuthor)27, "配置了字幕参数的无法播放语音", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)27, "配置了字幕参数的无法播放语音", (ReadOnlySpan<(string, object)>)buffer);
 			IsAudioEnd = true;
 			PlotAudioEndCallback?.Invoke(0f);
 			if (CurrentContent == inPlotSubtitleInfo)
@@ -1323,7 +1564,7 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 	{
 		if (SubtitleAnimation == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)19, "找不到字幕动画组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)19, "找不到字幕动画组件", default(ReadOnlySpan<(string, object)>));
 			HandleSubtitleAnimFinished();
 			return;
 		}
@@ -1442,54 +1683,104 @@ public class PlotTextCommonLogic : IStaticVariableResetter
 		return SubtitleAnimation.GetPlayTween().duration;
 	}
 
-	public void HandlePortraitVisible(UUIItem rootItem, SetHeadIconVisible? headIconInfo, Action? callback)
+	public void HandlePortraitVisible(UUIItem rootItem, SetHeadIconVisible? headIconInfo, Action? callback, bool useMecha = false)
 	{
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-		if (headIconInfo != null && callback != null)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		if (headIconInfo == null || callback == null)
 		{
-			if (headIconInfo.Visible && !PlotModel.Instance.IsShowingHeadIcon)
+			return;
+		}
+		if (headIconInfo.Visible && !PlotModel.Instance.IsShowingHeadIcon)
+		{
+			PlotModel.Instance.IsShowingHeadIcon = true;
+			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(OpenPortraitItemAsync(rootItem, headIconInfo.HeadStyleConfig, useMecha), callback));
+		}
+		else if (headIconInfo.Visible && PlotModel.Instance.IsShowingHeadIcon)
+		{
+			PlotPortraitItemBase? portraitItem = PortraitItem;
+			if (portraitItem != null)
 			{
-				PlotModel.Instance.IsShowingHeadIcon = true;
-				PortraitItem = new PlotPortraitItem();
-				UniTaskExtensions.ContinueWith(PortraitItem.OpenAsync(rootItem, headIconInfo.HeadStyleConfig), callback);
+				UniTaskExtensions.Forget(portraitItem.CloseAsync());
 			}
-			else if (headIconInfo.Visible && PlotModel.Instance.IsShowingHeadIcon)
-			{
-				UniTaskExtensions.Forget(PortraitItem.CloseAsync());
-				PortraitItem = new PlotPortraitItem();
-				UniTaskExtensions.ContinueWith(PortraitItem.OpenAsync(rootItem, headIconInfo.HeadStyleConfig), callback);
-			}
-			else if (!headIconInfo.Visible && PlotModel.Instance.IsShowingHeadIcon)
-			{
-				PlotModel.Instance.IsShowingHeadIcon = false;
-				UniTaskExtensions.ContinueWith(PortraitItem.CloseAsync(), callback);
-				PortraitItem = null;
-			}
-			else
-			{
-				callback();
-			}
+			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(OpenPortraitItemAsync(rootItem, headIconInfo.HeadStyleConfig, useMecha), callback));
+		}
+		else if (!headIconInfo.Visible && PlotModel.Instance.IsShowingHeadIcon)
+		{
+			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(DestroyPortraitItem(), callback));
+		}
+		else
+		{
+			callback();
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CDestroyPortraitItem_003Ed__122))]
+	[AsyncStateMachine(typeof(_003COpenPortraitItemAsync_003Ed__123))]
+	private UniTask OpenPortraitItemAsync(UUIItem rootItem, IHeadStyle headStyle, bool useMecha)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		_003COpenPortraitItemAsync_003Ed__123 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.rootItem = rootItem;
+		obj.headStyle = headStyle;
+		obj.useMecha = useMecha;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COpenPortraitItemAsync_003Ed__123>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CRebuildPortraitItemAsync_003Ed__124))]
+	public UniTask RebuildPortraitItemAsync(UUIItem rootItem, IHeadStyle headStyle, bool useMecha, Func<bool> shouldRebuild)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		_003CRebuildPortraitItemAsync_003Ed__124 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.rootItem = rootItem;
+		obj.headStyle = headStyle;
+		obj.useMecha = useMecha;
+		obj.shouldRebuild = shouldRebuild;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CRebuildPortraitItemAsync_003Ed__124>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CDestroyPortraitItem_003Ed__125))]
 	public UniTask DestroyPortraitItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CDestroyPortraitItem_003Ed__122 obj = default;
+		_003CDestroyPortraitItem_003Ed__125 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDestroyPortraitItem_003Ed__122>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDestroyPortraitItem_003Ed__125>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	public void SetPortraitItemActive(bool active)
+	{
+		PortraitItem?.SetUiActive(active);
+	}
+
+	public bool MoveMechaPortraitToPlotHud(UUIItem plotRoot)
+	{
+		if (PortraitItem is PlotMechaPortraitItem plotMechaPortraitItem)
+		{
+			return plotMechaPortraitItem.MoveBackToPlotHud(plotRoot);
+		}
+		return false;
 	}
 
 	public void OnTick(float delta)

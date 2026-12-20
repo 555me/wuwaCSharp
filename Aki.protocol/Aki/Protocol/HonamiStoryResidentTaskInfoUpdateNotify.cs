@@ -13,9 +13,9 @@ public sealed class HonamiStoryResidentTaskInfoUpdateNotify : IMessage<HonamiSto
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConditionTasksFieldNumber = 15;
+	public const int ConditionTasksFieldNumber = 4;
 
-	private static readonly FieldCodec<ConditionTask> _repeated_conditionTasks_codec = FieldCodec.ForMessage<ConditionTask>(122u, ConditionTask.Parser);
+	private static readonly FieldCodec<ConditionTask> _repeated_conditionTasks_codec = FieldCodec.ForMessage<ConditionTask>(34u, ConditionTask.Parser);
 
 	private readonly RepeatedField<ConditionTask> conditionTasks_ = new RepeatedField<ConditionTask>();
 
@@ -160,7 +160,7 @@ public sealed class HonamiStoryResidentTaskInfoUpdateNotify : IMessage<HonamiSto
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

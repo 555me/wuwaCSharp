@@ -25,5 +25,5 @@ public class AirWallSpawnerComponent_SetValue
 
 	public List<IActorRef> WallActorsRef;
 
-	public IAirWallWholeSpawnMode? SpawnMode;
+	public IAirWallSpawnMode? SpawnMode;
 }

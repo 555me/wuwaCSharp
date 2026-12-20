@@ -15,15 +15,15 @@ public sealed class EntityPatrolAddTagRequest : IMessage<EntityPatrolAddTagReque
 
 	private long entityId_;
 
-	public const int SplineEntityConfigIdFieldNumber = 11;
+	public const int SplineEntityConfigIdFieldNumber = 3;
 
 	private int splineEntityConfigId_;
 
-	public const int IndexFieldNumber = 5;
+	public const int IndexFieldNumber = 8;
 
 	private int index_;
 
-	public const int TagIdFieldNumber = 9;
+	public const int TagIdFieldNumber = 11;
 
 	private int tagId_;
 
@@ -205,25 +205,25 @@ public sealed class EntityPatrolAddTagRequest : IMessage<EntityPatrolAddTagReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Index != 0)
+		if (SplineEntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(Index);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(SplineEntityConfigId);
 		}
 		if (EntityId != 0L)
 		{
 			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
 		}
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Index);
+		}
 		if (TagId != 0)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(TagId);
-		}
-		if (SplineEntityConfigId != 0)
-		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt32(SplineEntityConfigId);
+			output.WriteInt32(TagId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class EntityPatrolAddTagRequest : IMessage<EntityPatrolAddTagReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				Index = input.ReadInt32();
+			case 24u:
+				SplineEntityConfigId = input.ReadInt32();
 				break;
 			case 56u:
 				EntityId = input.ReadInt64();
 				break;
-			case 72u:
-				TagId = input.ReadInt32();
+			case 64u:
+				Index = input.ReadInt32();
 				break;
 			case 88u:
-				SplineEntityConfigId = input.ReadInt32();
+				TagId = input.ReadInt32();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class PinballWeaponWearRequest : IMessage<PinballWeaponWearRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponIncFieldNumber = 8;
+	public const int WeaponIncFieldNumber = 9;
 
 	private int weaponInc_;
 
-	public const int RoleIdFieldNumber = 1;
+	public const int RoleIdFieldNumber = 11;
 
 	private int roleId_;
 
@@ -151,15 +151,15 @@ public sealed class PinballWeaponWearRequest : IMessage<PinballWeaponWearRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(RoleId);
-		}
 		if (WeaponInc != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(WeaponInc);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PinballWeaponWearRequest : IMessage<PinballWeaponWearRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				RoleId = input.ReadInt32();
-				break;
-			case 64u:
+			case 72u:
 				WeaponInc = input.ReadInt32();
+				break;
+			case 88u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

@@ -19,7 +19,7 @@ public class PlayerVarEventPair : LevelVarEventPair
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", levelVar.VarName);
 			buffer[1] = ("Value", worldState);
-			instance.Error((ELogModule)95, (ELogAuthor)32, "添加监听的玩家变量类型不正确或未找到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)32, "添加监听的玩家变量类型不正确或未找到", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (worldState.IsT1)
@@ -49,7 +49,7 @@ public class PlayerVarEventPair : LevelVarEventPair
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", levelVar.VarName);
 			buffer[1] = ("Value", worldState);
-			instance.Error((ELogModule)95, (ELogAuthor)32, "添加监听的玩家变量类型不正确或未找到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)32, "添加监听的玩家变量类型不正确或未找到", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (worldState.IsT1)

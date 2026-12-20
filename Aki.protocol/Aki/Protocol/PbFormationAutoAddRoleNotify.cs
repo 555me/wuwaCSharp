@@ -13,13 +13,13 @@ public sealed class PbFormationAutoAddRoleNotify : IMessage<PbFormationAutoAddRo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RolesFieldNumber = 2;
+	public const int RolesFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_roles_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_roles_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> roles_ = new RepeatedField<int>();
 
-	public const int FormationIdFieldNumber = 10;
+	public const int FormationIdFieldNumber = 2;
 
 	private int formationId_;
 
@@ -142,12 +142,12 @@ public sealed class PbFormationAutoAddRoleNotify : IMessage<PbFormationAutoAddRo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		roles_.WriteTo(ref output, _repeated_roles_codec);
 		if (FormationId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(FormationId);
 		}
+		roles_.WriteTo(ref output, _repeated_roles_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -206,11 +206,11 @@ public sealed class PbFormationAutoAddRoleNotify : IMessage<PbFormationAutoAddRo
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-			case 18u:
-				roles_.AddEntriesFrom(ref input, _repeated_roles_codec);
-				break;
-			case 80u:
 				FormationId = input.ReadInt32();
+				break;
+			case 64u:
+			case 66u:
+				roles_.AddEntriesFrom(ref input, _repeated_roles_codec);
 				break;
 			}
 		}

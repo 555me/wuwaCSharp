@@ -21,11 +21,6 @@ public struct ITalkOptionQteFailedDelayExec : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkOptionQteFailedDelayExec GetRootAsITalkOptionQteFailedDelayExec(ByteBuffer _bb)
 	{
 		return GetRootAsITalkOptionQteFailedDelayExec(_bb, default);
@@ -47,53 +42,5 @@ public struct ITalkOptionQteFailedDelayExec : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkOptionQteFailedDelayExec> CreateITalkOptionQteFailedDelayExec(FlatBufferBuilder builder, ETalkOptionParamType Type = ETalkOptionParamType.QteSucceed)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITalkOptionQteFailedDelayExec(builder);
-	}
-
-	public static void StartITalkOptionQteFailedDelayExec(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETalkOptionParamType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITalkOptionQteFailedDelayExec> EndITalkOptionQteFailedDelayExec(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkOptionQteFailedDelayExec>(builder.EndTable());
-	}
-
-	public ITalkOptionQteFailedDelayExecT UnPack()
-	{
-		ITalkOptionQteFailedDelayExecT talkOptionQteFailedDelayExecT = new ITalkOptionQteFailedDelayExecT();
-		UnPackTo(talkOptionQteFailedDelayExecT);
-		return talkOptionQteFailedDelayExecT;
-	}
-
-	public void UnPackTo(ITalkOptionQteFailedDelayExecT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITalkOptionQteFailedDelayExec> Pack(FlatBufferBuilder builder, ITalkOptionQteFailedDelayExecT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkOptionQteFailedDelayExec(builder, _o.Type);
 	}
 }

@@ -384,7 +384,7 @@ public class RoleLangCustomView(UiViewInfo info) : UiTickViewBase(info)
 			buffer[4] = ("state", OldAudioCode);
 			buffer[5] = ("check", false);
 			buffer[6] = ("currentHandle", PlayAudioHandle);
-			instance.Info((ELogModule)63, (ELogAuthor)78, "[RoleLangCustomDebug] RestoreLanguage", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)65, (ELogAuthor)78, "[RoleLangCustomDebug] RestoreLanguage", (ReadOnlySpan<(string, object)>)buffer);
 			AudioSystem.Instance.SetState(roleLangStateGroup, OldAudioCode, false);
 		}
 		if (PlayAudioHandle.HasValue && PlayAudioHandle.Value != 0)
@@ -748,7 +748,7 @@ public class RoleLangCustomView(UiViewInfo info) : UiTickViewBase(info)
 		buffer[4] = ("state", languageDefineByType.AudioCode);
 		buffer[5] = ("oldState", OldAudioCode);
 		buffer[6] = ("check", false);
-		instance.Info((ELogModule)63, (ELogAuthor)78, "[RoleLangCustomDebug] SetTemporaryLanguage", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)65, (ELogAuthor)78, "[RoleLangCustomDebug] SetTemporaryLanguage", (ReadOnlySpan<(string, object)>)buffer);
 		AudioSystem.Instance.SetState(roleLangStateGroup, languageDefineByType.AudioCode, false);
 		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(data.RoleId);
 		Nullable roleConfig = AudioConfig.Instance.GetRoleConfig(roleDataById.GetRoleSkinId());
@@ -763,7 +763,7 @@ public class RoleLangCustomView(UiViewInfo info) : UiTickViewBase(info)
 		buffer2[4] = ("stateGroup", roleLangStateGroup);
 		buffer2[5] = ("requestedState", languageDefineByType.AudioCode);
 		buffer2[6] = ("callbackMask", (object)(ECallbackMask)1);
-		instance2.Info((ELogModule)63, (ELogAuthor)78, "[RoleLangCustomDebug] PostEvent.Request", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)65, (ELogAuthor)78, "[RoleLangCustomDebug] PostEvent.Request", (ReadOnlySpan<(string, object)>)buffer2);
 		AudioSystem instance3 = AudioSystem.Instance;
 		value = roleConfig.Value;
 		PlayAudioHandle = instance3.PostEvent(value.JoinTeamEvent, (AActor)null, (Nullable)new PostEventArgs
@@ -785,7 +785,7 @@ public class RoleLangCustomView(UiViewInfo info) : UiTickViewBase(info)
 				buffer4[5] = ("langIndex", data.LangIndex);
 				buffer4[6] = ("currentHandle", PlayAudioHandle);
 				buffer4[7] = ("ignored", playId != CurrentAudioPlayId);
-				instance5.Info((ELogModule)63, (ELogAuthor)78, "[RoleLangCustomDebug] PostEvent.Callback", (ReadOnlySpan<(string, object)>)buffer4);
+				instance5.Info((ELogModule)65, (ELogAuthor)78, "[RoleLangCustomDebug] PostEvent.Callback", (ReadOnlySpan<(string, object)>)buffer4);
 				if (playId == CurrentAudioPlayId && (int)callbackType == 0)
 				{
 					PlayAudioHandle = null;
@@ -798,7 +798,7 @@ public class RoleLangCustomView(UiViewInfo info) : UiTickViewBase(info)
 		_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 		buffer3[0] = ("playId", playId);
 		buffer3[1] = ("handle", PlayAudioHandle);
-		instance4.Info((ELogModule)63, (ELogAuthor)78, "[RoleLangCustomDebug] PostEvent.Return", (ReadOnlySpan<(string, object)>)buffer3);
+		instance4.Info((ELogModule)65, (ELogAuthor)78, "[RoleLangCustomDebug] PostEvent.Return", (ReadOnlySpan<(string, object)>)buffer3);
 	}
 
 	private bool CheckVoiceSelectedCallback(IRoleLangCustomLangSelectInfo data)

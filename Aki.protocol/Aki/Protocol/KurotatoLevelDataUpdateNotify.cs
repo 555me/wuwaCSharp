@@ -13,9 +13,9 @@ public sealed class KurotatoLevelDataUpdateNotify : IMessage<KurotatoLevelDataUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int KurotatoLevelInfosFieldNumber = 8;
+	public const int KurotatoLevelInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<KurotatoLevelInfo> _repeated_kurotatoLevelInfos_codec = FieldCodec.ForMessage<KurotatoLevelInfo>(66u, KurotatoLevelInfo.Parser);
+	private static readonly FieldCodec<KurotatoLevelInfo> _repeated_kurotatoLevelInfos_codec = FieldCodec.ForMessage<KurotatoLevelInfo>(98u, KurotatoLevelInfo.Parser);
 
 	private readonly RepeatedField<KurotatoLevelInfo> kurotatoLevelInfos_ = new RepeatedField<KurotatoLevelInfo>();
 
@@ -160,7 +160,7 @@ public sealed class KurotatoLevelDataUpdateNotify : IMessage<KurotatoLevelDataUp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

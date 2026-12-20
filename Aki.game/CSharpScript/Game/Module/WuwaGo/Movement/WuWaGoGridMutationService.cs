@@ -146,7 +146,7 @@ public class WuWaGoGridMutationService(WuWaGoGameData data) : IWuWaGoGridMutatio
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("batchSource", batchSource);
 				buffer[1] = ("count", _003Crequests_003E5__2.Count);
-				instance.Info((ELogModule)348, (ELogAuthor)19, "移动板批量提交完成", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)351, (ELogAuthor)19, "移动板批量提交完成", (ReadOnlySpan<(string, object)>)buffer);
 				result = wuWaGoGridMutationService.CreateMovableFloorBatchResult(committed: true, _003CmovedRoleIds_003E5__4);
 				goto end_IL_000e;
 				IL_0192:
@@ -326,7 +326,7 @@ public class WuWaGoGridMutationService(WuWaGoGameData data) : IWuWaGoGridMutatio
 					buffer[0] = ("entityId", request.Controller.Entity.Id);
 					buffer[1] = ("from", relocationRequest.StartCoordinate);
 					buffer[2] = ("to", relocationRequest.TargetCoordinate);
-					instance.Info((ELogModule)348, (ELogAuthor)19, "移动板移动", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)351, (ELogAuthor)19, "移动板移动", (ReadOnlySpan<(string, object)>)buffer);
 					request.Controller.PlayMoveAudio();
 					goto IL_00fa;
 				}
@@ -527,7 +527,7 @@ public class WuWaGoGridMutationService(WuWaGoGameData data) : IWuWaGoGridMutatio
 				buffer[1] = ("entityId", request2.Controller.Entity.Id);
 				buffer[2] = ("pbDataId", request2.Controller.Entity.EntityPbDataId);
 				buffer[3] = ("targetKey", relocationRequest.TargetKey);
-				instance.Error((ELogModule)348, (ELogAuthor)19, "移动板批量提交失败：目标坐标重复", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)351, (ELogAuthor)19, "移动板批量提交失败：目标坐标重复", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 			WuWaGoGrid gridByKey = wuWaGoGameData.GetGridByKey(relocationRequest.TargetKey);
@@ -540,7 +540,7 @@ public class WuWaGoGridMutationService(WuWaGoGameData data) : IWuWaGoGridMutatio
 				buffer2[2] = ("pbDataId", request2.Controller.Entity.EntityPbDataId);
 				buffer2[3] = ("targetKey", relocationRequest.TargetKey);
 				buffer2[4] = ("occupiedGridId", gridByKey.Id);
-				instance2.Error((ELogModule)348, (ELogAuthor)19, "移动板批量提交失败：目标坐标被非本批次Grid占用", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)351, (ELogAuthor)19, "移动板批量提交失败：目标坐标被非本批次Grid占用", (ReadOnlySpan<(string, object)>)buffer2);
 				return false;
 			}
 		}
@@ -557,7 +557,7 @@ public class WuWaGoGridMutationService(WuWaGoGameData data) : IWuWaGoGridMutatio
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("batchSource", batchSource);
 		buffer[1] = ("count", requests.Count);
-		instance.Warn((ELogModule)348, (ELogAuthor)19, "移动板批量提交已回滚", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)351, (ELogAuthor)19, "移动板批量提交已回滚", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private IReadOnlyList<IGridMoveParticipantExecution> CollectParticipantExecutions(IReadOnlyList<IMovableFloorMoveRequest> requests)

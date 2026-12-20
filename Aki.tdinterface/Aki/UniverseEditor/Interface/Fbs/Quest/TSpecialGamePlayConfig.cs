@@ -6,5 +6,6 @@ public enum TSpecialGamePlayConfig : byte
 	IEavesdropGamePlayConfig,
 	IFirstPersonTurretGamePlayConfig,
 	IFreezeOnSightGamePlayConfig,
-	IStalkingGamePlayConfig
+	IStalkingGamePlayConfig,
+	ISurfingActivityGamePlayConfig
 }

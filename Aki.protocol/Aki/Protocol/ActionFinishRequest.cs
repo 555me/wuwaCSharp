@@ -11,19 +11,19 @@ public sealed class ActionFinishRequest : IMessage<ActionFinishRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 4;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 5;
+	public const int IncIdFieldNumber = 11;
 
 	private int incId_;
 
-	public const int StartIndexFieldNumber = 14;
+	public const int StartIndexFieldNumber = 10;
 
 	private int startIndex_;
 
-	public const int ErrorMsgFieldNumber = 1;
+	public const int ErrorMsgFieldNumber = 7;
 
 	private string errorMsg_ = "";
 
@@ -205,25 +205,25 @@ public sealed class ActionFinishRequest : IMessage<ActionFinishRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorMsg.Length != 0)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteString(ErrorMsg);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PlayerId);
 		}
-		if (IncId != 0)
+		if (ErrorMsg.Length != 0)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(IncId);
+			output.WriteRawTag((byte)58);
+			output.WriteString(ErrorMsg);
 		}
 		if (StartIndex != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(StartIndex);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class ActionFinishRequest : IMessage<ActionFinishRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				ErrorMsg = input.ReadString();
-				break;
-			case 24u:
+			case 32u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 40u:
-				IncId = input.ReadInt32();
+			case 58u:
+				ErrorMsg = input.ReadString();
 				break;
-			case 112u:
+			case 80u:
 				StartIndex = input.ReadInt32();
+				break;
+			case 88u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

@@ -52,7 +52,7 @@ public class UiNavigationModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("excludeHotKeyIndexSet", excludeHotKeyIndexSet);
 		buffer[1] = ("bActive", bActive);
-		instance.Info((ELogModule)149, (ELogAuthor)10, "业务触发自定义屏蔽热键组件", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)152, (ELogAuthor)10, "业务触发自定义屏蔽热键组件", (ReadOnlySpan<(string, object)>)buffer);
 		foreach (HashSet<HotKeyComponent> value in ActionNameHotKeyComponentMap.Values)
 		{
 			foreach (HotKeyComponent item in value)
@@ -120,7 +120,7 @@ public class UiNavigationModel : ModelBase
 
 	public void ClearCursor()
 	{
-		Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "清理光标", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "清理光标", default(ReadOnlySpan<(string, object)>));
 		Cursor.Clear();
 	}
 

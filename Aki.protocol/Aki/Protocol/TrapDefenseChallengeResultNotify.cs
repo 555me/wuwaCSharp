@@ -11,7 +11,7 @@ public sealed class TrapDefenseChallengeResultNotify : IMessage<TrapDefenseChall
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResultFieldNumber = 10;
+	public const int ResultFieldNumber = 9;
 
 	private TrapDefenseResultInfo result_;
 
@@ -126,7 +126,7 @@ public sealed class TrapDefenseChallengeResultNotify : IMessage<TrapDefenseChall
 	{
 		if (result_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)Result);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class TrapDefenseChallengeResultNotify : IMessage<TrapDefenseChall
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

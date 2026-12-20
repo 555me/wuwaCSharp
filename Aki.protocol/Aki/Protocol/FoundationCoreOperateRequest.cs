@@ -11,11 +11,11 @@ public sealed class FoundationCoreOperateRequest : IMessage<FoundationCoreOperat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FoundationEntityIncIdFieldNumber = 3;
+	public const int FoundationEntityIncIdFieldNumber = 4;
 
 	private long foundationEntityIncId_;
 
-	public const int IsTakeOutFieldNumber = 2;
+	public const int IsTakeOutFieldNumber = 14;
 
 	private bool isTakeOut_;
 
@@ -151,15 +151,15 @@ public sealed class FoundationCoreOperateRequest : IMessage<FoundationCoreOperat
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsTakeOut)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(IsTakeOut);
-		}
 		if (FoundationEntityIncId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(FoundationEntityIncId);
+		}
+		if (IsTakeOut)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(IsTakeOut);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FoundationCoreOperateRequest : IMessage<FoundationCoreOperat
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				IsTakeOut = input.ReadBool();
-				break;
-			case 24u:
+			case 32u:
 				FoundationEntityIncId = input.ReadInt64();
+				break;
+			case 112u:
+				IsTakeOut = input.ReadBool();
 				break;
 			}
 		}

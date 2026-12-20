@@ -3,11 +3,6 @@ using CSharpScript.Game.Common.Event;
 
 public class RedDotMotorcycleSceneButtonRedDot : RedDotBase
 {
-	protected override ERedDotName? OnGetParentName()
-	{
-		return ERedDotName.FunctionMotorDevelop;
-	}
-
 	protected override void AddCheckEvent()
 	{
 		EventSystem.Instance.Add(EEventName.MotorDiySceneItemUpdate, (Action)EventCheck);

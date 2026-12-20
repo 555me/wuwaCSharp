@@ -13,15 +13,15 @@ public sealed class QuestTreeInfoNotify : IMessage<QuestTreeInfoNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockChapterIdsFieldNumber = 12;
+	public const int UnlockChapterIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_unlockChapterIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_unlockChapterIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> unlockChapterIds_ = new RepeatedField<int>();
 
-	public const int UnlockChapterNodeIdsFieldNumber = 10;
+	public const int UnlockChapterNodeIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_unlockChapterNodeIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_unlockChapterNodeIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> unlockChapterNodeIds_ = new RepeatedField<int>();
 
@@ -184,12 +184,12 @@ public sealed class QuestTreeInfoNotify : IMessage<QuestTreeInfoNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-			case 82u:
+			case 8u:
+			case 10u:
 				unlockChapterNodeIds_.AddEntriesFrom(ref input, _repeated_unlockChapterNodeIds_codec);
 				break;
-			case 96u:
-			case 98u:
+			case 88u:
+			case 90u:
 				unlockChapterIds_.AddEntriesFrom(ref input, _repeated_unlockChapterIds_codec);
 				break;
 			}

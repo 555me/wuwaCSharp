@@ -17,13 +17,13 @@ public sealed class PhantomBattleCardGroupDeleteResponse : IMessage<PhantomBattl
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomBattleCardGroupInfoFieldNumber = 13;
+	public const int PhantomBattleCardGroupInfoFieldNumber = 6;
 
-	private static readonly FieldCodec<PhantomBattleCardGroupInfo> _repeated_phantomBattleCardGroupInfo_codec = FieldCodec.ForMessage<PhantomBattleCardGroupInfo>(106u, Aki.Protocol.PhantomBattleCardGroupInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleCardGroupInfo> _repeated_phantomBattleCardGroupInfo_codec = FieldCodec.ForMessage<PhantomBattleCardGroupInfo>(50u, Aki.Protocol.PhantomBattleCardGroupInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleCardGroupInfo> phantomBattleCardGroupInfo_ = new RepeatedField<PhantomBattleCardGroupInfo>();
 
-	public const int LastUseCardGroupIndexFieldNumber = 9;
+	public const int LastUseCardGroupIndexFieldNumber = 1;
 
 	private int lastUseCardGroupIndex_;
 
@@ -169,15 +169,15 @@ public sealed class PhantomBattleCardGroupDeleteResponse : IMessage<PhantomBattl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (LastUseCardGroupIndex != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(LastUseCardGroupIndex);
+		}
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (LastUseCardGroupIndex != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(LastUseCardGroupIndex);
 		}
 		phantomBattleCardGroupInfo_.WriteTo(ref output, _repeated_phantomBattleCardGroupInfo_codec);
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class PhantomBattleCardGroupDeleteResponse : IMessage<PhantomBattl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				LastUseCardGroupIndex = input.ReadInt32();
+				break;
 			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
-				LastUseCardGroupIndex = input.ReadInt32();
-				break;
-			case 106u:
+			case 50u:
 				phantomBattleCardGroupInfo_.AddEntriesFrom(ref input, _repeated_phantomBattleCardGroupInfo_codec);
 				break;
 			}

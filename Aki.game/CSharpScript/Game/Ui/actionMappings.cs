@@ -340,6 +340,8 @@ public class actionMappings
 
 	public const string D级限时选项_2 = "D级限时选项-2";
 
+	public const string D级限时选项_3 = "D级限时选项-3";
+
 	public const string 载具漂移 = "载具漂移";
 
 	public const string 载具子弹跳 = "载具子弹跳";
@@ -380,6 +382,54 @@ public class actionMappings
 
 	public const string 钢琴琴键L = "钢琴琴键L";
 
+	public const string 黑潮声骸轮盘 = "黑潮声骸轮盘";
+
+	public const string 黑潮道具轮盘 = "黑潮道具轮盘";
+
+	public const string 黑潮选择1 = "黑潮选择1";
+
+	public const string 黑潮选择2 = "黑潮选择2";
+
+	public const string 黑潮选择3 = "黑潮选择3";
+
+	public const string 黑潮选择4 = "黑潮选择4";
+
+	public const string 黑潮背包 = "黑潮背包";
+
+	public const string 黑潮角色 = "黑潮角色";
+
+	public const string 黑潮拾取 = "黑潮拾取";
+
+	public const string 黑潮丢弃 = "黑潮丢弃";
+
+	public const string 黑潮标记 = "黑潮标记";
+
+	public const string 开启和停止倍速 = "开启和停止倍速";
+
+	public const string 重新播放 = "重新播放";
+
+	public const string 演示播放和暂停 = "演示播放和暂停";
+
+	public const string 演示跳过 = "演示跳过";
+
+	public const string 机甲普攻 = "机甲普攻";
+
+	public const string 机甲闪避 = "机甲闪避";
+
+	public const string 机甲跳跃 = "机甲跳跃";
+
+	public const string 机甲技能 = "机甲技能";
+
+	public const string 机甲大招 = "机甲大招";
+
+	public const string 机甲下降 = "机甲下降";
+
+	public const string 机甲飞行 = "机甲飞行";
+
+	public const string 机甲探索工具 = "机甲探索工具";
+
+	public const string 机甲特技 = "机甲特技";
+
 	private static readonly IReadOnlySet<string> ActionMappingValues = new HashSet<string>
 	{
 		"跳跃", "攀爬", "走跑切换", "攻击", "手柄主攻击", "手柄副攻击", "闪避", "技能1", "幻象1", "大招",
@@ -398,13 +448,16 @@ public class actionMappings
 		"塔防开始", "塔防选择1", "塔防选择2", "塔防选择3", "塔防选择4", "塔防选择5", "塔防选择6", "塔防选择7", "塔防选择8", "塔防跳跃",
 		"塔防冲刺", "塔防选择上一个", "塔防选择下一个", "塔防组合主键", "塔防商店", "塔防轮盘", "塔防道具", "塔防地图", "塔防走跑切换", "交互动态漫-向上拖动",
 		"交互动态漫-向下拖动", "交互动态漫-转动", "交互动态漫-点击", "交互动态漫-长按", "QTE选项1", "QTE选项2", "QTE选项3", "QTE选项4", "qte方向上", "qte方向下",
-		"qte方向左", "qte方向右", "QTE分体选项1-左", "QTE分体选项2-右", "QTE-R2攻击", "QTE-空格和A键", "D级限时选项-1", "D级限时选项-2", "载具漂移", "载具子弹跳",
-		"载具子弹跳1", "载具退场技和下车", "载具探索工具", "载具氮气", "载具视角切换", "载具空中抬升", "载具音乐上一首", "载具音乐下一首", "载具音乐播放暂停", "载具锁定目标",
-		"载具辅助机攻击", "飞讯", "弹珠挡板", "弹珠冲刺", "全量点击继续", "钢琴琴键J", "钢琴琴键K", "钢琴琴键L"
+		"qte方向左", "qte方向右", "QTE分体选项1-左", "QTE分体选项2-右", "QTE-R2攻击", "QTE-空格和A键", "D级限时选项-1", "D级限时选项-2", "D级限时选项-3", "载具漂移",
+		"载具子弹跳", "载具子弹跳1", "载具退场技和下车", "载具探索工具", "载具氮气", "载具视角切换", "载具空中抬升", "载具音乐上一首", "载具音乐下一首", "载具音乐播放暂停",
+		"载具锁定目标", "载具辅助机攻击", "飞讯", "弹珠挡板", "弹珠冲刺", "全量点击继续", "钢琴琴键J", "钢琴琴键K", "钢琴琴键L", "黑潮声骸轮盘",
+		"黑潮道具轮盘", "黑潮选择1", "黑潮选择2", "黑潮选择3", "黑潮选择4", "黑潮背包", "黑潮角色", "黑潮拾取", "黑潮丢弃", "黑潮标记",
+		"开启和停止倍速", "重新播放", "演示播放和暂停", "演示跳过", "机甲普攻", "机甲闪避", "机甲跳跃", "机甲技能", "机甲大招", "机甲下降",
+		"机甲飞行", "机甲探索工具", "机甲特技"
 	};
 
-	public static bool HasField(string actionName)
+	public static bool HasField(string fieldName)
 	{
-		return ActionMappingValues.Contains(actionName);
+		return ActionMappingValues.Contains(fieldName);
 	}
 }

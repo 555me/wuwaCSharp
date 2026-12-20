@@ -11,7 +11,7 @@ public sealed class RogueBlackFlowerNotify : IMessage<RogueBlackFlowerNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityConfigIdFieldNumber = 1;
+	public const int EntityConfigIdFieldNumber = 15;
 
 	private int entityConfigId_;
 
@@ -126,7 +126,7 @@ public sealed class RogueBlackFlowerNotify : IMessage<RogueBlackFlowerNotify>, I
 	{
 		if (EntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(EntityConfigId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueBlackFlowerNotify : IMessage<RogueBlackFlowerNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

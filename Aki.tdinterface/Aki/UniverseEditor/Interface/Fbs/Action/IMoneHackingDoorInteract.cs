@@ -21,11 +21,6 @@ public struct IMoneHackingDoorInteract : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMoneHackingDoorInteract GetRootAsIMoneHackingDoorInteract(ByteBuffer _bb)
 	{
 		return GetRootAsIMoneHackingDoorInteract(_bb, default);
@@ -47,53 +42,5 @@ public struct IMoneHackingDoorInteract : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMoneHackingDoorInteract> CreateIMoneHackingDoorInteract(FlatBufferBuilder builder, ELeisureInteract Type = ELeisureInteract.CustomSkill)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMoneHackingDoorInteract(builder);
-	}
-
-	public static void StartIMoneHackingDoorInteract(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELeisureInteract type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMoneHackingDoorInteract> EndIMoneHackingDoorInteract(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMoneHackingDoorInteract>(builder.EndTable());
-	}
-
-	public IMoneHackingDoorInteractT UnPack()
-	{
-		IMoneHackingDoorInteractT moneHackingDoorInteractT = new IMoneHackingDoorInteractT();
-		UnPackTo(moneHackingDoorInteractT);
-		return moneHackingDoorInteractT;
-	}
-
-	public void UnPackTo(IMoneHackingDoorInteractT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMoneHackingDoorInteract> Pack(FlatBufferBuilder builder, IMoneHackingDoorInteractT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMoneHackingDoorInteract(builder, _o.Type);
 	}
 }

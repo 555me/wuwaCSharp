@@ -44,7 +44,7 @@ public class NewMissionTips(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			Quest quest = QuestNewModel.Instance.GetQuest(num);
 			if (quest == null)
 			{
-				Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "Quest:NewMissionTips.OnBeforeCreate 找不到任务", new ReadOnlySpan<(string, object)>(("questId", (object)num)));
+				Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "Quest:NewMissionTips.OnBeforeCreate 找不到任务", new ReadOnlySpan<(string, object)>(("questId", (object)num)));
 				CloseMe();
 			}
 			else

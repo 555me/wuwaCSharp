@@ -308,7 +308,7 @@ public class SolarSchoolGameExitState : ActivityGameplayTurnStateBase<ESolarScho
 
 	public override void Enter(ESolarSchoolStageStateType? prev)
 	{
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] GameExit", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] GameExit", default(ReadOnlySpan<(string, object)>));
 		SolarSchoolVisualNovelEntry.StopCurrent();
 		SolarSchoolGamePlayModel instance = SolarSchoolGamePlayModel.Instance;
 		if (!instance.IsForceExiting && prev.HasValue)

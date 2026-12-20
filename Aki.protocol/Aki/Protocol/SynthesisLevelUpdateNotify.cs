@@ -11,7 +11,7 @@ public sealed class SynthesisLevelUpdateNotify : IMessage<SynthesisLevelUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelInfoFieldNumber = 15;
+	public const int LevelInfoFieldNumber = 14;
 
 	private SynthesisLevelInfo levelInfo_;
 
@@ -126,7 +126,7 @@ public sealed class SynthesisLevelUpdateNotify : IMessage<SynthesisLevelUpdateNo
 	{
 		if (levelInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)LevelInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class SynthesisLevelUpdateNotify : IMessage<SynthesisLevelUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

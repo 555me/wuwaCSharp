@@ -56,7 +56,7 @@ public static class EEditorCommandExtensions
 			EEditorCommand.CheckOutActor => "CheckOutActor", 
 			EEditorCommand.ShowUserDefinedEnum => "ShowUserDefinedEnum", 
 			EEditorCommand.ReportAiMerge => "ReportAiMerge", 
-			EEditorCommand.SetObjectField => "SetObjectField", 
+			EEditorCommand.ApplyHostedEditorData => "ApplyHostedEditorData", 
 			_ => value.ToString(), 
 		};
 	}
@@ -223,8 +223,8 @@ public static class EEditorCommandExtensions
 		case "ReportAiMerge":
 			value = EEditorCommand.ReportAiMerge;
 			return true;
-		case "SetObjectField":
-			value = EEditorCommand.SetObjectField;
+		case "ApplyHostedEditorData":
+			value = EEditorCommand.ApplyHostedEditorData;
 			return true;
 		default:
 			value = EEditorCommand.RpcResp;
@@ -240,7 +240,7 @@ public static class EEditorCommandExtensions
 			"NavToLevelPlay", "NavToEntityTemplate", "NavToEntityBundle", "NavToFlowList", "NavToBehaviorTreeFragment", "NavToWorldEditor", "DeliverLevelPlay", "SetPlayerInfo", "SetBehaviorTreeRunningActions", "SetErrorActionsInRunningTree",
 			"StartPreTestOperation", "StartPostTestOperation", "SpawnEntityByTemplateType", "EnterFunctionTestMode", "ExitFunctionTestMode", "DeleteEntityById", "GmResult", "OnGameLoginCompleted", "ExcuteGmCommand", "OnReceiveClickedEntities",
 			"LoadArchive", "RefreshMainEditor", "RunPackage", "DevPkgHeartBeatResp", "ClientReady", "GameUseCaseTestResult", "OpenDiffToolInP4V", "OpenDiffToolByDepotPath", "SearchInEditor", "CreateRefreshGroupAndFillSelected",
-			"NavToEditorByTidText", "SearchUassetReferences", "SearchBpReference", "OpenUassetFile", "OnClientExitGame", "CheckOutActor", "ShowUserDefinedEnum", "ReportAiMerge", "SetObjectField"
+			"NavToEditorByTidText", "SearchUassetReferences", "SearchBpReference", "OpenUassetFile", "OnClientExitGame", "CheckOutActor", "ShowUserDefinedEnum", "ReportAiMerge", "ApplyHostedEditorData"
 		};
 	}
 
@@ -296,7 +296,7 @@ public static class EEditorCommandExtensions
 			EEditorCommand.CheckOutActor,
 			EEditorCommand.ShowUserDefinedEnum,
 			EEditorCommand.ReportAiMerge,
-			EEditorCommand.SetObjectField
+			EEditorCommand.ApplyHostedEditorData
 		};
 	}
 
@@ -308,7 +308,7 @@ public static class EEditorCommandExtensions
 			"NavToLevelPlay", "NavToEntityTemplate", "NavToEntityBundle", "NavToFlowList", "NavToBehaviorTreeFragment", "NavToWorldEditor", "DeliverLevelPlay", "SetPlayerInfo", "SetBehaviorTreeRunningActions", "SetErrorActionsInRunningTree",
 			"StartPreTestOperation", "StartPostTestOperation", "SpawnEntityByTemplateType", "EnterFunctionTestMode", "ExitFunctionTestMode", "DeleteEntityById", "GmResult", "OnGameLoginCompleted", "ExcuteGmCommand", "OnReceiveClickedEntities",
 			"LoadArchive", "RefreshMainEditor", "RunPackage", "DevPkgHeartBeatResp", "ClientReady", "GameUseCaseTestResult", "OpenDiffToolInP4V", "OpenDiffToolByDepotPath", "SearchInEditor", "CreateRefreshGroupAndFillSelected",
-			"NavToEditorByTidText", "SearchUassetReferences", "SearchBpReference", "OpenUassetFile", "OnClientExitGame", "CheckOutActor", "ShowUserDefinedEnum", "ReportAiMerge", "SetObjectField"
+			"NavToEditorByTidText", "SearchUassetReferences", "SearchBpReference", "OpenUassetFile", "OnClientExitGame", "CheckOutActor", "ShowUserDefinedEnum", "ReportAiMerge", "ApplyHostedEditorData"
 		};
 	}
 }

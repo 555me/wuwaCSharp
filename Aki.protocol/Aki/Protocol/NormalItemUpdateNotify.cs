@@ -13,13 +13,13 @@ public sealed class NormalItemUpdateNotify : IMessage<NormalItemUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NormalItemListFieldNumber = 8;
+	public const int NormalItemListFieldNumber = 4;
 
-	private static readonly FieldCodec<NormalItem> _repeated_normalItemList_codec = FieldCodec.ForMessage<NormalItem>(66u, NormalItem.Parser);
+	private static readonly FieldCodec<NormalItem> _repeated_normalItemList_codec = FieldCodec.ForMessage<NormalItem>(34u, NormalItem.Parser);
 
 	private readonly RepeatedField<NormalItem> normalItemList_ = new RepeatedField<NormalItem>();
 
-	public const int NoTipsFieldNumber = 4;
+	public const int NoTipsFieldNumber = 14;
 
 	private bool noTips_;
 
@@ -142,12 +142,12 @@ public sealed class NormalItemUpdateNotify : IMessage<NormalItemUpdateNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		normalItemList_.WriteTo(ref output, _repeated_normalItemList_codec);
 		if (NoTips)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(NoTips);
 		}
-		normalItemList_.WriteTo(ref output, _repeated_normalItemList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class NormalItemUpdateNotify : IMessage<NormalItemUpdateNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				NoTips = input.ReadBool();
-				break;
-			case 66u:
+			case 34u:
 				normalItemList_.AddEntriesFrom(ref input, _repeated_normalItemList_codec);
+				break;
+			case 112u:
+				NoTips = input.ReadBool();
 				break;
 			}
 		}

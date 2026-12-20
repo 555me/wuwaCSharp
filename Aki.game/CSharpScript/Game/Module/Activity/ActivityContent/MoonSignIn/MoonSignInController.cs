@@ -59,7 +59,7 @@ public class MoonSignInController : ActivityControllerBase
 	public void MoonPhaseRandomRequest(int activityId)
 	{
 		MoonPhaseRandomRequest val = MoonPhaseRandomRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15067, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20962, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -70,7 +70,7 @@ public class MoonSignInController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18392);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16645);
 				}
 				else
 				{
@@ -96,7 +96,7 @@ public class MoonSignInController : ActivityControllerBase
 	public void MoonPhaseRewardRequest(int activityId)
 	{
 		MoonPhaseRewardRequest val = MoonPhaseRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)21365, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29572, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -107,7 +107,7 @@ public class MoonSignInController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15018);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19983);
 				}
 				MoonSignInData data = GetData();
 				if (data != null)

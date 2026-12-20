@@ -7,5 +7,6 @@ public enum EVehicleFeatureFlag
 	Audio = 4,
 	MovablePlatform = 8,
 	Sharing = 0x10,
-	Performance = 0x20
+	Performance = 0x20,
+	RoleRideAnim = 0x40
 }

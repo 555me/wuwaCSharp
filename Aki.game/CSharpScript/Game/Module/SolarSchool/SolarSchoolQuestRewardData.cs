@@ -206,7 +206,7 @@ public class SolarSchoolQuestRewardData
 		buffer[0] = ("questRewardId", QuestRewardId);
 		buffer[1] = ("conditionId", ConditionId);
 		buffer[2] = ("conditionType", condition.GetType().Name);
-		instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 任务奖励局部条件未实现进度接口", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 任务奖励局部条件未实现进度接口", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 

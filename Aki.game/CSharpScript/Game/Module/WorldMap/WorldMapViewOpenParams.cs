@@ -2,7 +2,7 @@ using CSharpScript.Game.Module.Map.MapDefine;
 
 namespace CSharpScript.Game.Module.WorldMap;
 
-public class WorldMapViewOpenParams : IWorldMapViewOpenParams
+public class WorldMapViewOpenParams : IWorldMapViewOpenParams, IWorldMapAreaOpenParams
 {
 	public EMarkType MarkType { get; set; }
 
@@ -36,5 +36,9 @@ public class WorldMapViewOpenParams : IWorldMapViewOpenParams
 
 	public object? SkipToExtraUiParam { get; set; }
 
+	public bool? SkipToAberrantWeatherPanel { get; set; }
+
 	public IRegionalTerminalBarItemParams? RegionalTerminalBarItemParams { get; set; }
+
+	public int? AreaId { get; set; }
 }

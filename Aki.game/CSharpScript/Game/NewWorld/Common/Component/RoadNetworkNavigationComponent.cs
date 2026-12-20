@@ -214,6 +214,7 @@ public class RoadNetworkNavigationComponent : EntityComponent
 			OnRangeLeave();
 		}
 		ComponentForceTickController.Instance.UnregisterPreMoveTick((EntityComponent)(object)this);
+		StopWaitPlayerOutInitRangeTimer();
 		UKuroSceneItemModelBufferComponent? modelBufferComponent = ModelBufferComponent;
 		if (modelBufferComponent != null && ((UnrealObject)modelBufferComponent).IsValid())
 		{
@@ -355,12 +356,18 @@ public class RoadNetworkNavigationComponent : EntityComponent
 	{
 		if (CheckPlayerNotInInitLocation())
 		{
-			if (TimerSystem.Instance.Has(WaitPlayerOutInitRangeTimerHandle))
-			{
-				TimerSystem.Instance.Remove(WaitPlayerOutInitRangeTimerHandle);
-			}
+			StopWaitPlayerOutInitRangeTimer();
 			ShowInteractionActor();
 		}
+	}
+
+	private void StopWaitPlayerOutInitRangeTimer()
+	{
+		if (TimerSystem.Instance.Has(WaitPlayerOutInitRangeTimerHandle))
+		{
+			TimerSystem.Instance.Remove(WaitPlayerOutInitRangeTimerHandle);
+		}
+		WaitPlayerOutInitRangeTimerHandle = null;
 	}
 
 	private bool CheckPlayerNotInInitLocation()
@@ -755,7 +762,7 @@ public class RoadNetworkNavigationComponent : EntityComponent
 			buffer[0] = ("PbDataId", PbDataId);
 			buffer[1] = ("CreatureDataId", CreatureDataId);
 			buffer[2] = ("timeLength", timeLength);
-			instance.Error((ELogModule)306, (ELogAuthor)19, "ActorComponent is undefined", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)309, (ELogAuthor)19, "ActorComponent is undefined", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (ModelBufferComponent == null)
@@ -765,7 +772,7 @@ public class RoadNetworkNavigationComponent : EntityComponent
 			buffer2[0] = ("PbDataId", PbDataId);
 			buffer2[1] = ("CreatureDataId", CreatureDataId);
 			buffer2[2] = ("timeLength", timeLength);
-			instance2.Error((ELogModule)306, (ELogAuthor)19, "AnimationComp is undefined", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)309, (ELogAuthor)19, "AnimationComp is undefined", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		if (SkeletalMeshComponent == null)

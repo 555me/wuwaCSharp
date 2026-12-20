@@ -17,35 +17,35 @@ public sealed class RoguelikeSubLevelNotify : IMessage<RoguelikeSubLevelNotify>,
 
 	private string loadSubLevel_ = "";
 
-	public const int UnLoadSubLevelFieldNumber = 10;
+	public const int UnLoadSubLevelFieldNumber = 5;
 
 	private string unLoadSubLevel_ = "";
 
-	public const int XFieldNumber = 5;
+	public const int XFieldNumber = 2;
 
 	private float x_;
 
-	public const int YFieldNumber = 12;
+	public const int YFieldNumber = 4;
 
 	private float y_;
 
-	public const int ZFieldNumber = 14;
+	public const int ZFieldNumber = 8;
 
 	private float z_;
 
-	public const int AFieldNumber = 2;
+	public const int AFieldNumber = 15;
 
 	private float a_;
 
-	public const int LoadSubLevelsFieldNumber = 15;
+	public const int LoadSubLevelsFieldNumber = 11;
 
-	private static readonly FieldCodec<string> _repeated_loadSubLevels_codec = FieldCodec.ForString(122u);
+	private static readonly FieldCodec<string> _repeated_loadSubLevels_codec = FieldCodec.ForString(90u);
 
 	private readonly RepeatedField<string> loadSubLevels_ = new RepeatedField<string>();
 
-	public const int UnLoadSubLevelsFieldNumber = 11;
+	public const int UnLoadSubLevelsFieldNumber = 14;
 
-	private static readonly FieldCodec<string> _repeated_unLoadSubLevels_codec = FieldCodec.ForString(90u);
+	private static readonly FieldCodec<string> _repeated_unLoadSubLevels_codec = FieldCodec.ForString(114u);
 
 	private readonly RepeatedField<string> unLoadSubLevels_ = new RepeatedField<string>();
 
@@ -293,38 +293,38 @@ public sealed class RoguelikeSubLevelNotify : IMessage<RoguelikeSubLevelNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (A != 0f)
-		{
-			output.WriteRawTag((byte)21);
-			output.WriteFloat(A);
-		}
 		if (X != 0f)
 		{
-			output.WriteRawTag((byte)45);
+			output.WriteRawTag((byte)21);
 			output.WriteFloat(X);
+		}
+		if (Y != 0f)
+		{
+			output.WriteRawTag((byte)37);
+			output.WriteFloat(Y);
+		}
+		if (UnLoadSubLevel.Length != 0)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteString(UnLoadSubLevel);
+		}
+		if (Z != 0f)
+		{
+			output.WriteRawTag((byte)69);
+			output.WriteFloat(Z);
 		}
 		if (LoadSubLevel.Length != 0)
 		{
 			output.WriteRawTag((byte)74);
 			output.WriteString(LoadSubLevel);
 		}
-		if (UnLoadSubLevel.Length != 0)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteString(UnLoadSubLevel);
-		}
-		unLoadSubLevels_.WriteTo(ref output, _repeated_unLoadSubLevels_codec);
-		if (Y != 0f)
-		{
-			output.WriteRawTag((byte)101);
-			output.WriteFloat(Y);
-		}
-		if (Z != 0f)
-		{
-			output.WriteRawTag((byte)117);
-			output.WriteFloat(Z);
-		}
 		loadSubLevels_.WriteTo(ref output, _repeated_loadSubLevels_codec);
+		unLoadSubLevels_.WriteTo(ref output, _repeated_unLoadSubLevels_codec);
+		if (A != 0f)
+		{
+			output.WriteRawTag((byte)125);
+			output.WriteFloat(A);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -425,28 +425,28 @@ public sealed class RoguelikeSubLevelNotify : IMessage<RoguelikeSubLevelNotify>,
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 21u:
-				A = input.ReadFloat();
-				break;
-			case 45u:
 				X = input.ReadFloat();
+				break;
+			case 37u:
+				Y = input.ReadFloat();
+				break;
+			case 42u:
+				UnLoadSubLevel = input.ReadString();
+				break;
+			case 69u:
+				Z = input.ReadFloat();
 				break;
 			case 74u:
 				LoadSubLevel = input.ReadString();
 				break;
-			case 82u:
-				UnLoadSubLevel = input.ReadString();
-				break;
 			case 90u:
+				loadSubLevels_.AddEntriesFrom(ref input, _repeated_loadSubLevels_codec);
+				break;
+			case 114u:
 				unLoadSubLevels_.AddEntriesFrom(ref input, _repeated_unLoadSubLevels_codec);
 				break;
-			case 101u:
-				Y = input.ReadFloat();
-				break;
-			case 117u:
-				Z = input.ReadFloat();
-				break;
-			case 122u:
-				loadSubLevels_.AddEntriesFrom(ref input, _repeated_loadSubLevels_codec);
+			case 125u:
+				A = input.ReadFloat();
 				break;
 			}
 		}

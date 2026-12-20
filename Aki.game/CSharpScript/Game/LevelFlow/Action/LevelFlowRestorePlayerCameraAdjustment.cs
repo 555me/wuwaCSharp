@@ -36,7 +36,7 @@ public class LevelFlowRestorePlayerCameraAdjustment : LevelFlowActionBase
 				baseCharacter.GetEntityNoBlueprint().GetComponent<CharacterLockOnComponent>().ResetPitch(fadeInTime, curve);
 			}
 		}
-		Log.Instance.Info((ELogModule)275, (ELogAuthor)39, "离开相机调整", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)278, (ELogAuthor)39, "离开相机调整", default(ReadOnlySpan<(string, object)>));
 		RestorePlayerCameraAdjustment? val2 = Params;
 		float? num;
 		if (val2 == null)

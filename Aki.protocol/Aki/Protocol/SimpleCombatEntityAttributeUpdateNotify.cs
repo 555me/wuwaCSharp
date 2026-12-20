@@ -11,11 +11,11 @@ public sealed class SimpleCombatEntityAttributeUpdateNotify : IMessage<SimpleCom
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int AttributePbInfoFieldNumber = 15;
+	public const int AttributePbInfoFieldNumber = 14;
 
 	private SimpleCombatEntityAttributePbInfo attributePbInfo_;
 
@@ -153,12 +153,12 @@ public sealed class SimpleCombatEntityAttributeUpdateNotify : IMessage<SimpleCom
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
 		}
 		if (attributePbInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)AttributePbInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class SimpleCombatEntityAttributeUpdateNotify : IMessage<SimpleCom
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 104u:
 				EntityId = input.ReadInt64();
 				break;
-			case 122u:
+			case 114u:
 				if (attributePbInfo_ == null)
 				{
 					AttributePbInfo = new SimpleCombatEntityAttributePbInfo();

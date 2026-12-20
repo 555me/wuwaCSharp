@@ -37,7 +37,7 @@ public class ItemExchangeModel : ModelBase
 		ItemExchangeTimeInfo.TryGetValue(itemId, out ItemExchangeInfo value);
 		if (value == null)
 		{
-			Log.Instance.Error((ELogModule)159, (ELogAuthor)8, "前后端版本可能不一致, 当前兑换的道具并没有后端配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)162, (ELogAuthor)8, "前后端版本可能不一致, 当前兑换的道具并没有后端配置!", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 		}
 		ItemExchangeTimeInfo.TryGetValue(itemId, out ItemExchangeInfo value2);
 		return value2;

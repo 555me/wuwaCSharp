@@ -165,7 +165,7 @@ public class UseBuffItemRoleData
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("结算表Id", text);
 					buffer[1] = ("Buff配置", buffConfig);
-					instance2.Warn((ELogModule)110, (ELogAuthor)38, "计算Buff道具治疗生命数值时，找不到结算表对应配置", (ReadOnlySpan<(string, object)>)buffer);
+					instance2.Warn((ELogModule)113, (ELogAuthor)38, "计算Buff道具治疗生命数值时，找不到结算表对应配置", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{

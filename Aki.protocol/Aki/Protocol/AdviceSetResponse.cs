@@ -11,11 +11,11 @@ public sealed class AdviceSetResponse : IMessage<AdviceSetResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsShowFieldNumber = 1;
+	public const int IsShowFieldNumber = 12;
 
 	private bool isShow_;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class AdviceSetResponse : IMessage<AdviceSetResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsShow)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(IsShow);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (IsShow)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteBool(IsShow);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AdviceSetResponse : IMessage<AdviceSetResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				IsShow = input.ReadBool();
-				break;
-			case 88u:
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 96u:
+				IsShow = input.ReadBool();
 				break;
 			}
 		}

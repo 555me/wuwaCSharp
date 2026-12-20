@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RogueResTheme : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? PreInstsCache;
+	private Dictionary<int, int>? PreInstsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -376,13 +375,7 @@ public struct RogueResTheme : IFlatbufferObject
 	{
 		if (PreInstsCache == null)
 		{
-			PreInstsCache = PreInstsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PreInstsCache = PreInstsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetPreInstsFrozenDict()
-	{
-		EnsurePreInstsCacheIfNeeded();
-		return PreInstsCache;
 	}
 }

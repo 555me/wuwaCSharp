@@ -82,7 +82,7 @@ public class MediumItemGridDevelopRewardComponent : MediumItemGridComponent
 		}
 		DevelopRewardLevel = developRewardInfo.DevelopRewardLevel;
 		UnlockLevel = developRewardInfo.UnlockLevel;
-		Layout?.RebuildLayoutByDataNew<object>(null, DevelopRewardLevel);
+		Layout?.RebuildLayoutByDataNew(null, DevelopRewardLevel);
 		SetActive(visibility: true);
 	}
 }

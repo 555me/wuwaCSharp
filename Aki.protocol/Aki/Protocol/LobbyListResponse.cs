@@ -13,7 +13,7 @@ public sealed class LobbyListResponse : IMessage<LobbyListResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
@@ -144,7 +144,7 @@ public sealed class LobbyListResponse : IMessage<LobbyListResponse>, IMessage, I
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		itemList_.WriteTo(ref output, _repeated_itemList_codec);
@@ -205,7 +205,7 @@ public sealed class LobbyListResponse : IMessage<LobbyListResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 66u:

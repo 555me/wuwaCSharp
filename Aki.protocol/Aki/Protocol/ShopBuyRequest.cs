@@ -11,27 +11,27 @@ public sealed class ShopBuyRequest : IMessage<ShopBuyRequest>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VersionStrFieldNumber = 10;
+	public const int VersionStrFieldNumber = 4;
 
 	private string versionStr_ = "";
 
-	public const int ShopIdFieldNumber = 11;
+	public const int ShopIdFieldNumber = 12;
 
 	private int shopId_;
 
-	public const int IdFieldNumber = 7;
+	public const int IdFieldNumber = 15;
 
 	private int id_;
 
-	public const int NumFieldNumber = 4;
+	public const int NumFieldNumber = 10;
 
 	private int num_;
 
-	public const int MoneyIdFieldNumber = 6;
+	public const int MoneyIdFieldNumber = 2;
 
 	private int moneyId_;
 
-	public const int InteractEntityIdFieldNumber = 12;
+	public const int InteractEntityIdFieldNumber = 13;
 
 	private long interactEntityId_;
 
@@ -259,35 +259,35 @@ public sealed class ShopBuyRequest : IMessage<ShopBuyRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Num != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Num);
-		}
 		if (MoneyId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(MoneyId);
-		}
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Id);
 		}
 		if (VersionStr.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)34);
 			output.WriteString(VersionStr);
+		}
+		if (Num != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(Num);
 		}
 		if (ShopId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ShopId);
 		}
 		if (InteractEntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(InteractEntityId);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,23 +384,23 @@ public sealed class ShopBuyRequest : IMessage<ShopBuyRequest>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Num = input.ReadInt32();
-				break;
-			case 48u:
+			case 16u:
 				MoneyId = input.ReadInt32();
 				break;
-			case 56u:
-				Id = input.ReadInt32();
-				break;
-			case 82u:
+			case 34u:
 				VersionStr = input.ReadString();
 				break;
-			case 88u:
-				ShopId = input.ReadInt32();
+			case 80u:
+				Num = input.ReadInt32();
 				break;
 			case 96u:
+				ShopId = input.ReadInt32();
+				break;
+			case 104u:
 				InteractEntityId = input.ReadInt64();
+				break;
+			case 120u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

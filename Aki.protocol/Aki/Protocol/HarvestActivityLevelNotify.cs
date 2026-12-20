@@ -13,13 +13,13 @@ public sealed class HarvestActivityLevelNotify : IMessage<HarvestActivityLevelNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int HarvestLevelRewardsFieldNumber = 9;
+	public const int HarvestLevelRewardsFieldNumber = 6;
 
-	private static readonly FieldCodec<HarvestLevelReward> _repeated_harvestLevelRewards_codec = FieldCodec.ForMessage<HarvestLevelReward>(74u, HarvestLevelReward.Parser);
+	private static readonly FieldCodec<HarvestLevelReward> _repeated_harvestLevelRewards_codec = FieldCodec.ForMessage<HarvestLevelReward>(50u, HarvestLevelReward.Parser);
 
 	private readonly RepeatedField<HarvestLevelReward> harvestLevelRewards_ = new RepeatedField<HarvestLevelReward>();
 
@@ -142,12 +142,12 @@ public sealed class HarvestActivityLevelNotify : IMessage<HarvestActivityLevelNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		harvestLevelRewards_.WriteTo(ref output, _repeated_harvestLevelRewards_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
+		harvestLevelRewards_.WriteTo(ref output, _repeated_harvestLevelRewards_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class HarvestActivityLevelNotify : IMessage<HarvestActivityLevelNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
-				harvestLevelRewards_.AddEntriesFrom(ref input, _repeated_harvestLevelRewards_codec);
-				break;
-			case 120u:
+			case 32u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 50u:
+				harvestLevelRewards_.AddEntriesFrom(ref input, _repeated_harvestLevelRewards_codec);
 				break;
 			}
 		}

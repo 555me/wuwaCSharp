@@ -22,36 +22,4 @@ public struct ISetBehaviorPaused : IFlatbufferObject
 		__init(_i, _bb);
 		return this;
 	}
-
-	public static Offset<ISetBehaviorPaused> CreateISetBehaviorPaused(FlatBufferBuilder builder, bool IsPaused)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		builder.Prep(1, 1);
-		builder.PutBool(IsPaused);
-		return new Offset<ISetBehaviorPaused>(builder.Offset);
-	}
-
-	public ISetBehaviorPausedT UnPack()
-	{
-		ISetBehaviorPausedT setBehaviorPausedT = new ISetBehaviorPausedT();
-		UnPackTo(setBehaviorPausedT);
-		return setBehaviorPausedT;
-	}
-
-	public void UnPackTo(ISetBehaviorPausedT _o)
-	{
-		_o.IsPaused = IsPaused;
-	}
-
-	public static Offset<ISetBehaviorPaused> Pack(FlatBufferBuilder builder, ISetBehaviorPausedT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetBehaviorPaused(builder, _o.IsPaused);
-	}
 }

@@ -88,13 +88,13 @@ public class CharBodyInfo
 				UMaterialInterface skeletalMaterialInterface = UKuroRenderingRuntimeBPPluginBPLibrary.GetSkeletalMaterialInterface(((USkinnedMeshComponent)skeletalComp).SkeletalMesh, i);
 				if (skeletalMaterialInterface == null || !((UnrealObject)skeletalMaterialInterface).IsValid())
 				{
-					Log.Instance.Warn((ELogModule)75, (ELogAuthor)41, "CharBodyInfo.Init: originalMat is not valid", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)77, (ELogAuthor)41, "CharBodyInfo.Init: originalMat is not valid", default(ReadOnlySpan<(string, object)>));
 					continue;
 				}
 				val = ((UPrimitiveComponent)skeletalComp).CreateDynamicMaterialInstance(i, skeletalMaterialInterface, default(FName));
 				if (val == null || !((UnrealObject)val).IsValid())
 				{
-					Log.Instance.Warn((ELogModule)75, (ELogAuthor)41, "CharBodyInfo.Init: dynamicMaterial is not valid", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)77, (ELogAuthor)41, "CharBodyInfo.Init: dynamicMaterial is not valid", default(ReadOnlySpan<(string, object)>));
 					continue;
 				}
 			}
@@ -164,7 +164,7 @@ public class CharBodyInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Battle Mask Reference Count", UseBattleMaskCount);
 			buffer[1] = ("Actor", ActorName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "Battle类型引用异常，检查UseBattleMask调用情况", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "Battle类型引用异常，检查UseBattleMask调用情况", (ReadOnlySpan<(string, object)>)buffer);
 			DebugPrint();
 		}
 	}
@@ -182,7 +182,7 @@ public class CharBodyInfo
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Battle Mask Reference Count", UseBattleMaskBitCount[sectionIndex]);
 				buffer[1] = ("Actor", ActorName);
-				instance.Error((ELogModule)75, (ELogAuthor)13, "BattleMask类型引用异常，检查UseBattleMask调用情况", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)13, "BattleMask类型引用异常，检查UseBattleMask调用情况", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -192,7 +192,7 @@ public class CharBodyInfo
 			buffer2[0] = ("索引", sectionIndex);
 			buffer2[1] = ("最大值", num - 1);
 			buffer2[2] = ("Actor", ActorName);
-			instance2.Error((ELogModule)75, (ELogAuthor)13, "UseBattleMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)77, (ELogAuthor)13, "UseBattleMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -224,7 +224,7 @@ public class CharBodyInfo
 			buffer[0] = ("索引", sectionIndex);
 			buffer[1] = ("最大值", num - 1);
 			buffer[2] = ("Actor", ActorName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "RevertBattleMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "RevertBattleMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -238,7 +238,7 @@ public class CharBodyInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Battle Reference Count", UseBattleCount);
 			buffer[1] = ("Actor", ActorName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "Battle类型引用异常，检查UseBattleCommon调用情况", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "Battle类型引用异常，检查UseBattleCommon调用情况", (ReadOnlySpan<(string, object)>)buffer);
 			DebugPrint();
 		}
 	}
@@ -256,7 +256,7 @@ public class CharBodyInfo
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Battle Reference Count", UseBattleBitCount[sectionIndex]);
 				buffer[1] = ("Actor", ActorName);
-				instance.Error((ELogModule)75, (ELogAuthor)13, "Battle类型引用异常，检查UseBattle调用情况", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)13, "Battle类型引用异常，检查UseBattle调用情况", (ReadOnlySpan<(string, object)>)buffer);
 				DebugPrint();
 			}
 		}
@@ -267,7 +267,7 @@ public class CharBodyInfo
 			buffer2[0] = ("索引", sectionIndex);
 			buffer2[1] = ("最大值", num - 1);
 			buffer2[2] = ("Actor", ActorName);
-			instance2.Error((ELogModule)75, (ELogAuthor)13, "UseBattle索引超过最大值", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)77, (ELogAuthor)13, "UseBattle索引超过最大值", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -299,7 +299,7 @@ public class CharBodyInfo
 			buffer[0] = ("索引", sectionIndex);
 			buffer[1] = ("最大值", num - 1);
 			buffer[2] = ("Actor", ActorName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "RevertBattle索引超过最大值", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "RevertBattle索引超过最大值", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -313,7 +313,7 @@ public class CharBodyInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("AlphaTest Reference Count", UseAlphaTestCount);
 			buffer[1] = ("Actor", ActorName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "AlphaTest类型引用异常，检查UseAlphaTest调用情况", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "AlphaTest类型引用异常，检查UseAlphaTest调用情况", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -330,7 +330,7 @@ public class CharBodyInfo
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("AlphaTest Reference Count", UseAlphaTestMaskCount[sectionIndex]);
 				buffer[1] = ("Actor", ActorName);
-				instance.Error((ELogModule)75, (ELogAuthor)13, "AlphaTestMask类型引用异常，检查UseAlphaTest调用情况", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)13, "AlphaTestMask类型引用异常，检查UseAlphaTest调用情况", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -340,7 +340,7 @@ public class CharBodyInfo
 			buffer2[0] = ("索引", sectionIndex);
 			buffer2[1] = ("最大值", num - 1);
 			buffer2[2] = ("Actor", ActorName);
-			instance2.Error((ELogModule)75, (ELogAuthor)13, "UseAlphaTestMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)77, (ELogAuthor)13, "UseAlphaTestMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -372,7 +372,7 @@ public class CharBodyInfo
 			buffer[0] = ("索引", sectionIndex);
 			buffer[1] = ("最大值", num - 1);
 			buffer[2] = ("Actor", ActorName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "RevertAlphaTestMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "RevertAlphaTestMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -386,7 +386,7 @@ public class CharBodyInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("StencilOutline Reference Count", UseAlphaTestCount);
 			buffer[1] = ("Actor", ActorName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "StencilOutline类型引用异常，检查UseAlphaTest调用情况", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "StencilOutline类型引用异常，检查UseAlphaTest调用情况", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -403,7 +403,7 @@ public class CharBodyInfo
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("StencilOutline Reference Count", UseOutlineStencilMaskCount[sectionIndex]);
 				buffer[1] = ("Actor", ActorName);
-				instance.Error((ELogModule)75, (ELogAuthor)13, "StencilOutlineMask类型引用异常，检查UseStencilOutline调用情况", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)13, "StencilOutlineMask类型引用异常，检查UseStencilOutline调用情况", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -413,7 +413,7 @@ public class CharBodyInfo
 			buffer2[0] = ("索引", sectionIndex);
 			buffer2[1] = ("最大值", num - 1);
 			buffer2[2] = ("Actor", ActorName);
-			instance2.Error((ELogModule)75, (ELogAuthor)13, "UseStencilOutlineMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)77, (ELogAuthor)13, "UseStencilOutlineMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -445,7 +445,7 @@ public class CharBodyInfo
 			buffer[0] = ("索引", sectionIndex);
 			buffer[1] = ("最大值", num - 1);
 			buffer[2] = ("Actor", ActorName);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "RevertOutlineStencilMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "RevertOutlineStencilMask索引超过最大值", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

@@ -32,7 +32,7 @@ public class GuessJokerUtils
 		{
 			list.Add(cardItems[i].GetGlobalIndex());
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, $"{logType}: cards index", new ReadOnlySpan<(string, object)>(("globalIndexList", (object)string.Join(",", list))));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, $"{logType}: cards index", new ReadOnlySpan<(string, object)>(("globalIndexList", (object)string.Join(",", list))));
 	}
 
 	public static void LogCardsIdList(GuessJokerCardItem[] cardItems, string logType = "")
@@ -42,7 +42,7 @@ public class GuessJokerUtils
 		{
 			list.Add(cardItems[i].Data.Id);
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, $"{logType}: cards ids", new ReadOnlySpan<(string, object)>(("idList", (object)string.Join(",", list))));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, $"{logType}: cards ids", new ReadOnlySpan<(string, object)>(("idList", (object)string.Join(",", list))));
 	}
 
 	public static ICardLayoutInfo[] CalculateCardLayoutInfo(int cardCount, ECardPositionType postionType)

@@ -29,6 +29,8 @@ public class WorldPassiveSkillCdData
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 		PassiveSkill val = passiveSkill;
 		float num = val.CdThreshold;
 		if (num < 0f)
@@ -40,10 +42,13 @@ public class WorldPassiveSkillCdData
 		val = passiveSkill;
 		float cDTime = val.CDTime;
 		val = passiveSkill;
-		return InitSkillCdCommon(entity, id, cDTime, val.IsShareAllCdSkill, num);
+		bool isShareAllCdSkill = val.IsShareAllCdSkill;
+		float? threshold = num;
+		val = passiveSkill;
+		return InitSkillCdCommon(entity, id, cDTime, isShareAllCdSkill, threshold, val.MaxCount);
 	}
 
-	public PassiveSkillCdInfo InitSkillCdCommon(Entity entity, long skillId, float skillCd, bool isShareAllCdSkill, float? threshold = null)
+	public PassiveSkillCdInfo InitSkillCdCommon(Entity entity, long skillId, float skillCd, bool isShareAllCdSkill, float? threshold = null, int maxUseCount = 1)
 	{
 		int id = ((ObjectBase)entity).Id;
 		PassiveSkillCdData value;
@@ -72,6 +77,7 @@ public class WorldPassiveSkillCdData
 				SkillId = skillId,
 				SkillCd = skillCd,
 				IsShareAllCdSkill = isShareAllCdSkill,
+				MaxUseCount = maxUseCount,
 				CurMaxCd = 0f
 			};
 			if (threshold.HasValue)
@@ -136,6 +142,7 @@ public class WorldPassiveSkillCdData
 					{
 						valueOrDefault.SkillCdFinishStampMap.Remove(num.Value);
 						valueOrDefault.SkillCdFinishStampMap[num.Value] = Time.Instance.FlowTime + ((double)skillCdEndTime - serverTimeStamp);
+						valueOrDefault.UsedCountMap?.Remove(num.Value);
 					}
 					else
 					{

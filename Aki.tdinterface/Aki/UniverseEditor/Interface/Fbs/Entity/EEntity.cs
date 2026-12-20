@@ -41,6 +41,7 @@ public enum EEntity : ushort
 	Monster,
 	NpcMonster,
 	MonsterWithInhalation,
+	InteractMonster,
 	GroupAi,
 	FollowShooter,
 	FollowShooter2,
@@ -102,7 +103,6 @@ public enum EEntity : ushort
 	CurveControlDestructible,
 	LevelPlay,
 	LevelPlay2,
-	DynamicLevelPlay,
 	LevelPlayReward,
 	Teleporter,
 	TriggerTeleporter,
@@ -220,6 +220,7 @@ public enum EEntity : ushort
 	AiMovementGear,
 	AiGearController,
 	DestructibleAiMovementGear,
+	DestructibleAiMovementHookGear,
 	LocationSafety,
 	BatchBulletCaster,
 	Vehicle,
@@ -249,6 +250,7 @@ public enum EEntity : ushort
 	RewardNpc,
 	SlideRail,
 	SlidePerformRail,
+	ParkourSplineRail,
 	TuanziNpc,
 	SplineRange,
 	Slots,
@@ -324,5 +326,6 @@ public enum EEntity : ushort
 	SceneBuilding,
 	Electricity,
 	FrequencyPaint,
-	TurntableConnectorGear
+	TurntableConnectorGear,
+	AbilityTransferTarget
 }

@@ -11,15 +11,15 @@ public sealed class SpringFestivalAtmosphereUpdateNotify : IMessage<SpringFestiv
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int AtmosphereFieldNumber = 11;
+	public const int AtmosphereFieldNumber = 2;
 
 	private int atmosphere_;
 
-	public const int AtmosphereLevelFieldNumber = 6;
+	public const int AtmosphereLevelFieldNumber = 15;
 
 	private int atmosphereLevel_;
 
@@ -178,20 +178,20 @@ public sealed class SpringFestivalAtmosphereUpdateNotify : IMessage<SpringFestiv
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (AtmosphereLevel != 0)
+		if (Atmosphere != 0)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(AtmosphereLevel);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(Atmosphere);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActivityId);
 		}
-		if (Atmosphere != 0)
+		if (AtmosphereLevel != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(Atmosphere);
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(AtmosphereLevel);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class SpringFestivalAtmosphereUpdateNotify : IMessage<SpringFestiv
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				AtmosphereLevel = input.ReadInt32();
+			case 16u:
+				Atmosphere = input.ReadInt32();
 				break;
-			case 80u:
+			case 96u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 88u:
-				Atmosphere = input.ReadInt32();
+			case 120u:
+				AtmosphereLevel = input.ReadInt32();
 				break;
 			}
 		}

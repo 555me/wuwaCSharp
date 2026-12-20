@@ -180,6 +180,18 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 
 	private long showEndTime_;
 
+	public const int ShowBuyConditionFieldNumber = 47;
+
+	private bool showBuyCondition_;
+
+	public const int BuyConditionCurrentFieldNumber = 48;
+
+	private int buyConditionCurrent_;
+
+	public const int BuyConditionTargetFieldNumber = 49;
+
+	private int buyConditionTarget_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<PayShopItem> Parser => _parser;
@@ -756,6 +768,48 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool ShowBuyCondition
+	{
+		get
+		{
+			return showBuyCondition_;
+		}
+		set
+		{
+			showBuyCondition_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int BuyConditionCurrent
+	{
+		get
+		{
+			return buyConditionCurrent_;
+		}
+		set
+		{
+			buyConditionCurrent_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int BuyConditionTarget
+	{
+		get
+		{
+			return buyConditionTarget_;
+		}
+		set
+		{
+			buyConditionTarget_ = value;
+		}
+	}
+
 	public static PayShopItem Create()
 	{
 		return new PayShopItem();
@@ -813,6 +867,9 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 		confirmLimitCount_ = other.confirmLimitCount_;
 		showBeginTime_ = other.showBeginTime_;
 		showEndTime_ = other.showEndTime_;
+		showBuyCondition_ = other.showBuyCondition_;
+		buyConditionCurrent_ = other.buyConditionCurrent_;
+		buyConditionTarget_ = other.buyConditionTarget_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -1006,6 +1063,18 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 		{
 			return false;
 		}
+		if (ShowBuyCondition != other.ShowBuyCondition)
+		{
+			return false;
+		}
+		if (BuyConditionCurrent != other.BuyConditionCurrent)
+		{
+			return false;
+		}
+		if (BuyConditionTarget != other.BuyConditionTarget)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -1174,6 +1243,18 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 		if (ShowEndTime != 0L)
 		{
 			num ^= ShowEndTime.GetHashCode();
+		}
+		if (ShowBuyCondition)
+		{
+			num ^= ShowBuyCondition.GetHashCode();
+		}
+		if (BuyConditionCurrent != 0)
+		{
+			num ^= BuyConditionCurrent.GetHashCode();
+		}
+		if (BuyConditionTarget != 0)
+		{
+			num ^= BuyConditionTarget.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -1401,6 +1482,21 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 			output.WriteRawTag((byte)240, (byte)2);
 			output.WriteInt64(ShowEndTime);
 		}
+		if (ShowBuyCondition)
+		{
+			output.WriteRawTag((byte)248, (byte)2);
+			output.WriteBool(ShowBuyCondition);
+		}
+		if (BuyConditionCurrent != 0)
+		{
+			output.WriteRawTag((byte)128, (byte)3);
+			output.WriteInt32(BuyConditionCurrent);
+		}
+		if (BuyConditionTarget != 0)
+		{
+			output.WriteRawTag((byte)136, (byte)3);
+			output.WriteInt32(BuyConditionTarget);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -1572,6 +1668,18 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 		if (ShowEndTime != 0L)
 		{
 			num += 2 + CodedOutputStream.ComputeInt64Size(ShowEndTime);
+		}
+		if (ShowBuyCondition)
+		{
+			num += 3;
+		}
+		if (BuyConditionCurrent != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeInt32Size(BuyConditionCurrent);
+		}
+		if (BuyConditionTarget != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeInt32Size(BuyConditionTarget);
 		}
 		if (_unknownFields != null)
 		{
@@ -1753,6 +1861,18 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 		{
 			ShowEndTime = other.ShowEndTime;
 		}
+		if (other.ShowBuyCondition)
+		{
+			ShowBuyCondition = other.ShowBuyCondition;
+		}
+		if (other.BuyConditionCurrent != 0)
+		{
+			BuyConditionCurrent = other.BuyConditionCurrent;
+		}
+		if (other.BuyConditionTarget != 0)
+		{
+			BuyConditionTarget = other.BuyConditionTarget;
+		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
@@ -1902,6 +2022,15 @@ public sealed class PayShopItem : IMessage<PayShopItem>, IMessage, IEquatable<Pa
 				break;
 			case 368u:
 				ShowEndTime = input.ReadInt64();
+				break;
+			case 376u:
+				ShowBuyCondition = input.ReadBool();
+				break;
+			case 384u:
+				BuyConditionCurrent = input.ReadInt32();
+				break;
+			case 392u:
+				BuyConditionTarget = input.ReadInt32();
 				break;
 			}
 		}

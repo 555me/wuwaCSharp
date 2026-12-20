@@ -35,7 +35,7 @@ public class PlotController : UiControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckFormation_003Ed__45 : IAsyncStateMachine
+	private struct _003CCheckFormation_003Ed__46 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -69,7 +69,7 @@ public class PlotController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckFormation_003Ed__45>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckFormation_003Ed__46>(ref val2, ref this);
 						return;
 					}
 				}
@@ -112,7 +112,7 @@ public class PlotController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckSwitchSubLevel_003Ed__46 : IAsyncStateMachine
+	private struct _003CCheckSwitchSubLevel_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -146,7 +146,7 @@ public class PlotController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckSwitchSubLevel_003Ed__46>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckSwitchSubLevel_003Ed__47>(ref val2, ref this);
 						return;
 					}
 				}
@@ -189,7 +189,7 @@ public class PlotController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateAspectTransformView_003Ed__94 : IAsyncStateMachine
+	private struct _003CCreateAspectTransformView_003Ed__97 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -228,7 +228,7 @@ public class PlotController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateAspectTransformView_003Ed__94>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateAspectTransformView_003Ed__97>(ref val, ref this);
 						return;
 					}
 					goto IL_009c;
@@ -274,6 +274,8 @@ public class PlotController : UiControllerBase
 	private PlotFormationMemory PlotFormationMemory = new PlotFormationMemory();
 
 	private PlotSwitchSubLevel PlotSwitchSubLevel = new PlotSwitchSubLevel();
+
+	private PlotAiRoleHider PlotAiRoleHider = new PlotAiRoleHider();
 
 	private int PlotProtectTag = GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.隐身"];
 
@@ -332,7 +334,7 @@ public class PlotController : UiControllerBase
 		{
 			if (effect == null)
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "剧情切人效果资产加载失败", new ReadOnlySpan<(string, object)>(("path", (object)PlotModel.Instance.PlotGlobalConfig.PlotGoBattleMaterialPath)));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "剧情切人效果资产加载失败", new ReadOnlySpan<(string, object)>(("path", (object)PlotModel.Instance.PlotGlobalConfig.PlotGoBattleMaterialPath)));
 			}
 			else
 			{
@@ -457,7 +459,7 @@ public class PlotController : UiControllerBase
 		EventSystem.Instance.Add(EEventName.OnLeaveOnlineWorld, (Action)OnLeaveOnlineWorld);
 		EventSystem.Instance.Add(EEventName.OnUpdateSceneTeam, (Action)OnUpdateSceneTeam);
 		EventSystem.Instance.Add<int>(EEventName.GeneralLogicTreePrepareRollback, ObBtBack);
-		Net.Instance.Register((ENotifyMessageId)24692, (Action<IMessage, CallbackStatus>)OnServerNotifyRemovePreloadFlows);
+		Net.Instance.Register((ENotifyMessageId)16567, (Action<IMessage, CallbackStatus>)OnServerNotifyRemovePreloadFlows);
 		PlotViewManager.RegisterEvent();
 	}
 
@@ -471,7 +473,7 @@ public class PlotController : UiControllerBase
 		EventSystem.Instance.Remove(EEventName.OnLeaveOnlineWorld, (Action)OnLeaveOnlineWorld);
 		EventSystem.Instance.Remove(EEventName.OnUpdateSceneTeam, (Action)OnUpdateSceneTeam);
 		EventSystem.Instance.Remove<int>(EEventName.GeneralLogicTreePrepareRollback, ObBtBack);
-		Net.Instance.UnRegister((ENotifyMessageId)24692);
+		Net.Instance.UnRegister((ENotifyMessageId)16567);
 		PlotViewManager.UnRegisterEvent();
 	}
 
@@ -483,9 +485,9 @@ public class PlotController : UiControllerBase
 
 	public void TogglePlotStreamingSource(bool enable)
 	{
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		AActor cineCamera = (AActor)(object)CameraModel.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera;
 		if (PlotStreamingSource == null || !((UnrealObject)PlotStreamingSource).IsValid())
 		{
@@ -513,11 +515,11 @@ public class PlotController : UiControllerBase
 
 	public void TogglePlotIndependentStreaming(bool enable, Vector? position = null)
 	{
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Expected Obj, but got Unknown
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Expected Obj, but got Unknown
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 		if (PlotIndependentStreamingSource == null || !((UnrealObject)PlotIndependentStreamingSource).IsValid())
 		{
 			PlotIndependentStreamingSource = GameModeModel.Instance?.CreateShapedStreamingSource(360);
@@ -620,31 +622,31 @@ public class PlotController : UiControllerBase
 		PlotFormation.ChangeFormation();
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckFormation_003Ed__45))]
+	[AsyncStateMachine(typeof(_003CCheckFormation_003Ed__46))]
 	public UniTask CheckFormation()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckFormation_003Ed__45 obj = default;
+		_003CCheckFormation_003Ed__46 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckFormation_003Ed__45>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckFormation_003Ed__46>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckSwitchSubLevel_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CCheckSwitchSubLevel_003Ed__47))]
 	public UniTask CheckSwitchSubLevel()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckSwitchSubLevel_003Ed__46 obj = default;
+		_003CCheckSwitchSubLevel_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckSwitchSubLevel_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckSwitchSubLevel_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -664,6 +666,7 @@ public class PlotController : UiControllerBase
 		PlotModel.Instance.IsServerNotify = plotInfo.IsServerNotify;
 		PlotModel.Instance.IsAsync = plotInfo.IsAsync;
 		PlotModel.Instance.KeepBgAudio = plotInfo.KeepMusic;
+		PlotModel.Instance.UseFixedText = plotInfo.UseConditionalText;
 		PlotModel.Instance.PlotResult.Reset();
 		PlotModel.Instance.PlotResult.FlowListName = plotInfo.FlowListName;
 		PlotModel.Instance.PlotResult.FlowId = plotInfo.FlowId;
@@ -684,7 +687,7 @@ public class PlotController : UiControllerBase
 
 	public void OnEndPlotNetwork()
 	{
-		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
 		PlotSequenceInertiaKeeper.Instance.Stop("PlotController.OnEndPlotNetwork");
 		if (PerfSightController.IsEnable)
 		{
@@ -693,6 +696,7 @@ public class PlotController : UiControllerBase
 			CachePerfSightName = "";
 		}
 		PlotModel.Instance.KeepBgAudio = false;
+		PlotModel.Instance.UseFixedText = false;
 		PlotModel.Instance.ResetAudioState();
 		PlotModel.Instance.IsInPlot = false;
 		PlotFormationMemory.Restore();
@@ -716,6 +720,7 @@ public class PlotController : UiControllerBase
 		CameraController.Instance.ExitDialogMode();
 		InputDistributeController.Instance.RefreshInputTag();
 		TogglePlotProtect(inEnable: false);
+		RestoreAiRole("OnEndPlotNetwork");
 		EnableViewControl(bEnable: false);
 		if (PlotModel.Instance.HasEnterMovieMode)
 		{
@@ -1126,7 +1131,7 @@ public class PlotController : UiControllerBase
 		else
 		{
 			EndInteraction();
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)17, "交互目标为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)17, "交互目标为空", default(ReadOnlySpan<(string, object)>));
 		}
 		return true;
 	}
@@ -1152,6 +1157,7 @@ public class PlotController : UiControllerBase
 				CloseAllUi();
 				InputDistributeController.Instance.RefreshInputTag();
 				TogglePlotProtect(inEnable: false);
+				RestoreAiRole("EndInteraction");
 			}
 			else
 			{
@@ -1159,7 +1165,7 @@ public class PlotController : UiControllerBase
 			}
 			if (PlotModel.Instance.CurrentInteractEntity == null)
 			{
-				Log.Instance.Warn((ELogModule)130, (ELogAuthor)37, "当前交互目标为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)133, (ELogAuthor)37, "当前交互目标为空", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			EventSystem.Instance.EmitWithTarget(PlotModel.Instance.CurrentInteractEntity.Entity, EEventName.OnInteractPlotEnd);
@@ -1194,7 +1200,7 @@ public class PlotController : UiControllerBase
 		ActionInfo val = null;
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name == 85)
+			if ((int)item.Name == 87)
 			{
 				val = item;
 				break;
@@ -1241,7 +1247,7 @@ public class PlotController : UiControllerBase
 		ActionInfo val = null;
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name == 83)
+			if ((int)item.Name == 85)
 			{
 				val = item;
 				break;
@@ -1311,12 +1317,12 @@ public class PlotController : UiControllerBase
 			instance2.Warn((ELogModule)33, (ELogAuthor)46, "[PlotController.StartPlotNetwork] 无法找到对应剧情的ShowCenterText行为", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
-		if ((int)val.Name == 83)
+		if ((int)val.Name == 85)
 		{
 			ActionParams val2 = val.Params;
 			return (ShowCenterText?)(object)((val2 is ShowCenterText) ? val2 : null);
 		}
-		if ((int)val.Name == 85)
+		if ((int)val.Name == 87)
 		{
 			ActionParams val3 = val.Params;
 			ShowTalk val4 = (ShowTalk)(object)((val3 is ShowTalk) ? val3 : null);
@@ -1434,7 +1440,7 @@ public class PlotController : UiControllerBase
 
 	public void UpdateViewControl(bool bEnable)
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[ViewControl]UpdateViewControl", new ReadOnlySpan<(string, object)>(("value", (object)bEnable)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[ViewControl]UpdateViewControl", new ReadOnlySpan<(string, object)>(("value", (object)bEnable)));
 		PlotModel.Instance.CanControlView = bEnable;
 		EventSystem.Instance.Emit(EEventName.PlotEnableControlView, bEnable);
 	}
@@ -1442,7 +1448,7 @@ public class PlotController : UiControllerBase
 	public void ResetViewControl()
 	{
 		bool lastViewControl = GetLastViewControl();
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[ViewControl]ResetViewControl", new ReadOnlySpan<(string, object)>(("value", (object)lastViewControl)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[ViewControl]ResetViewControl", new ReadOnlySpan<(string, object)>(("value", (object)lastViewControl)));
 		EnableViewControl(lastViewControl);
 	}
 
@@ -1465,6 +1471,16 @@ public class PlotController : UiControllerBase
 				}
 			}
 		}
+	}
+
+	public void HideAiRole(string reason)
+	{
+		PlotAiRoleHider.Hide(reason);
+	}
+
+	public void RestoreAiRole(string reason)
+	{
+		PlotAiRoleHider.Restore(reason);
 	}
 
 	public void TestOpenTick(Action handle)
@@ -1637,16 +1653,16 @@ public class PlotController : UiControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateAspectTransformView_003Ed__94))]
+	[AsyncStateMachine(typeof(_003CCreateAspectTransformView_003Ed__97))]
 	public UniTask CreateAspectTransformView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateAspectTransformView_003Ed__94 obj = default;
+		_003CCreateAspectTransformView_003Ed__97 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateAspectTransformView_003Ed__94>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateAspectTransformView_003Ed__97>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1714,7 +1730,7 @@ public class PlotController : UiControllerBase
 			SequenceModel.Instance.SkipUiWaiting = false;
 			PlotModel.Instance.SeamlessLockState = false;
 			PlotModel.Instance.AnsPreloadMark = false;
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "TsAnimNotifyStatePreloadPlot ANS结束时演出未触发, 卸载预加载的资源", new ReadOnlySpan<(string, object)>(("PlotName", (object)PreloadPlotName)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "TsAnimNotifyStatePreloadPlot ANS结束时演出未触发, 卸载预加载的资源", new ReadOnlySpan<(string, object)>(("PlotName", (object)PreloadPlotName)));
 			PreloadPlotName = null;
 			PreloadPlotId = null;
 			PreloadStateId = null;
@@ -1727,7 +1743,7 @@ public class PlotController : UiControllerBase
 		//IL_0007: Expected Obj, but got Unknown
 		RemovePreloadFlowsNotify val = (RemovePreloadFlowsNotify)msg;
 		PreloadControllerNew.Instance.RemovePlot(val.FlowListName, val.FlowId, val.StateId);
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)75, "收到服务器通知移除预加载的剧情", new ReadOnlySpan<(string, object)>(("Plot", (object)val.FlowGuid)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)75, "收到服务器通知移除预加载的剧情", new ReadOnlySpan<(string, object)>(("Plot", (object)val.FlowGuid)));
 	}
 
 	public static PlotController GetOrCreateInstance()

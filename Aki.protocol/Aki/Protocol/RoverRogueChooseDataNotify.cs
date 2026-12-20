@@ -11,7 +11,7 @@ public sealed class RoverRogueChooseDataNotify : IMessage<RoverRogueChooseDataNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChooseDataFieldNumber = 9;
+	public const int ChooseDataFieldNumber = 7;
 
 	private RoverRogueChooseData chooseData_;
 
@@ -126,7 +126,7 @@ public sealed class RoverRogueChooseDataNotify : IMessage<RoverRogueChooseDataNo
 	{
 		if (chooseData_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)ChooseData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoverRogueChooseDataNotify : IMessage<RoverRogueChooseDataNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

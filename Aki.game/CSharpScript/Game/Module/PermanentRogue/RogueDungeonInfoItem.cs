@@ -257,10 +257,9 @@ public class RogueDungeonInfoItem : UiPanelBase
 		list.AddRange(exchangeRewardPreviewRewardList);
 		RewardListComponent.RefreshItemLayout(list, () =>
 		{
-			CommonItemSmallItemGrid[] layoutItemList = RewardListComponent.GetLayoutItemList();
-			foreach (CommonItemSmallItemGrid obj in layoutItemList)
+			foreach (CommonItemSmallItemGrid layoutItem in RewardListComponent.GetLayoutItemList())
 			{
-				obj.SetFirstRewardVisible(obj.GridIndex < firstReward.Count);
+				layoutItem.SetFirstRewardVisible(layoutItem.GridIndex < firstReward.Count);
 			}
 		});
 		ConfirmBtn.Refresh(id);

@@ -5,5 +5,6 @@ public enum IProceduralVisualBase_Union : byte
 	NONE,
 	IProceduralVisualBase,
 	IProceduralVisualLookAt,
-	ISearchlightRotate
+	ISearchlightRotate,
+	ISyncPlayerCameraRotation
 }

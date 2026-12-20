@@ -12,6 +12,7 @@ using CSharpScript.Game.Module.Plot.FlowActions;
 using CSharpScript.Game.Module.Plot.Sequence;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.Ui;
+using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Plot.Flow;
@@ -48,13 +49,15 @@ public class FlowActionRunner : ControllerAssistantBase
 
 	private readonly List<Action<bool>> SubActionsCallBack = new List<Action<bool>>();
 
+	private CustomPromise? SubActionsIdlePromise;
+
 	private TimerHandle? SkipTimer;
 
 	private TimerHandle? CountDowner;
 
 	private readonly ActionInfo DefaultSetPlotModeAction = new ActionInfo
 	{
-		Name = (EAction)79,
+		Name = (EAction)81,
 		Params = (ActionParams)new SetPlotMode
 		{
 			Mode = EPlotLevel.LevelC.ToEnumString(),
@@ -71,6 +74,8 @@ public class FlowActionRunner : ControllerAssistantBase
 		CurActionInstance = null;
 		CurSubAction = null;
 		CurSubActionInstance = null;
+		SubActionInfoList.Clear();
+		NotifySubActionsIdle();
 	}
 
 	public void EnableSkip(bool enable)
@@ -160,9 +165,9 @@ public class FlowActionRunner : ControllerAssistantBase
 		ActionInfoList.AddRange(actions);
 		ActionInfoList.Reverse();
 		List<ActionInfo> actionInfoList = ActionInfoList;
-		if ((int)actionInfoList[actionInfoList.Count - 1].Name != 79)
+		if ((int)actionInfoList[actionInfoList.Count - 1].Name != 81)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)39, "第一个行为不是SetPlotMode，自动添加。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)39, "第一个行为不是SetPlotMode，自动添加。", default(ReadOnlySpan<(string, object)>));
 			ActionInfoList.Add(DefaultSetPlotModeAction);
 		}
 		Context.HasAdjustCamera = CheckAdjustCameraAction();
@@ -215,7 +220,7 @@ public class FlowActionRunner : ControllerAssistantBase
 	{
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Invalid comparison between Unknown and I4
-		if (Context == null || !Context.IsSegmentSkipping || (int)actionInfo.Name != 79)
+		if (Context == null || !Context.IsSegmentSkipping || (int)actionInfo.Name != 81)
 		{
 			return false;
 		}
@@ -236,7 +241,7 @@ public class FlowActionRunner : ControllerAssistantBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", Context.FormatId);
 			buffer[1] = ("ActionId", actionInfo.ActionId);
-			instance.Info((ELogModule)112, (ELogAuthor)27, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)27, "跳过剧情: 遇到不可跳过SetPlotMode，恢复正常播放", (ReadOnlySpan<(string, object)>)buffer);
 			bool isFadeSkip = Context.IsFadeSkip;
 			TimerHandle? skipTimer = SkipTimer;
 			if (skipTimer != null)
@@ -277,7 +282,7 @@ public class FlowActionRunner : ControllerAssistantBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("reason", reason);
 		buffer[1] = ("incId", flowIncId);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "FinishFlow", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "FinishFlow", (ReadOnlySpan<(string, object)>)buffer);
 		if ((!flowIncId.HasValue || !PlotModel.Instance.SetPendingPlotState(flowIncId.Value, isBreakdown: true, isBackground: true, isServerEnd)) && Context != null && (!flowIncId.HasValue || Context.FlowIncId == flowIncId))
 		{
 			Context.IsBreakdown = true;
@@ -322,6 +327,8 @@ public class FlowActionRunner : ControllerAssistantBase
 		SkipTimer = null;
 		FlowSequence.Stop(isForced: true);
 		ActionInfoList.Clear();
+		SubActionInfoList.Clear();
+		NotifySubActionsIdle();
 		CurAction = null;
 		CurSubAction = null;
 		PlotController.Instance.CloseAllUi(Context?.FlowIncId);
@@ -352,7 +359,7 @@ public class FlowActionRunner : ControllerAssistantBase
 
 	private void SubmitFlow()
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)39, "剧情选项", new ReadOnlySpan<(string, object)>(("选项", (object)Context.OptionsCollection)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)39, "剧情选项", new ReadOnlySpan<(string, object)>(("选项", (object)Context.OptionsCollection)));
 		KuroSdkReport.Instance.OnPlotFinish(Context);
 		if (!Context.IsServerEnd && Context.IsServerNotify && !Context.IsAsync)
 		{
@@ -478,8 +485,36 @@ public class FlowActionRunner : ControllerAssistantBase
 		}
 	}
 
+	public UniTask WaitSubActionsFinishAsync()
+	{
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Expected Obj, but got Unknown
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		if (CurSubActionInstance == null && SubActionInfoList.Size <= 0)
+		{
+			return UniTask.CompletedTask;
+		}
+		if (SubActionsIdlePromise == null)
+		{
+			SubActionsIdlePromise = new CustomPromise();
+		}
+		return SubActionsIdlePromise.Promise;
+	}
+
+	private void NotifySubActionsIdle()
+	{
+		if (SubActionsIdlePromise != null)
+		{
+			CustomPromise? subActionsIdlePromise = SubActionsIdlePromise;
+			SubActionsIdlePromise = null;
+			subActionsIdlePromise.SetResult();
+		}
+	}
+
 	private void FinishSubActions(bool result = true)
 	{
+		NotifySubActionsIdle();
 		if (SubActionsCallBack.Count == 0)
 		{
 			return;
@@ -522,7 +557,7 @@ public class FlowActionRunner : ControllerAssistantBase
 				{
 					LogError("FinishShowCenterTextAction:nextAction丢失", default(ReadOnlySpan<(string, object)>));
 				}
-				if ((int)val.Name == 83)
+				if ((int)val.Name == 85)
 				{
 					flag = false;
 				}
@@ -535,7 +570,7 @@ public class FlowActionRunner : ControllerAssistantBase
 			{
 				LogError("FinishShowCenterTextAction:nextAction丢失", default(ReadOnlySpan<(string, object)>));
 			}
-			if ((int)front.Name == 83)
+			if ((int)front.Name == 85)
 			{
 				flag = false;
 			}
@@ -568,7 +603,7 @@ public class FlowActionRunner : ControllerAssistantBase
 		}
 		if (!Context.CanSkip && SequenceModel.Instance.IsPlaying)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "当前状态不可跳过", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "当前状态不可跳过", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Log instance = Log.Instance;
@@ -577,7 +612,7 @@ public class FlowActionRunner : ControllerAssistantBase
 		buffer[1] = ("Id", Context.FormatId);
 		buffer[2] = ("ServerNotify", Context.IsServerNotify);
 		buffer[3] = ("ServerEnd", Context.IsServerEnd);
-		instance.Info((ELogModule)112, (ELogAuthor)27, "跳过剧情", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)27, "跳过剧情", (ReadOnlySpan<(string, object)>)buffer);
 		TimerHandle? skipTimer = SkipTimer;
 		if (skipTimer != null)
 		{
@@ -629,20 +664,20 @@ public class FlowActionRunner : ControllerAssistantBase
 		}
 		else if (CurAction != null)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "跳过剧情: 行为", new ReadOnlySpan<(string, object)>(("ActionId", (object)CurAction.ActionId)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "跳过剧情: 行为", new ReadOnlySpan<(string, object)>(("ActionId", (object)CurAction.ActionId)));
 			CurActionInstance?.InterruptExecute();
 		}
 	}
 
 	private void SkipSequenceTalk()
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "跳过剧情: 演出对话", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "跳过剧情: 演出对话", default(ReadOnlySpan<(string, object)>));
 		FlowSequence.Skip();
 	}
 
 	private void SkipNormalTalk()
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "跳过剧情: 普通对话", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "跳过剧情: 普通对话", default(ReadOnlySpan<(string, object)>));
 		FlowShowTalk.Skip();
 	}
 
@@ -680,7 +715,7 @@ public class FlowActionRunner : ControllerAssistantBase
 		}
 		foreach (ActionInfo actionInfo in ActionInfoList)
 		{
-			if ((int)actionInfo.Name == 220)
+			if ((int)actionInfo.Name == 225)
 			{
 				return true;
 			}
@@ -799,7 +834,7 @@ public class FlowActionRunner : ControllerAssistantBase
 		}
 		foreach (ActionInfo actionInfo in ActionInfoList)
 		{
-			if ((int)actionInfo.Name == 62)
+			if ((int)actionInfo.Name == 64)
 			{
 				return false;
 			}
@@ -907,7 +942,7 @@ public class FlowActionRunner : ControllerAssistantBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)27, text, pairs);
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)27, text, pairs);
 		}
 	}
 
@@ -931,11 +966,11 @@ public class FlowActionRunner : ControllerAssistantBase
 		for (int num = ActionInfoList.Count - 1; num > 0; num--)
 		{
 			ActionInfo val = ActionInfoList[num];
-			if ((int)val.Name == 85)
+			if ((int)val.Name == 87)
 			{
 				return true;
 			}
-			if ((int)val.Name == 175)
+			if ((int)val.Name == 179)
 			{
 				return ((BeginFlowTemplate)val.Params).UseFreeCamera == true;
 			}
@@ -978,7 +1013,7 @@ public class FlowActionRunner : ControllerAssistantBase
 		for (int num = ActionInfoList.Count - 1; num >= 0; num--)
 		{
 			ActionInfo val = ActionInfoList[num];
-			if ((int)val.Name == 85 || (int)val.Name == 62 || (int)val.Name == 56)
+			if ((int)val.Name == 87 || (int)val.Name == 64 || (int)val.Name == 57)
 			{
 				return true;
 			}

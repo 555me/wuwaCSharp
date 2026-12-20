@@ -5,6 +5,7 @@ using AkiClient.Game.Aki.Character.Input.Enum;
 using AkiClient.Game.Aki.Character.Input.Structures;
 using CSharpScript.Game.Input;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Abilities.Follow;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Abilities.Follow.Processor;
 using UnrealEngine;
 
 public class FollowShooterInputLayer : InputLayer
@@ -23,6 +24,8 @@ public class FollowShooterInputLayer : InputLayer
 
 	private BP_InputBase_C? BpInputComp;
 
+	private FollowShooterProcessorBase Processor;
+
 	private readonly HashSet<(CSharpScript.Game.Input.EInputAction, EInputState)> InputActions = new HashSet<(CSharpScript.Game.Input.EInputAction, EInputState)>();
 
 	private readonly List<ITagTask> BlockInputTagListeners = new List<ITagTask>();
@@ -31,9 +34,10 @@ public class FollowShooterInputLayer : InputLayer
 
 	public void Start(FollowShooterComponent followShooterComp)
 	{
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		FollowShooterComp = followShooterComp;
+		Processor = followShooterComp.GetFollowProcessor();
 		Entity entity = ((EntityComponent)followShooterComp).Entity;
 		TsBaseCharacter actor = entity.GetComponent<CharacterActorComponent>()?.Actor;
 		if ((UnrealScriptStructProxy)(object)actor?.InputComponentClass != (UnrealScriptStructProxy)null)
@@ -45,6 +49,7 @@ public class FollowShooterInputLayer : InputLayer
 				//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 				BpInputComp = ((AActor)actor).AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(inputComponentClass), false, ref MathUtils.Instance.DefaultTransform, false, default(FName)) as BP_InputBase_C;
 				BpInputComp.OwnerActor = (ABaseCharacter?)(object)actor;
+				Processor.SetBpInputComp(BpInputComp);
 			}), 100, "js_undefined");
 		}
 		BaseTagComponent component = entity.GetComponent<BaseTagComponent>();
@@ -97,6 +102,7 @@ public class FollowShooterInputLayer : InputLayer
 	{
 		FollowShooterComp = null;
 		BpInputComp = null;
+		Processor = null;
 		InputActions.Clear();
 	}
 
@@ -133,25 +139,7 @@ public class FollowShooterInputLayer : InputLayer
 		{
 			return null;
 		}
-		SInputCommand command = null;
-		switch (action)
-		{
-		case 4:
-			command = BpInputComp.攻击按下(time);
-			break;
-		case 6:
-			command = BpInputComp.技能1按下(time);
-			break;
-		case 7:
-			command = BpInputComp.幻象1按下(time);
-			break;
-		case 9:
-			command = BpInputComp.幻象2按下(time);
-			break;
-		case 8:
-			command = BpInputComp.大招按下(time);
-			break;
-		}
+		SInputCommand command = Processor.HandlePress(action, time);
 		FollowShooterComp.ExecuteCommand(command);
 		return InputLayer.GetSwallowCommand();
 	}
@@ -162,25 +150,7 @@ public class FollowShooterInputLayer : InputLayer
 		{
 			return null;
 		}
-		SInputCommand command = null;
-		switch (action)
-		{
-		case 4:
-			command = BpInputComp.攻击长按(time);
-			break;
-		case 6:
-			command = BpInputComp.技能1长按(time);
-			break;
-		case 7:
-			command = BpInputComp.幻象1长按(time);
-			break;
-		case 9:
-			command = BpInputComp.幻象2长按(time);
-			break;
-		case 8:
-			command = BpInputComp.大招长按(time);
-			break;
-		}
+		SInputCommand command = Processor.HandleHold(action, time);
 		FollowShooterComp.ExecuteCommand(command);
 		return InputLayer.GetSwallowCommand();
 	}
@@ -191,25 +161,7 @@ public class FollowShooterInputLayer : InputLayer
 		{
 			return null;
 		}
-		SInputCommand command = null;
-		switch (action)
-		{
-		case 4:
-			command = BpInputComp.攻击抬起(time);
-			break;
-		case 6:
-			command = BpInputComp.技能1抬起(time);
-			break;
-		case 7:
-			command = BpInputComp.幻象1抬起(time);
-			break;
-		case 9:
-			command = BpInputComp.幻象2抬起(time);
-			break;
-		case 8:
-			command = BpInputComp.大招抬起(time);
-			break;
-		}
+		SInputCommand command = Processor.HandleRelease(action, time);
 		FollowShooterComp.ExecuteCommand(command);
 		return InputLayer.GetSwallowCommand();
 	}
@@ -229,13 +181,23 @@ public class FollowShooterInputLayer : InputLayer
 		{
 			return false;
 		}
+		bool flag = false;
 		foreach (var (eInputAction, eInputState) in InputActions)
 		{
 			if (eInputAction == actionType && eInputState == stateType)
 			{
-				return true;
+				flag = true;
+				break;
 			}
 		}
-		return false;
+		if (!flag)
+		{
+			return false;
+		}
+		if (!Processor.IsNeedInput(actionType, stateType))
+		{
+			return false;
+		}
+		return true;
 	}
 }

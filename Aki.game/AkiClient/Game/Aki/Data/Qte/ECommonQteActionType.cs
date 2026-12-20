@@ -7,7 +7,8 @@ namespace AkiClient.Game.Aki.Data.Qte;
 public enum ECommonQteActionType : byte
 {
 	无,
-	常规,
-	载具,
+	常规_走_跑_翱翔_,
+	科考摩托,
+	机甲,
 	ECommonQteActionType_MAX
 }

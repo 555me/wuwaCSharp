@@ -311,7 +311,7 @@ public class KurotatoFightInfoPanel : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("合法数量", 4);
 			buffer[1] = ("实际数量", ComboAnimHandle.Count);
-			instance.Error((ELogModule)350, (ELogAuthor)87, "连杀等级配置数量不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)353, (ELogAuthor)87, "连杀等级配置数量不匹配", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		ComboArea.SetUIActive(false);
 		PositiveArea.SetUIActive(false);
@@ -341,7 +341,7 @@ public class KurotatoFightInfoPanel : UiPanelBase
 		if (FreezeTime > 0f)
 		{
 			FreezeTime -= delta;
-			Log.Instance.Info((ELogModule)350, (ELogAuthor)87, "连杀时间冻结中", new ReadOnlySpan<(string, object)>(("剩余冻结时间", (object)FreezeTime)));
+			Log.Instance.Info((ELogModule)353, (ELogAuthor)87, "连杀时间冻结中", new ReadOnlySpan<(string, object)>(("剩余冻结时间", (object)FreezeTime)));
 			return;
 		}
 		RemainTime -= delta;
@@ -356,7 +356,7 @@ public class KurotatoFightInfoPanel : UiPanelBase
 		buffer[0] = ("RemainTime", RemainTime);
 		buffer[1] = ("ComboDurationTime", ComboDurationTime);
 		buffer[2] = ("Percent", RemainTime / ComboDurationTime);
-		instance.Info((ELogModule)350, (ELogAuthor)87, "连杀时间进度更新", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)353, (ELogAuthor)87, "连杀时间进度更新", (ReadOnlySpan<(string, object)>)buffer);
 		SetComboRemainTimeBarPercent(RemainTime / ComboDurationTime);
 	}
 
@@ -368,7 +368,7 @@ public class KurotatoFightInfoPanel : UiPanelBase
 
 	public void RefreshComboNum(int comboNum)
 	{
-		Log.Instance.Info((ELogModule)350, (ELogAuthor)87, "RefreshComboNum", new ReadOnlySpan<(string, object)>(("ComboNum", (object)comboNum)));
+		Log.Instance.Info((ELogModule)353, (ELogAuthor)87, "RefreshComboNum", new ReadOnlySpan<(string, object)>(("ComboNum", (object)comboNum)));
 		if (comboNum == 0)
 		{
 			FreezeTime = 0f;
@@ -416,7 +416,7 @@ public class KurotatoFightInfoPanel : UiPanelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Active", active);
 		buffer[1] = ("PlaySequence", playSequence);
-		instance.Info((ELogModule)350, (ELogAuthor)87, "SetComboAreaActive", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)353, (ELogAuthor)87, "SetComboAreaActive", (ReadOnlySpan<(string, object)>)buffer);
 		ComboPlayer.StopPlayingSequence();
 		if (active)
 		{
@@ -443,7 +443,7 @@ public class KurotatoFightInfoPanel : UiPanelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Active", active);
 		buffer[1] = ("PlaySequence", playSequence);
-		instance.Info((ELogModule)350, (ELogAuthor)87, "SetPositiveAreaActive", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)353, (ELogAuthor)87, "SetPositiveAreaActive", (ReadOnlySpan<(string, object)>)buffer);
 		PositiveAreaPlayer.StopPlayingSequence();
 		if (active)
 		{
@@ -465,7 +465,7 @@ public class KurotatoFightInfoPanel : UiPanelBase
 
 	public void RefreshPositiveArea(int value)
 	{
-		Log.Instance.Info((ELogModule)350, (ELogAuthor)87, "RefreshPositiveArea", new ReadOnlySpan<(string, object)>(("Value", (object)value)));
+		Log.Instance.Info((ELogModule)353, (ELogAuthor)87, "RefreshPositiveArea", new ReadOnlySpan<(string, object)>(("Value", (object)value)));
 		bool flag = value > 0;
 		LguiUtil.Instance.SetLocalTextNew(PositiveText, "SurvivorsCombat_IncomeBuff", new _003C_003Ez__ReadOnlySingleElementList<object>((int)Math.Ceiling((float)value / 100f)));
 		SetPositiveAreaActive(flag, CurPositiveEffectActive != flag);

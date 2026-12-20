@@ -291,6 +291,10 @@ public class HotFixDownSubPackageDownLoadMobileClearPopView : LaunchComponentsAc
 		list.Add(subPackageDownLoadMobileClearData2);
 		AllCanSelectItemCount++;
 		SceneAndVoiceSplitIndex = AllCanSelectItemCount - 1;
+		if (!ResourceDiffUpdaterManager.Instance.VoiceModule.IsVoiceClearEnable())
+		{
+			return list;
+		}
 		ISubPackageDownLoadMobileClearData subPackageDownLoadMobileClearData3 = new SubPackageDownLoadMobileClearData
 		{
 			TitleId = 5
@@ -337,6 +341,11 @@ public class HotFixDownSubPackageDownLoadMobileClearPopView : LaunchComponentsAc
 	private List<string> GetVoiceData()
 	{
 		List<string> list = new List<string>();
+		if (!ResourceDiffUpdaterManager.Instance.VoiceModule.IsVoiceClearEnable())
+		{
+			list.Add("");
+			return list;
+		}
 		string packageAudioLanguage = LauncherLanguageLib.Instance.GetPackageAudioLanguage();
 		IReadOnlyList<LaunchLangDefine> allLanguageDefines = LauncherLanguageLib.Instance.GetAllLanguageDefines();
 		HashSet<string> hashSet = new HashSet<string>();

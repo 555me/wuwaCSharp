@@ -11,7 +11,7 @@ public sealed class TeleportDungeonActionResponse : IMessage<TeleportDungeonActi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 1;
+	public const int CodeFieldNumber = 6;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class TeleportDungeonActionResponse : IMessage<TeleportDungeonActi
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TeleportDungeonActionResponse : IMessage<TeleportDungeonActi
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

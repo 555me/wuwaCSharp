@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.PostProcessVolume")]
-[UnrealStructLayout(3792, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3792)]
+[UnrealStructLayout(3808, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3808)]
 public class APostProcessVolume : AVolume, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.PostProcessVolume";

@@ -79,7 +79,7 @@ public class UiCameraModel : ModelBase, ITickable
 		buffer[2] = ("Blend", blend);
 		buffer[3] = ("BlendName", blendName);
 		buffer[4] = ("StackCount", NormalHandleStackInternal.Count);
-		instance.Info((ELogModule)67, (ELogAuthor)59, "镜头状态数据------入栈", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)69, (ELogAuthor)59, "镜头状态数据------入栈", (ReadOnlySpan<(string, object)>)buffer);
 		UiCamera orCreateCamera = GetOrCreateCamera();
 		UiCameraNormalMode mode = orCreateCamera.GetMode<UiCameraNormalMode>();
 		if (!mode.RefreshHandleForActivation(handleData))
@@ -90,7 +90,7 @@ public class UiCameraModel : ModelBase, ITickable
 			buffer2[1] = ("HandleType", handleData.GetType().Name);
 			buffer2[2] = ("TargetType", handleData.GetTargetType());
 			buffer2[3] = ("HasCameraSettings", (UnrealScriptStructProxy)(object)handleData.GetUiCameraAnimationConfig() != (UnrealScriptStructProxy)null);
-			instance2.Warn((ELogModule)67, (ELogAuthor)59, "镜头状态数据刷新失败，保留在栈中等待重新激活", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)69, (ELogAuthor)59, "镜头状态数据刷新失败，保留在栈中等待重新激活", (ReadOnlySpan<(string, object)>)buffer2);
 			NotifyActivateFailed(handleData);
 			return true;
 		}
@@ -102,7 +102,7 @@ public class UiCameraModel : ModelBase, ITickable
 			buffer3[0] = ("HandleData", handleData.ToString());
 			buffer3[1] = ("HandleType", handleData.GetType().Name);
 			buffer3[2] = ("TargetType", handleData.GetTargetType());
-			instance3.Warn((ELogModule)67, (ELogAuthor)59, "镜头状态激活失败，保留在栈中等待重新激活", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)69, (ELogAuthor)59, "镜头状态激活失败，保留在栈中等待重新激活", (ReadOnlySpan<(string, object)>)buffer3);
 			NotifyActivateFailed(handleData);
 			return true;
 		}
@@ -128,7 +128,7 @@ public class UiCameraModel : ModelBase, ITickable
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("CurrentHandleData", CurrentHandle.ToString());
 				buffer[1] = ("NewHandleData", handleData.ToString());
-				instance.Info((ELogModule)67, (ELogAuthor)59, "新的镜头状态与当前镜头状态一致，跳过重复入栈和表现", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)69, (ELogAuthor)59, "新的镜头状态与当前镜头状态一致，跳过重复入栈和表现", (ReadOnlySpan<(string, object)>)buffer);
 				return CurrentHandle;
 			}
 		}
@@ -184,7 +184,7 @@ public class UiCameraModel : ModelBase, ITickable
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ViewName", viewName);
 			buffer[1] = ("ViewId", viewId);
-			instance.Error((ELogModule)67, (ELogAuthor)59, "PushCameraHandleByOpenView不支持Delete操作", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)69, (ELogAuthor)59, "PushCameraHandleByOpenView不支持Delete操作", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		if (!CanPushCameraHandle(viewName))
@@ -199,7 +199,7 @@ public class UiCameraModel : ModelBase, ITickable
 			buffer2[0] = ("HandleData", currentHandle.ToString());
 			buffer2[1] = ("ViewName", viewName);
 			buffer2[2] = ("ViewId", viewId);
-			instance2.Info((ELogModule)67, (ELogAuthor)59, "界面镜头状态已在栈顶，跳过重复入栈", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)69, (ELogAuthor)59, "界面镜头状态已在栈顶，跳过重复入栈", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		UiCameraHandleData uiCameraHandleData = NormalHandleStackInternal.Find((UiCameraHandleData handle) => handle.GetViewId() == viewId);
@@ -210,7 +210,7 @@ public class UiCameraModel : ModelBase, ITickable
 			buffer3[0] = ("HandleData", uiCameraHandleData.ToString());
 			buffer3[1] = ("ViewName", viewName);
 			buffer3[2] = ("ViewId", viewId);
-			instance3.Info((ELogModule)67, (ELogAuthor)59, "界面镜头状态已经入栈，跳过重复Push", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)69, (ELogAuthor)59, "界面镜头状态已经入栈，跳过重复Push", (ReadOnlySpan<(string, object)>)buffer3);
 			return null;
 		}
 		string handleNameByView = GetHandleNameByView(viewName);
@@ -223,7 +223,7 @@ public class UiCameraModel : ModelBase, ITickable
 			buffer4[0] = ("ViewName", viewName);
 			buffer4[1] = ("ViewId", viewId);
 			buffer4[2] = ("HandleName", handleNameByView);
-			instance4.Error((ELogModule)67, (ELogAuthor)59, "创建界面镜头状态数据失败", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)69, (ELogAuthor)59, "创建界面镜头状态数据失败", (ReadOnlySpan<(string, object)>)buffer4);
 			return null;
 		}
 		uiCameraHandleData2.SetViewId(viewId);
@@ -254,7 +254,7 @@ public class UiCameraModel : ModelBase, ITickable
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("HandleData", currentHandle.ToString());
 			buffer[1] = ("ViewName", text);
-			instance.Info((ELogModule)67, (ELogAuthor)59, "页签镜头状态已在栈顶，跳过重复入栈", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)69, (ELogAuthor)59, "页签镜头状态已在栈顶，跳过重复入栈", (ReadOnlySpan<(string, object)>)buffer);
 			return currentHandle;
 		}
 		UiCameraHandleData uiCameraHandleData = UiCameraUtil.CreateHandleDataByView(viewName);
@@ -280,7 +280,7 @@ public class UiCameraModel : ModelBase, ITickable
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PopHandleData", handleData.ToString());
 			buffer[1] = ("StackCount", NormalHandleStackInternal.Count);
-			instance.Warn((ELogModule)67, (ELogAuthor)59, "镜头状态数据出栈失败，栈中不存在指定Handle", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)69, (ELogAuthor)59, "镜头状态数据出栈失败，栈中不存在指定Handle", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		UiCameraHandleData fromHandle = CurrentHandle ?? handleData;
@@ -304,7 +304,7 @@ public class UiCameraModel : ModelBase, ITickable
 				buffer2[0] = ("HandleData", uiCameraHandleData.ToString());
 				buffer2[1] = ("HandleType", uiCameraHandleData.GetType().Name);
 				buffer2[2] = ("TargetType", uiCameraHandleData.GetTargetType());
-				instance2.Warn((ELogModule)67, (ELogAuthor)59, "出栈后栈顶镜头状态刷新失败，保留在栈中等待重新激活", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)69, (ELogAuthor)59, "出栈后栈顶镜头状态刷新失败，保留在栈中等待重新激活", (ReadOnlySpan<(string, object)>)buffer2);
 				NotifyActivateFailed(uiCameraHandleData);
 			}
 		}
@@ -317,7 +317,7 @@ public class UiCameraModel : ModelBase, ITickable
 		buffer3[3] = ("Blend", blend);
 		buffer3[4] = ("BlendName", blendName);
 		buffer3[5] = ("StackCount", NormalHandleStackInternal.Count);
-		instance3.Info((ELogModule)67, (ELogAuthor)59, "镜头状态数据------出栈", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)69, (ELogAuthor)59, "镜头状态数据------出栈", (ReadOnlySpan<(string, object)>)buffer3);
 		if (CurrentHandle != null && !flag)
 		{
 			mode.SuspendCameraHandle(CurrentHandle);
@@ -361,7 +361,7 @@ public class UiCameraModel : ModelBase, ITickable
 			buffer[0] = ("ViewId", viewId);
 			buffer[1] = ("OperationType", operationType);
 			buffer[2] = ("StackCount", NormalHandleStackInternal.Count);
-			instance.Warn((ELogModule)67, (ELogAuthor)59, "界面关闭时未找到对应的镜头状态数据", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)69, (ELogAuthor)59, "界面关闭时未找到对应的镜头状态数据", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return PopHandleData(NormalHandleStackInternal[num], blend, blendName);
@@ -376,7 +376,7 @@ public class UiCameraModel : ModelBase, ITickable
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ViewId", viewId);
 			buffer[1] = ("CurrentHandleData", CurrentHandle.ToString());
-			instance.Warn((ELogModule)67, (ELogAuthor)59, "不能仅删除当前界面的镜头状态数据", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)69, (ELogAuthor)59, "不能仅删除当前界面的镜头状态数据", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		int num = NormalHandleStackInternal.RemoveAll((UiCameraHandleData handle) => handle.GetViewId() == viewId);
@@ -386,7 +386,7 @@ public class UiCameraModel : ModelBase, ITickable
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("ViewId", viewId);
 			buffer2[1] = ("StackCount", NormalHandleStackInternal.Count);
-			instance2.Info((ELogModule)67, (ELogAuthor)59, "仅删除镜头状态时未找到对应界面数据", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)69, (ELogAuthor)59, "仅删除镜头状态时未找到对应界面数据", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		Log instance3 = Log.Instance;
@@ -395,7 +395,7 @@ public class UiCameraModel : ModelBase, ITickable
 		buffer3[1] = ("RemovedCount", num);
 		buffer3[2] = ("TopHandleData", CurrentHandle?.ToString());
 		buffer3[3] = ("StackCount", NormalHandleStackInternal.Count);
-		instance3.Info((ELogModule)67, (ELogAuthor)59, "仅删除镜头状态，不做任何表现", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)69, (ELogAuthor)59, "仅删除镜头状态，不做任何表现", (ReadOnlySpan<(string, object)>)buffer3);
 		return true;
 	}
 
@@ -415,7 +415,7 @@ public class UiCameraModel : ModelBase, ITickable
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("HandleData", currentHandle.ToString());
 		buffer[1] = ("HandleType", currentHandle.GetType().Name);
-		instance.Info((ELogModule)67, (ELogAuthor)59, "恢复已应用的Ui镜头状态，不重新获取目标", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)69, (ELogAuthor)59, "恢复已应用的Ui镜头状态，不重新获取目标", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
@@ -442,7 +442,7 @@ public class UiCameraModel : ModelBase, ITickable
 		buffer[0] = ("HandleData", handleData.ToString());
 		buffer[1] = ("StackTopHandleData", CurrentHandle?.ToString());
 		buffer[2] = ("IsStackTopHandle", handleData == CurrentHandle);
-		instance.Info((ELogModule)67, (ELogAuthor)59, "重新激活镜头状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)69, (ELogAuthor)59, "重新激活镜头状态", (ReadOnlySpan<(string, object)>)buffer);
 		if (!mode.RefreshHandleForActivation(handleData))
 		{
 			Log instance2 = Log.Instance;
@@ -450,7 +450,7 @@ public class UiCameraModel : ModelBase, ITickable
 			buffer2[0] = ("HandleData", handleData.ToString());
 			buffer2[1] = ("HandleType", handleData.GetType().Name);
 			buffer2[2] = ("TargetType", handleData.GetTargetType());
-			instance2.Warn((ELogModule)67, (ELogAuthor)59, "重新激活镜头状态失败，刷新HandleData失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)69, (ELogAuthor)59, "重新激活镜头状态失败，刷新HandleData失败", (ReadOnlySpan<(string, object)>)buffer2);
 			NotifyActivateFailed(handleData);
 			return false;
 		}
@@ -460,7 +460,7 @@ public class UiCameraModel : ModelBase, ITickable
 		}
 		if (!mode.PushCameraHandle(handleData, null, blend: false, playSequence: false))
 		{
-			Log.Instance.Warn((ELogModule)67, (ELogAuthor)59, "重新激活镜头状态失败，NormalMode激活失败", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
+			Log.Instance.Warn((ELogModule)69, (ELogAuthor)59, "重新激活镜头状态失败，NormalMode激活失败", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
 			NotifyActivateFailed(handleData);
 			return false;
 		}

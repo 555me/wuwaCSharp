@@ -27,6 +27,12 @@ public enum EBpTypeName
 	BP_KuroTrackTargetWhileRotate_C,
 	[EnumStringMember("BP_FollowShooterDeadEyeConfig_C")]
 	BP_FollowShooterDeadEyeConfig_C,
+	[EnumStringMember("PDA_JellyfishReturnLevelConfigData_C")]
+	PDA_JellyfishReturnLevelConfigData_C,
+	[EnumStringMember("PDA_FlowerSeaEscapeConfigData_C")]
+	PDA_FlowerSeaEscapeConfigData_C,
+	[EnumStringMember("PDA_BubbleBarrierConfig_C")]
+	PDA_BubbleBarrierConfig_C,
 	[EnumStringMember("BP_PhotoCameraConfig_C")]
 	BP_PhotoCameraConfig_C,
 	[EnumStringMember("BP_KuroMotorcycleFreezeWaterComponent_C")]
@@ -53,6 +59,8 @@ public enum EBpTypeName
 	BP_WuWaGo_WallBox_C,
 	[EnumStringMember("BP_DollGrabMachineGlobalConfig_C")]
 	BP_DollGrabMachineGlobalConfig_C,
+	[EnumStringMember("BP_DartsGameplayConfig_C")]
+	BP_DartsGameplayConfig_C,
 	[EnumStringMember("BP_ZoneFollowCameraController_C")]
 	BP_ZoneFollowCameraController_C,
 	[EnumStringMember("BP_PlayerElementalCasketConfig_C")]

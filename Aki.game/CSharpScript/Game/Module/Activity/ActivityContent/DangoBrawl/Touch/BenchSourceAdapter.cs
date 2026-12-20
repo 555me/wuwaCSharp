@@ -211,7 +211,7 @@ public class BenchSourceAdapter : IDragSourceAdapter
 				}
 				else if (controller.IsBagOperatePending)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[协议闸门] 拦截落定 uid={visual.SourceUid} source=Bench target=Bag（上一发背包操作未回包）", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[协议闸门] 拦截落定 uid={visual.SourceUid} source=Bench target=Bag（上一发背包操作未回包）", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -255,7 +255,7 @@ public class BenchSourceAdapter : IDragSourceAdapter
 				if (!result2)
 				{
 					RollbackCtrl.RestoreToServerAnchor(new int[1] { visual.SourceUid });
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[BenchSourceAdapter] RPC 失败，已回滚至服务器锚点", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[BenchSourceAdapter] RPC 失败，已回滚至服务器锚点", default(ReadOnlySpan<(string, object)>));
 				}
 				result = result2;
 				end_IL_000e:;

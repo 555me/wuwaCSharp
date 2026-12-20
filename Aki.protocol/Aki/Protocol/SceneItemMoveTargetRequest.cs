@@ -11,11 +11,11 @@ public sealed class SceneItemMoveTargetRequest : IMessage<SceneItemMoveTargetReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MoveInfoFieldNumber = 12;
+	public const int MoveInfoFieldNumber = 4;
 
 	private SceneItemMoveTargetInfo moveInfo_;
 
-	public const int SceneOwnerIdFieldNumber = 1;
+	public const int SceneOwnerIdFieldNumber = 8;
 
 	private int sceneOwnerId_;
 
@@ -151,15 +151,15 @@ public sealed class SceneItemMoveTargetRequest : IMessage<SceneItemMoveTargetReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SceneOwnerId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SceneOwnerId);
-		}
 		if (moveInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)MoveInfo);
+		}
+		if (SceneOwnerId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(SceneOwnerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class SceneItemMoveTargetRequest : IMessage<SceneItemMoveTargetReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SceneOwnerId = input.ReadInt32();
-				break;
-			case 98u:
+			case 34u:
 				if (moveInfo_ == null)
 				{
 					MoveInfo = new SceneItemMoveTargetInfo();
 				}
 				input.ReadMessage((IMessage)(object)MoveInfo);
+				break;
+			case 64u:
+				SceneOwnerId = input.ReadInt32();
 				break;
 			}
 		}

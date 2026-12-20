@@ -77,7 +77,7 @@ public class SceneCharacterVehicleEffect
 		{
 			Owner = owner;
 			IsReady = true;
-			Log.Instance.Info((ELogModule)77, (ELogAuthor)84, "VehicleEffect Start", new ReadOnlySpan<(string, object)>(("Owner", (object)owner)));
+			Log.Instance.Info((ELogModule)79, (ELogAuthor)84, "VehicleEffect Start", new ReadOnlySpan<(string, object)>(("Owner", (object)owner)));
 		}
 	}
 
@@ -86,7 +86,7 @@ public class SceneCharacterVehicleEffect
 		if (IsReady)
 		{
 			IsEnabled = true;
-			Log.Instance.Info((ELogModule)77, (ELogAuthor)84, "WaterEffect Enabled", new ReadOnlySpan<(string, object)>(("Owner", (object)Owner)));
+			Log.Instance.Info((ELogModule)79, (ELogAuthor)84, "WaterEffect Enabled", new ReadOnlySpan<(string, object)>(("Owner", (object)Owner)));
 		}
 	}
 
@@ -107,7 +107,7 @@ public class SceneCharacterVehicleEffect
 			MotorAttachHandlePath = "";
 			MotorScreenHandlePath = "";
 			IsEnabled = false;
-			Log.Instance.Info((ELogModule)77, (ELogAuthor)84, "WaterEffect Disabled", new ReadOnlySpan<(string, object)>(("Owner", (object)Owner)));
+			Log.Instance.Info((ELogModule)79, (ELogAuthor)84, "WaterEffect Disabled", new ReadOnlySpan<(string, object)>(("Owner", (object)Owner)));
 		}
 	}
 
@@ -212,7 +212,7 @@ public class SceneCharacterVehicleEffect
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Owner", ((UnrealUObject)Owner).GetName());
 			buffer[1] = ("vel", CacheMaxSpeed);
-			instance.Info((ELogModule)77, (ELogAuthor)84, "VehicleEffect Spawn Fall In Water", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)79, (ELogAuthor)84, "VehicleEffect Spawn Fall In Water", (ReadOnlySpan<(string, object)>)buffer);
 			SpawnFallEffect(location, normal);
 		}
 	}

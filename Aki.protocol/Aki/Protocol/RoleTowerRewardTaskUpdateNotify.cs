@@ -13,9 +13,9 @@ public sealed class RoleTowerRewardTaskUpdateNotify : IMessage<RoleTowerRewardTa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LimitTasksFieldNumber = 7;
+	public const int LimitTasksFieldNumber = 4;
 
-	private static readonly FieldCodec<ConditionTask> _repeated_limitTasks_codec = FieldCodec.ForMessage<ConditionTask>(58u, ConditionTask.Parser);
+	private static readonly FieldCodec<ConditionTask> _repeated_limitTasks_codec = FieldCodec.ForMessage<ConditionTask>(34u, ConditionTask.Parser);
 
 	private readonly RepeatedField<ConditionTask> limitTasks_ = new RepeatedField<ConditionTask>();
 
@@ -160,7 +160,7 @@ public sealed class RoleTowerRewardTaskUpdateNotify : IMessage<RoleTowerRewardTa
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

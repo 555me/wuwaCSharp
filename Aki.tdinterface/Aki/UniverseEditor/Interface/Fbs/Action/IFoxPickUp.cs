@@ -60,11 +60,6 @@ public struct IFoxPickUp : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFoxPickUp GetRootAsIFoxPickUp(ByteBuffer _bb)
 	{
 		return GetRootAsIFoxPickUp(_bb, default);
@@ -86,74 +81,5 @@ public struct IFoxPickUp : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFoxPickUp> CreateIFoxPickUp(FlatBufferBuilder builder, ELeisureInteract Type = ELeisureInteract.CustomSkill, int DataTableIndex = 0, bool MouthOpen = false, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddDataTableIndex(builder, DataTableIndex);
-		AddNullMask(builder, NullMask);
-		AddMouthOpen(builder, MouthOpen);
-		AddType(builder, Type);
-		return EndIFoxPickUp(builder);
-	}
-
-	public static void StartIFoxPickUp(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELeisureInteract type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDataTableIndex(FlatBufferBuilder builder, int dataTableIndex)
-	{
-		builder.AddInt(1, dataTableIndex, 0);
-	}
-
-	public static void AddMouthOpen(FlatBufferBuilder builder, bool mouthOpen)
-	{
-		builder.AddBool(2, mouthOpen, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IFoxPickUp> EndIFoxPickUp(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFoxPickUp>(builder.EndTable());
-	}
-
-	public IFoxPickUpT UnPack()
-	{
-		IFoxPickUpT foxPickUpT = new IFoxPickUpT();
-		UnPackTo(foxPickUpT);
-		return foxPickUpT;
-	}
-
-	public void UnPackTo(IFoxPickUpT _o)
-	{
-		_o.Type = Type;
-		_o.DataTableIndex = DataTableIndex;
-		_o.MouthOpen = MouthOpen;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IFoxPickUp> Pack(FlatBufferBuilder builder, IFoxPickUpT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFoxPickUp(builder, _o.Type, _o.DataTableIndex, _o.MouthOpen, _o.NullMask);
 	}
 }

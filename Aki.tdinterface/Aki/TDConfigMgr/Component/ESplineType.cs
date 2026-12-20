@@ -17,5 +17,6 @@ public enum ESplineType
 	Range,
 	Way,
 	MotorSlide,
-	SwordRiderRail
+	SwordRiderRail,
+	DynamicCamera
 }

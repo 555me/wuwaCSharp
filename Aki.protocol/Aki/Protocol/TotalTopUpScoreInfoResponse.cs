@@ -13,13 +13,13 @@ public sealed class TotalTopUpScoreInfoResponse : IMessage<TotalTopUpScoreInfoRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 1;
+	public const int InfosFieldNumber = 10;
 
-	private static readonly FieldCodec<TotalTopUpScoreInfo> _repeated_infos_codec = FieldCodec.ForMessage<TotalTopUpScoreInfo>(10u, TotalTopUpScoreInfo.Parser);
+	private static readonly FieldCodec<TotalTopUpScoreInfo> _repeated_infos_codec = FieldCodec.ForMessage<TotalTopUpScoreInfo>(82u, TotalTopUpScoreInfo.Parser);
 
 	private readonly RepeatedField<TotalTopUpScoreInfo> infos_ = new RepeatedField<TotalTopUpScoreInfo>();
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class TotalTopUpScoreInfoResponse : IMessage<TotalTopUpScoreInfoRe
 		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class TotalTopUpScoreInfoResponse : IMessage<TotalTopUpScoreInfoRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 82u:
 				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
 				break;
-			case 32u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

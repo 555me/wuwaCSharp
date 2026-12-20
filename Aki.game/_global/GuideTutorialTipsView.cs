@@ -37,43 +37,43 @@ public class GuideTutorialTipsView : UiTickViewBase, IStaticVariableResetter
 
 		public GuideTutorialTipsView _003C_003E4__this;
 
-		private Awaiter _003C_003Eu__1;
+		private Awaiter<ULGUISpriteData_BaseObject?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_019b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005a: Expected Obj, but got Unknown
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			GuideTutorialTipsView guideTutorialTipsView = _003C_003E4__this;
 			try
 			{
-				Awaiter val;
+				Awaiter<ULGUISpriteData_BaseObject> val;
 				if (num == 0)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01b7;
+					goto IL_013d;
 				}
-				GuideTutorialTipsView guideTutorialTipsView2 = _003C_003E4__this;
 				guideTutorialTipsView.TutorialInfo = guideTutorialTipsView.OpenParam as TutorialListInfo;
-				if (guideTutorialTipsView.TutorialInfo.OwnerStep != null)
+				if (guideTutorialTipsView.TutorialInfo.OwnerStep == null)
 				{
-					UniTaskCompletionSource promise = new UniTaskCompletionSource();
+					guideTutorialTipsView.OnTutorialHaveFinished();
+				}
+				else
+				{
 					guideTutorialTipsView.ViewConf = (GuideTutorial)guideTutorialTipsView.TutorialInfo.OwnerStep.ViewData.ViewConf;
 					GuideStep config = guideTutorialTipsView.TutorialInfo.OwnerStep.Config;
 					guideTutorialTipsView.TotalDuration = config.Duration;
@@ -82,35 +82,30 @@ public class GuideTutorialTipsView : UiTickViewBase, IStaticVariableResetter
 					string tutorialTypeIconPath = TutorialUtils.GetTutorialTypeIconPath((ETutorialType)tutorialType);
 					if (!string.IsNullOrEmpty(tutorialTypeIconPath))
 					{
-						ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(tutorialTypeIconPath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject sprite, string _) =>
+						UniTaskCompletionSource<ULGUISpriteData_BaseObject?> promise = new UniTaskCompletionSource<ULGUISpriteData_BaseObject>();
+						LguiSpriteManager.Instance.LoadAsync(tutorialTypeIconPath, (ULGUISpriteData_BaseObject? spriteData) =>
 						{
-							if (((UnrealObject)sprite).IsValid())
-							{
-								guideTutorialTipsView2.TypeIconSprite = sprite;
-							}
-							promise.TrySetResult();
-						}), 100, guideTutorialTipsView.MemoryTag);
+							promise.TrySetResult(spriteData);
+						}, 100, guideTutorialTipsView.MemoryTag);
+						val = promise.Task.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003COnCreateAsync_003Ed__13>(ref val, ref this);
+							return;
+						}
+						goto IL_013d;
 					}
-					else
-					{
-						promise.TrySetResult();
-						Log.Instance.Error((ELogModule)50, (ELogAuthor)16, $"图文教程引导组{guideTutorialTipsView.TutorialInfo.OwnerStep.Id}的教程分类组id不合法，找不到对应图标", new ReadOnlySpan<(string, object)>(("不合法的分类组Id", (object)tutorialType)));
-					}
-					UniTask task = promise.Task;
-					val = task.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnCreateAsync_003Ed__13>(ref val, ref this);
-						return;
-					}
-					goto IL_01b7;
+					Log.Instance.Error((ELogModule)52, (ELogAuthor)16, $"图文教程引导组{guideTutorialTipsView.TutorialInfo.OwnerStep.Id}的教程分类组id不合法，找不到对应图标", new ReadOnlySpan<(string, object)>(("不合法的分类组Id", (object)tutorialType)));
 				}
-				guideTutorialTipsView.OnTutorialHaveFinished();
 				goto end_IL_000e;
-				IL_01b7:
-				val.GetResult();
+				IL_013d:
+				ULGUISpriteData_BaseObject result = val.GetResult();
+				if (result != null && ((UnrealObject)result).IsValid())
+				{
+					guideTutorialTipsView.TypeIconSprite = result;
+				}
 				end_IL_000e:;
 			}
 			catch (Exception exception)

@@ -255,7 +255,11 @@ public class LordGymModel : ModelBase
 
 	private int Third5SceneEffectHandle;
 
+	private int FourthSceneEffectHandle;
+
 	private readonly FTransformDouble Third5SceneEffectTransform;
+
+	private readonly FTransformDouble FourthSceneEffectTransform;
 
 	private static LordGymModel? _Instance;
 
@@ -902,13 +906,13 @@ public class LordGymModel : ModelBase
 		}
 	}
 
-	public void PreloadThird5SceneEffect(int entranceId)
+	private void PreloadLordGymSceneEffect(int entranceId, FTransformDouble transform)
 	{
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		Nullable config = ConfigLordGymEntranceById.GetConfig(entranceId, true);
 		if (config.HasValue)
 		{
@@ -917,24 +921,24 @@ public class LordGymModel : ModelBase
 			{
 				EffectSystem instance = EffectSystem.Instance;
 				UWorld? world = GlobalData.World;
-				Nullable transform = Third5SceneEffectTransform;
+				Nullable transform2 = transform;
 				value = config.Value;
-				instance.SpawnEffect((UObject?)(object)world, in transform, value.LordUISceneEffect, "LordGymSceneEffect", null, EEffectType.UiScene3D, null, null, null, prepare: true);
+				instance.SpawnEffect((UObject?)(object)world, in transform2, value.LordUISceneEffect, "LordGymSceneEffect", null, EEffectType.UiScene3D, null, null, null, prepare: true);
 			}
 		}
 	}
 
-	public void PlayThird5SceneEffect(int entranceId)
+	private void PlayLordGymSceneEffect(int entranceId, FTransformDouble transform, string audioEvent, ref int effectHandle)
 	{
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		if (EffectSystem.Instance.IsValid(Third5SceneEffectHandle))
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		if (EffectSystem.Instance.IsValid(effectHandle))
 		{
-			EffectSystem.Instance.StopEffectById(Third5SceneEffectHandle, "[LordGymModel.PlayThird5SceneEffect]", immediately: true);
-			Third5SceneEffectHandle = 0;
+			EffectSystem.Instance.StopEffectById(effectHandle, "[LordGymModel.PlayLordGymSceneEffect]", immediately: true);
+			effectHandle = 0;
 		}
 		Nullable config = ConfigLordGymEntranceById.GetConfig(entranceId, true);
 		if (config.HasValue)
@@ -944,20 +948,21 @@ public class LordGymModel : ModelBase
 			{
 				EffectSystem instance = EffectSystem.Instance;
 				UWorld? world = GlobalData.World;
-				Nullable transform = Third5SceneEffectTransform;
+				Nullable transform2 = transform;
 				value = config.Value;
-				Third5SceneEffectHandle = instance.SpawnEffect((UObject?)(object)world, in transform, value.LordUISceneEffect, "LordGymSceneEffect", null, EEffectType.UiScene3D);
-				AudioSystem.Instance.PostEvent("play_ui_daoguan_3_5_efx_scene");
+				effectHandle = instance.SpawnEffect((UObject?)(object)world, in transform2, value.LordUISceneEffect, "LordGymSceneEffect", null, EEffectType.UiScene3D);
+				AudioSystem.Instance.PostEvent(audioEvent);
+				return;
 			}
 		}
+		AudioSystem.Instance.PostEvent(audioEvent);
 	}
 
-	public void EnterLordGymThird5BossScene()
+	private void EnterLordGymBossScene()
 	{
 		UKuroGISystem kuroGISystem = UKuroGISystem.GetKuroGISystem(GlobalData.World);
-		if (kuroGISystem != null)
+		if (kuroGISystem != null && kuroGISystem.GetKuroGlobalGIActor() is BP_GlobalGI_C bP_GlobalGI_C)
 		{
-			BP_GlobalGI_C bP_GlobalGI_C = kuroGISystem.GetKuroGlobalGIActor() as BP_GlobalGI_C;
 			bP_GlobalGI_C.UINeedLerpData = true;
 			if (bP_GlobalGI_C.GlobalUiScenePostProcess != null)
 			{
@@ -970,12 +975,11 @@ public class LordGymModel : ModelBase
 		}
 	}
 
-	public void ExitLordGymThird5BossScene()
+	private void ExitLordGymBossScene(ref int effectHandle)
 	{
 		UKuroGISystem kuroGISystem = UKuroGISystem.GetKuroGISystem(GlobalData.World);
-		if (kuroGISystem != null)
+		if (kuroGISystem != null && kuroGISystem.GetKuroGlobalGIActor() is BP_GlobalGI_C bP_GlobalGI_C)
 		{
-			BP_GlobalGI_C bP_GlobalGI_C = kuroGISystem.GetKuroGlobalGIActor() as BP_GlobalGI_C;
 			bP_GlobalGI_C.UINeedLerpData = false;
 			if (bP_GlobalGI_C.GlobalUiScenePostProcess != null)
 			{
@@ -985,12 +989,56 @@ public class LordGymModel : ModelBase
 			{
 				bP_GlobalGI_C.GlobalPostProcessVolume.bIsUISceneRendering = false;
 			}
-			if (EffectSystem.Instance.IsValid(Third5SceneEffectHandle))
+			if (EffectSystem.Instance.IsValid(effectHandle))
 			{
-				EffectSystem.Instance.StopEffectById(Third5SceneEffectHandle, "[LordGymModel.ExitLordGymThird5BossScene]", immediately: true);
-				Third5SceneEffectHandle = 0;
+				EffectSystem.Instance.StopEffectById(effectHandle, "[LordGymModel.ExitLordGymBossScene]", immediately: true);
+				effectHandle = 0;
 			}
 		}
+	}
+
+	public void PreloadThird5SceneEffect(int entranceId)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		PreloadLordGymSceneEffect(entranceId, Third5SceneEffectTransform);
+	}
+
+	public void PlayThird5SceneEffect(int entranceId)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		PlayLordGymSceneEffect(entranceId, Third5SceneEffectTransform, "play_ui_daoguan_3_5_efx_scene", ref Third5SceneEffectHandle);
+	}
+
+	public void EnterLordGymThird5BossScene()
+	{
+		EnterLordGymBossScene();
+	}
+
+	public void ExitLordGymThird5BossScene()
+	{
+		ExitLordGymBossScene(ref Third5SceneEffectHandle);
+	}
+
+	public void PreloadFourthSceneEffect(int entranceId)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		PreloadLordGymSceneEffect(entranceId, FourthSceneEffectTransform);
+	}
+
+	public void PlayFourthSceneEffect(int entranceId)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		PlayLordGymSceneEffect(entranceId, FourthSceneEffectTransform, "play_ui_lordgym40_scene", ref FourthSceneEffectHandle);
+	}
+
+	public void EnterLordGymFourthBossScene()
+	{
+		EnterLordGymBossScene();
+	}
+
+	public void ExitLordGymFourthBossScene()
+	{
+		ExitLordGymBossScene(ref FourthSceneEffectHandle);
 	}
 
 	public void EnterLordGymFirstBossScene()
@@ -1074,11 +1122,26 @@ public class LordGymModel : ModelBase
 		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 		FRotator val = new FRotator(0f, 0f, 0f);
 		FVectorDouble val2 = new FVectorDouble(0.0, 0.0, 0.0);
 		FVectorDouble val3 = new FVectorDouble(1.0, 1.0, 1.0);
 		FVector val4 = FVectorDouble.op_Implicit(ref val3);
 		Third5SceneEffectTransform = new FTransformDouble(ref val, ref val2, ref val4);
+		val = new FRotator(0f, 0f, 0f);
+		val2 = new FVectorDouble(0.0, 0.0, 0.0);
+		val3 = new FVectorDouble(1.0, 1.0, 1.0);
+		val4 = FVectorDouble.op_Implicit(ref val3);
+		FourthSceneEffectTransform = new FTransformDouble(ref val, ref val2, ref val4);
 		((ModelBase)this)._002Ector();
 	}
 }

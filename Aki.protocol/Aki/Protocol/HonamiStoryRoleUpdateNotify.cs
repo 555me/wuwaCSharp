@@ -13,13 +13,13 @@ public sealed class HonamiStoryRoleUpdateNotify : IMessage<HonamiStoryRoleUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 13;
 
 	private int activityId_;
 
-	public const int RoleIdFieldNumber = 9;
+	public const int RoleIdFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> roleId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class HonamiStoryRoleUpdateNotify : IMessage<HonamiStoryRoleUpdate
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		roleId_.WriteTo(ref output, _repeated_roleId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ActivityId);
 		}
+		roleId_.WriteTo(ref output, _repeated_roleId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class HonamiStoryRoleUpdateNotify : IMessage<HonamiStoryRoleUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-			case 74u:
-				roleId_.AddEntriesFrom(ref input, _repeated_roleId_codec);
-				break;
-			case 120u:
+			case 104u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 112u:
+			case 114u:
+				roleId_.AddEntriesFrom(ref input, _repeated_roleId_codec);
 				break;
 			}
 		}

@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Threading;
 using Aki.Protocol;
 using Aki.TDConfigMgr.Action;
 using AkiClient.Game.Aki.Character.BaseCharacter;
@@ -13,6 +16,8 @@ using CSharpScript.Game.LevelGamePlay.DollGrabMachine.DollGrabMachineClawState;
 using CSharpScript.Game.Module.Interaction;
 using CSharpScript.Game.Module.LevelLoading;
 using CSharpScript.Game.Ui;
+using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
 using Google.Protobuf;
 using UnrealEngine;
 
@@ -28,11 +33,256 @@ public class DollGrabMachineController : ControllerBase
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static TTimerAction _003C_003E9__68_0;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__59_1;
 
-		internal void _003CSetBindingInGrabSequence_003Eb__68_0(float _)
+		public static TTimerAction _003C_003E9__86_0;
+
+		internal void _003CStartDollGrabMachineInternal_003Eb__59_1(IMessage? stopMsg, CallbackStatus? stopRpcId)
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Expected Obj, but got Unknown
+			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			DollGrabStopResponse val = (DollGrabStopResponse)stopMsg;
+			if (val == null || (int)val.ErrorCode != 0)
+			{
+				Log instance = Log.Instance;
+				(string, object) reference = ("errorCode", (val != null) ? new Nullable(val.ErrorCode) : ((Nullable)null));
+				instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] 实体销毁后的开局请求收尾失败", new ReadOnlySpan<(string, object)>(in reference));
+			}
+		}
+
+		internal void _003CSetBindingInGrabSequence_003Eb__86_0(float _)
 		{
 			LevelLoadingController.Instance.CloseLoading(ELoadingReason.SimpleLevelSequence, "SimpleLevelSequenceProcess", null, DollGrabModel.Instance.DollGrabMachineGlobalConfig?.黑幕淡出时间 ?? 0f);
+		}
+	}
+
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass47_0
+	{
+		public CustomPromise<bool> cameraPromise;
+
+		public int entryId;
+
+		public DollGrabMachineController _003C_003E4__this;
+
+		public CancellationToken cancellationToken;
+
+		internal void _003CPrepareDollGrabMachineEntryAsync_003Eb__0()
+		{
+			cameraPromise.SetResult(false);
+		}
+
+		internal void _003CPrepareDollGrabMachineEntryAsync_003Eb__1(bool success)
+		{
+			cameraPromise.SetResult(success && entryId == _003C_003E4__this.ActiveDollGrabMachineEntryId && !cancellationToken.IsCancellationRequested);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CPrepareDollGrabMachineEntryAsync_003Ed__47 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
+
+		public int entryId;
+
+		public DollGrabMachineController _003C_003E4__this;
+
+		private _003C_003Ec__DisplayClass47_0 _003C_003E8__1;
+
+		private SceneItemDollGrabMachineComponent _003CmachineComponent_003E5__2;
+
+		private CancellationTokenRegistration _003CcameraCancellationRegistration_003E5__3;
+
+		private int _003CcollisionVersion_003E5__4;
+
+		private Awaiter<bool> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0272: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0287: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0289: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			DollGrabMachineController dollGrabMachineController = _003C_003E4__this;
+			bool result;
+			try
+			{
+				if ((uint)num <= 1u)
+				{
+					goto IL_0108;
+				}
+				_003C_003E8__1 = new _003C_003Ec__DisplayClass47_0();
+				_003C_003E8__1.entryId = entryId;
+				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
+				if (_003C_003E8__1.entryId == 0 || _003C_003E8__1.entryId != dollGrabMachineController.ActiveDollGrabMachineEntryId || dollGrabMachineController.DollGrabMachineEntryTokenSource == null)
+				{
+					goto IL_0081;
+				}
+				SceneItemDollGrabMachineComponent? dollGrabMachineEntryComponent = dollGrabMachineController.DollGrabMachineEntryComponent;
+				if (dollGrabMachineEntryComponent == null || !((EntityComponent)dollGrabMachineEntryComponent).Valid)
+				{
+					goto IL_0081;
+				}
+				if (!dollGrabMachineController.IsDollGrabMachineEntryPreparationStarted)
+				{
+					dollGrabMachineController.IsDollGrabMachineEntryPreparationStarted = true;
+					_003CmachineComponent_003E5__2 = dollGrabMachineController.DollGrabMachineEntryComponent;
+					_003C_003E8__1.cancellationToken = dollGrabMachineController.DollGrabMachineEntryTokenSource.Token;
+					_003C_003E8__1.cameraPromise = new CustomPromise<bool>();
+					_003CcameraCancellationRegistration_003E5__3 = _003C_003E8__1.cancellationToken.Register(() =>
+					{
+						_003C_003E8__1.cameraPromise.SetResult(false);
+					});
+					goto IL_0108;
+				}
+				result = dollGrabMachineController.IsDollGrabMachineEntryPrepared(_003C_003E8__1.entryId);
+				goto end_IL_000e;
+				IL_0081:
+				result = false;
+				goto end_IL_000e;
+				IL_0108:
+				try
+				{
+					_ = 1;
+					try
+					{
+						Awaiter<bool> val;
+						if (num != 0)
+						{
+							if (num == 1)
+							{
+								val = _003C_003Eu__1;
+								_003C_003Eu__1 = default;
+								num = (_003C_003E1__state = -1);
+								goto IL_02be;
+							}
+							UniTask<bool> val2 = _003CmachineComponent_003E5__2.PrepareDollGameplayAsync(_003C_003E8__1.cancellationToken);
+							_003CcollisionVersion_003E5__4 = _003CmachineComponent_003E5__2.CollisionPreparationVersion;
+							if (_003C_003E8__1.entryId == dollGrabMachineController.ActiveDollGrabMachineEntryId)
+							{
+								dollGrabMachineController.DollGrabMachineEntryCollisionVersion = _003CcollisionVersion_003E5__4;
+							}
+							dollGrabMachineController.AdjustDollGrabMachineEntryCamera(_003CmachineComponent_003E5__2, (bool success) =>
+							{
+								_003C_003E8__1.cameraPromise.SetResult(success && _003C_003E8__1.entryId == _003C_003E8__1._003C_003E4__this.ActiveDollGrabMachineEntryId && !_003C_003E8__1.cancellationToken.IsCancellationRequested);
+							});
+							val = val2.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrepareDollGrabMachineEntryAsync_003Ed__47>(ref val, ref this);
+								return;
+							}
+						}
+						else
+						{
+							val = _003C_003Eu__1;
+							_003C_003Eu__1 = default;
+							num = (_003C_003E1__state = -1);
+						}
+						if (val.GetResult() && !_003C_003E8__1.cancellationToken.IsCancellationRequested && _003C_003E8__1.entryId == dollGrabMachineController.ActiveDollGrabMachineEntryId && _003CmachineComponent_003E5__2 == dollGrabMachineController.DollGrabMachineComponent && ((EntityComponent)_003CmachineComponent_003E5__2).Valid && _003CmachineComponent_003E5__2.AreDollActorsInitialized && _003CmachineComponent_003E5__2.AreDollCollisionsPrepared && _003CcollisionVersion_003E5__4 == _003CmachineComponent_003E5__2.CollisionPreparationVersion)
+						{
+							_003CmachineComponent_003E5__2.StartDissolve();
+							val = _003C_003E8__1.cameraPromise.Promise.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 1);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPrepareDollGrabMachineEntryAsync_003Ed__47>(ref val, ref this);
+								return;
+							}
+							goto IL_02be;
+						}
+						result = false;
+						goto end_IL_010d;
+						IL_02be:
+						if (!val.GetResult() || _003C_003E8__1.cancellationToken.IsCancellationRequested || _003C_003E8__1.entryId != dollGrabMachineController.ActiveDollGrabMachineEntryId || _003CmachineComponent_003E5__2 != dollGrabMachineController.DollGrabMachineComponent || !((EntityComponent)_003CmachineComponent_003E5__2).Valid || !_003CmachineComponent_003E5__2.AreDollActorsInitialized || !_003CmachineComponent_003E5__2.AreDollCollisionsPrepared || _003CcollisionVersion_003E5__4 != _003CmachineComponent_003E5__2.CollisionPreparationVersion)
+						{
+							result = false;
+						}
+						else
+						{
+							dollGrabMachineController.IsDollGrabMachineEntryPreparedInternal = true;
+							result = true;
+						}
+						end_IL_010d:;
+					}
+					catch (OperationCanceledException)
+					{
+						result = false;
+					}
+					catch (Exception ex2)
+					{
+						if (_003C_003E8__1.entryId == dollGrabMachineController.ActiveDollGrabMachineEntryId)
+						{
+							dollGrabMachineController.OnDollGrabMachineEntryHidden();
+						}
+						Log.Instance.ErrorWithStack((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] 娃娃机玩法或相机入场准备失败", ex2, default(ReadOnlySpan<(string, object)>));
+						result = false;
+					}
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						((IDisposable)_003CcameraCancellationRegistration_003E5__3/*cast due to constrained. prefix*/).Dispose();
+					}
+				}
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003E8__1 = null;
+				_003CmachineComponent_003E5__2 = null;
+				_003CcameraCancellationRegistration_003E5__3 = default;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003E8__1 = null;
+			_003CmachineComponent_003E5__2 = null;
+			_003CcameraCancellationRegistration_003E5__3 = default;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
 		}
 	}
 
@@ -66,6 +316,24 @@ public class DollGrabMachineController : ControllerBase
 
 	private bool IsRequesting;
 
+	private int DollGrabMachineEntrySerial;
+
+	private int ActiveDollGrabMachineEntryId;
+
+	private CancellationTokenSource? DollGrabMachineEntryTokenSource;
+
+	private SceneItemDollGrabMachineComponent? DollGrabMachineEntryComponent;
+
+	private Entity? DollGrabMachineEntryEntity;
+
+	private int DollGrabMachineEntryCollisionVersion = -1;
+
+	private bool IsDollGrabMachineEntryPreparationStarted;
+
+	private bool IsDollGrabMachineEntryPreparedInternal;
+
+	private string? DollGrabMachineEntryShortcutLockReason;
+
 	private static DollGrabMachineController? _Instance;
 
 	public bool IsGameplayReady => IsGameplayReadyInternal;
@@ -98,10 +366,175 @@ public class DollGrabMachineController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineController] 初始化", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] 初始化", default(ReadOnlySpan<(string, object)>));
 		DollGrabModel.Instance.LoadDollGrabMachineGlobalConfig();
 		((ControllerBase)this).PauseTick();
 		return true;
+	}
+
+	protected override bool OnClear()
+	{
+		CancelDollGrabMachineEntry(ActiveDollGrabMachineEntryId);
+		return true;
+	}
+
+	public int BeginDollGrabMachineEntry(int viewId)
+	{
+		CancelDollGrabMachineEntry(ActiveDollGrabMachineEntryId);
+		int num = (ActiveDollGrabMachineEntryId = ++DollGrabMachineEntrySerial);
+		DollGrabMachineEntryComponent = DollGrabMachineComponent;
+		DollGrabMachineEntryTokenSource = new CancellationTokenSource();
+		IsDollGrabMachineEntryPreparationStarted = false;
+		IsDollGrabMachineEntryPreparedInternal = false;
+		DollGrabMachineEntryShortcutLockReason = $"DollGrabMachineView.Entry.{viewId}.{num}";
+		InputManager.Instance.RegisterLockShortcutKeyReason(DollGrabMachineEntryShortcutLockReason);
+		SceneItemDollGrabMachineComponent? dollGrabMachineEntryComponent = DollGrabMachineEntryComponent;
+		if (dollGrabMachineEntryComponent != null && ((EntityComponent)dollGrabMachineEntryComponent).Valid)
+		{
+			DollGrabMachineEntryEntity = ((EntityComponent)DollGrabMachineEntryComponent).Entity;
+			EventSystem.Instance.AddWithTarget(DollGrabMachineEntryEntity, EEventName.OnSceneInteractionHideCompleted, OnDollGrabMachineEntryHidden);
+		}
+		return num;
+	}
+
+	[AsyncStateMachine(typeof(_003CPrepareDollGrabMachineEntryAsync_003Ed__47))]
+	public UniTask<bool> PrepareDollGrabMachineEntryAsync(int entryId)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CPrepareDollGrabMachineEntryAsync_003Ed__47 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
+		obj._003C_003E4__this = this;
+		obj.entryId = entryId;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CPrepareDollGrabMachineEntryAsync_003Ed__47>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	public bool IsDollGrabMachineEntryPrepared(int entryId)
+	{
+		SceneItemDollGrabMachineComponent dollGrabMachineEntryComponent = DollGrabMachineEntryComponent;
+		if (entryId != 0 && entryId == ActiveDollGrabMachineEntryId && IsDollGrabMachineEntryPreparedInternal)
+		{
+			CancellationTokenSource? dollGrabMachineEntryTokenSource = DollGrabMachineEntryTokenSource;
+			if (dollGrabMachineEntryTokenSource != null && !dollGrabMachineEntryTokenSource.IsCancellationRequested && dollGrabMachineEntryComponent != null && ((EntityComponent)dollGrabMachineEntryComponent).Valid && dollGrabMachineEntryComponent == DollGrabMachineComponent && dollGrabMachineEntryComponent.AreDollActorsInitialized && dollGrabMachineEntryComponent.AreDollCollisionsPrepared)
+			{
+				return DollGrabMachineEntryCollisionVersion == dollGrabMachineEntryComponent.CollisionPreparationVersion;
+			}
+		}
+		return false;
+	}
+
+	public bool CompleteDollGrabMachineEntry(int entryId, bool canContinue)
+	{
+		if (entryId == 0 || entryId != ActiveDollGrabMachineEntryId)
+		{
+			return false;
+		}
+		SceneItemDollGrabMachineComponent dollGrabMachineEntryComponent = DollGrabMachineEntryComponent;
+		bool flag = IsDollGrabMachineEntryPrepared(entryId);
+		bool flag2 = canContinue & flag;
+		ReleaseDollGrabMachineEntry(!flag2);
+		if (flag2)
+		{
+			return true;
+		}
+		if (dollGrabMachineEntryComponent != null && dollGrabMachineEntryComponent == DollGrabMachineComponent)
+		{
+			if (((EntityComponent)dollGrabMachineEntryComponent).Valid)
+			{
+				PreExitDollGrabMachine(EDollGrabMachineEndReason.Exception);
+			}
+			else
+			{
+				DollGrabMachineComponent = null;
+				ExitDollGrabMachine();
+			}
+			return true;
+		}
+		return false;
+	}
+
+	public void CancelDollGrabMachineEntry(int entryId)
+	{
+		if (entryId != 0 && entryId == ActiveDollGrabMachineEntryId)
+		{
+			ReleaseDollGrabMachineEntry(cancelPreparation: true);
+		}
+	}
+
+	private void OnDollGrabMachineEntryHidden()
+	{
+		IsDollGrabMachineEntryPreparedInternal = false;
+		SceneItemDollGrabMachineComponent dollGrabMachineEntryComponent = DollGrabMachineEntryComponent;
+		int dollGrabMachineEntryCollisionVersion = DollGrabMachineEntryCollisionVersion;
+		DollGrabMachineEntryCollisionVersion = -1;
+		if (dollGrabMachineEntryComponent != null && ((EntityComponent)dollGrabMachineEntryComponent).Valid && dollGrabMachineEntryCollisionVersion == dollGrabMachineEntryComponent.CollisionPreparationVersion)
+		{
+			dollGrabMachineEntryComponent.CancelDollCollisionPreparation();
+		}
+		DollGrabMachineEntryTokenSource?.Cancel();
+	}
+
+	private void ReleaseDollGrabMachineEntry(bool cancelPreparation)
+	{
+		SceneItemDollGrabMachineComponent dollGrabMachineEntryComponent = DollGrabMachineEntryComponent;
+		int dollGrabMachineEntryCollisionVersion = DollGrabMachineEntryCollisionVersion;
+		Entity dollGrabMachineEntryEntity = DollGrabMachineEntryEntity;
+		CancellationTokenSource dollGrabMachineEntryTokenSource = DollGrabMachineEntryTokenSource;
+		string dollGrabMachineEntryShortcutLockReason = DollGrabMachineEntryShortcutLockReason;
+		ActiveDollGrabMachineEntryId = 0;
+		DollGrabMachineEntryComponent = null;
+		DollGrabMachineEntryEntity = null;
+		DollGrabMachineEntryTokenSource = null;
+		DollGrabMachineEntryShortcutLockReason = null;
+		DollGrabMachineEntryCollisionVersion = -1;
+		IsDollGrabMachineEntryPreparationStarted = false;
+		IsDollGrabMachineEntryPreparedInternal = false;
+		if (dollGrabMachineEntryEntity != null)
+		{
+			EventSystem.Instance.RemoveWithTarget(dollGrabMachineEntryEntity, EEventName.OnSceneInteractionHideCompleted, OnDollGrabMachineEntryHidden);
+		}
+		if (dollGrabMachineEntryShortcutLockReason != null)
+		{
+			InputManager.Instance.RemoveLockShortcutKeyReason(dollGrabMachineEntryShortcutLockReason);
+		}
+		if (cancelPreparation)
+		{
+			if (dollGrabMachineEntryComponent != null && ((EntityComponent)dollGrabMachineEntryComponent).Valid && dollGrabMachineEntryCollisionVersion == dollGrabMachineEntryComponent.CollisionPreparationVersion)
+			{
+				dollGrabMachineEntryComponent.CancelDollCollisionPreparation();
+			}
+			dollGrabMachineEntryTokenSource?.Cancel();
+		}
+		dollGrabMachineEntryTokenSource?.Dispose();
+	}
+
+	private void AdjustDollGrabMachineEntryCamera(SceneItemDollGrabMachineComponent machineComponent, Action<bool> finishCallback)
+	{
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		BP_DollGrabMachineGlobalConfig_C dollGrabMachineGlobalConfig = DollGrabModel.Instance.DollGrabMachineGlobalConfig;
+		SceneItemActorComponent component = ((EntityComponent)machineComponent).Entity.GetComponent<SceneItemActorComponent>();
+		if (dollGrabMachineGlobalConfig == null || component == null)
+		{
+			finishCallback(obj: false);
+			return;
+		}
+		Vector commonTempVector = MathUtils.Instance.CommonTempVector;
+		FVector 相机位置 = dollGrabMachineGlobalConfig.相机位置;
+		commonTempVector.FromUeVector(ref 相机位置);
+		Rotator commonTempRotator = MathUtils.Instance.CommonTempRotator;
+		FRotator 相机旋转 = dollGrabMachineGlobalConfig.相机旋转;
+		commonTempRotator.FromUeRotator(ref 相机旋转);
+		DollGrabCameraConfig cameraInfo = new DollGrabCameraConfig(MathUtils.Instance.CommonTempVector, MathUtils.Instance.CommonTempRotator, dollGrabMachineGlobalConfig.淡入时间, dollGrabMachineGlobalConfig.淡出时间, dollGrabMachineGlobalConfig.关闭镜头碰撞, dollGrabMachineGlobalConfig.关闭镜头虚化, dollGrabMachineGlobalConfig.Fov);
+		DollGrabModel.Instance.ExecuteAdjustPlayerCamera(component, cameraInfo, "DollGrabMachineFixCamera", (ELevelEventState result) =>
+		{
+			finishCallback(result == ELevelEventState.Success);
+		});
 	}
 
 	public void RegisterDollGrabMachine(SceneItemDollGrabMachineComponent comp)
@@ -124,7 +557,7 @@ public class DollGrabMachineController : ControllerBase
 			}
 			if (DollGrabMachineComponentSet.Count == 0)
 			{
-				DollGrabModel.Instance.DollGrabClawSequence = null;
+				DollGrabModel.Instance.ResetDollGrabClawSequence();
 			}
 		}
 	}
@@ -142,20 +575,19 @@ public class DollGrabMachineController : ControllerBase
 		EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(config.TargetDollGrabMachineId);
 		if (!entityByPbDataId || !(Entity)(object)entityByPbDataId.Entity)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[StartDollGrabMachine] 娃娃机实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)config.TargetDollGrabMachineId)));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[StartDollGrabMachine] 娃娃机实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)config.TargetDollGrabMachineId)));
 			return;
 		}
 		DollGrabMachineComponent = ((Entity)entityByPbDataId.Entity).GetComponent<SceneItemDollGrabMachineComponent>();
 		if (DollGrabMachineComponent == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[StartDollGrabMachine] 娃娃机实体没有SceneItemDollGrabMachineComponent组件", new ReadOnlySpan<(string, object)>(("entityId", (object)config.TargetDollGrabMachineId)));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[StartDollGrabMachine] 娃娃机实体没有SceneItemDollGrabMachineComponent组件", new ReadOnlySpan<(string, object)>(("entityId", (object)config.TargetDollGrabMachineId)));
 			return;
 		}
 		if (!EventSystem.Instance.HasWithTarget<ERemoveEntityType, EntityHandle>(entityByPbDataId, EEventName.RemoveEntity, OnDollGrabEntityDestroy))
 		{
 			EventSystem.Instance.AddWithTarget<ERemoveEntityType, EntityHandle>(entityByPbDataId, EEventName.RemoveEntity, OnDollGrabEntityDestroy);
 		}
-		DollGrabMachineComponent.StartDissolve();
 		TsInteractionUtils.RegisterOpenViewName(EUiViewName.DollGrabMachineView);
 		if (IsEndlessMode && GuideController.Instance.TryStartGuide(34303))
 		{
@@ -201,34 +633,81 @@ public class DollGrabMachineController : ControllerBase
 
 	private void StartDollGrabMachineInternal()
 	{
+		if (!IsInCountdownInternal || IsRequesting)
+		{
+			return;
+		}
+		SceneItemDollGrabMachineComponent? dollGrabMachineComponent = DollGrabMachineComponent;
+		if (dollGrabMachineComponent == null || !((EntityComponent)dollGrabMachineComponent).Valid || !DollGrabMachineComponent.AreDollActorsInitialized || !DollGrabMachineComponent.AreDollCollisionsPrepared)
+		{
+			return;
+		}
+		SceneItemDollGrabMachineComponent machineComponent = DollGrabMachineComponent;
+		int collisionPreparationVersion = machineComponent.CollisionPreparationVersion;
 		DollGarbStartRequest val = DollGarbStartRequest.Create();
 		val.EntityIncId = ((EntityComponent)DollGrabMachineComponent).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
+		long entityIncId = val.EntityIncId;
 		IsRequesting = true;
 		IsInCountdownInternal = false;
-		Net.Instance.Call((ERequestMessageId)25749, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19234, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
-			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0007: Expected Obj, but got Unknown
-			//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-			DollGarbStartResponse val2 = (DollGarbStartResponse)msg;
-			IsRequesting = false;
-			if (val2 != null)
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001b: Expected Obj, but got Unknown
+			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			if (DollGrabMachineComponent == machineComponent)
 			{
-				if ((int)val2.ErrorCode != 0)
+				DollGarbStartResponse val2 = (DollGarbStartResponse)msg;
+				IsRequesting = false;
+				if (!((EntityComponent)machineComponent).Valid)
 				{
-					Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[StartDollGrabMachine] 开启玩法请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
-				}
-				else
-				{
-					IsGameplayReadyInternal = true;
-					DollGrabMachineComponent.OnStartDollGrabMachine();
-					RemainingTimeInternal = DollGrabMachineComponent.TimeLimit * 1000f;
-					RemainingTimeLimitInternal = RemainingTimeInternal;
-					UiManager.Instance.OpenView(EUiViewName.DollGrabFloatCountDownView);
-					if (!EventSystem.Instance.Has<float>(EEventName.OnDollGrabMachineRemainingTimeAdd, OnAddRemainingTime))
+					if (val2 != null && (int)val2.ErrorCode == 0)
 					{
-						EventSystem.Instance.Add<float>(EEventName.OnDollGrabMachineRemainingTimeAdd, OnAddRemainingTime);
+						DollGrabStopRequest val3 = DollGrabStopRequest.Create();
+						val3.EntityIncId = entityIncId;
+						Net.Instance.Call((ERequestMessageId)22915, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? stopMsg, CallbackStatus? stopRpcId) =>
+						{
+							//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+							//IL_0007: Expected Obj, but got Unknown
+							//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+							//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+							DollGrabStopResponse val4 = (DollGrabStopResponse)stopMsg;
+							if (val4 == null || (int)val4.ErrorCode != 0)
+							{
+								Log instance = Log.Instance;
+								(string, object) reference = ("errorCode", (val4 != null) ? new Nullable(val4.ErrorCode) : ((Nullable)null));
+								instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] 实体销毁后的开局请求收尾失败", new ReadOnlySpan<(string, object)>(in reference));
+							}
+						}), 0);
+					}
+					DollGrabMachineComponent = null;
+					IsInCountdownInternal = false;
+					IsCachePreExitReason = null;
+					ExitDollGrabMachine();
+				}
+				else if (val2 != null)
+				{
+					if ((int)val2.ErrorCode != 0)
+					{
+						Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[StartDollGrabMachine] 开启玩法请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
+					}
+					else if (!machineComponent.AreDollActorsInitialized || !machineComponent.AreDollCollisionsPrepared || collisionPreparationVersion != machineComponent.CollisionPreparationVersion || IsCachePreExitReason.HasValue)
+					{
+						IsInCountdownInternal = true;
+						PreExitDollGrabMachine(EDollGrabMachineEndReason.Exception);
+					}
+					else
+					{
+						IsGameplayReadyInternal = true;
+						DollGrabMachineComponent.OnStartDollGrabMachine();
+						RemainingTimeInternal = DollGrabMachineComponent.TimeLimit * 1000f;
+						RemainingTimeLimitInternal = RemainingTimeInternal;
+						UiManager.Instance.OpenView(EUiViewName.DollGrabFloatCountDownView);
+						if (!EventSystem.Instance.Has<float>(EEventName.OnDollGrabMachineRemainingTimeAdd, OnAddRemainingTime))
+						{
+							EventSystem.Instance.Add<float>(EEventName.OnDollGrabMachineRemainingTimeAdd, OnAddRemainingTime);
+						}
 					}
 				}
 			}
@@ -396,14 +875,19 @@ public class DollGrabMachineController : ControllerBase
 
 	public void OnClickStart()
 	{
-		if (IsRequesting || DollGrabMachineComponent == null)
+		if (IsRequesting)
+		{
+			return;
+		}
+		SceneItemDollGrabMachineComponent? dollGrabMachineComponent = DollGrabMachineComponent;
+		if (dollGrabMachineComponent == null || !((EntityComponent)dollGrabMachineComponent).Valid || !DollGrabMachineComponent.AreDollActorsInitialized || !DollGrabMachineComponent.AreDollCollisionsPrepared)
 		{
 			return;
 		}
 		DollGarbInsertCoinRequest val = DollGarbInsertCoinRequest.Create();
 		val.EntityIncId = ((EntityComponent)DollGrabMachineComponent).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 		IsRequesting = true;
-		Net.Instance.Call((ERequestMessageId)28609, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28054, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -430,11 +914,11 @@ public class DollGrabMachineController : ControllerBase
 							} }
 						};
 						ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-						Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[StartDollGrabMachine] 玩家贝币不足", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[StartDollGrabMachine] 玩家贝币不足", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[StartDollGrabMachine] 开启玩法请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
+						Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[StartDollGrabMachine] 开启玩法请求失败", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
 					}
 				}
 				else
@@ -484,7 +968,7 @@ public class DollGrabMachineController : ControllerBase
 			IsRequesting = true;
 			DollGrabPauseEndRequest val = DollGrabPauseEndRequest.Create();
 			val.EntityIncId = ((EntityComponent)DollGrabMachineComponent).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
-			Net.Instance.Call((ERequestMessageId)15196, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)26393, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -496,7 +980,7 @@ public class DollGrabMachineController : ControllerBase
 				{
 					if ((int)val2.ErrorCode != 0)
 					{
-						Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
+						Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
 					}
 					else
 					{
@@ -517,7 +1001,7 @@ public class DollGrabMachineController : ControllerBase
 			DollGrabStopRequest val2 = DollGrabStopRequest.Create();
 			val2.EntityIncId = ((EntityComponent)DollGrabMachineComponent).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 			IsRequesting = true;
-			Net.Instance.Call((ERequestMessageId)18186, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)22915, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -529,7 +1013,7 @@ public class DollGrabMachineController : ControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[OnClickEsc] Proto_DollGrabStopRequest", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.ErrorCode)));
+						Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[OnClickEsc] Proto_DollGrabStopRequest", new ReadOnlySpan<(string, object)>(("errorCode", (object)val3.ErrorCode)));
 					}
 					EventSystem.Instance.Emit(EEventName.OnDollGrabMachineEnd, reason);
 					DollGrabMachineComponent?.OnStopDollGrabMachine(val3);
@@ -553,6 +1037,8 @@ public class DollGrabMachineController : ControllerBase
 
 	public void ExitDollGrabMachine()
 	{
+		CancelDollGrabMachineEntry(ActiveDollGrabMachineEntryId);
+		DollGrabMachineComponent?.CancelDollCollisionPreparation();
 		if (EventSystem.Instance.Has<float>(EEventName.OnDollGrabMachineRemainingTimeAdd, OnAddRemainingTime))
 		{
 			EventSystem.Instance.Remove<float>(EEventName.OnDollGrabMachineRemainingTimeAdd, OnAddRemainingTime);
@@ -616,7 +1102,7 @@ public class DollGrabMachineController : ControllerBase
 		IsRequesting = true;
 		DollGrabPauseStartRequest val = DollGrabPauseStartRequest.Create();
 		val.EntityIncId = ((EntityComponent)DollGrabMachineComponent).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
-		Net.Instance.Call((ERequestMessageId)16209, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17644, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -628,7 +1114,7 @@ public class DollGrabMachineController : ControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[PauseDollGrabMachine] Proto_DollGrabPauseStartRequest fail", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[PauseDollGrabMachine] Proto_DollGrabPauseStartRequest fail", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
 				}
 				else
 				{
@@ -666,7 +1152,7 @@ public class DollGrabMachineController : ControllerBase
 		IsRequesting = true;
 		DollGrabPauseEndRequest val = DollGrabPauseEndRequest.Create();
 		val.EntityIncId = ((EntityComponent)DollGrabMachineComponent).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
-		Net.Instance.Call((ERequestMessageId)15196, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26393, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -678,7 +1164,7 @@ public class DollGrabMachineController : ControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[PauseDollGrabMachine] Proto_DollGrabPauseEndRequest fail", new ReadOnlySpan<(string, object)>(("errorCode", (object)val2.ErrorCode)));
 				}
 				else
 				{
@@ -832,7 +1318,7 @@ public class DollGrabMachineController : ControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 绑定 播放", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 绑定 播放", default(ReadOnlySpan<(string, object)>));
 		TArray<AActor> val = new TArray<AActor>();
 		val.Add((AActor)(object)DollGrabMachineComponent.MainDollActor);
 		DollGrabMachineComponent.ToggleShowMainDollActor(toggle: true, canClear: false);
@@ -854,14 +1340,14 @@ public class DollGrabMachineController : ControllerBase
 		if (dollGrabMachineGlobalConfig != null && dollGrabMachineGlobalConfig.黑幕持续时间 > 0f)
 		{
 			TimerSystemInstance instance = TimerSystem.Instance;
-			TTimerAction val2 = _003C_003Ec._003C_003E9__68_0;
+			TTimerAction val2 = _003C_003Ec._003C_003E9__86_0;
 			if (val2 == null)
 			{
 				TTimerAction val3 = (float _) =>
 				{
 					LevelLoadingController.Instance.CloseLoading(ELoadingReason.SimpleLevelSequence, "SimpleLevelSequenceProcess", null, DollGrabModel.Instance.DollGrabMachineGlobalConfig?.黑幕淡出时间 ?? 0f);
 				};
-				_003C_003Ec._003C_003E9__68_0 = val3;
+				_003C_003Ec._003C_003E9__86_0 = val3;
 				val2 = val3;
 			}
 			instance.Delay(val2, dollGrabMachineGlobalConfig.黑幕持续时间 * 1000f, (Stat)null, (string)null, true, 1f);
@@ -888,7 +1374,7 @@ public class DollGrabMachineController : ControllerBase
 
 	private void OnFinishShowGrabSequence()
 	{
-		Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 播放结束", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 播放结束", default(ReadOnlySpan<(string, object)>));
 		LevelLoadingController.Instance.OpenLoading(ELoadingReason.SimpleLevelSequence, ELoadingPerform.CameraFade, "SimpleLevelSequenceProcess", () =>
 		{
 			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
@@ -921,7 +1407,7 @@ public class DollGrabMachineController : ControllerBase
 
 	private void OnCompleterShowGrabSequence()
 	{
-		Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 关闭退出黑幕", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "[DollGrabMachineController] OnStartShowGrabSequenceInternal 关闭退出黑幕", default(ReadOnlySpan<(string, object)>));
 		DollGrabMachineComponent = null;
 		CameraController.Instance.MainModel.SceneCamera.DisplayComponent.SetUiActive(isActive: true);
 	}
@@ -931,7 +1417,7 @@ public class DollGrabMachineController : ControllerBase
 		if (isMyTeam && groupType == ETeamGroupType.Battle && state == ETeamLivingState.Dead)
 		{
 			PreExitDollGrabMachine(EDollGrabMachineEndReason.Exception);
-			Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "OnTeamLivingStateChange 角色死亡，关闭抓娃娃机", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "OnTeamLivingStateChange 角色死亡，关闭抓娃娃机", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -939,7 +1425,7 @@ public class DollGrabMachineController : ControllerBase
 	{
 		if ((object)handle.Entity == ((EntityComponent)DollGrabMachineComponent).Entity)
 		{
-			Log.Instance.Info((ELogModule)338, (ELogAuthor)94, "OnDollGrabEntityDestroy 实体销毁，关闭抓娃娃机", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)341, (ELogAuthor)94, "OnDollGrabEntityDestroy 实体销毁，关闭抓娃娃机", default(ReadOnlySpan<(string, object)>));
 			Instance.PreExitDollGrabMachine(EDollGrabMachineEndReason.Exception);
 			EventSystem.Instance.RemoveWithTarget<ERemoveEntityType, EntityHandle>(handle, EEventName.RemoveEntity, OnDollGrabEntityDestroy);
 		}

@@ -34,11 +34,6 @@ public struct IPreGenderCondtion : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPreGenderCondtion GetRootAsIPreGenderCondtion(ByteBuffer _bb)
 	{
 		return GetRootAsIPreGenderCondtion(_bb, default);
@@ -60,60 +55,5 @@ public struct IPreGenderCondtion : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPreGenderCondtion> CreateIPreGenderCondtion(FlatBufferBuilder builder, EAccessQuestCondition Type = EAccessQuestCondition.ExploreLevel, EGender Gender = EGender.M)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddGender(builder, Gender);
-		AddType(builder, Type);
-		return EndIPreGenderCondtion(builder);
-	}
-
-	public static void StartIPreGenderCondtion(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAccessQuestCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddGender(FlatBufferBuilder builder, EGender gender)
-	{
-		builder.AddByte(1, (byte)gender, (byte)0);
-	}
-
-	public static Offset<IPreGenderCondtion> EndIPreGenderCondtion(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPreGenderCondtion>(builder.EndTable());
-	}
-
-	public IPreGenderCondtionT UnPack()
-	{
-		IPreGenderCondtionT preGenderCondtionT = new IPreGenderCondtionT();
-		UnPackTo(preGenderCondtionT);
-		return preGenderCondtionT;
-	}
-
-	public void UnPackTo(IPreGenderCondtionT _o)
-	{
-		_o.Type = Type;
-		_o.Gender = Gender;
-	}
-
-	public static Offset<IPreGenderCondtion> Pack(FlatBufferBuilder builder, IPreGenderCondtionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPreGenderCondtion(builder, _o.Type, _o.Gender);
 	}
 }

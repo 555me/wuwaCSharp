@@ -16,8 +16,7 @@ public static class EExecClientBattleActionTypeExtensions
 			EExecClientBattleActionType.ChangeAnimalEmotionBubble => "ChangeAnimalEmotionBubble", 
 			EExecClientBattleActionType.MonsterNpcInteract => "MonsterNpcInteract", 
 			EExecClientBattleActionType.RoboSoldierSpecialHookSkill => "RoboSoldierSpecialHookSkill", 
-			EExecClientBattleActionType.AssistCharacterMoveToPoint => "AssistCharacterMoveToPoint", 
-			EExecClientBattleActionType.AssistCharacterStopMoveToPoint => "AssistCharacterStopMoveToPoint", 
+			EExecClientBattleActionType.SetMonsterMoveWithSpline => "SetMonsterMoveWithSpline", 
 			EExecClientBattleActionType.MechExecute => "MechExecute", 
 			_ => value.ToString(), 
 		};
@@ -65,11 +64,8 @@ public static class EExecClientBattleActionTypeExtensions
 		case "RoboSoldierSpecialHookSkill":
 			value = EExecClientBattleActionType.RoboSoldierSpecialHookSkill;
 			return true;
-		case "AssistCharacterMoveToPoint":
-			value = EExecClientBattleActionType.AssistCharacterMoveToPoint;
-			return true;
-		case "AssistCharacterStopMoveToPoint":
-			value = EExecClientBattleActionType.AssistCharacterStopMoveToPoint;
+		case "SetMonsterMoveWithSpline":
+			value = EExecClientBattleActionType.SetMonsterMoveWithSpline;
 			return true;
 		case "MechExecute":
 			value = EExecClientBattleActionType.MechExecute;
@@ -82,16 +78,12 @@ public static class EExecClientBattleActionTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[11]
-		{
-			"SendTagEventToControlCharacter", "TriggerHookPointSkill", "TriggerMotorSkill", "FollowShooterSkill", "GroupAiCommunicate", "ChangeAnimalEmotionBubble", "MonsterNpcInteract", "RoboSoldierSpecialHookSkill", "AssistCharacterMoveToPoint", "AssistCharacterStopMoveToPoint",
-			"MechExecute"
-		};
+		return new string[10] { "SendTagEventToControlCharacter", "TriggerHookPointSkill", "TriggerMotorSkill", "FollowShooterSkill", "GroupAiCommunicate", "ChangeAnimalEmotionBubble", "MonsterNpcInteract", "RoboSoldierSpecialHookSkill", "SetMonsterMoveWithSpline", "MechExecute" };
 	}
 
 	public static EExecClientBattleActionType[] GetValues()
 	{
-		return new EExecClientBattleActionType[11]
+		return new EExecClientBattleActionType[10]
 		{
 			EExecClientBattleActionType.SendTagEventToControlCharacter,
 			EExecClientBattleActionType.TriggerHookPointSkill,
@@ -101,18 +93,13 @@ public static class EExecClientBattleActionTypeExtensions
 			EExecClientBattleActionType.ChangeAnimalEmotionBubble,
 			EExecClientBattleActionType.MonsterNpcInteract,
 			EExecClientBattleActionType.RoboSoldierSpecialHookSkill,
-			EExecClientBattleActionType.AssistCharacterMoveToPoint,
-			EExecClientBattleActionType.AssistCharacterStopMoveToPoint,
+			EExecClientBattleActionType.SetMonsterMoveWithSpline,
 			EExecClientBattleActionType.MechExecute
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[11]
-		{
-			"SendTagEventToControlCharacter", "TriggerHookPointSkill", "TriggerMotorSkill", "FollowShooterSkill", "GroupAiCommunicate", "ChangeAnimalEmotionBubble", "MonsterNpcInteract", "RoboSoldierSpecialHookSkill", "AssistCharacterMoveToPoint", "AssistCharacterStopMoveToPoint",
-			"MechExecute"
-		};
+		return new string[10] { "SendTagEventToControlCharacter", "TriggerHookPointSkill", "TriggerMotorSkill", "FollowShooterSkill", "GroupAiCommunicate", "ChangeAnimalEmotionBubble", "MonsterNpcInteract", "RoboSoldierSpecialHookSkill", "SetMonsterMoveWithSpline", "MechExecute" };
 	}
 }

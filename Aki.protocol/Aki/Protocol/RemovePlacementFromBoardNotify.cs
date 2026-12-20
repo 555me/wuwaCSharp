@@ -11,11 +11,11 @@ public sealed class RemovePlacementFromBoardNotify : IMessage<RemovePlacementFro
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BoardEntityConfigIdFieldNumber = 9;
+	public const int BoardEntityConfigIdFieldNumber = 12;
 
 	private int boardEntityConfigId_;
 
-	public const int GridInfoFieldNumber = 1;
+	public const int GridInfoFieldNumber = 2;
 
 	private OccupiedBoardGridInfo gridInfo_;
 
@@ -153,12 +153,12 @@ public sealed class RemovePlacementFromBoardNotify : IMessage<RemovePlacementFro
 	{
 		if (gridInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)GridInfo);
 		}
 		if (BoardEntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(BoardEntityConfigId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RemovePlacementFromBoardNotify : IMessage<RemovePlacementFro
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 18u:
 				if (gridInfo_ == null)
 				{
 					GridInfo = new OccupiedBoardGridInfo();
 				}
 				input.ReadMessage((IMessage)(object)GridInfo);
 				break;
-			case 72u:
+			case 96u:
 				BoardEntityConfigId = input.ReadInt32();
 				break;
 			}

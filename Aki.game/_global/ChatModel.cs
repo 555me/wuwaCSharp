@@ -150,7 +150,7 @@ public class ChatModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("chatUniqueId", uniqueId);
 		buffer[1] = ("fromContentUniqueId", earliestHistoryContentUniqueId);
-		instance.Info((ELogModule)151, (ELogAuthor)5, "===目前暂时屏蔽聊天本地缓存的请求===", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)154, (ELogAuthor)5, "===目前暂时屏蔽聊天本地缓存的请求===", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void AddChatRowData(int senderPlayerId, string chatContentText, ChatContentType chatContentType, bool isOfflineMassage, EChatRoomType contentChatRoomType, double timeStamp, int? targetPlayerId = null, string? senderPlayerName = null, int? senderPlayerIcon = null, bool bCheckLength = true)
@@ -185,7 +185,7 @@ public class ChatModel : ModelBase
 
 	public void DeletePrivateChat(int playerId)
 	{
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "[ChatDebug]删除主界面聊天数据", new ReadOnlySpan<(string, object)>(("playerId", (object)playerId)));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "[ChatDebug]删除主界面聊天数据", new ReadOnlySpan<(string, object)>(("playerId", (object)playerId)));
 		for (int i = 0; i < ChatRowDataList.Count; i++)
 		{
 			if (ChatRowDataList[i].TargetPlayerId == playerId)
@@ -198,7 +198,7 @@ public class ChatModel : ModelBase
 
 	public void DeleteTeamChat()
 	{
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "[ChatDebug]删除主界面队伍聊天数据", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "[ChatDebug]删除主界面队伍聊天数据", default(ReadOnlySpan<(string, object)>));
 		for (int i = 0; i < ChatRowDataList.Count; i++)
 		{
 			ChatRowData chatRowData = ChatRowDataList[i];
@@ -242,7 +242,7 @@ public class ChatModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("chatRoomType", chatRoomType);
 		buffer[1] = ("chatRowDataListLength", ChatRowDataList.Count);
-		instance.Info((ELogModule)151, (ELogAuthor)5, "[ChatDebug]删除主界面聊天数据---开始", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)154, (ELogAuthor)5, "[ChatDebug]删除主界面聊天数据---开始", (ReadOnlySpan<(string, object)>)buffer);
 		List<int> list = new List<int>();
 		for (int i = 0; i < ChatRowDataList.Count; i++)
 		{
@@ -251,7 +251,7 @@ public class ChatModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Content", chatRowData.Content);
 			buffer2[1] = ("TimeStamp", chatRowData.TimeStamp);
-			instance2.Info((ELogModule)151, (ELogAuthor)5, "[ChatDebug]删除主界面聊天数据---打印当前聊天记录", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)154, (ELogAuthor)5, "[ChatDebug]删除主界面聊天数据---打印当前聊天记录", (ReadOnlySpan<(string, object)>)buffer2);
 			if (Array.IndexOf(chatRoomType, chatRowData.ContentChatRoomType) >= 0)
 			{
 				list.Add(i);
@@ -265,7 +265,7 @@ public class ChatModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 		buffer3[0] = ("removeIndexList", list);
 		buffer3[1] = ("chatRowDataListLength", ChatRowDataList.Count);
-		instance3.Info((ELogModule)151, (ELogAuthor)5, "[ChatDebug]删除主界面聊天数据---结束", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)154, (ELogAuthor)5, "[ChatDebug]删除主界面聊天数据---结束", (ReadOnlySpan<(string, object)>)buffer3);
 	}
 
 	private void ShiftChatRowData()
@@ -347,7 +347,7 @@ public class ChatModel : ModelBase
 	public void JoinChatRoom(ChatRoom chatRoom)
 	{
 		SetChatRoomRedDot(chatRoom, bVisible: false);
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, " 加入聊天室", new ReadOnlySpan<(string, object)>(("UniqueId", (object)chatRoom.GetUniqueId())));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, " 加入聊天室", new ReadOnlySpan<(string, object)>(("UniqueId", (object)chatRoom.GetUniqueId())));
 		if (chatRoom.GetIsOpen())
 		{
 			CurrentChatRoom = chatRoom;
@@ -357,7 +357,7 @@ public class ChatModel : ModelBase
 		{
 			if (!privateChatRoom.CanChat())
 			{
-				Log.Instance.Info((ELogModule)151, (ELogAuthor)5, " 加入私人聊天室时，对应好友在黑名单或不在好友列表中，无法加入聊天室", new ReadOnlySpan<(string, object)>(("UniqueId", (object)chatRoom.GetUniqueId())));
+				Log.Instance.Info((ELogModule)154, (ELogAuthor)5, " 加入私人聊天室时，对应好友在黑名单或不在好友列表中，无法加入聊天室", new ReadOnlySpan<(string, object)>(("UniqueId", (object)chatRoom.GetUniqueId())));
 				return;
 			}
 			CurrentChatRoom = chatRoom;
@@ -386,7 +386,7 @@ public class ChatModel : ModelBase
 		if (privateChatRoom2 != null)
 		{
 			privateChatRoom2.Reset();
-			Log.Instance.Info((ELogModule)151, (ELogAuthor)5, " 删除私人聊天室", new ReadOnlySpan<(string, object)>(("PlayerId", (object)targetPlayerId)));
+			Log.Instance.Info((ELogModule)154, (ELogAuthor)5, " 删除私人聊天室", new ReadOnlySpan<(string, object)>(("PlayerId", (object)targetPlayerId)));
 			PrivateChatRoomMap.Remove(targetPlayerId);
 			EventSystem.Instance.Emit(EEventName.OnRemovePrivateChatRoom, targetPlayerId);
 		}
@@ -402,7 +402,7 @@ public class ChatModel : ModelBase
 		if (privateChatRoom2 != null)
 		{
 			privateChatRoom2.Close();
-			Log.Instance.Info((ELogModule)151, (ELogAuthor)5, " 关闭私人聊天室", new ReadOnlySpan<(string, object)>(("PlayerId", (object)targetPlayerId)));
+			Log.Instance.Info((ELogModule)154, (ELogAuthor)5, " 关闭私人聊天室", new ReadOnlySpan<(string, object)>(("PlayerId", (object)targetPlayerId)));
 			EventSystem.Instance.Emit(EEventName.OnClosePrivateChatRoom, targetPlayerId);
 		}
 	}
@@ -412,7 +412,7 @@ public class ChatModel : ModelBase
 		if (!privateChatRoom.GetIsOpen())
 		{
 			int targetPlayerId = privateChatRoom.GetTargetPlayerId();
-			Log.Instance.Info((ELogModule)151, (ELogAuthor)5, " 请求打开私人聊天室", new ReadOnlySpan<(string, object)>(("PlayerId", (object)targetPlayerId)));
+			Log.Instance.Info((ELogModule)154, (ELogAuthor)5, " 请求打开私人聊天室", new ReadOnlySpan<(string, object)>(("PlayerId", (object)targetPlayerId)));
 			privateChatRoom.Open();
 			ChatController.Instance.PrivateChatHistoryRequest(targetPlayerId);
 			SetChatRoomRedDot(privateChatRoom, bVisible: true);
@@ -424,7 +424,7 @@ public class ChatModel : ModelBase
 	{
 		if (!chatRoom.GetIsOpen())
 		{
-			Log.Instance.Info((ELogModule)151, (ELogAuthor)5, " 请求打开队伍/联机聊天室 ", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)154, (ELogAuthor)5, " 请求打开队伍/联机聊天室 ", default(ReadOnlySpan<(string, object)>));
 			chatRoom.Open();
 			SetChatRoomRedDot(chatRoom, bVisible: true);
 			EventSystem.Instance.Emit(EEventName.OnOpenChatRoom, chatRoom);

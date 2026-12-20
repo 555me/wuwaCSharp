@@ -53,7 +53,7 @@ public class NavigationSelectableCreator : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("节点名", (val2 != null) ? val2.displayName : null);
 			buffer[1] = ("节点路径", LguiUtil.Instance.GetActorFullPath((AActor?)(object)actor2));
-			instance.Error((ELogModule)149, (ELogAuthor)108, "监听组件挂载节点获取不到交互组件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)152, (ELogAuthor)108, "监听组件挂载节点获取不到交互组件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return val;
 	}

@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using AkiClient.Game.Aki.Core;
 using CSharpScript.Launcher.BaseConfig;
+using CSharpScript.Launcher.DiffPatch.Data;
 using CSharpScript.Launcher.DiffPatch.Procedure;
 using CSharpScript.Launcher.DiffPatch.Update;
 using CSharpScript.Launcher.Download;
@@ -27,7 +28,6 @@ using CSharpScript.Typing;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Launcher;
 
@@ -296,6 +296,8 @@ public class HotPatch : Singleton
 
 		public HotFixManager hotFixViewManager;
 
+		public ShaderReadinessCoordinator shaderCoordinator;
+
 		internal void _003CProcessLineDiff_003Eb__0(ETier oldTier, ETier newTier)
 		{
 			_003C_003E4__this.ApplyTierChange(oldTier, newTier);
@@ -329,6 +331,19 @@ public class HotPatch : Singleton
 			obj._003C_003E1__state = -1;
 			obj._003C_003Et__builder.Start<_003C_003CProcessLineDiff_003Eb__2_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
+		}
+
+		internal UniTask _003CProcessLineDiff_003Eb__6(DiffUpdate update, bool isLauncher)
+		{
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			shaderCoordinator?.AddAnalyzedTargets(update);
+			if (!isLauncher && shaderCoordinator != null)
+			{
+				shaderCoordinator.RegisterOnce(UKuroLauncherLibrary.GetAppVersion());
+				UniTaskExtensions.Forget(HotPatchLogReport.Instance.ReportEarlyShaderCompileStart());
+			}
+			return UniTask.CompletedTask;
 		}
 	}
 
@@ -608,406 +623,446 @@ public class HotPatch : Singleton
 
 		private DiffUpdate _003ClauncherDiff_003E5__10;
 
-		private bool _003ClauncherNeedRestart_003E5__11;
+		private bool _003CenableShaderEarlyCompile_003E5__11;
 
-		private bool _003CbRepairLangMountFile_003E5__12;
+		private bool _003ClauncherNeedRestart_003E5__12;
 
-		private DiffUpdate _003CresourceDiff_003E5__13;
+		private bool _003CbRepairLangMountFile_003E5__13;
+
+		private DiffUpdate _003CresourceDiff_003E5__14;
+
+		private bool _003CneedRestart_003E5__15;
 
 		private Awaiter _003C_003Eu__1;
 
 		private Awaiter<bool> _003C_003Eu__2;
 
-		private bool _003CbIsWinAutoRestartPlatform_003E5__14;
+		private bool _003CbIsWinAutoRestartPlatform_003E5__16;
+
+		private Awaiter<EKuroShaderReadinessState> _003C_003Eu__3;
 
 		private void MoveNext()
 		{
-			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0272: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0384: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0389: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0391: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0475: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0482: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04ff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0575: Unknown result type (might be due to invalid IL or missing references)
-			//IL_057a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0582: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0950: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0955: Unknown result type (might be due to invalid IL or missing references)
-			//IL_095d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0286: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0390: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0395: Unknown result type (might be due to invalid IL or missing references)
+			//IL_039d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0404: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0481: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0486: Unknown result type (might be due to invalid IL or missing references)
+			//IL_048e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0503: Unknown result type (might be due to invalid IL or missing references)
+			//IL_050b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0581: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0586: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_095c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0961: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0969: Unknown result type (might be due to invalid IL or missing references)
 			//IL_09cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0c18: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0c1d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09d8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0c25: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0d73: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0d78: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0c2a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0c32: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0d80: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0ec3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0ec8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d85: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d8d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0ed0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1059: Unknown result type (might be due to invalid IL or missing references)
-			//IL_105e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0ed5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0edd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_1066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_10c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_10cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_106b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1073: Unknown result type (might be due to invalid IL or missing references)
 			//IL_10d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_11f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_11fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_10d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_10e1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_1203: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1346: Unknown result type (might be due to invalid IL or missing references)
-			//IL_134b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1208: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1210: Unknown result type (might be due to invalid IL or missing references)
 			//IL_1353: Unknown result type (might be due to invalid IL or missing references)
-			//IL_13bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_13c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1358: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1360: Unknown result type (might be due to invalid IL or missing references)
 			//IL_13c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_154d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1552: Unknown result type (might be due to invalid IL or missing references)
-			//IL_155a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_15bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_15c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_15ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_174a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_174f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1757: Unknown result type (might be due to invalid IL or missing references)
-			//IL_17dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_17e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_17ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1870: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1875: Unknown result type (might be due to invalid IL or missing references)
-			//IL_187d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_195d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1962: Unknown result type (might be due to invalid IL or missing references)
-			//IL_196a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_19d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_19d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_19e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b83: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b88: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b90: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1bf3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1bf8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1c00: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d75: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d7a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d82: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1fc1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1fc6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1fce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_20a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_20ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_20b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_222d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2232: Unknown result type (might be due to invalid IL or missing references)
-			//IL_223a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_229b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_22a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_22a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_23c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_23ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_23d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_24c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_24c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_24d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_258b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2590: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2598: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2617: Unknown result type (might be due to invalid IL or missing references)
-			//IL_261c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2624: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0163: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_097f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0984: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0988: Unknown result type (might be due to invalid IL or missing references)
-			//IL_098d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1088: Unknown result type (might be due to invalid IL or missing references)
-			//IL_108d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1091: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_157e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1583: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1587: Unknown result type (might be due to invalid IL or missing references)
-			//IL_158c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1831: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1836: Unknown result type (might be due to invalid IL or missing references)
-			//IL_183a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_183f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1bb4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1bb9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1bbd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1bc2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_225c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2261: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2265: Unknown result type (might be due to invalid IL or missing references)
-			//IL_226a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2484: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2489: Unknown result type (might be due to invalid IL or missing references)
-			//IL_248d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2492: Unknown result type (might be due to invalid IL or missing references)
-			//IL_25d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_25dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_25e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_25e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0911: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0916: Unknown result type (might be due to invalid IL or missing references)
-			//IL_091a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_091f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0d34: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0d39: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0d3d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0d42: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0e84: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0e89: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0e8d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0e92: Unknown result type (might be due to invalid IL or missing references)
-			//IL_11b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_11bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_11c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_11c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_101a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_101f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1023: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1028: Unknown result type (might be due to invalid IL or missing references)
-			//IL_10ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_10ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_150e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1513: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1517: Unknown result type (might be due to invalid IL or missing references)
-			//IL_151c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_137d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1382: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1386: Unknown result type (might be due to invalid IL or missing references)
-			//IL_138b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_15a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_15a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_179e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_17a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_17a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_17ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1855: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1857: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1994: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1999: Unknown result type (might be due to invalid IL or missing references)
-			//IL_199d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_19a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1bd8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1bda: Unknown result type (might be due to invalid IL or missing references)
-			//IL_21ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_21f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_21f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_21fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2280: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2282: Unknown result type (might be due to invalid IL or missing references)
-			//IL_24a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_24aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_25fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_25fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0346: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0354: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0537: Unknown result type (might be due to invalid IL or missing references)
-			//IL_053c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0540: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0545: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0935: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0937: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0d58: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0d5a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0ea8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0eaa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_11db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_11dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_103e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1040: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1532: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1534: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1307: Unknown result type (might be due to invalid IL or missing references)
-			//IL_130c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1310: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1315: Unknown result type (might be due to invalid IL or missing references)
-			//IL_13a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_13a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_170b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1710: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1714: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1719: Unknown result type (might be due to invalid IL or missing references)
-			//IL_17c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_17c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_191e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1923: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1927: Unknown result type (might be due to invalid IL or missing references)
-			//IL_192c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_19b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_19ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_238a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_238f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2393: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2398: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2212: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2214: Unknown result type (might be due to invalid IL or missing references)
-			//IL_254c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2551: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2555: Unknown result type (might be due to invalid IL or missing references)
-			//IL_255a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0437: Unknown result type (might be due to invalid IL or missing references)
-			//IL_043c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0440: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0445: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0369: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_089c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_132b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_132d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_172f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1731: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1942: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1944: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d36: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d3b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d3f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d44: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_206d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_23ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_23b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2570: Unknown result type (might be due to invalid IL or missing references)
-			//IL_2572: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0bd9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0bde: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0be2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0be7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d5a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1d5c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_208c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_208e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0bfd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0bff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b44: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b49: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b4d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b52: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1f82: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1f87: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1f8b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_13ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_13d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_15d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_15db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_15e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1646: Unknown result type (might be due to invalid IL or missing references)
+			//IL_164b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1653: Unknown result type (might be due to invalid IL or missing references)
+			//IL_17d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_17d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_17e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1866: Unknown result type (might be due to invalid IL or missing references)
+			//IL_186b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1873: Unknown result type (might be due to invalid IL or missing references)
+			//IL_18f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_18fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1906: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a5c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a61: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a69: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c21: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c26: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c2e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c91: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c96: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c9e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1e13: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1e18: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1e20: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f38: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f3d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f45: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1fcf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1fd4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1fdc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_205d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2062: Unknown result type (might be due to invalid IL or missing references)
+			//IL_206a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_246c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2471: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2479: Unknown result type (might be due to invalid IL or missing references)
+			//IL_24da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_24df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_24e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2608: Unknown result type (might be due to invalid IL or missing references)
+			//IL_260d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2615: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2702: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2707: Unknown result type (might be due to invalid IL or missing references)
+			//IL_270f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_27d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_27d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_27dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_285c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2861: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2869: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_098c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0991: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0995: Unknown result type (might be due to invalid IL or missing references)
+			//IL_099a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_109a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_109e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_10a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1607: Unknown result type (might be due to invalid IL or missing references)
+			//IL_160c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1610: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1615: Unknown result type (might be due to invalid IL or missing references)
+			//IL_18ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_18bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_18c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_18c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c52: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c57: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c5b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c60: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f56: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f5b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f5d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f60: Invalid comparison between Unknown and I4
+			//IL_201e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2023: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_202c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_249b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_24a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_24a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_24a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_26c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_26c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_26cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_26d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_281d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2822: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2826: Unknown result type (might be due to invalid IL or missing references)
+			//IL_282b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_091d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0922: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0926: Unknown result type (might be due to invalid IL or missing references)
+			//IL_092b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_09b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d41: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d46: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d4a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d4f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0e91: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0e96: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0e9a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0e9f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_102c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1035: Unknown result type (might be due to invalid IL or missing references)
+			//IL_10b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_10bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_138a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_138f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1393: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1398: Unknown result type (might be due to invalid IL or missing references)
+			//IL_162b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_162d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1827: Unknown result type (might be due to invalid IL or missing references)
+			//IL_182c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1830: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1835: Unknown result type (might be due to invalid IL or missing references)
+			//IL_18de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_18e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a1d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a22: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a26: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a2b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c76: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c78: Unknown result type (might be due to invalid IL or missing references)
 			//IL_1f90: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b68: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1b6a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1fa6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1fa8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f95: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f99: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f9e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_242d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2432: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2436: Unknown result type (might be due to invalid IL or missing references)
+			//IL_243b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_24bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_24c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_26e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_26e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2841: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2843: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0352: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0357: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0360: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0543: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0548: Unknown result type (might be due to invalid IL or missing references)
+			//IL_054c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0551: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0941: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0943: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d65: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d67: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0eb5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0eb7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_104b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_104d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1314: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1319: Unknown result type (might be due to invalid IL or missing references)
+			//IL_131d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1322: Unknown result type (might be due to invalid IL or missing references)
+			//IL_13ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_13b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1794: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1799: Unknown result type (might be due to invalid IL or missing references)
+			//IL_179d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_17a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_184b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_184d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a41: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1a43: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1fb4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1fb6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_25c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_25ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_25d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_25d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2451: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2453: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2791: Unknown result type (might be due to invalid IL or missing references)
+			//IL_2796: Unknown result type (might be due to invalid IL or missing references)
+			//IL_279a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_279f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0240: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0244: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0249: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0443: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0448: Unknown result type (might be due to invalid IL or missing references)
+			//IL_044c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0451: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0375: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0377: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0566: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0568: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1338: Unknown result type (might be due to invalid IL or missing references)
+			//IL_133a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_17b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_17ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_19cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1dd4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1dd9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1ddd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1de2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_25ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_25ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_27b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_27b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0466: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0468: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0be6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0beb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0bef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0bf4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1df8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1dfa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_22cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0c0a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0c0c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1597: Unknown result type (might be due to invalid IL or missing references)
+			//IL_159c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_15a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_15a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1ef9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1efe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f02: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f07: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_15bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_15bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f1d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1f1f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_21d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1be2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1be7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1beb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1bf0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c06: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1c08: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			HotPatch hotPatch = _003C_003E4__this;
 			try
 			{
-				UniTask val3;
+				UniTask val4;
 				Awaiter val;
+				Awaiter<EKuroShaderReadinessState> val3;
 				Awaiter<bool> val2;
 				APlayerController playerController;
-				bool result;
+				HotPatchLog data;
 				HotPatchLog data2;
-				bool flag;
 				HotPatchLog data3;
-				bool flag2;
-				TArray<string> val4;
-				bool flag3;
 				HotPatchLog data4;
 				HotPatchLog data5;
+				bool flag;
+				bool result;
+				HotPatchLog data7;
+				bool result2;
+				HotPatchLog data12;
+				HotPatchLog hotPatchLog;
+				HotPatchLogResult hotPatchLogResult;
+				bool isSeparateVideo;
+				HotPatchLog data13;
+				HotPatchLog data14;
+				TArray<string> val5;
+				bool flag3;
+				HotPatchLog data15;
+				HotPatchLog data16;
+				HotPatchLog data17;
 				UrlPrefixDownload downloader;
 				UpdateReportEvent reportEvent;
 				UpdateUiEvent uiEvent;
 				List<ResPackageInfo> list;
+				ResPackageInfo shaderInfo;
 				List<ResPackageInfo> allLanguageInfos;
 				List<ResPackageInfo>.Enumerator enumerator;
-				HotPatchLog data6;
-				HotPatchLog data8;
-				bool result2;
-				HotPatchLog data10;
-				HotPatchLog data11;
+				EKuroShaderReadinessState result3;
 				bool iosAuditFirstDownloadTip;
 				bool iosAuditFirstDownloadTipWithSkip;
 				string item;
-				LauncherLog instance2;
-				_003C_003Ey__InlineArray4<(string, object)> buffer2;
-				HotPatchLog data12;
+				LauncherLog instance3;
+				_003C_003Ey__InlineArray4<(string, object)> buffer3;
+				HotPatchLog data19;
 				UrlPrefixDownload downloader2;
 				UpdateReportEvent reportEvent2;
 				UpdateUiEvent uiEvent2;
 				List<ResPackageInfo> resPackageInfos;
-				HotPatchLog data13;
-				HotPatchLog hotPatchLog;
-				HotPatchLogResult hotPatchLogResult;
-				bool isSeparateVideo;
-				HotPatchLog data14;
-				HotPatchLog data15;
 				Dictionary<string, bool> value3;
 				switch (num)
 				{
@@ -1025,8 +1080,8 @@ public class HotPatch : Singleton
 						_003C_003E8__1._003C_003E4__this.ApplyTierChange(oldTier, newTier);
 					};
 					_003C_003E8__1.hotFixViewManager = new HotFixManager();
-					val3 = _003C_003E8__1.hotFixViewManager.Init(worldContext);
-					val = val3.GetAwaiter();
+					val4 = _003C_003E8__1.hotFixViewManager.Init(worldContext);
+					val = val4.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1034,203 +1089,227 @@ public class HotPatch : Singleton
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_01bd;
+					goto IL_01c9;
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01bd;
+					goto IL_01c9;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0289;
+					goto IL_0295;
 				case 2:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_030e;
+					goto IL_031a;
 				case 3:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03a0;
+					goto IL_03ac;
 				case 4:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0407;
+					goto IL_0413;
 				case 5:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0491;
+					goto IL_049d;
 				case 6:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_050e;
+					goto IL_051a;
 				case 7:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0591;
+					goto IL_059d;
 				case 8:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_05fd;
+					goto IL_0609;
 				case 9:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_08f7;
+					goto IL_0903;
 				case 10:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_096c;
+					goto IL_0978;
 				case 11:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_09da;
+					goto IL_09e7;
 				case 12:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0c34;
+					goto IL_0c41;
 				case 13:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0d8f;
+					goto IL_0d9c;
 				case 14:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0edf;
+					goto IL_0eec;
 				case 15:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1075;
+					goto IL_1082;
 				case 16:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_10e3;
+					goto IL_10f0;
 				case 17:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1212;
+					goto IL_121f;
 				case 18:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1362;
+					goto IL_136f;
 				case 19:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_13d8;
+					goto IL_13e5;
 				case 20:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1569;
+					goto IL_15f2;
 				case 21:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_15d9;
+					goto IL_1662;
 				case 22:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1766;
+					goto IL_17ef;
 				case 23:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_17f9;
+					goto IL_1882;
 				case 24:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_188c;
+					goto IL_1915;
 				case 25:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1979;
+					goto IL_1a02;
 				case 26:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_19ef;
+					goto IL_1a78;
 				case 27:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1b9f;
+					goto IL_1c3d;
 				case 28:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1c0f;
+					goto IL_1cad;
 				case 29:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1d91;
+					goto IL_1e2f;
 				case 30:
-					val2 = _003C_003Eu__2;
-					_003C_003Eu__2 = default;
+					val3 = _003C_003Eu__3;
+					_003C_003Eu__3 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_1fdd;
+					goto IL_1f54;
 				case 31:
-					val2 = _003C_003Eu__2;
-					_003C_003Eu__2 = default;
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_20c3;
+					goto IL_1feb;
 				case 32:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_2249;
+					goto IL_2079;
 				case 33:
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
+					val2 = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_22b7;
+					goto IL_2207;
 				case 34:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_23e5;
+					goto IL_2302;
 				case 35:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_24df;
+					goto IL_2488;
 				case 36:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_25a7;
+					goto IL_24f6;
 				case 37:
+					val2 = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_2624;
+				case 38:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_271e;
+				case 39:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_27ec;
+				case 40:
 					{
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_10e3:
+					IL_2488:
 					val.GetResult();
-					goto end_IL_000e;
-					IL_01bd:
+					val4 = _003C_003E8__1.hotFixViewManager.WaitFrame();
+					val = val4.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 36);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+						return;
+					}
+					goto IL_24f6;
+					IL_01c9:
 					val.GetResult();
 					playerController = UGameplayStatics.GetPlayerController(worldContext, 0);
 					if (playerController != null)
@@ -1269,8 +1348,8 @@ public class HotPatch : Singleton
 							return obj._003C_003Et__builder.Task;
 						};
 					}
-					val3 = ProcedureUtil.whetherRepeatDoOnFailedAsync(requestBaseData, _003CfailedRetry_003E5__3);
-					val = val3.GetAwaiter();
+					val4 = ProcedureUtil.whetherRepeatDoOnFailedAsync(requestBaseData, _003CfailedRetry_003E5__3);
+					val = val4.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -1278,76 +1357,29 @@ public class HotPatch : Singleton
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_0289;
-					IL_2249:
+					goto IL_0295;
+					IL_27ec:
 					val.GetResult();
-					val3 = _003C_003E8__1.hotFixViewManager.WaitFrame();
-					val = val3.GetAwaiter();
+					data = new HotPatchLog
+					{
+						s_step_id = "launcher_hp_close_view"
+					};
+					HotPatchLogReport.Instance.Report(data);
+					val4 = _003C_003E8__1.hotFixViewManager.CloseHotFix();
+					val = val4.GetAwaiter();
 					if (!val.IsCompleted)
 					{
-						num = (_003C_003E1__state = 33);
+						num = (_003C_003E1__state = 40);
 						_003C_003Eu__1 = val;
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_22b7;
-					IL_1979:
-					val2.GetResult();
-					if (VideoResUpdate.Instance.GetIsSeparateVideo())
-					{
-						val2 = PakKeyUpdate.Instance.CheckVideoPakKey(null, null).GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 26);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_19ef;
-					}
-					goto IL_19f7;
-					IL_1c0f:
-					result = val2.GetResult();
-					ResourceDiffUpdaterManager.Instance.ReportInitialResDownloadState(result);
-					if (result)
-					{
-						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadEnd, new Dictionary<string, string> { ["eventParams"] = "update_voice" }));
-						HotPatchLog data = new HotPatchLog
-						{
-							s_step_id = "launcher_hp_pre_complete"
-						};
-						HotPatchLogReport.Instance.Report(data);
-						if ((UnrealScriptStructProxy)(object)HotFixManager.LoginData != (UnrealScriptStructProxy)null)
-						{
-							HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("update_finish", "success", "update_finish", HotFixManager.LoginData.Uid));
-						}
-						else
-						{
-							HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("update_finish", "success"));
-						}
-						val3 = NearbyQuitGate.ParkIfPending();
-						val = val3.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 29);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-							return;
-						}
-						goto IL_1d91;
-					}
-					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadFail, new Dictionary<string, string> { ["eventParams"] = "update_voice_update_resource_fail" }));
-					HotPatchLogReport.Instance.ReportLogin(3, "update_failed");
-					_003Cend_ret_003E5__6.success = false;
-					_003Cend_ret_003E5__6.info = "update game resources failed";
-					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
-					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
-					goto end_IL_000e;
-					IL_08f7:
+					break;
+					IL_0903:
 					if (val2.GetResult())
 					{
-						val3 = hotPatch.CheckGLDriver(_003C_003E8__1.hotFixViewManager);
-						val = val3.GetAwaiter();
+						val4 = hotPatch.CheckGLDriver(_003C_003E8__1.hotFixViewManager);
+						val = val4.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 10);
@@ -1355,89 +1387,13 @@ public class HotPatch : Singleton
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 							return;
 						}
-						goto IL_096c;
+						goto IL_0978;
 					}
 					goto end_IL_000e;
-					IL_0d8f:
-					if (val2.GetResult())
-					{
-						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckEnd, new Dictionary<string, string> { ["eventParams"] = "update_remote" }));
-						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckStart, new Dictionary<string, string> { ["eventParams"] = "check_app_version" }));
-						_003CcheckAppVersionLog_003E5__9 = new HotPatchLog();
-						_003CcheckAppVersionLog_003E5__9.s_step_id = "check_app_version";
-						val2 = _003ChotPatchProcedure_003E5__8.IsAppVersionChange().GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 14);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_0edf;
-					}
-					HotPatchLogReport.Instance.ReportLogin(3, "update_failed");
-					_003Cend_ret_003E5__6.success = false;
-					_003Cend_ret_003E5__6.info = "get remmote version config failed";
-					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
-					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
-					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckFail, new Dictionary<string, string> { ["eventParams"] = "update_remote_failed" }));
-					goto end_IL_000e;
-					IL_13e0:
-					LanguageUpdateManager.Instance.Init(hotPatch.WorldContext);
-					if (RemoteInfo.Instance.IsResourceQualityTierEnabled() && RemoteInfo.Instance.ActiveTier == ETier.None)
-					{
-						RemoteInfo.Instance.ActiveTier = LauncherDeviceTierLib.GetHighestSupportTier();
-						LauncherLog.Instance.Info("跳过热更, 未定档自动取最高支持档位", ("tier", (object)RemoteInfo.Instance.ActiveTier));
-					}
-					HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchEnd, _003CneedBackToGame_003E5__7 ? "BackToGame" : "IosAuditSkip");
-					_003C_003E8__1.hotFixViewManager.Destroy();
-					hotPatch.OnHotPatchFinish(updated: false, null);
-					goto end_IL_000e;
-					IL_0289:
+					IL_0978:
 					val.GetResult();
-					if (PlatformSdkManagerNew.Instance.IfNeedPlatformSdkConfig)
-					{
-						val3 = ProcedureUtil.whetherRepeatDoOnFailedAsync(requestPlatformBaseData, _003CfailedRetry_003E5__3);
-						val = val3.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 2);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-							return;
-						}
-						goto IL_030e;
-					}
-					goto IL_0315;
-					IL_188c:
-					val.GetResult();
-					LauncherLog.Instance.Info("HotFix阶段-完成登录", default(ReadOnlySpan<(string, object)>));
-					if ((UnrealScriptStructProxy)(object)HotFixManager.LoginData != (UnrealScriptStructProxy)null)
-					{
-						HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("pre_login_initial", "success", "pre_login_initial", HotFixManager.LoginData.Uid));
-					}
-					else
-					{
-						HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("pre_login_initial", "fail"));
-					}
-					data2 = new HotPatchLog
-					{
-						s_step_id = "launcher_hp_pak_key_update"
-					};
-					HotPatchLogReport.Instance.Report(data2);
-					val2 = PakKeyUpdate.Instance.CheckPakKey(null, null).GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 25);
-						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-						return;
-					}
-					goto IL_1979;
-					IL_096c:
-					val.GetResult();
-					val3 = hotPatch.ShowCompileShadersProgress(_003C_003E8__1.hotFixViewManager);
-					val = val3.GetAwaiter();
+					val4 = hotPatch.ShowCompileShadersProgress(_003C_003E8__1.hotFixViewManager);
+					val = val4.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 11);
@@ -1445,395 +1401,8 @@ public class HotPatch : Singleton
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_09da;
-					IL_030e:
-					val.GetResult();
-					goto IL_0315;
-					IL_0315:
-					flag = PlatformSdkManagerNew.Instance.Initialize(worldContext);
-					if (!flag)
-					{
-						if (CSharpScript.Launcher.Platform.Platform.Instance.IsPs5Platform())
-						{
-							goto IL_0429;
-						}
-						val2 = showFailedDialogFunc().GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 5);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_0491;
-					}
-					goto IL_04a9;
-					IL_1d91:
-					val.GetResult();
-					_003ChotPatchProcedure_003E5__8.PreComplete();
-					data3 = new HotPatchLog
-					{
-						s_step_id = "launcher_hp_wether_restart_app"
-					};
-					HotPatchLogReport.Instance.Report(data3);
-					flag2 = _003CresourceDiff_003E5__13.NeedReboot() | _003ClauncherNeedRestart_003E5__11;
-					val4 = new TArray<string>();
-					UKuroLauncherLibrary.GetMountedPaks(ref val4);
-					if (val4 != null && _003CresourceDiff_003E5__13.HasMountedRestartRequiredPak18(val4))
-					{
-						flag2 = true;
-					}
-					flag3 = UKuroLauncherLibrary.IsStartupMountSuccess();
-					if (!(flag2 | _003CbRepairLangMountFile_003E5__12) && flag3)
-					{
-						val2 = _003ChotPatchProcedure_003E5__8.IsPostUpdateAppVersionChange().GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 31);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_20c3;
-					}
-					HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchEnd, "RestartRequired");
-					data4 = new HotPatchLog
-					{
-						s_step_id = "need_restart_app_to_complete_update"
-					};
-					HotPatchLogReport.Instance.Report(data4);
-					_003Cend_ret_003E5__6.success = true;
-					_003Cend_ret_003E5__6.info = "need restart app to complete update";
-					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
-					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
-					if (!CloudGameManagerLauncher.Instance.IsPreLaunch)
-					{
-						_003CbIsWinAutoRestartPlatform_003E5__14 = false;
-						if (_003CappPlatform_003E5__4 == "Windows")
-						{
-							string channelId = CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.GetChannelId();
-							bool flag4 = channelId == 172.ToString() || channelId == 170.ToString() || channelId == 205.ToString();
-							if (!CSharpScript.Launcher.Platform.Platform.Instance.IsCloudGame() && !flag4)
-							{
-								_003CbIsWinAutoRestartPlatform_003E5__14 = true;
-							}
-						}
-						ERestartTipType eRestartTipType = ((!flag2 || !_003CresourceDiff_003E5__13.IsHotFixOrNot()) ? ERestartTipType.RepairFilesComplete : ERestartTipType.HotFixComplete);
-						EHotFixTextId eHotFixTextId = EHotFixTextId.HotFixQuit;
-						if (_003CbIsWinAutoRestartPlatform_003E5__14)
-						{
-							eRestartTipType = ((eRestartTipType == ERestartTipType.HotFixComplete) ? ERestartTipType.HotFixCompleteWin : ERestartTipType.RepairFilesCompleteWin);
-							eHotFixTextId = EHotFixTextId.ConfirmText;
-						}
-						val2 = _003C_003E8__1.hotFixViewManager.ShowDialog(false, "HotFixTipsTitle", eRestartTipType.ToEnumString(), null, null, eHotFixTextId.ToString()).GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 30);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_1fdd;
-					}
-					AppUtil.QuitGame("ProcessLine");
-					goto end_IL_000e;
-					IL_0429:
-					if (!flag)
-					{
-						val2 = showFailedDialogFunc().GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 3);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_03a0;
-					}
-					goto IL_04a9;
-					IL_19f7:
-					LanguageUpdateManager.Instance.Init(hotPatch.WorldContext);
-					data5 = new HotPatchLog
-					{
-						s_step_id = "launcher_hp_update_resource"
-					};
-					HotPatchLogReport.Instance.Report(data5);
-					downloader = new UrlPrefixDownload();
-					reportEvent = new UpdateReportEvent("resource");
-					uiEvent = new UpdateUiEvent(_003C_003E8__1.hotFixViewManager, "resource");
-					list = new List<ResPackageInfo> { ResPackageInfo.ResourceInfo };
-					allLanguageInfos = ResPackageInfo.GetAllLanguageInfos();
-					_003CbRepairLangMountFile_003E5__12 = false;
-					enumerator = allLanguageInfos.GetEnumerator();
-					try
-					{
-						while (enumerator.MoveNext())
-						{
-							if (enumerator.Current.SkipLangUpdateButMountFileModify())
-							{
-								_003CbRepairLangMountFile_003E5__12 = true;
-							}
-						}
-					}
-					finally
-					{
-						if (num < 0)
-						{
-							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
-						}
-					}
-					list.AddRange(allLanguageInfos);
-					_003CresourceDiff_003E5__13 = new DiffUpdate(list, downloader, uiEvent, reportEvent);
-					_003CresourceDiff_003E5__13.AddSpaceNotEnoughHandler((long needSize, long freeSize, bool isRetry) =>
-					{
-						ResourceDiffUpdaterManager.Instance.ReportResDownloadDeviceStorageState(needSize, freeSize, isRetry);
-					});
-					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadStart, new Dictionary<string, string> { ["eventParams"] = "update_voice" }));
-					_003ChotPatchProcedure_003E5__8.RegistryExtraPack = [AsyncStateMachine(typeof(_003C_003Ec._003C_003CProcessLineDiff_003Eb__10_7_003Ed))] (DiffUpdate diffUpdate, HotFixManager viewMgr) =>
-					{
-						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-						//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-						_003C_003Ec._003C_003CProcessLineDiff_003Eb__10_7_003Ed obj = default;
-						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-						obj.diffUpdate = diffUpdate;
-						obj.viewMgr = viewMgr;
-						obj._003C_003E1__state = -1;
-						obj._003C_003Et__builder.Start<_003C_003Ec._003C_003CProcessLineDiff_003Eb__10_7_003Ed>(ref obj);
-						return obj._003C_003Et__builder.Task;
-					};
-					val3 = NearbyQuitGate.ParkIfPending();
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 27);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-						return;
-					}
-					goto IL_1b9f;
-					IL_24df:
-					val.GetResult();
-					if (_003CappPlatform_003E5__4 == "Android" || _003CappPlatform_003E5__4 == "IOS" || _003CappPlatform_003E5__4 == "OpenHarmony")
-					{
-						UKuroLauncherLibrary.ReloadShaderLibrary();
-					}
-					data6 = new HotPatchLog
-					{
-						s_step_id = "launcher_hp_compile_shader"
-					};
-					HotPatchLogReport.Instance.Report(data6);
-					val3 = hotPatch.ShowCompileShadersProgress(_003C_003E8__1.hotFixViewManager);
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 36);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-						return;
-					}
-					goto IL_25a7;
-					IL_03a0:
-					val2.GetResult();
-					val3 = HotPatchInputManager.Instance.WaitAnyKeyPress();
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 4);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-						return;
-					}
-					goto IL_0407;
-					IL_1766:
-					if (val2.GetResult())
-					{
-						HotPatchLog data7 = new HotPatchLog
-						{
-							s_step_id = "log_sdk_login"
-						};
-						HotPatchLogReport.Instance.Report(data7);
-						val3 = _003C_003E8__1.hotFixViewManager.ShowEmptyInfo();
-						val = val3.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 23);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-							return;
-						}
-						goto IL_17f9;
-					}
-					goto end_IL_000e;
-					IL_0407:
-					val.GetResult();
-					PlatformSdkManagerNew.Instance.UnInitialize();
-					flag = PlatformSdkManagerNew.Instance.Initialize(worldContext);
-					goto IL_0429;
-					IL_09da:
-					val.GetResult();
-					_003C_003E8__1.hotFixViewManager.Destroy();
-					hotPatch.OnHotPatchFinish(updated: false, null);
-					goto end_IL_000e;
-					IL_1fdd:
-					if (val2.GetResult())
-					{
-						if (_003CappPlatform_003E5__4 == "Windows")
-						{
-							if (_003CbIsWinAutoRestartPlatform_003E5__14)
-							{
-								UKuroLauncherLibrary.CreateRestartFile();
-							}
-							AppUtil.QuitGame("ProcessLine");
-						}
-						else if (_003CappPlatform_003E5__4 == "IOS" || _003CappPlatform_003E5__4 == "Mac" || _003CappPlatform_003E5__4 == "OpenHarmony")
-						{
-							AppUtil.QuitGame("ProcessLine");
-						}
-						else
-						{
-							UKuroLauncherLibrary.RestartApplication("@echo off\nset /a \"pid=%~1\"\nset \"exe_path=%~2\"\n:waitloop\ntasklist | findstr /C:\" %pid% \" >nul\nif errorlevel 1 (\n\tgoto launch\n) else (\n\ttaskkill /pid %pid% /f >nul\n\ttimeout /t 1 /nobreak >nul\n\tgoto waitloop\n)\n:launch\nstart \"\" \"%exe_path%\"\nexit 0");
-						}
-					}
-					goto end_IL_000e;
-					IL_0491:
-					if (val2.GetResult())
-					{
-						AppUtil.QuitGame("ProcessLine");
-					}
-					goto end_IL_000e;
-					IL_1362:
-					val2.GetResult();
-					if (VideoResUpdate.Instance.GetIsSeparateVideo())
-					{
-						val2 = PakKeyUpdate.Instance.CheckVideoPakKey(null, null).GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 19);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_13d8;
-					}
-					goto IL_13e0;
-					IL_04a9:
-					val2 = _003C_003E8__1.hotFixViewManager.ShowPrivacyProtocolView().GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 6);
-						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-						return;
-					}
-					goto IL_050e;
-					IL_23e5:
-					val2.GetResult();
-					HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchEnd, "Completed");
-					LauncherLog.Instance.Info("热更流程执行完毕，开始进入游戏场景", default(ReadOnlySpan<(string, object)>));
-					HotPatchLogReport.Instance.ReportLogin(3, "update_success");
-					_003Cend_ret_003E5__6.success = true;
-					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
-					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
-					data8 = new HotPatchLog
-					{
-						s_step_id = "launcher_hp_check_driver"
-					};
-					HotPatchLogReport.Instance.Report(data8);
-					val3 = hotPatch.CheckGLDriver(_003C_003E8__1.hotFixViewManager);
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 35);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-						return;
-					}
-					goto IL_24df;
-					IL_050e:
-					result2 = val2.GetResult();
-					if (result2)
-					{
-						goto IL_061e;
-					}
-					if (CSharpScript.Launcher.Platform.Platform.Instance.IsPs5Platform())
-					{
-						goto IL_0606;
-					}
-					AppUtil.QuitGame("ProcessLine");
-					goto end_IL_000e;
-					IL_17f9:
-					val.GetResult();
-					_003C_003E8__1.hotFixViewManager.RefreshViewLoginStateBeforeLogin();
-					LauncherServer.Instance.PingAllRegion();
-					val3 = HotFixManager.SdkLogin(_003C_003E8__1.hotFixViewManager.RefreshViewLoginStateOnLoginSuccess);
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 24);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-						return;
-					}
-					goto IL_188c;
-					IL_0606:
-					if (!result2)
-					{
-						val3 = HotPatchInputManager.Instance.WaitAnyKeyPress();
-						val = val3.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 7);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-							return;
-						}
-						goto IL_0591;
-					}
-					goto IL_061e;
-					IL_13d8:
-					val2.GetResult();
-					goto IL_13e0;
-					IL_0c34:
-					if (val2.GetResult())
-					{
-						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckEnd, new Dictionary<string, string> { ["eventParams"] = "update_start" }));
-						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckStart, new Dictionary<string, string> { ["eventParams"] = "update_remote" }));
-						hotPatch.State = EHotPatchState.Downloading;
-						HotPatchLog data9 = new HotPatchLog
-						{
-							s_step_id = "launcher_hp_get_remote_ver_config"
-						};
-						HotPatchLogReport.Instance.Report(data9);
-						val2 = _003ChotPatchProcedure_003E5__8.GetRemoteVersionConfig().GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 13);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_0d8f;
-					}
-					HotPatchLogReport.Instance.ReportLogin(3, "update_failed");
-					_003Cend_ret_003E5__6.success = false;
-					_003Cend_ret_003E5__6.info = "get local app version failed";
-					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
-					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
-					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckFail, new Dictionary<string, string> { ["eventParams"] = "update_start_failed" }));
-					goto end_IL_000e;
-					IL_0591:
-					val.GetResult();
-					val2 = _003C_003E8__1.hotFixViewManager.ShowPrivacyProtocolView().GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 8);
-						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-						return;
-					}
-					goto IL_05fd;
-					IL_20c3:
+					goto IL_09e7;
+					IL_2302:
 					if (val2.GetResult())
 					{
 						LauncherLog instance = LauncherLog.Instance;
@@ -1850,98 +1419,458 @@ public class HotPatch : Singleton
 						_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
 						HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
 						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckFail, new Dictionary<string, string> { ["eventParams"] = "check_app_version_failed" }));
-						val3 = PackageUpdateController.Instance.TryOpenPackageUpdateTipsView(_003C_003E8__1.hotFixViewManager);
-						val = val3.GetAwaiter();
+						val4 = PackageUpdateController.Instance.TryOpenPackageUpdateTipsView(_003C_003E8__1.hotFixViewManager);
+						val = val4.GetAwaiter();
 						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 32);
+							num = (_003C_003E1__state = 35);
 							_003C_003Eu__1 = val;
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 							return;
 						}
-						goto IL_2249;
+						goto IL_2488;
 					}
 					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadStart, new Dictionary<string, string> { ["eventParams"] = "mount_pak" }));
-					data10 = new HotPatchLog
+					data2 = new HotPatchLog
 					{
 						s_step_id = "launcher_hp_mount_resource"
 					};
-					HotPatchLogReport.Instance.Report(data10);
-					_003CresourceDiff_003E5__13.MountFiles();
+					HotPatchLogReport.Instance.Report(data2);
+					_003CresourceDiff_003E5__14.MountFiles();
 					if (VideoResUpdate.Instance.GetIsSeparateVideo())
 					{
 						VideoResUpdate.Instance.MountPaks();
 					}
 					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadEnd, new Dictionary<string, string> { ["eventParams"] = "mount_pak" }));
-					data11 = new HotPatchLog
+					data3 = new HotPatchLog
 					{
 						s_step_id = "launcher_hp_procedure_complete"
 					};
-					HotPatchLogReport.Instance.Report(data11);
+					HotPatchLogReport.Instance.Report(data3);
 					HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("update_check_passed", "success"));
 					val2 = _003ChotPatchProcedure_003E5__8.Complete().GetAwaiter();
 					if (!val2.IsCompleted)
 					{
-						num = (_003C_003E1__state = 34);
+						num = (_003C_003E1__state = 37);
 						_003C_003Eu__2 = val2;
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
 						return;
 					}
-					goto IL_23e5;
-					IL_05fd:
-					result2 = val2.GetResult();
-					goto IL_0606;
-					IL_1212:
+					goto IL_2624;
+					IL_1a78:
+					val2.GetResult();
+					goto IL_1a80;
+					IL_09e7:
 					val.GetResult();
-					iosAuditFirstDownloadTip = BaseConfigController.Instance.GetIosAuditFirstDownloadTip();
-					iosAuditFirstDownloadTipWithSkip = BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip();
-					item = KuroApplication.IniPlatformName();
-					instance2 = LauncherLog.Instance;
-					buffer2 = default;
-					buffer2[0] = ("needBackToGame", _003CneedBackToGame_003E5__7);
-					buffer2[1] = ("iosAuditFirstDownloadTip", iosAuditFirstDownloadTip);
-					buffer2[2] = ("iosAuditFirstDownloadTipWithSkip", iosAuditFirstDownloadTipWithSkip);
-					buffer2[3] = ("platformName", item);
-					instance2.Info("[iOS母包] [BackToGame] [ProcessLineDiff] 是否跳过热更", buffer2);
-					if (_003CneedBackToGame_003E5__7 | iosAuditFirstDownloadTipWithSkip)
+					_003C_003E8__1.hotFixViewManager.Destroy();
+					hotPatch.OnHotPatchFinish(updated: false, null);
+					goto end_IL_000e;
+					IL_0295:
+					val.GetResult();
+					if (PlatformSdkManagerNew.Instance.IfNeedPlatformSdkConfig)
 					{
-						if (_003CneedBackToGame_003E5__7)
+						val4 = ProcedureUtil.whetherRepeatDoOnFailedAsync(requestPlatformBaseData, _003CfailedRetry_003E5__3);
+						val = val4.GetAwaiter();
+						if (!val.IsCompleted)
 						{
-							LauncherLog.Instance.Info("跳过热更时取 pak 数据.", default(ReadOnlySpan<(string, object)>));
-							val2 = PakKeyUpdate.Instance.CheckPakKey(null, null).GetAwaiter();
-							if (!val2.IsCompleted)
-							{
-								num = (_003C_003E1__state = 18);
-								_003C_003Eu__2 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-								return;
-							}
-							goto IL_1362;
+							num = (_003C_003E1__state = 2);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+							return;
 						}
-						goto IL_13e0;
+						goto IL_031a;
 					}
-					_003C_003E8__1.hotFixViewManager.TryShowNoticeBtn();
-					data12 = new HotPatchLog
+					goto IL_0321;
+					IL_1feb:
+					val.GetResult();
+					data4 = new HotPatchLog
 					{
-						s_step_id = "launcher_hp_update_launcher"
+						s_step_id = "launcher_hp_compile_shader_n"
 					};
-					HotPatchLogReport.Instance.Report(data12);
-					downloader2 = new UrlPrefixDownload();
-					reportEvent2 = new UpdateReportEvent("launcher");
-					uiEvent2 = new UpdateUiEvent(_003C_003E8__1.hotFixViewManager, "launcher");
-					resPackageInfos = new List<ResPackageInfo> { ResPackageInfo.LauncherInfo };
-					_003ClauncherDiff_003E5__10 = new DiffUpdate(resPackageInfos, downloader2, uiEvent2, reportEvent2);
-					val3 = NearbyQuitGate.ParkIfPending();
-					val = val3.GetAwaiter();
+					HotPatchLogReport.Instance.Report(data4);
+					val4 = hotPatch.ShowCompileShadersProgress(_003C_003E8__1.hotFixViewManager);
+					val = val4.GetAwaiter();
 					if (!val.IsCompleted)
 					{
-						num = (_003C_003E1__state = 20);
+						num = (_003C_003E1__state = 32);
 						_003C_003Eu__1 = val;
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_1569;
-					IL_061e:
+					goto IL_2079;
+					IL_2624:
+					val2.GetResult();
+					HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchEnd, "Completed");
+					LauncherLog.Instance.Info("热更流程执行完毕，开始进入游戏场景", default(ReadOnlySpan<(string, object)>));
+					HotPatchLogReport.Instance.ReportLogin(3, "update_success");
+					_003Cend_ret_003E5__6.success = true;
+					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
+					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
+					data5 = new HotPatchLog
+					{
+						s_step_id = "launcher_hp_check_driver"
+					};
+					HotPatchLogReport.Instance.Report(data5);
+					val4 = hotPatch.CheckGLDriver(_003C_003E8__1.hotFixViewManager);
+					val = val4.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 38);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+						return;
+					}
+					goto IL_271e;
+					IL_031a:
+					val.GetResult();
+					goto IL_0321;
+					IL_0321:
+					flag = PlatformSdkManagerNew.Instance.Initialize(worldContext);
+					if (!flag)
+					{
+						if (CSharpScript.Launcher.Platform.Platform.Instance.IsPs5Platform())
+						{
+							goto IL_0435;
+						}
+						val2 = showFailedDialogFunc().GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 5);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+							return;
+						}
+						goto IL_049d;
+					}
+					goto IL_04b5;
+					IL_1cad:
+					result = val2.GetResult();
+					ResourceDiffUpdaterManager.Instance.ReportInitialResDownloadState(result);
+					if (result)
+					{
+						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadEnd, new Dictionary<string, string> { ["eventParams"] = "update_voice" }));
+						HotPatchLog data6 = new HotPatchLog
+						{
+							s_step_id = "launcher_hp_pre_complete"
+						};
+						HotPatchLogReport.Instance.Report(data6);
+						if ((UnrealScriptStructProxy)(object)HotFixManager.LoginData != (UnrealScriptStructProxy)null)
+						{
+							HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("update_finish", "success", "update_finish", HotFixManager.LoginData.Uid));
+						}
+						else
+						{
+							HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("update_finish", "success"));
+						}
+						val4 = NearbyQuitGate.ParkIfPending();
+						val = val4.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 29);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+							return;
+						}
+						goto IL_1e2f;
+					}
+					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadFail, new Dictionary<string, string> { ["eventParams"] = "update_voice_update_resource_fail" }));
+					HotPatchLogReport.Instance.ReportLogin(3, "update_failed");
+					_003Cend_ret_003E5__6.success = false;
+					_003Cend_ret_003E5__6.info = "update game resources failed";
+					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
+					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
+					goto end_IL_000e;
+					IL_0435:
+					if (!flag)
+					{
+						val2 = showFailedDialogFunc().GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 3);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+							return;
+						}
+						goto IL_03ac;
+					}
+					goto IL_04b5;
+					IL_20b1:
+					HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchEnd, "RestartRequired");
+					data7 = new HotPatchLog
+					{
+						s_step_id = "need_restart_app_to_complete_update"
+					};
+					HotPatchLogReport.Instance.Report(data7);
+					_003Cend_ret_003E5__6.success = true;
+					_003Cend_ret_003E5__6.info = "need restart app to complete update";
+					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
+					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
+					if (!CloudGameManagerLauncher.Instance.IsPreLaunch)
+					{
+						_003CbIsWinAutoRestartPlatform_003E5__16 = hotPatch.IsWinAutoRestartPlatform();
+						ERestartTipType eRestartTipType = ((!_003CneedRestart_003E5__15 || !_003CresourceDiff_003E5__14.IsHotFixOrNot()) ? ERestartTipType.RepairFilesComplete : ERestartTipType.HotFixComplete);
+						EHotFixTextId eHotFixTextId = EHotFixTextId.HotFixQuit;
+						if (_003CbIsWinAutoRestartPlatform_003E5__16)
+						{
+							eRestartTipType = ((eRestartTipType == ERestartTipType.HotFixComplete) ? ERestartTipType.HotFixCompleteWin : ERestartTipType.RepairFilesCompleteWin);
+							eHotFixTextId = EHotFixTextId.ConfirmText;
+						}
+						val2 = _003C_003E8__1.hotFixViewManager.ShowDialog(false, "HotFixTipsTitle", eRestartTipType.ToEnumString(), null, null, eHotFixTextId.ToString()).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 33);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+							return;
+						}
+						goto IL_2207;
+					}
+					AppUtil.QuitGame("ProcessLine");
+					goto end_IL_000e;
+					IL_1a02:
+					val2.GetResult();
+					if (VideoResUpdate.Instance.GetIsSeparateVideo())
+					{
+						val2 = PakKeyUpdate.Instance.CheckVideoPakKey(null, null).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 26);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+							return;
+						}
+						goto IL_1a78;
+					}
+					goto IL_1a80;
+					IL_03ac:
+					val2.GetResult();
+					val4 = HotPatchInputManager.Instance.WaitAnyKeyPress();
+					val = val4.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 4);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+						return;
+					}
+					goto IL_0413;
+					IL_136f:
+					val2.GetResult();
+					if (VideoResUpdate.Instance.GetIsSeparateVideo())
+					{
+						val2 = PakKeyUpdate.Instance.CheckVideoPakKey(null, null).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 19);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+							return;
+						}
+						goto IL_13e5;
+					}
+					goto IL_13ed;
+					IL_0413:
+					val.GetResult();
+					PlatformSdkManagerNew.Instance.UnInitialize();
+					flag = PlatformSdkManagerNew.Instance.Initialize(worldContext);
+					goto IL_0435;
+					IL_13e5:
+					val2.GetResult();
+					goto IL_13ed;
+					IL_13ed:
+					LanguageUpdateManager.Instance.Init(hotPatch.WorldContext);
+					if (RemoteInfo.Instance.IsResourceQualityTierEnabled() && RemoteInfo.Instance.ActiveTier == ETier.None)
+					{
+						RemoteInfo.Instance.ActiveTier = LauncherDeviceTierLib.GetHighestSupportTier();
+						LauncherLog.Instance.Info("跳过热更, 未定档自动取最高支持档位", ("tier", (object)RemoteInfo.Instance.ActiveTier));
+					}
+					HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchEnd, _003CneedBackToGame_003E5__7 ? "BackToGame" : "IosAuditSkip");
+					_003C_003E8__1.hotFixViewManager.Destroy();
+					hotPatch.OnHotPatchFinish(updated: false, null);
+					goto end_IL_000e;
+					IL_049d:
+					if (val2.GetResult())
+					{
+						AppUtil.QuitGame("ProcessLine");
+					}
+					goto end_IL_000e;
+					IL_1c3d:
+					val.GetResult();
+					val2 = _003ChotPatchProcedure_003E5__8.UpdateResource(bUseBgDownload: true, _003CresourceDiff_003E5__14, bIsLauncher: false).GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 28);
+						_003C_003Eu__2 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+						return;
+					}
+					goto IL_1cad;
+					IL_04b5:
+					val2 = _003C_003E8__1.hotFixViewManager.ShowPrivacyProtocolView().GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 6);
+						_003C_003Eu__2 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+						return;
+					}
+					goto IL_051a;
+					IL_0c41:
+					if (val2.GetResult())
+					{
+						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckEnd, new Dictionary<string, string> { ["eventParams"] = "update_start" }));
+						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckStart, new Dictionary<string, string> { ["eventParams"] = "update_remote" }));
+						hotPatch.State = EHotPatchState.Downloading;
+						HotPatchLog data8 = new HotPatchLog
+						{
+							s_step_id = "launcher_hp_get_remote_ver_config"
+						};
+						HotPatchLogReport.Instance.Report(data8);
+						val2 = _003ChotPatchProcedure_003E5__8.GetRemoteVersionConfig().GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 13);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+							return;
+						}
+						goto IL_0d9c;
+					}
+					HotPatchLogReport.Instance.ReportLogin(3, "update_failed");
+					_003Cend_ret_003E5__6.success = false;
+					_003Cend_ret_003E5__6.info = "get local app version failed";
+					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
+					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
+					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckFail, new Dictionary<string, string> { ["eventParams"] = "update_start_failed" }));
+					goto end_IL_000e;
+					IL_051a:
+					result2 = val2.GetResult();
+					if (result2)
+					{
+						goto IL_062a;
+					}
+					if (CSharpScript.Launcher.Platform.Platform.Instance.IsPs5Platform())
+					{
+						goto IL_0612;
+					}
+					AppUtil.QuitGame("ProcessLine");
+					goto end_IL_000e;
+					IL_1662:
+					if (val2.GetResult())
+					{
+						HotPatchLog data9 = new HotPatchLog
+						{
+							s_step_id = "launcher_hp_mount_launcher"
+						};
+						HotPatchLogReport.Instance.Report(data9);
+						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadEnd, new Dictionary<string, string> { ["eventParams"] = "update_launcher" }));
+						HotPatchLog data10 = new HotPatchLog
+						{
+							s_step_id = "launcher_hp_wether_reboot_launcher"
+						};
+						HotPatchLogReport.Instance.Report(data10);
+						_003ClauncherNeedRestart_003E5__12 = _003ClauncherDiff_003E5__10.NeedReboot();
+						if (_003ClauncherNeedRestart_003E5__12)
+						{
+							LauncherLog.Instance.Info("热更器有更新需要重启，延迟到资源热更完成后统一重启！", default(ReadOnlySpan<(string, object)>));
+						}
+						val2 = hotPatch.CheckIosDeviceSupport(_003CappPlatform_003E5__4, _003C_003E8__1.hotFixViewManager).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 22);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+							return;
+						}
+						goto IL_17ef;
+					}
+					HotPatchLogReport.Instance.ReportLogin(3, "update_failed");
+					_003Cend_ret_003E5__6.success = false;
+					_003Cend_ret_003E5__6.info = "update launcher failed";
+					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
+					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
+					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadFail, new Dictionary<string, string> { ["eventParams"] = "update_launcher_updateResource_failed" }));
+					goto end_IL_000e;
+					IL_0612:
+					if (!result2)
+					{
+						val4 = HotPatchInputManager.Instance.WaitAnyKeyPress();
+						val = val4.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 7);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+							return;
+						}
+						goto IL_059d;
+					}
+					goto IL_062a;
+					IL_17ef:
+					if (val2.GetResult())
+					{
+						HotPatchLog data11 = new HotPatchLog
+						{
+							s_step_id = "log_sdk_login"
+						};
+						HotPatchLogReport.Instance.Report(data11);
+						val4 = _003C_003E8__1.hotFixViewManager.ShowEmptyInfo();
+						val = val4.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 23);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+							return;
+						}
+						goto IL_1882;
+					}
+					goto end_IL_000e;
+					IL_0d9c:
+					if (val2.GetResult())
+					{
+						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckEnd, new Dictionary<string, string> { ["eventParams"] = "update_remote" }));
+						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckStart, new Dictionary<string, string> { ["eventParams"] = "check_app_version" }));
+						_003CcheckAppVersionLog_003E5__9 = new HotPatchLog();
+						_003CcheckAppVersionLog_003E5__9.s_step_id = "check_app_version";
+						val2 = _003ChotPatchProcedure_003E5__8.IsAppVersionChange().GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 14);
+							_003C_003Eu__2 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+							return;
+						}
+						goto IL_0eec;
+					}
+					HotPatchLogReport.Instance.ReportLogin(3, "update_failed");
+					_003Cend_ret_003E5__6.success = false;
+					_003Cend_ret_003E5__6.info = "get remmote version config failed";
+					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
+					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
+					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckFail, new Dictionary<string, string> { ["eventParams"] = "update_remote_failed" }));
+					goto end_IL_000e;
+					IL_059d:
+					val.GetResult();
+					val2 = _003C_003E8__1.hotFixViewManager.ShowPrivacyProtocolView().GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 8);
+						_003C_003Eu__2 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+						return;
+					}
+					goto IL_0609;
+					IL_24f6:
+					val.GetResult();
+					goto end_IL_000e;
+					IL_0609:
+					result2 = val2.GetResult();
+					goto IL_0612;
+					IL_2079:
+					val.GetResult();
+					goto IL_20b1;
+					IL_062a:
 					ThinkDataLaunchReporter.Instance.InitializeInstance();
 					LauncherLogUploadHelper.InitLogUpload();
 					AppLinks.Instance.Init();
@@ -1949,11 +1878,11 @@ public class HotPatch : Singleton
 					_003CappPlatform_003E5__4 = KuroApplication.IniPlatformNameIncludeEditor();
 					HotPatchLogReport.Instance.ReportLogin(3, "update_start");
 					HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchStart);
-					data13 = new HotPatchLog
+					data12 = new HotPatchLog
 					{
 						s_step_id = "start_hot_patch"
 					};
-					HotPatchLogReport.Instance.Report(data13);
+					HotPatchLogReport.Instance.Report(data12);
 					_003CendLog_003E5__5 = new HotPatchLog();
 					_003Cend_ret_003E5__6 = new HotPatchLogResult
 					{
@@ -1985,13 +1914,13 @@ public class HotPatch : Singleton
 						if (RemoteInfo.Instance.IsResourceQualityTierEnabled())
 						{
 							ETier activeTier = LauncherDeviceTierLib.GetActiveTier();
-							bool flag5 = activeTier == ETier.None;
-							RemoteInfo.Instance.ActiveTier = (flag5 ? LauncherDeviceTierLib.GetHighestSupportTier() : activeTier);
-							LauncherLog instance3 = LauncherLog.Instance;
-							_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
-							buffer3[0] = ("tier", (LauncherDeviceTierLib.TierToLabel(RemoteInfo.Instance.ActiveTier) != "") ? LauncherDeviceTierLib.TierToLabel(RemoteInfo.Instance.ActiveTier) : "None");
-							buffer3[1] = ("source", flag5 ? "最高支持档位" : "启动参数或本地记录");
-							instance3.Info("非热更包初始化资源档位", buffer3);
+							bool flag2 = activeTier == ETier.None;
+							RemoteInfo.Instance.ActiveTier = (flag2 ? LauncherDeviceTierLib.GetHighestSupportTier() : activeTier);
+							LauncherLog instance2 = LauncherLog.Instance;
+							_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+							buffer2[0] = ("tier", (LauncherDeviceTierLib.TierToLabel(RemoteInfo.Instance.ActiveTier) != "") ? LauncherDeviceTierLib.TierToLabel(RemoteInfo.Instance.ActiveTier) : "None");
+							buffer2[1] = ("source", flag2 ? "最高支持档位" : "启动参数或本地记录");
+							instance2.Info("非热更包初始化资源档位", buffer2);
 						}
 						LanguageUpdateManager.Instance.Init(hotPatch.WorldContext);
 						val2 = hotPatch.CheckIosDeviceSupport(_003CappPlatform_003E5__4, _003C_003E8__1.hotFixViewManager, noHotPatchProcedure: true).GetAwaiter();
@@ -2002,7 +1931,7 @@ public class HotPatch : Singleton
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
 							return;
 						}
-						goto IL_08f7;
+						goto IL_0903;
 					}
 					hotPatchLog.s_step_result = LauncherJson.Stringify(hotPatchLogResult);
 					HotPatchLogReport.Instance.Report(hotPatchLog);
@@ -2029,11 +1958,11 @@ public class HotPatch : Singleton
 						VideoResUpdate.Instance.Init(hotPatch.PathModule, isSeparateVideo, !UKuroStaticLibrary.DirectoryExists(hotPatch.PathModule.GetPatchSaveDir()));
 					}
 					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckStart, new Dictionary<string, string> { ["eventParams"] = "update_start" }));
-					data14 = new HotPatchLog
+					data13 = new HotPatchLog
 					{
 						s_step_id = "launcher_hp_pre_start"
 					};
-					HotPatchLogReport.Instance.Report(data14);
+					HotPatchLogReport.Instance.Report(data13);
 					HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("update_start", "success"));
 					val2 = _003ChotPatchProcedure_003E5__8.Start().GetAwaiter();
 					if (!val2.IsCompleted)
@@ -2043,39 +1972,310 @@ public class HotPatch : Singleton
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
 						return;
 					}
-					goto IL_0c34;
-					IL_22b7:
+					goto IL_0c41;
+					IL_1e2f:
 					val.GetResult();
-					goto end_IL_000e;
-					IL_1b9f:
-					val.GetResult();
-					val2 = _003ChotPatchProcedure_003E5__8.UpdateResource(bUseBgDownload: true, _003CresourceDiff_003E5__13, bIsLauncher: false).GetAwaiter();
+					_003ChotPatchProcedure_003E5__8.PreComplete();
+					data14 = new HotPatchLog
+					{
+						s_step_id = "launcher_hp_wether_restart_app"
+					};
+					HotPatchLogReport.Instance.Report(data14);
+					_003CneedRestart_003E5__15 = _003CresourceDiff_003E5__14.NeedReboot() | _003ClauncherNeedRestart_003E5__12;
+					val5 = new TArray<string>();
+					UKuroLauncherLibrary.GetMountedPaks(ref val5);
+					if (val5 != null && _003CresourceDiff_003E5__14.HasMountedRestartRequiredPak18(val5))
+					{
+						_003CneedRestart_003E5__15 = true;
+					}
+					flag3 = UKuroLauncherLibrary.IsStartupMountSuccess();
+					if ((_003CneedRestart_003E5__15 | _003CbRepairLangMountFile_003E5__13) || !flag3)
+					{
+						if (_003CenableShaderEarlyCompile_003E5__11 && _003C_003E8__1.shaderCoordinator != null && _003C_003E8__1.shaderCoordinator.IsRegistered)
+						{
+							val3 = hotPatch.WaitForEarlyCompileHandoff(_003C_003E8__1.hotFixViewManager).GetAwaiter();
+							if (!val3.IsCompleted)
+							{
+								num = (_003C_003E1__state = 30);
+								_003C_003Eu__3 = val3;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<EKuroShaderReadinessState>, _003CProcessLineDiff_003Ed__10>(ref val3, ref this);
+								return;
+							}
+							goto IL_1f54;
+						}
+						goto IL_20b1;
+					}
+					val2 = _003ChotPatchProcedure_003E5__8.IsPostUpdateAppVersionChange().GetAwaiter();
 					if (!val2.IsCompleted)
 					{
-						num = (_003C_003E1__state = 28);
+						num = (_003C_003E1__state = 34);
 						_003C_003Eu__2 = val2;
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
 						return;
 					}
-					goto IL_1c0f;
-					IL_25a7:
+					goto IL_2302;
+					IL_1882:
 					val.GetResult();
-					data15 = new HotPatchLog
-					{
-						s_step_id = "launcher_hp_close_view"
-					};
-					HotPatchLogReport.Instance.Report(data15);
-					val3 = _003C_003E8__1.hotFixViewManager.CloseHotFix();
-					val = val3.GetAwaiter();
+					_003C_003E8__1.hotFixViewManager.RefreshViewLoginStateBeforeLogin();
+					LauncherServer.Instance.PingAllRegion();
+					val4 = HotFixManager.SdkLogin(_003C_003E8__1.hotFixViewManager.RefreshViewLoginStateOnLoginSuccess);
+					val = val4.GetAwaiter();
 					if (!val.IsCompleted)
 					{
-						num = (_003C_003E1__state = 37);
+						num = (_003C_003E1__state = 24);
 						_003C_003Eu__1 = val;
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 						return;
 					}
-					break;
-					IL_0edf:
+					goto IL_1915;
+					IL_1082:
+					val.GetResult();
+					val4 = _003C_003E8__1.hotFixViewManager.WaitFrame();
+					val = val4.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 16);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+						return;
+					}
+					goto IL_10f0;
+					IL_15f2:
+					val.GetResult();
+					val2 = _003ChotPatchProcedure_003E5__8.UpdateResource(bUseBgDownload: false, _003ClauncherDiff_003E5__10, bIsLauncher: true).GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 21);
+						_003C_003Eu__2 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+						return;
+					}
+					goto IL_1662;
+					IL_2207:
+					if (val2.GetResult())
+					{
+						if (_003CappPlatform_003E5__4 == "Windows")
+						{
+							if (_003CbIsWinAutoRestartPlatform_003E5__16)
+							{
+								UKuroLauncherLibrary.CreateRestartFile();
+							}
+							AppUtil.QuitGame("ProcessLine");
+						}
+						else if (_003CappPlatform_003E5__4 == "IOS" || _003CappPlatform_003E5__4 == "Mac" || _003CappPlatform_003E5__4 == "OpenHarmony" || _003CappPlatform_003E5__4 == "WinGDK")
+						{
+							AppUtil.QuitGame("ProcessLine");
+						}
+						else
+						{
+							UKuroLauncherLibrary.RestartApplication("@echo off\nset /a \"pid=%~1\"\nset \"exe_path=%~2\"\n:waitloop\ntasklist | findstr /C:\" %pid% \" >nul\nif errorlevel 1 (\n\tgoto launch\n) else (\n\ttaskkill /pid %pid% /f >nul\n\ttimeout /t 1 /nobreak >nul\n\tgoto waitloop\n)\n:launch\nstart \"\" \"%exe_path%\"\nexit 0");
+						}
+					}
+					goto end_IL_000e;
+					IL_271e:
+					val.GetResult();
+					if (_003CappPlatform_003E5__4 == "Android" || _003CappPlatform_003E5__4 == "IOS" || _003CappPlatform_003E5__4 == "OpenHarmony")
+					{
+						UKuroLauncherLibrary.ReloadShaderLibrary();
+					}
+					data15 = new HotPatchLog
+					{
+						s_step_id = "launcher_hp_compile_shader"
+					};
+					HotPatchLogReport.Instance.Report(data15);
+					val4 = hotPatch.ShowCompileShadersProgress(_003C_003E8__1.hotFixViewManager, _003CenableShaderEarlyCompile_003E5__11);
+					val = val4.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 39);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+						return;
+					}
+					goto IL_27ec;
+					IL_1915:
+					val.GetResult();
+					LauncherLog.Instance.Info("HotFix阶段-完成登录", default(ReadOnlySpan<(string, object)>));
+					if ((UnrealScriptStructProxy)(object)HotFixManager.LoginData != (UnrealScriptStructProxy)null)
+					{
+						HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("pre_login_initial", "success", "pre_login_initial", HotFixManager.LoginData.Uid));
+					}
+					else
+					{
+						HotPatchLoginReport.Report(HotPatchLoginReport.CreateHotPatchLog("pre_login_initial", "fail"));
+					}
+					data16 = new HotPatchLog
+					{
+						s_step_id = "launcher_hp_pak_key_update"
+					};
+					HotPatchLogReport.Instance.Report(data16);
+					val2 = PakKeyUpdate.Instance.CheckPakKey(null, null).GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 25);
+						_003C_003Eu__2 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+						return;
+					}
+					goto IL_1a02;
+					IL_10f0:
+					val.GetResult();
+					goto end_IL_000e;
+					IL_1a80:
+					LanguageUpdateManager.Instance.Init(hotPatch.WorldContext);
+					data17 = new HotPatchLog
+					{
+						s_step_id = "launcher_hp_update_resource"
+					};
+					HotPatchLogReport.Instance.Report(data17);
+					downloader = new UrlPrefixDownload();
+					reportEvent = new UpdateReportEvent("resource");
+					uiEvent = new UpdateUiEvent(_003C_003E8__1.hotFixViewManager, "resource");
+					list = new List<ResPackageInfo>();
+					shaderInfo = ResPackageInfo.ShaderInfo;
+					if (shaderInfo != null)
+					{
+						list.Add(shaderInfo);
+					}
+					list.Add(ResPackageInfo.ResourceInfo);
+					allLanguageInfos = ResPackageInfo.GetAllLanguageInfos();
+					_003CbRepairLangMountFile_003E5__13 = false;
+					enumerator = allLanguageInfos.GetEnumerator();
+					try
+					{
+						while (enumerator.MoveNext())
+						{
+							if (enumerator.Current.SkipLangUpdateButMountFileModify())
+							{
+								_003CbRepairLangMountFile_003E5__13 = true;
+							}
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+						}
+					}
+					list.AddRange(allLanguageInfos);
+					_003CresourceDiff_003E5__14 = new DiffUpdate(list, downloader, uiEvent, reportEvent);
+					_003CresourceDiff_003E5__14.AddSpaceNotEnoughHandler((long needSize, long freeSize, bool isRetry) =>
+					{
+						ResourceDiffUpdaterManager.Instance.ReportResDownloadDeviceStorageState(needSize, freeSize, isRetry);
+					});
+					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadStart, new Dictionary<string, string> { ["eventParams"] = "update_voice" }));
+					_003ChotPatchProcedure_003E5__8.RegistryExtraPack = [AsyncStateMachine(typeof(_003C_003Ec._003C_003CProcessLineDiff_003Eb__10_8_003Ed))] (DiffUpdate diffUpdate, HotFixManager viewMgr) =>
+					{
+						//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+						//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+						_003C_003Ec._003C_003CProcessLineDiff_003Eb__10_8_003Ed obj = default;
+						obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+						obj.diffUpdate = diffUpdate;
+						obj.viewMgr = viewMgr;
+						obj._003C_003E1__state = -1;
+						obj._003C_003Et__builder.Start<_003C_003Ec._003C_003CProcessLineDiff_003Eb__10_8_003Ed>(ref obj);
+						return obj._003C_003Et__builder.Task;
+					};
+					val4 = NearbyQuitGate.ParkIfPending();
+					val = val4.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 27);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+						return;
+					}
+					goto IL_1c3d;
+					IL_1f54:
+					result3 = val3.GetResult();
+					if ((int)result3 == 6)
+					{
+						HotPatchLog data18 = new HotPatchLog
+						{
+							s_step_id = "launcher_hp_check_driver_n"
+						};
+						HotPatchLogReport.Instance.Report(data18);
+						val4 = hotPatch.CheckGLDriver(_003C_003E8__1.hotFixViewManager);
+						val = val4.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 31);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+							return;
+						}
+						goto IL_1feb;
+					}
+					LauncherLog.Instance.Warn("提前预编译未成功接管，跳过重启前着色器编译，直接弹窗重启", ("state", (object)((object)result3/*cast due to constrained. prefix*/).ToString()));
+					goto IL_20b1;
+					IL_121f:
+					val.GetResult();
+					iosAuditFirstDownloadTip = BaseConfigController.Instance.GetIosAuditFirstDownloadTip();
+					iosAuditFirstDownloadTipWithSkip = BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip();
+					item = KuroApplication.IniPlatformName();
+					instance3 = LauncherLog.Instance;
+					buffer3 = default;
+					buffer3[0] = ("needBackToGame", _003CneedBackToGame_003E5__7);
+					buffer3[1] = ("iosAuditFirstDownloadTip", iosAuditFirstDownloadTip);
+					buffer3[2] = ("iosAuditFirstDownloadTipWithSkip", iosAuditFirstDownloadTipWithSkip);
+					buffer3[3] = ("platformName", item);
+					instance3.Info("[iOS母包] [BackToGame] [ProcessLineDiff] 是否跳过热更", buffer3);
+					if (_003CneedBackToGame_003E5__7 | iosAuditFirstDownloadTipWithSkip)
+					{
+						if (_003CneedBackToGame_003E5__7)
+						{
+							LauncherLog.Instance.Info("跳过热更时取 pak 数据.", default(ReadOnlySpan<(string, object)>));
+							val2 = PakKeyUpdate.Instance.CheckPakKey(null, null).GetAwaiter();
+							if (!val2.IsCompleted)
+							{
+								num = (_003C_003E1__state = 18);
+								_003C_003Eu__2 = val2;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
+								return;
+							}
+							goto IL_136f;
+						}
+						goto IL_13ed;
+					}
+					_003C_003E8__1.hotFixViewManager.TryShowNoticeBtn();
+					data19 = new HotPatchLog
+					{
+						s_step_id = "launcher_hp_update_launcher"
+					};
+					HotPatchLogReport.Instance.Report(data19);
+					downloader2 = new UrlPrefixDownload();
+					reportEvent2 = new UpdateReportEvent("launcher");
+					uiEvent2 = new UpdateUiEvent(_003C_003E8__1.hotFixViewManager, "launcher");
+					resPackageInfos = new List<ResPackageInfo> { ResPackageInfo.LauncherInfo };
+					_003ClauncherDiff_003E5__10 = new DiffUpdate(resPackageInfos, downloader2, uiEvent2, reportEvent2);
+					_003CenableShaderEarlyCompile_003E5__11 = BaseConfigController.Instance.IsShaderEarlyCompileEnabled() && (_003CappPlatform_003E5__4 == "Android" || _003CappPlatform_003E5__4 == "IOS");
+					UKuroShaderReadinessLibrary.SetEarlyCompileEnabled(_003CenableShaderEarlyCompile_003E5__11);
+					_003C_003E8__1.shaderCoordinator = (_003CenableShaderEarlyCompile_003E5__11 ? new ShaderReadinessCoordinator() : null);
+					_003ChotPatchProcedure_003E5__8.OnAfterAnalyzeRequireFiles = (DiffUpdate update, bool isLauncher) =>
+					{
+						//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+						//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+						_003C_003E8__1.shaderCoordinator?.AddAnalyzedTargets(update);
+						if (!isLauncher && _003C_003E8__1.shaderCoordinator != null)
+						{
+							_003C_003E8__1.shaderCoordinator.RegisterOnce(UKuroLauncherLibrary.GetAppVersion());
+							UniTaskExtensions.Forget(HotPatchLogReport.Instance.ReportEarlyShaderCompileStart());
+						}
+						return UniTask.CompletedTask;
+					};
+					val4 = NearbyQuitGate.ParkIfPending();
+					val = val4.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 20);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
+						return;
+					}
+					goto IL_15f2;
+					IL_0eec:
 					if (val2.GetResult())
 					{
 						HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.HotPatchEnd, "AppUpdateRequired");
@@ -2093,8 +2293,8 @@ public class HotPatch : Singleton
 						_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
 						HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
 						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.VersionCheckFail, new Dictionary<string, string> { ["eventParams"] = "check_app_version_failed" }));
-						val3 = PackageUpdateController.Instance.TryOpenPackageUpdateTipsView(_003C_003E8__1.hotFixViewManager);
-						val = val3.GetAwaiter();
+						val4 = PackageUpdateController.Instance.TryOpenPackageUpdateTipsView(_003C_003E8__1.hotFixViewManager);
+						val = val4.GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 15);
@@ -2102,7 +2302,7 @@ public class HotPatch : Singleton
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 							return;
 						}
-						goto IL_1075;
+						goto IL_1082;
 					}
 					value3 = new Dictionary<string, bool> { { "NeedUpdateApp", false } };
 					_003CcheckAppVersionLog_003E5__9.s_step_result = LauncherJson.Stringify(value3);
@@ -2113,8 +2313,8 @@ public class HotPatch : Singleton
 					ResPackageInfo.Init(hotPatch.PathModule);
 					PakKeyUpdate.Instance.Init(hotPatch.PathModule);
 					VideoResUpdate.Instance.SetViewMgr(_003C_003E8__1.hotFixViewManager);
-					val3 = ResourceDiffUpdaterManager.Instance.Init();
-					val = val3.GetAwaiter();
+					val4 = ResourceDiffUpdaterManager.Instance.Init();
+					val = val4.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 17);
@@ -2122,90 +2322,28 @@ public class HotPatch : Singleton
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_1212;
-					IL_19ef:
-					val2.GetResult();
-					goto IL_19f7;
-					IL_15d9:
-					if (val2.GetResult())
-					{
-						HotPatchLog data16 = new HotPatchLog
-						{
-							s_step_id = "launcher_hp_mount_launcher"
-						};
-						HotPatchLogReport.Instance.Report(data16);
-						CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadEnd, new Dictionary<string, string> { ["eventParams"] = "update_launcher" }));
-						HotPatchLog data17 = new HotPatchLog
-						{
-							s_step_id = "launcher_hp_wether_reboot_launcher"
-						};
-						HotPatchLogReport.Instance.Report(data17);
-						_003ClauncherNeedRestart_003E5__11 = _003ClauncherDiff_003E5__10.NeedReboot();
-						if (_003ClauncherNeedRestart_003E5__11)
-						{
-							LauncherLog.Instance.Info("热更器有更新需要重启，延迟到资源热更完成后统一重启！", default(ReadOnlySpan<(string, object)>));
-						}
-						val2 = hotPatch.CheckIosDeviceSupport(_003CappPlatform_003E5__4, _003C_003E8__1.hotFixViewManager).GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 22);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-							return;
-						}
-						goto IL_1766;
-					}
-					HotPatchLogReport.Instance.ReportLogin(3, "update_failed");
-					_003Cend_ret_003E5__6.success = false;
-					_003Cend_ret_003E5__6.info = "update launcher failed";
-					_003CendLog_003E5__5.s_step_result = LauncherJson.Stringify(_003Cend_ret_003E5__6);
-					HotPatchLogReport.Instance.Report(_003CendLog_003E5__5);
-					CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.ReportEvent(HotPatchReportData.CreateData(ESdkHotPatchReportEnum.ResourceDownloadFail, new Dictionary<string, string> { ["eventParams"] = "update_launcher_updateResource_failed" }));
-					goto end_IL_000e;
-					IL_1075:
-					val.GetResult();
-					val3 = _003C_003E8__1.hotFixViewManager.WaitFrame();
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 16);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CProcessLineDiff_003Ed__10>(ref val, ref this);
-						return;
-					}
-					goto IL_10e3;
-					IL_1569:
-					val.GetResult();
-					val2 = _003ChotPatchProcedure_003E5__8.UpdateResource(bUseBgDownload: false, _003ClauncherDiff_003E5__10, bIsLauncher: true).GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 21);
-						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CProcessLineDiff_003Ed__10>(ref val2, ref this);
-						return;
-					}
-					goto IL_15d9;
+					goto IL_121f;
 				}
 				val.GetResult();
-				HotPatchLog data18 = new HotPatchLog
+				HotPatchLog data20 = new HotPatchLog
 				{
 					s_step_id = "launcher_hp_call_finish"
 				};
-				HotPatchLogReport.Instance.Report(data18);
-				bool flag6 = _003ClauncherDiff_003E5__10.HadDiskChange || _003CresourceDiff_003E5__13.HadDiskChange || _003ChotPatchProcedure_003E5__8.HadOldResCleaned;
+				HotPatchLogReport.Instance.Report(data20);
+				bool flag4 = _003ClauncherDiff_003E5__10.HadDiskChange || _003CresourceDiff_003E5__14.HadDiskChange || _003ChotPatchProcedure_003E5__8.HadOldResCleaned;
 				LauncherLog instance5 = LauncherLog.Instance;
 				_003C_003Ey__InlineArray4<(string, object)> buffer5 = default;
 				buffer5[0] = ("launcherDiff.HadDiskChange", _003ClauncherDiff_003E5__10.HadDiskChange);
-				buffer5[1] = ("resourceDiff.HadDiskChange", _003CresourceDiff_003E5__13.HadDiskChange);
+				buffer5[1] = ("resourceDiff.HadDiskChange", _003CresourceDiff_003E5__14.HadDiskChange);
 				buffer5[2] = ("HadOldResCleaned", _003ChotPatchProcedure_003E5__8.HadOldResCleaned);
-				buffer5[3] = ("hasAnyDiskChange", flag6);
+				buffer5[3] = ("hasAnyDiskChange", flag4);
 				instance5.Info("[ExitCode] final summary", buffer5);
-				hotPatch.OnHotPatchFinish(updated: true, _003ChotPatchProcedure_003E5__8, flag6);
-				HotPatchLog data19 = new HotPatchLog
+				hotPatch.OnHotPatchFinish(updated: true, _003ChotPatchProcedure_003E5__8, flag4);
+				HotPatchLog data21 = new HotPatchLog
 				{
 					s_step_id = "launcher_hp_all_complete"
 				};
-				HotPatchLogReport.Instance.Report(data19);
+				HotPatchLogReport.Instance.Report(data21);
 				if ((UnrealScriptStructProxy)(object)HotFixManager.LoginData != (UnrealScriptStructProxy)null)
 				{
 					HotPatchLoginReport.ReportGameLoadComplete(HotPatchLoginReport.CreateHotPatchLog("game_load_complete", "success", "game_load_complete", HotFixManager.LoginData.Uid));
@@ -2224,7 +2362,7 @@ public class HotPatch : Singleton
 				_003ChotPatchProcedure_003E5__8 = null;
 				_003CcheckAppVersionLog_003E5__9 = null;
 				_003ClauncherDiff_003E5__10 = null;
-				_003CresourceDiff_003E5__13 = null;
+				_003CresourceDiff_003E5__14 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
@@ -2237,7 +2375,7 @@ public class HotPatch : Singleton
 			_003ChotPatchProcedure_003E5__8 = null;
 			_003CcheckAppVersionLog_003E5__9 = null;
 			_003ClauncherDiff_003E5__10 = null;
-			_003CresourceDiff_003E5__13 = null;
+			_003CresourceDiff_003E5__14 = null;
 			_003C_003Et__builder.SetResult();
 			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass10_0._003C_003CProcessLineDiff_003Eg__requestBaseData_007C3_003Ed))]
 			UniTask<IDoResult> requestBaseData()
@@ -2301,11 +2439,15 @@ public class HotPatch : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowCompileShadersProgress_003Ed__14 : IAsyncStateMachine
+	private struct _003CShowCompileShadersProgress_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public bool waitForEarlyCompile;
+
+		public HotPatch _003C_003E4__this;
 
 		public HotFixManager view;
 
@@ -2313,64 +2455,151 @@ public class HotPatch : Singleton
 
 		private int _003Ctotal_003E5__3;
 
-		private Awaiter _003C_003Eu__1;
+		private Awaiter<EKuroShaderReadinessState> _003C_003Eu__1;
+
+		private Awaiter _003C_003Eu__2;
 
 		private void MoveNext()
 		{
-			//IL_0210: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_037f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0384: Unknown result type (might be due to invalid IL or missing references)
-			//IL_038c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0484: Unknown result type (might be due to invalid IL or missing references)
-			//IL_048c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0291: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0437: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0493: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0498: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_052a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_052f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0537: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0594: Unknown result type (might be due to invalid IL or missing references)
+			//IL_059c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0455: Unknown result type (might be due to invalid IL or missing references)
+			//IL_045a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_045e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0463: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0554: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0559: Unknown result type (might be due to invalid IL or missing references)
+			//IL_055d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0562: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0478: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0577: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0579: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ec: Unknown result type (might be due to invalid IL or missing references)
 			//IL_04f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0341: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0346: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0441: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0446: Unknown result type (might be due to invalid IL or missing references)
-			//IL_044a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_044f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0364: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0366: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0464: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0466: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0257: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_050f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0511: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0271: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0273: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0411: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
+			HotPatch hotPatch = _003C_003E4__this;
 			try
 			{
-				UniTask val2;
+				Awaiter<EKuroShaderReadinessState> val2;
 				Awaiter val;
+				UniTask val3;
 				switch (num)
 				{
 				default:
+					if (waitForEarlyCompile)
+					{
+						val2 = hotPatch.WaitForEarlyCompileHandoff(view).GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<EKuroShaderReadinessState>, _003CShowCompileShadersProgress_003Ed__15>(ref val2, ref this);
+							return;
+						}
+						goto IL_0095;
+					}
+					goto IL_009d;
+				case 0:
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0095;
+				case 1:
+					val = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_02a8;
+				case 2:
+					val = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0446;
+				case 3:
+					val = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_04af;
+				case 4:
+					val = _003C_003Eu__2;
+					_003C_003Eu__2 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0546;
+				case 5:
+					{
+						val = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						break;
+					}
+					IL_0446:
+					val.GetResult();
+					val3 = view.WaitFrame(15);
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 3);
+						_003C_003Eu__2 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__15>(ref val, ref this);
+						return;
+					}
+					goto IL_04af;
+					IL_0546:
+					val.GetResult();
+					val3 = view.WaitFrame();
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 5);
+						_003C_003Eu__2 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__15>(ref val, ref this);
+						return;
+					}
+					break;
+					IL_0095:
+					val2.GetResult();
+					goto IL_009d;
+					IL_009d:
 					UKuroLauncherLibrary.ResumeCompileShader();
 					_003Cremain_003E5__2 = UKuroLauncherLibrary.GetRemainPrecompileShaders();
 					if (_003Cremain_003E5__2 <= 0)
@@ -2400,16 +2629,16 @@ public class HotPatch : Singleton
 							buffer[0] = ("remain", _003Cremain_003E5__2);
 							buffer[1] = ("total", _003Ctotal_003E5__3);
 							instance.Info("begin show precompile shaders progress.", buffer);
-							val2 = view.WaitFrame(15);
-							val = val2.GetAwaiter();
+							val3 = view.WaitFrame(15);
+							val = val3.GetAwaiter();
 							if (!val.IsCompleted)
 							{
-								num = (_003C_003E1__state = 0);
-								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__14>(ref val, ref this);
+								num = (_003C_003E1__state = 1);
+								_003C_003Eu__2 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__15>(ref val, ref this);
 								return;
 							}
-							goto IL_022c;
+							goto IL_02a8;
 						}
 						LauncherLog instance2 = LauncherLog.Instance;
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
@@ -2417,41 +2646,19 @@ public class HotPatch : Singleton
 						buffer2[1] = ("total", _003Ctotal_003E5__3);
 						instance2.Error("precompile shaders total < remain.", buffer2);
 					}
-					goto end_IL_0007;
-				case 0:
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_022c;
-				case 1:
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_039b;
-				case 2:
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_0404;
-				case 3:
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_049b;
-				case 4:
-					{
-						val = _003C_003Eu__1;
-						_003C_003Eu__1 = default;
-						num = (_003C_003E1__state = -1);
-						break;
-					}
-					IL_022c:
+					goto end_IL_000e;
+					IL_02a8:
 					val.GetResult();
 					UKuroLauncherLibrary.SetPrecompileShaderBatchMode(2);
-					goto IL_0416;
-					IL_0416:
+					goto IL_04c1;
+					IL_04c1:
 					if (_003Cremain_003E5__2 > 0)
 					{
+						if (_003Cremain_003E5__2 > _003Ctotal_003E5__3)
+						{
+							int totalPrecompileShaders = UKuroLauncherLibrary.GetTotalPrecompileShaders();
+							_003Ctotal_003E5__3 = ((totalPrecompileShaders >= _003Cremain_003E5__2) ? totalPrecompileShaders : _003Cremain_003E5__2);
+						}
 						float num2 = (float)(_003Ctotal_003E5__3 - _003Cremain_003E5__2) * 1f / (float)_003Ctotal_003E5__3;
 						string text2 = $"{num2 * 100f:F0}%";
 						LauncherLog instance3 = LauncherLog.Instance;
@@ -2461,55 +2668,31 @@ public class HotPatch : Singleton
 						buffer3[2] = ("rate", num2);
 						buffer3[3] = ("percent", text2);
 						instance3.Debug("precompile shaders progress.", buffer3);
-						val2 = view.UpdateProgress(true, num2, "CompilingShader", text2);
-						val = val2.GetAwaiter();
+						val3 = view.UpdateProgress(true, num2, "CompilingShader", text2);
+						val = val3.GetAwaiter();
 						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__14>(ref val, ref this);
+							num = (_003C_003E1__state = 2);
+							_003C_003Eu__2 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__15>(ref val, ref this);
 							return;
 						}
-						goto IL_039b;
+						goto IL_0446;
 					}
-					val2 = view.UpdateProgress(true, 1f, "CompilingShader", "100%");
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 3);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__14>(ref val, ref this);
-						return;
-					}
-					goto IL_049b;
-					IL_0404:
-					val.GetResult();
-					_003Cremain_003E5__2 = UKuroLauncherLibrary.GetRemainPrecompileShaders();
-					goto IL_0416;
-					IL_039b:
-					val.GetResult();
-					val2 = view.WaitFrame(15);
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 2);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__14>(ref val, ref this);
-						return;
-					}
-					goto IL_0404;
-					IL_049b:
-					val.GetResult();
-					val2 = view.WaitFrame();
-					val = val2.GetAwaiter();
+					val3 = view.UpdateProgress(true, 1f, "CompilingShader", "100%");
+					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 4);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__14>(ref val, ref this);
+						_003C_003Eu__2 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowCompileShadersProgress_003Ed__15>(ref val, ref this);
 						return;
 					}
-					break;
+					goto IL_0546;
+					IL_04af:
+					val.GetResult();
+					_003Cremain_003E5__2 = UKuroLauncherLibrary.GetRemainPrecompileShaders();
+					goto IL_04c1;
 				}
 				val.GetResult();
 				HotPatchLog data2 = new HotPatchLog
@@ -2518,7 +2701,7 @@ public class HotPatch : Singleton
 				};
 				HotPatchLogReport.Instance.Report(data2);
 				HotPatchLogReport.Instance.ReportStartupTiming(EStartupTimingStep.ShaderCompileEnd);
-				end_IL_0007:;
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -2528,6 +2711,114 @@ public class HotPatch : Singleton
 			}
 			_003C_003E1__state = -2;
 			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CWaitForEarlyCompileHandoff_003Ed__14 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<EKuroShaderReadinessState> _003C_003Et__builder;
+
+		public HotFixManager view;
+
+		private DateTime _003ChandoffStart_003E5__2;
+
+		private bool _003ChandoffWarningLogged_003E5__3;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Invalid comparison between Unknown and I4
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			EKuroShaderReadinessState result;
+			try
+			{
+				if (num != 0)
+				{
+					_003ChandoffStart_003E5__2 = DateTime.UtcNow;
+					_003ChandoffWarningLogged_003E5__3 = false;
+					goto IL_001f;
+				}
+				Awaiter val = _003C_003Eu__1;
+				_003C_003Eu__1 = default;
+				num = (_003C_003E1__state = -1);
+				goto IL_0134;
+				IL_0134:
+				val.GetResult();
+				goto IL_001f;
+				IL_001f:
+				EKuroShaderReadinessState state = UKuroShaderReadinessLibrary.GetState();
+				if (state - 2 <= 3)
+				{
+					double totalSeconds = (DateTime.UtcNow - _003ChandoffStart_003E5__2).TotalSeconds;
+					if (!_003ChandoffWarningLogged_003E5__3 && totalSeconds >= 15.0)
+					{
+						_003ChandoffWarningLogged_003E5__3 = true;
+						LauncherLog instance = LauncherLog.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+						buffer[0] = ("state", ((object)state/*cast due to constrained. prefix*/).ToString());
+						buffer[1] = ("waitedSeconds", totalSeconds);
+						instance.Warn("Shader 提前编译交接等待较久，继续等待", buffer);
+					}
+					UniTask val2 = view.WaitFrame();
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForEarlyCompileHandoff_003Ed__14>(ref val, ref this);
+						return;
+					}
+					goto IL_0134;
+				}
+				result = state;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result);
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -2618,7 +2909,7 @@ public class HotPatch : Singleton
 		UKuroLauncherLibrary.PreloadRequiredBp();
 		if (!UKuroStaticLibrary.IsEditor((UObject)(object)GameInstance))
 		{
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GameInstance), "DisableAllScreenMessages", (APlayerController)null);
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GameInstance), "DisableAllScreenMessages", (APlayerController)null);
 		}
 		AActor.SetKuroNetMode((EKuroNetMode)1);
 		LauncherLog.Instance.Info("Launch success, ready to call main. Byebye launcher.", default(ReadOnlySpan<(string, object)>));
@@ -2723,29 +3014,47 @@ public class HotPatch : Singleton
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CShowCompileShadersProgress_003Ed__14))]
-	private UniTask ShowCompileShadersProgress(HotFixManager view)
+	[AsyncStateMachine(typeof(_003CWaitForEarlyCompileHandoff_003Ed__14))]
+	private UniTask<EKuroShaderReadinessState> WaitForEarlyCompileHandoff(HotFixManager view)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowCompileShadersProgress_003Ed__14 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		_003CWaitForEarlyCompileHandoff_003Ed__14 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<EKuroShaderReadinessState>.Create();
 		obj.view = view;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowCompileShadersProgress_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitForEarlyCompileHandoff_003Ed__14>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CShowCompileShadersProgress_003Ed__15))]
+	private UniTask ShowCompileShadersProgress(HotFixManager view, bool waitForEarlyCompile = false)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CShowCompileShadersProgress_003Ed__15 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.view = view;
+		obj.waitForEarlyCompile = waitForEarlyCompile;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CShowCompileShadersProgress_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void ClearPatch()
 	{
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
 		LauncherLog.Instance.Info("开始清理补丁！", default(ReadOnlySpan<(string, object)>));
 		HotPatchLog hotPatchLog = new HotPatchLog();
 		hotPatchLog.s_step_id = "clear_patch_resources";
 		HotPatchLogReport.Instance.Report(hotPatchLog);
+		PatchTaskRecord.ClearAll();
 		ResPackageInfo.LauncherInfo.ClearRecord();
+		ResPackageInfo.ShaderInfo?.ClearRecord();
 		ResPackageInfo.ResourceInfo.ClearRecord();
 		foreach (ResPackageInfo allLanguageInfo in ResPackageInfo.GetAllLanguageInfos())
 		{
@@ -2795,7 +3104,33 @@ public class HotPatch : Singleton
 		{
 			LauncherLog.Instance.Info("clear patch!", ("ret", (object)text));
 		}
+		bool flag = UKuroLauncherLibrary.ShouldDestroyCSharpEnvOnClearPatch();
+		bool flag2 = IsWinAutoRestartPlatform();
+		LauncherLog instance = LauncherLog.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("destroyCSharpEnv", flag);
+		buffer[1] = ("winAutoRestart", flag2);
+		instance.Info("清补丁后重启方式", buffer);
+		if (flag & flag2)
+		{
+			UKuroLauncherLibrary.CreateRestartFile();
+		}
 		RestartToBootstrap(notifyClearPatch: true);
+	}
+
+	private bool IsWinAutoRestartPlatform()
+	{
+		if (KuroApplication.IniPlatformNameIncludeEditor() != "Windows")
+		{
+			return false;
+		}
+		string channelId = CSharpScript.Launcher.HotPatchKuroSdk.HotPatchKuroSdk.Instance.GetChannelId();
+		bool flag = channelId == 172.ToString() || channelId == 170.ToString();
+		if (!CSharpScript.Launcher.Platform.Platform.Instance.IsCloudGame())
+		{
+			return !flag;
+		}
+		return false;
 	}
 
 	private void RestartToBootstrap(bool notifyClearPatch, bool bClearAll = true)

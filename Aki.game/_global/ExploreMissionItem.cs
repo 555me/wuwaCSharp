@@ -6,7 +6,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class ExploreMissionItem : UiPanelBase, IGridProxy<ExploreAreaMissionData>
+public class ExploreMissionItem : UiPanelBase, IGridProxy<ExploreAreaMissionData>, IGridProxy
 {
 	private enum EChildType
 	{
@@ -21,7 +21,7 @@ public class ExploreMissionItem : UiPanelBase, IGridProxy<ExploreAreaMissionData
 
 	private ExploreAreaMissionData? ExploreAreaMissionData;
 
-	public IScrollViewDelegate<IGridProxy<ExploreAreaMissionData>, ExploreAreaMissionData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

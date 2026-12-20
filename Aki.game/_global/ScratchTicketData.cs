@@ -162,7 +162,7 @@ public class ScratchTicketData : ActivityBaseData
 				return conditionData;
 			}
 		}
-		Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "ScratchTicketData无法获取条件id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "ScratchTicketData无法获取条件id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 

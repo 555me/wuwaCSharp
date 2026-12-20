@@ -11,7 +11,7 @@ public sealed class PlayerAccessRangeRequest : IMessage<PlayerAccessRangeRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RangeEntityIdFieldNumber = 2;
+	public const int RangeEntityIdFieldNumber = 5;
 
 	private long rangeEntityId_;
 
@@ -153,7 +153,7 @@ public sealed class PlayerAccessRangeRequest : IMessage<PlayerAccessRangeRequest
 	{
 		if (RangeEntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(RangeEntityId);
 		}
 		if (AccessRangeType != AccessRangeType.RangeEnter)
@@ -224,7 +224,7 @@ public sealed class PlayerAccessRangeRequest : IMessage<PlayerAccessRangeRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 40u:
 				RangeEntityId = input.ReadInt64();
 				break;
 			case 72u:

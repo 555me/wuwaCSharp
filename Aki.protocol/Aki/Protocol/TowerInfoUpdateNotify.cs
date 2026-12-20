@@ -11,7 +11,7 @@ public sealed class TowerInfoUpdateNotify : IMessage<TowerInfoUpdateNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TowerInfoFieldNumber = 2;
+	public const int TowerInfoFieldNumber = 3;
 
 	private TowerInfo towerInfo_;
 
@@ -126,7 +126,7 @@ public sealed class TowerInfoUpdateNotify : IMessage<TowerInfoUpdateNotify>, IMe
 	{
 		if (towerInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)TowerInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class TowerInfoUpdateNotify : IMessage<TowerInfoUpdateNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

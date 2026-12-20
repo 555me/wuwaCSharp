@@ -11,11 +11,11 @@ public sealed class PrivateChatOperateRequest : IMessage<PrivateChatOperateReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OperateTypeFieldNumber = 5;
+	public const int OperateTypeFieldNumber = 14;
 
 	private PrivateChatOperateType operateType_;
 
-	public const int TarPlayerIdFieldNumber = 15;
+	public const int TarPlayerIdFieldNumber = 3;
 
 	private int tarPlayerId_;
 
@@ -151,15 +151,15 @@ public sealed class PrivateChatOperateRequest : IMessage<PrivateChatOperateReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (OperateType != PrivateChatOperateType.CloseChat)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)OperateType);
-		}
 		if (TarPlayerId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(TarPlayerId);
+		}
+		if (OperateType != PrivateChatOperateType.CloseChat)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)OperateType);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PrivateChatOperateRequest : IMessage<PrivateChatOperateReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				OperateType = (PrivateChatOperateType)input.ReadEnum();
-				break;
-			case 120u:
+			case 24u:
 				TarPlayerId = input.ReadInt32();
+				break;
+			case 112u:
+				OperateType = (PrivateChatOperateType)input.ReadEnum();
 				break;
 			}
 		}

@@ -47,11 +47,6 @@ public struct ICheckFishingCageFillingRatio : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckFishingCageFillingRatio GetRootAsICheckFishingCageFillingRatio(ByteBuffer _bb)
 	{
 		return GetRootAsICheckFishingCageFillingRatio(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckFishingCageFillingRatio : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckFishingCageFillingRatio> CreateICheckFishingCageFillingRatio(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, ECompare Compare = ECompare.Eq, int Ratio = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddRatio(builder, Ratio);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckFishingCageFillingRatio(builder);
-	}
-
-	public static void StartICheckFishingCageFillingRatio(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddRatio(FlatBufferBuilder builder, int ratio)
-	{
-		builder.AddInt(2, ratio, 0);
-	}
-
-	public static Offset<ICheckFishingCageFillingRatio> EndICheckFishingCageFillingRatio(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckFishingCageFillingRatio>(builder.EndTable());
-	}
-
-	public ICheckFishingCageFillingRatioT UnPack()
-	{
-		ICheckFishingCageFillingRatioT checkFishingCageFillingRatioT = new ICheckFishingCageFillingRatioT();
-		UnPackTo(checkFishingCageFillingRatioT);
-		return checkFishingCageFillingRatioT;
-	}
-
-	public void UnPackTo(ICheckFishingCageFillingRatioT _o)
-	{
-		_o.Type = Type;
-		_o.Compare = Compare;
-		_o.Ratio = Ratio;
-	}
-
-	public static Offset<ICheckFishingCageFillingRatio> Pack(FlatBufferBuilder builder, ICheckFishingCageFillingRatioT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckFishingCageFillingRatio(builder, _o.Type, _o.Compare, _o.Ratio);
 	}
 }

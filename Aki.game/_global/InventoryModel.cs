@@ -4,6 +4,7 @@ using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Game.Common;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Activity.ActivityContent.Pinball;
 using CSharpScript.Game.Module.Activity.ActivityContent.Roverlike;
 using CSharpScript.Game.Module.Inventory;
 using CSharpScript.Game.Module.PermanentRogue;
@@ -1080,10 +1081,17 @@ public class InventoryModel : ModelBase
 			InventoryDefine.EItemDataType.CalabashSkinItem => GetCalabashSkinCount(itemConfigId), 
 			InventoryDefine.EItemDataType.MotorStickerItem => GetMotorSkinCount(itemConfigId), 
 			InventoryDefine.EItemDataType.MotorSkinItem => GetOwnedMotorSkinCount(itemConfigId), 
+			InventoryDefine.EItemDataType.MechaModelItem => GetMechaModelItemCount(itemConfigId), 
+			InventoryDefine.EItemDataType.MechaPartItem => GetMechaPartItemCount(itemConfigId), 
+			InventoryDefine.EItemDataType.MechaDyeColorItem => GetMechaDyeColorItemCount(itemConfigId), 
+			InventoryDefine.EItemDataType.MechaChromaItem => GetMechaChromaItemCount(itemConfigId), 
 			InventoryDefine.EItemDataType.FurnitureItem => GetFurnitureItemCount(itemConfigId), 
 			InventoryDefine.EItemDataType.OrnamentItem => GetOrnamentItemCount(itemConfigId), 
 			InventoryDefine.EItemDataType.PinballRoleItem => GetPinballRoleItemCount(itemConfigId), 
 			InventoryDefine.EItemDataType.PinballWeaponItem => GetPinballWeaponItemCount(itemConfigId), 
+			InventoryDefine.EItemDataType.DiceGameDiceItem => GetDiceGameDiceItemCount(itemConfigId), 
+			InventoryDefine.EItemDataType.DiceGameBadgeItem => GetDiceGameBadgeItemCount(itemConfigId), 
+			InventoryDefine.EItemDataType.DiceGameCoreBadgeItem => GetDiceGameCoreBadgeItemCount(itemConfigId), 
 			_ => GetCommonItemCount(itemConfigId, uniqueId), 
 		};
 	}
@@ -1188,6 +1196,26 @@ public class InventoryModel : ModelBase
 		return MotorcycleDiyModel.Instance.HasSkin(configId) ? 1 : 0;
 	}
 
+	private int GetMechaModelItemCount(int configId)
+	{
+		return MechaSystemModel.Instance.GetDiyData().IsModelOwned(configId) ? 1 : 0;
+	}
+
+	private int GetMechaPartItemCount(int configId)
+	{
+		return MechaSystemModel.Instance.GetDiyData().IsPartOwned(configId) ? 1 : 0;
+	}
+
+	private int GetMechaDyeColorItemCount(int configId)
+	{
+		return MechaSystemModel.Instance.GetDiyData().IsDyeColorOwned(configId) ? 1 : 0;
+	}
+
+	private int GetMechaChromaItemCount(int configId)
+	{
+		return MechaSystemModel.Instance.GetDiyData().IsChromaOwned(configId) ? 1 : 0;
+	}
+
 	private int GetPhantomArenaCardCount(int configId)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
@@ -1217,12 +1245,27 @@ public class InventoryModel : ModelBase
 
 	private int GetPinballRoleItemCount(int configId)
 	{
-		return 0;
+		return PinballModel.Instance.IsRoleUnlock(configId) ? 1 : 0;
 	}
 
 	private int GetPinballWeaponItemCount(int configId)
 	{
-		return 0;
+		return PinballModel.Instance.GetWeaponItemCount(configId);
+	}
+
+	private int GetDiceGameDiceItemCount(int configId)
+	{
+		return DiceGameModel.Instance.GetDiceItemCount(configId);
+	}
+
+	private int GetDiceGameBadgeItemCount(int configId)
+	{
+		return DiceGameModel.Instance.GetBadgeItemCount(configId);
+	}
+
+	private int GetDiceGameCoreBadgeItemCount(int configId)
+	{
+		return DiceGameModel.Instance.GetCoreBadgeItemCount(configId);
 	}
 
 	private int GetPhantomItemCount(int configId)
@@ -1541,7 +1584,7 @@ public class InventoryModel : ModelBase
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		if (PhantomManageConfig.Count == 0 || !PhantomManageConfig.ContainsKey(type))
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)76, "批量管理方案未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)76, "批量管理方案未初始化", default(ReadOnlySpan<(string, object)>));
 			return new List<PhantomManageConfigData>();
 		}
 		return PhantomManageConfig[type];
@@ -1557,7 +1600,7 @@ public class InventoryModel : ModelBase
 				return item;
 			}
 		}
-		Log.Instance.Error((ELogModule)51, (ELogAuthor)76, "批量管理方案未初始化", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)53, (ELogAuthor)76, "批量管理方案未初始化", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
@@ -1567,7 +1610,7 @@ public class InventoryModel : ModelBase
 		OnePhantomSetting setting = response.Setting;
 		if (!PhantomManageConfig.TryGetValue(type, out List<PhantomManageConfigData> value))
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)76, "批量管理方案更新失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)76, "批量管理方案更新失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int index = setting.Index;
@@ -1605,7 +1648,7 @@ public class InventoryModel : ModelBase
 			OnePhantomSetting setting = settingInfo.Setting;
 			if (setting == null)
 			{
-				Log.Instance.Error((ELogModule)51, (ELogAuthor)44, "批量管理方案设置数据为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)53, (ELogAuthor)44, "批量管理方案设置数据为空", default(ReadOnlySpan<(string, object)>));
 				continue;
 			}
 			PhantomManageConfigData phantomManageConfigData = new PhantomManageConfigData(setting.Index);

@@ -11,15 +11,15 @@ public sealed class MaterialReplaceRequest : IMessage<MaterialReplaceRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetReplaceItemIdFieldNumber = 13;
+	public const int TargetReplaceItemIdFieldNumber = 14;
 
 	private int targetReplaceItemId_;
 
-	public const int ConsumeItemIdFieldNumber = 12;
+	public const int ConsumeItemIdFieldNumber = 15;
 
 	private int consumeItemId_;
 
-	public const int ConsumeItemNumFieldNumber = 15;
+	public const int ConsumeItemNumFieldNumber = 3;
 
 	private int consumeItemNum_;
 
@@ -178,20 +178,20 @@ public sealed class MaterialReplaceRequest : IMessage<MaterialReplaceRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ConsumeItemId != 0)
+		if (ConsumeItemNum != 0)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(ConsumeItemId);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(ConsumeItemNum);
 		}
 		if (TargetReplaceItemId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(TargetReplaceItemId);
 		}
-		if (ConsumeItemNum != 0)
+		if (ConsumeItemId != 0)
 		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt32(ConsumeItemNum);
+			output.WriteInt32(ConsumeItemId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class MaterialReplaceRequest : IMessage<MaterialReplaceRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-				ConsumeItemId = input.ReadInt32();
+			case 24u:
+				ConsumeItemNum = input.ReadInt32();
 				break;
-			case 104u:
+			case 112u:
 				TargetReplaceItemId = input.ReadInt32();
 				break;
 			case 120u:
-				ConsumeItemNum = input.ReadInt32();
+				ConsumeItemId = input.ReadInt32();
 				break;
 			}
 		}

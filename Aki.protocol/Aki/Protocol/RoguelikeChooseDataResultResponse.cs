@@ -13,37 +13,37 @@ public sealed class RoguelikeChooseDataResultResponse : IMessage<RoguelikeChoose
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 8;
+	public const int ErrorParamsFieldNumber = 2;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(66u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(18u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
-	public const int RoguelikeChooseDataNotifyFieldNumber = 14;
+	public const int RoguelikeChooseDataNotifyFieldNumber = 13;
 
 	private RoguelikeChooseDataNotify roguelikeChooseDataNotify_;
 
-	public const int RogueGainEntryListFieldNumber = 13;
+	public const int RogueGainEntryListFieldNumber = 6;
 
-	private static readonly FieldCodec<RogueGainEntry> _repeated_rogueGainEntryList_codec = FieldCodec.ForMessage<RogueGainEntry>(106u, RogueGainEntry.Parser);
+	private static readonly FieldCodec<RogueGainEntry> _repeated_rogueGainEntryList_codec = FieldCodec.ForMessage<RogueGainEntry>(50u, RogueGainEntry.Parser);
 
 	private readonly RepeatedField<RogueGainEntry> rogueGainEntryList_ = new RepeatedField<RogueGainEntry>();
 
-	public const int IsSelectFieldNumber = 2;
+	public const int IsSelectFieldNumber = 11;
 
 	private bool isSelect_;
 
-	public const int ExtraRogueGainEntrysFieldNumber = 1;
+	public const int ExtraRogueGainEntrysFieldNumber = 5;
 
-	private static readonly FieldCodec<RogueGainEntry> _repeated_extraRogueGainEntrys_codec = FieldCodec.ForMessage<RogueGainEntry>(10u, RogueGainEntry.Parser);
+	private static readonly FieldCodec<RogueGainEntry> _repeated_extraRogueGainEntrys_codec = FieldCodec.ForMessage<RogueGainEntry>(42u, RogueGainEntry.Parser);
 
 	private readonly RepeatedField<RogueGainEntry> extraRogueGainEntrys_ = new RepeatedField<RogueGainEntry>();
 
-	public const int RogueViewPackageFieldNumber = 6;
+	public const int RogueViewPackageFieldNumber = 8;
 
 	private RogueViewPackage rogueViewPackage_;
 
@@ -255,28 +255,28 @@ public sealed class RoguelikeChooseDataResultResponse : IMessage<RoguelikeChoose
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		extraRogueGainEntrys_.WriteTo(ref output, _repeated_extraRogueGainEntrys_codec);
-		if (IsSelect)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(IsSelect);
-		}
-		if (rogueViewPackage_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)RogueViewPackage);
-		}
 		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
-		rogueGainEntryList_.WriteTo(ref output, _repeated_rogueGainEntryList_codec);
-		if (roguelikeChooseDataNotify_ != null)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)RoguelikeChooseDataNotify);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
+		}
+		extraRogueGainEntrys_.WriteTo(ref output, _repeated_extraRogueGainEntrys_codec);
+		rogueGainEntryList_.WriteTo(ref output, _repeated_rogueGainEntryList_codec);
+		if (rogueViewPackage_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)RogueViewPackage);
+		}
+		if (IsSelect)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(IsSelect);
+		}
+		if (roguelikeChooseDataNotify_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)RoguelikeChooseDataNotify);
 		}
 		if (_unknownFields != null)
 		{
@@ -372,34 +372,34 @@ public sealed class RoguelikeChooseDataResultResponse : IMessage<RoguelikeChoose
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 18u:
+				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
+				break;
+			case 32u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 42u:
 				extraRogueGainEntrys_.AddEntriesFrom(ref input, _repeated_extraRogueGainEntrys_codec);
 				break;
-			case 16u:
-				IsSelect = input.ReadBool();
-				break;
 			case 50u:
+				rogueGainEntryList_.AddEntriesFrom(ref input, _repeated_rogueGainEntryList_codec);
+				break;
+			case 66u:
 				if (rogueViewPackage_ == null)
 				{
 					RogueViewPackage = new RogueViewPackage();
 				}
 				input.ReadMessage((IMessage)(object)RogueViewPackage);
 				break;
-			case 66u:
-				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
+			case 88u:
+				IsSelect = input.ReadBool();
 				break;
 			case 106u:
-				rogueGainEntryList_.AddEntriesFrom(ref input, _repeated_rogueGainEntryList_codec);
-				break;
-			case 114u:
 				if (roguelikeChooseDataNotify_ == null)
 				{
 					RoguelikeChooseDataNotify = new RoguelikeChooseDataNotify();
 				}
 				input.ReadMessage((IMessage)(object)RoguelikeChooseDataNotify);
-				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

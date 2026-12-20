@@ -11,11 +11,11 @@ public sealed class AdviceCreateResponse : IMessage<AdviceCreateResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AdviceFieldNumber = 2;
+	public const int AdviceFieldNumber = 1;
 
 	private PbAdvice advice_;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
@@ -153,12 +153,12 @@ public sealed class AdviceCreateResponse : IMessage<AdviceCreateResponse>, IMess
 	{
 		if (advice_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)Advice);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class AdviceCreateResponse : IMessage<AdviceCreateResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 10u:
 				if (advice_ == null)
 				{
 					Advice = new PbAdvice();
 				}
 				input.ReadMessage((IMessage)(object)Advice);
 				break;
-			case 104u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

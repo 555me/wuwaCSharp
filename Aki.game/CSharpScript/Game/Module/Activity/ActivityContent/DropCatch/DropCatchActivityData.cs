@@ -258,7 +258,7 @@ public class DropCatchActivityData : ActivityBaseData
 		DropCatchLevelData levelData = GetLevelData(levelId);
 		if (levelData == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "找不到对应关卡信息", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "找不到对应关卡信息", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
 			return false;
 		}
 		return levelData.GetTargetStarState(0) != EDropCatchLevelState.Lock;

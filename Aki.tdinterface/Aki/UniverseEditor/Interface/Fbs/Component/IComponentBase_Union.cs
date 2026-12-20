@@ -55,7 +55,6 @@ public enum IComponentBase_Union : byte
 	IItemFoundation2,
 	IPullingFoundation,
 	ILevelPlayComponent,
-	IDynamicLevelPlayComponent,
 	IVisionComponent,
 	IVisionCaptureComponent,
 	IAdsorbComponent,
@@ -204,5 +203,7 @@ public enum IComponentBase_Union : byte
 	IGraph3dEffectComponent,
 	INoiseRemovalComponent,
 	IFrequencyPaintComponent,
-	ITurntableConnectorComponent
+	ITurntableConnectorComponent,
+	IAbilityTransferComponent,
+	ISceneRadioEmitComponent
 }

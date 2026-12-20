@@ -13,7 +13,6 @@ using CSharpScript.Launcher.Platform;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 {
@@ -53,7 +52,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照预览：CreateTexture2DFromColors 返回 undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照预览：CreateTexture2DFromColors 返回 undefined", default(ReadOnlySpan<(string, object)>));
 			}
 			PhotographController.Instance.TrySaveFightPhoto(width, height, colors);
 			PhotographController.Instance.FightPhotoLogReport();
@@ -216,7 +215,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 					val4 = ScreenShotManager.PrepareTakeScreenshot("", 0f, 0f, _003CviewportSize_003E5__2.X, _003CviewportSize_003E5__2.Y, saveFile: false);
 					if (val4 == null)
 					{
-						Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照预览：PrepareTakeScreenshot 返回 undefined", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照预览：PrepareTakeScreenshot 返回 undefined", default(ReadOnlySpan<(string, object)>));
 						fightPhotoSaveView.ExitCaptureMode();
 						_003C_003E8__1.promise.SetResult((object)null);
 						val = _003C_003E8__1.promise.Promise.GetAwaiter();
@@ -243,7 +242,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照预览：CreateTexture2DFromColors 返回 undefined", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照预览：CreateTexture2DFromColors 返回 undefined", default(ReadOnlySpan<(string, object)>));
 						}
 						PhotographController.Instance.TrySaveFightPhoto(width, height, colors);
 						PhotographController.Instance.FightPhotoLogReport();
@@ -277,7 +276,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照预览：CreateTextureFromBuffer 返回 undefined", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照预览：CreateTextureFromBuffer 返回 undefined", default(ReadOnlySpan<(string, object)>));
 					}
 					PhotographController.Instance.TrySaveFightPhotoFromBuffer(0, 0, (int)_003CviewportSize_003E5__2.X, (int)_003CviewportSize_003E5__2.Y);
 					PhotographController.Instance.FightPhotoLogReport();
@@ -625,7 +624,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 
 	private void OnClickedConfirmButton()
 	{
-		Log.Instance.Info((ELogModule)291, (ELogAuthor)72, "点击保存截图按钮", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)294, (ELogAuthor)72, "点击保存截图按钮", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CheckPhotoPermission())
 		{
 			TakeScreenshot(isSaveFile: false, OnTakePhoto, OnIOSPhotoLibraryAuthorizationCompleted, OnPhotoCompressed);
@@ -679,7 +678,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 			UGameScreenshotTask val = ScreenShotManager.PrepareTakeScreenshot(storagePath, 0f, 0f, viewportSize.X, viewportSize.Y, isSaveFile, viewportSize.X, viewportSize.Y, multiplier);
 			if (val == null)
 			{
-				Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照保存：PrepareTakeScreenshot 返回 undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照保存：PrepareTakeScreenshot 返回 undefined", default(ReadOnlySpan<(string, object)>));
 				ExitCaptureMode();
 				PhotographController.OnFightPhotoCaptured();
 			}
@@ -724,7 +723,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("isSaveFile", isSaveFile);
 				buffer[1] = ("multiplier", multiplier);
-				instance.Info((ELogModule)291, (ELogAuthor)72, "开始战斗拍照保存截图", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)294, (ELogAuthor)72, "开始战斗拍照保存截图", (ReadOnlySpan<(string, object)>)buffer);
 				if (isPs5)
 				{
 					val.TakeScreenshot();
@@ -759,7 +758,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 		buffer[0] = ("width", width);
 		buffer[1] = ("height", height);
 		buffer[2] = ("ColorSize", colors?.Num());
-		instance.Info((ELogModule)291, (ELogAuthor)72, "截图完成，截图结果进行保存", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)294, (ELogAuthor)72, "截图完成，截图结果进行保存", (ReadOnlySpan<(string, object)>)buffer);
 		ESourcePlatformType platformType = Info.Instance.PlatformType;
 		if ((int)platformType <= 2)
 		{
@@ -774,7 +773,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 				TArray<byte> val2 = val;
 				Log instance2 = Log.Instance;
 				(string, object) reference = ("bitmapSize", val2?.Num());
-				instance2.Info((ELogModule)291, (ELogAuthor)72, "截图保存至Android相册", new ReadOnlySpan<(string, object)>(in reference));
+				instance2.Info((ELogModule)294, (ELogAuthor)72, "截图保存至Android相册", new ReadOnlySpan<(string, object)>(in reference));
 				UKuroGameScreenshotBPLibrary.SaveColorArrayToAndroidAlbum(width, height, val2);
 				GenericPromptController.Instance.ShowPromptByCode("SaveGalleryPathTips");
 			}
@@ -782,13 +781,13 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 			{
 				if (!UKuroGameScreenshotBPLibrary.IsPhotoLibraryAuthorized())
 				{
-					Log.Instance.Info((ELogModule)291, (ELogAuthor)72, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)294, (ELogAuthor)72, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图", default(ReadOnlySpan<(string, object)>));
 					ScreenShotManager.RequestIOSPhotoLibraryAuthorization();
 					return;
 				}
 				Log instance3 = Log.Instance;
 				(string, object) reference2 = ("colors", colors?.Num());
-				instance3.Info((ELogModule)291, (ELogAuthor)72, "截图保存IOS相册", new ReadOnlySpan<(string, object)>(in reference2));
+				instance3.Info((ELogModule)294, (ELogAuthor)72, "截图保存IOS相册", new ReadOnlySpan<(string, object)>(in reference2));
 				UKuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(width, height, colors);
 				GenericPromptController.Instance.ShowPromptByCode("SaveGalleryPathTips");
 			}
@@ -804,7 +803,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 			TArray<byte> val4 = val3;
 			Log instance4 = Log.Instance;
 			(string, object) reference3 = ("bitmapSize", val4?.Num());
-			instance4.Info((ELogModule)227, (ELogAuthor)72, "截图保存至鸿蒙相册", new ReadOnlySpan<(string, object)>(in reference3));
+			instance4.Info((ELogModule)230, (ELogAuthor)72, "截图保存至鸿蒙相册", new ReadOnlySpan<(string, object)>(in reference3));
 			UKuroGameScreenshotBPLibrary.SaveColorArrayToOpenHarmonyAlbum(CurrentTakeWidth, CurrentTakeHeight, val4);
 			GenericPromptController.Instance.ShowPromptByCode("SaveGalleryPathTips");
 		}
@@ -813,7 +812,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 		string photoName = GetPhotoName();
 		RelativeShotPath = GetRelativeShotPath(photoName);
 		UKuroGameScreenshotBPLibrary.SaveScreenshot(UBlueprintPathsLibrary.ProjectUserDir() + RelativeShotPath, width, height, ref colors);
-		Log.Instance.Info((ELogModule)291, (ELogAuthor)72, "截图保存至游戏安装文件夹", new ReadOnlySpan<(string, object)>(("path", (object)RelativeShotPath)));
+		Log.Instance.Info((ELogModule)294, (ELogAuthor)72, "截图保存至游戏安装文件夹", new ReadOnlySpan<(string, object)>(("path", (object)RelativeShotPath)));
 		if (!Platform.Instance.IsCloudGame())
 		{
 			GenericPromptController.Instance.ShowPromptByCode("SavePathTips", RelativeShotPath);
@@ -831,7 +830,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 		buffer[1] = ("width", CurrentTakeWidth);
 		buffer[2] = ("height", CurrentTakeHeight);
 		buffer[3] = ("colorsSize", CurrentTakeColors?.Num());
-		instance.Info((ELogModule)291, (ELogAuthor)72, "允许权限后重新截图", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)294, (ELogAuthor)72, "允许权限后重新截图", (ReadOnlySpan<(string, object)>)buffer);
 		if (!isGranted)
 		{
 			ClosePhotoSaveView();
@@ -873,7 +872,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 	{
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Invalid comparison between Unknown and I4
-		Log.Instance.Info((ELogModule)291, (ELogAuthor)72, "PS Test OnPhotoCompressed", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)294, (ELogAuthor)72, "PS Test OnPhotoCompressed", default(ReadOnlySpan<(string, object)>));
 		if ((int)Info.Instance.PlatformType == 8)
 		{
 			string photoName = GetPhotoName();
@@ -972,7 +971,7 @@ public class FightPhotoSaveView(UiViewInfo info) : UiViewBase(info)
 		{
 			rootItem.SetUIActive(false);
 		}
-		ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance));
+		ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance));
 		EventSystem.Instance.Emit(EEventName.OnPhotographViewCaptureMode, p1: true, showMark);
 		EventSystem.Instance.Emit(EEventName.OnPreparePhotoScreenShot, p1: false);
 	}

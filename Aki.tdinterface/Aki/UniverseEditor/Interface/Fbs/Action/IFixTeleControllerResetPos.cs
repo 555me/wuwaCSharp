@@ -21,11 +21,6 @@ public struct IFixTeleControllerResetPos : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFixTeleControllerResetPos GetRootAsIFixTeleControllerResetPos(ByteBuffer _bb)
 	{
 		return GetRootAsIFixTeleControllerResetPos(_bb, default);
@@ -47,53 +42,5 @@ public struct IFixTeleControllerResetPos : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFixTeleControllerResetPos> CreateIFixTeleControllerResetPos(FlatBufferBuilder builder, int PositionEntityId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddPositionEntityId(builder, PositionEntityId);
-		return EndIFixTeleControllerResetPos(builder);
-	}
-
-	public static void StartIFixTeleControllerResetPos(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddPositionEntityId(FlatBufferBuilder builder, int positionEntityId)
-	{
-		builder.AddInt(0, positionEntityId, 0);
-	}
-
-	public static Offset<IFixTeleControllerResetPos> EndIFixTeleControllerResetPos(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFixTeleControllerResetPos>(builder.EndTable());
-	}
-
-	public IFixTeleControllerResetPosT UnPack()
-	{
-		IFixTeleControllerResetPosT fixTeleControllerResetPosT = new IFixTeleControllerResetPosT();
-		UnPackTo(fixTeleControllerResetPosT);
-		return fixTeleControllerResetPosT;
-	}
-
-	public void UnPackTo(IFixTeleControllerResetPosT _o)
-	{
-		_o.PositionEntityId = PositionEntityId;
-	}
-
-	public static Offset<IFixTeleControllerResetPos> Pack(FlatBufferBuilder builder, IFixTeleControllerResetPosT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFixTeleControllerResetPos(builder, _o.PositionEntityId);
 	}
 }

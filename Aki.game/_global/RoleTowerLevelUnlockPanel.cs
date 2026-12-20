@@ -97,7 +97,7 @@ public class RoleTowerLevelUnlockPanel : UiPanelBase
 					string resourcePath = UiResourceConfig.Instance.GetResourcePath("M_VideoTextureMat_RectClip");
 					if (string.IsNullOrEmpty(resourcePath))
 					{
-						Log.Instance.Error((ELogModule)133, (ELogAuthor)5, "[RoleTowerLevelUnlockPanel] 视频材质路径为空", new ReadOnlySpan<(string, object)>(("MaterialId", (object)"M_VideoTextureMat_RectClip")));
+						Log.Instance.Error((ELogModule)136, (ELogAuthor)5, "[RoleTowerLevelUnlockPanel] 视频材质路径为空", new ReadOnlySpan<(string, object)>(("MaterialId", (object)"M_VideoTextureMat_RectClip")));
 					}
 					else
 					{

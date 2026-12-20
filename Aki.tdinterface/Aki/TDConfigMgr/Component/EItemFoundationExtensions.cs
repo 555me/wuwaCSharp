@@ -12,6 +12,7 @@ public static class EItemFoundationExtensions
 			EItemFoundation.BuildingBlock => "BuildingBlock", 
 			EItemFoundation.PulseDevice => "PulseDevice", 
 			EItemFoundation.RangeAdsorption => "RangeAdsorption", 
+			EItemFoundation.ThrowArea => "ThrowArea", 
 			_ => value.ToString(), 
 		};
 	}
@@ -46,6 +47,9 @@ public static class EItemFoundationExtensions
 		case "RangeAdsorption":
 			value = EItemFoundation.RangeAdsorption;
 			return true;
+		case "ThrowArea":
+			value = EItemFoundation.ThrowArea;
+			return true;
 		default:
 			value = EItemFoundation.CategoryMatching;
 			return false;
@@ -54,22 +58,23 @@ public static class EItemFoundationExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[4] { "CategoryMatching", "BuildingBlock", "PulseDevice", "RangeAdsorption" };
+		return new string[5] { "CategoryMatching", "BuildingBlock", "PulseDevice", "RangeAdsorption", "ThrowArea" };
 	}
 
 	public static EItemFoundation[] GetValues()
 	{
-		return new EItemFoundation[4]
+		return new EItemFoundation[5]
 		{
 			EItemFoundation.CategoryMatching,
 			EItemFoundation.BuildingBlock,
 			EItemFoundation.PulseDevice,
-			EItemFoundation.RangeAdsorption
+			EItemFoundation.RangeAdsorption,
+			EItemFoundation.ThrowArea
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[4] { "CategoryMatching", "BuildingBlock", "PulseDevice", "RangeAdsorption" };
+		return new string[5] { "CategoryMatching", "BuildingBlock", "PulseDevice", "RangeAdsorption", "ThrowArea" };
 	}
 }

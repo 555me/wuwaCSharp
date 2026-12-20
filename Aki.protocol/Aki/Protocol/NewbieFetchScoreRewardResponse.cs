@@ -11,7 +11,7 @@ public sealed class NewbieFetchScoreRewardResponse : IMessage<NewbieFetchScoreRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 10;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class NewbieFetchScoreRewardResponse : IMessage<NewbieFetchScoreRe
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class NewbieFetchScoreRewardResponse : IMessage<NewbieFetchScoreRe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

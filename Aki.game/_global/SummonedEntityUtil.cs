@@ -8,7 +8,7 @@ public static class SummonedEntityUtil
 	{
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002a: Expected I4, but got Unknown
+		//IL_0026: Expected I4, but got Unknown
 		CreatureDataComponent component = owner.GetComponent<CreatureDataComponent>();
 		long creatureDataId = 0L;
 		switch (summonType - 1)
@@ -57,6 +57,33 @@ public static class SummonedEntityUtil
 		}
 		}
 		return CreatureModel.Instance.GetEntity(creatureDataId);
+	}
+
+	public static EntityHandle? GetConcomitantByConfigId(Entity owner, int summonCfgId)
+	{
+		if (!((ObjectBase)owner).Valid || summonCfgId <= 0)
+		{
+			return null;
+		}
+		IList<long> list = owner.GetComponent<CreatureDataComponent>()?.CustomServerEntityIds;
+		if (list == null)
+		{
+			return null;
+		}
+		foreach (long item in list)
+		{
+			EntityHandle entity = CreatureModel.Instance.GetEntity(item);
+			WorldEntity worldEntity = entity?.Entity;
+			if (entity != null && entity.Valid && worldEntity != null && ((ObjectBase)worldEntity).Valid)
+			{
+				CreatureDataComponent component = ((Entity)worldEntity).GetComponent<CreatureDataComponent>();
+				if (component != null && component.SummonCfgId == summonCfgId)
+				{
+					return entity;
+				}
+			}
+		}
+		return null;
 	}
 
 	public static EntityHandle? GetSummonedEntityByOwnerId(int ownerEntityId, ESummonType summonType, int position = 1)

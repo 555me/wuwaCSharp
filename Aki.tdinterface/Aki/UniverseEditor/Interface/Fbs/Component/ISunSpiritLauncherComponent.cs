@@ -73,11 +73,6 @@ public struct ISunSpiritLauncherComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISunSpiritLauncherComponent GetRootAsISunSpiritLauncherComponent(ByteBuffer _bb)
 	{
 		return GetRootAsISunSpiritLauncherComponent(_bb, default);
@@ -99,81 +94,5 @@ public struct ISunSpiritLauncherComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISunSpiritLauncherComponent> CreateISunSpiritLauncherComponent(FlatBufferBuilder builder, bool Disabled = false, int AreaId = 0, int NeedsCount = 0, int SunSpiritGearId = 0, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddSunSpiritGearId(builder, SunSpiritGearId);
-		AddNeedsCount(builder, NeedsCount);
-		AddAreaId(builder, AreaId);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndISunSpiritLauncherComponent(builder);
-	}
-
-	public static void StartISunSpiritLauncherComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddAreaId(FlatBufferBuilder builder, int areaId)
-	{
-		builder.AddInt(1, areaId, 0);
-	}
-
-	public static void AddNeedsCount(FlatBufferBuilder builder, int needsCount)
-	{
-		builder.AddInt(2, needsCount, 0);
-	}
-
-	public static void AddSunSpiritGearId(FlatBufferBuilder builder, int sunSpiritGearId)
-	{
-		builder.AddInt(3, sunSpiritGearId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<ISunSpiritLauncherComponent> EndISunSpiritLauncherComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISunSpiritLauncherComponent>(builder.EndTable());
-	}
-
-	public ISunSpiritLauncherComponentT UnPack()
-	{
-		ISunSpiritLauncherComponentT sunSpiritLauncherComponentT = new ISunSpiritLauncherComponentT();
-		UnPackTo(sunSpiritLauncherComponentT);
-		return sunSpiritLauncherComponentT;
-	}
-
-	public void UnPackTo(ISunSpiritLauncherComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.AreaId = AreaId;
-		_o.NeedsCount = NeedsCount;
-		_o.SunSpiritGearId = SunSpiritGearId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ISunSpiritLauncherComponent> Pack(FlatBufferBuilder builder, ISunSpiritLauncherComponentT _o)
-	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISunSpiritLauncherComponent(builder, _o.Disabled, _o.AreaId, _o.NeedsCount, _o.SunSpiritGearId, _o.NullMask);
 	}
 }

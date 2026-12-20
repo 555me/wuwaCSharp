@@ -29,6 +29,8 @@ public class FKuroInteractionEffectNDCConfigBase : FTableRowBase, IUnrealScriptS
 
 	internal static int __PropertyOffset_PlayerSpawnOffset;
 
+	internal static int __PropertyOffset_LeafTextureIndex;
+
 	public unsafe bool bEnableNDC
 	{
 		get
@@ -134,6 +136,18 @@ public class FKuroInteractionEffectNDCConfigBase : FTableRowBase, IUnrealScriptS
 		set
 		{
 			*(FVector*)(NativePtr + __PropertyOffset_PlayerSpawnOffset) = value;
+		}
+	}
+
+	public unsafe int LeafTextureIndex
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_LeafTextureIndex);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_LeafTextureIndex) = value;
 		}
 	}
 

@@ -11,7 +11,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Manufacture.Compose.Item;
 
-public class MainTypeItem : UiPanelBase, IGridProxy<EComposeListType>
+public class MainTypeItem : UiPanelBase, IGridProxy<EComposeListType>, IGridProxy
 {
 	public class EMainTypeDefine
 	{
@@ -182,7 +182,7 @@ public class MainTypeItem : UiPanelBase, IGridProxy<EComposeListType>
 
 	private Action<int>? OnClickedCallback;
 
-	public IScrollViewDelegate<IGridProxy<EComposeListType>, EComposeListType>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

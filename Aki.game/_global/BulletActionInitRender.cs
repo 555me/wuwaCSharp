@@ -32,7 +32,7 @@ public class BulletActionInitRender : BulletActionBase
 			return;
 		}
 		EntityHandle? attackerHandle = BulletInfo.AttackerHandle;
-		if (attackerHandle != null && attackerHandle.Valid && CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(BulletInfo.AttackerHandle) && BulletInfo.IsAutonomousProxy && BulletUtil.IsPlayerOrSummons(BulletInfo))
+		if (attackerHandle != null && attackerHandle.Valid && CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(BulletInfo.AttackerHandle) && BulletInfo.IsAutonomousProxy && BulletUtil.IsPlayerOrSummons(BulletInfo) && BulletUtil.CheckAttackerAiControlEffective(BulletInfo))
 		{
 			ResourceSystem.Instance.LoadAsync<UClass>(((object)attackerCameraShakeOnStart/*cast due to constrained. prefix*/).ToString(), (Action<UClass, string>)((UClass? shakeType, string _) =>
 			{

@@ -11,11 +11,11 @@ public sealed class SelectDetectionTargetRequest : IMessage<SelectDetectionTarge
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SelectDetectionTargetFieldNumber = 7;
+	public const int SelectDetectionTargetFieldNumber = 8;
 
 	private SelectDetectionTarget selectDetectionTarget_;
 
-	public const int IsCancelSelectFieldNumber = 10;
+	public const int IsCancelSelectFieldNumber = 15;
 
 	private bool isCancelSelect_;
 
@@ -153,12 +153,12 @@ public sealed class SelectDetectionTargetRequest : IMessage<SelectDetectionTarge
 	{
 		if (selectDetectionTarget_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)SelectDetectionTarget);
 		}
 		if (IsCancelSelect)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(IsCancelSelect);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class SelectDetectionTargetRequest : IMessage<SelectDetectionTarge
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 66u:
 				if (selectDetectionTarget_ == null)
 				{
 					SelectDetectionTarget = new SelectDetectionTarget();
 				}
 				input.ReadMessage((IMessage)(object)SelectDetectionTarget);
 				break;
-			case 80u:
+			case 120u:
 				IsCancelSelect = input.ReadBool();
 				break;
 			}

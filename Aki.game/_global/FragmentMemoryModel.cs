@@ -146,7 +146,7 @@ public class FragmentMemoryModel : ModelBase
 		int id = notify.CollectInfo.Id;
 		if (!MemoryCollectMap.TryGetValue(id, out FragmentMemoryCollectData value))
 		{
-			Log.Instance.Info((ELogModule)229, (ELogAuthor)28, "记忆历程数据刷新时找不到数据", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Info((ELogModule)232, (ELogAuthor)28, "记忆历程数据刷新时找不到数据", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			value = new FragmentMemoryCollectData();
 		}
 		value.Phrase(notify.CollectInfo);

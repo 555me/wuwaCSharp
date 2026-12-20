@@ -11,11 +11,11 @@ public sealed class AttributeInitResponse : IMessage<AttributeInitResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SuccessFieldNumber = 10;
+	public const int SuccessFieldNumber = 11;
 
 	private bool success_;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 13;
 
 	private long id_;
 
@@ -153,12 +153,12 @@ public sealed class AttributeInitResponse : IMessage<AttributeInitResponse>, IMe
 	{
 		if (Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(Success);
 		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class AttributeInitResponse : IMessage<AttributeInitResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 88u:
 				Success = input.ReadBool();
 				break;
-			case 88u:
+			case 104u:
 				Id = input.ReadInt64();
 				break;
 			}

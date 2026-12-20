@@ -12,7 +12,7 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 
 	private static Dictionary<string, HashSet<long>>? _morphKeepConfigCache;
 
-	private static Dictionary<string, List<int>>? _changeRoleResetMorphTagsCache;
+	private static Dictionary<string, List<int>>? _morphTagsCache;
 
 	private static Dictionary<string, List<string>>? _morphSubMeshCache;
 
@@ -42,7 +42,7 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 
 	protected ITagTask? GlideStateListener;
 
-	protected ITagTask? ForceResetTagListener;
+	protected List<ITagTask>? ResetMorphTagListeners;
 
 	protected readonly bool IsEnableOptimize = true;
 
@@ -67,7 +67,7 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 	{
 		_morphResetConfigCache = null;
 		_morphKeepConfigCache = null;
-		_changeRoleResetMorphTagsCache = null;
+		_morphTagsCache = null;
 		_morphSubMeshCache = null;
 		_morphBuffsCache = null;
 		_morphCueIdsCache = null;
@@ -78,7 +78,7 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 	{
 		_morphResetConfigCache = null;
 		_morphKeepConfigCache = null;
-		_changeRoleResetMorphTagsCache = null;
+		_morphTagsCache = null;
 		_morphSubMeshCache = null;
 		_morphBuffsCache = null;
 		_morphCueIdsCache = null;
@@ -105,6 +105,8 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 		TagComp = entity.GetComponent<BaseTagComponent>();
 		RoleQteComp = entity.GetComponent<RoleQteComponent>();
 		RegisterMorphEvents();
+		GetSkillsFromConfig(ref _morphResetConfigCache, ResetMorphSkillsConfigKey);
+		GetSkillsFromConfig(ref _morphKeepConfigCache, NotResetMorphSkillsConfigKey);
 	}
 
 	public override void OnEnd()
@@ -112,8 +114,6 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 		UnregisterMorphEvents();
 		GlideStateListener?.EndTask();
 		GlideStateListener = null;
-		ForceResetTagListener?.EndTask();
-		ForceResetTagListener = null;
 	}
 
 	public override void OnActivate()
@@ -138,7 +138,20 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 		EventSystem.Instance.AddWithTarget<Entity, EMorphType, EMorphType>(entity, EEventName.OnCharacterMorphTypeChanged, OnCharacterMorphTypeChanged);
 		EventSystem.Instance.AddWithTarget<int, int, int, float>(entity, EEventName.OnBeforeSkillSimulateMontage, OnBeforeSkillSimulateMontage);
 		GlideStateListener = TagComp?.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.滑翔"], OnGlideStateChanged);
-		ForceResetTagListener = TagComp?.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["角色.Common.角色形态.强制还原形态"], OnForceResetTagChanged);
+		ResetMorphTagListeners = new List<ITagTask>();
+		ITagTask tagTask = TagComp?.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.正常潜水"], OnDiving);
+		if (tagTask != null)
+		{
+			ResetMorphTagListeners.Add(tagTask);
+		}
+		foreach (int item in GetTagsFromConfig(ref _morphTagsCache, "ForceResetMorphTags"))
+		{
+			ITagTask tagTask2 = TagComp?.ListenForTagAddOrRemove(item, OnForceResetTagChanged);
+			if (tagTask2 != null)
+			{
+				ResetMorphTagListeners.Add(tagTask2);
+			}
+		}
 	}
 
 	protected void UnregisterMorphEvents()
@@ -153,6 +166,15 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 		EventSystem.Instance.RemoveWithTarget(entity, EEventName.CharOnRevive, OnRoleRevive);
 		EventSystem.Instance.RemoveWithTarget<Entity, EMorphType, EMorphType>(entity, EEventName.OnCharacterMorphTypeChanged, OnCharacterMorphTypeChanged);
 		EventSystem.Instance.RemoveWithTarget<int, int, int, float>(entity, EEventName.OnBeforeSkillSimulateMontage, OnBeforeSkillSimulateMontage);
+		if (ResetMorphTagListeners == null)
+		{
+			return;
+		}
+		foreach (ITagTask resetMorphTagListener in ResetMorphTagListeners)
+		{
+			resetMorphTagListener.EndTask();
+		}
+		ResetMorphTagListeners = null;
 	}
 
 	protected void ResetMorph(bool needAddCue = true)
@@ -365,11 +387,25 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 		}
 	}
 
+	protected void OnDiving(int tagId, bool tagExist)
+	{
+		if (tagExist)
+		{
+			CharacterMorphComponent? morphComp = MorphComp;
+			if (morphComp != null && morphComp.IsMorphing())
+			{
+				SkillComp.StopGroup1Skill("变身期间进潜水");
+				LogResetMorph(EResetMorphReason.Diving, default(ReadOnlySpan<(string, object)>));
+				ResetMorph();
+			}
+		}
+	}
+
 	protected void OnForceResetTagChanged(int tagId, bool tagExist)
 	{
 		if (tagExist)
 		{
-			LogResetMorph(EResetMorphReason.ForceResetTag, default(ReadOnlySpan<(string, object)>));
+			LogResetMorph(EResetMorphReason.ForceResetTag, ("TagId", (object)tagId));
 			ResetMorph();
 		}
 	}
@@ -467,7 +503,7 @@ public abstract class SpecialSkillMorphBase : SpecialSkillBase, IStaticVariableR
 		{
 			return null;
 		}
-		List<int> tagsFromConfig = GetTagsFromConfig(ref _changeRoleResetMorphTagsCache, ChangeRoleResetMorphTagsConfigKey);
+		List<int> tagsFromConfig = GetTagsFromConfig(ref _morphTagsCache, ChangeRoleResetMorphTagsConfigKey);
 		if (tagsFromConfig.Count > 0)
 		{
 			object obj;

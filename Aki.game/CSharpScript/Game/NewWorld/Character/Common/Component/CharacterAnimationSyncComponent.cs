@@ -334,7 +334,7 @@ public class CharacterAnimationSyncComponent : EntityComponent, IStaticVariableR
 			AnimationGameplayTagPush val = AnimationGameplayTagPush.Create();
 			val.ChangedTagId = tagId;
 			val.IsAdd = add;
-			CombatNet.Instance.Send((EPushMessageId)15510, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)15063, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 
@@ -378,7 +378,7 @@ public class CharacterAnimationSyncComponent : EntityComponent, IStaticVariableR
 				buffer[1] = ("SpecialStates", OrderToString((IList<int>)val.SpecialStates));
 				instance.Error(CombatLog.EDebugModule.Animation, entity, "状态机增量变化数组超长", buffer);
 			}
-			CombatNet.Instance.Send((EPushMessageId)24970, entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)29629, entity, (IMessage)(object)val);
 		}
 	}
 
@@ -416,7 +416,7 @@ public class CharacterAnimationSyncComponent : EntityComponent, IStaticVariableR
 				instance.Error(CombatLog.EDebugModule.Animation, entity, "状态机增量变化数组超长", buffer);
 			}
 			CombatLog.Instance.Info(CombatLog.EDebugModule.Animation, ((EntityComponent)this).Entity, "动画状态机初始化请求", ("v", (object)OrderToString(list)));
-			CombatNet.Instance.Send((EPushMessageId)22251, ((EntityComponent)this).Entity, (IMessage)(object)val3);
+			CombatNet.Instance.Send((EPushMessageId)18393, ((EntityComponent)this).Entity, (IMessage)(object)val3);
 		}
 	}
 

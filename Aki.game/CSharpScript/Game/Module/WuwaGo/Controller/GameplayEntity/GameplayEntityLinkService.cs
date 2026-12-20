@@ -33,7 +33,7 @@ public class GameplayEntityLinkService(WuWaGoGameData gameData) : IGameplayEntit
 			WuWaGoGameplayEntityBase gameplayEntityByPbDataId = gameData.GetGameplayEntityByPbDataId(linkedGroupPbDataId);
 			if (gameplayEntityByPbDataId == null)
 			{
-				Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "联通机关同步失败，目标实体不存在", new ReadOnlySpan<(string, object)>(("pbDataId", (object)linkedGroupPbDataId)));
+				Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "联通机关同步失败，目标实体不存在", new ReadOnlySpan<(string, object)>(("pbDataId", (object)linkedGroupPbDataId)));
 			}
 			else
 			{
@@ -51,7 +51,7 @@ public class GameplayEntityLinkService(WuWaGoGameData gameData) : IGameplayEntit
 	{
 		if (!(gameData.GetGameplayEntityByPbDataId(sourcePbDataId) is WuWaGoPressureTriggerEntity wuWaGoPressureTriggerEntity))
 		{
-			Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "联通压力板结算失败，源实体类型不正确", new ReadOnlySpan<(string, object)>(("pbDataId", (object)sourcePbDataId)));
+			Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "联通压力板结算失败，源实体类型不正确", new ReadOnlySpan<(string, object)>(("pbDataId", (object)sourcePbDataId)));
 			return null;
 		}
 		int linkedGroupRootPbDataId = GetLinkedGroupRootPbDataId(sourcePbDataId);

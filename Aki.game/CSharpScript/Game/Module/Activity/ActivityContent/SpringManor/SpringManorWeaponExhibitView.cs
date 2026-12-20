@@ -799,7 +799,7 @@ public class SpringManorWeaponExhibitView(UiViewInfo viewInfo) : UiViewBase(view
 		SceneItemExhibitComponent component = ((Entity)entityByPbDataId.Entity).GetComponent<SceneItemExhibitComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)59, $"刷新场景物品展示模型失败，PbDataId: {pbDataId}，Entity没有ActorComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)59, $"刷新场景物品展示模型失败，PbDataId: {pbDataId}，Entity没有ActorComponent", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return component;

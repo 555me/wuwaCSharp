@@ -79,7 +79,7 @@ public class AddPassiveSkill(int activeHandleId, int index, RequireAndLimits req
 		}
 		if (learn && Buff == null)
 		{
-			Log.Instance.Warn((ELogModule)110, (ELogAuthor)103, "没有Buff不能加被动技能", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)113, (ELogAuthor)103, "没有Buff不能加被动技能", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		long[] skillIds = SkillIds;
@@ -91,7 +91,8 @@ public class AddPassiveSkill(int activeHandleId, int index, RequireAndLimits req
 				{
 					NeedBroadcast = true,
 					PreMessageId = Buff.MessageId,
-					CombatMessageId = Buff.MessageId.Value
+					CombatMessageId = Buff.MessageId.Value,
+					InstigatorId = (Buff?.InstigatorId).GetValueOrDefault()
 				});
 			}
 			else

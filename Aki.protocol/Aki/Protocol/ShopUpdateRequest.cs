@@ -11,7 +11,7 @@ public sealed class ShopUpdateRequest : IMessage<ShopUpdateRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ShopIdFieldNumber = 13;
+	public const int ShopIdFieldNumber = 4;
 
 	private int shopId_;
 
@@ -126,7 +126,7 @@ public sealed class ShopUpdateRequest : IMessage<ShopUpdateRequest>, IMessage, I
 	{
 		if (ShopId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ShopId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ShopUpdateRequest : IMessage<ShopUpdateRequest>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

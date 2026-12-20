@@ -216,7 +216,7 @@ public class ViewHotKeyHandle
 		}
 		if (!SpecialConditionCheck())
 		{
-			Log.Instance.Info((ELogModule)127, (ELogAuthor)28, "特殊情况，不处理分发，在别的模块处理", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)130, (ELogAuthor)28, "特殊情况，不处理分发，在别的模块处理", default(ReadOnlySpan<(string, object)>));
 			return true;
 		}
 		if (!IsAllowOpenView())

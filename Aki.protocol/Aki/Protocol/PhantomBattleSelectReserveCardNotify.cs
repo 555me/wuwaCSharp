@@ -13,13 +13,13 @@ public sealed class PhantomBattleSelectReserveCardNotify : IMessage<PhantomBattl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReserveCardNumFieldNumber = 15;
+	public const int ReserveCardNumFieldNumber = 14;
 
 	private int reserveCardNum_;
 
-	public const int PhantomBattleHandCardInfosFieldNumber = 2;
+	public const int PhantomBattleHandCardInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(18u, PhantomBattleHandCardInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(74u, PhantomBattleHandCardInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleHandCardInfo> phantomBattleHandCardInfos_ = new RepeatedField<PhantomBattleHandCardInfo>();
 
@@ -145,7 +145,7 @@ public sealed class PhantomBattleSelectReserveCardNotify : IMessage<PhantomBattl
 		phantomBattleHandCardInfos_.WriteTo(ref output, _repeated_phantomBattleHandCardInfos_codec);
 		if (ReserveCardNum != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(ReserveCardNum);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class PhantomBattleSelectReserveCardNotify : IMessage<PhantomBattl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 74u:
 				phantomBattleHandCardInfos_.AddEntriesFrom(ref input, _repeated_phantomBattleHandCardInfos_codec);
 				break;
-			case 120u:
+			case 112u:
 				ReserveCardNum = input.ReadInt32();
 				break;
 			}

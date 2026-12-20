@@ -34,7 +34,7 @@ public class LevelEventSetTeleControl : LevelEventBase
 		SceneItemManipulatableComponent sceneItemManipulatableComponent = (SceneItemManipulatableComponent)obj;
 		if (entityHandle == null || !entityHandle.Valid || sceneItemManipulatableComponent == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventSetTeleControl] 找不到对应的实体组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventSetTeleControl] 找不到对应的实体组件", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 		}
 		else if (sceneItemManipulatableComponent.GetState() == SceneItemManipulatableComponent.EManipulatableState.BeDropping)
@@ -43,7 +43,7 @@ public class LevelEventSetTeleControl : LevelEventBase
 		}
 		else if (sceneItemManipulatableComponent.GetState() != SceneItemManipulatableComponent.EManipulatableState.Reset)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventSetTeleControl] 被控物不处于Reset状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventSetTeleControl] 被控物不处于Reset状态", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 		}
 		else

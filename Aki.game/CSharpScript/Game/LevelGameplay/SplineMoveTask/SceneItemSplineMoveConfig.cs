@@ -15,4 +15,8 @@ public class SceneItemSplineMoveConfig : ISceneItemSplineMoveConfig
 	public bool IsClosedLoop { get; set; }
 
 	public bool IsLookDir { get; set; }
+
+	public bool EnableSplineMoveSmoothing { get; set; }
+
+	public float ObjectLength { get; set; }
 }

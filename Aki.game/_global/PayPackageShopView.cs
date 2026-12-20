@@ -201,7 +201,7 @@ public class PayPackageShopView : DiscountShopView
 			((ULGUIBehaviour)GetLoopScrollViewComponent(1)).RootUIComp.Get().SetUIActive(PayShopGoodsList.Count > 0);
 			GetItem(8).SetUIActive(PayShopGoodsList.Count <= 0);
 			CheckIfNeedShowPlayStationStoreIcon();
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayPackageShopView Reload", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayPackageShopView Reload", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -212,7 +212,7 @@ public class PayPackageShopView : DiscountShopView
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ViewName", GetViewName());
 		buffer[1] = ("Data", tabIdList);
-		instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 页签数据", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 页签数据", (ReadOnlySpan<(string, object)>)buffer);
 		int length = (CurTabNum = tabIdList.Count);
 		TabGroup.ResetLastSelectTab();
 		Action callBack = () =>
@@ -231,7 +231,7 @@ public class PayPackageShopView : DiscountShopView
 			}
 		};
 		TabGroup.RefreshTabItemByLength(length, callBack);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:TabView 选择页签", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:TabView 选择页签", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	[AsyncStateMachine(typeof(_003COnBeforeShowAsyncImplement_003Ed__9))]

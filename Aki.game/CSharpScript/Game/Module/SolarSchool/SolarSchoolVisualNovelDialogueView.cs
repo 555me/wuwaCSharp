@@ -401,7 +401,7 @@ public sealed class SolarSchoolVisualNovelDialogueView : UiViewBase, IVisualNove
 		Context = OpenParam as VisualNovelContext;
 		if (Context == null)
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "轻量视觉小说对话界面缺少播放上下文", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "轻量视觉小说对话界面缺少播放上下文", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Scene = new VisualNovelScene();
@@ -521,7 +521,7 @@ public sealed class SolarSchoolVisualNovelDialogueView : UiViewBase, IVisualNove
 	public UniTask ShowChoicesAsync(VisualNovelChoiceData choiceData)
 	{
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "轻量视觉小说对话界面不支持选项", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "轻量视觉小说对话界面不支持选项", default(ReadOnlySpan<(string, object)>));
 		ChoiceSelected?.Invoke(-1);
 		return UniTask.CompletedTask;
 	}

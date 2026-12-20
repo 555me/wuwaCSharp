@@ -11,6 +11,8 @@ internal class RoleSkillItem : GridProxyAbstract<int>
 
 	private Action<int>? ToggleCallback;
 
+	public Func<int>? RoleIdGetter { get; set; }
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 3;
@@ -48,7 +50,7 @@ internal class RoleSkillItem : GridProxyAbstract<int>
 			{
 				((UUIItem)icon).SetUIActive(true);
 			});
-			int roleId = WheelTowerModel.Instance.TryGetRealRoleId(WheelTowerModel.Instance.TmpSelectRoleId);
+			int roleId = WheelTowerModel.Instance.TryGetRealRoleId(RoleIdGetter?.Invoke() ?? 0);
 			UUIItem? item = GetItem(2);
 			if (item != null)
 			{

@@ -11,7 +11,7 @@ public sealed class HookLockPointFinishRequest : IMessage<HookLockPointFinishReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class HookLockPointFinishRequest : IMessage<HookLockPointFinishReq
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class HookLockPointFinishRequest : IMessage<HookLockPointFinishReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

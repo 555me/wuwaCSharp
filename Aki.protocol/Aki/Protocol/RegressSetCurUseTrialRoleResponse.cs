@@ -11,23 +11,23 @@ public sealed class RegressSetCurUseTrialRoleResponse : IMessage<RegressSetCurUs
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 1;
+	public const int CodeFieldNumber = 2;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 8;
+	public const int RoleIdFieldNumber = 3;
 
 	private int roleId_;
 
-	public const int ReplacedCurRoleFieldNumber = 11;
+	public const int ReplacedCurRoleFieldNumber = 15;
 
 	private bool replacedCurRole_;
 
-	public const int ReplacedRoleIdFieldNumber = 2;
+	public const int ReplacedRoleIdFieldNumber = 11;
 
 	private int replacedRoleId_;
 
-	public const int CurUseRoleInfoFieldNumber = 10;
+	public const int CurUseRoleInfoFieldNumber = 6;
 
 	private roleInfo curUseRoleInfo_;
 
@@ -234,27 +234,27 @@ public sealed class RegressSetCurUseTrialRoleResponse : IMessage<RegressSetCurUs
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)Code);
-		}
-		if (ReplacedRoleId != 0)
-		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt32(ReplacedRoleId);
+			output.WriteEnum((int)Code);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleId);
 		}
 		if (curUseRoleInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
+		}
+		if (ReplacedRoleId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ReplacedRoleId);
 		}
 		if (ReplacedCurRole)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(ReplacedCurRole);
 		}
 		if (_unknownFields != null)
@@ -349,16 +349,13 @@ public sealed class RegressSetCurUseTrialRoleResponse : IMessage<RegressSetCurUs
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 16u:
-				ReplacedRoleId = input.ReadInt32();
-				break;
-			case 64u:
+			case 24u:
 				RoleId = input.ReadInt32();
 				break;
-			case 82u:
+			case 50u:
 				if (curUseRoleInfo_ == null)
 				{
 					CurUseRoleInfo = new roleInfo();
@@ -366,6 +363,9 @@ public sealed class RegressSetCurUseTrialRoleResponse : IMessage<RegressSetCurUs
 				input.ReadMessage((IMessage)(object)CurUseRoleInfo);
 				break;
 			case 88u:
+				ReplacedRoleId = input.ReadInt32();
+				break;
+			case 120u:
 				ReplacedCurRole = input.ReadBool();
 				break;
 			}

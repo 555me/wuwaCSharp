@@ -87,7 +87,7 @@ public class PawnTurnActionController
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataID", ActorComp?.CreatureData.GetPbDataId());
-			instance.Warn((ELogModule)186, (ELogAuthor)51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] NeedTurn为False", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)189, (ELogAuthor)51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] NeedTurn为False", new ReadOnlySpan<(string, object)>(in reference));
 			if (OnTurnToInteractTargetEndHandle != null)
 			{
 				OnTurnToInteractTargetEndHandle();
@@ -99,7 +99,7 @@ public class PawnTurnActionController
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("PbDataID", ActorComp?.CreatureData.GetPbDataId());
-			instance2.Warn((ELogModule)186, (ELogAuthor)51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] MoveComp不合法", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Warn((ELogModule)189, (ELogAuthor)51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] MoveComp不合法", new ReadOnlySpan<(string, object)>(in reference2));
 			if (OnTurnToInteractTargetEndHandle != null)
 			{
 				OnTurnToInteractTargetEndHandle();
@@ -145,7 +145,7 @@ public class PawnTurnActionController
 			buffer[3] = ("CurRot", component2.ActorRotationProxy);
 			buffer[4] = ("CurInputRot", component2.InputRotatorProxy);
 			buffer[5] = ("TarRot", MathUtils.Instance.CommonTempRotator);
-			instance3.Info((ELogModule)186, (ELogAuthor)51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 夹角小于阈值，转头不转身", (ReadOnlySpan<(string, object)>)buffer);
+			instance3.Info((ELogModule)189, (ELogAuthor)51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 夹角小于阈值，转头不转身", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (WaitTurnEnd)
@@ -166,7 +166,7 @@ public class PawnTurnActionController
 		AddEvents();
 		Log instance4 = Log.Instance;
 		(string, object) reference3 = ("PbDataID", ActorComp?.CreatureData.GetPbDataId());
-		instance4.Info((ELogModule)186, (ELogAuthor)51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 添加转身监听事件", new ReadOnlySpan<(string, object)>(in reference3));
+		instance4.Info((ELogModule)189, (ELogAuthor)51, "[PawnTurnActionController.TurnToInteractTarget][交互转身] 添加转身监听事件", new ReadOnlySpan<(string, object)>(in reference3));
 		HasInteractTurned = true;
 	}
 
@@ -237,7 +237,7 @@ public class PawnTurnActionController
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataID", ActorComp?.CreatureData.GetPbDataId());
-			instance.Warn((ELogModule)186, (ELogAuthor)51, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] MoveComp不合法", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)189, (ELogAuthor)51, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] MoveComp不合法", new ReadOnlySpan<(string, object)>(in reference));
 			if (OnTurnToDefaultForwardEndHandle != null)
 			{
 				OnTurnToDefaultForwardEndHandle();
@@ -272,7 +272,7 @@ public class PawnTurnActionController
 			AddEvents();
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("PbDataID", ActorComp?.CreatureData.GetPbDataId());
-			instance2.Info((ELogModule)186, (ELogAuthor)51, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] 添加转身监听事件", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Info((ELogModule)189, (ELogAuthor)51, "[PawnTurnActionController.TurnToDefaultForward][结束交互转身] 添加转身监听事件", new ReadOnlySpan<(string, object)>(in reference2));
 		}
 		HasInteractTurned = false;
 	}
@@ -292,7 +292,7 @@ public class PawnTurnActionController
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("PbDataID", ActorComp?.CreatureData.GetPbDataId());
 		buffer[1] = ("NewDirect", newDirect);
-		instance.Info((ELogModule)186, (ELogAuthor)51, "[PawnTurnActionController.UpdateDefaultDirect]更新默认朝向", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)189, (ELogAuthor)51, "[PawnTurnActionController.UpdateDefaultDirect]更新默认朝向", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void Dispose()

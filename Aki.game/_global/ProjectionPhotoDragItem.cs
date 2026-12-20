@@ -30,7 +30,7 @@ public class ProjectionPhotoDragItem : ProjectionPhotoItem
 	{
 		if (_ownerItem != projectionPhotoItem && _ownerItem != null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)32, "[ProjectionPhotoDragItem.StartDrag]开始拖拽失败，当前已经在拖拽中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)32, "[ProjectionPhotoDragItem.StartDrag]开始拖拽失败，当前已经在拖拽中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		_ownerItem = projectionPhotoItem;

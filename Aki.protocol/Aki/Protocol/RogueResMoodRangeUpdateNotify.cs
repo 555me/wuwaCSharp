@@ -11,11 +11,11 @@ public sealed class RogueResMoodRangeUpdateNotify : IMessage<RogueResMoodRangeUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MaxMoodFieldNumber = 8;
+	public const int MaxMoodFieldNumber = 13;
 
 	private int maxMood_;
 
-	public const int MinMoodFieldNumber = 9;
+	public const int MinMoodFieldNumber = 6;
 
 	private int minMood_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResMoodRangeUpdateNotify : IMessage<RogueResMoodRangeUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (MaxMood != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(MaxMood);
-		}
 		if (MinMood != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(MinMood);
+		}
+		if (MaxMood != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(MaxMood);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueResMoodRangeUpdateNotify : IMessage<RogueResMoodRangeUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				MaxMood = input.ReadInt32();
-				break;
-			case 72u:
+			case 48u:
 				MinMood = input.ReadInt32();
+				break;
+			case 104u:
+				MaxMood = input.ReadInt32();
 				break;
 			}
 		}

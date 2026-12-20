@@ -30,7 +30,7 @@ public class LevelConditionQuestStepState : LevelConditionBase
 		//IL_0146: Invalid comparison between Unknown and I4
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		string limitParams = inConditionInfo.GetLimitParams("任务Id");
@@ -38,7 +38,7 @@ public class LevelConditionQuestStepState : LevelConditionBase
 		string limitParams3 = inConditionInfo.GetLimitParams("状态");
 		if (!int.TryParse(limitParams, out var result) || !int.TryParse(limitParams3, out var result2) || !int.TryParse(limitParams2, out var result3))
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不合法", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不合法", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		int questId = RecallQuestModel.Instance.TryGetRecallQuestIdByQuestId(result);
@@ -58,7 +58,7 @@ public class LevelConditionQuestStepState : LevelConditionBase
 			Quest quest2 = QuestNewModel.Instance.GetQuest(questId);
 			if (quest2 == null)
 			{
-				Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "任务步骤条件检测：找不到进行中的任务", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "任务步骤条件检测：找不到进行中的任务", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 			BehaviorNodeBase node = quest2.GetNode(result3);

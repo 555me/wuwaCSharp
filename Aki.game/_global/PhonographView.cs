@@ -457,18 +457,18 @@ public class PhonographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 		private void MoveNext()
 		{
-			//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01be: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0196: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PhonographView phonographView = _003C_003E4__this;
 			try
@@ -491,31 +491,28 @@ public class PhonographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						while (enumerator.MoveNext())
 						{
 							PhonographMusic current = enumerator.Current;
-							for (int i = 0; i < current.AlbumLength; i++)
+							int albumId = current.AlbumId;
+							if (!MotorcycleMusicPlayerModel.Instance.IsAlbumInTimeRange(albumId))
 							{
-								int num2 = current.Album(i);
-								if (!MotorcycleMusicPlayerModel.Instance.IsAlbumInTimeRange(num2))
+								continue;
+							}
+							if (!hashSet.Contains(albumId))
+							{
+								hashSet.Add(albumId);
+								Nullable musicAlbumById = PhonographConfig.Instance.GetMusicAlbumById(albumId);
+								if (musicAlbumById.HasValue)
 								{
-									continue;
+									albumMap[albumId] = musicAlbumById.Value;
 								}
-								if (!hashSet.Contains(num2))
-								{
-									hashSet.Add(num2);
-									Nullable musicAlbumById = PhonographConfig.Instance.GetMusicAlbumById(num2);
-									if (musicAlbumById.HasValue)
-									{
-										albumMap[num2] = musicAlbumById.Value;
-									}
-								}
-								if (!phonographView.MusicMap.ContainsKey(num2))
-								{
-									phonographView.MusicMap[num2] = new List<int>();
-								}
-								phonographView.MusicMap[num2].Add(current.Id);
-								if (current.Id == selectMusicId)
-								{
-									_003CselectAlbumId_003E5__2 = num2;
-								}
+							}
+							if (!phonographView.MusicMap.ContainsKey(albumId))
+							{
+								phonographView.MusicMap[albumId] = new List<int>();
+							}
+							phonographView.MusicMap[albumId].Add(current.Id);
+							if (current.Id == selectMusicId)
+							{
+								_003CselectAlbumId_003E5__2 = albumId;
 							}
 						}
 					}
@@ -545,8 +542,8 @@ public class PhonographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				int num3 = _003CalbumListArray_003E5__3.IndexOf(_003CselectAlbumId_003E5__2);
-				phonographView.AlbumGenericLayout.SelectGridProxy((num3 > 0) ? num3 : 0, fireEvent: true);
+				int num2 = _003CalbumListArray_003E5__3.IndexOf(_003CselectAlbumId_003E5__2);
+				phonographView.AlbumGenericLayout.SelectGridProxy((num2 > 0) ? num2 : 0, fireEvent: true);
 			}
 			catch (Exception exception)
 			{

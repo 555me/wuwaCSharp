@@ -8,6 +8,10 @@ public abstract class SpecialSkillAimingBase : SpecialSkillBase
 {
 	private const string PROFILE_KEY = "SpecialSkillAimingBase_TraceDetectBlock";
 
+	private const int VISIBILITY_TOLERANCE_FRAMES = 10;
+
+	private const float DEFAULT_VISIBILITY_TOLERANCE_SECONDS = 0.1f;
+
 	protected readonly int GapTime = 200;
 
 	protected readonly int Distance = 5000;
@@ -160,9 +164,11 @@ public abstract class SpecialSkillAimingBase : SpecialSkillBase
 
 	private void LockOnShape(int distance, Func<Vector2D, double> getShapeScore)
 	{
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Invalid comparison between Unknown and I4
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Invalid comparison between Unknown and I4
+		float deltaTimeSeconds = Time.Instance.DeltaTimeSeconds;
+		float visibilityToleranceSeconds = ((float.IsFinite(deltaTimeSeconds) && deltaTimeSeconds > 0f) ? (10f * deltaTimeSeconds) : 0.1f);
 		List<EntityHandle> list = new List<EntityHandle>();
 		CreatureModel.Instance.GetEntitiesInRange(distance, (EEntityTypeQuery)496, list);
 		ECamp camp = ActorComp.Actor.Camp;
@@ -194,7 +200,7 @@ public abstract class SpecialSkillAimingBase : SpecialSkillBase
 					LockOnPart value = lockOnPart.Value;
 					if (value.SoftLockValid)
 					{
-						AimingCandidate aimingCandidate2 = CheckLockOnPoint(item, "", value.BoneNameString, getShapeScore);
+						AimingCandidate aimingCandidate2 = CheckLockOnPoint(item, "", value.BoneNameString, getShapeScore, visibilityToleranceSeconds);
 						if (aimingCandidate2 != null && (aimingCandidate == null || aimingCandidate2.Score < aimingCandidate.Score))
 						{
 							aimingCandidate = aimingCandidate2;
@@ -207,7 +213,7 @@ public abstract class SpecialSkillAimingBase : SpecialSkillBase
 				foreach (KeyValuePair<string, UPrimitiveComponent> item2 in dictionary)
 				{
 					string key = item2.Key;
-					AimingCandidate aimingCandidate3 = CheckLockOnPoint(item, key, "", getShapeScore);
+					AimingCandidate aimingCandidate3 = CheckLockOnPoint(item, key, "", getShapeScore, visibilityToleranceSeconds);
 					if (aimingCandidate3 != null && (aimingCandidate == null || aimingCandidate3.Score < aimingCandidate.Score))
 					{
 						aimingCandidate = aimingCandidate3;
@@ -216,7 +222,7 @@ public abstract class SpecialSkillAimingBase : SpecialSkillBase
 			}
 			else
 			{
-				AimingCandidate aimingCandidate4 = CheckLockOnPoint(item, "", "", getShapeScore);
+				AimingCandidate aimingCandidate4 = CheckLockOnPoint(item, "", "", getShapeScore, visibilityToleranceSeconds);
 				if (aimingCandidate4 != null && (aimingCandidate == null || aimingCandidate4.Score < aimingCandidate.Score))
 				{
 					aimingCandidate = aimingCandidate4;
@@ -256,7 +262,7 @@ public abstract class SpecialSkillAimingBase : SpecialSkillBase
 		}
 	}
 
-	protected AimingCandidate? CheckLockOnPoint(EntityHandle handle, string partName, string socketName, Func<Vector2D, double> getShapeScore)
+	protected AimingCandidate? CheckLockOnPoint(EntityHandle handle, string partName, string socketName, Func<Vector2D, double> getShapeScore, float visibilityToleranceSeconds)
 	{
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		Vector lockOnPointLocation = GetLockOnPointLocation(handle, partName, socketName);
@@ -275,7 +281,7 @@ public abstract class SpecialSkillAimingBase : SpecialSkillBase
 		}
 		WorldEntity? entity = handle.Entity;
 		AActor val = ((entity == null) ? null : ((Entity)entity).GetComponent<BaseActorComponent>()?.Owner);
-		if (val != null && ((UnrealObject)val).IsValid() && !val.WasRecentlyPassVisibilityTest(0.1f))
+		if (val != null && ((UnrealObject)val).IsValid() && !val.WasRecentlyPassVisibilityTest(visibilityToleranceSeconds))
 		{
 			CombatLog instance = CombatLog.Instance;
 			Entity entity2 = ((EntityComponent)SpecialSkillComponent).Entity;
@@ -285,7 +291,7 @@ public abstract class SpecialSkillAimingBase : SpecialSkillBase
 			buffer[2] = ("Socket", socketName);
 			buffer[3] = ("ScreenX", ScreenPos.X);
 			buffer[4] = ("ScreenY", ScreenPos.Y);
-			buffer[5] = ("VisibilityTolerance", 0.1f);
+			buffer[5] = ("VisibilityTolerance", visibilityToleranceSeconds);
 			instance.Warn(CombatLog.EDebugModule.Skill, entity2, "SpecialSkillAimingBase.CheckLockOnPoint - Target not recently pass visibility test", buffer);
 			return null;
 		}

@@ -11,23 +11,23 @@ public sealed class FsmConditionPassPush : IMessage<FsmConditionPassPush>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmIdFieldNumber = 13;
+	public const int FsmIdFieldNumber = 4;
 
 	private int fsmId_;
 
-	public const int FromStateFieldNumber = 12;
+	public const int FromStateFieldNumber = 13;
 
 	private int fromState_;
 
-	public const int ToStateFieldNumber = 14;
+	public const int ToStateFieldNumber = 12;
 
 	private int toState_;
 
-	public const int ConditionIndexFieldNumber = 15;
+	public const int ConditionIndexFieldNumber = 5;
 
 	private int conditionIndex_;
 
-	public const int ValueFieldNumber = 2;
+	public const int ValueFieldNumber = 11;
 
 	private bool value_;
 
@@ -232,30 +232,30 @@ public sealed class FsmConditionPassPush : IMessage<FsmConditionPassPush>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Value)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(Value);
-		}
-		if (FromState != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(FromState);
-		}
 		if (FsmId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(FsmId);
-		}
-		if (ToState != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(ToState);
 		}
 		if (ConditionIndex != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ConditionIndex);
+		}
+		if (Value)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(Value);
+		}
+		if (ToState != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(ToState);
+		}
+		if (FromState != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(FromState);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class FsmConditionPassPush : IMessage<FsmConditionPassPush>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 32u:
+				FsmId = input.ReadInt32();
+				break;
+			case 40u:
+				ConditionIndex = input.ReadInt32();
+				break;
+			case 88u:
 				Value = input.ReadBool();
 				break;
 			case 96u:
-				FromState = input.ReadInt32();
-				break;
-			case 104u:
-				FsmId = input.ReadInt32();
-				break;
-			case 112u:
 				ToState = input.ReadInt32();
 				break;
-			case 120u:
-				ConditionIndex = input.ReadInt32();
+			case 104u:
+				FromState = input.ReadInt32();
 				break;
 			}
 		}

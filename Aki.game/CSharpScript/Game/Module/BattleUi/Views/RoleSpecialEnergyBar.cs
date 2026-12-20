@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using CSharpScript.Game.Module.BattleUi.Views.Mecha;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
@@ -388,6 +389,18 @@ public class RoleSpecialEnergyBar
 		{
 			151202,
 			typeof(SpecialEnergyBarLili)
+		},
+		{
+			151300,
+			typeof(SpecialEnergyBarLuxier)
+		},
+		{
+			121300,
+			typeof(SpecialEnergyBarAnna)
+		},
+		{
+			710101,
+			typeof(SpecialEnergyBarSuiKai)
 		}
 	};
 

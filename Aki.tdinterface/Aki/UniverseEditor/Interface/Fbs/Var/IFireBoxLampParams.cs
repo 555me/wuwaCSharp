@@ -34,11 +34,6 @@ public struct IFireBoxLampParams : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFireBoxLampParams GetRootAsIFireBoxLampParams(ByteBuffer _bb)
 	{
 		return GetRootAsIFireBoxLampParams(_bb, default);
@@ -60,60 +55,5 @@ public struct IFireBoxLampParams : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFireBoxLampParams> CreateIFireBoxLampParams(FlatBufferBuilder builder, EParamsPreset Type = EParamsPreset.Decal, float RangeRadius = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRangeRadius(builder, RangeRadius);
-		AddType(builder, Type);
-		return EndIFireBoxLampParams(builder);
-	}
-
-	public static void StartIFireBoxLampParams(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EParamsPreset type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRangeRadius(FlatBufferBuilder builder, float rangeRadius)
-	{
-		builder.AddFloat(1, rangeRadius, 0.0);
-	}
-
-	public static Offset<IFireBoxLampParams> EndIFireBoxLampParams(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFireBoxLampParams>(builder.EndTable());
-	}
-
-	public IFireBoxLampParamsT UnPack()
-	{
-		IFireBoxLampParamsT fireBoxLampParamsT = new IFireBoxLampParamsT();
-		UnPackTo(fireBoxLampParamsT);
-		return fireBoxLampParamsT;
-	}
-
-	public void UnPackTo(IFireBoxLampParamsT _o)
-	{
-		_o.Type = Type;
-		_o.RangeRadius = RangeRadius;
-	}
-
-	public static Offset<IFireBoxLampParams> Pack(FlatBufferBuilder builder, IFireBoxLampParamsT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFireBoxLampParams(builder, _o.Type, _o.RangeRadius);
 	}
 }

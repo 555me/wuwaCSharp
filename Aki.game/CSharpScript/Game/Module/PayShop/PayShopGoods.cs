@@ -114,6 +114,39 @@ public class PayShopGoods : PayShopUnionData<PayShopGoodsData>
 		};
 	}
 
+	public string GetOriDirectPriceText()
+	{
+		PayPackageData getPayGiftData = GetGetPayGiftData();
+		if (getPayGiftData == null || getPayGiftData.OriPayId <= 0)
+		{
+			return "";
+		}
+		string text = KuroSdkModel.Instance?.GetQueryProductShowPrice(getPayGiftData.OriPayId.ToString());
+		if (text != null)
+		{
+			return text;
+		}
+		string text2 = getPayGiftData.OriAmount;
+		if (string.IsNullOrEmpty(text2))
+		{
+			return "";
+		}
+		int num = text2.IndexOf('.');
+		if (num < 0)
+		{
+			text2 += ".00";
+		}
+		else if (num == text2.Length - 2)
+		{
+			text2 += "0";
+		}
+		else if (num == text2.Length - 1)
+		{
+			text2 += "00";
+		}
+		return PayItemConfig.Instance.GetPayShowCurrency() + text2;
+	}
+
 	public string GetDirectPriceText()
 	{
 		string text = KuroSdkModel.Instance?.GetQueryProductShowPrice(Data.Price.Id.ToString());
@@ -774,6 +807,10 @@ public class PayShopGoods : PayShopUnionData<PayShopGoodsData>
 
 	public bool IsSoldOut()
 	{
+		if (Data.HasBuyLimitGroup())
+		{
+			return Data.GetGroupRemainingCount() <= 0;
+		}
 		if (Data.HasBuyLimit())
 		{
 			return Data.BoughtCount == Data.BuyLimit;
@@ -880,7 +917,7 @@ public class PayShopGoods : PayShopUnionData<PayShopGoodsData>
 				buffer[0] = ("ConfigId", Data.Id);
 				buffer[1] = ("tabId", tabId);
 				buffer[2] = ("shopId", PayShopId);
-				instance.Error((ELogModule)65, (ELogAuthor)10, "商城商品展示时间配置错误，PayShopTab未开启NeedShowShowTime", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)67, (ELogAuthor)10, "商城商品展示时间配置错误，PayShopTab未开启NeedShowShowTime", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 		}
@@ -1149,6 +1186,56 @@ public class PayShopGoods : PayShopUnionData<PayShopGoodsData>
 			}
 		}
 		return false;
+	}
+
+	public int GetRewardMechaSkinId()
+	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		int itemId = GetGoodsData().ItemId;
+		Nullable itemConfig = InventoryConfig.Instance.GetItemConfig(itemId);
+		if (itemConfig.HasValue)
+		{
+			ItemInfo value = itemConfig.Value;
+			if (value.Parameters() != null)
+			{
+				if (!CheckIfGiftPackage())
+				{
+					return 0;
+				}
+				Nullable giftPackageConfig = GiftPackageConfig.Instance.GetGiftPackageConfig(GetPackageRewardId());
+				if (!giftPackageConfig.HasValue)
+				{
+					return 0;
+				}
+				GiftPackage value2 = giftPackageConfig.Value;
+				Dictionary<int, int> dictionary = value2.Content();
+				List<InventoryDefine.EItemDataType> list = new List<InventoryDefine.EItemDataType>
+				{
+					InventoryDefine.EItemDataType.MechaModelItem,
+					InventoryDefine.EItemDataType.MechaPartItem,
+					InventoryDefine.EItemDataType.MechaDyeColorItem,
+					InventoryDefine.EItemDataType.MechaChromaItem
+				};
+				foreach (KeyValuePair<int, int> item in dictionary)
+				{
+					int key = item.Key;
+					InventoryDefine.EItemDataType itemDataTypeByConfigId = InventoryConfig.Instance.GetItemDataTypeByConfigId(key);
+					if (list.Contains(itemDataTypeByConfigId))
+					{
+						return key;
+					}
+				}
+			}
+		}
+		return 0;
+	}
+
+	public bool CheckIfMechaSkinGoods()
+	{
+		return GetRewardMechaSkinId() != 0;
 	}
 
 	public CommonItemData? GetAvailableCouponItem()

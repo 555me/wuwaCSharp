@@ -47,7 +47,7 @@ public class RedDotSystem : Singleton, ITickable
 			RedDotEventData? currentEventData = CurrentEventData;
 			if (currentEventData != null && currentEventData.Id == id)
 			{
-				Log.Instance.Error((ELogModule)116, (ELogAuthor)70, "红点处理存在循环调用, 详情见堆栈", new ReadOnlySpan<(string, object)>(("红点名", (object)redDotName)));
+				Log.Instance.Error((ELogModule)119, (ELogAuthor)70, "红点处理存在循环调用, 详情见堆栈", new ReadOnlySpan<(string, object)>(("红点名", (object)redDotName)));
 				return;
 			}
 		}
@@ -68,7 +68,7 @@ public class RedDotSystem : Singleton, ITickable
 			RedDotEventData? currentEventData = CurrentEventData;
 			if (currentEventData != null && currentEventData.Id == id)
 			{
-				Log.Instance.Error((ELogModule)116, (ELogAuthor)10, "红点处理存在在当前事件中移除自身", new ReadOnlySpan<(string, object)>(("红点名", (object)redDotName)));
+				Log.Instance.Error((ELogModule)119, (ELogAuthor)10, "红点处理存在在当前事件中移除自身", new ReadOnlySpan<(string, object)>(("红点名", (object)redDotName)));
 				return;
 			}
 		}

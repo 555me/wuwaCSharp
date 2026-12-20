@@ -13,9 +13,9 @@ public sealed class RoleFlyEquipNotify : IMessage<RoleFlyEquipNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DataListFieldNumber = 1;
+	public const int DataListFieldNumber = 6;
 
-	private static readonly FieldCodec<FlyEquipData> _repeated_dataList_codec = FieldCodec.ForMessage<FlyEquipData>(10u, FlyEquipData.Parser);
+	private static readonly FieldCodec<FlyEquipData> _repeated_dataList_codec = FieldCodec.ForMessage<FlyEquipData>(50u, FlyEquipData.Parser);
 
 	private readonly RepeatedField<FlyEquipData> dataList_ = new RepeatedField<FlyEquipData>();
 
@@ -160,7 +160,7 @@ public sealed class RoleFlyEquipNotify : IMessage<RoleFlyEquipNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

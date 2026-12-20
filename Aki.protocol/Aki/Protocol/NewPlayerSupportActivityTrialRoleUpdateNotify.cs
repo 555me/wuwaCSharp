@@ -13,13 +13,13 @@ public sealed class NewPlayerSupportActivityTrialRoleUpdateNotify : IMessage<New
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrialRoleIdFieldNumber = 8;
+	public const int TrialRoleIdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_trialRoleId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_trialRoleId_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> trialRoleId_ = new RepeatedField<int>();
 
-	public const int CurUseRoleInfoFieldNumber = 10;
+	public const int CurUseRoleInfoFieldNumber = 1;
 
 	private roleInfo curUseRoleInfo_;
 
@@ -142,12 +142,12 @@ public sealed class NewPlayerSupportActivityTrialRoleUpdateNotify : IMessage<New
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		trialRoleId_.WriteTo(ref output, _repeated_trialRoleId_codec);
 		if (curUseRoleInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
 		}
+		trialRoleId_.WriteTo(ref output, _repeated_trialRoleId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -210,16 +210,16 @@ public sealed class NewPlayerSupportActivityTrialRoleUpdateNotify : IMessage<New
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-			case 66u:
-				trialRoleId_.AddEntriesFrom(ref input, _repeated_trialRoleId_codec);
-				break;
-			case 82u:
+			case 10u:
 				if (curUseRoleInfo_ == null)
 				{
 					CurUseRoleInfo = new roleInfo();
 				}
 				input.ReadMessage((IMessage)(object)CurUseRoleInfo);
+				break;
+			case 80u:
+			case 82u:
+				trialRoleId_.AddEntriesFrom(ref input, _repeated_trialRoleId_codec);
 				break;
 			}
 		}

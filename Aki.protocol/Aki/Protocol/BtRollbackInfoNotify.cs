@@ -11,7 +11,7 @@ public sealed class BtRollbackInfoNotify : IMessage<BtRollbackInfoNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 12;
+	public const int TreeOwnerIdFieldNumber = 2;
 
 	private int treeOwnerId_;
 
@@ -19,7 +19,7 @@ public sealed class BtRollbackInfoNotify : IMessage<BtRollbackInfoNotify>, IMess
 
 	private long treeIncId_;
 
-	public const int TreeInfoFieldNumber = 10;
+	public const int TreeInfoFieldNumber = 8;
 
 	private TreeInfo treeInfo_;
 
@@ -178,15 +178,15 @@ public sealed class BtRollbackInfoNotify : IMessage<BtRollbackInfoNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (treeInfo_ != null)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)TreeInfo);
-		}
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TreeOwnerId);
+		}
+		if (treeInfo_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)TreeInfo);
 		}
 		if (TreeIncId != 0L)
 		{
@@ -269,15 +269,15 @@ public sealed class BtRollbackInfoNotify : IMessage<BtRollbackInfoNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
+			case 16u:
+				TreeOwnerId = input.ReadInt32();
+				break;
+			case 66u:
 				if (treeInfo_ == null)
 				{
 					TreeInfo = new TreeInfo();
 				}
 				input.ReadMessage((IMessage)(object)TreeInfo);
-				break;
-			case 96u:
-				TreeOwnerId = input.ReadInt32();
 				break;
 			case 120u:
 				TreeIncId = input.ReadInt64();

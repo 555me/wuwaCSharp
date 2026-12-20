@@ -11,11 +11,11 @@ public sealed class OpenSystemBoardResultRequest : IMessage<OpenSystemBoardResul
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 5;
+	public const int PlayerIdFieldNumber = 9;
 
 	private int playerId_;
 
-	public const int ResultFieldNumber = 6;
+	public const int ResultFieldNumber = 4;
 
 	private int result_;
 
@@ -183,15 +183,15 @@ public sealed class OpenSystemBoardResultRequest : IMessage<OpenSystemBoardResul
 			output.WriteRawTag((byte)24);
 			output.WriteInt32(IncId);
 		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(PlayerId);
-		}
 		if (Result != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Result);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -267,11 +267,11 @@ public sealed class OpenSystemBoardResultRequest : IMessage<OpenSystemBoardResul
 			case 24u:
 				IncId = input.ReadInt32();
 				break;
-			case 40u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 48u:
+			case 32u:
 				Result = input.ReadInt32();
+				break;
+			case 72u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

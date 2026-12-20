@@ -11,15 +11,15 @@ public sealed class MotorFightRefreshBossPush : IMessage<MotorFightRefreshBossPu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIndexFieldNumber = 5;
+	public const int SubLevelIndexFieldNumber = 14;
 
 	private int subLevelIndex_;
 
-	public const int WaveGroupIndexFieldNumber = 2;
+	public const int WaveGroupIndexFieldNumber = 4;
 
 	private int waveGroupIndex_;
 
-	public const int RefreshIdFieldNumber = 8;
+	public const int RefreshIdFieldNumber = 1;
 
 	private int refreshId_;
 
@@ -178,20 +178,20 @@ public sealed class MotorFightRefreshBossPush : IMessage<MotorFightRefreshBossPu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (RefreshId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(RefreshId);
+		}
 		if (WaveGroupIndex != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(WaveGroupIndex);
 		}
 		if (SubLevelIndex != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(SubLevelIndex);
-		}
-		if (RefreshId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(RefreshId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class MotorFightRefreshBossPush : IMessage<MotorFightRefreshBossPu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
+				RefreshId = input.ReadInt32();
+				break;
+			case 32u:
 				WaveGroupIndex = input.ReadInt32();
 				break;
-			case 40u:
+			case 112u:
 				SubLevelIndex = input.ReadInt32();
-				break;
-			case 64u:
-				RefreshId = input.ReadInt32();
 				break;
 			}
 		}

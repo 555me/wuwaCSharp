@@ -34,11 +34,6 @@ public struct ICheckPlayerAirBubbleEnabled : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckPlayerAirBubbleEnabled GetRootAsICheckPlayerAirBubbleEnabled(ByteBuffer _bb)
 	{
 		return GetRootAsICheckPlayerAirBubbleEnabled(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckPlayerAirBubbleEnabled : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckPlayerAirBubbleEnabled> CreateICheckPlayerAirBubbleEnabled(FlatBufferBuilder builder, EExploreSkillConditionType Type = EExploreSkillConditionType.PlayerAirBubbleEnabled, bool IsEnabled = false)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddIsEnabled(builder, IsEnabled);
-		AddType(builder, Type);
-		return EndICheckPlayerAirBubbleEnabled(builder);
-	}
-
-	public static void StartICheckPlayerAirBubbleEnabled(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EExploreSkillConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddIsEnabled(FlatBufferBuilder builder, bool isEnabled)
-	{
-		builder.AddBool(1, isEnabled, false);
-	}
-
-	public static Offset<ICheckPlayerAirBubbleEnabled> EndICheckPlayerAirBubbleEnabled(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckPlayerAirBubbleEnabled>(builder.EndTable());
-	}
-
-	public ICheckPlayerAirBubbleEnabledT UnPack()
-	{
-		ICheckPlayerAirBubbleEnabledT checkPlayerAirBubbleEnabledT = new ICheckPlayerAirBubbleEnabledT();
-		UnPackTo(checkPlayerAirBubbleEnabledT);
-		return checkPlayerAirBubbleEnabledT;
-	}
-
-	public void UnPackTo(ICheckPlayerAirBubbleEnabledT _o)
-	{
-		_o.Type = Type;
-		_o.IsEnabled = IsEnabled;
-	}
-
-	public static Offset<ICheckPlayerAirBubbleEnabled> Pack(FlatBufferBuilder builder, ICheckPlayerAirBubbleEnabledT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckPlayerAirBubbleEnabled(builder, _o.Type, _o.IsEnabled);
 	}
 }

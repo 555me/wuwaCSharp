@@ -11,11 +11,11 @@ public sealed class HardnessModeChangedNotify : IMessage<HardnessModeChangedNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
-	public const int HardnessModeIdFieldNumber = 4;
+	public const int HardnessModeIdFieldNumber = 12;
 
 	private int hardnessModeId_;
 
@@ -151,15 +151,15 @@ public sealed class HardnessModeChangedNotify : IMessage<HardnessModeChangedNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(EntityId);
-		}
 		if (HardnessModeId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(HardnessModeId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HardnessModeChangedNotify : IMessage<HardnessModeChangedNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				EntityId = input.ReadInt64();
-				break;
-			case 32u:
+			case 96u:
 				HardnessModeId = input.ReadInt32();
+				break;
+			case 120u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

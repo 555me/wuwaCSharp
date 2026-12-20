@@ -175,14 +175,9 @@ public abstract class GameplayCueBase
 
 	protected string GetPath()
 	{
-		string text = null;
+		string path = CueConfig.Path;
 		WorldEntity? entity = EntityHandle.Entity;
-		BaseActorComponent baseActorComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseActorComponent>() : null);
-		if (baseActorComponent != null)
-		{
-			text = baseActorComponent.GetReplaceEffect(CueConfig.Path);
-		}
-		return text ?? CueConfig.Path;
+		return ((entity != null) ? ((Entity)entity).GetComponent<BaseActorComponent>() : null)?.GetReplaceEffect(path) ?? path;
 	}
 
 	protected BaseActorComponent GetActorComponent()

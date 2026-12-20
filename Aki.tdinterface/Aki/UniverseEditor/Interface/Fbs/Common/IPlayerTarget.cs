@@ -21,11 +21,6 @@ public struct IPlayerTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlayerTarget GetRootAsIPlayerTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIPlayerTarget(_bb, default);
@@ -47,53 +42,5 @@ public struct IPlayerTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPlayerTarget> CreateIPlayerTarget(FlatBufferBuilder builder, ECommonTargetType Type = ECommonTargetType.Player)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPlayerTarget(builder);
-	}
-
-	public static void StartIPlayerTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPlayerTarget> EndIPlayerTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlayerTarget>(builder.EndTable());
-	}
-
-	public IPlayerTargetT UnPack()
-	{
-		IPlayerTargetT playerTargetT = new IPlayerTargetT();
-		UnPackTo(playerTargetT);
-		return playerTargetT;
-	}
-
-	public void UnPackTo(IPlayerTargetT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPlayerTarget> Pack(FlatBufferBuilder builder, IPlayerTargetT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPlayerTarget(builder, _o.Type);
 	}
 }

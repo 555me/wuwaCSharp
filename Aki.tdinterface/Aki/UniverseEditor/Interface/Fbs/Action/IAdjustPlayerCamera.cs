@@ -21,11 +21,6 @@ public struct IAdjustPlayerCamera : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAdjustPlayerCamera GetRootAsIAdjustPlayerCamera(ByteBuffer _bb)
 	{
 		return GetRootAsIAdjustPlayerCamera(_bb, default);
@@ -102,92 +97,5 @@ public struct IAdjustPlayerCamera : IFlatbufferObject
 	public IAdjustZoneFollowCamera OptionAsIAdjustZoneFollowCamera()
 	{
 		return this.Option<IAdjustZoneFollowCamera>().Value;
-	}
-
-	public static Offset<IAdjustPlayerCamera> CreateIAdjustPlayerCamera(FlatBufferBuilder builder, TAdjustPlayerCameraOption Option_type = TAdjustPlayerCameraOption.NONE, int OptionOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddOption(builder, OptionOffset);
-		AddOptionType(builder, Option_type);
-		return EndIAdjustPlayerCamera(builder);
-	}
-
-	public static void StartIAdjustPlayerCamera(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddOptionType(FlatBufferBuilder builder, TAdjustPlayerCameraOption optionType)
-	{
-		builder.AddByte(0, (byte)optionType, (byte)0);
-	}
-
-	public static void AddOption(FlatBufferBuilder builder, int optionOffset)
-	{
-		builder.AddOffset(1, optionOffset, 0);
-	}
-
-	public static Offset<IAdjustPlayerCamera> EndIAdjustPlayerCamera(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAdjustPlayerCamera>(builder.EndTable());
-	}
-
-	public IAdjustPlayerCameraT UnPack()
-	{
-		IAdjustPlayerCameraT adjustPlayerCameraT = new IAdjustPlayerCameraT();
-		UnPackTo(adjustPlayerCameraT);
-		return adjustPlayerCameraT;
-	}
-
-	public void UnPackTo(IAdjustPlayerCameraT _o)
-	{
-		_o.Option = new TAdjustPlayerCameraOptionUnion();
-		_o.Option.Type = OptionType;
-		switch (OptionType)
-		{
-		case TAdjustPlayerCameraOption.IAdjustAxisLockCamera:
-			_o.Option.Value = (this.Option<IAdjustAxisLockCamera>().HasValue ? this.Option<IAdjustAxisLockCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustBasicCamera:
-			_o.Option.Value = (this.Option<IAdjustBasicCamera>().HasValue ? this.Option<IAdjustBasicCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustDialogCamera:
-			_o.Option.Value = (this.Option<IAdjustDialogCamera>().HasValue ? this.Option<IAdjustDialogCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustFirstPersonCamera:
-			_o.Option.Value = (this.Option<IAdjustFirstPersonCamera>().HasValue ? this.Option<IAdjustFirstPersonCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustFixedCamera:
-			_o.Option.Value = (this.Option<IAdjustFixedCamera>().HasValue ? this.Option<IAdjustFixedCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustFixedLookAtCamera:
-			_o.Option.Value = (this.Option<IAdjustFixedLookAtCamera>().HasValue ? this.Option<IAdjustFixedLookAtCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustFixedSurveillanceCamera:
-			_o.Option.Value = (this.Option<IAdjustFixedSurveillanceCamera>().HasValue ? this.Option<IAdjustFixedSurveillanceCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustHorizontalCamera:
-			_o.Option.Value = (this.Option<IAdjustHorizontalCamera>().HasValue ? this.Option<IAdjustHorizontalCamera>().Value.UnPack() : null);
-			break;
-		case TAdjustPlayerCameraOption.IAdjustZoneFollowCamera:
-			_o.Option.Value = (this.Option<IAdjustZoneFollowCamera>().HasValue ? this.Option<IAdjustZoneFollowCamera>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IAdjustPlayerCamera> Pack(FlatBufferBuilder builder, IAdjustPlayerCameraT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TAdjustPlayerCameraOption option_type = ((_o.Option != null) ? _o.Option.Type : TAdjustPlayerCameraOption.NONE);
-		int optionOffset = ((_o.Option != null) ? TAdjustPlayerCameraOptionUnion.Pack(builder, _o.Option) : 0);
-		return CreateIAdjustPlayerCamera(builder, option_type, optionOffset);
 	}
 }

@@ -21,7 +21,7 @@ public class FloroRanchStageFsm : FloroRanchFsmBase<EFloroRanchStageStateType, F
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("curStateType", curStateType);
 			buffer[1] = ("nextStateType", nextStateType);
-			instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchStageFsm 检查状态转换失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchStageFsm 检查状态转换失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!value.Contains(nextStateType))
@@ -30,7 +30,7 @@ public class FloroRanchStageFsm : FloroRanchFsmBase<EFloroRanchStageStateType, F
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("curStateType", curStateType);
 			buffer2[1] = ("nextStateType", nextStateType);
-			instance2.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchStageFsm 检查状态转换失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchStageFsm 检查状态转换失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		return true;

@@ -11,11 +11,11 @@ public sealed class PlayerBattleStateChangeNotify : IMessage<PlayerBattleStateCh
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 1;
 
 	private int playerId_;
 
-	public const int InBattleFieldNumber = 14;
+	public const int InBattleFieldNumber = 9;
 
 	private bool inBattle_;
 
@@ -153,12 +153,12 @@ public sealed class PlayerBattleStateChangeNotify : IMessage<PlayerBattleStateCh
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(PlayerId);
 		}
 		if (InBattle)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(InBattle);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PlayerBattleStateChangeNotify : IMessage<PlayerBattleStateCh
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 112u:
+			case 72u:
 				InBattle = input.ReadBool();
 				break;
 			}

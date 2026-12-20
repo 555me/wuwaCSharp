@@ -210,13 +210,13 @@ public class SceneItemDropItemComponent : EntityComponent
 		CSharpScript.Game.Module.Inventory.ItemConfig itemConfigData = InventoryConfig.Instance.GetItemConfigData(itemId);
 		if (itemConfigData == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)10, "掉落配置查询数据为空", new ReadOnlySpan<(string, object)>(("道具id", (object)itemId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)10, "掉落配置查询数据为空", new ReadOnlySpan<(string, object)>(("道具id", (object)itemId)));
 			return;
 		}
 		InventoryDefine.EItemDataType itemDataTypeByConfigId = InventoryConfig.Instance.GetItemDataTypeByConfigId(itemId);
 		if (itemDataTypeByConfigId != InventoryDefine.EItemDataType.HonamiStoryItem && string.IsNullOrEmpty(itemConfigData.Mesh))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)10, "掉落配置查询Mesh字段配置为空", new ReadOnlySpan<(string, object)>(("道具id", (object)itemId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)10, "掉落配置查询Mesh字段配置为空", new ReadOnlySpan<(string, object)>(("道具id", (object)itemId)));
 			return;
 		}
 		ItemData = new DropItemData();
@@ -397,7 +397,7 @@ public class SceneItemDropItemComponent : EntityComponent
 		buffer[1] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[2] = ("Location", commonTempVector);
 		buffer[3] = ("Radius", num);
-		instance.Info((ELogModule)81, (ELogAuthor)7, "掉落初始位置修正前", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)7, "掉落初始位置修正前", (ReadOnlySpan<(string, object)>)buffer);
 		if (flag)
 		{
 			commonTempVector.Z += (double)dropChestOffsetZ;
@@ -408,7 +408,7 @@ public class SceneItemDropItemComponent : EntityComponent
 			buffer2[1] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[2] = ("Location", commonTempVector);
 			buffer2[3] = ("zOffset", dropChestOffsetZ);
-			instance2.Info((ELogModule)81, (ELogAuthor)7, "掉落初始位置修正后", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)83, (ELogAuthor)7, "掉落初始位置修正后", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 

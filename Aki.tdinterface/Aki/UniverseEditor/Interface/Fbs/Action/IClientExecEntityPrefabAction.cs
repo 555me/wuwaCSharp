@@ -21,11 +21,6 @@ public struct IClientExecEntityPrefabAction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientExecEntityPrefabAction GetRootAsIClientExecEntityPrefabAction(ByteBuffer _bb)
 	{
 		return GetRootAsIClientExecEntityPrefabAction(_bb, default);
@@ -47,61 +42,5 @@ public struct IClientExecEntityPrefabAction : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IClientExecEntityPrefabAction> CreateIClientExecEntityPrefabAction(FlatBufferBuilder builder, Offset<IClientModifyEntityPrefabParams> OptionOffset = default(Offset<IClientModifyEntityPrefabParams>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddOption(builder, OptionOffset);
-		return EndIClientExecEntityPrefabAction(builder);
-	}
-
-	public static void StartIClientExecEntityPrefabAction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddOption(FlatBufferBuilder builder, Offset<IClientModifyEntityPrefabParams> optionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, optionOffset.Value, 0);
-	}
-
-	public static Offset<IClientExecEntityPrefabAction> EndIClientExecEntityPrefabAction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientExecEntityPrefabAction>(builder.EndTable());
-	}
-
-	public IClientExecEntityPrefabActionT UnPack()
-	{
-		IClientExecEntityPrefabActionT clientExecEntityPrefabActionT = new IClientExecEntityPrefabActionT();
-		UnPackTo(clientExecEntityPrefabActionT);
-		return clientExecEntityPrefabActionT;
-	}
-
-	public void UnPackTo(IClientExecEntityPrefabActionT _o)
-	{
-		_o.Option = (Option.HasValue ? Option.Value.UnPack() : null);
-	}
-
-	public static Offset<IClientExecEntityPrefabAction> Pack(FlatBufferBuilder builder, IClientExecEntityPrefabActionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IClientModifyEntityPrefabParams> optionOffset = ((_o.Option == null) ? default(Offset<IClientModifyEntityPrefabParams>) : IClientModifyEntityPrefabParams.Pack(builder, _o.Option));
-		return CreateIClientExecEntityPrefabAction(builder, optionOffset);
 	}
 }

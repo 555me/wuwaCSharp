@@ -245,6 +245,19 @@ public struct TrialRoleInfo : IFlatbufferObject
 		}
 	}
 
+	public int NeedSavePos
+	{
+		get
+		{
+			int num = __p.__offset(40);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();

@@ -29,7 +29,7 @@ public class RbJumpState : RbBaseMoveState
 		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
 		if (!RollBlockDefind.isRbBlockJumpState(info))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "RbJumpState Enter without JumpState info", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "RbJumpState Enter without JumpState info", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		StateName = ERollBlockMoveState.Jump;
@@ -40,12 +40,12 @@ public class RbJumpState : RbBaseMoveState
 		}
 		if (DirectorActor == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "RbJumpState Enter DirectorActor create failed", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "RbJumpState Enter DirectorActor create failed", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (((UMovieSceneSequencePlayer)DirectorActor.SequencePlayer).IsPlaying())
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "RbJumpState Enter but DirectorActor is playing", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "RbJumpState Enter but DirectorActor is playing", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UObject defaultInstanceData = DirectorActor.DefaultInstanceData;
@@ -65,7 +65,7 @@ public class RbJumpState : RbBaseMoveState
 			AActor actor = Owner.GetActor();
 			if (actor == null)
 			{
-				Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "RbJumpState Enter without Owner Actor", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "RbJumpState Enter without Owner Actor", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -75,7 +75,7 @@ public class RbJumpState : RbBaseMoveState
 				DirectorActor.AddBindingByTag(RollBlockDefind.RB_SEQ_BINDING_TAG, actor, false, false);
 				if (DirectorActor.SequencePlayer == null || !((UnrealObject)DirectorActor.SequencePlayer).IsValid())
 				{
-					Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "RbJumpState Enter without SequencePlayer", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "RbJumpState Enter without SequencePlayer", default(ReadOnlySpan<(string, object)>));
 					OnSeqEnd();
 				}
 				else

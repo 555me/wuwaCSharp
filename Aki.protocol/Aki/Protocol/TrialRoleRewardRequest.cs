@@ -11,7 +11,7 @@ public sealed class TrialRoleRewardRequest : IMessage<TrialRoleRewardRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 10;
+	public const int RoleIdFieldNumber = 3;
 
 	private int roleId_;
 
@@ -126,7 +126,7 @@ public sealed class TrialRoleRewardRequest : IMessage<TrialRoleRewardRequest>, I
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrialRoleRewardRequest : IMessage<TrialRoleRewardRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

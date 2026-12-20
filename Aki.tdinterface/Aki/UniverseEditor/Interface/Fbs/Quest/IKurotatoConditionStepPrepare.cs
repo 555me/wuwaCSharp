@@ -21,11 +21,6 @@ public struct IKurotatoConditionStepPrepare : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IKurotatoConditionStepPrepare GetRootAsIKurotatoConditionStepPrepare(ByteBuffer _bb)
 	{
 		return GetRootAsIKurotatoConditionStepPrepare(_bb, default);
@@ -47,53 +42,5 @@ public struct IKurotatoConditionStepPrepare : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IKurotatoConditionStepPrepare> CreateIKurotatoConditionStepPrepare(FlatBufferBuilder builder, EKurotatoConditionStep Type = EKurotatoConditionStep.Prepare)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIKurotatoConditionStepPrepare(builder);
-	}
-
-	public static void StartIKurotatoConditionStepPrepare(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EKurotatoConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IKurotatoConditionStepPrepare> EndIKurotatoConditionStepPrepare(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IKurotatoConditionStepPrepare>(builder.EndTable());
-	}
-
-	public IKurotatoConditionStepPrepareT UnPack()
-	{
-		IKurotatoConditionStepPrepareT kurotatoConditionStepPrepareT = new IKurotatoConditionStepPrepareT();
-		UnPackTo(kurotatoConditionStepPrepareT);
-		return kurotatoConditionStepPrepareT;
-	}
-
-	public void UnPackTo(IKurotatoConditionStepPrepareT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IKurotatoConditionStepPrepare> Pack(FlatBufferBuilder builder, IKurotatoConditionStepPrepareT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIKurotatoConditionStepPrepare(builder, _o.Type);
 	}
 }

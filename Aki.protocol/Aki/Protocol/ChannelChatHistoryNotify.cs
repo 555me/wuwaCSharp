@@ -13,17 +13,17 @@ public sealed class ChannelChatHistoryNotify : IMessage<ChannelChatHistoryNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChannelTypeFieldNumber = 4;
+	public const int ChannelTypeFieldNumber = 6;
 
 	private ChatChannelType channelType_;
 
-	public const int SubChannelTypeFieldNumber = 2;
+	public const int SubChannelTypeFieldNumber = 4;
 
 	private SubChatChannelType subChannelType_;
 
-	public const int MessageInfosFieldNumber = 8;
+	public const int MessageInfosFieldNumber = 11;
 
-	private static readonly FieldCodec<ChannelChatMessageInfo> _repeated_messageInfos_codec = FieldCodec.ForMessage<ChannelChatMessageInfo>(66u, ChannelChatMessageInfo.Parser);
+	private static readonly FieldCodec<ChannelChatMessageInfo> _repeated_messageInfos_codec = FieldCodec.ForMessage<ChannelChatMessageInfo>(90u, ChannelChatMessageInfo.Parser);
 
 	private readonly RepeatedField<ChannelChatMessageInfo> messageInfos_ = new RepeatedField<ChannelChatMessageInfo>();
 
@@ -171,12 +171,12 @@ public sealed class ChannelChatHistoryNotify : IMessage<ChannelChatHistoryNotify
 	{
 		if (SubChannelType != SubChatChannelType.WorldTeam)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)SubChannelType);
 		}
 		if (ChannelType != ChatChannelType.Default)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ChannelType);
 		}
 		messageInfos_.WriteTo(ref output, _repeated_messageInfos_codec);
@@ -245,13 +245,13 @@ public sealed class ChannelChatHistoryNotify : IMessage<ChannelChatHistoryNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 32u:
 				SubChannelType = (SubChatChannelType)input.ReadEnum();
 				break;
-			case 32u:
+			case 48u:
 				ChannelType = (ChatChannelType)input.ReadEnum();
 				break;
-			case 66u:
+			case 90u:
 				messageInfos_.AddEntriesFrom(ref input, _repeated_messageInfos_codec);
 				break;
 			}

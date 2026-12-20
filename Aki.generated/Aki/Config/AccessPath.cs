@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct AccessPath : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? FunctionOpenCheckMapCache;
+	private Dictionary<int, string>? FunctionOpenCheckMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -40,11 +39,24 @@ public struct AccessPath : IFlatbufferObject
 		}
 	}
 
-	public int SkipName
+	public bool IsComposite
 	{
 		get
 		{
 			int num = __p.__offset(8);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
+	public int SkipName
+	{
+		get
+		{
+			int num = __p.__offset(10);
 			if (num == 0)
 			{
 				return -1;
@@ -57,7 +69,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(10);
+			int num = __p.__offset(12);
 			if (num == 0)
 			{
 				return null;
@@ -70,7 +82,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(12);
+			int num = __p.__offset(14);
 			if (num == 0)
 			{
 				return null;
@@ -83,7 +95,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(14);
+			int num = __p.__offset(16);
 			if (num == 0)
 			{
 				return null;
@@ -96,7 +108,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(16);
+			int num = __p.__offset(18);
 			if (num == 0)
 			{
 				return 0;
@@ -109,7 +121,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(18);
+			int num = __p.__offset(20);
 			if (num == 0)
 			{
 				return 0;
@@ -122,7 +134,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(20);
+			int num = __p.__offset(22);
 			if (num == 0)
 			{
 				return null;
@@ -135,7 +147,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(22);
+			int num = __p.__offset(24);
 			if (num == 0)
 			{
 				return 0;
@@ -148,7 +160,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(24);
+			int num = __p.__offset(26);
 			if (num == 0)
 			{
 				return null;
@@ -187,37 +199,37 @@ public struct AccessPath : IFlatbufferObject
 
 	public Span<byte> GetVal1Bytes()
 	{
-		return __p.__vector_as_span<byte>(10, 1);
+		return __p.__vector_as_span<byte>(12, 1);
 	}
 
 	public byte[] GetVal1Array()
 	{
-		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(12) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetVal2Bytes()
 	{
-		return __p.__vector_as_span<byte>(12, 1);
+		return __p.__vector_as_span<byte>(14, 1);
 	}
 
 	public byte[] GetVal2Array()
 	{
-		return __p.__vector_as_array<byte>(12) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetVal3Bytes()
 	{
-		return __p.__vector_as_span<byte>(14, 1);
+		return __p.__vector_as_span<byte>(16, 1);
 	}
 
 	public byte[] GetVal3Array()
 	{
-		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
 	}
 
 	public DicIntString? FunctionOpenCheckMap(int j)
 	{
-		int num = __p.__offset(16);
+		int num = __p.__offset(18);
 		if (num == 0)
 		{
 			return null;
@@ -227,17 +239,17 @@ public struct AccessPath : IFlatbufferObject
 
 	public Span<byte> GetDescriptionBytes()
 	{
-		return __p.__vector_as_span<byte>(20, 1);
+		return __p.__vector_as_span<byte>(22, 1);
 	}
 
 	public byte[] GetDescriptionArray()
 	{
-		return __p.__vector_as_array<byte>(20) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(22) ?? Array.Empty<byte>();
 	}
 
 	public int ClientCondition(int j)
 	{
-		int num = __p.__offset(22);
+		int num = __p.__offset(24);
 		if (num == 0)
 		{
 			return 0;
@@ -247,22 +259,22 @@ public struct AccessPath : IFlatbufferObject
 
 	public Span<int> GetClientConditionBytes()
 	{
-		return __p.__vector_as_span<int>(22, 4);
+		return __p.__vector_as_span<int>(24, 4);
 	}
 
 	public int[] GetClientConditionArray()
 	{
-		return __p.__vector_as_array<int>(22) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(24) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetPathValueBytes()
 	{
-		return __p.__vector_as_span<byte>(24, 1);
+		return __p.__vector_as_span<byte>(26, 1);
 	}
 
 	public byte[] GetPathValueArray()
 	{
-		return __p.__vector_as_array<byte>(24) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(26) ?? Array.Empty<byte>();
 	}
 
 	public int[] ClientCondition()
@@ -311,13 +323,7 @@ public struct AccessPath : IFlatbufferObject
 	{
 		if (FunctionOpenCheckMapCache == null)
 		{
-			FunctionOpenCheckMapCache = FunctionOpenCheckMapIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			FunctionOpenCheckMapCache = FunctionOpenCheckMapIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetFunctionOpenCheckMapFrozenDict()
-	{
-		EnsureFunctionOpenCheckMapCacheIfNeeded();
-		return FunctionOpenCheckMapCache;
 	}
 }

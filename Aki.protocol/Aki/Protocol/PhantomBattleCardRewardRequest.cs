@@ -17,9 +17,9 @@ public sealed class PhantomBattleCardRewardRequest : IMessage<PhantomBattleCardR
 
 	private int activityId_;
 
-	public const int CardRewardIdFieldNumber = 13;
+	public const int CardRewardIdFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_cardRewardId_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_cardRewardId_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> cardRewardId_ = new RepeatedField<int>();
 
@@ -208,8 +208,8 @@ public sealed class PhantomBattleCardRewardRequest : IMessage<PhantomBattleCardR
 			case 56u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 104u:
-			case 106u:
+			case 72u:
+			case 74u:
 				cardRewardId_.AddEntriesFrom(ref input, _repeated_cardRewardId_codec);
 				break;
 			}

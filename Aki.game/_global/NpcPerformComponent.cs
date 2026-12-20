@@ -200,15 +200,15 @@ public class NpcPerformComponent : BasePerformComponent
 				buffer[3] = ("ShowRange", GetNpcShowRange());
 				buffer[4] = ("Dist", num);
 				buffer[5] = ("IsForce", IsForceInShowRange);
-				instance.Info((ELogModule)186, (ELogAuthor)51, "NPC首次显示", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)189, (ELogAuthor)51, "NPC首次显示", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			characterDitherEffectController.EnterAppearEffect(1f, ECharacterDitherType.Fight, replay: false);
-			((EntityComponent)this).Entity.GetComponent<PawnHeadInfoComponent>()?.EnableHeadInfo(enable: true);
+			((EntityComponent)this).Entity.GetComponent<PawnHeadInfoComponent>()?.EnableHeadInfo(enable: true, EHeadInfoHiddenReason.NpcPerform);
 		}
 		else
 		{
 			characterDitherEffectController.EnterDisappearEffect(1f, ECharacterDitherType.Fight, replay: false);
-			((EntityComponent)this).Entity.GetComponent<PawnHeadInfoComponent>()?.EnableHeadInfo(enable: false);
+			((EntityComponent)this).Entity.GetComponent<PawnHeadInfoComponent>()?.EnableHeadInfo(enable: false, EHeadInfoHiddenReason.NpcPerform);
 		}
 	}
 
@@ -387,7 +387,7 @@ public class NpcPerformComponent : BasePerformComponent
 			buffer[2] = ("Cur", GetAnimStateName(abstractAnimState));
 			buffer[3] = ("IsNoTransition", config.IsNoTransition == true);
 			buffer[4] = ("Context", config.Context);
-			instance.Info((ELogModule)186, (ELogAuthor)51, "NPC切换动画状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)51, "NPC切换动画状态", (ReadOnlySpan<(string, object)>)buffer);
 			CurAnimState = abstractAnimState;
 			IsNoTransitionSwitch = IsNoTransitionSwitch || config.IsNoTransition == true;
 		}
@@ -491,7 +491,7 @@ public class NpcPerformComponent : BasePerformComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("ConfigPath", configPath);
-			instance.Error((ELogModule)186, (ELogAuthor)43, "加载NPC脚印事件配置DA失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)43, "加载NPC脚印事件配置DA失败", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		string text = ((FSoftObjectPtr)val.SceneBattleInteractConfig).ToAssetPathName();
@@ -502,7 +502,7 @@ public class NpcPerformComponent : BasePerformComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer2[1] = ("ConfigPath", text);
-			instance2.Error((ELogModule)186, (ELogAuthor)43, "加载NPC脚印事件场景交互DA失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)189, (ELogAuthor)43, "加载NPC脚印事件场景交互DA失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		BlueprintFootprintConfig = val;
@@ -729,7 +729,7 @@ public class NpcPerformComponent : BasePerformComponent
 		{
 			BlueprintFootprintActiveCurveNames = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<FName>(BlueprintFootprintActiveCurveNames), "BlueprintFootprintActiveCurveNames"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BlueprintFootprintActiveCurveNames), "BlueprintFootprintActiveCurveNames"))
 		{
 			return false;
 		}
@@ -737,7 +737,7 @@ public class NpcPerformComponent : BasePerformComponent
 		{
 			BlueprintFootprintEventData = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<FKuroNpcFootprintEventData>(BlueprintFootprintEventData), "BlueprintFootprintEventData"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BlueprintFootprintEventData), "BlueprintFootprintEventData"))
 		{
 			return false;
 		}

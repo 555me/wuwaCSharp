@@ -66,7 +66,7 @@ public class LevelPlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("filePath", text);
 			buffer[1] = ("levelPlayId", levelPlayId);
-			instance.Error((ELogModule)101, (ELogAuthor)3, "LoadLevelPlayFromFb的玩法配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)103, (ELogAuthor)3, "LoadLevelPlayFromFb的玩法配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return ILevelPlay.Create(ILevelPlay.Create((Nullable)ILevelPlay.GetRootAsILevelPlay(val)));

@@ -532,7 +532,7 @@ public class GearTrapController : GameplayEntityControllerBase
 					WuWaGoGrid grid = gearTrapController.GameData.GetGrid(gearTrapController.GearTrap.Position);
 					if (grid == null)
 					{
-						Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "齿轮当前位置找不到Grid", new ReadOnlySpan<(string, object)>(("coordinate", (object)gearTrapController.GearTrap.Position)));
+						Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "齿轮当前位置找不到Grid", new ReadOnlySpan<(string, object)>(("coordinate", (object)gearTrapController.GearTrap.Position)));
 					}
 					else if (!gearTrapController.GearTrap.HasMoveDirection())
 					{
@@ -1213,7 +1213,7 @@ public class GearTrapController : GameplayEntityControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("gearId", gearTrapController.Entity.Id);
 					buffer[1] = ("targetId", valueOrDefault.Id);
-					instance.Info((ELogModule)348, (ELogAuthor)19, "齿轮击杀", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)351, (ELogAuthor)19, "齿轮击杀", (ReadOnlySpan<(string, object)>)buffer);
 					WuWaGoRoleController roleController = gearTrapController.GameMode.GetRoleController(valueOrDefault.Id);
 					if (roleController != null)
 					{
@@ -1680,7 +1680,7 @@ public class GearTrapController : GameplayEntityControllerBase
 		InitMoveDirectionFromActor();
 		if (!GearTrap.HasMoveDirection())
 		{
-			Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "齿轮未配置初始移动方向", new ReadOnlySpan<(string, object)>(("entityId", (object)Entity.Id)));
+			Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "齿轮未配置初始移动方向", new ReadOnlySpan<(string, object)>(("entityId", (object)Entity.Id)));
 		}
 		RefreshCurrentGridRuntimeState();
 		GearTrap.SetState(EGameplayEntityState.Activated);

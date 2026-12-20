@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct RoadBookConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? VehicleClassificationNameCache;
+	private Dictionary<int, string>? VehicleClassificationNameCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -148,13 +147,7 @@ public struct RoadBookConfig : IFlatbufferObject
 	{
 		if (VehicleClassificationNameCache == null)
 		{
-			VehicleClassificationNameCache = VehicleClassificationNameIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			VehicleClassificationNameCache = VehicleClassificationNameIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetVehicleClassificationNameFrozenDict()
-	{
-		EnsureVehicleClassificationNameCacheIfNeeded();
-		return VehicleClassificationNameCache;
 	}
 }

@@ -10,7 +10,9 @@ public interface IComboTimelineEntryHandler
 
 	void StopCapture();
 
-	bool Apply(IShowTimelineBase entry, IComboTimelineReplayContext context);
+	EComboTimelineApplyResult Apply(IShowTimelineBase entry, IComboTimelineReplayContext context);
 
 	string Describe(IShowTimelineBase entry);
+
+	void PrepareReplayOperation(IShowTimelineBase entry, ComboTimelineReplayOperation operation);
 }

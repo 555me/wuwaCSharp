@@ -128,7 +128,7 @@ public class DangoBrawlModel : ModelBase
 	{
 		if ((BattleManager == null) & needCheck)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[GetBattleManager] : BattleManager为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[GetBattleManager] : BattleManager为空", default(ReadOnlySpan<(string, object)>));
 		}
 		return BattleManager;
 	}

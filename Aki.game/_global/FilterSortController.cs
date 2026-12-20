@@ -22,11 +22,13 @@ public class FilterSortController : UiControllerBase
 		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 		FilterResultData filterResultData = FilterModel.Instance.GetFilterResultData(viewData.UniqueId);
 		Nullable filterConfig = FilterConfig.Instance.GetFilterConfig(filterResultData.ConfigId);
 		if (!filterConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)146, (ELogAuthor)88, "找不到筛选配置", new ReadOnlySpan<(string, object)>(("ConfigId:", (object)filterResultData.ConfigId)));
+			Log.Instance.Error((ELogModule)149, (ELogAuthor)88, "找不到筛选配置", new ReadOnlySpan<(string, object)>(("ConfigId:", (object)filterResultData.ConfigId)));
 			return;
 		}
 		Filter value = filterConfig.Value;
@@ -44,7 +46,15 @@ public class FilterSortController : UiControllerBase
 						value = filterConfig.Value;
 						if (value.DataType != 23)
 						{
-							UiManager.Instance.OpenView(EUiViewName.FilterView, viewData);
+							value = filterConfig.Value;
+							if (value.DataType == 24)
+							{
+								UiManager.Instance.OpenView(EUiViewName.DiceGameLoadoutSelectView, viewData);
+							}
+							else
+							{
+								UiManager.Instance.OpenView(EUiViewName.FilterView, viewData);
+							}
 							return;
 						}
 					}

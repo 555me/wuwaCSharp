@@ -9,7 +9,6 @@ using CSharpScript.Launcher.Download;
 using CSharpScript.Launcher.Platform;
 using CSharpScript.Launcher.Ui.HotFix;
 using CSharpScript.Launcher.Update;
-using CSharpScript.Launcher.Update.ResourceDiffUpdate;
 using CSharpScript.Launcher.Util;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -20,7 +19,7 @@ namespace CSharpScript.Launcher.DiffPatch.Update;
 public class VideoResUpdate : Singleton
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass64_0
+	private sealed class _003C_003Ec__DisplayClass63_0
 	{
 		public VideoResUpdate _003C_003E4__this;
 
@@ -29,7 +28,7 @@ public class VideoResUpdate : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAnalyzeVideoManifests_003Ed__78 : IAsyncStateMachine
+	private struct _003CAnalyzeVideoManifests_003Ed__77 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -71,7 +70,7 @@ public class VideoResUpdate : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAnalyzeVideoManifests_003Ed__78>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAnalyzeVideoManifests_003Ed__77>(ref val, ref this);
 						return;
 					}
 				}
@@ -137,7 +136,7 @@ public class VideoResUpdate : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDownloadVideoCfgManifestForConfig_003Ed__70 : IAsyncStateMachine
+	private struct _003CDownloadVideoCfgManifestForConfig_003Ed__69 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -212,7 +211,7 @@ public class VideoResUpdate : Singleton
 				{
 					num = (_003C_003E1__state = 0);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadVideoCfgManifestForConfig_003Ed__70>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDownloadVideoCfgManifestForConfig_003Ed__69>(ref val, ref this);
 					return;
 				}
 				goto IL_014c;
@@ -249,7 +248,7 @@ public class VideoResUpdate : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestVideoCfg_003Ed__66 : IAsyncStateMachine
+	private struct _003CRequestVideoCfg_003Ed__65 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -287,7 +286,7 @@ public class VideoResUpdate : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVideoConfigUpdateTime>, _003CRequestVideoCfg_003Ed__66>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVideoConfigUpdateTime>, _003CRequestVideoCfg_003Ed__65>(ref val, ref this);
 						return;
 					}
 				}
@@ -338,7 +337,7 @@ public class VideoResUpdate : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestVideoCfgForPath_003Ed__69 : IAsyncStateMachine
+	private struct _003CRequestVideoCfgForPath_003Ed__68 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -435,7 +434,7 @@ public class VideoResUpdate : Singleton
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CRequestVideoCfgForPath_003Ed__69>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CRequestVideoCfgForPath_003Ed__68>(ref val, ref this);
 							return;
 						}
 						goto IL_0162;
@@ -494,7 +493,7 @@ public class VideoResUpdate : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestVideoCfgManifest_003Ed__67 : IAsyncStateMachine
+	private struct _003CRequestVideoCfgManifest_003Ed__66 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -538,7 +537,7 @@ public class VideoResUpdate : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestVideoCfgManifest_003Ed__67>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestVideoCfgManifest_003Ed__66>(ref val, ref this);
 						return;
 					}
 					goto IL_00ab;
@@ -580,7 +579,7 @@ public class VideoResUpdate : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUpdateVideoSource_003Ed__64 : IAsyncStateMachine
+	private struct _003CUpdateVideoSource_003Ed__63 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -588,7 +587,7 @@ public class VideoResUpdate : Singleton
 
 		public VideoResUpdate _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass64_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass63_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -611,7 +610,7 @@ public class VideoResUpdate : Singleton
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass64_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass63_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003C_003E8__1.success = true;
 					UniTask val = ProcedureUtil.whetherRepeatDoOnFailedAsync(doUpdate, onFailed, videoResUpdate.ViewMgr == null);
@@ -620,7 +619,7 @@ public class VideoResUpdate : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateVideoSource_003Ed__64>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateVideoSource_003Ed__63>(ref val2, ref this);
 						return;
 					}
 				}
@@ -643,31 +642,31 @@ public class VideoResUpdate : Singleton
 			_003C_003E1__state = -2;
 			_003C_003E8__1 = null;
 			_003C_003Et__builder.SetResult(result);
-			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass64_0._003C_003CUpdateVideoSource_003Eg__doUpdate_007C0_003Ed))]
+			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass63_0._003C_003CUpdateVideoSource_003Eg__doUpdate_007C0_003Ed))]
 			UniTask<IDoResult> doUpdate()
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass64_0._003C_003CUpdateVideoSource_003Eg__doUpdate_007C0_003Ed obj = default;
+				_003C_003Ec__DisplayClass63_0._003C_003CUpdateVideoSource_003Eg__doUpdate_007C0_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 				obj._003C_003E4__this = this;
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass64_0._003C_003CUpdateVideoSource_003Eg__doUpdate_007C0_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass63_0._003C_003CUpdateVideoSource_003Eg__doUpdate_007C0_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			}
-			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass64_0._003C_003CUpdateVideoSource_003Eg__onFailed_007C1_003Ed))]
+			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass63_0._003C_003CUpdateVideoSource_003Eg__onFailed_007C1_003Ed))]
 			UniTask<IDoResult> onFailed(object? _result, Func<UniTask<IDoResult>> doFunc)
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass64_0._003C_003CUpdateVideoSource_003Eg__onFailed_007C1_003Ed obj = default;
+				_003C_003Ec__DisplayClass63_0._003C_003CUpdateVideoSource_003Eg__onFailed_007C1_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IDoResult>.Create();
 				obj._003C_003E4__this = this;
 				obj.doFunc = doFunc;
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass64_0._003C_003CUpdateVideoSource_003Eg__onFailed_007C1_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass63_0._003C_003CUpdateVideoSource_003Eg__onFailed_007C1_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			}
 		}
@@ -692,8 +691,6 @@ public class VideoResUpdate : Singleton
 	}
 
 	private const int DOWNLOAD_TRY_COUNT = 3;
-
-	private const string CLEAR_VIDEO_RES_GRAY_BOX = "ClearVideoResGrayBox";
 
 	private readonly Dictionary<ETier, RemoteVideoConfigUpdateTime> TierConfigUpdateInfos = new Dictionary<ETier, RemoteVideoConfigUpdateTime>();
 
@@ -850,16 +847,7 @@ public class VideoResUpdate : Singleton
 			LauncherLog.Instance.Info("云游戏不开启Mp4分包", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
-		if (ResourceDiffUpdaterManager.Instance.IsGrayBoxHit())
-		{
-			LauncherLog.Instance.Info("分包开启, 忽略mp4灰度, 直接命中", default(ReadOnlySpan<(string, object)>));
-			return true;
-		}
-		if (UKuroStaticLibrary.IsModuleLoaded("KuroSDK") && BaseConfigController.Instance.GetPublicValue("UseSDK") == "1")
-		{
-			return BaseConfigController.Instance.CheckGrayBoxHitByDeviceId("ClearVideoResGrayBox", UKuroSDKManager.GetBasicInfo().DeviceId);
-		}
-		LauncherLog.Instance.Info("VideoResUpdate ClearVideoResGrayBox 灰度检查: SDK未启用，灰度命中", default(ReadOnlySpan<(string, object)>));
+		LauncherLog.Instance.Info("VideoResUpdate 视频资源清理默认开启", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
@@ -1227,17 +1215,17 @@ public class VideoResUpdate : Singleton
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CUpdateVideoSource_003Ed__64))]
+	[AsyncStateMachine(typeof(_003CUpdateVideoSource_003Ed__63))]
 	public UniTask<bool> UpdateVideoSource()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CUpdateVideoSource_003Ed__64 obj = default;
+		_003CUpdateVideoSource_003Ed__63 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUpdateVideoSource_003Ed__64>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUpdateVideoSource_003Ed__63>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1267,33 +1255,33 @@ public class VideoResUpdate : Singleton
 		return list2;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestVideoCfg_003Ed__66))]
+	[AsyncStateMachine(typeof(_003CRequestVideoCfg_003Ed__65))]
 	private UniTask RequestVideoCfg(ETier tier)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestVideoCfg_003Ed__66 obj = default;
+		_003CRequestVideoCfg_003Ed__65 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.tier = tier;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestVideoCfg_003Ed__66>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestVideoCfg_003Ed__65>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestVideoCfgManifest_003Ed__67))]
+	[AsyncStateMachine(typeof(_003CRequestVideoCfgManifest_003Ed__66))]
 	private UniTask<bool> RequestVideoCfgManifest(ETier tier)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestVideoCfgManifest_003Ed__67 obj = default;
+		_003CRequestVideoCfgManifest_003Ed__66 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.tier = tier;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestVideoCfgManifest_003Ed__67>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestVideoCfgManifest_003Ed__66>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1317,29 +1305,29 @@ public class VideoResUpdate : Singleton
 		return result;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestVideoCfgForPath_003Ed__69))]
+	[AsyncStateMachine(typeof(_003CRequestVideoCfgForPath_003Ed__68))]
 	public UniTask<RemoteVideoConfigUpdateTime?> RequestVideoCfgForPath(string mixPath, ETier? tier = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestVideoCfgForPath_003Ed__69 obj = default;
+		_003CRequestVideoCfgForPath_003Ed__68 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<RemoteVideoConfigUpdateTime>.Create();
 		obj._003C_003E4__this = this;
 		obj.mixPath = mixPath;
 		obj.tier = tier;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestVideoCfgForPath_003Ed__69>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestVideoCfgForPath_003Ed__68>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDownloadVideoCfgManifestForConfig_003Ed__70))]
+	[AsyncStateMachine(typeof(_003CDownloadVideoCfgManifestForConfig_003Ed__69))]
 	public UniTask<bool> DownloadVideoCfgManifestForConfig(RemoteVideoConfigUpdateTime videoConfig, string mixUri, string appVersion, ETier? tier = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CDownloadVideoCfgManifestForConfig_003Ed__70 obj = default;
+		_003CDownloadVideoCfgManifestForConfig_003Ed__69 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.videoConfig = videoConfig;
@@ -1347,7 +1335,7 @@ public class VideoResUpdate : Singleton
 		obj.appVersion = appVersion;
 		obj.tier = tier;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDownloadVideoCfgManifestForConfig_003Ed__70>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDownloadVideoCfgManifestForConfig_003Ed__69>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1425,17 +1413,17 @@ public class VideoResUpdate : Singleton
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CAnalyzeVideoManifests_003Ed__78))]
+	[AsyncStateMachine(typeof(_003CAnalyzeVideoManifests_003Ed__77))]
 	public UniTask<(List<LocalFileInfo>, List<RequireFileInfo>, long)> AnalyzeVideoManifests()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CAnalyzeVideoManifests_003Ed__78 obj = default;
+		_003CAnalyzeVideoManifests_003Ed__77 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(List<LocalFileInfo>, List<RequireFileInfo>, long)>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAnalyzeVideoManifests_003Ed__78>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAnalyzeVideoManifests_003Ed__77>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

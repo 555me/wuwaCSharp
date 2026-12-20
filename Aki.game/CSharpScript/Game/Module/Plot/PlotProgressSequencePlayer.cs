@@ -35,7 +35,7 @@ public class PlotProgressSequencePlayer
 		{
 			Stop();
 		}
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)75, "[PlotProgressSequencePlayer]Play", new ReadOnlySpan<(string, object)>(("path", (object)levelSequencePath)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)75, "[PlotProgressSequencePlayer]Play", new ReadOnlySpan<(string, object)>(("path", (object)levelSequencePath)));
 		ResourcePath = levelSequencePath;
 		PreprocessOperation = preprocessOperation;
 		StartLocation.FromUeVector(startLocation);
@@ -57,7 +57,7 @@ public class PlotProgressSequencePlayer
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)75, "[PlotProgressSequencePlayer]Stop", new ReadOnlySpan<(string, object)>(("path", (object)ResourcePath)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)75, "[PlotProgressSequencePlayer]Stop", new ReadOnlySpan<(string, object)>(("path", (object)ResourcePath)));
 		ResourcePath = null;
 		PreprocessOperation = null;
 		if (SequenceActor != null)
@@ -101,7 +101,7 @@ public class PlotProgressSequencePlayer
 		{
 			if (levelSequence == null)
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "[PlotProgressSequencePlayer]Sequence加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "[PlotProgressSequencePlayer]Sequence加载失败", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 				ResourcePath = null;
 				PreprocessOperation = null;
 				return;

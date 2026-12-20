@@ -49,6 +49,8 @@ public class SceneItemSplineMoveTaskUtils
 		return new SceneItemSplineMoveConfig
 		{
 			IsLookDir = false,
+			EnableSplineMoveSmoothing = false,
+			ObjectLength = 0f,
 			GlobalConfig = null,
 			PointConfigs = null,
 			MoveCount = 1,
@@ -73,7 +75,7 @@ public class SceneItemSplineMoveTaskUtils
 		SplineComponent val2 = ((val != null) ? TdUtils.GetComponent<SplineComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)98) : null);
 		if (((val2 != null) ? val2.Option : null) == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig] 找不到样条配置", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)protoSplineId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTaskUtils.ParseProtoSplineMoveConfigToGeneralConfig] 找不到样条配置", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)protoSplineId)));
 			return false;
 		}
 		ParseSplineDataToGeneralConfig(val2.Option, outSplineMoveConfig);
@@ -88,6 +90,14 @@ public class SceneItemSplineMoveTaskUtils
 		if (protoMoveSplineConfig != null && protoMoveSplineConfig.HasCycleCount)
 		{
 			outSplineMoveConfig.MoveCount = protoMoveSplineConfig.CycleCount;
+		}
+		outSplineMoveConfig.EnableSplineMoveSmoothing = false;
+		outSplineMoveConfig.ObjectLength = 0f;
+		FrontAxleTrackingSplineMovePb val3 = ((protoMoveSplineConfig != null) ? protoMoveSplineConfig.FrontAxleTracking : null);
+		if (val3 != null)
+		{
+			outSplineMoveConfig.EnableSplineMoveSmoothing = true;
+			outSplineMoveConfig.ObjectLength = val3.EntityAxisLength;
 		}
 		outSplineMoveConfig.SplineMoveRange = new SceneItemSplineMoveRangeByPointIndex
 		{
@@ -180,7 +190,7 @@ public class SceneItemSplineMoveTaskUtils
 						}
 						else
 						{
-							Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[ParseSplineDataToSceneItemSplineMoveConfig] 样条中包含错误配置的点", new ReadOnlySpan<(string, object)>(("PointIndex", (object)i)));
+							Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[ParseSplineDataToSceneItemSplineMoveConfig] 样条中包含错误配置的点", new ReadOnlySpan<(string, object)>(("PointIndex", (object)i)));
 						}
 					}
 				}
@@ -239,6 +249,8 @@ public class SceneItemSplineMoveTaskUtils
 		outSplineMoveParam.IsCycle = splineMoveConfig.IsClosedLoop;
 		outSplineMoveParam.StartTimeOffset = 0f;
 		outSplineMoveParam.IsKeepLookAt = splineMoveConfig.IsLookDir;
+		outSplineMoveParam.EnableSplineMoveSmoothing = splineMoveConfig.EnableSplineMoveSmoothing;
+		outSplineMoveParam.ObjectLength = splineMoveConfig.ObjectLength;
 		if ((splineMoveConfig.MoveCount < 0 || splineMoveConfig.MoveCount > 1) && splineMoveConfig.IsClosedLoop)
 		{
 			SetSplineClosedLoop(splineComp, targetClosedLoop: true);
@@ -529,11 +541,12 @@ public class SceneItemSplineMoveTaskUtils
 
 	public static bool ParseNewMoveWithSplineActionToGeneralConfig(NewMoveWithSpline action, ISceneItemSplineMoveConfig outSplineMoveConfig)
 	{
+		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
 		IEntityData val = CreatureModel.Instance?.GetCompleteEntityData(action.SplineEntityId);
 		SplineComponent val2 = ((val != null) ? TdUtils.GetComponent<SplineComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)98) : null);
 		if (((val2 != null) ? val2.Option : null) == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTaskUtils.ParseNewMoveWithSplineActionToGeneralConfig] 找不到新样条配置", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)action.SplineEntityId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTaskUtils.ParseNewMoveWithSplineActionToGeneralConfig] 找不到新样条配置", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)action.SplineEntityId)));
 			return false;
 		}
 		ParseSplineDataToGeneralConfig(val2.Option, outSplineMoveConfig);
@@ -542,6 +555,14 @@ public class SceneItemSplineMoveTaskUtils
 		if (val3.IsLookDir.HasValue)
 		{
 			outSplineMoveConfig.IsLookDir = val3.IsLookDir.Value;
+		}
+		outSplineMoveConfig.EnableSplineMoveSmoothing = false;
+		outSplineMoveConfig.ObjectLength = 0f;
+		IFrontAxleTrackingSplineMove move = action.Move;
+		if (move != null && (int)((INewSplineMoveType)move).Type == 0)
+		{
+			outSplineMoveConfig.EnableSplineMoveSmoothing = true;
+			outSplineMoveConfig.ObjectLength = move.EntityAxisLength;
 		}
 		outSplineMoveConfig.SplineMoveRange = new SceneItemSplineMoveRangeByPointIndex
 		{
@@ -558,6 +579,12 @@ public class SceneItemSplineMoveTaskUtils
 		val.IsLookDir = splineMoveConfig.IsLookDir;
 		val.IsCircle = splineMoveConfig.IsClosedLoop;
 		val.CycleCount = splineMoveConfig.MoveCount;
+		if (splineMoveConfig.EnableSplineMoveSmoothing)
+		{
+			FrontAxleTrackingSplineMovePb val2 = FrontAxleTrackingSplineMovePb.Create();
+			val2.EntityAxisLength = splineMoveConfig.ObjectLength;
+			val.FrontAxleTracking = val2;
+		}
 		ISceneItemSplineMoveRange? splineMoveRange = splineMoveConfig.SplineMoveRange;
 		if (splineMoveRange != null && splineMoveRange.Type == ESceneItemSplineMoveRangeType.ByPointIndex)
 		{

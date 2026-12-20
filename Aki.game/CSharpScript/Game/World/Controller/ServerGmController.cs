@@ -22,7 +22,7 @@ public class ServerGmController : ControllerBase
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.CheckBoneNan false", (APlayerController)null);
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.PrintSkeletalMeshText false", (APlayerController)null);
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)6, "AnimErrorCheck End", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)6, "AnimErrorCheck End", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -38,13 +38,13 @@ public class ServerGmController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)27430, (Action<IMessage, CallbackStatus>)OnServerCommandNotify);
+		Net.Instance.Register((ENotifyMessageId)27939, (Action<IMessage, CallbackStatus>)OnServerCommandNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27430);
+		Net.Instance.UnRegister((ENotifyMessageId)27939);
 		return true;
 	}
 
@@ -71,7 +71,7 @@ public class ServerGmController : ControllerBase
 		}
 		else if (val.Cmd.StartsWith("AnimErrorCheck"))
 		{
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)6, "AnimErrorCheck Begin", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)6, "AnimErrorCheck Begin", default(ReadOnlySpan<(string, object)>));
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.CheckBoneNan true", (APlayerController)null);
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.PrintSkeletalMeshText true", (APlayerController)null);
 			TimerSystemInstance instance = TimerSystem.Instance;
@@ -82,7 +82,7 @@ public class ServerGmController : ControllerBase
 				{
 					UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.CheckBoneNan false", (APlayerController)null);
 					UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.PrintSkeletalMeshText false", (APlayerController)null);
-					Log.Instance.Info((ELogModule)84, (ELogAuthor)6, "AnimErrorCheck End", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)86, (ELogAuthor)6, "AnimErrorCheck End", default(ReadOnlySpan<(string, object)>));
 				};
 				_003C_003Ec._003C_003E9__5_0 = val3;
 				val2 = val3;

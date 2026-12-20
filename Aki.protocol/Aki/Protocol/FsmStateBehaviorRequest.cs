@@ -15,15 +15,15 @@ public sealed class FsmStateBehaviorRequest : IMessage<FsmStateBehaviorRequest>,
 
 	private int fsmId_;
 
-	public const int StateFieldNumber = 7;
+	public const int StateFieldNumber = 12;
 
 	private int state_;
 
-	public const int IndexFieldNumber = 1;
+	public const int IndexFieldNumber = 13;
 
 	private int index_;
 
-	public const int BehaviorTypeFieldNumber = 15;
+	public const int BehaviorTypeFieldNumber = 4;
 
 	private FsmStateBehaviorType behaviorType_;
 
@@ -205,25 +205,25 @@ public sealed class FsmStateBehaviorRequest : IMessage<FsmStateBehaviorRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Index != 0)
+		if (BehaviorType != FsmStateBehaviorType.BtEnter)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Index);
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)BehaviorType);
 		}
 		if (State != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(State);
+		}
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(Index);
 		}
 		if (FsmId != 0)
 		{
 			output.WriteRawTag((byte)112);
 			output.WriteInt32(FsmId);
-		}
-		if (BehaviorType != FsmStateBehaviorType.BtEnter)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)BehaviorType);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class FsmStateBehaviorRequest : IMessage<FsmStateBehaviorRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Index = input.ReadInt32();
+			case 32u:
+				BehaviorType = (FsmStateBehaviorType)input.ReadEnum();
 				break;
-			case 56u:
+			case 96u:
 				State = input.ReadInt32();
+				break;
+			case 104u:
+				Index = input.ReadInt32();
 				break;
 			case 112u:
 				FsmId = input.ReadInt32();
-				break;
-			case 120u:
-				BehaviorType = (FsmStateBehaviorType)input.ReadEnum();
 				break;
 			}
 		}

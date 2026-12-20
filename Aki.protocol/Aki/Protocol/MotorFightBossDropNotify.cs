@@ -13,21 +13,21 @@ public sealed class MotorFightBossDropNotify : IMessage<MotorFightBossDropNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIndexFieldNumber = 2;
+	public const int SubLevelIndexFieldNumber = 1;
 
 	private int subLevelIndex_;
 
-	public const int WaveGroupIndexFieldNumber = 4;
+	public const int WaveGroupIndexFieldNumber = 6;
 
 	private int waveGroupIndex_;
 
-	public const int BossIdFieldNumber = 9;
+	public const int BossIdFieldNumber = 7;
 
 	private int bossId_;
 
-	public const int DropsFieldNumber = 8;
+	public const int DropsFieldNumber = 14;
 
-	private static readonly FieldCodec<MotorFightCollectionDrop> _repeated_drops_codec = FieldCodec.ForMessage<MotorFightCollectionDrop>(66u, MotorFightCollectionDrop.Parser);
+	private static readonly FieldCodec<MotorFightCollectionDrop> _repeated_drops_codec = FieldCodec.ForMessage<MotorFightCollectionDrop>(114u, MotorFightCollectionDrop.Parser);
 
 	private readonly RepeatedField<MotorFightCollectionDrop> drops_ = new RepeatedField<MotorFightCollectionDrop>();
 
@@ -198,20 +198,20 @@ public sealed class MotorFightBossDropNotify : IMessage<MotorFightBossDropNotify
 	{
 		if (SubLevelIndex != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SubLevelIndex);
 		}
 		if (WaveGroupIndex != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(WaveGroupIndex);
 		}
-		drops_.WriteTo(ref output, _repeated_drops_codec);
 		if (BossId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(BossId);
 		}
+		drops_.WriteTo(ref output, _repeated_drops_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class MotorFightBossDropNotify : IMessage<MotorFightBossDropNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				SubLevelIndex = input.ReadInt32();
 				break;
-			case 32u:
+			case 48u:
 				WaveGroupIndex = input.ReadInt32();
 				break;
-			case 66u:
-				drops_.AddEntriesFrom(ref input, _repeated_drops_codec);
-				break;
-			case 72u:
+			case 56u:
 				BossId = input.ReadInt32();
+				break;
+			case 114u:
+				drops_.AddEntriesFrom(ref input, _repeated_drops_codec);
 				break;
 			}
 		}

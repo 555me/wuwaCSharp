@@ -34,11 +34,6 @@ public struct IPreQuestCondtion : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPreQuestCondtion GetRootAsIPreQuestCondtion(ByteBuffer _bb)
 	{
 		return GetRootAsIPreQuestCondtion(_bb, default);
@@ -60,60 +55,5 @@ public struct IPreQuestCondtion : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPreQuestCondtion> CreateIPreQuestCondtion(FlatBufferBuilder builder, EAccessQuestCondition Type = EAccessQuestCondition.ExploreLevel, int PreQuest = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPreQuest(builder, PreQuest);
-		AddType(builder, Type);
-		return EndIPreQuestCondtion(builder);
-	}
-
-	public static void StartIPreQuestCondtion(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAccessQuestCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPreQuest(FlatBufferBuilder builder, int preQuest)
-	{
-		builder.AddInt(1, preQuest, 0);
-	}
-
-	public static Offset<IPreQuestCondtion> EndIPreQuestCondtion(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPreQuestCondtion>(builder.EndTable());
-	}
-
-	public IPreQuestCondtionT UnPack()
-	{
-		IPreQuestCondtionT preQuestCondtionT = new IPreQuestCondtionT();
-		UnPackTo(preQuestCondtionT);
-		return preQuestCondtionT;
-	}
-
-	public void UnPackTo(IPreQuestCondtionT _o)
-	{
-		_o.Type = Type;
-		_o.PreQuest = PreQuest;
-	}
-
-	public static Offset<IPreQuestCondtion> Pack(FlatBufferBuilder builder, IPreQuestCondtionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPreQuestCondtion(builder, _o.Type, _o.PreQuest);
 	}
 }

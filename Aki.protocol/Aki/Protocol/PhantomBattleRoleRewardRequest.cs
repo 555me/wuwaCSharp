@@ -11,7 +11,7 @@ public sealed class PhantomBattleRoleRewardRequest : IMessage<PhantomBattleRoleR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleRoleIdFieldNumber = 2;
+	public const int PhantomBattleRoleIdFieldNumber = 10;
 
 	private int phantomBattleRoleId_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomBattleRoleRewardRequest : IMessage<PhantomBattleRoleR
 	{
 		if (PhantomBattleRoleId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(PhantomBattleRoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomBattleRoleRewardRequest : IMessage<PhantomBattleRoleR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

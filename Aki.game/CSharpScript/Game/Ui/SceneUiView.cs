@@ -471,7 +471,7 @@ public class SceneUiView : UiPanelBase
 		AActor originalActor = GetOriginalActor();
 		if (originalActor == null || !((UnrealObject)originalActor).IsValid() || anchor == null || !((UnrealObject)anchor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)164, (ELogAuthor)75, "[SceneUiView.AttachToAnchor]actor无效", new ReadOnlySpan<(string, object)>(("view", (object)GetType().Name)));
+			Log.Instance.Error((ELogModule)167, (ELogAuthor)75, "[SceneUiView.AttachToAnchor]actor无效", new ReadOnlySpan<(string, object)>(("view", (object)GetType().Name)));
 			return;
 		}
 		originalActor.K2_AttachToActor(anchor, FName.NAME_None, (EAttachmentRule)2, (EAttachmentRule)2, (EAttachmentRule)2, false, true);

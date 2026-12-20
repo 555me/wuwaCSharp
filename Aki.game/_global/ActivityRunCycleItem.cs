@@ -6,7 +6,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class ActivityRunCycleItem : UiPanelBase, IGridProxy<int>
+public class ActivityRunCycleItem : UiPanelBase, IGridProxy<int>, IGridProxy
 {
 	private class EComponents
 	{
@@ -43,7 +43,7 @@ public class ActivityRunCycleItem : UiPanelBase, IGridProxy<int>
 
 	private const string ROME_ICON_PATH = "/Game/Aki/UI/UIResources/Common/Atlas/SP_ComRomeText_0{0}.SP_ComRomeText_0{1}";
 
-	public IScrollViewDelegate<IGridProxy<int>, int>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

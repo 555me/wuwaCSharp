@@ -13,9 +13,9 @@ public sealed class FishingPortUnlockNotify : IMessage<FishingPortUnlockNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockPortIdFieldNumber = 12;
+	public const int UnlockPortIdFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_unlockPortId_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_unlockPortId_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> unlockPortId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class FishingPortUnlockNotify : IMessage<FishingPortUnlockNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96 && num != 98)
+			if (num != 64 && num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

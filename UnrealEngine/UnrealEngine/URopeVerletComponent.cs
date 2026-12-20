@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRopeEffect.RopeVerletComponent")]
-[UnrealStructLayout(2064, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2064)]
+[UnrealStructLayout(2144, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2144)]
 public class URopeVerletComponent : USplineComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRopeEffect.RopeVerletComponent";
@@ -68,6 +68,8 @@ public class URopeVerletComponent : USplineComponent, IUnrealUObject, IUnrealObj
 	internal static int __PropertyOffset_ControlledStartPosition;
 
 	internal static int __PropertyOffset_ControlledEndPosition;
+
+	internal static int __PropertyOffset_ChainInstanceComponent;
 
 	public unsafe int SegmentCount
 	{
@@ -367,6 +369,18 @@ public class URopeVerletComponent : USplineComponent, IUnrealUObject, IUnrealObj
 		set
 		{
 			*(FVector*)(NativePtr + __PropertyOffset_ControlledEndPosition) = value;
+		}
+	}
+
+	public unsafe UInstancedStaticMeshComponent? ChainInstanceComponent
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UInstancedStaticMeshComponent>((void**)(NativePtr + __PropertyOffset_ChainInstanceComponent));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_ChainInstanceComponent), value);
 		}
 	}
 

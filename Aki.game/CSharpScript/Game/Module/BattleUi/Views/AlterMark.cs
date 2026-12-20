@@ -23,7 +23,19 @@ public class AlterMark : UiPanelBase
 		Error = 80
 	}
 
-	private const int MAX_ALERT = 100;
+	private const float CENTER_Y = 62.5f;
+
+	private const float MAX_A = 1176f;
+
+	private const float MARGIN_A = 1008f;
+
+	private const float MAX_B = 712.5f;
+
+	private const float MARGIN_B = 495f;
+
+	private const float RAD_2_DEG = 180f / (float)Math.PI;
+
+	private const float MAX_ALERT = 100f;
 
 	private const float START_FILL_AMOUNT = 0.5f;
 
@@ -33,15 +45,18 @@ public class AlterMark : UiPanelBase
 
 	private const string ERROR_COLOR = "F01D1BFF";
 
-	private Nullable OriginalPosition;
+	[StaticVariableRuleIgnore]
+	private static readonly Vector2D Center = Vector2D.Create(0.0, 62.5);
 
 	private AActor? TrackingActor;
+
+	private CharacterAiComponent? AiComp;
+
+	private FVector2D ScreenPositionRef;
 
 	private readonly float LimitA;
 
 	private readonly float LimitB;
-
-	private readonly Vector TempTrackPosition = Vector.Create();
 
 	private UUISprite? RightSprite;
 
@@ -49,17 +64,15 @@ public class AlterMark : UiPanelBase
 
 	private UUIItem? Mark;
 
-	private APlayerController? PlayerController;
+	private readonly AlertMarkScreenProjection ScreenProjection = new AlertMarkScreenProjection();
 
-	private readonly Vector TargetLocation = Vector.Create();
+	private readonly Vector2D LguiScreenPosition = Vector2D.Create();
 
-	private readonly Vector PlayerLocation = Vector.Create();
+	private Vector? TargetLocation = Vector.Create();
 
-	private readonly Vector MonsterToPlayerVector = Vector.Create();
+	private Vector? PlayerLocation = Vector.Create();
 
-	private APlayerCameraManager? PlayerCameraManager;
-
-	private Vector? ProjectScreenLocation = Vector.Create();
+	private readonly Vector CameraForward = Vector.Create();
 
 	private EAlterLevel AlterLevel;
 
@@ -94,198 +107,124 @@ public class AlterMark : UiPanelBase
 		((UUIItem)GetSprite(2)).SetUIActive(false);
 	}
 
-	public AlterMark(UUIItem parent, Vector? originPosition = null, AActor? trackActor = null)
+	public AlterMark(UUIItem parent, int entityId)
 	{
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		if (GlobalData.World != null)
 		{
-			UniTaskExtensions.Forget(CreateThenShowByResourceIdAsync("UiItem_SneakItem_Prefab", parent));
-			OriginalPosition = (FVectorDouble)((originPosition != null) ? originPosition.ToUeVector(false) : new FVectorDouble());
-			TrackingActor = trackActor;
-			UUIItem uiRootItem = UiLayer.Instance.UiRootItem;
-			LimitA = Math.Min(1176f, (((uiRootItem != null) ? uiRootItem.GetWidth() : 0f) - 1008f) / 2f);
-			LimitB = Math.Min(712.5f, (((uiRootItem != null) ? uiRootItem.GetHeight() : 0f) - 495f) / 2f);
-			PlayerController = (APlayerController?)(object)Global.CharacterController;
-			PlayerCameraManager = Global.CharacterCameraManager;
+			Entity val = EntitySystem.Instance.Get(entityId);
+			BaseActorComponent baseActorComponent = ((val != null) ? val.GetComponent<BaseActorComponent>() : null);
+			CharacterAiComponent characterAiComponent = ((val != null) ? val.GetComponent<CharacterAiComponent>() : null);
+			if (baseActorComponent != null && ((EntityComponent)baseActorComponent).Valid && characterAiComponent != null && ((EntityComponent)characterAiComponent).Valid)
+			{
+				TrackingActor = baseActorComponent.Owner;
+				AiComp = characterAiComponent;
+				UniTaskExtensions.Forget(CreateThenShowByResourceIdAsync("UiItem_SneakItem_Prefab", parent));
+				UUIItem uiRootItem = UiLayer.Instance.UiRootItem;
+				LimitA = Math.Min(1176f, (((uiRootItem != null) ? uiRootItem.GetWidth() : 0f) - 1008f) / 2f);
+				LimitB = Math.Min(712.5f, (((uiRootItem != null) ? uiRootItem.GetHeight() : 0f) - 495f) / 2f);
+			}
 		}
 	}
 
 	protected override void OnBeforeDestroy()
 	{
-		OriginalPosition = null;
 		TrackingActor = null;
+		AiComp = null;
 		RightSprite = null;
 		LeftSprite = null;
 		Mark = null;
-		PlayerController = null;
-		PlayerCameraManager = null;
-		ProjectScreenLocation = null;
+		TargetLocation = null;
+		PlayerLocation = null;
 	}
 
 	public void Update()
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 		if (GlobalData.World != null && RootItem != null)
 		{
-			if (GeneralLogicTreeUtil.Instance.GetPlayerLocation() == null)
+			Vector? playerLocation = GeneralLogicTreeUtil.Instance.GetPlayerLocation();
+			AActor trackingActor = TrackingActor;
+			CharacterAiComponent aiComp = AiComp;
+			if (playerLocation == null || trackingActor == null || !((UnrealObject)trackingActor).IsValid() || aiComp == null || !((EntityComponent)aiComp).Valid)
 			{
 				RootItem.SetUIActive(false);
+				return;
 			}
-			FVectorDouble value = GetCurTrackPosition().Value;
-			TempTrackPosition.Set(value.X, value.Y, value.Z);
 			RootItem.SetUIActive(true);
 			Mark.SetUIActive(true);
 			((UUIItem)RightSprite).SetUIActive(true);
 			((UUIItem)LeftSprite).SetUIActive(true);
-			FVector2D inEllipsePosition = GetInEllipsePosition(GetMonsterLocation(TrackingActor));
+			TsCharacterController characterController = Global.CharacterController;
+			APlayerCameraManager characterCameraManager = Global.CharacterCameraManager;
+			FVectorDouble monsterLocation = trackingActor.D_K2_GetActorLocation();
+			FVector2D inEllipsePosition = GetInEllipsePosition(monsterLocation, (APlayerController)(object)characterController, characterCameraManager);
 			UUIItem? rootItem = RootItem;
 			FRotator val = new FRotator(0f, (float)(Math.Atan2(inEllipsePosition.Y, inEllipsePosition.X) * 57.2957763671875 - 90.0), 0f);
 			rootItem.SetUIRelativeRotation(ref val);
-			AlertValueUpdate();
+			AlertValueUpdate(aiComp.AiController.AiAlert.AlertValue);
 		}
 	}
 
-	private Nullable GetCurTrackPosition()
+	private FVector2D GetInEllipsePosition(FVectorDouble monsterLocation, APlayerController playerController, APlayerCameraManager playerCameraManager)
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		if (!ObjectUtils.IsValid((UObject)(object)TrackingActor))
-		{
-			return OriginalPosition;
-		}
-		return TrackingActor.D_K2_GetActorLocation();
-	}
-
-	private FVectorDouble GetMonsterLocation(AActor monsterActor)
-	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		return monsterActor.D_K2_GetActorLocation();
-	}
-
-	private FVector2D GetInEllipsePosition(in FVectorDouble monsterLocation)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		FVector2D screenPosition = new FVector2D();
-		if (UGameplayStatics.D_ProjectWorldToScreen(PlayerController, ref monsterLocation, ref screenPosition, false))
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		if (UGameplayStatics.D_ProjectWorldToScreen(playerController, ref monsterLocation, ref ScreenPositionRef, false))
 		{
-			return ScreenPositionToEllipsePosition(screenPosition, isInScreen: true);
+			return ScreenPositionToEllipsePosition(ScreenPositionRef, isInScreen: true, playerController);
 		}
-		Vector projectionToFrontPosition = GetProjectionToFrontPosition(in monsterLocation);
-		APlayerController? playerController = PlayerController;
+		Vector projectionToFrontPosition = GetProjectionToFrontPosition(monsterLocation, playerCameraManager);
 		FVectorDouble val = projectionToFrontPosition.ToUeVector(false);
-		UGameplayStatics.D_ProjectWorldToScreen(playerController, ref val, ref screenPosition, false);
-		return ScreenPositionToEllipsePosition(screenPosition, isInScreen: false);
+		UGameplayStatics.D_ProjectWorldToScreen(playerController, ref val, ref ScreenPositionRef, false);
+		return ScreenPositionToEllipsePosition(ScreenPositionRef, isInScreen: false, playerController);
 	}
 
-	private FVector2D ScreenPositionToEllipsePosition(FVector2D screenPosition, bool isInScreen)
+	private FVector2D ScreenPositionToEllipsePosition(FVector2D screenPosition, bool isInScreen, APlayerController playerController)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		ScreenProjection.Convert(screenPosition, playerController, LguiScreenPosition);
+		AlertMarkScreenProjection.ClampToEllipse(LguiScreenPosition, LimitA, LimitB, isInScreen);
+		LguiScreenPosition.AdditionEqual(Center);
+		return LguiScreenPosition.ToUeVector2D(false);
+	}
+
+	private Vector? GetProjectionToFrontPosition(FVectorDouble targetLocation, APlayerCameraManager playerCameraManager)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		float viewportSizeX = GetViewportSizeX();
-		FVector2D uiRootItemSize = GetUiRootItemSize();
-		FVector2D val = (ref screenPosition) * (uiRootItemSize.X / viewportSizeX);
-		FVector2D val2 = (ref uiRootItemSize) * 0.5f;
-		FVector2D val3 = (ref val) - (ref val2);
-		FVector2D val4 = new FVector2D(1f, -1f);
-		FVector2D vector = (ref val3) * (ref val4);
-		FVector2D val5 = ClampToEllipse(vector, LimitA, LimitB, isInScreen);
-		val = TrackDefine.center.ToUeVector2D(false);
-		return (ref val5) + (ref val);
-	}
-
-	private float GetViewportSizeX()
-	{
-		int num = 0;
-		int num2 = 0;
-		PlayerController.GetViewportSize(ref num, ref num2);
-		return num;
-	}
-
-	private FVector2D GetUiRootItemSize()
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		UUIItem uiRootItem = UiLayer.Instance.UiRootItem;
-		return new FVector2D(uiRootItem.GetWidth(), uiRootItem.GetHeight());
-	}
-
-	private FVector2D ClampToEllipse(FVector2D vector, float majorAxis, float minorAxis, bool isInScreen)
-	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		float x = vector.X;
-		float y = vector.Y;
-		if (isInScreen && x * x / (majorAxis * majorAxis) + y * y / (minorAxis * minorAxis) <= 1f)
-		{
-			return vector;
-		}
-		double num = (double)(majorAxis * minorAxis) / Math.Sqrt(minorAxis * minorAxis * x * x + majorAxis * majorAxis * y * y);
-		return (ref vector) * (float)num;
-	}
-
-	private Vector GetProjectionToFrontPosition(in FVectorDouble targetLocation)
-	{
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 		TargetLocation.Set(targetLocation.X, targetLocation.Y, targetLocation.Z);
 		Vector playerLocation = GetPlayerLocation();
-		Vector monsterToPlayerVector = GetMonsterToPlayerVector(TargetLocation);
-		FVectorDouble cameraForwardVector = GetCameraForwardVector();
-		FVectorDouble val = UKismetMathLibrary.D_ProjectVectorOnToVector(monsterToPlayerVector.ToUeVector(false), cameraForwardVector);
-		FVectorDouble val2 = (ref val) * 2.0;
-		ProjectScreenLocation.Set(val2.X, val2.Y, val2.Z);
-		monsterToPlayerVector.SubtractionEqual(ProjectScreenLocation);
-		playerLocation.Addition(monsterToPlayerVector, TargetLocation);
+		FRotator cameraRotation = playerCameraManager.GetCameraRotation();
+		FVectorDouble val = cameraRotation.VectorDouble();
+		CameraForward.Set(val.X, val.Y, val.Z);
+		ScreenProjection.ProjectTargetToCameraFront(TargetLocation, playerLocation, CameraForward, TargetLocation);
 		return TargetLocation;
 	}
 
-	private Vector GetPlayerLocation()
+	private Vector? GetPlayerLocation()
 	{
 		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
@@ -297,31 +236,14 @@ public class AlterMark : UiPanelBase
 		return PlayerLocation;
 	}
 
-	private Vector GetMonsterToPlayerVector(Vector monsterLocation)
+	private void AlertValueUpdate(float alertValue)
 	{
-		Vector playerLocation = GetPlayerLocation();
-		monsterLocation.Subtraction(playerLocation, MonsterToPlayerVector);
-		return MonsterToPlayerVector;
-	}
-
-	private FVectorDouble GetCameraForwardVector()
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		FRotator cameraRotation = PlayerCameraManager.GetCameraRotation();
-		return cameraRotation.VectorDouble();
-	}
-
-	private void AlertValueUpdate()
-	{
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-		float alertValue = ((Entity)ActorUtils.GetEntityByActor(TrackingActor).Entity).GetComponent<CharacterAiComponent>().AiController.AiAlert.AlertValue;
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
 		LeftSprite.SetFillAmount(0.5f + alertValue / 100f / 2f);
 		RightSprite.SetFillAmount(0.5f + alertValue / 100f / 2f);
 		if (alertValue < 50f)

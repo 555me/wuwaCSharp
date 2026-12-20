@@ -13,7 +13,7 @@ public sealed class DropCatchLevelRewardRequest : IMessage<DropCatchLevelRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DropCatchIdFieldNumber = 4;
+	public const int DropCatchIdFieldNumber = 7;
 
 	private int dropCatchId_;
 
@@ -144,7 +144,7 @@ public sealed class DropCatchLevelRewardRequest : IMessage<DropCatchLevelRewardR
 	{
 		if (DropCatchId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(DropCatchId);
 		}
 		rewardIdxs_.WriteTo(ref output, _repeated_rewardIdxs_codec);
@@ -205,7 +205,7 @@ public sealed class DropCatchLevelRewardRequest : IMessage<DropCatchLevelRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 56u:
 				DropCatchId = input.ReadInt32();
 				break;
 			case 112u:

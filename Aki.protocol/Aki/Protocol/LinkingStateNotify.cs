@@ -11,19 +11,19 @@ public sealed class LinkingStateNotify : IMessage<LinkingStateNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ContextIdFieldNumber = 7;
+	public const int ContextIdFieldNumber = 9;
 
 	private long contextId_;
 
-	public const int PlayerIdFieldNumber = 13;
+	public const int PlayerIdFieldNumber = 1;
 
 	private int playerId_;
 
-	public const int StepFieldNumber = 4;
+	public const int StepFieldNumber = 8;
 
 	private int step_;
 
-	public const int TimeStampFieldNumber = 5;
+	public const int TimeStampFieldNumber = 14;
 
 	private long timeStamp_;
 
@@ -205,25 +205,25 @@ public sealed class LinkingStateNotify : IMessage<LinkingStateNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(PlayerId);
+		}
 		if (Step != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Step);
-		}
-		if (TimeStamp != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(TimeStamp);
 		}
 		if (ContextId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(ContextId);
 		}
-		if (PlayerId != 0)
+		if (TimeStamp != 0L)
 		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(PlayerId);
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(TimeStamp);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class LinkingStateNotify : IMessage<LinkingStateNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
+				PlayerId = input.ReadInt32();
+				break;
+			case 64u:
 				Step = input.ReadInt32();
 				break;
-			case 40u:
-				TimeStamp = input.ReadInt64();
-				break;
-			case 56u:
+			case 72u:
 				ContextId = input.ReadInt64();
 				break;
-			case 104u:
-				PlayerId = input.ReadInt32();
+			case 112u:
+				TimeStamp = input.ReadInt64();
 				break;
 			}
 		}

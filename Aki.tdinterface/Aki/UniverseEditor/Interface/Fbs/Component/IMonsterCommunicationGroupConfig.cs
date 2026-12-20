@@ -21,11 +21,6 @@ public struct IMonsterCommunicationGroupConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterCommunicationGroupConfig GetRootAsIMonsterCommunicationGroupConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterCommunicationGroupConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IMonsterCommunicationGroupConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterCommunicationGroupConfig> CreateIMonsterCommunicationGroupConfig(FlatBufferBuilder builder, int GroupId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddGroupId(builder, GroupId);
-		return EndIMonsterCommunicationGroupConfig(builder);
-	}
-
-	public static void StartIMonsterCommunicationGroupConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddGroupId(FlatBufferBuilder builder, int groupId)
-	{
-		builder.AddInt(0, groupId, 0);
-	}
-
-	public static Offset<IMonsterCommunicationGroupConfig> EndIMonsterCommunicationGroupConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterCommunicationGroupConfig>(builder.EndTable());
-	}
-
-	public IMonsterCommunicationGroupConfigT UnPack()
-	{
-		IMonsterCommunicationGroupConfigT monsterCommunicationGroupConfigT = new IMonsterCommunicationGroupConfigT();
-		UnPackTo(monsterCommunicationGroupConfigT);
-		return monsterCommunicationGroupConfigT;
-	}
-
-	public void UnPackTo(IMonsterCommunicationGroupConfigT _o)
-	{
-		_o.GroupId = GroupId;
-	}
-
-	public static Offset<IMonsterCommunicationGroupConfig> Pack(FlatBufferBuilder builder, IMonsterCommunicationGroupConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterCommunicationGroupConfig(builder, _o.GroupId);
 	}
 }

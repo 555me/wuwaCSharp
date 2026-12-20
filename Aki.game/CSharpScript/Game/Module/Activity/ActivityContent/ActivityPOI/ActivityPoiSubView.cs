@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Aki.Config;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -26,15 +27,17 @@ public class ActivityPoiSubView : ActivitySubViewBase
 
 		private void MoveNext()
 		{
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ActivityPoiSubView activityPoiSubView = _003C_003E4__this;
 			try
@@ -63,6 +66,18 @@ public class ActivityPoiSubView : ActivitySubViewBase
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
+				if (activityPoiSubView.ActivityBaseData != null)
+				{
+					Nullable config = ConfigRoleGuideActivityById.GetConfig(activityPoiSubView.ActivityBaseData.Id, true);
+					if (config.HasValue)
+					{
+						RoleGuideActivity value = config.Value;
+						if (value.HideRemainingTime)
+						{
+							activityPoiSubView.CommonInfoPanel.HideRemainTime();
+						}
+					}
+				}
 			}
 			catch (Exception exception)
 			{

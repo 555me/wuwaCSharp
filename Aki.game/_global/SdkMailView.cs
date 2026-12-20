@@ -36,9 +36,9 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static TSDKLoginCallback _003C_003E9__16_1;
+		public static TSDKLoginCallback _003C_003E9__17_1;
 
-		internal void _003COnClickConfirmButton_003Eb__16_1(string msg, bool needReLogin, bool needSelectLoginFunction, ILoginResponseData? data)
+		internal void _003COnClickConfirmButton_003Eb__17_1(string msg, bool needReLogin, bool needSelectLoginFunction, ILoginResponseData? data)
 		{
 			if (data != null)
 			{
@@ -61,7 +61,7 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSendCodeToSdkServer_003Ed__13 : IAsyncStateMachine
+	private struct _003CSendCodeToSdkServer_003Ed__14 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -123,7 +123,7 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UniTask>, _003CSendCodeToSdkServer_003Ed__13>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UniTask>, _003CSendCodeToSdkServer_003Ed__14>(ref val2, ref this);
 						return;
 					}
 				}
@@ -139,7 +139,7 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RequestEmailCodeResponse>, _003CSendCodeToSdkServer_003Ed__13>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RequestEmailCodeResponse>, _003CSendCodeToSdkServer_003Ed__14>(ref val, ref this);
 					return;
 				}
 				goto IL_0126;
@@ -236,8 +236,8 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnStart()
 	{
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Expected Obj, but got Unknown
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Expected Obj, but got Unknown
 		ViewData = OpenParam as SdkMailViewData;
 		ProtocolButtonArray = new List<UUIButtonComponent>
 		{
@@ -256,15 +256,21 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		PlatformReportLoginWindow val = new PlatformReportLoginWindow();
 		PlatformSdkManagerNew.Instance.GetPlatformSdk().ReportToThirdParty((PlatformSdkReportBaseData)(object)val);
 		RefreshConfirmButtonState();
-		UUITextInputComponent inputText = GetInputText(1);
-		if (inputText != null)
+		UUITextInputComponent accountInput = GetInputText(1);
+		if (accountInput != null)
 		{
-			inputText.OnTextChange.Bind((Action<string>)OnInputTextChange);
+			accountInput.OnTextChange.Bind((Action<string>)((string text) =>
+			{
+				OnInputTextChange(accountInput, text);
+			}));
 		}
-		UUITextInputComponent inputText2 = GetInputText(2);
-		if (inputText2 != null)
+		UUITextInputComponent codeInput = GetInputText(2);
+		if (codeInput != null)
 		{
-			inputText2.OnTextChange.Bind((Action<string>)OnInputTextChange);
+			codeInput.OnTextChange.Bind((Action<string>)((string text) =>
+			{
+				OnInputTextChange(codeInput, text);
+			}));
 		}
 		UUIExtendToggle extendToggle = GetExtendToggle(7);
 		if (extendToggle != null)
@@ -278,9 +284,26 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		RefreshConfirmButtonState();
 	}
 
-	private void OnInputTextChange(string _)
+	private void OnInputTextChange(UUITextInputComponent input, string text)
 	{
+		if (text.Length > 0 && char.IsWhiteSpace(text[text.Length - 1]))
+		{
+			TrimInputTextEnd(input);
+		}
 		RefreshConfirmButtonState();
+	}
+
+	private void TrimInputTextEnd(UUITextInputComponent? input)
+	{
+		if (input != null)
+		{
+			string text = input.GetText();
+			string text2 = text.TrimEnd();
+			if (text != text2)
+			{
+				input.SetText(text2, false);
+			}
+		}
 	}
 
 	private void OnToggleClick(EToggleState _)
@@ -299,7 +322,7 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnClickSendCodeButton()
 	{
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		if (TimeUtil.Instance.GetServerTime() - SendCodeTime < 60.0)
 		{
 			return;
@@ -307,6 +330,7 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		UUITextInputComponent inputText = GetInputText(1);
 		if (inputText != null)
 		{
+			TrimInputTextEnd(inputText);
 			string text = inputText.GetText();
 			if (!new Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$").IsMatch(text))
 			{
@@ -353,18 +377,18 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSendCodeToSdkServer_003Ed__13))]
+	[AsyncStateMachine(typeof(_003CSendCodeToSdkServer_003Ed__14))]
 	private UniTask SendCodeToSdkServer(string mailAddress)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSendCodeToSdkServer_003Ed__13 obj = default;
+		_003CSendCodeToSdkServer_003Ed__14 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.mailAddress = mailAddress;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSendCodeToSdkServer_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSendCodeToSdkServer_003Ed__14>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -420,6 +444,9 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnClickConfirmButton()
 	{
+		TrimInputTextEnd(GetInputText(1));
+		TrimInputTextEnd(GetInputText(2));
+		RefreshConfirmButtonState();
 		UUITextInputComponent inputText = GetInputText(1);
 		if (inputText == null)
 		{
@@ -453,7 +480,7 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			PlatformReportClickLogin val = new PlatformReportClickLogin();
 			PlatformSdkManagerNew.Instance.GetPlatformSdk().ReportToThirdParty((PlatformSdkReportBaseData)(object)val);
 			PlatformSdkNew platformSdk = PlatformSdkManagerNew.Instance.GetPlatformSdk();
-			TSDKLoginCallback val2 = _003C_003Ec._003C_003E9__16_1;
+			TSDKLoginCallback val2 = _003C_003Ec._003C_003E9__17_1;
 			if (val2 == null)
 			{
 				TSDKLoginCallback val3 = (string msg, bool needReLogin, bool needSelectLoginFunction, ILoginResponseData? data) =>
@@ -475,7 +502,7 @@ public class SdkMailView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					}
 					UiManager.Instance.CloseView(EUiViewName.SdkLoadPopUpView);
 				};
-				_003C_003Ec._003C_003E9__16_1 = val3;
+				_003C_003Ec._003C_003E9__17_1 = val3;
 				val2 = val3;
 			}
 			platformSdk.BindAccountThenLogin(val2, mailAddress, code);

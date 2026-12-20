@@ -34,11 +34,6 @@ public struct ITelePortAfterTimeOut : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITelePortAfterTimeOut GetRootAsITelePortAfterTimeOut(ByteBuffer _bb)
 	{
 		return GetRootAsITelePortAfterTimeOut(_bb, default);
@@ -60,60 +55,5 @@ public struct ITelePortAfterTimeOut : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITelePortAfterTimeOut> CreateITelePortAfterTimeOut(FlatBufferBuilder builder, ETeammateTeleportType Type = ETeammateTeleportType.TelePortAfterTimeOut, int TimeOut = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTimeOut(builder, TimeOut);
-		AddType(builder, Type);
-		return EndITelePortAfterTimeOut(builder);
-	}
-
-	public static void StartITelePortAfterTimeOut(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeammateTeleportType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTimeOut(FlatBufferBuilder builder, int timeOut)
-	{
-		builder.AddInt(1, timeOut, 0);
-	}
-
-	public static Offset<ITelePortAfterTimeOut> EndITelePortAfterTimeOut(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITelePortAfterTimeOut>(builder.EndTable());
-	}
-
-	public ITelePortAfterTimeOutT UnPack()
-	{
-		ITelePortAfterTimeOutT telePortAfterTimeOutT = new ITelePortAfterTimeOutT();
-		UnPackTo(telePortAfterTimeOutT);
-		return telePortAfterTimeOutT;
-	}
-
-	public void UnPackTo(ITelePortAfterTimeOutT _o)
-	{
-		_o.Type = Type;
-		_o.TimeOut = TimeOut;
-	}
-
-	public static Offset<ITelePortAfterTimeOut> Pack(FlatBufferBuilder builder, ITelePortAfterTimeOutT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITelePortAfterTimeOut(builder, _o.Type, _o.TimeOut);
 	}
 }

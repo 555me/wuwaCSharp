@@ -21,11 +21,6 @@ public struct IHeadStyle : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHeadStyle GetRootAsIHeadStyle(ByteBuffer _bb)
 	{
 		return GetRootAsIHeadStyle(_bb, default);
@@ -47,53 +42,5 @@ public struct IHeadStyle : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHeadStyle> CreateIHeadStyle(FlatBufferBuilder builder, EHeadStyle Type = EHeadStyle.Normal)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIHeadStyle(builder);
-	}
-
-	public static void StartIHeadStyle(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EHeadStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IHeadStyle> EndIHeadStyle(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHeadStyle>(builder.EndTable());
-	}
-
-	public IHeadStyleT UnPack()
-	{
-		IHeadStyleT headStyleT = new IHeadStyleT();
-		UnPackTo(headStyleT);
-		return headStyleT;
-	}
-
-	public void UnPackTo(IHeadStyleT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IHeadStyle> Pack(FlatBufferBuilder builder, IHeadStyleT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHeadStyle(builder, _o.Type);
 	}
 }

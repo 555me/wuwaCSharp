@@ -11,11 +11,11 @@ public sealed class SecWorldStartFlowResponse : IMessage<SecWorldStartFlowRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogIdFieldNumber = 7;
+	public const int LogIdFieldNumber = 10;
 
 	private long logId_;
 
-	public const int ErrorFieldNumber = 4;
+	public const int ErrorFieldNumber = 9;
 
 	private DErrorResult error_;
 
@@ -153,12 +153,12 @@ public sealed class SecWorldStartFlowResponse : IMessage<SecWorldStartFlowRespon
 	{
 		if (error_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)Error);
 		}
 		if (LogId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(LogId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class SecWorldStartFlowResponse : IMessage<SecWorldStartFlowRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 74u:
 				if (error_ == null)
 				{
 					Error = new DErrorResult();
 				}
 				input.ReadMessage((IMessage)(object)Error);
 				break;
-			case 56u:
+			case 80u:
 				LogId = input.ReadInt64();
 				break;
 			}

@@ -43,6 +43,8 @@ public class CombinationRangeShape : IRangeShape, IDynamicRangeActorShape, IRang
 
 	private bool IsCleared;
 
+	private bool IsRangeActorsDeactivated;
+
 	private Action<AActor?, bool>? OverlapCallback;
 
 	private readonly HashSet<AActor> ActiveActors = new HashSet<AActor>();
@@ -60,10 +62,10 @@ public class CombinationRangeShape : IRangeShape, IDynamicRangeActorShape, IRang
 
 	public void InitializeRangeShape(Action<bool> onInitialized)
 	{
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
-		if (IsCleared || HasAttemptedInitialization)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
+		if (IsCleared || IsRangeActorsDeactivated || HasAttemptedInitialization)
 		{
 			return;
 		}
@@ -510,7 +512,7 @@ public class CombinationRangeShape : IRangeShape, IDynamicRangeActorShape, IRang
 		ActiveActors.Clear();
 		TArray<AActor> val = new TArray<AActor>();
 		RangeActor.GetOverlappingActors(ref val, default(TSubclassOf<AActor>));
-		ActiveActors.UnionWith(NoLinq.WhereToArray<AActor>((IEnumerable<AActor>)TArrayExtensions.ToArray<AActor>(val), (Func<AActor, bool>)((AActor actor) => actor != null && ((UnrealObject)actor).IsValid())));
+		ActiveActors.UnionWith(NoLinq.Where<AActor>((IEnumerable<AActor>)TArrayExtensions.ToArray<AActor>(val), (Func<AActor, bool>)((AActor actor) => actor != null && ((UnrealObject)actor).IsValid())));
 		RangeActor.OnActorBeginOverlap.Add((Action<AActor, AActor>)OnRangeActorBeginOverlap);
 		if (ExpandedExitRangeValue == 0f)
 		{
@@ -586,6 +588,21 @@ public class CombinationRangeShape : IRangeShape, IDynamicRangeActorShape, IRang
 			}
 		}
 		return list;
+	}
+
+	public void DeactivateRangeActors()
+	{
+		IsRangeActorsDeactivated = true;
+		AActor? rangeActor = RangeActor;
+		if (rangeActor != null && ((UnrealObject)rangeActor).IsValid())
+		{
+			RangeActor.SetActorEnableCollision(false);
+		}
+		AActor? expandedExitActor = ExpandedExitActor;
+		if (expandedExitActor != null && ((UnrealObject)expandedExitActor).IsValid())
+		{
+			ExpandedExitActor.SetActorEnableCollision(false);
+		}
 	}
 
 	public void ClearRangeShape()

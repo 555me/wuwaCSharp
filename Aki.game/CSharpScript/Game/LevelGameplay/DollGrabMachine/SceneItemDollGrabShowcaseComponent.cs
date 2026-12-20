@@ -1094,14 +1094,14 @@ public class SceneItemDollGrabShowcaseComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabShowcase] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabShowcase] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		Config = val;
 		IReadOnlyList<DollGrabItemComboCsv> configList = ConfigDollGrabItemComboCsvAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabShowcase] 娃娃信息配置缺失", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabShowcase] 娃娃信息配置缺失", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		foreach (DollGrabItemComboCsv item in configList)
@@ -1115,7 +1115,7 @@ public class SceneItemDollGrabShowcaseComponent : EntityComponent
 			Nullable config = ConfigDollGrabItemsCsvById.GetConfig(mainItemId, true);
 			if (!config.HasValue)
 			{
-				Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollItemInfo] 娃娃信息配置缺失", new ReadOnlySpan<(string, object)>(("ItemId", (object)mainItemId)));
+				Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollItemInfo] 娃娃信息配置缺失", new ReadOnlySpan<(string, object)>(("ItemId", (object)mainItemId)));
 				continue;
 			}
 			DollGrabItemsCsv value = config.Value;
@@ -1173,7 +1173,7 @@ public class SceneItemDollGrabShowcaseComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabShowcase] 组件缺失", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabShowcase] 组件缺失", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		return true;
@@ -1228,7 +1228,7 @@ public class SceneItemDollGrabShowcaseComponent : EntityComponent
 				DollItemInfo valueOrDefault = ListExtensions.GetValueOrDefault<DollItemInfo>((IReadOnlyList<DollItemInfo>)DollItemInfoList, value);
 				if (valueOrDefault == null)
 				{
-					Log.Instance.Error((ELogModule)338, (ELogAuthor)94, "[DollGrabShowcase] 展示柜中存在没有配置的娃娃", new ReadOnlySpan<(string, object)>(("ElementId", (object)bP_DollShowCaseActor_C.DollElementId)));
+					Log.Instance.Error((ELogModule)341, (ELogAuthor)94, "[DollGrabShowcase] 展示柜中存在没有配置的娃娃", new ReadOnlySpan<(string, object)>(("ElementId", (object)bP_DollShowCaseActor_C.DollElementId)));
 					continue;
 				}
 				valueOrDefault.DollShowCaseActor = bP_DollShowCaseActor_C;

@@ -13,21 +13,21 @@ public sealed class RogueResGainDataTotalNotify : IMessage<RogueResGainDataTotal
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RogueResGainDatasFieldNumber = 15;
+	public const int RogueResGainDatasFieldNumber = 5;
 
-	private static readonly FieldCodec<RogueResGainData> _repeated_rogueResGainDatas_codec = FieldCodec.ForMessage<RogueResGainData>(122u, RogueResGainData.Parser);
+	private static readonly FieldCodec<RogueResGainData> _repeated_rogueResGainDatas_codec = FieldCodec.ForMessage<RogueResGainData>(42u, RogueResGainData.Parser);
 
 	private readonly RepeatedField<RogueResGainData> rogueResGainDatas_ = new RepeatedField<RogueResGainData>();
 
-	public const int ElementUnitsFieldNumber = 5;
+	public const int ElementUnitsFieldNumber = 8;
 
-	private static readonly FieldCodec<ElementUnit> _repeated_elementUnits_codec = FieldCodec.ForMessage<ElementUnit>(42u, ElementUnit.Parser);
+	private static readonly FieldCodec<ElementUnit> _repeated_elementUnits_codec = FieldCodec.ForMessage<ElementUnit>(66u, ElementUnit.Parser);
 
 	private readonly RepeatedField<ElementUnit> elementUnits_ = new RepeatedField<ElementUnit>();
 
-	public const int RoleBondInfosFieldNumber = 6;
+	public const int RoleBondInfosFieldNumber = 14;
 
-	private static readonly FieldCodec<RoleBondInfo> _repeated_roleBondInfos_codec = FieldCodec.ForMessage<RoleBondInfo>(50u, RoleBondInfo.Parser);
+	private static readonly FieldCodec<RoleBondInfo> _repeated_roleBondInfos_codec = FieldCodec.ForMessage<RoleBondInfo>(114u, RoleBondInfo.Parser);
 
 	private readonly RepeatedField<RoleBondInfo> roleBondInfos_ = new RepeatedField<RoleBondInfo>();
 
@@ -147,9 +147,9 @@ public sealed class RogueResGainDataTotalNotify : IMessage<RogueResGainDataTotal
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		rogueResGainDatas_.WriteTo(ref output, _repeated_rogueResGainDatas_codec);
 		elementUnits_.WriteTo(ref output, _repeated_elementUnits_codec);
 		roleBondInfos_.WriteTo(ref output, _repeated_roleBondInfos_codec);
-		rogueResGainDatas_.WriteTo(ref output, _repeated_rogueResGainDatas_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -204,13 +204,13 @@ public sealed class RogueResGainDataTotalNotify : IMessage<RogueResGainDataTotal
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 42u:
+				rogueResGainDatas_.AddEntriesFrom(ref input, _repeated_rogueResGainDatas_codec);
+				break;
+			case 66u:
 				elementUnits_.AddEntriesFrom(ref input, _repeated_elementUnits_codec);
 				break;
-			case 50u:
+			case 114u:
 				roleBondInfos_.AddEntriesFrom(ref input, _repeated_roleBondInfos_codec);
-				break;
-			case 122u:
-				rogueResGainDatas_.AddEntriesFrom(ref input, _repeated_rogueResGainDatas_codec);
 				break;
 			}
 		}

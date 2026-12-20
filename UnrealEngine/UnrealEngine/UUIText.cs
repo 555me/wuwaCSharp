@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIText")]
-[UnrealStructLayout(3136, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3136)]
+[UnrealStructLayout(3264, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3264)]
 public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIText";
@@ -26,6 +26,8 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_spacePercentage;
 
 	internal static int __PropertyOffset_space;
+
+	internal static int __PropertyOffset_spacePadding;
 
 	internal static int __PropertyOffset_outlineSize;
 
@@ -56,6 +58,10 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_NeedCustomerLimitWidth;
 
 	internal static int __PropertyOffset_CustomerLimitWidth;
+
+	internal static int __PropertyOffset_bVerticalText;
+
+	internal static int __PropertyOffset_bVerticalRightToLeft;
 
 	internal static int __PropertyOffset_richText;
 
@@ -178,6 +184,18 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(FVector2D*)(NativePtr + __PropertyOffset_space) = value;
+		}
+	}
+
+	public unsafe int spacePadding
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_spacePadding);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_spacePadding) = value;
 		}
 	}
 
@@ -358,6 +376,30 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_CustomerLimitWidth) = value;
+		}
+	}
+
+	public unsafe bool bVerticalText
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bVerticalText);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bVerticalText) = value;
+		}
+	}
+
+	public unsafe bool bVerticalRightToLeft
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bVerticalRightToLeft);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bVerticalRightToLeft) = value;
 		}
 	}
 
@@ -730,6 +772,16 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 		FString.NativeDestruct(&ConfigTableName2);
 	}
 
+	public void SetVerticalText(bool newVerticalText)
+	{
+		__SetVerticalText_Internal(NativePtr, newVerticalText);
+	}
+
+	public void SetVerticalRightToLeft(bool newRightToLeft)
+	{
+		__SetVerticalRightToLeft_Internal(NativePtr, newRightToLeft);
+	}
+
 	public static void SetTsGameRichTextDelegate(in FTsGameRichTextDelegate? Delegate)
 	{
 		__SetTsGameRichTextDelegate_Internal(Delegate?.NativePtr ?? 0);
@@ -802,6 +854,11 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 		__SetFontSpacePercentage_Internal(NativePtr, newSpace);
 	}
 
+	public void SetFontSpacePadding(int NewSpacePadding)
+	{
+		__SetFontSpacePadding_Internal(NativePtr, NewSpacePadding);
+	}
+
 	public void SetFontSpace(FVector2D newSpace)
 	{
 		__SetFontSpace_Internal(NativePtr, newSpace);
@@ -863,6 +920,16 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 	public bool IsEnableHyperLinksHighlight()
 	{
 		return __IsEnableHyperLinksHighlight_Internal(NativePtr);
+	}
+
+	public bool GetVerticalText()
+	{
+		return __GetVerticalText_Internal(NativePtr);
+	}
+
+	public bool GetVerticalRightToLeft()
+	{
+		return __GetVerticalRightToLeft_Internal(NativePtr);
 	}
 
 	public FVector2D GetTextRenderSize()
@@ -938,6 +1005,11 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 	public FVector2D GetFontSpacePercentage()
 	{
 		return __GetFontSpacePercentage_Internal(NativePtr);
+	}
+
+	public int GetFontSpacePadding()
+	{
+		return __GetFontSpacePadding_Internal(NativePtr);
 	}
 
 	public FVector2D GetFontSpaceFinal()
@@ -1053,6 +1125,12 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 	private static extern void __ShowText_Internal(nint @this, in FString ConfigTableName, int Key);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetVerticalText_Internal(nint @this, bool newVerticalText);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetVerticalRightToLeft_Internal(nint @this, bool newRightToLeft);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetTsGameRichTextDelegate_Internal(nint Delegate);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -1095,6 +1173,9 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 	private static extern void __SetFontSpacePercentage_Internal(nint @this, FVector2D newSpace);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetFontSpacePadding_Internal(nint @this, int NewSpacePadding);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetFontSpace_Internal(nint @this, FVector2D newSpace);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -1129,6 +1210,12 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __IsEnableHyperLinksHighlight_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetVerticalText_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetVerticalRightToLeft_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern FVector2D __GetTextRenderSize_Internal(nint @this);
@@ -1174,6 +1261,9 @@ public class UUIText : UUIBatchGeometryRenderable, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern FVector2D __GetFontSpacePercentage_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetFontSpacePadding_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern FVector2D __GetFontSpaceFinal_Internal(nint @this);

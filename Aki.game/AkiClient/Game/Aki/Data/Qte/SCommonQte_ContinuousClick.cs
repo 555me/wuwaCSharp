@@ -51,6 +51,12 @@ public class SCommonQte_ContinuousClick : UnrealUserDefinedStructProxy, IUnrealS
 
 	internal static int __PropertyOffset_InterpSpeedForEnergyPercent;
 
+	internal static int __PropertyOffset_EnableForceFailMode;
+
+	internal static int __PropertyOffset_ForceFailSequenceTriggerEnergyPercent;
+
+	internal static int __PropertyOffset_ForceFailUiAnimationTriggerFrame;
+
 	public unsafe TEnumAsByte<ECommonQteViewType_SingleButtonContinuousClick> ViewType
 	{
 		get
@@ -260,6 +266,42 @@ public class SCommonQte_ContinuousClick : UnrealUserDefinedStructProxy, IUnrealS
 		set
 		{
 			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_InterpSpeedForEnergyPercent) = value;
+		}
+	}
+
+	public unsafe bool EnableForceFailMode
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnableForceFailMode);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnableForceFailMode) = value;
+		}
+	}
+
+	public unsafe float ForceFailSequenceTriggerEnergyPercent
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_ForceFailSequenceTriggerEnergyPercent);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_ForceFailSequenceTriggerEnergyPercent) = value;
+		}
+	}
+
+	public unsafe int ForceFailUiAnimationTriggerFrame
+	{
+		get
+		{
+			return *(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_ForceFailUiAnimationTriggerFrame);
+		}
+		set
+		{
+			*(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_ForceFailUiAnimationTriggerFrame) = value;
 		}
 	}
 

@@ -17,19 +17,19 @@ public sealed class MutiplayerTeamRefreshNearListResponse : IMessage<MutiplayerT
 
 	private ErrorCode errorCode_;
 
-	public const int NextRefreshTimeFieldNumber = 15;
+	public const int NextRefreshTimeFieldNumber = 13;
 
 	private int nextRefreshTime_;
 
-	public const int InfoListFieldNumber = 3;
+	public const int InfoListFieldNumber = 2;
 
-	private static readonly FieldCodec<MutiplayerInfo> _repeated_infoList_codec = FieldCodec.ForMessage<MutiplayerInfo>(26u, MutiplayerInfo.Parser);
+	private static readonly FieldCodec<MutiplayerInfo> _repeated_infoList_codec = FieldCodec.ForMessage<MutiplayerInfo>(18u, MutiplayerInfo.Parser);
 
 	private readonly RepeatedField<MutiplayerInfo> infoList_ = new RepeatedField<MutiplayerInfo>();
 
-	public const int ErrorParamsFieldNumber = 2;
+	public const int ErrorParamsFieldNumber = 12;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(18u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(98u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
@@ -185,16 +185,16 @@ public sealed class MutiplayerTeamRefreshNearListResponse : IMessage<MutiplayerT
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		infoList_.WriteTo(ref output, _repeated_infoList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
+		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (NextRefreshTime != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(NextRefreshTime);
 		}
 		if (_unknownFields != null)
@@ -265,15 +265,15 @@ public sealed class MutiplayerTeamRefreshNearListResponse : IMessage<MutiplayerT
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 18u:
-				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
-				break;
-			case 26u:
 				infoList_.AddEntriesFrom(ref input, _repeated_infoList_codec);
 				break;
 			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 120u:
+			case 98u:
+				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
+				break;
+			case 104u:
 				NextRefreshTime = input.ReadInt32();
 				break;
 			}

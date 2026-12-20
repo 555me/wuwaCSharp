@@ -13,9 +13,9 @@ public sealed class TrapDefenseChallengeUpdateNotify : IMessage<TrapDefenseChall
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeInfoFieldNumber = 1;
+	public const int ChallengeInfoFieldNumber = 3;
 
-	private static readonly FieldCodec<TrapDefenseChallengeInfo> _repeated_challengeInfo_codec = FieldCodec.ForMessage<TrapDefenseChallengeInfo>(10u, TrapDefenseChallengeInfo.Parser);
+	private static readonly FieldCodec<TrapDefenseChallengeInfo> _repeated_challengeInfo_codec = FieldCodec.ForMessage<TrapDefenseChallengeInfo>(26u, TrapDefenseChallengeInfo.Parser);
 
 	private readonly RepeatedField<TrapDefenseChallengeInfo> challengeInfo_ = new RepeatedField<TrapDefenseChallengeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TrapDefenseChallengeUpdateNotify : IMessage<TrapDefenseChall
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

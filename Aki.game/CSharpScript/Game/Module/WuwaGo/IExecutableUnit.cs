@@ -5,6 +5,8 @@ namespace CSharpScript.Game.Module.WuwaGo;
 
 public interface IExecutableUnit
 {
+	bool EnableTick { get; }
+
 	bool IsExecute { get; }
 
 	int Id { get; }

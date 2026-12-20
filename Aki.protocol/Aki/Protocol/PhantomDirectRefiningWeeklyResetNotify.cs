@@ -11,7 +11,7 @@ public sealed class PhantomDirectRefiningWeeklyResetNotify : IMessage<PhantomDir
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DirectRefineWeekTimesFieldNumber = 14;
+	public const int DirectRefineWeekTimesFieldNumber = 13;
 
 	private int directRefineWeekTimes_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomDirectRefiningWeeklyResetNotify : IMessage<PhantomDir
 	{
 		if (DirectRefineWeekTimes != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(DirectRefineWeekTimes);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomDirectRefiningWeeklyResetNotify : IMessage<PhantomDir
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

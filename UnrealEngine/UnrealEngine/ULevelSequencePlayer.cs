@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LevelSequence.LevelSequencePlayer")]
-[UnrealStructLayout(2128, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2128)]
+[UnrealStructLayout(2160, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2160)]
 public class ULevelSequencePlayer : UMovieSceneSequencePlayer, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LevelSequence.LevelSequencePlayer";
@@ -66,9 +66,19 @@ public class ULevelSequencePlayer : UMovieSceneSequencePlayer, IUnrealUObject, I
 	{
 	}
 
+	public bool RequestFirstFramePrewarm()
+	{
+		return __RequestFirstFramePrewarm_Internal(NativePtr);
+	}
+
 	public AActor? GetSpawnedActorByGuid(FGuid Guid, bool bIncludeSubSequence = false)
 	{
 		return BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__GetSpawnedActorByGuid_Internal(NativePtr, Guid, bIncludeSubSequence));
+	}
+
+	public int GetResidentCount()
+	{
+		return __GetResidentCount_Internal(NativePtr);
 	}
 
 	public TArray<UObject> GetAllSpawnedObjects()
@@ -94,8 +104,19 @@ public class ULevelSequencePlayer : UMovieSceneSequencePlayer, IUnrealUObject, I
 		__CleanUnboundSpawnable_Internal(NativePtr);
 	}
 
+	public void CancelPreparation()
+	{
+		__CancelPreparation_Internal(NativePtr);
+	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __RequestFirstFramePrewarm_Internal(nint @this);
+
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetSpawnedActorByGuid_Internal(nint @this, FGuid Guid, bool bIncludeSubSequence);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetResidentCount_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern nint __GetAllSpawnedObjects_Internal(nint @this);
@@ -108,6 +129,9 @@ public class ULevelSequencePlayer : UMovieSceneSequencePlayer, IUnrealUObject, I
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __CleanUnboundSpawnable_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __CancelPreparation_Internal(nint @this);
 
 	static ULevelSequencePlayer()
 	{

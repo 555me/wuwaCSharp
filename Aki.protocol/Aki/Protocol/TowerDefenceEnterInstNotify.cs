@@ -13,9 +13,9 @@ public sealed class TowerDefenceEnterInstNotify : IMessage<TowerDefenceEnterInst
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleListFieldNumber = 4;
+	public const int RoleListFieldNumber = 6;
 
-	private static readonly FieldCodec<TowerDefenceRoleInfo> _repeated_roleList_codec = FieldCodec.ForMessage<TowerDefenceRoleInfo>(34u, TowerDefenceRoleInfo.Parser);
+	private static readonly FieldCodec<TowerDefenceRoleInfo> _repeated_roleList_codec = FieldCodec.ForMessage<TowerDefenceRoleInfo>(50u, TowerDefenceRoleInfo.Parser);
 
 	private readonly RepeatedField<TowerDefenceRoleInfo> roleList_ = new RepeatedField<TowerDefenceRoleInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TowerDefenceEnterInstNotify : IMessage<TowerDefenceEnterInst
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

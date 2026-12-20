@@ -95,7 +95,7 @@ public class ActivityFunPlayRewardView : UiPanelBase
 		int? num = ActivityFunPlayModel.Instance.GetCurrentChallengeData()?.GetChallengeId();
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "当前趣味玩法关卡数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "当前趣味玩法关卡数据为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -125,7 +125,7 @@ public class ActivityFunPlayRewardView : UiPanelBase
 		ActivityFunPlayChallengeData currentChallengeData = ActivityFunPlayModel.Instance.GetCurrentChallengeData();
 		if (currentChallengeData == null)
 		{
-			Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "趣味玩法关卡数据空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "趣味玩法关卡数据空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UUIText? text = GetText(2);

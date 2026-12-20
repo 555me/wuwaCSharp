@@ -13,7 +13,7 @@ public sealed class HarvestActivityLevelResponse : IMessage<HarvestActivityLevel
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
@@ -142,12 +142,12 @@ public sealed class HarvestActivityLevelResponse : IMessage<HarvestActivityLevel
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
-		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class HarvestActivityLevelResponse : IMessage<HarvestActivityLevel
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
 			case 34u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
+				break;
+			case 72u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

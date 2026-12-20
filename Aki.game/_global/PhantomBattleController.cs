@@ -222,7 +222,7 @@ public class PhantomBattleController : UiControllerBase
 				{
 					PhBaPlanFindPlanRequest val = PhBaPlanFindPlanRequest.Create();
 					val.TargetCode = code;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29810, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26368, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -244,7 +244,7 @@ public class PhantomBattleController : UiControllerBase
 				}
 				else if ((int)val3.Code != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 26108, null, showToScreen: true, isShowErrorCode: false);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 16851, null, showToScreen: true, isShowErrorCode: false);
 					result = null;
 				}
 				else
@@ -429,7 +429,7 @@ public class PhantomBattleController : UiControllerBase
 						}
 					}
 					val2.UsePlan = val3;
-					val6 = Net.Instance.CallAsync((ERequestMessageId)15491, (IMessage)(object)val2, 0).GetAwaiter();
+					val6 = Net.Instance.CallAsync((ERequestMessageId)16509, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val6.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -451,7 +451,7 @@ public class PhantomBattleController : UiControllerBase
 				}
 				else if ((int)val7.Code != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val7.Code, 26457);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val7.Code, 26365);
 					result = false;
 				}
 				else
@@ -606,7 +606,7 @@ public class PhantomBattleController : UiControllerBase
 					_003CconfigData_003E5__3 = PhantomBattleModel.Instance.GetPhantomConfigData();
 					_003CcurState_003E5__4 = _003CconfigData_003E5__3.DownFiveStarSwitch;
 					_003Crequest_003E5__2.Open = !_003CcurState_003E5__4;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17981, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15407, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -628,7 +628,7 @@ public class PhantomBattleController : UiControllerBase
 				}
 				else if ((int)val3.Code != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 24842);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 27157);
 					result = false;
 				}
 				else
@@ -775,7 +775,7 @@ public class PhantomBattleController : UiControllerBase
 							enumerator?.Dispose();
 						}
 					}
-					val3 = Net.Instance.CallAsync((ERequestMessageId)24251, (IMessage)(object)val, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)24879, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -797,7 +797,7 @@ public class PhantomBattleController : UiControllerBase
 				}
 				else if ((int)val4.Code != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.Code, 26043);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.Code, 27500);
 					result = false;
 				}
 				else
@@ -885,7 +885,7 @@ public class PhantomBattleController : UiControllerBase
 				if (num != 0)
 				{
 					PhBaPlanUpdatePlanRequest val = PhBaPlanUpdatePlanRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23537, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18885, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -907,7 +907,7 @@ public class PhantomBattleController : UiControllerBase
 				}
 				else if ((int)val3.Code != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 20521);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 29331);
 					result = false;
 				}
 				else
@@ -978,7 +978,7 @@ public class PhantomBattleController : UiControllerBase
 				if (num != 0)
 				{
 					PhBaPlanUsePlanRequest val = PhBaPlanUsePlanRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27699, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16643, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1000,7 +1000,7 @@ public class PhantomBattleController : UiControllerBase
 				}
 				else if ((int)val3.Code != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 17771);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 23994);
 					result = false;
 				}
 				else
@@ -1094,7 +1094,7 @@ public class PhantomBattleController : UiControllerBase
 					val2.Count = count;
 					PhantomBattleData phantomItemDataByUniqueId = phantomBattleController.GetPhantomItemDataByUniqueId(uniqueId);
 					_003CpastVisionSlotData_003E5__2 = phantomItemDataByUniqueId.GetPhantomSubProp();
-					val = Net.Instance.CallAsync((ERequestMessageId)26204, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)23345, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1110,7 +1110,7 @@ public class PhantomBattleController : UiControllerBase
 				PhantomIdentifyResponse val3 = (PhantomIdentifyResponse)val.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19102);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20256);
 				}
 				else
 				{
@@ -1221,22 +1221,22 @@ public class PhantomBattleController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29430, (Action<IMessage, CallbackStatus>)OnPhantomEquipInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)16679, (Action<IMessage, CallbackStatus>)OnPhantomItemUpdate);
-		Net.Instance.Register((ENotifyMessageId)23146, (Action<IMessage, CallbackStatus>)OnRolePhantomPropUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17025, (Action<IMessage, CallbackStatus>)OnPhantomUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20095, (Action<IMessage, CallbackStatus>)PhantomSkinAddNotify);
-		Net.Instance.Register((ENotifyMessageId)27009, (Action<IMessage, CallbackStatus>)PhantomUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)27692, (Action<IMessage, CallbackStatus>)OnPhantomEquipInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)18567, (Action<IMessage, CallbackStatus>)OnPhantomItemUpdate);
+		Net.Instance.Register((ENotifyMessageId)18580, (Action<IMessage, CallbackStatus>)OnRolePhantomPropUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29069, (Action<IMessage, CallbackStatus>)OnPhantomUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26148, (Action<IMessage, CallbackStatus>)PhantomSkinAddNotify);
+		Net.Instance.Register((ENotifyMessageId)26569, (Action<IMessage, CallbackStatus>)PhantomUnlockNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29430);
-		Net.Instance.UnRegister((ENotifyMessageId)16679);
-		Net.Instance.UnRegister((ENotifyMessageId)23146);
-		Net.Instance.UnRegister((ENotifyMessageId)17025);
-		Net.Instance.UnRegister((ENotifyMessageId)20095);
-		Net.Instance.UnRegister((ENotifyMessageId)27009);
+		Net.Instance.UnRegister((ENotifyMessageId)27692);
+		Net.Instance.UnRegister((ENotifyMessageId)18567);
+		Net.Instance.UnRegister((ENotifyMessageId)18580);
+		Net.Instance.UnRegister((ENotifyMessageId)29069);
+		Net.Instance.UnRegister((ENotifyMessageId)26148);
+		Net.Instance.UnRegister((ENotifyMessageId)26569);
 	}
 
 	public void SendPhantomLevelUpRequest(int incId, List<PhantomConsumeItem> consumeItem, int identifyCount)
@@ -1246,7 +1246,7 @@ public class PhantomBattleController : UiControllerBase
 		val.ConsumeList.AddRange((IEnumerable<PhantomConsumeItem>)consumeItem);
 		val.IdentifyCount = identifyCount;
 		LevelUpPastVisionData data = PhantomBattleModel.Instance.CreatePhantomLevelCacheData(incId);
-		Net.Instance.Call((ERequestMessageId)25666, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23167, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1265,7 +1265,7 @@ public class PhantomBattleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29647);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21902);
 				}
 			}
 			else
@@ -1278,7 +1278,7 @@ public class PhantomBattleController : UiControllerBase
 				PhantomBattleData phantomItemDataByUniqueId = GetPhantomItemDataByUniqueId(val2.UpdateInfo.IncrId);
 				if (phantomItemDataByUniqueId == null)
 				{
-					Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "幻象升级返回，获取phantomBattleData异常", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "幻象升级返回，获取phantomBattleData异常", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -1357,7 +1357,7 @@ public class PhantomBattleController : UiControllerBase
 		val.IncId = incId;
 		val.RoleId = roleId;
 		val.Pos = pos;
-		Net.Instance.Call((ERequestMessageId)25608, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17720, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1369,7 +1369,7 @@ public class PhantomBattleController : UiControllerBase
 				RepeatedField<RolePhantomEquipInfo> equipInfoList = val2.EquipInfoList;
 				if (equipInfoList == null)
 				{
-					Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "角色幻象装备数据异常", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "角色幻象装备数据异常", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -1385,7 +1385,7 @@ public class PhantomBattleController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21144);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26875);
 				EventSystem.Instance.Emit(EEventName.PhantomEquipError);
 			}
 		}), 0);
@@ -1422,7 +1422,7 @@ public class PhantomBattleController : UiControllerBase
 			PhantomAutoPutRequest val = PhantomAutoPutRequest.Create();
 			val.RoleId = roleId;
 			val.PhantomItemIncrId.AddRange(uniqueIdList);
-			Net.Instance.Call((ERequestMessageId)25130, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)20634, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1434,7 +1434,7 @@ public class PhantomBattleController : UiControllerBase
 					RepeatedField<RolePhantomEquipInfo> equipInfoList = val2.EquipInfoList;
 					if (equipInfoList == null)
 					{
-						Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "角色幻象装备数据异常!!!!", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "角色幻象装备数据异常!!!!", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -1451,7 +1451,7 @@ public class PhantomBattleController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21508);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29056);
 				}
 			}), 0);
 		}
@@ -1542,7 +1542,7 @@ public class PhantomBattleController : UiControllerBase
 		RepeatedField<RolePhantomEquipInfo> equipInfo = ((PhantomEquipInfoNotify)msg).EquipInfo;
 		if (equipInfo == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "没有角色装备过幻象!!!!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "没有角色装备过幻象!!!!", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (RolePhantomEquipInfo item in equipInfo)
@@ -1621,7 +1621,7 @@ public class PhantomBattleController : UiControllerBase
 			val.IncrId = uniqueId;
 			val.SkinId = skinId;
 			val.ChangeDefault = changeDefault;
-			Net.Instance.Call((ERequestMessageId)22400, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)19644, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1632,7 +1632,7 @@ public class PhantomBattleController : UiControllerBase
 				PhantomSkinChangeResponse val2 = (PhantomSkinChangeResponse)msg;
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26665);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16421);
 				}
 				else
 				{

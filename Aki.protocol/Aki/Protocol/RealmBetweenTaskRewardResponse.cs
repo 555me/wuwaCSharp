@@ -13,13 +13,13 @@ public sealed class RealmBetweenTaskRewardResponse : IMessage<RealmBetweenTaskRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int TaskIdsFieldNumber = 7;
+	public const int TaskIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class RealmBetweenTaskRewardResponse : IMessage<RealmBetweenTaskRe
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
@@ -205,11 +205,11 @@ public sealed class RealmBetweenTaskRewardResponse : IMessage<RealmBetweenTaskRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 56u:
-			case 58u:
+			case 104u:
+			case 106u:
 				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
 			}

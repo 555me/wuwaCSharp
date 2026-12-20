@@ -11,7 +11,7 @@ public sealed class TowerGuideActivityRewardRequest : IMessage<TowerGuideActivit
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TowerGuideIdFieldNumber = 4;
+	public const int TowerGuideIdFieldNumber = 2;
 
 	private int towerGuideId_;
 
@@ -126,7 +126,7 @@ public sealed class TowerGuideActivityRewardRequest : IMessage<TowerGuideActivit
 	{
 		if (TowerGuideId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TowerGuideId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TowerGuideActivityRewardRequest : IMessage<TowerGuideActivit
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

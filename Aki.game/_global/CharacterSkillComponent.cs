@@ -2,11 +2,16 @@ using System;
 using Aki.Config;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using CSharpScript.Game;
+using CSharpScript.Game.Input;
 using UnrealEngine;
 
 public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResetter
 {
 	private const int ROLLING_GROUNDED_RECOVER_TIME = 600;
+
+	private const float SKILL_INPUT_TURN_AROUND_THRESHOLD = 179f;
+
+	private const float SKILL_INPUT_TURN_DIRECTION_OFFSET = 0.1f;
 
 	[StaticVariableRuleIgnore]
 	private static readonly Stat StatDoSkillBegin5;
@@ -23,11 +28,17 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 
 	private CharacterAnimationComponent? AnimComp;
 
+	private CharacterInputComponent? InputComp;
+
 	private static bool _isConfigInited;
 
 	private static int _jumpPriority;
 
 	private static int _glidePriority;
+
+	private readonly Vector TmpCameraForward = Vector.Create();
+
+	private readonly Vector TmpCameraUp = Vector.Create();
 
 	private bool IsDisableTurnToInputDir;
 
@@ -92,6 +103,7 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 		MoveComp = ((EntityComponent)this).Entity.GetComponent<CharacterMoveComponent>();
 		StateComp = ((EntityComponent)this).Entity.CheckGetComponent<CharacterUnifiedStateComponent>();
 		AnimComp = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
+		InputComp = ((EntityComponent)this).Entity.GetComponent<CharacterInputComponent>();
 		return true;
 	}
 
@@ -153,7 +165,11 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 		case ESkillTargetDirection.相机方向:
 			TurnToCameraDir();
 			break;
+		case ESkillTargetDirection.相机方向_水平_垂直_:
+			TurnToCameraDirFully();
+			break;
 		case ESkillTargetDirection.角色方向:
+		case ESkillTargetDirection.技能目标方向_载具专用_:
 			break;
 		}
 	}
@@ -166,11 +182,11 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 
 	private void TurnToInputDir()
 	{
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsDisableTurnToInputDir && ActorComp.IsAutonomousProxy && IsHasInputDir())
 		{
 			CharacterInputComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterInputComponent>();
-			if (component == null || !component.IsLocalInput)
+			if (component == null || component.InputDirectSpace != EInputDirectSpace.Relative)
 			{
 				MathUtils.Instance.LookRotationUpFirst(ActorComp.InputDirectProxy, MoveComp.GravityUp, (object)TmpRotator);
 				TmpTransform.Set((IVector)(object)ActorComp.ActorLocationProxy, (IQuat)(object)TmpRotator.Quaternion((Quat)null), (IVector)(object)ActorComp.ActorScaleProxy);
@@ -226,9 +242,26 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 		}
 	}
 
-	private Rotator GetInputRotatorOfWorld()
+	private void TurnToCameraDirFully()
 	{
-		return ActorComp.InputRotatorProxy;
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		Rotator tmpRotator = TmpRotator;
+		FRotator cameraRotation = Global.CharacterCameraManager.GetCameraRotation();
+		tmpRotator.FromUeRotator(ref cameraRotation);
+		TmpRotator.Vector(TmpCameraForward);
+		if (TmpCameraForward.Normalize(9.99999993922529E-09))
+		{
+			TmpCameraUp.DeepCopy(ActorComp?.MoveComp?.GravityUp ?? Vector.UpVectorProxy);
+			if (!TmpCameraUp.Normalize(9.99999993922529E-09) || Vector.Parallel(TmpCameraForward, TmpCameraUp, 0.999845027923584))
+			{
+				TmpCameraUp.DeepCopy((Math.Abs(TmpCameraForward.Z) < 0.9) ? Vector.UpVectorProxy : Vector.ForwardVectorProxy);
+			}
+			MathUtils.Instance.LookRotationForwardFirst(TmpCameraForward, TmpCameraUp, (object)TmpRotator);
+			TmpTransform.Set((IVector)(object)ActorComp.ActorLocationProxy, (IQuat)(object)TmpRotator.Quaternion((Quat)null), (IVector)(object)ActorComp.ActorScaleProxy);
+			ActorComp.SetActorTransform(TmpTransform.ToUeTransform(), "释放技能.完全转向摄像机方向", sweep: false, ESetRotationPriority.Skill);
+		}
 	}
 
 	private void SetSkillMoveState(int skillId, SSkillInfo info)
@@ -338,6 +371,22 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 		RollingGroundEndTimer = null;
 	}
 
+	private Vector GetSkillInputTurnDirect(Vector direct)
+	{
+		float valueOrDefault = (InputComp?.QueryInputAxis(EInputAxis.MoveRight)).GetValueOrDefault();
+		if (MathUtils.Instance.IsNearlyZero((double)valueOrDefault, (double?)null))
+		{
+			return direct;
+		}
+		Vector gravityUp = MoveComp.GravityUp;
+		if (Math.Abs(MathUtils.Instance.SignedAngleOnPlaneDeg((IVector)(object)ActorComp.ActorForwardProxy, (IVector)(object)direct, (IVector)(object)gravityUp)) < 179.0)
+		{
+			return direct;
+		}
+		direct.RotateAngleAxis((double)((valueOrDefault > 0f) ? (-0.1f) : 0.1f), gravityUp, TmpVector);
+		return TmpVector;
+	}
+
 	public bool UpdateAllSkillRotator(float deltaSeconds)
 	{
 		if (!CheckIsLoaded() || MoveComp == null)
@@ -352,7 +401,9 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 		{
 			return false;
 		}
-		if (!ActorComp.IsMoveAutonomousProxy)
+		bool isMoveAutonomousProxy = ActorComp.IsMoveAutonomousProxy;
+		bool flag = TagComp.HasTag(MonsterDefine.LevitationPitchTrackingTagId);
+		if (!isMoveAutonomousProxy && !flag)
 		{
 			return false;
 		}
@@ -364,12 +415,26 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 			{
 				return false;
 			}
-			MathUtils.Instance.LookRotationUpFirst(currentSkillRotateDirect, ActorComp?.MoveComp?.GravityUp ?? Vector.UpVectorProxy, (object)TmpRotator);
-			MoveComp.SmoothCharacterRotation((IRotator)(object)TmpRotator, speed, deltaSeconds, clearMeshRotationBuffer: false, "Skill.UpdateAllSkillRotator");
+			if (flag)
+			{
+				MathUtils.Instance.LookRotationForwardFirst(currentSkillRotateDirect, ActorComp?.MoveComp?.GravityUp ?? Vector.UpVectorProxy, (object)TmpRotator);
+				MoveComp.UpdateLevitationRotation((IRotator)(object)TmpRotator, speed, deltaSeconds, clearMeshRotationBuffer: false, "Skill.UpdateAllSkillRotator", influenceByTimeDilation: true, !isMoveAutonomousProxy);
+			}
+			else
+			{
+				MathUtils.Instance.LookRotationUpFirst(currentSkillRotateDirect, ActorComp?.MoveComp?.GravityUp ?? Vector.UpVectorProxy, (object)TmpRotator);
+				MoveComp.SmoothCharacterRotation((IRotator)(object)TmpRotator, speed, deltaSeconds, clearMeshRotationBuffer: false, "Skill.UpdateAllSkillRotator");
+			}
+		}
+		else if (flag)
+		{
+			MoveComp.UpdateLevitationRotation((IRotator)(object)ActorComp.InputRotatorProxy, speed, deltaSeconds, clearMeshRotationBuffer: false, "Skill.UpdateAllSkillRotator", influenceByTimeDilation: true, !isMoveAutonomousProxy);
 		}
 		else
 		{
-			MoveComp.SmoothCharacterRotation((IRotator)(object)GetInputRotatorOfWorld(), speed, deltaSeconds, clearMeshRotationBuffer: false, "Skill.UpdateAllSkillRotator");
+			Vector skillInputTurnDirect = GetSkillInputTurnDirect(ActorComp.InputFacingProxy);
+			MathUtils.Instance.LookRotationUpFirst(skillInputTurnDirect, MoveComp.GravityUp, (object)TmpRotator);
+			MoveComp.SmoothCharacterRotation((IRotator)(object)TmpRotator, speed, deltaSeconds, clearMeshRotationBuffer: false, "Skill.UpdateAllSkillRotator");
 		}
 		return true;
 	}
@@ -436,6 +501,22 @@ public class CharacterSkillComponent : BaseSkillComponent, IStaticVariableResett
 			AnimComp = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AnimComp), "AnimComp"))
+		{
+			return false;
+		}
+		if (characterSkillComponent.InputComp == null)
+		{
+			InputComp = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)InputComp), "InputComp"))
+		{
+			return false;
+		}
+		if (characterSkillComponent.TmpCameraForward != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpCameraForward), "TmpCameraForward"))
+		{
+			return false;
+		}
+		if (characterSkillComponent.TmpCameraUp != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpCameraUp), "TmpCameraUp"))
 		{
 			return false;
 		}

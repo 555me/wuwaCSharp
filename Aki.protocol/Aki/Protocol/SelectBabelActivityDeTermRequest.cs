@@ -13,13 +13,13 @@ public sealed class SelectBabelActivityDeTermRequest : IMessage<SelectBabelActiv
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BabelTowerLevelIdFieldNumber = 7;
+	public const int BabelTowerLevelIdFieldNumber = 10;
 
 	private int babelTowerLevelId_;
 
-	public const int BabelDeTermIdFieldNumber = 12;
+	public const int BabelDeTermIdFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_babelDeTermId_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_babelDeTermId_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> babelDeTermId_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class SelectBabelActivityDeTermRequest : IMessage<SelectBabelActiv
 	{
 		if (BabelTowerLevelId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(BabelTowerLevelId);
 		}
 		babelDeTermId_.WriteTo(ref output, _repeated_babelDeTermId_codec);
@@ -205,11 +205,11 @@ public sealed class SelectBabelActivityDeTermRequest : IMessage<SelectBabelActiv
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 80u:
 				BabelTowerLevelId = input.ReadInt32();
 				break;
-			case 96u:
-			case 98u:
+			case 120u:
+			case 122u:
 				babelDeTermId_.AddEntriesFrom(ref input, _repeated_babelDeTermId_codec);
 				break;
 			}

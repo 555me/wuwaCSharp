@@ -62,7 +62,7 @@ public class PartState : BattleVisibleChildView
 						Awaiter val2;
 						if (num != 0)
 						{
-							UniTask val = obj._003C_003E4__this.CreateThenShowByPathAsync(obj.path, UiLayer.Instance.GetBattleViewUnit(2), usePool: true);
+							UniTask val = obj._003C_003E4__this.CreateByPathAsync(obj.path, UiLayer.Instance.GetBattleViewUnit(2), usePool: true);
 							val2 = val.GetAwaiter();
 							if (!val2.IsCompleted)
 							{
@@ -212,6 +212,7 @@ public class PartState : BattleVisibleChildView
 
 	protected override void OnStart()
 	{
+		UseRenderableOnStart();
 		HpParentWidth = ((UUIItem)GetSprite(2)).GetParentAsUIItem().GetWidth();
 	}
 

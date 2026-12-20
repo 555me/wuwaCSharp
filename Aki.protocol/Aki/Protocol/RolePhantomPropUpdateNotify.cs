@@ -13,9 +13,9 @@ public sealed class RolePhantomPropUpdateNotify : IMessage<RolePhantomPropUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PropInfoFieldNumber = 15;
+	public const int PropInfoFieldNumber = 4;
 
-	private static readonly FieldCodec<RolePhantomPropInfo> _repeated_propInfo_codec = FieldCodec.ForMessage<RolePhantomPropInfo>(122u, RolePhantomPropInfo.Parser);
+	private static readonly FieldCodec<RolePhantomPropInfo> _repeated_propInfo_codec = FieldCodec.ForMessage<RolePhantomPropInfo>(34u, RolePhantomPropInfo.Parser);
 
 	private readonly RepeatedField<RolePhantomPropInfo> propInfo_ = new RepeatedField<RolePhantomPropInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RolePhantomPropUpdateNotify : IMessage<RolePhantomPropUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

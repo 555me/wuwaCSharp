@@ -39,7 +39,7 @@ public class LevelEventClientTeleportVehicle : LevelEventBase
 		}
 		else if (TeleportModel.Instance.IsTeleport)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "当前正处于传送过程中，无法进行客户端先行传送", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionIndex)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "当前正处于传送过程中，无法进行客户端先行传送", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionIndex)));
 			FinishExecute(value: false);
 		}
 		else
@@ -123,7 +123,7 @@ public class LevelEventClientTeleportVehicle : LevelEventBase
 		buffer[2] = ("开始旋转", Global.BaseCharacter.CharacterActorComponent?.ActorRotationProxy);
 		buffer[3] = ("目标旋转", val2);
 		buffer[4] = ("原因", "LevelEventClientTeleportVehicle");
-		instance.Info((ELogModule)119, (ELogAuthor)80, "开始客户端载具传送", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)122, (ELogAuthor)80, "开始客户端载具传送", (ReadOnlySpan<(string, object)>)buffer);
 		UniTaskExtensions.ContinueWith<bool>(TeleportController.Instance.TeleportPlayerInVehicle(new ITeleportContextParam
 		{
 			ClientReason = "LevelEventClientTeleportVehicle",
@@ -160,7 +160,7 @@ public class LevelEventClientTeleportVehicle : LevelEventBase
 				buffer[1] = ("ActionId", ActionIndex);
 				buffer[2] = ("Location", location);
 				buffer[3] = ("Rotation", rotation);
-				instance.Error((ELogModule)119, (ELogAuthor)80, "客户端传送请求载具传送失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)80, "客户端传送请求载具传送失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		};
 		LevelGeneralNetworks.RequestClientTeleportVehicle(vehicleServerEntityId, location, rotation, callback);

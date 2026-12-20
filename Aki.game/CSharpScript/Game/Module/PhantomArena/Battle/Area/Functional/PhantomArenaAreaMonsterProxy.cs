@@ -251,7 +251,7 @@ public class PhantomArenaAreaMonsterProxy : PhantomArenaAreaProxyBase, IPhantomC
 					{
 						break;
 					}
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "LastCard Destroy Start", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "LastCard Destroy Start", default(ReadOnlySpan<(string, object)>));
 					val = _003ClastCard_003E5__2.DestroyAsync().GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -268,7 +268,7 @@ public class PhantomArenaAreaMonsterProxy : PhantomArenaAreaProxyBase, IPhantomC
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("被继承卡牌", phantomArenaAreaMonsterProxy.Card?.Data.CardId);
 						buffer[1] = ("继承卡牌", card?.Data.CardId);
-						instance.Info((ELogModule)269, (ELogAuthor)10, "执行因子继承", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)272, (ELogAuthor)10, "执行因子继承", (ReadOnlySpan<(string, object)>)buffer);
 						_003ClastCard_003E5__2 = phantomArenaAreaMonsterProxy.Card;
 						UniTask val3 = phantomArenaAreaMonsterProxy.SetCard(card);
 						val2 = val3.GetAwaiter();
@@ -285,7 +285,7 @@ public class PhantomArenaAreaMonsterProxy : PhantomArenaAreaProxyBase, IPhantomC
 					goto end_IL_000e;
 					IL_0263:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "LastCard Destroy End", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "LastCard Destroy End", default(ReadOnlySpan<(string, object)>));
 					break;
 				}
 				UniTaskExtensions.Forget(phantomArenaAreaMonsterProxy.AreaItem.SetEvolveActive(isActive: true));
@@ -932,7 +932,7 @@ public class PhantomArenaAreaMonsterProxy : PhantomArenaAreaProxyBase, IPhantomC
 	{
 		if (Card != null && IsCanDrag)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "开始拖动手牌", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "开始拖动手牌", default(ReadOnlySpan<(string, object)>));
 			Card?.PlayStateSequence("SeleStart");
 			ParentArea.ParentArea.CardBeginDragByFunctional(Card);
 			Card.PlaySequence("DragUpTabletoHand");

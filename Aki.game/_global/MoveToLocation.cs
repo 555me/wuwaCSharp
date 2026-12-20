@@ -1,8 +1,9 @@
 using System;
 using CSharpScript.Game.LevelGamePlay;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Move;
 using UnrealEngine;
 
-public class MoveToLocation
+public class MoveToLocation : IMoveLogic
 {
 	private Entity? Entity;
 
@@ -47,6 +48,15 @@ public class MoveToLocation
 	private int TickProcessId;
 
 	private Nullable RandomColor;
+
+	public Action? OnStopped { get; set; }
+
+	public bool IsRunning => GetCurrentMoveToLocation() != null;
+
+	void IMoveLogic.StopMove()
+	{
+		StopMove();
+	}
 
 	public Vector? GetCurrentMoveToLocation()
 	{
@@ -176,7 +186,7 @@ public class MoveToLocation
 			buffer[0] = ("PbDataId", PbDataId);
 			buffer[1] = ("EntityId", ((ObjectBase)Entity).Id);
 			buffer[2] = ("超时时限", MoveToLocationConfig.ReturnTimeoutFailed);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", (ReadOnlySpan<(string, object)>)buffer);
 			MoveEnd(ELevelEventState.Failure);
 		}
 	}
@@ -233,6 +243,9 @@ public class MoveToLocation
 			ActorComp.ClearInput();
 			MoveToLocationConfig?.Clear();
 			MoveToLocationConfig = null;
+			Action? onStopped = OnStopped;
+			OnStopped = null;
+			onStopped?.Invoke();
 		}
 	}
 
@@ -246,11 +259,20 @@ public class MoveToLocation
 			ResetInputAndVelocity();
 			return;
 		}
-		MoveToLocationConfig?.RunCallbackList(state);
-		Clear();
+		Action<ELevelEventState>[] array = MoveToLocationConfig?.CallbackList?.ToArray();
+		if (state == ELevelEventState.Success)
+		{
+			ActorComp.SetActorVelocity(Vector.ZeroVectorProxy);
+		}
 		StopMove();
-		MoveToLocationConfig?.Clear();
-		MoveToLocationConfig = null;
+		if (array != null)
+		{
+			Action<ELevelEventState>[] array2 = array;
+			for (int i = 0; i < array2.Length; i++)
+			{
+				array2[i]?.Invoke(state);
+			}
+		}
 	}
 
 	private void UpdateMoveToLocationConfig(IMoveToPointConfig config)
@@ -312,9 +334,12 @@ public class MoveToLocation
 			return true;
 		}
 		MoveToLocationConfig.Position.Subtraction(StartMoveLocation, CacheVector);
-		GravityUtils.Instance.SetZnInGravityForActor(ActorComp, CacheVector, 0.0);
 		CacheVector2.DeepCopy(CurrentToTargetVector);
-		GravityUtils.Instance.SetZnInGravityForActor(ActorComp, CacheVector2, 0.0);
+		if (MoveToLocationConfig.IsFly != true)
+		{
+			GravityUtils.Instance.SetZnInGravityForActor(ActorComp, CacheVector, 0.0);
+			GravityUtils.Instance.SetZnInGravityForActor(ActorComp, CacheVector2, 0.0);
+		}
 		double num = CacheVector2.DotProduct(CacheVector);
 		if (num < 0.0)
 		{
@@ -405,7 +430,7 @@ public class MoveToLocation
 			buffer[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer[2] = ("LastPatrolPoint", LastPatrolPoint);
 			buffer[3] = ("ActorLocation", ActorComp.ActorLocationProxy);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "未能检测到地面，没设置拉回目标点", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "未能检测到地面，没设置拉回目标点", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

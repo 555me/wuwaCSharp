@@ -13,11 +13,11 @@ public sealed class ApplyJoinWorldNotify : IMessage<ApplyJoinWorldNotify>, IMess
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 4;
+	public const int PlayerIdFieldNumber = 1;
 
 	private int playerId_;
 
-	public const int RefuseTimestampFieldNumber = 14;
+	public const int RefuseTimestampFieldNumber = 10;
 
 	private long refuseTimestamp_;
 
@@ -25,35 +25,35 @@ public sealed class ApplyJoinWorldNotify : IMessage<ApplyJoinWorldNotify>, IMess
 
 	private string playerName_ = "";
 
-	public const int HeadIdFieldNumber = 2;
+	public const int HeadIdFieldNumber = 12;
 
 	private int headId_;
 
-	public const int LevelFieldNumber = 5;
+	public const int LevelFieldNumber = 2;
 
 	private int level_;
 
-	public const int PsnUserIdFieldNumber = 9;
+	public const int PsnUserIdFieldNumber = 3;
 
 	private string psnUserId_ = "";
 
-	public const int PsnOnlineIdFieldNumber = 7;
+	public const int PsnOnlineIdFieldNumber = 13;
 
 	private string psnOnlineId_ = "";
 
-	public const int PsnAccountIdFieldNumber = 6;
+	public const int PsnAccountIdFieldNumber = 7;
 
 	private string psnAccountId_ = "";
 
-	public const int XboxUserIdFieldNumber = 15;
+	public const int XboxUserIdFieldNumber = 5;
 
 	private string xboxUserId_ = "";
 
-	public const int XboxOnlineIdFieldNumber = 1;
+	public const int XboxOnlineIdFieldNumber = 6;
 
 	private string xboxOnlineId_ = "";
 
-	public const int XboxAccountIdFieldNumber = 10;
+	public const int XboxAccountIdFieldNumber = 14;
 
 	private string xboxAccountId_ = "";
 
@@ -400,60 +400,60 @@ public sealed class ApplyJoinWorldNotify : IMessage<ApplyJoinWorldNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (XboxOnlineId.Length != 0)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteString(XboxOnlineId);
-		}
-		if (HeadId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(HeadId);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(PlayerId);
 		}
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Level);
+		}
+		if (PsnUserId.Length != 0)
+		{
+			output.WriteRawTag((byte)26);
+			output.WriteString(PsnUserId);
+		}
+		if (XboxUserId.Length != 0)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteString(XboxUserId);
+		}
+		if (XboxOnlineId.Length != 0)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteString(XboxOnlineId);
 		}
 		if (PsnAccountId.Length != 0)
 		{
-			output.WriteRawTag((byte)50);
-			output.WriteString(PsnAccountId);
-		}
-		if (PsnOnlineId.Length != 0)
-		{
 			output.WriteRawTag((byte)58);
-			output.WriteString(PsnOnlineId);
+			output.WriteString(PsnAccountId);
 		}
 		if (PlayerName.Length != 0)
 		{
 			output.WriteRawTag((byte)66);
 			output.WriteString(PlayerName);
 		}
-		if (PsnUserId.Length != 0)
+		if (RefuseTimestamp != 0L)
 		{
-			output.WriteRawTag((byte)74);
-			output.WriteString(PsnUserId);
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(RefuseTimestamp);
+		}
+		if (HeadId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(HeadId);
+		}
+		if (PsnOnlineId.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(PsnOnlineId);
 		}
 		if (XboxAccountId.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)114);
 			output.WriteString(XboxAccountId);
-		}
-		if (RefuseTimestamp != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(RefuseTimestamp);
-		}
-		if (XboxUserId.Length != 0)
-		{
-			output.WriteRawTag((byte)122);
-			output.WriteString(XboxUserId);
 		}
 		if (_unknownFields != null)
 		{
@@ -590,38 +590,38 @@ public sealed class ApplyJoinWorldNotify : IMessage<ApplyJoinWorldNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				XboxOnlineId = input.ReadString();
-				break;
-			case 16u:
-				HeadId = input.ReadInt32();
-				break;
-			case 32u:
+			case 8u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 40u:
+			case 16u:
 				Level = input.ReadInt32();
 				break;
+			case 26u:
+				PsnUserId = input.ReadString();
+				break;
+			case 42u:
+				XboxUserId = input.ReadString();
+				break;
 			case 50u:
-				PsnAccountId = input.ReadString();
+				XboxOnlineId = input.ReadString();
 				break;
 			case 58u:
-				PsnOnlineId = input.ReadString();
+				PsnAccountId = input.ReadString();
 				break;
 			case 66u:
 				PlayerName = input.ReadString();
 				break;
-			case 74u:
-				PsnUserId = input.ReadString();
-				break;
-			case 82u:
-				XboxAccountId = input.ReadString();
-				break;
-			case 112u:
+			case 80u:
 				RefuseTimestamp = input.ReadInt64();
 				break;
-			case 122u:
-				XboxUserId = input.ReadString();
+			case 96u:
+				HeadId = input.ReadInt32();
+				break;
+			case 106u:
+				PsnOnlineId = input.ReadString();
+				break;
+			case 114u:
+				XboxAccountId = input.ReadString();
 				break;
 			}
 		}

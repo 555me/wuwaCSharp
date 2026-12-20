@@ -29,7 +29,7 @@ public class PhantomArenaMapDropDownTitleItem : TitleItemBase<int>
 		Nullable val = PhantomArenaConfig.Instance?.GetPhantomBattleMapParamById(mapId);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "对应mapId的MapParam为空", new ReadOnlySpan<(string, object)>(("mapId", (object)mapId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "对应mapId的MapParam为空", new ReadOnlySpan<(string, object)>(("mapId", (object)mapId)));
 			return;
 		}
 		PhantomBattleMapParam value = val.Value;

@@ -104,11 +104,11 @@ public class SeamlessTravelKeepMovementMode
 
 	public void Init(SeamlessTravelContext context, Action<bool>? callback = null)
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepMovementMode] 初始化(开始)", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepMovementMode] 初始化(开始)", default(ReadOnlySpan<(string, object)>));
 		ActorComp = Global.BaseCharacter?.CharacterActorComponent;
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepMovementMode] 初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepMovementMode] 初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
 			callback?.Invoke(obj: false);
 			return;
 		}
@@ -170,7 +170,7 @@ public class SeamlessTravelKeepMovementMode
 
 	public void Destroy()
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepMovementMode] 清理", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepMovementMode] 清理", default(ReadOnlySpan<(string, object)>));
 		IsInitInternal = false;
 		ActorComp = null;
 		Context = null;
@@ -194,7 +194,7 @@ public class SeamlessTravelKeepMovementMode
 			callback?.Invoke(obj: false);
 			return;
 		}
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepMovementMode] 开启效果", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepMovementMode] 开启效果", default(ReadOnlySpan<(string, object)>));
 		IsActiveInternal = true;
 		callback?.Invoke(obj: true);
 	}
@@ -211,7 +211,7 @@ public class SeamlessTravelKeepMovementMode
 			callback?.Invoke(obj: true);
 			return;
 		}
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "[无缝传送KeepMovementMode] 关闭效果", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "[无缝传送KeepMovementMode] 关闭效果", default(ReadOnlySpan<(string, object)>));
 		IsActiveInternal = false;
 		callback?.Invoke(obj: true);
 	}

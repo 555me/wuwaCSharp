@@ -11,11 +11,11 @@ public sealed class GameplayTagRequest : IMessage<GameplayTagRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TagIdFieldNumber = 8;
+	public const int TagIdFieldNumber = 14;
 
 	private int tagId_;
 
-	public const int TagCountFieldNumber = 10;
+	public const int TagCountFieldNumber = 13;
 
 	private int tagCount_;
 
@@ -151,15 +151,15 @@ public sealed class GameplayTagRequest : IMessage<GameplayTagRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TagId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(TagId);
-		}
 		if (TagCount != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(TagCount);
+		}
+		if (TagId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(TagId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GameplayTagRequest : IMessage<GameplayTagRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				TagId = input.ReadInt32();
-				break;
-			case 80u:
+			case 104u:
 				TagCount = input.ReadInt32();
+				break;
+			case 112u:
+				TagId = input.ReadInt32();
 				break;
 			}
 		}

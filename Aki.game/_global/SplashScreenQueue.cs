@@ -22,7 +22,7 @@ public class SplashScreenQueue
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("TaskSourceModule", task.SourceModule);
 			buffer[1] = ("Status", task.Status);
-			instance.Info((ELogModule)268, (ELogAuthor)72, "[SplashScreenTask] 任务重复添加", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)271, (ELogAuthor)72, "[SplashScreenTask] 任务重复添加", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (IsTaskInQueue(task))
 		{
@@ -30,7 +30,7 @@ public class SplashScreenQueue
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("TaskSourceModule", task.SourceModule);
 			buffer2[1] = ("Status", task.Status);
-			instance2.Info((ELogModule)268, (ELogAuthor)72, "[SplashScreenTask] 任务重复添加", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)271, (ELogAuthor)72, "[SplashScreenTask] 任务重复添加", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -39,7 +39,7 @@ public class SplashScreenQueue
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("TaskSourceModule", task.SourceModule);
 			buffer3[1] = ("Status", task.Status);
-			instance3.Info((ELogModule)268, (ELogAuthor)72, "[SplashScreenTask] 添加任务", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)271, (ELogAuthor)72, "[SplashScreenTask] 添加任务", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 	}
 
@@ -47,12 +47,12 @@ public class SplashScreenQueue
 	{
 		if (IsSplashScreenTaskRunning())
 		{
-			Log.Instance.Info((ELogModule)268, (ELogAuthor)72, "有其他开屏任务正在进行中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)271, (ELogAuthor)72, "有其他开屏任务正在进行中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (TaskQueue == null || TaskQueue.Count == 0)
 		{
-			Log.Instance.Info((ELogModule)268, (ELogAuthor)72, "开屏任务队列为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)271, (ELogAuthor)72, "开屏任务队列为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!LongTaskMaxNum.HasValue)
@@ -71,7 +71,7 @@ public class SplashScreenQueue
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("TaskSourceModule", CurrentRunningTask.SourceModule);
 				buffer[1] = ("Status", CurrentRunningTask.Status);
-				instance.Info((ELogModule)268, (ELogAuthor)72, "[SplashScreenTask] 长任务已达上限，跳过执行", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)271, (ELogAuthor)72, "[SplashScreenTask] 长任务已达上限，跳过执行", (ReadOnlySpan<(string, object)>)buffer);
 				CurrentRunningTask = null;
 				ProcessQueueSingle();
 				return;
@@ -88,7 +88,7 @@ public class SplashScreenQueue
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("TaskSourceModule", CurrentRunningTask.SourceModule);
 			buffer2[1] = ("Status", CurrentRunningTask.Status);
-			instance2.Info((ELogModule)268, (ELogAuthor)72, "[SplashScreenTask] 任务开始执行", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)271, (ELogAuthor)72, "[SplashScreenTask] 任务开始执行", (ReadOnlySpan<(string, object)>)buffer2);
 			CurrentRunningTask.Run();
 		}
 	}
@@ -97,7 +97,7 @@ public class SplashScreenQueue
 	{
 		if (CurrentRunningTask == null)
 		{
-			Log.Instance.Info((ELogModule)268, (ELogAuthor)72, "[SplashScreenTask] 当前没有正在执行的任务", new ReadOnlySpan<(string, object)>(("finishTaskSourceModule", (object)taskSourceModule)));
+			Log.Instance.Info((ELogModule)271, (ELogAuthor)72, "[SplashScreenTask] 当前没有正在执行的任务", new ReadOnlySpan<(string, object)>(("finishTaskSourceModule", (object)taskSourceModule)));
 			return false;
 		}
 		if (taskSourceModule != ESplashScreenSourceModuleType.None && taskSourceModule != CurrentRunningTask.SourceModule)
@@ -106,7 +106,7 @@ public class SplashScreenQueue
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("finishTaskSourceModule", taskSourceModule);
 			buffer[1] = ("curTaskSourceModule", CurrentRunningTask?.SourceModule);
-			instance.Info((ELogModule)268, (ELogAuthor)72, "[SplashScreenTask] 当前执行任务名称与参数名称不一致，结束任务失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)271, (ELogAuthor)72, "[SplashScreenTask] 当前执行任务名称与参数名称不一致，结束任务失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (CurrentRunningTask != null)

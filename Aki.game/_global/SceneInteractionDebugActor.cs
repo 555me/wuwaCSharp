@@ -236,7 +236,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "change state1", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "change state1", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().SwitchSceneInteractionToState(HandleId, (EKuroSceneInteractionState)0, NeedTransition, Force);
@@ -265,7 +265,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "change state2", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "change state2", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().SwitchSceneInteractionToState(HandleId, (EKuroSceneInteractionState)1, NeedTransition, Force);
@@ -294,7 +294,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "change state3", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "change state3", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().SwitchSceneInteractionToState(HandleId, (EKuroSceneInteractionState)2, NeedTransition, Force);
@@ -323,7 +323,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "change state4", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "change state4", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().SwitchSceneInteractionToState(HandleId, (EKuroSceneInteractionState)3, NeedTransition, Force);
@@ -352,7 +352,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "change state5", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "change state5", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().SwitchSceneInteractionToState(HandleId, (EKuroSceneInteractionState)4, NeedTransition, Force);
@@ -381,7 +381,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "change state6", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "change state6", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().SwitchSceneInteractionToState(HandleId, (EKuroSceneInteractionState)5, NeedTransition, Force);
@@ -410,7 +410,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "change state7", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "change state7", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().SwitchSceneInteractionToState(HandleId, (EKuroSceneInteractionState)6, NeedTransition, Force);
@@ -439,7 +439,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "change state8", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "change state8", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().SwitchSceneInteractionToState(HandleId, (EKuroSceneInteractionState)7, NeedTransition, Force);
@@ -470,7 +470,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "create", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "create", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				Remove();
@@ -483,7 +483,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 			}
 			HandleId = SceneInteractionManager.Get().CreateSceneInteractionLevel(text, InitState, ((AActor)this).D_K2_GetActorLocation(), ((AActor)this).K2_GetActorRotation(), () =>
 			{
-				Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "level streaming complete", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "level streaming complete", default(ReadOnlySpan<(string, object)>));
 			});
 		}
 	}
@@ -509,7 +509,7 @@ public class SceneInteractionDebugActor : AActor, IUnrealUObject, IUnrealObject
 	{
 		if (RenderModuleController.Instance.IsRuntime())
 		{
-			Log.Instance.Info((ELogModule)79, (ELogAuthor)11, "remove", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)81, (ELogAuthor)11, "remove", default(ReadOnlySpan<(string, object)>));
 			if (HandleId >= 0)
 			{
 				SceneInteractionManager.Get().DestroySceneInteraction(HandleId);

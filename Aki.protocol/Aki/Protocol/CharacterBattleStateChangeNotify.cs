@@ -13,9 +13,9 @@ public sealed class CharacterBattleStateChangeNotify : IMessage<CharacterBattleS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CharacterBattleStateInfoFieldNumber = 11;
+	public const int CharacterBattleStateInfoFieldNumber = 10;
 
-	private static readonly FieldCodec<CharacterBattleStateInfo> _repeated_characterBattleStateInfo_codec = FieldCodec.ForMessage<CharacterBattleStateInfo>(90u, Aki.Protocol.CharacterBattleStateInfo.Parser);
+	private static readonly FieldCodec<CharacterBattleStateInfo> _repeated_characterBattleStateInfo_codec = FieldCodec.ForMessage<CharacterBattleStateInfo>(82u, Aki.Protocol.CharacterBattleStateInfo.Parser);
 
 	private readonly RepeatedField<CharacterBattleStateInfo> characterBattleStateInfo_ = new RepeatedField<CharacterBattleStateInfo>();
 
@@ -160,7 +160,7 @@ public sealed class CharacterBattleStateChangeNotify : IMessage<CharacterBattleS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

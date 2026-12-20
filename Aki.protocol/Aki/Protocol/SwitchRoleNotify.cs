@@ -11,23 +11,23 @@ public sealed class SwitchRoleNotify : IMessage<SwitchRoleNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 6;
+	public const int PlayerIdFieldNumber = 13;
 
 	private int playerId_;
 
-	public const int UpEntityIdFieldNumber = 12;
+	public const int UpEntityIdFieldNumber = 9;
 
 	private long upEntityId_;
 
-	public const int DownEntityIdFieldNumber = 11;
+	public const int DownEntityIdFieldNumber = 3;
 
 	private long downEntityId_;
 
-	public const int OnStageWithoutControlFieldNumber = 14;
+	public const int OnStageWithoutControlFieldNumber = 10;
 
 	private bool onStageWithoutControl_;
 
-	public const int TransformFieldNumber = 1;
+	public const int TransformFieldNumber = 7;
 
 	private Transform transform_;
 
@@ -232,30 +232,30 @@ public sealed class SwitchRoleNotify : IMessage<SwitchRoleNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (transform_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)Transform);
-		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(PlayerId);
-		}
 		if (DownEntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(DownEntityId);
+		}
+		if (transform_ != null)
+		{
+			output.WriteRawTag((byte)58);
+			output.WriteMessage((IMessage)(object)Transform);
 		}
 		if (UpEntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(UpEntityId);
 		}
 		if (OnStageWithoutControl)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(OnStageWithoutControl);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -349,24 +349,24 @@ public sealed class SwitchRoleNotify : IMessage<SwitchRoleNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 24u:
+				DownEntityId = input.ReadInt64();
+				break;
+			case 58u:
 				if (transform_ == null)
 				{
 					Transform = new Transform();
 				}
 				input.ReadMessage((IMessage)(object)Transform);
 				break;
-			case 48u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 88u:
-				DownEntityId = input.ReadInt64();
-				break;
-			case 96u:
+			case 72u:
 				UpEntityId = input.ReadInt64();
 				break;
-			case 112u:
+			case 80u:
 				OnStageWithoutControl = input.ReadBool();
+				break;
+			case 104u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

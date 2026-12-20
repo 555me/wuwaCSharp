@@ -65,6 +65,7 @@ public enum ECondition
 	CheckInRange,
 	CheckInRangeProperly,
 	CheckEntityLocked,
+	CheckTargetLocked,
 	CheckEntityDistance,
 	CheckDungeonFinish,
 	CheckEntityIsVisibility,
@@ -142,7 +143,9 @@ public enum ECondition
 	CheckIsInDragActorPlay,
 	CheckIsInDollGrabGamePlay,
 	CheckIsInDartGameplay,
+	CheckIsInFrequencyPaint,
 	CheckIsInRideFlyingCarGameplay,
+	CheckIsSurfingActivityGameplayFinished,
 	CheckEntityPrefabPerformanceType,
 	CheckRoverRogueAbilitySelect,
 	CheckIsSupportedWalking,
@@ -160,5 +163,6 @@ public enum ECondition
 	CheckSeasonWeatherSpecialUnlocked,
 	CheckCollectiblesDetectionAllowed,
 	CheckDiceGameChallengeState,
-	CompareDiceGameRankLevel
+	CompareDiceGameRankLevel,
+	CheckIsInFrequencyManifest
 }

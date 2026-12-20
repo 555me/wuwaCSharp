@@ -11,11 +11,11 @@ public sealed class FloroRanchPlayRefreshGachaResponse : IMessage<FloroRanchPlay
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int GachaFieldNumber = 15;
+	public const int GachaFieldNumber = 13;
 
 	private FloroRanchGacha gacha_;
 
@@ -151,15 +151,15 @@ public sealed class FloroRanchPlayRefreshGachaResponse : IMessage<FloroRanchPlay
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (gacha_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)Gacha);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class FloroRanchPlayRefreshGachaResponse : IMessage<FloroRanchPlay
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 122u:
+			case 106u:
 				if (gacha_ == null)
 				{
 					Gacha = new FloroRanchGacha();
 				}
 				input.ReadMessage((IMessage)(object)Gacha);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

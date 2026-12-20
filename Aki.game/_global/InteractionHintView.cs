@@ -13,6 +13,7 @@ using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Module.Audio;
 using CSharpScript.Game.Module.BattleUi;
 using CSharpScript.Game.Module.Interaction;
+using CSharpScript.Game.Module.SkillButtonUi;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.NewWorld.Pawn.Controllers;
@@ -39,7 +40,7 @@ public class InteractionHintView : UiTickViewBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass85_0
+	private sealed class _003C_003Ec__DisplayClass86_0
 	{
 		public UniTaskCompletionSource<bool[]> processorLoadResultCompletion;
 
@@ -52,7 +53,7 @@ public class InteractionHintView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAsyncRefreshInteractHintList_003Ed__84 : IAsyncStateMachine
+	private struct _003CAsyncRefreshInteractHintList_003Ed__85 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -134,7 +135,7 @@ public class InteractionHintView : UiTickViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAsyncRefreshInteractHintList_003Ed__84>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAsyncRefreshInteractHintList_003Ed__85>(ref val2, ref this);
 							return;
 						}
 						goto IL_00f5;
@@ -152,7 +153,7 @@ public class InteractionHintView : UiTickViewBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAsyncRefreshInteractHintList_003Ed__84>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAsyncRefreshInteractHintList_003Ed__85>(ref val2, ref this);
 							return;
 						}
 						goto IL_01b4;
@@ -163,7 +164,7 @@ public class InteractionHintView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAsyncRefreshInteractHintList_003Ed__84>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAsyncRefreshInteractHintList_003Ed__85>(ref val2, ref this);
 						return;
 					}
 					goto IL_022e;
@@ -213,7 +214,7 @@ public class InteractionHintView : UiTickViewBase
 						{
 							num = (_003C_003E1__state = 3);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAsyncRefreshInteractHintList_003Ed__84>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAsyncRefreshInteractHintList_003Ed__85>(ref val, ref this);
 							return;
 						}
 						break;
@@ -277,7 +278,7 @@ public class InteractionHintView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateLongPressButton_003Ed__104 : IAsyncStateMachine
+	private struct _003CCreateLongPressButton_003Ed__105 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -324,7 +325,7 @@ public class InteractionHintView : UiTickViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateLongPressButton_003Ed__104>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateLongPressButton_003Ed__105>(ref val2, ref this);
 							return;
 						}
 					}
@@ -338,7 +339,7 @@ public class InteractionHintView : UiTickViewBase
 				}
 				catch (Exception)
 				{
-					Log.Instance.Error((ELogModule)130, (ELogAuthor)101, "[LongPressButton] 按钮资源加载失败, 禁止本次交互", new ReadOnlySpan<(string, object)>(("ResourceId", (object)style.ResourceId)));
+					Log.Instance.Error((ELogModule)133, (ELogAuthor)101, "[LongPressButton] 按钮资源加载失败, 禁止本次交互", new ReadOnlySpan<(string, object)>(("ResourceId", (object)style.ResourceId)));
 					_003Cbutton_003E5__2.Destroy();
 					result = null;
 					goto end_IL_000e;
@@ -383,7 +384,7 @@ public class InteractionHintView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEnsureLongPressHud_003Ed__94 : IAsyncStateMachine
+	private struct _003CEnsureLongPressHud_003Ed__95 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -436,7 +437,7 @@ public class InteractionHintView : UiTickViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnsureLongPressHud_003Ed__94>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEnsureLongPressHud_003Ed__95>(ref val, ref this);
 							return;
 						}
 						goto IL_00b5;
@@ -482,7 +483,7 @@ public class InteractionHintView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewFishTips_003Ed__136 : IAsyncStateMachine
+	private struct _003CNewFishTips_003Ed__137 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -528,7 +529,7 @@ public class InteractionHintView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewFishTips_003Ed__136>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewFishTips_003Ed__137>(ref val2, ref this);
 						return;
 					}
 				}
@@ -580,7 +581,7 @@ public class InteractionHintView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewInteractGuide_003Ed__133 : IAsyncStateMachine
+	private struct _003CNewInteractGuide_003Ed__134 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -617,7 +618,7 @@ public class InteractionHintView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewInteractGuide_003Ed__133>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewInteractGuide_003Ed__134>(ref val2, ref this);
 						return;
 					}
 				}
@@ -831,7 +832,7 @@ public class InteractionHintView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshInteractionProcessors_003Ed__85 : IAsyncStateMachine
+	private struct _003CRefreshInteractionProcessors_003Ed__86 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -839,7 +840,7 @@ public class InteractionHintView : UiTickViewBase
 
 		public InteractionHintView _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass85_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass86_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -871,7 +872,7 @@ public class InteractionHintView : UiTickViewBase
 				Awaiter val3;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass85_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass86_0();
 					interactionHintView.ResetInteractionProcessors();
 					interactionHintView.InteractionProcessors = Array.Empty<InteractionProcessor>();
 					int totalInteractCount = interactionHintView.GetTotalInteractCount();
@@ -911,7 +912,7 @@ public class InteractionHintView : UiTickViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshInteractionProcessors_003Ed__85>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshInteractionProcessors_003Ed__86>(ref val3, ref this);
 						return;
 					}
 				}
@@ -949,30 +950,30 @@ public class InteractionHintView : UiTickViewBase
 			_003C_003E1__state = -2;
 			_003C_003E8__1 = null;
 			_003C_003Et__builder.SetResult(result);
-			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass85_0._003C_003CRefreshInteractionProcessors_003Eg__AwaitProcessorsLoad_007C0_003Ed))]
+			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass86_0._003C_003CRefreshInteractionProcessors_003Eg__AwaitProcessorsLoad_007C0_003Ed))]
 			UniTask AwaitProcessorsLoad()
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass85_0._003C_003CRefreshInteractionProcessors_003Eg__AwaitProcessorsLoad_007C0_003Ed obj = default;
+				_003C_003Ec__DisplayClass86_0._003C_003CRefreshInteractionProcessors_003Eg__AwaitProcessorsLoad_007C0_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 				obj._003C_003E4__this = this;
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass85_0._003C_003CRefreshInteractionProcessors_003Eg__AwaitProcessorsLoad_007C0_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass86_0._003C_003CRefreshInteractionProcessors_003Eg__AwaitProcessorsLoad_007C0_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			}
-			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass85_0._003C_003CRefreshInteractionProcessors_003Eg__PumpProcessorsLoad_007C1_003Ed))]
+			[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass86_0._003C_003CRefreshInteractionProcessors_003Eg__PumpProcessorsLoad_007C1_003Ed))]
 			UniTask PumpProcessorsLoad()
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-				_003C_003Ec__DisplayClass85_0._003C_003CRefreshInteractionProcessors_003Eg__PumpProcessorsLoad_007C1_003Ed obj = default;
+				_003C_003Ec__DisplayClass86_0._003C_003CRefreshInteractionProcessors_003Eg__PumpProcessorsLoad_007C1_003Ed obj = default;
 				obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 				obj._003C_003E4__this = this;
 				obj._003C_003E1__state = -1;
-				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass85_0._003C_003CRefreshInteractionProcessors_003Eg__PumpProcessorsLoad_007C1_003Ed>(ref obj);
+				obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass86_0._003C_003CRefreshInteractionProcessors_003Eg__PumpProcessorsLoad_007C1_003Ed>(ref obj);
 				return obj._003C_003Et__builder.Task;
 			}
 		}
@@ -998,7 +999,7 @@ public class InteractionHintView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshLongPressButton_003Ed__105 : IAsyncStateMachine
+	private struct _003CRefreshLongPressButton_003Ed__106 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1053,7 +1054,7 @@ public class InteractionHintView : UiTickViewBase
 				{
 					if (interactionHintView.HasButtonStyleOption())
 					{
-						Log.Instance.Warn((ELogModule)130, (ELogAuthor)101, "[InteractionHintView] 按钮样式交互不满足单选项场景, 回退列表", new ReadOnlySpan<(string, object)>(("ProcessorCount", (object)(interactionHintView.InteractionProcessors?.Length ?? 0))));
+						Log.Instance.Warn((ELogModule)133, (ELogAuthor)101, "[InteractionHintView] 按钮样式交互不满足单选项场景, 回退列表", new ReadOnlySpan<(string, object)>(("ProcessorCount", (object)(interactionHintView.InteractionProcessors?.Length ?? 0))));
 					}
 				}
 				else
@@ -1070,7 +1071,7 @@ public class InteractionHintView : UiTickViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(InteractionLongPressButton, bool[])>, _003CRefreshLongPressButton_003Ed__105>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(InteractionLongPressButton, bool[])>, _003CRefreshLongPressButton_003Ed__106>(ref val, ref this);
 							return;
 						}
 						goto IL_018a;
@@ -1138,7 +1139,7 @@ public class InteractionHintView : UiTickViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshLongPressHud_003Ed__95 : IAsyncStateMachine
+	private struct _003CRefreshLongPressHud_003Ed__96 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1181,7 +1182,7 @@ public class InteractionHintView : UiTickViewBase
 						ref(string, object) reference = ref buffer[1];
 						InteractionProcessor[]? interactionProcessors = interactionHintView.InteractionProcessors;
 						reference = ("IsLongPressType", ((interactionProcessors == null) ? ((bool?)null) : interactionProcessors[0]?.IsLongPressType) == true);
-						instance.Warn((ELogModule)130, (ELogAuthor)80, "[InteractionHintView] RefreshLongPressHud 不满足单选项长按场景, 跳过绑定", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)133, (ELogAuthor)80, "[InteractionHintView] RefreshLongPressHud 不满足单选项长按场景, 跳过绑定", (ReadOnlySpan<(string, object)>)buffer);
 						interactionHintView.LongPressHud.UnbindEntity();
 					}
 					interactionHintView.ClearSpotProgressSuppression();
@@ -1196,7 +1197,7 @@ public class InteractionHintView : UiTickViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<InteractionLongPressHud>, _003CRefreshLongPressHud_003Ed__95>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<InteractionLongPressHud>, _003CRefreshLongPressHud_003Ed__96>(ref val, ref this);
 							return;
 						}
 						goto IL_018d;
@@ -1217,7 +1218,7 @@ public class InteractionHintView : UiTickViewBase
 						ref(string, object) reference2 = ref buffer2[1];
 						InteractionProcessor[]? interactionProcessors2 = interactionHintView.InteractionProcessors;
 						reference2 = ("IsLongPressType", ((interactionProcessors2 == null) ? ((bool?)null) : interactionProcessors2[0]?.IsLongPressType) == true);
-						instance2.Warn((ELogModule)130, (ELogAuthor)80, "[InteractionHintView] RefreshLongPressHud 异步加载后场景发生变化, 取消绑定", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Warn((ELogModule)133, (ELogAuthor)80, "[InteractionHintView] RefreshLongPressHud 异步加载后场景发生变化, 取消绑定", (ReadOnlySpan<(string, object)>)buffer2);
 						result.UnbindEntity();
 						interactionHintView.ClearSpotProgressSuppression();
 					}
@@ -1550,6 +1551,7 @@ public class InteractionHintView : UiTickViewBase
 		NewInteractionGuide();
 		TryToShowFishTips();
 		SetSelected(0);
+		RefreshOccupyKey();
 		EventSystem.Instance.Emit(EEventName.OnInteractViewVisibleChanged, p1: true);
 	}
 
@@ -1562,9 +1564,22 @@ public class InteractionHintView : UiTickViewBase
 	{
 		ExitLongPressButtonMode();
 		SelectedHint = null;
+		RefreshOccupyKey();
 		EventSystem.Instance.Emit(EEventName.OnInteractViewVisibleChanged, p1: false);
 		ResetInteractionProcessors();
 		LongPressHud?.UnbindEntity();
+	}
+
+	private void RefreshOccupyKey()
+	{
+		if (IsShowOrShowing && !InteractionModel.Instance.LockInteractionEntity.HasValue && InteractionModel.Instance.GetInteractItemCount() > 1)
+		{
+			SkillButtonUiModel.Instance.GamepadOccupyData.OccupyLeftThumbstickKey(EOccupyLeftThumbstickType.Interact);
+		}
+		else
+		{
+			SkillButtonUiModel.Instance.GamepadOccupyData.ReleaseLeftThumbstickKey(EOccupyLeftThumbstickType.Interact);
+		}
 	}
 
 	private InteractionHint InteractHint()
@@ -1859,32 +1874,32 @@ public class InteractionHintView : UiTickViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CAsyncRefreshInteractHintList_003Ed__84))]
+	[AsyncStateMachine(typeof(_003CAsyncRefreshInteractHintList_003Ed__85))]
 	private UniTask AsyncRefreshInteractHintList(List<Entity> interactTargetEntities)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CAsyncRefreshInteractHintList_003Ed__84 obj = default;
+		_003CAsyncRefreshInteractHintList_003Ed__85 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.interactTargetEntities = interactTargetEntities;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAsyncRefreshInteractHintList_003Ed__84>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAsyncRefreshInteractHintList_003Ed__85>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshInteractionProcessors_003Ed__85))]
+	[AsyncStateMachine(typeof(_003CRefreshInteractionProcessors_003Ed__86))]
 	private UniTask<bool> RefreshInteractionProcessors()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshInteractionProcessors_003Ed__85 obj = default;
+		_003CRefreshInteractionProcessors_003Ed__86 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshInteractionProcessors_003Ed__85>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshInteractionProcessors_003Ed__86>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1914,6 +1929,7 @@ public class InteractionHintView : UiTickViewBase
 		{
 			ExternalInteractInfosCache = new List<ExternalInteractInfoInternal>();
 		}
+		RefreshOccupyKey();
 	}
 
 	private int RefreshInteractEntities(List<Entity> resultEntities)
@@ -1977,31 +1993,31 @@ public class InteractionHintView : UiTickViewBase
 		return (int)obj.StyleType.GetValueOrDefault() == 1;
 	}
 
-	[AsyncStateMachine(typeof(_003CEnsureLongPressHud_003Ed__94))]
+	[AsyncStateMachine(typeof(_003CEnsureLongPressHud_003Ed__95))]
 	private UniTask<InteractionLongPressHud?> EnsureLongPressHud()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CEnsureLongPressHud_003Ed__94 obj = default;
+		_003CEnsureLongPressHud_003Ed__95 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<InteractionLongPressHud>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEnsureLongPressHud_003Ed__94>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEnsureLongPressHud_003Ed__95>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshLongPressHud_003Ed__95))]
+	[AsyncStateMachine(typeof(_003CRefreshLongPressHud_003Ed__96))]
 	private UniTask RefreshLongPressHud()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshLongPressHud_003Ed__95 obj = default;
+		_003CRefreshLongPressHud_003Ed__96 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshLongPressHud_003Ed__95>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshLongPressHud_003Ed__96>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2114,22 +2130,22 @@ public class InteractionHintView : UiTickViewBase
 		return CreateLongPressButton(style);
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateLongPressButton_003Ed__104))]
+	[AsyncStateMachine(typeof(_003CCreateLongPressButton_003Ed__105))]
 	private UniTask<InteractionLongPressButton?> CreateLongPressButton(ILongPressButtonStyle style)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateLongPressButton_003Ed__104 obj = default;
+		_003CCreateLongPressButton_003Ed__105 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<InteractionLongPressButton>.Create();
 		obj._003C_003E4__this = this;
 		obj.style = style;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateLongPressButton_003Ed__104>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateLongPressButton_003Ed__105>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshLongPressButton_003Ed__105))]
+	[AsyncStateMachine(typeof(_003CRefreshLongPressButton_003Ed__106))]
 	private UniTask RefreshLongPressButton(UniTask<bool[]> processorsLoadTask)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2137,12 +2153,12 @@ public class InteractionHintView : UiTickViewBase
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshLongPressButton_003Ed__105 obj = default;
+		_003CRefreshLongPressButton_003Ed__106 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.processorsLoadTask = processorsLoadTask;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshLongPressButton_003Ed__105>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshLongPressButton_003Ed__106>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2580,17 +2596,17 @@ public class InteractionHintView : UiTickViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNewInteractGuide_003Ed__133))]
+	[AsyncStateMachine(typeof(_003CNewInteractGuide_003Ed__134))]
 	private UniTask<InteractionGuide> NewInteractGuide()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewInteractGuide_003Ed__133 obj = default;
+		_003CNewInteractGuide_003Ed__134 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<CSharpScript.Game.Module.Interaction.InteractionGuide>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewInteractGuide_003Ed__133>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewInteractGuide_003Ed__134>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2663,7 +2679,7 @@ public class InteractionHintView : UiTickViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNewFishTips_003Ed__136))]
+	[AsyncStateMachine(typeof(_003CNewFishTips_003Ed__137))]
 	private UniTask<FishTipItem> NewFishTips(int pbDataId, long creatureDataId, EFishingMechanismType fishingPointType)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2671,14 +2687,14 @@ public class InteractionHintView : UiTickViewBase
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewFishTips_003Ed__136 obj = default;
+		_003CNewFishTips_003Ed__137 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<FishTipItem>.Create();
 		obj._003C_003E4__this = this;
 		obj.pbDataId = pbDataId;
 		obj.creatureDataId = creatureDataId;
 		obj.fishingPointType = fishingPointType;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewFishTips_003Ed__136>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewFishTips_003Ed__137>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2699,7 +2715,7 @@ public class InteractionHintView : UiTickViewBase
 			UUIItem buttonForGuide = layoutItemList[0].GetButtonForGuide();
 			return new UUIItem[2] { buttonForGuide, buttonForGuide };
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 		return null;
 	}
 

@@ -112,7 +112,7 @@ public class BulletActionContainer
 		{
 			if (actionInfo.IsInPool)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "BulletActionInfo重复入池", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "BulletActionInfo重复入池", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			actionInfo.Clear();
@@ -130,7 +130,7 @@ public class BulletActionContainer
 		{
 			if (action.IsInPool)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "BulletAction重复入池", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "BulletAction重复入池", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			action.IsInPool = true;

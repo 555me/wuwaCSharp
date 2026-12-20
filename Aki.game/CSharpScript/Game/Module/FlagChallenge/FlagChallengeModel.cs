@@ -463,7 +463,7 @@ public class FlagChallengeModel : ModelBase
 		IReadOnlyList<FlagChallengeRoleGrowth> roleGrowthConfigListByActivityId = FlagChallengeConfig.Instance.GetRoleGrowthConfigListByActivityId(activityId);
 		if (roleGrowthConfigListByActivityId == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "未找到角色成长配置", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "未找到角色成长配置", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
 			return new List<FlagChallengeBuffAddItemData>();
 		}
 		int num = 0;
@@ -552,7 +552,7 @@ public class FlagChallengeModel : ModelBase
 		IReadOnlyList<FlagChallengeRoleGrowth> roleGrowthConfigListByActivityId = FlagChallengeConfig.Instance.GetRoleGrowthConfigListByActivityId(activityId);
 		if (roleGrowthConfigListByActivityId == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "未找到角色成长配置", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "未找到角色成长配置", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
 			return "";
 		}
 		int num = GetTotalLevel(activityId) + 1;
@@ -572,7 +572,7 @@ public class FlagChallengeModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ActivityId", activityId);
 			buffer[1] = ("Level", num);
-			instance.Error((ELogModule)330, (ELogAuthor)98, "未找到角色成长等级区间", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)333, (ELogAuthor)98, "未找到角色成长等级区间", (ReadOnlySpan<(string, object)>)buffer);
 			return "";
 		}
 		FlagChallengeRoleGrowth value2 = val.Value;

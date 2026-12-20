@@ -13,21 +13,21 @@ public sealed class FoodProcessRequest : IMessage<FoodProcessRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 12;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
-	public const int PrimaryFoodFieldNumber = 15;
+	public const int PrimaryFoodFieldNumber = 12;
 
-	private static readonly FieldCodec<SingleItemInfo> _repeated_primaryFood_codec = FieldCodec.ForMessage<SingleItemInfo>(122u, SingleItemInfo.Parser);
+	private static readonly FieldCodec<SingleItemInfo> _repeated_primaryFood_codec = FieldCodec.ForMessage<SingleItemInfo>(98u, SingleItemInfo.Parser);
 
 	private readonly RepeatedField<SingleItemInfo> primaryFood_ = new RepeatedField<SingleItemInfo>();
 
-	public const int CookCountFieldNumber = 4;
+	public const int CookCountFieldNumber = 5;
 
 	private int cookCount_;
 
-	public const int InteractEntityIdFieldNumber = 3;
+	public const int InteractEntityIdFieldNumber = 6;
 
 	private long interactEntityId_;
 
@@ -196,19 +196,19 @@ public sealed class FoodProcessRequest : IMessage<FoodProcessRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InteractEntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(InteractEntityId);
-		}
 		if (CookCount != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(CookCount);
+		}
+		if (InteractEntityId != 0L)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(InteractEntityId);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Id);
 		}
 		primaryFood_.WriteTo(ref output, _repeated_primaryFood_codec);
@@ -285,16 +285,16 @@ public sealed class FoodProcessRequest : IMessage<FoodProcessRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				InteractEntityId = input.ReadInt64();
-				break;
-			case 32u:
+			case 40u:
 				CookCount = input.ReadInt32();
 				break;
-			case 96u:
+			case 48u:
+				InteractEntityId = input.ReadInt64();
+				break;
+			case 56u:
 				Id = input.ReadInt32();
 				break;
-			case 122u:
+			case 98u:
 				primaryFood_.AddEntriesFrom(ref input, _repeated_primaryFood_codec);
 				break;
 			}

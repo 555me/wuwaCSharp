@@ -11,7 +11,7 @@ public sealed class PhantomBattleFourCTaskDealCardNotify : IMessage<PhantomBattl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleHandCardInfoFieldNumber = 8;
+	public const int PhantomBattleHandCardInfoFieldNumber = 11;
 
 	private PhantomBattleHandCardInfo phantomBattleHandCardInfo_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomBattleFourCTaskDealCardNotify : IMessage<PhantomBattl
 	{
 		if (phantomBattleHandCardInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)PhantomBattleHandCardInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PhantomBattleFourCTaskDealCardNotify : IMessage<PhantomBattl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

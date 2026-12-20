@@ -318,7 +318,7 @@ public class CharacterClimbComponent : EntityComponent
 		}
 		if (component.ClimbInputDirect.ContainsNaN())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "OnStateInherit ClimbInput is Nan.", new ReadOnlySpan<(string, object)>(("ClimbInput", (object)component.ClimbInputDirect)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "OnStateInherit ClimbInput is Nan.", new ReadOnlySpan<(string, object)>(("ClimbInput", (object)component.ClimbInputDirect)));
 			component.ClimbInputDirect.Reset();
 		}
 		ClimbInputDirect.DeepCopy(component.ClimbInputDirect);
@@ -392,7 +392,7 @@ public class CharacterClimbComponent : EntityComponent
 				buffer[0] = ("退出模式", ExitClimbType);
 				buffer[1] = ("速度", ActorComp.ActorVelocityProxy);
 				buffer[2] = ("动作", AnimComp.MainAnimInstance.GetMainAnimsDebugText());
-				instance.Warn((ELogModule)83, (ELogAuthor)6, "错误的退出攀爬", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)85, (ELogAuthor)6, "错误的退出攀爬", (ReadOnlySpan<(string, object)>)buffer);
 				TmpVector.DeepCopy(ActorComp.ActorVelocityProxy);
 				GravityUtils.Instance.AddZnInGravityForActor(ActorComp, TmpVector, 0.0 - znInGravityForActor);
 				MoveComp.SetForceSpeed((IVector)(object)TmpVector);
@@ -431,7 +431,7 @@ public class CharacterClimbComponent : EntityComponent
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("CurrentLocation", ActorComp?.ActorLocationProxy);
 					buffer2[1] = ("Last", LastSafeLocation);
-					instance2.Info((ELogModule)83, (ELogAuthor)6, "ExitClimb Capsule NotSafety", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)85, (ELogAuthor)6, "ExitClimb Capsule NotSafety", (ReadOnlySpan<(string, object)>)buffer2);
 					ActorComp.SetActorLocation(LastSafeLocation.ToUeVector(false), "ExitClimb Capsule NotSafety", sweep: false);
 					flag = true;
 					if (AnimComp != null && !val.HasValue)
@@ -653,14 +653,14 @@ public class CharacterClimbComponent : EntityComponent
 			ref(string, object) reference = ref buffer[7];
 			UAnimInstance? mainAnimInstance = AnimComp.MainAnimInstance;
 			reference = ("MainAnim", ((UKuroAnimInstance)((mainAnimInstance is UKuroAnimInstance) ? mainAnimInstance : null)).GetDebugAnimNodeString());
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "TickMove", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "TickMove", (ReadOnlySpan<(string, object)>)buffer);
 			if (num > (double)(2f * delta))
 			{
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "OverSpeed", new ReadOnlySpan<(string, object)>(("Velocity", (object)ActorComp.ActorVelocityProxy)));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "OverSpeed", new ReadOnlySpan<(string, object)>(("Velocity", (object)ActorComp.ActorVelocityProxy)));
 			}
 			if (num > 500.0)
 			{
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "OverSpeed2", new ReadOnlySpan<(string, object)>(("Velocity", (object)ActorComp.ActorVelocityProxy)));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "OverSpeed2", new ReadOnlySpan<(string, object)>(("Velocity", (object)ActorComp.ActorVelocityProxy)));
 			}
 			UTraceSphereElement actorTrace = TraceElementModel.Instance.GetActorTrace();
 			((UTraceBaseElement)actorTrace).WorldContextObject = (UObject)(object)ActorComp.Actor;
@@ -674,7 +674,7 @@ public class CharacterClimbComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Actor", hitResult.Actors.Get(0).Get());
 				buffer2[1] = ("Comp", hitResult.Components.Get(0).Get());
-				instance2.Warn((ELogModule)84, (ELogAuthor)6, "MoveHit Something", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)86, (ELogAuthor)6, "MoveHit Something", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			CachedActorLocation.DeepCopy(ActorComp.ActorLocationProxy);
 		}
@@ -684,7 +684,7 @@ public class CharacterClimbComponent : EntityComponent
 			if (inputDirectProxy.ContainsNaN())
 			{
 				ClimbInputDirect.Reset();
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "Set Climb Input Nan.", new ReadOnlySpan<(string, object)>(("Input", (object)inputDirectProxy)));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "Set Climb Input Nan.", new ReadOnlySpan<(string, object)>(("Input", (object)inputDirectProxy)));
 			}
 			else
 			{
@@ -779,7 +779,7 @@ public class CharacterClimbComponent : EntityComponent
 
 	private void DetectClimb(float deltaTime)
 	{
-		if (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]) && !TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.冲刺"]))
+		if (UnifiedStateComponent.MoveState == ECharMoveState.Diving || (TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"]) && !TagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.冲刺"])))
 		{
 			return;
 		}
@@ -1158,7 +1158,7 @@ public class CharacterClimbComponent : EntityComponent
 			buffer[1] = ("From", ActorComp.ActorLocationProxy);
 			buffer[2] = ("Forward", ActorComp.ActorForwardProxy);
 			buffer[3] = ("ExitClimbType", ExitClimbType);
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "UpArrive", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "UpArrive", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (ExitClimbType == EExitClimb.冲刺跨越近 || ExitClimbType == EExitClimb.冲刺跨越远 || ExitClimbType == EExitClimb.跑墙退出)
 		{
@@ -1170,7 +1170,7 @@ public class CharacterClimbComponent : EntityComponent
 		}
 		if (SundryModel.Instance.SceneCheckOn)
 		{
-			Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "UpArrive2", new ReadOnlySpan<(string, object)>(("Location", (object)ActorComp.ActorLocationProxy)));
+			Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "UpArrive2", new ReadOnlySpan<(string, object)>(("Location", (object)ActorComp.ActorLocationProxy)));
 		}
 	}
 
@@ -1360,7 +1360,7 @@ public class CharacterClimbComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CurrentLocation", ActorComp?.ActorLocationProxy);
 			buffer[1] = ("Last", LastSafeLocation);
-			instance.Info((ELogModule)83, (ELogAuthor)6, "DealClimbUpFinish NotSafety", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)6, "DealClimbUpFinish NotSafety", (ReadOnlySpan<(string, object)>)buffer);
 			TmpTransform.Set((IVector)(object)LastSafeLocation, (IQuat)(object)ActorComp.ActorQuatProxy, (IVector)(object)ActorComp.ActorScaleProxy);
 			SetCharacterTransformAndBuffer(TmpTransform.ToUeTransform(), 100f, null, sweep: false);
 			break;
@@ -1402,7 +1402,7 @@ public class CharacterClimbComponent : EntityComponent
 			buffer[3] = ("MoveSpeed", MoveComp.CharacterMovement.AnimRootMotionVelocity);
 			buffer[4] = ("DeltaTime", deltaTime);
 			buffer[5] = ("NeedProcess", flag);
-			instance.Warn((ELogModule)84, (ELogAuthor)6, "ProcessClimbing", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)86, (ELogAuthor)6, "ProcessClimbing", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		Vector tmpVector = TmpVector;
 		FVector animRootMotionVelocity = MoveComp.CharacterMovement.AnimRootMotionVelocity;
@@ -1424,7 +1424,7 @@ public class CharacterClimbComponent : EntityComponent
 		{
 			if (SundryModel.Instance.SceneCheckOn)
 			{
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "ProcessClimbing Failed", new ReadOnlySpan<(string, object)>(("Location", (object)((AActor)ActorComp.Actor).D_K2_GetActorLocation())));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "ProcessClimbing Failed", new ReadOnlySpan<(string, object)>(("Location", (object)((AActor)ActorComp.Actor).D_K2_GetActorLocation())));
 			}
 			NormalExitClimb();
 			return;
@@ -1432,7 +1432,7 @@ public class CharacterClimbComponent : EntityComponent
 		ClimbBlocking = KuroClimbObject.ClimbBlock();
 		if (SundryModel.Instance.SceneCheckOn)
 		{
-			Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "ProcessClimbing Success", new ReadOnlySpan<(string, object)>(("Location", (object)((AActor)ActorComp.Actor).D_K2_GetActorLocation())));
+			Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "ProcessClimbing Success", new ReadOnlySpan<(string, object)>(("Location", (object)((AActor)ActorComp.Actor).D_K2_GetActorLocation())));
 		}
 		ActorComp.ResetLocationCachedTime();
 		if (flag)
@@ -1462,7 +1462,7 @@ public class CharacterClimbComponent : EntityComponent
 		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 		if (ClimbInputDirect.ContainsNaN())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "GetClimbInfo Nan.", new ReadOnlySpan<(string, object)>(("ClimbInput", (object)ClimbInputDirect)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "GetClimbInfo Nan.", new ReadOnlySpan<(string, object)>(("ClimbInput", (object)ClimbInputDirect)));
 			ClimbInputDirect.Reset();
 		}
 		ClimbInfo.攀爬移动中 = !AwakeInput;
@@ -1475,7 +1475,7 @@ public class CharacterClimbComponent : EntityComponent
 		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		if (ClimbInputDirect.ContainsNaN())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "GetClimbInfo Nan.", new ReadOnlySpan<(string, object)>(("ClimbInput", (object)ClimbInputDirect)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "GetClimbInfo Nan.", new ReadOnlySpan<(string, object)>(("ClimbInput", (object)ClimbInputDirect)));
 			ClimbInputDirect.Reset();
 		}
 		ClimbInfoNew.IsClimbMoving = !AwakeInput;
@@ -1488,7 +1488,7 @@ public class CharacterClimbComponent : EntityComponent
 	{
 		if (ClimbInputDirect.ContainsNaN())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "GetClimbInfo Nan.", new ReadOnlySpan<(string, object)>(("ClimbInput", (object)ClimbInputDirect)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "GetClimbInfo Nan.", new ReadOnlySpan<(string, object)>(("ClimbInput", (object)ClimbInputDirect)));
 			ClimbInputDirect.Reset();
 		}
 		TsClimbInfo.攀爬移动中 = !AwakeInput;
@@ -1508,7 +1508,7 @@ public class CharacterClimbComponent : EntityComponent
 			ConfirmMove(RefTransform);
 			return;
 		}
-		Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "下爬动作完成后停留在了一个不太适合攀爬的地点", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "下爬动作完成后停留在了一个不太适合攀爬的地点", default(ReadOnlySpan<(string, object)>));
 		ActorComp?.Actor.KuroSetMovementMode(new SetMovementModeInfo
 		{
 			Mode = (EMovementMode)3,
@@ -1570,7 +1570,7 @@ public class CharacterClimbComponent : EntityComponent
 		buffer[0] = ("Entity", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("From", ClimbState);
 		buffer[2] = ("To", climbState);
-		instance.Info((ELogModule)83, (ELogAuthor)6, "SetClimbState", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)6, "SetClimbState", (ReadOnlySpan<(string, object)>)buffer);
 		ClimbState = climbState;
 		TsOutputClimbState.攀爬状态 = climbState;
 		if (UnifiedStateComponent.PositionState != ECharPositionState.Climb)
@@ -1673,7 +1673,7 @@ public class CharacterClimbComponent : EntityComponent
 	{
 		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "OnExitClimb", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)85, (ELogAuthor)6, "OnExitClimb", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		if (ClimbState != EClimbState.无)
 		{
 			switch (ExitClimbType)
@@ -1703,7 +1703,7 @@ public class CharacterClimbComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Now", BufferNowTime);
 				buffer[1] = ("TimeLength", BufferTimeLength);
-				instance.Error((ELogModule)83, (ELogAuthor)6, "ClimbUp Buffer is not finished", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)85, (ELogAuthor)6, "ClimbUp Buffer is not finished", (ReadOnlySpan<(string, object)>)buffer);
 				BufferTimeLength = null;
 			}
 		}
@@ -1908,7 +1908,7 @@ public class CharacterClimbComponent : EntityComponent
 		ClimbConfig = ConfigClimbById.GetConfig(key, true);
 		if (!ClimbConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "没有配置攀爬", new ReadOnlySpan<(string, object)>(("RoleBody", (object)key)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "没有配置攀爬", new ReadOnlySpan<(string, object)>(("RoleBody", (object)key)));
 			return false;
 		}
 		if (KuroClimbObject == null)

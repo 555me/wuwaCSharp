@@ -344,7 +344,7 @@ public class GravityFlipView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		long gravityFlipEntityCreatureDataId = GravityFlipModel.Instance.GravityFlipEntityCreatureDataId;
 		if (gravityFlipEntityCreatureDataId == -1)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[GravityFlipView] 未找到重力翻转实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[GravityFlipView] 未找到重力翻转实体", default(ReadOnlySpan<(string, object)>));
 			GravityFlipController.Instance.CancelWaitTeleport();
 			return;
 		}
@@ -352,7 +352,7 @@ public class GravityFlipView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		GravityFlipInteractRequest val = GravityFlipInteractRequest.Create();
 		val.GravityFlipEntityId = MathUtils.Instance.NumberToLong(gravityFlipEntityCreatureDataId);
 		val.TargetGravityFlipType = flipType;
-		Net.Instance.Call((ERequestMessageId)24889, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27783, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -381,7 +381,7 @@ public class GravityFlipView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				else
 				{
 					GravityFlipController.Instance.CancelWaitTeleport();
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)24551);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29276);
 				}
 			}
 			GravityFlipModel.Instance.GravityFlipComp.SetGravityDirection(flipType);

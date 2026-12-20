@@ -407,7 +407,7 @@ public class GamepadControlMouse
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("是否开启", flag);
 		buffer[1] = ("当前操作类型", Info.Instance.InputControllerType);
-		instance.Info((ELogModule)149, (ELogAuthor)10, "UiNavigation:GamepadControlMouse 输入类型方式变化", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)152, (ELogAuthor)10, "UiNavigation:GamepadControlMouse 输入类型方式变化", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void MoveForwardByGamepad(float value)
@@ -444,7 +444,7 @@ public class GamepadControlMouse
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("是否开启", flag);
 		buffer[1] = ("当前操作类型", Info.Instance.InputControllerType);
-		instance.Info((ELogModule)149, (ELogAuthor)10, "UiNavigation:GamepadControlMouse 手柄控制鼠标功能", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)152, (ELogAuthor)10, "UiNavigation:GamepadControlMouse 手柄控制鼠标功能", (ReadOnlySpan<(string, object)>)buffer);
 		if (IsAddEvent != value)
 		{
 			IsAddEvent = value;

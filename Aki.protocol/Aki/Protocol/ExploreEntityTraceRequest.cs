@@ -11,11 +11,11 @@ public sealed class ExploreEntityTraceRequest : IMessage<ExploreEntityTraceReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ExploratoryDegreeFieldNumber = 1;
+	public const int ExploratoryDegreeFieldNumber = 8;
 
 	private int exploratoryDegree_;
 
-	public const int AreaIdFieldNumber = 13;
+	public const int AreaIdFieldNumber = 4;
 
 	private int areaId_;
 
@@ -151,15 +151,15 @@ public sealed class ExploreEntityTraceRequest : IMessage<ExploreEntityTraceReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ExploratoryDegree != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ExploratoryDegree);
-		}
 		if (AreaId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(AreaId);
+		}
+		if (ExploratoryDegree != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(ExploratoryDegree);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ExploreEntityTraceRequest : IMessage<ExploreEntityTraceReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ExploratoryDegree = input.ReadInt32();
-				break;
-			case 104u:
+			case 32u:
 				AreaId = input.ReadInt32();
+				break;
+			case 64u:
+				ExploratoryDegree = input.ReadInt32();
 				break;
 			}
 		}

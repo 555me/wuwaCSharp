@@ -11,15 +11,15 @@ public sealed class EnterLevelPlayNotify : IMessage<EnterLevelPlayNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 9;
 
 	private int id_;
 
-	public const int CanGetRewardFieldNumber = 2;
+	public const int CanGetRewardFieldNumber = 11;
 
 	private bool canGetReward_;
 
-	public const int StateFieldNumber = 4;
+	public const int StateFieldNumber = 3;
 
 	private int state_;
 
@@ -178,20 +178,20 @@ public sealed class EnterLevelPlayNotify : IMessage<EnterLevelPlayNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CanGetReward)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(CanGetReward);
-		}
 		if (State != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(State);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(Id);
+		}
+		if (CanGetReward)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(CanGetReward);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class EnterLevelPlayNotify : IMessage<EnterLevelPlayNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				CanGetReward = input.ReadBool();
-				break;
-			case 32u:
+			case 24u:
 				State = input.ReadInt32();
 				break;
-			case 48u:
+			case 72u:
 				Id = input.ReadInt32();
+				break;
+			case 88u:
+				CanGetReward = input.ReadBool();
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class RiskHarvestActivityUpdateNotify : IMessage<RiskHarvestActivi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityInfoFieldNumber = 10;
+	public const int ActivityInfoFieldNumber = 6;
 
 	private RiskHarvestActivityInfo activityInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RiskHarvestActivityUpdateNotify : IMessage<RiskHarvestActivi
 	{
 		if (activityInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)ActivityInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RiskHarvestActivityUpdateNotify : IMessage<RiskHarvestActivi
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

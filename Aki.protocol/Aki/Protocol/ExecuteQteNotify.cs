@@ -11,15 +11,15 @@ public sealed class ExecuteQteNotify : IMessage<ExecuteQteNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DownEntityIdFieldNumber = 12;
+	public const int DownEntityIdFieldNumber = 11;
 
 	private long downEntityId_;
 
-	public const int UpEntityIdFieldNumber = 1;
+	public const int UpEntityIdFieldNumber = 12;
 
 	private long upEntityId_;
 
-	public const int QteIdFieldNumber = 2;
+	public const int QteIdFieldNumber = 4;
 
 	private int qteId_;
 
@@ -178,20 +178,20 @@ public sealed class ExecuteQteNotify : IMessage<ExecuteQteNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (UpEntityId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(UpEntityId);
-		}
 		if (QteId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(QteId);
 		}
 		if (DownEntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(DownEntityId);
+		}
+		if (UpEntityId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(UpEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ExecuteQteNotify : IMessage<ExecuteQteNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				UpEntityId = input.ReadInt64();
-				break;
-			case 16u:
+			case 32u:
 				QteId = input.ReadInt32();
 				break;
-			case 96u:
+			case 88u:
 				DownEntityId = input.ReadInt64();
+				break;
+			case 96u:
+				UpEntityId = input.ReadInt64();
 				break;
 			}
 		}

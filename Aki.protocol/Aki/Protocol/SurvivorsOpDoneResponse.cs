@@ -11,7 +11,7 @@ public sealed class SurvivorsOpDoneResponse : IMessage<SurvivorsOpDoneResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 3;
+	public const int ErrCodeFieldNumber = 1;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class SurvivorsOpDoneResponse : IMessage<SurvivorsOpDoneResponse>,
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SurvivorsOpDoneResponse : IMessage<SurvivorsOpDoneResponse>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -55,7 +55,7 @@ public class MapModel : ModelBase
 
 	private List<int> UnlockMultiMapIds = new List<int>();
 
-	public List<int> UnlockMapBlockIds = new List<int>();
+	private Dictionary<(int MapId, int Gravity, string Block), (int Id, int Priority)> UnlockMapBlockSwitchMap = new Dictionary<(int, int, string), (int, int)>();
 
 	public readonly Vector LastSafeLocation = Vector.Create();
 
@@ -219,7 +219,7 @@ public class MapModel : ModelBase
 		MapLifeEventListenerTriggerMap = new Dictionary<EMapLifeEventListenerType, IMapLifeEventTriggerParam>();
 		TreasureBoxSlotRawDataMap = new Dictionary<int, TreasureBoxSlotInfo>();
 		TemporaryTeleportInfoRawDataMap = new Dictionary<int, TemporaryTeleportInfo>();
-		UnlockMapBlockIds = new List<int>();
+		UnlockMapBlockSwitchMap = new Dictionary<(int, int, string), (int, int)>();
 		SystemMarkHideInfoMap = new Dictionary<string, SystemMarkHideInfoPb>();
 		EntityIdToMarkType = new Dictionary<int, EMarkType>();
 		ExtraMarkTypeMap = new Dictionary<EMapType, HashSet<EMarkType>>();
@@ -453,6 +453,11 @@ public class MapModel : ModelBase
 	public void AddPendingTempMapMarkList(int mapMarkId)
 	{
 		PendingAddTempMapMarkList?.Add(mapMarkId);
+	}
+
+	public void RemovePendingAddTempMapMark(int mapMarkId)
+	{
+		PendingAddTempMapMarkList?.Remove(mapMarkId);
 	}
 
 	public int CreateMapMark(DynamicMarkCreateInfo info)
@@ -942,7 +947,7 @@ public class MapModel : ModelBase
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到mark id:", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+		Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到mark id:", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 	}
 
 	public void UpdateCustomMarkInfo(int markId, Vector newVector)
@@ -952,7 +957,7 @@ public class MapModel : ModelBase
 			DynamicMarkCreateInfo value2;
 			if (!DynamicMarks.TryGetValue(EMarkType.Custom, out Dictionary<int, DynamicMarkCreateInfo> value))
 			{
-				Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到markId", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到markId", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (value.TryGetValue(markId, out value2))
 			{
@@ -1208,13 +1213,14 @@ public class MapModel : ModelBase
 
 	public void SetUnlockMapBlockIds(List<int> ids)
 	{
-		UnlockMapBlockIds = ids;
+		UnlockMapBlockSwitchMap.Clear();
+		AddUnlockMapBlockSwitches(ids);
 		EventSystem.Instance.Emit(EEventName.MiniMapForceUpdate);
 	}
 
 	public void AddUnlockMapBlockIds(IEnumerable<int> ids)
 	{
-		UnlockMapBlockIds = NoLinq.UnionToList<int>((IEnumerable<int>)UnlockMapBlockIds, ids, (IEqualityComparer<int>)null);
+		AddUnlockMapBlockSwitches(ids);
 		EventSystem.Instance.Emit(EEventName.MiniMapForceUpdate);
 	}
 
@@ -1225,47 +1231,47 @@ public class MapModel : ModelBase
 
 	public int CheckUnlockMapBlockIds(string block, EMapGravityDirection gravity, int mapId)
 	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		int result = 0;
-		List<BlockSwitch> list = new List<BlockSwitch>();
-		BlockSwitch val;
-		foreach (int unlockMapBlockId in UnlockMapBlockIds)
+		if (!UnlockMapBlockSwitchMap.TryGetValue((mapId, (int)gravity, block), out (int, int) value))
 		{
-			Nullable unlockMapTileConfigById = MapConfig.Instance.GetUnlockMapTileConfigById(unlockMapBlockId);
-			if (!unlockMapTileConfigById.HasValue)
+			return 0;
+		}
+		return value.Item1;
+	}
+
+	private void AddUnlockMapBlockSwitches(IEnumerable<int> ids)
+	{
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		foreach (int id in ids)
+		{
+			Nullable unlockMapTileConfigById = MapConfig.Instance.GetUnlockMapTileConfigById(id);
+			if (unlockMapTileConfigById.HasValue)
 			{
-				continue;
-			}
-			val = unlockMapTileConfigById.Value;
-			if (!(val.Block == block))
-			{
-				continue;
-			}
-			val = unlockMapTileConfigById.Value;
-			if (val.GravityFlip == (int)gravity)
-			{
-				val = unlockMapTileConfigById.Value;
-				if (val.MapConfigId == mapId)
+				BlockSwitch value = unlockMapTileConfigById.Value;
+				int mapConfigId = value.MapConfigId;
+				value = unlockMapTileConfigById.Value;
+				int gravityFlip = value.GravityFlip;
+				value = unlockMapTileConfigById.Value;
+				(int, int, string) tuple = (mapConfigId, gravityFlip, value.Block);
+				value = unlockMapTileConfigById.Value;
+				int priority = value.Priority;
+				if (!UnlockMapBlockSwitchMap.TryGetValue(tuple, out (int, int) value2) || priority > value2.Item2)
 				{
-					list.Add(unlockMapTileConfigById.Value);
+					Dictionary<(int MapId, int Gravity, string Block), (int Id, int Priority)> unlockMapBlockSwitchMap = UnlockMapBlockSwitchMap;
+					(int, int, string) key = tuple;
+					value = unlockMapTileConfigById.Value;
+					unlockMapBlockSwitchMap[key] = (value.Id, priority);
 				}
 			}
 		}
-		if (list.Count > 0)
-		{
-			list.Sort((BlockSwitch a, BlockSwitch b) => b.Priority.CompareTo(a.Priority));
-			val = list[0];
-			result = val.Id;
-		}
-		return result;
 	}
 
 	public int CheckIsInMultiMapWithAreaId(int areaId)

@@ -11,7 +11,7 @@ public sealed class EntityRewardItemNotify : IMessage<EntityRewardItemNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 3;
+	public const int IdFieldNumber = 6;
 
 	private long id_;
 
@@ -153,7 +153,7 @@ public sealed class EntityRewardItemNotify : IMessage<EntityRewardItemNotify>, I
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(Id);
 		}
 		if (entityRewardItemPb_ != null)
@@ -229,7 +229,7 @@ public sealed class EntityRewardItemNotify : IMessage<EntityRewardItemNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 48u:
 				Id = input.ReadInt64();
 				break;
 			case 106u:

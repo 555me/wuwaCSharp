@@ -11,11 +11,11 @@ public sealed class BattleStateChangeNotify : IMessage<BattleStateChangeNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 7;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int InBattleFieldNumber = 9;
+	public const int InBattleFieldNumber = 15;
 
 	private bool inBattle_;
 
@@ -153,12 +153,12 @@ public sealed class BattleStateChangeNotify : IMessage<BattleStateChangeNotify>,
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
 		}
 		if (InBattle)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(InBattle);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class BattleStateChangeNotify : IMessage<BattleStateChangeNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 104u:
 				EntityId = input.ReadInt64();
 				break;
-			case 72u:
+			case 120u:
 				InBattle = input.ReadBool();
 				break;
 			}

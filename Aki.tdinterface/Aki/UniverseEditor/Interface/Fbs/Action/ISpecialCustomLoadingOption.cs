@@ -21,11 +21,6 @@ public struct ISpecialCustomLoadingOption : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISpecialCustomLoadingOption GetRootAsISpecialCustomLoadingOption(ByteBuffer _bb)
 	{
 		return GetRootAsISpecialCustomLoadingOption(_bb, default);
@@ -47,53 +42,5 @@ public struct ISpecialCustomLoadingOption : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISpecialCustomLoadingOption> CreateISpecialCustomLoadingOption(FlatBufferBuilder builder, ESpecialCustomLoadingType Type = ESpecialCustomLoadingType.HonamiStory)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISpecialCustomLoadingOption(builder);
-	}
-
-	public static void StartISpecialCustomLoadingOption(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpecialCustomLoadingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISpecialCustomLoadingOption> EndISpecialCustomLoadingOption(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISpecialCustomLoadingOption>(builder.EndTable());
-	}
-
-	public ISpecialCustomLoadingOptionT UnPack()
-	{
-		ISpecialCustomLoadingOptionT specialCustomLoadingOptionT = new ISpecialCustomLoadingOptionT();
-		UnPackTo(specialCustomLoadingOptionT);
-		return specialCustomLoadingOptionT;
-	}
-
-	public void UnPackTo(ISpecialCustomLoadingOptionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISpecialCustomLoadingOption> Pack(FlatBufferBuilder builder, ISpecialCustomLoadingOptionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISpecialCustomLoadingOption(builder, _o.Type);
 	}
 }

@@ -22,7 +22,7 @@ public sealed class ByteArrayAllocator : ByteBufferAllocator
 
 	public override void GrowFront(int newSize)
 	{
-		if ((Length & 0xC0000000u) != 0)
+		if ((Length & 0xC0000000u) != 0L)
 		{
 			throw new Exception("ByteBuffer: cannot grow buffer beyond 2 gigabytes.");
 		}

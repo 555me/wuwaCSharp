@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.World")]
-[UnrealStructLayout(2592, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2592)]
+[UnrealStructLayout(2608, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2608)]
 public class UWorld : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.World";
@@ -53,6 +53,10 @@ public class UWorld : UObject, IUnrealUObject, IUnrealObject
 	private TArray<ULevel>? _Levels;
 
 	internal static int __PropertyOffset_OwningGameInstance;
+
+	internal static int __PropertyOffset_CanvasForRenderingToTarget;
+
+	internal static int __PropertyOffset_CanvasForDrawMaterialToRenderTarget;
 
 	internal static int __PropertyOffset_ComponentsThatNeedPreEndOfFrameSync;
 
@@ -235,6 +239,30 @@ public class UWorld : UObject, IUnrealUObject, IUnrealObject
 		set
 		{
 			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_OwningGameInstance), value);
+		}
+	}
+
+	public unsafe UCanvas? CanvasForRenderingToTarget
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UCanvas>((void**)(NativePtr + __PropertyOffset_CanvasForRenderingToTarget));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_CanvasForRenderingToTarget), value);
+		}
+	}
+
+	public unsafe UCanvas? CanvasForDrawMaterialToRenderTarget
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UCanvas>((void**)(NativePtr + __PropertyOffset_CanvasForDrawMaterialToRenderTarget));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_CanvasForDrawMaterialToRenderTarget), value);
 		}
 	}
 

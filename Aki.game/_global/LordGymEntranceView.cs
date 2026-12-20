@@ -123,7 +123,7 @@ public class LordGymEntranceView : UiViewBase
 					}
 					goto IL_0125;
 				}
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)50, "获取领主道馆入口信息失败！", new ReadOnlySpan<(string, object)>(("领主道馆入口Id:", (object)lordGymEntranceView.LordEntranceId)));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)50, "获取领主道馆入口信息失败！", new ReadOnlySpan<(string, object)>(("领主道馆入口Id:", (object)lordGymEntranceView.LordEntranceId)));
 				goto end_IL_000e;
 				IL_0125:
 				val.GetResult();
@@ -433,9 +433,9 @@ public class LordGymEntranceView : UiViewBase
 		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0286: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0370: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0287: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0371: Unknown result type (might be due to invalid IL or missing references)
 		SelectLordId = lordId;
 		GenericLayout<LordGymItem, int>? genericLayout = LordScroll?.GetGenericLayout();
 		LordGymItem lordGymItem = genericLayout?.GetLayoutItemByKey(SelectLordId);
@@ -488,7 +488,7 @@ public class LordGymEntranceView : UiViewBase
 		}
 		bool flag = !LordGymModel.Instance.GetLordGymIsUnLock(SelectLordId);
 		bool lastGymFinish = LordGymModel.Instance.GetLastGymFinish(SelectLordId);
-		bool flag2 = (float)value.MonsterLevel > FormationModel.Instance.GetFormationAverageLevel();
+		bool flag2 = (float)value.MonsterLevel > FormationModel.Instance.GetFormationAverageLevel(includeMecha: false);
 		GetItem(20).SetUIActive(flag || !lastGymFinish);
 		GetItem(25).SetUIActive((flag2 && !flag) & lastGymFinish);
 		UUIItem val3 = ((ULGUIBehaviour)GetButton(19)).RootUIComp.Get();

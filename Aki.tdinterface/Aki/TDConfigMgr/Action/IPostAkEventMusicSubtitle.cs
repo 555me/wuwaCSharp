@@ -9,6 +9,10 @@ public class IPostAkEventMusicSubtitle : IPostAkEventType
 
 	protected new IPostAkEventMusicSubtitle_SetValue? PocoInterface;
 
+	private IMusicSubtitleFadeInOutEffect _SubtitleFadeEffectCache;
+
+	private bool _SubtitleFadeEffectInited;
+
 	public override EPostAkEvent Type
 	{
 		get
@@ -101,11 +105,37 @@ public class IPostAkEventMusicSubtitle : IPostAkEventType
 		}
 	}
 
+	public virtual IMusicSubtitleFadeInOutEffect? SubtitleFadeEffect
+	{
+		get
+		{
+			if (_SubtitleFadeEffectInited)
+			{
+				return _SubtitleFadeEffectCache;
+			}
+			_SubtitleFadeEffectInited = true;
+			if (FbInstance != null)
+			{
+				_SubtitleFadeEffectCache = IMusicSubtitleFadeInOutEffect.Create(FbInstance.SubtitleFadeEffect);
+			}
+			else
+			{
+				_SubtitleFadeEffectCache = PocoInterface?.SubtitleFadeEffect;
+			}
+			return _SubtitleFadeEffectCache;
+		}
+		set
+		{
+			GetOrCreatePoco().SubtitleFadeEffect = value;
+			_SubtitleFadeEffectInited = false;
+		}
+	}
+
 	private IPostAkEventMusicSubtitle_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IPostAkEventMusicSubtitle 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IPostAkEventMusicSubtitle_SetValue());
 	}
@@ -142,7 +172,8 @@ public class IPostAkEventMusicSubtitle : IPostAkEventType
 			MusicSubtitleGroupTag = MusicSubtitleGroupTag,
 			AkEvent = AkEvent,
 			IsLoop = IsLoop,
-			IsEndAkEvent = IsEndAkEvent
+			IsEndAkEvent = IsEndAkEvent,
+			SubtitleFadeEffect = SubtitleFadeEffect
 		};
 	}
 }

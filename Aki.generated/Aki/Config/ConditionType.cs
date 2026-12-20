@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,37 +9,37 @@ public struct ConditionType : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? Param1Cache;
+	private Dictionary<string, string>? Param1Cache;
 
-	private FrozenDictionary<string, string>? Param10Cache;
+	private Dictionary<string, string>? Param10Cache;
 
-	private FrozenDictionary<string, string>? Param11Cache;
+	private Dictionary<string, string>? Param11Cache;
 
-	private FrozenDictionary<string, string>? Param12Cache;
+	private Dictionary<string, string>? Param12Cache;
 
-	private FrozenDictionary<string, string>? Param13Cache;
+	private Dictionary<string, string>? Param13Cache;
 
-	private FrozenDictionary<string, string>? Param14Cache;
+	private Dictionary<string, string>? Param14Cache;
 
-	private FrozenDictionary<string, string>? Param15Cache;
+	private Dictionary<string, string>? Param15Cache;
 
-	private FrozenDictionary<string, string>? Param16Cache;
+	private Dictionary<string, string>? Param16Cache;
 
-	private FrozenDictionary<string, string>? Param2Cache;
+	private Dictionary<string, string>? Param2Cache;
 
-	private FrozenDictionary<string, string>? Param3Cache;
+	private Dictionary<string, string>? Param3Cache;
 
-	private FrozenDictionary<string, string>? Param4Cache;
+	private Dictionary<string, string>? Param4Cache;
 
-	private FrozenDictionary<string, string>? Param5Cache;
+	private Dictionary<string, string>? Param5Cache;
 
-	private FrozenDictionary<string, string>? Param6Cache;
+	private Dictionary<string, string>? Param6Cache;
 
-	private FrozenDictionary<string, string>? Param7Cache;
+	private Dictionary<string, string>? Param7Cache;
 
-	private FrozenDictionary<string, string>? Param8Cache;
+	private Dictionary<string, string>? Param8Cache;
 
-	private FrozenDictionary<string, string>? Param9Cache;
+	private Dictionary<string, string>? Param9Cache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -1356,7 +1355,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param1Cache == null)
 		{
-			Param1Cache = Param1Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param1Cache = Param1Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1364,7 +1363,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param10Cache == null)
 		{
-			Param10Cache = Param10Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param10Cache = Param10Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1372,7 +1371,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param11Cache == null)
 		{
-			Param11Cache = Param11Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param11Cache = Param11Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1380,7 +1379,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param12Cache == null)
 		{
-			Param12Cache = Param12Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param12Cache = Param12Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1388,7 +1387,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param13Cache == null)
 		{
-			Param13Cache = Param13Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param13Cache = Param13Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1396,7 +1395,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param14Cache == null)
 		{
-			Param14Cache = Param14Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param14Cache = Param14Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1404,7 +1403,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param15Cache == null)
 		{
-			Param15Cache = Param15Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param15Cache = Param15Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1412,7 +1411,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param16Cache == null)
 		{
-			Param16Cache = Param16Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param16Cache = Param16Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1420,7 +1419,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param2Cache == null)
 		{
-			Param2Cache = Param2Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param2Cache = Param2Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1428,7 +1427,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param3Cache == null)
 		{
-			Param3Cache = Param3Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param3Cache = Param3Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1436,7 +1435,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param4Cache == null)
 		{
-			Param4Cache = Param4Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param4Cache = Param4Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1444,7 +1443,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param5Cache == null)
 		{
-			Param5Cache = Param5Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param5Cache = Param5Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1452,7 +1451,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param6Cache == null)
 		{
-			Param6Cache = Param6Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param6Cache = Param6Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1460,7 +1459,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param7Cache == null)
 		{
-			Param7Cache = Param7Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param7Cache = Param7Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1468,7 +1467,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param8Cache == null)
 		{
-			Param8Cache = Param8Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param8Cache = Param8Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -1476,103 +1475,7 @@ public struct ConditionType : IFlatbufferObject
 	{
 		if (Param9Cache == null)
 		{
-			Param9Cache = Param9Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param9Cache = Param9Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetParam1FrozenDict()
-	{
-		EnsureParam1CacheIfNeeded();
-		return Param1Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam10FrozenDict()
-	{
-		EnsureParam10CacheIfNeeded();
-		return Param10Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam11FrozenDict()
-	{
-		EnsureParam11CacheIfNeeded();
-		return Param11Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam12FrozenDict()
-	{
-		EnsureParam12CacheIfNeeded();
-		return Param12Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam13FrozenDict()
-	{
-		EnsureParam13CacheIfNeeded();
-		return Param13Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam14FrozenDict()
-	{
-		EnsureParam14CacheIfNeeded();
-		return Param14Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam15FrozenDict()
-	{
-		EnsureParam15CacheIfNeeded();
-		return Param15Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam16FrozenDict()
-	{
-		EnsureParam16CacheIfNeeded();
-		return Param16Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam2FrozenDict()
-	{
-		EnsureParam2CacheIfNeeded();
-		return Param2Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam3FrozenDict()
-	{
-		EnsureParam3CacheIfNeeded();
-		return Param3Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam4FrozenDict()
-	{
-		EnsureParam4CacheIfNeeded();
-		return Param4Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam5FrozenDict()
-	{
-		EnsureParam5CacheIfNeeded();
-		return Param5Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam6FrozenDict()
-	{
-		EnsureParam6CacheIfNeeded();
-		return Param6Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam7FrozenDict()
-	{
-		EnsureParam7CacheIfNeeded();
-		return Param7Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam8FrozenDict()
-	{
-		EnsureParam8CacheIfNeeded();
-		return Param8Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam9FrozenDict()
-	{
-		EnsureParam9CacheIfNeeded();
-		return Param9Cache;
 	}
 }

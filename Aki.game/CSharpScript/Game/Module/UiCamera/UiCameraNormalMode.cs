@@ -89,7 +89,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 		PendingHandle = null;
 		if (!Owner.RefreshCameraActor())
 		{
-			Log.Instance.Error((ELogModule)67, (ELogAuthor)59, "激活镜头状态失败，UiCamera的CameraActor无效", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
+			Log.Instance.Error((ELogModule)69, (ELogAuthor)59, "激活镜头状态失败，UiCamera的CameraActor无效", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
 			return false;
 		}
 		GetComponent<UiCameraLogicComponent>().ResetForNewHandle();
@@ -108,7 +108,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 			AActor? targetActor = handleData.GetTargetActor();
 			if (targetActor == null || !((UnrealObject)targetActor).IsValid())
 			{
-				Log.Instance.Warn((ELogModule)67, (ELogAuthor)59, "播放BlendIn相机Sequence失败，TargetActor无效", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
+				Log.Instance.Warn((ELogModule)69, (ELogAuthor)59, "播放BlendIn相机Sequence失败，TargetActor无效", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
 				PendingHandle = null;
 				SetActive(active: false);
 				return false;
@@ -126,7 +126,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 					buffer2[0] = ("HandleData", handleData.ToString());
 					buffer2[1] = ("Completed", completed);
 					buffer2[2] = ("OperationId", operationId);
-					instance2.Warn((ELogModule)67, (ELogAuthor)59, "BlendIn相机Sequence结束后镜头状态刷新失败，等待重新激活", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Warn((ELogModule)69, (ELogAuthor)59, "BlendIn相机Sequence结束后镜头状态刷新失败，等待重新激活", (ReadOnlySpan<(string, object)>)buffer2);
 					SuspendCameraHandle(handleData);
 					EventSystem.Instance.Emit(EEventName.OnActivateUiCameraAnimationHandleFail, handleData);
 				}
@@ -149,7 +149,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("HandleData", handleData.ToString());
 			buffer[1] = ("OperationId", operationId);
-			instance.Info((ELogModule)67, (ELogAuthor)59, "镜头状态数据------播放BlendIn相机Sequence", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)69, (ELogAuthor)59, "镜头状态数据------播放BlendIn相机Sequence", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.OnActivateUiCameraAnimationHandle, handleData);
 			return true;
 		}
@@ -232,17 +232,17 @@ public class UiCameraNormalMode : UiCameraModeBase
 			buffer[0] = ("HandleData", handleData.ToString());
 			buffer[1] = ("ActiveHandleData", ActiveHandle?.ToString());
 			buffer[2] = ("PendingHandleData", PendingHandle?.ToString());
-			instance.Warn((ELogModule)67, (ELogAuthor)59, "恢复Ui镜头失败，栈顶Handle没有可恢复的表现状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)69, (ELogAuthor)59, "恢复Ui镜头失败，栈顶Handle没有可恢复的表现状态", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!Owner.RefreshCameraActor())
 		{
-			Log.Instance.Warn((ELogModule)67, (ELogAuthor)59, "恢复Ui镜头失败，CameraActor无效", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
+			Log.Instance.Warn((ELogModule)69, (ELogAuthor)59, "恢复Ui镜头失败，CameraActor无效", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
 			return false;
 		}
 		if (!CameraDetachedForSequence && !GetComponent<UiCameraDisplayComponent>().RestoreCameraState())
 		{
-			Log.Instance.Warn((ELogModule)67, (ELogAuthor)59, "恢复Ui镜头失败，没有有效的相机输出", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
+			Log.Instance.Warn((ELogModule)69, (ELogAuthor)59, "恢复Ui镜头失败，没有有效的相机输出", new ReadOnlySpan<(string, object)>(("HandleData", (object)handleData.ToString())));
 			return false;
 		}
 		if (!Owner.IsEntered)
@@ -284,7 +284,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 				buffer[0] = ("ActiveHandleData", handleData.ToString());
 				buffer[1] = ("PendingHandleData", PendingHandle?.ToString());
 				buffer[2] = ("OperationId", OperationId);
-				instance.Info((ELogModule)67, (ELogAuthor)59, "Handle混合期间刷新当前表现数据，保留混合目标", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)69, (ELogAuthor)59, "Handle混合期间刷新当前表现数据，保留混合目标", (ReadOnlySpan<(string, object)>)buffer);
 				return true;
 			}
 			if (PendingHandle != handleData)
@@ -297,7 +297,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 			buffer2[0] = ("ActiveHandleData", ActiveHandle?.ToString());
 			buffer2[1] = ("PendingHandleData", handleData.ToString());
 			buffer2[2] = ("OperationId", OperationId);
-			instance2.Info((ELogModule)67, (ELogAuthor)59, "Handle混合期间刷新混合目标数据，保留当前混合", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)69, (ELogAuthor)59, "Handle混合期间刷新混合目标数据，保留当前混合", (ReadOnlySpan<(string, object)>)buffer2);
 			return true;
 		}
 		if (!IsPlayingSequence)
@@ -318,7 +318,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 		buffer3[1] = ("PendingHandleData", PendingHandle?.ToString());
 		buffer3[2] = ("RefreshHandleData", handleData.ToString());
 		buffer3[3] = ("OperationId", OperationId);
-		instance3.Info((ELogModule)67, (ELogAuthor)59, "Sequence播放期间刷新镜头数据，保留当前Sequence", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)69, (ELogAuthor)59, "Sequence播放期间刷新镜头数据，保留当前Sequence", (ReadOnlySpan<(string, object)>)buffer3);
 		return true;
 	}
 
@@ -388,7 +388,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 				buffer[1] = ("PushHandleData", handleData.ToString());
 				buffer[2] = ("BlendName", blendName);
 				buffer[3] = ("BlendTime", blendSettings.Time);
-				instance.Info((ELogModule)67, (ELogAuthor)59, "镜头状态数据------开始Handle混合", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)69, (ELogAuthor)59, "镜头状态数据------开始Handle混合", (ReadOnlySpan<(string, object)>)buffer);
 				EventSystem.Instance.Emit(EEventName.OnPlayCameraAnimationStart, fromHandle, handleData, blendName ?? string.Empty);
 				GetComponent<UiCameraBlendComponent>().BeginHandleBlend(blendSettings, (bool completed) =>
 				{
@@ -446,7 +446,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 			buffer2[1] = ("PushHandleData", handleData.ToString());
 			buffer2[2] = ("Blend", blend);
 			buffer2[3] = ("BlendName", blendName);
-			instance2.Info((ELogModule)67, (ELogAuthor)59, "没有有效的Handle混合配置，直接激活镜头状态", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)69, (ELogAuthor)59, "没有有效的Handle混合配置，直接激活镜头状态", (ReadOnlySpan<(string, object)>)buffer2);
 			if (!PlayBlendInSequence(handleData, playSequence2, operationId))
 			{
 				TryPlayLoadingEffect(handleData);
@@ -510,7 +510,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 		buffer[0] = ("LastHandleData", fromHandle.ToString());
 		buffer[1] = ("PushHandleData", toHandle.ToString());
 		buffer[2] = ("OperationId", operationId);
-		instance.Info((ELogModule)67, (ELogAuthor)59, text, (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)69, (ELogAuthor)59, text, (ReadOnlySpan<(string, object)>)buffer);
 		if (operationId == OperationId && completed)
 		{
 			CommitActiveHandle(toHandle);
@@ -565,7 +565,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 		buffer[2] = ("TakeOverCamera", takeOverCamera);
 		buffer[3] = ("CameraDetached", CameraDetachedForSequence);
 		buffer[4] = ("HandleData", (PendingHandle ?? ActiveHandle)?.ToString());
-		instance.Info((ELogModule)67, (ELogAuthor)59, "开始播放Ui相机Sequence", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)69, (ELogAuthor)59, "开始播放Ui相机Sequence", (ReadOnlySpan<(string, object)>)buffer);
 		if (GetComponent<UiCameraSequenceComponent>().PlaySequence(sequence, playRate, reverse, originActor, (bool completed) =>
 		{
 			if (operationId == OperationId)
@@ -609,7 +609,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("HandleData", PendingHandle.ToString());
 				buffer[1] = ("OperationId", OperationId);
-				instance.Warn((ELogModule)67, (ELogAuthor)59, "保存BlendIn相机Sequence输出失败，CameraActor无效", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)69, (ELogAuthor)59, "保存BlendIn相机Sequence输出失败，CameraActor无效", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (!uiCameraSequenceHandleData.Refresh(Owner.Model))
 			{
@@ -617,7 +617,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("HandleData", uiCameraSequenceHandleData.ToString());
 				buffer2[1] = ("OperationId", OperationId);
-				instance2.Warn((ELogModule)67, (ELogAuthor)59, "BlendIn相机Sequence输出解析失败", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)69, (ELogAuthor)59, "BlendIn相机Sequence输出解析失败", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -643,7 +643,7 @@ public class UiCameraNormalMode : UiCameraModeBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("OperationId", OperationId);
 			buffer[1] = ("HandleData", PendingHandle?.ToString());
-			instance.Info((ELogModule)67, (ELogAuthor)59, "结束Ui相机Sequence并恢复普通相机挂接", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)69, (ELogAuthor)59, "结束Ui相机Sequence并恢复普通相机挂接", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

@@ -11,15 +11,15 @@ public sealed class MotorFightRefreshCollectionRequest : IMessage<MotorFightRefr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIndexFieldNumber = 2;
+	public const int SubLevelIndexFieldNumber = 8;
 
 	private int subLevelIndex_;
 
-	public const int WaveGroupIndexFieldNumber = 14;
+	public const int WaveGroupIndexFieldNumber = 13;
 
 	private int waveGroupIndex_;
 
-	public const int BossIdFieldNumber = 12;
+	public const int BossIdFieldNumber = 15;
 
 	private int bossId_;
 
@@ -180,18 +180,18 @@ public sealed class MotorFightRefreshCollectionRequest : IMessage<MotorFightRefr
 	{
 		if (SubLevelIndex != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(SubLevelIndex);
-		}
-		if (BossId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(BossId);
 		}
 		if (WaveGroupIndex != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(WaveGroupIndex);
+		}
+		if (BossId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(BossId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class MotorFightRefreshCollectionRequest : IMessage<MotorFightRefr
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 64u:
 				SubLevelIndex = input.ReadInt32();
 				break;
-			case 96u:
-				BossId = input.ReadInt32();
-				break;
-			case 112u:
+			case 104u:
 				WaveGroupIndex = input.ReadInt32();
+				break;
+			case 120u:
+				BossId = input.ReadInt32();
 				break;
 			}
 		}

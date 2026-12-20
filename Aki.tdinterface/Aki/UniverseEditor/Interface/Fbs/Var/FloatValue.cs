@@ -21,11 +21,6 @@ public struct FloatValue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static FloatValue GetRootAsFloatValue(ByteBuffer _bb)
 	{
 		return GetRootAsFloatValue(_bb, default);
@@ -47,53 +42,5 @@ public struct FloatValue : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<FloatValue> CreateFloatValue(FlatBufferBuilder builder, float value = 0f)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddValue(builder, value);
-		return EndFloatValue(builder);
-	}
-
-	public static void StartFloatValue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddValue(FlatBufferBuilder builder, float value)
-	{
-		builder.AddFloat(0, value, 0.0);
-	}
-
-	public static Offset<FloatValue> EndFloatValue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<FloatValue>(builder.EndTable());
-	}
-
-	public FloatValueT UnPack()
-	{
-		FloatValueT floatValueT = new FloatValueT();
-		UnPackTo(floatValueT);
-		return floatValueT;
-	}
-
-	public void UnPackTo(FloatValueT _o)
-	{
-		_o.Value = Value;
-	}
-
-	public static Offset<FloatValue> Pack(FlatBufferBuilder builder, FloatValueT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateFloatValue(builder, _o.Value);
 	}
 }

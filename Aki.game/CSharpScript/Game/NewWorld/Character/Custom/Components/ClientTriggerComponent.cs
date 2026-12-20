@@ -203,12 +203,12 @@ public class ClientTriggerComponent : EntityComponent
 		TriggerComponent component2 = TdUtils.GetComponent<TriggerComponent>(dictionary, (EConfigComponent)27);
 		if (component == null && component2 == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器配置都缺失", new ReadOnlySpan<(string, object)>(("ConfigId", (object)EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器配置都缺失", new ReadOnlySpan<(string, object)>(("ConfigId", (object)EntityConfigId)));
 			return false;
 		}
 		if (component != null && component2 != null && component2.ClientPrePerformance == true)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器预表现配置同时存在", new ReadOnlySpan<(string, object)>(("ConfigId", (object)EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器预表现配置同时存在", new ReadOnlySpan<(string, object)>(("ConfigId", (object)EntityConfigId)));
 			return false;
 		}
 		PawnSensoryInfoComponent component3 = ((EntityComponent)this).Entity.GetComponent<PawnSensoryInfoComponent>();
@@ -265,7 +265,7 @@ public class ClientTriggerComponent : EntityComponent
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)73, "[ClientTriggerComponent] 触发器客户端预表现的情况下，没有拿到TriggerComponentPb的ContextId", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)73, "[ClientTriggerComponent] 触发器客户端预表现的情况下，没有拿到TriggerComponentPb的ContextId", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		return true;
@@ -602,7 +602,7 @@ public class ClientTriggerComponent : EntityComponent
 			List<ActionInfo> list = (isEnter ? Actions : ExitActions);
 			if (list == null)
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)32, "[ClientTriggerComponent] 没有配置触发行为", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)32, "[ClientTriggerComponent] 没有配置触发行为", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -757,15 +757,15 @@ public class ClientTriggerComponent : EntityComponent
 					List<IMatchRoleType>? roleMatchConfig = RoleMatchConfig;
 					if (roleMatchConfig != null && roleMatchConfig.Count > 0)
 					{
-						result = SceneTeamController.Instance.IsMatchRoleOption(RoleMatchConfig);
-						goto IL_0057;
+						result = SceneTeamController.Instance.IsMatchRoleOption(RoleMatchConfig, entity);
+						goto IL_0058;
 					}
 				}
 				result = true;
 			}
 		}
-		goto IL_0057;
-		IL_0057:
+		goto IL_0058;
+		IL_0058:
 		if (IsCheckMatch)
 		{
 			CreatureDataComponent component2 = ((Entity)entity.Entity).GetComponent<CreatureDataComponent>();
@@ -865,11 +865,11 @@ public class ClientTriggerComponent : EntityComponent
 			long? num = ((Entity)target.Entity).GetComponent<CreatureDataComponent>()?.GetCreatureDataId();
 			if ((!num.HasValue || num.GetValueOrDefault() == 0L) ? true : false)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[ClientTriggerComponent] 找不到target对应的CreatureId", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[ClientTriggerComponent] 找不到target对应的CreatureId", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (Actions == null)
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)32, "[ClientTriggerComponent] 没有配置触发行为", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)32, "[ClientTriggerComponent] 没有配置触发行为", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -890,11 +890,11 @@ public class ClientTriggerComponent : EntityComponent
 			long? num = ((Entity)target.Entity).GetComponent<CreatureDataComponent>()?.GetCreatureDataId();
 			if ((!num.HasValue || num.GetValueOrDefault() == 0L) ? true : false)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[ClientTriggerComponent] 找不到target对应的CreatureId", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[ClientTriggerComponent] 找不到target对应的CreatureId", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (ExitActions == null)
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)7, "[ClientTriggerComponent] 没有配置触发行为", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)7, "[ClientTriggerComponent] 没有配置触发行为", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -911,7 +911,7 @@ public class ClientTriggerComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityConfigId", EntityConfigId);
 			buffer[1] = ("QueueSize", ActionGroupQueue.Count);
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[ClientTriggerComponent] 行为组队列已满，丢弃本次待执行行为组", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[ClientTriggerComponent] 行为组队列已满，丢弃本次待执行行为组", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

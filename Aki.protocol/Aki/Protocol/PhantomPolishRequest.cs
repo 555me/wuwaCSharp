@@ -11,7 +11,7 @@ public sealed class PhantomPolishRequest : IMessage<PhantomPolishRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncrIdFieldNumber = 14;
+	public const int IncrIdFieldNumber = 2;
 
 	private int incrId_;
 
@@ -151,15 +151,15 @@ public sealed class PhantomPolishRequest : IMessage<PhantomPolishRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (IncrId != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(IncrId);
+		}
 		if (PhantomMainPropItemId != 0)
 		{
 			output.WriteRawTag((byte)80);
 			output.WriteInt32(PhantomMainPropItemId);
-		}
-		if (IncrId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(IncrId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PhantomPolishRequest : IMessage<PhantomPolishRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 16u:
+				IncrId = input.ReadInt32();
+				break;
 			case 80u:
 				PhantomMainPropItemId = input.ReadInt32();
-				break;
-			case 112u:
-				IncrId = input.ReadInt32();
 				break;
 			}
 		}

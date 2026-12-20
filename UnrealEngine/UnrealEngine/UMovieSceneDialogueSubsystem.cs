@@ -1,6 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
+using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,70 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(560, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 560)]
 public class UMovieSceneDialogueSubsystem : UWorldSubsystem, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 64)]
-	protected ref struct __TryGetAutoTransformByOffsetTime_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FTransform OutTrans;
-
-		[FieldOffset(48)]
-		public float OffsetTime;
-
-		[FieldOffset(52)]
-		public bool bApplyCameraProperties;
-
-		[FieldOffset(53)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 32)]
-	protected ref struct __ShowDialogueAudio_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bShow;
-
-		[FieldOffset(8)]
-		public FString AudioKey;
-
-		[FieldOffset(24)]
-		public int AudioTransitionDuration;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 72)]
-	protected ref struct __ShowDialogue_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bShow;
-
-		[FieldOffset(8)]
-		public byte DialogueID;
-
-		[FieldOffset(32)]
-		public int GuardTime;
-
-		[FieldOffset(36)]
-		public int AudioDelay;
-
-		[FieldOffset(40)]
-		public int AudioTransitionDuration;
-
-		[FieldOffset(44)]
-		public ELanguageAudio LanguageType;
-
-		[FieldOffset(48)]
-		public int AutoPlayDelay;
-
-		[FieldOffset(56)]
-		public byte UnisonIdList;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __GetQteManager_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/SequenceDialogue.MovieSceneDialogueSubsystem";
 
 	private static nint _ClassPtr;
@@ -102,14 +38,6 @@ public class UMovieSceneDialogueSubsystem : UWorldSubsystem, IUnrealUObject, IUn
 	internal static int __PropertyOffset_AutoTransformPropertyTracks;
 
 	private TArray<UMovieScenePropertyTrack>? _AutoTransformPropertyTracks;
-
-	private static nint __TryGetAutoTransformByOffsetTime_NativeFunctionPtr;
-
-	private static nint __ShowDialogueAudio_NativeFunctionPtr;
-
-	private static nint __ShowDialogue_NativeFunctionPtr;
-
-	private static nint __GetQteManager_NativeFunctionPtr;
 
 	public FOnDialogueEvent OnShowDialogue
 	{
@@ -214,61 +142,43 @@ public class UMovieSceneDialogueSubsystem : UWorldSubsystem, IUnrealUObject, IUn
 	{
 	}
 
-	[SkipLocalsInit]
 	public unsafe bool TryGetAutoTransformByOffsetTime(ref FTransform OutTrans, float OffsetTime, bool bApplyCameraProperties = false)
 	{
-		__TryGetAutoTransformByOffsetTime_FunctionParams* ptr = (__TryGetAutoTransformByOffsetTime_FunctionParams*)(((long)stackalloc byte[79] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__TryGetAutoTransformByOffsetTime_NativeFunctionPtr, ptr);
-		ptr->OutTrans = OutTrans;
-		ptr->OffsetTime = OffsetTime;
-		ptr->bApplyCameraProperties = bApplyCameraProperties;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __TryGetAutoTransformByOffsetTime_NativeFunctionPtr, ptr);
-		OutTrans = ptr->OutTrans;
-		return ptr->__Result;
+		ref FTransform reference = ref *(FTransform*)(((long)stackalloc byte[63] + 15L) & -16);
+		reference = OutTrans;
+		bool result = __TryGetAutoTransformByOffsetTime_Internal(NativePtr, ref reference, OffsetTime, bApplyCameraProperties);
+		OutTrans = reference;
+		return result;
 	}
 
-	[SkipLocalsInit]
 	public unsafe void ShowDialogueAudio(bool bShow, string AudioKey, int AudioTransitionDuration)
 	{
-		__ShowDialogueAudio_FunctionParams* ptr = (__ShowDialogueAudio_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ShowDialogueAudio_NativeFunctionPtr, ptr);
-		ptr->bShow = bShow;
-		FString.CopyFrom(&ptr->AudioKey, AudioKey);
-		ptr->AudioTransitionDuration = AudioTransitionDuration;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ShowDialogueAudio_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.DestroyStruct(__ShowDialogueAudio_NativeFunctionPtr, ptr);
+		FString AudioKey2 = FString.AllocTemp(AudioKey);
+		__ShowDialogueAudio_Internal(NativePtr, bShow, in AudioKey2, AudioTransitionDuration);
+		FString.NativeDestruct(&AudioKey2);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void ShowDialogue(bool bShow, in FText DialogueID, int GuardTime, int AudioDelay, int AudioTransitionDuration, ELanguageAudio LanguageType, int AutoPlayDelay, in TArray<int>? UnisonIdList)
+	public void ShowDialogue(bool bShow, in FText DialogueID, int GuardTime, int AudioDelay, int AudioTransitionDuration, ELanguageAudio LanguageType, int AutoPlayDelay, in TArray<int>? UnisonIdList)
 	{
-		__ShowDialogue_FunctionParams* ptr = (__ShowDialogue_FunctionParams*)(((long)stackalloc byte[87] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ShowDialogue_NativeFunctionPtr, ptr);
-		ptr->bShow = bShow;
-		FText.NativeMove(&ptr->DialogueID, (void*)DialogueID.NativePtr);
-		ptr->GuardTime = GuardTime;
-		ptr->AudioDelay = AudioDelay;
-		ptr->AudioTransitionDuration = AudioTransitionDuration;
-		ptr->LanguageType = LanguageType;
-		ptr->AutoPlayDelay = AutoPlayDelay;
-		TArray<int>? obj = UnisonIdList;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->UnisonIdList));
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ShowDialogue_NativeFunctionPtr, ptr);
-		UnisonIdList?.MoveAssign((nint)(&ptr->UnisonIdList));
-		UnrealReflectionUtils.DestroyStruct(__ShowDialogue_NativeFunctionPtr, ptr);
+		__ShowDialogue_Internal(NativePtr, bShow, DialogueID?.NativePtr ?? IntPtr.Zero, GuardTime, AudioDelay, AudioTransitionDuration, LanguageType, AutoPlayDelay, (UnisonIdList ?? new TArray<int>()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe UMovieSceneQteManager? GetQteManager()
+	public UMovieSceneQteManager? GetQteManager()
 	{
-		__GetQteManager_FunctionParams* ptr = (__GetQteManager_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetQteManager_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetQteManager_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UMovieSceneQteManager>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UMovieSceneQteManager>(__GetQteManager_Internal(NativePtr));
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __TryGetAutoTransformByOffsetTime_Internal(nint @this, ref FTransform OutTrans, float OffsetTime, bool bApplyCameraProperties);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ShowDialogueAudio_Internal(nint @this, bool bShow, in FString AudioKey, int AudioTransitionDuration);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ShowDialogue_Internal(nint @this, bool bShow, nint DialogueID, int GuardTime, int AudioDelay, int AudioTransitionDuration, ELanguageAudio LanguageType, int AutoPlayDelay, nint UnisonIdList);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetQteManager_Internal(nint @this);
 
 	static UMovieSceneDialogueSubsystem()
 	{

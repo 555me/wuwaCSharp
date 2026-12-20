@@ -11,11 +11,11 @@ public sealed class TrapDefenseAuxiliaryBranchRequest : IMessage<TrapDefenseAuxi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
-	public const int BranchFieldNumber = 14;
+	public const int BranchFieldNumber = 15;
 
 	private int branch_;
 
@@ -153,12 +153,12 @@ public sealed class TrapDefenseAuxiliaryBranchRequest : IMessage<TrapDefenseAuxi
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Id);
 		}
 		if (Branch != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Branch);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TrapDefenseAuxiliaryBranchRequest : IMessage<TrapDefenseAuxi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 56u:
 				Id = input.ReadInt32();
 				break;
-			case 112u:
+			case 120u:
 				Branch = input.ReadInt32();
 				break;
 			}

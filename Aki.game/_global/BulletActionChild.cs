@@ -68,7 +68,7 @@ public class BulletActionChild : BulletActionBase
 			}
 			if (bulletDataChild.Delay < 0f)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "子弹Delay为负数！", new ReadOnlySpan<(string, object)>(("Bullet", (object)BulletInfo.BulletRowName)));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "子弹Delay为负数！", new ReadOnlySpan<(string, object)>(("Bullet", (object)BulletInfo.BulletRowName)));
 			}
 			if (BulletInfo.LiveTime < bulletDataChild.Delay * (float)TimeUtil.Instance.InverseMillisecond + (float)ChildInfo.HaveSummonedBulletNumber[index] * bulletDataChild.Interval * (float)TimeUtil.Instance.InverseMillisecond)
 			{

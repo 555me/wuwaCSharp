@@ -25,15 +25,13 @@ public class LguiUtil : Singleton
 
 		public AsyncUniTaskMethodBuilder<AActor> _003C_003Et__builder;
 
-		public UUIItem parent;
-
 		public UWorld world;
 
-		public LguiUtil _003C_003E4__this;
+		public string path;
+
+		public UUIItem parent;
 
 		public string memoryTag;
-
-		public string path;
 
 		public EResourceLoadPriority priority;
 
@@ -41,48 +39,32 @@ public class LguiUtil : Singleton
 
 		private void MoveNext()
 		{
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009f: Expected I4, but got Unknown
-			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			LguiUtil lguiUtil = _003C_003E4__this;
 			AActor result;
 			try
 			{
 				Awaiter<AActor> val;
 				if (num != 0)
 				{
-					UUIItem parent = this.parent;
-					UWorld world = this.world;
-					string realMemoryTag = lguiUtil.GetRootActorMemoryTag(parent, memoryTag);
 					if (world == null)
 					{
 						world = GlobalData.World;
 					}
 					CustomPromise<AActor?> promise = new CustomPromise<AActor>();
-					bool hasParent = parent != null;
-					ResourceSystem.Instance.LoadAsync<UPrefabAsset>(path, (Action<UPrefabAsset, string>)((UPrefabAsset? val3, string path) =>
+					LguiPrefabManager.Instance.LoadPrefabAsync(path, parent, (AActor? actor, string _, ELguiLoadResultType _) =>
 					{
-						if (hasParent && !((UnrealObject)parent).IsValid())
-						{
-							Log.Instance.Warn((ELogModule)165, (ELogAuthor)44, "加载预制体回来后父节点已销毁", new ReadOnlySpan<(string, object)>(("path", (object)path)));
-							promise.SetResult((AActor)null);
-						}
-						else
-						{
-							AActor val2 = ULGUIBPLibrary.LoadPrefabWithAsset((UObject)(object)world, val3, (USceneComponent)(object)parent);
-							SetRootActorMemoryTag(val2, realMemoryTag);
-							promise.SetResult(val2);
-						}
-					}), (int)priority, realMemoryTag);
+						promise.SetResult(actor);
+					}, memoryTag, priority, world);
 					val = promise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -340,12 +322,11 @@ public class LguiUtil : Singleton
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		_003CLoadPrefabByAsync_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<AActor>.Create();
-		obj._003C_003E4__this = this;
 		obj.path = path;
 		obj.parent = parent;
 		obj.world = world;
@@ -544,12 +525,12 @@ public class LguiUtil : Singleton
 	{
 		if (uiText == null || !((UnrealObject)uiText).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "替换富文本时，UiText已经失效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "替换富文本时，UiText已经失效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!uiText.GetRichText())
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "替换富文本图标失败，因为此文本不是富文本", new ReadOnlySpan<(string, object)>(("uiText", (object)uiText.GetText())));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "替换富文本图标失败，因为此文本不是富文本", new ReadOnlySpan<(string, object)>(("uiText", (object)uiText.GetText())));
 			return;
 		}
 		string text = uiText.GetText();
@@ -715,14 +696,14 @@ public class LguiUtil : Singleton
 		Nullable pcKeyConfigById = InputSettingsConfig.Instance.GetPcKeyConfigById(pcKeyId);
 		if (!pcKeyConfigById.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "找不到对应Pc按键配置", new ReadOnlySpan<(string, object)>(("pcKeyId", (object)pcKeyId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "找不到对应Pc按键配置", new ReadOnlySpan<(string, object)>(("pcKeyId", (object)pcKeyId)));
 			return null;
 		}
 		PcKey value = pcKeyConfigById.Value;
 		string pcKeyIconPathByCurrentPlatform = InputKeyUtils.GetPcKeyIconPathByCurrentPlatform(value.KeyName);
 		if (StringUtils.IsEmpty(pcKeyIconPathByCurrentPlatform))
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "按键配置了空的图标路径", new ReadOnlySpan<(string, object)>(("pcKeyId", (object)pcKeyId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "按键配置了空的图标路径", new ReadOnlySpan<(string, object)>(("pcKeyId", (object)pcKeyId)));
 			return null;
 		}
 		string newValue = "<texture=" + pcKeyIconPathByCurrentPlatform + ">";
@@ -736,14 +717,14 @@ public class LguiUtil : Singleton
 		Nullable gamepadKeyConfigById = InputSettingsConfig.Instance.GetGamepadKeyConfigById(gamepadKeyId);
 		if (!gamepadKeyConfigById.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "找不到对应Gamepad按键配置", new ReadOnlySpan<(string, object)>(("gamepadKeyId", (object)gamepadKeyId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "找不到对应Gamepad按键配置", new ReadOnlySpan<(string, object)>(("gamepadKeyId", (object)gamepadKeyId)));
 			return null;
 		}
 		GamepadKey value = gamepadKeyConfigById.Value;
 		string keyIconPath = value.KeyIconPath;
 		if (StringUtils.IsEmpty(keyIconPath))
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "按键配置了空的图标路径", new ReadOnlySpan<(string, object)>(("gamepadKeyId", (object)gamepadKeyId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "按键配置了空的图标路径", new ReadOnlySpan<(string, object)>(("gamepadKeyId", (object)gamepadKeyId)));
 			return null;
 		}
 		string newValue = "<texture=" + keyIconPath + ">";
@@ -757,7 +738,7 @@ public class LguiUtil : Singleton
 		Nullable skillConfigById = RoleSkillConfig.Instance.GetSkillConfigById(skillId);
 		if (!skillConfigById.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "找不到对应技能", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "找不到对应技能", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
 			return null;
 		}
 		Skill value = skillConfigById.Value;
@@ -765,7 +746,7 @@ public class LguiUtil : Singleton
 		string newValue = "<texture=" + icon + ">";
 		if (StringUtils.IsEmpty(icon))
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "技能配置了空的图标路径", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "技能配置了空的图标路径", new ReadOnlySpan<(string, object)>(("skillId", (object)skillId)));
 			return null;
 		}
 		return inString.Replace(replaceString, newValue);
@@ -776,17 +757,39 @@ public class LguiUtil : Singleton
 		InputActionBinding actionBindingByConfigId = InputSettingsManager.Instance.GetActionBindingByConfigId(actionId);
 		if (actionBindingByConfigId == null)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "找不到对应ActionBinding", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "找不到对应ActionBinding", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
 			return null;
 		}
-		string text = InputSettingsManager.Instance.CheckGetActionKeyIconPath(actionBindingByConfigId);
-		if (StringUtils.IsEmpty(text))
+		string actionName = actionBindingByConfigId.GetActionName();
+		if (actionName == null || StringUtils.IsEmpty(actionName))
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "Action配置了空的图标路径", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "ActionBinding没有对应的ActionName", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
 			return null;
 		}
-		string newValue = "<texture=" + text + ">";
-		return inString.Replace(replaceString, newValue);
+		InputKeyDisplayData inputKeyDisplayData = new InputKeyDisplayData();
+		if (!InputSettingsManager.Instance.GetActionKeyDisplayData(inputKeyDisplayData, actionName))
+		{
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "ActionName没有配置按键绑定", new ReadOnlySpan<(string, object)>(("actionName", (object)actionName)));
+			return null;
+		}
+		string[] displayKeyIconPathList = inputKeyDisplayData.GetDisplayKeyIconPathList();
+		if (displayKeyIconPathList == null || displayKeyIconPathList.Length == 0)
+		{
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "ActionName没有配置图标路径", new ReadOnlySpan<(string, object)>(("actionName", (object)actionName)));
+			return null;
+		}
+		string[] array = new string[displayKeyIconPathList.Length];
+		for (int i = 0; i < displayKeyIconPathList.Length; i++)
+		{
+			string text = displayKeyIconPathList[i];
+			if (StringUtils.IsEmpty(text))
+			{
+				Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "ActionName配置了空的图标路径", new ReadOnlySpan<(string, object)>(("actionName", (object)actionName)));
+				return null;
+			}
+			array[i] = "<texture=" + text + ">";
+		}
+		return inString.Replace(replaceString, string.Join('+', array));
 	}
 
 	private string? ReplaceExploreIcon(string inString, string replaceString, int phantomSkillId)
@@ -796,14 +799,14 @@ public class LguiUtil : Singleton
 		Nullable exploreDataBySkillId = RouletteModel.Instance.GetExploreDataBySkillId(phantomSkillId);
 		if (!exploreDataBySkillId.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "找不到对应探索幻象", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomSkillId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "找不到对应探索幻象", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomSkillId)));
 			return null;
 		}
 		ExploreTools value = exploreDataBySkillId.Value;
 		string battleViewIcon = value.BattleViewIcon;
 		if (StringUtils.IsEmpty(battleViewIcon))
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "探索幻象图标路径为空", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomSkillId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "探索幻象图标路径为空", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomSkillId)));
 			return null;
 		}
 		string newValue = "<texture=" + battleViewIcon + ">";
@@ -817,20 +820,20 @@ public class LguiUtil : Singleton
 		PhantomBattleInstance phantomInstanceByItemId = PhantomBattleModel.Instance.GetPhantomInstanceByItemId(phantomId);
 		if (phantomInstanceByItemId == null)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "找不到对应战斗幻象", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "找不到对应战斗幻象", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomId)));
 			return null;
 		}
 		Nullable phantomSkillInfoByLevel = phantomInstanceByItemId.GetPhantomSkillInfoByLevel();
 		if (!phantomSkillInfoByLevel.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "找不到对应战斗幻象技能", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "找不到对应战斗幻象技能", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomId)));
 			return null;
 		}
 		PhantomSkill value = phantomSkillInfoByLevel.Value;
 		string battleViewIcon = value.BattleViewIcon;
 		if (StringUtils.IsEmpty(battleViewIcon))
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "战斗幻象图标路径为空", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "战斗幻象图标路径为空", new ReadOnlySpan<(string, object)>(("phantomId", (object)phantomId)));
 			return null;
 		}
 		string newValue = "<texture=" + battleViewIcon + ">";
@@ -846,7 +849,7 @@ public class LguiUtil : Singleton
 		Nullable platformIconConfig = InputSettingsConfig.Instance.GetPlatformIconConfig(iconId);
 		if (!platformIconConfig.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "找不到对应多端平台图标配置", new ReadOnlySpan<(string, object)>(("iconId", (object)iconId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "找不到对应多端平台图标配置", new ReadOnlySpan<(string, object)>(("iconId", (object)iconId)));
 			return null;
 		}
 		PlatformIcon value = platformIconConfig.Value;
@@ -858,7 +861,7 @@ public class LguiUtil : Singleton
 		}
 		if (StringUtils.IsEmpty(text))
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "多端图标路径为空", new ReadOnlySpan<(string, object)>(("iconId", (object)iconId)));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "多端图标路径为空", new ReadOnlySpan<(string, object)>(("iconId", (object)iconId)));
 			return null;
 		}
 		string newValue = "<texture=" + text + ">";
@@ -902,60 +905,40 @@ public class LguiUtil : Singleton
 	public void LoadAndSetText(UUIText text, string content, string[] prefabs, Action<AActor[]> callback, string memoryTag = "js_undefined")
 	{
 		ClearAttachChildren((UUIItem)(object)text);
-		AActor[] callbackParameter = new AActor[prefabs.Length];
-		UPrefabAsset[] prefabAssets = new UPrefabAsset[prefabs.Length];
-		string realMemoryTag = GetRootActorMemoryTag((UUIItem?)(object)text, memoryTag);
-		int loadedNum = 0;
-		for (int i = 0; i < prefabs.Length; i++)
+		LguiPrefabManager.Instance.LoadPrefabsAsync(prefabs, (UUIItem?)(object)text, (AActor?[] actors) =>
 		{
-			string text2 = prefabs[i];
-			int currentIndex = i;
-			ResourceSystem.Instance.LoadAsync<UPrefabAsset>(text2, (Action<UPrefabAsset, string>)((UPrefabAsset? asset, string path) =>
+			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			if (((UnrealObject)text).IsValid())
 			{
-				//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-				//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-				//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-				prefabAssets[currentIndex] = asset;
-				int num = loadedNum;
-				loadedNum = num + 1;
-				if (loadedNum >= prefabs.Length)
+				AActor[] array = new AActor[actors.Length];
+				for (int i = 0; i < actors.Length; i++)
 				{
-					if (!((UnrealObject)text).IsValid())
+					AActor val = actors[i];
+					UActorComponent obj = ((val != null) ? val.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIItem.StaticClass())) : null);
+					UUIItem val2 = (UUIItem)(object)((obj is UUIItem) ? obj : null);
+					if (val2 != null)
 					{
-						Log.Instance.Warn((ELogModule)165, (ELogAuthor)44, "加载预制体回来后text节点已销毁", new ReadOnlySpan<(string, object)>(("prefabs", (object)string.Join(",", prefabs))));
-					}
-					else
-					{
-						for (int j = 0; j < prefabAssets.Length; j++)
-						{
-							UPrefabAsset val = prefabAssets[j];
-							AActor val2 = ULGUIBPLibrary.LoadPrefabWithAsset((UObject)(object)GlobalData.World, val, (USceneComponent)(object)text);
-							SetRootActorMemoryTag(val2, realMemoryTag);
-							UActorComponent componentByClass = val2.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIItem.StaticClass()));
-							UUIItem val3 = (UUIItem)(object)((componentByClass is UUIItem) ? componentByClass : null);
-							if (val3 != null)
-							{
-								val3.SetPivot(FVector2D.ZeroVector);
-								callbackParameter[j] = val2;
-							}
-						}
-						text.SetText(content, true);
-						callback?.Invoke(callbackParameter);
+						val2.SetPivot(FVector2D.ZeroVector);
+						array[i] = val;
 					}
 				}
-			}), 100, realMemoryTag);
-		}
+				text.SetText(content, true);
+				callback?.Invoke(array);
+			}
+		}, memoryTag, (EResourceLoadPriority)100);
 	}
 
 	public void SetActorIsPermanent(AActor? actor, bool isPermanent, bool hasChild)
 	{
 		if (actor == null)
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "无缝切换传入Actor异常,Actor为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "无缝切换传入Actor异常,Actor为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)165, (ELogAuthor)10, "无缝切换传入Actor异常,Actor IsValid", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)168, (ELogAuthor)10, "无缝切换传入Actor异常,Actor IsValid", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1256,6 +1239,29 @@ public class LguiUtil : Singleton
 			0 => (LTweenEase)0, 
 			_ => (LTweenEase)0, 
 		};
+	}
+
+	public void SetTextureFillViewUV(UUITexture textureWidget, float widgetWidth, float widgetHeight, float viewWidth, float viewHeight)
+	{
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		UTexture texture = ((UUITextureBase)textureWidget).GetTexture();
+		UTexture2D val = (UTexture2D)(object)((texture is UTexture2D) ? texture : null);
+		if (val == null)
+		{
+			return;
+		}
+		float num = val.Blueprint_GetSizeX();
+		float num2 = val.Blueprint_GetSizeY();
+		if (!(num <= 0f) && !(num2 <= 0f))
+		{
+			float num3 = Math.Max(viewWidth / num, viewHeight / num2);
+			if (!(num3 <= 0f))
+			{
+				float num4 = widgetWidth / num3 / num;
+				float num5 = widgetHeight / num3 / num2;
+				textureWidget.SetUVRect(new FVector4((1f - num4) / 2f, (1f - num5) / 2f, num4, num5));
+			}
+		}
 	}
 
 	public static void CreateStaticDefaultValue()

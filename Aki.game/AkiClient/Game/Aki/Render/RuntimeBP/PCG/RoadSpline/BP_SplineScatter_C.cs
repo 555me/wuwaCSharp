@@ -10,7 +10,7 @@ namespace AkiClient.Game.Aki.Render.RuntimeBP.PCG.RoadSpline;
 
 [UnrealObjectPath("/Game/Aki/Render/RuntimeBP/PCG/RoadSpline/BP_SplineScatter.BP_SplineScatter_C")]
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
-public class BP_SplineScatter_C : AKuroEditorTickActor, IUnrealUObject, IUnrealObject
+public class BP_SplineScatter_C : AKuroFlowerRoad, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 2)]
 	protected ref struct __IsEditor_FunctionParams
@@ -20,14 +20,14 @@ public class BP_SplineScatter_C : AKuroEditorTickActor, IUnrealUObject, IUnrealO
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __EditorTick_FunctionParams
+	protected ref struct __ReceiveTick_FunctionParams
 	{
 		[FieldOffset(0)]
 		public float DeltaSeconds;
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __ReceiveTick_FunctionParams
+	protected ref struct __EditorTick_FunctionParams
 	{
 		[FieldOffset(0)]
 		public float DeltaSeconds;
@@ -54,6 +54,10 @@ public class BP_SplineScatter_C : AKuroEditorTickActor, IUnrealUObject, IUnrealO
 	internal static int __PropertyOffset_CustomTime;
 
 	internal static int __PropertyOffset_ScatterCount;
+
+	internal static int __PropertyOffset_ScatterAssetsComponent;
+
+	private TMap<UStaticMesh, UInstancedStaticMeshComponent>? _ScatterAssetsComponent;
 
 	internal static int __PropertyOffset_Tick;
 
@@ -133,9 +137,9 @@ public class BP_SplineScatter_C : AKuroEditorTickActor, IUnrealUObject, IUnrealO
 
 	private static nint __ReceiveBeginPlay_NativeFunctionPtr;
 
-	private static nint __EditorTick_NativeFunctionPtr;
-
 	private static nint __ReceiveTick_NativeFunctionPtr;
+
+	private static nint __EditorTick_NativeFunctionPtr;
 
 	public unsafe USplineComponent? Spline
 	{
@@ -230,6 +234,19 @@ public class BP_SplineScatter_C : AKuroEditorTickActor, IUnrealUObject, IUnrealO
 		set
 		{
 			*(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_ScatterCount) = value;
+		}
+	}
+
+	public TMap<UStaticMesh, UInstancedStaticMeshComponent> ScatterAssetsComponent
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _ScatterAssetsComponent ?? (_ScatterAssetsComponent = new TMap<UStaticMesh, UInstancedStaticMeshComponent>(((UnrealObject)this).NativePtr + __PropertyOffset_ScatterAssetsComponent, (UnrealObject)(object)this));
+		}
+		set
+		{
+			TMapExtensions.CopyAssign<UStaticMesh, UInstancedStaticMeshComponent>(ScatterAssetsComponent, value);
 		}
 	}
 
@@ -648,26 +665,6 @@ public class BP_SplineScatter_C : AKuroEditorTickActor, IUnrealUObject, IUnrealO
 	}
 
 	[SkipLocalsInit]
-	public unsafe override void EditorTick(float DeltaSeconds)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		__EditorTick_FunctionParams* ptr = (__EditorTick_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__EditorTick_NativeFunctionPtr), (void*)ptr, 1);
-		ptr->DeltaSeconds = DeltaSeconds;
-		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __EditorTick_NativeFunctionPtr, (void*)ptr);
-	}
-
-	[SkipLocalsInit]
-	protected unsafe virtual void EditorTick_Implementation(float DeltaSeconds)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		__EditorTick_FunctionParams* ptr = (__EditorTick_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__EditorTick_NativeFunctionPtr), (void*)ptr, 1);
-		ptr->DeltaSeconds = DeltaSeconds;
-		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __EditorTick_NativeFunctionPtr, (void*)ptr);
-	}
-
-	[SkipLocalsInit]
 	public unsafe override void ReceiveTick(float DeltaSeconds)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
@@ -685,6 +682,26 @@ public class BP_SplineScatter_C : AKuroEditorTickActor, IUnrealUObject, IUnrealO
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__ReceiveTick_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->DeltaSeconds = DeltaSeconds;
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __ReceiveTick_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	public unsafe override void EditorTick(float DeltaSeconds)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__EditorTick_FunctionParams* ptr = (__EditorTick_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__EditorTick_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->DeltaSeconds = DeltaSeconds;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __EditorTick_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	protected unsafe virtual void EditorTick_Implementation(float DeltaSeconds)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__EditorTick_FunctionParams* ptr = (__EditorTick_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__EditorTick_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->DeltaSeconds = DeltaSeconds;
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __EditorTick_NativeFunctionPtr, (void*)ptr);
 	}
 
 	protected BP_SplineScatter_C(nint NativeObjectPtr)

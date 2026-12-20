@@ -11,11 +11,11 @@ public sealed class SummonRandomRequest : IMessage<SummonRandomRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SummonerIdFieldNumber = 15;
+	public const int SummonerIdFieldNumber = 14;
 
 	private long summonerId_;
 
-	public const int SummonInfoFieldNumber = 8;
+	public const int SummonInfoFieldNumber = 9;
 
 	private RandomSummonRequestInfo summonInfo_;
 
@@ -153,12 +153,12 @@ public sealed class SummonRandomRequest : IMessage<SummonRandomRequest>, IMessag
 	{
 		if (summonInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)SummonInfo);
 		}
 		if (SummonerId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(SummonerId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class SummonRandomRequest : IMessage<SummonRandomRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 74u:
 				if (summonInfo_ == null)
 				{
 					SummonInfo = new RandomSummonRequestInfo();
 				}
 				input.ReadMessage((IMessage)(object)SummonInfo);
 				break;
-			case 120u:
+			case 112u:
 				SummonerId = input.ReadInt64();
 				break;
 			}

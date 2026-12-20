@@ -157,7 +157,7 @@ public class RoguelikeAchievementView(UiViewInfo info) : UiViewBase(info)
 						}
 						Log instance2 = Log.Instance;
 						value = rogueSeasonConfigById.Value;
-						instance2.Error((ELogModule)217, (ELogAuthor)59, "RoguelikeAchievementView成就id无效", new ReadOnlySpan<(string, object)>(("AchievementId", (object)value.Achievement.ToString())));
+						instance2.Error((ELogModule)220, (ELogAuthor)59, "RoguelikeAchievementView成就id无效", new ReadOnlySpan<(string, object)>(("AchievementId", (object)value.Achievement.ToString())));
 					}
 					goto end_IL_000e;
 				}

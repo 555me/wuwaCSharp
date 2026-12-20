@@ -74,7 +74,7 @@ public class OpenSystemConfirmBox : OpenSystemBase
 					if (QuestNewModel.Instance.IsInFocusMode())
 					{
 						int curFocusQuestId = QuestNewModel.Instance.GetCurFocusQuestId();
-						Log.Instance.Warn((ELogModule)104, (ELogAuthor)19, "OpenSystemConfirmBox.已经在专注模式中了", new ReadOnlySpan<(string, object)>(("focusQuestId", (object)curFocusQuestId)));
+						Log.Instance.Warn((ELogModule)106, (ELogAuthor)19, "OpenSystemConfirmBox.已经在专注模式中了", new ReadOnlySpan<(string, object)>(("focusQuestId", (object)curFocusQuestId)));
 						result = false;
 					}
 					else
@@ -88,7 +88,7 @@ public class OpenSystemConfirmBox : OpenSystemBase
 							};
 							goto IL_0139;
 						}
-						Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "OpenSystemConfirmBox.上下文中拿不到任务Id,不是从任务中调用的", new ReadOnlySpan<(string, object)>(("context", (object)context.Type)));
+						Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "OpenSystemConfirmBox.上下文中拿不到任务Id,不是从任务中调用的", new ReadOnlySpan<(string, object)>(("context", (object)context.Type)));
 						result = false;
 					}
 				}

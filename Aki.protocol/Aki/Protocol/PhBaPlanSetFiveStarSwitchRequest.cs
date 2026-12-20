@@ -11,7 +11,7 @@ public sealed class PhBaPlanSetFiveStarSwitchRequest : IMessage<PhBaPlanSetFiveS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OpenFieldNumber = 7;
+	public const int OpenFieldNumber = 15;
 
 	private bool open_;
 
@@ -126,7 +126,7 @@ public sealed class PhBaPlanSetFiveStarSwitchRequest : IMessage<PhBaPlanSetFiveS
 	{
 		if (Open)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(Open);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhBaPlanSetFiveStarSwitchRequest : IMessage<PhBaPlanSetFiveS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

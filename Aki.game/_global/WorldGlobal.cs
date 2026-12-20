@@ -91,7 +91,7 @@ public class WorldGlobal : IStaticVariableResetter
 		Nullable akiMapSourceConfig = WorldMapConfig.Instance.GetAkiMapSourceConfig(id);
 		if (!akiMapSourceConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[WorldGlobal.LoadFromMap] 不存在Id:的AkiMapSourceConfig。", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[WorldGlobal.LoadFromMap] 不存在Id:的AkiMapSourceConfig。", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return;
 		}
 		AkiMapSource value = akiMapSourceConfig.Value;
@@ -359,7 +359,7 @@ public class WorldGlobal : IStaticVariableResetter
 	{
 		if (GlobalData.World == null || !((UnrealObject)GlobalData.World).IsValid())
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "加载地图失败，因为World为空。", new ReadOnlySpan<(string, object)>(("MapName", (object)mapName)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "加载地图失败，因为World为空。", new ReadOnlySpan<(string, object)>(("MapName", (object)mapName)));
 		}
 		else if (!(GameModeModel.Instance.MapPath != mapName))
 		{
@@ -370,7 +370,7 @@ public class WorldGlobal : IStaticVariableResetter
 
 	private static void LoadSubLevel(int linkId, FName levelName, ULevelStreaming? level)
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "LoadStream完成。", new ReadOnlySpan<(string, object)>(("LevelName", (object)((object)levelName/*cast due to constrained. prefix*/).ToString())));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "LoadStream完成。", new ReadOnlySpan<(string, object)>(("LevelName", (object)((object)levelName/*cast due to constrained. prefix*/).ToString())));
 		if (GlobalData.World != null && ((UnrealObject)GlobalData.World).IsValid())
 		{
 			SubLevelController.Instance.OnLoadSubLevel(linkId, ((object)levelName/*cast due to constrained. prefix*/).ToString(), level);
@@ -383,7 +383,7 @@ public class WorldGlobal : IStaticVariableResetter
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("LinkId", linkId);
 		buffer[1] = ("LevelName", ((object)levelName/*cast due to constrained. prefix*/).ToString());
-		instance.Info((ELogModule)81, (ELogAuthor)3, "UnLoadStream完成。", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)3, "UnLoadStream完成。", (ReadOnlySpan<(string, object)>)buffer);
 		if (GlobalData.World != null && ((UnrealObject)GlobalData.World).IsValid())
 		{
 			SubLevelController.Instance.OnUnLoadSubLevel(linkId, ((object)levelName/*cast due to constrained. prefix*/).ToString());

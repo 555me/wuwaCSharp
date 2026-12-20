@@ -31,7 +31,7 @@ public class InventoryGiftController : UiControllerBase
 		}
 		int count2 = commonItemData.GetCount();
 		int remainCount = count2 - count;
-		Net.Instance.Call((ERequestMessageId)25405, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17468, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -42,7 +42,7 @@ public class InventoryGiftController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25639);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18369);
 				}
 				else
 				{
@@ -70,7 +70,7 @@ public class InventoryGiftController : UiControllerBase
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		GiftPackPreviewRequest val = GiftPackPreviewRequest.Create();
 		val.GiftPackId = giftConfig.Id;
-		Net.Instance.Call((ERequestMessageId)29403, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22449, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -139,12 +139,12 @@ public class InventoryGiftController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18287, (Action<IMessage, CallbackStatus>)ItemGiftUseNotify);
+		Net.Instance.Register((ENotifyMessageId)27892, (Action<IMessage, CallbackStatus>)ItemGiftUseNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18287);
+		Net.Instance.UnRegister((ENotifyMessageId)27892);
 	}
 
 	public void ItemGiftUseNotify(IMessage? msg, CallbackStatus? status)

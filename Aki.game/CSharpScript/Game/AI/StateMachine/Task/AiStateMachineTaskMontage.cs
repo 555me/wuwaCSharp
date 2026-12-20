@@ -33,6 +33,8 @@ public class AiStateMachineTaskMontage : AiStateMachineTask, IAiTaskMontage
 
 	private int MontageHash = -1;
 
+	private bool MontageHashComputed;
+
 	private float PredictEndDuration = -1f;
 
 	public bool Playing { get; set; }
@@ -60,7 +62,7 @@ public class AiStateMachineTaskMontage : AiStateMachineTask, IAiTaskMontage
 	{
 		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011c: Invalid comparison between Unknown and I4
-		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0279: Unknown result type (might be due to invalid IL or missing references)
 		if (Node?.MontageComponent == null)
 		{
 			CombatLog.Instance.Error(CombatLog.EDebugModule.StateMachineNew, Node?.Entity, "注册蒙太奇到ForcePushMontageSet失败，Node或Node的蒙太奇组件不存在", ("MontageName", (object)MontageName));
@@ -112,21 +114,24 @@ public class AiStateMachineTaskMontage : AiStateMachineTask, IAiTaskMontage
 				instance2.Error(CombatLog.EDebugModule.StateMachineNew, entity2, "MontageTask替换配置错误，替换配置不生效", buffer2);
 			}
 		}
-		string montagePathByName = Node.MontageComponent.GetMontagePathByName(MontageName);
-		if (!string.IsNullOrEmpty(montagePathByName))
-		{
-			MontageHash = UGASBPLibrary.FnvHash(montagePathByName);
-		}
-		else
-		{
-			MontageHash = -1;
-			CombatLog.Instance.Warn(CombatLog.EDebugModule.StateMachineNew, Node?.Entity, "MontageTask获取蒙太奇HashID失败", ("MontageName", (object)MontageName));
-		}
 		return true;
 	}
 
 	public override void OnEnter(long? contextId = null)
 	{
+		if (!MontageHashComputed)
+		{
+			MontageHashComputed = true;
+			string text = Node?.MontageComponent?.GetMontagePathByName(MontageName);
+			if (!string.IsNullOrEmpty(text))
+			{
+				MontageHash = UGASBPLibrary.FnvHash(text);
+			}
+			else
+			{
+				MontageHash = -1;
+			}
+		}
 		if (ForcePush2Server && !ForcePushRegistered)
 		{
 			Node.MontageComponent.AddForcePushMontage(MontageName);

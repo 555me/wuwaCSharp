@@ -22,7 +22,7 @@ public class LevelEventTeleportDungeon : LevelEventBase
 
 	protected override void ExecuteInGm(ActionParams inParams, GeneralContext context, int? actionId = null)
 	{
-		Log.Instance.Info((ELogModule)103, (ELogAuthor)37, "[LevelEventTeleportDungeon]ExecuteInGm", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)105, (ELogAuthor)37, "[LevelEventTeleportDungeon]ExecuteInGm", default(ReadOnlySpan<(string, object)>));
 		FinishExecute(value: true);
 	}
 

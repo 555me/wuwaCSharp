@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -9,376 +8,9 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroComponent.KuroSceneItemMoveComponent")]
-[UnrealStructLayout(832, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 832)]
+[UnrealStructLayout(848, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 848)]
 public class UKuroSceneItemMoveComponent : UMovementComponent, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 32)]
-	protected ref struct __UpdateSplineMoveDistanceByPosition_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVectorDouble NewPosition;
-
-		[FieldOffset(24)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __UpdateSplineMoveDistance_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float NewDistanceAloneSpline;
-
-		[FieldOffset(4)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __UpdateDynamicSpeedSplineMoveParams_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float CurrentSpeed;
-
-		[FieldOffset(4)]
-		public float Acceleration;
-
-		[FieldOffset(8)]
-		public float TargetSpeed;
-
-		[FieldOffset(12)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __SwitchTrackTarget_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint NewTargetActor;
-
-		[FieldOffset(8)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 3)]
-	protected ref struct __StopRotate_FunctionParams
-	{
-		[FieldOffset(0)]
-		public EKuroSceneItemStopRotateMethod StopMethod;
-
-		[FieldOffset(1)]
-		public bool bBroadcastRotateStopCallback;
-
-		[FieldOffset(2)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 2)]
-	protected ref struct __StopAllMove_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bBroadcastStopCallback;
-
-		[FieldOffset(1)]
-		public bool bBroadcastIndexCallback;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 32)]
-	protected ref struct __StartTrackMove_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint TargetActor;
-
-		[FieldOffset(8)]
-		public float MoveSpeed;
-
-		[FieldOffset(12)]
-		public FRotator InitRotatorOffset;
-
-		[FieldOffset(24)]
-		public float angleSpeed;
-
-		[FieldOffset(28)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __StartRotate_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 40)]
-	protected ref struct __StartMoveWithSplineAtDynamicSpeed_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint SplineComponent;
-
-		[FieldOffset(8)]
-		public int MaxMoveTimes;
-
-		[FieldOffset(12)]
-		public bool Cycle;
-
-		[FieldOffset(13)]
-		public bool KeepLookAt;
-
-		[FieldOffset(16)]
-		public float InitSpeed;
-
-		[FieldOffset(20)]
-		public float Acceleration;
-
-		[FieldOffset(24)]
-		public float TargetSpeed;
-
-		[FieldOffset(28)]
-		public float StartDis;
-
-		[FieldOffset(32)]
-		public float EndDis;
-
-		[FieldOffset(36)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 40)]
-	protected ref struct __StartMoveWithSplineAtConstantTime_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint SplineComponent;
-
-		[FieldOffset(8)]
-		public bool Repeat;
-
-		[FieldOffset(9)]
-		public bool Cycle;
-
-		[FieldOffset(10)]
-		public bool KeepLookAt;
-
-		[FieldOffset(12)]
-		public float TimeSec;
-
-		[FieldOffset(16)]
-		public nint TimeDisCurve;
-
-		[FieldOffset(24)]
-		public float StartTimeOffset;
-
-		[FieldOffset(28)]
-		public float StartDis;
-
-		[FieldOffset(32)]
-		public float EndDis;
-
-		[FieldOffset(36)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetTickingRotateEnable_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bEnabled;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetTickingMoveEnable_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bEnabled;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetMaxDeltaDegreePerSecondForUpdatingLookAt_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float MaxDegreePerSecond;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetGroupsToIgnoreMask_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte GroupMask;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetGroupsToAvoidMask_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte GroupMask;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetEnableDebugForMove_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool Enable;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetAvoidanceGroupMask_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte GroupMask;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetAvoidanceEnabled_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bEnable;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __Kuro_SetGravityDirect_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVector InGravityDirect;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __Kuro_GetGravityDirect_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVector __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsRotating_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 2)]
-	protected ref struct __IsMoving_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool ConsiderSimpleWaitAsMoving;
-
-		[FieldOffset(1)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __InitRotationData_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint TargetActor;
-
-		[FieldOffset(8)]
-		public bool IsLoop;
-
-		[FieldOffset(9)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __GetSplineRunState_FunctionParams
-	{
-		[FieldOffset(0)]
-		public ESplineRunState __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __GetSimpleRunState_FunctionParams
-	{
-		[FieldOffset(0)]
-		public ESimpleRunState __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 56)]
-	protected ref struct __GetNextMoveTarget_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVectorDouble NextTarget;
-
-		[FieldOffset(24)]
-		public FVectorDouble CurrentVelocity;
-
-		[FieldOffset(48)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetDistanceAlongSpline_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 32)]
-	protected ref struct __FindTimeByValueIn01Curve_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint Curve;
-
-		[FieldOffset(8)]
-		public float TargetValue;
-
-		[FieldOffset(12)]
-		public float ResultTime;
-
-		[FieldOffset(16)]
-		public int MaxSearchDepth;
-
-		[FieldOffset(20)]
-		public float Tolerance;
-
-		[FieldOffset(24)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __CalcVelocity_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float DeltaTime;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 48)]
-	protected ref struct __AddRotationStep_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FRotator BeginRotation;
-
-		[FieldOffset(12)]
-		public FRotator EndRotation;
-
-		[FieldOffset(24)]
-		public float TimeSec;
-
-		[FieldOffset(28)]
-		public float CdSec;
-
-		[FieldOffset(32)]
-		public nint RotateCurve;
-
-		[FieldOffset(40)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 40)]
-	protected ref struct __AddMoveTarget_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVectorDouble Loc;
-
-		[FieldOffset(24)]
-		public float MoveTime;
-
-		[FieldOffset(28)]
-		public float WaitTime;
-
-		[FieldOffset(32)]
-		public float MaxSpeed;
-
-		[FieldOffset(36)]
-		public float Acceleration;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroComponent.KuroSceneItemMoveComponent";
 
 	private static nint _ClassPtr;
@@ -436,68 +68,6 @@ public class UKuroSceneItemMoveComponent : UMovementComponent, IUnrealUObject, I
 	internal static int __PropertyOffset_OnRotateStopCallback;
 
 	private FOnStopEvent? _OnRotateStopCallback;
-
-	private static nint __UpdateSplineMoveDistanceByPosition_NativeFunctionPtr;
-
-	private static nint __UpdateSplineMoveDistance_NativeFunctionPtr;
-
-	private static nint __UpdateDynamicSpeedSplineMoveParams_NativeFunctionPtr;
-
-	private static nint __SwitchTrackTarget_NativeFunctionPtr;
-
-	private static nint __StopRotate_NativeFunctionPtr;
-
-	private static nint __StopAllMove_NativeFunctionPtr;
-
-	private static nint __StartTrackMove_NativeFunctionPtr;
-
-	private static nint __StartRotate_NativeFunctionPtr;
-
-	private static nint __StartMoveWithSplineAtDynamicSpeed_NativeFunctionPtr;
-
-	private static nint __StartMoveWithSplineAtConstantTime_NativeFunctionPtr;
-
-	private static nint __SetTickingRotateEnable_NativeFunctionPtr;
-
-	private static nint __SetTickingMoveEnable_NativeFunctionPtr;
-
-	private static nint __SetMaxDeltaDegreePerSecondForUpdatingLookAt_NativeFunctionPtr;
-
-	private static nint __SetGroupsToIgnoreMask_NativeFunctionPtr;
-
-	private static nint __SetGroupsToAvoidMask_NativeFunctionPtr;
-
-	private static nint __SetEnableDebugForMove_NativeFunctionPtr;
-
-	private static nint __SetAvoidanceGroupMask_NativeFunctionPtr;
-
-	private static nint __SetAvoidanceEnabled_NativeFunctionPtr;
-
-	private static nint __Kuro_SetGravityDirect_NativeFunctionPtr;
-
-	private static nint __Kuro_GetGravityDirect_NativeFunctionPtr;
-
-	private static nint __IsRotating_NativeFunctionPtr;
-
-	private static nint __IsMoving_NativeFunctionPtr;
-
-	private static nint __InitRotationData_NativeFunctionPtr;
-
-	private static nint __GetSplineRunState_NativeFunctionPtr;
-
-	private static nint __GetSimpleRunState_NativeFunctionPtr;
-
-	private static nint __GetNextMoveTarget_NativeFunctionPtr;
-
-	private static nint __GetDistanceAlongSpline_NativeFunctionPtr;
-
-	private static nint __FindTimeByValueIn01Curve_NativeFunctionPtr;
-
-	private static nint __CalcVelocity_NativeFunctionPtr;
-
-	private static nint __AddRotationStep_NativeFunctionPtr;
-
-	private static nint __AddMoveTarget_NativeFunctionPtr;
 
 	public unsafe float CustomTimeDilation
 	{
@@ -714,346 +284,275 @@ public class UKuroSceneItemMoveComponent : UMovementComponent, IUnrealUObject, I
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool UpdateSplineMoveDistanceByPosition(FVectorDouble NewPosition)
+	public bool UpdateSplineMoveDistanceByPosition(FVectorDouble NewPosition)
 	{
-		__UpdateSplineMoveDistanceByPosition_FunctionParams* ptr = (__UpdateSplineMoveDistanceByPosition_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__UpdateSplineMoveDistanceByPosition_NativeFunctionPtr, ptr);
-		ptr->NewPosition = NewPosition;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __UpdateSplineMoveDistanceByPosition_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __UpdateSplineMoveDistanceByPosition_Internal(NativePtr, NewPosition);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool UpdateSplineMoveDistance(float NewDistanceAloneSpline)
+	public bool UpdateSplineMoveDistance(float NewDistanceAloneSpline)
 	{
-		__UpdateSplineMoveDistance_FunctionParams* ptr = (__UpdateSplineMoveDistance_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__UpdateSplineMoveDistance_NativeFunctionPtr, ptr);
-		ptr->NewDistanceAloneSpline = NewDistanceAloneSpline;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __UpdateSplineMoveDistance_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __UpdateSplineMoveDistance_Internal(NativePtr, NewDistanceAloneSpline);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool UpdateDynamicSpeedSplineMoveParams(float CurrentSpeed, float Acceleration, float TargetSpeed)
+	public bool UpdateDynamicSpeedSplineMoveParams(float CurrentSpeed, float Acceleration, float TargetSpeed)
 	{
-		__UpdateDynamicSpeedSplineMoveParams_FunctionParams* ptr = (__UpdateDynamicSpeedSplineMoveParams_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__UpdateDynamicSpeedSplineMoveParams_NativeFunctionPtr, ptr);
-		ptr->CurrentSpeed = CurrentSpeed;
-		ptr->Acceleration = Acceleration;
-		ptr->TargetSpeed = TargetSpeed;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __UpdateDynamicSpeedSplineMoveParams_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __UpdateDynamicSpeedSplineMoveParams_Internal(NativePtr, CurrentSpeed, Acceleration, TargetSpeed);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool SwitchTrackTarget(AActor? NewTargetActor)
+	public bool SwitchTrackTarget(AActor? NewTargetActor)
 	{
-		__SwitchTrackTarget_FunctionParams* ptr = (__SwitchTrackTarget_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SwitchTrackTarget_NativeFunctionPtr, ptr);
-		ptr->NewTargetActor = NewTargetActor?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SwitchTrackTarget_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __SwitchTrackTarget_Internal(NativePtr, NewTargetActor?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool StopRotate(EKuroSceneItemStopRotateMethod StopMethod, bool bBroadcastRotateStopCallback = false)
+	public bool StopRotate(EKuroSceneItemStopRotateMethod StopMethod, bool bBroadcastRotateStopCallback = false)
 	{
-		__StopRotate_FunctionParams* ptr = (__StopRotate_FunctionParams*)(((long)stackalloc byte[18] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StopRotate_NativeFunctionPtr, ptr);
-		ptr->StopMethod = StopMethod;
-		ptr->bBroadcastRotateStopCallback = bBroadcastRotateStopCallback;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StopRotate_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __StopRotate_Internal(NativePtr, StopMethod, bBroadcastRotateStopCallback);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StopAllMove(bool bBroadcastStopCallback = false, bool bBroadcastIndexCallback = false)
+	public void StopAllMove(bool bBroadcastStopCallback = false, bool bBroadcastIndexCallback = false)
 	{
-		__StopAllMove_FunctionParams* ptr = (__StopAllMove_FunctionParams*)(((long)stackalloc byte[17] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StopAllMove_NativeFunctionPtr, ptr);
-		ptr->bBroadcastStopCallback = bBroadcastStopCallback;
-		ptr->bBroadcastIndexCallback = bBroadcastIndexCallback;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StopAllMove_NativeFunctionPtr, ptr);
+		__StopAllMove_Internal(NativePtr, bBroadcastStopCallback, bBroadcastIndexCallback);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool StartTrackMove(AActor? TargetActor, float MoveSpeed, FRotator InitRotatorOffset, float angleSpeed)
+	public bool StartTrackMove(AActor? TargetActor, float MoveSpeed, FRotator InitRotatorOffset, float angleSpeed)
 	{
-		__StartTrackMove_FunctionParams* ptr = (__StartTrackMove_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartTrackMove_NativeFunctionPtr, ptr);
-		ptr->TargetActor = TargetActor?.NativePtr ?? IntPtr.Zero;
-		ptr->MoveSpeed = MoveSpeed;
-		ptr->InitRotatorOffset = InitRotatorOffset;
-		ptr->angleSpeed = angleSpeed;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartTrackMove_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __StartTrackMove_Internal(NativePtr, TargetActor?.NativePtr ?? IntPtr.Zero, MoveSpeed, InitRotatorOffset, angleSpeed);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool StartRotate()
+	public bool StartRotate()
 	{
-		__StartRotate_FunctionParams* ptr = (__StartRotate_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartRotate_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartRotate_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __StartRotate_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool StartMoveWithSplineAtDynamicSpeed(USplineComponent? SplineComponent, int MaxMoveTimes, bool Cycle, bool KeepLookAt, float InitSpeed, float Acceleration, float TargetSpeed, float StartDis = -1f, float EndDis = -1f)
+	public bool StartMoveWithSplineAtDynamicSpeed(USplineComponent? SplineComponent, int MaxMoveTimes, bool Cycle, bool KeepLookAt, float InitSpeed, float Acceleration, float TargetSpeed, float StartDis = -1f, float EndDis = -1f, bool EnableSplineMoveSmoothing = false, float ObjectLength = 0f)
 	{
-		__StartMoveWithSplineAtDynamicSpeed_FunctionParams* ptr = (__StartMoveWithSplineAtDynamicSpeed_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartMoveWithSplineAtDynamicSpeed_NativeFunctionPtr, ptr);
-		ptr->SplineComponent = SplineComponent?.NativePtr ?? IntPtr.Zero;
-		ptr->MaxMoveTimes = MaxMoveTimes;
-		ptr->Cycle = Cycle;
-		ptr->KeepLookAt = KeepLookAt;
-		ptr->InitSpeed = InitSpeed;
-		ptr->Acceleration = Acceleration;
-		ptr->TargetSpeed = TargetSpeed;
-		ptr->StartDis = StartDis;
-		ptr->EndDis = EndDis;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartMoveWithSplineAtDynamicSpeed_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __StartMoveWithSplineAtDynamicSpeed_Internal(NativePtr, SplineComponent?.NativePtr ?? IntPtr.Zero, MaxMoveTimes, Cycle, KeepLookAt, InitSpeed, Acceleration, TargetSpeed, StartDis, EndDis, EnableSplineMoveSmoothing, ObjectLength);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool StartMoveWithSplineAtConstantTime(USplineComponent? SplineComponent, bool Repeat, bool Cycle, bool KeepLookAt, float TimeSec, UCurveFloat? TimeDisCurve, float StartTimeOffset, float StartDis = -1f, float EndDis = -1f)
+	public bool StartMoveWithSplineAtConstantTime(USplineComponent? SplineComponent, bool Repeat, bool Cycle, bool KeepLookAt, float TimeSec, UCurveFloat? TimeDisCurve, float StartTimeOffset, float StartDis = -1f, float EndDis = -1f, bool EnableSplineMoveSmoothing = false, float ObjectLength = 0f)
 	{
-		__StartMoveWithSplineAtConstantTime_FunctionParams* ptr = (__StartMoveWithSplineAtConstantTime_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartMoveWithSplineAtConstantTime_NativeFunctionPtr, ptr);
-		ptr->SplineComponent = SplineComponent?.NativePtr ?? IntPtr.Zero;
-		ptr->Repeat = Repeat;
-		ptr->Cycle = Cycle;
-		ptr->KeepLookAt = KeepLookAt;
-		ptr->TimeSec = TimeSec;
-		ptr->TimeDisCurve = TimeDisCurve?.NativePtr ?? IntPtr.Zero;
-		ptr->StartTimeOffset = StartTimeOffset;
-		ptr->StartDis = StartDis;
-		ptr->EndDis = EndDis;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StartMoveWithSplineAtConstantTime_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __StartMoveWithSplineAtConstantTime_Internal(NativePtr, SplineComponent?.NativePtr ?? IntPtr.Zero, Repeat, Cycle, KeepLookAt, TimeSec, TimeDisCurve?.NativePtr ?? IntPtr.Zero, StartTimeOffset, StartDis, EndDis, EnableSplineMoveSmoothing, ObjectLength);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetTickingRotateEnable(bool bEnabled)
+	public void SetTickingRotateEnable(bool bEnabled)
 	{
-		__SetTickingRotateEnable_FunctionParams* ptr = (__SetTickingRotateEnable_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetTickingRotateEnable_NativeFunctionPtr, ptr);
-		ptr->bEnabled = bEnabled;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetTickingRotateEnable_NativeFunctionPtr, ptr);
+		__SetTickingRotateEnable_Internal(NativePtr, bEnabled);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetTickingMoveEnable(bool bEnabled)
+	public void SetTickingMoveEnable(bool bEnabled)
 	{
-		__SetTickingMoveEnable_FunctionParams* ptr = (__SetTickingMoveEnable_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetTickingMoveEnable_NativeFunctionPtr, ptr);
-		ptr->bEnabled = bEnabled;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetTickingMoveEnable_NativeFunctionPtr, ptr);
+		__SetTickingMoveEnable_Internal(NativePtr, bEnabled);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetMaxDeltaDegreePerSecondForUpdatingLookAt(float MaxDegreePerSecond)
+	public void SetMaxDeltaDegreePerSecondForUpdatingLookAt(float MaxDegreePerSecond)
 	{
-		__SetMaxDeltaDegreePerSecondForUpdatingLookAt_FunctionParams* ptr = (__SetMaxDeltaDegreePerSecondForUpdatingLookAt_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetMaxDeltaDegreePerSecondForUpdatingLookAt_NativeFunctionPtr, ptr);
-		ptr->MaxDegreePerSecond = MaxDegreePerSecond;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetMaxDeltaDegreePerSecondForUpdatingLookAt_NativeFunctionPtr, ptr);
+		__SetMaxDeltaDegreePerSecondForUpdatingLookAt_Internal(NativePtr, MaxDegreePerSecond);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetGroupsToIgnoreMask(in FNavAvoidanceMask? GroupMask)
+	public void SetGroupsToIgnoreMask(in FNavAvoidanceMask? GroupMask)
 	{
-		__SetGroupsToIgnoreMask_FunctionParams* ptr = (__SetGroupsToIgnoreMask_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetGroupsToIgnoreMask_NativeFunctionPtr, ptr);
-		if (GroupMask != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FNavAvoidanceMask.StaticStruct(), (nint)(&ptr->GroupMask), GroupMask.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetGroupsToIgnoreMask_NativeFunctionPtr, ptr);
+		__SetGroupsToIgnoreMask_Internal(NativePtr, (GroupMask ?? new FNavAvoidanceMask()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetGroupsToAvoidMask(in FNavAvoidanceMask? GroupMask)
+	public void SetGroupsToAvoidMask(in FNavAvoidanceMask? GroupMask)
 	{
-		__SetGroupsToAvoidMask_FunctionParams* ptr = (__SetGroupsToAvoidMask_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetGroupsToAvoidMask_NativeFunctionPtr, ptr);
-		if (GroupMask != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FNavAvoidanceMask.StaticStruct(), (nint)(&ptr->GroupMask), GroupMask.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetGroupsToAvoidMask_NativeFunctionPtr, ptr);
+		__SetGroupsToAvoidMask_Internal(NativePtr, (GroupMask ?? new FNavAvoidanceMask()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetEnableDebugForMove(bool Enable)
+	public void SetEnableDebugForMove(bool Enable)
 	{
-		__SetEnableDebugForMove_FunctionParams* ptr = (__SetEnableDebugForMove_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetEnableDebugForMove_NativeFunctionPtr, ptr);
-		ptr->Enable = Enable;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetEnableDebugForMove_NativeFunctionPtr, ptr);
+		__SetEnableDebugForMove_Internal(NativePtr, Enable);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetAvoidanceGroupMask(in FNavAvoidanceMask? GroupMask)
+	public void SetAvoidanceGroupMask(in FNavAvoidanceMask? GroupMask)
 	{
-		__SetAvoidanceGroupMask_FunctionParams* ptr = (__SetAvoidanceGroupMask_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetAvoidanceGroupMask_NativeFunctionPtr, ptr);
-		if (GroupMask != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FNavAvoidanceMask.StaticStruct(), (nint)(&ptr->GroupMask), GroupMask.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetAvoidanceGroupMask_NativeFunctionPtr, ptr);
+		__SetAvoidanceGroupMask_Internal(NativePtr, (GroupMask ?? new FNavAvoidanceMask()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetAvoidanceEnabled(bool bEnable)
+	public void SetAvoidanceEnabled(bool bEnable)
 	{
-		__SetAvoidanceEnabled_FunctionParams* ptr = (__SetAvoidanceEnabled_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetAvoidanceEnabled_NativeFunctionPtr, ptr);
-		ptr->bEnable = bEnable;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetAvoidanceEnabled_NativeFunctionPtr, ptr);
+		__SetAvoidanceEnabled_Internal(NativePtr, bEnable);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void Kuro_SetGravityDirect(FVector InGravityDirect)
+	public void Kuro_SetGravityDirect(FVector InGravityDirect)
 	{
-		__Kuro_SetGravityDirect_FunctionParams* ptr = (__Kuro_SetGravityDirect_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Kuro_SetGravityDirect_NativeFunctionPtr, ptr);
-		ptr->InGravityDirect = InGravityDirect;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Kuro_SetGravityDirect_NativeFunctionPtr, ptr);
+		__Kuro_SetGravityDirect_Internal(NativePtr, InGravityDirect);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FVector Kuro_GetGravityDirect()
+	public FVector Kuro_GetGravityDirect()
 	{
-		__Kuro_GetGravityDirect_FunctionParams* ptr = (__Kuro_GetGravityDirect_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Kuro_GetGravityDirect_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Kuro_GetGravityDirect_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __Kuro_GetGravityDirect_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsRotating()
+	public bool IsRotating()
 	{
-		__IsRotating_FunctionParams* ptr = (__IsRotating_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsRotating_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsRotating_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsRotating_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsMoving(bool ConsiderSimpleWaitAsMoving = false)
+	public bool IsMoving(bool ConsiderSimpleWaitAsMoving = false)
 	{
-		__IsMoving_FunctionParams* ptr = (__IsMoving_FunctionParams*)(((long)stackalloc byte[17] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsMoving_NativeFunctionPtr, ptr);
-		ptr->ConsiderSimpleWaitAsMoving = ConsiderSimpleWaitAsMoving;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsMoving_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsMoving_Internal(NativePtr, ConsiderSimpleWaitAsMoving);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool InitRotationData(AActor? TargetActor, bool IsLoop)
+	public bool InitRotationData(AActor? TargetActor, bool IsLoop)
 	{
-		__InitRotationData_FunctionParams* ptr = (__InitRotationData_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__InitRotationData_NativeFunctionPtr, ptr);
-		ptr->TargetActor = TargetActor?.NativePtr ?? IntPtr.Zero;
-		ptr->IsLoop = IsLoop;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __InitRotationData_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __InitRotationData_Internal(NativePtr, TargetActor?.NativePtr ?? IntPtr.Zero, IsLoop);
 	}
 
-	[SkipLocalsInit]
-	public unsafe ESplineRunState GetSplineRunState()
+	public ESplineRunState GetSplineRunState()
 	{
-		__GetSplineRunState_FunctionParams* ptr = (__GetSplineRunState_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetSplineRunState_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetSplineRunState_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetSplineRunState_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe ESimpleRunState GetSimpleRunState()
+	public ESimpleRunState GetSimpleRunState()
 	{
-		__GetSimpleRunState_FunctionParams* ptr = (__GetSimpleRunState_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetSimpleRunState_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetSimpleRunState_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetSimpleRunState_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
 	public unsafe bool GetNextMoveTarget(ref FVectorDouble NextTarget, ref FVectorDouble CurrentVelocity)
 	{
-		__GetNextMoveTarget_FunctionParams* ptr = (__GetNextMoveTarget_FunctionParams*)(((long)stackalloc byte[71] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetNextMoveTarget_NativeFunctionPtr, ptr);
-		ptr->NextTarget = NextTarget;
-		ptr->CurrentVelocity = CurrentVelocity;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetNextMoveTarget_NativeFunctionPtr, ptr);
-		NextTarget = ptr->NextTarget;
-		CurrentVelocity = ptr->CurrentVelocity;
-		return ptr->__Result;
+		fixed (FVectorDouble* ptr = &NextTarget)
+		{
+			void* ptr2 = ptr;
+			fixed (FVectorDouble* ptr3 = &CurrentVelocity)
+			{
+				void* ptr4 = ptr3;
+				return __GetNextMoveTarget_Internal(NativePtr, ref NextTarget, ref CurrentVelocity);
+			}
+		}
 	}
 
-	[SkipLocalsInit]
-	public unsafe float GetDistanceAlongSpline()
+	public float GetDistanceAlongSpline()
 	{
-		__GetDistanceAlongSpline_FunctionParams* ptr = (__GetDistanceAlongSpline_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetDistanceAlongSpline_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetDistanceAlongSpline_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetDistanceAlongSpline_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
 	public unsafe static bool FindTimeByValueIn01Curve(UCurveFloat? Curve, float TargetValue, ref float ResultTime, int MaxSearchDepth = 100, float Tolerance = 1E-06f)
 	{
-		__FindTimeByValueIn01Curve_FunctionParams* ptr = (__FindTimeByValueIn01Curve_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__FindTimeByValueIn01Curve_NativeFunctionPtr, ptr);
-		ptr->Curve = Curve?.NativePtr ?? IntPtr.Zero;
-		ptr->TargetValue = TargetValue;
-		ptr->ResultTime = ResultTime;
-		ptr->MaxSearchDepth = MaxSearchDepth;
-		ptr->Tolerance = Tolerance;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __FindTimeByValueIn01Curve_NativeFunctionPtr, ptr);
-		ResultTime = ptr->ResultTime;
-		return ptr->__Result;
+		fixed (float* ptr = &ResultTime)
+		{
+			void* ptr2 = ptr;
+			return __FindTimeByValueIn01Curve_Internal(Curve?.NativePtr ?? IntPtr.Zero, TargetValue, ref ResultTime, MaxSearchDepth, Tolerance);
+		}
 	}
 
-	[SkipLocalsInit]
-	public unsafe void CalcVelocity(float DeltaTime)
+	public void CalcVelocity(float DeltaTime)
 	{
-		__CalcVelocity_FunctionParams* ptr = (__CalcVelocity_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__CalcVelocity_NativeFunctionPtr, ptr);
-		ptr->DeltaTime = DeltaTime;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __CalcVelocity_NativeFunctionPtr, ptr);
+		__CalcVelocity_Internal(NativePtr, DeltaTime);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool AddRotationStep(in FRotator BeginRotation, in FRotator EndRotation, float TimeSec, float CdSec, UCurveFloat? RotateCurve = null)
+	public bool AddRotationStep(in FRotator BeginRotation, in FRotator EndRotation, float TimeSec, float CdSec, UCurveFloat? RotateCurve = null)
 	{
-		__AddRotationStep_FunctionParams* ptr = (__AddRotationStep_FunctionParams*)(((long)stackalloc byte[63] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__AddRotationStep_NativeFunctionPtr, ptr);
-		ptr->BeginRotation = BeginRotation;
-		ptr->EndRotation = EndRotation;
-		ptr->TimeSec = TimeSec;
-		ptr->CdSec = CdSec;
-		ptr->RotateCurve = RotateCurve?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __AddRotationStep_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __AddRotationStep_Internal(NativePtr, in BeginRotation, in EndRotation, TimeSec, CdSec, RotateCurve?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void AddMoveTarget(FVectorDouble Loc, float MoveTime, float WaitTime, float MaxSpeed = -1f, float Acceleration = -1f)
+	public void AddMoveTarget(FVectorDouble Loc, float MoveTime, float WaitTime, float MaxSpeed = -1f, float Acceleration = -1f)
 	{
-		__AddMoveTarget_FunctionParams* ptr = (__AddMoveTarget_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__AddMoveTarget_NativeFunctionPtr, ptr);
-		ptr->Loc = Loc;
-		ptr->MoveTime = MoveTime;
-		ptr->WaitTime = WaitTime;
-		ptr->MaxSpeed = MaxSpeed;
-		ptr->Acceleration = Acceleration;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __AddMoveTarget_NativeFunctionPtr, ptr);
+		__AddMoveTarget_Internal(NativePtr, Loc, MoveTime, WaitTime, MaxSpeed, Acceleration);
 	}
+
+	public unsafe bool AddFullAxisAngleRotationStep(in FQuat BeginRotation, in FVector RotationAxis, float RotationAngleDegrees, float TimeSec, float CdSec, UCurveFloat? RotateCurve = null)
+	{
+		ref FQuat reference = ref *(FQuat*)(((long)stackalloc byte[31] + 15L) & -16);
+		reference = BeginRotation;
+		return __AddFullAxisAngleRotationStep_Internal(NativePtr, in reference, in RotationAxis, RotationAngleDegrees, TimeSec, CdSec, RotateCurve?.NativePtr ?? IntPtr.Zero);
+	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __UpdateSplineMoveDistanceByPosition_Internal(nint @this, FVectorDouble NewPosition);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __UpdateSplineMoveDistance_Internal(nint @this, float NewDistanceAloneSpline);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __UpdateDynamicSpeedSplineMoveParams_Internal(nint @this, float CurrentSpeed, float Acceleration, float TargetSpeed);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __SwitchTrackTarget_Internal(nint @this, nint NewTargetActor);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __StopRotate_Internal(nint @this, EKuroSceneItemStopRotateMethod StopMethod, bool bBroadcastRotateStopCallback);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StopAllMove_Internal(nint @this, bool bBroadcastStopCallback, bool bBroadcastIndexCallback);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __StartTrackMove_Internal(nint @this, nint TargetActor, float MoveSpeed, FRotator InitRotatorOffset, float angleSpeed);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __StartRotate_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __StartMoveWithSplineAtDynamicSpeed_Internal(nint @this, nint SplineComponent, int MaxMoveTimes, bool Cycle, bool KeepLookAt, float InitSpeed, float Acceleration, float TargetSpeed, float StartDis, float EndDis, bool EnableSplineMoveSmoothing, float ObjectLength);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __StartMoveWithSplineAtConstantTime_Internal(nint @this, nint SplineComponent, bool Repeat, bool Cycle, bool KeepLookAt, float TimeSec, nint TimeDisCurve, float StartTimeOffset, float StartDis, float EndDis, bool EnableSplineMoveSmoothing, float ObjectLength);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetTickingRotateEnable_Internal(nint @this, bool bEnabled);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetTickingMoveEnable_Internal(nint @this, bool bEnabled);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetMaxDeltaDegreePerSecondForUpdatingLookAt_Internal(nint @this, float MaxDegreePerSecond);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetGroupsToIgnoreMask_Internal(nint @this, nint GroupMask);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetGroupsToAvoidMask_Internal(nint @this, nint GroupMask);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetEnableDebugForMove_Internal(nint @this, bool Enable);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetAvoidanceGroupMask_Internal(nint @this, nint GroupMask);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetAvoidanceEnabled_Internal(nint @this, bool bEnable);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Kuro_SetGravityDirect_Internal(nint @this, FVector InGravityDirect);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FVector __Kuro_GetGravityDirect_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsRotating_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsMoving_Internal(nint @this, bool ConsiderSimpleWaitAsMoving);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __InitRotationData_Internal(nint @this, nint TargetActor, bool IsLoop);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern ESplineRunState __GetSplineRunState_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern ESimpleRunState __GetSimpleRunState_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetNextMoveTarget_Internal(nint @this, ref FVectorDouble NextTarget, ref FVectorDouble CurrentVelocity);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern float __GetDistanceAlongSpline_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __FindTimeByValueIn01Curve_Internal(nint Curve, float TargetValue, ref float ResultTime, int MaxSearchDepth, float Tolerance);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __CalcVelocity_Internal(nint @this, float DeltaTime);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __AddRotationStep_Internal(nint @this, in FRotator BeginRotation, in FRotator EndRotation, float TimeSec, float CdSec, nint RotateCurve);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __AddMoveTarget_Internal(nint @this, FVectorDouble Loc, float MoveTime, float WaitTime, float MaxSpeed, float Acceleration);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __AddFullAxisAngleRotationStep_Internal(nint @this, in FQuat BeginRotation, in FVector RotationAxis, float RotationAngleDegrees, float TimeSec, float CdSec, nint RotateCurve);
 
 	static UKuroSceneItemMoveComponent()
 	{

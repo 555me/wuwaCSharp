@@ -11,7 +11,7 @@ public sealed class ConsumptiveActivityScoreResponse : IMessage<ConsumptiveActiv
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class ConsumptiveActivityScoreResponse : IMessage<ConsumptiveActiv
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (TotalScore != 0)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt32(TotalScore);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ConsumptiveActivityScoreResponse : IMessage<ConsumptiveActiv
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
 			case 64u:
 				TotalScore = input.ReadInt32();
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

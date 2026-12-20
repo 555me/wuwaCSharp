@@ -560,37 +560,32 @@ public class MotorcycleMusicPlayerView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private void InitMusicListData()
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		foreach (PhonographMusic item in PhonographConfig.Instance?.GetMusicList() ?? new List<PhonographMusic>())
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		PhonographModel instance = PhonographModel.Instance;
+		List<int> list = new List<int>();
+		foreach (PhonographAlbum item in PhonographConfig.Instance?.GetMusicAlbumList() ?? new List<PhonographAlbum>())
 		{
-			PhonographMusic current = item;
-			int[] albumArray = current.GetAlbumArray();
-			if (albumArray == null)
+			PhonographAlbum current = item;
+			IReadOnlyList<PhonographMusic> musicListByAlbumId = PhonographConfig.Instance.GetMusicListByAlbumId(current.Id);
+			if (musicListByAlbumId == null || musicListByAlbumId.Count == 0)
 			{
 				continue;
 			}
-			int[] array = albumArray;
-			foreach (int key in array)
+			List<int> list2 = new List<int>(musicListByAlbumId.Count);
+			foreach (PhonographMusic item2 in musicListByAlbumId)
 			{
-				if (!Album2MusicMap.ContainsKey(key))
-				{
-					Album2MusicMap[key] = new List<int>();
-				}
-				Album2MusicMap[key].Add(current.Id);
+				PhonographMusic current2 = item2;
+				(instance.IsUnlockMusic(current2) ? list2 : list).Add(current2.Id);
 			}
+			list2.AddRange(list);
+			list.Clear();
+			Album2MusicMap[current.Id] = list2;
 		}
 		FavoriteMusicList = new List<int>(MotorcycleMusicPlayerModel.Instance.GetFavoriteMusicList());
-		foreach (List<int> value in Album2MusicMap.Values)
-		{
-			MotorcycleMusicPlayerModel model = MotorcycleMusicPlayerModel.Instance;
-			value.Sort((int aId, int bId) =>
-			{
-				bool flag = model.IsMusicUnlock(aId);
-				bool flag2 = model.IsMusicUnlock(bId);
-				return (flag != flag2) ? ((!flag) ? 1 : (-1)) : (aId - bId);
-			});
-		}
 	}
 
 	private void InitLongPressButton()
@@ -760,7 +755,6 @@ public class MotorcycleMusicPlayerView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		}
 		MotorcycleMusicPlayerController.Instance.SendFavoriteUpdateRequest();
 		UiLayer.Instance.UiRootItem.GetRootCanvas().ProjectCenterOffset = Vector2D.ZeroVector;
-		MotorcycleMusicPlayerModel.Instance.ClearAlbum2MusicCache();
 		MotorcycleAlbumItemGrid.RotateCurve = null;
 		MotorcycleAlbumItemGrid.ScaleCurve = null;
 		MotorcycleAlbumItemGrid.AlphaCurve = null;
@@ -888,8 +882,10 @@ public class MotorcycleMusicPlayerView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private void PlayMusic(int musicId)
 	{
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 		int albumId = SelectAlbumId;
 		if (SelectAlbumId == MotorcycleMusicPlayerConfig.Instance.GetFavoriteAlbumId())
 		{
@@ -898,27 +894,13 @@ public class MotorcycleMusicPlayerView(UiViewInfo viewInfo) : UiViewBase(viewInf
 			if (instance.IsTimeLimitMusic(musicId))
 			{
 				Nullable val = PhonographConfig.Instance?.GetMusicById(musicId);
-				object obj;
-				if (!val.HasValue)
+				if (val.HasValue)
 				{
-					obj = null;
-				}
-				else
-				{
-					PhonographMusic valueOrDefault = val.GetValueOrDefault();
-					obj = valueOrDefault.GetAlbumArray();
-				}
-				int[] array = (int[])obj;
-				if (array != null)
-				{
-					int[] array2 = array;
-					foreach (int num in array2)
+					PhonographMusic value = val.Value;
+					if (instance.IsTimeLimitAlbum(value.AlbumId))
 					{
-						if (instance.IsTimeLimitAlbum(num))
-						{
-							albumId = num;
-							break;
-						}
+						value = val.Value;
+						albumId = value.AlbumId;
 					}
 				}
 			}
@@ -1143,10 +1125,10 @@ public class MotorcycleMusicPlayerView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private bool IsFavoriteMusicExpired(int musicId)
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		MotorcycleMusicPlayerModel model = MotorcycleMusicPlayerModel.Instance;
-		if (!model.IsTimeLimitMusic(musicId))
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
+		if (!instance.IsTimeLimitMusic(musicId))
 		{
 			return false;
 		}
@@ -1156,12 +1138,7 @@ public class MotorcycleMusicPlayerView(UiViewInfo viewInfo) : UiViewBase(viewInf
 			return false;
 		}
 		PhonographMusic value = val.Value;
-		int[] albumArray = value.GetAlbumArray();
-		if (albumArray == null)
-		{
-			return false;
-		}
-		return !Array.Exists(albumArray, (int id) => model.IsAlbumInTimeRange(id));
+		return !instance.IsAlbumInTimeRange(value.AlbumId);
 	}
 
 	private void RefreshMusicList(int albumId, bool isClick = false, bool isPlayAnim = false, Action? onComplete = null)

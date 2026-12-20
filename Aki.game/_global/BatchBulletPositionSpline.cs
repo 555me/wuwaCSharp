@@ -236,7 +236,7 @@ public class BatchBulletPositionSpline : IBatchBulletPositionShape
 		Nullable transform = ((splineComp != null) ? new Nullable(splineComp.D_GetTransformAtTime(Duration, (ESplineCoordinateSpace)1, true, true)) : ((Nullable)null));
 		if (!flag)
 		{
-			int id = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, in transform, pathEffect, "样条批量子弹末尾特效");
+			int id = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, in transform, pathEffect, "样条批量子弹末尾特效", new EffectContext(Context?.GetOwner()?.EntityId));
 			EffectSystem.Instance.SetAdditionTimeScale(ETimeScaleSourceType.SelfCentered, id, CharacterModel.Instance.InverseSelfCenteredTimeDilation);
 		}
 		if (!flag2)

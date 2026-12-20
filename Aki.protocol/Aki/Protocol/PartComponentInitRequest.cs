@@ -11,7 +11,7 @@ public sealed class PartComponentInitRequest : IMessage<PartComponentInitRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
@@ -158,7 +158,7 @@ public sealed class PartComponentInitRequest : IMessage<PartComponentInitRequest
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -236,7 +236,7 @@ public sealed class PartComponentInitRequest : IMessage<PartComponentInitRequest
 				}
 				input.ReadMessage((IMessage)(object)PartComponent);
 				break;
-			case 64u:
+			case 88u:
 				EntityId = input.ReadInt64();
 				break;
 			}

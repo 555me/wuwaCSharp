@@ -34,11 +34,6 @@ public struct IHookFetchMoveUniform : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHookFetchMoveUniform GetRootAsIHookFetchMoveUniform(ByteBuffer _bb)
 	{
 		return GetRootAsIHookFetchMoveUniform(_bb, default);
@@ -60,60 +55,5 @@ public struct IHookFetchMoveUniform : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHookFetchMoveUniform> CreateIHookFetchMoveUniform(FlatBufferBuilder builder, EHookFetchMoveMode Type = EHookFetchMoveMode.Uniform, float Speed = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSpeed(builder, Speed);
-		AddType(builder, Type);
-		return EndIHookFetchMoveUniform(builder);
-	}
-
-	public static void StartIHookFetchMoveUniform(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EHookFetchMoveMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSpeed(FlatBufferBuilder builder, float speed)
-	{
-		builder.AddFloat(1, speed, 0.0);
-	}
-
-	public static Offset<IHookFetchMoveUniform> EndIHookFetchMoveUniform(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHookFetchMoveUniform>(builder.EndTable());
-	}
-
-	public IHookFetchMoveUniformT UnPack()
-	{
-		IHookFetchMoveUniformT hookFetchMoveUniformT = new IHookFetchMoveUniformT();
-		UnPackTo(hookFetchMoveUniformT);
-		return hookFetchMoveUniformT;
-	}
-
-	public void UnPackTo(IHookFetchMoveUniformT _o)
-	{
-		_o.Type = Type;
-		_o.Speed = Speed;
-	}
-
-	public static Offset<IHookFetchMoveUniform> Pack(FlatBufferBuilder builder, IHookFetchMoveUniformT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHookFetchMoveUniform(builder, _o.Type, _o.Speed);
 	}
 }

@@ -4,6 +4,9 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using Aki.Game.Module.AberrantWeather;
+using Aki.Game.Module.Activity.ActivityContent.RedNameMonster;
+using Aki.Game.Module.WorldMap.SubViews.Common;
 using Aki.Protocol.Debug;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common;
@@ -107,11 +110,13 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		public const int BoxSwitchBtn = 29;
 
 		public const int BoxScreenCapture = 30;
+
+		public const int BtnMapWeatherSwitch = 31;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C112_1_003Ed : IAsyncStateMachine
+	private struct _003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C124_1_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -144,7 +149,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C112_1_003Ed>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C124_1_003Ed>(ref val, ref this);
 						return;
 					}
 				}
@@ -188,7 +193,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C102_0_003Ed : IAsyncStateMachine
+	private struct _003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C113_0_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -221,7 +226,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C102_0_003Ed>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C113_0_003Ed>(ref val, ref this);
 						return;
 					}
 				}
@@ -265,7 +270,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CRegisterLogicComponents_003Eb__86_2_003Ed : IAsyncStateMachine
+	private struct _003C_003CRegisterLogicComponents_003Eb__97_2_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -303,7 +308,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CRegisterLogicComponents_003Eb__86_2_003Ed>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CRegisterLogicComponents_003Eb__97_2_003Ed>(ref val2, ref this);
 						return;
 					}
 				}
@@ -346,7 +351,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChangeMapAfterAsync_003Ed__84 : IAsyncStateMachine
+	private struct _003CChangeMapAfterAsync_003Ed__94 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -356,19 +361,23 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 		public WorldMapChangeMapParams changeMapParams;
 
+		private int _003CmapId_003E5__2;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WorldMapView worldMapView = _003C_003E4__this;
 			try
@@ -378,13 +387,34 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					EventSystem.Instance.Emit(EEventName.WorldMapBeforeChangeMap);
 					worldMapView.ExploreInfoItem.DestroyMapNotes();
-					UniTask val = worldMapView.WorldMapUiEntity.WorldMapAlterMapComponent.ChangeMapAsync(changeMapParams.MapId, changeMapParams.Gravity, GetNavigateAreaId(changeMapParams.MarkId, changeMapParams.MarkType));
+					_003CmapId_003E5__2 = changeMapParams.MapId;
+					if (_003CmapId_003E5__2 == 0)
+					{
+						int? areaId = changeMapParams.AreaId;
+						if (areaId.HasValue && areaId.GetValueOrDefault() > 0)
+						{
+							Nullable areaInfo = AreaConfig.Instance.GetAreaInfo(changeMapParams.AreaId.Value);
+							int num2;
+							if (!areaInfo.HasValue)
+							{
+								num2 = 0;
+							}
+							else
+							{
+								Area valueOrDefault = areaInfo.GetValueOrDefault();
+								num2 = valueOrDefault.MapConfigId;
+							}
+							_003CmapId_003E5__2 = num2;
+						}
+					}
+					int navigateAreaId = ResolveNavigateAreaId(changeMapParams.AreaId, changeMapParams.MarkId, changeMapParams.MarkType);
+					UniTask val = worldMapView.WorldMapUiEntity.WorldMapAlterMapComponent.ChangeMapAsync(_003CmapId_003E5__2, changeMapParams.Gravity, navigateAreaId);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAfterAsync_003Ed__84>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAfterAsync_003Ed__94>(ref val2, ref this);
 						return;
 					}
 				}
@@ -399,7 +429,8 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					MarkId = changeMapParams.MarkId,
 					MarkType = changeMapParams.MarkType,
-					MapId = changeMapParams.MapId
+					MapId = _003CmapId_003E5__2,
+					AreaId = changeMapParams.AreaId
 				};
 				worldMapView.SetupParams();
 				worldMapView.WorldMapPeriodicActivityItem.Refresh(worldMapView.InEightMap());
@@ -446,7 +477,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChangeMapAfterFocusPlayer_003Ed__85 : IAsyncStateMachine
+	private struct _003CChangeMapAfterFocusPlayer_003Ed__96 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -508,7 +539,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAfterFocusPlayer_003Ed__85>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAfterFocusPlayer_003Ed__96>(ref val2, ref this);
 						return;
 					}
 				}
@@ -552,7 +583,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChangeMapAsyncAfterFocalMark_003Ed__83 : IAsyncStateMachine
+	private struct _003CChangeMapAsyncAfterFocalMark_003Ed__93 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -588,7 +619,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsyncAfterFocalMark_003Ed__83>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsyncAfterFocalMark_003Ed__93>(ref val2, ref this);
 						return;
 					}
 				}
@@ -599,7 +630,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				worldMapView.OnNavigateFocalMarkItem(worldMapView.ShowParams.MarkId.Value, worldMapView.ShowParams.MarkType, changeMapParams.Focal == true, changeMapParams.FocusTween ?? true, changeMapParams.NeedTempShow);
+				worldMapView.NavigateToMarkInternal(worldMapView.ShowParams.MarkId.Value, worldMapView.ShowParams.MarkType, changeMapParams.Focal == true, changeMapParams.FocusTween ?? true, changeMapParams.NeedTempShow, changeMapParams.AreaId);
 			}
 			catch (Exception exception)
 			{
@@ -632,7 +663,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__127 : IAsyncStateMachine
+	private struct _003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__140 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -697,7 +728,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__127>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__140>(ref val, ref this);
 						return;
 					}
 				}
@@ -714,7 +745,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__127>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__140>(ref val, ref this);
 					return;
 				}
 				goto IL_013a;
@@ -752,7 +783,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateActivityListItemUiObj_003Ed__53 : IAsyncStateMachine
+	private struct _003CCreateActivityListItemUiObj_003Ed__58 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -788,7 +819,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateActivityListItemUiObj_003Ed__53>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateActivityListItemUiObj_003Ed__58>(ref val2, ref this);
 						return;
 					}
 				}
@@ -839,7 +870,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateChangeGravityButton_003Ed__56 : IAsyncStateMachine
+	private struct _003CCreateChangeGravityButton_003Ed__61 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -874,7 +905,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateChangeGravityButton_003Ed__56>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateChangeGravityButton_003Ed__61>(ref val2, ref this);
 						return;
 					}
 				}
@@ -918,7 +949,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateCurrencyItemUiObj_003Ed__49 : IAsyncStateMachine
+	private struct _003CCreateCurrencyItemUiObj_003Ed__54 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -952,7 +983,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateCurrencyItemUiObj_003Ed__49>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateCurrencyItemUiObj_003Ed__54>(ref val2, ref this);
 						return;
 					}
 				}
@@ -998,7 +1029,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateCursorItemUiObj_003Ed__51 : IAsyncStateMachine
+	private struct _003CCreateCursorItemUiObj_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1032,7 +1063,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateCursorItemUiObj_003Ed__51>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateCursorItemUiObj_003Ed__56>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1043,7 +1074,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				worldMapView.CursorButton.SetCursorActive(value: true);
+				worldMapView.SetCursorActive(active: true);
 			}
 			catch (Exception exception)
 			{
@@ -1076,7 +1107,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateExploreItemUiObj_003Ed__52 : IAsyncStateMachine
+	private struct _003CCreateExploreItemUiObj_003Ed__57 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1123,7 +1154,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateExploreItemUiObj_003Ed__52>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateExploreItemUiObj_003Ed__57>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1166,7 +1197,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateHonamiMarkSelectPanel_003Ed__59 : IAsyncStateMachine
+	private struct _003CCreateHonamiMarkSelectPanel_003Ed__65 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1207,7 +1238,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateHonamiMarkSelectPanel_003Ed__59>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateHonamiMarkSelectPanel_003Ed__65>(ref val, ref this);
 						return;
 					}
 					goto IL_0086;
@@ -1248,7 +1279,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateMapUiObj_003Ed__48 : IAsyncStateMachine
+	private struct _003CCreateMapUiObj_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1304,7 +1335,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateMapUiObj_003Ed__48>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateMapUiObj_003Ed__53>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1347,7 +1378,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreatePowerCurrencyItemUiObj_003Ed__50 : IAsyncStateMachine
+	private struct _003CCreatePowerCurrencyItemUiObj_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1386,7 +1417,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreatePowerCurrencyItemUiObj_003Ed__50>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreatePowerCurrencyItemUiObj_003Ed__55>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1432,7 +1463,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateRegionalTerminalBar_003Ed__60 : IAsyncStateMachine
+	private struct _003CCreateRegionalTerminalBar_003Ed__66 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1467,7 +1498,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateRegionalTerminalBar_003Ed__60>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateRegionalTerminalBar_003Ed__66>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1510,7 +1541,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateShowAreaOpenEffect_003Ed__54 : IAsyncStateMachine
+	private struct _003CCreateShowAreaOpenEffect_003Ed__59 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1556,7 +1587,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CCreateShowAreaOpenEffect_003Ed__54>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CCreateShowAreaOpenEffect_003Ed__59>(ref val, ref this);
 						return;
 					}
 					goto IL_0108;
@@ -1604,7 +1635,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateUnderseaOverview_003Ed__55 : IAsyncStateMachine
+	private struct _003CCreateUnderseaOverview_003Ed__60 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1648,7 +1679,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateUnderseaOverview_003Ed__55>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateUnderseaOverview_003Ed__60>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1691,7 +1722,97 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFocusPlayerAcrossTierAsync_003Ed__140 : IAsyncStateMachine
+	private struct _003CCreateWeatherSwitchButton_003Ed__62 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public WorldMapView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			WorldMapView CS_0024_003C_003E8__locals5 = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0096;
+				}
+				UUIButtonComponent? button = CS_0024_003C_003E8__locals5.GetButton(31);
+				AActor val2 = ((button != null) ? ((UActorComponent)button).GetOwner() : null);
+				if (val2 != null)
+				{
+					CS_0024_003C_003E8__locals5.AberrantWeatherButtonItem = new WorldMapAberrantWeatherButtonItem();
+					UniTask val3 = CS_0024_003C_003E8__locals5.AberrantWeatherButtonItem.CreateThenShowByActorAsync(val2);
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateWeatherSwitchButton_003Ed__62>(ref val, ref this);
+						return;
+					}
+					goto IL_0096;
+				}
+				goto end_IL_000e;
+				IL_0096:
+				val.GetResult();
+				CS_0024_003C_003E8__locals5.AberrantWeatherButtonItem.SetFunction(() =>
+				{
+					AberrantWeatherController.Instance.ReportSwitchEntranceLog(EAberrantWeatherSwitchEntrance.WorldMapButton);
+					CS_0024_003C_003E8__locals5.OnWeatherSwitchBtnClick();
+				});
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CFocusPlayerAcrossTierAsync_003Ed__153 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1741,7 +1862,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFocusPlayerAcrossTierAsync_003Ed__140>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFocusPlayerAcrossTierAsync_003Ed__153>(ref val, ref this);
 						return;
 					}
 					goto IL_00d6;
@@ -1790,7 +1911,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadAllUiObjAsync_003Ed__46 : IAsyncStateMachine
+	private struct _003CLoadAllUiObjAsync_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1809,12 +1930,12 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-			//IL_026d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0272: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0215: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0280: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0288: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
@@ -1855,20 +1976,22 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0246: Unknown result type (might be due to invalid IL or missing references)
+			//IL_024b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0262: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WorldMapView worldMapView = _003C_003E4__this;
 			bool result2;
@@ -1895,7 +2018,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CLoadAllUiObjAsync_003Ed__46>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CLoadAllUiObjAsync_003Ed__51>(ref val2, ref this);
 						return;
 					}
 					goto IL_00fd;
@@ -1908,7 +2031,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0216;
+					goto IL_0224;
 				case 2:
 					{
 						val = _003C_003Eu__2;
@@ -1916,7 +2039,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_0216:
+					IL_0224:
 					val.GetResult();
 					worldMapView.CreateZoomButtonUiObj();
 					worldMapView.CreateMultiMapFloorLayout();
@@ -1926,7 +2049,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAllUiObjAsync_003Ed__46>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAllUiObjAsync_003Ed__51>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1934,7 +2057,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					result = val2.GetResult();
 					_003CsuccessList_003E5__2 = result;
 					PowerController.Instance.SendUpdatePowerRequest(new int[2] { 5, 6 });
-					val3 = UniTask.WhenAll(new UniTask[11]
+					val3 = UniTask.WhenAll(new UniTask[12]
 					{
 						worldMapView.CreateMapUiObj(),
 						worldMapView.CreateCursorItemUiObj(),
@@ -1945,6 +2068,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						worldMapView.CreateShowAreaOpenEffect(),
 						worldMapView.CreateUnderseaOverview(),
 						worldMapView.CreateChangeGravityButton(),
+						worldMapView.CreateWeatherSwitchButton(),
 						worldMapView.CreateHonamiMarkSelectPanel(),
 						worldMapView.CreateRegionalTerminalBar()
 					});
@@ -1953,10 +2077,10 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAllUiObjAsync_003Ed__46>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAllUiObjAsync_003Ed__51>(ref val, ref this);
 						return;
 					}
-					goto IL_0216;
+					goto IL_0224;
 				}
 				val.GetResult();
 				result = _003CsuccessList_003E5__2;
@@ -2010,7 +2134,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNavigateAcrossTierAsync_003Ed__119 : IAsyncStateMachine
+	private struct _003CNavigateAcrossTierAsync_003Ed__132 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2067,7 +2191,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNavigateAcrossTierAsync_003Ed__119>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNavigateAcrossTierAsync_003Ed__132>(ref val, ref this);
 						return;
 					}
 					goto IL_00b3;
@@ -2116,7 +2240,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__41 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2158,7 +2282,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBeforeStartAsync_003Ed__41>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBeforeStartAsync_003Ed__44>(ref val, ref this);
 						return;
 					}
 				}
@@ -2204,7 +2328,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__112 : IAsyncStateMachine
+	private struct _003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__124 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2278,7 +2402,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__112>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__124>(ref val, ref this);
 						return;
 					}
 					goto IL_0103;
@@ -2295,7 +2419,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					if (markItem.View != null)
 					{
-						list.Add(_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C112_1(markItem));
+						list.Add(_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C124_1(markItem));
 					}
 				}
 				val2 = UniTask.WhenAll<(MarkItem, UUIItem)>((IEnumerable<UniTask<(MarkItem, UUIItem)>>)list).GetAwaiter();
@@ -2303,7 +2427,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val2;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(MarkItem, UUIItem)[]>, _003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__112>(ref val2, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(MarkItem, UUIItem)[]>, _003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__124>(ref val2, ref this);
 					return;
 				}
 				goto IL_01c5;
@@ -2362,7 +2486,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnDestroyAsyncImplementImplement_003Ed__82 : IAsyncStateMachine
+	private struct _003COnDestroyAsyncImplementImplement_003Ed__92 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2417,7 +2541,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__82>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__92>(ref val, ref this);
 						return;
 					}
 				}
@@ -2439,7 +2563,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__82>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__92>(ref val, ref this);
 					return;
 				}
 				goto IL_00dc;
@@ -2476,7 +2600,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingStartSequenceAsync_003Ed__67 : IAsyncStateMachine
+	private struct _003COnPlayingStartSequenceAsync_003Ed__73 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2510,7 +2634,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__67>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__73>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2553,7 +2677,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestInfrV2Info_003Ed__47 : IAsyncStateMachine
+	private struct _003CRequestInfrV2Info_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2591,7 +2715,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestInfrV2Info_003Ed__47>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRequestInfrV2Info_003Ed__52>(ref val, ref this);
 						return;
 					}
 					goto IL_0073;
@@ -2633,7 +2757,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CResumeMapAndRecommendSequence_003Ed__70 : IAsyncStateMachine
+	private struct _003CResumeMapAndRecommendSequence_003Ed__76 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2675,7 +2799,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResumeMapAndRecommendSequence_003Ed__70>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResumeMapAndRecommendSequence_003Ed__76>(ref val2, ref this);
 						return;
 					}
 				}
@@ -2725,7 +2849,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowRangeByMarkItem_003Ed__128 : IAsyncStateMachine
+	private struct _003CShowRangeByMarkItem_003Ed__141 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2804,7 +2928,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 0);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowRangeByMarkItem_003Ed__128>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowRangeByMarkItem_003Ed__141>(ref val, ref this);
 					return;
 				}
 				goto IL_0201;
@@ -2871,7 +2995,11 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private (double, MarkItem?) MinRangeAndItem = (0.0, null);
 
+	private MarkItem? LastDarkTideHoverMark;
+
 	private readonly HandleCursorButton CursorButton = new HandleCursorButton();
+
+	private bool IsCursorHiddenByExtraUi;
 
 	private readonly ExploreInfoItem ExploreInfoItem = new ExploreInfoItem();
 
@@ -2909,6 +3037,8 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private WorldMapChangeGravityButtonItem WorldMapChangeGravityButtonItem;
 
+	private WorldMapAberrantWeatherButtonItem? AberrantWeatherButtonItem;
+
 	private const int MARKICON_HALFSIZE = 70;
 
 	private const int MAX_INT32_NUMBER = int.MaxValue;
@@ -2935,7 +3065,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 31;
+		int num = 32;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -3001,6 +3131,8 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		span[num2] = (29, typeof(UUIItem));
 		num2++;
 		span[num2] = (30, typeof(UUITexture));
+		num2++;
+		span[num2] = (31, typeof(UUIButtonComponent));
 		ComponentRegisterInfos = list;
 		num2 = 3;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -3015,17 +3147,17 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__41))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__44))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__41 obj = default;
+		_003COnBeforeStartAsync_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3053,8 +3185,33 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void SetupParams()
 	{
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		if (ShowParams != null)
 		{
+			if (!ShowParams.MapId.HasValue)
+			{
+				int? num = (ShowParams as IWorldMapAreaOpenParams)?.AreaId;
+				if (num.HasValue && num.GetValueOrDefault() > 0)
+				{
+					Nullable areaInfo = AreaConfig.Instance.GetAreaInfo(num.Value);
+					int? num2;
+					if (!areaInfo.HasValue)
+					{
+						num2 = null;
+					}
+					else
+					{
+						Area valueOrDefault = areaInfo.GetValueOrDefault();
+						num2 = valueOrDefault.MapConfigId;
+					}
+					int? mapId = num2;
+					if (mapId.HasValue && mapId.GetValueOrDefault() > 0)
+					{
+						ShowParams.MapId = mapId;
+					}
+				}
+			}
 			int? markId = ShowParams.MarkId;
 			if (markId.HasValue && markId.GetValueOrDefault() != 0 && !ShowParams.MapId.HasValue)
 			{
@@ -3078,7 +3235,8 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			InstanceIdToMapId();
 		}
 		WorldMapModel.Instance.WorldMapId = OpenParamMapId;
-		int navigateAreaId = ((ShowParams != null) ? GetNavigateAreaId(ShowParams.MarkId, ShowParams.MarkType) : 0);
+		int navigateAreaId = ((ShowParams != null) ? ResolveNavigateAreaId((ShowParams as IWorldMapAreaOpenParams)?.AreaId, ShowParams.MarkId, ShowParams.MarkType) : 0);
+		WarnIfAreaConflict(ShowParams);
 		WorldMapModel.Instance.InitScaleTier(null, navigateAreaId);
 		WorldMapModel.Instance.ResetMapScale();
 	}
@@ -3090,6 +3248,36 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			return 0;
 		}
 		return MapModel.Instance.GetWorldMapMarkAreaId(markId.Value, markType);
+	}
+
+	private static int ResolveNavigateAreaId(int? explicitAreaId, int? markId, EMarkType markType)
+	{
+		if (explicitAreaId.HasValue && explicitAreaId.GetValueOrDefault() > 0)
+		{
+			return explicitAreaId.Value;
+		}
+		return GetNavigateAreaId(markId, markType);
+	}
+
+	private static void WarnIfAreaConflict(IWorldMapViewOpenParams? openParams)
+	{
+		if (!(openParams is IWorldMapAreaOpenParams { AreaId: var areaId }) || !areaId.HasValue || areaId.GetValueOrDefault() <= 0)
+		{
+			return;
+		}
+		int? markId = openParams.MarkId;
+		if (markId.HasValue && markId.GetValueOrDefault() > 0)
+		{
+			int navigateAreaId = GetNavigateAreaId(openParams.MarkId, openParams.MarkType);
+			if (navigateAreaId != 0 && navigateAreaId != areaId.Value)
+			{
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("AreaId", areaId.Value);
+				buffer[1] = ("MarkAreaId", navigateAreaId);
+				buffer[2] = ("MarkId", openParams.MarkId.GetValueOrDefault());
+				MapLogger.WarnOnce("WorldMapAreaConflict", (ELogAuthor)124, "[地图系统]->显式区域与标记所属区域不一致，按显式区域决定档位，标记仅用于聚焦", buffer);
+			}
+		}
 	}
 
 	private void InstanceIdToMapId()
@@ -3127,156 +3315,170 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadAllUiObjAsync_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CLoadAllUiObjAsync_003Ed__51))]
 	private UniTask<bool> LoadAllUiObjAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadAllUiObjAsync_003Ed__46 obj = default;
+		_003CLoadAllUiObjAsync_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadAllUiObjAsync_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadAllUiObjAsync_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestInfrV2Info_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CRequestInfrV2Info_003Ed__52))]
 	private UniTask<bool> RequestInfrV2Info()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestInfrV2Info_003Ed__47 obj = default;
+		_003CRequestInfrV2Info_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestInfrV2Info_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestInfrV2Info_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateMapUiObj_003Ed__48))]
+	[AsyncStateMachine(typeof(_003CCreateMapUiObj_003Ed__53))]
 	private UniTask CreateMapUiObj()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateMapUiObj_003Ed__48 obj = default;
+		_003CCreateMapUiObj_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateMapUiObj_003Ed__48>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateMapUiObj_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateCurrencyItemUiObj_003Ed__49))]
+	[AsyncStateMachine(typeof(_003CCreateCurrencyItemUiObj_003Ed__54))]
 	private UniTask CreateCurrencyItemUiObj()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateCurrencyItemUiObj_003Ed__49 obj = default;
+		_003CCreateCurrencyItemUiObj_003Ed__54 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateCurrencyItemUiObj_003Ed__49>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateCurrencyItemUiObj_003Ed__54>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreatePowerCurrencyItemUiObj_003Ed__50))]
+	[AsyncStateMachine(typeof(_003CCreatePowerCurrencyItemUiObj_003Ed__55))]
 	private UniTask CreatePowerCurrencyItemUiObj()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreatePowerCurrencyItemUiObj_003Ed__50 obj = default;
+		_003CCreatePowerCurrencyItemUiObj_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreatePowerCurrencyItemUiObj_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreatePowerCurrencyItemUiObj_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateCursorItemUiObj_003Ed__51))]
+	[AsyncStateMachine(typeof(_003CCreateCursorItemUiObj_003Ed__56))]
 	private UniTask CreateCursorItemUiObj()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateCursorItemUiObj_003Ed__51 obj = default;
+		_003CCreateCursorItemUiObj_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateCursorItemUiObj_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateCursorItemUiObj_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateExploreItemUiObj_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CCreateExploreItemUiObj_003Ed__57))]
 	private UniTask CreateExploreItemUiObj()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateExploreItemUiObj_003Ed__52 obj = default;
+		_003CCreateExploreItemUiObj_003Ed__57 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateExploreItemUiObj_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateExploreItemUiObj_003Ed__57>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateActivityListItemUiObj_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CCreateActivityListItemUiObj_003Ed__58))]
 	private UniTask CreateActivityListItemUiObj()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateActivityListItemUiObj_003Ed__53 obj = default;
+		_003CCreateActivityListItemUiObj_003Ed__58 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateActivityListItemUiObj_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateActivityListItemUiObj_003Ed__58>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateShowAreaOpenEffect_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CCreateShowAreaOpenEffect_003Ed__59))]
 	private UniTask CreateShowAreaOpenEffect()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateShowAreaOpenEffect_003Ed__54 obj = default;
+		_003CCreateShowAreaOpenEffect_003Ed__59 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateShowAreaOpenEffect_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateShowAreaOpenEffect_003Ed__59>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateUnderseaOverview_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CCreateUnderseaOverview_003Ed__60))]
 	private UniTask CreateUnderseaOverview()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateUnderseaOverview_003Ed__55 obj = default;
+		_003CCreateUnderseaOverview_003Ed__60 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateUnderseaOverview_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateUnderseaOverview_003Ed__60>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateChangeGravityButton_003Ed__56))]
+	[AsyncStateMachine(typeof(_003CCreateChangeGravityButton_003Ed__61))]
 	private UniTask CreateChangeGravityButton()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateChangeGravityButton_003Ed__56 obj = default;
+		_003CCreateChangeGravityButton_003Ed__61 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateChangeGravityButton_003Ed__56>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateChangeGravityButton_003Ed__61>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CCreateWeatherSwitchButton_003Ed__62))]
+	private UniTask CreateWeatherSwitchButton()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CCreateWeatherSwitchButton_003Ed__62 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CCreateWeatherSwitchButton_003Ed__62>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3291,31 +3493,31 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		MultiMapFloorLayout = new GenericLayout<WorldMapSubMapItem, MultiMap>((UUILayoutBase)(object)GetVerticalLayout(15), () => new WorldMapSubMapItem());
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateHonamiMarkSelectPanel_003Ed__59))]
+	[AsyncStateMachine(typeof(_003CCreateHonamiMarkSelectPanel_003Ed__65))]
 	private UniTask CreateHonamiMarkSelectPanel()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateHonamiMarkSelectPanel_003Ed__59 obj = default;
+		_003CCreateHonamiMarkSelectPanel_003Ed__65 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateHonamiMarkSelectPanel_003Ed__59>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateHonamiMarkSelectPanel_003Ed__65>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateRegionalTerminalBar_003Ed__60))]
+	[AsyncStateMachine(typeof(_003CCreateRegionalTerminalBar_003Ed__66))]
 	private UniTask CreateRegionalTerminalBar()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateRegionalTerminalBar_003Ed__60 obj = default;
+		_003CCreateRegionalTerminalBar_003Ed__66 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateRegionalTerminalBar_003Ed__60>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateRegionalTerminalBar_003Ed__66>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3353,6 +3555,9 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		EventSystem.Instance.Add<int>(EEventName.MapOpenFogChange, OnMapOpenFogChange);
 		EventSystem.Instance.Add(EEventName.WorldMapActivityListDataUpdate, (Action)OnWorldMapActivityListDataUpdate);
 		EventSystem.Instance.Add<bool>(EEventName.SetWorldMapCursorButtonVisible, SetWorldMapCursorButtonVisible);
+		EventSystem.Instance.Add(EEventName.OnAberrantWeatherInfoUpdated, (Action)OnAberrantWeatherInfoUpdated);
+		EventSystem.Instance.Add(EEventName.WorldMapPositionChanged, (Action)RefreshWeatherSwitchBtnVisible);
+		EventSystem.Instance.Add(EEventName.WorldMapAfterChangeMap, (Action)RefreshWeatherSwitchBtnVisible);
 	}
 
 	protected override void OnRemoveEventListener()
@@ -3389,6 +3594,9 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		EventSystem.Instance.Remove<int>(EEventName.MapOpenFogChange, OnMapOpenFogChange);
 		EventSystem.Instance.Remove(EEventName.WorldMapActivityListDataUpdate, (Action)OnWorldMapActivityListDataUpdate);
 		EventSystem.Instance.Remove<bool>(EEventName.SetWorldMapCursorButtonVisible, SetWorldMapCursorButtonVisible);
+		EventSystem.Instance.Remove(EEventName.OnAberrantWeatherInfoUpdated, (Action)OnAberrantWeatherInfoUpdated);
+		EventSystem.Instance.Remove(EEventName.WorldMapPositionChanged, (Action)RefreshWeatherSwitchBtnVisible);
+		EventSystem.Instance.Remove(EEventName.WorldMapAfterChangeMap, (Action)RefreshWeatherSwitchBtnVisible);
 	}
 
 	protected override void OnStart()
@@ -3417,6 +3625,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		EWorldMapShowMode showMode = ShowMode;
 		bool uIActive = ((showMode == EWorldMapShowMode.Default || showMode == EWorldMapShowMode.Recall) ? true : false);
 		val.SetUIActive(uIActive);
+		RefreshWeatherSwitchBtn();
 	}
 
 	protected override void OnBeforeShow()
@@ -3429,6 +3638,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		UpdateAreaProgress();
 		UpdateGravityBtn();
 		UpdateCustomizedThumbnail();
+		RefreshWeatherSwitchBtn();
 		if (OpenFogId > 0)
 		{
 			Map?.HandleFogAreaOpen(OpenFogId);
@@ -3441,6 +3651,10 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			if (showParams.SkipToExtraUiName.HasValue)
 			{
 				OpenExtraUi(showParams.SkipToExtraUiName.Value, showParams.SkipToExtraUiParam);
+			}
+			if (showParams.SkipToAberrantWeatherPanel == true)
+			{
+				OnWeatherSwitchBtnClick();
 			}
 			int? markId = showParams.MarkId;
 			if (markId.HasValue && markId.GetValueOrDefault() != 0)
@@ -3499,22 +3713,23 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		WorldMapUiEntity.OutOfViewPortSize = Vector2D.Create((viewportSize.X / 2.0 + 400.0) * (double)num, (viewportSize.Y / 2.0 + 400.0) * (double)num2);
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__67))]
+	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__73))]
 	protected override UniTask OnPlayingStartSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingStartSequenceAsync_003Ed__67 obj = default;
+		_003COnPlayingStartSequenceAsync_003Ed__73 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__67>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__73>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnAfterShow()
 	{
+		WorldMapUiEntity?.WorldMapExtraUiPanelComponent.NotifyOwnerViewAfterShow();
 		EventSystem.Instance.Emit(EEventName.WorldMapViewOpened);
 		ShowParams = null;
 		LifeEventDispatcher.OnWorldMapAfterShow();
@@ -3535,18 +3750,18 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CResumeMapAndRecommendSequence_003Ed__70))]
+	[AsyncStateMachine(typeof(_003CResumeMapAndRecommendSequence_003Ed__76))]
 	private UniTask ResumeMapAndRecommendSequence(float? waitTime = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CResumeMapAndRecommendSequence_003Ed__70 obj = default;
+		_003CResumeMapAndRecommendSequence_003Ed__76 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.waitTime = waitTime;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CResumeMapAndRecommendSequence_003Ed__70>(ref obj);
+		obj._003C_003Et__builder.Start<_003CResumeMapAndRecommendSequence_003Ed__76>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3571,6 +3786,30 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			UnLockSequence.PlayLevelSequenceByName("Start", blockClick: true);
 			Map?.HandleMapTileDelegate();
 		}
+	}
+
+	protected override UniTask OnPlayingCloseSequenceAsync()
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		return NotifyExtraUiHideSequenceAsync();
+	}
+
+	protected override UniTask OnPlayingHideSequenceAsync()
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		return NotifyExtraUiHideSequenceAsync();
+	}
+
+	private UniTask NotifyExtraUiHideSequenceAsync()
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		return WorldMapUiEntity?.WorldMapExtraUiPanelComponent.NotifyOwnerViewHideSequenceAsync() ?? UniTask.CompletedTask;
+	}
+
+	protected override UUIItem OnGetBlurRootItem()
+	{
+		return WorldMapUiEntity?.WorldMapExtraUiPanelComponent.CurrentPanel?.GetBlurRootItem() ?? base.OnGetBlurRootItem();
 	}
 
 	protected override void OnBeforeHide()
@@ -3609,6 +3848,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		if (WorldMapUiEntity != null && WorldMapUiEntity?.Map != null)
 		{
 			WorldMapUiEntity.Tick(delta);
+			RefreshWeatherSwitchBtnProgress();
 			if (ClickedItems == null)
 			{
 				ClickedItems = new List<MarkItem>();
@@ -3744,61 +3984,67 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		EventSystem.Instance.Emit(EEventName.OnWorldMapClose);
 	}
 
-	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__82))]
+	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__92))]
 	protected override UniTask OnDestroyAsyncImplementImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnDestroyAsyncImplementImplement_003Ed__82 obj = default;
+		_003COnDestroyAsyncImplementImplement_003Ed__92 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__82>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__92>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CChangeMapAsyncAfterFocalMark_003Ed__83))]
+	[AsyncStateMachine(typeof(_003CChangeMapAsyncAfterFocalMark_003Ed__93))]
 	private UniTask ChangeMapAsyncAfterFocalMark(WorldMapChangeMapParams changeMapParams)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CChangeMapAsyncAfterFocalMark_003Ed__83 obj = default;
+		_003CChangeMapAsyncAfterFocalMark_003Ed__93 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.changeMapParams = changeMapParams;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChangeMapAsyncAfterFocalMark_003Ed__83>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChangeMapAsyncAfterFocalMark_003Ed__93>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CChangeMapAfterAsync_003Ed__84))]
+	[AsyncStateMachine(typeof(_003CChangeMapAfterAsync_003Ed__94))]
 	private UniTask ChangeMapAfterAsync(WorldMapChangeMapParams changeMapParams)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CChangeMapAfterAsync_003Ed__84 obj = default;
+		_003CChangeMapAfterAsync_003Ed__94 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.changeMapParams = changeMapParams;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChangeMapAfterAsync_003Ed__84>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChangeMapAfterAsync_003Ed__94>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CChangeMapAfterFocusPlayer_003Ed__85))]
+	public UniTask ChangeWorldMapAsync(WorldMapChangeMapParams changeMapParams)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		return ChangeMapAfterAsync(changeMapParams);
+	}
+
+	[AsyncStateMachine(typeof(_003CChangeMapAfterFocusPlayer_003Ed__96))]
 	private UniTask ChangeMapAfterFocusPlayer()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CChangeMapAfterFocusPlayer_003Ed__85 obj = default;
+		_003CChangeMapAfterFocusPlayer_003Ed__96 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChangeMapAfterFocusPlayer_003Ed__85>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChangeMapAfterFocusPlayer_003Ed__96>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3827,18 +4073,18 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			SetTextureByPath(path, texture);
 		};
 		WorldMapUiEntity.MultiFloorComponent.MultiMapFloorLayout = MultiMapFloorLayout;
-		TWorldMapPlaySequenceFunction tWorldMapPlaySequenceFunction = [AsyncStateMachine(typeof(_003C_003CRegisterLogicComponents_003Eb__86_2_003Ed))] (string sequenceName, bool blockClick) =>
+		TWorldMapPlaySequenceFunction tWorldMapPlaySequenceFunction = [AsyncStateMachine(typeof(_003C_003CRegisterLogicComponents_003Eb__97_2_003Ed))] (string sequenceName, bool blockClick) =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CRegisterLogicComponents_003Eb__86_2_003Ed obj = default;
+			_003C_003CRegisterLogicComponents_003Eb__97_2_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = this;
 			obj.sequenceName = sequenceName;
 			obj.blockClick = blockClick;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CRegisterLogicComponents_003Eb__86_2_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CRegisterLogicComponents_003Eb__97_2_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		};
 		WorldMapUiEntity.MultiFloorComponent.WorldMapViewPlaySequenceFunction = tWorldMapPlaySequenceFunction;
@@ -3962,7 +4208,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			HudSequencer.PlayLevelSequenceByName("Show");
 		}
 		JoystickCheck(Info.Instance.IsInGamepad());
-		CursorButton.SetCursorActive(value: true);
+		SetCursorActive(active: true);
 		CheckWaitNoteAndRecommend();
 	}
 
@@ -4019,142 +4265,153 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0014: Invalid comparison between Unknown and I4
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0280: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0285: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0291: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0298: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-		if ((int)eventData.mouseButtonType == 2 || WorldMapUiEntity.SecondaryUiComponent.ExtraSecondaryUiOpen)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)eventData.mouseButtonType == 2)
 		{
 			return;
 		}
-		FVector localPointInPlane = eventData.GetLocalPointInPlane();
-		Vector2D clickedPosition = Vector2D.Create((double)localPointInPlane.X, (double)localPointInPlane.Y);
-		if (WorldMapUiEntity.IsInPlayerMap && WorldMapUiEntity.PlayerComponent.PlayerOutOfBound && InClickRange(clickedPosition, Map?.SelfPlayerNode, singleTest: true).Item1)
+		if (WorldMapUiEntity.WorldMapExtraUiPanelComponent.IsClickOnlyCloseSecondaryUi)
 		{
-			MapFocusPlayer();
-			return;
+			CloseSecondaryUi();
 		}
-		List<MarkItem> clickedItems = new List<MarkItem>();
-		Vector clickPosition = Vector.Create((double)localPointInPlane.X, (double)localPointInPlane.Y, (double)localPointInPlane.Z);
-		int? customClickRange = WorldMapUiEntity.WorldMapExtraUiPanelComponent.GetCustomClickRange();
-		int cellRadius = 1;
-		if (customClickRange.HasValue)
+		else
 		{
-			float num = Math.Max(Math.Max(50f, UiParams.MarkMenuRectSize), customClickRange.Value);
-			cellRadius = Math.Max(1, (int)Math.Ceiling(num / (MapScale * 50f)));
-		}
-		List<MarkItem> list = Map?.GetMarkItemsByClickPosition(clickPosition, cellRadius);
-		List<UniTask<(MarkItem, UUIItem)>> list2 = new List<UniTask<(MarkItem, UUIItem)>>();
-		List<UniTask<(MarkItem, UUIItem)>> list3 = new List<UniTask<(MarkItem, UUIItem)>>();
-		foreach (MarkItem item in list)
-		{
-			if (item.View != null && item.GetInteractiveFlag() && !item.IsOutOfBound)
+			if (WorldMapUiEntity.SecondaryUiComponent.ExtraSecondaryUiOpen)
 			{
-				list2.Add(getMarkTupleFunc(item));
+				return;
 			}
-		}
-		bool singleClickTest = list2.Count <= 1;
-		UniTask val = UniTaskExtensions.ContinueWith<(MarkItem, UUIItem)[]>(UniTask.WhenAll<(MarkItem, UUIItem)>((IEnumerable<UniTask<(MarkItem, UUIItem)>>)list2), (Action<(MarkItem, UUIItem)[]>)(((MarkItem, UUIItem)[] markTupleItemList) =>
-		{
-			for (int i = 0; i < markTupleItemList.Length; i++)
+			FVector localPointInPlane = eventData.GetLocalPointInPlane();
+			Vector2D clickedPosition = Vector2D.Create((double)localPointInPlane.X, (double)localPointInPlane.Y);
+			if (WorldMapUiEntity.IsInPlayerMap && WorldMapUiEntity.PlayerComponent.PlayerOutOfBound && InClickRange(clickedPosition, Map?.SelfPlayerNode, singleTest: true).Item1)
 			{
-				(MarkItem, UUIItem) tuple = markTupleItemList[i];
-				if (InClickRange(clickedPosition, tuple.Item2, singleClickTest, WorldMapUiEntity.WorldMapExtraUiPanelComponent.GetCustomClickRange()).Item1)
+				MapFocusPlayer();
+				return;
+			}
+			List<MarkItem> clickedItems = new List<MarkItem>();
+			Vector clickPosition = Vector.Create((double)localPointInPlane.X, (double)localPointInPlane.Y, (double)localPointInPlane.Z);
+			int? customClickRange = WorldMapUiEntity.WorldMapExtraUiPanelComponent.GetCustomClickRange();
+			int cellRadius = 1;
+			if (customClickRange.HasValue)
+			{
+				float num = Math.Max(Math.Max(50f, UiParams.MarkMenuRectSize), customClickRange.Value);
+				cellRadius = Math.Max(1, (int)Math.Ceiling(num / (MapScale * 50f)));
+			}
+			List<MarkItem> list = Map?.GetMarkItemsByClickPosition(clickPosition, cellRadius);
+			List<UniTask<(MarkItem, UUIItem)>> list2 = new List<UniTask<(MarkItem, UUIItem)>>();
+			List<UniTask<(MarkItem, UUIItem)>> list3 = new List<UniTask<(MarkItem, UUIItem)>>();
+			foreach (MarkItem item in list)
+			{
+				if (item.View != null && item.GetInteractiveFlag() && !item.IsOutOfBound)
 				{
-					clickedItems.Add(tuple.Item1);
+					list2.Add(getMarkTupleFunc(item));
 				}
 			}
-		}));
-		foreach (Dictionary<int, MarkItem> item2 in Map?.GetAllMarkItems().Values)
-		{
-			foreach (MarkItem value in item2.Values)
+			bool singleClickTest = list2.Count <= 1;
+			UniTask val = UniTaskExtensions.ContinueWith<(MarkItem, UUIItem)[]>(UniTask.WhenAll<(MarkItem, UUIItem)>((IEnumerable<UniTask<(MarkItem, UUIItem)>>)list2), (Action<(MarkItem, UUIItem)[]>)(((MarkItem, UUIItem)[] markTupleItemList) =>
 			{
-				if (value.View != null && value.IsOutOfBound)
+				for (int i = 0; i < markTupleItemList.Length; i++)
 				{
-					list3.Add(getMarkTupleFunc(value));
-				}
-			}
-		}
-		singleClickTest = list3.Count <= 1;
-		UniTask val2 = UniTaskExtensions.ContinueWith<(MarkItem, UUIItem)[]>(UniTask.WhenAll<(MarkItem, UUIItem)>((IEnumerable<UniTask<(MarkItem, UUIItem)>>)list3), (Action<(MarkItem, UUIItem)[]>)(((MarkItem, UUIItem)[] markTupleItemList) =>
-		{
-			for (int i = 0; i < markTupleItemList.Length; i++)
-			{
-				(MarkItem, UUIItem) tuple = markTupleItemList[i];
-				if (InClickRange(clickedPosition, tuple.Item2, singleClickTest, WorldMapUiEntity.WorldMapExtraUiPanelComponent.GetCustomClickRange()).Item1)
-				{
-					clickedItems.Add(tuple.Item1);
-				}
-			}
-		}));
-		UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(UniTask.WhenAll(new UniTask[2] { val2, val }), (Action)(() =>
-		{
-			bool flag = false;
-			foreach (MarkItem item3 in clickedItems)
-			{
-				if (item3.IsOutOfBound)
-				{
-					flag = true;
-					break;
-				}
-			}
-			List<MarkItem> list4;
-			if (flag)
-			{
-				list4 = new List<MarkItem>();
-				foreach (MarkItem item4 in clickedItems)
-				{
-					if (item4.IsOutOfBound)
+					(MarkItem, UUIItem) tuple = markTupleItemList[i];
+					if (InClickRange(clickedPosition, tuple.Item2, singleClickTest, WorldMapUiEntity.WorldMapExtraUiPanelComponent.GetCustomClickRange()).Item1)
 					{
-						list4.Add(item4);
+						clickedItems.Add(tuple.Item1);
+					}
+				}
+			}));
+			foreach (Dictionary<int, MarkItem> item2 in Map?.GetAllMarkItems().Values)
+			{
+				foreach (MarkItem value in item2.Values)
+				{
+					if (value.View != null && value.IsOutOfBound)
+					{
+						list3.Add(getMarkTupleFunc(value));
 					}
 				}
 			}
-			else
+			singleClickTest = list3.Count <= 1;
+			UniTask val2 = UniTaskExtensions.ContinueWith<(MarkItem, UUIItem)[]>(UniTask.WhenAll<(MarkItem, UUIItem)>((IEnumerable<UniTask<(MarkItem, UUIItem)>>)list3), (Action<(MarkItem, UUIItem)[]>)(((MarkItem, UUIItem)[] markTupleItemList) =>
 			{
-				list4 = clickedItems;
-			}
-			if (list4.Count == 0)
+				for (int i = 0; i < markTupleItemList.Length; i++)
+				{
+					(MarkItem, UUIItem) tuple = markTupleItemList[i];
+					if (InClickRange(clickedPosition, tuple.Item2, singleClickTest, WorldMapUiEntity.WorldMapExtraUiPanelComponent.GetCustomClickRange()).Item1)
+					{
+						clickedItems.Add(tuple.Item1);
+					}
+				}
+			}));
+			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(UniTask.WhenAll(new UniTask[2] { val2, val }), (Action)(() =>
 			{
-				ClickEmpty(clickedPosition);
-			}
-			else if (list4.Count == 1)
-			{
-				ClickSingleMark(list4[0]);
-			}
-			else if (list4.Count > 1)
-			{
-				ClickMarks(list4, clickedPosition);
-			}
-		})));
-		[AsyncStateMachine(typeof(_003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C102_0_003Ed))]
+				bool flag = false;
+				foreach (MarkItem item3 in clickedItems)
+				{
+					if (item3.IsOutOfBound)
+					{
+						flag = true;
+						break;
+					}
+				}
+				List<MarkItem> list4;
+				if (flag)
+				{
+					list4 = new List<MarkItem>();
+					foreach (MarkItem item4 in clickedItems)
+					{
+						if (item4.IsOutOfBound)
+						{
+							list4.Add(item4);
+						}
+					}
+				}
+				else
+				{
+					list4 = clickedItems;
+				}
+				if (list4.Count == 0)
+				{
+					ClickEmpty(clickedPosition);
+				}
+				else if (list4.Count == 1)
+				{
+					ClickSingleMark(list4[0]);
+				}
+				else if (list4.Count > 1)
+				{
+					ClickMarks(list4, clickedPosition);
+				}
+			})));
+		}
+		[AsyncStateMachine(typeof(_003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C113_0_003Ed))]
 		static UniTask<(MarkItem, UUIItem)> getMarkTupleFunc(MarkItem markItem)
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C102_0_003Ed obj = default;
+			_003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C113_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(MarkItem, UUIItem)>.Create();
 			obj.markItem = markItem;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C102_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003COnPointerUp_003Eg__getMarkTupleFunc_007C113_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 	}
@@ -4264,7 +4521,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("position", position);
 		buffer[1] = ("info", dynamicMarkCreateInfo);
-		instance.Info((ELogModule)57, (ELogAuthor)87, "[CustomMarkItem Debug]WorldMapView.CreateNewCustomMarkItem->", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)59, (ELogAuthor)87, "[CustomMarkItem Debug]WorldMapView.CreateNewCustomMarkItem->", (ReadOnlySpan<(string, object)>)buffer);
 		CustomMarkItem customMarkItem = Map?.CreateCustomMark(dynamicMarkCreateInfo);
 		if (customMarkItem != null)
 		{
@@ -4279,9 +4536,32 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		ClickSingleMark(clickedItem);
 	}
 
+	private MarkItem? FindDarkTideHitMark(Vector2D clickedPosition, IReadOnlyList<MarkItem> inGridMapItems)
+	{
+		MarkItem result = null;
+		double num = double.MaxValue;
+		foreach (MarkItem inGridMapItem in inGridMapItems)
+		{
+			if ((inGridMapItem.MarkType == EMarkType.DarkTidePing || inGridMapItem.MarkType == EMarkType.DarkTideBuilding) && inGridMapItem.View != null)
+			{
+				var (flag, num2) = InClickRangeByUiPosition(clickedPosition, Vector2D.Create((IVector2D)(object)inGridMapItem.GetUiPosition()), singleTest: true);
+				if (flag && num2 < num)
+				{
+					num = num2;
+					result = inGridMapItem;
+				}
+			}
+		}
+		return result;
+	}
+
 	private void ClickSingleMark(MarkItem clickedItem, bool? forceShow = null)
 	{
-		WorldMapUiEntity.QuickNavigateComponent.NavigateTo(clickedItem.MarkId, clickedItem.MarkType, focal: true);
+		WorldMapExtraUiPanel worldMapExtraUiPanel = WorldMapUiEntity?.WorldMapExtraUiPanelComponent.CurrentPanel;
+		if (worldMapExtraUiPanel == null || worldMapExtraUiPanel.CanClickMarkToFocus(clickedItem))
+		{
+			WorldMapUiEntity.QuickNavigateComponent.NavigateTo(clickedItem.MarkId, clickedItem.MarkType, focal: true);
+		}
 	}
 
 	private void ClickSingleMarkImp(MarkItem clickedItem, bool? forceShow = null)
@@ -4396,19 +4676,19 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		return levelSequencePlayer;
 	}
 
-	[AsyncStateMachine(typeof(_003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__112))]
+	[AsyncStateMachine(typeof(_003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__124))]
 	private UniTask OnCloseSecondaryUiByClickOtherMarkCall(List<MarkItem> clickedItems, Vector2D clickedPosition)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__112 obj = default;
+		_003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__124 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.clickedItems = clickedItems;
 		obj.clickedPosition = clickedPosition;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__112>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnCloseSecondaryUiByClickOtherMarkCall_003Ed__124>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4477,7 +4757,12 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnNavigateFocalMarkItem(int markId, EMarkType markType, bool focal, bool focusTween, bool? needTempShow = null)
 	{
-		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		NavigateToMarkInternal(markId, markType, focal, focusTween, needTempShow, null);
+	}
+
+	private void NavigateToMarkInternal(int markId, EMarkType markType, bool focal, bool focusTween, bool? needTempShow, int? areaIdOverride)
+	{
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
 		if (needTempShow == true && Map?.GetMarkItem(markType, markId) == null)
 		{
 			MapModel.Instance.CreateTempMapMark(markId);
@@ -4492,12 +4777,16 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			return;
 		}
 		WorldMapModel instance = WorldMapModel.Instance;
-		int worldMapAreaId = markItem.GetWorldMapAreaId();
-		EWorldMapScaleTier? areaScaleTier = WorldMapModel.GetAreaScaleTier(worldMapAreaId);
-		bool flag = instance.CurrentWorldMapConfigId == 912 && areaScaleTier == EWorldMapScaleTier.Other && !instance.IsAreaInDisplay(instance.CurrentWorldMapConfigId, worldMapAreaId);
+		int areaId = markItem.GetWorldMapAreaId();
+		if (areaIdOverride.HasValue && areaIdOverride.GetValueOrDefault() > 0 && WorldMapModel.GetAreaScaleTier(areaIdOverride.Value).HasValue)
+		{
+			areaId = areaIdOverride.Value;
+		}
+		EWorldMapScaleTier? areaScaleTier = WorldMapModel.GetAreaScaleTier(areaId);
+		bool flag = instance.CurrentWorldMapConfigId == 912 && areaScaleTier == EWorldMapScaleTier.Other && !instance.IsAreaInDisplay(instance.CurrentWorldMapConfigId, areaId);
 		if (areaScaleTier.HasValue && ((areaScaleTier != instance.ScaleTier) | flag))
 		{
-			NavigateAcrossTierAsync(areaScaleTier.Value, worldMapAreaId, markItem, markId, focal);
+			NavigateAcrossTierAsync(areaScaleTier.Value, areaId, markItem, markId, focal);
 			return;
 		}
 		WorldMapUiEntity?.MoveComponent.PushMap(markItem, focusTween);
@@ -4507,13 +4796,13 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNavigateAcrossTierAsync_003Ed__119))]
+	[AsyncStateMachine(typeof(_003CNavigateAcrossTierAsync_003Ed__132))]
 	private UniTask NavigateAcrossTierAsync(EWorldMapScaleTier tier, int areaId, MarkItem markItem, int markId, bool focal)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		_003CNavigateAcrossTierAsync_003Ed__119 obj = default;
+		_003CNavigateAcrossTierAsync_003Ed__132 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.tier = tier;
@@ -4522,7 +4811,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		obj.markId = markId;
 		obj.focal = focal;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNavigateAcrossTierAsync_003Ed__119>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNavigateAcrossTierAsync_003Ed__132>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4597,35 +4886,35 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		});
 	}
 
-	[AsyncStateMachine(typeof(_003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__127))]
+	[AsyncStateMachine(typeof(_003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__140))]
 	private UniTask ChangeMapAsyncAfterFocalMarkAndShowRange(int mapId, NavigateMarkShowRange navigate, EMapGravityDirection? gravity = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__127 obj = default;
+		_003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__140 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.mapId = mapId;
 		obj.navigate = navigate;
 		obj.gravity = gravity;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__127>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChangeMapAsyncAfterFocalMarkAndShowRange_003Ed__140>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CShowRangeByMarkItem_003Ed__128))]
+	[AsyncStateMachine(typeof(_003CShowRangeByMarkItem_003Ed__141))]
 	private UniTask ShowRangeByMarkItem(NavigateMarkShowRange navigate)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowRangeByMarkItem_003Ed__128 obj = default;
+		_003CShowRangeByMarkItem_003Ed__141 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.navigate = navigate;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowRangeByMarkItem_003Ed__128>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowRangeByMarkItem_003Ed__141>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4770,7 +5059,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void InputControllerChange(EInputControllerType eInputControllerType, EInputControllerType inputControllerType)
 	{
-		CursorButton.SetCursorActive(!WorldMapUiEntity.SecondaryUiComponent.IsSecondaryUiOpening && WorldMapUiEntity.WorldMapExtraUiPanelComponent.IsEnableMapCursorButton);
+		SetCursorActive(!WorldMapUiEntity.SecondaryUiComponent.IsSecondaryUiOpening && WorldMapUiEntity.WorldMapExtraUiPanelComponent.IsEnableMapCursorButton);
 	}
 
 	private void OnJoystickCheck()
@@ -4824,18 +5113,18 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CFocusPlayerAcrossTierAsync_003Ed__140))]
+	[AsyncStateMachine(typeof(_003CFocusPlayerAcrossTierAsync_003Ed__153))]
 	private UniTask FocusPlayerAcrossTierAsync(int areaId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CFocusPlayerAcrossTierAsync_003Ed__140 obj = default;
+		_003CFocusPlayerAcrossTierAsync_003Ed__153 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.areaId = areaId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFocusPlayerAcrossTierAsync_003Ed__140>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFocusPlayerAcrossTierAsync_003Ed__153>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4924,60 +5213,106 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	public override UUIItem[]? GetGuideUiItemAndUiItemForShowEx(string[] configParams)
 	{
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0261: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0271: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
 		UUIItem val = null;
-		if (configParams[0] == "BarItem")
+		string text = configParams[0];
+		if (text == "BarItem")
 		{
 			return RegionalTerminalBar?.GetGuideUiItemAndUiItemForShowEx(configParams);
+		}
+		if (text == "DiceGameNpcList")
+		{
+			WorldMapExtraUiPanel currentExtraUiPanel = GetCurrentExtraUiPanel();
+			if (currentExtraUiPanel == null || currentExtraUiPanel.PanelName != EWorldMapExtraUiPanelName.DiceGameMap)
+			{
+				return null;
+			}
+			return currentExtraUiPanel.GetGuideUiItemAndUiItemForShowEx(configParams);
 		}
 		if (configParams[0] == "PanelIndex")
 		{
 			int panelIndex = int.Parse(configParams[1]);
 			val = WorldMapUiEntity?.SecondaryUiComponent.GetSecondaryPanelGuideFocusUiItem((ESecondaryPanel)panelIndex);
+			goto IL_02a0;
+		}
+		int result2;
+		if (text == "RedNameMonster")
+		{
+			if (configParams.Length < 2 || !int.TryParse(configParams[1], out var result))
+			{
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)121, "聚焦引导的额外参数配置有误, RedNameMonster 后必须填写整数怪物 ID", default(ReadOnlySpan<(string, object)>));
+				return null;
+			}
+			WorldMapExtraUiPanel? currentExtraUiPanel2 = GetCurrentExtraUiPanel();
+			if (currentExtraUiPanel2 == null || currentExtraUiPanel2.PanelName != EWorldMapExtraUiPanelName.RedNameMonsterMap)
+			{
+				return null;
+			}
+			Nullable val2 = RedNameMonsterConfig.Instance.TryGetRedNameMonsterConfig(result);
+			if (val2.HasValue)
+			{
+				RedNameMonster value = val2.Value;
+				if (value.MarkId != 0)
+				{
+					value = val2.Value;
+					result2 = value.MarkId;
+					goto IL_0170;
+				}
+			}
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)121, "聚焦引导的额外参数配置有误, 找不到红名怪物对应的地图标记", new ReadOnlySpan<(string, object)>(("monsterId", (object)result)));
+			return null;
+		}
+		if (!int.TryParse(configParams[0], out result2))
+		{
+			return null;
+		}
+		goto IL_0170;
+		IL_0170:
+		Nullable configMark = MapConfig.Instance.GetConfigMark(result2);
+		int? num;
+		if (!configMark.HasValue)
+		{
+			num = null;
 		}
 		else
 		{
-			int num = int.Parse(configParams[0]);
-			Nullable configMark = MapConfig.Instance.GetConfigMark(num);
-			int? num2;
-			if (!configMark.HasValue)
-			{
-				num2 = null;
-			}
-			else
-			{
-				MapMark valueOrDefault = configMark.GetValueOrDefault();
-				num2 = valueOrDefault.ObjectType;
-			}
-			int? num3 = num2;
-			if (!num3.HasValue)
-			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "聚焦引导的额外参数配置有误, 找不到地图标记", new ReadOnlySpan<(string, object)>(("markId", (object)num)));
-				return null;
-			}
-			MarkItem markItem = Map?.GetMarkItem((EMarkType)num3.Value, num);
-			WorldMapUiEntity?.MoveComponent.SetMapPosition(markItem, bUseTween: true, EClampType.ClampToSafeArea, null, null, sendEvent: true, disableDrag: true);
-			val = markItem?.View?.GetIconItem();
-			if (val == null)
-			{
-				return null;
-			}
-			AActor owner = ((UActorComponent)val).GetOwner();
-			TSubclassOf<UActorComponent> val2 = TSubclassOf<UActorComponent>.op_Implicit(UUIButtonComponent.StaticClass());
-			FTransform val3 = new FTransform();
-			UActorComponent val4 = owner.AddComponentByClass(val2, false, ref val3, false, default(FName));
-			((UUIButtonComponent)((val4 is UUIButtonComponent) ? val4 : null)).OnClickCallBack.Bind((Action)(() =>
-			{
-				ClickSingleMark(markItem);
-			}));
+			MapMark valueOrDefault = configMark.GetValueOrDefault();
+			num = valueOrDefault.ObjectType;
 		}
+		int? num2 = num;
+		if (!num2.HasValue)
+		{
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "聚焦引导的额外参数配置有误, 找不到地图标记", new ReadOnlySpan<(string, object)>(("markId", (object)result2)));
+			return null;
+		}
+		MarkItem markItem = Map?.GetMarkItem((EMarkType)num2.Value, result2);
+		WorldMapUiEntity?.MoveComponent.SetMapPosition(markItem, bUseTween: true, EClampType.ClampToSafeArea, null, null, sendEvent: true, disableDrag: true);
+		val = markItem?.View?.GetIconItem();
+		if (val == null)
+		{
+			return null;
+		}
+		AActor owner = ((UActorComponent)val).GetOwner();
+		TSubclassOf<UActorComponent> val3 = TSubclassOf<UActorComponent>.op_Implicit(UUIButtonComponent.StaticClass());
+		FTransform val4 = new FTransform();
+		UActorComponent val5 = owner.AddComponentByClass(val3, false, ref val4, false, default(FName));
+		((UUIButtonComponent)((val5 is UUIButtonComponent) ? val5 : null)).OnClickCallBack.Bind((Action)(() =>
+		{
+			ClickSingleMark(markItem);
+		}));
+		goto IL_02a0;
+		IL_02a0:
 		if (val == null)
 		{
 			return null;
@@ -5028,7 +5363,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		});
 	}
 
-	private void ResetFocusInteract()
+	public void ResetFocusInteract()
 	{
 		WorldMapUiEntity?.InteractComponent.SetJoystickFocus(value: false);
 		ClickedItems = new List<MarkItem>();
@@ -5062,6 +5397,90 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		EventSystem.Instance.Emit(EEventName.OnUpdateGravityBtn, canChangeMapGravity);
 	}
 
+	private void OnWeatherSwitchBtnClick()
+	{
+		ResetFocusInteract();
+		CloseSecondaryUi(() =>
+		{
+			WorldMapUiEntity?.SecondaryUiComponent.ShowAberrantWeatherPanel(GetItem(25));
+		});
+	}
+
+	private void OnAberrantWeatherInfoUpdated()
+	{
+		RefreshWeatherSwitchBtn();
+	}
+
+	private void RefreshWeatherSwitchBtn()
+	{
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		if (AberrantWeatherButtonItem == null)
+		{
+			return;
+		}
+		RefreshWeatherSwitchBtnVisible();
+		AberrantWeatherModel instance = AberrantWeatherModel.Instance;
+		if (instance.CurrentSeasonId.HasValue)
+		{
+			Nullable seasonConfig = AberrantWeatherConfig.Instance.GetSeasonConfig(instance.CurrentSeasonId.Value);
+			if (seasonConfig.HasValue)
+			{
+				SeasonWeather valueOrDefault = seasonConfig.GetValueOrDefault();
+				AberrantWeatherButtonItem.SetLockState(!AberrantWeatherController.IsLocalSeasonAuthority() || (instance != null && instance.IsAuthority && instance.IsSeasonLocked));
+				AberrantWeatherButtonItem.SetWeatherIcon(UiResourceConfig.Instance.GetResourcePath(valueOrDefault.SmallIcon));
+				AberrantWeatherButtonItem.SetProgressColor(valueOrDefault.ProgressBarColor);
+				RefreshWeatherSwitchBtnProgress();
+			}
+		}
+	}
+
+	private void RefreshWeatherSwitchBtnProgress()
+	{
+		if (AberrantWeatherButtonItem == null)
+		{
+			return;
+		}
+		AberrantWeatherModel instance = AberrantWeatherModel.Instance;
+		if (instance != null && instance.IsAuthority && !instance.IsSeasonLocked)
+		{
+			SeasonCycleInfo? seasonCycleInfo = instance.GetSeasonCycleInfo();
+			if (seasonCycleInfo.HasValue)
+			{
+				SeasonCycleInfo valueOrDefault = seasonCycleInfo.GetValueOrDefault();
+				if (valueOrDefault.NextSeasonId.HasValue && valueOrDefault.SeasonId == instance.CurrentSeasonId)
+				{
+					AberrantWeatherButtonItem.SetProgress((float)valueOrDefault.Progress);
+					return;
+				}
+			}
+		}
+		AberrantWeatherButtonItem.SetProgress(0f);
+	}
+
+	private void RefreshWeatherSwitchBtnVisible()
+	{
+		if (AberrantWeatherButtonItem == null)
+		{
+			return;
+		}
+		float mapScale = WorldMapModel.Instance.MapScale;
+		int? currentSeasonId = AberrantWeatherModel.Instance.CurrentSeasonId;
+		if (ShowMode == EWorldMapShowMode.Default)
+		{
+			WorldMapUiEntity? worldMapUiEntity = WorldMapUiEntity;
+			if (worldMapUiEntity != null && worldMapUiEntity.Map?.MapId == 8 && !(mapScale <= 0f) && currentSeasonId.HasValue && AberrantWeatherConfig.Instance.GetSeasonConfig(currentSeasonId.Value).HasValue)
+			{
+				Vector2D mapUiPosition = WorldMapUiEntity.MoveComponent.MapUiPosition;
+				Vector val = Vector.Create((0.0 - mapUiPosition.X) / (double)mapScale, (0.0 - mapUiPosition.Y) / (double)mapScale, 0.0);
+				MapUtil.UiPosition2WorldPosition(val, val);
+				AberrantWeatherButtonItem.SetUiActive(AberrantWeatherConfig.Instance.IsWorldPositionInAberrantWeatherRange(val.X, val.Y));
+				return;
+			}
+		}
+		AberrantWeatherButtonItem.SetUiActive(visibility: false);
+	}
+
 	private void OnMapOpenFogChange(int fogId)
 	{
 		UpdateCustomizedThumbnail();
@@ -5090,7 +5509,7 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OpenExtraUi(EWorldMapExtraUiPanelName panelName, object? param = null)
 	{
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 		WorldMapUiEntity? worldMapUiEntity = WorldMapUiEntity;
 		if (worldMapUiEntity == null || !worldMapUiEntity.WorldMapExtraUiPanelComponent.IsExtraUiViewOpened)
 		{
@@ -5099,11 +5518,22 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			HudSequencer.PlayLevelSequenceByName("Hide");
 		}
 		WorldMapUiEntity?.WorldMapExtraUiPanelComponent.OpenUi(panelName, GetItem(25), param);
+		WorldMapUiEntity? worldMapUiEntity2 = WorldMapUiEntity;
+		if (worldMapUiEntity2 != null && worldMapUiEntity2.WorldMapExtraUiPanelComponent.IsMapCursorHidden)
+		{
+			IsCursorHiddenByExtraUi = true;
+			CursorButton.SetCursorActive(value: false);
+		}
 	}
 
 	private void OnExtraUiViewOpened(WorldMapExtraUiPanel panel)
 	{
 		AddChild(panel);
+	}
+
+	public WorldMapExtraUiPanel? GetCurrentExtraUiPanel()
+	{
+		return WorldMapUiEntity?.WorldMapExtraUiPanelComponent.CurrentPanel;
 	}
 
 	private void OnExtraUiViewClosed()
@@ -5117,6 +5547,16 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			EventSystem.Instance.Emit(EEventName.WorldMapPanelHudVisibleChanged, p1: true);
 			HudSequencer.PlayLevelSequenceByName("Show");
 		}
+		if (IsCursorHiddenByExtraUi)
+		{
+			WorldMapUiEntity? worldMapUiEntity2 = WorldMapUiEntity;
+			if (worldMapUiEntity2 == null || !worldMapUiEntity2.WorldMapExtraUiPanelComponent.IsMapCursorHidden)
+			{
+				IsCursorHiddenByExtraUi = false;
+				WorldMapUiEntity? worldMapUiEntity3 = WorldMapUiEntity;
+				SetCursorActive((worldMapUiEntity3 == null || !worldMapUiEntity3.SecondaryUiComponent.IsSecondaryUiOpening) && (WorldMapUiEntity?.WorldMapExtraUiPanelComponent.IsEnableMapCursorButton ?? true));
+			}
+		}
 	}
 
 	private void EventOpenExtraUiFromMap(EWorldMapExtraUiPanelName panelName, object? param = null)
@@ -5129,23 +5569,34 @@ public class WorldMapView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		WorldMapUiEntity?.WorldMapExtraUiPanelComponent.CloseAllUi();
 	}
 
-	private void SetWorldMapCursorButtonVisible(bool visible)
+	public void SetMapCursorSelected(bool selected)
 	{
-		CursorButton.SetCursorActive(visible);
+		CursorButton.SetSelected(selected);
 	}
 
-	[AsyncStateMachine(typeof(_003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C112_1_003Ed))]
+	private void SetWorldMapCursorButtonVisible(bool visible)
+	{
+		SetCursorActive(visible);
+	}
+
+	private void SetCursorActive(bool active)
+	{
+		bool flag = WorldMapUiEntity?.WorldMapExtraUiPanelComponent.IsMapCursorHidden ?? false;
+		CursorButton.SetCursorActive(active && !flag);
+	}
+
+	[AsyncStateMachine(typeof(_003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C124_1_003Ed))]
 	[CompilerGenerated]
-	internal static UniTask<(MarkItem, UUIItem)> _003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C112_1(MarkItem markItem)
+	internal static UniTask<(MarkItem, UUIItem)> _003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C124_1(MarkItem markItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C112_1_003Ed obj = default;
+		_003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C124_1_003Ed obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<(MarkItem, UUIItem)>.Create();
 		obj.markItem = markItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C112_1_003Ed>(ref obj);
+		obj._003C_003Et__builder.Start<_003C_003COnCloseSecondaryUiByClickOtherMarkCall_003Eg__getMarkTupleFunc_007C124_1_003Ed>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

@@ -11,7 +11,7 @@ public sealed class RobotDestinationPush : IMessage<RobotDestinationPush>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LocationFieldNumber = 3;
+	public const int LocationFieldNumber = 7;
 
 	private Vector location_;
 
@@ -126,7 +126,7 @@ public sealed class RobotDestinationPush : IMessage<RobotDestinationPush>, IMess
 	{
 		if (location_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)Location);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RobotDestinationPush : IMessage<RobotDestinationPush>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

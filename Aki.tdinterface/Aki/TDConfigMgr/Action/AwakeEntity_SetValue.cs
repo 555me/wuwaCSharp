@@ -4,7 +4,7 @@ namespace Aki.TDConfigMgr.Action;
 
 public class AwakeEntity_SetValue
 {
-	public IAwakeWithTransformVar? Position;
+	public IAwakePosType? Position;
 
 	public bool? IsSnap;
 

@@ -6,7 +6,7 @@ using UnrealEngine;
 
 public class ButtonItem : UiPanelBase
 {
-	private class EButtonItemDefine
+	private static class EButtonItemDefine
 	{
 		public const int Button = 0;
 
@@ -180,9 +180,10 @@ public class ButtonItem : UiPanelBase
 
 	public void UnBindGivenUid(int uId)
 	{
-		if (RedDotName.HasValue)
+		UUIItem item = GetItem(2);
+		if (item != null && RedDotName.HasValue)
 		{
-			RedDotController.Instance.UnBindGivenUi(RedDotName.Value, GetItem(2), uId);
+			RedDotController.Instance.UnBindGivenUi(RedDotName.Value, item, uId);
 		}
 	}
 

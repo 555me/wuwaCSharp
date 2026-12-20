@@ -19,7 +19,7 @@ public sealed class PhotoFightTaskRewardResponse : IMessage<PhotoFightTaskReward
 
 	private readonly RepeatedField<PhotoFightTargetPb> targets_ = new RepeatedField<PhotoFightTargetPb>();
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class PhotoFightTaskRewardResponse : IMessage<PhotoFightTaskReward
 		targets_.WriteTo(ref output, _repeated_targets_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -208,7 +208,7 @@ public sealed class PhotoFightTaskRewardResponse : IMessage<PhotoFightTaskReward
 			case 42u:
 				targets_.AddEntriesFrom(ref input, _repeated_targets_codec);
 				break;
-			case 96u:
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

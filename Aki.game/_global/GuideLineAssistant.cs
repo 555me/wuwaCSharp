@@ -302,7 +302,7 @@ public class GuideLineAssistant : ControllerAssistantBase
 		//IL_01e7: Expected I4, but got Unknown
 		if (!ObjectUtils.IsValid((UObject)(object)PersistentSpline))
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "GuideLineAssistant:UE.BP_Fx_WayFinding_C还未加载", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "GuideLineAssistant:UE.BP_Fx_WayFinding_C还未加载", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LogicTreeContainer currentTrack = GetCurrentTrack();

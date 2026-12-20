@@ -13,13 +13,13 @@ public sealed class RoguelikeBossInstStartRequest : IMessage<RoguelikeBossInstSt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
-	public const int RoleListFieldNumber = 15;
+	public const int RoleListFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_roleList_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_roleList_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> roleList_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class RoguelikeBossInstStartRequest : IMessage<RoguelikeBossInstSt
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		roleList_.WriteTo(ref output, _repeated_roleList_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ActivityId);
 		}
-		roleList_.WriteTo(ref output, _repeated_roleList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class RoguelikeBossInstStartRequest : IMessage<RoguelikeBossInstSt
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 120u:
-			case 122u:
+			case 32u:
+			case 34u:
 				roleList_.AddEntriesFrom(ref input, _repeated_roleList_codec);
+				break;
+			case 80u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

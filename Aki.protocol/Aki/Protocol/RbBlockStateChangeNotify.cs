@@ -11,15 +11,15 @@ public sealed class RbBlockStateChangeNotify : IMessage<RbBlockStateChangeNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 4;
+	public const int IncIdFieldNumber = 7;
 
 	private int incId_;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 5;
 
 	private long entityId_;
 
-	public const int StateFieldNumber = 11;
+	public const int StateFieldNumber = 12;
 
 	private RbBlockPbState state_;
 
@@ -180,17 +180,17 @@ public sealed class RbBlockStateChangeNotify : IMessage<RbBlockStateChangeNotify
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(EntityId);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(IncId);
 		}
 		if (state_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)State);
 		}
 		if (_unknownFields != null)
@@ -269,13 +269,13 @@ public sealed class RbBlockStateChangeNotify : IMessage<RbBlockStateChangeNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
 				EntityId = input.ReadInt64();
 				break;
-			case 32u:
+			case 56u:
 				IncId = input.ReadInt32();
 				break;
-			case 90u:
+			case 98u:
 				if (state_ == null)
 				{
 					State = new RbBlockPbState();

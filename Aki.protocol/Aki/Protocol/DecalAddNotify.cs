@@ -13,9 +13,9 @@ public sealed class DecalAddNotify : IMessage<DecalAddNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 10;
+	public const int InfoFieldNumber = 1;
 
-	private static readonly FieldCodec<DecalInfo> _repeated_info_codec = FieldCodec.ForMessage<DecalInfo>(82u, DecalInfo.Parser);
+	private static readonly FieldCodec<DecalInfo> _repeated_info_codec = FieldCodec.ForMessage<DecalInfo>(10u, DecalInfo.Parser);
 
 	private readonly RepeatedField<DecalInfo> info_ = new RepeatedField<DecalInfo>();
 
@@ -160,7 +160,7 @@ public sealed class DecalAddNotify : IMessage<DecalAddNotify>, IMessage, IEquata
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

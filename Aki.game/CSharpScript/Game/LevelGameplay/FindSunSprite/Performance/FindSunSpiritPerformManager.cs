@@ -898,7 +898,7 @@ public class FindSunSpiritPerformManager
 							num2++;
 							continue;
 						}
-						Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "虚影找日灵初始化获取实体失败", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "虚影找日灵初始化获取实体失败", default(ReadOnlySpan<(string, object)>));
 						goto end_IL_000e;
 					}
 				}
@@ -1004,14 +1004,14 @@ public class FindSunSpiritPerformManager
 					{
 						if (result != true)
 						{
-							Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "虚影找日灵，等待日灵实体失败", new ReadOnlySpan<(string, object)>(("pbDataIdList", (object)pbDataIdList)));
+							Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "虚影找日灵，等待日灵实体失败", new ReadOnlySpan<(string, object)>(("pbDataIdList", (object)pbDataIdList)));
 						}
 						foreach (int sunSpiritEntityId in config.SunSpiritEntityIds)
 						{
 							EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(sunSpiritEntityId);
 							if (entityByPbDataId == null)
 							{
-								Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "虚影找日灵，找不到日灵实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)sunSpiritEntityId)));
+								Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "虚影找日灵，找不到日灵实体", new ReadOnlySpan<(string, object)>(("pbDataId", (object)sunSpiritEntityId)));
 								return;
 							}
 							findSunSpiritPerformManager.SunSpiritEntityHandleList.Add(entityByPbDataId);

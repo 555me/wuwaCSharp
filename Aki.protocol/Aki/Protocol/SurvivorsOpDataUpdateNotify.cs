@@ -13,21 +13,21 @@ public sealed class SurvivorsOpDataUpdateNotify : IMessage<SurvivorsOpDataUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddsFieldNumber = 10;
+	public const int AddsFieldNumber = 2;
 
-	private static readonly FieldCodec<SurvivorsOpData> _repeated_adds_codec = FieldCodec.ForMessage<SurvivorsOpData>(82u, SurvivorsOpData.Parser);
+	private static readonly FieldCodec<SurvivorsOpData> _repeated_adds_codec = FieldCodec.ForMessage<SurvivorsOpData>(18u, SurvivorsOpData.Parser);
 
 	private readonly RepeatedField<SurvivorsOpData> adds_ = new RepeatedField<SurvivorsOpData>();
 
-	public const int UpdatesFieldNumber = 6;
+	public const int UpdatesFieldNumber = 10;
 
-	private static readonly FieldCodec<SurvivorsOpData> _repeated_updates_codec = FieldCodec.ForMessage<SurvivorsOpData>(50u, SurvivorsOpData.Parser);
+	private static readonly FieldCodec<SurvivorsOpData> _repeated_updates_codec = FieldCodec.ForMessage<SurvivorsOpData>(82u, SurvivorsOpData.Parser);
 
 	private readonly RepeatedField<SurvivorsOpData> updates_ = new RepeatedField<SurvivorsOpData>();
 
-	public const int RemovesFieldNumber = 11;
+	public const int RemovesFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> removes_ = new RepeatedField<int>();
 
@@ -179,9 +179,9 @@ public sealed class SurvivorsOpDataUpdateNotify : IMessage<SurvivorsOpDataUpdate
 			output.WriteRawTag((byte)8);
 			output.WriteInt32(ForceIncId);
 		}
-		updates_.WriteTo(ref output, _repeated_updates_codec);
 		adds_.WriteTo(ref output, _repeated_adds_codec);
 		removes_.WriteTo(ref output, _repeated_removes_codec);
+		updates_.WriteTo(ref output, _repeated_updates_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -246,15 +246,15 @@ public sealed class SurvivorsOpDataUpdateNotify : IMessage<SurvivorsOpDataUpdate
 			case 8u:
 				ForceIncId = input.ReadInt32();
 				break;
-			case 50u:
-				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
-				break;
-			case 82u:
+			case 18u:
 				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
 				break;
-			case 88u:
-			case 90u:
+			case 32u:
+			case 34u:
 				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
+				break;
+			case 82u:
+				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
 				break;
 			}
 		}

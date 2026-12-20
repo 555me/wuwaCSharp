@@ -13,20 +13,20 @@ public sealed class SurvivorsStepAdvanceRequest : IMessage<SurvivorsStepAdvanceR
 	{
 		None = 0,
 		PrepareStepPbData = 2,
-		CombatStepPbData = 10,
-		EndStepPbData = 11,
-		RewardStepPbData = 15
+		CombatStepPbData = 9,
+		EndStepPbData = 7,
+		RewardStepPbData = 3
 	}
 
 	private UnknownFieldSet _unknownFields;
 
 	public const int PrepareStepPbDataFieldNumber = 2;
 
-	public const int CombatStepPbDataFieldNumber = 10;
+	public const int CombatStepPbDataFieldNumber = 9;
 
-	public const int EndStepPbDataFieldNumber = 11;
+	public const int EndStepPbDataFieldNumber = 7;
 
-	public const int RewardStepPbDataFieldNumber = 15;
+	public const int RewardStepPbDataFieldNumber = 3;
 
 	private object stepPbData_;
 
@@ -263,20 +263,20 @@ public sealed class SurvivorsStepAdvanceRequest : IMessage<SurvivorsStepAdvanceR
 			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)PrepareStepPbData);
 		}
-		if (stepPbDataCase_ == StepPbDataOneofCase.CombatStepPbData)
+		if (stepPbDataCase_ == StepPbDataOneofCase.RewardStepPbData)
 		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)CombatStepPbData);
+			output.WriteRawTag((byte)26);
+			output.WriteMessage((IMessage)(object)RewardStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)EndStepPbData);
 		}
-		if (stepPbDataCase_ == StepPbDataOneofCase.RewardStepPbData)
+		if (stepPbDataCase_ == StepPbDataOneofCase.CombatStepPbData)
 		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)RewardStepPbData);
+			output.WriteRawTag((byte)74);
+			output.WriteMessage((IMessage)(object)CombatStepPbData);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,18 +384,18 @@ public sealed class SurvivorsStepAdvanceRequest : IMessage<SurvivorsStepAdvanceR
 				PrepareStepPbData = survivorsPrepareStepPbData;
 				break;
 			}
-			case 82u:
+			case 26u:
 			{
-				SurvivorsCombatStepPbData survivorsCombatStepPbData = new SurvivorsCombatStepPbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.CombatStepPbData)
+				SurvivorsRewardStepPbData survivorsRewardStepPbData = new SurvivorsRewardStepPbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.RewardStepPbData)
 				{
-					survivorsCombatStepPbData.MergeFrom(CombatStepPbData);
+					survivorsRewardStepPbData.MergeFrom(RewardStepPbData);
 				}
-				input.ReadMessage((IMessage)(object)survivorsCombatStepPbData);
-				CombatStepPbData = survivorsCombatStepPbData;
+				input.ReadMessage((IMessage)(object)survivorsRewardStepPbData);
+				RewardStepPbData = survivorsRewardStepPbData;
 				break;
 			}
-			case 90u:
+			case 58u:
 			{
 				SurvivorsEndStepPbData survivorsEndStepPbData = new SurvivorsEndStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
@@ -406,15 +406,15 @@ public sealed class SurvivorsStepAdvanceRequest : IMessage<SurvivorsStepAdvanceR
 				EndStepPbData = survivorsEndStepPbData;
 				break;
 			}
-			case 122u:
+			case 74u:
 			{
-				SurvivorsRewardStepPbData survivorsRewardStepPbData = new SurvivorsRewardStepPbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.RewardStepPbData)
+				SurvivorsCombatStepPbData survivorsCombatStepPbData = new SurvivorsCombatStepPbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.CombatStepPbData)
 				{
-					survivorsRewardStepPbData.MergeFrom(RewardStepPbData);
+					survivorsCombatStepPbData.MergeFrom(CombatStepPbData);
 				}
-				input.ReadMessage((IMessage)(object)survivorsRewardStepPbData);
-				RewardStepPbData = survivorsRewardStepPbData;
+				input.ReadMessage((IMessage)(object)survivorsCombatStepPbData);
+				CombatStepPbData = survivorsCombatStepPbData;
 				break;
 			}
 			}

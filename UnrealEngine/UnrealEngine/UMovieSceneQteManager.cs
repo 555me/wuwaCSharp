@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/SequenceDialogue.MovieSceneQteManager")]
-[UnrealStructLayout(568, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 568)]
+[UnrealStructLayout(592, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 592)]
 public class UMovieSceneQteManager : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/SequenceDialogue.MovieSceneQteManager";

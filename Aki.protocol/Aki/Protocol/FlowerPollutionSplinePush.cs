@@ -11,15 +11,15 @@ public sealed class FlowerPollutionSplinePush : IMessage<FlowerPollutionSplinePu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ManagerEntityIdFieldNumber = 2;
+	public const int ManagerEntityIdFieldNumber = 9;
 
 	private long managerEntityId_;
 
-	public const int SplineConfigIdFieldNumber = 9;
+	public const int SplineConfigIdFieldNumber = 7;
 
 	private int splineConfigId_;
 
-	public const int IsRemovePollutionFieldNumber = 5;
+	public const int IsRemovePollutionFieldNumber = 1;
 
 	private bool isRemovePollution_;
 
@@ -178,20 +178,20 @@ public sealed class FlowerPollutionSplinePush : IMessage<FlowerPollutionSplinePu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ManagerEntityId != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(ManagerEntityId);
-		}
 		if (IsRemovePollution)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsRemovePollution);
 		}
 		if (SplineConfigId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SplineConfigId);
+		}
+		if (ManagerEntityId != 0L)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt64(ManagerEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class FlowerPollutionSplinePush : IMessage<FlowerPollutionSplinePu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ManagerEntityId = input.ReadInt64();
-				break;
-			case 40u:
+			case 8u:
 				IsRemovePollution = input.ReadBool();
 				break;
-			case 72u:
+			case 56u:
 				SplineConfigId = input.ReadInt32();
+				break;
+			case 72u:
+				ManagerEntityId = input.ReadInt64();
 				break;
 			}
 		}

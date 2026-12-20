@@ -60,11 +60,6 @@ public struct IVehicleEnteringNpcTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleEnteringNpcTarget GetRootAsIVehicleEnteringNpcTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleEnteringNpcTarget(_bb, default);
@@ -86,74 +81,5 @@ public struct IVehicleEnteringNpcTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehicleEnteringNpcTarget> CreateIVehicleEnteringNpcTarget(FlatBufferBuilder builder, EVehicleEnteringTarget Type = EVehicleEnteringTarget.Player, int TargetVehicle = 0, int TargetNpc = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddTargetNpc(builder, TargetNpc);
-		AddTargetVehicle(builder, TargetVehicle);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIVehicleEnteringNpcTarget(builder);
-	}
-
-	public static void StartIVehicleEnteringNpcTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleEnteringTarget type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetVehicle(FlatBufferBuilder builder, int targetVehicle)
-	{
-		builder.AddInt(1, targetVehicle, 0);
-	}
-
-	public static void AddTargetNpc(FlatBufferBuilder builder, int targetNpc)
-	{
-		builder.AddInt(2, targetNpc, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IVehicleEnteringNpcTarget> EndIVehicleEnteringNpcTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleEnteringNpcTarget>(builder.EndTable());
-	}
-
-	public IVehicleEnteringNpcTargetT UnPack()
-	{
-		IVehicleEnteringNpcTargetT vehicleEnteringNpcTargetT = new IVehicleEnteringNpcTargetT();
-		UnPackTo(vehicleEnteringNpcTargetT);
-		return vehicleEnteringNpcTargetT;
-	}
-
-	public void UnPackTo(IVehicleEnteringNpcTargetT _o)
-	{
-		_o.Type = Type;
-		_o.TargetVehicle = TargetVehicle;
-		_o.TargetNpc = TargetNpc;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVehicleEnteringNpcTarget> Pack(FlatBufferBuilder builder, IVehicleEnteringNpcTargetT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehicleEnteringNpcTarget(builder, _o.Type, _o.TargetVehicle, _o.TargetNpc, _o.NullMask);
 	}
 }

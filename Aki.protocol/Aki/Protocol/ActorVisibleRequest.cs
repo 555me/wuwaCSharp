@@ -11,11 +11,11 @@ public sealed class ActorVisibleRequest : IMessage<ActorVisibleRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 9;
+	public const int IdFieldNumber = 12;
 
 	private long id_;
 
-	public const int IsActorVisibleFieldNumber = 7;
+	public const int IsActorVisibleFieldNumber = 5;
 
 	private bool isActorVisible_;
 
@@ -153,12 +153,12 @@ public sealed class ActorVisibleRequest : IMessage<ActorVisibleRequest>, IMessag
 	{
 		if (IsActorVisible)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(IsActorVisible);
 		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ActorVisibleRequest : IMessage<ActorVisibleRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 40u:
 				IsActorVisible = input.ReadBool();
 				break;
-			case 72u:
+			case 96u:
 				Id = input.ReadInt64();
 				break;
 			}

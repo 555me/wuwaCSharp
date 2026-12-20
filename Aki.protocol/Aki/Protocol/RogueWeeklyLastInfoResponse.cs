@@ -11,11 +11,11 @@ public sealed class RogueWeeklyLastInfoResponse : IMessage<RogueWeeklyLastInfoRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int RogueWeeklyLastInfoFieldNumber = 15;
+	public const int RogueWeeklyLastInfoFieldNumber = 14;
 
 	private RogueWeeklyLastInfo rogueWeeklyLastInfo_;
 
@@ -151,15 +151,15 @@ public sealed class RogueWeeklyLastInfoResponse : IMessage<RogueWeeklyLastInfoRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (rogueWeeklyLastInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)RogueWeeklyLastInfo);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RogueWeeklyLastInfoResponse : IMessage<RogueWeeklyLastInfoRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 122u:
+			case 114u:
 				if (rogueWeeklyLastInfo_ == null)
 				{
 					RogueWeeklyLastInfo = new RogueWeeklyLastInfo();
 				}
 				input.ReadMessage((IMessage)(object)RogueWeeklyLastInfo);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

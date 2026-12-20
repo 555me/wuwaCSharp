@@ -51,7 +51,7 @@ public class MailBindController : UiControllerBase
 					Awaiter<IMessage> val2;
 					if (num != 0)
 					{
-						val2 = Net.Instance.CallAsync((ERequestMessageId)19713, (IMessage)(object)val, 0).GetAwaiter();
+						val2 = Net.Instance.CallAsync((ERequestMessageId)16594, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -138,12 +138,12 @@ public class MailBindController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21177, (Action<IMessage, CallbackStatus>)OnMailBindInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)15429, (Action<IMessage, CallbackStatus>)OnMailBindInfoNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21177);
+		Net.Instance.UnRegister((ENotifyMessageId)15429);
 	}
 
 	public void MainBindInfoRequest()
@@ -154,7 +154,7 @@ public class MailBindController : UiControllerBase
 		{
 			if (!result)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)44, "请求邮箱绑定信息出错", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "请求邮箱绑定信息出错", default(ReadOnlySpan<(string, object)>));
 			}
 		}));
 	}
@@ -175,7 +175,7 @@ public class MailBindController : UiControllerBase
 	public void MailBindRequest()
 	{
 		MailBindRequest val = MailBindRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22555, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21989, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			if ((int)(MailBindResponse)msg != 0)
@@ -188,7 +188,7 @@ public class MailBindController : UiControllerBase
 	public void MailBindRewardRequest()
 	{
 		MailBindRewardRequest val = MailBindRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)24034, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19317, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -199,7 +199,7 @@ public class MailBindController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28271);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24377);
 				}
 				else
 				{

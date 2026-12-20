@@ -487,7 +487,7 @@ public class PhoneMsgPanelViewBig(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						}
 						goto IL_0180;
 					}
-					Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "聊天气泡&背景未初始化完成，不能打开手机通讯大界面。", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "聊天气泡&背景未初始化完成，不能打开手机通讯大界面。", default(ReadOnlySpan<(string, object)>));
 					phoneMsgPanelViewBig.CloseMe();
 					goto end_IL_000e;
 				case 0:
@@ -520,7 +520,7 @@ public class PhoneMsgPanelViewBig(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					phoneMsgPanelViewBig.GetItem(10).SetUIActive(phoneMsgPanelViewBig.ChatPartnerTabItemDataList.Count == 0);
 					if (!(phoneMsgPanelViewBig.OpenParam is PhoneMsgPanelViewData phoneMsgPanelViewData))
 					{
-						Log.Instance.Warn((ELogModule)316, (ELogAuthor)44, "打开手机界面PhoneMsgPanelViewBig时OpenParam未定义，埋点上报不生效！", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)319, (ELogAuthor)44, "打开手机界面PhoneMsgPanelViewBig时OpenParam未定义，埋点上报不生效！", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{

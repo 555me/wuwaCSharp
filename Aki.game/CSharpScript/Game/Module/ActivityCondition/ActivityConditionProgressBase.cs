@@ -22,7 +22,7 @@ public abstract class ActivityConditionProgressBase : ActivityConditionBase
 		buffer[0] = ("conditionId", ConditionId);
 		buffer[1] = ("conditionType", GetType().Name);
 		buffer[2] = ("target", target);
-		instance.Error((ELogModule)121, (ELogAuthor)79, "[ActivityCondition] 进度条件目标值非法", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)124, (ELogAuthor)79, "[ActivityCondition] 进度条件目标值非法", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 

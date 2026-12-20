@@ -103,7 +103,7 @@ public class CascadeResolver
 			}
 			Log instance = Log.Instance;
 			(string, object) reference = ("Pos", $"({pos.Row},{pos.Col})");
-			instance.Error((ELogModule)346, (ELogAuthor)118, "[MarkCrossClearPresentation] 十字引爆找不到对应表现事件", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)349, (ELogAuthor)118, "[MarkCrossClearPresentation] 十字引爆找不到对应表现事件", new ReadOnlySpan<(string, object)>(in reference));
 		}
 
 		public void MarkDetonationPresentation(GridPosition pos)
@@ -129,7 +129,7 @@ public class CascadeResolver
 			}
 			Log instance = Log.Instance;
 			(string, object) reference = ("Pos", $"({pos.Row},{pos.Col})");
-			instance.Error((ELogModule)346, (ELogAuthor)118, "[MarkDetonationPresentation] 引爆找不到对应表现事件", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)349, (ELogAuthor)118, "[MarkDetonationPresentation] 引爆找不到对应表现事件", new ReadOnlySpan<(string, object)>(in reference));
 		}
 
 		public void RequestUltimateStrike(GridPosition origin, GridPosition target, EPieceClearReason reason)
@@ -547,7 +547,7 @@ public class CascadeResolver
 		{
 			if (sourceRanks.Count == 0)
 			{
-				Log.Instance.Error((ELogModule)346, (ELogAuthor)118, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招来源颜色排名配置为空", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+				Log.Instance.Error((ELogModule)349, (ELogAuthor)118, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招来源颜色排名配置为空", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 				return false;
 			}
 			if (targetRank <= 0 || targetRank > colorCount)
@@ -557,7 +557,7 @@ public class CascadeResolver
 				buffer[0] = ("SkillId", skillId);
 				buffer[1] = ("TargetRank", targetRank);
 				buffer[2] = ("ColorCount", colorCount);
-				instance.Error((ELogModule)346, (ELogAuthor)118, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招目标颜色排名配置无效", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)118, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招目标颜色排名配置无效", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 			for (int i = 0; i < sourceRanks.Count; i++)
@@ -571,7 +571,7 @@ public class CascadeResolver
 					buffer2[1] = ("SourceRank", num);
 					buffer2[2] = ("TargetRank", targetRank);
 					buffer2[3] = ("ColorCount", colorCount);
-					instance2.Error((ELogModule)346, (ELogAuthor)118, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招来源颜色排名配置无效", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)349, (ELogAuthor)118, "[MechanicContext.ValidateAllureUltimateRanks] 心月狐大招来源颜色排名配置无效", (ReadOnlySpan<(string, object)>)buffer2);
 					return false;
 				}
 			}
@@ -703,7 +703,7 @@ public class CascadeResolver
 				buffer[1] = ("From", type);
 				buffer[2] = ("Target", targetType);
 				buffer[3] = ("Presentation", presentation);
-				instance.Error((ELogModule)346, (ELogAuthor)118, "[MechanicContext.AddRecolorEvent] 心月狐改色失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)118, "[MechanicContext.AddRecolorEvent] 心月狐改色失败", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 			Owner.PieceRecolors.Add(new PieceRecolorEvent(pos, type, targetType, piece2, presentation));
@@ -1502,7 +1502,7 @@ public class CascadeResolver
 				buffer[1] = ("上限", num2);
 				buffer[2] = ("残留队列", ClearQueue.Count);
 				buffer[3] = ("已消除", PieceClears.Count);
-				instance.Warn((ELogModule)346, (ELogAuthor)88, "[DrainAndPack] 消除队列排空超上限，疑似死循环，强制中断", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)349, (ELogAuthor)88, "[DrainAndPack] 消除队列排空超上限，疑似死循环，强制中断", (ReadOnlySpan<(string, object)>)buffer);
 				ClearQueue.Clear();
 			}
 			if (ChainTicked || DirectChainHits.Count == 0)
@@ -2184,7 +2184,7 @@ public class CascadeResolver
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Pos", $"({spawnSlot.Pos.Row},{spawnSlot.Pos.Col})");
 				buffer[1] = ("Type", spawnSlot.Type);
-				instance.Error((ELogModule)346, (ELogAuthor)88, "[SpawnSpecials] 产物位本段没有消除事件，产物无处挂载", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)88, "[SpawnSpecials] 产物位本段没有消除事件，产物无处挂载", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

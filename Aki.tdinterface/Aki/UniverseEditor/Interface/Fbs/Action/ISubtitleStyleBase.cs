@@ -21,11 +21,6 @@ public struct ISubtitleStyleBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISubtitleStyleBase GetRootAsISubtitleStyleBase(ByteBuffer _bb)
 	{
 		return GetRootAsISubtitleStyleBase(_bb, default);
@@ -47,53 +42,5 @@ public struct ISubtitleStyleBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISubtitleStyleBase> CreateISubtitleStyleBase(FlatBufferBuilder builder, ESubtitleStyle Type = ESubtitleStyle.LevelA)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISubtitleStyleBase(builder);
-	}
-
-	public static void StartISubtitleStyleBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESubtitleStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISubtitleStyleBase> EndISubtitleStyleBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISubtitleStyleBase>(builder.EndTable());
-	}
-
-	public ISubtitleStyleBaseT UnPack()
-	{
-		ISubtitleStyleBaseT subtitleStyleBaseT = new ISubtitleStyleBaseT();
-		UnPackTo(subtitleStyleBaseT);
-		return subtitleStyleBaseT;
-	}
-
-	public void UnPackTo(ISubtitleStyleBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISubtitleStyleBase> Pack(FlatBufferBuilder builder, ISubtitleStyleBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISubtitleStyleBase(builder, _o.Type);
 	}
 }

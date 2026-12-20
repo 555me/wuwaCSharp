@@ -11,7 +11,7 @@ public sealed class RoguelikeResultNotify : IMessage<RoguelikeResultNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoguelikeResultInfoFieldNumber = 1;
+	public const int RoguelikeResultInfoFieldNumber = 10;
 
 	private RoguelikeResultInfo roguelikeResultInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RoguelikeResultNotify : IMessage<RoguelikeResultNotify>, IMe
 	{
 		if (roguelikeResultInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)RoguelikeResultInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoguelikeResultNotify : IMessage<RoguelikeResultNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

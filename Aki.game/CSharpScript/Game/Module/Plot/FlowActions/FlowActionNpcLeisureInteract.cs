@@ -20,7 +20,7 @@ public class FlowActionNpcLeisureInteract : FlowActionBase
 		NpcLeisureInteract val2 = (NpcLeisureInteract)(object)((val is NpcLeisureInteract) ? val : null);
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)43, " LevelEventNpcLeisureInteract, 坐下参数为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)43, " LevelEventNpcLeisureInteract, 坐下参数为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ENpcLeisureInteract type = val2.Option.Type;

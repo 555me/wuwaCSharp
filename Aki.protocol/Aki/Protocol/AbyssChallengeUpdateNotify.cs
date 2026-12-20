@@ -13,9 +13,9 @@ public sealed class AbyssChallengeUpdateNotify : IMessage<AbyssChallengeUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockChallengeIdsFieldNumber = 6;
+	public const int UnlockChallengeIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_unlockChallengeIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_unlockChallengeIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> unlockChallengeIds_ = new RepeatedField<int>();
 
@@ -187,8 +187,8 @@ public sealed class AbyssChallengeUpdateNotify : IMessage<AbyssChallengeUpdateNo
 			case 42u:
 				challengeInfos_.AddEntriesFrom(ref input, _repeated_challengeInfos_codec);
 				break;
-			case 48u:
-			case 50u:
+			case 104u:
+			case 106u:
 				unlockChallengeIds_.AddEntriesFrom(ref input, _repeated_unlockChallengeIds_codec);
 				break;
 			}

@@ -691,7 +691,7 @@ public sealed class VisualNovelAssetCache
 						buffer[0] = ("talkId", item.Id);
 						buffer[1] = ("media", _003CmediaName_003E5__2);
 						buffer[2] = ("path", _003CassetPath_003E5__3);
-						instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说口型资源加载失败", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说口型资源加载失败", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{

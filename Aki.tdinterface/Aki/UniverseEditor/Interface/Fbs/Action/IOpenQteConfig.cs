@@ -21,11 +21,6 @@ public struct IOpenQteConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOpenQteConfig GetRootAsIOpenQteConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIOpenQteConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IOpenQteConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOpenQteConfig> CreateIOpenQteConfig(FlatBufferBuilder builder, EOpenQteType Type = EOpenQteType.PanelQte)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIOpenQteConfig(builder);
-	}
-
-	public static void StartIOpenQteConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EOpenQteType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IOpenQteConfig> EndIOpenQteConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOpenQteConfig>(builder.EndTable());
-	}
-
-	public IOpenQteConfigT UnPack()
-	{
-		IOpenQteConfigT openQteConfigT = new IOpenQteConfigT();
-		UnPackTo(openQteConfigT);
-		return openQteConfigT;
-	}
-
-	public void UnPackTo(IOpenQteConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IOpenQteConfig> Pack(FlatBufferBuilder builder, IOpenQteConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOpenQteConfig(builder, _o.Type);
 	}
 }

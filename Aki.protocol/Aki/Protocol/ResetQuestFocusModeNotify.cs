@@ -11,7 +11,7 @@ public sealed class ResetQuestFocusModeNotify : IMessage<ResetQuestFocusModeNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReasonFieldNumber = 11;
+	public const int ReasonFieldNumber = 13;
 
 	private ResetQuestFocusModeReason reason_;
 
@@ -126,7 +126,7 @@ public sealed class ResetQuestFocusModeNotify : IMessage<ResetQuestFocusModeNoti
 	{
 		if (Reason != ResetQuestFocusModeReason.EnterSealedArea)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ResetQuestFocusModeNotify : IMessage<ResetQuestFocusModeNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

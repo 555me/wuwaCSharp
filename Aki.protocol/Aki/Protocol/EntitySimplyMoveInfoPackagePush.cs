@@ -13,13 +13,13 @@ public sealed class EntitySimplyMoveInfoPackagePush : IMessage<EntitySimplyMoveI
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MoveInfosFieldNumber = 15;
+	public const int MoveInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<EntitySimplyMoveInfo> _repeated_moveInfos_codec = FieldCodec.ForMessage<EntitySimplyMoveInfo>(122u, EntitySimplyMoveInfo.Parser);
+	private static readonly FieldCodec<EntitySimplyMoveInfo> _repeated_moveInfos_codec = FieldCodec.ForMessage<EntitySimplyMoveInfo>(98u, EntitySimplyMoveInfo.Parser);
 
 	private readonly RepeatedField<EntitySimplyMoveInfo> moveInfos_ = new RepeatedField<EntitySimplyMoveInfo>();
 
-	public const int SceneOwnerIdFieldNumber = 8;
+	public const int SceneOwnerIdFieldNumber = 10;
 
 	private int sceneOwnerId_;
 
@@ -144,7 +144,7 @@ public sealed class EntitySimplyMoveInfoPackagePush : IMessage<EntitySimplyMoveI
 	{
 		if (SceneOwnerId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(SceneOwnerId);
 		}
 		moveInfos_.WriteTo(ref output, _repeated_moveInfos_codec);
@@ -205,10 +205,10 @@ public sealed class EntitySimplyMoveInfoPackagePush : IMessage<EntitySimplyMoveI
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 80u:
 				SceneOwnerId = input.ReadInt32();
 				break;
-			case 122u:
+			case 98u:
 				moveInfos_.AddEntriesFrom(ref input, _repeated_moveInfos_codec);
 				break;
 			}

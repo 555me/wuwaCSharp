@@ -46,7 +46,7 @@ public class SceneItemManipulableAdsorbedState(SceneItemManipulatableComponent s
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", SceneItem?.ActorComp?.CreatureData.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)32, "被控物进入被吸附状态之前未初始化吸附配置", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)32, "被控物进入被吸附状态之前未初始化吸附配置", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		SceneItem.ForceMoving = true;
 		SceneItem.ResetForceDisplace();

@@ -47,16 +47,16 @@ public class PlatformCloudSdkBase : PlatformSdkWindows
 	{
 		if (CloudGameManagerLauncher.Instance.IsPreLaunch)
 		{
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)16, "请求下发缓存的SDK登录信息 预启动跳过重复流程", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)16, "请求下发缓存的SDK登录信息 预启动跳过重复流程", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CloudGameManager.Instance.SendData(ECloudGameSendData.RequestLogin);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "请求下发缓存的SDK登录信息", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "请求下发缓存的SDK登录信息", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public override void SdkCreateRole()
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)16, "云游戏上报创建新角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)16, "云游戏上报创建新角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string createRoleInfo = KuroSdkControllerTool.GetCreateRoleInfo();
@@ -66,7 +66,7 @@ public class PlatformCloudSdkBase : PlatformSdkWindows
 
 	public override void SdkSelectRole()
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)16, "云游戏上报选择新角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)16, "云游戏上报选择新角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string roleInfo = KuroSdkControllerTool.GetRoleInfo();
@@ -76,7 +76,7 @@ public class PlatformCloudSdkBase : PlatformSdkWindows
 
 	public override void SdkLevelUpRole()
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)16, "云游戏上报角色升级", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)16, "云游戏上报角色升级", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string roleInfo = KuroSdkControllerTool.GetRoleInfo();
@@ -87,7 +87,7 @@ public class PlatformCloudSdkBase : PlatformSdkWindows
 	public override void SdkOpenLoginWnd()
 	{
 		CloudGameManager.Instance.SendData(ECloudGameSendData.RequestLogin);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "请求重新下发缓存的SDK登录信息", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "请求重新下发缓存的SDK登录信息", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public override void OpenUserCenter()
@@ -113,7 +113,7 @@ public class PlatformCloudSdkBase : PlatformSdkWindows
 			return;
 		}
 		LastOpenPostViewTime = Time.Instance.Now;
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "打开公告", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "打开公告", default(ReadOnlySpan<(string, object)>));
 		FunctionModel instance = FunctionModel.Instance;
 		PlayerInfoModel instance2 = PlayerInfoModel.Instance;
 		string type = (KuroSdkController.Instance.GetIfGlobalSdk() ? "global" : "cn");
@@ -128,17 +128,17 @@ public class PlatformCloudSdkBase : PlatformSdkWindows
 		openPostWebViewParam.gameOrientation = "2";
 		openPostWebViewParam.type = type;
 		string text = Json.Stringify((object)openPostWebViewParam, (JsonSerializerOptions)null);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "云游戏OpenPostWebView", new ReadOnlySpan<(string, object)>(("data", (object)text)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "云游戏OpenPostWebView", new ReadOnlySpan<(string, object)>(("data", (object)text)));
 		CloudGameManager.Instance.SendDataByKey(ECloudGameSendData.OpenPostWebView, text);
 	}
 
 	public override void CustomerServiceResultCallBack(string result)
 	{
 		PlatformSdkIos.ISdkCustomerService sdkCustomerService = Json.Parse<PlatformSdkIos.ISdkCustomerService>(result, (JsonSerializerOptions)null);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "当前客服红点数量", new ReadOnlySpan<(string, object)>(("num", (object)result)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "当前客服红点数量", new ReadOnlySpan<(string, object)>(("num", (object)result)));
 		if (sdkCustomerService != null)
 		{
-			Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "当前客服红点数量", new ReadOnlySpan<(string, object)>(("num", (object)sdkCustomerService.isredot)));
+			Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "当前客服红点数量", new ReadOnlySpan<(string, object)>(("num", (object)sdkCustomerService.isredot)));
 			CurrentCustomerShowState = sdkCustomerService.isredot > 0;
 		}
 		EventSystem.Instance.Emit(EEventName.SdkCustomerRedPointRefresh);
@@ -163,7 +163,7 @@ public class PlatformCloudSdkBase : PlatformSdkWindows
 		}, KuroSdkJsonOptions.Unescaped);
 		Log instance = Log.Instance;
 		(string, object) reference = ("sdkJson", text ?? "");
-		instance.Info((ELogModule)225, (ELogAuthor)59, "OpenWebView", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)228, (ELogAuthor)59, "OpenWebView", new ReadOnlySpan<(string, object)>(in reference));
 		CloudGameManager.Instance.SendDataByKey(ECloudGameSendData.OpenWebView, text);
 	}
 
@@ -206,7 +206,7 @@ public class PlatformCloudSdkBase : PlatformSdkWindows
 
 	public override void RecoverSdkData()
 	{
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "PlatformCloudSdkBase.RecoverSdkData", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "PlatformCloudSdkBase.RecoverSdkData", default(ReadOnlySpan<(string, object)>));
 		CloudGameManager.Instance.TryRequestGamePadDevice();
 	}
 }

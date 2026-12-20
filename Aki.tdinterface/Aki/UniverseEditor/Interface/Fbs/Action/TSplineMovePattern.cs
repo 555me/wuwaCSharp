@@ -4,6 +4,7 @@ public enum TSplineMovePattern : byte
 {
 	NONE,
 	IAirPassageMove,
+	IDivingPassageMove,
 	IMechaAirPassageMove,
 	IMotorcycleTrack,
 	IPathLineMove,

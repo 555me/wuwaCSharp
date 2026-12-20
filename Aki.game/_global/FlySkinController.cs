@@ -22,16 +22,16 @@ public class FlySkinController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21114, (Action<IMessage, CallbackStatus>)OnRoleFlyEquipNotify);
-		Net.Instance.Register((ENotifyMessageId)19754, (Action<IMessage, CallbackStatus>)OnRoleFlyEquipChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)21836, (Action<IMessage, CallbackStatus>)OnFlyEquipAddNotifyNotify);
+		Net.Instance.Register((ENotifyMessageId)21502, (Action<IMessage, CallbackStatus>)OnRoleFlyEquipNotify);
+		Net.Instance.Register((ENotifyMessageId)26747, (Action<IMessage, CallbackStatus>)OnRoleFlyEquipChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)22862, (Action<IMessage, CallbackStatus>)OnFlyEquipAddNotifyNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21114);
-		Net.Instance.UnRegister((ENotifyMessageId)19754);
-		Net.Instance.UnRegister((ENotifyMessageId)21836);
+		Net.Instance.UnRegister((ENotifyMessageId)21502);
+		Net.Instance.UnRegister((ENotifyMessageId)26747);
+		Net.Instance.UnRegister((ENotifyMessageId)22862);
 	}
 
 	private void OnRoleFlyEquipNotify(IMessage? msg, CallbackStatus? status)
@@ -95,7 +95,7 @@ public class FlySkinController : UiControllerBase
 		FlySkinWearRequest val = FlySkinWearRequest.Create();
 		val.RoleId = roleDataId;
 		val.SkinId = skinId;
-		Net.Instance.Call((ERequestMessageId)22343, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16100, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -112,7 +112,7 @@ public class FlySkinController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25179);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29686);
 				}
 			}
 		}), 0);
@@ -126,7 +126,7 @@ public class FlySkinController : UiControllerBase
 		}
 		FlySkinWearAllRoleRequest val = FlySkinWearAllRoleRequest.Create();
 		val.SkinId = skinId;
-		Net.Instance.Call((ERequestMessageId)17655, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15614, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -146,7 +146,7 @@ public class FlySkinController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15632);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24309);
 				}
 			}
 		}), 0);
@@ -161,7 +161,7 @@ public class FlySkinController : UiControllerBase
 		FlySkinUnLoadRequest val = FlySkinUnLoadRequest.Create();
 		val.RoleId = roleDataId;
 		val.SkinId = skinId;
-		Net.Instance.Call((ERequestMessageId)22401, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24381, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -177,7 +177,7 @@ public class FlySkinController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29892);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24163);
 				}
 			}
 		}), 0);
@@ -191,7 +191,7 @@ public class FlySkinController : UiControllerBase
 		}
 		FlySkinAllUnLoadRequest val = FlySkinAllUnLoadRequest.Create();
 		val.SkinType = (int)skinType;
-		Net.Instance.Call((ERequestMessageId)17171, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27214, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -210,7 +210,7 @@ public class FlySkinController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29892);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24163);
 				}
 			}
 		}), 0);

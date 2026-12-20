@@ -24,7 +24,7 @@ public class SimpleLevelSequenceActor
 
 	private UDefaultLevelSequenceInstanceData? CameraSequenceData;
 
-	private TsBaseCharacter? Character;
+	private BaseActorComponent? TargetActorComp;
 
 	private readonly TArray<AActor> BindingActors = new TArray<AActor>();
 
@@ -114,6 +114,8 @@ public class SimpleLevelSequenceActor
 
 	private readonly Vector TempVector4 = Vector.Create();
 
+	private readonly Vector TargetFloorLocation = Vector.Create();
+
 	private FTransformDouble TempTransform;
 
 	private Action? OnPauseCallback;
@@ -124,17 +126,17 @@ public class SimpleLevelSequenceActor
 
 	public SimpleLevelSequenceActor(ULevelSequence levelSequence)
 	{
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
 		FRotator val = new FRotator(0f, 0f, 0f);
 		FVectorDouble val2 = new FVectorDouble(0.0, 0.0, 0.0);
 		FVectorDouble val3 = new FVectorDouble(1.0, 1.0, 1.0);
@@ -253,12 +255,12 @@ public class SimpleLevelSequenceActor
 		ALevelSequenceActor? director = Director;
 		if (director == null || !((UnrealObject)director).IsValid())
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:失败，!this.Director?.IsValid()", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:失败，!this.Director?.IsValid()", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!HasCameraTrack)
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:失败，!this.HasCameraTrack", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:失败，!this.HasCameraTrack", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		UiSequence = true;
@@ -271,14 +273,14 @@ public class SimpleLevelSequenceActor
 				{
 					if (!result)
 					{
-						Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:失败，OpenView(EUiViewName.TimeTrackControlView", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:失败，OpenView(EUiViewName.TimeTrackControlView", default(ReadOnlySpan<(string, object)>));
 						TsInteractionUtils.ClearCurrentOpenViewName();
 						TimeTrackController.Instance.HandleTimeTrackControlViewClose();
 						TimeTrackController.Instance.FinishCallback(value: false);
 					}
 					else if (!CameraController.Instance.MainModel.IsToSceneCameraMode())
 					{
-						Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:失败，IsToSceneCameraMode", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:失败，IsToSceneCameraMode", default(ReadOnlySpan<(string, object)>));
 						TsInteractionUtils.ClearCurrentOpenViewName();
 						TimeTrackController.Instance.HandleTimeTrackControlViewClose();
 						UiManager.Instance.GetViewByName(EUiViewName.TimeTrackControlView)?.CloseMe();
@@ -341,7 +343,7 @@ public class SimpleLevelSequenceActor
 		FQualifiedFrameTime val = (FQualifiedFrameTime)obj;
 		FadeInInTime = playParam.InTime;
 		FadeInOutTime = playParam.OutTime;
-		Character = playParam.Target;
+		TargetActorComp = playParam.Target;
 		DefaultPlayParam = playParam;
 		DefaultPlayParam.DelayUpdateFrame = 0;
 		DefaultPlayParam.PlayedTime = 0f;
@@ -614,7 +616,7 @@ public class SimpleLevelSequenceActor
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("CameraMode", CameraModel.Instance?.MainModel.CameraMode);
-			instance.Info((ELogModule)88, (ELogAuthor)46, "DoPlayToMark为JumpToEnd或者没有camera轨道", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Info((ELogModule)90, (ELogAuthor)46, "DoPlayToMark为JumpToEnd或者没有camera轨道", new ReadOnlySpan<(string, object)>(in reference));
 			PlayLevelSequence();
 			return;
 		}
@@ -622,7 +624,7 @@ public class SimpleLevelSequenceActor
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("CameraMode", CameraModel.Instance?.MainModel.CameraMode);
-			instance2.Info((ELogModule)88, (ELogAuthor)46, "DoPlayToMark首次绑定", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Info((ELogModule)90, (ELogAuthor)46, "DoPlayToMark首次绑定", new ReadOnlySpan<(string, object)>(in reference2));
 			if ((int)TransitInType == 1)
 			{
 				GenerateBlackScreen(InMask, DurationInTime, FadeInInTime, FadeInOutTime, () =>
@@ -638,7 +640,7 @@ public class SimpleLevelSequenceActor
 		}
 		Log instance3 = Log.Instance;
 		(string, object) reference3 = ("CameraMode", CameraModel.Instance?.MainModel.CameraMode);
-		instance3.Info((ELogModule)88, (ELogAuthor)46, "DoPlayToMark非首次绑定", new ReadOnlySpan<(string, object)>(in reference3));
+		instance3.Info((ELogModule)90, (ELogAuthor)46, "DoPlayToMark非首次绑定", new ReadOnlySpan<(string, object)>(in reference3));
 		if ((int)TransitInType == 1)
 		{
 			GenerateBlackScreen(InMask, DurationInTime, FadeInInTime, FadeInOutTime, () =>
@@ -674,14 +676,14 @@ public class SimpleLevelSequenceActor
 
 	private void PlayDefaultLevelSequence()
 	{
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		ALevelSequenceActor? director = Director;
 		if (director == null || !((UnrealObject)director).IsValid())
 		{
@@ -689,12 +691,7 @@ public class SimpleLevelSequenceActor
 		}
 		Director.bOverrideInstanceData = true;
 		ULevelSequencePlayer sequencePlayer = Director.SequencePlayer;
-		if (sequencePlayer == null || !((UnrealObject)sequencePlayer).IsValid())
-		{
-			return;
-		}
-		TsBaseCharacter? character = Character;
-		if (character != null && ((UnrealObject)character).IsValid() && DefaultPlayParam != null)
+		if (sequencePlayer != null && ((UnrealObject)sequencePlayer).IsValid() && IsTargetValid(TargetActorComp) && DefaultPlayParam != null)
 		{
 			if (TransformOriginActor == null)
 			{
@@ -706,12 +703,12 @@ public class SimpleLevelSequenceActor
 			}
 			Ticker val3 = TickSystem.Instance.Add((Action<float>)DefaultLevelSequenceAfterTick, "SimpleLevelSequenceActor", (ETickingGroup)4, false, 0, false);
 			DefaultPlayAfterTickId = val3.Id;
-			DefaultPlayParam.InitPlayerRotator.DeepCopy(Character.CharacterActorComponent.ActorRotationProxy);
-			DefaultPlayParam.InitPlayerFloorLocation.DeepCopy(Character.CharacterActorComponent.FloorLocation);
+			DefaultPlayParam.InitPlayerRotator.DeepCopy(TargetActorComp.ActorRotationProxy);
+			DefaultPlayParam.InitPlayerFloorLocation.DeepCopy(GetTargetFloorLocation(TargetActorComp));
 			((UMovieSceneSequencePlayer)sequencePlayer).Play();
 			((UMovieSceneSequencePlayer)sequencePlayer).SetPlayRate(0f);
 			((UMovieSceneSequencePlayer)sequencePlayer).Pause();
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)58, "LevelSequence默认播放", new ReadOnlySpan<(string, object)>(("levelSequence", (object)LevelSequence)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)58, "LevelSequence默认播放", new ReadOnlySpan<(string, object)>(("levelSequence", (object)LevelSequence)));
 		}
 	}
 
@@ -825,7 +822,7 @@ public class SimpleLevelSequenceActor
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("levelSequence", LevelSequence);
 		buffer[1] = ("mark", mark);
-		instance.Info((ELogModule)130, (ELogAuthor)34, "LevelSequence播放至对应mark", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)133, (ELogAuthor)34, "LevelSequence播放至对应mark", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void PlayLevelsequenceLooping(bool bReverse, int numLoops)
@@ -877,7 +874,7 @@ public class SimpleLevelSequenceActor
 		buffer[0] = ("levelSequence", LevelSequence);
 		buffer[1] = ("bReverse", bReverse);
 		buffer[2] = ("numLoops", numLoops);
-		instance.Info((ELogModule)130, (ELogAuthor)40, "LevelSequence循环播放", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)133, (ELogAuthor)40, "LevelSequence循环播放", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void PlayLevelsequenceLoopingBetweenMark(bool jumpToEnd)
@@ -1121,7 +1118,7 @@ public class SimpleLevelSequenceActor
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("levelSequence", LevelSequence);
 			buffer[1] = ("mark", mark);
-			instance.Error((ELogModule)130, (ELogAuthor)34, "mark配置不合法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)133, (ELogAuthor)34, "mark配置不合法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;
@@ -1137,7 +1134,7 @@ public class SimpleLevelSequenceActor
 		ALevelSequenceActor? director = Director;
 		if (director == null || !((UnrealObject)director).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)88, (ELogAuthor)46, "SimpleLevelSeqeunce:EnterSceneCamera Director为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)90, (ELogAuthor)46, "SimpleLevelSeqeunce:EnterSceneCamera Director为空", default(ReadOnlySpan<(string, object)>));
 			enterCameraCb?.Invoke();
 			return;
 		}
@@ -1582,45 +1579,46 @@ public class SimpleLevelSequenceActor
 
 	private void DefaultLevelSequenceAfterTick(float delta)
 	{
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_040c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0411: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0426: Unknown result type (might be due to invalid IL or missing references)
-		//IL_042b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0440: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_049d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0434: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0439: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0449: Unknown result type (might be due to invalid IL or missing references)
+		//IL_044e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0511: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0516: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0507: Unknown result type (might be due to invalid IL or missing references)
-		//IL_050c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_076d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0777: Unknown result type (might be due to invalid IL or missing references)
 		ALevelSequenceActor? director = Director;
 		if (director == null || !((UnrealObject)director).IsValid() || (IsPause && !ForceTickOneFrameEventPause))
 		{
@@ -1629,13 +1627,8 @@ public class SimpleLevelSequenceActor
 		ForceTickOneFrameEventPause = false;
 		Director.bOverrideInstanceData = true;
 		ULevelSequencePlayer sequencePlayer = Director.SequencePlayer;
-		Character = Global.BaseCharacter;
-		if (sequencePlayer == null || !((UnrealObject)sequencePlayer).IsValid())
-		{
-			return;
-		}
-		TsBaseCharacter? character = Character;
-		if (character == null || !((UnrealObject)character).IsValid() || DefaultPlayParam == null)
+		TargetActorComp = DefaultPlayParam?.Target;
+		if (sequencePlayer == null || !((UnrealObject)sequencePlayer).IsValid() || !IsTargetValid(TargetActorComp) || DefaultPlayParam == null)
 		{
 			return;
 		}
@@ -1644,23 +1637,23 @@ public class SimpleLevelSequenceActor
 		{
 			TempVector.DeepCopy(bindSetting.AttachLocationOffset);
 			FName val = (FNameUtil.IsNothing(bindSetting.AttachSocketName) ? CharacterNameDefines.Instance.ROOT : bindSetting.AttachSocketName);
+			USkeletalMeshComponent skeletalMesh = TargetActorComp.SkeletalMesh;
 			FVectorDouble location;
-			if (val != CharacterNameDefines.Instance.ROOT)
+			if (val != CharacterNameDefines.Instance.ROOT && skeletalMesh != null && ((UnrealObject)skeletalMesh).IsValid() && ((USceneComponent)skeletalMesh).DoesSocketExist(val))
 			{
-				FTransformDouble val2 = ((USceneComponent)((ACharacter)Character).Mesh).D_GetSocketTransform(val, (ERelativeTransformSpace)2);
-				FTransformDouble val3 = ((USceneComponent)((ACharacter)Character).Mesh).D_GetSocketTransform(CharacterNameDefines.Instance.ROOT, (ERelativeTransformSpace)2);
+				FTransformDouble val2 = ((USceneComponent)skeletalMesh).D_GetSocketTransform(val, (ERelativeTransformSpace)2);
+				FTransformDouble val3 = ((USceneComponent)skeletalMesh).D_GetSocketTransform(CharacterNameDefines.Instance.ROOT, (ERelativeTransformSpace)2);
 				location = val2.GetLocation();
 				FVectorDouble val4 = val3.TransformPosition(ref location);
 				TempVector2.DeepCopy(ref val4);
 				TempVector.AdditionEqual(TempVector2);
 			}
-			CharacterActorComponent characterActorComponent = Character.CharacterActorComponent;
-			TempRotator.DeepCopy(characterActorComponent.ActorRotationProxy);
+			TempRotator.DeepCopy(TargetActorComp.ActorRotationProxy);
 			TempRotator.Pitch = 0f;
 			TempRotator.Roll = 0f;
 			TempRotator.Quaternion(TempQuat);
 			TempQuat.RotateVector(TempVector, TempVector);
-			TempVector.AdditionEqual(characterActorComponent.FloorLocation);
+			TempVector.AdditionEqual(GetTargetFloorLocation(TargetActorComp));
 			TempRotator.AdditionEqual((IRotator)(object)bindSetting.AttachRotatorOffset);
 			TempRotator.Quaternion(TempQuat);
 			if (!DefaultPlayParam.HasLastFrameFloorLocationZ)
@@ -1723,7 +1716,7 @@ public class SimpleLevelSequenceActor
 		}
 		if (DefaultPlayParam.FollowSetting.IsFollowTarget && DefaultPlayParam.DelayUpdateFrame >= DefaultPlayParam.MaxDelayUpdateFrame)
 		{
-			TempVector2.DeepCopy(Character.CharacterActorComponent.FloorLocation);
+			TempVector2.DeepCopy(GetTargetFloorLocation(TargetActorComp));
 			Vector tempVector = TempVector3;
 			FVectorDouble location = ((AActor)SceneCamera.Camera).D_K2_GetActorLocation();
 			tempVector.DeepCopy(ref location);
@@ -1774,32 +1767,48 @@ public class SimpleLevelSequenceActor
 		}
 	}
 
+	private static bool IsTargetValid(BaseActorComponent? target)
+	{
+		if (target != null && ((EntityComponent)target).Valid)
+		{
+			return target.Owner != null;
+		}
+		return false;
+	}
+
+	private Vector GetTargetFloorLocation(BaseActorComponent target)
+	{
+		if (target is CharacterActorComponent characterActorComponent)
+		{
+			return characterActorComponent.FloorLocation;
+		}
+		TargetFloorLocation.DeepCopy(target.ActorLocationProxy);
+		GravityUtils.Instance.AddZnInGravityForActor(target, TargetFloorLocation, 0f - target.ScaledHalfHeight);
+		return TargetFloorLocation;
+	}
+
 	private bool ProcessCollistion()
 	{
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-		TsBaseCharacter baseCharacter = Global.BaseCharacter;
-		if (baseCharacter != null && ((UnrealObject)baseCharacter).IsValid())
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		BaseActorComponent baseActorComponent = DefaultPlayParam?.Target;
+		if (IsTargetValid(baseActorComponent))
 		{
-			CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
-			if (characterActorComponent != null && ((EntityComponent)characterActorComponent).Valid)
+			SceneSubCamera? sceneCamera = SceneCamera;
+			if (sceneCamera != null)
 			{
-				SceneSubCamera? sceneCamera = SceneCamera;
-				if (sceneCamera != null)
+				BP_CineCamera_C? camera = sceneCamera.Camera;
+				if (((camera != null) ? new bool?(((UnrealObject)camera).IsValid()) : ((bool?)null)) == true)
 				{
-					BP_CineCamera_C? camera = sceneCamera.Camera;
-					if (((camera != null) ? new bool?(((UnrealObject)camera).IsValid()) : ((bool?)null)) == true)
-					{
-						GenerateSphereTrace();
-						((UTraceBaseElement)CameraSphereTrace).ActorsToIgnore.Empty(true);
-						((UTraceBaseElement)CameraSphereTrace).ActorsToIgnore.Add((AActor)(object)baseCharacter);
-						Vector tempVector = TempVector;
-						FVectorDouble val = ((AActor)SceneCamera.Camera).D_K2_GetActorLocation();
-						tempVector.FromUeVector(ref val);
-						TraceElementCommon.Instance.SetStartLocation((UTraceBaseElement)(object)CameraSphereTrace, (IVector)(object)baseCharacter.CharacterActorComponent.ActorLocationProxy);
-						TraceElementCommon.Instance.SetEndLocation((UTraceBaseElement)(object)CameraSphereTrace, (IVector)(object)TempVector);
-						return TraceElementCommon.Instance.SphereTrace(CameraSphereTrace, "SimpleLevelSequenceActor_CheckCollision_Camera");
-					}
+					GenerateSphereTrace();
+					((UTraceBaseElement)CameraSphereTrace).ActorsToIgnore.Empty(true);
+					((UTraceBaseElement)CameraSphereTrace).ActorsToIgnore.Add(baseActorComponent.Owner);
+					Vector tempVector = TempVector;
+					FVectorDouble val = ((AActor)SceneCamera.Camera).D_K2_GetActorLocation();
+					tempVector.FromUeVector(ref val);
+					TraceElementCommon.Instance.SetStartLocation((UTraceBaseElement)(object)CameraSphereTrace, (IVector)(object)baseActorComponent.ActorLocationProxy);
+					TraceElementCommon.Instance.SetEndLocation((UTraceBaseElement)(object)CameraSphereTrace, (IVector)(object)TempVector);
+					return TraceElementCommon.Instance.SphereTrace(CameraSphereTrace, "SimpleLevelSequenceActor_CheckCollision_Camera");
 				}
 			}
 		}

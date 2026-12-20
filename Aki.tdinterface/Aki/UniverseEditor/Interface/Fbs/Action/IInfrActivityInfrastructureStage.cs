@@ -34,11 +34,6 @@ public struct IInfrActivityInfrastructureStage : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInfrActivityInfrastructureStage GetRootAsIInfrActivityInfrastructureStage(ByteBuffer _bb)
 	{
 		return GetRootAsIInfrActivityInfrastructureStage(_bb, default);
@@ -60,60 +55,5 @@ public struct IInfrActivityInfrastructureStage : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInfrActivityInfrastructureStage> CreateIInfrActivityInfrastructureStage(FlatBufferBuilder builder, EInfrActivityBuildStageType Type = EInfrActivityBuildStageType.Infrastructure, int Stage = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddStage(builder, Stage);
-		AddType(builder, Type);
-		return EndIInfrActivityInfrastructureStage(builder);
-	}
-
-	public static void StartIInfrActivityInfrastructureStage(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInfrActivityBuildStageType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddStage(FlatBufferBuilder builder, int stage)
-	{
-		builder.AddInt(1, stage, 0);
-	}
-
-	public static Offset<IInfrActivityInfrastructureStage> EndIInfrActivityInfrastructureStage(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInfrActivityInfrastructureStage>(builder.EndTable());
-	}
-
-	public IInfrActivityInfrastructureStageT UnPack()
-	{
-		IInfrActivityInfrastructureStageT infrActivityInfrastructureStageT = new IInfrActivityInfrastructureStageT();
-		UnPackTo(infrActivityInfrastructureStageT);
-		return infrActivityInfrastructureStageT;
-	}
-
-	public void UnPackTo(IInfrActivityInfrastructureStageT _o)
-	{
-		_o.Type = Type;
-		_o.Stage = Stage;
-	}
-
-	public static Offset<IInfrActivityInfrastructureStage> Pack(FlatBufferBuilder builder, IInfrActivityInfrastructureStageT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInfrActivityInfrastructureStage(builder, _o.Type, _o.Stage);
 	}
 }

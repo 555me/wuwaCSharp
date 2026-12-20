@@ -60,7 +60,7 @@ public sealed class SolarSchoolExamGameplay : SolarSchoolGameplayBase, ISolarSch
 		ref(string, object) reference = ref buffer[1];
 		SolarSchoolExamEvent value = examEvent.Value;
 		reference = ("choiceGroupId", value.ChoiceGroupId);
-		instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 等待选择选项", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 等待选择选项", (ReadOnlySpan<(string, object)>)buffer);
 		ChoiceIds.Clear();
 		SolarSchoolConfig instance2 = SolarSchoolConfig.Instance;
 		value = examEvent.Value;
@@ -112,7 +112,7 @@ public sealed class SolarSchoolExamGameplay : SolarSchoolGameplayBase, ISolarSch
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("configId", GameplayId);
 			buffer[1] = ("choiceId", choiceId);
-			instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 选项表缺行，按答错结算", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 选项表缺行，按答错结算", (ReadOnlySpan<(string, object)>)buffer);
 			JudgeSuccess = false;
 		}
 		else
@@ -125,7 +125,7 @@ public sealed class SolarSchoolExamGameplay : SolarSchoolGameplayBase, ISolarSch
 		buffer2[0] = ("configId", GameplayId);
 		buffer2[1] = ("choiceId", choiceId);
 		buffer2[2] = ("success", JudgeSuccess);
-		instance2.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 选项判定", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 选项判定", (ReadOnlySpan<(string, object)>)buffer2);
 		GotoState("ShowResult");
 	}
 

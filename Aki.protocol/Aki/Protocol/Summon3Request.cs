@@ -11,11 +11,11 @@ public sealed class Summon3Request : IMessage<Summon3Request>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SummonerEntityIdFieldNumber = 6;
+	public const int SummonerEntityIdFieldNumber = 13;
 
 	private long summonerEntityId_;
 
-	public const int SummonInfoFieldNumber = 10;
+	public const int SummonInfoFieldNumber = 6;
 
 	private SummonRequestInfo summonInfo_;
 
@@ -151,15 +151,15 @@ public sealed class Summon3Request : IMessage<Summon3Request>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SummonerEntityId != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(SummonerEntityId);
-		}
 		if (summonInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)SummonInfo);
+		}
+		if (SummonerEntityId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(SummonerEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class Summon3Request : IMessage<Summon3Request>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				SummonerEntityId = input.ReadInt64();
-				break;
-			case 82u:
+			case 50u:
 				if (summonInfo_ == null)
 				{
 					SummonInfo = new SummonRequestInfo();
 				}
 				input.ReadMessage((IMessage)(object)SummonInfo);
+				break;
+			case 104u:
+				SummonerEntityId = input.ReadInt64();
 				break;
 			}
 		}

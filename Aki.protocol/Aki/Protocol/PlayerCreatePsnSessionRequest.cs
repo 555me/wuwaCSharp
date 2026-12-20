@@ -11,7 +11,7 @@ public sealed class PlayerCreatePsnSessionRequest : IMessage<PlayerCreatePsnSess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PsnSessionIdFieldNumber = 8;
+	public const int PsnSessionIdFieldNumber = 2;
 
 	private string psnSessionId_ = "";
 
@@ -126,7 +126,7 @@ public sealed class PlayerCreatePsnSessionRequest : IMessage<PlayerCreatePsnSess
 	{
 		if (PsnSessionId.Length != 0)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)18);
 			output.WriteString(PsnSessionId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerCreatePsnSessionRequest : IMessage<PlayerCreatePsnSess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

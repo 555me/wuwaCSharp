@@ -11,15 +11,15 @@ public sealed class RoleFavorAcceptQuestResponse : IMessage<RoleFavorAcceptQuest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 12;
+	public const int ErrCodeFieldNumber = 11;
 
 	private ErrorCode errCode_;
 
-	public const int RoleIdFieldNumber = 4;
+	public const int RoleIdFieldNumber = 14;
 
 	private int roleId_;
 
-	public const int QuestTypeFieldNumber = 3;
+	public const int QuestTypeFieldNumber = 13;
 
 	private FavorQuestType questType_;
 
@@ -178,20 +178,20 @@ public sealed class RoleFavorAcceptQuestResponse : IMessage<RoleFavorAcceptQuest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)ErrCode);
+		}
 		if (QuestType != FavorQuestType.Talk)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)QuestType);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(RoleId);
-		}
-		if (ErrCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoleFavorAcceptQuestResponse : IMessage<RoleFavorAcceptQuest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 88u:
+				ErrCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 104u:
 				QuestType = (FavorQuestType)input.ReadEnum();
 				break;
-			case 32u:
+			case 112u:
 				RoleId = input.ReadInt32();
-				break;
-			case 96u:
-				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

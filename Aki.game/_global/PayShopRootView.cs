@@ -306,7 +306,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						}
 						goto IL_00a9;
 					}
-					Log.Instance.Error((ELogModule)65, (ELogAuthor)10, "PayShop:Root 刷新货币栏失败  RefreshCurrencyByMoney this.TabComponent Null", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)67, (ELogAuthor)10, "PayShop:Root 刷新货币栏失败  RefreshCurrencyByMoney this.TabComponent Null", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_0011;
 					IL_00a9:
 					val.GetResult();
@@ -314,7 +314,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					List<CommonCurrencyItem> currencyItemList = payShopRootView.TabComponent.GetCurrencyItemList();
 					if (currencyItemList == null)
 					{
-						Log.Instance.Error((ELogModule)65, (ELogAuthor)10, "PayShop:Root 刷新货币栏失败  RefreshCurrencyByMoney currentCurrencyList Null", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)67, (ELogAuthor)10, "PayShop:Root 刷新货币栏失败  RefreshCurrencyByMoney currentCurrencyList Null", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -326,7 +326,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 								CommonCurrencyItem current = enumerator.Current;
 								if (current == null)
 								{
-									Log.Instance.Error((ELogModule)65, (ELogAuthor)10, "PayShop:Root 跳过货币格子刷新，格子为空", new ReadOnlySpan<(string, object)>(("PayShopId", (object)payShopRootView.PayShopId)));
+									Log.Instance.Error((ELogModule)67, (ELogAuthor)10, "PayShop:Root 跳过货币格子刷新，格子为空", new ReadOnlySpan<(string, object)>(("PayShopId", (object)payShopRootView.PayShopId)));
 								}
 								else if (current.IsCreating || current.IsDestroyOrDestroying)
 								{
@@ -337,7 +337,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 									buffer[2] = ("ItemId", current.ItemId);
 									buffer[3] = ("IsCreating", current.IsCreating);
 									buffer[4] = ("IsDestroyOrDestroying", current.IsDestroyOrDestroying);
-									instance.Error((ELogModule)65, (ELogAuthor)10, "PayShop:Root 跳过货币格子刷新，格子正在创建或已进入销毁流程", (ReadOnlySpan<(string, object)>)buffer);
+									instance.Error((ELogModule)67, (ELogAuthor)10, "PayShop:Root 跳过货币格子刷新，格子正在创建或已进入销毁流程", (ReadOnlySpan<(string, object)>)buffer);
 								}
 								else
 								{
@@ -365,7 +365,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)65, (ELogAuthor)10, "PayShop:Root 刷新货币栏失败", new ReadOnlySpan<(string, object)>(("Exception", (object)ex.ToString())));
+					Log.Instance.Error((ELogModule)67, (ELogAuthor)10, "PayShop:Root 刷新货币栏失败", new ReadOnlySpan<(string, object)>(("Exception", (object)ex.ToString())));
 				}
 			}
 			catch (Exception exception)
@@ -522,7 +522,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnClickService()
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 打开客服反馈", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 打开客服反馈", default(ReadOnlySpan<(string, object)>));
 		KuroSdkController.Instance.OpenCustomerService(EKuroSdkOpenCustomerServerType.Pay);
 	}
 
@@ -544,7 +544,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)65, (ELogAuthor)10, "PayShop:Root 打开商城规则失败，没有配置链接", new ReadOnlySpan<(string, object)>(("url", (object)text)));
+			Log.Instance.Error((ELogModule)67, (ELogAuthor)10, "PayShop:Root 打开商城规则失败，没有配置链接", new ReadOnlySpan<(string, object)>(("url", (object)text)));
 		}
 	}
 
@@ -615,7 +615,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		int payShopInfoDynamicTabId = PayShopModel.Instance.GetPayShopInfoDynamicTabId((PayShopDefine.EPayShopTabType)num);
 		UiDynamicTab tabViewConfById = DynamicTabConfig.Instance.GetTabViewConfById(payShopInfoDynamicTabId);
 		EUiTabViewName eUiTabViewName = (EUiTabViewName)tabViewConfById.ChildViewName;
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 点击切换界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)eUiTabViewName)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 点击切换界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)eUiTabViewName)));
 		RefreshServiceButton(num);
 		TargetPayShopId = (PayShopDefine.EPayShopTabType)num;
 		PayShopController.Instance.SendRequestPayShopUpdate((PayShopDefine.EPayShopTabType)num, isSwitch: true);
@@ -741,7 +741,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			PayShopViewData.SwitchId = payShopJumpParam.SwitchId;
 		}
 		TabShopList = BuildTabShopList();
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 页签数据", new ReadOnlySpan<(string, object)>(("TabShopList", (object)TabShopList)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 页签数据", new ReadOnlySpan<(string, object)>(("TabShopList", (object)TabShopList)));
 		if (PayShopViewData != null && PayShopViewData.PayShopId != PayShopDefine.EPayShopTabType.Default)
 		{
 			int num = TabShopList.IndexOf((int)PayShopViewData.PayShopId);
@@ -837,7 +837,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("TabShopList", list);
 		buffer[1] = ("SelectIndex", num);
-		instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root TabShopList可见性变更", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root TabShopList可见性变更", (ReadOnlySpan<(string, object)>)buffer);
 		RefreshTabItem(TabShopList, num);
 	}
 
@@ -880,7 +880,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				tabItemByIndex.BindRedDot(ERedDotName.PayShopInstance, num);
 				LguiUtil.Instance.SetLocalTextNew(nameTextComponent, value.TabName);
 			}
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 选择页签", new ReadOnlySpan<(string, object)>(("Index", (object)selectedIndex)));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 选择页签", new ReadOnlySpan<(string, object)>(("Index", (object)selectedIndex)));
 			TabComponent?.SelectToggleByIndex(selectedIndex);
 		};
 		TabComponent.RefreshTabItemByLength(length, callBack);
@@ -929,7 +929,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ViewName", eUiTabViewName);
 			buffer[1] = ("Switch", PayShopViewData?.SwitchId);
-			instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 切换界面", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 切换界面", (ReadOnlySpan<(string, object)>)buffer);
 			TabComponent?.SetTitleIconVisible(state: true);
 			PayShopId = payShopId;
 			RefreshCurrency(payShopId);
@@ -971,7 +971,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			};
 			confirmBoxDataNew.FunctionMap.Add(1, value);
 			ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 商品数据不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 商品数据不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1011,7 +1011,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		};
 		confirmBoxDataNew.FunctionMap.Add(1, value);
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void OnAccumulateCurrencyUpdate(string textId, IReadOnlyList<string> args)
@@ -1128,7 +1128,7 @@ public class PayShopRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		if (list2.Count > 0 || list.Count > 0)
 		{
 			AllowTick = false;
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "请求刷新商品", new ReadOnlySpan<(string, object)>(("goodsList", (object)list2)));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "请求刷新商品", new ReadOnlySpan<(string, object)>(("goodsList", (object)list2)));
 			if (list2.Count > 0)
 			{
 				PayShopController.Instance.SendRequestPayShopItemUpdate(list2.ToArray());

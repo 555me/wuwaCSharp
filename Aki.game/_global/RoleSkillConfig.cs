@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 
 public class RoleSkillConfig : ConfigBase
@@ -14,7 +13,7 @@ public class RoleSkillConfig : ConfigBase
 		Nullable config = ConfigSkillById.GetConfig(skillId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)10, "当前选中的技能配置为空", new ReadOnlySpan<(string, object)>(("id", (object)skillId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)10, "当前选中的技能配置为空", new ReadOnlySpan<(string, object)>(("id", (object)skillId)));
 		}
 		return config;
 	}
@@ -28,7 +27,7 @@ public class RoleSkillConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("skillLevelGroupId", skillLevelGroupId);
 			buffer[1] = ("level", level);
-			instance.Error((ELogModule)63, (ELogAuthor)10, "技能配置为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)65, (ELogAuthor)10, "技能配置为空", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return config;
 	}
@@ -61,7 +60,7 @@ public class RoleSkillConfig : ConfigBase
 		Nullable config = ConfigSkillTreeById.GetConfig(nodeId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "技能树配置为空，Id = ", new ReadOnlySpan<(string, object)>(("nodeId", (object)nodeId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "技能树配置为空，Id = ", new ReadOnlySpan<(string, object)>(("nodeId", (object)nodeId)));
 		}
 		return config;
 	}
@@ -76,7 +75,7 @@ public class RoleSkillConfig : ConfigBase
 		Nullable config = ConfigSkillTreeByNodeGroupAndNodeIndex.GetConfig(nodeGroupId, nodeIndex, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "技能树配置为空，NodeGroup = " + nodeGroupId + ", NodeIndex = " + nodeIndex, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "技能树配置为空，NodeGroup = " + nodeGroupId + ", NodeIndex = " + nodeIndex, default(ReadOnlySpan<(string, object)>));
 		}
 		return config;
 	}
@@ -107,7 +106,7 @@ public class RoleSkillConfig : ConfigBase
 		Nullable config = ConfigSkillConditionById.GetConfig(skillConditionId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "技能条件配置为空，Id = ", new ReadOnlySpan<(string, object)>(("skillConditionId", (object)skillConditionId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "技能条件配置为空，Id = ", new ReadOnlySpan<(string, object)>(("skillConditionId", (object)skillConditionId)));
 		}
 		return config;
 	}
@@ -179,7 +178,7 @@ public class RoleSkillConfig : ConfigBase
 		Nullable config = ConfigSkillDescriptionById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "技能描述配置为空，Id = ", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "技能描述配置为空，Id = ", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -189,7 +188,7 @@ public class RoleSkillConfig : ConfigBase
 		IReadOnlyList<SkillDescription> configList = ConfigSkillDescriptionBySkillLevelGroupId.GetConfigList(groupId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)38, "技能描述配置为空", new ReadOnlySpan<(string, object)>(("GroupId", (object)groupId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)38, "技能描述配置为空", new ReadOnlySpan<(string, object)>(("GroupId", (object)groupId)));
 		}
 		return configList;
 	}
@@ -199,7 +198,7 @@ public class RoleSkillConfig : ConfigBase
 		Nullable config = ConfigSkillInputById.GetConfig(skillInputId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "技能出招表配置为空，Id = ", new ReadOnlySpan<(string, object)>(("skillInputId", (object)skillInputId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "技能出招表配置为空，Id = ", new ReadOnlySpan<(string, object)>(("skillInputId", (object)skillInputId)));
 		}
 		return config;
 	}
@@ -235,9 +234,9 @@ public class RoleSkillConfig : ConfigBase
 		IReadOnlyList<RoleSkillFightTrick> configList = ConfigRoleSkillFightTrickByRoleId.GetConfigList(roleId, true);
 		if (configList.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "没有找到任意的战斗技巧表数据", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "没有找到任意的战斗技巧表数据", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 		}
-		return configList.ToArray();
+		return NoLinq.ToArray<RoleSkillFightTrick>((IEnumerable<RoleSkillFightTrick>)configList);
 	}
 
 	public static RoleSkillConfig GetOrCreateInstance()

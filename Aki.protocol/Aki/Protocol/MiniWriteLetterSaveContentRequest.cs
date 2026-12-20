@@ -13,9 +13,9 @@ public sealed class MiniWriteLetterSaveContentRequest : IMessage<MiniWriteLetter
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LetterContentFieldNumber = 11;
+	public const int LetterContentFieldNumber = 2;
 
-	private static readonly FieldCodec<MiniLetterContentPb> _repeated_letterContent_codec = FieldCodec.ForMessage<MiniLetterContentPb>(90u, MiniLetterContentPb.Parser);
+	private static readonly FieldCodec<MiniLetterContentPb> _repeated_letterContent_codec = FieldCodec.ForMessage<MiniLetterContentPb>(18u, MiniLetterContentPb.Parser);
 
 	private readonly RepeatedField<MiniLetterContentPb> letterContent_ = new RepeatedField<MiniLetterContentPb>();
 
@@ -160,7 +160,7 @@ public sealed class MiniWriteLetterSaveContentRequest : IMessage<MiniWriteLetter
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

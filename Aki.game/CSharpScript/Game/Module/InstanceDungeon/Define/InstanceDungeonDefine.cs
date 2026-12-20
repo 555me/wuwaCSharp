@@ -16,11 +16,12 @@ public class InstanceDungeonDefine : IStaticVariableResetter
 
 	public static void CreateStaticDefaultValue()
 	{
-		TrialRoleSkipCheckInstanceType = new EDungeonSubType[3]
+		TrialRoleSkipCheckInstanceType = new EDungeonSubType[4]
 		{
 			EDungeonSubType.RhythmShip,
 			EDungeonSubType.PinballBattle,
-			EDungeonSubType.DangoBrawl
+			EDungeonSubType.DangoBrawl,
+			EDungeonSubType.MechaSync
 		};
 	}
 

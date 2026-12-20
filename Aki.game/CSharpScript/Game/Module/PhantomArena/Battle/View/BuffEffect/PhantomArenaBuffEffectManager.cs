@@ -191,7 +191,7 @@ public class PhantomArenaBuffEffectManager
 					UniTask val2;
 					if (!effectContext.Seal)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发解封Npc领域效果", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发解封Npc领域效果", default(ReadOnlySpan<(string, object)>));
 						PhantomArenaBattleModel.Instance.OpponentData.RefreshFieldLockData(effectContext.UnLockRound, fire: false);
 						val2 = phantomArenaBuffEffectManager.Proxy.ShowNpcFieldUnlockEffect();
 						val = val2.GetAwaiter();
@@ -204,7 +204,7 @@ public class PhantomArenaBuffEffectManager
 						}
 						goto IL_01a6;
 					}
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发封印Npc领域效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发封印Npc领域效果", default(ReadOnlySpan<(string, object)>));
 					PhantomArenaOpponentData opponentData = PhantomArenaBattleModel.Instance.OpponentData;
 					PhantomArenaFieldData fieldData = opponentData.FieldData;
 					if (fieldData == null || !fieldData.IsInSeal)
@@ -324,7 +324,7 @@ public class PhantomArenaBuffEffectManager
 					UniTask val2;
 					if (context.Seal)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发封印己方领域效果", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发封印己方领域效果", default(ReadOnlySpan<(string, object)>));
 						_003CownData_003E5__2.RefreshFieldLockData(context.UnLockRound);
 						val2 = phantomArenaBuffEffectManager.Proxy.ShowOwnFieldSealEffect();
 						val = val2.GetAwaiter();
@@ -337,7 +337,7 @@ public class PhantomArenaBuffEffectManager
 						}
 						goto IL_00e1;
 					}
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发解封己方领域效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发解封己方领域效果", default(ReadOnlySpan<(string, object)>));
 					PhantomArenaBattleModel.Instance.OwnData.RefreshFieldLockData(context.UnLockRound);
 					val2 = phantomArenaBuffEffectManager.Proxy.ShowOwnFieldUnlockEffect();
 					val = val2.GetAwaiter();
@@ -354,12 +354,12 @@ public class PhantomArenaBuffEffectManager
 				{
 					if (context.Seal)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发封印己方回收效果", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发封印己方回收效果", default(ReadOnlySpan<(string, object)>));
 						PhantomArenaBattleModel.Instance.OwnData.RefreshRecycleLockData(context.UnLockRound, fire: false);
 					}
 					else
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发解封己方回收效果", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发解封己方回收效果", default(ReadOnlySpan<(string, object)>));
 						PhantomArenaBattleModel.Instance.OwnData.RefreshRecycleLockData(context.UnLockRound, fire: false);
 					}
 				}
@@ -574,7 +574,7 @@ public class PhantomArenaBuffEffectManager
 				PhantomBattleEffectResultInfo effect = info.Effect;
 				if (((effect != null) ? effect.NpcPhantomBattleCardSelectEffectCtx : null) != null)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发Npc选牌效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发Npc选牌效果", default(ReadOnlySpan<(string, object)>));
 					PhantomArenaOpponentData opponentData = PhantomArenaBattleModel.Instance.OpponentData;
 					opponentData.RefreshHandCardNum(info.Effect.NpcPhantomBattleCardSelectEffectCtx.CurHandNum, fire: false);
 					opponentData.RefreshCardLibraryNum(info.Effect.NpcPhantomBattleCardSelectEffectCtx.CardLibraryNum);
@@ -663,7 +663,7 @@ public class PhantomArenaBuffEffectManager
 				PhantomBattleEffectResultInfo effect = info.Effect;
 				if (((effect != null) ? effect.NpcPhantomBattleDealEffectCtx : null) != null)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发Npc抽牌效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发Npc抽牌效果", default(ReadOnlySpan<(string, object)>));
 					PhantomArenaOpponentData opponentData = PhantomArenaBattleModel.Instance.OpponentData;
 					opponentData.RefreshHandCardNum(info.Effect.NpcPhantomBattleDealEffectCtx.CurHandNum, fire: false);
 					opponentData.RefreshCardLibraryNum(info.Effect.NpcPhantomBattleDealEffectCtx.CardLibraryNum);
@@ -791,7 +791,7 @@ public class PhantomArenaBuffEffectManager
 					PhantomBattleEffectResultInfo effect = info.Effect;
 					if (((effect != null) ? effect.PhantomBattleCallCardEffectCtx : null) != null)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发召唤卡效果", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发召唤卡效果", default(ReadOnlySpan<(string, object)>));
 						PhantomBattleCallCardEffectCtx phantomBattleCallCardEffectCtx = info.Effect.PhantomBattleCallCardEffectCtx;
 						UniTask val2;
 						if (phantomBattleCallCardEffectCtx != null && (int)phantomBattleCallCardEffectCtx.Camp == 1)
@@ -1007,7 +1007,7 @@ public class PhantomArenaBuffEffectManager
 				PhantomBattleEffectResultInfo effect = info.Effect;
 				if (((effect != null) ? effect.PhantomBattleCopyCardEffectCtx : null) != null)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发复制效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发复制效果", default(ReadOnlySpan<(string, object)>));
 					PhantomBattleCopyCardEffectCtx phantomBattleCopyCardEffectCtx = info.Effect.PhantomBattleCopyCardEffectCtx;
 					UniTask val2;
 					if (phantomBattleCopyCardEffectCtx != null && (int)phantomBattleCopyCardEffectCtx.Camp == 1)
@@ -1128,7 +1128,7 @@ public class PhantomArenaBuffEffectManager
 				PhantomBattleEffectResultInfo effect = info.Effect;
 				if (((effect != null) ? effect.PhantomBattleDealEffectCtx : null) != null)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发抽牌效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发抽牌效果", default(ReadOnlySpan<(string, object)>));
 					PhantomArenaOwnData ownData = PhantomArenaBattleModel.Instance.OwnData;
 					ownData.RefreshCardLibraryNum(info.Effect.PhantomBattleDealEffectCtx.CardLibraryNum);
 					RepeatedField<PhantomBattleHandCardInfo> phantomBattleHandCardInfos = info.Effect.PhantomBattleDealEffectCtx.PhantomBattleHandCardInfos;
@@ -1257,7 +1257,7 @@ public class PhantomArenaBuffEffectManager
 				PhantomBattleEffectResultInfo effect = info.Effect;
 				if (((effect != null) ? effect.PhantomBattleDestroyCardEffectCtx : null) != null)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发销毁效果", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发销毁效果", default(ReadOnlySpan<(string, object)>));
 					PhantomBattleFighterInfo phantomBattleFighterInfo = info.Effect.PhantomBattleDestroyCardEffectCtx.PhantomBattleFighterInfo;
 					PhantomBattleDestroyCardEffectCtx phantomBattleDestroyCardEffectCtx = info.Effect.PhantomBattleDestroyCardEffectCtx;
 					UniTask val2;
@@ -1405,7 +1405,7 @@ public class PhantomArenaBuffEffectManager
 						_003Ccontext_003E5__2 = info.Effect.PhantomBattleDirectDamage;
 						if (_003Ccontext_003E5__2.TargetIsPlayer)
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发Npc直伤效果", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发Npc直伤效果", default(ReadOnlySpan<(string, object)>));
 							PhantomArenaBattleModel.Instance.OwnData.RefreshBattleHpStatus(_003Ccontext_003E5__2.FinalHp, fire: false);
 							UUIItem roleRootItem = phantomArenaBuffEffectManager.Proxy.OwnArea.RolePanel.GetRoleRootItem();
 							val2 = phantomArenaBuffEffectManager.Proxy.OpponentArea.FunctionalArea.PlayDamageHitEffect(_003Ccontext_003E5__2.CardFighterUid, roleRootItem);
@@ -1419,7 +1419,7 @@ public class PhantomArenaBuffEffectManager
 							}
 							goto IL_012c;
 						}
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发己方直伤效果", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发己方直伤效果", default(ReadOnlySpan<(string, object)>));
 						PhantomArenaBattleModel.Instance.OpponentData.RefreshBattleHpStatus(_003Ccontext_003E5__2.FinalHp, fire: false);
 						UUIItem roleRootItem2 = phantomArenaBuffEffectManager.Proxy.OpponentArea.RolePanel.GetRoleRootItem();
 						val2 = phantomArenaBuffEffectManager.Proxy.OwnArea.FunctionalArea.PlayDamageHitEffect(_003Ccontext_003E5__2.CardFighterUid, roleRootItem2);
@@ -1597,7 +1597,7 @@ public class PhantomArenaBuffEffectManager
 						_003Ccontext_003E5__2 = info.Effect.PhantomBattleReconstruct;
 						if ((int)_003Ccontext_003E5__2.Camp == 1)
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发己方重构效果", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发己方重构效果", default(ReadOnlySpan<(string, object)>));
 							PhantomArenaOwnData ownData = PhantomArenaBattleModel.Instance.OwnData;
 							ownData.RemoveFightCardListToRecycle((IEnumerable<int>)_003Ccontext_003E5__2.CardUid);
 							ownData.RefreshCardLibraryNum(_003Ccontext_003E5__2.HeapNum);
@@ -1620,7 +1620,7 @@ public class PhantomArenaBuffEffectManager
 						_003CopponentData_003E5__3.RefreshCardLibraryNum(_003Ccontext_003E5__2.HeapNum);
 						if ((int)_003Ccontext_003E5__2.Type == 1)
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发Npc重构场上效果", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发Npc重构场上效果", default(ReadOnlySpan<(string, object)>));
 							_003CopponentData_003E5__3.RefreshCardLibraryNum(_003Ccontext_003E5__2.HeapNum);
 							_003CopponentData_003E5__3.RemoveFightCardListToRecycle((IEnumerable<int>)_003Ccontext_003E5__2.CardUid);
 							val2 = phantomArenaBuffEffectManager.Proxy.OpponentArea.FunctionalArea.ReconstructFightCardToRecycle((IEnumerable<int>)_003Ccontext_003E5__2.CardUid);
@@ -1634,7 +1634,7 @@ public class PhantomArenaBuffEffectManager
 							}
 							goto IL_025d;
 						}
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发Npc重构手牌效果", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发Npc重构手牌效果", default(ReadOnlySpan<(string, object)>));
 						val2 = phantomArenaBuffEffectManager.Proxy.OpponentArea.HandArea.BackToRecycle(_003Ccontext_003E5__2.CardUid.Count);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
@@ -2062,7 +2062,7 @@ public class PhantomArenaBuffEffectManager
 		PhantomBattleEffectResultInfo effect = info.Effect;
 		if (((effect != null) ? effect.PhantomBattleAddBuffEffectCtx : null) != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发添加buff效果", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发添加buff效果", default(ReadOnlySpan<(string, object)>));
 			new PhantomArenaBuffEffectAddBuff(info, this).ShowBuffEffect();
 		}
 		return UniTask.CompletedTask;
@@ -2074,7 +2074,7 @@ public class PhantomArenaBuffEffectManager
 		PhantomBattleEffectResultInfo effect = info.Effect;
 		if (((effect != null) ? effect.PhantomBattleCardSelectEffectCtx : null) != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发选牌效果", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发选牌效果", default(ReadOnlySpan<(string, object)>));
 			new PhantomArenaBuffEffectChooseCard(info, this).ShowChooseCard();
 		}
 		return UniTask.CompletedTask;
@@ -2134,7 +2134,7 @@ public class PhantomArenaBuffEffectManager
 		PhantomBattleEffectResultInfo effect = info.Effect;
 		if (((effect != null) ? effect.PhantomBattleTakeTargetAttrEffectCtx : null) != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发获取目标属性效果", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发获取目标属性效果", default(ReadOnlySpan<(string, object)>));
 			if ((int)info.Effect.PhantomBattleTakeTargetAttrEffectCtx.Camp == 1)
 			{
 				PhantomArenaBattleModel.Instance.OwnData.RefreshCardAttr(battleAttrMap: new Dictionary<int, int>((IDictionary<int, int>)info.Effect.PhantomBattleTakeTargetAttrEffectCtx.TakeAttrInfo.BattleStatus), fightId: info.Effect.PhantomBattleTakeTargetAttrEffectCtx.TargetUid);

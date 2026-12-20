@@ -48,11 +48,6 @@ public struct IDistributeParams : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDistributeParams GetRootAsIDistributeParams(ByteBuffer _bb)
 	{
 		return GetRootAsIDistributeParams(_bb, default);
@@ -74,75 +69,5 @@ public struct IDistributeParams : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDistributeParams> CreateIDistributeParams(FlatBufferBuilder builder, int InformationViewCheck = 0, Offset<IItemConfig> UseItemOffset = default(Offset<IItemConfig>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddUseItem(builder, UseItemOffset);
-		AddInformationViewCheck(builder, InformationViewCheck);
-		AddNullMask(builder, NullMask);
-		return EndIDistributeParams(builder);
-	}
-
-	public static void StartIDistributeParams(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddInformationViewCheck(FlatBufferBuilder builder, int informationViewCheck)
-	{
-		builder.AddInt(0, informationViewCheck, 0);
-	}
-
-	public static void AddUseItem(FlatBufferBuilder builder, Offset<IItemConfig> useItemOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, useItemOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IDistributeParams> EndIDistributeParams(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDistributeParams>(builder.EndTable());
-	}
-
-	public IDistributeParamsT UnPack()
-	{
-		IDistributeParamsT distributeParamsT = new IDistributeParamsT();
-		UnPackTo(distributeParamsT);
-		return distributeParamsT;
-	}
-
-	public void UnPackTo(IDistributeParamsT _o)
-	{
-		_o.InformationViewCheck = InformationViewCheck;
-		_o.UseItem = (UseItem.HasValue ? UseItem.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IDistributeParams> Pack(FlatBufferBuilder builder, IDistributeParamsT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IItemConfig> useItemOffset = ((_o.UseItem == null) ? default(Offset<IItemConfig>) : IItemConfig.Pack(builder, _o.UseItem));
-		return CreateIDistributeParams(builder, _o.InformationViewCheck, useItemOffset, _o.NullMask);
 	}
 }

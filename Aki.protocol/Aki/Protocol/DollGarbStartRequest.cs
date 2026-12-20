@@ -11,7 +11,7 @@ public sealed class DollGarbStartRequest : IMessage<DollGarbStartRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIncIdFieldNumber = 5;
+	public const int EntityIncIdFieldNumber = 3;
 
 	private long entityIncId_;
 
@@ -126,7 +126,7 @@ public sealed class DollGarbStartRequest : IMessage<DollGarbStartRequest>, IMess
 	{
 		if (EntityIncId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityIncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DollGarbStartRequest : IMessage<DollGarbStartRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

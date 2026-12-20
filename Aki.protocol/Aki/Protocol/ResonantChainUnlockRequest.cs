@@ -11,7 +11,7 @@ public sealed class ResonantChainUnlockRequest : IMessage<ResonantChainUnlockReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 1;
+	public const int RoleIdFieldNumber = 7;
 
 	private int roleId_;
 
@@ -126,7 +126,7 @@ public sealed class ResonantChainUnlockRequest : IMessage<ResonantChainUnlockReq
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ResonantChainUnlockRequest : IMessage<ResonantChainUnlockReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

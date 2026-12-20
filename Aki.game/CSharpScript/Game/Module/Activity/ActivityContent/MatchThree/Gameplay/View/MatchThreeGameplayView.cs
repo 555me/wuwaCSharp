@@ -128,7 +128,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						buffer[0] = ("Pos", $"({pos.Row},{pos.Col})");
 						buffer[1] = ("旧Type", piece.Type);
 						buffer[2] = ("新Type", type);
-						instance.Error((ELogModule)346, (ELogAuthor)88, "[View.AcquirePieceAsync] 目标格已有单元，先回收再取新", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)349, (ELogAuthor)88, "[View.AcquirePieceAsync] 目标格已有单元，先回收再取新", (ReadOnlySpan<(string, object)>)buffer);
 						matchThreeGameplayView.SetPiece(pos, null);
 						matchThreeGameplayView.RecyclePiece(piece);
 					}
@@ -1634,7 +1634,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("Effect", effect);
 							buffer[1] = ("Sequence", sequenceName);
-							instance.Error((ELogModule)346, (ELogAuthor)118, "[ObserveSmallSkillSequenceCompletionAsync] Get2 动画未收到 Up 事件，兜底放行技能拖尾", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Error((ELogModule)349, (ELogAuthor)118, "[ObserveSmallSkillSequenceCompletionAsync] Get2 动画未收到 Up 事件，兜底放行技能拖尾", (ReadOnlySpan<(string, object)>)buffer);
 						}
 						matchThreeGameplayView.ReleaseSmallSkillSequenceGate();
 					}
@@ -2817,7 +2817,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						buffer[1] = ("From", recolorEvent.FromType);
 						buffer[2] = ("To", recolorEvent.ToType);
 						buffer[3] = ("Presentation", recolorEvent.Presentation);
-						instance.Error((ELogModule)346, (ELogAuthor)118, "[View.PlayPieceRecolorAsync] 心月狐改色目标格无棋子", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)349, (ELogAuthor)118, "[View.PlayPieceRecolorAsync] 心月狐改色目标格无棋子", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					goto end_IL_000e;
 					IL_008c:
@@ -4311,7 +4311,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("Pos", $"({_003Crow_003E5__3},{_003Ccol_003E5__4})");
 							buffer[1] = ("Type", piece.Type);
-							instance.Error((ELogModule)346, (ELogAuthor)88, "[View.ReconcileBoardAsync] 对账：空格残留单元，回收", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Error((ELogModule)349, (ELogAuthor)88, "[View.ReconcileBoardAsync] 对账：空格残留单元，回收", (ReadOnlySpan<(string, object)>)buffer);
 							matchThreeGameplayView.SetPiece(pos, null);
 							matchThreeGameplayView.RecyclePiece(piece);
 						}
@@ -4323,7 +4323,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						buffer2[0] = ("Pos", $"({_003Crow_003E5__3},{_003Ccol_003E5__4})");
 						buffer2[1] = ("逻辑", _003Cpiece_003E5__5.Type);
 						buffer2[2] = ("表现", (piece == null) ? "无单元" : piece.Type.ToString());
-						instance2.Error((ELogModule)346, (ELogAuthor)88, "[View.ReconcileBoardAsync] 对账：格位与逻辑棋盘不符，重建单元", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)349, (ELogAuthor)88, "[View.ReconcileBoardAsync] 对账：格位与逻辑棋盘不符，重建单元", (ReadOnlySpan<(string, object)>)buffer2);
 						if (piece != null)
 						{
 							matchThreeGameplayView.SetPiece(pos, null);
@@ -5145,7 +5145,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("Score", score);
 						buffer[1] = ("GradeLevel", _003CgradeLevel_003E5__2);
-						instance.Error((ELogModule)346, (ELogAuthor)118, "[ShowGradePopAsync] 评价音效档位无效，跳过音效", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)349, (ELogAuthor)118, "[ShowGradePopAsync] 评价音效档位无效，跳过音效", (ReadOnlySpan<(string, object)>)buffer);
 						break;
 					}
 					}
@@ -5561,7 +5561,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_0122;
 				}
-				Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "[View.TransformPieceAsync] 变身目标格无单元", new ReadOnlySpan<(string, object)>(("Pos", (object)$"({pos.Row},{pos.Col})")));
+				Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "[View.TransformPieceAsync] 变身目标格无单元", new ReadOnlySpan<(string, object)>(("Pos", (object)$"({pos.Row},{pos.Col})")));
 				goto end_IL_000e;
 				IL_0197:
 				val.GetResult();
@@ -6971,7 +6971,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("Pos", $"({pos.Row},{pos.Col})");
-			instance.Error((ELogModule)346, (ELogAuthor)88, "[View.AttachPieceComponentsAsync] 挂组件目标格无单元", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)349, (ELogAuthor)88, "[View.AttachPieceComponentsAsync] 挂组件目标格无单元", new ReadOnlySpan<(string, object)>(in reference));
 			return UniTask.CompletedTask;
 		}
 		return piece2.RefreshPieceStateAsync(piece);
@@ -7202,7 +7202,7 @@ public class MatchThreeGameplayView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Effect", effect);
 				buffer[1] = ("Sequence", value.ToEnumString());
-				instance.Error((ELogModule)346, (ELogAuthor)118, "[PlaySkillCastEffectAsync] 角色技能表现节点未初始化，兜底放行后续技能表现", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)118, "[PlaySkillCastEffectAsync] 角色技能表现节点未初始化，兜底放行后续技能表现", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return UniTask.CompletedTask;
 		}

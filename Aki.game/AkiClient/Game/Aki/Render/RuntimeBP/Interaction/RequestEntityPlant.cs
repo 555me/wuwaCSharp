@@ -119,15 +119,13 @@ public sealed class RequestEntityPlant : FMulticastScriptDelegate, IUnrealDelega
 	private unsafe static void OnScriptCallback(nint __Handle, byte* __Parameters)
 	{
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		object target = GCHandle.FromIntPtr(__Handle).Target;
 		RequestEntityPlant_ScriptDelegate obj = (target as RequestEntityPlant_ScriptDelegate) ?? throw new ArgumentException(target?.GetType().ToString());
 		TArray<FVector> FinalTargetPosition = new TArray<FVector>((nint)(&((__RequestEntityPlant_DelegateParams*)__Parameters)->FinalTargetPosition), true, true);
 		obj(TEnumAsByte<EPlantType>.op_Implicit(((__RequestEntityPlant_DelegateParams*)__Parameters)->LauncherType), ref FinalTargetPosition);
 		if (FinalTargetPosition != null)
 		{
-			((UnrealProxyObject)FinalTargetPosition).CopyTo((nint)(&((__RequestEntityPlant_DelegateParams*)__Parameters)->FinalTargetPosition), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)FinalTargetPosition).CopyTo((nint)(&((__RequestEntityPlant_DelegateParams*)__Parameters)->FinalTargetPosition));
 		}
 	}
 }

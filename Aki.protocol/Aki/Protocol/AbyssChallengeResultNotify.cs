@@ -11,7 +11,7 @@ public sealed class AbyssChallengeResultNotify : IMessage<AbyssChallengeResultNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResultFieldNumber = 11;
+	public const int ResultFieldNumber = 5;
 
 	private AbyssChallengeResultInfo result_;
 
@@ -126,7 +126,7 @@ public sealed class AbyssChallengeResultNotify : IMessage<AbyssChallengeResultNo
 	{
 		if (result_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)Result);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class AbyssChallengeResultNotify : IMessage<AbyssChallengeResultNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -91,7 +91,7 @@ internal sealed class ActivityConditionGroup : ActivityConditionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("groupId", groupId);
 			buffer[1] = ("logic", logic);
-			instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 条件组逻辑类型非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 条件组逻辑类型非法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		Logic = logic;

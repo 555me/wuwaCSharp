@@ -203,25 +203,25 @@ public class UiPopFrameView : UiPanelBase, IUiPopFrameInterface
 
 		private void MoveNext()
 		{
-			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiPopFrameView uiPopFrameView = _003C_003E4__this;
 			try
@@ -235,9 +235,10 @@ public class UiPopFrameView : UiPanelBase, IUiPopFrameInterface
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_012a;
+						goto IL_0134;
 					}
 					_003C_003E8__1 = new _003C_003Ec__DisplayClass10_0();
+					UiBlurLogic.Instance.RefreshUiBlur();
 					CustomPromise<bool> stopPromise = new CustomPromise<bool>();
 					_003C_003E8__1.finishPromise = new CustomPromise<bool>();
 					UniTask val2 = UniTaskExtensions.ContinueWith(uiPopFrameView.SequencePlayer.PlaySequenceAsync("Start", stopPromise), (Action)(() =>
@@ -268,8 +269,8 @@ public class UiPopFrameView : UiPanelBase, IUiPopFrameInterface
 					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnShowAsyncImplementImplement_003Ed__10>(ref val, ref this);
 					return;
 				}
-				goto IL_012a;
-				IL_012a:
+				goto IL_0134;
+				IL_0134:
 				val.GetResult();
 			}
 			catch (Exception exception)

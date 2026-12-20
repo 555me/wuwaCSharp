@@ -8,6 +8,8 @@ public class SceneTeam : IStaticVariableResetter
 
 	public static object Local;
 
+	public static object Cur;
+
 	static SceneTeam()
 	{
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
@@ -18,6 +20,7 @@ public class SceneTeam : IStaticVariableResetter
 		Scene = new object();
 		All = new object();
 		Local = new object();
+		Cur = new object();
 	}
 
 	public static void ResetStaticDefaultValue()
@@ -25,5 +28,6 @@ public class SceneTeam : IStaticVariableResetter
 		Scene = null;
 		All = null;
 		Local = null;
+		Cur = null;
 	}
 }

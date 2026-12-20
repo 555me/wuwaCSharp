@@ -28,13 +28,13 @@ public class BirthdayModel : ModelBase
 
 	public bool IsDuringBirthday()
 	{
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsReset)
 		{
 			return false;
 		}
-		int num = (ThisBirthdayYear = new DateTime(1970, 1, 1).AddSeconds(TimeUtil.Instance.GetServerTimeStamp() / (double)TimeUtil.Instance.InverseMillisecond).Year);
+		int num = (ThisBirthdayYear = DateTimeOffset.FromUnixTimeMilliseconds((long)TimeUtil.Instance.GetServerTimeStamp()).LocalDateTime.Year);
 		BirthDay value = ConfigBirthDayByYear.GetConfig(num, true).Value;
 		int num2 = value.ValidDay + 1;
 		double num3 = 0.0;
@@ -66,14 +66,16 @@ public class BirthdayModel : ModelBase
 		{
 			num2 = 28;
 		}
-		return new DateTime(year, 1, 1).AddMonths(num - 1).AddDays(num2 - 1);
+		return new DateTime(year, 1, 1, 0, 0, 0, DateTimeKind.Local).AddMonths(num - 1).AddDays(num2 - 1);
 	}
 
 	public double CalculateDayGapBetweenNow(DateTime birthdayDate)
 	{
-		double num = (TimeUtil.Instance.GetServerTimeStamp() - birthdayDate.Subtract(new DateTime(1970, 1, 1)).TotalMilliseconds) / (double)TimeUtil.Instance.InverseMillisecond;
-		double num2 = 86400.0;
-		return num / num2;
+		double serverTimeStamp = TimeUtil.Instance.GetServerTimeStamp();
+		double num = new DateTimeOffset(birthdayDate).ToUnixTimeMilliseconds();
+		double num2 = (serverTimeStamp - num) / (double)TimeUtil.Instance.InverseMillisecond;
+		double num3 = 86400.0;
+		return num2 / num3;
 	}
 
 	public void UpdateBirthdayInfo(BirthDayInfoNotify notify)

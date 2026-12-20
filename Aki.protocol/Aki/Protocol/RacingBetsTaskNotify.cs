@@ -13,9 +13,9 @@ public sealed class RacingBetsTaskNotify : IMessage<RacingBetsTaskNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskDatasFieldNumber = 14;
+	public const int TaskDatasFieldNumber = 9;
 
-	private static readonly FieldCodec<ConditionTaskData> _repeated_taskDatas_codec = FieldCodec.ForMessage<ConditionTaskData>(114u, ConditionTaskData.Parser);
+	private static readonly FieldCodec<ConditionTaskData> _repeated_taskDatas_codec = FieldCodec.ForMessage<ConditionTaskData>(74u, ConditionTaskData.Parser);
 
 	private readonly RepeatedField<ConditionTaskData> taskDatas_ = new RepeatedField<ConditionTaskData>();
 
@@ -160,7 +160,7 @@ public sealed class RacingBetsTaskNotify : IMessage<RacingBetsTaskNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

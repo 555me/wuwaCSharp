@@ -120,7 +120,7 @@ public class DangoBrawlBackpackView : UiTickViewBase
 					}
 					goto IL_00b2;
 				}
-				Log.Instance.Error((ELogModule)345, (ELogAuthor)107, "CreateAchievementTips 失败：AchievementTips 组件未注册或蓝图缺失", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)348, (ELogAuthor)107, "CreateAchievementTips 失败：AchievementTips 组件未注册或蓝图缺失", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00b2:
 				val.GetResult();
@@ -2164,7 +2164,7 @@ public class DangoBrawlBackpackView : UiTickViewBase
 	{
 		if (Touch == null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)107, "WireTouchController: TouchController 为空，商店交互将失效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)107, "WireTouchController: TouchController 为空，商店交互将失效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Touch.SetDragLayer(PnlDragRoot);
@@ -2664,7 +2664,7 @@ public class DangoBrawlBackpackView : UiTickViewBase
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 		if (Layer == null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)107, "OnToggleLayer: Layer 为空，忽略切换", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)107, "OnToggleLayer: Layer 为空，忽略切换", default(ReadOnlySpan<(string, object)>));
 		}
 		else if ((int)state == 1)
 		{

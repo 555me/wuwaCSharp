@@ -13,13 +13,13 @@ public sealed class RoverRogueBlessGroupSelectNotify : IMessage<RoverRogueBlessG
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BlessGroupDataFieldNumber = 11;
+	public const int BlessGroupDataFieldNumber = 4;
 
-	private static readonly FieldCodec<RoverRogueBlessGroupData> _repeated_blessGroupData_codec = FieldCodec.ForMessage<RoverRogueBlessGroupData>(90u, RoverRogueBlessGroupData.Parser);
+	private static readonly FieldCodec<RoverRogueBlessGroupData> _repeated_blessGroupData_codec = FieldCodec.ForMessage<RoverRogueBlessGroupData>(34u, RoverRogueBlessGroupData.Parser);
 
 	private readonly RepeatedField<RoverRogueBlessGroupData> blessGroupData_ = new RepeatedField<RoverRogueBlessGroupData>();
 
-	public const int IsTokenFieldNumber = 4;
+	public const int IsTokenFieldNumber = 10;
 
 	private bool isToken_;
 
@@ -142,12 +142,12 @@ public sealed class RoverRogueBlessGroupSelectNotify : IMessage<RoverRogueBlessG
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		blessGroupData_.WriteTo(ref output, _repeated_blessGroupData_codec);
 		if (IsToken)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(IsToken);
 		}
-		blessGroupData_.WriteTo(ref output, _repeated_blessGroupData_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RoverRogueBlessGroupSelectNotify : IMessage<RoverRogueBlessG
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				IsToken = input.ReadBool();
-				break;
-			case 90u:
+			case 34u:
 				blessGroupData_.AddEntriesFrom(ref input, _repeated_blessGroupData_codec);
+				break;
+			case 80u:
+				IsToken = input.ReadBool();
 				break;
 			}
 		}

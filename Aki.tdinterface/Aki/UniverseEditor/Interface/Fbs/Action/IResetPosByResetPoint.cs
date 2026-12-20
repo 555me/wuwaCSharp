@@ -21,11 +21,6 @@ public struct IResetPosByResetPoint : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IResetPosByResetPoint GetRootAsIResetPosByResetPoint(ByteBuffer _bb)
 	{
 		return GetRootAsIResetPosByResetPoint(_bb, default);
@@ -47,53 +42,5 @@ public struct IResetPosByResetPoint : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IResetPosByResetPoint> CreateIResetPosByResetPoint(FlatBufferBuilder builder, EResetPosType Type = EResetPosType.PosEntity)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIResetPosByResetPoint(builder);
-	}
-
-	public static void StartIResetPosByResetPoint(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EResetPosType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IResetPosByResetPoint> EndIResetPosByResetPoint(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IResetPosByResetPoint>(builder.EndTable());
-	}
-
-	public IResetPosByResetPointT UnPack()
-	{
-		IResetPosByResetPointT resetPosByResetPointT = new IResetPosByResetPointT();
-		UnPackTo(resetPosByResetPointT);
-		return resetPosByResetPointT;
-	}
-
-	public void UnPackTo(IResetPosByResetPointT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IResetPosByResetPoint> Pack(FlatBufferBuilder builder, IResetPosByResetPointT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIResetPosByResetPoint(builder, _o.Type);
 	}
 }

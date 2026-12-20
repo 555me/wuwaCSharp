@@ -421,7 +421,7 @@ public class SheriffMainSelectCluePanel : UiTabViewBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("id", id);
 				buffer[1] = ("CacheClueSet", CacheClueSet);
-				instance.Error((ELogModule)344, (ELogAuthor)78, "Sheriff Cache Clue Set Add Error", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)347, (ELogAuthor)78, "Sheriff Cache Clue Set Add Error", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			CacheClueSet.Add(id);
 		}
@@ -433,7 +433,7 @@ public class SheriffMainSelectCluePanel : UiTabViewBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("id", id);
 				buffer2[1] = ("CacheClueSet", CacheClueSet);
-				instance2.Error((ELogModule)344, (ELogAuthor)78, "Sheriff Cache Clue Set Delete Error", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)347, (ELogAuthor)78, "Sheriff Cache Clue Set Delete Error", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			CacheClueSet.Remove(id);
 		}

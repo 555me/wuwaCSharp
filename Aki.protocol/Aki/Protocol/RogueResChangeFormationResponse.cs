@@ -11,7 +11,7 @@ public sealed class RogueResChangeFormationResponse : IMessage<RogueResChangeFor
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResChangeFormationResponse : IMessage<RogueResChangeFor
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (rogueResFormation_ != null)
 		{
 			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)RogueResFormation);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RogueResChangeFormationResponse : IMessage<RogueResChangeFor
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
 			case 74u:
 				if (rogueResFormation_ == null)
 				{
 					RogueResFormation = new RogueResFormation();
 				}
 				input.ReadMessage((IMessage)(object)RogueResFormation);
-				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

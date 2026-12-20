@@ -180,7 +180,7 @@ public class RoleSkillData(int roleId) : RoleModuleDataBase(roleId)
 				}
 				else if (dictionary[reference] != skillId)
 				{
-					Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "技能表里的这个ID不能对应多个技能", new ReadOnlySpan<(string, object)>(("ID", (object)reference)));
+					Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "技能表里的这个ID不能对应多个技能", new ReadOnlySpan<(string, object)>(("ID", (object)reference)));
 				}
 			}
 		}

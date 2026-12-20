@@ -25,7 +25,7 @@ using UnrealEngine;
 public class PreloadControllerNew : ControllerBase
 {
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass16_0
+	private sealed class _003C_003Ec__DisplayClass17_0
 	{
 		public EntityAssetElement entityAssetElement;
 
@@ -59,7 +59,7 @@ public class PreloadControllerNew : ControllerBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass32_0
+	private sealed class _003C_003Ec__DisplayClass35_0
 	{
 		public int pbDataId;
 
@@ -74,7 +74,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCollectModelAssetBulletMap_003Ed__61 : IAsyncStateMachine
+	private struct _003CCollectModelAssetBulletMap_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -144,7 +144,7 @@ public class PreloadControllerNew : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectModelAssetBulletMap_003Ed__61>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectModelAssetBulletMap_003Ed__64>(ref val, ref this);
 							return;
 						}
 						goto IL_00f3;
@@ -186,7 +186,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCollectModelAssetSkillMap_003Ed__60 : IAsyncStateMachine
+	private struct _003CCollectModelAssetSkillMap_003Ed__63 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -256,7 +256,7 @@ public class PreloadControllerNew : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectModelAssetSkillMap_003Ed__60>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCollectModelAssetSkillMap_003Ed__63>(ref val, ref this);
 							return;
 						}
 						goto IL_00f3;
@@ -298,7 +298,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDoPreload_003Ed__11 : IAsyncStateMachine
+	private struct _003CDoPreload_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -363,7 +363,7 @@ public class PreloadControllerNew : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoPreload_003Ed__11>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoPreload_003Ed__12>(ref val, ref this);
 							return;
 						}
 						goto IL_00aa;
@@ -392,7 +392,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoPreload_003Ed__11>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoPreload_003Ed__12>(ref val, ref this);
 						return;
 					}
 					goto IL_0110;
@@ -409,7 +409,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoPreload_003Ed__11>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDoPreload_003Ed__12>(ref val, ref this);
 						return;
 					}
 					break;
@@ -458,7 +458,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreLoadLevelEntityByPbDataId_003Ed__32 : IAsyncStateMachine
+	private struct _003CPreLoadLevelEntityByPbDataId_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -470,7 +470,7 @@ public class PreloadControllerNew : ControllerBase
 
 		public PreloadControllerNew _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass32_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass35_0 _003C_003E8__1;
 
 		private PreloadModelNew _003CpreloadModel_003E5__2;
 
@@ -539,7 +539,7 @@ public class PreloadControllerNew : ControllerBase
 				{
 				default:
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass32_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass35_0();
 					_003C_003E8__1.pbDataId = pbDataId;
 					_003CpreloadModel_003E5__2 = PreloadModelNew.Instance;
 					_003Cpromise_003E5__3 = new CustomPromise<ELoadResultType>();
@@ -656,7 +656,7 @@ public class PreloadControllerNew : ControllerBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreLoadLevelEntityByPbDataId_003Ed__32>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreLoadLevelEntityByPbDataId_003Ed__35>(ref val2, ref this);
 							return;
 						}
 						goto IL_04eb;
@@ -674,7 +674,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreLoadLevelEntityByPbDataId_003Ed__32>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreLoadLevelEntityByPbDataId_003Ed__35>(ref val2, ref this);
 						return;
 					}
 					goto IL_028f;
@@ -688,7 +688,7 @@ public class PreloadControllerNew : ControllerBase
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CPreLoadLevelEntityByPbDataId_003Ed__32>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CPreLoadLevelEntityByPbDataId_003Ed__35>(ref val, ref this);
 							return;
 						}
 						break;
@@ -741,7 +741,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreLoadLevelEntityByPbDataIds_003Ed__31 : IAsyncStateMachine
+	private struct _003CPreLoadLevelEntityByPbDataIds_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -797,7 +797,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType[]>, _003CPreLoadLevelEntityByPbDataIds_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType[]>, _003CPreLoadLevelEntityByPbDataIds_003Ed__34>(ref val, ref this);
 						return;
 					}
 					goto IL_00de;
@@ -858,7 +858,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadCommon_003Ed__12 : IAsyncStateMachine
+	private struct _003CPreloadCommon_003Ed__13 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -913,7 +913,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadCommon_003Ed__12>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadCommon_003Ed__13>(ref val, ref this);
 						return;
 					}
 				}
@@ -937,7 +937,7 @@ public class PreloadControllerNew : ControllerBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadCommon_003Ed__12>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadCommon_003Ed__13>(ref val, ref this);
 					return;
 				}
 				goto IL_011e;
@@ -985,7 +985,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadCommonMajor_003Ed__13 : IAsyncStateMachine
+	private struct _003CPreloadCommonMajor_003Ed__14 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1065,7 +1065,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadCommonMajor_003Ed__13>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadCommonMajor_003Ed__14>(ref val, ref this);
 						return;
 					}
 				}
@@ -1108,7 +1108,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadCommonMinor_003Ed__14 : IAsyncStateMachine
+	private struct _003CPreloadCommonMinor_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1202,7 +1202,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadCommonMinor_003Ed__14>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadCommonMinor_003Ed__15>(ref val, ref this);
 						return;
 					}
 				}
@@ -1245,7 +1245,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadEntities_003Ed__15 : IAsyncStateMachine
+	private struct _003CPreloadEntities_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1375,7 +1375,7 @@ public class PreloadControllerNew : ControllerBase
 									buffer2[3] = ("Count", count);
 									instance2.Info((ELogModule)25, (ELogAuthor)4, "[预加载] 预加载单个实体:开始", (ReadOnlySpan<(string, object)>)buffer2);
 								}
-								UniTask<ELoadResultType> item = preloadControllerNew.PreloadEntity(handle, profiler, (ELoadResultType eLoadResultType) =>
+								UniTask<ELoadResultType> item = preloadControllerNew.PreloadEntity(handle, profiler, (ELoadResultType eLoadResultType2) =>
 								{
 									//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 									int num3 = count;
@@ -1386,7 +1386,7 @@ public class PreloadControllerNew : ControllerBase
 										_003C_003Ey__InlineArray5<(string, object)> buffer3 = default;
 										buffer3[0] = ("CreatureDataId", creatureDataComponent.GetCreatureDataId());
 										buffer3[1] = ("PbDataId", creatureDataComponent.GetPbDataId());
-										buffer3[2] = ("预加载结果", eLoadResultType);
+										buffer3[2] = ("预加载结果", eLoadResultType2);
 										buffer3[3] = ("调用代码位置", "PreloadController.PreloadEntities");
 										buffer3[4] = ("Count", count);
 										instance3.Info((ELogModule)25, (ELogAuthor)4, "[预加载] 预加载实体:结束", (ReadOnlySpan<(string, object)>)buffer3);
@@ -1408,7 +1408,7 @@ public class PreloadControllerNew : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType[]>, _003CPreloadEntities_003Ed__15>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType[]>, _003CPreloadEntities_003Ed__16>(ref val, ref this);
 							return;
 						}
 						goto IL_040c;
@@ -1421,9 +1421,9 @@ public class PreloadControllerNew : ControllerBase
 				ELoadResultType[] result2 = val.GetResult();
 				bool flag = true;
 				ELoadResultType[] array = result2;
-				for (int num2 = 0; num2 < array.Length; num2++)
+				foreach (ELoadResultType eLoadResultType in array)
 				{
-					if (array[num2] == ELoadResultType.Fail)
+					if (eLoadResultType == ELoadResultType.Fail || eLoadResultType == ELoadResultType.Destroy)
 					{
 						flag = false;
 					}
@@ -1466,7 +1466,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadEntity_003Ed__16 : IAsyncStateMachine
+	private struct _003CPreloadEntity_003Ed__17 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1476,11 +1476,11 @@ public class PreloadControllerNew : ControllerBase
 
 		public Action<ELoadResultType> callback;
 
-		public LogProfiler profiler;
-
 		public PreloadControllerNew _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass16_0 _003C_003E8__1;
+		public LogProfiler profiler;
+
+		private _003C_003Ec__DisplayClass17_0 _003C_003E8__1;
 
 		private CustomPromise<ELoadResultType> _003Cpromise_003E5__2;
 
@@ -1496,86 +1496,95 @@ public class PreloadControllerNew : ControllerBase
 
 		private bool _003CiosAudit_003E5__8;
 
-		private Awaiter<bool> _003C_003Eu__1;
+		private Awaiter<ELoadResultType> _003C_003Eu__1;
 
-		private Awaiter _003C_003Eu__2;
+		private Awaiter<bool> _003C_003Eu__2;
 
-		private Awaiter<bool[]> _003C_003Eu__3;
+		private Awaiter _003C_003Eu__3;
 
-		private Awaiter<ELoadResultType> _003C_003Eu__4;
+		private Awaiter<bool[]> _003C_003Eu__4;
 
 		private void MoveNext()
 		{
-			//IL_06c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0846: Unknown result type (might be due to invalid IL or missing references)
-			//IL_084b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0853: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0fdd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0fe2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0fea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1189: Unknown result type (might be due to invalid IL or missing references)
-			//IL_118e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1196: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019e: Invalid comparison between Unknown and I4
-			//IL_0887: Unknown result type (might be due to invalid IL or missing references)
-			//IL_088c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_088e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0891: Unknown result type (might be due to invalid IL or missing references)
-			//IL_08ab: Expected I4, but got Unknown
-			//IL_08ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0b7d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0b82: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0c57: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0c7f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0bcd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0bd2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0a64: Unknown result type (might be due to invalid IL or missing references)
-			//IL_114b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1150: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1154: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1159: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0808: Unknown result type (might be due to invalid IL or missing references)
-			//IL_080d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0811: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0816: Unknown result type (might be due to invalid IL or missing references)
-			//IL_098d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0992: Unknown result type (might be due to invalid IL or missing references)
-			//IL_116e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_1170: Unknown result type (might be due to invalid IL or missing references)
-			//IL_082b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_082d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0a9e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0aa3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_09e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0af4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0af9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0675: Unknown result type (might be due to invalid IL or missing references)
-			//IL_068b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0690: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0694: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0699: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0dab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0dcf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0f9f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0fa4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0fa8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0fad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0fc2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0fc4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0f39: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0f5d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_076b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0770: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0778: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_107f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_108c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_122b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1230: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1238: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0929: Unknown result type (might be due to invalid IL or missing references)
+			//IL_092e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0930: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0933: Unknown result type (might be due to invalid IL or missing references)
+			//IL_094d: Expected I4, but got Unknown
+			//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0240: Invalid comparison between Unknown and I4
+			//IL_0970: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0c1f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0c24: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0cf9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0d21: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0c6f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0c74: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0b06: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_11fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0a2f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0a34: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1210: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1212: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0462: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_08cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0b40: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0b45: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0a85: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0a8a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0b96: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0b9b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0589: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0643: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0648: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0717: Unknown result type (might be due to invalid IL or missing references)
+			//IL_072d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0732: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0736: Unknown result type (might be due to invalid IL or missing references)
+			//IL_073b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_066c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0671: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0750: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0752: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0e4d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0e71: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_104a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_104f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_1066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0fdb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0fff: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PreloadControllerNew preloadControllerNew = _003C_003E4__this;
 			ELoadResultType result;
@@ -1588,25 +1597,25 @@ public class PreloadControllerNew : ControllerBase
 				Awaiter<ELoadResultType> val;
 				LogProfiler val9;
 				GameModePromise gameModePromise;
-				LogProfiler val10;
-				bool[] result2;
-				bool result3;
-				LogProfiler val15;
-				EntityHandle entityHandle;
-				LogProfiler val17;
 				List<UniTask<bool>> list;
-				LogProfiler val18;
+				LogProfiler val10;
 				EntityConfigType entityConfigType;
 				GameModePromise gameModePromise2;
-				LogProfiler val19;
-				LogProfiler val20;
+				LogProfiler val11;
+				LogProfiler val12;
 				Dictionary<int, AssetElement> dictionary;
-				LogProfiler val22;
+				LogProfiler val14;
 				Dictionary<int, AssetElement> dictionary2;
+				bool result2;
+				LogProfiler val16;
+				EntityHandle entityHandle;
+				LogProfiler val18;
+				bool[] result3;
+				LogProfiler val23;
 				switch (num)
 				{
 				default:
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass16_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass17_0();
 					_003C_003E8__1.handle = handle;
 					_003C_003E8__1.preloadModel = PreloadModelNew.Instance;
 					_003Cpromise_003E5__2 = new CustomPromise<ELoadResultType>();
@@ -1616,138 +1625,162 @@ public class PreloadControllerNew : ControllerBase
 						callback?.Invoke(ELoadResultType.Destroy);
 						result = ELoadResultType.Destroy;
 					}
-					else if (_003C_003E8__1.handle.IsInit)
-					{
-						Log.Instance.Error((ELogModule)25, (ELogAuthor)4, "[预加载] 实体重复预加载，因为这个实体handle.IsInit为true", default(ReadOnlySpan<(string, object)>));
-						callback?.Invoke(ELoadResultType.Fail);
-						result = ELoadResultType.Fail;
-					}
-					else if (_003CcreatureDataComponent_003E5__3.GetPreloadFinished())
-					{
-						Log.Instance.Error((ELogModule)25, (ELogAuthor)4, "[预加载] 实体重复预加载，creatureDataComponent.GetPreloadFinished()为true", default(ReadOnlySpan<(string, object)>));
-						callback?.Invoke(ELoadResultType.Fail);
-						result = ELoadResultType.Fail;
-					}
 					else
 					{
-						_003CpreloadEntityStat_003E5__4 = StatSecondsAccumulator.Create($"CreatureDataId:{_003CcreatureDataComponent_003E5__3.GetCreatureDataId()}, PbDataId:{_003CcreatureDataComponent_003E5__3.GetPbDataId()}", "", "");
-						_003CpreloadEntityStat_003E5__4.Start();
-						if ((int)_003CcreatureDataComponent_003E5__3.GetEntityType() == 6)
+						if (_003C_003E8__1.preloadModel.IsClearingEntityAssets)
 						{
-							_003CcreatureDataComponent_003E5__3.SetPreloadFinished(value: true);
-							EventSystem.Instance.Emit(EEventName.PreloadEntityFinished, _003C_003E8__1.handle);
-							callback?.Invoke(ELoadResultType.Done);
-							_003CpreloadEntityStat_003E5__4.Stop();
-							result = ELoadResultType.Done;
+							preloadControllerNew.RefusedPreloadRequests.Add((_003Cpromise_003E5__2, callback));
+							val = _003Cpromise_003E5__2.Promise.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CPreloadEntity_003Ed__17>(ref val, ref this);
+								return;
+							}
+							goto IL_0131;
+						}
+						if (_003C_003E8__1.handle.IsInit)
+						{
+							Log.Instance.Error((ELogModule)25, (ELogAuthor)4, "[预加载] 实体重复预加载，因为这个实体handle.IsInit为true", default(ReadOnlySpan<(string, object)>));
+							callback?.Invoke(ELoadResultType.Fail);
+							result = ELoadResultType.Fail;
+						}
+						else if (_003CcreatureDataComponent_003E5__3.GetPreloadFinished())
+						{
+							Log.Instance.Error((ELogModule)25, (ELogAuthor)4, "[预加载] 实体重复预加载，creatureDataComponent.GetPreloadFinished()为true", default(ReadOnlySpan<(string, object)>));
+							callback?.Invoke(ELoadResultType.Fail);
+							result = ELoadResultType.Fail;
 						}
 						else
 						{
-							_003CpreloadEntityProfiler_003E5__5 = null;
-							_003CpreloadMainProfiler_003E5__6 = null;
-							_003C_003E8__1.preloadSkillProfiler = null;
-							_003C_003E8__1.preloadBulletProfiler = null;
-							_003CpreloadPbDataProfiler_003E5__7 = null;
-							if (profiler != null)
+							_003CpreloadEntityStat_003E5__4 = StatSecondsAccumulator.Create($"CreatureDataId:{_003CcreatureDataComponent_003E5__3.GetCreatureDataId()}, PbDataId:{_003CcreatureDataComponent_003E5__3.GetPbDataId()}", "", "");
+							_003CpreloadEntityStat_003E5__4.Start();
+							if ((int)_003CcreatureDataComponent_003E5__3.GetEntityType() == 6)
 							{
-								_003CpreloadEntityProfiler_003E5__5 = profiler.CreateChild($"预加载实体, CreatureDataId:{_003CcreatureDataComponent_003E5__3.GetCreatureDataId()}, PbDataId:{_003CcreatureDataComponent_003E5__3.GetPbDataId()}", true);
-								_003CpreloadMainProfiler_003E5__6 = _003CpreloadEntityProfiler_003E5__5.CreateChild("预加载实体主要资源", true);
-								_003C_003E8__1.preloadSkillProfiler = _003CpreloadEntityProfiler_003E5__5.CreateChild("预加载技能资源", true);
-								_003C_003E8__1.preloadBulletProfiler = _003CpreloadEntityProfiler_003E5__5.CreateChild("预加载子弹资源", true);
-								_003CpreloadPbDataProfiler_003E5__7 = _003CpreloadEntityProfiler_003E5__5.CreateChild("预加载实体固有资源", true);
-							}
-							LogProfiler val5 = _003CpreloadEntityProfiler_003E5__5;
-							if (val5 != null)
-							{
-								val5.Start();
-							}
-							_003C_003E8__1.entityAssetElement = _003C_003E8__1.preloadModel.GetEntityAssetElement(_003C_003E8__1.handle.Id);
-							if (_003C_003E8__1.entityAssetElement != null)
-							{
-								Log.Instance.Error((ELogModule)25, (ELogAuthor)4, "[预加载] 实体重复预加载", default(ReadOnlySpan<(string, object)>));
-								callback?.Invoke(ELoadResultType.Fail);
-								LogProfiler val6 = _003CpreloadEntityProfiler_003E5__5;
-								if (val6 != null)
-								{
-									val6.Stop();
-								}
+								_003CcreatureDataComponent_003E5__3.SetPreloadFinished(value: true);
+								EventSystem.Instance.Emit(EEventName.PreloadEntityFinished, _003C_003E8__1.handle);
+								callback?.Invoke(ELoadResultType.Done);
 								_003CpreloadEntityStat_003E5__4.Stop();
-								result = ELoadResultType.Fail;
+								result = ELoadResultType.Done;
 							}
 							else
 							{
-								_003C_003E8__1.entityAssetElement = new EntityAssetElement(_003C_003E8__1.handle);
-								_003C_003E8__1.entityAssetElement.LoadState = ELoadResultType.None;
-								_003C_003E8__1.entityAssetElement.Promise = _003Cpromise_003E5__2.Promise;
-								_003C_003E8__1.entityAssetElement.AddCallback(callback);
-								_003C_003E8__1.entityAssetElement.MainAsset.AddObjectCallback = (UObject asset, string path) =>
+								_003CpreloadEntityProfiler_003E5__5 = null;
+								_003CpreloadMainProfiler_003E5__6 = null;
+								_003C_003E8__1.preloadSkillProfiler = null;
+								_003C_003E8__1.preloadBulletProfiler = null;
+								_003CpreloadPbDataProfiler_003E5__7 = null;
+								if (profiler != null)
 								{
-									if (_003C_003E8__1.entityAssetElement.LoadState != ELoadResultType.Destroy)
-									{
-										_003C_003E8__1.preloadModel.HoldPreloadObject.AddEntityAsset(_003C_003E8__1.handle.Id, asset);
-									}
-								};
-								BaseActorComponent component = ((Entity)_003C_003E8__1.handle.Entity).GetComponent<BaseActorComponent>();
-								SModelConfig modelConfig = _003CcreatureDataComponent_003E5__3.GetModelConfig();
-								component?.SetupReplacement(modelConfig, _003C_003E8__1.entityAssetElement);
-								_003C_003E8__1.preloadModel.AddEntityAsset(_003CcreatureDataComponent_003E5__3.GetCreatureDataId(), _003C_003E8__1.entityAssetElement);
-								modelComponent = _003CcreatureDataComponent_003E5__3.GetModelComponent();
-								if (!string.IsNullOrEmpty(_003CcreatureDataComponent_003E5__3.ModelBlueprintPath))
+									_003CpreloadEntityProfiler_003E5__5 = profiler.CreateChild($"预加载实体, CreatureDataId:{_003CcreatureDataComponent_003E5__3.GetCreatureDataId()}, PbDataId:{_003CcreatureDataComponent_003E5__3.GetPbDataId()}", true);
+									_003CpreloadMainProfiler_003E5__6 = _003CpreloadEntityProfiler_003E5__5.CreateChild("预加载实体主要资源", true);
+									_003C_003E8__1.preloadSkillProfiler = _003CpreloadEntityProfiler_003E5__5.CreateChild("预加载技能资源", true);
+									_003C_003E8__1.preloadBulletProfiler = _003CpreloadEntityProfiler_003E5__5.CreateChild("预加载子弹资源", true);
+									_003CpreloadPbDataProfiler_003E5__7 = _003CpreloadEntityProfiler_003E5__5.CreateChild("预加载实体固有资源", true);
+								}
+								LogProfiler val5 = _003CpreloadEntityProfiler_003E5__5;
+								if (val5 != null)
 								{
-									if (preloadControllerNew.CollectAssetByModelComponent(_003C_003E8__1.entityAssetElement.MainAsset, modelComponent))
-									{
-										goto IL_0534;
-									}
+									val5.Start();
+								}
+								_003C_003E8__1.entityAssetElement = _003C_003E8__1.preloadModel.GetEntityAssetElement(_003C_003E8__1.handle.Id);
+								if (_003C_003E8__1.entityAssetElement != null)
+								{
+									Log.Instance.Error((ELogModule)25, (ELogAuthor)4, "[预加载] 实体重复预加载", default(ReadOnlySpan<(string, object)>));
 									callback?.Invoke(ELoadResultType.Fail);
-									LogProfiler val7 = _003CpreloadEntityProfiler_003E5__5;
-									if (val7 != null)
+									LogProfiler val6 = _003CpreloadEntityProfiler_003E5__5;
+									if (val6 != null)
 									{
-										val7.Stop();
+										val6.Stop();
 									}
 									_003CpreloadEntityStat_003E5__4.Stop();
 									result = ELoadResultType.Fail;
 								}
 								else
 								{
-									if (preloadControllerNew.CollectAssetByModelId(OneOf<EntityAssetElement, ModelAssetElement, PbEntityAssetElement>.op_Implicit(_003C_003E8__1.entityAssetElement), _003CcreatureDataComponent_003E5__3.GetModelId()))
+									_003C_003E8__1.entityAssetElement = new EntityAssetElement(_003C_003E8__1.handle);
+									_003C_003E8__1.entityAssetElement.LoadState = ELoadResultType.None;
+									_003C_003E8__1.entityAssetElement.Promise = _003Cpromise_003E5__2.Promise;
+									_003C_003E8__1.entityAssetElement.AddCallback(callback);
+									_003C_003E8__1.entityAssetElement.MainAsset.AddObjectCallback = (UObject asset, string path) =>
 									{
-										goto IL_0534;
-									}
-									callback?.Invoke(ELoadResultType.Fail);
-									LogProfiler val8 = _003CpreloadEntityProfiler_003E5__5;
-									if (val8 != null)
+										if (_003C_003E8__1.entityAssetElement.LoadState != ELoadResultType.Destroy)
+										{
+											_003C_003E8__1.preloadModel.HoldPreloadObject.AddEntityAsset(_003C_003E8__1.handle.Id, asset);
+										}
+									};
+									BaseActorComponent component = ((Entity)_003C_003E8__1.handle.Entity).GetComponent<BaseActorComponent>();
+									SModelConfig modelConfig = _003CcreatureDataComponent_003E5__3.GetModelConfig();
+									component?.SetupReplacement(modelConfig, _003C_003E8__1.entityAssetElement);
+									_003C_003E8__1.preloadModel.AddEntityAsset(_003CcreatureDataComponent_003E5__3.GetCreatureDataId(), _003C_003E8__1.entityAssetElement);
+									modelComponent = _003CcreatureDataComponent_003E5__3.GetModelComponent();
+									if (!string.IsNullOrEmpty(_003CcreatureDataComponent_003E5__3.ModelBlueprintPath))
 									{
-										val8.Stop();
+										if (preloadControllerNew.CollectAssetByModelComponent(_003C_003E8__1.entityAssetElement.MainAsset, modelComponent))
+										{
+											goto IL_05d6;
+										}
+										callback?.Invoke(ELoadResultType.Fail);
+										LogProfiler val7 = _003CpreloadEntityProfiler_003E5__5;
+										if (val7 != null)
+										{
+											val7.Stop();
+										}
+										_003CpreloadEntityStat_003E5__4.Stop();
+										result = ELoadResultType.Fail;
 									}
-									_003CpreloadEntityStat_003E5__4.Stop();
-									result = ELoadResultType.Fail;
+									else
+									{
+										if (preloadControllerNew.CollectAssetByModelId(OneOf<EntityAssetElement, ModelAssetElement, PbEntityAssetElement>.op_Implicit(_003C_003E8__1.entityAssetElement), _003CcreatureDataComponent_003E5__3.GetModelId()))
+										{
+											goto IL_05d6;
+										}
+										callback?.Invoke(ELoadResultType.Fail);
+										LogProfiler val8 = _003CpreloadEntityProfiler_003E5__5;
+										if (val8 != null)
+										{
+											val8.Stop();
+										}
+										_003CpreloadEntityStat_003E5__4.Stop();
+										result = ELoadResultType.Fail;
+									}
 								}
 							}
 						}
 					}
 					goto end_IL_000e;
 				case 0:
-					val4 = _003C_003Eu__1;
+					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_06e5;
+					goto IL_0131;
 				case 1:
-					val3 = _003C_003Eu__2;
+					val4 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0862;
+					goto IL_0787;
 				case 2:
-					val2 = _003C_003Eu__3;
+					val3 = _003C_003Eu__3;
 					_003C_003Eu__3 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0ff9;
+					goto IL_0904;
 				case 3:
+					val2 = _003C_003Eu__4;
+					_003C_003Eu__4 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_109b;
+				case 4:
 					{
-						val = _003C_003Eu__4;
-						_003C_003Eu__4 = default;
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_0534:
+					IL_0904:
+					val3.GetResult();
+					goto IL_090b;
+					IL_05d6:
 					if (modelComponent != null && modelComponent.IsUseSeqFace == true && !string.IsNullOrEmpty(modelComponent.PerformanceFaceSkeletalMeshPath))
 					{
 						_003C_003E8__1.entityAssetElement.MainAsset.AddAsset(EAssetType.Mesh, modelComponent.PerformanceFaceSkeletalMeshPath);
@@ -1788,143 +1821,18 @@ public class PreloadControllerNew : ControllerBase
 					val4 = gameModePromise.Promise.GetAwaiter();
 					if (!val4.IsCompleted)
 					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val4;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadEntity_003Ed__16>(ref val4, ref this);
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__2 = val4;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadEntity_003Ed__17>(ref val4, ref this);
 						return;
 					}
-					goto IL_06e5;
-					IL_072e:
-					_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Destroy);
-					val10 = _003CpreloadEntityProfiler_003E5__5;
+					goto IL_0787;
+					IL_090b:
+					list = new List<UniTask<bool>>();
+					val10 = _003CpreloadPbDataProfiler_003E5__7;
 					if (val10 != null)
 					{
-						val10.Stop();
-					}
-					_003CpreloadEntityStat_003E5__4.Stop();
-					result = ELoadResultType.Destroy;
-					goto end_IL_000e;
-					IL_0862:
-					val3.GetResult();
-					goto IL_0869;
-					IL_0ff9:
-					result2 = val2.GetResult();
-					if (!_003C_003E8__1.handle.Valid)
-					{
-						_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Destroy);
-						LogProfiler val11 = _003CpreloadEntityProfiler_003E5__5;
-						if (val11 != null)
-						{
-							val11.Stop();
-						}
-						_003CpreloadEntityStat_003E5__4.Stop();
-						result = ELoadResultType.Destroy;
-					}
-					else if (_003CcreatureDataComponent_003E5__3.GetRemoveState())
-					{
-						_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Destroy);
-						LogProfiler val12 = _003CpreloadEntityProfiler_003E5__5;
-						if (val12 != null)
-						{
-							val12.Stop();
-						}
-						_003CpreloadEntityStat_003E5__4.Stop();
-						result = ELoadResultType.Destroy;
-					}
-					else
-					{
-						bool flag = true;
-						bool[] array = result2;
-						for (int num4 = 0; num4 < array.Length; num4++)
-						{
-							if (!array[num4])
-							{
-								flag = false;
-							}
-						}
-						if (flag)
-						{
-							_003Cpromise_003E5__2.SetResult(ELoadResultType.Done);
-							_003CcreatureDataComponent_003E5__3.SetPreloadFinished(value: true);
-							EventSystem.Instance.Emit(EEventName.PreloadEntityFinished, _003C_003E8__1.handle);
-							_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Done);
-							LogProfiler val13 = _003CpreloadEntityProfiler_003E5__5;
-							if (val13 != null)
-							{
-								val13.Stop();
-							}
-							_003CpreloadEntityStat_003E5__4.Stop();
-							val = _003Cpromise_003E5__2.Promise.GetAwaiter();
-							if (!val.IsCompleted)
-							{
-								num = (_003C_003E1__state = 3);
-								_003C_003Eu__4 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CPreloadEntity_003Ed__16>(ref val, ref this);
-								return;
-							}
-							break;
-						}
-						_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Fail);
-						LogProfiler val14 = _003CpreloadEntityProfiler_003E5__5;
-						if (val14 != null)
-						{
-							val14.Stop();
-						}
-						_003CpreloadEntityStat_003E5__4.Stop();
-						result = ELoadResultType.Fail;
-					}
-					goto end_IL_000e;
-					IL_06e5:
-					result3 = val4.GetResult();
-					val15 = _003CpreloadMainProfiler_003E5__6;
-					if (val15 != null)
-					{
-						val15.Stop();
-					}
-					if (_003C_003E8__1.entityAssetElement.LoadState == ELoadResultType.Destroy)
-					{
-						goto IL_072e;
-					}
-					entityHandle = _003C_003E8__1.handle;
-					if (entityHandle == null || !entityHandle.Valid)
-					{
-						goto IL_072e;
-					}
-					if (result3)
-					{
-						RolePreloadComponent component2 = ((Entity)_003C_003E8__1.handle.Entity).GetComponent<RolePreloadComponent>();
-						if (component2 != null)
-						{
-							component2.InitPreload(_003C_003E8__1.entityAssetElement);
-							UniTask val16 = component2.InitMorph();
-							val3 = val16.GetAwaiter();
-							if (!val3.IsCompleted)
-							{
-								num = (_003C_003E1__state = 1);
-								_003C_003Eu__2 = val3;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadEntity_003Ed__16>(ref val3, ref this);
-								return;
-							}
-							goto IL_0862;
-						}
-						goto IL_0869;
-					}
-					Log.Instance.Error((ELogModule)25, (ELogAuthor)4, "[预加载] 预加载主要资源失败", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)_003C_003E8__1.entityAssetElement.CreatureDataComponent.GetCreatureDataId())));
-					_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Fail);
-					val17 = _003CpreloadEntityProfiler_003E5__5;
-					if (val17 != null)
-					{
-						val17.Stop();
-					}
-					_003CpreloadEntityStat_003E5__4.Stop();
-					result = ELoadResultType.Fail;
-					goto end_IL_000e;
-					IL_0869:
-					list = new List<UniTask<bool>>();
-					val18 = _003CpreloadPbDataProfiler_003E5__7;
-					if (val18 != null)
-					{
-						val18.Start();
+						val10.Start();
 					}
 					entityConfigType = _003CcreatureDataComponent_003E5__3.GetEntityConfigType();
 					switch (entityConfigType - 1)
@@ -1933,13 +1841,13 @@ public class PreloadControllerNew : ControllerBase
 					{
 						int mapId = GameModeModel.Instance.MapId;
 						int pbDataId2 = _003CcreatureDataComponent_003E5__3.GetPbDataId();
-						bool flag2 = false;
+						bool flag = false;
 						PbDataPreload value = default;
 						if (_003C_003E8__1.preloadModel.PbDataPreloadDataMap.TryGetValue(mapId, out Dictionary<int, PbDataPreload> value2) && value2.TryGetValue(pbDataId2, out value))
 						{
-							flag2 = true;
+							flag = true;
 						}
-						if (flag2)
+						if (flag)
 						{
 							preloadControllerNew.CopyAssets(_003C_003E8__1.entityAssetElement.MainAsset, value.ActorClassIter(), value.AnimationsIter(), value.EffectsIter(), value.AudiosIter(), value.MeshesIter(), value.MaterialsIter(), value.AnimationBlueprintsIter(), value.OthersIter());
 							break;
@@ -2027,20 +1935,20 @@ public class PreloadControllerNew : ControllerBase
 						}
 					}, _003CiosAudit_003E5__8);
 					list.Add(gameModePromise2.Promise);
-					val19 = _003CpreloadPbDataProfiler_003E5__7;
-					if (val19 != null)
+					val11 = _003CpreloadPbDataProfiler_003E5__7;
+					if (val11 != null)
 					{
-						val19.Stop();
+						val11.Stop();
 					}
-					val20 = _003C_003E8__1.preloadSkillProfiler;
-					if (val20 != null)
+					val12 = _003C_003E8__1.preloadSkillProfiler;
+					if (val12 != null)
 					{
-						val20.Start();
+						val12.Start();
 					}
 					dictionary = (_003C_003E8__1.entityAssetElement.FightAssetManager?.SkillAssetManager)?.SkillAssetMap;
 					if (dictionary != null && dictionary.Count > 0)
 					{
-						_003C_003Ec__DisplayClass16_0 obj = _003C_003E8__1;
+						_003C_003Ec__DisplayClass17_0 obj = _003C_003E8__1;
 						int skillSize = obj.entityAssetElement.FightAssetManager.SkillAssetManager.SkillAssetMap.Count;
 						Dictionary<int, AssetElement>.Enumerator enumerator = obj.entityAssetElement.FightAssetManager.SkillAssetManager.SkillAssetMap.GetEnumerator();
 						try
@@ -2086,16 +1994,16 @@ public class PreloadControllerNew : ControllerBase
 					}
 					else
 					{
-						LogProfiler val21 = _003C_003E8__1.preloadSkillProfiler;
-						if (val21 != null)
+						LogProfiler val13 = _003C_003E8__1.preloadSkillProfiler;
+						if (val13 != null)
 						{
-							val21.Stop();
+							val13.Stop();
 						}
 					}
-					val22 = _003C_003E8__1.preloadBulletProfiler;
-					if (val22 != null)
+					val14 = _003C_003E8__1.preloadBulletProfiler;
+					if (val14 != null)
 					{
-						val22.Start();
+						val14.Start();
 					}
 					_003C_003E8__1.bulletAssetManager = _003C_003E8__1.entityAssetElement.FightAssetManager?.BulletAssetManager;
 					dictionary2 = _003C_003E8__1.bulletAssetManager?.BulletAssetMap;
@@ -2108,7 +2016,7 @@ public class PreloadControllerNew : ControllerBase
 							while (enumerator.MoveNext())
 							{
 								KeyValuePair<int, AssetElement> current2 = enumerator.Current;
-								_003C_003Ec__DisplayClass16_0 obj2 = _003C_003E8__1;
+								_003C_003Ec__DisplayClass17_0 obj2 = _003C_003E8__1;
 								int bulletIndex = current2.Key;
 								AssetElement value4 = current2.Value;
 								GameModePromise gameModePromise4 = new GameModePromise();
@@ -2156,21 +2064,146 @@ public class PreloadControllerNew : ControllerBase
 					}
 					else
 					{
-						LogProfiler val23 = _003C_003E8__1.preloadBulletProfiler;
-						if (val23 != null)
+						LogProfiler val15 = _003C_003E8__1.preloadBulletProfiler;
+						if (val15 != null)
 						{
-							val23.Stop();
+							val15.Stop();
 						}
 					}
 					val2 = UniTask.WhenAll<bool>((IEnumerable<UniTask<bool>>)list).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
-						num = (_003C_003E1__state = 2);
-						_003C_003Eu__3 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CPreloadEntity_003Ed__16>(ref val2, ref this);
+						num = (_003C_003E1__state = 3);
+						_003C_003Eu__4 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CPreloadEntity_003Ed__17>(ref val2, ref this);
 						return;
 					}
-					goto IL_0ff9;
+					goto IL_109b;
+					IL_0787:
+					result2 = val4.GetResult();
+					val16 = _003CpreloadMainProfiler_003E5__6;
+					if (val16 != null)
+					{
+						val16.Stop();
+					}
+					if (_003C_003E8__1.entityAssetElement.LoadState == ELoadResultType.Destroy)
+					{
+						goto IL_07d0;
+					}
+					entityHandle = _003C_003E8__1.handle;
+					if (entityHandle == null || !entityHandle.Valid)
+					{
+						goto IL_07d0;
+					}
+					if (result2)
+					{
+						RolePreloadComponent component2 = ((Entity)_003C_003E8__1.handle.Entity).GetComponent<RolePreloadComponent>();
+						if (component2 != null)
+						{
+							component2.InitPreload(_003C_003E8__1.entityAssetElement);
+							UniTask val17 = component2.InitMorph();
+							val3 = val17.GetAwaiter();
+							if (!val3.IsCompleted)
+							{
+								num = (_003C_003E1__state = 2);
+								_003C_003Eu__3 = val3;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadEntity_003Ed__17>(ref val3, ref this);
+								return;
+							}
+							goto IL_0904;
+						}
+						goto IL_090b;
+					}
+					Log.Instance.Error((ELogModule)25, (ELogAuthor)4, "[预加载] 预加载主要资源失败", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)_003C_003E8__1.entityAssetElement.CreatureDataComponent.GetCreatureDataId())));
+					_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Fail);
+					val18 = _003CpreloadEntityProfiler_003E5__5;
+					if (val18 != null)
+					{
+						val18.Stop();
+					}
+					_003CpreloadEntityStat_003E5__4.Stop();
+					result = ELoadResultType.Fail;
+					goto end_IL_000e;
+					IL_109b:
+					result3 = val2.GetResult();
+					if (!_003C_003E8__1.handle.Valid)
+					{
+						_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Destroy);
+						LogProfiler val19 = _003CpreloadEntityProfiler_003E5__5;
+						if (val19 != null)
+						{
+							val19.Stop();
+						}
+						_003CpreloadEntityStat_003E5__4.Stop();
+						result = ELoadResultType.Destroy;
+					}
+					else if (_003CcreatureDataComponent_003E5__3.GetRemoveState())
+					{
+						_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Destroy);
+						LogProfiler val20 = _003CpreloadEntityProfiler_003E5__5;
+						if (val20 != null)
+						{
+							val20.Stop();
+						}
+						_003CpreloadEntityStat_003E5__4.Stop();
+						result = ELoadResultType.Destroy;
+					}
+					else
+					{
+						bool flag2 = true;
+						bool[] array = result3;
+						for (int num4 = 0; num4 < array.Length; num4++)
+						{
+							if (!array[num4])
+							{
+								flag2 = false;
+							}
+						}
+						if (flag2)
+						{
+							_003Cpromise_003E5__2.SetResult(ELoadResultType.Done);
+							_003CcreatureDataComponent_003E5__3.SetPreloadFinished(value: true);
+							EventSystem.Instance.Emit(EEventName.PreloadEntityFinished, _003C_003E8__1.handle);
+							_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Done);
+							LogProfiler val21 = _003CpreloadEntityProfiler_003E5__5;
+							if (val21 != null)
+							{
+								val21.Stop();
+							}
+							_003CpreloadEntityStat_003E5__4.Stop();
+							val = _003Cpromise_003E5__2.Promise.GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 4);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CPreloadEntity_003Ed__17>(ref val, ref this);
+								return;
+							}
+							break;
+						}
+						_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Fail);
+						LogProfiler val22 = _003CpreloadEntityProfiler_003E5__5;
+						if (val22 != null)
+						{
+							val22.Stop();
+						}
+						_003CpreloadEntityStat_003E5__4.Stop();
+						result = ELoadResultType.Fail;
+					}
+					goto end_IL_000e;
+					IL_07d0:
+					_003C_003E8__1.entityAssetElement.DoCallback(ELoadResultType.Destroy);
+					val23 = _003CpreloadEntityProfiler_003E5__5;
+					if (val23 != null)
+					{
+						val23.Stop();
+					}
+					_003CpreloadEntityStat_003E5__4.Stop();
+					result = ELoadResultType.Destroy;
+					goto end_IL_000e;
+					IL_0131:
+					result = val.GetResult();
+					goto end_IL_000e;
 				}
 				result = val.GetResult();
 				end_IL_000e:;
@@ -2220,7 +2253,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadPlot_003Ed__18 : IAsyncStateMachine
+	private struct _003CPreloadPlot_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2293,7 +2326,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CPreloadPlot_003Ed__18>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CPreloadPlot_003Ed__19>(ref val, ref this);
 						return;
 					}
 					goto IL_0156;
@@ -2342,7 +2375,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadPlotInternal_003Ed__20 : IAsyncStateMachine
+	private struct _003CPreloadPlotInternal_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2421,7 +2454,7 @@ public class PreloadControllerNew : ControllerBase
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadPlotInternal_003Ed__20>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadPlotInternal_003Ed__21>(ref val, ref this);
 								return;
 							}
 							goto IL_0133;
@@ -2462,7 +2495,7 @@ public class PreloadControllerNew : ControllerBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadPlotInternal_003Ed__20>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadPlotInternal_003Ed__21>(ref val, ref this);
 							return;
 						}
 						goto IL_01d6;
@@ -2478,7 +2511,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadPlotInternal_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadPlotInternal_003Ed__21>(ref val, ref this);
 						return;
 					}
 					goto IL_024a;
@@ -2524,7 +2557,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadPlotUi_003Ed__27 : IAsyncStateMachine
+	private struct _003CPreloadPlotUi_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2572,7 +2605,7 @@ public class PreloadControllerNew : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadPlotUi_003Ed__27>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPreloadPlotUi_003Ed__30>(ref val2, ref this);
 							return;
 						}
 					}
@@ -2628,7 +2661,7 @@ public class PreloadControllerNew : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUpdatePreloadPlot_003Ed__26 : IAsyncStateMachine
+	private struct _003CUpdatePreloadPlot_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -2676,7 +2709,7 @@ public class PreloadControllerNew : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CUpdatePreloadPlot_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ELoadResultType>, _003CUpdatePreloadPlot_003Ed__29>(ref val, ref this);
 						return;
 					}
 					goto IL_00c2;
@@ -2721,6 +2754,8 @@ public class PreloadControllerNew : ControllerBase
 			this.SetStateMachine(stateMachine);
 		}
 	}
+
+	private readonly List<(CustomPromise<ELoadResultType> Promise, Action<ELoadResultType> Callback)> RefusedPreloadRequests = new List<(CustomPromise<ELoadResultType>, Action<ELoadResultType>)>();
 
 	private readonly string[] commonMajorPaths = new string[10] { "/Game/Aki/Data/Fight/CDT_CommonBulletData.CDT_CommonBulletData", "/Game/Aki/Data/Fight/DT_CommonHitEffect.DT_CommonHitEffect", "/Game/Aki/Character/Vision/DT_Vision.DT_Vision", "/Game/Aki/Data/Fight/DT_Common_Role_SkillInfo.DT_Common_Role_SkillInfo", "/Game/Aki/Data/Fight/DT_Common_Monster_SkillInfo.DT_Common_Monster_SkillInfo", "/Game/Aki/Data/Fight/DT_Common_Vision_SkillInfo.DT_Common_Vision_SkillInfo", "/Game/Aki/Data/Fight/CDT_CharacterFightInfo.CDT_CharacterFightInfo", "/Game/Aki/Data/Fight/DT_CaughtInfo.DT_CaughtInfo", "/Game/Aki/Data/Fight/DA_DefaultBulletConfig.DA_DefaultBulletConfig", "/Game/Aki/Data/Fight/DT_QteTag.DT_QteTag" };
 
@@ -2829,93 +2864,93 @@ public class PreloadControllerNew : ControllerBase
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CDoPreload_003Ed__11))]
+	[AsyncStateMachine(typeof(_003CDoPreload_003Ed__12))]
 	public UniTask<bool> DoPreload(Action<bool> commonCallback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CDoPreload_003Ed__11 obj = default;
+		_003CDoPreload_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.commonCallback = commonCallback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDoPreload_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDoPreload_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadCommon_003Ed__12))]
+	[AsyncStateMachine(typeof(_003CPreloadCommon_003Ed__13))]
 	private UniTask<bool> PreloadCommon(Action<bool> commonCallback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadCommon_003Ed__12 obj = default;
+		_003CPreloadCommon_003Ed__13 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.commonCallback = commonCallback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadCommon_003Ed__12>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadCommon_003Ed__13>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadCommonMajor_003Ed__13))]
+	[AsyncStateMachine(typeof(_003CPreloadCommonMajor_003Ed__14))]
 	private UniTask<bool> PreloadCommonMajor()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadCommonMajor_003Ed__13 obj = default;
+		_003CPreloadCommonMajor_003Ed__14 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadCommonMajor_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadCommonMajor_003Ed__14>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadCommonMinor_003Ed__14))]
+	[AsyncStateMachine(typeof(_003CPreloadCommonMinor_003Ed__15))]
 	private UniTask<bool> PreloadCommonMinor()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadCommonMinor_003Ed__14 obj = default;
+		_003CPreloadCommonMinor_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadCommonMinor_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadCommonMinor_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadEntities_003Ed__15))]
+	[AsyncStateMachine(typeof(_003CPreloadEntities_003Ed__16))]
 	private UniTask<bool> PreloadEntities(LogProfiler profiler)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadEntities_003Ed__15 obj = default;
+		_003CPreloadEntities_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.profiler = profiler;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadEntities_003Ed__15>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadEntities_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadEntity_003Ed__16))]
+	[AsyncStateMachine(typeof(_003CPreloadEntity_003Ed__17))]
 	public UniTask<ELoadResultType> PreloadEntity(EntityHandle handle, LogProfiler? profiler, Action<ELoadResultType> callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadEntity_003Ed__16 obj = default;
+		_003CPreloadEntity_003Ed__17 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ELoadResultType>.Create();
 		obj._003C_003E4__this = this;
 		obj.handle = handle;
 		obj.profiler = profiler;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadEntity_003Ed__16>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadEntity_003Ed__17>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2945,13 +2980,13 @@ public class PreloadControllerNew : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadPlot_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CPreloadPlot_003Ed__19))]
 	public UniTask<ELoadResultType> PreloadPlot(string flowListName, int flowId, int stateId, int priority = 0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadPlot_003Ed__18 obj = default;
+		_003CPreloadPlot_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ELoadResultType>.Create();
 		obj._003C_003E4__this = this;
 		obj.flowListName = flowListName;
@@ -2959,7 +2994,7 @@ public class PreloadControllerNew : ControllerBase
 		obj.stateId = stateId;
 		obj.priority = priority;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadPlot_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadPlot_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2979,62 +3014,78 @@ public class PreloadControllerNew : ControllerBase
 		UpdatePreloadPlot();
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadPlotInternal_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CPreloadPlotInternal_003Ed__21))]
 	private UniTask<ELoadResultType> PreloadPlotInternal(string id)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadPlotInternal_003Ed__20 obj = default;
+		_003CPreloadPlotInternal_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ELoadResultType>.Create();
 		obj._003C_003E4__this = this;
 		obj.id = id;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadPlotInternal_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadPlotInternal_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	private void CollectPlotAsset(IList<ActionInfo> stateActions, AssetElement assetElement, PlotAssetExtra extraData)
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Invalid comparison between Unknown and I4
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Invalid comparison between Unknown and I4
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Invalid comparison between Unknown and I4
-		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0238: Invalid comparison between Unknown and I4
-		//IL_026e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0275: Invalid comparison between Unknown and I4
-		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0288: Expected Obj, but got Unknown
-		//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Invalid comparison between Unknown and I4
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Invalid comparison between Unknown and I4
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Invalid comparison between Unknown and I4
+		//IL_0315: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031c: Invalid comparison between Unknown and I4
+		//IL_034c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0353: Invalid comparison between Unknown and I4
+		//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027a: Unknown result type (might be due to invalid IL or missing references)
 		PreloadModelNew instance = PreloadModelNew.Instance;
 		string text = null;
-		int playerIndex = -1;
+		int num = -1;
 		foreach (ActionInfo stateAction in stateActions)
 		{
-			if ((int)stateAction.Name == 79)
+			if ((int)stateAction.Name == 81)
 			{
 				ActionParams val = stateAction.Params;
 				text = ((SetPlotMode)((val is SetPlotMode) ? val : null)).Mode;
 			}
-			else if ((int)stateAction.Name == 175)
+			else if ((int)stateAction.Name == 179)
 			{
 				ActionParams val2 = stateAction.Params;
 				BeginFlowTemplate val3 = (BeginFlowTemplate)(object)((val2 is BeginFlowTemplate) ? val2 : null);
 				if (((val3 != null) ? val3.Actors : null) != null)
 				{
-					playerIndex = val3.Actors.FindIndex((IFlowActorUnit a) => a.IsPlayer);
+					num = val3.Actors.FindIndex((IFlowActorUnit a) => a.IsPlayer);
+					if (val3.IsUseSeqFace == true)
+					{
+						for (int num2 = 0; num2 < val3.Actors.Count; num2++)
+						{
+							if (num2 != num)
+							{
+								string seqFacePath = val3.Actors[num2].SeqFacePath;
+								if (!string.IsNullOrEmpty(seqFacePath))
+								{
+									instance.PlotAssetManager.AddPath(assetElement, seqFacePath);
+								}
+							}
+						}
+					}
+				}
+				if (((val3 != null) ? val3.FaceShadowRangeLock : null) != null)
+				{
+					string faceShadowRangeLockPath = PlotModel.Instance.PlotGlobalConfig.FaceShadowRangeLockPath;
+					if (!string.IsNullOrEmpty(faceShadowRangeLockPath))
+					{
+						instance.PlotAssetManager.AddPath(assetElement, faceShadowRangeLockPath);
+					}
 				}
 			}
-			else if ((int)stateAction.Name == 85)
+			else if ((int)stateAction.Name == 87)
 			{
 				ActionParams val4 = stateAction.Params;
 				ShowTalk val5 = (ShowTalk)(object)((val4 is ShowTalk) ? val4 : null);
@@ -3080,10 +3131,18 @@ public class PreloadControllerNew : ControllerBase
 				}
 				if (text == EPlotLevel.LevelC.ToEnumString())
 				{
-					CollectShowTalkMontageAsset(val5, playerIndex, assetElement);
+					CollectShowTalkMontageAsset(val5, num, assetElement);
+				}
+				if (val5.TalkFrameEvents == null)
+				{
+					continue;
+				}
+				foreach (IShowTalkFrameEvent talkFrameEvent in val5.TalkFrameEvents)
+				{
+					CollectSequenceFrameEventMovieAsset((talkFrameEvent != null) ? talkFrameEvent.FrameEvent : null, assetElement, extraData);
 				}
 			}
-			else if ((int)stateAction.Name == 62)
+			else if ((int)stateAction.Name == 64)
 			{
 				ActionParams val6 = stateAction.Params;
 				string path = ((PlaySequenceData)((val6 is PlaySequenceData) ? val6 : null)).Path;
@@ -3092,23 +3151,62 @@ public class PreloadControllerNew : ControllerBase
 					instance.PlotAssetManager.AddPath(assetElement, path);
 				}
 			}
-			else if ((int)stateAction.Name == 56)
+			else if ((int)stateAction.Name == 57)
 			{
-				PlayMovie val7 = (PlayMovie)stateAction.Params;
-				Nullable videoData = VideoConfig.Instance.GetVideoData(val7.VideoName);
-				if (videoData.HasValue)
-				{
-					PlotAssetManager plotAssetManager = instance.PlotAssetManager;
-					VideoData value2 = videoData.Value;
-					plotAssetManager.AddPath(assetElement, value2.CgFile);
-					value2 = videoData.Value;
-					extraData.VideoPath = value2.CgFile;
-				}
-				else
-				{
-					Log.Instance.Error((ELogModule)25, (ELogAuthor)27, "[预加载][Plot] 视频数据不存在", new ReadOnlySpan<(string, object)>(("视频名称", (object)val7.VideoName)));
-				}
+				ActionParams val7 = stateAction.Params;
+				CollectPlayMovieAsset((PlayMovie?)(object)((val7 is PlayMovie) ? val7 : null), assetElement, extraData);
 			}
+		}
+	}
+
+	private static void CollectSequenceFrameEventMovieAsset(ISequenceFrameEvent? frameEvent, AssetElement assetElement, PlotAssetExtra extraData)
+	{
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Invalid comparison between Unknown and I4
+		if (((frameEvent != null) ? frameEvent.EventActions : null) == null)
+		{
+			return;
+		}
+		foreach (ActionInfo eventAction in frameEvent.EventActions)
+		{
+			if (eventAction != null && (int)eventAction.Name == 57)
+			{
+				ActionParams val = eventAction.Params;
+				CollectPlayMovieAsset((PlayMovie?)(object)((val is PlayMovie) ? val : null), assetElement, extraData);
+			}
+		}
+	}
+
+	private static void CollectPlayMovieAsset(PlayMovie? param, AssetElement assetElement, PlotAssetExtra extraData)
+	{
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		if (param == null)
+		{
+			return;
+		}
+		PlotAssetManager plotAssetManager = PreloadModelNew.Instance.PlotAssetManager;
+		Nullable videoData = VideoConfig.Instance.GetVideoData(param.VideoName);
+		if (videoData.HasValue)
+		{
+			VideoData value = videoData.Value;
+			plotAssetManager.AddPath(assetElement, value.CgFile);
+			if (string.IsNullOrEmpty(extraData.VideoPath))
+			{
+				value = videoData.Value;
+				extraData.VideoPath = value.CgFile;
+			}
+		}
+		else
+		{
+			Log.Instance.Error((ELogModule)25, (ELogAuthor)27, "[预加载][Plot] 视频数据不存在", new ReadOnlySpan<(string, object)>(("视频名称", (object)param.VideoName)));
+		}
+		string replaceMaterialPath = VideoUtils.GetReplaceMaterialPath(param.ProgramSpecialConfigs, param.ProgramSpecialConfig);
+		if (!string.IsNullOrEmpty(replaceMaterialPath))
+		{
+			plotAssetManager.AddPath(assetElement, replaceMaterialPath);
 		}
 	}
 
@@ -3177,33 +3275,33 @@ public class PreloadControllerNew : ControllerBase
 		PreloadModelNew.Instance.PlotAssetManager.RemovePlotAssetElement(id);
 	}
 
-	[AsyncStateMachine(typeof(_003CUpdatePreloadPlot_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CUpdatePreloadPlot_003Ed__29))]
 	private UniTask<ELoadResultType> UpdatePreloadPlot()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CUpdatePreloadPlot_003Ed__26 obj = default;
+		_003CUpdatePreloadPlot_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ELoadResultType>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUpdatePreloadPlot_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUpdatePreloadPlot_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadPlotUi_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CPreloadPlotUi_003Ed__30))]
 	public UniTask PreloadPlotUi(string flowListName, int flowId, int stateId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadPlotUi_003Ed__27 obj = default;
+		_003CPreloadPlotUi_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.flowListName = flowListName;
 		obj.flowId = flowId;
 		obj.stateId = stateId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadPlotUi_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadPlotUi_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3237,34 +3335,34 @@ public class PreloadControllerNew : ControllerBase
 		}, checkLoadDependencies, iosAudit);
 	}
 
-	[AsyncStateMachine(typeof(_003CPreLoadLevelEntityByPbDataIds_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CPreLoadLevelEntityByPbDataIds_003Ed__34))]
 	public UniTask<bool> PreLoadLevelEntityByPbDataIds(int[] pbDataIds)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreLoadLevelEntityByPbDataIds_003Ed__31 obj = default;
+		_003CPreLoadLevelEntityByPbDataIds_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.pbDataIds = pbDataIds;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreLoadLevelEntityByPbDataIds_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreLoadLevelEntityByPbDataIds_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreLoadLevelEntityByPbDataId_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CPreLoadLevelEntityByPbDataId_003Ed__35))]
 	private UniTask<ELoadResultType> PreLoadLevelEntityByPbDataId(int pbDataId, Action<ELoadResultType> callback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreLoadLevelEntityByPbDataId_003Ed__32 obj = default;
+		_003CPreLoadLevelEntityByPbDataId_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ELoadResultType>.Create();
 		obj._003C_003E4__this = this;
 		obj.pbDataId = pbDataId;
 		obj.callback = callback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreLoadLevelEntityByPbDataId_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreLoadLevelEntityByPbDataId_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3910,7 +4008,7 @@ public class PreloadControllerNew : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("CreatureDataId", assetElement.IsT1 ? ((object)assetElement.AsT1.CreatureDataComponent.GetCreatureDataId()) : "");
 		buffer[1] = ("ModelId", modelId);
-		instance.Error((ELogModule)81, (ELogAuthor)4, "[预加载] modelConfigPreload为空", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)83, (ELogAuthor)4, "[预加载] modelConfigPreload为空", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 
@@ -3925,9 +4023,8 @@ public class PreloadControllerNew : ControllerBase
 		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Invalid comparison between Unknown and I4
+		//IL_0110: Expected I4, but got Unknown
+		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
 		if (config == null)
 		{
 			return false;
@@ -3968,18 +4065,29 @@ public class PreloadControllerNew : ControllerBase
 				break;
 			}
 			ENpcModelType type2 = val3.NpcModel.Type;
-			if ((int)type2 != 0)
+			switch ((int)type2)
 			{
-				if ((int)type2 == 1)
-				{
-					INpcModelConfig npcModel = val3.NpcModel;
-					assetElement.AddAsset(EAssetType.Other, ((IDaNpcModel)((npcModel is IDaNpcModel) ? npcModel : null)).Da);
-				}
+			case 1:
+			{
+				INpcModelConfig npcModel3 = val3.NpcModel;
+				assetElement.AddAsset(EAssetType.Other, ((IDaNpcModel)((npcModel3 is IDaNpcModel) ? npcModel3 : null)).Da);
+				break;
 			}
-			else
+			case 2:
 			{
 				INpcModelConfig npcModel2 = val3.NpcModel;
-				assetElement.AddAsset(EAssetType.Mesh, ((IMeshNpcModel)((npcModel2 is IMeshNpcModel) ? npcModel2 : null)).Mesh);
+				assetElement.AddAsset(EAssetType.Other, ((ICombineDaNpcModel)((npcModel2 is ICombineDaNpcModel) ? npcModel2 : null)).Da);
+				if (!Log.Instance.CheckDebug())
+				{
+				}
+				break;
+			}
+			case 0:
+			{
+				INpcModelConfig npcModel = val3.NpcModel;
+				assetElement.AddAsset(EAssetType.Mesh, ((IMeshNpcModel)((npcModel is IMeshNpcModel) ? npcModel : null)).Mesh);
+				break;
+			}
 			}
 			break;
 		}
@@ -4135,7 +4243,7 @@ public class PreloadControllerNew : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("SkillId", skillId);
 			buffer[1] = ("CreatureDataId", entityAssetElement.CreatureDataComponent?.GetCreatureDataId());
-			instance.Error((ELogModule)81, (ELogAuthor)4, "[预加载] 角色蓝图无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)4, "[预加载] 角色蓝图无效", (ReadOnlySpan<(string, object)>)buffer);
 			return assetElement;
 		}
 		return CopyEntitySkillPreloadAssets(entityAssetElement, skillId, assetElement, loadTypes, collectAllLoadTypes);
@@ -4190,7 +4298,7 @@ public class PreloadControllerNew : ControllerBase
 		}
 		if (string.IsNullOrEmpty(assetElement.BlueprintClassPath))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)4, "[预加载] 角色蓝图无效", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)4, "[预加载] 角色蓝图无效", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 			return assetElement2;
 		}
 		Nullable entitySkillPreload = assetElement.SkillAssetManager.GetEntitySkillPreload(skillId);
@@ -4217,33 +4325,33 @@ public class PreloadControllerNew : ControllerBase
 		return assetElement2;
 	}
 
-	[AsyncStateMachine(typeof(_003CCollectModelAssetSkillMap_003Ed__60))]
+	[AsyncStateMachine(typeof(_003CCollectModelAssetSkillMap_003Ed__63))]
 	public UniTask CollectModelAssetSkillMap(ModelAssetElement modelAssetElement)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCollectModelAssetSkillMap_003Ed__60 obj = default;
+		_003CCollectModelAssetSkillMap_003Ed__63 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.modelAssetElement = modelAssetElement;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCollectModelAssetSkillMap_003Ed__60>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCollectModelAssetSkillMap_003Ed__63>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCollectModelAssetBulletMap_003Ed__61))]
+	[AsyncStateMachine(typeof(_003CCollectModelAssetBulletMap_003Ed__64))]
 	public UniTask CollectModelAssetBulletMap(ModelAssetElement modelAssetElement)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCollectModelAssetBulletMap_003Ed__61 obj = default;
+		_003CCollectModelAssetBulletMap_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.modelAssetElement = modelAssetElement;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCollectModelAssetBulletMap_003Ed__61>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCollectModelAssetBulletMap_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -4356,7 +4464,7 @@ public class PreloadControllerNew : ControllerBase
 	{
 		if (entityAssetElement == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)4, "[预加载] entityAssetElement参数无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)4, "[预加载] entityAssetElement参数无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return entityAssetElement.FightAssetManager.SkillAssetManager.RemoveSkill(skillId);
@@ -4366,7 +4474,7 @@ public class PreloadControllerNew : ControllerBase
 	{
 		if (entityAssetElement == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)4, "[预加载] entityAssetElement参数无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)4, "[预加载] entityAssetElement参数无效", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -4506,16 +4614,32 @@ public class PreloadControllerNew : ControllerBase
 	protected override bool OnLeaveLevel()
 	{
 		PreloadModelNew instance = PreloadModelNew.Instance;
-		instance.CommonAssetElement.Clear();
-		foreach (KeyValuePair<long, EntityAssetElement> item in instance.AllEntityAssetMap)
+		instance.IsClearingEntityAssets = true;
+		try
 		{
-			EntityAssetElement value = item.Value;
-			if (value.LoadState != ELoadResultType.Destroy)
+			instance.CommonAssetElement.Clear();
+			List<EntityAssetElement> list = new List<EntityAssetElement>(instance.AllEntityAssetMap.Values);
+			instance.ClearEntityAsset();
+			foreach (EntityAssetElement item in list)
 			{
-				value.Clear();
+				if (item.LoadState != ELoadResultType.Destroy)
+				{
+					item.LoadState = ELoadResultType.Destroy;
+					item.Clear();
+				}
+			}
+			for (int i = 0; i < RefusedPreloadRequests.Count; i++)
+			{
+				(CustomPromise<ELoadResultType> Promise, Action<ELoadResultType> Callback) tuple = RefusedPreloadRequests[i];
+				tuple.Promise.SetResult(ELoadResultType.Destroy);
+				tuple.Callback(ELoadResultType.Destroy);
 			}
 		}
-		instance.ClearEntityAsset();
+		finally
+		{
+			RefusedPreloadRequests.Clear();
+			instance.IsClearingEntityAssets = false;
+		}
 		instance.ClearPbEntityAsset();
 		instance.ClearPreloadResource();
 		instance.CleanPlotAsset();

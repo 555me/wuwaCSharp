@@ -13,17 +13,17 @@ public sealed class WeatherControlInfoResponse : IMessage<WeatherControlInfoResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int UnlockedSwitchIdsFieldNumber = 5;
+	public const int UnlockedSwitchIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_unlockedSwitchIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_unlockedSwitchIds_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> unlockedSwitchIds_ = new RepeatedField<int>();
 
-	public const int IncIdFieldNumber = 10;
+	public const int IncIdFieldNumber = 11;
 
 	private long incId_;
 
@@ -169,16 +169,16 @@ public sealed class WeatherControlInfoResponse : IMessage<WeatherControlInfoResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)ErrorCode);
+		}
 		unlockedSwitchIds_.WriteTo(ref output, _repeated_unlockedSwitchIds_codec);
 		if (IncId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(IncId);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -246,14 +246,14 @@ public sealed class WeatherControlInfoResponse : IMessage<WeatherControlInfoResp
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 40u:
-			case 42u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 72u:
+			case 74u:
 				unlockedSwitchIds_.AddEntriesFrom(ref input, _repeated_unlockedSwitchIds_codec);
 				break;
-			case 80u:
+			case 88u:
 				IncId = input.ReadInt64();
-				break;
-			case 104u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

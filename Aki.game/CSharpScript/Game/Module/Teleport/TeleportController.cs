@@ -92,7 +92,7 @@ public class TeleportController : ControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("TeleportMode", obj.teleportContext.TeleportMode);
 						buffer[1] = ("isInVehicle", obj.isInVehicle);
-						instance.Info((ELogModule)200, (ELogAuthor)40, "Teleport:执行传送Task", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)203, (ELogAuthor)40, "Teleport:执行传送Task", (ReadOnlySpan<(string, object)>)buffer);
 						GameModeModel.Instance.RemoveLoadMapHandle("TeleportPlayerGuard");
 						teleportCore = obj.teleportContext.TeleportCore;
 						bool flag = false;
@@ -164,7 +164,7 @@ public class TeleportController : ControllerBase
 								goto IL_033f;
 							}
 							IL_034a:
-							Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "TeleportPlayerInternal失败, 不支持的传送类型", new ReadOnlySpan<(string, object)>(("TeleportMode", (object)obj.teleportContext.TeleportMode)));
+							Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "TeleportPlayerInternal失败, 不支持的传送类型", new ReadOnlySpan<(string, object)>(("TeleportMode", (object)obj.teleportContext.TeleportMode)));
 							flag = false;
 							break;
 							IL_0257:
@@ -309,7 +309,7 @@ public class TeleportController : ControllerBase
 				bool flag;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "==========传送玩家(电梯): 开始==========", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "==========传送玩家(电梯): 开始==========", default(ReadOnlySpan<(string, object)>));
 					_003CteleportContext_003E5__2 = TeleportModel.Instance.CreateContext(param);
 					flag = false;
 				}
@@ -342,7 +342,7 @@ public class TeleportController : ControllerBase
 						TeleportModel.Instance.RemoveContext(_003CteleportContext_003E5__2);
 					}
 				}
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "==========传送玩家(电梯): 完成==========", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "==========传送玩家(电梯): 完成==========", default(ReadOnlySpan<(string, object)>));
 				result = flag;
 			}
 			catch (Exception exception)
@@ -422,12 +422,12 @@ public class TeleportController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ClientReason", param.ClientReason);
 					buffer[1] = ("ServerReason", param.ServerReason);
-					instance.Warn((ELogModule)200, (ELogAuthor)80, "传送玩家失败, 当前正在传送中", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)203, (ELogAuthor)80, "传送玩家失败, 当前正在传送中", (ReadOnlySpan<(string, object)>)buffer);
 					result = false;
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "==========传送玩家: 开始==========", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "==========传送玩家: 开始==========", default(ReadOnlySpan<(string, object)>));
 					_003CteleportContext_003E5__2 = TeleportModel.Instance.CreateContext(param);
 					if (_003CteleportContext_003E5__2 != null)
 					{
@@ -446,7 +446,7 @@ public class TeleportController : ControllerBase
 				goto end_IL_000e;
 				IL_013d:
 				bool result2 = val.GetResult();
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "==========传送玩家: 完成==========", new ReadOnlySpan<(string, object)>(("TeleportContextId", (object)_003CteleportContext_003E5__2.TeleportContextId)));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "==========传送玩家: 完成==========", new ReadOnlySpan<(string, object)>(("TeleportContextId", (object)_003CteleportContext_003E5__2.TeleportContextId)));
 				result = result2;
 				end_IL_000e:;
 			}
@@ -525,12 +525,12 @@ public class TeleportController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ClientReason", param.ClientReason);
 					buffer[1] = ("ServerReason", param.ServerReason);
-					instance.Warn((ELogModule)200, (ELogAuthor)80, "传送玩家(载具状态)失败, 当前正在传送中", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)203, (ELogAuthor)80, "传送玩家(载具状态)失败, 当前正在传送中", (ReadOnlySpan<(string, object)>)buffer);
 					result = false;
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "==========传送玩家(载具状态): 开始==========", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "==========传送玩家(载具状态): 开始==========", default(ReadOnlySpan<(string, object)>));
 					TeleportContext teleportContext = TeleportModel.Instance.CreateContext(param);
 					if (teleportContext != null)
 					{
@@ -549,7 +549,7 @@ public class TeleportController : ControllerBase
 				goto end_IL_000e;
 				IL_012b:
 				bool result2 = val.GetResult();
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "==========传送玩家(载具状态): 完成==========", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "==========传送玩家(载具状态): 完成==========", default(ReadOnlySpan<(string, object)>));
 				result = result2;
 				end_IL_000e:;
 			}
@@ -760,7 +760,7 @@ public class TeleportController : ControllerBase
 					bool? flag2 = flag;
 					if (flag2 == true)
 					{
-						Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "无加载传送: 传送时正在驾驶载具, 切换为载具传送接口", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
+						Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "无加载传送: 传送时正在驾驶载具, 切换为载具传送接口", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
 					}
 					ITeleportContextParam param = new ITeleportContextParam
 					{
@@ -792,7 +792,7 @@ public class TeleportController : ControllerBase
 					}
 					goto IL_0206;
 				}
-				Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "无加载传送: 失败, 找不到当前玩家", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
+				Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "无加载传送: 失败, 找不到当前玩家", new ReadOnlySpan<(string, object)>(("Reason", (object)reason)));
 				result = false;
 				goto end_IL_000e;
 				IL_0206:
@@ -915,7 +915,7 @@ public class TeleportController : ControllerBase
 		TsBaseCharacter? baseCharacter = Global.BaseCharacter;
 		if (baseCharacter == null || !((UnrealObject)baseCharacter).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)200, (ELogAuthor)80, "查询是否可以无加载传送: 失败, 找不到当前玩家", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)203, (ELogAuthor)80, "查询是否可以无加载传送: 失败, 找不到当前玩家", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!GameModeModel.Instance.UseWorldPartition)
@@ -958,17 +958,17 @@ public class TeleportController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)25575, (Action<IMessage, CallbackStatus>)OnTeleportNotify);
-		Net.Instance.Register((ENotifyMessageId)22711, (Action<IMessage, CallbackStatus>)OnTeleportVehicleNotify);
-		Net.Instance.Register((ENotifyMessageId)27892, (Action<IMessage, CallbackStatus>)OnTeleportFlowNotify);
+		Net.Instance.Register((ENotifyMessageId)17553, (Action<IMessage, CallbackStatus>)OnTeleportNotify);
+		Net.Instance.Register((ENotifyMessageId)23142, (Action<IMessage, CallbackStatus>)OnTeleportVehicleNotify);
+		Net.Instance.Register((ENotifyMessageId)26831, (Action<IMessage, CallbackStatus>)OnTeleportFlowNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25575);
-		Net.Instance.UnRegister((ENotifyMessageId)22711);
-		Net.Instance.UnRegister((ENotifyMessageId)27892);
+		Net.Instance.UnRegister((ENotifyMessageId)17553);
+		Net.Instance.UnRegister((ENotifyMessageId)23142);
+		Net.Instance.UnRegister((ENotifyMessageId)26831);
 		return true;
 	}
 
@@ -1034,7 +1034,7 @@ public class TeleportController : ControllerBase
 		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0246: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0257: Unknown result type (might be due to invalid IL or missing references)
 		TeleportNotify val = (TeleportNotify)msg;
 		FVectorDouble targetPosition = ((val.Position != null) ? Vector.Create((IVector)(object)val.Position).ToUeVector(false) : Vector.ZeroVectorDouble);
 		FRotator val2 = ((val.Rotation != null) ? Rotator.Create(val.Rotation.Y, val.Rotation.Z, val.Rotation.X).ToUeRotator() : Rotator.ZeroRotator);
@@ -1046,11 +1046,11 @@ public class TeleportController : ControllerBase
 		buffer[2] = ("Rot", val.Rotation);
 		buffer[3] = ("Gravity", val.GravityDirection);
 		buffer[4] = ("Reason", val.Reason);
-		instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 收到传送协议", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 收到传送协议", (ReadOnlySpan<(string, object)>)buffer);
 		if (TeleportModel.Instance.IsTeleport)
 		{
 			TeleportPlayerNotifyCache = val;
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 传送中再次收到传送协议, 缓存", new ReadOnlySpan<(string, object)>(("SeverTeleportReason", (object)val.Reason)));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 传送中再次收到传送协议, 缓存", new ReadOnlySpan<(string, object)>(("SeverTeleportReason", (object)val.Reason)));
 			return;
 		}
 		TeleportPlayerNotifyCache = null;
@@ -1064,7 +1064,8 @@ public class TeleportController : ControllerBase
 			ServerReason = val.Reason,
 			TransitionConfigId = val.TransferEffectId,
 			Option = val.TransitionOption,
-			DisableAutoFade = val.DisableAutoFadeInScreen
+			DisableAutoFade = val.DisableAutoFadeInScreen,
+			IsBanMapSound = val.IsBanMapSound
 		};
 		GameCtxPb gameCtx = val.GameCtx;
 		int? teleportCfgId;
@@ -1088,7 +1089,7 @@ public class TeleportController : ControllerBase
 		//IL_0012: Expected Obj, but got Unknown
 		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
 		TeleportFlowNotify message = (TeleportFlowNotify)__msg;
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)46, "收到上线播放CG请求", new ReadOnlySpan<(string, object)>(("Name", (object)message.FlowName)));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)46, "收到上线播放CG请求", new ReadOnlySpan<(string, object)>(("Name", (object)message.FlowName)));
 		LevelLoadingController.Instance.OpenLoading(ELoadingReason.LoadingTeleport, ELoadingPerform.FadeLoading, null, null);
 		GameModeModel.Instance.PlayTravelMp4 = true;
 		LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.CG, ELoadingPerform.CG, null, message.FlowName, (Action)(() =>
@@ -1097,9 +1098,9 @@ public class TeleportController : ControllerBase
 			val.FlowName = message.FlowName;
 			if (string.IsNullOrEmpty(message.FlowName))
 			{
-				Log.Instance.Error((ELogModule)200, (ELogAuthor)46, "收到的CG名称不存在", new ReadOnlySpan<(string, object)>(("Name", (object)message.FlowName)));
+				Log.Instance.Error((ELogModule)203, (ELogAuthor)46, "收到的CG名称不存在", new ReadOnlySpan<(string, object)>(("Name", (object)message.FlowName)));
 			}
-			Net.Instance.Call((ERequestMessageId)16124, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? callbackStatus) =>
+			Net.Instance.Call((ERequestMessageId)25361, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? callbackStatus) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1108,7 +1109,7 @@ public class TeleportController : ControllerBase
 				TeleportFlowEndResponse val2 = (TeleportFlowEndResponse)msg;
 				if (val2 == null || (int)val2.Code != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)46, "播放CG完成请求失败", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)val2.Code)));
 				}
 				TeleportModel.Instance.TeleportContext?.CgTeleportCompleted?.SetResult(value: true);
 				GameModeModel.Instance.VideoStartPromise?.SetResult(value: true);
@@ -1133,7 +1134,7 @@ public class TeleportController : ControllerBase
 		TeleportVehicleNotify val = (TeleportVehicleNotify)msg;
 		if (val.Location == null)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)19, "传送载具：目标位置错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)19, "传送载具：目标位置错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		long creatureDataId = MathUtils.Instance.LongToNumber(val.Vehicle);
@@ -1150,7 +1151,7 @@ public class TeleportController : ControllerBase
 		buffer[0] = ("Position", val2);
 		buffer[1] = ("Rotation", val3);
 		buffer[2] = ("Reason", val.Reason);
-		instance.Info((ELogModule)200, (ELogAuthor)80, "OnTeleportVehicleNotify", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)203, (ELogAuthor)80, "OnTeleportVehicleNotify", (ReadOnlySpan<(string, object)>)buffer);
 		if (!flag)
 		{
 			SetEntityLocation(creatureDataId, (IVector)(object)val2, val3, (IVector)(object)Vector.DownVectorProxy);
@@ -1206,11 +1207,11 @@ public class TeleportController : ControllerBase
 	private void SetEntityLocation(long creatureDataId, IVector targetPosition, Rotator targetRotation, IVector targetGravityDirection)
 	{
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
 		EntityHandle entity = CreatureModel.Instance.GetEntity(creatureDataId);
 		if (entity == null || !entity.Valid)
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)49, "传送载具：实体已无效", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)49, "传送载具：实体已无效", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 			return;
 		}
 		BaseActorComponent actorComponent = CharacterController.Instance.GetActorComponent(entity);
@@ -1235,7 +1236,7 @@ public class TeleportController : ControllerBase
 		buffer[1] = ("PbDataId", entity.PbDataId);
 		buffer[2] = ("EntityId", ((ObjectBase)entity.Entity).Id);
 		buffer[3] = ("Location", ((object)val).ToString());
-		instance.Info((ELogModule)200, (ELogAuthor)80, "传送载具：设置载具实体位置", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)203, (ELogAuthor)80, "传送载具：设置载具实体位置", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	protected override bool OnLeaveLevel()

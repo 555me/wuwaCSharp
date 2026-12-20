@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct DangoBrawlChallenge : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RecommendQualityCache;
+	private Dictionary<int, int>? RecommendQualityCache;
 
-	private FrozenDictionary<int, int>? ShopDiscountCache;
+	private Dictionary<int, int>? ShopDiscountCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -911,7 +910,7 @@ public struct DangoBrawlChallenge : IFlatbufferObject
 	{
 		if (RecommendQualityCache == null)
 		{
-			RecommendQualityCache = RecommendQualityIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RecommendQualityCache = RecommendQualityIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -919,19 +918,7 @@ public struct DangoBrawlChallenge : IFlatbufferObject
 	{
 		if (ShopDiscountCache == null)
 		{
-			ShopDiscountCache = ShopDiscountIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ShopDiscountCache = ShopDiscountIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRecommendQualityFrozenDict()
-	{
-		EnsureRecommendQualityCacheIfNeeded();
-		return RecommendQualityCache;
-	}
-
-	public FrozenDictionary<int, int> GetShopDiscountFrozenDict()
-	{
-		EnsureShopDiscountCacheIfNeeded();
-		return ShopDiscountCache;
 	}
 }

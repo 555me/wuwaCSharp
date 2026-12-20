@@ -70,7 +70,7 @@ public class ForgingRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ImgStarOff
 	}
 
-	public class StarItem : UiPanelBase, IGridProxy<EStartState>
+	public class StarItem : UiPanelBase, IGridProxy<EStartState>, IGridProxy
 	{
 		[StructLayout(LayoutKind.Auto)]
 		[CompilerGenerated]
@@ -230,7 +230,7 @@ public class ForgingRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			}
 		}
 
-		public IScrollViewDelegate<IGridProxy<EStartState>, EStartState>? ScrollViewDelegate { get; set; }
+		public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 		public int GridIndex { get; set; }
 
@@ -858,7 +858,7 @@ public class ForgingRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ForgingModel.Instance.CurrentInteractCreatureDataLongId = InteractionModel.Instance.InteractCreatureDataLongId;
 		if (!InteractionModel.Instance.CurrentInteractEntityId.HasValue)
 		{
-			Log.Instance.Info((ELogModule)177, (ELogAuthor)65, "[LevelEventOpenSystem] 打开合成界面时找不到交互对象，直接关闭界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)180, (ELogAuthor)65, "[LevelEventOpenSystem] 打开合成界面时找不到交互对象，直接关闭界面", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 		}
 	}
@@ -1497,7 +1497,7 @@ public class ForgingRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			return new UUIItem[2] { gridByDisplayIndex, gridByDisplayIndex };
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "印造界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "印造界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 		return null;
 	}
 }

@@ -12,7 +12,7 @@ public class FDateTime : UnrealScriptStructProxy, IUnrealScriptStructProxy, IUnr
 
 	private static nint _ScriptStructPtr;
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/CoreUObject.DateTime", ref _ScriptStructPtr);
 	}
@@ -36,12 +36,12 @@ public class FDateTime : UnrealScriptStructProxy, IUnrealScriptStructProxy, IUnr
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FDateTime(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FDateTime(Pointer, MemoryOwner);
 	}

@@ -17,16 +17,11 @@ public class RedDotRoleFavorTab : RedDotBase
 
 	private void OnRoleLangCustomFuncClicked(int roleId)
 	{
-		EventCheck();
+		EventCheckWithUid(roleId);
 	}
 
 	protected override bool OnCheck(int roleId = 0)
 	{
-		ServerStorageBoolean serverStorageBoolean = (ServerStorageBoolean)ServerStorageModel.Instance.Get((EClientStorageSystemIdType)58);
-		if (serverStorageBoolean.Get() != true)
-		{
-			return true;
-		}
-		return !serverStorageBoolean.Get().Value;
+		return ((ServerStorageBoolean)ServerStorageModel.Instance.Get((EClientStorageSystemIdType)58)).Get() != true;
 	}
 }

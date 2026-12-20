@@ -11,11 +11,11 @@ public sealed class PinballSettleNotify : IMessage<PinballSettleNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WinFieldNumber = 4;
+	public const int WinFieldNumber = 7;
 
 	private bool win_;
 
-	public const int ResultFieldNumber = 12;
+	public const int ResultFieldNumber = 5;
 
 	private PinballResult result_;
 
@@ -151,15 +151,15 @@ public sealed class PinballSettleNotify : IMessage<PinballSettleNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Win)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(Win);
-		}
 		if (result_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)Result);
+		}
+		if (Win)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteBool(Win);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PinballSettleNotify : IMessage<PinballSettleNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Win = input.ReadBool();
-				break;
-			case 98u:
+			case 42u:
 				if (result_ == null)
 				{
 					Result = new PinballResult();
 				}
 				input.ReadMessage((IMessage)(object)Result);
+				break;
+			case 56u:
+				Win = input.ReadBool();
 				break;
 			}
 		}

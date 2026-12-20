@@ -34,11 +34,6 @@ public struct IRollBlockBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRollBlockBase GetRootAsIRollBlockBase(ByteBuffer _bb)
 	{
 		return GetRootAsIRollBlockBase(_bb, default);
@@ -60,60 +55,5 @@ public struct IRollBlockBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRollBlockBase> CreateIRollBlockBase(FlatBufferBuilder builder, ERollBlockBlockType Type = ERollBlockBlockType.Block1, int BlockId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddBlockId(builder, BlockId);
-		AddType(builder, Type);
-		return EndIRollBlockBase(builder);
-	}
-
-	public static void StartIRollBlockBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERollBlockBlockType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBlockId(FlatBufferBuilder builder, int blockId)
-	{
-		builder.AddInt(1, blockId, 0);
-	}
-
-	public static Offset<IRollBlockBase> EndIRollBlockBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRollBlockBase>(builder.EndTable());
-	}
-
-	public IRollBlockBaseT UnPack()
-	{
-		IRollBlockBaseT rollBlockBaseT = new IRollBlockBaseT();
-		UnPackTo(rollBlockBaseT);
-		return rollBlockBaseT;
-	}
-
-	public void UnPackTo(IRollBlockBaseT _o)
-	{
-		_o.Type = Type;
-		_o.BlockId = BlockId;
-	}
-
-	public static Offset<IRollBlockBase> Pack(FlatBufferBuilder builder, IRollBlockBaseT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRollBlockBase(builder, _o.Type, _o.BlockId);
 	}
 }

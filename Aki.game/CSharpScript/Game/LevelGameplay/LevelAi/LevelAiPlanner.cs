@@ -109,7 +109,7 @@ public class LevelAiPlanner
 	{
 		if (!CurrentPlanToExpand.FindStepToAddAfter(CurrentPlanStepId) || CurrentPlanStepId.Equal(LevelAiPlanStepId.None))
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "没有未完成的任务层", new ReadOnlySpan<(string, object)>(("Owner", (object)OwnerComponent.GetCreatureDataComponent().GetPbDataId())));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "没有未完成的任务层", new ReadOnlySpan<(string, object)>(("Owner", (object)OwnerComponent.GetCreatureDataComponent().GetPbDataId())));
 			return;
 		}
 		IEnumerable<LevelAiStandaloneNode>? nextNodes = CurrentPlanToExpand.GetNextNodes(CurrentPlanStepId);

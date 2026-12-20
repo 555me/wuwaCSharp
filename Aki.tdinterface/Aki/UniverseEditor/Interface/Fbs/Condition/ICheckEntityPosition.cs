@@ -61,11 +61,6 @@ public struct ICheckEntityPosition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckEntityPosition GetRootAsICheckEntityPosition(ByteBuffer _bb)
 	{
 		return GetRootAsICheckEntityPosition(_bb, default);
@@ -112,95 +107,5 @@ public struct ICheckEntityPosition : IFlatbufferObject
 	public ICylinder RangeAsICylinder()
 	{
 		return this.Range<ICylinder>().Value;
-	}
-
-	public static Offset<ICheckEntityPosition> CreateICheckEntityPosition(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int EntityId = 0, TRange Range_type = TRange.NONE, int RangeOffset = 0, bool IsOnRange = false)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddRange(builder, RangeOffset);
-		AddEntityId(builder, EntityId);
-		AddIsOnRange(builder, IsOnRange);
-		AddRangeType(builder, Range_type);
-		AddType(builder, Type);
-		return EndICheckEntityPosition(builder);
-	}
-
-	public static void StartICheckEntityPosition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddRangeType(FlatBufferBuilder builder, TRange rangeType)
-	{
-		builder.AddByte(2, (byte)rangeType, (byte)0);
-	}
-
-	public static void AddRange(FlatBufferBuilder builder, int rangeOffset)
-	{
-		builder.AddOffset(3, rangeOffset, 0);
-	}
-
-	public static void AddIsOnRange(FlatBufferBuilder builder, bool isOnRange)
-	{
-		builder.AddBool(4, isOnRange, false);
-	}
-
-	public static Offset<ICheckEntityPosition> EndICheckEntityPosition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckEntityPosition>(builder.EndTable());
-	}
-
-	public ICheckEntityPositionT UnPack()
-	{
-		ICheckEntityPositionT checkEntityPositionT = new ICheckEntityPositionT();
-		UnPackTo(checkEntityPositionT);
-		return checkEntityPositionT;
-	}
-
-	public void UnPackTo(ICheckEntityPositionT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.Range = new TRangeUnion();
-		_o.Range.Type = RangeType;
-		switch (RangeType)
-		{
-		case TRange.IBoxRange:
-			_o.Range.Value = (this.Range<IBoxRange>().HasValue ? this.Range<IBoxRange>().Value.UnPack() : null);
-			break;
-		case TRange.ICircleRange:
-			_o.Range.Value = (this.Range<ICircleRange>().HasValue ? this.Range<ICircleRange>().Value.UnPack() : null);
-			break;
-		case TRange.ICylinder:
-			_o.Range.Value = (this.Range<ICylinder>().HasValue ? this.Range<ICylinder>().Value.UnPack() : null);
-			break;
-		}
-		_o.IsOnRange = IsOnRange;
-	}
-
-	public static Offset<ICheckEntityPosition> Pack(FlatBufferBuilder builder, ICheckEntityPositionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TRange range_type = ((_o.Range != null) ? _o.Range.Type : TRange.NONE);
-		int rangeOffset = ((_o.Range != null) ? TRangeUnion.Pack(builder, _o.Range) : 0);
-		return CreateICheckEntityPosition(builder, _o.Type, _o.EntityId, range_type, rangeOffset, _o.IsOnRange);
 	}
 }

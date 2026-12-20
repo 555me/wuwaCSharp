@@ -13,21 +13,21 @@ public sealed class PhantomLevelUpResponse : IMessage<PhantomLevelUpResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int UpdateInfoFieldNumber = 9;
+	public const int UpdateInfoFieldNumber = 12;
 
 	private PhantomItem updateInfo_;
 
-	public const int ItemMapFieldNumber = 8;
+	public const int ItemMapFieldNumber = 6;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 66u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 50u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
-	public const int StackSplitInfoFieldNumber = 15;
+	public const int StackSplitInfoFieldNumber = 14;
 
 	private PhantomStackSplitInfo stackSplitInfo_;
 
@@ -196,20 +196,20 @@ public sealed class PhantomLevelUpResponse : IMessage<PhantomLevelUpResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
-		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (updateInfo_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)UpdateInfo);
 		}
 		if (stackSplitInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)StackSplitInfo);
 		}
 		if (_unknownFields != null)
@@ -294,20 +294,20 @@ public sealed class PhantomLevelUpResponse : IMessage<PhantomLevelUpResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 66u:
+			case 50u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
-			case 74u:
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 98u:
 				if (updateInfo_ == null)
 				{
 					UpdateInfo = new PhantomItem();
 				}
 				input.ReadMessage((IMessage)(object)UpdateInfo);
 				break;
-			case 122u:
+			case 114u:
 				if (stackSplitInfo_ == null)
 				{
 					StackSplitInfo = new PhantomStackSplitInfo();

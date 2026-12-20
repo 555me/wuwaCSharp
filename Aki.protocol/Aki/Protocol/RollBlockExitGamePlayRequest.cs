@@ -11,7 +11,7 @@ public sealed class RollBlockExitGamePlayRequest : IMessage<RollBlockExitGamePla
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 9;
+	public const int IncIdFieldNumber = 3;
 
 	private int incId_;
 
@@ -126,7 +126,7 @@ public sealed class RollBlockExitGamePlayRequest : IMessage<RollBlockExitGamePla
 	{
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RollBlockExitGamePlayRequest : IMessage<RollBlockExitGamePla
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

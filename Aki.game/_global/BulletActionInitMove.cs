@@ -106,7 +106,7 @@ public class BulletActionInitMove : BulletActionBase
 			buffer[0] = ("Id", BulletInfo.BulletEntityId);
 			buffer[1] = ("BulletRowName", BulletInfo.BulletRowName);
 			buffer[2] = ("Attacker", BulletInfo.AttackerActorComp?.Owner);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "子弹追踪目标为外部传入坐标, 但是没有传入目标坐标", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "子弹追踪目标为外部传入坐标, 但是没有传入目标坐标", (ReadOnlySpan<(string, object)>)buffer);
 			BulletController.Instance.DestroyBullet(BulletInfo.BulletEntityId, summonChild: false);
 			return;
 		}
@@ -598,7 +598,7 @@ public class BulletActionInitMove : BulletActionBase
 		{
 			if (baseOnTarget)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "出生位置需要完全基于目标, 但是目标不存在", new ReadOnlySpan<(string, object)>(("子弹ID", (object)bulletInfo.BulletRowName)));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "出生位置需要完全基于目标, 但是目标不存在", new ReadOnlySpan<(string, object)>(("子弹ID", (object)bulletInfo.BulletRowName)));
 			}
 			outTransform.Reset();
 			Vector val2 = BulletPool.CreateVector();
@@ -677,15 +677,15 @@ public class BulletActionInitMove : BulletActionBase
 		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0326: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0331: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0336: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0327: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0332: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0340: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
 		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
@@ -1211,7 +1211,7 @@ public class BulletActionInitMove : BulletActionBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Id", bulletInfo.BulletEntityId);
 				buffer[1] = ("Attacker", bulletInfo.AttackerActorComp.Owner);
-				instance.Error((ELogModule)72, (ELogAuthor)21, "围绕中心旋转子弹获取不到当前玩家控制的角色", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)74, (ELogAuthor)21, "围绕中心旋转子弹获取不到当前玩家控制的角色", (ReadOnlySpan<(string, object)>)buffer);
 				BulletController.Instance.DestroyBullet(bulletInfo.BulletEntityId, summonChild: false);
 				BulletPool.RecycleVector(val3);
 				return;
@@ -1752,7 +1752,7 @@ public class BulletActionInitMove : BulletActionBase
 				buffer[0] = ("Bullet", BulletInfo.BulletRowName);
 				buffer[1] = ("followType", followType.ToString());
 				buffer[2] = ("NeedDetach", BulletInfo.ActorComponent.NeedDetach);
-				instance.Info((ELogModule)72, (ELogAuthor)21, "BulletActionInitMove OnStartMovingPlatform", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)74, (ELogAuthor)21, "BulletActionInitMove OnStartMovingPlatform", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		if (attackerMoveComp == null || !attackerMoveComp.HasBaseMovement || Data.Base.NotFollowMovePlatform)
@@ -1783,7 +1783,7 @@ public class BulletActionInitMove : BulletActionBase
 					buffer2[0] = ("Bullet", BulletInfo.BulletRowName);
 					buffer2[1] = ("BaseMovement", ((ACharacter)val).BasedMovement.MovementBase);
 					buffer2[2] = ("NeedDetach", BulletInfo.ActorComponent.NeedDetach);
-					instance2.Info((ELogModule)72, (ELogAuthor)21, "BulletActionInitMove OnStartMovingPlatform", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)74, (ELogAuthor)21, "BulletActionInitMove OnStartMovingPlatform", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 			}
 		}

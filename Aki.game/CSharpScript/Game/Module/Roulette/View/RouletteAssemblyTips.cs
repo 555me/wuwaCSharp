@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Text;
 using Aki.Config;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Inventory;
 using CSharpScript.Game.Module.PhantomInteract;
+using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -17,7 +20,7 @@ public class RouletteAssemblyTips : UiPanelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__6 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__8 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -29,9 +32,9 @@ public class RouletteAssemblyTips : UiPanelBase
 
 		private void MoveNext()
 		{
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0161: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
@@ -41,12 +44,15 @@ public class RouletteAssemblyTips : UiPanelBase
 			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			RouletteAssemblyTips rouletteAssemblyTips = _003C_003E4__this;
 			try
@@ -67,13 +73,18 @@ public class RouletteAssemblyTips : UiPanelBase
 					rouletteAssemblyTips.PhantomInteractRouletteTipsPanel = new PhantomInteractRouletteTipsPanel();
 					UniTask item6 = rouletteAssemblyTips.PhantomInteractRouletteTipsPanel.CreateByResourceIdAsync("UiItem_VisionEditExploring", item5);
 					list.Add(item6);
+					UUIItem item7 = rouletteAssemblyTips.GetItem(16);
+					rouletteAssemblyTips.VehicleSelectPanel = new RouletteAssemblyTipsVehicleSelectPanel();
+					UniTask item8 = rouletteAssemblyTips.VehicleSelectPanel.CreateByActorAsync(((UActorComponent)item7).GetOwner());
+					list.Add(item8);
+					rouletteAssemblyTips.UsableAreaLayout = new GenericLayout<RouletteAssemblyTipsVehicleUsableAreaItem, string>((UUILayoutBase)(object)rouletteAssemblyTips.GetMultiTemplateLayout(18), () => new RouletteAssemblyTipsVehicleUsableAreaItem());
 					UniTask val = UniTask.WhenAll((IEnumerable<UniTask>)list);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__6>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__8>(ref val2, ref this);
 						return;
 					}
 				}
@@ -124,9 +135,13 @@ public class RouletteAssemblyTips : UiPanelBase
 
 	private PhantomInteractRouletteTipsPanel? PhantomInteractRouletteTipsPanel;
 
+	private RouletteAssemblyTipsVehicleSelectPanel? VehicleSelectPanel;
+
+	private GenericLayout<RouletteAssemblyTipsVehicleUsableAreaItem, string>? UsableAreaLayout;
+
 	protected override void OnRegisterComponent()
 	{
-		int num = 15;
+		int num = 20;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -160,6 +175,16 @@ public class RouletteAssemblyTips : UiPanelBase
 		span[num2] = (13, typeof(UUIText));
 		num2++;
 		span[num2] = (14, typeof(UUIItem));
+		num2++;
+		span[num2] = (15, typeof(UUIItem));
+		num2++;
+		span[num2] = (16, typeof(UUIItem));
+		num2++;
+		span[num2] = (17, typeof(UUIItem));
+		num2++;
+		span[num2] = (18, typeof(UUIMultiTemplateLayout));
+		num2++;
+		span[num2] = (19, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -170,17 +195,17 @@ public class RouletteAssemblyTips : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__6))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__8))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__6 obj = default;
+		_003COnBeforeStartAsync_003Ed__8 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__6>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__8>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -188,10 +213,14 @@ public class RouletteAssemblyTips : UiPanelBase
 	{
 		UUIItem item = GetItem(9);
 		TipsGetWayPanel = new TipsGetWayPanel(item);
+		EventSystem.Instance.Add(EEventName.OnRouletteOwnedVehiclesChanged, (Action)OnRouletteOwnedVehiclesChanged);
+		EventSystem.Instance.Add(EEventName.OnRouletteVehicleIntegrationChanged, (Action)OnRouletteVehicleIntegrationChanged);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
+		EventSystem.Instance.Remove(EEventName.OnRouletteOwnedVehiclesChanged, (Action)OnRouletteOwnedVehiclesChanged);
+		EventSystem.Instance.Remove(EEventName.OnRouletteVehicleIntegrationChanged, (Action)OnRouletteVehicleIntegrationChanged);
 		if (TipsGetWayPanel != null)
 		{
 			TipsGetWayPanel.Destroy();
@@ -206,6 +235,16 @@ public class RouletteAssemblyTips : UiPanelBase
 		{
 			ItemPanel2.Destroy();
 			ItemPanel2 = null;
+		}
+		if (VehicleSelectPanel != null)
+		{
+			VehicleSelectPanel.Destroy();
+			VehicleSelectPanel = null;
+		}
+		if (UsableAreaLayout != null)
+		{
+			UsableAreaLayout.ClearChildren();
+			UsableAreaLayout = null;
 		}
 	}
 
@@ -222,11 +261,25 @@ public class RouletteAssemblyTips : UiPanelBase
 		RefreshNeedItemPanel();
 		RefreshAuthorizationItemPanel();
 		RefreshPhantomInteractEquipmentPanel();
+		RefreshUseArea();
+		RefreshVehicleSelectPanel();
 	}
 
 	private void RefreshTitle()
 	{
-		GetText(3).ShowTextNew(Data.Title);
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		string text = ConfigMultiTextLang.GetLocalTextNew(Data.Title, (string)null);
+		if (CurrentGridIsVehicleIntegration())
+		{
+			StringBuilder stringBuilder = new StringBuilder(text);
+			ExploreTools value = ConfigExploreToolsByPhantomSkillId.GetConfig(RouletteModel.Instance.GetCurrentAreaVehicleId(), true).Value;
+			string name = value.Name;
+			stringBuilder.Append('-');
+			stringBuilder.Append(ConfigMultiTextLang.GetLocalTextNew(name, (string)null));
+			text = stringBuilder.ToString();
+		}
+		GetText(3).SetText(text, true);
 	}
 
 	private void OpenHelpView()
@@ -258,11 +311,22 @@ public class RouletteAssemblyTips : UiPanelBase
 
 	private void RefreshDescription()
 	{
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = Data.TextMain != "" && Data.TextMain != null;
 		((UUIItem)GetText(5)).SetUIActive(flag);
 		if (flag)
 		{
-			GetText(5).ShowTextNew(Data.TextMain);
+			if (CurrentGridIsVehicleIntegration())
+			{
+				ExploreTools value = ConfigExploreToolsByPhantomSkillId.GetConfig(RouletteModel.Instance.GetCurrentAreaVehicleId(), true).Value;
+				string currentSkillInfo = value.CurrentSkillInfo;
+				GetText(5).ShowTextNew(currentSkillInfo);
+			}
+			else
+			{
+				GetText(5).ShowTextNew(Data.TextMain);
+			}
 		}
 		bool flag2 = Data.TextSub != "" && Data.TextSub != null;
 		GetItem(6).SetUIActive(flag2);
@@ -274,6 +338,8 @@ public class RouletteAssemblyTips : UiPanelBase
 
 	private void RefreshIcon()
 	{
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
 		UUITexture textureIcon = GetTexture(2);
 		((UUIItem)textureIcon).SetUIActive(false);
 		UUISprite spriteIcon = GetSprite(1);
@@ -284,27 +350,33 @@ public class RouletteAssemblyTips : UiPanelBase
 			{
 				((UUIItem)textureIcon).SetUIActive(true);
 			});
+			return;
+		}
+		string text = Data.IconPath;
+		bool flag = CurrentGridIsVehicleIntegration();
+		GetItem(15).SetUIActive(flag);
+		if (flag)
+		{
+			ExploreTools value = ConfigExploreToolsByPhantomSkillId.GetConfig(RouletteModel.Instance.GetCurrentAreaVehicleId(), true).Value;
+			text = value.BackGround;
+		}
+		if (text == "")
+		{
+			return;
+		}
+		if (Data.IsIconTexture)
+		{
+			SetTextureByPath(text, textureIcon, null, (bool _) =>
+			{
+				((UUIItem)textureIcon).SetUIActive(true);
+			});
 		}
 		else
 		{
-			if (Data.IconPath == "")
+			SetSpriteByPath(text, spriteIcon, setSize: false, null, (bool _) =>
 			{
-				return;
-			}
-			if (Data.IsIconTexture)
-			{
-				SetTextureByPath(Data.IconPath, textureIcon, null, (bool _) =>
-				{
-					((UUIItem)textureIcon).SetUIActive(true);
-				});
-			}
-			else
-			{
-				SetSpriteByPath(Data.IconPath, spriteIcon, setSize: false, null, (bool _) =>
-				{
-					((UUIItem)spriteIcon).SetUIActive(true);
-				});
-			}
+				((UUIItem)spriteIcon).SetUIActive(true);
+			});
 		}
 	}
 
@@ -396,5 +468,54 @@ public class RouletteAssemblyTips : UiPanelBase
 		}
 		PhantomInteractRouletteTipsPanel.SetUiActive(visibility: true);
 		PhantomInteractRouletteTipsPanel.Refresh();
+	}
+
+	private void RefreshUseArea()
+	{
+		bool flag = CurrentGridIsVehicleIntegration();
+		GetItem(17).SetUIActive(flag);
+		if (flag)
+		{
+			List<string> vehicleUsableArea = RouletteModel.Instance.GetVehicleUsableArea(RouletteModel.Instance.GetCurrentAreaVehicleId());
+			UsableAreaLayout?.RefreshByData(vehicleUsableArea);
+		}
+	}
+
+	public void RefreshVehicleSelectPanel()
+	{
+		bool flag = CurrentGridIsVehicleIntegration();
+		if (flag)
+		{
+			VehicleSelectPanel.Refresh();
+		}
+		VehicleSelectPanel.SetActive(flag);
+	}
+
+	private bool CurrentGridIsVehicleIntegration()
+	{
+		return Data.GridId == 7013;
+	}
+
+	private void OnRouletteOwnedVehiclesChanged()
+	{
+		RefreshVehicleIntegration();
+	}
+
+	private void OnRouletteVehicleIntegrationChanged()
+	{
+		RefreshVehicleIntegration();
+	}
+
+	private void RefreshVehicleIntegration()
+	{
+		AssemblyTipsData? data = Data;
+		if (data != null && data.GridId == 7013)
+		{
+			RefreshTitle();
+			RefreshDescription();
+			RefreshIcon();
+			RefreshUseArea();
+			RefreshVehicleSelectPanel();
+		}
 	}
 }

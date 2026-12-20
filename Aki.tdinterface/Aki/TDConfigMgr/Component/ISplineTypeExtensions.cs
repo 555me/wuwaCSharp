@@ -7,58 +7,62 @@ public static class ISplineTypeExtensions
 {
 	public static IReadOnlyList<IBaseSplinePointType> GetPoints(this ISplineType p)
 	{
-		if (!(p is ICommonSpline commonSpline))
+		if (!(p is IAirPassageSpline airPassageSpline))
 		{
-			if (!(p is IParkourSpline parkourSpline))
+			if (!(p is IButterflySpline butterflySpline))
 			{
-				if (!(p is IButterflySpline butterflySpline))
+				if (!(p is ICommonSpline commonSpline))
 				{
-					if (!(p is IEffectSpline effectSpline))
+					if (!(p is IContinuesVariableSpeedMovementSpline continuesVariableSpeedMovementSpline))
 					{
-						if (!(p is IPatrolSpline patrolSpline))
+						if (!(p is IDynamicCameraSpline dynamicCameraSpline))
 						{
-							if (!(p is ILevelAISpline levelAISpline))
+							if (!(p is IEffectSpline effectSpline))
 							{
-								if (!(p is IAirPassageSpline airPassageSpline))
+								if (!(p is ILevelAISpline levelAISpline))
 								{
-									if (!(p is IContinuesVariableSpeedMovementSpline continuesVariableSpeedMovementSpline))
+									if (!(p is IMotorSlideSpline motorSlideSpline))
 									{
-										if (!(p is ITimePatrolSpline timePatrolSpline))
+										if (!(p is IParkourSpline parkourSpline))
 										{
-											if (!(p is IRangeSpline rangeSpline))
+											if (!(p is IPatrolSpline patrolSpline))
 											{
-												if (!(p is IWaySpline waySpline))
+												if (!(p is IRangeSpline rangeSpline))
 												{
-													if (!(p is IMotorSlideSpline motorSlideSpline))
+													if (!(p is ISwordRiderRailSpline swordRiderRailSpline))
 													{
-														if (p is ISwordRiderRailSpline swordRiderRailSpline)
+														if (!(p is ITimePatrolSpline timePatrolSpline))
 														{
-															return swordRiderRailSpline.Points;
+															if (p is IWaySpline waySpline)
+															{
+																return waySpline.Points;
+															}
+															throw new NotImplementedException("获取类型:" + p.GetType().Name + "的Points的字段失败");
 														}
-														throw new NotImplementedException("获取类型:" + p.GetType().Name + "的Points的字段失败");
+														return timePatrolSpline.Points;
 													}
-													return motorSlideSpline.Points;
+													return swordRiderRailSpline.Points;
 												}
-												return waySpline.Points;
+												return rangeSpline.Points;
 											}
-											return rangeSpline.Points;
+											return patrolSpline.Points;
 										}
-										return timePatrolSpline.Points;
+										return parkourSpline.Points;
 									}
-									return continuesVariableSpeedMovementSpline.Points;
+									return motorSlideSpline.Points;
 								}
-								return airPassageSpline.Points;
+								return levelAISpline.Points;
 							}
-							return levelAISpline.Points;
+							return effectSpline.Points;
 						}
-						return patrolSpline.Points;
+						return dynamicCameraSpline.Points;
 					}
-					return effectSpline.Points;
+					return continuesVariableSpeedMovementSpline.Points;
 				}
-				return butterflySpline.Points;
+				return commonSpline.Points;
 			}
-			return parkourSpline.Points;
+			return butterflySpline.Points;
 		}
-		return commonSpline.Points;
+		return airPassageSpline.Points;
 	}
 }

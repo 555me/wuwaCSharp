@@ -21,11 +21,6 @@ public struct IBattleStateMonsterSleep : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBattleStateMonsterSleep GetRootAsIBattleStateMonsterSleep(ByteBuffer _bb)
 	{
 		return GetRootAsIBattleStateMonsterSleep(_bb, default);
@@ -47,53 +42,5 @@ public struct IBattleStateMonsterSleep : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBattleStateMonsterSleep> CreateIBattleStateMonsterSleep(FlatBufferBuilder builder, ESetBattleTagType Type = ESetBattleTagType.BattleMonsterLanding)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBattleStateMonsterSleep(builder);
-	}
-
-	public static void StartIBattleStateMonsterSleep(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetBattleTagType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBattleStateMonsterSleep> EndIBattleStateMonsterSleep(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBattleStateMonsterSleep>(builder.EndTable());
-	}
-
-	public IBattleStateMonsterSleepT UnPack()
-	{
-		IBattleStateMonsterSleepT battleStateMonsterSleepT = new IBattleStateMonsterSleepT();
-		UnPackTo(battleStateMonsterSleepT);
-		return battleStateMonsterSleepT;
-	}
-
-	public void UnPackTo(IBattleStateMonsterSleepT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBattleStateMonsterSleep> Pack(FlatBufferBuilder builder, IBattleStateMonsterSleepT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBattleStateMonsterSleep(builder, _o.Type);
 	}
 }

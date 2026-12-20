@@ -693,10 +693,10 @@ public class BulletCollisionUtil : IStaticVariableResetter
 
 	public static void PlayHitEffect(BulletInfo bulletInfo, CharacterActorComponent victimActorComp, string boneName, bool isWeakness, Vector impactPoint, Rotator hitRotator, CharacterHitComponent? victimHitComp = null)
 	{
-		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0203: Unknown result type (might be due to invalid IL or missing references)
 		BulletDataMain bulletDataMain = bulletInfo.BulletDataMain;
 		BulletDataRender render = bulletDataMain.Render;
 		bool hasDamageId = bulletInfo.CollisionInfo.DamageId > 0;
@@ -726,11 +726,11 @@ public class BulletCollisionUtil : IStaticVariableResetter
 			Entity? attacker2 = bulletInfo.Attacker;
 			BaseActorComponent baseActorComponent = ((attacker2 != null) ? attacker2.GetComponent<BaseActorComponent>() : null);
 			Entity? attacker3 = bulletInfo.Attacker;
-			CharacterAudioComponent obj = ((attacker3 != null) ? attacker3.GetComponent<CharacterAudioComponent>() : null);
+			CharacterAudioComponent characterAudioComponent = ((attacker3 != null) ? attacker3.GetComponent<CharacterAudioComponent>() : null);
 			fromPrimaryRole = ERoleAudioPriorityType.OtherControl;
-			if (obj is RoleAudioComponent roleAudioComponent)
+			if (characterAudioComponent != null && characterAudioComponent.IsCharacterAudioEnabled())
 			{
-				fromPrimaryRole = roleAudioComponent.CurrentPriority;
+				fromPrimaryRole = characterAudioComponent.CurrentPriority;
 			}
 			EffectContext effectContext = HitStaticFunction.CreateEffectContext(bulletInfo.Attacker, bulletInfo.EffectInfo.DisablePostProcess);
 			audioOnHit = render.AudioOnHit;
@@ -781,9 +781,9 @@ public class BulletCollisionUtil : IStaticVariableResetter
 		{
 			CharacterAudioComponent component2 = bulletInfo.Attacker.GetComponent<CharacterAudioComponent>();
 			ERoleAudioPriorityType fromPrimaryRole2 = ERoleAudioPriorityType.OtherControl;
-			if (component2 is RoleAudioComponent roleAudioComponent2)
+			if (component2 != null && component2.IsCharacterAudioEnabled())
 			{
-				fromPrimaryRole2 = roleAudioComponent2.CurrentPriority;
+				fromPrimaryRole2 = component2.CurrentPriority;
 			}
 			HitStaticFunction.PlayHitAudioByActor((AActor?)(object)victimActorComp.Actor, render.AudioOnHit, fromPrimaryRole2);
 		}
@@ -837,17 +837,17 @@ public class BulletCollisionUtil : IStaticVariableResetter
 
 	public static void PlaySceneItemHitEffect(Entity attacker, string effect, FTransformDouble transform, string audioOnHit, bool disablePostProcess)
 	{
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 		Dictionary<string, Queue<int>> dictionary = ((attacker == null) ? null : attacker.GetComponent<CharacterHitComponent>()?.HitEffectMap);
 		int num = 0;
 		Queue<int> value = null;
 		dictionary?.TryGetValue(effect, out value);
-		CharacterAudioComponent obj = ((attacker != null) ? attacker.GetComponent<CharacterAudioComponent>() : null);
+		CharacterAudioComponent characterAudioComponent = ((attacker != null) ? attacker.GetComponent<CharacterAudioComponent>() : null);
 		ERoleAudioPriorityType fromPrimaryRole = ERoleAudioPriorityType.OtherControl;
-		if (obj is RoleAudioComponent roleAudioComponent)
+		if (characterAudioComponent != null && characterAudioComponent.IsCharacterAudioEnabled())
 		{
-			fromPrimaryRole = roleAudioComponent.CurrentPriority;
+			fromPrimaryRole = characterAudioComponent.CurrentPriority;
 		}
 		if (value != null && value.Size >= 3)
 		{
@@ -881,8 +881,8 @@ public class BulletCollisionUtil : IStaticVariableResetter
 	{
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
 		BulletDataRender render = bulletInfo.BulletDataMain.Render;
 		FName srcEffectOnHitPath = GetSrcEffectOnHitPath(render, isWeakness: false, null, bulletInfo.Attacker);
 		if (srcEffectOnHitPath.IsNone())
@@ -908,11 +908,11 @@ public class BulletCollisionUtil : IStaticVariableResetter
 		Entity? attacker2 = bulletInfo.Attacker;
 		BaseActorComponent obj = ((attacker2 != null) ? attacker2.GetComponent<BaseActorComponent>() : null);
 		Entity? attacker3 = bulletInfo.Attacker;
-		CharacterAudioComponent obj2 = ((attacker3 != null) ? attacker3.GetComponent<CharacterAudioComponent>() : null);
+		CharacterAudioComponent characterAudioComponent = ((attacker3 != null) ? attacker3.GetComponent<CharacterAudioComponent>() : null);
 		ERoleAudioPriorityType fromPrimaryRole = ERoleAudioPriorityType.OtherControl;
-		if (obj2 is RoleAudioComponent roleAudioComponent)
+		if (characterAudioComponent != null && characterAudioComponent.IsCharacterAudioEnabled())
 		{
-			fromPrimaryRole = roleAudioComponent.CurrentPriority;
+			fromPrimaryRole = characterAudioComponent.CurrentPriority;
 		}
 		EffectContext context = HitStaticFunction.CreateEffectContext(bulletInfo.Attacker, bulletInfo.EffectInfo.DisablePostProcess);
 		string audioOnHit = render.AudioOnHit;
@@ -956,12 +956,8 @@ public class BulletCollisionUtil : IStaticVariableResetter
 		Vector val = BulletPool.CreateVector();
 		FVectorDouble val2 = ((USceneComponent)partComp).D_K2_GetComponentLocation();
 		val.FromUeVector(ref val2);
-		Vector val3 = BulletPool.CreateVector();
-		val.Subtraction(bulletInfo.CenterLocation, val3);
-		val3.Normalize(9.99999993922529E-09);
 		double num = Vector.DistSquared(val, bulletInfo.GetActorLocation());
 		BulletPool.RecycleVector(val);
-		BulletPool.RecycleVector(val3);
 		return (float)num;
 	}
 
@@ -1016,7 +1012,7 @@ public class BulletCollisionUtil : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("boneName", partComp);
 			buffer[1] = ("actorName", (partComp != null) ? ((UActorComponent)partComp).GetOwner() : null);
-			instance.Warn((ELogModule)72, (ELogAuthor)21, "击中了其它形状组件作为部位碰撞体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)74, (ELogAuthor)21, "击中了其它形状组件作为部位碰撞体", (ReadOnlySpan<(string, object)>)buffer);
 			outPoint.FromUeVector(bulletInfo.GetActorLocation());
 		}
 	}
@@ -1058,7 +1054,7 @@ public class BulletCollisionUtil : IStaticVariableResetter
 			buffer[0] = ("Bullet", bulletInfo.BulletRowName);
 			buffer[1] = ("Part", comp);
 			buffer[2] = ("Victim", ((UActorComponent)comp).GetOwner());
-			instance.Warn((ELogModule)72, (ELogAuthor)21, "理论上必须有一个碰撞点才对", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)74, (ELogAuthor)21, "理论上必须有一个碰撞点才对", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		_ = BulletConstant.Instance.OpenHitActorLog;
 		if (BulletModel.Instance.ShowBulletCollision(((ObjectBase)bulletInfo.Attacker).Id))

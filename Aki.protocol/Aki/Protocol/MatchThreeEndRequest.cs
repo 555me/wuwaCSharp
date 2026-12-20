@@ -17,13 +17,13 @@ public sealed class MatchThreeEndRequest : IMessage<MatchThreeEndRequest>, IMess
 
 	private int levelId_;
 
-	public const int TraceIdFieldNumber = 10;
+	public const int TraceIdFieldNumber = 13;
 
 	private string traceId_ = "";
 
-	public const int ResultsFieldNumber = 8;
+	public const int ResultsFieldNumber = 4;
 
-	private static readonly Codec<int, int> _map_results_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 66u);
+	private static readonly Codec<int, int> _map_results_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 34u);
 
 	private readonly MapField<int, int> results_ = new MapField<int, int>();
 
@@ -177,7 +177,7 @@ public sealed class MatchThreeEndRequest : IMessage<MatchThreeEndRequest>, IMess
 		results_.WriteTo(ref output, _map_results_codec);
 		if (TraceId.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)106);
 			output.WriteString(TraceId);
 		}
 		if (_unknownFields != null)
@@ -248,10 +248,10 @@ public sealed class MatchThreeEndRequest : IMessage<MatchThreeEndRequest>, IMess
 			case 8u:
 				LevelId = input.ReadInt32();
 				break;
-			case 66u:
+			case 34u:
 				results_.AddEntriesFrom(ref input, _map_results_codec);
 				break;
-			case 82u:
+			case 106u:
 				TraceId = input.ReadString();
 				break;
 			}

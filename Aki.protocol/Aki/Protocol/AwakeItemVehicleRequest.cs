@@ -11,15 +11,15 @@ public sealed class AwakeItemVehicleRequest : IMessage<AwakeItemVehicleRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIDFieldNumber = 14;
+	public const int ItemIDFieldNumber = 12;
 
 	private int itemID_;
 
-	public const int PosEntityIdFieldNumber = 15;
+	public const int PosEntityIdFieldNumber = 4;
 
 	private int posEntityId_;
 
-	public const int PointKeyFieldNumber = 10;
+	public const int PointKeyFieldNumber = 11;
 
 	private string pointKey_ = "";
 
@@ -178,20 +178,20 @@ public sealed class AwakeItemVehicleRequest : IMessage<AwakeItemVehicleRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (PosEntityId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(PosEntityId);
+		}
 		if (PointKey.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)90);
 			output.WriteString(PointKey);
 		}
 		if (ItemID != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ItemID);
-		}
-		if (PosEntityId != 0)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(PosEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class AwakeItemVehicleRequest : IMessage<AwakeItemVehicleRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
+			case 32u:
+				PosEntityId = input.ReadInt32();
+				break;
+			case 90u:
 				PointKey = input.ReadString();
 				break;
-			case 112u:
+			case 96u:
 				ItemID = input.ReadInt32();
-				break;
-			case 120u:
-				PosEntityId = input.ReadInt32();
 				break;
 			}
 		}

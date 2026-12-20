@@ -77,7 +77,9 @@ public static class ExtraEffectDefine
 			EExtraEffectId.ReplaceAbnormalCue => typeof(ReplaceAbnormalCueEffect), 
 			EExtraEffectId.ModifyPassiveSkillProbability => typeof(ModifyPassiveSkillProbability), 
 			EExtraEffectId.RecordAndRestoreState => typeof(RecordAndRestoreStateEffect), 
+			EExtraEffectId.RecordAndReplayExitSkill => typeof(RecordAndReplayExitSkillEffect), 
 			EExtraEffectId.BindBuffStackToProp => typeof(BindBuffStackToProp), 
+			EExtraEffectId.ModifyCapsuleSize => typeof(ModifyCapsuleSize), 
 			_ => null, 
 		};
 	}
@@ -94,6 +96,7 @@ public static class ExtraEffectDefine
 			EExtraEffectId.ReduceCd => typeof(CdReduceExecution), 
 			EExtraEffectId.ReviveExecution => typeof(ReviveExecution), 
 			EExtraEffectId.AddBuffToAdjacentRole => typeof(AddBuffToAdjacentRoleExecution), 
+			EExtraEffectId.AddBuffToTarget => typeof(AddBuffToTargetExecution), 
 			EExtraEffectId.ExtendBuffDuration => typeof(ExtendBuffDurationExecution), 
 			EExtraEffectId.PhantomAssist => typeof(PhantomAssistExecution), 
 			EExtraEffectId.ModifyFormationAttribute => typeof(ModifyFormationAttributeExecution), 
@@ -113,7 +116,9 @@ public static class ExtraEffectDefine
 			EExtraEffectId.AbnormalThunder => typeof(AbnormalThunder), 
 			EExtraEffectId.ModifyTeamMemberBuff => typeof(ModifyTeamMemberBuff), 
 			EExtraEffectId.BuffMapper => typeof(BuffMapper), 
+			EExtraEffectId.StartCd => typeof(StartCdExecution), 
 			EExtraEffectId.AdjacentBuffStackToEffect => typeof(AdjacentBuffStackToEffect), 
+			EExtraEffectId.ConvertBuffByGroup => typeof(ConvertBuffByGroupExecution), 
 			_ => null, 
 		};
 	}

@@ -18,7 +18,8 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 		InfrHandInData = 7,
 		MotorRaceChallengeData = 8,
 		InfrV2HandInData = 9,
-		GiantSystemBoardData = 10
+		GiantSystemBoardData = 10,
+		MechaScoreData = 11
 	}
 
 	private UnknownFieldSet _unknownFields;
@@ -46,6 +47,8 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 	public const int InfrV2HandInDataFieldNumber = 9;
 
 	public const int GiantSystemBoardDataFieldNumber = 10;
+
+	public const int MechaScoreDataFieldNumber = 11;
 
 	private object message_;
 
@@ -241,6 +244,25 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public MechaScoreData MechaScoreData
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.MechaScoreData)
+			{
+				return null;
+			}
+			return (MechaScoreData)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.MechaScoreData : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public MessageOneofCase MessageCase => messageCase_;
 
 	public static ActionOpenSystemParam Create()
@@ -286,6 +308,9 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 			break;
 		case MessageOneofCase.GiantSystemBoardData:
 			GiantSystemBoardData = other.GiantSystemBoardData.Clone();
+			break;
+		case MessageOneofCase.MechaScoreData:
+			MechaScoreData = other.MechaScoreData.Clone();
 			break;
 		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
@@ -365,6 +390,10 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 		{
 			return false;
 		}
+		if (!object.Equals(MechaScoreData, other.MechaScoreData))
+		{
+			return false;
+		}
 		if (MessageCase != other.MessageCase)
 		{
 			return false;
@@ -416,6 +445,10 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 		if (messageCase_ == MessageOneofCase.GiantSystemBoardData)
 		{
 			num ^= GiantSystemBoardData.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.MechaScoreData)
+		{
+			num ^= MechaScoreData.GetHashCode();
 		}
 		num ^= (int)messageCase_;
 		if (_unknownFields != null)
@@ -493,6 +526,11 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)GiantSystemBoardData);
 		}
+		if (messageCase_ == MessageOneofCase.MechaScoreData)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)MechaScoreData);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -543,6 +581,10 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 		if (messageCase_ == MessageOneofCase.GiantSystemBoardData)
 		{
 			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)GiantSystemBoardData);
+		}
+		if (messageCase_ == MessageOneofCase.MechaScoreData)
+		{
+			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)MechaScoreData);
 		}
 		if (_unknownFields != null)
 		{
@@ -624,6 +666,13 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 				GiantSystemBoardData = new GiantSystemBoardData();
 			}
 			GiantSystemBoardData.MergeFrom(other.GiantSystemBoardData);
+			break;
+		case MessageOneofCase.MechaScoreData:
+			if (MechaScoreData == null)
+			{
+				MechaScoreData = new MechaScoreData();
+			}
+			MechaScoreData.MergeFrom(other.MechaScoreData);
 			break;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -740,6 +789,17 @@ public sealed class ActionOpenSystemParam : IMessage<ActionOpenSystemParam>, IMe
 				}
 				input.ReadMessage((IMessage)(object)giantSystemBoardData);
 				GiantSystemBoardData = giantSystemBoardData;
+				break;
+			}
+			case 90u:
+			{
+				MechaScoreData mechaScoreData = new MechaScoreData();
+				if (messageCase_ == MessageOneofCase.MechaScoreData)
+				{
+					mechaScoreData.MergeFrom(MechaScoreData);
+				}
+				input.ReadMessage((IMessage)(object)mechaScoreData);
+				MechaScoreData = mechaScoreData;
 				break;
 			}
 			}

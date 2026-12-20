@@ -26,7 +26,7 @@ public class ServerStorageMap : ServerStorageContainerEntry<Dictionary<int, int>
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", Key);
 			buffer[1] = ("info", info);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorageMapData Serialize error, Proto_MapData is null", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorageMapData Serialize error, Proto_MapData is null", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		Dictionary<int, int> container = GetContainer();

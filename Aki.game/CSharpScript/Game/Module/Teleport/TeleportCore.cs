@@ -193,10 +193,10 @@ public class TeleportCore : TeleportContextHolder
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("原因", teleportCore.TeleportContext.ServerReason);
 					buffer[1] = ("Reason", clientReason);
-					instance.Info((ELogModule)200, (ELogAuthor)80, "伪传送: 开始", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)203, (ELogAuthor)80, "伪传送: 开始", (ReadOnlySpan<(string, object)>)buffer);
 					CharacterModel.Instance.ExitAllSelfCenteredMode();
 					TeleportModel.Instance.IsSkillBlocked = true;
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 慢放解除", new ReadOnlySpan<(string, object)>(("Reason", (object)clientReason)));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 慢放解除", new ReadOnlySpan<(string, object)>(("Reason", (object)clientReason)));
 					if ((int)teleportCore.TeleportContext.ServerReason.GetValueOrDefault() != 4)
 					{
 						goto IL_014f;
@@ -305,7 +305,7 @@ public class TeleportCore : TeleportContextHolder
 				}
 				if ((int)teleportCore.TeleportContext.ServerReason.GetValueOrDefault() != 14)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 更新载具状态(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 更新载具状态(开始)", default(ReadOnlySpan<(string, object)>));
 					UniTask val2 = VehicleController.Instance.UpdatePlayerVehiclePerform();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -317,11 +317,11 @@ public class TeleportCore : TeleportContextHolder
 					}
 					goto IL_00a9;
 				}
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 无需更新载具状态", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 无需更新载具状态", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00a9:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 更新载具状态(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 更新载具状态(完成)", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -629,7 +629,7 @@ public class TeleportCore : TeleportContextHolder
 				if (num != 0)
 				{
 					TeleportFinishRequest val = TeleportFinishRequest.Create();
-					Net.Instance.Call((ERequestMessageId)28614, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)16649, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 					{
 						CS_0024_003C_003E8__locals2.TeleportContext.TeleportFinishRequest.SetResult(value: true);
 					}), 0);
@@ -789,7 +789,7 @@ public class TeleportCore : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 流送检测 开始执行 CheckLiveLocationStreamingCompleted", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 流送检测 开始执行 CheckLiveLocationStreamingCompleted", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -813,11 +813,11 @@ public class TeleportCore : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 流送检测 执行完成 CheckLiveLocationStreamingCompleted", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 流送检测 执行完成 CheckLiveLocationStreamingCompleted", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 流送检测 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 流送检测 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -880,7 +880,7 @@ public class TeleportCore : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "==========伪传送: 开始执行 FakeTeleportPlayerWithLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "==========伪传送: 开始执行 FakeTeleportPlayerWithLoading", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -903,12 +903,12 @@ public class TeleportCore : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					bool result = val.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "==========伪传送: 执行完成 FakeTeleportPlayerWithLoading", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "==========伪传送: 执行完成 FakeTeleportPlayerWithLoading", default(ReadOnlySpan<(string, object)>));
 					result2 = result;
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "==========伪传送: 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "==========伪传送: 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -1139,7 +1139,7 @@ public class TeleportCore : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 处理传送过程中乘坐载具 开始执行 HandleTakeVehicleDuringTeleport", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 处理传送过程中乘坐载具 开始执行 HandleTakeVehicleDuringTeleport", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -1163,11 +1163,11 @@ public class TeleportCore : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 处理传送过程中乘坐载具 执行完成 HandleTakeVehicleDuringTeleport", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 处理传送过程中乘坐载具 执行完成 HandleTakeVehicleDuringTeleport", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 处理传送过程中乘坐载具 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 处理传送过程中乘坐载具 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -1226,7 +1226,7 @@ public class TeleportCore : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 预唤醒实体 开始执行 PreAwakeEntitiesFromPending", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 预唤醒实体 开始执行 PreAwakeEntitiesFromPending", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -1250,11 +1250,11 @@ public class TeleportCore : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 预唤醒实体 执行完成 PreAwakeEntitiesFromPending", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 预唤醒实体 执行完成 PreAwakeEntitiesFromPending", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 预唤醒实体 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 预唤醒实体 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -1320,7 +1320,7 @@ public class TeleportCore : TeleportContextHolder
 				if (num != 0)
 				{
 					teleportCore.HandleTeleportStartProcess(renderAssetDone: true);
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "TeleportCore:电梯起点解暂停", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "TeleportCore:电梯起点解暂停", default(ReadOnlySpan<(string, object)>));
 					teleportCore.HandleTimeDilationBeforeTeleport();
 					WorldEntity worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
 					BaseActorComponent actorComp = ((worldEntity != null) ? ((Entity)worldEntity).GetComponent<BaseActorComponent>() : null);
@@ -1350,7 +1350,7 @@ public class TeleportCore : TeleportContextHolder
 				val2.GetResult();
 				GameModeModel.Instance.RemoveLoadMapHandle("TeleportEntity");
 				teleportCore.CreateEntityFromPending();
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "TeleportCore:电梯收尾恢复时停", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "TeleportCore:电梯收尾恢复时停", default(ReadOnlySpan<(string, object)>));
 				teleportCore.HandleTimeDilationAfterTeleport();
 				teleportCore.HandleTeleportEndProcess();
 				result = true;
@@ -1396,28 +1396,30 @@ public class TeleportCore : TeleportContextHolder
 
 		public TeleportCore _003C_003E4__this;
 
+		private Entity _003CvehicleEntity_003E5__2;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_01da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0280: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0288: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0242: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0246: Unknown result type (might be due to invalid IL or missing references)
-			//IL_024b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0262: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0270: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0285: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0287: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			TeleportCore teleportCore = _003C_003E4__this;
 			bool result;
@@ -1429,102 +1431,62 @@ public class TeleportCore : TeleportContextHolder
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01f6;
+					goto IL_021b;
 				}
 				if (num == 1)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0297;
+					goto IL_02bc;
 				}
 				TeleportModel.Instance.IsSkillBlocked = true;
 				WorldEntity entity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
-				UniTask val2;
-				if (!isInVehicle || teleportCore.GetDriveVehicleEntityByPlayer() != null)
+				_003CvehicleEntity_003E5__2 = null;
+				if (!isInVehicle)
 				{
-					teleportCore.HandleTeleportStartProcess(renderAssetDone: true);
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "TeleportCore:NoLoading起点解暂停", default(ReadOnlySpan<(string, object)>));
-					teleportCore.HandleTimeDilationBeforeTeleport();
-					if (isInVehicle)
-					{
-						Entity? driveVehicleEntityByPlayer = teleportCore.GetDriveVehicleEntityByPlayer();
-						BaseMovementSyncComponent baseMovementSyncComponent = ((driveVehicleEntityByPlayer != null) ? driveVehicleEntityByPlayer.GetComponent<BaseMovementSyncComponent>() : null);
-						if (baseMovementSyncComponent != null)
-						{
-							baseMovementSyncComponent.CollectSampleAndSend(immediately: true);
-							baseMovementSyncComponent.SetEnableMovementSync(enable: false);
-						}
-						VehicleActorComponent actorComp = ((driveVehicleEntityByPlayer != null) ? driveVehicleEntityByPlayer.GetComponent<VehicleActorComponent>() : null);
-						teleportCore.RecordStartAndTargetTransformData(isInVehicle, actorComp);
-					}
-					else
-					{
-						EntityHandle? getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
-						object obj;
-						if (getCurrentEntity == null)
-						{
-							obj = null;
-						}
-						else
-						{
-							WorldEntity? entity2 = getCurrentEntity.Entity;
-							obj = ((entity2 != null) ? ((Entity)entity2).GetComponent<BaseActorComponent>() : null);
-						}
-						BaseActorComponent actorComp2 = (BaseActorComponent)obj;
-						teleportCore.RecordStartAndTargetTransformData(isInVehicle, actorComp2);
-					}
-					teleportCore.EmitTeleportStartEvent((Entity?)(object)entity);
-					CameraController.Instance.GetMainPlayerCameraManager().SetGameCameraCutThisFrame();
-					if (isInVehicle)
-					{
-						teleportCore.HandleVehicleTransform();
-						teleportCore.HandleVehicleCameraTransform();
-					}
-					else
-					{
-						teleportCore.HandleCharacterInput();
-						teleportCore.HandleCharacterTransform();
-						teleportCore.HandleCameraTransform();
-					}
-					GameModeModel.Instance.AddLoadMapHandle("TeleportEntity");
-					teleportCore.TeleportContext.TeleportStreamingHelper.FlushWorldPartitionUnloadingStreamingCells();
-					if (teleportCore.TeleportContext.NeedWaitStreaming == true)
-					{
-						val2 = teleportCore.CheckLiveLocationStreamingCompleted();
-						val = val2.GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 0);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTeleportPlayerNoLoading_003Ed__2>(ref val, ref this);
-							return;
-						}
-						goto IL_01f6;
-					}
-					goto IL_01fd;
+					goto IL_0087;
 				}
-				Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送失败: 获取当前驾驶载具实体失败", default(ReadOnlySpan<(string, object)>));
+				_003CvehicleEntity_003E5__2 = teleportCore.GetDriveVehicleEntityByPlayer();
+				if (_003CvehicleEntity_003E5__2 != null)
+				{
+					goto IL_0087;
+				}
+				Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送失败: 获取当前驾驶载具实体失败", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
-				IL_029e:
+				IL_02c3:
 				if (isInVehicle)
 				{
-					teleportCore.TeleportContext.TeleportEntity.GetComponent<BaseMovementSyncComponent>()?.SetEnableMovementSync(enable: true);
+					Entity val2 = _003CvehicleEntity_003E5__2;
+					if (val2 != null && ((ObjectBase)val2).Valid)
+					{
+						BaseMovementSyncComponent component = _003CvehicleEntity_003E5__2.GetComponent<BaseMovementSyncComponent>();
+						if (component != null)
+						{
+							component.SetEnableMovementSync(enable: true);
+							VehicleActorComponent component2 = _003CvehicleEntity_003E5__2.GetComponent<VehicleActorComponent>();
+							if (component2 != null && component2.IsMoveAutonomousProxy)
+							{
+								component.CollectSampleAndSend(immediately: true);
+							}
+						}
+					}
 				}
-				Log.Instance.Info((ELogModule)200, (ELogAuthor)40, "TeleportCore:NoLoading收尾恢复时停", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "TeleportCore:NoLoading收尾恢复时停", default(ReadOnlySpan<(string, object)>));
 				teleportCore.HandleTimeDilationAfterTeleport();
 				teleportCore.HandleTeleportEndProcess();
 				result = true;
 				goto end_IL_000e;
-				IL_01fd:
+				IL_0222:
 				GameModeModel.Instance.RemoveLoadMapHandle("TeleportEntity");
 				teleportCore.CreateEntityFromPending();
 				TeleportModel.Instance.IsSkillBlocked = false;
+				UniTask val3;
 				if (isInVehicle && teleportCore.TeleportContext.NeedRequestToServer == true)
 				{
-					val2 = teleportCore.WaitServerResponse();
-					val = val2.GetAwaiter();
+					val3 = teleportCore.WaitServerResponse();
+					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
@@ -1532,24 +1494,91 @@ public class TeleportCore : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTeleportPlayerNoLoading_003Ed__2>(ref val, ref this);
 						return;
 					}
-					goto IL_0297;
+					goto IL_02bc;
 				}
-				goto IL_029e;
-				IL_0297:
+				goto IL_02c3;
+				IL_0087:
+				teleportCore.HandleTeleportStartProcess(renderAssetDone: true);
+				Log.Instance.Info((ELogModule)203, (ELogAuthor)40, "TeleportCore:NoLoading起点解暂停", default(ReadOnlySpan<(string, object)>));
+				teleportCore.HandleTimeDilationBeforeTeleport();
+				if (isInVehicle)
+				{
+					Entity val4 = _003CvehicleEntity_003E5__2;
+					VehicleActorComponent vehicleActorComponent = ((val4 != null) ? val4.GetComponent<VehicleActorComponent>() : null);
+					Entity val5 = _003CvehicleEntity_003E5__2;
+					BaseMovementSyncComponent baseMovementSyncComponent = ((val5 != null) ? val5.GetComponent<BaseMovementSyncComponent>() : null);
+					if (baseMovementSyncComponent != null)
+					{
+						if (vehicleActorComponent != null && vehicleActorComponent.IsMoveAutonomousProxy)
+						{
+							baseMovementSyncComponent.CollectSampleAndSend(immediately: true);
+						}
+						baseMovementSyncComponent.SetEnableMovementSync(enable: false);
+					}
+					teleportCore.RecordStartAndTargetTransformData(isInVehicle, vehicleActorComponent);
+				}
+				else
+				{
+					EntityHandle? getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+					object obj;
+					if (getCurrentEntity == null)
+					{
+						obj = null;
+					}
+					else
+					{
+						WorldEntity? entity2 = getCurrentEntity.Entity;
+						obj = ((entity2 != null) ? ((Entity)entity2).GetComponent<BaseActorComponent>() : null);
+					}
+					BaseActorComponent actorComp = (BaseActorComponent)obj;
+					teleportCore.RecordStartAndTargetTransformData(isInVehicle, actorComp);
+				}
+				teleportCore.EmitTeleportStartEvent((Entity?)(object)entity);
+				CameraController.Instance.GetMainPlayerCameraManager().SetGameCameraCutThisFrame();
+				if (isInVehicle)
+				{
+					teleportCore.HandleVehicleTransform();
+					teleportCore.HandleVehicleCameraTransform();
+				}
+				else
+				{
+					teleportCore.HandleCharacterInput();
+					teleportCore.HandleCharacterTransform();
+					teleportCore.HandleCameraTransform();
+				}
+				GameModeModel.Instance.AddLoadMapHandle("TeleportEntity");
+				teleportCore.TeleportContext.TeleportStreamingHelper.FlushWorldPartitionUnloadingStreamingCells();
+				if (teleportCore.TeleportContext.NeedWaitStreaming == true)
+				{
+					val3 = teleportCore.CheckLiveLocationStreamingCompleted();
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTeleportPlayerNoLoading_003Ed__2>(ref val, ref this);
+						return;
+					}
+					goto IL_021b;
+				}
+				goto IL_0222;
+				IL_02bc:
 				val.GetResult();
-				goto IL_029e;
-				IL_01f6:
+				goto IL_02c3;
+				IL_021b:
 				val.GetResult();
-				goto IL_01fd;
+				goto IL_0222;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
+				_003CvehicleEntity_003E5__2 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
+			_003CvehicleEntity_003E5__2 = null;
 			_003C_003Et__builder.SetResult(result);
 		}
 
@@ -1612,30 +1641,30 @@ public class TeleportCore : TeleportContextHolder
 			//IL_0479: Unknown result type (might be due to invalid IL or missing references)
 			//IL_047e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0486: Unknown result type (might be due to invalid IL or missing references)
-			//IL_057a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_057f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0587: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0654: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0659: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0661: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_060c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0611: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0619: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0684: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0689: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0691: Unknown result type (might be due to invalid IL or missing references)
+			//IL_071f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0724: Unknown result type (might be due to invalid IL or missing references)
+			//IL_072c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_034e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0353: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0357: Unknown result type (might be due to invalid IL or missing references)
 			//IL_035c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_059e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05a7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0616: Unknown result type (might be due to invalid IL or missing references)
-			//IL_061b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_061f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0624: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0646: Unknown result type (might be due to invalid IL or missing references)
+			//IL_064b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_064f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0654: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
@@ -1646,14 +1675,14 @@ public class TeleportCore : TeleportContextHolder
 			//IL_0440: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0444: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0449: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0639: Unknown result type (might be due to invalid IL or missing references)
-			//IL_063b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06b0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0669: Unknown result type (might be due to invalid IL or missing references)
+			//IL_066b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06ee: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02e8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
 			//IL_045e: Unknown result type (might be due to invalid IL or missing references)
@@ -1662,20 +1691,20 @@ public class TeleportCore : TeleportContextHolder
 			//IL_03de: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03e2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0704: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0706: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03fc: Unknown result type (might be due to invalid IL or missing references)
 			//IL_03fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_053c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0541: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0545: Unknown result type (might be due to invalid IL or missing references)
-			//IL_054a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_056c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0571: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0575: Unknown result type (might be due to invalid IL or missing references)
+			//IL_057a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-			//IL_055f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0561: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0591: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
 			//IL_025d: Unknown result type (might be due to invalid IL or missing references)
@@ -1766,23 +1795,23 @@ public class TeleportCore : TeleportContextHolder
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0596;
+					goto IL_05c6;
 				case 7:
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_05f8;
+					goto IL_0628;
 				case 8:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0670;
+					goto IL_06a0;
 				case 9:
 					{
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_070b;
+						goto IL_073b;
 					}
 					IL_043a:
 					val3 = teleportCore.WaitTeamLoaded();
@@ -1811,6 +1840,15 @@ public class TeleportCore : TeleportContextHolder
 					{
 						teleportCore.HandleCharacterInput();
 						teleportCore.HandleCharacterTransform();
+						EntityHandle? getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+						if (getCurrentEntity != null)
+						{
+							WorldEntity? entity2 = getCurrentEntity.Entity;
+							if (entity2 != null)
+							{
+								((Entity)entity2).GetComponent<BaseMoveComponent>()?.StopToIdleMovement("TeleportCore.TeleportPlayerWithLoading");
+							}
+						}
 						if (teleportCore.TeleportContext.Seamless != true)
 						{
 							CharacterTeleportLockHelper.Unlock(ECharacterTeleportLockReason.Teleport);
@@ -1834,7 +1872,7 @@ public class TeleportCore : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTeleportPlayerWithLoading_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_0596;
+					goto IL_05c6;
 					IL_014e:
 					val2.GetResult();
 					if (!TeleportMisc.BackToGameIfTargetPositionInvalid(TeleportModel.Instance.TargetPosition, teleportCore.TeleportContext.ClientReason))
@@ -1876,19 +1914,7 @@ public class TeleportCore : TeleportContextHolder
 					}
 					result = false;
 					goto end_IL_000e;
-					IL_05f8:
-					val.GetResult();
-					GameModeModel.Instance.LoadingPhase = ELoadingPhase.CloseLoadingStart;
-					val2 = teleportCore.TeleportContext.TeleportTransitionHelper.WaitTeleportTransition().GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 8);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTeleportPlayerWithLoading_003Ed__3>(ref val2, ref this);
-						return;
-					}
-					goto IL_0670;
-					IL_0596:
+					IL_05c6:
 					val.GetResult();
 					val3 = teleportCore.WaitRollbackCompleted();
 					val = val3.GetAwaiter();
@@ -1899,7 +1925,19 @@ public class TeleportCore : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTeleportPlayerWithLoading_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_05f8;
+					goto IL_0628;
+					IL_0628:
+					val.GetResult();
+					GameModeModel.Instance.LoadingPhase = ELoadingPhase.CloseLoadingStart;
+					val2 = teleportCore.TeleportContext.TeleportTransitionHelper.WaitTeleportTransition().GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 8);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CTeleportPlayerWithLoading_003Ed__3>(ref val2, ref this);
+						return;
+					}
+					goto IL_06a0;
 					IL_031f:
 					val.GetResult();
 					GameModeModel.Instance.RemoveLoadMapHandle("TeleportPlayerWithLoading");
@@ -1934,21 +1972,7 @@ public class TeleportCore : TeleportContextHolder
 					IL_0433:
 					val.GetResult();
 					goto IL_043a;
-					IL_070b:
-					val.GetResult();
-					break;
-					IL_02be:
-					val3 = teleportCore.HandleStreamingLogic(_003CshouldCollectGarbage_003E5__3);
-					val = val3.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 2);
-						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTeleportPlayerWithLoading_003Ed__3>(ref val, ref this);
-						return;
-					}
-					goto IL_031f;
-					IL_0670:
+					IL_06a0:
 					val2.GetResult();
 					GameModeModel.Instance.LoadingPhase = ELoadingPhase.CloseLoadingEnd;
 					FKuroPerfSightHelper.EndExtTag("Teleport.CloseLoading");
@@ -1966,7 +1990,21 @@ public class TeleportCore : TeleportContextHolder
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTeleportPlayerWithLoading_003Ed__3>(ref val, ref this);
 						return;
 					}
-					goto IL_070b;
+					goto IL_073b;
+					IL_02be:
+					val3 = teleportCore.HandleStreamingLogic(_003CshouldCollectGarbage_003E5__3);
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 2);
+						_003C_003Eu__2 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTeleportPlayerWithLoading_003Ed__3>(ref val, ref this);
+						return;
+					}
+					goto IL_031f;
+					IL_073b:
+					val.GetResult();
+					break;
 				}
 				FKuroPerfSightHelper.BeginExtTag("Teleport.TeleportFinish");
 				InputDistributeController.Instance.RefreshInputTag();
@@ -2039,7 +2077,7 @@ public class TeleportCore : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 等待场景渲染资源完成 开始执行 WaitRenderAssetsStreamingCompleted", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 等待场景渲染资源完成 开始执行 WaitRenderAssetsStreamingCompleted", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2063,11 +2101,11 @@ public class TeleportCore : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 等待场景渲染资源完成 执行完成 WaitRenderAssetsStreamingCompleted", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 等待场景渲染资源完成 执行完成 WaitRenderAssetsStreamingCompleted", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 等待场景渲染资源完成 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 等待场景渲染资源完成 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2129,7 +2167,7 @@ public class TeleportCore : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 回退强制延迟1.5秒 开始执行 WaitRollbackCompleted", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 回退强制延迟1.5秒 开始执行 WaitRollbackCompleted", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2153,11 +2191,11 @@ public class TeleportCore : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 回退强制延迟1.5秒 执行完成 WaitRollbackCompleted", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 回退强制延迟1.5秒 执行完成 WaitRollbackCompleted", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 回退强制延迟1.5秒 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 回退强制延迟1.5秒 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2219,7 +2257,7 @@ public class TeleportCore : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 通知服务器传送完成 开始执行 WaitServerResponse", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 通知服务器传送完成 开始执行 WaitServerResponse", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2243,11 +2281,11 @@ public class TeleportCore : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 通知服务器传送完成 执行完成 WaitServerResponse", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 通知服务器传送完成 执行完成 WaitServerResponse", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 通知服务器传送完成 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 通知服务器传送完成 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2306,7 +2344,7 @@ public class TeleportCore : TeleportContextHolder
 			{
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 等待编队加载 开始执行 WaitTeamLoaded", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 等待编队加载 开始执行 WaitTeamLoaded", default(ReadOnlySpan<(string, object)>));
 				}
 				try
 				{
@@ -2330,11 +2368,11 @@ public class TeleportCore : TeleportContextHolder
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 等待编队加载 执行完成 WaitTeamLoaded", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 等待编队加载 执行完成 WaitTeamLoaded", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 等待编队加载 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 等待编队加载 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 					throw;
 				}
 			}
@@ -2445,7 +2483,7 @@ public class TeleportCore : TeleportContextHolder
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: RecordStartAndTargetTransformData时BaseActorComponent还未加载完毕", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: RecordStartAndTargetTransformData时BaseActorComponent还未加载完毕", default(ReadOnlySpan<(string, object)>));
 		}
 		FVectorDouble targetPosition = TeleportContext.TargetPosition;
 		IVector targetGravityDirect = TeleportContext.TargetGravityDirect;
@@ -2507,15 +2545,15 @@ public class TeleportCore : TeleportContextHolder
 
 	private void EmitTeleportStartEvent(Entity? entity)
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送传送开始事件 开始执行 EmitTeleportStartEvent", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送传送开始事件 开始执行 EmitTeleportStartEvent", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			EmitTeleportStartEventWithoutLog(entity);
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送传送开始事件 执行完成 EmitTeleportStartEvent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送传送开始事件 执行完成 EmitTeleportStartEvent", default(ReadOnlySpan<(string, object)>));
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 发送传送开始事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 发送传送开始事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			throw;
 		}
 		static void EmitTeleportStartEventWithoutLog(Entity? val)
@@ -2530,15 +2568,15 @@ public class TeleportCore : TeleportContextHolder
 
 	private void EmitTeleportOpenLoadingEndEvent(Entity? entity)
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送Loading打开完成事件 开始执行 EmitTeleportOpenLoadingEndEvent", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送Loading打开完成事件 开始执行 EmitTeleportOpenLoadingEndEvent", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			EmitTeleportOpenLoadingEndEventWithoutLog(entity);
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送Loading打开完成事件 执行完成 EmitTeleportOpenLoadingEndEvent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送Loading打开完成事件 执行完成 EmitTeleportOpenLoadingEndEvent", default(ReadOnlySpan<(string, object)>));
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 发送Loading打开完成事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 发送Loading打开完成事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			throw;
 		}
 		static void EmitTeleportOpenLoadingEndEventWithoutLog(Entity? val)
@@ -2553,15 +2591,15 @@ public class TeleportCore : TeleportContextHolder
 
 	private void EmitFixBornLocationEvent()
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送修正出生位置事件 开始执行 EmitFixBornLocationEvent", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送修正出生位置事件 开始执行 EmitFixBornLocationEvent", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			EmitFixBornLocationEventWithoutLog();
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送修正出生位置事件 执行完成 EmitFixBornLocationEvent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送修正出生位置事件 执行完成 EmitFixBornLocationEvent", default(ReadOnlySpan<(string, object)>));
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 发送修正出生位置事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 发送修正出生位置事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			throw;
 		}
 		static void EmitFixBornLocationEventWithoutLog()
@@ -2572,15 +2610,15 @@ public class TeleportCore : TeleportContextHolder
 
 	private void EmitTeleportCompleteEvent()
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送传送完成事件 开始执行 EmitTeleportCompleteEvent", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送传送完成事件 开始执行 EmitTeleportCompleteEvent", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			EmitTeleportCompleteEventWithoutLog();
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送传送完成事件 执行完成 EmitTeleportCompleteEvent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送传送完成事件 执行完成 EmitTeleportCompleteEvent", default(ReadOnlySpan<(string, object)>));
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 发送传送完成事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 发送传送完成事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			throw;
 		}
 		void EmitTeleportCompleteEventWithoutLog()
@@ -2591,15 +2629,15 @@ public class TeleportCore : TeleportContextHolder
 
 	private void EmitTeleportChangeLocationEvent(Entity? entity)
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送传送位置变更事件 开始执行 EmitTeleportChangeLocationEvent", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送传送位置变更事件 开始执行 EmitTeleportChangeLocationEvent", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			EmitTeleportChangeLocationEventWithoutLog(entity);
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 发送传送位置变更事件 执行完成 EmitTeleportChangeLocationEvent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 发送传送位置变更事件 执行完成 EmitTeleportChangeLocationEvent", default(ReadOnlySpan<(string, object)>));
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 发送传送位置变更事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 发送传送位置变更事件 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			throw;
 		}
 		static void EmitTeleportChangeLocationEventWithoutLog(Entity? val)
@@ -2618,7 +2656,7 @@ public class TeleportCore : TeleportContextHolder
 		CharacterActorComponent characterActorComponent = ((getCurrentEntity != null) ? ((Entity)getCurrentEntity.Entity).GetComponent<CharacterActorComponent>() : null);
 		if (characterActorComponent == null)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: HandleCharacterInput失败, 找不到当前编队实体的CharacterActorComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: HandleCharacterInput失败, 找不到当前编队实体的CharacterActorComponent", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		characterActorComponent.SetInputRotator((IRotator)(object)instance.TargetRotation);
@@ -2626,7 +2664,7 @@ public class TeleportCore : TeleportContextHolder
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("当前Rotator", characterActorComponent.InputRotatorProxy);
 		buffer[1] = ("目标Rotator", instance.TargetRotation);
-		instance2.Info((ELogModule)200, (ELogAuthor)80, "传送: 设置输入Rotator", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)203, (ELogAuthor)80, "传送: 设置输入Rotator", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void HandleCharacterTransform()
@@ -2638,7 +2676,7 @@ public class TeleportCore : TeleportContextHolder
 		CharacterActorComponent characterActorComponent = ((getCurrentEntity != null) ? ((Entity)getCurrentEntity.Entity).GetComponent<CharacterActorComponent>() : null);
 		if (characterActorComponent == null)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: HandleCharacterTransform失败, 找不到当前编队实体的CharacterActorComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: HandleCharacterTransform失败, 找不到当前编队实体的CharacterActorComponent", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		object obj;
@@ -2671,7 +2709,7 @@ public class TeleportCore : TeleportContextHolder
 			WorldEntity? entity3 = getCurrentEntity.Entity;
 			obj2 = ((entity3 != null) ? ((Entity)entity3).GetComponent<BaseGravityComponent>() : null);
 		}
-		((BaseGravityComponent)obj2)?.SetGravityByPriority(0, (IVector)(object)instance.TargetGravityDirect, true, -1f, true);
+		((BaseGravityComponent)obj2)?.SetGravityByPriority(0, (IVector)(object)instance.TargetGravityDirect, true, -1f, true, true);
 		characterActorComponent.TeleportAndFindStandLocation(instance.TargetPosition);
 		if (teleportContext.KeepSpeedRelativeRotation == true)
 		{
@@ -2691,7 +2729,7 @@ public class TeleportCore : TeleportContextHolder
 			buffer[5] = ("目标旋转", instance.TargetRotation);
 			buffer[6] = ("目标重力", instance.TargetGravityDirect);
 			buffer[7] = ("目标速度", val2);
-			instance2.Info((ELogModule)200, (ELogAuthor)80, "传送: 设置玩家位置(保持相对速度)", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)203, (ELogAuthor)80, "传送: 设置玩家位置(保持相对速度)", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -2703,7 +2741,7 @@ public class TeleportCore : TeleportContextHolder
 			buffer2[3] = ("目标位置", instance.TargetPosition);
 			buffer2[4] = ("目标旋转", instance.TargetRotation);
 			buffer2[5] = ("目标重力", instance.TargetGravityDirect);
-			instance3.Info((ELogModule)200, (ELogAuthor)80, "传送: 设置玩家位置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)203, (ELogAuthor)80, "传送: 设置玩家位置", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		EmitTeleportChangeLocationEvent((Entity?)(object)getCurrentEntity.Entity);
 		RoleTriggerController.Instance.UpdateTransform();
@@ -2712,7 +2750,7 @@ public class TeleportCore : TeleportContextHolder
 	private void HandleVehicleTransform()
 	{
 		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
 		TeleportModel instance = TeleportModel.Instance;
 		TeleportContext teleportContext = instance.TeleportContext;
 		Entity driveVehicleEntityByPlayer = GetDriveVehicleEntityByPlayer();
@@ -2720,7 +2758,7 @@ public class TeleportCore : TeleportContextHolder
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference = ("CreatureDataId", (driveVehicleEntityByPlayer == null) ? ((long?)null) : driveVehicleEntityByPlayer.CheckGetComponent<CreatureDataComponent>()?.GetCreatureDataId());
-			instance2.Error((ELogModule)200, (ELogAuthor)80, "传送载具: 实体已无效", new ReadOnlySpan<(string, object)>(in reference));
+			instance2.Error((ELogModule)203, (ELogAuthor)80, "传送载具: 实体已无效", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		VehicleActorComponent component = driveVehicleEntityByPlayer.GetComponent<VehicleActorComponent>();
@@ -2745,14 +2783,19 @@ public class TeleportCore : TeleportContextHolder
 			item = teleportContext.TargetSpeed;
 		}
 		reference2 = ("目标速度", item);
-		instance3.Info((ELogModule)200, (ELogAuthor)80, "传送: 设置载具位置", (ReadOnlySpan<(string, object)>)buffer);
+		instance3.Info((ELogModule)203, (ELogAuthor)80, "传送: 设置载具位置", (ReadOnlySpan<(string, object)>)buffer);
 		component.SetActorRotation(instance.TargetRotation.ToUeRotator(), "Teleport.HandleVehicleTransform", sweep: false);
 		driveVehicleEntityByPlayer.GetComponent<VehicleGravityComponent>()?.SetGravityByPriority(0, (IVector)(object)instance.TargetGravityDirect, clearGround: true, -1f, withoutRotate: true);
 		Vector val = Vector.Create((IVector)(object)instance.TargetPosition);
 		component.SetActorLocation(val.ToUeVector(false), "Teleport.HandleVehicleTransform", sweep: false);
 		component.VehicleMoveComp?.SetForceSpeed((IVector)(((object)teleportContext.TargetSpeed) ?? ((object)Vector.ZeroVectorProxy)));
 		driveVehicleEntityByPlayer.GetComponent<MotorcycleSplineMoveComponent>()?.ForceClearUpdate();
-		driveVehicleEntityByPlayer.GetComponent<BaseMovementSyncComponent>()?.ClearReplaySamples();
+		BaseMovementSyncComponent component2 = driveVehicleEntityByPlayer.GetComponent<BaseMovementSyncComponent>();
+		component2?.ClearReplaySamples();
+		if (component.IsMoveAutonomousProxy)
+		{
+			component2?.CollectSampleAndSend(immediately: true);
+		}
 		EmitTeleportChangeLocationEvent(driveVehicleEntityByPlayer);
 		RoleTriggerController.Instance.UpdateTransform();
 	}
@@ -2802,7 +2845,7 @@ public class TeleportCore : TeleportContextHolder
 			buffer[4] = ("相机相对角色旋转", val.Rotator((Rotator)null));
 			buffer[5] = ("bRestoreAdjust", false);
 			buffer[6] = ("bTeleport", true);
-			instance2.Info((ELogModule)200, (ELogAuthor)80, "传送: 镜头调整(保持相对旋转)", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)203, (ELogAuthor)80, "传送: 镜头调整(保持相对旋转)", (ReadOnlySpan<(string, object)>)buffer);
 			CameraController.Instance.MainModel.FightCamera.LogicComponent.SetRotation(val2.Rotator((Rotator)null).ToUeRotator());
 			CameraController.Instance.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(bRestoreAdjust: false, bTeleport: true);
 		}
@@ -2814,7 +2857,7 @@ public class TeleportCore : TeleportContextHolder
 			buffer2[1] = ("相机目标旋转", CameraUtility.GetCameraDefaultFocusUeRotator());
 			buffer2[2] = ("bRestoreAdjust", teleportContext.NeedRestoreCamera);
 			buffer2[3] = ("bTeleport", false);
-			instance3.Info((ELogModule)200, (ELogAuthor)80, "传送: 镜头调整", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)203, (ELogAuthor)80, "传送: 镜头调整", (ReadOnlySpan<(string, object)>)buffer2);
 			CameraController.Instance.MainModel.FightCamera.LogicComponent.SetRotation(CameraUtility.GetCameraDefaultFocusUeRotator());
 			CameraController.Instance.MainModel.FightCamera.LogicComponent.ResetFightCameraLogic(teleportContext.NeedRestoreCamera == true);
 		}
@@ -2932,15 +2975,15 @@ public class TeleportCore : TeleportContextHolder
 
 	private void HandleTimeDilationBeforeTeleport()
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 传送前解除时停 开始执行 HandleTimeDilationBeforeTeleport", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 传送前解除时停 开始执行 HandleTimeDilationBeforeTeleport", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			HandleTimeDilationBeforeTeleportWithoutLog();
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 传送前解除时停 执行完成 HandleTimeDilationBeforeTeleport", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 传送前解除时停 执行完成 HandleTimeDilationBeforeTeleport", default(ReadOnlySpan<(string, object)>));
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 传送前解除时停 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 传送前解除时停 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			throw;
 		}
 		static void HandleTimeDilationBeforeTeleportWithoutLog()
@@ -2951,15 +2994,15 @@ public class TeleportCore : TeleportContextHolder
 
 	private void HandleTimeDilationAfterTeleport()
 	{
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 传送后恢复时停 开始执行 HandleTimeDilationAfterTeleport", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 传送后恢复时停 开始执行 HandleTimeDilationAfterTeleport", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			HandleTimeDilationAfterTeleportWithoutLog();
-			Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 传送后恢复时停 执行完成 HandleTimeDilationAfterTeleport", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 传送后恢复时停 执行完成 HandleTimeDilationAfterTeleport", default(ReadOnlySpan<(string, object)>));
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 传送后恢复时停 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 传送后恢复时停 执行异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			throw;
 		}
 		static void HandleTimeDilationAfterTeleportWithoutLog()
@@ -2981,7 +3024,7 @@ public class TeleportCore : TeleportContextHolder
 		WorldController.Instance.StartWorldOriginInLoadingMode("Teleport");
 		CharacterModel.Instance.ExitAllSelfCenteredMode();
 		DeadReviveModel.Instance.SetSkipFallInjure(ESkipFallInjureReason.Teleport, skip: true);
-		Log.Instance.Info((ELogModule)200, (ELogAuthor)80, "传送: 慢放解除", new ReadOnlySpan<(string, object)>(("Reason", (object)TeleportContext.ClientReason)));
+		Log.Instance.Info((ELogModule)203, (ELogAuthor)80, "传送: 慢放解除", new ReadOnlySpan<(string, object)>(("Reason", (object)TeleportContext.ClientReason)));
 	}
 
 	private void HandleTeleportEndProcess()

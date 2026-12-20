@@ -263,7 +263,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			buffer[0] = ("GroupId", GroupId);
 			buffer[1] = ("CaptainId", CaptainId);
 			buffer[2] = ("CaptainPbDataId", CaptainInfo?.PbDataId);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 队长ActorComp未就绪，放弃本次UpdateGroupInfo，等待下次重试", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 队长ActorComp未就绪，放弃本次UpdateGroupInfo，等待下次重试", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		UpdatePlayerPlaceholderRelativeTransform();
@@ -275,7 +275,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			buffer2[0] = ("GroupId", GroupId);
 			buffer2[1] = ("CaptainId", CaptainId);
 			buffer2[2] = ("CaptainPbDataId", CaptainInfo?.PbDataId);
-			instance2.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] UpdatePauseLocation 队长分支失败，放弃本次UpdateGroupInfo，等待下次重试", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] UpdatePauseLocation 队长分支失败，放弃本次UpdateGroupInfo，等待下次重试", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		return true;
@@ -322,7 +322,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("GroupId", GroupId);
 				buffer[1] = ("RemainCount", GroupInfo.Count);
-				instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] RemoveMemberByEntityId 队长销毁后 UpdateGroupInfo 失败，等待下一帧重试", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] RemoveMemberByEntityId 队长销毁后 UpdateGroupInfo 失败，等待下一帧重试", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		return true;
@@ -409,7 +409,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			buffer[0] = ("GroupId", GroupId);
 			buffer[1] = ("StateSummary", GetStateDebugSummary());
 			buffer[2] = ("MixedDurationMs", nowMs - MixedStateBeginTime);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] Watchdog 检测到状态混合死锁，强制把 Patrol 拉回 Ready 重新对齐", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] Watchdog 检测到状态混合死锁，强制把 Patrol 拉回 Ready 重新对齐", (ReadOnlySpan<(string, object)>)buffer);
 			CheckMonsterValid();
 			PausePatrol();
 			MixedStateBeginTime = 0.0;
@@ -507,7 +507,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			CharacterActorComponent characterActorComponent = TryResolveEntity(entity);
 			if (characterActorComponent == null)
 			{
-				Log.Instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 实体或组件无效，跳过", new ReadOnlySpan<(string, object)>(("PbDataId", (object)entity)));
+				Log.Instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 实体或组件无效，跳过", new ReadOnlySpan<(string, object)>(("PbDataId", (object)entity)));
 				continue;
 			}
 			MonsterPatrolInfo value = new MonsterPatrolInfo(entity, characterActorComponent, this);
@@ -526,24 +526,24 @@ public class MonsterGroupInfo : IStaticVariableResetter
 		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(splineId);
 		if (completeEntityData == null)
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 无法找到SplineEntityData", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 无法找到SplineEntityData", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
 			return false;
 		}
 		SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)98);
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 无法找到样条组件配置", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 无法找到样条组件配置", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
 			return false;
 		}
 		IReadOnlyList<IBaseSplinePointType> points = ISplineTypeExtensions.GetPoints(component.Option);
 		if (points == null || points.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 无法找到样条组件配置", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 无法找到样条组件配置", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
 			return false;
 		}
 		if (points.Count < 2)
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 群组巡逻样条点数量小于2", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 群组巡逻样条点数量小于2", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineId)));
 			return false;
 		}
 		SplineCurve val = new SplineCurve(6);
@@ -801,7 +801,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 		buffer[0] = ("EntityId", info.EntityId);
 		buffer[1] = ("PbDataId", info.PbDataId);
 		buffer[2] = ("Result", result);
-		instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] MoveToInitLocation 移动失败，就地进入巡逻", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] MoveToInitLocation 移动失败，就地进入巡逻", (ReadOnlySpan<(string, object)>)buffer);
 		info.GroupPatrolState = EGroupPatrolState.Patrol;
 		info.GroupAiComp?.SetGroupPatrolLocation(info.PauseLocation, "MoveToInitLocationCallback");
 	}
@@ -1079,7 +1079,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			EntityPatrolStartRequest val = EntityPatrolStartRequest.Create();
 			val.EntityId = MathUtils.Instance.NumberToLong(creatureDataId);
 			val.Dir = dir;
-			Net.Instance.Call((ERequestMessageId)26715, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)22072, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 			{
 			}), 0);
 		}
@@ -1095,7 +1095,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			long creatureDataId = CreatureModel.Instance.GetCreatureDataId(GroupId);
 			EntityPatrolStopRequest val = EntityPatrolStopRequest.Create();
 			val.EntityId = MathUtils.Instance.NumberToLong(creatureDataId);
-			Net.Instance.Call((ERequestMessageId)24266, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)16723, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 			{
 			}), 0);
 		}
@@ -1110,7 +1110,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			EntityPatrolChangeDirRequest val = EntityPatrolChangeDirRequest.Create();
 			val.EntityId = MathUtils.Instance.NumberToLong(creatureDataId);
 			val.Dir = dir;
-			Net.Instance.Call((ERequestMessageId)16389, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)22094, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 			{
 			}), 0);
 		}
@@ -1246,7 +1246,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 		buffer[0] = ("CaptainInfo", GetCaptainDebugInfo());
 		buffer[1] = ("NewJoinEntityId", newEntityId);
 		buffer[2] = ("StateSummary", GetStateDebugSummary());
-		instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 巡逻中补人时队长无效，跳过本次追位计算（等待 Watchdog 自愈）", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 巡逻中补人时队长无效，跳过本次追位计算（等待 Watchdog 自愈）", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private string GetStateDebugSummary()
@@ -1324,7 +1324,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			buffer[0] = ("GroupId", GroupId);
 			buffer[1] = ("SplineId", SplineId);
 			buffer[2] = ("Scale", scale3D);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 样条Transform含缩放，样条基准队形降级为队长基准", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 样条Transform含缩放，样条基准队形降级为队长基准", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (SplineLength <= 2f)
@@ -1334,7 +1334,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			buffer2[0] = ("GroupId", GroupId);
 			buffer2[1] = ("SplineId", SplineId);
 			buffer2[2] = ("SplineLength", SplineLength);
-			instance2.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 样条长度过短，样条基准队形降级为队长基准", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 样条长度过短，样条基准队形降级为队长基准", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		return true;
@@ -1521,7 +1521,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 				buffer[2] = ("HasPlaceholderTransform", val != null);
 				buffer[3] = ("HasLeaderRotation", val2 != null);
 				buffer[4] = ("HasCaptainInfo", captainInfo != null);
-				instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 玩家占位配置无效", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 玩家占位配置无效", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			CacheVector.Set((double)val.Pos.X.GetValueOrDefault(), (double)val.Pos.Y.GetValueOrDefault(), (double)val.Pos.Z.GetValueOrDefault());
@@ -1624,7 +1624,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", info.PbDataId);
 			buffer[1] = ("EntityId", info.EntityId);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, text, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -1633,7 +1633,7 @@ public class MonsterGroupInfo : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("PbDataId", info.PbDataId);
 			buffer2[1] = ("EntityId", info.EntityId);
-			instance2.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 队员跟随移动卡住，拉回到当前编队点", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 队员跟随移动卡住，拉回到当前编队点", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 }

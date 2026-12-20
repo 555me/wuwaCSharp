@@ -34,7 +34,7 @@ public class SolarSchoolConditionAtLocation : ActivityConditionBase
 			buffer[1] = ("startDay", p.GetString("StartDay"));
 			buffer[2] = ("endMonth", p.GetString("EndMonth"));
 			buffer[3] = ("endDay", p.GetString("EndDay"));
-			instance.Error((ELogModule)121, (ELogAuthor)79, "[ActivityCondition] 第二索拉当前所处地点的日期范围参数不完整", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)124, (ELogAuthor)79, "[ActivityCondition] 第二索拉当前所处地点的日期范围参数不完整", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (HasDateRange)

@@ -694,7 +694,7 @@ public class RogueSeasonEntranceView : UiTickViewBase
 		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
 		if (CancelDungeonClicked)
 		{
-			Log.Instance.Info((ELogModule)218, (ELogAuthor)78, "肉鸽进度请求中，未返回。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)221, (ELogAuthor)78, "肉鸽进度请求中，未返回。", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (CurrentDungeon.HasValue && CurrentDungeon > 0)

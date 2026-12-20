@@ -637,6 +637,16 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.ClientChangeTeamPosition.Create(ClientChangeTeamPosition.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.ChangeTrialCharacterTeamUi Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangeTrialCharacterTeamUi(IChangeTrialCharacterTeamUi? o)
+	{
+		return Aki.TDConfigMgr.Action.ChangeTrialCharacterTeamUi.Create(ChangeTrialCharacterTeamUi.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.SwitchTargetAssistCharacter Make_Aki_UniverseEditor_Interface_Fbs_Action_ISwitchTargetAssistCharacter(ISwitchTargetAssistCharacter? o)
+	{
+		return Aki.TDConfigMgr.Action.SwitchTargetAssistCharacter.Create(SwitchTargetAssistCharacter.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.ClaimLevelPlayReward Make_Aki_UniverseEditor_Interface_Fbs_Action_IClaimLevelPlayReward(IClaimLevelPlayReward? o)
 	{
 		return Aki.TDConfigMgr.Action.ClaimLevelPlayReward.Create(ClaimLevelPlayReward.Create(o));
@@ -872,6 +882,11 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.NpcMoveToPoint.Create(NpcMoveToPoint.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.AssistCharacterMoveToPoint2 Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterMoveToPoint2(IAssistCharacterMoveToPoint2? o)
+	{
+		return Aki.TDConfigMgr.Action.AssistCharacterMoveToPoint2.Create(AssistCharacterMoveToPoint2.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.ToggleScanSplineEffect Make_Aki_UniverseEditor_Interface_Fbs_Action_IToggleScanSplineEffect(IToggleScanSplineEffect? o)
 	{
 		return Aki.TDConfigMgr.Action.ToggleScanSplineEffect.Create(ToggleScanSplineEffect.Create(o));
@@ -1022,11 +1037,6 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.ToggleDragActorPlay.Create(ToggleDragActorPlay.Create(o));
 	}
 
-	private static Aki.TDConfigMgr.Action.DarkTideSetMapMarkState Make_Aki_UniverseEditor_Interface_Fbs_Action_IDarkTideSetMapMarkState(IDarkTideSetMapMarkState? o)
-	{
-		return Aki.TDConfigMgr.Action.DarkTideSetMapMarkState.Create(DarkTideSetMapMarkState.Create(o));
-	}
-
 	private static Aki.TDConfigMgr.Action.ManualOccupations Make_Aki_UniverseEditor_Interface_Fbs_Action_IManualOccupations(IManualOccupations? o)
 	{
 		return Aki.TDConfigMgr.Action.ManualOccupations.Create(ManualOccupations.Create(o));
@@ -1135,6 +1145,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.MoveSceneItem Make_Aki_UniverseEditor_Interface_Fbs_Action_IMoveSceneItem(IMoveSceneItem? o)
 	{
 		return Aki.TDConfigMgr.Action.MoveSceneItem.Create(MoveSceneItem.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.RotateSceneItem Make_Aki_UniverseEditor_Interface_Fbs_Action_IRotateSceneItem(IRotateSceneItem? o)
+	{
+		return Aki.TDConfigMgr.Action.RotateSceneItem.Create(RotateSceneItem.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.StopSceneItemMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IStopSceneItemMove(IStopSceneItemMove? o)
@@ -1365,6 +1380,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.PlayRegisteredMontage Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayRegisteredMontage(IPlayRegisteredMontage? o)
 	{
 		return Aki.TDConfigMgr.Action.PlayRegisteredMontage.Create(PlayRegisteredMontage.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.PlayPlayerRoleMontage Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayPlayerRoleMontage(IPlayPlayerRoleMontage? o)
+	{
+		return Aki.TDConfigMgr.Action.PlayPlayerRoleMontage.Create(PlayPlayerRoleMontage.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.CreatePrefab Make_Aki_UniverseEditor_Interface_Fbs_Action_ICreatePrefab(ICreatePrefab? o)
@@ -2287,11 +2307,6 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.SeasonWeatherChangeTo.Create(SeasonWeatherChangeTo.Create(o));
 	}
 
-	private static Aki.TDConfigMgr.Action.SeasonWeatherUnlockSpecial Make_Aki_UniverseEditor_Interface_Fbs_Action_ISeasonWeatherUnlockSpecial(ISeasonWeatherUnlockSpecial? o)
-	{
-		return Aki.TDConfigMgr.Action.SeasonWeatherUnlockSpecial.Create(SeasonWeatherUnlockSpecial.Create(o));
-	}
-
 	private static Aki.TDConfigMgr.Action.HandBookModifySystemProgress Make_Aki_UniverseEditor_Interface_Fbs_Action_IHandBookModifySystemProgress(IHandBookModifySystemProgress? o)
 	{
 		return Aki.TDConfigMgr.Action.HandBookModifySystemProgress.Create(HandBookModifySystemProgress.Create(o));
@@ -2320,6 +2335,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.LiveSetSc Make_Aki_UniverseEditor_Interface_Fbs_Action_ILiveSetSc(ILiveSetSc? o)
 	{
 		return Aki.TDConfigMgr.Action.LiveSetSc.Create(LiveSetSc.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.AdjustRadioSystem Make_Aki_UniverseEditor_Interface_Fbs_Action_IAdjustRadioSystem(IAdjustRadioSystem? o)
+	{
+		return Aki.TDConfigMgr.Action.AdjustRadioSystem.Create(AdjustRadioSystem.Create(o));
 	}
 
 	public static Aki.TDConfigMgr.Action.ActionParams ReadHolder_Aki_UniverseEditor_Interface_Fbs_Action_IActionParams_Union(IActionParams_Union holder)
@@ -2450,6 +2470,8 @@ public static class ActionReadHelper
 			IActionParams_Union_0.IUnlockTeleportTrigger => Make_Aki_UniverseEditor_Interface_Fbs_Action_IUnlockTeleportTrigger(holder.Data0<IUnlockTeleportTrigger>()), 
 			IActionParams_Union_0.IChangeTeamPosition => Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangeTeamPosition(holder.Data0<IChangeTeamPosition>()), 
 			IActionParams_Union_0.IClientChangeTeamPosition => Make_Aki_UniverseEditor_Interface_Fbs_Action_IClientChangeTeamPosition(holder.Data0<IClientChangeTeamPosition>()), 
+			IActionParams_Union_0.IChangeTrialCharacterTeamUi => Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangeTrialCharacterTeamUi(holder.Data0<IChangeTrialCharacterTeamUi>()), 
+			IActionParams_Union_0.ISwitchTargetAssistCharacter => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISwitchTargetAssistCharacter(holder.Data0<ISwitchTargetAssistCharacter>()), 
 			IActionParams_Union_0.IClaimLevelPlayReward => Make_Aki_UniverseEditor_Interface_Fbs_Action_IClaimLevelPlayReward(holder.Data0<IClaimLevelPlayReward>()), 
 			IActionParams_Union_0.IClaimDynamicEntityReward => Make_Aki_UniverseEditor_Interface_Fbs_Action_IClaimDynamicEntityReward(holder.Data0<IClaimDynamicEntityReward>()), 
 			IActionParams_Union_0.IClearFishingCabinInSaleItems => Make_Aki_UniverseEditor_Interface_Fbs_Action_IClearFishingCabinInSaleItems(holder.Data0<IClearFishingCabinInSaleItems>()), 
@@ -2497,6 +2519,7 @@ public static class ActionReadHelper
 			IActionParams_Union_0.ICharacterMoveToPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_ICharacterMoveToPoint(holder.Data0<ICharacterMoveToPoint>()), 
 			IActionParams_Union_0.IPlayerMoveToPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerMoveToPoint(holder.Data0<IPlayerMoveToPoint>()), 
 			IActionParams_Union_0.INpcMoveToPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcMoveToPoint(holder.Data0<INpcMoveToPoint>()), 
+			IActionParams_Union_0.IAssistCharacterMoveToPoint2 => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterMoveToPoint2(holder.Data0<IAssistCharacterMoveToPoint2>()), 
 			IActionParams_Union_0.IToggleScanSplineEffect => Make_Aki_UniverseEditor_Interface_Fbs_Action_IToggleScanSplineEffect(holder.Data0<IToggleScanSplineEffect>()), 
 			IActionParams_Union_0.IOpenTraceSpline => Make_Aki_UniverseEditor_Interface_Fbs_Action_IOpenTraceSpline(holder.Data0<Aki.UniverseEditor.Interface.Fbs.Action.IOpenTraceSpline>()), 
 			IActionParams_Union_0.ICloseTraceSpline => Make_Aki_UniverseEditor_Interface_Fbs_Action_ICloseTraceSpline(holder.Data0<Aki.UniverseEditor.Interface.Fbs.Action.ICloseTraceSpline>()), 
@@ -2527,7 +2550,6 @@ public static class ActionReadHelper
 			IActionParams_Union_0.IShowHidedGroup => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowHidedGroup(holder.Data0<IShowHidedGroup>()), 
 			IActionParams_Union_0.ISetSubScreenMode => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISetSubScreenMode(holder.Data0<ISetSubScreenMode>()), 
 			IActionParams_Union_0.IToggleDragActorPlay => Make_Aki_UniverseEditor_Interface_Fbs_Action_IToggleDragActorPlay(holder.Data0<IToggleDragActorPlay>()), 
-			IActionParams_Union_0.IDarkTideSetMapMarkState => Make_Aki_UniverseEditor_Interface_Fbs_Action_IDarkTideSetMapMarkState(holder.Data0<IDarkTideSetMapMarkState>()), 
 			IActionParams_Union_0.IManualOccupations => Make_Aki_UniverseEditor_Interface_Fbs_Action_IManualOccupations(holder.Data0<IManualOccupations>()), 
 			IActionParams_Union_0.IForceOccupations => Make_Aki_UniverseEditor_Interface_Fbs_Action_IForceOccupations(holder.Data0<IForceOccupations>()), 
 			IActionParams_Union_0.IChangeFightTeam => Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangeFightTeam(holder.Data0<IChangeFightTeam>()), 
@@ -2550,6 +2572,7 @@ public static class ActionReadHelper
 			IActionParams_Union_0.INpcLeisureInteract => Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcLeisureInteract(holder.Data0<INpcLeisureInteract>()), 
 			IActionParams_Union_0.IPostAkEvent => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPostAkEvent(holder.Data0<IPostAkEvent>()), 
 			IActionParams_Union_0.IMoveSceneItem => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMoveSceneItem(holder.Data0<IMoveSceneItem>()), 
+			IActionParams_Union_0.IRotateSceneItem => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRotateSceneItem(holder.Data0<IRotateSceneItem>()), 
 			IActionParams_Union_0.IStopSceneItemMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IStopSceneItemMove(holder.Data0<IStopSceneItemMove>()), 
 			IActionParams_Union_0.IChangeLiftTarget => Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangeLiftTarget(holder.Data0<IChangeLiftTarget>()), 
 			IActionParams_Union_0.IHideByRangeInFlow => Make_Aki_UniverseEditor_Interface_Fbs_Action_IHideByRangeInFlow(holder.Data0<IHideByRangeInFlow>()), 
@@ -2578,12 +2601,12 @@ public static class ActionReadHelper
 			IActionParams_Union_0.IEnterMovieCamera => Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnterMovieCamera(holder.Data0<IEnterMovieCamera>()), 
 			IActionParams_Union_0.IExitMovieCamera => Make_Aki_UniverseEditor_Interface_Fbs_Action_IExitMovieCamera(holder.Data0<IExitMovieCamera>()), 
 			IActionParams_Union_0.IResetPlayerCameraFocus => Make_Aki_UniverseEditor_Interface_Fbs_Action_IResetPlayerCameraFocus(holder.Data0<IResetPlayerCameraFocus>()), 
-			IActionParams_Union_0.IUsePhantomSkill => Make_Aki_UniverseEditor_Interface_Fbs_Action_IUsePhantomSkill(holder.Data0<IUsePhantomSkill>()), 
-			IActionParams_Union_0.IChangePhantomFormation => Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangePhantomFormation(holder.Data0<IChangePhantomFormation>()), 
-			IActionParams_Union_0.IRestorePhantomFormation => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRestorePhantomFormation(holder.Data0<IRestorePhantomFormation>()), 
 			_ => holder.Data1Type switch
 			{
-				IActionParams_Union_1.IEnterOrbitalCamera => (Aki.TDConfigMgr.Action.ActionParams)Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnterOrbitalCamera(holder.Data1<IEnterOrbitalCamera>()), 
+				IActionParams_Union_1.IUsePhantomSkill => (Aki.TDConfigMgr.Action.ActionParams)Make_Aki_UniverseEditor_Interface_Fbs_Action_IUsePhantomSkill(holder.Data1<IUsePhantomSkill>()), 
+				IActionParams_Union_1.IChangePhantomFormation => Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangePhantomFormation(holder.Data1<IChangePhantomFormation>()), 
+				IActionParams_Union_1.IRestorePhantomFormation => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRestorePhantomFormation(holder.Data1<IRestorePhantomFormation>()), 
+				IActionParams_Union_1.IEnterOrbitalCamera => Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnterOrbitalCamera(holder.Data1<IEnterOrbitalCamera>()), 
 				IActionParams_Union_1.IExitOrbitalCamera => Make_Aki_UniverseEditor_Interface_Fbs_Action_IExitOrbitalCamera(holder.Data1<IExitOrbitalCamera>()), 
 				IActionParams_Union_1.IEnableSplineMoveModel => Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnableSplineMoveModel(holder.Data1<IEnableSplineMoveModel>()), 
 				IActionParams_Union_1.IEnableActor => Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnableActor(holder.Data1<IEnableActor>()), 
@@ -2598,6 +2621,7 @@ public static class ActionReadHelper
 				IActionParams_Union_1.ITriggerCameraShake => Make_Aki_UniverseEditor_Interface_Fbs_Action_ITriggerCameraShake(holder.Data1<ITriggerCameraShake>()), 
 				IActionParams_Union_1.ITriggerGamepadShake => Make_Aki_UniverseEditor_Interface_Fbs_Action_ITriggerGamepadShake(holder.Data1<ITriggerGamepadShake>()), 
 				IActionParams_Union_1.IPlayRegisteredMontage => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayRegisteredMontage(holder.Data1<IPlayRegisteredMontage>()), 
+				IActionParams_Union_1.IPlayPlayerRoleMontage => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayPlayerRoleMontage(holder.Data1<IPlayPlayerRoleMontage>()), 
 				IActionParams_Union_1.ICreatePrefab => Make_Aki_UniverseEditor_Interface_Fbs_Action_ICreatePrefab(holder.Data1<ICreatePrefab>()), 
 				IActionParams_Union_1.IDestroyPrefab => Make_Aki_UniverseEditor_Interface_Fbs_Action_IDestroyPrefab(holder.Data1<IDestroyPrefab>()), 
 				IActionParams_Union_1.ISetDataLayerTransitions => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISetDataLayerTransitions(holder.Data1<ISetDataLayerTransitions>()), 
@@ -2782,13 +2806,13 @@ public static class ActionReadHelper
 				IActionParams_Union_1.ISetElementalBoxToTarget => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISetElementalBoxToTarget(holder.Data1<ISetElementalBoxToTarget>()), 
 				IActionParams_Union_1.ISeasonWeatherSetRotationLock => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISeasonWeatherSetRotationLock(holder.Data1<ISeasonWeatherSetRotationLock>()), 
 				IActionParams_Union_1.ISeasonWeatherChangeTo => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISeasonWeatherChangeTo(holder.Data1<ISeasonWeatherChangeTo>()), 
-				IActionParams_Union_1.ISeasonWeatherUnlockSpecial => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISeasonWeatherUnlockSpecial(holder.Data1<ISeasonWeatherUnlockSpecial>()), 
 				IActionParams_Union_1.IHandBookModifySystemProgress => Make_Aki_UniverseEditor_Interface_Fbs_Action_IHandBookModifySystemProgress(holder.Data1<IHandBookModifySystemProgress>()), 
 				IActionParams_Union_1.IClientExecEntityPrefabAction => Make_Aki_UniverseEditor_Interface_Fbs_Action_IClientExecEntityPrefabAction(holder.Data1<IClientExecEntityPrefabAction>()), 
 				IActionParams_Union_1.ILiveSetUi => Make_Aki_UniverseEditor_Interface_Fbs_Action_ILiveSetUi(holder.Data1<ILiveSetUi>()), 
 				IActionParams_Union_1.ILiveSetDanmaku => Make_Aki_UniverseEditor_Interface_Fbs_Action_ILiveSetDanmaku(holder.Data1<ILiveSetDanmaku>()), 
 				IActionParams_Union_1.ILiveSetParam => Make_Aki_UniverseEditor_Interface_Fbs_Action_ILiveSetParam(holder.Data1<ILiveSetParam>()), 
 				IActionParams_Union_1.ILiveSetSc => Make_Aki_UniverseEditor_Interface_Fbs_Action_ILiveSetSc(holder.Data1<ILiveSetSc>()), 
+				IActionParams_Union_1.IAdjustRadioSystem => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAdjustRadioSystem(holder.Data1<IAdjustRadioSystem>()), 
 				_ => null, 
 			}, 
 		};
@@ -3122,6 +3146,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.IShowTalkCameraMotionTween Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTween(Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTween? o)
 	{
 		return Aki.TDConfigMgr.Action.IShowTalkCameraMotionTween.Create(IShowTalkCameraMotionTween.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IShowTalkCameraMotionTweenFromCurrent Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTweenFromCurrent(Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTweenFromCurrent? o)
+	{
+		return Aki.TDConfigMgr.Action.IShowTalkCameraMotionTweenFromCurrent.Create(IShowTalkCameraMotionTweenFromCurrent.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IGravityControlOption Make_Aki_UniverseEditor_Interface_Fbs_Action_IGravityControlOption(Aki.UniverseEditor.Interface.Fbs.Action.IGravityControlOption? o)
@@ -3472,6 +3501,16 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.ISubtitleStyleNewLevelB Make_Aki_UniverseEditor_Interface_Fbs_Action_ISubtitleStyleNewLevelB(Aki.UniverseEditor.Interface.Fbs.Action.ISubtitleStyleNewLevelB? o)
 	{
 		return Aki.TDConfigMgr.Action.ISubtitleStyleNewLevelB.Create(ISubtitleStyleNewLevelB.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IMp4UiReplaceMaterial Make_Aki_UniverseEditor_Interface_Fbs_Action_IMp4UiReplaceMaterial(Aki.UniverseEditor.Interface.Fbs.Action.IMp4UiReplaceMaterial? o)
+	{
+		return Aki.TDConfigMgr.Action.IMp4UiReplaceMaterial.Create(IMp4UiReplaceMaterial.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.INoPauseSeq Make_Aki_UniverseEditor_Interface_Fbs_Action_INoPauseSeq(Aki.UniverseEditor.Interface.Fbs.Action.INoPauseSeq? o)
+	{
+		return Aki.TDConfigMgr.Action.INoPauseSeq.Create(INoPauseSeq.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IAbsolutePos2 Make_Aki_UniverseEditor_Interface_Fbs_Action_IAbsolutePos2(Aki.UniverseEditor.Interface.Fbs.Action.IAbsolutePos2? o)
@@ -3974,6 +4013,11 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckEntityLockedCondition.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICheckEntityLockedCondition.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckTargetLockedCondition Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckTargetLockedCondition(Aki.UniverseEditor.Interface.Fbs.Condition.ICheckTargetLockedCondition? o)
+	{
+		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckTargetLockedCondition.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICheckTargetLockedCondition.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.AutoGenerated.ICondition.ICompareTeammateDieCondition Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICompareTeammateDieCondition(Aki.UniverseEditor.Interface.Fbs.Condition.ICompareTeammateDieCondition? o)
 	{
 		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICompareTeammateDieCondition.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICompareTeammateDieCondition.Create(o));
@@ -4364,9 +4408,19 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsInDartGameplay.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICheckIsInDartGameplay.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsInFrequencyPaint Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInFrequencyPaint(Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInFrequencyPaint? o)
+	{
+		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsInFrequencyPaint.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICheckIsInFrequencyPaint.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsInRideFlyingCarGameplay Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInRideFlyingCarGameplay(Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInRideFlyingCarGameplay? o)
 	{
 		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsInRideFlyingCarGameplay.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICheckIsInRideFlyingCarGameplay.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsSurfingActivityGameplayFinished Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsSurfingActivityGameplayFinished(Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsSurfingActivityGameplayFinished? o)
+	{
+		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsSurfingActivityGameplayFinished.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICheckIsSurfingActivityGameplayFinished.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckEntityPrefabPerformanceType Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckEntityPrefabPerformanceType(Aki.UniverseEditor.Interface.Fbs.Condition.ICheckEntityPrefabPerformanceType? o)
@@ -4434,6 +4488,21 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckCollectiblesDetectionAllowed.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICheckCollectiblesDetectionAllowed.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsInFrequencyManifest Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInFrequencyManifest(Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInFrequencyManifest? o)
+	{
+		return Aki.TDConfigMgr.AutoGenerated.ICondition.ICheckIsInFrequencyManifest.Create(Aki.TDConfigMgr.AutoGenerated.ICondition.Fb.ICheckIsInFrequencyManifest.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IAwakeWithPositionEntity Make_Aki_UniverseEditor_Interface_Fbs_Action_IAwakeWithPositionEntity(Aki.UniverseEditor.Interface.Fbs.Action.IAwakeWithPositionEntity? o)
+	{
+		return Aki.TDConfigMgr.Action.IAwakeWithPositionEntity.Create(IAwakeWithPositionEntity.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IAwakeWithTransformVar Make_Aki_UniverseEditor_Interface_Fbs_Action_IAwakeWithTransformVar(Aki.UniverseEditor.Interface.Fbs.Action.IAwakeWithTransformVar? o)
+	{
+		return Aki.TDConfigMgr.Action.IAwakeWithTransformVar.Create(IAwakeWithTransformVar.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.IAddEntityDecoration Make_Aki_UniverseEditor_Interface_Fbs_Action_IAddEntityDecoration(Aki.UniverseEditor.Interface.Fbs.Action.IAddEntityDecoration? o)
 	{
 		return Aki.TDConfigMgr.Action.IAddEntityDecoration.Create(IAddEntityDecoration.Create(o));
@@ -4492,6 +4561,16 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.IFlowTeam Make_Aki_UniverseEditor_Interface_Fbs_Action_IFlowTeam(Aki.UniverseEditor.Interface.Fbs.Action.IFlowTeam? o)
 	{
 		return Aki.TDConfigMgr.Action.IFlowTeam.Create(IFlowTeam.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IRestoreTrialCharacterTeamUi Make_Aki_UniverseEditor_Interface_Fbs_Action_IRestoreTrialCharacterTeamUi(Aki.UniverseEditor.Interface.Fbs.Action.IRestoreTrialCharacterTeamUi? o)
+	{
+		return Aki.TDConfigMgr.Action.IRestoreTrialCharacterTeamUi.Create(IRestoreTrialCharacterTeamUi.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.ISwitchTrialCharacterTeamUi Make_Aki_UniverseEditor_Interface_Fbs_Action_ISwitchTrialCharacterTeamUi(Aki.UniverseEditor.Interface.Fbs.Action.ISwitchTrialCharacterTeamUi? o)
+	{
+		return Aki.TDConfigMgr.Action.ISwitchTrialCharacterTeamUi.Create(ISwitchTrialCharacterTeamUi.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IFadeBackgroundFadeInEffectBlack Make_Aki_UniverseEditor_Interface_Fbs_Action_IFadeBackgroundFadeInEffectBlack(Aki.UniverseEditor.Interface.Fbs.Action.IFadeBackgroundFadeInEffectBlack? o)
@@ -4694,26 +4773,6 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.ISetBattleTag.Create(ISetBattleTag.Create(o));
 	}
 
-	private static Aki.TDConfigMgr.Action.IAssistCharacterNavigationMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterNavigationMove(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterNavigationMove? o)
-	{
-		return Aki.TDConfigMgr.Action.IAssistCharacterNavigationMove.Create(IAssistCharacterNavigationMove.Create(o));
-	}
-
-	private static Aki.TDConfigMgr.Action.IAssistCharacterSplineMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterSplineMove(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterSplineMove? o)
-	{
-		return Aki.TDConfigMgr.Action.IAssistCharacterSplineMove.Create(IAssistCharacterSplineMove.Create(o));
-	}
-
-	private static Aki.TDConfigMgr.Action.IAiAssistCharacterMoveToPoint Make_Aki_UniverseEditor_Interface_Fbs_Action_IAiAssistCharacterMoveToPoint(Aki.UniverseEditor.Interface.Fbs.Action.IAiAssistCharacterMoveToPoint? o)
-	{
-		return Aki.TDConfigMgr.Action.IAiAssistCharacterMoveToPoint.Create(IAiAssistCharacterMoveToPoint.Create(o));
-	}
-
-	private static Aki.TDConfigMgr.Action.IAiAssistCharacterStopMoveToPoint Make_Aki_UniverseEditor_Interface_Fbs_Action_IAiAssistCharacterStopMoveToPoint(Aki.UniverseEditor.Interface.Fbs.Action.IAiAssistCharacterStopMoveToPoint? o)
-	{
-		return Aki.TDConfigMgr.Action.IAiAssistCharacterStopMoveToPoint.Create(IAiAssistCharacterStopMoveToPoint.Create(o));
-	}
-
 	private static Aki.TDConfigMgr.Action.IExitMonsterMoveTarget Make_Aki_UniverseEditor_Interface_Fbs_Action_IExitMonsterMoveTarget(Aki.UniverseEditor.Interface.Fbs.Action.IExitMonsterMoveTarget? o)
 	{
 		return Aki.TDConfigMgr.Action.IExitMonsterMoveTarget.Create(IExitMonsterMoveTarget.Create(o));
@@ -4759,16 +4818,6 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.IGroupAiCommunicateRemoveTag.Create(IGroupAiCommunicateRemoveTag.Create(o));
 	}
 
-	private static Aki.TDConfigMgr.Action.IAssistCharacterMoveToPoint Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterMoveToPoint(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterMoveToPoint? o)
-	{
-		return Aki.TDConfigMgr.Action.IAssistCharacterMoveToPoint.Create(IAssistCharacterMoveToPoint.Create(o));
-	}
-
-	private static Aki.TDConfigMgr.Action.IAssistCharacterStopMoveToPoint Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterStopMoveToPoint(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterStopMoveToPoint? o)
-	{
-		return Aki.TDConfigMgr.Action.IAssistCharacterStopMoveToPoint.Create(IAssistCharacterStopMoveToPoint.Create(o));
-	}
-
 	private static Aki.TDConfigMgr.Action.IChangeAnimalEmotionBubble Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangeAnimalEmotionBubble(Aki.UniverseEditor.Interface.Fbs.Action.IChangeAnimalEmotionBubble? o)
 	{
 		return Aki.TDConfigMgr.Action.IChangeAnimalEmotionBubble.Create(IChangeAnimalEmotionBubble.Create(o));
@@ -4782,6 +4831,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.IClientSendTagEventToControlCharacter Make_Aki_UniverseEditor_Interface_Fbs_Action_IClientSendTagEventToControlCharacter(Aki.UniverseEditor.Interface.Fbs.Action.IClientSendTagEventToControlCharacter? o)
 	{
 		return Aki.TDConfigMgr.Action.IClientSendTagEventToControlCharacter.Create(IClientSendTagEventToControlCharacter.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IClientSetMonsterMoveWithSpline Make_Aki_UniverseEditor_Interface_Fbs_Action_IClientSetMonsterMoveWithSpline(Aki.UniverseEditor.Interface.Fbs.Action.IClientSetMonsterMoveWithSpline? o)
+	{
+		return Aki.TDConfigMgr.Action.IClientSetMonsterMoveWithSpline.Create(IClientSetMonsterMoveWithSpline.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IFollowShooterSkillSkill Make_Aki_UniverseEditor_Interface_Fbs_Action_IFollowShooterSkillSkill(Aki.UniverseEditor.Interface.Fbs.Action.IFollowShooterSkillSkill? o)
@@ -4979,6 +5033,26 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.IStopNewMoveWithSplineAtTargetPoint.Create(IStopNewMoveWithSplineAtTargetPoint.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.IAssistCharacterNavigationMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterNavigationMove(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterNavigationMove? o)
+	{
+		return Aki.TDConfigMgr.Action.IAssistCharacterNavigationMove.Create(IAssistCharacterNavigationMove.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IAssistCharacterSplineMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterSplineMove(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterSplineMove? o)
+	{
+		return Aki.TDConfigMgr.Action.IAssistCharacterSplineMove.Create(IAssistCharacterSplineMove.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IAssistCharacterEnterMoveToPoint Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterEnterMoveToPoint(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterEnterMoveToPoint? o)
+	{
+		return Aki.TDConfigMgr.Action.IAssistCharacterEnterMoveToPoint.Create(IAssistCharacterEnterMoveToPoint.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IAssistCharacterExitMoveToPoint Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterExitMoveToPoint(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterExitMoveToPoint? o)
+	{
+		return Aki.TDConfigMgr.Action.IAssistCharacterExitMoveToPoint.Create(IAssistCharacterExitMoveToPoint.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.IBadBuKingChallengeTip Make_Aki_UniverseEditor_Interface_Fbs_Action_IBadBuKingChallengeTip(Aki.UniverseEditor.Interface.Fbs.Action.IBadBuKingChallengeTip? o)
 	{
 		return Aki.TDConfigMgr.Action.IBadBuKingChallengeTip.Create(IBadBuKingChallengeTip.Create(o));
@@ -5092,6 +5166,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.IPunishReport Make_Aki_UniverseEditor_Interface_Fbs_Action_IPunishReport(Aki.UniverseEditor.Interface.Fbs.Action.IPunishReport? o)
 	{
 		return Aki.TDConfigMgr.Action.IPunishReport.Create(IPunishReport.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IRandomEventStartTip Make_Aki_UniverseEditor_Interface_Fbs_Action_IRandomEventStartTip(Aki.UniverseEditor.Interface.Fbs.Action.IRandomEventStartTip? o)
+	{
+		return Aki.TDConfigMgr.Action.IRandomEventStartTip.Create(IRandomEventStartTip.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IRedNameMonsterTip Make_Aki_UniverseEditor_Interface_Fbs_Action_IRedNameMonsterTip(Aki.UniverseEditor.Interface.Fbs.Action.IRedNameMonsterTip? o)
@@ -5389,6 +5468,21 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.IEnterSpecMovieCamera.Create(IEnterSpecMovieCamera.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.IBezierMoveRelativeEndPoint Make_Aki_UniverseEditor_Interface_Fbs_Action_IBezierMoveRelativeEndPoint(Aki.UniverseEditor.Interface.Fbs.Action.IBezierMoveRelativeEndPoint? o)
+	{
+		return Aki.TDConfigMgr.Action.IBezierMoveRelativeEndPoint.Create(IBezierMoveRelativeEndPoint.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IBezierMoveWorldEndPoint Make_Aki_UniverseEditor_Interface_Fbs_Action_IBezierMoveWorldEndPoint(Aki.UniverseEditor.Interface.Fbs.Action.IBezierMoveWorldEndPoint? o)
+	{
+		return Aki.TDConfigMgr.Action.IBezierMoveWorldEndPoint.Create(IBezierMoveWorldEndPoint.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IBezierMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IBezierMove(Aki.UniverseEditor.Interface.Fbs.Action.IBezierMove? o)
+	{
+		return Aki.TDConfigMgr.Action.IBezierMove.Create(IBezierMove.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.IBounce Make_Aki_UniverseEditor_Interface_Fbs_Action_IBounce(Aki.UniverseEditor.Interface.Fbs.Action.IBounce? o)
 	{
 		return Aki.TDConfigMgr.Action.IBounce.Create(IBounce.Create(o));
@@ -5539,6 +5633,11 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.IParticipateGroupPatrol.Create(IParticipateGroupPatrol.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.IPickUpPhoto Make_Aki_UniverseEditor_Interface_Fbs_Action_IPickUpPhoto(Aki.UniverseEditor.Interface.Fbs.Action.IPickUpPhoto? o)
+	{
+		return Aki.TDConfigMgr.Action.IPickUpPhoto.Create(IPickUpPhoto.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.IQiuyuanLongPressQinggong Make_Aki_UniverseEditor_Interface_Fbs_Action_IQiuyuanLongPressQinggong(Aki.UniverseEditor.Interface.Fbs.Action.IQiuyuanLongPressQinggong? o)
 	{
 		return Aki.TDConfigMgr.Action.IQiuyuanLongPressQinggong.Create(IQiuyuanLongPressQinggong.Create(o));
@@ -5659,6 +5758,11 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.IWindProtagonistParkour5.Create(IWindProtagonistParkour5.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.INpcBezierMove Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcBezierMove(Aki.UniverseEditor.Interface.Fbs.Action.INpcBezierMove? o)
+	{
+		return Aki.TDConfigMgr.Action.INpcBezierMove.Create(INpcBezierMove.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.INpcExitCurrentInteract Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcExitCurrentInteract(Aki.UniverseEditor.Interface.Fbs.Action.INpcExitCurrentInteract? o)
 	{
 		return Aki.TDConfigMgr.Action.INpcExitCurrentInteract.Create(INpcExitCurrentInteract.Create(o));
@@ -5692,6 +5796,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.ICycleMoveToPoints Make_Aki_UniverseEditor_Interface_Fbs_Action_ICycleMoveToPoints(Aki.UniverseEditor.Interface.Fbs.Action.ICycleMoveToPoints? o)
 	{
 		return Aki.TDConfigMgr.Action.ICycleMoveToPoints.Create(ICycleMoveToPoints.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IMoveLimitedByDirection Make_Aki_UniverseEditor_Interface_Fbs_Action_IMoveLimitedByDirection(Aki.UniverseEditor.Interface.Fbs.Action.IMoveLimitedByDirection? o)
+	{
+		return Aki.TDConfigMgr.Action.IMoveLimitedByDirection.Create(IMoveLimitedByDirection.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IMoveToEntity Make_Aki_UniverseEditor_Interface_Fbs_Action_IMoveToEntity(Aki.UniverseEditor.Interface.Fbs.Action.IMoveToEntity? o)
@@ -5874,6 +5983,16 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.IFrequencyPaint.Create(IFrequencyPaint.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.IFrequencyPaintPhoto Make_Aki_UniverseEditor_Interface_Fbs_Action_IFrequencyPaintPhoto(Aki.UniverseEditor.Interface.Fbs.Action.IFrequencyPaintPhoto? o)
+	{
+		return Aki.TDConfigMgr.Action.IFrequencyPaintPhoto.Create(IFrequencyPaintPhoto.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IGridPaintingGameplay Make_Aki_UniverseEditor_Interface_Fbs_Action_IGridPaintingGameplay(Aki.UniverseEditor.Interface.Fbs.Action.IGridPaintingGameplay? o)
+	{
+		return Aki.TDConfigMgr.Action.IGridPaintingGameplay.Create(IGridPaintingGameplay.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.IInstrumentQteGameplay Make_Aki_UniverseEditor_Interface_Fbs_Action_IInstrumentQteGameplay(Aki.UniverseEditor.Interface.Fbs.Action.IInstrumentQteGameplay? o)
 	{
 		return Aki.TDConfigMgr.Action.IInstrumentQteGameplay.Create(IInstrumentQteGameplay.Create(o));
@@ -5887,6 +6006,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.ILifePoint Make_Aki_UniverseEditor_Interface_Fbs_Action_ILifePoint(Aki.UniverseEditor.Interface.Fbs.Action.ILifePoint? o)
 	{
 		return Aki.TDConfigMgr.Action.ILifePoint.Create(ILifePoint.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IMechaRailParkourGameplay Make_Aki_UniverseEditor_Interface_Fbs_Action_IMechaRailParkourGameplay(Aki.UniverseEditor.Interface.Fbs.Action.IMechaRailParkourGameplay? o)
+	{
+		return Aki.TDConfigMgr.Action.IMechaRailParkourGameplay.Create(IMechaRailParkourGameplay.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IMorseCode Make_Aki_UniverseEditor_Interface_Fbs_Action_IMorseCode(Aki.UniverseEditor.Interface.Fbs.Action.IMorseCode? o)
@@ -6034,6 +6158,16 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.IResetPlayerFocusToFixedDirection.Create(IResetPlayerFocusToFixedDirection.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.IEnterOrbitalCameraControlByMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnterOrbitalCameraControlByMove(Aki.UniverseEditor.Interface.Fbs.Action.IEnterOrbitalCameraControlByMove? o)
+	{
+		return Aki.TDConfigMgr.Action.IEnterOrbitalCameraControlByMove.Create(IEnterOrbitalCameraControlByMove.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IEnterOrbitalCameraControlBySpline Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnterOrbitalCameraControlBySpline(Aki.UniverseEditor.Interface.Fbs.Action.IEnterOrbitalCameraControlBySpline? o)
+	{
+		return Aki.TDConfigMgr.Action.IEnterOrbitalCameraControlBySpline.Create(IEnterOrbitalCameraControlBySpline.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.ICloseSplineMove Make_Aki_UniverseEditor_Interface_Fbs_Action_ICloseSplineMove(Aki.UniverseEditor.Interface.Fbs.Action.ICloseSplineMove? o)
 	{
 		return Aki.TDConfigMgr.Action.ICloseSplineMove.Create(ICloseSplineMove.Create(o));
@@ -6057,6 +6191,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.IAirPassageMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IAirPassageMove(Aki.UniverseEditor.Interface.Fbs.Action.IAirPassageMove? o)
 	{
 		return Aki.TDConfigMgr.Action.IAirPassageMove.Create(IAirPassageMove.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IDivingPassageMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IDivingPassageMove(Aki.UniverseEditor.Interface.Fbs.Action.IDivingPassageMove? o)
+	{
+		return Aki.TDConfigMgr.Action.IDivingPassageMove.Create(IDivingPassageMove.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IMechaAirPassageMove Make_Aki_UniverseEditor_Interface_Fbs_Action_IMechaAirPassageMove(Aki.UniverseEditor.Interface.Fbs.Action.IMechaAirPassageMove? o)
@@ -6202,6 +6341,26 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.IOnetimeGamepadShake Make_Aki_UniverseEditor_Interface_Fbs_Action_IOnetimeGamepadShake(Aki.UniverseEditor.Interface.Fbs.Action.IOnetimeGamepadShake? o)
 	{
 		return Aki.TDConfigMgr.Action.IOnetimeGamepadShake.Create(IOnetimeGamepadShake.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IPlayerRoleMontagePlay Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerRoleMontagePlay(Aki.UniverseEditor.Interface.Fbs.Action.IPlayerRoleMontagePlay? o)
+	{
+		return Aki.TDConfigMgr.Action.IPlayerRoleMontagePlay.Create(IPlayerRoleMontagePlay.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IPlayerRoleMontageStop Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerRoleMontageStop(Aki.UniverseEditor.Interface.Fbs.Action.IPlayerRoleMontageStop? o)
+	{
+		return Aki.TDConfigMgr.Action.IPlayerRoleMontageStop.Create(IPlayerRoleMontageStop.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IPlayerRoleMontagePlayRender Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerRoleMontagePlayRender(Aki.UniverseEditor.Interface.Fbs.Action.IPlayerRoleMontagePlayRender? o)
+	{
+		return Aki.TDConfigMgr.Action.IPlayerRoleMontagePlayRender.Create(IPlayerRoleMontagePlayRender.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IPlayerRoleMontageStopRender Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerRoleMontageStopRender(Aki.UniverseEditor.Interface.Fbs.Action.IPlayerRoleMontageStopRender? o)
+	{
+		return Aki.TDConfigMgr.Action.IPlayerRoleMontageStopRender.Create(IPlayerRoleMontageStopRender.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IPrefabConfig Make_Aki_UniverseEditor_Interface_Fbs_Action_IPrefabConfig(Aki.UniverseEditor.Interface.Fbs.Action.IPrefabConfig? o)
@@ -6609,6 +6768,11 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.IOpenPanelQteQte.Create(IOpenPanelQteQte.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.IPreloadFightDataTable Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadFightDataTable(Aki.UniverseEditor.Interface.Fbs.Action.IPreloadFightDataTable? o)
+	{
+		return Aki.TDConfigMgr.Action.IPreloadFightDataTable.Create(IPreloadFightDataTable.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.IPreloadFlows Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadFlows(Aki.UniverseEditor.Interface.Fbs.Action.IPreloadFlows? o)
 	{
 		return Aki.TDConfigMgr.Action.IPreloadFlows.Create(IPreloadFlows.Create(o));
@@ -6632,6 +6796,11 @@ public static class ActionReadHelper
 	private static Aki.TDConfigMgr.Action.IPreloadTrialCharacterForSkill Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadTrialCharacterForSkill(Aki.UniverseEditor.Interface.Fbs.Action.IPreloadTrialCharacterForSkill? o)
 	{
 		return Aki.TDConfigMgr.Action.IPreloadTrialCharacterForSkill.Create(IPreloadTrialCharacterForSkill.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IRemovePreloadFightDataTable Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemovePreloadFightDataTable(Aki.UniverseEditor.Interface.Fbs.Action.IRemovePreloadFightDataTable? o)
+	{
+		return Aki.TDConfigMgr.Action.IRemovePreloadFightDataTable.Create(IRemovePreloadFightDataTable.Create(o));
 	}
 
 	private static Aki.TDConfigMgr.Action.IRemovePreloadFlows Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemovePreloadFlows(Aki.UniverseEditor.Interface.Fbs.Action.IRemovePreloadFlows? o)
@@ -7389,6 +7558,16 @@ public static class ActionReadHelper
 		return Aki.TDConfigMgr.Action.ILiveSendScConfig.Create(ILiveSendScConfig.Create(o));
 	}
 
+	private static Aki.TDConfigMgr.Action.IRadioSystemAdjustClose Make_Aki_UniverseEditor_Interface_Fbs_Action_IRadioSystemAdjustClose(Aki.UniverseEditor.Interface.Fbs.Action.IRadioSystemAdjustClose? o)
+	{
+		return Aki.TDConfigMgr.Action.IRadioSystemAdjustClose.Create(IRadioSystemAdjustClose.Create(o));
+	}
+
+	private static Aki.TDConfigMgr.Action.IRadioSystemAdjustResume Make_Aki_UniverseEditor_Interface_Fbs_Action_IRadioSystemAdjustResume(Aki.UniverseEditor.Interface.Fbs.Action.IRadioSystemAdjustResume? o)
+	{
+		return Aki.TDConfigMgr.Action.IRadioSystemAdjustResume.Create(IRadioSystemAdjustResume.Create(o));
+	}
+
 	private static Aki.TDConfigMgr.Action.ITeleportTransitionType Make_Aki_UniverseEditor_Interface_Fbs_Action_ITeleportTransitionType(Aki.UniverseEditor.Interface.Fbs.Action.ITeleportTransitionType? o)
 	{
 		return Aki.TDConfigMgr.Action.ITeleportTransitionType.Create(ITeleportTransitionType.Create(o));
@@ -7717,6 +7896,7 @@ public static class ActionReadHelper
 		{
 			TShowTalkCameraMotion.IShowTalkCameraMotionPreset => (Aki.TDConfigMgr.Action.IShowTalkCameraMotion)Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionPreset(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionPreset>()), 
 			TShowTalkCameraMotion.IShowTalkCameraMotionTween => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTween(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTween>()), 
+			TShowTalkCameraMotion.IShowTalkCameraMotionTweenFromCurrent => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTweenFromCurrent(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTweenFromCurrent>()), 
 			_ => null, 
 		};
 	}
@@ -7786,6 +7966,7 @@ public static class ActionReadHelper
 		{
 			TShowTalkCameraMotion.IShowTalkCameraMotionPreset => (Aki.TDConfigMgr.Action.IShowTalkCameraMotion)Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionPreset(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionPreset>()), 
 			TShowTalkCameraMotion.IShowTalkCameraMotionTween => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTween(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTween>()), 
+			TShowTalkCameraMotion.IShowTalkCameraMotionTweenFromCurrent => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTweenFromCurrent(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTweenFromCurrent>()), 
 			_ => null, 
 		};
 	}
@@ -8044,6 +8225,7 @@ public static class ActionReadHelper
 		{
 			TShowTalkCameraMotion.IShowTalkCameraMotionPreset => (Aki.TDConfigMgr.Action.IShowTalkCameraMotion)Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionPreset(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionPreset>()), 
 			TShowTalkCameraMotion.IShowTalkCameraMotionTween => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTween(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTween>()), 
+			TShowTalkCameraMotion.IShowTalkCameraMotionTweenFromCurrent => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTweenFromCurrent(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTweenFromCurrent>()), 
 			_ => null, 
 		};
 	}
@@ -9625,6 +9807,38 @@ public static class ActionReadHelper
 		};
 	}
 
+	public static Aki.TDConfigMgr.Action.IProgramSpecialConfigBase ReadPlayMovie_ProgramSpecialConfig(IPlayMovie inst)
+	{
+		return inst.ProgramSpecialConfigType switch
+		{
+			TMp4ProgramSpecialConfig.IMp4UiReplaceMaterial => (Aki.TDConfigMgr.Action.IProgramSpecialConfigBase)Make_Aki_UniverseEditor_Interface_Fbs_Action_IMp4UiReplaceMaterial(inst.ProgramSpecialConfig<Aki.UniverseEditor.Interface.Fbs.Action.IMp4UiReplaceMaterial>()), 
+			TMp4ProgramSpecialConfig.INoPauseSeq => Make_Aki_UniverseEditor_Interface_Fbs_Action_INoPauseSeq(inst.ProgramSpecialConfig<Aki.UniverseEditor.Interface.Fbs.Action.INoPauseSeq>()), 
+			_ => null, 
+		};
+	}
+
+	public static List<Aki.TDConfigMgr.Action.IProgramSpecialConfigBase> ReadPlayMovie_ProgramSpecialConfigs(IPlayMovie inst)
+	{
+		int programSpecialConfigsLength = inst.ProgramSpecialConfigsLength;
+		List<Aki.TDConfigMgr.Action.IProgramSpecialConfigBase> list = new List<Aki.TDConfigMgr.Action.IProgramSpecialConfigBase>(programSpecialConfigsLength);
+		for (int i = 0; i < programSpecialConfigsLength; i++)
+		{
+			switch (inst.ProgramSpecialConfigsType(i))
+			{
+			case TMp4ProgramSpecialConfig.IMp4UiReplaceMaterial:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Action_IMp4UiReplaceMaterial(inst.ProgramSpecialConfigs<Aki.UniverseEditor.Interface.Fbs.Action.IMp4UiReplaceMaterial>(i)));
+				break;
+			case TMp4ProgramSpecialConfig.INoPauseSeq:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Action_INoPauseSeq(inst.ProgramSpecialConfigs<Aki.UniverseEditor.Interface.Fbs.Action.INoPauseSeq>(i)));
+				break;
+			default:
+				list.Add(null);
+				break;
+			}
+		}
+		return list;
+	}
+
 	public static Aki.TDConfigMgr.Action.IBasePos2 ReadPlayEffect_Pos2(IPlayEffect inst)
 	{
 		return inst.Pos2Type switch
@@ -10214,6 +10428,9 @@ public static class ActionReadHelper
 			case ICondition2_Union.ICheckEntityLockedCondition:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckEntityLockedCondition(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckEntityLockedCondition>(i)));
 				break;
+			case ICondition2_Union.ICheckTargetLockedCondition:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckTargetLockedCondition(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckTargetLockedCondition>(i)));
+				break;
 			case ICondition2_Union.ICompareTeammateDieCondition:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICompareTeammateDieCondition(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICompareTeammateDieCondition>(i)));
 				break;
@@ -10448,8 +10665,14 @@ public static class ActionReadHelper
 			case ICondition2_Union.ICheckIsInDartGameplay:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInDartGameplay(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInDartGameplay>(i)));
 				break;
+			case ICondition2_Union.ICheckIsInFrequencyPaint:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInFrequencyPaint(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInFrequencyPaint>(i)));
+				break;
 			case ICondition2_Union.ICheckIsInRideFlyingCarGameplay:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInRideFlyingCarGameplay(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInRideFlyingCarGameplay>(i)));
+				break;
+			case ICondition2_Union.ICheckIsSurfingActivityGameplayFinished:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsSurfingActivityGameplayFinished(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsSurfingActivityGameplayFinished>(i)));
 				break;
 			case ICondition2_Union.ICheckEntityPrefabPerformanceType:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckEntityPrefabPerformanceType(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckEntityPrefabPerformanceType>(i)));
@@ -10489,6 +10712,9 @@ public static class ActionReadHelper
 				break;
 			case ICondition2_Union.ICheckCollectiblesDetectionAllowed:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckCollectiblesDetectionAllowed(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckCollectiblesDetectionAllowed>(i)));
+				break;
+			case ICondition2_Union.ICheckIsInFrequencyManifest:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInFrequencyManifest(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInFrequencyManifest>(i)));
 				break;
 			default:
 				list.Add(null);
@@ -10701,6 +10927,9 @@ public static class ActionReadHelper
 			case ICondition2_Union.ICheckEntityLockedCondition:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckEntityLockedCondition(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckEntityLockedCondition>(i)));
 				break;
+			case ICondition2_Union.ICheckTargetLockedCondition:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckTargetLockedCondition(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckTargetLockedCondition>(i)));
+				break;
 			case ICondition2_Union.ICompareTeammateDieCondition:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICompareTeammateDieCondition(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICompareTeammateDieCondition>(i)));
 				break;
@@ -10935,8 +11164,14 @@ public static class ActionReadHelper
 			case ICondition2_Union.ICheckIsInDartGameplay:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInDartGameplay(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInDartGameplay>(i)));
 				break;
+			case ICondition2_Union.ICheckIsInFrequencyPaint:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInFrequencyPaint(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInFrequencyPaint>(i)));
+				break;
 			case ICondition2_Union.ICheckIsInRideFlyingCarGameplay:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInRideFlyingCarGameplay(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInRideFlyingCarGameplay>(i)));
+				break;
+			case ICondition2_Union.ICheckIsSurfingActivityGameplayFinished:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsSurfingActivityGameplayFinished(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsSurfingActivityGameplayFinished>(i)));
 				break;
 			case ICondition2_Union.ICheckEntityPrefabPerformanceType:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckEntityPrefabPerformanceType(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckEntityPrefabPerformanceType>(i)));
@@ -10977,6 +11212,9 @@ public static class ActionReadHelper
 			case ICondition2_Union.ICheckCollectiblesDetectionAllowed:
 				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckCollectiblesDetectionAllowed(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckCollectiblesDetectionAllowed>(i)));
 				break;
+			case ICondition2_Union.ICheckIsInFrequencyManifest:
+				list.Add(Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInFrequencyManifest(inst.Conditions<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInFrequencyManifest>(i)));
+				break;
 			default:
 				list.Add(null);
 				break;
@@ -10994,6 +11232,16 @@ public static class ActionReadHelper
 			TVarRef.IOtherVarRef => Make_Aki_UniverseEditor_Interface_Fbs_Var_IOtherVarRef(inst.TransformVar<Aki.UniverseEditor.Interface.Fbs.Var.IOtherVarRef>()), 
 			TVarRef.ISelfVarRef => Make_Aki_UniverseEditor_Interface_Fbs_Var_ISelfVarRef(inst.TransformVar<ISelfVarRef>()), 
 			TVarRef.ISystemVarRef => Make_Aki_UniverseEditor_Interface_Fbs_Var_ISystemVarRef(inst.TransformVar<Aki.UniverseEditor.Interface.Fbs.Var.ISystemVarRef>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Action.IAwakePosType ReadAwakeEntity_Position(IAwakeEntity inst)
+	{
+		return inst.PositionType switch
+		{
+			TAwakePosOption.IAwakeWithPositionEntity => (Aki.TDConfigMgr.Action.IAwakePosType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAwakeWithPositionEntity(inst.Position<Aki.UniverseEditor.Interface.Fbs.Action.IAwakeWithPositionEntity>()), 
+			TAwakePosOption.IAwakeWithTransformVar => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAwakeWithTransformVar(inst.Position<Aki.UniverseEditor.Interface.Fbs.Action.IAwakeWithTransformVar>()), 
 			_ => null, 
 		};
 	}
@@ -11077,6 +11325,16 @@ public static class ActionReadHelper
 			TTeamType.IBattleTeam => (Aki.TDConfigMgr.Action.ITeamType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IBattleTeam(inst.TeamType<Aki.UniverseEditor.Interface.Fbs.Action.IBattleTeam>()), 
 			TTeamType.ICurrentTeam => Make_Aki_UniverseEditor_Interface_Fbs_Action_ICurrentTeam(inst.TeamType<Aki.UniverseEditor.Interface.Fbs.Action.ICurrentTeam>()), 
 			TTeamType.IFlowTeam => Make_Aki_UniverseEditor_Interface_Fbs_Action_IFlowTeam(inst.TeamType<Aki.UniverseEditor.Interface.Fbs.Action.IFlowTeam>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Action.ITrialCharacterTeamUiOperationBase ReadChangeTrialCharacterTeamUi_Operation(IChangeTrialCharacterTeamUi inst)
+	{
+		return inst.OperationType switch
+		{
+			TTrialCharacterTeamUiOperation.IRestoreTrialCharacterTeamUi => (Aki.TDConfigMgr.Action.ITrialCharacterTeamUiOperationBase)Make_Aki_UniverseEditor_Interface_Fbs_Action_IRestoreTrialCharacterTeamUi(inst.Operation<Aki.UniverseEditor.Interface.Fbs.Action.IRestoreTrialCharacterTeamUi>()), 
+			TTrialCharacterTeamUiOperation.ISwitchTrialCharacterTeamUi => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISwitchTrialCharacterTeamUi(inst.Operation<Aki.UniverseEditor.Interface.Fbs.Action.ISwitchTrialCharacterTeamUi>()), 
 			_ => null, 
 		};
 	}
@@ -11286,23 +11544,11 @@ public static class ActionReadHelper
 		};
 	}
 
-	public static Aki.TDConfigMgr.Action.IAssistCharacterMoveType ReadIAiAssistCharacterMoveToPoint_MoveType(Aki.UniverseEditor.Interface.Fbs.Action.IAiAssistCharacterMoveToPoint inst)
-	{
-		return inst.MoveTypeType switch
-		{
-			TAssistCharacterMoveType.IAssistCharacterNavigationMove => (Aki.TDConfigMgr.Action.IAssistCharacterMoveType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterNavigationMove(inst.MoveType<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterNavigationMove>()), 
-			TAssistCharacterMoveType.IAssistCharacterSplineMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterSplineMove(inst.MoveType<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterSplineMove>()), 
-			_ => null, 
-		};
-	}
-
 	public static Aki.TDConfigMgr.Action.IExecBattleActionType ReadExecBattleAction_BattleOption(IExecBattleAction inst)
 	{
 		return inst.BattleOptionType switch
 		{
-			TExecBattleOption.IAiAssistCharacterMoveToPoint => (Aki.TDConfigMgr.Action.IExecBattleActionType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAiAssistCharacterMoveToPoint(inst.BattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IAiAssistCharacterMoveToPoint>()), 
-			TExecBattleOption.IAiAssistCharacterStopMoveToPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAiAssistCharacterStopMoveToPoint(inst.BattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IAiAssistCharacterStopMoveToPoint>()), 
-			TExecBattleOption.IExitMonsterMoveTarget => Make_Aki_UniverseEditor_Interface_Fbs_Action_IExitMonsterMoveTarget(inst.BattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IExitMonsterMoveTarget>()), 
+			TExecBattleOption.IExitMonsterMoveTarget => (Aki.TDConfigMgr.Action.IExecBattleActionType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IExitMonsterMoveTarget(inst.BattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IExitMonsterMoveTarget>()), 
 			TExecBattleOption.IExitMonsterMoveWithSpline => Make_Aki_UniverseEditor_Interface_Fbs_Action_IExitMonsterMoveWithSpline(inst.BattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IExitMonsterMoveWithSpline>()), 
 			TExecBattleOption.ISendBattleEvents => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISendBattleEvents(inst.BattleOption<Aki.UniverseEditor.Interface.Fbs.Action.ISendBattleEvents>()), 
 			TExecBattleOption.ISendBattleEventsForMonsterSummon => Make_Aki_UniverseEditor_Interface_Fbs_Action_ISendBattleEventsForMonsterSummon(inst.BattleOption<Aki.UniverseEditor.Interface.Fbs.Action.ISendBattleEventsForMonsterSummon>()), 
@@ -11323,25 +11569,14 @@ public static class ActionReadHelper
 		};
 	}
 
-	public static Aki.TDConfigMgr.Action.IAssistCharacterMoveType ReadIAssistCharacterMoveToPoint_MoveType(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterMoveToPoint inst)
-	{
-		return inst.MoveTypeType switch
-		{
-			TAssistCharacterMoveType.IAssistCharacterNavigationMove => (Aki.TDConfigMgr.Action.IAssistCharacterMoveType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterNavigationMove(inst.MoveType<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterNavigationMove>()), 
-			TAssistCharacterMoveType.IAssistCharacterSplineMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterSplineMove(inst.MoveType<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterSplineMove>()), 
-			_ => null, 
-		};
-	}
-
 	public static Aki.TDConfigMgr.Action.IExecClientBattleActionType ReadExecClientBattleAction_ClientBattleOption(IExecClientBattleAction inst)
 	{
 		return inst.ClientBattleOptionType switch
 		{
-			TExecClientBattleOption.IAssistCharacterMoveToPoint => (Aki.TDConfigMgr.Action.IExecClientBattleActionType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterMoveToPoint(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterMoveToPoint>()), 
-			TExecClientBattleOption.IAssistCharacterStopMoveToPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterStopMoveToPoint(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterStopMoveToPoint>()), 
-			TExecClientBattleOption.IChangeAnimalEmotionBubble => Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangeAnimalEmotionBubble(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IChangeAnimalEmotionBubble>()), 
+			TExecClientBattleOption.IChangeAnimalEmotionBubble => (Aki.TDConfigMgr.Action.IExecClientBattleActionType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IChangeAnimalEmotionBubble(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IChangeAnimalEmotionBubble>()), 
 			TExecClientBattleOption.IClientGroupAiCommunicate => Make_Aki_UniverseEditor_Interface_Fbs_Action_IClientGroupAiCommunicate(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IClientGroupAiCommunicate>()), 
 			TExecClientBattleOption.IClientSendTagEventToControlCharacter => Make_Aki_UniverseEditor_Interface_Fbs_Action_IClientSendTagEventToControlCharacter(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IClientSendTagEventToControlCharacter>()), 
+			TExecClientBattleOption.IClientSetMonsterMoveWithSpline => Make_Aki_UniverseEditor_Interface_Fbs_Action_IClientSetMonsterMoveWithSpline(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IClientSetMonsterMoveWithSpline>()), 
 			TExecClientBattleOption.IFollowShooterSkillSkill => Make_Aki_UniverseEditor_Interface_Fbs_Action_IFollowShooterSkillSkill(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IFollowShooterSkillSkill>()), 
 			TExecClientBattleOption.IMechExecute => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMechExecute(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IMechExecute>()), 
 			TExecClientBattleOption.IMonsterNpcInteract => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMonsterNpcInteract(inst.ClientBattleOption<Aki.UniverseEditor.Interface.Fbs.Action.IMonsterNpcInteract>()), 
@@ -11477,6 +11712,26 @@ public static class ActionReadHelper
 		};
 	}
 
+	public static Aki.TDConfigMgr.Action.IAssistCharacterMoveType ReadIAssistCharacterEnterMoveToPoint_MoveType(Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterEnterMoveToPoint inst)
+	{
+		return inst.MoveTypeType switch
+		{
+			TAssistCharacterMoveType.IAssistCharacterNavigationMove => (Aki.TDConfigMgr.Action.IAssistCharacterMoveType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterNavigationMove(inst.MoveType<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterNavigationMove>()), 
+			TAssistCharacterMoveType.IAssistCharacterSplineMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterSplineMove(inst.MoveType<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterSplineMove>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Action.IAssistCharacterMoveToPointOption ReadAssistCharacterMoveToPoint2_Option(IAssistCharacterMoveToPoint2 inst)
+	{
+		return inst.OptionType switch
+		{
+			TAssistCharacterMoveToPointOption.IAssistCharacterEnterMoveToPoint => (Aki.TDConfigMgr.Action.IAssistCharacterMoveToPointOption)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterEnterMoveToPoint(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterEnterMoveToPoint>()), 
+			TAssistCharacterMoveToPointOption.IAssistCharacterExitMoveToPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_IAssistCharacterExitMoveToPoint(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IAssistCharacterExitMoveToPoint>()), 
+			_ => null, 
+		};
+	}
+
 	public static Aki.TDConfigMgr.AutoGenerated.IVar.VarRef ReadISheriffCashSettlement_VarRef(Aki.UniverseEditor.Interface.Fbs.Action.ISheriffCashSettlement inst)
 	{
 		return inst.VarRefType switch
@@ -11517,6 +11772,7 @@ public static class ActionReadHelper
 			TCommonTipOption.INightmareSpawnPointTip => Make_Aki_UniverseEditor_Interface_Fbs_Action_INightmareSpawnPointTip(inst.TipOption<Aki.UniverseEditor.Interface.Fbs.Action.INightmareSpawnPointTip>()), 
 			TCommonTipOption.IPhotographicTip => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPhotographicTip(inst.TipOption<Aki.UniverseEditor.Interface.Fbs.Action.IPhotographicTip>()), 
 			TCommonTipOption.IPunishReport => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPunishReport(inst.TipOption<Aki.UniverseEditor.Interface.Fbs.Action.IPunishReport>()), 
+			TCommonTipOption.IRandomEventStartTip => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRandomEventStartTip(inst.TipOption<Aki.UniverseEditor.Interface.Fbs.Action.IRandomEventStartTip>()), 
 			TCommonTipOption.IRedNameMonsterTip => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRedNameMonsterTip(inst.TipOption<Aki.UniverseEditor.Interface.Fbs.Action.IRedNameMonsterTip>()), 
 			TCommonTipOption.IRemainStarWarning => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemainStarWarning(inst.TipOption<Aki.UniverseEditor.Interface.Fbs.Action.IRemainStarWarning>()), 
 			TCommonTipOption.IRoleTowerStrongEnemyWarning => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRoleTowerStrongEnemyWarning(inst.TipOption<Aki.UniverseEditor.Interface.Fbs.Action.IRoleTowerStrongEnemyWarning>()), 
@@ -11594,6 +11850,7 @@ public static class ActionReadHelper
 		{
 			TShowTalkCameraMotion.IShowTalkCameraMotionPreset => (Aki.TDConfigMgr.Action.IShowTalkCameraMotion)Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionPreset(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionPreset>()), 
 			TShowTalkCameraMotion.IShowTalkCameraMotionTween => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTween(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTween>()), 
+			TShowTalkCameraMotion.IShowTalkCameraMotionTweenFromCurrent => Make_Aki_UniverseEditor_Interface_Fbs_Action_IShowTalkCameraMotionTweenFromCurrent(inst.CameraMotion<Aki.UniverseEditor.Interface.Fbs.Action.IShowTalkCameraMotionTweenFromCurrent>()), 
 			_ => null, 
 		};
 	}
@@ -11863,11 +12120,22 @@ public static class ActionReadHelper
 		};
 	}
 
+	public static Aki.TDConfigMgr.Action.IBezierMoveEndPointBase ReadIBezierMove_EndPoint(Aki.UniverseEditor.Interface.Fbs.Action.IBezierMove inst)
+	{
+		return inst.EndPointType switch
+		{
+			TBezierMoveEndPoint.IBezierMoveRelativeEndPoint => (Aki.TDConfigMgr.Action.IBezierMoveEndPointBase)Make_Aki_UniverseEditor_Interface_Fbs_Action_IBezierMoveRelativeEndPoint(inst.EndPoint<Aki.UniverseEditor.Interface.Fbs.Action.IBezierMoveRelativeEndPoint>()), 
+			TBezierMoveEndPoint.IBezierMoveWorldEndPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_IBezierMoveWorldEndPoint(inst.EndPoint<Aki.UniverseEditor.Interface.Fbs.Action.IBezierMoveWorldEndPoint>()), 
+			_ => null, 
+		};
+	}
+
 	public static Aki.TDConfigMgr.Action.ILeisureInteractType ReadLeisureInteract_Option(ILeisureInteract inst)
 	{
 		return inst.OptionType switch
 		{
-			TLeisureInteractOption.IBounce => (Aki.TDConfigMgr.Action.ILeisureInteractType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IBounce(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IBounce>()), 
+			TLeisureInteractOption.IBezierMove => (Aki.TDConfigMgr.Action.ILeisureInteractType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IBezierMove(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IBezierMove>()), 
+			TLeisureInteractOption.IBounce => Make_Aki_UniverseEditor_Interface_Fbs_Action_IBounce(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IBounce>()), 
 			TLeisureInteractOption.ICatapult => Make_Aki_UniverseEditor_Interface_Fbs_Action_ICatapult(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.ICatapult>()), 
 			TLeisureInteractOption.ICustomSkill => Make_Aki_UniverseEditor_Interface_Fbs_Action_ICustomSkill(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.ICustomSkill>()), 
 			TLeisureInteractOption.IFailurePoseInteract => Make_Aki_UniverseEditor_Interface_Fbs_Action_IFailurePoseInteract(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IFailurePoseInteract>()), 
@@ -11897,6 +12165,7 @@ public static class ActionReadHelper
 			TLeisureInteractOption.IMotorSoarInteract => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMotorSoarInteract(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IMotorSoarInteract>()), 
 			TLeisureInteractOption.IPainCoveringHead => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPainCoveringHead(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IPainCoveringHead>()), 
 			TLeisureInteractOption.IParticipateGroupPatrol => Make_Aki_UniverseEditor_Interface_Fbs_Action_IParticipateGroupPatrol(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IParticipateGroupPatrol>()), 
+			TLeisureInteractOption.IPickUpPhoto => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPickUpPhoto(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IPickUpPhoto>()), 
 			TLeisureInteractOption.IQiuyuanLongPressQinggong => Make_Aki_UniverseEditor_Interface_Fbs_Action_IQiuyuanLongPressQinggong(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IQiuyuanLongPressQinggong>()), 
 			TLeisureInteractOption.IQiuyuanQinggongEnd => Make_Aki_UniverseEditor_Interface_Fbs_Action_IQiuyuanQinggongEnd(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IQiuyuanQinggongEnd>()), 
 			TLeisureInteractOption.IQiuyuanQinggongExploration1 => Make_Aki_UniverseEditor_Interface_Fbs_Action_IQiuyuanQinggongExploration1(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IQiuyuanQinggongExploration1>()), 
@@ -11925,11 +12194,22 @@ public static class ActionReadHelper
 		};
 	}
 
+	public static Aki.TDConfigMgr.Action.IBezierMoveEndPointBase ReadINpcBezierMove_EndPoint(Aki.UniverseEditor.Interface.Fbs.Action.INpcBezierMove inst)
+	{
+		return inst.EndPointType switch
+		{
+			TBezierMoveEndPoint.IBezierMoveRelativeEndPoint => (Aki.TDConfigMgr.Action.IBezierMoveEndPointBase)Make_Aki_UniverseEditor_Interface_Fbs_Action_IBezierMoveRelativeEndPoint(inst.EndPoint<Aki.UniverseEditor.Interface.Fbs.Action.IBezierMoveRelativeEndPoint>()), 
+			TBezierMoveEndPoint.IBezierMoveWorldEndPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_IBezierMoveWorldEndPoint(inst.EndPoint<Aki.UniverseEditor.Interface.Fbs.Action.IBezierMoveWorldEndPoint>()), 
+			_ => null, 
+		};
+	}
+
 	public static Aki.TDConfigMgr.Action.INpcLeisureInteractType ReadNpcLeisureInteract_Option(INpcLeisureInteract inst)
 	{
 		return inst.OptionType switch
 		{
-			TNpcLeisureInteractOp.INpcExitCurrentInteract => (Aki.TDConfigMgr.Action.INpcLeisureInteractType)Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcExitCurrentInteract(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.INpcExitCurrentInteract>()), 
+			TNpcLeisureInteractOp.INpcBezierMove => (Aki.TDConfigMgr.Action.INpcLeisureInteractType)Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcBezierMove(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.INpcBezierMove>()), 
+			TNpcLeisureInteractOp.INpcExitCurrentInteract => Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcExitCurrentInteract(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.INpcExitCurrentInteract>()), 
 			TNpcLeisureInteractOp.INpcSitDown => Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcSitDown(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.INpcSitDown>()), 
 			TNpcLeisureInteractOp.INpcSwing => Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcSwing(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.INpcSwing>()), 
 			TNpcLeisureInteractOp.INpcSwingGetUp => Make_Aki_UniverseEditor_Interface_Fbs_Action_INpcSwingGetUp(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.INpcSwingGetUp>()), 
@@ -11994,6 +12274,7 @@ public static class ActionReadHelper
 		return inst.MoveConfigType switch
 		{
 			TMoveSceneItem.ICycleMoveToPoints => (Aki.TDConfigMgr.Action.IMoveSceneItemType)Make_Aki_UniverseEditor_Interface_Fbs_Action_ICycleMoveToPoints(inst.MoveConfig<Aki.UniverseEditor.Interface.Fbs.Action.ICycleMoveToPoints>()), 
+			TMoveSceneItem.IMoveLimitedByDirection => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMoveLimitedByDirection(inst.MoveConfig<Aki.UniverseEditor.Interface.Fbs.Action.IMoveLimitedByDirection>()), 
 			TMoveSceneItem.IMoveToEntity => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMoveToEntity(inst.MoveConfig<Aki.UniverseEditor.Interface.Fbs.Action.IMoveToEntity>()), 
 			TMoveSceneItem.IMoveToPoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMoveToPoint(inst.MoveConfig<Aki.UniverseEditor.Interface.Fbs.Action.IMoveToPoint>()), 
 			TMoveSceneItem.IMoveToRelativePosition => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMoveToRelativePosition(inst.MoveConfig<Aki.UniverseEditor.Interface.Fbs.Action.IMoveToRelativePosition>()), 
@@ -12142,9 +12423,12 @@ public static class ActionReadHelper
 			TUiGame.IFlowerSeaEscape => Make_Aki_UniverseEditor_Interface_Fbs_Action_IFlowerSeaEscape(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IFlowerSeaEscape>()), 
 			TUiGame.IFrequencyDetect => Make_Aki_UniverseEditor_Interface_Fbs_Action_IFrequencyDetect(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IFrequencyDetect>()), 
 			TUiGame.IFrequencyPaint => Make_Aki_UniverseEditor_Interface_Fbs_Action_IFrequencyPaint(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IFrequencyPaint>()), 
+			TUiGame.IFrequencyPaintPhoto => Make_Aki_UniverseEditor_Interface_Fbs_Action_IFrequencyPaintPhoto(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IFrequencyPaintPhoto>()), 
+			TUiGame.IGridPaintingGameplay => Make_Aki_UniverseEditor_Interface_Fbs_Action_IGridPaintingGameplay(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IGridPaintingGameplay>()), 
 			TUiGame.IInstrumentQteGameplay => Make_Aki_UniverseEditor_Interface_Fbs_Action_IInstrumentQteGameplay(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IInstrumentQteGameplay>()), 
 			TUiGame.IItemInspection => Make_Aki_UniverseEditor_Interface_Fbs_Action_IItemInspection(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IItemInspection>()), 
 			TUiGame.ILifePoint => Make_Aki_UniverseEditor_Interface_Fbs_Action_ILifePoint(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.ILifePoint>()), 
+			TUiGame.IMechaRailParkourGameplay => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMechaRailParkourGameplay(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IMechaRailParkourGameplay>()), 
 			TUiGame.IMorseCode => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMorseCode(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IMorseCode>()), 
 			TUiGame.IPlayPianoGameplay => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayPianoGameplay(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IPlayPianoGameplay>()), 
 			TUiGame.IProjectionMachine => Make_Aki_UniverseEditor_Interface_Fbs_Action_IProjectionMachine(inst.GameplayConfig<Aki.UniverseEditor.Interface.Fbs.Action.IProjectionMachine>()), 
@@ -12384,6 +12668,16 @@ public static class ActionReadHelper
 		};
 	}
 
+	public static Aki.TDConfigMgr.Action.IEnterOrbitalCameraType ReadEnterOrbitalCamera_Option(IEnterOrbitalCamera inst)
+	{
+		return inst.OptionType switch
+		{
+			TEnterOrbitalCameraOption.IEnterOrbitalCameraControlByMove => (Aki.TDConfigMgr.Action.IEnterOrbitalCameraType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnterOrbitalCameraControlByMove(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IEnterOrbitalCameraControlByMove>()), 
+			TEnterOrbitalCameraOption.IEnterOrbitalCameraControlBySpline => Make_Aki_UniverseEditor_Interface_Fbs_Action_IEnterOrbitalCameraControlBySpline(inst.Option<Aki.UniverseEditor.Interface.Fbs.Action.IEnterOrbitalCameraControlBySpline>()), 
+			_ => null, 
+		};
+	}
+
 	public static Aki.TDConfigMgr.Action.ISplineMoveConfig ReadEnableSplineMoveModel_Config(IEnableSplineMoveModel inst)
 	{
 		return inst.ConfigType switch
@@ -12435,6 +12729,7 @@ public static class ActionReadHelper
 		return inst.PatternType switch
 		{
 			TSplineMovePattern.IAirPassageMove => (Aki.TDConfigMgr.Action.ISplineMovePattern)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAirPassageMove(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IAirPassageMove>()), 
+			TSplineMovePattern.IDivingPassageMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IDivingPassageMove(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IDivingPassageMove>()), 
 			TSplineMovePattern.IMechaAirPassageMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMechaAirPassageMove(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IMechaAirPassageMove>()), 
 			TSplineMovePattern.IMotorcycleTrack => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMotorcycleTrack(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IMotorcycleTrack>()), 
 			TSplineMovePattern.IPathLineMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPathLineMove(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IPathLineMove>()), 
@@ -12643,6 +12938,26 @@ public static class ActionReadHelper
 			TGamepadShakeConfig.IContinualGamepadShake => Make_Aki_UniverseEditor_Interface_Fbs_Action_IContinualGamepadShake(inst.GamepadShakeConfig<Aki.UniverseEditor.Interface.Fbs.Action.IContinualGamepadShake>()), 
 			TGamepadShakeConfig.IMp4GamepadShake => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMp4GamepadShake(inst.GamepadShakeConfig<Aki.UniverseEditor.Interface.Fbs.Action.IMp4GamepadShake>()), 
 			TGamepadShakeConfig.IOnetimeGamepadShake => Make_Aki_UniverseEditor_Interface_Fbs_Action_IOnetimeGamepadShake(inst.GamepadShakeConfig<Aki.UniverseEditor.Interface.Fbs.Action.IOnetimeGamepadShake>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Action.IPlayerRoleMontageControl ReadPlayPlayerRoleMontage_Config(IPlayPlayerRoleMontage inst)
+	{
+		return inst.ConfigType switch
+		{
+			TPlayerRoleMontageControl.IPlayerRoleMontagePlay => (Aki.TDConfigMgr.Action.IPlayerRoleMontageControl)Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerRoleMontagePlay(inst.Config<Aki.UniverseEditor.Interface.Fbs.Action.IPlayerRoleMontagePlay>()), 
+			TPlayerRoleMontageControl.IPlayerRoleMontageStop => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerRoleMontageStop(inst.Config<Aki.UniverseEditor.Interface.Fbs.Action.IPlayerRoleMontageStop>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Action.IRenderPlayerRoleMontageControl ReadIPlayPlayerRoleMontageRender_Config(Aki.UniverseEditor.Interface.Fbs.Action.IPlayPlayerRoleMontageRender inst)
+	{
+		return inst.ConfigType switch
+		{
+			TPlayerRoleMontageControlRender.IPlayerRoleMontagePlayRender => (Aki.TDConfigMgr.Action.IRenderPlayerRoleMontageControl)Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerRoleMontagePlayRender(inst.Config<Aki.UniverseEditor.Interface.Fbs.Action.IPlayerRoleMontagePlayRender>()), 
+			TPlayerRoleMontageControlRender.IPlayerRoleMontageStopRender => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPlayerRoleMontageStopRender(inst.Config<Aki.UniverseEditor.Interface.Fbs.Action.IPlayerRoleMontageStopRender>()), 
 			_ => null, 
 		};
 	}
@@ -13255,6 +13570,7 @@ public static class ActionReadHelper
 		return inst.PatternType switch
 		{
 			TSplineMovePattern.IAirPassageMove => (Aki.TDConfigMgr.Action.ISplineMovePattern)Make_Aki_UniverseEditor_Interface_Fbs_Action_IAirPassageMove(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IAirPassageMove>()), 
+			TSplineMovePattern.IDivingPassageMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IDivingPassageMove(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IDivingPassageMove>()), 
 			TSplineMovePattern.IMechaAirPassageMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMechaAirPassageMove(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IMechaAirPassageMove>()), 
 			TSplineMovePattern.IMotorcycleTrack => Make_Aki_UniverseEditor_Interface_Fbs_Action_IMotorcycleTrack(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IMotorcycleTrack>()), 
 			TSplineMovePattern.IPathLineMove => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPathLineMove(inst.Pattern<Aki.UniverseEditor.Interface.Fbs.Action.IPathLineMove>()), 
@@ -13345,7 +13661,8 @@ public static class ActionReadHelper
 	{
 		return inst.PreloadObjectTypeType switch
 		{
-			TPreloadObjectTypeConfig.IPreloadFlows => (Aki.TDConfigMgr.Action.IPreloadCharacterType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadFlows(inst.PreloadObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IPreloadFlows>()), 
+			TPreloadObjectTypeConfig.IPreloadFightDataTable => (Aki.TDConfigMgr.Action.IPreloadCharacterType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadFightDataTable(inst.PreloadObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IPreloadFightDataTable>()), 
+			TPreloadObjectTypeConfig.IPreloadFlows => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadFlows(inst.PreloadObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IPreloadFlows>()), 
 			TPreloadObjectTypeConfig.IPreloadLinkResource => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadLinkResource(inst.PreloadObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IPreloadLinkResource>()), 
 			TPreloadObjectTypeConfig.IPreloadMp4s => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadMp4s(inst.PreloadObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IPreloadMp4s>()), 
 			TPreloadObjectTypeConfig.IPreloadPhantomCharacterForSkill => Make_Aki_UniverseEditor_Interface_Fbs_Action_IPreloadPhantomCharacterForSkill(inst.PreloadObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IPreloadPhantomCharacterForSkill>()), 
@@ -13358,7 +13675,8 @@ public static class ActionReadHelper
 	{
 		return inst.RemovePreloadResourceObjectTypeType switch
 		{
-			TRemovePreloadResourceConfig.IRemovePreloadFlows => (Aki.TDConfigMgr.Action.IRemovePreloadResourceCharacterType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemovePreloadFlows(inst.RemovePreloadResourceObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IRemovePreloadFlows>()), 
+			TRemovePreloadResourceConfig.IRemovePreloadFightDataTable => (Aki.TDConfigMgr.Action.IRemovePreloadResourceCharacterType)Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemovePreloadFightDataTable(inst.RemovePreloadResourceObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IRemovePreloadFightDataTable>()), 
+			TRemovePreloadResourceConfig.IRemovePreloadFlows => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemovePreloadFlows(inst.RemovePreloadResourceObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IRemovePreloadFlows>()), 
 			TRemovePreloadResourceConfig.IRemovePreloadLinkResource => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemovePreloadLinkResource(inst.RemovePreloadResourceObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IRemovePreloadLinkResource>()), 
 			TRemovePreloadResourceConfig.IRemovePreloadResourcePhantomCharacter => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemovePreloadResourcePhantomCharacter(inst.RemovePreloadResourceObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IRemovePreloadResourcePhantomCharacter>()), 
 			TRemovePreloadResourceConfig.IRemovePreloadResourceTrialCharacter => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRemovePreloadResourceTrialCharacter(inst.RemovePreloadResourceObjectType<Aki.UniverseEditor.Interface.Fbs.Action.IRemovePreloadResourceTrialCharacter>()), 
@@ -13708,6 +14026,7 @@ public static class ActionReadHelper
 			ICondition2_Union.ICheckInRangeCondition => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckInRangeCondition(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckInRangeCondition>()), 
 			ICondition2_Union.ICheckInRangeProperlyCondition => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckInRangeProperlyCondition(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckInRangeProperlyCondition>()), 
 			ICondition2_Union.ICheckEntityLockedCondition => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckEntityLockedCondition(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckEntityLockedCondition>()), 
+			ICondition2_Union.ICheckTargetLockedCondition => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckTargetLockedCondition(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckTargetLockedCondition>()), 
 			ICondition2_Union.ICompareTeammateDieCondition => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICompareTeammateDieCondition(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICompareTeammateDieCondition>()), 
 			ICondition2_Union.IListenEntitySelfEventCondition => Make_Aki_UniverseEditor_Interface_Fbs_Condition_IListenEntitySelfEventCondition(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.IListenEntitySelfEventCondition>()), 
 			ICondition2_Union.ICheckEntityDistanceCondition => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckEntityDistanceCondition(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckEntityDistanceCondition>()), 
@@ -13786,7 +14105,9 @@ public static class ActionReadHelper
 			ICondition2_Union.ICheckIsInDragActorPlay => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInDragActorPlay(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInDragActorPlay>()), 
 			ICondition2_Union.ICheckIsInDollGrabGamePlay => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInDollGrabGamePlay(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInDollGrabGamePlay>()), 
 			ICondition2_Union.ICheckIsInDartGameplay => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInDartGameplay(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInDartGameplay>()), 
+			ICondition2_Union.ICheckIsInFrequencyPaint => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInFrequencyPaint(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInFrequencyPaint>()), 
 			ICondition2_Union.ICheckIsInRideFlyingCarGameplay => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInRideFlyingCarGameplay(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInRideFlyingCarGameplay>()), 
+			ICondition2_Union.ICheckIsSurfingActivityGameplayFinished => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsSurfingActivityGameplayFinished(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsSurfingActivityGameplayFinished>()), 
 			ICondition2_Union.ICheckEntityPrefabPerformanceType => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckEntityPrefabPerformanceType(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckEntityPrefabPerformanceType>()), 
 			ICondition2_Union.ICheckIsSupportedWalking => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsSupportedWalking(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsSupportedWalking>()), 
 			ICondition2_Union.ICheckGiantStableValue => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckGiantStableValue(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckGiantStableValue>()), 
@@ -13800,6 +14121,7 @@ public static class ActionReadHelper
 			ICondition2_Union.ICompareSeasonAndWeather => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICompareSeasonAndWeather(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICompareSeasonAndWeather>()), 
 			ICondition2_Union.ICheckIsSpecialWeatherUnlocked => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsSpecialWeatherUnlocked(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsSpecialWeatherUnlocked>()), 
 			ICondition2_Union.ICheckCollectiblesDetectionAllowed => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckCollectiblesDetectionAllowed(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckCollectiblesDetectionAllowed>()), 
+			ICondition2_Union.ICheckIsInFrequencyManifest => Make_Aki_UniverseEditor_Interface_Fbs_Condition_ICheckIsInFrequencyManifest(inst.Condition<Aki.UniverseEditor.Interface.Fbs.Condition.ICheckIsInFrequencyManifest>()), 
 			_ => null, 
 		};
 	}
@@ -14154,6 +14476,16 @@ public static class ActionReadHelper
 		{
 			TLiveScOperation.ILiveClearScConfig => (Aki.TDConfigMgr.Action.ILiveScOperation)Make_Aki_UniverseEditor_Interface_Fbs_Action_ILiveClearScConfig(inst.Operation<Aki.UniverseEditor.Interface.Fbs.Action.ILiveClearScConfig>()), 
 			TLiveScOperation.ILiveSendScConfig => Make_Aki_UniverseEditor_Interface_Fbs_Action_ILiveSendScConfig(inst.Operation<Aki.UniverseEditor.Interface.Fbs.Action.ILiveSendScConfig>()), 
+			_ => null, 
+		};
+	}
+
+	public static Aki.TDConfigMgr.Action.IRadioSystemAdjust ReadAdjustRadioSystem_Type(IAdjustRadioSystem inst)
+	{
+		return inst.TypeType switch
+		{
+			TRadioSystemAdjust.IRadioSystemAdjustClose => (Aki.TDConfigMgr.Action.IRadioSystemAdjust)Make_Aki_UniverseEditor_Interface_Fbs_Action_IRadioSystemAdjustClose(inst.Type<Aki.UniverseEditor.Interface.Fbs.Action.IRadioSystemAdjustClose>()), 
+			TRadioSystemAdjust.IRadioSystemAdjustResume => Make_Aki_UniverseEditor_Interface_Fbs_Action_IRadioSystemAdjustResume(inst.Type<Aki.UniverseEditor.Interface.Fbs.Action.IRadioSystemAdjustResume>()), 
 			_ => null, 
 		};
 	}

@@ -975,7 +975,7 @@ public class AstrologyItemInspectView(UiViewInfo viewInfo) : ItemInspectViewBase
 		List<ITalkItem> talkItemsOfFlow = PlotController.Instance.GetTalkItemsOfFlow(@params.Flow);
 		if (talkItemsOfFlow == null || talkItemsOfFlow.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "物品检视，语音对话效果无有效剧情文本", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "物品检视，语音对话效果无有效剧情文本", default(ReadOnlySpan<(string, object)>));
 			onFinish();
 			return;
 		}
@@ -984,7 +984,7 @@ public class AstrologyItemInspectView(UiViewInfo viewInfo) : ItemInspectViewBase
 		{
 			if (string.IsNullOrEmpty(item.TidTalk))
 			{
-				Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "物品检视，语音对话TalkItem未配置TidTalk", new ReadOnlySpan<(string, object)>(("TalkId", (object)item.Id)));
+				Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "物品检视，语音对话TalkItem未配置TidTalk", new ReadOnlySpan<(string, object)>(("TalkId", (object)item.Id)));
 				continue;
 			}
 			list.Add(new ItemInspectDialogueData
@@ -1015,7 +1015,7 @@ public class AstrologyItemInspectView(UiViewInfo viewInfo) : ItemInspectViewBase
 		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 		if (dialogues.Count <= 0 || IsTalking)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "物品检视，对话框效果无对话或重复执行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "物品检视，对话框效果无对话或重复执行", default(ReadOnlySpan<(string, object)>));
 			onFinish();
 			return;
 		}
@@ -1150,7 +1150,7 @@ public class AstrologyItemInspectView(UiViewInfo viewInfo) : ItemInspectViewBase
 		{
 			return flowConfigLocalText;
 		}
-		Log.Instance.Warn((ELogModule)107, (ELogAuthor)49, "物品检视，语音对话文本为空", new ReadOnlySpan<(string, object)>(("TidTalk", (object)dialogue.TextKey)));
+		Log.Instance.Warn((ELogModule)109, (ELogAuthor)49, "物品检视，语音对话文本为空", new ReadOnlySpan<(string, object)>(("TidTalk", (object)dialogue.TextKey)));
 		return dialogue.TextKey;
 	}
 
@@ -1312,7 +1312,7 @@ public class AstrologyItemInspectView(UiViewInfo viewInfo) : ItemInspectViewBase
 		//IL_03f0: Expected Obj, but got Unknown
 		if (CameraController.Instance.MainModel.CameraMode != ECustomCameraMode.Sequence)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)7, "物品检视，当前不在Sequence相机模式，跳过聚焦相机设置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)7, "物品检视，当前不在Sequence相机模式，跳过聚焦相机设置", default(ReadOnlySpan<(string, object)>));
 			onFinish();
 			return;
 		}
@@ -1321,7 +1321,7 @@ public class AstrologyItemInspectView(UiViewInfo viewInfo) : ItemInspectViewBase
 		BP_CineCamera_C? focusCineCamera = FocusCineCamera;
 		if (focusCineCamera == null || !((UnrealObject)focusCineCamera).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)7, "物品检视，创建聚焦相机失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)7, "物品检视，创建聚焦相机失败", default(ReadOnlySpan<(string, object)>));
 			onFinish();
 			return;
 		}
@@ -1329,7 +1329,7 @@ public class AstrologyItemInspectView(UiViewInfo viewInfo) : ItemInspectViewBase
 		UCineCameraComponent cineCameraComponent = ((ACineCameraActor)FocusCineCamera).GetCineCameraComponent();
 		if (cineCameraComponent == null || !((UnrealObject)cineCameraComponent).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)7, "物品检视，获取聚焦相机组件失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)7, "物品检视，获取聚焦相机组件失败", default(ReadOnlySpan<(string, object)>));
 			onFinish();
 			return;
 		}

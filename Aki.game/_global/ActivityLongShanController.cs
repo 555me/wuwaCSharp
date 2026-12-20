@@ -182,12 +182,12 @@ public class ActivityLongShanController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22723, (Action<IMessage, CallbackStatus>)OnStageUpdate);
+		Net.Instance.Register((ENotifyMessageId)29364, (Action<IMessage, CallbackStatus>)OnStageUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22723);
+		Net.Instance.UnRegister((ENotifyMessageId)29364);
 	}
 
 	protected override void OnAddEvents()
@@ -266,12 +266,12 @@ public class ActivityLongShanController : ActivityControllerBase
 			LongShanTaskRewardResponse val2 = (LongShanTaskRewardResponse)msg;
 			if (val2 != null && (int)val2.Error != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, (EResponseMessageId)25642);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, (EResponseMessageId)25960);
 			}
 		};
 		LongShanTaskRewardRequest val = LongShanTaskRewardRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)list);
-		Net.Instance.Call((ERequestMessageId)26202, (IMessage)(object)val, action, 0);
+		Net.Instance.Call((ERequestMessageId)17943, (IMessage)(object)val, action, 0);
 	}
 
 	public void RequestScoreReward(int activityId, List<int> rewardIds)
@@ -279,7 +279,7 @@ public class ActivityLongShanController : ActivityControllerBase
 		LongShanScoreRewardRequest val = LongShanScoreRewardRequest.Create();
 		val.ActivityId = activityId;
 		val.Ids.AddRange((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)15312, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22310, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -290,7 +290,7 @@ public class ActivityLongShanController : ActivityControllerBase
 			{
 				if ((int)val2.Error != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 29191);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 19758);
 				}
 				else
 				{

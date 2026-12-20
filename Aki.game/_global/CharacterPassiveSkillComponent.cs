@@ -146,15 +146,18 @@ public class CharacterPassiveSkillComponent : EntityComponent
 	private Entity? GetEntityByKey(long skillId, string targetKey, Dictionary<string, TFormulaValue>? parameters, Dictionary<string, TFormulaValue>? extraParams)
 	{
 		object obj = ((EntityComponent)this).Entity;
+		TFormulaValue? tFormulaValue = null;
 		if (!string.IsNullOrEmpty(targetKey))
 		{
 			TFormulaValue value3;
 			if (parameters != null && parameters.TryGetValue(targetKey, out var value))
 			{
+				tFormulaValue = value;
 				obj = (value.TryGetEntity(out Entity value2) ? value2 : null);
 			}
 			else if (extraParams != null && extraParams.TryGetValue(targetKey, out value3))
 			{
+				tFormulaValue = value3;
 				obj = (value3.TryGetEntity(out Entity value4) ? value4 : null);
 			}
 		}
@@ -162,6 +165,28 @@ public class CharacterPassiveSkillComponent : EntityComponent
 		if (val != null)
 		{
 			return val;
+		}
+		if (!tFormulaValue.HasValue)
+		{
+			goto IL_00a0;
+		}
+		switch (tFormulaValue.GetValueOrDefault().Type)
+		{
+		case EFormulaValueType.None:
+		case EFormulaValueType.Entity:
+			break;
+		default:
+			goto IL_00a0;
+		}
+		bool flag = true;
+		goto IL_00a3;
+		IL_00a0:
+		flag = false;
+		goto IL_00a3;
+		IL_00a3:
+		if (flag)
+		{
+			return null;
 		}
 		CombatLog instance = CombatLog.Instance;
 		Entity entity = ((EntityComponent)this).Entity;
@@ -224,20 +249,20 @@ public class CharacterPassiveSkillComponent : EntityComponent
 		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0214: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0243: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0262: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0230: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0264: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0283: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0302: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033b: Unknown result type (might be due to invalid IL or missing references)
 		Nullable config = GetPassiveSkillConfig(skillId);
 		if (!config.HasValue)
 		{
@@ -273,6 +298,7 @@ public class CharacterPassiveSkillComponent : EntityComponent
 				buffer[0] = ("owner", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer[1] = ("skillId", skillId);
 				instance.Info((ELogModule)35, (ELogAuthor)20, "角色添加被动技能", (ReadOnlySpan<(string, object)>)buffer);
+				long instigatorId = param.InstigatorId;
 				CharacterTriggerComponent characterTriggerComponent = triggerComp;
 				TriggerConfigData triggerConfigData = new TriggerConfigData();
 				value = config.Value;
@@ -293,6 +319,7 @@ public class CharacterPassiveSkillComponent : EntityComponent
 					//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 					//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 					//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+					//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 					CharacterPassiveSkillComponent characterPassiveSkillComponent = this;
 					long skillId2 = skillId;
 					PassiveSkill value2 = config.Value;
@@ -308,7 +335,7 @@ public class CharacterPassiveSkillComponent : EntityComponent
 							int cdEntityId = GetCdEntityId(config.Value, entityByKey2);
 							if (CheckSkillHasAuthority(config.Value) && !IsPassiveSkillInCd(skillId, cdEntityId))
 							{
-								ExecuteAction(skillId, entityByKey, cdEntityId, extraParams);
+								ExecuteAction(skillId, config.Value, entityByKey, cdEntityId, extraParams);
 							}
 						}
 					}
@@ -328,7 +355,7 @@ public class CharacterPassiveSkillComponent : EntityComponent
 						}
 					}
 					return CheckSkillHasAuthority(config.Value);
-				});
+				}, instigatorId);
 				Dictionary<long, PassiveSkillData> skillMap = SkillMap;
 				long key = skillId;
 				PassiveSkillData passiveSkillData = new PassiveSkillData
@@ -340,6 +367,7 @@ public class CharacterPassiveSkillComponent : EntityComponent
 				value = config.Value;
 				passiveSkillData.TargetKey = value.InstigatorType;
 				passiveSkillData.CombatMessageId = param.CombatMessageId;
+				passiveSkillData.InstigatorId = instigatorId;
 				skillMap[key] = passiveSkillData;
 				OnPassiveSkillAdded(skillId, num, config.Value, param);
 				return true;
@@ -434,9 +462,9 @@ public class CharacterPassiveSkillComponent : EntityComponent
 		case ESkillAction.AddBullet:
 		{
 			skillActionData.BulletRowNames = new string[array.Length];
-			for (int j = 0; j < array.Length; j++)
+			for (int l = 0; l < array.Length; l++)
 			{
-				skillActionData.BulletRowNames[j] = array[j].Trim();
+				skillActionData.BulletRowNames[l] = array[l].Trim();
 			}
 			return skillActionData;
 		}
@@ -444,11 +472,11 @@ public class CharacterPassiveSkillComponent : EntityComponent
 		{
 			skillActionData.BulletRowNames = new string[array.Length];
 			skillActionData.SummonChild = new bool[array.Length];
-			for (int k = 0; k < array.Length; k++)
+			for (int j = 0; j < array.Length; j++)
 			{
-				string[] array3 = array[k].Split('#');
-				skillActionData.BulletRowNames[k] = ((array3.Length != 0) ? array3[0].Trim() : string.Empty);
-				skillActionData.SummonChild[k] = array3.Length > 1 && array3[1].Trim() == "1";
+				string[] array3 = array[j].Split('#');
+				skillActionData.BulletRowNames[j] = ((array3.Length != 0) ? array3[0].Trim() : string.Empty);
+				skillActionData.SummonChild[j] = array3.Length > 1 && array3[1].Trim() == "1";
 			}
 			return skillActionData;
 		}
@@ -465,11 +493,11 @@ public class CharacterPassiveSkillComponent : EntityComponent
 		{
 			skillActionData.BuffId = new long[array.Length];
 			skillActionData.StackCount = new int[array.Length];
-			for (int l = 0; l < array.Length; l++)
+			for (int k = 0; k < array.Length; k++)
 			{
-				string[] array4 = array[l].Split('#');
-				skillActionData.BuffId[l] = ((array4.Length != 0) ? Convert.ToInt64(array4[0]) : 0);
-				skillActionData.StackCount[l] = ((array4.Length > 1) ? Convert.ToInt32(array4[1]) : (-1));
+				string[] array4 = array[k].Split('#');
+				skillActionData.BuffId[k] = ((array4.Length != 0) ? Convert.ToInt64(array4[0]) : 0);
+				skillActionData.StackCount[k] = ((array4.Length > 1) ? Convert.ToInt32(array4[1]) : (-1));
 			}
 			return skillActionData;
 		}
@@ -485,6 +513,7 @@ public class CharacterPassiveSkillComponent : EntityComponent
 			return skillActionData;
 		case ESkillAction.Customize:
 			skillActionData.Formula = CharacterPassiveSkillCustomAction.AddCustomAction(config, ((EntityComponent)this).Entity, triggerComp.TriggerFormulaFunc);
+			skillActionData.UsesInstigator = config.SkillActionScript?.Contains("Instigator") ?? false;
 			return skillActionData;
 		case ESkillAction.ReduceSkillCd:
 		{
@@ -507,39 +536,18 @@ public class CharacterPassiveSkillComponent : EntityComponent
 		}
 	}
 
-	protected void ExecuteAction(long skillId, Entity targetEntity, int passiveCdEntityId, Dictionary<string, TFormulaValue>? extraParams)
+	protected void ExecuteAction(long skillId, PassiveSkill passiveConfig, Entity targetEntity, int passiveCdEntityId, Dictionary<string, TFormulaValue>? extraParams)
 	{
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_053d: Unknown result type (might be due to invalid IL or missing references)
-		PassiveSkill valueOrDefault;
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0503: Unknown result type (might be due to invalid IL or missing references)
 		if (LockMap.Contains(skillId))
 		{
 			CombatLog instance = CombatLog.Instance;
 			Entity entity = ((EntityComponent)this).Entity;
 			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 			buffer[0] = ("skillId", skillId);
-			ref(string, object) reference = ref buffer[1];
-			Nullable passiveSkillConfig = GetPassiveSkillConfig(skillId);
-			object obj;
-			if (!passiveSkillConfig.HasValue)
-			{
-				obj = null;
-			}
-			else
-			{
-				valueOrDefault = passiveSkillConfig.GetValueOrDefault();
-				obj = valueOrDefault.SkillDesc;
-			}
-			if (obj == null)
-			{
-				obj = string.Empty;
-			}
-			reference = ("desc", obj);
+			buffer[1] = ("desc", passiveConfig.SkillDesc ?? string.Empty);
 			buffer[2] = ("current executing skill ids", new List<long>(LockMap));
 			instance.Error(CombatLog.EDebugModule.PassiveSkill, entity, "被动技能在同一次调用栈中重复触发，需要检查技能配置", buffer);
 		}
@@ -551,22 +559,11 @@ public class CharacterPassiveSkillComponent : EntityComponent
 			}
 			StartPassiveCd(skillId, passiveCdEntityId);
 			LockMap.Add(skillId);
-			Nullable passiveSkillConfig2 = GetPassiveSkillConfig(skillId);
-			int num;
-			if (!passiveSkillConfig2.HasValue)
+			int actionBaseProbability = passiveConfig.ActionBaseProbability;
+			if (actionBaseProbability >= 0)
 			{
-				num = -1;
-			}
-			else
-			{
-				valueOrDefault = passiveSkillConfig2.GetValueOrDefault();
-				num = valueOrDefault.ActionBaseProbability;
-			}
-			int num2 = num;
-			if (num2 >= 0)
-			{
-				float num3 = ModifyPassiveSkillProbability.CalculateFinalProbability(num2, skillId, buffComp.BuffEffectManager);
-				if (Random.Shared.NextDouble() * 10000.0 > (double)num3)
+				float num = ModifyPassiveSkillProbability.CalculateFinalProbability(actionBaseProbability, skillId, buffComp.BuffEffectManager);
+				if (Random.Shared.NextDouble() * 10000.0 > (double)num)
 				{
 					LockMap.Remove(skillId);
 					return;
@@ -591,9 +588,9 @@ public class CharacterPassiveSkillComponent : EntityComponent
 					}
 					else
 					{
-						for (int m = 0; m < skillActionData.BulletRowNames.Length; m++)
+						for (int k = 0; k < skillActionData.BulletRowNames.Length; k++)
 						{
-							BulletController.Instance.CreateBulletCustomTarget(((EntityComponent)this).Entity, skillActionData.BulletRowNames[m], initialTransform, null, value.CombatMessageId);
+							BulletController.Instance.CreateBulletCustomTarget(((EntityComponent)this).Entity, skillActionData.BulletRowNames[k], initialTransform, null, value.CombatMessageId);
 						}
 					}
 					break;
@@ -619,9 +616,9 @@ public class CharacterPassiveSkillComponent : EntityComponent
 							}
 						}
 					}
-					for (int num5 = 0; num5 < list.Count; num5++)
+					for (int num3 = 0; num3 < list.Count; num3++)
 					{
-						BulletController.Instance.DestroyBullet(Convert.ToInt32(list[num5].Item1), list[num5].Item2, EBulletDestroyReason.FromPassiveSkill);
+						BulletController.Instance.DestroyBullet(Convert.ToInt32(list[num3].Item1), list[num3].Item2, EBulletDestroyReason.FromPassiveSkill);
 					}
 					break;
 				}
@@ -629,9 +626,9 @@ public class CharacterPassiveSkillComponent : EntityComponent
 				{
 					CharacterBuffComponent component3 = targetEntity.GetComponent<CharacterBuffComponent>();
 					string reason2 = $"被动技能{skillId}添加";
-					for (int l = 0; l < skillActionData.BuffId.Length; l++)
+					for (int m = 0; m < skillActionData.BuffId.Length; m++)
 					{
-						component3?.AddBuff(skillActionData.BuffId[l], new AddBuffParam
+						component3?.AddBuff(skillActionData.BuffId[m], new AddBuffParam
 						{
 							InstigatorId = buffComp.CreatureDataId,
 							PreMessageId = value.CombatMessageId,
@@ -644,10 +641,10 @@ public class CharacterPassiveSkillComponent : EntityComponent
 				{
 					CharacterBuffComponent component2 = targetEntity.GetComponent<CharacterBuffComponent>();
 					string reason = $"被动技能{skillId}移除";
-					for (int k = 0; k < skillActionData.BuffId.Length; k++)
+					for (int l = 0; l < skillActionData.BuffId.Length; l++)
 					{
-						int stackCount = ((k < skillActionData.StackCount.Length) ? skillActionData.StackCount[k] : (-1));
-						component2?.RemoveBuff(skillActionData.BuffId[k], stackCount, reason);
+						int stackCount = ((l < skillActionData.StackCount.Length) ? skillActionData.StackCount[l] : (-1));
+						component2?.RemoveBuff(skillActionData.BuffId[l], stackCount, reason);
 					}
 					break;
 				}
@@ -677,9 +674,26 @@ public class CharacterPassiveSkillComponent : EntityComponent
 					break;
 				}
 				case ESkillAction.Customize:
+				{
 					Context.SkillId = skillId;
+					WorldEntity worldEntity = ((value.InstigatorId <= 0) ? null : CreatureModel.Instance.GetEntity(value.InstigatorId)?.Entity);
+					if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
+					{
+						worldEntity = null;
+					}
+					if (skillActionData.UsesInstigator && value.InstigatorId > 0 && worldEntity == null)
+					{
+						CombatLog instance3 = CombatLog.Instance;
+						Entity entity3 = ((EntityComponent)this).Entity;
+						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+						buffer3[0] = ("skillId", skillId);
+						buffer3[1] = ("instigatorId", value.InstigatorId);
+						instance3.Warn(CombatLog.EDebugModule.PassiveSkill, entity3, "被动自定义行为公式使用了施加者(Instigator)，但施加者无效或为空：将按null下发，依赖施加者的行为可能被跳过或回退为默认处理", buffer3);
+					}
+					skillActionData.Formula?.SetDefaultParam("Instigator", (worldEntity != null) ? TFormulaValue.FromEntity((Entity)(object)worldEntity) : default(TFormulaValue));
 					skillActionData.Formula?.Evaluate(extraParams, Context);
 					break;
+				}
 				case ESkillAction.ReduceSkillCd:
 				{
 					CharacterSkillCdComponent component = targetEntity.GetComponent<CharacterSkillCdComponent>();
@@ -689,9 +703,9 @@ public class CharacterPassiveSkillComponent : EntityComponent
 					}
 					for (int j = 0; j < skillActionData.ReduceSkillId.Length; j++)
 					{
-						float num4 = ((j < skillActionData.DecreaseMagnitude.Length) ? skillActionData.DecreaseMagnitude[j] : 0f);
+						float num2 = ((j < skillActionData.DecreaseMagnitude.Length) ? skillActionData.DecreaseMagnitude[j] : 0f);
 						float changeTimePercentage = (0f - ((j < skillActionData.DecreaseRatio.Length) ? skillActionData.DecreaseRatio[j] : 0f)) * 0.0001f;
-						float modifyTime = 0f - num4;
+						float modifyTime = 0f - num2;
 						if (j < skillActionData.CdResetType.Length && skillActionData.CdResetType[j] == ESkillCdReduceType.SpecifiedSkillId)
 						{
 							component.ModifyCdTime(new long[1] { skillActionData.ReduceSkillId[j] }, modifyTime, changeTimePercentage);

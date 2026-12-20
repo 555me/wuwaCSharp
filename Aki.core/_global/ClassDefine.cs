@@ -386,6 +386,18 @@ public class ClassDefine : IStaticVariableResetter
 				("/Game/Aki/Data/Fight/FollowShooter/DeadEye/BP_FollowShooterDeadEyeConfig.BP_FollowShooterDeadEyeConfig_C", ETypeLoadKind.Async)
 			},
 			{
+				"PDA_JellyfishReturnLevelConfigData_C",
+				("/Game/Aki/GamePlay/Jellyfish/PDA_JellyfishReturnLevelConfigData.PDA_JellyfishReturnLevelConfigData_C", ETypeLoadKind.Async)
+			},
+			{
+				"PDA_FlowerSeaEscapeConfigData_C",
+				("/Game/Aki/GamePlay/FlowerSea/PDA_FlowerSeaEscapeConfigData.PDA_FlowerSeaEscapeConfigData_C", ETypeLoadKind.Async)
+			},
+			{
+				"PDA_BubbleBarrierConfig_C",
+				("/Game/Aki/GamePlay/Bubble/PDA_BubbleBarrierConfig.PDA_BubbleBarrierConfig_C", ETypeLoadKind.Async)
+			},
+			{
 				"BP_PhotoCameraConfig_C",
 				("/Game/Aki/Data/Camera/PhotoCamera/BP_PhotoCameraConfig.BP_PhotoCameraConfig_C", ETypeLoadKind.Async)
 			},
@@ -1070,6 +1082,10 @@ public class ClassDefine : IStaticVariableResetter
 				("/Game/Aki/Data/Gameplay/RollBlock/BP_RollBlockGameplaySetting.BP_RollBlockGameplaySetting_C", ETypeLoadKind.Preload)
 			},
 			{
+				"BP_DartsGameplayConfig_C",
+				("/Game/Aki/Data/Gameplay/Darts/BP_DartsGameplayConfig.BP_DartsGameplayConfig_C", ETypeLoadKind.Async)
+			},
+			{
 				"BP_PilotThrowGameplaySetting_C",
 				("/Game/Aki/Data/Gameplay/PilotThrow/BP_PilotThrowGameplaySetting.BP_PilotThrowGameplaySetting_C", ETypeLoadKind.Async)
 			},
@@ -1088,10 +1104,6 @@ public class ClassDefine : IStaticVariableResetter
 			{
 				"BP_SunSpiritConfig_C",
 				("/Game/Aki/Data/Gameplay/SunSpirit/BP_SunSpiritConfig.BP_SunSpiritConfig_C", ETypeLoadKind.Preload)
-			},
-			{
-				"BP_Motor_BaseVehicle_C",
-				("/Game/Aki/Character/Vehicle/Motor/BP_Motor_BaseVehicle.BP_Motor_BaseVehicle_C", ETypeLoadKind.Preload)
 			},
 			{
 				"BP_BaseVehicle_Seq_V2_C",
@@ -1168,6 +1180,10 @@ public class ClassDefine : IStaticVariableResetter
 			{
 				"BP_DollShowCaseActor_C",
 				("/Game/Aki/Render/RuntimeBP/Scene/Common/DollMachine/BP_DollShowCaseActor.BP_DollShowCaseActor_C", ETypeLoadKind.Preload)
+			},
+			{
+				"BP_NiagaraFishSchool_C",
+				("/Game/Aki/Render/RuntimeBP/Interaction/BP_NiagaraFishSchool.BP_NiagaraFishSchool_C", ETypeLoadKind.Preload)
 			},
 			{
 				"BP_MotorExtraComponent_C",

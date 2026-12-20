@@ -182,7 +182,7 @@ public class RoleOrnamentModel : ModelBase
 	{
 		if (InventoryConfig.Instance.GetItemDataTypeByConfigId(id) != InventoryDefine.EItemDataType.OrnamentItem)
 		{
-			Log.Instance.Error((ELogModule)328, (ELogAuthor)98, "无效的饰品道具id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)331, (ELogAuthor)98, "无效的饰品道具id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		if (!RoleOrnamentMap.TryGetValue(id, out RoleOrnamentData value))

@@ -35,7 +35,7 @@ public class RedDotQuestViewTab : RedDotBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("mainTypeId", uId);
 					buffer[1] = ("questId", item2.Id);
-					instance.Info((ELogModule)104, (ELogAuthor)19, "RedDotQuestViewTab：任务红点显示", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)106, (ELogAuthor)19, "RedDotQuestViewTab：任务红点显示", (ReadOnlySpan<(string, object)>)buffer);
 					return true;
 				}
 			}

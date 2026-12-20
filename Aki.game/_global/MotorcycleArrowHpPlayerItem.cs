@@ -111,7 +111,7 @@ public class MotorcycleArrowHpPlayerItem : UiPanelBase
 			TMap<EKSC_AttrType, int> val2 = (TMap<EKSC_AttrType, int>)obj;
 			if (val2 != null)
 			{
-				Log.Instance.Info((ELogModule)69, (ELogAuthor)86, "[摩托战斗]UI初始化角色生命值成功", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)71, (ELogAuthor)86, "[摩托战斗]UI初始化角色生命值成功", default(ReadOnlySpan<(string, object)>));
 				AttrMap = val2;
 				RefreshHpInfo();
 			}

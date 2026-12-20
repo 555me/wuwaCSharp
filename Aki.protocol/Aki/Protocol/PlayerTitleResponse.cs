@@ -13,19 +13,19 @@ public sealed class PlayerTitleResponse : IMessage<PlayerTitleResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerTitleInfoFieldNumber = 1;
+	public const int PlayerTitleInfoFieldNumber = 12;
 
-	private static readonly FieldCodec<PlayerTitleInfo> _repeated_playerTitleInfo_codec = FieldCodec.ForMessage<PlayerTitleInfo>(10u, Aki.Protocol.PlayerTitleInfo.Parser);
+	private static readonly FieldCodec<PlayerTitleInfo> _repeated_playerTitleInfo_codec = FieldCodec.ForMessage<PlayerTitleInfo>(98u, Aki.Protocol.PlayerTitleInfo.Parser);
 
 	private readonly RepeatedField<PlayerTitleInfo> playerTitleInfo_ = new RepeatedField<PlayerTitleInfo>();
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int PlayerTitleLimitInfosFieldNumber = 3;
+	public const int PlayerTitleLimitInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<PlayerTitleLimitInfo> _repeated_playerTitleLimitInfos_codec = FieldCodec.ForMessage<PlayerTitleLimitInfo>(26u, PlayerTitleLimitInfo.Parser);
+	private static readonly FieldCodec<PlayerTitleLimitInfo> _repeated_playerTitleLimitInfos_codec = FieldCodec.ForMessage<PlayerTitleLimitInfo>(122u, PlayerTitleLimitInfo.Parser);
 
 	private readonly RepeatedField<PlayerTitleLimitInfo> playerTitleLimitInfos_ = new RepeatedField<PlayerTitleLimitInfo>();
 
@@ -158,13 +158,13 @@ public sealed class PlayerTitleResponse : IMessage<PlayerTitleResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		playerTitleInfo_.WriteTo(ref output, _repeated_playerTitleInfo_codec);
-		playerTitleLimitInfos_.WriteTo(ref output, _repeated_playerTitleLimitInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
+		playerTitleInfo_.WriteTo(ref output, _repeated_playerTitleInfo_codec);
+		playerTitleLimitInfos_.WriteTo(ref output, _repeated_playerTitleLimitInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class PlayerTitleResponse : IMessage<PlayerTitleResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 98u:
 				playerTitleInfo_.AddEntriesFrom(ref input, _repeated_playerTitleInfo_codec);
 				break;
-			case 26u:
+			case 122u:
 				playerTitleLimitInfos_.AddEntriesFrom(ref input, _repeated_playerTitleLimitInfos_codec);
-				break;
-			case 96u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

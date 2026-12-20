@@ -44,7 +44,7 @@ public class TowerDefenseEventPreviewMonsterSpawner
 			if (GameSplineModel.Instance.LoadAndGetSplineComponent(previewSplineId, 0, EIdType.SimpleCombatPreviewId) == null)
 			{
 				GameSplineModel.Instance.ReleaseSpline(previewSplineId, 0L, EIdType.SimpleCombatPreviewId);
-				Log.Instance.Error((ELogModule)280, (ELogAuthor)61, "预览怪物组样条线加载失败", new ReadOnlySpan<(string, object)>(("splineId", (object)previewSplineId)));
+				Log.Instance.Error((ELogModule)283, (ELogAuthor)61, "预览怪物组样条线加载失败", new ReadOnlySpan<(string, object)>(("splineId", (object)previewSplineId)));
 				continue;
 			}
 			TsGameSplineActor splineActorBySplineId = GameSplineModel.Instance.GetSplineActorBySplineId(previewSplineId);
@@ -58,7 +58,7 @@ public class TowerDefenseEventPreviewMonsterSpawner
 				ref(string, object) reference = ref buffer[1];
 				ISplineType? splineData2 = splineActorBySplineId.SplineData;
 				reference = ("splineType", (splineData2 != null) ? new Nullable(splineData2.Type) : ((Nullable)null));
-				instance.Error((ELogModule)280, (ELogAuthor)61, "预览怪物组样条线类型错误", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)283, (ELogAuthor)61, "预览怪物组样条线类型错误", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

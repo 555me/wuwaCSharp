@@ -99,11 +99,6 @@ public struct IEditorIndentationDisplaySetting : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEditorIndentationDisplaySetting GetRootAsIEditorIndentationDisplaySetting(ByteBuffer _bb)
 	{
 		return GetRootAsIEditorIndentationDisplaySetting(_bb, default);
@@ -125,95 +120,5 @@ public struct IEditorIndentationDisplaySetting : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEditorIndentationDisplaySetting> CreateIEditorIndentationDisplaySetting(FlatBufferBuilder builder, bool EnabledShowStructureIndentLine = false, bool EnabledShowStructureBlock = false, bool EnabledShowArrayElementPrefixLine = false, float BaseGray = 0f, float MaxGray = 0f, int MaxDepth = 0, float SameLevelChangeStrength = 0f)
-	{
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(7);
-		AddSameLevelChangeStrength(builder, SameLevelChangeStrength);
-		AddMaxDepth(builder, MaxDepth);
-		AddMaxGray(builder, MaxGray);
-		AddBaseGray(builder, BaseGray);
-		AddEnabledShowArrayElementPrefixLine(builder, EnabledShowArrayElementPrefixLine);
-		AddEnabledShowStructureBlock(builder, EnabledShowStructureBlock);
-		AddEnabledShowStructureIndentLine(builder, EnabledShowStructureIndentLine);
-		return EndIEditorIndentationDisplaySetting(builder);
-	}
-
-	public static void StartIEditorIndentationDisplaySetting(FlatBufferBuilder builder)
-	{
-		builder.StartTable(7);
-	}
-
-	public static void AddEnabledShowStructureIndentLine(FlatBufferBuilder builder, bool enabledShowStructureIndentLine)
-	{
-		builder.AddBool(0, enabledShowStructureIndentLine, false);
-	}
-
-	public static void AddEnabledShowStructureBlock(FlatBufferBuilder builder, bool enabledShowStructureBlock)
-	{
-		builder.AddBool(1, enabledShowStructureBlock, false);
-	}
-
-	public static void AddEnabledShowArrayElementPrefixLine(FlatBufferBuilder builder, bool enabledShowArrayElementPrefixLine)
-	{
-		builder.AddBool(2, enabledShowArrayElementPrefixLine, false);
-	}
-
-	public static void AddBaseGray(FlatBufferBuilder builder, float baseGray)
-	{
-		builder.AddFloat(3, baseGray, 0.0);
-	}
-
-	public static void AddMaxGray(FlatBufferBuilder builder, float maxGray)
-	{
-		builder.AddFloat(4, maxGray, 0.0);
-	}
-
-	public static void AddMaxDepth(FlatBufferBuilder builder, int maxDepth)
-	{
-		builder.AddInt(5, maxDepth, 0);
-	}
-
-	public static void AddSameLevelChangeStrength(FlatBufferBuilder builder, float sameLevelChangeStrength)
-	{
-		builder.AddFloat(6, sameLevelChangeStrength, 0.0);
-	}
-
-	public static Offset<IEditorIndentationDisplaySetting> EndIEditorIndentationDisplaySetting(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEditorIndentationDisplaySetting>(builder.EndTable());
-	}
-
-	public IEditorIndentationDisplaySettingT UnPack()
-	{
-		IEditorIndentationDisplaySettingT editorIndentationDisplaySettingT = new IEditorIndentationDisplaySettingT();
-		UnPackTo(editorIndentationDisplaySettingT);
-		return editorIndentationDisplaySettingT;
-	}
-
-	public void UnPackTo(IEditorIndentationDisplaySettingT _o)
-	{
-		_o.EnabledShowStructureIndentLine = EnabledShowStructureIndentLine;
-		_o.EnabledShowStructureBlock = EnabledShowStructureBlock;
-		_o.EnabledShowArrayElementPrefixLine = EnabledShowArrayElementPrefixLine;
-		_o.BaseGray = BaseGray;
-		_o.MaxGray = MaxGray;
-		_o.MaxDepth = MaxDepth;
-		_o.SameLevelChangeStrength = SameLevelChangeStrength;
-	}
-
-	public static Offset<IEditorIndentationDisplaySetting> Pack(FlatBufferBuilder builder, IEditorIndentationDisplaySettingT _o)
-	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEditorIndentationDisplaySetting(builder, _o.EnabledShowStructureIndentLine, _o.EnabledShowStructureBlock, _o.EnabledShowArrayElementPrefixLine, _o.BaseGray, _o.MaxGray, _o.MaxDepth, _o.SameLevelChangeStrength);
 	}
 }

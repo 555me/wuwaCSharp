@@ -13,13 +13,13 @@ public sealed class SpringFestivalTaskRewardRequest : IMessage<SpringFestivalTas
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
-	public const int TaskIdsFieldNumber = 4;
+	public const int TaskIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class SpringFestivalTaskRewardRequest : IMessage<SpringFestivalTas
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
+		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class SpringFestivalTaskRewardRequest : IMessage<SpringFestivalTas
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
-				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
-				break;
-			case 104u:
+			case 24u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 64u:
+			case 66u:
+				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
 			}
 		}

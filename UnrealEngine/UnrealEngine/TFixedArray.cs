@@ -98,9 +98,9 @@ public sealed class TFixedArray<T> : UnrealProxyObject, IList<T>, ICollection<T>
 	protected unsafe override nint AllocNativePtr()
 	{
 		NativeArrayProcessorFactory.AddRef(Processor);
-		void* result = BuiltinUtils.Malloc((nuint)(Processor.Size * _Length), (uint)Processor.MinAlignment);
-		Processor.ConstructValues(_NativePtr, 0, _Length);
-		return (nint)result;
+		nint num = (nint)BuiltinUtils.Malloc((nuint)(Processor.Size * _Length), (uint)Processor.MinAlignment);
+		Processor.ConstructValues(num, 0, _Length);
+		return num;
 	}
 
 	protected unsafe override void DeallocNativePtr()
@@ -122,12 +122,7 @@ public sealed class TFixedArray<T> : UnrealProxyObject, IList<T>, ICollection<T>
 		}
 	}
 
-	public override void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
-	{
-		CopyTo(DestPtr);
-	}
-
-	public void CopyTo(nint DestPtr)
+	public override void CopyTo(nint DestPtr)
 	{
 		Processor.CopyTo(_NativePtr, DestPtr, _Length);
 	}

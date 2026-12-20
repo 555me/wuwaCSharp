@@ -11,15 +11,15 @@ public sealed class PayItemResponse : IMessage<PayItemResponse>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReceiptIdFieldNumber = 14;
+	public const int ReceiptIdFieldNumber = 5;
 
 	private string receiptId_ = "";
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int CallbackUrlFieldNumber = 6;
+	public const int CallbackUrlFieldNumber = 15;
 
 	private string callbackUrl_ = "";
 
@@ -180,18 +180,18 @@ public sealed class PayItemResponse : IMessage<PayItemResponse>, IMessage, IEqua
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (CallbackUrl.Length != 0)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteString(CallbackUrl);
 		}
 		if (ReceiptId.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)42);
 			output.WriteString(ReceiptId);
+		}
+		if (CallbackUrl.Length != 0)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteString(CallbackUrl);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PayItemResponse : IMessage<PayItemResponse>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 50u:
-				CallbackUrl = input.ReadString();
-				break;
-			case 114u:
+			case 42u:
 				ReceiptId = input.ReadString();
+				break;
+			case 122u:
+				CallbackUrl = input.ReadString();
 				break;
 			}
 		}

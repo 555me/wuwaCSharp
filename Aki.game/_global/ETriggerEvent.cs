@@ -31,5 +31,6 @@ public enum ETriggerEvent
 	ClearShowTargetTrigger = 28,
 	BuffStackInstigatorTrigger = 29,
 	SquadAttributeChangeTrigger = 30,
-	BuffStackMaxTrigger = 32
+	BuffStackMaxTrigger = 32,
+	CustomBattleEventTrigger = 33
 }

@@ -1042,7 +1042,7 @@ public abstract class PhantomArenaAreaProxyBase
 	{
 		if (Card != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "Card Destroy", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "Card Destroy", default(ReadOnlySpan<(string, object)>));
 			Card.Destroy();
 			Card = null;
 		}

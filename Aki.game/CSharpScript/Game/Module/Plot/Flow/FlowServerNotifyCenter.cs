@@ -53,7 +53,7 @@ public class FlowServerNotifyCenter : ControllerAssistantBase
 			buffer[1] = ("FlowId", notify.FlowId);
 			buffer[2] = ("StateId", notify.StateId);
 			buffer[3] = ("FadeOutScreen", notify.FadeOutScreen);
-			instance.Info((ELogModule)112, (ELogAuthor)46, "服务器跳过剧情，检查是否有黑幕", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)46, "服务器跳过剧情，检查是否有黑幕", (ReadOnlySpan<(string, object)>)buffer);
 			LevelLoadingController.Instance.CloseLoading(ELoadingReason.Common, $"ServerNotifySkipFlow_{notify.FlowId}_{notify.StateId}");
 		}
 	}

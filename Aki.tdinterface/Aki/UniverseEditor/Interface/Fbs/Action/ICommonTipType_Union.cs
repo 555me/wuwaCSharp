@@ -40,5 +40,6 @@ public enum ICommonTipType_Union : byte
 	IRoleTowerStrongEnemyWarning,
 	ITeachAutoShowStart,
 	ITeachAutoShowEnd,
-	IFrequencyDetectionTip
+	IFrequencyDetectionTip,
+	IRandomEventStartTip
 }

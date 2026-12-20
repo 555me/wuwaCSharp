@@ -73,6 +73,18 @@ public class IMotorCatapultParam : ICatapultParam
 
 	public override string? MotionCurve => Instance.MotionCurve;
 
+	public override bool? InheritVelocityOnRedirect
+	{
+		get
+		{
+			if ((Instance.NullMask & 4) == 0)
+			{
+				return null;
+			}
+			return Instance.InheritVelocityOnRedirect;
+		}
+	}
+
 	public virtual VectorInfo? P2Rot
 	{
 		get

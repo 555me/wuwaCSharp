@@ -13,9 +13,9 @@ public sealed class BabelActivityDailyTaskInfoNotify : IMessage<BabelActivityDai
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityTasksFieldNumber = 8;
+	public const int ActivityTasksFieldNumber = 14;
 
-	private static readonly FieldCodec<ActivityTask> _repeated_activityTasks_codec = FieldCodec.ForMessage<ActivityTask>(66u, ActivityTask.Parser);
+	private static readonly FieldCodec<ActivityTask> _repeated_activityTasks_codec = FieldCodec.ForMessage<ActivityTask>(114u, ActivityTask.Parser);
 
 	private readonly RepeatedField<ActivityTask> activityTasks_ = new RepeatedField<ActivityTask>();
 
@@ -160,7 +160,7 @@ public sealed class BabelActivityDailyTaskInfoNotify : IMessage<BabelActivityDai
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

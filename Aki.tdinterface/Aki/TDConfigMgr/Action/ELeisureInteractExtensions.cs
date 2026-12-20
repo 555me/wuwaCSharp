@@ -62,6 +62,8 @@ public static class ELeisureInteractExtensions
 			ELeisureInteract.FoxAutoJump => "FoxAutoJump", 
 			ELeisureInteract.MechStunt => "MechStunt", 
 			ELeisureInteract.MechEscortFly => "MechEscortFly", 
+			ELeisureInteract.PickUpPhoto => "PickUpPhoto", 
+			ELeisureInteract.BezierMove => "BezierMove", 
 			_ => value.ToString(), 
 		};
 	}
@@ -246,6 +248,12 @@ public static class ELeisureInteractExtensions
 		case "MechEscortFly":
 			value = ELeisureInteract.MechEscortFly;
 			return true;
+		case "PickUpPhoto":
+			value = ELeisureInteract.PickUpPhoto;
+			return true;
+		case "BezierMove":
+			value = ELeisureInteract.BezierMove;
+			return true;
 		default:
 			value = ELeisureInteract.CustomSkill;
 			return false;
@@ -254,20 +262,20 @@ public static class ELeisureInteractExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[54]
+		return new string[56]
 		{
 			"CustomSkill", "SitDown", "SitOnGround", "Bounce", "Catapult", "SuperCatapult", "MotorBounce", "MotorCatapult", "Manipulate", "StandControl",
 			"StandControl2", "Soar", "Soar2", "Glide", "HookLock", "KiteHook", "GetUp", "FailurePose", "GameplayPose1", "GameplayPose2",
 			"GameplayPose3", "FaithJump", "WindProtagonistParkour1", "WindProtagonistParkour2", "WindProtagonistParkour3", "WindProtagonistParkour4", "WindProtagonistParkour5", "PainCoveringHead", "Swing", "SwingGetUp",
 			"MotorEnterSlide", "QiuyuanLongPressQinggong", "QiuyuanQinggongEnd", "QiuyuanQinggongExploration1", "QiuyuanQinggongExploration2", "QiuyuanQinggongExploration3", "QiuyuanQinggongExploration4", "QiuyuanQinggongStraight", "QiuyuanQinggongHovering", "SunPalaceInteract",
 			"Slide", "LandSlideEnd", "RideMotorcycle", "GetOffMotorcycle", "MoneHackingDoor", "MotorSoar", "ParticipateGroupPatrol", "FoxPickUp", "FoxPutDown", "FoxPushBox",
-			"FoxReversePush", "FoxAutoJump", "MechStunt", "MechEscortFly"
+			"FoxReversePush", "FoxAutoJump", "MechStunt", "MechEscortFly", "PickUpPhoto", "BezierMove"
 		};
 	}
 
 	public static ELeisureInteract[] GetValues()
 	{
-		return new ELeisureInteract[54]
+		return new ELeisureInteract[56]
 		{
 			ELeisureInteract.CustomSkill,
 			ELeisureInteract.SitDown,
@@ -322,20 +330,22 @@ public static class ELeisureInteractExtensions
 			ELeisureInteract.FoxReversePush,
 			ELeisureInteract.FoxAutoJump,
 			ELeisureInteract.MechStunt,
-			ELeisureInteract.MechEscortFly
+			ELeisureInteract.MechEscortFly,
+			ELeisureInteract.PickUpPhoto,
+			ELeisureInteract.BezierMove
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[54]
+		return new string[56]
 		{
 			"CustomSkill", "SitDown", "SitOnGround", "Bounce", "Catapult", "SuperCatapult", "MotorBounce", "MotorCatapult", "Manipulate", "StandControl",
 			"StandControl2", "Soar", "Soar2", "Glide", "HookLock", "KiteHook", "GetUp", "FailurePose", "GameplayPose1", "GameplayPose2",
 			"GameplayPose3", "FaithJump", "WindProtagonistParkour1", "WindProtagonistParkour2", "WindProtagonistParkour3", "WindProtagonistParkour4", "WindProtagonistParkour5", "PainCoveringHead", "Swing", "SwingGetUp",
 			"MotorEnterSlide", "QiuyuanLongPressQinggong", "QiuyuanQinggongEnd", "QiuyuanQinggongExploration1", "QiuyuanQinggongExploration2", "QiuyuanQinggongExploration3", "QiuyuanQinggongExploration4", "QiuyuanQinggongStraight", "QiuyuanQinggongHovering", "SunPalaceInteract",
 			"LandSlide", "LandSlideEnd", "RideMotorcycle", "GetOffMotorcycle", "MoneHackingDoor", "MotorSoar", "ParticipateGroupPatrol", "FoxPickUp", "FoxPutDown", "FoxPushBox",
-			"FoxReversePush", "FoxAutoJump", "MechStunt", "MechEscortFly"
+			"FoxReversePush", "FoxAutoJump", "MechStunt", "MechEscortFly", "PickUpPhoto", "BezierMove"
 		};
 	}
 }

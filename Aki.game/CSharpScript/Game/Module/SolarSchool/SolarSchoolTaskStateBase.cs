@@ -64,7 +64,7 @@ public abstract class SolarSchoolTaskStateBase : ActivityGameplayTurnStateBase<E
 	{
 		if (CurrentTask == null || CurrentTask.TaskId != taskId)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] OnTaskFinish 任务不匹配", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] OnTaskFinish 任务不匹配", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
 			return;
 		}
 		CurrentTask = null;

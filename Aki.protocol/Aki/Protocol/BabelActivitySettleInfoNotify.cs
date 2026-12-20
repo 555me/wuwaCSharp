@@ -13,35 +13,35 @@ public sealed class BabelActivitySettleInfoNotify : IMessage<BabelActivitySettle
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StarFieldNumber = 3;
+	public const int StarFieldNumber = 8;
 
 	private int star_;
 
-	public const int IsPassFieldNumber = 14;
+	public const int IsPassFieldNumber = 1;
 
 	private bool isPass_;
 
-	public const int IsActivityCloseFieldNumber = 12;
+	public const int IsActivityCloseFieldNumber = 5;
 
 	private bool isActivityClose_;
 
-	public const int PassTimeFieldNumber = 13;
+	public const int PassTimeFieldNumber = 7;
 
 	private long passTime_;
 
-	public const int NewBabelBuffIdsFieldNumber = 4;
+	public const int NewBabelBuffIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_newBabelBuffIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_newBabelBuffIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> newBabelBuffIds_ = new RepeatedField<int>();
 
-	public const int NewBabelDeTermIdFieldNumber = 10;
+	public const int NewBabelDeTermIdFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_newBabelDeTermId_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_newBabelDeTermId_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> newBabelDeTermId_ = new RepeatedField<int>();
 
-	public const int UseTimeFieldNumber = 7;
+	public const int UseTimeFieldNumber = 13;
 
 	private int useTime_;
 
@@ -266,33 +266,33 @@ public sealed class BabelActivitySettleInfoNotify : IMessage<BabelActivitySettle
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Star != 0)
+		if (IsPass)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(Star);
-		}
-		newBabelBuffIds_.WriteTo(ref output, _repeated_newBabelBuffIds_codec);
-		if (UseTime != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(UseTime);
+			output.WriteRawTag((byte)8);
+			output.WriteBool(IsPass);
 		}
 		newBabelDeTermId_.WriteTo(ref output, _repeated_newBabelDeTermId_codec);
 		if (IsActivityClose)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(IsActivityClose);
 		}
 		if (PassTime != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(PassTime);
 		}
-		if (IsPass)
+		if (Star != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(IsPass);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Star);
 		}
+		if (UseTime != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(UseTime);
+		}
+		newBabelBuffIds_.WriteTo(ref output, _repeated_newBabelBuffIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -384,28 +384,28 @@ public sealed class BabelActivitySettleInfoNotify : IMessage<BabelActivitySettle
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				IsPass = input.ReadBool();
+				break;
 			case 24u:
-				Star = input.ReadInt32();
-				break;
-			case 32u:
-			case 34u:
-				newBabelBuffIds_.AddEntriesFrom(ref input, _repeated_newBabelBuffIds_codec);
-				break;
-			case 56u:
-				UseTime = input.ReadInt32();
-				break;
-			case 80u:
-			case 82u:
+			case 26u:
 				newBabelDeTermId_.AddEntriesFrom(ref input, _repeated_newBabelDeTermId_codec);
 				break;
-			case 96u:
+			case 40u:
 				IsActivityClose = input.ReadBool();
 				break;
-			case 104u:
+			case 56u:
 				PassTime = input.ReadInt64();
 				break;
-			case 112u:
-				IsPass = input.ReadBool();
+			case 64u:
+				Star = input.ReadInt32();
+				break;
+			case 104u:
+				UseTime = input.ReadInt32();
+				break;
+			case 120u:
+			case 122u:
+				newBabelBuffIds_.AddEntriesFrom(ref input, _repeated_newBabelBuffIds_codec);
 				break;
 			}
 		}

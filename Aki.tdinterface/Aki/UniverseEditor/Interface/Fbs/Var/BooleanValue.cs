@@ -21,11 +21,6 @@ public struct BooleanValue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static BooleanValue GetRootAsBooleanValue(ByteBuffer _bb)
 	{
 		return GetRootAsBooleanValue(_bb, default);
@@ -47,53 +42,5 @@ public struct BooleanValue : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<BooleanValue> CreateBooleanValue(FlatBufferBuilder builder, bool value = false)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddValue(builder, value);
-		return EndBooleanValue(builder);
-	}
-
-	public static void StartBooleanValue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddValue(FlatBufferBuilder builder, bool value)
-	{
-		builder.AddBool(0, value, false);
-	}
-
-	public static Offset<BooleanValue> EndBooleanValue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<BooleanValue>(builder.EndTable());
-	}
-
-	public BooleanValueT UnPack()
-	{
-		BooleanValueT booleanValueT = new BooleanValueT();
-		UnPackTo(booleanValueT);
-		return booleanValueT;
-	}
-
-	public void UnPackTo(BooleanValueT _o)
-	{
-		_o.Value = Value;
-	}
-
-	public static Offset<BooleanValue> Pack(FlatBufferBuilder builder, BooleanValueT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateBooleanValue(builder, _o.Value);
 	}
 }

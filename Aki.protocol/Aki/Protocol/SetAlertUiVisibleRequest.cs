@@ -11,11 +11,11 @@ public sealed class SetAlertUiVisibleRequest : IMessage<SetAlertUiVisibleRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AreaIdFieldNumber = 7;
+	public const int AreaIdFieldNumber = 5;
 
 	private int areaId_;
 
-	public const int VisibleFieldNumber = 9;
+	public const int VisibleFieldNumber = 2;
 
 	private bool visible_;
 
@@ -151,15 +151,15 @@ public sealed class SetAlertUiVisibleRequest : IMessage<SetAlertUiVisibleRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (AreaId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(AreaId);
-		}
 		if (Visible)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(Visible);
+		}
+		if (AreaId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(AreaId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class SetAlertUiVisibleRequest : IMessage<SetAlertUiVisibleRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				AreaId = input.ReadInt32();
-				break;
-			case 72u:
+			case 16u:
 				Visible = input.ReadBool();
+				break;
+			case 40u:
+				AreaId = input.ReadInt32();
 				break;
 			}
 		}

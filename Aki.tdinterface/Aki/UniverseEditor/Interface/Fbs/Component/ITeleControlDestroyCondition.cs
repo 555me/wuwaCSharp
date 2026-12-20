@@ -21,11 +21,6 @@ public struct ITeleControlDestroyCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITeleControlDestroyCondition GetRootAsITeleControlDestroyCondition(ByteBuffer _bb)
 	{
 		return GetRootAsITeleControlDestroyCondition(_bb, default);
@@ -47,53 +42,5 @@ public struct ITeleControlDestroyCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITeleControlDestroyCondition> CreateITeleControlDestroyCondition(FlatBufferBuilder builder, ETeleControlDestroyCondition Type = ETeleControlDestroyCondition.LetGo)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITeleControlDestroyCondition(builder);
-	}
-
-	public static void StartITeleControlDestroyCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeleControlDestroyCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITeleControlDestroyCondition> EndITeleControlDestroyCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITeleControlDestroyCondition>(builder.EndTable());
-	}
-
-	public ITeleControlDestroyConditionT UnPack()
-	{
-		ITeleControlDestroyConditionT teleControlDestroyConditionT = new ITeleControlDestroyConditionT();
-		UnPackTo(teleControlDestroyConditionT);
-		return teleControlDestroyConditionT;
-	}
-
-	public void UnPackTo(ITeleControlDestroyConditionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITeleControlDestroyCondition> Pack(FlatBufferBuilder builder, ITeleControlDestroyConditionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITeleControlDestroyCondition(builder, _o.Type);
 	}
 }

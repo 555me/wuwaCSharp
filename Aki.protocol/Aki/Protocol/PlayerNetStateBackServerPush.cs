@@ -11,7 +11,7 @@ public sealed class PlayerNetStateBackServerPush : IMessage<PlayerNetStateBackSe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UidFieldNumber = 8;
+	public const int UidFieldNumber = 11;
 
 	private long uid_;
 
@@ -126,7 +126,7 @@ public sealed class PlayerNetStateBackServerPush : IMessage<PlayerNetStateBackSe
 	{
 		if (Uid != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(Uid);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PlayerNetStateBackServerPush : IMessage<PlayerNetStateBackSe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

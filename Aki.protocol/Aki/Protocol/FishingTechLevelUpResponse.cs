@@ -11,11 +11,11 @@ public sealed class FishingTechLevelUpResponse : IMessage<FishingTechLevelUpResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int FishingTechFieldNumber = 6;
+	public const int FishingTechFieldNumber = 11;
 
 	private FishingTechInfo fishingTech_;
 
@@ -151,15 +151,15 @@ public sealed class FishingTechLevelUpResponse : IMessage<FishingTechLevelUpResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (fishingTech_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)FishingTech);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (fishingTech_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)FishingTech);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class FishingTechLevelUpResponse : IMessage<FishingTechLevelUpResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 90u:
 				if (fishingTech_ == null)
 				{
 					FishingTech = new FishingTechInfo();
 				}
 				input.ReadMessage((IMessage)(object)FishingTech);
-				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

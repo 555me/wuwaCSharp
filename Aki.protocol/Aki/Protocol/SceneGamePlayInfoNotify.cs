@@ -13,9 +13,9 @@ public sealed class SceneGamePlayInfoNotify : IMessage<SceneGamePlayInfoNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GamePlayInfoFieldNumber = 6;
+	public const int GamePlayInfoFieldNumber = 7;
 
-	private static readonly FieldCodec<SceneGamePlayInfo> _repeated_gamePlayInfo_codec = FieldCodec.ForMessage<SceneGamePlayInfo>(50u, SceneGamePlayInfo.Parser);
+	private static readonly FieldCodec<SceneGamePlayInfo> _repeated_gamePlayInfo_codec = FieldCodec.ForMessage<SceneGamePlayInfo>(58u, SceneGamePlayInfo.Parser);
 
 	private readonly RepeatedField<SceneGamePlayInfo> gamePlayInfo_ = new RepeatedField<SceneGamePlayInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SceneGamePlayInfoNotify : IMessage<SceneGamePlayInfoNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

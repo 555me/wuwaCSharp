@@ -685,6 +685,16 @@ public class CreatureDataComponent : EntityComponent, IStaticVariableResetter
 		return (int)EntityType == 0;
 	}
 
+	public bool IsMecha()
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)EntityType == 0)
+		{
+			return (SubEntityType & 0x80) != 0;
+		}
+		return false;
+	}
+
 	public bool IsAutoRole()
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -769,9 +779,9 @@ public class CreatureDataComponent : EntityComponent, IStaticVariableResetter
 		//IL_0034: Invalid comparison between Unknown and I4
 		IBlueprintItem? pbModelConfig = GetPbModelConfig();
 		Nullable val = ((pbModelConfig != null) ? new Nullable(pbModelConfig.EntityType) : ((Nullable)null));
-		if ((int)val.GetValueOrDefault() != 49)
+		if ((int)val.GetValueOrDefault() != 50)
 		{
-			return (int)val.GetValueOrDefault() == 51;
+			return (int)val.GetValueOrDefault() == 52;
 		}
 		return true;
 	}
@@ -1381,16 +1391,15 @@ public class CreatureDataComponent : EntityComponent, IStaticVariableResetter
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Expected I4, but got Unknown
 		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0409: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0200: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0203: Invalid comparison between Unknown and I4
+		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0212: Expected I4, but got Unknown
+		//IL_044a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0318: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0359: Unknown result type (might be due to invalid IL or missing references)
+		//IL_035f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
@@ -1443,21 +1452,33 @@ public class CreatureDataComponent : EntityComponent, IStaticVariableResetter
 			if (val10.NpcModel != null)
 			{
 				ENpcModelType type2 = val10.NpcModel.Type;
-				if ((int)type2 != 0)
+				switch ((int)type2)
 				{
-					if ((int)type2 == 1)
-					{
-						SModelConfig? modelConfig = ModelConfig;
-						INpcModelConfig npcModel = val10.NpcModel;
-						modelConfig.DA = UKismetSystemLibrary.MakeSoftObjectPath(((IDaNpcModel)((npcModel is IDaNpcModel) ? npcModel : null)).Da);
-					}
+				case 1:
+				{
+					SModelConfig? modelConfig2 = ModelConfig;
+					INpcModelConfig npcModel3 = val10.NpcModel;
+					modelConfig2.DA = UKismetSystemLibrary.MakeSoftObjectPath(((IDaNpcModel)((npcModel3 is IDaNpcModel) ? npcModel3 : null)).Da);
+					break;
 				}
-				else
+				case 2:
 				{
+					SModelConfig? modelConfig = ModelConfig;
 					INpcModelConfig npcModel2 = val10.NpcModel;
-					FSoftObjectPath val15 = UKismetSystemLibrary.MakeSoftObjectPath(((IMeshNpcModel)((npcModel2 is IMeshNpcModel) ? npcModel2 : null)).Mesh);
+					modelConfig.DA = UKismetSystemLibrary.MakeSoftObjectPath(((ICombineDaNpcModel)((npcModel2 is ICombineDaNpcModel) ? npcModel2 : null)).Da);
+					if (!Log.Instance.CheckDebug())
+					{
+					}
+					break;
+				}
+				case 0:
+				{
+					INpcModelConfig npcModel = val10.NpcModel;
+					FSoftObjectPath val15 = UKismetSystemLibrary.MakeSoftObjectPath(((IMeshNpcModel)((npcModel is IMeshNpcModel) ? npcModel : null)).Mesh);
 					TSoftObjectPtr<UObject> val16 = UKismetSystemLibrary.Conv_SoftObjPathToSoftObjRef(ref val15);
 					ModelConfig.网格体 = val16.As<USkeletalMesh>();
+					break;
+				}
 				}
 			}
 			if (val10.BattleSockets != null)
@@ -1765,7 +1786,7 @@ public class CreatureDataComponent : EntityComponent, IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("SkinId", SkinId);
 				buffer[1] = ("SkinModelId", SkinModelId);
-				instance.Info((ELogModule)243, (ELogAuthor)6, "[CreatureDataComponent.InitData] Motor Outlook Frame Equipped", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)246, (ELogAuthor)6, "[CreatureDataComponent.InitData] Motor Outlook Frame Equipped", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -2220,6 +2241,15 @@ public class CreatureDataComponent : EntityComponent, IStaticVariableResetter
 		return TdUtils.GetComponent<MonsterComponent>(((IEntityBase)PbEntityInitData).ComponentsData, (EConfigComponent)87);
 	}
 
+	public AnimalComponent? GetAnimalComponent()
+	{
+		if (PbEntityInitData == null)
+		{
+			return null;
+		}
+		return TdUtils.GetComponent<AnimalComponent>(((IEntityBase)PbEntityInitData).ComponentsData, (EConfigComponent)90);
+	}
+
 	public AttributeComponent? GetAttributeComponent()
 	{
 		if (PbEntityInitData == null)
@@ -2298,7 +2328,7 @@ public class CreatureDataComponent : EntityComponent, IStaticVariableResetter
 		EntityPosAbnormalRequest val = EntityPosAbnormalRequest.Create();
 		val.EntityId = MathUtils.Instance.NumberToLong(CreatureDataId);
 		val.IsAbnormal = true;
-		Net.Instance.Call((ERequestMessageId)26177, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)28463, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	public bool IsRealMonster()

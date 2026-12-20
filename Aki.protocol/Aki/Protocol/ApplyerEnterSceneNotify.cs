@@ -11,11 +11,11 @@ public sealed class ApplyerEnterSceneNotify : IMessage<ApplyerEnterSceneNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int PlayerIdFieldNumber = 7;
+	public const int PlayerIdFieldNumber = 3;
 
 	private int playerId_;
 
@@ -153,12 +153,12 @@ public sealed class ApplyerEnterSceneNotify : IMessage<ApplyerEnterSceneNotify>,
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(PlayerId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ApplyerEnterSceneNotify : IMessage<ApplyerEnterSceneNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 24u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 112u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

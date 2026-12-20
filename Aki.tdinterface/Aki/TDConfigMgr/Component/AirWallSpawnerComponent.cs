@@ -16,10 +16,6 @@ public class AirWallSpawnerComponent : IComponentBase
 
 	private bool _WallActorsRefInited;
 
-	private IAirWallWholeSpawnMode _SpawnModeCache;
-
-	private bool _SpawnModeInited;
-
 	public override bool? Disabled
 	{
 		get
@@ -222,29 +218,19 @@ public class AirWallSpawnerComponent : IComponentBase
 		}
 	}
 
-	public virtual IAirWallWholeSpawnMode? SpawnMode
+	public virtual IAirWallSpawnMode? SpawnMode
 	{
 		get
 		{
-			if (_SpawnModeInited)
-			{
-				return _SpawnModeCache;
-			}
-			_SpawnModeInited = true;
 			if (FbInstance != null)
 			{
-				_SpawnModeCache = IAirWallWholeSpawnMode.Create(FbInstance.SpawnMode);
+				return FbInstance.SpawnMode;
 			}
-			else
-			{
-				_SpawnModeCache = PocoInterface?.SpawnMode;
-			}
-			return _SpawnModeCache;
+			return PocoInterface?.SpawnMode;
 		}
 		set
 		{
 			GetOrCreatePoco().SpawnMode = value;
-			_SpawnModeInited = false;
 		}
 	}
 
@@ -252,7 +238,7 @@ public class AirWallSpawnerComponent : IComponentBase
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("AirWallSpawnerComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new AirWallSpawnerComponent_SetValue());
 	}

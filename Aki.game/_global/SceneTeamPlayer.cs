@@ -148,9 +148,15 @@ public class SceneTeamPlayer
 				SetEntityEnable((Entity)(object)entity2, enable2);
 				continue;
 			}
+			if (((Entity)entity2).GetComponent<BaseTagComponent>().HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]))
+			{
+				bool enable3 = currentGroup?.HasRole(item) ?? false;
+				SetEntityEnable((Entity)(object)entity2, enable3);
+				continue;
+			}
 			bool flag3 = hashSet.Contains(item);
-			bool enable3 = (item == num || (item == valueOrDefault && !isSeamlessUpdateTeam)) | flag3;
-			SetEntityEnable((Entity)(object)entity2, enable3);
+			bool enable4 = (item == num || (item == valueOrDefault && !isSeamlessUpdateTeam)) | flag3;
+			SetEntityEnable((Entity)(object)entity2, enable4);
 			if (flag3)
 			{
 				((Entity)entity2).GetComponent<RoleTeamComponent>()?.OutOfControl();

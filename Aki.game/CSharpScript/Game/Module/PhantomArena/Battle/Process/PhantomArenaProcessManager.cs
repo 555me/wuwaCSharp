@@ -71,7 +71,7 @@ public class PhantomArenaProcessManager
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("当前状态", phantomArenaProcessManager.StateInternal);
 							buffer[1] = ("设置状态", ePlayingCardProcessState);
-							instance.Info((ELogModule)269, (ELogAuthor)10, "设置状态不允许", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)272, (ELogAuthor)10, "设置状态不允许", (ReadOnlySpan<(string, object)>)buffer);
 							val2 = phantomArenaProcessManager.HandleStateList();
 							val = val2.GetAwaiter();
 							if (!val.IsCompleted)
@@ -85,7 +85,7 @@ public class PhantomArenaProcessManager
 						}
 						phantomArenaProcessManager.IsInPending = true;
 						phantomArenaProcessManager.StateInternal = ePlayingCardProcessState;
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "状态流程", new ReadOnlySpan<(string, object)>(("设置状态", (object)ePlayingCardProcessState)));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "状态流程", new ReadOnlySpan<(string, object)>(("设置状态", (object)ePlayingCardProcessState)));
 						if (phantomArenaProcessManager.StateMap.TryGetValue(ePlayingCardProcessState, out Func<UniTask> value2))
 						{
 							val2 = value2();

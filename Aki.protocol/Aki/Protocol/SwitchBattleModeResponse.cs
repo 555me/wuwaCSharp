@@ -11,7 +11,7 @@ public sealed class SwitchBattleModeResponse : IMessage<SwitchBattleModeResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ClientFieldNumber = 9;
+	public const int ClientFieldNumber = 10;
 
 	private bool client_;
 
@@ -126,7 +126,7 @@ public sealed class SwitchBattleModeResponse : IMessage<SwitchBattleModeResponse
 	{
 		if (Client)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(Client);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SwitchBattleModeResponse : IMessage<SwitchBattleModeResponse
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

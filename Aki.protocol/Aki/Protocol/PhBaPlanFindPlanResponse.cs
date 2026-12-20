@@ -11,15 +11,15 @@ public sealed class PhBaPlanFindPlanResponse : IMessage<PhBaPlanFindPlanResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 4;
+	public const int CodeFieldNumber = 8;
 
 	private ErrorCode code_;
 
-	public const int PlanFieldNumber = 14;
+	public const int PlanFieldNumber = 6;
 
 	private PhBaOneAllSuitPlan plan_;
 
-	public const int TowPlanSameFieldNumber = 9;
+	public const int TowPlanSameFieldNumber = 10;
 
 	private bool towPlanSame_;
 
@@ -178,20 +178,20 @@ public sealed class PhBaPlanFindPlanResponse : IMessage<PhBaPlanFindPlanResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (plan_ != null)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteMessage((IMessage)(object)Plan);
+		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)Code);
 		}
 		if (TowPlanSame)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(TowPlanSame);
-		}
-		if (plan_ != null)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)Plan);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class PhBaPlanFindPlanResponse : IMessage<PhBaPlanFindPlanResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 72u:
-				TowPlanSame = input.ReadBool();
-				break;
-			case 114u:
+			case 50u:
 				if (plan_ == null)
 				{
 					Plan = new PhBaOneAllSuitPlan();
 				}
 				input.ReadMessage((IMessage)(object)Plan);
+				break;
+			case 64u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 80u:
+				TowPlanSame = input.ReadBool();
 				break;
 			}
 		}

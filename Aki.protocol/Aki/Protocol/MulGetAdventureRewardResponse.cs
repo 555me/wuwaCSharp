@@ -13,13 +13,13 @@ public sealed class MulGetAdventureRewardResponse : IMessage<MulGetAdventureRewa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 8;
+	public const int CodeFieldNumber = 10;
 
 	private ErrorCode code_;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_id_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_id_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> id_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class MulGetAdventureRewardResponse : IMessage<MulGetAdventureRewa
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)Code);
 		}
 		id_.WriteTo(ref output, _repeated_id_codec);
@@ -205,11 +205,11 @@ public sealed class MulGetAdventureRewardResponse : IMessage<MulGetAdventureRewa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 80u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 80u:
-			case 82u:
+			case 120u:
+			case 122u:
 				id_.AddEntriesFrom(ref input, _repeated_id_codec);
 				break;
 			}

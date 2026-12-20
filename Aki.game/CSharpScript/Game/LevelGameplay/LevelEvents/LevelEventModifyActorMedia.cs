@@ -16,18 +16,18 @@ public class LevelEventModifyActorMedia : LevelEventBase
 		ModifyActorMedia val = (ModifyActorMedia)(object)((inParams is ModifyActorMedia) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)59, "参数类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)59, "参数类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!(context is EntityContext entityContext))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)59, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)59, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Entity val2 = EntitySystem.Instance.Get(entityContext.EntityId.Value);
 		if (val2 == null || !((ObjectBase)val2).Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)59, "状态控制entity不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityContext.EntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)59, "状态控制entity不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityContext.EntityId)));
 		}
 		else
 		{

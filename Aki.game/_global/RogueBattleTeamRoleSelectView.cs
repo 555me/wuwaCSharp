@@ -717,7 +717,7 @@ public class RogueBattleTeamRoleSelectView(UiViewInfo viewInfo) : UiViewBase(vie
 				return new UUIItem[2] { scrollItemByRoleId, scrollItemByRoleId };
 			}
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)96, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)96, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 		return null;
 	}
 

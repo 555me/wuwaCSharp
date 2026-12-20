@@ -11,7 +11,7 @@ public sealed class RogueWhiteCatLimitedRewardRequest : IMessage<RogueWhiteCatLi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 9;
+	public const int IndexFieldNumber = 13;
 
 	private int index_;
 
@@ -126,7 +126,7 @@ public sealed class RogueWhiteCatLimitedRewardRequest : IMessage<RogueWhiteCatLi
 	{
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueWhiteCatLimitedRewardRequest : IMessage<RogueWhiteCatLi
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

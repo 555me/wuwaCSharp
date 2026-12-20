@@ -22,7 +22,7 @@ public class LevelConditionCheckClientQuestNode : LevelConditionBase
 		//IL_0142: Invalid comparison between Unknown and I4
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		string limitParams = inConditionInfo.GetLimitParams("任务Id");
@@ -36,7 +36,7 @@ public class LevelConditionCheckClientQuestNode : LevelConditionBase
 		bool flag3 = int.TryParse(limitParams3, out result3);
 		if (!flag || !flag3 || !flag2)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不合法", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不合法", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		switch ((EQuestStepState)result3)
@@ -55,7 +55,7 @@ public class LevelConditionCheckClientQuestNode : LevelConditionBase
 			Quest quest2 = QuestNewModel.Instance.GetQuest(result);
 			if (quest2 == null)
 			{
-				Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "任务步骤条件检测：找不到进行中的任务", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "任务步骤条件检测：找不到进行中的任务", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 			BehaviorNodeBase node = quest2.GetNode(result2);

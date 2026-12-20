@@ -11,7 +11,7 @@ public sealed class AvoidBlockClientInitDoneRequest : IMessage<AvoidBlockClientI
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 3;
+	public const int TreeOwnerIdFieldNumber = 2;
 
 	private int treeOwnerId_;
 
@@ -19,7 +19,7 @@ public sealed class AvoidBlockClientInitDoneRequest : IMessage<AvoidBlockClientI
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 4;
+	public const int NodeIdFieldNumber = 14;
 
 	private int nodeId_;
 
@@ -180,18 +180,18 @@ public sealed class AvoidBlockClientInitDoneRequest : IMessage<AvoidBlockClientI
 	{
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TreeOwnerId);
-		}
-		if (NodeId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(NodeId);
 		}
 		if (TreeIncId != 0L)
 		{
 			output.WriteRawTag((byte)88);
 			output.WriteInt64(TreeIncId);
+		}
+		if (NodeId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(NodeId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class AvoidBlockClientInitDoneRequest : IMessage<AvoidBlockClientI
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 16u:
 				TreeOwnerId = input.ReadInt32();
-				break;
-			case 32u:
-				NodeId = input.ReadInt32();
 				break;
 			case 88u:
 				TreeIncId = input.ReadInt64();
+				break;
+			case 112u:
+				NodeId = input.ReadInt32();
 				break;
 			}
 		}

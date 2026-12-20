@@ -3,9 +3,9 @@ using Cysharp.Threading.Tasks;
 
 namespace CSharpScript.Game.Module.PhantomArena.Common.CardItem.Item;
 
-public class CommonGridCardItem<TItemData> : CommonBaseCardItem<TItemData>, IGridProxy<TItemData>
+public class CommonGridCardItem<TItemData> : CommonBaseCardItem<TItemData>, IGridProxy<TItemData>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<TItemData>, TItemData> ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

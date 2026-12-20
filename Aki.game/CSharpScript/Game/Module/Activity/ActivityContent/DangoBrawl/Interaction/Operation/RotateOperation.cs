@@ -148,7 +148,7 @@ public sealed class RotateOperation : IInteractionOperation
 				bool flag = result == EPlaceResult.Success;
 				if (!flag)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{tag} Commit 失败 uid={exitedEntry.Visual.SourceUid} result={result}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{tag} Commit 失败 uid={exitedEntry.Visual.SourceUid} result={result}", default(ReadOnlySpan<(string, object)>));
 				}
 				touch.ReleaseHoldingSourceView(exitedEntry.SourceView);
 				result2 = flag;
@@ -244,7 +244,7 @@ public sealed class RotateOperation : IInteractionOperation
 					RotateSeq++;
 					if (Touch == null)
 					{
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[Rotate.Dispatch]#{RotateSeq} TouchController 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[Rotate.Dispatch]#{RotateSeq} TouchController 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 					else
@@ -411,12 +411,12 @@ public sealed class RotateOperation : IInteractionOperation
 				InteractionPayload payLoad = interactionFsm.GetPayLoad();
 				if (payLoad == null)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{text} Holding GetHolding 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{text} Holding GetHolding 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else if (!(payLoad.Visual.DraggableItem?.MyItemData is DangoBrawlBackpackItemData dangoBrawlBackpackItemData) || dangoBrawlBackpackItemData.MyUid != uid)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{text} Holding primary not found in visual uid={uid}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{text} Holding primary not found in visual uid={uid}", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -424,7 +424,7 @@ public sealed class RotateOperation : IInteractionOperation
 					DangoBrawlBackpackData bagpackData = touch.Data.BagpackData;
 					if (bagpackData == null)
 					{
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{text} Holding BagpackData 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{text} Holding BagpackData 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 					else
@@ -438,7 +438,7 @@ public sealed class RotateOperation : IInteractionOperation
 						{
 							if (!RollbackItemsToLastAnchor(bagpackData, rotatePlan.Snapshots))
 							{
-								Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{text} Holding 回退 anchor 失败，保持悬浮 uid={uid}", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{text} Holding 回退 anchor 失败，保持悬浮 uid={uid}", default(ReadOnlySpan<(string, object)>));
 								List<RotatedItemSnapshot>.Enumerator enumerator = rotatePlan.Snapshots.GetEnumerator();
 								try
 								{
@@ -472,7 +472,7 @@ public sealed class RotateOperation : IInteractionOperation
 									}
 									goto IL_03bb;
 								}
-								Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{text} Holding ExitBlocking 失败 uid={uid}", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{text} Holding ExitBlocking 失败 uid={uid}", default(ReadOnlySpan<(string, object)>));
 								List<RotatedItemSnapshot>.Enumerator enumerator = rotatePlan.Snapshots.GetEnumerator();
 								try
 								{
@@ -619,7 +619,7 @@ public sealed class RotateOperation : IInteractionOperation
 				_003Cbag_003E5__3 = touch.Data.BagpackData;
 				if (_003Cbag_003E5__3 == null)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{_003Ctag_003E5__2} BagpackData 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{_003Ctag_003E5__2} BagpackData 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -627,7 +627,7 @@ public sealed class RotateOperation : IInteractionOperation
 					_003Citem_003E5__4 = _003Cbag_003E5__3.GetItem(uid);
 					if (_003Citem_003E5__4 == null)
 					{
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{_003Ctag_003E5__2} bag.GetItem({uid}) → null", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{_003Ctag_003E5__2} bag.GetItem({uid}) → null", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 					else
@@ -645,7 +645,7 @@ public sealed class RotateOperation : IInteractionOperation
 							}
 							goto IL_0204;
 						}
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{_003Ctag_003E5__2} Bag adapter 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{_003Ctag_003E5__2} Bag adapter 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 				}
@@ -654,7 +654,7 @@ public sealed class RotateOperation : IInteractionOperation
 				BuildResult result2 = val.GetResult();
 				if (result2 == null)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{_003Ctag_003E5__2} adapter.Build 失败 uid={uid}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{_003Ctag_003E5__2} adapter.Build 失败 uid={uid}", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -722,7 +722,7 @@ public sealed class RotateOperation : IInteractionOperation
 				bool flag = result3 == EPlaceResult.Success;
 				if (!flag)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{_003Ctag_003E5__2} Commit 失败 uid={uid} result={result3}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{_003Ctag_003E5__2} Commit 失败 uid={uid} result={result3}", default(ReadOnlySpan<(string, object)>));
 				}
 				result = flag;
 				end_IL_0007:;
@@ -814,7 +814,7 @@ public sealed class RotateOperation : IInteractionOperation
 				int configId = payLoad.Visual.ConfigId;
 				if (configId <= 0)
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{text} configId 无效，取消旋转 uid={payLoad.Visual.SourceUid}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{text} configId 无效，取消旋转 uid={payLoad.Visual.SourceUid}", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -850,7 +850,7 @@ public sealed class RotateOperation : IInteractionOperation
 							}
 							goto IL_03aa;
 						}
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{text} ExitBlocking 失败 uid={payLoad.Visual.SourceUid}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{text} ExitBlocking 失败 uid={payLoad.Visual.SourceUid}", default(ReadOnlySpan<(string, object)>));
 						touch.GetHighlight().Update(payLoad.Visual, payLoad.LastTarget);
 						result = false;
 					}
@@ -887,7 +887,7 @@ public sealed class RotateOperation : IInteractionOperation
 				defaultInterpolatedStringHandler.AppendFormatted((byte)value2 != 0);
 				defaultInterpolatedStringHandler.AppendLiteral(" uid=");
 				defaultInterpolatedStringHandler.AppendFormatted(payLoad?.Visual?.SourceUid);
-				instance.Warn((ELogModule)345, (ELogAuthor)107, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+				instance.Warn((ELogModule)348, (ELogAuthor)107, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 				result = false;
 				end_IL_0007:;
 			}
@@ -1026,7 +1026,7 @@ public sealed class RotateOperation : IInteractionOperation
 					}
 					goto IL_02f7;
 				}
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{Tag(EDragSourceKind.Bag)} DraggingVisual 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{Tag(EDragSourceKind.Bag)} DraggingVisual 为空 uid={uid}", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_0007;
 				IL_02f7:
@@ -1289,7 +1289,7 @@ public sealed class RotateOperation : IInteractionOperation
 		UUIItem val2 = visual.DraggableItem?.GetDraggableRootItem();
 		if (val == null || !((UnrealObject)val).IsValid() || val2 == null || !((UnrealObject)val2).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{Tag(visual.Source)} 视觉对齐失败 uid={visual.SourceUid} container={((val == null) ? "null" : "ok")} root={((val2 == null) ? "null" : "ok")}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{Tag(visual.Source)} 视觉对齐失败 uid={visual.SourceUid} container={((val == null) ? "null" : "ok")} root={((val2 == null) ? "null" : "ok")}", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1397,7 +1397,7 @@ public sealed class RotateOperation : IInteractionOperation
 			(PanelPos, EDangoBrawlRotate)? tuple = item.MyLastAnchor?.BagPos;
 			if (!tuple.HasValue)
 			{
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{Tag(EDragSourceKind.Bag)} Rollback uid={item.MyUid} 无 BagPos anchor", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{Tag(EDragSourceKind.Bag)} Rollback uid={item.MyUid} 无 BagPos anchor", default(ReadOnlySpan<(string, object)>));
 				foreach (DangoBrawlBackpackItemData item2 in list)
 				{
 					bag.RemoveItemData(item2.MyUid, emitEvent: false);
@@ -1408,7 +1408,7 @@ public sealed class RotateOperation : IInteractionOperation
 			item.MyRotation = tuple.Value.Item2;
 			if (!bag.AddItemData(item, emitEvent: false))
 			{
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"{Tag(EDragSourceKind.Bag)} Rollback uid={item.MyUid} AddItemData 失败 at [{tuple.Value.Item1.RowIndex},{tuple.Value.Item1.ColIndex}]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"{Tag(EDragSourceKind.Bag)} Rollback uid={item.MyUid} AddItemData 失败 at [{tuple.Value.Item1.RowIndex},{tuple.Value.Item1.ColIndex}]", default(ReadOnlySpan<(string, object)>));
 				foreach (DangoBrawlBackpackItemData item3 in list)
 				{
 					bag.RemoveItemData(item3.MyUid, emitEvent: false);

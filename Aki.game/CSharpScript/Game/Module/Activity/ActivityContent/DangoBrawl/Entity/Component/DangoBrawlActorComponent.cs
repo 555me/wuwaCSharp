@@ -103,7 +103,7 @@ public class DangoBrawlActorComponent : ActivityGameplayComponentBase<IDangoBraw
 		UAnimInstance val = ((mesh != null) ? mesh.GetAnimInstance() : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlActorComponent 获取 AnimInstance 失败：AnimInstance 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlActorComponent 获取 AnimInstance 失败：AnimInstance 为空", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return val;
@@ -141,7 +141,7 @@ public class DangoBrawlActorComponent : ActivityGameplayComponentBase<IDangoBraw
 		//IL_0327: Unknown result type (might be due to invalid IL or missing references)
 		if (IsDisposed)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlActorComponent 已 End，禁止 SpawnAsync", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlActorComponent 已 End，禁止 SpawnAsync", default(ReadOnlySpan<(string, object)>));
 			return UniTask.CompletedTask;
 		}
 		if (SpawnSource != null)
@@ -237,7 +237,7 @@ public class DangoBrawlActorComponent : ActivityGameplayComponentBase<IDangoBraw
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("positionTag", isSelf ? "Born_Player" : "Born_NPC");
-			instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlActorComponent 找不到出生点 Actor", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlActorComponent 找不到出生点 Actor", new ReadOnlySpan<(string, object)>(in reference));
 			FRotator val = new FRotator(0f, 0f, 0f);
 			FVectorDouble val2 = new FVectorDouble(0.0, 0.0, 0.0);
 			FVectorDouble val3 = new FVectorDouble(1.0, 1.0, 1.0);
@@ -267,7 +267,7 @@ public class DangoBrawlActorComponent : ActivityGameplayComponentBase<IDangoBraw
 			}
 			else if (loadedClass == null)
 			{
-				Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlActorComponent 加载蓝图失败", new ReadOnlySpan<(string, object)>(("actorClassPath", (object)actorClassPath)));
+				Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlActorComponent 加载蓝图失败", new ReadOnlySpan<(string, object)>(("actorClassPath", (object)actorClassPath)));
 				tcs.TrySetResult();
 			}
 			else
@@ -277,7 +277,7 @@ public class DangoBrawlActorComponent : ActivityGameplayComponentBase<IDangoBraw
 				dangoBrawlActorComponent.Actor = (ACharacter?)(object)((val5 is ACharacter) ? val5 : null);
 				if (Actor == null)
 				{
-					Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlActorComponent Spawn 失败", new ReadOnlySpan<(string, object)>(("actorClassPath", (object)actorClassPath)));
+					Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlActorComponent Spawn 失败", new ReadOnlySpan<(string, object)>(("actorClassPath", (object)actorClassPath)));
 					tcs.TrySetResult();
 				}
 				else
@@ -289,7 +289,7 @@ public class DangoBrawlActorComponent : ActivityGameplayComponentBase<IDangoBraw
 					}
 					if (string.IsNullOrEmpty(abpPath))
 					{
-						Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlActorComponent ABpPath 为空，蒙太奇将无法播放", new ReadOnlySpan<(string, object)>(("dangoId", (object)dangoId)));
+						Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlActorComponent ABpPath 为空，蒙太奇将无法播放", new ReadOnlySpan<(string, object)>(("dangoId", (object)dangoId)));
 						tcs.TrySetResult();
 					}
 					else
@@ -304,7 +304,7 @@ public class DangoBrawlActorComponent : ActivityGameplayComponentBase<IDangoBraw
 							}
 							else if (animClass == null)
 							{
-								Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "DangoBrawlActorComponent 加载动画蓝图失败", new ReadOnlySpan<(string, object)>(("abpPath", (object)abpPath)));
+								Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "DangoBrawlActorComponent 加载动画蓝图失败", new ReadOnlySpan<(string, object)>(("abpPath", (object)abpPath)));
 								tcs.TrySetResult();
 							}
 							else

@@ -15,16 +15,16 @@ public class BlackboardController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)23585, (Action<IMessage, CallbackStatus>)WorldBlackboardNotify);
-		Net.Instance.Register((ENotifyMessageId)17963, (Action<IMessage, CallbackStatus>)EntityBlackboardNotify);
+		Net.Instance.Register((ENotifyMessageId)29270, (Action<IMessage, CallbackStatus>)WorldBlackboardNotify);
+		Net.Instance.Register((ENotifyMessageId)17617, (Action<IMessage, CallbackStatus>)EntityBlackboardNotify);
 		EventSystem.Instance.Add(EEventName.RemoveCreatureDataComponentCache, (Delegate)new Action<int>(OnRemoveCreatureDataComponent));
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23585);
-		Net.Instance.UnRegister((ENotifyMessageId)17963);
+		Net.Instance.UnRegister((ENotifyMessageId)29270);
+		Net.Instance.UnRegister((ENotifyMessageId)17617);
 		EventSystem.Instance.Remove(EEventName.RemoveCreatureDataComponentCache, (Delegate)new Action<int>(OnRemoveCreatureDataComponent));
 		return true;
 	}
@@ -40,7 +40,7 @@ public class BlackboardController : ControllerBase
 		//IL_0006: Expected Obj, but got Unknown
 		WorldBlackboardRequest val = new WorldBlackboardRequest();
 		val.Params.AddRange((IEnumerable<BlackboardParam>)blackboardFields);
-		Net.Instance.Call((ERequestMessageId)22945, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21911, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -122,7 +122,7 @@ public class BlackboardController : ControllerBase
 		EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
 		if (entity == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.EntityBlackboardNotify] 不存在实体数据CreatureData。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)entityId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.EntityBlackboardNotify] 不存在实体数据CreatureData。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)entityId)));
 			return;
 		}
 		WorldEntity? entity2 = entity.Entity;

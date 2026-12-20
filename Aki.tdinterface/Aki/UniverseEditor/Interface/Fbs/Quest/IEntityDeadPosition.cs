@@ -61,11 +61,6 @@ public struct IEntityDeadPosition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityDeadPosition GetRootAsIEntityDeadPosition(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityDeadPosition(_bb, default);
@@ -122,101 +117,5 @@ public struct IEntityDeadPosition : IFlatbufferObject
 	public ISystemVarRef VarAsISystemVarRef()
 	{
 		return this.Var<ISystemVarRef>().Value;
-	}
-
-	public static Offset<IEntityDeadPosition> CreateIEntityDeadPosition(FlatBufferBuilder builder, int EntityId = 0, TVarRef Var_type = TVarRef.NONE, int VarOffset = 0, bool IsIgnoreRot = false, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddVar(builder, VarOffset);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		AddIsIgnoreRot(builder, IsIgnoreRot);
-		AddVarType(builder, Var_type);
-		return EndIEntityDeadPosition(builder);
-	}
-
-	public static void StartIEntityDeadPosition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddVarType(FlatBufferBuilder builder, TVarRef varType)
-	{
-		builder.AddByte(1, (byte)varType, (byte)0);
-	}
-
-	public static void AddVar(FlatBufferBuilder builder, int varOffset)
-	{
-		builder.AddOffset(2, varOffset, 0);
-	}
-
-	public static void AddIsIgnoreRot(FlatBufferBuilder builder, bool isIgnoreRot)
-	{
-		builder.AddBool(3, isIgnoreRot, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IEntityDeadPosition> EndIEntityDeadPosition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityDeadPosition>(builder.EndTable());
-	}
-
-	public IEntityDeadPositionT UnPack()
-	{
-		IEntityDeadPositionT entityDeadPositionT = new IEntityDeadPositionT();
-		UnPackTo(entityDeadPositionT);
-		return entityDeadPositionT;
-	}
-
-	public void UnPackTo(IEntityDeadPositionT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.Var = new TVarRefUnion();
-		_o.Var.Type = VarType;
-		switch (VarType)
-		{
-		case TVarRef.IConstVarRef:
-			_o.Var.Value = (this.Var<IConstVarRef>().HasValue ? this.Var<IConstVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IGlobalVarRef:
-			_o.Var.Value = (this.Var<IGlobalVarRef>().HasValue ? this.Var<IGlobalVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IOtherVarRef:
-			_o.Var.Value = (this.Var<IOtherVarRef>().HasValue ? this.Var<IOtherVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISelfVarRef:
-			_o.Var.Value = (this.Var<ISelfVarRef>().HasValue ? this.Var<ISelfVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISystemVarRef:
-			_o.Var.Value = (this.Var<ISystemVarRef>().HasValue ? this.Var<ISystemVarRef>().Value.UnPack() : null);
-			break;
-		}
-		_o.IsIgnoreRot = IsIgnoreRot;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IEntityDeadPosition> Pack(FlatBufferBuilder builder, IEntityDeadPositionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TVarRef var_type = ((_o.Var != null) ? _o.Var.Type : TVarRef.NONE);
-		int varOffset = ((_o.Var != null) ? TVarRefUnion.Pack(builder, _o.Var) : 0);
-		return CreateIEntityDeadPosition(builder, _o.EntityId, var_type, varOffset, _o.IsIgnoreRot, _o.NullMask);
 	}
 }

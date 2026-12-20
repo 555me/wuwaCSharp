@@ -17,7 +17,7 @@ public class MenuBaseConfig : ConfigBase
 		{
 			return configList;
 		}
-		Log.Instance.Error((ELogModule)126, (ELogAuthor)65, "没有基础配置文件，请检查配置表是否缺失", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)129, (ELogAuthor)65, "没有基础配置文件，请检查配置表是否缺失", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 
@@ -39,7 +39,7 @@ public class MenuBaseConfig : ConfigBase
 				return dictionary;
 			}
 		}
-		Log.Instance.Error((ELogModule)126, (ELogAuthor)65, "没有对应的主类型基础配置，请检查配置表是否缺失", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)129, (ELogAuthor)65, "没有对应的主类型基础配置，请检查配置表是否缺失", default(ReadOnlySpan<(string, object)>));
 		return null;
 	}
 

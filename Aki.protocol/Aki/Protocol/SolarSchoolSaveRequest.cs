@@ -11,7 +11,7 @@ public sealed class SolarSchoolSaveRequest : IMessage<SolarSchoolSaveRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 15;
 
 	private int activityId_;
 
@@ -19,11 +19,11 @@ public sealed class SolarSchoolSaveRequest : IMessage<SolarSchoolSaveRequest>, I
 
 	private SolarSchoolSavePb savePb_;
 
-	public const int ReasonFieldNumber = 7;
+	public const int ReasonFieldNumber = 14;
 
 	private SolarSchoolSaveReason reason_;
 
-	public const int LoadSourceSlotIdFieldNumber = 13;
+	public const int LoadSourceSlotIdFieldNumber = 9;
 
 	private int loadSourceSlotId_;
 
@@ -210,20 +210,20 @@ public sealed class SolarSchoolSaveRequest : IMessage<SolarSchoolSaveRequest>, I
 			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)SavePb);
 		}
+		if (LoadSourceSlotId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(LoadSourceSlotId);
+		}
 		if (Reason != SolarSchoolSaveReason.SolarSchoolReasonManual)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)Reason);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ActivityId);
-		}
-		if (LoadSourceSlotId != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(LoadSourceSlotId);
 		}
 		if (_unknownFields != null)
 		{
@@ -316,14 +316,14 @@ public sealed class SolarSchoolSaveRequest : IMessage<SolarSchoolSaveRequest>, I
 				}
 				input.ReadMessage((IMessage)(object)SavePb);
 				break;
-			case 56u:
+			case 72u:
+				LoadSourceSlotId = input.ReadInt32();
+				break;
+			case 112u:
 				Reason = (SolarSchoolSaveReason)input.ReadEnum();
 				break;
-			case 64u:
+			case 120u:
 				ActivityId = input.ReadInt32();
-				break;
-			case 104u:
-				LoadSourceSlotId = input.ReadInt32();
 				break;
 			}
 		}

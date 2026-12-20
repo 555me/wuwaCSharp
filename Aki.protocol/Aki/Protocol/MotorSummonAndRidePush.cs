@@ -11,7 +11,7 @@ public sealed class MotorSummonAndRidePush : IMessage<MotorSummonAndRidePush>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
@@ -19,7 +19,7 @@ public sealed class MotorSummonAndRidePush : IMessage<MotorSummonAndRidePush>, I
 
 	private long vehicleIncId_;
 
-	public const int TransformFieldNumber = 8;
+	public const int TransformFieldNumber = 4;
 
 	private Transform transform_;
 
@@ -180,7 +180,7 @@ public sealed class MotorSummonAndRidePush : IMessage<MotorSummonAndRidePush>, I
 	{
 		if (transform_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Transform);
 		}
 		if (VehicleIncId != 0L)
@@ -190,7 +190,7 @@ public sealed class MotorSummonAndRidePush : IMessage<MotorSummonAndRidePush>, I
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -269,7 +269,7 @@ public sealed class MotorSummonAndRidePush : IMessage<MotorSummonAndRidePush>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 34u:
 				if (transform_ == null)
 				{
 					Transform = new Transform();
@@ -279,7 +279,7 @@ public sealed class MotorSummonAndRidePush : IMessage<MotorSummonAndRidePush>, I
 			case 80u:
 				VehicleIncId = input.ReadInt64();
 				break;
-			case 104u:
+			case 96u:
 				EntityId = input.ReadInt64();
 				break;
 			}

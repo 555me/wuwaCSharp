@@ -11,15 +11,15 @@ public sealed class PbOverRoleResponse : IMessage<PbOverRoleResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 9;
+	public const int CodeFieldNumber = 12;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 6;
+	public const int RoleIdFieldNumber = 2;
 
 	private int roleId_;
 
-	public const int BreakthroughFieldNumber = 1;
+	public const int BreakthroughFieldNumber = 5;
 
 	private int breakthrough_;
 
@@ -178,19 +178,19 @@ public sealed class PbOverRoleResponse : IMessage<PbOverRoleResponse>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Breakthrough != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Breakthrough);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RoleId);
+		}
+		if (Breakthrough != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(Breakthrough);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class PbOverRoleResponse : IMessage<PbOverRoleResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Breakthrough = input.ReadInt32();
-				break;
-			case 48u:
+			case 16u:
 				RoleId = input.ReadInt32();
 				break;
-			case 72u:
+			case 40u:
+				Breakthrough = input.ReadInt32();
+				break;
+			case 96u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

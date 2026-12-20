@@ -42,20 +42,20 @@ public class InputAxisBinding
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
 		AxisName = config.AxisName;
 		Config = config;
 		AxisMapping value = Config.Value;
 		AxisMappingType = (EAxisMappingType)value.AxisType;
-		CurrentBindingType = (EInputBindingType)config.ExclusiveType;
-		LastBindingType = (EInputBindingType)config.ExclusiveType;
+		CurrentBindingType = (EInputBindingType)NoLinq.FirstOrDefault<int>((IEnumerable<int>)config.GetExclusiveTypeListArray());
+		LastBindingType = CurrentBindingType;
 		DicIntInt value2;
 		for (int i = 0; i < config.KeyboardVersionMapLength; i++)
 		{
@@ -372,7 +372,7 @@ public class InputAxisBinding
 		return array;
 	}
 
-	public void SwitchKeysByBindingType(EInputBindingType bindingType)
+	public void SwitchKeysByBindingType(EInputBindingType bindingType, bool allowDiff)
 	{
 		Dictionary<string, float> value = null;
 		if (!PcKeysToBindingTypeMap.TryGetValue(bindingType, out value))
@@ -399,12 +399,46 @@ public class InputAxisBinding
 				dictionary[item2.Key] = item2.Value;
 			}
 		}
-		if (dictionary.Count > 0)
+		if (dictionary.Count <= 0)
+		{
+			return;
+		}
+		if (allowDiff && AxisKeyScaleMapsEqual(dictionary, KeyNameListToBindingTypeMap.GetValueOrDefault(CurrentBindingType)))
+		{
+			InputSettings.Instance.SetAxisMappingWithoutInputSettings(AxisName, dictionary, bindingType);
+			KeyNameListToBindingTypeMap[bindingType] = dictionary;
+			CurrentBindingType = bindingType;
+			LastBindingType = bindingType;
+			List<string> list = new List<string>(dictionary.Count);
+			foreach (string key in dictionary.Keys)
+			{
+				list.Add(key);
+			}
+			KeyNameList = list;
+			RefreshKeyList();
+		}
+		else
 		{
 			CurrentBindingType = bindingType;
 			SetKeys(dictionary, bindingType);
 			LastBindingType = CurrentBindingType;
 		}
+	}
+
+	private static bool AxisKeyScaleMapsEqual(Dictionary<string, float> a, Dictionary<string, float>? b)
+	{
+		if (b == null || a.Count != b.Count)
+		{
+			return false;
+		}
+		foreach (KeyValuePair<string, float> item in a)
+		{
+			if (!b.TryGetValue(item.Key, out var value) || value != item.Value)
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public void SetKeys(Dictionary<string, float> keyScaleMap, EInputBindingType bindingType)
@@ -529,23 +563,24 @@ public class InputAxisBinding
 
 	public void ResetKeyStateToConfigBaseline()
 	{
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		PcKeys.Clear();
 		GamepadKeys.Clear();
 		KeyNameList.Clear();
 		KeyNameListToBindingTypeMap.Clear();
 		PcKeysToBindingTypeMap.Clear();
 		GamepadKeysToBindingTypeMap.Clear();
+		Nullable config = Config;
 		int currentBindingType;
-		if (!Config.HasValue)
+		if (config.HasValue)
 		{
-			currentBindingType = 0;
+			AxisMapping valueOrDefault = config.GetValueOrDefault();
+			currentBindingType = NoLinq.FirstOrDefault<int>((IEnumerable<int>)valueOrDefault.GetExclusiveTypeListArray());
 		}
 		else
 		{
-			AxisMapping value = Config.Value;
-			currentBindingType = value.ExclusiveType;
+			currentBindingType = 0;
 		}
 		CurrentBindingType = (EInputBindingType)currentBindingType;
 		LastBindingType = CurrentBindingType;

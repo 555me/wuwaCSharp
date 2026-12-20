@@ -8,11 +8,6 @@ public struct IClaimDungeonReward : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClaimDungeonReward GetRootAsIClaimDungeonReward(ByteBuffer _bb)
 	{
 		return GetRootAsIClaimDungeonReward(_bb, default);
@@ -34,40 +29,5 @@ public struct IClaimDungeonReward : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIClaimDungeonReward(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IClaimDungeonReward> EndIClaimDungeonReward(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClaimDungeonReward>(builder.EndTable());
-	}
-
-	public IClaimDungeonRewardT UnPack()
-	{
-		IClaimDungeonRewardT claimDungeonRewardT = new IClaimDungeonRewardT();
-		UnPackTo(claimDungeonRewardT);
-		return claimDungeonRewardT;
-	}
-
-	public void UnPackTo(IClaimDungeonRewardT _o)
-	{
-	}
-
-	public static Offset<IClaimDungeonReward> Pack(FlatBufferBuilder builder, IClaimDungeonRewardT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIClaimDungeonReward(builder);
-		return EndIClaimDungeonReward(builder);
 	}
 }

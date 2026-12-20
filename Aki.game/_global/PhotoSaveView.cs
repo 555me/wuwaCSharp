@@ -18,7 +18,6 @@ using CSharpScript.Launcher.Platform;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 {
@@ -63,11 +62,12 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		SubViewRoot,
 		ExternalTexture,
 		GachaSwitchLayout,
-		GachaSwitchItem
+		GachaSwitchItem,
+		TransitionTexture
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass39_0
+	private sealed class _003C_003Ec__DisplayClass43_0
 	{
 		public PhotoSaveView _003C_003E4__this;
 
@@ -81,7 +81,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFinishPs5PhotoNextFrameAsync_003Ed__79 : IAsyncStateMachine
+	private struct _003CFinishPs5PhotoNextFrameAsync_003Ed__87 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -115,7 +115,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFinishPs5PhotoNextFrameAsync_003Ed__79>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFinishPs5PhotoNextFrameAsync_003Ed__87>(ref val2, ref this);
 						return;
 					}
 				}
@@ -163,7 +163,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitChallengeRecordShareView_003Ed__45 : IAsyncStateMachine
+	private struct _003CInitChallengeRecordShareView_003Ed__49 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -202,7 +202,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitChallengeRecordShareView_003Ed__45>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitChallengeRecordShareView_003Ed__49>(ref val2, ref this);
 						return;
 					}
 				}
@@ -246,7 +246,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitFragmentMemorySubView_003Ed__41 : IAsyncStateMachine
+	private struct _003CInitFragmentMemorySubView_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -285,7 +285,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitFragmentMemorySubView_003Ed__41>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitFragmentMemorySubView_003Ed__45>(ref val2, ref this);
 						return;
 					}
 				}
@@ -329,7 +329,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitHandBookPhotoShareView_003Ed__46 : IAsyncStateMachine
+	private struct _003CInitHandBookPhotoShareView_003Ed__50 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -368,7 +368,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitHandBookPhotoShareView_003Ed__46>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitHandBookPhotoShareView_003Ed__50>(ref val2, ref this);
 						return;
 					}
 				}
@@ -412,7 +412,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitRoleSkinSubView_003Ed__42 : IAsyncStateMachine
+	private struct _003CInitRoleSkinSubView_003Ed__46 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -451,7 +451,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitRoleSkinSubView_003Ed__42>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitRoleSkinSubView_003Ed__46>(ref val2, ref this);
 						return;
 					}
 				}
@@ -495,7 +495,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitSpring25SubView_003Ed__49 : IAsyncStateMachine
+	private struct _003CInitSpring25SubView_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -534,7 +534,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitSpring25SubView_003Ed__49>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitSpring25SubView_003Ed__53>(ref val2, ref this);
 						return;
 					}
 				}
@@ -578,7 +578,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitTowerVariationShareView_003Ed__47 : IAsyncStateMachine
+	private struct _003CInitTowerVariationShareView_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -614,7 +614,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitTowerVariationShareView_003Ed__47>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitTowerVariationShareView_003Ed__51>(ref val2, ref this);
 						return;
 					}
 				}
@@ -658,7 +658,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitVersionPreheatSubView_003Ed__48 : IAsyncStateMachine
+	private struct _003CInitVersionPreheatSubView_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -697,7 +697,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitVersionPreheatSubView_003Ed__48>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitVersionPreheatSubView_003Ed__52>(ref val2, ref this);
 						return;
 					}
 				}
@@ -741,7 +741,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitWheelTowerSettlementShareView_003Ed__43 : IAsyncStateMachine
+	private struct _003CInitWheelTowerSettlementShareView_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -780,7 +780,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitWheelTowerSettlementShareView_003Ed__43>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitWheelTowerSettlementShareView_003Ed__47>(ref val2, ref this);
 						return;
 					}
 				}
@@ -824,7 +824,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitWheelTowerTotalScoreView_003Ed__44 : IAsyncStateMachine
+	private struct _003CInitWheelTowerTotalScoreView_003Ed__48 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -860,7 +860,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitWheelTowerTotalScoreView_003Ed__44>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitWheelTowerTotalScoreView_003Ed__48>(ref val2, ref this);
 						return;
 					}
 				}
@@ -904,7 +904,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnAfterShowPrepareFullScreenAsync_003Ed__63 : IAsyncStateMachine
+	private struct _003COnAfterShowPrepareFullScreenAsync_003Ed__67 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -967,7 +967,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnAfterShowPrepareFullScreenAsync_003Ed__63>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnAfterShowPrepareFullScreenAsync_003Ed__67>(ref val, ref this);
 						return;
 					}
 					goto IL_007b;
@@ -1002,7 +1002,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnAfterShowPrepareFullScreenAsync_003Ed__63>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnAfterShowPrepareFullScreenAsync_003Ed__67>(ref val, ref this);
 						return;
 					}
 					goto IL_013f;
@@ -1014,7 +1014,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnAfterShowPrepareFullScreenAsync_003Ed__63>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnAfterShowPrepareFullScreenAsync_003Ed__67>(ref val, ref this);
 						return;
 					}
 					goto IL_00da;
@@ -1026,7 +1026,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnAfterShowPrepareFullScreenAsync_003Ed__63>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnAfterShowPrepareFullScreenAsync_003Ed__67>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1066,7 +1066,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__32 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1082,57 +1082,72 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 		private void MoveNext()
 		{
-			//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0304: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0301: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0309: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0481: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0489: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0355: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0375: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0486: Unknown result type (might be due to invalid IL or missing references)
+			//IL_048e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0646: Unknown result type (might be due to invalid IL or missing references)
+			//IL_064b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0653: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0331: Unknown result type (might be due to invalid IL or missing references)
+			//IL_035a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_043e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0501: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0443: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0447: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0448: Unknown result type (might be due to invalid IL or missing references)
 			//IL_044c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_042e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_040e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0461: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0463: Unknown result type (might be due to invalid IL or missing references)
-			//IL_051b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_051f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0235: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0287: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0451: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0433: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0413: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0520: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0524: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0466: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0468: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0263: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0608: Unknown result type (might be due to invalid IL or missing references)
+			//IL_060d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0611: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0616: Unknown result type (might be due to invalid IL or missing references)
+			//IL_062b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_062d: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PhotoSaveView photoSaveView = _003C_003E4__this;
 			try
 			{
-				Awaiter val;
 				UniTask val2;
-				if (num != 0)
+				Awaiter val;
+				UTexture2D externalTexture;
+				EToggleState val3;
+				EChildType name;
+				UUIExtendToggle? extendToggle;
+				UUIItem? item2;
+				UUIItem? item3;
+				UUIItem? item4;
+				UUIButtonComponent? button;
+				UUITexture texture;
+				switch (num)
 				{
-					if (num == 1)
-					{
-						val = _003C_003Eu__1;
-						_003C_003Eu__1 = default;
-						num = (_003C_003E1__state = -1);
-						goto IL_0498;
-					}
+				default:
+				{
 					UUIItem? item = photoSaveView.GetItem(7);
 					if (item != null)
 					{
@@ -1186,103 +1201,159 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						_003Cpromises_003E5__3.Add(photoSaveView.InitRoleSkinSubView(_003Cparam_003E5__2.RoleSkinData));
 					}
-					if (_003Cparam_003E5__2.VersionPreheat == null)
+					if (_003Cparam_003E5__2.VersionPreheat != null)
 					{
-						goto IL_0336;
+						val2 = photoSaveView.SetTextureAsync(_003Cparam_003E5__2.VersionPreheat.PhotoPath, photoSaveView.GetTexture(0));
+						val = val2.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__36>(ref val, ref this);
+							return;
+						}
+						goto IL_0318;
 					}
-					val2 = photoSaveView.SetTextureAsync(_003Cparam_003E5__2.VersionPreheat.PhotoPath, photoSaveView.GetTexture(0));
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__32>(ref val, ref this);
-						return;
-					}
+					goto IL_033b;
 				}
-				else
-				{
+				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
+					goto IL_0318;
+				case 1:
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_049d;
+				case 2:
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0662;
+					}
+					IL_033b:
+					if (_003Cparam_003E5__2.Spring25Data != null)
+					{
+						_003Cpromises_003E5__3.Add(photoSaveView.InitSpring25SubView(_003Cparam_003E5__2.Spring25Data));
+					}
+					if (_003Cparam_003E5__2.ShareId == 11)
+					{
+						_003Cpromises_003E5__3.Add(photoSaveView.InitWheelTowerTotalScoreView());
+					}
+					if (_003Cparam_003E5__2.ShareId == 13 && _003Cparam_003E5__2.ShipTowerRecordShareData != null)
+					{
+						_003Cpromises_003E5__3.Add(photoSaveView.InitChallengeRecordShareView(_003Cparam_003E5__2.ShipTowerRecordShareData));
+					}
+					if (_003Cparam_003E5__2.WheelTowerSettlementViewData != null)
+					{
+						_003Cpromises_003E5__3.Add(photoSaveView.InitWheelTowerSettlementShareView(_003Cparam_003E5__2.WheelTowerSettlementViewData));
+					}
+					if (_003Cparam_003E5__2.ShareId == 15 && _003Cparam_003E5__2.HandBookPhotoData != null)
+					{
+						_003Cpromises_003E5__3.Add(photoSaveView.InitHandBookPhotoShareView(_003Cparam_003E5__2.HandBookPhotoData));
+					}
+					if (_003Cparam_003E5__2.ShareId == 14)
+					{
+						_003Cpromises_003E5__3.Add(photoSaveView.InitTowerVariationShareView());
+					}
+					val2 = UniTask.WhenAll((IEnumerable<UniTask>)_003Cpromises_003E5__3);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__36>(ref val, ref this);
+						return;
+					}
+					goto IL_049d;
+					IL_0318:
+					val.GetResult();
+					_003Cpromises_003E5__3.Add(photoSaveView.InitVersionPreheatSubView(_003Cparam_003E5__2.VersionPreheat));
+					goto IL_033b;
+					IL_0662:
+					val.GetResult();
+					break;
+					IL_049d:
+					val.GetResult();
+					externalTexture = _003Cparam_003E5__2.ExternalTexture;
+					if (externalTexture != null && ((UnrealObject)externalTexture).IsValid())
+					{
+						((UUIItem)photoSaveView.GetTexture(37)).SetUIActive(true);
+						((UUITextureBase)photoSaveView.GetTexture(37)).SetTexture((UTexture)(object)externalTexture);
+					}
+					else
+					{
+						((UUIItem)photoSaveView.GetTexture(37)).SetUIActive(false);
+					}
+					photoSaveView.IsShowPlayerName = LocalStorage.GetGlobal(ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, defaultValue: true);
+					val3 = (EToggleState)(photoSaveView.IsShowPlayerName ? 1 : 0);
+					name = (photoSaveView.IsPhoto ? EChildType.PersonalInfoTogglePhoto : EChildType.PersonalInfoToggleLandscape);
+					extendToggle = photoSaveView.GetExtendToggle((int)name);
+					if (extendToggle != null)
+					{
+						extendToggle.SetToggleState(val3, false, false, false);
+					}
+					if (_003Cparam_003E5__2.Spring25Data != null)
+					{
+						photoSaveView.RefreshPhotoPanelByUiDirectly();
+					}
+					else if (photoSaveView.IsPhoto)
+					{
+						photoSaveView.RefreshPhotoPanel();
+					}
+					else
+					{
+						photoSaveView.RefreshLandscapePanel(_003Cparam_003E5__2.HandBookPhotoData);
+					}
+					photoSaveView.RefreshFirstShare();
+					photoSaveView.TransitionImagePath = PhotographController.Instance.GetTransitionBackgroundImagePath();
+					if (string.IsNullOrEmpty(photoSaveView.TransitionImagePath))
+					{
+						break;
+					}
+					BlackScreenFadeController.Instance.PrepareTransitionImage(photoSaveView.TransitionImagePath);
+					item2 = photoSaveView.GetItem(14);
+					if (item2 != null)
+					{
+						item2.SetUIActive(false);
+					}
+					item3 = photoSaveView.GetItem(7);
+					if (item3 != null)
+					{
+						item3.SetUIActive(false);
+					}
+					item4 = photoSaveView.GetItem(4);
+					if (item4 != null)
+					{
+						item4.SetUIActive(false);
+					}
+					button = photoSaveView.GetButton(2);
+					if (button != null)
+					{
+						((ULGUIBehaviour)button).RootUIComp.Get().SetUIActive(false);
+					}
+					texture = photoSaveView.GetTexture(40);
+					if (texture == null)
+					{
+						break;
+					}
+					val2 = photoSaveView.SetTextureAsync(photoSaveView.TransitionImagePath, texture);
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 2);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__36>(ref val, ref this);
+						return;
+					}
+					goto IL_0662;
 				}
-				val.GetResult();
-				_003Cpromises_003E5__3.Add(photoSaveView.InitVersionPreheatSubView(_003Cparam_003E5__2.VersionPreheat));
-				goto IL_0336;
-				IL_0498:
-				val.GetResult();
-				UTexture2D externalTexture = _003Cparam_003E5__2.ExternalTexture;
-				if (externalTexture != null && ((UnrealObject)externalTexture).IsValid())
-				{
-					((UUIItem)photoSaveView.GetTexture(37)).SetUIActive(true);
-					((UUITextureBase)photoSaveView.GetTexture(37)).SetTexture((UTexture)(object)externalTexture);
-				}
-				else
-				{
-					((UUIItem)photoSaveView.GetTexture(37)).SetUIActive(false);
-				}
-				photoSaveView.IsShowPlayerName = LocalStorage.GetGlobal(ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, defaultValue: true);
-				EToggleState val3 = (EToggleState)(photoSaveView.IsShowPlayerName ? 1 : 0);
-				EChildType name = (photoSaveView.IsPhoto ? EChildType.PersonalInfoTogglePhoto : EChildType.PersonalInfoToggleLandscape);
-				UUIExtendToggle? extendToggle = photoSaveView.GetExtendToggle((int)name);
-				if (extendToggle != null)
-				{
-					extendToggle.SetToggleState(val3, false, false, false);
-				}
-				if (_003Cparam_003E5__2.Spring25Data != null)
-				{
-					photoSaveView.RefreshPhotoPanelByUiDirectly();
-				}
-				else if (photoSaveView.IsPhoto)
-				{
-					photoSaveView.RefreshPhotoPanel();
-				}
-				else
-				{
-					photoSaveView.RefreshLandscapePanel(_003Cparam_003E5__2.HandBookPhotoData);
-				}
-				photoSaveView.RefreshFirstShare();
 				if (_003Cparam_003E5__2.ScreenShot)
 				{
 					UKuroRenderingRuntimeBPPluginBPLibrary.GetSceneColorShotNow();
 				}
-				goto end_IL_000e;
-				IL_0336:
-				if (_003Cparam_003E5__2.Spring25Data != null)
-				{
-					_003Cpromises_003E5__3.Add(photoSaveView.InitSpring25SubView(_003Cparam_003E5__2.Spring25Data));
-				}
-				if (_003Cparam_003E5__2.ShareId == 11)
-				{
-					_003Cpromises_003E5__3.Add(photoSaveView.InitWheelTowerTotalScoreView());
-				}
-				if (_003Cparam_003E5__2.ShareId == 13 && _003Cparam_003E5__2.ShipTowerRecordShareData != null)
-				{
-					_003Cpromises_003E5__3.Add(photoSaveView.InitChallengeRecordShareView(_003Cparam_003E5__2.ShipTowerRecordShareData));
-				}
-				if (_003Cparam_003E5__2.WheelTowerSettlementViewData != null)
-				{
-					_003Cpromises_003E5__3.Add(photoSaveView.InitWheelTowerSettlementShareView(_003Cparam_003E5__2.WheelTowerSettlementViewData));
-				}
-				if (_003Cparam_003E5__2.ShareId == 15 && _003Cparam_003E5__2.HandBookPhotoData != null)
-				{
-					_003Cpromises_003E5__3.Add(photoSaveView.InitHandBookPhotoShareView(_003Cparam_003E5__2.HandBookPhotoData));
-				}
-				if (_003Cparam_003E5__2.ShareId == 14)
-				{
-					_003Cpromises_003E5__3.Add(photoSaveView.InitTowerVariationShareView());
-				}
-				val2 = UniTask.WhenAll((IEnumerable<UniTask>)_003Cpromises_003E5__3);
-				val = val2.GetAwaiter();
-				if (!val.IsCompleted)
-				{
-					num = (_003C_003E1__state = 1);
-					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__32>(ref val, ref this);
-					return;
-				}
-				goto IL_0498;
-				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -1319,7 +1390,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrepareScreenShotAsync_003Ed__91 : IAsyncStateMachine
+	private struct _003CPrepareScreenShotAsync_003Ed__99 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1359,7 +1430,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CPrepareScreenShotAsync_003Ed__91>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CPrepareScreenShotAsync_003Ed__99>(ref val, ref this);
 						return;
 					}
 				}
@@ -1402,7 +1473,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshGachaView_003Ed__37 : IAsyncStateMachine
+	private struct _003CRefreshGachaView_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1460,7 +1531,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaView_003Ed__37>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaView_003Ed__41>(ref val, ref this);
 						return;
 					}
 				}
@@ -1481,7 +1552,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaView_003Ed__37>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshGachaView_003Ed__41>(ref val, ref this);
 						return;
 					}
 					goto IL_013f;
@@ -1522,7 +1593,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshOneGachaView_003Ed__38 : IAsyncStateMachine
+	private struct _003CRefreshOneGachaView_003Ed__42 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1561,7 +1632,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshOneGachaView_003Ed__38>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshOneGachaView_003Ed__42>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1605,7 +1676,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshTenGachaView_003Ed__39 : IAsyncStateMachine
+	private struct _003CRefreshTenGachaView_003Ed__43 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1615,7 +1686,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 		public IReadOnlyList<GachaResult> gachaInfos;
 
-		private _003C_003Ec__DisplayClass39_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass43_0 _003C_003E8__1;
 
 		private IReadOnlyList<GachaResult> _003CsortGachaInfos_003E5__2;
 
@@ -1645,7 +1716,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass39_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass43_0();
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					_003CsortGachaInfos_003E5__2 = photoSaveView.GetSortTenGachaInfos(gachaInfos);
 					photoSaveView.SetGachaExtraType(isSingle: false, _003CsortGachaInfos_003E5__2[0]);
@@ -1663,7 +1734,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTenGachaView_003Ed__39>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTenGachaView_003Ed__43>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1766,7 +1837,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitForNextTick_003Ed__90 : IAsyncStateMachine
+	private struct _003CWaitForNextTick_003Ed__98 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1797,7 +1868,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForNextTick_003Ed__90>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForNextTick_003Ed__98>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1896,6 +1967,14 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private Action? RestoreCaptureUi;
 
+	private const string SHUTTER_CLOSED_EVENT = "Sequence_ShutterClosed";
+
+	private const string TRANSITION_SHOT_SEQUENCE = "ScreenAnnaShot";
+
+	private string? TransitionImagePath;
+
+	private bool IsTransitionImageOpened;
+
 	protected override void OnRegisterComponent()
 	{
 		ComponentRegisterInfos = new List<(int, Type)>
@@ -1938,7 +2017,8 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			(35, typeof(UUIExtendToggle)),
 			(36, typeof(UUIItem)),
 			(37, typeof(UUITexture)),
-			(38, typeof(UUIVerticalLayout))
+			(38, typeof(UUIVerticalLayout)),
+			(40, typeof(UUITexture))
 		};
 		BtnBindInfo = new List<(int, Delegate)>
 		{
@@ -1950,17 +2030,17 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__32))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__36))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__32 obj = default;
+		_003COnBeforeStartAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2012,48 +2092,48 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ShareReportExtraType = shareReportExtraType;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshGachaView_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CRefreshGachaView_003Ed__41))]
 	private UniTask RefreshGachaView(IReadOnlyList<GachaResult> gachaInfos)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshGachaView_003Ed__37 obj = default;
+		_003CRefreshGachaView_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.gachaInfos = gachaInfos;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshGachaView_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshGachaView_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshOneGachaView_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CRefreshOneGachaView_003Ed__42))]
 	private UniTask RefreshOneGachaView(GachaResult? gachaInfo)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshOneGachaView_003Ed__38 obj = default;
+		_003CRefreshOneGachaView_003Ed__42 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.gachaInfo = gachaInfo;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshOneGachaView_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshOneGachaView_003Ed__42>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshTenGachaView_003Ed__39))]
+	[AsyncStateMachine(typeof(_003CRefreshTenGachaView_003Ed__43))]
 	private UniTask RefreshTenGachaView(IReadOnlyList<GachaResult> gachaInfos)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshTenGachaView_003Ed__39 obj = default;
+		_003CRefreshTenGachaView_003Ed__43 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.gachaInfos = gachaInfos;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshTenGachaView_003Ed__39>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshTenGachaView_003Ed__43>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2089,136 +2169,136 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInitFragmentMemorySubView_003Ed__41))]
+	[AsyncStateMachine(typeof(_003CInitFragmentMemorySubView_003Ed__45))]
 	private UniTask InitFragmentMemorySubView(FragmentMemoryCollectData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitFragmentMemorySubView_003Ed__41 obj = default;
+		_003CInitFragmentMemorySubView_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitFragmentMemorySubView_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitFragmentMemorySubView_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitRoleSkinSubView_003Ed__42))]
+	[AsyncStateMachine(typeof(_003CInitRoleSkinSubView_003Ed__46))]
 	private UniTask InitRoleSkinSubView(RoleSkinData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitRoleSkinSubView_003Ed__42 obj = default;
+		_003CInitRoleSkinSubView_003Ed__46 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitRoleSkinSubView_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitRoleSkinSubView_003Ed__46>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitWheelTowerSettlementShareView_003Ed__43))]
+	[AsyncStateMachine(typeof(_003CInitWheelTowerSettlementShareView_003Ed__47))]
 	private UniTask InitWheelTowerSettlementShareView(IWheelTowerSettlementViewData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitWheelTowerSettlementShareView_003Ed__43 obj = default;
+		_003CInitWheelTowerSettlementShareView_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitWheelTowerSettlementShareView_003Ed__43>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitWheelTowerSettlementShareView_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitWheelTowerTotalScoreView_003Ed__44))]
+	[AsyncStateMachine(typeof(_003CInitWheelTowerTotalScoreView_003Ed__48))]
 	private UniTask InitWheelTowerTotalScoreView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitWheelTowerTotalScoreView_003Ed__44 obj = default;
+		_003CInitWheelTowerTotalScoreView_003Ed__48 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitWheelTowerTotalScoreView_003Ed__44>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitWheelTowerTotalScoreView_003Ed__48>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitChallengeRecordShareView_003Ed__45))]
+	[AsyncStateMachine(typeof(_003CInitChallengeRecordShareView_003Ed__49))]
 	private UniTask InitChallengeRecordShareView(ShipTowerRecordShareData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitChallengeRecordShareView_003Ed__45 obj = default;
+		_003CInitChallengeRecordShareView_003Ed__49 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitChallengeRecordShareView_003Ed__45>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitChallengeRecordShareView_003Ed__49>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitHandBookPhotoShareView_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CInitHandBookPhotoShareView_003Ed__50))]
 	private UniTask InitHandBookPhotoShareView(HandBookPhotoData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitHandBookPhotoShareView_003Ed__46 obj = default;
+		_003CInitHandBookPhotoShareView_003Ed__50 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitHandBookPhotoShareView_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitHandBookPhotoShareView_003Ed__50>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitTowerVariationShareView_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CInitTowerVariationShareView_003Ed__51))]
 	private UniTask InitTowerVariationShareView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitTowerVariationShareView_003Ed__47 obj = default;
+		_003CInitTowerVariationShareView_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitTowerVariationShareView_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitTowerVariationShareView_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitVersionPreheatSubView_003Ed__48))]
+	[AsyncStateMachine(typeof(_003CInitVersionPreheatSubView_003Ed__52))]
 	private UniTask InitVersionPreheatSubView(VersionPreheatShareData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitVersionPreheatSubView_003Ed__48 obj = default;
+		_003CInitVersionPreheatSubView_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitVersionPreheatSubView_003Ed__48>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitVersionPreheatSubView_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitSpring25SubView_003Ed__49))]
+	[AsyncStateMachine(typeof(_003CInitSpring25SubView_003Ed__53))]
 	private UniTask InitSpring25SubView(Spring25ShareData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitSpring25SubView_003Ed__49 obj = default;
+		_003CInitSpring25SubView_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitSpring25SubView_003Ed__49>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitSpring25SubView_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2303,18 +2383,18 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void RefreshFullScreenPhotoPanel(bool isProcess)
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 		UUIItem item = GetItem(14);
-		item.SetUIActive(true);
+		item.SetUIActive(string.IsNullOrEmpty(TransitionImagePath));
 		GetItem(15).SetUIActive(false);
 		UUIItem item2 = GetItem(13);
 		FVector2D viewportSize = UWidgetLayoutLibrary.GetViewportSize((UObject)(object)GlobalData.World);
@@ -2471,23 +2551,37 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnAfterShowPrepareFullScreenAsync_003Ed__63))]
+	[AsyncStateMachine(typeof(_003COnAfterShowPrepareFullScreenAsync_003Ed__67))]
 	private UniTask OnAfterShowPrepareFullScreenAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnAfterShowPrepareFullScreenAsync_003Ed__63 obj = default;
+		_003COnAfterShowPrepareFullScreenAsync_003Ed__67 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnAfterShowPrepareFullScreenAsync_003Ed__63>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnAfterShowPrepareFullScreenAsync_003Ed__67>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnBeforeDestroy()
 	{
 		RestorePhotographUiAfterCapture();
+		if (!string.IsNullOrEmpty(TransitionImagePath))
+		{
+			AUIBaseActor? rootActor = RootActor;
+			if (rootActor != null)
+			{
+				((FScriptDelegate)rootActor.OnSequencePlayEvent).Unbind();
+			}
+			UiViewSequence?.RemoveSequenceFinishEvent("ScreenAnnaShot", OnScreenShotSequenceEnd);
+			if (!IsTransitionImageOpened)
+			{
+				BlackScreenFadeController.Instance.CancelPreparedTransitionImage();
+			}
+			TransitionImagePath = null;
+		}
 		UKuroRenderingRuntimeBPPluginBPLibrary.ReleaseGetSceneColorShotBefore();
 		ShareBtnLayout?.ClearChildren();
 		ShareBtnLayout = null;
@@ -2528,12 +2622,72 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void PlayScreenShotSequence()
 	{
-		UiViewSequence?.PlaySequence("ScreenShot");
+		if (!string.IsNullOrEmpty(TransitionImagePath))
+		{
+			if (UiViewSequence == null)
+			{
+				OpenTransitionImage();
+				return;
+			}
+			UpdateTransitionTextureUV();
+			AUIBaseActor? rootActor = RootActor;
+			if (rootActor != null)
+			{
+				rootActor.OnSequencePlayEvent.Bind((Action<string, string>)OnScreenShotSequenceEvent);
+			}
+			UiViewSequence.RemoveSequenceFinishEvent("ScreenAnnaShot", OnScreenShotSequenceEnd);
+			UiViewSequence.AddSequenceFinishEvent("ScreenAnnaShot", OnScreenShotSequenceEnd);
+			UiViewSequence.PlaySequence("ScreenAnnaShot");
+		}
+		else
+		{
+			UiViewSequence?.PlaySequence("ScreenShot");
+		}
+	}
+
+	private void UpdateTransitionTextureUV()
+	{
+		UUITexture texture = GetTexture(40);
+		if (texture != null)
+		{
+			float width = RootItem.GetWidth();
+			float height = RootItem.GetHeight();
+			float num = Math.Max(width / ((UUIItem)texture).GetWidth(), height / ((UUIItem)texture).GetHeight());
+			LguiUtil.Instance.SetTextureFillViewUV(texture, ((UUIItem)texture).GetWidth() * num, ((UUIItem)texture).GetHeight() * num, width, height);
+		}
+	}
+
+	private void OnScreenShotSequenceEvent(string sequenceName, string eventName)
+	{
+		if (!(eventName != "Sequence_ShutterClosed"))
+		{
+			OpenTransitionImage();
+		}
+	}
+
+	private void OnScreenShotSequenceEnd(string sequenceName)
+	{
+		OpenTransitionImage();
+	}
+
+	private void OpenTransitionImage()
+	{
+		if (!IsTransitionImageOpened)
+		{
+			IsTransitionImageOpened = true;
+			AUIBaseActor? rootActor = RootActor;
+			if (rootActor != null)
+			{
+				((FScriptDelegate)rootActor.OnSequencePlayEvent).Unbind();
+			}
+			UiViewSequence?.RemoveSequenceFinishEvent("ScreenAnnaShot", OnScreenShotSequenceEnd);
+			PhotographController.Instance.OpenTransitionImage(ClosePhotoSaveView);
+		}
 	}
 
 	private void OnClickShareBtn(EChannelShare channel, int shareConfigId)
 	{
-		Log.Instance.Info((ELogModule)227, (ELogAuthor)59, "点击分享截图按钮", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)230, (ELogAuthor)59, "点击分享截图按钮", default(ReadOnlySpan<(string, object)>));
 		TakeScreenshot(isSaveFile: false, (int width, int height, TArray<FColor>? colors) =>
 		{
 			TArray<byte> val = new TArray<byte>();
@@ -2544,7 +2698,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			buffer[1] = ("height", height);
 			buffer[2] = ("ColorSize", colors?.Num());
 			buffer[3] = ("bitMapSize", val?.Num());
-			instance.Info((ELogModule)227, (ELogAuthor)59, "截图完成，压缩截图结果进行分享", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)230, (ELogAuthor)59, "截图完成，压缩截图结果进行分享", (ReadOnlySpan<(string, object)>)buffer);
 			ChannelController.Instance.ShareChannel(channel, val, ShareActionId, shareConfigId, ShareReportExtraType);
 		});
 	}
@@ -2553,7 +2707,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0056: Expected Obj, but got Unknown
-		Log.Instance.Info((ELogModule)227, (ELogAuthor)59, "点击保存截图按钮", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)230, (ELogAuthor)59, "点击保存截图按钮", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CheckPhotoPermission())
 		{
 			TakeScreenshot(isSaveFile: true, OnTakePhoto, OnIOSPhotoLibraryAuthorizationCompleted, OnPhotoCompressed);
@@ -2564,7 +2718,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			if (IsDestroyOrDestroying || IsHideOrHiding)
 			{
-				Log.Instance.Error((ELogModule)227, (ELogAuthor)59, "相册权限确认回调时PhotoSaveView已失效，取消请求权限", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)230, (ELogAuthor)59, "相册权限确认回调时PhotoSaveView已失效，取消请求权限", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (PhotographController.Instance.CouldRequestPhotoPermission())
 			{
@@ -2694,7 +2848,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			{
 				rootItem.SetUIActive(false);
 			}
-			ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance));
+			ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance));
 			EventSystem.Instance.Emit(EEventName.OnPhotographViewCaptureMode, p1: true, IsShowPlayerName);
 			EventSystem.Instance.Emit(EEventName.OnPreparePhotoScreenShot, p1: false);
 			RestoreCaptureUi = () =>
@@ -2715,7 +2869,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					onTakeScreenShotCallback(w, h, c);
 				})), onIOSPhotoLibraryAuthorizationCompleted, onPhotoCompressed))
 				{
-					Log.Instance.Error((ELogModule)227, (ELogAuthor)72, "延迟场景截图：截图任务启动失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)230, (ELogAuthor)72, "延迟场景截图：截图任务启动失败", default(ReadOnlySpan<(string, object)>));
 					RestorePhotographUiAfterCapture();
 					UUIItem? rootItem2 = GetRootItem();
 					if (rootItem2 != null)
@@ -2833,7 +2987,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		buffer[0] = ("width", width);
 		buffer[1] = ("height", height);
 		buffer[2] = ("ColorSize", colors?.Num());
-		instance.Info((ELogModule)227, (ELogAuthor)59, "截图完成，截图结果进行保存", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)230, (ELogAuthor)59, "截图完成，截图结果进行保存", (ReadOnlySpan<(string, object)>)buffer);
 		ESourcePlatformType platformType = Info.Instance.PlatformType;
 		if ((int)platformType <= 2)
 		{
@@ -2847,7 +3001,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				UKuroGameScreenshotBPLibrary.ConvertColorsToBitmap(CurrentTakeWidth, CurrentTakeHeight, ref CurrentTakeColors, ref val);
 				Log instance2 = Log.Instance;
 				(string, object) reference = ("bitmapSize", val?.Num());
-				instance2.Info((ELogModule)227, (ELogAuthor)59, "截图保存至Android相册", new ReadOnlySpan<(string, object)>(in reference));
+				instance2.Info((ELogModule)230, (ELogAuthor)59, "截图保存至Android相册", new ReadOnlySpan<(string, object)>(in reference));
 				UKuroGameScreenshotBPLibrary.SaveColorArrayToAndroidAlbum(CurrentTakeWidth, CurrentTakeHeight, val);
 				GenericPromptController.Instance.ShowPromptByCode("SaveGalleryPathTips");
 			}
@@ -2855,13 +3009,13 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			{
 				if (!UKuroGameScreenshotBPLibrary.IsPhotoLibraryAuthorized())
 				{
-					Log.Instance.Info((ELogModule)227, (ELogAuthor)59, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)230, (ELogAuthor)59, "没有获得IOS相册权限，请求权限，请求完成后再次尝试截图", default(ReadOnlySpan<(string, object)>));
 					ScreenShotManager.RequestIOSPhotoLibraryAuthorization();
 					return;
 				}
 				Log instance3 = Log.Instance;
 				(string, object) reference2 = ("colors", CurrentTakeColors?.Num());
-				instance3.Info((ELogModule)227, (ELogAuthor)59, "截图保存IOS相册", new ReadOnlySpan<(string, object)>(in reference2));
+				instance3.Info((ELogModule)230, (ELogAuthor)59, "截图保存IOS相册", new ReadOnlySpan<(string, object)>(in reference2));
 				UKuroGameScreenshotBPLibrary.SaveColorArrayToIosAlbum(CurrentTakeWidth, CurrentTakeHeight, CurrentTakeColors);
 				GenericPromptController.Instance.ShowPromptByCode("SaveGalleryPathTips");
 			}
@@ -2876,7 +3030,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			UKuroGameScreenshotBPLibrary.CompressConvertColorsToBitmap(CurrentTakeWidth, CurrentTakeHeight, ref CurrentTakeColors, ref val2);
 			Log instance4 = Log.Instance;
 			(string, object) reference3 = ("bitmapSize", val2?.Num());
-			instance4.Info((ELogModule)227, (ELogAuthor)59, "截图保存至鸿蒙相册", new ReadOnlySpan<(string, object)>(in reference3));
+			instance4.Info((ELogModule)230, (ELogAuthor)59, "截图保存至鸿蒙相册", new ReadOnlySpan<(string, object)>(in reference3));
 			UKuroGameScreenshotBPLibrary.SaveColorArrayToOpenHarmonyAlbum(CurrentTakeWidth, CurrentTakeHeight, val2);
 			GenericPromptController.Instance.ShowPromptByCode("SaveGalleryPathTips");
 		}
@@ -2893,7 +3047,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		int num2 = (flag ? CurrentTakeHeight : height);
 		TArray<FColor> val3 = (flag ? CurrentTakeColors : colors);
 		UKuroGameScreenshotBPLibrary.SaveScreenshot(text, num, num2, ref val3);
-		Log.Instance.Info((ELogModule)227, (ELogAuthor)59, "截图保存至游戏安装文件夹", new ReadOnlySpan<(string, object)>(("path", (object)RelativeShotPath)));
+		Log.Instance.Info((ELogModule)230, (ELogAuthor)59, "截图保存至游戏安装文件夹", new ReadOnlySpan<(string, object)>(("path", (object)RelativeShotPath)));
 		if (!Platform.Instance.IsCloudGame())
 		{
 			GenericPromptController.Instance.ShowPromptByCode("SavePathTips", RelativeShotPath);
@@ -2906,7 +3060,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Invalid comparison between Unknown and I4
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)227, (ELogAuthor)59, "PS Test OnPhotoCompressed", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)230, (ELogAuthor)59, "PS Test OnPhotoCompressed", default(ReadOnlySpan<(string, object)>));
 		if ((int)Info.Instance.PlatformType == 8)
 		{
 			try
@@ -2921,17 +3075,17 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CFinishPs5PhotoNextFrameAsync_003Ed__79))]
+	[AsyncStateMachine(typeof(_003CFinishPs5PhotoNextFrameAsync_003Ed__87))]
 	private UniTask FinishPs5PhotoNextFrameAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CFinishPs5PhotoNextFrameAsync_003Ed__79 obj = default;
+		_003CFinishPs5PhotoNextFrameAsync_003Ed__87 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFinishPs5PhotoNextFrameAsync_003Ed__79>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFinishPs5PhotoNextFrameAsync_003Ed__87>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2943,7 +3097,7 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		buffer[1] = ("width", CurrentTakeWidth);
 		buffer[2] = ("height", CurrentTakeHeight);
 		buffer[3] = ("colorsSize", CurrentTakeColors?.Num());
-		instance.Info((ELogModule)227, (ELogAuthor)59, "允许权限后重新截图", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)230, (ELogAuthor)59, "允许权限后重新截图", (ReadOnlySpan<(string, object)>)buffer);
 		if (!isGranted)
 		{
 			ClosePhotoSaveView();
@@ -2980,21 +3134,28 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void OnClickedCloseButton()
 	{
-		if (!IsPhoto)
+		if (string.IsNullOrEmpty(TransitionImagePath))
 		{
-			CloseMe();
-		}
-		else
-		{
-			ClosePhotoSaveView();
+			if (!IsPhoto)
+			{
+				CloseMe();
+			}
+			else
+			{
+				ClosePhotoSaveView();
+			}
 		}
 	}
 
 	private void OnClickRetake()
 	{
-		PhotographController.Instance.ResetShotStateForRetake();
-		PhotographController.Instance.UpdateMissionOptionToFinished(bNeedReset: false, bSubmitQuest: false);
-		CloseMe();
+		if (string.IsNullOrEmpty(TransitionImagePath))
+		{
+			(OpenParam as PhotoSaveViewParam)?.OnRetake?.Invoke();
+			PhotographController.Instance.ResetShotStateForRetake();
+			PhotographController.Instance.UpdateMissionOptionToFinished(bNeedReset: false, bSubmitQuest: false);
+			CloseMe();
+		}
 	}
 
 	private void OnClickPersonalInfoShow(EToggleState toggleState)
@@ -3013,27 +3174,30 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void EntityCameraFinished(bool judgement)
 	{
-		if (!PhotographController.Instance.CheckIfInMission())
+		if (string.IsNullOrEmpty(TransitionImagePath))
 		{
-			GetItem(7).SetUIActive(false);
-			((UUIItem)GetSprite(9)).SetUIActive(false);
-			((UUIItem)GetSprite(8)).SetUIActive(false);
-		}
-		else if (judgement)
-		{
-			GetItem(7).SetUIActive(true);
-			((UUIItem)GetSprite(9)).SetUIActive(true);
-			((UUIItem)GetSprite(8)).SetUIActive(false);
-			LguiUtil.Instance.SetLocalText(GetText(10), "FindAllConditionsTrue");
-			RefreshBtnEmpty();
-		}
-		else
-		{
-			GetItem(7).SetUIActive(true);
-			((UUIItem)GetSprite(9)).SetUIActive(false);
-			((UUIItem)GetSprite(8)).SetUIActive(true);
-			LguiUtil.Instance.SetLocalText(GetText(10), "FindAllConditionsFalse");
-			RefreshRetakeBtn();
+			if (!PhotographController.Instance.CheckIfInMission())
+			{
+				GetItem(7).SetUIActive(false);
+				((UUIItem)GetSprite(9)).SetUIActive(false);
+				((UUIItem)GetSprite(8)).SetUIActive(false);
+			}
+			else if (judgement)
+			{
+				GetItem(7).SetUIActive(true);
+				((UUIItem)GetSprite(9)).SetUIActive(true);
+				((UUIItem)GetSprite(8)).SetUIActive(false);
+				LguiUtil.Instance.SetLocalText(GetText(10), "FindAllConditionsTrue");
+				RefreshBtnEmpty();
+			}
+			else
+			{
+				GetItem(7).SetUIActive(true);
+				((UUIItem)GetSprite(9)).SetUIActive(false);
+				((UUIItem)GetSprite(8)).SetUIActive(true);
+				LguiUtil.Instance.SetLocalText(GetText(10), "FindAllConditionsFalse");
+				RefreshRetakeBtn();
+			}
 		}
 	}
 
@@ -3101,31 +3265,31 @@ public class PhotoSaveView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ScreenShotManager.ResetScreenShot();
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitForNextTick_003Ed__90))]
+	[AsyncStateMachine(typeof(_003CWaitForNextTick_003Ed__98))]
 	private UniTask WaitForNextTick()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitForNextTick_003Ed__90 obj = default;
+		_003CWaitForNextTick_003Ed__98 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitForNextTick_003Ed__90>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitForNextTick_003Ed__98>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrepareScreenShotAsync_003Ed__91))]
+	[AsyncStateMachine(typeof(_003CPrepareScreenShotAsync_003Ed__99))]
 	private UniTask PrepareScreenShotAsync(bool isFirst)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrepareScreenShotAsync_003Ed__91 obj = default;
+		_003CPrepareScreenShotAsync_003Ed__99 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.isFirst = isFirst;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrepareScreenShotAsync_003Ed__91>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrepareScreenShotAsync_003Ed__99>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

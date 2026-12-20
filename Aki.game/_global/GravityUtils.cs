@@ -316,6 +316,91 @@ public class GravityUtils : Singleton
 		}
 	}
 
+	public void TurnVectorByDirection3DForActor(BaseActorComponent? actorComp, ref FVectorDouble inOutVector, EMoveDirection direction, double verticalRatio = 0.0)
+	{
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		EntityComponent moveComponentForActor = GetMoveComponentForActor(actorComp);
+		bool flag = false;
+		FVectorDouble val = default;
+		if (moveComponentForActor is BaseMoveComponent baseMoveComponent)
+		{
+			flag = baseMoveComponent.IsStandardGravity;
+			val = Vector.op_Implicit(baseMoveComponent.GravityDirect);
+		}
+		else if (moveComponentForActor is VehicleMoveComponent vehicleMoveComponent)
+		{
+			flag = vehicleMoveComponent.IsStandardGravity;
+			val = Vector.op_Implicit(vehicleMoveComponent.GravityDirect);
+		}
+		if ((moveComponentForActor == null) | flag)
+		{
+			double num = 0.0;
+			switch (direction)
+			{
+			default:
+				return;
+			case EMoveDirection.Backward:
+				inOutVector.X = 0.0 - inOutVector.X;
+				inOutVector.Y = 0.0 - inOutVector.Y;
+				inOutVector.Z = 0.0 - inOutVector.Z;
+				break;
+			case EMoveDirection.Right:
+				num = inOutVector.X;
+				inOutVector.X = inOutVector.Y;
+				inOutVector.Y = 0.0 - num;
+				break;
+			case EMoveDirection.Left:
+				num = 0.0 - inOutVector.X;
+				inOutVector.X = inOutVector.Y;
+				inOutVector.Y = 0.0 - num;
+				break;
+			case EMoveDirection.Forward:
+				break;
+			}
+			if (Math.Abs(verticalRatio) > 1E-08)
+			{
+				double num2 = inOutVector.Size2D();
+				inOutVector.Z += num2 * verticalRatio;
+			}
+		}
+		else
+		{
+			switch (direction)
+			{
+			case EMoveDirection.Backward:
+				inOutVector = -(ref inOutVector);
+				break;
+			case EMoveDirection.Right:
+			case EMoveDirection.Left:
+				inOutVector = inOutVector.RotateAngleAxis((double)((direction == EMoveDirection.Right) ? (-90) : 90), ref val);
+				break;
+			default:
+				return;
+			case EMoveDirection.Forward:
+				break;
+			}
+			if (Math.Abs(verticalRatio) > 1E-08)
+			{
+				double num3 = FVectorDouble.DotProduct(ref inOutVector, ref val);
+				double num4 = Math.Sqrt(inOutVector.SizeSquared() - num3 * num3);
+				FVectorDouble val2 = (ref val) * ((0.0 - num4) * verticalRatio);
+				inOutVector = (ref inOutVector) + (ref val2);
+			}
+		}
+	}
+
 	public void GetQuatFromRotatorAndGravity(Vector gravityDirect, Rotator cameraRotator, Quat outQuat)
 	{
 		cameraRotator.Quaternion(TmpQuat);

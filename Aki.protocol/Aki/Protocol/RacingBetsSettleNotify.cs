@@ -13,25 +13,25 @@ public sealed class RacingBetsSettleNotify : IMessage<RacingBetsSettleNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 9;
+	public const int LegMatchIdFieldNumber = 2;
 
 	private int legMatchId_;
 
-	public const int DangoRankFieldNumber = 14;
+	public const int DangoRankFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_dangoRank_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_dangoRank_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> dangoRank_ = new RepeatedField<int>();
 
-	public const int SelfOddsDangoIdFieldNumber = 10;
+	public const int SelfOddsDangoIdFieldNumber = 15;
 
 	private int selfOddsDangoId_;
 
-	public const int RewardFundsFieldNumber = 13;
+	public const int RewardFundsFieldNumber = 14;
 
 	private int rewardFunds_;
 
@@ -225,25 +225,25 @@ public sealed class RacingBetsSettleNotify : IMessage<RacingBetsSettleNotify>, I
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
 		}
 		if (LegMatchId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(LegMatchId);
+		}
+		dangoRank_.WriteTo(ref output, _repeated_dangoRank_codec);
+		if (RewardFunds != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(RewardFunds);
 		}
 		if (SelfOddsDangoId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(SelfOddsDangoId);
 		}
-		if (RewardFunds != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(RewardFunds);
-		}
-		dangoRank_.WriteTo(ref output, _repeated_dangoRank_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -325,21 +325,21 @@ public sealed class RacingBetsSettleNotify : IMessage<RacingBetsSettleNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 72u:
+			case 16u:
 				LegMatchId = input.ReadInt32();
 				break;
-			case 80u:
-				SelfOddsDangoId = input.ReadInt32();
-				break;
-			case 104u:
-				RewardFunds = input.ReadInt32();
+			case 48u:
+			case 50u:
+				dangoRank_.AddEntriesFrom(ref input, _repeated_dangoRank_codec);
 				break;
 			case 112u:
-			case 114u:
-				dangoRank_.AddEntriesFrom(ref input, _repeated_dangoRank_codec);
+				RewardFunds = input.ReadInt32();
+				break;
+			case 120u:
+				SelfOddsDangoId = input.ReadInt32();
 				break;
 			}
 		}

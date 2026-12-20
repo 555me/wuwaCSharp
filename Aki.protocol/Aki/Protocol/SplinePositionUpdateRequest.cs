@@ -11,27 +11,27 @@ public sealed class SplinePositionUpdateRequest : IMessage<SplinePositionUpdateR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 12;
+	public const int InstIdFieldNumber = 4;
 
 	private int instId_;
 
-	public const int SplineIdFieldNumber = 2;
+	public const int SplineIdFieldNumber = 5;
 
 	private int splineId_;
 
-	public const int SplineIdxFieldNumber = 7;
+	public const int SplineIdxFieldNumber = 15;
 
 	private int splineIdx_;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int DirFieldNumber = 4;
+	public const int DirFieldNumber = 3;
 
 	private bool dir_;
 
-	public const int SplineTypeFieldNumber = 6;
+	public const int SplineTypeFieldNumber = 9;
 
 	private NpcTimeScheduleSplineType splineType_;
 
@@ -259,35 +259,35 @@ public sealed class SplinePositionUpdateRequest : IMessage<SplinePositionUpdateR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SplineId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(SplineId);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(EntityId);
-		}
 		if (Dir)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(Dir);
-		}
-		if (SplineType != NpcTimeScheduleSplineType.PathSpline)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)SplineType);
-		}
-		if (SplineIdx != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(SplineIdx);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(InstId);
+		}
+		if (SplineId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(SplineId);
+		}
+		if (SplineType != NpcTimeScheduleSplineType.PathSpline)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)SplineType);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(EntityId);
+		}
+		if (SplineIdx != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(SplineIdx);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,23 +384,23 @@ public sealed class SplinePositionUpdateRequest : IMessage<SplinePositionUpdateR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				SplineId = input.ReadInt32();
-				break;
 			case 24u:
-				EntityId = input.ReadInt64();
-				break;
-			case 32u:
 				Dir = input.ReadBool();
 				break;
-			case 48u:
+			case 32u:
+				InstId = input.ReadInt32();
+				break;
+			case 40u:
+				SplineId = input.ReadInt32();
+				break;
+			case 72u:
 				SplineType = (NpcTimeScheduleSplineType)input.ReadEnum();
 				break;
-			case 56u:
-				SplineIdx = input.ReadInt32();
+			case 88u:
+				EntityId = input.ReadInt64();
 				break;
-			case 96u:
-				InstId = input.ReadInt32();
+			case 120u:
+				SplineIdx = input.ReadInt32();
 				break;
 			}
 		}

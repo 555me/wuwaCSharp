@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using Aki.Config;
 using Aki.Protocol;
-using CSharpScript.Game.Common;
 
 public class QuestReviewLineData(QuestReviewLine config)
 {
@@ -123,15 +121,11 @@ public class QuestReviewLineData(QuestReviewLine config)
 	{
 		get
 		{
-			bool value = true;
-			LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewLineUnlockAnim)?.TryGetValue(Id, out value);
-			return value;
+			return QuestReviewModel.Instance.GetLineFirstTimeShow(Id);
 		}
 		set
 		{
-			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewLineUnlockAnim) ?? new Dictionary<int, bool>();
-			dictionary[Id] = value;
-			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewLineUnlockAnim, dictionary);
+			QuestReviewModel.Instance.SetLineFirstTimeShow(Id, value);
 		}
 	}
 
@@ -141,15 +135,11 @@ public class QuestReviewLineData(QuestReviewLine config)
 	{
 		get
 		{
-			bool value = true;
-			LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewLineDestroyAnim)?.TryGetValue(Id, out value);
-			return value;
+			return QuestReviewModel.Instance.GetLineFirstTimeDestroy(Id);
 		}
 		set
 		{
-			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewLineDestroyAnim) ?? new Dictionary<int, bool>();
-			dictionary[Id] = value;
-			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewLineDestroyAnim, dictionary);
+			QuestReviewModel.Instance.SetLineFirstTimeDestroy(Id, value);
 		}
 	}
 
@@ -161,11 +151,11 @@ public class QuestReviewLineData(QuestReviewLine config)
 	{
 		get
 		{
-			return LocalStorage.GetPlayer(ELocalStoragePlayerKey.QuestReviewNewLineHasFused, defaultValue: false);
+			return QuestReviewModel.Instance.GetLineHasFused();
 		}
 		set
 		{
-			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewNewLineHasFused, value);
+			QuestReviewModel.Instance.SetLineHasFused(value);
 		}
 	}
 

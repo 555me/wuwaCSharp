@@ -21,7 +21,8 @@ public class FormationHeadIconEnergyBar
 		Daniya,
 		Xigelika,
 		Ruibeika,
-		Suisui
+		Suisui,
+		Luxier
 	}
 
 	[StaticVariableRuleIgnore]
@@ -33,7 +34,8 @@ public class FormationHeadIconEnergyBar
 		[3] = () => new HeadIconEnergyBarDaniya(),
 		[4] = () => new HeadIconEnergyBarXigelika(),
 		[5] = () => new HeadIconEnergyBarRuibeika(),
-		[6] = () => new HeadIconEnergyBarSuisui()
+		[6] = () => new HeadIconEnergyBarSuisui(),
+		[7] = () => new HeadIconEnergyBarLuxier()
 	};
 
 	private UUIItem[] ParentItemList = Array.Empty<UUIItem>();

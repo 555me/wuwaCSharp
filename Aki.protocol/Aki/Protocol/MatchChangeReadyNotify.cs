@@ -11,11 +11,11 @@ public sealed class MatchChangeReadyNotify : IMessage<MatchChangeReadyNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 1;
+	public const int PlayerIdFieldNumber = 8;
 
 	private int playerId_;
 
-	public const int IsReadyFieldNumber = 15;
+	public const int IsReadyFieldNumber = 9;
 
 	private bool isReady_;
 
@@ -153,12 +153,12 @@ public sealed class MatchChangeReadyNotify : IMessage<MatchChangeReadyNotify>, I
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(PlayerId);
 		}
 		if (IsReady)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(IsReady);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class MatchChangeReadyNotify : IMessage<MatchChangeReadyNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 64u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 120u:
+			case 72u:
 				IsReady = input.ReadBool();
 				break;
 			}

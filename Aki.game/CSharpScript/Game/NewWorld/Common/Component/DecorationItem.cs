@@ -3,11 +3,19 @@ using System.Collections.Generic;
 using AkiClient.Game.Aki.Data.Entity.Struct;
 using CSharpScript.Game.Effect;
 using UnrealEngine;
+using UnrealEngine.Interface;
 
 namespace CSharpScript.Game.NewWorld.Common.Component;
 
 public class DecorationItem
 {
+	private sealed class DecorationLoadRequest
+	{
+		public int RequestId = -1;
+
+		public bool IsCompleted;
+	}
+
 	[StaticVariableRuleIgnore]
 	private static Transform tmpTrans = Transform.Create();
 
@@ -15,7 +23,15 @@ public class DecorationItem
 
 	public USkeletalMeshComponent? MeshComp;
 
+	private USkeletalMeshComponent? CreatedMeshComp;
+
 	private int CurrentConfigId;
+
+	private bool RenderMeshRegistered;
+
+	private bool Destroyed;
+
+	private readonly HashSet<DecorationLoadRequest> PendingLoads = new HashSet<DecorationLoadRequest>();
 
 	private bool Visible = true;
 
@@ -43,14 +59,74 @@ public class DecorationItem
 
 	protected bool NeedDelayShow { get; set; }
 
+	private bool IsCurrentDecoration(int configId)
+	{
+		if (!Destroyed)
+		{
+			return CurrentConfigId == configId;
+		}
+		return false;
+	}
+
+	public void Destroy()
+	{
+		if (!Destroyed)
+		{
+			Destroyed = true;
+			Clear();
+			USkeletalMeshComponent? createdMeshComp = CreatedMeshComp;
+			if (createdMeshComp != null && ((UnrealObject)createdMeshComp).IsValid())
+			{
+				((UActorComponent)CreatedMeshComp).K2_DestroyComponent((UObject)(object)((UActorComponent)CreatedMeshComp).GetOwner());
+			}
+			CreatedMeshComp = null;
+			UStaticMeshComponent? staticMeshComp = StaticMeshComp;
+			if (staticMeshComp != null && ((UnrealObject)staticMeshComp).IsValid())
+			{
+				((UActorComponent)StaticMeshComp).K2_DestroyComponent((UObject)(object)((UActorComponent)StaticMeshComp).GetOwner());
+			}
+			StaticMeshComp = null;
+		}
+	}
+
+	private void LoadDecorationAsset<T>(string path, Action<T?> onLoaded) where T : UObject, IUnrealUObject
+	{
+		DecorationLoadRequest request = new DecorationLoadRequest();
+		PendingLoads.Add(request);
+		request.RequestId = ResourceSystem.Instance.LoadAsync<T>(path, (Action<T, string>)((T? asset, string _) =>
+		{
+			request.IsCompleted = true;
+			if (PendingLoads.Remove(request))
+			{
+				onLoaded(asset);
+			}
+		}), 100, "js_undefined");
+		if (!request.IsCompleted && !PendingLoads.Contains(request) && request.RequestId != -1)
+		{
+			ResourceSystem.Instance.CancelAsyncLoad(request.RequestId);
+		}
+	}
+
+	private void CancelPendingLoads()
+	{
+		if (PendingLoads.Count == 0)
+		{
+			return;
+		}
+		DecorationLoadRequest[] array = NoLinq.ToArray<DecorationLoadRequest>((IEnumerable<DecorationLoadRequest>)PendingLoads);
+		PendingLoads.Clear();
+		DecorationLoadRequest[] array2 = array;
+		foreach (DecorationLoadRequest decorationLoadRequest in array2)
+		{
+			if (decorationLoadRequest.RequestId != -1)
+			{
+				ResourceSystem.Instance.CancelAsyncLoad(decorationLoadRequest.RequestId);
+			}
+		}
+	}
+
 	public DecorationItem(BaseOutlookComponent owner, USkeletalMeshComponent parentMesh, int index, bool alwaysUpdate, bool needDelayShow)
 	{
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
 		Owner = owner;
 		ParentMesh = parentMesh;
 		Index = index;
@@ -58,21 +134,13 @@ public class DecorationItem
 		NeedDelayShow = needDelayShow;
 		TagComp = ((EntityComponent)Owner).Entity.GetComponent<BaseTagComponent>();
 		UeSkelTickMgrComp = ((EntityComponent)Owner).Entity.GetComponent<UeSkeletalTickManageComponent>();
-		AActor owner2 = ((UActorComponent)ParentMesh).GetOwner();
-		TSubclassOf<UActorComponent> val = TSubclassOf<UActorComponent>.op_Implicit(USkeletalMeshComponent.StaticClass());
-		FTransform val2 = new FTransform();
-		UActorComponent val3 = owner2.AddComponentByClass(val, false, ref val2, false, new FName("Dec" + Index));
-		MeshComp = (USkeletalMeshComponent?)(object)((val3 is USkeletalMeshComponent) ? val3 : null);
-		((UActorComponent)MeshComp).SetComponentTickEnabled(false);
-		((USceneComponent)MeshComp).K2_AttachToComponent((USceneComponent)(object)ParentMesh, FNameUtil.NONE, (EAttachmentRule)0, (EAttachmentRule)0, (EAttachmentRule)0, false, true);
-		UeSkelTickMgrComp?.AddOrRefreshSkeletalMeshComponent(MeshComp);
-		UeSkelTickMgrComp?.EnableOrDisableSkelTick(MeshComp, enable: false);
 	}
 
 	private void ResetMeshAnimationState()
 	{
 		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
 		if (MeshComp != null && ((UnrealObject)MeshComp).IsValid())
 		{
 			UKuroAnimLibrary.EndAnimNotifyStates(MeshComp.GetAnimInstance());
@@ -80,33 +148,38 @@ public class DecorationItem
 			MeshComp.SetAnimClass(default(UClassStackOnlyPtr));
 			((USkinnedMeshComponent)MeshComp).SetMasterPoseComponent((USkinnedMeshComponent)null, false);
 			((USceneComponent)MeshComp).SetVisibility(false, false);
+			if (ParentMesh != null && ((UnrealObject)ParentMesh).IsValid())
+			{
+				((USceneComponent)MeshComp).K2_AttachToComponent((USceneComponent)(object)ParentMesh, FNameUtil.NONE, (EAttachmentRule)0, (EAttachmentRule)0, (EAttachmentRule)0, false, true);
+			}
 		}
 	}
 
 	public bool SetDecorationId(int newId)
 	{
+		if (Destroyed)
+		{
+			return false;
+		}
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)Owner).Entity).Id);
 		buffer[1] = ("Index", Index);
 		buffer[2] = ("From", CurrentConfigId);
 		buffer[3] = ("To", newId);
-		instance.Info((ELogModule)329, (ELogAuthor)6, "[Decoration] Equip Decoration", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)332, (ELogAuthor)6, "[Decoration] Equip Decoration", (ReadOnlySpan<(string, object)>)buffer);
 		if (CurrentConfigId == newId)
 		{
 			return true;
 		}
-		if (MeshComp == null)
-		{
-			return false;
-		}
+		CancelPendingLoads();
 		CurrentConfigId = newId;
 		if (newId == 0)
 		{
 			DisableSkeletalMesh();
 			return true;
 		}
-		SDecorationConfig modelConfig = DataTableUtil.GetDataTableRowFromName<SDecorationConfig>(EDataTable.DecorationConfig, newId.ToString());
+		SDecorationConfig modelConfig = Owner.ResolveDecorationConfig(newId);
 		if ((UnrealScriptStructProxy)(object)modelConfig == (UnrealScriptStructProxy)null)
 		{
 			Log instance2 = Log.Instance;
@@ -114,13 +187,26 @@ public class DecorationItem
 			buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)Owner).Entity).Id);
 			buffer2[1] = ("Id", newId);
 			buffer2[2] = ("DecConfigId", newId);
-			instance2.Error((ELogModule)329, (ELogAuthor)6, "[Decoration] Equip Decoration Error. 缺失DT配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)332, (ELogAuthor)6, "[Decoration] Equip Decoration Error. 缺失DT配置", (ReadOnlySpan<(string, object)>)buffer2);
 			CurrentConfigId = 0;
 			DisableSkeletalMesh();
 			return false;
 		}
+		if (UsesSubMesh() || (!modelConfig.UseStaticMesh && HasSubMeshName(modelConfig.SubMeshName)))
+		{
+			DisableSkeletalMesh();
+			if (!IsCurrentDecoration(newId))
+			{
+				return false;
+			}
+		}
+		else
+		{
+			DestroyEffects();
+			RemoveTagsListenerInMap(DisplayTags);
+			RemoveTagsListenerInMap(HideTags);
+		}
 		RequireVisible = true;
-		DestroyEffects();
 		AddTagsListenerInMap(DisplayTags, newId, modelConfig.DisplayTags.GameplayTags);
 		AddTagsListenerInMap(HideTags, newId, modelConfig.HideTags.GameplayTags);
 		Visible = ComputeFinalVisible();
@@ -137,15 +223,27 @@ public class DecorationItem
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("EntityId", ((ObjectBase)((EntityComponent)Owner).Entity).Id);
 			buffer3[1] = ("Id", newId);
-			instance3.Error((ELogModule)329, (ELogAuthor)43, "[Decoration] Equip Decoration Error. SkeletalMesh路径为空", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)332, (ELogAuthor)43, "[Decoration] Equip Decoration Error. SkeletalMesh路径为空", (ReadOnlySpan<(string, object)>)buffer3);
 			CurrentConfigId = 0;
 			DisableSkeletalMesh();
 			return false;
 		}
-		ResourceSystem.Instance.LoadAsync<USkeletalMesh>(text, (Action<USkeletalMesh, string>)((USkeletalMesh? skelMesh, string _) =>
+		if (!SelectDecorationMesh(modelConfig.SubMeshName))
+		{
+			CurrentConfigId = 0;
+			DisableSkeletalMesh();
+			return false;
+		}
+		USkeletalMeshComponent meshComp = MeshComp;
+		Owner.OnDecorationMeshSelected(this);
+		if (!IsCurrentDecoration(newId) || MeshComp != meshComp)
+		{
+			return false;
+		}
+		LoadDecorationAsset<USkeletalMesh>(text, (Action<USkeletalMesh?>)((USkeletalMesh? skelMesh) =>
 		{
 			OnMeshLoaded(skelMesh, newId, modelConfig);
-		}), 100, "js_undefined");
+		}));
 		return CurrentConfigId == newId;
 	}
 
@@ -153,90 +251,125 @@ public class DecorationItem
 	{
 		if (MeshComp == null || !((UnrealObject)MeshComp).IsValid())
 		{
-			if (CurrentConfigId == newId)
-			{
-				CurrentConfigId = 0;
-			}
+			CurrentConfigId = 0;
+			DisableSkeletalMesh();
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)Owner).Entity).Id);
 			buffer[1] = ("Id", newId);
-			instance.Warn((ELogModule)329, (ELogAuthor)43, "[Decoration] Mesh Load Finished but MeshComp is invalid, skip", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)332, (ELogAuthor)43, "[Decoration] Mesh Load Finished but MeshComp is invalid, skip", (ReadOnlySpan<(string, object)>)buffer);
+			return;
+		}
+		if (skelMesh == null || !((UnrealObject)skelMesh).IsValid())
+		{
+			CurrentConfigId = 0;
+			DisableSkeletalMesh();
+			return;
+		}
+		USkeletalMeshComponent meshComp = MeshComp;
+		bool flag = !RenderMeshRegistered || ((USkinnedMeshComponent)meshComp).SkeletalMesh != skelMesh;
+		if (flag)
+		{
+			RemoveRenderMesh();
+		}
+		if (!IsCurrentDecoration(newId) || MeshComp != meshComp)
+		{
+			return;
+		}
+		ResetMeshAnimationState();
+		((USkinnedMeshComponent)MeshComp).SetSkeletalMesh(skelMesh, true);
+		if (UsesSubMesh() && Owner.ShouldUnhideSubMeshOnEquip())
+		{
+			((USceneComponent)MeshComp).SetHiddenInGame(false, false);
+		}
+		if (flag)
+		{
+			USkeletalMeshComponent meshComp2 = MeshComp;
+			RenderMeshRegistered = true;
+			Owner.AddRenderMesh(this);
+			if (!IsCurrentDecoration(newId) || MeshComp != meshComp2)
+			{
+				return;
+			}
+		}
+		bool finalVisible = ComputeFinalVisible();
+		if (modelConfig.SetMasterFollow)
+		{
+			ApplyMasterFollow(newId, modelConfig, finalVisible);
 		}
 		else
 		{
-			if (CurrentConfigId != newId)
-			{
-				return;
-			}
-			if (skelMesh == null || !((UnrealObject)skelMesh).IsValid())
-			{
-				CurrentConfigId = 0;
-				DisableSkeletalMesh();
-				return;
-			}
-			ResetMeshAnimationState();
-			((USkinnedMeshComponent)MeshComp).SetSkeletalMesh(skelMesh, true);
-			bool finalVisible = ComputeFinalVisible();
-			if (modelConfig.SetMasterFollow)
-			{
-				ApplyMasterFollow(newId, modelConfig, finalVisible);
-			}
-			else
-			{
-				ApplyIndependentAttach(newId, modelConfig, finalVisible);
-			}
+			ApplyIndependentAttach(newId, modelConfig, finalVisible);
 		}
 	}
 
 	private void ApplyMasterFollow(int newId, SDecorationConfig modelConfig, bool finalVisible)
 	{
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		USkeletalMeshComponent subMeshComponent = GetSubMeshComponent(modelConfig.SubMeshName);
-		if (subMeshComponent == null || !((UnrealObject)subMeshComponent).IsValid() || subMeshComponent == MeshComp || ((USkinnedMeshComponent)subMeshComponent).SkeletalMesh == null || !((UnrealObject)((USkinnedMeshComponent)subMeshComponent).SkeletalMesh).IsValid())
+		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+		USkeletalMeshComponent parentMesh = ParentMesh;
+		if (parentMesh == null || !((UnrealObject)parentMesh).IsValid() || parentMesh == MeshComp || ((USkinnedMeshComponent)parentMesh).SkeletalMesh == null || !((UnrealObject)((USkinnedMeshComponent)parentMesh).SkeletalMesh).IsValid())
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray6<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)Owner).Entity).Id);
 			buffer[1] = ("Id", newId);
 			buffer[2] = ("SubMeshName", modelConfig.SubMeshName);
-			buffer[3] = ("MasterValid", subMeshComponent != null && ((UnrealObject)subMeshComponent).IsValid());
-			buffer[4] = ("MasterSkeletalMeshValid", ((subMeshComponent != null) ? ((USkinnedMeshComponent)subMeshComponent).SkeletalMesh : null) != null && ((UnrealObject)((USkinnedMeshComponent)subMeshComponent).SkeletalMesh).IsValid());
-			buffer[5] = ("SameAsSelf", subMeshComponent == MeshComp);
-			instance.Error((ELogModule)329, (ELogAuthor)43, "[Decoration] SetMasterFollow 失败: master 无效或缺少 SkeletalMesh", (ReadOnlySpan<(string, object)>)buffer);
+			buffer[3] = ("MasterValid", parentMesh != null && ((UnrealObject)parentMesh).IsValid());
+			buffer[4] = ("MasterSkeletalMeshValid", ((parentMesh != null) ? ((USkinnedMeshComponent)parentMesh).SkeletalMesh : null) != null && ((UnrealObject)((USkinnedMeshComponent)parentMesh).SkeletalMesh).IsValid());
+			buffer[5] = ("SameAsSelf", parentMesh == MeshComp);
+			instance.Error((ELogModule)332, (ELogAuthor)43, "[Decoration] SetMasterFollow 失败: master 无效或缺少 SkeletalMesh", (ReadOnlySpan<(string, object)>)buffer);
 			((USkinnedMeshComponent)MeshComp).SetMasterPoseComponent((USkinnedMeshComponent)null, false);
 			SpawnEffects(newId, modelConfig, finalVisible);
 			ApplyPresentationVisibility("SetDecorationId.SetMasterFollow.Fallback", finalVisible);
 		}
 		else
 		{
-			((USkinnedMeshComponent)MeshComp).SetMasterPoseComponent((USkinnedMeshComponent)(object)subMeshComponent, true);
+			((USkinnedMeshComponent)MeshComp).SetMasterPoseComponent((USkinnedMeshComponent)(object)parentMesh, true);
 			((UActorComponent)MeshComp).SetComponentTickEnabled(true);
-			((USceneComponent)MeshComp).K2_AttachToComponent((USceneComponent)(object)subMeshComponent, FNameUtil.NONE, (EAttachmentRule)0, (EAttachmentRule)0, (EAttachmentRule)0, false, true);
+			((USceneComponent)MeshComp).K2_AttachToComponent((USceneComponent)(object)parentMesh, FNameUtil.NONE, (EAttachmentRule)0, (EAttachmentRule)0, (EAttachmentRule)0, false, true);
 			SpawnEffects(newId, modelConfig, finalVisible);
 			ApplyPresentationVisibility("SetDecorationId.SetMasterFollow", finalVisible);
+			Owner.OnDecorationAnimationReady(this);
 		}
 	}
 
 	private void ApplyIndependentAttach(int newId, SDecorationConfig modelConfig, bool finalVisible)
 	{
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
 		((USkinnedMeshComponent)MeshComp).SetMasterPoseComponent((USkinnedMeshComponent)null, false);
+		USkeletalMeshComponent targetMesh = MeshComp;
 		string text = ((FSoftObjectPtr)modelConfig.AnimBlueprint).ToAssetPathName();
 		if (!string.IsNullOrEmpty(text))
 		{
-			ResourceSystem.Instance.LoadAsync<UClass>(text, (Action<UClass, string>)((UClass? abpClass, string _) =>
+			LoadDecorationAsset<UClass>(text, (Action<UClass?>)((UClass? abpClass) =>
 			{
-				//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-				if (CurrentConfigId == newId)
+				//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+				USkeletalMeshComponent val2 = targetMesh;
+				if (val2 != null && ((UnrealObject)val2).IsValid() && abpClass != null && ((UnrealObject)abpClass).IsValid())
 				{
-					MeshComp.SetAnimClass(abpClass.ClassStackOnlyPtr);
-					((UActorComponent)MeshComp).SetComponentTickEnabled(Visible);
+					targetMesh.SetAnimClass(abpClass.ClassStackOnlyPtr);
+					if (IsCurrentDecoration(newId) && MeshComp == targetMesh)
+					{
+						if (UeSkelTickMgrComp != null)
+						{
+							UeSkelTickMgrComp.AddOrRefreshSkeletalMeshComponent(targetMesh);
+							UeSkelTickMgrComp.EnableOrDisableSkelTick(targetMesh, Visible);
+						}
+						else
+						{
+							((UActorComponent)targetMesh).SetComponentTickEnabled(Visible);
+						}
+						Owner.OnDecorationAnimationReady(this);
+					}
 				}
-			}), 100, "js_undefined");
+			}));
+			if (!IsCurrentDecoration(newId) || MeshComp != targetMesh)
+			{
+				return;
+			}
 		}
 		else
 		{
@@ -247,6 +380,10 @@ public class DecorationItem
 		ApplyAttachTransform((USceneComponent)(object)MeshComp, modelConfig);
 		SpawnEffects(newId, modelConfig, finalVisible);
 		ApplyPresentationVisibility("SetDecorationId", finalVisible);
+		if (string.IsNullOrEmpty(text))
+		{
+			Owner.OnDecorationAnimationReady(this);
+		}
 	}
 
 	private void ApplyAttachTransform(USceneComponent meshComp, SDecorationConfig modelConfig)
@@ -283,22 +420,40 @@ public class DecorationItem
 
 	private void DisableSkeletalMesh()
 	{
-		if (MeshComp != null)
+		CancelPendingLoads();
+		DestroyEffects();
+		USkeletalMeshComponent? meshComp = MeshComp;
+		if (meshComp == null || !((UnrealObject)meshComp).IsValid())
 		{
-			DestroyEffects();
-			SetVisible(visible: false, "DisableSkeletalMesh");
-			RemoveTagsListenerInMap(DisplayTags);
-			RemoveTagsListenerInMap(HideTags);
-			ResetMeshAnimationState();
-			USkeletalMeshComponent? meshComp = MeshComp;
-			if (meshComp != null)
-			{
-				((USkinnedMeshComponent)meshComp).SetSkeletalMesh((USkeletalMesh)null, true);
-			}
-			ClearStaticMeshComponent();
-			CurrentUseStaticMesh = false;
+			MeshComp = null;
+		}
+		SetVisible(visible: false, "DisableSkeletalMesh");
+		RemoveTagsListenerInMap(DisplayTags);
+		RemoveTagsListenerInMap(HideTags);
+		RemoveRenderMesh();
+		ResetMeshAnimationState();
+		USkeletalMeshComponent? meshComp2 = MeshComp;
+		if (meshComp2 != null)
+		{
+			((USkinnedMeshComponent)meshComp2).SetSkeletalMesh((USkeletalMesh)null, true);
+		}
+		ClearStaticMeshComponent();
+		CurrentUseStaticMesh = false;
+		USkeletalMeshComponent? meshComp3 = MeshComp;
+		if (meshComp3 != null && ((UnrealObject)meshComp3).IsValid())
+		{
 			UeSkelTickMgrComp?.AddOrRefreshSkeletalMeshComponent(MeshComp);
 			UeSkelTickMgrComp?.EnableOrDisableSkelTick(MeshComp, enable: false);
+		}
+		MeshComp = null;
+	}
+
+	private void RemoveRenderMesh()
+	{
+		if (RenderMeshRegistered)
+		{
+			RenderMeshRegistered = false;
+			Owner.OnDecorationMeshRemoved(this);
 		}
 	}
 
@@ -382,7 +537,7 @@ public class DecorationItem
 		}
 		foreach (int spawnEffectHandle in SpawnEffectHandleList)
 		{
-			EffectSystem.Instance.SetEffectHidden(spawnEffectHandle, !display, "[Decoration] SetVisible");
+			EffectSystem.Instance.SetEffectHidden(spawnEffectHandle, !display, "[Decoration] SetVisible", Owner.ShouldUseLogicHiddenForEffects());
 		}
 	}
 
@@ -418,7 +573,7 @@ public class DecorationItem
 				EffectSystem.Instance.GetEffectActor(num).K2_AttachToComponent((USceneComponent?)(object)MeshComp, FNameUtil.GetDynamicFName(sDecorationConfig_Effect.EffectSocketName), (EAttachmentRule)0, (EAttachmentRule)0, (EAttachmentRule)0, bWeldSimulatedBodies: false);
 				if (!visible)
 				{
-					EffectSystem.Instance.SetEffectHidden(num, bHidden: true, "[Decoration] SpawnEffectsInitHidden");
+					EffectSystem.Instance.SetEffectHidden(num, bHidden: true, "[Decoration] SpawnEffectsInitHidden", Owner.ShouldUseLogicHiddenForEffects());
 				}
 			}
 		}
@@ -475,8 +630,8 @@ public class DecorationItem
 	{
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0037: Expected Obj, but got Unknown
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0112: Expected Obj, but got Unknown
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Expected Obj, but got Unknown
 		Visible = visible;
 		if (CurrentUseStaticMesh)
 		{
@@ -505,40 +660,38 @@ public class DecorationItem
 		}
 		USkeletalMeshComponent? meshComp = MeshComp;
 		UKuroAnimLibrary.EndAnimNotifyStates((meshComp != null) ? meshComp.GetAnimInstance() : null);
-		if (AlwaysUpdate)
+		if (!AlwaysUpdate)
 		{
 			USkeletalMeshComponent? meshComp2 = MeshComp;
-			if (meshComp2 != null)
+			if (meshComp2 != null && ((UnrealObject)meshComp2).IsValid() && ((USkinnedMeshComponent)MeshComp).SkeletalMesh != null)
 			{
-				((USceneComponent)meshComp2).SetVisibility(Visible, false);
+				UeSkelTickMgrComp?.AddOrRefreshSkeletalMeshComponent(MeshComp);
+				UeSkelTickMgrComp?.EnableOrDisableSkelTick(MeshComp, Visible);
 			}
-			DisplayEffects(Visible);
-			return;
 		}
-		USkeletalMeshComponent? meshComp3 = MeshComp;
-		if (((meshComp3 != null) ? ((USkinnedMeshComponent)meshComp3).SkeletalMesh : null) != null)
+		if (!AlwaysUpdate && NeedDelayShow && Visible)
 		{
-			UeSkelTickMgrComp?.AddOrRefreshSkeletalMeshComponent(MeshComp);
-			UeSkelTickMgrComp?.EnableOrDisableSkelTick(MeshComp, Visible);
-		}
-		if (NeedDelayShow && Visible)
-		{
+			USkeletalMeshComponent targetMesh = MeshComp;
+			int configId = CurrentConfigId;
 			TimerSystem.Instance.Next((TTimerAction)((float _) =>
 			{
-				USkeletalMeshComponent? meshComp5 = MeshComp;
-				if (meshComp5 != null)
+				if (IsCurrentDecoration(configId) && MeshComp == targetMesh)
 				{
-					((USceneComponent)meshComp5).SetVisibility(Visible, false);
+					USkeletalMeshComponent val = targetMesh;
+					if (val != null && ((UnrealObject)val).IsValid())
+					{
+						((USceneComponent)targetMesh).SetVisibility(Visible, false);
+						DisplayEffects(Visible);
+					}
 				}
-				DisplayEffects(Visible);
 			}), (Stat)null, (string)null);
 		}
 		else
 		{
-			USkeletalMeshComponent? meshComp4 = MeshComp;
-			if (meshComp4 != null)
+			USkeletalMeshComponent? meshComp3 = MeshComp;
+			if (meshComp3 != null)
 			{
-				((USceneComponent)meshComp4).SetVisibility(Visible, false);
+				((USceneComponent)meshComp3).SetVisibility(Visible, false);
 			}
 			DisplayEffects(Visible);
 		}
@@ -566,31 +719,33 @@ public class DecorationItem
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)Owner).Entity).Id);
 			buffer[1] = ("Id", newId);
-			instance.Error((ELogModule)329, (ELogAuthor)43, "[Decoration] Equip Decoration Error. StaticMesh路径为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)332, (ELogAuthor)43, "[Decoration] Equip Decoration Error. StaticMesh路径为空", (ReadOnlySpan<(string, object)>)buffer);
 			CurrentConfigId = 0;
 			DisableSkeletalMesh();
 			return false;
 		}
+		USkeletalMeshComponent meshComp = MeshComp;
+		RemoveRenderMesh();
+		if (!IsCurrentDecoration(newId) || MeshComp != meshComp)
+		{
+			return false;
+		}
 		CurrentUseStaticMesh = true;
 		ResetMeshAnimationState();
-		USkeletalMeshComponent? meshComp = MeshComp;
-		if (meshComp != null)
+		USkeletalMeshComponent? meshComp2 = MeshComp;
+		if (meshComp2 != null)
 		{
-			((USkinnedMeshComponent)meshComp).SetSkeletalMesh((USkeletalMesh)null, true);
+			((USkinnedMeshComponent)meshComp2).SetSkeletalMesh((USkeletalMesh)null, true);
 		}
-		ResourceSystem.Instance.LoadAsync<UStaticMesh>(text, (Action<UStaticMesh, string>)((UStaticMesh? staticMesh, string _) =>
+		LoadDecorationAsset<UStaticMesh>(text, (Action<UStaticMesh?>)((UStaticMesh? staticMesh) =>
 		{
 			OnStaticMeshLoaded(staticMesh, newId, modelConfig);
-		}), 100, "js_undefined");
+		}));
 		return CurrentConfigId == newId;
 	}
 
 	private void OnStaticMeshLoaded(UStaticMesh? staticMesh, int newId, SDecorationConfig modelConfig)
 	{
-		if (CurrentConfigId != newId || !CurrentUseStaticMesh)
-		{
-			return;
-		}
 		if (staticMesh == null || !((UnrealObject)staticMesh).IsValid())
 		{
 			CurrentConfigId = 0;
@@ -604,7 +759,7 @@ public class DecorationItem
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)Owner).Entity).Id);
 			buffer[1] = ("Id", newId);
-			instance.Warn((ELogModule)329, (ELogAuthor)43, "[Decoration] StaticMesh Load Finished but StaticMeshComp is invalid, skip", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)332, (ELogAuthor)43, "[Decoration] StaticMesh Load Finished but StaticMeshComp is invalid, skip", (ReadOnlySpan<(string, object)>)buffer);
 			CurrentConfigId = 0;
 			DisableSkeletalMesh();
 		}
@@ -666,51 +821,93 @@ public class DecorationItem
 		}
 	}
 
-	private USkeletalMeshComponent? GetSubMeshComponent(string mesh)
+	private static bool HasSubMeshName(string componentName)
 	{
+		if (!string.IsNullOrEmpty(componentName))
+		{
+			return !string.Equals(componentName, "None", StringComparison.OrdinalIgnoreCase);
+		}
+		return false;
+	}
+
+	public bool UsesSubMesh()
+	{
+		if (MeshComp != null)
+		{
+			return MeshComp != CreatedMeshComp;
+		}
+		return false;
+	}
+
+	private bool SelectDecorationMesh(string componentName)
+	{
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
 		USkeletalMeshComponent parentMesh = ParentMesh;
-		if (parentMesh == null || !((UnrealObject)parentMesh).IsValid())
+		if (parentMesh != null && ((UnrealObject)parentMesh).IsValid())
 		{
-			return null;
-		}
-		if (((UActorComponent)ParentMesh).GetOwner() == null || mesh.Length == 0)
-		{
-			return ParentMesh;
-		}
-		TArray<USceneComponent> val = new TArray<USceneComponent>();
-		((USceneComponent)ParentMesh).GetChildrenComponents(true, ref val);
-		TArray<USceneComponent> val2 = val;
-		int num = val2.Num();
-		for (int i = 0; i < num; i++)
-		{
-			USceneComponent val3 = val2.Get(i);
-			string name = ((UnrealUObject)val3).GetName();
-			USkeletalMeshComponent val4 = (USkeletalMeshComponent)(object)((val3 is USkeletalMeshComponent) ? val3 : null);
-			if (val4 != null && name == mesh)
+			AActor owner = ((UActorComponent)ParentMesh).GetOwner();
+			if (owner != null && ((UnrealObject)owner).IsValid())
 			{
-				return val4;
+				AActor owner2 = ((UActorComponent)ParentMesh).GetOwner();
+				USkeletalMeshComponent val = null;
+				if (!HasSubMeshName(componentName))
+				{
+					USkeletalMeshComponent? createdMeshComp = CreatedMeshComp;
+					if (createdMeshComp == null || !((UnrealObject)createdMeshComp).IsValid())
+					{
+						TSubclassOf<UActorComponent> val2 = TSubclassOf<UActorComponent>.op_Implicit(USkeletalMeshComponent.StaticClass());
+						FTransform val3 = new FTransform();
+						UActorComponent val4 = owner2.AddComponentByClass(val2, false, ref val3, false, new FName("Dec" + Index));
+						CreatedMeshComp = (USkeletalMeshComponent?)(object)((val4 is USkeletalMeshComponent) ? val4 : null);
+					}
+					val = CreatedMeshComp;
+				}
+				else
+				{
+					TArray<UActorComponent> val5 = owner2.K2_GetComponentsByClass(TSubclassOf<UActorComponent>.op_Implicit(USkeletalMeshComponent.StaticClass()));
+					for (int i = 0; i < val5.Num(); i++)
+					{
+						UActorComponent val6 = val5.Get(i);
+						USkeletalMeshComponent val7 = (USkeletalMeshComponent)(object)((val6 is USkeletalMeshComponent) ? val6 : null);
+						if (val7 != null && ((UnrealUObject)val7).GetName() == componentName)
+						{
+							val = val7;
+							break;
+						}
+					}
+				}
+				if (val == null || !((UnrealObject)val).IsValid() || val == ParentMesh || !Owner.CanUseDecorationMesh(this, val))
+				{
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+					buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)Owner).Entity).Id);
+					buffer[1] = ("Id", CurrentConfigId);
+					buffer[2] = ("SubMeshName", componentName);
+					instance.Error((ELogModule)332, (ELogAuthor)43, "[Decoration] 饰品组件名称无效、指向主 Mesh 或已被其他饰品占用", (ReadOnlySpan<(string, object)>)buffer);
+					return false;
+				}
+				if (MeshComp != val)
+				{
+					((UActorComponent)val).SetComponentTickEnabled(false);
+				}
+				MeshComp = val;
+				return true;
 			}
 		}
-		return ParentMesh;
+		return false;
 	}
 
 	public void Clear()
 	{
 		_ = CurrentConfigId;
-		DestroyEffects();
-		RemoveTagsListenerInMap(DisplayTags);
-		RemoveTagsListenerInMap(HideTags);
-		ResetMeshAnimationState();
-		USkeletalMeshComponent? meshComp = MeshComp;
-		if (meshComp != null)
-		{
-			((USkinnedMeshComponent)meshComp).SetSkeletalMesh((USkeletalMesh)null, true);
-		}
-		ClearStaticMeshComponent();
+		DisableSkeletalMesh();
 		CurrentConfigId = 0;
-		CurrentUseStaticMesh = false;
-		Visible = false;
-		RequireVisible = false;
 	}
 
 	public int GetDecorationConfigId()

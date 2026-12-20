@@ -71,6 +71,8 @@ public enum ELocalStorageGlobalKey
 	IsSoftLockCameraEnable,
 	JoystickShakeStrength,
 	JoystickShakeType,
+	GamepadSpeakerSwitch,
+	GamepadSpeakerVolume,
 	WalkOrRunRate,
 	JoystickMode,
 	IsAutoSwitchSkillButtonMode,
@@ -201,5 +203,9 @@ public enum ELocalStorageGlobalKey
 	RenderDistanceSliderLevel,
 	LoginDebugAccountLoginMode,
 	PssrEnable,
-	VulkanRefreshRevision
+	VulkanRefreshRevision,
+	MechaFlyDefaultControlMode,
+	MechaFlySprintToggle,
+	MechaFlyVerticalInputRevert,
+	BlockNonCombatMechaVoice
 }

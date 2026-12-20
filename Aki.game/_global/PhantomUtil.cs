@@ -39,6 +39,11 @@ public class PhantomUtil
 
 	public static int GetSkillGroupId(int visionId)
 	{
+		return GetSkillGroupIdInternal(visionId);
+	}
+
+	private static int GetSkillGroupIdInternal(int visionId, EVisionSourceType sourceType = EVisionSourceType.Default)
+	{
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
@@ -63,6 +68,11 @@ public class PhantomUtil
 	}
 
 	public static int GetSkillCd(int visionId)
+	{
+		return GetSkillCdInternal(visionId);
+	}
+
+	private static int GetSkillCdInternal(int visionId, EVisionSourceType sourceType = EVisionSourceType.Default)
 	{
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
@@ -98,6 +108,11 @@ public class PhantomUtil
 
 	public static List<long> GetSkillSettleIds(int visionId)
 	{
+		return GetSkillSettleIdsInternal(visionId);
+	}
+
+	private static List<long> GetSkillSettleIdsInternal(int visionId, EVisionSourceType sourceType = EVisionSourceType.Default)
+	{
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		if (visionId < 200000)
@@ -115,7 +130,12 @@ public class PhantomUtil
 
 	public static SVisionData? GetVisionData(int visionId)
 	{
-		return DataTableUtil.GetDataTableRowFromName<SVisionData>(EDataTable.Vision, visionId.ToString());
+		int num = RouletteModel.Instance.ResolveExploreSkillId(visionId);
+		if (num == 0)
+		{
+			return null;
+		}
+		return DataTableUtil.GetDataTableRowFromName<SVisionData>(EDataTable.Vision, num.ToString());
 	}
 
 	public static EntityHandle? GetSummonedEntity(Entity owner, ESummonType summonType, int position = 1)

@@ -14,6 +14,5 @@ public enum EVehicleType
 	CoBathingEmptyVehicle,
 	Thunderbird,
 	CyberpunkShareEmptyVehicle,
-	WoodenOxenAndFlowingHorses,
-	AnnaVehicle
+	WoodenOxenAndFlowingHorses
 }

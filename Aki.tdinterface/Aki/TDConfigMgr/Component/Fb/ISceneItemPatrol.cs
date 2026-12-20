@@ -15,7 +15,7 @@ public class ISceneItemPatrol : ISceneItemAiType
 
 	private bool _DisableConditionInited;
 
-	private ISceneItemAiPatrolByGameTime? _PatrolTypeCache;
+	private Aki.TDConfigMgr.Component.ISceneItemAiPatrolType _PatrolTypeCache;
 
 	private bool _PatrolTypeInited;
 
@@ -51,7 +51,7 @@ public class ISceneItemPatrol : ISceneItemAiType
 
 	public override bool HideWhenDisable => Instance.HideWhenDisable;
 
-	public virtual ISceneItemAiPatrolByGameTime PatrolType
+	public virtual Aki.TDConfigMgr.Component.ISceneItemAiPatrolType PatrolType
 	{
 		get
 		{
@@ -60,7 +60,7 @@ public class ISceneItemPatrol : ISceneItemAiType
 				return _PatrolTypeCache;
 			}
 			_PatrolTypeInited = true;
-			_PatrolTypeCache = ISceneItemAiPatrolByGameTime.Create(Instance.PatrolType);
+			_PatrolTypeCache = ComponentReadHelper.ReadISceneItemPatrol_PatrolType(Instance);
 			return _PatrolTypeCache;
 		}
 	}

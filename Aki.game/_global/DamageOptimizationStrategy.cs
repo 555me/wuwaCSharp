@@ -10,13 +10,13 @@ public class DamageOptimizationStrategy : BaseOptimizationStrategy
 
 	protected override void OnEnable()
 	{
-		Log.Instance.Info((ELogModule)258, (ELogAuthor)58, "DamageUIOptimizationStrategy Enable", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)261, (ELogAuthor)58, "DamageUIOptimizationStrategy Enable", default(ReadOnlySpan<(string, object)>));
 		DamageOptimizationId = DamageUiController.Instance.EnableDamageViewOptimization();
 	}
 
 	protected override void OnDisable()
 	{
-		Log.Instance.Info((ELogModule)258, (ELogAuthor)58, "DamageUIOptimizationStrategy Disable", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)261, (ELogAuthor)58, "DamageUIOptimizationStrategy Disable", default(ReadOnlySpan<(string, object)>));
 		DamageUiController.Instance.DisableDamageViewOptimization(DamageOptimizationId);
 	}
 }

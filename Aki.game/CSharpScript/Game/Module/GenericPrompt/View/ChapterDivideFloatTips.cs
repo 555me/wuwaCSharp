@@ -61,7 +61,7 @@ public class ChapterDivideFloatTips : GenericPromptFloatTipsBase
 		CurrentChapterConf = ConfigQuestChapterById.GetConfig(chapterId, true);
 		if (!CurrentChapterConf.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)10, "策划的章节Id配错了！！", new ReadOnlySpan<(string, object)>(("错误的章节Id", (object)chapterId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)10, "策划的章节Id配错了！！", new ReadOnlySpan<(string, object)>(("错误的章节Id", (object)chapterId)));
 		}
 	}
 

@@ -10,6 +10,10 @@ public class ITakePhoto2BeforeYourEyesMode : ITakePhoto2ModeBase
 
 	private bool _SuccessCameraBehaviorInited;
 
+	private ITakePhoto2SuccessCameraRestriction? _SuccessCameraRestrictionCache;
+
+	private bool _SuccessCameraRestrictionInited;
+
 	public override ETakePhoto2Mode Type => (ETakePhoto2Mode)Instance.Type;
 
 	public virtual Aki.TDConfigMgr.Quest.ITakePhoto2SuccessCameraBehaviorBase SuccessCameraBehavior
@@ -23,6 +27,20 @@ public class ITakePhoto2BeforeYourEyesMode : ITakePhoto2ModeBase
 			_SuccessCameraBehaviorInited = true;
 			_SuccessCameraBehaviorCache = QuestReadHelper.ReadITakePhoto2BeforeYourEyesMode_SuccessCameraBehavior(Instance);
 			return _SuccessCameraBehaviorCache;
+		}
+	}
+
+	public virtual ITakePhoto2SuccessCameraRestriction? SuccessCameraRestriction
+	{
+		get
+		{
+			if (_SuccessCameraRestrictionInited)
+			{
+				return _SuccessCameraRestrictionCache;
+			}
+			_SuccessCameraRestrictionInited = true;
+			_SuccessCameraRestrictionCache = ITakePhoto2SuccessCameraRestriction.Create(Instance.SuccessCameraRestriction);
+			return _SuccessCameraRestrictionCache;
 		}
 	}
 

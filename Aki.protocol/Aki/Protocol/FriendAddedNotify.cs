@@ -11,7 +11,7 @@ public sealed class FriendAddedNotify : IMessage<FriendAddedNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 14;
+	public const int InfoFieldNumber = 13;
 
 	private FriendInfo info_;
 
@@ -126,7 +126,7 @@ public sealed class FriendAddedNotify : IMessage<FriendAddedNotify>, IMessage, I
 	{
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class FriendAddedNotify : IMessage<FriendAddedNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

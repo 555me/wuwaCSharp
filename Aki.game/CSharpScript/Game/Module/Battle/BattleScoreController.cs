@@ -13,15 +13,15 @@ public class BattleScoreController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)25993, (Action<IMessage, CallbackStatus>)HandleBattleScoreNotify);
-		Net.Instance.Register((ENotifyMessageId)24023, (Action<IMessage, CallbackStatus>)HandleBattleScoreEnableNotify);
+		Net.Instance.Register((ENotifyMessageId)15605, (Action<IMessage, CallbackStatus>)HandleBattleScoreNotify);
+		Net.Instance.Register((ENotifyMessageId)23360, (Action<IMessage, CallbackStatus>)HandleBattleScoreEnableNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25993);
-		Net.Instance.UnRegister((ENotifyMessageId)24023);
+		Net.Instance.UnRegister((ENotifyMessageId)15605);
+		Net.Instance.UnRegister((ENotifyMessageId)23360);
 		return true;
 	}
 

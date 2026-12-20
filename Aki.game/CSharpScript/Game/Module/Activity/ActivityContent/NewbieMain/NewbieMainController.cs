@@ -15,12 +15,12 @@ public class NewbieMainController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27645, (Action<IMessage, CallbackStatus>)OnNewbieMainTaskUpdate);
+		Net.Instance.Register((ENotifyMessageId)19067, (Action<IMessage, CallbackStatus>)OnNewbieMainTaskUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27645);
+		Net.Instance.UnRegister((ENotifyMessageId)19067);
 	}
 
 	private void OnNewbieMainTaskUpdate(IMessage? msg, CallbackStatus? status)
@@ -45,7 +45,7 @@ public class NewbieMainController : ActivityControllerBase
 		NewbieFetchScoreRewardRequest val = NewbieFetchScoreRewardRequest.Create();
 		val.ActivityId = activityId;
 		val.ScoreRewardIds.AddRange((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)25135, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23607, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -58,7 +58,7 @@ public class NewbieMainController : ActivityControllerBase
 			}
 			else if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 29217);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 27496);
 				callback?.Invoke(obj: false);
 			}
 			else

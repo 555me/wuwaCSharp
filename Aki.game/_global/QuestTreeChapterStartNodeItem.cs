@@ -29,7 +29,7 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__7 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__9 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -63,7 +63,7 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__7>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__9>(ref val2, ref this);
 						return;
 					}
 				}
@@ -106,7 +106,7 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshByData_003Ed__10 : IAsyncStateMachine
+	private struct _003CRefreshByData_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -144,7 +144,7 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshByData_003Ed__10>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshByData_003Ed__12>(ref val2, ref this);
 						return;
 					}
 				}
@@ -187,7 +187,7 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshInfo_003Ed__11 : IAsyncStateMachine
+	private struct _003CRefreshInfo_003Ed__13 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -231,7 +231,7 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshInfo_003Ed__11>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshInfo_003Ed__13>(ref val2, ref this);
 						return;
 					}
 				}
@@ -280,6 +280,18 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 
 	private QuestTreeChapterData Data;
 
+	public bool IsNodeTreeReady
+	{
+		get
+		{
+			if (!IsDestroyOrDestroying)
+			{
+				return QuestTreeNodeItemBase<List<QuestTreeNodeData>>.AreLayoutNodesReady(LayoutChildren);
+			}
+			return false;
+		}
+	}
+
 	public QuestTreeChapterStartNodeItem(QuestTreeChapterData data)
 	{
 		Data = data;
@@ -306,17 +318,17 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__7))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__9))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__7 obj = default;
+		_003COnBeforeStartAsync_003Ed__9 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__7>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__9>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -338,32 +350,32 @@ public class QuestTreeChapterStartNodeItem : UiPanelBase
 		QuestTreeModel.Instance.ViewModelChapter.RemoveHeightBalanceValue(Data.Id);
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshByData_003Ed__10))]
+	[AsyncStateMachine(typeof(_003CRefreshByData_003Ed__12))]
 	public UniTask RefreshByData(QuestTreeChapterData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshByData_003Ed__10 obj = default;
+		_003CRefreshByData_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshByData_003Ed__10>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshByData_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshInfo_003Ed__11))]
+	[AsyncStateMachine(typeof(_003CRefreshInfo_003Ed__13))]
 	private UniTask RefreshInfo()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshInfo_003Ed__11 obj = default;
+		_003CRefreshInfo_003Ed__13 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshInfo_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshInfo_003Ed__13>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

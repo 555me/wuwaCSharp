@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Protocol;
+using CSharpScript.Game.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.ServerStorage;
 using CSharpScript.Game.ServerStorage.Container;
@@ -84,7 +85,7 @@ public class GachaAccumulateModel : ModelBase
 		int gachaAccumulateId = protoInfo.GachaAccumulateId;
 		if (gachaAccumulateId == 0)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)28, "[GachaAccumulateModel] AccumulateId 为 0，数据异常", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)28, "[GachaAccumulateModel] AccumulateId 为 0，数据异常", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GachaAccumulateData gachaAccumulateData = new GachaAccumulateData
@@ -157,7 +158,8 @@ public class GachaAccumulateModel : ModelBase
 			IsBigReward = protoReward.IsBigReward,
 			CycleCount = protoReward.CycleCount,
 			CycleRewardedTimes = protoReward.CycleRewardedTimes,
-			IsPreView = protoReward.IsPreView
+			IsPreView = protoReward.IsPreView,
+			NeedAutoOpenTips = protoReward.NeedAutoOpenTips
 		};
 		MapField<int, int> rewardContent = protoReward.RewardContent;
 		if (rewardContent != null)
@@ -199,6 +201,45 @@ public class GachaAccumulateModel : ModelBase
 				serverStorageSet.Add(protoGachaInfo.Id);
 			}
 		}
+	}
+
+	public bool IfGachaAccumulateNeedAutoOpenTipsByReward(int accumulateId)
+	{
+		if (accumulateId == 0)
+		{
+			return false;
+		}
+		GachaAccumulateData accumulateData = GetAccumulateData(accumulateId);
+		if (accumulateData?.GroupData == null)
+		{
+			return false;
+		}
+		HashSet<int> hashSet = new HashSet<int>();
+		bool result = false;
+		foreach (GachaAccumulateRewardData rewardInfo in accumulateData.GroupData.RewardInfos)
+		{
+			if (rewardInfo.NeedAutoOpenTips && accumulateData.CurGachaNum >= rewardInfo.GachaNum)
+			{
+				hashSet.Add(rewardInfo.Id);
+				if (rewardInfo.Status != EGachaAccumulateRewardStatus.Claimed)
+				{
+					result = true;
+				}
+			}
+		}
+		Dictionary<int, HashSet<int>> dictionary = LocalStorage.GetPlayer<Dictionary<int, HashSet<int>>>(ELocalStoragePlayerKey.GachaAccumulateAutoOpenReward) ?? new Dictionary<int, HashSet<int>>();
+		dictionary.TryGetValue(accumulateId, out var value);
+		if (hashSet.Count == 0)
+		{
+			return false;
+		}
+		if (value != null && hashSet.SetEquals(value))
+		{
+			return false;
+		}
+		dictionary[accumulateId] = hashSet;
+		LocalStorage.SetPlayer(ELocalStoragePlayerKey.GachaAccumulateAutoOpenReward, dictionary);
+		return result;
 	}
 
 	public static GachaAccumulateModel GetOrCreateInstance()

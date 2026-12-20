@@ -13,13 +13,13 @@ public sealed class PartUpdateNotify : IMessage<PartUpdateNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int PartInfosFieldNumber = 10;
+	public const int PartInfosFieldNumber = 1;
 
-	private static readonly FieldCodec<PartInformation> _repeated_partInfos_codec = FieldCodec.ForMessage<PartInformation>(82u, PartInformation.Parser);
+	private static readonly FieldCodec<PartInformation> _repeated_partInfos_codec = FieldCodec.ForMessage<PartInformation>(10u, PartInformation.Parser);
 
 	private readonly RepeatedField<PartInformation> partInfos_ = new RepeatedField<PartInformation>();
 
@@ -145,7 +145,7 @@ public sealed class PartUpdateNotify : IMessage<PartUpdateNotify>, IMessage, IEq
 		partInfos_.WriteTo(ref output, _repeated_partInfos_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class PartUpdateNotify : IMessage<PartUpdateNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
+			case 10u:
 				partInfos_.AddEntriesFrom(ref input, _repeated_partInfos_codec);
 				break;
-			case 104u:
+			case 88u:
 				EntityId = input.ReadInt64();
 				break;
 			}

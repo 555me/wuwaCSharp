@@ -519,7 +519,7 @@ public class CalabashModel : ModelBase
 		IReadOnlyList<RefineRecommend> configList = ConfigRefineRecommendByCost.GetConfigList(cost, true);
 		if (configList.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)76, "获取洗炼推荐配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("cost", (object)cost)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)76, "获取洗炼推荐配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("cost", (object)cost)));
 			return new int[0];
 		}
 		foreach (RefineRecommend item in configList)

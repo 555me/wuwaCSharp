@@ -1,8 +1,8 @@
-public interface IBeginSkillBehaviorActionParam
+public interface IBeginSkillBehaviorActionParam : ISkillBehaviorTransformParam
 {
-	Entity Entity { get; set; }
+	new Entity Entity { get; set; }
 
-	BaseSkillComponent SkillComponent { get; set; }
+	new BaseSkillComponent SkillComponent { get; set; }
 
-	Skill Skill { get; set; }
+	new Skill Skill { get; set; }
 }

@@ -17,6 +17,12 @@ public class GuideGroupInfo
 
 	public bool IsFake;
 
+	public readonly bool IsStandalone;
+
+	internal readonly IReadOnlyList<int>? StandaloneStepIds;
+
+	private Action<bool>? StandaloneCompletedCallback;
+
 	public int CurrentStepIndex = -1;
 
 	public CustomPromise? FinishPromise;
@@ -36,8 +42,16 @@ public class GuideGroupInfo
 	}
 
 	public GuideGroupInfo(int groupId)
+		: this(groupId, null, null)
+	{
+	}
+
+	internal GuideGroupInfo(int groupId, IReadOnlyList<int>? standaloneStepIds, Action<bool>? onStandaloneCompleted)
 	{
 		Id = groupId;
+		StandaloneStepIds = standaloneStepIds;
+		IsStandalone = standaloneStepIds != null;
+		StandaloneCompletedCallback = onStandaloneCompleted;
 		StateMachine = new StateMachine<GuideGroupInfo, EGuideGroupState>(this, (Action<EGuideGroupState, EGuideGroupState>)null);
 		StateMachine.AddState<InitState>(EGuideGroupState.Init, (IEntityArgs)null);
 		StateMachine.AddState<OpeningState>(EGuideGroupState.Opening, (IEntityArgs)null);
@@ -45,6 +59,18 @@ public class GuideGroupInfo
 		StateMachine.AddState<PendingState>(EGuideGroupState.Pending, (IEntityArgs)null);
 		StateMachine.AddState<FinishingState>(EGuideGroupState.Finishing, (IEntityArgs)null);
 		StateMachine.Start(EGuideGroupState.Init);
+	}
+
+	internal void NotifyStandaloneEnded(bool finished)
+	{
+		Action<bool>? standaloneCompletedCallback = StandaloneCompletedCallback;
+		StandaloneCompletedCallback = null;
+		if (FinishPromise != null)
+		{
+			FinishPromise.SetResult();
+			FinishPromise = null;
+		}
+		standaloneCompletedCallback?.Invoke(finished);
 	}
 
 	public bool GetIfPreExecute()
@@ -64,12 +90,12 @@ public class GuideGroupInfo
 		EGuideGroupState eGuideGroupState = groupState;
 		if (groupState == EGuideGroupState.Opening && StateMachine.CurrentState != EGuideGroupState.Init)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "引导组正在执行中, 不再重复执行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "引导组正在执行中, 不再重复执行", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (groupState == EGuideGroupState.Executing && !CanEnterExecuting())
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "引导组暂时无法执行, 挂起", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "引导组暂时无法执行, 挂起", default(ReadOnlySpan<(string, object)>));
 			eGuideGroupState = EGuideGroupState.Pending;
 		}
 		if (groupState == EGuideGroupState.Finishing && !IsFake)
@@ -83,7 +109,7 @@ public class GuideGroupInfo
 				buffer[0] = ("GroupId", Id);
 				buffer[1] = ("isFinish", flag);
 				buffer[2] = ("canRepeat", flag2);
-				instance.Error((ELogModule)50, (ELogAuthor)16, "引导组未配置为可重复完成但重复请求完成, 跳过服务端完成步骤", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)52, (ELogAuthor)16, "引导组未配置为可重复完成但重复请求完成, 跳过服务端完成步骤", (ReadOnlySpan<(string, object)>)buffer);
 				eGuideGroupState = EGuideGroupState.Init;
 			}
 		}
@@ -104,7 +130,7 @@ public class GuideGroupInfo
 		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
 		if (StepInfoList.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "引导组未配置当前平台的步骤, 执行失败, 中断当前引导组", new ReadOnlySpan<(string, object)>(("组Id", (object)Id)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "引导组未配置当前平台的步骤, 执行失败, 中断当前引导组", new ReadOnlySpan<(string, object)>(("组Id", (object)Id)));
 			Break();
 			return;
 		}
@@ -167,7 +193,14 @@ public class GuideGroupInfo
 		EndCurrentStep();
 		CurrentStepIndex = -1;
 		SwitchState(EGuideGroupState.Init);
-		EventSystem.Instance.Emit(EEventName.GuideGroupRest, Id);
+		if (IsStandalone)
+		{
+			NotifyStandaloneEnded(finished: false);
+		}
+		else
+		{
+			EventSystem.Instance.Emit(EEventName.GuideGroupRest, Id);
+		}
 	}
 
 	public bool HasAnyFinishedStep(HashSet<int> stepIdSet)
@@ -187,13 +220,22 @@ public class GuideGroupInfo
 	{
 		if (StateMachine.CurrentState != EGuideGroupState.Init)
 		{
-			if (!GuideModel.Instance.IsGroupCanRepeat(Id))
+			if (IsStandalone)
+			{
+				EndCurrentStep();
+				CurrentStepIndex = -1;
+				SwitchState(EGuideGroupState.Init);
+				NotifyStandaloneEnded(finished: false);
+			}
+			else if (!GuideModel.Instance.IsGroupCanRepeat(Id))
 			{
 				SwitchState(EGuideGroupState.Finishing);
-				return;
 			}
-			SwitchState(EGuideGroupState.Init);
-			EventSystem.Instance.Emit(EEventName.GuideGroupBreak, Id);
+			else
+			{
+				SwitchState(EGuideGroupState.Init);
+				EventSystem.Instance.Emit(EEventName.GuideGroupBreak, Id);
+			}
 		}
 	}
 
@@ -201,7 +243,7 @@ public class GuideGroupInfo
 	{
 		if (LoadingModel.Instance.IsLoading || LoadingModel.Instance.IsLoadingView)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "引导组不能打开, 因为loading还没完成", new ReadOnlySpan<(string, object)>(("组Id", (object)Id)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "引导组不能打开, 因为loading还没完成", new ReadOnlySpan<(string, object)>(("组Id", (object)Id)));
 			return false;
 		}
 		return true;

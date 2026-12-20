@@ -7,7 +7,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.WorldMap.SubViews.Common.TipList;
 
-public class WorldMapSecondaryTipListItem : UiPanelBase, IGridProxy<IWorldMapSecondaryTipItemParam>
+public class WorldMapSecondaryTipListItem : UiPanelBase, IGridProxy<IWorldMapSecondaryTipItemParam>, IGridProxy
 {
 	private static class EComponents
 	{
@@ -16,7 +16,7 @@ public class WorldMapSecondaryTipListItem : UiPanelBase, IGridProxy<IWorldMapSec
 		public const int TxtItemDesc = 1;
 	}
 
-	public IScrollViewDelegate<IGridProxy<IWorldMapSecondaryTipItemParam>, IWorldMapSecondaryTipItemParam>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

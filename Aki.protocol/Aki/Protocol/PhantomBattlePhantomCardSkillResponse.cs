@@ -13,25 +13,25 @@ public sealed class PhantomBattlePhantomCardSkillResponse : IMessage<PhantomBatt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int EffectTypeFieldNumber = 4;
+	public const int EffectTypeFieldNumber = 2;
 
 	private int effectType_;
 
-	public const int FighterUIdFieldNumber = 11;
+	public const int FighterUIdFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_fighterUId_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_fighterUId_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> fighterUId_ = new RepeatedField<int>();
 
-	public const int NumFieldNumber = 12;
+	public const int NumFieldNumber = 5;
 
 	private int num_;
 
-	public const int CardUIdFieldNumber = 8;
+	public const int CardUIdFieldNumber = 12;
 
 	private int cardUId_;
 
@@ -225,24 +225,24 @@ public sealed class PhantomBattlePhantomCardSkillResponse : IMessage<PhantomBatt
 	{
 		if (EffectType != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(EffectType);
 		}
-		if (CardUId != 0)
+		if (Num != 0)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(CardUId);
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(Num);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		fighterUId_.WriteTo(ref output, _repeated_fighterUId_codec);
-		if (Num != 0)
+		if (CardUId != 0)
 		{
 			output.WriteRawTag((byte)96);
-			output.WriteInt32(Num);
+			output.WriteInt32(CardUId);
 		}
 		if (_unknownFields != null)
 		{
@@ -325,21 +325,21 @@ public sealed class PhantomBattlePhantomCardSkillResponse : IMessage<PhantomBatt
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				EffectType = input.ReadInt32();
 				break;
-			case 64u:
-				CardUId = input.ReadInt32();
+			case 40u:
+				Num = input.ReadInt32();
 				break;
-			case 80u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 88u:
-			case 90u:
+			case 64u:
+			case 66u:
 				fighterUId_.AddEntriesFrom(ref input, _repeated_fighterUId_codec);
 				break;
 			case 96u:
-				Num = input.ReadInt32();
+				CardUId = input.ReadInt32();
 				break;
 			}
 		}

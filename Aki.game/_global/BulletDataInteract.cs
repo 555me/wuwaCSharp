@@ -50,4 +50,9 @@ public class BulletDataInteract
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 	}
+
+	public void Preload()
+	{
+		InitSceneInteract();
+	}
 }

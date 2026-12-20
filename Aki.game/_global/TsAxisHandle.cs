@@ -77,7 +77,7 @@ public class TsAxisHandle : UObject, IUnrealUObject, IUnrealObject
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		if (onInputAxis == null)
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)10, "添加Axis输入绑定时，回调不存在", new ReadOnlySpan<(string, object)>(("axisName", (object)axisName)));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)10, "添加Axis输入绑定时，回调不存在", new ReadOnlySpan<(string, object)>(("axisName", (object)axisName)));
 			return;
 		}
 		AxisName = axisName;

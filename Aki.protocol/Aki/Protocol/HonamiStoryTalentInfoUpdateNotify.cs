@@ -13,9 +13,9 @@ public sealed class HonamiStoryTalentInfoUpdateNotify : IMessage<HonamiStoryTale
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HonamiStoryTalentInfosFieldNumber = 10;
+	public const int HonamiStoryTalentInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<HonamiStoryTalentInfo> _repeated_honamiStoryTalentInfos_codec = FieldCodec.ForMessage<HonamiStoryTalentInfo>(82u, HonamiStoryTalentInfo.Parser);
+	private static readonly FieldCodec<HonamiStoryTalentInfo> _repeated_honamiStoryTalentInfos_codec = FieldCodec.ForMessage<HonamiStoryTalentInfo>(50u, HonamiStoryTalentInfo.Parser);
 
 	private readonly RepeatedField<HonamiStoryTalentInfo> honamiStoryTalentInfos_ = new RepeatedField<HonamiStoryTalentInfo>();
 
@@ -160,7 +160,7 @@ public sealed class HonamiStoryTalentInfoUpdateNotify : IMessage<HonamiStoryTale
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

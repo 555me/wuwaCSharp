@@ -13,31 +13,31 @@ public sealed class CookFoodResponse : IMessage<CookFoodResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 5;
+	public const int CodeFieldNumber = 9;
 
 	private ErrorCode code_;
 
-	public const int IdFieldNumber = 13;
+	public const int IdFieldNumber = 10;
 
 	private int id_;
 
-	public const int ItemInfosFieldNumber = 1;
+	public const int ItemInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<SingleItemInfo> _repeated_itemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(10u, SingleItemInfo.Parser);
+	private static readonly FieldCodec<SingleItemInfo> _repeated_itemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(50u, SingleItemInfo.Parser);
 
 	private readonly RepeatedField<SingleItemInfo> itemInfos_ = new RepeatedField<SingleItemInfo>();
 
-	public const int ActiveSkillTypeFieldNumber = 11;
+	public const int ActiveSkillTypeFieldNumber = 5;
 
 	private int activeSkillType_;
 
-	public const int ExtraItemInfosFieldNumber = 4;
+	public const int ExtraItemInfosFieldNumber = 7;
 
-	private static readonly FieldCodec<SingleItemInfo> _repeated_extraItemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(34u, SingleItemInfo.Parser);
+	private static readonly FieldCodec<SingleItemInfo> _repeated_extraItemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(58u, SingleItemInfo.Parser);
 
 	private readonly RepeatedField<SingleItemInfo> extraItemInfos_ = new RepeatedField<SingleItemInfo>();
 
-	public const int RoleIdFieldNumber = 15;
+	public const int RoleIdFieldNumber = 8;
 
 	private int roleId_;
 
@@ -239,27 +239,27 @@ public sealed class CookFoodResponse : IMessage<CookFoodResponse>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		itemInfos_.WriteTo(ref output, _repeated_itemInfos_codec);
-		extraItemInfos_.WriteTo(ref output, _repeated_extraItemInfos_codec);
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)Code);
-		}
 		if (ActiveSkillType != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActiveSkillType);
+		}
+		itemInfos_.WriteTo(ref output, _repeated_itemInfos_codec);
+		extraItemInfos_.WriteTo(ref output, _repeated_extraItemInfos_codec);
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(RoleId);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)Code);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(Id);
-		}
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,23 +344,23 @@ public sealed class CookFoodResponse : IMessage<CookFoodResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				itemInfos_.AddEntriesFrom(ref input, _repeated_itemInfos_codec);
-				break;
-			case 34u:
-				extraItemInfos_.AddEntriesFrom(ref input, _repeated_extraItemInfos_codec);
-				break;
 			case 40u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 88u:
 				ActiveSkillType = input.ReadInt32();
 				break;
-			case 104u:
-				Id = input.ReadInt32();
+			case 50u:
+				itemInfos_.AddEntriesFrom(ref input, _repeated_itemInfos_codec);
 				break;
-			case 120u:
+			case 58u:
+				extraItemInfos_.AddEntriesFrom(ref input, _repeated_extraItemInfos_codec);
+				break;
+			case 64u:
 				RoleId = input.ReadInt32();
+				break;
+			case 72u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 80u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

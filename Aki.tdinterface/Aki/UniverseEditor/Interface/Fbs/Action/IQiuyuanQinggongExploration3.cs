@@ -21,11 +21,6 @@ public struct IQiuyuanQinggongExploration3 : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQiuyuanQinggongExploration3 GetRootAsIQiuyuanQinggongExploration3(ByteBuffer _bb)
 	{
 		return GetRootAsIQiuyuanQinggongExploration3(_bb, default);
@@ -47,53 +42,5 @@ public struct IQiuyuanQinggongExploration3 : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQiuyuanQinggongExploration3> CreateIQiuyuanQinggongExploration3(FlatBufferBuilder builder, ELeisureInteract Type = ELeisureInteract.CustomSkill)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIQiuyuanQinggongExploration3(builder);
-	}
-
-	public static void StartIQiuyuanQinggongExploration3(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELeisureInteract type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IQiuyuanQinggongExploration3> EndIQiuyuanQinggongExploration3(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQiuyuanQinggongExploration3>(builder.EndTable());
-	}
-
-	public IQiuyuanQinggongExploration3T UnPack()
-	{
-		IQiuyuanQinggongExploration3T qiuyuanQinggongExploration3T = new IQiuyuanQinggongExploration3T();
-		UnPackTo(qiuyuanQinggongExploration3T);
-		return qiuyuanQinggongExploration3T;
-	}
-
-	public void UnPackTo(IQiuyuanQinggongExploration3T _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IQiuyuanQinggongExploration3> Pack(FlatBufferBuilder builder, IQiuyuanQinggongExploration3T _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQiuyuanQinggongExploration3(builder, _o.Type);
 	}
 }

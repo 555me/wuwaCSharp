@@ -1133,7 +1133,7 @@ public class DangoBrawlPnlBackpack : UiPanelBase, IDangoBrawlBagDropZoneExtra, I
 						_003Cplayed_003E5__3 = _003CmainPanel_003E5__2 != null;
 						if (!_003Cplayed_003E5__3)
 						{
-							Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[PlayComposeFxAsync] 跳过合成飞行动效：mainUid={mainUid} mainPanel={_003CmainPanel_003E5__2 != null}", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[PlayComposeFxAsync] 跳过合成飞行动效：mainUid={mainUid} mainPanel={_003CmainPanel_003E5__2 != null}", default(ReadOnlySpan<(string, object)>));
 						}
 						if (_003Cplayed_003E5__3)
 						{

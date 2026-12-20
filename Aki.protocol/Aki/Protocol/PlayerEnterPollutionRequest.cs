@@ -11,11 +11,11 @@ public sealed class PlayerEnterPollutionRequest : IMessage<PlayerEnterPollutionR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ManagerEntityIdFieldNumber = 1;
+	public const int ManagerEntityIdFieldNumber = 3;
 
 	private long managerEntityId_;
 
-	public const int RangeTypeFieldNumber = 13;
+	public const int RangeTypeFieldNumber = 4;
 
 	private PlayEnterOrExitPollutionRangeType rangeType_;
 
@@ -153,12 +153,12 @@ public sealed class PlayerEnterPollutionRequest : IMessage<PlayerEnterPollutionR
 	{
 		if (ManagerEntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(ManagerEntityId);
 		}
 		if (RangeType != PlayEnterOrExitPollutionRangeType.EnterAction)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)RangeType);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PlayerEnterPollutionRequest : IMessage<PlayerEnterPollutionR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				ManagerEntityId = input.ReadInt64();
 				break;
-			case 104u:
+			case 32u:
 				RangeType = (PlayEnterOrExitPollutionRangeType)input.ReadEnum();
 				break;
 			}

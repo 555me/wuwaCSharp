@@ -61,7 +61,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 		buffer[0] = ("activityId", activityId);
 		buffer[1] = ("监听数", AppearConditionHandleMap.Count);
 		buffer[2] = ("存档读入记录数", PlayerData.GetSpecialStateCount());
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 读档重建特批运行态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 读档重建特批运行态", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void OnDayStart(int dayIndex)
@@ -120,7 +120,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("behaviorId", behaviorId);
 				buffer[1] = ("acceptDeadline", row.AcceptDeadline);
-				instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批到接取截止日仍未出现，停止监听出现条件", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批到接取截止日仍未出现，停止监听出现条件", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return;
 		}
@@ -151,7 +151,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("behaviorId", behaviorId);
 			buffer2[1] = ("showConditionGroupId", row.ShowConditionGroupId);
-			instance2.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 特批注册出现监听失败，请检查条件是否可监听及条件构建日志", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 特批注册出现监听失败，请检查条件是否可监听及条件构建日志", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -219,7 +219,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			}
 			reference3 = ("appearDay", num3);
 			buffer[4] = ("dayIndex", SolarSchoolGamePlayModel.Instance.TimeData.DayIndex);
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批出现", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批出现", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -261,7 +261,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 				SolarSchoolBehavior value = specialRow.Value;
 				reference = ("acceptDeadline", value.AcceptDeadline);
 				buffer[2] = ("dayIndex", dayIndex);
-				instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批未接取即过期", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批未接取即过期", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -307,7 +307,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			ref(string, object) reference2 = ref buffer[5];
 			value = specialRow.Value;
 			reference2 = ("failAction", value.FailAction);
-			instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批到期未完成，判失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批到期未完成，判失败", (ReadOnlySpan<(string, object)>)buffer);
 			SolarSchoolActionBase solarSchoolActionBase = instance.CreateAction(EActivityActionType.SolarSchoolPopup, SolarSchoolPopupAction.CreateEventPopupParams(ESolarSchoolPopupId.SpecialBehaviorFail, allSpecialBehaviorId));
 			if (solarSchoolActionBase != null)
 			{
@@ -388,7 +388,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 					ref(string, object) reference2 = ref buffer[2];
 					value = specialRow.Value;
 					reference2 = ("acceptDeadline", value.AcceptDeadline);
-					instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批配表错误：出现日晚于接取截止日，该特批永远不会出现", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批配表错误：出现日晚于接取截止日，该特批永远不会出现", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -437,7 +437,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 				ref(string, object) reference2 = ref buffer[2];
 				value = specialRow.Value;
 				reference2 = ("acceptDeadline", value.AcceptDeadline);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批配表错误：完成截止日早于接取截止日", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批配表错误：完成截止日早于接取截止日", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (totalDay > 0)
 			{
@@ -451,7 +451,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 					value = specialRow.Value;
 					reference3 = ("finishDeadline", value.FinishDeadline);
 					buffer2[2] = ("totalDay", totalDay);
-					instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批配表错误：完成截止日超过总天数", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批配表错误：完成截止日超过总天数", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 			}
 		}
@@ -475,7 +475,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 				SolarSchoolBehavior value = specialRow.Value;
 				reference = ("acceptDeadline", value.AcceptDeadline);
 				buffer[2] = ("解锁日", dayIndex);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批配表错误：特批功能解锁晚于接取截止日，该特批永远不会出现", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批配表错误：特批功能解锁晚于接取截止日，该特批永远不会出现", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -516,7 +516,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 					ref(string, object) reference = ref buffer[2];
 					value = specialRow.Value;
 					reference = ("需要次数", value.FinishCount);
-					instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批完成", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批完成", (ReadOnlySpan<(string, object)>)buffer);
 					return true;
 				}
 			}
@@ -655,7 +655,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer6 = default;
 			buffer6[0] = ("behaviorId", behaviorId);
 			buffer6[1] = ("dayIndex", SolarSchoolGamePlayModel.Instance.TimeData.DayIndex);
-			instance6.Error((ELogModule)352, (ELogAuthor)79, text6, (ReadOnlySpan<(string, object)>)buffer6);
+			instance6.Error((ELogModule)355, (ELogAuthor)79, text6, (ReadOnlySpan<(string, object)>)buffer6);
 			break;
 		}
 		case ESolarSchoolSpecialAcceptFailType.ConfigMissing:
@@ -665,7 +665,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 			buffer5[0] = ("behaviorId", behaviorId);
 			buffer5[1] = ("activityId", ActivityId);
-			instance5.Error((ELogModule)352, (ELogAuthor)79, text5, (ReadOnlySpan<(string, object)>)buffer5);
+			instance5.Error((ELogModule)355, (ELogAuthor)79, text5, (ReadOnlySpan<(string, object)>)buffer5);
 			break;
 		}
 		case ESolarSchoolSpecialAcceptFailType.StateNotAppeared:
@@ -675,7 +675,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 			buffer4[0] = ("behaviorId", behaviorId);
 			buffer4[1] = ("state", GetState(behaviorId));
-			instance4.Error((ELogModule)352, (ELogAuthor)79, text4, (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)355, (ELogAuthor)79, text4, (ReadOnlySpan<(string, object)>)buffer4);
 			break;
 		}
 		case ESolarSchoolSpecialAcceptFailType.AcceptDeadlinePassed:
@@ -686,7 +686,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			buffer3[0] = ("behaviorId", behaviorId);
 			buffer3[1] = ("acceptDeadline", GetAcceptDeadline(behaviorId));
 			buffer3[2] = ("dayIndex", SolarSchoolGamePlayModel.Instance.TimeData.DayIndex);
-			instance3.Error((ELogModule)352, (ELogAuthor)79, text3, (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)355, (ELogAuthor)79, text3, (ReadOnlySpan<(string, object)>)buffer3);
 			break;
 		}
 		case ESolarSchoolSpecialAcceptFailType.AttrNotSatisfied:
@@ -699,7 +699,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			buffer2[1] = ("attr", value.Attr);
 			buffer2[2] = ("当前值", PlayerData.GetAttr(value.Attr));
 			buffer2[3] = ("需求值", value.RequireValue);
-			instance2.Error((ELogModule)352, (ELogAuthor)79, text2, (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)79, text2, (ReadOnlySpan<(string, object)>)buffer2);
 			break;
 		}
 		default:
@@ -709,7 +709,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("behaviorId", behaviorId);
 			buffer[1] = ("failType", acceptFailType);
-			instance.Error((ELogModule)352, (ELogAuthor)79, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, text, (ReadOnlySpan<(string, object)>)buffer);
 			break;
 		}
 		}
@@ -848,7 +848,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 		buffer[2] = ("finishDeadline", num);
 		buffer[3] = ("需要次数", value.FinishCount);
 		buffer[4] = ("占用星期", string.Join(",", value.GetOccupyDayOfWeekArray()));
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批接取成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批接取成功", (ReadOnlySpan<(string, object)>)buffer);
 		if (value.AcceptAction != 0)
 		{
 			SolarSchoolGamePlayModel instance2 = SolarSchoolGamePlayModel.Instance;
@@ -859,7 +859,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("behaviorId", behaviorId);
 				buffer2[1] = ("acceptAction", value.AcceptAction);
-				instance3.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批接取 AVG 未投递：当前无可注入 Task", (ReadOnlySpan<(string, object)>)buffer2);
+				instance3.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批接取 AVG 未投递：当前无可注入 Task", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 		return true;
@@ -943,7 +943,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			buffer[0] = ("behaviorId", row.BehaviorId);
 			buffer[1] = ("occupyCount", occupyDayOfWeekArray.Length);
 			buffer[2] = ("finishValidWeek", row.FinishValidWeek);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批配表错误：占用星期为空或完成有效周数未配，无法算完成截止日", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批配表错误：占用星期为空或完成有效周数未配，无法算完成截止日", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		int num = 0;
@@ -957,7 +957,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 				buffer2[0] = ("behaviorId", row.BehaviorId);
 				buffer2[1] = ("weekday", num2);
 				buffer2[2] = ("可排星期上限", 5);
-				instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批配表错误：占用星期超出可排范围，该特批永远置入不进排期表", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批配表错误：占用星期超出可排范围，该特批永远置入不进排期表", (ReadOnlySpan<(string, object)>)buffer2);
 				return 0;
 			}
 			if (num2 > num)
@@ -972,7 +972,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("behaviorId", row.BehaviorId);
 			buffer3[1] = ("activityId", ActivityId);
-			instance3.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 总天数读取失败，无法算完成截止日，检查 SolarSchoolParam 的 TotalDays 配置", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 总天数读取失败，无法算完成截止日，检查 SolarSchoolParam 的 TotalDays 配置", (ReadOnlySpan<(string, object)>)buffer3);
 			return 0;
 		}
 		int j = SolarSchoolGamePlayModel.Instance.TimeData.GetMondayDayIndex(row.AcceptDeadline) + 7;
@@ -995,7 +995,7 @@ public class SolarSchoolSpecialBehaviorCenter : Singleton
 		buffer4[2] = ("已找到有效周", num3);
 		buffer4[3] = ("acceptDeadline", row.AcceptDeadline);
 		buffer4[4] = ("totalDay", totalDay);
-		instance4.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批配表错误：总天数内凑不满有效周，该特批不可能完成", (ReadOnlySpan<(string, object)>)buffer4);
+		instance4.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批配表错误：总天数内凑不满有效周，该特批不可能完成", (ReadOnlySpan<(string, object)>)buffer4);
 		return 0;
 	}
 

@@ -445,7 +445,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 				buffer[0] = ("CreatureDataId", CreatureDataId);
 				buffer[1] = ("PbDataId", PbDataId);
 				buffer[2] = ("DynamicPortalCreatorCreatureDataId", dynamicPortalCreatorCreatureDataId);
-				instance.Error((ELogModule)74, (ELogAuthor)40, "传送门: 等待PortalCreator出错", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "传送门: 等待PortalCreator出错", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -892,7 +892,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 						buffer[0] = ("PathName", forceRenderActor.PathName);
 						buffer[1] = ("CreatureDataId", CreatureDataId);
 						buffer[2] = ("PbDataId", PbDataId);
-						instance.Error((ELogModule)74, (ELogAuthor)40, "[PortalComp:InitRenderConfig] actor路径解析错误", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)76, (ELogAuthor)40, "[PortalComp:InitRenderConfig] actor路径解析错误", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{
@@ -1418,7 +1418,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 				buffer[1] = ("PbDataId", PbDataId);
 				buffer[2] = ("CurrentDataLayerType", WorldModel.Instance.CurEnvironmentInfo.DataLayerType);
 				buffer[3] = ("StreamingPosDataLayerType", eDataLayerType);
-				instance.Warn((ELogModule)74, (ELogAuthor)40, "传送门: 独立流送源位置的封闭信息与当前环境的封闭信息不同，可能永远无法等待到流送成功", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)40, "传送门: 独立流送源位置的封闭信息与当前环境的封闭信息不同，可能永远无法等待到流送成功", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		Nullable val2 = ((eDataLayerType == EDataLayerType.Default) ? ((Nullable)null) : FNameUtil.GetDynamicFName(eDataLayerType.ToEnumString()));
@@ -1540,7 +1540,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureDataId", CreatureDataId);
 			buffer[1] = ("PbDataId", PbDataId);
-			instance.Info((ELogModule)74, (ELogAuthor)40, "传送门: actor正在传送中，不允许重复触发", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)40, "传送门: actor正在传送中，不允许重复触发", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
@@ -1582,7 +1582,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("CreatureDataId", CreatureDataId);
 			buffer2[1] = ("PbDataId", PbDataId);
-			instance2.Info((ELogModule)74, (ELogAuthor)40, "传送门: 不是从正面进入传送门，忽略", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)76, (ELogAuthor)40, "传送门: 不是从正面进入传送门，忽略", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else if (!CanActorPassPortalSafely(otherActor, (object)otherActor == baseCharacter))
 		{
@@ -1590,7 +1590,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("CreatureDataId", CreatureDataId);
 			buffer3[1] = ("PbDataId", PbDataId);
-			instance3.Info((ELogModule)74, (ELogAuthor)40, "传送门: 无法安全通过传送门，忽略", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)76, (ELogAuthor)40, "传送门: 无法安全通过传送门，忽略", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 		else if (entityByActor == null || !entityByActor.Valid || !(((Entity)entityByActor.Entity).GetComponent<SceneItemManipulatableComponent>()?.CurrentState is SceneItemManipulatableCastProjectileState))
 		{
@@ -1707,7 +1707,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		ref(string, object) reference2 = ref buffer[3];
 		val = otherActor.D_GetTransform();
 		reference2 = ("ActorRot", Rotator.Create((IRotator)(object)val.Rotator()));
-		instance.Info((ELogModule)74, (ELogAuthor)40, "传送门: BeforeTeleport", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)40, "传送门: BeforeTeleport", (ReadOnlySpan<(string, object)>)buffer);
 		WorldEntity? worldEntity = CreatureModel.Instance.GetEntity(PairCreatureDataId)?.Entity;
 		SceneItemPortalComponent sceneItemPortalComponent = ((worldEntity != null) ? ((Entity)worldEntity).GetComponent<SceneItemPortalComponent>() : null);
 		BP_KuroPortalCapture_C? bP_KuroPortalCapture_C = sceneItemPortalComponent?.PortalCapture;
@@ -1716,7 +1716,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		BP_Portal_C portal = PortalModel.Instance.GetPortal(portalId);
 		if (bP_KuroPortalCapture_C == null || portal == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)40, "传送门: 失败,找不到PortalCapture/PortalPair", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)40, "传送门: 失败,找不到PortalCapture/PortalPair", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PortalTeleportParam param = new PortalTeleportParam(otherActor, isRole, this, sceneItemPortalComponent);
@@ -1754,7 +1754,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null || !getCurrentEntity.Valid)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)7, "传送门: 失败,找不到当前玩家角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)7, "传送门: 失败,找不到当前玩家角色", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		location = val2.GetLocation();
@@ -1923,7 +1923,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		ref(string, object) reference2 = ref buffer[3];
 		val = param.OtherActor.D_GetTransform();
 		reference2 = ("ActorRot", Rotator.Create((IRotator)(object)val.Rotator()));
-		instance.Info((ELogModule)74, (ELogAuthor)40, "传送门: ExecTeleport", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)40, "传送门: ExecTeleport", (ReadOnlySpan<(string, object)>)buffer);
 		if (param.IsRole)
 		{
 			RequestRolePassPortal(param);
@@ -1965,7 +1965,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		ref(string, object) reference2 = ref buffer[3];
 		val = param.OtherActor.D_GetTransform();
 		reference2 = ("ActorRot", Rotator.Create((IRotator)(object)val.Rotator()));
-		instance.Info((ELogModule)74, (ELogAuthor)40, "传送门: AfterTeleport", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)40, "传送门: AfterTeleport", (ReadOnlySpan<(string, object)>)buffer);
 		DisablePortalRipple();
 		if (!param.IsRole)
 		{
@@ -1979,7 +1979,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null || !getCurrentEntity.Valid)
 		{
-			Log.Instance.Warn((ELogModule)200, (ELogAuthor)7, "传送门:失败,找不到当前玩家角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)203, (ELogAuthor)7, "传送门:失败,找不到当前玩家角色", default(ReadOnlySpan<(string, object)>));
 			TimerSystem.Instance.Next((TTimerAction)((float _) =>
 			{
 				_actorTeleporting?.Remove(param.OtherActor);
@@ -2047,7 +2047,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		Nullable val2 = val;
 		if (!val2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "PassPortalRequest获取新位置出错", new ReadOnlySpan<(string, object)>(("PortalEntityId", (object)CreatureDataId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "PassPortalRequest获取新位置出错", new ReadOnlySpan<(string, object)>(("PortalEntityId", (object)CreatureDataId)));
 			return;
 		}
 		PassPortalRequest val3 = PassPortalRequest.Create();
@@ -2056,7 +2056,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 		val3.Location.X = (float)val2.Value.X;
 		val3.Location.Y = (float)val2.Value.Y;
 		val3.Location.Z = (float)val2.Value.Z;
-		Net.Instance.Call((ERequestMessageId)20215, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19837, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2064,7 +2064,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 			PassPortalResponse val4 = (PassPortalResponse)msg;
 			if (val4 == null || (int)val4.ErrorCode != 0)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "PassPortalRequest返回错误", new ReadOnlySpan<(string, object)>(("PortalEntityId", (object)CreatureDataId)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "PassPortalRequest返回错误", new ReadOnlySpan<(string, object)>(("PortalEntityId", (object)CreatureDataId)));
 			}
 		}), 0);
 	}
@@ -2152,7 +2152,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureDataId", CreatureDataId);
 			buffer[1] = ("PbDataId", PbDataId);
-			instance.Info((ELogModule)74, (ELogAuthor)40, "传送门: 检查到进门时中心不在门框范围内", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)40, "传送门: 检查到进门时中心不在门框范围内", (ReadOnlySpan<(string, object)>)buffer);
 			if (SundryModel.Instance.GetModuleDebugLevel("Portal") > 0)
 			{
 				ScrollingTipsController.Instance.ShowTipsByText("传送门: 检查到进门时中心不在门框范围内");
@@ -2179,7 +2179,7 @@ public class SceneItemPortalComponent : EntityComponent, IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("CreatureDataId", CreatureDataId);
 				buffer2[1] = ("PbDataId", PbDataId);
-				instance2.Info((ELogModule)74, (ELogAuthor)40, "传送门: 检查到玩家出门位置有碰撞，有穿地风险", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)76, (ELogAuthor)40, "传送门: 检查到玩家出门位置有碰撞，有穿地风险", (ReadOnlySpan<(string, object)>)buffer2);
 				if (SundryModel.Instance.GetModuleDebugLevel("Portal") > 0)
 				{
 					ScrollingTipsController.Instance.ShowTipsByText("传送门: 检查到玩家出门位置有碰撞，有穿地风险");

@@ -13,9 +13,9 @@ public sealed class PhantomBattleBadgeRewardInfoUpdateNotify : IMessage<PhantomB
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleBadgeRewardInfosFieldNumber = 3;
+	public const int PhantomBattleBadgeRewardInfosFieldNumber = 5;
 
-	private static readonly FieldCodec<PhantomBattleBadgeRewardInfo> _repeated_phantomBattleBadgeRewardInfos_codec = FieldCodec.ForMessage<PhantomBattleBadgeRewardInfo>(26u, PhantomBattleBadgeRewardInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleBadgeRewardInfo> _repeated_phantomBattleBadgeRewardInfos_codec = FieldCodec.ForMessage<PhantomBattleBadgeRewardInfo>(42u, PhantomBattleBadgeRewardInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleBadgeRewardInfo> phantomBattleBadgeRewardInfos_ = new RepeatedField<PhantomBattleBadgeRewardInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleBadgeRewardInfoUpdateNotify : IMessage<PhantomB
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

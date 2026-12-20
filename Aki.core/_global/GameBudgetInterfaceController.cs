@@ -1,10 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using Aki.Common;
 using CSharpScript.Core.GameBudgetAllocator;
+using CSharpScript.Core.Net;
 using CSharpScript.Typing;
 using UnrealEngine;
+using UnrealEngine.Service;
 
+[ConsoleVariableBool(/*Could not decode attribute arguments.*/)]
 public class GameBudgetInterfaceController : Singleton
 {
 	public static Action<Action<bool>> SubscribeBattleStateChangedHook;
@@ -19,6 +23,20 @@ public class GameBudgetInterfaceController : Singleton
 	private readonly Dictionary<IGameBudgetManagedObject, uint> ObjectTokenDic = new Dictionary<IGameBudgetManagedObject, uint>();
 
 	private readonly Dictionary<FName, IGameBudgetOnceTaskGroup> OnceTaskGroupDic = new Dictionary<FName, IGameBudgetOnceTaskGroup>();
+
+	private static bool? OnceBucketsStartupChoice;
+
+	private readonly HashSet<BucketOnceConsumerBase> OnceBucketConsumers = new HashSet<BucketOnceConsumerBase>();
+
+	private FrameLoadGate? OnceLoadGate;
+
+	private ulong? LoadingExitFrame;
+
+	private JitBucketOnceProvider? JitBucket;
+
+	private NetBucketOnceProvider? NetBucket;
+
+	private SharedOnceTaskGroup? NetOnceTasks;
 
 	public readonly FName TsGlobalFifoTaskGroupName = new FName("TsGlobalFifoTaskGroup");
 
@@ -47,6 +65,29 @@ public class GameBudgetInterfaceController : Singleton
 	private GameBudgetModeBase NoneMode;
 
 	private static GameBudgetInterfaceController? _instance;
+
+	public bool UseOnceBuckets { get; private set; }
+
+	public bool IsOnceLoading { get; private set; }
+
+	public int OnceTargetFps { get; private set; } = 60;
+
+	public bool AllowOptionalOnceWork => OnceLoadGate?.AllowOptionalWork ?? true;
+
+	private bool AllowHighLoadForAllOnceBuckets
+	{
+		get
+		{
+			foreach (BucketOnceConsumerBase onceBucketConsumer in OnceBucketConsumers)
+			{
+				if (!onceBucketConsumer.AllowHighLoad)
+				{
+					return false;
+				}
+			}
+			return true;
+		}
+	}
 
 	public AActor? CenterRole => CenterRoleInternal;
 
@@ -105,6 +146,7 @@ public class GameBudgetInterfaceController : Singleton
 
 	protected override bool OnClear()
 	{
+		ClearOnceBuckets();
 		UnsubscribeBattleStateChangedHook?.Invoke(BattleStateChanged);
 		SequenceCamera = null;
 		ExitGameBudgetMode(CurrentModel);
@@ -113,6 +155,7 @@ public class GameBudgetInterfaceController : Singleton
 
 	public void InitializeEnvironment(UWorld world)
 	{
+		UseOnceBuckets = InitializeOnceStartupChoice();
 		UKuroGameBudgetAllocatorCSharpInterface.InitializeEnvironment(world, true);
 		UKuroGameBudgetAllocatorCSharpInterface.SetUpdateCompensateEnable(false);
 		if (CacheUpdateMinUpdateFifoBudgetTime.HasValue)
@@ -120,6 +163,14 @@ public class GameBudgetInterfaceController : Singleton
 			UKuroGameBudgetAllocatorCSharpInterface.UpdateMinUpdateFIFOBudgetTime(CacheUpdateMinUpdateFifoBudgetTime.Value);
 		}
 		GameBudgetTimeEstimation.Initialize();
+		if (UseOnceBuckets)
+		{
+			InitializeOnceBuckets();
+		}
+		else
+		{
+			Log.Instance.Info((ELogModule)23, (ELogAuthor)37, "[OnceBuckets] 启动 Legacy Once", default(ReadOnlySpan<(string, object)>));
+		}
 	}
 
 	public static bool IsEnvironmentValid()
@@ -130,6 +181,7 @@ public class GameBudgetInterfaceController : Singleton
 	public void SetMaximumFrameRate(int fps)
 	{
 		UKuroGameBudgetAllocatorCSharpInterface.SetMaximumFrameRate((fps > 0) ? ((uint)fps) : 0u);
+		OnceTargetFps = ((fps > 0) ? fps : 60);
 		GameBudgetTimeEstimation.SetMaximumFrameRate(fps);
 	}
 
@@ -341,6 +393,151 @@ public class GameBudgetInterfaceController : Singleton
 		}
 	}
 
+	public static bool InitializeOnceStartupChoice()
+	{
+		bool valueOrDefault = OnceBucketsStartupChoice == true;
+		if (!OnceBucketsStartupChoice.HasValue)
+		{
+			valueOrDefault = Get_cs_GameBudget_UseOnceBuckets();
+			OnceBucketsStartupChoice = valueOrDefault;
+		}
+		return OnceBucketsStartupChoice.Value;
+	}
+
+	private void InitializeOnceBuckets()
+	{
+		UKuroGameBudgetAllocatorCSharpInterface.EnableBucketOnceBackend();
+		OnceLoadGate = new FrameLoadGate();
+		ApplyOnceLoadMode(LoadModeManager.Instance.GetLoadMode());
+		LoadModeManager.Instance.LoadModeApplied += ApplyOnceLoadMode;
+		if (JitProfile.IsWaitingExternalPump)
+		{
+			JitBucket = new JitBucketOnceProvider(this);
+		}
+		Log.Instance.Info((ELogModule)23, (ELogAuthor)37, "[OnceBuckets] 启动三桶 Once", default(ReadOnlySpan<(string, object)>));
+	}
+
+	private void ApplyOnceLoadMode(ELoadMode mode)
+	{
+		bool flag = mode == ELoadMode.Loading;
+		if (IsOnceLoading && !flag)
+		{
+			OnceLoadGate?.Reset();
+			LoadingExitFrame = (ulong)UKismetSystemLibrary.GetFrameCount();
+		}
+		IsOnceLoading = flag;
+		JitBucket?.UpdateLoading(flag);
+	}
+
+	internal void UpdateOnceBucketPolicy()
+	{
+		if (!UseOnceBuckets)
+		{
+			return;
+		}
+		float intervalMs = 0f;
+		float workMs = 0f;
+		bool lastFrameWorkSample = UKuroGameBudgetAllocatorCSharpInterface.GetLastFrameWorkSample(ref intervalMs, ref workMs);
+		bool flag = IsOnceLoading;
+		if (!flag)
+		{
+			ulong? loadingExitFrame = LoadingExitFrame;
+			if (loadingExitFrame.HasValue)
+			{
+				ulong valueOrDefault = loadingExitFrame.GetValueOrDefault();
+				flag = (ulong)UKismetSystemLibrary.GetFrameCount() <= valueOrDefault + 1;
+				if (!flag)
+				{
+					LoadingExitFrame = null;
+				}
+			}
+		}
+		OnceLoadGate.Update(flag, OnceTargetFps, lastFrameWorkSample, intervalMs, workMs, AllowHighLoadForAllOnceBuckets);
+		NetBucket?.PrepareFrame(lastFrameWorkSample, intervalMs, workMs);
+	}
+
+	internal bool UpdateOptionalOnceAllowance()
+	{
+		if (IsOnceLoading || AllowOptionalOnceWork)
+		{
+			return true;
+		}
+		OnceLoadGate?.ApplyBucketAllowance(AllowHighLoadForAllOnceBuckets);
+		return AllowOptionalOnceWork;
+	}
+
+	internal void RegisterOnceBucketConsumer(BucketOnceConsumerBase consumer)
+	{
+		OnceBucketConsumers.Add(consumer);
+	}
+
+	internal void UnregisterOnceBucketConsumer(BucketOnceConsumerBase consumer)
+	{
+		OnceBucketConsumers.Remove(consumer);
+	}
+
+	internal void RegisterNetOnceTasks(Net net)
+	{
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		UnregisterNetOnceTasks();
+		SharedOnceTaskGroup sharedOnceTaskGroup = (NetOnceTasks = new SharedOnceTaskGroup(() => net.RunnableOnceCallbackCount, net.ConsumeCacheQueue, 3, 2));
+		if (UseOnceBuckets)
+		{
+			NetBucket = new NetBucketOnceProvider(this, sharedOnceTaskGroup);
+		}
+		else
+		{
+			RegisterOnceTaskCustomGroup(new NetGameBudgetOnceTaskGroup(new FName("NetOnceTaskGroup"), 100, sharedOnceTaskGroup.IsEmpty, sharedOnceTaskGroup.Consume));
+		}
+	}
+
+	internal void UnregisterNetOnceTasks()
+	{
+		NetBucket?.Dispose();
+		NetBucket = null;
+		NetOnceTasks?.SetSecondarySource(null, null);
+		NetOnceTasks = null;
+	}
+
+	public void UpdateOnceModeInputs(bool highSpeedActive)
+	{
+		NetBucket?.UpdateHighSpeed(highSpeedActive);
+	}
+
+	public void StopOnceEntityPolicy()
+	{
+		NetBucket?.StopEntityPolicy();
+		NetOnceTasks?.SetSecondarySource(null, null);
+	}
+
+	private void ClearOnceBuckets()
+	{
+		if (UseOnceBuckets)
+		{
+			LoadModeManager.Instance.LoadModeApplied -= ApplyOnceLoadMode;
+			JitBucket?.Dispose();
+			JitBucket = null;
+		}
+		UnregisterNetOnceTasks();
+		OnceBucketConsumers.Clear();
+		OnceLoadGate = null;
+		LoadingExitFrame = null;
+		UseOnceBuckets = false;
+		IsOnceLoading = false;
+		OnceTargetFps = 60;
+	}
+
+	public void StartOnceEntityPolicy(Func<NetOnceBudgetClass> query, Func<int> getSecondaryPendingCount, Action consumeSecondary)
+	{
+		if (NetOnceTasks == null)
+		{
+			Log.Instance.Error((ELogModule)23, (ELogAuthor)37, "[OnceBuckets] Net Once 任务组尚未注册", default(ReadOnlySpan<(string, object)>));
+			return;
+		}
+		NetOnceTasks.SetSecondarySource(getSecondaryPendingCount, consumeSecondary);
+		NetBucket?.StartEntityPolicy(query);
+	}
+
 	public static void CreateStaticDefaultValue()
 	{
 		OnCreateStaticDefaultValue();
@@ -366,6 +563,7 @@ public class GameBudgetInterfaceController : Singleton
 		SubscribeBattleStateChangedHook = null;
 		UnsubscribeBattleStateChangedHook = null;
 		CenterRoleOffsetHook = null;
+		OnceBucketsStartupChoice = null;
 	}
 
 	static GameBudgetInterfaceController()
@@ -374,10 +572,21 @@ public class GameBudgetInterfaceController : Singleton
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
 
+	public static bool Get_cs_GameBudget_UseOnceBuckets()
+	{
+		return IConsoleManager.GetConsoleBoolVariable("cs.GameBudget.UseOnceBuckets");
+	}
+
+	public static bool Set_cs_GameBudget_UseOnceBuckets(bool Value, EConsoleVariableFlags Flags = (EConsoleVariableFlags)134217728u)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		return IConsoleManager.SetConsoleVariable("cs.GameBudget.UseOnceBuckets", Value, Flags);
+	}
+
 	public GameBudgetInterfaceController()
 	{
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

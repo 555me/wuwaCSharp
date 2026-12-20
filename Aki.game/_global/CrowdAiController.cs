@@ -7,7 +7,6 @@ using CSharpScript.Core.Framework;
 using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 [TickController(0)]
 public class CrowdAiController : ControllerBase
@@ -127,7 +126,7 @@ public class CrowdAiController : ControllerBase
 			BP_Struct_CrowdAiBoidConfig config = asset.Boid种类配置.Get(i);
 			if (!CreateBoidActorSystemFromConfig(config))
 			{
-				Log.Instance.Error((ELogModule)186, (ELogAuthor)51, "CrowdAiActorSystem初始化错误!", new ReadOnlySpan<(string, object)>(("Index", (object)i)));
+				Log.Instance.Error((ELogModule)189, (ELogAuthor)51, "CrowdAiActorSystem初始化错误!", new ReadOnlySpan<(string, object)>(("Index", (object)i)));
 			}
 		}
 	}
@@ -263,7 +262,7 @@ public class CrowdAiController : ControllerBase
 				ToWorldRelativeLocation(BoundsOrigin);
 			}
 			InitCrowdAiConfigByPath(path);
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[KuroCrowdAi] 启用CrowdAiSystem", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[KuroCrowdAi] 启用CrowdAiSystem", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Add(EEventName.OnChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnChangeRole));
 			EventSystem.Instance.Add(EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
 			EventSystem.Instance.Add(EEventName.ClearWorld, (Action)OnClearWorld);
@@ -284,7 +283,7 @@ public class CrowdAiController : ControllerBase
 				ToWorldRelativeLocation(BoundsOrigin);
 			}
 			InitCrowdAiConfigByAsset(config);
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[KuroCrowdAi] 启用CrowdAiSystem", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[KuroCrowdAi] 启用CrowdAiSystem", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Add(EEventName.OnChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnChangeRole));
 			EventSystem.Instance.Add(EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
 			EventSystem.Instance.Add(EEventName.ClearWorld, (Action)OnClearWorld);
@@ -299,7 +298,7 @@ public class CrowdAiController : ControllerBase
 			return;
 		}
 		CrowdAiSwitch = false;
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[KuroCrowdAi] 关闭CrowdAiSystem", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[KuroCrowdAi] 关闭CrowdAiSystem", default(ReadOnlySpan<(string, object)>));
 		EventSystem.Instance.Emit(EEventName.OnEnableCrowdAiSystem, p1: false);
 		EventSystem.Instance.Remove(EEventName.OnChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnChangeRole));
 		EventSystem.Instance.Remove(EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
@@ -490,7 +489,7 @@ public class CrowdAiController : ControllerBase
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		FIntVector worldOriginLocation = UGameplayStatics.GetWorldOriginLocation((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.World));
+		FIntVector worldOriginLocation = UGameplayStatics.GetWorldOriginLocation((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.World));
 		inOut.X -= (double)worldOriginLocation.X;
 		inOut.Y -= (double)worldOriginLocation.Y;
 		inOut.Z -= (double)worldOriginLocation.Z;
@@ -648,7 +647,7 @@ public class CrowdAiController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("oldEntityId", oldEntity?.Id);
 		buffer[1] = ("newEntityId", newEntity.Id);
-		instance.Info((ELogModule)186, (ELogAuthor)51, "[KuroCrowdAi] 切换玩家实体，更换跟随对象", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)189, (ELogAuthor)51, "[KuroCrowdAi] 切换玩家实体，更换跟随对象", (ReadOnlySpan<(string, object)>)buffer);
 		CurPlayerEntityId = newEntity.Id;
 		int boidId = val.BoidId;
 		TArray<int> val2 = new TArray<int>();
@@ -675,7 +674,7 @@ public class CrowdAiController : ControllerBase
 	{
 		if (IsCrowdAiEnable && CrowdAiBoidIdSet.Count != 0 && CurPlayerEntityId == handle.Id)
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[KuroCrowdAi] 玩家实体销毁，取消所有Boid跟随", new ReadOnlySpan<(string, object)>(("EntityId", (object)handle.Id)));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[KuroCrowdAi] 玩家实体销毁，取消所有Boid跟随", new ReadOnlySpan<(string, object)>(("EntityId", (object)handle.Id)));
 			TArray<int> val = new TArray<int>();
 			UKuroCrowdAiSubsystem? crowdAiSubsystem = CrowdAiSubsystem;
 			if (crowdAiSubsystem != null)
@@ -694,7 +693,7 @@ public class CrowdAiController : ControllerBase
 	{
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[KuroCrowdAi] 切换地图清空数据", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[KuroCrowdAi] 切换地图清空数据", default(ReadOnlySpan<(string, object)>));
 		UWorldSubsystem subsystem = UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UKuroCrowdAiSubsystem.StaticClass()));
 		CrowdAiSubsystem = (UKuroCrowdAiSubsystem?)(object)((subsystem is UKuroCrowdAiSubsystem) ? subsystem : null);
 		DisableCrowdAiSystem(bForce: true);

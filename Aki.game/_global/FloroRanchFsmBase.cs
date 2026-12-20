@@ -26,7 +26,7 @@ public abstract class FloroRanchFsmBase<TType, TState> where TType : struct wher
 	{
 		if (StateMap.ContainsKey(type))
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchFsmBase 注册状态失败", new ReadOnlySpan<(string, object)>(("stateType", (object)type)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchFsmBase 注册状态失败", new ReadOnlySpan<(string, object)>(("stateType", (object)type)));
 		}
 		else
 		{
@@ -57,7 +57,7 @@ public abstract class FloroRanchFsmBase<TType, TState> where TType : struct wher
 	{
 		if (!StateMap.ContainsKey(stateType))
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchStageFsm 获取状态实例失败", new ReadOnlySpan<(string, object)>(("stateType", (object)stateType)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchStageFsm 获取状态实例失败", new ReadOnlySpan<(string, object)>(("stateType", (object)stateType)));
 			return null;
 		}
 		return StateMap[stateType];

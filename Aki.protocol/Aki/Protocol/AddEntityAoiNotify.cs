@@ -13,9 +13,9 @@ public sealed class AddEntityAoiNotify : IMessage<AddEntityAoiNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityInfosFieldNumber = 4;
+	public const int EntityInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<DynamicEntityInformation> _repeated_entityInfos_codec = FieldCodec.ForMessage<DynamicEntityInformation>(34u, DynamicEntityInformation.Parser);
+	private static readonly FieldCodec<DynamicEntityInformation> _repeated_entityInfos_codec = FieldCodec.ForMessage<DynamicEntityInformation>(98u, DynamicEntityInformation.Parser);
 
 	private readonly RepeatedField<DynamicEntityInformation> entityInfos_ = new RepeatedField<DynamicEntityInformation>();
 
@@ -160,7 +160,7 @@ public sealed class AddEntityAoiNotify : IMessage<AddEntityAoiNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

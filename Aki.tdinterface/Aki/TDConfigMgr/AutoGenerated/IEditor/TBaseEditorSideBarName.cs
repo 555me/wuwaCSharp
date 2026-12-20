@@ -15,5 +15,7 @@ public enum TBaseEditorSideBarName
 	Member_7,
 	Member_8,
 	Member_9,
-	Member_10
+	Member_10,
+	Member_11,
+	Member_12
 }

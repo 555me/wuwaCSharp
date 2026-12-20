@@ -31,11 +31,24 @@ public class NpcSightController
 
 	protected int LockActionType = -1;
 
-	protected bool DisableSightTarget;
+	private HashSet<EEnableNpcSightChangeReason>? DisableSightReasonSet;
 
 	private EBlendSpacePendingState PendingBlendSpaceLookAt = EBlendSpacePendingState.None;
 
 	private Nullable BlendSpaceLookAtDelayTarget;
+
+	protected bool DisableSightTarget
+	{
+		get
+		{
+			HashSet<EEnableNpcSightChangeReason> disableSightReasonSet = DisableSightReasonSet;
+			if (disableSightReasonSet != null)
+			{
+				return disableSightReasonSet.Count > 0;
+			}
+			return false;
+		}
+	}
 
 	public NpcSightController(Entity entity)
 	{
@@ -48,7 +61,25 @@ public class NpcSightController
 
 	public void Init()
 	{
+		DisableSightReasonSet?.Clear();
 		PerformComp?.HandleCachedStareAction();
+	}
+
+	public void Clear()
+	{
+		DisableSightReasonSet?.Clear();
+		DisableSightReasonSet = null;
+		StareActionStackMap.Clear();
+		LockedStareActionTypeSet.Clear();
+		ClearDelayedBlendSpaceLookAt();
+		TarActionType = -1;
+		CurActionType = -1;
+		LockActionType = -1;
+		Entity = null;
+		ActorComp = null;
+		AnimComp = null;
+		CharacterAnimComp = null;
+		PerformComp = null;
 	}
 
 	public void ChangeSightTarget(Nullable target, EStareActionType context)
@@ -135,18 +166,29 @@ public class NpcSightController
 		BlendSpaceLookAtDelayTarget = GetCurrentSightTarget();
 	}
 
-	public void EnableSightChange(bool enable, string reason)
+	public void EnableSightChange(bool enable, EEnableNpcSightChangeReason reason)
 	{
-		if (enable == DisableSightTarget)
+		if (DisableSightReasonSet == null)
 		{
-			DisableSightTarget = !enable;
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-			buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			buffer[1] = ("Enable", enable);
-			buffer[2] = ("Reason", reason);
-			instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcSightController] 设置启用视线目标", (ReadOnlySpan<(string, object)>)buffer);
-			if (!enable)
+			DisableSightReasonSet = new HashSet<EEnableNpcSightChangeReason>();
+		}
+		HashSet<EEnableNpcSightChangeReason> disableSightReasonSet = DisableSightReasonSet;
+		bool flag = disableSightReasonSet.Count == 0;
+		if (!(enable ? disableSightReasonSet.Remove(reason) : disableSightReasonSet.Add(reason)))
+		{
+			return;
+		}
+		bool flag2 = disableSightReasonSet.Count == 0;
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+		buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
+		buffer[1] = ("Enable", flag2);
+		buffer[2] = ("Reason", reason);
+		buffer[3] = ("DisableReasonCount", disableSightReasonSet.Count);
+		instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcSightController] 设置启用视线目标", (ReadOnlySpan<(string, object)>)buffer);
+		if (flag != flag2)
+		{
+			if (!flag2)
 			{
 				TryApplyDelayedBlendSpaceLookAt(null);
 				AnimComp?.SetSightTargetItem(null);
@@ -183,7 +225,7 @@ public class NpcSightController
 		buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 		buffer[1] = ("LockType", StareActionTypeHelper.GetActionTypeName(type));
 		buffer[2] = ("Lock", bLock);
-		instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcSightController] 锁定注视级别", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcSightController] 锁定注视级别", (ReadOnlySpan<(string, object)>)buffer);
 		RefreshTargetLockType();
 		RefreshSight(bForce: true);
 	}

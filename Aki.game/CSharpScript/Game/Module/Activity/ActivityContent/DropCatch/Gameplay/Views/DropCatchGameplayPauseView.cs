@@ -51,7 +51,7 @@ public class DropCatchGameplayPauseView : UiViewBase
 		List<float> list = Proxy?.GetGameplayViewModel()?.GetScoreLevels();
 		if (list == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "获取关卡配置失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "获取关卡配置失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ScoreLevelLayout = new GenericLayout<DropCatchPauseScoreItem, IScoreLevelItemData>((UUILayoutBase)(object)GetVerticalLayout(1), () => new DropCatchPauseScoreItem());

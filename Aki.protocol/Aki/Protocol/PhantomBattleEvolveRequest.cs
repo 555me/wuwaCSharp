@@ -11,11 +11,11 @@ public sealed class PhantomBattleEvolveRequest : IMessage<PhantomBattleEvolveReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlotIndexFieldNumber = 2;
+	public const int SlotIndexFieldNumber = 12;
 
 	private int slotIndex_;
 
-	public const int CardUidFieldNumber = 15;
+	public const int CardUidFieldNumber = 7;
 
 	private int cardUid_;
 
@@ -151,15 +151,15 @@ public sealed class PhantomBattleEvolveRequest : IMessage<PhantomBattleEvolveReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SlotIndex != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(SlotIndex);
-		}
 		if (CardUid != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(CardUid);
+		}
+		if (SlotIndex != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(SlotIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PhantomBattleEvolveRequest : IMessage<PhantomBattleEvolveReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				SlotIndex = input.ReadInt32();
-				break;
-			case 120u:
+			case 56u:
 				CardUid = input.ReadInt32();
+				break;
+			case 96u:
+				SlotIndex = input.ReadInt32();
 				break;
 			}
 		}

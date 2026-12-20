@@ -11,7 +11,7 @@ public sealed class BabelActivityUseReviveCountNotify : IMessage<BabelActivityUs
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UseReviveCountFieldNumber = 6;
+	public const int UseReviveCountFieldNumber = 7;
 
 	private int useReviveCount_;
 
@@ -126,7 +126,7 @@ public sealed class BabelActivityUseReviveCountNotify : IMessage<BabelActivityUs
 	{
 		if (UseReviveCount != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(UseReviveCount);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BabelActivityUseReviveCountNotify : IMessage<BabelActivityUs
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

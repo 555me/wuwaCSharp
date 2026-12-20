@@ -14,43 +14,43 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 
 	private int _hasBits0;
 
-	public const int TreeOwnerIdFieldNumber = 7;
+	public const int TreeOwnerIdFieldNumber = 11;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 10;
+	public const int TreeIncIdFieldNumber = 12;
 
 	private long treeIncId_;
 
-	public const int AkEventFieldNumber = 9;
+	public const int AkEventFieldNumber = 8;
 
 	private string akEvent_ = "";
 
-	public const int PersistWhenExitDungeonFieldNumber = 3;
+	public const int PersistWhenExitDungeonFieldNumber = 2;
 
 	private static readonly bool PersistWhenExitDungeonDefaultValue = false;
 
 	private bool persistWhenExitDungeon_;
 
-	public const int MusicEventTypeFieldNumber = 2;
+	public const int MusicEventTypeFieldNumber = 5;
 
 	private static readonly string MusicEventTypeDefaultValue = "";
 
 	private string musicEventType_;
 
-	public const int IsBanVehicleRadioFieldNumber = 4;
+	public const int IsBanVehicleRadioFieldNumber = 13;
 
 	private static readonly bool IsBanVehicleRadioDefaultValue = false;
 
 	private bool isBanVehicleRadio_;
 
-	public const int FadeOutTimeWhenFlowEndFieldNumber = 8;
+	public const int FadeOutTimeWhenFlowEndFieldNumber = 15;
 
 	private static readonly float FadeOutTimeWhenFlowEndDefaultValue = 0f;
 
 	private float fadeOutTimeWhenFlowEnd_;
 
-	public const int DelayTimeFieldNumber = 1;
+	public const int DelayTimeFieldNumber = 10;
 
 	private static readonly float DelayTimeDefaultValue = 0f;
 
@@ -112,7 +112,7 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 	{
 		get
 		{
-			if ((_hasBits0 & 2) != 0)
+			if ((_hasBits0 & 1) != 0)
 			{
 				return persistWhenExitDungeon_;
 			}
@@ -120,14 +120,14 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 		}
 		set
 		{
-			_hasBits0 |= 2;
+			_hasBits0 |= 1;
 			persistWhenExitDungeon_ = value;
 		}
 	}
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
-	public bool HasPersistWhenExitDungeon => (_hasBits0 & 2) != 0;
+	public bool HasPersistWhenExitDungeon => (_hasBits0 & 1) != 0;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -199,7 +199,7 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 	{
 		get
 		{
-			if ((_hasBits0 & 1) != 0)
+			if ((_hasBits0 & 2) != 0)
 			{
 				return delayTime_;
 			}
@@ -207,14 +207,14 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 		}
 		set
 		{
-			_hasBits0 |= 1;
+			_hasBits0 |= 2;
 			delayTime_ = value;
 		}
 	}
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
-	public bool HasDelayTime => (_hasBits0 & 1) != 0;
+	public bool HasDelayTime => (_hasBits0 & 2) != 0;
 
 	public static PostAkEventNotify Create()
 	{
@@ -255,7 +255,7 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	public void ClearPersistWhenExitDungeon()
 	{
-		_hasBits0 &= -3;
+		_hasBits0 &= -2;
 	}
 
 	[DebuggerNonUserCode]
@@ -283,7 +283,7 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	public void ClearDelayTime()
 	{
-		_hasBits0 &= -2;
+		_hasBits0 &= -3;
 	}
 
 	[DebuggerNonUserCode]
@@ -402,45 +402,45 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HasDelayTime)
+		if (HasPersistWhenExitDungeon)
 		{
-			output.WriteRawTag((byte)13);
-			output.WriteFloat(DelayTime);
+			output.WriteRawTag((byte)16);
+			output.WriteBool(PersistWhenExitDungeon);
 		}
 		if (HasMusicEventType)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)42);
 			output.WriteString(MusicEventType);
-		}
-		if (HasPersistWhenExitDungeon)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(PersistWhenExitDungeon);
-		}
-		if (HasIsBanVehicleRadio)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(IsBanVehicleRadio);
-		}
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(TreeOwnerId);
-		}
-		if (HasFadeOutTimeWhenFlowEnd)
-		{
-			output.WriteRawTag((byte)69);
-			output.WriteFloat(FadeOutTimeWhenFlowEnd);
 		}
 		if (AkEvent.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)66);
 			output.WriteString(AkEvent);
+		}
+		if (HasDelayTime)
+		{
+			output.WriteRawTag((byte)85);
+			output.WriteFloat(DelayTime);
+		}
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(TreeIncId);
+		}
+		if (HasIsBanVehicleRadio)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(IsBanVehicleRadio);
+		}
+		if (HasFadeOutTimeWhenFlowEnd)
+		{
+			output.WriteRawTag((byte)125);
+			output.WriteFloat(FadeOutTimeWhenFlowEnd);
 		}
 		if (_unknownFields != null)
 		{
@@ -553,29 +553,29 @@ public sealed class PostAkEventNotify : IMessage<PostAkEventNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 13u:
-				DelayTime = input.ReadFloat();
-				break;
-			case 18u:
-				MusicEventType = input.ReadString();
-				break;
-			case 24u:
+			case 16u:
 				PersistWhenExitDungeon = input.ReadBool();
 				break;
-			case 32u:
-				IsBanVehicleRadio = input.ReadBool();
+			case 42u:
+				MusicEventType = input.ReadString();
 				break;
-			case 56u:
-				TreeOwnerId = input.ReadInt32();
-				break;
-			case 69u:
-				FadeOutTimeWhenFlowEnd = input.ReadFloat();
-				break;
-			case 74u:
+			case 66u:
 				AkEvent = input.ReadString();
 				break;
-			case 80u:
+			case 85u:
+				DelayTime = input.ReadFloat();
+				break;
+			case 88u:
+				TreeOwnerId = input.ReadInt32();
+				break;
+			case 96u:
 				TreeIncId = input.ReadInt64();
+				break;
+			case 104u:
+				IsBanVehicleRadio = input.ReadBool();
+				break;
+			case 125u:
+				FadeOutTimeWhenFlowEnd = input.ReadFloat();
 				break;
 			}
 		}

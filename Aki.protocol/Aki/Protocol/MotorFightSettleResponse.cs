@@ -11,15 +11,15 @@ public sealed class MotorFightSettleResponse : IMessage<MotorFightSettleResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 15;
+	public const int ErrCodeFieldNumber = 3;
 
 	private ErrorCode errCode_;
 
-	public const int WinFieldNumber = 8;
+	public const int WinFieldNumber = 11;
 
 	private bool win_;
 
-	public const int ResultFieldNumber = 10;
+	public const int ResultFieldNumber = 15;
 
 	private MotorFightResult result_;
 
@@ -178,20 +178,20 @@ public sealed class MotorFightSettleResponse : IMessage<MotorFightSettleResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)ErrCode);
+		}
 		if (Win)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(Win);
 		}
 		if (result_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)Result);
-		}
-		if (ErrCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class MotorFightSettleResponse : IMessage<MotorFightSettleResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 24u:
+				ErrCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 88u:
 				Win = input.ReadBool();
 				break;
-			case 82u:
+			case 122u:
 				if (result_ == null)
 				{
 					Result = new MotorFightResult();
 				}
 				input.ReadMessage((IMessage)(object)Result);
-				break;
-			case 120u:
-				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

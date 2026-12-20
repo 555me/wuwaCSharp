@@ -13,27 +13,27 @@ public sealed class DarkCoastInfoResponse : IMessage<DarkCoastInfoResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int DragonPoolConfFieldNumber = 3;
+	public const int DragonPoolConfFieldNumber = 4;
 
 	private DragonPoolConf dragonPoolConf_;
 
-	public const int GuardIdsFieldNumber = 4;
+	public const int GuardIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_guardIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_guardIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> guardIds_ = new RepeatedField<int>();
 
-	public const int TreasureBoxDoneFieldNumber = 14;
+	public const int TreasureBoxDoneFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_treasureBoxDone_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_treasureBoxDone_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> treasureBoxDone_ = new RepeatedField<int>();
 
-	public const int LevelGainsFieldNumber = 2;
+	public const int LevelGainsFieldNumber = 3;
 
 	private int levelGains_;
 
@@ -212,23 +212,23 @@ public sealed class DarkCoastInfoResponse : IMessage<DarkCoastInfoResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		guardIds_.WriteTo(ref output, _repeated_guardIds_codec);
 		if (LevelGains != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(LevelGains);
 		}
 		if (dragonPoolConf_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)DragonPoolConf);
 		}
-		guardIds_.WriteTo(ref output, _repeated_guardIds_codec);
-		treasureBoxDone_.WriteTo(ref output, _repeated_treasureBoxDone_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
+		treasureBoxDone_.WriteTo(ref output, _repeated_treasureBoxDone_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -310,25 +310,25 @@ public sealed class DarkCoastInfoResponse : IMessage<DarkCoastInfoResponse>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
+			case 18u:
+				guardIds_.AddEntriesFrom(ref input, _repeated_guardIds_codec);
+				break;
+			case 24u:
 				LevelGains = input.ReadInt32();
 				break;
-			case 26u:
+			case 34u:
 				if (dragonPoolConf_ == null)
 				{
 					DragonPoolConf = new DragonPoolConf();
 				}
 				input.ReadMessage((IMessage)(object)DragonPoolConf);
 				break;
-			case 32u:
-			case 34u:
-				guardIds_.AddEntriesFrom(ref input, _repeated_guardIds_codec);
-				break;
-			case 112u:
-			case 114u:
-				treasureBoxDone_.AddEntriesFrom(ref input, _repeated_treasureBoxDone_codec);
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 122u:
+				treasureBoxDone_.AddEntriesFrom(ref input, _repeated_treasureBoxDone_codec);
 				break;
 			}
 		}

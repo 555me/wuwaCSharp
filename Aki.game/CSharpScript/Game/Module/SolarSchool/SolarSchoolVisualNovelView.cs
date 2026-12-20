@@ -162,7 +162,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 						}
 						goto IL_017b;
 					}
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "SolarSchoolVisualNovelView 收到不支持的 CG 配置", new ReadOnlySpan<(string, object)>(("type", (object)((object)cgConfig).GetType().Name)));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "SolarSchoolVisualNovelView 收到不支持的 CG 配置", new ReadOnlySpan<(string, object)>(("type", (object)((object)cgConfig).GetType().Name)));
 					break;
 				}
 				case 0:
@@ -547,13 +547,13 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 				}
 				else if (!result2.HasValue)
 				{
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "打开 SolarSchoolVisualNovelCenterTextView 失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "打开 SolarSchoolVisualNovelCenterTextView 失败", default(ReadOnlySpan<(string, object)>));
 					result = null;
 				}
 				else if (!(UiManager.Instance.GetView(result2.Value) is SolarSchoolVisualNovelCenterTextView solarSchoolVisualNovelCenterTextView))
 				{
 					UiManager.Instance.CloseViewById(result2.Value);
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "SolarSchoolVisualNovelCenterTextView 类型不匹配", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "SolarSchoolVisualNovelCenterTextView 类型不匹配", default(ReadOnlySpan<(string, object)>));
 					result = null;
 				}
 				else
@@ -1690,7 +1690,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 					}
 					goto IL_00cd;
 				}
-				Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说静态 CG 没有可用的预加载资源", new ReadOnlySpan<(string, object)>(("imageId", (object)imageId)));
+				Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说静态 CG 没有可用的预加载资源", new ReadOnlySpan<(string, object)>(("imageId", (object)imageId)));
 				goto end_IL_000e;
 				IL_00cd:
 				val.GetResult();
@@ -1718,7 +1718,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("imageId", imageId);
 					buffer[1] = ("level", _003Cassets_003E5__2.Level);
-					instance.Error((ELogModule)353, (ELogAuthor)44, "AvgCG 的 Level 配置不支持", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)356, (ELogAuthor)44, "AvgCG 的 Level 配置不支持", (ReadOnlySpan<(string, object)>)buffer);
 					break;
 				}
 				}
@@ -1925,7 +1925,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 						goto IL_0214;
 					}
 					_003Citem_003E5__2?.Destroy();
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说高级 CG 预制体没有预先创建", new ReadOnlySpan<(string, object)>(("prefabId", (object)config.PrefabId)));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说高级 CG 预制体没有预先创建", new ReadOnlySpan<(string, object)>(("prefabId", (object)config.PrefabId)));
 					goto end_IL_000e;
 					IL_015d:
 					flag = !val.GetResult();
@@ -2032,7 +2032,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 					UniTask val2;
 					if (item.SpeakerId == 0)
 					{
-						Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "VisualNovelTalk 缺少说话人", new ReadOnlySpan<(string, object)>(("talkId", (object)item.Id)));
+						Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "VisualNovelTalk 缺少说话人", new ReadOnlySpan<(string, object)>(("talkId", (object)item.Id)));
 						val2 = dialogueItem.ShowNarrationAsync(text, playbackMode);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
@@ -3437,7 +3437,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 		Nullable role = SolarSchoolConfig.Instance.GetRole(characterId);
 		if (!role.HasValue)
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "角色介绍找不到第二索拉角色配置", new ReadOnlySpan<(string, object)>(("characterId", (object)characterId)));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "角色介绍找不到第二索拉角色配置", new ReadOnlySpan<(string, object)>(("characterId", (object)characterId)));
 			return false;
 		}
 		SolarSchoolRole value = role.Value;
@@ -3582,7 +3582,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 		string text = VisualNovelContext?.ConfigCenter.GetCgPrefabPath(num);
 		if (string.IsNullOrEmpty(text))
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说高级 CG 缺少预制体路径", new ReadOnlySpan<(string, object)>(("prefabId", (object)num)));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说高级 CG 缺少预制体路径", new ReadOnlySpan<(string, object)>(("prefabId", (object)num)));
 			return UniTask.CompletedTask;
 		}
 		SolarSchoolVisualNovelHighCgItem solarSchoolVisualNovelHighCgItem = (PreparedCgPrefabItem = new SolarSchoolVisualNovelHighCgItem());
@@ -4021,7 +4021,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 	private void OnChoiceConfirmationFailed()
 	{
 		IsChoicePending = false;
-		Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说选项二次确认框打开失败", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说选项二次确认框打开失败", default(ReadOnlySpan<(string, object)>));
 	}
 
 	[AsyncStateMachine(typeof(_003CCompleteChoiceAsync_003Ed__158))]
@@ -4041,7 +4041,7 @@ public sealed class SolarSchoolVisualNovelView : SolarSchoolChildViewBase, IVisu
 
 	private void CompleteChoiceWithError(string errorMessage)
 	{
-		Log.Instance.Error((ELogModule)353, (ELogAuthor)44, errorMessage, default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)356, (ELogAuthor)44, errorMessage, default(ReadOnlySpan<(string, object)>));
 		ChoiceSelected?.Invoke(-1);
 	}
 

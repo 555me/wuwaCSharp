@@ -11,11 +11,11 @@ public sealed class BuffEffectPush : IMessage<BuffEffectPush>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleIdFieldNumber = 4;
+	public const int HandleIdFieldNumber = 7;
 
 	private int handleId_;
 
-	public const int IndexFieldNumber = 14;
+	public const int IndexFieldNumber = 12;
 
 	private int index_;
 
@@ -153,12 +153,12 @@ public sealed class BuffEffectPush : IMessage<BuffEffectPush>, IMessage, IEquata
 	{
 		if (HandleId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(HandleId);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class BuffEffectPush : IMessage<BuffEffectPush>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 56u:
 				HandleId = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
 				Index = input.ReadInt32();
 				break;
 			}

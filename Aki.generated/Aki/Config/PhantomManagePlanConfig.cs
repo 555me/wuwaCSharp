@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct PhantomManagePlanConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? RuleMapCache;
+	private Dictionary<int, IntArray>? RuleMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -172,13 +171,7 @@ public struct PhantomManagePlanConfig : IFlatbufferObject
 	{
 		if (RuleMapCache == null)
 		{
-			RuleMapCache = RuleMapIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			RuleMapCache = RuleMapIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetRuleMapFrozenDict()
-	{
-		EnsureRuleMapCacheIfNeeded();
-		return RuleMapCache;
 	}
 }

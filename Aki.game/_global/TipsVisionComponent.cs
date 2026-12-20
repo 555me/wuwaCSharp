@@ -350,7 +350,7 @@ public class TipsVisionComponent : TipsBaseSubComponent
 				buffer[0] = ("roleId", equippedId);
 				buffer[1] = ("visionId", data.IncId);
 				buffer[2] = ("visionConfigId", data.ConfigId);
-				instance.Warn((ELogModule)53, (ELogAuthor)28, "找不到装备角色但是认为被装备中", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)55, (ELogAuthor)28, "找不到装备角色但是认为被装备中", (ReadOnlySpan<(string, object)>)buffer);
 				GetItem(8).SetUIActive(false);
 				return;
 			}

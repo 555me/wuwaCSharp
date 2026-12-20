@@ -50,8 +50,6 @@ public class IGlobalConfig
 
 	public virtual string LevelPlayListExportDir => Instance.LevelPlayListExportDir;
 
-	public virtual string DynamicLevelPlayListExportDir => Instance.DynamicLevelPlayListExportDir;
-
 	public virtual string TwoDimensionLevelListDir => Instance.TwoDimensionLevelListDir;
 
 	public virtual string DangoBrawlObjectTemplateDir => Instance.DangoBrawlObjectTemplateDir;
@@ -156,6 +154,8 @@ public class IGlobalConfig
 
 	public virtual string? QuestRefMp4Path => Instance.QuestRefMp4Path;
 
+	public virtual string AudioRefDataPath => Instance.AudioRefDataPath;
+
 	public virtual string? BehaviorTreeFragmentDir => Instance.BehaviorTreeFragmentDir;
 
 	public virtual string? CommonBtDir => Instance.CommonBtDir;
@@ -167,6 +167,8 @@ public class IGlobalConfig
 	public virtual string GlobalFixConfigPath => Instance.GlobalFixConfigPath;
 
 	public virtual string AreaFunctionConfigPath => Instance.AreaFunctionConfigPath;
+
+	public virtual string GridPaintingLevelConfigPath => Instance.GridPaintingLevelConfigPath;
 
 	public virtual string DynamicSpawnMonsterRandomPoolConfigPath => Instance.DynamicSpawnMonsterRandomPoolConfigPath;
 

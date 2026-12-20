@@ -11,15 +11,15 @@ public sealed class FarmGoldLevelDiffRequest : IMessage<FarmGoldLevelDiffRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 1;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int InstIdFieldNumber = 15;
+	public const int InstIdFieldNumber = 9;
 
 	private int instId_;
 
-	public const int DiffFieldNumber = 12;
+	public const int DiffFieldNumber = 3;
 
 	private int diff_;
 
@@ -178,20 +178,20 @@ public sealed class FarmGoldLevelDiffRequest : IMessage<FarmGoldLevelDiffRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ActivityId);
-		}
 		if (Diff != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(Diff);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(InstId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class FarmGoldLevelDiffRequest : IMessage<FarmGoldLevelDiffRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 96u:
+			case 24u:
 				Diff = input.ReadInt32();
 				break;
-			case 120u:
+			case 72u:
 				InstId = input.ReadInt32();
+				break;
+			case 96u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

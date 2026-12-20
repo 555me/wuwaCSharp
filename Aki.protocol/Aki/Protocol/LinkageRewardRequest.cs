@@ -11,11 +11,11 @@ public sealed class LinkageRewardRequest : IMessage<LinkageRewardRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
-	public const int ActivityPageIdFieldNumber = 10;
+	public const int ActivityPageIdFieldNumber = 11;
 
 	private int activityPageId_;
 
@@ -151,15 +151,15 @@ public sealed class LinkageRewardRequest : IMessage<LinkageRewardRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityPageId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(ActivityPageId);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActivityId);
+		}
+		if (ActivityPageId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ActivityPageId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class LinkageRewardRequest : IMessage<LinkageRewardRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				ActivityPageId = input.ReadInt32();
+			case 56u:
+				ActivityId = input.ReadInt32();
 				break;
 			case 88u:
-				ActivityId = input.ReadInt32();
+				ActivityPageId = input.ReadInt32();
 				break;
 			}
 		}

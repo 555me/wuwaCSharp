@@ -11,7 +11,7 @@ public sealed class SceneItemSequenceFrameStartResponse : IMessage<SceneItemSequ
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 1;
+	public const int CodeFieldNumber = 2;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class SceneItemSequenceFrameStartResponse : IMessage<SceneItemSequ
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SceneItemSequenceFrameStartResponse : IMessage<SceneItemSequ
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

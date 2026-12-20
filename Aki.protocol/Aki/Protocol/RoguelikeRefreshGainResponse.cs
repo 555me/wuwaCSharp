@@ -13,17 +13,17 @@ public sealed class RoguelikeRefreshGainResponse : IMessage<RoguelikeRefreshGain
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 6;
+	public const int ErrorParamsFieldNumber = 14;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(50u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(114u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
-	public const int RoguelikeChooseDataFieldNumber = 4;
+	public const int RoguelikeChooseDataFieldNumber = 2;
 
 	private RoguelikeChooseData roguelikeChooseData_;
 
@@ -171,15 +171,15 @@ public sealed class RoguelikeRefreshGainResponse : IMessage<RoguelikeRefreshGain
 	{
 		if (roguelikeChooseData_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)RoguelikeChooseData);
 		}
-		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
+		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -250,18 +250,18 @@ public sealed class RoguelikeRefreshGainResponse : IMessage<RoguelikeRefreshGain
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 18u:
 				if (roguelikeChooseData_ == null)
 				{
 					RoguelikeChooseData = new RoguelikeChooseData();
 				}
 				input.ReadMessage((IMessage)(object)RoguelikeChooseData);
 				break;
-			case 50u:
-				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
-				break;
-			case 120u:
+			case 104u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 114u:
+				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
 				break;
 			}
 		}

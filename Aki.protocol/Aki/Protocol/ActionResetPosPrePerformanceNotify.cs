@@ -11,23 +11,23 @@ public sealed class ActionResetPosPrePerformanceNotify : IMessage<ActionResetPos
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 14;
+	public const int PlayerIdFieldNumber = 9;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 7;
+	public const int IncIdFieldNumber = 3;
 
 	private int incId_;
 
-	public const int IndexFieldNumber = 9;
+	public const int IndexFieldNumber = 4;
 
 	private int index_;
 
-	public const int ParamsFieldNumber = 2;
+	public const int ParamsFieldNumber = 11;
 
 	private string params_ = "";
 
-	public const int GameCtxFieldNumber = 5;
+	public const int GameCtxFieldNumber = 2;
 
 	private GameCtxPb gameCtx_;
 
@@ -232,30 +232,30 @@ public sealed class ActionResetPosPrePerformanceNotify : IMessage<ActionResetPos
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Params.Length != 0)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteString(Params);
-		}
 		if (gameCtx_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)GameCtx);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(IncId);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Index);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(PlayerId);
+		}
+		if (Params.Length != 0)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteString(Params);
 		}
 		if (_unknownFields != null)
 		{
@@ -350,23 +350,23 @@ public sealed class ActionResetPosPrePerformanceNotify : IMessage<ActionResetPos
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 18u:
-				Params = input.ReadString();
-				break;
-			case 42u:
 				if (gameCtx_ == null)
 				{
 					GameCtx = new GameCtxPb();
 				}
 				input.ReadMessage((IMessage)(object)GameCtx);
 				break;
-			case 56u:
+			case 24u:
 				IncId = input.ReadInt32();
 				break;
-			case 72u:
+			case 32u:
 				Index = input.ReadInt32();
 				break;
-			case 112u:
+			case 72u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 90u:
+				Params = input.ReadString();
 				break;
 			}
 		}

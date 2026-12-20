@@ -177,7 +177,7 @@ public class DockyardBuyTabView : UiTabViewBase
 		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.PayShopRefresh);
 		confirmBoxDataNew.FunctionMap.Add(1, confirmFunction);
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-		Log.Instance.Info((ELogModule)253, (ELogAuthor)10, "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)256, (ELogAuthor)10, "PayShop:DockyardBuyTabView 商品VersionCode不同步,打开弹窗", default(ReadOnlySpan<(string, object)>));
 		static void confirmFunction()
 		{
 			UiManager.Instance.CloseView(EUiViewName.DockyardShopMainView);

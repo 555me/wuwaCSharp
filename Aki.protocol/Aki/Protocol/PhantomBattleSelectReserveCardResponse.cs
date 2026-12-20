@@ -13,21 +13,21 @@ public sealed class PhantomBattleSelectReserveCardResponse : IMessage<PhantomBat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int ReserveCardUIdsFieldNumber = 2;
+	public const int ReserveCardUIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_reserveCardUIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_reserveCardUIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> reserveCardUIds_ = new RepeatedField<int>();
 
-	public const int HandCardNumFieldNumber = 12;
+	public const int HandCardNumFieldNumber = 9;
 
 	private int handCardNum_;
 
-	public const int CurCardLibraryNumFieldNumber = 7;
+	public const int CurCardLibraryNumFieldNumber = 13;
 
 	private int curCardLibraryNum_;
 
@@ -196,22 +196,22 @@ public sealed class PhantomBattleSelectReserveCardResponse : IMessage<PhantomBat
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		reserveCardUIds_.WriteTo(ref output, _repeated_reserveCardUIds_codec);
+		if (HandCardNum != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(HandCardNum);
+		}
 		if (CurCardLibraryNum != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(CurCardLibraryNum);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (HandCardNum != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(HandCardNum);
-		}
+		reserveCardUIds_.WriteTo(ref output, _repeated_reserveCardUIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,18 +285,18 @@ public sealed class PhantomBattleSelectReserveCardResponse : IMessage<PhantomBat
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
-				reserveCardUIds_.AddEntriesFrom(ref input, _repeated_reserveCardUIds_codec);
+			case 72u:
+				HandCardNum = input.ReadInt32();
 				break;
-			case 56u:
+			case 104u:
 				CurCardLibraryNum = input.ReadInt32();
 				break;
-			case 88u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 96u:
-				HandCardNum = input.ReadInt32();
+			case 120u:
+			case 122u:
+				reserveCardUIds_.AddEntriesFrom(ref input, _repeated_reserveCardUIds_codec);
 				break;
 			}
 		}

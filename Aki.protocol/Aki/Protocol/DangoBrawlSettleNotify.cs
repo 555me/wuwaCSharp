@@ -13,7 +13,7 @@ public sealed class DangoBrawlSettleNotify : IMessage<DangoBrawlSettleNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsWinFieldNumber = 5;
+	public const int IsWinFieldNumber = 14;
 
 	private bool isWin_;
 
@@ -21,7 +21,7 @@ public sealed class DangoBrawlSettleNotify : IMessage<DangoBrawlSettleNotify>, I
 
 	private int winCount_;
 
-	public const int LoseCountFieldNumber = 6;
+	public const int LoseCountFieldNumber = 5;
 
 	private int loseCount_;
 
@@ -29,9 +29,9 @@ public sealed class DangoBrawlSettleNotify : IMessage<DangoBrawlSettleNotify>, I
 
 	private bool firstPass_;
 
-	public const int RewardedItemsFieldNumber = 1;
+	public const int RewardedItemsFieldNumber = 7;
 
-	private static readonly Codec<int, int> _map_rewardedItems_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
+	private static readonly Codec<int, int> _map_rewardedItems_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 58u);
 
 	private readonly MapField<int, int> rewardedItems_ = new MapField<int, int>();
 
@@ -223,17 +223,12 @@ public sealed class DangoBrawlSettleNotify : IMessage<DangoBrawlSettleNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		rewardedItems_.WriteTo(ref output, _map_rewardedItems_codec);
-		if (IsWin)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteBool(IsWin);
-		}
 		if (LoseCount != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(LoseCount);
 		}
+		rewardedItems_.WriteTo(ref output, _map_rewardedItems_codec);
 		if (WinCount != 0)
 		{
 			output.WriteRawTag((byte)64);
@@ -243,6 +238,11 @@ public sealed class DangoBrawlSettleNotify : IMessage<DangoBrawlSettleNotify>, I
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteBool(FirstPass);
+		}
+		if (IsWin)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(IsWin);
 		}
 		if (_unknownFields != null)
 		{
@@ -325,20 +325,20 @@ public sealed class DangoBrawlSettleNotify : IMessage<DangoBrawlSettleNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				rewardedItems_.AddEntriesFrom(ref input, _map_rewardedItems_codec);
-				break;
 			case 40u:
-				IsWin = input.ReadBool();
-				break;
-			case 48u:
 				LoseCount = input.ReadInt32();
+				break;
+			case 58u:
+				rewardedItems_.AddEntriesFrom(ref input, _map_rewardedItems_codec);
 				break;
 			case 64u:
 				WinCount = input.ReadInt32();
 				break;
 			case 72u:
 				FirstPass = input.ReadBool();
+				break;
+			case 112u:
+				IsWin = input.ReadBool();
 				break;
 			}
 		}

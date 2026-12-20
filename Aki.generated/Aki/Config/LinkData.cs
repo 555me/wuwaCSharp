@@ -36,7 +36,7 @@ public struct LinkData : IFlatbufferObject
 		}
 	}
 
-	public int BuffIdsInAccumulateLength
+	public int BattleScoreIdsLength
 	{
 		get
 		{
@@ -49,7 +49,7 @@ public struct LinkData : IFlatbufferObject
 		}
 	}
 
-	public int BulletIdsInAccumulateLength
+	public int BuffIdsInAccumulateLength
 	{
 		get
 		{
@@ -62,7 +62,7 @@ public struct LinkData : IFlatbufferObject
 		}
 	}
 
-	public int BuffIdsInReadyLength
+	public int BulletIdsInAccumulateLength
 	{
 		get
 		{
@@ -75,7 +75,7 @@ public struct LinkData : IFlatbufferObject
 		}
 	}
 
-	public int BulletIdsInReadyLength
+	public int BuffIdsInReadyLength
 	{
 		get
 		{
@@ -88,7 +88,7 @@ public struct LinkData : IFlatbufferObject
 		}
 	}
 
-	public int BuffIdsInBrustLength
+	public int BulletIdsInReadyLength
 	{
 		get
 		{
@@ -101,7 +101,7 @@ public struct LinkData : IFlatbufferObject
 		}
 	}
 
-	public int BulletIdsInBrustLength
+	public int BuffIdsInBrustLength
 	{
 		get
 		{
@@ -114,11 +114,24 @@ public struct LinkData : IFlatbufferObject
 		}
 	}
 
-	public float BrustDuration
+	public int BulletIdsInBrustLength
 	{
 		get
 		{
 			int num = __p.__offset(20);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public float BrustDuration
+	{
+		get
+		{
+			int num = __p.__offset(22);
 			if (num == 0)
 			{
 				return 0f;
@@ -131,7 +144,7 @@ public struct LinkData : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(22);
+			int num = __p.__offset(24);
 			if (num == 0)
 			{
 				return 0;
@@ -144,12 +157,25 @@ public struct LinkData : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(24);
+			int num = __p.__offset(26);
 			if (num == 0)
 			{
 				return 0;
 			}
 			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int HighLightButtonsLength
+	{
+		get
+		{
+			int num = __p.__offset(28);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
 		}
 	}
 
@@ -181,27 +207,27 @@ public struct LinkData : IFlatbufferObject
 		return this;
 	}
 
-	public long BuffIdsInAccumulate(int j)
+	public int BattleScoreIds(int j)
 	{
 		int num = __p.__offset(8);
 		if (num == 0)
 		{
-			return 0L;
+			return 0;
 		}
-		return __p.bb.GetLong(__p.__vector(num) + j * 8);
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public Span<long> GetBuffIdsInAccumulateBytes()
+	public Span<int> GetBattleScoreIdsBytes()
 	{
-		return __p.__vector_as_span<long>(8, 8);
+		return __p.__vector_as_span<int>(8, 4);
 	}
 
-	public long[] GetBuffIdsInAccumulateArray()
+	public int[] GetBattleScoreIdsArray()
 	{
-		return __p.__vector_as_array<long>(8) ?? Array.Empty<long>();
+		return __p.__vector_as_array<int>(8) ?? Array.Empty<int>();
 	}
 
-	public long BulletIdsInAccumulate(int j)
+	public long BuffIdsInAccumulate(int j)
 	{
 		int num = __p.__offset(10);
 		if (num == 0)
@@ -211,17 +237,17 @@ public struct LinkData : IFlatbufferObject
 		return __p.bb.GetLong(__p.__vector(num) + j * 8);
 	}
 
-	public Span<long> GetBulletIdsInAccumulateBytes()
+	public Span<long> GetBuffIdsInAccumulateBytes()
 	{
 		return __p.__vector_as_span<long>(10, 8);
 	}
 
-	public long[] GetBulletIdsInAccumulateArray()
+	public long[] GetBuffIdsInAccumulateArray()
 	{
 		return __p.__vector_as_array<long>(10) ?? Array.Empty<long>();
 	}
 
-	public long BuffIdsInReady(int j)
+	public long BulletIdsInAccumulate(int j)
 	{
 		int num = __p.__offset(12);
 		if (num == 0)
@@ -231,17 +257,17 @@ public struct LinkData : IFlatbufferObject
 		return __p.bb.GetLong(__p.__vector(num) + j * 8);
 	}
 
-	public Span<long> GetBuffIdsInReadyBytes()
+	public Span<long> GetBulletIdsInAccumulateBytes()
 	{
 		return __p.__vector_as_span<long>(12, 8);
 	}
 
-	public long[] GetBuffIdsInReadyArray()
+	public long[] GetBulletIdsInAccumulateArray()
 	{
 		return __p.__vector_as_array<long>(12) ?? Array.Empty<long>();
 	}
 
-	public long BulletIdsInReady(int j)
+	public long BuffIdsInReady(int j)
 	{
 		int num = __p.__offset(14);
 		if (num == 0)
@@ -251,17 +277,17 @@ public struct LinkData : IFlatbufferObject
 		return __p.bb.GetLong(__p.__vector(num) + j * 8);
 	}
 
-	public Span<long> GetBulletIdsInReadyBytes()
+	public Span<long> GetBuffIdsInReadyBytes()
 	{
 		return __p.__vector_as_span<long>(14, 8);
 	}
 
-	public long[] GetBulletIdsInReadyArray()
+	public long[] GetBuffIdsInReadyArray()
 	{
 		return __p.__vector_as_array<long>(14) ?? Array.Empty<long>();
 	}
 
-	public long BuffIdsInBrust(int j)
+	public long BulletIdsInReady(int j)
 	{
 		int num = __p.__offset(16);
 		if (num == 0)
@@ -271,17 +297,17 @@ public struct LinkData : IFlatbufferObject
 		return __p.bb.GetLong(__p.__vector(num) + j * 8);
 	}
 
-	public Span<long> GetBuffIdsInBrustBytes()
+	public Span<long> GetBulletIdsInReadyBytes()
 	{
 		return __p.__vector_as_span<long>(16, 8);
 	}
 
-	public long[] GetBuffIdsInBrustArray()
+	public long[] GetBulletIdsInReadyArray()
 	{
 		return __p.__vector_as_array<long>(16) ?? Array.Empty<long>();
 	}
 
-	public long BulletIdsInBrust(int j)
+	public long BuffIdsInBrust(int j)
 	{
 		int num = __p.__offset(18);
 		if (num == 0)
@@ -291,14 +317,68 @@ public struct LinkData : IFlatbufferObject
 		return __p.bb.GetLong(__p.__vector(num) + j * 8);
 	}
 
-	public Span<long> GetBulletIdsInBrustBytes()
+	public Span<long> GetBuffIdsInBrustBytes()
 	{
 		return __p.__vector_as_span<long>(18, 8);
 	}
 
-	public long[] GetBulletIdsInBrustArray()
+	public long[] GetBuffIdsInBrustArray()
 	{
 		return __p.__vector_as_array<long>(18) ?? Array.Empty<long>();
+	}
+
+	public long BulletIdsInBrust(int j)
+	{
+		int num = __p.__offset(20);
+		if (num == 0)
+		{
+			return 0L;
+		}
+		return __p.bb.GetLong(__p.__vector(num) + j * 8);
+	}
+
+	public Span<long> GetBulletIdsInBrustBytes()
+	{
+		return __p.__vector_as_span<long>(20, 8);
+	}
+
+	public long[] GetBulletIdsInBrustArray()
+	{
+		return __p.__vector_as_array<long>(20) ?? Array.Empty<long>();
+	}
+
+	public int HighLightButtons(int j)
+	{
+		int num = __p.__offset(28);
+		if (num == 0)
+		{
+			return 0;
+		}
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
+	}
+
+	public Span<int> GetHighLightButtonsBytes()
+	{
+		return __p.__vector_as_span<int>(28, 4);
+	}
+
+	public int[] GetHighLightButtonsArray()
+	{
+		return __p.__vector_as_array<int>(28) ?? Array.Empty<int>();
+	}
+
+	public int[] BattleScoreIds()
+	{
+		return GetBattleScoreIdsArray();
+	}
+
+	public IEnumerable<int> BattleScoreIdsIter()
+	{
+		int length = BattleScoreIdsLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return BattleScoreIds(i);
+		}
 	}
 
 	public long[] BuffIdsInAccumulate()
@@ -382,6 +462,20 @@ public struct LinkData : IFlatbufferObject
 		for (int i = 0; i < length; i++)
 		{
 			yield return BulletIdsInReady(i);
+		}
+	}
+
+	public int[] HighLightButtons()
+	{
+		return GetHighLightButtonsArray();
+	}
+
+	public IEnumerable<int> HighLightButtonsIter()
+	{
+		int length = HighLightButtonsLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return HighLightButtons(i);
 		}
 	}
 }

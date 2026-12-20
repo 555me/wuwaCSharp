@@ -594,7 +594,7 @@ public class MotorcycleArrowGenerate
 			val.WaveGroupIndex = CurGenerateGroupIndex;
 			val.RefreshId = curGenerate.RefreshId;
 			val.SubLevelIndex = SubController.GetModel().SubLevelIndex;
-			Net.Instance.Send((EPushMessageId)23084, (IMessage)(object)val);
+			Net.Instance.Send((EPushMessageId)19925, (IMessage)(object)val);
 		}
 	}
 
@@ -623,7 +623,7 @@ public class MotorcycleArrowGenerate
 		}
 		MotorFightRefreshNextWaveGroupRequest request = MotorFightRefreshNextWaveGroupRequest.Create();
 		request.WaveGroupIndex = CurGenerateGroupIndex;
-		Net.Instance.Call((ERequestMessageId)16568, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16293, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -708,7 +708,7 @@ public class MotorcycleArrowGenerate
 		{
 			WaitCollectionSelect.Add(num);
 		}
-		Net.Instance.Call((ERequestMessageId)24452, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24663, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -755,7 +755,7 @@ public class MotorcycleArrowGenerate
 		val.BuffIds.Add((IEnumerable<int>)buffEffectArray);
 		val.BuffGateId = buffGateId;
 		val.SubLevelIndex = subLevelIndex;
-		Net.Instance.Call((ERequestMessageId)16560, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21579, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

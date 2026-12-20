@@ -11,11 +11,11 @@ public sealed class DiscardWeaponRequest : IMessage<DiscardWeaponRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int MovementInformationFieldNumber = 6;
+	public const int MovementInformationFieldNumber = 15;
 
 	private MovementInformation movementInformation_;
 
@@ -151,15 +151,15 @@ public sealed class DiscardWeaponRequest : IMessage<DiscardWeaponRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (movementInformation_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)MovementInformation);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
+		}
+		if (movementInformation_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)MovementInformation);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class DiscardWeaponRequest : IMessage<DiscardWeaponRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 24u:
+				EntityId = input.ReadInt64();
+				break;
+			case 122u:
 				if (movementInformation_ == null)
 				{
 					MovementInformation = new MovementInformation();
 				}
 				input.ReadMessage((IMessage)(object)MovementInformation);
-				break;
-			case 80u:
-				EntityId = input.ReadInt64();
 				break;
 			}
 		}

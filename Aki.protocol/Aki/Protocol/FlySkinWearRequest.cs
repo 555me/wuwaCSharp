@@ -11,11 +11,11 @@ public sealed class FlySkinWearRequest : IMessage<FlySkinWearRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 8;
+	public const int RoleIdFieldNumber = 11;
 
 	private int roleId_;
 
-	public const int SkinIdFieldNumber = 1;
+	public const int SkinIdFieldNumber = 12;
 
 	private int skinId_;
 
@@ -151,15 +151,15 @@ public sealed class FlySkinWearRequest : IMessage<FlySkinWearRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkinId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SkinId);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(RoleId);
+		}
+		if (SkinId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(SkinId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FlySkinWearRequest : IMessage<FlySkinWearRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SkinId = input.ReadInt32();
-				break;
-			case 64u:
+			case 88u:
 				RoleId = input.ReadInt32();
+				break;
+			case 96u:
+				SkinId = input.ReadInt32();
 				break;
 			}
 		}

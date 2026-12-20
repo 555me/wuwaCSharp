@@ -47,11 +47,6 @@ public struct IOverrideCollisionChannel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOverrideCollisionChannel GetRootAsIOverrideCollisionChannel(ByteBuffer _bb)
 	{
 		return GetRootAsIOverrideCollisionChannel(_bb, default);
@@ -73,67 +68,5 @@ public struct IOverrideCollisionChannel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOverrideCollisionChannel> CreateIOverrideCollisionChannel(FlatBufferBuilder builder, ECollisionChannelPreset CollisionChannelPreset = ECollisionChannelPreset.CanBePassedThrough, float BlurResponseRadius = 0f, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddBlurResponseRadius(builder, BlurResponseRadius);
-		AddNullMask(builder, NullMask);
-		AddCollisionChannelPreset(builder, CollisionChannelPreset);
-		return EndIOverrideCollisionChannel(builder);
-	}
-
-	public static void StartIOverrideCollisionChannel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddCollisionChannelPreset(FlatBufferBuilder builder, ECollisionChannelPreset collisionChannelPreset)
-	{
-		builder.AddByte(0, (byte)collisionChannelPreset, (byte)0);
-	}
-
-	public static void AddBlurResponseRadius(FlatBufferBuilder builder, float blurResponseRadius)
-	{
-		builder.AddFloat(1, blurResponseRadius, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IOverrideCollisionChannel> EndIOverrideCollisionChannel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOverrideCollisionChannel>(builder.EndTable());
-	}
-
-	public IOverrideCollisionChannelT UnPack()
-	{
-		IOverrideCollisionChannelT overrideCollisionChannelT = new IOverrideCollisionChannelT();
-		UnPackTo(overrideCollisionChannelT);
-		return overrideCollisionChannelT;
-	}
-
-	public void UnPackTo(IOverrideCollisionChannelT _o)
-	{
-		_o.CollisionChannelPreset = CollisionChannelPreset;
-		_o.BlurResponseRadius = BlurResponseRadius;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IOverrideCollisionChannel> Pack(FlatBufferBuilder builder, IOverrideCollisionChannelT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOverrideCollisionChannel(builder, _o.CollisionChannelPreset, _o.BlurResponseRadius, _o.NullMask);
 	}
 }

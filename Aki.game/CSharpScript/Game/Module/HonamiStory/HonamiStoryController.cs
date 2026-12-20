@@ -71,7 +71,7 @@ public class HonamiStoryController : ActivityControllerBase
 					list.Add(val2);
 					_003Crequest_003E5__2.HonamiStoryBagUpdateContext.Add((IEnumerable<HonamiStoryBagUpdateContext>)list);
 					_003Crequest_003E5__2.ActivityId = HonamiStoryModel.Instance.ActivityId;
-					val3 = Net.Instance.CallAsync((ERequestMessageId)19759, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)25408, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -87,7 +87,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryBagOperateResponse val4 = (HonamiStoryBagOperateResponse)val3.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val4.ErrorCode, (EResponseMessageId)17717))
+				if (ErrorCodeController.Instance.CheckErrorCode(val4.ErrorCode, (EResponseMessageId)28939))
 				{
 					result = false;
 				}
@@ -472,7 +472,7 @@ public class HonamiStoryController : ActivityControllerBase
 					list.Add(val3);
 					_003Crequest_003E5__2.HonamiStoryBagUpdateContext.Add((IEnumerable<HonamiStoryBagUpdateContext>)list);
 					_003Crequest_003E5__2.ActivityId = HonamiStoryModel.Instance.ActivityId;
-					val4 = Net.Instance.CallAsync((ERequestMessageId)19759, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val4 = Net.Instance.CallAsync((ERequestMessageId)25408, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val4.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -488,7 +488,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryBagOperateResponse val5 = (HonamiStoryBagOperateResponse)val4.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val5.ErrorCode, (EResponseMessageId)17717))
+				if (ErrorCodeController.Instance.CheckErrorCode(val5.ErrorCode, (EResponseMessageId)28939))
 				{
 					result = false;
 				}
@@ -579,7 +579,7 @@ public class HonamiStoryController : ActivityControllerBase
 				{
 					HonamiStoryLifeSupportUpRequest val = HonamiStoryLifeSupportUpRequest.Create();
 					val.ActivityId = HonamiStoryModel.Instance.ActivityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24974, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19747, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -595,7 +595,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryLifeSupportUpResponse val3 = (HonamiStoryLifeSupportUpResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29000))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25637))
 				{
 					result = false;
 				}
@@ -676,7 +676,7 @@ public class HonamiStoryController : ActivityControllerBase
 					val.BackPackId = (int)backType;
 					val.IsLock = isLock;
 					val.ItemUid = itemUid;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23316, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27863, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -692,7 +692,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryLockItemResponse val3 = (HonamiStoryLockItemResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)21718))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)27792))
 				{
 					result = false;
 				}
@@ -803,7 +803,7 @@ public class HonamiStoryController : ActivityControllerBase
 					_003CcontextList_003E5__2.Add(val3);
 					val.HonamiStoryBagUpdateContext.Add((IEnumerable<HonamiStoryBagUpdateContext>)_003CcontextList_003E5__2);
 					val.ActivityId = HonamiStoryModel.Instance.ActivityId;
-					val4 = Net.Instance.CallAsync((ERequestMessageId)19759, (IMessage)(object)val, 0).GetAwaiter();
+					val4 = Net.Instance.CallAsync((ERequestMessageId)25408, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val4.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -819,7 +819,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryBagOperateResponse val5 = (HonamiStoryBagOperateResponse)val4.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val5.ErrorCode, (EResponseMessageId)17717))
+				if (ErrorCodeController.Instance.CheckErrorCode(val5.ErrorCode, (EResponseMessageId)28939))
 				{
 					result = false;
 				}
@@ -945,7 +945,7 @@ public class HonamiStoryController : ActivityControllerBase
 						}
 					}
 					val.HonamiStoryItemUidInfos.Add((IDictionary<int, HonamiStoryItemUidInfo>)dictionary);
-					val4 = Net.Instance.CallAsync((ERequestMessageId)16688, (IMessage)(object)val, 0).GetAwaiter();
+					val4 = Net.Instance.CallAsync((ERequestMessageId)21440, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val4.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -961,7 +961,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStorySellItemResponse val5 = (HonamiStorySellItemResponse)val4.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val5.ErrorCode, (EResponseMessageId)15708))
+				if (ErrorCodeController.Instance.CheckErrorCode(val5.ErrorCode, (EResponseMessageId)18657))
 				{
 					result = false;
 				}
@@ -1100,7 +1100,7 @@ public class HonamiStoryController : ActivityControllerBase
 					int slotId = slotData.GetSlotId();
 					val.RackIndex = rolePos;
 					val.SlotId = slotId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26265, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29221, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1116,7 +1116,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryUnlockSlotResponse val3 = (HonamiStoryUnlockSlotResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16925))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25289))
 				{
 					result = false;
 				}
@@ -1205,7 +1205,7 @@ public class HonamiStoryController : ActivityControllerBase
 					_003CcontextList_003E5__2.Add(val2);
 					val.HonamiStoryBagUpdateContext.Add((IEnumerable<HonamiStoryBagUpdateContext>)_003CcontextList_003E5__2);
 					val.ActivityId = HonamiStoryModel.Instance.ActivityId;
-					val3 = Net.Instance.CallAsync((ERequestMessageId)19759, (IMessage)(object)val, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)25408, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1221,7 +1221,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryBagOperateResponse val4 = (HonamiStoryBagOperateResponse)val3.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val4.ErrorCode, (EResponseMessageId)17717))
+				if (ErrorCodeController.Instance.CheckErrorCode(val4.ErrorCode, (EResponseMessageId)28939))
 				{
 					result = false;
 				}
@@ -1344,7 +1344,7 @@ public class HonamiStoryController : ActivityControllerBase
 					_003CcontextList_003E5__2.Add(val3);
 					val.HonamiStoryBagUpdateContext.Add((IEnumerable<HonamiStoryBagUpdateContext>)_003CcontextList_003E5__2);
 					val.ActivityId = HonamiStoryModel.Instance.ActivityId;
-					val4 = Net.Instance.CallAsync((ERequestMessageId)19759, (IMessage)(object)val, 0).GetAwaiter();
+					val4 = Net.Instance.CallAsync((ERequestMessageId)25408, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val4.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1360,7 +1360,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryBagOperateResponse val5 = (HonamiStoryBagOperateResponse)val4.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val5.ErrorCode, (EResponseMessageId)17717))
+				if (ErrorCodeController.Instance.CheckErrorCode(val5.ErrorCode, (EResponseMessageId)28939))
 				{
 					result = false;
 				}
@@ -1459,7 +1459,7 @@ public class HonamiStoryController : ActivityControllerBase
 					_003Crequest_003E5__2 = HonamiStoryBagOperateRequest.Create();
 					_003Crequest_003E5__2.HonamiStoryBagUpdateContext.Add((IEnumerable<HonamiStoryBagUpdateContext>)updateContext);
 					_003Crequest_003E5__2.ActivityId = HonamiStoryModel.Instance.ActivityId;
-					val = Net.Instance.CallAsync((ERequestMessageId)19759, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25408, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1475,7 +1475,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryBagOperateResponse val2 = (HonamiStoryBagOperateResponse)val.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val2.ErrorCode, (EResponseMessageId)17717))
+				if (ErrorCodeController.Instance.CheckErrorCode(val2.ErrorCode, (EResponseMessageId)28939))
 				{
 					result = false;
 				}
@@ -1582,7 +1582,7 @@ public class HonamiStoryController : ActivityControllerBase
 				{
 					_003Crequest_003E5__2 = HonamiStoryPickUpItemRequest.Create();
 					_003Crequest_003E5__2.HonamiStoryBagUpdateInfo = HonamiStoryUtil.GetHonamiStoryItemAddInfo(itemData, position);
-					val = Net.Instance.CallAsync((ERequestMessageId)17260, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)26983, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1598,7 +1598,7 @@ public class HonamiStoryController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				HonamiStoryPickUpItemResponse val2 = (HonamiStoryPickUpItemResponse)val.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val2.ErrorCode, (EResponseMessageId)19769))
+				if (ErrorCodeController.Instance.CheckErrorCode(val2.ErrorCode, (EResponseMessageId)15854))
 				{
 					result = false;
 				}
@@ -1694,53 +1694,53 @@ public class HonamiStoryController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23184, (Action<IMessage, CallbackStatus>)OnHonamiStoryBagInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17000, (Action<IMessage, CallbackStatus>)OnHonamiStoryInstInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)17990, (Action<IMessage, CallbackStatus>)OnHonamiStorySafeLeaveNotify);
-		Net.Instance.Register((ENotifyMessageId)22035, (Action<IMessage, CallbackStatus>)OnHonamiStoryMascotInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15296, (Action<IMessage, CallbackStatus>)OnHonamiStoryAreaInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)19128, (Action<IMessage, CallbackStatus>)OnHonamiStoryPermanentTaskInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)22327, (Action<IMessage, CallbackStatus>)OnHonamiStoryLimitTaskInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18607, (Action<IMessage, CallbackStatus>)OnHonamiStoryScoreRewardInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)16250, (Action<IMessage, CallbackStatus>)OnHonamiStoryItemCollectionInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26269, (Action<IMessage, CallbackStatus>)OnHonamiStoryAreaTaskInfoRefreshNotify);
-		Net.Instance.Register((ENotifyMessageId)25370, (Action<IMessage, CallbackStatus>)OnHonamiStoryAreaTaskInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17089, (Action<IMessage, CallbackStatus>)OnHonamiStoryRoleUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)23167, (Action<IMessage, CallbackStatus>)OnHonamiStoryInstSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)21640, (Action<IMessage, CallbackStatus>)OnHonamiStoryPollutionUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24747, (Action<IMessage, CallbackStatus>)OnHonamiStoryBagSizeUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)23284, (Action<IMessage, CallbackStatus>)OnHonamiStoryAddWeaponNotify);
-		Net.Instance.Register((ENotifyMessageId)24069, (Action<IMessage, CallbackStatus>)OnHonamiStoryInstTopTowerSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)18653, (Action<IMessage, CallbackStatus>)OnHonamiStorySetFormationNotify);
-		Net.Instance.Register((ENotifyMessageId)19936, (Action<IMessage, CallbackStatus>)OnHonamiStoryTalentInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)23885, (Action<IMessage, CallbackStatus>)OnHonamiStoryTotalRevenueNotify);
-		Net.Instance.Register((ENotifyMessageId)22572, (Action<IMessage, CallbackStatus>)OnHonamiStoryLifeSupportNotify);
-		Net.Instance.Register((ENotifyMessageId)26555, (Action<IMessage, CallbackStatus>)OnHonamiStoryTopInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)29065, (Action<IMessage, CallbackStatus>)OnHonamiStoryBagInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20292, (Action<IMessage, CallbackStatus>)OnHonamiStoryInstInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)18980, (Action<IMessage, CallbackStatus>)OnHonamiStorySafeLeaveNotify);
+		Net.Instance.Register((ENotifyMessageId)18072, (Action<IMessage, CallbackStatus>)OnHonamiStoryMascotInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20454, (Action<IMessage, CallbackStatus>)OnHonamiStoryAreaInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18670, (Action<IMessage, CallbackStatus>)OnHonamiStoryPermanentTaskInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15610, (Action<IMessage, CallbackStatus>)OnHonamiStoryLimitTaskInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23253, (Action<IMessage, CallbackStatus>)OnHonamiStoryScoreRewardInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19378, (Action<IMessage, CallbackStatus>)OnHonamiStoryItemCollectionInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20877, (Action<IMessage, CallbackStatus>)OnHonamiStoryAreaTaskInfoRefreshNotify);
+		Net.Instance.Register((ENotifyMessageId)18339, (Action<IMessage, CallbackStatus>)OnHonamiStoryAreaTaskInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16725, (Action<IMessage, CallbackStatus>)OnHonamiStoryRoleUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)27186, (Action<IMessage, CallbackStatus>)OnHonamiStoryInstSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)27390, (Action<IMessage, CallbackStatus>)OnHonamiStoryPollutionUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)21136, (Action<IMessage, CallbackStatus>)OnHonamiStoryBagSizeUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17286, (Action<IMessage, CallbackStatus>)OnHonamiStoryAddWeaponNotify);
+		Net.Instance.Register((ENotifyMessageId)19701, (Action<IMessage, CallbackStatus>)OnHonamiStoryInstTopTowerSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)25382, (Action<IMessage, CallbackStatus>)OnHonamiStorySetFormationNotify);
+		Net.Instance.Register((ENotifyMessageId)17699, (Action<IMessage, CallbackStatus>)OnHonamiStoryTalentInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26304, (Action<IMessage, CallbackStatus>)OnHonamiStoryTotalRevenueNotify);
+		Net.Instance.Register((ENotifyMessageId)29889, (Action<IMessage, CallbackStatus>)OnHonamiStoryLifeSupportNotify);
+		Net.Instance.Register((ENotifyMessageId)17749, (Action<IMessage, CallbackStatus>)OnHonamiStoryTopInfoNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23184);
-		Net.Instance.UnRegister((ENotifyMessageId)17000);
-		Net.Instance.UnRegister((ENotifyMessageId)17990);
-		Net.Instance.UnRegister((ENotifyMessageId)23167);
-		Net.Instance.UnRegister((ENotifyMessageId)22035);
-		Net.Instance.UnRegister((ENotifyMessageId)15296);
-		Net.Instance.UnRegister((ENotifyMessageId)19128);
-		Net.Instance.UnRegister((ENotifyMessageId)22327);
-		Net.Instance.UnRegister((ENotifyMessageId)18607);
-		Net.Instance.UnRegister((ENotifyMessageId)16250);
-		Net.Instance.UnRegister((ENotifyMessageId)26269);
-		Net.Instance.UnRegister((ENotifyMessageId)25370);
-		Net.Instance.UnRegister((ENotifyMessageId)17089);
-		Net.Instance.UnRegister((ENotifyMessageId)21640);
-		Net.Instance.UnRegister((ENotifyMessageId)24747);
-		Net.Instance.UnRegister((ENotifyMessageId)23284);
-		Net.Instance.UnRegister((ENotifyMessageId)24069);
-		Net.Instance.UnRegister((ENotifyMessageId)18653);
-		Net.Instance.UnRegister((ENotifyMessageId)19936);
-		Net.Instance.UnRegister((ENotifyMessageId)23885);
-		Net.Instance.UnRegister((ENotifyMessageId)22572);
+		Net.Instance.UnRegister((ENotifyMessageId)29065);
+		Net.Instance.UnRegister((ENotifyMessageId)20292);
+		Net.Instance.UnRegister((ENotifyMessageId)18980);
+		Net.Instance.UnRegister((ENotifyMessageId)27186);
+		Net.Instance.UnRegister((ENotifyMessageId)18072);
+		Net.Instance.UnRegister((ENotifyMessageId)20454);
+		Net.Instance.UnRegister((ENotifyMessageId)18670);
+		Net.Instance.UnRegister((ENotifyMessageId)15610);
+		Net.Instance.UnRegister((ENotifyMessageId)23253);
+		Net.Instance.UnRegister((ENotifyMessageId)19378);
+		Net.Instance.UnRegister((ENotifyMessageId)20877);
+		Net.Instance.UnRegister((ENotifyMessageId)18339);
+		Net.Instance.UnRegister((ENotifyMessageId)16725);
+		Net.Instance.UnRegister((ENotifyMessageId)27390);
+		Net.Instance.UnRegister((ENotifyMessageId)21136);
+		Net.Instance.UnRegister((ENotifyMessageId)17286);
+		Net.Instance.UnRegister((ENotifyMessageId)19701);
+		Net.Instance.UnRegister((ENotifyMessageId)25382);
+		Net.Instance.UnRegister((ENotifyMessageId)17699);
+		Net.Instance.UnRegister((ENotifyMessageId)26304);
+		Net.Instance.UnRegister((ENotifyMessageId)29889);
 	}
 
 	private void ActivityInfoRequest(EFunctionType id, bool isOpen)
@@ -1764,7 +1764,7 @@ public class HonamiStoryController : ActivityControllerBase
 			return;
 		}
 		val.ActivityId = actId;
-		Net.Instance.Call((ERequestMessageId)20790, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21740, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1785,7 +1785,7 @@ public class HonamiStoryController : ActivityControllerBase
 			ConfirmCallback = () =>
 			{
 				HonamiStoryInstLeaveRequest val = HonamiStoryInstLeaveRequest.Create();
-				Net.Instance.Call((ERequestMessageId)19853, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? __) =>
+				Net.Instance.Call((ERequestMessageId)18352, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? __) =>
 				{
 				}), 0);
 			}
@@ -2235,7 +2235,7 @@ public class HonamiStoryController : ActivityControllerBase
 		}
 		if (HonamiStoryUtil.CheckInHonamiStoryAreaDungeon())
 		{
-			Log.Instance.Info((ELogModule)284, (ELogAuthor)79, "OnWorldDoneAndCloseLoading 自动追踪第一个未完成的支线任务", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)287, (ELogAuthor)79, "OnWorldDoneAndCloseLoading 自动追踪第一个未完成的支线任务", default(ReadOnlySpan<(string, object)>));
 			HonamiStoryModel.Instance.InitSubQuestTrack();
 		}
 	}
@@ -2266,7 +2266,7 @@ public class HonamiStoryController : ActivityControllerBase
 	{
 		HonamiStoryMascotRewardRequest val = HonamiStoryMascotRewardRequest.Create();
 		val.HonamiStoryMascotId = mascotId;
-		Net.Instance.Call((ERequestMessageId)27581, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29464, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2277,7 +2277,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28960);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27581);
 				}
 				else
 				{
@@ -2301,7 +2301,7 @@ public class HonamiStoryController : ActivityControllerBase
 	{
 		HonamiStoryAreaSecretRewardRequest val = HonamiStoryAreaSecretRewardRequest.Create();
 		val.AreaSecretId = areaSecretId;
-		Net.Instance.Call((ERequestMessageId)25409, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27237, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2312,7 +2312,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21464);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16521);
 				}
 				else
 				{
@@ -2384,7 +2384,7 @@ public class HonamiStoryController : ActivityControllerBase
 		HonamiStoryEquipRoleRequest val = HonamiStoryEquipRoleRequest.Create();
 		val.ActivityId = HonamiStoryModel.Instance.ActivityId;
 		val.RoleId.Add(roleList);
-		Net.Instance.Call((ERequestMessageId)21590, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16975, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2395,7 +2395,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27622);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15617);
 				}
 				else
 				{
@@ -2443,7 +2443,7 @@ public class HonamiStoryController : ActivityControllerBase
 	{
 		HonamiStoryDiscardItemRequest request = HonamiStoryDiscardItemRequest.Create();
 		request.HonamiStoryBagUpdateContext = updateContext;
-		Net.Instance.Call((ERequestMessageId)19973, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17006, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2454,7 +2454,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20810);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 19118);
 				}
 				else
 				{
@@ -2552,7 +2552,7 @@ public class HonamiStoryController : ActivityControllerBase
 		HonamiStoryResidentTaskRewardRequest val = HonamiStoryResidentTaskRewardRequest.Create();
 		val.ActivityId = activityData.Id;
 		val.ResidentTaskIds.Add((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)27298, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23885, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2563,7 +2563,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15037);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17098);
 				}
 				else
 				{
@@ -2593,7 +2593,7 @@ public class HonamiStoryController : ActivityControllerBase
 		HonamiStoryLimitTaskRewardRequest val = HonamiStoryLimitTaskRewardRequest.Create();
 		val.ActivityId = activityData.Id;
 		val.LimitTaskIds.Add((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)26293, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27219, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2604,7 +2604,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20813);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21739);
 				}
 				else
 				{
@@ -2634,7 +2634,7 @@ public class HonamiStoryController : ActivityControllerBase
 		HonamiStoryScoreRewardRequest val = HonamiStoryScoreRewardRequest.Create();
 		val.ActivityId = activityData.Id;
 		val.ScoreRewardId.Add((IEnumerable<int>)scoreRewardIds);
-		Net.Instance.Call((ERequestMessageId)16084, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16156, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2645,7 +2645,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27500);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23826);
 				}
 				else
 				{
@@ -2691,7 +2691,7 @@ public class HonamiStoryController : ActivityControllerBase
 		val.WeaponItemId = selectWeaponId;
 		val.RackIndex = selectPosition;
 		val.ActivityId = HonamiStoryModel.Instance.ActivityId;
-		Net.Instance.Call((ERequestMessageId)17346, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22435, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2702,7 +2702,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26893);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16832);
 				}
 				else
 				{
@@ -2740,8 +2740,8 @@ public class HonamiStoryController : ActivityControllerBase
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0069: Expected Obj, but got Unknown
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
 		HonamiStoryActivityData activityData = HonamiStoryModel.Instance.GetActivityData();
 		int count = activityData.GetHonamiStoryAreaDataList().Count;
 		if (!isTower && dangerLv <= count && !activityData.GetHonamiStoryAreaData(dangerLv).IsAreaCanEnter)
@@ -2772,7 +2772,7 @@ public class HonamiStoryController : ActivityControllerBase
 		HonamiStoryItemCollectionRequest val = HonamiStoryItemCollectionRequest.Create();
 		val.HonamiStoryItemCollectionId.Add((IEnumerable<int>)itemCollectionIdList);
 		val.ActivityId = activityData.Id;
-		Net.Instance.Call((ERequestMessageId)27262, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20247, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2783,7 +2783,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17176);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29280);
 				}
 				else if (val2.HonamiStoryItemCollectionId.Count > 0)
 				{
@@ -2801,7 +2801,7 @@ public class HonamiStoryController : ActivityControllerBase
 	{
 		HonamiStoryActivateTalentRequest val = HonamiStoryActivateTalentRequest.Create();
 		val.TalentId = talentId;
-		Net.Instance.Call((ERequestMessageId)29239, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17650, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2812,7 +2812,7 @@ public class HonamiStoryController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16479);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29643);
 				}
 				else
 				{

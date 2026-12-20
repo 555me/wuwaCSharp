@@ -223,7 +223,7 @@ public class PhantomArenaNewDeckBuilderTabView : PhantomArenaChildViewBase
 					}
 					goto IL_01ba;
 				}
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "当前编辑卡组不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "当前编辑卡组不存在", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_01ba:
 				val.GetResult();
@@ -1147,7 +1147,7 @@ public class PhantomArenaNewDeckBuilderTabView : PhantomArenaChildViewBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "移除卡牌异常", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "移除卡牌异常", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1166,7 +1166,7 @@ public class PhantomArenaNewDeckBuilderTabView : PhantomArenaChildViewBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "移除卡牌异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "移除卡牌异常", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -1186,7 +1186,7 @@ public class PhantomArenaNewDeckBuilderTabView : PhantomArenaChildViewBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "移除卡牌异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "移除卡牌异常", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}

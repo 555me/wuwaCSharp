@@ -74,11 +74,6 @@ public struct IEntityScanFunction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityScanFunction GetRootAsIEntityScanFunction(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityScanFunction(_bb, default);
@@ -100,89 +95,5 @@ public struct IEntityScanFunction : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEntityScanFunction> CreateIEntityScanFunction(FlatBufferBuilder builder, int ScanId = 0, bool IsConcealed = false, Offset<IScanTraceEffect> TraceEffectOffset = default(Offset<IScanTraceEffect>), ESpecificScanType SpecificScanType = ESpecificScanType.None, byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddTraceEffect(builder, TraceEffectOffset);
-		AddScanId(builder, ScanId);
-		AddNullMask(builder, NullMask);
-		AddSpecificScanType(builder, SpecificScanType);
-		AddIsConcealed(builder, IsConcealed);
-		return EndIEntityScanFunction(builder);
-	}
-
-	public static void StartIEntityScanFunction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddScanId(FlatBufferBuilder builder, int scanId)
-	{
-		builder.AddInt(0, scanId, 0);
-	}
-
-	public static void AddIsConcealed(FlatBufferBuilder builder, bool isConcealed)
-	{
-		builder.AddBool(1, isConcealed, false);
-	}
-
-	public static void AddTraceEffect(FlatBufferBuilder builder, Offset<IScanTraceEffect> traceEffectOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, traceEffectOffset.Value, 0);
-	}
-
-	public static void AddSpecificScanType(FlatBufferBuilder builder, ESpecificScanType specificScanType)
-	{
-		builder.AddByte(3, (byte)specificScanType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IEntityScanFunction> EndIEntityScanFunction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityScanFunction>(builder.EndTable());
-	}
-
-	public IEntityScanFunctionT UnPack()
-	{
-		IEntityScanFunctionT entityScanFunctionT = new IEntityScanFunctionT();
-		UnPackTo(entityScanFunctionT);
-		return entityScanFunctionT;
-	}
-
-	public void UnPackTo(IEntityScanFunctionT _o)
-	{
-		_o.ScanId = ScanId;
-		_o.IsConcealed = IsConcealed;
-		_o.TraceEffect = (TraceEffect.HasValue ? TraceEffect.Value.UnPack() : null);
-		_o.SpecificScanType = SpecificScanType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IEntityScanFunction> Pack(FlatBufferBuilder builder, IEntityScanFunctionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IScanTraceEffect> traceEffectOffset = ((_o.TraceEffect == null) ? default(Offset<IScanTraceEffect>) : IScanTraceEffect.Pack(builder, _o.TraceEffect));
-		return CreateIEntityScanFunction(builder, _o.ScanId, _o.IsConcealed, traceEffectOffset, _o.SpecificScanType, _o.NullMask);
 	}
 }

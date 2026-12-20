@@ -9,6 +9,8 @@ public class SplineInfo
 
 	public List<PatrolPoint>? VirtualSplinePoints;
 
+	public List<float?> PointTurnSpeeds = new List<float?>();
+
 	public List<MoveCharacterConfig>? SegmentsMoveConfig;
 
 	public bool IsLoop;

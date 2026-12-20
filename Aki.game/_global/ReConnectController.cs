@@ -17,7 +17,6 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using Google.Protobuf;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 [Controller(0)]
 public class ReConnectController : UiControllerBase
@@ -84,7 +83,7 @@ public class ReConnectController : UiControllerBase
 				UKuroPrepareStatementLib.CloseAllConnection();
 				HotFixSceneManager.StopHotPatchBgm();
 				LauncherProcedure.Destroy();
-				Log.Instance.Info((ELogModule)60, (ELogAuthor)71, "返回开始的场景前, 重置下载速度", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)62, (ELogAuthor)71, "返回开始的场景前, 重置下载速度", default(ReadOnlySpan<(string, object)>));
 				ResourceManagerController.Instance.ChangeHttpTickFrequency();
 				UGameplayStatics.OpenLevel((UObject)(object)GlobalData.World, ReconnectDefine.ReconnectMapName, true, "");
 			}
@@ -178,7 +177,7 @@ public class ReConnectController : UiControllerBase
 				else if (val3 == null)
 				{
 					ReconnectProcessReporter.ReportReconnectProcess(eReconnectProcessStep, (ErrorCode)1100064);
-					Log.Instance.Info((ELogModule)60, (ELogAuthor)22, "重连流程, 获取ProtoKey失败!", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)62, (ELogAuthor)22, "重连流程, 获取ProtoKey失败!", default(ReadOnlySpan<(string, object)>));
 					result = new ReconnectResult(EReconnectResult.Fail, eReconnectProcessStep);
 				}
 				else
@@ -335,7 +334,7 @@ public class ReConnectController : UiControllerBase
 				{
 					string reconnectHost = LoginModel.Instance.GetReconnectHost();
 					int? reconnectPort = LoginModel.Instance.GetReconnectPort();
-					Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "重连流程, 尝试连接网关", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "重连流程, 尝试连接网关", default(ReadOnlySpan<(string, object)>));
 					ReconnectProcessReporter.ReportReconnectProcess(EReconnectProcessStep.ConvGate, (ErrorCode)0);
 					val = Net.Instance.ConnectAsync(reconnectHost, reconnectPort.Value, 3000, 1).GetAwaiter();
 					if (!val.IsCompleted)
@@ -361,13 +360,13 @@ public class ReConnectController : UiControllerBase
 				else if ((int)result != 0)
 				{
 					ReconnectProcessReporter.ReportReconnectProcess(eReconnectProcessStep, (ErrorCode)1100063);
-					Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "重连流程, 连接网关失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "重连流程, 连接网关失败", default(ReadOnlySpan<(string, object)>));
 					result2 = new ReconnectResult(EReconnectResult.Fail, eReconnectProcessStep);
 				}
 				else
 				{
 					ReconnectProcessReporter.ReportReconnectProcess(eReconnectProcessStep, (ErrorCode)0);
-					Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "重连流程, 连接网关成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "重连流程, 连接网关成功", default(ReadOnlySpan<(string, object)>));
 					result2 = new ReconnectResult(EReconnectResult.Success, eReconnectProcessStep);
 				}
 			}
@@ -594,7 +593,7 @@ public class ReConnectController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("下行包", downStreamSeqNo);
 					buffer[1] = ("token", reconnectToken);
-					instance.Info((ELogModule)60, (ELogAuthor)8, "重连流程, 发起登录", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)62, (ELogAuthor)8, "重连流程, 发起登录", (ReadOnlySpan<(string, object)>)buffer);
 					Net.Instance.ChangeStateEnterGame();
 					ReconnectProcessReporter.ReportReconnectProcess(EReconnectProcessStep.ReconvReq, (ErrorCode)0);
 					val2 = Net.Instance.CallAsync((ERequestMessageId)107, (IMessage)(object)val, 20000).GetAwaiter();
@@ -620,7 +619,7 @@ public class ReConnectController : UiControllerBase
 				}
 				else if (val3 == null)
 				{
-					Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "重连流程, Reconnect超时!", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "重连流程, Reconnect超时!", default(ReadOnlySpan<(string, object)>));
 					ReconnectProcessReporter.ReportReconnectProcess(eReconnectProcessStep, (ErrorCode)1100067);
 					result = new ReconnectResult(EReconnectResult.Fail, eReconnectProcessStep);
 				}
@@ -760,7 +759,7 @@ public class ReConnectController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("原因", reason.ToString());
 		buffer[1] = ("是否正在重连", flag);
-		instance.Info((ELogModule)60, (ELogAuthor)8, "调用登出", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)62, (ELogAuthor)8, "调用登出", (ReadOnlySpan<(string, object)>)buffer);
 		ReConnectModel.Instance.AddReConnectIncId();
 		BackLoginView(EBackLoginViewReason.Logout);
 	}
@@ -778,7 +777,7 @@ public class ReConnectController : UiControllerBase
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)60, (ELogAuthor)31, "未完成连接，但是触发心跳超时最大次数", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)62, (ELogAuthor)31, "未完成连接，但是触发心跳超时最大次数", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -794,7 +793,7 @@ public class ReConnectController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("调用函数", reason);
 			buffer[1] = ("是否静默重连", isSilent);
-			instance.Info((ELogModule)60, (ELogAuthor)8, "尝试重连", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)62, (ELogAuthor)8, "尝试重连", (ReadOnlySpan<(string, object)>)buffer);
 			ReConnectModel instance2 = ReConnectModel.Instance;
 			instance2.SetReconnectDoing();
 			Heartbeat.Instance.StopHeartBeat(HeartbeatDefine.EStopHeartbeat.ReconnectStart);
@@ -846,7 +845,7 @@ public class ReConnectController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("nowMs", num);
 		buffer[1] = ("lastMs", Net.Instance.LastReceiveTimeMs);
-		instance.Info((ELogModule)60, (ELogAuthor)31, "Application Reactivated", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)62, (ELogAuthor)31, "Application Reactivated", (ReadOnlySpan<(string, object)>)buffer);
 		if ((float)num - Net.Instance.LastReceiveTimeMs > (float)ReConnectModel.Instance.ServerChannelCloseTimeMs)
 		{
 			TryReConnect(isSilent: true, "Application Reactivated and channel closed");
@@ -861,7 +860,7 @@ public class ReConnectController : UiControllerBase
 	{
 		if (ReConnectModel.Instance.GetReConnectStatus() != EReConnectStatus.NoReConnect)
 		{
-			Log.Instance.Warn((ELogModule)60, (ELogAuthor)8, "正在尝试重连中, 请勿重复!", new ReadOnlySpan<(string, object)>(("调用函数", (object)reason)));
+			Log.Instance.Warn((ELogModule)62, (ELogAuthor)8, "正在尝试重连中, 请勿重复!", new ReadOnlySpan<(string, object)>(("调用函数", (object)reason)));
 			return false;
 		}
 		if (!Net.Instance.IsServerConnected())
@@ -870,12 +869,12 @@ public class ReConnectController : UiControllerBase
 		}
 		if (!LoginModel.Instance.HasReconnectInfo())
 		{
-			Log.Instance.Error((ELogModule)60, (ELogAuthor)8, "没有重连信息！", new ReadOnlySpan<(string, object)>(("调用函数", (object)reason)));
+			Log.Instance.Error((ELogModule)62, (ELogAuthor)8, "没有重连信息！", new ReadOnlySpan<(string, object)>(("调用函数", (object)reason)));
 			return false;
 		}
 		if (!LoginController.Instance.CheckCanReConnect())
 		{
-			Log.Instance.Warn((ELogModule)60, (ELogAuthor)31, "当前还在登录界面, 不触发重连", new ReadOnlySpan<(string, object)>(("调用函数", (object)reason)));
+			Log.Instance.Warn((ELogModule)62, (ELogAuthor)31, "当前还在登录界面, 不触发重连", new ReadOnlySpan<(string, object)>(("调用函数", (object)reason)));
 			return false;
 		}
 		return true;
@@ -887,7 +886,7 @@ public class ReConnectController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("原因", reason);
 		buffer[1] = ("是否重连失败触发", reconnectFail);
-		instance.Info((ELogModule)60, (ELogAuthor)8, "返回登录界面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)62, (ELogAuthor)8, "返回登录界面", (ReadOnlySpan<(string, object)>)buffer);
 		ReConnectModel.Instance.CancelShowMaskTimer();
 		EventSystem.Instance.Emit(EEventName.BackLoginView);
 		Net.Instance.Disconnect((EDisconnectReason)0);
@@ -922,10 +921,10 @@ public class ReConnectController : UiControllerBase
 
 	public BackToGameData? CreateBackToGameData(EBackToGameType backToGameType)
 	{
-		Log.Instance.Info((ELogModule)60, (ELogAuthor)3, "[BackToGame] 创建BackToGameData数据(开始)", new ReadOnlySpan<(string, object)>(("EBackToGameType", (object)backToGameType)));
+		Log.Instance.Info((ELogModule)62, (ELogAuthor)3, "[BackToGame] 创建BackToGameData数据(开始)", new ReadOnlySpan<(string, object)>(("EBackToGameType", (object)backToGameType)));
 		if (LoginModel.Instance.GetBackToGameData() != null)
 		{
-			Log.Instance.Error((ELogModule)60, (ELogAuthor)3, "[BackToGame] 重复创建BackToGameData", new ReadOnlySpan<(string, object)>(("BackToGameType", (object)backToGameType)));
+			Log.Instance.Error((ELogModule)62, (ELogAuthor)3, "[BackToGame] 重复创建BackToGameData", new ReadOnlySpan<(string, object)>(("BackToGameType", (object)backToGameType)));
 			return null;
 		}
 		BackToGameData backToGameData = new BackToGameData();
@@ -943,7 +942,7 @@ public class ReConnectController : UiControllerBase
 		backToGameData.BackToGameLoginData = backToGameLoginData;
 		if (!LoginModel.Instance.SaveBackToGameData(backToGameData))
 		{
-			Log.Instance.Error((ELogModule)60, (ELogAuthor)3, "[BackToGame] 保存BackToGameData到C++失败", new ReadOnlySpan<(string, object)>(("Reason", (object)"CreateBackToGameData")));
+			Log.Instance.Error((ELogModule)62, (ELogAuthor)3, "[BackToGame] 保存BackToGameData到C++失败", new ReadOnlySpan<(string, object)>(("Reason", (object)"CreateBackToGameData")));
 			return null;
 		}
 		Log instance = Log.Instance;
@@ -953,7 +952,7 @@ public class ReConnectController : UiControllerBase
 		buffer[2] = ("SelectServerId", backToGameLoginData.Token);
 		buffer[3] = ("SelectServerId", backToGameLoginData.SelectServerId);
 		buffer[4] = ("SelectServerIp", backToGameLoginData.SelectServerIp);
-		instance.Info((ELogModule)60, (ELogAuthor)3, "[BackToGame] 创建BackToGameData数据(结束)", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)62, (ELogAuthor)3, "[BackToGame] 创建BackToGameData数据(结束)", (ReadOnlySpan<(string, object)>)buffer);
 		return backToGameData;
 	}
 
@@ -970,25 +969,25 @@ public class ReConnectController : UiControllerBase
 		BackToGameData backToGameData = LoginModel.Instance.GetBackToGameData();
 		if (backToGameData == null)
 		{
-			Log.Instance.Error((ELogModule)60, (ELogAuthor)8, "[BackToGame] backToGameData无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)62, (ELogAuthor)8, "[BackToGame] backToGameData无效", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
-		Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "[BackToGame] 返回登录界面并重新进游戏", new ReadOnlySpan<(string, object)>(("BackToGameType", (object)backToGameData.BackToGameType)));
-		if (!((UnrealObject)GlobalData.GameInstance).IsValid() || !((UnrealObject)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance)).IsValid())
+		Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "[BackToGame] 返回登录界面并重新进游戏", new ReadOnlySpan<(string, object)>(("BackToGameType", (object)backToGameData.BackToGameType)));
+		if (!((UnrealObject)GlobalData.GameInstance).IsValid() || !((UnrealObject)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance)).IsValid())
 		{
-			Log.Instance.Error((ELogModule)60, (ELogAuthor)8, "[BackToGame] 返回登录界面并重新进游戏失败，因为world无效", new ReadOnlySpan<(string, object)>(("BackToGameType", (object)backToGameData.BackToGameType)));
+			Log.Instance.Error((ELogModule)62, (ELogAuthor)8, "[BackToGame] 返回登录界面并重新进游戏失败，因为world无效", new ReadOnlySpan<(string, object)>(("BackToGameType", (object)backToGameData.BackToGameType)));
 			LoginModel.Instance.RemoveBackToGameData();
 			return false;
 		}
-		if (!(UUMGManager.CreateWidget(UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), WBP_UILoading_C.StaticClass()) is WBP_UILoading_C wBP_UILoading_C) || !((UnrealObject)wBP_UILoading_C).IsValid())
+		if (!(UUMGManager.CreateWidget(UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), WBP_UILoading_C.StaticClass()) is WBP_UILoading_C wBP_UILoading_C) || !((UnrealObject)wBP_UILoading_C).IsValid())
 		{
-			Log.Instance.Error((ELogModule)60, (ELogAuthor)3, "[BackToGame] 创建WBP_UILoading失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)62, (ELogAuthor)3, "[BackToGame] 创建WBP_UILoading失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		((UUserWidget)wBP_UILoading_C).AddToViewport(0);
 		if (!((UUserWidget)wBP_UILoading_C).IsInViewport())
 		{
-			Log.Instance.Error((ELogModule)60, (ELogAuthor)3, "[BackToGame] WBP_UILoading的IsInViewport为false", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)62, (ELogAuthor)3, "[BackToGame] WBP_UILoading的IsInViewport为false", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		backToGameData.LoadingWidget = wBP_UILoading_C;
@@ -1012,7 +1011,7 @@ public class ReConnectController : UiControllerBase
 		if (!LoginModel.Instance.SaveBackToGameData(backToGameData, reset: true))
 		{
 			UKuroStaticLibrary.DestroyObject((UObject)(object)wBP_UILoading_C);
-			Log.Instance.Error((ELogModule)60, (ELogAuthor)3, "[BackToGame] 保存BackToGameData到C++失败", new ReadOnlySpan<(string, object)>(("Reason", (object)"TryBackToGame")));
+			Log.Instance.Error((ELogModule)62, (ELogAuthor)3, "[BackToGame] 保存BackToGameData到C++失败", new ReadOnlySpan<(string, object)>(("Reason", (object)"TryBackToGame")));
 			return false;
 		}
 		AudioSystem.Instance.SetState("reconnect_auto_login", "in_auto_login", true);
@@ -1134,7 +1133,7 @@ public class ReConnectController : UiControllerBase
 		{
 			ReConnectModel.Instance.ClearReconnectData();
 		}
-		Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "由于其他原因, 重连流程中断", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "由于其他原因, 重连流程中断", default(ReadOnlySpan<(string, object)>));
 		TryReConnect(isSilent: false, "ReconnectController.ForceBreakReconnectHandle");
 	}
 
@@ -1149,7 +1148,7 @@ public class ReConnectController : UiControllerBase
 			ReconnectFail(result.Step, result.ErrorCode, result.IsPermittedSilentLogin);
 			break;
 		case EReconnectResult.Cancel:
-			Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "由于用户登出, 重连流程不再执行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "由于用户登出, 重连流程不再执行", default(ReadOnlySpan<(string, object)>));
 			break;
 		}
 	}
@@ -1167,7 +1166,7 @@ public class ReConnectController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("重连后下行包:", Net.Instance.GetDownStreamSeqNo());
 		buffer[1] = ("重连后token", reconnectToken);
-		instance.Info((ELogModule)60, (ELogAuthor)8, "重连流程, 重登成功!", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)62, (ELogAuthor)8, "重连流程, 重登成功!", (ReadOnlySpan<(string, object)>)buffer);
 		ReConnectModel.Instance.ClearReconnectData();
 		ThirdPartySdkManager.Instance.Logout();
 		int value = PlayerInfoModel.Instance.GetId().Value;
@@ -1186,7 +1185,7 @@ public class ReConnectController : UiControllerBase
 		ReConnectModel.Instance.ResetReconnectStatus();
 		if (step == EReconnectProcessStep.ReconvRet && errorCode.HasValue)
 		{
-			Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "重连流程, 服务器拒绝，尝试重新进游戏", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)errorCode)));
+			Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "重连流程, 服务器拒绝，尝试重新进游戏", new ReadOnlySpan<(string, object)>(("ErrorCode", (object)errorCode)));
 			ReconnectProcessReporter.ReportReconnectProcess(EReconnectProcessStep.ReconvFail, (ErrorCode)0);
 			if (isPermittedSilentLogin)
 			{
@@ -1215,7 +1214,7 @@ public class ReConnectController : UiControllerBase
 		ReConnectModel.Instance.ReSetReConnectCount();
 		if (ReConnectModel.Instance.IsTryMaxCount())
 		{
-			Log.Instance.Info((ELogModule)60, (ELogAuthor)8, "已达最大重连流程次数,不再尝试重连!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)62, (ELogAuthor)8, "已达最大重连流程次数,不再尝试重连!", default(ReadOnlySpan<(string, object)>));
 			BackLoginView(EBackLoginViewReason.ReconnectMax, reconnectFail: true);
 			ReconnectProcessReporter.ReportReconnectProcess(EReconnectProcessStep.ReconvFail, (ErrorCode)0);
 		}

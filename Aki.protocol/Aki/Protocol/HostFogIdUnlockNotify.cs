@@ -11,11 +11,11 @@ public sealed class HostFogIdUnlockNotify : IMessage<HostFogIdUnlockNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 3;
+	public const int HostPlayerIdFieldNumber = 13;
 
 	private int hostPlayerId_;
 
-	public const int HostFogIdFieldNumber = 7;
+	public const int HostFogIdFieldNumber = 11;
 
 	private int hostFogId_;
 
@@ -151,15 +151,15 @@ public sealed class HostFogIdUnlockNotify : IMessage<HostFogIdUnlockNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HostPlayerId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(HostPlayerId);
-		}
 		if (HostFogId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(HostFogId);
+		}
+		if (HostPlayerId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(HostPlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HostFogIdUnlockNotify : IMessage<HostFogIdUnlockNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				HostPlayerId = input.ReadInt32();
-				break;
-			case 56u:
+			case 88u:
 				HostFogId = input.ReadInt32();
+				break;
+			case 104u:
+				HostPlayerId = input.ReadInt32();
 				break;
 			}
 		}

@@ -13,9 +13,9 @@ public sealed class InfrThemeActivityAwardRequest : IMessage<InfrThemeActivityAw
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 15;
+	public const int TaskIdFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> taskId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class InfrThemeActivityAwardRequest : IMessage<InfrThemeActivityAw
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120 && num != 122)
+			if (num != 64 && num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

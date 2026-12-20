@@ -11,7 +11,7 @@ public sealed class GetRewardTreasureBoxRequest : IMessage<GetRewardTreasureBoxR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class GetRewardTreasureBoxRequest : IMessage<GetRewardTreasureBoxR
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GetRewardTreasureBoxRequest : IMessage<GetRewardTreasureBoxR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -56,20 +56,13 @@ public class RoleDeathComponent : BaseDeathComponent
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Invalid comparison between Unknown and I4
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Invalid comparison between Unknown and I4
 		if (!base.OnStart())
 		{
 			return false;
 		}
-		Nullable livingStatus = CreatureDataComponent.GetLivingStatus();
-		if ((int)livingStatus.GetValueOrDefault() == 1)
+		if ((int)CreatureDataComponent.GetLivingStatus().GetValueOrDefault() == 1)
 		{
 			ExecuteDeath(null);
-		}
-		else if ((int)livingStatus.GetValueOrDefault() == 3)
-		{
-			ExecuteDying(null);
 		}
 		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.TeleportChangeLocation, ResetDrowning);
 		return true;
@@ -123,6 +116,17 @@ public class RoleDeathComponent : BaseDeathComponent
 		return true;
 	}
 
+	public override bool ExecuteLossDying(long? contextId)
+	{
+		if (!base.ExecuteLossDying(contextId))
+		{
+			return false;
+		}
+		EventSystem.Instance.Emit<Entity>(EEventName.OnLossDying, ((EntityComponent)this).Entity);
+		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharOnLossDying);
+		return true;
+	}
+
 	protected void ClearUnifiedState(string reason = "")
 	{
 		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
@@ -161,7 +165,7 @@ public class RoleDeathComponent : BaseDeathComponent
 	{
 		if (((EntityComponent)this).Entity != null)
 		{
-			RoleAudioController.Instance.OnPlayerDies(((EntityComponent)this).Entity);
+			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharDeathVoice);
 		}
 	}
 
@@ -255,7 +259,7 @@ public class RoleDeathComponent : BaseDeathComponent
 
 	public void ExecuteRevive()
 	{
-		if (!IsDeadInternal && !IsDyingInternal)
+		if (!IsDeadInternal && !IsDyingInternal && !IsLossDyingInternal)
 		{
 			Log.Instance.Info((ELogModule)29, (ELogAuthor)20, "实体重复复活", new ReadOnlySpan<(string, object)>(("entityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return;
@@ -269,6 +273,7 @@ public class RoleDeathComponent : BaseDeathComponent
 		instance.Info((ELogModule)35, (ELogAuthor)20, "[DeathComponent]执行角色复活逻辑", (ReadOnlySpan<(string, object)>)buffer);
 		IsDeadInternal = false;
 		IsDyingInternal = false;
+		IsLossDyingInternal = false;
 		TagComponent?.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.濒死"]);
 		RemoveMaterials();
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharOnAnyRevive);
@@ -342,7 +347,7 @@ public class RoleDeathComponent : BaseDeathComponent
 			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharOnRoleDrownInjure, currentValue > 0f && currentValue2 <= 0f);
 		}
 		EventSystem.Instance.Emit(EEventName.CharOnRoleDrown, p1: true);
-		CombatNet.Instance.Send((EPushMessageId)29058, ((EntityComponent)this).Entity, (IMessage)new DrownPush());
+		CombatNet.Instance.Send((EPushMessageId)18601, ((EntityComponent)this).Entity, (IMessage)new DrownPush());
 	}
 
 	public bool IsDrowning()
@@ -384,7 +389,7 @@ public class RoleDeathComponent : BaseDeathComponent
 		TagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.溺水"]);
 		EventSystem.Instance.Emit(EEventName.CharOnRoleDrown, p1: false);
 		EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.CharOnRoleDrown, p1: false);
-		if (!SceneTeamModel.Instance.IsAllDid())
+		if (!SceneTeamModel.Instance.IsAllNormalRoleDid())
 		{
 			Vector lastPositionOnLand = FormationDataModel.Instance.GetLastPositionOnLand();
 			if (GameModeController.Instance.IsInInstance())
@@ -399,7 +404,7 @@ public class RoleDeathComponent : BaseDeathComponent
 					val2.Z = (float)lastPositionOnLand.Z;
 					val.TeleportPos = val2;
 				}
-				CombatNet.Instance.Send((EPushMessageId)23918, ((EntityComponent)this).Entity, (IMessage)(object)val);
+				CombatNet.Instance.Send((EPushMessageId)24327, ((EntityComponent)this).Entity, (IMessage)(object)val);
 			}
 			else if (lastPositionOnLand != null)
 			{

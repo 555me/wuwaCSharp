@@ -75,7 +75,7 @@ public class SkinController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Table", "RoleSkin");
 			buffer[1] = ("SkinId", skinId);
-			instance.Error((ELogModule)250, (ELogAuthor)118, "[OpenSkinShowView] 无法打开Spine预览：角色皮肤配置缺失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)253, (ELogAuthor)118, "[OpenSkinShowView] 无法打开Spine预览：角色皮肤配置缺失", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -160,7 +160,7 @@ public class SkinController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20442, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)15606, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -169,7 +169,7 @@ public class SkinController : UiControllerBase
 			RoleSkinModel.Instance.UpdateWeaponSkinFirstWearRecord((IEnumerable<int>)val.SkinIds);
 			RoleSkinModel.Instance.AddRoleSkinNewFlag((IEnumerable<int>)val.SkinIds);
 		}));
-		Net.Instance.Register((ENotifyMessageId)26056, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)28652, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -181,8 +181,8 @@ public class SkinController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20442);
-		Net.Instance.UnRegister((ENotifyMessageId)26056);
+		Net.Instance.UnRegister((ENotifyMessageId)15606);
+		Net.Instance.UnRegister((ENotifyMessageId)28652);
 	}
 
 	private void OnLoadingNetDataDone()
@@ -193,7 +193,7 @@ public class SkinController : UiControllerBase
 	private static void RoleSkinDataRequest()
 	{
 		RoleSkinRequest val = RoleSkinRequest.Create();
-		Net.Instance.Call((ERequestMessageId)26601, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)19809, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

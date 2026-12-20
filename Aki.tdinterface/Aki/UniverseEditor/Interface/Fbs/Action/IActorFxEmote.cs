@@ -34,11 +34,6 @@ public struct IActorFxEmote : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorFxEmote GetRootAsIActorFxEmote(ByteBuffer _bb)
 	{
 		return GetRootAsIActorFxEmote(_bb, default);
@@ -80,78 +75,5 @@ public struct IActorFxEmote : IFlatbufferObject
 	public IActorFxEmoteStop FxEmoteAsIActorFxEmoteStop()
 	{
 		return this.FxEmote<IActorFxEmoteStop>().Value;
-	}
-
-	public static Offset<IActorFxEmote> CreateIActorFxEmote(FlatBufferBuilder builder, int ActorIndex = 0, TActorFxEmote FxEmote_type = TActorFxEmote.NONE, int FxEmoteOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddFxEmote(builder, FxEmoteOffset);
-		AddActorIndex(builder, ActorIndex);
-		AddFxEmoteType(builder, FxEmote_type);
-		return EndIActorFxEmote(builder);
-	}
-
-	public static void StartIActorFxEmote(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddActorIndex(FlatBufferBuilder builder, int actorIndex)
-	{
-		builder.AddInt(0, actorIndex, 0);
-	}
-
-	public static void AddFxEmoteType(FlatBufferBuilder builder, TActorFxEmote fxEmoteType)
-	{
-		builder.AddByte(1, (byte)fxEmoteType, (byte)0);
-	}
-
-	public static void AddFxEmote(FlatBufferBuilder builder, int fxEmoteOffset)
-	{
-		builder.AddOffset(2, fxEmoteOffset, 0);
-	}
-
-	public static Offset<IActorFxEmote> EndIActorFxEmote(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorFxEmote>(builder.EndTable());
-	}
-
-	public IActorFxEmoteT UnPack()
-	{
-		IActorFxEmoteT actorFxEmoteT = new IActorFxEmoteT();
-		UnPackTo(actorFxEmoteT);
-		return actorFxEmoteT;
-	}
-
-	public void UnPackTo(IActorFxEmoteT _o)
-	{
-		_o.ActorIndex = ActorIndex;
-		_o.FxEmote = new TActorFxEmoteUnion();
-		_o.FxEmote.Type = FxEmoteType;
-		switch (FxEmoteType)
-		{
-		case TActorFxEmote.IActorFxEmotePlay:
-			_o.FxEmote.Value = (this.FxEmote<IActorFxEmotePlay>().HasValue ? this.FxEmote<IActorFxEmotePlay>().Value.UnPack() : null);
-			break;
-		case TActorFxEmote.IActorFxEmoteStop:
-			_o.FxEmote.Value = (this.FxEmote<IActorFxEmoteStop>().HasValue ? this.FxEmote<IActorFxEmoteStop>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IActorFxEmote> Pack(FlatBufferBuilder builder, IActorFxEmoteT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TActorFxEmote fxEmote_type = ((_o.FxEmote != null) ? _o.FxEmote.Type : TActorFxEmote.NONE);
-		int fxEmoteOffset = ((_o.FxEmote != null) ? TActorFxEmoteUnion.Pack(builder, _o.FxEmote) : 0);
-		return CreateIActorFxEmote(builder, _o.ActorIndex, fxEmote_type, fxEmoteOffset);
 	}
 }

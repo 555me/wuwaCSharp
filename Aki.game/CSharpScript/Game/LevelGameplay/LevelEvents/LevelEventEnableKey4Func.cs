@@ -29,7 +29,7 @@ public class LevelEventEnableKey4Func : LevelEventBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Enable", val.IsEnable);
 		buffer[1] = ("FuncKey", val.FuncKey);
-		instance.Info((ELogModule)292, (ELogAuthor)58, "[LevelEventEnableKey4Func]", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)295, (ELogAuthor)58, "[LevelEventEnableKey4Func]", (ReadOnlySpan<(string, object)>)buffer);
 		Enable = val.IsEnable;
 		if ((int)val.FuncKey == 0)
 		{

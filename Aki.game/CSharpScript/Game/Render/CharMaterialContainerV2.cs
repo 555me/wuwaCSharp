@@ -229,6 +229,15 @@ public class CharMaterialContainerV2 : CharRenderBase
 		ControllerComponent.AddColorUpdateParamPermanent(name, value, bodyType, slotType, (EKuroCharMeshPart)(((Nullable)meshPart) ?? 17));
 	}
 
+	public void SetColorUpdateParamPermanentCustom(FName name, FLinearColor value, FName bodyName, EKuroCharSlotSpecifiedType slotType, Nullable meshPart = null)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		ControllerComponent.AddColorUpdateParamPermanentCustom(name, value, bodyName, slotType, meshPart.ToString() ?? string.Empty);
+	}
+
 	public void SetTextureUpdateParamPermanent(FName name, UTexture value, EKuroCharBodySpecifiedType bodyType, EKuroCharSlotSpecifiedType slotType, Nullable meshPart = null)
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -245,6 +254,14 @@ public class CharMaterialContainerV2 : CharRenderBase
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 		ControllerComponent.RemoveFloatUpdateParamPermanent(name, bodyType, slotType, (EKuroCharMeshPart)(((Nullable)meshPart) ?? 17));
+	}
+
+	public void RemoveColorUpdateParamPermanentCustom(FName name, FName bodyName, EKuroCharSlotSpecifiedType slotType, Nullable meshPart = null)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		ControllerComponent.RemoveColorUpdateParamPermanentCustom(name, bodyName, slotType, meshPart.ToString() ?? string.Empty);
 	}
 
 	public void RemoveColorUpdateParamPermanent(FName name, EKuroCharBodySpecifiedType bodyType, EKuroCharSlotSpecifiedType slotType, Nullable meshPart = null)

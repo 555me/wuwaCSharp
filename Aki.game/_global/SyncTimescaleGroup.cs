@@ -50,7 +50,7 @@ public class SyncTimescaleGroup
 			buffer[0] = ("BuffId", BuffId);
 			buffer[1] = ("Instigator", InstigatorHandle.Id);
 			buffer[2] = ("Owner", ((ObjectBase)ownerEntity).Id);
-			instance.Error((ELogModule)110, (ELogAuthor)21, "添加了多个Buff都有85号效果", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)113, (ELogAuthor)21, "添加了多个Buff都有85号效果", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CharacterTimeScaleComponent component = ownerEntity.GetComponent<CharacterTimeScaleComponent>();

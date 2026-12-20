@@ -13,13 +13,13 @@ public sealed class RegressBonusRequest : IMessage<RegressBonusRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdsFieldNumber = 8;
+	public const int IdsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 15;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class RegressBonusRequest : IMessage<RegressBonusRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ActivityId);
 		}
-		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -206,11 +206,11 @@ public sealed class RegressBonusRequest : IMessage<RegressBonusRequest>, IMessag
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 40u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 64u:
-			case 66u:
+			case 42u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
+				break;
+			case 120u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

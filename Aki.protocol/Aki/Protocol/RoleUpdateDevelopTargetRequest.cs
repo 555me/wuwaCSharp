@@ -11,23 +11,23 @@ public sealed class RoleUpdateDevelopTargetRequest : IMessage<RoleUpdateDevelopT
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 3;
+	public const int RoleIdFieldNumber = 15;
 
 	private int roleId_;
 
-	public const int SourceFieldNumber = 11;
+	public const int SourceFieldNumber = 13;
 
 	private int source_;
 
-	public const int PlanIdFieldNumber = 9;
+	public const int PlanIdFieldNumber = 14;
 
 	private int planId_;
 
-	public const int FirstPhantomIdFieldNumber = 4;
+	public const int FirstPhantomIdFieldNumber = 12;
 
 	private int firstPhantomId_;
 
-	public const int CoreFieldNumber = 7;
+	public const int CoreFieldNumber = 8;
 
 	private int core_;
 
@@ -232,30 +232,30 @@ public sealed class RoleUpdateDevelopTargetRequest : IMessage<RoleUpdateDevelopT
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
+		if (Core != 0)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(RoleId);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Core);
 		}
 		if (FirstPhantomId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(FirstPhantomId);
-		}
-		if (Core != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Core);
-		}
-		if (PlanId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(PlanId);
 		}
 		if (Source != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Source);
+		}
+		if (PlanId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(PlanId);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class RoleUpdateDevelopTargetRequest : IMessage<RoleUpdateDevelopT
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				RoleId = input.ReadInt32();
-				break;
-			case 32u:
-				FirstPhantomId = input.ReadInt32();
-				break;
-			case 56u:
+			case 64u:
 				Core = input.ReadInt32();
 				break;
-			case 72u:
+			case 96u:
+				FirstPhantomId = input.ReadInt32();
+				break;
+			case 104u:
+				Source = input.ReadInt32();
+				break;
+			case 112u:
 				PlanId = input.ReadInt32();
 				break;
-			case 88u:
-				Source = input.ReadInt32();
+			case 120u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

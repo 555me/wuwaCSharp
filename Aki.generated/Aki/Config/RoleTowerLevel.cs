@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct RoleTowerLevel : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? InitTokenDictCache;
+	private Dictionary<int, int>? InitTokenDictCache;
 
-	private FrozenDictionary<int, int>? MaxEnergyCache;
+	private Dictionary<int, int>? MaxEnergyCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -539,7 +538,7 @@ public struct RoleTowerLevel : IFlatbufferObject
 	{
 		if (InitTokenDictCache == null)
 		{
-			InitTokenDictCache = InitTokenDictIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			InitTokenDictCache = InitTokenDictIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -547,19 +546,7 @@ public struct RoleTowerLevel : IFlatbufferObject
 	{
 		if (MaxEnergyCache == null)
 		{
-			MaxEnergyCache = MaxEnergyIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MaxEnergyCache = MaxEnergyIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetInitTokenDictFrozenDict()
-	{
-		EnsureInitTokenDictCacheIfNeeded();
-		return InitTokenDictCache;
-	}
-
-	public FrozenDictionary<int, int> GetMaxEnergyFrozenDict()
-	{
-		EnsureMaxEnergyCacheIfNeeded();
-		return MaxEnergyCache;
 	}
 }

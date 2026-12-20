@@ -11,11 +11,11 @@ public sealed class InterruptSkillInDelayResponse : IMessage<InterruptSkillInDel
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 3;
+	public const int SkillIdFieldNumber = 6;
 
 	private long skillId_;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class InterruptSkillInDelayResponse : IMessage<InterruptSkillInDel
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkillId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(SkillId);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (SkillId != 0L)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(SkillId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class InterruptSkillInDelayResponse : IMessage<InterruptSkillInDel
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SkillId = input.ReadInt64();
-				break;
-			case 40u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 48u:
+				SkillId = input.ReadInt64();
 				break;
 			}
 		}

@@ -235,5 +235,9 @@ public enum GameCtxType
 	[OriginalName("LongPressInteract")]
 	LongPressInteract = 3703,
 	[OriginalName("LevelPlayActiveConditionCtx")]
-	LevelPlayActiveConditionCtx = 3801
+	LevelPlayActiveConditionCtx = 3801,
+	[OriginalName("FollowShooterInteractPointAction")]
+	FollowShooterInteractPointAction = 4001,
+	[OriginalName("ExploreSkillActionGroup")]
+	ExploreSkillActionGroup = 4002
 }

@@ -322,10 +322,14 @@ public class AdvanceNoticeRootView : UiViewBase
 	{
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		int id = ViewModel.TabList[index];
 		AdvertisingTabInfo advertisingTabInfoById = AdvanceNoticeConfig.Instance.GetAdvertisingTabInfoById(id);
+		AdvertisingPageInfo advertisingPageInfoByActivityId = AdvanceNoticeConfig.Instance.GetAdvertisingPageInfoByActivityId(ViewModel.ActivityId);
+		string textId = (advertisingPageInfoByActivityId.IsHalfVersion ? "Advertising_Title_Sec" : "Advertising_Title_Fir");
 		string resourcePath = UiResourceConfig.Instance.GetResourcePath("AdvanceNoticeTitleIcon");
-		CommonTabData commonTabData = new CommonTabData(advertisingTabInfoById.TabIcon, new CommonTabTitleData("Advertising_SubTitle"), new CommonTabTitleData(advertisingTabInfoById.TabTitle));
+		CommonTabData commonTabData = new CommonTabData(advertisingTabInfoById.TabIcon, new CommonTabTitleData(textId), new CommonTabTitleData(advertisingTabInfoById.TabTitle));
 		commonTabData.SetSmallIcon(resourcePath);
 		return commonTabData;
 	}

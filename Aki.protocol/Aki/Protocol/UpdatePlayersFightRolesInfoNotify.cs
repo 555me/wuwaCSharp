@@ -13,9 +13,9 @@ public sealed class UpdatePlayersFightRolesInfoNotify : IMessage<UpdatePlayersFi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayersFightRolesFieldNumber = 14;
+	public const int PlayersFightRolesFieldNumber = 8;
 
-	private static readonly FieldCodec<PlayerFightRolesInfo> _repeated_playersFightRoles_codec = FieldCodec.ForMessage<PlayerFightRolesInfo>(114u, PlayerFightRolesInfo.Parser);
+	private static readonly FieldCodec<PlayerFightRolesInfo> _repeated_playersFightRoles_codec = FieldCodec.ForMessage<PlayerFightRolesInfo>(66u, PlayerFightRolesInfo.Parser);
 
 	private readonly RepeatedField<PlayerFightRolesInfo> playersFightRoles_ = new RepeatedField<PlayerFightRolesInfo>();
 
@@ -160,7 +160,7 @@ public sealed class UpdatePlayersFightRolesInfoNotify : IMessage<UpdatePlayersFi
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

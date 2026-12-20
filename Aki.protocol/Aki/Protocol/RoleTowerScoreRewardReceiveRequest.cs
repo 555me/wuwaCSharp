@@ -13,9 +13,9 @@ public sealed class RoleTowerScoreRewardReceiveRequest : IMessage<RoleTowerScore
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardIdsFieldNumber = 9;
+	public const int RewardIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> rewardIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RoleTowerScoreRewardReceiveRequest : IMessage<RoleTowerScore
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 120 && num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

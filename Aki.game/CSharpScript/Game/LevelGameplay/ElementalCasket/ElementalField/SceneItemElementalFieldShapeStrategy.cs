@@ -51,7 +51,7 @@ public static class SceneItemElementalFieldShapeStrategy
 				return new BoxFieldShapeStrategy(context, val4);
 			}
 		}
-		Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "createSceneItemElementalFieldShapeStrategy: 未知形状类型", new ReadOnlySpan<(string, object)>(("Type", (object)val.Type)));
+		Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "createSceneItemElementalFieldShapeStrategy: 未知形状类型", new ReadOnlySpan<(string, object)>(("Type", (object)val.Type)));
 		return null;
 	}
 }

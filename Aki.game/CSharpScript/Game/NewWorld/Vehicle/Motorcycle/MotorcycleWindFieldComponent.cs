@@ -201,7 +201,7 @@ public class MotorcycleWindFieldComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Motor", ActorComp?.Owner);
 			buffer[1] = ("id", id);
-			instance.Warn((ELogModule)243, (ELogAuthor)6, "重复进入WindField", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)246, (ELogAuthor)6, "重复进入WindField", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

@@ -60,7 +60,7 @@ public class DeckBuilderQuicklyBuildItem : GridProxyAbstract<DeckInfo>
 		List<ECardElement> elementList = data.GetElementList();
 		if (elementList.Count > CardTextureList.Count)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "元素数量超过上限", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "元素数量超过上限", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		for (int i = 0; i < elementList.Count; i++)

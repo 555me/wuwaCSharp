@@ -66,7 +66,7 @@ public class CyberPunkConfig : ConfigBase
 		Nullable config = ConfigEdgeRunnerLordGymById.GetConfig(stageId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)100, "[AdamSmasherConfig] 找不到关卡配置", new ReadOnlySpan<(string, object)>(("stageId", (object)stageId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)100, "[AdamSmasherConfig] 找不到关卡配置", new ReadOnlySpan<(string, object)>(("stageId", (object)stageId)));
 			return null;
 		}
 		return config;

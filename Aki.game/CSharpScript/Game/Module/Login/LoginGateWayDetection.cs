@@ -46,7 +46,7 @@ public class LoginGateWayDetection
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Host", loginGateWayDetection.Host);
 					buffer[1] = ("Port", loginGateWayDetection.Port);
-					instance.Info((ELogModule)55, (ELogAuthor)64, "[登录网关]->网关检测开始", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)57, (ELogAuthor)64, "[登录网关]->网关检测开始", (ReadOnlySpan<(string, object)>)buffer);
 					List<UniTask> list = new List<UniTask>();
 					enumerator = loginGateWayDetection.PingTests.GetEnumerator();
 					try

@@ -21,11 +21,6 @@ public struct IInteractPointConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInteractPointConfig GetRootAsIInteractPointConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIInteractPointConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IInteractPointConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInteractPointConfig> CreateIInteractPointConfig(FlatBufferBuilder builder, EInteractUnlockType Type = EInteractUnlockType.Sequence)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIInteractPointConfig(builder);
-	}
-
-	public static void StartIInteractPointConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInteractUnlockType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IInteractPointConfig> EndIInteractPointConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInteractPointConfig>(builder.EndTable());
-	}
-
-	public IInteractPointConfigT UnPack()
-	{
-		IInteractPointConfigT interactPointConfigT = new IInteractPointConfigT();
-		UnPackTo(interactPointConfigT);
-		return interactPointConfigT;
-	}
-
-	public void UnPackTo(IInteractPointConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IInteractPointConfig> Pack(FlatBufferBuilder builder, IInteractPointConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInteractPointConfig(builder, _o.Type);
 	}
 }

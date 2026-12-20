@@ -11,7 +11,7 @@ public sealed class CommitBoardResponse : IMessage<CommitBoardResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 13;
+	public const int ErrCodeFieldNumber = 4;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class CommitBoardResponse : IMessage<CommitBoardResponse>, IMessag
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CommitBoardResponse : IMessage<CommitBoardResponse>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

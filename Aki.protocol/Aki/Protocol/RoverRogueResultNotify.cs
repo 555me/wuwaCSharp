@@ -11,7 +11,7 @@ public sealed class RoverRogueResultNotify : IMessage<RoverRogueResultNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResultInfoFieldNumber = 4;
+	public const int ResultInfoFieldNumber = 13;
 
 	private RoverRogueResultInfo resultInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RoverRogueResultNotify : IMessage<RoverRogueResultNotify>, I
 	{
 		if (resultInfo_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)ResultInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RoverRogueResultNotify : IMessage<RoverRogueResultNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

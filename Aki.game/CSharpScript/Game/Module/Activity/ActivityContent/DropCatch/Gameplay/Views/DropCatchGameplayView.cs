@@ -236,7 +236,7 @@ public class DropCatchGameplayView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 				DropCatchGameplayDropItemFxView result = val.GetResult();
 				if (result == null)
 				{
-					Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "DropItemFxPool Get is null", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "DropItemFxPool Get is null", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -332,13 +332,13 @@ public class DropCatchGameplayView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 					}
 					goto IL_00cf;
 				}
-				Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "floatEffPos is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "floatEffPos is null", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00cf:
 				DropCatchGameplayFloatEffView result = val.GetResult();
 				if (result == null)
 				{
-					Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "FloatEffPool Get is null", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "FloatEffPool Get is null", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -1120,7 +1120,7 @@ public class DropCatchGameplayView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 				}
 				if (dropCatchGameplayView.RoleView == null)
 				{
-					Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "RoleView is null", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "RoleView is null", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -1145,7 +1145,7 @@ public class DropCatchGameplayView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 						}
 						goto IL_0135;
 					}
-					Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "GetRole is null", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "GetRole is null", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_0135:
@@ -1605,7 +1605,7 @@ public class DropCatchGameplayView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 		List<float> list = Proxy.GetGameplayViewModel()?.GetScoreLevels();
 		if (list == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "获取关卡配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)Proxy.GetCurGameplayId())));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "获取关卡配置失败", new ReadOnlySpan<(string, object)>(("Id", (object)Proxy.GetCurGameplayId())));
 			return;
 		}
 		if (ScoreLevelLayout == null)
@@ -1641,7 +1641,7 @@ public class DropCatchGameplayView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 	{
 		if (DropItemLayerTemplate == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "DropItemLayerTemplate is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "DropItemLayerTemplate is null", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		int count = DropItemLayers.Count;
@@ -1688,7 +1688,7 @@ public class DropCatchGameplayView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 		IRoleInstance roleInstance = Proxy.GetGameplayLogic()?.GetRole();
 		if (roleInstance == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "获取角色失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "获取角色失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		float energy = roleInstance.GetEnergy();
@@ -1716,7 +1716,7 @@ public class DropCatchGameplayView(UiViewInfo viewInfo) : UiTickViewBase(viewInf
 		IRoleInstance roleInstance = Proxy.GetGameplayLogic()?.GetRole();
 		if (roleInstance == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "获取角色失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "获取角色失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EDropCatchRoleSkillState skillState = roleInstance.GetSkillState();

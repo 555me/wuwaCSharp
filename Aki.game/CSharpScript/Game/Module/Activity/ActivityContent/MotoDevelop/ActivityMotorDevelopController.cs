@@ -60,19 +60,19 @@ public class ActivityMotorDevelopController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27674, (Action<IMessage, CallbackStatus>)OnMotorDevelopTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23691, (Action<IMessage, CallbackStatus>)OnMotorDevelopTaskUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27674);
+		Net.Instance.UnRegister((ENotifyMessageId)23691);
 	}
 
 	public ActivityMotorDevelopData? GetActivityData()
 	{
 		if (!(ActivityModel.Instance.GetActivityById(ActivityId) is ActivityMotorDevelopData result))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)44, "摩托开发任务活动数据更新错误，没有活动数据:", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)ActivityId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "摩托开发任务活动数据更新错误，没有活动数据:", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)ActivityId)));
 			return null;
 		}
 		return result;
@@ -96,7 +96,7 @@ public class ActivityMotorDevelopController : ActivityControllerBase
 	{
 		MotorDevelopTaskRewardRequest val = MotorDevelopTaskRewardRequest.Create();
 		val.Ids.AddRange((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)16150, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23287, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -107,7 +107,7 @@ public class ActivityMotorDevelopController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29442);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29714);
 				}
 				EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, ActivityId);
 			}

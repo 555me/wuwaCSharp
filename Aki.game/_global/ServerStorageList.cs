@@ -26,7 +26,7 @@ public class ServerStorageList : ServerStorageContainerEntry<List<int>>
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", Key);
 			buffer[1] = ("info", info);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorageList Serialize error, Proto_ListData is null", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorageList Serialize error, Proto_ListData is null", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

@@ -31,7 +31,7 @@ public class LevelEventSetNpcPosition : LevelEventBase
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(entityDatum.EntityId);
 			if (entityByPbDataId == null)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)27, $"通过事件设置NPC坐标时找不到实体：pbDataId: {entityDatum.EntityId}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)27, $"通过事件设置NPC坐标时找不到实体：pbDataId: {entityDatum.EntityId}", default(ReadOnlySpan<(string, object)>));
 				Failure();
 				break;
 			}

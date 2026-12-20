@@ -266,7 +266,7 @@ internal class KingShipPlotItem : UiPanelBase
 		{
 			foreach (ActionInfo item in flowStateActions)
 			{
-				if ((int)item.Name != 85)
+				if ((int)item.Name != 87)
 				{
 					continue;
 				}

@@ -106,65 +106,51 @@ public class TrapDefenseDesktopSkillPanel : TrapDefenseSkillPanelBase
 
 		public TrapDefenseDesktopSkillPanel _003C_003E4__this;
 
-		private Awaiter<object[]> _003C_003Eu__1;
+		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			TrapDefenseDesktopSkillPanel trapDefenseDesktopSkillPanel = _003C_003E4__this;
 			try
 			{
-				Awaiter<object[]> val;
+				Awaiter val2;
 				if (num != 0)
 				{
-					Dictionary<int, AActor> dictionary = new Dictionary<int, AActor>
+					UniTask val = UniTask.WhenAll(new UniTask[2]
 					{
-						[0] = ((UActorComponent)trapDefenseDesktopSkillPanel.GetItem(0)).GetOwner(),
-						[1] = ((UActorComponent)trapDefenseDesktopSkillPanel.GetItem(1)).GetOwner()
-					};
-					List<UniTask<object>> list = new List<UniTask<object>>();
-					Dictionary<int, AActor>.Enumerator enumerator = dictionary.GetEnumerator();
-					try
-					{
-						while (enumerator.MoveNext())
-						{
-							KeyValuePair<int, AActor> current = enumerator.Current;
-							list.Add(trapDefenseDesktopSkillPanel.NewBattleSkillItem(current.Value, current.Key, useExplore: false));
-						}
-					}
-					finally
-					{
-						if (num < 0)
-						{
-							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
-						}
-					}
-					val = UniTask.WhenAll<object>((IEnumerable<UniTask<object>>)list).GetAwaiter();
-					if (!val.IsCompleted)
+						trapDefenseDesktopSkillPanel.NewBattleSkillItem(0, useExplore: false),
+						trapDefenseDesktopSkillPanel.NewBattleSkillItem(1, useExplore: false)
+					});
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object[]>, _003CNewAllBattleSkillItems_003Ed__5>(ref val, ref this);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewAllBattleSkillItems_003Ed__5>(ref val2, ref this);
 						return;
 					}
 				}
 				else
 				{
-					val = _003C_003Eu__1;
+					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val.GetResult();
+				val2.GetResult();
 			}
 			catch (Exception exception)
 			{

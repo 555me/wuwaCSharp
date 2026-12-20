@@ -13,49 +13,49 @@ public sealed class RoleLevelUpViewResponse : IMessage<RoleLevelUpViewResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 5;
+	public const int CodeFieldNumber = 6;
 
 	private ErrorCode code_;
 
-	public const int LevelFieldNumber = 2;
+	public const int LevelFieldNumber = 14;
 
 	private int level_;
 
-	public const int LevelExpInfoFieldNumber = 7;
+	public const int LevelExpInfoFieldNumber = 3;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_levelExpInfo_codec = FieldCodec.ForMessage<ArrayIntInt>(58u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_levelExpInfo_codec = FieldCodec.ForMessage<ArrayIntInt>(26u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> levelExpInfo_ = new RepeatedField<ArrayIntInt>();
 
-	public const int ExpFieldNumber = 14;
+	public const int ExpFieldNumber = 15;
 
 	private int exp_;
 
-	public const int AddExpFieldNumber = 8;
+	public const int AddExpFieldNumber = 2;
 
 	private int addExp_;
 
-	public const int FinalPropFieldNumber = 15;
+	public const int FinalPropFieldNumber = 9;
 
-	private static readonly FieldCodec<ArrayIntDouble> _repeated_finalProp_codec = FieldCodec.ForMessage<ArrayIntDouble>(122u, ArrayIntDouble.Parser);
+	private static readonly FieldCodec<ArrayIntDouble> _repeated_finalProp_codec = FieldCodec.ForMessage<ArrayIntDouble>(74u, ArrayIntDouble.Parser);
 
 	private readonly RepeatedField<ArrayIntDouble> finalProp_ = new RepeatedField<ArrayIntDouble>();
 
-	public const int CostListFieldNumber = 3;
+	public const int CostListFieldNumber = 8;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_costList_codec = FieldCodec.ForMessage<ArrayIntInt>(26u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_costList_codec = FieldCodec.ForMessage<ArrayIntInt>(66u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> costList_ = new RepeatedField<ArrayIntInt>();
 
-	public const int OverflowListFieldNumber = 13;
+	public const int OverflowListFieldNumber = 10;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_overflowList_codec = FieldCodec.ForMessage<ArrayIntInt>(106u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_overflowList_codec = FieldCodec.ForMessage<ArrayIntInt>(82u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> overflowList_ = new RepeatedField<ArrayIntInt>();
 
-	public const int ItemListFieldNumber = 9;
+	public const int ItemListFieldNumber = 13;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_itemList_codec = FieldCodec.ForMessage<ArrayIntInt>(74u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_itemList_codec = FieldCodec.ForMessage<ArrayIntInt>(106u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> itemList_ = new RepeatedField<ArrayIntInt>();
 
@@ -287,31 +287,31 @@ public sealed class RoleLevelUpViewResponse : IMessage<RoleLevelUpViewResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Level != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(Level);
-		}
-		costList_.WriteTo(ref output, _repeated_costList_codec);
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)Code);
-		}
-		levelExpInfo_.WriteTo(ref output, _repeated_levelExpInfo_codec);
 		if (AddExp != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(AddExp);
 		}
-		itemList_.WriteTo(ref output, _repeated_itemList_codec);
+		levelExpInfo_.WriteTo(ref output, _repeated_levelExpInfo_codec);
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)Code);
+		}
+		costList_.WriteTo(ref output, _repeated_costList_codec);
+		finalProp_.WriteTo(ref output, _repeated_finalProp_codec);
 		overflowList_.WriteTo(ref output, _repeated_overflowList_codec);
-		if (Exp != 0)
+		itemList_.WriteTo(ref output, _repeated_itemList_codec);
+		if (Level != 0)
 		{
 			output.WriteRawTag((byte)112);
+			output.WriteInt32(Level);
+		}
+		if (Exp != 0)
+		{
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Exp);
 		}
-		finalProp_.WriteTo(ref output, _repeated_finalProp_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -402,31 +402,31 @@ public sealed class RoleLevelUpViewResponse : IMessage<RoleLevelUpViewResponse>,
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				Level = input.ReadInt32();
-				break;
-			case 26u:
-				costList_.AddEntriesFrom(ref input, _repeated_costList_codec);
-				break;
-			case 40u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 58u:
-				levelExpInfo_.AddEntriesFrom(ref input, _repeated_levelExpInfo_codec);
-				break;
-			case 64u:
 				AddExp = input.ReadInt32();
 				break;
-			case 74u:
-				itemList_.AddEntriesFrom(ref input, _repeated_itemList_codec);
+			case 26u:
+				levelExpInfo_.AddEntriesFrom(ref input, _repeated_levelExpInfo_codec);
 				break;
-			case 106u:
+			case 48u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 66u:
+				costList_.AddEntriesFrom(ref input, _repeated_costList_codec);
+				break;
+			case 74u:
+				finalProp_.AddEntriesFrom(ref input, _repeated_finalProp_codec);
+				break;
+			case 82u:
 				overflowList_.AddEntriesFrom(ref input, _repeated_overflowList_codec);
 				break;
-			case 112u:
-				Exp = input.ReadInt32();
+			case 106u:
+				itemList_.AddEntriesFrom(ref input, _repeated_itemList_codec);
 				break;
-			case 122u:
-				finalProp_.AddEntriesFrom(ref input, _repeated_finalProp_codec);
+			case 112u:
+				Level = input.ReadInt32();
+				break;
+			case 120u:
+				Exp = input.ReadInt32();
 				break;
 			}
 		}

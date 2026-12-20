@@ -13,23 +13,23 @@ public sealed class TargetGearHitRequest : IMessage<TargetGearHitRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 7;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
-	public const int BulletTypesFieldNumber = 8;
+	public const int BulletTypesFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_bulletTypes_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_bulletTypes_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> bulletTypes_ = new RepeatedField<int>();
 
-	public const int BulletIdFieldNumber = 6;
+	public const int BulletIdFieldNumber = 3;
 
 	private int bulletId_;
 
-	public const int HitPartsFieldNumber = 9;
+	public const int HitPartsFieldNumber = 12;
 
-	private static readonly FieldCodec<string> _repeated_hitParts_codec = FieldCodec.ForString(74u);
+	private static readonly FieldCodec<string> _repeated_hitParts_codec = FieldCodec.ForString(98u);
 
 	private readonly RepeatedField<string> hitParts_ = new RepeatedField<string>();
 
@@ -187,12 +187,12 @@ public sealed class TargetGearHitRequest : IMessage<TargetGearHitRequest>, IMess
 	{
 		if (BulletId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(BulletId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EntityId);
 		}
 		bulletTypes_.WriteTo(ref output, _repeated_bulletTypes_codec);
@@ -264,17 +264,17 @@ public sealed class TargetGearHitRequest : IMessage<TargetGearHitRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 24u:
 				BulletId = input.ReadInt32();
 				break;
-			case 56u:
+			case 80u:
 				EntityId = input.ReadInt64();
 				break;
-			case 64u:
-			case 66u:
+			case 88u:
+			case 90u:
 				bulletTypes_.AddEntriesFrom(ref input, _repeated_bulletTypes_codec);
 				break;
-			case 74u:
+			case 98u:
 				hitParts_.AddEntriesFrom(ref input, _repeated_hitParts_codec);
 				break;
 			}

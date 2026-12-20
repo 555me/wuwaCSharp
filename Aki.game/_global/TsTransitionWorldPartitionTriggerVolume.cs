@@ -565,7 +565,7 @@ public class TsTransitionWorldPartitionTriggerVolume : AWorldPartitionTriggerVol
 					buffer[0] = ("Volume", UKismetSystemLibrary.GetPathName((UObject)(object)this));
 					buffer[1] = ("State", ((AWorldPartitionTriggerVolume)this).State);
 					buffer[2] = ("DatalayerLabel", text);
-					instance.Warn((ELogModule)99, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 使用TsTransitionWorldPartitionTriggerVolume控制非DLV的Datalayer, 可能存在冲突, 请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)101, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 使用TsTransitionWorldPartitionTriggerVolume控制非DLV的Datalayer, 可能存在冲突, 请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -579,7 +579,7 @@ public class TsTransitionWorldPartitionTriggerVolume : AWorldPartitionTriggerVol
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Volume", UKismetSystemLibrary.GetPathName((UObject)(object)this));
 			buffer2[1] = ("State", ((AWorldPartitionTriggerVolume)this).State);
-			instance2.Error((ELogModule)99, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 暂时不支持同时控制DataLayer显示的过渡和DataLayer隐藏的过渡, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)101, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 暂时不支持同时控制DataLayer显示的过渡和DataLayer隐藏的过渡, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		if (((hashSet.Count > 0 && WasMatForActivatingDataLayersSet()) || (hashSet2.Count > 0 && WasMatForDeactivatingDataLayersSet())) && !(((int)((AWorldPartitionTriggerVolume)this).State == 1) ? WasSeqForSourceInSet() : WasSeqForSourceOutSet()))
 		{
@@ -587,7 +587,7 @@ public class TsTransitionWorldPartitionTriggerVolume : AWorldPartitionTriggerVol
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("Volume", UKismetSystemLibrary.GetPathName((UObject)(object)this));
 			buffer3[1] = ("State", ((AWorldPartitionTriggerVolume)this).State);
-			instance3.Warn((ELogModule)99, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 设置了过渡DA和DataLayer, 但是没有设置过渡Seq, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)101, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 设置了过渡DA和DataLayer, 但是没有设置过渡Seq, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 		bool flag3 = true;
 		if (TeleportModel.Instance.IsTeleport || GameModeModel.Instance.Loading)
@@ -598,7 +598,7 @@ public class TsTransitionWorldPartitionTriggerVolume : AWorldPartitionTriggerVol
 				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 				buffer4[0] = ("Volume", UKismetSystemLibrary.GetPathName((UObject)(object)this));
 				buffer4[1] = ("State", ((AWorldPartitionTriggerVolume)this).State);
-				instance4.Warn((ELogModule)99, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 正在进行传送或加载, 根据配置仍使用过渡效果, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Warn((ELogModule)101, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 正在进行传送或加载, 根据配置仍使用过渡效果, 可能存在表现问题, 请检查配置", (ReadOnlySpan<(string, object)>)buffer4);
 				flag3 = true;
 			}
 			else
@@ -607,7 +607,7 @@ public class TsTransitionWorldPartitionTriggerVolume : AWorldPartitionTriggerVol
 				_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 				buffer5[0] = ("Volume", UKismetSystemLibrary.GetPathName((UObject)(object)this));
 				buffer5[1] = ("State", ((AWorldPartitionTriggerVolume)this).State);
-				instance5.Info((ELogModule)99, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 正在进行传送或加载, 根据配置忽略过渡效果", (ReadOnlySpan<(string, object)>)buffer5);
+				instance5.Info((ELogModule)101, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 正在进行传送或加载, 根据配置忽略过渡效果", (ReadOnlySpan<(string, object)>)buffer5);
 				flag3 = false;
 			}
 		}
@@ -652,7 +652,7 @@ public class TsTransitionWorldPartitionTriggerVolume : AWorldPartitionTriggerVol
 		buffer6[1] = ("State", ((AWorldPartitionTriggerVolume)this).State);
 		buffer6[2] = ("DataLayersToActivate", dataLayersTransitionTask.ToActivateDataLayerNames);
 		buffer6[3] = ("DataLayersToDeactivate", dataLayersTransitionTask.ToDeactivateDataLayerNames);
-		instance6.Info((ELogModule)99, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 添加DataLayer过渡切换Task", (ReadOnlySpan<(string, object)>)buffer6);
+		instance6.Info((ELogModule)101, (ELogAuthor)40, "[TsTransitionWorldPartitionTriggerVolume] 添加DataLayer过渡切换Task", (ReadOnlySpan<(string, object)>)buffer6);
 		TransitionTaskQueue.Push(dataLayersTransitionTask);
 		TryStartNextTask();
 	}

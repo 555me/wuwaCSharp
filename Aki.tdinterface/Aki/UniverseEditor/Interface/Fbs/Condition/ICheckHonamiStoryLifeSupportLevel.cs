@@ -60,11 +60,6 @@ public struct ICheckHonamiStoryLifeSupportLevel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckHonamiStoryLifeSupportLevel GetRootAsICheckHonamiStoryLifeSupportLevel(ByteBuffer _bb)
 	{
 		return GetRootAsICheckHonamiStoryLifeSupportLevel(_bb, default);
@@ -86,74 +81,5 @@ public struct ICheckHonamiStoryLifeSupportLevel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckHonamiStoryLifeSupportLevel> CreateICheckHonamiStoryLifeSupportLevel(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int ActivityId = 0, ECompare Compare = ECompare.Eq, int Level = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddLevel(builder, Level);
-		AddActivityId(builder, ActivityId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckHonamiStoryLifeSupportLevel(builder);
-	}
-
-	public static void StartICheckHonamiStoryLifeSupportLevel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddActivityId(FlatBufferBuilder builder, int activityId)
-	{
-		builder.AddInt(1, activityId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static void AddLevel(FlatBufferBuilder builder, int level)
-	{
-		builder.AddInt(3, level, 0);
-	}
-
-	public static Offset<ICheckHonamiStoryLifeSupportLevel> EndICheckHonamiStoryLifeSupportLevel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckHonamiStoryLifeSupportLevel>(builder.EndTable());
-	}
-
-	public ICheckHonamiStoryLifeSupportLevelT UnPack()
-	{
-		ICheckHonamiStoryLifeSupportLevelT checkHonamiStoryLifeSupportLevelT = new ICheckHonamiStoryLifeSupportLevelT();
-		UnPackTo(checkHonamiStoryLifeSupportLevelT);
-		return checkHonamiStoryLifeSupportLevelT;
-	}
-
-	public void UnPackTo(ICheckHonamiStoryLifeSupportLevelT _o)
-	{
-		_o.Type = Type;
-		_o.ActivityId = ActivityId;
-		_o.Compare = Compare;
-		_o.Level = Level;
-	}
-
-	public static Offset<ICheckHonamiStoryLifeSupportLevel> Pack(FlatBufferBuilder builder, ICheckHonamiStoryLifeSupportLevelT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckHonamiStoryLifeSupportLevel(builder, _o.Type, _o.ActivityId, _o.Compare, _o.Level);
 	}
 }

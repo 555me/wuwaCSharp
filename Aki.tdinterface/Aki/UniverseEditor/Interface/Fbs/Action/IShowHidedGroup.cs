@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -35,11 +34,6 @@ public struct IShowHidedGroup : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IShowHidedGroup GetRootAsIShowHidedGroup(ByteBuffer _bb)
 	{
 		return GetRootAsIShowHidedGroup(_bb, default);
@@ -61,78 +55,5 @@ public struct IShowHidedGroup : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetGroupKeyBytes()
-	{
-		return __p.__vector_as_span<byte>(4, 1);
-	}
-
-	public byte[] GetGroupKeyArray()
-	{
-		return __p.__vector_as_array<byte>(4);
-	}
-
-	public static Offset<IShowHidedGroup> CreateIShowHidedGroup(FlatBufferBuilder builder, StringOffset GroupKeyOffset = default(StringOffset), bool DelayShow = false)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddGroupKey(builder, GroupKeyOffset);
-		AddDelayShow(builder, DelayShow);
-		return EndIShowHidedGroup(builder);
-	}
-
-	public static void StartIShowHidedGroup(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddGroupKey(FlatBufferBuilder builder, StringOffset groupKeyOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, groupKeyOffset.Value, 0);
-	}
-
-	public static void AddDelayShow(FlatBufferBuilder builder, bool delayShow)
-	{
-		builder.AddBool(1, delayShow, false);
-	}
-
-	public static Offset<IShowHidedGroup> EndIShowHidedGroup(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IShowHidedGroup>(builder.EndTable());
-	}
-
-	public IShowHidedGroupT UnPack()
-	{
-		IShowHidedGroupT showHidedGroupT = new IShowHidedGroupT();
-		UnPackTo(showHidedGroupT);
-		return showHidedGroupT;
-	}
-
-	public void UnPackTo(IShowHidedGroupT _o)
-	{
-		_o.GroupKey = GroupKey;
-		_o.DelayShow = DelayShow;
-	}
-
-	public static Offset<IShowHidedGroup> Pack(FlatBufferBuilder builder, IShowHidedGroupT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset groupKeyOffset = ((_o.GroupKey == null) ? default(StringOffset) : builder.CreateString(_o.GroupKey));
-		return CreateIShowHidedGroup(builder, groupKeyOffset, _o.DelayShow);
 	}
 }

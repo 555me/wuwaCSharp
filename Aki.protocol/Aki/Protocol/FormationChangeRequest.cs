@@ -13,13 +13,13 @@ public sealed class FormationChangeRequest : IMessage<FormationChangeRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChangeListFieldNumber = 1;
+	public const int ChangeListFieldNumber = 4;
 
-	private static readonly FieldCodec<FormationChangeInfo> _repeated_changeList_codec = FieldCodec.ForMessage<FormationChangeInfo>(10u, FormationChangeInfo.Parser);
+	private static readonly FieldCodec<FormationChangeInfo> _repeated_changeList_codec = FieldCodec.ForMessage<FormationChangeInfo>(34u, FormationChangeInfo.Parser);
 
 	private readonly RepeatedField<FormationChangeInfo> changeList_ = new RepeatedField<FormationChangeInfo>();
 
-	public const int FormationIdFieldNumber = 3;
+	public const int FormationIdFieldNumber = 6;
 
 	private int formationId_;
 
@@ -145,7 +145,7 @@ public sealed class FormationChangeRequest : IMessage<FormationChangeRequest>, I
 		changeList_.WriteTo(ref output, _repeated_changeList_codec);
 		if (FormationId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(FormationId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class FormationChangeRequest : IMessage<FormationChangeRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 34u:
 				changeList_.AddEntriesFrom(ref input, _repeated_changeList_codec);
 				break;
-			case 24u:
+			case 48u:
 				FormationId = input.ReadInt32();
 				break;
 			}

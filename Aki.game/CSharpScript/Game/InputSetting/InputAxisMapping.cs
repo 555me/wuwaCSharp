@@ -129,11 +129,11 @@ public class InputAxisMapping
 		}
 	}
 
-	public void SwitchKeysByBindingType(EInputBindingType bindingType)
+	public void SwitchKeysByBindingType(EInputBindingType bindingType, bool allowDiff)
 	{
 		foreach (InputAxisBinding value in AxisBindingMap.Values)
 		{
-			value.SwitchKeysByBindingType(bindingType);
+			value.SwitchKeysByBindingType(bindingType, allowDiff);
 		}
 	}
 }

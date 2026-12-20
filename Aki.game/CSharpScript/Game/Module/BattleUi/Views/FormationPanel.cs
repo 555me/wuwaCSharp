@@ -39,7 +39,7 @@ public class FormationPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CActivateAllFormationItems_003Ed__20 : IAsyncStateMachine
+	private struct _003CActivateAllFormationItems_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -83,7 +83,7 @@ public class FormationPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CActivateAllFormationItems_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CActivateAllFormationItems_003Ed__23>(ref val, ref this);
 						return;
 					}
 					goto IL_0080;
@@ -101,6 +101,31 @@ public class FormationPanel : BattleChildViewPanel
 					bool flag = (int)formationPanel.GetOperationType() == 2;
 					bool isOpen = FunctionModel.Instance.IsOpen(10036);
 					int num2 = 0;
+					EntityHandle? entityById = CreatureModel.Instance.GetEntityById(formationPanel.CurEntityId.GetValueOrDefault());
+					bool? flag2;
+					if (entityById == null)
+					{
+						flag2 = null;
+					}
+					else
+					{
+						WorldEntity? entity = entityById.Entity;
+						flag2 = ((entity == null) ? ((bool?)null) : ((Entity)entity).GetComponent<CreatureDataComponent>()?.IsMecha());
+					}
+					bool? flag3 = flag2;
+					bool valueOrDefault = flag3 == true;
+					long? num3;
+					if (entityById == null)
+					{
+						num3 = null;
+					}
+					else
+					{
+						WorldEntity? entity2 = entityById.Entity;
+						num3 = ((entity2 == null) ? ((long?)null) : ((Entity)entity2).GetComponent<MechaPerformComponent>()?.GetDriver());
+					}
+					long? num4 = num3;
+					long valueOrDefault2 = num4.GetValueOrDefault();
 					for (int i = 1; i <= 4; i++)
 					{
 						FormationItem formationItem = ((num2 < formationPanel.FormationItemList.Count) ? formationPanel.FormationItemList[num2] : null);
@@ -119,20 +144,20 @@ public class FormationPanel : BattleChildViewPanel
 						int roleId = formationItemData.RoleId;
 						int playerId = formationItemData.PlayerId;
 						int roleSkinId = formationItemData.RoleSkinId;
-						EntityHandle entity = CreatureModel.Instance.GetEntity(formationItemData.CreatureDataId);
-						if (entity == null || !entity.IsInit)
+						EntityHandle entity3 = CreatureModel.Instance.GetEntity(formationItemData.CreatureDataId);
+						if (entity3 == null || !entity3.IsInit)
 						{
 							formationItem.Refresh(playerId, roleId, roleSkinId, null);
 							continue;
 						}
-						BattleUiRoleData roleData = BattleUiModel.Instance.GetRoleData(entity.Id);
+						BattleUiRoleData roleData = BattleUiModel.Instance.GetRoleData(entity3.Id);
 						if (flag)
 						{
 							formationItem.Refresh(playerId, roleId, roleSkinId, roleData);
 							formationPanel.FormationHeadIconEnergyBar.InitData(i, formationItemData, roleData, num2 - 1);
 							formationItem.RefreshSelectedRole();
 						}
-						else if (formationPanel.CurEntityId == entity.Id)
+						else if (formationPanel.CurEntityId == entity3.Id || (valueOrDefault && valueOrDefault2 == entity3.CreatureDataId))
 						{
 							num2--;
 							formationPanel.FormationHeadIconEnergyBar.InitData(i, formationItemData, roleData, 0);
@@ -178,7 +203,7 @@ public class FormationPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__12 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -212,7 +237,7 @@ public class FormationPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__12>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__15>(ref val2, ref this);
 						return;
 					}
 				}
@@ -256,7 +281,7 @@ public class FormationPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewFormationItemAsync_003Ed__19 : IAsyncStateMachine
+	private struct _003CNewFormationItemAsync_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -293,7 +318,7 @@ public class FormationPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FormationItem>, _003CNewFormationItemAsync_003Ed__19>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FormationItem>, _003CNewFormationItemAsync_003Ed__22>(ref val, ref this);
 						return;
 					}
 				}
@@ -339,7 +364,7 @@ public class FormationPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRemoveGuest_003Ed__54 : IAsyncStateMachine
+	private struct _003CRemoveGuest_003Ed__65 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -408,7 +433,7 @@ public class FormationPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRemoveGuest_003Ed__54>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRemoveGuest_003Ed__65>(ref val, ref this);
 						return;
 					}
 					goto IL_00e3;
@@ -425,7 +450,7 @@ public class FormationPanel : BattleChildViewPanel
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRemoveGuest_003Ed__54>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CRemoveGuest_003Ed__65>(ref val, ref this);
 					return;
 				}
 				goto IL_0144;
@@ -462,7 +487,7 @@ public class FormationPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CResetFormationItemAsync_003Ed__21 : IAsyncStateMachine
+	private struct _003CResetFormationItemAsync_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -551,7 +576,7 @@ public class FormationPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResetFormationItemAsync_003Ed__21>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResetFormationItemAsync_003Ed__24>(ref val, ref this);
 							return;
 						}
 						goto IL_01d9;
@@ -574,7 +599,7 @@ public class FormationPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResetFormationItemAsync_003Ed__21>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CResetFormationItemAsync_003Ed__24>(ref val, ref this);
 							return;
 						}
 						goto IL_0116;
@@ -619,7 +644,7 @@ public class FormationPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSetGuest_003Ed__53 : IAsyncStateMachine
+	private struct _003CSetGuest_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -701,7 +726,7 @@ public class FormationPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<GuestItem>, _003CSetGuest_003Ed__53>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<GuestItem>, _003CSetGuest_003Ed__64>(ref val2, ref this);
 						return;
 					}
 					goto IL_01a8;
@@ -714,7 +739,7 @@ public class FormationPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetGuest_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSetGuest_003Ed__64>(ref val, ref this);
 						return;
 					}
 					goto IL_0135;
@@ -765,6 +790,8 @@ public class FormationPanel : BattleChildViewPanel
 
 	private const string GUEST_RESOURCE_ID = "FightRoleHeadGuest";
 
+	private TimerHandle? NextTickTimerId;
+
 	private readonly List<FormationItem> FormationItemList = new List<FormationItem>();
 
 	private bool IsUpdatingFormationItem;
@@ -774,6 +801,8 @@ public class FormationPanel : BattleChildViewPanel
 	private int? CurEntityId = 0;
 
 	private readonly List<(int newEntityId, int oldEntityId)> ChangeList = new List<(int, int)>();
+
+	private readonly List<(long mechaId, long? newEntityId, long? oldEntityId)> MechaDriverChangeList = new List<(long, long?, long?)>();
 
 	private readonly FormationHeadIconEnergyBar FormationHeadIconEnergyBar = new FormationHeadIconEnergyBar();
 
@@ -785,17 +814,22 @@ public class FormationPanel : BattleChildViewPanel
 
 	private bool IsOperating;
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__12))]
+	protected override void OnStart()
+	{
+		UseRenderableOnStart();
+	}
+
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__15))]
 	public override UniTask InitializeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__12 obj = default;
+		_003CInitializeAsync_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__12>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -831,6 +865,8 @@ public class FormationPanel : BattleChildViewPanel
 		Guest?.Destroy();
 		Guest = null;
 		FormationHeadIconEnergyBar.Destroy();
+		MechaDriverChangeList.Clear();
+		ClearNextTick();
 		base.Reset();
 	}
 
@@ -900,50 +936,51 @@ public class FormationPanel : BattleChildViewPanel
 		{
 			formationItem.RefreshCoolDownOnShow();
 		}
+		RefreshKeyHints();
 		OnRefreshGuest();
 	}
 
-	[AsyncStateMachine(typeof(_003CNewFormationItemAsync_003Ed__19))]
+	[AsyncStateMachine(typeof(_003CNewFormationItemAsync_003Ed__22))]
 	private UniTask NewFormationItemAsync(AActor rootActor, EPosition position)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewFormationItemAsync_003Ed__19 obj = default;
+		_003CNewFormationItemAsync_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.rootActor = rootActor;
 		obj.position = position;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewFormationItemAsync_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewFormationItemAsync_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CActivateAllFormationItems_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CActivateAllFormationItems_003Ed__23))]
 	private UniTask ActivateAllFormationItems()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CActivateAllFormationItems_003Ed__20 obj = default;
+		_003CActivateAllFormationItems_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CActivateAllFormationItems_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CActivateAllFormationItems_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CResetFormationItemAsync_003Ed__21))]
+	[AsyncStateMachine(typeof(_003CResetFormationItemAsync_003Ed__24))]
 	private UniTask ResetFormationItemAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CResetFormationItemAsync_003Ed__21 obj = default;
+		_003CResetFormationItemAsync_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CResetFormationItemAsync_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003CResetFormationItemAsync_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -971,6 +1008,20 @@ public class FormationPanel : BattleChildViewPanel
 		return null;
 	}
 
+	private int GetFormationItemIndexByEntityId(int entityId)
+	{
+		int num = 0;
+		foreach (FormationItem formationItem in FormationItemList)
+		{
+			if (formationItem.EntityId == entityId)
+			{
+				return num;
+			}
+			num++;
+		}
+		return -1;
+	}
+
 	public List<FormationItem> GetFormationItemList()
 	{
 		return FormationItemList;
@@ -978,8 +1029,8 @@ public class FormationPanel : BattleChildViewPanel
 
 	protected override void AddEvents()
 	{
-		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c1: Invalid comparison between Unknown and I4
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dd: Invalid comparison between Unknown and I4
 		EventSystem.Instance.Add<int, int>(EEventName.BattleUiCurRoleDataChanged, OnChangedRoleCompleted);
 		EventSystem.Instance.Add<int, int>(EEventName.BattleUiCurRoleDataChangedNextTick, OnChangedRoleNextTick);
 		EventSystem.Instance.Add(EEventName.BattleUiAllRoleDataChanged, (Action)OnFormationLoadCompleted);
@@ -996,16 +1047,18 @@ public class FormationPanel : BattleChildViewPanel
 		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnOtherChangeRole, OnOtherChangeRole);
 		EventSystem.Instance.Add<EInputControllerType, EInputControllerType>(EEventName.InputControllerChange, InputControllerChange);
 		EventSystem.Instance.Add(EEventName.RefreshGuest, (Action)OnRefreshGuest);
+		EventSystem.Instance.Add(EEventName.OnMechaChangeDriver, (Delegate)new Action<long, long?, long?>(OnMechaChangeDriver));
 		if ((int)GetOperationType() == 2)
 		{
 			EventSystem.Instance.Add<bool>(EEventName.BattleUiPressMotorcycleCombineButtonChanged, OnPressMotorcycleCombineButtonChanged);
+			EventSystem.Instance.Add<bool>(EEventName.BattleUiPressCombineButtonChanged, OnPressCombineButtonChanged);
 		}
 	}
 
 	protected override void RemoveEvents()
 	{
-		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c1: Invalid comparison between Unknown and I4
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dd: Invalid comparison between Unknown and I4
 		EventSystem.Instance.Remove(EEventName.BattleUiCurRoleDataChanged, (Delegate)new Action<int, int>(OnChangedRoleCompleted));
 		EventSystem.Instance.Remove(EEventName.BattleUiCurRoleDataChangedNextTick, (Delegate)new Action<int, int>(OnChangedRoleNextTick));
 		EventSystem.Instance.Remove(EEventName.BattleUiAllRoleDataChanged, (Action)OnFormationLoadCompleted);
@@ -1022,10 +1075,100 @@ public class FormationPanel : BattleChildViewPanel
 		EventSystem.Instance.Remove(EEventName.OnOtherChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnOtherChangeRole));
 		EventSystem.Instance.Remove(EEventName.InputControllerChange, (Delegate)new Action<EInputControllerType, EInputControllerType>(InputControllerChange));
 		EventSystem.Instance.Remove(EEventName.RefreshGuest, (Action)OnRefreshGuest);
+		EventSystem.Instance.Remove(EEventName.OnMechaChangeDriver, (Delegate)new Action<long, long?, long?>(OnMechaChangeDriver));
 		if ((int)GetOperationType() == 2)
 		{
 			EventSystem.Instance.Remove(EEventName.BattleUiPressMotorcycleCombineButtonChanged, (Delegate)new Action<bool>(OnPressMotorcycleCombineButtonChanged));
+			EventSystem.Instance.Remove(EEventName.BattleUiPressCombineButtonChanged, (Delegate)new Action<bool>(OnPressCombineButtonChanged));
 		}
+	}
+
+	private void RefreshItemWithEntity(int itemIndex, EntityHandle? entityHandle)
+	{
+		FormationItem valueOrDefault = ListExtensions.GetValueOrDefault<FormationItem>((IReadOnlyList<FormationItem>)FormationItemList, itemIndex);
+		if (valueOrDefault == null)
+		{
+			return;
+		}
+		if (entityHandle == null || !entityHandle.Valid)
+		{
+			valueOrDefault.ResetItem();
+			return;
+		}
+		CreatureDataComponent component = ((Entity)entityHandle.Entity).GetComponent<CreatureDataComponent>();
+		if (valueOrDefault.EntityId.HasValue)
+		{
+			FormationHeadIconEnergyBar.RefreshVisible(valueOrDefault.EntityId.Value, isCurEntity: false, valueOrDefault.PrefabIndex);
+		}
+		valueOrDefault.Refresh(component.GetPlayerId(), component.GetRoleId(), component.GetSkinId(), BattleUiModel.Instance.GetRoleData(entityHandle.Id));
+		FormationItemData formationItemData = BattleUiModel.Instance.FormationPanelData?.GetItemData(component.GetPlayerId(), component.GetRoleId());
+		BattleUiRoleData roleData = BattleUiModel.Instance.GetRoleData(entityHandle.Id);
+		FormationHeadIconEnergyBar.InitData(itemIndex, formationItemData, roleData, itemIndex);
+		FormationHeadIconEnergyBar.RefreshVisible(entityHandle.Id, isCurEntity: true, valueOrDefault.PrefabIndex);
+	}
+
+	private void OnMechaChangeDriver(long mechaId, long? newDriver, long? oldDriver)
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Invalid comparison between Unknown and I4
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Expected Obj, but got Unknown
+		EntityHandle? entity = CreatureModel.Instance.GetEntity(mechaId);
+		int playerId = CreatureModel.Instance.GetPlayerId();
+		int playerId2 = ((Entity)entity.Entity).GetComponent<CreatureDataComponent>().GetPlayerId();
+		bool flag = (int)GetOperationType() == 2;
+		if (!((playerId != playerId2) | flag))
+		{
+			MechaDriverChangeList.Add((mechaId, newDriver, oldDriver));
+			if (NextTickTimerId == null)
+			{
+				NextTickTimerId = TimerSystem.Instance.Next((TTimerAction)NextTick, (Stat)null, "OnMechaChangeDriver delay Refresh formation item");
+			}
+		}
+	}
+
+	private void OnMechaChangeDriverImpl(long mechaId, long? newDriver, long? oldDriver)
+	{
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Invalid comparison between Unknown and I4
+		EntityHandle entity = CreatureModel.Instance.GetEntity(newDriver.GetValueOrDefault());
+		EntityHandle entity2 = CreatureModel.Instance.GetEntity(oldDriver.GetValueOrDefault());
+		int formationItemIndexByEntityId = GetFormationItemIndexByEntityId(entity?.Id ?? 0);
+		if ((int)GetOperationType() == 1 && entity2 != null && entity2.Valid)
+		{
+			RefreshItemWithEntity(formationItemIndexByEntityId, entity2);
+			FormationHeadIconEnergyBar.RefreshVisible(entity2.Id, isCurEntity: true, formationItemIndexByEntityId);
+		}
+	}
+
+	private void ClearNextTick()
+	{
+		if (NextTickTimerId != null)
+		{
+			if (TimerSystem.Instance.Has(NextTickTimerId))
+			{
+				TimerSystem.Instance.Remove(NextTickTimerId);
+			}
+			NextTickTimerId = null;
+		}
+	}
+
+	private void NextTick(float delta)
+	{
+		NextTickTimerId = null;
+		if (MechaDriverChangeList.Count <= 0)
+		{
+			return;
+		}
+		foreach (var mechaDriverChange in MechaDriverChangeList)
+		{
+			OnMechaChangeDriverImpl(mechaDriverChange.mechaId, mechaDriverChange.newEntityId, mechaDriverChange.oldEntityId);
+		}
+		foreach (FormationItem formationItem in FormationItemList)
+		{
+			formationItem.RefreshQteActive();
+		}
+		MechaDriverChangeList.Clear();
 	}
 
 	private void OnChangedRoleCompleted(int newEntityId, int oldEntityId)
@@ -1086,7 +1229,41 @@ public class FormationPanel : BattleChildViewPanel
 
 	private void OnPadChangedRoleCompleted(int newEntityId, int oldEntityId)
 	{
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		BattleUiRoleData roleData = BattleUiModel.Instance.GetRoleData(oldEntityId);
+		BattleUiRoleData battleUiRoleData = roleData;
+		if (battleUiRoleData != null && battleUiRoleData.IsMecha)
+		{
+			long? num;
+			if (battleUiRoleData == null)
+			{
+				num = null;
+			}
+			else
+			{
+				EntityHandle? entityHandle = battleUiRoleData.EntityHandle;
+				if (entityHandle == null)
+				{
+					num = null;
+				}
+				else
+				{
+					WorldEntity? entity = entityHandle.Entity;
+					num = ((entity == null) ? ((long?)null) : ((Entity)entity).GetComponent<MechaPerformComponent>()?.GetLastDriver());
+				}
+			}
+			long? num2 = num;
+			if (num2.HasValue)
+			{
+				EntityHandle entity2 = CreatureModel.Instance.GetEntity(num2.Value);
+				battleUiRoleData = BattleUiModel.Instance.GetRoleData(entity2?.Id ?? 0) ?? battleUiRoleData;
+			}
+		}
+		if (battleUiRoleData != null && battleUiRoleData.IsMecha)
+		{
+			UniTaskExtensions.Forget(ActivateAllFormationItems());
+			return;
+		}
 		BattleUiRoleData roleData2 = BattleUiModel.Instance.GetRoleData(newEntityId);
 		CurEntityId = newEntityId;
 		if (!CurEntityId.HasValue)
@@ -1099,10 +1276,10 @@ public class FormationPanel : BattleChildViewPanel
 			Log.Instance.Warn((ELogModule)35, (ELogAuthor)17, "角色上场时找不到之前的头像", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		if (roleData != null)
+		if (battleUiRoleData != null)
 		{
 			int valueOrDefault = PlayerInfoModel.Instance.GetId().GetValueOrDefault();
-			formationItemByEntityId.Refresh(valueOrDefault, roleData.CreatureRoleId, roleData.CreatureSkinId.GetValueOrDefault(), roleData);
+			formationItemByEntityId.Refresh(valueOrDefault, battleUiRoleData.CreatureRoleId, battleUiRoleData.CreatureSkinId.GetValueOrDefault(), battleUiRoleData);
 			FormationHeadIconEnergyBar.RefreshVisible(oldEntityId, isCurEntity: false, formationItemByEntityId.PrefabIndex);
 			FormationHeadIconEnergyBar.RefreshVisible(newEntityId, isCurEntity: true, formationItemByEntityId.PrefabIndex);
 		}
@@ -1111,7 +1288,7 @@ public class FormationPanel : BattleChildViewPanel
 			Log.Instance.Warn((ELogModule)35, (ELogAuthor)49, "角色上场时找不到下场角色数据", default(ReadOnlySpan<(string, object)>));
 			formationItemByEntityId.ResetItem();
 		}
-		if (roleData != null && roleData2 != null && roleData2.GameplayTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["功能.功能制作.QTE.CD"]))
+		if (roleData != null && roleData2 != null && battleUiRoleData == roleData && roleData2.GameplayTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["功能.功能制作.QTE.CD"]))
 		{
 			formationItemByEntityId.ActivateConcertoChangeEffect((int)roleData2.ElementType.Value, (int)roleData.ElementType.Value);
 		}
@@ -1125,6 +1302,7 @@ public class FormationPanel : BattleChildViewPanel
 			UniTaskExtensions.Forget(ActivateAllFormationItems());
 			OnRefreshGuest();
 			ChangeList.Clear();
+			MechaDriverChangeList.Clear();
 		}
 	}
 
@@ -1150,8 +1328,38 @@ public class FormationPanel : BattleChildViewPanel
 
 	private void OnRemoveEntity(ERemoveEntityType removeType, EntityHandle handle)
 	{
-		GetFormationItemByEntityId(handle.Id)?.ClearData();
-		FormationHeadIconEnergyBar.RemoveEntity(handle.Id);
+		int formationItemIndexByEntityId = GetFormationItemIndexByEntityId(handle.Id);
+		if (formationItemIndexByEntityId >= 0)
+		{
+			FormationItem formationItem = FormationItemList[formationItemIndexByEntityId];
+			formationItem?.ClearData();
+			FormationHeadIconEnergyBar.RemoveEntity(handle.Id);
+			if (((Entity)handle.Entity).GetComponent<CreatureDataComponent>().IsMecha())
+			{
+				ProcessMechaRemove(formationItem, handle, formationItemIndexByEntityId);
+			}
+		}
+	}
+
+	private void ProcessMechaRemove(FormationItem? item, EntityHandle handle, int index)
+	{
+		if (item == null)
+		{
+			return;
+		}
+		long? driver = ((Entity)handle.Entity).GetComponent<MechaPerformComponent>().GetDriver();
+		if (driver.HasValue)
+		{
+			EntityHandle entity = CreatureModel.Instance.GetEntity(driver.Value);
+			if (entity != null)
+			{
+				CreatureDataComponent component = ((Entity)entity.Entity).GetComponent<CreatureDataComponent>();
+				item.Refresh(component.GetPlayerId(), component.GetRoleId(), component.GetSkinId(), BattleUiModel.Instance.GetRoleData(entity.Id));
+				FormationItemData formationItemData = BattleUiModel.Instance.FormationPanelData?.GetItemData(component.GetPlayerId(), component.GetRoleId());
+				BattleUiRoleData roleData = BattleUiModel.Instance.GetRoleData(entity.Id);
+				FormationHeadIconEnergyBar.InitData(index, formationItemData, roleData, index);
+			}
+		}
 	}
 
 	private void OnRoleRefreshName()
@@ -1218,6 +1426,14 @@ public class FormationPanel : BattleChildViewPanel
 	{
 	}
 
+	public void RefreshKeyHints()
+	{
+		foreach (FormationItem formationItem in FormationItemList)
+		{
+			formationItem.RefreshKeyItem();
+		}
+	}
+
 	public void RefreshFormationCooldownExternal(int playerId, int roleId, float? remainCd, float? totalCd)
 	{
 		foreach (FormationItem formationItem in FormationItemList)
@@ -1270,32 +1486,32 @@ public class FormationPanel : BattleChildViewPanel
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSetGuest_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CSetGuest_003Ed__64))]
 	private UniTask SetGuest(int id)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSetGuest_003Ed__53 obj = default;
+		_003CSetGuest_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.id = id;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSetGuest_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSetGuest_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRemoveGuest_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CRemoveGuest_003Ed__65))]
 	private UniTask RemoveGuest()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRemoveGuest_003Ed__54 obj = default;
+		_003CRemoveGuest_003Ed__65 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRemoveGuest_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRemoveGuest_003Ed__65>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1304,28 +1520,82 @@ public class FormationPanel : BattleChildViewPanel
 		RefreshKeyItemEnableInMotorcycle();
 	}
 
+	private void OnPressCombineButtonChanged(bool b)
+	{
+		RefreshKeyItemEnable();
+	}
+
+	public void RefreshKeyItemEnable()
+	{
+		if (!Info.Instance.IsInGamepad())
+		{
+			foreach (FormationItem formationItem in FormationItemList)
+			{
+				formationItem.SetInvisibleByKeyList(null);
+				formationItem.SetIsCombineKeyPress(isPress: false);
+			}
+			return;
+		}
+		BattleUiRoleData? curRoleData = BattleUiModel.Instance.GetCurRoleData();
+		if (curRoleData == null || !curRoleData.IsMecha)
+		{
+			foreach (FormationItem formationItem2 in FormationItemList)
+			{
+				formationItem2.SetInvisibleByKeyList(null);
+				formationItem2.SetIsCombineKeyPress(isPress: false);
+			}
+			return;
+		}
+		if (SkillButtonUiModel.Instance.GetGamepadDataByType(ESkillButtonGamepadDataType.Normal) is SkillButtonUiGamepadData skillButtonUiGamepadData && skillButtonUiGamepadData.GetIsPressCombineButton())
+		{
+			foreach (FormationItem formationItem3 in FormationItemList)
+			{
+				formationItem3.SetInvisibleByKeyList(skillButtonUiGamepadData.MusicSubKeyList);
+				formationItem3.SetIsCombineKeyPress(isPress: true);
+			}
+			return;
+		}
+		foreach (FormationItem formationItem4 in FormationItemList)
+		{
+			formationItem4.SetInvisibleByKeyList(null);
+			formationItem4.SetIsCombineKeyPress(isPress: false);
+		}
+	}
+
 	public void RefreshKeyItemEnableInMotorcycle()
 	{
 		if (!Info.Instance.IsInGamepad())
 		{
+			foreach (FormationItem formationItem in FormationItemList)
+			{
+				formationItem.SetInvisibleByKeyList(null);
+				formationItem.SetIsCombineKeyPress(isPress: false);
+			}
 			return;
 		}
 		BattleUiMotorcycleData? motorcycleData = BattleUiModel.Instance.MotorcycleData;
 		if (motorcycleData == null || !motorcycleData.IsDriving)
 		{
+			foreach (FormationItem formationItem2 in FormationItemList)
+			{
+				formationItem2.SetInvisibleByKeyList(null);
+				formationItem2.SetIsCombineKeyPress(isPress: false);
+			}
 			return;
 		}
 		if (SkillButtonUiModel.Instance.GetGamepadDataByType(ESkillButtonGamepadDataType.Motorcycle) is SkillButtonUiMotorcycleGamepadData skillButtonUiMotorcycleGamepadData && skillButtonUiMotorcycleGamepadData.GetIsPressCombineButton())
 		{
-			foreach (FormationItem formationItem in FormationItemList)
+			foreach (FormationItem formationItem3 in FormationItemList)
 			{
-				formationItem.SetInvisibleByKeyList(skillButtonUiMotorcycleGamepadData.MusicSubKeyList);
+				formationItem3.SetInvisibleByKeyList(skillButtonUiMotorcycleGamepadData.MusicSubKeyList);
+				formationItem3.SetIsCombineKeyPress(isPress: true);
 			}
 			return;
 		}
-		foreach (FormationItem formationItem2 in FormationItemList)
+		foreach (FormationItem formationItem4 in FormationItemList)
 		{
-			formationItem2.SetInvisibleByKeyList(null);
+			formationItem4.SetInvisibleByKeyList(null);
+			formationItem4.SetIsCombineKeyPress(isPress: false);
 		}
 	}
 

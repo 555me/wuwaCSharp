@@ -8,11 +8,6 @@ public struct IDetectTrigger : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDetectTrigger GetRootAsIDetectTrigger(ByteBuffer _bb)
 	{
 		return GetRootAsIDetectTrigger(_bb, default);
@@ -34,40 +29,5 @@ public struct IDetectTrigger : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIDetectTrigger(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IDetectTrigger> EndIDetectTrigger(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDetectTrigger>(builder.EndTable());
-	}
-
-	public IDetectTriggerT UnPack()
-	{
-		IDetectTriggerT detectTriggerT = new IDetectTriggerT();
-		UnPackTo(detectTriggerT);
-		return detectTriggerT;
-	}
-
-	public void UnPackTo(IDetectTriggerT _o)
-	{
-	}
-
-	public static Offset<IDetectTrigger> Pack(FlatBufferBuilder builder, IDetectTriggerT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIDetectTrigger(builder);
-		return EndIDetectTrigger(builder);
 	}
 }

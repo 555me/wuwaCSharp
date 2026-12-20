@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct MotorSkinShow : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, int>? ItemCountCache;
+	private Dictionary<string, int>? ItemCountCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -241,13 +240,7 @@ public struct MotorSkinShow : IFlatbufferObject
 	{
 		if (ItemCountCache == null)
 		{
-			ItemCountCache = ItemCountIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			ItemCountCache = ItemCountIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, int> GetItemCountFrozenDict()
-	{
-		EnsureItemCountCacheIfNeeded();
-		return ItemCountCache;
 	}
 }

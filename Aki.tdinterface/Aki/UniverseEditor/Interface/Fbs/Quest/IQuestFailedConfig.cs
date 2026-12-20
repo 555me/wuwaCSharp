@@ -35,11 +35,6 @@ public struct IQuestFailedConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestFailedConfig GetRootAsIQuestFailedConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestFailedConfig(_bb, default);
@@ -61,60 +56,5 @@ public struct IQuestFailedConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestFailedConfig> CreateIQuestFailedConfig(FlatBufferBuilder builder, EOnlineParticipateRule OnlineParticipateRule = EOnlineParticipateRule.AnyPlayer, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddOnlineParticipateRule(builder, OnlineParticipateRule);
-		return EndIQuestFailedConfig(builder);
-	}
-
-	public static void StartIQuestFailedConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddOnlineParticipateRule(FlatBufferBuilder builder, EOnlineParticipateRule onlineParticipateRule)
-	{
-		builder.AddByte(0, (byte)onlineParticipateRule, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IQuestFailedConfig> EndIQuestFailedConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestFailedConfig>(builder.EndTable());
-	}
-
-	public IQuestFailedConfigT UnPack()
-	{
-		IQuestFailedConfigT questFailedConfigT = new IQuestFailedConfigT();
-		UnPackTo(questFailedConfigT);
-		return questFailedConfigT;
-	}
-
-	public void UnPackTo(IQuestFailedConfigT _o)
-	{
-		_o.OnlineParticipateRule = OnlineParticipateRule;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IQuestFailedConfig> Pack(FlatBufferBuilder builder, IQuestFailedConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestFailedConfig(builder, _o.OnlineParticipateRule, _o.NullMask);
 	}
 }

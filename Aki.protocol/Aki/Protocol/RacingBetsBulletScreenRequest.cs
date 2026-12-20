@@ -15,7 +15,7 @@ public sealed class RacingBetsBulletScreenRequest : IMessage<RacingBetsBulletScr
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 2;
+	public const int LegMatchIdFieldNumber = 12;
 
 	private int legMatchId_;
 
@@ -23,7 +23,7 @@ public sealed class RacingBetsBulletScreenRequest : IMessage<RacingBetsBulletScr
 
 	private int bulletScreenId_;
 
-	public const int ActionIndexFieldNumber = 7;
+	public const int ActionIndexFieldNumber = 9;
 
 	private int actionIndex_;
 
@@ -210,15 +210,15 @@ public sealed class RacingBetsBulletScreenRequest : IMessage<RacingBetsBulletScr
 			output.WriteRawTag((byte)8);
 			output.WriteInt32(BulletScreenId);
 		}
-		if (LegMatchId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(LegMatchId);
-		}
 		if (ActionIndex != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ActionIndex);
+		}
+		if (LegMatchId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(LegMatchId);
 		}
 		if (ActivityId != 0)
 		{
@@ -307,11 +307,11 @@ public sealed class RacingBetsBulletScreenRequest : IMessage<RacingBetsBulletScr
 			case 8u:
 				BulletScreenId = input.ReadInt32();
 				break;
-			case 16u:
-				LegMatchId = input.ReadInt32();
-				break;
-			case 56u:
+			case 72u:
 				ActionIndex = input.ReadInt32();
+				break;
+			case 96u:
+				LegMatchId = input.ReadInt32();
 				break;
 			case 112u:
 				ActivityId = input.ReadInt32();

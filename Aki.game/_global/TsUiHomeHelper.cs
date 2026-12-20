@@ -130,7 +130,7 @@ public class TsUiHomeHelper : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		if (HasCreate)
 		{
-			Log.Instance.Error((ELogModule)287, (ELogAuthor)88, "Home键被重复创建", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)290, (ELogAuthor)88, "Home键被重复创建", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

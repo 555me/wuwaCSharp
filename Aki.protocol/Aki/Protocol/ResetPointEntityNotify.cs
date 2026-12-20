@@ -11,7 +11,7 @@ public sealed class ResetPointEntityNotify : IMessage<ResetPointEntityNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResetPointEntityIdFieldNumber = 6;
+	public const int ResetPointEntityIdFieldNumber = 15;
 
 	private int resetPointEntityId_;
 
@@ -126,7 +126,7 @@ public sealed class ResetPointEntityNotify : IMessage<ResetPointEntityNotify>, I
 	{
 		if (ResetPointEntityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ResetPointEntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ResetPointEntityNotify : IMessage<ResetPointEntityNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

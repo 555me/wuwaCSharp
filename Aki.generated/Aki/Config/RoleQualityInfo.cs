@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RoleQualityInfo : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? SpiloverCompensateCache;
+	private Dictionary<int, int>? SpiloverCompensateCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -225,13 +224,7 @@ public struct RoleQualityInfo : IFlatbufferObject
 	{
 		if (SpiloverCompensateCache == null)
 		{
-			SpiloverCompensateCache = SpiloverCompensateIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SpiloverCompensateCache = SpiloverCompensateIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetSpiloverCompensateFrozenDict()
-	{
-		EnsureSpiloverCompensateCacheIfNeeded();
-		return SpiloverCompensateCache;
 	}
 }

@@ -11,11 +11,11 @@ public sealed class GetChapterRewardResponse : IMessage<GetChapterRewardResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 14;
+	public const int CodeFieldNumber = 7;
 
 	private ErrorCode code_;
 
-	public const int ChapterFieldNumber = 12;
+	public const int ChapterFieldNumber = 4;
 
 	private int chapter_;
 
@@ -153,12 +153,12 @@ public sealed class GetChapterRewardResponse : IMessage<GetChapterRewardResponse
 	{
 		if (Chapter != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Chapter);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class GetChapterRewardResponse : IMessage<GetChapterRewardResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 32u:
 				Chapter = input.ReadInt32();
 				break;
-			case 112u:
+			case 56u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

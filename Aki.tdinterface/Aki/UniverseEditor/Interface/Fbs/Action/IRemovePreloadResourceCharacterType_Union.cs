@@ -7,5 +7,6 @@ public enum IRemovePreloadResourceCharacterType_Union : byte
 	IRemovePreloadResourceTrialCharacter,
 	IRemovePreloadFlows,
 	IRemovePreloadResourcePhantomCharacter,
-	IRemovePreloadLinkResource
+	IRemovePreloadLinkResource,
+	IRemovePreloadFightDataTable
 }

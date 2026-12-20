@@ -301,7 +301,7 @@ public class FollowShootAimHandle : HudUnitHandleBase
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.ErrorWithStack((ELogModule)63, (ELogAuthor)21, "AimTraceHitResultHandle异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.ErrorWithStack((ELogModule)65, (ELogAuthor)21, "AimTraceHitResultHandle异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 		}
 	}
 }

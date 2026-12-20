@@ -21,11 +21,6 @@ public struct IMonsterPerformConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterPerformConfig GetRootAsIMonsterPerformConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterPerformConfig(_bb, default);
@@ -47,61 +42,5 @@ public struct IMonsterPerformConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterPerformConfig> CreateIMonsterPerformConfig(FlatBufferBuilder builder, Offset<IMonsterShowOnDeathEffect> ShowOnDeathOffset = default(Offset<IMonsterShowOnDeathEffect>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddShowOnDeath(builder, ShowOnDeathOffset);
-		return EndIMonsterPerformConfig(builder);
-	}
-
-	public static void StartIMonsterPerformConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddShowOnDeath(FlatBufferBuilder builder, Offset<IMonsterShowOnDeathEffect> showOnDeathOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, showOnDeathOffset.Value, 0);
-	}
-
-	public static Offset<IMonsterPerformConfig> EndIMonsterPerformConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterPerformConfig>(builder.EndTable());
-	}
-
-	public IMonsterPerformConfigT UnPack()
-	{
-		IMonsterPerformConfigT monsterPerformConfigT = new IMonsterPerformConfigT();
-		UnPackTo(monsterPerformConfigT);
-		return monsterPerformConfigT;
-	}
-
-	public void UnPackTo(IMonsterPerformConfigT _o)
-	{
-		_o.ShowOnDeath = (ShowOnDeath.HasValue ? ShowOnDeath.Value.UnPack() : null);
-	}
-
-	public static Offset<IMonsterPerformConfig> Pack(FlatBufferBuilder builder, IMonsterPerformConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IMonsterShowOnDeathEffect> showOnDeathOffset = ((_o.ShowOnDeath == null) ? default(Offset<IMonsterShowOnDeathEffect>) : IMonsterShowOnDeathEffect.Pack(builder, _o.ShowOnDeath));
-		return CreateIMonsterPerformConfig(builder, showOnDeathOffset);
 	}
 }

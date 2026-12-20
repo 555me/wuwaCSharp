@@ -11,15 +11,15 @@ public sealed class EndSkillResponse : IMessage<EndSkillResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UseSkillInfoFieldNumber = 14;
+	public const int UseSkillInfoFieldNumber = 10;
 
 	private UseSkillInformation useSkillInfo_;
 
-	public const int SkillSingleIdFieldNumber = 1;
+	public const int SkillSingleIdFieldNumber = 9;
 
 	private int skillSingleId_;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
@@ -180,18 +180,18 @@ public sealed class EndSkillResponse : IMessage<EndSkillResponse>, IMessage, IEq
 	{
 		if (SkillSingleId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(SkillSingleId);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (useSkillInfo_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)UseSkillInfo);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class EndSkillResponse : IMessage<EndSkillResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				SkillSingleId = input.ReadInt32();
 				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 114u:
+			case 82u:
 				if (useSkillInfo_ == null)
 				{
 					UseSkillInfo = new UseSkillInformation();
 				}
 				input.ReadMessage((IMessage)(object)UseSkillInfo);
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

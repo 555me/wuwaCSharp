@@ -59,7 +59,7 @@ public class ActivityMowingRiskController : ActivityControllerBase
 				{
 					RiskHarvestInstRewardRequest val = RiskHarvestInstRewardRequest.Create();
 					val.Id = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16068, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19155, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -79,14 +79,14 @@ public class ActivityMowingRiskController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						Log.Instance.Error((ELogModule)234, (ELogAuthor)65, $"请求失败，关卡奖励：RiskHarvestInstRewardRequest---{val3.ErrorCode}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)237, (ELogAuthor)65, $"请求失败，关卡奖励：RiskHarvestInstRewardRequest---{val3.ErrorCode}", default(ReadOnlySpan<(string, object)>));
 						if ((int)val3.ErrorCode == 200373)
 						{
 							GenericPromptController.Instance.ShowPromptByCode("MowingRiskActivityNotOpenForReward");
 						}
 						else
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25323);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22817);
 						}
 					}
 					else
@@ -164,7 +164,7 @@ public class ActivityMowingRiskController : ActivityControllerBase
 				{
 					RiskHarvestScoreRewardRequest val = RiskHarvestScoreRewardRequest.Create();
 					val.Id = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26581, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16600, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -184,14 +184,14 @@ public class ActivityMowingRiskController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						Log.Instance.Error((ELogModule)234, (ELogAuthor)65, $"请求失败，积分奖励：RiskHarvestScoreRewardRequest---{val3.ErrorCode}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)237, (ELogAuthor)65, $"请求失败，积分奖励：RiskHarvestScoreRewardRequest---{val3.ErrorCode}", default(ReadOnlySpan<(string, object)>));
 						if ((int)val3.ErrorCode == 200373)
 						{
 							GenericPromptController.Instance.ShowPromptByCode("MowingRiskActivityNotOpenForReward");
 						}
 						else
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27437);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27425);
 						}
 					}
 					else
@@ -263,7 +263,7 @@ public class ActivityMowingRiskController : ActivityControllerBase
 				if (num != 0)
 				{
 					RiskHarvestSettleRequest val = RiskHarvestSettleRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29019, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15124, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -281,7 +281,7 @@ public class ActivityMowingRiskController : ActivityControllerBase
 				RiskHarvestSettleResponse val3 = (RiskHarvestSettleResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					Log.Instance.Error((ELogModule)234, (ELogAuthor)65, $"请求失败，退出请求结算：RequestRiskHarvestSettleRequest---{val3.ErrorCode}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)237, (ELogAuthor)65, $"请求失败，退出请求结算：RequestRiskHarvestSettleRequest---{val3.ErrorCode}", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			catch (Exception exception)
@@ -354,7 +354,7 @@ public class ActivityMowingRiskController : ActivityControllerBase
 					RiskHarvestStarRewardRequest val = RiskHarvestStarRewardRequest.Create();
 					val.Id = id;
 					val.Index = index;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22005, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16566, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -374,14 +374,14 @@ public class ActivityMowingRiskController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						Log.Instance.Error((ELogModule)234, (ELogAuthor)44, $"请求失败，阶段奖励：RequestRiskHarvestStarRewardRequest---{val3.ErrorCode}", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)237, (ELogAuthor)44, $"请求失败，阶段奖励：RequestRiskHarvestStarRewardRequest---{val3.ErrorCode}", default(ReadOnlySpan<(string, object)>));
 						if ((int)val3.ErrorCode == 200373)
 						{
 							GenericPromptController.Instance.ShowPromptByCode("MowingRiskActivityNotOpenForReward");
 						}
 						else
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17366);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29470);
 						}
 					}
 					else
@@ -630,22 +630,22 @@ public class ActivityMowingRiskController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25888, (Action<IMessage, CallbackStatus>)HandleRiskHarvestEndNotify);
-		Net.Instance.Register((ENotifyMessageId)18648, (Action<IMessage, CallbackStatus>)HandleRiskHarvestInstUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)21422, (Action<IMessage, CallbackStatus>)HandleRiskHarvestArtifactNotify);
-		Net.Instance.Register((ENotifyMessageId)28221, (Action<IMessage, CallbackStatus>)HandleRiskHarvestBuffUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)16190, (Action<IMessage, CallbackStatus>)HandleRiskHarvestBuffUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)18015, (Action<IMessage, CallbackStatus>)HandleRiskHarvestActivityUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23849, (Action<IMessage, CallbackStatus>)HandleRiskHarvestEndNotify);
+		Net.Instance.Register((ENotifyMessageId)20537, (Action<IMessage, CallbackStatus>)HandleRiskHarvestInstUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23777, (Action<IMessage, CallbackStatus>)HandleRiskHarvestArtifactNotify);
+		Net.Instance.Register((ENotifyMessageId)29013, (Action<IMessage, CallbackStatus>)HandleRiskHarvestBuffUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29992, (Action<IMessage, CallbackStatus>)HandleRiskHarvestBuffUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)17923, (Action<IMessage, CallbackStatus>)HandleRiskHarvestActivityUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25888);
-		Net.Instance.UnRegister((ENotifyMessageId)18648);
-		Net.Instance.UnRegister((ENotifyMessageId)21422);
-		Net.Instance.UnRegister((ENotifyMessageId)28221);
-		Net.Instance.UnRegister((ENotifyMessageId)16190);
-		Net.Instance.UnRegister((ENotifyMessageId)18015);
+		Net.Instance.UnRegister((ENotifyMessageId)23849);
+		Net.Instance.UnRegister((ENotifyMessageId)20537);
+		Net.Instance.UnRegister((ENotifyMessageId)23777);
+		Net.Instance.UnRegister((ENotifyMessageId)29013);
+		Net.Instance.UnRegister((ENotifyMessageId)29992);
+		Net.Instance.UnRegister((ENotifyMessageId)17923);
 	}
 
 	protected override void OnAddEvents()

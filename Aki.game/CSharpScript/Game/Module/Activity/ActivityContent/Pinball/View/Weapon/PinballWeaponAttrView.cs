@@ -69,7 +69,7 @@ public class PinballWeaponAttrView : UiPanelBase
 		Nullable pinballWeaponMainEntryConfigById = PinballConfig.Instance.GetPinballWeaponMainEntryConfigById(data.MainEntryId);
 		if (!pinballWeaponMainEntryConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "武器主词条配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)data.MainEntryId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "武器主词条配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)data.MainEntryId)));
 			return;
 		}
 		LguiUtil instance = LguiUtil.Instance;
@@ -81,7 +81,7 @@ public class PinballWeaponAttrView : UiPanelBase
 		Nullable pinballWeaponSubEntryConfigById = PinballConfig.Instance.GetPinballWeaponSubEntryConfigById(data.SubEntryId);
 		if (!pinballWeaponSubEntryConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "武器副词条配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)data.SubEntryId)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "武器副词条配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)data.SubEntryId)));
 			return;
 		}
 		LguiUtil instance2 = LguiUtil.Instance;

@@ -290,7 +290,7 @@ public class WaitEntityToLoadTask : IStaticVariableResetter
 		{
 			callback(eLoadResultType);
 		}
-		else
+		else if (!loadDone)
 		{
 			beginTimeoutCheck();
 		}

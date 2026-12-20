@@ -73,7 +73,7 @@ public class RoleGiftController : ActivityControllerBase
 					if (_003CconfigId_003E5__3 > 0)
 					{
 						val2.TaskId = _003CconfigId_003E5__3;
-						val = Net.Instance.CallAsync((ERequestMessageId)29332, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)27670, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -101,7 +101,7 @@ public class RoleGiftController : ActivityControllerBase
 					buffer3[0] = ("configId", _003CconfigId_003E5__3);
 					buffer3[1] = ("Proto_ErrorCode", val3.ErrorCode);
 					RoleGiftUtil.Error("RoleGiftRewardRequest 失败：错误码", buffer3);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)28753);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)22275);
 				}
 				else
 				{

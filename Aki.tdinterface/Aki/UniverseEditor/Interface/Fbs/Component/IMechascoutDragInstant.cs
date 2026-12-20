@@ -21,11 +21,6 @@ public struct IMechascoutDragInstant : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMechascoutDragInstant GetRootAsIMechascoutDragInstant(ByteBuffer _bb)
 	{
 		return GetRootAsIMechascoutDragInstant(_bb, default);
@@ -47,53 +42,5 @@ public struct IMechascoutDragInstant : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMechascoutDragInstant> CreateIMechascoutDragInstant(FlatBufferBuilder builder, EMechascoutDragType Type = EMechascoutDragType.Instant)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMechascoutDragInstant(builder);
-	}
-
-	public static void StartIMechascoutDragInstant(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMechascoutDragType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMechascoutDragInstant> EndIMechascoutDragInstant(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMechascoutDragInstant>(builder.EndTable());
-	}
-
-	public IMechascoutDragInstantT UnPack()
-	{
-		IMechascoutDragInstantT mechascoutDragInstantT = new IMechascoutDragInstantT();
-		UnPackTo(mechascoutDragInstantT);
-		return mechascoutDragInstantT;
-	}
-
-	public void UnPackTo(IMechascoutDragInstantT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMechascoutDragInstant> Pack(FlatBufferBuilder builder, IMechascoutDragInstantT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMechascoutDragInstant(builder, _o.Type);
 	}
 }

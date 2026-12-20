@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Character.BaseCharacter.Tools;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -164,7 +163,7 @@ public class TsAnimNotifyStateBulletDuration : TsAnimNotifyStateBase, IUnrealUOb
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Name", owner);
 				buffer[1] = ("location", owner.D_K2_GetActorLocation());
-				instance.Warn((ELogModule)72, (ELogAuthor)58, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)74, (ELogAuthor)58, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		TArray<string> bulletIdArray = BulletIds;
@@ -173,7 +172,7 @@ public class TsAnimNotifyStateBulletDuration : TsAnimNotifyStateBase, IUnrealUOb
 		{
 			return false;
 		}
-		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)owner));
+		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)owner));
 		if ((int)worldType != 2 && (int)worldType != 4)
 		{
 			return false;
@@ -188,7 +187,7 @@ public class TsAnimNotifyStateBulletDuration : TsAnimNotifyStateBase, IUnrealUOb
 			for (int j = 0; j < num3; j++)
 			{
 				AActor Ret = new AActor();
-				BPL_BulletPreview_C.ShowBulletPreview(pathName, new FName(bulletIdArray.Get(j)), owner, meshComp, (UObject?)(object)UObjectExtensions.GetWorld((UObject)(object)owner), ref Ret);
+				BPL_BulletPreview_C.ShowBulletPreview(pathName, new FName(bulletIdArray.Get(j)), owner, meshComp, (UObject?)(object)UObjectGlobals.GetWorld((UObject)(object)owner), ref Ret);
 				PreviewActor = Ret;
 				ArrayPreviewActor[j] = PreviewActor;
 				PreviewActor = null;
@@ -242,7 +241,7 @@ public class TsAnimNotifyStateBulletDuration : TsAnimNotifyStateBase, IUnrealUOb
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Name", owner);
 				buffer[1] = ("location", owner.D_K2_GetActorLocation());
-				instance.Warn((ELogModule)84, (ELogAuthor)6, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)86, (ELogAuthor)6, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		if (ArrayPreviewActor == null)

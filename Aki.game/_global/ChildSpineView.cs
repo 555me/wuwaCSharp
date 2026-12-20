@@ -33,7 +33,7 @@ public class ChildSpineView : UiPanelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("spineName", spineName);
 					buffer[1] = ("isLoop", isLoop);
-					instance.Info((ELogModule)124, (ELogAuthor)88, "SpecialTransitionView 播放Spine动画", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)127, (ELogAuthor)88, "SpecialTransitionView 播放Spine动画", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}

@@ -68,4 +68,6 @@ public class OpenSystemBoard_SetValue
 	public List<string>? MechascoutMindSpaceTextKeys;
 
 	public IDeliverItemProbeCollectiblesConfig? DeliverItemProbeCollectiblesConfig;
+
+	public INewspaperConfig? NewspaperConfig;
 }

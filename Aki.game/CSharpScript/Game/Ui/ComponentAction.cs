@@ -12,7 +12,7 @@ public class ComponentAction
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseMeAsync_003Ed__55 : IAsyncStateMachine
+	private struct _003CCloseMeAsync_003Ed__61 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -46,7 +46,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseMeAsync_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCloseMeAsync_003Ed__61>(ref val, ref this);
 						return;
 					}
 				}
@@ -89,7 +89,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateAsync_003Ed__47 : IAsyncStateMachine
+	private struct _003CCreateAsync_003Ed__53 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -154,7 +154,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateAsync_003Ed__47>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateAsync_003Ed__53>(ref val, ref this);
 						return;
 					}
 					goto IL_0112;
@@ -168,7 +168,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateAsync_003Ed__47>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CCreateAsync_003Ed__53>(ref val2, ref this);
 						return;
 					}
 					goto IL_0230;
@@ -236,7 +236,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDestroyAsync_003Ed__54 : IAsyncStateMachine
+	private struct _003CDestroyAsync_003Ed__60 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -285,7 +285,7 @@ public class ComponentAction
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDestroyAsync_003Ed__54>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDestroyAsync_003Ed__60>(ref val, ref this);
 							return;
 						}
 						goto IL_009c;
@@ -330,7 +330,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CDestroyAsyncImplement_003Ed__56 : IAsyncStateMachine
+	private struct _003CDestroyAsyncImplement_003Ed__62 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -390,7 +390,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDestroyAsyncImplement_003Ed__56>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDestroyAsyncImplement_003Ed__62>(ref val, ref this);
 						return;
 					}
 					goto IL_0089;
@@ -416,7 +416,7 @@ public class ComponentAction
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDestroyAsyncImplement_003Ed__56>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDestroyAsyncImplement_003Ed__62>(ref val2, ref this);
 							return;
 						}
 					}
@@ -443,7 +443,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDestroyAsyncImplement_003Ed__56>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDestroyAsyncImplement_003Ed__62>(ref val, ref this);
 						return;
 					}
 					goto IL_018c;
@@ -503,7 +503,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CExecuteCachedActions_003Ed__71 : IAsyncStateMachine
+	private struct _003CExecuteCachedActions_003Ed__77 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -608,7 +608,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteCachedActions_003Ed__71>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteCachedActions_003Ed__77>(ref val, ref this);
 						return;
 					}
 					goto IL_00c0;
@@ -618,7 +618,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteCachedActions_003Ed__71>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteCachedActions_003Ed__77>(ref val, ref this);
 						return;
 					}
 					goto IL_0125;
@@ -636,7 +636,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 3);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteCachedActions_003Ed__71>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteCachedActions_003Ed__77>(ref val, ref this);
 						return;
 					}
 					goto IL_01ec;
@@ -652,7 +652,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteCachedActions_003Ed__71>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CExecuteCachedActions_003Ed__77>(ref val, ref this);
 						return;
 					}
 					goto IL_018a;
@@ -698,7 +698,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHideAsync_003Ed__52 : IAsyncStateMachine
+	private struct _003CHideAsync_003Ed__58 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -710,16 +710,16 @@ public class ComponentAction
 
 		private void MoveNext()
 		{
-			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ComponentAction componentAction = _003C_003E4__this;
 			bool result;
@@ -731,23 +731,30 @@ public class ComponentAction
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0078;
+					goto IL_0087;
 				}
-				if (!componentAction.IsBusy)
+				if (componentAction.IsHideAndIdle)
 				{
-					val = componentAction.HideAsyncImplement().GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CHideAsync_003Ed__52>(ref val, ref this);
-						return;
-					}
-					goto IL_0078;
+					result = true;
 				}
-				result = componentAction.TryCacheAction(EActionCommandType.Hide);
+				else
+				{
+					if (!componentAction.IsBusy)
+					{
+						val = componentAction.HideAsyncImplement().GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CHideAsync_003Ed__58>(ref val, ref this);
+							return;
+						}
+						goto IL_0087;
+					}
+					result = componentAction.TryCacheAction(EActionCommandType.Hide);
+				}
 				goto end_IL_000e;
-				IL_0078:
+				IL_0087:
 				bool result2 = val.GetResult();
 				componentAction.ExecuteCachedActions();
 				result = result2;
@@ -784,7 +791,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHideAsyncImplement_003Ed__53 : IAsyncStateMachine
+	private struct _003CHideAsyncImplement_003Ed__59 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -840,7 +847,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHideAsyncImplement_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHideAsyncImplement_003Ed__59>(ref val, ref this);
 						return;
 					}
 					goto IL_0083;
@@ -855,7 +862,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHideAsyncImplement_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CHideAsyncImplement_003Ed__59>(ref val, ref this);
 						return;
 					}
 					goto IL_01a9;
@@ -911,7 +918,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnCreateAsyncImplement_003Ed__60 : IAsyncStateMachine
+	private struct _003COnCreateAsyncImplement_003Ed__66 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -942,7 +949,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnCreateAsyncImplement_003Ed__60>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnCreateAsyncImplement_003Ed__66>(ref val, ref this);
 						return;
 					}
 				}
@@ -985,7 +992,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowAsync_003Ed__50 : IAsyncStateMachine
+	private struct _003CShowAsync_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -997,16 +1004,16 @@ public class ComponentAction
 
 		private void MoveNext()
 		{
-			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ComponentAction componentAction = _003C_003E4__this;
 			bool result;
@@ -1018,23 +1025,30 @@ public class ComponentAction
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0078;
+					goto IL_0087;
 				}
-				if (!componentAction.IsBusy)
+				if (componentAction.IsShowAndIdle)
 				{
-					val = componentAction.ShowAsyncImplement().GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowAsync_003Ed__50>(ref val, ref this);
-						return;
-					}
-					goto IL_0078;
+					result = true;
 				}
-				result = componentAction.TryCacheAction(EActionCommandType.Show);
+				else
+				{
+					if (!componentAction.IsBusy)
+					{
+						val = componentAction.ShowAsyncImplement().GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowAsync_003Ed__56>(ref val, ref this);
+							return;
+						}
+						goto IL_0087;
+					}
+					result = componentAction.TryCacheAction(EActionCommandType.Show);
+				}
 				goto end_IL_000e;
-				IL_0078:
+				IL_0087:
 				bool result2 = val.GetResult();
 				componentAction.ExecuteCachedActions();
 				result = result2;
@@ -1071,7 +1085,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowAsyncImplement_003Ed__51 : IAsyncStateMachine
+	private struct _003CShowAsyncImplement_003Ed__57 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1127,7 +1141,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowAsyncImplement_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowAsyncImplement_003Ed__57>(ref val, ref this);
 						return;
 					}
 					goto IL_0083;
@@ -1142,7 +1156,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowAsyncImplement_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowAsyncImplement_003Ed__57>(ref val, ref this);
 						return;
 					}
 					goto IL_01a9;
@@ -1199,7 +1213,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CStartAsync_003Ed__48 : IAsyncStateMachine
+	private struct _003CStartAsync_003Ed__54 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1241,7 +1255,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartAsync_003Ed__48>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CStartAsync_003Ed__54>(ref val, ref this);
 						return;
 					}
 					goto IL_0078;
@@ -1285,7 +1299,7 @@ public class ComponentAction
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CStartAsyncImplement_003Ed__49 : IAsyncStateMachine
+	private struct _003CStartAsyncImplement_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1347,7 +1361,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartAsyncImplement_003Ed__49>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartAsyncImplement_003Ed__55>(ref val, ref this);
 						return;
 					}
 					goto IL_0112;
@@ -1362,7 +1376,7 @@ public class ComponentAction
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartAsyncImplement_003Ed__49>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartAsyncImplement_003Ed__55>(ref val, ref this);
 						return;
 					}
 					goto IL_022d;
@@ -1534,6 +1548,32 @@ public class ComponentAction
 		}
 	}
 
+	private bool HasPendingAction => ActionLinkedList.GetHeadNextNode() != null;
+
+	private bool IsShowAndIdle
+	{
+		get
+		{
+			if (IsShow && !IsBusy)
+			{
+				return !HasPendingAction;
+			}
+			return false;
+		}
+	}
+
+	private bool IsHideAndIdle
+	{
+		get
+		{
+			if (IsHide && !IsBusy)
+			{
+				return !HasPendingAction;
+			}
+			return false;
+		}
+	}
+
 	public bool IsPendingDestroy
 	{
 		get
@@ -1561,150 +1601,155 @@ public class ComponentAction
 		ComponentActionId.Instance.SelfIncrementId = id;
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateAsync_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CCreateAsync_003Ed__53))]
 	public UniTask<bool> CreateAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateAsync_003Ed__47 obj = default;
+		_003CCreateAsync_003Ed__53 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateAsync_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateAsync_003Ed__53>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CStartAsync_003Ed__48))]
+	[AsyncStateMachine(typeof(_003CStartAsync_003Ed__54))]
 	public UniTask<bool> StartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CStartAsync_003Ed__48 obj = default;
+		_003CStartAsync_003Ed__54 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CStartAsync_003Ed__48>(ref obj);
+		obj._003C_003Et__builder.Start<_003CStartAsync_003Ed__54>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CStartAsyncImplement_003Ed__49))]
+	[AsyncStateMachine(typeof(_003CStartAsyncImplement_003Ed__55))]
 	private UniTask<bool> StartAsyncImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CStartAsyncImplement_003Ed__49 obj = default;
+		_003CStartAsyncImplement_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CStartAsyncImplement_003Ed__49>(ref obj);
+		obj._003C_003Et__builder.Start<_003CStartAsyncImplement_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CShowAsync_003Ed__50))]
+	[AsyncStateMachine(typeof(_003CShowAsync_003Ed__56))]
 	public UniTask<bool> ShowAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowAsync_003Ed__50 obj = default;
+		_003CShowAsync_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowAsync_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowAsync_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CShowAsyncImplement_003Ed__51))]
+	[AsyncStateMachine(typeof(_003CShowAsyncImplement_003Ed__57))]
 	private UniTask<bool> ShowAsyncImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowAsyncImplement_003Ed__51 obj = default;
+		_003CShowAsyncImplement_003Ed__57 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowAsyncImplement_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowAsyncImplement_003Ed__57>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CHideAsync_003Ed__52))]
+	[AsyncStateMachine(typeof(_003CHideAsync_003Ed__58))]
 	public UniTask<bool> HideAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHideAsync_003Ed__52 obj = default;
+		_003CHideAsync_003Ed__58 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHideAsync_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHideAsync_003Ed__58>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CHideAsyncImplement_003Ed__53))]
+	[AsyncStateMachine(typeof(_003CHideAsyncImplement_003Ed__59))]
 	private UniTask<bool> HideAsyncImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CHideAsyncImplement_003Ed__53 obj = default;
+		_003CHideAsyncImplement_003Ed__59 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHideAsyncImplement_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHideAsyncImplement_003Ed__59>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDestroyAsync_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CDestroyAsync_003Ed__60))]
 	public UniTask<bool> DestroyAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CDestroyAsync_003Ed__54 obj = default;
+		_003CDestroyAsync_003Ed__60 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDestroyAsync_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDestroyAsync_003Ed__60>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseMeAsync_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CCloseMeAsync_003Ed__61))]
 	public virtual UniTask<bool> CloseMeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseMeAsync_003Ed__55 obj = default;
+		_003CCloseMeAsync_003Ed__61 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseMeAsync_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseMeAsync_003Ed__61>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CDestroyAsyncImplement_003Ed__56))]
+	[AsyncStateMachine(typeof(_003CDestroyAsyncImplement_003Ed__62))]
 	private UniTask<bool> DestroyAsyncImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CDestroyAsyncImplement_003Ed__56 obj = default;
+		_003CDestroyAsyncImplement_003Ed__62 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CDestroyAsyncImplement_003Ed__56>(ref obj);
+		obj._003C_003Et__builder.Start<_003CDestroyAsyncImplement_003Ed__62>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void Show(Action? callback = null)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		if (IsShowAndIdle)
+		{
+			callback?.Invoke();
+			return;
+		}
 		UniTaskExtensions.ContinueWith<bool>(ShowAsync(), (Action<bool>)((bool task) =>
 		{
 			callback?.Invoke();
@@ -1713,8 +1758,13 @@ public class ComponentAction
 
 	public void Hide(Action? callback = null)
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		if (IsHideAndIdle)
+		{
+			callback?.Invoke();
+			return;
+		}
 		UniTaskExtensions.ContinueWith<bool>(HideAsync(), (Action<bool>)((bool task) =>
 		{
 			callback?.Invoke();
@@ -1731,16 +1781,16 @@ public class ComponentAction
 		}));
 	}
 
-	[AsyncStateMachine(typeof(_003COnCreateAsyncImplement_003Ed__60))]
+	[AsyncStateMachine(typeof(_003COnCreateAsyncImplement_003Ed__66))]
 	protected virtual UniTask<bool> OnCreateAsyncImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003COnCreateAsyncImplement_003Ed__60 obj = default;
+		_003COnCreateAsyncImplement_003Ed__66 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnCreateAsyncImplement_003Ed__60>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnCreateAsyncImplement_003Ed__66>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1849,17 +1899,17 @@ public class ComponentAction
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CExecuteCachedActions_003Ed__71))]
+	[AsyncStateMachine(typeof(_003CExecuteCachedActions_003Ed__77))]
 	private UniTask ExecuteCachedActions()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CExecuteCachedActions_003Ed__71 obj = default;
+		_003CExecuteCachedActions_003Ed__77 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CExecuteCachedActions_003Ed__71>(ref obj);
+		obj._003C_003Et__builder.Start<_003CExecuteCachedActions_003Ed__77>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

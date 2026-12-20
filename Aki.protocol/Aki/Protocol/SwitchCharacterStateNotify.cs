@@ -11,19 +11,19 @@ public sealed class SwitchCharacterStateNotify : IMessage<SwitchCharacterStateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 4;
+	public const int CombatCommonFieldNumber = 15;
 
 	private CombatCommon combatCommon_;
 
-	public const int IdFieldNumber = 15;
+	public const int IdFieldNumber = 10;
 
 	private long id_;
 
-	public const int OldStateFieldNumber = 14;
+	public const int OldStateFieldNumber = 1;
 
 	private EntityState oldState_;
 
-	public const int NewStateFieldNumber = 6;
+	public const int NewStateFieldNumber = 14;
 
 	private EntityState newState_;
 
@@ -205,25 +205,25 @@ public sealed class SwitchCharacterStateNotify : IMessage<SwitchCharacterStateNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (combatCommon_ != null)
-		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)CombatCommon);
-		}
-		if (NewState != EntityState.Default)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)NewState);
-		}
 		if (OldState != EntityState.Default)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)OldState);
 		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(Id);
+		}
+		if (NewState != EntityState.Default)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)NewState);
+		}
+		if (combatCommon_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class SwitchCharacterStateNotify : IMessage<SwitchCharacterStateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 8u:
+				OldState = (EntityState)input.ReadEnum();
+				break;
+			case 80u:
+				Id = input.ReadInt64();
+				break;
+			case 112u:
+				NewState = (EntityState)input.ReadEnum();
+				break;
+			case 122u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
-				break;
-			case 48u:
-				NewState = (EntityState)input.ReadEnum();
-				break;
-			case 112u:
-				OldState = (EntityState)input.ReadEnum();
-				break;
-			case 120u:
-				Id = input.ReadInt64();
 				break;
 			}
 		}

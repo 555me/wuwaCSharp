@@ -53,5 +53,5 @@ public enum EEditorCommand
 	CheckOutActor,
 	ShowUserDefinedEnum,
 	ReportAiMerge,
-	SetObjectField
+	ApplyHostedEditorData
 }

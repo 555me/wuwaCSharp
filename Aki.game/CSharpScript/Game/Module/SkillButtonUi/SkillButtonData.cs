@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using Aki.Config;
 using Aki.Protocol;
@@ -129,6 +128,8 @@ public class SkillButtonData : ISkillButtonData
 	private CharacterHoldingHandsComponent? HoldingHandsComponent;
 
 	private double LongPressTime;
+
+	protected bool IsMechaEntity;
 
 	private bool IsConfigShowLongPress;
 
@@ -523,6 +524,7 @@ public class SkillButtonData : ISkillButtonData
 		VisionComponent = ((Entity)entity).GetComponent<CharacterVisionComponent>();
 		VehicleComponent = ((Entity)entity).GetComponent<CharacterDriveVehicleComponent>();
 		HoldingHandsComponent = ((Entity)entity).GetComponent<CharacterHoldingHandsComponent>();
+		IsMechaEntity = CreatureDataComponent?.IsMecha() ?? false;
 		InitCustomHandle();
 		InitVehicleHandle();
 		RefreshTag();
@@ -603,6 +605,7 @@ public class SkillButtonData : ISkillButtonData
 		SkillIconTagId = 0;
 		IsButtonDisappear = false;
 		ButtonDisappearIconPath = null;
+		IsMechaEntity = false;
 	}
 
 	private void InitAttributeId(OneOf<SkillButton, SkillCommonButton, SkillFollowerButton, SkillVehicleButton> config)
@@ -1412,7 +1415,22 @@ public class SkillButtonData : ISkillButtonData
 			val = ConfigVehicle.Value;
 			return val.ActionName;
 		}
-		return GetActionType().Name;
+		EInputAction actionType = GetActionType();
+		string currentInputDataActionName = GetCurrentInputDataActionName(actionType);
+		if (!string.IsNullOrEmpty(currentInputDataActionName))
+		{
+			return currentInputDataActionName;
+		}
+		return actionType.Name;
+	}
+
+	private string? GetCurrentInputDataActionName(EInputAction inputAction)
+	{
+		if (!IsMechaEntity && ConfigType != ESkillButtonConfigType.Follower)
+		{
+			return null;
+		}
+		return InputModel.Instance.GetCurrentInputData()?.GetActionNameByInputAction(inputAction);
 	}
 
 	public ESkillButtonType GetButtonType()
@@ -1452,6 +1470,11 @@ public class SkillButtonData : ISkillButtonData
 
 	public string? GetActionName()
 	{
+		string currentInputDataActionName = GetCurrentInputDataActionName(ActionType);
+		if (!string.IsNullOrEmpty(currentInputDataActionName))
+		{
+			return currentInputDataActionName;
+		}
 		return ActionName;
 	}
 
@@ -1720,11 +1743,11 @@ public class SkillButtonData : ISkillButtonData
 
 	private void RefreshBattlePhantomSkillId(bool hasSkillIdTag)
 	{
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		if (ActionType != EInputAction.幻象2 || (!ConfigRole.HasValue && !ConfigCommon.HasValue))
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		if (ActionType != EInputAction.幻象2 || (!ConfigRole.HasValue && !ConfigCommon.HasValue) || IsMechaEntity)
 		{
 			return;
 		}
@@ -1732,17 +1755,25 @@ public class SkillButtonData : ISkillButtonData
 		num = ((!GameplayTagComponent.HasTag(SkillButtonDataConstants.controlVisionTagId)) ? (VisionComponent?.GetVisionId() ?? 0) : (VisionComponent?.GetVisionControlSkillId() ?? 0));
 		if (num != 0)
 		{
+			int? num2 = null;
+			string skillTexturePath = null;
+			bool flag = false;
 			Nullable phantomSkillBySkillId = PhantomBattleConfig.Instance.GetPhantomSkillBySkillId(num);
 			if (phantomSkillBySkillId.HasValue)
 			{
-				PhantomSkill value;
+				flag = true;
+				PhantomSkill value = phantomSkillBySkillId.Value;
+				num2 = value.SkillGroupId;
+				value = phantomSkillBySkillId.Value;
+				skillTexturePath = value.BattleViewIcon;
+			}
+			if (flag)
+			{
 				if (!hasSkillIdTag)
 				{
-					value = phantomSkillBySkillId.Value;
-					SkillId = value.SkillGroupId;
+					SkillId = num2.Value;
 				}
-				value = phantomSkillBySkillId.Value;
-				SkillTexturePath = value.BattleViewIcon;
+				SkillTexturePath = skillTexturePath;
 				SkillIconName = null;
 				IsVisionEnableInAir = PhantomUtil.GetVisionData(num)?.空中能否释放 ?? true;
 				return;
@@ -2068,6 +2099,12 @@ public class SkillButtonData : ISkillButtonData
 			DisableReason = 3;
 			return;
 		}
+		if (IsVehicleIntegrationSkill() && !RouletteModel.Instance.LastUsableVehicleIsCurrentAreaPermittedVehicle)
+		{
+			IsEnableInternal = false;
+			DisableReason = 12;
+			return;
+		}
 		CharacterDriveVehicleComponent? vehicleComponent = VehicleComponent;
 		if (vehicleComponent != null && vehicleComponent.IsOnVehicle)
 		{
@@ -2077,7 +2114,7 @@ public class SkillButtonData : ISkillButtonData
 				CharacterDriveVehicleComponent? vehicleComponent3 = VehicleComponent;
 				if (vehicleComponent3 == null || !vehicleComponent3.IsVehicleType((EVehicleType)1))
 				{
-					goto IL_0228;
+					goto IL_024c;
 				}
 			}
 			if (ActionType == EInputAction.幻象1)
@@ -2109,8 +2146,8 @@ public class SkillButtonData : ISkillButtonData
 				}
 			}
 		}
-		goto IL_0228;
-		IL_0228:
+		goto IL_024c;
+		IL_024c:
 		foreach (int disableTagId in DisableTagIds)
 		{
 			if (ContainTagId(disableTagId))
@@ -2623,6 +2660,17 @@ public class SkillButtonData : ISkillButtonData
 		}
 	}
 
+	public void RefreshCustomHandleByType(ESkillButtonCustomHandle type)
+	{
+		foreach (SkillButtonCustomHandleBase customHandle in CustomHandleList)
+		{
+			if (customHandle.HandleType == type)
+			{
+				customHandle.Refresh();
+			}
+		}
+	}
+
 	private void InitCustomHandleById(int id)
 	{
 		SkillButtonCustomHandleBase skillButtonCustomHandleById = SkillButtonCustomHandleFactory.GetSkillButtonCustomHandleById(id);
@@ -2715,7 +2763,15 @@ public class SkillButtonData : ISkillButtonData
 			break;
 		}
 		case ESkillButtonType.技能1:
+		{
 			if (HoldingHandsComponent != null && HoldingHandsComponent.GetRoleState() != EHoldingHandsRoleState.None)
+			{
+				IsShowLongPressInternal = true;
+				RefreshLongPressDuration();
+				break;
+			}
+			CharacterInputComponent? inputComponent = InputComponent;
+			if (inputComponent != null && inputComponent.IsPlayerAiExitButton(ButtonType, ActionType))
 			{
 				IsShowLongPressInternal = true;
 				RefreshLongPressDuration();
@@ -2725,6 +2781,7 @@ public class SkillButtonData : ISkillButtonData
 				IsShowLongPressInternal = false;
 			}
 			break;
+		}
 		default:
 			IsShowLongPressInternal = false;
 			break;
@@ -2769,6 +2826,11 @@ public class SkillButtonData : ISkillButtonData
 			{
 				LongPressDuration = longPressDuration;
 			}
+		}
+		CharacterInputComponent? inputComponent = InputComponent;
+		if (inputComponent != null && inputComponent.IsPlayerAiExitButton(ButtonType, ActionType))
+		{
+			LongPressDuration = InputComponent.PlayerAiExitPressedTime;
 		}
 	}
 
@@ -2835,7 +2897,9 @@ public class SkillButtonData : ISkillButtonData
 		}
 		bool num = val != null && val.GetComponent<VehicleInputComponent>()?.IsHoldingAction(ActionType) == true;
 		bool flag = HoldingHandsComponent?.IsHoldingAction(ActionType) ?? false;
-		return num | flag;
+		CharacterInputComponent? inputComponent = InputComponent;
+		bool flag2 = inputComponent != null && inputComponent.IsPlayerAiExitPressed && InputComponent.IsPlayerAiExitButton(ButtonType, ActionType);
+		return num | flag | flag2;
 	}
 
 	public bool HasConfigFollower()
@@ -2853,6 +2917,15 @@ public class SkillButtonData : ISkillButtonData
 		return SkillIdTagId != 0;
 	}
 
+	public bool IsVehicleIntegrationSkill()
+	{
+		if (ButtonType == ESkillButtonType.幻象1 && ActionType == EInputAction.幻象1 && (SkillIdTagId == 0 || SkillIdTagId == GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"]))
+		{
+			return RouletteModel.Instance.CurrentExploreSkillId == 7013;
+		}
+		return false;
+	}
+
 	public List<EInputAction>? GetValidSharedHoldRingFxActions()
 	{
 		EInputAction[] sharedHoldRingFxActions = SharedHoldRingFxActions;
@@ -2864,7 +2937,7 @@ public class SkillButtonData : ISkillButtonData
 		IReadOnlyList<int> buttonTypeList = SkillButtonUiModel.Instance.GetButtonTypeList();
 		for (int i = 1; i < sharedHoldRingFxActions.Length; i++)
 		{
-			if (Array.IndexOf(buttonTypeList.ToArray(), (byte)sharedHoldRingFxActions[i]) < 0)
+			if (Array.IndexOf(NoLinq.ToArray<int>((IEnumerable<int>)buttonTypeList), (byte)sharedHoldRingFxActions[i]) < 0)
 			{
 				list.Add(sharedHoldRingFxActions[i]);
 			}

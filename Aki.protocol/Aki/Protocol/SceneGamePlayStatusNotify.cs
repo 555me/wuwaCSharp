@@ -11,11 +11,11 @@ public sealed class SceneGamePlayStatusNotify : IMessage<SceneGamePlayStatusNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GamePlayIdFieldNumber = 6;
+	public const int GamePlayIdFieldNumber = 7;
 
 	private int gamePlayId_;
 
-	public const int StatusFieldNumber = 5;
+	public const int StatusFieldNumber = 11;
 
 	private int status_;
 
@@ -151,15 +151,15 @@ public sealed class SceneGamePlayStatusNotify : IMessage<SceneGamePlayStatusNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Status != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(Status);
-		}
 		if (GamePlayId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(GamePlayId);
+		}
+		if (Status != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(Status);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class SceneGamePlayStatusNotify : IMessage<SceneGamePlayStatusNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				Status = input.ReadInt32();
-				break;
-			case 48u:
+			case 56u:
 				GamePlayId = input.ReadInt32();
+				break;
+			case 88u:
+				Status = input.ReadInt32();
 				break;
 			}
 		}

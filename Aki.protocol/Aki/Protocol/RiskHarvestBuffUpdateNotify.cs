@@ -13,7 +13,7 @@ public sealed class RiskHarvestBuffUpdateNotify : IMessage<RiskHarvestBuffUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ArtifactInfoFieldNumber = 14;
+	public const int ArtifactInfoFieldNumber = 15;
 
 	private RiskHarvestInstArtifactInfo artifactInfo_;
 
@@ -23,9 +23,9 @@ public sealed class RiskHarvestBuffUpdateNotify : IMessage<RiskHarvestBuffUpdate
 
 	private readonly RepeatedField<int> addBuffGroups_ = new RepeatedField<int>();
 
-	public const int RemoveBuffGroupsFieldNumber = 6;
+	public const int RemoveBuffGroupsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_removeBuffGroups_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_removeBuffGroups_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> removeBuffGroups_ = new RepeatedField<int>();
 
@@ -158,11 +158,11 @@ public sealed class RiskHarvestBuffUpdateNotify : IMessage<RiskHarvestBuffUpdate
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		removeBuffGroups_.WriteTo(ref output, _repeated_removeBuffGroups_codec);
 		addBuffGroups_.WriteTo(ref output, _repeated_addBuffGroups_codec);
+		removeBuffGroups_.WriteTo(ref output, _repeated_removeBuffGroups_codec);
 		if (artifactInfo_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)ArtifactInfo);
 		}
 		if (_unknownFields != null)
@@ -229,15 +229,15 @@ public sealed class RiskHarvestBuffUpdateNotify : IMessage<RiskHarvestBuffUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-			case 50u:
-				removeBuffGroups_.AddEntriesFrom(ref input, _repeated_removeBuffGroups_codec);
-				break;
 			case 80u:
 			case 82u:
 				addBuffGroups_.AddEntriesFrom(ref input, _repeated_addBuffGroups_codec);
 				break;
-			case 114u:
+			case 96u:
+			case 98u:
+				removeBuffGroups_.AddEntriesFrom(ref input, _repeated_removeBuffGroups_codec);
+				break;
+			case 122u:
 				if (artifactInfo_ == null)
 				{
 					ArtifactInfo = new RiskHarvestInstArtifactInfo();

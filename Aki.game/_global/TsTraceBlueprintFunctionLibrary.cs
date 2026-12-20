@@ -214,13 +214,11 @@ public class TsTraceBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStati
 	{
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		TArray<TEnumAsByte<EObjectTypeQuery>> objectTypes = new TArray<TEnumAsByte<EObjectTypeQuery>>((nint)(&__Params->objectTypes), true, true);
 		__Params->__Result = SphereDetect(__Params->radius, __Params->start, __Params->end, ref objectTypes, __Params->isSingle, __Params->debugDraw);
 		if (objectTypes != null)
 		{
-			((UnrealProxyObject)objectTypes).CopyTo((nint)(&__Params->objectTypes), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)objectTypes).CopyTo((nint)(&__Params->objectTypes));
 		}
 	}
 
@@ -229,13 +227,11 @@ public class TsTraceBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStati
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		TArray<TEnumAsByte<EObjectTypeQuery>> objectTypes = new TArray<TEnumAsByte<EObjectTypeQuery>>((nint)(&__Params->objectTypes), true, true);
 		__Params->__Result = BoxDetect(__Params->halfSize, __Params->start, __Params->end, ref objectTypes, __Params->isSingle, __Params->debugDraw);
 		if (objectTypes != null)
 		{
-			((UnrealProxyObject)objectTypes).CopyTo((nint)(&__Params->objectTypes), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)objectTypes).CopyTo((nint)(&__Params->objectTypes));
 		}
 	}
 }

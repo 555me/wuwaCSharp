@@ -132,7 +132,7 @@ public class MonsterGroupEcologyController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("GroupEntityId", groupEntityId);
 			buffer[1] = ("PbDataId", pbDataId);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Ecology] 注册的PbDataId不在群组配置中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Ecology] 注册的PbDataId不在群组配置中", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		EntityIdToGroupId[((ObjectBase)entity).Id] = groupEntityId;

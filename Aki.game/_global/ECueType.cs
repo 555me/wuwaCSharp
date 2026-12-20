@@ -42,5 +42,7 @@ public enum ECueType
 	RoverlikeQSkill,
 	ArcRope,
 	Fall,
-	TrailChain
+	TrailChain,
+	MechaRangedCollect,
+	MechaHookInteract
 }

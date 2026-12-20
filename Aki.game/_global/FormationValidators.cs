@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Aki.Protocol.Summon;
 using CSharpScript.Game.Module.GenericPrompt;
+using CSharpScript.Game.NewWorld.Character.Role.Mecha.Utils;
 
 public static class FormationValidators
 {
@@ -24,10 +25,11 @@ public static class FormationValidators
 	};
 
 	[StaticVariableRuleIgnore]
-	public static readonly FormationRuleChain CanOpenFormationViewChain = new FormationRuleChain(new Func<TRuleResult>[19]
+	public static readonly FormationRuleChain CanOpenFormationViewChain = new FormationRuleChain(new Func<TRuleResult>[21]
 	{
-		RuleFunctionOpen, RuleNotLockByBehaviorTree, RuleNotPhantomTeam, RuleEntityValid, RuleTeamNotDead, RuleTagComponentExists, RuleBuffComponentExists, RuleNotOnVehicle, RuleNotInRoleTrial, RuleNotInWater,
-		RuleNotDrowning, RuleNotInAir, RuleNotInFight, RuleNotClimbing, RuleNotPhantomTransformedInAir, RuleCanSwitchRole, RuleNotInElevator, RuleNotWalkingOnWater, RuleInBattleGroup
+		RuleFunctionOpen, RuleNotLockByBehaviorTree, RuleNotPhantomTeam, RuleEntityValid, RuleTeamNotDead, RuleTagComponentExists, RuleBuffComponentExists, RuleNotOnVehicle, RuleNotOnMecha, RuleNotInRoleTrial,
+		RuleNotInWater, RuleNotInBattleBubble, RuleNotDrowning, RuleNotInAir, RuleNotInFight, RuleNotClimbing, RuleNotPhantomTransformedInAir, RuleCanSwitchRole, RuleNotInElevator, RuleNotWalkingOnWater,
+		RuleInBattleGroup
 	});
 
 	[StaticVariableRuleIgnore]
@@ -98,6 +100,14 @@ public static class FormationValidators
 			}
 		},
 		{
+			EOpenViewBlockReason.OnMecha,
+			new IBlockReasonEffect
+			{
+				LogMessage = "打开编队按钮时,当前主控为机甲",
+				TipsId = "EditBattleTeamForbitState"
+			}
+		},
+		{
 			EOpenViewBlockReason.InRoleTrial,
 			new IBlockReasonEffect
 			{
@@ -111,6 +121,14 @@ public static class FormationValidators
 			new IBlockReasonEffect
 			{
 				LogMessage = "打开编队按钮时,当前角色正在水中",
+				TipsId = "EditBattleTeamForbitState"
+			}
+		},
+		{
+			EOpenViewBlockReason.InBattleBubble,
+			new IBlockReasonEffect
+			{
+				LogMessage = "打开编队按钮时,当前角色处于水下战斗区域内部",
 				TipsId = "EditBattleTeamForbitState"
 			}
 		},
@@ -320,6 +338,15 @@ public static class FormationValidators
 		return Fail(EOpenViewBlockReason.OnVehicle);
 	}
 
+	private static TRuleResult RuleNotOnMecha()
+	{
+		if (!MechaFunctionUtils.CurrentIsOnMecha())
+		{
+			return Pass;
+		}
+		return Fail(EOpenViewBlockReason.OnMecha);
+	}
+
 	private static TRuleResult RuleNotInRoleTrial()
 	{
 		if (!RoleController.Instance.IsInRoleTrial())
@@ -336,6 +363,15 @@ public static class FormationValidators
 			return Pass;
 		}
 		return Fail(EOpenViewBlockReason.InWater);
+	}
+
+	private static TRuleResult RuleNotInBattleBubble()
+	{
+		if (!HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.水下战斗区域开启.处于区域内部"]))
+		{
+			return Pass;
+		}
+		return Fail(EOpenViewBlockReason.InBattleBubble);
 	}
 
 	private static TRuleResult RuleNotDrowning()

@@ -69,7 +69,7 @@ public class AttackCapability : CapabilityBase
 				buffer[0] = ("attackerId", attackCapability.Role.Id);
 				buffer[1] = ("type", attackCapability.RoleType);
 				buffer[2] = ("animationsNum", roleAttackAnimations.Count);
-				instance.Warn((ELogModule)348, (ELogAuthor)19, "攻击动画未找到", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)351, (ELogAuthor)19, "攻击动画未找到", (ReadOnlySpan<(string, object)>)buffer);
 				goto end_IL_000e;
 				IL_00da:
 				try
@@ -217,7 +217,7 @@ public class AttackCapability : CapabilityBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("montage", montage);
 			buffer[1] = ("raw", num3);
-			instance.Warn((ELogModule)348, (ELogAuthor)19, "攻击 RM scale 超出安全区间，已 clamp", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)351, (ELogAuthor)19, "攻击 RM scale 超出安全区间，已 clamp", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return Math.Min(5f, Math.Max(0.1f, num3));
 	}

@@ -13,9 +13,9 @@ public sealed class NewJourneyResponse : IMessage<NewJourneyResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NewJourneyTaskFieldNumber = 1;
+	public const int NewJourneyTaskFieldNumber = 9;
 
-	private static readonly FieldCodec<NewJourneyTask> _repeated_newJourneyTask_codec = FieldCodec.ForMessage<NewJourneyTask>(10u, Aki.Protocol.NewJourneyTask.Parser);
+	private static readonly FieldCodec<NewJourneyTask> _repeated_newJourneyTask_codec = FieldCodec.ForMessage<NewJourneyTask>(74u, Aki.Protocol.NewJourneyTask.Parser);
 
 	private readonly RepeatedField<NewJourneyTask> newJourneyTask_ = new RepeatedField<NewJourneyTask>();
 
@@ -160,7 +160,7 @@ public sealed class NewJourneyResponse : IMessage<NewJourneyResponse>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

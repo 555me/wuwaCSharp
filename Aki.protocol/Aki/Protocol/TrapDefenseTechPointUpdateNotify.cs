@@ -11,19 +11,19 @@ public sealed class TrapDefenseTechPointUpdateNotify : IMessage<TrapDefenseTechP
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TotalTechPointFieldNumber = 6;
+	public const int TotalTechPointFieldNumber = 15;
 
 	private int totalTechPoint_;
 
-	public const int LeftTechPointFieldNumber = 14;
+	public const int LeftTechPointFieldNumber = 8;
 
 	private int leftTechPoint_;
 
-	public const int LeftLevelUpPointFieldNumber = 9;
+	public const int LeftLevelUpPointFieldNumber = 2;
 
 	private int leftLevelUpPoint_;
 
-	public const int TotalLevelUpPointFieldNumber = 1;
+	public const int TotalLevelUpPointFieldNumber = 14;
 
 	private int totalLevelUpPoint_;
 
@@ -205,25 +205,25 @@ public sealed class TrapDefenseTechPointUpdateNotify : IMessage<TrapDefenseTechP
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TotalLevelUpPoint != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(TotalLevelUpPoint);
-		}
-		if (TotalTechPoint != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(TotalTechPoint);
-		}
 		if (LeftLevelUpPoint != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(LeftLevelUpPoint);
 		}
 		if (LeftTechPoint != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(LeftTechPoint);
+		}
+		if (TotalLevelUpPoint != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(TotalLevelUpPoint);
+		}
+		if (TotalTechPoint != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(TotalTechPoint);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class TrapDefenseTechPointUpdateNotify : IMessage<TrapDefenseTechP
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				TotalLevelUpPoint = input.ReadInt32();
-				break;
-			case 48u:
-				TotalTechPoint = input.ReadInt32();
-				break;
-			case 72u:
+			case 16u:
 				LeftLevelUpPoint = input.ReadInt32();
 				break;
-			case 112u:
+			case 64u:
 				LeftTechPoint = input.ReadInt32();
+				break;
+			case 112u:
+				TotalLevelUpPoint = input.ReadInt32();
+				break;
+			case 120u:
+				TotalTechPoint = input.ReadInt32();
 				break;
 			}
 		}

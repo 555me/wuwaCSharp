@@ -297,7 +297,7 @@ public abstract class DangoBrawlViewItemBase : DangoBrawlItemViewBase, IDangoBra
 						buffer[0] = ("uid", dangoBrawlViewItemBase.MyUid);
 						buffer[1] = ("coinText", num3);
 						buffer[2] = ("damageTextId", num5);
-						instance.Warn((ELogModule)345, (ELogAuthor)107, "[ViewItemBase.PlayGiveCoinFx] 金币飘字 id 未解析到(<=0)，跳过飘字", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)348, (ELogAuthor)107, "[ViewItemBase.PlayGiveCoinFx] 金币飘字 id 未解析到(<=0)，跳过飘字", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{
@@ -315,7 +315,7 @@ public abstract class DangoBrawlViewItemBase : DangoBrawlItemViewBase, IDangoBra
 							}
 							goto IL_0209;
 						}
-						Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[ViewItemBase.PlayGiveCoinFx] RootItem 无效，跳过飘字", new ReadOnlySpan<(string, object)>(("uid", (object)dangoBrawlViewItemBase.MyUid)));
+						Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[ViewItemBase.PlayGiveCoinFx] RootItem 无效，跳过飘字", new ReadOnlySpan<(string, object)>(("uid", (object)dangoBrawlViewItemBase.MyUid)));
 					}
 					goto end_IL_0042;
 					IL_0209:

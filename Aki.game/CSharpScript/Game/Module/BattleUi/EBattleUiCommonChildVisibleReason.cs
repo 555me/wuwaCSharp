@@ -8,5 +8,6 @@ public enum EBattleUiCommonChildVisibleReason
 	SurvivorsRogue,
 	MotorcycleArrowBattle,
 	PinballBattle,
-	Kurotato
+	Kurotato,
+	DarkTide
 }

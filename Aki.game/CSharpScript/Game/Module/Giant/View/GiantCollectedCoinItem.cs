@@ -8,11 +8,11 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Giant.View;
 
-public class GiantCollectedCoinItem : UiPanelBase, IGridProxy<IGiantCollectedCoinData>
+public class GiantCollectedCoinItem : UiPanelBase, IGridProxy<IGiantCollectedCoinData>, IGridProxy
 {
 	private int ItemId;
 
-	public IScrollViewDelegate<IGridProxy<IGiantCollectedCoinData>, IGiantCollectedCoinData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

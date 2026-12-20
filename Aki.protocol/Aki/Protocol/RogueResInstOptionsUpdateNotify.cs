@@ -13,21 +13,21 @@ public sealed class RogueResInstOptionsUpdateNotify : IMessage<RogueResInstOptio
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddsFieldNumber = 9;
+	public const int AddsFieldNumber = 12;
 
-	private static readonly Codec<int, RogueResOption> _map_adds_codec = new Codec<int, RogueResOption>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueResOption>(18u, RogueResOption.Parser), 74u);
+	private static readonly Codec<int, RogueResOption> _map_adds_codec = new Codec<int, RogueResOption>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueResOption>(18u, RogueResOption.Parser), 98u);
 
 	private readonly MapField<int, RogueResOption> adds_ = new MapField<int, RogueResOption>();
 
-	public const int UpdatesFieldNumber = 6;
+	public const int UpdatesFieldNumber = 2;
 
-	private static readonly Codec<int, RogueResOption> _map_updates_codec = new Codec<int, RogueResOption>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueResOption>(18u, RogueResOption.Parser), 50u);
+	private static readonly Codec<int, RogueResOption> _map_updates_codec = new Codec<int, RogueResOption>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueResOption>(18u, RogueResOption.Parser), 18u);
 
 	private readonly MapField<int, RogueResOption> updates_ = new MapField<int, RogueResOption>();
 
-	public const int RemovesFieldNumber = 5;
+	public const int RemovesFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> removes_ = new RepeatedField<int>();
 
@@ -147,8 +147,8 @@ public sealed class RogueResInstOptionsUpdateNotify : IMessage<RogueResInstOptio
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		removes_.WriteTo(ref output, _repeated_removes_codec);
 		updates_.WriteTo(ref output, _map_updates_codec);
+		removes_.WriteTo(ref output, _repeated_removes_codec);
 		adds_.WriteTo(ref output, _map_adds_codec);
 		if (_unknownFields != null)
 		{
@@ -203,14 +203,14 @@ public sealed class RogueResInstOptionsUpdateNotify : IMessage<RogueResInstOptio
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
-				break;
-			case 50u:
+			case 18u:
 				updates_.AddEntriesFrom(ref input, _map_updates_codec);
 				break;
-			case 74u:
+			case 48u:
+			case 50u:
+				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
+				break;
+			case 98u:
 				adds_.AddEntriesFrom(ref input, _map_adds_codec);
 				break;
 			}

@@ -13,13 +13,13 @@ public sealed class RogueResCurrencyUpdateNotify : IMessage<RogueResCurrencyUpda
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurrencyUpdateDictFieldNumber = 12;
+	public const int CurrencyUpdateDictFieldNumber = 5;
 
-	private static readonly Codec<int, int> _map_currencyUpdateDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
+	private static readonly Codec<int, int> _map_currencyUpdateDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 42u);
 
 	private readonly MapField<int, int> currencyUpdateDict_ = new MapField<int, int>();
 
-	public const int EventTypeFieldNumber = 4;
+	public const int EventTypeFieldNumber = 9;
 
 	private int eventType_;
 
@@ -142,12 +142,12 @@ public sealed class RogueResCurrencyUpdateNotify : IMessage<RogueResCurrencyUpda
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		currencyUpdateDict_.WriteTo(ref output, _map_currencyUpdateDict_codec);
 		if (EventType != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(EventType);
 		}
-		currencyUpdateDict_.WriteTo(ref output, _map_currencyUpdateDict_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RogueResCurrencyUpdateNotify : IMessage<RogueResCurrencyUpda
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				EventType = input.ReadInt32();
-				break;
-			case 98u:
+			case 42u:
 				currencyUpdateDict_.AddEntriesFrom(ref input, _map_currencyUpdateDict_codec);
+				break;
+			case 72u:
+				EventType = input.ReadInt32();
 				break;
 			}
 		}

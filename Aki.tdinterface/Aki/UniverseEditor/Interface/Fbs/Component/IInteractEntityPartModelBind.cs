@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -36,11 +34,6 @@ public struct IInteractEntityPartModelBind : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInteractEntityPartModelBind GetRootAsIInteractEntityPartModelBind(ByteBuffer _bb)
 	{
 		return GetRootAsIInteractEntityPartModelBind(_bb, default);
@@ -72,122 +65,5 @@ public struct IInteractEntityPartModelBind : IFlatbufferObject
 			return null;
 		}
 		return default(IInteractEntityPartModelOptionPoint).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IInteractEntityPartModelBind> CreateIInteractEntityPartModelBind(FlatBufferBuilder builder, EInteractEntityPartBindType Type = EInteractEntityPartBindType.Prefab, VectorOffset OptionPointsOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddOptionPoints(builder, OptionPointsOffset);
-		AddType(builder, Type);
-		return EndIInteractEntityPartModelBind(builder);
-	}
-
-	public static void StartIInteractEntityPartModelBind(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInteractEntityPartBindType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddOptionPoints(FlatBufferBuilder builder, VectorOffset optionPointsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, optionPointsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateOptionPointsVector(FlatBufferBuilder builder, Offset<IInteractEntityPartModelOptionPoint>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateOptionPointsVectorBlock(FlatBufferBuilder builder, Offset<IInteractEntityPartModelOptionPoint>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<IInteractEntityPartModelOptionPoint>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateOptionPointsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<IInteractEntityPartModelOptionPoint>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<IInteractEntityPartModelOptionPoint>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateOptionPointsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<IInteractEntityPartModelOptionPoint>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartOptionPointsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IInteractEntityPartModelBind> EndIInteractEntityPartModelBind(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInteractEntityPartModelBind>(builder.EndTable());
-	}
-
-	public IInteractEntityPartModelBindT UnPack()
-	{
-		IInteractEntityPartModelBindT interactEntityPartModelBindT = new IInteractEntityPartModelBindT();
-		UnPackTo(interactEntityPartModelBindT);
-		return interactEntityPartModelBindT;
-	}
-
-	public void UnPackTo(IInteractEntityPartModelBindT _o)
-	{
-		_o.Type = Type;
-		_o.OptionPoints = new List<IInteractEntityPartModelOptionPointT>();
-		for (int i = 0; i < OptionPointsLength; i++)
-		{
-			_o.OptionPoints.Add(OptionPoints(i).HasValue ? OptionPoints(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<IInteractEntityPartModelBind> Pack(FlatBufferBuilder builder, IInteractEntityPartModelBindT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset optionPointsOffset = default;
-		if (_o.OptionPoints != null)
-		{
-			Offset<IInteractEntityPartModelOptionPoint>[] array = new Offset<IInteractEntityPartModelOptionPoint>[_o.OptionPoints.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = IInteractEntityPartModelOptionPoint.Pack(builder, _o.OptionPoints[i]);
-			}
-			optionPointsOffset = CreateOptionPointsVector(builder, array);
-		}
-		return CreateIInteractEntityPartModelBind(builder, _o.Type, optionPointsOffset);
 	}
 }

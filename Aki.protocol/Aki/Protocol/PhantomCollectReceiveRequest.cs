@@ -11,11 +11,11 @@ public sealed class PhantomCollectReceiveRequest : IMessage<PhantomCollectReceiv
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int TypeFieldNumber = 4;
+	public const int TypeFieldNumber = 9;
 
 	private PhantomCollectRewardType type_;
 
@@ -151,15 +151,15 @@ public sealed class PhantomCollectReceiveRequest : IMessage<PhantomCollectReceiv
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Type != PhantomCollectRewardType.PhantomsCollect)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)Type);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
+		}
+		if (Type != PhantomCollectRewardType.PhantomsCollect)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)Type);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PhantomCollectReceiveRequest : IMessage<PhantomCollectReceiv
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Type = (PhantomCollectRewardType)input.ReadEnum();
-				break;
-			case 120u:
+			case 48u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 72u:
+				Type = (PhantomCollectRewardType)input.ReadEnum();
 				break;
 			}
 		}

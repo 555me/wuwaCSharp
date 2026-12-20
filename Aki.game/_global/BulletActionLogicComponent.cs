@@ -347,7 +347,7 @@ public class BulletActionLogicComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("This.Id", BulletInfo.BulletRowName);
 			buffer[1] = ("this.OnSupportController.Len", OnSupportController?.Count);
-			instance.Info((ELogModule)72, (ELogAuthor)21, "与子弹碰撞, 执行Support", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)74, (ELogAuthor)21, "与子弹碰撞, 执行Support", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (OnSupportController == null)
 		{

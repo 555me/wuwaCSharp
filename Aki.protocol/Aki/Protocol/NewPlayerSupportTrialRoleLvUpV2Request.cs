@@ -11,7 +11,7 @@ public sealed class NewPlayerSupportTrialRoleLvUpV2Request : IMessage<NewPlayerS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrialRoleIdFieldNumber = 9;
+	public const int TrialRoleIdFieldNumber = 8;
 
 	private int trialRoleId_;
 
@@ -126,7 +126,7 @@ public sealed class NewPlayerSupportTrialRoleLvUpV2Request : IMessage<NewPlayerS
 	{
 		if (TrialRoleId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(TrialRoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class NewPlayerSupportTrialRoleLvUpV2Request : IMessage<NewPlayerS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -15,5 +15,6 @@ public enum EMechanismType : byte
 	RecognizableMeteorite,
 	CanBeInteractedByFox,
 	CliffJumpTakeoffArea,
-	CliffJumpLandingArea
+	CliffJumpLandingArea,
+	GridPainting
 }

@@ -87,7 +87,7 @@ public class TemplateEntitySpawnerComponent : EntityComponent
 		WaitEntityTask = null;
 		if (result != true)
 		{
-			Log.Instance.Error((ELogModule)272, (ELogAuthor)32, "[TemplateEntitySpawner] 生成实体失败或者等待超时", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)275, (ELogAuthor)32, "[TemplateEntitySpawner] 生成实体失败或者等待超时", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (SpawnerEntityInfo cacheSpawnedEntityInfo in CacheSpawnedEntityInfos)
@@ -117,7 +117,7 @@ public class TemplateEntitySpawnerComponent : EntityComponent
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)272, (ELogAuthor)32, "[TemplateEntitySpawner] 未找到实体", new ReadOnlySpan<(string, object)>(("id", (object)cacheSpawnedEntityInfo.IncId)));
+				Log.Instance.Error((ELogModule)275, (ELogAuthor)32, "[TemplateEntitySpawner] 未找到实体", new ReadOnlySpan<(string, object)>(("id", (object)cacheSpawnedEntityInfo.IncId)));
 			}
 		}
 		foreach (KeyValuePair<int, HashSet<Entity>> item3 in GroupTypeMap)

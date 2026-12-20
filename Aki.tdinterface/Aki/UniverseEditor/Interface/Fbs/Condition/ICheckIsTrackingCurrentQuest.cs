@@ -21,11 +21,6 @@ public struct ICheckIsTrackingCurrentQuest : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckIsTrackingCurrentQuest GetRootAsICheckIsTrackingCurrentQuest(ByteBuffer _bb)
 	{
 		return GetRootAsICheckIsTrackingCurrentQuest(_bb, default);
@@ -47,53 +42,5 @@ public struct ICheckIsTrackingCurrentQuest : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckIsTrackingCurrentQuest> CreateICheckIsTrackingCurrentQuest(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICheckIsTrackingCurrentQuest(builder);
-	}
-
-	public static void StartICheckIsTrackingCurrentQuest(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICheckIsTrackingCurrentQuest> EndICheckIsTrackingCurrentQuest(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckIsTrackingCurrentQuest>(builder.EndTable());
-	}
-
-	public ICheckIsTrackingCurrentQuestT UnPack()
-	{
-		ICheckIsTrackingCurrentQuestT checkIsTrackingCurrentQuestT = new ICheckIsTrackingCurrentQuestT();
-		UnPackTo(checkIsTrackingCurrentQuestT);
-		return checkIsTrackingCurrentQuestT;
-	}
-
-	public void UnPackTo(ICheckIsTrackingCurrentQuestT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICheckIsTrackingCurrentQuest> Pack(FlatBufferBuilder builder, ICheckIsTrackingCurrentQuestT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckIsTrackingCurrentQuest(builder, _o.Type);
 	}
 }

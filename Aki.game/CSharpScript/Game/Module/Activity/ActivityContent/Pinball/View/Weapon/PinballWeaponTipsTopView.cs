@@ -107,7 +107,7 @@ public class PinballWeaponTipsTopView : UiPanelBase
 		//IL_0036: Invalid comparison between Unknown and I4
 		if (Data == null)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "锁定武器失败，武器数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "锁定武器失败，武器数据为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PinballController obj = ActivityManager.GetActivityController((ActivityType)94) as PinballController;

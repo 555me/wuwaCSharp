@@ -13,13 +13,13 @@ public sealed class RoguelikeTrialRoleInfoResponse : IMessage<RoguelikeTrialRole
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int ValidTrialRoleIdsFieldNumber = 2;
+	public const int ValidTrialRoleIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_validTrialRoleIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_validTrialRoleIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> validTrialRoleIds_ = new RepeatedField<int>();
 
@@ -27,7 +27,7 @@ public sealed class RoguelikeTrialRoleInfoResponse : IMessage<RoguelikeTrialRole
 
 	private int addLevel_;
 
-	public const int MaxLevelFieldNumber = 5;
+	public const int MaxLevelFieldNumber = 7;
 
 	private int maxLevel_;
 
@@ -35,13 +35,13 @@ public sealed class RoguelikeTrialRoleInfoResponse : IMessage<RoguelikeTrialRole
 
 	private int roleLevel_;
 
-	public const int WeaponLevelFieldNumber = 6;
+	public const int WeaponLevelFieldNumber = 10;
 
 	private int weaponLevel_;
 
-	public const int RogueInstRoleDatasFieldNumber = 14;
+	public const int RogueInstRoleDatasFieldNumber = 5;
 
-	private static readonly FieldCodec<RogueInstRoleData> _repeated_rogueInstRoleDatas_codec = FieldCodec.ForMessage<RogueInstRoleData>(114u, RogueInstRoleData.Parser);
+	private static readonly FieldCodec<RogueInstRoleData> _repeated_rogueInstRoleDatas_codec = FieldCodec.ForMessage<RogueInstRoleData>(42u, RogueInstRoleData.Parser);
 
 	private readonly RepeatedField<RogueInstRoleData> rogueInstRoleDatas_ = new RepeatedField<RogueInstRoleData>();
 
@@ -271,28 +271,28 @@ public sealed class RoguelikeTrialRoleInfoResponse : IMessage<RoguelikeTrialRole
 			output.WriteRawTag((byte)8);
 			output.WriteInt32(AddLevel);
 		}
-		validTrialRoleIds_.WriteTo(ref output, _repeated_validTrialRoleIds_codec);
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (RoleLevel != 0)
 		{
 			output.WriteRawTag((byte)32);
 			output.WriteInt32(RoleLevel);
 		}
+		rogueInstRoleDatas_.WriteTo(ref output, _repeated_rogueInstRoleDatas_codec);
 		if (MaxLevel != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(MaxLevel);
 		}
 		if (WeaponLevel != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(WeaponLevel);
 		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)ErrorCode);
-		}
-		rogueInstRoleDatas_.WriteTo(ref output, _repeated_rogueInstRoleDatas_codec);
+		validTrialRoleIds_.WriteTo(ref output, _repeated_validTrialRoleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -387,24 +387,24 @@ public sealed class RoguelikeTrialRoleInfoResponse : IMessage<RoguelikeTrialRole
 			case 8u:
 				AddLevel = input.ReadInt32();
 				break;
-			case 16u:
-			case 18u:
-				validTrialRoleIds_.AddEntriesFrom(ref input, _repeated_validTrialRoleIds_codec);
+			case 24u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 32u:
 				RoleLevel = input.ReadInt32();
 				break;
-			case 40u:
+			case 42u:
+				rogueInstRoleDatas_.AddEntriesFrom(ref input, _repeated_rogueInstRoleDatas_codec);
+				break;
+			case 56u:
 				MaxLevel = input.ReadInt32();
 				break;
-			case 48u:
+			case 80u:
 				WeaponLevel = input.ReadInt32();
 				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 114u:
-				rogueInstRoleDatas_.AddEntriesFrom(ref input, _repeated_rogueInstRoleDatas_codec);
+			case 120u:
+			case 122u:
+				validTrialRoleIds_.AddEntriesFrom(ref input, _repeated_validTrialRoleIds_codec);
 				break;
 			}
 		}

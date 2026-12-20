@@ -84,7 +84,7 @@ public class PinballBattleEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[1] = ("templateId", pinballBattleCombatInfo.TemplateId);
 				buffer[2] = ("combatId", pinballBattleCombatInfo.CombatId);
 				buffer[3] = ("subTypeId", pinballBattleCombatInfo.SubTypeId);
-				instance.Error((ELogModule)332, (ELogAuthor)91, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)335, (ELogAuthor)91, text2, (ReadOnlySpan<(string, object)>)buffer);
 				pinballBattleCombatInfo.Release();
 				return true;
 			}
@@ -116,7 +116,7 @@ public class PinballBattleEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[0] = ("creatureId", pinballBattleCombatInfo.Uid);
 				buffer[1] = ("templateId", pinballBattleCombatInfo.TemplateId);
 				buffer[2] = ("subTypeId", pinballBattleCombatInfo.SubTypeId);
-				instance.Error((ELogModule)332, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)335, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
 				pinballBattleCombatInfo.Release();
 				return;
 			}

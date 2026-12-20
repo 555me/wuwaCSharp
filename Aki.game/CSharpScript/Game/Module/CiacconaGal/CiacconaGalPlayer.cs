@@ -94,11 +94,11 @@ public class CiacconaGalPlayer : Singleton
 	{
 		if (InternalStatePendingToSwitch == 0)
 		{
-			Log.Instance.Warn((ELogModule)265, (ELogAuthor)75, "GalPlayer: 无状态切换请求", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)268, (ELogAuthor)75, "GalPlayer: 无状态切换请求", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (AnimHandler == null && InternalStatePendingToSwitch == 2)
 		{
-			Log.Instance.Warn((ELogModule)265, (ELogAuthor)75, "GalPlayer: 未注册TextAnim组件, 禁止切换至播放态", new ReadOnlySpan<(string, object)>(("目标状态: ", (object)InternalStatePendingToSwitch)));
+			Log.Instance.Warn((ELogModule)268, (ELogAuthor)75, "GalPlayer: 未注册TextAnim组件, 禁止切换至播放态", new ReadOnlySpan<(string, object)>(("目标状态: ", (object)InternalStatePendingToSwitch)));
 		}
 		else
 		{

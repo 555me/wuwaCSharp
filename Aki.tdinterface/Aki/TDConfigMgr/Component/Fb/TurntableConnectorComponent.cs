@@ -10,6 +10,10 @@ public class TurntableConnectorComponent : IComponentBase
 
 	private bool _GameplayInited;
 
+	private ITurntableConnectorNormalDiskSockets? _DiskSocketsCache;
+
+	private bool _DiskSocketsInited;
+
 	public override bool? Disabled
 	{
 		get
@@ -35,6 +39,20 @@ public class TurntableConnectorComponent : IComponentBase
 			_GameplayInited = true;
 			_GameplayCache = ICircuitConnect.Create(Instance.Gameplay);
 			return _GameplayCache;
+		}
+	}
+
+	public virtual ITurntableConnectorNormalDiskSockets DiskSockets
+	{
+		get
+		{
+			if (_DiskSocketsInited)
+			{
+				return _DiskSocketsCache;
+			}
+			_DiskSocketsInited = true;
+			_DiskSocketsCache = ITurntableConnectorNormalDiskSockets.Create(Instance.DiskSockets);
+			return _DiskSocketsCache;
 		}
 	}
 

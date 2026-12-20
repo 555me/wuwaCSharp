@@ -14,7 +14,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksDrinkBaseById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksDrinkBase表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksDrinkBase表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -35,7 +35,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksBatchingById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksBatching表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksBatching表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -56,7 +56,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksOrnamentById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksOrnament表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksOrnament表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -77,7 +77,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksRequireListById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksRequireList表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksRequireList表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -88,7 +88,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksRoleLikeDrinkById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksRoleLikeDrink表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksRoleLikeDrink表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -99,7 +99,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksFlavorRangeById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksFlavorRange表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksFlavorRange表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -110,7 +110,7 @@ public class DrinksConfig : ConfigBase
 		IReadOnlyList<DrinksFlavorRange> configList = ConfigDrinksFlavorRangeByGroupId.GetConfigList(id, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksFlavorRange表无效Group", new ReadOnlySpan<(string, object)>(("Group", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksFlavorRange表无效Group", new ReadOnlySpan<(string, object)>(("Group", (object)id)));
 			return new List<DrinksFlavorRange>();
 		}
 		return configList;
@@ -121,7 +121,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksFlavorTypeById.GetConfig((int)id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksFlavorType表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksFlavorType表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -132,7 +132,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksDrinkMixById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksDrinkMix表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksDrinkMix表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -143,7 +143,7 @@ public class DrinksConfig : ConfigBase
 		IReadOnlyList<DrinksDrinkMix> configList = ConfigDrinksDrinkMixAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksDrinkMix表无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksDrinkMix表无效", default(ReadOnlySpan<(string, object)>));
 			return Array.Empty<DrinksDrinkMix>();
 		}
 		return configList;
@@ -154,7 +154,7 @@ public class DrinksConfig : ConfigBase
 		IReadOnlyList<DrinksRequireList> configList = ConfigDrinksRequireListByRoleId.GetConfigList(roleId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksRequireList表无效role", new ReadOnlySpan<(string, object)>(("role", (object)roleId)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksRequireList表无效role", new ReadOnlySpan<(string, object)>(("role", (object)roleId)));
 			return Array.Empty<DrinksRequireList>();
 		}
 		return configList;
@@ -165,7 +165,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksStepConfigById.GetConfig((int)step, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksStepConfig表无效role", new ReadOnlySpan<(string, object)>(("step", (object)step)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksStepConfig表无效role", new ReadOnlySpan<(string, object)>(("step", (object)step)));
 			return null;
 		}
 		return config;
@@ -176,7 +176,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksRoleInviteById.GetConfig(configId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksRoleInvite表无效id", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksRoleInvite表无效id", new ReadOnlySpan<(string, object)>(("configId", (object)configId)));
 			return null;
 		}
 		return config;
@@ -196,7 +196,7 @@ public class DrinksConfig : ConfigBase
 				return value;
 			}
 		}
-		Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksRoleInvite表无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)id)));
+		Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksRoleInvite表无效roleId", new ReadOnlySpan<(string, object)>(("roleId", (object)id)));
 		return null;
 	}
 
@@ -215,7 +215,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksDialogById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksDialog表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksDialog表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -226,7 +226,7 @@ public class DrinksConfig : ConfigBase
 		Nullable config = ConfigDrinksParamById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)323, (ELogAuthor)78, "DrinksParam表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)326, (ELogAuthor)78, "DrinksParam表无效id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;

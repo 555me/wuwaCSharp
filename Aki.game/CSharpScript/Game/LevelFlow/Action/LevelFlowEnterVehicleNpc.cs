@@ -64,27 +64,27 @@ public class LevelFlowEnterVehicleNpc : LevelFlowActionBase
 		WorldEntity worldEntity = CreatureModel.Instance.GetEntityByPbDataId(Params.Target)?.Entity;
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "进入载具NPC时无法获取目标乘客", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "进入载具NPC时无法获取目标乘客", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		if (worldEntity == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "进入载具NPC时无法获取目标载具", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "进入载具NPC时无法获取目标载具", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		BaseVehiclePerformComponent component = ((Entity)worldEntity).GetComponent<BaseVehiclePerformComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "进入载具NPC时获取目标载具实体失败", new ReadOnlySpan<(string, object)>(("TargetVehicle", (object)Params.Target)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "进入载具NPC时获取目标载具实体失败", new ReadOnlySpan<(string, object)>(("TargetVehicle", (object)Params.Target)));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		CharacterDriveVehicleComponent component2 = val.GetComponent<CharacterDriveVehicleComponent>();
 		if (component2 == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "进入载具NPC时获取目标载具实体失败", new ReadOnlySpan<(string, object)>(("TargetVehicle", (object)Params.Target)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "进入载具NPC时获取目标载具实体失败", new ReadOnlySpan<(string, object)>(("TargetVehicle", (object)Params.Target)));
 			FinishExecute(isSuccess: false);
 		}
 		else if (component2.IsOnVehicle)
@@ -93,7 +93,7 @@ public class LevelFlowEnterVehicleNpc : LevelFlowActionBase
 		}
 		else if (!component.TryEnter(val, Params.Seat))
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "进入载具NPC时尝试进入载具失败", new ReadOnlySpan<(string, object)>(("TargetVehicle", (object)Params.Target)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "进入载具NPC时尝试进入载具失败", new ReadOnlySpan<(string, object)>(("TargetVehicle", (object)Params.Target)));
 			FinishExecute(isSuccess: false);
 		}
 	}

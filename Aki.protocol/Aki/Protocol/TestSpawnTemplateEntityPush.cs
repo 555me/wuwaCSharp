@@ -11,7 +11,7 @@ public sealed class TestSpawnTemplateEntityPush : IMessage<TestSpawnTemplateEnti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 15;
 
 	private long id_;
 
@@ -19,19 +19,19 @@ public sealed class TestSpawnTemplateEntityPush : IMessage<TestSpawnTemplateEnti
 
 	private int configId_;
 
-	public const int PosFieldNumber = 6;
+	public const int PosFieldNumber = 4;
 
 	private Vector pos_;
 
-	public const int RotFieldNumber = 5;
+	public const int RotFieldNumber = 3;
 
 	private Rotator rot_;
 
-	public const int LevelFieldNumber = 12;
+	public const int LevelFieldNumber = 7;
 
 	private int level_;
 
-	public const int ExtraRatioConfIdFieldNumber = 9;
+	public const int ExtraRatioConfIdFieldNumber = 12;
 
 	private int extraRatioConfId_;
 
@@ -266,28 +266,28 @@ public sealed class TestSpawnTemplateEntityPush : IMessage<TestSpawnTemplateEnti
 		}
 		if (rot_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Rot);
 		}
 		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Pos);
+		}
+		if (Level != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(Level);
 		}
 		if (ExtraRatioConfId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ExtraRatioConfId);
 		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(Id);
-		}
-		if (Level != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(Level);
 		}
 		if (_unknownFields != null)
 		{
@@ -396,28 +396,28 @@ public sealed class TestSpawnTemplateEntityPush : IMessage<TestSpawnTemplateEnti
 			case 16u:
 				ConfigId = input.ReadInt32();
 				break;
-			case 42u:
+			case 26u:
 				if (rot_ == null)
 				{
 					Rot = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rot);
 				break;
-			case 50u:
+			case 34u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
 				break;
-			case 72u:
-				ExtraRatioConfId = input.ReadInt32();
-				break;
-			case 88u:
-				Id = input.ReadInt64();
+			case 56u:
+				Level = input.ReadInt32();
 				break;
 			case 96u:
-				Level = input.ReadInt32();
+				ExtraRatioConfId = input.ReadInt32();
+				break;
+			case 120u:
+				Id = input.ReadInt64();
 				break;
 			}
 		}

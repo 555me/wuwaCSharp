@@ -10,6 +10,8 @@ public class AnimalComponent_SetValue
 
 	public bool IsStare;
 
+	public List<string>? InitGameplayTags;
+
 	public int? AnimalAttackRange;
 
 	public int? MoveRange;

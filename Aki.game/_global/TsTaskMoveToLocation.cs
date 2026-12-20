@@ -19,6 +19,8 @@ public class TsTaskMoveToLocation : TsTaskAbortImmediatelyBase, IUnrealUObject, 
 
 	private int TsMoveState;
 
+	private string TsBlackboardMoveState = "";
+
 	private bool TsNavigationOn;
 
 	private string TsBlackboardLocation = "";
@@ -49,6 +51,8 @@ public class TsTaskMoveToLocation : TsTaskAbortImmediatelyBase, IUnrealUObject, 
 
 	private static int __PropertyOffset_MoveState;
 
+	private static int __PropertyOffset_BlackboardMoveState;
+
 	private static int __PropertyOffset_NavigationOn;
 
 	private static int __PropertyOffset_BlackboardLocation;
@@ -75,6 +79,19 @@ public class TsTaskMoveToLocation : TsTaskAbortImmediatelyBase, IUnrealUObject, 
 		set
 		{
 			*(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_MoveState) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe string BlackboardMoveState
+	{
+		get
+		{
+			return FString.ToString((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_BlackboardMoveState));
+		}
+		set
+		{
+			FString.CopyFrom((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_BlackboardMoveState), value);
 		}
 	}
 
@@ -188,6 +205,7 @@ public class TsTaskMoveToLocation : TsTaskAbortImmediatelyBase, IUnrealUObject, 
 		{
 			IsInitTsVariables = true;
 			TsMoveState = MoveState;
+			TsBlackboardMoveState = BlackboardMoveState;
 			TsNavigationOn = NavigationOn;
 			TsBlackboardLocation = BlackboardLocation;
 			TsOpenDebugNode = OpenDebugNode;
@@ -224,8 +242,8 @@ public class TsTaskMoveToLocation : TsTaskAbortImmediatelyBase, IUnrealUObject, 
 	{
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
 		InitTsVariables();
 		AiController aiController = (ownerController as TsAiController)?.AiController;
 		if (aiController == null)
@@ -281,11 +299,16 @@ public class TsTaskMoveToLocation : TsTaskAbortImmediatelyBase, IUnrealUObject, 
 			};
 		}
 		MoveComp = entity.GetComponent<BaseMoveComponent>();
+		int num = TsMoveState;
+		if (BlackboardController.Instance.HasValueByEntity(((ObjectBase)entity).Id, TsBlackboardMoveState))
+		{
+			num = BlackboardController.Instance.GetIntValueByEntity(((ObjectBase)entity).Id, TsBlackboardMoveState) ?? TsMoveState;
+		}
 		MoveCharacterPoint moveCharacterPoint = new MoveCharacterPoint
 		{
 			Index = 0,
 			Position = val2,
-			MoveState = (EPatrolMoveState)TsMoveState
+			MoveState = (EPatrolMoveState)num
 		};
 		float scaledRadius = charActorComp.ScaledRadius;
 		MoveCharacterConfig moveCharacterConfig = new MoveCharacterConfig();

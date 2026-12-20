@@ -241,14 +241,14 @@ public class RouletteListDataFunc : RouletteListDataBase
 			val2 = val.Value;
 			if (val2.FuncMenuIdListLength != 8)
 			{
-				Log.Instance.Error((ELogModule)59, (ELogAuthor)38, "[FunctionRoulette] 替换配置功能轮盘Id数量错误", new ReadOnlySpan<(string, object)>(("ReplaceId", (object)num)));
+				Log.Instance.Error((ELogModule)61, (ELogAuthor)38, "[FunctionRoulette] 替换配置功能轮盘Id数量错误", new ReadOnlySpan<(string, object)>(("ReplaceId", (object)num)));
 				return;
 			}
 			RouletteIdListReplace.Clear();
 			List<int> rouletteIdListReplace = RouletteIdListReplace;
 			val2 = val.Value;
 			rouletteIdListReplace.AddRange(val2.GetFuncMenuIdListArray());
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "[FunctionRoulette] 功能轮盘进入替换模式", new ReadOnlySpan<(string, object)>(("ReplaceId", (object)FuncReplaceId)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "[FunctionRoulette] 功能轮盘进入替换模式", new ReadOnlySpan<(string, object)>(("ReplaceId", (object)FuncReplaceId)));
 		}
 	}
 
@@ -256,7 +256,7 @@ public class RouletteListDataFunc : RouletteListDataBase
 	{
 		if (FuncReplaceId.HasValue)
 		{
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "[FunctionRoulette] 功能轮盘退出替换模式", new ReadOnlySpan<(string, object)>(("LastReplaceId", (object)FuncReplaceId)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "[FunctionRoulette] 功能轮盘退出替换模式", new ReadOnlySpan<(string, object)>(("LastReplaceId", (object)FuncReplaceId)));
 			FuncReplaceId = null;
 		}
 	}

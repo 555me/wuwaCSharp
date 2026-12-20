@@ -13,23 +13,23 @@ public sealed class PhantomBattleCardUpdateNotify : IMessage<PhantomBattleCardUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardUIdFieldNumber = 7;
+	public const int CardUIdFieldNumber = 14;
 
 	private int cardUId_;
 
-	public const int FactorsFieldNumber = 13;
+	public const int FactorsFieldNumber = 3;
 
-	private static readonly Codec<int, int> _map_factors_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
+	private static readonly Codec<int, int> _map_factors_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 26u);
 
 	private readonly MapField<int, int> factors_ = new MapField<int, int>();
 
-	public const int CanUnlimitedEvolveFieldNumber = 6;
+	public const int CanUnlimitedEvolveFieldNumber = 5;
 
 	private bool canUnlimitedEvolve_;
 
-	public const int LockFactorsFieldNumber = 8;
+	public const int LockFactorsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_lockFactors_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_lockFactors_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> lockFactors_ = new RepeatedField<int>();
 
@@ -185,18 +185,18 @@ public sealed class PhantomBattleCardUpdateNotify : IMessage<PhantomBattleCardUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		factors_.WriteTo(ref output, _map_factors_codec);
 		if (CanUnlimitedEvolve)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(CanUnlimitedEvolve);
 		}
+		lockFactors_.WriteTo(ref output, _repeated_lockFactors_codec);
 		if (CardUId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(CardUId);
 		}
-		lockFactors_.WriteTo(ref output, _repeated_lockFactors_codec);
-		factors_.WriteTo(ref output, _map_factors_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -264,18 +264,18 @@ public sealed class PhantomBattleCardUpdateNotify : IMessage<PhantomBattleCardUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 26u:
+				factors_.AddEntriesFrom(ref input, _map_factors_codec);
+				break;
+			case 40u:
 				CanUnlimitedEvolve = input.ReadBool();
 				break;
-			case 56u:
-				CardUId = input.ReadInt32();
-				break;
-			case 64u:
-			case 66u:
+			case 48u:
+			case 50u:
 				lockFactors_.AddEntriesFrom(ref input, _repeated_lockFactors_codec);
 				break;
-			case 106u:
-				factors_.AddEntriesFrom(ref input, _map_factors_codec);
+			case 112u:
+				CardUId = input.ReadInt32();
 				break;
 			}
 		}

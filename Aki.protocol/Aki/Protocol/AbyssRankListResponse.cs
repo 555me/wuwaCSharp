@@ -13,19 +13,19 @@ public sealed class AbyssRankListResponse : IMessage<AbyssRankListResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int FriendPassDataFieldNumber = 1;
+	public const int FriendPassDataFieldNumber = 10;
 
-	private static readonly FieldCodec<AbyssChallengeInfo> _repeated_friendPassData_codec = FieldCodec.ForMessage<AbyssChallengeInfo>(10u, AbyssChallengeInfo.Parser);
+	private static readonly FieldCodec<AbyssChallengeInfo> _repeated_friendPassData_codec = FieldCodec.ForMessage<AbyssChallengeInfo>(82u, AbyssChallengeInfo.Parser);
 
 	private readonly RepeatedField<AbyssChallengeInfo> friendPassData_ = new RepeatedField<AbyssChallengeInfo>();
 
-	public const int SelfPassDataFieldNumber = 8;
+	public const int SelfPassDataFieldNumber = 14;
 
-	private static readonly FieldCodec<AbyssChallengeInfo> _repeated_selfPassData_codec = FieldCodec.ForMessage<AbyssChallengeInfo>(66u, AbyssChallengeInfo.Parser);
+	private static readonly FieldCodec<AbyssChallengeInfo> _repeated_selfPassData_codec = FieldCodec.ForMessage<AbyssChallengeInfo>(114u, AbyssChallengeInfo.Parser);
 
 	private readonly RepeatedField<AbyssChallengeInfo> selfPassData_ = new RepeatedField<AbyssChallengeInfo>();
 
@@ -158,13 +158,13 @@ public sealed class AbyssRankListResponse : IMessage<AbyssRankListResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		friendPassData_.WriteTo(ref output, _repeated_friendPassData_codec);
-		selfPassData_.WriteTo(ref output, _repeated_selfPassData_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
+		friendPassData_.WriteTo(ref output, _repeated_friendPassData_codec);
+		selfPassData_.WriteTo(ref output, _repeated_selfPassData_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class AbyssRankListResponse : IMessage<AbyssRankListResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 82u:
 				friendPassData_.AddEntriesFrom(ref input, _repeated_friendPassData_codec);
 				break;
-			case 66u:
+			case 114u:
 				selfPassData_.AddEntriesFrom(ref input, _repeated_selfPassData_codec);
-				break;
-			case 96u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

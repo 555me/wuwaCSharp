@@ -21,11 +21,6 @@ public struct IHandBookModifySystemProgress : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHandBookModifySystemProgress GetRootAsIHandBookModifySystemProgress(ByteBuffer _bb)
 	{
 		return GetRootAsIHandBookModifySystemProgress(_bb, default);
@@ -67,71 +62,5 @@ public struct IHandBookModifySystemProgress : IFlatbufferObject
 	public IHandBookRollbackEmojiOption OperationAsIHandBookRollbackEmojiOption()
 	{
 		return this.Operation<IHandBookRollbackEmojiOption>().Value;
-	}
-
-	public static Offset<IHandBookModifySystemProgress> CreateIHandBookModifySystemProgress(FlatBufferBuilder builder, THandBookProgressOption Operation_type = THandBookProgressOption.NONE, int OperationOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddOperation(builder, OperationOffset);
-		AddOperationType(builder, Operation_type);
-		return EndIHandBookModifySystemProgress(builder);
-	}
-
-	public static void StartIHandBookModifySystemProgress(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddOperationType(FlatBufferBuilder builder, THandBookProgressOption operationType)
-	{
-		builder.AddByte(0, (byte)operationType, (byte)0);
-	}
-
-	public static void AddOperation(FlatBufferBuilder builder, int operationOffset)
-	{
-		builder.AddOffset(1, operationOffset, 0);
-	}
-
-	public static Offset<IHandBookModifySystemProgress> EndIHandBookModifySystemProgress(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHandBookModifySystemProgress>(builder.EndTable());
-	}
-
-	public IHandBookModifySystemProgressT UnPack()
-	{
-		IHandBookModifySystemProgressT handBookModifySystemProgressT = new IHandBookModifySystemProgressT();
-		UnPackTo(handBookModifySystemProgressT);
-		return handBookModifySystemProgressT;
-	}
-
-	public void UnPackTo(IHandBookModifySystemProgressT _o)
-	{
-		_o.Operation = new THandBookProgressOptionUnion();
-		_o.Operation.Type = OperationType;
-		switch (OperationType)
-		{
-		case THandBookProgressOption.IHandBookGrantEmojiOption:
-			_o.Operation.Value = (this.Operation<IHandBookGrantEmojiOption>().HasValue ? this.Operation<IHandBookGrantEmojiOption>().Value.UnPack() : null);
-			break;
-		case THandBookProgressOption.IHandBookRollbackEmojiOption:
-			_o.Operation.Value = (this.Operation<IHandBookRollbackEmojiOption>().HasValue ? this.Operation<IHandBookRollbackEmojiOption>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IHandBookModifySystemProgress> Pack(FlatBufferBuilder builder, IHandBookModifySystemProgressT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		THandBookProgressOption operation_type = ((_o.Operation != null) ? _o.Operation.Type : THandBookProgressOption.NONE);
-		int operationOffset = ((_o.Operation != null) ? THandBookProgressOptionUnion.Pack(builder, _o.Operation) : 0);
-		return CreateIHandBookModifySystemProgress(builder, operation_type, operationOffset);
 	}
 }

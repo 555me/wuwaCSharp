@@ -13,13 +13,13 @@ public sealed class ConsumptiveRewardRequest : IMessage<ConsumptiveRewardRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int TaskIdsFieldNumber = 6;
+	public const int TaskIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class ConsumptiveRewardRequest : IMessage<ConsumptiveRewardRequest
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActivityId);
 		}
 		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
@@ -205,11 +205,11 @@ public sealed class ConsumptiveRewardRequest : IMessage<ConsumptiveRewardRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 96u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 48u:
-			case 50u:
+			case 104u:
+			case 106u:
 				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
 			}

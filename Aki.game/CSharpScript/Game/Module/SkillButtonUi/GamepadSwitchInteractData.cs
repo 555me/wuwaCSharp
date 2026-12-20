@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Aki.Config;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.Ui;
 
 namespace CSharpScript.Game.Module.SkillButtonUi;
@@ -23,6 +24,8 @@ public class GamepadSwitchInteractData
 	private bool IsPressExplore;
 
 	private string ExploreActionName = "幻象1";
+
+	private string? PressedExploreActionName;
 
 	public void Init(ESkillButtonGamepadDataType gamepadDataType, string exploreActionName)
 	{
@@ -66,14 +69,26 @@ public class GamepadSwitchInteractData
 			if (IsSwitchInteractOpen && Info.Instance.IsInGamepad() && State == EGamepadSwitchInteractState.Explore)
 			{
 				IsPressExplore = true;
-				InputDistributeController.Instance.InputAction(ExploreActionName, bPress: true);
+				PressedExploreActionName = GetCurrentExploreActionName();
+				InputDistributeController.Instance.InputAction(PressedExploreActionName, bPress: true);
 			}
 		}
 		else if (IsPressExplore)
 		{
 			IsPressExplore = false;
-			InputDistributeController.Instance.InputAction(ExploreActionName, bPress: false);
+			string actionName = PressedExploreActionName ?? GetCurrentExploreActionName();
+			PressedExploreActionName = null;
+			InputDistributeController.Instance.InputAction(actionName, bPress: false);
 		}
+	}
+
+	private string GetCurrentExploreActionName()
+	{
+		if (GamepadDataType == ESkillButtonGamepadDataType.Normal && InputBindingDefine.IsMechaBindingType(InputSettingsManager.Instance.CurrentBindingType))
+		{
+			return "机甲探索工具";
+		}
+		return ExploreActionName;
 	}
 
 	private void SetHasInteract(bool value)

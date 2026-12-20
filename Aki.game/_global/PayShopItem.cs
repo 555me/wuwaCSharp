@@ -107,8 +107,6 @@ public class PayShopItem : GridProxyAbstract<IPayShopUnionData>
 
 	private UiPanelBase? RecommendTagItem;
 
-	private CumulativePayShopContentPanel? CumulativePayShopContentPanel;
-
 	protected override void OnRegisterComponent()
 	{
 		int num = 22;
@@ -220,7 +218,7 @@ public class PayShopItem : GridProxyAbstract<IPayShopUnionData>
 
 	private void OnClickItem()
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 点击商品", new ReadOnlySpan<(string, object)>(("Id", (object)Data.GetGoodsData().Id)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 点击商品", new ReadOnlySpan<(string, object)>(("Id", (object)Data.GetGoodsData().Id)));
 		PayShopController.Instance.OpenBuyViewByGoodsId(Data, ExchangeExtraData);
 		ButtonExtraFunction?.Invoke(this, Data);
 	}
@@ -271,7 +269,6 @@ public class PayShopItem : GridProxyAbstract<IPayShopUnionData>
 			RefreshButtonState();
 			RefreshLeftTopItem();
 			RefreshRecommendTagItem();
-			RefreshCumulativeShopContent();
 			RefreshRoleRoundIconItem();
 			RefreshWarnState();
 			PayShopItemBase.OnTimerRefresh(Data.ConvertToPayShopBaseSt(), isSelected: false, 0);
@@ -298,7 +295,6 @@ public class PayShopItem : GridProxyAbstract<IPayShopUnionData>
 			RefreshReUpTimeText();
 			RefreshLeftTopItem();
 			RefreshRecommendTagItem();
-			RefreshCumulativeShopContent();
 			RefreshWarnState();
 		}
 	}
@@ -422,36 +418,6 @@ public class PayShopItem : GridProxyAbstract<IPayShopUnionData>
 			{
 				rootItem.SetUIActive(CurrentRecommendTagItemState);
 			}
-		}
-	}
-
-	private void RefreshCumulativeShopContent()
-	{
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		if (!PayShopDefine.PayShopCumulativeTabTypeSet.Contains(Data.PayShopId))
-		{
-			return;
-		}
-		int itemConfigId = Data.GetItemData().ItemId;
-		AActor owner = ((UActorComponent)GetItem(19)).GetOwner();
-		if (owner == null)
-		{
-			return;
-		}
-		if (CumulativePayShopContentPanel == null)
-		{
-			CumulativePayShopContentPanel panel = new CumulativePayShopContentPanel();
-			CumulativePayShopContentPanel = panel;
-			UniTaskExtensions.ContinueWith(panel.CreateByActorAsync(owner), (Action)(() =>
-			{
-				panel.SetUiActive(visibility: true);
-				panel.RefreshCheckButtonVisibility(itemConfigId);
-			}));
-		}
-		else
-		{
-			CumulativePayShopContentPanel.RefreshCheckButtonVisibility(itemConfigId);
 		}
 	}
 

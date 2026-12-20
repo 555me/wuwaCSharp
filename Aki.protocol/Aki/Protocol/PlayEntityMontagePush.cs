@@ -12,23 +12,23 @@ public sealed class PlayEntityMontagePush : IMessage<PlayEntityMontagePush>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MontageNameFieldNumber = 4;
+	public const int MontageNameFieldNumber = 12;
 
 	private string montageName_ = "";
 
-	public const int MontageHashCodeFieldNumber = 10;
+	public const int MontageHashCodeFieldNumber = 5;
 
 	private int montageHashCode_;
 
-	public const int SpeedRatioFieldNumber = 13;
+	public const int SpeedRatioFieldNumber = 4;
 
 	private float speedRatio_;
 
-	public const int StartSectionFieldNumber = 5;
+	public const int StartSectionFieldNumber = 1;
 
 	private string startSection_ = "";
 
-	public const int StartTimeSecondsFieldNumber = 2;
+	public const int StartTimeSecondsFieldNumber = 3;
 
 	private float startTimeSeconds_;
 
@@ -233,30 +233,30 @@ public sealed class PlayEntityMontagePush : IMessage<PlayEntityMontagePush>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (StartTimeSeconds != 0f)
-		{
-			output.WriteRawTag((byte)21);
-			output.WriteFloat(StartTimeSeconds);
-		}
-		if (MontageName.Length != 0)
-		{
-			output.WriteRawTag((byte)34);
-			output.WriteString(MontageName);
-		}
 		if (StartSection.Length != 0)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)10);
 			output.WriteString(StartSection);
 		}
-		if (MontageHashCode != 0)
+		if (StartTimeSeconds != 0f)
 		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(MontageHashCode);
+			output.WriteRawTag((byte)29);
+			output.WriteFloat(StartTimeSeconds);
 		}
 		if (SpeedRatio != 0f)
 		{
-			output.WriteRawTag((byte)109);
+			output.WriteRawTag((byte)37);
 			output.WriteFloat(SpeedRatio);
+		}
+		if (MontageHashCode != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(MontageHashCode);
+		}
+		if (MontageName.Length != 0)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteString(MontageName);
 		}
 		if (_unknownFields != null)
 		{
@@ -345,20 +345,20 @@ public sealed class PlayEntityMontagePush : IMessage<PlayEntityMontagePush>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 21u:
-				StartTimeSeconds = input.ReadFloat();
-				break;
-			case 34u:
-				MontageName = input.ReadString();
-				break;
-			case 42u:
+			case 10u:
 				StartSection = input.ReadString();
 				break;
-			case 80u:
+			case 29u:
+				StartTimeSeconds = input.ReadFloat();
+				break;
+			case 37u:
+				SpeedRatio = input.ReadFloat();
+				break;
+			case 40u:
 				MontageHashCode = input.ReadInt32();
 				break;
-			case 109u:
-				SpeedRatio = input.ReadFloat();
+			case 98u:
+				MontageName = input.ReadString();
 				break;
 			}
 		}

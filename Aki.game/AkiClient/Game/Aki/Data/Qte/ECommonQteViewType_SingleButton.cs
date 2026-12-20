@@ -12,5 +12,7 @@ public enum ECommonQteViewType_SingleButton : byte
 	单按钮无图标快启动界面,
 	圆环单击界面,
 	缩圈单击界面,
+	区间点击界面,
+	HuntBulbs缩圈点击,
 	ECommonQteViewType_MAX
 }

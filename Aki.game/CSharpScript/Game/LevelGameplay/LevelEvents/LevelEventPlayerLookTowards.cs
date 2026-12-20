@@ -30,7 +30,7 @@ public class LevelEventPlayerLookTowards : LevelEventBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)27, "PlayerLookTowards配置类型不支持", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)27, "PlayerLookTowards配置类型不支持", default(ReadOnlySpan<(string, object)>));
 		}
 		FinishExecute(value: true);
 	}

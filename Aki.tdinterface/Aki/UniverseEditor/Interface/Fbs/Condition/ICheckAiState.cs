@@ -47,11 +47,6 @@ public struct ICheckAiState : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckAiState GetRootAsICheckAiState(ByteBuffer _bb)
 	{
 		return GetRootAsICheckAiState(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckAiState : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckAiState> CreateICheckAiState(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, ECompare Compare = ECompare.Eq, EAiStateType StateType = EAiStateType.AnimalStandUp)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddStateType(builder, StateType);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckAiState(builder);
-	}
-
-	public static void StartICheckAiState(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddStateType(FlatBufferBuilder builder, EAiStateType stateType)
-	{
-		builder.AddByte(2, (byte)stateType, (byte)0);
-	}
-
-	public static Offset<ICheckAiState> EndICheckAiState(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckAiState>(builder.EndTable());
-	}
-
-	public ICheckAiStateT UnPack()
-	{
-		ICheckAiStateT checkAiStateT = new ICheckAiStateT();
-		UnPackTo(checkAiStateT);
-		return checkAiStateT;
-	}
-
-	public void UnPackTo(ICheckAiStateT _o)
-	{
-		_o.Type = Type;
-		_o.Compare = Compare;
-		_o.StateType = StateType;
-	}
-
-	public static Offset<ICheckAiState> Pack(FlatBufferBuilder builder, ICheckAiStateT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckAiState(builder, _o.Type, _o.Compare, _o.StateType);
 	}
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct DrinksOrnament : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? LocationCache;
+	private Dictionary<int, IntArray>? LocationCache;
 
-	private FrozenDictionary<int, IntArray>? RotationCache;
+	private Dictionary<int, IntArray>? RotationCache;
 
-	private FrozenDictionary<int, int>? ScaleCache;
+	private Dictionary<int, int>? ScaleCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -298,7 +297,7 @@ public struct DrinksOrnament : IFlatbufferObject
 	{
 		if (LocationCache == null)
 		{
-			LocationCache = LocationIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			LocationCache = LocationIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -306,7 +305,7 @@ public struct DrinksOrnament : IFlatbufferObject
 	{
 		if (RotationCache == null)
 		{
-			RotationCache = RotationIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			RotationCache = RotationIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -314,25 +313,7 @@ public struct DrinksOrnament : IFlatbufferObject
 	{
 		if (ScaleCache == null)
 		{
-			ScaleCache = ScaleIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ScaleCache = ScaleIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetLocationFrozenDict()
-	{
-		EnsureLocationCacheIfNeeded();
-		return LocationCache;
-	}
-
-	public FrozenDictionary<int, IntArray> GetRotationFrozenDict()
-	{
-		EnsureRotationCacheIfNeeded();
-		return RotationCache;
-	}
-
-	public FrozenDictionary<int, int> GetScaleFrozenDict()
-	{
-		EnsureScaleCacheIfNeeded();
-		return ScaleCache;
 	}
 }

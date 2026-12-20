@@ -11,11 +11,11 @@ public sealed class GravityFlipInteractResponse : IMessage<GravityFlipInteractRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int CurGravityFlipTypeFieldNumber = 8;
+	public const int CurGravityFlipTypeFieldNumber = 6;
 
 	private GravityFlipType curGravityFlipType_;
 
@@ -153,12 +153,12 @@ public sealed class GravityFlipInteractResponse : IMessage<GravityFlipInteractRe
 	{
 		if (CurGravityFlipType != GravityFlipType.GravityUp)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)CurGravityFlipType);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class GravityFlipInteractResponse : IMessage<GravityFlipInteractRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 48u:
 				CurGravityFlipType = (GravityFlipType)input.ReadEnum();
 				break;
-			case 80u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

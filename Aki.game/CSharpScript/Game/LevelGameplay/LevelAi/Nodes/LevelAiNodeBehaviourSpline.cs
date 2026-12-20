@@ -92,7 +92,7 @@ public class LevelAiNodeBehaviourSpline : LevelAiStandaloneNode
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", CreatureDataComponent.GetPbDataId());
 			buffer[1] = ("SplineEntityId", SplineId);
-			instance.Error((ELogModule)96, (ELogAuthor)43, "[LevelAiTaskMoveWithSpline] GameSplineComponent初始化失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)98, (ELogAuthor)43, "[LevelAiTaskMoveWithSpline] GameSplineComponent初始化失败", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		ISplineType option = gameSplineComponent.Option;
@@ -103,7 +103,7 @@ public class LevelAiNodeBehaviourSpline : LevelAiStandaloneNode
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityId", CreatureDataComponent.GetPbDataId());
 			buffer2[1] = ("SplineEntityId", SplineId);
-			instance2.Error((ELogModule)96, (ELogAuthor)30, "[LevelAiTaskMoveWithSpline] SplineComponent配置类型不是LevelAI", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)98, (ELogAuthor)30, "[LevelAiTaskMoveWithSpline] SplineComponent配置类型不是LevelAI", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		LevelAiTaskSuccess levelAiTaskSuccess = new LevelAiTaskSuccess();
@@ -135,7 +135,7 @@ public class LevelAiNodeBehaviourSpline : LevelAiStandaloneNode
 					buffer3[0] = ("EntityId", CreatureDataComponent.GetPbDataId());
 					buffer3[1] = ("最近的点", nearestPatrolPointIndex);
 					buffer3[2] = ("当前状态", num3);
-					instance3.Info((ELogModule)96, (ELogAuthor)43, "选择初始的移动状态", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Info((ELogModule)98, (ELogAuthor)43, "选择初始的移动状态", (ReadOnlySpan<(string, object)>)buffer3);
 					flag = true;
 					CharacterPlanComponent.WorldState.SetIntWorldState(key, num3);
 					CharacterPlanComponent.WorldStateProxy.SetIntWorldState(key, num3);
@@ -169,7 +169,7 @@ public class LevelAiNodeBehaviourSpline : LevelAiStandaloneNode
 		buffer[0] = ("EntityId", CreatureDataComponent.GetPbDataId());
 		buffer[1] = ("startIndex", startIndex);
 		buffer[2] = ("endIndex", endIndex);
-		instance.Info((ELogModule)96, (ELogAuthor)43, "生成MoveAlongStep", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)98, (ELogAuthor)43, "生成MoveAlongStep", (ReadOnlySpan<(string, object)>)buffer);
 		LevelAiTaskMoveAlong levelAiTaskMoveAlong = new LevelAiTaskMoveAlong();
 		levelAiTaskMoveAlong.Serialize(CharacterPlanComponent, CreatureDataComponent, Description + " 样条路径" + startIndex + "到" + endIndex);
 		List<MoveCharacterPoint> list = new List<MoveCharacterPoint>();

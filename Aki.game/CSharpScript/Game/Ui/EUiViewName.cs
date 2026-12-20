@@ -44,6 +44,10 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 
 	public static readonly EUiViewName QuickRoleSelectView = new EUiViewName("QuickRoleSelectView");
 
+	public static readonly EUiViewName RoleTeachingRoleSelectView = new EUiViewName("RoleTeachingRoleSelectView");
+
+	public static readonly EUiViewName RoleTeachingPopupView = new EUiViewName("RoleTeachingPopupView");
+
 	public static readonly EUiViewName PersonalQuickRoleSelectView = new EUiViewName("PersonalQuickRoleSelectView");
 
 	public static readonly EUiViewName TeamRoleSelectWithModelView = new EUiViewName("TeamRoleSelectWithModelView");
@@ -174,6 +178,8 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 
 	public static readonly EUiViewName PlotHintView = new EUiViewName("PlotHintView");
 
+	public static readonly EUiViewName PlotNameView = new EUiViewName("PlotNameView");
+
 	public static readonly EUiViewName SummaryPopView = new EUiViewName("SummaryPopView");
 
 	public static readonly EUiViewName PlotReviewView = new EUiViewName("PlotReviewView");
@@ -181,6 +187,8 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 	public static readonly EUiViewName AdmissionStudentCardView = new EUiViewName("AdmissionStudentCardView");
 
 	public static readonly EUiViewName VideoPromptView = new EUiViewName("VideoPromptView");
+
+	public static readonly EUiViewName PlotLibertyTipView = new EUiViewName("PlotLibertyTipView");
 
 	public static readonly EUiViewName NetWorkMaskView = new EUiViewName("NetWorkMaskView");
 
@@ -247,6 +255,14 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 	public static readonly EUiViewName LordGymLoadingView = new EUiViewName("LordGymLoadingView");
 
 	public static readonly EUiViewName LordGymThird5LoadingView = new EUiViewName("LordGymThird5LoadingView");
+
+	public static readonly EUiViewName LordGymFourthBossSelectView = new EUiViewName("LordGymFourthBossSelectView");
+
+	public static readonly EUiViewName LordGymFourthDifficultySelectView = new EUiViewName("LordGymFourthDifficultySelectView");
+
+	public static readonly EUiViewName LordGymFourthLittleLoadingView = new EUiViewName("LordGymFourthLittleLoadingView");
+
+	public static readonly EUiViewName LordGymFourthLoadingView = new EUiViewName("LordGymFourthLoadingView");
 
 	public static readonly EUiViewName LordGymFirstBossSelectView = new EUiViewName("LordGymFirstBossSelectView");
 
@@ -420,6 +436,8 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 
 	public static readonly EUiViewName GenericPromptView = new EUiViewName("GenericPromptView");
 
+	public static readonly EUiViewName PsTipView = new EUiViewName("PsTipView");
+
 	public static readonly EUiViewName JoinTeamView = new EUiViewName("JoinTeamView");
 
 	public static readonly EUiViewName MarqueeView = new EUiViewName("MarqueeView");
@@ -477,6 +495,8 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 	public static readonly EUiViewName FriendMultipleApplyView = new EUiViewName("FriendMultipleApplyView");
 
 	public static readonly EUiViewName PhantomExploreSetView = new EUiViewName("PhantomExploreSetView");
+
+	public static readonly EUiViewName RouletteAssemblyTipsVehicleSelectInfoView = new EUiViewName("RouletteAssemblyTipsVehicleSelectInfoView");
 
 	public static readonly EUiViewName SelectedFriendChatView = new EUiViewName("SelectedFriendChatView");
 
@@ -569,6 +589,8 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 	public static readonly EUiViewName InfoDisplayTypeFourNewView = new EUiViewName("InfoDisplayTypeFourNewView");
 
 	public static readonly EUiViewName InfoDisplayTypeFiveView = new EUiViewName("InfoDisplayTypeFiveView");
+
+	public static readonly EUiViewName InformationPopView = new EUiViewName("InformationPopView");
 
 	public static readonly EUiViewName InfoDisplayAttachmentBigImgView = new EUiViewName("InfoDisplayAttachmentBigImgView");
 
@@ -676,6 +698,14 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 
 	public static readonly EUiViewName UnOpenedAreaCountDownFloatTips = new EUiViewName("UnOpenedAreaCountDownFloatTips");
 
+	public static readonly EUiViewName MechaScorePrepareCountDownFloatTips = new EUiViewName("MechaScorePrepareCountDownFloatTips");
+
+	public static readonly EUiViewName MechaScoreFloatTips = new EUiViewName("MechaScoreFloatTips");
+
+	public static readonly EUiViewName MechaScoreCountDownFloatTips = new EUiViewName("MechaScoreCountDownFloatTips");
+
+	public static readonly EUiViewName MechaScoreFinishFloatTips = new EUiViewName("MechaScoreFinishFloatTips");
+
 	public static readonly EUiViewName LevelGamePlayPrepareCountDown = new EUiViewName("LevelGamePlayPrepareCountDown");
 
 	public static readonly EUiViewName LevelGamePlayMotorPrepareCountDown = new EUiViewName("LevelGamePlayMotorPrepareCountDown");
@@ -707,6 +737,8 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 	public static readonly EUiViewName PrepareCountdownFloatTips = new EUiViewName("PrepareCountdownFloatTips");
 
 	public static readonly EUiViewName ComboTeachingFloatTips = new EUiViewName("ComboTeachingFloatTips");
+
+	public static readonly EUiViewName TeachingTipsView = new EUiViewName("TeachingTipsView");
 
 	public static readonly EUiViewName InfluenceReputationView = new EUiViewName("InfluenceReputationView");
 
@@ -841,6 +873,8 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 	public static readonly EUiViewName RoleElementView = new EUiViewName("RoleElementView");
 
 	public static readonly EUiViewName ComboTeachingView = new EUiViewName("ComboTeachingView");
+
+	public static readonly EUiViewName ComboTimelineReplayView = new EUiViewName("ComboTimelineReplayView");
 
 	public static readonly EUiViewName PersonalRootView = new EUiViewName("PersonalRootView");
 
@@ -1336,6 +1370,8 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 
 	public static readonly EUiViewName MotorSkinBuyDetailView = new EUiViewName("MotorSkinBuyDetailView");
 
+	public static readonly EUiViewName MechaSkinBuyDetailView = new EUiViewName("MechaSkinBuyDetailView");
+
 	public static readonly EUiViewName EquipBuffItemDetailView = new EUiViewName("EquipBuffItemDetailView");
 
 	public static readonly EUiViewName RoleOrnamentShowView = new EUiViewName("RoleOrnamentShowView");
@@ -1773,6 +1809,60 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 	public static readonly EUiViewName DangoMonopolyTipsView = new EUiViewName("DangoMonopolyTipsView");
 
 	public static readonly EUiViewName DangoMonopolyRollDiceView = new EUiViewName("DangoMonopolyRollDiceView");
+
+	public static readonly EUiViewName DiceGameMainView = new EUiViewName("DiceGameMainView");
+
+	public static readonly EUiViewName DiceGameRankMainView = new EUiViewName("DiceGameRankMainView");
+
+	public static readonly EUiViewName DiceGameBossListView = new EUiViewName("DiceGameBossListView");
+
+	public static readonly EUiViewName DiceGameRewardView = new EUiViewName("DiceGameRewardView");
+
+	public static readonly EUiViewName DiceGameCollectView = new EUiViewName("DiceGameCollectView");
+
+	public static readonly EUiViewName DiceGameAssemblyView = new EUiViewName("DiceGameAssemblyView");
+
+	public static readonly EUiViewName DiceGameBattleMainView = new EUiViewName("DiceGameBattleMainView");
+
+	public static readonly EUiViewName DiceGameSettlementView = new EUiViewName("DiceGameSettlementView");
+
+	public static readonly EUiViewName DiceGameResultView = new EUiViewName("DiceGameResultView");
+
+	public static readonly EUiViewName DiceGamePrepareWarView = new EUiViewName("DiceGamePrepareWarView");
+
+	public static readonly EUiViewName DiceGameNpcSelectView = new EUiViewName("DiceGameNpcSelectView");
+
+	public static readonly EUiViewName DiceGameLoadoutSelectView = new EUiViewName("DiceGameLoadoutSelectView");
+
+	public static readonly EUiViewName DiceGameBadgeSelectView = new EUiViewName("DiceGameBadgeSelectView");
+
+	public static readonly EUiViewName DiceGameBattleLoadingView = new EUiViewName("DiceGameBattleLoadingView");
+
+	public static readonly EUiViewName DiceGameRewardSettlementView = new EUiViewName("DiceGameRewardSettlementView");
+
+	public static readonly EUiViewName DiceGameBetSettlementView = new EUiViewName("DiceGameBetSettlementView");
+
+	public static readonly EUiViewName DiceGameRankPromotionView = new EUiViewName("DiceGameRankPromotionView");
+
+	public static readonly EUiViewName DiceGameTipsView = new EUiViewName("DiceGameTipsView");
+
+	public static readonly EUiViewName DiceGameBattleTipsView = new EUiViewName("DiceGameBattleTipsView");
+
+	public static readonly EUiViewName DiceGameConfirmView = new EUiViewName("DiceGameConfirmView");
+
+	public static readonly EUiViewName DiceGameWeatherView = new EUiViewName("DiceGameWeatherView");
+
+	public static readonly EUiViewName DiceGameRoundView = new EUiViewName("DiceGameRoundView");
+
+	public static readonly EUiViewName DiceGameRollResultView = new EUiViewName("DiceGameRollResultView");
+
+	public static readonly EUiViewName DiceGameRulesView = new EUiViewName("DiceGameRulesView");
+
+	public static readonly EUiViewName DiceGameEmoteView = new EUiViewName("DiceGameEmoteView");
+
+	public static readonly EUiViewName DiceGameUnlockTipView = new EUiViewName("DiceGameUnlockTipView");
+
+	public static readonly EUiViewName DiceGameLevelUpView = new EUiViewName("DiceGameLevelUpView");
 
 	public static readonly EUiViewName DangoMonopolyTransitionView = new EUiViewName("DangoMonopolyTransitionView");
 
@@ -2830,6 +2920,18 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 
 	public static readonly EUiViewName ActivityUnlockTipRealmBetweenView = new EUiViewName("ActivityUnlockTipRealmBetweenView");
 
+	public static readonly EUiViewName ArchipelagoMainView = new EUiViewName("ArchipelagoMainView");
+
+	public static readonly EUiViewName ArchipelagoTravelTaskView = new EUiViewName("ArchipelagoTravelTaskView");
+
+	public static readonly EUiViewName ArchipelagoPhantomTaskView = new EUiViewName("ArchipelagoPhantomTaskView");
+
+	public static readonly EUiViewName ArchipelagoVehicleTaskView = new EUiViewName("ArchipelagoVehicleTaskView");
+
+	public static readonly EUiViewName ArchipelagoLevelTipsView = new EUiViewName("ArchipelagoLevelTipsView");
+
+	public static readonly EUiViewName ActivityUnlockTipArchipelagoView = new EUiViewName("ActivityUnlockTipArchipelagoView");
+
 	public static readonly EUiViewName WriteLetterView = new EUiViewName("WriteLetterView");
 
 	public static readonly EUiViewName LetterBackupDisplayView = new EUiViewName("LetterBackupDisplayView");
@@ -3153,6 +3255,148 @@ public readonly struct EUiViewName : IEquatable<EUiViewName>, IStaticVariableRes
 	public static readonly EUiViewName PianoGameplayView = new EUiViewName("PianoGameplayView");
 
 	public static readonly EUiViewName AnimatedScreenTextView = new EUiViewName("AnimatedScreenTextView");
+
+	public static readonly EUiViewName LawlessZoneAlertView = new EUiViewName("LawlessZoneAlertView");
+
+	public static readonly EUiViewName DartsPrepareView = new EUiViewName("DartsPrepareView");
+
+	public static readonly EUiViewName DartsDartSelectView = new EUiViewName("DartsDartSelectView");
+
+	public static readonly EUiViewName DartsMainView = new EUiViewName("DartsMainView");
+
+	public static readonly EUiViewName DartsSkillShowView = new EUiViewName("DartsSkillShowView");
+
+	public static readonly EUiViewName DartsSettlementView = new EUiViewName("DartsSettlementView");
+
+	public static readonly EUiViewName RedNameMonsterBattleHallView = new EUiViewName("RedNameMonsterBattleHallView");
+
+	public static readonly EUiViewName RedNameMonsterEnterTipsView = new EUiViewName("RedNameMonsterEnterTipsView");
+
+	public static readonly EUiViewName RedNameMonsterProgressTipsView = new EUiViewName("RedNameMonsterProgressTipsView");
+
+	public static readonly EUiViewName ActivityMechaSyncMainView = new EUiViewName("ActivityMechaSyncMainView");
+
+	public static readonly EUiViewName ActivityMechaSyncRuleView = new EUiViewName("ActivityMechaSyncRuleView");
+
+	public static readonly EUiViewName ActivityMechaSyncLevelDetailView = new EUiViewName("ActivityMechaSyncLevelDetailView");
+
+	public static readonly EUiViewName ActivityMechaSyncRewardView = new EUiViewName("ActivityMechaSyncRewardView");
+
+	public static readonly EUiViewName ActivityMechaSyncResultView = new EUiViewName("ActivityMechaSyncResultView");
+
+	public static readonly EUiViewName ActivityMechaSyncFailResultView = new EUiViewName("ActivityMechaSyncFailResultView");
+
+	public static readonly EUiViewName MainLineProgressRegionSwitchView = new EUiViewName("MainLineProgressRegionSwitchView");
+
+	public static readonly EUiViewName MainLineProgressNewUnionView = new EUiViewName("MainLineProgressNewUnionView");
+
+	public static readonly EUiViewName MainLineProgressMengZhouView = new EUiViewName("MainLineProgressMengZhouView");
+
+	public static readonly EUiViewName MainLineProgressNewUnionNodeView = new EUiViewName("MainLineProgressNewUnionNodeView");
+
+	public static readonly EUiViewName MainLineProgressMengZhouNodeView = new EUiViewName("MainLineProgressMengZhouNodeView");
+
+	public static readonly EUiViewName MainLineProgressMedalView = new EUiViewName("MainLineProgressMedalView");
+
+	public static readonly EUiViewName MainLineProgressSummaryTipsView = new EUiViewName("MainLineProgressSummaryTipsView");
+
+	public static readonly EUiViewName MainLineProgressMedalTipsView = new EUiViewName("MainLineProgressMedalTipsView");
+
+	public static readonly EUiViewName MainLineProgressPhotoView = new EUiViewName("MainLineProgressPhotoView");
+
+	public static readonly EUiViewName ChronicleMainView = new EUiViewName("ChronicleMainView");
+
+	public static readonly EUiViewName ChronicleQuestView = new EUiViewName("ChronicleQuestView");
+
+	public static readonly EUiViewName ChronicleQuestPopView = new EUiViewName("ChronicleQuestPopView");
+
+	public static readonly EUiViewName ChronicleChangeZoneView = new EUiViewName("ChronicleChangeZoneView");
+
+	public static readonly EUiViewName ChronicleFunFactView = new EUiViewName("ChronicleFunFactView");
+
+	public static readonly EUiViewName ChronicleFunFactPopupView = new EUiViewName("ChronicleFunFactPopupView");
+
+	public static readonly EUiViewName ChronicleFunFactCollectPopupView = new EUiViewName("ChronicleFunFactCollectPopupView");
+
+	public static readonly EUiViewName ChronicleBossChallengeView = new EUiViewName("ChronicleBossChallengeView");
+
+	public static readonly EUiViewName ChronicleBossPopupView = new EUiViewName("ChronicleBossPopupView");
+
+	public static readonly EUiViewName ChronicleExploreView = new EUiViewName("ChronicleExploreView");
+
+	public static readonly EUiViewName ChronicleExploreDetailView = new EUiViewName("ChronicleExploreDetailView");
+
+	public static readonly EUiViewName DarkTideBattleTeamView = new EUiViewName("DarkTideBattleTeamView");
+
+	public static readonly EUiViewName DarkTideBattleSelectRoleView = new EUiViewName("DarkTideBattleSelectRoleView");
+
+	public static readonly EUiViewName DarkTideInventoryView = new EUiViewName("DarkTideInventoryView");
+
+	public static readonly EUiViewName DarkTideRewardSelectView = new EUiViewName("DarkTideRewardSelectView");
+
+	public static readonly EUiViewName DarkTideMarkHintView = new EUiViewName("DarkTideMarkHintView");
+
+	public static readonly EUiViewName DarkTideAttrUpgradeView = new EUiViewName("DarkTideAttrUpgradeView");
+
+	public static readonly EUiViewName DarkTideLoadingView = new EUiViewName("DarkTideLoadingView");
+
+	public static readonly EUiViewName DarkTideMatchingView = new EUiViewName("DarkTideMatchingView");
+
+	public static readonly EUiViewName DarkTideSelectLevelView = new EUiViewName("DarkTideSelectLevelView");
+
+	public static readonly EUiViewName DarkTideLevelScoreView = new EUiViewName("DarkTideLevelScoreView");
+
+	public static readonly EUiViewName DarkTideCurseOverviewView = new EUiViewName("DarkTideCurseOverviewView");
+
+	public static readonly EUiViewName DarkTideFuncMenuView = new EUiViewName("DarkTideFuncMenuView");
+
+	public static readonly EUiViewName DarkTideMatchPopupView = new EUiViewName("DarkTideMatchPopupView");
+
+	public static readonly EUiViewName DarkTideInviteApplyView = new EUiViewName("DarkTideInviteApplyView");
+
+	public static readonly EUiViewName VehicleSwitchView = new EUiViewName("VehicleSwitchView");
+
+	public static readonly EUiViewName MechaRootView = new EUiViewName("MechaRootView");
+
+	public static readonly EUiViewName MechaTestView = new EUiViewName("MechaTestView");
+
+	public static readonly EUiViewName MechaManoeuvreTraitPopupView = new EUiViewName("MechaManoeuvreTraitPopupView");
+
+	public static readonly EUiViewName MechaAttributeDetailView = new EUiViewName("MechaAttributeDetailView");
+
+	public static readonly EUiViewName MechaRewardPreviewView = new EUiViewName("MechaRewardPreviewView");
+
+	public static readonly EUiViewName MechaLevelUpView = new EUiViewName("MechaLevelUpView");
+
+	public static readonly EUiViewName MechaPartRootView = new EUiViewName("MechaPartRootView");
+
+	public static readonly EUiViewName MechaDiyPresetRootView = new EUiViewName("MechaDiyPresetRootView");
+
+	public static readonly EUiViewName MechaDiyPresetEditRootView = new EUiViewName("MechaDiyPresetEditRootView");
+
+	public static readonly EUiViewName MechaDiyPresetNameInputView = new EUiViewName("MechaDiyPresetNameInputView");
+
+	public static readonly EUiViewName MechaDiyRecommendedPresetExpandView = new EUiViewName("MechaDiyRecommendedPresetExpandView");
+
+	public static readonly EUiViewName MechaSkillDescriptionView = new EUiViewName("MechaSkillDescriptionView");
+
+	public static readonly EUiViewName MechaSkillInputView = new EUiViewName("MechaSkillInputView");
+
+	public static readonly EUiViewName MechaScenePopupView = new EUiViewName("MechaScenePopupView");
+
+	public static readonly EUiViewName WheelTowerBurnRoleSelectView = new EUiViewName("WheelTowerBurnRoleSelectView");
+
+	public static readonly EUiViewName ActivityMainLineRewardSubView = new EUiViewName("ActivityMainLineRewardSubView");
+
+	public static readonly EUiViewName GeographMainView = new EUiViewName("GeographMainView");
+
+	public static readonly EUiViewName GeographLevelFirstOpenView = new EUiViewName("GeographLevelFirstOpenView");
+
+	public static readonly EUiViewName GeographResultView = new EUiViewName("GeographResultView");
+
+	public static readonly EUiViewName SpeedingCarView = new EUiViewName("SpeedingCarView");
+
+	public static readonly EUiViewName HuntBulbsView = new EUiViewName("HuntBulbsView");
 
 	private EUiViewName(string value)
 	{

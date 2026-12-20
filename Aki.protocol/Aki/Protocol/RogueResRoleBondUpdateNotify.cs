@@ -13,9 +13,9 @@ public sealed class RogueResRoleBondUpdateNotify : IMessage<RogueResRoleBondUpda
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleBondInfosFieldNumber = 11;
+	public const int RoleBondInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<RoleBondInfo> _repeated_roleBondInfos_codec = FieldCodec.ForMessage<RoleBondInfo>(90u, RoleBondInfo.Parser);
+	private static readonly FieldCodec<RoleBondInfo> _repeated_roleBondInfos_codec = FieldCodec.ForMessage<RoleBondInfo>(82u, RoleBondInfo.Parser);
 
 	private readonly RepeatedField<RoleBondInfo> roleBondInfos_ = new RepeatedField<RoleBondInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RogueResRoleBondUpdateNotify : IMessage<RogueResRoleBondUpda
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

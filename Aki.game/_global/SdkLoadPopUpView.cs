@@ -51,7 +51,7 @@ public class SdkLoadPopUpView : UiViewBase
 			if (CurrentLeftTime < 0)
 			{
 				CloseMe();
-				Log.Instance.Warn((ELogModule)113, (ELogAuthor)28, "SDK:读取中弹窗触发自动关闭", new ReadOnlySpan<(string, object)>(("reason", (object)Data.OpenReason)));
+				Log.Instance.Warn((ELogModule)116, (ELogAuthor)28, "SDK:读取中弹窗触发自动关闭", new ReadOnlySpan<(string, object)>(("reason", (object)Data.OpenReason)));
 			}
 		}), 1000f, 1f, (Stat)null, (string)null, true);
 	}

@@ -13,13 +13,13 @@ public sealed class ConditionGroupStateRequest : IMessage<ConditionGroupStateReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConditionModuleFieldNumber = 7;
+	public const int ConditionModuleFieldNumber = 1;
 
 	private int conditionModule_;
 
-	public const int ConditionGroupIdsFieldNumber = 11;
+	public const int ConditionGroupIdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_conditionGroupIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_conditionGroupIds_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> conditionGroupIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class ConditionGroupStateRequest : IMessage<ConditionGroupStateReq
 	{
 		if (ConditionModule != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ConditionModule);
 		}
 		conditionGroupIds_.WriteTo(ref output, _repeated_conditionGroupIds_codec);
@@ -205,11 +205,11 @@ public sealed class ConditionGroupStateRequest : IMessage<ConditionGroupStateReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				ConditionModule = input.ReadInt32();
 				break;
-			case 88u:
-			case 90u:
+			case 80u:
+			case 82u:
 				conditionGroupIds_.AddEntriesFrom(ref input, _repeated_conditionGroupIds_codec);
 				break;
 			}

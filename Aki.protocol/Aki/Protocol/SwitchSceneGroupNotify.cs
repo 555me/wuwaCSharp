@@ -11,11 +11,11 @@ public sealed class SwitchSceneGroupNotify : IMessage<SwitchSceneGroupNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 10;
 
 	private int playerId_;
 
-	public const int GroupFieldNumber = 15;
+	public const int GroupFieldNumber = 4;
 
 	private int group_;
 
@@ -151,15 +151,15 @@ public sealed class SwitchSceneGroupNotify : IMessage<SwitchSceneGroupNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(PlayerId);
-		}
 		if (Group != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Group);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class SwitchSceneGroupNotify : IMessage<SwitchSceneGroupNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 120u:
+			case 32u:
 				Group = input.ReadInt32();
+				break;
+			case 80u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

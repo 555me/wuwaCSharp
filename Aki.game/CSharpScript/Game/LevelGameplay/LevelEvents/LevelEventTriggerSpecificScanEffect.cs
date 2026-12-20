@@ -38,7 +38,7 @@ public class LevelEventTriggerSpecificScanEffect : LevelEventBase
 		SpawnLocation = GetSpawnLocation(val.ScanEffect);
 		if (SpawnLocation == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "获取ChargeSlash扫描特效的触发位置失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "获取ChargeSlash扫描特效的触发位置失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		FTransformDouble transform = new FTransformDouble();
@@ -78,7 +78,7 @@ public class LevelEventTriggerSpecificScanEffect : LevelEventBase
 		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(triggerPosEntityId);
 		if (completeEntityData == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "获取ChargeSlash扫描特效的触发位置实体数据失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)triggerPosEntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "获取ChargeSlash扫描特效的触发位置实体数据失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)triggerPosEntityId)));
 			return null;
 		}
 		Vector val3 = Vector.Create();

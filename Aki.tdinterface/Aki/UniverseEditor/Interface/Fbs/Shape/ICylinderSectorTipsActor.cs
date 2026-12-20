@@ -86,11 +86,6 @@ public struct ICylinderSectorTipsActor : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICylinderSectorTipsActor GetRootAsICylinderSectorTipsActor(ByteBuffer _bb)
 	{
 		return GetRootAsICylinderSectorTipsActor(_bb, default);
@@ -112,88 +107,5 @@ public struct ICylinderSectorTipsActor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICylinderSectorTipsActor> CreateICylinderSectorTipsActor(FlatBufferBuilder builder, ETipsActorType Type = ETipsActorType.Sphere, ETipsActorColorType ColorType = ETipsActorColorType.Inner, float Radius = 0f, float Height = 0f, float Angle = 0f, byte NullMask = 0)
-	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(6);
-		AddAngle(builder, Angle);
-		AddHeight(builder, Height);
-		AddRadius(builder, Radius);
-		AddNullMask(builder, NullMask);
-		AddColorType(builder, ColorType);
-		AddType(builder, Type);
-		return EndICylinderSectorTipsActor(builder);
-	}
-
-	public static void StartICylinderSectorTipsActor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(6);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETipsActorType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddColorType(FlatBufferBuilder builder, ETipsActorColorType colorType)
-	{
-		builder.AddByte(1, (byte)colorType, (byte)0);
-	}
-
-	public static void AddRadius(FlatBufferBuilder builder, float radius)
-	{
-		builder.AddFloat(2, radius, 0.0);
-	}
-
-	public static void AddHeight(FlatBufferBuilder builder, float height)
-	{
-		builder.AddFloat(3, height, 0.0);
-	}
-
-	public static void AddAngle(FlatBufferBuilder builder, float angle)
-	{
-		builder.AddFloat(4, angle, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(5, nullMask, (byte)0);
-	}
-
-	public static Offset<ICylinderSectorTipsActor> EndICylinderSectorTipsActor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICylinderSectorTipsActor>(builder.EndTable());
-	}
-
-	public ICylinderSectorTipsActorT UnPack()
-	{
-		ICylinderSectorTipsActorT cylinderSectorTipsActorT = new ICylinderSectorTipsActorT();
-		UnPackTo(cylinderSectorTipsActorT);
-		return cylinderSectorTipsActorT;
-	}
-
-	public void UnPackTo(ICylinderSectorTipsActorT _o)
-	{
-		_o.Type = Type;
-		_o.ColorType = ColorType;
-		_o.Radius = Radius;
-		_o.Height = Height;
-		_o.Angle = Angle;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ICylinderSectorTipsActor> Pack(FlatBufferBuilder builder, ICylinderSectorTipsActorT _o)
-	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICylinderSectorTipsActor(builder, _o.Type, _o.ColorType, _o.Radius, _o.Height, _o.Angle, _o.NullMask);
 	}
 }

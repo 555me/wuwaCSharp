@@ -37,7 +37,7 @@ internal class RangeFailedEffectFixedPointHandler : RangeFailedEffectHandler
 			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 			if (result != ELoadEffectResult.Success)
 			{
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "GeneralLogicTree:CheckPointEffectController.SpawnEffect 错误", new ReadOnlySpan<(string, object)>(("result", (object)result)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "GeneralLogicTree:CheckPointEffectController.SpawnEffect 错误", new ReadOnlySpan<(string, object)>(("result", (object)result)));
 			}
 			else if (handle != 0)
 			{

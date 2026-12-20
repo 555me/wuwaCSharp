@@ -175,6 +175,7 @@ public class KeySettingViewModel
 		{
 			hiddenGamepadKeySettingRowData.ResetKey(EInputControllerType.Gamepad);
 		}
+		InputSettingsManager.Instance.RebuildCurrentCombinationRuntimeMappings();
 	}
 
 	public static void ExternalFinishEditKey()
@@ -649,28 +650,48 @@ public class KeySettingViewModel
 
 	private static List<KeySettingRowData> SetConnectedKey(KeySettingRowData keySettingRawData, List<string> keyNameList)
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 		List<KeySettingRowData> list = new List<KeySettingRowData>();
-		foreach (int connectedKeySettingId in keySettingRawData.ConnectedKeySettingIdList)
+		foreach (int linkedTarget in InputSettingsManager.Instance.GetLinkedTargets(keySettingRawData.ConfigId))
 		{
 			KeySettingRowData value = null;
-			Nullable config = ConfigKeySettingById.GetConfig(connectedKeySettingId, true);
-			if (config.HasValue)
+			Nullable config = ConfigKeySettingById.GetConfig(linkedTarget, true);
+			if (!config.HasValue)
 			{
-				KeySetting value2 = config.Value;
-				if (value2.OnlyWorkNotShow)
+				continue;
+			}
+			KeySetting value2 = config.Value;
+			if (value2.InputControllerType != 0)
+			{
+				value2 = config.Value;
+				if (value2.InputControllerType != (int)InputControllerType)
 				{
-					HiddenKeySettingRowDataMap.TryGetValue(connectedKeySettingId, out value);
-					goto IL_0060;
+					continue;
 				}
 			}
-			KeySettingRowDataMap.TryGetValue(connectedKeySettingId, out value);
-			goto IL_0060;
-			IL_0060:
-			if (value != null)
+			value2 = config.Value;
+			if (value2.OnlyWorkNotShow)
 			{
-				value.SetKey(keyNameList, InputControllerType);
+				HiddenKeySettingRowDataMap.TryGetValue(linkedTarget, out value);
+			}
+			else
+			{
+				KeySettingRowDataMap.TryGetValue(linkedTarget, out value);
+			}
+			bool flag = value != null;
+			if (value == null)
+			{
+				value = new KeySettingRowData();
+				value.InitializeKeySetting(config.Value);
+			}
+			if (value.SetKey(keyNameList, InputControllerType) & flag)
+			{
 				list.Add(value);
 			}
 		}

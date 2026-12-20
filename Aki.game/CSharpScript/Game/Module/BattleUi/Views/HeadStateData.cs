@@ -90,6 +90,10 @@ public class HeadStateData
 
 	private Action<bool>? OnRageActivatedCallback;
 
+	private Action<bool>? OnFightTagChangedCallback;
+
+	private Action<bool>? OnScanTagChangedCallback;
+
 	private Action<EAttributeType, float, float>? OnHardnessChangedCallback;
 
 	private Action<EAttributeType, float, float>? OnLevelChangedCallback;
@@ -108,6 +112,8 @@ public class HeadStateData
 
 	private ITagTask? FightTagListenTask;
 
+	private ITagTask? ScanTagListenTask;
+
 	private ITagTask? FallDownTagListenTask;
 
 	public bool HasHideTag;
@@ -115,6 +121,8 @@ public class HeadStateData
 	public bool HasDeadTag;
 
 	public bool HasFightTag;
+
+	public bool HasScanTag;
 
 	public bool HasFallDownTag;
 
@@ -125,6 +133,8 @@ public class HeadStateData
 	public double DistanceSquared;
 
 	public float? OriginalHp = 0f;
+
+	public bool MarkMonsterDefense;
 
 	public void Initialize(Entity entity)
 	{
@@ -163,6 +173,9 @@ public class HeadStateData
 		RefreshHpColor();
 		HasHideTag = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.隐藏状态条"]) ?? false;
 		HasFallDownTag = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪中"]) ?? false;
+		HasFightTag = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"]) ?? false;
+		HasScanTag = TagComponent?.HasTag(GameplayTagDefine.EGameplayTagId["角色.BaseRole.技能通用标识.扫描感应中"]) ?? false;
+		MarkMonsterDefense = HasFightTag || HasScanTag;
 		AddEntityEvents();
 	}
 
@@ -202,7 +215,9 @@ public class HeadStateData
 		HasHideTag = false;
 		HasDeadTag = false;
 		HasFightTag = false;
+		HasScanTag = false;
 		HasFallDownTag = false;
+		MarkMonsterDefense = false;
 	}
 
 	public virtual void UnBindAllCallback()
@@ -215,6 +230,8 @@ public class HeadStateData
 		OnHardnessHideChangedCallback = null;
 		OnHardnessActivatedCallback = null;
 		OnRageActivatedCallback = null;
+		OnFightTagChangedCallback = null;
+		OnScanTagChangedCallback = null;
 		OnHardnessChangedCallback = null;
 		OnLevelChangedCallback = null;
 		OnLifeChangedCallback = null;
@@ -253,6 +270,7 @@ public class HeadStateData
 				DeadTagListenTask = component.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.隐藏状态条"], OnHideTagChanged);
 				HideTagListenTask = component.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.濒死"], OnDeadTagChanged);
 				FightTagListenTask = component.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"], OnFightTagChanged);
+				ScanTagListenTask = component.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["角色.BaseRole.技能通用标识.扫描感应中"], OnScanTagChanged);
 				FallDownTagListenTask = component.ListenForTagAddOrRemove(GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪中"], OnFallDownTagChanged);
 			}
 			BaseAttributeComponent component2 = Entity.GetComponent<BaseAttributeComponent>();
@@ -322,6 +340,11 @@ public class HeadStateData
 			{
 				FightTagListenTask.EndTask();
 				FightTagListenTask = null;
+			}
+			if (ScanTagListenTask != null)
+			{
+				ScanTagListenTask.EndTask();
+				ScanTagListenTask = null;
 			}
 			if (FallDownTagListenTask != null)
 			{
@@ -435,9 +458,34 @@ public class HeadStateData
 		HasDeadTag = bTagExists;
 	}
 
+	public void BindOnFightTagChanged(Action<bool> onFightTagChanged)
+	{
+		OnFightTagChangedCallback = onFightTagChanged;
+	}
+
 	private void OnFightTagChanged(int tagId, bool bTagExists)
 	{
 		HasFightTag = bTagExists;
+		if (HasFightTag)
+		{
+			MarkMonsterDefense = true;
+		}
+		OnFightTagChangedCallback?.Invoke(bTagExists);
+	}
+
+	public void BindOnScanTagChanged(Action<bool> onScanTagChanged)
+	{
+		OnScanTagChangedCallback = onScanTagChanged;
+	}
+
+	private void OnScanTagChanged(int tagId, bool bTagExists)
+	{
+		HasScanTag = bTagExists;
+		if (HasScanTag)
+		{
+			MarkMonsterDefense = true;
+		}
+		OnScanTagChangedCallback?.Invoke(bTagExists);
 	}
 
 	public void BindOnHardnessChanged(Action<EAttributeType, float, float> onHardnessChanged)

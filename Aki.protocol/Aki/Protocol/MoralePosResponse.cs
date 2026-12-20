@@ -11,7 +11,7 @@ public sealed class MoralePosResponse : IMessage<MoralePosResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AreaPosFieldNumber = 8;
+	public const int AreaPosFieldNumber = 7;
 
 	private int areaPos_;
 
@@ -126,7 +126,7 @@ public sealed class MoralePosResponse : IMessage<MoralePosResponse>, IMessage, I
 	{
 		if (AreaPos != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(AreaPos);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MoralePosResponse : IMessage<MoralePosResponse>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

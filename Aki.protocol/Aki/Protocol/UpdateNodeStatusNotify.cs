@@ -11,19 +11,19 @@ public sealed class UpdateNodeStatusNotify : IMessage<UpdateNodeStatusNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 5;
+	public const int TreeOwnerIdFieldNumber = 6;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 4;
+	public const int TreeIncIdFieldNumber = 10;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 2;
+	public const int NodeIdFieldNumber = 1;
 
 	private int nodeId_;
 
-	public const int StatusFieldNumber = 3;
+	public const int StatusFieldNumber = 15;
 
 	private NodeStatus status_;
 
@@ -207,23 +207,23 @@ public sealed class UpdateNodeStatusNotify : IMessage<UpdateNodeStatusNotify>, I
 	{
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(NodeId);
-		}
-		if (Status != NodeStatus.NotActive)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)Status);
-		}
-		if (TreeIncId != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(TreeIncId);
 		}
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TreeOwnerId);
+		}
+		if (TreeIncId != 0L)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(TreeIncId);
+		}
+		if (Status != NodeStatus.NotActive)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)Status);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class UpdateNodeStatusNotify : IMessage<UpdateNodeStatusNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				NodeId = input.ReadInt32();
 				break;
-			case 24u:
-				Status = (NodeStatus)input.ReadEnum();
+			case 48u:
+				TreeOwnerId = input.ReadInt32();
 				break;
-			case 32u:
+			case 80u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 40u:
-				TreeOwnerId = input.ReadInt32();
+			case 120u:
+				Status = (NodeStatus)input.ReadEnum();
 				break;
 			}
 		}

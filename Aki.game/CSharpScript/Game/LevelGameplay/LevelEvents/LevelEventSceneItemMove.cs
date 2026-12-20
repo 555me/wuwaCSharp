@@ -30,7 +30,7 @@ public class LevelEventSceneItemMove : LevelEventBase
 		//IL_0331: Unknown result type (might be due to invalid IL or missing references)
 		if (inParams == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[LevelEventCharacterMove] 参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[LevelEventCharacterMove] 参数不合法", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}

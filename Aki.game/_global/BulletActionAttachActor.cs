@@ -39,7 +39,7 @@ public class BulletActionAttachActor : BulletActionBase
 				AActor? actor = bulletActionInfoAttachActor.Actor;
 				reference = ("Actor", (actor != null) ? ((UnrealUObject)actor).GetName() : null);
 				buffer[2] = ("NeedDetach", BulletInfo.ActorComponent.NeedDetach);
-				instance.Info((ELogModule)72, (ELogAuthor)21, "BulletActionAttachActor", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)74, (ELogAuthor)21, "BulletActionAttachActor", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (bulletActionInfoAttachActor.RelativeLocation.HasValue)
 			{

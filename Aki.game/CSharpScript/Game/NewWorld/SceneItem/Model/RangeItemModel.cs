@@ -22,7 +22,7 @@ public class RangeItemModel : ModelBase
 	{
 		if (BoxRangeCache.ContainsKey(rangeId))
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)30, "[RangeItemModel] Box Range Id 重复", new ReadOnlySpan<(string, object)>(("BoxRangeItem", (object)range)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)30, "[RangeItemModel] Box Range Id 重复", new ReadOnlySpan<(string, object)>(("BoxRangeItem", (object)range)));
 		}
 		BoxRangeCache[rangeId] = range;
 	}

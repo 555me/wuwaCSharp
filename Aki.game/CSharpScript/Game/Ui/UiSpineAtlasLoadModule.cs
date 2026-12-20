@@ -49,15 +49,15 @@ public class UiSpineAtlasLoadModule : UiResourceLoadModule
 
 		private void MoveNext()
 		{
-			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiSpineAtlasLoadModule uiSpineAtlasLoadModule = _003C_003E4__this;
 			USpineAtlasAsset result;
@@ -69,7 +69,7 @@ public class UiSpineAtlasLoadModule : UiResourceLoadModule
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_013f;
+					goto IL_0140;
 				}
 				_003C_003E8__1 = new _003C_003Ec__DisplayClass0_0();
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
@@ -100,12 +100,12 @@ public class UiSpineAtlasLoadModule : UiResourceLoadModule
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadAtlasAssetAsync_003Ed__0>(ref val, ref this);
 							return;
 						}
-						goto IL_013f;
+						goto IL_0140;
 					}
 					result = null;
 				}
 				goto end_IL_000e;
-				IL_013f:
+				IL_0140:
 				val.GetResult();
 				result = _003C_003E8__1.atlas;
 				end_IL_000e:;

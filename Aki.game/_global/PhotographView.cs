@@ -12,6 +12,7 @@ using CSharpScript.Core.Common;
 using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay.StaticScene;
+using CSharpScript.Game.Module.Activity.ActivityContent.Geograph;
 using CSharpScript.Game.Module.GeneralLogicTree.BehaviorNode.ChildQuestNode;
 using CSharpScript.Game.Module.Menu;
 using CSharpScript.Game.Module.Menu.SubViews.EyeProtect;
@@ -54,9 +55,190 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		PanelHideOnly
 	}
 
+	[CompilerGenerated]
+	private sealed class _003C_003Ec__DisplayClass80_0
+	{
+		public ActivityGeographModel model;
+
+		public int sessionId;
+
+		public PhotographView _003C_003E4__this;
+
+		public bool judgement;
+
+		internal void _003CCaptureGeographPhotoAsync_003Eb__1()
+		{
+			model.ReleasePhotoSession(sessionId);
+		}
+
+		internal void _003CCaptureGeographPhotoAsync_003Eb__0(bool opened)
+		{
+			bool flag = !_003C_003E4__this.IsDestroyOrDestroying && sessionId == _003C_003E4__this.GeographCaptureSessionId && sessionId == model.PhotoSessionId;
+			ActivityGeographController.Instance.OnPhotoSaveViewOpened(sessionId, opened & flag, judgement);
+			if (!opened & flag)
+			{
+				PhotographController.Instance.ResetShotStateForRetake();
+			}
+			if (sessionId == _003C_003E4__this.GeographCaptureSessionId)
+			{
+				_003C_003E4__this.IsCapturingGeographPhoto = false;
+			}
+		}
+	}
+
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__82 : IAsyncStateMachine
+	private struct _003CCaptureGeographPhotoAsync_003Ed__80 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public int sessionId;
+
+		public PhotographView _003C_003E4__this;
+
+		public bool judgement;
+
+		private _003C_003Ec__DisplayClass80_0 _003C_003E8__1;
+
+		private bool _003ChandedToSaveView_003E5__2;
+
+		private Awaiter<UTexture2D> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PhotographView photographView = _003C_003E4__this;
+			try
+			{
+				if (num != 0)
+				{
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass80_0();
+					_003C_003E8__1.sessionId = sessionId;
+					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
+					_003C_003E8__1.judgement = judgement;
+					_003C_003E8__1.model = ActivityGeographModel.Instance;
+					_003ChandedToSaveView_003E5__2 = false;
+				}
+				try
+				{
+					Awaiter<UTexture2D> val;
+					if (num != 0)
+					{
+						val = ScreenShotManager.TakeFullScreenShotToTextureAsync(bContainUi: false).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UTexture2D>, _003CCaptureGeographPhotoAsync_003Ed__80>(ref val, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					UTexture2D result = val.GetResult();
+					if (!photographView.IsDestroyOrDestroying && !photographView.IsHideOrHiding && _003C_003E8__1.sessionId == photographView.GeographCaptureSessionId && _003C_003E8__1.sessionId == _003C_003E8__1.model.PhotoSessionId && result != null && ((UnrealObject)result).IsValid() && _003C_003E8__1.model.SetPhotoTexture(_003C_003E8__1.sessionId, result))
+					{
+						Net.Instance.Send((EPushMessageId)27667, (IMessage)(object)PhotographPush.Create());
+						_003ChandedToSaveView_003E5__2 = true;
+						photographView.GeographPhotoHandedToSaveView = true;
+						PhotographController.Instance.ScreenShot(new PhotoSaveViewParam
+						{
+							ScreenShot = false,
+							PrepareFullScreenShot = true,
+							IsHiddenBattleView = false,
+							CaptureFullScene = true,
+							ExternalTexture = result,
+							OnRetake = () =>
+							{
+								_003C_003E8__1.model.ReleasePhotoSession(_003C_003E8__1.sessionId);
+							},
+							ShareId = 1
+						}, (bool opened) =>
+						{
+							bool flag2 = !_003C_003E8__1._003C_003E4__this.IsDestroyOrDestroying && _003C_003E8__1.sessionId == _003C_003E8__1._003C_003E4__this.GeographCaptureSessionId && _003C_003E8__1.sessionId == _003C_003E8__1.model.PhotoSessionId;
+							ActivityGeographController.Instance.OnPhotoSaveViewOpened(_003C_003E8__1.sessionId, opened & flag2, _003C_003E8__1.judgement);
+							if (!opened & flag2)
+							{
+								PhotographController.Instance.ResetShotStateForRetake();
+							}
+							if (_003C_003E8__1.sessionId == _003C_003E8__1._003C_003E4__this.GeographCaptureSessionId)
+							{
+								_003C_003E8__1._003C_003E4__this.IsCapturingGeographPhoto = false;
+							}
+						});
+					}
+				}
+				catch (Exception ex)
+				{
+					_003ChandedToSaveView_003E5__2 = false;
+					Log.Instance.ErrorWithStack((ELogModule)230, (ELogAuthor)124, "图寻快门截图失败", ex, default(ReadOnlySpan<(string, object)>));
+				}
+				finally
+				{
+					if (num < 0 && !_003ChandedToSaveView_003E5__2)
+					{
+						bool flag = _003C_003E8__1.sessionId == _003C_003E8__1.model.PhotoSessionId;
+						_003C_003E8__1.model.ReleasePhotoSession(_003C_003E8__1.sessionId);
+						if (_003C_003E8__1.sessionId == photographView.GeographCaptureSessionId)
+						{
+							photographView.IsCapturingGeographPhoto = false;
+							if (flag && !photographView.IsDestroyOrDestroying)
+							{
+								PhotographController.Instance.ResetShotStateForRetake();
+							}
+						}
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003E8__1 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003E8__1 = null;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnBeforeStartAsync_003Ed__89 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -138,7 +320,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__82>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__89>(ref val, ref this);
 						return;
 					}
 					goto IL_0112;
@@ -169,7 +351,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__82>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__89>(ref val, ref this);
 						return;
 					}
 					goto IL_0193;
@@ -213,7 +395,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__82>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__89>(ref val, ref this);
 							return;
 						}
 						break;
@@ -254,7 +436,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingStartSequenceAsync_003Ed__37 : IAsyncStateMachine
+	private struct _003COnPlayingStartSequenceAsync_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -288,7 +470,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__37>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__41>(ref val2, ref this);
 						return;
 					}
 				}
@@ -331,7 +513,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayEntityCameraOpenSequenceAsync_003Ed__38 : IAsyncStateMachine
+	private struct _003CPlayEntityCameraOpenSequenceAsync_003Ed__42 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -429,7 +611,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 										{
 											SimpleLevelSequenceActor simpleLevelSequenceActor = new SimpleLevelSequenceActor(levelSequence);
 											simpleLevelSequenceActor.PlayLoop(bReverse: false, -1, null, null, playRateStruct);
-											Log.Instance.Info((ELogModule)292, (ELogAuthor)59, "PlayEntityCameraOpenSequenceAsync: " + sequencePath, default(ReadOnlySpan<(string, object)>));
+											Log.Instance.Info((ELogModule)295, (ELogAuthor)59, "PlayEntityCameraOpenSequenceAsync: " + sequencePath, default(ReadOnlySpan<(string, object)>));
 											photographView2.EntityCameraSequenceActors.Add(simpleLevelSequenceActor);
 											loadDone.SetResult(default(UniTaskVoid));
 										}
@@ -449,7 +631,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayEntityCameraOpenSequenceAsync_003Ed__38>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayEntityCameraOpenSequenceAsync_003Ed__42>(ref val, ref this);
 								return;
 							}
 							goto IL_01dc;
@@ -499,6 +681,14 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private float ControlCameraRate;
 
 	private PhotographEntityPanel? EntityPanel;
+
+	private bool IsCapturingGeographPhoto;
+
+	private bool GeographPhotoHandedToSaveView;
+
+	private int GeographCaptureSessionId;
+
+	private int GeographCameraLevelId;
 
 	private PhotoSaveMarkItem? SceneMarkItem;
 
@@ -582,6 +772,12 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		FormationDataController.Instance.AddPlayerTag(playerId, GameplayTagDefine.EGameplayTagId["系统.功能.进入拍照"]);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Kuro.KuroEnableScreenShotSaveFile 0", (APlayerController)null);
 		GlobalData.BpEventManager.OnEnterPhotograph.Broadcast();
+		GeographCameraLevelId = 0;
+		if (PhotographController.Instance.CheckIfInEntityCamera())
+		{
+			PhotographController.Instance.TargetPreviewChanged += OnGeographTargetChanged;
+			OnGeographTargetChanged();
+		}
 		WorldEntity worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
 		if (worldEntity != null && ((ObjectBase)worldEntity).Valid)
 		{
@@ -692,6 +888,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		((FScriptDelegate)button8.OnPointDownCallBack).Unbind();
 		((FScriptDelegate)button8.OnPointUpCallBack).Unbind();
 		((FScriptDelegate)slider.OnValueChangeCb).Unbind();
+		PhotographController.Instance.FovRangeChanged -= OnFovRangeChanged;
 		((FScriptDelegate)draggable.OnPointerDragCallBack).Unbind();
 		((FScriptDelegate)draggable.OnPointerBeginDragCallBack).Unbind();
 		((FScriptDelegate)draggable.OnPointerEndDragCallBack).Unbind();
@@ -809,6 +1006,9 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				CameraZoomSpeed = ConfigCommonParamById.GetFloatConfig("PhotoFightCameraZoomSpeed") ?? 1f;
 			}
 			EyeProtectController.Instance.SwitchFilter(isOn: false);
+			PhotographController.Instance.RefreshCustomFovRange();
+			PhotographController.Instance.FovRangeChanged -= OnFovRangeChanged;
+			PhotographController.Instance.FovRangeChanged += OnFovRangeChanged;
 			RefreshFov();
 			HandleEntityPanel();
 			RedDotController.Instance.BindRedDot(ERedDotName.FunctionPhotograph, GetItem(19));
@@ -817,6 +1017,8 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnAfterHide()
 	{
+		CancelPendingGeographCapture();
+		PhotographController.Instance.FovRangeChanged -= OnFovRangeChanged;
 		InputDistributeController.Instance.UnBindTouches(new int[2] { 0, 1 }, OnTouch);
 		RedDotController.Instance.UnBindGivenUi(ERedDotName.FunctionPhotograph, GetItem(19));
 		StopEntityCameraSequences();
@@ -837,31 +1039,31 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__37))]
+	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__41))]
 	protected override UniTask OnPlayingStartSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingStartSequenceAsync_003Ed__37 obj = default;
+		_003COnPlayingStartSequenceAsync_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayEntityCameraOpenSequenceAsync_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CPlayEntityCameraOpenSequenceAsync_003Ed__42))]
 	private UniTask PlayEntityCameraOpenSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayEntityCameraOpenSequenceAsync_003Ed__38 obj = default;
+		_003CPlayEntityCameraOpenSequenceAsync_003Ed__42 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayEntityCameraOpenSequenceAsync_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayEntityCameraOpenSequenceAsync_003Ed__42>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1036,36 +1238,18 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnSetFov(float value)
 	{
-		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 		if (PhotographController.Instance.CheckIfInEntityCamera())
 		{
-			if (PhotographController.Instance.MinFov.HasValue && PhotographController.Instance.MaxFov.HasValue)
-			{
-				MathUtils instance = MathUtils.Instance;
-				double num = value;
-				GlobalConfigFromCsv value2 = PhotographController.Instance.MinFov.Value;
-				double num2 = double.Parse(value2.Value);
-				value2 = PhotographController.Instance.MaxFov.Value;
-				double num3 = double.Parse(value2.Value);
-				value2 = PhotographController.Instance.MaxFov.Value;
-				double num4 = double.Parse(value2.Value);
-				value2 = PhotographController.Instance.MinFov.Value;
-				double num5 = instance.RangeClamp(num, num2, num3, num4, double.Parse(value2.Value));
-				PhotographController.Instance.SetFov((float)num5);
-			}
+			float effectiveMinFov = PhotographController.Instance.EffectiveMinFov;
+			float effectiveMaxFov = PhotographController.Instance.EffectiveMaxFov;
+			float fov = MathUtils.Instance.RangeClamp(value, effectiveMinFov, effectiveMaxFov, effectiveMaxFov, effectiveMinFov);
+			PhotographController.Instance.SetFov(fov);
 		}
 		else
 		{
 			PhotographModel.Instance.GetPhotographerComponent()?.GetFov();
-			float fov = MathUtils.Instance.RangeClamp(value, MinFov, MaxFov, MaxFov, MinFov);
-			PhotographController.Instance.SetFov(fov);
+			float fov2 = MathUtils.Instance.RangeClamp(value, MinFov, MaxFov, MaxFov, MinFov);
+			PhotographController.Instance.SetFov(fov2);
 		}
 	}
 
@@ -1175,7 +1359,7 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null || !getCurrentEntity.Valid || getCurrentEntity?.Entity == null)
 		{
-			Log.Instance.Error((ELogModule)292, (ELogAuthor)59, "场景队伍数据当前实体为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)295, (ELogAuthor)59, "场景队伍数据当前实体为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CreatureDataComponent creatureDataComponent = ((Entity)getCurrentEntity.Entity).CheckGetComponent<CreatureDataComponent>();
@@ -1199,14 +1383,25 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnPhotographButtonClicked()
 	{
-		if (!PhotographController.Instance.IsFightPhotoCameraClosing())
+		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsCapturingGeographPhoto && !PhotographController.Instance.IsFightPhotoCameraClosing())
 		{
 			if (UiManager.Instance.IsViewOpen(EUiViewName.PhotographSetupView))
 			{
 				UiManager.Instance.CloseView(EUiViewName.PhotographSetupView);
 			}
-			PhotographController.Instance.SetHasTakenPhotoInThisSession();
-			Net.Instance.Send((EPushMessageId)27304, (IMessage)(object)PhotographPush.Create());
+			bool flag = PhotographController.Instance.CheckIfInEntityCamera() && !string.IsNullOrEmpty(PhotographController.Instance.GetTargetPreviewImagePath());
+			PhotographController.Instance.SetHasTakenPhotoInThisSession(flag);
+			if (flag)
+			{
+				ActivityGeographModel.Instance.MarkPhotoTaken(GeographCameraLevelId);
+				IsCapturingGeographPhoto = true;
+				GeographPhotoHandedToSaveView = false;
+				GeographCaptureSessionId = ActivityGeographModel.Instance.BeginPhotoSession();
+				UniTaskExtensions.Forget(CaptureGeographPhotoAsync(GeographCaptureSessionId, PhotographController.Instance.IsLastChecked));
+				return;
+			}
+			Net.Instance.Send((EPushMessageId)27667, (IMessage)(object)PhotographPush.Create());
 			PhotographController.Instance.ScreenShot(new PhotoSaveViewParam
 			{
 				ScreenShot = true,
@@ -1222,9 +1417,52 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
+	[AsyncStateMachine(typeof(_003CCaptureGeographPhotoAsync_003Ed__80))]
+	private UniTask CaptureGeographPhotoAsync(int sessionId, bool judgement)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CCaptureGeographPhotoAsync_003Ed__80 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.sessionId = sessionId;
+		obj.judgement = judgement;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CCaptureGeographPhotoAsync_003Ed__80>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private void OnGeographTargetChanged()
+	{
+		int levelIdByTargetPhotoPath = ActivityGeographConfig.Instance.GetLevelIdByTargetPhotoPath(PhotographController.Instance.GetTargetPreviewImagePath());
+		if (levelIdByTargetPhotoPath > 0 && levelIdByTargetPhotoPath != GeographCameraLevelId)
+		{
+			GeographCameraLevelId = levelIdByTargetPhotoPath;
+			ActivityGeographController.Instance.OnGeographCameraOpened(levelIdByTargetPhotoPath);
+		}
+	}
+
+	private void CancelPendingGeographCapture()
+	{
+		if (IsCapturingGeographPhoto && !GeographPhotoHandedToSaveView)
+		{
+			ActivityGeographModel instance = ActivityGeographModel.Instance;
+			bool flag = GeographCaptureSessionId == instance.PhotoSessionId;
+			instance.ReleasePhotoSession(GeographCaptureSessionId);
+			GeographCaptureSessionId = 0;
+			IsCapturingGeographPhoto = false;
+			if (flag)
+			{
+				PhotographController.Instance.ResetShotStateForRetake();
+			}
+		}
+	}
+
 	protected virtual void OnBackButtonClicked()
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		CancelPendingGeographCapture();
 		PhotographController.Instance.ClosePhotograph();
 	}
 
@@ -1267,22 +1505,24 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__82))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__89))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__82 obj = default;
+		_003COnBeforeStartAsync_003Ed__89 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__82>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__89>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnBeforeDestroy()
 	{
+		CancelPendingGeographCapture();
+		PhotographController.Instance.TargetPreviewChanged -= OnGeographTargetChanged;
 		int playerId = CreatureModel.Instance.GetPlayerId();
 		FormationDataController.Instance.RemovePlayerTag(playerId, GameplayTagDefine.EGameplayTagId["系统.功能.进入拍照"]);
 		RemoveChangeFovTimer();
@@ -1305,10 +1545,6 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void RefreshFov()
 	{
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
 		UUISliderComponent slider = GetSlider(10);
 		if (PhotographController.Instance.CheckIfInNormalCamera() || PhotographController.Instance.CheckIfInFightPhotographCamera())
 		{
@@ -1332,23 +1568,45 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			}
 			return;
 		}
-		GlobalConfigFromCsv value = PhotographController.Instance.MaxFov.Value;
-		double num = double.Parse(value.Value);
-		value = PhotographController.Instance.MinFov.Value;
-		double num2 = double.Parse(value.Value);
-		slider.SetMinValue((float)num2, false, false);
-		slider.SetMaxValue((float)num, false, false);
-		double num3 = (num - num2) / 2.0 + num2;
-		slider.SetValue((float)num3, true);
-		OnSetFov((float)num3);
+		float effectiveMaxFov = PhotographController.Instance.EffectiveMaxFov;
+		float effectiveMinFov = PhotographController.Instance.EffectiveMinFov;
+		slider.SetMinValue(effectiveMinFov, false, false);
+		slider.SetMaxValue(effectiveMaxFov, false, false);
+		float num = (effectiveMaxFov - effectiveMinFov) / 2f + effectiveMinFov;
+		slider.SetValue(num, true);
+		OnSetFov(num);
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray5<(string, object)> buffer = default;
 		buffer[0] = ("MaxValue:", slider.GetMaxValue());
 		buffer[1] = ("MinValue:", slider.GetMinValue());
 		buffer[2] = ("NowValue:", slider.GetValue());
-		buffer[3] = ("max:", num);
-		buffer[4] = ("min", num2);
-		instance.Info((ELogModule)227, (ELogAuthor)46, "实体拍照RefreshFov：", (ReadOnlySpan<(string, object)>)buffer);
+		buffer[3] = ("max:", effectiveMaxFov);
+		buffer[4] = ("min", effectiveMinFov);
+		instance.Info((ELogModule)230, (ELogAuthor)46, "实体拍照RefreshFov：", (ReadOnlySpan<(string, object)>)buffer);
+	}
+
+	private void OnFovRangeChanged()
+	{
+		if (!PhotographController.Instance.CheckIfInEntityCamera())
+		{
+			return;
+		}
+		UUISliderComponent slider = GetSlider(10);
+		if (slider != null)
+		{
+			float effectiveMinFov = PhotographController.Instance.EffectiveMinFov;
+			float effectiveMaxFov = PhotographController.Instance.EffectiveMaxFov;
+			slider.SetMinValue(effectiveMinFov, false, false);
+			slider.SetMaxValue(effectiveMaxFov, false, false);
+			float num = PhotographController.Instance.GetFov();
+			if (num <= 0f)
+			{
+				num = (effectiveMaxFov - effectiveMinFov) / 2f + effectiveMinFov;
+			}
+			float num2 = MathUtils.Instance.Clamp(effectiveMaxFov + effectiveMinFov - num, effectiveMinFov, effectiveMaxFov);
+			slider.SetValue(num2, true);
+			OnSetFov(num2);
+		}
 	}
 
 	public void SetCameraFov(float? fov = null, bool? updateByInput = null)
@@ -1541,24 +1799,23 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_0291: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0409: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0781: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0472: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0477: Unknown result type (might be due to invalid IL or missing references)
 		//IL_047c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06b3: Invalid comparison between Unknown and I4
+		//IL_0628: Unknown result type (might be due to invalid IL or missing references)
+		//IL_062d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0632: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0634: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0637: Invalid comparison between Unknown and I4
 		//IL_0585: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0588: Invalid comparison between Unknown and I4
-		//IL_0772: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0777: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_063b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0665: Unknown result type (might be due to invalid IL or missing references)
 		//IL_05b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0682: Unknown result type (might be due to invalid IL or missing references)
 		List<IPositionData> list = new List<IPositionData>();
 		if (node == null)
 		{
@@ -1692,35 +1949,26 @@ public class PhotographView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						}
 						else
 						{
-							list.Add(new PhotoPositionData
-							{
-								Id = item3.EntityId.ToString(),
-								Vector = ZeroPos,
-								NotShow = true,
-								IsOptional = (item3.IsOptionalTarget == true),
-								IsOptionalFinished = (PhotographController.Instance.GetPhotoMissionById(item3.EntityId)?.IsOptionalFinished == true)
-							});
+							notShow = true;
 						}
+						continue;
+					}
+					FVector2D vector3 = UpdateVector2D(position2D3.Value);
+					if ((int)val == 2)
+					{
+						list.Add(new PhotoPositionData
+						{
+							Id = item3.EntityId.ToString() + j,
+							Vector = vector3,
+							NotShow = (!PhotographController.Instance.CheckInUi(val2) || !PhotographController.Instance.CheckLineTrace(val2.ToUeVectorOld(), takeTargetArray)),
+							IsOptional = (item3.IsOptionalTarget == true),
+							IsOptionalFinished = (PhotographController.Instance.GetPhotoMissionById(item3.EntityId)?.IsOptionalFinished == true)
+						});
+						flag = false;
 					}
 					else
 					{
-						FVector2D vector3 = UpdateVector2D(position2D3.Value);
-						if ((int)val == 2)
-						{
-							list.Add(new PhotoPositionData
-							{
-								Id = item3.EntityId.ToString() + j,
-								Vector = vector3,
-								NotShow = (!PhotographController.Instance.CheckInUi(val2) || !PhotographController.Instance.CheckLineTrace(val2.ToUeVectorOld(), takeTargetArray)),
-								IsOptional = (item3.IsOptionalTarget == true),
-								IsOptionalFinished = (PhotographController.Instance.GetPhotoMissionById(item3.EntityId)?.IsOptionalFinished == true)
-							});
-							flag = false;
-						}
-						else
-						{
-							TotalScreenPosition = (ref TotalScreenPosition) + (ref vector3);
-						}
+						TotalScreenPosition = (ref TotalScreenPosition) + (ref vector3);
 					}
 				}
 				if (flag)

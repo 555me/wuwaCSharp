@@ -80,16 +80,16 @@ public class ActivityFishingController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28644, (Action<IMessage, CallbackStatus>)OnFishingActivityLimitTaskNotify);
-		Net.Instance.Register((ENotifyMessageId)19138, (Action<IMessage, CallbackStatus>)OnFishingActivityMileStoneNotify);
-		Net.Instance.Register((ENotifyMessageId)24887, (Action<IMessage, CallbackStatus>)OnFishingActivityMilestoneItemNumNotify);
+		Net.Instance.Register((ENotifyMessageId)28551, (Action<IMessage, CallbackStatus>)OnFishingActivityLimitTaskNotify);
+		Net.Instance.Register((ENotifyMessageId)29128, (Action<IMessage, CallbackStatus>)OnFishingActivityMileStoneNotify);
+		Net.Instance.Register((ENotifyMessageId)24345, (Action<IMessage, CallbackStatus>)OnFishingActivityMilestoneItemNumNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28644);
-		Net.Instance.UnRegister((ENotifyMessageId)19138);
-		Net.Instance.UnRegister((ENotifyMessageId)24887);
+		Net.Instance.UnRegister((ENotifyMessageId)28551);
+		Net.Instance.UnRegister((ENotifyMessageId)29128);
+		Net.Instance.UnRegister((ENotifyMessageId)24345);
 	}
 
 	public static ActivityFishingData GetCurrentActivityData()
@@ -161,7 +161,7 @@ public class ActivityFishingController : ActivityControllerBase
 	{
 		FishingActivityLimitRewardRequest val = FishingActivityLimitRewardRequest.Create();
 		val.TaskId = taskId;
-		Net.Instance.Call((ERequestMessageId)26494, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19345, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -170,7 +170,7 @@ public class ActivityFishingController : ActivityControllerBase
 			FishingActivityLimitRewardResponse val2 = (FishingActivityLimitRewardResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23099);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26742);
 			}
 		}), 0);
 	}
@@ -185,7 +185,7 @@ public class ActivityFishingController : ActivityControllerBase
 		}
 		val.ActivityId = currentActivityData.Id;
 		val.MilestoneId.AddRange(ids);
-		Net.Instance.Call((ERequestMessageId)25523, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27945, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -194,7 +194,7 @@ public class ActivityFishingController : ActivityControllerBase
 			FishingActivityMilestoneRewardResponse val2 = (FishingActivityMilestoneRewardResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21498);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28187);
 			}
 		}), 0);
 	}

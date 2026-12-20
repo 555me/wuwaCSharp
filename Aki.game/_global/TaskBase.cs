@@ -70,7 +70,7 @@ public abstract class TaskBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Name", taskBase.Name);
 					buffer[1] = ("error", ex?.ToString() ?? "");
-					instance.Error((ELogModule)81, (ELogAuthor)3, "TaskBase:Run执行异常", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)83, (ELogAuthor)3, "TaskBase:Run执行异常", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				finally
 				{
@@ -157,14 +157,14 @@ public abstract class TaskBase
 		if (!Interrupted)
 		{
 			Interrupted = true;
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskBase:请求打断", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskBase:请求打断", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
 			OnInterrupt();
 		}
 	}
 
 	protected virtual void OnInterrupt()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "TaskBase:执行打断收尾", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "TaskBase:执行打断收尾", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
 		InterruptOptions.OnInterrupt?.Invoke();
 	}
 

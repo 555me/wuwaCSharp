@@ -21,11 +21,6 @@ public struct ITalkOptionVisualNovelDoubleConfirm : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkOptionVisualNovelDoubleConfirm GetRootAsITalkOptionVisualNovelDoubleConfirm(ByteBuffer _bb)
 	{
 		return GetRootAsITalkOptionVisualNovelDoubleConfirm(_bb, default);
@@ -47,53 +42,5 @@ public struct ITalkOptionVisualNovelDoubleConfirm : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkOptionVisualNovelDoubleConfirm> CreateITalkOptionVisualNovelDoubleConfirm(FlatBufferBuilder builder, int ConfirmBoxId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddConfirmBoxId(builder, ConfirmBoxId);
-		return EndITalkOptionVisualNovelDoubleConfirm(builder);
-	}
-
-	public static void StartITalkOptionVisualNovelDoubleConfirm(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddConfirmBoxId(FlatBufferBuilder builder, int confirmBoxId)
-	{
-		builder.AddInt(0, confirmBoxId, 0);
-	}
-
-	public static Offset<ITalkOptionVisualNovelDoubleConfirm> EndITalkOptionVisualNovelDoubleConfirm(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkOptionVisualNovelDoubleConfirm>(builder.EndTable());
-	}
-
-	public ITalkOptionVisualNovelDoubleConfirmT UnPack()
-	{
-		ITalkOptionVisualNovelDoubleConfirmT talkOptionVisualNovelDoubleConfirmT = new ITalkOptionVisualNovelDoubleConfirmT();
-		UnPackTo(talkOptionVisualNovelDoubleConfirmT);
-		return talkOptionVisualNovelDoubleConfirmT;
-	}
-
-	public void UnPackTo(ITalkOptionVisualNovelDoubleConfirmT _o)
-	{
-		_o.ConfirmBoxId = ConfirmBoxId;
-	}
-
-	public static Offset<ITalkOptionVisualNovelDoubleConfirm> Pack(FlatBufferBuilder builder, ITalkOptionVisualNovelDoubleConfirmT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkOptionVisualNovelDoubleConfirm(builder, _o.ConfirmBoxId);
 	}
 }

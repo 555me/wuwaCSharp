@@ -11,27 +11,27 @@ public sealed class RacingBetsGearRequest : IMessage<RacingBetsGearRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 12;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 14;
+	public const int LegMatchIdFieldNumber = 4;
 
 	private int legMatchId_;
 
-	public const int DangoIdFieldNumber = 5;
+	public const int DangoIdFieldNumber = 12;
 
 	private int dangoId_;
 
-	public const int GearIdFieldNumber = 15;
+	public const int GearIdFieldNumber = 7;
 
 	private int gearId_;
 
-	public const int CashFieldNumber = 13;
+	public const int CashFieldNumber = 1;
 
 	private int cash_;
 
-	public const int OddsVersionFieldNumber = 9;
+	public const int OddsVersionFieldNumber = 13;
 
 	private string oddsVersion_ = "";
 
@@ -259,35 +259,35 @@ public sealed class RacingBetsGearRequest : IMessage<RacingBetsGearRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DangoId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(DangoId);
-		}
-		if (OddsVersion.Length != 0)
-		{
-			output.WriteRawTag((byte)74);
-			output.WriteString(OddsVersion);
-		}
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(ActivityId);
-		}
 		if (Cash != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Cash);
 		}
 		if (LegMatchId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(LegMatchId);
 		}
 		if (GearId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(GearId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ActivityId);
+		}
+		if (DangoId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(DangoId);
+		}
+		if (OddsVersion.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(OddsVersion);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,23 +384,23 @@ public sealed class RacingBetsGearRequest : IMessage<RacingBetsGearRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				DangoId = input.ReadInt32();
-				break;
-			case 74u:
-				OddsVersion = input.ReadString();
-				break;
-			case 96u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 104u:
+			case 8u:
 				Cash = input.ReadInt32();
 				break;
-			case 112u:
+			case 32u:
 				LegMatchId = input.ReadInt32();
 				break;
-			case 120u:
+			case 56u:
 				GearId = input.ReadInt32();
+				break;
+			case 88u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 96u:
+				DangoId = input.ReadInt32();
+				break;
+			case 106u:
+				OddsVersion = input.ReadString();
 				break;
 			}
 		}

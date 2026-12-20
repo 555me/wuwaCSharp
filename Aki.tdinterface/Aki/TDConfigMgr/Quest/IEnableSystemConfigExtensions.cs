@@ -20,42 +20,42 @@ public static class IEnableSystemConfigExtensions
 
 	public static IReadOnlyList<object> GetVars(this IEnableSystemConfig p)
 	{
-		if (!(p is IGradingSystemConfig gradingSystemConfig))
+		if (!(p is IFlagChallengeSystemConfig flagChallengeSystemConfig))
 		{
-			if (!(p is ITrapDefenseSystemConfig trapDefenseSystemConfig))
+			if (!(p is IFlipperSystemConfig flipperSystemConfig))
 			{
-				if (!(p is ISurvivorsRougeSystemConfig survivorsRougeSystemConfig))
+				if (!(p is IGradingSystemConfig gradingSystemConfig))
 				{
 					if (!(p is IKurotatoSystemConfig kurotatoSystemConfig))
 					{
-						if (!(p is IRoleTowerSystemConfig roleTowerSystemConfig))
+						if (!(p is IMotorFightSystemConfig motorFightSystemConfig))
 						{
-							if (!(p is IMotorFightSystemConfig motorFightSystemConfig))
+							if (!(p is IRogueTowerTrialSystemConfig rogueTowerTrialSystemConfig))
 							{
-								if (!(p is IFlagChallengeSystemConfig flagChallengeSystemConfig))
+								if (!(p is IRoleTowerSystemConfig roleTowerSystemConfig))
 								{
-									if (!(p is IFlipperSystemConfig flipperSystemConfig))
+									if (!(p is ISurvivorsRougeSystemConfig survivorsRougeSystemConfig))
 									{
-										if (p is IRogueTowerTrialSystemConfig rogueTowerTrialSystemConfig)
+										if (p is ITrapDefenseSystemConfig trapDefenseSystemConfig)
 										{
-											return rogueTowerTrialSystemConfig.Vars;
+											return trapDefenseSystemConfig.Vars;
 										}
 										throw new NotImplementedException("获取类型:" + p.GetType().Name + "的Vars的字段失败");
 									}
-									return flipperSystemConfig.Vars;
+									return survivorsRougeSystemConfig.Vars;
 								}
-								return flagChallengeSystemConfig.Vars;
+								return roleTowerSystemConfig.Vars;
 							}
-							return motorFightSystemConfig.Vars;
+							return rogueTowerTrialSystemConfig.Vars;
 						}
-						return roleTowerSystemConfig.Vars;
+						return motorFightSystemConfig.Vars;
 					}
 					return kurotatoSystemConfig.Vars;
 				}
-				return survivorsRougeSystemConfig.Vars;
+				return gradingSystemConfig.Vars;
 			}
-			return trapDefenseSystemConfig.Vars;
+			return flipperSystemConfig.Vars;
 		}
-		return gradingSystemConfig.Vars;
+		return flagChallengeSystemConfig.Vars;
 	}
 }

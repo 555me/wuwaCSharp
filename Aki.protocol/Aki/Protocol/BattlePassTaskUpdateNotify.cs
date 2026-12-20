@@ -13,9 +13,9 @@ public sealed class BattlePassTaskUpdateNotify : IMessage<BattlePassTaskUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TasksFieldNumber = 8;
+	public const int TasksFieldNumber = 12;
 
-	private static readonly FieldCodec<PbBattlePassTask> _repeated_tasks_codec = FieldCodec.ForMessage<PbBattlePassTask>(66u, PbBattlePassTask.Parser);
+	private static readonly FieldCodec<PbBattlePassTask> _repeated_tasks_codec = FieldCodec.ForMessage<PbBattlePassTask>(98u, PbBattlePassTask.Parser);
 
 	private readonly RepeatedField<PbBattlePassTask> tasks_ = new RepeatedField<PbBattlePassTask>();
 
@@ -160,7 +160,7 @@ public sealed class BattlePassTaskUpdateNotify : IMessage<BattlePassTaskUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

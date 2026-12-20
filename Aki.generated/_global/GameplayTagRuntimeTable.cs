@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Common.Proxy;
 using UnrealEngine;
 
@@ -22,14 +21,14 @@ public sealed class GameplayTagRuntimeTable
 			}
 		}
 
-		public int Count => 14893;
+		public int Count => 15991;
 
 		public IEnumerable<int> Keys
 		{
 			get
 			{
 				Log.Instance.Error((ELogModule)23, (ELogAuthor)64, "ParentTagIdMap为生成查询表，不支持遍历Keys", default(ReadOnlySpan<(string, object)>));
-				return Enumerable.Empty<int>();
+				return Array.Empty<int>();
 			}
 		}
 
@@ -38,7 +37,7 @@ public sealed class GameplayTagRuntimeTable
 			get
 			{
 				Log.Instance.Error((ELogModule)23, (ELogAuthor)64, "ParentTagIdMap为生成查询表，不支持遍历Values", default(ReadOnlySpan<(string, object)>));
-				return Enumerable.Empty<int>();
+				return Array.Empty<int>();
 			}
 		}
 
@@ -56,7 +55,7 @@ public sealed class GameplayTagRuntimeTable
 		public IEnumerator<KeyValuePair<int, int>> GetEnumerator()
 		{
 			Log.Instance.Error((ELogModule)23, (ELogAuthor)64, "ParentTagIdMap为生成查询表，不支持遍历", default(ReadOnlySpan<(string, object)>));
-			return Enumerable.Empty<KeyValuePair<int, int>>().GetEnumerator();
+			return ((IEnumerable<KeyValuePair<int, int>>)Array.Empty<KeyValuePair<int, int>>()).GetEnumerator();
 		}
 
 		IEnumerator IEnumerable.GetEnumerator()

@@ -428,13 +428,13 @@ public class FormationModel : ModelBase
 		return PlayerInfoModel.Instance.GetId() == formationRoleData.PlayerId;
 	}
 
-	public float GetFormationAverageLevel()
+	public float GetFormationAverageLevel(bool includeMecha)
 	{
 		float num = 0f;
 		int num2 = 0;
-		foreach (EntityHandle teamEntity in SceneTeamModel.Instance.GetTeamEntities())
+		foreach (EntityHandle item in includeMecha ? SceneTeamModel.Instance.GetTeamEntities() : SceneTeamModel.Instance.GetTeamNormalRoleEntities())
 		{
-			WorldEntity? entity = teamEntity.Entity;
+			WorldEntity? entity = item.Entity;
 			BaseAttributeComponent baseAttributeComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseAttributeComponent>() : null);
 			if (baseAttributeComponent != null)
 			{

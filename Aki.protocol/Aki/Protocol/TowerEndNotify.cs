@@ -11,15 +11,15 @@ public sealed class TowerEndNotify : IMessage<TowerEndNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NeedUpdateSeasonFieldNumber = 8;
+	public const int NeedUpdateSeasonFieldNumber = 15;
 
 	private bool needUpdateSeason_;
 
-	public const int CurrentFloorDataFieldNumber = 14;
+	public const int CurrentFloorDataFieldNumber = 11;
 
 	private TowerFloorPb currentFloorData_;
 
-	public const int SuccessFieldNumber = 7;
+	public const int SuccessFieldNumber = 4;
 
 	private bool success_;
 
@@ -180,18 +180,18 @@ public sealed class TowerEndNotify : IMessage<TowerEndNotify>, IMessage, IEquata
 	{
 		if (Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(Success);
-		}
-		if (NeedUpdateSeason)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteBool(NeedUpdateSeason);
 		}
 		if (currentFloorData_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)CurrentFloorData);
+		}
+		if (NeedUpdateSeason)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(NeedUpdateSeason);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class TowerEndNotify : IMessage<TowerEndNotify>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 32u:
 				Success = input.ReadBool();
 				break;
-			case 64u:
-				NeedUpdateSeason = input.ReadBool();
-				break;
-			case 114u:
+			case 90u:
 				if (currentFloorData_ == null)
 				{
 					CurrentFloorData = new TowerFloorPb();
 				}
 				input.ReadMessage((IMessage)(object)CurrentFloorData);
+				break;
+			case 120u:
+				NeedUpdateSeason = input.ReadBool();
 				break;
 			}
 		}

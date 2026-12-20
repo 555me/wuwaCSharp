@@ -11,7 +11,7 @@ public sealed class ThroughTrainRequest : IMessage<ThroughTrainRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class ThroughTrainRequest : IMessage<ThroughTrainRequest>, IMessag
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ThroughTrainRequest : IMessage<ThroughTrainRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

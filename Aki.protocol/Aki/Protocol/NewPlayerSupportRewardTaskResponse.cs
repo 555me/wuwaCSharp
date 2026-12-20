@@ -13,13 +13,13 @@ public sealed class NewPlayerSupportRewardTaskResponse : IMessage<NewPlayerSuppo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 10;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 6;
+	public const int RoleIdFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> roleId_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class NewPlayerSupportRewardTaskResponse : IMessage<NewPlayerSuppo
 		roleId_.WriteTo(ref output, _repeated_roleId_codec);
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class NewPlayerSupportRewardTaskResponse : IMessage<NewPlayerSuppo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-			case 50u:
+			case 64u:
+			case 66u:
 				roleId_.AddEntriesFrom(ref input, _repeated_roleId_codec);
 				break;
-			case 80u:
+			case 120u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

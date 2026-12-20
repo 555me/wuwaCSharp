@@ -11,11 +11,11 @@ public sealed class RoverRogueShopBuyRequest : IMessage<RoverRogueShopBuyRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int GoodIncIdFieldNumber = 2;
+	public const int GoodIncIdFieldNumber = 3;
 
 	private int goodIncId_;
 
@@ -153,12 +153,12 @@ public sealed class RoverRogueShopBuyRequest : IMessage<RoverRogueShopBuyRequest
 	{
 		if (GoodIncId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(GoodIncId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoverRogueShopBuyRequest : IMessage<RoverRogueShopBuyRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				GoodIncId = input.ReadInt32();
 				break;
-			case 104u:
+			case 48u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

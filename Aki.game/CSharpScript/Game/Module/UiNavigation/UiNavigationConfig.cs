@@ -15,7 +15,7 @@ public class UiNavigationConfig : ConfigBase
 		bool? boolConfig = ConfigCommonParamById.GetBoolConfig("highlight_when_mouse_moveout");
 		if (!boolConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "鼠标移出button表现参数找不到, 请检测c.参数字段\"highlight_when_mouse_moveout\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "鼠标移出button表现参数找不到, 请检测c.参数字段\"highlight_when_mouse_moveout\"", default(ReadOnlySpan<(string, object)>));
 		}
 		return boolConfig == true;
 	}
@@ -25,7 +25,7 @@ public class UiNavigationConfig : ConfigBase
 		bool? boolConfig = ConfigCommonParamById.GetBoolConfig("mobile_highlight");
 		if (!boolConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "移动端是否显示按钮高亮参数找不到, 请检测c.参数字段\"mobile_highlight\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "移动端是否显示按钮高亮参数找不到, 请检测c.参数字段\"mobile_highlight\"", default(ReadOnlySpan<(string, object)>));
 		}
 		return boolConfig == true;
 	}
@@ -35,7 +35,7 @@ public class UiNavigationConfig : ConfigBase
 		bool? boolConfig = ConfigCommonParamById.GetBoolConfig("pc_press");
 		if (!boolConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "PC端是否显示按钮按下参数找不到, 请检测c.参数字段\"pc_press\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "PC端是否显示按钮按下参数找不到, 请检测c.参数字段\"pc_press\"", default(ReadOnlySpan<(string, object)>));
 		}
 		return boolConfig == true;
 	}
@@ -45,7 +45,7 @@ public class UiNavigationConfig : ConfigBase
 		float? floatConfig = ConfigCommonParamById.GetFloatConfig("navigate_tolerance");
 		if (!floatConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "导航组同向误差找不到, 请检测c.参数字段\"navigate_tolerance\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "导航组同向误差找不到, 请检测c.参数字段\"navigate_tolerance\"", default(ReadOnlySpan<(string, object)>));
 		}
 		return floatConfig.GetValueOrDefault();
 	}
@@ -55,7 +55,7 @@ public class UiNavigationConfig : ConfigBase
 		Nullable config = ConfigHotKeyViewById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "热键界面配置找不到", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "热键界面配置找不到", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -69,7 +69,7 @@ public class UiNavigationConfig : ConfigBase
 		Nullable config = ConfigHotKeyMapById.GetConfig(id, true);
 		if (!config.HasValue && id != -1)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "热键映射配置找不到", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "热键映射配置找不到", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -86,11 +86,11 @@ public class UiNavigationConfig : ConfigBase
 		{
 			if (warnOnly)
 			{
-				Log.Instance.Warn((ELogModule)149, (ELogAuthor)10, "快捷键图标配置找不到", new ReadOnlySpan<(string, object)>(("keyName", (object)keyName)));
+				Log.Instance.Warn((ELogModule)152, (ELogAuthor)10, "快捷键图标配置找不到", new ReadOnlySpan<(string, object)>(("keyName", (object)keyName)));
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)149, (ELogAuthor)10, "快捷键图标配置找不到", new ReadOnlySpan<(string, object)>(("keyName", (object)keyName)));
+				Log.Instance.Warn((ELogModule)152, (ELogAuthor)10, "快捷键图标配置找不到", new ReadOnlySpan<(string, object)>(("keyName", (object)keyName)));
 			}
 		}
 		return config;
@@ -103,7 +103,7 @@ public class UiNavigationConfig : ConfigBase
 		Nullable config = ConfigHotKeyTextByTextId.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "快捷键文本配置找不到", new ReadOnlySpan<(string, object)>(("TextId", (object)id)));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "快捷键文本配置找不到", new ReadOnlySpan<(string, object)>(("TextId", (object)id)));
 		}
 		if (!config.HasValue)
 		{

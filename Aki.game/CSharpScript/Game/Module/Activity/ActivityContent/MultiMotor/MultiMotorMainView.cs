@@ -586,14 +586,14 @@ public class MultiMotorMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void ShowBeforeMatchStart()
 	{
-		Log.Instance.Info((ELogModule)313, (ELogAuthor)5, "ShowBeforeMatchStart", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)316, (ELogAuthor)5, "ShowBeforeMatchStart", default(ReadOnlySpan<(string, object)>));
 		GetItem(9).SetUIActive(false);
 		GetItem(8).SetUIActive(false);
 	}
 
 	private void ShowAfterMatchStart()
 	{
-		Log.Instance.Info((ELogModule)313, (ELogAuthor)5, "ShowAfterMatchStart", new ReadOnlySpan<(string, object)>(("StartFlowTime", (object)MultiMotorModel.Instance.StartFlowTime)));
+		Log.Instance.Info((ELogModule)316, (ELogAuthor)5, "ShowAfterMatchStart", new ReadOnlySpan<(string, object)>(("StartFlowTime", (object)MultiMotorModel.Instance.StartFlowTime)));
 		GetItem(9).SetUIActive(true);
 		GetItem(8).SetUIActive(true);
 		ShowBroadcast(1);

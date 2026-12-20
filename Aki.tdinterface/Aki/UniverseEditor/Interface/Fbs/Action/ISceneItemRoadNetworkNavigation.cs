@@ -34,11 +34,6 @@ public struct ISceneItemRoadNetworkNavigation : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISceneItemRoadNetworkNavigation GetRootAsISceneItemRoadNetworkNavigation(ByteBuffer _bb)
 	{
 		return GetRootAsISceneItemRoadNetworkNavigation(_bb, default);
@@ -60,60 +55,5 @@ public struct ISceneItemRoadNetworkNavigation : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISceneItemRoadNetworkNavigation> CreateISceneItemRoadNetworkNavigation(FlatBufferBuilder builder, ERoadNetworkNavigationTarget Type = ERoadNetworkNavigationTarget.SceneItem, int TargetId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTargetId(builder, TargetId);
-		AddType(builder, Type);
-		return EndISceneItemRoadNetworkNavigation(builder);
-	}
-
-	public static void StartISceneItemRoadNetworkNavigation(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERoadNetworkNavigationTarget type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetId(FlatBufferBuilder builder, int targetId)
-	{
-		builder.AddInt(1, targetId, 0);
-	}
-
-	public static Offset<ISceneItemRoadNetworkNavigation> EndISceneItemRoadNetworkNavigation(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISceneItemRoadNetworkNavigation>(builder.EndTable());
-	}
-
-	public ISceneItemRoadNetworkNavigationT UnPack()
-	{
-		ISceneItemRoadNetworkNavigationT sceneItemRoadNetworkNavigationT = new ISceneItemRoadNetworkNavigationT();
-		UnPackTo(sceneItemRoadNetworkNavigationT);
-		return sceneItemRoadNetworkNavigationT;
-	}
-
-	public void UnPackTo(ISceneItemRoadNetworkNavigationT _o)
-	{
-		_o.Type = Type;
-		_o.TargetId = TargetId;
-	}
-
-	public static Offset<ISceneItemRoadNetworkNavigation> Pack(FlatBufferBuilder builder, ISceneItemRoadNetworkNavigationT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISceneItemRoadNetworkNavigation(builder, _o.Type, _o.TargetId);
 	}
 }

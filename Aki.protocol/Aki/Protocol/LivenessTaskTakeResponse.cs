@@ -13,13 +13,13 @@ public sealed class LivenessTaskTakeResponse : IMessage<LivenessTaskTakeResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdsFieldNumber = 3;
+	public const int TaskIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
@@ -144,7 +144,7 @@ public sealed class LivenessTaskTakeResponse : IMessage<LivenessTaskTakeResponse
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
@@ -205,11 +205,11 @@ public sealed class LivenessTaskTakeResponse : IMessage<LivenessTaskTakeResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 24u:
-			case 26u:
+			case 96u:
+			case 98u:
 				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
 			}

@@ -134,7 +134,7 @@ public class RangeComponentEventHelper
 			}
 			catch
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)40, "[RangeComp] 范围组件回调异常，请检查之前的报错", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)40, "[RangeComp] 范围组件回调异常，请检查之前的报错", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		EmitMyPlayerOverlapEvent(isEnter);
@@ -195,7 +195,7 @@ public class RangeComponentEventHelper
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ConfigId);
 				buffer[1] = ("IsEnter", isEnter);
-				instance.Error((ELogModule)74, (ELogAuthor)40, "[RangeComp] 范围组件回调异常，请检查之前的报错", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "[RangeComp] 范围组件回调异常，请检查之前的报错", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -215,7 +215,7 @@ public class RangeComponentEventHelper
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ConfigId);
 				buffer[1] = ("IsEnter", isEnter);
-				instance.Error((ELogModule)74, (ELogAuthor)40, "[RangeComp] 范围组件回调异常，请检查之前的报错", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "[RangeComp] 范围组件回调异常，请检查之前的报错", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -232,7 +232,7 @@ public class RangeComponentEventHelper
 			buffer[3] = ("IsEnablePendingEmit", IsEnablePendingEmit);
 			buffer[4] = ("NeverPendingEmit", neverPendingEmit);
 			buffer[5] = ("IsEnter", isEnter);
-			instance.Info((ELogModule)74, (ELogAuthor)40, "[RangeComponent] EmitOverlapEvent: OnMyPlayerInOutRangeLocal", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)40, "[RangeComponent] EmitOverlapEvent: OnMyPlayerInOutRangeLocal", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		bool flag = EventsPendingEmit == null || EventsPendingEmit.Empty;
 		if (!EmitMyPlayerOverlapEventLock && (neverPendingEmit || (!IsEnablePendingEmit & flag)))
@@ -273,7 +273,7 @@ public class RangeComponentEventHelper
 			buffer[5] = ("IsEnter", isEnter);
 			buffer[6] = ("OtherActorPathName", UKismetSystemLibrary.GetPathName((UObject)(object)otherActor));
 			buffer[7] = ("OtherActorDisplayName", UKismetSystemLibrary.GetDisplayName((UObject)(object)otherActor));
-			instance.Info((ELogModule)74, (ELogAuthor)40, "[RangeComponent] EmitOverlapEvent: OnActorInOutRangeLocal", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)40, "[RangeComponent] EmitOverlapEvent: OnActorInOutRangeLocal", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		bool flag = EventsPendingEmit == null || EventsPendingEmit.Empty;
 		if (!EmitActorOverlapEventLock && (neverPendingEmit || (!IsEnablePendingEmit & flag)))
@@ -316,7 +316,7 @@ public class RangeComponentEventHelper
 			buffer[6] = ("OtherEntityId", otherEntityHandle.Id);
 			buffer[7] = ("OtherEntityConfigId", otherEntityHandle.PbDataId);
 			buffer[8] = ("OtherEntityServerId", otherEntityHandle.CreatureDataId);
-			instance.Info((ELogModule)74, (ELogAuthor)40, "[RangeComponent] EmitOverlapEvent: OnEntityInOutRangeLocal", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)40, "[RangeComponent] EmitOverlapEvent: OnEntityInOutRangeLocal", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		bool flag = EventsPendingEmit == null || EventsPendingEmit.Empty;
 		if (!EmitEntityOverlapEventLock && (neverPendingEmit || (!IsEnablePendingEmit & flag)))
@@ -403,7 +403,7 @@ public class RangeComponentEventHelper
 				buffer[2] = ("连续自喂帧数", PendingEmitReentryStreak);
 				buffer[3] = ("残留事件数", EventsPendingEmit.Size);
 				buffer[4] = ("残留事件类型", EventsPendingEmit.Front?.GetType().Name);
-				instance.Error((ELogModule)74, (ELogAuthor)40, "[RangeComponent] 检测到进出范围反复自触发(单帧死循环已被双缓冲拦截)，请策划检查配置(比如触发器，进出范围都触发移动，且正好骑在触发器边界)", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "[RangeComponent] 检测到进出范围反复自触发(单帧死循环已被双缓冲拦截)，请策划检查配置(比如触发器，进出范围都触发移动，且正好骑在触发器边界)", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else

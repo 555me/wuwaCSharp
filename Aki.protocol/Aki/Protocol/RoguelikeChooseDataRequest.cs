@@ -11,11 +11,11 @@ public sealed class RoguelikeChooseDataRequest : IMessage<RoguelikeChooseDataReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 12;
+	public const int IndexFieldNumber = 1;
 
 	private int index_;
 
-	public const int LayerFieldNumber = 15;
+	public const int LayerFieldNumber = 8;
 
 	private int layer_;
 
@@ -153,12 +153,12 @@ public sealed class RoguelikeChooseDataRequest : IMessage<RoguelikeChooseDataReq
 	{
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Index);
 		}
 		if (Layer != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Layer);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoguelikeChooseDataRequest : IMessage<RoguelikeChooseDataReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 8u:
 				Index = input.ReadInt32();
 				break;
-			case 120u:
+			case 64u:
 				Layer = input.ReadInt32();
 				break;
 			}

@@ -13,13 +13,13 @@ public sealed class PhantomBattleCardSkillRequest : IMessage<PhantomBattleCardSk
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardUIdFieldNumber = 10;
+	public const int CardUIdFieldNumber = 15;
 
 	private int cardUId_;
 
-	public const int SelectFighterUIdFieldNumber = 12;
+	public const int SelectFighterUIdFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_selectFighterUId_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_selectFighterUId_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> selectFighterUId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class PhantomBattleCardSkillRequest : IMessage<PhantomBattleCardSk
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		selectFighterUId_.WriteTo(ref output, _repeated_selectFighterUId_codec);
 		if (CardUId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(CardUId);
 		}
-		selectFighterUId_.WriteTo(ref output, _repeated_selectFighterUId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class PhantomBattleCardSkillRequest : IMessage<PhantomBattleCardSk
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				CardUId = input.ReadInt32();
-				break;
-			case 96u:
-			case 98u:
+			case 56u:
+			case 58u:
 				selectFighterUId_.AddEntriesFrom(ref input, _repeated_selectFighterUId_codec);
+				break;
+			case 120u:
+				CardUId = input.ReadInt32();
 				break;
 			}
 		}

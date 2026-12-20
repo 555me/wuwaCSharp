@@ -34,11 +34,6 @@ public struct IRollBlockPathNode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRollBlockPathNode GetRootAsIRollBlockPathNode(ByteBuffer _bb)
 	{
 		return GetRootAsIRollBlockPathNode(_bb, default);
@@ -60,60 +55,5 @@ public struct IRollBlockPathNode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRollBlockPathNode> CreateIRollBlockPathNode(FlatBufferBuilder builder, int X = 0, int Y = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddY(builder, Y);
-		AddX(builder, X);
-		return EndIRollBlockPathNode(builder);
-	}
-
-	public static void StartIRollBlockPathNode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddX(FlatBufferBuilder builder, int x)
-	{
-		builder.AddInt(0, x, 0);
-	}
-
-	public static void AddY(FlatBufferBuilder builder, int y)
-	{
-		builder.AddInt(1, y, 0);
-	}
-
-	public static Offset<IRollBlockPathNode> EndIRollBlockPathNode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRollBlockPathNode>(builder.EndTable());
-	}
-
-	public IRollBlockPathNodeT UnPack()
-	{
-		IRollBlockPathNodeT rollBlockPathNodeT = new IRollBlockPathNodeT();
-		UnPackTo(rollBlockPathNodeT);
-		return rollBlockPathNodeT;
-	}
-
-	public void UnPackTo(IRollBlockPathNodeT _o)
-	{
-		_o.X = X;
-		_o.Y = Y;
-	}
-
-	public static Offset<IRollBlockPathNode> Pack(FlatBufferBuilder builder, IRollBlockPathNodeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRollBlockPathNode(builder, _o.X, _o.Y);
 	}
 }

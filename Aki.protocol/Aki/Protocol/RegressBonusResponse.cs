@@ -13,19 +13,19 @@ public sealed class RegressBonusResponse : IMessage<RegressBonusResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int IdsFieldNumber = 4;
+	public const int IdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
-	public const int InfoFieldNumber = 13;
+	public const int InfoFieldNumber = 4;
 
-	private static readonly FieldCodec<RegressBonusRewardInfo> _repeated_info_codec = FieldCodec.ForMessage<RegressBonusRewardInfo>(106u, RegressBonusRewardInfo.Parser);
+	private static readonly FieldCodec<RegressBonusRewardInfo> _repeated_info_codec = FieldCodec.ForMessage<RegressBonusRewardInfo>(34u, RegressBonusRewardInfo.Parser);
 
 	private readonly RepeatedField<RegressBonusRewardInfo> info_ = new RepeatedField<RegressBonusRewardInfo>();
 
@@ -158,13 +158,13 @@ public sealed class RegressBonusResponse : IMessage<RegressBonusResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
-		}
 		ids_.WriteTo(ref output, _repeated_ids_codec);
 		info_.WriteTo(ref output, _repeated_info_codec);
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,15 +224,15 @@ public sealed class RegressBonusResponse : IMessage<RegressBonusResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 32u:
-			case 34u:
+			case 24u:
+			case 26u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
-			case 106u:
+			case 34u:
 				info_.AddEntriesFrom(ref input, _repeated_info_codec);
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

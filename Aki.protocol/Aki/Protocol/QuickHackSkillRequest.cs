@@ -11,11 +11,11 @@ public sealed class QuickHackSkillRequest : IMessage<QuickHackSkillRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int SkillIdFieldNumber = 7;
+	public const int SkillIdFieldNumber = 5;
 
 	private int skillId_;
 
@@ -153,12 +153,12 @@ public sealed class QuickHackSkillRequest : IMessage<QuickHackSkillRequest>, IMe
 	{
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(SkillId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class QuickHackSkillRequest : IMessage<QuickHackSkillRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 40u:
 				SkillId = input.ReadInt32();
 				break;
-			case 120u:
+			case 104u:
 				EntityId = input.ReadInt64();
 				break;
 			}

@@ -11,7 +11,7 @@ public sealed class ClientPullResourcePackageRequest : IMessage<ClientPullResour
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HolderFieldNumber = 11;
+	public const int HolderFieldNumber = 2;
 
 	private bool holder_;
 
@@ -126,7 +126,7 @@ public sealed class ClientPullResourcePackageRequest : IMessage<ClientPullResour
 	{
 		if (Holder)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(Holder);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ClientPullResourcePackageRequest : IMessage<ClientPullResour
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

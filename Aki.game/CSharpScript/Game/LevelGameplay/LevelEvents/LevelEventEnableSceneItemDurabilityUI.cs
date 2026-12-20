@@ -33,7 +33,7 @@ public class LevelEventEnableSceneItemDurabilityUI : LevelEventBase
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)119, (ELogAuthor)80, "[可破坏物耐久度UI]隐藏时实体不存在", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)80, "[可破坏物耐久度UI]隐藏时实体不存在", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
 		}
 		FinishExecute(value: true);
 	}
@@ -43,7 +43,7 @@ public class LevelEventEnableSceneItemDurabilityUI : LevelEventBase
 		EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(PbDataId);
 		if (entityByPbDataId == null || !entityByPbDataId.Valid)
 		{
-			Log.Instance.Warn((ELogModule)119, (ELogAuthor)80, "[可破坏物耐久度UI]显示时实体不存在", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)80, "[可破坏物耐久度UI]显示时实体不存在", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
 			FinishExecute(value: false);
 			return;
 		}

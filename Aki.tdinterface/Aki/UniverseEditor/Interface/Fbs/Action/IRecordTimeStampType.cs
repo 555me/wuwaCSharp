@@ -34,11 +34,6 @@ public struct IRecordTimeStampType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRecordTimeStampType GetRootAsIRecordTimeStampType(ByteBuffer _bb)
 	{
 		return GetRootAsIRecordTimeStampType(_bb, default);
@@ -60,60 +55,5 @@ public struct IRecordTimeStampType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRecordTimeStampType> CreateIRecordTimeStampType(FlatBufferBuilder builder, EDungeonEventType Type = EDungeonEventType.RecordTimeStamp, ETimeStampType TimeStampType = ETimeStampType.DungeonBegin)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTimeStampType(builder, TimeStampType);
-		AddType(builder, Type);
-		return EndIRecordTimeStampType(builder);
-	}
-
-	public static void StartIRecordTimeStampType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDungeonEventType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTimeStampType(FlatBufferBuilder builder, ETimeStampType timeStampType)
-	{
-		builder.AddByte(1, (byte)timeStampType, (byte)0);
-	}
-
-	public static Offset<IRecordTimeStampType> EndIRecordTimeStampType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRecordTimeStampType>(builder.EndTable());
-	}
-
-	public IRecordTimeStampTypeT UnPack()
-	{
-		IRecordTimeStampTypeT recordTimeStampTypeT = new IRecordTimeStampTypeT();
-		UnPackTo(recordTimeStampTypeT);
-		return recordTimeStampTypeT;
-	}
-
-	public void UnPackTo(IRecordTimeStampTypeT _o)
-	{
-		_o.Type = Type;
-		_o.TimeStampType = TimeStampType;
-	}
-
-	public static Offset<IRecordTimeStampType> Pack(FlatBufferBuilder builder, IRecordTimeStampTypeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRecordTimeStampType(builder, _o.Type, _o.TimeStampType);
 	}
 }

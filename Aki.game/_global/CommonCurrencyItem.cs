@@ -234,7 +234,7 @@ public class CommonCurrencyItem : UiPanelBase
 		SetTexture();
 	}
 
-	public void RefreshCountText(string? text = null)
+	public virtual void RefreshCountText(string? text = null)
 	{
 		UUIText? text2 = GetText(1);
 		string text3 = text ?? InventoryModel.Instance.GetItemCountByConfigId(ItemId).ToString();

@@ -22,6 +22,10 @@ public class CharacterVisionComponent : EntityComponent
 
 	private int[] VisionIdList = new int[0];
 
+	private readonly Dictionary<long, int> VisionLevelByBuffId = new Dictionary<long, int>();
+
+	private readonly Dictionary<long, int> VisionLevelByDamageId = new Dictionary<long, int>();
+
 	private VisionInputLayer? InputLayer;
 
 	private ITagTask? VisionTriggerTask;
@@ -117,32 +121,20 @@ public class CharacterVisionComponent : EntityComponent
 
 	public int GetVisionLevelByBuffId(long buffId)
 	{
-		if (VisionInformationList != null)
+		if (!VisionLevelByBuffId.TryGetValue(buffId, out var value))
 		{
-			foreach (VisionSkillInformation visionInformation in VisionInformationList)
-			{
-				if (visionInformation.Quality > 0 && PhantomUtil.GetSkillBuffIds(visionInformation.SkillId).Contains(buffId))
-				{
-					return visionInformation.Quality;
-				}
-			}
+			return -1;
 		}
-		return -1;
+		return value;
 	}
 
 	public int GetVisionLevelByDamageId(long damageId)
 	{
-		if (VisionInformationList != null)
+		if (!VisionLevelByDamageId.TryGetValue(damageId, out var value))
 		{
-			foreach (VisionSkillInformation visionInformation in VisionInformationList)
-			{
-				if (visionInformation.Quality > 0 && PhantomUtil.GetSkillSettleIds(visionInformation.SkillId).Contains(damageId))
-				{
-					return visionInformation.Quality;
-				}
-			}
+			return -1;
 		}
-		return -1;
+		return value;
 	}
 
 	public SVisionData? GetVisionData(int visionId)
@@ -277,6 +269,32 @@ public class CharacterVisionComponent : EntityComponent
 		else
 		{
 			SetCurrentPosition(-1);
+		}
+		RefreshVisionLevelCache();
+	}
+
+	private void RefreshVisionLevelCache()
+	{
+		VisionLevelByBuffId.Clear();
+		VisionLevelByDamageId.Clear();
+		if (VisionInformationList == null)
+		{
+			return;
+		}
+		foreach (VisionSkillInformation visionInformation in VisionInformationList)
+		{
+			if (visionInformation.Quality <= 0)
+			{
+				continue;
+			}
+			foreach (long skillBuffId in PhantomUtil.GetSkillBuffIds(visionInformation.SkillId))
+			{
+				VisionLevelByBuffId.TryAdd(skillBuffId, visionInformation.Quality);
+			}
+			foreach (long skillSettleId in PhantomUtil.GetSkillSettleIds(visionInformation.SkillId))
+			{
+				VisionLevelByDamageId.TryAdd(skillSettleId, visionInformation.Quality);
+			}
 		}
 	}
 
@@ -438,7 +456,7 @@ public class CharacterVisionComponent : EntityComponent
 	{
 		VisionTriggerPush val = VisionTriggerPush.Create();
 		val.NumberId = visionId;
-		CombatNet.Instance.Send((EPushMessageId)28446, ((EntityComponent)this).Entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)15171, ((EntityComponent)this).Entity, (IMessage)(object)val);
 	}
 
 	[CombatListen(/*Could not decode attribute arguments.*/)]
@@ -483,6 +501,14 @@ public class CharacterVisionComponent : EntityComponent
 			VisionIdList = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)VisionIdList), "VisionIdList"))
+		{
+			return false;
+		}
+		if (characterVisionComponent.VisionLevelByBuffId != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)VisionLevelByBuffId), "VisionLevelByBuffId"))
+		{
+			return false;
+		}
+		if (characterVisionComponent.VisionLevelByDamageId != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)VisionLevelByDamageId), "VisionLevelByDamageId"))
 		{
 			return false;
 		}

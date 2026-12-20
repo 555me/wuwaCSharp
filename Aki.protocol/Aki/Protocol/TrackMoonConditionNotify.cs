@@ -11,11 +11,11 @@ public sealed class TrackMoonConditionNotify : IMessage<TrackMoonConditionNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrackMoonConditionTypeFieldNumber = 4;
+	public const int TrackMoonConditionTypeFieldNumber = 14;
 
 	private TrackMoonConditionType trackMoonConditionType_;
 
-	public const int TrackMoonUpdateInfoFieldNumber = 1;
+	public const int TrackMoonUpdateInfoFieldNumber = 11;
 
 	private TrackMoonUpdateInfo trackMoonUpdateInfo_;
 
@@ -153,12 +153,12 @@ public sealed class TrackMoonConditionNotify : IMessage<TrackMoonConditionNotify
 	{
 		if (trackMoonUpdateInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)TrackMoonUpdateInfo);
 		}
 		if (TrackMoonConditionType != TrackMoonConditionType.TrackMoonEntrust)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)TrackMoonConditionType);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class TrackMoonConditionNotify : IMessage<TrackMoonConditionNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 90u:
 				if (trackMoonUpdateInfo_ == null)
 				{
 					TrackMoonUpdateInfo = new TrackMoonUpdateInfo();
 				}
 				input.ReadMessage((IMessage)(object)TrackMoonUpdateInfo);
 				break;
-			case 32u:
+			case 112u:
 				TrackMoonConditionType = (TrackMoonConditionType)input.ReadEnum();
 				break;
 			}

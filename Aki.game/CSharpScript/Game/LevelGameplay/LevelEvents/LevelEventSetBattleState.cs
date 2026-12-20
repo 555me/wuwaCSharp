@@ -294,7 +294,7 @@ public class LevelEventSetBattleState(int id) : LevelEventBase(id)
 		CharacterActorComponent characterActorComponent = actorComp;
 		if (characterActorComponent == null || !((EntityComponent)characterActorComponent).Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[NotifyGatherToEntity] 获取不到BaseCharacter的CharacterActorComponent，无法通知怪物靠近", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[NotifyGatherToEntity] 获取不到BaseCharacter的CharacterActorComponent，无法通知怪物靠近", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -344,13 +344,13 @@ public class LevelEventSetBattleState(int id) : LevelEventBase(id)
 		CharacterPatrolComponent component = val.GetComponent<CharacterPatrolComponent>();
 		if (component == null || component.GetLastPointRawIndex() == -1)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "[NotifyMonsterStandByTags] 获取不到巡逻组件，无法通知怪物切换表演状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "[NotifyMonsterStandByTags] 获取不到巡逻组件，无法通知怪物切换表演状态", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: true);
 			return;
 		}
 		if (config.StandbyConfigs == null || config.StandbyConfigs.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "[NotifyMonsterStandByTags] 无对应待机表演配置，无法通知怪物切换表演状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "[NotifyMonsterStandByTags] 无对应待机表演配置，无法通知怪物切换表演状态", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: true);
 			return;
 		}
@@ -369,7 +369,7 @@ public class LevelEventSetBattleState(int id) : LevelEventBase(id)
 		request.SplineEntityConfigId = component.GetCurrentPatrolSplineId();
 		request.Index = component.GetLastPointRawIndex();
 		request.TagId = 0;
-		Net.Instance.Call((ERequestMessageId)22474, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25481, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -384,7 +384,7 @@ public class LevelEventSetBattleState(int id) : LevelEventBase(id)
 				buffer[2] = ("SplineId", request.SplineEntityConfigId);
 				buffer[3] = ("Index", request.Index);
 				buffer[4] = ("Tag", request.TagId);
-				instance.Warn((ELogModule)95, (ELogAuthor)51, "请求状态机切换生态表演失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)97, (ELogAuthor)51, "请求状态机切换生态表演失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 		FinishExecute(value: true);

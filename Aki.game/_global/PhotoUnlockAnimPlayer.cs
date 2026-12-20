@@ -46,7 +46,7 @@ public class PhotoUnlockAnimPlayer
 		{
 			if (!(ServerStorageModel.Instance.Get((EClientStorageSystemIdType)45) is ServerStorageSet serverStorageSet))
 			{
-				Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照解锁动画取存储项失败", new ReadOnlySpan<(string, object)>(("道具id", (object)relativeItem)));
+				Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照解锁动画取存储项失败", new ReadOnlySpan<(string, object)>(("道具id", (object)relativeItem)));
 			}
 			else if (!serverStorageSet.Has(relativeItem))
 			{

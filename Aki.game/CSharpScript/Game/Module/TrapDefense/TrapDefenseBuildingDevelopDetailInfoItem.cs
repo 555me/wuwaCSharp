@@ -80,7 +80,7 @@ public class TrapDefenseBuildingDevelopDetailInfoItem : UiPanelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("GetRHIName()", UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIName());
 					buffer[1] = ("SupportVulkan()", UKuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan());
-					instance.Info((ELogModule)202, (ELogAuthor)48, "switch material to M_VideoTextureMat_RectClip", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)205, (ELogAuthor)48, "switch material to M_VideoTextureMat_RectClip", (ReadOnlySpan<(string, object)>)buffer);
 					UniTaskCompletionSource loadPromise = new UniTaskCompletionSource();
 					trapDefenseBuildingDevelopDetailInfoItem.HandleId = ResourceSystem.Instance.LoadAsync<UMaterialInterface>(resourcePath, (Action<UMaterialInterface, string>)((UMaterialInterface? material, string _) =>
 					{
@@ -102,7 +102,7 @@ public class TrapDefenseBuildingDevelopDetailInfoItem : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("GetRHIName()", UKuroRenderingRuntimeBPPluginBPLibrary.GetRHIName());
 				buffer2[1] = ("SupportVulkan()", UKuroRenderingRuntimeBPPluginBPLibrary.SupportVulkan());
-				instance2.Info((ELogModule)202, (ELogAuthor)48, "[not] switch material to M_VideoTextureMat_RectClip_InvY", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)205, (ELogAuthor)48, "[not] switch material to M_VideoTextureMat_RectClip_InvY", (ReadOnlySpan<(string, object)>)buffer2);
 				goto end_IL_000e;
 				IL_01a4:
 				val.GetResult();

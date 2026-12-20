@@ -407,6 +407,7 @@ public class VisionEquipmentRecommendItem : UiPanelBase
 
 	private void RefreshRecommendLayout(VisionFetterRecommendInfo info)
 	{
+		RefreshSelectedRecommendDetail(info);
 		List<VisionFetterRecommendInfo> roleSystemFetterRecommendList = VisionRecommendModel.Instance.GetRoleSystemFetterRecommendList(CurrentRoleId);
 		UUIItem? item = GetItem(11);
 		if (item != null)
@@ -415,7 +416,7 @@ public class VisionEquipmentRecommendItem : UiPanelBase
 		}
 		SystemRecommendLayout?.RefreshByData(roleSystemFetterRecommendList, () =>
 		{
-			SystemRecommendLayout?.SelectGridProxyByKey(info, fireEvent: true);
+			SystemRecommendLayout?.SelectGridProxyByKey(info);
 		});
 		List<VisionFetterRecommendInfo> roleUsageFetterRecommendList = VisionRecommendModel.Instance.GetRoleUsageFetterRecommendList(CurrentRoleId);
 		if (roleUsageFetterRecommendList != null && roleUsageFetterRecommendList.Count > 0)
@@ -427,7 +428,7 @@ public class VisionEquipmentRecommendItem : UiPanelBase
 			}
 			UsageRecommendLayout?.RefreshByData(roleUsageFetterRecommendList, () =>
 			{
-				UsageRecommendLayout?.SelectGridProxyByKey(info, fireEvent: true);
+				UsageRecommendLayout?.SelectGridProxyByKey(info);
 			});
 		}
 		else
@@ -467,7 +468,7 @@ public class VisionEquipmentRecommendItem : UiPanelBase
 		List<VisionFetterRecommendInfo> roleFetterRecommendInfo = VisionRecommendModel.Instance.GetRoleFetterRecommendInfo(roleId);
 		if (roleFetterRecommendInfo == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)88, "recommendList is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)88, "recommendList is null", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		List<VisionFetterRecommendInfo> roleSystemFetterRecommendList = VisionRecommendModel.Instance.GetRoleSystemFetterRecommendList(roleId);

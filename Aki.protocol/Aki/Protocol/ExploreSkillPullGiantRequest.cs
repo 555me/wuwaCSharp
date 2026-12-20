@@ -11,7 +11,7 @@ public sealed class ExploreSkillPullGiantRequest : IMessage<ExploreSkillPullGian
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class ExploreSkillPullGiantRequest : IMessage<ExploreSkillPullGian
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ExploreSkillPullGiantRequest : IMessage<ExploreSkillPullGian
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

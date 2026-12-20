@@ -11,11 +11,11 @@ public sealed class EntityAddBubbleNotify : IMessage<EntityAddBubbleNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int ActionGuidFieldNumber = 8;
+	public const int ActionGuidFieldNumber = 10;
 
 	private string actionGuid_ = "";
 
@@ -151,15 +151,15 @@ public sealed class EntityAddBubbleNotify : IMessage<EntityAddBubbleNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(EntityId);
-		}
 		if (ActionGuid.Length != 0)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)82);
 			output.WriteString(ActionGuid);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntityAddBubbleNotify : IMessage<EntityAddBubbleNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				EntityId = input.ReadInt64();
-				break;
-			case 66u:
+			case 82u:
 				ActionGuid = input.ReadString();
+				break;
+			case 96u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

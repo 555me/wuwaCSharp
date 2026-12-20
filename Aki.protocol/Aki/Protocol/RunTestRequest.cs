@@ -11,11 +11,11 @@ public sealed class RunTestRequest : IMessage<RunTestRequest>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 2;
+	public const int TypeFieldNumber = 13;
 
 	private string type_ = "";
 
-	public const int ParamsFieldNumber = 8;
+	public const int ParamsFieldNumber = 4;
 
 	private string params_ = "";
 
@@ -151,15 +151,15 @@ public sealed class RunTestRequest : IMessage<RunTestRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Type.Length != 0)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteString(Type);
-		}
 		if (Params.Length != 0)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)34);
 			output.WriteString(Params);
+		}
+		if (Type.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(Type);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RunTestRequest : IMessage<RunTestRequest>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				Type = input.ReadString();
-				break;
-			case 66u:
+			case 34u:
 				Params = input.ReadString();
+				break;
+			case 106u:
+				Type = input.ReadString();
 				break;
 			}
 		}

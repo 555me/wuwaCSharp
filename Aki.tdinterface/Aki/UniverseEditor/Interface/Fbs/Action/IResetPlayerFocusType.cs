@@ -21,11 +21,6 @@ public struct IResetPlayerFocusType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IResetPlayerFocusType GetRootAsIResetPlayerFocusType(ByteBuffer _bb)
 	{
 		return GetRootAsIResetPlayerFocusType(_bb, default);
@@ -47,53 +42,5 @@ public struct IResetPlayerFocusType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IResetPlayerFocusType> CreateIResetPlayerFocusType(FlatBufferBuilder builder, EResetPlayerFocusType Type = EResetPlayerFocusType.ResetToDefaultDirection)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIResetPlayerFocusType(builder);
-	}
-
-	public static void StartIResetPlayerFocusType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EResetPlayerFocusType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IResetPlayerFocusType> EndIResetPlayerFocusType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IResetPlayerFocusType>(builder.EndTable());
-	}
-
-	public IResetPlayerFocusTypeT UnPack()
-	{
-		IResetPlayerFocusTypeT resetPlayerFocusTypeT = new IResetPlayerFocusTypeT();
-		UnPackTo(resetPlayerFocusTypeT);
-		return resetPlayerFocusTypeT;
-	}
-
-	public void UnPackTo(IResetPlayerFocusTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IResetPlayerFocusType> Pack(FlatBufferBuilder builder, IResetPlayerFocusTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIResetPlayerFocusType(builder, _o.Type);
 	}
 }

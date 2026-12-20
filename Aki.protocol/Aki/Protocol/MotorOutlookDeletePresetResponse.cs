@@ -15,7 +15,7 @@ public sealed class MotorOutlookDeletePresetResponse : IMessage<MotorOutlookDele
 
 	private ErrorCode errorCode_;
 
-	public const int MotorOutlookPresetFieldNumber = 9;
+	public const int MotorOutlookPresetFieldNumber = 8;
 
 	private MotorOutlookPlayerPresetPb motorOutlookPreset_;
 
@@ -158,7 +158,7 @@ public sealed class MotorOutlookDeletePresetResponse : IMessage<MotorOutlookDele
 		}
 		if (motorOutlookPreset_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)MotorOutlookPreset);
 		}
 		if (_unknownFields != null)
@@ -232,7 +232,7 @@ public sealed class MotorOutlookDeletePresetResponse : IMessage<MotorOutlookDele
 			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 74u:
+			case 66u:
 				if (motorOutlookPreset_ == null)
 				{
 					MotorOutlookPreset = new MotorOutlookPlayerPresetPb();

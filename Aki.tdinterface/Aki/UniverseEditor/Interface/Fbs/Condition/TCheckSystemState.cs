@@ -12,6 +12,7 @@ public enum TCheckSystemState : byte
 	ICheckInfrActivityExp,
 	ICheckInfrastructureStage,
 	ICheckMoonBuildingState,
+	ICheckPoolPartyMemoryLevel,
 	ICheckRhythmSpaceshipReachLevelRank,
 	ICheckRoadBuildState,
 	ICheckRogueState,

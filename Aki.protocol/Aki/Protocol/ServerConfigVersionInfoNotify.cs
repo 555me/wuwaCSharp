@@ -11,11 +11,11 @@ public sealed class ServerConfigVersionInfoNotify : IMessage<ServerConfigVersion
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UniverseEditorFieldNumber = 12;
+	public const int UniverseEditorFieldNumber = 4;
 
 	private int universeEditor_;
 
-	public const int PublicJsonFieldNumber = 3;
+	public const int PublicJsonFieldNumber = 11;
 
 	private int publicJson_;
 
@@ -151,15 +151,15 @@ public sealed class ServerConfigVersionInfoNotify : IMessage<ServerConfigVersion
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PublicJson != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(PublicJson);
-		}
 		if (UniverseEditor != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(UniverseEditor);
+		}
+		if (PublicJson != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(PublicJson);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ServerConfigVersionInfoNotify : IMessage<ServerConfigVersion
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				PublicJson = input.ReadInt32();
-				break;
-			case 96u:
+			case 32u:
 				UniverseEditor = input.ReadInt32();
+				break;
+			case 88u:
+				PublicJson = input.ReadInt32();
 				break;
 			}
 		}

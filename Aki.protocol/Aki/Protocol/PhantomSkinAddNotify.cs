@@ -13,9 +13,9 @@ public sealed class PhantomSkinAddNotify : IMessage<PhantomSkinAddNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdsFieldNumber = 4;
+	public const int SkinIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_skinIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> skinIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomSkinAddNotify : IMessage<PhantomSkinAddNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32 && num != 34)
+			if (num != 104 && num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

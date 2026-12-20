@@ -14,7 +14,7 @@ public class LevelConditionCheckClientQuestNodeStatus : LevelConditionBase
 		//IL_011d: Expected I4, but got Unknown
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		string limitParams = inConditionInfo.GetLimitParams("任务Id");
@@ -23,7 +23,7 @@ public class LevelConditionCheckClientQuestNodeStatus : LevelConditionBase
 		string text = inConditionInfo.GetLimitParamsOpe("状态") ?? "";
 		if (limitParams == null || !int.TryParse(limitParams, out var result) || limitParams3 == null || !int.TryParse(limitParams3, out var result2) || limitParams2 == null || !int.TryParse(limitParams2, out var result3))
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不合法", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不合法", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		int num = 0;

@@ -11,11 +11,11 @@ public sealed class TraceEntityPosRequest : IMessage<TraceEntityPosRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigIdFieldNumber = 9;
+	public const int ConfigIdFieldNumber = 5;
 
 	private int configId_;
 
-	public const int DungeonIdFieldNumber = 3;
+	public const int DungeonIdFieldNumber = 6;
 
 	private int dungeonId_;
 
@@ -151,15 +151,15 @@ public sealed class TraceEntityPosRequest : IMessage<TraceEntityPosRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DungeonId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(DungeonId);
-		}
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ConfigId);
+		}
+		if (DungeonId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(DungeonId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class TraceEntityPosRequest : IMessage<TraceEntityPosRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				DungeonId = input.ReadInt32();
-				break;
-			case 72u:
+			case 40u:
 				ConfigId = input.ReadInt32();
+				break;
+			case 48u:
+				DungeonId = input.ReadInt32();
 				break;
 			}
 		}

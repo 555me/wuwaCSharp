@@ -40,17 +40,17 @@ public class PowerTipsItem : UiPanelBase, IItemTipsUiProxy
 
 		private void MoveNext()
 		{
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0027: Expected Obj, but got Unknown
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -59,12 +59,12 @@ public class PowerTipsItem : UiPanelBase, IItemTipsUiProxy
 				{
 					PowerTipsItem powerTipsItem = _003C_003E4__this;
 					UniTaskCompletionSource tcs = new UniTaskCompletionSource();
-					LguiResourceManager.Instance.LoadPrefabByResourceId("UiItem_ShopItem", null, (AActor? item, string _2, ELguiLoadResultType _3) =>
+					LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync("UiItem_ShopItem", null, (AActor? item, string _2, ELguiLoadResultType _3) =>
 					{
 						powerTipsItem.ShowItem = new PayShopItem();
 						powerTipsItem.ShowItem.CreateThenShowByActor(item);
 						tcs.TrySetResult();
-					});
+					}, "js_undefined", (EResourceLoadPriority)100);
 					UniTask task = tcs.Task;
 					val = task.GetAwaiter();
 					if (!val.IsCompleted)

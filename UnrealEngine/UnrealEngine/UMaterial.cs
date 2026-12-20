@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.Material")]
-[UnrealStructLayout(4248, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4248)]
+[UnrealStructLayout(4344, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4344)]
 public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.Material";
@@ -70,6 +70,10 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_bSceneColorClearEnable;
 
 	internal static byte __PropertyMask_bSceneColorClearEnable;
+
+	internal static int __PropertyOffset_bIgnoreSceneDesaturation;
+
+	internal static byte __PropertyMask_bIgnoreSceneDesaturation;
 
 	internal static int __PropertyOffset_RenderQueue;
 
@@ -229,6 +233,10 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 
 	internal static byte __PropertyMask_bDisableDepthTest;
 
+	internal static int __PropertyOffset_bAllowOcclusionCullingWhenDepthTestDisabled;
+
+	internal static byte __PropertyMask_bAllowOcclusionCullingWhenDepthTestDisabled;
+
 	internal static int __PropertyOffset_bWriteOnlyAlpha;
 
 	internal static byte __PropertyMask_bWriteOnlyAlpha;
@@ -355,6 +363,10 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 
 	internal static byte __PropertyMask_bCompileRuntimeVirtualTextureVariant;
 
+	internal static int __PropertyOffset_bUsedWithKuroTrail;
+
+	internal static byte __PropertyMask_bUsedWithKuroTrail;
+
 	internal static int __PropertyOffset_bBakeImposter;
 
 	internal static byte __PropertyMask_bBakeImposter;
@@ -465,6 +477,10 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 
 	internal static byte __PropertyMask_bUsedWithSplineMeshes;
 
+	internal static int __PropertyOffset_bUsedWithInstancedSplineMeshes;
+
+	internal static byte __PropertyMask_bUsedWithInstancedSplineMeshes;
+
 	internal static int __PropertyOffset_bUsedWithInstancedStaticMeshes;
 
 	internal static byte __PropertyMask_bUsedWithInstancedStaticMeshes;
@@ -484,6 +500,10 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_bUsedWithWater;
 
 	internal static byte __PropertyMask_bUsedWithWater;
+
+	internal static int __PropertyOffset_bEnableRiverFluxVF;
+
+	internal static byte __PropertyMask_bEnableRiverFluxVF;
 
 	internal static int __PropertyOffset_bUsedWithHairStrands;
 
@@ -602,6 +622,8 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 	internal static byte __PropertyMask_Wireframe;
 
 	internal static int __PropertyOffset_ShadingRate;
+
+	internal static int __PropertyOffset_bDisableVRSImage;
 
 	internal static int __PropertyOffset_bCanMaskedBeAssumedOpaque;
 
@@ -726,6 +748,14 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_bOfficialCustomStencilOnlyBehind;
 
 	internal static byte __PropertyMask_bOfficialCustomStencilOnlyBehind;
+
+	internal static int __PropertyOffset_bWriteOfficialCustomStencilAfterOpaque;
+
+	internal static byte __PropertyMask_bWriteOfficialCustomStencilAfterOpaque;
+
+	internal static int __PropertyOffset_bEnableOfficialCustomStencilShadowControl;
+
+	internal static byte __PropertyMask_bEnableOfficialCustomStencilShadowControl;
 
 	internal static int __PropertyOffset_bEnableCustomStencilTest;
 
@@ -963,6 +993,18 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(byte*)(_NativePtr + __PropertyOffset_bSceneColorClearEnable) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bSceneColorClearEnable) & ~__PropertyMask_bSceneColorClearEnable) | (value ? __PropertyMask_bSceneColorClearEnable : 0));
+		}
+	}
+
+	public unsafe bool bIgnoreSceneDesaturation
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bIgnoreSceneDesaturation) & __PropertyMask_bIgnoreSceneDesaturation) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bIgnoreSceneDesaturation) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bIgnoreSceneDesaturation) & ~__PropertyMask_bIgnoreSceneDesaturation) | (value ? __PropertyMask_bIgnoreSceneDesaturation : 0));
 		}
 	}
 
@@ -1530,6 +1572,18 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 		}
 	}
 
+	public unsafe bool bAllowOcclusionCullingWhenDepthTestDisabled
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bAllowOcclusionCullingWhenDepthTestDisabled) & __PropertyMask_bAllowOcclusionCullingWhenDepthTestDisabled) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bAllowOcclusionCullingWhenDepthTestDisabled) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bAllowOcclusionCullingWhenDepthTestDisabled) & ~__PropertyMask_bAllowOcclusionCullingWhenDepthTestDisabled) | (value ? __PropertyMask_bAllowOcclusionCullingWhenDepthTestDisabled : 0));
+		}
+	}
+
 	public unsafe bool bWriteOnlyAlpha
 	{
 		get
@@ -1914,6 +1968,18 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 		}
 	}
 
+	public unsafe bool bUsedWithKuroTrail
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bUsedWithKuroTrail) & __PropertyMask_bUsedWithKuroTrail) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bUsedWithKuroTrail) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bUsedWithKuroTrail) & ~__PropertyMask_bUsedWithKuroTrail) | (value ? __PropertyMask_bUsedWithKuroTrail : 0));
+		}
+	}
+
 	public unsafe bool bBakeImposter
 	{
 		get
@@ -2250,6 +2316,18 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 		}
 	}
 
+	public unsafe bool bUsedWithInstancedSplineMeshes
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bUsedWithInstancedSplineMeshes) & __PropertyMask_bUsedWithInstancedSplineMeshes) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bUsedWithInstancedSplineMeshes) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bUsedWithInstancedSplineMeshes) & ~__PropertyMask_bUsedWithInstancedSplineMeshes) | (value ? __PropertyMask_bUsedWithInstancedSplineMeshes : 0));
+		}
+	}
+
 	public unsafe bool bUsedWithInstancedStaticMeshes
 	{
 		get
@@ -2307,6 +2385,18 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(byte*)(_NativePtr + __PropertyOffset_bUsedWithWater) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bUsedWithWater) & ~__PropertyMask_bUsedWithWater) | (value ? __PropertyMask_bUsedWithWater : 0));
+		}
+	}
+
+	public unsafe bool bEnableRiverFluxVF
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bEnableRiverFluxVF) & __PropertyMask_bEnableRiverFluxVF) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bEnableRiverFluxVF) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bEnableRiverFluxVF) & ~__PropertyMask_bEnableRiverFluxVF) | (value ? __PropertyMask_bEnableRiverFluxVF : 0));
 		}
 	}
 
@@ -2667,6 +2757,18 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(TEnumAsByte<EMaterialShadingRate>*)(NativePtr + __PropertyOffset_ShadingRate) = value;
+		}
+	}
+
+	public unsafe bool bDisableVRSImage
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bDisableVRSImage);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bDisableVRSImage) = value;
 		}
 	}
 
@@ -3054,6 +3156,30 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 		}
 	}
 
+	public unsafe bool bWriteOfficialCustomStencilAfterOpaque
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bWriteOfficialCustomStencilAfterOpaque) & __PropertyMask_bWriteOfficialCustomStencilAfterOpaque) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bWriteOfficialCustomStencilAfterOpaque) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bWriteOfficialCustomStencilAfterOpaque) & ~__PropertyMask_bWriteOfficialCustomStencilAfterOpaque) | (value ? __PropertyMask_bWriteOfficialCustomStencilAfterOpaque : 0));
+		}
+	}
+
+	public unsafe bool bEnableOfficialCustomStencilShadowControl
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bEnableOfficialCustomStencilShadowControl) & __PropertyMask_bEnableOfficialCustomStencilShadowControl) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bEnableOfficialCustomStencilShadowControl) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bEnableOfficialCustomStencilShadowControl) & ~__PropertyMask_bEnableOfficialCustomStencilShadowControl) | (value ? __PropertyMask_bEnableOfficialCustomStencilShadowControl : 0));
+		}
+	}
+
 	public unsafe bool bEnableCustomStencilTest
 	{
 		get
@@ -3222,15 +3348,15 @@ public class UMaterial : UMaterialInterface, IUnrealUObject, IUnrealObject
 		}
 	}
 
-	public unsafe uint UsageFlagWarnings
+	public unsafe ulong UsageFlagWarnings
 	{
 		get
 		{
-			return *(uint*)(NativePtr + __PropertyOffset_UsageFlagWarnings);
+			return *(ulong*)(NativePtr + __PropertyOffset_UsageFlagWarnings);
 		}
 		set
 		{
-			*(uint*)(NativePtr + __PropertyOffset_UsageFlagWarnings) = value;
+			*(ulong*)(NativePtr + __PropertyOffset_UsageFlagWarnings) = value;
 		}
 	}
 

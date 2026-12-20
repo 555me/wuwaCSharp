@@ -13,39 +13,39 @@ public sealed class EnterInstRequest : IMessage<EnterInstRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstanceIdFieldNumber = 12;
+	public const int InstanceIdFieldNumber = 6;
 
 	private int instanceId_;
 
-	public const int RoleIdsFieldNumber = 5;
+	public const int RoleIdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
-	public const int EntranceIdFieldNumber = 6;
+	public const int EntranceIdFieldNumber = 2;
 
 	private int entranceId_;
 
-	public const int PosEntityIdFieldNumber = 13;
+	public const int PosEntityIdFieldNumber = 15;
 
 	private int posEntityId_;
 
-	public const int TransitionOptionFieldNumber = 15;
+	public const int TransitionOptionFieldNumber = 4;
 
 	private TransitionOptionPb transitionOption_;
 
-	public const int TowerDefencePhantomIdFieldNumber = 14;
+	public const int TowerDefencePhantomIdFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_towerDefencePhantomId_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_towerDefencePhantomId_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> towerDefencePhantomId_ = new RepeatedField<int>();
 
-	public const int EnterInstContextFieldNumber = 7;
+	public const int EnterInstContextFieldNumber = 13;
 
 	private EnterInstContext enterInstContext_;
 
-	public const int ContinueLastInstFieldNumber = 2;
+	public const int ContinueLastInstFieldNumber = 5;
 
 	private bool continueLastInst_;
 
@@ -293,37 +293,37 @@ public sealed class EnterInstRequest : IMessage<EnterInstRequest>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ContinueLastInst)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(ContinueLastInst);
-		}
-		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (EntranceId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(EntranceId);
 		}
-		if (enterInstContext_ != null)
+		if (transitionOption_ != null)
 		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)EnterInstContext);
+			output.WriteRawTag((byte)34);
+			output.WriteMessage((IMessage)(object)TransitionOption);
+		}
+		if (ContinueLastInst)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteBool(ContinueLastInst);
 		}
 		if (InstanceId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(InstanceId);
+		}
+		towerDefencePhantomId_.WriteTo(ref output, _repeated_towerDefencePhantomId_codec);
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
+		if (enterInstContext_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)EnterInstContext);
 		}
 		if (PosEntityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(PosEntityId);
-		}
-		towerDefencePhantomId_.WriteTo(ref output, _repeated_towerDefencePhantomId_codec);
-		if (transitionOption_ != null)
-		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)TransitionOption);
 		}
 		if (_unknownFields != null)
 		{
@@ -434,38 +434,38 @@ public sealed class EnterInstRequest : IMessage<EnterInstRequest>, IMessage, IEq
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				ContinueLastInst = input.ReadBool();
-				break;
-			case 40u:
-			case 42u:
-				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
-				break;
-			case 48u:
 				EntranceId = input.ReadInt32();
 				break;
+			case 34u:
+				if (transitionOption_ == null)
+				{
+					TransitionOption = new TransitionOptionPb();
+				}
+				input.ReadMessage((IMessage)(object)TransitionOption);
+				break;
+			case 40u:
+				ContinueLastInst = input.ReadBool();
+				break;
+			case 48u:
+				InstanceId = input.ReadInt32();
+				break;
+			case 56u:
 			case 58u:
+				towerDefencePhantomId_.AddEntriesFrom(ref input, _repeated_towerDefencePhantomId_codec);
+				break;
+			case 80u:
+			case 82u:
+				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
+				break;
+			case 106u:
 				if (enterInstContext_ == null)
 				{
 					EnterInstContext = new EnterInstContext();
 				}
 				input.ReadMessage((IMessage)(object)EnterInstContext);
 				break;
-			case 96u:
-				InstanceId = input.ReadInt32();
-				break;
-			case 104u:
+			case 120u:
 				PosEntityId = input.ReadInt32();
-				break;
-			case 112u:
-			case 114u:
-				towerDefencePhantomId_.AddEntriesFrom(ref input, _repeated_towerDefencePhantomId_codec);
-				break;
-			case 122u:
-				if (transitionOption_ == null)
-				{
-					TransitionOption = new TransitionOptionPb();
-				}
-				input.ReadMessage((IMessage)(object)TransitionOption);
 				break;
 			}
 		}

@@ -49,13 +49,13 @@ public class KeySettingRowData
 
 	private string AllowSecondKeysPool = "";
 
-	public List<int> ConnectedKeySettingIdList = new List<int>();
-
 	public string KeyTypeName = "";
 
 	public string KeyTypeIconSpritePath = "";
 
 	public string DetailTextId = "";
+
+	public bool ShowLongPress;
 
 	public int ConfigId;
 
@@ -76,6 +76,8 @@ public class KeySettingRowData
 	public bool CanDisable;
 
 	public EInputBindingType BindingType;
+
+	public KeySettingRowData? SubRowData;
 
 	public Action? HelpBtnCallBack;
 
@@ -157,6 +159,8 @@ public class KeySettingRowData
 		}
 	}
 
+	public EKeySettingExclusiveType ExclusiveType { get; private set; }
+
 	public void InitializeKeyType(KeyType keyType)
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
@@ -183,18 +187,20 @@ public class KeySettingRowData
 		GamepadAxisValue = keySettingConfig.XBoxAxisValue;
 		IsLock = keySettingConfig.IsLock;
 		DetailTextId = keySettingConfig.DetailTextId;
+		ShowLongPress = keySettingConfig.ShowLongPress;
 		BothActionName = new List<string>(keySettingConfig.BothActionName());
 		BothActionSyncAllExclusive = keySettingConfig.BothActionSyncAllExclusive;
 		CanCombination = keySettingConfig.CanCombination;
 		OpenViewType = (EKeySettingOpenViewType)keySettingConfig.OpenViewType;
 		IsCheckSameKey = keySettingConfig.IsCheckSameKey;
 		ButtonTextId = keySettingConfig.ButtonTextId;
-		ConnectedKeySettingIdList = new List<int>(keySettingConfig.ConnectedKeySettingIdList());
 		CanDisable = keySettingConfig.CanDisable;
 		AllowKeysPool = keySettingConfig.AllowKeysPool;
 		AllowMainKeysPool = keySettingConfig.AllowMainKeysPool;
 		AllowSecondKeysPool = keySettingConfig.AllowSecondKeysPool;
-		BindingType = InputSettingsManager.Instance.GetBindTypeByExclusiveType((EKeySettingExclusiveType)keySettingConfig.ExclusiveType);
+		ExclusiveType = (EKeySettingExclusiveType)keySettingConfig.ExclusiveType;
+		BindingType = InputSettingsManager.Instance.GetBindTypeByExclusiveType(ExclusiveType);
+		SubRowData = null;
 		if (BothActionName != null && BothActionName.Count == 2)
 		{
 			string actionName = BothActionName[0];
@@ -234,6 +240,7 @@ public class KeySettingRowData
 
 	public void Clear()
 	{
+		SubRowData = null;
 		ActionBinding = null;
 		AxisBinding = null;
 		CombinationAxisBinding = null;
@@ -825,7 +832,12 @@ public class KeySettingRowData
 		}
 		if (num.HasValue && num.GetValueOrDefault() != 0f && !string.IsNullOrEmpty(newKeyName))
 		{
-			axisKeyScaleMap.Add(ConvertKeyToActionOrAxis(newKeyName), num.Value);
+			string key3 = ConvertKeyToActionOrAxis(newKeyName);
+			if (axisKeyScaleMap.TryGetValue(key3, out var value2) && !string.IsNullOrEmpty(text))
+			{
+				axisKeyScaleMap[text] = value2;
+			}
+			axisKeyScaleMap[key3] = num.Value;
 		}
 		AxisBinding.SetKeys(axisKeyScaleMap, BindingType);
 		return true;
@@ -985,35 +997,19 @@ public class KeySettingRowData
 		}
 		if (BothActionName != null && BothActionName.Count == 2)
 		{
-			InputSettingsManager.Instance.ResetActionKeyByName(BothActionName[0], BindingType);
-			InputSettingsManager.Instance.ResetActionKeyByName(BothActionName[1], BindingType);
+			InputSettingsManager instance = InputSettingsManager.Instance;
+			instance.RebuildActionDefaultBinding(BothActionName[0], BindingType, inputControllerType);
+			instance.RebuildActionDefaultBinding(BothActionName[1], BindingType, inputControllerType);
+			return;
+		}
+		if (IsActionOrAxis)
+		{
+			InputSettingsManager.Instance.RebuildActionDefaultBinding(ActionOrAxisName, BindingType, inputControllerType);
 			return;
 		}
 		bool flag = IsCombination(inputControllerType);
 		bool flag2 = IsOriginalCombinationActionSet.Contains(inputControllerType);
-		if (flag | flag2)
-		{
-			if (IsActionOrAxis)
-			{
-				InputSettingsManager.Instance.ResetCombinationActionKeyByName(ActionOrAxisName, inputControllerType, BindingType);
-			}
-			if (flag != flag2)
-			{
-				if (IsActionOrAxis)
-				{
-					InputSettingsManager.Instance.ResetActionKeyByName(ActionOrAxisName, BindingType);
-				}
-				else
-				{
-					InputSettingsManager.Instance.ResetAxisKeyByName(ActionOrAxisName, BindingType);
-				}
-			}
-		}
-		else if (IsActionOrAxis)
-		{
-			InputSettingsManager.Instance.ResetActionKeyByName(ActionOrAxisName, BindingType);
-		}
-		else
+		if ((!flag && !flag2) || flag != flag2)
 		{
 			InputSettingsManager.Instance.ResetAxisKeyByName(ActionOrAxisName, BindingType);
 		}

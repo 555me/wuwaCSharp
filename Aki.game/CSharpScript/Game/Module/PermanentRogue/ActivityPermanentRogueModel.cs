@@ -246,7 +246,7 @@ public class ActivityPermanentRogueModel : ModelBase
 			Nullable config = ConfigRogueResCollectionByIdKey.GetConfig(item.Key, true);
 			if (!config.HasValue)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)78, "未找到肉鸽图鉴配置", new ReadOnlySpan<(string, object)>(("collectId", (object)item.Key)));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)78, "未找到肉鸽图鉴配置", new ReadOnlySpan<(string, object)>(("collectId", (object)item.Key)));
 				continue;
 			}
 			RogueResCollection value = config.Value;
@@ -624,7 +624,7 @@ public class ActivityPermanentRogueModel : ModelBase
 		}
 		if (num == 0)
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)78, "副本未配置结局数据！", new ReadOnlySpan<(string, object)>(("instId", (object)instId)));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)78, "副本未配置结局数据！", new ReadOnlySpan<(string, object)>(("instId", (object)instId)));
 			return ERogueResInstState.Lock;
 		}
 		if (instDungeonEndingReachedCount == num)
@@ -668,7 +668,7 @@ public class ActivityPermanentRogueModel : ModelBase
 		int seasonId = value.SeasonId;
 		if (!InstEndingMap.ContainsKey(instId))
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)78, "未找到副本相关结局", new ReadOnlySpan<(string, object)>(("InstId", (object)instId)));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)78, "未找到副本相关结局", new ReadOnlySpan<(string, object)>(("InstId", (object)instId)));
 			return 0;
 		}
 		foreach (int item in InstEndingMap[instId])

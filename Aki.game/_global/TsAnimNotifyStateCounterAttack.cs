@@ -3,7 +3,6 @@ using System.Runtime.CompilerServices;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Character.BaseCharacter.Tools;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -184,11 +183,13 @@ public class TsAnimNotifyStateCounterAttack : TsAnimNotifyStateBase, IUnrealUObj
 				}
 				component2.SetCounterAttackInfo(sCounterAttack);
 				component2.SetCounterAttackEndTime(totalDuration);
+				GlobalData.BpEventManager?.单位可被弹反时.Broadcast(((ObjectBase)val).Id);
 				return true;
 			}
 			SkillId = component.GetCurrentMontageCorrespondingSkillId();
 			component2.SetCounterAttackInfo(弹反设置);
 			component2.SetCounterAttackEndTime(totalDuration);
+			GlobalData.BpEventManager?.单位可被弹反时.Broadcast(((ObjectBase)val).Id);
 		}
 		return true;
 	}
@@ -267,7 +268,7 @@ public class TsAnimNotifyStateCounterAttack : TsAnimNotifyStateBase, IUnrealUObj
 		{
 			return false;
 		}
-		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)owner));
+		BP_EWorldType worldType = UKuroRenderingRuntimeBPPluginBPLibrary.GetWorldType((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)owner));
 		if ((int)worldType != 2 && (int)worldType != 4)
 		{
 			return false;
@@ -276,7 +277,7 @@ public class TsAnimNotifyStateCounterAttack : TsAnimNotifyStateBase, IUnrealUObj
 		{
 			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 			AActor Ret = null;
-			BPL_BulletPreview_C.ShowBulletPreview(UKismetSystemLibrary.GetPathName(UKismetSystemLibrary.GetOuterObject((UObject)(object)this)), 生成子弹ID, owner, meshComp, (UObject?)(object)UObjectExtensions.GetWorld((UObject)(object)owner), ref Ret);
+			BPL_BulletPreview_C.ShowBulletPreview(UKismetSystemLibrary.GetPathName(UKismetSystemLibrary.GetOuterObject((UObject)(object)this)), 生成子弹ID, owner, meshComp, (UObject?)(object)UObjectGlobals.GetWorld((UObject)(object)owner), ref Ret);
 		}), "js_undefined");
 		return false;
 	}

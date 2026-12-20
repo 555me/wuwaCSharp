@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RogueResBuffPool : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? BuffElementCache;
+	private Dictionary<int, int>? BuffElementCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -325,13 +324,7 @@ public struct RogueResBuffPool : IFlatbufferObject
 	{
 		if (BuffElementCache == null)
 		{
-			BuffElementCache = BuffElementIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BuffElementCache = BuffElementIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetBuffElementFrozenDict()
-	{
-		EnsureBuffElementCacheIfNeeded();
-		return BuffElementCache;
 	}
 }

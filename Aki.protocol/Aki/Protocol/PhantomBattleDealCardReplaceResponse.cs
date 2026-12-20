@@ -13,7 +13,7 @@ public sealed class PhantomBattleDealCardReplaceResponse : IMessage<PhantomBattl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
@@ -23,7 +23,7 @@ public sealed class PhantomBattleDealCardReplaceResponse : IMessage<PhantomBattl
 
 	private readonly RepeatedField<PhantomBattleHandCardInfo> phantomBattleHandCardInfos_ = new RepeatedField<PhantomBattleHandCardInfo>();
 
-	public const int CurCardLibraryNumFieldNumber = 4;
+	public const int CurCardLibraryNumFieldNumber = 11;
 
 	private int curCardLibraryNum_;
 
@@ -169,15 +169,15 @@ public sealed class PhantomBattleDealCardReplaceResponse : IMessage<PhantomBattl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CurCardLibraryNum != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(CurCardLibraryNum);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (CurCardLibraryNum != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(CurCardLibraryNum);
 		}
 		phantomBattleHandCardInfos_.WriteTo(ref output, _repeated_phantomBattleHandCardInfos_codec);
 		if (_unknownFields != null)
@@ -246,10 +246,10 @@ public sealed class PhantomBattleDealCardReplaceResponse : IMessage<PhantomBattl
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				CurCardLibraryNum = input.ReadInt32();
-				break;
-			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 88u:
+				CurCardLibraryNum = input.ReadInt32();
 				break;
 			case 122u:
 				phantomBattleHandCardInfos_.AddEntriesFrom(ref input, _repeated_phantomBattleHandCardInfos_codec);

@@ -34,11 +34,6 @@ public struct IOpenPhoneMessageBoard : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOpenPhoneMessageBoard GetRootAsIOpenPhoneMessageBoard(ByteBuffer _bb)
 	{
 		return GetRootAsIOpenPhoneMessageBoard(_bb, default);
@@ -60,68 +55,5 @@ public struct IOpenPhoneMessageBoard : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOpenPhoneMessageBoard> CreateIOpenPhoneMessageBoard(FlatBufferBuilder builder, EPhoneSystemInteractType Type = EPhoneSystemInteractType.SendPhoneMessage, Offset<IMessageBoard> PhoneBoardTypeOffset = default(Offset<IMessageBoard>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPhoneBoardType(builder, PhoneBoardTypeOffset);
-		AddType(builder, Type);
-		return EndIOpenPhoneMessageBoard(builder);
-	}
-
-	public static void StartIOpenPhoneMessageBoard(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhoneSystemInteractType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPhoneBoardType(FlatBufferBuilder builder, Offset<IMessageBoard> phoneBoardTypeOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, phoneBoardTypeOffset.Value, 0);
-	}
-
-	public static Offset<IOpenPhoneMessageBoard> EndIOpenPhoneMessageBoard(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOpenPhoneMessageBoard>(builder.EndTable());
-	}
-
-	public IOpenPhoneMessageBoardT UnPack()
-	{
-		IOpenPhoneMessageBoardT openPhoneMessageBoardT = new IOpenPhoneMessageBoardT();
-		UnPackTo(openPhoneMessageBoardT);
-		return openPhoneMessageBoardT;
-	}
-
-	public void UnPackTo(IOpenPhoneMessageBoardT _o)
-	{
-		_o.Type = Type;
-		_o.PhoneBoardType = (PhoneBoardType.HasValue ? PhoneBoardType.Value.UnPack() : null);
-	}
-
-	public static Offset<IOpenPhoneMessageBoard> Pack(FlatBufferBuilder builder, IOpenPhoneMessageBoardT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IMessageBoard> phoneBoardTypeOffset = ((_o.PhoneBoardType == null) ? default(Offset<IMessageBoard>) : IMessageBoard.Pack(builder, _o.PhoneBoardType));
-		return CreateIOpenPhoneMessageBoard(builder, _o.Type, phoneBoardTypeOffset);
 	}
 }

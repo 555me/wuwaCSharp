@@ -89,25 +89,30 @@ public class ClientConditionGroupChildQuestNode(int nodeId) : ChildQuestNodeBase
 
 	private void OnConditionListenCallback(GeneralContext? callbackContext, params object?[] otherCallbackParams)
 	{
-		TrySubmit();
+		TrySubmit(callbackContext);
 	}
 
-	private void TrySubmit()
+	private void TrySubmit(GeneralContext? callbackContext = null)
 	{
-		if (!HasSubmitted && CheckConditionSatisfied())
+		if (!HasSubmitted && CheckConditionSatisfied(callbackContext))
 		{
 			HasSubmitted = true;
 			SubmitNode();
 		}
 	}
 
-	private bool CheckConditionSatisfied()
+	private bool CheckConditionSatisfied(GeneralContext? callbackContext = null)
 	{
 		if (ConditionGroup == null)
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)73, "ClientConditionGroupChildQuestNode: 条件组未初始化", new ReadOnlySpan<(string, object)>(("NodeId", (object)NodeId)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)73, "ClientConditionGroupChildQuestNode: 条件组未初始化", new ReadOnlySpan<(string, object)>(("NodeId", (object)NodeId)));
 			return false;
 		}
-		return LevelGeneralController.Instance.CheckConditionNew(ConditionGroup, null, Context);
+		GeneralContext generalContext = Context;
+		if (callbackContext != null)
+		{
+			generalContext = ((generalContext != null) ? CombinationContext.Create(generalContext, callbackContext) : callbackContext);
+		}
+		return LevelGeneralController.Instance.CheckConditionNew(ConditionGroup, null, generalContext);
 	}
 }

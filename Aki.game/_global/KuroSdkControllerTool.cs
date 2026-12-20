@@ -124,7 +124,7 @@ public class KuroSdkControllerTool
 			RoleInfo = roleInfo,
 			OrderInfo = payment
 		}, KuroSdkJsonOptions.Unescaped);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(("sdkJson", (object)text)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(("sdkJson", (object)text)));
 		return text ?? "";
 	}
 
@@ -180,7 +180,7 @@ public class KuroSdkControllerTool
 		string text = JsonSerializer.Serialize(value, options);
 		Log instance = Log.Instance;
 		(string, object) reference = ("sdkJson", text ?? "");
-		instance.Info((ELogModule)113, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)116, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(in reference));
 		return text;
 	}
 }

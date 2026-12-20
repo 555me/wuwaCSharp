@@ -16,7 +16,7 @@ public class WuYinQuBattleStateIdle : WuYinQuBattleStateBase
 
 	protected override void OnEnter(EWuYinQuBattleState? lastState)
 	{
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "进入idle状态", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "进入idle状态", default(ReadOnlySpan<(string, object)>));
 		((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner.当前状态 = "静止状态";
 	}
 

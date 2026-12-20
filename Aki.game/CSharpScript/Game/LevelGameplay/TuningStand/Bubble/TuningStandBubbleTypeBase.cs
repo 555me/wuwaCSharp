@@ -46,12 +46,12 @@ public class TuningStandBubbleTypeBase
 			buffer[0] = ("FlowListName", playFlow.FlowListName);
 			buffer[1] = ("FlowId", playFlow.FlowId);
 			buffer[2] = ("StateId", playFlow.StateId);
-			instance.Error((ELogModule)107, (ELogAuthor)78, "找不到对应的剧本配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)78, "找不到对应的剧本配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name != 85)
+			if ((int)item.Name != 87)
 			{
 				continue;
 			}

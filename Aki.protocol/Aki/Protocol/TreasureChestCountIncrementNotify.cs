@@ -13,19 +13,19 @@ public sealed class TreasureChestCountIncrementNotify : IMessage<TreasureChestCo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StatTypeFieldNumber = 13;
+	public const int StatTypeFieldNumber = 2;
 
 	private TreasureChestStatType statType_;
 
-	public const int InstanceIdListFieldNumber = 10;
+	public const int InstanceIdListFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_instanceIdList_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_instanceIdList_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> instanceIdList_ = new RepeatedField<int>();
 
-	public const int AreaIdListFieldNumber = 4;
+	public const int AreaIdListFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_areaIdList_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_areaIdList_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> areaIdList_ = new RepeatedField<int>();
 
@@ -158,13 +158,13 @@ public sealed class TreasureChestCountIncrementNotify : IMessage<TreasureChestCo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		areaIdList_.WriteTo(ref output, _repeated_areaIdList_codec);
-		instanceIdList_.WriteTo(ref output, _repeated_instanceIdList_codec);
 		if (StatType != TreasureChestStatType.OneTime)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)StatType);
 		}
+		areaIdList_.WriteTo(ref output, _repeated_areaIdList_codec);
+		instanceIdList_.WriteTo(ref output, _repeated_instanceIdList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,16 +224,16 @@ public sealed class TreasureChestCountIncrementNotify : IMessage<TreasureChestCo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
+			case 16u:
+				StatType = (TreasureChestStatType)input.ReadEnum();
+				break;
+			case 96u:
+			case 98u:
 				areaIdList_.AddEntriesFrom(ref input, _repeated_areaIdList_codec);
 				break;
-			case 80u:
-			case 82u:
-				instanceIdList_.AddEntriesFrom(ref input, _repeated_instanceIdList_codec);
-				break;
 			case 104u:
-				StatType = (TreasureChestStatType)input.ReadEnum();
+			case 106u:
+				instanceIdList_.AddEntriesFrom(ref input, _repeated_instanceIdList_codec);
 				break;
 			}
 		}

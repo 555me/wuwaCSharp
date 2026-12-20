@@ -11,7 +11,7 @@ public sealed class EntityActiveRequest : IMessage<EntityActiveRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 2;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class EntityActiveRequest : IMessage<EntityActiveRequest>, IMessag
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EntityActiveRequest : IMessage<EntityActiveRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

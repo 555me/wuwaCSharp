@@ -46,7 +46,7 @@ public class ActivityConditionCenter : Singleton
 	{
 		if (type == EActivityConditionType.None)
 		{
-			Log.Instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] RegisterFactory 参数非法", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] RegisterFactory 参数非法", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 		}
 		else
 		{
@@ -97,7 +97,7 @@ public class ActivityConditionCenter : Singleton
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.ErrorWithStack((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 创建条件组异常，已回滚子条件", ex, new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
+			Log.Instance.ErrorWithStack((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 创建条件组异常，已回滚子条件", ex, new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
 			return null;
 		}
 	}
@@ -147,14 +147,14 @@ public class ActivityConditionCenter : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("conditionId", conditionId);
 				buffer[1] = ("rawType", type);
-				instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 条件类型非法，检查类型表 Id 是否与 EActivityConditionType 对齐", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 条件类型非法，检查类型表 Id 是否与 EActivityConditionType 对齐", (ReadOnlySpan<(string, object)>)buffer);
 				return null;
 			}
 			return GetOrCreateCondition(conditionId, (EActivityConditionType)type, val.Value);
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.ErrorWithStack((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 创建条件异常", ex, new ReadOnlySpan<(string, object)>(("conditionId", (object)conditionId)));
+			Log.Instance.ErrorWithStack((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 创建条件异常", ex, new ReadOnlySpan<(string, object)>(("conditionId", (object)conditionId)));
 			return null;
 		}
 	}
@@ -194,7 +194,7 @@ public class ActivityConditionCenter : Singleton
 		IReadOnlyList<int> groupIdArray = config.GetGroupIdArray();
 		if (groupIdArray.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 条件组没有子条件", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
+			Log.Instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 条件组没有子条件", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
 			return null;
 		}
 		EActivityConditionLogic logic = (EActivityConditionLogic)config.Logic;
@@ -204,7 +204,7 @@ public class ActivityConditionCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("groupId", groupId);
 			buffer[1] = ("logic", logic);
-			instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 条件组逻辑类型非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 条件组逻辑类型非法", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		ActivityConditionGroup activityConditionGroup = new ActivityConditionGroup();
@@ -285,7 +285,7 @@ public class ActivityConditionCenter : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("conditionId", condition.ConditionId);
 				buffer[1] = ("conditionType", condition.GetType().Name);
-				instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 注册失败：Condition 已达成，业务应先检查条件，仅对未达成条件注册监听", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 注册失败：Condition 已达成，业务应先检查条件，仅对未达成条件注册监听", (ReadOnlySpan<(string, object)>)buffer);
 				return 0L;
 			}
 			if (condition.State != EActivityConditionState.Active || !condition.CanListen)
@@ -294,7 +294,7 @@ public class ActivityConditionCenter : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("conditionId", condition.ConditionId);
 				buffer2[1] = ("state", condition.State);
-				instance2.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 注册失败：Condition 不支持事件监听", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 注册失败：Condition 不支持事件监听", (ReadOnlySpan<(string, object)>)buffer2);
 				return 0L;
 			}
 			if (!condition.SetFinishCallback(callback))
@@ -368,7 +368,7 @@ public class ActivityConditionCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("conditionId", conditionId);
 			buffer[1] = ("conditionType", orCreateCondition.GetType().Name);
-			instance.ErrorWithStack((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 读取条件目标进度异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 读取条件目标进度异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		finally
@@ -444,13 +444,13 @@ public class ActivityConditionCenter : Singleton
 	{
 		if (!ConditionFactories.TryGetValue(type, out Func<ActivityConditionBase> value))
 		{
-			Log.Instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 条件类型未注册工厂", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 条件类型未注册工厂", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return null;
 		}
 		ActivityConditionBase activityConditionBase = value();
 		if (activityConditionBase is ActivityConditionGroup)
 		{
-			Log.Instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 工厂创建的 Condition 类型非法", new ReadOnlySpan<(string, object)>(("conditionType", (object)type)));
+			Log.Instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 工厂创建的 Condition 类型非法", new ReadOnlySpan<(string, object)>(("conditionType", (object)type)));
 			return null;
 		}
 		return activityConditionBase;
@@ -474,7 +474,7 @@ public class ActivityConditionCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("capacity", ConditionPool.Capacity);
 			buffer[1] = ("conditionType", condition.GetType().Name);
-			instance.Warn((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] Condition 空闲池达到容量上限，淘汰最久未使用实例", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] Condition 空闲池达到容量上限，淘汰最久未使用实例", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -486,7 +486,7 @@ public class ActivityConditionCenter : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("conditionType", condition.GetType().Name);
 			buffer[1] = ("state", condition.State);
-			instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 淘汰了非 Idle Condition", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 淘汰了非 Idle Condition", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

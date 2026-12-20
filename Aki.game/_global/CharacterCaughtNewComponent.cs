@@ -758,7 +758,7 @@ public class CharacterCaughtNewComponent : EntityComponent
 		val.Info.Attacker = MathUtils.Instance.NumberToLong(catcher.GetComponent<CreatureDataComponent>().GetCreatureDataId());
 		val.Info.CaughtInfoId = MathUtils.Instance.BigIntToLong(long.Parse(info.CaughtId));
 		val.Info.IsEnd = false;
-		CombatNet.Instance.Send((EPushMessageId)16870, ((EntityComponent)this).Entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)16829, ((EntityComponent)this).Entity, (IMessage)(object)val);
 	}
 
 	private void BeginBeCaughtRemote(string caughtInfoId, Entity catcher)
@@ -888,7 +888,7 @@ public class CharacterCaughtNewComponent : EntityComponent
 			Entity entity = ((EntityComponent)this).Entity;
 			(string, object) reference = ("CaughtId", CaughtBindingInfo?.CaughtId);
 			instance.Info(CombatLog.EDebugModule.Caught, entity, "此对象结束被抓取,若联机通知远端", new ReadOnlySpan<(string, object)>(in reference));
-			CombatNet.Instance.Send((EPushMessageId)16870, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)16829, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 
@@ -900,14 +900,14 @@ public class CharacterCaughtNewComponent : EntityComponent
 
 	public void EndBeCaughtInternal()
 	{
-		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
 		if (!BeCaught)
 		{
 			return;

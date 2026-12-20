@@ -15,7 +15,7 @@ public sealed class MotorPositionStatePush : IMessage<MotorPositionStatePush>, I
 
 	private int positionState_;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
@@ -158,7 +158,7 @@ public sealed class MotorPositionStatePush : IMessage<MotorPositionStatePush>, I
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class MotorPositionStatePush : IMessage<MotorPositionStatePush>, I
 			case 56u:
 				PositionState = input.ReadInt32();
 				break;
-			case 64u:
+			case 88u:
 				EntityId = input.ReadInt64();
 				break;
 			}

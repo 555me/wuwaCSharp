@@ -11,7 +11,7 @@ public sealed class MotorcycleTaskUpdateNotify : IMessage<MotorcycleTaskUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 5;
+	public const int TaskFieldNumber = 6;
 
 	private ConditionTask task_;
 
@@ -126,7 +126,7 @@ public sealed class MotorcycleTaskUpdateNotify : IMessage<MotorcycleTaskUpdateNo
 	{
 		if (task_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)Task);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MotorcycleTaskUpdateNotify : IMessage<MotorcycleTaskUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

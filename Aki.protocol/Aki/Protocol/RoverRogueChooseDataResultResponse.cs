@@ -11,11 +11,11 @@ public sealed class RoverRogueChooseDataResultResponse : IMessage<RoverRogueChoo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int IsSelectFieldNumber = 2;
+	public const int IsSelectFieldNumber = 7;
 
 	private bool isSelect_;
 
@@ -153,12 +153,12 @@ public sealed class RoverRogueChooseDataResultResponse : IMessage<RoverRogueChoo
 	{
 		if (IsSelect)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(IsSelect);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoverRogueChooseDataResultResponse : IMessage<RoverRogueChoo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 56u:
 				IsSelect = input.ReadBool();
 				break;
-			case 64u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

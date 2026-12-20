@@ -11,7 +11,7 @@ public sealed class TrackMoonTargetRewardRequest : IMessage<TrackMoonTargetRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 4;
+	public const int IdFieldNumber = 8;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class TrackMoonTargetRewardRequest : IMessage<TrackMoonTargetRewar
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrackMoonTargetRewardRequest : IMessage<TrackMoonTargetRewar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

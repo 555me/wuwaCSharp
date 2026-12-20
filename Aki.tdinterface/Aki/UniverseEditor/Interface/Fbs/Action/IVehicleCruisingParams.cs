@@ -60,11 +60,6 @@ public struct IVehicleCruisingParams : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleCruisingParams GetRootAsIVehicleCruisingParams(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleCruisingParams(_bb, default);
@@ -86,74 +81,5 @@ public struct IVehicleCruisingParams : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehicleCruisingParams> CreateIVehicleCruisingParams(FlatBufferBuilder builder, float ForwardSpeed = 0f, float ForwardAcceleration = 0f, bool DisableSprint = false, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddForwardAcceleration(builder, ForwardAcceleration);
-		AddForwardSpeed(builder, ForwardSpeed);
-		AddNullMask(builder, NullMask);
-		AddDisableSprint(builder, DisableSprint);
-		return EndIVehicleCruisingParams(builder);
-	}
-
-	public static void StartIVehicleCruisingParams(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddForwardSpeed(FlatBufferBuilder builder, float forwardSpeed)
-	{
-		builder.AddFloat(0, forwardSpeed, 0.0);
-	}
-
-	public static void AddForwardAcceleration(FlatBufferBuilder builder, float forwardAcceleration)
-	{
-		builder.AddFloat(1, forwardAcceleration, 0.0);
-	}
-
-	public static void AddDisableSprint(FlatBufferBuilder builder, bool disableSprint)
-	{
-		builder.AddBool(2, disableSprint, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IVehicleCruisingParams> EndIVehicleCruisingParams(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleCruisingParams>(builder.EndTable());
-	}
-
-	public IVehicleCruisingParamsT UnPack()
-	{
-		IVehicleCruisingParamsT vehicleCruisingParamsT = new IVehicleCruisingParamsT();
-		UnPackTo(vehicleCruisingParamsT);
-		return vehicleCruisingParamsT;
-	}
-
-	public void UnPackTo(IVehicleCruisingParamsT _o)
-	{
-		_o.ForwardSpeed = ForwardSpeed;
-		_o.ForwardAcceleration = ForwardAcceleration;
-		_o.DisableSprint = DisableSprint;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVehicleCruisingParams> Pack(FlatBufferBuilder builder, IVehicleCruisingParamsT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehicleCruisingParams(builder, _o.ForwardSpeed, _o.ForwardAcceleration, _o.DisableSprint, _o.NullMask);
 	}
 }

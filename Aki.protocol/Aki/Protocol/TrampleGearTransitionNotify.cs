@@ -11,11 +11,11 @@ public sealed class TrampleGearTransitionNotify : IMessage<TrampleGearTransition
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrampleGearEntiyIdFieldNumber = 14;
+	public const int TrampleGearEntiyIdFieldNumber = 5;
 
 	private long trampleGearEntiyId_;
 
-	public const int TrampleGearTransitionFieldNumber = 3;
+	public const int TrampleGearTransitionFieldNumber = 1;
 
 	private TrampleGearTransition trampleGearTransition_;
 
@@ -153,12 +153,12 @@ public sealed class TrampleGearTransitionNotify : IMessage<TrampleGearTransition
 	{
 		if (TrampleGearTransition != TrampleGearTransition.Up)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)TrampleGearTransition);
 		}
 		if (TrampleGearEntiyId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TrampleGearEntiyId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TrampleGearTransitionNotify : IMessage<TrampleGearTransition
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				TrampleGearTransition = (TrampleGearTransition)input.ReadEnum();
 				break;
-			case 112u:
+			case 40u:
 				TrampleGearEntiyId = input.ReadInt64();
 				break;
 			}

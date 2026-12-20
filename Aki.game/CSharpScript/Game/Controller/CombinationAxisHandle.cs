@@ -13,8 +13,6 @@ public class CombinationAxisHandle
 
 	public long PressMainKeyTimeStamp;
 
-	private IReadOnlyDictionary<string, List<InputCombinationAxisBinding>>? PressCombinationAxisBindingMap;
-
 	private readonly HashSet<string> PressOtherKeySet = new HashSet<string>();
 
 	public bool InCombinationAxis;
@@ -25,7 +23,10 @@ public class CombinationAxisHandle
 
 	public void Clear()
 	{
-		PressCombinationAxisBindingMap = null;
+		PressMainKeyName = null;
+		PressMainKeyTimeStamp = 0L;
+		PressOtherKeySet.Clear();
+		InCombinationAxis = false;
 		BlockInputKeySet.Clear();
 	}
 
@@ -70,16 +71,29 @@ public class CombinationAxisHandle
 		Log.Instance.Info((ELogModule)32, (ELogAuthor)10, "[Input]按下组合Axis主键", new ReadOnlySpan<(string, object)>(("MainKeyName", (object)keyName)));
 		PressMainKeyName = keyName;
 		PressMainKeyTimeStamp = (long)TimeUtil.Instance.GetServerTimeStamp();
-		PressCombinationAxisBindingMap = InputSettingsManager.Instance.GetCombinationAxisBindingMapByMainKeyName(keyName);
+	}
+
+	private IReadOnlyDictionary<string, List<InputCombinationAxisBinding>>? GetPressedCombinationAxisBindingMap()
+	{
+		if (PressMainKeyName == null)
+		{
+			return null;
+		}
+		return InputSettingsManager.Instance.GetCombinationAxisBindingMapByMainKeyName(PressMainKeyName);
 	}
 
 	private void ReleaseMainKey()
 	{
-		if (PressCombinationAxisBindingMap == null)
+		IReadOnlyDictionary<string, List<InputCombinationAxisBinding>> pressedCombinationAxisBindingMap = GetPressedCombinationAxisBindingMap();
+		PressMainKeyName = null;
+		PressMainKeyTimeStamp = 0L;
+		InCombinationAxis = false;
+		BlockInputKeySet.Clear();
+		if (pressedCombinationAxisBindingMap == null)
 		{
 			return;
 		}
-		foreach (List<InputCombinationAxisBinding> value in PressCombinationAxisBindingMap.Values)
+		foreach (List<InputCombinationAxisBinding> value in pressedCombinationAxisBindingMap.Values)
 		{
 			foreach (InputCombinationAxisBinding item in value)
 			{
@@ -87,10 +101,6 @@ public class CombinationAxisHandle
 				InputDistributeController.Instance.InputAxis(axisName, 0f);
 			}
 		}
-		PressCombinationAxisBindingMap = null;
-		PressMainKeyName = null;
-		PressMainKeyTimeStamp = 0L;
-		BlockInputKeySet.Clear();
 	}
 
 	public void Tick(float delta)
@@ -101,12 +111,8 @@ public class CombinationAxisHandle
 			InCombinationAxis = false;
 			return;
 		}
-		if (PressCombinationAxisBindingMap == null)
-		{
-			InCombinationAxis = false;
-			return;
-		}
-		if (PressCombinationAxisBindingMap.Count <= 0)
+		IReadOnlyDictionary<string, List<InputCombinationAxisBinding>> pressedCombinationAxisBindingMap = GetPressedCombinationAxisBindingMap();
+		if (pressedCombinationAxisBindingMap == null || pressedCombinationAxisBindingMap.Count <= 0)
 		{
 			InCombinationAxis = false;
 			return;
@@ -116,7 +122,7 @@ public class CombinationAxisHandle
 		if (Info.Instance.AxisInputOptimize)
 		{
 			FrameAxisNameSet.Clear();
-			foreach (KeyValuePair<string, List<InputCombinationAxisBinding>> item in PressCombinationAxisBindingMap)
+			foreach (KeyValuePair<string, List<InputCombinationAxisBinding>> item in pressedCombinationAxisBindingMap)
 			{
 				string key = item.Key;
 				FKey ueKey = InputSettings.Instance.GetUeKey(key);
@@ -143,7 +149,7 @@ public class CombinationAxisHandle
 		}
 		else
 		{
-			foreach (KeyValuePair<string, List<InputCombinationAxisBinding>> item3 in PressCombinationAxisBindingMap)
+			foreach (KeyValuePair<string, List<InputCombinationAxisBinding>> item3 in pressedCombinationAxisBindingMap)
 			{
 				string key2 = item3.Key;
 				FKey ueKey2 = InputSettings.Instance.GetUeKey(key2);

@@ -600,12 +600,12 @@ public class LoginModel : ModelBase
 		List<ILoginServersData> loginServersByClientRegion = LoginServerModel.Instance.GetLoginServersByClientRegion();
 		if (loginServersByClientRegion == null)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)10, "拿不到CDN返回的服务器数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)10, "拿不到CDN返回的服务器数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (loginServersByClientRegion.Count <= 0)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "CDN的服务器数据列表为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "CDN的服务器数据列表为空", default(ReadOnlySpan<(string, object)>));
 		}
 		foreach (ILoginServersData item in loginServersByClientRegion)
 		{
@@ -700,7 +700,7 @@ public class LoginModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("serverIp", serverIp);
 		buffer[1] = ("reason", reason);
-		instance.Info((ELogModule)55, (ELogAuthor)8, "保存服务器IP", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)8, "保存服务器IP", (ReadOnlySpan<(string, object)>)buffer);
 		ServerIp = serverIp;
 	}
 
@@ -710,7 +710,7 @@ public class LoginModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("port", port);
 		buffer[1] = ("reason", reason);
-		instance.Info((ELogModule)55, (ELogAuthor)8, "自定义服务器Port", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)8, "自定义服务器Port", (ReadOnlySpan<(string, object)>)buffer);
 		ServerCustomPort = port;
 	}
 
@@ -758,7 +758,7 @@ public class LoginModel : ModelBase
 	public void SetServerName(string serverName)
 	{
 		ServerName = serverName;
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "当前选择服务器Name", new ReadOnlySpan<(string, object)>(("serverId", (object)serverName)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "当前选择服务器Name", new ReadOnlySpan<(string, object)>(("serverId", (object)serverName)));
 	}
 
 	public string? GetServerId()
@@ -770,7 +770,7 @@ public class LoginModel : ModelBase
 	{
 		ServerId = serverId;
 		EventSystem.Instance.Emit(EEventName.OnSetLoginServerId);
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)28, "当前选择服务器Id", new ReadOnlySpan<(string, object)>(("serverId", (object)serverId)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)28, "当前选择服务器Id", new ReadOnlySpan<(string, object)>(("serverId", (object)serverId)));
 	}
 
 	public int GetSingleMapId()
@@ -785,7 +785,7 @@ public class LoginModel : ModelBase
 
 	public void SetSingleMapId(int singleMapId)
 	{
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "保存单人副本id", new ReadOnlySpan<(string, object)>(("singleMapId", (object)singleMapId)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "保存单人副本id", new ReadOnlySpan<(string, object)>(("singleMapId", (object)singleMapId)));
 		LocalStorage.SetGlobal(ELocalStorageGlobalKey.SingleMapId, singleMapId);
 	}
 
@@ -801,7 +801,7 @@ public class LoginModel : ModelBase
 
 	public void SetMultiMapId(int multiMapId)
 	{
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)8, "保存多人副本id", new ReadOnlySpan<(string, object)>(("multiMapId", (object)multiMapId)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)8, "保存多人副本id", new ReadOnlySpan<(string, object)>(("multiMapId", (object)multiMapId)));
 		LocalStorage.SetGlobal(ELocalStorageGlobalKey.MultiMapId, multiMapId);
 	}
 
@@ -820,7 +820,7 @@ public class LoginModel : ModelBase
 	public void SetSourceAccount(string account)
 	{
 		SourceAccount = account;
-		Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "设置复制账号", new ReadOnlySpan<(string, object)>(("目标账号:", (object)account)));
+		Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "设置复制账号", new ReadOnlySpan<(string, object)>(("目标账号:", (object)account)));
 	}
 
 	public bool GetSelectBoxActive()
@@ -861,10 +861,10 @@ public class LoginModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Before", LoginStatus.ToString());
 			buffer[1] = ("After", loginStatus.ToString());
-			instance.Info((ELogModule)55, (ELogAuthor)8, "LoginProcedure-登录状态变化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)57, (ELogAuthor)8, "LoginProcedure-登录状态变化", (ReadOnlySpan<(string, object)>)buffer);
 			if (LoginStatus != LoginDefine.ELoginStatus.Init && loginStatus == LoginDefine.ELoginStatus.Init)
 			{
-				Log.Instance.Warn((ELogModule)55, (ELogAuthor)22, "LoginProcedure-登录失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)57, (ELogAuthor)22, "LoginProcedure-登录失败", default(ReadOnlySpan<(string, object)>));
 				Heartbeat.Instance.StopHeartBeat(HeartbeatDefine.EStopHeartbeat.LoginStatusInit);
 				LastFailStatus = LoginStatus;
 			}
@@ -1189,7 +1189,7 @@ public class LoginModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("uId", uId);
 		buffer[1] = ("userName", userName);
-		instance.Info((ELogModule)55, (ELogAuthor)28, "设置SDK登录配置", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)28, "设置SDK登录配置", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool CheckLoginToGameServerSdkConfigIfSame()
@@ -1216,7 +1216,7 @@ public class LoginModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("uId", SdkLoginConfig.Uid);
 			buffer[1] = ("userName", SdkLoginConfig.UserName);
-			instance.Info((ELogModule)55, (ELogAuthor)28, "缓存当前登录服务器SDK登录配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)57, (ELogAuthor)28, "缓存当前登录服务器SDK登录配置", (ReadOnlySpan<(string, object)>)buffer);
 			LoginToGameServerSdkLoginConfig = new SdkLoginConfig(SdkLoginConfig.Uid, SdkLoginConfig.UserName, SdkLoginConfig.Token);
 		}
 		else
@@ -1462,7 +1462,7 @@ public class LoginModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", key);
 			buffer[1] = ("jsonData", jsonData);
-			instance.Error((ELogModule)55, (ELogAuthor)28, "[BackToGame] SetStringValue失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)57, (ELogAuthor)28, "[BackToGame] SetStringValue失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;
@@ -1472,12 +1472,12 @@ public class LoginModel : ModelBase
 	{
 		if (@object == null || !((UnrealObject)@object).IsValid())
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)28, "[BackToGame] SaveKuroVariableObject Object无效", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)28, "[BackToGame] SaveKuroVariableObject Object无效", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return false;
 		}
 		if (!UKuroVariableFunctionLibrary.SetObject(key, @object))
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)28, "[BackToGame] SetObject失败", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)28, "[BackToGame] SetObject失败", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return false;
 		}
 		return true;
@@ -1503,7 +1503,7 @@ public class LoginModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("backToGame", text);
 			buffer[1] = ("key", "loading_widget");
-			instance.Error((ELogModule)55, (ELogAuthor)3, "[BackToGame] SetObject重复设置参数", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)57, (ELogAuthor)3, "[BackToGame] SetObject重复设置参数", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!SaveKuroVariableStringValue("back_to_game", text))
@@ -1512,7 +1512,7 @@ public class LoginModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("backToGame", text);
 			buffer2[1] = ("key", "back_to_game");
-			instance2.Error((ELogModule)55, (ELogAuthor)3, "[BackToGame] SetStringValue重复设置参数", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)57, (ELogAuthor)3, "[BackToGame] SetStringValue重复设置参数", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		BackToGameData = data;
@@ -1528,7 +1528,7 @@ public class LoginModel : ModelBase
 		UKuroVariableFunctionLibrary.RemoveObject("loading_widget");
 		if (!UKuroVariableFunctionLibrary.RemoveStringValue("back_to_game"))
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)3, "[BackToGame] RemoveStringValue失败", new ReadOnlySpan<(string, object)>(("key", (object)"back_to_game")));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)3, "[BackToGame] RemoveStringValue失败", new ReadOnlySpan<(string, object)>(("key", (object)"back_to_game")));
 			return false;
 		}
 		BackToGameData = null;

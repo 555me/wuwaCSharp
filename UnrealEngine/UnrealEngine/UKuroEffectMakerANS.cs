@@ -5,7 +5,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroEffectMakerANS")]
-[UnrealStructLayout(144, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 144)]
+[UnrealStructLayout(152, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 152)]
 public class UKuroEffectMakerANS : UKuroAnimNotifyState, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRenderingRuntimeBPPlugin.KuroEffectMakerANS";
@@ -29,6 +29,14 @@ public class UKuroEffectMakerANS : UKuroAnimNotifyState, IUnrealUObject, IUnreal
 	internal static int __PropertyOffset_AttachLocationTime;
 
 	internal static int __PropertyOffset_AttachRotationTime;
+
+	internal static int __PropertyOffset_EndInnerAnimNotifyStatesOnStop;
+
+	internal static int __PropertyOffset_EndInnerAnimNotifyStatesOnStopInUi;
+
+	internal static int __PropertyOffset_HasBranchingPointEndTime;
+
+	internal static int __PropertyOffset_DelayedEndStartFrame;
 
 	public unsafe FVector Location
 	{
@@ -123,6 +131,54 @@ public class UKuroEffectMakerANS : UKuroAnimNotifyState, IUnrealUObject, IUnreal
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_AttachRotationTime) = value;
+		}
+	}
+
+	public unsafe bool EndInnerAnimNotifyStatesOnStop
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_EndInnerAnimNotifyStatesOnStop);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_EndInnerAnimNotifyStatesOnStop) = value;
+		}
+	}
+
+	public unsafe bool EndInnerAnimNotifyStatesOnStopInUi
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_EndInnerAnimNotifyStatesOnStopInUi);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_EndInnerAnimNotifyStatesOnStopInUi) = value;
+		}
+	}
+
+	public unsafe bool HasBranchingPointEndTime
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_HasBranchingPointEndTime);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_HasBranchingPointEndTime) = value;
+		}
+	}
+
+	public unsafe int DelayedEndStartFrame
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_DelayedEndStartFrame);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_DelayedEndStartFrame) = value;
 		}
 	}
 

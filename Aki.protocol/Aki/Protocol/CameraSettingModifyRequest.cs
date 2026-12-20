@@ -11,7 +11,7 @@ public sealed class CameraSettingModifyRequest : IMessage<CameraSettingModifyReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CameraSettingFieldNumber = 6;
+	public const int CameraSettingFieldNumber = 13;
 
 	private CameraSettingInfo cameraSetting_;
 
@@ -126,7 +126,7 @@ public sealed class CameraSettingModifyRequest : IMessage<CameraSettingModifyReq
 	{
 		if (cameraSetting_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)CameraSetting);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class CameraSettingModifyRequest : IMessage<CameraSettingModifyReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

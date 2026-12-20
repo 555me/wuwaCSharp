@@ -10,9 +10,23 @@ public class NpcIconComponentView : UiPanelBase
 {
 	protected FRotator RootActorRotation;
 
+	private bool IsRotationCacheValid;
+
+	private const float ROTATION_CACHE_TOLERANCE = 0.05f;
+
 	private FVectorDouble RootActorLocationOffset;
 
 	private bool IsHeadInfoNameActive;
+
+	private bool HasNameText;
+
+	private bool HasOccupationText;
+
+	private bool IsNameTextActive;
+
+	private bool IsPlayerInfoItemActive;
+
+	public Action? BeforeShowContentCallback;
 
 	private bool IsRootItemActive;
 
@@ -33,6 +47,8 @@ public class NpcIconComponentView : UiPanelBase
 	private bool? PendingQuestTrackCellActive;
 
 	private UUIText? NameText;
+
+	private UUIText? OccupationText;
 
 	private UUIItem? NameMessageItem;
 
@@ -56,6 +72,8 @@ public class NpcIconComponentView : UiPanelBase
 
 	private UUIItem? DialogItem;
 
+	private UUIItem? DialogPanel;
+
 	private int TrackedEffect;
 
 	private EHeadIconType? HeadIconType;
@@ -65,6 +83,10 @@ public class NpcIconComponentView : UiPanelBase
 	private bool IsPlayingHiddenSequence;
 
 	private BattleUiTweenAnimPlayer? TweenAnimPlayer;
+
+	private static readonly FVector UnitScale = new FVector(1f, 1f, 1f);
+
+	private static readonly FVector DialogStartScale = new FVector(0.9f, 0.9f, 0.9f);
 
 	public bool ForceHideRootItem
 	{
@@ -99,6 +121,8 @@ public class NpcIconComponentView : UiPanelBase
 			}
 		}
 	}
+
+	public bool KeepActorOnDestroy { get; set; }
 
 	protected override void OnRegisterComponent()
 	{
@@ -158,7 +182,10 @@ public class NpcIconComponentView : UiPanelBase
 		CacheHeadScale = ((USceneComponent)HeadItem).D_K2_GetComponentScale().X;
 		DialogItem = GetItem(2);
 		CacheDialogScale = ((USceneComponent)DialogItem).D_K2_GetComponentScale().X;
+		DialogPanel = DialogItem.GetParentAsUIItem();
 		NameText = GetText(0);
+		OccupationText = GetText(1);
+		IsNameTextActive = ((UUIItem)NameText).bIsUIActive;
 		NameMessageItem = GetItem(5);
 		HeadIcon = GetTexture(4);
 		RedDotItem = GetItem(8);
@@ -170,8 +197,9 @@ public class NpcIconComponentView : UiPanelBase
 		IsHeadInfoNameActive = NameMessageItem.bIsUIActive;
 		IsQuestTrackCellActive = QuestTrackCellItem.bIsUIActive;
 		ForceHideDialogInner = false;
+		IsDialogActive = false;
 		IsDialogRedDotActive = false;
-		SetDialogueActive(bActive: false);
+		DialogItem.SetUIActive(false);
 		SetPlayerInfoItemState(bState: false);
 	}
 
@@ -204,10 +232,91 @@ public class NpcIconComponentView : UiPanelBase
 		});
 	}
 
+	protected override void OnBeforeShow()
+	{
+		PrepareToShowContent(rootWillShow: true);
+	}
+
+	private void PrepareToShowContent(bool rootWillShow = false)
+	{
+		if (!IsRootItemActive || ForceHideRootItem || UiLayer.Instance.IsForceHideUi())
+		{
+			return;
+		}
+		if (!rootWillShow)
+		{
+			UUIItem? rootItem = RootItem;
+			if (rootItem == null || !rootItem.IsUIActiveInHierarchy())
+			{
+				return;
+			}
+		}
+		BeforeShowContentCallback?.Invoke();
+	}
+
+	public bool HasVisibleContent()
+	{
+		if (!IsRootItemActive || ForceHideRootItem || UiLayer.Instance.IsForceHideUi() || RootItem == null || !RootItem.IsUIActiveInHierarchy())
+		{
+			return false;
+		}
+		if (!ForceHideDialog)
+		{
+			UUIItem? dialogItem = DialogItem;
+			if (dialogItem != null && dialogItem.IsUIActiveInHierarchy())
+			{
+				return true;
+			}
+		}
+		if (IsHeadIconActive)
+		{
+			UUITexture? headIcon = HeadIcon;
+			if (headIcon != null && ((UUIItem)headIcon).IsUIActiveInHierarchy())
+			{
+				goto IL_0089;
+			}
+		}
+		if (IsPlayerInfoItemActive)
+		{
+			UUISprite? playerInfoItem = PlayerInfoItem;
+			if (playerInfoItem != null && ((UUIItem)playerInfoItem).IsUIActiveInHierarchy())
+			{
+				goto IL_0089;
+			}
+		}
+		if (HasNameText && IsNameTextActive)
+		{
+			UUIText? nameText = NameText;
+			if (nameText != null && ((UUIItem)nameText).IsUIActiveInHierarchy())
+			{
+				return true;
+			}
+		}
+		if (HasOccupationText)
+		{
+			UUIText? occupationText = OccupationText;
+			if (occupationText == null)
+			{
+				return false;
+			}
+			return ((UUIItem)occupationText).IsUIActiveInHierarchy();
+		}
+		return false;
+		IL_0089:
+		return true;
+	}
+
 	public void SetNpcName(string? name)
 	{
+		bool flag = !StringUtils.IsEmpty(name);
+		if (flag && (!HasNameText || !IsNameTextActive))
+		{
+			PrepareToShowContent();
+		}
+		HasNameText = flag;
+		IsNameTextActive = flag;
 		UUIText text = GetText(0);
-		if (StringUtils.IsEmpty(name))
+		if (!flag)
 		{
 			((UUIItem)text).SetUIActive(false);
 			return;
@@ -230,14 +339,23 @@ public class NpcIconComponentView : UiPanelBase
 		((AActor)RootActor).D_K2_SetActorLocation(rootActorLocationOffset, false, ref WorldGlobal.SweepHitResult, false);
 	}
 
-	public void UpdateRotation(float yaw, float pitch)
+	public void UpdateRotation(float yaw, float pitch, bool canUseCache = false)
 	{
-		float roll = pitch - 90f;
-		float yaw2 = yaw + 90f;
-		RootActorRotation.Roll = roll;
-		RootActorRotation.Pitch = 0f;
-		RootActorRotation.Yaw = yaw2;
-		RootItem.SetUIWorldRotation(ref RootActorRotation);
+		float num = pitch - 90f;
+		float num2 = yaw + 90f;
+		if (!canUseCache || !IsRotationCacheValid || !(Math.Abs(RootActorRotation.Roll - num) < 0.05f) || !(Math.Abs(RootActorRotation.Yaw - num2) < 0.05f))
+		{
+			RootActorRotation.Roll = num;
+			RootActorRotation.Pitch = 0f;
+			RootActorRotation.Yaw = num2;
+			RootItem.SetUIWorldRotation(ref RootActorRotation);
+			IsRotationCacheValid = canUseCache;
+		}
+	}
+
+	public void InvalidateRotationCache()
+	{
+		IsRotationCacheValid = false;
 	}
 
 	public void SetDialogueActive(bool bActive, bool redDot = false, bool force = false)
@@ -250,12 +368,30 @@ public class NpcIconComponentView : UiPanelBase
 			}
 			IsDialogActive = bActive;
 		}
-		else if (bActive != IsDialogActive || force)
+		else
 		{
+			if (bActive == IsDialogActive && !force)
+			{
+				return;
+			}
+			if (bActive)
+			{
+				PrepareToShowContent();
+			}
 			IsDialogActive = bActive;
 			if (bActive)
 			{
 				TweenAnimPlayer.StopTweenAnim(14);
+				UUIItem? dialogPanel = DialogPanel;
+				if (dialogPanel != null)
+				{
+					dialogPanel.SetAlpha(0f);
+				}
+				UUIItem? dialogPanel2 = DialogPanel;
+				if (dialogPanel2 != null)
+				{
+					dialogPanel2.SetUIRelativeScale3D(ref DialogStartScale);
+				}
 				DialogItem.SetUIActive(true);
 				TweenAnimPlayer.PlayTweenAnim(13);
 				RedDotItem.SetUIActive(redDot);
@@ -284,6 +420,10 @@ public class NpcIconComponentView : UiPanelBase
 		if (IsHeadItemActive == bState)
 		{
 			return;
+		}
+		if (bState)
+		{
+			PrepareToShowContent();
 		}
 		IsHeadItemActive = bState;
 		if (bState)
@@ -341,11 +481,21 @@ public class NpcIconComponentView : UiPanelBase
 
 	public void SetPlayerInfoItemState(bool bState)
 	{
+		if (bState && !IsPlayerInfoItemActive)
+		{
+			PrepareToShowContent();
+		}
+		IsPlayerInfoItemActive = bState;
 		((UUIItem)PlayerInfoItem).SetUIActive(bState);
 	}
 
 	public void SetNameTextItemState(bool bState)
 	{
+		if (bState && !IsNameTextActive)
+		{
+			PrepareToShowContent();
+		}
+		IsNameTextActive = bState;
 		((UUIItem)NameText).SetUIActive(bState);
 	}
 
@@ -371,6 +521,20 @@ public class NpcIconComponentView : UiPanelBase
 		return IsRootItemActive;
 	}
 
+	public void SetGlobalVisibility(bool visible)
+	{
+		bool flag = visible && IsRootItemActive && !ForceHideRootItem && !UiLayer.Instance.IsForceHideUi();
+		if (flag)
+		{
+			PrepareToShowContent(rootWillShow: true);
+		}
+		UUIItem? rootItem = RootItem;
+		if (rootItem != null)
+		{
+			rootItem.SetUIActive(flag);
+		}
+	}
+
 	public void SetTrackEffectState(bool bState)
 	{
 		if (IsTrackEffectActive != bState)
@@ -384,6 +548,10 @@ public class NpcIconComponentView : UiPanelBase
 	{
 		if (IsHeadInfoNameActive != bState)
 		{
+			if (bState)
+			{
+				PrepareToShowContent();
+			}
 			IsHeadInfoNameActive = bState;
 			NameMessageItem.SetUIActive(bState);
 			DialogItem.SetUIActive(bState && IsDialogActive);
@@ -402,15 +570,21 @@ public class NpcIconComponentView : UiPanelBase
 
 	public void SetNpcSecondName(string? name)
 	{
-		UUIText text = GetText(1);
-		if (!string.IsNullOrEmpty(name))
+		bool flag = !string.IsNullOrEmpty(name);
+		if (flag && !HasOccupationText)
 		{
-			((UUIItem)text).SetUIActive(true);
-			text.ShowTextNew(name);
+			PrepareToShowContent();
+		}
+		HasOccupationText = flag;
+		UUIText occupationText = OccupationText;
+		if (flag)
+		{
+			((UUIItem)occupationText).SetUIActive(true);
+			occupationText.ShowTextNew(name);
 		}
 		else
 		{
-			((UUIItem)text).SetUIActive(false);
+			((UUIItem)occupationText).SetUIActive(false);
 		}
 	}
 
@@ -459,10 +633,10 @@ public class NpcIconComponentView : UiPanelBase
 		}
 	}
 
-	public void SetHeadWorldScale3D(float scale)
+	public void SetHeadWorldScale3D(float scale, bool force = false)
 	{
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		if (IsHeadItemActive && !MathUtils.Instance.IsNearlyEqual(CacheHeadScale, (double)scale, (double?)0.01))
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		if ((IsHeadItemActive || force) && (force || !MathUtils.Instance.IsNearlyEqual(CacheHeadScale, (double)scale, (double?)0.01)))
 		{
 			CacheHeadScale = scale;
 			CurrentHeadScale.X = scale;
@@ -489,6 +663,10 @@ public class NpcIconComponentView : UiPanelBase
 	{
 		if (state != IsHeadIconActive)
 		{
+			if (state)
+			{
+				PrepareToShowContent();
+			}
 			IsHeadIconActive = state;
 			((UUIItem)HeadIcon).SetUIActive(state);
 		}
@@ -496,12 +674,144 @@ public class NpcIconComponentView : UiPanelBase
 
 	protected override void OnBeforeDestroy()
 	{
+		BeforeShowContentCallback = null;
 		if (EffectSystem.Instance.IsValid(TrackedEffect))
 		{
 			EffectSystem.Instance.StopEffectById(TrackedEffect, "[NpcIconComponentView.OnBeforeDestroy]", immediately: true);
 			TrackedEffect = 0;
 		}
+		if (KeepActorOnDestroy)
+		{
+			ResetForReuse();
+		}
 		TweenAnimPlayer?.Clear();
+	}
+
+	protected override bool DestroyOverride()
+	{
+		return KeepActorOnDestroy;
+	}
+
+	private void ResetForReuse()
+	{
+		if (TweenAnimPlayer != null)
+		{
+			if (TweenAnimPlayer.CheckIsPlaying(12))
+			{
+				TweenAnimPlayer.ForceCompleteTweenAnim(12);
+			}
+			TweenAnimPlayer.StopAll();
+		}
+		ResetAnimatedItem(NameMessageItem);
+		UUITexture? headIcon = HeadIcon;
+		ResetAnimatedItem((headIcon != null) ? ((UUIItem)headIcon).GetParentAsUIItem() : null);
+		ResetAnimatedItem(DialogPanel);
+		UUIItem? headItem = HeadItem;
+		if (headItem != null)
+		{
+			headItem.SetUIRelativeScale3D(ref UnitScale);
+		}
+		UUIItem? dialogItem = DialogItem;
+		if (dialogItem != null)
+		{
+			dialogItem.SetUIRelativeScale3D(ref UnitScale);
+		}
+		UUIText? text = GetText(3);
+		StopOwnPlayTween((UUIItem?)(object)text);
+		if (text != null)
+		{
+			text.SetText(string.Empty, true);
+		}
+		if (text != null)
+		{
+			((UUIItem)text).SetAlpha(1f);
+		}
+		UUIText? nameText = NameText;
+		if (nameText != null)
+		{
+			nameText.SetText(string.Empty, true);
+		}
+		UUIText? occupationText = OccupationText;
+		if (occupationText != null)
+		{
+			occupationText.SetText(string.Empty, true);
+		}
+		UUIText? nameText2 = NameText;
+		if (nameText2 != null)
+		{
+			((UUIItem)nameText2).SetUIActive(true);
+		}
+		UUIText? occupationText2 = OccupationText;
+		if (occupationText2 != null)
+		{
+			((UUIItem)occupationText2).SetUIActive(false);
+		}
+		UUIItem? nameMessageItem = NameMessageItem;
+		if (nameMessageItem != null)
+		{
+			nameMessageItem.SetUIActive(true);
+		}
+		UUITexture? headIcon2 = HeadIcon;
+		if (headIcon2 != null)
+		{
+			((UUIItem)headIcon2).SetUIActive(true);
+		}
+		UUIItem? headItem2 = HeadItem;
+		if (headItem2 != null)
+		{
+			headItem2.SetUIActive(true);
+		}
+		UUIItem? dialogItem2 = DialogItem;
+		if (dialogItem2 != null)
+		{
+			dialogItem2.SetUIActive(false);
+		}
+		UUIItem? redDotItem = RedDotItem;
+		if (redDotItem != null)
+		{
+			redDotItem.SetUIActive(false);
+		}
+		UUIItem? questTrackCellItem = QuestTrackCellItem;
+		if (questTrackCellItem != null)
+		{
+			questTrackCellItem.SetUIActive(true);
+		}
+		UUISprite? playerInfoItem = PlayerInfoItem;
+		if (playerInfoItem != null)
+		{
+			((UUIItem)playerInfoItem).SetUIActive(false);
+		}
+	}
+
+	private static void StopOwnPlayTween(UUIItem? item)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		AActor val = ((item != null) ? ((UActorComponent)item).GetOwner() : null);
+		if (val == null)
+		{
+			return;
+		}
+		TArray<UActorComponent> val2 = val.K2_GetComponentsByClass(TSubclassOf<UActorComponent>.op_Implicit(ULGUIPlayTweenComponent.StaticClass()));
+		int num = val2.Num();
+		for (int i = 0; i < num; i++)
+		{
+			UActorComponent val3 = val2.Get(i);
+			UActorComponent obj = ((val3 is ULGUIPlayTweenComponent) ? val3 : null);
+			if (obj != null)
+			{
+				((ULGUIPlayTweenComponent)obj).Stop();
+			}
+		}
+	}
+
+	private static void ResetAnimatedItem(UUIItem? item)
+	{
+		if (item != null)
+		{
+			item.SetAlpha(1f);
+			item.SetUIRelativeScale3D(ref UnitScale);
+		}
 	}
 
 	public NpcIconComponentView()
@@ -510,5 +820,13 @@ public class NpcIconComponentView : UiPanelBase
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	static NpcIconComponentView()
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

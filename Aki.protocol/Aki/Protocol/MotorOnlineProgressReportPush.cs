@@ -11,11 +11,11 @@ public sealed class MotorOnlineProgressReportPush : IMessage<MotorOnlineProgress
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 11;
+	public const int InstIdFieldNumber = 5;
 
 	private int instId_;
 
-	public const int ProgressFieldNumber = 1;
+	public const int ProgressFieldNumber = 8;
 
 	private int progress_;
 
@@ -151,15 +151,15 @@ public sealed class MotorOnlineProgressReportPush : IMessage<MotorOnlineProgress
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Progress != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Progress);
-		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(InstId);
+		}
+		if (Progress != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Progress);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class MotorOnlineProgressReportPush : IMessage<MotorOnlineProgress
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Progress = input.ReadInt32();
-				break;
-			case 88u:
+			case 40u:
 				InstId = input.ReadInt32();
+				break;
+			case 64u:
+				Progress = input.ReadInt32();
 				break;
 			}
 		}

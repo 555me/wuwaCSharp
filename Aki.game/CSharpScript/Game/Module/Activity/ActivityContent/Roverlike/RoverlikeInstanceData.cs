@@ -118,7 +118,7 @@ public class RoverlikeInstanceData
 		buffer[0] = ("RoomId", CurRoomIdInternal);
 		buffer[1] = ("RoomTypeId", CurRoomTypeIdInternal);
 		buffer[2] = ("Progress", CurLayerInternal + "/" + MaxLayerInternal);
-		instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 房间信息变更", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 房间信息变更", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void Clear()
@@ -147,7 +147,7 @@ public class RoverlikeInstanceData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("RoleId", roleId);
 			buffer[1] = ("VoiceId", num.Value);
-			instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 祝福角色语音播放", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 祝福角色语音播放", (ReadOnlySpan<(string, object)>)buffer);
 			FavorWord value = favorWordConfigById.Value;
 			string voice = value.Voice;
 			if (!StringUtils.IsEmpty(voice))

@@ -52,10 +52,13 @@ public enum EDungeonSubType
 	MultiMotor = 57,
 	DangoBrawl = 58,
 	RoverRogue = 59,
+	DarkTide = 60,
 	PlayInstShare = 61,
 	MonsterSettlementInstShare = 62,
 	NightmareLordInstShare = 63,
 	LordInstShare = 64,
 	SilentAreaInstShare = 65,
-	RoleTower = 67
+	DiceGame = 66,
+	RoleTower = 67,
+	MechaSync = 68
 }

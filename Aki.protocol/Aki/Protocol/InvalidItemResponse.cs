@@ -11,11 +11,11 @@ public sealed class InvalidItemResponse : IMessage<InvalidItemResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HasInvalidItemFieldNumber = 12;
+	public const int HasInvalidItemFieldNumber = 7;
 
 	private bool hasInvalidItem_;
 
-	public const int HasExpireConvertItemFieldNumber = 14;
+	public const int HasExpireConvertItemFieldNumber = 9;
 
 	private bool hasExpireConvertItem_;
 
@@ -153,12 +153,12 @@ public sealed class InvalidItemResponse : IMessage<InvalidItemResponse>, IMessag
 	{
 		if (HasInvalidItem)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(HasInvalidItem);
 		}
 		if (HasExpireConvertItem)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(HasExpireConvertItem);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class InvalidItemResponse : IMessage<InvalidItemResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 56u:
 				HasInvalidItem = input.ReadBool();
 				break;
-			case 112u:
+			case 72u:
 				HasExpireConvertItem = input.ReadBool();
 				break;
 			}

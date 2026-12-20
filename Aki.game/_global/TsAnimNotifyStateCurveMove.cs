@@ -596,7 +596,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 		CharacterSkillComponent component = ((EntityComponent)actorComp).Entity.GetComponent<CharacterSkillComponent>();
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)84, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InitCharacterParam没有技能组件", new ReadOnlySpan<(string, object)>(("Actor", (object)((UnrealUObject)actorComp.Actor).GetName())));
+			Log.Instance.Warn((ELogModule)86, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InitCharacterParam没有技能组件", new ReadOnlySpan<(string, object)>(("Actor", (object)((UnrealUObject)actorComp.Actor).GetName())));
 			return null;
 		}
 		if (!ParamMap.TryGetValue(((ObjectBase)((EntityComponent)actorComp).Entity).Id, out CurveMoveParams value))
@@ -635,7 +635,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 		ParamMap.Add(((ObjectBase)((EntityComponent)actorComp).Entity).Id, value);
 		if (value.TargetActorComp == null)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InitCharacterParam没有目标", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.InitCharacterParam没有目标", default(ReadOnlySpan<(string, object)>));
 			return value;
 		}
 		return value;
@@ -653,7 +653,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 		Skill skill = entity.GetComponent<CharacterSkillComponent>()?.CurrentSkill;
 		if (component == null || skill == null)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.CheckUseCondition没有技能组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.CheckUseCondition没有技能组件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		BeginSkillBehaviorConditionParam param = new BeginSkillBehaviorConditionParam
@@ -664,7 +664,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 		};
 		if (!global::SkillBehaviorCondition.SatisfyGroup(SkillBehaviorCondition, SkillBehaviorConditionFormula, param))
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.CheckUseCondition不满足使用条件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.CheckUseCondition不满足使用条件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;
@@ -720,12 +720,12 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 		CurveMoveParams curveMoveParams = InitCharacterParam(characterActorComponent, totalDuration);
 		if (curveMoveParams == null)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove初始化角色参数失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove初始化角色参数失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (curveMoveParams.AllowMovement)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove正在移动中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove正在移动中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SplineCurve? splineCurves = SplineCurves;
@@ -735,7 +735,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 		}
 		if (SkillBehaviorCondition != null && !CheckUseCondition(owner as TsBaseCharacter))
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove不满足技能使用条件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove不满足技能使用条件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		Vector targetOffset = curveMoveParams.TargetOffset;
@@ -753,7 +753,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 			buffer[1] = ("TargetPos", curveMoveParams.TargetPos);
 			buffer[2] = ("dist", towardVector);
 			buffer[3] = ("distSquared2D", curveMoveParams.TargetVec.SizeSquared2D());
-			instance.Warn((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove距离异常，不移动", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove距离异常，不移动", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (IgnoreObstacle)
@@ -900,7 +900,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 			if (valueOrDefault.CanSetActorTargetPos && Vector.Dist(valueOrDefault.TargetPos, valueOrDefault.CharActorComp.ActorLocationProxy) > 50.0)
 			{
 				valueOrDefault.CharActorComp.SetActorLocation(valueOrDefault.TargetPos.ToUeVector(false), "TsAnimNotifyStateCurveMove.技能曲线移动穿越障碍物结束", sweep: false);
-				Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "技能曲线移动穿越障碍物结束SetActorLocation到终点", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "技能曲线移动穿越障碍物结束SetActorLocation到终点", default(ReadOnlySpan<(string, object)>));
 			}
 			valueOrDefault.CanSetActorTargetPos = false;
 		}
@@ -933,7 +933,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 			buffer[0] = ("splineLen", num);
 			buffer[1] = ("distance", num2);
 			buffer[2] = ("splineLineLength", num3);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.样条总长度太短", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove.样条总长度太短", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		TmpVector.DeepCopy(Vector.ForwardVectorProxy);
@@ -969,7 +969,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 			buffer2[1] = ("样条点和当前坐标距离Squared", num7);
 			buffer2[2] = ("startLocation", TmpVector);
 			buffer2[3] = ("ActorLocation", @params.CharActorComp?.ActorLocationProxy);
-			instance2.Error((ELogModule)83, (ELogAuthor)43, "初始点位置和样条第一个点位置距离太远了。", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)85, (ELogAuthor)43, "初始点位置和样条第一个点位置距离太远了。", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		return true;
@@ -992,7 +992,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 				buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)@params.CharActorComp).Entity).Id);
 				buffer[1] = ("Key", TargetParam);
 				buffer[2] = ("Value", vectorValueByEntity);
-				instance.Error((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove 传入目标黑板类型为坐标点，但是黑板里没有这个Vector", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove 传入目标黑板类型为坐标点，但是黑板里没有这个Vector", (ReadOnlySpan<(string, object)>)buffer);
 				outVector.DeepCopy(@params.CharActorComp.ActorLocationProxy);
 				return;
 			}
@@ -1062,7 +1062,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)@params.CharActorComp).Entity).Id);
 				buffer2[1] = ("Key", TargetParam);
-				instance2.Error((ELogModule)83, (ELogAuthor)43, "TsAnimNotifyStateCurveMove 传入目标黑板类型为坐标点，偏移方向基准不应该选TargetPosition", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)85, (ELogAuthor)43, "TsAnimNotifyStateCurveMove 传入目标黑板类型为坐标点，偏移方向基准不应该选TargetPosition", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else if (@params.TargetActorComp != null)
 			{
@@ -1455,13 +1455,13 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 			buffer[0] = ("dist", num4);
 			buffer[1] = ("current", @params.CharActorComp.ActorLocationProxy);
 			buffer[2] = ("TargetPos", @params.TargetPos);
-			instance.Warn((ELogModule)83, (ELogAuthor)43, "目标点距离太远了，不动", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)85, (ELogAuthor)43, "目标点距离太远了，不动", (ReadOnlySpan<(string, object)>)buffer);
 			return -1.0;
 		}
 		outVector.DeepCopy(TmpVector);
 		if (num3 < 0.0)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)43, "和上一次移动相比在后退", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)43, "和上一次移动相比在后退", default(ReadOnlySpan<(string, object)>));
 			return -1.0;
 		}
 		return num4;
@@ -1485,7 +1485,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("params.NowTime", @params.NowTime);
 			buffer[1] = ("params.TotalTime", @params.TotalTime);
-			instance.Error((ELogModule)83, (ELogAuthor)43, "rate > 1", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)43, "rate > 1", (ReadOnlySpan<(string, object)>)buffer);
 			return 1.0;
 		}
 		return num;
@@ -1556,7 +1556,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 			buffer[4] = ("TargetVec", @params.TargetVec);
 			buffer[5] = ("TmpVector", TmpVector);
 			buffer[6] = ("TmpVector3", TmpVector3);
-			instance.Warn((ELogModule)83, (ELogAuthor)43, "LastLocation太远，很危险，无视掉", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)85, (ELogAuthor)43, "LastLocation太远，很危险，无视掉", (ReadOnlySpan<(string, object)>)buffer);
 			TmpVector3.Reset();
 		}
 		if (DebugMode)
@@ -1684,7 +1684,7 @@ public class TsAnimNotifyStateCurveMove : TsAnimNotifyStateBase, IUnrealUObject,
 			buffer[3] = ("Now", @params.CharActorComp?.ActorLocationProxy);
 			buffer[4] = ("TargetVec", @params.TargetVec);
 			buffer[5] = ("TmpVector", TmpVector);
-			instance.Warn((ELogModule)83, (ELogAuthor)43, "LastLocation太远，很危险，无视掉", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)85, (ELogAuthor)43, "LastLocation太远，很危险，无视掉", (ReadOnlySpan<(string, object)>)buffer);
 			TmpVector.Reset();
 		}
 		@params.CharActorComp.MoveComp.ClampOffsetByChain(TmpVector);

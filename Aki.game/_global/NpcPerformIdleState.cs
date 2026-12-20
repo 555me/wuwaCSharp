@@ -641,7 +641,7 @@ public class NpcPerformIdleState(EntityHandle owner, ENpcPerformState state, Sta
 	{
 		((Entity)((StateBase<EntityHandle, ENpcPerformState>)(object)this).Owner.Entity).GetComponent<CommonNpcPerformComponent>()?.PauseAi("PlayerInteractTurnAction");
 		InteractRequestWaiting = true;
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcPerformIdleState.OnPlayerInteractTurnActionStart] 开始执行交互转身", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ConfigId)));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcPerformIdleState.OnPlayerInteractTurnActionStart] 开始执行交互转身", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ConfigId)));
 		TurnActionController.TurnToInteractTarget();
 	}
 
@@ -657,7 +657,7 @@ public class NpcPerformIdleState(EntityHandle owner, ENpcPerformState state, Sta
 			ref(string, object) reference = ref buffer[2];
 			UAnimInstance? mainAnimInstance = component.MainAnimInstance;
 			reference = ("CurrentMontage", (mainAnimInstance != null) ? mainAnimInstance.GetCurrentActiveMontage() : null);
-			instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcPerformIdleState.OnPlayerInteractTurnActionEnd][结束交互转身] 停止播放Montage", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcPerformIdleState.OnPlayerInteractTurnActionEnd][结束交互转身] 停止播放Montage", (ReadOnlySpan<(string, object)>)buffer);
 			ForceStopWithBlendOut();
 		}
 		TurnActionController.OnTurnToDefaultForwardEndHandle = () =>

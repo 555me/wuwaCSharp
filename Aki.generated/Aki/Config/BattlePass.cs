@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct BattlePass : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? FreeRecurringRewardCache;
+	private Dictionary<int, int>? FreeRecurringRewardCache;
 
-	private FrozenDictionary<int, int>? PayRecurringRewardCache;
+	private Dictionary<int, int>? PayRecurringRewardCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -303,7 +302,7 @@ public struct BattlePass : IFlatbufferObject
 	{
 		if (FreeRecurringRewardCache == null)
 		{
-			FreeRecurringRewardCache = FreeRecurringRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FreeRecurringRewardCache = FreeRecurringRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -311,19 +310,7 @@ public struct BattlePass : IFlatbufferObject
 	{
 		if (PayRecurringRewardCache == null)
 		{
-			PayRecurringRewardCache = PayRecurringRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PayRecurringRewardCache = PayRecurringRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetFreeRecurringRewardFrozenDict()
-	{
-		EnsureFreeRecurringRewardCacheIfNeeded();
-		return FreeRecurringRewardCache;
-	}
-
-	public FrozenDictionary<int, int> GetPayRecurringRewardFrozenDict()
-	{
-		EnsurePayRecurringRewardCacheIfNeeded();
-		return PayRecurringRewardCache;
 	}
 }

@@ -15,7 +15,7 @@ public class ComponentConfig : ConfigBase
 		Nullable config = ConfigItemIconTagById.GetConfig(tag, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "[ComponentConfig.GetItemConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+			Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "[ComponentConfig.GetItemConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 			return null;
 		}
 		ItemIconTag value = config.Value;
@@ -29,7 +29,7 @@ public class ComponentConfig : ConfigBase
 		Nullable config = ConfigQualityIconTagById.GetConfig(tag, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "[ComponentConfig.GetQualityConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+			Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "[ComponentConfig.GetQualityConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 			return null;
 		}
 		QualityIconTag value = config.Value;
@@ -43,7 +43,7 @@ public class ComponentConfig : ConfigBase
 		Nullable config = ConfigRoleIconTagById.GetConfig(tag, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "[ComponentConfig.GetRoleConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+			Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "[ComponentConfig.GetRoleConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 			return null;
 		}
 		RoleIconTag value = config.Value;
@@ -57,7 +57,7 @@ public class ComponentConfig : ConfigBase
 		Nullable config = ConfigRoleIconTagById.GetConfig(tag, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "[ComponentConfig.GetRoleConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+			Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "[ComponentConfig.GetRoleConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 			return null;
 		}
 		RoleIconTag value = config.Value;
@@ -71,7 +71,7 @@ public class ComponentConfig : ConfigBase
 		Nullable config = ConfigElementIconTagById.GetConfig(tag, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "[ComponentConfig.GetElementIconTag]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+			Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "[ComponentConfig.GetElementIconTag]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 			return null;
 		}
 		ElementIconTag value = config.Value;
@@ -85,7 +85,7 @@ public class ComponentConfig : ConfigBase
 		Nullable config = ConfigMonsterIconTagById.GetConfig(tag, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "[ComponentConfig.GetMonsterConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+			Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "[ComponentConfig.GetMonsterConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 			return null;
 		}
 		MonsterIconTag value = config.Value;
@@ -99,7 +99,7 @@ public class ComponentConfig : ConfigBase
 		Nullable config = ConfigEntranceIconTagById.GetConfig(tag, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "[ComponentConfig.GetDungeonConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
+			Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "[ComponentConfig.GetDungeonConfigParam]查找配置数据失败，数据为空", new ReadOnlySpan<(string, object)>(("标签", (object)tag)));
 			return null;
 		}
 		EntranceIconTag value = config.Value;

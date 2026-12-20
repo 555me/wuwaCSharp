@@ -11,15 +11,15 @@ public sealed class RemoveGameplayEffectRequest : IMessage<RemoveGameplayEffectR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleFieldNumber = 1;
+	public const int HandleFieldNumber = 6;
 
 	private int handle_;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int IsPrematureRemovalFieldNumber = 14;
+	public const int IsPrematureRemovalFieldNumber = 1;
 
 	private bool isPrematureRemoval_;
 
@@ -178,20 +178,20 @@ public sealed class RemoveGameplayEffectRequest : IMessage<RemoveGameplayEffectR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Handle != 0)
+		if (IsPrematureRemoval)
 		{
 			output.WriteRawTag((byte)8);
+			output.WriteBool(IsPrematureRemoval);
+		}
+		if (Handle != 0)
+		{
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Handle);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(EntityId);
-		}
-		if (IsPrematureRemoval)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(IsPrematureRemoval);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class RemoveGameplayEffectRequest : IMessage<RemoveGameplayEffectR
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				Handle = input.ReadInt32();
+				IsPrematureRemoval = input.ReadBool();
 				break;
 			case 48u:
-				EntityId = input.ReadInt64();
+				Handle = input.ReadInt32();
 				break;
-			case 112u:
-				IsPrematureRemoval = input.ReadBool();
+			case 72u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

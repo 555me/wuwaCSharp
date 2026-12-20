@@ -102,11 +102,11 @@ public class MotorcycleOutlookComponent : BaseOutlookComponent
 		{
 			if (SoarWingVisibleTags.Count > 0)
 			{
-				Log.Instance.Error((ELogModule)84, (ELogAuthor)6, "[Decoration][Motor] 不可以隐藏翱翔翼", new ReadOnlySpan<(string, object)>(("tags", (object)JsonSerializer.Serialize(SoarWingVisibleTags))));
+				Log.Instance.Error((ELogModule)86, (ELogAuthor)6, "[Decoration][Motor] 不可以隐藏翱翔翼", new ReadOnlySpan<(string, object)>(("tags", (object)JsonSerializer.Serialize(SoarWingVisibleTags))));
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "[Decoration][Motor] 翱翔翼由计时器触发了隐藏", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "[Decoration][Motor] 翱翔翼由计时器触发了隐藏", default(ReadOnlySpan<(string, object)>));
 				SoarWingDecoration.SetVisible(visible: false, "Motorcycle.OnSoarTagExist false");
 			}
 		}), 1200f, (Stat)null, (string)null, true, 1f);
@@ -149,7 +149,7 @@ public class MotorcycleOutlookComponent : BaseOutlookComponent
 		{
 			SkelMeshComp = ((ACharacter)component.Actor).Mesh;
 			CharRenderComp = component.Actor.CharRenderingComponent;
-			Log.Instance.Info((ELogModule)329, (ELogAuthor)6, "[Decoration][Motor] EquipMotor OnStart", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)332, (ELogAuthor)6, "[Decoration][Motor] EquipMotor OnStart", default(ReadOnlySpan<(string, object)>));
 			InitMotorWingId();
 			EquipMotor(component.CreatureData.MotorOutlookInfo);
 		}
@@ -185,7 +185,7 @@ public class MotorcycleOutlookComponent : BaseOutlookComponent
 			num = ((motorOutlookInfo != null) ? new int?(motorOutlookInfo.FrameEquipped) : ((int?)null));
 		}
 		(string, object) reference = ("Frame", num);
-		instance.Warn((ELogModule)329, (ELogAuthor)6, "[Decoration][Motor] 初始化摩托翱翔翼失败，使用默认ID", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Warn((ELogModule)332, (ELogAuthor)6, "[Decoration][Motor] 初始化摩托翱翔翼失败，使用默认ID", new ReadOnlySpan<(string, object)>(in reference));
 	}
 
 	protected override bool OnEnd()
@@ -258,7 +258,7 @@ public class MotorcycleOutlookComponent : BaseOutlookComponent
 		return EquipMotorSticker((equippedPd != null) ? new List<int>((IEnumerable<int>)equippedPd.StickerEquipped) : null);
 	}
 
-	protected override void AddRenderMesh(DecorationItem item)
+	public override void AddRenderMesh(DecorationItem item)
 	{
 		CharacterActorComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterActorComponent>();
 		if (component != null && item.MeshComp != null)
@@ -299,7 +299,7 @@ public class MotorcycleOutlookComponent : BaseOutlookComponent
 		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
 		List<int> list = stickerIds ?? new List<int>();
-		Log.Instance.Info((ELogModule)329, (ELogAuthor)6, "[Decoration][Motor] Equip MotorStickers", new ReadOnlySpan<(string, object)>(("length", (object)list.Count)));
+		Log.Instance.Info((ELogModule)332, (ELogAuthor)6, "[Decoration][Motor] Equip MotorStickers", new ReadOnlySpan<(string, object)>(("length", (object)list.Count)));
 		for (int i = 0; i < list.Count; i++)
 		{
 			if (CurrentStickers.Count <= i)
@@ -313,7 +313,7 @@ public class MotorcycleOutlookComponent : BaseOutlookComponent
 			buffer[0] = ("Index", i);
 			buffer[1] = ("From", stickerParams.StickerId);
 			buffer[2] = ("To", num);
-			instance.Info((ELogModule)329, (ELogAuthor)6, "[Decoration][Motor] Equip MotorSticker", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)332, (ELogAuthor)6, "[Decoration][Motor] Equip MotorSticker", (ReadOnlySpan<(string, object)>)buffer);
 			if (stickerParams.StickerId == num)
 			{
 				continue;
@@ -362,16 +362,16 @@ public class MotorcycleOutlookComponent : BaseOutlookComponent
 					item = val.MaterialDA;
 				}
 				(string, object) reference = ("Path", item);
-				instance3.Warn((ELogModule)329, (ELogAuthor)6, "[Decoration][Motor] Motor CharCtrl not found.", new ReadOnlySpan<(string, object)>(in reference));
+				instance3.Warn((ELogModule)332, (ELogAuthor)6, "[Decoration][Motor] Motor CharCtrl not found.", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)329, (ELogAuthor)6, "[Decoration][Motor] Motor stickerId not found.", new ReadOnlySpan<(string, object)>(("Id", (object)num)));
+				Log.Instance.Warn((ELogModule)332, (ELogAuthor)6, "[Decoration][Motor] Motor stickerId not found.", new ReadOnlySpan<(string, object)>(("Id", (object)num)));
 			}
 		}
 		for (int j = list.Count; j < CurrentStickers.Count; j++)
 		{
-			Log.Instance.Info((ELogModule)329, (ELogAuthor)6, "[Decoration][Motor] EquipMotor Clear", new ReadOnlySpan<(string, object)>(("Index", (object)j)));
+			Log.Instance.Info((ELogModule)332, (ELogAuthor)6, "[Decoration][Motor] EquipMotor Clear", new ReadOnlySpan<(string, object)>(("Index", (object)j)));
 			StickerParams stickerParams2 = CurrentStickers[j];
 			if (stickerParams2.PdHandle != 0)
 			{
@@ -387,7 +387,7 @@ public class MotorcycleOutlookComponent : BaseOutlookComponent
 	{
 		if (SoarWingVisibleTags.Count > 0)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)6, "[Decoration][Motor] 不可以隐藏翱翔翼", new ReadOnlySpan<(string, object)>(("tags", (object)JsonSerializer.Serialize(SoarWingVisibleTags))));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)6, "[Decoration][Motor] 不可以隐藏翱翔翼", new ReadOnlySpan<(string, object)>(("tags", (object)JsonSerializer.Serialize(SoarWingVisibleTags))));
 			return;
 		}
 		if (DisableSoarWingTimer != null)

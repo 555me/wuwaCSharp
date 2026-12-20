@@ -47,11 +47,6 @@ public struct ILevelPlayComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILevelPlayComponent GetRootAsILevelPlayComponent(ByteBuffer _bb)
 	{
 		return GetRootAsILevelPlayComponent(_bb, default);
@@ -73,67 +68,5 @@ public struct ILevelPlayComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILevelPlayComponent> CreateILevelPlayComponent(FlatBufferBuilder builder, bool Disabled = false, int LevelPlayId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddLevelPlayId(builder, LevelPlayId);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndILevelPlayComponent(builder);
-	}
-
-	public static void StartILevelPlayComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddLevelPlayId(FlatBufferBuilder builder, int levelPlayId)
-	{
-		builder.AddInt(1, levelPlayId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ILevelPlayComponent> EndILevelPlayComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILevelPlayComponent>(builder.EndTable());
-	}
-
-	public ILevelPlayComponentT UnPack()
-	{
-		ILevelPlayComponentT levelPlayComponentT = new ILevelPlayComponentT();
-		UnPackTo(levelPlayComponentT);
-		return levelPlayComponentT;
-	}
-
-	public void UnPackTo(ILevelPlayComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.LevelPlayId = LevelPlayId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ILevelPlayComponent> Pack(FlatBufferBuilder builder, ILevelPlayComponentT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILevelPlayComponent(builder, _o.Disabled, _o.LevelPlayId, _o.NullMask);
 	}
 }

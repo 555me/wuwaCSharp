@@ -33,6 +33,10 @@ public class RoleSelectionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private int? CurSelectRoleId;
 
+	private UiRoleNatureAudioRequest? NatureAudioRequest;
+
+	private bool CanRequestNatureAudio;
+
 	protected override void OnRegisterComponent()
 	{
 		ComponentRegisterInfos = new List<(int, Type)>
@@ -65,6 +69,7 @@ public class RoleSelectionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnBeforeDestroy()
 	{
+		StopNatureAudio("RoleSelectionDestroy");
 		NewFlagModel.Instance.SaveNewFlagConfig(ELocalStoragePlayerKey.RoleDataItem);
 		EventSystem.Instance.Emit(EEventName.RoleSelectionListUpdate);
 		FilterSortEntrance.Destroy();
@@ -76,13 +81,27 @@ public class RoleSelectionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnBeforeShow()
 	{
+		CanRequestNatureAudio = true;
 		RoleDataBase curSelectRoleData = RoleViewAgent.GetCurSelectRoleData();
 		EnterRoleId = RoleViewAgent.GetCurSelectRoleId();
 		SelectGridByRoleData(curSelectRoleData, needScroll: true);
 	}
 
+	protected override void OnBeforeHide()
+	{
+		StopNatureAudio("RoleSelectionHide");
+	}
+
+	private void StopNatureAudio(string reason)
+	{
+		CanRequestNatureAudio = false;
+		NatureAudioRequest?.Cancel(reason);
+		NatureAudioRequest = null;
+	}
+
 	private void BackFunction()
 	{
+		StopNatureAudio("RoleSelectionBack");
 		if (EnterRoleId != CurSelectRoleId)
 		{
 			EventSystem.Instance.Emit(EEventName.RoleSystemChangeRole, CurSelectRoleId.Value);
@@ -140,7 +159,15 @@ public class RoleSelectionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			SetNameText(roleInstance.GetName());
 			RoleViewAgent.SetCurSelectRoleId(CurSelectRoleId.Value);
 			RoleController.Instance.OnSelectedRoleChange(CurSelectRoleId.Value, roleInstance.GetRoleSkinId());
-			RoleController.Instance.PlayRoleMontage(EPerformanceRoleState.Attribute_Perform, reLoop: false, valueOrDefault > 0);
+			if (CanRequestNatureAudio)
+			{
+				NatureAudioRequest?.Cancel("NewRequest");
+				NatureAudioRequest = RoleController.Instance.PlayRoleNature("RoleSelectionView", valueOrDefault > 0);
+			}
+			else
+			{
+				RoleController.Instance.PlayRoleMontage(EPerformanceRoleState.Attribute_Perform, reLoop: false, valueOrDefault > 0);
+			}
 		}
 	}
 

@@ -252,7 +252,7 @@ public class ManipulateCursorUnit : HudUnitBase
 		CloseAnimCallback = null;
 		if (LoadHandleId != 0)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(LoadHandleId);
+			LguiSpriteManager.Instance.CancelAsyncLoad(LoadHandleId);
 			LoadHandleId = 0;
 		}
 		base.OnBeforeDestroy();
@@ -317,7 +317,7 @@ public class ManipulateCursorUnit : HudUnitBase
 		IconPath = iconPath;
 		if (LoadHandleId != 0)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(LoadHandleId);
+			LguiSpriteManager.Instance.CancelAsyncLoad(LoadHandleId);
 			LoadHandleId = 0;
 		}
 		if (iconPath == null)
@@ -327,14 +327,14 @@ public class ManipulateCursorUnit : HudUnitBase
 			return;
 		}
 		((UUIItem)IconSprite).SetUIActive(false);
-		LoadHandleId = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(iconPath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? spriteData, string _) =>
+		LoadHandleId = LguiSpriteManager.Instance.LoadAsync(iconPath, (ULGUISpriteData_BaseObject? spriteData) =>
 		{
 			if (IconSprite != null && !(IconPath != iconPath) && spriteData != null)
 			{
 				((UUISpriteBase)IconSprite).SetSprite(spriteData, false);
 				((UUIItem)IconSprite).SetUIActive(true);
 			}
-		}), (EResourceLoadPriority)103, MemoryTag);
+		}, 103, MemoryTag);
 	}
 
 	public void SetKeyAction(string actionName)

@@ -65,6 +65,8 @@ public class InputModel : ModelBase
 		InputDataMap[EInputDataType.NormalWorldMotor] = new NormalWorldMotorInputData();
 		InputDataMap[EInputDataType.SpringManor] = new SpringManorInputData();
 		InputDataMap[EInputDataType.PinballBattle] = new PinballBattleInputData();
+		InputDataMap[EInputDataType.MeleeMecha] = new MeleeMechaInputData();
+		InputDataMap[EInputDataType.RemoteMecha] = new RemoteMechaInputData();
 		return true;
 	}
 
@@ -85,6 +87,18 @@ public class InputModel : ModelBase
 			return value;
 		}
 		return null;
+	}
+
+	public bool IsActionInAnyInputData(string actionName)
+	{
+		foreach (CSharpScript.Game.Input.BattleInputData.BattleInputData value in InputDataMap.Values)
+		{
+			if (value.HasAction(actionName))
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public CSharpScript.Game.Input.BattleInputData.BattleInputData GetInputData(EInputDataType dataType)

@@ -175,7 +175,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[BeamCastComp] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[BeamCastComp] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		Config = val;
@@ -255,7 +255,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 			buffer[2] = ("SceneItemStateComponent", StateComp != null);
 			buffer[3] = ("SceneItemActorComponent", ActorComp != null);
 			buffer[4] = ("EntityCommonTagComponent", TagComp != null);
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[BeamCastComp] 组件缺失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[BeamCastComp] 组件缺失", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (Config.Reflection != null)
@@ -265,7 +265,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 			{
 				Log instance2 = Log.Instance;
 				(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-				instance2.Error((ELogModule)74, (ELogAuthor)94, "[BeamCastComp] 光线接收组件缺失，无法进行反射", new ReadOnlySpan<(string, object)>(in reference));
+				instance2.Error((ELogModule)76, (ELogAuthor)94, "[BeamCastComp] 光线接收组件缺失，无法进行反射", new ReadOnlySpan<(string, object)>(in reference));
 				return false;
 			}
 			EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.BeamReflectStop, OnBeamReflectStop);
@@ -977,7 +977,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[BeamCastComp] HitEffect创建失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[BeamCastComp] HitEffect创建失败", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		EffectSystem.Instance.SetTimeScale(num, CustomTimeDilation);
@@ -1038,7 +1038,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[BeamCastComp] HitEffect创建失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[BeamCastComp] HitEffect创建失败", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		EffectSystem.Instance.SetTimeScale(num, CustomTimeDilation);
@@ -1344,7 +1344,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 	{
 		Log instance = Log.Instance;
 		(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-		instance.Error((ELogModule)74, (ELogAuthor)40, failReason, new ReadOnlySpan<(string, object)>(in reference));
+		instance.Error((ELogModule)76, (ELogAuthor)40, failReason, new ReadOnlySpan<(string, object)>(in reference));
 		if (SpawnBeamTimerHandle != null)
 		{
 			TimerSystem.Instance.Remove(SpawnBeamTimerHandle);
@@ -1393,7 +1393,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 		}
 		BeamCastHitPlayerRequest val = BeamCastHitPlayerRequest.Create();
 		val.EntityId = MathUtils.Instance.NumberToLong(CreatureDataComp.GetCreatureDataId());
-		Net.Instance.Call((ERequestMessageId)24426, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25566, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1406,7 +1406,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("实体Id", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer[1] = ("错误码", val2.Code);
-				instance.Error((ELogModule)74, (ELogAuthor)94, "玩家接触光线，收到触发行为请求的答复，请求失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)94, "玩家接触光线，收到触发行为请求的答复，请求失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}
@@ -1677,7 +1677,7 @@ public class SceneItemBeamCastComponent : EntityComponent
 		{
 			BeamSplinePoints = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<FVectorDouble>(BeamSplinePoints), "BeamSplinePoints"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BeamSplinePoints), "BeamSplinePoints"))
 		{
 			return false;
 		}

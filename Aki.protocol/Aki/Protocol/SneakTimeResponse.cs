@@ -11,7 +11,7 @@ public sealed class SneakTimeResponse : IMessage<SneakTimeResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 11;
+	public const int ErrorIdFieldNumber = 8;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class SneakTimeResponse : IMessage<SneakTimeResponse>, IMessage, I
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SneakTimeResponse : IMessage<SneakTimeResponse>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

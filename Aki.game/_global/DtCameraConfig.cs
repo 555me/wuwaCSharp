@@ -5,7 +5,6 @@ using AkiClient.Game.Aki.Character.BaseCharacter.Camera;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Camera;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 internal class DtCameraConfig(UDataTable dataTable)
 {
@@ -44,7 +43,7 @@ internal class DtCameraConfig(UDataTable dataTable)
 			}
 			if (!cameraConfig.Tag.HasValue || cameraConfig.Tag.Value.TagName == FName.NAME_None)
 			{
-				Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "独有镜头配置不允许Tag为None", new ReadOnlySpan<(string, object)>(("DT", (object)UObjectExtensions.GetOuter((UObject)(object)DataTable))));
+				Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "独有镜头配置不允许Tag为None", new ReadOnlySpan<(string, object)>(("DT", (object)UObjectGlobals.GetOuter((UObject)(object)DataTable))));
 				continue;
 			}
 			int num2 = GameplayTagExtensions.TagId(cameraConfig.Tag.Value);
@@ -54,7 +53,7 @@ internal class DtCameraConfig(UDataTable dataTable)
 				{
 					Log instance = Log.Instance;
 					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-					buffer[0] = ("DT", UObjectExtensions.GetOuter((UObject)(object)DataTable));
+					buffer[0] = ("DT", UObjectGlobals.GetOuter((UObject)(object)DataTable));
 					buffer[1] = ("Tag", cameraConfig.Tag.Value.TagName);
 					buffer[2] = ("Type", cameraConfig.Type);
 					instance.Error((ELogModule)28, (ELogAuthor)58, "[子镜头]独有镜头配置不允许重复的Tag", (ReadOnlySpan<(string, object)>)buffer);
@@ -70,7 +69,7 @@ internal class DtCameraConfig(UDataTable dataTable)
 				{
 					Log instance2 = Log.Instance;
 					_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
-					buffer2[0] = ("DT", UObjectExtensions.GetOuter((UObject)(object)DataTable));
+					buffer2[0] = ("DT", UObjectGlobals.GetOuter((UObject)(object)DataTable));
 					buffer2[1] = ("Tag", cameraConfig.Tag.Value.TagName);
 					buffer2[2] = ("Type", cameraConfig.Type);
 					instance2.Error((ELogModule)28, (ELogAuthor)58, "[锁定目标镜头]独有镜头配置不允许重复的Tag", (ReadOnlySpan<(string, object)>)buffer2);
@@ -86,7 +85,7 @@ internal class DtCameraConfig(UDataTable dataTable)
 				{
 					Log instance3 = Log.Instance;
 					_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
-					buffer3[0] = ("DT", UObjectExtensions.GetOuter((UObject)(object)DataTable));
+					buffer3[0] = ("DT", UObjectGlobals.GetOuter((UObject)(object)DataTable));
 					buffer3[1] = ("Tag", cameraConfig.Tag.Value.TagName);
 					buffer3[2] = ("Type", cameraConfig.Type);
 					instance3.Error((ELogModule)28, (ELogAuthor)58, "[伴随目标镜头]独有镜头配置不允许重复的Tag", (ReadOnlySpan<(string, object)>)buffer3);

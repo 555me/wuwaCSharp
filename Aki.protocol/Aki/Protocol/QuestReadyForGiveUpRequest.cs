@@ -11,7 +11,7 @@ public sealed class QuestReadyForGiveUpRequest : IMessage<QuestReadyForGiveUpReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 6;
+	public const int QuestIdFieldNumber = 10;
 
 	private int questId_;
 
@@ -126,7 +126,7 @@ public sealed class QuestReadyForGiveUpRequest : IMessage<QuestReadyForGiveUpReq
 	{
 		if (QuestId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(QuestId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class QuestReadyForGiveUpRequest : IMessage<QuestReadyForGiveUpReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

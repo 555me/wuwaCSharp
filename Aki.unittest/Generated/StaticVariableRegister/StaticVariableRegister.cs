@@ -11,18 +11,18 @@ public static class StaticVariableRegister
 		MemoryStat val = new MemoryStat(MemoryStatTagDefine.kCreateStaticVar);
 		try
 		{
+			CorrectFullImplementationTest.CreateStaticDefaultValue();
 			Entity.CreateStaticDefaultValue();
-			StaticInitInCtorTest.CreateStaticDefaultValue();
 			ForbiddenCallInCtorTest.CreateStaticDefaultValue();
-			NotRegisteredTest.CreateStaticDefaultValue();
+			IgnoredMemberTest.CreateStaticDefaultValue();
+			MissingResetMemberTest.CreateStaticDefaultValue();
 			MultipleRegisterTest.CreateStaticDefaultValue();
 			NoResetMethodTest.CreateStaticDefaultValue();
-			RefTypeResetWithNewTest.CreateStaticDefaultValue();
-			MissingResetMemberTest.CreateStaticDefaultValue();
-			ValueTypeResetTest.CreateStaticDefaultValue();
-			CorrectFullImplementationTest.CreateStaticDefaultValue();
-			IgnoredMemberTest.CreateStaticDefaultValue();
+			NotRegisteredTest.CreateStaticDefaultValue();
 			PropertyTest.CreateStaticDefaultValue();
+			RefTypeResetWithNewTest.CreateStaticDefaultValue();
+			StaticInitInCtorTest.CreateStaticDefaultValue();
+			ValueTypeResetTest.CreateStaticDefaultValue();
 			return true;
 		}
 		finally
@@ -37,18 +37,18 @@ public static class StaticVariableRegister
 		MemoryStat val = new MemoryStat(MemoryStatTagDefine.kResetAllStaticFields);
 		try
 		{
-			PropertyTest.ResetStaticDefaultValue();
-			IgnoredMemberTest.ResetStaticDefaultValue();
-			CorrectFullImplementationTest.ResetStaticDefaultValue();
 			ValueTypeResetTest.ResetStaticDefaultValue();
-			MissingResetMemberTest.ResetStaticDefaultValue();
+			StaticInitInCtorTest.ResetStaticDefaultValue();
 			RefTypeResetWithNewTest.ResetStaticDefaultValue();
+			PropertyTest.ResetStaticDefaultValue();
+			NotRegisteredTest.ResetStaticDefaultValue();
 			NoResetMethodTest.ResetStaticDefaultValue();
 			MultipleRegisterTest.ResetStaticDefaultValue();
-			NotRegisteredTest.ResetStaticDefaultValue();
+			MissingResetMemberTest.ResetStaticDefaultValue();
+			IgnoredMemberTest.ResetStaticDefaultValue();
 			ForbiddenCallInCtorTest.ResetStaticDefaultValue();
-			StaticInitInCtorTest.ResetStaticDefaultValue();
 			Entity.ResetStaticDefaultValue();
+			CorrectFullImplementationTest.ResetStaticDefaultValue();
 			return true;
 		}
 		finally

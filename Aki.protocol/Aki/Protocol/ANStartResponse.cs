@@ -11,19 +11,19 @@ public sealed class ANStartResponse : IMessage<ANStartResponse>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 15;
+	public const int SkillIdFieldNumber = 11;
 
 	private long skillId_;
 
-	public const int MontageIndexFieldNumber = 7;
+	public const int MontageIndexFieldNumber = 13;
 
 	private int montageIndex_;
 
-	public const int AnIndexFieldNumber = 13;
+	public const int AnIndexFieldNumber = 9;
 
 	private int anIndex_;
 
-	public const int ErrorFieldNumber = 4;
+	public const int ErrorFieldNumber = 2;
 
 	private DErrorResult error_;
 
@@ -207,23 +207,23 @@ public sealed class ANStartResponse : IMessage<ANStartResponse>, IMessage, IEqua
 	{
 		if (error_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Error);
-		}
-		if (MontageIndex != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(MontageIndex);
 		}
 		if (AnIndex != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(AnIndex);
 		}
 		if (SkillId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(SkillId);
+		}
+		if (MontageIndex != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(MontageIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class ANStartResponse : IMessage<ANStartResponse>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 18u:
 				if (error_ == null)
 				{
 					Error = new DErrorResult();
 				}
 				input.ReadMessage((IMessage)(object)Error);
 				break;
-			case 56u:
-				MontageIndex = input.ReadInt32();
-				break;
-			case 104u:
+			case 72u:
 				AnIndex = input.ReadInt32();
 				break;
-			case 120u:
+			case 88u:
 				SkillId = input.ReadInt64();
+				break;
+			case 104u:
+				MontageIndex = input.ReadInt32();
 				break;
 			}
 		}

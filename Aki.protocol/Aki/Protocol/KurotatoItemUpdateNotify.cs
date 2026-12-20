@@ -11,7 +11,7 @@ public sealed class KurotatoItemUpdateNotify : IMessage<KurotatoItemUpdateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemPbDataFieldNumber = 4;
+	public const int ItemPbDataFieldNumber = 6;
 
 	private KurotatoItemPbData itemPbData_;
 
@@ -158,7 +158,7 @@ public sealed class KurotatoItemUpdateNotify : IMessage<KurotatoItemUpdateNotify
 		}
 		if (itemPbData_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)ItemPbData);
 		}
 		if (_unknownFields != null)
@@ -232,7 +232,7 @@ public sealed class KurotatoItemUpdateNotify : IMessage<KurotatoItemUpdateNotify
 			case 8u:
 				IsAdd = input.ReadBool();
 				break;
-			case 34u:
+			case 50u:
 				if (itemPbData_ == null)
 				{
 					ItemPbData = new KurotatoItemPbData();

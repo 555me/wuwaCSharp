@@ -11,15 +11,15 @@ public sealed class DestroyBulletNotify : IMessage<DestroyBulletNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 6;
+	public const int CombatCommonFieldNumber = 5;
 
 	private CombatCommon combatCommon_;
 
-	public const int HandleFieldNumber = 7;
+	public const int HandleFieldNumber = 12;
 
 	private ActiveBulletHandle handle_;
 
-	public const int IsCreateSubBulletFieldNumber = 2;
+	public const int IsCreateSubBulletFieldNumber = 9;
 
 	private bool isCreateSubBullet_;
 
@@ -178,19 +178,19 @@ public sealed class DestroyBulletNotify : IMessage<DestroyBulletNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsCreateSubBullet)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(IsCreateSubBullet);
-		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)CombatCommon);
+		}
+		if (IsCreateSubBullet)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(IsCreateSubBullet);
 		}
 		if (handle_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)Handle);
 		}
 		if (_unknownFields != null)
@@ -273,17 +273,17 @@ public sealed class DestroyBulletNotify : IMessage<DestroyBulletNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				IsCreateSubBullet = input.ReadBool();
-				break;
-			case 50u:
+			case 42u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 58u:
+			case 72u:
+				IsCreateSubBullet = input.ReadBool();
+				break;
+			case 98u:
 				if (handle_ == null)
 				{
 					Handle = new ActiveBulletHandle();

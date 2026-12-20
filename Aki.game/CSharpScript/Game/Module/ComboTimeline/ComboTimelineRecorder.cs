@@ -6,9 +6,17 @@ namespace CSharpScript.Game.Module.ComboTimeline;
 
 public class ComboTimelineRecorder : IStaticVariableResetter
 {
-	private static bool IsRecording;
+	private class RecordingRun
+	{
+		public readonly ComboTimeline Timeline;
 
-	private static ComboTimeline? Timeline;
+		public RecordingRun(ComboTimeline timeline)
+		{
+			Timeline = timeline;
+		}
+	}
+
+	private static RecordingRun? CurrentRun;
 
 	static ComboTimelineRecorder()
 	{
@@ -17,66 +25,61 @@ public class ComboTimelineRecorder : IStaticVariableResetter
 
 	public static void CreateStaticDefaultValue()
 	{
-		IsRecording = false;
-		Timeline = null;
+		CurrentRun = null;
 	}
 
 	public static void ResetStaticDefaultValue()
 	{
-		IsRecording = false;
-		Timeline = null;
+		CurrentRun = null;
 	}
 
 	public static bool Start(string fileId)
 	{
 		if (string.IsNullOrEmpty(fileId))
 		{
-			Log.Instance.Error((ELogModule)351, (ELogAuthor)96, "[ComboTimeline] 录制启动失败:缺少 fileId", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)354, (ELogAuthor)96, "[ComboTimeline] 录制启动失败:缺少 fileId", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
-		if (IsRecording)
+		if (CurrentRun != null)
 		{
-			Log instance = Log.Instance;
-			(string, object) reference = ("FileId", Timeline?.Id);
-			instance.Warn((ELogModule)351, (ELogAuthor)96, "[ComboTimeline] 已在录制中,忽略重复启动", new ReadOnlySpan<(string, object)>(in reference));
+			Log.Instance.Warn((ELogModule)354, (ELogAuthor)96, "[ComboTimeline] 已在录制中,忽略重复启动", new ReadOnlySpan<(string, object)>(("FileId", (object)CurrentRun.Timeline.Id)));
 			return false;
 		}
-		ComboTimelineEntryRegistry.RegisterDefaultEntryHandlers();
 		ComboTimeline timeline = new ComboTimeline(fileId);
-		ComboTimelineCaptureContext context = new ComboTimelineCaptureContext(timeline);
-		Timeline = timeline;
-		IsRecording = true;
-		foreach (IComboTimelineEntryHandler item in ComboTimelineEntryRegistry.GetAll())
+		ComboTimelineCaptureParameters parameters = ComboTimelineParam.LoadCaptureParameters();
+		ComboTimelineCaptureContext context = new ComboTimelineCaptureContext(timeline, parameters);
+		CurrentRun = new RecordingRun(timeline);
+		foreach (ComboTimelineEntryDefinition orderedEntry in ComboTimelineDefinitionRegistry.GetOrderedEntries())
 		{
-			item.StartCapture(context);
+			orderedEntry.Handler.StartCapture(context);
 		}
-		Log.Instance.Info((ELogModule)351, (ELogAuthor)96, "[ComboTimeline] 开始录制", new ReadOnlySpan<(string, object)>(("FileId", (object)fileId)));
+		Log.Instance.Info((ELogModule)354, (ELogAuthor)96, "[ComboTimeline] 开始录制", new ReadOnlySpan<(string, object)>(("FileId", (object)fileId)));
 		return true;
 	}
 
 	public static bool Stop()
 	{
-		if (!IsRecording || Timeline == null)
+		RecordingRun currentRun = CurrentRun;
+		if (currentRun == null)
 		{
-			Log.Instance.Warn((ELogModule)351, (ELogAuthor)96, "[ComboTimeline] 未在录制,忽略停止", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)354, (ELogAuthor)96, "[ComboTimeline] 未在录制,忽略停止", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
-		foreach (IComboTimelineEntryHandler item in ComboTimelineEntryRegistry.GetAll())
+		foreach (ComboTimelineEntryDefinition orderedEntry in ComboTimelineDefinitionRegistry.GetOrderedEntries())
 		{
-			item.StopCapture();
+			orderedEntry.Handler.StopCapture();
 		}
-		IShowTimelineConfig val = Timeline.ToConfig();
+		IShowTimelineConfig val = currentRun.Timeline.ToConfig();
 		bool flag = ComboTimelineStorage.WriteConfig(val);
 		int count = val.Track.Frames.Count;
-		string id = Timeline.Id;
-		IsRecording = false;
-		Timeline = null;
+		string id = currentRun.Timeline.Id;
+		CurrentRun = null;
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 		buffer[0] = ("FileId", id);
 		buffer[1] = ("帧数", count);
 		buffer[2] = ("写入成功", flag);
-		instance.Info((ELogModule)351, (ELogAuthor)96, "[ComboTimeline] 停止录制", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)354, (ELogAuthor)96, "[ComboTimeline] 停止录制", (ReadOnlySpan<(string, object)>)buffer);
 		return flag;
 	}
 }

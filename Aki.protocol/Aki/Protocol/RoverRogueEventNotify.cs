@@ -17,9 +17,9 @@ public sealed class RoverRogueEventNotify : IMessage<RoverRogueEventNotify>, IMe
 
 	private int eventIncId_;
 
-	public const int ChoiceListFieldNumber = 9;
+	public const int ChoiceListFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_choiceList_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_choiceList_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> choiceList_ = new RepeatedField<int>();
 
@@ -208,8 +208,8 @@ public sealed class RoverRogueEventNotify : IMessage<RoverRogueEventNotify>, IMe
 			case 8u:
 				EventIncId = input.ReadInt32();
 				break;
-			case 72u:
-			case 74u:
+			case 16u:
+			case 18u:
 				choiceList_.AddEntriesFrom(ref input, _repeated_choiceList_codec);
 				break;
 			}

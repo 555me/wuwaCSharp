@@ -48,11 +48,6 @@ public struct IReadMailCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IReadMailCondition GetRootAsIReadMailCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIReadMailCondition(_bb, default);
@@ -74,75 +69,5 @@ public struct IReadMailCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IReadMailCondition> CreateIReadMailCondition(FlatBufferBuilder builder, EChildQuest Type = EChildQuest.DoInteract, Offset<IConditionGroup> PreConditionsOffset = default(Offset<IConditionGroup>), int MailId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddMailId(builder, MailId);
-		AddPreConditions(builder, PreConditionsOffset);
-		AddType(builder, Type);
-		return EndIReadMailCondition(builder);
-	}
-
-	public static void StartIReadMailCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EChildQuest type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPreConditions(FlatBufferBuilder builder, Offset<IConditionGroup> preConditionsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, preConditionsOffset.Value, 0);
-	}
-
-	public static void AddMailId(FlatBufferBuilder builder, int mailId)
-	{
-		builder.AddInt(2, mailId, 0);
-	}
-
-	public static Offset<IReadMailCondition> EndIReadMailCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IReadMailCondition>(builder.EndTable());
-	}
-
-	public IReadMailConditionT UnPack()
-	{
-		IReadMailConditionT readMailConditionT = new IReadMailConditionT();
-		UnPackTo(readMailConditionT);
-		return readMailConditionT;
-	}
-
-	public void UnPackTo(IReadMailConditionT _o)
-	{
-		_o.Type = Type;
-		_o.PreConditions = (PreConditions.HasValue ? PreConditions.Value.UnPack() : null);
-		_o.MailId = MailId;
-	}
-
-	public static Offset<IReadMailCondition> Pack(FlatBufferBuilder builder, IReadMailConditionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConditionGroup> preConditionsOffset = ((_o.PreConditions == null) ? default(Offset<IConditionGroup>) : IConditionGroup.Pack(builder, _o.PreConditions));
-		return CreateIReadMailCondition(builder, _o.Type, preConditionsOffset, _o.MailId);
 	}
 }

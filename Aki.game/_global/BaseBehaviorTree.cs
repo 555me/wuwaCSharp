@@ -6,6 +6,7 @@ using Aki.TDConfigMgr.Quest;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.LevelGamePlay.Guarantee;
+using CSharpScript.Game.Module.Audio;
 using CSharpScript.Game.Module.GeneralLogicTree.BaseBehaviorTree;
 using CSharpScript.Game.Module.GeneralLogicTree.BaseBehaviorTree.Express;
 using CSharpScript.Game.Module.GeneralLogicTree.BehaviorNode.ChildQuestNode;
@@ -158,6 +159,7 @@ public class BaseBehaviorTree
 
 	private void RecoverNodes(IDictionary<int, NodeInfo> nodes)
 	{
+		RecoverSceneMusicMute(nodes);
 		foreach (int key in nodes.Keys)
 		{
 			NodeInfo nodeInfo = new NodeInfo
@@ -167,11 +169,46 @@ public class BaseBehaviorTree
 			};
 			if (GetNode(nodeInfo.NodeId) != null)
 			{
-				Log.Instance.Warn((ELogModule)154, (ELogAuthor)19, "创建节点时：节点已存在", new ReadOnlySpan<(string, object)>(("节点Id", (object)nodeInfo.NodeId)));
+				Log.Instance.Warn((ELogModule)157, (ELogAuthor)19, "创建节点时：节点已存在", new ReadOnlySpan<(string, object)>(("节点Id", (object)nodeInfo.NodeId)));
 			}
 			else
 			{
 				CreateNode(ENodeStatusUpdateReason.Recover, nodeInfo);
+			}
+		}
+	}
+
+	private void RecoverSceneMusicMute(IDictionary<int, NodeInfo> nodes)
+	{
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Invalid comparison between Unknown and I4
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Invalid comparison between Unknown and I4
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Invalid comparison between Unknown and I4
+		if (BlackBoard.IsSleeping)
+		{
+			return;
+		}
+		foreach (var (nodeId, val2) in nodes)
+		{
+			if ((int)val2.Status == 2)
+			{
+				IBtNode? nodeConfig = BlackBoard.GetNodeConfig(nodeId);
+				ILogicBtNode val3 = (ILogicBtNode)(object)((nodeConfig is ILogicBtNode) ? nodeConfig : null);
+				bool flag = val3 != null && val3.DisableSceneMusic != null;
+				if (flag)
+				{
+					EBtNode type = ((IBtNode)val3).Type;
+					bool flag2 = (((int)type == 6 || (int)type == 8) ? true : false);
+					flag = flag2;
+				}
+				if (flag)
+				{
+					GameAudioController.Instance.AddSceneMusicMuteReason(LogicNodeBase.GetSceneMusicMuteReason(TreeIncId, nodeId));
+				}
 			}
 		}
 	}
@@ -585,7 +622,7 @@ public class BaseBehaviorTree
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("treeIncId", BlackBoard.TreeConfigId);
 			buffer[1] = ("保底行为列表", guaranteeActions);
-			instance.Info((ELogModule)119, (ELogAuthor)40, "树保底行为已全部完成", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)122, (ELogAuthor)40, "树保底行为已全部完成", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -644,7 +681,7 @@ public class BaseBehaviorTree
 			buffer[0] = ("btType", BtType);
 			buffer[1] = ("treeConfigId", TreeConfigId);
 			buffer[2] = ("treeIncId", TreeIncId);
-			instance.Error((ELogModule)154, (ELogAuthor)19, "没有表现的行为树设置了追踪", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)157, (ELogAuthor)19, "没有表现的行为树设置了追踪", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (BlackBoard.IsSleeping)
 		{
@@ -857,6 +894,33 @@ public class BaseBehaviorTree
 		return PublicUtil.Instance.GetConfigTextByKey(processingCanGiveupFailedNode.GiveUpText);
 	}
 
+	public string GetGiveUpConfirmText()
+	{
+		QuestFailedBehaviorNode processingCanGiveupFailedNode = GetProcessingCanGiveupFailedNode();
+		if (processingCanGiveupFailedNode == null || string.IsNullOrEmpty(processingCanGiveupFailedNode.GiveUpConfirmText))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("TreeConfigId", TreeConfigId);
+			buffer[1] = ("TreeIncId", TreeIncId);
+			buffer[2] = ("NodeId", processingCanGiveupFailedNode?.NodeId);
+			buffer[3] = ("ConfirmTextKey", processingCanGiveupFailedNode?.GiveUpConfirmText);
+			instance.Info((ELogModule)157, (ELogAuthor)96, "[GiveUpConfirm] 当前失败节点未配置确认文本，使用默认正文", (ReadOnlySpan<(string, object)>)buffer);
+			return "";
+		}
+		string configTextByKey = PublicUtil.Instance.GetConfigTextByKey(processingCanGiveupFailedNode.GiveUpConfirmText);
+		Log instance2 = Log.Instance;
+		_003C_003Ey__InlineArray6<(string, object)> buffer2 = default;
+		buffer2[0] = ("TreeConfigId", TreeConfigId);
+		buffer2[1] = ("TreeIncId", TreeIncId);
+		buffer2[2] = ("NodeId", processingCanGiveupFailedNode.NodeId);
+		buffer2[3] = ("ConfirmTextKey", processingCanGiveupFailedNode.GiveUpConfirmText);
+		buffer2[4] = ("ResolvedText", configTextByKey);
+		buffer2[5] = ("UseDbConfig", true);
+		instance2.Info((ELogModule)157, (ELogAuthor)96, "[GiveUpConfirm] 读取当前失败节点的确认文本", (ReadOnlySpan<(string, object)>)buffer2);
+		return configTextByKey;
+	}
+
 	public void CreateMapMarks()
 	{
 		Expression?.CreateMapMarks();
@@ -926,60 +990,62 @@ public class BaseBehaviorTree
 
 	public void DoAction(GameCtxPb context, int nodeId, int playerId, int sessionId, int startIndex, int endIndex, bool needFinishReq)
 	{
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Invalid comparison between Unknown and I4
-		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014d: Invalid comparison between Unknown and I4
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Expected I4, but got Unknown
-		//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fa: Invalid comparison between Unknown and I4
-		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0156: Invalid comparison between Unknown and I4
-		//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a8: Invalid comparison between Unknown and I4
-		//IL_02ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d1: Invalid comparison between Unknown and I4
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0167: Invalid comparison between Unknown and I4
-		//IL_0279: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027f: Invalid comparison between Unknown and I4
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b9: Invalid comparison between Unknown and I4
-		//IL_0189: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0190: Invalid comparison between Unknown and I4
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Invalid comparison between Unknown and I4
-		//IL_0331: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0338: Invalid comparison between Unknown and I4
-		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c2: Invalid comparison between Unknown and I4
-		//IL_0404: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0209: Invalid comparison between Unknown and I4
-		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cb: Invalid comparison between Unknown and I4
-		//IL_047d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0490: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0212: Invalid comparison between Unknown and I4
-		//IL_0353: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035a: Invalid comparison between Unknown and I4
-		//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d4: Invalid comparison between Unknown and I4
-		//IL_0215: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021b: Invalid comparison between Unknown and I4
-		//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0224: Invalid comparison between Unknown and I4
-		//IL_037b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0381: Invalid comparison between Unknown and I4
-		//IL_039c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a2: Invalid comparison between Unknown and I4
-		//IL_03bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c3: Invalid comparison between Unknown and I4
+		//IL_0165: Invalid comparison between Unknown and I4
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ab: Invalid comparison between Unknown and I4
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0199: Expected I4, but got Unknown
+		//IL_0351: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0358: Invalid comparison between Unknown and I4
+		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b4: Invalid comparison between Unknown and I4
+		//IL_02ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0306: Invalid comparison between Unknown and I4
+		//IL_0328: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032f: Invalid comparison between Unknown and I4
+		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c5: Invalid comparison between Unknown and I4
+		//IL_02d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02dd: Invalid comparison between Unknown and I4
+		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0217: Invalid comparison between Unknown and I4
+		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ee: Invalid comparison between Unknown and I4
+		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019d: Invalid comparison between Unknown and I4
+		//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c9: Invalid comparison between Unknown and I4
+		//IL_021a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0220: Invalid comparison between Unknown and I4
+		//IL_0495: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0267: Invalid comparison between Unknown and I4
+		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0229: Invalid comparison between Unknown and I4
+		//IL_0569: Unknown result type (might be due to invalid IL or missing references)
+		//IL_057c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0270: Invalid comparison between Unknown and I4
+		//IL_03e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03eb: Invalid comparison between Unknown and I4
+		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0232: Invalid comparison between Unknown and I4
+		//IL_0273: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0279: Invalid comparison between Unknown and I4
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0282: Invalid comparison between Unknown and I4
+		//IL_040c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0412: Invalid comparison between Unknown and I4
+		//IL_042d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0433: Invalid comparison between Unknown and I4
+		//IL_044e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0454: Invalid comparison between Unknown and I4
 		if (BlackBoard.IsSleeping)
 		{
 			BtPendingDoAction data = new BtPendingDoAction
@@ -1003,7 +1069,8 @@ public class BaseBehaviorTree
 			buffer[0] = ("context", context);
 			buffer[1] = ("treeConfigId", TreeConfigId);
 			buffer[2] = ("nodeId", nodeId);
-			instance.Error((ELogModule)154, (ELogAuthor)19, "服务器推送执行行为时，没有找到节点配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)157, (ELogAuthor)19, "服务器推送执行行为时，没有找到节点配置", (ReadOnlySpan<(string, object)>)buffer);
+			LevelGeneralController.Instance.ReplyServerActionUnavailable(context.CtxType, playerId, sessionId, startIndex, endIndex, needFinishReq, $"行为树节点配置不存在 TreeConfigId：{TreeConfigId}，NodeId：{nodeId}");
 			return;
 		}
 		List<ActionInfo> list = null;
@@ -1146,7 +1213,14 @@ public class BaseBehaviorTree
 			IChildQuestBtNode val10 = (IChildQuestBtNode)(object)((nodeConfig is IChildQuestBtNode) ? nodeConfig : null);
 			if (val10 != null)
 			{
-				list = val10.StuckCheck[context.StuckCheckCtxPb.Index].Actions;
+				List<IStuckCheckCondition> stuckCheck = val10.StuckCheck;
+				StuckCheckCtxPb stuckCheckCtxPb = context.StuckCheckCtxPb;
+				int num = ((stuckCheckCtxPb != null) ? stuckCheckCtxPb.Index : (-1));
+				if (stuckCheck != null && num >= 0 && num < stuckCheck.Count)
+				{
+					IStuckCheckCondition val11 = stuckCheck[num];
+					list = ((val11 != null) ? val11.Actions : null);
+				}
 			}
 		}
 		if (list == null || list.Count == 0)
@@ -1156,7 +1230,8 @@ public class BaseBehaviorTree
 			buffer2[0] = ("contextType", context.CtxType);
 			buffer2[1] = ("treeConfigId", TreeConfigId);
 			buffer2[2] = ("nodeId", nodeId);
-			instance2.Error((ELogModule)154, (ELogAuthor)19, "服务器推送执行行为时，没有找到行为配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)157, (ELogAuthor)19, "服务器推送执行行为时，没有找到行为配置", (ReadOnlySpan<(string, object)>)buffer2);
+			LevelGeneralController.Instance.ReplyServerActionUnavailable(context.CtxType, playerId, sessionId, startIndex, endIndex, needFinishReq, $"行为树节点行为配置不存在 TreeConfigId：{TreeConfigId}，NodeId：{nodeId}");
 		}
 		else
 		{

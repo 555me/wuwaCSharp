@@ -31,7 +31,7 @@ public class EffectModelHelper
 				buffer[0] = ("Actor", actor);
 				buffer[1] = ("ComponentClass", componentClass);
 				buffer[2] = ("EffectDataPath", effectModel);
-				instance.Error((ELogModule)77, (ELogAuthor)26, "特效试图生成在不属于任何世界的actor上", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)79, (ELogAuthor)26, "特效试图生成在不属于任何世界的actor上", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return val;
 		}

@@ -21,11 +21,6 @@ public struct ISummonEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISummonEntity GetRootAsISummonEntity(ByteBuffer _bb)
 	{
 		return GetRootAsISummonEntity(_bb, default);
@@ -47,61 +42,5 @@ public struct ISummonEntity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISummonEntity> CreateISummonEntity(FlatBufferBuilder builder, Offset<ISummonVehicle> SummonEntityConfigOffset = default(Offset<ISummonVehicle>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddSummonEntityConfig(builder, SummonEntityConfigOffset);
-		return EndISummonEntity(builder);
-	}
-
-	public static void StartISummonEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddSummonEntityConfig(FlatBufferBuilder builder, Offset<ISummonVehicle> summonEntityConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, summonEntityConfigOffset.Value, 0);
-	}
-
-	public static Offset<ISummonEntity> EndISummonEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISummonEntity>(builder.EndTable());
-	}
-
-	public ISummonEntityT UnPack()
-	{
-		ISummonEntityT summonEntityT = new ISummonEntityT();
-		UnPackTo(summonEntityT);
-		return summonEntityT;
-	}
-
-	public void UnPackTo(ISummonEntityT _o)
-	{
-		_o.SummonEntityConfig = (SummonEntityConfig.HasValue ? SummonEntityConfig.Value.UnPack() : null);
-	}
-
-	public static Offset<ISummonEntity> Pack(FlatBufferBuilder builder, ISummonEntityT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<ISummonVehicle> summonEntityConfigOffset = ((_o.SummonEntityConfig == null) ? default(Offset<ISummonVehicle>) : ISummonVehicle.Pack(builder, _o.SummonEntityConfig));
-		return CreateISummonEntity(builder, summonEntityConfigOffset);
 	}
 }

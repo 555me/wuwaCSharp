@@ -12,7 +12,7 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlagFieldNumber = 9;
+	public const int FlagFieldNumber = 15;
 
 	private bool flag_;
 
@@ -20,9 +20,13 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 
 	private float dilation_;
 
-	public const int DurationFieldNumber = 3;
+	public const int DurationFieldNumber = 1;
 
 	private int duration_;
+
+	public const int ModeFieldNumber = 4;
+
+	private ETimeStopMode mode_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -74,6 +78,20 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ETimeStopMode Mode
+	{
+		get
+		{
+			return mode_;
+		}
+		set
+		{
+			mode_ = value;
+		}
+	}
+
 	public static SlowTimePush Create()
 	{
 		return new SlowTimePush();
@@ -93,6 +111,7 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 		flag_ = other.flag_;
 		dilation_ = other.dilation_;
 		duration_ = other.duration_;
+		mode_ = other.mode_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -134,6 +153,10 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 		{
 			return false;
 		}
+		if (Mode != other.Mode)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -153,6 +176,10 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 		if (Duration != 0)
 		{
 			num ^= Duration.GetHashCode();
+		}
+		if (Mode != ETimeStopMode.None)
+		{
+			num ^= Mode.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -181,18 +208,23 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 	{
 		if (Duration != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Duration);
 		}
-		if (Flag)
+		if (Mode != ETimeStopMode.None)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteBool(Flag);
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)Mode);
 		}
 		if (Dilation != 0f)
 		{
 			output.WriteRawTag((byte)117);
 			output.WriteFloat(Dilation);
+		}
+		if (Flag)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(Flag);
 		}
 		if (_unknownFields != null)
 		{
@@ -216,6 +248,10 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 		if (Duration != 0)
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(Duration);
+		}
+		if (Mode != ETimeStopMode.None)
+		{
+			num += 1 + CodedOutputStream.ComputeEnumSize((int)Mode);
 		}
 		if (_unknownFields != null)
 		{
@@ -242,6 +278,10 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 			{
 				Duration = other.Duration;
 			}
+			if (other.Mode != ETimeStopMode.None)
+			{
+				Mode = other.Mode;
+			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -265,14 +305,17 @@ public sealed class SlowTimePush : IMessage<SlowTimePush>, IMessage, IEquatable<
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				Duration = input.ReadInt32();
 				break;
-			case 72u:
-				Flag = input.ReadBool();
+			case 32u:
+				Mode = (ETimeStopMode)input.ReadEnum();
 				break;
 			case 117u:
 				Dilation = input.ReadFloat();
+				break;
+			case 120u:
+				Flag = input.ReadBool();
 				break;
 			}
 		}

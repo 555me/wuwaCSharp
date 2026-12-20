@@ -13,9 +13,9 @@ public sealed class AttributeChangedNotify : IMessage<AttributeChangedNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AttributesFieldNumber = 6;
+	public const int AttributesFieldNumber = 14;
 
-	private static readonly FieldCodec<GameplayAttributeData> _repeated_attributes_codec = FieldCodec.ForMessage<GameplayAttributeData>(50u, GameplayAttributeData.Parser);
+	private static readonly FieldCodec<GameplayAttributeData> _repeated_attributes_codec = FieldCodec.ForMessage<GameplayAttributeData>(114u, GameplayAttributeData.Parser);
 
 	private readonly RepeatedField<GameplayAttributeData> attributes_ = new RepeatedField<GameplayAttributeData>();
 
@@ -160,7 +160,7 @@ public sealed class AttributeChangedNotify : IMessage<AttributeChangedNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

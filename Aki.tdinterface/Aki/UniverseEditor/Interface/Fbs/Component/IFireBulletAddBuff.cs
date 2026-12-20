@@ -48,11 +48,6 @@ public struct IFireBulletAddBuff : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFireBulletAddBuff GetRootAsIFireBulletAddBuff(ByteBuffer _bb)
 	{
 		return GetRootAsIFireBulletAddBuff(_bb, default);
@@ -74,75 +69,5 @@ public struct IFireBulletAddBuff : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFireBulletAddBuff> CreateIFireBulletAddBuff(FlatBufferBuilder builder, EBuffProducerMode Type = EBuffProducerMode.Immediate, long BulletId = 0L, Offset<IVectorInfo> BulletOffsetOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddBulletId(builder, BulletId);
-		AddBulletOffset(builder, BulletOffsetOffset);
-		AddType(builder, Type);
-		return EndIFireBulletAddBuff(builder);
-	}
-
-	public static void StartIFireBulletAddBuff(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBuffProducerMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBulletId(FlatBufferBuilder builder, long bulletId)
-	{
-		builder.AddLong(1, bulletId, 0L);
-	}
-
-	public static void AddBulletOffset(FlatBufferBuilder builder, Offset<IVectorInfo> bulletOffsetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, bulletOffsetOffset.Value, 0);
-	}
-
-	public static Offset<IFireBulletAddBuff> EndIFireBulletAddBuff(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFireBulletAddBuff>(builder.EndTable());
-	}
-
-	public IFireBulletAddBuffT UnPack()
-	{
-		IFireBulletAddBuffT fireBulletAddBuffT = new IFireBulletAddBuffT();
-		UnPackTo(fireBulletAddBuffT);
-		return fireBulletAddBuffT;
-	}
-
-	public void UnPackTo(IFireBulletAddBuffT _o)
-	{
-		_o.Type = Type;
-		_o.BulletId = BulletId;
-		_o.BulletOffset = (BulletOffset.HasValue ? BulletOffset.Value.UnPack() : null);
-	}
-
-	public static Offset<IFireBulletAddBuff> Pack(FlatBufferBuilder builder, IFireBulletAddBuffT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> bulletOffsetOffset = ((_o.BulletOffset == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.BulletOffset));
-		return CreateIFireBulletAddBuff(builder, _o.Type, _o.BulletId, bulletOffsetOffset);
 	}
 }

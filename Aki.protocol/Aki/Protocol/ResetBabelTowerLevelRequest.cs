@@ -11,7 +11,7 @@ public sealed class ResetBabelTowerLevelRequest : IMessage<ResetBabelTowerLevelR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BabelTowerLevelIdFieldNumber = 12;
+	public const int BabelTowerLevelIdFieldNumber = 11;
 
 	private int babelTowerLevelId_;
 
@@ -126,7 +126,7 @@ public sealed class ResetBabelTowerLevelRequest : IMessage<ResetBabelTowerLevelR
 	{
 		if (BabelTowerLevelId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(BabelTowerLevelId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ResetBabelTowerLevelRequest : IMessage<ResetBabelTowerLevelR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

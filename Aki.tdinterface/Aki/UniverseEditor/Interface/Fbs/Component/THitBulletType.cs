@@ -6,6 +6,7 @@ public enum THitBulletType : byte
 	IHitBulletTypeAllCharacterAttack,
 	IHitBulletTypeCrystalAttack,
 	IHitBulletTypeFixedBulletId,
+	IHitBulletTypeMechaAttack,
 	IHitBulletTypeOnlyDropAttack,
 	IHitBulletTypePlayerAttack,
 	IHitBulletTypePlayerOrThrenodianAttack

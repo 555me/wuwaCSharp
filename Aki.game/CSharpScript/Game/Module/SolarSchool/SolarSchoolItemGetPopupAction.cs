@@ -28,7 +28,7 @@ public sealed class SolarSchoolItemGetPopupAction : SolarSchoolActionBase
 			buffer[0] = ("actionId", ActionId);
 			buffer[1] = ("itemId", ItemId);
 			buffer[2] = ("count", Count);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] ItemGetPopupAction 参数非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] ItemGetPopupAction 参数非法", (ReadOnlySpan<(string, object)>)buffer);
 			MarkFailed();
 		}
 		else

@@ -11,7 +11,7 @@ public sealed class HandInMingSuResponse : IMessage<HandInMingSuResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
@@ -19,15 +19,15 @@ public sealed class HandInMingSuResponse : IMessage<HandInMingSuResponse>, IMess
 
 	private int dragonPoolId_;
 
-	public const int LevelFieldNumber = 8;
+	public const int LevelFieldNumber = 9;
 
 	private int level_;
 
-	public const int InjectedCoreItemCountFieldNumber = 6;
+	public const int InjectedCoreItemCountFieldNumber = 7;
 
 	private int injectedCoreItemCount_;
 
-	public const int LevelGainsFieldNumber = 13;
+	public const int LevelGainsFieldNumber = 15;
 
 	private int levelGains_;
 
@@ -234,12 +234,17 @@ public sealed class HandInMingSuResponse : IMessage<HandInMingSuResponse>, IMess
 	{
 		if (InjectedCoreItemCount != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(InjectedCoreItemCount);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(Level);
 		}
 		if (DragonPoolId != 0)
@@ -249,13 +254,8 @@ public sealed class HandInMingSuResponse : IMessage<HandInMingSuResponse>, IMess
 		}
 		if (LevelGains != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(LevelGains);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class HandInMingSuResponse : IMessage<HandInMingSuResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 56u:
 				InjectedCoreItemCount = input.ReadInt32();
 				break;
 			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 72u:
 				Level = input.ReadInt32();
 				break;
 			case 80u:
 				DragonPoolId = input.ReadInt32();
 				break;
-			case 104u:
+			case 120u:
 				LevelGains = input.ReadInt32();
-				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -11,19 +11,19 @@ public sealed class CharacterMoveToPointNotify : IMessage<CharacterMoveToPointNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 11;
+	public const int PlayerIdFieldNumber = 13;
 
 	private int playerId_;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
-	public const int ConfigFieldNumber = 14;
+	public const int ConfigFieldNumber = 10;
 
 	private CharacterMoveToPointConfig config_;
 
-	public const int MoveStatusFieldNumber = 2;
+	public const int MoveStatusFieldNumber = 7;
 
 	private MoveStatus moveStatus_;
 
@@ -207,23 +207,23 @@ public sealed class CharacterMoveToPointNotify : IMessage<CharacterMoveToPointNo
 	{
 		if (MoveStatus != MoveStatus.Stop)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)MoveStatus);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(EntityId);
-		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(PlayerId);
 		}
 		if (config_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Config);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(PlayerId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class CharacterMoveToPointNotify : IMessage<CharacterMoveToPointNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 56u:
 				MoveStatus = (MoveStatus)input.ReadEnum();
 				break;
-			case 24u:
-				EntityId = input.ReadInt64();
-				break;
-			case 88u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 114u:
+			case 82u:
 				if (config_ == null)
 				{
 					Config = new CharacterMoveToPointConfig();
 				}
 				input.ReadMessage((IMessage)(object)Config);
+				break;
+			case 104u:
+				PlayerId = input.ReadInt32();
+				break;
+			case 120u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -130,8 +130,8 @@ public class axisMappings
 		"PhotoMoveRight", "PhotoMoveUp", "PhotoPitch", "PhotoYaw", "PhotoRoll", "PhotoFov", "CameraFocusHor", "CameraFocusVer"
 	};
 
-	public static bool HasField(string axisName)
+	public static bool HasField(string fieldName)
 	{
-		return AxisMappingValues.Contains(axisName);
+		return AxisMappingValues.Contains(fieldName);
 	}
 }

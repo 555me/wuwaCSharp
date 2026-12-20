@@ -11,11 +11,11 @@ public sealed class LevelPlayOpenTimeNotify : IMessage<LevelPlayOpenTimeNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 13;
+	public const int IdFieldNumber = 15;
 
 	private int id_;
 
-	public const int OpenTimeFieldNumber = 3;
+	public const int OpenTimeFieldNumber = 4;
 
 	private long openTime_;
 
@@ -153,12 +153,12 @@ public sealed class LevelPlayOpenTimeNotify : IMessage<LevelPlayOpenTimeNotify>,
 	{
 		if (OpenTime != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(OpenTime);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class LevelPlayOpenTimeNotify : IMessage<LevelPlayOpenTimeNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 32u:
 				OpenTime = input.ReadInt64();
 				break;
-			case 104u:
+			case 120u:
 				Id = input.ReadInt32();
 				break;
 			}

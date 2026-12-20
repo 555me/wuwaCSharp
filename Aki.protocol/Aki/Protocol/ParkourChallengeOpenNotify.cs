@@ -11,11 +11,11 @@ public sealed class ParkourChallengeOpenNotify : IMessage<ParkourChallengeOpenNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 1;
+	public const int ChallengeIdFieldNumber = 14;
 
 	private int challengeId_;
 
-	public const int IsOpenFieldNumber = 11;
+	public const int IsOpenFieldNumber = 12;
 
 	private bool isOpen_;
 
@@ -151,15 +151,15 @@ public sealed class ParkourChallengeOpenNotify : IMessage<ParkourChallengeOpenNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChallengeId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(ChallengeId);
-		}
 		if (IsOpen)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(IsOpen);
+		}
+		if (ChallengeId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ChallengeId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ParkourChallengeOpenNotify : IMessage<ParkourChallengeOpenNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ChallengeId = input.ReadInt32();
-				break;
-			case 88u:
+			case 96u:
 				IsOpen = input.ReadBool();
+				break;
+			case 112u:
+				ChallengeId = input.ReadInt32();
 				break;
 			}
 		}

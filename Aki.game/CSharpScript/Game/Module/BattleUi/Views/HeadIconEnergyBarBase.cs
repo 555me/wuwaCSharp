@@ -35,6 +35,16 @@ public class HeadIconEnergyBarBase : UiPanelBase
 
 	private readonly Dictionary<EAttributeType, Action<EAttributeType, float, float>> AttributeChangedCallbackMap = new Dictionary<EAttributeType, Action<EAttributeType, float, float>>();
 
+	protected bool HasAttribute
+	{
+		get
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0007: Invalid comparison between Unknown and I4
+			return (int)AttributeId > 0;
+		}
+	}
+
 	public void SetVisible(bool bVisible, int type = 0)
 	{
 		bool visible = GetVisible();
@@ -65,6 +75,11 @@ public class HeadIconEnergyBarBase : UiPanelBase
 		TagComponent = RoleData.GameplayTagComponent;
 		AttributeId = (EAttributeType)config.AttributeId;
 		MaxAttributeId = CharacterAttributeTypes.attributeIdsWithMax.GetValueOrDefault(AttributeId, (EAttributeType)0);
+		OnInitData();
+	}
+
+	protected virtual void OnInitData()
+	{
 	}
 
 	public void InitByPath(UUIItem parentItem, string prefabPath)
@@ -125,10 +140,13 @@ public class HeadIconEnergyBarBase : UiPanelBase
 
 	protected virtual void AddEvents()
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		ListenForAttributeChanged(AttributeId, AttributeChanged);
-		ListenForAttributeChanged(MaxAttributeId, MaxAttributeChanged);
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		if (HasAttribute)
+		{
+			ListenForAttributeChanged(AttributeId, AttributeChanged);
+			ListenForAttributeChanged(MaxAttributeId, MaxAttributeChanged);
+		}
 	}
 
 	protected virtual void RemoveEvents()
@@ -171,8 +189,12 @@ public class HeadIconEnergyBarBase : UiPanelBase
 
 	protected float GetTargetAttributePercent()
 	{
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		if (!HasAttribute)
+		{
+			return 0f;
+		}
 		double num = AttributeComponent.GetCurrentValue(AttributeId);
 		double num2 = AttributeComponent.GetCurrentValue(MaxAttributeId);
 		float result = 0f;

@@ -155,6 +155,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public float CollisionAdditionalHeightInWater;
 
+	public float WaterEntryDuration = 1f;
+
+	public float WaterExitDuration = 1f;
+
+	public float WaterExitPitch = -5f;
+
 	public float DefaultPitchHorizontalOffset;
 
 	public float DefaultPitchVerticalOffset;
@@ -225,6 +231,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public float ArmCenterUpEdgeMax;
 
+	public float ArmCenterUpDeadZoneMin;
+
+	public float ArmCenterUpDeadZoneMax;
+
 	public CurveBase? ArmCenterUpCurve;
 
 	public float ArmCenterUpInputEnableTime;
@@ -239,6 +249,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public float ArmCenterForwardEdgeMax;
 
+	public float ArmCenterForwardDeadZoneMin;
+
+	public float ArmCenterForwardDeadZoneMax;
+
 	public CurveBase? ArmCenterForwardCurve;
 
 	public float ArmCenterForwardInputEnableTime;
@@ -252,6 +266,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	public float ArmCenterRightEdgeMin;
 
 	public float ArmCenterRightEdgeMax;
+
+	public float ArmCenterRightDeadZoneMin;
+
+	public float ArmCenterRightDeadZoneMax;
 
 	public CurveBase? ArmCenterRightCurve;
 
@@ -290,6 +308,16 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	public float WorldRollMax;
 
 	public EFightCameraZoneMode CameraZoneMode;
+
+	public float CustomArmOffsetLerpSpeed = 5f;
+
+	public float CustomArmOffsetUpDownLimitMax;
+
+	public float CustomArmOffsetUpDownLimitMin;
+
+	public float SoftZoneRollMax;
+
+	public float SoftZoneRollAngularSpeed;
 
 	public float YawZoneSpeedMin;
 
@@ -383,6 +411,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public CharacterDriveVehicleComponent? CharacterDriveVehicleComponent;
 
+	private MechaSplineMoveComponent? MechaSplineMoveComponent;
+
 	public ECharMoveState CharacterMoveEnterState;
 
 	public EntityHandle? FollowShooterEntityHandle;
@@ -392,6 +422,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	public bool IsSpecificLockTarget;
 
 	public ECameraSpecificLockType SpecificLockTargetType;
+
+	public ECameraSpecificLockGroup SpecificLockTargetGroup;
+
+	public bool IsSpecificEnableSoftLock;
 
 	private int? LockTargetCameraHandle;
 
@@ -414,6 +448,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	public bool RestoreFollowingOnChangeRole;
 
 	protected float ArmLocationFadeElapseTime;
+
+	protected CurveBase? ArmLocationFadeCurve;
+
+	private FVectorDouble TempArmLocationLerp = new FVectorDouble();
+
+	private Vector TempArmLocationLerpProxy = Vector.Create();
 
 	public EntityHandle? VehicleEntityHandle;
 
@@ -556,6 +596,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	[UnResetProperty]
 	public CameraSpecialGameplayController CameraSpecialGameplayController;
 
+	[UnResetProperty]
+	public CameraDiveController CameraDiveController;
+
 	private readonly ICameraControllerBase[] CameraControllerUpdateList;
 
 	private readonly ICameraControllerBase[] PreTickCameraControllerUpdateList;
@@ -584,6 +627,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	private int SuppressClearRollFlags;
 
+	private float HorizonRoll;
+
 	private float FloatUpHeight;
 
 	private FightCameraDisplayComponent? DisplayComponentInternal;
@@ -599,6 +644,14 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	private readonly Quat CameraQuatInverse = Quat.Create(0.0, 0.0, 0.0, 1.0);
 
 	private readonly Vector ArmLocationDelta = Vector.Create();
+
+	private readonly Vector CustomArmOffset = Vector.Create();
+
+	private readonly Vector CustomArmOffsetTarget = Vector.Create();
+
+	private readonly Vector FadeStartCustomArmOffset = Vector.Create();
+
+	private readonly Vector LastCustomArmWorldOffset = Vector.Create();
 
 	protected readonly Vector TempVector = Vector.Create();
 
@@ -679,6 +732,30 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	public float CurrentArmCenterUpEdgeMin;
 
 	public float CurrentArmCenterUpEdgeMax;
+
+	private float CurrentArmCenterForwardDeadZoneMin;
+
+	private float CurrentArmCenterForwardDeadZoneMax;
+
+	private float CurrentArmCenterRightDeadZoneMin;
+
+	private float CurrentArmCenterRightDeadZoneMax;
+
+	private float CurrentArmCenterUpDeadZoneMin;
+
+	private float CurrentArmCenterUpDeadZoneMax;
+
+	public float ArmCenterForwardSoftZoneOffsetTransitionSpeed;
+
+	public float ArmCenterForwardDeadZoneOffsetTransitionSpeed;
+
+	public float ArmCenterUpSoftZoneOffsetTransitionSpeed;
+
+	public float ArmCenterUpDeadZoneOffsetTransitionSpeed;
+
+	public float ArmCenterRightSoftZoneOffsetTransitionSpeed;
+
+	public float ArmCenterRightDeadZoneOffsetTransitionSpeed;
 
 	private float DefaultLandscapeLodScaleFactor;
 
@@ -775,6 +852,26 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public ACameraActor CameraActor => DisplayComponentInternal.CameraActor;
 
+	public bool IsInMechaAirPassage
+	{
+		get
+		{
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002d: Invalid comparison between Unknown and I4
+			EntityHandle? characterEntityHandle = CharacterEntityHandle;
+			if (characterEntityHandle != null && characterEntityHandle.Valid)
+			{
+				MechaSplineMoveComponent mechaSplineMoveComponent = MechaSplineMoveComponent;
+				if (mechaSplineMoveComponent != null && ((EntityComponent)mechaSplineMoveComponent).Valid)
+				{
+					return (int)mechaSplineMoveComponent.CurrentSplineMoveType == 5;
+				}
+				return false;
+			}
+			return false;
+		}
+	}
+
 	public override bool NeedCreateInternal => true;
 
 	public override bool NeedInitInternal => true;
@@ -789,10 +886,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public FightCameraLogicComponent()
 	{
-		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
 		CameraConfigController = new CameraConfigController(this);
 		CameraFocusController = new CameraFocusController(this);
 		CameraInputController = new CameraInputController(this);
@@ -810,16 +909,17 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		CameraGravityController = new CameraGravityController(this);
 		CameraSplineMoveController = new CameraSplineMoveController(this);
 		CameraSpecialGameplayController = new CameraSpecialGameplayController(this);
-		CameraControllerUpdateList = new ICameraControllerBase[17]
+		CameraDiveController = new CameraDiveController(this);
+		CameraControllerUpdateList = new ICameraControllerBase[18]
 		{
 			CameraConfigController, CameraGravityController, CameraModifyController, CameraInputController, CameraFocusController, CameraHookController, CameraDialogueController, CameraFixedController, CameraGuideController, CameraAdjustController,
-			CameraSidestepController, CameraAutoController, CameraRunningController, CameraClimbController, CameraSplineMoveController, CameraRotatorController, CameraSpecialGameplayController
+			CameraSidestepController, CameraAutoController, CameraRunningController, CameraClimbController, CameraSplineMoveController, CameraRotatorController, CameraSpecialGameplayController, CameraDiveController
 		};
 		PreTickCameraControllerUpdateList = new ICameraControllerBase[1] { CameraConfigController };
-		TickCameraControllerUpdateList = new ICameraControllerBase[16]
+		TickCameraControllerUpdateList = new ICameraControllerBase[17]
 		{
 			CameraGravityController, CameraModifyController, CameraInputController, CameraFocusController, CameraHookController, CameraDialogueController, CameraFixedController, CameraGuideController, CameraAdjustController, CameraSidestepController,
-			CameraAutoController, CameraRunningController, CameraClimbController, CameraSplineMoveController, CameraRotatorController, CameraSpecialGameplayController
+			CameraAutoController, CameraRunningController, CameraClimbController, CameraSplineMoveController, CameraRotatorController, CameraSpecialGameplayController, CameraDiveController
 		};
 	}
 
@@ -1151,7 +1251,13 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	protected override bool OnCreate(IEntityArgs? args = null)
 	{
-		CameraModel = ((args != null) ? args.GetP1<CameraModelInstance>() : null);
+		CameraModelInstance cameraModelInstance = ((args != null) ? args.GetP1<CameraModelInstance>() : null);
+		if (cameraModelInstance == null)
+		{
+			Log.Instance.Error((ELogModule)28, (ELogAuthor)58, "Invalid CameraModelInstance on Create FightCameraLogicComponent", default(ReadOnlySpan<(string, object)>));
+			return false;
+		}
+		CameraModel = cameraModelInstance;
 		return ((EntityComponent)this).OnCreate(args);
 	}
 
@@ -1178,6 +1284,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		SetConfigMap(EFightCameraDefault.复查障碍碰撞检测胶囊体半径, "CheckCollisionProbeSize");
 		SetConfigMap(EFightCameraDefault.复查障碍碰撞检测间隔距离, "CheckWidth");
 		SetConfigMap(EFightCameraDefault.在水中摄像机碰撞检测起点额外高度, "CollisionAdditionalHeightInWater");
+		SetConfigMap(EFightCameraDefault.入水水面约束宽限时间, "WaterEntryDuration");
+		SetConfigMap(EFightCameraDefault.出水俯仰引导时间, "WaterExitDuration");
+		SetConfigMap(EFightCameraDefault.出水相对水面俯仰角, "WaterExitPitch");
 		SetConfigMap(EFightCameraDefault.自动俯仰角输入水平偏移, "DefaultPitchHorizontalOffset");
 		SetConfigMap(EFightCameraDefault.自动俯仰角输入垂直偏移, "DefaultPitchVerticalOffset");
 		SetConfigMap(EFightCameraDefault.自动俯仰角输入下界, "DefaultPitchInRangeMin");
@@ -1208,6 +1317,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下插值最大速度, "ArmCenterUpSpeedMax");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下偏移距离下界, "ArmCenterUpEdgeMin");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下偏移距离上界, "ArmCenterUpEdgeMax");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下死区距离下界, "ArmCenterUpDeadZoneMin");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下死区距离上界, "ArmCenterUpDeadZoneMax");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下输入启用时间, "ArmCenterUpInputEnableTime");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下回正启用时间, "ArmCenterUpRollbackEnableTime");
 		SetCurveConfigMap(EFightCameraDefault.弹簧臂中心点上下偏移距离上界, "ArmCenterUpCurve");
@@ -1215,6 +1326,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点前后插值最大速度, "ArmCenterForwardSpeedMax");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点前后偏移距离下界, "ArmCenterForwardEdgeMin");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点前后偏移距离上界, "ArmCenterForwardEdgeMax");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点前后死区距离下界, "ArmCenterForwardDeadZoneMin");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点前后死区距离上界, "ArmCenterForwardDeadZoneMax");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右输入启用时间, "ArmCenterForwardInputEnableTime");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右回正启用时间, "ArmCenterForwardRollbackEnableTime");
 		SetCurveConfigMap(EFightCameraDefault.弹簧臂中心点前后偏移距离上界, "ArmCenterForwardCurve");
@@ -1222,11 +1335,19 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右插值最大速度, "ArmCenterRightSpeedMax");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右偏移距离下界, "ArmCenterRightEdgeMin");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右偏移距离上界, "ArmCenterRightEdgeMax");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右死区距离下界, "ArmCenterRightDeadZoneMin");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右死区距离上界, "ArmCenterRightDeadZoneMax");
 		SetCurveConfigMap(EFightCameraDefault.弹簧臂中心点左右偏移距离上界, "ArmCenterRightCurve");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右输入启用时间, "ArmCenterRightInputEnableTime");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右回正启用时间, "ArmCenterRightRollbackEnableTime");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右回正速度, "ArmCenterRightReverseSpeed");
 		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右转向角度曲线参数范围, "ArmCenterRightReverseRotationEdge");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点前后软区Offset过渡速度, "ArmCenterForwardSoftZoneOffsetTransitionSpeed");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点前后死区Offset过渡速度, "ArmCenterForwardDeadZoneOffsetTransitionSpeed");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下软区Offset过渡速度, "ArmCenterUpSoftZoneOffsetTransitionSpeed");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点上下死区Offset过渡速度, "ArmCenterUpDeadZoneOffsetTransitionSpeed");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右软区Offset过渡速度, "ArmCenterRightSoftZoneOffsetTransitionSpeed");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点左右死区Offset过渡速度, "ArmCenterRightDeadZoneOffsetTransitionSpeed");
 		SetConfigMap(EFightCameraDefault.瞄准射击俯视Z轴偏移, "LookDownOffsetZ");
 		SetConfigMap(EFightCameraDefault.瞄准射击仰视Z轴偏移, "LookUpOffsetZ");
 		SetConfigMap(EFightCameraDefault.游标目标旋转Alpha速率上界, "CameraRotateToTargetMaxAlpha");
@@ -1242,6 +1363,11 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		SetConfigMap(EFightCameraDefault.WorldRoll限制Min, "WorldRollMin");
 		SetConfigMap(EFightCameraDefault.WorldRoll限制Max, "WorldRollMax");
 		SetConfigMap(EFightCameraDefault.软区模式, "CameraZoneMode");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点额外修正过渡速度, "CustomArmOffsetLerpSpeed");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点额外上下修正上界, "CustomArmOffsetUpDownLimitMax");
+		SetConfigMap(EFightCameraDefault.弹簧臂中心点额外上下修正下界, "CustomArmOffsetUpDownLimitMin");
+		SetConfigMap(EFightCameraDefault.软区Roll旋转上限, "SoftZoneRollMax");
+		SetConfigMap(EFightCameraDefault.软区Roll修正角速度, "SoftZoneRollAngularSpeed");
 		SetConfigMap(EFightCameraDefault.Yaw软区Min, "YawSoftZoneMin");
 		SetConfigMap(EFightCameraDefault.Yaw软区Max, "YawSoftZoneMax");
 		SetConfigMap(EFightCameraDefault.Yaw死区Min, "YawDeadZoneMin");
@@ -1312,6 +1438,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		AddPairKey(EFightCameraDefault.弹簧臂中心点左右偏移距离下界, EFightCameraDefault.弹簧臂中心点左右偏移距离上界);
 		AddPairKey(EFightCameraDefault.游标目标旋转Alpha速率下界, EFightCameraDefault.游标目标旋转Alpha速率上界);
 		AddPairKey(EFightCameraDefault.额外Pitch最小叠加值, EFightCameraDefault.额外Pitch最大叠加值);
+		AddPairKey(EFightCameraDefault.弹簧臂中心点前后死区距离下界, EFightCameraDefault.弹簧臂中心点前后死区距离上界);
+		AddPairKey(EFightCameraDefault.弹簧臂中心点左右死区距离下界, EFightCameraDefault.弹簧臂中心点左右死区距离上界);
+		AddPairKey(EFightCameraDefault.弹簧臂中心点上下死区距离下界, EFightCameraDefault.弹簧臂中心点上下死区距离上界);
 		AddPairKey(EFightCameraDefault.Yaw软区Min, EFightCameraDefault.Yaw软区Max);
 		AddPairKey(EFightCameraDefault.Yaw死区Min, EFightCameraDefault.Yaw死区Max);
 		AddPairKey(EFightCameraDefault.Yaw区间最小速度, EFightCameraDefault.Yaw区间最大速度);
@@ -1320,6 +1449,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		AddPairKey(EFightCameraDefault.Pitch区间最小速度, EFightCameraDefault.Pitch区间最大速度);
 		AddPairKey(EFightCameraDefault.动态FOV下界, EFightCameraDefault.动态FOV上界);
 		AddPairKey(EFightCameraDefault.动态FOV映射下界, EFightCameraDefault.动态FOV映射上界);
+		AddPairKey(EFightCameraDefault.弹簧臂中心点额外上下修正下界, EFightCameraDefault.弹簧臂中心点额外上下修正上界);
 	}
 
 	private void AddPairKey(EFightCameraDefault key1, EFightCameraDefault key2, bool needValueCheck = true)
@@ -1342,8 +1472,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		string text = ((Info.Instance.IsMobileInputModel() || CloudGameManager.Instance.IsCloudGame) ? "/Game/Aki/Data/Camera/DA_FightCameraConfig_Mobile.DA_FightCameraConfig_Mobile" : "/Game/Aki/Data/Camera/DA_FightcameraConfig.DA_FightCameraConfig");
 		ResourceSystem.Instance.LoadAsync<BP_FightCameraConfig_C>(text, (Action<BP_FightCameraConfig_C, string>)((BP_FightCameraConfig_C? cameraConfig, string _) =>
 		{
-			//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
 			CameraConfig = cameraConfig;
 			DefaultConfigs = TMapToMap<EFightCameraDefault>(cameraConfig.基础);
 			DefaultCurveConfigs = TMapToCurveMap<EFightCameraDefault>(cameraConfig.基础曲线配置);
@@ -1360,6 +1490,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			CameraDialogueController.SetDefaultConfigs<EFightCameraDialogue>(cameraConfig.对话镜头, cameraConfig.对话镜头曲线配置);
 			CameraFixedController.SetDefaultConfigs<EFightCameraDialogue>(cameraConfig.对话镜头, cameraConfig.对话镜头曲线配置);
 			CameraClimbController.SetDefaultConfigs<EFightCameraClimb>(cameraConfig.攀爬镜头, cameraConfig.攀爬镜头曲线配置);
+			CameraDiveController.SetDefaultConfigs<EFightCameraDive>(cameraConfig.潜水镜头, cameraConfig.潜水镜头曲线配置);
 			CameraCollision?.SetCameraConfig(cameraConfig.基础.Get(TEnumAsByte<EFightCameraDefault>.op_Implicit(EFightCameraDefault.障碍碰撞检测胶囊体半径)), cameraConfig.基础.Get(TEnumAsByte<EFightCameraDefault>.op_Implicit(EFightCameraDefault.相机臂原点最小地面偏移Z)));
 			CameraGravityController.SetDefaultConfigs<EFightCameraGravity>(cameraConfig.镜头重力, cameraConfig.镜头重力曲线配置);
 		}), 100, "js_undefined");
@@ -1638,8 +1769,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public void SetCharacter(TsBaseCharacter? character)
 	{
-		//IL_0601: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0606: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0636: Unknown result type (might be due to invalid IL or missing references)
+		//IL_063b: Unknown result type (might be due to invalid IL or missing references)
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray5<(string, object)> buffer = default;
 		buffer[0] = ("old character", Character);
@@ -1663,8 +1794,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		EntityHandle? characterEntityHandle = CharacterEntityHandle;
 		if (characterEntityHandle != null && characterEntityHandle.Valid && CharacterEntityHandle.Entity != null)
 		{
-			EventSystem.Instance.RemoveWithTarget((object)CharacterEntityHandle.Entity, EEventName.CharOnUnifiedMoveStateChanged, (Delegate)new Action<ECharMoveState, ECharMoveState>(OnMoveStateChanged));
-			EventSystem.Instance.RemoveWithTarget((object)CharacterEntityHandle.Entity, EEventName.CharGravityDirectChanged, (Delegate)new Action<Vector, bool>(OnCharGravityDirectChanged));
+			EventSystem.Instance.RemoveWithTarget<ECharMoveState, ECharMoveState>(CharacterEntityHandle.Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChanged);
+			EventSystem.Instance.RemoveWithTarget<Vector, bool>(CharacterEntityHandle.Entity, EEventName.CharGravityDirectChanged, OnCharGravityDirectChanged);
 		}
 		BaseTagComponent? characterTagComponentInternal = CharacterTagComponentInternal;
 		if (characterTagComponentInternal != null && ((EntityComponent)characterTagComponentInternal).Valid)
@@ -1713,6 +1844,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 					CharacterInputComponent = null;
 					CharacterTagComponentInternal = null;
 					CharacterDriveVehicleComponent = null;
+					MechaSplineMoveComponent = null;
 					CharacterController = null;
 					EventSystem.Instance.Emit(EEventName.CameraCharacterChanged, CharacterEntityHandle, CameraModel.CameraName);
 					return;
@@ -1754,19 +1886,31 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 					characterDriveVehicleComponent = ((entity4 != null) ? ((Entity)entity4).GetComponent<CharacterDriveVehicleComponent>() : null);
 				}
 				CharacterDriveVehicleComponent = (CharacterDriveVehicleComponent?)characterDriveVehicleComponent;
+				EntityHandle? characterEntityHandle7 = CharacterEntityHandle;
+				object mechaSplineMoveComponent;
+				if (characterEntityHandle7 == null)
+				{
+					mechaSplineMoveComponent = null;
+				}
+				else
+				{
+					WorldEntity? entity5 = characterEntityHandle7.Entity;
+					mechaSplineMoveComponent = ((entity5 != null) ? ((Entity)entity5).GetComponent<MechaSplineMoveComponent>() : null);
+				}
+				MechaSplineMoveComponent = (MechaSplineMoveComponent?)mechaSplineMoveComponent;
 				Character.SetDitherEffect(1f, ECharacterDitherType.Fight);
 				CameraCollision?.SetCharacter(character);
 				CameraRotationZone?.SetCharacter(CharacterEntityHandle);
-				EntityHandle? characterEntityHandle7 = CharacterEntityHandle;
+				EntityHandle? characterEntityHandle8 = CharacterEntityHandle;
 				Nullable val;
-				if (characterEntityHandle7 == null)
+				if (characterEntityHandle8 == null)
 				{
 					val = null;
 				}
 				else
 				{
-					WorldEntity? entity5 = characterEntityHandle7.Entity;
-					val = ((entity5 == null) ? ((Nullable)null) : ((Entity)entity5).GetComponent<CreatureDataComponent>()?.GetRoleConfig());
+					WorldEntity? entity6 = characterEntityHandle8.Entity;
+					val = ((entity6 == null) ? ((Nullable)null) : ((Entity)entity6).GetComponent<CreatureDataComponent>()?.GetRoleConfig());
 				}
 				Nullable val2 = val;
 				if (val2.HasValue)
@@ -1778,13 +1922,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 				{
 					Log.Instance.Info((ELogModule)43, (ELogAuthor)114, "bug追踪 FightCameraLogicComponent SetCharacter roleConfig is null", default(ReadOnlySpan<(string, object)>));
 				}
-				if (ContainsTag(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.QTE"]) || GetUsingGoBattle())
-				{
-					ResetArmLocation(fading: true, CameraLocationFadeTime);
-				}
 				UpdateCharacterGravity();
 				UpdateHideHeadState();
-				EventSystem.Instance.AddWithTarget((object)CharacterEntityHandle.Entity, EEventName.CharOnUnifiedMoveStateChanged, (Delegate)new Action<ECharMoveState, ECharMoveState>(OnMoveStateChanged));
+				EventSystem.Instance.AddWithTarget<ECharMoveState, ECharMoveState>(CharacterEntityHandle.Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChanged);
 				EventSystem.Instance.AddWithTarget<Vector, bool>(CharacterEntityHandle.Entity, EEventName.CharGravityDirectChanged, OnCharGravityDirectChanged);
 				BaseTagComponent? characterTagComponentInternal3 = CharacterTagComponentInternal;
 				if (characterTagComponentInternal3 != null && ((EntityComponent)characterTagComponentInternal3).Valid)
@@ -1802,6 +1942,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		CharacterInputComponent = null;
 		CharacterTagComponentInternal = null;
 		CharacterDriveVehicleComponent = null;
+		MechaSplineMoveComponent = null;
 		CharacterController = null;
 		EventSystem.Instance.Emit(EEventName.CameraCharacterChanged, CharacterEntityHandle, CameraModel.CameraName);
 	}
@@ -1926,6 +2067,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	{
 		CurrentCamera.ArmRotation.Pitch = (float)MathUtils.Instance.StandardizingPitch((double)CurrentCamera.ArmRotation.Pitch);
 		CopyVirtualCamera(LastCamera, CurrentCamera, currentValue: true);
+		FadeStartCustomArmOffset.DeepCopy(CustomArmOffset);
 		FadeArmLength = fadeArmLength;
 		FadeArmOffset = fadeArmOffset;
 		FadeCameraOffset = fadeCameraOffset;
@@ -1943,13 +2085,18 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 	}
 
-	public void ResetArmLocation(bool fading, float fadeTime = 0f)
+	public void ResetArmLocation(bool fading, float fadeTime = 0f, CurveBase? curve = null)
 	{
 		if (fading)
 		{
 			ArmLocationFading = true;
 			ArmLocationFadeDuration = fadeTime;
 			ArmLocationFadeElapseTime = 0f;
+			ArmLocationFadeCurve = curve;
+			if (ArmLocationFadeDuration > 0f && ArmLocationFadeCurve == null)
+			{
+				ArmLocationFadeCurve = CurveUtils.CreateCurve(ECurveType.Linear);
+			}
 		}
 	}
 
@@ -1988,11 +2135,14 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	protected override bool OnEnd()
 	{
 		CameraCollision.Clear();
+		HorizonRoll = 0f;
+		ClearSuppressClearRoll(ESuppressClearRollFlag.OffsetSoftAreaRollFix);
 		CameraRotationZone.Clear();
 		SettlementCamera.Clear();
 		CameraTransformBuffer.Clear();
 		CameraConfig = null;
 		DisplayComponentInternal = null;
+		MechaSplineMoveComponent = null;
 		SelfCenteredTimeDilation = 1f;
 		SuppressClearRollFlags = 0;
 		EventSystem.Instance.Remove<TeleportContext>(EEventName.TeleportComplete, OnTeleportComplete);
@@ -2054,16 +2204,17 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	protected override void OnAfterTick(float deltaTime)
 	{
-		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026c: Unknown result type (might be due to invalid IL or missing references)
 		UpdateDiagnosticCameraDistance();
 		DiagnosticCameraDistanceBeforeTick();
 		TsBaseCharacter? character = Character;
 		IsCharacterValid = character != null && ((UnrealObject)character).IsValid();
 		if (CameraActor == null || !((UnrealObject)CameraActor).IsValid() || !IsCharacterValid)
 		{
+			CameraCollision?.ResetWaterSurfaceData();
 			return;
 		}
 		if (CameraModel.CameraMode != ECustomCameraMode.LockOn)
@@ -2075,12 +2226,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 					SequenceCamera? sequenceCamera = CameraModel.SequenceCamera;
 					if (sequenceCamera != null && sequenceCamera.PlayerComponent?.IsDitherEffectEnabled == true)
 					{
-						goto IL_00f0;
+						goto IL_0100;
 					}
 				}
 				Character.SetDitherEffect(1f, ECharacterDitherType.Fight);
 			}
-			goto IL_00f0;
+			goto IL_0100;
 		}
 		float num = deltaTime * 0.001f * SelfCenteredTimeDilation;
 		UpdateInput(num);
@@ -2093,7 +2244,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		BufferPlayerLocation(num);
 		RefreshPlayerLocationInGravity();
 		RefreshPlayerVelocity();
+		CameraCollision?.UpdateWaterSurfaceState(num);
 		TickUpdateControllers(num);
+		CameraCollision?.UpdateWaterSurfaceRotation(num);
 		if (ShouldClampArmLengthOnTick())
 		{
 			DesiredCamera.ArmLength = MathUtils.Instance.Clamp(DesiredCamera.ArmLength, DesiredCamera.MinArmLength, DesiredCamera.MaxArmLength);
@@ -2122,8 +2275,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		UpdateCameraShake();
 		DiagnosticCameraDistanceBeforeAfterTick();
 		return;
-		IL_00f0:
+		IL_0100:
 		CameraCollision?.ResetAllNpcDither();
+		CameraCollision?.ResetWaterSurfaceData();
 	}
 
 	private void PreTickUpdateControllers(float second)
@@ -2561,28 +2715,50 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		IsModifiedFov = false;
 	}
 
-	private float ArmCenterEdgeClamp(float currentValue, float targetValue, float deltaTime, float speedMin, float speedMax, float edgeMin, float edgeMax, CurveBase curve)
+	private float ArmCenterEdgeClamp(float currentValue, float targetValue, float deltaTime, float speedMin, float speedMax, float edgeMin, float edgeMax, CurveBase curve, float offsetTransitionSpeed = 0f)
 	{
-		float num = currentValue - targetValue;
-		float num2 = Math.Abs(num) / ((edgeMax - edgeMin) / 2f);
-		float num3 = MathUtils.Instance.Lerp(speedMin, speedMax, curve.GetCurrentValue(num2)) * deltaTime;
-		if (!(num < 0f))
+		if (float.IsFinite(offsetTransitionSpeed) && offsetTransitionSpeed > 0f)
 		{
-			return MathUtils.Instance.Clamp(currentValue - num3, targetValue, currentValue);
+			float num = ((float.IsFinite(deltaTime) && deltaTime > 0f) ? (offsetTransitionSpeed * deltaTime) : 0f);
+			if (!(currentValue < targetValue))
+			{
+				return Math.Max(currentValue - num, targetValue);
+			}
+			return Math.Min(currentValue + num, targetValue);
 		}
-		return MathUtils.Instance.Clamp(currentValue + num3, currentValue, targetValue);
+		float num2 = currentValue - targetValue;
+		float num3 = Math.Abs(num2) / ((edgeMax - edgeMin) / 2f);
+		float num4 = MathUtils.Instance.Lerp(speedMin, speedMax, curve.GetCurrentValue(num3)) * deltaTime;
+		if (!(num2 < 0f))
+		{
+			return MathUtils.Instance.Clamp(currentValue - num4, targetValue, currentValue);
+		}
+		return MathUtils.Instance.Clamp(currentValue + num4, currentValue, targetValue);
 	}
 
-	private double ArmLocationClamp(double currentValue, double centerValue, float deltaTime, float speedMin, float speedMax, float edgeMin, float edgeMax, CurveBase curve)
+	private double ArmLocationClamp(double currentValue, double centerValue, float deltaTime, float speedMin, float speedMax, float edgeMin, float edgeMax, CurveBase curve, float deadZoneMin = 0f, float deadZoneMax = 0f)
 	{
-		double num = currentValue - centerValue;
-		if (num < 0.0)
+		if (deadZoneMin != 0f || deadZoneMax != 0f)
 		{
-			float num2 = MathUtils.Instance.Lerp(speedMin, speedMax, curve.GetCurrentValue((float)(num / (double)edgeMin))) * deltaTime;
-			return MathUtils.Instance.Clamp(currentValue + (double)num2, centerValue + (double)edgeMin, centerValue);
+			deadZoneMin = MathUtils.Instance.Clamp(deadZoneMin, Math.Min(edgeMin, 0f), 0f);
+			deadZoneMax = MathUtils.Instance.Clamp(deadZoneMax, 0f, Math.Max(edgeMax, 0f));
+			double num = MathUtils.Instance.Clamp(currentValue - centerValue, (double)deadZoneMin, (double)deadZoneMax);
+			centerValue += num;
+			edgeMin -= (float)num;
+			edgeMax -= (float)num;
+			if (currentValue == centerValue)
+			{
+				return currentValue;
+			}
 		}
-		float num3 = MathUtils.Instance.Lerp(speedMin, speedMax, curve.GetCurrentValue((float)(num / (double)edgeMax))) * deltaTime;
-		return MathUtils.Instance.Clamp(currentValue - (double)num3, centerValue, centerValue + (double)edgeMax);
+		double num2 = currentValue - centerValue;
+		if (num2 < 0.0)
+		{
+			float num3 = MathUtils.Instance.Lerp(speedMin, speedMax, curve.GetCurrentValue((float)(num2 / (double)edgeMin))) * deltaTime;
+			return MathUtils.Instance.Clamp(currentValue + (double)num3, centerValue + (double)edgeMin, centerValue);
+		}
+		float num4 = MathUtils.Instance.Lerp(speedMin, speedMax, curve.GetCurrentValue((float)(num2 / (double)edgeMax))) * deltaTime;
+		return MathUtils.Instance.Clamp(currentValue - (double)num4, centerValue, centerValue + (double)edgeMax);
 	}
 
 	private double ArmLocationClampReverse(double currentValue, double centerValue, float deltaTime, float speedMin, float speedMax, float edgeMin, float edgeMax, CurveBase curve)
@@ -2612,8 +2788,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	private double ArmLocationClampReverseSpeed(double currentValue, double centerValue, float deltaTime, float speedMin, float speedMax, float reverseSpeed, float edgeMin, float edgeMax, CurveBase curve, float angleRange)
 	{
-		Vector inputDirectProxy = Character.CharacterActorComponent.InputDirectProxy;
-		if (MathUtils.Instance.IsNearlyZero(inputDirectProxy.Y, (double?)0.0001))
+		TryGetCameraZoneInput(TempVector3, Character.CharacterActorComponent.InputDirectProxy);
+		double y = TempVector3.Y;
+		if (MathUtils.Instance.IsNearlyZero(y, (double?)0.0001))
 		{
 			double num = currentValue - centerValue;
 			if (num > 0.0)
@@ -2633,7 +2810,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		float yaw = PlayerRotatorInGravity.Yaw;
 		float yawInGravity = CameraUtility.GetYawInGravity(CameraRotation);
 		float num6 = MathUtils.Instance.WrapAngle(yawInGravity - yaw);
-		if (inputDirectProxy.Y < 0.0)
+		if (y < 0.0)
 		{
 			if (num6 < 0f)
 			{
@@ -2653,7 +2830,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	private double ArmLocationClampReverseRoll(double currentValue, double centerValue, float deltaTime, float speedMin, float speedMax, float reverseSpeed, float edgeMin, float edgeMax, CurveBase curve, float angleRange)
 	{
 		Vector tempVector = TempVector3;
-		GetCameraTargetInput(tempVector);
+		TryGetCameraZoneInput(tempVector);
 		if (!CameraRotationZone.IsHasYawHorizontalMovement())
 		{
 			double num = currentValue - centerValue;
@@ -2710,27 +2887,46 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	private void UpdateArmLocation(float deltaTime)
 	{
+		//IL_07e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07ef: Unknown result type (might be due to invalid IL or missing references)
+		CameraRotationZone.UpdateInputState(deltaTime);
 		if (IsFollowing)
 		{
-			CameraRotationZone.UpdateInputState(deltaTime);
 			UpdateCameraQuaternion();
-			TmpArmLocation.Subtraction(PlayerLocation, TmpArmLocationOffset);
 			TempVector.Reset();
+			PrepareCustomArmOffset(deltaTime);
+			CameraQuat.RotateVector(CustomArmOffset, TempVector3);
+			TmpArmLocation.SubtractionEqual(LastCustomArmWorldOffset);
+			TmpArmLocation.AdditionEqual(TempVector3);
+			LastCustomArmWorldOffset.DeepCopy(TempVector3);
+			TmpArmLocation.Subtraction(PlayerLocation, TmpArmLocationOffset);
 			CameraQuatInverse.RotateVector(TmpArmLocationOffset, TempVector2);
 			if (!IsFixingX)
 			{
-				CurrentArmCenterForwardEdgeMin = ArmCenterEdgeClamp(CurrentArmCenterForwardEdgeMin, ArmCenterForwardEdgeMin, deltaTime, ArmCenterForwardSpeedMin, ArmCenterForwardSpeedMax, ArmCenterForwardEdgeMin, ArmCenterForwardEdgeMax, ArmCenterForwardCurve);
-				CurrentArmCenterForwardEdgeMax = ArmCenterEdgeClamp(CurrentArmCenterForwardEdgeMax, ArmCenterForwardEdgeMax, deltaTime, ArmCenterForwardSpeedMin, ArmCenterForwardSpeedMax, ArmCenterForwardEdgeMin, ArmCenterForwardEdgeMax, ArmCenterForwardCurve);
+				CurrentArmCenterForwardEdgeMin = ArmCenterEdgeClamp(CurrentArmCenterForwardEdgeMin, ArmCenterForwardEdgeMin, deltaTime, ArmCenterForwardSpeedMin, ArmCenterForwardSpeedMax, ArmCenterForwardEdgeMin, ArmCenterForwardEdgeMax, ArmCenterForwardCurve, ArmCenterForwardSoftZoneOffsetTransitionSpeed);
+				CurrentArmCenterForwardEdgeMax = ArmCenterEdgeClamp(CurrentArmCenterForwardEdgeMax, ArmCenterForwardEdgeMax, deltaTime, ArmCenterForwardSpeedMin, ArmCenterForwardSpeedMax, ArmCenterForwardEdgeMin, ArmCenterForwardEdgeMax, ArmCenterForwardCurve, ArmCenterForwardSoftZoneOffsetTransitionSpeed);
+				CurrentArmCenterForwardDeadZoneMin = ((ArmCenterForwardEdgeMax > ArmCenterForwardEdgeMin) ? ArmCenterEdgeClamp(CurrentArmCenterForwardDeadZoneMin, MathUtils.Instance.Clamp(ArmCenterForwardDeadZoneMin, Math.Min(ArmCenterForwardEdgeMin, 0f), 0f), deltaTime, ArmCenterForwardSpeedMin, ArmCenterForwardSpeedMax, ArmCenterForwardEdgeMin, ArmCenterForwardEdgeMax, ArmCenterForwardCurve, ArmCenterForwardDeadZoneOffsetTransitionSpeed) : CurrentArmCenterForwardDeadZoneMin);
+				CurrentArmCenterForwardDeadZoneMin = MathUtils.Instance.Clamp(CurrentArmCenterForwardDeadZoneMin, Math.Min(CurrentArmCenterForwardEdgeMin, 0f), 0f);
+				CurrentArmCenterForwardDeadZoneMax = ((ArmCenterForwardEdgeMax > ArmCenterForwardEdgeMin) ? ArmCenterEdgeClamp(CurrentArmCenterForwardDeadZoneMax, MathUtils.Instance.Clamp(ArmCenterForwardDeadZoneMax, 0f, Math.Max(ArmCenterForwardEdgeMax, 0f)), deltaTime, ArmCenterForwardSpeedMin, ArmCenterForwardSpeedMax, ArmCenterForwardEdgeMin, ArmCenterForwardEdgeMax, ArmCenterForwardCurve, ArmCenterForwardDeadZoneOffsetTransitionSpeed) : CurrentArmCenterForwardDeadZoneMax);
+				CurrentArmCenterForwardDeadZoneMax = MathUtils.Instance.Clamp(CurrentArmCenterForwardDeadZoneMax, 0f, Math.Max(CurrentArmCenterForwardEdgeMax, 0f));
 			}
 			if (!IsFixingY)
 			{
-				CurrentArmCenterRightEdgeMin = ArmCenterEdgeClamp(CurrentArmCenterRightEdgeMin, ArmCenterRightEdgeMin, deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, ArmCenterRightEdgeMin, ArmCenterRightEdgeMax, ArmCenterRightCurve);
-				CurrentArmCenterRightEdgeMax = ArmCenterEdgeClamp(CurrentArmCenterRightEdgeMax, ArmCenterRightEdgeMax, deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, ArmCenterRightEdgeMin, ArmCenterRightEdgeMax, ArmCenterRightCurve);
+				CurrentArmCenterRightEdgeMin = ArmCenterEdgeClamp(CurrentArmCenterRightEdgeMin, ArmCenterRightEdgeMin, deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, ArmCenterRightEdgeMin, ArmCenterRightEdgeMax, ArmCenterRightCurve, ArmCenterRightSoftZoneOffsetTransitionSpeed);
+				CurrentArmCenterRightEdgeMax = ArmCenterEdgeClamp(CurrentArmCenterRightEdgeMax, ArmCenterRightEdgeMax, deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, ArmCenterRightEdgeMin, ArmCenterRightEdgeMax, ArmCenterRightCurve, ArmCenterRightSoftZoneOffsetTransitionSpeed);
+				CurrentArmCenterRightDeadZoneMin = ((ArmCenterRightEdgeMax > ArmCenterRightEdgeMin) ? ArmCenterEdgeClamp(CurrentArmCenterRightDeadZoneMin, MathUtils.Instance.Clamp(ArmCenterRightDeadZoneMin, Math.Min(ArmCenterRightEdgeMin, 0f), 0f), deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, ArmCenterRightEdgeMin, ArmCenterRightEdgeMax, ArmCenterRightCurve, ArmCenterRightDeadZoneOffsetTransitionSpeed) : CurrentArmCenterRightDeadZoneMin);
+				CurrentArmCenterRightDeadZoneMin = MathUtils.Instance.Clamp(CurrentArmCenterRightDeadZoneMin, Math.Min(CurrentArmCenterRightEdgeMin, 0f), 0f);
+				CurrentArmCenterRightDeadZoneMax = ((ArmCenterRightEdgeMax > ArmCenterRightEdgeMin) ? ArmCenterEdgeClamp(CurrentArmCenterRightDeadZoneMax, MathUtils.Instance.Clamp(ArmCenterRightDeadZoneMax, 0f, Math.Max(ArmCenterRightEdgeMax, 0f)), deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, ArmCenterRightEdgeMin, ArmCenterRightEdgeMax, ArmCenterRightCurve, ArmCenterRightDeadZoneOffsetTransitionSpeed) : CurrentArmCenterRightDeadZoneMax);
+				CurrentArmCenterRightDeadZoneMax = MathUtils.Instance.Clamp(CurrentArmCenterRightDeadZoneMax, 0f, Math.Max(CurrentArmCenterRightEdgeMax, 0f));
 			}
 			if (!IsFixingZ)
 			{
-				CurrentArmCenterUpEdgeMin = ArmCenterEdgeClamp(CurrentArmCenterUpEdgeMin, ArmCenterUpEdgeMin, deltaTime, ArmCenterUpSpeedMin, ArmCenterUpSpeedMax, ArmCenterUpEdgeMin, ArmCenterUpEdgeMax, ArmCenterUpCurve);
-				CurrentArmCenterUpEdgeMax = ArmCenterEdgeClamp(CurrentArmCenterUpEdgeMax, ArmCenterUpEdgeMax, deltaTime, ArmCenterUpSpeedMin, ArmCenterUpSpeedMax, ArmCenterUpEdgeMin, ArmCenterUpEdgeMax, ArmCenterUpCurve);
+				CurrentArmCenterUpEdgeMin = ArmCenterEdgeClamp(CurrentArmCenterUpEdgeMin, ArmCenterUpEdgeMin, deltaTime, ArmCenterUpSpeedMin, ArmCenterUpSpeedMax, ArmCenterUpEdgeMin, ArmCenterUpEdgeMax, ArmCenterUpCurve, ArmCenterUpSoftZoneOffsetTransitionSpeed);
+				CurrentArmCenterUpEdgeMax = ArmCenterEdgeClamp(CurrentArmCenterUpEdgeMax, ArmCenterUpEdgeMax, deltaTime, ArmCenterUpSpeedMin, ArmCenterUpSpeedMax, ArmCenterUpEdgeMin, ArmCenterUpEdgeMax, ArmCenterUpCurve, ArmCenterUpSoftZoneOffsetTransitionSpeed);
+				CurrentArmCenterUpDeadZoneMin = ((ArmCenterUpEdgeMax > ArmCenterUpEdgeMin) ? ArmCenterEdgeClamp(CurrentArmCenterUpDeadZoneMin, MathUtils.Instance.Clamp(ArmCenterUpDeadZoneMin, Math.Min(ArmCenterUpEdgeMin, 0f), 0f), deltaTime, ArmCenterUpSpeedMin, ArmCenterUpSpeedMax, ArmCenterUpEdgeMin, ArmCenterUpEdgeMax, ArmCenterUpCurve, ArmCenterUpDeadZoneOffsetTransitionSpeed) : CurrentArmCenterUpDeadZoneMin);
+				CurrentArmCenterUpDeadZoneMin = MathUtils.Instance.Clamp(CurrentArmCenterUpDeadZoneMin, Math.Min(CurrentArmCenterUpEdgeMin, 0f), 0f);
+				CurrentArmCenterUpDeadZoneMax = ((ArmCenterUpEdgeMax > ArmCenterUpEdgeMin) ? ArmCenterEdgeClamp(CurrentArmCenterUpDeadZoneMax, MathUtils.Instance.Clamp(ArmCenterUpDeadZoneMax, 0f, Math.Max(ArmCenterUpEdgeMax, 0f)), deltaTime, ArmCenterUpSpeedMin, ArmCenterUpSpeedMax, ArmCenterUpEdgeMin, ArmCenterUpEdgeMax, ArmCenterUpCurve, ArmCenterUpDeadZoneOffsetTransitionSpeed) : CurrentArmCenterUpDeadZoneMax);
+				CurrentArmCenterUpDeadZoneMax = MathUtils.Instance.Clamp(CurrentArmCenterUpDeadZoneMax, 0f, Math.Max(CurrentArmCenterUpEdgeMax, 0f));
 			}
 			if (!IsFixingX)
 			{
@@ -2763,17 +2959,26 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 				return;
 			}
 			ArmLocationFadeElapseTime += deltaTime;
-			float num = ArmLocationFadeDuration - ArmLocationFadeElapseTime;
-			if ((double)num < 0.0001)
+			if ((double)(ArmLocationFadeDuration - ArmLocationFadeElapseTime) < 0.0001)
 			{
 				ArmLocationFading = false;
 				DesiredCamera.ArmLocation.DeepCopy(TmpArmLocation);
+				return;
 			}
-			else
+			float num = ((ArmLocationFadeDuration > 0f) ? ((ArmLocationFadeElapseTime - deltaTime) / ArmLocationFadeDuration) : 0f);
+			num = MathUtils.Instance.Clamp(num, 0f, 1f);
+			float currentValue = ArmLocationFadeCurve.GetCurrentValue(num);
+			float num2 = ((ArmLocationFadeDuration > 0f) ? (ArmLocationFadeElapseTime / ArmLocationFadeDuration) : 0f);
+			num2 = MathUtils.Instance.Clamp(num2, 0f, 1f);
+			float currentValue2 = ArmLocationFadeCurve.GetCurrentValue(num2);
+			float num3 = (MathUtils.Instance.IsNearlyZero((double)(1f - currentValue), (double?)null) ? 1f : ((currentValue2 - currentValue) / (1f - currentValue)));
+			if (num3 > 1f)
 			{
-				Vector val = TempOffset.MultiplyEqual((double)((0f - deltaTime) / num));
-				DesiredCamera.ArmLocation.AdditionEqual(val);
+				num3 = 1f;
 			}
+			MathUtils.Instance.LerpVector(FVectorDouble.ZeroVector, TempOffset.ToUeVector(false), num3, ref TempArmLocationLerp);
+			TempArmLocationLerpProxy.FromUeVector(ref TempArmLocationLerp);
+			DesiredCamera.ArmLocation.SubtractionEqual(TempArmLocationLerpProxy);
 		}
 		else
 		{
@@ -2786,6 +2991,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		if (CameraZoneMode == EFightCameraZoneMode.Soar)
 		{
 			TempVector2.X = ArmLocationClampReverse(ArmLocationDelta.X + TempVector.X, TempVector.X, deltaTime, ArmCenterForwardSpeedMin, ArmCenterForwardSpeedMax, CurrentArmCenterForwardEdgeMin, CurrentArmCenterForwardEdgeMax, ArmCenterForwardCurve);
+		}
+		else if (CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			TempVector2.X = ArmLocationClamp(TempVector2.X, TempVector.X, deltaTime, ArmCenterForwardSpeedMin, ArmCenterForwardSpeedMax, CurrentArmCenterForwardEdgeMin, CurrentArmCenterForwardEdgeMax, ArmCenterForwardCurve, CurrentArmCenterForwardDeadZoneMin, CurrentArmCenterForwardDeadZoneMax);
 		}
 		else
 		{
@@ -2802,6 +3011,18 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		else if (CameraZoneMode == EFightCameraZoneMode.Motor)
 		{
 			TempVector2.Y = ArmLocationClampReverseRoll(ArmLocationDelta.Y + TempVector.Y, TempVector.Y, deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, ArmCenterRightReverseSpeed, CurrentArmCenterRightEdgeMin, CurrentArmCenterRightEdgeMax, ArmCenterRightCurve, ArmCenterRightReverseRotationEdge);
+		}
+		else if (CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			CharacterJetFlightComponent? mechaJetFlightComponent = GetMechaJetFlightComponent();
+			if (mechaJetFlightComponent != null && !mechaJetFlightComponent.IsInFocusMode())
+			{
+				TempVector2.Y = ArmLocationClampReverseSpeed(ArmLocationDelta.Y + TempVector.Y, TempVector.Y, deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, ArmCenterRightReverseSpeed, CurrentArmCenterRightEdgeMin, CurrentArmCenterRightEdgeMax, ArmCenterRightCurve, ArmCenterRightReverseRotationEdge);
+			}
+			else
+			{
+				TempVector2.Y = ArmLocationClamp(TempVector2.Y, TempVector.Y, deltaTime, ArmCenterRightSpeedMin, ArmCenterRightSpeedMax, CurrentArmCenterRightEdgeMin, CurrentArmCenterRightEdgeMax, ArmCenterRightCurve, CurrentArmCenterRightDeadZoneMin, CurrentArmCenterRightDeadZoneMax);
+			}
 		}
 		else if (CameraZoneMode == EFightCameraZoneMode.Horizontal)
 		{
@@ -2822,6 +3043,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		if (CameraZoneMode == EFightCameraZoneMode.Soar)
 		{
 			TempVector2.Z = ArmLocationClampReverse(ArmLocationDelta.Z + TempVector.Z, TempVector.Z, deltaTime, ArmCenterUpSpeedMin, ArmCenterUpSpeedMax, CurrentArmCenterUpEdgeMin, CurrentArmCenterUpEdgeMax, ArmCenterUpCurve);
+		}
+		else if (CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			TempVector2.Z = ArmLocationClamp(TempVector2.Z, TempVector.Z, deltaTime, ArmCenterUpSpeedMin, ArmCenterUpSpeedMax, CurrentArmCenterUpEdgeMin, CurrentArmCenterUpEdgeMax, ArmCenterUpCurve, CurrentArmCenterUpDeadZoneMin, CurrentArmCenterUpDeadZoneMax);
 		}
 		else if (CameraZoneMode == EFightCameraZoneMode.Flower)
 		{
@@ -2929,6 +3154,62 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		return MathUtils.Instance.Lerp(CurrentCamera.CameraOffsetFloatUpMin, CurrentCamera.CameraOffsetFloatUpMax, CurrentFloatUpHeightRatio) + MathUtils.Instance.RangeClamp(TempArmLength, FloatUpArmLengthMax, FloatUpArmLengthMin, 0f, FloatUpHeight);
 	}
 
+	private void PrepareCustomArmOffset(float deltaTime)
+	{
+		CustomArmOffsetTarget.Reset();
+		if (CameraZoneMode == EFightCameraZoneMode.Character)
+		{
+			CharacterJetFlightComponent mechaJetFlightComponent = GetMechaJetFlightComponent();
+			if (mechaJetFlightComponent != null)
+			{
+				ComputeMechaJetFlightArmOffset(mechaJetFlightComponent.CurrentPitch, CustomArmOffsetTarget);
+			}
+		}
+		if (Fading)
+		{
+			Vector.Lerp(FadeStartCustomArmOffset, CustomArmOffsetTarget, (double)GetFadeAlpha(), CustomArmOffset);
+		}
+		else if (CustomArmOffsetLerpSpeed > 0f)
+		{
+			MathUtils.Instance.VectorInterpTo(CustomArmOffset, CustomArmOffsetTarget, (double)deltaTime, (double)CustomArmOffsetLerpSpeed, CustomArmOffset);
+		}
+		else
+		{
+			CustomArmOffset.DeepCopy(CustomArmOffsetTarget);
+		}
+		TempVector.AdditionEqual(CustomArmOffset);
+	}
+
+	private CharacterJetFlightComponent? GetMechaJetFlightComponent()
+	{
+		WorldEntity worldEntity = CharacterEntityHandle?.Entity;
+		if (worldEntity != null && ((Entity)worldEntity).GetComponent<CreatureDataComponent>()?.IsMecha() == true)
+		{
+			CharacterUnifiedStateComponent component = ((Entity)worldEntity).GetComponent<CharacterUnifiedStateComponent>();
+			if (component != null && component.MoveState == ECharMoveState.MechJetFlight)
+			{
+				CharacterJetFlightComponent component2 = ((Entity)worldEntity).GetComponent<CharacterJetFlightComponent>();
+				if (component2 == null || !((EntityComponent)component2).Valid)
+				{
+					return null;
+				}
+				return component2;
+			}
+		}
+		return null;
+	}
+
+	private void ComputeMechaJetFlightArmOffset(float mechaPitch, Vector outOffset)
+	{
+		float num = MathUtils.Instance.Clamp(mechaPitch / 45f, -1f, 1f);
+		float num2 = ((num >= 0f) ? (num * CustomArmOffsetUpDownLimitMin) : ((0f - num) * CustomArmOffsetUpDownLimitMax));
+		TempVector3.Set(0.0, 0.0, (double)num2);
+		CurrentCamera.ArmRotation.Quaternion(TempQuat);
+		TempQuat.RotateVector(TempVector3, TempVector4);
+		CameraQuatInverse.RotateVector(TempVector4, outOffset);
+		outOffset.Y = 0.0;
+	}
+
 	private void PreUpdateFading(float deltaTime)
 	{
 		if (!Fading)
@@ -2953,6 +3234,15 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 	}
 
+	private float GetFadeAlpha()
+	{
+		if (!(FadeElapse >= FadeDuration))
+		{
+			return FadeCurve.GetCurrentValue(FadeElapse / FadeDuration);
+		}
+		return 1f;
+	}
+
 	private void UpdateFading()
 	{
 		if (!Fading)
@@ -2972,31 +3262,31 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 		CurrentCamera.ArmLocation.DeepCopy(DesiredCamera.ArmLocation);
 		CurrentCamera.ZoomModifier = DesiredCamera.ZoomModifier;
-		float currentValue = FadeCurve.GetCurrentValue(FadeElapse / FadeDuration);
-		CurrentCamera.YawLimitMin = MathUtils.Instance.Lerp(LastCamera.YawLimitMin, DesiredCamera.YawLimitMin, currentValue);
-		CurrentCamera.YawLimitMax = MathUtils.Instance.Lerp(LastCamera.YawLimitMax, DesiredCamera.YawLimitMax, currentValue);
-		CurrentCamera.PitchLimitMin = (float)CameraUtility.GetValidPitchAngle(MathUtils.Instance.Lerp(LastCamera.PitchLimitMin, DesiredCamera.PitchLimitMin, currentValue), isMinValue: true);
-		CurrentCamera.PitchLimitMax = (float)CameraUtility.GetValidPitchAngle(MathUtils.Instance.Lerp(LastCamera.PitchLimitMax, DesiredCamera.PitchLimitMax, currentValue), isMinValue: false);
-		CurrentCamera.LookDownOffsetZ = MathUtils.Instance.Lerp(LastCamera.LookDownOffsetZ, DesiredCamera.LookDownOffsetZ, currentValue);
-		CurrentCamera.LookUpOffsetZ = MathUtils.Instance.Lerp(LastCamera.LookUpOffsetZ, DesiredCamera.LookUpOffsetZ, currentValue);
-		CurrentCamera.WorldYawMin = MathUtils.Instance.Lerp(LastCamera.WorldYawMin, DesiredCamera.WorldYawMin, currentValue);
-		CurrentCamera.WorldYawMax = MathUtils.Instance.Lerp(LastCamera.WorldYawMax, DesiredCamera.WorldYawMax, currentValue);
+		float fadeAlpha = GetFadeAlpha();
+		CurrentCamera.YawLimitMin = MathUtils.Instance.Lerp(LastCamera.YawLimitMin, DesiredCamera.YawLimitMin, fadeAlpha);
+		CurrentCamera.YawLimitMax = MathUtils.Instance.Lerp(LastCamera.YawLimitMax, DesiredCamera.YawLimitMax, fadeAlpha);
+		CurrentCamera.PitchLimitMin = (float)CameraUtility.GetValidPitchAngle(MathUtils.Instance.Lerp(LastCamera.PitchLimitMin, DesiredCamera.PitchLimitMin, fadeAlpha), isMinValue: true);
+		CurrentCamera.PitchLimitMax = (float)CameraUtility.GetValidPitchAngle(MathUtils.Instance.Lerp(LastCamera.PitchLimitMax, DesiredCamera.PitchLimitMax, fadeAlpha), isMinValue: false);
+		CurrentCamera.LookDownOffsetZ = MathUtils.Instance.Lerp(LastCamera.LookDownOffsetZ, DesiredCamera.LookDownOffsetZ, fadeAlpha);
+		CurrentCamera.LookUpOffsetZ = MathUtils.Instance.Lerp(LastCamera.LookUpOffsetZ, DesiredCamera.LookUpOffsetZ, fadeAlpha);
+		CurrentCamera.WorldYawMin = MathUtils.Instance.Lerp(LastCamera.WorldYawMin, DesiredCamera.WorldYawMin, fadeAlpha);
+		CurrentCamera.WorldYawMax = MathUtils.Instance.Lerp(LastCamera.WorldYawMax, DesiredCamera.WorldYawMax, fadeAlpha);
 		float num = (LastCamera.WorldRollMin + LastCamera.WorldRollMax) * 0.5f;
 		float num2 = (LastCamera.WorldRollMax - LastCamera.WorldRollMin) * 0.5f;
 		float num3 = (DesiredCamera.WorldRollMin + DesiredCamera.WorldRollMax) * 0.5f;
 		float num4 = (DesiredCamera.WorldRollMax - DesiredCamera.WorldRollMin) * 0.5f;
 		float num5 = MathUtils.Instance.WrapAngle(num3 - num);
-		float num6 = num + num5 * currentValue;
-		float num7 = MathUtils.Instance.Lerp(num2, num4, currentValue);
+		float num6 = num + num5 * fadeAlpha;
+		float num7 = MathUtils.Instance.Lerp(num2, num4, fadeAlpha);
 		CurrentCamera.WorldRollMin = num6 - num7;
 		CurrentCamera.WorldRollMax = num6 + num7;
-		CurrentCamera.CameraOffsetFloatUpMin = MathUtils.Instance.Lerp(LastCamera.CameraOffsetFloatUpMin, DesiredCamera.CameraOffsetFloatUpMin, currentValue);
-		CurrentCamera.CameraOffsetFloatUpMax = MathUtils.Instance.Lerp(LastCamera.CameraOffsetFloatUpMax, DesiredCamera.CameraOffsetFloatUpMax, currentValue);
+		CurrentCamera.CameraOffsetFloatUpMin = MathUtils.Instance.Lerp(LastCamera.CameraOffsetFloatUpMin, DesiredCamera.CameraOffsetFloatUpMin, fadeAlpha);
+		CurrentCamera.CameraOffsetFloatUpMax = MathUtils.Instance.Lerp(LastCamera.CameraOffsetFloatUpMax, DesiredCamera.CameraOffsetFloatUpMax, fadeAlpha);
 		float num8 = MathUtils.Instance.RangeClamp(TempArmLength, CameraOffsetFloatUpArmLengthMin, CameraOffsetFloatUpArmLengthMax, 0f, 1f);
-		CurrentFloatUpHeightRatio = MathUtils.Instance.Lerp(StartFloatUpHeightRatio, num8, currentValue);
+		CurrentFloatUpHeightRatio = MathUtils.Instance.Lerp(StartFloatUpHeightRatio, num8, fadeAlpha);
 		if (FadeArmOffset)
 		{
-			Vector.Lerp(LastCamera.ArmOffset, DesiredCamera.ArmOffset, (double)currentValue, CurrentCamera.ArmOffset);
+			Vector.Lerp(LastCamera.ArmOffset, DesiredCamera.ArmOffset, (double)fadeAlpha, CurrentCamera.ArmOffset);
 		}
 		else
 		{
@@ -3005,7 +3295,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 		if (FadeCameraOffset)
 		{
-			Vector.Lerp(LastCamera.CameraOffset, DesiredCamera.CameraOffset, (double)currentValue, CurrentCamera.CameraOffset);
+			Vector.Lerp(LastCamera.CameraOffset, DesiredCamera.CameraOffset, (double)fadeAlpha, CurrentCamera.CameraOffset);
 		}
 		else
 		{
@@ -3014,16 +3304,17 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 		CurrentCamera.ArmRotation.DeepCopy(DesiredCamera.ArmRotation);
 		CurrentCamera.EnableDynamicFov = DesiredCamera.EnableDynamicFov;
-		CurrentCamera.DynamicFovMin = MathUtils.Instance.Lerp(LastCamera.DynamicFovMin, DesiredCamera.DynamicFovMin, currentValue);
-		CurrentCamera.DynamicFovMax = MathUtils.Instance.Lerp(LastCamera.DynamicFovMax, DesiredCamera.DynamicFovMax, currentValue);
-		CurrentCamera.DynamicFovParamMax = MathUtils.Instance.Lerp(LastCamera.DynamicFovParamMin, DesiredCamera.DynamicFovParamMax, currentValue);
-		CurrentCamera.DynamicFovLerpSpeed = MathUtils.Instance.Lerp(LastCamera.DynamicFovLerpSpeed, DesiredCamera.DynamicFovLerpSpeed, currentValue);
-		CurrentCamera.CharAddArmLength = MathUtils.Instance.Lerp(LastCamera.CharAddArmLength, DesiredCamera.CharAddArmLength, currentValue);
-		CurrentCamera.CharAddZ = MathUtils.Instance.Lerp(LastCamera.CharAddZ, DesiredCamera.CharAddZ, currentValue);
+		CurrentCamera.DynamicFovMin = MathUtils.Instance.Lerp(LastCamera.DynamicFovMin, DesiredCamera.DynamicFovMin, fadeAlpha);
+		CurrentCamera.DynamicFovMax = MathUtils.Instance.Lerp(LastCamera.DynamicFovMax, DesiredCamera.DynamicFovMax, fadeAlpha);
+		CurrentCamera.DynamicFovParamMin = MathUtils.Instance.Lerp(LastCamera.DynamicFovParamMin, DesiredCamera.DynamicFovParamMin, fadeAlpha);
+		CurrentCamera.DynamicFovParamMax = MathUtils.Instance.Lerp(LastCamera.DynamicFovParamMax, DesiredCamera.DynamicFovParamMax, fadeAlpha);
+		CurrentCamera.DynamicFovLerpSpeed = MathUtils.Instance.Lerp(LastCamera.DynamicFovLerpSpeed, DesiredCamera.DynamicFovLerpSpeed, fadeAlpha);
+		CurrentCamera.CharAddArmLength = MathUtils.Instance.Lerp(LastCamera.CharAddArmLength, DesiredCamera.CharAddArmLength, fadeAlpha);
+		CurrentCamera.CharAddZ = MathUtils.Instance.Lerp(LastCamera.CharAddZ, DesiredCamera.CharAddZ, fadeAlpha);
 		if (FadeFov && !IsModifiedFov)
 		{
 			float num9 = (LastCamera.EnableDynamicFov ? LastCamera.DynamicFov : LastCamera.Fov);
-			CurrentCamera.Fov = MathUtils.Instance.Lerp(num9, DesiredCamera.Fov, currentValue);
+			CurrentCamera.Fov = MathUtils.Instance.Lerp(num9, DesiredCamera.Fov, fadeAlpha);
 		}
 		else
 		{
@@ -3043,9 +3334,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_033c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0342: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0351: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0357: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsCharacterValid)
 		{
 			Log.Instance.Error((ELogModule)29, (ELogAuthor)23, "Character 不存在", default(ReadOnlySpan<(string, object)>));
@@ -3084,7 +3375,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 		TempQuat.RotateVector(TempVector, CacheCameraVector);
 		TempDesireLocation.AdditionEqual(CacheCameraVector);
-		CameraLocation.DeepCopy(CameraCollision.CheckCollision(PlayerLocation, TempDesireLocation, deltaTime));
+		CameraLocation.DeepCopy(CameraCollision.IsViewOverridden ? TempDesireLocation : CameraCollision.CheckCollision(PlayerLocation, TempDesireLocation, deltaTime));
 		SetRotationInternal(Rotator.op_Implicit(armRotation));
 		if (CameraLocation.ContainsNaN())
 		{
@@ -3216,8 +3507,80 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		return true;
 	}
 
+	private void UpdateHorizonRoll(float deltaTime)
+	{
+		int num = 4;
+		if ((SuppressClearRollFlags & ~num) != 0)
+		{
+			HorizonRoll = 0f;
+			ClearSuppressClearRoll(ESuppressClearRollFlag.OffsetSoftAreaRollFix);
+			return;
+		}
+		bool num2 = CameraZoneMode == EFightCameraZoneMode.Character && SoftZoneRollMax > 0f && SoftZoneRollAngularSpeed > 0f && IsFollowing;
+		float horizonRoll = HorizonRoll;
+		float num3 = Math.Max(deltaTime, 0f);
+		if (!num2)
+		{
+			if (MathUtils.Instance.IsNearlyZero((double)horizonRoll, (double?)0.0001))
+			{
+				horizonRoll = 0f;
+			}
+			else
+			{
+				float num4 = 1f;
+				if (Fading && FadeDuration > 0f && FadeElapse < FadeDuration)
+				{
+					float num5 = MathUtils.Instance.Clamp((FadeElapse - num3) / FadeDuration, 0f, 1f);
+					float num6 = MathUtils.Instance.Clamp(FadeElapse / FadeDuration, 0f, 1f);
+					float num7 = MathUtils.Instance.Clamp(FadeCurve.GetCurrentValue(num5), 0f, 1f);
+					float num8 = MathUtils.Instance.Clamp(FadeCurve.GetCurrentValue(num6), 0f, 1f);
+					float num9 = 1f - num7;
+					num4 = (((double)num9 <= 0.0001) ? 1f : MathUtils.Instance.Clamp((num8 - num7) / num9, 0f, 1f));
+				}
+				horizonRoll = MathUtils.Instance.Lerp(horizonRoll, 0f, num4);
+				if (MathUtils.Instance.IsNearlyZero((double)horizonRoll, (double?)0.0001))
+				{
+					horizonRoll = 0f;
+				}
+			}
+			HorizonRoll = horizonRoll;
+			CameraUtility.SetRollInGravity(DesiredCamera.ArmRotation, horizonRoll, DesiredCamera.ArmRotation);
+			if (horizonRoll == 0f)
+			{
+				ClearSuppressClearRoll(ESuppressClearRollFlag.OffsetSoftAreaRollFix);
+			}
+			else
+			{
+				SetSuppressClearRoll(ESuppressClearRollFlag.OffsetSoftAreaRollFix);
+			}
+		}
+		else
+		{
+			float horizonRollTarget = GetHorizonRollTarget(ArmLocationDelta.Y);
+			float num10 = SoftZoneRollAngularSpeed * num3;
+			horizonRoll += MathUtils.Instance.Clamp(horizonRollTarget - horizonRoll, 0f - num10, num10);
+			if (MathUtils.Instance.IsNearlyZero((double)horizonRoll, (double?)0.0001))
+			{
+				horizonRoll = 0f;
+			}
+			HorizonRoll = horizonRoll;
+			CameraUtility.SetRollInGravity(DesiredCamera.ArmRotation, horizonRoll, DesiredCamera.ArmRotation);
+			SetSuppressClearRoll(ESuppressClearRollFlag.OffsetSoftAreaRollFix);
+		}
+	}
+
+	private float GetHorizonRollTarget(double centerOffsetRight)
+	{
+		float num = ((centerOffsetRight > 0.0) ? CurrentArmCenterRightEdgeMax : (0f - CurrentArmCenterRightEdgeMin));
+		float num2 = ((centerOffsetRight > 0.0) ? CurrentArmCenterRightDeadZoneMax : (0f - CurrentArmCenterRightDeadZoneMin));
+		num2 = MathUtils.Instance.Clamp(num2, 0f, Math.Max(num, 0f));
+		float num3 = num - num2;
+		return (float)(((num3 > 0f) ? ((double)Math.Sign(centerOffsetRight) * MathUtils.Instance.Clamp((Math.Abs(centerOffsetRight) - (double)num2) / (double)num3, 0.0, 1.0)) : 0.0) * (double)SoftZoneRollMax);
+	}
+
 	private void UpdateRoll(float deltaTime)
 	{
+		UpdateHorizonRoll(deltaTime);
 		if (ShouldClearRoll)
 		{
 			CameraUtility.SetRollInGravity(DesiredCamera.ArmRotation, 0.0, DesiredCamera.ArmRotation);
@@ -3235,7 +3598,16 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		{
 			rollInGravity = MathUtils.Instance.WrapAngle(rollInGravity);
 		}
+		if ((SuppressClearRollFlags & 4) != 0)
+		{
+			HorizonRoll = rollInGravity;
+		}
 		CameraUtility.SetRollInGravity(DesiredCamera.ArmRotation, rollInGravity, DesiredCamera.ArmRotation);
+	}
+
+	[Conditional("DEBUG")]
+	private void DrawPositionZone(Vector origin, Rotator rotation, Vector minimum, Vector maximum, FLinearColor color)
+	{
 	}
 
 	[Conditional("DEBUG")]
@@ -3295,8 +3667,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	private void UpdateTarget()
 	{
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsCharacterValid)
 		{
 			return;
@@ -3308,6 +3680,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			ECameraSpecificLockType type = cameraSpecificLockTarget.Type;
 			IsSpecificLockTarget = true;
 			SpecificLockTargetType = type;
+			SpecificLockTargetGroup = cameraSpecificLockTarget.Group;
+			IsSpecificEnableSoftLock = cameraSpecificLockTarget.EnableSoftLock;
 			if (type == ECameraSpecificLockType.Entity)
 			{
 				TargetEntity = CharacterModel.Instance.GetHandle((cameraSpecificLockTarget as CameraSpecificLockEntity).EntityId);
@@ -3445,18 +3819,19 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 	private void UpdateCameraQuaternion()
 	{
 		Vector val = ((!IsInNormalGravityMode()) ? GravityUp : Vector.UpVectorProxy);
-		if (!CacheWorldUp.Equals(val, 9.999999747378752E-05) || !CacheCameraForward.Equals(CameraForward, 9.999999747378752E-05))
+		double num = CameraForward.DotProduct(val);
+		if (!(Math.Abs(num) <= 0.9999) || !CacheWorldUp.Equals(val, 9.999999747378752E-05) || !CacheCameraForward.Equals(CameraForward, 9.999999747378752E-05))
 		{
 			CacheWorldUp.DeepCopy(val);
 			CacheCameraForward.DeepCopy(CameraForward);
 			TempVector.DeepCopy(CameraForward);
-			double num = TempVector.DotProduct(val);
-			if (num > 0.9999)
+			double num2 = num;
+			if (num2 > 0.9999)
 			{
 				CameraRotation.Quaternion(TempQuat);
 				TempQuat.RotateVector(Vector.DownVectorProxy, TempVector);
 			}
-			else if (0.0 - num > 0.9999)
+			else if (0.0 - num2 > 0.9999)
 			{
 				CameraRotation.Quaternion(TempQuat);
 				TempQuat.RotateVector(Vector.UpVectorProxy, TempVector);
@@ -3476,8 +3851,36 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		if (!UpdateVehicleRotator())
 		{
 			PlayerRotator.FromUeRotator(Character.CharacterActorComponent.ActorRotationProxy);
+			UpdateMechaRotator();
 		}
 		CameraUtility.GetRotatorInGravity(PlayerRotator, PlayerRotatorInGravity);
+	}
+
+	private void UpdateMechaRotator()
+	{
+		if (CameraZoneMode != EFightCameraZoneMode.Character)
+		{
+			return;
+		}
+		WorldEntity worldEntity = CharacterEntityHandle?.Entity;
+		if (worldEntity == null || ((Entity)worldEntity).GetComponent<CreatureDataComponent>()?.IsMecha() != true)
+		{
+			return;
+		}
+		CharacterUnifiedStateComponent component = ((Entity)worldEntity).GetComponent<CharacterUnifiedStateComponent>();
+		if (component != null && component.MoveState == ECharMoveState.MechJetFlight)
+		{
+			CharacterJetFlightComponent component2 = ((Entity)worldEntity).GetComponent<CharacterJetFlightComponent>();
+			if (component2 != null && ((EntityComponent)component2).Valid)
+			{
+				GravityUtils.Instance.GetBaseQuatInGravityForActor(Character.CharacterActorComponent, TempQuat2);
+				TempQuat2.Inverse(TempQuatInverse);
+				GravityUtils.Instance.GetRotatorInGravity(PlayerRotator, TempQuatInverse, TempRotator);
+				TempRotator.Pitch = component2.CurrentPitch;
+				TempRotator.Roll = 0f;
+				GravityUtils.Instance.GetRotatorInNormal(TempRotator, TempQuat2, PlayerRotator);
+			}
+		}
 	}
 
 	protected void RefreshPlayerLocation(float deltaTime)
@@ -3619,6 +4022,24 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			}
 		}
 		outRotator.DeepCopy(PlayerRotator);
+	}
+
+	public bool TryGetCameraZoneInput(Vector outVector, Vector? sourceInput = null)
+	{
+		if (IsInMechaAirPassage)
+		{
+			outVector.Reset();
+			return false;
+		}
+		if (sourceInput == null)
+		{
+			GetCameraTargetInput(outVector);
+		}
+		else
+		{
+			outVector.DeepCopy(sourceInput);
+		}
+		return true;
 	}
 
 	public void GetCameraTargetInput(Vector outVector)
@@ -3891,26 +4312,28 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		if (num2.HasValue && CameraModel.DitherEntityGroups.Has((long)(int)num2.Value))
 		{
 			BaseTagComponent? characterTagComponentInternal2 = CharacterTagComponentInternal;
-			if (characterTagComponentInternal2 != null && characterTagComponentInternal2.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.第一人称"]))
+			if (characterTagComponentInternal2 != null && !characterTagComponentInternal2.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.第一人称"]))
 			{
 				return;
 			}
 		}
 		GetPlayerLocation(PlayerLocationForDither);
-		double num3 = Vector.DistSquared(PlayerLocationForDither, CameraLocation);
+		Vector val = CameraCollision?.ViewOverrideLocation ?? CameraLocation;
+		double num3 = Vector.DistSquared(PlayerLocationForDither, val);
 		double num4 = 0.01;
-		float val = 1f;
+		float val2 = 1f;
 		if (num3 < (double)StartHideDistSquared)
 		{
-			val = (float)MathUtils.Instance.RangeClamp(Math.Sqrt(num3), (double)StartHideDistance, (double)CompleteHideDistance, (double)StartDitherValue, num4);
+			val2 = (float)MathUtils.Instance.RangeClamp(Math.Sqrt(num3), (double)StartHideDistance, (double)CompleteHideDistance, (double)StartDitherValue, num4);
 		}
 		float cameraPitchInGravity = GetCameraPitchInGravity();
-		float val2 = 1f;
-		if (cameraPitchInGravity > StartHidePitch)
+		float val3 = 1f;
+		CameraCollision? cameraCollision = CameraCollision;
+		if ((cameraCollision == null || !cameraCollision.IsViewOverridden) && cameraPitchInGravity > StartHidePitch)
 		{
-			val2 = (float)MathUtils.Instance.RangeClamp((double)cameraPitchInGravity, (double)StartHidePitch, (double)CompleteHidePitch, (double)StartDitherValue, num4);
+			val3 = (float)MathUtils.Instance.RangeClamp((double)cameraPitchInGravity, (double)StartHidePitch, (double)CompleteHidePitch, (double)StartDitherValue, num4);
 		}
-		float dither = Math.Min(val, val2);
+		float dither = Math.Min(val2, val3);
 		Character.SetDitherEffect(dither, ECharacterDitherType.Fight);
 	}
 
@@ -3997,6 +4420,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			CameraQuatInverse.RotateVector(PlayerLocation, TempVector2);
 			TempVector3.AdditionEqual(TempVector2);
 			CameraQuat.RotateVector(TempVector3, TmpArmLocation);
+			CameraQuat.RotateVector(CustomArmOffset, LastCustomArmWorldOffset);
 			CurrentCamera.ArmLocation.DeepCopy(TmpArmLocation);
 			CameraCollision.SetCameraBlendPauseType(ECameraBlendPauseType.ForOneFrame);
 		}
@@ -4005,6 +4429,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			GetPlayerLocation(PlayerLocation);
 			CurrentCamera.ArmLocation.DeepCopy(PlayerLocation);
 			TmpArmLocation.DeepCopy(PlayerLocation);
+			CustomArmOffset.Reset();
+			FadeStartCustomArmOffset.Reset();
+			LastCustomArmWorldOffset.Reset();
 			CameraInputController.ResetCameraInput();
 			CameraCollision.ResetBlendData();
 		}
@@ -4109,6 +4536,56 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 	}
 
+	public bool EnterDynamicCamera(int startSplineId, float blendInTime)
+	{
+		DynamicCamera currentGameplay = CameraSpecialGameplayController.GetCurrentGameplay<DynamicCamera>();
+		CameraRouteGraph cameraRouteGraph = DynamicCamera.BuildRouteGraph(startSplineId, ((ObjectBase)((EntityComponent)this).Entity).Id);
+		if (!cameraRouteGraph.IsValid)
+		{
+			DynamicCamera.ReleaseRouteSplines(cameraRouteGraph, currentGameplay?.RouteGraph);
+			return false;
+		}
+		bool flag = currentGameplay == null;
+		if (flag)
+		{
+			CameraSpecialGameplayController.EnterSpecialGameplayController(5, blendInTime, (EViewTargetBlendFunction)0);
+			currentGameplay = CameraSpecialGameplayController.GetCurrentGameplay<DynamicCamera>();
+		}
+		if (currentGameplay != null && currentGameplay.StartRoute(cameraRouteGraph))
+		{
+			return true;
+		}
+		DynamicCamera.ReleaseRouteSplines(cameraRouteGraph, currentGameplay?.RouteGraph);
+		if (flag)
+		{
+			CameraSpecialGameplayController.ExitSpecialGameplayController();
+		}
+		return false;
+	}
+
+	public void ExitDynamicCamera(float blendOutTime)
+	{
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		if (IsInDynamicCamera())
+		{
+			ACameraActor cameraActor = CameraSpecialGameplayController.CameraActor;
+			if (cameraActor != null && ((UnrealObject)cameraActor).IsValid())
+			{
+				FRotator val = ((AActor)cameraActor).K2_GetActorRotation();
+				SetRotation(new FRotator(CameraRotation.Pitch, val.Yaw, CameraRotation.Roll));
+			}
+			CameraSpecialGameplayController.ExitSpecialGameplayController(blendOutTime, useLastCameraCache: true);
+		}
+	}
+
+	public bool IsInDynamicCamera()
+	{
+		return CameraSpecialGameplayController.CheckIsInSpecialGameplay(5);
+	}
+
 	public void SetOverrideLocation(Vector location)
 	{
 		OverrideLocation.DeepCopy(location);
@@ -4132,10 +4609,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		LockTargetCameraHandle = CameraModel?.EnableCameraSpecificLockEntity(entityId, priority, ECameraSpecificLockGroup.LevelEvent);
 	}
 
-	public void EnterLockTargetCameraByLocation(Vector location, int priority)
+	public void EnterLockTargetCameraByLocation(Vector location, int priority, bool IsEnableSoftLock = true)
 	{
 		ExitLockTargetCamera();
-		LockTargetCameraHandle = CameraModel?.EnableCameraSpecificLockLocation(location, priority, ECameraSpecificLockGroup.LevelEvent);
+		LockTargetCameraHandle = CameraModel?.EnableCameraSpecificLockLocation(location, priority, ECameraSpecificLockGroup.LevelEvent, IsEnableSoftLock);
 	}
 
 	public void ExitLockTargetCamera()
@@ -4578,6 +5055,51 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 	}
 
+	public bool IsInDivingState()
+	{
+		EntityHandle? characterEntityHandle = CharacterEntityHandle;
+		object obj;
+		if (characterEntityHandle == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = characterEntityHandle.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<CharacterDivingComponent>() : null);
+		}
+		return ((CharacterDivingComponent)obj)?.IsDivingMode() ?? false;
+	}
+
+	public Vector GetDivingDirection()
+	{
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		EntityHandle? characterEntityHandle = CharacterEntityHandle;
+		object obj;
+		if (characterEntityHandle == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			WorldEntity? entity = characterEntityHandle.Entity;
+			obj = ((entity != null) ? ((Entity)entity).GetComponent<CharacterDivingComponent>() : null);
+		}
+		CharacterDivingComponent characterDivingComponent = (CharacterDivingComponent)obj;
+		if (characterDivingComponent == null)
+		{
+			return Vector.ZeroVectorProxy;
+		}
+		Vector tempVector = TempVector;
+		FVector divingInput = characterDivingComponent.GetDivingInput();
+		FVectorDouble val = FVectorDouble.op_Implicit(ref divingInput);
+		tempVector.DeepCopy(ref val);
+		return TempVector;
+	}
+
 	private void UpdateHideHeadState()
 	{
 		CameraModel.SetHideHeadEnabled(CharacterTagComponentInternal?.HasTag(HideHeadTag) ?? false, EHideHeadEnum.Tag);
@@ -4704,7 +5226,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		EntityHandle? characterEntityHandle = CharacterEntityHandle;
 		if (characterEntityHandle != null && characterEntityHandle.Valid)
 		{
-			EventSystem.Instance.RemoveWithTarget((object)CharacterEntityHandle.Entity, EEventName.CharOnUnifiedMoveStateChanged, (Delegate)new Action<ECharMoveState, ECharMoveState>(OnMoveStateChanged));
+			EventSystem.Instance.RemoveWithTarget<ECharMoveState, ECharMoveState>(CharacterEntityHandle.Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChanged);
 		}
 		BaseTagComponent? characterTagComponentInternal = CharacterTagComponentInternal;
 		if (characterTagComponentInternal != null && ((EntityComponent)characterTagComponentInternal).Valid)
@@ -4840,8 +5362,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public virtual bool TryGetMember(string key, out object value)
 	{
-		//IL_34a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_3492: Unknown result type (might be due to invalid IL or missing references)
+		//IL_3bf2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_3a53: Unknown result type (might be due to invalid IL or missing references)
+		//IL_3a44: Unknown result type (might be due to invalid IL or missing references)
 		switch (key)
 		{
 		case "CameraModel":
@@ -4897,6 +5420,15 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			return true;
 		case "CollisionAdditionalHeightInWater":
 			value = CollisionAdditionalHeightInWater;
+			return true;
+		case "WaterEntryDuration":
+			value = WaterEntryDuration;
+			return true;
+		case "WaterExitDuration":
+			value = WaterExitDuration;
+			return true;
+		case "WaterExitPitch":
+			value = WaterExitPitch;
 			return true;
 		case "DefaultPitchHorizontalOffset":
 			value = DefaultPitchHorizontalOffset;
@@ -5009,6 +5541,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "ArmCenterUpEdgeMax":
 			value = ArmCenterUpEdgeMax;
 			return true;
+		case "ArmCenterUpDeadZoneMin":
+			value = ArmCenterUpDeadZoneMin;
+			return true;
+		case "ArmCenterUpDeadZoneMax":
+			value = ArmCenterUpDeadZoneMax;
+			return true;
 		case "ArmCenterUpCurve":
 			value = ArmCenterUpCurve;
 			return true;
@@ -5030,6 +5568,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "ArmCenterForwardEdgeMax":
 			value = ArmCenterForwardEdgeMax;
 			return true;
+		case "ArmCenterForwardDeadZoneMin":
+			value = ArmCenterForwardDeadZoneMin;
+			return true;
+		case "ArmCenterForwardDeadZoneMax":
+			value = ArmCenterForwardDeadZoneMax;
+			return true;
 		case "ArmCenterForwardCurve":
 			value = ArmCenterForwardCurve;
 			return true;
@@ -5050,6 +5594,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			return true;
 		case "ArmCenterRightEdgeMax":
 			value = ArmCenterRightEdgeMax;
+			return true;
+		case "ArmCenterRightDeadZoneMin":
+			value = ArmCenterRightDeadZoneMin;
+			return true;
+		case "ArmCenterRightDeadZoneMax":
+			value = ArmCenterRightDeadZoneMax;
 			return true;
 		case "ArmCenterRightCurve":
 			value = ArmCenterRightCurve;
@@ -5107,6 +5657,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			return true;
 		case "CameraZoneMode":
 			value = CameraZoneMode;
+			return true;
+		case "CustomArmOffsetLerpSpeed":
+			value = CustomArmOffsetLerpSpeed;
+			return true;
+		case "CustomArmOffsetUpDownLimitMax":
+			value = CustomArmOffsetUpDownLimitMax;
+			return true;
+		case "CustomArmOffsetUpDownLimitMin":
+			value = CustomArmOffsetUpDownLimitMin;
+			return true;
+		case "SoftZoneRollMax":
+			value = SoftZoneRollMax;
+			return true;
+		case "SoftZoneRollAngularSpeed":
+			value = SoftZoneRollAngularSpeed;
 			return true;
 		case "YawZoneSpeedMin":
 			value = YawZoneSpeedMin;
@@ -5246,6 +5811,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CharacterDriveVehicleComponent":
 			value = CharacterDriveVehicleComponent;
 			return true;
+		case "MechaSplineMoveComponent":
+			value = MechaSplineMoveComponent;
+			return true;
 		case "CharacterMoveEnterState":
 			value = CharacterMoveEnterState;
 			return true;
@@ -5260,6 +5828,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			return true;
 		case "SpecificLockTargetType":
 			value = SpecificLockTargetType;
+			return true;
+		case "SpecificLockTargetGroup":
+			value = SpecificLockTargetGroup;
+			return true;
+		case "IsSpecificEnableSoftLock":
+			value = IsSpecificEnableSoftLock;
 			return true;
 		case "LockTargetCameraHandle":
 			value = LockTargetCameraHandle;
@@ -5293,6 +5867,15 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			return true;
 		case "ArmLocationFadeElapseTime":
 			value = ArmLocationFadeElapseTime;
+			return true;
+		case "ArmLocationFadeCurve":
+			value = ArmLocationFadeCurve;
+			return true;
+		case "TempArmLocationLerp":
+			value = TempArmLocationLerp;
+			return true;
+		case "TempArmLocationLerpProxy":
+			value = TempArmLocationLerpProxy;
 			return true;
 		case "VehicleEntityHandle":
 			value = VehicleEntityHandle;
@@ -5480,6 +6063,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CameraSpecialGameplayController":
 			value = CameraSpecialGameplayController;
 			return true;
+		case "CameraDiveController":
+			value = CameraDiveController;
+			return true;
 		case "CameraControllerUpdateList":
 			value = CameraControllerUpdateList;
 			return true;
@@ -5525,6 +6111,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "ShouldClearRoll":
 			value = ShouldClearRoll;
 			return true;
+		case "HorizonRoll":
+			value = HorizonRoll;
+			return true;
 		case "FloatUpHeight":
 			value = FloatUpHeight;
 			return true;
@@ -5548,6 +6137,18 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			return true;
 		case "ArmLocationDelta":
 			value = ArmLocationDelta;
+			return true;
+		case "CustomArmOffset":
+			value = CustomArmOffset;
+			return true;
+		case "CustomArmOffsetTarget":
+			value = CustomArmOffsetTarget;
+			return true;
+		case "FadeStartCustomArmOffset":
+			value = FadeStartCustomArmOffset;
+			return true;
+		case "LastCustomArmWorldOffset":
+			value = LastCustomArmWorldOffset;
 			return true;
 		case "TempVector":
 			value = TempVector;
@@ -5666,6 +6267,42 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CurrentArmCenterUpEdgeMax":
 			value = CurrentArmCenterUpEdgeMax;
 			return true;
+		case "CurrentArmCenterForwardDeadZoneMin":
+			value = CurrentArmCenterForwardDeadZoneMin;
+			return true;
+		case "CurrentArmCenterForwardDeadZoneMax":
+			value = CurrentArmCenterForwardDeadZoneMax;
+			return true;
+		case "CurrentArmCenterRightDeadZoneMin":
+			value = CurrentArmCenterRightDeadZoneMin;
+			return true;
+		case "CurrentArmCenterRightDeadZoneMax":
+			value = CurrentArmCenterRightDeadZoneMax;
+			return true;
+		case "CurrentArmCenterUpDeadZoneMin":
+			value = CurrentArmCenterUpDeadZoneMin;
+			return true;
+		case "CurrentArmCenterUpDeadZoneMax":
+			value = CurrentArmCenterUpDeadZoneMax;
+			return true;
+		case "ArmCenterForwardSoftZoneOffsetTransitionSpeed":
+			value = ArmCenterForwardSoftZoneOffsetTransitionSpeed;
+			return true;
+		case "ArmCenterForwardDeadZoneOffsetTransitionSpeed":
+			value = ArmCenterForwardDeadZoneOffsetTransitionSpeed;
+			return true;
+		case "ArmCenterUpSoftZoneOffsetTransitionSpeed":
+			value = ArmCenterUpSoftZoneOffsetTransitionSpeed;
+			return true;
+		case "ArmCenterUpDeadZoneOffsetTransitionSpeed":
+			value = ArmCenterUpDeadZoneOffsetTransitionSpeed;
+			return true;
+		case "ArmCenterRightSoftZoneOffsetTransitionSpeed":
+			value = ArmCenterRightSoftZoneOffsetTransitionSpeed;
+			return true;
+		case "ArmCenterRightDeadZoneOffsetTransitionSpeed":
+			value = ArmCenterRightDeadZoneOffsetTransitionSpeed;
+			return true;
 		case "DefaultLandscapeLodScaleFactor":
 			value = DefaultLandscapeLodScaleFactor;
 			return true;
@@ -5774,6 +6411,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "TempOffset":
 			value = TempOffset;
 			return true;
+		case "IsInMechaAirPassage":
+			value = IsInMechaAirPassage;
+			return true;
 		default:
 			value = null;
 			return false;
@@ -5782,1466 +6422,80 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 
 	public virtual void SetMember(string key, object value)
 	{
-		//IL_57cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_57d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a2b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a35: Expected Obj, but got Unknown
-		//IL_5a79: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a83: Expected Obj, but got Unknown
-		//IL_3700: Unknown result type (might be due to invalid IL or missing references)
-		//IL_370a: Expected Obj, but got Unknown
-		//IL_5a6c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a76: Expected Obj, but got Unknown
-		//IL_57dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_57e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_697d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_6987: Expected Obj, but got Unknown
-		//IL_5c93: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5c9d: Expected Obj, but got Unknown
-		//IL_698a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_6994: Expected Obj, but got Unknown
-		//IL_5a1e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a28: Expected Obj, but got Unknown
-		//IL_6970: Unknown result type (might be due to invalid IL or missing references)
-		//IL_697a: Expected Obj, but got Unknown
-		//IL_5a5f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a69: Expected Obj, but got Unknown
-		//IL_5fbe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5fc8: Expected Obj, but got Unknown
-		//IL_5a52: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a5c: Expected Obj, but got Unknown
-		//IL_5698: Unknown result type (might be due to invalid IL or missing references)
-		//IL_56a2: Expected Obj, but got Unknown
-		//IL_620c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_6216: Expected Obj, but got Unknown
-		//IL_69cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_69d5: Expected Obj, but got Unknown
-		//IL_4349: Unknown result type (might be due to invalid IL or missing references)
-		//IL_4353: Expected Obj, but got Unknown
-		//IL_3cd6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_3ce0: Expected Obj, but got Unknown
-		//IL_39cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_39d5: Expected Obj, but got Unknown
-		//IL_40e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_40f2: Expected Obj, but got Unknown
-		//IL_6240: Unknown result type (might be due to invalid IL or missing references)
-		//IL_624a: Expected Obj, but got Unknown
-		//IL_6226: Unknown result type (might be due to invalid IL or missing references)
-		//IL_6230: Expected Obj, but got Unknown
-		//IL_6997: Unknown result type (might be due to invalid IL or missing references)
-		//IL_69a1: Expected Obj, but got Unknown
-		//IL_61ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_6209: Expected Obj, but got Unknown
-		//IL_69be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_69c8: Expected Obj, but got Unknown
-		//IL_5a38: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a42: Expected Obj, but got Unknown
-		//IL_5a45: Unknown result type (might be due to invalid IL or missing references)
-		//IL_5a4f: Expected Obj, but got Unknown
-		//IL_6233: Unknown result type (might be due to invalid IL or missing references)
-		//IL_623d: Expected Obj, but got Unknown
-		//IL_69a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_69ae: Expected Obj, but got Unknown
-		//IL_69b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_69bb: Expected Obj, but got Unknown
+		//IL_707f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_7089: Expected Obj, but got Unknown
+		//IL_46a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_46b1: Expected Obj, but got Unknown
+		//IL_6c50: Unknown result type (might be due to invalid IL or missing references)
+		//IL_6c5a: Expected Obj, but got Unknown
+		//IL_7024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_702e: Expected Obj, but got Unknown
+		//IL_4f69: Unknown result type (might be due to invalid IL or missing references)
+		//IL_4f73: Expected Obj, but got Unknown
+		//IL_7906: Unknown result type (might be due to invalid IL or missing references)
+		//IL_7910: Expected Obj, but got Unknown
+		//IL_78f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_7903: Expected Obj, but got Unknown
+		//IL_78c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_78cf: Expected Obj, but got Unknown
+		//IL_6d87: Unknown result type (might be due to invalid IL or missing references)
+		//IL_6d8c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_78ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_78f6: Expected Obj, but got Unknown
+		//IL_8766: Unknown result type (might be due to invalid IL or missing references)
+		//IL_8770: Expected Obj, but got Unknown
+		//IL_4ab4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_4abe: Expected Obj, but got Unknown
+		//IL_8759: Unknown result type (might be due to invalid IL or missing references)
+		//IL_8763: Expected Obj, but got Unknown
+		//IL_5618: Unknown result type (might be due to invalid IL or missing references)
+		//IL_5622: Expected Obj, but got Unknown
+		//IL_7299: Unknown result type (might be due to invalid IL or missing references)
+		//IL_72a3: Expected Obj, but got Unknown
+		//IL_703e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_7048: Expected Obj, but got Unknown
+		//IL_75d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_75db: Expected Obj, but got Unknown
+		//IL_873f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_8749: Expected Obj, but got Unknown
+		//IL_6faf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_6fb4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_878d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_8797: Expected Obj, but got Unknown
+		//IL_704b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_7055: Expected Obj, but got Unknown
+		//IL_6d94: Unknown result type (might be due to invalid IL or missing references)
+		//IL_6d99: Unknown result type (might be due to invalid IL or missing references)
+		//IL_7031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_703b: Expected Obj, but got Unknown
+		//IL_6fa2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_6fac: Expected Obj, but got Unknown
+		//IL_53b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_53c1: Expected Obj, but got Unknown
+		//IL_78d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_78dc: Expected Obj, but got Unknown
+		//IL_7072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_707c: Expected Obj, but got Unknown
+		//IL_8773: Unknown result type (might be due to invalid IL or missing references)
+		//IL_877d: Expected Obj, but got Unknown
+		//IL_7058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_7062: Expected Obj, but got Unknown
+		//IL_8732: Unknown result type (might be due to invalid IL or missing references)
+		//IL_873c: Expected Obj, but got Unknown
+		//IL_6fbc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_6fc6: Expected Obj, but got Unknown
+		//IL_874c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_8756: Expected Obj, but got Unknown
+		//IL_8780: Unknown result type (might be due to invalid IL or missing references)
+		//IL_878a: Expected Obj, but got Unknown
+		//IL_7065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_706f: Expected Obj, but got Unknown
 		switch (key)
 		{
 		case "CameraModel":
 			CameraModel = (CameraModelInstance)value;
 			break;
 		case "ArmLength":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num529)
-			{
-				cameraTargetLocationBufferTime = (float)num529;
-			}
-			else if (value is float num530)
-			{
-				cameraTargetLocationBufferTime = num530;
-			}
-			else if (value is int num531)
-			{
-				cameraTargetLocationBufferTime = num531;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num532)) ? ((float)value) : ((float)num532));
-			}
-			ArmLength = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmOffsetX":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num501)
-			{
-				cameraTargetLocationBufferTime = (float)num501;
-			}
-			else if (value is float num502)
-			{
-				cameraTargetLocationBufferTime = num502;
-			}
-			else if (value is int num503)
-			{
-				cameraTargetLocationBufferTime = num503;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num504)) ? ((float)value) : ((float)num504));
-			}
-			ArmOffsetX = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmOffsetY":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num141)
-			{
-				cameraTargetLocationBufferTime = (float)num141;
-			}
-			else if (value is float num142)
-			{
-				cameraTargetLocationBufferTime = num142;
-			}
-			else if (value is int num143)
-			{
-				cameraTargetLocationBufferTime = num143;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num144)) ? ((float)value) : ((float)num144));
-			}
-			ArmOffsetY = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmOffsetZ":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num509)
-			{
-				cameraTargetLocationBufferTime = (float)num509;
-			}
-			else if (value is float num510)
-			{
-				cameraTargetLocationBufferTime = num510;
-			}
-			else if (value is int num511)
-			{
-				cameraTargetLocationBufferTime = num511;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num512)) ? ((float)value) : ((float)num512));
-			}
-			ArmOffsetZ = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "MinArmLength":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num277)
-			{
-				cameraTargetLocationBufferTime = (float)num277;
-			}
-			else if (value is float num278)
-			{
-				cameraTargetLocationBufferTime = num278;
-			}
-			else if (value is int num279)
-			{
-				cameraTargetLocationBufferTime = num279;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num280)) ? ((float)value) : ((float)num280));
-			}
-			MinArmLength = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "MaxArmLength":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num517)
-			{
-				cameraTargetLocationBufferTime = (float)num517;
-			}
-			else if (value is float num518)
-			{
-				cameraTargetLocationBufferTime = num518;
-			}
-			else if (value is int num519)
-			{
-				cameraTargetLocationBufferTime = num519;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num520)) ? ((float)value) : ((float)num520));
-			}
-			MaxArmLength = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraOffsetX":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num521)
-			{
-				cameraTargetLocationBufferTime = (float)num521;
-			}
-			else if (value is float num522)
-			{
-				cameraTargetLocationBufferTime = num522;
-			}
-			else if (value is int num523)
-			{
-				cameraTargetLocationBufferTime = num523;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num524)) ? ((float)value) : ((float)num524));
-			}
-			CameraOffsetX = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraOffsetY":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num389)
-			{
-				cameraTargetLocationBufferTime = (float)num389;
-			}
-			else if (value is float num390)
-			{
-				cameraTargetLocationBufferTime = num390;
-			}
-			else if (value is int num391)
-			{
-				cameraTargetLocationBufferTime = num391;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num392)) ? ((float)value) : ((float)num392));
-			}
-			CameraOffsetY = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraOffsetZ":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num409)
-			{
-				cameraTargetLocationBufferTime = (float)num409;
-			}
-			else if (value is float num410)
-			{
-				cameraTargetLocationBufferTime = num410;
-			}
-			else if (value is int num411)
-			{
-				cameraTargetLocationBufferTime = num411;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num412)) ? ((float)value) : ((float)num412));
-			}
-			CameraOffsetZ = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "Fov":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num41)
-			{
-				cameraTargetLocationBufferTime = (float)num41;
-			}
-			else if (value is float num42)
-			{
-				cameraTargetLocationBufferTime = num42;
-			}
-			else if (value is int num43)
-			{
-				cameraTargetLocationBufferTime = num43;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num44)) ? ((float)value) : ((float)num44));
-			}
-			Fov = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraLocationFadeTime":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num205)
-			{
-				cameraTargetLocationBufferTime = (float)num205;
-			}
-			else if (value is float num206)
-			{
-				cameraTargetLocationBufferTime = num206;
-			}
-			else if (value is int num207)
-			{
-				cameraTargetLocationBufferTime = num207;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num208)) ? ((float)value) : ((float)num208));
-			}
-			CameraLocationFadeTime = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CollisionProbeSize":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num109)
-			{
-				cameraTargetLocationBufferTime = (float)num109;
-			}
-			else if (value is float num110)
-			{
-				cameraTargetLocationBufferTime = num110;
-			}
-			else if (value is int num111)
-			{
-				cameraTargetLocationBufferTime = num111;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num112)) ? ((float)value) : ((float)num112));
-			}
-			CollisionProbeSize = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "NearCollisionProbeSize":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num121)
-			{
-				cameraTargetLocationBufferTime = (float)num121;
-			}
-			else if (value is float num122)
-			{
-				cameraTargetLocationBufferTime = num122;
-			}
-			else if (value is int num123)
-			{
-				cameraTargetLocationBufferTime = num123;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num124)) ? ((float)value) : ((float)num124));
-			}
-			NearCollisionProbeSize = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CurrentCollisionSize":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num301)
-			{
-				cameraTargetLocationBufferTime = (float)num301;
-			}
-			else if (value is float num302)
-			{
-				cameraTargetLocationBufferTime = num302;
-			}
-			else if (value is int num303)
-			{
-				cameraTargetLocationBufferTime = num303;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num304)) ? ((float)value) : ((float)num304));
-			}
-			CurrentCollisionSize = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CheckCollisionProbeSize":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num37)
-			{
-				cameraTargetLocationBufferTime = (float)num37;
-			}
-			else if (value is float num38)
-			{
-				cameraTargetLocationBufferTime = num38;
-			}
-			else if (value is int num39)
-			{
-				cameraTargetLocationBufferTime = num39;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num40)) ? ((float)value) : ((float)num40));
-			}
-			CheckCollisionProbeSize = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CheckWidth":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num345)
-			{
-				cameraTargetLocationBufferTime = (float)num345;
-			}
-			else if (value is float num346)
-			{
-				cameraTargetLocationBufferTime = num346;
-			}
-			else if (value is int num347)
-			{
-				cameraTargetLocationBufferTime = num347;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num348)) ? ((float)value) : ((float)num348));
-			}
-			CheckWidth = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CollisionAdditionalHeightInWater":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num21)
-			{
-				cameraTargetLocationBufferTime = (float)num21;
-			}
-			else if (value is float num22)
-			{
-				cameraTargetLocationBufferTime = num22;
-			}
-			else if (value is int num23)
-			{
-				cameraTargetLocationBufferTime = num23;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num24)) ? ((float)value) : ((float)num24));
-			}
-			CollisionAdditionalHeightInWater = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultPitchHorizontalOffset":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num453)
-			{
-				cameraTargetLocationBufferTime = (float)num453;
-			}
-			else if (value is float num454)
-			{
-				cameraTargetLocationBufferTime = num454;
-			}
-			else if (value is int num455)
-			{
-				cameraTargetLocationBufferTime = num455;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num456)) ? ((float)value) : ((float)num456));
-			}
-			DefaultPitchHorizontalOffset = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultPitchVerticalOffset":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num377)
-			{
-				cameraTargetLocationBufferTime = (float)num377;
-			}
-			else if (value is float num378)
-			{
-				cameraTargetLocationBufferTime = num378;
-			}
-			else if (value is int num379)
-			{
-				cameraTargetLocationBufferTime = num379;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num380)) ? ((float)value) : ((float)num380));
-			}
-			DefaultPitchVerticalOffset = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultPitchInRangeMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num241)
-			{
-				cameraTargetLocationBufferTime = (float)num241;
-			}
-			else if (value is float num242)
-			{
-				cameraTargetLocationBufferTime = num242;
-			}
-			else if (value is int num243)
-			{
-				cameraTargetLocationBufferTime = num243;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num244)) ? ((float)value) : ((float)num244));
-			}
-			DefaultPitchInRangeMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultPitchInRangeCenter":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num333)
-			{
-				cameraTargetLocationBufferTime = (float)num333;
-			}
-			else if (value is float num334)
-			{
-				cameraTargetLocationBufferTime = num334;
-			}
-			else if (value is int num335)
-			{
-				cameraTargetLocationBufferTime = num335;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num336)) ? ((float)value) : ((float)num336));
-			}
-			DefaultPitchInRangeCenter = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultPitchInRangeMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num13)
-			{
-				cameraTargetLocationBufferTime = (float)num13;
-			}
-			else if (value is float num14)
-			{
-				cameraTargetLocationBufferTime = num14;
-			}
-			else if (value is int num15)
-			{
-				cameraTargetLocationBufferTime = num15;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num16)) ? ((float)value) : ((float)num16));
-			}
-			DefaultPitchInRangeMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultPitchOutRangeMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num29)
-			{
-				cameraTargetLocationBufferTime = (float)num29;
-			}
-			else if (value is float num30)
-			{
-				cameraTargetLocationBufferTime = num30;
-			}
-			else if (value is int num31)
-			{
-				cameraTargetLocationBufferTime = num31;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num32)) ? ((float)value) : ((float)num32));
-			}
-			DefaultPitchOutRangeMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultPitchOutRangeCenter":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num549)
-			{
-				cameraTargetLocationBufferTime = (float)num549;
-			}
-			else if (value is float num550)
-			{
-				cameraTargetLocationBufferTime = num550;
-			}
-			else if (value is int num551)
-			{
-				cameraTargetLocationBufferTime = num551;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num552)) ? ((float)value) : ((float)num552));
-			}
-			DefaultPitchOutRangeCenter = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultPitchOutRangeMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num281)
-			{
-				cameraTargetLocationBufferTime = (float)num281;
-			}
-			else if (value is float num282)
-			{
-				cameraTargetLocationBufferTime = num282;
-			}
-			else if (value is int num283)
-			{
-				cameraTargetLocationBufferTime = num283;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num284)) ? ((float)value) : ((float)num284));
-			}
-			DefaultPitchOutRangeMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "FloatUpArmLengthMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num153)
-			{
-				cameraTargetLocationBufferTime = (float)num153;
-			}
-			else if (value is float num154)
-			{
-				cameraTargetLocationBufferTime = num154;
-			}
-			else if (value is int num155)
-			{
-				cameraTargetLocationBufferTime = num155;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num156)) ? ((float)value) : ((float)num156));
-			}
-			FloatUpArmLengthMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "FloatUpArmLengthMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num293)
-			{
-				cameraTargetLocationBufferTime = (float)num293;
-			}
-			else if (value is float num294)
-			{
-				cameraTargetLocationBufferTime = num294;
-			}
-			else if (value is int num295)
-			{
-				cameraTargetLocationBufferTime = num295;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num296)) ? ((float)value) : ((float)num296));
-			}
-			FloatUpArmLengthMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraOffsetFloatUpArmLengthMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num533)
-			{
-				cameraTargetLocationBufferTime = (float)num533;
-			}
-			else if (value is float num534)
-			{
-				cameraTargetLocationBufferTime = num534;
-			}
-			else if (value is int num535)
-			{
-				cameraTargetLocationBufferTime = num535;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num536)) ? ((float)value) : ((float)num536));
-			}
-			CameraOffsetFloatUpArmLengthMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraOffsetFloatUpArmLengthMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num349)
-			{
-				cameraTargetLocationBufferTime = (float)num349;
-			}
-			else if (value is float num350)
-			{
-				cameraTargetLocationBufferTime = num350;
-			}
-			else if (value is int num351)
-			{
-				cameraTargetLocationBufferTime = num351;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num352)) ? ((float)value) : ((float)num352));
-			}
-			CameraOffsetFloatUpArmLengthMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraOffsetFloatUpMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num297)
-			{
-				cameraTargetLocationBufferTime = (float)num297;
-			}
-			else if (value is float num298)
-			{
-				cameraTargetLocationBufferTime = num298;
-			}
-			else if (value is int num299)
-			{
-				cameraTargetLocationBufferTime = num299;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num300)) ? ((float)value) : ((float)num300));
-			}
-			CameraOffsetFloatUpMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraOffsetFloatUpMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num157)
-			{
-				cameraTargetLocationBufferTime = (float)num157;
-			}
-			else if (value is float num158)
-			{
-				cameraTargetLocationBufferTime = num158;
-			}
-			else if (value is int num159)
-			{
-				cameraTargetLocationBufferTime = num159;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num160)) ? ((float)value) : ((float)num160));
-			}
-			CameraOffsetFloatUpMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "MaxDistance":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num489)
-			{
-				cameraTargetLocationBufferTime = (float)num489;
-			}
-			else if (value is float num490)
-			{
-				cameraTargetLocationBufferTime = num490;
-			}
-			else if (value is int num491)
-			{
-				cameraTargetLocationBufferTime = num491;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num492)) ? ((float)value) : ((float)num492));
-			}
-			MaxDistance = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "InSpeed":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num449)
-			{
-				cameraTargetLocationBufferTime = (float)num449;
-			}
-			else if (value is float num450)
-			{
-				cameraTargetLocationBufferTime = num450;
-			}
-			else if (value is int num451)
-			{
-				cameraTargetLocationBufferTime = num451;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num452)) ? ((float)value) : ((float)num452));
-			}
-			InSpeed = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "OutSpeed":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num197)
-			{
-				cameraTargetLocationBufferTime = (float)num197;
-			}
-			else if (value is float num198)
-			{
-				cameraTargetLocationBufferTime = num198;
-			}
-			else if (value is int num199)
-			{
-				cameraTargetLocationBufferTime = num199;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num200)) ? ((float)value) : ((float)num200));
-			}
-			OutSpeed = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CenterCollisionSize":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num137)
-			{
-				cameraTargetLocationBufferTime = (float)num137;
-			}
-			else if (value is float num138)
-			{
-				cameraTargetLocationBufferTime = num138;
-			}
-			else if (value is int num139)
-			{
-				cameraTargetLocationBufferTime = num139;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num140)) ? ((float)value) : ((float)num140));
-			}
-			CenterCollisionSize = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CollisionSizePercentage":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num461)
-			{
-				cameraTargetLocationBufferTime = (float)num461;
-			}
-			else if (value is float num462)
-			{
-				cameraTargetLocationBufferTime = num462;
-			}
-			else if (value is int num463)
-			{
-				cameraTargetLocationBufferTime = num463;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num464)) ? ((float)value) : ((float)num464));
-			}
-			CollisionSizePercentage = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "StartHideDistanceInternal":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num393)
-			{
-				cameraTargetLocationBufferTime = (float)num393;
-			}
-			else if (value is float num394)
-			{
-				cameraTargetLocationBufferTime = num394;
-			}
-			else if (value is int num395)
-			{
-				cameraTargetLocationBufferTime = num395;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num396)) ? ((float)value) : ((float)num396));
-			}
-			StartHideDistanceInternal = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "StartHideDistSquared":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num97)
-			{
-				cameraTargetLocationBufferTime = (float)num97;
-			}
-			else if (value is float num98)
-			{
-				cameraTargetLocationBufferTime = num98;
-			}
-			else if (value is int num99)
-			{
-				cameraTargetLocationBufferTime = num99;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num100)) ? ((float)value) : ((float)num100));
-			}
-			StartHideDistSquared = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "StartHideDistance":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num89)
-			{
-				cameraTargetLocationBufferTime = (float)num89;
-			}
-			else if (value is float num90)
-			{
-				cameraTargetLocationBufferTime = num90;
-			}
-			else if (value is int num91)
-			{
-				cameraTargetLocationBufferTime = num91;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num92)) ? ((float)value) : ((float)num92));
-			}
-			StartHideDistance = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CompleteHideDistance":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num369)
-			{
-				cameraTargetLocationBufferTime = (float)num369;
-			}
-			else if (value is float num370)
-			{
-				cameraTargetLocationBufferTime = num370;
-			}
-			else if (value is int num371)
-			{
-				cameraTargetLocationBufferTime = num371;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num372)) ? ((float)value) : ((float)num372));
-			}
-			CompleteHideDistance = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "StartHidePitch":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num329)
-			{
-				cameraTargetLocationBufferTime = (float)num329;
-			}
-			else if (value is float num330)
-			{
-				cameraTargetLocationBufferTime = num330;
-			}
-			else if (value is int num331)
-			{
-				cameraTargetLocationBufferTime = num331;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num332)) ? ((float)value) : ((float)num332));
-			}
-			StartHidePitch = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CompleteHidePitch":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num269)
-			{
-				cameraTargetLocationBufferTime = (float)num269;
-			}
-			else if (value is float num270)
-			{
-				cameraTargetLocationBufferTime = num270;
-			}
-			else if (value is int num271)
-			{
-				cameraTargetLocationBufferTime = num271;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num272)) ? ((float)value) : ((float)num272));
-			}
-			CompleteHidePitch = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "StartDitherValue":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num201)
-			{
-				cameraTargetLocationBufferTime = (float)num201;
-			}
-			else if (value is float num202)
-			{
-				cameraTargetLocationBufferTime = num202;
-			}
-			else if (value is int num203)
-			{
-				cameraTargetLocationBufferTime = num203;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num204)) ? ((float)value) : ((float)num204));
-			}
-			StartDitherValue = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "YawLimitMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num53)
-			{
-				cameraTargetLocationBufferTime = (float)num53;
-			}
-			else if (value is float num54)
-			{
-				cameraTargetLocationBufferTime = num54;
-			}
-			else if (value is int num55)
-			{
-				cameraTargetLocationBufferTime = num55;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num56)) ? ((float)value) : ((float)num56));
-			}
-			YawLimitMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "YawLimitMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num429)
-			{
-				cameraTargetLocationBufferTime = (float)num429;
-			}
-			else if (value is float num430)
-			{
-				cameraTargetLocationBufferTime = num430;
-			}
-			else if (value is int num431)
-			{
-				cameraTargetLocationBufferTime = num431;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num432)) ? ((float)value) : ((float)num432));
-			}
-			YawLimitMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "PitchLimitMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num433)
-			{
-				cameraTargetLocationBufferTime = (float)num433;
-			}
-			else if (value is float num434)
-			{
-				cameraTargetLocationBufferTime = num434;
-			}
-			else if (value is int num435)
-			{
-				cameraTargetLocationBufferTime = num435;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num436)) ? ((float)value) : ((float)num436));
-			}
-			PitchLimitMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "PitchLimitMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num217)
-			{
-				cameraTargetLocationBufferTime = (float)num217;
-			}
-			else if (value is float num218)
-			{
-				cameraTargetLocationBufferTime = num218;
-			}
-			else if (value is int num219)
-			{
-				cameraTargetLocationBufferTime = num219;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num220)) ? ((float)value) : ((float)num220));
-			}
-			PitchLimitMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "LookDownOffsetZ":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num57)
-			{
-				cameraTargetLocationBufferTime = (float)num57;
-			}
-			else if (value is float num58)
-			{
-				cameraTargetLocationBufferTime = num58;
-			}
-			else if (value is int num59)
-			{
-				cameraTargetLocationBufferTime = num59;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num60)) ? ((float)value) : ((float)num60));
-			}
-			LookDownOffsetZ = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "LookUpOffsetZ":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num541)
-			{
-				cameraTargetLocationBufferTime = (float)num541;
-			}
-			else if (value is float num542)
-			{
-				cameraTargetLocationBufferTime = num542;
-			}
-			else if (value is int num543)
-			{
-				cameraTargetLocationBufferTime = num543;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num544)) ? ((float)value) : ((float)num544));
-			}
-			LookUpOffsetZ = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterUpSpeedMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num469)
-			{
-				cameraTargetLocationBufferTime = (float)num469;
-			}
-			else if (value is float num470)
-			{
-				cameraTargetLocationBufferTime = num470;
-			}
-			else if (value is int num471)
-			{
-				cameraTargetLocationBufferTime = num471;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num472)) ? ((float)value) : ((float)num472));
-			}
-			ArmCenterUpSpeedMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterUpSpeedMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num357)
-			{
-				cameraTargetLocationBufferTime = (float)num357;
-			}
-			else if (value is float num358)
-			{
-				cameraTargetLocationBufferTime = num358;
-			}
-			else if (value is int num359)
-			{
-				cameraTargetLocationBufferTime = num359;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num360)) ? ((float)value) : ((float)num360));
-			}
-			ArmCenterUpSpeedMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterUpEdgeMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num237)
-			{
-				cameraTargetLocationBufferTime = (float)num237;
-			}
-			else if (value is float num238)
-			{
-				cameraTargetLocationBufferTime = num238;
-			}
-			else if (value is int num239)
-			{
-				cameraTargetLocationBufferTime = num239;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num240)) ? ((float)value) : ((float)num240));
-			}
-			ArmCenterUpEdgeMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterUpEdgeMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num225)
-			{
-				cameraTargetLocationBufferTime = (float)num225;
-			}
-			else if (value is float num226)
-			{
-				cameraTargetLocationBufferTime = num226;
-			}
-			else if (value is int num227)
-			{
-				cameraTargetLocationBufferTime = num227;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num228)) ? ((float)value) : ((float)num228));
-			}
-			ArmCenterUpEdgeMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterUpCurve":
-			ArmCenterUpCurve = (CurveBase)value;
-			break;
-		case "ArmCenterUpInputEnableTime":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num537)
-			{
-				cameraTargetLocationBufferTime = (float)num537;
-			}
-			else if (value is float num538)
-			{
-				cameraTargetLocationBufferTime = num538;
-			}
-			else if (value is int num539)
-			{
-				cameraTargetLocationBufferTime = num539;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num540)) ? ((float)value) : ((float)num540));
-			}
-			ArmCenterUpInputEnableTime = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterUpRollbackEnableTime":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num457)
-			{
-				cameraTargetLocationBufferTime = (float)num457;
-			}
-			else if (value is float num458)
-			{
-				cameraTargetLocationBufferTime = num458;
-			}
-			else if (value is int num459)
-			{
-				cameraTargetLocationBufferTime = num459;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num460)) ? ((float)value) : ((float)num460));
-			}
-			ArmCenterUpRollbackEnableTime = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterForwardSpeedMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num397)
-			{
-				cameraTargetLocationBufferTime = (float)num397;
-			}
-			else if (value is float num398)
-			{
-				cameraTargetLocationBufferTime = num398;
-			}
-			else if (value is int num399)
-			{
-				cameraTargetLocationBufferTime = num399;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num400)) ? ((float)value) : ((float)num400));
-			}
-			ArmCenterForwardSpeedMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterForwardSpeedMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num361)
-			{
-				cameraTargetLocationBufferTime = (float)num361;
-			}
-			else if (value is float num362)
-			{
-				cameraTargetLocationBufferTime = num362;
-			}
-			else if (value is int num363)
-			{
-				cameraTargetLocationBufferTime = num363;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num364)) ? ((float)value) : ((float)num364));
-			}
-			ArmCenterForwardSpeedMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterForwardEdgeMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num185)
-			{
-				cameraTargetLocationBufferTime = (float)num185;
-			}
-			else if (value is float num186)
-			{
-				cameraTargetLocationBufferTime = num186;
-			}
-			else if (value is int num187)
-			{
-				cameraTargetLocationBufferTime = num187;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num188)) ? ((float)value) : ((float)num188));
-			}
-			ArmCenterForwardEdgeMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterForwardEdgeMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num113)
-			{
-				cameraTargetLocationBufferTime = (float)num113;
-			}
-			else if (value is float num114)
-			{
-				cameraTargetLocationBufferTime = num114;
-			}
-			else if (value is int num115)
-			{
-				cameraTargetLocationBufferTime = num115;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num116)) ? ((float)value) : ((float)num116));
-			}
-			ArmCenterForwardEdgeMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterForwardCurve":
-			ArmCenterForwardCurve = (CurveBase)value;
-			break;
-		case "ArmCenterForwardInputEnableTime":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num93)
-			{
-				cameraTargetLocationBufferTime = (float)num93;
-			}
-			else if (value is float num94)
-			{
-				cameraTargetLocationBufferTime = num94;
-			}
-			else if (value is int num95)
-			{
-				cameraTargetLocationBufferTime = num95;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num96)) ? ((float)value) : ((float)num96));
-			}
-			ArmCenterForwardInputEnableTime = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterForwardRollbackEnableTime":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num485)
-			{
-				cameraTargetLocationBufferTime = (float)num485;
-			}
-			else if (value is float num486)
-			{
-				cameraTargetLocationBufferTime = num486;
-			}
-			else if (value is int num487)
-			{
-				cameraTargetLocationBufferTime = num487;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num488)) ? ((float)value) : ((float)num488));
-			}
-			ArmCenterForwardRollbackEnableTime = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterRightSpeedMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num385)
-			{
-				cameraTargetLocationBufferTime = (float)num385;
-			}
-			else if (value is float num386)
-			{
-				cameraTargetLocationBufferTime = num386;
-			}
-			else if (value is int num387)
-			{
-				cameraTargetLocationBufferTime = num387;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num388)) ? ((float)value) : ((float)num388));
-			}
-			ArmCenterRightSpeedMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterRightSpeedMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num285)
-			{
-				cameraTargetLocationBufferTime = (float)num285;
-			}
-			else if (value is float num286)
-			{
-				cameraTargetLocationBufferTime = num286;
-			}
-			else if (value is int num287)
-			{
-				cameraTargetLocationBufferTime = num287;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num288)) ? ((float)value) : ((float)num288));
-			}
-			ArmCenterRightSpeedMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterRightEdgeMin":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num249)
@@ -7260,192 +6514,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num252)) ? ((float)value) : ((float)num252));
 			}
-			ArmCenterRightEdgeMin = cameraTargetLocationBufferTime;
+			ArmLength = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "ArmCenterRightEdgeMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num149)
-			{
-				cameraTargetLocationBufferTime = (float)num149;
-			}
-			else if (value is float num150)
-			{
-				cameraTargetLocationBufferTime = num150;
-			}
-			else if (value is int num151)
-			{
-				cameraTargetLocationBufferTime = num151;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num152)) ? ((float)value) : ((float)num152));
-			}
-			ArmCenterRightEdgeMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterRightCurve":
-			ArmCenterRightCurve = (CurveBase)value;
-			break;
-		case "ArmCenterRightReverseSpeed":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num77)
-			{
-				cameraTargetLocationBufferTime = (float)num77;
-			}
-			else if (value is float num78)
-			{
-				cameraTargetLocationBufferTime = num78;
-			}
-			else if (value is int num79)
-			{
-				cameraTargetLocationBufferTime = num79;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num80)) ? ((float)value) : ((float)num80));
-			}
-			ArmCenterRightReverseSpeed = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterRightReverseRotationEdge":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num61)
-			{
-				cameraTargetLocationBufferTime = (float)num61;
-			}
-			else if (value is float num62)
-			{
-				cameraTargetLocationBufferTime = num62;
-			}
-			else if (value is int num63)
-			{
-				cameraTargetLocationBufferTime = num63;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num64)) ? ((float)value) : ((float)num64));
-			}
-			ArmCenterRightReverseRotationEdge = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterRightInputEnableTime":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num45)
-			{
-				cameraTargetLocationBufferTime = (float)num45;
-			}
-			else if (value is float num46)
-			{
-				cameraTargetLocationBufferTime = num46;
-			}
-			else if (value is int num47)
-			{
-				cameraTargetLocationBufferTime = num47;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num48)) ? ((float)value) : ((float)num48));
-			}
-			ArmCenterRightInputEnableTime = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "ArmCenterRightRollbackEnableTime":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num421)
-			{
-				cameraTargetLocationBufferTime = (float)num421;
-			}
-			else if (value is float num422)
-			{
-				cameraTargetLocationBufferTime = num422;
-			}
-			else if (value is int num423)
-			{
-				cameraTargetLocationBufferTime = num423;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num424)) ? ((float)value) : ((float)num424));
-			}
-			ArmCenterRightRollbackEnableTime = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "InitialCameraPitch":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num373)
-			{
-				cameraTargetLocationBufferTime = (float)num373;
-			}
-			else if (value is float num374)
-			{
-				cameraTargetLocationBufferTime = num374;
-			}
-			else if (value is int num375)
-			{
-				cameraTargetLocationBufferTime = num375;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num376)) ? ((float)value) : ((float)num376));
-			}
-			InitialCameraPitch = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraRotateToTargetMinAlpha":
-		{
-			int screenSizeRefY;
-			if (value is double num341)
-			{
-				screenSizeRefY = (int)num341;
-			}
-			else if (value is float num342)
-			{
-				screenSizeRefY = (int)num342;
-			}
-			else if (value is int num343)
-			{
-				screenSizeRefY = num343;
-			}
-			else
-			{
-				screenSizeRefY = (int)((!(value is long num344)) ? ((int)value) : num344);
-			}
-			CameraRotateToTargetMinAlpha = screenSizeRefY;
-			break;
-		}
-		case "CameraRotateToTargetMaxAlpha":
-		{
-			int screenSizeRefY;
-			if (value is double num193)
-			{
-				screenSizeRefY = (int)num193;
-			}
-			else if (value is float num194)
-			{
-				screenSizeRefY = (int)num194;
-			}
-			else if (value is int num195)
-			{
-				screenSizeRefY = num195;
-			}
-			else
-			{
-				screenSizeRefY = (int)((!(value is long num196)) ? ((int)value) : num196);
-			}
-			CameraRotateToTargetMaxAlpha = screenSizeRefY;
-			break;
-		}
-		case "CameraRotateToTargetCurve":
-			CameraRotateToTargetCurve = (CurveBase)value;
-			break;
-		case "IsDisableResetFocus":
+		case "ArmOffsetX":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num145)
@@ -7464,192 +6536,120 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num148)) ? ((float)value) : ((float)num148));
 			}
-			IsDisableResetFocus = cameraTargetLocationBufferTime;
+			ArmOffsetX = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "AdditionPitchMax":
+		case "ArmOffsetY":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num81)
+			if (value is double num361)
 			{
-				cameraTargetLocationBufferTime = (float)num81;
+				cameraTargetLocationBufferTime = (float)num361;
 			}
-			else if (value is float num82)
+			else if (value is float num362)
 			{
-				cameraTargetLocationBufferTime = num82;
+				cameraTargetLocationBufferTime = num362;
 			}
-			else if (value is int num83)
+			else if (value is int num363)
 			{
-				cameraTargetLocationBufferTime = num83;
+				cameraTargetLocationBufferTime = num363;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num84)) ? ((float)value) : ((float)num84));
+				cameraTargetLocationBufferTime = ((!(value is long num364)) ? ((float)value) : ((float)num364));
 			}
-			AdditionPitchMax = cameraTargetLocationBufferTime;
+			ArmOffsetY = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "AdditionPitchMin":
+		case "ArmOffsetZ":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num69)
+			if (value is double num189)
 			{
-				cameraTargetLocationBufferTime = (float)num69;
+				cameraTargetLocationBufferTime = (float)num189;
 			}
-			else if (value is float num70)
+			else if (value is float num190)
 			{
-				cameraTargetLocationBufferTime = num70;
+				cameraTargetLocationBufferTime = num190;
 			}
-			else if (value is int num71)
+			else if (value is int num191)
 			{
-				cameraTargetLocationBufferTime = num71;
+				cameraTargetLocationBufferTime = num191;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num72)) ? ((float)value) : ((float)num72));
+				cameraTargetLocationBufferTime = ((!(value is long num192)) ? ((float)value) : ((float)num192));
 			}
-			AdditionPitchMin = cameraTargetLocationBufferTime;
+			ArmOffsetZ = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "AdditionPitchDeltaHeight":
+		case "MinArmLength":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num9)
+			if (value is double num593)
 			{
-				cameraTargetLocationBufferTime = (float)num9;
+				cameraTargetLocationBufferTime = (float)num593;
 			}
-			else if (value is float num10)
+			else if (value is float num594)
 			{
-				cameraTargetLocationBufferTime = num10;
+				cameraTargetLocationBufferTime = num594;
 			}
-			else if (value is int num11)
+			else if (value is int num595)
 			{
-				cameraTargetLocationBufferTime = num11;
+				cameraTargetLocationBufferTime = num595;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num12)) ? ((float)value) : ((float)num12));
+				cameraTargetLocationBufferTime = ((!(value is long num596)) ? ((float)value) : ((float)num596));
 			}
-			AdditionPitchDeltaHeight = cameraTargetLocationBufferTime;
+			MinArmLength = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "AdditionPitchCurve":
-			AdditionPitchCurve = (CurveBase)value;
-			break;
-		case "WorldYawMin":
+		case "MaxArmLength":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num473)
+			if (value is double num193)
 			{
-				cameraTargetLocationBufferTime = (float)num473;
+				cameraTargetLocationBufferTime = (float)num193;
 			}
-			else if (value is float num474)
+			else if (value is float num194)
 			{
-				cameraTargetLocationBufferTime = num474;
+				cameraTargetLocationBufferTime = num194;
 			}
-			else if (value is int num475)
+			else if (value is int num195)
 			{
-				cameraTargetLocationBufferTime = num475;
+				cameraTargetLocationBufferTime = num195;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num476)) ? ((float)value) : ((float)num476));
+				cameraTargetLocationBufferTime = ((!(value is long num196)) ? ((float)value) : ((float)num196));
 			}
-			WorldYawMin = cameraTargetLocationBufferTime;
+			MaxArmLength = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "WorldYawMax":
+		case "CameraOffsetX":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num425)
+			if (value is double num237)
 			{
-				cameraTargetLocationBufferTime = (float)num425;
+				cameraTargetLocationBufferTime = (float)num237;
 			}
-			else if (value is float num426)
+			else if (value is float num238)
 			{
-				cameraTargetLocationBufferTime = num426;
+				cameraTargetLocationBufferTime = num238;
 			}
-			else if (value is int num427)
+			else if (value is int num239)
 			{
-				cameraTargetLocationBufferTime = num427;
+				cameraTargetLocationBufferTime = num239;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num428)) ? ((float)value) : ((float)num428));
+				cameraTargetLocationBufferTime = ((!(value is long num240)) ? ((float)value) : ((float)num240));
 			}
-			WorldYawMax = cameraTargetLocationBufferTime;
+			CameraOffsetX = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "WorldRollMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num401)
-			{
-				cameraTargetLocationBufferTime = (float)num401;
-			}
-			else if (value is float num402)
-			{
-				cameraTargetLocationBufferTime = num402;
-			}
-			else if (value is int num403)
-			{
-				cameraTargetLocationBufferTime = num403;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num404)) ? ((float)value) : ((float)num404));
-			}
-			WorldRollMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "WorldRollMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num233)
-			{
-				cameraTargetLocationBufferTime = (float)num233;
-			}
-			else if (value is float num234)
-			{
-				cameraTargetLocationBufferTime = num234;
-			}
-			else if (value is int num235)
-			{
-				cameraTargetLocationBufferTime = num235;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num236)) ? ((float)value) : ((float)num236));
-			}
-			WorldRollMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CameraZoneMode":
-			CameraZoneMode = (EFightCameraZoneMode)value;
-			break;
-		case "YawZoneSpeedMin":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num209)
-			{
-				cameraTargetLocationBufferTime = (float)num209;
-			}
-			else if (value is float num210)
-			{
-				cameraTargetLocationBufferTime = num210;
-			}
-			else if (value is int num211)
-			{
-				cameraTargetLocationBufferTime = num211;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num212)) ? ((float)value) : ((float)num212));
-			}
-			YawZoneSpeedMin = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "YawZoneSpeedMax":
+		case "CameraOffsetY":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num117)
@@ -7668,186 +6668,76 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num120)) ? ((float)value) : ((float)num120));
 			}
-			YawZoneSpeedMax = cameraTargetLocationBufferTime;
+			CameraOffsetY = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "YawSoftZoneMin":
+		case "CameraOffsetZ":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num129)
+			if (value is double num53)
 			{
-				cameraTargetLocationBufferTime = (float)num129;
+				cameraTargetLocationBufferTime = (float)num53;
 			}
-			else if (value is float num130)
+			else if (value is float num54)
 			{
-				cameraTargetLocationBufferTime = num130;
+				cameraTargetLocationBufferTime = num54;
 			}
-			else if (value is int num131)
+			else if (value is int num55)
 			{
-				cameraTargetLocationBufferTime = num131;
+				cameraTargetLocationBufferTime = num55;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num132)) ? ((float)value) : ((float)num132));
+				cameraTargetLocationBufferTime = ((!(value is long num56)) ? ((float)value) : ((float)num56));
 			}
-			YawSoftZoneMin = cameraTargetLocationBufferTime;
+			CameraOffsetZ = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "YawSoftZoneMax":
+		case "Fov":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num545)
+			if (value is double num313)
 			{
-				cameraTargetLocationBufferTime = (float)num545;
+				cameraTargetLocationBufferTime = (float)num313;
 			}
-			else if (value is float num546)
+			else if (value is float num314)
 			{
-				cameraTargetLocationBufferTime = num546;
+				cameraTargetLocationBufferTime = num314;
 			}
-			else if (value is int num547)
+			else if (value is int num315)
 			{
-				cameraTargetLocationBufferTime = num547;
+				cameraTargetLocationBufferTime = num315;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num548)) ? ((float)value) : ((float)num548));
+				cameraTargetLocationBufferTime = ((!(value is long num316)) ? ((float)value) : ((float)num316));
 			}
-			YawSoftZoneMax = cameraTargetLocationBufferTime;
+			Fov = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "YawDeadZoneMin":
+		case "CameraLocationFadeTime":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num497)
+			if (value is double num489)
 			{
-				cameraTargetLocationBufferTime = (float)num497;
+				cameraTargetLocationBufferTime = (float)num489;
 			}
-			else if (value is float num498)
+			else if (value is float num490)
 			{
-				cameraTargetLocationBufferTime = num498;
+				cameraTargetLocationBufferTime = num490;
 			}
-			else if (value is int num499)
+			else if (value is int num491)
 			{
-				cameraTargetLocationBufferTime = num499;
+				cameraTargetLocationBufferTime = num491;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num500)) ? ((float)value) : ((float)num500));
+				cameraTargetLocationBufferTime = ((!(value is long num492)) ? ((float)value) : ((float)num492));
 			}
-			YawDeadZoneMin = cameraTargetLocationBufferTime;
+			CameraLocationFadeTime = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "YawDeadZoneMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num481)
-			{
-				cameraTargetLocationBufferTime = (float)num481;
-			}
-			else if (value is float num482)
-			{
-				cameraTargetLocationBufferTime = num482;
-			}
-			else if (value is int num483)
-			{
-				cameraTargetLocationBufferTime = num483;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num484)) ? ((float)value) : ((float)num484));
-			}
-			YawDeadZoneMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "YawSoftZoneSpeedRatio":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num445)
-			{
-				cameraTargetLocationBufferTime = (float)num445;
-			}
-			else if (value is float num446)
-			{
-				cameraTargetLocationBufferTime = num446;
-			}
-			else if (value is int num447)
-			{
-				cameraTargetLocationBufferTime = num447;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num448)) ? ((float)value) : ((float)num448));
-			}
-			YawSoftZoneSpeedRatio = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "YawDeadZoneTransToSoftZoneSpeedRatio":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num337)
-			{
-				cameraTargetLocationBufferTime = (float)num337;
-			}
-			else if (value is float num338)
-			{
-				cameraTargetLocationBufferTime = num338;
-			}
-			else if (value is int num339)
-			{
-				cameraTargetLocationBufferTime = num339;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num340)) ? ((float)value) : ((float)num340));
-			}
-			YawDeadZoneTransToSoftZoneSpeedRatio = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "YawTransToForwardSpeedRatio":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num289)
-			{
-				cameraTargetLocationBufferTime = (float)num289;
-			}
-			else if (value is float num290)
-			{
-				cameraTargetLocationBufferTime = num290;
-			}
-			else if (value is int num291)
-			{
-				cameraTargetLocationBufferTime = num291;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num292)) ? ((float)value) : ((float)num292));
-			}
-			YawTransToForwardSpeedRatio = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "YawInputEnableTime":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num229)
-			{
-				cameraTargetLocationBufferTime = (float)num229;
-			}
-			else if (value is float num230)
-			{
-				cameraTargetLocationBufferTime = num230;
-			}
-			else if (value is int num231)
-			{
-				cameraTargetLocationBufferTime = num231;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num232)) ? ((float)value) : ((float)num232));
-			}
-			YawInputEnableTime = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "YawRollbackEnableTime":
+		case "CollisionProbeSize":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num181)
@@ -7866,120 +6756,230 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num184)) ? ((float)value) : ((float)num184));
 			}
-			YawRollbackEnableTime = cameraTargetLocationBufferTime;
+			CollisionProbeSize = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "YawSoftZoneRollbackEnableTime":
+		case "NearCollisionProbeSize":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num161)
+			if (value is double num405)
 			{
-				cameraTargetLocationBufferTime = (float)num161;
+				cameraTargetLocationBufferTime = (float)num405;
 			}
-			else if (value is float num162)
+			else if (value is float num406)
 			{
-				cameraTargetLocationBufferTime = num162;
+				cameraTargetLocationBufferTime = num406;
 			}
-			else if (value is int num163)
+			else if (value is int num407)
 			{
-				cameraTargetLocationBufferTime = num163;
+				cameraTargetLocationBufferTime = num407;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num164)) ? ((float)value) : ((float)num164));
+				cameraTargetLocationBufferTime = ((!(value is long num408)) ? ((float)value) : ((float)num408));
 			}
-			YawSoftZoneRollbackEnableTime = cameraTargetLocationBufferTime;
+			NearCollisionProbeSize = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchInputEnableTime":
+		case "CurrentCollisionSize":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num101)
+			if (value is double num625)
 			{
-				cameraTargetLocationBufferTime = (float)num101;
+				cameraTargetLocationBufferTime = (float)num625;
 			}
-			else if (value is float num102)
+			else if (value is float num626)
 			{
-				cameraTargetLocationBufferTime = num102;
+				cameraTargetLocationBufferTime = num626;
 			}
-			else if (value is int num103)
+			else if (value is int num627)
 			{
-				cameraTargetLocationBufferTime = num103;
+				cameraTargetLocationBufferTime = num627;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num104)) ? ((float)value) : ((float)num104));
+				cameraTargetLocationBufferTime = ((!(value is long num628)) ? ((float)value) : ((float)num628));
 			}
-			PitchInputEnableTime = cameraTargetLocationBufferTime;
+			CurrentCollisionSize = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchRollbackEnableTime":
+		case "CheckCollisionProbeSize":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num17)
+			if (value is double num185)
 			{
-				cameraTargetLocationBufferTime = (float)num17;
+				cameraTargetLocationBufferTime = (float)num185;
 			}
-			else if (value is float num18)
+			else if (value is float num186)
 			{
-				cameraTargetLocationBufferTime = num18;
+				cameraTargetLocationBufferTime = num186;
 			}
-			else if (value is int num19)
+			else if (value is int num187)
 			{
-				cameraTargetLocationBufferTime = num19;
+				cameraTargetLocationBufferTime = num187;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num20)) ? ((float)value) : ((float)num20));
+				cameraTargetLocationBufferTime = ((!(value is long num188)) ? ((float)value) : ((float)num188));
 			}
-			PitchRollbackEnableTime = cameraTargetLocationBufferTime;
+			CheckCollisionProbeSize = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchSoftZoneMin":
+		case "CheckWidth":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num505)
+			if (value is double num653)
 			{
-				cameraTargetLocationBufferTime = (float)num505;
+				cameraTargetLocationBufferTime = (float)num653;
 			}
-			else if (value is float num506)
+			else if (value is float num654)
 			{
-				cameraTargetLocationBufferTime = num506;
+				cameraTargetLocationBufferTime = num654;
 			}
-			else if (value is int num507)
+			else if (value is int num655)
 			{
-				cameraTargetLocationBufferTime = num507;
+				cameraTargetLocationBufferTime = num655;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num508)) ? ((float)value) : ((float)num508));
+				cameraTargetLocationBufferTime = ((!(value is long num656)) ? ((float)value) : ((float)num656));
 			}
-			PitchSoftZoneMin = cameraTargetLocationBufferTime;
+			CheckWidth = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchSoftZoneMax":
+		case "CollisionAdditionalHeightInWater":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num465)
+			if (value is double num345)
 			{
-				cameraTargetLocationBufferTime = (float)num465;
+				cameraTargetLocationBufferTime = (float)num345;
 			}
-			else if (value is float num466)
+			else if (value is float num346)
 			{
-				cameraTargetLocationBufferTime = num466;
+				cameraTargetLocationBufferTime = num346;
 			}
-			else if (value is int num467)
+			else if (value is int num347)
 			{
-				cameraTargetLocationBufferTime = num467;
+				cameraTargetLocationBufferTime = num347;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num468)) ? ((float)value) : ((float)num468));
+				cameraTargetLocationBufferTime = ((!(value is long num348)) ? ((float)value) : ((float)num348));
 			}
-			PitchSoftZoneMax = cameraTargetLocationBufferTime;
+			CollisionAdditionalHeightInWater = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchDeadZoneMin":
+		case "WaterEntryDuration":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num177)
+			{
+				cameraTargetLocationBufferTime = (float)num177;
+			}
+			else if (value is float num178)
+			{
+				cameraTargetLocationBufferTime = num178;
+			}
+			else if (value is int num179)
+			{
+				cameraTargetLocationBufferTime = num179;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num180)) ? ((float)value) : ((float)num180));
+			}
+			WaterEntryDuration = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "WaterExitDuration":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num641)
+			{
+				cameraTargetLocationBufferTime = (float)num641;
+			}
+			else if (value is float num642)
+			{
+				cameraTargetLocationBufferTime = num642;
+			}
+			else if (value is int num643)
+			{
+				cameraTargetLocationBufferTime = num643;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num644)) ? ((float)value) : ((float)num644));
+			}
+			WaterExitDuration = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "WaterExitPitch":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num649)
+			{
+				cameraTargetLocationBufferTime = (float)num649;
+			}
+			else if (value is float num650)
+			{
+				cameraTargetLocationBufferTime = num650;
+			}
+			else if (value is int num651)
+			{
+				cameraTargetLocationBufferTime = num651;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num652)) ? ((float)value) : ((float)num652));
+			}
+			WaterExitPitch = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DefaultPitchHorizontalOffset":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num41)
+			{
+				cameraTargetLocationBufferTime = (float)num41;
+			}
+			else if (value is float num42)
+			{
+				cameraTargetLocationBufferTime = num42;
+			}
+			else if (value is int num43)
+			{
+				cameraTargetLocationBufferTime = num43;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num44)) ? ((float)value) : ((float)num44));
+			}
+			DefaultPitchHorizontalOffset = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DefaultPitchVerticalOffset":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num285)
+			{
+				cameraTargetLocationBufferTime = (float)num285;
+			}
+			else if (value is float num286)
+			{
+				cameraTargetLocationBufferTime = num286;
+			}
+			else if (value is int num287)
+			{
+				cameraTargetLocationBufferTime = num287;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num288)) ? ((float)value) : ((float)num288));
+			}
+			DefaultPitchVerticalOffset = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DefaultPitchInRangeMin":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num417)
@@ -7998,186 +6998,252 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num420)) ? ((float)value) : ((float)num420));
 			}
-			PitchDeadZoneMin = cameraTargetLocationBufferTime;
+			DefaultPitchInRangeMin = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchDeadZoneMax":
+		case "DefaultPitchInRangeCenter":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num381)
+			if (value is double num325)
 			{
-				cameraTargetLocationBufferTime = (float)num381;
+				cameraTargetLocationBufferTime = (float)num325;
 			}
-			else if (value is float num382)
+			else if (value is float num326)
 			{
-				cameraTargetLocationBufferTime = num382;
+				cameraTargetLocationBufferTime = num326;
 			}
-			else if (value is int num383)
+			else if (value is int num327)
 			{
-				cameraTargetLocationBufferTime = num383;
+				cameraTargetLocationBufferTime = num327;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num384)) ? ((float)value) : ((float)num384));
+				cameraTargetLocationBufferTime = ((!(value is long num328)) ? ((float)value) : ((float)num328));
 			}
-			PitchDeadZoneMax = cameraTargetLocationBufferTime;
+			DefaultPitchInRangeCenter = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchBasis":
+		case "DefaultPitchInRangeMax":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num317)
+			if (value is double num565)
 			{
-				cameraTargetLocationBufferTime = (float)num317;
+				cameraTargetLocationBufferTime = (float)num565;
 			}
-			else if (value is float num318)
+			else if (value is float num566)
 			{
-				cameraTargetLocationBufferTime = num318;
+				cameraTargetLocationBufferTime = num566;
 			}
-			else if (value is int num319)
+			else if (value is int num567)
 			{
-				cameraTargetLocationBufferTime = num319;
+				cameraTargetLocationBufferTime = num567;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num320)) ? ((float)value) : ((float)num320));
+				cameraTargetLocationBufferTime = ((!(value is long num568)) ? ((float)value) : ((float)num568));
 			}
-			PitchBasis = cameraTargetLocationBufferTime;
+			DefaultPitchInRangeMax = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchZoneSpeedMin":
+		case "DefaultPitchOutRangeMin":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num265)
+			if (value is double num509)
 			{
-				cameraTargetLocationBufferTime = (float)num265;
+				cameraTargetLocationBufferTime = (float)num509;
 			}
-			else if (value is float num266)
+			else if (value is float num510)
 			{
-				cameraTargetLocationBufferTime = num266;
+				cameraTargetLocationBufferTime = num510;
 			}
-			else if (value is int num267)
+			else if (value is int num511)
 			{
-				cameraTargetLocationBufferTime = num267;
+				cameraTargetLocationBufferTime = num511;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num268)) ? ((float)value) : ((float)num268));
+				cameraTargetLocationBufferTime = ((!(value is long num512)) ? ((float)value) : ((float)num512));
 			}
-			PitchZoneSpeedMin = cameraTargetLocationBufferTime;
+			DefaultPitchOutRangeMin = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "PitchZoneSpeedMax":
+		case "DefaultPitchOutRangeCenter":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num245)
+			if (value is double num613)
 			{
-				cameraTargetLocationBufferTime = (float)num245;
+				cameraTargetLocationBufferTime = (float)num613;
 			}
-			else if (value is float num246)
+			else if (value is float num614)
 			{
-				cameraTargetLocationBufferTime = num246;
+				cameraTargetLocationBufferTime = num614;
 			}
-			else if (value is int num247)
+			else if (value is int num615)
 			{
-				cameraTargetLocationBufferTime = num247;
+				cameraTargetLocationBufferTime = num615;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num248)) ? ((float)value) : ((float)num248));
+				cameraTargetLocationBufferTime = ((!(value is long num616)) ? ((float)value) : ((float)num616));
 			}
-			PitchZoneSpeedMax = cameraTargetLocationBufferTime;
+			DefaultPitchOutRangeCenter = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "CharAddArmLength":
+		case "DefaultPitchOutRangeMax":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num165)
+			if (value is double num449)
 			{
-				cameraTargetLocationBufferTime = (float)num165;
+				cameraTargetLocationBufferTime = (float)num449;
 			}
-			else if (value is float num166)
+			else if (value is float num450)
 			{
-				cameraTargetLocationBufferTime = num166;
+				cameraTargetLocationBufferTime = num450;
 			}
-			else if (value is int num167)
+			else if (value is int num451)
 			{
-				cameraTargetLocationBufferTime = num167;
+				cameraTargetLocationBufferTime = num451;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num168)) ? ((float)value) : ((float)num168));
+				cameraTargetLocationBufferTime = ((!(value is long num452)) ? ((float)value) : ((float)num452));
 			}
-			CharAddArmLength = cameraTargetLocationBufferTime;
+			DefaultPitchOutRangeMax = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "CharAddZ":
+		case "FloatUpArmLengthMin":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num125)
+			if (value is double num105)
 			{
-				cameraTargetLocationBufferTime = (float)num125;
+				cameraTargetLocationBufferTime = (float)num105;
 			}
-			else if (value is float num126)
+			else if (value is float num106)
 			{
-				cameraTargetLocationBufferTime = num126;
+				cameraTargetLocationBufferTime = num106;
 			}
-			else if (value is int num127)
+			else if (value is int num107)
 			{
-				cameraTargetLocationBufferTime = num127;
+				cameraTargetLocationBufferTime = num107;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num128)) ? ((float)value) : ((float)num128));
+				cameraTargetLocationBufferTime = ((!(value is long num108)) ? ((float)value) : ((float)num108));
 			}
-			CharAddZ = cameraTargetLocationBufferTime;
+			FloatUpArmLengthMin = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "EnableDynamicFov":
+		case "FloatUpArmLengthMax":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num73)
+			if (value is double num637)
 			{
-				cameraTargetLocationBufferTime = (float)num73;
+				cameraTargetLocationBufferTime = (float)num637;
 			}
-			else if (value is float num74)
+			else if (value is float num638)
 			{
-				cameraTargetLocationBufferTime = num74;
+				cameraTargetLocationBufferTime = num638;
 			}
-			else if (value is int num75)
+			else if (value is int num639)
 			{
-				cameraTargetLocationBufferTime = num75;
+				cameraTargetLocationBufferTime = num639;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num76)) ? ((float)value) : ((float)num76));
+				cameraTargetLocationBufferTime = ((!(value is long num640)) ? ((float)value) : ((float)num640));
 			}
-			EnableDynamicFov = cameraTargetLocationBufferTime;
+			FloatUpArmLengthMax = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "DynamicFovMin":
+		case "CameraOffsetFloatUpArmLengthMin":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num33)
+			if (value is double num445)
 			{
-				cameraTargetLocationBufferTime = (float)num33;
+				cameraTargetLocationBufferTime = (float)num445;
 			}
-			else if (value is float num34)
+			else if (value is float num446)
 			{
-				cameraTargetLocationBufferTime = num34;
+				cameraTargetLocationBufferTime = num446;
 			}
-			else if (value is int num35)
+			else if (value is int num447)
 			{
-				cameraTargetLocationBufferTime = num35;
+				cameraTargetLocationBufferTime = num447;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num36)) ? ((float)value) : ((float)num36));
+				cameraTargetLocationBufferTime = ((!(value is long num448)) ? ((float)value) : ((float)num448));
 			}
-			DynamicFovMin = cameraTargetLocationBufferTime;
+			CameraOffsetFloatUpArmLengthMin = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "DynamicFovMax":
+		case "CameraOffsetFloatUpArmLengthMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num77)
+			{
+				cameraTargetLocationBufferTime = (float)num77;
+			}
+			else if (value is float num78)
+			{
+				cameraTargetLocationBufferTime = num78;
+			}
+			else if (value is int num79)
+			{
+				cameraTargetLocationBufferTime = num79;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num80)) ? ((float)value) : ((float)num80));
+			}
+			CameraOffsetFloatUpArmLengthMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CameraOffsetFloatUpMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num65)
+			{
+				cameraTargetLocationBufferTime = (float)num65;
+			}
+			else if (value is float num66)
+			{
+				cameraTargetLocationBufferTime = num66;
+			}
+			else if (value is int num67)
+			{
+				cameraTargetLocationBufferTime = num67;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num68)) ? ((float)value) : ((float)num68));
+			}
+			CameraOffsetFloatUpMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CameraOffsetFloatUpMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num465)
+			{
+				cameraTargetLocationBufferTime = (float)num465;
+			}
+			else if (value is float num466)
+			{
+				cameraTargetLocationBufferTime = num466;
+			}
+			else if (value is int num467)
+			{
+				cameraTargetLocationBufferTime = num467;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num468)) ? ((float)value) : ((float)num468));
+			}
+			CameraOffsetFloatUpMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "MaxDistance":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num525)
@@ -8196,54 +7262,1260 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num528)) ? ((float)value) : ((float)num528));
 			}
-			DynamicFovMax = cameraTargetLocationBufferTime;
+			MaxDistance = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "DynamicFovParamMin":
+		case "InSpeed":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num493)
+			if (value is double num101)
 			{
-				cameraTargetLocationBufferTime = (float)num493;
+				cameraTargetLocationBufferTime = (float)num101;
 			}
-			else if (value is float num494)
+			else if (value is float num102)
 			{
-				cameraTargetLocationBufferTime = num494;
+				cameraTargetLocationBufferTime = num102;
 			}
-			else if (value is int num495)
+			else if (value is int num103)
 			{
-				cameraTargetLocationBufferTime = num495;
+				cameraTargetLocationBufferTime = num103;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num496)) ? ((float)value) : ((float)num496));
+				cameraTargetLocationBufferTime = ((!(value is long num104)) ? ((float)value) : ((float)num104));
 			}
-			DynamicFovParamMin = cameraTargetLocationBufferTime;
+			InSpeed = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "DynamicFovParamMax":
+		case "OutSpeed":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num441)
+			if (value is double num13)
 			{
-				cameraTargetLocationBufferTime = (float)num441;
+				cameraTargetLocationBufferTime = (float)num13;
 			}
-			else if (value is float num442)
+			else if (value is float num14)
 			{
-				cameraTargetLocationBufferTime = num442;
+				cameraTargetLocationBufferTime = num14;
 			}
-			else if (value is int num443)
+			else if (value is int num15)
 			{
-				cameraTargetLocationBufferTime = num443;
+				cameraTargetLocationBufferTime = num15;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num444)) ? ((float)value) : ((float)num444));
+				cameraTargetLocationBufferTime = ((!(value is long num16)) ? ((float)value) : ((float)num16));
 			}
-			DynamicFovParamMax = cameraTargetLocationBufferTime;
+			OutSpeed = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "DynamicFovLerpSpeed":
+		case "CenterCollisionSize":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num373)
+			{
+				cameraTargetLocationBufferTime = (float)num373;
+			}
+			else if (value is float num374)
+			{
+				cameraTargetLocationBufferTime = num374;
+			}
+			else if (value is int num375)
+			{
+				cameraTargetLocationBufferTime = num375;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num376)) ? ((float)value) : ((float)num376));
+			}
+			CenterCollisionSize = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CollisionSizePercentage":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num381)
+			{
+				cameraTargetLocationBufferTime = (float)num381;
+			}
+			else if (value is float num382)
+			{
+				cameraTargetLocationBufferTime = num382;
+			}
+			else if (value is int num383)
+			{
+				cameraTargetLocationBufferTime = num383;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num384)) ? ((float)value) : ((float)num384));
+			}
+			CollisionSizePercentage = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "StartHideDistanceInternal":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num157)
+			{
+				cameraTargetLocationBufferTime = (float)num157;
+			}
+			else if (value is float num158)
+			{
+				cameraTargetLocationBufferTime = num158;
+			}
+			else if (value is int num159)
+			{
+				cameraTargetLocationBufferTime = num159;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num160)) ? ((float)value) : ((float)num160));
+			}
+			StartHideDistanceInternal = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "StartHideDistSquared":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num121)
+			{
+				cameraTargetLocationBufferTime = (float)num121;
+			}
+			else if (value is float num122)
+			{
+				cameraTargetLocationBufferTime = num122;
+			}
+			else if (value is int num123)
+			{
+				cameraTargetLocationBufferTime = num123;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num124)) ? ((float)value) : ((float)num124));
+			}
+			StartHideDistSquared = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "StartHideDistance":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num561)
+			{
+				cameraTargetLocationBufferTime = (float)num561;
+			}
+			else if (value is float num562)
+			{
+				cameraTargetLocationBufferTime = num562;
+			}
+			else if (value is int num563)
+			{
+				cameraTargetLocationBufferTime = num563;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num564)) ? ((float)value) : ((float)num564));
+			}
+			StartHideDistance = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CompleteHideDistance":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num469)
+			{
+				cameraTargetLocationBufferTime = (float)num469;
+			}
+			else if (value is float num470)
+			{
+				cameraTargetLocationBufferTime = num470;
+			}
+			else if (value is int num471)
+			{
+				cameraTargetLocationBufferTime = num471;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num472)) ? ((float)value) : ((float)num472));
+			}
+			CompleteHideDistance = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "StartHidePitch":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num317)
+			{
+				cameraTargetLocationBufferTime = (float)num317;
+			}
+			else if (value is float num318)
+			{
+				cameraTargetLocationBufferTime = num318;
+			}
+			else if (value is int num319)
+			{
+				cameraTargetLocationBufferTime = num319;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num320)) ? ((float)value) : ((float)num320));
+			}
+			StartHidePitch = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CompleteHidePitch":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num133)
+			{
+				cameraTargetLocationBufferTime = (float)num133;
+			}
+			else if (value is float num134)
+			{
+				cameraTargetLocationBufferTime = num134;
+			}
+			else if (value is int num135)
+			{
+				cameraTargetLocationBufferTime = num135;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num136)) ? ((float)value) : ((float)num136));
+			}
+			CompleteHidePitch = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "StartDitherValue":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num153)
+			{
+				cameraTargetLocationBufferTime = (float)num153;
+			}
+			else if (value is float num154)
+			{
+				cameraTargetLocationBufferTime = num154;
+			}
+			else if (value is int num155)
+			{
+				cameraTargetLocationBufferTime = num155;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num156)) ? ((float)value) : ((float)num156));
+			}
+			StartDitherValue = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawLimitMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num433)
+			{
+				cameraTargetLocationBufferTime = (float)num433;
+			}
+			else if (value is float num434)
+			{
+				cameraTargetLocationBufferTime = num434;
+			}
+			else if (value is int num435)
+			{
+				cameraTargetLocationBufferTime = num435;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num436)) ? ((float)value) : ((float)num436));
+			}
+			YawLimitMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawLimitMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num389)
+			{
+				cameraTargetLocationBufferTime = (float)num389;
+			}
+			else if (value is float num390)
+			{
+				cameraTargetLocationBufferTime = num390;
+			}
+			else if (value is int num391)
+			{
+				cameraTargetLocationBufferTime = num391;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num392)) ? ((float)value) : ((float)num392));
+			}
+			YawLimitMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchLimitMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num169)
+			{
+				cameraTargetLocationBufferTime = (float)num169;
+			}
+			else if (value is float num170)
+			{
+				cameraTargetLocationBufferTime = num170;
+			}
+			else if (value is int num171)
+			{
+				cameraTargetLocationBufferTime = num171;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num172)) ? ((float)value) : ((float)num172));
+			}
+			PitchLimitMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchLimitMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num257)
+			{
+				cameraTargetLocationBufferTime = (float)num257;
+			}
+			else if (value is float num258)
+			{
+				cameraTargetLocationBufferTime = num258;
+			}
+			else if (value is int num259)
+			{
+				cameraTargetLocationBufferTime = num259;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num260)) ? ((float)value) : ((float)num260));
+			}
+			PitchLimitMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "LookDownOffsetZ":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num617)
+			{
+				cameraTargetLocationBufferTime = (float)num617;
+			}
+			else if (value is float num618)
+			{
+				cameraTargetLocationBufferTime = num618;
+			}
+			else if (value is int num619)
+			{
+				cameraTargetLocationBufferTime = num619;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num620)) ? ((float)value) : ((float)num620));
+			}
+			LookDownOffsetZ = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "LookUpOffsetZ":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num501)
+			{
+				cameraTargetLocationBufferTime = (float)num501;
+			}
+			else if (value is float num502)
+			{
+				cameraTargetLocationBufferTime = num502;
+			}
+			else if (value is int num503)
+			{
+				cameraTargetLocationBufferTime = num503;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num504)) ? ((float)value) : ((float)num504));
+			}
+			LookUpOffsetZ = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpSpeedMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num577)
+			{
+				cameraTargetLocationBufferTime = (float)num577;
+			}
+			else if (value is float num578)
+			{
+				cameraTargetLocationBufferTime = num578;
+			}
+			else if (value is int num579)
+			{
+				cameraTargetLocationBufferTime = num579;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num580)) ? ((float)value) : ((float)num580));
+			}
+			ArmCenterUpSpeedMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpSpeedMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num341)
+			{
+				cameraTargetLocationBufferTime = (float)num341;
+			}
+			else if (value is float num342)
+			{
+				cameraTargetLocationBufferTime = num342;
+			}
+			else if (value is int num343)
+			{
+				cameraTargetLocationBufferTime = num343;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num344)) ? ((float)value) : ((float)num344));
+			}
+			ArmCenterUpSpeedMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpEdgeMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num149)
+			{
+				cameraTargetLocationBufferTime = (float)num149;
+			}
+			else if (value is float num150)
+			{
+				cameraTargetLocationBufferTime = num150;
+			}
+			else if (value is int num151)
+			{
+				cameraTargetLocationBufferTime = num151;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num152)) ? ((float)value) : ((float)num152));
+			}
+			ArmCenterUpEdgeMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpEdgeMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num29)
+			{
+				cameraTargetLocationBufferTime = (float)num29;
+			}
+			else if (value is float num30)
+			{
+				cameraTargetLocationBufferTime = num30;
+			}
+			else if (value is int num31)
+			{
+				cameraTargetLocationBufferTime = num31;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num32)) ? ((float)value) : ((float)num32));
+			}
+			ArmCenterUpEdgeMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpDeadZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num601)
+			{
+				cameraTargetLocationBufferTime = (float)num601;
+			}
+			else if (value is float num602)
+			{
+				cameraTargetLocationBufferTime = num602;
+			}
+			else if (value is int num603)
+			{
+				cameraTargetLocationBufferTime = num603;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num604)) ? ((float)value) : ((float)num604));
+			}
+			ArmCenterUpDeadZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpDeadZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num521)
+			{
+				cameraTargetLocationBufferTime = (float)num521;
+			}
+			else if (value is float num522)
+			{
+				cameraTargetLocationBufferTime = num522;
+			}
+			else if (value is int num523)
+			{
+				cameraTargetLocationBufferTime = num523;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num524)) ? ((float)value) : ((float)num524));
+			}
+			ArmCenterUpDeadZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpCurve":
+			ArmCenterUpCurve = (CurveBase)value;
+			break;
+		case "ArmCenterUpInputEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num385)
+			{
+				cameraTargetLocationBufferTime = (float)num385;
+			}
+			else if (value is float num386)
+			{
+				cameraTargetLocationBufferTime = num386;
+			}
+			else if (value is int num387)
+			{
+				cameraTargetLocationBufferTime = num387;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num388)) ? ((float)value) : ((float)num388));
+			}
+			ArmCenterUpInputEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpRollbackEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num273)
+			{
+				cameraTargetLocationBufferTime = (float)num273;
+			}
+			else if (value is float num274)
+			{
+				cameraTargetLocationBufferTime = num274;
+			}
+			else if (value is int num275)
+			{
+				cameraTargetLocationBufferTime = num275;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num276)) ? ((float)value) : ((float)num276));
+			}
+			ArmCenterUpRollbackEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardSpeedMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num309)
+			{
+				cameraTargetLocationBufferTime = (float)num309;
+			}
+			else if (value is float num310)
+			{
+				cameraTargetLocationBufferTime = num310;
+			}
+			else if (value is int num311)
+			{
+				cameraTargetLocationBufferTime = num311;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num312)) ? ((float)value) : ((float)num312));
+			}
+			ArmCenterForwardSpeedMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardSpeedMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num93)
+			{
+				cameraTargetLocationBufferTime = (float)num93;
+			}
+			else if (value is float num94)
+			{
+				cameraTargetLocationBufferTime = num94;
+			}
+			else if (value is int num95)
+			{
+				cameraTargetLocationBufferTime = num95;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num96)) ? ((float)value) : ((float)num96));
+			}
+			ArmCenterForwardSpeedMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardEdgeMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num45)
+			{
+				cameraTargetLocationBufferTime = (float)num45;
+			}
+			else if (value is float num46)
+			{
+				cameraTargetLocationBufferTime = num46;
+			}
+			else if (value is int num47)
+			{
+				cameraTargetLocationBufferTime = num47;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num48)) ? ((float)value) : ((float)num48));
+			}
+			ArmCenterForwardEdgeMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardEdgeMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num557)
+			{
+				cameraTargetLocationBufferTime = (float)num557;
+			}
+			else if (value is float num558)
+			{
+				cameraTargetLocationBufferTime = num558;
+			}
+			else if (value is int num559)
+			{
+				cameraTargetLocationBufferTime = num559;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num560)) ? ((float)value) : ((float)num560));
+			}
+			ArmCenterForwardEdgeMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardDeadZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num425)
+			{
+				cameraTargetLocationBufferTime = (float)num425;
+			}
+			else if (value is float num426)
+			{
+				cameraTargetLocationBufferTime = num426;
+			}
+			else if (value is int num427)
+			{
+				cameraTargetLocationBufferTime = num427;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num428)) ? ((float)value) : ((float)num428));
+			}
+			ArmCenterForwardDeadZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardDeadZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num393)
+			{
+				cameraTargetLocationBufferTime = (float)num393;
+			}
+			else if (value is float num394)
+			{
+				cameraTargetLocationBufferTime = num394;
+			}
+			else if (value is int num395)
+			{
+				cameraTargetLocationBufferTime = num395;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num396)) ? ((float)value) : ((float)num396));
+			}
+			ArmCenterForwardDeadZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardCurve":
+			ArmCenterForwardCurve = (CurveBase)value;
+			break;
+		case "ArmCenterForwardInputEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num289)
+			{
+				cameraTargetLocationBufferTime = (float)num289;
+			}
+			else if (value is float num290)
+			{
+				cameraTargetLocationBufferTime = num290;
+			}
+			else if (value is int num291)
+			{
+				cameraTargetLocationBufferTime = num291;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num292)) ? ((float)value) : ((float)num292));
+			}
+			ArmCenterForwardInputEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardRollbackEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num241)
+			{
+				cameraTargetLocationBufferTime = (float)num241;
+			}
+			else if (value is float num242)
+			{
+				cameraTargetLocationBufferTime = num242;
+			}
+			else if (value is int num243)
+			{
+				cameraTargetLocationBufferTime = num243;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num244)) ? ((float)value) : ((float)num244));
+			}
+			ArmCenterForwardRollbackEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightSpeedMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num329)
+			{
+				cameraTargetLocationBufferTime = (float)num329;
+			}
+			else if (value is float num330)
+			{
+				cameraTargetLocationBufferTime = num330;
+			}
+			else if (value is int num331)
+			{
+				cameraTargetLocationBufferTime = num331;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num332)) ? ((float)value) : ((float)num332));
+			}
+			ArmCenterRightSpeedMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightSpeedMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num25)
+			{
+				cameraTargetLocationBufferTime = (float)num25;
+			}
+			else if (value is float num26)
+			{
+				cameraTargetLocationBufferTime = num26;
+			}
+			else if (value is int num27)
+			{
+				cameraTargetLocationBufferTime = num27;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num28)) ? ((float)value) : ((float)num28));
+			}
+			ArmCenterRightSpeedMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightEdgeMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num581)
+			{
+				cameraTargetLocationBufferTime = (float)num581;
+			}
+			else if (value is float num582)
+			{
+				cameraTargetLocationBufferTime = num582;
+			}
+			else if (value is int num583)
+			{
+				cameraTargetLocationBufferTime = num583;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num584)) ? ((float)value) : ((float)num584));
+			}
+			ArmCenterRightEdgeMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightEdgeMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num529)
+			{
+				cameraTargetLocationBufferTime = (float)num529;
+			}
+			else if (value is float num530)
+			{
+				cameraTargetLocationBufferTime = num530;
+			}
+			else if (value is int num531)
+			{
+				cameraTargetLocationBufferTime = num531;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num532)) ? ((float)value) : ((float)num532));
+			}
+			ArmCenterRightEdgeMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightDeadZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num473)
+			{
+				cameraTargetLocationBufferTime = (float)num473;
+			}
+			else if (value is float num474)
+			{
+				cameraTargetLocationBufferTime = num474;
+			}
+			else if (value is int num475)
+			{
+				cameraTargetLocationBufferTime = num475;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num476)) ? ((float)value) : ((float)num476));
+			}
+			ArmCenterRightDeadZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightDeadZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num349)
+			{
+				cameraTargetLocationBufferTime = (float)num349;
+			}
+			else if (value is float num350)
+			{
+				cameraTargetLocationBufferTime = num350;
+			}
+			else if (value is int num351)
+			{
+				cameraTargetLocationBufferTime = num351;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num352)) ? ((float)value) : ((float)num352));
+			}
+			ArmCenterRightDeadZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightCurve":
+			ArmCenterRightCurve = (CurveBase)value;
+			break;
+		case "ArmCenterRightReverseSpeed":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num233)
+			{
+				cameraTargetLocationBufferTime = (float)num233;
+			}
+			else if (value is float num234)
+			{
+				cameraTargetLocationBufferTime = num234;
+			}
+			else if (value is int num235)
+			{
+				cameraTargetLocationBufferTime = num235;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num236)) ? ((float)value) : ((float)num236));
+			}
+			ArmCenterRightReverseSpeed = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightReverseRotationEdge":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num165)
+			{
+				cameraTargetLocationBufferTime = (float)num165;
+			}
+			else if (value is float num166)
+			{
+				cameraTargetLocationBufferTime = num166;
+			}
+			else if (value is int num167)
+			{
+				cameraTargetLocationBufferTime = num167;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num168)) ? ((float)value) : ((float)num168));
+			}
+			ArmCenterRightReverseRotationEdge = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightInputEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num129)
+			{
+				cameraTargetLocationBufferTime = (float)num129;
+			}
+			else if (value is float num130)
+			{
+				cameraTargetLocationBufferTime = num130;
+			}
+			else if (value is int num131)
+			{
+				cameraTargetLocationBufferTime = num131;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num132)) ? ((float)value) : ((float)num132));
+			}
+			ArmCenterRightInputEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterRightRollbackEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num33)
+			{
+				cameraTargetLocationBufferTime = (float)num33;
+			}
+			else if (value is float num34)
+			{
+				cameraTargetLocationBufferTime = num34;
+			}
+			else if (value is int num35)
+			{
+				cameraTargetLocationBufferTime = num35;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num36)) ? ((float)value) : ((float)num36));
+			}
+			ArmCenterRightRollbackEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "InitialCameraPitch":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num589)
+			{
+				cameraTargetLocationBufferTime = (float)num589;
+			}
+			else if (value is float num590)
+			{
+				cameraTargetLocationBufferTime = num590;
+			}
+			else if (value is int num591)
+			{
+				cameraTargetLocationBufferTime = num591;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num592)) ? ((float)value) : ((float)num592));
+			}
+			InitialCameraPitch = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CameraRotateToTargetMinAlpha":
+		{
+			int screenSizeRefY;
+			if (value is double num505)
+			{
+				screenSizeRefY = (int)num505;
+			}
+			else if (value is float num506)
+			{
+				screenSizeRefY = (int)num506;
+			}
+			else if (value is int num507)
+			{
+				screenSizeRefY = num507;
+			}
+			else
+			{
+				screenSizeRefY = (int)((!(value is long num508)) ? ((int)value) : num508);
+			}
+			CameraRotateToTargetMinAlpha = screenSizeRefY;
+			break;
+		}
+		case "CameraRotateToTargetMaxAlpha":
+		{
+			int screenSizeRefY;
+			if (value is double num477)
+			{
+				screenSizeRefY = (int)num477;
+			}
+			else if (value is float num478)
+			{
+				screenSizeRefY = (int)num478;
+			}
+			else if (value is int num479)
+			{
+				screenSizeRefY = num479;
+			}
+			else
+			{
+				screenSizeRefY = (int)((!(value is long num480)) ? ((int)value) : num480);
+			}
+			CameraRotateToTargetMaxAlpha = screenSizeRefY;
+			break;
+		}
+		case "CameraRotateToTargetCurve":
+			CameraRotateToTargetCurve = (CurveBase)value;
+			break;
+		case "IsDisableResetFocus":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num377)
+			{
+				cameraTargetLocationBufferTime = (float)num377;
+			}
+			else if (value is float num378)
+			{
+				cameraTargetLocationBufferTime = num378;
+			}
+			else if (value is int num379)
+			{
+				cameraTargetLocationBufferTime = num379;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num380)) ? ((float)value) : ((float)num380));
+			}
+			IsDisableResetFocus = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "AdditionPitchMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num337)
+			{
+				cameraTargetLocationBufferTime = (float)num337;
+			}
+			else if (value is float num338)
+			{
+				cameraTargetLocationBufferTime = num338;
+			}
+			else if (value is int num339)
+			{
+				cameraTargetLocationBufferTime = num339;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num340)) ? ((float)value) : ((float)num340));
+			}
+			AdditionPitchMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "AdditionPitchMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num301)
+			{
+				cameraTargetLocationBufferTime = (float)num301;
+			}
+			else if (value is float num302)
+			{
+				cameraTargetLocationBufferTime = num302;
+			}
+			else if (value is int num303)
+			{
+				cameraTargetLocationBufferTime = num303;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num304)) ? ((float)value) : ((float)num304));
+			}
+			AdditionPitchMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "AdditionPitchDeltaHeight":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num277)
+			{
+				cameraTargetLocationBufferTime = (float)num277;
+			}
+			else if (value is float num278)
+			{
+				cameraTargetLocationBufferTime = num278;
+			}
+			else if (value is int num279)
+			{
+				cameraTargetLocationBufferTime = num279;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num280)) ? ((float)value) : ((float)num280));
+			}
+			AdditionPitchDeltaHeight = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "AdditionPitchCurve":
+			AdditionPitchCurve = (CurveBase)value;
+			break;
+		case "WorldYawMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num89)
+			{
+				cameraTargetLocationBufferTime = (float)num89;
+			}
+			else if (value is float num90)
+			{
+				cameraTargetLocationBufferTime = num90;
+			}
+			else if (value is int num91)
+			{
+				cameraTargetLocationBufferTime = num91;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num92)) ? ((float)value) : ((float)num92));
+			}
+			WorldYawMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "WorldYawMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num657)
+			{
+				cameraTargetLocationBufferTime = (float)num657;
+			}
+			else if (value is float num658)
+			{
+				cameraTargetLocationBufferTime = num658;
+			}
+			else if (value is int num659)
+			{
+				cameraTargetLocationBufferTime = num659;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num660)) ? ((float)value) : ((float)num660));
+			}
+			WorldYawMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "WorldRollMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num597)
+			{
+				cameraTargetLocationBufferTime = (float)num597;
+			}
+			else if (value is float num598)
+			{
+				cameraTargetLocationBufferTime = num598;
+			}
+			else if (value is int num599)
+			{
+				cameraTargetLocationBufferTime = num599;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num600)) ? ((float)value) : ((float)num600));
+			}
+			WorldRollMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "WorldRollMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num553)
+			{
+				cameraTargetLocationBufferTime = (float)num553;
+			}
+			else if (value is float num554)
+			{
+				cameraTargetLocationBufferTime = num554;
+			}
+			else if (value is int num555)
+			{
+				cameraTargetLocationBufferTime = num555;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num556)) ? ((float)value) : ((float)num556));
+			}
+			WorldRollMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CameraZoneMode":
+			CameraZoneMode = (EFightCameraZoneMode)value;
+			break;
+		case "CustomArmOffsetLerpSpeed":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num461)
+			{
+				cameraTargetLocationBufferTime = (float)num461;
+			}
+			else if (value is float num462)
+			{
+				cameraTargetLocationBufferTime = num462;
+			}
+			else if (value is int num463)
+			{
+				cameraTargetLocationBufferTime = num463;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num464)) ? ((float)value) : ((float)num464));
+			}
+			CustomArmOffsetLerpSpeed = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CustomArmOffsetUpDownLimitMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num437)
+			{
+				cameraTargetLocationBufferTime = (float)num437;
+			}
+			else if (value is float num438)
+			{
+				cameraTargetLocationBufferTime = num438;
+			}
+			else if (value is int num439)
+			{
+				cameraTargetLocationBufferTime = num439;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num440)) ? ((float)value) : ((float)num440));
+			}
+			CustomArmOffsetUpDownLimitMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CustomArmOffsetUpDownLimitMin":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num413)
@@ -8262,13 +8534,230 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num416)) ? ((float)value) : ((float)num416));
 			}
-			DynamicFovLerpSpeed = cameraTargetLocationBufferTime;
+			CustomArmOffsetUpDownLimitMin = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "DynamicFovCurve":
-			DynamicFovCurve = (CurveBase)value;
+		case "SoftZoneRollMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num281)
+			{
+				cameraTargetLocationBufferTime = (float)num281;
+			}
+			else if (value is float num282)
+			{
+				cameraTargetLocationBufferTime = num282;
+			}
+			else if (value is int num283)
+			{
+				cameraTargetLocationBufferTime = num283;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num284)) ? ((float)value) : ((float)num284));
+			}
+			SoftZoneRollMax = cameraTargetLocationBufferTime;
 			break;
-		case "TargetDynamicFov":
+		}
+		case "SoftZoneRollAngularSpeed":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num245)
+			{
+				cameraTargetLocationBufferTime = (float)num245;
+			}
+			else if (value is float num246)
+			{
+				cameraTargetLocationBufferTime = num246;
+			}
+			else if (value is int num247)
+			{
+				cameraTargetLocationBufferTime = num247;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num248)) ? ((float)value) : ((float)num248));
+			}
+			SoftZoneRollAngularSpeed = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawZoneSpeedMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num137)
+			{
+				cameraTargetLocationBufferTime = (float)num137;
+			}
+			else if (value is float num138)
+			{
+				cameraTargetLocationBufferTime = num138;
+			}
+			else if (value is int num139)
+			{
+				cameraTargetLocationBufferTime = num139;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num140)) ? ((float)value) : ((float)num140));
+			}
+			YawZoneSpeedMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawZoneSpeedMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num97)
+			{
+				cameraTargetLocationBufferTime = (float)num97;
+			}
+			else if (value is float num98)
+			{
+				cameraTargetLocationBufferTime = num98;
+			}
+			else if (value is int num99)
+			{
+				cameraTargetLocationBufferTime = num99;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num100)) ? ((float)value) : ((float)num100));
+			}
+			YawZoneSpeedMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawSoftZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num57)
+			{
+				cameraTargetLocationBufferTime = (float)num57;
+			}
+			else if (value is float num58)
+			{
+				cameraTargetLocationBufferTime = num58;
+			}
+			else if (value is int num59)
+			{
+				cameraTargetLocationBufferTime = num59;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num60)) ? ((float)value) : ((float)num60));
+			}
+			YawSoftZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawSoftZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num633)
+			{
+				cameraTargetLocationBufferTime = (float)num633;
+			}
+			else if (value is float num634)
+			{
+				cameraTargetLocationBufferTime = num634;
+			}
+			else if (value is int num635)
+			{
+				cameraTargetLocationBufferTime = num635;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num636)) ? ((float)value) : ((float)num636));
+			}
+			YawSoftZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawDeadZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num621)
+			{
+				cameraTargetLocationBufferTime = (float)num621;
+			}
+			else if (value is float num622)
+			{
+				cameraTargetLocationBufferTime = num622;
+			}
+			else if (value is int num623)
+			{
+				cameraTargetLocationBufferTime = num623;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num624)) ? ((float)value) : ((float)num624));
+			}
+			YawDeadZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawDeadZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num573)
+			{
+				cameraTargetLocationBufferTime = (float)num573;
+			}
+			else if (value is float num574)
+			{
+				cameraTargetLocationBufferTime = num574;
+			}
+			else if (value is int num575)
+			{
+				cameraTargetLocationBufferTime = num575;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num576)) ? ((float)value) : ((float)num576));
+			}
+			YawDeadZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawSoftZoneSpeedRatio":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num513)
+			{
+				cameraTargetLocationBufferTime = (float)num513;
+			}
+			else if (value is float num514)
+			{
+				cameraTargetLocationBufferTime = num514;
+			}
+			else if (value is int num515)
+			{
+				cameraTargetLocationBufferTime = num515;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num516)) ? ((float)value) : ((float)num516));
+			}
+			YawSoftZoneSpeedRatio = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawDeadZoneTransToSoftZoneSpeedRatio":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num409)
+			{
+				cameraTargetLocationBufferTime = (float)num409;
+			}
+			else if (value is float num410)
+			{
+				cameraTargetLocationBufferTime = num410;
+			}
+			else if (value is int num411)
+			{
+				cameraTargetLocationBufferTime = num411;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num412)) ? ((float)value) : ((float)num412));
+			}
+			YawDeadZoneTransToSoftZoneSpeedRatio = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawTransToForwardSpeedRatio":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num353)
@@ -8287,10 +8776,274 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num356)) ? ((float)value) : ((float)num356));
 			}
-			TargetDynamicFov = cameraTargetLocationBufferTime;
+			YawTransToForwardSpeedRatio = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "SmoothedClampSpeedRatio":
+		case "YawInputEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num297)
+			{
+				cameraTargetLocationBufferTime = (float)num297;
+			}
+			else if (value is float num298)
+			{
+				cameraTargetLocationBufferTime = num298;
+			}
+			else if (value is int num299)
+			{
+				cameraTargetLocationBufferTime = num299;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num300)) ? ((float)value) : ((float)num300));
+			}
+			YawInputEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawRollbackEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num261)
+			{
+				cameraTargetLocationBufferTime = (float)num261;
+			}
+			else if (value is float num262)
+			{
+				cameraTargetLocationBufferTime = num262;
+			}
+			else if (value is int num263)
+			{
+				cameraTargetLocationBufferTime = num263;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num264)) ? ((float)value) : ((float)num264));
+			}
+			YawRollbackEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "YawSoftZoneRollbackEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num173)
+			{
+				cameraTargetLocationBufferTime = (float)num173;
+			}
+			else if (value is float num174)
+			{
+				cameraTargetLocationBufferTime = num174;
+			}
+			else if (value is int num175)
+			{
+				cameraTargetLocationBufferTime = num175;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num176)) ? ((float)value) : ((float)num176));
+			}
+			YawSoftZoneRollbackEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchInputEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num141)
+			{
+				cameraTargetLocationBufferTime = (float)num141;
+			}
+			else if (value is float num142)
+			{
+				cameraTargetLocationBufferTime = num142;
+			}
+			else if (value is int num143)
+			{
+				cameraTargetLocationBufferTime = num143;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num144)) ? ((float)value) : ((float)num144));
+			}
+			PitchInputEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchRollbackEnableTime":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num49)
+			{
+				cameraTargetLocationBufferTime = (float)num49;
+			}
+			else if (value is float num50)
+			{
+				cameraTargetLocationBufferTime = num50;
+			}
+			else if (value is int num51)
+			{
+				cameraTargetLocationBufferTime = num51;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num52)) ? ((float)value) : ((float)num52));
+			}
+			PitchRollbackEnableTime = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchSoftZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num17)
+			{
+				cameraTargetLocationBufferTime = (float)num17;
+			}
+			else if (value is float num18)
+			{
+				cameraTargetLocationBufferTime = num18;
+			}
+			else if (value is int num19)
+			{
+				cameraTargetLocationBufferTime = num19;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num20)) ? ((float)value) : ((float)num20));
+			}
+			PitchSoftZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchSoftZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num5)
+			{
+				cameraTargetLocationBufferTime = (float)num5;
+			}
+			else if (value is float num6)
+			{
+				cameraTargetLocationBufferTime = num6;
+			}
+			else if (value is int num7)
+			{
+				cameraTargetLocationBufferTime = num7;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num8)) ? ((float)value) : ((float)num8));
+			}
+			PitchSoftZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchDeadZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num605)
+			{
+				cameraTargetLocationBufferTime = (float)num605;
+			}
+			else if (value is float num606)
+			{
+				cameraTargetLocationBufferTime = num606;
+			}
+			else if (value is int num607)
+			{
+				cameraTargetLocationBufferTime = num607;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num608)) ? ((float)value) : ((float)num608));
+			}
+			PitchDeadZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchDeadZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num517)
+			{
+				cameraTargetLocationBufferTime = (float)num517;
+			}
+			else if (value is float num518)
+			{
+				cameraTargetLocationBufferTime = num518;
+			}
+			else if (value is int num519)
+			{
+				cameraTargetLocationBufferTime = num519;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num520)) ? ((float)value) : ((float)num520));
+			}
+			PitchDeadZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchBasis":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num457)
+			{
+				cameraTargetLocationBufferTime = (float)num457;
+			}
+			else if (value is float num458)
+			{
+				cameraTargetLocationBufferTime = num458;
+			}
+			else if (value is int num459)
+			{
+				cameraTargetLocationBufferTime = num459;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num460)) ? ((float)value) : ((float)num460));
+			}
+			PitchBasis = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchZoneSpeedMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num429)
+			{
+				cameraTargetLocationBufferTime = (float)num429;
+			}
+			else if (value is float num430)
+			{
+				cameraTargetLocationBufferTime = num430;
+			}
+			else if (value is int num431)
+			{
+				cameraTargetLocationBufferTime = num431;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num432)) ? ((float)value) : ((float)num432));
+			}
+			PitchZoneSpeedMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "PitchZoneSpeedMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num369)
+			{
+				cameraTargetLocationBufferTime = (float)num369;
+			}
+			else if (value is float num370)
+			{
+				cameraTargetLocationBufferTime = num370;
+			}
+			else if (value is int num371)
+			{
+				cameraTargetLocationBufferTime = num371;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num372)) ? ((float)value) : ((float)num372));
+			}
+			PitchZoneSpeedMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CharAddArmLength":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num321)
@@ -8308,6 +9061,207 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			else
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num324)) ? ((float)value) : ((float)num324));
+			}
+			CharAddArmLength = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CharAddZ":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num265)
+			{
+				cameraTargetLocationBufferTime = (float)num265;
+			}
+			else if (value is float num266)
+			{
+				cameraTargetLocationBufferTime = num266;
+			}
+			else if (value is int num267)
+			{
+				cameraTargetLocationBufferTime = num267;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num268)) ? ((float)value) : ((float)num268));
+			}
+			CharAddZ = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "EnableDynamicFov":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num229)
+			{
+				cameraTargetLocationBufferTime = (float)num229;
+			}
+			else if (value is float num230)
+			{
+				cameraTargetLocationBufferTime = num230;
+			}
+			else if (value is int num231)
+			{
+				cameraTargetLocationBufferTime = num231;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num232)) ? ((float)value) : ((float)num232));
+			}
+			EnableDynamicFov = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DynamicFovMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num205)
+			{
+				cameraTargetLocationBufferTime = (float)num205;
+			}
+			else if (value is float num206)
+			{
+				cameraTargetLocationBufferTime = num206;
+			}
+			else if (value is int num207)
+			{
+				cameraTargetLocationBufferTime = num207;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num208)) ? ((float)value) : ((float)num208));
+			}
+			DynamicFovMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DynamicFovMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num109)
+			{
+				cameraTargetLocationBufferTime = (float)num109;
+			}
+			else if (value is float num110)
+			{
+				cameraTargetLocationBufferTime = num110;
+			}
+			else if (value is int num111)
+			{
+				cameraTargetLocationBufferTime = num111;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num112)) ? ((float)value) : ((float)num112));
+			}
+			DynamicFovMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DynamicFovParamMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num61)
+			{
+				cameraTargetLocationBufferTime = (float)num61;
+			}
+			else if (value is float num62)
+			{
+				cameraTargetLocationBufferTime = num62;
+			}
+			else if (value is int num63)
+			{
+				cameraTargetLocationBufferTime = num63;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num64)) ? ((float)value) : ((float)num64));
+			}
+			DynamicFovParamMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DynamicFovParamMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num9)
+			{
+				cameraTargetLocationBufferTime = (float)num9;
+			}
+			else if (value is float num10)
+			{
+				cameraTargetLocationBufferTime = num10;
+			}
+			else if (value is int num11)
+			{
+				cameraTargetLocationBufferTime = num11;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num12)) ? ((float)value) : ((float)num12));
+			}
+			DynamicFovParamMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DynamicFovLerpSpeed":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num629)
+			{
+				cameraTargetLocationBufferTime = (float)num629;
+			}
+			else if (value is float num630)
+			{
+				cameraTargetLocationBufferTime = num630;
+			}
+			else if (value is int num631)
+			{
+				cameraTargetLocationBufferTime = num631;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num632)) ? ((float)value) : ((float)num632));
+			}
+			DynamicFovLerpSpeed = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "DynamicFovCurve":
+			DynamicFovCurve = (CurveBase)value;
+			break;
+		case "TargetDynamicFov":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num585)
+			{
+				cameraTargetLocationBufferTime = (float)num585;
+			}
+			else if (value is float num586)
+			{
+				cameraTargetLocationBufferTime = num586;
+			}
+			else if (value is int num587)
+			{
+				cameraTargetLocationBufferTime = num587;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num588)) ? ((float)value) : ((float)num588));
+			}
+			TargetDynamicFov = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "SmoothedClampSpeedRatio":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num549)
+			{
+				cameraTargetLocationBufferTime = (float)num549;
+			}
+			else if (value is float num550)
+			{
+				cameraTargetLocationBufferTime = num550;
+			}
+			else if (value is int num551)
+			{
+				cameraTargetLocationBufferTime = num551;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num552)) ? ((float)value) : ((float)num552));
 			}
 			SmoothedClampSpeedRatio = cameraTargetLocationBufferTime;
 			break;
@@ -8348,6 +9302,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CharacterDriveVehicleComponent":
 			CharacterDriveVehicleComponent = (CharacterDriveVehicleComponent)value;
 			break;
+		case "MechaSplineMoveComponent":
+			MechaSplineMoveComponent = (MechaSplineMoveComponent)value;
+			break;
 		case "CharacterMoveEnterState":
 			CharacterMoveEnterState = (ECharMoveState)value;
 			break;
@@ -8362,6 +9319,12 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			break;
 		case "SpecificLockTargetType":
 			SpecificLockTargetType = (ECameraSpecificLockType)value;
+			break;
+		case "SpecificLockTargetGroup":
+			SpecificLockTargetGroup = (ECameraSpecificLockGroup)value;
+			break;
+		case "IsSpecificEnableSoftLock":
+			IsSpecificEnableSoftLock = (bool)value;
 			break;
 		case "LockTargetCameraHandle":
 			LockTargetCameraHandle = (int?)value;
@@ -8396,25 +9359,34 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "ArmLocationFadeElapseTime":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num261)
+			if (value is double num493)
 			{
-				cameraTargetLocationBufferTime = (float)num261;
+				cameraTargetLocationBufferTime = (float)num493;
 			}
-			else if (value is float num262)
+			else if (value is float num494)
 			{
-				cameraTargetLocationBufferTime = num262;
+				cameraTargetLocationBufferTime = num494;
 			}
-			else if (value is int num263)
+			else if (value is int num495)
 			{
-				cameraTargetLocationBufferTime = num263;
+				cameraTargetLocationBufferTime = num495;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num264)) ? ((float)value) : ((float)num264));
+				cameraTargetLocationBufferTime = ((!(value is long num496)) ? ((float)value) : ((float)num496));
 			}
 			ArmLocationFadeElapseTime = cameraTargetLocationBufferTime;
 			break;
 		}
+		case "ArmLocationFadeCurve":
+			ArmLocationFadeCurve = (CurveBase)value;
+			break;
+		case "TempArmLocationLerp":
+			TempArmLocationLerp = (FVectorDouble)value;
+			break;
+		case "TempArmLocationLerpProxy":
+			TempArmLocationLerpProxy = (Vector)value;
+			break;
 		case "VehicleEntityHandle":
 			VehicleEntityHandle = (EntityHandle)value;
 			break;
@@ -8463,21 +9435,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "TempArmLength":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num213)
+			if (value is double num441)
 			{
-				cameraTargetLocationBufferTime = (float)num213;
+				cameraTargetLocationBufferTime = (float)num441;
 			}
-			else if (value is float num214)
+			else if (value is float num442)
 			{
-				cameraTargetLocationBufferTime = num214;
+				cameraTargetLocationBufferTime = num442;
 			}
-			else if (value is int num215)
+			else if (value is int num443)
 			{
-				cameraTargetLocationBufferTime = num215;
+				cameraTargetLocationBufferTime = num443;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num216)) ? ((float)value) : ((float)num216));
+				cameraTargetLocationBufferTime = ((!(value is long num444)) ? ((float)value) : ((float)num444));
 			}
 			TempArmLength = cameraTargetLocationBufferTime;
 			break;
@@ -8488,21 +9460,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "ArmLocationFadeDuration":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num177)
+			if (value is double num401)
 			{
-				cameraTargetLocationBufferTime = (float)num177;
+				cameraTargetLocationBufferTime = (float)num401;
 			}
-			else if (value is float num178)
+			else if (value is float num402)
 			{
-				cameraTargetLocationBufferTime = num178;
+				cameraTargetLocationBufferTime = num402;
 			}
-			else if (value is int num179)
+			else if (value is int num403)
 			{
-				cameraTargetLocationBufferTime = num179;
+				cameraTargetLocationBufferTime = num403;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num180)) ? ((float)value) : ((float)num180));
+				cameraTargetLocationBufferTime = ((!(value is long num404)) ? ((float)value) : ((float)num404));
 			}
 			ArmLocationFadeDuration = cameraTargetLocationBufferTime;
 			break;
@@ -8525,21 +9497,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "FadeDuration":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num169)
+			if (value is double num357)
 			{
-				cameraTargetLocationBufferTime = (float)num169;
+				cameraTargetLocationBufferTime = (float)num357;
 			}
-			else if (value is float num170)
+			else if (value is float num358)
 			{
-				cameraTargetLocationBufferTime = num170;
+				cameraTargetLocationBufferTime = num358;
 			}
-			else if (value is int num171)
+			else if (value is int num359)
 			{
-				cameraTargetLocationBufferTime = num171;
+				cameraTargetLocationBufferTime = num359;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num172)) ? ((float)value) : ((float)num172));
+				cameraTargetLocationBufferTime = ((!(value is long num360)) ? ((float)value) : ((float)num360));
 			}
 			FadeDuration = cameraTargetLocationBufferTime;
 			break;
@@ -8553,21 +9525,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "FadeElapse":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num85)
+			if (value is double num305)
 			{
-				cameraTargetLocationBufferTime = (float)num85;
+				cameraTargetLocationBufferTime = (float)num305;
 			}
-			else if (value is float num86)
+			else if (value is float num306)
 			{
-				cameraTargetLocationBufferTime = num86;
+				cameraTargetLocationBufferTime = num306;
 			}
-			else if (value is int num87)
+			else if (value is int num307)
 			{
-				cameraTargetLocationBufferTime = num87;
+				cameraTargetLocationBufferTime = num307;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num88)) ? ((float)value) : ((float)num88));
+				cameraTargetLocationBufferTime = ((!(value is long num308)) ? ((float)value) : ((float)num308));
 			}
 			FadeElapse = cameraTargetLocationBufferTime;
 			break;
@@ -8575,21 +9547,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CameraArmCenterRightInputTime":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num49)
+			if (value is double num269)
 			{
-				cameraTargetLocationBufferTime = (float)num49;
+				cameraTargetLocationBufferTime = (float)num269;
 			}
-			else if (value is float num50)
+			else if (value is float num270)
 			{
-				cameraTargetLocationBufferTime = num50;
+				cameraTargetLocationBufferTime = num270;
 			}
-			else if (value is int num51)
+			else if (value is int num271)
 			{
-				cameraTargetLocationBufferTime = num51;
+				cameraTargetLocationBufferTime = num271;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num52)) ? ((float)value) : ((float)num52));
+				cameraTargetLocationBufferTime = ((!(value is long num272)) ? ((float)value) : ((float)num272));
 			}
 			CameraArmCenterRightInputTime = cameraTargetLocationBufferTime;
 			break;
@@ -8597,21 +9569,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CameraArmCenterRightRollbackTime":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num5)
+			if (value is double num225)
 			{
-				cameraTargetLocationBufferTime = (float)num5;
+				cameraTargetLocationBufferTime = (float)num225;
 			}
-			else if (value is float num6)
+			else if (value is float num226)
 			{
-				cameraTargetLocationBufferTime = num6;
+				cameraTargetLocationBufferTime = num226;
 			}
-			else if (value is int num7)
+			else if (value is int num227)
 			{
-				cameraTargetLocationBufferTime = num7;
+				cameraTargetLocationBufferTime = num227;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num8)) ? ((float)value) : ((float)num8));
+				cameraTargetLocationBufferTime = ((!(value is long num228)) ? ((float)value) : ((float)num228));
 			}
 			CameraArmCenterRightRollbackTime = cameraTargetLocationBufferTime;
 			break;
@@ -8694,6 +9666,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CameraSpecialGameplayController":
 			CameraSpecialGameplayController = (CameraSpecialGameplayController)value;
 			break;
+		case "CameraDiveController":
+			CameraDiveController = (CameraDiveController)value;
+			break;
 		case "CameraRotation":
 			CameraRotation = (Rotator)value;
 			break;
@@ -8727,43 +9702,65 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "SuppressClearRollFlags":
 		{
 			int screenSizeRefY;
-			if (value is double num513)
+			if (value is double num197)
 			{
-				screenSizeRefY = (int)num513;
+				screenSizeRefY = (int)num197;
 			}
-			else if (value is float num514)
+			else if (value is float num198)
 			{
-				screenSizeRefY = (int)num514;
+				screenSizeRefY = (int)num198;
 			}
-			else if (value is int num515)
+			else if (value is int num199)
 			{
-				screenSizeRefY = num515;
+				screenSizeRefY = num199;
 			}
 			else
 			{
-				screenSizeRefY = (int)((!(value is long num516)) ? ((int)value) : num516);
+				screenSizeRefY = (int)((!(value is long num200)) ? ((int)value) : num200);
 			}
 			SuppressClearRollFlags = screenSizeRefY;
+			break;
+		}
+		case "HorizonRoll":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num113)
+			{
+				cameraTargetLocationBufferTime = (float)num113;
+			}
+			else if (value is float num114)
+			{
+				cameraTargetLocationBufferTime = num114;
+			}
+			else if (value is int num115)
+			{
+				cameraTargetLocationBufferTime = num115;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num116)) ? ((float)value) : ((float)num116));
+			}
+			HorizonRoll = cameraTargetLocationBufferTime;
 			break;
 		}
 		case "FloatUpHeight":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num477)
+			if (value is double num81)
 			{
-				cameraTargetLocationBufferTime = (float)num477;
+				cameraTargetLocationBufferTime = (float)num81;
 			}
-			else if (value is float num478)
+			else if (value is float num82)
 			{
-				cameraTargetLocationBufferTime = num478;
+				cameraTargetLocationBufferTime = num82;
 			}
-			else if (value is int num479)
+			else if (value is int num83)
 			{
-				cameraTargetLocationBufferTime = num479;
+				cameraTargetLocationBufferTime = num83;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num480)) ? ((float)value) : ((float)num480));
+				cameraTargetLocationBufferTime = ((!(value is long num84)) ? ((float)value) : ((float)num84));
 			}
 			FloatUpHeight = cameraTargetLocationBufferTime;
 			break;
@@ -8825,21 +9822,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CurrentArmCenterForwardEdgeMin":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num437)
+			if (value is double num21)
 			{
-				cameraTargetLocationBufferTime = (float)num437;
+				cameraTargetLocationBufferTime = (float)num21;
 			}
-			else if (value is float num438)
+			else if (value is float num22)
 			{
-				cameraTargetLocationBufferTime = num438;
+				cameraTargetLocationBufferTime = num22;
 			}
-			else if (value is int num439)
+			else if (value is int num23)
 			{
-				cameraTargetLocationBufferTime = num439;
+				cameraTargetLocationBufferTime = num23;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num440)) ? ((float)value) : ((float)num440));
+				cameraTargetLocationBufferTime = ((!(value is long num24)) ? ((float)value) : ((float)num24));
 			}
 			CurrentArmCenterForwardEdgeMin = cameraTargetLocationBufferTime;
 			break;
@@ -8847,26 +9844,290 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "CurrentArmCenterForwardEdgeMax":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num405)
+			if (value is double num645)
 			{
-				cameraTargetLocationBufferTime = (float)num405;
+				cameraTargetLocationBufferTime = (float)num645;
 			}
-			else if (value is float num406)
+			else if (value is float num646)
 			{
-				cameraTargetLocationBufferTime = num406;
+				cameraTargetLocationBufferTime = num646;
 			}
-			else if (value is int num407)
+			else if (value is int num647)
 			{
-				cameraTargetLocationBufferTime = num407;
+				cameraTargetLocationBufferTime = num647;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num408)) ? ((float)value) : ((float)num408));
+				cameraTargetLocationBufferTime = ((!(value is long num648)) ? ((float)value) : ((float)num648));
 			}
 			CurrentArmCenterForwardEdgeMax = cameraTargetLocationBufferTime;
 			break;
 		}
 		case "CurrentArmCenterRightEdgeMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num609)
+			{
+				cameraTargetLocationBufferTime = (float)num609;
+			}
+			else if (value is float num610)
+			{
+				cameraTargetLocationBufferTime = num610;
+			}
+			else if (value is int num611)
+			{
+				cameraTargetLocationBufferTime = num611;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num612)) ? ((float)value) : ((float)num612));
+			}
+			CurrentArmCenterRightEdgeMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterRightEdgeMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num569)
+			{
+				cameraTargetLocationBufferTime = (float)num569;
+			}
+			else if (value is float num570)
+			{
+				cameraTargetLocationBufferTime = num570;
+			}
+			else if (value is int num571)
+			{
+				cameraTargetLocationBufferTime = num571;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num572)) ? ((float)value) : ((float)num572));
+			}
+			CurrentArmCenterRightEdgeMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterUpEdgeMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num545)
+			{
+				cameraTargetLocationBufferTime = (float)num545;
+			}
+			else if (value is float num546)
+			{
+				cameraTargetLocationBufferTime = num546;
+			}
+			else if (value is int num547)
+			{
+				cameraTargetLocationBufferTime = num547;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num548)) ? ((float)value) : ((float)num548));
+			}
+			CurrentArmCenterUpEdgeMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterUpEdgeMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num541)
+			{
+				cameraTargetLocationBufferTime = (float)num541;
+			}
+			else if (value is float num542)
+			{
+				cameraTargetLocationBufferTime = num542;
+			}
+			else if (value is int num543)
+			{
+				cameraTargetLocationBufferTime = num543;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num544)) ? ((float)value) : ((float)num544));
+			}
+			CurrentArmCenterUpEdgeMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterForwardDeadZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num537)
+			{
+				cameraTargetLocationBufferTime = (float)num537;
+			}
+			else if (value is float num538)
+			{
+				cameraTargetLocationBufferTime = num538;
+			}
+			else if (value is int num539)
+			{
+				cameraTargetLocationBufferTime = num539;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num540)) ? ((float)value) : ((float)num540));
+			}
+			CurrentArmCenterForwardDeadZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterForwardDeadZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num533)
+			{
+				cameraTargetLocationBufferTime = (float)num533;
+			}
+			else if (value is float num534)
+			{
+				cameraTargetLocationBufferTime = num534;
+			}
+			else if (value is int num535)
+			{
+				cameraTargetLocationBufferTime = num535;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num536)) ? ((float)value) : ((float)num536));
+			}
+			CurrentArmCenterForwardDeadZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterRightDeadZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num497)
+			{
+				cameraTargetLocationBufferTime = (float)num497;
+			}
+			else if (value is float num498)
+			{
+				cameraTargetLocationBufferTime = num498;
+			}
+			else if (value is int num499)
+			{
+				cameraTargetLocationBufferTime = num499;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num500)) ? ((float)value) : ((float)num500));
+			}
+			CurrentArmCenterRightDeadZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterRightDeadZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num485)
+			{
+				cameraTargetLocationBufferTime = (float)num485;
+			}
+			else if (value is float num486)
+			{
+				cameraTargetLocationBufferTime = num486;
+			}
+			else if (value is int num487)
+			{
+				cameraTargetLocationBufferTime = num487;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num488)) ? ((float)value) : ((float)num488));
+			}
+			CurrentArmCenterRightDeadZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterUpDeadZoneMin":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num481)
+			{
+				cameraTargetLocationBufferTime = (float)num481;
+			}
+			else if (value is float num482)
+			{
+				cameraTargetLocationBufferTime = num482;
+			}
+			else if (value is int num483)
+			{
+				cameraTargetLocationBufferTime = num483;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num484)) ? ((float)value) : ((float)num484));
+			}
+			CurrentArmCenterUpDeadZoneMin = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentArmCenterUpDeadZoneMax":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num453)
+			{
+				cameraTargetLocationBufferTime = (float)num453;
+			}
+			else if (value is float num454)
+			{
+				cameraTargetLocationBufferTime = num454;
+			}
+			else if (value is int num455)
+			{
+				cameraTargetLocationBufferTime = num455;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num456)) ? ((float)value) : ((float)num456));
+			}
+			CurrentArmCenterUpDeadZoneMax = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardSoftZoneOffsetTransitionSpeed":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num421)
+			{
+				cameraTargetLocationBufferTime = (float)num421;
+			}
+			else if (value is float num422)
+			{
+				cameraTargetLocationBufferTime = num422;
+			}
+			else if (value is int num423)
+			{
+				cameraTargetLocationBufferTime = num423;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num424)) ? ((float)value) : ((float)num424));
+			}
+			ArmCenterForwardSoftZoneOffsetTransitionSpeed = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterForwardDeadZoneOffsetTransitionSpeed":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num397)
+			{
+				cameraTargetLocationBufferTime = (float)num397;
+			}
+			else if (value is float num398)
+			{
+				cameraTargetLocationBufferTime = num398;
+			}
+			else if (value is int num399)
+			{
+				cameraTargetLocationBufferTime = num399;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num400)) ? ((float)value) : ((float)num400));
+			}
+			ArmCenterForwardDeadZoneOffsetTransitionSpeed = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "ArmCenterUpSoftZoneOffsetTransitionSpeed":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num365)
@@ -8885,142 +10146,54 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num368)) ? ((float)value) : ((float)num368));
 			}
-			CurrentArmCenterRightEdgeMin = cameraTargetLocationBufferTime;
+			ArmCenterUpSoftZoneOffsetTransitionSpeed = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "CurrentArmCenterRightEdgeMax":
+		case "ArmCenterUpDeadZoneOffsetTransitionSpeed":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num325)
+			if (value is double num333)
 			{
-				cameraTargetLocationBufferTime = (float)num325;
+				cameraTargetLocationBufferTime = (float)num333;
 			}
-			else if (value is float num326)
+			else if (value is float num334)
 			{
-				cameraTargetLocationBufferTime = num326;
+				cameraTargetLocationBufferTime = num334;
 			}
-			else if (value is int num327)
+			else if (value is int num335)
 			{
-				cameraTargetLocationBufferTime = num327;
+				cameraTargetLocationBufferTime = num335;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num328)) ? ((float)value) : ((float)num328));
+				cameraTargetLocationBufferTime = ((!(value is long num336)) ? ((float)value) : ((float)num336));
 			}
-			CurrentArmCenterRightEdgeMax = cameraTargetLocationBufferTime;
+			ArmCenterUpDeadZoneOffsetTransitionSpeed = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "CurrentArmCenterUpEdgeMin":
+		case "ArmCenterRightSoftZoneOffsetTransitionSpeed":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num313)
+			if (value is double num293)
 			{
-				cameraTargetLocationBufferTime = (float)num313;
+				cameraTargetLocationBufferTime = (float)num293;
 			}
-			else if (value is float num314)
+			else if (value is float num294)
 			{
-				cameraTargetLocationBufferTime = num314;
+				cameraTargetLocationBufferTime = num294;
 			}
-			else if (value is int num315)
+			else if (value is int num295)
 			{
-				cameraTargetLocationBufferTime = num315;
+				cameraTargetLocationBufferTime = num295;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num316)) ? ((float)value) : ((float)num316));
+				cameraTargetLocationBufferTime = ((!(value is long num296)) ? ((float)value) : ((float)num296));
 			}
-			CurrentArmCenterUpEdgeMin = cameraTargetLocationBufferTime;
+			ArmCenterRightSoftZoneOffsetTransitionSpeed = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "CurrentArmCenterUpEdgeMax":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num309)
-			{
-				cameraTargetLocationBufferTime = (float)num309;
-			}
-			else if (value is float num310)
-			{
-				cameraTargetLocationBufferTime = num310;
-			}
-			else if (value is int num311)
-			{
-				cameraTargetLocationBufferTime = num311;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num312)) ? ((float)value) : ((float)num312));
-			}
-			CurrentArmCenterUpEdgeMax = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "DefaultLandscapeLodScaleFactor":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num305)
-			{
-				cameraTargetLocationBufferTime = (float)num305;
-			}
-			else if (value is float num306)
-			{
-				cameraTargetLocationBufferTime = num306;
-			}
-			else if (value is int num307)
-			{
-				cameraTargetLocationBufferTime = num307;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num308)) ? ((float)value) : ((float)num308));
-			}
-			DefaultLandscapeLodScaleFactor = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "LastFrameFov":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num273)
-			{
-				cameraTargetLocationBufferTime = (float)num273;
-			}
-			else if (value is float num274)
-			{
-				cameraTargetLocationBufferTime = num274;
-			}
-			else if (value is int num275)
-			{
-				cameraTargetLocationBufferTime = num275;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num276)) ? ((float)value) : ((float)num276));
-			}
-			LastFrameFov = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "StartFloatUpHeightRatio":
-		{
-			float cameraTargetLocationBufferTime;
-			if (value is double num257)
-			{
-				cameraTargetLocationBufferTime = (float)num257;
-			}
-			else if (value is float num258)
-			{
-				cameraTargetLocationBufferTime = num258;
-			}
-			else if (value is int num259)
-			{
-				cameraTargetLocationBufferTime = num259;
-			}
-			else
-			{
-				cameraTargetLocationBufferTime = ((!(value is long num260)) ? ((float)value) : ((float)num260));
-			}
-			StartFloatUpHeightRatio = cameraTargetLocationBufferTime;
-			break;
-		}
-		case "CurrentFloatUpHeightRatio":
+		case "ArmCenterRightDeadZoneOffsetTransitionSpeed":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num253)
@@ -9039,16 +10212,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num256)) ? ((float)value) : ((float)num256));
 			}
-			CurrentFloatUpHeightRatio = cameraTargetLocationBufferTime;
+			ArmCenterRightDeadZoneOffsetTransitionSpeed = cameraTargetLocationBufferTime;
 			break;
 		}
-		case "EnableVehicleWaterFallCamera":
-			EnableVehicleWaterFallCamera = (bool)value;
-			break;
-		case "LastFrameAttachToVehicle":
-			LastFrameAttachToVehicle = (bool)value;
-			break;
-		case "FinalCameraDistance":
+		case "DefaultLandscapeLodScaleFactor":
 		{
 			float cameraTargetLocationBufferTime;
 			if (value is double num221)
@@ -9067,27 +10234,121 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			{
 				cameraTargetLocationBufferTime = ((!(value is long num224)) ? ((float)value) : ((float)num224));
 			}
+			DefaultLandscapeLodScaleFactor = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "LastFrameFov":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num217)
+			{
+				cameraTargetLocationBufferTime = (float)num217;
+			}
+			else if (value is float num218)
+			{
+				cameraTargetLocationBufferTime = num218;
+			}
+			else if (value is int num219)
+			{
+				cameraTargetLocationBufferTime = num219;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num220)) ? ((float)value) : ((float)num220));
+			}
+			LastFrameFov = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "StartFloatUpHeightRatio":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num213)
+			{
+				cameraTargetLocationBufferTime = (float)num213;
+			}
+			else if (value is float num214)
+			{
+				cameraTargetLocationBufferTime = num214;
+			}
+			else if (value is int num215)
+			{
+				cameraTargetLocationBufferTime = num215;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num216)) ? ((float)value) : ((float)num216));
+			}
+			StartFloatUpHeightRatio = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "CurrentFloatUpHeightRatio":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num209)
+			{
+				cameraTargetLocationBufferTime = (float)num209;
+			}
+			else if (value is float num210)
+			{
+				cameraTargetLocationBufferTime = num210;
+			}
+			else if (value is int num211)
+			{
+				cameraTargetLocationBufferTime = num211;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num212)) ? ((float)value) : ((float)num212));
+			}
+			CurrentFloatUpHeightRatio = cameraTargetLocationBufferTime;
+			break;
+		}
+		case "EnableVehicleWaterFallCamera":
+			EnableVehicleWaterFallCamera = (bool)value;
+			break;
+		case "LastFrameAttachToVehicle":
+			LastFrameAttachToVehicle = (bool)value;
+			break;
+		case "FinalCameraDistance":
+		{
+			float cameraTargetLocationBufferTime;
+			if (value is double num201)
+			{
+				cameraTargetLocationBufferTime = (float)num201;
+			}
+			else if (value is float num202)
+			{
+				cameraTargetLocationBufferTime = num202;
+			}
+			else if (value is int num203)
+			{
+				cameraTargetLocationBufferTime = num203;
+			}
+			else
+			{
+				cameraTargetLocationBufferTime = ((!(value is long num204)) ? ((float)value) : ((float)num204));
+			}
 			FinalCameraDistance = cameraTargetLocationBufferTime;
 			break;
 		}
 		case "NanOutputTime":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num189)
+			if (value is double num161)
 			{
-				cameraTargetLocationBufferTime = (float)num189;
+				cameraTargetLocationBufferTime = (float)num161;
 			}
-			else if (value is float num190)
+			else if (value is float num162)
 			{
-				cameraTargetLocationBufferTime = num190;
+				cameraTargetLocationBufferTime = num162;
 			}
-			else if (value is int num191)
+			else if (value is int num163)
 			{
-				cameraTargetLocationBufferTime = num191;
+				cameraTargetLocationBufferTime = num163;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num192)) ? ((float)value) : ((float)num192));
+				cameraTargetLocationBufferTime = ((!(value is long num164)) ? ((float)value) : ((float)num164));
 			}
 			NanOutputTime = cameraTargetLocationBufferTime;
 			break;
@@ -9125,21 +10386,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "OutputDiagnosticCameraDistanceExp":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num173)
+			if (value is double num125)
 			{
-				cameraTargetLocationBufferTime = (float)num173;
+				cameraTargetLocationBufferTime = (float)num125;
 			}
-			else if (value is float num174)
+			else if (value is float num126)
 			{
-				cameraTargetLocationBufferTime = num174;
+				cameraTargetLocationBufferTime = num126;
 			}
-			else if (value is int num175)
+			else if (value is int num127)
 			{
-				cameraTargetLocationBufferTime = num175;
+				cameraTargetLocationBufferTime = num127;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num176)) ? ((float)value) : ((float)num176));
+				cameraTargetLocationBufferTime = ((!(value is long num128)) ? ((float)value) : ((float)num128));
 			}
 			OutputDiagnosticCameraDistanceExp = cameraTargetLocationBufferTime;
 			break;
@@ -9147,21 +10408,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "OutputDiagnosticCameraDistanceSquared":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num133)
+			if (value is double num85)
 			{
-				cameraTargetLocationBufferTime = (float)num133;
+				cameraTargetLocationBufferTime = (float)num85;
 			}
-			else if (value is float num134)
+			else if (value is float num86)
 			{
-				cameraTargetLocationBufferTime = num134;
+				cameraTargetLocationBufferTime = num86;
 			}
-			else if (value is int num135)
+			else if (value is int num87)
 			{
-				cameraTargetLocationBufferTime = num135;
+				cameraTargetLocationBufferTime = num87;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num136)) ? ((float)value) : ((float)num136));
+				cameraTargetLocationBufferTime = ((!(value is long num88)) ? ((float)value) : ((float)num88));
 			}
 			OutputDiagnosticCameraDistanceSquared = cameraTargetLocationBufferTime;
 			break;
@@ -9169,21 +10430,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "SelfCenteredTimeDilation":
 		{
 			float cameraTargetLocationBufferTime;
-			if (value is double num105)
+			if (value is double num73)
 			{
-				cameraTargetLocationBufferTime = (float)num105;
+				cameraTargetLocationBufferTime = (float)num73;
 			}
-			else if (value is float num106)
+			else if (value is float num74)
 			{
-				cameraTargetLocationBufferTime = num106;
+				cameraTargetLocationBufferTime = num74;
 			}
-			else if (value is int num107)
+			else if (value is int num75)
 			{
-				cameraTargetLocationBufferTime = num107;
+				cameraTargetLocationBufferTime = num75;
 			}
 			else
 			{
-				cameraTargetLocationBufferTime = ((!(value is long num108)) ? ((float)value) : ((float)num108));
+				cameraTargetLocationBufferTime = ((!(value is long num76)) ? ((float)value) : ((float)num76));
 			}
 			SelfCenteredTimeDilation = cameraTargetLocationBufferTime;
 			break;
@@ -9194,21 +10455,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "ScreenSizeRefX":
 		{
 			int screenSizeRefY;
-			if (value is double num65)
+			if (value is double num69)
 			{
-				screenSizeRefY = (int)num65;
+				screenSizeRefY = (int)num69;
 			}
-			else if (value is float num66)
+			else if (value is float num70)
 			{
-				screenSizeRefY = (int)num66;
+				screenSizeRefY = (int)num70;
 			}
-			else if (value is int num67)
+			else if (value is int num71)
 			{
-				screenSizeRefY = num67;
+				screenSizeRefY = num71;
 			}
 			else
 			{
-				screenSizeRefY = (int)((!(value is long num68)) ? ((int)value) : num68);
+				screenSizeRefY = (int)((!(value is long num72)) ? ((int)value) : num72);
 			}
 			ScreenSizeRefX = screenSizeRefY;
 			break;
@@ -9216,21 +10477,21 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		case "ScreenSizeRefY":
 		{
 			int screenSizeRefY;
-			if (value is double num25)
+			if (value is double num37)
 			{
-				screenSizeRefY = (int)num25;
+				screenSizeRefY = (int)num37;
 			}
-			else if (value is float num26)
+			else if (value is float num38)
 			{
-				screenSizeRefY = (int)num26;
+				screenSizeRefY = (int)num38;
 			}
-			else if (value is int num27)
+			else if (value is int num39)
 			{
-				screenSizeRefY = num27;
+				screenSizeRefY = num39;
 			}
 			else
 			{
-				screenSizeRefY = (int)((!(value is long num28)) ? ((int)value) : num28);
+				screenSizeRefY = (int)((!(value is long num40)) ? ((int)value) : num40);
 			}
 			ScreenSizeRefY = screenSizeRefY;
 			break;
@@ -9285,6 +10546,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("CheckCollisionProbeSize", CheckCollisionProbeSize);
 		yield return ("CheckWidth", CheckWidth);
 		yield return ("CollisionAdditionalHeightInWater", CollisionAdditionalHeightInWater);
+		yield return ("WaterEntryDuration", WaterEntryDuration);
+		yield return ("WaterExitDuration", WaterExitDuration);
+		yield return ("WaterExitPitch", WaterExitPitch);
 		yield return ("DefaultPitchHorizontalOffset", DefaultPitchHorizontalOffset);
 		yield return ("DefaultPitchVerticalOffset", DefaultPitchVerticalOffset);
 		yield return ("DefaultPitchInRangeMin", DefaultPitchInRangeMin);
@@ -9322,6 +10586,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("ArmCenterUpSpeedMax", ArmCenterUpSpeedMax);
 		yield return ("ArmCenterUpEdgeMin", ArmCenterUpEdgeMin);
 		yield return ("ArmCenterUpEdgeMax", ArmCenterUpEdgeMax);
+		yield return ("ArmCenterUpDeadZoneMin", ArmCenterUpDeadZoneMin);
+		yield return ("ArmCenterUpDeadZoneMax", ArmCenterUpDeadZoneMax);
 		yield return ("ArmCenterUpCurve", ArmCenterUpCurve);
 		yield return ("ArmCenterUpInputEnableTime", ArmCenterUpInputEnableTime);
 		yield return ("ArmCenterUpRollbackEnableTime", ArmCenterUpRollbackEnableTime);
@@ -9329,6 +10595,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("ArmCenterForwardSpeedMax", ArmCenterForwardSpeedMax);
 		yield return ("ArmCenterForwardEdgeMin", ArmCenterForwardEdgeMin);
 		yield return ("ArmCenterForwardEdgeMax", ArmCenterForwardEdgeMax);
+		yield return ("ArmCenterForwardDeadZoneMin", ArmCenterForwardDeadZoneMin);
+		yield return ("ArmCenterForwardDeadZoneMax", ArmCenterForwardDeadZoneMax);
 		yield return ("ArmCenterForwardCurve", ArmCenterForwardCurve);
 		yield return ("ArmCenterForwardInputEnableTime", ArmCenterForwardInputEnableTime);
 		yield return ("ArmCenterForwardRollbackEnableTime", ArmCenterForwardRollbackEnableTime);
@@ -9336,6 +10604,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("ArmCenterRightSpeedMax", ArmCenterRightSpeedMax);
 		yield return ("ArmCenterRightEdgeMin", ArmCenterRightEdgeMin);
 		yield return ("ArmCenterRightEdgeMax", ArmCenterRightEdgeMax);
+		yield return ("ArmCenterRightDeadZoneMin", ArmCenterRightDeadZoneMin);
+		yield return ("ArmCenterRightDeadZoneMax", ArmCenterRightDeadZoneMax);
 		yield return ("ArmCenterRightCurve", ArmCenterRightCurve);
 		yield return ("ArmCenterRightReverseSpeed", ArmCenterRightReverseSpeed);
 		yield return ("ArmCenterRightReverseRotationEdge", ArmCenterRightReverseRotationEdge);
@@ -9355,6 +10625,11 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("WorldRollMin", WorldRollMin);
 		yield return ("WorldRollMax", WorldRollMax);
 		yield return ("CameraZoneMode", CameraZoneMode);
+		yield return ("CustomArmOffsetLerpSpeed", CustomArmOffsetLerpSpeed);
+		yield return ("CustomArmOffsetUpDownLimitMax", CustomArmOffsetUpDownLimitMax);
+		yield return ("CustomArmOffsetUpDownLimitMin", CustomArmOffsetUpDownLimitMin);
+		yield return ("SoftZoneRollMax", SoftZoneRollMax);
+		yield return ("SoftZoneRollAngularSpeed", SoftZoneRollAngularSpeed);
 		yield return ("YawZoneSpeedMin", YawZoneSpeedMin);
 		yield return ("YawZoneSpeedMax", YawZoneSpeedMax);
 		yield return ("YawSoftZoneMin", YawSoftZoneMin);
@@ -9401,11 +10676,14 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("CharacterInputComponent", CharacterInputComponent);
 		yield return ("CharacterTagComponentInternal", CharacterTagComponentInternal);
 		yield return ("CharacterDriveVehicleComponent", CharacterDriveVehicleComponent);
+		yield return ("MechaSplineMoveComponent", MechaSplineMoveComponent);
 		yield return ("CharacterMoveEnterState", CharacterMoveEnterState);
 		yield return ("FollowShooterEntityHandle", FollowShooterEntityHandle);
 		yield return ("FollowShooterTagComponentInternal", FollowShooterTagComponentInternal);
 		yield return ("IsSpecificLockTarget", IsSpecificLockTarget);
 		yield return ("SpecificLockTargetType", SpecificLockTargetType);
+		yield return ("SpecificLockTargetGroup", SpecificLockTargetGroup);
+		yield return ("IsSpecificEnableSoftLock", IsSpecificEnableSoftLock);
 		yield return ("LockTargetCameraHandle", LockTargetCameraHandle);
 		yield return ("TargetEntity", TargetEntity);
 		yield return ("TargetTagComponentInternal", TargetTagComponentInternal);
@@ -9417,6 +10695,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("IsFixingZ", IsFixingZ);
 		yield return ("RestoreFollowingOnChangeRole", RestoreFollowingOnChangeRole);
 		yield return ("ArmLocationFadeElapseTime", ArmLocationFadeElapseTime);
+		yield return ("ArmLocationFadeCurve", ArmLocationFadeCurve);
+		yield return ("TempArmLocationLerp", TempArmLocationLerp);
+		yield return ("TempArmLocationLerpProxy", TempArmLocationLerpProxy);
 		yield return ("VehicleEntityHandle", VehicleEntityHandle);
 		yield return ("VehicleActorComponent", VehicleActorComponent);
 		yield return ("VehicleMoveComponent", VehicleMoveComponent);
@@ -9479,6 +10760,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("CameraGravityController", CameraGravityController);
 		yield return ("CameraSplineMoveController", CameraSplineMoveController);
 		yield return ("CameraSpecialGameplayController", CameraSpecialGameplayController);
+		yield return ("CameraDiveController", CameraDiveController);
 		yield return ("CameraControllerUpdateList", CameraControllerUpdateList);
 		yield return ("PreTickCameraControllerUpdateList", PreTickCameraControllerUpdateList);
 		yield return ("TickCameraControllerUpdateList", TickCameraControllerUpdateList);
@@ -9494,6 +10776,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("IsModifiedFov", IsModifiedFov);
 		yield return ("SuppressClearRollFlags", SuppressClearRollFlags);
 		yield return ("ShouldClearRoll", ShouldClearRoll);
+		yield return ("HorizonRoll", HorizonRoll);
 		yield return ("FloatUpHeight", FloatUpHeight);
 		yield return ("DisplayComponentInternal", DisplayComponentInternal);
 		yield return ("CacheCameraVector", CacheCameraVector);
@@ -9502,6 +10785,10 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("CameraQuat", CameraQuat);
 		yield return ("CameraQuatInverse", CameraQuatInverse);
 		yield return ("ArmLocationDelta", ArmLocationDelta);
+		yield return ("CustomArmOffset", CustomArmOffset);
+		yield return ("CustomArmOffsetTarget", CustomArmOffsetTarget);
+		yield return ("FadeStartCustomArmOffset", FadeStartCustomArmOffset);
+		yield return ("LastCustomArmWorldOffset", LastCustomArmWorldOffset);
 		yield return ("TempVector", TempVector);
 		yield return ("TempVector2", TempVector2);
 		yield return ("TempVector3", TempVector3);
@@ -9541,6 +10828,18 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("CurrentArmCenterRightEdgeMax", CurrentArmCenterRightEdgeMax);
 		yield return ("CurrentArmCenterUpEdgeMin", CurrentArmCenterUpEdgeMin);
 		yield return ("CurrentArmCenterUpEdgeMax", CurrentArmCenterUpEdgeMax);
+		yield return ("CurrentArmCenterForwardDeadZoneMin", CurrentArmCenterForwardDeadZoneMin);
+		yield return ("CurrentArmCenterForwardDeadZoneMax", CurrentArmCenterForwardDeadZoneMax);
+		yield return ("CurrentArmCenterRightDeadZoneMin", CurrentArmCenterRightDeadZoneMin);
+		yield return ("CurrentArmCenterRightDeadZoneMax", CurrentArmCenterRightDeadZoneMax);
+		yield return ("CurrentArmCenterUpDeadZoneMin", CurrentArmCenterUpDeadZoneMin);
+		yield return ("CurrentArmCenterUpDeadZoneMax", CurrentArmCenterUpDeadZoneMax);
+		yield return ("ArmCenterForwardSoftZoneOffsetTransitionSpeed", ArmCenterForwardSoftZoneOffsetTransitionSpeed);
+		yield return ("ArmCenterForwardDeadZoneOffsetTransitionSpeed", ArmCenterForwardDeadZoneOffsetTransitionSpeed);
+		yield return ("ArmCenterUpSoftZoneOffsetTransitionSpeed", ArmCenterUpSoftZoneOffsetTransitionSpeed);
+		yield return ("ArmCenterUpDeadZoneOffsetTransitionSpeed", ArmCenterUpDeadZoneOffsetTransitionSpeed);
+		yield return ("ArmCenterRightSoftZoneOffsetTransitionSpeed", ArmCenterRightSoftZoneOffsetTransitionSpeed);
+		yield return ("ArmCenterRightDeadZoneOffsetTransitionSpeed", ArmCenterRightDeadZoneOffsetTransitionSpeed);
 		yield return ("DefaultLandscapeLodScaleFactor", DefaultLandscapeLodScaleFactor);
 		yield return ("LastFrameFov", LastFrameFov);
 		yield return ("StartFloatUpHeightRatio", StartFloatUpHeightRatio);
@@ -9577,14 +10876,17 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		yield return ("IsStartCameraTargetLocationBuffer", IsStartCameraTargetLocationBuffer);
 		yield return ("TempArmLocation", TempArmLocation);
 		yield return ("TempOffset", TempOffset);
+		yield return ("IsInMechaAirPassage", IsInMechaAirPassage);
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
-		//IL_0675: Unknown result type (might be due to invalid IL or missing references)
-		//IL_067a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0681: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0686: Unknown result type (might be due to invalid IL or missing references)
+		//IL_071d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0722: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0729: Unknown result type (might be due to invalid IL or missing references)
+		//IL_072e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a33: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a38: Unknown result type (might be due to invalid IL or missing references)
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
 		{
 			return false;
@@ -9615,6 +10917,9 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		CheckCollisionProbeSize = fightCameraLogicComponent.CheckCollisionProbeSize;
 		CheckWidth = fightCameraLogicComponent.CheckWidth;
 		CollisionAdditionalHeightInWater = fightCameraLogicComponent.CollisionAdditionalHeightInWater;
+		WaterEntryDuration = fightCameraLogicComponent.WaterEntryDuration;
+		WaterExitDuration = fightCameraLogicComponent.WaterExitDuration;
+		WaterExitPitch = fightCameraLogicComponent.WaterExitPitch;
 		DefaultPitchHorizontalOffset = fightCameraLogicComponent.DefaultPitchHorizontalOffset;
 		DefaultPitchVerticalOffset = fightCameraLogicComponent.DefaultPitchVerticalOffset;
 		DefaultPitchInRangeMin = fightCameraLogicComponent.DefaultPitchInRangeMin;
@@ -9650,6 +10955,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		ArmCenterUpSpeedMax = fightCameraLogicComponent.ArmCenterUpSpeedMax;
 		ArmCenterUpEdgeMin = fightCameraLogicComponent.ArmCenterUpEdgeMin;
 		ArmCenterUpEdgeMax = fightCameraLogicComponent.ArmCenterUpEdgeMax;
+		ArmCenterUpDeadZoneMin = fightCameraLogicComponent.ArmCenterUpDeadZoneMin;
+		ArmCenterUpDeadZoneMax = fightCameraLogicComponent.ArmCenterUpDeadZoneMax;
 		if (fightCameraLogicComponent.ArmCenterUpCurve == null)
 		{
 			ArmCenterUpCurve = null;
@@ -9664,6 +10971,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		ArmCenterForwardSpeedMax = fightCameraLogicComponent.ArmCenterForwardSpeedMax;
 		ArmCenterForwardEdgeMin = fightCameraLogicComponent.ArmCenterForwardEdgeMin;
 		ArmCenterForwardEdgeMax = fightCameraLogicComponent.ArmCenterForwardEdgeMax;
+		ArmCenterForwardDeadZoneMin = fightCameraLogicComponent.ArmCenterForwardDeadZoneMin;
+		ArmCenterForwardDeadZoneMax = fightCameraLogicComponent.ArmCenterForwardDeadZoneMax;
 		if (fightCameraLogicComponent.ArmCenterForwardCurve == null)
 		{
 			ArmCenterForwardCurve = null;
@@ -9678,6 +10987,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		ArmCenterRightSpeedMax = fightCameraLogicComponent.ArmCenterRightSpeedMax;
 		ArmCenterRightEdgeMin = fightCameraLogicComponent.ArmCenterRightEdgeMin;
 		ArmCenterRightEdgeMax = fightCameraLogicComponent.ArmCenterRightEdgeMax;
+		ArmCenterRightDeadZoneMin = fightCameraLogicComponent.ArmCenterRightDeadZoneMin;
+		ArmCenterRightDeadZoneMax = fightCameraLogicComponent.ArmCenterRightDeadZoneMax;
 		if (fightCameraLogicComponent.ArmCenterRightCurve == null)
 		{
 			ArmCenterRightCurve = null;
@@ -9718,6 +11029,11 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		WorldRollMin = fightCameraLogicComponent.WorldRollMin;
 		WorldRollMax = fightCameraLogicComponent.WorldRollMax;
 		CameraZoneMode = fightCameraLogicComponent.CameraZoneMode;
+		CustomArmOffsetLerpSpeed = fightCameraLogicComponent.CustomArmOffsetLerpSpeed;
+		CustomArmOffsetUpDownLimitMax = fightCameraLogicComponent.CustomArmOffsetUpDownLimitMax;
+		CustomArmOffsetUpDownLimitMin = fightCameraLogicComponent.CustomArmOffsetUpDownLimitMin;
+		SoftZoneRollMax = fightCameraLogicComponent.SoftZoneRollMax;
+		SoftZoneRollAngularSpeed = fightCameraLogicComponent.SoftZoneRollAngularSpeed;
 		YawZoneSpeedMin = fightCameraLogicComponent.YawZoneSpeedMin;
 		YawZoneSpeedMax = fightCameraLogicComponent.YawZoneSpeedMax;
 		YawSoftZoneMin = fightCameraLogicComponent.YawSoftZoneMin;
@@ -9815,6 +11131,14 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		{
 			return false;
 		}
+		if (fightCameraLogicComponent.MechaSplineMoveComponent == null)
+		{
+			MechaSplineMoveComponent = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)MechaSplineMoveComponent), "MechaSplineMoveComponent"))
+		{
+			return false;
+		}
 		CharacterMoveEnterState = fightCameraLogicComponent.CharacterMoveEnterState;
 		if (fightCameraLogicComponent.FollowShooterEntityHandle == null)
 		{
@@ -9834,6 +11158,8 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		}
 		IsSpecificLockTarget = fightCameraLogicComponent.IsSpecificLockTarget;
 		SpecificLockTargetType = fightCameraLogicComponent.SpecificLockTargetType;
+		SpecificLockTargetGroup = fightCameraLogicComponent.SpecificLockTargetGroup;
+		IsSpecificEnableSoftLock = fightCameraLogicComponent.IsSpecificEnableSoftLock;
 		LockTargetCameraHandle = fightCameraLogicComponent.LockTargetCameraHandle;
 		if (fightCameraLogicComponent.TargetEntity == null)
 		{
@@ -9859,6 +11185,23 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		IsFixingZ = fightCameraLogicComponent.IsFixingZ;
 		RestoreFollowingOnChangeRole = fightCameraLogicComponent.RestoreFollowingOnChangeRole;
 		ArmLocationFadeElapseTime = fightCameraLogicComponent.ArmLocationFadeElapseTime;
+		if (fightCameraLogicComponent.ArmLocationFadeCurve == null)
+		{
+			ArmLocationFadeCurve = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ArmLocationFadeCurve), "ArmLocationFadeCurve"))
+		{
+			return false;
+		}
+		TempArmLocationLerp = fightCameraLogicComponent.TempArmLocationLerp;
+		if (fightCameraLogicComponent.TempArmLocationLerpProxy == null)
+		{
+			TempArmLocationLerpProxy = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TempArmLocationLerpProxy), "TempArmLocationLerpProxy"))
+		{
+			return false;
+		}
 		if (fightCameraLogicComponent.VehicleEntityHandle == null)
 		{
 			VehicleEntityHandle = null;
@@ -10088,6 +11431,7 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		IsModifiedCameraOffset = fightCameraLogicComponent.IsModifiedCameraOffset;
 		IsModifiedFov = fightCameraLogicComponent.IsModifiedFov;
 		SuppressClearRollFlags = fightCameraLogicComponent.SuppressClearRollFlags;
+		HorizonRoll = fightCameraLogicComponent.HorizonRoll;
 		FloatUpHeight = fightCameraLogicComponent.FloatUpHeight;
 		if (fightCameraLogicComponent.DisplayComponentInternal == null)
 		{
@@ -10118,6 +11462,22 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 			return false;
 		}
 		if (fightCameraLogicComponent.ArmLocationDelta != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ArmLocationDelta), "ArmLocationDelta"))
+		{
+			return false;
+		}
+		if (fightCameraLogicComponent.CustomArmOffset != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)CustomArmOffset), "CustomArmOffset"))
+		{
+			return false;
+		}
+		if (fightCameraLogicComponent.CustomArmOffsetTarget != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)CustomArmOffsetTarget), "CustomArmOffsetTarget"))
+		{
+			return false;
+		}
+		if (fightCameraLogicComponent.FadeStartCustomArmOffset != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FadeStartCustomArmOffset), "FadeStartCustomArmOffset"))
+		{
+			return false;
+		}
+		if (fightCameraLogicComponent.LastCustomArmWorldOffset != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LastCustomArmWorldOffset), "LastCustomArmWorldOffset"))
 		{
 			return false;
 		}
@@ -10270,6 +11630,18 @@ public class FightCameraLogicComponent : EntityComponent, ICanGetConfigMapValue
 		CurrentArmCenterRightEdgeMax = fightCameraLogicComponent.CurrentArmCenterRightEdgeMax;
 		CurrentArmCenterUpEdgeMin = fightCameraLogicComponent.CurrentArmCenterUpEdgeMin;
 		CurrentArmCenterUpEdgeMax = fightCameraLogicComponent.CurrentArmCenterUpEdgeMax;
+		CurrentArmCenterForwardDeadZoneMin = fightCameraLogicComponent.CurrentArmCenterForwardDeadZoneMin;
+		CurrentArmCenterForwardDeadZoneMax = fightCameraLogicComponent.CurrentArmCenterForwardDeadZoneMax;
+		CurrentArmCenterRightDeadZoneMin = fightCameraLogicComponent.CurrentArmCenterRightDeadZoneMin;
+		CurrentArmCenterRightDeadZoneMax = fightCameraLogicComponent.CurrentArmCenterRightDeadZoneMax;
+		CurrentArmCenterUpDeadZoneMin = fightCameraLogicComponent.CurrentArmCenterUpDeadZoneMin;
+		CurrentArmCenterUpDeadZoneMax = fightCameraLogicComponent.CurrentArmCenterUpDeadZoneMax;
+		ArmCenterForwardSoftZoneOffsetTransitionSpeed = fightCameraLogicComponent.ArmCenterForwardSoftZoneOffsetTransitionSpeed;
+		ArmCenterForwardDeadZoneOffsetTransitionSpeed = fightCameraLogicComponent.ArmCenterForwardDeadZoneOffsetTransitionSpeed;
+		ArmCenterUpSoftZoneOffsetTransitionSpeed = fightCameraLogicComponent.ArmCenterUpSoftZoneOffsetTransitionSpeed;
+		ArmCenterUpDeadZoneOffsetTransitionSpeed = fightCameraLogicComponent.ArmCenterUpDeadZoneOffsetTransitionSpeed;
+		ArmCenterRightSoftZoneOffsetTransitionSpeed = fightCameraLogicComponent.ArmCenterRightSoftZoneOffsetTransitionSpeed;
+		ArmCenterRightDeadZoneOffsetTransitionSpeed = fightCameraLogicComponent.ArmCenterRightDeadZoneOffsetTransitionSpeed;
 		DefaultLandscapeLodScaleFactor = fightCameraLogicComponent.DefaultLandscapeLodScaleFactor;
 		LastFrameFov = fightCameraLogicComponent.LastFrameFov;
 		StartFloatUpHeightRatio = fightCameraLogicComponent.StartFloatUpHeightRatio;

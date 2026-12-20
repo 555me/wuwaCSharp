@@ -109,7 +109,7 @@ public class GodKingFrequencyControllerComponent : EntityComponent
 			characterMovement.SetAvoidanceGroupMask(ref playerAvoidanceGroupMask);
 			if (characterMoveComponent.CharacterMovement.GetCharacterOwner() == null)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.SetAvoidanceEnabled] OnStart调用的时机太早了", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.SetAvoidanceEnabled] OnStart调用的时机太早了", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -167,7 +167,7 @@ public class GodKingFrequencyControllerComponent : EntityComponent
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(statuePbDataId);
 			if (entityByPbDataId == null || !entityByPbDataId.Valid || !CheckStatueState(statuePbDataId, IActionDefine.GetEntityStateTag("呓语雕像状态", "破坏阶段4")))
 			{
-				Log.Instance.Info((ELogModule)107, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.TryMoveToStatue] 目标雕塑实体已经无了", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)109, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.TryMoveToStatue] 目标雕塑实体已经无了", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -229,7 +229,7 @@ public class GodKingFrequencyControllerComponent : EntityComponent
 		}
 		if (list.Count == 0)
 		{
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.StatueOnMyPlayerInOutRangeLocal] 没找到可去的其他雕塑", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.StatueOnMyPlayerInOutRangeLocal] 没找到可去的其他雕塑", default(ReadOnlySpan<(string, object)>));
 			Finish();
 		}
 		else
@@ -245,7 +245,7 @@ public class GodKingFrequencyControllerComponent : EntityComponent
 		{
 			if (result != true)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.InitStatues] 等待雕像实体创建超时", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.InitStatues] 等待雕像实体创建超时", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			foreach (int statueEntityId in Config.StatueEntityIdList)
@@ -278,7 +278,7 @@ public class GodKingFrequencyControllerComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer[1] = ("PbDataIds", pbDataIds);
-				instance.Error((ELogModule)107, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.InitAttachStatue] 实体们创建超时或者已经被销毁", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)109, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.InitAttachStatue] 实体们创建超时或者已经被销毁", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -311,7 +311,7 @@ public class GodKingFrequencyControllerComponent : EntityComponent
 						}
 						if (!flag)
 						{
-							Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.InitAttachStatue] 无法找到初始附着的有效雕像", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[GodKingFrequencyControllerComponent.InitAttachStatue] 无法找到初始附着的有效雕像", default(ReadOnlySpan<(string, object)>));
 							return;
 						}
 					}

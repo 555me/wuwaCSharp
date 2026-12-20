@@ -342,7 +342,7 @@ public class MotorcycleArrowBattleProgressItem : UiPanelBase
 		int? num = SceneTeamModel.Instance.GetTeamPlayerData(playerId)?.GetCurrentGroup()?.GetCurrentRole()?.RoleId;
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)279, (ELogAuthor)86, "[摩托战斗]获取不到当前角色id", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)282, (ELogAuthor)86, "[摩托战斗]获取不到当前角色id", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(num.Value);

@@ -11,11 +11,11 @@ public sealed class RoguelikeTalentLevelUpResponse : IMessage<RoguelikeTalentLev
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int LevelFieldNumber = 10;
+	public const int LevelFieldNumber = 13;
 
 	private int level_;
 
@@ -153,12 +153,12 @@ public sealed class RoguelikeTalentLevelUpResponse : IMessage<RoguelikeTalentLev
 	{
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Level);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoguelikeTalentLevelUpResponse : IMessage<RoguelikeTalentLev
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 104u:
 				Level = input.ReadInt32();
 				break;
-			case 88u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

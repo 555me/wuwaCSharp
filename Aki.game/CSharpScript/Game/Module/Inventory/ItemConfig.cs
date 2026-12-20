@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Aki.Config;
 using AkiClient.Game.Aki.Data.Entity.Struct;
 using CSharpScript.Game.Module.RoleUi;
+using CSharpScript.Game.Module.Skin;
 using Google.FlatBuffers;
 using UnrealEngine;
 
@@ -40,6 +41,8 @@ public class ItemConfig
 
 	public string? IconSmall;
 
+	public string? IconSprite;
+
 	public string? Mesh;
 
 	public int QualityId;
@@ -70,99 +73,120 @@ public class ItemConfig
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0377: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0348: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0317: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0418: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0447: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0476: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0405: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0435: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04d6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0465: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0506: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0495: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0536: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0566: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0596: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0525: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05c6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0555: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05f6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0585: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0626: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0656: Unknown result type (might be due to invalid IL or missing references)
 		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0686: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0615: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06b6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
 		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0645: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06e6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0675: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0716: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0746: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0776: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0705: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07a6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0735: Unknown result type (might be due to invalid IL or missing references)
+		//IL_07d6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0228: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0765: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0806: Unknown result type (might be due to invalid IL or missing references)
 		//IL_023a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0795: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0836: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0251: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0256: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0866: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
 		//IL_026d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0896: Unknown result type (might be due to invalid IL or missing references)
 		//IL_027f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0284: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0825: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08c6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0296: Unknown result type (might be due to invalid IL or missing references)
 		//IL_029b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0855: Unknown result type (might be due to invalid IL or missing references)
+		//IL_08f6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0885: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0926: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_08e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0915: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0956: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0986: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0309: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0320: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0325: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a16: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0337: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a46: Unknown result type (might be due to invalid IL or missing references)
+		//IL_034e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0353: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a76: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a7f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0384: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a88: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a91: Unknown result type (might be due to invalid IL or missing references)
 		Id = itemId;
 		if (!(config is ItemInfo val))
 		{
@@ -226,7 +250,68 @@ public class ItemConfig
 																															{
 																																if (!(config is Ornament config31))
 																																{
-																																	if (config is RoverRogueCurrency config32)
+																																	if (!(config is RoverRogueCurrency config32))
+																																	{
+																																		if (!(config is MechaModel config33))
+																																		{
+																																			if (!(config is MechaPart config34))
+																																			{
+																																				if (!(config is MechaDyeColor config35))
+																																				{
+																																					if (!(config is MechaChroma config36))
+																																					{
+																																						if (!(config is DiceGameDice config37))
+																																						{
+																																							if (!(config is DiceGameBadge config38))
+																																							{
+																																								if (config is DiceGameCoreBadge config39)
+																																								{
+																																									RefreshDiceGameCoreBadgeConfig(config39);
+																																								}
+																																							}
+																																							else
+																																							{
+																																								RefreshDiceGameBadgeConfig(config38);
+																																							}
+																																						}
+																																						else
+																																						{
+																																							RefreshDiceGameDiceConfig(config37);
+																																						}
+																																					}
+																																					else
+																																					{
+																																						Icon = config36.Icon;
+																																						QualityId = config36.QualityId;
+																																						AttributesDescription = config36.AttributesDescription;
+																																						RefreshMechaChromaConfig(config36);
+																																					}
+																																				}
+																																				else
+																																				{
+																																					Icon = config35.Icon;
+																																					QualityId = config35.QualityId;
+																																					AttributesDescription = config35.AttributesDescription;
+																																					RefreshMechaDyeColorConfig(config35);
+																																				}
+																																			}
+																																			else
+																																			{
+																																				Icon = config34.Icon;
+																																				QualityId = config34.QualityId;
+																																				AttributesDescription = config34.AttributesDescription;
+																																				RefreshMechaPartConfig(config34);
+																																			}
+																																		}
+																																		else
+																																		{
+																																			Icon = config33.Icon;
+																																			QualityId = config33.QualityId;
+																																			AttributesDescription = config33.AttributesDescription;
+																																			RefreshMechaModelConfig(config33);
+																																		}
+																																	}
+																																	else
 																																	{
 																																		Icon = config32.Icon;
 																																		QualityId = config32.QualityId;
@@ -483,24 +568,28 @@ public class ItemConfig
 		}
 		else
 		{
-			ItemInfo config33 = val;
-			Icon = config33.Icon;
-			QualityId = config33.QualityId;
-			AttributesDescription = config33.AttributesDescription;
-			RefreshItemConfig(config33);
+			ItemInfo config40 = val;
+			Icon = config40.Icon;
+			QualityId = config40.QualityId;
+			AttributesDescription = config40.AttributesDescription;
+			RefreshItemConfig(config40);
 		}
 	}
 
 	private void RefreshItemConfig(ItemInfo config)
 	{
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020c: Invalid comparison between Unknown and I4
 		ItemDataType = InventoryDefine.EItemDataType.CommonItem;
 		ItemType = (InventoryDefine.EItemType)config.ItemType;
 		MainTypeId = (InventoryDefine.EItemMainTypeId)config.MainTypeId;
@@ -556,6 +645,24 @@ public class ItemConfig
 		if (num2 > 0)
 		{
 			PreviewType = ESkipName.SkipToSummonShowView;
+			ShowPreview = true;
+		}
+		if (Parameters.TryGetValue(2, out var value3))
+		{
+			Nullable val3 = GiftPackageConfig.Instance?.GetGiftPackageConfig(value3);
+			if (val3.HasValue)
+			{
+				GiftPackage valueOrDefault2 = val3.GetValueOrDefault();
+				if ((int)valueOrDefault2.Type == 6)
+				{
+					PreviewType = ESkipName.SkipToItemRewardSelectPreview;
+					ShowPreview = true;
+				}
+			}
+		}
+		if (Parameters.TryGetValue(4, out var value4) && SkinConfig.Instance.IsMechaGiftPackage(value4))
+		{
+			PreviewType = ESkipName.SkipToMechaDiyPreview;
 			ShowPreview = true;
 		}
 	}
@@ -967,6 +1074,138 @@ public class ItemConfig
 		ObtainedShowDescription = config.ObtainedShowDescription;
 		Mesh = null;
 		IconBig = config.IconBig;
+	}
+
+	private void RefreshMechaModelConfig(MechaModel config)
+	{
+		ItemDataType = InventoryDefine.EItemDataType.MechaModelItem;
+		ItemType = InventoryDefine.EItemType.MechaModel;
+		MainTypeId = InventoryDefine.EItemMainTypeId.Common;
+		Name = config.Name;
+		TypeDescription = config.TypeDescription;
+		BgDescription = config.BgDescription;
+		Icon = config.Icon;
+		IconMiddle = config.IconMiddle;
+		IconSmall = config.IconSmall;
+		ItemAccess = config.GetItemAccessArray();
+		ShowInBag = config.ShowInBag;
+		ObtainedShowDescription = config.ObtainedShowDescription;
+		Mesh = null;
+		PreviewType = ESkipName.SkipToMechaDiyPreview;
+		ShowPreview = true;
+	}
+
+	private void RefreshMechaPartConfig(MechaPart config)
+	{
+		ItemDataType = InventoryDefine.EItemDataType.MechaPartItem;
+		ItemType = InventoryDefine.EItemType.MechaPart;
+		MainTypeId = InventoryDefine.EItemMainTypeId.Common;
+		Name = config.Name;
+		TypeDescription = config.TypeDescription;
+		BgDescription = config.BgDescription;
+		Icon = config.Icon;
+		IconMiddle = config.IconMiddle;
+		IconSmall = config.IconSmall;
+		ItemAccess = config.GetItemAccessArray();
+		ShowInBag = config.ShowInBag;
+		ObtainedShowDescription = config.ObtainedShowDescription;
+		Mesh = null;
+		PreviewType = ESkipName.SkipToMechaDiyPreview;
+		ShowPreview = true;
+	}
+
+	private void RefreshMechaDyeColorConfig(MechaDyeColor config)
+	{
+		ItemDataType = InventoryDefine.EItemDataType.MechaDyeColorItem;
+		ItemType = InventoryDefine.EItemType.MechaDyeColor;
+		MainTypeId = InventoryDefine.EItemMainTypeId.Common;
+		Name = config.Name;
+		TypeDescription = config.TypeDescription;
+		BgDescription = config.BgDescription;
+		Icon = config.Icon;
+		IconMiddle = config.IconMiddle;
+		IconSmall = config.IconSmall;
+		ItemAccess = config.GetItemAccessArray();
+		ShowInBag = config.ShowInBag;
+		ObtainedShowDescription = config.ObtainedShowDescription;
+		Mesh = null;
+		PreviewType = ESkipName.SkipToMechaDiyPreview;
+		ShowPreview = true;
+	}
+
+	private void RefreshMechaChromaConfig(MechaChroma config)
+	{
+		ItemDataType = InventoryDefine.EItemDataType.MechaChromaItem;
+		ItemType = InventoryDefine.EItemType.MechaChroma;
+		MainTypeId = InventoryDefine.EItemMainTypeId.Common;
+		Name = config.Name;
+		TypeDescription = config.TypeDescription;
+		BgDescription = config.BgDescription;
+		Icon = config.Icon;
+		IconMiddle = config.IconMiddle;
+		IconSmall = config.IconSmall;
+		ItemAccess = config.GetItemAccessArray();
+		ShowInBag = config.ShowInBag;
+		ObtainedShowDescription = config.ObtainedShowDescription;
+		Mesh = null;
+		PreviewType = ESkipName.SkipToMechaDiyPreview;
+		ShowPreview = true;
+	}
+
+	private void RefreshDiceGameDiceConfig(DiceGameDice config)
+	{
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		ItemDataType = InventoryDefine.EItemDataType.DiceGameDiceItem;
+		ItemType = InventoryDefine.EItemType.DiceGameDice;
+		string name = config.Name;
+		string diceDetailedIcon = DiceGamePresentationConfig.GetDiceDetailedIcon(config.Id);
+		Nullable diceSort = DiceGameConfig.Instance.GetDiceSort(config.Type);
+		object typeDescription;
+		if (!diceSort.HasValue)
+		{
+			typeDescription = null;
+		}
+		else
+		{
+			DiceGameDiceSort valueOrDefault = diceSort.GetValueOrDefault();
+			typeDescription = valueOrDefault.SortName;
+		}
+		RefreshDiceGameItemCommon(name, diceDetailedIcon, (string?)typeDescription, config.Rarity, config.SortIndex, config.AttributesDescription, config.BgDescription);
+	}
+
+	private void RefreshDiceGameBadgeConfig(DiceGameBadge config)
+	{
+		ItemDataType = InventoryDefine.EItemDataType.DiceGameBadgeItem;
+		ItemType = InventoryDefine.EItemType.DiceGameBadge;
+		RefreshDiceGameItemCommon(config.Name, DiceGamePresentationConfig.GetBadgeAssemblyIcon(config.Id), "FateDice_Library_DiceCatagory_08", config.Rarity, config.SortIndex, config.AttributesDescription, config.BgDescription);
+	}
+
+	private void RefreshDiceGameCoreBadgeConfig(DiceGameCoreBadge config)
+	{
+		ItemDataType = InventoryDefine.EItemDataType.DiceGameCoreBadgeItem;
+		ItemType = InventoryDefine.EItemType.DiceGameCoreBadge;
+		RefreshDiceGameItemCommon(config.Name, DiceGamePresentationConfig.GetCoreBadgeItemIcon(config.Id), "FateDice_Library_DiceCatagory_10", config.Rarity, config.SortIndex, config.Desc, config.BgDesc);
+	}
+
+	private void RefreshDiceGameItemCommon(string? name, string icon, string? typeDescription, int rarity, int sortIndex, string? attributesDescription, string? bgDescription)
+	{
+		MainTypeId = InventoryDefine.EItemMainTypeId.Common;
+		Name = name ?? string.Empty;
+		Icon = icon;
+		IconMiddle = icon;
+		IconSmall = icon;
+		QualityId = DiceGameConfig.Instance.GetItemQualityId(rarity);
+		AttributesDescription = attributesDescription ?? string.Empty;
+		BgDescription = bgDescription;
+		TypeDescription = typeDescription;
+		ItemAccess = null;
+		Parameters.Clear();
+		SortIndex = sortIndex;
+		RedDotDisableRule = InventoryDefine.ERedDotDisableRule.None;
+		ShowInBag = false;
+		ObtainedShowDescription = string.Empty;
+		Mesh = null;
 	}
 
 	private void RefreshMotorStickerConfig(MotorSticker config)

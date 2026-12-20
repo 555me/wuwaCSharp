@@ -13,13 +13,13 @@ public sealed class ItemGiftUseNotify : IMessage<ItemGiftUseNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 4;
+	public const int InfosFieldNumber = 2;
 
-	private static readonly FieldCodec<AddCountItemInfo> _repeated_infos_codec = FieldCodec.ForMessage<AddCountItemInfo>(34u, AddCountItemInfo.Parser);
+	private static readonly FieldCodec<AddCountItemInfo> _repeated_infos_codec = FieldCodec.ForMessage<AddCountItemInfo>(18u, AddCountItemInfo.Parser);
 
 	private readonly RepeatedField<AddCountItemInfo> infos_ = new RepeatedField<AddCountItemInfo>();
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 14;
 
 	private int id_;
 
@@ -145,7 +145,7 @@ public sealed class ItemGiftUseNotify : IMessage<ItemGiftUseNotify>, IMessage, I
 		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class ItemGiftUseNotify : IMessage<ItemGiftUseNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 18u:
 				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
 				break;
-			case 40u:
+			case 112u:
 				Id = input.ReadInt32();
 				break;
 			}

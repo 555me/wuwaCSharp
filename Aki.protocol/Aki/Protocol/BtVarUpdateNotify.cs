@@ -15,15 +15,15 @@ public sealed class BtVarUpdateNotify : IMessage<BtVarUpdateNotify>, IMessage, I
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 2;
+	public const int TreeIncIdFieldNumber = 1;
 
 	private long treeIncId_;
 
-	public const int VarNameFieldNumber = 5;
+	public const int VarNameFieldNumber = 9;
 
 	private string varName_ = "";
 
-	public const int VarDefineFieldNumber = 7;
+	public const int VarDefineFieldNumber = 2;
 
 	private VarDefinePb varDefine_;
 
@@ -207,18 +207,18 @@ public sealed class BtVarUpdateNotify : IMessage<BtVarUpdateNotify>, IMessage, I
 	{
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(TreeIncId);
-		}
-		if (VarName.Length != 0)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteString(VarName);
 		}
 		if (varDefine_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)VarDefine);
+		}
+		if (VarName.Length != 0)
+		{
+			output.WriteRawTag((byte)74);
+			output.WriteString(VarName);
 		}
 		if (TreeOwnerId != 0)
 		{
@@ -309,18 +309,18 @@ public sealed class BtVarUpdateNotify : IMessage<BtVarUpdateNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 42u:
-				VarName = input.ReadString();
-				break;
-			case 58u:
+			case 18u:
 				if (varDefine_ == null)
 				{
 					VarDefine = new VarDefinePb();
 				}
 				input.ReadMessage((IMessage)(object)VarDefine);
+				break;
+			case 74u:
+				VarName = input.ReadString();
 				break;
 			case 112u:
 				TreeOwnerId = input.ReadInt32();

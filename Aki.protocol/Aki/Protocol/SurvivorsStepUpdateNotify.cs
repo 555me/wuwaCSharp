@@ -12,21 +12,21 @@ public sealed class SurvivorsStepUpdateNotify : IMessage<SurvivorsStepUpdateNoti
 	public enum StepPbDataOneofCase
 	{
 		None = 0,
-		PrepareStepPbData = 14,
-		CombatStepPbData = 15,
-		EndStepPbData = 1,
-		RewardStepPbData = 12
+		PrepareStepPbData = 9,
+		CombatStepPbData = 12,
+		EndStepPbData = 6,
+		RewardStepPbData = 5
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int PrepareStepPbDataFieldNumber = 14;
+	public const int PrepareStepPbDataFieldNumber = 9;
 
-	public const int CombatStepPbDataFieldNumber = 15;
+	public const int CombatStepPbDataFieldNumber = 12;
 
-	public const int EndStepPbDataFieldNumber = 1;
+	public const int EndStepPbDataFieldNumber = 6;
 
-	public const int RewardStepPbDataFieldNumber = 12;
+	public const int RewardStepPbDataFieldNumber = 5;
 
 	private object stepPbData_;
 
@@ -258,24 +258,24 @@ public sealed class SurvivorsStepUpdateNotify : IMessage<SurvivorsStepUpdateNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)EndStepPbData);
-		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.RewardStepPbData)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)RewardStepPbData);
+		}
+		if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteMessage((IMessage)(object)EndStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.PrepareStepPbData)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)PrepareStepPbData);
 		}
 		if (stepPbDataCase_ == StepPbDataOneofCase.CombatStepPbData)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)CombatStepPbData);
 		}
 		if (_unknownFields != null)
@@ -373,18 +373,7 @@ public sealed class SurvivorsStepUpdateNotify : IMessage<SurvivorsStepUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-			{
-				SurvivorsEndStepPbData survivorsEndStepPbData = new SurvivorsEndStepPbData();
-				if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
-				{
-					survivorsEndStepPbData.MergeFrom(EndStepPbData);
-				}
-				input.ReadMessage((IMessage)(object)survivorsEndStepPbData);
-				EndStepPbData = survivorsEndStepPbData;
-				break;
-			}
-			case 98u:
+			case 42u:
 			{
 				SurvivorsRewardStepPbData survivorsRewardStepPbData = new SurvivorsRewardStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.RewardStepPbData)
@@ -395,7 +384,18 @@ public sealed class SurvivorsStepUpdateNotify : IMessage<SurvivorsStepUpdateNoti
 				RewardStepPbData = survivorsRewardStepPbData;
 				break;
 			}
-			case 114u:
+			case 50u:
+			{
+				SurvivorsEndStepPbData survivorsEndStepPbData = new SurvivorsEndStepPbData();
+				if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
+				{
+					survivorsEndStepPbData.MergeFrom(EndStepPbData);
+				}
+				input.ReadMessage((IMessage)(object)survivorsEndStepPbData);
+				EndStepPbData = survivorsEndStepPbData;
+				break;
+			}
+			case 74u:
 			{
 				SurvivorsPrepareStepPbData survivorsPrepareStepPbData = new SurvivorsPrepareStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.PrepareStepPbData)
@@ -406,7 +406,7 @@ public sealed class SurvivorsStepUpdateNotify : IMessage<SurvivorsStepUpdateNoti
 				PrepareStepPbData = survivorsPrepareStepPbData;
 				break;
 			}
-			case 122u:
+			case 98u:
 			{
 				SurvivorsCombatStepPbData survivorsCombatStepPbData = new SurvivorsCombatStepPbData();
 				if (stepPbDataCase_ == StepPbDataOneofCase.CombatStepPbData)

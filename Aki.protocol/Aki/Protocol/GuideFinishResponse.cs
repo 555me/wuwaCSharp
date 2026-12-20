@@ -13,13 +13,13 @@ public sealed class GuideFinishResponse : IMessage<GuideFinishResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 1;
+	public const int ErrorParamsFieldNumber = 5;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(10u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(42u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
@@ -142,12 +142,12 @@ public sealed class GuideFinishResponse : IMessage<GuideFinishResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
+		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class GuideFinishResponse : IMessage<GuideFinishResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
-				break;
-			case 48u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 42u:
+				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
 				break;
 			}
 		}

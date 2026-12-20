@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct KurotatoLevelGrowth : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, float>? PropertyGrowthCache;
+	private Dictionary<string, float>? PropertyGrowthCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -148,13 +147,7 @@ public struct KurotatoLevelGrowth : IFlatbufferObject
 	{
 		if (PropertyGrowthCache == null)
 		{
-			PropertyGrowthCache = PropertyGrowthIter().ToFrozenDictionary((DicStringFloat kvp) => kvp.Key, (DicStringFloat kvp) => kvp.Value);
+			PropertyGrowthCache = PropertyGrowthIter().ToDictionary((DicStringFloat kvp) => kvp.Key, (DicStringFloat kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, float> GetPropertyGrowthFrozenDict()
-	{
-		EnsurePropertyGrowthCacheIfNeeded();
-		return PropertyGrowthCache;
 	}
 }

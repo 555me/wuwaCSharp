@@ -13,9 +13,9 @@ public sealed class RacingBetsRepeatedTaskRewardRequest : IMessage<RacingBetsRep
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 13;
+	public const int TaskIdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> taskId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class RacingBetsRepeatedTaskRewardRequest : IMessage<RacingBetsRep
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104 && num != 106)
+			if (num != 80 && num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

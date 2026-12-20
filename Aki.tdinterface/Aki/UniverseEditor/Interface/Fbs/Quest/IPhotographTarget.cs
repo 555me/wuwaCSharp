@@ -21,11 +21,6 @@ public struct IPhotographTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhotographTarget GetRootAsIPhotographTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIPhotographTarget(_bb, default);
@@ -47,53 +42,5 @@ public struct IPhotographTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPhotographTarget> CreateIPhotographTarget(FlatBufferBuilder builder, EPhotographTargetType Type = EPhotographTargetType.Player)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPhotographTarget(builder);
-	}
-
-	public static void StartIPhotographTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhotographTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPhotographTarget> EndIPhotographTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhotographTarget>(builder.EndTable());
-	}
-
-	public IPhotographTargetT UnPack()
-	{
-		IPhotographTargetT photographTargetT = new IPhotographTargetT();
-		UnPackTo(photographTargetT);
-		return photographTargetT;
-	}
-
-	public void UnPackTo(IPhotographTargetT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPhotographTarget> Pack(FlatBufferBuilder builder, IPhotographTargetT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPhotographTarget(builder, _o.Type);
 	}
 }

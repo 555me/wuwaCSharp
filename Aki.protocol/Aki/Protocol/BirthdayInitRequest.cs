@@ -11,7 +11,7 @@ public sealed class BirthdayInitRequest : IMessage<BirthdayInitRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BirthdayFieldNumber = 12;
+	public const int BirthdayFieldNumber = 3;
 
 	private int birthday_;
 
@@ -126,7 +126,7 @@ public sealed class BirthdayInitRequest : IMessage<BirthdayInitRequest>, IMessag
 	{
 		if (Birthday != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(Birthday);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BirthdayInitRequest : IMessage<BirthdayInitRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

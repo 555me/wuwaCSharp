@@ -11,11 +11,11 @@ public sealed class ModifyEntityCampNotify : IMessage<ModifyEntityCampNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetEntityIdFieldNumber = 12;
+	public const int TargetEntityIdFieldNumber = 5;
 
 	private long targetEntityId_;
 
-	public const int CampFieldNumber = 9;
+	public const int CampFieldNumber = 1;
 
 	private int camp_;
 
@@ -153,12 +153,12 @@ public sealed class ModifyEntityCampNotify : IMessage<ModifyEntityCampNotify>, I
 	{
 		if (Camp != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Camp);
 		}
 		if (TargetEntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TargetEntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ModifyEntityCampNotify : IMessage<ModifyEntityCampNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 8u:
 				Camp = input.ReadInt32();
 				break;
-			case 96u:
+			case 40u:
 				TargetEntityId = input.ReadInt64();
 				break;
 			}

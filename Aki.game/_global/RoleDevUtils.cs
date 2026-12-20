@@ -182,7 +182,7 @@ public class RoleDevUtils
 		}
 		if (roleDevProsListConfig.TypeId == 6)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)89, "武器类型调用GetRoleTypeTagByRoleId方法", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)89, "武器类型调用GetRoleTypeTagByRoleId方法", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 		}
 		_ = roleDevProsListConfig.TypeId;
 		return ERoleTypeTag.None;

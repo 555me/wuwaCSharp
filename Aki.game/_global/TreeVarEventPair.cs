@@ -33,7 +33,7 @@ public class TreeVarEventPair : LevelVarEventPair
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", levelVar.VarName);
 			buffer[1] = ("Source", eAiLevelVarSource);
-			instance.Error((ELogModule)95, (ELogAuthor)32, "添加监听的变量来源非树", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)32, "添加监听的变量来源非树", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		}
@@ -66,7 +66,7 @@ public class TreeVarEventPair : LevelVarEventPair
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", levelVar.VarName);
 			buffer[1] = ("Source", eAiLevelVarSource);
-			instance.Error((ELogModule)95, (ELogAuthor)32, "添加监听的变量来源非树", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)32, "添加监听的变量来源非树", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		}
@@ -93,7 +93,7 @@ public class TreeVarEventPair : LevelVarEventPair
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", LevelVar.VarName);
 			buffer[1] = ("Source", eAiLevelVarSource);
-			instance.Error((ELogModule)95, (ELogAuthor)32, "添加监听的变量来源非树", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)32, "添加监听的变量来源非树", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -106,7 +106,7 @@ public class TreeVarEventPair : LevelVarEventPair
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", LevelVar.VarName);
 			buffer[1] = ("QuestId", LevelVar.Id);
-			instance.Error((ELogModule)95, (ELogAuthor)32, "添加监听的变量来源树未找到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)32, "添加监听的变量来源树未找到", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		VarDefinePb treeVarByKey = baseBehaviorTree.GetTreeVarByKey(LevelVar.VarName);
@@ -132,7 +132,7 @@ public class TreeVarEventPair : LevelVarEventPair
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", LevelVar.VarName);
 			buffer[1] = ("QuestId", LevelVar.Id);
-			instance.Error((ELogModule)95, (ELogAuthor)32, "添加监听的变量来源树未找到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)32, "添加监听的变量来源树未找到", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		VarDefinePb treeVarByKey = baseBehaviorTree.GetTreeVarByKey(LevelVar.VarName);

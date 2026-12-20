@@ -367,7 +367,7 @@ public class ActivityTurntableComponent : UiPanelBase
 					}
 					goto IL_0100;
 				}
-				Log.Instance.Warn((ELogModule)199, (ELogAuthor)38, "[转盘活动] 转盘奖励数量配置不正确", new ReadOnlySpan<(string, object)>(("Count", (object)rewardList.Count)));
+				Log.Instance.Warn((ELogModule)202, (ELogAuthor)38, "[转盘活动] 转盘奖励数量配置不正确", new ReadOnlySpan<(string, object)>(("Count", (object)rewardList.Count)));
 				goto end_IL_000e;
 				IL_0100:
 				val.GetResult();

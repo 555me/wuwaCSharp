@@ -11,55 +11,55 @@ public sealed class InstFightEndPush : IMessage<InstFightEndPush>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 11;
+	public const int InstIdFieldNumber = 12;
 
 	private int instId_;
 
-	public const int FightIdFieldNumber = 7;
+	public const int FightIdFieldNumber = 1;
 
 	private string fightId_ = "";
 
-	public const int CostTimeFieldNumber = 13;
+	public const int CostTimeFieldNumber = 9;
 
 	private int costTime_;
 
-	public const int AccDamageFieldNumber = 3;
+	public const int AccDamageFieldNumber = 10;
 
 	private long accDamage_;
 
-	public const int AccShieldDamageFieldNumber = 1;
+	public const int AccShieldDamageFieldNumber = 7;
 
 	private long accShieldDamage_;
 
-	public const int AccSelfDamageFieldNumber = 9;
+	public const int AccSelfDamageFieldNumber = 6;
 
 	private long accSelfDamage_;
 
-	public const int AccSkillHealFieldNumber = 10;
+	public const int AccSkillHealFieldNumber = 4;
 
 	private long accSkillHeal_;
 
-	public const int AccItemHealFieldNumber = 15;
+	public const int AccItemHealFieldNumber = 14;
 
 	private long accItemHeal_;
 
-	public const int StopTimesFieldNumber = 8;
+	public const int StopTimesFieldNumber = 11;
 
 	private int stopTimes_;
 
-	public const int DamageMaxFieldNumber = 5;
+	public const int DamageMaxFieldNumber = 8;
 
 	private int damageMax_;
 
-	public const int ComboMaxFieldNumber = 12;
+	public const int ComboMaxFieldNumber = 15;
 
 	private int comboMax_;
 
-	public const int AccDodgaTimesFieldNumber = 14;
+	public const int AccDodgaTimesFieldNumber = 13;
 
 	private int accDodgaTimes_;
 
-	public const int DodgeSuccTimesFieldNumber = 2;
+	public const int DodgeSuccTimesFieldNumber = 3;
 
 	private int dodgeSuccTimes_;
 
@@ -448,70 +448,70 @@ public sealed class InstFightEndPush : IMessage<InstFightEndPush>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (AccShieldDamage != 0L)
+		if (FightId.Length != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(AccShieldDamage);
+			output.WriteRawTag((byte)10);
+			output.WriteString(FightId);
 		}
 		if (DodgeSuccTimes != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(DodgeSuccTimes);
-		}
-		if (AccDamage != 0L)
-		{
 			output.WriteRawTag((byte)24);
-			output.WriteInt64(AccDamage);
-		}
-		if (DamageMax != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(DamageMax);
-		}
-		if (FightId.Length != 0)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteString(FightId);
-		}
-		if (StopTimes != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(StopTimes);
-		}
-		if (AccSelfDamage != 0L)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(AccSelfDamage);
+			output.WriteInt32(DodgeSuccTimes);
 		}
 		if (AccSkillHeal != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(AccSkillHeal);
 		}
-		if (InstId != 0)
+		if (AccSelfDamage != 0L)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(InstId);
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(AccSelfDamage);
 		}
-		if (ComboMax != 0)
+		if (AccShieldDamage != 0L)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(ComboMax);
+			output.WriteRawTag((byte)56);
+			output.WriteInt64(AccShieldDamage);
+		}
+		if (DamageMax != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(DamageMax);
 		}
 		if (CostTime != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CostTime);
+		}
+		if (AccDamage != 0L)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(AccDamage);
+		}
+		if (StopTimes != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(StopTimes);
+		}
+		if (InstId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(InstId);
 		}
 		if (AccDodgaTimes != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(AccDodgaTimes);
 		}
 		if (AccItemHeal != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(AccItemHeal);
+		}
+		if (ComboMax != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ComboMax);
 		}
 		if (_unknownFields != null)
 		{
@@ -664,44 +664,44 @@ public sealed class InstFightEndPush : IMessage<InstFightEndPush>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				AccShieldDamage = input.ReadInt64();
-				break;
-			case 16u:
-				DodgeSuccTimes = input.ReadInt32();
-				break;
-			case 24u:
-				AccDamage = input.ReadInt64();
-				break;
-			case 40u:
-				DamageMax = input.ReadInt32();
-				break;
-			case 58u:
+			case 10u:
 				FightId = input.ReadString();
 				break;
-			case 64u:
-				StopTimes = input.ReadInt32();
+			case 24u:
+				DodgeSuccTimes = input.ReadInt32();
 				break;
-			case 72u:
-				AccSelfDamage = input.ReadInt64();
-				break;
-			case 80u:
+			case 32u:
 				AccSkillHeal = input.ReadInt64();
 				break;
-			case 88u:
-				InstId = input.ReadInt32();
+			case 48u:
+				AccSelfDamage = input.ReadInt64();
 				break;
-			case 96u:
-				ComboMax = input.ReadInt32();
+			case 56u:
+				AccShieldDamage = input.ReadInt64();
 				break;
-			case 104u:
+			case 64u:
+				DamageMax = input.ReadInt32();
+				break;
+			case 72u:
 				CostTime = input.ReadInt32();
 				break;
-			case 112u:
+			case 80u:
+				AccDamage = input.ReadInt64();
+				break;
+			case 88u:
+				StopTimes = input.ReadInt32();
+				break;
+			case 96u:
+				InstId = input.ReadInt32();
+				break;
+			case 104u:
 				AccDodgaTimes = input.ReadInt32();
 				break;
-			case 120u:
+			case 112u:
 				AccItemHeal = input.ReadInt64();
+				break;
+			case 120u:
+				ComboMax = input.ReadInt32();
 				break;
 			}
 		}

@@ -47,11 +47,6 @@ public struct ITetrisPlayModeEndless : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITetrisPlayModeEndless GetRootAsITetrisPlayModeEndless(ByteBuffer _bb)
 	{
 		return GetRootAsITetrisPlayModeEndless(_bb, default);
@@ -73,67 +68,5 @@ public struct ITetrisPlayModeEndless : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITetrisPlayModeEndless> CreateITetrisPlayModeEndless(FlatBufferBuilder builder, ETetrisPlayMode Type = ETetrisPlayMode.Normal, int SpeedLevel = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddSpeedLevel(builder, SpeedLevel);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndITetrisPlayModeEndless(builder);
-	}
-
-	public static void StartITetrisPlayModeEndless(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETetrisPlayMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSpeedLevel(FlatBufferBuilder builder, int speedLevel)
-	{
-		builder.AddInt(1, speedLevel, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ITetrisPlayModeEndless> EndITetrisPlayModeEndless(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITetrisPlayModeEndless>(builder.EndTable());
-	}
-
-	public ITetrisPlayModeEndlessT UnPack()
-	{
-		ITetrisPlayModeEndlessT tetrisPlayModeEndlessT = new ITetrisPlayModeEndlessT();
-		UnPackTo(tetrisPlayModeEndlessT);
-		return tetrisPlayModeEndlessT;
-	}
-
-	public void UnPackTo(ITetrisPlayModeEndlessT _o)
-	{
-		_o.Type = Type;
-		_o.SpeedLevel = SpeedLevel;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ITetrisPlayModeEndless> Pack(FlatBufferBuilder builder, ITetrisPlayModeEndlessT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITetrisPlayModeEndless(builder, _o.Type, _o.SpeedLevel, _o.NullMask);
 	}
 }

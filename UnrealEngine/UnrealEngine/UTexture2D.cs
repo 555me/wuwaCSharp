@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -7,23 +6,9 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.Texture2D")]
-[UnrealStructLayout(4240, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4240)]
+[UnrealStructLayout(4256, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4256)]
 public class UTexture2D : UTexture, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __Blueprint_GetSizeY_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __Blueprint_GetSizeX_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/Engine.Texture2D";
 
 	private static nint _ClassPtr;
@@ -41,10 +26,6 @@ public class UTexture2D : UTexture, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_ImportedSize;
 
 	internal static int __PropertyOffset_LandscapeTextureEditorMipsAndMeshRequiredMips;
-
-	private static nint __Blueprint_GetSizeY_NativeFunctionPtr;
-
-	private static nint __Blueprint_GetSizeX_NativeFunctionPtr;
 
 	public unsafe int LevelIndex
 	{
@@ -121,23 +102,21 @@ public class UTexture2D : UTexture, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe int Blueprint_GetSizeY()
+	public int Blueprint_GetSizeY()
 	{
-		__Blueprint_GetSizeY_FunctionParams* ptr = (__Blueprint_GetSizeY_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Blueprint_GetSizeY_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Blueprint_GetSizeY_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __Blueprint_GetSizeY_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int Blueprint_GetSizeX()
+	public int Blueprint_GetSizeX()
 	{
-		__Blueprint_GetSizeX_FunctionParams* ptr = (__Blueprint_GetSizeX_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Blueprint_GetSizeX_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Blueprint_GetSizeX_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __Blueprint_GetSizeX_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __Blueprint_GetSizeY_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __Blueprint_GetSizeX_Internal(nint @this);
 
 	static UTexture2D()
 	{

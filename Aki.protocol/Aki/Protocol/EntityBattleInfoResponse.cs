@@ -14,53 +14,53 @@ public sealed class EntityBattleInfoResponse : IMessage<EntityBattleInfoResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int FightBuffComponentPbFieldNumber = 9;
+	public const int FightBuffComponentPbFieldNumber = 7;
 
 	private FightBuffComponentPb fightBuffComponentPb_;
 
-	public const int EntityBattleTagInfoFieldNumber = 13;
+	public const int EntityBattleTagInfoFieldNumber = 1;
 
-	private static readonly FieldCodec<EntityBattleTagInfo> _repeated_entityBattleTagInfo_codec = FieldCodec.ForMessage<EntityBattleTagInfo>(106u, Aki.Protocol.EntityBattleTagInfo.Parser);
+	private static readonly FieldCodec<EntityBattleTagInfo> _repeated_entityBattleTagInfo_codec = FieldCodec.ForMessage<EntityBattleTagInfo>(10u, Aki.Protocol.EntityBattleTagInfo.Parser);
 
 	private readonly RepeatedField<EntityBattleTagInfo> entityBattleTagInfo_ = new RepeatedField<EntityBattleTagInfo>();
 
-	public const int AttributesFieldNumber = 6;
+	public const int AttributesFieldNumber = 9;
 
-	private static readonly FieldCodec<GameplayAttributeData> _repeated_attributes_codec = FieldCodec.ForMessage<GameplayAttributeData>(50u, GameplayAttributeData.Parser);
+	private static readonly FieldCodec<GameplayAttributeData> _repeated_attributes_codec = FieldCodec.ForMessage<GameplayAttributeData>(74u, GameplayAttributeData.Parser);
 
 	private readonly RepeatedField<GameplayAttributeData> attributes_ = new RepeatedField<GameplayAttributeData>();
 
-	public const int FormationAttrsFieldNumber = 14;
+	public const int FormationAttrsFieldNumber = 6;
 
-	private static readonly FieldCodec<FormationAttr> _repeated_formationAttrs_codec = FieldCodec.ForMessage<FormationAttr>(114u, FormationAttr.Parser);
+	private static readonly FieldCodec<FormationAttr> _repeated_formationAttrs_codec = FieldCodec.ForMessage<FormationAttr>(50u, FormationAttr.Parser);
 
 	private readonly RepeatedField<FormationAttr> formationAttrs_ = new RepeatedField<FormationAttr>();
 
-	public const int PartComponentPbFieldNumber = 10;
+	public const int PartComponentPbFieldNumber = 15;
 
 	private PartComponentPb partComponentPb_;
 
-	public const int HateListFieldNumber = 3;
+	public const int HateListFieldNumber = 13;
 
-	private static readonly FieldCodec<AiHateEntity> _repeated_hateList_codec = FieldCodec.ForMessage<AiHateEntity>(26u, AiHateEntity.Parser);
+	private static readonly FieldCodec<AiHateEntity> _repeated_hateList_codec = FieldCodec.ForMessage<AiHateEntity>(106u, AiHateEntity.Parser);
 
 	private readonly RepeatedField<AiHateEntity> hateList_ = new RepeatedField<AiHateEntity>();
 
-	public const int ShieldComponentPbFieldNumber = 15;
+	public const int ShieldComponentPbFieldNumber = 14;
 
 	private ShieldComponentPb shieldComponentPb_;
 
-	public const int PlayerTagInfosFieldNumber = 5;
+	public const int PlayerTagInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<EntityBattleTagInfo> _repeated_playerTagInfos_codec = FieldCodec.ForMessage<EntityBattleTagInfo>(42u, Aki.Protocol.EntityBattleTagInfo.Parser);
+	private static readonly FieldCodec<EntityBattleTagInfo> _repeated_playerTagInfos_codec = FieldCodec.ForMessage<EntityBattleTagInfo>(18u, Aki.Protocol.EntityBattleTagInfo.Parser);
 
 	private readonly RepeatedField<EntityBattleTagInfo> playerTagInfos_ = new RepeatedField<EntityBattleTagInfo>();
 
@@ -342,40 +342,40 @@ public sealed class EntityBattleInfoResponse : IMessage<EntityBattleInfoResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
-		hateList_.WriteTo(ref output, _repeated_hateList_codec);
+		entityBattleTagInfo_.WriteTo(ref output, _repeated_entityBattleTagInfo_codec);
 		playerTagInfos_.WriteTo(ref output, _repeated_playerTagInfos_codec);
-		attributes_.WriteTo(ref output, _repeated_attributes_codec);
+		formationAttrs_.WriteTo(ref output, _repeated_formationAttrs_codec);
+		if (fightBuffComponentPb_ != null)
+		{
+			output.WriteRawTag((byte)58);
+			output.WriteMessage((IMessage)(object)FightBuffComponentPb);
+		}
 		if (EntityPassiveSkillInfo.Length != 0)
 		{
 			output.WriteRawTag((byte)66);
 			output.WriteString(EntityPassiveSkillInfo);
 		}
-		if (fightBuffComponentPb_ != null)
+		attributes_.WriteTo(ref output, _repeated_attributes_codec);
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)74);
-			output.WriteMessage((IMessage)(object)FightBuffComponentPb);
-		}
-		if (partComponentPb_ != null)
-		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)PartComponentPb);
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
-		entityBattleTagInfo_.WriteTo(ref output, _repeated_entityBattleTagInfo_codec);
-		formationAttrs_.WriteTo(ref output, _repeated_formationAttrs_codec);
+		hateList_.WriteTo(ref output, _repeated_hateList_codec);
 		if (shieldComponentPb_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)ShieldComponentPb);
+		}
+		if (partComponentPb_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)PartComponentPb);
 		}
 		if (_unknownFields != null)
 		{
@@ -495,50 +495,50 @@ public sealed class EntityBattleInfoResponse : IMessage<EntityBattleInfoResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 10u:
+				entityBattleTagInfo_.AddEntriesFrom(ref input, _repeated_entityBattleTagInfo_codec);
 				break;
-			case 26u:
-				hateList_.AddEntriesFrom(ref input, _repeated_hateList_codec);
-				break;
-			case 42u:
+			case 18u:
 				playerTagInfos_.AddEntriesFrom(ref input, _repeated_playerTagInfos_codec);
 				break;
 			case 50u:
-				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
+				formationAttrs_.AddEntriesFrom(ref input, _repeated_formationAttrs_codec);
 				break;
-			case 66u:
-				EntityPassiveSkillInfo = input.ReadString();
-				break;
-			case 74u:
+			case 58u:
 				if (fightBuffComponentPb_ == null)
 				{
 					FightBuffComponentPb = new FightBuffComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)FightBuffComponentPb);
 				break;
-			case 82u:
-				if (partComponentPb_ == null)
-				{
-					PartComponentPb = new PartComponentPb();
-				}
-				input.ReadMessage((IMessage)(object)PartComponentPb);
+			case 66u:
+				EntityPassiveSkillInfo = input.ReadString();
 				break;
-			case 96u:
+			case 74u:
+				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
+				break;
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 88u:
 				EntityId = input.ReadInt64();
 				break;
 			case 106u:
-				entityBattleTagInfo_.AddEntriesFrom(ref input, _repeated_entityBattleTagInfo_codec);
+				hateList_.AddEntriesFrom(ref input, _repeated_hateList_codec);
 				break;
 			case 114u:
-				formationAttrs_.AddEntriesFrom(ref input, _repeated_formationAttrs_codec);
-				break;
-			case 122u:
 				if (shieldComponentPb_ == null)
 				{
 					ShieldComponentPb = new ShieldComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)ShieldComponentPb);
+				break;
+			case 122u:
+				if (partComponentPb_ == null)
+				{
+					PartComponentPb = new PartComponentPb();
+				}
+				input.ReadMessage((IMessage)(object)PartComponentPb);
 				break;
 			}
 		}

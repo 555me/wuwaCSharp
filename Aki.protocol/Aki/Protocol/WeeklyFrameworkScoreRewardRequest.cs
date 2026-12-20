@@ -13,9 +13,9 @@ public sealed class WeeklyFrameworkScoreRewardRequest : IMessage<WeeklyFramework
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdsFieldNumber = 14;
+	public const int TaskIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class WeeklyFrameworkScoreRewardRequest : IMessage<WeeklyFramework
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112 && num != 114)
+			if (num != 96 && num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

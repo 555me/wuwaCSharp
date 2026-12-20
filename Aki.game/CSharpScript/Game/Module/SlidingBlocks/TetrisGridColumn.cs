@@ -258,7 +258,7 @@ public class TetrisGridColumn(SlidingBlocksGameData gameData, double columnIndex
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("x", ColumnIndex);
 		buffer[1] = ("y", y);
-		instance.Error((ELogModule)326, (ELogAuthor)19, "AddColumnFailed:重复添加", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)329, (ELogAuthor)19, "AddColumnFailed:重复添加", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 

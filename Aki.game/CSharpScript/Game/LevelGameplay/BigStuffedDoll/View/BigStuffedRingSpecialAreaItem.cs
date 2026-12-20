@@ -211,7 +211,7 @@ public class BigStuffedRingSpecialAreaItem : BigStuffedRingSubItem<ESubItemType>
 			}
 			if (36 % num != 0)
 			{
-				Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]格子扩展配置有误：不可被等分", new ReadOnlySpan<(string, object)>(("配置组数", (object)num)));
+				Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]格子扩展配置有误：不可被等分", new ReadOnlySpan<(string, object)>(("配置组数", (object)num)));
 				return;
 			}
 			int num2 = 0;
@@ -331,7 +331,7 @@ public class BigStuffedRingSpecialAreaItem : BigStuffedRingSubItem<ESubItemType>
 		ContinuousArea goodArea = RingInfo.GetGoodArea(continuousIndex);
 		if (goodArea == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]生成完美格子错误：找不到连续区域", new ReadOnlySpan<(string, object)>(("连续区域索引", (object)continuousIndex)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]生成完美格子错误：找不到连续区域", new ReadOnlySpan<(string, object)>(("连续区域索引", (object)continuousIndex)));
 			return;
 		}
 		int startCellIndex = goodArea.StartCellIndex;

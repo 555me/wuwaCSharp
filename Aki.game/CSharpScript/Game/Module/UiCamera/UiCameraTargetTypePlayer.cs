@@ -30,11 +30,15 @@ public class UiCameraTargetTypePlayer : UiCameraTargetType
 
 	protected override string? GetTargetBodyKey()
 	{
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 		if (CheckInMotorcycle())
 		{
 			return "Motor";
+		}
+		if (MechaFunctionHelper.CurrentIsOnMecha())
+		{
+			return "Mecha";
 		}
 		SceneTeamItem getCurrentTeamItem = SceneTeamModel.Instance.GetCurrentTeamItem;
 		if (getCurrentTeamItem == null)
@@ -52,14 +56,21 @@ public class UiCameraTargetTypePlayer : UiCameraTargetType
 
 	private static bool CheckInMotorcycle()
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Invalid comparison between Unknown and I4
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Invalid comparison between Unknown and I4
 		CharacterActorComponent? characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 		CharacterDriveVehicleComponent characterDriveVehicleComponent = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity.CheckGetComponent<CharacterDriveVehicleComponent>() : null);
-		Entity val = characterDriveVehicleComponent?.VehicleEntity;
-		if (val != null && ((ObjectBase)val).Valid)
+		if (characterDriveVehicleComponent != null)
 		{
-			return (int)characterDriveVehicleComponent.VehicleType.GetValueOrDefault() == 5;
+			Entity vehicleEntity = characterDriveVehicleComponent.VehicleEntity;
+			if (vehicleEntity != null && ((ObjectBase)vehicleEntity).Valid)
+			{
+				Nullable vehicleType = characterDriveVehicleComponent.VehicleType;
+				if (vehicleType.HasValue)
+				{
+					return (int)vehicleType.GetValueOrDefault() == 5;
+				}
+			}
 		}
 		return false;
 	}

@@ -18,7 +18,7 @@ public class SceneItemBuffController : ControllerBase
 		EntityBuffProducerOperateRequest val = EntityBuffProducerOperateRequest.Create();
 		val.OpEntityId = creatureDataId;
 		val.OpType = type;
-		Net.Instance.Call((ERequestMessageId)25261, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20682, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

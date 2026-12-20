@@ -1754,7 +1754,7 @@ public class ExploreInfoItem : UiPanelBase, IWorldMapItemVisibleControlInterface
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("QuestId", id);
 						buffer[1] = ("MarkID", num2.Value);
-						instance.Info((ELogModule)104, (ELogAuthor)38, "选中鸣域等阶升级任务", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)106, (ELogAuthor)38, "选中鸣域等阶升级任务", (ReadOnlySpan<(string, object)>)buffer);
 					}
 				}
 			}

@@ -11,15 +11,15 @@ public sealed class UpdateTimerInfoNotify : IMessage<UpdateTimerInfoNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 4;
+	public const int TreeOwnerIdFieldNumber = 3;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 9;
+	public const int TreeIncIdFieldNumber = 5;
 
 	private long treeIncId_;
 
-	public const int TimerInfoFieldNumber = 8;
+	public const int TimerInfoFieldNumber = 14;
 
 	private TimerInfoPb timerInfo_;
 
@@ -180,18 +180,18 @@ public sealed class UpdateTimerInfoNotify : IMessage<UpdateTimerInfoNotify>, IMe
 	{
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(TreeOwnerId);
-		}
-		if (timerInfo_ != null)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)TimerInfo);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TreeIncId);
+		}
+		if (timerInfo_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)TimerInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class UpdateTimerInfoNotify : IMessage<UpdateTimerInfoNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 24u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 66u:
+			case 40u:
+				TreeIncId = input.ReadInt64();
+				break;
+			case 114u:
 				if (timerInfo_ == null)
 				{
 					TimerInfo = new TimerInfoPb();
 				}
 				input.ReadMessage((IMessage)(object)TimerInfo);
-				break;
-			case 72u:
-				TreeIncId = input.ReadInt64();
 				break;
 			}
 		}

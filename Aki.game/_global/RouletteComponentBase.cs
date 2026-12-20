@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CSharpScript.Core.Common;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -50,6 +51,8 @@ public abstract class RouletteComponentBase : UiPanelBase
 		GetItem(2).SetUIActive(false);
 		GetItem(3).SetUIActive(false);
 		SelectRingItem = GetItem(2);
+		EventSystem.Instance.Add(EEventName.OnRouletteOwnedVehiclesChanged, (Action)RefreshVehicleIntegrationGrid);
+		EventSystem.Instance.Add(EEventName.OnRouletteVehicleIntegrationChanged, (Action)OnRouletteVehicleIntegrationChanged);
 	}
 
 	protected override void OnBeforeDestroy()
@@ -63,6 +66,13 @@ public abstract class RouletteComponentBase : UiPanelBase
 			AreaIndexToGridIndex = null;
 		}
 		ToggleEventList = new List<Action<EToggleState>>();
+		EventSystem.Instance.Remove(EEventName.OnRouletteOwnedVehiclesChanged, (Action)RefreshVehicleIntegrationGrid);
+		EventSystem.Instance.Remove(EEventName.OnRouletteVehicleIntegrationChanged, (Action)OnRouletteVehicleIntegrationChanged);
+	}
+
+	private void OnRouletteVehicleIntegrationChanged()
+	{
+		RefreshVehicleIntegrationGrid();
 	}
 
 	public void Reset()
@@ -93,6 +103,10 @@ public abstract class RouletteComponentBase : UiPanelBase
 			},
 			{
 				ERouletteGridType.EquipItem,
+				0
+			},
+			{
+				ERouletteGridType.DarkTide,
 				0
 			}
 		};
@@ -265,6 +279,10 @@ public abstract class RouletteComponentBase : UiPanelBase
 			if (flag || IsEmptyChoose)
 			{
 				SetRingVisible(!IsEmptyChoose);
+				if (!IsEmptyChoose)
+				{
+					SetRingRotate(newAngle ?? Angle);
+				}
 			}
 			RefreshTips();
 		}
@@ -361,6 +379,19 @@ public abstract class RouletteComponentBase : UiPanelBase
 	public void RefreshRouletteInputType()
 	{
 		Reset();
+	}
+
+	public void RefreshVehicleIntegrationGrid()
+	{
+		foreach (RouletteGridBase rouletteGrid in RouletteGridList)
+		{
+			RouletteData? data = rouletteGrid.Data;
+			if (data != null && data.Id == 7013)
+			{
+				rouletteGrid.RefreshGrid(rouletteGrid.Data);
+				break;
+			}
+		}
 	}
 
 	protected RouletteComponentBase()

@@ -12,6 +12,16 @@ namespace AkiClient.Game.Aki.Render.RuntimeBP.Interaction;
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
 public class BP_PlantLauncher_C : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnrealObject
 {
+	[StructLayout(LayoutKind.Explicit, Size = 128)]
+	protected ref struct __AddPlantsToISM_FunctionParams
+	{
+		[FieldOffset(0)]
+		public byte TargetPositions;
+
+		[FieldOffset(16)]
+		public nint TargetISM;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 104)]
 	protected ref struct __GenerateRandomTarget_FunctionParams
 	{
@@ -88,6 +98,14 @@ public class BP_PlantLauncher_C : AKuroGameBudgetBlueprintActor, IUnrealUObject,
 
 	public static nint __RequestEntityPlant__DelegateSignature_NativeFunctionPtr;
 
+	internal static int __PropertyOffset_ISM_Vegetation;
+
+	internal static int __PropertyOffset_ISM_Reed;
+
+	internal static int __PropertyOffset_ISM_Flower;
+
+	internal static int __PropertyOffset_ISM_Grass;
+
 	internal static int __PropertyOffset_ActivatingEffect;
 
 	internal static int __PropertyOffset_projectileniagara;
@@ -120,6 +138,8 @@ public class BP_PlantLauncher_C : AKuroGameBudgetBlueprintActor, IUnrealUObject,
 
 	internal static int __PropertyOffset_AppearNS_Small;
 
+	private static nint __AddPlantsToISM_NativeFunctionPtr;
+
 	private static nint __GenerateRandomTarget_NativeFunctionPtr;
 
 	private static nint __ReceiveBeginPlay_NativeFunctionPtr;
@@ -131,6 +151,54 @@ public class BP_PlantLauncher_C : AKuroGameBudgetBlueprintActor, IUnrealUObject,
 	private static nint __SpawnPlantsByType_NativeFunctionPtr;
 
 	private static nint __RestorePlants_NativeFunctionPtr;
+
+	public unsafe UInstancedStaticMeshComponent? ISM_Vegetation
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UInstancedStaticMeshComponent>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_ISM_Vegetation));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_ISM_Vegetation), (IUnrealUObject)(object)value);
+		}
+	}
+
+	public unsafe UInstancedStaticMeshComponent? ISM_Reed
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UInstancedStaticMeshComponent>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_ISM_Reed));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_ISM_Reed), (IUnrealUObject)(object)value);
+		}
+	}
+
+	public unsafe UInstancedStaticMeshComponent? ISM_Flower
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UInstancedStaticMeshComponent>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_ISM_Flower));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_ISM_Flower), (IUnrealUObject)(object)value);
+		}
+	}
+
+	public unsafe UInstancedStaticMeshComponent? ISM_Grass
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UInstancedStaticMeshComponent>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_ISM_Grass));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_ISM_Grass), (IUnrealUObject)(object)value);
+		}
+	}
 
 	public unsafe UNiagaraComponent? ActivatingEffect
 	{
@@ -320,6 +388,28 @@ public class BP_PlantLauncher_C : AKuroGameBudgetBlueprintActor, IUnrealUObject,
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void AddPlantsToISM(ref TArray<FVector>? TargetPositions, UInstancedStaticMeshComponent? TargetISM)
+	{
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		__AddPlantsToISM_FunctionParams* ptr = (__AddPlantsToISM_FunctionParams*)(((long)stackalloc byte[143] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__AddPlantsToISM_NativeFunctionPtr), (void*)ptr, 1);
+		TArray<FVector>? obj = TargetPositions;
+		if (obj != null)
+		{
+			TArrayExtensions.MoveTo<FVector>(obj, (nint)(&ptr->TargetPositions));
+		}
+		ptr->TargetISM = ((TargetISM != null) ? ((UnrealObject)TargetISM).NativePtr : IntPtr.Zero);
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __AddPlantsToISM_NativeFunctionPtr, (void*)ptr);
+		TArray<FVector>? obj2 = TargetPositions;
+		if (obj2 != null)
+		{
+			((UnrealProxyObject)obj2).MoveAssign((nint)(&ptr->TargetPositions));
+		}
+		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(__AddPlantsToISM_NativeFunctionPtr), (void*)ptr, 1);
 	}
 
 	[SkipLocalsInit]

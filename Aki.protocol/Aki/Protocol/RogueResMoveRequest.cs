@@ -11,7 +11,7 @@ public sealed class RogueResMoveRequest : IMessage<RogueResMoveRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MoveOpFieldNumber = 2;
+	public const int MoveOpFieldNumber = 5;
 
 	private MoveOp moveOp_;
 
@@ -126,7 +126,7 @@ public sealed class RogueResMoveRequest : IMessage<RogueResMoveRequest>, IMessag
 	{
 		if (moveOp_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)MoveOp);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RogueResMoveRequest : IMessage<RogueResMoveRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

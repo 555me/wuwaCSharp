@@ -59,7 +59,7 @@ public class FormationNetHandler : IStaticVariableResetter
 					UpdateFormationRequest val = BuildUpdateFormationMessage(array);
 					SceneTeamModel.Instance.RefreshLastTransform();
 					Log.Instance.Info((ELogModule)45, (ELogAuthor)108, "更新单机编队", new ReadOnlySpan<(string, object)>(("formations", (object)array)));
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23144, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18936, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -167,7 +167,7 @@ public class FormationNetHandler : IStaticVariableResetter
 					buffer[0] = ("formationId", formationId);
 					buffer[1] = ("name", name);
 					instance.Info((ELogModule)45, (ELogAuthor)108, "请求编队改名", (ReadOnlySpan<(string, object)>)buffer);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26314, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24337, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -268,7 +268,7 @@ public class FormationNetHandler : IStaticVariableResetter
 					buffer[0] = ("formationId", formationId);
 					buffer[1] = ("targetId", targetId);
 					instance.Info((ELogModule)45, (ELogAuthor)108, "请求编队排序", (ReadOnlySpan<(string, object)>)buffer);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27566, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25931, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -424,7 +424,7 @@ public class FormationNetHandler : IStaticVariableResetter
 						val2.RoleIds.AddRange((IEnumerable<int>)list);
 						Log.Instance.Info((ELogModule)45, (ELogAuthor)108, "更新联机编队", new ReadOnlySpan<(string, object)>(("message", (object)val2)));
 						SceneTeamModel.Instance.RefreshLastTransform();
-						val = Net.Instance.CallAsync((ERequestMessageId)24496, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)27278, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -522,7 +522,7 @@ public class FormationNetHandler : IStaticVariableResetter
 					UpdateFormationRequest val2 = BuildUpdateFormationMessage(new FightFormation[1] { val });
 					SceneTeamModel.Instance.RefreshLastTransform();
 					Log.Instance.Info((ELogModule)45, (ELogAuthor)108, "更新单机编队", new ReadOnlySpan<(string, object)>(("formation", (object)val)));
-					val3 = Net.Instance.CallAsync((ERequestMessageId)23144, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)18936, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -588,12 +588,12 @@ public class FormationNetHandler : IStaticVariableResetter
 
 	public static void RegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20593, (Action<IMessage, CallbackStatus>)OnUpdateFormationNotify);
+		Net.Instance.Register((ENotifyMessageId)21190, (Action<IMessage, CallbackStatus>)OnUpdateFormationNotify);
 	}
 
 	public static void UnregisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20593);
+		Net.Instance.UnRegister((ENotifyMessageId)21190);
 	}
 
 	public static void FlushCachedNotify(EUiViewName viewName)
@@ -675,7 +675,7 @@ public class FormationNetHandler : IStaticVariableResetter
 		//IL_0022: Expected Obj, but got Unknown
 		Log.Instance.Info((ELogModule)45, (ELogAuthor)108, "请求所有编队数据", default(ReadOnlySpan<(string, object)>));
 		GetFormationDataRequest val = new GetFormationDataRequest();
-		Net.Instance.Call((ERequestMessageId)20343, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)24960, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	[AsyncStateMachine(typeof(_003CEditFormationRequest_003Ed__13))]

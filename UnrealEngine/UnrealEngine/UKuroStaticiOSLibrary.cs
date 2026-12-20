@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -10,32 +9,11 @@ namespace UnrealEngine;
 [UnrealStructLayout(48, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 48)]
 public class UKuroStaticiOSLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 32)]
-	protected ref struct __OpenAppWithUrl_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FString url;
-
-		[FieldOffset(16)]
-		public FString failUrl;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __GetDeviceJailbroken_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroUtility.KuroStaticiOSLibrary";
 
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
-
-	private static nint __OpenAppWithUrl_NativeFunctionPtr;
-
-	private static nint __GetDeviceJailbroken_NativeFunctionPtr;
 
 	public new static UClassStackOnlyPtr StaticClass()
 	{
@@ -52,25 +30,20 @@ public class UKuroStaticiOSLibrary : UBlueprintFunctionLibrary, IUnrealUObject, 
 	{
 	}
 
-	[SkipLocalsInit]
 	public unsafe static void OpenAppWithUrl(string url, string failUrl)
 	{
-		__OpenAppWithUrl_FunctionParams* ptr = (__OpenAppWithUrl_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__OpenAppWithUrl_NativeFunctionPtr, ptr);
-		FString.CopyFrom(&ptr->url, url);
-		FString.CopyFrom(&ptr->failUrl, failUrl);
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __OpenAppWithUrl_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.DestroyStruct(__OpenAppWithUrl_NativeFunctionPtr, ptr);
+		FString url2 = FString.AllocTemp(url);
+		FString failUrl2 = FString.AllocTemp(failUrl);
+		__OpenAppWithUrl_Internal(in url2, in failUrl2);
+		FString.NativeDestruct(&url2);
+		FString.NativeDestruct(&failUrl2);
 	}
 
-	[SkipLocalsInit]
-	public unsafe static bool GetDeviceJailbroken()
-	{
-		__GetDeviceJailbroken_FunctionParams* ptr = (__GetDeviceJailbroken_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetDeviceJailbroken_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __GetDeviceJailbroken_NativeFunctionPtr, ptr);
-		return ptr->__Result;
-	}
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern bool GetDeviceJailbroken();
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OpenAppWithUrl_Internal(in FString url, in FString failUrl);
 
 	static UKuroStaticiOSLibrary()
 	{

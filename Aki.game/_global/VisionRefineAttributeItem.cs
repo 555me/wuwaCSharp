@@ -9,7 +9,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class VisionRefineAttributeItem : UiPanelBase, IGridProxy<VisionRefineAttributeItemData>
+public class VisionRefineAttributeItem : UiPanelBase, IGridProxy<VisionRefineAttributeItemData>, IGridProxy
 {
 	private enum EComponent
 	{
@@ -76,7 +76,7 @@ public class VisionRefineAttributeItem : UiPanelBase, IGridProxy<VisionRefineAtt
 
 	public Func<int, bool>? OnDeselectedCallback;
 
-	public IScrollViewDelegate<IGridProxy<VisionRefineAttributeItemData>, VisionRefineAttributeItemData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

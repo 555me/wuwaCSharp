@@ -296,7 +296,7 @@ public class TsUiHotKeyActorComponent : ULGUIBehaviour, IUnrealUObject, IUnrealO
 				UUIItem val = ((ULGUIBehaviour)this).RootUIComp.Get();
 				reference = ("Path", UiNavigationUtil.GetFullPathOfActor((val != null) ? ((UActorComponent)val).GetOwner() : null));
 				buffer[1] = ("Index", Index);
-				instance.Warn((ELogModule)149, (ELogAuthor)10, "当前配置的热键id是无效的,无法执行TsUiHotKeyActorComponent逻辑", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)152, (ELogAuthor)10, "当前配置的热键id是无效的,无法执行TsUiHotKeyActorComponent逻辑", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -436,7 +436,7 @@ public class TsUiHotKeyActorComponent : ULGUIBehaviour, IUnrealUObject, IUnrealO
 		ref(string, object) reference = ref buffer[1];
 		UUIItem val2 = ((ULGUIBehaviour)this).RootUIComp.Get();
 		reference = ("Name", (val2 != null) ? val2.displayName : null);
-		instance.Info((ELogModule)149, (ELogAuthor)10, "可能存在从对象池获取的情况[UiHotKeyActorComponent]", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)152, (ELogAuthor)10, "可能存在从对象池获取的情况[UiHotKeyActorComponent]", (ReadOnlySpan<(string, object)>)buffer);
 		PanelConfig = UiNavigationLogic.FindUiNavigationPanelConfig(((UActorComponent)this).GetOwner());
 		if (PanelConfig != null)
 		{

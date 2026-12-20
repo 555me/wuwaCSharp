@@ -21,11 +21,6 @@ public struct IExecBattleActionType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IExecBattleActionType GetRootAsIExecBattleActionType(ByteBuffer _bb)
 	{
 		return GetRootAsIExecBattleActionType(_bb, default);
@@ -47,53 +42,5 @@ public struct IExecBattleActionType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IExecBattleActionType> CreateIExecBattleActionType(FlatBufferBuilder builder, EExecBattleActionType Type = EExecBattleActionType.SetBattleTags)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIExecBattleActionType(builder);
-	}
-
-	public static void StartIExecBattleActionType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EExecBattleActionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IExecBattleActionType> EndIExecBattleActionType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IExecBattleActionType>(builder.EndTable());
-	}
-
-	public IExecBattleActionTypeT UnPack()
-	{
-		IExecBattleActionTypeT execBattleActionTypeT = new IExecBattleActionTypeT();
-		UnPackTo(execBattleActionTypeT);
-		return execBattleActionTypeT;
-	}
-
-	public void UnPackTo(IExecBattleActionTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IExecBattleActionType> Pack(FlatBufferBuilder builder, IExecBattleActionTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIExecBattleActionType(builder, _o.Type);
 	}
 }

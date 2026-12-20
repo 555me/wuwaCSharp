@@ -164,7 +164,7 @@ public class VisionFetterRecommendInfo
 		RepeatedField<PhantomFetterGroupInfo> phantomFetterGroupInfos = data.PhantomFetterGroupInfos;
 		if (phantomFetterGroupInfos.Count < 2 || phantomFetterGroupInfos.Count > 3)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)76, "推荐的套装羁绊数量异常，请确认配置与统计", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)76, "推荐的套装羁绊数量异常，请确认配置与统计", default(ReadOnlySpan<(string, object)>));
 		}
 		int? num = null;
 		int? num2 = null;
@@ -187,7 +187,7 @@ public class VisionFetterRecommendInfo
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Group", phantomFetterGroupId);
 				buffer[1] = ("Count", countNeed);
-				instance.Error((ELogModule)59, (ELogAuthor)76, "推荐的套装没有对应的羁绊效果", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)61, (ELogAuthor)76, "推荐的套装没有对应的羁绊效果", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

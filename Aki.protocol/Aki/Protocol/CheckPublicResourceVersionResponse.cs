@@ -11,11 +11,11 @@ public sealed class CheckPublicResourceVersionResponse : IMessage<CheckPublicRes
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 6;
+	public const int ErrorIdFieldNumber = 3;
 
 	private ErrorCode errorId_;
 
-	public const int TipLevelFieldNumber = 8;
+	public const int TipLevelFieldNumber = 10;
 
 	private int tipLevel_;
 
@@ -153,12 +153,12 @@ public sealed class CheckPublicResourceVersionResponse : IMessage<CheckPublicRes
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (TipLevel != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(TipLevel);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class CheckPublicResourceVersionResponse : IMessage<CheckPublicRes
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 24u:
 				ErrorId = (ErrorCode)input.ReadEnum();
 				break;
-			case 64u:
+			case 80u:
 				TipLevel = input.ReadInt32();
 				break;
 			}

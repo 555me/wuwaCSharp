@@ -11,11 +11,11 @@ public sealed class UpdatePlayerPassiveSkillRequest : IMessage<UpdatePlayerPassi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 2;
+	public const int RoleIdFieldNumber = 10;
 
 	private int roleId_;
 
-	public const int PassiveSkillIdFieldNumber = 1;
+	public const int PassiveSkillIdFieldNumber = 13;
 
 	private long passiveSkillId_;
 
@@ -178,15 +178,15 @@ public sealed class UpdatePlayerPassiveSkillRequest : IMessage<UpdatePlayerPassi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PassiveSkillId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(PassiveSkillId);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(RoleId);
+		}
+		if (PassiveSkillId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(PassiveSkillId);
 		}
 		if (CdEndTime != 0L)
 		{
@@ -264,11 +264,11 @@ public sealed class UpdatePlayerPassiveSkillRequest : IMessage<UpdatePlayerPassi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				PassiveSkillId = input.ReadInt64();
-				break;
-			case 16u:
+			case 80u:
 				RoleId = input.ReadInt32();
+				break;
+			case 104u:
+				PassiveSkillId = input.ReadInt64();
 				break;
 			case 120u:
 				CdEndTime = input.ReadInt64();

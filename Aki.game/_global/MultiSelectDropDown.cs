@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
@@ -25,7 +26,7 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInit_003Ed__22 : IAsyncStateMachine
+	private struct _003CInit_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -63,7 +64,7 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__22>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__23>(ref val2, ref this);
 						return;
 					}
 				}
@@ -106,7 +107,7 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowMaskButton_003Ed__33 : IAsyncStateMachine
+	private struct _003CShowMaskButton_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -147,7 +148,7 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowMaskButton_003Ed__33>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowMaskButton_003Ed__36>(ref val2, ref this);
 						return;
 					}
 				}
@@ -231,6 +232,8 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 
 	private bool SuppressCallback;
 
+	private bool LayoutDirty;
+
 	private const float BOTTOM_OFFSET = 75f;
 
 	public MultiSelectDropDown(UUIItem sourceItem, Func<UUIItem, T, DropDownItemBase<TData>> createDropDownItem, Func<UUIItem, MultiSelectTitleItemBase<TData>> createTitleItem)
@@ -240,17 +243,17 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 		CreateTitleItem = createTitleItem;
 	}
 
-	[AsyncStateMachine(typeof(MultiSelectDropDown<, >._003CInit_003Ed__22))]
+	[AsyncStateMachine(typeof(MultiSelectDropDown<, >._003CInit_003Ed__23))]
 	public UniTask Init()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInit_003Ed__22 obj = default;
+		_003CInit_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInit_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInit_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -282,7 +285,7 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 
 	private void ButtonClick()
 	{
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		UUIItem item = GetItem(1);
 		if (item.bIsUIActive)
 		{
@@ -290,6 +293,7 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 			EventSystem.Instance.Emit(EEventName.OnDropDownListVisibleChanged, p1: false);
 			return;
 		}
+		RebuildLayoutIfDirty();
 		item.SetUIActive(true);
 		CalculateDirty = true;
 		ShowMaskButton();
@@ -362,32 +366,47 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 		}
 		DataList = dataList;
 		GetDataFunction = getDataFunction;
-		Layout.RebuildLayoutByDataNew(dataList);
 		SelectedIndices.Clear();
-		SuppressCallback = true;
 		foreach (int defaultIndex in defaultIndices)
 		{
 			SelectedIndices.Add(defaultIndex);
-			Layout.GetLayoutItemByKey(defaultIndex)?.SetToggle(bSelected: true);
 		}
-		SuppressCallback = false;
+		MarkLayoutDirty();
 		UpdateTitle();
 	}
 
 	public void RefreshAllDropDownItem()
 	{
-		if (DataList == null)
+		if (DataList != null)
+		{
+			MarkLayoutDirty();
+			UpdateTitle();
+		}
+	}
+
+	private void MarkLayoutDirty()
+	{
+		LayoutDirty = true;
+		if (GetItem(1).bIsUIActive)
+		{
+			RebuildLayoutIfDirty();
+		}
+	}
+
+	private void RebuildLayoutIfDirty()
+	{
+		if (!LayoutDirty)
 		{
 			return;
 		}
-		Layout.RebuildLayoutByDataNew(DataList);
+		LayoutDirty = false;
+		Layout.RebuildLayoutByDataNew((IList)DataList);
 		SuppressCallback = true;
 		foreach (int selectedIndex in SelectedIndices)
 		{
 			Layout.GetLayoutItemByKey(selectedIndex)?.SetToggle(bSelected: true);
 		}
 		SuppressCallback = false;
-		UpdateTitle();
 	}
 
 	private void HideDropList()
@@ -399,17 +418,17 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 		OnCloseCall?.Invoke(list);
 	}
 
-	[AsyncStateMachine(typeof(MultiSelectDropDown<, >._003CShowMaskButton_003Ed__33))]
+	[AsyncStateMachine(typeof(MultiSelectDropDown<, >._003CShowMaskButton_003Ed__36))]
 	private UniTask ShowMaskButton()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowMaskButton_003Ed__33 obj = default;
+		_003CShowMaskButton_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowMaskButton_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowMaskButton_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -598,11 +617,13 @@ public class MultiSelectDropDown<TData, T> : UiPanelBase
 
 	public DropDownItemBase<TData> GetDropDownItemObject(int index)
 	{
+		RebuildLayoutIfDirty();
 		return Layout.GetLayoutItemByIndex(index);
 	}
 
 	public DropDownItemBase<TData>[] GetDropDownItemList()
 	{
+		RebuildLayoutIfDirty();
 		return Layout.GetLayoutItemList().ToArray();
 	}
 }

@@ -350,7 +350,7 @@ public class WeeklyRogueUnit : HudUnitBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)17, "神器图标路径为空", new ReadOnlySpan<(string, object)>(("神器Id", (object)ArtifactId)));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)17, "神器图标路径为空", new ReadOnlySpan<(string, object)>(("神器Id", (object)ArtifactId)));
 		}
 	}
 
@@ -403,13 +403,13 @@ public class WeeklyRogueUnit : HudUnitBase
 		int? num2 = num;
 		if (!num2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)17, "神器触发tag为空", new ReadOnlySpan<(string, object)>(("神器Id", (object)ArtifactId)));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)17, "神器触发tag为空", new ReadOnlySpan<(string, object)>(("神器Id", (object)ArtifactId)));
 			return;
 		}
 		Nullable rogueWeekTagConfig = WeeklyRogueConfig.Instance.GetRogueWeekTagConfig(num2.Value);
 		if (!rogueWeekTagConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)17, "神器触发tag缺少配置", new ReadOnlySpan<(string, object)>(("BuffTriggerTagId", (object)num2)));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)17, "神器触发tag缺少配置", new ReadOnlySpan<(string, object)>(("BuffTriggerTagId", (object)num2)));
 			return;
 		}
 		RogueWeekTag value = rogueWeekTagConfig.Value;

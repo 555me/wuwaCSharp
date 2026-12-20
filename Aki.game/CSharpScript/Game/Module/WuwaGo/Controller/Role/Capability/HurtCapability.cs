@@ -219,7 +219,7 @@ public class HurtCapability : CapabilityBase
 					_003C_003E8__1.groundZ = hurtCapability.SolveGroundZ();
 					if (!_003C_003E8__1.groundZ.HasValue)
 					{
-						Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "ClimbDeath:地面 trace 未命中，跳过 Loop 下落直接播完", new ReadOnlySpan<(string, object)>(("roleId", (object)hurtCapability.Role.Id)));
+						Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "ClimbDeath:地面 trace 未命中，跳过 Loop 下落直接播完", new ReadOnlySpan<(string, object)>(("roleId", (object)hurtCapability.Role.Id)));
 					}
 					if (!(_003C_003E8__1.animInstance.Montage_Play(_003C_003E8__1.montage, WuWaGoUtil.GetMontagePlayRate(), (EMontagePlayReturnType)0, 0f, true) <= 0f))
 					{
@@ -260,7 +260,7 @@ public class HurtCapability : CapabilityBase
 						}), 20f, 1f, (Stat)null, "WuWaGo.ClimbDeathTick", true);
 						goto IL_02b6;
 					}
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "ClimbDeath:Montage_Play 返回长度<=0，未播放", new ReadOnlySpan<(string, object)>(("montage", (object)_003C_003E8__1.montage)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "ClimbDeath:Montage_Play 返回长度<=0，未播放", new ReadOnlySpan<(string, object)>(("montage", (object)_003C_003E8__1.montage)));
 					_003C_003E8__1.animInstance.SetRootMotionMode(TEnumAsByte<ERootMotionMode>.op_Implicit(_003CpreviousRootMotionMode_003E5__2));
 				}
 				goto end_IL_000e;

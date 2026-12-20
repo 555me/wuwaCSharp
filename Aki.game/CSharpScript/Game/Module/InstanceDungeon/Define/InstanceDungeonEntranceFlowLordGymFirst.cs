@@ -50,8 +50,8 @@ public class InstanceDungeonEntranceFlowLordGymFirst : InstanceDungeonEntranceFl
 		});
 		AddStep(() =>
 		{
-			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 			if (!UiManager.Instance.IsViewOpen(EUiViewName.BattleTeam2DView))
 			{
 				RevertStep();

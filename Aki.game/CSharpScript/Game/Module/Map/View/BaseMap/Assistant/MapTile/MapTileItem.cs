@@ -64,7 +64,7 @@ public class MapTileItem : IWorldMapStreamingObject
 					buffer2[1] = ("TileX", x);
 					buffer2[2] = ("TileY", y);
 					buffer2[3] = ("assetData", assetData);
-					instance2.Error((ELogModule)57, (ELogAuthor)87, "[地图系统]->loadHdCallback 高清切块贴图为空", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)59, (ELogAuthor)87, "[地图系统]->loadHdCallback 高清切块贴图为空", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				((UUIBatchGeometryRenderable)mapTile).SetCustomMaterialScalarParameter(HD_SCALAR_NAME, 1f);
 				((UUIBatchGeometryRenderable)mapTile).SetCustomMaterialTextureParameter(HD_TEXTURE_NAME, textureObject);
@@ -78,7 +78,7 @@ public class MapTileItem : IWorldMapStreamingObject
 			buffer[0] = ("MapId", mapId);
 			buffer[1] = ("TileX", x);
 			buffer[2] = ("TileY", y);
-			instance.Error((ELogModule)57, (ELogAuthor)64, "[地图系统]->切块贴图为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)59, (ELogAuthor)64, "[地图系统]->切块贴图为空", (ReadOnlySpan<(string, object)>)buffer);
 			mapTile.SetTexture((UTexture)null);
 			((UUIItem)mapTile).SetColor(fogDefaultColor);
 		}

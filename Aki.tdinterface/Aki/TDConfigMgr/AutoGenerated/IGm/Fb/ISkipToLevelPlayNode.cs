@@ -8,11 +8,23 @@ public class ISkipToLevelPlayNode : IGmCommand
 
 	public override EGmCommand Type => (EGmCommand)Instance.Type;
 
-	public virtual int LevelPlayId => Instance.LevelPlayId;
+	public virtual string LevelPlayId => Instance.LevelPlayId;
 
 	public virtual int ChildQuestId => Instance.ChildQuestId;
 
 	public virtual bool IsTeleport => Instance.IsTeleport;
+
+	public virtual bool? IsFastMode
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.IsFastMode;
+		}
+	}
 
 	public static ISkipToLevelPlayNode Create(Aki.UniverseEditor.Interface.Fbs.Gm.ISkipToLevelPlayNode? instance)
 	{

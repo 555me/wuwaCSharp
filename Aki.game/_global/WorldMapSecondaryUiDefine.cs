@@ -37,6 +37,10 @@ public static class WorldMapSecondaryUiDefine
 		[EMarkType.VillageInfr] = ESecondaryPanel.VillageInfrPanel,
 		[EMarkType.VillageInfrTree] = ESecondaryPanel.VillageInfrTreePanel,
 		[EMarkType.SheriffQuest] = ESecondaryPanel.SheriffQuestPanel,
-		[EMarkType.DollGrabMachine] = ESecondaryPanel.DollGrabMachinePanel
+		[EMarkType.DollGrabMachine] = ESecondaryPanel.DollGrabMachinePanel,
+		[EMarkType.RedNameMonster] = ESecondaryPanel.RedNameMonsterPanel,
+		[EMarkType.DartPoint] = ESecondaryPanel.DartsPanel,
+		[EMarkType.GeographAnswer] = ESecondaryPanel.GeographAnswerPanel,
+		[EMarkType.WantedCriminal] = ESecondaryPanel.WantedCriminalPanel
 	};
 }

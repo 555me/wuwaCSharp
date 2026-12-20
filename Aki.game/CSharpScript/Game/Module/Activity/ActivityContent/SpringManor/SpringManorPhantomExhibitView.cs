@@ -568,7 +568,7 @@ public class SpringManorPhantomExhibitView(UiViewInfo viewInfo) : UiViewBase(vie
 		SceneItemExhibitComponent component = ((Entity)entityById.Entity).GetComponent<SceneItemExhibitComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)59, $"刷新场景物品展示模型失败，PbDataId: {entityId}，Entity没有ActorComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)59, $"刷新场景物品展示模型失败，PbDataId: {entityId}，Entity没有ActorComponent", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return component;

@@ -197,7 +197,7 @@ public class SceneItemGravityFlipComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", CreatureDataComp?.GetPbDataId());
 			buffer[1] = ("index", CreatureDataComp?.PbGravityFlipDirection);
-			instance.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemGravityFlipComponent] InitGravityDirection Failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemGravityFlipComponent] InitGravityDirection Failed", (ReadOnlySpan<(string, object)>)buffer);
 			CurGravityDirection = EGravityDirection.Down;
 		}
 		IsLock = PropComp?.IsLocked ?? false;
@@ -312,7 +312,7 @@ public class SceneItemGravityFlipComponent : EntityComponent
 		{
 			if (sequence == null)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Scene/InteractionLevel/Animation/2_2/GravitySwitch/Gravity_L_90.Gravity_L_90")));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Scene/InteractionLevel/Animation/2_2/GravitySwitch/Gravity_L_90.Gravity_L_90")));
 			}
 			else
 			{
@@ -323,7 +323,7 @@ public class SceneItemGravityFlipComponent : EntityComponent
 		{
 			if (sequence == null)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Scene/InteractionLevel/Animation/2_2/GravitySwitch/Gravity_R_90.Gravity_R_90")));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Scene/InteractionLevel/Animation/2_2/GravitySwitch/Gravity_R_90.Gravity_R_90")));
 			}
 			else
 			{
@@ -334,7 +334,7 @@ public class SceneItemGravityFlipComponent : EntityComponent
 		{
 			if (sequence == null)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Scene/InteractionLevel/Animation/2_2/GravitySwitch/Gravity_L_180.Gravity_L_180")));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemGravityFlipComponent] LoadRotateSequence Failed", new ReadOnlySpan<(string, object)>(("path", (object)"/Game/Aki/Scene/InteractionLevel/Animation/2_2/GravitySwitch/Gravity_L_180.Gravity_L_180")));
 			}
 			else
 			{
@@ -350,17 +350,17 @@ public class SceneItemGravityFlipComponent : EntityComponent
 			return;
 		}
 		int? num = CreatureDataComp?.GetPbDataId();
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)32, "[SceneItemGravityFlipComponent] CreateInteractOption", new ReadOnlySpan<(string, object)>(("PbDataId", (object)num)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)32, "[SceneItemGravityFlipComponent] CreateInteractOption", new ReadOnlySpan<(string, object)>(("PbDataId", (object)num)));
 		PawnInteractNewComponent component = ((EntityComponent)this).Entity.GetComponent<PawnInteractNewComponent>();
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", new ReadOnlySpan<(string, object)>(("pbDataId", (object)num)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_0", new ReadOnlySpan<(string, object)>(("pbDataId", (object)num)));
 			return;
 		}
 		PawnInteractController interactController = component.GetInteractController();
 		if (interactController == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", new ReadOnlySpan<(string, object)>(("EntityId", (object)num)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)32, "[SceneItemGravityFlipComponent]CreateInteractOption Failed_1", new ReadOnlySpan<(string, object)>(("EntityId", (object)num)));
 		}
 		CSharpScript.Game.LevelGamePlay.LevelConditions.LevelConditionGroup levelConditionGroup = new CSharpScript.Game.LevelGamePlay.LevelConditions.LevelConditionGroup();
 		LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo item = new LevelConditionCheckGravityFlipEntityDirectionSameAsPlayerInfo
@@ -430,11 +430,11 @@ public class SceneItemGravityFlipComponent : EntityComponent
 		}
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[GravityFlipModel] 未找到对应的Sequence", new ReadOnlySpan<(string, object)>(("path", (object)text)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[GravityFlipModel] 未找到对应的Sequence", new ReadOnlySpan<(string, object)>(("path", (object)text)));
 			val = ResourceSystem.Instance.Load<ULevelSequence>(text, "js_undefined");
 			if (val == null)
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[GravityFlipModel] 尝试重新同步加载后仍未找到Sequence", new ReadOnlySpan<(string, object)>(("path", (object)text)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[GravityFlipModel] 尝试重新同步加载后仍未找到Sequence", new ReadOnlySpan<(string, object)>(("path", (object)text)));
 				return;
 			}
 		}
@@ -482,7 +482,7 @@ public class SceneItemGravityFlipComponent : EntityComponent
 		CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 		if (characterActorComponent == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[GravityFlipModel] 未找到角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[GravityFlipModel] 未找到角色", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return Vector.Create((IVector)(object)characterActorComponent.ActorGravityDirectProxy).DotProduct(val) > 0.99;
@@ -608,7 +608,7 @@ public class SceneItemGravityFlipComponent : EntityComponent
 	{
 		if (!(ActorComp?.GetInteractionMainActor() is SceneInteractionActor sceneInteractionActor))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[HideAllHalo] 找不到sceneInteractionActor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[HideAllHalo] 找不到sceneInteractionActor", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AActor? actorByKey = sceneInteractionActor.GetActorByKey("HaloYellow");
@@ -646,7 +646,7 @@ public class SceneItemGravityFlipComponent : EntityComponent
 		}
 		if (!(ActorComp?.GetInteractionMainActor() is SceneInteractionActor sceneInteractionActor))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "[ShowDirectionHalo] 找不到sceneInteractionActor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "[ShowDirectionHalo] 找不到sceneInteractionActor", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AActor? actorByKey = sceneInteractionActor.GetActorByKey(key);

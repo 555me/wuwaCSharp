@@ -171,7 +171,7 @@ public class MotorAnimationSyncComponent : CharacterAnimationSyncComponent
 				}
 				else
 				{
-					Log.Instance.Warn((ELogModule)243, (ELogAuthor)36, "MotorAnimParam NoWheelInfoObj", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)246, (ELogAuthor)36, "MotorAnimParam NoWheelInfoObj", default(ReadOnlySpan<(string, object)>));
 				}
 				if (VehiclePerformComponent != null && flag != LastBeingImpacted)
 				{
@@ -234,7 +234,7 @@ public class MotorAnimationSyncComponent : CharacterAnimationSyncComponent
 		MotorAnimReplaySampleUdpPush val2 = MotorAnimReplaySampleUdpPush.Create();
 		val2.MotorAnimEntities.Add(val);
 		val2.SceneOwnerId = OnlineModel.Instance.OwnerId;
-		Net.Instance.Send((EPushMessageId)18728, (IMessage)(object)val2);
+		Net.Instance.Send((EPushMessageId)15134, (IMessage)(object)val2);
 		LastPendingTime = Time.Instance.NowSeconds;
 		PendingAnimInfos = new List<MotorAnimInfo>();
 	}

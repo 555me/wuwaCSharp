@@ -1,0 +1,21 @@
+public enum EMechaAudioType
+{
+	Global,
+	Dodge,
+	LowHealth,
+	Death,
+	EnterWater,
+	LeaveWater,
+	HoverUp,
+	HoverDown,
+	Stunt,
+	OpenTreasureBox,
+	ForbiddenArea,
+	MechaOnlyArea,
+	SpeedLimitArea,
+	EnterBattle,
+	KillTarget,
+	RedNameArea,
+	LowEnergy,
+	EnergyDepleted
+}

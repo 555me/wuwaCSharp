@@ -21,11 +21,6 @@ public struct ITalkItemPhoneMessageSystemTip : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkItemPhoneMessageSystemTip GetRootAsITalkItemPhoneMessageSystemTip(ByteBuffer _bb)
 	{
 		return GetRootAsITalkItemPhoneMessageSystemTip(_bb, default);
@@ -47,53 +42,5 @@ public struct ITalkItemPhoneMessageSystemTip : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkItemPhoneMessageSystemTip> CreateITalkItemPhoneMessageSystemTip(FlatBufferBuilder builder, EPhoneMessageType Type = EPhoneMessageType.Voice)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITalkItemPhoneMessageSystemTip(builder);
-	}
-
-	public static void StartITalkItemPhoneMessageSystemTip(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhoneMessageType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITalkItemPhoneMessageSystemTip> EndITalkItemPhoneMessageSystemTip(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkItemPhoneMessageSystemTip>(builder.EndTable());
-	}
-
-	public ITalkItemPhoneMessageSystemTipT UnPack()
-	{
-		ITalkItemPhoneMessageSystemTipT talkItemPhoneMessageSystemTipT = new ITalkItemPhoneMessageSystemTipT();
-		UnPackTo(talkItemPhoneMessageSystemTipT);
-		return talkItemPhoneMessageSystemTipT;
-	}
-
-	public void UnPackTo(ITalkItemPhoneMessageSystemTipT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITalkItemPhoneMessageSystemTip> Pack(FlatBufferBuilder builder, ITalkItemPhoneMessageSystemTipT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkItemPhoneMessageSystemTip(builder, _o.Type);
 	}
 }

@@ -34,11 +34,6 @@ public struct ITeleportTransitionWithCharacterDisplay : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITeleportTransitionWithCharacterDisplay GetRootAsITeleportTransitionWithCharacterDisplay(ByteBuffer _bb)
 	{
 		return GetRootAsITeleportTransitionWithCharacterDisplay(_bb, default);
@@ -60,60 +55,5 @@ public struct ITeleportTransitionWithCharacterDisplay : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITeleportTransitionWithCharacterDisplay> CreateITeleportTransitionWithCharacterDisplay(FlatBufferBuilder builder, ETeleportTransitionType Type = ETeleportTransitionType.PlayMp4, int StyleId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddStyleId(builder, StyleId);
-		AddType(builder, Type);
-		return EndITeleportTransitionWithCharacterDisplay(builder);
-	}
-
-	public static void StartITeleportTransitionWithCharacterDisplay(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeleportTransitionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddStyleId(FlatBufferBuilder builder, int styleId)
-	{
-		builder.AddInt(1, styleId, 0);
-	}
-
-	public static Offset<ITeleportTransitionWithCharacterDisplay> EndITeleportTransitionWithCharacterDisplay(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITeleportTransitionWithCharacterDisplay>(builder.EndTable());
-	}
-
-	public ITeleportTransitionWithCharacterDisplayT UnPack()
-	{
-		ITeleportTransitionWithCharacterDisplayT teleportTransitionWithCharacterDisplayT = new ITeleportTransitionWithCharacterDisplayT();
-		UnPackTo(teleportTransitionWithCharacterDisplayT);
-		return teleportTransitionWithCharacterDisplayT;
-	}
-
-	public void UnPackTo(ITeleportTransitionWithCharacterDisplayT _o)
-	{
-		_o.Type = Type;
-		_o.StyleId = StyleId;
-	}
-
-	public static Offset<ITeleportTransitionWithCharacterDisplay> Pack(FlatBufferBuilder builder, ITeleportTransitionWithCharacterDisplayT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITeleportTransitionWithCharacterDisplay(builder, _o.Type, _o.StyleId);
 	}
 }

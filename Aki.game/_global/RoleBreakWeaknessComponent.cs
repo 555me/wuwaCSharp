@@ -27,6 +27,9 @@ public class RoleBreakWeaknessComponent : EntityComponent
 	private static readonly int weaknessTag = GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.弱点机制.弱点状态"];
 
 	[StaticVariableRuleIgnore]
+	private static readonly int paralyzedTag = GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪中"];
+
+	[StaticVariableRuleIgnore]
 	private static readonly int activateButtonTag = GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.弱点机制.激活破弱按钮"];
 
 	[StaticVariableRuleIgnore]
@@ -70,6 +73,8 @@ public class RoleBreakWeaknessComponent : EntityComponent
 	private readonly List<ITagTask> RoleHiddenTagTasks = new List<ITagTask>();
 
 	private readonly List<BreakWeaknessCandidate> BreakWeaknessCandidates = new List<BreakWeaknessCandidate>();
+
+	private Dictionary<int, ITagTask>? ConsumedTargets;
 
 	private readonly Vector TmpSocketLocation = Vector.Create();
 
@@ -136,6 +141,7 @@ public class RoleBreakWeaknessComponent : EntityComponent
 			}
 		}
 		UnbindRoleHiddenTags();
+		ClearConsumedTargets();
 		EndTask();
 		return true;
 	}
@@ -257,7 +263,7 @@ public class RoleBreakWeaknessComponent : EntityComponent
 
 	private void TryStartBreakWeaknessTask(BreakWeaknessCandidate? candidate)
 	{
-		if (candidate == null)
+		if (candidate == null || SceneTeamModel.Instance.GetCurrentEntity?.Id != ((ObjectBase)((EntityComponent)this).Entity).Id)
 		{
 			return;
 		}
@@ -405,14 +411,23 @@ public class RoleBreakWeaknessComponent : EntityComponent
 
 	private void OnChangeRole(EntityHandle newEntity, EntityHandle? oldEntity)
 	{
-		if ((object)oldEntity?.Entity == ((EntityComponent)this).Entity && TargetEntityId != 0)
+		if ((object)oldEntity?.Entity != ((EntityComponent)this).Entity)
+		{
+			return;
+		}
+		WorldEntity? entity = newEntity.Entity;
+		RoleBreakWeaknessComponent roleBreakWeaknessComponent = ((entity != null) ? ((Entity)entity).GetComponent<RoleBreakWeaknessComponent>() : null);
+		if (ConsumedTargets != null && ConsumedTargets.Count > 0)
+		{
+			roleBreakWeaknessComponent?.InheritConsumedTargets(new List<int>(ConsumedTargets.Keys));
+			ClearConsumedTargets();
+		}
+		if (TargetEntityId != 0)
 		{
 			int targetEntityId = TargetEntityId;
 			string targetSocket = TargetSocket;
 			EndTask(hideButton: false);
-			WorldEntity? entity = newEntity.Entity;
-			RoleBreakWeaknessComponent obj = ((entity != null) ? ((Entity)entity).GetComponent<RoleBreakWeaknessComponent>() : null);
-			if (obj == null || !obj.TakeOverTaskAfterRoleSwitch(targetEntityId, targetSocket))
+			if (roleBreakWeaknessComponent == null || !roleBreakWeaknessComponent.TakeOverTaskAfterRoleSwitch(targetEntityId, targetSocket))
 			{
 				Entity val = EntitySystem.Instance.Get(targetEntityId);
 				((val != null) ? val.GetComponent<MonsterWeaknessComponent>() : null)?.HideWeaknessButton();
@@ -437,6 +452,16 @@ public class RoleBreakWeaknessComponent : EntityComponent
 		}
 		StartTask(val, targetSocket, showButton: false);
 		return true;
+	}
+
+	public int GetBreakWeaknessTargetEntityId()
+	{
+		BaseTagComponent? tagComponent = TagComponent;
+		if (tagComponent == null || !tagComponent.HasTag(activateButtonTag))
+		{
+			return 0;
+		}
+		return TargetEntityId;
 	}
 
 	private void StartTask(Entity targetEntity, string targetSocket, bool showButton = true)
@@ -640,12 +665,14 @@ public class RoleBreakWeaknessComponent : EntityComponent
 			FGameplayEventData val2 = new FGameplayEventData();
 			val2.Target = target;
 			AbilityComponent.SendGameplayEventToActor(GameplayTagUtils.GetGameplayTagById(specialBreakWeaknessChildTag.Value).Value, val2);
+			LockTargetUntilParalyzedRefresh(val);
 			EndTask();
 		}
 		else
 		{
 			Log.Instance.Info((ELogModule)35, (ELogAuthor)17, "发送破弱触发器事件", default(ReadOnlySpan<(string, object)>));
 			SceneTeamController.Instance.EmitEvent<Entity, Entity, string>(((EntityComponent)this).Entity, EEventName.TriggerBreakWeakness, ((EntityComponent)this).Entity, val, TargetSocket);
+			LockTargetUntilParalyzedRefresh(val);
 			EndTask();
 		}
 	}
@@ -656,6 +683,66 @@ public class RoleBreakWeaknessComponent : EntityComponent
 		{
 			EndTask();
 		}
+	}
+
+	private void LockTargetUntilParalyzedRefresh(Entity targetEntity)
+	{
+		BaseTagComponent component = targetEntity.GetComponent<BaseTagComponent>();
+		if (component == null || !component.HasTag(paralyzedTag))
+		{
+			return;
+		}
+		if (ConsumedTargets == null)
+		{
+			ConsumedTargets = new Dictionary<int, ITagTask>();
+		}
+		else if (ConsumedTargets.ContainsKey(((ObjectBase)targetEntity).Id))
+		{
+			return;
+		}
+		int entityId = ((ObjectBase)targetEntity).Id;
+		ITagTask task = null;
+		task = component.ListenForTagAddOrRemove(paralyzedTag, (int tagId, bool tagExist) =>
+		{
+			if (!tagExist)
+			{
+				ConsumedTargets?.Remove(entityId);
+				task?.EndTask();
+			}
+		});
+		if (task != null)
+		{
+			ConsumedTargets.Add(entityId, task);
+		}
+	}
+
+	private void InheritConsumedTargets(IReadOnlyList<int> entityIds)
+	{
+		if (entityIds.Count == 0)
+		{
+			return;
+		}
+		foreach (int entityId in entityIds)
+		{
+			Entity val = EntitySystem.Instance.Get(entityId);
+			if (val != null)
+			{
+				LockTargetUntilParalyzedRefresh(val);
+			}
+		}
+	}
+
+	private void ClearConsumedTargets()
+	{
+		if (ConsumedTargets == null)
+		{
+			return;
+		}
+		foreach (ITagTask value in ConsumedTargets.Values)
+		{
+			value.EndTask();
+		}
+		ConsumedTargets.Clear();
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
@@ -741,6 +828,14 @@ public class RoleBreakWeaknessComponent : EntityComponent
 			return false;
 		}
 		if (roleBreakWeaknessComponent.BreakWeaknessCandidates != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BreakWeaknessCandidates), "BreakWeaknessCandidates"))
+		{
+			return false;
+		}
+		if (roleBreakWeaknessComponent.ConsumedTargets == null)
+		{
+			ConsumedTargets = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ConsumedTargets), "ConsumedTargets"))
 		{
 			return false;
 		}

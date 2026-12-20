@@ -15,19 +15,19 @@ public sealed class RogueResRoomInfoNotify : IMessage<RogueResRoomInfoNotify>, I
 
 	private int curLayer_;
 
-	public const int MaxLayerFieldNumber = 8;
+	public const int MaxLayerFieldNumber = 2;
 
 	private int maxLayer_;
 
-	public const int RoguelikeRoomTypeIdFieldNumber = 10;
+	public const int RoguelikeRoomTypeIdFieldNumber = 12;
 
 	private int roguelikeRoomTypeId_;
 
-	public const int SkyBoxIdFieldNumber = 5;
+	public const int SkyBoxIdFieldNumber = 14;
 
 	private int skyBoxId_;
 
-	public const int RoguelikeRoomIdFieldNumber = 13;
+	public const int RoguelikeRoomIdFieldNumber = 7;
 
 	private int roguelikeRoomId_;
 
@@ -232,25 +232,25 @@ public sealed class RogueResRoomInfoNotify : IMessage<RogueResRoomInfoNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkyBoxId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(SkyBoxId);
-		}
 		if (MaxLayer != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(MaxLayer);
-		}
-		if (RoguelikeRoomTypeId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(RoguelikeRoomTypeId);
 		}
 		if (RoguelikeRoomId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RoguelikeRoomId);
+		}
+		if (RoguelikeRoomTypeId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(RoguelikeRoomTypeId);
+		}
+		if (SkyBoxId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(SkyBoxId);
 		}
 		if (CurLayer != 0)
 		{
@@ -344,17 +344,17 @@ public sealed class RogueResRoomInfoNotify : IMessage<RogueResRoomInfoNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				SkyBoxId = input.ReadInt32();
-				break;
-			case 64u:
+			case 16u:
 				MaxLayer = input.ReadInt32();
 				break;
-			case 80u:
+			case 56u:
+				RoguelikeRoomId = input.ReadInt32();
+				break;
+			case 96u:
 				RoguelikeRoomTypeId = input.ReadInt32();
 				break;
-			case 104u:
-				RoguelikeRoomId = input.ReadInt32();
+			case 112u:
+				SkyBoxId = input.ReadInt32();
 				break;
 			case 120u:
 				CurLayer = input.ReadInt32();

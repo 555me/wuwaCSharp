@@ -57,7 +57,7 @@ public class LevelEventPlayBubble : LevelEventBase
 			buffer[2] = ("FlowName", ((IFlowIndex)val.Flow).FlowListName);
 			buffer[3] = ("State", val.Flow.StateId);
 			buffer[4] = ("ContextType", context.Type);
-			instance.Error((ELogModule)119, (ELogAuthor)51, "添加动态冒泡失败,无法创建动态冒泡数据", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)51, "添加动态冒泡失败,无法创建动态冒泡数据", (ReadOnlySpan<(string, object)>)buffer);
 			FinishExecute(value: false);
 		}
 		else

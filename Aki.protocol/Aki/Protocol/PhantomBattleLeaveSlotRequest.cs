@@ -11,7 +11,7 @@ public sealed class PhantomBattleLeaveSlotRequest : IMessage<PhantomBattleLeaveS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlotIndexFieldNumber = 4;
+	public const int SlotIndexFieldNumber = 7;
 
 	private int slotIndex_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomBattleLeaveSlotRequest : IMessage<PhantomBattleLeaveS
 	{
 		if (SlotIndex != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SlotIndex);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomBattleLeaveSlotRequest : IMessage<PhantomBattleLeaveS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

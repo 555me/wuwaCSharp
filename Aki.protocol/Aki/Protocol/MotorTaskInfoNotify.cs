@@ -13,9 +13,9 @@ public sealed class MotorTaskInfoNotify : IMessage<MotorTaskInfoNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskTreesFieldNumber = 14;
+	public const int TaskTreesFieldNumber = 12;
 
-	private static readonly FieldCodec<MotorTaskTreePb> _repeated_taskTrees_codec = FieldCodec.ForMessage<MotorTaskTreePb>(114u, MotorTaskTreePb.Parser);
+	private static readonly FieldCodec<MotorTaskTreePb> _repeated_taskTrees_codec = FieldCodec.ForMessage<MotorTaskTreePb>(98u, MotorTaskTreePb.Parser);
 
 	private readonly RepeatedField<MotorTaskTreePb> taskTrees_ = new RepeatedField<MotorTaskTreePb>();
 
@@ -160,7 +160,7 @@ public sealed class MotorTaskInfoNotify : IMessage<MotorTaskInfoNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

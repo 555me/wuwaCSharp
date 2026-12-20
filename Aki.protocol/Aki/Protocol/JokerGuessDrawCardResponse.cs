@@ -17,13 +17,13 @@ public sealed class JokerGuessDrawCardResponse : IMessage<JokerGuessDrawCardResp
 
 	private ErrorCode errorCode_;
 
-	public const int CmdFieldNumber = 11;
+	public const int CmdFieldNumber = 6;
 
-	private static readonly FieldCodec<JokerGuessOp> _repeated_cmd_codec = FieldCodec.ForMessage<JokerGuessOp>(90u, JokerGuessOp.Parser);
+	private static readonly FieldCodec<JokerGuessOp> _repeated_cmd_codec = FieldCodec.ForMessage<JokerGuessOp>(50u, JokerGuessOp.Parser);
 
 	private readonly RepeatedField<JokerGuessOp> cmd_ = new RepeatedField<JokerGuessOp>();
 
-	public const int DrawCardResultFieldNumber = 1;
+	public const int DrawCardResultFieldNumber = 9;
 
 	private int drawCardResult_;
 
@@ -169,9 +169,10 @@ public sealed class JokerGuessDrawCardResponse : IMessage<JokerGuessDrawCardResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		cmd_.WriteTo(ref output, _repeated_cmd_codec);
 		if (DrawCardResult != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(DrawCardResult);
 		}
 		if (ErrorCode != ErrorCode.Success)
@@ -179,7 +180,6 @@ public sealed class JokerGuessDrawCardResponse : IMessage<JokerGuessDrawCardResp
 			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
-		cmd_.WriteTo(ref output, _repeated_cmd_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class JokerGuessDrawCardResponse : IMessage<JokerGuessDrawCardResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 50u:
+				cmd_.AddEntriesFrom(ref input, _repeated_cmd_codec);
+				break;
+			case 72u:
 				DrawCardResult = input.ReadInt32();
 				break;
 			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
-				cmd_.AddEntriesFrom(ref input, _repeated_cmd_codec);
 				break;
 			}
 		}

@@ -11,19 +11,19 @@ public sealed class VehicleShareNotify : IMessage<VehicleShareNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 11;
+	public const int PlayerIdFieldNumber = 14;
 
 	private int playerId_;
 
-	public const int RideModeFieldNumber = 7;
+	public const int RideModeFieldNumber = 1;
 
 	private ShareRideMode rideMode_;
 
-	public const int IsEnterFieldNumber = 12;
+	public const int IsEnterFieldNumber = 10;
 
 	private bool isEnter_;
 
-	public const int ReasonFieldNumber = 14;
+	public const int ReasonFieldNumber = 7;
 
 	private VehicleShareReason reason_;
 
@@ -207,23 +207,23 @@ public sealed class VehicleShareNotify : IMessage<VehicleShareNotify>, IMessage,
 	{
 		if (RideMode != ShareRideMode.MovieMotor)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)RideMode);
-		}
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(PlayerId);
-		}
-		if (IsEnter)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteBool(IsEnter);
 		}
 		if (Reason != VehicleShareReason.ClientRequest)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)Reason);
+		}
+		if (IsEnter)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(IsEnter);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class VehicleShareNotify : IMessage<VehicleShareNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				RideMode = (ShareRideMode)input.ReadEnum();
 				break;
-			case 88u:
-				PlayerId = input.ReadInt32();
+			case 56u:
+				Reason = (VehicleShareReason)input.ReadEnum();
 				break;
-			case 96u:
+			case 80u:
 				IsEnter = input.ReadBool();
 				break;
 			case 112u:
-				Reason = (VehicleShareReason)input.ReadEnum();
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

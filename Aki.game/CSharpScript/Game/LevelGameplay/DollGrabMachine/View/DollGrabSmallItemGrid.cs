@@ -2,9 +2,9 @@ using CSharpScript.Game.Module.Util;
 
 namespace CSharpScript.Game.LevelGamePlay.DollGrabMachine.View;
 
-public class DollGrabSmallItemGrid : SmallItemGrid, IGridProxy<IGrabItemData>
+public class DollGrabSmallItemGrid : SmallItemGrid, IGridProxy<IGrabItemData>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<IGrabItemData>, IGrabItemData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

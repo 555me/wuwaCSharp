@@ -37,6 +37,7 @@ public class GuaranteeActionCenter : Singleton
 		obj(EGuaranteeAction.ActionBlackScreenFadeOut, () => new GuaranteeActionBlackScreenFadeOut());
 		obj(EGuaranteeAction.DisableSplineMoveModel, () => new GuaranteeActionDisableSplineMoveModel(), EActionFilterMode.SameAction);
 		obj(EGuaranteeAction.StopEffect, () => new GuaranteeActionStopEffect(), EActionFilterMode.SameAction);
+		obj(EGuaranteeAction.StopLevelPlayRoleMontage, () => new GuaranteeActionStopLevelPlayRoleMontage(), EActionFilterMode.SameAction);
 		obj(EGuaranteeAction.Preload, () => new GuaranteeActionPreload());
 		obj(EGuaranteeAction.DisableKey4Func, () => new GuaranteeActionDisableKey4Func());
 		obj(EGuaranteeAction.ActionExitMovieMode, () => new GuaranteeActionExitMovieMode());

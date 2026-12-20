@@ -10,7 +10,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class VisionRefineSlotItem : UiPanelBase, IGridProxy<VisionRefineSlotItemData>
+public class VisionRefineSlotItem : UiPanelBase, IGridProxy<VisionRefineSlotItemData>, IGridProxy
 {
 	private enum EComponent
 	{
@@ -115,7 +115,7 @@ public class VisionRefineSlotItem : UiPanelBase, IGridProxy<VisionRefineSlotItem
 
 	public Func<bool>? OnIsShouldElementItemDownCallback;
 
-	public IScrollViewDelegate<IGridProxy<VisionRefineSlotItemData>, VisionRefineSlotItemData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

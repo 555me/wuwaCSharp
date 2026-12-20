@@ -34,11 +34,6 @@ public struct IHitPlayerLastZoneResult : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHitPlayerLastZoneResult GetRootAsIHitPlayerLastZoneResult(ByteBuffer _bb)
 	{
 		return GetRootAsIHitPlayerLastZoneResult(_bb, default);
@@ -60,60 +55,5 @@ public struct IHitPlayerLastZoneResult : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHitPlayerLastZoneResult> CreateIHitPlayerLastZoneResult(FlatBufferBuilder builder, EDartSkillResultType Type = EDartSkillResultType.NoBust, int HitTimes = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddHitTimes(builder, HitTimes);
-		AddType(builder, Type);
-		return EndIHitPlayerLastZoneResult(builder);
-	}
-
-	public static void StartIHitPlayerLastZoneResult(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartSkillResultType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddHitTimes(FlatBufferBuilder builder, int hitTimes)
-	{
-		builder.AddInt(1, hitTimes, 0);
-	}
-
-	public static Offset<IHitPlayerLastZoneResult> EndIHitPlayerLastZoneResult(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHitPlayerLastZoneResult>(builder.EndTable());
-	}
-
-	public IHitPlayerLastZoneResultT UnPack()
-	{
-		IHitPlayerLastZoneResultT hitPlayerLastZoneResultT = new IHitPlayerLastZoneResultT();
-		UnPackTo(hitPlayerLastZoneResultT);
-		return hitPlayerLastZoneResultT;
-	}
-
-	public void UnPackTo(IHitPlayerLastZoneResultT _o)
-	{
-		_o.Type = Type;
-		_o.HitTimes = HitTimes;
-	}
-
-	public static Offset<IHitPlayerLastZoneResult> Pack(FlatBufferBuilder builder, IHitPlayerLastZoneResultT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHitPlayerLastZoneResult(builder, _o.Type, _o.HitTimes);
 	}
 }

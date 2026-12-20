@@ -4,7 +4,7 @@ using UnrealEngine;
 
 public class AngleCalculator : IStaticVariableResetter
 {
-	public static double[] AngleList;
+	private static double[] AngleList;
 
 	static AngleCalculator()
 	{
@@ -33,7 +33,36 @@ public class AngleCalculator : IStaticVariableResetter
 		return num;
 	}
 
-	public static int AngleToAreaIndex(double angle)
+	public static int AngleToAreaIndex(ERouletteType rouletteType, double angle)
+	{
+		return RouletteModel.Instance.GetRouletteComponentType(rouletteType) switch
+		{
+			ERouletteComponentType.EightDirections => AngleToAreaIndex_8Directions(angle), 
+			ERouletteComponentType.FourDirections => AngleToAreaIndex_4Directions(angle), 
+			_ => 0, 
+		};
+	}
+
+	public static Vector2D ConvertLguiPosToScreenPos(double x, double y)
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Expected Obj, but got Unknown
+		UUIItem uiRootItem = UiLayer.Instance.UiRootItem;
+		FVector2D val = new FVector2D((float)x, (float)y);
+		FVector2D val2 = uiRootItem.GetCanvasScaler().ConvertPositionFromLGUICanvasToViewport(ref val);
+		val2.X = MathCommon.Clamp(val2.X, 0f, uiRootItem.GetWidth());
+		val2.Y = MathCommon.Clamp(val2.Y, 0f, uiRootItem.GetHeight());
+		return new Vector2D((double)val2.X, (double)val2.Y);
+	}
+
+	private static int AngleToAreaIndex_8Directions(double angle)
 	{
 		int num = AngleList.Length - 2;
 		for (int i = 0; i < AngleList.Length - 1; i++)
@@ -51,25 +80,24 @@ public class AngleCalculator : IStaticVariableResetter
 		return num;
 	}
 
-	public static Vector2D ConvertLguiPosToScreenPos(double x, double y)
+	private static int AngleToAreaIndex_4Directions(double angle)
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Expected Obj, but got Unknown
-		UUIItem uiRootItem = UiLayer.Instance.UiRootItem;
-		Vector2D val = Vector2D.Create(x, y);
-		ULGUICanvasScaler canvasScaler = UiLayer.Instance.UiRootItem.GetCanvasScaler();
-		FVector2D val2 = val.ToUeVector2D(false);
-		FVector2D val3 = canvasScaler.ConvertPositionFromLGUICanvasToViewport(ref val2);
-		val3.X = MathCommon.Clamp(val3.X, 0f, uiRootItem.GetWidth());
-		val3.Y = MathCommon.Clamp(val3.Y, 0f, uiRootItem.GetHeight());
-		return new Vector2D((double)val3.X, (double)val3.Y);
+		if (!(angle < -135.0))
+		{
+			if (!(angle < -45.0))
+			{
+				if (!(angle < 45.0))
+				{
+					if (angle < 135.0)
+					{
+						return 1;
+					}
+					return 4;
+				}
+				return 2;
+			}
+			return 3;
+		}
+		return 4;
 	}
 }

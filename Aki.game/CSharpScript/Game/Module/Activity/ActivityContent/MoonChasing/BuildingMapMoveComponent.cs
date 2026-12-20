@@ -189,7 +189,7 @@ public class BuildingMapMoveComponent
 		buffer[1] = ("ReferenceResolution大小", canvasScaler.ReferenceResolution);
 		buffer[2] = ("Viewport与ReferenceResolution比值", num3);
 		buffer[3] = ("实际应用的比值", SizeInterval);
-		instance.Info((ELogModule)233, (ELogAuthor)10, "[MapMoveComponent]初始化Viewport", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)236, (ELogAuthor)10, "[MapMoveComponent]初始化Viewport", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	protected virtual void UpdateMoveDangerousArea()
@@ -630,7 +630,7 @@ public class BuildingMapMoveComponent
 			buffer[1] = ("设置最大", min);
 			buffer[2] = ("真实最小", MapScaleSafeArea.Min);
 			buffer[3] = ("真实最大", MapScaleSafeArea.Max);
-			instance.Info((ELogModule)233, (ELogAuthor)10, "[MapMoveComponent]按照分辨率比例设置真实大小", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)236, (ELogAuthor)10, "[MapMoveComponent]按照分辨率比例设置真实大小", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -642,7 +642,7 @@ public class BuildingMapMoveComponent
 			buffer2[1] = ("设置最大", max);
 			buffer2[2] = ("真实最小", MapScaleSafeArea.Min);
 			buffer2[3] = ("真实最大", MapScaleSafeArea.Max);
-			instance2.Info((ELogModule)233, (ELogAuthor)10, "[MapMoveComponent]按照分辨率比例设置真实大小", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)236, (ELogAuthor)10, "[MapMoveComponent]按照分辨率比例设置真实大小", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 

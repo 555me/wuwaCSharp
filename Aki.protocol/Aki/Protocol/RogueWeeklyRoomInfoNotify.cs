@@ -11,27 +11,27 @@ public sealed class RogueWeeklyRoomInfoNotify : IMessage<RogueWeeklyRoomInfoNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurLayerFieldNumber = 8;
+	public const int CurLayerFieldNumber = 3;
 
 	private int curLayer_;
 
-	public const int MaxLayerFieldNumber = 6;
+	public const int MaxLayerFieldNumber = 2;
 
 	private int maxLayer_;
 
-	public const int RoguelikeRoomTypeIdFieldNumber = 10;
+	public const int RoguelikeRoomTypeIdFieldNumber = 6;
 
 	private int roguelikeRoomTypeId_;
 
-	public const int SkyBoxIdFieldNumber = 4;
+	public const int SkyBoxIdFieldNumber = 9;
 
 	private int skyBoxId_;
 
-	public const int RoguelikeRoomIdFieldNumber = 2;
+	public const int RoguelikeRoomIdFieldNumber = 11;
 
 	private int roguelikeRoomId_;
 
-	public const int ScoreFieldNumber = 11;
+	public const int ScoreFieldNumber = 5;
 
 	private int score_;
 
@@ -259,35 +259,35 @@ public sealed class RogueWeeklyRoomInfoNotify : IMessage<RogueWeeklyRoomInfoNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoguelikeRoomId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(RoguelikeRoomId);
-		}
-		if (SkyBoxId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(SkyBoxId);
-		}
 		if (MaxLayer != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(MaxLayer);
 		}
 		if (CurLayer != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(CurLayer);
-		}
-		if (RoguelikeRoomTypeId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(RoguelikeRoomTypeId);
 		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Score);
+		}
+		if (RoguelikeRoomTypeId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(RoguelikeRoomTypeId);
+		}
+		if (SkyBoxId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(SkyBoxId);
+		}
+		if (RoguelikeRoomId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(RoguelikeRoomId);
 		}
 		if (_unknownFields != null)
 		{
@@ -385,22 +385,22 @@ public sealed class RogueWeeklyRoomInfoNotify : IMessage<RogueWeeklyRoomInfoNoti
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				RoguelikeRoomId = input.ReadInt32();
-				break;
-			case 32u:
-				SkyBoxId = input.ReadInt32();
-				break;
-			case 48u:
 				MaxLayer = input.ReadInt32();
 				break;
-			case 64u:
+			case 24u:
 				CurLayer = input.ReadInt32();
 				break;
-			case 80u:
+			case 40u:
+				Score = input.ReadInt32();
+				break;
+			case 48u:
 				RoguelikeRoomTypeId = input.ReadInt32();
 				break;
+			case 72u:
+				SkyBoxId = input.ReadInt32();
+				break;
 			case 88u:
-				Score = input.ReadInt32();
+				RoguelikeRoomId = input.ReadInt32();
 				break;
 			}
 		}

@@ -53,7 +53,7 @@ public class UiCameraController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ViewName", viewName);
 			buffer[1] = ("ViewId", viewId);
-			instance.Error((ELogModule)67, (ELogAuthor)59, "PushCameraHandleByOpenView不支持Delete操作", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)69, (ELogAuthor)59, "PushCameraHandleByOpenView不支持Delete操作", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (viewName == UiModel.Instance.MainViewName)
 		{
@@ -88,7 +88,7 @@ public class UiCameraController : ControllerBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("CurrentHandleData", Model.CurrentHandle?.ToString());
-			instance.Info((ELogModule)67, (ELogAuthor)59, "恢复Ui相机模式时没有可激活的镜头状态，保持当前相机模式", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Info((ELogModule)69, (ELogAuthor)59, "恢复Ui相机模式时没有可激活的镜头状态，保持当前相机模式", new ReadOnlySpan<(string, object)>(in reference));
 		}
 	}
 
@@ -97,13 +97,57 @@ public class UiCameraController : ControllerBase
 		Model.Camera?.Exit(0f, (EViewTargetBlendFunction)0);
 	}
 
-	public void DeepCopyCamera(ACameraActor cameraActor)
+	public void DeepCopyCamera(ACameraActor cameraActor, bool copyCameraSettings = false)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
 		UiCamera orCreateCamera = Model.GetOrCreateCamera();
 		orCreateCamera.SetWorldLocation(((AActor)cameraActor).D_K2_GetActorLocation());
 		orCreateCamera.SetWorldRotation(((AActor)cameraActor).K2_GetActorRotation());
+		if (!copyCameraSettings)
+		{
+			return;
+		}
+		UCameraComponent cameraComponent = cameraActor.CameraComponent;
+		UCineCameraComponent cineCameraComponent = orCreateCamera.CineCameraComponent;
+		if (cameraComponent == null || !((UnrealObject)cameraComponent).IsValid() || cineCameraComponent == null || !((UnrealObject)cineCameraComponent).IsValid())
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("SourceCamera", ((UnrealUObject)cameraActor).GetPathName());
+			buffer[1] = ("SourceComponentValid", cameraComponent != null && ((UnrealObject)cameraComponent).IsValid());
+			buffer[2] = ("TargetComponentValid", cineCameraComponent != null && ((UnrealObject)cineCameraComponent).IsValid());
+			instance.Error((ELogModule)69, (ELogAuthor)59, "复制Ui相机镜头参数失败", (ReadOnlySpan<(string, object)>)buffer);
+			return;
+		}
+		UiCameraDisplayComponent uiCameraComponent = orCreateCamera.GetUiCameraComponent<UiCameraDisplayComponent>();
+		if (uiCameraComponent != null)
+		{
+			uiCameraComponent.SetCameraFieldOfView(cameraComponent.FieldOfView);
+			uiCameraComponent.SetCameraPostProcessBlendWeight(cameraComponent.PostProcessBlendWeight);
+		}
+		else
+		{
+			((UCameraComponent)cineCameraComponent).SetFieldOfView(cameraComponent.FieldOfView);
+			((UCameraComponent)cineCameraComponent).SetPostProcessBlendWeight(cameraComponent.PostProcessBlendWeight);
+		}
+		((UCameraComponent)cineCameraComponent).ProjectionMode = cameraComponent.ProjectionMode;
+		((UCameraComponent)cineCameraComponent).OrthoWidth = cameraComponent.OrthoWidth;
+		((UCameraComponent)cineCameraComponent).AspectRatio = cameraComponent.AspectRatio;
+		((UCameraComponent)cineCameraComponent).bConstrainAspectRatio = cameraComponent.bConstrainAspectRatio;
+		((UCameraComponent)cineCameraComponent).PostProcessSettings = cameraComponent.PostProcessSettings;
+		Log instance2 = Log.Instance;
+		_003C_003Ey__InlineArray7<(string, object)> buffer2 = default;
+		buffer2[0] = ("SourceCamera", ((UnrealUObject)cameraActor).GetPathName());
+		buffer2[1] = ("SourceFieldOfView", cameraComponent.FieldOfView);
+		buffer2[2] = ("TargetFieldOfView", ((UCameraComponent)cineCameraComponent).FieldOfView);
+		buffer2[3] = ("ProjectionMode", cameraComponent.ProjectionMode);
+		buffer2[4] = ("AspectRatio", cameraComponent.AspectRatio);
+		buffer2[5] = ("ConstrainAspectRatio", cameraComponent.bConstrainAspectRatio);
+		buffer2[6] = ("PostProcessBlendWeight", cameraComponent.PostProcessBlendWeight);
+		instance2.Info((ELogModule)69, (ELogAuthor)59, "复制Ui相机镜头参数完成", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	private void RegisterEvents()

@@ -15,14 +15,14 @@ public class WuWuLogisticsActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24180, (Action<IMessage, CallbackStatus>)OnWuWuTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29613, (Action<IMessage, CallbackStatus>)OnThemeCeleWuWuTaskNotify);
+		Net.Instance.Register((ENotifyMessageId)16402, (Action<IMessage, CallbackStatus>)OnWuWuTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25162, (Action<IMessage, CallbackStatus>)OnThemeCeleWuWuTaskNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24180);
-		Net.Instance.UnRegister((ENotifyMessageId)29613);
+		Net.Instance.UnRegister((ENotifyMessageId)16402);
+		Net.Instance.UnRegister((ENotifyMessageId)25162);
 	}
 
 	protected override void OnAddEvents()
@@ -124,7 +124,7 @@ public class WuWuLogisticsActivityController : ActivityControllerBase
 		{
 			val.Ids.Add(taskId);
 		}
-		Net.Instance.Call((ERequestMessageId)20996, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)22373, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -135,7 +135,7 @@ public class WuWuLogisticsActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20425);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15932);
 				}
 				else
 				{
@@ -165,7 +165,7 @@ public class WuWuLogisticsActivityController : ActivityControllerBase
 		//IL_001a: Expected Obj, but got Unknown
 		WuWuPackageRewardRequest val = new WuWuPackageRewardRequest();
 		val.WrapId = wrapId;
-		Net.Instance.Call((ERequestMessageId)18557, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)24418, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -176,7 +176,7 @@ public class WuWuLogisticsActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17971);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25054);
 				}
 				else if (ActivityModel.Instance.GetActivityById(ActivityId) is WuWuLogisticsActivityData wuWuLogisticsActivityData)
 				{

@@ -13,7 +13,7 @@ public sealed class AttributeInitNotify : IMessage<AttributeInitNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 4;
 
 	private long id_;
 
@@ -145,7 +145,7 @@ public sealed class AttributeInitNotify : IMessage<AttributeInitNotify>, IMessag
 		attributes_.WriteTo(ref output, _repeated_attributes_codec);
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -208,7 +208,7 @@ public sealed class AttributeInitNotify : IMessage<AttributeInitNotify>, IMessag
 			case 26u:
 				attributes_.AddEntriesFrom(ref input, _repeated_attributes_codec);
 				break;
-			case 80u:
+			case 32u:
 				Id = input.ReadInt64();
 				break;
 			}

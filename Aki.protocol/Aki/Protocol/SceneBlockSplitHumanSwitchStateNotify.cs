@@ -11,11 +11,11 @@ public sealed class SceneBlockSplitHumanSwitchStateNotify : IMessage<SceneBlockS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 14;
+	public const int PlayerIdFieldNumber = 3;
 
 	private int playerId_;
 
-	public const int SwitchStateFieldNumber = 8;
+	public const int SwitchStateFieldNumber = 4;
 
 	private ESceneBlockSwithState switchState_;
 
@@ -151,15 +151,15 @@ public sealed class SceneBlockSplitHumanSwitchStateNotify : IMessage<SceneBlockS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SwitchState != ESceneBlockSwithState.BstateAll)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)SwitchState);
-		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(PlayerId);
+		}
+		if (SwitchState != ESceneBlockSwithState.BstateAll)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)SwitchState);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class SceneBlockSplitHumanSwitchStateNotify : IMessage<SceneBlockS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				SwitchState = (ESceneBlockSwithState)input.ReadEnum();
-				break;
-			case 112u:
+			case 24u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 32u:
+				SwitchState = (ESceneBlockSwithState)input.ReadEnum();
 				break;
 			}
 		}

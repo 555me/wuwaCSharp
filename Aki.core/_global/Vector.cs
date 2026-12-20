@@ -255,11 +255,11 @@ public class Vector : IVector, IVector2D, IClearable, ILogFormattedPrint
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		AppendInterpolatedStringHandler val = new AppendInterpolatedStringHandler(10, 3, sb);
 		val.AppendLiteral("X=");
-		val.AppendFormatted<double>(X);
+		val.AppendFormatted(X);
 		val.AppendLiteral(", Y=");
-		val.AppendFormatted<double>(Y);
+		val.AppendFormatted(Y);
 		val.AppendLiteral(", Z=");
-		val.AppendFormatted<double>(Z);
+		val.AppendFormatted(Z);
 		sb.Append(ref val);
 	}
 

@@ -11,7 +11,7 @@ public sealed class NetTestDataNotify : IMessage<NetTestDataNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DataFieldNumber = 5;
+	public const int DataFieldNumber = 2;
 
 	private NetTestData data_;
 
@@ -126,7 +126,7 @@ public sealed class NetTestDataNotify : IMessage<NetTestDataNotify>, IMessage, I
 	{
 		if (data_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Data);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class NetTestDataNotify : IMessage<NetTestDataNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

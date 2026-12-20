@@ -25,5 +25,6 @@ public enum EControlMatchType : byte
 	OilPainting,
 	Keystone,
 	StainedGlass,
-	Radio
+	Radio,
+	Mascot
 }

@@ -34,11 +34,6 @@ public struct TCsvEffectConfigData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static TCsvEffectConfigData GetRootAsTCsvEffectConfigData(ByteBuffer _bb)
 	{
 		return GetRootAsTCsvEffectConfigData(_bb, default);
@@ -85,81 +80,5 @@ public struct TCsvEffectConfigData : IFlatbufferObject
 	public IEffectConfigMonsterDeathGroup DataAsIEffectConfigMonsterDeathGroup()
 	{
 		return this.Data<IEffectConfigMonsterDeathGroup>().Value;
-	}
-
-	public static Offset<TCsvEffectConfigData> CreateTCsvEffectConfigData(FlatBufferBuilder builder, int Id = 0, IEffectConfigBase_Union Data_type = IEffectConfigBase_Union.NONE, int DataOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddData(builder, DataOffset);
-		AddId(builder, Id);
-		AddDataType(builder, Data_type);
-		return EndTCsvEffectConfigData(builder);
-	}
-
-	public static void StartTCsvEffectConfigData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(0, id, 0);
-	}
-
-	public static void AddDataType(FlatBufferBuilder builder, IEffectConfigBase_Union dataType)
-	{
-		builder.AddByte(1, (byte)dataType, (byte)0);
-	}
-
-	public static void AddData(FlatBufferBuilder builder, int dataOffset)
-	{
-		builder.AddOffset(2, dataOffset, 0);
-	}
-
-	public static Offset<TCsvEffectConfigData> EndTCsvEffectConfigData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<TCsvEffectConfigData>(builder.EndTable());
-	}
-
-	public TCsvEffectConfigDataT UnPack()
-	{
-		TCsvEffectConfigDataT tCsvEffectConfigDataT = new TCsvEffectConfigDataT();
-		UnPackTo(tCsvEffectConfigDataT);
-		return tCsvEffectConfigDataT;
-	}
-
-	public void UnPackTo(TCsvEffectConfigDataT _o)
-	{
-		_o.Id = Id;
-		_o.Data = new IEffectConfigBase_UnionUnion();
-		_o.Data.Type = DataType;
-		switch (DataType)
-		{
-		case IEffectConfigBase_Union.IEffectConfigBase:
-			_o.Data.Value = (this.Data<IEffectConfigBase>().HasValue ? this.Data<IEffectConfigBase>().Value.UnPack() : null);
-			break;
-		case IEffectConfigBase_Union.IEffectConfigMonsterDeath:
-			_o.Data.Value = (this.Data<IEffectConfigMonsterDeath>().HasValue ? this.Data<IEffectConfigMonsterDeath>().Value.UnPack() : null);
-			break;
-		case IEffectConfigBase_Union.IEffectConfigMonsterDeathGroup:
-			_o.Data.Value = (this.Data<IEffectConfigMonsterDeathGroup>().HasValue ? this.Data<IEffectConfigMonsterDeathGroup>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<TCsvEffectConfigData> Pack(FlatBufferBuilder builder, TCsvEffectConfigDataT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		IEffectConfigBase_Union data_type = ((_o.Data != null) ? _o.Data.Type : IEffectConfigBase_Union.NONE);
-		int dataOffset = ((_o.Data != null) ? IEffectConfigBase_UnionUnion.Pack(builder, _o.Data) : 0);
-		return CreateTCsvEffectConfigData(builder, _o.Id, data_type, dataOffset);
 	}
 }

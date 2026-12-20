@@ -13,7 +13,7 @@ public sealed class PbRoleScenePropsNotify : IMessage<PbRoleScenePropsNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 7;
+	public const int RoleIdFieldNumber = 14;
 
 	private int roleId_;
 
@@ -23,9 +23,9 @@ public sealed class PbRoleScenePropsNotify : IMessage<PbRoleScenePropsNotify>, I
 
 	private readonly RepeatedField<ArrayIntInt> baseProp_ = new RepeatedField<ArrayIntInt>();
 
-	public const int AddPropFieldNumber = 4;
+	public const int AddPropFieldNumber = 1;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_addProp_codec = FieldCodec.ForMessage<ArrayIntInt>(34u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_addProp_codec = FieldCodec.ForMessage<ArrayIntInt>(10u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> addProp_ = new RepeatedField<ArrayIntInt>();
 
@@ -158,11 +158,11 @@ public sealed class PbRoleScenePropsNotify : IMessage<PbRoleScenePropsNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		baseProp_.WriteTo(ref output, _repeated_baseProp_codec);
 		addProp_.WriteTo(ref output, _repeated_addProp_codec);
+		baseProp_.WriteTo(ref output, _repeated_baseProp_codec);
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -224,13 +224,13 @@ public sealed class PbRoleScenePropsNotify : IMessage<PbRoleScenePropsNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 10u:
+				addProp_.AddEntriesFrom(ref input, _repeated_addProp_codec);
+				break;
 			case 18u:
 				baseProp_.AddEntriesFrom(ref input, _repeated_baseProp_codec);
 				break;
-			case 34u:
-				addProp_.AddEntriesFrom(ref input, _repeated_addProp_codec);
-				break;
-			case 56u:
+			case 112u:
 				RoleId = input.ReadInt32();
 				break;
 			}

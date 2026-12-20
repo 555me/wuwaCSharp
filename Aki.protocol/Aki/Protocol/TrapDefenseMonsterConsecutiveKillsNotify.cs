@@ -11,7 +11,7 @@ public sealed class TrapDefenseMonsterConsecutiveKillsNotify : IMessage<TrapDefe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConsecutiveKillCountFieldNumber = 14;
+	public const int ConsecutiveKillCountFieldNumber = 5;
 
 	private int consecutiveKillCount_;
 
@@ -126,7 +126,7 @@ public sealed class TrapDefenseMonsterConsecutiveKillsNotify : IMessage<TrapDefe
 	{
 		if (ConsecutiveKillCount != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ConsecutiveKillCount);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrapDefenseMonsterConsecutiveKillsNotify : IMessage<TrapDefe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

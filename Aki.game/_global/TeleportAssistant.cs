@@ -50,7 +50,7 @@ public class TeleportAssistant : ControllerAssistantBase
 				if (num != 0)
 				{
 					TeleportDataRequest val = TeleportDataRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18464, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23390, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -70,7 +70,7 @@ public class TeleportAssistant : ControllerAssistantBase
 				{
 					if ((int)val3.ErrCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 24608);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 17547);
 					}
 					else
 					{
@@ -132,12 +132,12 @@ public class TeleportAssistant : ControllerAssistantBase
 
 	public override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25294, (Action<IMessage, CallbackStatus>)OnTeleportUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)27723, (Action<IMessage, CallbackStatus>)OnTeleportUpdateNotify);
 	}
 
 	public override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25294);
+		Net.Instance.UnRegister((ENotifyMessageId)27723);
 	}
 
 	public override void OnAddEvents()

@@ -11,11 +11,11 @@ public sealed class Summon2Response : IMessage<Summon2Response>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int VersionFieldNumber = 2;
+	public const int VersionFieldNumber = 4;
 
 	private int version_;
 
@@ -153,12 +153,12 @@ public sealed class Summon2Response : IMessage<Summon2Response>, IMessage, IEqua
 	{
 		if (Version != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Version);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class Summon2Response : IMessage<Summon2Response>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 32u:
 				Version = input.ReadInt32();
 				break;
-			case 112u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

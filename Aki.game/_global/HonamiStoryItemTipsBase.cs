@@ -461,7 +461,7 @@ public class HonamiStoryItemTipsBase : UiPanelBase
 		{
 			if (!(data is HonamiStoryEquipItemData honamiStoryEquipItemData))
 			{
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "SDC Data Transform Fail", new ReadOnlySpan<(string, object)>(("Id", (object)data.GetItemId())));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "SDC Data Transform Fail", new ReadOnlySpan<(string, object)>(("Id", (object)data.GetItemId())));
 				return false;
 			}
 			int[] mainPropList = honamiStoryEquipItemData.GetMainPropList();

@@ -108,8 +108,12 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 		ElementalHolderComponentPb = 97,
 		SkillAvatarComponentPb = 98,
 		EntityFoundationComponentPb = 99,
-		SquadPropComponentPb = 100,
-		ConnectorComponentPb = 103
+		ContactShareBlackboardPb = 100,
+		SquadPropComponentPb = 101,
+		MechaComponentPb = 102,
+		ConnectorComponentPb = 103,
+		ExploreSkillInteractGroupComponentPb = 104,
+		EntityDecorationComponentPb = 105
 	}
 
 	private static readonly MessageParser<EntityComponentPb> _parser = new MessageParser<EntityComponentPb>((Func<EntityComponentPb>)(() => new EntityComponentPb()));
@@ -308,9 +312,17 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 
 	public const int EntityFoundationComponentPbFieldNumber = 99;
 
-	public const int SquadPropComponentPbFieldNumber = 100;
+	public const int ContactShareBlackboardPbFieldNumber = 100;
+
+	public const int SquadPropComponentPbFieldNumber = 101;
+
+	public const int MechaComponentPbFieldNumber = 102;
 
 	public const int ConnectorComponentPbFieldNumber = 103;
+
+	public const int ExploreSkillInteractGroupComponentPbFieldNumber = 104;
+
+	public const int EntityDecorationComponentPbFieldNumber = 105;
 
 	private object component_;
 
@@ -2154,6 +2166,25 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public ContactShareBlackboardPb ContactShareBlackboardPb
+	{
+		get
+		{
+			if (componentCase_ != ComponentOneofCase.ContactShareBlackboardPb)
+			{
+				return null;
+			}
+			return (ContactShareBlackboardPb)component_;
+		}
+		set
+		{
+			component_ = value;
+			componentCase_ = ((value != null) ? ComponentOneofCase.ContactShareBlackboardPb : ComponentOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public SquadPropComponentPb SquadPropComponentPb
 	{
 		get
@@ -2173,6 +2204,25 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public MechaComponentPb MechaComponentPb
+	{
+		get
+		{
+			if (componentCase_ != ComponentOneofCase.MechaComponentPb)
+			{
+				return null;
+			}
+			return (MechaComponentPb)component_;
+		}
+		set
+		{
+			component_ = value;
+			componentCase_ = ((value != null) ? ComponentOneofCase.MechaComponentPb : ComponentOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public ConnectorComponentPb ConnectorComponentPb
 	{
 		get
@@ -2187,6 +2237,44 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 		{
 			component_ = value;
 			componentCase_ = ((value != null) ? ComponentOneofCase.ConnectorComponentPb : ComponentOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ExploreSkillInteractGroupComponentPb ExploreSkillInteractGroupComponentPb
+	{
+		get
+		{
+			if (componentCase_ != ComponentOneofCase.ExploreSkillInteractGroupComponentPb)
+			{
+				return null;
+			}
+			return (ExploreSkillInteractGroupComponentPb)component_;
+		}
+		set
+		{
+			component_ = value;
+			componentCase_ = ((value != null) ? ComponentOneofCase.ExploreSkillInteractGroupComponentPb : ComponentOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public EntityDecorationComponentPb EntityDecorationComponentPb
+	{
+		get
+		{
+			if (componentCase_ != ComponentOneofCase.EntityDecorationComponentPb)
+			{
+				return null;
+			}
+			return (EntityDecorationComponentPb)component_;
+		}
+		set
+		{
+			component_ = value;
+			componentCase_ = ((value != null) ? ComponentOneofCase.EntityDecorationComponentPb : ComponentOneofCase.None);
 		}
 	}
 
@@ -2500,11 +2588,23 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 		case ComponentOneofCase.EntityFoundationComponentPb:
 			EntityFoundationComponentPb = other.EntityFoundationComponentPb.Clone();
 			break;
+		case ComponentOneofCase.ContactShareBlackboardPb:
+			ContactShareBlackboardPb = other.ContactShareBlackboardPb.Clone();
+			break;
 		case ComponentOneofCase.SquadPropComponentPb:
 			SquadPropComponentPb = other.SquadPropComponentPb.Clone();
 			break;
+		case ComponentOneofCase.MechaComponentPb:
+			MechaComponentPb = other.MechaComponentPb.Clone();
+			break;
 		case ComponentOneofCase.ConnectorComponentPb:
 			ConnectorComponentPb = other.ConnectorComponentPb.Clone();
+			break;
+		case ComponentOneofCase.ExploreSkillInteractGroupComponentPb:
+			ExploreSkillInteractGroupComponentPb = other.ExploreSkillInteractGroupComponentPb.Clone();
+			break;
+		case ComponentOneofCase.EntityDecorationComponentPb:
+			EntityDecorationComponentPb = other.EntityDecorationComponentPb.Clone();
 			break;
 		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
@@ -2928,11 +3028,27 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 		{
 			return false;
 		}
+		if (!object.Equals(ContactShareBlackboardPb, other.ContactShareBlackboardPb))
+		{
+			return false;
+		}
 		if (!object.Equals(SquadPropComponentPb, other.SquadPropComponentPb))
 		{
 			return false;
 		}
+		if (!object.Equals(MechaComponentPb, other.MechaComponentPb))
+		{
+			return false;
+		}
 		if (!object.Equals(ConnectorComponentPb, other.ConnectorComponentPb))
+		{
+			return false;
+		}
+		if (!object.Equals(ExploreSkillInteractGroupComponentPb, other.ExploreSkillInteractGroupComponentPb))
+		{
+			return false;
+		}
+		if (!object.Equals(EntityDecorationComponentPb, other.EntityDecorationComponentPb))
 		{
 			return false;
 		}
@@ -3332,13 +3448,29 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 		{
 			num ^= EntityFoundationComponentPb.GetHashCode();
 		}
+		if (componentCase_ == ComponentOneofCase.ContactShareBlackboardPb)
+		{
+			num ^= ContactShareBlackboardPb.GetHashCode();
+		}
 		if (componentCase_ == ComponentOneofCase.SquadPropComponentPb)
 		{
 			num ^= SquadPropComponentPb.GetHashCode();
 		}
+		if (componentCase_ == ComponentOneofCase.MechaComponentPb)
+		{
+			num ^= MechaComponentPb.GetHashCode();
+		}
 		if (componentCase_ == ComponentOneofCase.ConnectorComponentPb)
 		{
 			num ^= ConnectorComponentPb.GetHashCode();
+		}
+		if (componentCase_ == ComponentOneofCase.ExploreSkillInteractGroupComponentPb)
+		{
+			num ^= ExploreSkillInteractGroupComponentPb.GetHashCode();
+		}
+		if (componentCase_ == ComponentOneofCase.EntityDecorationComponentPb)
+		{
+			num ^= EntityDecorationComponentPb.GetHashCode();
 		}
 		num ^= (int)componentCase_;
 		if (_unknownFields != null)
@@ -3846,15 +3978,35 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 			output.WriteRawTag((byte)154, (byte)6);
 			output.WriteMessage((IMessage)(object)EntityFoundationComponentPb);
 		}
-		if (componentCase_ == ComponentOneofCase.SquadPropComponentPb)
+		if (componentCase_ == ComponentOneofCase.ContactShareBlackboardPb)
 		{
 			output.WriteRawTag((byte)162, (byte)6);
+			output.WriteMessage((IMessage)(object)ContactShareBlackboardPb);
+		}
+		if (componentCase_ == ComponentOneofCase.SquadPropComponentPb)
+		{
+			output.WriteRawTag((byte)170, (byte)6);
 			output.WriteMessage((IMessage)(object)SquadPropComponentPb);
+		}
+		if (componentCase_ == ComponentOneofCase.MechaComponentPb)
+		{
+			output.WriteRawTag((byte)178, (byte)6);
+			output.WriteMessage((IMessage)(object)MechaComponentPb);
 		}
 		if (componentCase_ == ComponentOneofCase.ConnectorComponentPb)
 		{
 			output.WriteRawTag((byte)186, (byte)6);
 			output.WriteMessage((IMessage)(object)ConnectorComponentPb);
+		}
+		if (componentCase_ == ComponentOneofCase.ExploreSkillInteractGroupComponentPb)
+		{
+			output.WriteRawTag((byte)194, (byte)6);
+			output.WriteMessage((IMessage)(object)ExploreSkillInteractGroupComponentPb);
+		}
+		if (componentCase_ == ComponentOneofCase.EntityDecorationComponentPb)
+		{
+			output.WriteRawTag((byte)202, (byte)6);
+			output.WriteMessage((IMessage)(object)EntityDecorationComponentPb);
 		}
 		if (_unknownFields != null)
 		{
@@ -4251,13 +4403,29 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)EntityFoundationComponentPb);
 		}
+		if (componentCase_ == ComponentOneofCase.ContactShareBlackboardPb)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)ContactShareBlackboardPb);
+		}
 		if (componentCase_ == ComponentOneofCase.SquadPropComponentPb)
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)SquadPropComponentPb);
 		}
+		if (componentCase_ == ComponentOneofCase.MechaComponentPb)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)MechaComponentPb);
+		}
 		if (componentCase_ == ComponentOneofCase.ConnectorComponentPb)
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)ConnectorComponentPb);
+		}
+		if (componentCase_ == ComponentOneofCase.ExploreSkillInteractGroupComponentPb)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)ExploreSkillInteractGroupComponentPb);
+		}
+		if (componentCase_ == ComponentOneofCase.EntityDecorationComponentPb)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)EntityDecorationComponentPb);
 		}
 		if (_unknownFields != null)
 		{
@@ -4948,6 +5116,13 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 			}
 			EntityFoundationComponentPb.MergeFrom(other.EntityFoundationComponentPb);
 			break;
+		case ComponentOneofCase.ContactShareBlackboardPb:
+			if (ContactShareBlackboardPb == null)
+			{
+				ContactShareBlackboardPb = new ContactShareBlackboardPb();
+			}
+			ContactShareBlackboardPb.MergeFrom(other.ContactShareBlackboardPb);
+			break;
 		case ComponentOneofCase.SquadPropComponentPb:
 			if (SquadPropComponentPb == null)
 			{
@@ -4955,12 +5130,33 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 			}
 			SquadPropComponentPb.MergeFrom(other.SquadPropComponentPb);
 			break;
+		case ComponentOneofCase.MechaComponentPb:
+			if (MechaComponentPb == null)
+			{
+				MechaComponentPb = new MechaComponentPb();
+			}
+			MechaComponentPb.MergeFrom(other.MechaComponentPb);
+			break;
 		case ComponentOneofCase.ConnectorComponentPb:
 			if (ConnectorComponentPb == null)
 			{
 				ConnectorComponentPb = new ConnectorComponentPb();
 			}
 			ConnectorComponentPb.MergeFrom(other.ConnectorComponentPb);
+			break;
+		case ComponentOneofCase.ExploreSkillInteractGroupComponentPb:
+			if (ExploreSkillInteractGroupComponentPb == null)
+			{
+				ExploreSkillInteractGroupComponentPb = new ExploreSkillInteractGroupComponentPb();
+			}
+			ExploreSkillInteractGroupComponentPb.MergeFrom(other.ExploreSkillInteractGroupComponentPb);
+			break;
+		case ComponentOneofCase.EntityDecorationComponentPb:
+			if (EntityDecorationComponentPb == null)
+			{
+				EntityDecorationComponentPb = new EntityDecorationComponentPb();
+			}
+			EntityDecorationComponentPb.MergeFrom(other.EntityDecorationComponentPb);
 			break;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -6043,6 +6239,17 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 			}
 			case 802u:
 			{
+				ContactShareBlackboardPb contactShareBlackboardPb = new ContactShareBlackboardPb();
+				if (componentCase_ == ComponentOneofCase.ContactShareBlackboardPb)
+				{
+					contactShareBlackboardPb.MergeFrom(ContactShareBlackboardPb);
+				}
+				input.ReadMessage((IMessage)(object)contactShareBlackboardPb);
+				ContactShareBlackboardPb = contactShareBlackboardPb;
+				break;
+			}
+			case 810u:
+			{
 				SquadPropComponentPb squadPropComponentPb = new SquadPropComponentPb();
 				if (componentCase_ == ComponentOneofCase.SquadPropComponentPb)
 				{
@@ -6050,6 +6257,17 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 				}
 				input.ReadMessage((IMessage)(object)squadPropComponentPb);
 				SquadPropComponentPb = squadPropComponentPb;
+				break;
+			}
+			case 818u:
+			{
+				MechaComponentPb mechaComponentPb = new MechaComponentPb();
+				if (componentCase_ == ComponentOneofCase.MechaComponentPb)
+				{
+					mechaComponentPb.MergeFrom(MechaComponentPb);
+				}
+				input.ReadMessage((IMessage)(object)mechaComponentPb);
+				MechaComponentPb = mechaComponentPb;
 				break;
 			}
 			case 826u:
@@ -6061,6 +6279,28 @@ public sealed class EntityComponentPb : IMessage<EntityComponentPb>, IMessage, I
 				}
 				input.ReadMessage((IMessage)(object)connectorComponentPb);
 				ConnectorComponentPb = connectorComponentPb;
+				break;
+			}
+			case 834u:
+			{
+				ExploreSkillInteractGroupComponentPb exploreSkillInteractGroupComponentPb = new ExploreSkillInteractGroupComponentPb();
+				if (componentCase_ == ComponentOneofCase.ExploreSkillInteractGroupComponentPb)
+				{
+					exploreSkillInteractGroupComponentPb.MergeFrom(ExploreSkillInteractGroupComponentPb);
+				}
+				input.ReadMessage((IMessage)(object)exploreSkillInteractGroupComponentPb);
+				ExploreSkillInteractGroupComponentPb = exploreSkillInteractGroupComponentPb;
+				break;
+			}
+			case 842u:
+			{
+				EntityDecorationComponentPb entityDecorationComponentPb = new EntityDecorationComponentPb();
+				if (componentCase_ == ComponentOneofCase.EntityDecorationComponentPb)
+				{
+					entityDecorationComponentPb.MergeFrom(EntityDecorationComponentPb);
+				}
+				input.ReadMessage((IMessage)(object)entityDecorationComponentPb);
+				EntityDecorationComponentPb = entityDecorationComponentPb;
 				break;
 			}
 			}

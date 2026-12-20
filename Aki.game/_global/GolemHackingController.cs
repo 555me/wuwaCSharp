@@ -62,7 +62,7 @@ public class GolemHackingController : ActivityControllerBase
 					val2.ActivityId = golemHackingController.ActivityId;
 					val2.GolemCrackLevelInfo = GolemCrackLevelInfo.Create();
 					val2.GolemCrackLevelInfo.Id = levelId;
-					val = Net.Instance.CallAsync((ERequestMessageId)18010, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)18769, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -82,7 +82,7 @@ public class GolemHackingController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 25396);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 17437);
 					result = false;
 				}
 				else

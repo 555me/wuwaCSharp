@@ -687,7 +687,7 @@ public class ActivityFunPlayView(UiViewInfo info) : UiTickViewBase(info)
 	private void OnInfoRefresh()
 	{
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)286, (ELogAuthor)88, "趣味活动页面信息刷新", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)289, (ELogAuthor)88, "趣味活动页面信息刷新", default(ReadOnlySpan<(string, object)>));
 		RefreshActivityScroller(reset: false);
 		RefreshLockUi();
 		RefreshCenterInfo(reset: false);
@@ -743,7 +743,7 @@ public class ActivityFunPlayView(UiViewInfo info) : UiTickViewBase(info)
 		if (challengeData != null && challengeData.GetIsUnlock())
 		{
 			LockChallengeIds.RemoveAt(0);
-			Log.Instance.Info((ELogModule)286, (ELogAuthor)88, "解锁刷新的关卡id", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)num)));
+			Log.Instance.Info((ELogModule)289, (ELogAuthor)88, "解锁刷新的关卡id", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)num)));
 			return num;
 		}
 		return null;
@@ -757,7 +757,7 @@ public class ActivityFunPlayView(UiViewInfo info) : UiTickViewBase(info)
 			{
 				int challengeId = allChallengeDatum.GetChallengeId();
 				LockChallengeIds.Add(challengeId);
-				Log.Instance.Info((ELogModule)286, (ELogAuthor)88, "添加未解锁的关卡id", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
+				Log.Instance.Info((ELogModule)289, (ELogAuthor)88, "添加未解锁的关卡id", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
 			}
 		}
 	}

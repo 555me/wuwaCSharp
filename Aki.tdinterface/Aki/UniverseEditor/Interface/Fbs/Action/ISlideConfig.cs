@@ -34,11 +34,6 @@ public struct ISlideConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISlideConfig GetRootAsISlideConfig(ByteBuffer _bb)
 	{
 		return GetRootAsISlideConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct ISlideConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISlideConfig> CreateISlideConfig(FlatBufferBuilder builder, ESportStateType Type = ESportStateType.Slide, int SlideId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSlideId(builder, SlideId);
-		AddType(builder, Type);
-		return EndISlideConfig(builder);
-	}
-
-	public static void StartISlideConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESportStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSlideId(FlatBufferBuilder builder, int slideId)
-	{
-		builder.AddInt(1, slideId, 0);
-	}
-
-	public static Offset<ISlideConfig> EndISlideConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISlideConfig>(builder.EndTable());
-	}
-
-	public ISlideConfigT UnPack()
-	{
-		ISlideConfigT slideConfigT = new ISlideConfigT();
-		UnPackTo(slideConfigT);
-		return slideConfigT;
-	}
-
-	public void UnPackTo(ISlideConfigT _o)
-	{
-		_o.Type = Type;
-		_o.SlideId = SlideId;
-	}
-
-	public static Offset<ISlideConfig> Pack(FlatBufferBuilder builder, ISlideConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISlideConfig(builder, _o.Type, _o.SlideId);
 	}
 }

@@ -7,7 +7,6 @@ using CSharpScript.Game.Module.RacingBets;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class RollDice
 {
@@ -225,10 +224,10 @@ public class RollDice
 		TimerRemove?.Invoke();
 		ProcessName = FNameUtil.GetDynamicFName("Ani_Process").Value;
 		UpdateProgress((param?.AniProcess).GetValueOrDefault());
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName("DiceNub").Value, (float)(param?.DicePoints.Length ?? 0));
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName("DiceNub").Value, (float)(param?.DicePoints.Length ?? 0));
 		int num = param?.AniNum ?? AniCount;
 		int num2 = (int)Math.Floor((float)(Random.Shared.NextDouble() * (double)num));
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName("Ani_Num").Value, (float)num2);
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName("Ani_Num").Value, (float)num2);
 		if (param?.DicePoints != null)
 		{
 			for (int i = 0; i < param.DicePoints.Length; i++)
@@ -257,13 +256,13 @@ public class RollDice
 	public void UpdateDicePoint(int num, int index = 0)
 	{
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName($"DicePoints_{index + 1}").Value, (float)num);
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, FNameUtil.GetDynamicFName($"DicePoints_{index + 1}").Value, (float)num);
 	}
 
 	private void UpdateProgress(float process)
 	{
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, ProcessName, process);
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), DiceMaterialParameterCollection, ProcessName, process);
 	}
 
 	private void OnTick(float deltaTime)

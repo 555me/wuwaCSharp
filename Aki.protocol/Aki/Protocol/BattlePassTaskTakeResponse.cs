@@ -13,13 +13,13 @@ public sealed class BattlePassTaskTakeResponse : IMessage<BattlePassTaskTakeResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdsFieldNumber = 10;
+	public const int IdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class BattlePassTaskTakeResponse : IMessage<BattlePassTaskTakeResp
 		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class BattlePassTaskTakeResponse : IMessage<BattlePassTaskTakeResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-			case 82u:
+			case 32u:
+			case 34u:
 				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
-			case 96u:
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

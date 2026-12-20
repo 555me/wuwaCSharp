@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.Download;
 using CSharpScript.Launcher.Util;
@@ -361,107 +362,286 @@ public class PakKeyUpdate : Singleton
 
 		private string _003CkeyListUrl_003E5__2;
 
-		private long _003ClocalUpdateTime_003E5__3;
+		private PakKeyLog _003CserverTimeLog_003E5__3;
 
-		private long _003ClatestTime_003E5__4;
+		private HotPatchLogResult _003CserverTimeLogRet_003E5__4;
 
-		private PakListConfig _003Ccfg_003E5__5;
+		private long _003CtimeOffset_003E5__5;
 
-		private List<string> _003CprefixList_003E5__6;
+		private long _003ClocalUpdateTime_003E5__6;
 
-		private int _003Ci_003E5__7;
+		private long _003ClatestTime_003E5__7;
 
-		private string _003Cprefix_003E5__8;
+		private PakListConfig _003Ccfg_003E5__8;
 
-		private string _003ChttpUrl_003E5__9;
+		private List<string> _003CprefixList_003E5__9;
+
+		private bool _003Csuccess_003E5__10;
+
+		private object _003ClastError_003E5__11;
+
+		private string[] _003C_003E7__wrap11;
+
+		private int _003C_003E7__wrap12;
+
+		private string _003Curl_003E5__14;
 
 		private Awaiter<IResponse> _003C_003Eu__1;
 
+		private string _003ChttpUrl_003E5__15;
+
 		private void MoveNext()
 		{
-			//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0178: Unknown result type (might be due to invalid IL or missing references)
-			//IL_017d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05cc: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PakKeyUpdate pakKeyUpdate = _003C_003E4__this;
-			bool result2;
+			bool result;
 			try
 			{
+				Awaiter<IResponse> val;
 				if (num != 0)
 				{
-					string value = KuroApplication.IniPlatformNameIncludeEditor();
-					string packageVersion = RemoteInfo.Instance.NewConfig.PackageVersion;
-					string mixUri = BaseConfigController.Instance.GetMixUri();
-					_003CkeyListUrl_003E5__2 = $"{mixUri}/{value}/KeyList_{packageVersion}.json";
-					PakKeyLog data = new PakKeyLog
+					if (num != 1)
 					{
-						s_step_id = "start_download_pak_key_list"
-					};
-					HotPatchLogReport.Instance.Report(data);
-					_003ClocalUpdateTime_003E5__3 = LauncherStorageLib.Instance.GetDeviceSaved(ELauncherStorageDeviceKey.PakKeyUpdateTime, 0L);
-					_003ClatestTime_003E5__4 = 0L;
-					_003Ccfg_003E5__5 = null;
-					_003CprefixList_003E5__6 = UrlPrefixSelector.Instance.GetAllPrefixList();
-					_003Ci_003E5__7 = 0;
-					goto IL_0598;
+						string value = KuroApplication.IniPlatformNameIncludeEditor();
+						string packageVersion = RemoteInfo.Instance.NewConfig.PackageVersion;
+						string mixUri = BaseConfigController.Instance.GetMixUri();
+						_003CkeyListUrl_003E5__2 = $"{mixUri}/{value}/KeyList_{packageVersion}.json";
+						_003CserverTimeLog_003E5__3 = new PakKeyLog();
+						_003CserverTimeLog_003E5__3.s_step_id = "request_server_time";
+						_003CserverTimeLogRet_003E5__4 = new HotPatchLogResult
+						{
+							success = true
+						};
+						_003CtimeOffset_003E5__5 = 0L;
+						string[] array = BaseConfigController.Instance.GetCdnReturnConfigInfo()?.ServerTimeUrl;
+						if (array == null || array.Length == 0)
+						{
+							LauncherLog.Instance.Error("服务器时间URL未配置，无法获取服务器时间", default(ReadOnlySpan<(string, object)>));
+							_003CserverTimeLogRet_003E5__4.success = false;
+							_003CserverTimeLogRet_003E5__4.info = "failed, server time url is not configured";
+							_003CserverTimeLog_003E5__3.s_step_result = LauncherJson.Stringify(_003CserverTimeLogRet_003E5__4);
+							HotPatchLogReport.Instance.ReportKeyListConfig(_003CserverTimeLog_003E5__3, _003CtimeOffset_003E5__5);
+							goto IL_04b5;
+						}
+						_003Csuccess_003E5__10 = false;
+						_003ClastError_003E5__11 = null;
+						_003C_003E7__wrap11 = array;
+						_003C_003E7__wrap12 = 0;
+						goto IL_0419;
+					}
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0601;
 				}
-				Awaiter<IResponse> val = _003C_003Eu__1;
+				val = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
-				goto IL_01d2;
-				IL_0578:
-				_003Cprefix_003E5__8 = null;
-				_003ChttpUrl_003E5__9 = null;
-				goto IL_0586;
-				IL_01d2:
-				IResponse result = val.GetResult();
-				PakKeyLog pakKeyLog = new PakKeyLog
+				goto IL_020d;
+				IL_042c:
+				_003C_003E7__wrap11 = null;
+				if (!_003Csuccess_003E5__10)
 				{
-					s_url_prefix = _003Cprefix_003E5__8,
-					s_file_name = _003ChttpUrl_003E5__9,
+					_003CserverTimeLogRet_003E5__4.success = false;
+					_003CserverTimeLogRet_003E5__4.info = new Dictionary<string, object>
+					{
+						["Success"] = "failed",
+						["Reason"] = _003ClastError_003E5__11 ?? "all server time urls failed"
+					};
+				}
+				_003CserverTimeLog_003E5__3.s_step_result = LauncherJson.Stringify(_003CserverTimeLogRet_003E5__4);
+				HotPatchLogReport.Instance.ReportKeyListConfig(_003CserverTimeLog_003E5__3, _003CtimeOffset_003E5__5);
+				_003ClastError_003E5__11 = null;
+				goto IL_04b5;
+				IL_0419:
+				if (_003C_003E7__wrap12 < _003C_003E7__wrap11.Length)
+				{
+					_003Curl_003E5__14 = _003C_003E7__wrap11[_003C_003E7__wrap12];
+					LauncherLog.Instance.Info("尝试获取服务器时间", ("url", (object)_003Curl_003E5__14));
+					val = UrlPrefixHttpRequest.httpRequest(_003Curl_003E5__14).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CGetKeyListConfig_003Ed__26>(ref val, ref this);
+						return;
+					}
+					goto IL_020d;
+				}
+				goto IL_042c;
+				IL_09eb:
+				if (_003C_003E7__wrap12 < _003CprefixList_003E5__9.Count)
+				{
+					_003Curl_003E5__14 = _003CprefixList_003E5__9[_003C_003E7__wrap12];
+					LauncherLog instance = LauncherLog.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("prefix", _003Curl_003E5__14);
+					buffer[1] = ("configUrl", _003CkeyListUrl_003E5__2);
+					instance.Info("开始获取KeyList配置文件", buffer);
+					_003ChttpUrl_003E5__15 = _003Curl_003E5__14 + _003CkeyListUrl_003E5__2;
+					val = UrlPrefixHttpRequest.httpRequest(_003ChttpUrl_003E5__15).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CGetKeyListConfig_003Ed__26>(ref val, ref this);
+						return;
+					}
+					goto IL_0601;
+				}
+				if (_003Ccfg_003E5__8 == null)
+				{
+					LauncherLog.Instance.Error("未能获取到任一KeyList配置！", default(ReadOnlySpan<(string, object)>));
+					result = false;
+				}
+				else
+				{
+					PakKeyLog pakKeyLog = new PakKeyLog();
+					HotPatchLogResult hotPatchLogResult = new HotPatchLogResult
+					{
+						success = true
+					};
+					pakKeyLog.s_step_id = "end_download_pak_key_list";
+					hotPatchLogResult.success = true;
+					hotPatchLogResult.info = "success";
+					pakKeyLog.s_step_result = LauncherJson.Stringify(hotPatchLogResult);
+					HotPatchLogReport.Instance.ReportKeyListConfig(pakKeyLog, _003CtimeOffset_003E5__5);
+					pakKeyUpdate.Config = _003Ccfg_003E5__8;
+					if (_003Ccfg_003E5__8.UpdateTime > _003ClocalUpdateTime_003E5__6)
+					{
+						LauncherStorageLib.Instance.SetDeviceSaved(ELauncherStorageDeviceKey.PakKeyUpdateTime, _003Ccfg_003E5__8.UpdateTime);
+					}
+					result = true;
+				}
+				goto end_IL_000e;
+				IL_020d:
+				IResponse result2 = val.GetResult();
+				if (result2.Code != 200)
+				{
+					LauncherLog instance2 = LauncherLog.Instance;
+					_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+					buffer2[0] = ("url", _003Curl_003E5__14);
+					buffer2[1] = ("reason", result2.Result);
+					buffer2[2] = ("errorCode", result2.Code);
+					instance2.Error("获取服务器时间失败", buffer2);
+					_003ClastError_003E5__11 = new Dictionary<string, object>
+					{
+						["Reason"] = result2.Result,
+						["HttpCode"] = result2.Code
+					};
+					goto IL_0404;
+				}
+				try
+				{
+					JsonDocument jsonDocument = JsonDocument.Parse(result2.Result);
+					try
+					{
+						if (!jsonDocument.RootElement.TryGetProperty("time", out var value2) || value2.ValueKind != JsonValueKind.Number)
+						{
+							throw new FormatException("invalid server time field");
+						}
+						long num2 = (long)value2.GetDouble();
+						_003CtimeOffset_003E5__5 = num2 - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+						_003Csuccess_003E5__10 = true;
+						LauncherLog instance3 = LauncherLog.Instance;
+						_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+						buffer3[0] = ("url", _003Curl_003E5__14);
+						buffer3[1] = ("serverTime", num2);
+						buffer3[2] = ("timeOffset", _003CtimeOffset_003E5__5);
+						instance3.Info("获取服务器时间成功", buffer3);
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)jsonDocument)?.Dispose();
+						}
+					}
+				}
+				catch (Exception error)
+				{
+					_003ClastError_003E5__11 = "failed to parse server time response";
+					LauncherLog.Instance.ErrorWithStack("解析服务器时间失败", error, default(ReadOnlySpan<(string, object)>));
+					goto IL_0404;
+				}
+				goto IL_042c;
+				IL_04b5:
+				PakKeyLog data = new PakKeyLog
+				{
+					s_step_id = "start_download_pak_key_list"
+				};
+				HotPatchLogReport.Instance.ReportKeyListConfig(data, _003CtimeOffset_003E5__5);
+				_003ClocalUpdateTime_003E5__6 = LauncherStorageLib.Instance.GetDeviceSaved(ELauncherStorageDeviceKey.PakKeyUpdateTime, 0L);
+				_003ClatestTime_003E5__7 = 0L;
+				_003Ccfg_003E5__8 = null;
+				_003CprefixList_003E5__9 = UrlPrefixSelector.Instance.GetAllPrefixList();
+				_003C_003E7__wrap12 = 0;
+				goto IL_09eb;
+				IL_0404:
+				_003Curl_003E5__14 = null;
+				_003C_003E7__wrap12++;
+				goto IL_0419;
+				IL_0601:
+				IResponse result3 = val.GetResult();
+				PakKeyLog pakKeyLog2 = new PakKeyLog
+				{
+					s_url_prefix = _003Curl_003E5__14,
+					s_file_name = _003ChttpUrl_003E5__15,
 					s_step_id = "request_pak_key_list"
 				};
-				HotPatchLogResult hotPatchLogResult = new HotPatchLogResult
+				HotPatchLogResult hotPatchLogResult2 = new HotPatchLogResult
 				{
 					success = true
 				};
-				if (result.Code != 200)
+				if (result3.Code != 200)
 				{
-					LauncherLog instance = LauncherLog.Instance;
-					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-					buffer[0] = ("reason", result.Result);
-					buffer[1] = ("errorCode", result.Code);
-					instance.Error("获取KeyList配置失败", buffer);
+					LauncherLog instance4 = LauncherLog.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
+					buffer4[0] = ("reason", result3.Result);
+					buffer4[1] = ("errorCode", result3.Code);
+					instance4.Error("获取KeyList配置失败", buffer4);
 					Dictionary<string, object> info = new Dictionary<string, object>
 					{
 						["Success"] = "failed",
-						["Reason"] = result.Result,
-						["HttpCode"] = result.Code
+						["Reason"] = result3.Result,
+						["HttpCode"] = result3.Code
 					};
-					hotPatchLogResult.success = false;
-					hotPatchLogResult.info = info;
-					pakKeyLog.s_step_result = LauncherJson.Stringify(hotPatchLogResult);
-					HotPatchLogReport.Instance.Report(pakKeyLog);
+					hotPatchLogResult2.success = false;
+					hotPatchLogResult2.info = info;
+					pakKeyLog2.s_step_result = LauncherJson.Stringify(hotPatchLogResult2);
+					HotPatchLogReport.Instance.ReportKeyListConfig(pakKeyLog2, _003CtimeOffset_003E5__5);
 				}
 				else
 				{
 					LauncherLog.Instance.Info("获取KeyList配置文件成功", default(ReadOnlySpan<(string, object)>));
-					pakKeyLog.s_step_result = LauncherJson.Stringify(hotPatchLogResult);
-					HotPatchLogReport.Instance.Report(pakKeyLog);
+					pakKeyLog2.s_step_result = LauncherJson.Stringify(hotPatchLogResult2);
+					HotPatchLogReport.Instance.ReportKeyListConfig(pakKeyLog2, _003CtimeOffset_003E5__5);
 					string text = null;
-					if (!UKuroLauncherLibrary.Decrypt(result.Result, ref text))
+					if (!UKuroLauncherLibrary.Decrypt(result3.Result, ref text))
 					{
 						LauncherLog.Instance.Error("解析KeyList配置文件内容失败", default(ReadOnlySpan<(string, object)>));
-						hotPatchLogResult.success = false;
-						hotPatchLogResult.info = "failed, can not decrypt file";
-						pakKeyLog.s_step_result = LauncherJson.Stringify(hotPatchLogResult);
-						HotPatchLogReport.Instance.Report(pakKeyLog);
+						hotPatchLogResult2.success = false;
+						hotPatchLogResult2.info = "failed, can not decrypt file";
+						pakKeyLog2.s_step_result = LauncherJson.Stringify(hotPatchLogResult2);
+						HotPatchLogReport.Instance.ReportKeyListConfig(pakKeyLog2, _003CtimeOffset_003E5__5);
 					}
 					else
 					{
@@ -470,119 +650,82 @@ public class PakKeyUpdate : Singleton
 							PakListConfig pakListConfig = LauncherJson.Parse<PakListConfig>(text);
 							if (pakListConfig != null)
 							{
-								pakKeyLog.s_hash = pakListConfig.Hash;
-								hotPatchLogResult.success = true;
-								pakKeyLog.s_step_result = LauncherJson.Stringify(hotPatchLogResult);
-								HotPatchLogReport.Instance.Report(pakKeyLog);
-								if (_003Ccfg_003E5__5 == null || pakListConfig.UpdateTime > _003ClatestTime_003E5__4)
+								pakKeyLog2.s_hash = pakListConfig.Hash;
+								hotPatchLogResult2.success = true;
+								pakKeyLog2.s_step_result = LauncherJson.Stringify(hotPatchLogResult2);
+								HotPatchLogReport.Instance.ReportKeyListConfig(pakKeyLog2, _003CtimeOffset_003E5__5);
+								if (_003Ccfg_003E5__8 == null || pakListConfig.UpdateTime > _003ClatestTime_003E5__7)
 								{
-									_003Ccfg_003E5__5 = pakListConfig;
-									_003ClatestTime_003E5__4 = pakListConfig.UpdateTime;
+									_003Ccfg_003E5__8 = pakListConfig;
+									_003ClatestTime_003E5__7 = pakListConfig.UpdateTime;
 								}
-								if (pakListConfig.UpdateTime >= _003ClocalUpdateTime_003E5__3)
+								if (pakListConfig.UpdateTime >= _003ClocalUpdateTime_003E5__6)
 								{
-									goto IL_0578;
+									goto IL_09cb;
 								}
-								PakKeyLog pakKeyLog2 = new PakKeyLog
+								PakKeyLog pakKeyLog3 = new PakKeyLog
 								{
 									s_step_id = "pak_key_list_invalid"
 								};
 								Dictionary<string, object> dictionary = new Dictionary<string, object>
 								{
-									["Url"] = _003ChttpUrl_003E5__9,
+									["Url"] = _003ChttpUrl_003E5__15,
 									["Value"] = pakListConfig.UpdateTime,
 									["Reason"] = ""
 								};
 								if (pakListConfig.UpdateTime >= 0)
 								{
-									LauncherLog instance2 = LauncherLog.Instance;
-									_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-									buffer2[0] = ("cdn", pakListConfig.UpdateTime);
-									buffer2[1] = ("local", _003ClocalUpdateTime_003E5__3);
-									instance2.Error("cdn上KeyList配置过时", buffer2);
+									LauncherLog instance5 = LauncherLog.Instance;
+									_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
+									buffer5[0] = ("cdn", pakListConfig.UpdateTime);
+									buffer5[1] = ("local", _003ClocalUpdateTime_003E5__6);
+									instance5.Error("cdn上KeyList配置过时", buffer5);
 									dictionary["Reason"] = "cdn is out date";
-									pakKeyLog2.s_step_result = LauncherJson.Stringify(dictionary);
-									HotPatchLogReport.Instance.Report(pakKeyLog2);
-									goto IL_0578;
+									pakKeyLog3.s_step_result = LauncherJson.Stringify(dictionary);
+									HotPatchLogReport.Instance.ReportKeyListConfig(pakKeyLog3, _003CtimeOffset_003E5__5);
+									goto IL_09cb;
 								}
-								LauncherLog.Instance.Error("KeyList配置时间字段非法", ("Url", (object)_003ChttpUrl_003E5__9));
+								LauncherLog.Instance.Error("KeyList配置时间字段非法", ("Url", (object)_003ChttpUrl_003E5__15));
 								dictionary["Reason"] = "UpdateTime field is invalid";
-								pakKeyLog2.s_step_result = LauncherJson.Stringify(dictionary);
-								HotPatchLogReport.Instance.Report(pakKeyLog2);
+								pakKeyLog3.s_step_result = LauncherJson.Stringify(dictionary);
+								HotPatchLogReport.Instance.ReportKeyListConfig(pakKeyLog3, _003CtimeOffset_003E5__5);
 							}
 						}
-						catch (Exception error)
+						catch (Exception error2)
 						{
-							LauncherLog.Instance.ErrorWithStack("解析KeyList配置出错", error, default(ReadOnlySpan<(string, object)>));
-							goto IL_0578;
+							LauncherLog.Instance.ErrorWithStack("解析KeyList配置出错", error2, default(ReadOnlySpan<(string, object)>));
+							goto IL_09cb;
 						}
 					}
 				}
-				goto IL_0586;
-				IL_0598:
-				if (_003Ci_003E5__7 < _003CprefixList_003E5__6.Count)
-				{
-					_003Cprefix_003E5__8 = _003CprefixList_003E5__6[_003Ci_003E5__7];
-					LauncherLog instance3 = LauncherLog.Instance;
-					_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
-					buffer3[0] = ("prefix", _003Cprefix_003E5__8);
-					buffer3[1] = ("configUrl", _003CkeyListUrl_003E5__2);
-					instance3.Info("开始获取KeyList配置文件", buffer3);
-					_003ChttpUrl_003E5__9 = _003Cprefix_003E5__8 + _003CkeyListUrl_003E5__2;
-					val = UrlPrefixHttpRequest.httpRequest(_003ChttpUrl_003E5__9).GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CGetKeyListConfig_003Ed__26>(ref val, ref this);
-						return;
-					}
-					goto IL_01d2;
-				}
-				if (_003Ccfg_003E5__5 == null)
-				{
-					LauncherLog.Instance.Error("未能获取到任一KeyList配置！", default(ReadOnlySpan<(string, object)>));
-					result2 = false;
-				}
-				else
-				{
-					PakKeyLog pakKeyLog3 = new PakKeyLog();
-					HotPatchLogResult hotPatchLogResult2 = new HotPatchLogResult
-					{
-						success = true
-					};
-					pakKeyLog3.s_step_id = "end_download_pak_key_list";
-					hotPatchLogResult2.success = true;
-					hotPatchLogResult2.info = "success";
-					pakKeyLog3.s_step_result = LauncherJson.Stringify(hotPatchLogResult2);
-					HotPatchLogReport.Instance.Report(pakKeyLog3);
-					pakKeyUpdate.Config = _003Ccfg_003E5__5;
-					if (_003Ccfg_003E5__5.UpdateTime > _003ClocalUpdateTime_003E5__3)
-					{
-						LauncherStorageLib.Instance.SetDeviceSaved(ELauncherStorageDeviceKey.PakKeyUpdateTime, _003Ccfg_003E5__5.UpdateTime);
-					}
-					result2 = true;
-				}
-				goto end_IL_000e;
-				IL_0586:
-				_003Ci_003E5__7++;
-				goto IL_0598;
+				goto IL_09d9;
+				IL_09cb:
+				_003Curl_003E5__14 = null;
+				_003ChttpUrl_003E5__15 = null;
+				goto IL_09d9;
+				IL_09d9:
+				_003C_003E7__wrap12++;
+				goto IL_09eb;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
 				_003CkeyListUrl_003E5__2 = null;
-				_003Ccfg_003E5__5 = null;
-				_003CprefixList_003E5__6 = null;
+				_003CserverTimeLog_003E5__3 = null;
+				_003CserverTimeLogRet_003E5__4 = null;
+				_003Ccfg_003E5__8 = null;
+				_003CprefixList_003E5__9 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
 			_003CkeyListUrl_003E5__2 = null;
-			_003Ccfg_003E5__5 = null;
-			_003CprefixList_003E5__6 = null;
-			_003C_003Et__builder.SetResult(result2);
+			_003CserverTimeLog_003E5__3 = null;
+			_003CserverTimeLogRet_003E5__4 = null;
+			_003Ccfg_003E5__8 = null;
+			_003CprefixList_003E5__9 = null;
+			_003C_003Et__builder.SetResult(result);
 		}
 
 		void IAsyncStateMachine.MoveNext()

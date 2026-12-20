@@ -11,11 +11,11 @@ public sealed class RogueResIllustrationAwardResponse : IMessage<RogueResIllustr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int IsFullFieldNumber = 12;
+	public const int IsFullFieldNumber = 2;
 
 	private bool isFull_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResIllustrationAwardResponse : IMessage<RogueResIllustr
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (IsFull)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(IsFull);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueResIllustrationAwardResponse : IMessage<RogueResIllustr
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
+			case 16u:
 				IsFull = input.ReadBool();
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

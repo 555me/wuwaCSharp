@@ -11,7 +11,7 @@ public sealed class AbyssChallengeGotoNextRoomRequest : IMessage<AbyssChallengeG
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoomIdFieldNumber = 14;
+	public const int RoomIdFieldNumber = 11;
 
 	private int roomId_;
 
@@ -126,7 +126,7 @@ public sealed class AbyssChallengeGotoNextRoomRequest : IMessage<AbyssChallengeG
 	{
 		if (RoomId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(RoomId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AbyssChallengeGotoNextRoomRequest : IMessage<AbyssChallengeG
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

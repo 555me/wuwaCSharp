@@ -168,7 +168,7 @@ public class PhantomArenaAiOperationFactory
 	{
 		if (!AiOperationMap.ContainsKey(type))
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "Ai操作类型不存在!代码未进行注册", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "Ai操作类型不存在!代码未进行注册", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			throw new Exception($"未注册的Buff类型: {type}");
 		}
 		return AiOperationMap[type](param);

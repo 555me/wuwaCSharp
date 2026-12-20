@@ -6,6 +6,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.World.Controller;
 
+[Controller(-1)]
 [TickController(0)]
 public class PlayerVelocityController : ControllerBase
 {
@@ -37,7 +38,7 @@ public class PlayerVelocityController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		PlayerVelocityFilter = EntityToLoadFilter.Create();
+		PlayerVelocityFilter = EntityToLoadFilter.Create<PlayerVelocityFilter>();
 		((ControllerBase)this).InitTickOptimize(5, 10);
 		InitConsoleVariables();
 		OnAddEvents();
@@ -150,7 +151,7 @@ public class PlayerVelocityController : ControllerBase
 		{
 			if (CreatureModel.Instance.EnableEntityLog)
 			{
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)61, "计算玩家移动速度时检测到间隔时间异常", new ReadOnlySpan<(string, object)>(("delta", (object)delta)));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)61, "计算玩家移动速度时检测到间隔时间异常", new ReadOnlySpan<(string, object)>(("delta", (object)delta)));
 			}
 			ResetVelocity();
 		}
@@ -158,7 +159,7 @@ public class PlayerVelocityController : ControllerBase
 		{
 			if (CreatureModel.Instance.EnableEntityLog)
 			{
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)61, "计算玩家移动速度时检测到间隔时间过长", new ReadOnlySpan<(string, object)>(("delta", (object)delta)));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)61, "计算玩家移动速度时检测到间隔时间过长", new ReadOnlySpan<(string, object)>(("delta", (object)delta)));
 			}
 			Reset();
 		}
@@ -189,7 +190,7 @@ public class PlayerVelocityController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("IsHighSpeed", IsHighSpeed);
 				buffer[1] = ("AvgVelocity", num);
-				instance.Info((ELogModule)81, (ELogAuthor)61, "高速模式切换", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)83, (ELogAuthor)61, "高速模式切换", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (!FormationDataController.Instance.GlobalIsInFight)
 			{

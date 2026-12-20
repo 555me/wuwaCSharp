@@ -22,12 +22,12 @@ public class SurvivorsRogueCardComponent : UiPanelBase
 
 	protected virtual void OnRefresh(params object?[] params_)
 	{
-		Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "没有实现 OnRefresh", new ReadOnlySpan<(string, object)>(("ComponentName", (object)GetType().Name)));
+		Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "没有实现 OnRefresh", new ReadOnlySpan<(string, object)>(("ComponentName", (object)GetType().Name)));
 	}
 
 	protected virtual string? OnGetResourceId()
 	{
-		Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "没有实现 GetResourceId", new ReadOnlySpan<(string, object)>(("ComponentName", (object)GetType().Name)));
+		Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "没有实现 GetResourceId", new ReadOnlySpan<(string, object)>(("ComponentName", (object)GetType().Name)));
 		return null;
 	}
 

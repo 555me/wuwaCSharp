@@ -10,8 +10,10 @@ public class RouletteInputGamepad : RouletteInputBase
 
 	private List<string>? BindAxisList;
 
-	public RouletteInputGamepad(Vector2D? pos = null, ERouletteViewType? rouletteViewType = null, int? touchId = null, float? limit = null)
-		: base(pos, rouletteViewType, touchId, limit)
+	public override EInputControllerMainType ControllerType => (EInputControllerMainType)2;
+
+	public RouletteInputGamepad(ERouletteType rouletteType, Vector2D? pos = null, ERouletteViewType? rouletteViewType = null, int? touchId = null, float? limit = null)
+		: base(rouletteType, pos, rouletteViewType, touchId, limit)
 	{
 		GamepadDeadLimit = limit ?? GamepadDeadLimit;
 	}
@@ -70,8 +72,9 @@ public class RouletteInputGamepad : RouletteInputBase
 				AreaIndex = 0;
 				return;
 			}
-			Angle = (int)AngleCalculator.GetVectorAngle(ForwardVector, GamepadVectorPos);
-			AreaIndex = AngleCalculator.AngleToAreaIndex(Angle);
+			float vectorAngle = AngleCalculator.GetVectorAngle(ForwardVector, GamepadVectorPos);
+			Angle = (int)MathF.Round(vectorAngle, MidpointRounding.AwayFromZero);
+			AreaIndex = AngleCalculator.AngleToAreaIndex(RouletteType, Angle);
 		}
 	}
 }

@@ -11,7 +11,7 @@ public sealed class ExploreSkillActionRequest : IMessage<ExploreSkillActionReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class ExploreSkillActionRequest : IMessage<ExploreSkillActionReque
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ExploreSkillActionRequest : IMessage<ExploreSkillActionReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

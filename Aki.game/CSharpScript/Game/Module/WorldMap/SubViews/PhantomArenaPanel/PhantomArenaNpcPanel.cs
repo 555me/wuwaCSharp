@@ -191,7 +191,7 @@ public class PhantomArenaNpcPanel : WorldMapSecondaryUiLayoutA
 		Nullable val = PhantomArenaConfig.Instance?.GetPhantomBattleChallengeByMarkId(phantomArenaNpcMarkItem.MarkId);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "获取挑战信息失败", new ReadOnlySpan<(string, object)>(("MarkId", (object)phantomArenaNpcMarkItem.MarkId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "获取挑战信息失败", new ReadOnlySpan<(string, object)>(("MarkId", (object)phantomArenaNpcMarkItem.MarkId)));
 			return;
 		}
 		PhantomBattleChallenge value = val.Value;
@@ -265,7 +265,7 @@ public class PhantomArenaNpcPanel : WorldMapSecondaryUiLayoutA
 		int[] array = ConditionConfig.Instance?.GetGroupConditionIds(config.OpenConditionGroupId);
 		if (array == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "获取条件组失败", new ReadOnlySpan<(string, object)>(("OpenConditionGroupId", (object)config.OpenConditionGroupId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "获取条件组失败", new ReadOnlySpan<(string, object)>(("OpenConditionGroupId", (object)config.OpenConditionGroupId)));
 			return;
 		}
 		string firstUnFinishCondition = GetFirstUnFinishCondition(array);

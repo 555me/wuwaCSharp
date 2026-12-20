@@ -84,7 +84,7 @@ public class BasePlatform
 		long creatureDataId = EntityHandle.CreatureDataId;
 		val.EntityId = creatureDataId;
 		val.IsGetOn = isEnter;
-		Net.Instance.Call((ERequestMessageId)21411, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24052, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}

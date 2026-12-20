@@ -47,7 +47,7 @@ public class PlatformCloudSdkWeb : PlatformCloudSdkBase
 	{
 		ISDKPayRole sdkPayRoleInfo = KuroSdkControllerTool.GetSdkPayRoleInfo();
 		string paymentInfo2 = KuroSdkControllerTool.GetPaymentInfo(paymentInfo, sdkPayRoleInfo);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "WebPayment", new ReadOnlySpan<(string, object)>(("json", (object)paymentInfo2)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "WebPayment", new ReadOnlySpan<(string, object)>(("json", (object)paymentInfo2)));
 		CloudGameManager.Instance.SendDataByKey(ECloudGameSendData.SDKPay, paymentInfo2);
 	}
 
@@ -59,7 +59,7 @@ public class PlatformCloudSdkWeb : PlatformCloudSdkBase
 		initializePostWebViewParam.serverId = currentSelectServerId;
 		initializePostWebViewParam.cdn = new string[1] { PublicUtil.Instance.GetNoticeBaseUrl() + "/gamenotice/" + PublicUtil.Instance.GetGameId() + "/" };
 		string text = Json.Stringify((object)initializePostWebViewParam, (JsonSerializerOptions)null);
-		Log.Instance.Info((ELogModule)225, (ELogAuthor)59, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
+		Log.Instance.Info((ELogModule)228, (ELogAuthor)59, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
 		CloudGameManager.Instance.SendDataByKey(ECloudGameSendData.InitPostWebView, text);
 	}
 }

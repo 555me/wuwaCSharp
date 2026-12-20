@@ -13,9 +13,9 @@ public sealed class AllApplyJoinNotify : IMessage<AllApplyJoinNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ApplyListFieldNumber = 8;
+	public const int ApplyListFieldNumber = 9;
 
-	private static readonly FieldCodec<ApplyJoinWorldNotify> _repeated_applyList_codec = FieldCodec.ForMessage<ApplyJoinWorldNotify>(66u, ApplyJoinWorldNotify.Parser);
+	private static readonly FieldCodec<ApplyJoinWorldNotify> _repeated_applyList_codec = FieldCodec.ForMessage<ApplyJoinWorldNotify>(74u, ApplyJoinWorldNotify.Parser);
 
 	private readonly RepeatedField<ApplyJoinWorldNotify> applyList_ = new RepeatedField<ApplyJoinWorldNotify>();
 
@@ -160,7 +160,7 @@ public sealed class AllApplyJoinNotify : IMessage<AllApplyJoinNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

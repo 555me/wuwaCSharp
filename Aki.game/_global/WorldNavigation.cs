@@ -48,7 +48,7 @@ public static class WorldNavigation
 			Z = (float)config.DestPosition.Z
 		};
 		val.MapId = config.MapId;
-		Net.Instance.Call((ERequestMessageId)27225, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16057, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

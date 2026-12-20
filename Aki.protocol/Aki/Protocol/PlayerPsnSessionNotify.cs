@@ -11,11 +11,11 @@ public sealed class PlayerPsnSessionNotify : IMessage<PlayerPsnSessionNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PsnSessionIdFieldNumber = 10;
+	public const int PsnSessionIdFieldNumber = 6;
 
 	private string psnSessionId_ = "";
 
-	public const int PlayerIdFieldNumber = 3;
+	public const int PlayerIdFieldNumber = 7;
 
 	private int playerId_;
 
@@ -151,15 +151,15 @@ public sealed class PlayerPsnSessionNotify : IMessage<PlayerPsnSessionNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(PlayerId);
-		}
 		if (PsnSessionId.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteString(PsnSessionId);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PlayerPsnSessionNotify : IMessage<PlayerPsnSessionNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 82u:
+			case 50u:
 				PsnSessionId = input.ReadString();
+				break;
+			case 56u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

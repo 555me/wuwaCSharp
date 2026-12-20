@@ -40,13 +40,13 @@ public class RbItemComponent : RbBaseComponent
 		CreatureDataComp = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
 		if (CreatureDataComp == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[RbItemComp] CreatureDataComp is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[RbItemComp] CreatureDataComp is null", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		ActorCompInternal = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		if (ActorCompInternal == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[RbItemComp] ActorCompInternal is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[RbItemComp] ActorCompInternal is null", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CreatureDataComponent? creatureDataComp = CreatureDataComp;
@@ -83,7 +83,7 @@ public class RbItemComponent : RbBaseComponent
 		RbItemComponentPb rbItemInfo = CreatureDataComp.RbItemInfo;
 		if (rbItemInfo == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[RbItemComp] rbItemInfo is null", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)CreatureDataComp.GetCreatureDataId())));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[RbItemComp] rbItemInfo is null", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)CreatureDataComp.GetCreatureDataId())));
 			return;
 		}
 		if (rbItemInfo.BreakableObstacleType != null)
@@ -141,7 +141,7 @@ public class RbItemComponent : RbBaseComponent
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		if (rbItemInfo == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)94, "[UpdateRollBlockItem] rbItemInfo is null", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)CreatureDataComp.GetCreatureDataId())));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)94, "[UpdateRollBlockItem] rbItemInfo is null", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)CreatureDataComp.GetCreatureDataId())));
 			return;
 		}
 		CreatureDataComp.RbItemInfo = rbItemInfo;

@@ -21,11 +21,6 @@ public struct IBpActorFuncTypeBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBpActorFuncTypeBase GetRootAsIBpActorFuncTypeBase(ByteBuffer _bb)
 	{
 		return GetRootAsIBpActorFuncTypeBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IBpActorFuncTypeBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBpActorFuncTypeBase> CreateIBpActorFuncTypeBase(FlatBufferBuilder builder, EBpActorFuncType Type = EBpActorFuncType.CarPaintChange)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBpActorFuncTypeBase(builder);
-	}
-
-	public static void StartIBpActorFuncTypeBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBpActorFuncType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBpActorFuncTypeBase> EndIBpActorFuncTypeBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBpActorFuncTypeBase>(builder.EndTable());
-	}
-
-	public IBpActorFuncTypeBaseT UnPack()
-	{
-		IBpActorFuncTypeBaseT bpActorFuncTypeBaseT = new IBpActorFuncTypeBaseT();
-		UnPackTo(bpActorFuncTypeBaseT);
-		return bpActorFuncTypeBaseT;
-	}
-
-	public void UnPackTo(IBpActorFuncTypeBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBpActorFuncTypeBase> Pack(FlatBufferBuilder builder, IBpActorFuncTypeBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBpActorFuncTypeBase(builder, _o.Type);
 	}
 }

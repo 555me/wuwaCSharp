@@ -21,11 +21,6 @@ public struct IRogueSelectRoomType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRogueSelectRoomType GetRootAsIRogueSelectRoomType(ByteBuffer _bb)
 	{
 		return GetRootAsIRogueSelectRoomType(_bb, default);
@@ -47,53 +42,5 @@ public struct IRogueSelectRoomType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRogueSelectRoomType> CreateIRogueSelectRoomType(FlatBufferBuilder builder, ERogueSelectRoomType Type = ERogueSelectRoomType.Role)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIRogueSelectRoomType(builder);
-	}
-
-	public static void StartIRogueSelectRoomType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERogueSelectRoomType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IRogueSelectRoomType> EndIRogueSelectRoomType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRogueSelectRoomType>(builder.EndTable());
-	}
-
-	public IRogueSelectRoomTypeT UnPack()
-	{
-		IRogueSelectRoomTypeT rogueSelectRoomTypeT = new IRogueSelectRoomTypeT();
-		UnPackTo(rogueSelectRoomTypeT);
-		return rogueSelectRoomTypeT;
-	}
-
-	public void UnPackTo(IRogueSelectRoomTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IRogueSelectRoomType> Pack(FlatBufferBuilder builder, IRogueSelectRoomTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRogueSelectRoomType(builder, _o.Type);
 	}
 }

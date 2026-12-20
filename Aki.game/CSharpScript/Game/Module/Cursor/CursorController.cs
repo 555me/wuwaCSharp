@@ -2,7 +2,6 @@ using System;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Module.Cursor;
 
@@ -76,7 +75,7 @@ public class CursorController : UiControllerBase
 			Nullable dynamicFName2 = FNameUtil.GetDynamicFName(text + "/CursorHi");
 			Nullable dynamicFName3 = FNameUtil.GetDynamicFName(text + "/CursorPre");
 			FVector2D val = new FVector2D(0f, 0f);
-			UWorld world = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World);
+			UWorld world = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World);
 			UWidgetBlueprintLibrary.SetHardwareCursor((UObject)(object)world, (EMouseCursor)1, dynamicFName.Value, val);
 			UWidgetBlueprintLibrary.SetHardwareCursor((UObject)(object)world, (EMouseCursor)16, dynamicFName2.Value, val);
 			UWidgetBlueprintLibrary.SetHardwareCursor((UObject)(object)world, (EMouseCursor)15, dynamicFName3.Value, val);

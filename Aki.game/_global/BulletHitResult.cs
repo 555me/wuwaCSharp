@@ -13,6 +13,15 @@ public class BulletHitResult
 
 	public List<double> ImpactPointZ = new List<double>();
 
+	public void Clear()
+	{
+		HitCount = 0;
+		BoneNameArray.Clear();
+		ImpactPointX.Clear();
+		ImpactPointY.Clear();
+		ImpactPointZ.Clear();
+	}
+
 	public void AppendHitResult(UKuroHitResult hitResult, int index)
 	{
 		HitCount++;

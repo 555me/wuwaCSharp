@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.PoseableMeshComponent")]
-[UnrealStructLayout(3072, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3072)]
+[UnrealStructLayout(3152, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3152)]
 public class UPoseableMeshComponent : USkinnedMeshComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.PoseableMeshComponent";

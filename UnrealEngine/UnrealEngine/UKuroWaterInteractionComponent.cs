@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGameplay.KuroWaterInteractionComponent")]
-[UnrealStructLayout(2032, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2032)]
+[UnrealStructLayout(2112, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2112)]
 public class UKuroWaterInteractionComponent : UStaticMeshComponent, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 32)]

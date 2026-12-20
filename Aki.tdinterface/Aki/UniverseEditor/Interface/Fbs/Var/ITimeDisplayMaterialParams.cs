@@ -34,11 +34,6 @@ public struct ITimeDisplayMaterialParams : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITimeDisplayMaterialParams GetRootAsITimeDisplayMaterialParams(ByteBuffer _bb)
 	{
 		return GetRootAsITimeDisplayMaterialParams(_bb, default);
@@ -80,78 +75,5 @@ public struct ITimeDisplayMaterialParams : IFlatbufferObject
 	public ITimeDisplayParamsVar TimeDisplayParamsAsITimeDisplayParamsVar()
 	{
 		return this.TimeDisplayParams<ITimeDisplayParamsVar>().Value;
-	}
-
-	public static Offset<ITimeDisplayMaterialParams> CreateITimeDisplayMaterialParams(FlatBufferBuilder builder, EParamsPreset Type = EParamsPreset.Decal, TTimeDisplayParams TimeDisplayParams_type = TTimeDisplayParams.NONE, int TimeDisplayParamsOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTimeDisplayParams(builder, TimeDisplayParamsOffset);
-		AddTimeDisplayParamsType(builder, TimeDisplayParams_type);
-		AddType(builder, Type);
-		return EndITimeDisplayMaterialParams(builder);
-	}
-
-	public static void StartITimeDisplayMaterialParams(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EParamsPreset type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTimeDisplayParamsType(FlatBufferBuilder builder, TTimeDisplayParams timeDisplayParamsType)
-	{
-		builder.AddByte(1, (byte)timeDisplayParamsType, (byte)0);
-	}
-
-	public static void AddTimeDisplayParams(FlatBufferBuilder builder, int timeDisplayParamsOffset)
-	{
-		builder.AddOffset(2, timeDisplayParamsOffset, 0);
-	}
-
-	public static Offset<ITimeDisplayMaterialParams> EndITimeDisplayMaterialParams(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITimeDisplayMaterialParams>(builder.EndTable());
-	}
-
-	public ITimeDisplayMaterialParamsT UnPack()
-	{
-		ITimeDisplayMaterialParamsT timeDisplayMaterialParamsT = new ITimeDisplayMaterialParamsT();
-		UnPackTo(timeDisplayMaterialParamsT);
-		return timeDisplayMaterialParamsT;
-	}
-
-	public void UnPackTo(ITimeDisplayMaterialParamsT _o)
-	{
-		_o.Type = Type;
-		_o.TimeDisplayParams = new TTimeDisplayParamsUnion();
-		_o.TimeDisplayParams.Type = TimeDisplayParamsType;
-		switch (TimeDisplayParamsType)
-		{
-		case TTimeDisplayParams.ITimeDisplayParamsConstant:
-			_o.TimeDisplayParams.Value = (this.TimeDisplayParams<ITimeDisplayParamsConstant>().HasValue ? this.TimeDisplayParams<ITimeDisplayParamsConstant>().Value.UnPack() : null);
-			break;
-		case TTimeDisplayParams.ITimeDisplayParamsVar:
-			_o.TimeDisplayParams.Value = (this.TimeDisplayParams<ITimeDisplayParamsVar>().HasValue ? this.TimeDisplayParams<ITimeDisplayParamsVar>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ITimeDisplayMaterialParams> Pack(FlatBufferBuilder builder, ITimeDisplayMaterialParamsT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TTimeDisplayParams timeDisplayParams_type = ((_o.TimeDisplayParams != null) ? _o.TimeDisplayParams.Type : TTimeDisplayParams.NONE);
-		int timeDisplayParamsOffset = ((_o.TimeDisplayParams != null) ? TTimeDisplayParamsUnion.Pack(builder, _o.TimeDisplayParams) : 0);
-		return CreateITimeDisplayMaterialParams(builder, _o.Type, timeDisplayParams_type, timeDisplayParamsOffset);
 	}
 }

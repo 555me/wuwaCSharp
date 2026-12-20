@@ -22,11 +22,6 @@ public struct INpcLookAtPlayer : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INpcLookAtPlayer GetRootAsINpcLookAtPlayer(ByteBuffer _bb)
 	{
 		return GetRootAsINpcLookAtPlayer(_bb, default);
@@ -48,53 +43,5 @@ public struct INpcLookAtPlayer : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<INpcLookAtPlayer> CreateINpcLookAtPlayer(FlatBufferBuilder builder, ECommonTargetType Type = ECommonTargetType.Player)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndINpcLookAtPlayer(builder);
-	}
-
-	public static void StartINpcLookAtPlayer(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<INpcLookAtPlayer> EndINpcLookAtPlayer(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INpcLookAtPlayer>(builder.EndTable());
-	}
-
-	public INpcLookAtPlayerT UnPack()
-	{
-		INpcLookAtPlayerT npcLookAtPlayerT = new INpcLookAtPlayerT();
-		UnPackTo(npcLookAtPlayerT);
-		return npcLookAtPlayerT;
-	}
-
-	public void UnPackTo(INpcLookAtPlayerT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<INpcLookAtPlayer> Pack(FlatBufferBuilder builder, INpcLookAtPlayerT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateINpcLookAtPlayer(builder, _o.Type);
 	}
 }

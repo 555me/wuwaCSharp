@@ -13,9 +13,9 @@ public sealed class MotorFightAddCollectionNotify : IMessage<MotorFightAddCollec
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CollectionsFieldNumber = 12;
+	public const int CollectionsFieldNumber = 6;
 
-	private static readonly FieldCodec<MotorFightRoundCollectionPb> _repeated_collections_codec = FieldCodec.ForMessage<MotorFightRoundCollectionPb>(98u, MotorFightRoundCollectionPb.Parser);
+	private static readonly FieldCodec<MotorFightRoundCollectionPb> _repeated_collections_codec = FieldCodec.ForMessage<MotorFightRoundCollectionPb>(50u, MotorFightRoundCollectionPb.Parser);
 
 	private readonly RepeatedField<MotorFightRoundCollectionPb> collections_ = new RepeatedField<MotorFightRoundCollectionPb>();
 
@@ -160,7 +160,7 @@ public sealed class MotorFightAddCollectionNotify : IMessage<MotorFightAddCollec
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

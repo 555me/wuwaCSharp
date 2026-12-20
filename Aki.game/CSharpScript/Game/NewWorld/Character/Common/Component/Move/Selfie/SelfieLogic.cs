@@ -96,7 +96,7 @@ public class SelfieLogic
 		InitComponents(entity);
 		if (MoveComp == null || AnimComp == null || TagComp == null)
 		{
-			Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] Enter 组件无效", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)entity).Id)));
+			Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] Enter 组件无效", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)entity).Id)));
 			ClearComponents();
 			return false;
 		}
@@ -104,7 +104,7 @@ public class SelfieLogic
 		SaveState();
 		AnimComp.EnableSelfieSight();
 		ApplyEnterState(pitchLimit, yawLimit, moveSpeed);
-		Log.Instance.Info((ELogModule)228, (ELogAuthor)104, "[Selfie] Enter", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)entity).Id)));
+		Log.Instance.Info((ELogModule)231, (ELogAuthor)104, "[Selfie] Enter", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)entity).Id)));
 		return true;
 	}
 
@@ -122,7 +122,7 @@ public class SelfieLogic
 		InState = false;
 		Log instance = Log.Instance;
 		(string, object) reference = ("EntityId", ((ObjectBase)(Entity?)).Id ?? 0);
-		instance.Info((ELogModule)228, (ELogAuthor)104, "[Selfie] Leave", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)231, (ELogAuthor)104, "[Selfie] Leave", new ReadOnlySpan<(string, object)>(in reference));
 		ClearComponents();
 	}
 
@@ -225,20 +225,20 @@ public class SelfieLogic
 	{
 		if (!InState || Entity == null)
 		{
-			Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] 未进入自拍，跳过播放蒙太奇", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
+			Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] 未进入自拍，跳过播放蒙太奇", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
 			return false;
 		}
 		SelfieMontageData selfieMontageConfig = GetSelfieMontageConfig(configId, montageType, dtPath);
 		if (selfieMontageConfig == null)
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)104, "[Selfie] 蒙太奇配置不存在", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)104, "[Selfie] 蒙太奇配置不存在", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
 			return false;
 		}
 		TSoftObjectPtr<UAnimMontage>? montageRef = selfieMontageConfig.MontageRef;
 		string montagePath = ((montageRef != null) ? ((FSoftObjectPtr)montageRef).ToAssetPathName() : null);
 		if (string.IsNullOrEmpty(montagePath))
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)104, "[Selfie] 蒙太奇软引用为空", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)104, "[Selfie] 蒙太奇软引用为空", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
 			return false;
 		}
 		SelfieMontageSlot slot = GetOrCreateMontageSlot(montageType);
@@ -252,7 +252,7 @@ public class SelfieLogic
 			{
 				if (montage == null || !((UnrealObject)montage).IsValid())
 				{
-					Log.Instance.Error((ELogModule)228, (ELogAuthor)104, "[Selfie] 蒙太奇加载失败", new ReadOnlySpan<(string, object)>(("path", (object)montagePath)));
+					Log.Instance.Error((ELogModule)231, (ELogAuthor)104, "[Selfie] 蒙太奇加载失败", new ReadOnlySpan<(string, object)>(("path", (object)montagePath)));
 					slot.Clear();
 				}
 				else
@@ -262,12 +262,12 @@ public class SelfieLogic
 					{
 						Log instance = Log.Instance;
 						(string, object) reference = ("EntityId", ((ObjectBase)(Entity?)).Id ?? 0);
-						instance.Error((ELogModule)228, (ELogAuthor)104, "[Selfie] 获取 GameplayABP 实例失败", new ReadOnlySpan<(string, object)>(in reference));
+						instance.Error((ELogModule)231, (ELogAuthor)104, "[Selfie] 获取 GameplayABP 实例失败", new ReadOnlySpan<(string, object)>(in reference));
 						slot.Clear();
 					}
 					else if (gameplayAnimInstance.Montage_Play(montage, 1f, (EMontagePlayReturnType)0, 0f, false) <= 0f)
 					{
-						Log.Instance.Error((ELogModule)228, (ELogAuthor)104, "[Selfie] 蒙太奇播放失败", new ReadOnlySpan<(string, object)>(("path", (object)montagePath)));
+						Log.Instance.Error((ELogModule)231, (ELogAuthor)104, "[Selfie] 蒙太奇播放失败", new ReadOnlySpan<(string, object)>(("path", (object)montagePath)));
 						slot.Clear();
 					}
 					else
@@ -300,7 +300,7 @@ public class SelfieLogic
 	{
 		if (!MontageSlots.TryGetValue(montageType, out SelfieMontageSlot value) || !value.IsCurrent(configId, dtPath))
 		{
-			Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] 取消的蒙太奇不是当前播放目标", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
+			Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] 取消的蒙太奇不是当前播放目标", new ReadOnlySpan<(string, object)>(("ConfigId", (object)configId)));
 			return false;
 		}
 		CancelMontageSlot(value, blendOutTime);
@@ -341,7 +341,7 @@ public class SelfieLogic
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] GameplayABP 实例已失效，蒙太奇可能未正常停止", new ReadOnlySpan<(string, object)>(("ConfigId", (object)slot.ConfigId)));
+				Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] GameplayABP 实例已失效，蒙太奇可能未正常停止", new ReadOnlySpan<(string, object)>(("ConfigId", (object)slot.ConfigId)));
 			}
 		}
 		slot.Clear();
@@ -415,7 +415,7 @@ public class SelfieLogic
 		UDataTable val = ResourceSystem.Instance.Load<UDataTable>(dtPath, "js_undefined");
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)104, "[Selfie] 蒙太奇配置表加载失败", new ReadOnlySpan<(string, object)>(("path", (object)dtPath)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)104, "[Selfie] 蒙太奇配置表加载失败", new ReadOnlySpan<(string, object)>(("path", (object)dtPath)));
 			return false;
 		}
 		UpperPerformMontageMap.Clear();
@@ -436,12 +436,12 @@ public class SelfieLogic
 		Dictionary<int, SelfieMontageData> selfieMontageMap = GetSelfieMontageMap(TEnumAsByte<ESelfieMontageType>.op_Implicit(row.MontageType));
 		if (selfieMontageMap == null)
 		{
-			Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] 未支持的自拍蒙太奇类型", new ReadOnlySpan<(string, object)>(("MontageType", (object)row.MontageType)));
+			Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] 未支持的自拍蒙太奇类型", new ReadOnlySpan<(string, object)>(("MontageType", (object)row.MontageType)));
 			return;
 		}
 		if (selfieMontageMap.ContainsKey(row.ConfigId))
 		{
-			Log.Instance.Warn((ELogModule)228, (ELogAuthor)104, "[Selfie] 重复的自拍蒙太奇配置", new ReadOnlySpan<(string, object)>(("ConfigId", (object)row.ConfigId)));
+			Log.Instance.Warn((ELogModule)231, (ELogAuthor)104, "[Selfie] 重复的自拍蒙太奇配置", new ReadOnlySpan<(string, object)>(("ConfigId", (object)row.ConfigId)));
 		}
 		selfieMontageMap[row.ConfigId] = new SelfieMontageData(row);
 	}

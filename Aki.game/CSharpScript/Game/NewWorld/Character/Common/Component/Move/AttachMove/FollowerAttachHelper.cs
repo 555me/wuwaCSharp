@@ -72,7 +72,7 @@ public class FollowerAttachHelper
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 		buffer[1] = ("AttachSocket", attachSocket);
-		instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove] AttachToLeader 失败：参数无效", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove] AttachToLeader 失败：参数无效", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 

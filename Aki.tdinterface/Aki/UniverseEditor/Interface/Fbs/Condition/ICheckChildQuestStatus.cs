@@ -47,11 +47,6 @@ public struct ICheckChildQuestStatus : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckChildQuestStatus GetRootAsICheckChildQuestStatus(ByteBuffer _bb)
 	{
 		return GetRootAsICheckChildQuestStatus(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckChildQuestStatus : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckChildQuestStatus> CreateICheckChildQuestStatus(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int NodeId = 0, EQuestNodeStatusType Status = EQuestNodeStatusType.CqnsNotActive)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNodeId(builder, NodeId);
-		AddStatus(builder, Status);
-		AddType(builder, Type);
-		return EndICheckChildQuestStatus(builder);
-	}
-
-	public static void StartICheckChildQuestStatus(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddNodeId(FlatBufferBuilder builder, int nodeId)
-	{
-		builder.AddInt(1, nodeId, 0);
-	}
-
-	public static void AddStatus(FlatBufferBuilder builder, EQuestNodeStatusType status)
-	{
-		builder.AddByte(2, (byte)status, (byte)0);
-	}
-
-	public static Offset<ICheckChildQuestStatus> EndICheckChildQuestStatus(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckChildQuestStatus>(builder.EndTable());
-	}
-
-	public ICheckChildQuestStatusT UnPack()
-	{
-		ICheckChildQuestStatusT checkChildQuestStatusT = new ICheckChildQuestStatusT();
-		UnPackTo(checkChildQuestStatusT);
-		return checkChildQuestStatusT;
-	}
-
-	public void UnPackTo(ICheckChildQuestStatusT _o)
-	{
-		_o.Type = Type;
-		_o.NodeId = NodeId;
-		_o.Status = Status;
-	}
-
-	public static Offset<ICheckChildQuestStatus> Pack(FlatBufferBuilder builder, ICheckChildQuestStatusT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckChildQuestStatus(builder, _o.Type, _o.NodeId, _o.Status);
 	}
 }

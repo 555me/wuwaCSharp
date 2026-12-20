@@ -11,11 +11,11 @@ public sealed class BuffItemResponse : IMessage<BuffItemResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int BuffItemInfoFieldNumber = 12;
+	public const int BuffItemInfoFieldNumber = 8;
 
 	private BuffItem buffItemInfo_;
 
@@ -178,20 +178,20 @@ public sealed class BuffItemResponse : IMessage<BuffItemResponse>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (buffItemInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)BuffItemInfo);
 		}
 		if (RoleId != 0)
 		{
 			output.WriteRawTag((byte)104);
 			output.WriteInt32(RoleId);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,7 +269,10 @@ public sealed class BuffItemResponse : IMessage<BuffItemResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 66u:
 				if (buffItemInfo_ == null)
 				{
 					BuffItemInfo = new BuffItem();
@@ -278,9 +281,6 @@ public sealed class BuffItemResponse : IMessage<BuffItemResponse>, IMessage, IEq
 				break;
 			case 104u:
 				RoleId = input.ReadInt32();
-				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

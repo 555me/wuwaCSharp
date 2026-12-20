@@ -13,9 +13,9 @@ public sealed class EntityPreloadNotify : IMessage<EntityPreloadNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PreloadEntityIdsFieldNumber = 15;
+	public const int PreloadEntityIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<long> _repeated_preloadEntityIds_codec = FieldCodec.ForInt64(122u);
+	private static readonly FieldCodec<long> _repeated_preloadEntityIds_codec = FieldCodec.ForInt64(66u);
 
 	private readonly RepeatedField<long> preloadEntityIds_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class EntityPreloadNotify : IMessage<EntityPreloadNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120 && num != 122)
+			if (num != 64 && num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

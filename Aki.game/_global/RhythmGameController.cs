@@ -225,7 +225,7 @@ public class RhythmGameController : UiControllerBase
 				Awaiter<bool[]> val;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "LoadRhythmGameSceneItemAsync", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "LoadRhythmGameSceneItemAsync", default(ReadOnlySpan<(string, object)>));
 					val = UniTask.WhenAll<bool>((IEnumerable<UniTask<bool>>)new List<UniTask<bool>>
 					{
 						rhythmGameController.LoadShipActorAsync(),
@@ -400,7 +400,7 @@ public class RhythmGameController : UiControllerBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "StartRhythmGame", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "StartRhythmGame", default(ReadOnlySpan<(string, object)>));
 					Nullable config = ConfigRhythmShipLevelById.GetConfig(RhythmShipModel.Instance.RhythmShipLevelId, true);
 					object musicEvent;
 					if (!config.HasValue)
@@ -702,27 +702,27 @@ public class RhythmGameController : UiControllerBase
 		//IL_0306: Expected Obj, but got Unknown
 		//IL_0320: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0325: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----[StartRhythmGameInternal]----", default(ReadOnlySpan<(string, object)>));
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----InitTimerSystem----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----[StartRhythmGameInternal]----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----InitTimerSystem----", default(ReadOnlySpan<(string, object)>));
 		InitTimerSystem();
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----InitializeRhythmGameShipController----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----InitializeRhythmGameShipController----", default(ReadOnlySpan<(string, object)>));
 		if (ShipActor != null)
 		{
 			RhythmGameShipController.Instance.Initialize(ShipActor);
 		}
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----FindSplineEntity----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----FindSplineEntity----", default(ReadOnlySpan<(string, object)>));
 		SplineActor = ActorSystem.Instance.Get(TsGameSplineActor.StaticClass(), MathUtils.Instance.DefaultTransformDouble, (AActor)null, true) as TsGameSplineActor;
 		SplineComp = GameSplineUtils.InitGameSplineBySplineEntity(229800000, SplineActor);
 		RhythmGameModel.Instance.CurSplineComponent = SplineComp;
 		Vector splineLocation = RhythmGameModel.Instance.SplineLocation;
 		FVectorDouble val = ((AActor)SplineActor).D_K2_GetActorLocation();
 		splineLocation.FromUeVector(ref val);
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----FindRhythmGameManagerActor----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----FindRhythmGameManagerActor----", default(ReadOnlySpan<(string, object)>));
 		UWorldSubsystem subsystem = UKuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem((UObject)(object)GlobalData.World, TSubclassOf<UWorldSubsystem>.op_Implicit(UKuroRhythmGameManager.StaticClass()));
 		RhythmGameManager = (UKuroRhythmGameManager?)(object)((subsystem is UKuroRhythmGameManager) ? subsystem : null);
 		FKuroRhythmGameConfig config = RhythmGameModel.Instance.RhythmGameConfig.Config;
 		config.GlobalTimeOffset += (float)(RhythmShipModel.Instance.LocalCalibrationValue / 1000);
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----StartRhythmGame----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----StartRhythmGame----", default(ReadOnlySpan<(string, object)>));
 		TArray<FKuroRhythmSkillEffectParam> rhythmGameSkillEffectParam = RhythmGameUtil.GetRhythmGameSkillEffectParam(roleId);
 		UKuroRhythmGameManager? rhythmGameManager = RhythmGameManager;
 		if (rhythmGameManager != null)
@@ -738,7 +738,7 @@ public class RhythmGameController : UiControllerBase
 		{
 			rhythmGameManager2.SetShipMovementSpeed(RhythmGameModel.Instance.GetCurrentSpeedLevelConfig().Speed);
 		}
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----LoadMusicGameConfig----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----LoadMusicGameConfig----", default(ReadOnlySpan<(string, object)>));
 		Nullable config3 = ConfigRhythmSubLevelById.GetConfig(RhythmShipModel.Instance.RhythmShipSubLevelId, true);
 		int num;
 		RhythmSubLevel valueOrDefault;
@@ -803,8 +803,8 @@ public class RhythmGameController : UiControllerBase
 			rhythmGameManager3.ParseChartDataFromJson((string)obj2, ref rhythmGameData);
 		}
 		RhythmGameData = rhythmGameData;
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----StartRhythmGame End----", default(ReadOnlySpan<(string, object)>));
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "----AddGameEvent----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----StartRhythmGame End----", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "----AddGameEvent----", default(ReadOnlySpan<(string, object)>));
 		UKuroRhythmGameManager? rhythmGameManager4 = RhythmGameManager;
 		if (rhythmGameManager4 != null)
 		{
@@ -960,13 +960,13 @@ public class RhythmGameController : UiControllerBase
 		int? sourcePlayPositionWithExtrapolation = AudioSystem.Instance.GetSourcePlayPositionWithExtrapolation(MusicEventHandle, true);
 		if (!sourcePlayPositionWithExtrapolation.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)325, (ELogAuthor)32, "audioTime is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)328, (ELogAuthor)32, "audioTime is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		float num2 = (float)sourcePlayPositionWithExtrapolation.Value - num;
 		if (Math.Abs(num2) > 500f)
 		{
-			Log.Instance.Error((ELogModule)325, (ELogAuthor)32, "GetOffsetFromMusic Offset too large", new ReadOnlySpan<(string, object)>(("Offset", (object)num2)));
+			Log.Instance.Error((ELogModule)328, (ELogAuthor)32, "GetOffsetFromMusic Offset too large", new ReadOnlySpan<(string, object)>(("Offset", (object)num2)));
 			CachedTimeOffset = 0f;
 			IsAccumulatingTimeOffset = false;
 			UKuroRhythmGameManager? rhythmGameManager = RhythmGameManager;
@@ -981,7 +981,7 @@ public class RhythmGameController : UiControllerBase
 		buffer[0] = ("GameMusicTime", num);
 		buffer[1] = ("AudioTime", sourcePlayPositionWithExtrapolation.Value);
 		buffer[2] = ("Offset", num2);
-		instance.Info((ELogModule)325, (ELogAuthor)32, "MusicSyncBeat", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)328, (ELogAuthor)32, "MusicSyncBeat", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public UKuroRhythmGameShipController? GetRhythmGameShipController()
@@ -1040,7 +1040,7 @@ public class RhythmGameController : UiControllerBase
 		//IL_004b: Expected I4, but got Unknown
 		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0136: Invalid comparison between Unknown and I4
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "OnGameEvent", new ReadOnlySpan<(string, object)>(("event", (object)eventType)));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "OnGameEvent", new ReadOnlySpan<(string, object)>(("event", (object)eventType)));
 		switch (eventType - 1)
 		{
 		case 2:
@@ -1054,7 +1054,7 @@ public class RhythmGameController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("GuideId length", GuideIds.Length);
 			buffer[1] = ("CurrentGuideId", CurrentGuideId);
-			instance.Info((ELogModule)325, (ELogAuthor)32, "OnGameEvent out of range", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)328, (ELogAuthor)32, "OnGameEvent out of range", (ReadOnlySpan<(string, object)>)buffer);
 			break;
 		}
 		case 4:
@@ -1119,7 +1119,7 @@ public class RhythmGameController : UiControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "PlayMusic", new ReadOnlySpan<(string, object)>(("curLevelConfig.Music", (object)MusicEvent)));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "PlayMusic", new ReadOnlySpan<(string, object)>(("curLevelConfig.Music", (object)MusicEvent)));
 		MusicEventHandle = AudioSystem.Instance.PostEvent(MusicEvent, (AActor)null, (Nullable)new PostEventArgs
 		{
 			CallbackMask = (ECallbackMask)128,
@@ -1310,7 +1310,7 @@ public class RhythmGameController : UiControllerBase
 		buffer[0] = ("noteIndex", noteIndex);
 		buffer[1] = ("noteType", noteType);
 		buffer[2] = ("result", result);
-		instance.Info((ELogModule)325, (ELogAuthor)32, "OnNoteResult: ", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)328, (ELogAuthor)32, "OnNoteResult: ", (ReadOnlySpan<(string, object)>)buffer);
 		EventSystem instance2 = EventSystem.Instance;
 		Nullable p = result;
 		UKuroRhythmGameManager? rhythmGameManager = RhythmGameManager;
@@ -1400,7 +1400,7 @@ public class RhythmGameController : UiControllerBase
 	{
 		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "OnFeverStateChanged", new ReadOnlySpan<(string, object)>(("bFeverActive", (object)bFeverActive)));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "OnFeverStateChanged", new ReadOnlySpan<(string, object)>(("bFeverActive", (object)bFeverActive)));
 		EventSystem.Instance.Emit(EEventName.OnRhythmGameFeverModeChanged, bFeverActive);
 		if (bFeverActive)
 		{
@@ -1430,7 +1430,7 @@ public class RhythmGameController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("newLevel", newLevel - 1);
 		buffer[1] = ("oldLevel", oldLevel - 1);
-		instance.Info((ELogModule)325, (ELogAuthor)32, "OnHiddenScoreLevelChanged: ", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)328, (ELogAuthor)32, "OnHiddenScoreLevelChanged: ", (ReadOnlySpan<(string, object)>)buffer);
 		RhythmGameModel.Instance.CurSpeedLevelConfigIndex = newLevel - 1;
 		if (newLevel > oldLevel)
 		{
@@ -1448,7 +1448,7 @@ public class RhythmGameController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("newScore", newScore);
 		buffer[1] = ("oldScore", oldScore);
-		instance.Info((ELogModule)325, (ELogAuthor)32, "OnFeverScoreChanged: ", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)328, (ELogAuthor)32, "OnFeverScoreChanged: ", (ReadOnlySpan<(string, object)>)buffer);
 		EventSystem.Instance.Emit(EEventName.OnRhythmGameFeverScoreChanged, newScore, oldScore);
 	}
 
@@ -1484,7 +1484,7 @@ public class RhythmGameController : UiControllerBase
 		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0301: Unknown result type (might be due to invalid IL or missing references)
 		//IL_030b: Expected I4, but got Unknown
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "OnAllNotesFinished", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "OnAllNotesFinished", default(ReadOnlySpan<(string, object)>));
 		if (FeverLoopEventHandle != 0)
 		{
 			AudioSystem.Instance.ExecuteAction(FeverLoopEventHandle, (EAudioActionType)0, (Nullable)null);
@@ -1594,19 +1594,19 @@ public class RhythmGameController : UiControllerBase
 
 	private void OnTunnelFlickSwitch(bool bToLeft)
 	{
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "OnTunnelFlickSwitch", new ReadOnlySpan<(string, object)>(("bToLeft", (object)bToLeft)));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "OnTunnelFlickSwitch", new ReadOnlySpan<(string, object)>(("bToLeft", (object)bToLeft)));
 		RhythmGameShipController.Instance.TriggerRollAnim(bToLeft);
 	}
 
 	private void OnLineHitTrigger()
 	{
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "OnLineHitTrigger", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "OnLineHitTrigger", default(ReadOnlySpan<(string, object)>));
 		RhythmGameShipController.Instance.TriggerLineHit();
 	}
 
 	private void OnJumpEvent(float beatDurationMs)
 	{
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)32, "OnJumpEvent", new ReadOnlySpan<(string, object)>(("beatDurationMs", (object)beatDurationMs)));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)32, "OnJumpEvent", new ReadOnlySpan<(string, object)>(("beatDurationMs", (object)beatDurationMs)));
 		RhythmGameShipController.Instance.TriggerJumpAnim();
 	}
 
@@ -1616,7 +1616,7 @@ public class RhythmGameController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("newTrackIndex", newTrackIndex);
 		buffer[1] = ("oldTrackIndex", oldTrackIndex);
-		instance.Info((ELogModule)325, (ELogAuthor)32, "OnTrackSwitched", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)328, (ELogAuthor)32, "OnTrackSwitched", (ReadOnlySpan<(string, object)>)buffer);
 		RhythmGameShipController.Instance.TriggerTranslationAnim(newTrackIndex < oldTrackIndex);
 	}
 
@@ -1626,7 +1626,7 @@ public class RhythmGameController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("newHoldScore", newHoldScore);
 		buffer[1] = ("oldHoldScore", oldHoldScore);
-		instance.Info((ELogModule)325, (ELogAuthor)32, "OnHoldScoreUpdated", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)328, (ELogAuthor)32, "OnHoldScoreUpdated", (ReadOnlySpan<(string, object)>)buffer);
 		EventSystem instance2 = EventSystem.Instance;
 		UKuroRhythmGameManager? rhythmGameManager = RhythmGameManager;
 		instance2.Emit<Nullable, FKuroRhythmGameStatistics>(EEventName.OnRhythmGameNoteResultUpdate, null, (rhythmGameManager != null) ? rhythmGameManager.Statistics : null);
@@ -1675,7 +1675,7 @@ public class RhythmGameController : UiControllerBase
 		buffer[0] = ("worldPosition", worldPosition);
 		buffer[1] = ("rotation", rotation);
 		buffer[2] = ("effectPath", readOnlyList3);
-		instance.Info((ELogModule)325, (ELogAuthor)32, "PlayHitResultEffect", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)328, (ELogAuthor)32, "PlayHitResultEffect", (ReadOnlySpan<(string, object)>)buffer);
 		FTransformDouble value = new FTransformDouble();
 		FVectorDouble val = worldPosition ?? new FVectorDouble();
 		value.SetLocation(ref val);
@@ -1697,7 +1697,7 @@ public class RhythmGameController : UiControllerBase
 
 	private void OnAutoJudgeCountChange(int autoJudgeCount)
 	{
-		Log.Instance.Info((ELogModule)325, (ELogAuthor)59, "OnAutoJudgeCountChange", new ReadOnlySpan<(string, object)>(("autoJudgeCount", (object)autoJudgeCount)));
+		Log.Instance.Info((ELogModule)328, (ELogAuthor)59, "OnAutoJudgeCountChange", new ReadOnlySpan<(string, object)>(("autoJudgeCount", (object)autoJudgeCount)));
 		EventSystem.Instance.Emit(EEventName.OnRhythmGameAutoJudgeCountChanged, autoJudgeCount);
 	}
 

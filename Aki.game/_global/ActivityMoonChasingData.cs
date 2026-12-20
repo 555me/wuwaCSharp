@@ -28,7 +28,7 @@ public class ActivityMoonChasingData : ActivityBaseData
 		Nullable activityMoonChasingConfig = ActivityMoonChasingConfig.Instance.GetActivityMoonChasingConfig(Id);
 		if (!activityMoonChasingConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[ActivityMoonChasing] 活动配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)Id)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[ActivityMoonChasing] 活动配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)Id)));
 			return;
 		}
 		TrackMoonActivity value = activityMoonChasingConfig.Value;
@@ -131,7 +131,7 @@ public class ActivityMoonChasingData : ActivityBaseData
 		Nullable activityMoonChasingRewardConfigById = ActivityMoonChasingConfig.Instance.GetActivityMoonChasingRewardConfigById(id);
 		if (!activityMoonChasingRewardConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[ActivityMoonChasing] 活动限时奖励配置无配置", new ReadOnlySpan<(string, object)>(("RewardId", (object)id)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[ActivityMoonChasing] 活动限时奖励配置无配置", new ReadOnlySpan<(string, object)>(("RewardId", (object)id)));
 			return null;
 		}
 		TrackMoonActivityReward rewardInfoVal = activityMoonChasingRewardConfigById.Value;

@@ -59,7 +59,7 @@ public class SolarSchoolAffairsView(UiViewInfo viewInfo) : SolarSchoolHideHudVie
 		Handler = OpenParam as ISolarSchoolAffairsViewHandler;
 		if (Handler == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Affairs] 界面缺少玩法回调口，流程无法推进", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Affairs] 界面缺少玩法回调口，流程无法推进", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

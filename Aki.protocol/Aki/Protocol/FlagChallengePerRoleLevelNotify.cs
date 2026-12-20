@@ -11,11 +11,11 @@ public sealed class FlagChallengePerRoleLevelNotify : IMessage<FlagChallengePerR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int FlagChallengeRoleLevelInfoFieldNumber = 12;
+	public const int FlagChallengeRoleLevelInfoFieldNumber = 13;
 
 	private FlagChallengeRoleLevelInfo flagChallengeRoleLevelInfo_;
 
@@ -153,12 +153,12 @@ public sealed class FlagChallengePerRoleLevelNotify : IMessage<FlagChallengePerR
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
 		if (flagChallengeRoleLevelInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)FlagChallengeRoleLevelInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class FlagChallengePerRoleLevelNotify : IMessage<FlagChallengePerR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 32u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 98u:
+			case 106u:
 				if (flagChallengeRoleLevelInfo_ == null)
 				{
 					FlagChallengeRoleLevelInfo = new FlagChallengeRoleLevelInfo();

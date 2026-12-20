@@ -464,7 +464,7 @@ public class ForgingIngredientsVerticalView : UiPanelBase
 	{
 		if (itemData == null)
 		{
-			Log.Instance.Error((ELogModule)176, (ELogAuthor)50, "缺少itemData数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)179, (ELogAuthor)50, "缺少itemData数据", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;

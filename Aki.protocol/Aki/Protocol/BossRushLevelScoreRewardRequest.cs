@@ -11,7 +11,7 @@ public sealed class BossRushLevelScoreRewardRequest : IMessage<BossRushLevelScor
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BossRushActivityIdFieldNumber = 4;
+	public const int BossRushActivityIdFieldNumber = 9;
 
 	private int bossRushActivityId_;
 
@@ -153,7 +153,7 @@ public sealed class BossRushLevelScoreRewardRequest : IMessage<BossRushLevelScor
 	{
 		if (BossRushActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(BossRushActivityId);
 		}
 		if (Index != 0)
@@ -224,7 +224,7 @@ public sealed class BossRushLevelScoreRewardRequest : IMessage<BossRushLevelScor
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 72u:
 				BossRushActivityId = input.ReadInt32();
 				break;
 			case 80u:

@@ -14,7 +14,7 @@ public class LevelEventDestroySelf : LevelEventBase
 	{
 		if (!(context is TriggerContext triggerContext))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)66, "此LevelEvent只能配置在Trigger中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)66, "此LevelEvent只能配置在Trigger中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(triggerContext.TriggerEntityId.Value);

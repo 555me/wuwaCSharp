@@ -18,7 +18,7 @@ public class PhantomReplaceView : PhantomSelectView
 		RogueGainEntry rogueGainEntry = ((RoguelikeChooseData.RogueGainEntryList.Count > 0) ? RoguelikeChooseData.RogueGainEntryList[0] : null);
 		if (rogueGainEntry == null)
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)8, "当前没有选中的声骸", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)8, "当前没有选中的声骸", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RoguelikeModel.Instance.CurrentRogueGainEntry = rogueGainEntry;

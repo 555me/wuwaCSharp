@@ -21,11 +21,6 @@ public struct IActorTurnToTalkerData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorTurnToTalkerData GetRootAsIActorTurnToTalkerData(ByteBuffer _bb)
 	{
 		return GetRootAsIActorTurnToTalkerData(_bb, default);
@@ -47,53 +42,5 @@ public struct IActorTurnToTalkerData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorTurnToTalkerData> CreateIActorTurnToTalkerData(FlatBufferBuilder builder, EActorTurnToMode Type = EActorTurnToMode.Talker)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIActorTurnToTalkerData(builder);
-	}
-
-	public static void StartIActorTurnToTalkerData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorTurnToMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IActorTurnToTalkerData> EndIActorTurnToTalkerData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorTurnToTalkerData>(builder.EndTable());
-	}
-
-	public IActorTurnToTalkerDataT UnPack()
-	{
-		IActorTurnToTalkerDataT actorTurnToTalkerDataT = new IActorTurnToTalkerDataT();
-		UnPackTo(actorTurnToTalkerDataT);
-		return actorTurnToTalkerDataT;
-	}
-
-	public void UnPackTo(IActorTurnToTalkerDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IActorTurnToTalkerData> Pack(FlatBufferBuilder builder, IActorTurnToTalkerDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActorTurnToTalkerData(builder, _o.Type);
 	}
 }

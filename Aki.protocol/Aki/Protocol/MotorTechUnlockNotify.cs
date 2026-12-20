@@ -13,9 +13,9 @@ public sealed class MotorTechUnlockNotify : IMessage<MotorTechUnlockNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TechIdFieldNumber = 7;
+	public const int TechIdFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_techId_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_techId_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> techId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class MotorTechUnlockNotify : IMessage<MotorTechUnlockNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56 && num != 58)
+			if (num != 40 && num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

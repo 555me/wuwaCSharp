@@ -11,7 +11,7 @@ public sealed class DirectTrainInfoNotify : IMessage<DirectTrainInfoNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityFieldNumber = 12;
+	public const int ActivityFieldNumber = 11;
 
 	private ActivityData activity_;
 
@@ -126,7 +126,7 @@ public sealed class DirectTrainInfoNotify : IMessage<DirectTrainInfoNotify>, IMe
 	{
 		if (activity_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Activity);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class DirectTrainInfoNotify : IMessage<DirectTrainInfoNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

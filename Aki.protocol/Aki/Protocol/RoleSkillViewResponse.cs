@@ -13,23 +13,23 @@ public sealed class RoleSkillViewResponse : IMessage<RoleSkillViewResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 12;
+	public const int CodeFieldNumber = 4;
 
 	private ErrorCode code_;
 
-	public const int SkillEffectListFieldNumber = 4;
+	public const int SkillEffectListFieldNumber = 6;
 
-	private static readonly FieldCodec<SkillEffect> _repeated_skillEffectList_codec = FieldCodec.ForMessage<SkillEffect>(34u, SkillEffect.Parser);
+	private static readonly FieldCodec<SkillEffect> _repeated_skillEffectList_codec = FieldCodec.ForMessage<SkillEffect>(50u, SkillEffect.Parser);
 
 	private readonly RepeatedField<SkillEffect> skillEffectList_ = new RepeatedField<SkillEffect>();
 
-	public const int PreSkillEffectListFieldNumber = 1;
+	public const int PreSkillEffectListFieldNumber = 12;
 
-	private static readonly FieldCodec<SkillEffect> _repeated_preSkillEffectList_codec = FieldCodec.ForMessage<SkillEffect>(10u, SkillEffect.Parser);
+	private static readonly FieldCodec<SkillEffect> _repeated_preSkillEffectList_codec = FieldCodec.ForMessage<SkillEffect>(98u, SkillEffect.Parser);
 
 	private readonly RepeatedField<SkillEffect> preSkillEffectList_ = new RepeatedField<SkillEffect>();
 
-	public const int IsConditionFinishFieldNumber = 3;
+	public const int IsConditionFinishFieldNumber = 13;
 
 	private bool isConditionFinish_;
 
@@ -185,17 +185,17 @@ public sealed class RoleSkillViewResponse : IMessage<RoleSkillViewResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)Code);
+		}
+		skillEffectList_.WriteTo(ref output, _repeated_skillEffectList_codec);
 		preSkillEffectList_.WriteTo(ref output, _repeated_preSkillEffectList_codec);
 		if (IsConditionFinish)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(IsConditionFinish);
-		}
-		skillEffectList_.WriteTo(ref output, _repeated_skillEffectList_codec);
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,17 +264,17 @@ public sealed class RoleSkillViewResponse : IMessage<RoleSkillViewResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				preSkillEffectList_.AddEntriesFrom(ref input, _repeated_preSkillEffectList_codec);
+			case 32u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 24u:
-				IsConditionFinish = input.ReadBool();
-				break;
-			case 34u:
+			case 50u:
 				skillEffectList_.AddEntriesFrom(ref input, _repeated_skillEffectList_codec);
 				break;
-			case 96u:
-				Code = (ErrorCode)input.ReadEnum();
+			case 98u:
+				preSkillEffectList_.AddEntriesFrom(ref input, _repeated_preSkillEffectList_codec);
+				break;
+			case 104u:
+				IsConditionFinish = input.ReadBool();
 				break;
 			}
 		}

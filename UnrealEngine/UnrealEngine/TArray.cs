@@ -8,7 +8,7 @@ using UnrealEngine.Service;
 namespace UnrealEngine;
 
 [UnrealStructLayout(16, 8, UnrealReflectionPropertyTypeCode.Array, PropertiesSize = 16)]
-public sealed class TArray<T> : UnrealProxyObject, IList<T>, ICollection<T>, IEnumerable<T>, IEnumerable, IReadOnlyList<T>, IReadOnlyCollection<T>
+public sealed class TArray<T> : TArrayBase, IList<T>, ICollection<T>, IEnumerable<T>, IEnumerable, IReadOnlyList<T>, IReadOnlyCollection<T>
 {
 	public struct Enumerator(TArray<T> Array) : IEnumerator<T>, IEnumerator, IDisposable
 	{
@@ -208,7 +208,7 @@ public sealed class TArray<T> : UnrealProxyObject, IList<T>, ICollection<T>, IEn
 	}
 
 	[MethodImpl(MethodImplOptions.AggressiveInlining)]
-	public unsafe void Clear()
+	public unsafe override void Clear()
 	{
 		_Empty(ScriptArray);
 	}
@@ -306,7 +306,7 @@ public sealed class TArray<T> : UnrealProxyObject, IList<T>, ICollection<T>, IEn
 		}
 	}
 
-	public override void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
+	public override void CopyTo(nint DestPtr)
 	{
 		TArrayExtensions.CopyTo(this, DestPtr);
 	}

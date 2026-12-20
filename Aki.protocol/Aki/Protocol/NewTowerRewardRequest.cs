@@ -13,9 +13,9 @@ public sealed class NewTowerRewardRequest : IMessage<NewTowerRewardRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexsFieldNumber = 8;
+	public const int IndexsFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_indexs_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_indexs_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> indexs_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class NewTowerRewardRequest : IMessage<NewTowerRewardRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64 && num != 66)
+			if (num != 40 && num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

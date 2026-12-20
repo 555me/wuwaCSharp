@@ -22,7 +22,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomItem> configList = ConfigPhantomItemAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象道具配置列表失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象道具配置列表失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -33,7 +33,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigPhantomItemByItemId.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象道具配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象道具配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config.Value;
 	}
@@ -53,7 +53,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomSkill> configList = ConfigPhantomSkillByPhantomSkillId.GetConfigList(skillId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象技能配置列表失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象技能配置列表失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 		}
 		return configList;
 	}
@@ -123,7 +123,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomSkill> configList = ConfigPhantomSkillByPhantomSkillId.GetConfigList(skillId, true);
 		if (configList == null || configList.Count == 0)
 		{
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)28, "获取幻象技能配置失败, 请检查配置表, 也可能是探索技能", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)28, "获取幻象技能配置失败, 请检查配置表, 也可能是探索技能", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 			return null;
 		}
 		return configList[0];
@@ -139,7 +139,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomRarity> configList = ConfigPhantomRarityAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)76, "获取幻象洗炼材料配置失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)76, "获取幻象洗炼材料配置失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -149,7 +149,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomVicePolishConfig> configList = ConfigPhantomVicePolishConfigAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)76, "获取幻象辅音洗炼材料配置失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)76, "获取幻象辅音洗炼材料配置失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -159,7 +159,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigPhantomQualityByQuality.GetConfig(itemQuality, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象品质配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)itemQuality)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象品质配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)itemQuality)));
 		}
 		return config;
 	}
@@ -169,7 +169,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigPhantomMainPropertyById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象主属性配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象主属性配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -179,7 +179,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomMainProperty> configList = ConfigPhantomMainPropertyByRandGroupId.GetConfigList(randGroupId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)76, "获取幻象主属性方案组失败, 请检查配表", new ReadOnlySpan<(string, object)>(("id", (object)randGroupId)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)76, "获取幻象主属性方案组失败, 请检查配表", new ReadOnlySpan<(string, object)>(("id", (object)randGroupId)));
 			return null;
 		}
 		return configList;
@@ -191,7 +191,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigPhantomMainPropItemById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象主属性配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象主属性配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config.Value;
 	}
@@ -202,7 +202,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigPhantomSubPropertyById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象属性配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象属性配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config.Value;
 	}
@@ -212,7 +212,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomFetter> configList = ConfigPhantomFetterAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象羁绊配置列表失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象羁绊配置列表失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -222,7 +222,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomFetterGroup> configList = ConfigPhantomFetterGroupAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象羁绊配置列表失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象羁绊配置列表失败, 请检查配置表", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -233,7 +233,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigPhantomFetterById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象羁绊配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象羁绊配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config.Value;
 	}
@@ -249,7 +249,7 @@ public class PhantomBattleConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("groupId", groupId);
 			buffer[1] = ("level", level);
-			instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象升级消耗配置失败, 请检查配置表", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象升级消耗配置失败, 请检查配置表", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		PhantomLevel value = config.Value;
 		return value.Exp;
@@ -260,7 +260,7 @@ public class PhantomBattleConfig : ConfigBase
 		IReadOnlyList<PhantomLevel> configList = ConfigPhantomLevelByGroupId.GetConfigList(groupId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象升级消耗配置列表失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象升级消耗配置列表失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
 		}
 		return configList;
 	}
@@ -271,7 +271,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigItemInfoById.GetConfig(itemId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取道具配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取道具配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 		}
 		return config.Value;
 	}
@@ -282,7 +282,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigPhantomExpItemByItemId.GetConfig(itemId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象经验道具配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象经验道具配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 		}
 		return config.Value;
 	}
@@ -308,7 +308,7 @@ public class PhantomBattleConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("growthId", growthId);
 			buffer[1] = ("level", level);
-			instance.Error((ELogModule)59, (ELogAuthor)28, "获取幻象成长曲线值配置失败, 请检查配置表", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)61, (ELogAuthor)28, "获取幻象成长曲线值配置失败, 请检查配置表", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		PhantomGrowth value = config.Value;
 		return value.Value;
@@ -332,7 +332,7 @@ public class PhantomBattleConfig : ConfigBase
 		Nullable config = ConfigTrialPhantomPropItemById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)28, "获取configTrialPhantomPropItemById, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "获取configTrialPhantomPropItemById, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		TrialPhantomPropItem value = config.Value;
 		return value.Prop.Value;

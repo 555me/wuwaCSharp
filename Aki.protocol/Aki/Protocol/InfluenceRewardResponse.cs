@@ -13,21 +13,21 @@ public sealed class InfluenceRewardResponse : IMessage<InfluenceRewardResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 10;
+	public const int CodeFieldNumber = 12;
 
 	private ErrorCode code_;
 
-	public const int InfluenceIdFieldNumber = 7;
+	public const int InfluenceIdFieldNumber = 8;
 
 	private int influenceId_;
 
-	public const int RewardIndexFieldNumber = 2;
+	public const int RewardIndexFieldNumber = 3;
 
 	private int rewardIndex_;
 
-	public const int RewardItemsFieldNumber = 5;
+	public const int RewardItemsFieldNumber = 13;
 
-	private static readonly Codec<int, int> _map_rewardItems_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 42u);
+	private static readonly Codec<int, int> _map_rewardItems_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
 
 	private readonly MapField<int, int> rewardItems_ = new MapField<int, int>();
 
@@ -198,20 +198,20 @@ public sealed class InfluenceRewardResponse : IMessage<InfluenceRewardResponse>,
 	{
 		if (RewardIndex != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RewardIndex);
 		}
-		rewardItems_.WriteTo(ref output, _map_rewardItems_codec);
 		if (InfluenceId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(InfluenceId);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)Code);
 		}
+		rewardItems_.WriteTo(ref output, _map_rewardItems_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class InfluenceRewardResponse : IMessage<InfluenceRewardResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				RewardIndex = input.ReadInt32();
 				break;
-			case 42u:
-				rewardItems_.AddEntriesFrom(ref input, _map_rewardItems_codec);
-				break;
-			case 56u:
+			case 64u:
 				InfluenceId = input.ReadInt32();
 				break;
-			case 80u:
+			case 96u:
 				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
+				rewardItems_.AddEntriesFrom(ref input, _map_rewardItems_codec);
 				break;
 			}
 		}

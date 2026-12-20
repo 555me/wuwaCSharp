@@ -47,7 +47,7 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__31 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -104,7 +104,7 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__31>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__33>(ref val2, ref this);
 						return;
 					}
 				}
@@ -164,6 +164,10 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			this.SetStateMachine(stateMachine);
 		}
 	}
+
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
+
+	private bool IsModelActive;
 
 	private MotorcycleDiySkinTogItem? NormalSkinTogItem;
 
@@ -246,31 +250,45 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		BtnBindInfo = new List<(int, Delegate)> { (13, new Action(OnBtnBackClick)) };
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__31))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__33))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__31 obj = default;
+		_003COnBeforeStartAsync_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	protected override void OnHandleLoadScene()
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
 	{
-		MotorcycleUiModelUtil.Instance.CreateMotor();
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+		}
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		ClearCloseRotationRollbackTimer();
+		IsModelActive = false;
+		HasAutoRotateLocationCache = false;
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
+		ControlRotateComponent = null;
 	}
 
 	protected override void OnBeforeShow()
 	{
-		MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(isEnabled: true);
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+		IsModelActive = true;
+		MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(VehicleSkeletalHandle, isEnabled: true);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
 		InitModelInputData();
-		MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(CurSkinId, (UiModelBase _) =>
+		MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(VehicleSkeletalHandle, CurSkinId, (UiModelBase _) =>
 		{
 			RefreshAutoRotateParam();
 		});
@@ -285,32 +303,26 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		CaptureInitialMotorRotation();
 		ControlRotateComponent?.Deactivate();
 		RefreshAutoRotateParam();
-		MotorcycleUiModelUtil.Instance.SetAutoRotate(isAutoRotate: true);
+		MotorcycleUiModelUtil.Instance.SetAutoRotate(VehicleSkeletalHandle, isAutoRotate: true);
 	}
 
 	protected override void OnBeforeHide()
 	{
 		ResetAutoRotateLocation();
-		if (!IsClosingWithRotate)
-		{
-			ClearCloseRotationRollbackTimer();
-			MotorcycleUiModelUtil.Instance.SetAutoRotate(isAutoRotate: false);
-			MotorcycleUiModelUtil.Instance.ShowMotor(isShow: false);
-			MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(isEnabled: false);
-			ControlRotateComponent?.Deactivate();
-		}
+		ClearCloseRotationRollbackTimer();
+		IsClosingWithRotate = false;
+		MotorcycleUiModelUtil.Instance.SetAutoRotate(VehicleSkeletalHandle, isAutoRotate: false);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: false);
+		MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(VehicleSkeletalHandle, isEnabled: false);
+		ControlRotateComponent?.Deactivate();
+		IsModelActive = false;
 	}
 
 	protected override void OnHandleReleaseScene()
 	{
 		ClearCloseRotationRollbackTimer();
-		ResetAutoRotateLocation();
-		if (IsClosingWithRotate)
-		{
-			IsClosingWithRotate = false;
-			ControlRotateComponent?.Deactivate();
-		}
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
+		IsClosingWithRotate = false;
+		HasAutoRotateLocationCache = false;
 	}
 
 	private void CaptureInitialMotorRotation()
@@ -328,12 +340,16 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private AActor? GetMotorActor()
 	{
-		return (MotorcycleUiModelUtil.Instance.GetMotorModel()?.CheckGetComponent<UiModelActorComponent>())?.Actor;
+		if (!IsModelActive)
+		{
+			return null;
+		}
+		return (MotorcycleUiModelUtil.Instance.GetMotorModel(VehicleSkeletalHandle)?.CheckGetComponent<UiModelActorComponent>())?.Actor;
 	}
 
 	private void InitModelInputData()
 	{
-		UiModelBase motorModel = MotorcycleUiModelUtil.Instance.GetMotorModel();
+		UiModelBase motorModel = MotorcycleUiModelUtil.Instance.GetMotorModel(VehicleSkeletalHandle);
 		UiModelControlRotateComponent uiModelControlRotateComponent = motorModel?.CheckGetComponent<UiModelControlRotateComponent>();
 		if (uiModelControlRotateComponent == null)
 		{
@@ -362,23 +378,26 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void RefreshAutoRotateParam()
 	{
-		SetAutoRotateCenterCase(AutoRotateCenterCase);
-		MotorcycleUiModelUtil.Instance.InitAutoRotateParam(AutoRotateDuration);
+		if (!IsDestroyOrDestroying && IsModelActive && !IsClosingWithRotate)
+		{
+			SetAutoRotateCenterCase(AutoRotateCenterCase);
+			MotorcycleUiModelUtil.Instance.InitAutoRotateParam(VehicleSkeletalHandle, AutoRotateDuration);
+		}
 	}
 
 	private void SetAutoRotateCenterCase(string centerCase)
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
 		ResetAutoRotateLocation();
-		UiModelActorComponent? uiModelActorComponent = MotorcycleUiModelUtil.Instance.GetMotorModel()?.CheckGetComponent<UiModelActorComponent>();
+		UiModelActorComponent? uiModelActorComponent = MotorcycleUiModelUtil.Instance.GetMotorModel(VehicleSkeletalHandle)?.CheckGetComponent<UiModelActorComponent>();
 		AActor val = uiModelActorComponent?.Actor;
 		USkeletalMeshComponent val2 = uiModelActorComponent?.MainMeshComponent;
 		Nullable dynamicFName = FNameUtil.GetDynamicFName(centerCase);
@@ -404,13 +423,13 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void ResetAutoRotateLocation()
 	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-		if (!HasAutoRotateLocationCache)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsModelActive || !HasAutoRotateLocationCache)
 		{
 			return;
 		}
-		UiModelActorComponent? uiModelActorComponent = MotorcycleUiModelUtil.Instance.GetMotorModel()?.CheckGetComponent<UiModelActorComponent>();
+		UiModelActorComponent? uiModelActorComponent = MotorcycleUiModelUtil.Instance.GetMotorModel(VehicleSkeletalHandle)?.CheckGetComponent<UiModelActorComponent>();
 		if (uiModelActorComponent != null)
 		{
 			AActor? actor = uiModelActorComponent.Actor;
@@ -542,23 +561,27 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void TryCloseWithRotationRollback()
 	{
-		if (!IsClosingWithRotate)
+		if (IsClosingWithRotate)
 		{
-			IsClosingWithRotate = true;
-			MotorcycleUiModelUtil.Instance.SetAutoRotate(isAutoRotate: false);
-			MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(isEnabled: false);
-			ControlRotateComponent?.Deactivate();
-			ResetAutoRotateLocation();
-			if (!StartCloseRotationRollback())
-			{
-				IsClosingWithRotate = false;
-			}
-			int equippedSkinId = MotorcycleDiyModel.Instance.GetEquippedSkinId();
-			MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(equippedSkinId, (UiModelBase _) =>
+			return;
+		}
+		IsClosingWithRotate = true;
+		MotorcycleUiModelUtil.Instance.SetAutoRotate(VehicleSkeletalHandle, isAutoRotate: false);
+		MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(VehicleSkeletalHandle, isEnabled: false);
+		ControlRotateComponent?.Deactivate();
+		ResetAutoRotateLocation();
+		if (!StartCloseRotationRollback())
+		{
+			IsClosingWithRotate = false;
+		}
+		int equippedSkinId = MotorcycleDiyModel.Instance.GetEquippedSkinId();
+		MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(VehicleSkeletalHandle, equippedSkinId, (UiModelBase _) =>
+		{
+			if (IsModelActive && !IsDestroyOrDestroying)
 			{
 				CloseMe();
-			});
-		}
+			}
+		});
 	}
 
 	private void OnCloseRotationRollbackDone()
@@ -626,7 +649,7 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		if (!IsClosingWithRotate)
 		{
-			MotorcycleUiModelUtil.Instance.SetAutoRotate(isAutoRotate: false);
+			MotorcycleUiModelUtil.Instance.SetAutoRotate(VehicleSkeletalHandle, isAutoRotate: false);
 			ControlRotateComponent?.ResumeFromCurrentActorRotation();
 		}
 	}
@@ -636,7 +659,7 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		if (!IsClosingWithRotate)
 		{
 			ControlRotateComponent?.Deactivate();
-			MotorcycleUiModelUtil.Instance.SetAutoRotate(isAutoRotate: true);
+			MotorcycleUiModelUtil.Instance.SetAutoRotate(VehicleSkeletalHandle, isAutoRotate: true);
 		}
 	}
 
@@ -660,6 +683,7 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				string localTextNew = ConfigMultiTextLang.GetLocalTextNew(value.Name, (string)null);
 				ScrollingTipsController.Instance.ShowTipsByTextId("MotorSkin_Tips01", localTextNew);
 			}
+			MotorcycleDiyController.Instance.CloseDiyRootViewIfSkinNotEditable();
 		});
 	}
 
@@ -679,7 +703,7 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		CustomizeLayout?.RefreshByData(NormalCustomizeDataList);
 		CurSkinId = skinId;
 		ResetAutoRotateLocation();
-		MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(skinId, (UiModelBase _) =>
+		MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(VehicleSkeletalHandle, skinId, (UiModelBase _) =>
 		{
 			RefreshAutoRotateParam();
 		});
@@ -692,7 +716,7 @@ public class MotorcycleDiySkinView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		CustomizeLayout?.RefreshByData(BuyCustomizeDataList);
 		CurSkinId = skinId;
 		ResetAutoRotateLocation();
-		MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(skinId, (UiModelBase _) =>
+		MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(VehicleSkeletalHandle, skinId, (UiModelBase _) =>
 		{
 			RefreshAutoRotateParam();
 		});

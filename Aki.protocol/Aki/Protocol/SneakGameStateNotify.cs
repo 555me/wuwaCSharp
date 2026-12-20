@@ -13,17 +13,17 @@ public sealed class SneakGameStateNotify : IMessage<SneakGameStateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SneakIdFieldNumber = 1;
+	public const int SneakIdFieldNumber = 14;
 
 	private int sneakId_;
 
-	public const int StateFieldNumber = 13;
+	public const int StateFieldNumber = 4;
 
 	private SneakState state_;
 
-	public const int EntityIdsFieldNumber = 9;
+	public const int EntityIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(74u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(98u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
@@ -169,16 +169,16 @@ public sealed class SneakGameStateNotify : IMessage<SneakGameStateNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SneakId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SneakId);
-		}
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (State != SneakState.Open)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)State);
+		}
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
+		if (SneakId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(SneakId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,15 +245,15 @@ public sealed class SneakGameStateNotify : IMessage<SneakGameStateNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SneakId = input.ReadInt32();
+			case 32u:
+				State = (SneakState)input.ReadEnum();
 				break;
-			case 72u:
-			case 74u:
+			case 96u:
+			case 98u:
 				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
-			case 104u:
-				State = (SneakState)input.ReadEnum();
+			case 112u:
+				SneakId = input.ReadInt32();
 				break;
 			}
 		}

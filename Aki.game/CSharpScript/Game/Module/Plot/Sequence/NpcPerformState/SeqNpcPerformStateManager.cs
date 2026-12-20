@@ -79,7 +79,7 @@ public class SeqNpcPerformStateManager : Singleton
 		EnsureInit();
 		if (!RestoreHandlerMap.TryGetValue(relation.RelationType, out SeqNpcPerformStateHandler value))
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[SeqNpcPerformState] Restore 未注册的关系类型", new ReadOnlySpan<(string, object)>(("RelationType", (object)relation.RelationType)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[SeqNpcPerformState] Restore 未注册的关系类型", new ReadOnlySpan<(string, object)>(("RelationType", (object)relation.RelationType)));
 		}
 		else
 		{

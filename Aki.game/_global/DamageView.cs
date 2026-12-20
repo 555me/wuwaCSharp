@@ -22,7 +22,9 @@ public class DamageView : UiPanelBase
 		AnimMonsterCriticalDamage,
 		AnimBuff,
 		AnimSpecialDamage,
-		AnimSpecialCriticalDamage
+		AnimSpecialCriticalDamage,
+		TrueDamageNum,
+		AnimTrueDamage
 	}
 
 	private const float ANIM_TIME = 1200f;
@@ -45,7 +47,8 @@ public class DamageView : UiPanelBase
 		{ "Ani_MonsterCriticalDamageSequence", 8 },
 		{ "Ani_BuffSequence", 9 },
 		{ "Ani_SpecialDamage", 10 },
-		{ "Ani_SpecialCriticalDamage", 11 }
+		{ "Ani_SpecialCriticalDamage", 11 },
+		{ "Ani_TrueDamage", 13 }
 	};
 
 	private readonly Vector DamageLocation = Vector.Create();
@@ -56,7 +59,7 @@ public class DamageView : UiPanelBase
 
 	private readonly Vector2D RandomUiPosition = Vector2D.Create();
 
-	private UUIText? DamageNum;
+	private readonly UUIText?[] DamageNumList = new UUIText[2];
 
 	private UUIText? DamageText;
 
@@ -105,15 +108,18 @@ public class DamageView : UiPanelBase
 			(8, typeof(UUIItem)),
 			(9, typeof(UUIItem)),
 			(10, typeof(UUIItem)),
-			(11, typeof(UUIItem))
+			(11, typeof(UUIItem)),
+			(12, typeof(UUIText)),
+			(13, typeof(UUIItem))
 		};
 	}
 
 	protected override void OnStart()
 	{
-		DamageNum = GetText(0);
+		DamageNumList[0] = GetText(0);
+		DamageNumList[1] = GetText(12);
 		DamageText = GetText(2);
-		FontSize = DamageNum.GetSize();
+		FontSize = DamageNumList[0].GetSize();
 		TimeScale = 1f;
 		CurTimeScale = 1f;
 		if (Info.Instance.IsMobilePlatform())
@@ -122,19 +128,42 @@ public class DamageView : UiPanelBase
 		}
 	}
 
+	private UUIText? GetCurrentDamageNum()
+	{
+		int num = DamageViewData?.TextUiType ?? 0;
+		if (num < 0 || num >= DamageNumList.Length)
+		{
+			num = 0;
+		}
+		return DamageNumList[num];
+	}
+
 	public void RefreshFontSize()
 	{
+		UUIText[] damageNumList;
 		if (Info.Instance.IsMobilePlatform())
 		{
 			int num = (int)Math.Floor(FontSize * 1.5f);
-			DamageNum.SetFontSize((float)num);
+			damageNumList = DamageNumList;
+			foreach (UUIText obj in damageNumList)
+			{
+				if (obj != null)
+				{
+					obj.SetFontSize((float)num);
+				}
+			}
 			DamageText.SetFontSize((float)num);
+			return;
 		}
-		else
+		damageNumList = DamageNumList;
+		foreach (UUIText obj2 in damageNumList)
 		{
-			DamageNum.SetFontSize(FontSize);
-			DamageText.SetFontSize(FontSize);
+			if (obj2 != null)
+			{
+				obj2.SetFontSize(FontSize);
+			}
 		}
+		DamageText.SetFontSize(FontSize);
 	}
 
 	protected override bool DestroyOverride()
@@ -268,7 +297,7 @@ public class DamageView : UiPanelBase
 		}
 		RefreshDepth();
 		SetActive(visibility: true);
-		((UUIItem)DamageNum).SetAlpha(0f);
+		((UUIItem)GetCurrentDamageNum()).SetAlpha(0f);
 	}
 
 	private string FormatNumber(float num)
@@ -363,7 +392,7 @@ public class DamageView : UiPanelBase
 				TextIndex = num;
 				if (TextList.Count > num)
 				{
-					DamageNum.SetText(TextList[num], true);
+					GetCurrentDamageNum().SetText(TextList[num], true);
 				}
 			}
 		}
@@ -482,16 +511,25 @@ public class DamageView : UiPanelBase
 
 	private void RefreshTextDisplay(string damageTextString, bool bCritical, bool bCustomText)
 	{
+		UUIText currentDamageNum = GetCurrentDamageNum();
+		UUIText[] damageNumList = DamageNumList;
+		foreach (UUIText val in damageNumList)
+		{
+			if (val != null && val != currentDamageNum && ((UUIItem)val).IsUIActiveSelf())
+			{
+				((UUIItem)val).SetUIActive(false);
+			}
+		}
 		if (bCustomText)
 		{
-			SetDamageTextStyle(DamageNum, bCritical);
+			SetDamageTextStyle(currentDamageNum, bCritical);
 			if (DamageText.GetText() != damageTextString)
 			{
 				LguiUtil.Instance.SetLocalText(DamageText, damageTextString);
 			}
-			if (((UUIItem)DamageNum).IsUIActiveSelf())
+			if (((UUIItem)currentDamageNum).IsUIActiveSelf())
 			{
-				((UUIItem)DamageNum).SetUIActive(false);
+				((UUIItem)currentDamageNum).SetUIActive(false);
 			}
 			if (!((UUIItem)DamageText).IsUIActiveSelf())
 			{
@@ -500,14 +538,14 @@ public class DamageView : UiPanelBase
 		}
 		else
 		{
-			SetDamageTextStyle(DamageNum, bCritical);
-			if (DamageNum.GetText() != damageTextString)
+			SetDamageTextStyle(currentDamageNum, bCritical);
+			if (currentDamageNum.GetText() != damageTextString)
 			{
-				DamageNum.SetText(damageTextString, true);
+				currentDamageNum.SetText(damageTextString, true);
 			}
-			if (!((UUIItem)DamageNum).IsUIActiveSelf())
+			if (!((UUIItem)currentDamageNum).IsUIActiveSelf())
 			{
-				((UUIItem)DamageNum).SetUIActive(true);
+				((UUIItem)currentDamageNum).SetUIActive(true);
 			}
 			if (((UUIItem)DamageText).IsUIActiveSelf())
 			{
@@ -575,7 +613,7 @@ public class DamageView : UiPanelBase
 
 	public DamageView()
 	{
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

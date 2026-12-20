@@ -19,7 +19,7 @@ public class GuaranteeActionBlackScreenFadeOut : GuaranteeActionBase
 					return;
 				}
 			}
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)46, "保底黑幕结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)46, "保底黑幕结束", default(ReadOnlySpan<(string, object)>));
 			FadeBackgroundController.Instance.CloseFadeBackground();
 			PlotModel.Instance.IsFadeIn = false;
 			Global.CharacterCameraManager.FadeAmount = 0f;
@@ -30,11 +30,11 @@ public class GuaranteeActionBlackScreenFadeOut : GuaranteeActionBase
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)46, "执行到了保底黑幕结束,但因为不需要保底被return", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)46, "执行到了保底黑幕结束,但因为不需要保底被return", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
-	protected override void OnClear(ActionParams? @params = null, GeneralContext? instigatorContext = null)
+	protected override void OnUnregister(ActionParams? @params = null, GeneralContext? instigatorContext = null)
 	{
 		if (instigatorContext is GeneralLogicTreeContext && instigatorContext is GeneralLogicTreeContext { TreeIncId: not 0L } generalLogicTreeContext && GeneralLogicTreeModel.Instance != null)
 		{

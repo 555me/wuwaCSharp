@@ -21,11 +21,6 @@ public struct IBvbCurRound : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbCurRound GetRootAsIBvbCurRound(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbCurRound(_bb, default);
@@ -47,53 +42,5 @@ public struct IBvbCurRound : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbCurRound> CreateIBvbCurRound(FlatBufferBuilder builder, ESystemVarName Type = ESystemVarName.CommonHotFixVar)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBvbCurRound(builder);
-	}
-
-	public static void StartIBvbCurRound(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemVarName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBvbCurRound> EndIBvbCurRound(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbCurRound>(builder.EndTable());
-	}
-
-	public IBvbCurRoundT UnPack()
-	{
-		IBvbCurRoundT bvbCurRoundT = new IBvbCurRoundT();
-		UnPackTo(bvbCurRoundT);
-		return bvbCurRoundT;
-	}
-
-	public void UnPackTo(IBvbCurRoundT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBvbCurRound> Pack(FlatBufferBuilder builder, IBvbCurRoundT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbCurRound(builder, _o.Type);
 	}
 }

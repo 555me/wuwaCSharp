@@ -11,11 +11,11 @@ public sealed class ConstructTrapResponse : IMessage<ConstructTrapResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 4;
 
 	private long id_;
 
@@ -151,15 +151,15 @@ public sealed class ConstructTrapResponse : IMessage<ConstructTrapResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(Id);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class ConstructTrapResponse : IMessage<ConstructTrapResponse>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 80u:
 				Id = input.ReadInt64();
+				break;
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

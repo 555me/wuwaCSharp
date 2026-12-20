@@ -13,25 +13,25 @@ public sealed class PbUpLevelRoleResponse : IMessage<PbUpLevelRoleResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 6;
+	public const int CodeFieldNumber = 9;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 10;
+	public const int RoleIdFieldNumber = 11;
 
 	private int roleId_;
 
-	public const int ExpFieldNumber = 13;
+	public const int ExpFieldNumber = 14;
 
 	private int exp_;
 
-	public const int LevelFieldNumber = 14;
+	public const int LevelFieldNumber = 4;
 
 	private int level_;
 
-	public const int ItemMapFieldNumber = 8;
+	public const int ItemMapFieldNumber = 15;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 66u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 122u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -223,27 +223,27 @@ public sealed class PbUpLevelRoleResponse : IMessage<PbUpLevelRoleResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Level != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(Level);
+		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Code);
 		}
-		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(RoleId);
 		}
 		if (Exp != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(Exp);
 		}
-		if (Level != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(Level);
-		}
+		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -325,20 +325,20 @@ public sealed class PbUpLevelRoleResponse : IMessage<PbUpLevelRoleResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 32u:
+				Level = input.ReadInt32();
+				break;
+			case 72u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 66u:
-				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
-				break;
-			case 80u:
+			case 88u:
 				RoleId = input.ReadInt32();
 				break;
-			case 104u:
+			case 112u:
 				Exp = input.ReadInt32();
 				break;
-			case 112u:
-				Level = input.ReadInt32();
+			case 122u:
+				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
 			}
 		}

@@ -26,7 +26,7 @@ public class RoleFavorConfig : ConfigBase
 		Nullable config = ConfigFavorRoleInfoByRoleId.GetConfig(roleId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "角色档案配置表获取配置失败,RoleId = ", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "角色档案配置表获取配置失败,RoleId = ", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return config.Value;
@@ -42,7 +42,7 @@ public class RoleFavorConfig : ConfigBase
 		IReadOnlyList<FavorGoods> configList = ConfigFavorGoodsByRoleId.GetConfigList(roleId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "好感度物品配置表获取配置失败,RoleId = ", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "好感度物品配置表获取配置失败,RoleId = ", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return configList;
@@ -53,7 +53,7 @@ public class RoleFavorConfig : ConfigBase
 		IReadOnlyList<FavorStory> configList = ConfigFavorStoryByRoleId.GetConfigList(roleId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "好感度故事配置表获取配置失败,RoleId =  Order By Sort", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "好感度故事配置表获取配置失败,RoleId =  Order By Sort", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return configList;
@@ -64,7 +64,7 @@ public class RoleFavorConfig : ConfigBase
 		IReadOnlyList<FavorWord> configList = ConfigFavorWordByRoleIdAndType.GetConfigList(roleId, type, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, $"好感度语音配置表获取配置失败,RoleId = {roleId} Type = {type}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, $"好感度语音配置表获取配置失败,RoleId = {roleId} Type = {type}", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return configList;
@@ -76,7 +76,7 @@ public class RoleFavorConfig : ConfigBase
 		Nullable config = ConfigFavorTabCameraById.GetConfig((int)favorTabType, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "好感度切页镜头配置获取失败,Id = ", new ReadOnlySpan<(string, object)>(("favorTabType", (object)favorTabType)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "好感度切页镜头配置获取失败,Id = ", new ReadOnlySpan<(string, object)>(("favorTabType", (object)favorTabType)));
 			return null;
 		}
 		return config.Value;

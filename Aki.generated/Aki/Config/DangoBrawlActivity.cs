@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct DangoBrawlActivity : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? MainRoleSexChangeCache;
+	private Dictionary<int, int>? MainRoleSexChangeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -586,13 +585,7 @@ public struct DangoBrawlActivity : IFlatbufferObject
 	{
 		if (MainRoleSexChangeCache == null)
 		{
-			MainRoleSexChangeCache = MainRoleSexChangeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MainRoleSexChangeCache = MainRoleSexChangeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetMainRoleSexChangeFrozenDict()
-	{
-		EnsureMainRoleSexChangeCacheIfNeeded();
-		return MainRoleSexChangeCache;
 	}
 }

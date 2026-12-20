@@ -13,15 +13,15 @@ public sealed class CookingFormulaUpdateNotify : IMessage<CookingFormulaUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FoodFormulaInfosFieldNumber = 8;
+	public const int FoodFormulaInfosFieldNumber = 13;
 
-	private static readonly FieldCodec<SingleFoodFormulaInfo> _repeated_foodFormulaInfos_codec = FieldCodec.ForMessage<SingleFoodFormulaInfo>(66u, SingleFoodFormulaInfo.Parser);
+	private static readonly FieldCodec<SingleFoodFormulaInfo> _repeated_foodFormulaInfos_codec = FieldCodec.ForMessage<SingleFoodFormulaInfo>(106u, SingleFoodFormulaInfo.Parser);
 
 	private readonly RepeatedField<SingleFoodFormulaInfo> foodFormulaInfos_ = new RepeatedField<SingleFoodFormulaInfo>();
 
-	public const int ProcessedFoodFormulaInfosFieldNumber = 2;
+	public const int ProcessedFoodFormulaInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<SingleProcessedFoodFormulaInfo> _repeated_processedFoodFormulaInfos_codec = FieldCodec.ForMessage<SingleProcessedFoodFormulaInfo>(18u, SingleProcessedFoodFormulaInfo.Parser);
+	private static readonly FieldCodec<SingleProcessedFoodFormulaInfo> _repeated_processedFoodFormulaInfos_codec = FieldCodec.ForMessage<SingleProcessedFoodFormulaInfo>(74u, SingleProcessedFoodFormulaInfo.Parser);
 
 	private readonly RepeatedField<SingleProcessedFoodFormulaInfo> processedFoodFormulaInfos_ = new RepeatedField<SingleProcessedFoodFormulaInfo>();
 
@@ -184,10 +184,10 @@ public sealed class CookingFormulaUpdateNotify : IMessage<CookingFormulaUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 74u:
 				processedFoodFormulaInfos_.AddEntriesFrom(ref input, _repeated_processedFoodFormulaInfos_codec);
 				break;
-			case 66u:
+			case 106u:
 				foodFormulaInfos_.AddEntriesFrom(ref input, _repeated_foodFormulaInfos_codec);
 				break;
 			}

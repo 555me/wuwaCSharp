@@ -11,7 +11,7 @@ public sealed class BtCancelRangeFailWarningNotify : IMessage<BtCancelRangeFailW
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeIncIdFieldNumber = 12;
+	public const int TreeIncIdFieldNumber = 11;
 
 	private long treeIncId_;
 
@@ -126,7 +126,7 @@ public sealed class BtCancelRangeFailWarningNotify : IMessage<BtCancelRangeFailW
 	{
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BtCancelRangeFailWarningNotify : IMessage<BtCancelRangeFailW
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

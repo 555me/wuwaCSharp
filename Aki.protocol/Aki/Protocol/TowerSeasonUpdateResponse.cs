@@ -11,7 +11,7 @@ public sealed class TowerSeasonUpdateResponse : IMessage<TowerSeasonUpdateRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TowerInfoFieldNumber = 4;
+	public const int TowerInfoFieldNumber = 7;
 
 	private TowerInfo towerInfo_;
 
@@ -153,7 +153,7 @@ public sealed class TowerSeasonUpdateResponse : IMessage<TowerSeasonUpdateRespon
 	{
 		if (towerInfo_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)TowerInfo);
 		}
 		if (MaxUnlockDifficulty != 0)
@@ -229,7 +229,7 @@ public sealed class TowerSeasonUpdateResponse : IMessage<TowerSeasonUpdateRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 58u:
 				if (towerInfo_ == null)
 				{
 					TowerInfo = new TowerInfo();

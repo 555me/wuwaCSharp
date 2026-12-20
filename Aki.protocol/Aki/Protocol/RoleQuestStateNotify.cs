@@ -17,29 +17,29 @@ public sealed class RoleQuestStateNotify : IMessage<RoleQuestStateNotify>, IMess
 
 	private int unlockPoint_;
 
-	public const int MaxUnlockPointFieldNumber = 6;
+	public const int MaxUnlockPointFieldNumber = 7;
 
 	private int maxUnlockPoint_;
 
-	public const int InProgressFieldNumber = 3;
+	public const int InProgressFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_inProgress_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_inProgress_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> inProgress_ = new RepeatedField<int>();
 
-	public const int UnlockFieldNumber = 1;
+	public const int UnlockFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_unlock_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_unlock_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> unlock_ = new RepeatedField<int>();
 
-	public const int OverFieldNumber = 14;
+	public const int OverFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_over_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_over_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> over_ = new RepeatedField<int>();
 
-	public const int LastAddPointTimeFieldNumber = 10;
+	public const int LastAddPointTimeFieldNumber = 8;
 
 	private long lastAddPointTime_;
 
@@ -228,8 +228,6 @@ public sealed class RoleQuestStateNotify : IMessage<RoleQuestStateNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		unlock_.WriteTo(ref output, _repeated_unlock_codec);
-		inProgress_.WriteTo(ref output, _repeated_inProgress_codec);
 		if (UnlockPoint != 0)
 		{
 			output.WriteRawTag((byte)32);
@@ -237,15 +235,17 @@ public sealed class RoleQuestStateNotify : IMessage<RoleQuestStateNotify>, IMess
 		}
 		if (MaxUnlockPoint != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(MaxUnlockPoint);
 		}
 		if (LastAddPointTime != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(LastAddPointTime);
 		}
 		over_.WriteTo(ref output, _repeated_over_codec);
+		inProgress_.WriteTo(ref output, _repeated_inProgress_codec);
+		unlock_.WriteTo(ref output, _repeated_unlock_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -323,26 +323,26 @@ public sealed class RoleQuestStateNotify : IMessage<RoleQuestStateNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
-				unlock_.AddEntriesFrom(ref input, _repeated_unlock_codec);
-				break;
-			case 24u:
-			case 26u:
-				inProgress_.AddEntriesFrom(ref input, _repeated_inProgress_codec);
-				break;
 			case 32u:
 				UnlockPoint = input.ReadInt32();
 				break;
-			case 48u:
+			case 56u:
 				MaxUnlockPoint = input.ReadInt32();
 				break;
-			case 80u:
+			case 64u:
 				LastAddPointTime = input.ReadInt64();
 				break;
-			case 112u:
-			case 114u:
+			case 72u:
+			case 74u:
 				over_.AddEntriesFrom(ref input, _repeated_over_codec);
+				break;
+			case 88u:
+			case 90u:
+				inProgress_.AddEntriesFrom(ref input, _repeated_inProgress_codec);
+				break;
+			case 104u:
+			case 106u:
+				unlock_.AddEntriesFrom(ref input, _repeated_unlock_codec);
 				break;
 			}
 		}

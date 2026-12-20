@@ -32,7 +32,7 @@ public class BreakWeaknessPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitialize_003Ed__44 : IAsyncStateMachine
+	private struct _003CInitialize_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -84,18 +84,18 @@ public class BreakWeaknessPanel : UiPanelBase
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val2;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__44>(ref val2, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__45>(ref val2, ref this);
 								return;
 							}
 							goto IL_0084;
 						}
-						val = breakWeaknessPanel.CreateByResourceIdAsync("UiItem_FightSkillDeathBoss", parentItem, usePool: true);
+						val = breakWeaknessPanel.CreateByResourceIdAsync("UiItem_FightSkillDeathBoss", parentItem);
 						val2 = val.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__44>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__45>(ref val2, ref this);
 							return;
 						}
 					}
@@ -149,7 +149,7 @@ public class BreakWeaknessPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewKeyItem_003Ed__47 : IAsyncStateMachine
+	private struct _003CNewKeyItem_003Ed__48 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -188,7 +188,7 @@ public class BreakWeaknessPanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewKeyItem_003Ed__47>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewKeyItem_003Ed__48>(ref val2, ref this);
 						return;
 					}
 				}
@@ -241,7 +241,7 @@ public class BreakWeaknessPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeHideAsync_003Ed__53 : IAsyncStateMachine
+	private struct _003COnBeforeHideAsync_003Ed__54 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -306,7 +306,7 @@ public class BreakWeaknessPanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeHideAsync_003Ed__54>(ref val, ref this);
 						return;
 					}
 				}
@@ -349,7 +349,7 @@ public class BreakWeaknessPanel : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__46 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -386,7 +386,7 @@ public class BreakWeaknessPanel : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBeforeStartAsync_003Ed__46>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBeforeStartAsync_003Ed__47>(ref val, ref this);
 						return;
 					}
 				}
@@ -474,6 +474,8 @@ public class BreakWeaknessPanel : UiPanelBase
 
 	private bool SkillAnimVisible = true;
 
+	private bool FormVisible = true;
+
 	private Nullable ButtonConfig;
 
 	private bool IsClicked;
@@ -528,19 +530,19 @@ public class BreakWeaknessPanel : UiPanelBase
 		UniTaskExtensions.Forget(Initialize(parentItem, rootItem));
 	}
 
-	[AsyncStateMachine(typeof(_003CInitialize_003Ed__44))]
+	[AsyncStateMachine(typeof(_003CInitialize_003Ed__45))]
 	public UniTask Initialize(UUIItem parentItem, UUIItem? rootItem)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitialize_003Ed__44 obj = default;
+		_003CInitialize_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.parentItem = parentItem;
 		obj.rootItem = rootItem;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitialize_003Ed__44>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitialize_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -577,31 +579,31 @@ public class BreakWeaknessPanel : UiPanelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__46))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__47))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__46 obj = default;
+		_003COnBeforeStartAsync_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewKeyItem_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CNewKeyItem_003Ed__48))]
 	private UniTask<bool> NewKeyItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewKeyItem_003Ed__47 obj = default;
+		_003CNewKeyItem_003Ed__48 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewKeyItem_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewKeyItem_003Ed__48>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -695,17 +697,17 @@ public class BreakWeaknessPanel : UiPanelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__53))]
+	[AsyncStateMachine(typeof(_003COnBeforeHideAsync_003Ed__54))]
 	protected override UniTask OnBeforeHideAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeHideAsync_003Ed__53 obj = default;
+		_003COnBeforeHideAsync_003Ed__54 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeHideAsync_003Ed__54>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -830,6 +832,15 @@ public class BreakWeaknessPanel : UiPanelBase
 			MonsterWeaknessComp = ((Entity)MonsterEntityHandle.Entity).GetComponent<MonsterWeaknessComponent>();
 			OnAdd();
 			RefreshIcon();
+		}
+	}
+
+	public void SetFormVisible(bool value)
+	{
+		if (FormVisible != value)
+		{
+			FormVisible = value;
+			RefreshVisible();
 		}
 	}
 
@@ -1086,7 +1097,7 @@ public class BreakWeaknessPanel : UiPanelBase
 		}
 		if (!IsShowOrShowing && !IsHiding)
 		{
-			if (IsLogicVisible() && ChildVisible)
+			if (IsLogicVisible() && ChildVisible && FormVisible)
 			{
 				RefreshActiveAndPosition();
 				if (IsInScreen)
@@ -1159,7 +1170,7 @@ public class BreakWeaknessPanel : UiPanelBase
 	private void RefreshVisible()
 	{
 		RefreshLogicVisible();
-		if (IsLogicVisible() && ChildVisible)
+		if (IsLogicVisible() && ChildVisible && FormVisible)
 		{
 			if (!Info.Instance.IsInTouch())
 			{

@@ -1,15 +1,18 @@
 using System.Text;
+using CSharpScript.Core.Utils.StateMachine;
 using CSharpScript.Game.Utils.CombatStateMachine;
 
 namespace CSharpScript.Game.AI.StateMachine.Task;
 
-public class AiStateMachineTask
+public class AiStateMachineTask : IAiStateMachineResource
 {
 	public AiStateMachineBase? Node;
 
 	private CombatStateMachineDefine.Fsm.Task? StateData;
 
 	public bool CanBeInterrupt;
+
+	private bool Cleared;
 
 	public virtual bool IsAsyncTask { get; set; }
 
@@ -20,6 +23,15 @@ public class AiStateMachineTask
 		Node = stateMachineNode;
 		StateData = state;
 		CanBeInterrupt = state.CanBeInterrupt;
+		if (AiStateMachineGroup.ShouldCollectAsResourceHolder(this, OnClear, typeof(AiStateMachineTask)))
+		{
+			((StateMachineCommon<AiStateMachineGroup, string>)(object)Node).Owner.RegisterResourceHolder(this);
+		}
+	}
+
+	public virtual void ReleaseResource()
+	{
+		Clear();
 	}
 
 	public bool Init()
@@ -63,9 +75,13 @@ public class AiStateMachineTask
 
 	public void Clear()
 	{
-		OnClear();
-		Node = null;
-		StateData = null;
+		if (!Cleared)
+		{
+			Cleared = true;
+			OnClear();
+			Node = null;
+			StateData = null;
+		}
 	}
 
 	protected virtual void OnClear()

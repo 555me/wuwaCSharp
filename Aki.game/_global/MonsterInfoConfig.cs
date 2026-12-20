@@ -44,7 +44,7 @@ public class MonsterInfoConfig : ConfigBase
 				value = config.Value;
 				return value.Tachine;
 			}
-			Log.Instance.Error((ELogModule)165, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
+			Log.Instance.Error((ELogModule)168, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
 			return null;
 		}
 		value = config.Value;

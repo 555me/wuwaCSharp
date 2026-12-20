@@ -66,6 +66,7 @@ public static class IQuestDefine
 		["[EQuestRegion.Region25]"] = "隐海试验场",
 		["[EQuestRegion.Region26]"] = "拉海洛",
 		["[EQuestRegion.Region27]"] = "无尽宴会",
-		["[EQuestRegion.Region28]"] = "玄方地界"
+		["[EQuestRegion.Region28]"] = "玄方地界",
+		["[EQuestRegion.Region29]"] = "新联邦"
 	};
 }

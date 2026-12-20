@@ -31,4 +31,14 @@ public class EAssemblyTipsNode
 	public const int TextContent1 = 13;
 
 	public const int ItemRoot = 14;
+
+	public const int PnlIcon = 15;
+
+	public const int PnlVehicleSelect = 16;
+
+	public const int PnlVehicleUseArea = 17;
+
+	public const int PnlMutiLayout = 18;
+
+	public const int PnlAreaTag = 19;
 }

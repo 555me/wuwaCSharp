@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct DropPackage : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? DropPreviewCache;
+	private Dictionary<int, int>? DropPreviewCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -159,13 +158,7 @@ public struct DropPackage : IFlatbufferObject
 	{
 		if (DropPreviewCache == null)
 		{
-			DropPreviewCache = DropPreviewIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DropPreviewCache = DropPreviewIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetDropPreviewFrozenDict()
-	{
-		EnsureDropPreviewCacheIfNeeded();
-		return DropPreviewCache;
 	}
 }

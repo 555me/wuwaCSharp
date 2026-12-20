@@ -66,14 +66,14 @@ public class TsAnimNotifyFootstepAudio : TsAnimNotifyBase, IUnrealUObject, IUnre
 			return false;
 		}
 		Entity? entityNoBlueprint2 = tsBaseCharacter.GetEntityNoBlueprint();
-		RoleAudioComponent roleAudioComponent = ((entityNoBlueprint2 != null) ? entityNoBlueprint2.GetComponent<RoleAudioComponent>() : null);
+		CharacterAudioComponent characterAudioComponent = ((entityNoBlueprint2 != null) ? entityNoBlueprint2.GetComponent<CharacterAudioComponent>() : null);
 		Entity? entityNoBlueprint3 = tsBaseCharacter.GetEntityNoBlueprint();
 		CharacterFootEffectComponent characterFootEffectComponent = ((entityNoBlueprint3 != null) ? entityNoBlueprint3.GetComponent<CharacterFootEffectComponent>() : null);
-		if (roleAudioComponent == null || characterFootEffectComponent == null)
+		if (characterAudioComponent == null || !characterAudioComponent.IsCharacterAudioEnabled() || characterFootEffectComponent == null)
 		{
 			return false;
 		}
-		roleAudioComponent.ChangeFootstepVariant(Variant);
+		characterAudioComponent.ChangeFootstepVariant(Variant);
 		characterFootEffectComponent.PostFootstepVoice();
 		return true;
 	}

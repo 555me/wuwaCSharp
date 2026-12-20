@@ -13,9 +13,9 @@ public sealed class UpdateEnableSystemNotify : IMessage<UpdateEnableSystemNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FuncInfoFieldNumber = 13;
+	public const int FuncInfoFieldNumber = 12;
 
-	private static readonly FieldCodec<EnableSystemFuncInfo> _repeated_funcInfo_codec = FieldCodec.ForMessage<EnableSystemFuncInfo>(106u, EnableSystemFuncInfo.Parser);
+	private static readonly FieldCodec<EnableSystemFuncInfo> _repeated_funcInfo_codec = FieldCodec.ForMessage<EnableSystemFuncInfo>(98u, EnableSystemFuncInfo.Parser);
 
 	private readonly RepeatedField<EnableSystemFuncInfo> funcInfo_ = new RepeatedField<EnableSystemFuncInfo>();
 
@@ -160,7 +160,7 @@ public sealed class UpdateEnableSystemNotify : IMessage<UpdateEnableSystemNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

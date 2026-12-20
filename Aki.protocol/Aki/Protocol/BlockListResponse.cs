@@ -13,13 +13,13 @@ public sealed class BlockListResponse : IMessage<BlockListResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BlockListFieldNumber = 2;
+	public const int BlockListFieldNumber = 3;
 
-	private static readonly FieldCodec<PlayerDetails> _repeated_blockList_codec = FieldCodec.ForMessage<PlayerDetails>(18u, PlayerDetails.Parser);
+	private static readonly FieldCodec<PlayerDetails> _repeated_blockList_codec = FieldCodec.ForMessage<PlayerDetails>(26u, PlayerDetails.Parser);
 
 	private readonly RepeatedField<PlayerDetails> blockList_ = new RepeatedField<PlayerDetails>();
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class BlockListResponse : IMessage<BlockListResponse>, IMessage, I
 		blockList_.WriteTo(ref output, _repeated_blockList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class BlockListResponse : IMessage<BlockListResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 26u:
 				blockList_.AddEntriesFrom(ref input, _repeated_blockList_codec);
 				break;
-			case 40u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

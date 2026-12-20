@@ -697,7 +697,7 @@ public class DangoBrawlMainBattlePanel : BattleChildViewPanel
 		{
 			LevelSequencePlayer = null;
 		}
-		Log.Instance.Info((ELogModule)345, (ELogAuthor)78, "[DangoBrawlMainBattlePanel] OnBeforeDestroy", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)348, (ELogAuthor)78, "[DangoBrawlMainBattlePanel] OnBeforeDestroy", default(ReadOnlySpan<(string, object)>));
 		UUIExtendToggle extendToggle = GetExtendToggle(15);
 		if (extendToggle != null)
 		{
@@ -1212,7 +1212,7 @@ public class DangoBrawlMainBattlePanel : BattleChildViewPanel
 				buffer[0] = ("source", evt.Source);
 				buffer[1] = ("uiDamageConfigId", uiDamageConfigId);
 				buffer[2] = ("targetFighterUid", evt.TargetFighterUid);
-				instance.Error((ELogModule)345, (ELogAuthor)78, "[OnDamageUiText] UI飘字缺少来源道具 UID(SourceItemUid=0)，无法定位 UIItem", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)348, (ELogAuthor)78, "[OnDamageUiText] UI飘字缺少来源道具 UID(SourceItemUid=0)，无法定位 UIItem", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -1248,7 +1248,7 @@ public class DangoBrawlMainBattlePanel : BattleChildViewPanel
 		bool flag = BackpackOpponent?.OnItemCdUpdate(itemUid, nextReadyMs) ?? false;
 		if (!num && !flag)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[OnItemCdUpdate] 未找到对应道具 UID", new ReadOnlySpan<(string, object)>(("itemUid", (object)itemUid)));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[OnItemCdUpdate] 未找到对应道具 UID", new ReadOnlySpan<(string, object)>(("itemUid", (object)itemUid)));
 		}
 	}
 
@@ -1258,7 +1258,7 @@ public class DangoBrawlMainBattlePanel : BattleChildViewPanel
 		bool flag = BackpackOpponent?.OnWeaponStop(itemUid, stopMs) ?? false;
 		if (!num && !flag)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[OnWeaponStop] 未找到对应道具 UID", new ReadOnlySpan<(string, object)>(("itemUid", (object)itemUid)));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[OnWeaponStop] 未找到对应道具 UID", new ReadOnlySpan<(string, object)>(("itemUid", (object)itemUid)));
 		}
 	}
 
@@ -1268,7 +1268,7 @@ public class DangoBrawlMainBattlePanel : BattleChildViewPanel
 		bool flag = BackpackOpponent?.OnItemEffectShow(data) ?? false;
 		if (!num && !flag)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[OnItemUIEffectShow] 未找到对应道具 UID", new ReadOnlySpan<(string, object)>(("itemUid", (object)data.ItemUId)));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[OnItemUIEffectShow] 未找到对应道具 UID", new ReadOnlySpan<(string, object)>(("itemUid", (object)data.ItemUId)));
 		}
 	}
 

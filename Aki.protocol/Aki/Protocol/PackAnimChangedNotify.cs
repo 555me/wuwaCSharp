@@ -13,9 +13,9 @@ public sealed class PackAnimChangedNotify : IMessage<PackAnimChangedNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityAnimStateFieldNumber = 1;
+	public const int EntityAnimStateFieldNumber = 8;
 
-	private static readonly FieldCodec<AnimStateChangeInfoList> _repeated_entityAnimState_codec = FieldCodec.ForMessage<AnimStateChangeInfoList>(10u, AnimStateChangeInfoList.Parser);
+	private static readonly FieldCodec<AnimStateChangeInfoList> _repeated_entityAnimState_codec = FieldCodec.ForMessage<AnimStateChangeInfoList>(66u, AnimStateChangeInfoList.Parser);
 
 	private readonly RepeatedField<AnimStateChangeInfoList> entityAnimState_ = new RepeatedField<AnimStateChangeInfoList>();
 
@@ -160,7 +160,7 @@ public sealed class PackAnimChangedNotify : IMessage<PackAnimChangedNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

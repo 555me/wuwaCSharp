@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct PinballWorldConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, float>? ComboEfficiencyBuffsCache;
+	private Dictionary<int, float>? ComboEfficiencyBuffsCache;
 
-	private FrozenDictionary<int, string>? CommonBuffIconMapCache;
+	private Dictionary<int, string>? CommonBuffIconMapCache;
 
-	private FrozenDictionary<int, int>? TipsTimeCache;
+	private Dictionary<int, int>? TipsTimeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -638,7 +637,7 @@ public struct PinballWorldConfig : IFlatbufferObject
 	{
 		if (ComboEfficiencyBuffsCache == null)
 		{
-			ComboEfficiencyBuffsCache = ComboEfficiencyBuffsIter().ToFrozenDictionary((DicIntFloat kvp) => kvp.Key, (DicIntFloat kvp) => kvp.Value);
+			ComboEfficiencyBuffsCache = ComboEfficiencyBuffsIter().ToDictionary((DicIntFloat kvp) => kvp.Key, (DicIntFloat kvp) => kvp.Value);
 		}
 	}
 
@@ -646,7 +645,7 @@ public struct PinballWorldConfig : IFlatbufferObject
 	{
 		if (CommonBuffIconMapCache == null)
 		{
-			CommonBuffIconMapCache = CommonBuffIconMapIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			CommonBuffIconMapCache = CommonBuffIconMapIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -654,25 +653,7 @@ public struct PinballWorldConfig : IFlatbufferObject
 	{
 		if (TipsTimeCache == null)
 		{
-			TipsTimeCache = TipsTimeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			TipsTimeCache = TipsTimeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, float> GetComboEfficiencyBuffsFrozenDict()
-	{
-		EnsureComboEfficiencyBuffsCacheIfNeeded();
-		return ComboEfficiencyBuffsCache;
-	}
-
-	public FrozenDictionary<int, string> GetCommonBuffIconMapFrozenDict()
-	{
-		EnsureCommonBuffIconMapCacheIfNeeded();
-		return CommonBuffIconMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetTipsTimeFrozenDict()
-	{
-		EnsureTipsTimeCacheIfNeeded();
-		return TipsTimeCache;
 	}
 }

@@ -14,7 +14,7 @@ public class MotorConfig : ConfigBase
 		IReadOnlyList<MotorLvl> configList = ConfigMotorLvlAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorLevel表无效All", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorLevel表无效All", default(ReadOnlySpan<(string, object)>));
 			return new List<MotorLvl>();
 		}
 		return configList;
@@ -25,7 +25,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigMotorLvlByLevel.GetConfig(level, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorLevel表无效Level", new ReadOnlySpan<(string, object)>(("level", (object)level)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorLevel表无效Level", new ReadOnlySpan<(string, object)>(("level", (object)level)));
 			return null;
 		}
 		return config;
@@ -36,7 +36,7 @@ public class MotorConfig : ConfigBase
 		IReadOnlyList<MotorLevelHint> configList = ConfigMotorLevelHintAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorLevelHint表无效All", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorLevelHint表无效All", default(ReadOnlySpan<(string, object)>));
 			return new List<MotorLevelHint>();
 		}
 		return configList;
@@ -47,7 +47,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigMotorTechTreeById.GetConfig(treeType, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorTechTree表无效TreeType", new ReadOnlySpan<(string, object)>(("treeType", (object)treeType)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorTechTree表无效TreeType", new ReadOnlySpan<(string, object)>(("treeType", (object)treeType)));
 			return null;
 		}
 		return config;
@@ -61,7 +61,7 @@ public class MotorConfig : ConfigBase
 		IReadOnlyList<MotorTechTree> configList = ConfigMotorTechTreeAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorTechTree表无效All", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorTechTree表无效All", default(ReadOnlySpan<(string, object)>));
 			return new int[0];
 		}
 		foreach (MotorTechTree item in configList)
@@ -77,7 +77,7 @@ public class MotorConfig : ConfigBase
 		IReadOnlyList<MotorTech> configList = ConfigMotorTechByTreeType.GetConfigList(treeType, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorTech表无效TreeType", new ReadOnlySpan<(string, object)>(("treeType", (object)treeType)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorTech表无效TreeType", new ReadOnlySpan<(string, object)>(("treeType", (object)treeType)));
 			return new List<MotorTech>();
 		}
 		return configList;
@@ -88,7 +88,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigMotorTechById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorTech表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorTech表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -99,7 +99,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigMotorTechTagById.GetConfig(tagId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorTechTag表无效Id", new ReadOnlySpan<(string, object)>(("tagId", (object)tagId)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorTechTag表无效Id", new ReadOnlySpan<(string, object)>(("tagId", (object)tagId)));
 			return null;
 		}
 		return config;
@@ -110,7 +110,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigMotorTechLvById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorTechLv表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorTechLv表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -121,7 +121,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigMotorEffectById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorEffect表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorEffect表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -132,7 +132,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigMotorTaskById.GetConfig(taskId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorTask表无效Id", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorTask表无效Id", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
 			return null;
 		}
 		return config;
@@ -143,7 +143,7 @@ public class MotorConfig : ConfigBase
 		IReadOnlyList<MotorTask> configList = ConfigMotorTaskByTreeType.GetConfigList(treeType, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorTask表无效TreeType", new ReadOnlySpan<(string, object)>(("treeType", (object)treeType)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorTask表无效TreeType", new ReadOnlySpan<(string, object)>(("treeType", (object)treeType)));
 			return new List<MotorTask>();
 		}
 		return configList;
@@ -154,7 +154,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigMotorAttrById.GetConfig(attrId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorAttr表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)attrId)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorAttr表无效Id", new ReadOnlySpan<(string, object)>(("id", (object)attrId)));
 			return null;
 		}
 		return config;
@@ -165,7 +165,7 @@ public class MotorConfig : ConfigBase
 		IReadOnlyList<MotorAttr> configList = ConfigMotorAttrAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "MotorAttr表无效All", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "MotorAttr表无效All", default(ReadOnlySpan<(string, object)>));
 			return new List<MotorAttr>();
 		}
 		return configList;
@@ -176,7 +176,7 @@ public class MotorConfig : ConfigBase
 		Nullable config = ConfigTrialMotorById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)308, (ELogAuthor)44, "TrialMotor表无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)311, (ELogAuthor)44, "TrialMotor表无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			return null;
 		}
 		return config;

@@ -22,7 +22,7 @@ public class RouletteFunctionOpenController : IStaticVariableResetter
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)48, (ELogAuthor)38, "[FunctionRoulette] 查找不到对应FuncId打开界面的实现方式,请在RouletteFunctionOpenController中注册", new ReadOnlySpan<(string, object)>(("功能ID", (object)rouletteFuncId)));
+			Log.Instance.Error((ELogModule)50, (ELogAuthor)38, "[FunctionRoulette] 查找不到对应FuncId打开界面的实现方式,请在RouletteFunctionOpenController中注册", new ReadOnlySpan<(string, object)>(("功能ID", (object)rouletteFuncId)));
 		}
 	}
 

@@ -15,7 +15,7 @@ public sealed class ConsoleNotify : IMessage<ConsoleNotify>, IMessage, IEquatabl
 
 	private string type_ = "";
 
-	public const int ContentFieldNumber = 10;
+	public const int ContentFieldNumber = 15;
 
 	private string content_ = "";
 
@@ -158,7 +158,7 @@ public sealed class ConsoleNotify : IMessage<ConsoleNotify>, IMessage, IEquatabl
 		}
 		if (Content.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)122);
 			output.WriteString(Content);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class ConsoleNotify : IMessage<ConsoleNotify>, IMessage, IEquatabl
 			case 66u:
 				Type = input.ReadString();
 				break;
-			case 82u:
+			case 122u:
 				Content = input.ReadString();
 				break;
 			}

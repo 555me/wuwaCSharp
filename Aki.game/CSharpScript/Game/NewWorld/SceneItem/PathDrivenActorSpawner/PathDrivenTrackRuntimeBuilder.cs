@@ -119,7 +119,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 				buffer[0] = ("PbDataId", ownerPbDataId);
 				buffer[1] = ("ConfigCount", splineEntityIds.Count);
 				buffer[2] = ("ValidCount", _003CtrackPrepareDataList_003E5__3.Count);
-				instance.Error((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 链式轨道存在无效样条段，整体构建失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 链式轨道存在无效样条段，整体构建失败", (ReadOnlySpan<(string, object)>)buffer);
 				result = null;
 				goto end_IL_000e;
 				IL_021a:
@@ -150,7 +150,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 								_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 								buffer2[0] = ("PbDataId", ownerPbDataId);
 								buffer2[1] = ("SplineEntityId", pathDrivenSplinePrepareData2.SplineEntityId);
-								instance2.Error((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 链式轨道样条段构建失败，整体构建失败", (ReadOnlySpan<(string, object)>)buffer2);
+								instance2.Error((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 链式轨道样条段构建失败，整体构建失败", (ReadOnlySpan<(string, object)>)buffer2);
 								pathDrivenTrackRuntimeSet.Release();
 								result = null;
 								break;
@@ -165,7 +165,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 						}
 						else if (pathDrivenTrackRuntimeSet.TrackList.Count <= 0)
 						{
-							Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 没有可用的样条轨道", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ownerPbDataId)));
+							Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 没有可用的样条轨道", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ownerPbDataId)));
 							pathDrivenTrackRuntimeSet.Release();
 							result = null;
 						}
@@ -272,7 +272,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
 		if (CreatureModel.Instance == null)
 		{
-			Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 样条模型未初始化", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ownerPbDataId)));
+			Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 样条模型未初始化", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ownerPbDataId)));
 			return null;
 		}
 		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(splineEntityId);
@@ -284,7 +284,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ownerPbDataId);
 			buffer[1] = ("SplineEntityId", splineEntityId);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 找不到样条配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 找不到样条配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		if ((int)val.Type != 7 && (int)val.Type != 4)
@@ -294,7 +294,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 			buffer2[0] = ("PbDataId", ownerPbDataId);
 			buffer2[1] = ("SplineEntityId", splineEntityId);
 			buffer2[2] = ("SplineType", val.Type);
-			instance2.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 当前仅支持变量速样条和Patrol样条", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 当前仅支持变量速样条和Patrol样条", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		ISceneItemSplineMoveConfig sceneItemSplineMoveConfig = SceneItemSplineMoveTaskUtils.CreateDefaultGeneralConfig();
@@ -304,7 +304,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("PbDataId", ownerPbDataId);
 			buffer3[1] = ("SplineEntityId", splineEntityId);
-			instance3.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 解析样条配置失败", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 解析样条配置失败", (ReadOnlySpan<(string, object)>)buffer3);
 			return null;
 		}
 		sceneItemSplineMoveConfig.IsLookDir = isFollowSplineDir;
@@ -316,7 +316,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 			buffer4[1] = ("SplineEntityId", splineEntityId);
 			buffer4[2] = ("MoveCount", sceneItemSplineMoveConfig.MoveCount);
 			buffer4[3] = ("IsClosedLoop", sceneItemSplineMoveConfig.IsClosedLoop);
-			instance4.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 非闭环生成模式不支持闭环、往返或重复样条", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 非闭环生成模式不支持闭环、往返或重复样条", (ReadOnlySpan<(string, object)>)buffer4);
 			return null;
 		}
 		return new PathDrivenSplinePrepareData
@@ -331,7 +331,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 	{
 		if (GameSplineModel.Instance == null)
 		{
-			Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 样条模型未初始化", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ownerPbDataId)));
+			Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 样条模型未初始化", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ownerPbDataId)));
 			return null;
 		}
 		USplineComponent val = GameSplineModel.Instance.LoadAndGetSplineComponent(trackPrepareData.SplineEntityId, ownerEntityId, EIdType.EntityId);
@@ -341,7 +341,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ownerPbDataId);
 			buffer[1] = ("SplineEntityId", trackPrepareData.SplineEntityId);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 加载样条失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 加载样条失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		Dictionary<string, UCurveFloat> dictionary = BuildLoadedCurveMap(ownerPbDataId, trackPrepareData.CurvePaths);
@@ -358,7 +358,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("PbDataId", ownerPbDataId);
 			buffer2[1] = ("SplineEntityId", trackPrepareData.SplineEntityId);
-			instance2.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 创建样条移动参数失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 创建样条移动参数失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		if (sceneItemSplineMoveAtConstantTimeParam.TimeSec <= 0f)
@@ -369,7 +369,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 			buffer3[0] = ("PbDataId", ownerPbDataId);
 			buffer3[1] = ("SplineEntityId", trackPrepareData.SplineEntityId);
 			buffer3[2] = ("TimeSec", sceneItemSplineMoveAtConstantTimeParam.TimeSec);
-			instance3.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 样条移动参数非法", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 样条移动参数非法", (ReadOnlySpan<(string, object)>)buffer3);
 			return null;
 		}
 		return new PathDrivenSplineRuntimeData
@@ -433,7 +433,7 @@ public class PathDrivenTrackRuntimeBuilder : IClear
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ownerPbDataId);
 				buffer[1] = ("CurvePath", text);
-				instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 加载样条曲线失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenTrackRuntimeBuilder] 加载样条曲线失败", (ReadOnlySpan<(string, object)>)buffer);
 				return null;
 			}
 			dictionary[text] = value;

@@ -11,7 +11,7 @@ public sealed class RogueResSwitchFormationRequest : IMessage<RogueResSwitchForm
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 12;
+	public const int IndexFieldNumber = 5;
 
 	private int index_;
 
@@ -126,7 +126,7 @@ public sealed class RogueResSwitchFormationRequest : IMessage<RogueResSwitchForm
 	{
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueResSwitchFormationRequest : IMessage<RogueResSwitchForm
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

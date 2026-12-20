@@ -13,7 +13,7 @@ public static class GrapplingHookPointDefine
 	{
 		1208713, 100020, 100021, 100022, 200004, 50170004, 501700042, 501700043, 501700044, 501700045,
 		50170001, 501700011, 50180004, 210130, 100024, 200006, 5021005, 5021008, 5021009, 210032,
-		210033, 210034, 210041, 800006, 210044, 5054010, 5045008, 210063
+		210033, 210034, 210041, 800006, 210044, 5054010, 5045008, 210063, 71014501, 71014502
 	};
 
 	[StaticVariableRuleIgnore]
@@ -174,4 +174,12 @@ public static class GrapplingHookPointDefine
 			return ((motorHookConfig != null) ? motorHookConfig.AutoExit : ((bool?)null)) == true;
 		}
 	} };
+
+	public static bool IsLegacyFixedPointHook(Nullable hookType)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		return hookType == (Nullable)0;
+	}
 }

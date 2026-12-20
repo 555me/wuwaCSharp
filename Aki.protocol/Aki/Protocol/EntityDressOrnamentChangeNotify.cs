@@ -11,11 +11,11 @@ public sealed class EntityDressOrnamentChangeNotify : IMessage<EntityDressOrname
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 4;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
-	public const int OrnamentComponentPbFieldNumber = 14;
+	public const int OrnamentComponentPbFieldNumber = 11;
 
 	private OrnamentComponentPb ornamentComponentPb_;
 
@@ -153,12 +153,12 @@ public sealed class EntityDressOrnamentChangeNotify : IMessage<EntityDressOrname
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EntityId);
 		}
 		if (ornamentComponentPb_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)OrnamentComponentPb);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class EntityDressOrnamentChangeNotify : IMessage<EntityDressOrname
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 80u:
 				EntityId = input.ReadInt64();
 				break;
-			case 114u:
+			case 90u:
 				if (ornamentComponentPb_ == null)
 				{
 					OrnamentComponentPb = new OrnamentComponentPb();

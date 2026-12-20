@@ -42,6 +42,10 @@ public class HandBookRoleView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private int? CurSelectRoleId;
 
+	private UiRoleNatureAudioRequest? NatureAudioRequest;
+
+	private bool CanRequestNatureAudio;
+
 	private List<RoleDataBase> RoleDataList = new List<RoleDataBase>();
 
 	protected override void OnRegisterComponent()
@@ -67,17 +71,19 @@ public class HandBookRoleView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnStart()
 	{
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		CanRequestNatureAudio = true;
 		UUILoopScrollViewComponent? loopScrollViewComponent = GetLoopScrollViewComponent(2);
 		AActor owner = ((UActorComponent)GetItem(3)).GetOwner();
 		RoleScrollView = new LoopScrollView<HandBookRoleMediumItemGird, RoleDataBase>(loopScrollViewComponent, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null), OnGridProxyCreate);
 		CaptionItem = new PopupCaptionItem(GetItem(0));
 		CaptionItem.SetCloseCallBack(() =>
 		{
+			StopNatureAudio("HandBookRoleClose");
 			CloseMe();
 		});
 		CaptionItem.SetTitleLocalText("HandBookRoleTitle");
@@ -133,7 +139,20 @@ public class HandBookRoleView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnBeforeShowImplementImplement()
 	{
+		CanRequestNatureAudio = true;
 		UiSceneUtils.SetSceneFloorReflection(isShow: true, isForce: false);
+	}
+
+	protected override void OnBeforeHide()
+	{
+		StopNatureAudio("HandBookRoleHide");
+	}
+
+	private void StopNatureAudio(string reason)
+	{
+		CanRequestNatureAudio = false;
+		NatureAudioRequest?.Cancel(reason);
+		NatureAudioRequest = null;
 	}
 
 	protected void InitRole()
@@ -218,7 +237,15 @@ public class HandBookRoleView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			int value = CurSelectRoleId.Value;
 			RoleInfo roleConfig = roleInstance.GetRoleConfig();
 			instance.OnSelectedRoleChange(value, roleConfig.SkinId);
-			RoleController.Instance.PlayRoleMontage(EPerformanceRoleState.Attribute_Perform, reLoop: false, valueOrDefault > 0);
+			if (CanRequestNatureAudio)
+			{
+				NatureAudioRequest?.Cancel("NewRequest");
+				NatureAudioRequest = RoleController.Instance.PlayRoleNature("HandBookRoleView", valueOrDefault > 0);
+			}
+			else
+			{
+				RoleController.Instance.PlayRoleMontage(EPerformanceRoleState.Attribute_Perform, reLoop: false, valueOrDefault > 0);
+			}
 		}
 	}
 
@@ -267,14 +294,16 @@ public class HandBookRoleView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnBeforeDestroy()
 	{
+		StopNatureAudio("HandBookRoleDestroy");
 		UiSceneManager.Instance.DestroyRoleSystemRoleActor(UiSceneRoleActor);
 		RoleScrollView = null;
 	}
 
 	private void OnDetailClick()
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		StopNatureAudio("HandBookRoleDetail");
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(CurSelectRoleId.Value);
 		int? num;
 		if (!roleConfig.HasValue)

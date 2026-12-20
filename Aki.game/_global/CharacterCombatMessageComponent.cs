@@ -148,7 +148,7 @@ public class CharacterCombatMessageComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("messageId", combatMessage.MessageId);
 			buffer[1] = ("error", ex.Message);
-			instance.ErrorWithStack((ELogModule)144, (ELogAuthor)14, "战斗协议执行回调方法异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)147, (ELogAuthor)14, "战斗协议执行回调方法异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

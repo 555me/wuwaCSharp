@@ -11,11 +11,11 @@ public sealed class ThrowDamageNotify : IMessage<ThrowDamageNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int DurabilityFieldNumber = 2;
+	public const int DurabilityFieldNumber = 7;
 
 	private int durability_;
 
@@ -151,15 +151,15 @@ public sealed class ThrowDamageNotify : IMessage<ThrowDamageNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(EntityId);
-		}
 		if (Durability != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Durability);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ThrowDamageNotify : IMessage<ThrowDamageNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				EntityId = input.ReadInt64();
-				break;
-			case 16u:
+			case 56u:
 				Durability = input.ReadInt32();
+				break;
+			case 64u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

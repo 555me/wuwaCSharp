@@ -93,7 +93,7 @@ public class FloatingSubtitle2dCloseGuard
 		{
 			if (UiManager.Instance.GetView(viewId) == view && view.ClosePromise == null)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[FloatingSubtitle2dCloseGuard]到达最后Mark，保底关闭残留字幕", new ReadOnlySpan<(string, object)>(("viewId", (object)viewId)));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[FloatingSubtitle2dCloseGuard]到达最后Mark，保底关闭残留字幕", new ReadOnlySpan<(string, object)>(("viewId", (object)viewId)));
 				UiManager.Instance.CloseViewById(viewId);
 			}
 		}), (Stat)null, (string)null);

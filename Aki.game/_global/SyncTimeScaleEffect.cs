@@ -66,7 +66,7 @@ public class SyncTimeScaleEffect : BuffEffect, IStaticVariableResetter
 		buffer[1] = ("Instigator", ((ObjectBase)OwnerEntity).Id);
 		buffer[2] = ("Owner", ((ObjectBase)OwnerEntity).Id);
 		buffer[3] = ("Instigator.Valid", InstigatorEntity?.Valid);
-		instance.Error((ELogModule)110, (ELogAuthor)21, "顿帧同步效果 OnCreated", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)113, (ELogAuthor)21, "顿帧同步效果 OnCreated", (ReadOnlySpan<(string, object)>)buffer);
 		SameEntityError = true;
 	}
 

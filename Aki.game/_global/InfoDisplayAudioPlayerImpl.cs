@@ -46,7 +46,7 @@ public class InfoDisplayAudioPlayerImpl
 					{
 						if (AudioController.Instance.GetAudioEvent(infoDisplayAudioPlayerImpl2.AudioClipPath, true) == null)
 						{
-							Log.Instance.Error((ELogModule)163, (ELogAuthor)75, "音频加载失败，请检查配置", new ReadOnlySpan<(string, object)>(("audioPath:", (object)infoDisplayAudioPlayerImpl2.AudioClipPath)));
+							Log.Instance.Error((ELogModule)166, (ELogAuthor)75, "音频加载失败，请检查配置", new ReadOnlySpan<(string, object)>(("audioPath:", (object)infoDisplayAudioPlayerImpl2.AudioClipPath)));
 							infoDisplayAudioPlayerImpl2.AudioEventLoaded = false;
 							promise.TrySetResult(false);
 						}

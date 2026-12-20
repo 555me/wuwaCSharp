@@ -11,7 +11,7 @@ public sealed class DangoBrawlEventSelectRequest : IMessage<DangoBrawlEventSelec
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlotIndexFieldNumber = 13;
+	public const int SlotIndexFieldNumber = 8;
 
 	private int slotIndex_;
 
@@ -126,7 +126,7 @@ public sealed class DangoBrawlEventSelectRequest : IMessage<DangoBrawlEventSelec
 	{
 		if (SlotIndex != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(SlotIndex);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DangoBrawlEventSelectRequest : IMessage<DangoBrawlEventSelec
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

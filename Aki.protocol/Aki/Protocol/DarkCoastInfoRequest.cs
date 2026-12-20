@@ -11,7 +11,7 @@ public sealed class DarkCoastInfoRequest : IMessage<DarkCoastInfoRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DragonPoolIdFieldNumber = 14;
+	public const int DragonPoolIdFieldNumber = 13;
 
 	private int dragonPoolId_;
 
@@ -126,7 +126,7 @@ public sealed class DarkCoastInfoRequest : IMessage<DarkCoastInfoRequest>, IMess
 	{
 		if (DragonPoolId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(DragonPoolId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DarkCoastInfoRequest : IMessage<DarkCoastInfoRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

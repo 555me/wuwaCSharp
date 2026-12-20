@@ -33,7 +33,7 @@ public class SolarSchoolRewardCenter : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("rewardGroupId", rewardGroupId);
 		buffer[1] = ("error", error);
-		instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 发奖失败", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 发奖失败", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 

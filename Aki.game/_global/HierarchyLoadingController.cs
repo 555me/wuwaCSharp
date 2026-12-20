@@ -14,6 +14,10 @@ public class HierarchyLoadingController : ControllerBase
 
 	private const int MAIN_WORLD_MAPID = 8;
 
+	private const int NEW_FEDERATION_ROOT_AREA_ID = 4000;
+
+	private const int MAX_AREA_PARENT_DEPTH = 50;
+
 	private readonly int[] MengZhouAreas = new int[4] { 44001, 44002, 44003, 44004 };
 
 	private readonly string[] AllDataLayers = new string[3] { "DataLayerRuntime_HideInLow", "DataLayerRuntime_HideInMedium", "DataLayerRuntime_HideInHigh" };
@@ -233,18 +237,58 @@ public class HierarchyLoadingController : ControllerBase
 		return DataLayerHideLevelMap.GetValueOrDefault(key, Array.Empty<string>());
 	}
 
+	private static bool IsInArea(int rootAreaId)
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		Nullable areaInfo = AreaModel.Instance.AreaInfo;
+		int num;
+		if (!areaInfo.HasValue)
+		{
+			num = 0;
+		}
+		else
+		{
+			Area valueOrDefault = areaInfo.GetValueOrDefault();
+			num = valueOrDefault.AreaId;
+		}
+		int num2 = num;
+		AreaConfig instance = AreaConfig.Instance;
+		int num3 = 0;
+		while (num2 > 0 && num3 < 50)
+		{
+			if (num2 == rootAreaId)
+			{
+				return true;
+			}
+			num2 = instance.GetParentAreaId(num2);
+			num3++;
+		}
+		return false;
+	}
+
 	private void HookLoadDataLayers()
 	{
-		Log.Instance.Info((ELogModule)247, (ELogAuthor)95, "触发datalayer切换", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)250, (ELogAuthor)95, "触发datalayer切换", default(ReadOnlySpan<(string, object)>));
+		string[] allDataLayers;
+		if (Info.Instance.IsLowMemoryDevice && GameModeModel.Instance.MapId == 8 && IsInArea(4000))
+		{
+			allDataLayers = AllDataLayers;
+			foreach (string dataLayerName in allDataLayers)
+			{
+				RenderModuleController.Instance.SetWorldPartitionDataLayerState(dataLayerName, isEnable: false);
+			}
+			return;
+		}
 		UGameUserSettings gameUserSettings = UGameUserSettings.GetGameUserSettings();
 		if (gameUserSettings == null)
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)95, "GetGameUserSettings失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)95, "GetGameUserSettings失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int gameQualitySettingLevel = gameUserSettings.GetGameQualitySettingLevel();
 		string[] hideDataLayerByImageQualityLevel = GetHideDataLayerByImageQualityLevel(gameQualitySettingLevel);
-		string[] allDataLayers = AllDataLayers;
+		allDataLayers = AllDataLayers;
 		foreach (string text in allDataLayers)
 		{
 			if (Array.IndexOf(hideDataLayerByImageQualityLevel, text) >= 0)

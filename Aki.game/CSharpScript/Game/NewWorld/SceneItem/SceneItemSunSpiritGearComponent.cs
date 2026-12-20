@@ -216,7 +216,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 			buffer[0] = ("GearConfigId", CreatureDataComp?.GetPbDataId());
 			buffer[1] = ("GearIndex", socketIndex);
 			buffer[2] = ("SunSpiritId", sunSpiritId);
-			instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: 机关绑定日灵失败，拿不到日灵数据", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: 机关绑定日灵失败，拿不到日灵数据", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		AKuroCrowdAiBoidInstanceSequenceProxyRouter proxyRouter = GetProxyRouter();
@@ -227,7 +227,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 			buffer2[0] = ("GearConfigId", CreatureDataComp?.GetPbDataId());
 			buffer2[1] = ("GearIndex", socketIndex);
 			buffer2[2] = ("SunSpiritId", sunSpiritId);
-			instance2.Error((ELogModule)317, (ELogAuthor)40, "日灵: 机关绑定日灵失败，拿不到路由Actor", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)320, (ELogAuthor)40, "日灵: 机关绑定日灵失败，拿不到路由Actor", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		AKuroCrowdAiBoidInstanceSequenceProxy proxyActor = GetProxyActor(socketIndex);
@@ -238,7 +238,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 			buffer3[0] = ("GearConfigId", CreatureDataComp?.GetPbDataId());
 			buffer3[1] = ("GearIndex", socketIndex);
 			buffer3[2] = ("SunSpiritId", sunSpiritId);
-			instance3.Error((ELogModule)317, (ELogAuthor)40, "日灵: 机关绑定日灵失败，拿不到ProxyActor", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)320, (ELogAuthor)40, "日灵: 机关绑定日灵失败，拿不到ProxyActor", (ReadOnlySpan<(string, object)>)buffer3);
 			return;
 		}
 		SunSpiritBasePerform sunSpiritPerform = sunSpiritData.GetSunSpiritPerform();
@@ -249,7 +249,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 			buffer4[0] = ("GearConfigId", CreatureDataComp?.GetPbDataId());
 			buffer4[1] = ("GearIndex", socketIndex);
 			buffer4[2] = ("SunSpiritId", sunSpiritId);
-			instance4.Error((ELogModule)317, (ELogAuthor)40, "日灵: 机关绑定日灵失败，日灵非GpuNpc集群表现", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)320, (ELogAuthor)40, "日灵: 机关绑定日灵失败，日灵非GpuNpc集群表现", (ReadOnlySpan<(string, object)>)buffer4);
 		}
 		else
 		{
@@ -293,7 +293,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 		buffer[0] = ("GearConfigId", CreatureDataComp?.GetPbDataId());
 		buffer[1] = ("GearIndex", socketIndex);
 		buffer[2] = ("SunSpiritId", sunSpiritId);
-		instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 机关取消绑定日灵时，找不到绑定的ProxyActor，无法通过ProxyActor解绑", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 机关取消绑定日灵时，找不到绑定的ProxyActor，无法通过ProxyActor解绑", (ReadOnlySpan<(string, object)>)buffer);
 		int? num = (((SunSpiritModel.Instance?.GetSunSpiritDataById(sunSpiritId))?.GetSunSpiritPerform() is SunSpiritCrowdPerform sunSpiritCrowdPerform) ? new int?(sunSpiritCrowdPerform.GetCrowdAiBoidId()) : ((int?)null));
 		if (num.HasValue)
 		{
@@ -305,7 +305,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 		buffer2[0] = ("GearConfigId", CreatureDataComp?.GetPbDataId());
 		buffer2[1] = ("GearIndex", socketIndex);
 		buffer2[2] = ("SunSpiritId", sunSpiritId);
-		instance2.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 机关取消绑定日灵时，找不到绑定的BoidId，无法通过BoidId解绑", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 机关取消绑定日灵时，找不到绑定的BoidId，无法通过BoidId解绑", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	private AKuroCrowdAiBoidInstanceSequenceProxyRouter? GetProxyRouter(bool createIfNotExist = true)
@@ -535,7 +535,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 			buffer[1] = ("GearIndex", index);
 			buffer[2] = ("SunSpiritConfigId", sunSpiritData.ConfigId);
 			buffer[3] = ("SunSpiritId", sunSpiritData.SunSpiritId);
-			instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 机关捕获日灵", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 机关捕获日灵", (ReadOnlySpan<(string, object)>)buffer);
 			if (SunSpiritToSocketIndex == null)
 			{
 				SunSpiritToSocketIndex = new Dictionary<int, int>();
@@ -557,7 +557,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 			buffer[1] = ("GearIndex", index);
 			buffer[2] = ("SunSpiritConfigId", sunSpiritData.ConfigId);
 			buffer[3] = ("SunSpiritId", sunSpiritData.SunSpiritId);
-			instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 机关释放日灵", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 机关释放日灵", (ReadOnlySpan<(string, object)>)buffer);
 			SunSpiritToSocketIndex?.Remove(sunSpiritData.SunSpiritId);
 			TryUnBindSunSpirit(sunSpiritData.SunSpiritId, index);
 			PerformOnSunSpiritChanged(bInit: false);
@@ -642,7 +642,7 @@ public class SceneItemSunSpiritGearComponent : EntityComponent
 		buffer[1] = ("OldScale", ScalingUpOldScaleCache);
 		buffer[2] = ("NewScale", TargetScale);
 		buffer[3] = ("bInit", bInit);
-		instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 机关缩放", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 机关缩放", (ReadOnlySpan<(string, object)>)buffer);
 		int lastNumOfSunSpiritOccupiedByMe = LastNumOfSunSpiritOccupiedByMe;
 		int num = (LastNumOfSunSpiritOccupiedByMe = GetNumOfSunSpiritOccupiedByMe());
 		if (bInit)

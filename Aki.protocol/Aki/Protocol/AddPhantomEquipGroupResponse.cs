@@ -13,7 +13,7 @@ public sealed class AddPhantomEquipGroupResponse : IMessage<AddPhantomEquipGroup
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
@@ -23,7 +23,7 @@ public sealed class AddPhantomEquipGroupResponse : IMessage<AddPhantomEquipGroup
 
 	private readonly RepeatedField<PhantomEquipGroupInfo> phantomEquipGroupInfos_ = new RepeatedField<PhantomEquipGroupInfo>();
 
-	public const int IsOldDataFieldNumber = 6;
+	public const int IsOldDataFieldNumber = 14;
 
 	private bool isOldData_;
 
@@ -170,15 +170,15 @@ public sealed class AddPhantomEquipGroupResponse : IMessage<AddPhantomEquipGroup
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		phantomEquipGroupInfos_.WriteTo(ref output, _repeated_phantomEquipGroupInfos_codec);
-		if (IsOldData)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(IsOldData);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (IsOldData)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(IsOldData);
 		}
 		if (_unknownFields != null)
 		{
@@ -248,11 +248,11 @@ public sealed class AddPhantomEquipGroupResponse : IMessage<AddPhantomEquipGroup
 			case 26u:
 				phantomEquipGroupInfos_.AddEntriesFrom(ref input, _repeated_phantomEquipGroupInfos_codec);
 				break;
-			case 48u:
-				IsOldData = input.ReadBool();
-				break;
-			case 80u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 112u:
+				IsOldData = input.ReadBool();
 				break;
 			}
 		}

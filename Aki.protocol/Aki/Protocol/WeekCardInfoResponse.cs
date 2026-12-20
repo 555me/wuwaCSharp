@@ -13,17 +13,17 @@ public sealed class WeekCardInfoResponse : IMessage<WeekCardInfoResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 6;
+	public const int InfosFieldNumber = 9;
 
 	private WeekCardInfo infos_;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int WeekCardInfosFieldNumber = 12;
+	public const int WeekCardInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<WeekCardInfo> _repeated_weekCardInfos_codec = FieldCodec.ForMessage<WeekCardInfo>(98u, WeekCardInfo.Parser);
+	private static readonly FieldCodec<WeekCardInfo> _repeated_weekCardInfos_codec = FieldCodec.ForMessage<WeekCardInfo>(50u, WeekCardInfo.Parser);
 
 	private readonly RepeatedField<WeekCardInfo> weekCardInfos_ = new RepeatedField<WeekCardInfo>();
 
@@ -169,16 +169,16 @@ public sealed class WeekCardInfoResponse : IMessage<WeekCardInfoResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (infos_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)Infos);
-		}
 		weekCardInfos_.WriteTo(ref output, _repeated_weekCardInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (infos_ != null)
+		{
+			output.WriteRawTag((byte)74);
+			output.WriteMessage((IMessage)(object)Infos);
 		}
 		if (_unknownFields != null)
 		{
@@ -251,17 +251,17 @@ public sealed class WeekCardInfoResponse : IMessage<WeekCardInfoResponse>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 50u:
+				weekCardInfos_.AddEntriesFrom(ref input, _repeated_weekCardInfos_codec);
+				break;
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 74u:
 				if (infos_ == null)
 				{
 					Infos = new WeekCardInfo();
 				}
 				input.ReadMessage((IMessage)(object)Infos);
-				break;
-			case 98u:
-				weekCardInfos_.AddEntriesFrom(ref input, _repeated_weekCardInfos_codec);
-				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

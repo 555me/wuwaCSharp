@@ -138,7 +138,7 @@ public class ConsoleParallelVersionController : ControllerBase
 			}
 		});
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "ConsoleParallelVersion ShowForceUpdateBox", new ReadOnlySpan<(string, object)>(("inGame", (object)inGame)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "ConsoleParallelVersion ShowForceUpdateBox", new ReadOnlySpan<(string, object)>(("inGame", (object)inGame)));
 	}
 
 	public static ConsoleParallelVersionController GetOrCreateInstance()

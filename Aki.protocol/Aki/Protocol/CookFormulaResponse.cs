@@ -11,11 +11,11 @@ public sealed class CookFormulaResponse : IMessage<CookFormulaResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 4;
+	public const int CodeFieldNumber = 6;
 
 	private ErrorCode code_;
 
-	public const int CookFormulaIdFieldNumber = 10;
+	public const int CookFormulaIdFieldNumber = 12;
 
 	private int cookFormulaId_;
 
@@ -153,12 +153,12 @@ public sealed class CookFormulaResponse : IMessage<CookFormulaResponse>, IMessag
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Code);
 		}
 		if (CookFormulaId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(CookFormulaId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class CookFormulaResponse : IMessage<CookFormulaResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 48u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 80u:
+			case 96u:
 				CookFormulaId = input.ReadInt32();
 				break;
 			}

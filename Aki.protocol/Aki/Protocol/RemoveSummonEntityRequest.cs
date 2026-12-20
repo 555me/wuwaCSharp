@@ -13,15 +13,15 @@ public sealed class RemoveSummonEntityRequest : IMessage<RemoveSummonEntityReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SummonerIdFieldNumber = 1;
+	public const int SummonerIdFieldNumber = 9;
 
 	private long summonerId_;
 
-	public const int SkillIdFieldNumber = 5;
+	public const int SkillIdFieldNumber = 4;
 
 	private int skillId_;
 
-	public const int RemoveTypeFieldNumber = 6;
+	public const int RemoveTypeFieldNumber = 11;
 
 	private ERemoveEntityType removeType_;
 
@@ -196,19 +196,19 @@ public sealed class RemoveSummonEntityRequest : IMessage<RemoveSummonEntityReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SummonerId != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(SummonerId);
-		}
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(SkillId);
+		}
+		if (SummonerId != 0L)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt64(SummonerId);
 		}
 		if (RemoveType != ERemoveEntityType.RemoveTypeForce)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)RemoveType);
 		}
 		removeEntityIds_.WriteTo(ref output, _repeated_removeEntityIds_codec);
@@ -285,13 +285,13 @@ public sealed class RemoveSummonEntityRequest : IMessage<RemoveSummonEntityReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SummonerId = input.ReadInt64();
-				break;
-			case 40u:
+			case 32u:
 				SkillId = input.ReadInt32();
 				break;
-			case 48u:
+			case 72u:
+				SummonerId = input.ReadInt64();
+				break;
+			case 88u:
 				RemoveType = (ERemoveEntityType)input.ReadEnum();
 				break;
 			case 120u:

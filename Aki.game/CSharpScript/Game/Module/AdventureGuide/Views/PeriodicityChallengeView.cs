@@ -17,47 +17,172 @@ public class PeriodicityChallengeView : UiTabViewBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__18 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
+		public PeriodicityChallengeView _003C_003E4__this;
+
 		private Awaiter<bool> _003C_003Eu__1;
+
+		private Awaiter _003C_003Eu__2;
 
 		private void MoveNext()
 		{
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
+			PeriodicityChallengeView periodicityChallengeView = _003C_003E4__this;
 			try
 			{
-				Awaiter<bool> val;
+				Awaiter val;
+				Awaiter<bool> val2;
 				if (num != 0)
 				{
-					val = TowerController.Instance.RefreshTower().GetAwaiter();
-					if (!val.IsCompleted)
+					if (num == 1)
+					{
+						val = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_011c;
+					}
+					val2 = TowerController.Instance.RefreshTower().GetAwaiter();
+					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBeforeStartAsync_003Ed__17>(ref val, ref this);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBeforeStartAsync_003Ed__18>(ref val2, ref this);
 						return;
 					}
 				}
 				else
 				{
-					val = _003C_003Eu__1;
+					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
+				val2.GetResult();
+				if (AdventureGuideModel.Instance.GetAllCanShowDungeonTypeList(EUiTabViewName.PeriodicityChallengeView).Contains(61))
+				{
+					periodicityChallengeView.LordGymContent = new NewSoundAreaView();
+					periodicityChallengeView.LordGymContent.SetAsLordGymContent();
+					UniTask val3 = periodicityChallengeView.LordGymContent.CreateByResourceIdAsync("UiView_NewSoundArea", periodicityChallengeView.RootItem);
+					val = val3.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__2 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val, ref this);
+						return;
+					}
+					goto IL_011c;
+				}
+				goto end_IL_000e;
+				IL_011c:
 				val.GetResult();
+				periodicityChallengeView.LordGymContent.SetUiActive(visibility: false);
+				periodicityChallengeView.LordGymContent.GetOriginalItem().SetHierarchyIndex(0);
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnDestroyAsyncImplementImplement_003Ed__23 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public PeriodicityChallengeView _003C_003E4__this;
+
+		private Awaiter<bool> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PeriodicityChallengeView periodicityChallengeView = _003C_003E4__this;
+			try
+			{
+				Awaiter<bool> val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0072;
+				}
+				if (periodicityChallengeView.LordGymContent != null)
+				{
+					val = periodicityChallengeView.LordGymContent.DestroyAsync().GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnDestroyAsyncImplementImplement_003Ed__23>(ref val, ref this);
+						return;
+					}
+					goto IL_0072;
+				}
+				goto end_IL_000e;
+				IL_0072:
+				val.GetResult();
+				periodicityChallengeView.LordGymContent = null;
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -99,6 +224,8 @@ public class PeriodicityChallengeView : UiTabViewBase
 	private LoopScrollView<PeriodicityChallengeTypeItem, EDungeonType>? TypeScroll;
 
 	private GenericScrollViewNew<PeriodicityChallengeItem, IPeriodicityChallengeItem>? PlayScroll;
+
+	private NewSoundAreaView? LordGymContent;
 
 	private LevelSequencePlayer? StartLevelSequencePlayer;
 
@@ -145,6 +272,8 @@ public class PeriodicityChallengeView : UiTabViewBase
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 		CurrentType = (EDungeonType)currentType;
 		UUIExtendToggle? currentSelectedToggle = CurrentSelectedToggle;
 		if (currentSelectedToggle != null)
@@ -161,7 +290,23 @@ public class PeriodicityChallengeView : UiTabViewBase
 		EventSystem instance = EventSystem.Instance;
 		SecondaryGuideData value = secondaryGuideDataConf.Value;
 		instance.Emit(EEventName.AdventureHelpBtn, value.HelpGroupId);
-		RefreshPlayScrollView();
+		bool flag = CurrentType == EDungeonType.LordGym;
+		LordGymContent?.SetUiActive(flag);
+		((ULGUIBehaviour)GetScrollViewWithScrollbar(3)).RootUIComp.Get().SetUIActive(!flag);
+		if (flag)
+		{
+			EUiTabViewName? eUiTabViewName = CurrentData?.OpenTabViewName;
+			EUiTabViewName periodicityChallengeView = EUiTabViewName.PeriodicityChallengeView;
+			AdventureGuideViewOpenData openData = ((eUiTabViewName.HasValue && eUiTabViewName.GetValueOrDefault() == periodicityChallengeView && CurrentData.OpenParam == 61) ? CurrentData : null);
+			LordGymContent?.RefreshLordGymContent(openData);
+			AdventureGuideModel.Instance.RecordAllDetectionBySecondary(EDungeonType.LordGym);
+			EventSystem.Instance.Emit(EEventName.RedDotAdventurePeriodicityTabUpdate);
+			CurrentData = null;
+		}
+		else
+		{
+			RefreshPlayScrollView();
+		}
 		if (SwitchLevelSequencePlayer?.GetCurrentSequence() == null)
 		{
 			SwitchLevelSequencePlayer?.PlayLevelSequenceByName("Switch");
@@ -174,8 +319,11 @@ public class PeriodicityChallengeView : UiTabViewBase
 
 	private void RefreshPlayScrollView()
 	{
-		List<SoundAreaDetectionRecord> item = AdventureGuideModel.Instance.GetCanShowDungeonRecordsByType(CurrentType).Item2;
-		PlayScroll?.RefreshByData(GetPeriodicityChallengeItemDataList(item));
+		if (CurrentType != EDungeonType.LordGym)
+		{
+			List<SoundAreaDetectionRecord> item = AdventureGuideModel.Instance.GetCanShowDungeonRecordsByType(CurrentType).Item2;
+			PlayScroll?.RefreshByData(GetPeriodicityChallengeItemDataList(item));
+		}
 	}
 
 	private void RefreshTypeScrollView()
@@ -264,16 +412,17 @@ public class PeriodicityChallengeView : UiTabViewBase
 		return CurrentType != (EDungeonType)currentType;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__17))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__18))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__17 obj = default;
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003COnBeforeStartAsync_003Ed__18 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__18>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -314,6 +463,13 @@ public class PeriodicityChallengeView : UiTabViewBase
 		StartLevelSequencePlayer?.PlayLevelSequenceByName("Start");
 	}
 
+	protected override void OnBeforeHide()
+	{
+		LordGymContent?.SetUiActive(visibility: false);
+		CurrentData = null;
+		ExtraParams = null;
+	}
+
 	protected override void OnBeforeDestroy()
 	{
 		StartLevelSequencePlayer?.Clear();
@@ -321,6 +477,20 @@ public class PeriodicityChallengeView : UiTabViewBase
 		SwitchLevelSequencePlayer?.Clear();
 		SwitchLevelSequencePlayer = null;
 		TryRemoveTimer();
+	}
+
+	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__23))]
+	protected override UniTask OnDestroyAsyncImplementImplement()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003COnDestroyAsyncImplementImplement_003Ed__23 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__23>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	private bool TryAddTimer()

@@ -58,7 +58,7 @@ public class LevelEventChangeEntityPerformanceState : LevelEventBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("pbDataId", entityId);
 				buffer[1] = ("Type", actionInfo.Type);
-				instance.Warn((ELogModule)119, (ELogAuthor)37, "[ LevelEventChangeEntityPerformanceState] 找不到对应的Entity", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)122, (ELogAuthor)37, "[ LevelEventChangeEntityPerformanceState] 找不到对应的Entity", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -76,7 +76,7 @@ public class LevelEventChangeEntityPerformanceState : LevelEventBase
 				SceneItemStateComponent sceneItemStateComponent = (SceneItemStateComponent)obj;
 				if (sceneItemStateComponent == null)
 				{
-					Log.Instance.Warn((ELogModule)119, (ELogAuthor)37, "[LevelEventChangeEntityPerformanceState] 找不到对应的SceneItemStateComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)entityId)));
+					Log.Instance.Warn((ELogModule)122, (ELogAuthor)37, "[LevelEventChangeEntityPerformanceState] 找不到对应的SceneItemStateComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)entityId)));
 				}
 				else
 				{
@@ -87,7 +87,7 @@ public class LevelEventChangeEntityPerformanceState : LevelEventBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("pbDataId", entityId);
 						buffer2[1] = ("Type", actionInfo.Type);
-						instance2.Warn((ELogModule)119, (ELogAuthor)37, "[LevelEventChangeEntityPerformanceState] 找不到对应的StateTag", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Warn((ELogModule)122, (ELogAuthor)37, "[LevelEventChangeEntityPerformanceState] 找不到对应的StateTag", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 					else
 					{

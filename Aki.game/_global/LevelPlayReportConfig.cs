@@ -36,7 +36,7 @@ public class LevelPlayReportConfig : ConfigBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)256, (ELogAuthor)64, "玩法信息映射设置失败,重复玩法Id,请联系策划检查", new ReadOnlySpan<(string, object)>(("LevelPlayId", (object)levelPlayReportConfigData.LevelPlayId)));
+				Log.Instance.Error((ELogModule)259, (ELogAuthor)64, "玩法信息映射设置失败,重复玩法Id,请联系策划检查", new ReadOnlySpan<(string, object)>(("LevelPlayId", (object)levelPlayReportConfigData.LevelPlayId)));
 			}
 		}
 		return true;
@@ -48,7 +48,7 @@ public class LevelPlayReportConfig : ConfigBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)256, (ELogAuthor)64, "获取玩法信息映设配置失败,请联系策划检查", new ReadOnlySpan<(string, object)>(("LevelPlayId", (object)levelPlayReportId)));
+		Log.Instance.Error((ELogModule)259, (ELogAuthor)64, "获取玩法信息映设配置失败,请联系策划检查", new ReadOnlySpan<(string, object)>(("LevelPlayId", (object)levelPlayReportId)));
 		return null;
 	}
 
@@ -58,7 +58,7 @@ public class LevelPlayReportConfig : ConfigBase
 		Nullable config = ConfigHiddenBossWindowById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)256, (ELogAuthor)64, "找不到隐藏Boss窗口配置", new ReadOnlySpan<(string, object)>(("界面Id", (object)id)));
+			Log.Instance.Error((ELogModule)259, (ELogAuthor)64, "找不到隐藏Boss窗口配置", new ReadOnlySpan<(string, object)>(("界面Id", (object)id)));
 			return null;
 		}
 		return config.Value;

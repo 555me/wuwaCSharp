@@ -98,8 +98,8 @@ public class WheelTowerTemplateSelectPanel : UiPanelBase
 
 	private void UpdateRoleList(List<RoleDataBase> list, bool isShowText, EFilterSortType sortType)
 	{
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
 		List<int> list2 = new List<int>();
 		Dictionary<int, int> tmpSelectedRoleMap = WheelTowerModel.Instance.TmpSelectedRoleMap;
 		for (int i = 0; i < WheelTowerModel.Instance.GetTeamMaxRoleCount(); i++)
@@ -110,11 +110,22 @@ public class WheelTowerTemplateSelectPanel : UiPanelBase
 			}
 		}
 		List<int> list3 = new List<int>();
+		List<int> list4 = new List<int>();
 		foreach (RoleDataBase item in list)
 		{
 			int templateRoleId = WheelTowerModel.Instance.GetTemplateRoleId(item.GetRoleId());
 			if (templateRoleId == 0 || list2.Contains(templateRoleId))
 			{
+				continue;
+			}
+			if (WheelTowerModel.Instance.IsRoleBurned(templateRoleId))
+			{
+				list4.Add(templateRoleId);
+				continue;
+			}
+			if (WheelTowerModel.Instance.IsRoleInAssistanceBurnDraft(templateRoleId))
+			{
+				list3.Add(templateRoleId);
 				continue;
 			}
 			int roleEnergy = WheelTowerModel.Instance.SelectedEnergyInfo.GetRoleEnergy(item.GetRoleId());
@@ -131,6 +142,7 @@ public class WheelTowerTemplateSelectPanel : UiPanelBase
 			}
 		}
 		list2.AddRange(list3);
+		list2.AddRange(list4);
 		bool flag = list2.Count > 0;
 		GenericScrollViewNew<WheelTowerRoleGridItem, RoleDataWithBranch>? scrollView = ScrollView;
 		if (scrollView != null)
@@ -149,12 +161,12 @@ public class WheelTowerTemplateSelectPanel : UiPanelBase
 		{
 			return;
 		}
-		List<RoleDataWithBranch> list4 = new List<RoleDataWithBranch>();
+		List<RoleDataWithBranch> list5 = new List<RoleDataWithBranch>();
 		foreach (int item2 in list2)
 		{
-			list4.Add(new RoleDataWithBranch(item2, RoleModel.Instance.GetRoleSkillBranchIdInCurrentGamePlay(item2)));
+			list5.Add(new RoleDataWithBranch(item2, RoleModel.Instance.GetRoleSkillBranchIdInCurrentGamePlay(item2)));
 		}
-		FirstRoleId = list4[0].RoleId;
-		ScrollView?.RefreshByData(list4);
+		FirstRoleId = list5[0].RoleId;
+		ScrollView?.RefreshByData(list5);
 	}
 }

@@ -11,7 +11,7 @@ public sealed class FlySkinWearAllRoleRequest : IMessage<FlySkinWearAllRoleReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdFieldNumber = 14;
+	public const int SkinIdFieldNumber = 8;
 
 	private int skinId_;
 
@@ -126,7 +126,7 @@ public sealed class FlySkinWearAllRoleRequest : IMessage<FlySkinWearAllRoleReque
 	{
 		if (SkinId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(SkinId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FlySkinWearAllRoleRequest : IMessage<FlySkinWearAllRoleReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

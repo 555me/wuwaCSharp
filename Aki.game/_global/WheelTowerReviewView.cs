@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -28,15 +27,15 @@ public class WheelTowerReviewView : UiViewBase
 
 		private void MoveNext()
 		{
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WheelTowerReviewView wheelTowerReviewView = _003C_003E4__this;
 			try
@@ -47,14 +46,14 @@ public class WheelTowerReviewView : UiViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e7;
+					goto IL_00e2;
 				}
 				wheelTowerReviewView.ResultScrollView = new GenericScrollViewNew<WheelTowerModeResultItem, NewTowerLevelRecordPb>(wheelTowerReviewView.GetScrollViewWithScrollbar(1), () => new WheelTowerModeResultItem(), null, isRefreshAsync: true);
 				if (wheelTowerReviewView.OpenParam is WheelTowerReviewViewData wheelTowerReviewViewData)
 				{
 					wheelTowerReviewView.OnCloseCallback = wheelTowerReviewViewData.OnClose;
 					wheelTowerReviewView.RefreshTitle(wheelTowerReviewViewData.RecordInfo.CycleId);
-					UniTask val2 = wheelTowerReviewView.ResultScrollView.RefreshByDataAsync(new _003C_003Ez__ReadOnlyArray<NewTowerLevelRecordPb>(((IEnumerable<NewTowerLevelRecordPb>)wheelTowerReviewViewData.RecordInfo.NewTowerLevelRecordPbs).ToArray()));
+					UniTask val2 = wheelTowerReviewView.ResultScrollView.RefreshByDataAsync(NoLinq.ToArray<NewTowerLevelRecordPb>((IEnumerable<NewTowerLevelRecordPb>)wheelTowerReviewViewData.RecordInfo.NewTowerLevelRecordPbs));
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -63,10 +62,10 @@ public class WheelTowerReviewView : UiViewBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__4>(ref val, ref this);
 						return;
 					}
-					goto IL_00e7;
+					goto IL_00e2;
 				}
 				goto end_IL_000e;
-				IL_00e7:
+				IL_00e2:
 				val.GetResult();
 				end_IL_000e:;
 			}

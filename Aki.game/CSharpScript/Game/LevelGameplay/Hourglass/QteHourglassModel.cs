@@ -50,7 +50,7 @@ public class QteHourglassModel : ModelBase
 			}
 			else if (!success)
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "[QteHourglassModel] 打开界面失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "[QteHourglassModel] 打开界面失败", default(ReadOnlySpan<(string, object)>));
 				StopListen();
 				ResetRuntimeState();
 			}

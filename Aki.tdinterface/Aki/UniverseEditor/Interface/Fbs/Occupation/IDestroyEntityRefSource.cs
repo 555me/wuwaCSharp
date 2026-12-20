@@ -34,11 +34,6 @@ public struct IDestroyEntityRefSource : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDestroyEntityRefSource GetRootAsIDestroyEntityRefSource(ByteBuffer _bb)
 	{
 		return GetRootAsIDestroyEntityRefSource(_bb, default);
@@ -60,60 +55,5 @@ public struct IDestroyEntityRefSource : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDestroyEntityRefSource> CreateIDestroyEntityRefSource(FlatBufferBuilder builder, ERefSourceType Type = ERefSourceType.AwakeEntity, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIDestroyEntityRefSource(builder);
-	}
-
-	public static void StartIDestroyEntityRefSource(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERefSourceType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<IDestroyEntityRefSource> EndIDestroyEntityRefSource(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDestroyEntityRefSource>(builder.EndTable());
-	}
-
-	public IDestroyEntityRefSourceT UnPack()
-	{
-		IDestroyEntityRefSourceT destroyEntityRefSourceT = new IDestroyEntityRefSourceT();
-		UnPackTo(destroyEntityRefSourceT);
-		return destroyEntityRefSourceT;
-	}
-
-	public void UnPackTo(IDestroyEntityRefSourceT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<IDestroyEntityRefSource> Pack(FlatBufferBuilder builder, IDestroyEntityRefSourceT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDestroyEntityRefSource(builder, _o.Type, _o.EntityId);
 	}
 }

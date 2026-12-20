@@ -1261,7 +1261,7 @@ public class PhantomArenaHandArea : UiPanelBase
 						goto IL_0253;
 					}
 					_003CcardIdList_003E5__2 = PhantomArenaBattleModel.Instance.OwnData.GetHandCardIdList();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "初始化手牌", new ReadOnlySpan<(string, object)>(("Id", (object)_003CcardIdList_003E5__2)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "初始化手牌", new ReadOnlySpan<(string, object)>(("Id", (object)_003CcardIdList_003E5__2)));
 					List<UniTask> list = new List<UniTask>();
 					List<int> list2 = new List<int>();
 					OrderedDictionary<int, PhantomArenaHandCardProxy>.Enumerator enumerator = phantomArenaHandArea.CardMap.GetEnumerator();
@@ -2962,7 +2962,7 @@ public class PhantomArenaHandArea : UiPanelBase
 			num = (num2 - (float)CardMap.Count * GridWidth) / (float)(CardMap.Count - 1);
 		}
 		Layout.SetSpacing(num);
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "[CalculateLayoutSpace]", new ReadOnlySpan<(string, object)>(("Space", (object)num)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "[CalculateLayoutSpace]", new ReadOnlySpan<(string, object)>(("Space", (object)num)));
 	}
 
 	[AsyncStateMachine(typeof(_003CAddCardById_003Ed__19))]

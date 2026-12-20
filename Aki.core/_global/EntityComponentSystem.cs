@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using UnrealEngine;
 using UnrealEngine.Extension;
 
 public class EntityComponentSystem : Singleton
@@ -93,26 +92,30 @@ public class EntityComponentSystem : Singleton
 		{
 			return true;
 		}
-		if (!(obj is IList list))
+		if (!(obj is WeakSetBase) && !(obj is WeakMapBase))
 		{
-			IClearable val = (IClearable)((obj is IClearable) ? obj : null);
-			if (val == null)
+			if (!(obj is IList list))
 			{
-				if (!(obj is IDictionary dictionary))
+				IClearable val = (IClearable)((obj is IClearable) ? obj : null);
+				if (val == null)
 				{
-					if (obj is IClear clear)
+					if (!(obj is IDictionary dictionary))
 					{
-						return clear.ClearObject();
+						if (obj is IClear clear)
+						{
+							return clear.ClearObject();
+						}
+						return false;
 					}
-					return false;
+					dictionary.Clear();
+					return true;
 				}
-				dictionary.Clear();
+				val.Clear();
 				return true;
 			}
-			val.Clear();
+			list.Clear();
 			return true;
 		}
-		list.Clear();
 		return true;
 	}
 
@@ -122,35 +125,7 @@ public class EntityComponentSystem : Singleton
 		return true;
 	}
 
-	public static bool ClearObject<TValue>(TArray<TValue>? obj)
-	{
-		obj?.Empty(true);
-		return true;
-	}
-
-	public static bool ClearObject<TValue>(TSet<TValue>? obj)
-	{
-		obj?.Empty(0);
-		return true;
-	}
-
-	public static bool ClearObject<TKey, TValue>(TMap<TKey, TValue>? obj)
-	{
-		obj?.Empty(0);
-		return true;
-	}
-
 	public static bool ClearObject<TKey, TValue>(ConditionalWeakTable<TKey, TValue>? obj) where TKey : class where TValue : class
-	{
-		return true;
-	}
-
-	public static bool ClearObject<T>(WeakSet<T>? obj) where T : class
-	{
-		return true;
-	}
-
-	public static bool ClearObject<TKey, TValue>(WeakMap<TKey, TValue>? obj) where TKey : class
 	{
 		return true;
 	}

@@ -37,7 +37,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CAddHomeBtnExtraCallback_003Eb__48_0_003Ed : IAsyncStateMachine
+	private struct _003C_003CAddHomeBtnExtraCallback_003Eb__49_0_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -88,7 +88,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003C_003CAddHomeBtnExtraCallback_003Eb__48_0_003Ed>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003C_003CAddHomeBtnExtraCallback_003Eb__49_0_003Ed>(ref val, ref this);
 							return;
 						}
 						goto IL_0091;
@@ -98,7 +98,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003C_003CAddHomeBtnExtraCallback_003Eb__48_0_003Ed>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003C_003CAddHomeBtnExtraCallback_003Eb__49_0_003Ed>(ref val, ref this);
 						return;
 					}
 				}
@@ -145,7 +145,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateDiyOutlookRequestAsync_003Ed__35 : IAsyncStateMachine
+	private struct _003CCreateDiyOutlookRequestAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -189,7 +189,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003CCreateDiyOutlookRequestAsync_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003CCreateDiyOutlookRequestAsync_003Ed__36>(ref val, ref this);
 						return;
 					}
 				}
@@ -246,7 +246,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshTabListAsync_003Ed__26 : IAsyncStateMachine
+	private struct _003CRefreshTabListAsync_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -315,7 +315,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val3;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabListAsync_003Ed__26>(ref val3, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabListAsync_003Ed__27>(ref val3, ref this);
 							return;
 						}
 					}
@@ -386,7 +386,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSaveDiyOutlookRequestAsync_003Ed__36 : IAsyncStateMachine
+	private struct _003CSaveDiyOutlookRequestAsync_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -439,7 +439,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003CSaveDiyOutlookRequestAsync_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003CSaveDiyOutlookRequestAsync_003Ed__37>(ref val, ref this);
 						return;
 					}
 					goto IL_00ea;
@@ -492,6 +492,8 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 			this.SetStateMachine(stateMachine);
 		}
 	}
+
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
 
 	private List<UiDynamicTab> TabDataList = new List<UiDynamicTab>();
 
@@ -572,18 +574,26 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		AddHomeBtnExtraCallback();
 	}
 
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
+	{
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+		}
+	}
+
 	protected override void OnBeforeShow()
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		RefreshTabListAsync();
 		InitCameraInputData();
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
 		if (TabViewComponent != null && TabViewComponent.GetCurrentTabView() is IMotorcycleDiyTabViewRegister motorcycleDiyTabViewRegister)
 		{
 			motorcycleDiyTabViewRegister.RefreshItemScrollView();
 			motorcycleDiyTabViewRegister.OnTabCameraClick?.Invoke(CurSelectPart);
 		}
-		if (MotorcycleUiModelUtil.Instance.IsMotorCreated())
+		if (MotorcycleUiModelUtil.Instance.IsMotorCreated(VehicleSkeletalHandle))
 		{
 			int selectedFrameId = MotorcycleDiyModel.Instance.GetSelectedFrameId();
 			List<int> selectedStickerIdList = MotorcycleDiyModel.Instance.GetSelectedStickerIdList();
@@ -594,18 +604,13 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 				StickerIds = selectedStickerIdList.ToArray(),
 				DecorationIds = selectedDecorationIdList.ToArray()
 			};
-			MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+			MotorcycleUiModelUtil.Instance.LoadMotorByParam(VehicleSkeletalHandle, param);
 		}
 	}
 
 	protected override void OnBeforeHide()
 	{
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: false);
-	}
-
-	protected override void OnHandleReleaseScene()
-	{
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: false);
 	}
 
 	protected override void OnBeforeDestroy()
@@ -614,6 +619,8 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		TabComponent = null;
 		TabViewComponent?.DestroyTabViewComponent();
 		TabViewComponent = null;
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
 	}
 
 	private void InitTabComponent()
@@ -664,6 +671,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 				if (view is IMotorcycleDiyEditTabViewRegister motorcycleDiyEditTabViewRegister)
 				{
 					motorcycleDiyEditTabViewRegister.OnTabCameraClick = OnTabCameraClick;
+					motorcycleDiyEditTabViewRegister.GetModelHandle = () => (!IsShowOrShowing) ? null : VehicleSkeletalHandle;
 					motorcycleDiyEditTabViewRegister.OnSelectItemClick = OnSelectItemClick;
 					motorcycleDiyEditTabViewRegister.GetLocalPresetData = GetLocalPresetData;
 					motorcycleDiyEditTabViewRegister.OnEditPresetChanged = OnEditPresetChanged;
@@ -672,17 +680,17 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshTabListAsync_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CRefreshTabListAsync_003Ed__27))]
 	private UniTask RefreshTabListAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshTabListAsync_003Ed__26 obj = default;
+		_003CRefreshTabListAsync_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshTabListAsync_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshTabListAsync_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -822,32 +830,32 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		}));
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateDiyOutlookRequestAsync_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CCreateDiyOutlookRequestAsync_003Ed__36))]
 	private UniTask<bool> CreateDiyOutlookRequestAsync(bool isHome = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateDiyOutlookRequestAsync_003Ed__35 obj = default;
+		_003CCreateDiyOutlookRequestAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.isHome = isHome;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateDiyOutlookRequestAsync_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateDiyOutlookRequestAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSaveDiyOutlookRequestAsync_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CSaveDiyOutlookRequestAsync_003Ed__37))]
 	private UniTask<bool> SaveDiyOutlookRequestAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CSaveDiyOutlookRequestAsync_003Ed__36 obj = default;
+		_003CSaveDiyOutlookRequestAsync_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSaveDiyOutlookRequestAsync_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSaveDiyOutlookRequestAsync_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1062,7 +1070,7 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 					StickerIds = (LocalPresetData.StickerIds ?? new int[0]),
 					DecorationIds = (LocalPresetData.DecorateIds ?? new int[0])
 				};
-				MotorcycleUiModelUtil.Instance.LoadMotorByParam(param, (UiModelBase _) =>
+				MotorcycleUiModelUtil.Instance.LoadMotorByParam(VehicleSkeletalHandle, param, (UiModelBase _) =>
 				{
 					CloseMe();
 				});
@@ -1079,16 +1087,16 @@ public class MotorcycleDiyEditRootView(UiViewInfo viewInfo) : UiViewBase(viewInf
 
 	private void AddHomeBtnExtraCallback()
 	{
-		UiBehaviourHomeBtn?.AddExtraAsyncCallback([AsyncStateMachine(typeof(_003C_003CAddHomeBtnExtraCallback_003Eb__48_0_003Ed))] () =>
+		UiBehaviourHomeBtn?.AddExtraAsyncCallback([AsyncStateMachine(typeof(_003C_003CAddHomeBtnExtraCallback_003Eb__49_0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CAddHomeBtnExtraCallback_003Eb__48_0_003Ed obj = default;
+			_003C_003CAddHomeBtnExtraCallback_003Eb__49_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = this;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CAddHomeBtnExtraCallback_003Eb__48_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CAddHomeBtnExtraCallback_003Eb__49_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		});
 	}

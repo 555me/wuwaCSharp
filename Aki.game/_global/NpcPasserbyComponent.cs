@@ -14,6 +14,12 @@ using UnrealEngine;
 
 public class NpcPasserbyComponent : EntityComponent
 {
+	public PasserbyGeneratorComponent? GeneratorComp;
+
+	public CharacterActorComponent? ActorComp;
+
+	public float DelayTime;
+
 	private const string NPC_PB = "NpcPb";
 
 	private const int END_DISTANCE = 30;
@@ -28,15 +34,13 @@ public class NpcPasserbyComponent : EntityComponent
 
 	private const int ENABLE_IK_MIN_ANGLE_DEGREE = 5;
 
-	private BaseCharacterComponent? ActorComp;
-
 	private CharacterAnimationComponent? AnimComp;
 
 	private BaseMoveComponent? MoveComp;
 
 	private int SplineId;
 
-	private int GeneratorEntityId;
+	private int GeneratorPbDataId;
 
 	private bool IsLoop;
 
@@ -72,6 +76,20 @@ public class NpcPasserbyComponent : EntityComponent
 
 	private NpcPerformComponent? PerformComp;
 
+	private IPasserbyNpcLiftMove? LiftMoveConfig;
+
+	private EntityHandle? GeneratorHandle;
+
+	private bool IsRidingElevator;
+
+	private FVectorDouble StandOffset;
+
+	private Vector VectorProxy = new Vector();
+
+	private int StandYaw;
+
+	private int? StandCollisionHandle;
+
 	private bool ShouldDestroySelf;
 
 	private readonly Vector FinishPoint = Vector.Create();
@@ -79,6 +97,8 @@ public class NpcPasserbyComponent : EntityComponent
 	private int ExceptionCounter = 5000;
 
 	private bool IsRequestDestroy;
+
+	private TimerHandle? MoveTimer;
 
 	public override bool NeedCreateInternal => true;
 
@@ -88,12 +108,18 @@ public class NpcPasserbyComponent : EntityComponent
 
 	public override bool NeedActivateInternal => true;
 
+	public override bool NeedPostActivateInternal => true;
+
+	public override bool NeedEndInternal => true;
+
+	public override bool NeedDisableInternal => true;
+
 	public override bool NeedTickInternal => true;
 
 	protected override bool OnCreate(IEntityArgs? args = null)
 	{
 		ShouldDestroySelf = false;
-		ActorComp = ((EntityComponent)this).Entity.CheckGetComponent<BaseCharacterComponent>();
+		ActorComp = ((EntityComponent)this).Entity.CheckGetComponent<CharacterActorComponent>();
 		AnimComp = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
 		MoveComp = ((EntityComponent)this).Entity.GetComponent<BaseMoveComponent>();
 		if (ActorComp == null || MoveComp == null)
@@ -105,23 +131,50 @@ public class NpcPasserbyComponent : EntityComponent
 
 	protected override bool OnStart()
 	{
-		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017a: Invalid comparison between Unknown and I4
-		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0205: Invalid comparison between Unknown and I4
+		//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025e: Invalid comparison between Unknown and I4
+		//IL_02de: Unknown result type (might be due to invalid IL or missing references)
 		CreatureDataComponent creatureData = ActorComp.CreatureData;
 		EntityComponentPb? valueOrDefault = creatureData.ComponentDataMap.GetValueOrDefault("NpcPb");
 		NpcPb val = ((valueOrDefault != null) ? valueOrDefault.NpcPb : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)186, (ELogAuthor)43, "特效NPC没有NpcPb相关配置数据", new ReadOnlySpan<(string, object)>(("PbDataId", (object)creatureData.GetPbDataId())));
+			Log.Instance.Error((ELogModule)189, (ELogAuthor)43, "特效NPC没有NpcPb相关配置数据", new ReadOnlySpan<(string, object)>(("PbDataId", (object)creatureData.GetPbDataId())));
 			return false;
 		}
 		SplineId = val.SplineEntityId;
-		GeneratorEntityId = val.SpawnEntityId;
-		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(GeneratorEntityId);
+		GeneratorPbDataId = val.SpawnEntityId;
+		long ownerIncId = creatureData.GetOwnerIncId();
+		if (ownerIncId > 0)
+		{
+			GeneratorHandle = CreatureModel.Instance.GetEntity(ownerIncId);
+			if (GeneratorPbDataId == 0)
+			{
+				GeneratorPbDataId = GeneratorHandle?.PbDataId ?? 0;
+			}
+		}
+		if (GeneratorHandle == null && GeneratorPbDataId > 0)
+		{
+			GeneratorHandle = CreatureModel.Instance.GetEntityByPbDataId(GeneratorPbDataId);
+		}
+		EntityHandle? generatorHandle = GeneratorHandle;
+		object generatorComp;
+		if (generatorHandle == null)
+		{
+			generatorComp = null;
+		}
+		else
+		{
+			WorldEntity? entity = generatorHandle.Entity;
+			generatorComp = ((entity != null) ? ((Entity)entity).GetComponent<PasserbyGeneratorComponent>() : null);
+		}
+		GeneratorComp = (PasserbyGeneratorComponent?)generatorComp;
+		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(GeneratorPbDataId);
 		if (completeEntityData == null)
 		{
-			Log.Instance.Error((ELogModule)186, (ELogAuthor)51, "特效NPC没有行人生成器相关配置数据", new ReadOnlySpan<(string, object)>(("GeneratorEntityId", (object)GeneratorEntityId)));
+			Log.Instance.Error((ELogModule)189, (ELogAuthor)51, "特效NPC没有行人生成器相关配置数据", new ReadOnlySpan<(string, object)>(("GeneratorEntityId", (object)GeneratorPbDataId)));
 			return false;
 		}
 		PasserbyNpcSpawnComponent component = TdUtils.GetComponent<PasserbyNpcSpawnComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)117);
@@ -131,17 +184,33 @@ public class NpcPasserbyComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", creatureData.GetPbDataId());
 			buffer[1] = ("GeneratorId", (completeEntityData != null) ? new int?(completeEntityData.Id) : ((int?)null));
-			instance.Error((ELogModule)186, (ELogAuthor)51, "获取行人NPC生成器配置失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)51, "获取行人NPC生成器配置失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		IPasserbyNpcMoveBase moveConfig = component.MoveConfig;
-		if (moveConfig != null && (int)moveConfig.Type <= 0)
+		if (moveConfig != null && (int)moveConfig.Type == 1)
 		{
 			IPasserbyNpcMoveBase moveConfig2 = component.MoveConfig;
-			IPasserbyNpcSplineMove val2 = (IPasserbyNpcSplineMove)(object)((moveConfig2 is IPasserbyNpcSplineMove) ? moveConfig2 : null);
-			if (val2 != null && val2.Routes != null)
+			IPasserbyNpcLiftMove val2 = (IPasserbyNpcLiftMove)(object)((moveConfig2 is IPasserbyNpcLiftMove) ? moveConfig2 : null);
+			if (val2 == null)
 			{
-				foreach (IPasserbyNpcSpline route in val2.Routes)
+				return false;
+			}
+			if (!InitLiftRide(val2, val))
+			{
+				return false;
+			}
+			StandCollisionHandle = ActorComp.DisableCollision("[NpcPasserbyComponent.OnStart] 乘电梯，出生点不参与碰撞");
+			goto IL_037c;
+		}
+		IPasserbyNpcMoveBase moveConfig3 = component.MoveConfig;
+		if (moveConfig3 != null && (int)moveConfig3.Type == 0)
+		{
+			IPasserbyNpcMoveBase moveConfig4 = component.MoveConfig;
+			IPasserbyNpcSplineMove val3 = (IPasserbyNpcSplineMove)(object)((moveConfig4 is IPasserbyNpcSplineMove) ? moveConfig4 : null);
+			if (val3 != null && val3.Routes != null)
+			{
+				foreach (IPasserbyNpcSpline route in val3.Routes)
 				{
 					if (SplineId != route.SplineEntityId)
 					{
@@ -165,39 +234,265 @@ public class NpcPasserbyComponent : EntityComponent
 					MoveSpeed = route.MoveState.MoveSpeed;
 					break;
 				}
-				IdleUseGroupDA = false;
-				IdleEffectAsset = null;
-				IdleMatControllerPath = component.NpcMaterialDa;
-				IPasserbyNpcPerformance bornPerformance = component.BornPerformance;
-				BornDAPath = ((bornPerformance != null) ? bornPerformance.EffectGroupDa : null) ?? string.Empty;
-				IPasserbyNpcPerformance destroyPerformance = component.DestroyPerformance;
-				DestroyDAPath = ((destroyPerformance != null) ? destroyPerformance.EffectGroupDa : null) ?? string.Empty;
-				if (!string.IsNullOrEmpty(IdleMatControllerPath))
-				{
-					IdleEffectAsset = ResourceSystem.Instance.Load<UObject>(IdleMatControllerPath, "js_undefined");
-					if (IdleEffectAsset is EffectModelGroup)
-					{
-						IdleUseGroupDA = true;
-					}
-				}
-				PerformComp = ((EntityComponent)this).Entity.GetComponent<NpcPerformComponent>();
-				EventSystem.Instance.RemoveWithTarget<bool>(((EntityComponent)this).Entity, EEventName.NpcVisibleChanged, OnNpcVisibleChanged);
-				EventSystem.Instance.AddWithTarget<bool>(((EntityComponent)this).Entity, EEventName.NpcVisibleChanged, OnNpcVisibleChanged);
-				EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.NpcPendingDestroy, OnNpcPendingDestroy);
-				EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.NpcPendingDestroy, OnNpcPendingDestroy);
-				UCharacterMovementComponent characterMovement = ((ACharacter)ActorComp.Actor).CharacterMovement;
-				characterMovement.KuroSetPredictionDataMaxMoveDeltaTime(1f);
-				characterMovement.MaxSimulationTimeStep = 1f;
-				return true;
+				goto IL_037c;
 			}
 		}
 		return false;
+		IL_037c:
+		IdleUseGroupDA = false;
+		IdleEffectAsset = null;
+		IdleMatControllerPath = component.NpcMaterialDa;
+		IPasserbyNpcPerformance bornPerformance = component.BornPerformance;
+		BornDAPath = ((bornPerformance != null) ? bornPerformance.EffectGroupDa : null) ?? string.Empty;
+		IPasserbyNpcPerformance destroyPerformance = component.DestroyPerformance;
+		DestroyDAPath = ((destroyPerformance != null) ? destroyPerformance.EffectGroupDa : null) ?? string.Empty;
+		if (!string.IsNullOrEmpty(IdleMatControllerPath))
+		{
+			IdleEffectAsset = ResourceSystem.Instance.Load<UObject>(IdleMatControllerPath, "js_undefined");
+			if (IdleEffectAsset is EffectModelGroup)
+			{
+				IdleUseGroupDA = true;
+			}
+		}
+		PerformComp = ((EntityComponent)this).Entity.GetComponent<NpcPerformComponent>();
+		EventSystem.Instance.RemoveWithTarget<bool>(((EntityComponent)this).Entity, EEventName.NpcVisibleChanged, OnNpcVisibleChanged);
+		EventSystem.Instance.AddWithTarget<bool>(((EntityComponent)this).Entity, EEventName.NpcVisibleChanged, OnNpcVisibleChanged);
+		EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.NpcPendingDestroy, OnNpcPendingDestroy);
+		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.NpcPendingDestroy, OnNpcPendingDestroy);
+		UCharacterMovementComponent characterMovement = ((ACharacter)ActorComp.Actor).CharacterMovement;
+		characterMovement.KuroSetPredictionDataMaxMoveDeltaTime(1f);
+		characterMovement.MaxSimulationTimeStep = 1f;
+		return true;
+	}
+
+	private bool InitLiftRide(IPasserbyNpcLiftMove liftMove, NpcPb npcPb)
+	{
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		IPasserbyNpcRideLiftLeaveOnArrivalMove npcLiftConfig = liftMove.NpcLiftConfig;
+		if (npcLiftConfig == null)
+		{
+			Log.Instance.Error((ELogModule)189, (ELogAuthor)116, "行人NPC乘电梯配置为空", new ReadOnlySpan<(string, object)>(("PbDataId", (object)ActorComp.CreatureData.GetPbDataId())));
+			return false;
+		}
+		LiftMoveConfig = liftMove;
+		IsLoop = false;
+		NpcStandPosPb npcStandPos = npcPb.NpcStandPos;
+		if (((npcStandPos != null) ? npcStandPos.StandOffset : null) != null)
+		{
+			StandOffset = new FVectorDouble((double)npcStandPos.StandOffset.X, (double)npcStandPos.StandOffset.Y, (double)npcStandPos.StandOffset.Z);
+		}
+		StandYaw = ((npcStandPos != null) ? npcStandPos.StandYaw : 0);
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray6<(string, object)> buffer = default;
+		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
+		buffer[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
+		buffer[2] = ("CreatureDataId", ActorComp.CreatureData.GetCreatureDataId());
+		buffer[3] = ("LiftEntityId", npcLiftConfig.LiftEntityId);
+		buffer[4] = ("StandOffset", $"({StandOffset.X},{StandOffset.Y},{StandOffset.Z})");
+		buffer[5] = ("StandYaw", StandYaw);
+		instance.Info((ELogModule)189, (ELogAuthor)116, "行人NPC绑定电梯", (ReadOnlySpan<(string, object)>)buffer);
+		IsRidingElevator = true;
+		return true;
 	}
 
 	protected override void OnActivate()
 	{
 		RefreshPerformByVisibility(PerformComp?.IsVisibleToPlayer ?? false);
-		TryMoveAlongPath();
+		if (IsRidingElevator)
+		{
+			GeneratorComp?.RegisterLiftPassenger(this);
+		}
+		else
+		{
+			TryMoveAlongPath();
+		}
+	}
+
+	protected override void OnPostActivate()
+	{
+		if (IsRidingElevator)
+		{
+			AttachToStandPos();
+		}
+		EnableStandCollision();
+	}
+
+	protected override bool OnEnd()
+	{
+		GeneratorComp?.UnregisterLiftPassenger(this);
+		ClearMoveTimer();
+		EnableStandCollision();
+		return true;
+	}
+
+	private void AttachToStandPos()
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+		if (GeneratorHandle == null)
+		{
+			return;
+		}
+		BaseActorComponent component = ((Entity)GeneratorHandle.Entity).GetComponent<BaseActorComponent>();
+		if (component != null)
+		{
+			FVectorDouble actorLocation = component.ActorLocation;
+			float yaw = component.ActorRotationProxy.Yaw;
+			FVectorDouble val = StandOffset;
+			if (yaw != 0f)
+			{
+				double num = yaw;
+				FVectorDouble actorUp = component.ActorUp;
+				val = val.RotateAngleAxis(num, ref actorUp);
+			}
+			FVectorDouble val2 = (ref actorLocation) + (ref val);
+			if (ActorComp != null)
+			{
+				VectorProxy.X = val2.X;
+				VectorProxy.Y = val2.Y;
+				VectorProxy.Z = val2.Z;
+				ActorComp.TeleportAndFindStandLocation(VectorProxy);
+			}
+			else
+			{
+				ActorComp.SetActorLocation(val2, "NpcPasserbyComponent.AttachToStandPos", sweep: false);
+			}
+			float num2 = yaw + (float)StandYaw;
+			ActorComp?.SetInputRotatorByNumber(0f, num2, 0f);
+			ActorComp.SetActorRotation(new FRotator(0f, num2, 0f), "NpcPasserbyComponent.AttachToStandPos", sweep: false);
+		}
+	}
+
+	private void EnableStandCollision()
+	{
+		int? standCollisionHandle = StandCollisionHandle;
+		if ((standCollisionHandle.HasValue && standCollisionHandle != -1) || 1 == 0)
+		{
+			int value = StandCollisionHandle.Value;
+			ActorComp?.EnableCollision(value);
+			StandCollisionHandle = null;
+		}
+	}
+
+	public void NotifyLeaveLiftFailed()
+	{
+		ClearMoveTimer();
+		IsRidingElevator = false;
+		SendMessage();
+	}
+
+	public void StartDepartFromLift(IPasserbyNpcFloorSpline targetSpline, float delaySeconds)
+	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Expected Obj, but got Unknown
+		ClearMoveTimer();
+		DelayTime = delaySeconds;
+		IPasserbyNpcMoveState moveState = targetSpline.MoveState;
+		if (moveState != null)
+		{
+			MoveState = moveState.MoveState;
+			bool flag = false;
+			if (moveState.UseAbpMappingSpeed == true)
+			{
+				int moveStateAbpSpeed = GetMoveStateAbpSpeed(MoveState);
+				if (moveStateAbpSpeed != 0)
+				{
+					MoveSpeed = moveStateAbpSpeed;
+					flag = true;
+				}
+			}
+			if (!flag)
+			{
+				MoveSpeed = moveState.MoveSpeed;
+			}
+		}
+		SplineId = targetSpline.SplineEntityId;
+		Vector lateralOffset = ComputeLateralOffset(SplineId);
+		float num = delaySeconds * 1000f;
+		if (num < 20f)
+		{
+			TryMoveAlongPath(lateralOffset);
+			return;
+		}
+		MoveTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+		{
+			MoveTimer = null;
+			TryMoveAlongPath(lateralOffset);
+		}), num, (Stat)null, (string)null, true, 1f);
+	}
+
+	private void ClearMoveTimer()
+	{
+		if (MoveTimer != null && MoveTimer.Valid())
+		{
+			TimerHandle? moveTimer = MoveTimer;
+			if (moveTimer != null)
+			{
+				moveTimer.Remove();
+			}
+		}
+		MoveTimer = null;
+	}
+
+	private Vector? ComputeLateralOffset(int splineId)
+	{
+		WorldEntity worldEntity = GeneratorHandle?.Entity;
+		if (worldEntity == null)
+		{
+			return null;
+		}
+		BaseActorComponent component = ((Entity)worldEntity).GetComponent<BaseActorComponent>();
+		if (component == null)
+		{
+			return null;
+		}
+		GameSplineComponent gameSplineComponent = new GameSplineComponent(splineId);
+		if (!gameSplineComponent.InitializeWithSubPoints(ActorComp.CreatureData.GetPbDataId()))
+		{
+			return null;
+		}
+		List<PatrolPoint> pathPoint = gameSplineComponent.PathPoint;
+		if (pathPoint.Count == 0 || pathPoint[0].Point == null)
+		{
+			return null;
+		}
+		Vector actorLocationProxy = component.ActorLocationProxy;
+		Vector? point = pathPoint[0].Point;
+		double num = point.X - actorLocationProxy.X;
+		double num2 = point.Y - actorLocationProxy.Y;
+		double num3 = Math.Sqrt(num * num + num2 * num2);
+		if (num3 <= 0.0001)
+		{
+			return null;
+		}
+		num /= num3;
+		num2 /= num3;
+		Vector actorLocationProxy2 = ActorComp.ActorLocationProxy;
+		double num4 = actorLocationProxy2.X - actorLocationProxy.X;
+		double num5 = actorLocationProxy2.Y - actorLocationProxy.Y;
+		double num6 = num4 * num + num5 * num2;
+		double num7 = num4 - num6 * num;
+		double num8 = num5 - num6 * num2;
+		if (Math.Abs(num7) <= 0.0001 && Math.Abs(num8) <= 0.0001)
+		{
+			return null;
+		}
+		return Vector.Create(num7, num8, 0.0);
 	}
 
 	protected override void OnTick(float delta)
@@ -210,18 +505,18 @@ public class NpcPasserbyComponent : EntityComponent
 				SendMessage();
 			}
 		}
-		if (CheckMoveException(delta) && ExceptionCounter <= 0)
+		if (!IsRidingElevator && CheckMoveException(delta) && ExceptionCounter <= 0)
 		{
 			SendMessage();
 		}
 		TryEnableIK();
 	}
 
-	private bool InitSpline(int splineId)
+	private bool InitSpline(int splineId, Vector? lateralOffset = null)
 	{
-		//IL_0270: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0275: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
 		GameSplineComponent gameSplineComponent = new GameSplineComponent(splineId);
 		if (!gameSplineComponent.InitializeWithSubPoints(ActorComp.CreatureData.GetPbDataId()))
 		{
@@ -229,7 +524,7 @@ public class NpcPasserbyComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer[1] = ("SplineId", splineId);
-			instance.Error((ELogModule)186, (ELogAuthor)43, "特效NPC找不到对应的样条实体或实体上没有样条组件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)43, "特效NPC找不到对应的样条实体或实体上没有样条组件", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		List<PatrolPoint> pathPoint = gameSplineComponent.PathPoint;
@@ -239,7 +534,7 @@ public class NpcPasserbyComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer2[1] = ("SplineId", splineId);
-			instance2.Error((ELogModule)186, (ELogAuthor)43, "特效NPC样条点数量小于2", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)189, (ELogAuthor)43, "特效NPC样条点数量小于2", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		List<MoveCharacterPoint> list = new List<MoveCharacterPoint>();
@@ -247,10 +542,11 @@ public class NpcPasserbyComponent : EntityComponent
 		int num = 0;
 		foreach (PatrolPoint item in pathPoint)
 		{
+			Vector point = item.Point;
 			MoveCharacterPoint moveCharacterPoint = new MoveCharacterPoint
 			{
 				Index = (item.IsMain ? num : (-1)),
-				Position = item.Point,
+				Position = ((lateralOffset == null) ? point : Vector.Create(point.X + lateralOffset.X, point.Y + lateralOffset.Y, point.Z)),
 				MoveState = (EPatrolMoveState)(((Nullable)MoveState) ?? 1),
 				MoveSpeed = (MoveSpeed ?? MoveComp?.CurrentMovementSettings?.WalkSpeed ?? 100f)
 			};
@@ -278,7 +574,7 @@ public class NpcPasserbyComponent : EntityComponent
 			Loop = IsLoop,
 			CircleMove = IsLoop,
 			UsePreviousIndex = true,
-			UseNearestPoint = true,
+			UseNearestPoint = (lateralOffset == null),
 			ReturnFalseWhenNavigationFailed = false
 		};
 		if (!IsLoop)
@@ -320,7 +616,7 @@ public class NpcPasserbyComponent : EntityComponent
 		IsRequestDestroy = true;
 		VfxNpcPatrolFinishRequest val = VfxNpcPatrolFinishRequest.Create();
 		val.EntityId = MathUtils.Instance.NumberToLong(ActorComp.CreatureData.GetCreatureDataId());
-		Net.Instance.Call((ERequestMessageId)26210, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22801, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -329,14 +625,21 @@ public class NpcPasserbyComponent : EntityComponent
 			VfxNpcPatrolFinishResponse val2 = (VfxNpcPatrolFinishResponse)msg;
 			if (val2 != null && (int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 16241);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 26920);
 			}
 		}), 0);
 	}
 
-	protected void TryMoveAlongPath()
+	protected void TryMoveAlongPath(Vector? lateralOffset = null)
 	{
-		if (InitSpline(SplineId) && MoveConfig != null)
+		IsRidingElevator = false;
+		ExceptionCounter = 5000;
+		CharacterActorComponent? actorComp = ActorComp;
+		if (actorComp != null)
+		{
+			actorComp.LastActorLocation.DeepCopy(ActorComp.ActorLocationProxy);
+		}
+		if (InitSpline(SplineId, lateralOffset) && MoveConfig != null)
 		{
 			MoveComp.MoveAlongPath(MoveConfig, "NpcPasserbyComponent.TryMoveAlongPath");
 		}
@@ -449,7 +752,7 @@ public class NpcPasserbyComponent : EntityComponent
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 			buffer[2] = ("Path", daPath);
-			instance.Error((ELogModule)186, (ELogAuthor)116, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)116, text, (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		AttachEffectToActor(num, reason);
@@ -472,7 +775,7 @@ public class NpcPasserbyComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("Handle", handle);
-			instance.Warn((ELogModule)186, (ELogAuthor)116, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)189, (ELogAuthor)116, text, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -517,8 +820,24 @@ public class NpcPasserbyComponent : EntityComponent
 		}
 	}
 
+	protected override void OnDisable(string reason)
+	{
+		ClearMoveTimer();
+	}
+
 	protected override bool OnClear()
 	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		GeneratorComp?.UnregisterLiftPassenger(this);
+		GeneratorComp = null;
+		GeneratorHandle = null;
+		StandOffset = default;
+		IsRidingElevator = false;
+		IsRequestDestroy = false;
+		StandYaw = 0;
+		StandCollisionHandle = -1;
+		MoveState = null;
+		ClearMoveTimer();
 		StopBornEffect("NpcPasserbyComponent.OnClear");
 		StopIdleEffect("NpcPasserbyComponent.OnClear");
 		StopEffect(ref DeathEffectHandle, "NpcPasserbyComponent.OnClear");
@@ -536,7 +855,7 @@ public class NpcPasserbyComponent : EntityComponent
 	{
 		if (AnimComp != null && ActorComp?.Owner is BP_BaseNPC_C bP_BaseNPC_C)
 		{
-			BaseCharacterComponent? actorComp = ActorComp;
+			CharacterActorComponent? actorComp = ActorComp;
 			bool flag = actorComp != null && actorComp.MoveComp?.IsMoving == true && Math.Abs(AnimComp.DegMovementSlope) > 5f;
 			if (flag != IsIkEnabled)
 			{
@@ -576,11 +895,21 @@ public class NpcPasserbyComponent : EntityComponent
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
+		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0274: Unknown result type (might be due to invalid IL or missing references)
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
 		{
 			return false;
 		}
 		NpcPasserbyComponent npcPasserbyComponent = (NpcPasserbyComponent)(object)componentTemplate;
+		if (npcPasserbyComponent.GeneratorComp == null)
+		{
+			GeneratorComp = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)GeneratorComp), "GeneratorComp"))
+		{
+			return false;
+		}
 		if (npcPasserbyComponent.ActorComp == null)
 		{
 			ActorComp = null;
@@ -589,6 +918,7 @@ public class NpcPasserbyComponent : EntityComponent
 		{
 			return false;
 		}
+		DelayTime = npcPasserbyComponent.DelayTime;
 		if (npcPasserbyComponent.AnimComp == null)
 		{
 			AnimComp = null;
@@ -606,7 +936,7 @@ public class NpcPasserbyComponent : EntityComponent
 			return false;
 		}
 		SplineId = npcPasserbyComponent.SplineId;
-		GeneratorEntityId = npcPasserbyComponent.GeneratorEntityId;
+		GeneratorPbDataId = npcPasserbyComponent.GeneratorPbDataId;
 		IsLoop = npcPasserbyComponent.IsLoop;
 		IsIkEnabled = npcPasserbyComponent.IsIkEnabled;
 		MoveState = npcPasserbyComponent.MoveState;
@@ -645,6 +975,34 @@ public class NpcPasserbyComponent : EntityComponent
 		{
 			return false;
 		}
+		if (npcPasserbyComponent.LiftMoveConfig == null)
+		{
+			LiftMoveConfig = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LiftMoveConfig), "LiftMoveConfig"))
+		{
+			return false;
+		}
+		if (npcPasserbyComponent.GeneratorHandle == null)
+		{
+			GeneratorHandle = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)GeneratorHandle), "GeneratorHandle"))
+		{
+			return false;
+		}
+		IsRidingElevator = npcPasserbyComponent.IsRidingElevator;
+		StandOffset = npcPasserbyComponent.StandOffset;
+		if (npcPasserbyComponent.VectorProxy == null)
+		{
+			VectorProxy = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)VectorProxy), "VectorProxy"))
+		{
+			return false;
+		}
+		StandYaw = npcPasserbyComponent.StandYaw;
+		StandCollisionHandle = npcPasserbyComponent.StandCollisionHandle;
 		ShouldDestroySelf = npcPasserbyComponent.ShouldDestroySelf;
 		if (npcPasserbyComponent.FinishPoint != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)FinishPoint), "FinishPoint"))
 		{
@@ -652,6 +1010,20 @@ public class NpcPasserbyComponent : EntityComponent
 		}
 		ExceptionCounter = npcPasserbyComponent.ExceptionCounter;
 		IsRequestDestroy = npcPasserbyComponent.IsRequestDestroy;
+		if (npcPasserbyComponent.MoveTimer == null)
+		{
+			MoveTimer = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)MoveTimer), "MoveTimer"))
+		{
+			return false;
+		}
 		return true;
+	}
+
+	public NpcPasserbyComponent()
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Expected Obj, but got Unknown
 	}
 }

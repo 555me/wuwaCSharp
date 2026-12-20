@@ -17,5 +17,6 @@ public enum ECommonQteViewType_Drag : byte
 	穗穗下滑界面,
 	沙盘滑动界面,
 	莉莉左滑界面,
+	HuntBulbs缩圈方向滑动,
 	ECommonQteViewType_MAX
 }

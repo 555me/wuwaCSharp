@@ -9,7 +9,7 @@ public class WheelTowerSmallBuffItem : UiPanelBase
 {
 	protected override void OnRegisterComponent()
 	{
-		int num = 4;
+		int num = 6;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -21,6 +21,10 @@ public class WheelTowerSmallBuffItem : UiPanelBase
 		span[num2] = (1, typeof(UUIItem));
 		num2++;
 		span[num2] = (3, typeof(UUITexture));
+		num2++;
+		span[num2] = (4, typeof(UUITexture));
+		num2++;
+		span[num2] = (5, typeof(UUISprite));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -33,8 +37,8 @@ public class WheelTowerSmallBuffItem : UiPanelBase
 
 	public void Refresh(int buffId)
 	{
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = buffId > 0;
 		UUIItem? item = GetItem(1);
 		if (item != null)
@@ -46,6 +50,7 @@ public class WheelTowerSmallBuffItem : UiPanelBase
 		{
 			item2.SetUIActive(flag);
 		}
+		RefreshBuffBg(WheelTowerModel.Instance.IsSpecialBuff(buffId));
 		if (flag)
 		{
 			Nullable buffConfigById = WheelTowerConfig.Instance.GetBuffConfigById(buffId);
@@ -54,6 +59,28 @@ public class WheelTowerSmallBuffItem : UiPanelBase
 				NewTowerBuff value = buffConfigById.Value;
 				SetTextureByPath(value.Icon, GetTexture(3));
 			}
+		}
+	}
+
+	private void RefreshBuffBg(bool isAssistance)
+	{
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		UUITexture? texture = GetTexture(4);
+		if (texture != null)
+		{
+			((UUIItem)texture).SetUIActive(!isAssistance);
+		}
+		UUISprite? sprite = GetSprite(5);
+		if (sprite != null)
+		{
+			((UUIItem)sprite).SetUIActive(isAssistance);
+		}
+		UUITexture texture2 = GetTexture(3);
+		if (texture2 != null)
+		{
+			bool flag = isAssistance;
+			Nullable val = ((UUIItem)texture2).changeColor;
+			((UUIItem)texture2).SetChangeColor(flag, ref val);
 		}
 	}
 

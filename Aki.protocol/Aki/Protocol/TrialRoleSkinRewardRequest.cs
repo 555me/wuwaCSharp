@@ -11,7 +11,7 @@ public sealed class TrialRoleSkinRewardRequest : IMessage<TrialRoleSkinRewardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleSkinTrialInfoIdFieldNumber = 1;
+	public const int RoleSkinTrialInfoIdFieldNumber = 4;
 
 	private int roleSkinTrialInfoId_;
 
@@ -126,7 +126,7 @@ public sealed class TrialRoleSkinRewardRequest : IMessage<TrialRoleSkinRewardReq
 	{
 		if (RoleSkinTrialInfoId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(RoleSkinTrialInfoId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrialRoleSkinRewardRequest : IMessage<TrialRoleSkinRewardReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

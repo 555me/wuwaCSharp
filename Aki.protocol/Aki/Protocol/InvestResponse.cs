@@ -13,7 +13,7 @@ public sealed class InvestResponse : IMessage<InvestResponse>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
@@ -21,21 +21,21 @@ public sealed class InvestResponse : IMessage<InvestResponse>, IMessage, IEquata
 
 	private int gold_;
 
-	public const int SuccessFieldNumber = 14;
+	public const int SuccessFieldNumber = 13;
 
 	private bool success_;
 
-	public const int EvaluationLevelFieldNumber = 8;
+	public const int EvaluationLevelFieldNumber = 1;
 
 	private int evaluationLevel_;
 
-	public const int RoleProperSettleFieldNumber = 2;
+	public const int RoleProperSettleFieldNumber = 3;
 
-	private static readonly FieldCodec<RoleProperSettle> _repeated_roleProperSettle_codec = FieldCodec.ForMessage<RoleProperSettle>(18u, Aki.Protocol.RoleProperSettle.Parser);
+	private static readonly FieldCodec<RoleProperSettle> _repeated_roleProperSettle_codec = FieldCodec.ForMessage<RoleProperSettle>(26u, Aki.Protocol.RoleProperSettle.Parser);
 
 	private readonly RepeatedField<RoleProperSettle> roleProperSettle_ = new RepeatedField<RoleProperSettle>();
 
-	public const int HeatFieldNumber = 1;
+	public const int HeatFieldNumber = 12;
 
 	private int heat_;
 
@@ -277,17 +277,17 @@ public sealed class InvestResponse : IMessage<InvestResponse>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Heat != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Heat);
-		}
-		roleProperSettle_.WriteTo(ref output, _repeated_roleProperSettle_codec);
 		if (EvaluationLevel != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(EvaluationLevel);
 		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteEnum((int)ErrorCode);
+		}
+		roleProperSettle_.WriteTo(ref output, _repeated_roleProperSettle_codec);
 		if (BaseGold != 0)
 		{
 			output.WriteRawTag((byte)72);
@@ -298,14 +298,14 @@ public sealed class InvestResponse : IMessage<InvestResponse>, IMessage, IEquata
 			output.WriteRawTag((byte)80);
 			output.WriteInt32(Gold);
 		}
-		if (ErrorCode != ErrorCode.Success)
+		if (Heat != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(Heat);
 		}
 		if (Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(Success);
 		}
 		if (_unknownFields != null)
@@ -406,13 +406,13 @@ public sealed class InvestResponse : IMessage<InvestResponse>, IMessage, IEquata
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				Heat = input.ReadInt32();
-				break;
-			case 18u:
-				roleProperSettle_.AddEntriesFrom(ref input, _repeated_roleProperSettle_codec);
-				break;
-			case 64u:
 				EvaluationLevel = input.ReadInt32();
+				break;
+			case 16u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 26u:
+				roleProperSettle_.AddEntriesFrom(ref input, _repeated_roleProperSettle_codec);
 				break;
 			case 72u:
 				BaseGold = input.ReadInt32();
@@ -420,10 +420,10 @@ public sealed class InvestResponse : IMessage<InvestResponse>, IMessage, IEquata
 			case 80u:
 				Gold = input.ReadInt32();
 				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 96u:
+				Heat = input.ReadInt32();
 				break;
-			case 112u:
+			case 104u:
 				Success = input.ReadBool();
 				break;
 			}

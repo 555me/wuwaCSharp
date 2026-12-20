@@ -70,7 +70,7 @@ public class BulletActionAfterInit : BulletActionBase
 			val4.RandomInitSpeed = bulletInfo.RandomInitSpeedOffset.ToProtocolVector();
 			CompressData(val4);
 			bulletInfo.ContextIdSubmitted = true;
-			CombatNet.Instance.Send((EPushMessageId)26882, attacker, (IMessage)(object)val4, bulletInfo.PreContextId, bulletInfo.ContextId);
+			CombatNet.Instance.Send((EPushMessageId)23793, attacker, (IMessage)(object)val4, bulletInfo.PreContextId, bulletInfo.ContextId);
 			if (BulletConstant.Instance.OpenCreateLog)
 			{
 				if (!flag)

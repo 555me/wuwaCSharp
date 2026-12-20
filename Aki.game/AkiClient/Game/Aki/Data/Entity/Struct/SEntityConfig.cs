@@ -21,6 +21,8 @@ public class SEntityConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 
 	internal static int __PropertyOffset_Name;
 
+	internal static int __PropertyOffset_EntityType;
+
 	internal static int __PropertyOffset_Title;
 
 	private FText? _Title;
@@ -126,6 +128,21 @@ public class SEntityConfig : UnrealUserDefinedStructProxy, IUnrealScriptStructPr
 		set
 		{
 			FString.CopyFrom((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_Name), value);
+		}
+	}
+
+	public unsafe TEnumAsByte<EEntityType> EntityType
+	{
+		get
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			return Unsafe.Read<TEnumAsByte<EEntityType>>((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_EntityType));
+		}
+		set
+		{
+			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+			Unsafe.Write((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_EntityType), value);
 		}
 	}
 

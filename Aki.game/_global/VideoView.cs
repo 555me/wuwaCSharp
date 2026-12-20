@@ -12,6 +12,7 @@ using CSharpScript.Game.Module.LevelLoading;
 using CSharpScript.Game.Module.Plot;
 using CSharpScript.Game.Module.Plot.Flow;
 using CSharpScript.Game.Module.Plot.PlotView;
+using CSharpScript.Game.Module.Plot.Sequence;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -21,7 +22,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__45 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -65,7 +66,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__45>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__47>(ref val, ref this);
 						return;
 					}
 					goto IL_008d;
@@ -115,7 +116,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingCloseSequenceAsync_003Ed__51 : IAsyncStateMachine
+	private struct _003COnPlayingCloseSequenceAsync_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -163,7 +164,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__51>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__55>(ref val, ref this);
 						return;
 					}
 					goto IL_00c1;
@@ -204,7 +205,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingStartSequenceAsync_003Ed__47 : IAsyncStateMachine
+	private struct _003COnPlayingStartSequenceAsync_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -257,7 +258,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__47>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingStartSequenceAsync_003Ed__51>(ref val, ref this);
 						return;
 					}
 					goto IL_00c1;
@@ -298,7 +299,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPrepareVisualResourcesAsync_003Ed__56 : IAsyncStateMachine
+	private struct _003CPrepareVisualResourcesAsync_003Ed__60 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -314,26 +315,26 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 		private void MoveNext()
 		{
-			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0135: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			VideoView videoView = _003C_003E4__this;
 			try
@@ -346,14 +347,14 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						val = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_014c;
+						goto IL_0147;
 					}
 					float num2 = (param?.Mp4FadeOutTime).GetValueOrDefault() * 1000f;
 					float num3 = (param?.BlackBorderFadeOutTime).GetValueOrDefault() * 1000f;
-					_003CreplaceMaterialTask_003E5__2 = videoView.LoadReplaceMaterialAsync(param.ProgramSpecialConfig);
+					_003CreplaceMaterialTask_003E5__2 = videoView.LoadReplaceMaterialAsync(param);
 					if (!(num2 > 0f) && !(num3 > 0f))
 					{
-						goto IL_00f8;
+						goto IL_00f3;
 					}
 					UniTask val2 = PlotController.Instance.CreateAspectTransformView();
 					val = val2.GetAwaiter();
@@ -361,7 +362,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareVisualResourcesAsync_003Ed__56>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareVisualResourcesAsync_003Ed__60>(ref val, ref this);
 						return;
 					}
 				}
@@ -372,20 +373,20 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
-				goto IL_00f8;
-				IL_014c:
+				goto IL_00f3;
+				IL_0147:
 				val.GetResult();
 				goto end_IL_000e;
-				IL_00f8:
+				IL_00f3:
 				val = _003CreplaceMaterialTask_003E5__2.GetAwaiter();
 				if (!val.IsCompleted)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareVisualResourcesAsync_003Ed__56>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPrepareVisualResourcesAsync_003Ed__60>(ref val, ref this);
 					return;
 				}
-				goto IL_014c;
+				goto IL_0147;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -497,6 +498,8 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected float Mp4FadeOutTime;
 
+	protected float Mp4FadeInTime;
+
 	protected float BlackBorderFadeOutTime;
 
 	private float BlendOutRatio;
@@ -506,6 +509,8 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private bool HasChangeColor;
 
 	private bool HasSeamlessReleasedTimeDilation;
+
+	private bool IsNoPauseSeqTransition;
 
 	public void SetSkipButtonVisible(bool visible)
 	{
@@ -536,18 +541,28 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__45))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__47))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__45 obj = default;
+		_003COnBeforeStartAsync_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__45>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnStart()
+	{
+		UUIItem? rootItem = GetRootItem();
+		ULGUICanvas val = ((rootItem != null) ? rootItem.GetRenderCanvas() : null);
+		if (val != null && val != val.GetRootCanvas())
+		{
+			val.bPostTickUpdate = true;
+		}
 	}
 
 	protected override void OnAddEventListener()
@@ -556,24 +571,44 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		Application.Instance.AddApplicationHandler((EApplicationLifetimeDelegate)0, (Action)PauseVideo);
 		EventSystem.Instance.Add<IVideoParamHub>(EEventName.PlayVideo, OnPlayVideo);
 		EventSystem.Instance.Add(EEventName.UIViewPortSizeChanged, (Action)OnUiViewPortSizeChanged);
+		EventSystem.Instance.Add(EEventName.PlotSequenceEnd, (Action)OnPlotSequenceEnd);
+		EventSystem.Instance.Add(EEventName.PlotSequenceEnded, (Action)OnPlotSequenceEnded);
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__47))]
+	protected override void OnBeforeShow()
+	{
+		if (IsNoPauseSeqTransition)
+		{
+			if (!SequenceModel.Instance.IsPlaying)
+			{
+				Mp4FadeInTime = 0f;
+				IsNoPauseSeqTransition = false;
+				VideoLauncher.RemoveNoPauseSeqWaitTag();
+			}
+			else
+			{
+				CancelPerformanceLimit();
+			}
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003COnPlayingStartSequenceAsync_003Ed__51))]
 	protected override UniTask OnPlayingStartSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingStartSequenceAsync_003Ed__47 obj = default;
+		_003COnPlayingStartSequenceAsync_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingStartSequenceAsync_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnAfterShow()
 	{
+		GetRootItem().SetAlpha((float)((!IsNoPauseSeqTransition && !(Mp4FadeInTime > 0f)) ? 1 : 0));
 		EventSystem.Instance.Emit(EEventName.VideoViewShow);
 		LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)4, (ELoadModeReason)2);
 		IsViewClosed = false;
@@ -604,17 +639,17 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		BackgroundColor = null;
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingCloseSequenceAsync_003Ed__51))]
+	[AsyncStateMachine(typeof(_003COnPlayingCloseSequenceAsync_003Ed__55))]
 	protected override UniTask OnPlayingCloseSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingCloseSequenceAsync_003Ed__51 obj = default;
+		_003COnPlayingCloseSequenceAsync_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -624,6 +659,8 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		Application.Instance.RemoveApplicationHandler((EApplicationLifetimeDelegate)0, (Action)PauseVideo);
 		EventSystem.Instance.Remove<IVideoParamHub>(EEventName.PlayVideo, OnPlayVideo);
 		EventSystem.Instance.Remove(EEventName.UIViewPortSizeChanged, (Action)OnUiViewPortSizeChanged);
+		EventSystem.Instance.Remove(EEventName.PlotSequenceEnd, (Action)OnPlotSequenceEnd);
+		EventSystem.Instance.Remove(EEventName.PlotSequenceEnded, (Action)OnPlotSequenceEnded);
 	}
 
 	protected override void OnBeforeDestroy()
@@ -643,6 +680,8 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			UiTimeDilation.Instance.DeleteWaitSetTimeDilationTag("VideoView.TriggerBlendOut");
 		}
+		IsNoPauseSeqTransition = false;
+		VideoLauncher.RemoveNoPauseSeqWaitTag();
 		ReleaseSeamlessEndTimeDilationTag();
 	}
 
@@ -656,48 +695,62 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			return true;
 		}
-		Log.Instance.Error((ELogModule)133, (ELogAuthor)39, "获取CgTexture异常！！", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)136, (ELogAuthor)39, "获取CgTexture异常！！", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CPrepareVisualResourcesAsync_003Ed__56))]
+	[AsyncStateMachine(typeof(_003CPrepareVisualResourcesAsync_003Ed__60))]
 	private UniTask PrepareVisualResourcesAsync(IVideoParamHub? param)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPrepareVisualResourcesAsync_003Ed__56 obj = default;
+		_003CPrepareVisualResourcesAsync_003Ed__60 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.param = param;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPrepareVisualResourcesAsync_003Ed__56>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPrepareVisualResourcesAsync_003Ed__60>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	private UniTask LoadReplaceMaterialAsync(IProgramSpecialConfigBase? config)
+	private UniTask LoadReplaceMaterialAsync(IVideoParamHub? param)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001a: Invalid comparison between Unknown and I4
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Expected Obj, but got Unknown
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		if (config == null || (int)config.Type > 0)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Expected Obj, but got Unknown
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		string replaceMaterialPath = VideoUtils.GetReplaceMaterialPath(param?.ProgramSpecialConfigs, param?.ProgramSpecialConfig);
+		if (string.IsNullOrEmpty(replaceMaterialPath))
 		{
 			return UniTask.CompletedTask;
 		}
 		UniTaskCompletionSource promise = new UniTaskCompletionSource();
-		ResourceSystem.Instance.LoadAsync<UMaterialInterface>(((IMp4UiReplaceMaterial)config).Mp4UiReplaceMaterial, (Action<UMaterialInterface, string>)((UMaterialInterface? material, string _) =>
+		PlotAssetManager plotAssetManager = PreloadModelNew.Instance?.PlotAssetManager;
+		if (plotAssetManager != null)
 		{
-			if (material != null)
+			plotAssetManager.GetAsset<UMaterialInterface>(replaceMaterialPath, (Action<UMaterialInterface?, string>)((UMaterialInterface? material, string _) =>
 			{
-				((UUIBatchGeometryRenderable)CgTexture).SetCustomUIMaterial(material);
-			}
-			promise.TrySetResult();
-		}), (EResourceLoadPriority)102, MemoryTag);
+				OnReplaceMaterialLoaded(material, promise);
+			}));
+		}
+		else
+		{
+			ResourceSystem.Instance.LoadAsync<UMaterialInterface>(replaceMaterialPath, (Action<UMaterialInterface, string>)((UMaterialInterface? material, string _) =>
+			{
+				OnReplaceMaterialLoaded(material, promise);
+			}), (EResourceLoadPriority)102, MemoryTag);
+		}
 		return promise.Task;
+	}
+
+	private void OnReplaceMaterialLoaded(UMaterialInterface? material, UniTaskCompletionSource promise)
+	{
+		if (ObjectUtils.IsValid((UObject)(object)CgTexture) && ObjectUtils.IsValid((UObject)(object)material))
+		{
+			((UUIBatchGeometryRenderable)CgTexture).SetCustomUIMaterial(material);
+		}
+		promise.TrySetResult();
 	}
 
 	private void InitializeSkip()
@@ -739,17 +792,19 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		MediaPlayer = ((val != null) ? val.GetMediaPlayer() : null);
 		if (MediaPlayer == null)
 		{
-			Log.Instance.Error((ELogModule)133, (ELogAuthor)39, "获取MediaPlayer异常！！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)136, (ELogAuthor)39, "获取MediaPlayer异常！！", default(ReadOnlySpan<(string, object)>));
 		}
 		return val;
 	}
 
 	private void ApplyPlaybackConfig(IVideoParamHub? param)
 	{
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
 		BackgroundColor = null;
+		IsNoPauseSeqTransition = VideoLauncher.HasNoPauseSeqTimeDilationTag && VideoUtils.HasNoPauseSeq(param?.ProgramSpecialConfigs);
 		Mp4FadeOutTime = (param?.Mp4FadeOutTime).GetValueOrDefault() * 1000f;
+		Mp4FadeInTime = (param?.Mp4FadeInTime).GetValueOrDefault() * 1000f;
 		BlackBorderFadeOutTime = (param?.BlackBorderFadeOutTime).GetValueOrDefault() * 1000f;
 		if (param?.Mp4BlendAnim != null)
 		{
@@ -831,6 +886,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void ResetPlaybackState()
 	{
+		GetRootItem().SetAlpha((float)((!IsNoPauseSeqTransition && !(Mp4FadeInTime > 0f)) ? 1 : 0));
 		CurrentQte.Clear();
 		HasTriggerBlendOut = false;
 		HasHandledVideoEnd = false;
@@ -879,9 +935,27 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			ResourceSystem.Instance.CancelAsyncLoad(LoadHandle);
 			LoadHandle = -1;
 		}
-		UTexture texture = ((UUITextureBase)CgTexture).GetTexture();
-		((UMediaTexture)((texture is UMediaTexture) ? texture : null)).AutoClear = true;
 		VideoName = null;
+		UnbindMediaPlayerDelegates();
+		if (ObjectUtils.IsValid((UObject)(object)CgTexture))
+		{
+			UTexture texture = ((UUITextureBase)CgTexture).GetTexture();
+			((UMediaTexture)((texture is UMediaTexture) ? texture : null)).AutoClear = true;
+		}
+		UMediaPlayer? mediaPlayer = MediaPlayer;
+		if (mediaPlayer != null)
+		{
+			mediaPlayer.Close();
+		}
+		MediaPlayer = null;
+		CaptionDataList = null;
+		VideoPauseTime = null;
+		RunningState = false;
+		RemoveSeamlessEndDelayHandle();
+	}
+
+	private void UnbindMediaPlayerDelegates()
+	{
 		UMediaPlayer? mediaPlayer = MediaPlayer;
 		if (mediaPlayer != null)
 		{
@@ -897,16 +971,24 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			mediaPlayer3.OnMediaOpenFailed.Remove((Action<string>)OnVideoOpenFailed);
 		}
-		UMediaPlayer? mediaPlayer4 = MediaPlayer;
-		if (mediaPlayer4 != null)
+	}
+
+	private bool TryUnbindIfInvalid(string source)
+	{
+		if (!IsDestroyOrDestroying && ObjectUtils.IsValid((UObject)(object)CgTexture))
 		{
-			mediaPlayer4.Close();
+			return false;
 		}
-		MediaPlayer = null;
-		CaptionDataList = null;
-		VideoPauseTime = null;
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("source", source);
+		buffer[1] = ("视频名称", VideoName);
+		buffer[2] = ("IsDestroyOrDestroying", IsDestroyOrDestroying);
+		instance.Warn((ELogModule)136, (ELogAuthor)75, "失效的VideoView收到MediaPlayer回调,自解绑", (ReadOnlySpan<(string, object)>)buffer);
+		UnbindMediaPlayerDelegates();
+		VideoName = null;
 		RunningState = false;
-		RemoveSeamlessEndDelayHandle();
+		return true;
 	}
 
 	private void ClearAudio()
@@ -1047,7 +1129,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private void CloseMeInternal()
 	{
 		bool? remainViewWhenEnd = (OpenParam as IVideoParamHub).RemainViewWhenEnd;
-		Log.Instance.Info((ELogModule)133, (ELogAuthor)39, "开始关闭VideoView", new ReadOnlySpan<(string, object)>(("bRemain", (object)remainViewWhenEnd)));
+		Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "开始关闭VideoView", new ReadOnlySpan<(string, object)>(("bRemain", (object)remainViewWhenEnd)));
 		if (!HasTriggerBlendOut)
 		{
 			RenderSetup(isApply: false);
@@ -1055,13 +1137,13 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		if (PlayStateTimeCheckHandle != null)
 		{
-			Log.Instance.Info((ELogModule)133, (ELogAuthor)39, "MediaPlayer还在倒计时检查状态中,提前移除TimeTimer", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "MediaPlayer还在倒计时检查状态中,提前移除TimeTimer", default(ReadOnlySpan<(string, object)>));
 			PlayStateTimeCheckHandle.Remove();
 			PlayStateTimeCheckHandle = null;
 		}
 		if (PlayStateFrameCheckHandle != null)
 		{
-			Log.Instance.Info((ELogModule)133, (ELogAuthor)39, "MediaPlayer还在倒计时检查状态中,提前移除FrameTimer", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "MediaPlayer还在倒计时检查状态中,提前移除FrameTimer", default(ReadOnlySpan<(string, object)>));
 			PlayStateFrameCheckHandle.Remove();
 			PlayStateFrameCheckHandle = null;
 		}
@@ -1074,16 +1156,20 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		if (remainViewWhenEnd == true)
 		{
 			CleanVideo();
+			IsNoPauseSeqTransition = false;
+			VideoLauncher.RemoveNoPauseSeqWaitTag();
 			ReleaseSeamlessEndTimeDilationTag();
 			((OpenParam as IVideoParamHub)?.VideoCloseCb)?.Invoke();
-			return;
 		}
-		if (!IsViewClosed)
+		else
 		{
-			CloseMe();
+			if (!IsViewClosed)
+			{
+				CloseMe();
+			}
+			IsViewClosed = true;
+			LevelLoadingController.Instance.CloseLoading(ELoadingReason.CG);
 		}
-		IsViewClosed = true;
-		LevelLoadingController.Instance.CloseLoading(ELoadingReason.CG);
 	}
 
 	private void HandleVideoEnd(string source, float? playTime = null)
@@ -1103,27 +1189,33 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			buffer[0] = ("视频名称", VideoName);
 			buffer[1] = ("source", source);
 			buffer[2] = ("playTime", playTime);
-			instance.Info((ELogModule)133, (ELogAuthor)28, "视频播放结束", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)136, (ELogAuthor)28, "视频播放结束", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
 	private void OnVideoEnd()
 	{
-		IVideoParamHub obj = OpenParam as IVideoParamHub;
-		if (obj != null && obj.SeamlessEndOnTick == true)
+		if (!TryUnbindIfInvalid("OnEndReached"))
 		{
-			DelaySeamlessEndAfterTimeDilationRelease("OnEndReachedDelayFrame");
-		}
-		else
-		{
-			HandleVideoEnd("OnEndReached");
+			IVideoParamHub obj = OpenParam as IVideoParamHub;
+			if (obj != null && obj.SeamlessEndOnTick == true)
+			{
+				DelaySeamlessEndAfterTimeDilationRelease("OnEndReachedDelayFrame");
+			}
+			else
+			{
+				HandleVideoEnd("OnEndReached");
+			}
 		}
 	}
 
 	private void OnVideoOpenFailed(string _)
 	{
-		Log.Instance.Error((ELogModule)133, (ELogAuthor)39, "视频文件打开失败,可能需要修复修复系统文件", default(ReadOnlySpan<(string, object)>));
-		CloseMeInternal();
+		if (!TryUnbindIfInvalid("OnMediaOpenFailed"))
+		{
+			Log.Instance.Error((ELogModule)136, (ELogAuthor)39, "视频文件打开失败,可能需要修复修复系统文件", default(ReadOnlySpan<(string, object)>));
+			CloseMeInternal();
+		}
 	}
 
 	private void OnShowVideo()
@@ -1138,13 +1230,13 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_01a6: Expected Obj, but got Unknown
 		if (VideoName != null)
 		{
-			Log.Instance.Error((ELogModule)133, (ELogAuthor)39, "必须等上个视频放完才能放下一个", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)136, (ELogAuthor)39, "必须等上个视频放完才能放下一个", default(ReadOnlySpan<(string, object)>));
 			CloseMeInternal();
 			return;
 		}
 		if (OpenParam == null)
 		{
-			Log.Instance.Error((ELogModule)133, (ELogAuthor)39, "事件被错误触发了", new ReadOnlySpan<(string, object)>(("名称", (object)EEventName.ShowVideo)));
+			Log.Instance.Error((ELogModule)136, (ELogAuthor)39, "事件被错误触发了", new ReadOnlySpan<(string, object)>(("名称", (object)EEventName.ShowVideo)));
 			CloseMeInternal();
 			return;
 		}
@@ -1192,12 +1284,12 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		TTimerAction val2 = default;
 		LoadHandle = ResourceSystem.Instance.LoadAsync<UMediaSource>(videoData.CgFile, (Action<UMediaSource, string>)((UMediaSource? mediaSource, string _) =>
 		{
-			//IL_0447: Unknown result type (might be due to invalid IL or missing references)
-			//IL_045e: Expected Obj, but got Unknown
-			//IL_040f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0414: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0417: Expected Obj, but got Unknown
-			//IL_041c: Expected Obj, but got Unknown
+			//IL_0452: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0469: Expected Obj, but got Unknown
+			//IL_041a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0422: Expected Obj, but got Unknown
+			//IL_0427: Expected Obj, but got Unknown
 			LoadHandle = -1;
 			if (mediaSource == null)
 			{
@@ -1205,7 +1297,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("配置名称", videoData.CgName);
 				buffer2[1] = ("视频路径", videoData.CgFile);
-				instance2.Error((ELogModule)133, (ELogAuthor)39, "mediaSource加载失败", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)136, (ELogAuthor)39, "mediaSource加载失败", (ReadOnlySpan<(string, object)>)buffer2);
 				CloseMeInternal();
 			}
 			else
@@ -1226,6 +1318,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				CaptionDataList.Sort((VideoSubtitle a, VideoSubtitle b) => b.ShowMoment.CompareTo(a.ShowMoment));
 				QteDataList = new List<VideoQteConfig>(VideoConfig.Instance.GetVideoQte(VideoName, LanguageSystem.Instance.PackageAudio));
 				QteDataList.Sort((VideoQteConfig a, VideoQteConfig b) => b.ShowMoment.CompareTo(a.ShowMoment));
+				UnbindMediaPlayerDelegates();
 				MediaPlayer.OnEndReached.Add((Action)OnVideoEnd);
 				MediaPlayer.OnMediaOpened.Add((Action<string>)OnMediaOpen);
 				MediaPlayer.OnMediaOpenFailed.Add((Action<string>)OnVideoOpenFailed);
@@ -1242,7 +1335,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 						buffer3[0] = ("配置名称", videoData.CgName);
 						buffer3[1] = ("视频路径", videoData.CgFile);
-						instance3.Warn((ELogModule)133, (ELogAuthor)39, "预加载的视频播放失败，等待Open回调", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Warn((ELogModule)136, (ELogAuthor)39, "预加载的视频播放失败，等待Open回调", (ReadOnlySpan<(string, object)>)buffer3);
 					}
 				}
 				else
@@ -1255,7 +1348,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						buffer4[0] = ("配置名称", videoData.CgName);
 						buffer4[1] = ("视频路径", videoData.CgFile);
 						buffer4[2] = ("hasPreload", flag2);
-						instance4.Error((ELogModule)133, (ELogAuthor)39, "打开视频失败", (ReadOnlySpan<(string, object)>)buffer4);
+						instance4.Error((ELogModule)136, (ELogAuthor)39, "打开视频失败", (ReadOnlySpan<(string, object)>)buffer4);
 						CloseMeInternal();
 						return;
 					}
@@ -1278,7 +1371,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						PlayStateTimeCheckHandle = null;
 						if (MediaPlayer == null)
 						{
-							Log.Instance.Warn((ELogModule)133, (ELogAuthor)39, "MediaPlayer已经没有了", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)136, (ELogAuthor)39, "MediaPlayer已经没有了", default(ReadOnlySpan<(string, object)>));
 						}
 						else if (MediaPlayer.IsPlaying() || MediaPlayer.IsPaused())
 						{
@@ -1293,7 +1386,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 							_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 							buffer5[0] = ("配置名称", videoData.CgName);
 							buffer5[1] = ("视频路径", videoData.CgFile);
-							instance5.Warn((ELogModule)133, (ELogAuthor)46, "MediaPlayer加载了5秒超时，强制关闭CG界面", (ReadOnlySpan<(string, object)>)buffer5);
+							instance5.Warn((ELogModule)136, (ELogAuthor)46, "MediaPlayer加载了5秒超时，强制关闭CG界面", (ReadOnlySpan<(string, object)>)buffer5);
 							CloseMeInternal();
 						}
 					};
@@ -1314,7 +1407,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 						PlayStateFrameCheckHandle = null;
 						if (MediaPlayer == null)
 						{
-							Log.Instance.Warn((ELogModule)133, (ELogAuthor)39, "MediaPlayer已经没有了", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)136, (ELogAuthor)39, "MediaPlayer已经没有了", default(ReadOnlySpan<(string, object)>));
 						}
 						else if (MediaPlayer.IsPlaying() || MediaPlayer.IsPaused())
 						{
@@ -1329,7 +1422,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 							_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 							buffer5[0] = ("配置名称", videoData.CgName);
 							buffer5[1] = ("视频路径", videoData.CgFile);
-							instance5.Warn((ELogModule)133, (ELogAuthor)46, "MediaPlayer加载了5秒超时，强制关闭CG界面", (ReadOnlySpan<(string, object)>)buffer5);
+							instance5.Warn((ELogModule)136, (ELogAuthor)46, "MediaPlayer加载了5秒超时，强制关闭CG界面", (ReadOnlySpan<(string, object)>)buffer5);
 							CloseMeInternal();
 						}
 					}
@@ -1342,17 +1435,21 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("配置名称", videoData.CgName);
 			buffer[1] = ("视频路径", videoData.CgFile);
-			instance.Error((ELogModule)133, (ELogAuthor)39, "mediaSource加载失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)136, (ELogAuthor)39, "mediaSource加载失败", (ReadOnlySpan<(string, object)>)buffer);
 			CloseMeInternal();
 		}
 	}
 
 	private void OnMediaOpen(string? _)
 	{
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		if (TryUnbindIfInvalid("OnMediaOpened"))
+		{
+			return;
+		}
 		VideoSoundPlays.Clear();
 		PendingVideoSounds.Clear();
 		SubtitleVoicePlays.Clear();
@@ -1377,8 +1474,53 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		BlendOutRatio = ((UUIItem)CgTexture).GetWidth() / ((UUIItem)CgTexture).GetHeight();
 		RunningState = true;
 		MediaPlayer.Play();
+		UpdateNoPauseSeqFadeInTime();
 		TickPlayback();
-		Log.Instance.Info((ELogModule)133, (ELogAuthor)28, "监听到Open回调，视频播放开始", new ReadOnlySpan<(string, object)>(("视频名称", (object)VideoName)));
+		Log.Instance.Info((ELogModule)136, (ELogAuthor)28, "监听到Open回调，视频播放开始", new ReadOnlySpan<(string, object)>(("视频名称", (object)VideoName)));
+	}
+
+	private void UpdateNoPauseSeqFadeInTime()
+	{
+		if (!IsNoPauseSeqTransition)
+		{
+			return;
+		}
+		SequenceModel instance = SequenceModel.Instance;
+		ALevelSequenceActor? curLevelSeqActor = instance.CurLevelSeqActor;
+		ULevelSequencePlayer val = ((curLevelSeqActor != null) ? curLevelSeqActor.SequencePlayer : null);
+		if (instance.State != CSharpScript.Game.Module.Plot.Sequence.ESequenceState.Playing || val == null || !instance.CurEndFrame.HasValue || !instance.CurFrameRate.HasValue || instance.CurFrameRate.Value <= 0f)
+		{
+			Mp4FadeInTime = 0f;
+			UUIItem? rootItem = GetRootItem();
+			if (rootItem != null)
+			{
+				rootItem.SetAlpha(1f);
+			}
+			return;
+		}
+		int value = ((UMovieSceneSequencePlayer)val).GetCurrentTime().Time.FrameNumber.Value;
+		int num = instance.CurEndFrame.Value - value;
+		float num2 = ((instance.PlayRate > 0f) ? instance.PlayRate : 1f);
+		if (num <= 0)
+		{
+			Mp4FadeInTime = 0f;
+			UUIItem? rootItem2 = GetRootItem();
+			if (rootItem2 != null)
+			{
+				rootItem2.SetAlpha(1f);
+			}
+		}
+		else
+		{
+			Mp4FadeInTime = (float)num / (instance.CurFrameRate.Value * num2) * 1000f;
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("视频名称", VideoName);
+			buffer[1] = ("curFrame", value);
+			buffer[2] = ("endFrame", instance.CurEndFrame.Value);
+			buffer[3] = ("fadeInMs", Mp4FadeInTime);
+			instance2.Info((ELogModule)136, (ELogAuthor)119, "NoPauseSeq动态对齐视频淡入时长", (ReadOnlySpan<(string, object)>)buffer);
+		}
 	}
 
 	private void PlayVideoSound(VideoSound soundConf)
@@ -1435,7 +1577,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				buffer[0] = ("eventName", eventName);
 				buffer[1] = ("delayMs", num);
 				buffer[2] = ("playTime", totalMilliseconds);
-				instance.Info((ELogModule)133, (ELogAuthor)27, "视频主音轨起播延迟，已Seek对齐", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)136, (ELogAuthor)27, "视频主音轨起播延迟，已Seek对齐", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -1456,7 +1598,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("captionId", caption.CaptionId);
 			buffer[1] = ("captionText", caption.CaptionText);
-			instance.Warn((ELogModule)133, (ELogAuthor)75, "字幕跟随语音找不到剧情语音配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)136, (ELogAuthor)75, "字幕跟随语音找不到剧情语音配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		string externalSourcesMediaName = PlotAudioModel.Instance.GetExternalSourcesMediaName(config.Value);
@@ -1711,7 +1853,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		IL_0115:
 		if (!flag)
 		{
-			Log.Instance.Warn((ELogModule)133, (ELogAuthor)27, "[VideoView] 当前未开启黑幕界面，继承颜色失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)136, (ELogAuthor)27, "[VideoView] 当前未开启黑幕界面，继承颜色失败", default(ReadOnlySpan<(string, object)>));
 		}
 		UTexture texture = ((UUITextureBase)CgTexture).GetTexture();
 		((UMediaTexture)((texture is UMediaTexture) ? texture : null)).ClearColor = val.Value;
@@ -1738,7 +1880,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("source", endSource);
 			buffer[1] = ("sourceLength", SourceLength);
-			instance.Info((ELogModule)133, (ELogAuthor)27, "无缝视频结束时补偿恢复时停", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)136, (ELogAuthor)27, "无缝视频结束时补偿恢复时停", (ReadOnlySpan<(string, object)>)buffer);
 			HasSeamlessReleasedTimeDilation = true;
 			SeamlessEndDelayHandle = TimerSystem.GameplayTimeInstance.Next((TTimerAction)((float _) =>
 			{
@@ -1772,7 +1914,7 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		ShowCaptionTick(totalMilliseconds);
 		ShowQte(totalMilliseconds);
 		TickVideoSounds(totalMilliseconds);
-		TickFadeOut(totalMilliseconds);
+		TickVideoFade(totalMilliseconds);
 		VideoLauncher.OnCheckFrameEvent((int)totalMilliseconds);
 	}
 
@@ -1808,12 +1950,17 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	private void TickFadeOut(float playTime)
+	private void TickVideoFade(float playTime)
 	{
-		if (Mp4FadeOutTime > 0f && SourceLength - playTime <= Mp4FadeOutTime)
+		if (!(Mp4FadeInTime <= 0f) || !(Mp4FadeOutTime <= 0f))
 		{
-			TriggerBlendOut();
-			GetRootItem().SetAlpha(MathUtils.Instance.GetRangePct(0f, Mp4FadeOutTime, SourceLength - playTime));
+			float num = ((Mp4FadeInTime > 0f) ? Math.Clamp(playTime / Mp4FadeInTime, 0f, 1f) : 1f);
+			if (Mp4FadeOutTime > 0f && SourceLength - playTime <= Mp4FadeOutTime)
+			{
+				TriggerBlendOut();
+				num = Math.Min(num, Math.Clamp((SourceLength - playTime) / Mp4FadeOutTime, 0f, 1f));
+			}
+			GetRootItem().SetAlpha(num);
 		}
 	}
 
@@ -1880,6 +2027,41 @@ public class VideoView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			GameSettingsManager.Instance.ReApply(EFunction.RayTracedGI);
 			GameSettingsManager.Instance.ReApply(EFunction.RayTracedReflection);
 			GameSettingsManager.Instance.ReApply(EFunction.RayTracedShadow);
+		}
+	}
+
+	private void OnPlotSequenceEnd()
+	{
+		if (!IsNoPauseSeqTransition)
+		{
+			return;
+		}
+		Mp4FadeInTime = 0f;
+		if (!HasTriggerBlendOut)
+		{
+			UUIItem? rootItem = GetRootItem();
+			if (rootItem != null)
+			{
+				rootItem.SetAlpha(1f);
+			}
+		}
+	}
+
+	private void OnPlotSequenceEnded()
+	{
+		if (!IsNoPauseSeqTransition)
+		{
+			return;
+		}
+		IsNoPauseSeqTransition = false;
+		VideoLauncher.RemoveNoPauseSeqWaitTag();
+		if (!IsViewClosed && !HasTriggerBlendOut)
+		{
+			FlowContext? currentContext = FlowController.Instance.GetCurrentContext();
+			if (currentContext == null || !currentContext.IsBackground)
+			{
+				ApplyPerformanceLimit();
+			}
 		}
 	}
 }

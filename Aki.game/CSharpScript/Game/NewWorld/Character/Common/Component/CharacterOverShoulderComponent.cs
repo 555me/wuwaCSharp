@@ -125,7 +125,7 @@ public class CharacterOverShoulderComponent : EntityComponent
 		if (!IsOverShoulderMode)
 		{
 			IsOverShoulderMode = true;
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)51, "[OverShoulderMode] 进入越肩模式", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)51, "[OverShoulderMode] 进入越肩模式", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			OverShoulderConfig?.TryAddOrRemoveTags(((EntityComponent)this).Entity);
 			CreateOverShoulderInputLayer();
 			InputComp?.EnableOverShoulderMode(OverShoulderConfig);
@@ -138,7 +138,7 @@ public class CharacterOverShoulderComponent : EntityComponent
 		if (IsOverShoulderMode)
 		{
 			IsOverShoulderMode = false;
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)51, "[OverShoulderMode] 退出越肩模式", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)51, "[OverShoulderMode] 退出越肩模式", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			OverShoulderConfig?.TryAddOrRemoveTags(((EntityComponent)this).Entity, isAdd: false);
 			StateComp?.SetDirectionState(ECharDirectionState.FaceDirection);
 			Entity entity = ((EntityComponent)this).Entity;

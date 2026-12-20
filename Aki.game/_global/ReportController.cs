@@ -31,7 +31,7 @@ public class ReportController : UiControllerBase
 		val3.Name = targetPlayerInfo.GetName();
 		val3.Signature = targetPlayerInfo.GetSignature();
 		val.TargetInfo = val3;
-		Net.Instance.Call((ERequestMessageId)24953, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15758, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -42,7 +42,7 @@ public class ReportController : UiControllerBase
 			{
 				if ((int)val4.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 22547);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 21923);
 				}
 				else
 				{

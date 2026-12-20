@@ -176,7 +176,7 @@ public class BowTrapController : GameplayEntityControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("trapId", bowTrapController.Entity.Id);
 					buffer[1] = ("direction", direction);
-					instance.Info((ELogModule)348, (ELogAuthor)19, "弓箭陷阱射击", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)351, (ELogAuthor)19, "弓箭陷阱射击", (ReadOnlySpan<(string, object)>)buffer);
 					Vector val5 = Vector.Create();
 					for (int i = 0; i < 100; i++)
 					{
@@ -196,7 +196,7 @@ public class BowTrapController : GameplayEntityControllerBase
 							buffer2[0] = ("trapId", bowTrapController.Entity.Id);
 							buffer2[1] = ("wallPosition", val4);
 							buffer2[2] = ("targetDistanceMeter", _003CshootResult_003E5__2.TargetDistanceMeter);
-							instance2.Info((ELogModule)348, (ELogAuthor)19, "弓箭命中墙面", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Info((ELogModule)351, (ELogAuthor)19, "弓箭命中墙面", (ReadOnlySpan<(string, object)>)buffer2);
 							break;
 						}
 						val3.AdditionEqual(direction);
@@ -357,7 +357,7 @@ public class BowTrapController : GameplayEntityControllerBase
 					int tagIdByName = GameplayTagUtils.GetTagIdByName(EGameplayEntityState.Completed.ToEnumString());
 					if (tagIdByName == 0)
 					{
-						Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "弓箭陷阱射击Tag未配置", new ReadOnlySpan<(string, object)>(("tagName", (object)EGameplayEntityState.Completed)));
+						Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "弓箭陷阱射击Tag未配置", new ReadOnlySpan<(string, object)>(("tagName", (object)EGameplayEntityState.Completed)));
 					}
 					else
 					{
@@ -388,7 +388,7 @@ public class BowTrapController : GameplayEntityControllerBase
 							}
 							goto IL_01d0;
 						}
-						Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "弓箭陷阱射击Tag未配置", new ReadOnlySpan<(string, object)>(("tagName", (object)EGameplayEntityState.Completed)));
+						Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "弓箭陷阱射击Tag未配置", new ReadOnlySpan<(string, object)>(("tagName", (object)EGameplayEntityState.Completed)));
 					}
 				}
 				goto end_IL_000e;
@@ -710,7 +710,7 @@ public class BowTrapController : GameplayEntityControllerBase
 		buffer[1] = ("targetId", wuWaGoRole.Id);
 		buffer[2] = ("position", checkPos);
 		buffer[3] = ("targetDistanceMeter", shootResult.TargetDistanceMeter);
-		instance.Info((ELogModule)348, (ELogAuthor)19, "弓箭命中目标", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)351, (ELogAuthor)19, "弓箭命中目标", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
@@ -824,7 +824,7 @@ public class BowTrapController : GameplayEntityControllerBase
 		buffer[0] = ("trapId", Entity.Id);
 		buffer[1] = ("targetDistanceMeter", num);
 		buffer[2] = ("flySpeed", num2);
-		instance.Warn((ELogModule)348, (ELogAuthor)19, "弓箭陷阱飞行速度未配置，飞行时长使用0兜底", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)351, (ELogAuthor)19, "弓箭陷阱飞行速度未配置，飞行时长使用0兜底", (ReadOnlySpan<(string, object)>)buffer);
 		return 0f;
 	}
 
@@ -859,7 +859,7 @@ public class BowTrapController : GameplayEntityControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("trapId", Entity.Id);
 			buffer[1] = ("tagName", EGameplayEntityState.Completed);
-			instance.Warn((ELogModule)348, (ELogAuthor)19, "弓箭陷阱无法获取Sequence时长，使用默认播放速率兜底", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)351, (ELogAuthor)19, "弓箭陷阱无法获取Sequence时长，使用默认播放速率兜底", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

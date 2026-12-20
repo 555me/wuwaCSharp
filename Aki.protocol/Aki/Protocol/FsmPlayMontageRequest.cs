@@ -16,7 +16,7 @@ public sealed class FsmPlayMontageRequest : IMessage<FsmPlayMontageRequest>, IMe
 
 	private string montageName_ = "";
 
-	public const int MontageHashCodeFieldNumber = 14;
+	public const int MontageHashCodeFieldNumber = 10;
 
 	private int montageHashCode_;
 
@@ -24,7 +24,7 @@ public sealed class FsmPlayMontageRequest : IMessage<FsmPlayMontageRequest>, IMe
 
 	private float speedRatio_;
 
-	public const int StartSectionFieldNumber = 12;
+	public const int StartSectionFieldNumber = 14;
 
 	private string startSection_ = "";
 
@@ -248,15 +248,15 @@ public sealed class FsmPlayMontageRequest : IMessage<FsmPlayMontageRequest>, IMe
 			output.WriteRawTag((byte)66);
 			output.WriteString(MontageName);
 		}
-		if (StartSection.Length != 0)
-		{
-			output.WriteRawTag((byte)98);
-			output.WriteString(StartSection);
-		}
 		if (MontageHashCode != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(MontageHashCode);
+		}
+		if (StartSection.Length != 0)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteString(StartSection);
 		}
 		if (_unknownFields != null)
 		{
@@ -354,11 +354,11 @@ public sealed class FsmPlayMontageRequest : IMessage<FsmPlayMontageRequest>, IMe
 			case 66u:
 				MontageName = input.ReadString();
 				break;
-			case 98u:
-				StartSection = input.ReadString();
-				break;
-			case 112u:
+			case 80u:
 				MontageHashCode = input.ReadInt32();
+				break;
+			case 114u:
+				StartSection = input.ReadString();
 				break;
 			}
 		}

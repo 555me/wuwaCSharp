@@ -19,13 +19,17 @@ public class InstanceDungeonCostTip : UiPanelBase
 		public const int Icon = 3;
 
 		public const int SprStar = 4;
+
+		public const int SprScaleIcon = 5;
+
+		public const int SprLeftIcon = 6;
 	}
 
 	private Action? OnClickDelegate;
 
 	protected override void OnRegisterComponent()
 	{
-		int num = 5;
+		int num = 7;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -39,6 +43,10 @@ public class InstanceDungeonCostTip : UiPanelBase
 		span[num2] = (3, typeof(UUITexture));
 		num2++;
 		span[num2] = (4, typeof(UUISprite));
+		num2++;
+		span[num2] = (5, typeof(UUISprite));
+		num2++;
+		span[num2] = (6, typeof(UUISprite));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -150,6 +158,25 @@ public class InstanceDungeonCostTip : UiPanelBase
 			bool flag = useChangeColor;
 			Nullable val = ((UUIItem)sprite).changeColor;
 			((UUIItem)sprite).SetChangeColor(flag, ref val);
+		}
+	}
+
+	public void SetLeftIconActive(bool active)
+	{
+		UUISprite? sprite = GetSprite(6);
+		if (sprite != null)
+		{
+			((UUIItem)sprite).SetUIActive(active);
+		}
+	}
+
+	public void SetLeftIconSpriteByPath(string path)
+	{
+		UUISprite sprite = GetSprite(6);
+		if (sprite != null)
+		{
+			((UUIItem)sprite).SetUIActive(true);
+			SetSpriteByPath(path, sprite, setSize: false);
 		}
 	}
 }

@@ -13,9 +13,9 @@ public sealed class TrackMoonEntrustDataResponse : IMessage<TrackMoonEntrustData
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntrustInfosFieldNumber = 5;
+	public const int EntrustInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<EntrustInfo> _repeated_entrustInfos_codec = FieldCodec.ForMessage<EntrustInfo>(42u, EntrustInfo.Parser);
+	private static readonly FieldCodec<EntrustInfo> _repeated_entrustInfos_codec = FieldCodec.ForMessage<EntrustInfo>(18u, EntrustInfo.Parser);
 
 	private readonly RepeatedField<EntrustInfo> entrustInfos_ = new RepeatedField<EntrustInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TrackMoonEntrustDataResponse : IMessage<TrackMoonEntrustData
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

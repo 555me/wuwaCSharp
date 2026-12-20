@@ -11,7 +11,7 @@ public sealed class RiskHarvestStarRewardRequest : IMessage<RiskHarvestStarRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 8;
 
 	private int id_;
 
@@ -158,7 +158,7 @@ public sealed class RiskHarvestStarRewardRequest : IMessage<RiskHarvestStarRewar
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class RiskHarvestStarRewardRequest : IMessage<RiskHarvestStarRewar
 			case 48u:
 				Index = input.ReadInt32();
 				break;
-			case 88u:
+			case 64u:
 				Id = input.ReadInt32();
 				break;
 			}

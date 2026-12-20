@@ -1,54 +1,70 @@
 using System.Collections.Generic;
+using CSharpScript.Game.Module.Map.MapDefine;
+using CSharpScript.Game.Module.Map.Mark;
 using CSharpScript.Game.Module.Map.Marks.MarkItemView;
 
 public class MarkItemViewPoolFactory
 {
 	[StaticVariableRuleIgnore]
-	private static readonly Dictionary<string, MarkItemViewPoolBase> PoolMap = new Dictionary<string, MarkItemViewPoolBase>();
+	private static readonly Dictionary<EMapType, Dictionary<EMarkItemViewType, MarkItemViewPoolBase>> PoolMap = new Dictionary<EMapType, Dictionary<EMarkItemViewType, MarkItemViewPoolBase>>();
 
-	private static MarkItemViewPoolBase GetPool(string poolName)
+	private static MarkItemViewPoolBase GetPool(EMapType mapType, EMarkItemViewType viewType)
 	{
-		if (PoolMap.TryGetValue(poolName, out MarkItemViewPoolBase value))
+		if (!PoolMap.TryGetValue(mapType, out Dictionary<EMarkItemViewType, MarkItemViewPoolBase> value))
 		{
-			return value;
+			value = new Dictionary<EMarkItemViewType, MarkItemViewPoolBase>();
+			PoolMap[mapType] = value;
 		}
-		value = new MarkPanelPool();
-		PoolMap[poolName] = value;
-		return value;
-	}
-
-	public static T? Get<T>(string poolName) where T : MarkPanelBase
-	{
-		return GetPool(poolName).Get<T>();
-	}
-
-	public static void Recycle(string poolName, MarkPanelBase poolObj)
-	{
-		GetPool(poolName).Recycle(poolObj);
-	}
-
-	public static void Tick()
-	{
-		foreach (MarkItemViewPoolBase value in PoolMap.Values)
+		if (!value.TryGetValue(viewType, out var value2))
 		{
-			value.Tick();
+			value2 = (value[viewType] = new MarkPanelPool());
+		}
+		return value2;
+	}
+
+	public static T? Get<T>(EMapType mapType, EMarkItemViewType viewType) where T : MarkPanelBase
+	{
+		return GetPool(mapType, viewType).Get<T>();
+	}
+
+	public static void Recycle(EMapType mapType, EMarkItemViewType viewType, MarkPanelBase poolObj)
+	{
+		GetPool(mapType, viewType).Recycle(poolObj);
+	}
+
+	public static void Tick(EMapType mapType)
+	{
+		if (!PoolMap.TryGetValue(mapType, out Dictionary<EMarkItemViewType, MarkItemViewPoolBase> value))
+		{
+			return;
+		}
+		foreach (MarkItemViewPoolBase value2 in value.Values)
+		{
+			value2.Tick();
 		}
 	}
 
-	public static void CollectViews(List<MarkPanelBase> result)
+	public static void CollectViews(EMapType mapType, List<MarkPanelBase> result)
 	{
-		foreach (MarkItemViewPoolBase value in PoolMap.Values)
+		if (!PoolMap.TryGetValue(mapType, out Dictionary<EMarkItemViewType, MarkItemViewPoolBase> value))
 		{
-			value.CollectViews(result);
+			return;
+		}
+		foreach (MarkItemViewPoolBase value2 in value.Values)
+		{
+			value2.CollectViews(result);
 		}
 	}
 
-	public static void Dispose()
+	public static void Dispose(EMapType mapType)
 	{
-		foreach (MarkItemViewPoolBase value in PoolMap.Values)
+		if (!PoolMap.Remove(mapType, out Dictionary<EMarkItemViewType, MarkItemViewPoolBase> value))
 		{
-			value.Dispose();
+			return;
 		}
-		PoolMap.Clear();
+		foreach (MarkItemViewPoolBase value2 in value.Values)
+		{
+			value2.Dispose();
+		}
 	}
 }

@@ -19,7 +19,7 @@ public class UiMotorRoleComponent : UiModelComponentBase, IUiModelVisible
 
 	protected override void OnInit()
 	{
-		RoleActor = UiSceneManager.Instance.InitRoleSystemRoleActor(EUiModelUseWay.RoleOnMotor);
+		RoleActor = UiSceneRoleActorManager.Instance.CreateUiSceneRoleActor(EUiModelUseWay.RoleOnMotor);
 		RoleDataComponent = RoleActor.Model.CheckGetComponent<UiRoleDataComponent>();
 		ModelDataComponent = RoleActor.Model.CheckGetComponent<UiModelDataComponent>();
 		SetActive(isActive: false);
@@ -36,7 +36,11 @@ public class UiMotorRoleComponent : UiModelComponentBase, IUiModelVisible
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.OnUiModelLoadComplete, OnMotorMeshLoadComplete);
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.BeforeUiModelLoadStart, OnMotorModelStartLoad);
 		CancelAnimLoad();
-		UiSceneManager.Instance.DestroyRoleSystemRoleActor(RoleActor);
+		if (RoleActor != null)
+		{
+			UiSceneRoleActorManager.Instance.DestroyUiSceneRoleActor(RoleActor.GetRoleActorIndex());
+			RoleActor = null;
+		}
 	}
 
 	public void OnModelVisibleChange(bool visible)
@@ -58,7 +62,12 @@ public class UiMotorRoleComponent : UiModelComponentBase, IUiModelVisible
 
 	public void Refresh()
 	{
-		UiModelBase model = RoleActor.Model;
+		TsUiSceneRoleActor roleActor = RoleActor;
+		UiModelBase model = roleActor?.Model;
+		if (model == null)
+		{
+			return;
+		}
 		UiMotorDataComponent motorDataComponent = Owner.CheckGetComponent<UiMotorDataComponent>();
 		string animPath = motorDataComponent.GetAnimPath();
 		if (string.IsNullOrEmpty(animPath))
@@ -69,37 +78,46 @@ public class UiMotorRoleComponent : UiModelComponentBase, IUiModelVisible
 		CancelAnimLoad();
 		LoadAnimByAnimPath(animPath, (UAnimationAsset animAsset) =>
 		{
-			int roleId = motorDataComponent.GetRoleId();
-			int roleSkinId = motorDataComponent.GetRoleSkinId();
-			if (roleId != RoleDataComponent.RoleConfigId || roleSkinId != RoleDataComponent.RoleSkinId)
+			if (RoleActor == roleActor && roleActor.Model == model)
 			{
-				SetActive(isActive: false);
-				loadComponent.LoadModelByRoleConfigId(roleId, roleSkinId, waitMeshStreaming: true, () =>
+				int roleId = motorDataComponent.GetRoleId();
+				int roleSkinId = motorDataComponent.GetRoleSkinId();
+				if (roleId != RoleDataComponent.RoleConfigId || roleSkinId != RoleDataComponent.RoleSkinId)
 				{
-					//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-					//IL_0053: Expected Obj, but got Unknown
-					//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-					UiModelDataComponent uiModelDataComponent = Owner.CheckGetComponent<UiModelDataComponent>();
-					UiModelActorComponent uiModelActorComponent = RoleActor?.Model?.CheckGetComponent<UiModelActorComponent>();
-					if (uiModelActorComponent?.Actor != null)
+					SetActive(isActive: false);
+					loadComponent.LoadModelByRoleConfigId(roleId, roleSkinId, waitMeshStreaming: true, () =>
 					{
-						FHitResult val = new FHitResult();
-						SModelConfig modelConfig = ModelUtil.GetModelConfig(uiModelDataComponent.ModelConfigId);
-						uiModelActorComponent.Actor.D_K2_SetActorRelativeLocation(modelConfig.骑摩托位置偏移, false, ref val, false);
-					}
-					bool active = uiModelDataComponent != null && uiModelDataComponent.GetModelLoadState() == EUiModelLoadState.LoadComplete;
-					SetActive(active);
-					(RoleActor?.Model?.CheckGetComponent<UiModelAnimationComponent>())?.PlayAnimation(animAsset);
-				});
+						//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+						//IL_008e: Expected Obj, but got Unknown
+						//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+						if (RoleActor == roleActor && roleActor.Model == model)
+						{
+							UiModelDataComponent uiModelDataComponent = Owner.CheckGetComponent<UiModelDataComponent>();
+							UiModelActorComponent uiModelActorComponent = RoleActor?.Model?.CheckGetComponent<UiModelActorComponent>();
+							if (uiModelActorComponent?.Actor != null)
+							{
+								FHitResult val = new FHitResult();
+								SModelConfig modelConfig = ModelUtil.GetModelConfig(uiModelDataComponent.ModelConfigId);
+								uiModelActorComponent.Actor.D_K2_SetActorRelativeLocation(modelConfig.骑摩托位置偏移, false, ref val, false);
+							}
+							bool active = uiModelDataComponent != null && uiModelDataComponent.GetModelLoadState() == EUiModelLoadState.LoadComplete;
+							SetActive(active);
+							(RoleActor?.Model?.CheckGetComponent<UiModelAnimationComponent>())?.PlayAnimation(animAsset);
+						}
+					});
+				}
 			}
 		});
 	}
 
 	public void SetActive(bool isActive)
 	{
+		UiModelDataComponent uiModelDataComponent = Owner.CheckGetComponent<UiModelDataComponent>();
+		UiModelDataComponent uiModelDataComponent2 = RoleActor?.Model?.CheckGetComponent<UiModelDataComponent>();
+		isActive &= uiModelDataComponent?.GetVisible() ?? false;
 		if ((!isActive || CurState != EMotorShowState.Showing) && (isActive || CurState != EMotorShowState.Hidden))
 		{
-			(RoleActor?.Model?.CheckGetComponent<UiModelDataComponent>())?.SetVisible(isActive);
+			uiModelDataComponent2?.SetVisible(isActive);
 			CurState = ((!isActive) ? EMotorShowState.Hidden : EMotorShowState.Showing);
 		}
 	}

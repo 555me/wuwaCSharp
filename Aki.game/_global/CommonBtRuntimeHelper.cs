@@ -31,64 +31,72 @@ public class CommonBtRuntimeHelper : Singleton
 			2
 		},
 		{
-			(EAction)81,
+			(EAction)83,
 			3
 		},
 		{
-			(EAction)61,
+			(EAction)62,
 			4
 		},
 		{
-			(EAction)364,
+			(EAction)369,
 			5
 		},
 		{
-			(EAction)66,
+			(EAction)68,
 			6
 		},
 		{
-			(EAction)65,
+			(EAction)67,
 			7
 		},
 		{
-			(EAction)67,
+			(EAction)69,
 			8
 		},
 		{
-			(EAction)52,
+			(EAction)53,
 			9
 		},
 		{
-			(EAction)53,
+			(EAction)54,
 			10
 		},
 		{
-			(EAction)139,
+			(EAction)143,
 			11
 		},
 		{
-			(EAction)314,
+			(EAction)319,
 			12
 		},
 		{
-			(EAction)91,
+			(EAction)93,
 			13
 		},
 		{
-			(EAction)365,
+			(EAction)370,
 			14
 		},
 		{
-			(EAction)339,
+			(EAction)344,
 			15
 		},
 		{
-			(EAction)340,
+			(EAction)345,
 			16
 		},
 		{
-			(EAction)315,
+			(EAction)320,
 			17
+		},
+		{
+			(EAction)56,
+			18
+		},
+		{
+			(EAction)129,
+			19
 		}
 	};
 
@@ -148,7 +156,7 @@ public class CommonBtRuntimeHelper : Singleton
 			{
 				ICommonBtOverrideTaskInfoBase value = overridePlaceholder2.Value;
 				ICommonBtOverrideActionInfo val = (ICommonBtOverrideActionInfo)(object)((value is ICommonBtOverrideActionInfo) ? value : null);
-				if ((int)val.Action.Name == 313)
+				if ((int)val.Action.Name == 318)
 				{
 					ActionParams val2 = val.Action.Params;
 					ActionParams obj = ((val2 is PerformerAiSplineMove) ? val2 : null);
@@ -204,7 +212,7 @@ public class CommonBtRuntimeHelper : Singleton
 			ICommonBtTask val = (ICommonBtTask)node;
 			int taskId = ((ICommonBtTaskInfoBase)val.ActionInfo).TaskId;
 			ActionInfo action = val.ActionInfo.Action;
-			if (!overriddenActionTaskIds.Contains(taskId) && (int)action.Name == 313)
+			if (!overriddenActionTaskIds.Contains(taskId) && (int)action.Name == 318)
 			{
 				ActionParams val2 = action.Params;
 				ActionParams obj = ((val2 is PerformerAiSplineMove) ? val2 : null);
@@ -253,8 +261,8 @@ public class CommonBtRuntimeHelper : Singleton
 	private bool InitCommonActionNode(Entity entity, int nodeId, ActionInfo action)
 	{
 		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
 		CharacterAiComponent component = entity.GetComponent<CharacterAiComponent>();
 		UBrainComponent obj = ((component != null) ? ((AAIController)component.TsAiController).BrainComponent : null);
 		UBehaviorTreeComponent val = (UBehaviorTreeComponent)(object)((obj is UBehaviorTreeComponent) ? obj : null);
@@ -362,11 +370,18 @@ public class CommonBtRuntimeHelper : Singleton
 		return true;
 	}
 
-	private Dictionary<string, object?>? ParseFromAction(Entity entity, ActionInfo action)
+	private Dictionary<string, object?>? ParseFromAction(Entity entity, ActionInfo action, int splineId = 0, int pointIndex = 0)
 	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		IParserContext context = BuildRuntimeParserContext(entity, 0, 0);
-		return BehaviorTreeParseRegistry.Instance.ParseAction(montageProvider: CreateMontageProvider(), action: action.Name, paramsObj: action.Params, context: context);
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Invalid comparison between Unknown and I4
+		IParserContext context = BuildRuntimeParserContext(entity, splineId, pointIndex);
+		Dictionary<string, object> dictionary = BehaviorTreeParseRegistry.Instance.ParseAction(montageProvider: CreateMontageProvider(), action: action.Name, paramsObj: action.Params, context: context);
+		if (dictionary != null && (int)action.Name == 56)
+		{
+			dictionary["IsAsync"] = action.Async == true;
+		}
+		return dictionary;
 	}
 
 	private Dictionary<string, object?>? ParseFromCondition(Entity entity, ICondition2 condition)
@@ -461,10 +476,9 @@ public class CommonBtRuntimeHelper : Singleton
 	protected void InitSplineActionCommonTreeParams(Entity entity, UBehaviorTreeComponent? btComp, int nodeId, int splineId)
 	{
 		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0282: Unknown result type (might be due to invalid IL or missing references)
 		int? intValueByEntity = BlackboardController.Instance.GetIntValueByEntity(((ObjectBase)entity).Id, "PATROL_POINT_INDEX");
 		int? intValueByEntity2 = BlackboardController.Instance.GetIntValueByEntity(((ObjectBase)entity).Id, "PATROL_ACTION_INDEX");
 		if (!intValueByEntity.HasValue || !intValueByEntity2.HasValue || intValueByEntity2 <= 0)
@@ -489,8 +503,7 @@ public class CommonBtRuntimeHelper : Singleton
 		{
 			return;
 		}
-		IParserContext context = BuildRuntimeParserContext(entity, splineId, intValueByEntity.Value);
-		Dictionary<string, object> dictionary = BehaviorTreeParseRegistry.Instance.ParseAction(montageProvider: CreateMontageProvider(), action: val.Name, paramsObj: val.Params, context: context);
+		Dictionary<string, object> dictionary = ParseFromAction(entity, val, splineId, intValueByEntity.Value);
 		if (dictionary == null)
 		{
 			Log instance = Log.Instance;

@@ -21,11 +21,6 @@ public struct IComparedAlertValueType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IComparedAlertValueType GetRootAsIComparedAlertValueType(ByteBuffer _bb)
 	{
 		return GetRootAsIComparedAlertValueType(_bb, default);
@@ -47,53 +42,5 @@ public struct IComparedAlertValueType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IComparedAlertValueType> CreateIComparedAlertValueType(FlatBufferBuilder builder, EComparedAlertValueType Type = EComparedAlertValueType.Min)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIComparedAlertValueType(builder);
-	}
-
-	public static void StartIComparedAlertValueType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EComparedAlertValueType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IComparedAlertValueType> EndIComparedAlertValueType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IComparedAlertValueType>(builder.EndTable());
-	}
-
-	public IComparedAlertValueTypeT UnPack()
-	{
-		IComparedAlertValueTypeT comparedAlertValueTypeT = new IComparedAlertValueTypeT();
-		UnPackTo(comparedAlertValueTypeT);
-		return comparedAlertValueTypeT;
-	}
-
-	public void UnPackTo(IComparedAlertValueTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IComparedAlertValueType> Pack(FlatBufferBuilder builder, IComparedAlertValueTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIComparedAlertValueType(builder, _o.Type);
 	}
 }

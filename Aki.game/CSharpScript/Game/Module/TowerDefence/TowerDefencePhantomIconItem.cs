@@ -12,7 +12,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.TowerDefence;
 
-public class TowerDefencePhantomIconItem : SmallItemGrid, IGridProxy<PhantomSmallItemGrid>
+public class TowerDefencePhantomIconItem : SmallItemGrid, IGridProxy<PhantomSmallItemGrid>, IGridProxy
 {
 	private class EComponent
 	{
@@ -329,7 +329,7 @@ public class TowerDefencePhantomIconItem : SmallItemGrid, IGridProxy<PhantomSmal
 
 	private TowerDefensePhantomUnavailableMask OccupiedMask;
 
-	public IScrollViewDelegate<IGridProxy<PhantomSmallItemGrid>, PhantomSmallItemGrid> ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

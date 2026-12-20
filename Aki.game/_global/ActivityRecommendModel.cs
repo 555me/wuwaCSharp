@@ -516,7 +516,7 @@ public class ActivityRecommendModel : ModelBase
 			}
 			return list;
 		}
-		Log.Instance.Error((ELogModule)242, (ELogAuthor)96, "活动推荐->掉落包预览道具不存在", new ReadOnlySpan<(string, object)>(("dropId", (object)dropId)));
+		Log.Instance.Error((ELogModule)245, (ELogAuthor)96, "活动推荐->掉落包预览道具不存在", new ReadOnlySpan<(string, object)>(("dropId", (object)dropId)));
 		return list;
 	}
 

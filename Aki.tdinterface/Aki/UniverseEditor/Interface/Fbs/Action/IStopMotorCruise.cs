@@ -8,11 +8,6 @@ public struct IStopMotorCruise : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IStopMotorCruise GetRootAsIStopMotorCruise(ByteBuffer _bb)
 	{
 		return GetRootAsIStopMotorCruise(_bb, default);
@@ -34,40 +29,5 @@ public struct IStopMotorCruise : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIStopMotorCruise(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IStopMotorCruise> EndIStopMotorCruise(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IStopMotorCruise>(builder.EndTable());
-	}
-
-	public IStopMotorCruiseT UnPack()
-	{
-		IStopMotorCruiseT stopMotorCruiseT = new IStopMotorCruiseT();
-		UnPackTo(stopMotorCruiseT);
-		return stopMotorCruiseT;
-	}
-
-	public void UnPackTo(IStopMotorCruiseT _o)
-	{
-	}
-
-	public static Offset<IStopMotorCruise> Pack(FlatBufferBuilder builder, IStopMotorCruiseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIStopMotorCruise(builder);
-		return EndIStopMotorCruise(builder);
 	}
 }

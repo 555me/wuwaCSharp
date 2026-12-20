@@ -94,12 +94,12 @@ public class FloroRanchDailyInStageState(FloroRanchStageFsm stageFsm) : FloroRan
 	{
 		if (CurrentTask == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "OnTaskFinish 当前任务不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "OnTaskFinish 当前任务不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (CurrentTask.TaskId != taskId)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "OnTaskFinish 任务id不匹配", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "OnTaskFinish 任务id不匹配", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		TaskList.RemoveAt(0);

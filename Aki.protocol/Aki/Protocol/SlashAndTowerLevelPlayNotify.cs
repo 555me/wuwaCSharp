@@ -13,9 +13,9 @@ public sealed class SlashAndTowerLevelPlayNotify : IMessage<SlashAndTowerLevelPl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlashLevelPlayInfosFieldNumber = 14;
+	public const int SlashLevelPlayInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<SlashLevelPlayInfo> _repeated_slashLevelPlayInfos_codec = FieldCodec.ForMessage<SlashLevelPlayInfo>(114u, SlashLevelPlayInfo.Parser);
+	private static readonly FieldCodec<SlashLevelPlayInfo> _repeated_slashLevelPlayInfos_codec = FieldCodec.ForMessage<SlashLevelPlayInfo>(26u, SlashLevelPlayInfo.Parser);
 
 	private readonly RepeatedField<SlashLevelPlayInfo> slashLevelPlayInfos_ = new RepeatedField<SlashLevelPlayInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SlashAndTowerLevelPlayNotify : IMessage<SlashAndTowerLevelPl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

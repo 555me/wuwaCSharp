@@ -21,11 +21,6 @@ public struct IRangeConstraint : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRangeConstraint GetRootAsIRangeConstraint(ByteBuffer _bb)
 	{
 		return GetRootAsIRangeConstraint(_bb, default);
@@ -47,53 +42,5 @@ public struct IRangeConstraint : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRangeConstraint> CreateIRangeConstraint(FlatBufferBuilder builder, ERangeConstraint Type = ERangeConstraint.SearchSpawnMonsterPoint)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIRangeConstraint(builder);
-	}
-
-	public static void StartIRangeConstraint(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERangeConstraint type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IRangeConstraint> EndIRangeConstraint(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRangeConstraint>(builder.EndTable());
-	}
-
-	public IRangeConstraintT UnPack()
-	{
-		IRangeConstraintT rangeConstraintT = new IRangeConstraintT();
-		UnPackTo(rangeConstraintT);
-		return rangeConstraintT;
-	}
-
-	public void UnPackTo(IRangeConstraintT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IRangeConstraint> Pack(FlatBufferBuilder builder, IRangeConstraintT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRangeConstraint(builder, _o.Type);
 	}
 }

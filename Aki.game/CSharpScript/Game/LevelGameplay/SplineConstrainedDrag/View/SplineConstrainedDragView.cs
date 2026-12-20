@@ -329,7 +329,7 @@ public class SplineConstrainedDragView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		{
 			if (SundryModel.Instance.GetModuleDebugLevel("SplineConstrainedDrag") >= 5)
 			{
-				Log.Instance.Info((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragView] OnDragBegin", new ReadOnlySpan<(string, object)>(("eventData", (object)eventData)));
+				Log.Instance.Info((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragView] OnDragBegin", new ReadOnlySpan<(string, object)>(("eventData", (object)eventData)));
 			}
 			SplineConstrainedDragController.Instance.OnPointerBegin((IVector)(object)eventData.pointerPosition);
 		}
@@ -342,7 +342,7 @@ public class SplineConstrainedDragView(UiViewInfo viewInfo) : UiViewBase(viewInf
 		{
 			if (SundryModel.Instance.GetModuleDebugLevel("SplineConstrainedDrag") >= 5)
 			{
-				Log.Instance.Info((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragView] OnDragMoved", new ReadOnlySpan<(string, object)>(("eventData", (object)eventData)));
+				Log.Instance.Info((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragView] OnDragMoved", new ReadOnlySpan<(string, object)>(("eventData", (object)eventData)));
 			}
 			SplineConstrainedDragController.Instance.OnPointerMove((IVector)(object)eventData.pointerPosition);
 		}
@@ -352,7 +352,7 @@ public class SplineConstrainedDragView(UiViewInfo viewInfo) : UiViewBase(viewInf
 	{
 		if (SundryModel.Instance.GetModuleDebugLevel("SplineConstrainedDrag") >= 5)
 		{
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragView] OnDragEnded", new ReadOnlySpan<(string, object)>(("eventData", (object)eventData)));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragView] OnDragEnded", new ReadOnlySpan<(string, object)>(("eventData", (object)eventData)));
 		}
 		SplineConstrainedDragController.Instance.OnPointerEnd();
 	}
@@ -369,7 +369,7 @@ public class SplineConstrainedDragView(UiViewInfo viewInfo) : UiViewBase(viewInf
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("axisName", axisName);
 			buffer[1] = ("value", value);
-			instance.Info((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragView] OnAxis", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragView] OnAxis", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		SplineConstrainedDragController.Instance.OnGamepadAxis(axisName, value);
 	}
@@ -382,7 +382,7 @@ public class SplineConstrainedDragView(UiViewInfo viewInfo) : UiViewBase(viewInf
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("actionName", actionName);
 			buffer[1] = ("actionType", actionType);
-			instance.Info((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragView] OnInput", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragView] OnInput", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (actionType == InputDistributeDefine.EActionType.Press)
 		{

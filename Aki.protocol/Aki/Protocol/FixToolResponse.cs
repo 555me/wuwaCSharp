@@ -11,11 +11,11 @@ public sealed class FixToolResponse : IMessage<FixToolResponse>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 9;
+	public const int CodeFieldNumber = 14;
 
 	private ErrorCode code_;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
@@ -151,15 +151,15 @@ public sealed class FixToolResponse : IMessage<FixToolResponse>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteEnum((int)Code);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FixToolResponse : IMessage<FixToolResponse>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 120u:
+			case 88u:
 				EntityId = input.ReadInt64();
+				break;
+			case 112u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

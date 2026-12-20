@@ -27,13 +27,13 @@ public class SkillMessageController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)28626, (Action<IMessage, CallbackStatus>)GetDebugFightErrInfo);
+		Net.Instance.Register((ENotifyMessageId)19891, (Action<IMessage, CallbackStatus>)GetDebugFightErrInfo);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28626);
+		Net.Instance.UnRegister((ENotifyMessageId)19891);
 		SkillCombatMessageSet.Clear();
 		return true;
 	}
@@ -58,7 +58,7 @@ public class SkillMessageController : ControllerBase
 	{
 		if (entity == null || data == null || data.UseSkillInfo == null || data.UseSkillInfo.SkillId == 0L)
 		{
-			Log.Instance.Error((ELogModule)143, (ELogAuthor)14, "[CreatureController.UseSkillNotify] 服务器返回参数有误。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)146, (ELogAuthor)14, "[CreatureController.UseSkillNotify] 服务器返回参数有误。", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		long messageId = combatCommon.MessageId;
@@ -76,7 +76,7 @@ public class SkillMessageController : ControllerBase
 		BaseSkillComponent baseSkillComponent = ((entity != null) ? entity.GetComponent<BaseSkillComponent>() : null);
 		if (baseSkillComponent == null)
 		{
-			Log.Instance.Error((ELogModule)143, (ELogAuthor)14, "[CreatureController.SkillNotify] 不存在skillComponent。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)146, (ELogAuthor)14, "[CreatureController.SkillNotify] 不存在skillComponent。", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		long preMessageId = combatCommon.PreMessageId;
@@ -96,7 +96,7 @@ public class SkillMessageController : ControllerBase
 	{
 		if (data.UseSkillInfo == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.EndSkillNotify] 服务器返回参数有误。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.EndSkillNotify] 服务器返回参数有误。", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		long preMessageId = combatCommon.PreMessageId;
@@ -150,7 +150,7 @@ public class SkillMessageController : ControllerBase
 		{
 			val.UseSkillInfo.FightState = skillComp.FightStateComp?.GetFightState() ?? 0;
 		}
-		CombatNet.Instance.Call((ERequestMessageId)15873, entity, (IMessage)(object)val, (IMessage? msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)22910, entity, (IMessage)(object)val, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -220,7 +220,7 @@ public class SkillMessageController : ControllerBase
 		//IL_0095: Expected Obj, but got Unknown
 		if (entity == null)
 		{
-			Log.Instance.Error((ELogModule)143, (ELogAuthor)14, "[CreatureController.EndSkillRequest] entityId无效。", new ReadOnlySpan<(string, object)>(("EntityId", (object)null)));
+			Log.Instance.Error((ELogModule)146, (ELogAuthor)14, "[CreatureController.EndSkillRequest] entityId无效。", new ReadOnlySpan<(string, object)>(("EntityId", (object)null)));
 			return false;
 		}
 		EndSkillPush message = new EndSkillPush
@@ -238,7 +238,7 @@ public class SkillMessageController : ControllerBase
 				BulletId = endSkillInfo.BulletId
 			}
 		};
-		CombatNet.Instance.Send((EPushMessageId)18120, entity, (IMessage)(object)message);
+		CombatNet.Instance.Send((EPushMessageId)22719, entity, (IMessage)(object)message);
 		return true;
 	}
 
@@ -279,7 +279,7 @@ public class SkillMessageController : ControllerBase
 			UseSkillInfo = useSkillInfo,
 			SkillNodeInfos = skillNodeInfos
 		};
-		CombatNet.Instance.Call((ERequestMessageId)28732, entity, (IMessage)(object)data, (IMessage? msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)18235, entity, (IMessage)(object)data, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -319,7 +319,7 @@ public class SkillMessageController : ControllerBase
 			MontageIndex = montageIndex,
 			SkillId = skillId
 		};
-		CombatNet.Instance.Send((EPushMessageId)19776, entity, (IMessage)(object)message, preCombatMessageId, combatMessageId);
+		CombatNet.Instance.Send((EPushMessageId)29253, entity, (IMessage)(object)message, preCombatMessageId, combatMessageId);
 	}
 
 	public long PassiveSkillAddRequest(Entity entity, long skillId, long? preCombatMessageId = null)
@@ -345,7 +345,7 @@ public class SkillMessageController : ControllerBase
 			buffer[3] = ("combatMessageId", num);
 			instance.Error(CombatLog.EDebugModule.Message, entity, "请求服务器添加被动技能时，发送的PreMessageId无效", buffer);
 		}
-		CombatNet.Instance.Send((EPushMessageId)19744, entity, (IMessage)(object)message, preCombatMessageId, num);
+		CombatNet.Instance.Send((EPushMessageId)17201, entity, (IMessage)(object)message, preCombatMessageId, num);
 		return num;
 	}
 
@@ -361,7 +361,7 @@ public class SkillMessageController : ControllerBase
 			PassiveSkillId = skillId,
 			TargetEntityId = (entity.GetComponent<CreatureDataComponent>()?.GetCreatureDataId() ?? 0)
 		};
-		CombatNet.Instance.Send((EPushMessageId)21698, entity, (IMessage)(object)message, preCombatMessageId, combatMessageId);
+		CombatNet.Instance.Send((EPushMessageId)26813, entity, (IMessage)(object)message, preCombatMessageId, combatMessageId);
 	}
 
 	private void GetDebugFightErrInfo(IMessage? msg, CallbackStatus? callbackStatus)

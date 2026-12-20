@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Aki.Config;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Ui;
@@ -26,13 +27,17 @@ public class CommunicateView : UiTickViewBase
 
 	private GuideCountDownItem? CountDownItem;
 
-	private int ConfigCloseTime;
+	private float ConfigCloseTime;
 
 	private float RemainStayTime;
 
 	private bool CountDownTrigger;
 
 	private int CommunicateId;
+
+	private bool IsAutoAnswer;
+
+	private const string AutoAnswerTimeKey = "Telecom.AutoAnswerTime";
 
 	public CommunicateView(UiViewInfo viewInfo)
 		: base(viewInfo)
@@ -56,21 +61,32 @@ public class CommunicateView : UiTickViewBase
 
 	protected override void OnStart()
 	{
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		CommunicateViewOpenParam communicateViewOpenParam = (CommunicateViewOpenParam)OpenParam;
+		CommunicateId = communicateViewOpenParam.CommunicateId;
+		IsAutoAnswer = communicateViewOpenParam.IsAutoAnswer;
 		UUIText text = GetText(4);
 		text.SetRichText(true);
 		((UUIItem)text).SetHeight(100f);
-		LguiUtil.Instance.SetLocalText(text, "QuestCommunicateConnect");
-		ConfigCloseTime = ConfigCommonParamById.GetIntConfig("CommunicateViewCloseTime").Value;
+		if (IsAutoAnswer)
+		{
+			LguiUtil.Instance.SetLocalTextNew(text, "MechaCallTips_01");
+			((UUISelectableComponent)GetButton(5)).SetSelfInteractive(false);
+			ConfigCloseTime = GetAutoAnswerTime();
+		}
+		else
+		{
+			LguiUtil.Instance.SetLocalText(text, "QuestCommunicateConnect");
+			ConfigCloseTime = ConfigCommonParamById.GetIntConfig("CommunicateViewCloseTime").Value;
+		}
 		RemainStayTime = ConfigCloseTime;
 		CountDownItem = new GuideCountDownItem(ConfigCloseTime);
 		CountDownItem.Init(GetItem(0));
-		CommunicateId = (OpenParam as int?).GetValueOrDefault();
 		if (CommunicateId == 0)
 		{
 			return;
@@ -78,7 +94,7 @@ public class CommunicateView : UiTickViewBase
 		Nullable config = ConfigCommunicateById.GetConfig(CommunicateId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "找不到通讯配置", new ReadOnlySpan<(string, object)>(("communicateId", (object)CommunicateId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "找不到通讯配置", new ReadOnlySpan<(string, object)>(("communicateId", (object)CommunicateId)));
 			return;
 		}
 		Communicate value = config.Value;
@@ -88,7 +104,7 @@ public class CommunicateView : UiTickViewBase
 			Log instance = Log.Instance;
 			value = config.Value;
 			(string, object) reference = ("talkerId", value.Talker);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到通讯对话人配置", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到通讯对话人配置", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		else
 		{
@@ -97,10 +113,19 @@ public class CommunicateView : UiTickViewBase
 		}
 	}
 
+	private float GetAutoAnswerTime()
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		GlobalConfigFromCsv value = ConfigGlobalConfigFromCsvByName.GetConfig("Telecom.AutoAnswerTime", true).Value;
+		return float.Parse(value.Value, CultureInfo.InvariantCulture) * 1000f;
+	}
+
 	private void SetCallContent(Speaker speaker)
 	{
 		string textById = TextConfig.Instance.GetTextById("QuestCommunicateRequest");
 		UUIText? text = GetText(1);
+		text.SetGameRichText(true);
 		string configTextByTable = PublicUtil.Instance.GetConfigTextByTable(ETableText.SpeakerName, speaker.Id);
 		text.SetText("【" + configTextByTable + "】" + textById, true);
 	}
@@ -113,27 +138,41 @@ public class CommunicateView : UiTickViewBase
 
 	protected override void OnTick(float delta)
 	{
-		if (RootItem.bIsUIActive)
+		if ((IsAutoAnswer && (CountDownTrigger || ClosePromise != null || !IsShowOrShowing || WaitToDestroy || IsDestroyByClear)) || !RootItem.bIsUIActive)
 		{
-			if (RemainStayTime <= 0f && !CountDownTrigger)
+			return;
+		}
+		if (RemainStayTime <= 0f && !CountDownTrigger)
+		{
+			CountDownTrigger = true;
+			if (IsAutoAnswer)
 			{
-				CountDownTrigger = true;
-				CloseView();
+				CloseView((bool success) =>
+				{
+					EventSystem.Instance.Emit(EEventName.CommunicateFinished, CommunicateId);
+				});
 			}
 			else
 			{
-				RemainStayTime -= delta;
-				CountDownItem.OnDurationChange(RemainStayTime);
+				CloseView();
 			}
+		}
+		else
+		{
+			RemainStayTime -= delta;
+			CountDownItem.OnDurationChange(RemainStayTime);
 		}
 	}
 
 	private void ReceiveCommunicate()
 	{
-		CloseView((bool success) =>
+		if (!IsAutoAnswer)
 		{
-			EventSystem.Instance.Emit(EEventName.CommunicateFinished, CommunicateId);
-		});
+			CloseView((bool success) =>
+			{
+				EventSystem.Instance.Emit(EEventName.CommunicateFinished, CommunicateId);
+			});
+		}
 	}
 
 	private void CloseView(Action<bool>? closeCallback = null)

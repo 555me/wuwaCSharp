@@ -63,7 +63,7 @@ public class PawnChairController(CreatureDataComponent creatureDataComp) : SubEn
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("itemPbDataId", CreatureDataComp.GetPbDataId());
 			buffer[1] = ("OwnerPbDataId", RealSceneItemActorComp.CreatureData.GetPbDataId());
-			instance.Warn((ELogModule)95, (ELogAuthor)51, "[PawnChairController.IgnoreChairActorsCollision] 场景交互物体未加载完全", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)51, "[PawnChairController.IgnoreChairActorsCollision] 场景交互物体未加载完全", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		for (int i = 0; i < num; i++)
 		{

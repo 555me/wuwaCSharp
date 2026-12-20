@@ -127,6 +127,8 @@ public enum IActionParams_Union_0 : byte
 	IUnlockTeleportTrigger,
 	IChangeTeamPosition,
 	IClientChangeTeamPosition,
+	IChangeTrialCharacterTeamUi,
+	ISwitchTargetAssistCharacter,
 	IClaimLevelPlayReward,
 	IClaimDynamicEntityReward,
 	IClearFishingCabinInSaleItems,
@@ -174,6 +176,7 @@ public enum IActionParams_Union_0 : byte
 	ICharacterMoveToPoint,
 	IPlayerMoveToPoint,
 	INpcMoveToPoint,
+	IAssistCharacterMoveToPoint2,
 	IToggleScanSplineEffect,
 	IOpenTraceSpline,
 	ICloseTraceSpline,
@@ -204,7 +207,6 @@ public enum IActionParams_Union_0 : byte
 	IShowHidedGroup,
 	ISetSubScreenMode,
 	IToggleDragActorPlay,
-	IDarkTideSetMapMarkState,
 	IManualOccupations,
 	IForceOccupations,
 	IChangeFightTeam,
@@ -227,6 +229,7 @@ public enum IActionParams_Union_0 : byte
 	INpcLeisureInteract,
 	IPostAkEvent,
 	IMoveSceneItem,
+	IRotateSceneItem,
 	IStopSceneItemMove,
 	IChangeLiftTarget,
 	IHideByRangeInFlow,
@@ -254,8 +257,5 @@ public enum IActionParams_Union_0 : byte
 	IAdjustPlayerCameraGravity,
 	IEnterMovieCamera,
 	IExitMovieCamera,
-	IResetPlayerCameraFocus,
-	IUsePhantomSkill,
-	IChangePhantomFormation,
-	IRestorePhantomFormation
+	IResetPlayerCameraFocus
 }

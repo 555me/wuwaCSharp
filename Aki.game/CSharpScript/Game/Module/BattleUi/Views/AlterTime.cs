@@ -16,6 +16,10 @@ public class AlterTime : UiPanelBase
 
 	private UUIText? TimeText;
 
+	private bool IsVisible;
+
+	private double? CountdownTime;
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 1;
@@ -30,18 +34,37 @@ public class AlterTime : UiPanelBase
 	protected override void OnBeforeDestroy()
 	{
 		TimeText = null;
+		IsVisible = false;
+		CountdownTime = null;
 	}
 
 	protected override void OnStart()
 	{
 		TimeText = GetText(0);
-		SetUiActive(visibility: false);
+		SetUiActive(IsVisible);
+		RefreshCountdownText();
+	}
+
+	public void SetVisible(bool visible)
+	{
+		IsVisible = visible;
+		SetUiActive(visible);
 	}
 
 	public void SetCountdownText(double time)
 	{
-		int value = (int)Math.Floor(time / (double)TimeUtil.Instance.InverseMillisecond);
-		string value2 = (time % (double)TimeUtil.Instance.InverseMillisecond).ToString(CultureInfo.InvariantCulture).Substring(0, 2);
-		TimeText.SetText($"{value}:{value2}", true);
+		CountdownTime = time;
+		RefreshCountdownText();
+	}
+
+	private void RefreshCountdownText()
+	{
+		if (TimeText != null && CountdownTime.HasValue)
+		{
+			int value = (int)Math.Floor(CountdownTime.Value / (double)TimeUtil.Instance.InverseMillisecond);
+			string text = (CountdownTime.Value % (double)TimeUtil.Instance.InverseMillisecond).ToString(CultureInfo.InvariantCulture);
+			text = text.Substring(0, Math.Min(2, text.Length));
+			TimeText.SetText($"{value}:{text}", true);
+		}
 	}
 }

@@ -11,7 +11,7 @@ public class FMovieSceneChannel : UnrealScriptStructProxy, IUnrealScriptStructPr
 
 	private static nint _ScriptStructPtr;
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/MovieScene.MovieSceneChannel", ref _ScriptStructPtr);
 	}
@@ -35,12 +35,12 @@ public class FMovieSceneChannel : UnrealScriptStructProxy, IUnrealScriptStructPr
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FMovieSceneChannel(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FMovieSceneChannel(Pointer, MemoryOwner);
 	}

@@ -40,8 +40,8 @@ public class TsAnimNotifySummonGongduolaSetLocAndRot : TsAnimNotifyBase, IUnreal
 
 	protected virtual bool K2_Notify_Implementation(USkeletalMeshComponent? meshComp, UAnimSequenceBase? animation)
 	{
-		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Expected Obj, but got Unknown
+		//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0170: Expected Obj, but got Unknown
 		AActor owner = ((UActorComponent)meshComp).GetOwner();
 		Vector newLoc = GongduolaSummonModel.Instance?.SummonLocation;
 		Rotator newRot = GongduolaSummonModel.Instance?.SummonRotation;

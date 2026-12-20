@@ -80,14 +80,14 @@ public class SceneItemGenericOutletComponent : EntityComponent
 		SceneItemActorComponent component = EntityInSocket.GetComponent<SceneItemActorComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "雕像交互点的雕像没有ActorComponent", new ReadOnlySpan<(string, object)>(("relationId", (object)relationId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "雕像交互点的雕像没有ActorComponent", new ReadOnlySpan<(string, object)>(("relationId", (object)relationId)));
 			return;
 		}
 		TryCategoryMatching(EntityInSocket);
 		Vector matchLocation = GetMatchLocation(EntityInSocket);
 		if (matchLocation == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "雕像交互点的雕像没有匹配位置", new ReadOnlySpan<(string, object)>(("relationId", (object)relationId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "雕像交互点的雕像没有匹配位置", new ReadOnlySpan<(string, object)>(("relationId", (object)relationId)));
 		}
 		else
 		{
@@ -221,7 +221,7 @@ public class SceneItemGenericOutletComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("outletCreatureId", num);
 			buffer[1] = ("selfCreatureId", num2);
-			instance.Error((ELogModule)74, (ELogAuthor)32, "拉取雕像请求匹配雕像交互点时出错", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)32, "拉取雕像请求匹配雕像交互点时出错", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		PullingFoundationRequest val = PullingFoundationRequest.Create();
 		val.EntityId = MathUtils.Instance.NumberToLong(num.Value);
@@ -236,7 +236,7 @@ public class SceneItemGenericOutletComponent : EntityComponent
 		val3.Roll = targetRot.Roll;
 		val.Pos = val2;
 		val.Rot = val3;
-		Net.Instance.Call((ERequestMessageId)19966, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18895, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -245,7 +245,7 @@ public class SceneItemGenericOutletComponent : EntityComponent
 			PullingFoundationResponse val4 = (PullingFoundationResponse)msg;
 			if ((int)val4.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, (EResponseMessageId)21229);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, (EResponseMessageId)22103);
 			}
 		}), 0);
 	}

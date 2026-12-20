@@ -217,7 +217,7 @@ public class SunSpiritModel : ModelBase
 			buffer[0] = ("InstId", instId);
 			buffer[1] = ("ConfigId", configId);
 			buffer[2] = ("Path", text);
-			instance.Error((ELogModule)317, (ELogAuthor)51, "加载日灵外观DA失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)320, (ELogAuthor)51, "加载日灵外观DA失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		List<float> list2 = new List<float>();
@@ -372,7 +372,7 @@ public class SunSpiritModel : ModelBase
 	{
 		if (CurrentSunSpiritConfig == null)
 		{
-			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 获取配置时配置异步加载尚未完成，触发同步加载兜底，需要关注加载性能", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 获取配置时配置异步加载尚未完成，触发同步加载兜底，需要关注加载性能", default(ReadOnlySpan<(string, object)>));
 			CurrentSunSpiritConfig = new SunSpiritConfig();
 			LoadAndInitSunSpiritConfig(bAsync: false);
 		}
@@ -400,10 +400,10 @@ public class SunSpiritModel : ModelBase
 		{
 			if (AsyncLoadConfigHandle != -1)
 			{
-				Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "加载配置: 异步加载中，不重复加载", new ReadOnlySpan<(string, object)>(("Path", (object)text)));
+				Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "加载配置: 异步加载中，不重复加载", new ReadOnlySpan<(string, object)>(("Path", (object)text)));
 				return;
 			}
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "加载配置: 异步加载", new ReadOnlySpan<(string, object)>(("Path", (object)text)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "加载配置: 异步加载", new ReadOnlySpan<(string, object)>(("Path", (object)text)));
 			bool hasCallback = false;
 			int asyncLoadConfigHandle = ResourceSystem.Instance.LoadAsync<BP_SunSpiritConfig_C>(text, (Action<BP_SunSpiritConfig_C, string>)((BP_SunSpiritConfig_C? asset, string path) =>
 			{
@@ -420,7 +420,7 @@ public class SunSpiritModel : ModelBase
 		{
 			if (AsyncLoadConfigHandle != -1)
 			{
-				Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "加载配置: 异步加载中，取消并改为同步加载", new ReadOnlySpan<(string, object)>(("Path", (object)text)));
+				Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "加载配置: 异步加载中，取消并改为同步加载", new ReadOnlySpan<(string, object)>(("Path", (object)text)));
 				ResourceSystem.Instance.CancelAsyncLoad(AsyncLoadConfigHandle);
 				AsyncLoadConfigHandle = -1;
 			}
@@ -445,7 +445,7 @@ public class SunSpiritModel : ModelBase
 		AsyncLoadConfigHandle = -1;
 		if (asset == null || !((UnrealObject)asset).IsValid())
 		{
-			Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "加载日灵配置DA失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+			Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "加载日灵配置DA失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 			return;
 		}
 		if (CurrentSunSpiritConfig == null)
@@ -453,7 +453,7 @@ public class SunSpiritModel : ModelBase
 			CurrentSunSpiritConfig = new SunSpiritConfig();
 		}
 		CurrentSunSpiritConfig.UpdateFromUeData(asset);
-		Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "初始化日灵配置成功", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+		Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "初始化日灵配置成功", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 	}
 
 	public string GetDebugString()

@@ -58,13 +58,13 @@ public class PlayerElementalCasketConfig : IClear
 		CustomPromise promise = new CustomPromise();
 		LoadingPromise = promise;
 		UniTaskExtensions.ContinueWith(promise.Promise, onReady);
-		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)26), (Action)(() =>
+		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)30), (Action)(() =>
 		{
 			ResourceSystem.Instance.LoadAsync<BP_PlayerElementalCasketConfig_C>("/Game/Aki/GamePlay/ElementalCasket/DA_DefaultPlayerElementalCasketConfig.DA_DefaultPlayerElementalCasketConfig", (Action<BP_PlayerElementalCasketConfig_C, string>)((BP_PlayerElementalCasketConfig_C? config, string _) =>
 			{
 				if (config == null || !((UnrealObject)config).IsValid())
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "加载玩家元素匣配置失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "加载玩家元素匣配置失败", default(ReadOnlySpan<(string, object)>));
 					LoadingPromise = null;
 					promise.SetResult();
 				}

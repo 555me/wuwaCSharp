@@ -47,11 +47,6 @@ public struct IMp4GamepadShakeFadeInConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMp4GamepadShakeFadeInConfig GetRootAsIMp4GamepadShakeFadeInConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMp4GamepadShakeFadeInConfig(_bb, default);
@@ -73,67 +68,5 @@ public struct IMp4GamepadShakeFadeInConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMp4GamepadShakeFadeInConfig> CreateIMp4GamepadShakeFadeInConfig(FlatBufferBuilder builder, float FadeInTime = 0f, EMp4GamepadShakeCurve FadeInCurve = EMp4GamepadShakeCurve.Linear, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddFadeInTime(builder, FadeInTime);
-		AddNullMask(builder, NullMask);
-		AddFadeInCurve(builder, FadeInCurve);
-		return EndIMp4GamepadShakeFadeInConfig(builder);
-	}
-
-	public static void StartIMp4GamepadShakeFadeInConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddFadeInTime(FlatBufferBuilder builder, float fadeInTime)
-	{
-		builder.AddFloat(0, fadeInTime, 0.0);
-	}
-
-	public static void AddFadeInCurve(FlatBufferBuilder builder, EMp4GamepadShakeCurve fadeInCurve)
-	{
-		builder.AddByte(1, (byte)fadeInCurve, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IMp4GamepadShakeFadeInConfig> EndIMp4GamepadShakeFadeInConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMp4GamepadShakeFadeInConfig>(builder.EndTable());
-	}
-
-	public IMp4GamepadShakeFadeInConfigT UnPack()
-	{
-		IMp4GamepadShakeFadeInConfigT mp4GamepadShakeFadeInConfigT = new IMp4GamepadShakeFadeInConfigT();
-		UnPackTo(mp4GamepadShakeFadeInConfigT);
-		return mp4GamepadShakeFadeInConfigT;
-	}
-
-	public void UnPackTo(IMp4GamepadShakeFadeInConfigT _o)
-	{
-		_o.FadeInTime = FadeInTime;
-		_o.FadeInCurve = FadeInCurve;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IMp4GamepadShakeFadeInConfig> Pack(FlatBufferBuilder builder, IMp4GamepadShakeFadeInConfigT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMp4GamepadShakeFadeInConfig(builder, _o.FadeInTime, _o.FadeInCurve, _o.NullMask);
 	}
 }

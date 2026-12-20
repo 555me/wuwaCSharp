@@ -13,13 +13,13 @@ public sealed class FormationAttrNotify : IMessage<FormationAttrNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurTimeFieldNumber = 5;
+	public const int CurTimeFieldNumber = 2;
 
 	private long curTime_;
 
-	public const int FormationAttrsFieldNumber = 11;
+	public const int FormationAttrsFieldNumber = 3;
 
-	private static readonly FieldCodec<FormationAttr> _repeated_formationAttrs_codec = FieldCodec.ForMessage<FormationAttr>(90u, FormationAttr.Parser);
+	private static readonly FieldCodec<FormationAttr> _repeated_formationAttrs_codec = FieldCodec.ForMessage<FormationAttr>(26u, FormationAttr.Parser);
 
 	private readonly RepeatedField<FormationAttr> formationAttrs_ = new RepeatedField<FormationAttr>();
 
@@ -144,7 +144,7 @@ public sealed class FormationAttrNotify : IMessage<FormationAttrNotify>, IMessag
 	{
 		if (CurTime != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(CurTime);
 		}
 		formationAttrs_.WriteTo(ref output, _repeated_formationAttrs_codec);
@@ -205,10 +205,10 @@ public sealed class FormationAttrNotify : IMessage<FormationAttrNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 16u:
 				CurTime = input.ReadInt64();
 				break;
-			case 90u:
+			case 26u:
 				formationAttrs_.AddEntriesFrom(ref input, _repeated_formationAttrs_codec);
 				break;
 			}

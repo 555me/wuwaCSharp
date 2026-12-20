@@ -44,7 +44,7 @@ public class LanguageController : ControllerBase
 	{
 		LanguageSettingUpdateRequest val = LanguageSettingUpdateRequest.Create();
 		val.Language = languageCode;
-		Net.Instance.Call((ERequestMessageId)22740, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16682, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -53,7 +53,7 @@ public class LanguageController : ControllerBase
 			LanguageSettingUpdateResponse val2 = (LanguageSettingUpdateResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23816);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26500);
 			}
 		}), 0);
 	}

@@ -71,7 +71,7 @@ public class OpenSystemHonamiMainView : OpenSystemBase
 					}
 					goto IL_0122;
 				}
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "打开界面配置异常，【穗波奇妙物语作战准备界面】类型界面需要有【作战准备界面UI相机】配置", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "打开界面配置异常，【穗波奇妙物语作战准备界面】类型界面需要有【作战准备界面UI相机】配置", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_0007;
 				IL_0122:

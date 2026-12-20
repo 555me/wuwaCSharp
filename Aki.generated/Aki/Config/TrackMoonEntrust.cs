@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct TrackMoonEntrust : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? CapacityMapCache;
+	private Dictionary<int, int>? CapacityMapCache;
 
-	private FrozenDictionary<int, int>? ConsumeCache;
+	private Dictionary<int, int>? ConsumeCache;
 
-	private FrozenDictionary<int, int>? IdeaSuccRatioCache;
+	private Dictionary<int, int>? IdeaSuccRatioCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -460,7 +459,7 @@ public struct TrackMoonEntrust : IFlatbufferObject
 	{
 		if (CapacityMapCache == null)
 		{
-			CapacityMapCache = CapacityMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CapacityMapCache = CapacityMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -468,7 +467,7 @@ public struct TrackMoonEntrust : IFlatbufferObject
 	{
 		if (ConsumeCache == null)
 		{
-			ConsumeCache = ConsumeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ConsumeCache = ConsumeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -476,25 +475,7 @@ public struct TrackMoonEntrust : IFlatbufferObject
 	{
 		if (IdeaSuccRatioCache == null)
 		{
-			IdeaSuccRatioCache = IdeaSuccRatioIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			IdeaSuccRatioCache = IdeaSuccRatioIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetCapacityMapFrozenDict()
-	{
-		EnsureCapacityMapCacheIfNeeded();
-		return CapacityMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetConsumeFrozenDict()
-	{
-		EnsureConsumeCacheIfNeeded();
-		return ConsumeCache;
-	}
-
-	public FrozenDictionary<int, int> GetIdeaSuccRatioFrozenDict()
-	{
-		EnsureIdeaSuccRatioCacheIfNeeded();
-		return IdeaSuccRatioCache;
 	}
 }

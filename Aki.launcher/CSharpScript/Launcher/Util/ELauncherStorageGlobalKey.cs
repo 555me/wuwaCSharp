@@ -23,5 +23,6 @@ public enum ELauncherStorageGlobalKey
 	RecentlyLoginUID,
 	UserFinishedVideoList,
 	SdkLastTimeLoginRegion,
-	UserFinishedQuests
+	UserFinishedQuests,
+	VulkanRefreshRevision
 }

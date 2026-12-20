@@ -11,11 +11,11 @@ public sealed class FireShopCoinNotify : IMessage<FireShopCoinNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MoneyCountFieldNumber = 8;
+	public const int MoneyCountFieldNumber = 2;
 
 	private long moneyCount_;
 
-	public const int MoneyHistorySpentFieldNumber = 10;
+	public const int MoneyHistorySpentFieldNumber = 11;
 
 	private long moneyHistorySpent_;
 
@@ -153,12 +153,12 @@ public sealed class FireShopCoinNotify : IMessage<FireShopCoinNotify>, IMessage,
 	{
 		if (MoneyCount != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(MoneyCount);
 		}
 		if (MoneyHistorySpent != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(MoneyHistorySpent);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class FireShopCoinNotify : IMessage<FireShopCoinNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 16u:
 				MoneyCount = input.ReadInt64();
 				break;
-			case 80u:
+			case 88u:
 				MoneyHistorySpent = input.ReadInt64();
 				break;
 			}

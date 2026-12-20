@@ -34,12 +34,12 @@ public class RewardSmallItemGrid : LoopScrollSmallItemGrid<RewardItemData>
 
 	private void RefreshByData(RewardItemData data)
 	{
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
 		ItemData = data;
 		ItemConfig config = data.GetConfig();
 		int configId = data.ConfigId;
@@ -123,6 +123,10 @@ public class RewardSmallItemGrid : LoopScrollSmallItemGrid<RewardItemData>
 		case InventoryDefine.EItemDataType.MotorFrameItem:
 		case InventoryDefine.EItemDataType.MotorDecorationItem:
 		case InventoryDefine.EItemDataType.MotorSkinItem:
+		case InventoryDefine.EItemDataType.MechaModelItem:
+		case InventoryDefine.EItemDataType.MechaPartItem:
+		case InventoryDefine.EItemDataType.MechaDyeColorItem:
+		case InventoryDefine.EItemDataType.MechaChromaItem:
 			flag = false;
 			break;
 		}

@@ -233,7 +233,7 @@ public class QuestMultiLineController : ControllerBase
 				if (num != 0)
 				{
 					QuestBranchRequest val = QuestBranchRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19642, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25258, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -253,7 +253,7 @@ public class QuestMultiLineController : ControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20238);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26825);
 					}
 					else if (val3.QuestBranchInfo != null)
 					{
@@ -328,7 +328,7 @@ public class QuestMultiLineController : ControllerBase
 					QuestBranchSelectRequest val = QuestBranchSelectRequest.Create();
 					val.BranchPageId = branchPageId;
 					val.BranchId = branchId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19447, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16905, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -348,7 +348,7 @@ public class QuestMultiLineController : ControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29618);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16922);
 					}
 					else if (val3.OneQuestBranchPageInfo != null)
 					{
@@ -457,13 +457,13 @@ public class QuestMultiLineController : ControllerBase
 	private void RegisterListeners()
 	{
 		EventSystem.Instance.Add(EEventName.EnterGameSuccess, (Action)OnEnterGameSuccess);
-		Net.Instance.Register((ENotifyMessageId)26971, (Action<IMessage, CallbackStatus>)OnQuestTimePointUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17826, (Action<IMessage, CallbackStatus>)OnQuestTimePointUpdateNotify);
 	}
 
 	private void UnregisterListeners()
 	{
 		EventSystem.Instance.Remove(EEventName.EnterGameSuccess, (Action)OnEnterGameSuccess);
-		Net.Instance.UnRegister((ENotifyMessageId)26971);
+		Net.Instance.UnRegister((ENotifyMessageId)17826);
 	}
 
 	private void OnQuestTimePointUpdateNotify(IMessage? __msg, CallbackStatus? status)

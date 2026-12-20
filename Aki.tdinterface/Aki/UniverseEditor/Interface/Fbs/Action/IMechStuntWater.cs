@@ -21,11 +21,6 @@ public struct IMechStuntWater : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMechStuntWater GetRootAsIMechStuntWater(ByteBuffer _bb)
 	{
 		return GetRootAsIMechStuntWater(_bb, default);
@@ -47,53 +42,5 @@ public struct IMechStuntWater : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMechStuntWater> CreateIMechStuntWater(FlatBufferBuilder builder, EMechStuntType Type = EMechStuntType.Dive)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMechStuntWater(builder);
-	}
-
-	public static void StartIMechStuntWater(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMechStuntType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMechStuntWater> EndIMechStuntWater(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMechStuntWater>(builder.EndTable());
-	}
-
-	public IMechStuntWaterT UnPack()
-	{
-		IMechStuntWaterT mechStuntWaterT = new IMechStuntWaterT();
-		UnPackTo(mechStuntWaterT);
-		return mechStuntWaterT;
-	}
-
-	public void UnPackTo(IMechStuntWaterT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMechStuntWater> Pack(FlatBufferBuilder builder, IMechStuntWaterT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMechStuntWater(builder, _o.Type);
 	}
 }

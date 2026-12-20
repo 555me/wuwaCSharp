@@ -11,7 +11,7 @@ public sealed class KurotatoSellWeaponResponse : IMessage<KurotatoSellWeaponResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
@@ -151,15 +151,15 @@ public sealed class KurotatoSellWeaponResponse : IMessage<KurotatoSellWeaponResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (panelPbData_ != null)
 		{
 			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)PanelPbData);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class KurotatoSellWeaponResponse : IMessage<KurotatoSellWeaponResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
 			case 42u:
 				if (panelPbData_ == null)
 				{
 					PanelPbData = new KurotatoWeaponPanelPbData();
 				}
 				input.ReadMessage((IMessage)(object)PanelPbData);
+				break;
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

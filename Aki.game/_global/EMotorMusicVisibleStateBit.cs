@@ -2,5 +2,6 @@ public enum EMotorMusicVisibleStateBit
 {
 	FunctionEnable,
 	DisableCountEnable,
-	FightMusicEnable
+	FightMusicEnable,
+	BehaviorTreeRangeEnable
 }

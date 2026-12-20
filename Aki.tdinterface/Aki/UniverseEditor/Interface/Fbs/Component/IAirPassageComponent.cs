@@ -34,11 +34,6 @@ public struct IAirPassageComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAirPassageComponent GetRootAsIAirPassageComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIAirPassageComponent(_bb, default);
@@ -60,60 +55,5 @@ public struct IAirPassageComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAirPassageComponent> CreateIAirPassageComponent(FlatBufferBuilder builder, bool Disabled = false, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIAirPassageComponent(builder);
-	}
-
-	public static void StartIAirPassageComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IAirPassageComponent> EndIAirPassageComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAirPassageComponent>(builder.EndTable());
-	}
-
-	public IAirPassageComponentT UnPack()
-	{
-		IAirPassageComponentT airPassageComponentT = new IAirPassageComponentT();
-		UnPackTo(airPassageComponentT);
-		return airPassageComponentT;
-	}
-
-	public void UnPackTo(IAirPassageComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IAirPassageComponent> Pack(FlatBufferBuilder builder, IAirPassageComponentT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAirPassageComponent(builder, _o.Disabled, _o.NullMask);
 	}
 }

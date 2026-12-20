@@ -57,7 +57,7 @@ public class MotorcycleDiyEditDecorationTabView : UiTabViewBase, IMotorcycleDiyE
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -120,7 +120,7 @@ public class MotorcycleDiyEditDecorationTabView : UiTabViewBase, IMotorcycleDiyE
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__25>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__29>(ref val2, ref this);
 						return;
 					}
 				}
@@ -178,6 +178,8 @@ public class MotorcycleDiyEditDecorationTabView : UiTabViewBase, IMotorcycleDiyE
 
 	private MotorcycleDiyEditPresetPanel? EditPresetPanel;
 
+	public Func<SkeletalObserverHandle?>? GetModelHandle { get; set; }
+
 	public Action<int>? OnTabCameraClick { get; set; }
 
 	public Action<EOutlookType, int, int>? OnSelectItemClick { get; set; }
@@ -231,17 +233,17 @@ public class MotorcycleDiyEditDecorationTabView : UiTabViewBase, IMotorcycleDiyE
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__29))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__25 obj = default;
+		_003COnBeforeStartAsync_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -431,12 +433,12 @@ public class MotorcycleDiyEditDecorationTabView : UiTabViewBase, IMotorcycleDiyE
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
 		MotorcycleDiyModel instance = MotorcycleDiyModel.Instance;
 		if (instance.GetDecorationState(decorationId) == EOutLookState.IsBan)
 		{
@@ -456,11 +458,11 @@ public class MotorcycleDiyEditDecorationTabView : UiTabViewBase, IMotorcycleDiyE
 		CurrentSelectToggle.SetToggleState((EToggleState)1, false, false, false);
 		if (decorationId == 0)
 		{
-			MotorcycleUiModelUtil.Instance.SetEmptyDecoration(CurrentSelectDecorationPart);
+			MotorcycleUiModelUtil.Instance.SetEmptyDecoration(GetModelHandle?.Invoke(), CurrentSelectDecorationPart);
 		}
 		else
 		{
-			MotorcycleUiModelUtil.Instance.AddDecoration(decorationId);
+			MotorcycleUiModelUtil.Instance.AddDecoration(GetModelHandle?.Invoke(), decorationId);
 		}
 		instance.SetSelectDecorationInfo(CurrentSelectDecorationPart, decorationId);
 		RefreshDecorationPreviewRedDots();

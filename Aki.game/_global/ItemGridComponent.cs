@@ -319,12 +319,12 @@ public class ItemGridComponent : UiPanelBase
 
 	protected virtual void OnRefresh(object? @params = null)
 	{
-		Log.Instance.Error((ELogModule)51, (ELogAuthor)38, "没有实现 OnRefresh", new ReadOnlySpan<(string, object)>(("ComponentName", (object)GetType().Name)));
+		Log.Instance.Error((ELogModule)53, (ELogAuthor)38, "没有实现 OnRefresh", new ReadOnlySpan<(string, object)>(("ComponentName", (object)GetType().Name)));
 	}
 
 	protected virtual string? GetResourceId()
 	{
-		Log.Instance.Error((ELogModule)51, (ELogAuthor)38, "没有实现 GetResourceId", new ReadOnlySpan<(string, object)>(("ComponentName", (object)GetType().Name)));
+		Log.Instance.Error((ELogModule)53, (ELogAuthor)38, "没有实现 GetResourceId", new ReadOnlySpan<(string, object)>(("ComponentName", (object)GetType().Name)));
 		return null;
 	}
 

@@ -34,11 +34,6 @@ public struct IRemainScoreLeCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRemainScoreLeCondition GetRootAsIRemainScoreLeCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIRemainScoreLeCondition(_bb, default);
@@ -60,60 +55,5 @@ public struct IRemainScoreLeCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRemainScoreLeCondition> CreateIRemainScoreLeCondition(FlatBufferBuilder builder, EDartSkillConditionType Type = EDartSkillConditionType.RemainScoreGe, int Score = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddScore(builder, Score);
-		AddType(builder, Type);
-		return EndIRemainScoreLeCondition(builder);
-	}
-
-	public static void StartIRemainScoreLeCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EDartSkillConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddScore(FlatBufferBuilder builder, int score)
-	{
-		builder.AddInt(1, score, 0);
-	}
-
-	public static Offset<IRemainScoreLeCondition> EndIRemainScoreLeCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRemainScoreLeCondition>(builder.EndTable());
-	}
-
-	public IRemainScoreLeConditionT UnPack()
-	{
-		IRemainScoreLeConditionT remainScoreLeConditionT = new IRemainScoreLeConditionT();
-		UnPackTo(remainScoreLeConditionT);
-		return remainScoreLeConditionT;
-	}
-
-	public void UnPackTo(IRemainScoreLeConditionT _o)
-	{
-		_o.Type = Type;
-		_o.Score = Score;
-	}
-
-	public static Offset<IRemainScoreLeCondition> Pack(FlatBufferBuilder builder, IRemainScoreLeConditionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRemainScoreLeCondition(builder, _o.Type, _o.Score);
 	}
 }

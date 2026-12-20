@@ -2,6 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using CSharpScript.Game.Camera;
+using CSharpScript.Game.Module.Plot.Sequence;
 using UnrealEngine;
 using UnrealEngine.Extension;
 using UnrealEngine.Interface;
@@ -23,6 +24,8 @@ public class TsAnimNotifyCameraShake : TsAnimNotifyBase, IUnrealUObject, IUnreal
 	private static int __PropertyOffset_bForSelf;
 
 	private static int __PropertyOffset_Radius;
+
+	private static int __PropertyOffset_bInPlot;
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe TSubclassOf<UMatineeCameraShake> 震动配置
@@ -66,6 +69,19 @@ public class TsAnimNotifyCameraShake : TsAnimNotifyBase, IUnrealUObject, IUnreal
 		}
 	}
 
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool bInPlot
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bInPlot);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bInPlot) = value;
+		}
+	}
+
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public unsafe override bool K2_Notify(USkeletalMeshComponent? meshComp, UAnimSequenceBase? animation)
 	{
@@ -91,14 +107,20 @@ public class TsAnimNotifyCameraShake : TsAnimNotifyBase, IUnrealUObject, IUnreal
 
 	protected virtual bool K2_Notify_Implementation(USkeletalMeshComponent? meshComp, UAnimSequenceBase? animation)
 	{
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+		if (bInPlot)
+		{
+			SequenceController.Instance.PlayCameraShake(震动配置);
+			return true;
+		}
 		AActor owner = ((UActorComponent)meshComp).GetOwner();
 		if (owner == null)
 		{

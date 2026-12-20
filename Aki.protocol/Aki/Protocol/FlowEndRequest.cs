@@ -13,21 +13,21 @@ public sealed class FlowEndRequest : IMessage<FlowEndRequest>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowIncIdFieldNumber = 9;
+	public const int FlowIncIdFieldNumber = 6;
 
 	private long flowIncId_;
 
-	public const int IsSkipFieldNumber = 12;
+	public const int IsSkipFieldNumber = 3;
 
 	private bool isSkip_;
 
-	public const int OptionInfosFieldNumber = 3;
+	public const int OptionInfosFieldNumber = 14;
 
-	private static readonly Codec<int, FlowOptionInfoList> _map_optionInfos_codec = new Codec<int, FlowOptionInfoList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<FlowOptionInfoList>(18u, FlowOptionInfoList.Parser), 26u);
+	private static readonly Codec<int, FlowOptionInfoList> _map_optionInfos_codec = new Codec<int, FlowOptionInfoList>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<FlowOptionInfoList>(18u, FlowOptionInfoList.Parser), 114u);
 
 	private readonly MapField<int, FlowOptionInfoList> optionInfos_ = new MapField<int, FlowOptionInfoList>();
 
-	public const int ClientErrorFieldNumber = 14;
+	public const int ClientErrorFieldNumber = 12;
 
 	private bool clientError_;
 
@@ -196,22 +196,22 @@ public sealed class FlowEndRequest : IMessage<FlowEndRequest>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		optionInfos_.WriteTo(ref output, _map_optionInfos_codec);
-		if (FlowIncId != 0L)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(FlowIncId);
-		}
 		if (IsSkip)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsSkip);
+		}
+		if (FlowIncId != 0L)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(FlowIncId);
 		}
 		if (ClientError)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(ClientError);
 		}
+		optionInfos_.WriteTo(ref output, _map_optionInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class FlowEndRequest : IMessage<FlowEndRequest>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				optionInfos_.AddEntriesFrom(ref input, _map_optionInfos_codec);
+			case 24u:
+				IsSkip = input.ReadBool();
 				break;
-			case 72u:
+			case 48u:
 				FlowIncId = input.ReadInt64();
 				break;
 			case 96u:
-				IsSkip = input.ReadBool();
-				break;
-			case 112u:
 				ClientError = input.ReadBool();
+				break;
+			case 114u:
+				optionInfos_.AddEntriesFrom(ref input, _map_optionInfos_codec);
 				break;
 			}
 		}

@@ -13,17 +13,17 @@ public sealed class DangoBrawlFightActionNotify : IMessage<DangoBrawlFightAction
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActionsFieldNumber = 6;
+	public const int ActionsFieldNumber = 11;
 
-	private static readonly FieldCodec<DangoBrawlFightActionInfo> _repeated_actions_codec = FieldCodec.ForMessage<DangoBrawlFightActionInfo>(50u, DangoBrawlFightActionInfo.Parser);
+	private static readonly FieldCodec<DangoBrawlFightActionInfo> _repeated_actions_codec = FieldCodec.ForMessage<DangoBrawlFightActionInfo>(90u, DangoBrawlFightActionInfo.Parser);
 
 	private readonly RepeatedField<DangoBrawlFightActionInfo> actions_ = new RepeatedField<DangoBrawlFightActionInfo>();
 
-	public const int IsEndFieldNumber = 2;
+	public const int IsEndFieldNumber = 12;
 
 	private bool isEnd_;
 
-	public const int PlayerWinFieldNumber = 12;
+	public const int PlayerWinFieldNumber = 2;
 
 	private bool playerWin_;
 
@@ -169,16 +169,16 @@ public sealed class DangoBrawlFightActionNotify : IMessage<DangoBrawlFightAction
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsEnd)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(IsEnd);
-		}
-		actions_.WriteTo(ref output, _repeated_actions_codec);
 		if (PlayerWin)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(PlayerWin);
+		}
+		actions_.WriteTo(ref output, _repeated_actions_codec);
+		if (IsEnd)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteBool(IsEnd);
 		}
 		if (_unknownFields != null)
 		{
@@ -246,13 +246,13 @@ public sealed class DangoBrawlFightActionNotify : IMessage<DangoBrawlFightAction
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				IsEnd = input.ReadBool();
+				PlayerWin = input.ReadBool();
 				break;
-			case 50u:
+			case 90u:
 				actions_.AddEntriesFrom(ref input, _repeated_actions_codec);
 				break;
 			case 96u:
-				PlayerWin = input.ReadBool();
+				IsEnd = input.ReadBool();
 				break;
 			}
 		}

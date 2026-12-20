@@ -57,5 +57,7 @@ public enum ILeisureInteractType_Union : byte
 	IFoxReversePush,
 	IFoxAutoJump,
 	IMechStunt,
-	IMechEscortFly
+	IMechEscortFly,
+	IPickUpPhoto,
+	IBezierMove
 }

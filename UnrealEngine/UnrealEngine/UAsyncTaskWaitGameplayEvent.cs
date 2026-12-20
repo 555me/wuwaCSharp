@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,16 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(80, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 80)]
 public class UAsyncTaskWaitGameplayEvent : UBlueprintAsyncActionBase, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __ListenForGameplayEvent_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint AbilitySystemComponent;
-
-		[FieldOffset(8)]
-		public nint __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroGAS.AsyncTaskWaitGameplayEvent";
 
 	private static nint _ClassPtr;
@@ -33,10 +22,6 @@ public class UAsyncTaskWaitGameplayEvent : UBlueprintAsyncActionBase, IUnrealUOb
 	private FWaitGameplayEventDelegate? _EventReceived;
 
 	internal static int __PropertyOffset_AbilitySystemComponent;
-
-	private static nint __ListenForGameplayEvent_NativeFunctionPtr;
-
-	private static nint __EndTask_NativeFunctionPtr;
 
 	public FWaitGameplayEventDelegate EventReceived
 	{
@@ -78,21 +63,21 @@ public class UAsyncTaskWaitGameplayEvent : UBlueprintAsyncActionBase, IUnrealUOb
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe static UAsyncTaskWaitGameplayEvent? ListenForGameplayEvent(UAbilitySystemComponent? AbilitySystemComponent)
+	public static UAsyncTaskWaitGameplayEvent? ListenForGameplayEvent(UAbilitySystemComponent? AbilitySystemComponent)
 	{
-		__ListenForGameplayEvent_FunctionParams* ptr = (__ListenForGameplayEvent_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ListenForGameplayEvent_NativeFunctionPtr, ptr);
-		ptr->AbilitySystemComponent = AbilitySystemComponent?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __ListenForGameplayEvent_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskWaitGameplayEvent>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskWaitGameplayEvent>(__ListenForGameplayEvent_Internal(AbilitySystemComponent?.NativePtr ?? IntPtr.Zero));
 	}
 
-	[SkipLocalsInit]
-	public unsafe void EndTask()
+	public void EndTask()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __EndTask_NativeFunctionPtr, null);
+		__EndTask_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __ListenForGameplayEvent_Internal(nint AbilitySystemComponent);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __EndTask_Internal(nint @this);
 
 	static UAsyncTaskWaitGameplayEvent()
 	{

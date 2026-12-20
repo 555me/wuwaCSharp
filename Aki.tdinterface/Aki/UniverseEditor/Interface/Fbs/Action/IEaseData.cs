@@ -34,11 +34,6 @@ public struct IEaseData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEaseData GetRootAsIEaseData(ByteBuffer _bb)
 	{
 		return GetRootAsIEaseData(_bb, default);
@@ -60,60 +55,5 @@ public struct IEaseData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEaseData> CreateIEaseData(FlatBufferBuilder builder, EEaseType Type = EEaseType.Linear, float Duration = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDuration(builder, Duration);
-		AddType(builder, Type);
-		return EndIEaseData(builder);
-	}
-
-	public static void StartIEaseData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEaseType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDuration(FlatBufferBuilder builder, float duration)
-	{
-		builder.AddFloat(1, duration, 0.0);
-	}
-
-	public static Offset<IEaseData> EndIEaseData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEaseData>(builder.EndTable());
-	}
-
-	public IEaseDataT UnPack()
-	{
-		IEaseDataT easeDataT = new IEaseDataT();
-		UnPackTo(easeDataT);
-		return easeDataT;
-	}
-
-	public void UnPackTo(IEaseDataT _o)
-	{
-		_o.Type = Type;
-		_o.Duration = Duration;
-	}
-
-	public static Offset<IEaseData> Pack(FlatBufferBuilder builder, IEaseDataT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEaseData(builder, _o.Type, _o.Duration);
 	}
 }

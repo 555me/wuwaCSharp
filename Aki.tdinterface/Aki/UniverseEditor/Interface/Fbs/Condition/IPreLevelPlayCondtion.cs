@@ -34,11 +34,6 @@ public struct IPreLevelPlayCondtion : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPreLevelPlayCondtion GetRootAsIPreLevelPlayCondtion(ByteBuffer _bb)
 	{
 		return GetRootAsIPreLevelPlayCondtion(_bb, default);
@@ -60,60 +55,5 @@ public struct IPreLevelPlayCondtion : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPreLevelPlayCondtion> CreateIPreLevelPlayCondtion(FlatBufferBuilder builder, EAccessQuestCondition Type = EAccessQuestCondition.ExploreLevel, int PreLevelPlay = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPreLevelPlay(builder, PreLevelPlay);
-		AddType(builder, Type);
-		return EndIPreLevelPlayCondtion(builder);
-	}
-
-	public static void StartIPreLevelPlayCondtion(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAccessQuestCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPreLevelPlay(FlatBufferBuilder builder, int preLevelPlay)
-	{
-		builder.AddInt(1, preLevelPlay, 0);
-	}
-
-	public static Offset<IPreLevelPlayCondtion> EndIPreLevelPlayCondtion(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPreLevelPlayCondtion>(builder.EndTable());
-	}
-
-	public IPreLevelPlayCondtionT UnPack()
-	{
-		IPreLevelPlayCondtionT preLevelPlayCondtionT = new IPreLevelPlayCondtionT();
-		UnPackTo(preLevelPlayCondtionT);
-		return preLevelPlayCondtionT;
-	}
-
-	public void UnPackTo(IPreLevelPlayCondtionT _o)
-	{
-		_o.Type = Type;
-		_o.PreLevelPlay = PreLevelPlay;
-	}
-
-	public static Offset<IPreLevelPlayCondtion> Pack(FlatBufferBuilder builder, IPreLevelPlayCondtionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPreLevelPlayCondtion(builder, _o.Type, _o.PreLevelPlay);
 	}
 }

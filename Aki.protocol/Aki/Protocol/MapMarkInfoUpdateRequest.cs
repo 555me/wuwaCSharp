@@ -11,11 +11,11 @@ public sealed class MapMarkInfoUpdateRequest : IMessage<MapMarkInfoUpdateRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkIdFieldNumber = 1;
+	public const int MarkIdFieldNumber = 2;
 
 	private int markId_;
 
-	public const int PosFieldNumber = 13;
+	public const int PosFieldNumber = 3;
 
 	private Vector pos_;
 
@@ -153,12 +153,12 @@ public sealed class MapMarkInfoUpdateRequest : IMessage<MapMarkInfoUpdateRequest
 	{
 		if (MarkId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(MarkId);
 		}
 		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class MapMarkInfoUpdateRequest : IMessage<MapMarkInfoUpdateRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				MarkId = input.ReadInt32();
 				break;
-			case 106u:
+			case 26u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();

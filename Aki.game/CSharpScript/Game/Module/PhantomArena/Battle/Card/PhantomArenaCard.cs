@@ -48,7 +48,7 @@ public class PhantomArenaCard : CommonBaseCardItem<PhantomCardData>
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "Card Dissolve Start", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "Card Dissolve Start", default(ReadOnlySpan<(string, object)>));
 					CustomPromise<bool> stopPromise = new CustomPromise<bool>();
 					UniTask val = phantomArenaCard.Sequence.PlaySequenceAsync("Dissolve", stopPromise);
 					val2 = val.GetAwaiter();
@@ -67,7 +67,7 @@ public class PhantomArenaCard : CommonBaseCardItem<PhantomCardData>
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "Card Dissolve End", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "Card Dissolve End", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -240,7 +240,7 @@ public class PhantomArenaCard : CommonBaseCardItem<PhantomCardData>
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "Card Magic Use Start", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "Card Magic Use Start", default(ReadOnlySpan<(string, object)>));
 					CustomPromise<bool> stopPromise = new CustomPromise<bool>();
 					UniTask val = phantomArenaCard.Sequence.PlaySequenceAsync("MagicUse", stopPromise);
 					val2 = val.GetAwaiter();
@@ -259,7 +259,7 @@ public class PhantomArenaCard : CommonBaseCardItem<PhantomCardData>
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "Card Magic Use End", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "Card Magic Use End", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{

@@ -21,7 +21,11 @@ public class EntryJson
 
 	public bool? RptOpen;
 
+	public bool? EnablePatchRecovery;
+
 	public bool? AsyncCheck;
+
+	public bool? EnableShaderEarlyCompile;
 
 	public bool? NewHttpTimer;
 
@@ -79,7 +83,9 @@ public class EntryJson
 		PrivateServers = ((overrideObj != null && overrideObj.PrivateServers != null) ? overrideObj.PrivateServers : defaultObject?.PrivateServers);
 		GmOpen = ((overrideObj != null && overrideObj.GmOpen.HasValue) ? overrideObj.GmOpen : new bool?(defaultObject?.GmOpen == true));
 		RptOpen = ((overrideObj != null && overrideObj.RptOpen.HasValue) ? overrideObj.RptOpen : new bool?(defaultObject?.RptOpen ?? true));
+		EnablePatchRecovery = ((overrideObj != null && overrideObj.EnablePatchRecovery.HasValue) ? overrideObj.EnablePatchRecovery : new bool?(defaultObject?.EnablePatchRecovery == true));
 		AsyncCheck = ((overrideObj != null && overrideObj.AsyncCheck.HasValue) ? overrideObj.AsyncCheck : new bool?(defaultObject?.AsyncCheck == true));
+		EnableShaderEarlyCompile = ((overrideObj != null && overrideObj.EnableShaderEarlyCompile.HasValue) ? overrideObj.EnableShaderEarlyCompile : new bool?(defaultObject?.EnableShaderEarlyCompile == true));
 		NewHttpTimer = ((overrideObj != null && overrideObj.NewHttpTimer.HasValue) ? overrideObj.NewHttpTimer : new bool?(defaultObject?.NewHttpTimer ?? true));
 		NewHttpApi = ((overrideObj != null && overrideObj.NewHttpApi.HasValue) ? overrideObj.NewHttpApi : new bool?(defaultObject?.NewHttpApi ?? true));
 		GARUrl = ((overrideObj != null && overrideObj.GARUrl != null) ? overrideObj.GARUrl : (defaultObject?.GARUrl ?? ""));

@@ -26,4 +26,6 @@ public class EntityStateComponent_SetValue
 	public List<string>? CycleStates;
 
 	public string? PrefabPerformanceType;
+
+	public bool? StopTickOutOfAoi;
 }

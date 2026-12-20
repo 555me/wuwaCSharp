@@ -670,7 +670,7 @@ public class WuWaGoController : ControllerBase
 						}
 						goto IL_03d0;
 					}
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "GamePlayMode启动失败", new ReadOnlySpan<(string, object)>(("playMode", (object)_003CgameData_003E5__2.PlayMode)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "GamePlayMode启动失败", new ReadOnlySpan<(string, object)>(("playMode", (object)_003CgameData_003E5__2.PlayMode)));
 					wuWaGoController.Teardown();
 					result = false;
 					goto end_IL_000e;
@@ -685,7 +685,7 @@ public class WuWaGoController : ControllerBase
 						IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(originPosEntityId);
 						if (completeEntityData == null)
 						{
-							Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "找不到玩法中心实体配置", new ReadOnlySpan<(string, object)>(("pbDataId", (object)originPosEntityId)));
+							Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "找不到玩法中心实体配置", new ReadOnlySpan<(string, object)>(("pbDataId", (object)originPosEntityId)));
 							result = false;
 						}
 						else
@@ -693,7 +693,7 @@ public class WuWaGoController : ControllerBase
 							Transform val5 = wuWaGoController.InitOriginTransform(completeEntityData);
 							if (val5 == null)
 							{
-								Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "StartGame失败，找不到原点位置实体配置", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "StartGame失败，找不到原点位置实体配置", default(ReadOnlySpan<(string, object)>));
 								result = false;
 							}
 							else
@@ -701,7 +701,7 @@ public class WuWaGoController : ControllerBase
 								WuWaGoConfigData wuWaGoGameData = wuWaGoController.GetWuWaGoGameData(completeEntityData);
 								if (wuWaGoGameData == null)
 								{
-									Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "StartGame失败，找不到关卡数据配置", default(ReadOnlySpan<(string, object)>));
+									Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "StartGame失败，找不到关卡数据配置", default(ReadOnlySpan<(string, object)>));
 									result = false;
 								}
 								else
@@ -709,7 +709,7 @@ public class WuWaGoController : ControllerBase
 									WuWaGoModel instance = WuWaGoModel.Instance;
 									if (!instance.InitGameData(val5, wuWaGoGameData))
 									{
-										Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "初始化数据失败", new ReadOnlySpan<(string, object)>(("key", (object)((IWuWaGoLevelData)wuWaGoGameData).Key)));
+										Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "初始化数据失败", new ReadOnlySpan<(string, object)>(("key", (object)((IWuWaGoLevelData)wuWaGoGameData).Key)));
 										result = false;
 									}
 									else
@@ -730,7 +730,7 @@ public class WuWaGoController : ControllerBase
 											}
 											goto IL_0315;
 										}
-										Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "初始化GamePlayMode失败", new ReadOnlySpan<(string, object)>(("playMode", (object)_003CgameData_003E5__2.PlayMode)));
+										Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "初始化GamePlayMode失败", new ReadOnlySpan<(string, object)>(("playMode", (object)_003CgameData_003E5__2.PlayMode)));
 										wuWaGoController.Teardown();
 										result = false;
 									}
@@ -838,7 +838,7 @@ public class WuWaGoController : ControllerBase
 
 	public void EndGameplay(bool isWin)
 	{
-		Log.Instance.Info((ELogModule)348, (ELogAuthor)19, "EndGameplay", new ReadOnlySpan<(string, object)>(("isWin", (object)isWin)));
+		Log.Instance.Info((ELogModule)351, (ELogAuthor)19, "EndGameplay", new ReadOnlySpan<(string, object)>(("isWin", (object)isWin)));
 		if (!EndingTimeStopToken.HasValue)
 		{
 			EndingTimeStopToken = WuWaGoTimeStop.Begin("EndGameplay");
@@ -929,7 +929,7 @@ public class WuWaGoController : ControllerBase
 	{
 		if (originEntityData.Transform == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "获取OriginEntity实体Transform失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)originEntityData.Id)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "获取OriginEntity实体Transform失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)originEntityData.Id)));
 			return null;
 		}
 		Transform val = Transform.Create();
@@ -958,18 +958,18 @@ public class WuWaGoController : ControllerBase
 		IWuWaGoLevelCenter val = (IWuWaGoLevelCenter)(object)((obj is IWuWaGoLevelCenter) ? obj : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "获取OriginEntity实体配置失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)originEntityData.Id)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "获取OriginEntity实体配置失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)originEntityData.Id)));
 			return null;
 		}
 		if (!ConfigWuWaGoLevelCsvByKey.GetConfig(val.LevelKey, true).HasValue)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "读取LevelKey数据失败", new ReadOnlySpan<(string, object)>(("key", (object)val.LevelKey)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "读取LevelKey数据失败", new ReadOnlySpan<(string, object)>(("key", (object)val.LevelKey)));
 			return null;
 		}
 		TCsvWuWaGoLevelData val2 = WuWaGoLevelFbLru?.Get(val.LevelKey);
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "读取LevelKey FB数据失败", new ReadOnlySpan<(string, object)>(("key", (object)val.LevelKey)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "读取LevelKey FB数据失败", new ReadOnlySpan<(string, object)>(("key", (object)val.LevelKey)));
 			return null;
 		}
 		List<IWuWaGoGridData> gridDatas = val2.GridDatas;

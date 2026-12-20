@@ -351,7 +351,8 @@ public class FriendView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private FriendItem CreateFriendItem()
 	{
-		return new FriendItem(ViewInfo.Name);
+		FriendViewOpenParam friendViewOpenParam = OpenParam as FriendViewOpenParam;
+		return new FriendItem(ViewInfo.Name, null, friendViewOpenParam?.OnInvite, friendViewOpenParam?.InviteBtnTextId);
 	}
 
 	[AsyncStateMachine(typeof(_003CInitFilter_003Ed__20))]

@@ -723,11 +723,11 @@ public class OpponentFunctionArea : UiPanelBase
 				}
 				if (oneIndex == -1 || twoIndex == -1)
 				{
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "Npc交换卡牌索引不能为-1", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "Npc交换卡牌索引不能为-1", default(ReadOnlySpan<(string, object)>));
 				}
 				else if (oneIndex == twoIndex)
 				{
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "Npc交换卡牌索引不能一样", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "Npc交换卡牌索引不能一样", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -752,7 +752,7 @@ public class OpponentFunctionArea : UiPanelBase
 						}
 						goto IL_015a;
 					}
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "Npc交换卡牌不能都为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "Npc交换卡牌不能都为空", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_015a:

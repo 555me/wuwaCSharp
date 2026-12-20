@@ -67,7 +67,7 @@ public class PathDrivenActorAudio
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ownerPbDataId);
 				buffer[1] = ("AkEvent", val.AkEvent);
-				instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorAudio] 音频事件路径无效", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorAudio] 音频事件路径无效", (ReadOnlySpan<(string, object)>)buffer);
 				Disabled = true;
 			}
 		}
@@ -77,7 +77,7 @@ public class PathDrivenActorAudio
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("PbDataId", ownerPbDataId);
 			buffer2[1] = ("ConfigType", config.Type);
-			instance2.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorAudio] 未支持的音效配置类型", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorAudio] 未支持的音效配置类型", (ReadOnlySpan<(string, object)>)buffer2);
 			Disabled = true;
 		}
 	}
@@ -211,7 +211,7 @@ public class PathDrivenActorAudio
 		UAkComponent val2 = ((val != null && ((UnrealObject)val).IsValid()) ? AudioSystem.Instance.GetAkComponent(OneOf<AActor, USceneComponent>.op_Implicit(val), (Nullable)FName.NAME_None, (Action<AActor, UAkComponent>)null) : null);
 		if (val2 == null || !((UnrealObject)val2).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorAudio] 取不到spawner实体Actor的AkComponent", new ReadOnlySpan<(string, object)>(("PbDataId", (object)OwnerPbDataId)));
+			Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorAudio] 取不到spawner实体Actor的AkComponent", new ReadOnlySpan<(string, object)>(("PbDataId", (object)OwnerPbDataId)));
 			Disabled = true;
 			return false;
 		}

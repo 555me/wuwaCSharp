@@ -13,21 +13,21 @@ public sealed class FloroRanchPlayRemoveUnitResponse : IMessage<FloroRanchPlayRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int TaskFieldNumber = 2;
+	public const int TaskFieldNumber = 15;
 
-	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(18u, FloroRanchPlayTask.Parser);
+	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(122u, FloroRanchPlayTask.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayTask> task_ = new RepeatedField<FloroRanchPlayTask>();
 
-	public const int CurCoinFieldNumber = 15;
+	public const int CurCoinFieldNumber = 6;
 
 	private long curCoin_;
 
-	public const int CurDiamondFieldNumber = 10;
+	public const int CurDiamondFieldNumber = 5;
 
 	private long curDiamond_;
 
@@ -196,22 +196,22 @@ public sealed class FloroRanchPlayRemoveUnitResponse : IMessage<FloroRanchPlayRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		task_.WriteTo(ref output, _repeated_task_codec);
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (CurDiamond != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(CurDiamond);
 		}
 		if (CurCoin != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(CurCoin);
 		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
+		}
+		task_.WriteTo(ref output, _repeated_task_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class FloroRanchPlayRemoveUnitResponse : IMessage<FloroRanchPlayRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				task_.AddEntriesFrom(ref input, _repeated_task_codec);
-				break;
-			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 80u:
+			case 40u:
 				CurDiamond = input.ReadInt64();
 				break;
-			case 120u:
+			case 48u:
 				CurCoin = input.ReadInt64();
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 122u:
+				task_.AddEntriesFrom(ref input, _repeated_task_codec);
 				break;
 			}
 		}

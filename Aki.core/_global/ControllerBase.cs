@@ -140,7 +140,7 @@ public abstract class ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("name", GetType().Name);
 				buffer[1] = ("error", ex.Message);
-				instance.ErrorWithStack((ELogModule)145, (ELogAuthor)3, "Tick方法执行异常", ex, buffer);
+				instance.ErrorWithStack((ELogModule)148, (ELogAuthor)3, "Tick方法执行异常", ex, buffer);
 			}
 			else
 			{
@@ -148,7 +148,7 @@ public abstract class ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("name", GetType().Name);
 				buffer2[1] = ("error", ex.ToString());
-				instance2.Error((ELogModule)145, (ELogAuthor)3, "Tick方法执行异常", buffer2);
+				instance2.Error((ELogModule)148, (ELogAuthor)3, "Tick方法执行异常", buffer2);
 			}
 		}
 	}

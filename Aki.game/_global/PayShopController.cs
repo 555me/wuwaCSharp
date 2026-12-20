@@ -21,7 +21,7 @@ public class PayShopController : UiControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSendRequestPayShopInfo_003Ed__10 : IAsyncStateMachine
+	private struct _003CSendRequestPayShopInfo_003Ed__11 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -55,15 +55,15 @@ public class PayShopController : UiControllerBase
 				Awaiter<IMessage> val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:ShopItem 请求商品信息", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:ShopItem 请求商品信息", default(ReadOnlySpan<(string, object)>));
 					PayShopInfoRequest val = PayShopInfoRequest.Create();
 					val.Version = PayShopModel.Instance.Version;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21126, (IMessage)(object)val, timeoutMs).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25033, (IMessage)(object)val, timeoutMs).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSendRequestPayShopInfo_003Ed__10>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSendRequestPayShopInfo_003Ed__11>(ref val2, ref this);
 						return;
 					}
 				}
@@ -93,7 +93,7 @@ public class PayShopController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("version", val3.Version);
 					buffer[1] = ("info", infos);
-					instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:ShopItem 请求商品信息结束", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:ShopItem 请求商品信息结束", (ReadOnlySpan<(string, object)>)buffer);
 					PayGiftController.Instance.OnShopInfoReceive((val3 != null) ? val3.PayGiftShopInfo : null);
 					result = true;
 				}
@@ -101,7 +101,7 @@ public class PayShopController : UiControllerBase
 				{
 					if (needErrorCode)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28666);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26257);
 					}
 					result = false;
 				}
@@ -137,7 +137,7 @@ public class PayShopController : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSendRequestPayShopUpdateAsync_003Ed__11 : IAsyncStateMachine
+	private struct _003CSendRequestPayShopUpdateAsync_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -180,7 +180,7 @@ public class PayShopController : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<PayShopUpdateResponse>, _003CSendRequestPayShopUpdateAsync_003Ed__11>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<PayShopUpdateResponse>, _003CSendRequestPayShopUpdateAsync_003Ed__12>(ref val, ref this);
 						return;
 					}
 				}
@@ -227,18 +227,20 @@ public class PayShopController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29139, (Action<IMessage, CallbackStatus>)NotifyPayShopInfo);
-		Net.Instance.Register((ENotifyMessageId)16644, (Action<IMessage, CallbackStatus>)NotifyPayShopUnlock);
-		Net.Instance.Register((ENotifyMessageId)18553, (Action<IMessage, CallbackStatus>)NotifyPayShopDirectBuy);
-		Net.Instance.Register((ENotifyMessageId)17751, (Action<IMessage, CallbackStatus>)NotifyPayShopConditionFinish);
+		Net.Instance.Register((ENotifyMessageId)18283, (Action<IMessage, CallbackStatus>)NotifyPayShopInfo);
+		Net.Instance.Register((ENotifyMessageId)24369, (Action<IMessage, CallbackStatus>)NotifyPayShopUnlock);
+		Net.Instance.Register((ENotifyMessageId)27929, (Action<IMessage, CallbackStatus>)NotifyPayShopUpdate);
+		Net.Instance.Register((ENotifyMessageId)22268, (Action<IMessage, CallbackStatus>)NotifyPayShopDirectBuy);
+		Net.Instance.Register((ENotifyMessageId)28222, (Action<IMessage, CallbackStatus>)NotifyPayShopConditionFinish);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29139);
-		Net.Instance.UnRegister((ENotifyMessageId)16644);
-		Net.Instance.UnRegister((ENotifyMessageId)18553);
-		Net.Instance.UnRegister((ENotifyMessageId)17751);
+		Net.Instance.UnRegister((ENotifyMessageId)18283);
+		Net.Instance.UnRegister((ENotifyMessageId)24369);
+		Net.Instance.UnRegister((ENotifyMessageId)27929);
+		Net.Instance.UnRegister((ENotifyMessageId)22268);
+		Net.Instance.UnRegister((ENotifyMessageId)28222);
 	}
 
 	protected override void OnAddEvents()
@@ -258,7 +260,7 @@ public class PayShopController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		PayShopInfoNotify val = (PayShopInfoNotify)msg;
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:ShopItem NotifyPayShopInfo 接收到商品信息更新", new ReadOnlySpan<(string, object)>(("version", (object)val.Version)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:ShopItem NotifyPayShopInfo 接收到商品信息更新", new ReadOnlySpan<(string, object)>(("version", (object)val.Version)));
 		RepeatedField<PayShopInfo> infos = val.Infos;
 		PayShopModel.Instance.Version = val.Version;
 		PayShopModel.Instance.SetPayShopInfoList((IEnumerable<PayShopInfo>)infos);
@@ -274,12 +276,20 @@ public class PayShopController : UiControllerBase
 		PayShopModel.Instance.UnLockPayShopGoods((IEnumerable<int>)unlockList);
 	}
 
+	private static void NotifyPayShopUpdate(IMessage? msg, CallbackStatus? _)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Expected Obj, but got Unknown
+		PayShopUpdateNotify val = (PayShopUpdateNotify)msg;
+		PayShopModel.Instance.RefreshPayShopGoodsList((IEnumerable<PayShopItem>)val.Items);
+	}
+
 	private static void NotifyPayShopConditionFinish(IMessage? msg, CallbackStatus? _)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		RepeatedField<PayShopItem> items = ((PayShopConditionFinishNotify)msg).Items;
 		PayShopModel.Instance.SetPayShopGoodsList((IEnumerable<PayShopItem>)items);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:ShopItem NotifyPayShopConditionFinish 接收到商品信息更新", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:ShopItem NotifyPayShopConditionFinish 接收到商品信息更新", default(ReadOnlySpan<(string, object)>));
 		EventSystem.Instance.Emit(EEventName.OnPayShopConditionFinish, new List<PayShopItem>((IEnumerable<PayShopItem>)items));
 	}
 
@@ -292,7 +302,7 @@ public class PayShopController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("id", val.ShopItemId);
 		buffer[1] = ("count", val.ItemCount);
-		instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:ShopItem NotifyPayShopDirectBuy 接收到直购结构", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:ShopItem NotifyPayShopDirectBuy 接收到直购结构", (ReadOnlySpan<(string, object)>)buffer);
 		KuroSdkReport.Instance.OnPayShopDirectBuy(val.ShopItemId);
 		int shopItemId = val.ShopItemId;
 		if (val.ShopItemId != 0)
@@ -325,34 +335,34 @@ public class PayShopController : UiControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CSendRequestPayShopInfo_003Ed__10))]
+	[AsyncStateMachine(typeof(_003CSendRequestPayShopInfo_003Ed__11))]
 	public UniTask<bool> SendRequestPayShopInfo(bool needErrorCode = true, int timeoutMs = 0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSendRequestPayShopInfo_003Ed__10 obj = default;
+		_003CSendRequestPayShopInfo_003Ed__11 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.needErrorCode = needErrorCode;
 		obj.timeoutMs = timeoutMs;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSendRequestPayShopInfo_003Ed__10>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSendRequestPayShopInfo_003Ed__11>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSendRequestPayShopUpdateAsync_003Ed__11))]
+	[AsyncStateMachine(typeof(_003CSendRequestPayShopUpdateAsync_003Ed__12))]
 	public UniTask<PayShopUpdateResponse?> SendRequestPayShopUpdateAsync(PayShopDefine.EPayShopTabType payShopId, bool isSwitch)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSendRequestPayShopUpdateAsync_003Ed__11 obj = default;
+		_003CSendRequestPayShopUpdateAsync_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<PayShopUpdateResponse>.Create();
 		obj._003C_003E4__this = this;
 		obj.payShopId = payShopId;
 		obj.isSwitch = isSwitch;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSendRequestPayShopUpdateAsync_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSendRequestPayShopUpdateAsync_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -362,10 +372,10 @@ public class PayShopController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ShopId", payShopId);
 		buffer[1] = ("IsSwitch", isSwitch);
-		instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 请求刷新商城数据", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 请求刷新商城数据", (ReadOnlySpan<(string, object)>)buffer);
 		PayShopUpdateRequest val = PayShopUpdateRequest.Create();
 		val.Id = (int)payShopId;
-		Net.Instance.Call((ERequestMessageId)29578, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21325, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0019: Expected Obj, but got Unknown
@@ -385,7 +395,7 @@ public class PayShopController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("ShopId", payShopId);
 				buffer2[1] = ("IsSwitch", isSwitch);
-				instance2.Info((ELogModule)65, (ELogAuthor)10, "PayShop:Root 请求刷新商城数据成功", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)67, (ELogAuthor)10, "PayShop:Root 请求刷新商城数据成功", (ReadOnlySpan<(string, object)>)buffer2);
 				PayShopModel.Instance.SetPayShopInfo(payShopInfo);
 				bool ifNeedQueryProductInfoForce = PlatformSdkManagerNew.Instance.GetPlatformSdk().GetIfNeedQueryProductInfoForce();
 				Action callback = () =>
@@ -422,7 +432,7 @@ public class PayShopController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 26133);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 16998);
 				responseCallback?.Invoke(response);
 			}
 		}), 0);
@@ -462,15 +472,16 @@ public class PayShopController : UiControllerBase
 		onOpenGiftPackageDetailsViewLogEvent.i_shop_id = (int)good.PayShopId;
 		onOpenGiftPackageDetailsViewLogEvent.i_tab_id = good.GetGoodsData().TabId;
 		onOpenGiftPackageDetailsViewLogEvent.i_buy_through_third_party = (good.IfPayGift() ? 1 : 0);
+		onOpenGiftPackageDetailsViewLogEvent.i_position_id = 2;
 		LogReportController.Instance.LogReport(onOpenGiftPackageDetailsViewLogEvent);
 	}
 
 	public void SendRequestPayShopItemUpdate(int[] goodsIdList)
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)28, "PayShop:ShopItem 请求刷新商品列表", new ReadOnlySpan<(string, object)>(("goodsIdList", (object)goodsIdList)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)28, "PayShop:ShopItem 请求刷新商品列表", new ReadOnlySpan<(string, object)>(("goodsIdList", (object)goodsIdList)));
 		PayShopItemUpdateRequest val = PayShopItemUpdateRequest.Create();
 		val.ShopItemIds.AddRange((IEnumerable<int>)goodsIdList);
-		Net.Instance.Call((ERequestMessageId)21015, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16104, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -484,7 +495,7 @@ public class PayShopController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16503);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25037);
 			}
 		}), 0);
 	}
@@ -495,7 +506,7 @@ public class PayShopController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Id", goodsId);
 		buffer[1] = ("Count", count);
-		instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 请求购买商品", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 请求购买商品", (ReadOnlySpan<(string, object)>)buffer);
 		PayShopGoodsData goodsData = PayShopModel.Instance.GetPayShopGoods(goodsId).GetGoodsData();
 		SendRequestPayShopNormalBuy(goodsId, count, goodsData);
 	}
@@ -506,7 +517,7 @@ public class PayShopController : UiControllerBase
 		val.Id = goodsId;
 		val.Count = buyCount;
 		val.Version = PayShopModel.Instance.Version;
-		Net.Instance.Call((ERequestMessageId)28780, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17574, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -521,7 +532,7 @@ public class PayShopController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Id", goodsId);
 				buffer[1] = ("Count", buyCount);
-				instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 购买商品成功", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 购买商品成功", (ReadOnlySpan<(string, object)>)buffer);
 				PayShopModel.Instance.UpdatePayShopGoodsCount(val2.Id, val2.Count);
 				EventSystem.Instance.Emit(EEventName.PayShopGoodsBuy);
 			}
@@ -531,13 +542,13 @@ public class PayShopController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Id", goodsId);
 				buffer2[1] = ("Count", buyCount);
-				instance2.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 商品数据不同步,通知versioncode变化", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 商品数据不同步,通知versioncode变化", (ReadOnlySpan<(string, object)>)buffer2);
 				EventSystem.Instance.Emit(EEventName.RefreshPayShop, payShopData.ShopId, p2: false);
 				EventSystem.Instance.Emit(EEventName.ShopVersionCodeChange);
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19539);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16089);
 			}
 		}), 0);
 	}
@@ -557,7 +568,7 @@ public class PayShopController : UiControllerBase
 		ActivityPayShopBuyRequest val = ActivityPayShopBuyRequest.Create();
 		val.BuyItems.AddRange((IEnumerable<ActivityBuyItem>)buyItems);
 		val.Version = PayShopModel.Instance.Version;
-		Net.Instance.Call((ERequestMessageId)23899, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18336, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -574,11 +585,11 @@ public class PayShopController : UiControllerBase
 				bool flag = buyItems2.Count != buyItems.Count;
 				if (flag)
 				{
-					Log.Instance.Info((ELogModule)65, (ELogAuthor)44, "[PayShop] 部分活动商品购买失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)67, (ELogAuthor)44, "[PayShop] 部分活动商品购买失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)65, (ELogAuthor)44, "[PayShop] 活动商品购买成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)67, (ELogAuthor)44, "[PayShop] 活动商品购买成功", default(ReadOnlySpan<(string, object)>));
 				}
 				foreach (ActivityBuyItem buyItem in buyItems)
 				{
@@ -612,7 +623,7 @@ public class PayShopController : UiControllerBase
 				}
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29072);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15413);
 				}
 			}
 		}), 0);
@@ -620,7 +631,7 @@ public class PayShopController : UiControllerBase
 
 	public void OpenGiftDetailsView(PayShopGoods good)
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 打开礼包界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 打开礼包界面", default(ReadOnlySpan<(string, object)>));
 		ExchangePopData exchangePopData = new ExchangePopData();
 		exchangePopData.PayShopGoods = good;
 		UiManager.Instance.OpenView(EUiViewName.GiftPackageDetailsView, exchangePopData);
@@ -637,7 +648,7 @@ public class PayShopController : UiControllerBase
 
 	public void OpenExchangePopView(int goodsId, PayShopExchangeExtraData? extraData = null)
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 打开兑换界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 打开兑换界面", default(ReadOnlySpan<(string, object)>));
 		ExchangePopData exchangePopData = new ExchangePopData();
 		PayShopGoods payShopGoods = (exchangePopData.PayShopGoods = PayShopModel.Instance.GetPayShopGoods(goodsId));
 		exchangePopData.ShopItemResource = "UiItem_ShopItem";
@@ -772,6 +783,17 @@ public class PayShopController : UiControllerBase
 				UiManager.Instance.CloseView(item);
 			}
 		}
+	}
+
+	public void SendSkinTabGiftClickLogData(int id, int shopId, int tabId, bool isDirect)
+	{
+		OnOpenGiftPackageDetailsViewLogEvent onOpenGiftPackageDetailsViewLogEvent = new OnOpenGiftPackageDetailsViewLogEvent();
+		onOpenGiftPackageDetailsViewLogEvent.i_id = id;
+		onOpenGiftPackageDetailsViewLogEvent.i_shop_id = shopId;
+		onOpenGiftPackageDetailsViewLogEvent.i_tab_id = tabId;
+		onOpenGiftPackageDetailsViewLogEvent.i_buy_through_third_party = (isDirect ? 1 : 0);
+		onOpenGiftPackageDetailsViewLogEvent.i_position_id = 1;
+		LogReportController.Instance.LogReport(onOpenGiftPackageDetailsViewLogEvent);
 	}
 
 	public static PayShopController GetOrCreateInstance()

@@ -19,7 +19,7 @@ public sealed class MailGetAttachmentResponse : IMessage<MailGetAttachmentRespon
 
 	private readonly MapField<string, int> successIdMap_ = new MapField<string, int>();
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
@@ -142,12 +142,12 @@ public sealed class MailGetAttachmentResponse : IMessage<MailGetAttachmentRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		successIdMap_.WriteTo(ref output, _map_successIdMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
-		successIdMap_.WriteTo(ref output, _map_successIdMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class MailGetAttachmentResponse : IMessage<MailGetAttachmentRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
 			case 42u:
 				successIdMap_.AddEntriesFrom(ref input, _map_successIdMap_codec);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -13,13 +13,13 @@ public sealed class PbUpLevelRoleRequest : IMessage<PbUpLevelRoleRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 14;
+	public const int RoleIdFieldNumber = 9;
 
 	private int roleId_;
 
-	public const int ItemListFieldNumber = 5;
+	public const int ItemListFieldNumber = 2;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_itemList_codec = FieldCodec.ForMessage<ArrayIntInt>(42u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_itemList_codec = FieldCodec.ForMessage<ArrayIntInt>(18u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> itemList_ = new RepeatedField<ArrayIntInt>();
 
@@ -145,7 +145,7 @@ public sealed class PbUpLevelRoleRequest : IMessage<PbUpLevelRoleRequest>, IMess
 		itemList_.WriteTo(ref output, _repeated_itemList_codec);
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class PbUpLevelRoleRequest : IMessage<PbUpLevelRoleRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 18u:
 				itemList_.AddEntriesFrom(ref input, _repeated_itemList_codec);
 				break;
-			case 112u:
+			case 72u:
 				RoleId = input.ReadInt32();
 				break;
 			}

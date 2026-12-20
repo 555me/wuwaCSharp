@@ -61,6 +61,8 @@ public class StrengthUnit : HudUnitBase
 
 	private readonly float[] OverShoulderViewOffset = new float[2];
 
+	private readonly float[] ScreenOffset = new float[2];
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 4;
@@ -162,7 +164,7 @@ public class StrengthUnit : HudUnitBase
 		}
 		if (strengthItemInfo == null)
 		{
-			Log.Instance.Error((ELogModule)170, (ELogAuthor)17, "人物耐力条必须存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)173, (ELogAuthor)17, "人物耐力条必须存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int num = strengthItemInfo.Config.Group;
@@ -267,6 +269,20 @@ public class StrengthUnit : HudUnitBase
 		IsOverShoulderView = value;
 	}
 
+	public void SetScreenOffset(float x, float y)
+	{
+		ScreenOffset[0] = x;
+		ScreenOffset[1] = y;
+	}
+
+	public void SetScreenOffsetGM(float x, float y)
+	{
+	}
+
+	public void ResetScreenOffsetGM()
+	{
+	}
+
 	public override void Tick(float delta)
 	{
 		RefreshTargetPosition(delta);
@@ -324,8 +340,8 @@ public class StrengthUnit : HudUnitBase
 			{
 				return;
 			}
-			float num = (float)ScreenPos.X;
-			float num2 = (float)ScreenPos.Y;
+			float num = (float)ScreenPos.X + ScreenOffset[0];
+			float num2 = (float)ScreenPos.Y + ScreenOffset[1];
 			if (Math.Abs(num - OffsetX) > 500f || Math.Abs(num2 - OffsetY) > 500f)
 			{
 				OffsetX = num;

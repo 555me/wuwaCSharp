@@ -98,7 +98,7 @@ internal class CiacconaGalTextAnimHandler : ICiacconaGalTextAnimHandler, IStatic
 
 	private void PlayDefault()
 	{
-		Log.Instance.Error((ELogModule)265, (ELogAuthor)75, "剧情步骤没有语音配置，使用默认速率播放", new ReadOnlySpan<(string, object)>(("StepId", (object)Data.Id)));
+		Log.Instance.Error((ELogModule)268, (ELogAuthor)75, "剧情步骤没有语音配置，使用默认速率播放", new ReadOnlySpan<(string, object)>(("StepId", (object)Data.Id)));
 		int textAnimDefaultDuration = Data.TextAnimDefaultDuration;
 		Duration = textAnimDefaultDuration;
 		AnimComp.GetPlayTween().duration = textAnimDefaultDuration;

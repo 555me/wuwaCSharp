@@ -13,17 +13,17 @@ public sealed class UpdatePhantomEquipGroupRequest : IMessage<UpdatePhantomEquip
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 13;
+	public const int IndexFieldNumber = 5;
 
 	private int index_;
 
-	public const int RoleIdFieldNumber = 11;
+	public const int RoleIdFieldNumber = 12;
 
 	private int roleId_;
 
-	public const int PhantomIncrIdsFieldNumber = 12;
+	public const int PhantomIncrIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_phantomIncrIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_phantomIncrIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> phantomIncrIds_ = new RepeatedField<int>();
 
@@ -169,17 +169,17 @@ public sealed class UpdatePhantomEquipGroupRequest : IMessage<UpdatePhantomEquip
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(Index);
+		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(RoleId);
 		}
 		phantomIncrIds_.WriteTo(ref output, _repeated_phantomIncrIds_codec);
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(Index);
-		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class UpdatePhantomEquipGroupRequest : IMessage<UpdatePhantomEquip
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				RoleId = input.ReadInt32();
+			case 40u:
+				Index = input.ReadInt32();
 				break;
 			case 96u:
-			case 98u:
-				phantomIncrIds_.AddEntriesFrom(ref input, _repeated_phantomIncrIds_codec);
+				RoleId = input.ReadInt32();
 				break;
-			case 104u:
-				Index = input.ReadInt32();
+			case 112u:
+			case 114u:
+				phantomIncrIds_.AddEntriesFrom(ref input, _repeated_phantomIncrIds_codec);
 				break;
 			}
 		}

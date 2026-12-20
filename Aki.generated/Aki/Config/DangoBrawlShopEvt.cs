@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct DangoBrawlShopEvt : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? Term2ItemIdCache;
+	private Dictionary<int, int>? Term2ItemIdCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -352,13 +351,7 @@ public struct DangoBrawlShopEvt : IFlatbufferObject
 	{
 		if (Term2ItemIdCache == null)
 		{
-			Term2ItemIdCache = Term2ItemIdIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			Term2ItemIdCache = Term2ItemIdIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetTerm2ItemIdFrozenDict()
-	{
-		EnsureTerm2ItemIdCacheIfNeeded();
-		return Term2ItemIdCache;
 	}
 }

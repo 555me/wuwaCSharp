@@ -11,11 +11,11 @@ public sealed class AnimationGameplayTagNotify : IMessage<AnimationGameplayTagNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChangedTagIdFieldNumber = 14;
+	public const int ChangedTagIdFieldNumber = 8;
 
 	private int changedTagId_;
 
-	public const int IsAddFieldNumber = 12;
+	public const int IsAddFieldNumber = 6;
 
 	private bool isAdd_;
 
@@ -153,12 +153,12 @@ public sealed class AnimationGameplayTagNotify : IMessage<AnimationGameplayTagNo
 	{
 		if (IsAdd)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(IsAdd);
 		}
 		if (ChangedTagId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ChangedTagId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class AnimationGameplayTagNotify : IMessage<AnimationGameplayTagNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 48u:
 				IsAdd = input.ReadBool();
 				break;
-			case 112u:
+			case 64u:
 				ChangedTagId = input.ReadInt32();
 				break;
 			}

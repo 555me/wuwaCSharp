@@ -13,9 +13,9 @@ public sealed class DangoBrawlRoleUnlockNotify : IMessage<DangoBrawlRoleUnlockNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdsFieldNumber = 13;
+	public const int RoleIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class DangoBrawlRoleUnlockNotify : IMessage<DangoBrawlRoleUnlockNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104 && num != 106)
+			if (num != 32 && num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

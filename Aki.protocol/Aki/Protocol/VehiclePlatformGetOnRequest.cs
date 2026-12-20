@@ -11,11 +11,11 @@ public sealed class VehiclePlatformGetOnRequest : IMessage<VehiclePlatformGetOnR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 4;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
-	public const int IsGetOnFieldNumber = 8;
+	public const int IsGetOnFieldNumber = 3;
 
 	private bool isGetOn_;
 
@@ -151,15 +151,15 @@ public sealed class VehiclePlatformGetOnRequest : IMessage<VehiclePlatformGetOnR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(EntityId);
-		}
 		if (IsGetOn)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsGetOn);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class VehiclePlatformGetOnRequest : IMessage<VehiclePlatformGetOnR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				EntityId = input.ReadInt64();
-				break;
-			case 64u:
+			case 24u:
 				IsGetOn = input.ReadBool();
+				break;
+			case 120u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

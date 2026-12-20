@@ -11,15 +11,15 @@ public sealed class HarvestActivityLevelDiffRequest : IMessage<HarvestActivityLe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 4;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
-	public const int InstIdFieldNumber = 5;
+	public const int InstIdFieldNumber = 14;
 
 	private int instId_;
 
-	public const int DiffFieldNumber = 7;
+	public const int DiffFieldNumber = 15;
 
 	private int diff_;
 
@@ -180,17 +180,17 @@ public sealed class HarvestActivityLevelDiffRequest : IMessage<HarvestActivityLe
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(InstId);
 		}
 		if (Diff != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Diff);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class HarvestActivityLevelDiffRequest : IMessage<HarvestActivityLe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 40u:
+			case 112u:
 				InstId = input.ReadInt32();
 				break;
-			case 56u:
+			case 120u:
 				Diff = input.ReadInt32();
 				break;
 			}

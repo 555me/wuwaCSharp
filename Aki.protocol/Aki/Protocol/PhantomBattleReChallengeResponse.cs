@@ -11,19 +11,19 @@ public sealed class PhantomBattleReChallengeResponse : IMessage<PhantomBattleReC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int ChallengeIdFieldNumber = 8;
+	public const int ChallengeIdFieldNumber = 5;
 
 	private int challengeId_;
 
-	public const int PhantomBattleNPCIdFieldNumber = 2;
+	public const int PhantomBattleNPCIdFieldNumber = 12;
 
 	private int phantomBattleNPCId_;
 
-	public const int CardGroupIdFieldNumber = 11;
+	public const int CardGroupIdFieldNumber = 8;
 
 	private int cardGroupId_;
 
@@ -205,25 +205,25 @@ public sealed class PhantomBattleReChallengeResponse : IMessage<PhantomBattleReC
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PhantomBattleNPCId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(PhantomBattleNPCId);
-		}
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ChallengeId);
 		}
 		if (CardGroupId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(CardGroupId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (PhantomBattleNPCId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(PhantomBattleNPCId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class PhantomBattleReChallengeResponse : IMessage<PhantomBattleReC
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				PhantomBattleNPCId = input.ReadInt32();
-				break;
-			case 64u:
+			case 40u:
 				ChallengeId = input.ReadInt32();
 				break;
-			case 88u:
+			case 64u:
 				CardGroupId = input.ReadInt32();
 				break;
-			case 104u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 96u:
+				PhantomBattleNPCId = input.ReadInt32();
 				break;
 			}
 		}

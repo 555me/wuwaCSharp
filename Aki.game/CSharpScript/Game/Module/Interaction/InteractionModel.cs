@@ -135,7 +135,7 @@ public class InteractionModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("filePath", text);
 			buffer[1] = ("guid", guid);
-			instance.Warn((ELogModule)130, (ELogAuthor)37, "LoadInteractOptionFromFb的交互选项配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)133, (ELogAuthor)37, "LoadInteractOptionFromFb的交互选项配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return IInteractOption.Create(IInteractOption.Create((Nullable)IInteractOption.GetRootAsIInteractOption(val)));
@@ -210,7 +210,7 @@ public class InteractionModel : ModelBase
 		CommonExitConfig = TsInteractionUtils.GetInteractionConfig("Common_Exit");
 		if ((UnrealScriptStructProxy)(object)CommonExitConfig == (UnrealScriptStructProxy)null || CommonExitConfig.交互选项组.Num() <= 0)
 		{
-			Log.Instance.Error((ELogModule)130, (ELogAuthor)17, "获取交互默认退出选项失败，请检查配置InteractionConfig是否有Common_Exit", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)133, (ELogAuthor)17, "获取交互默认退出选项失败，请检查配置InteractionConfig是否有Common_Exit", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -623,7 +623,7 @@ public class InteractionModel : ModelBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Error((ELogModule)130, (ELogAuthor)37, "AddInteractOption failed.InteractController is undefined", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)133, (ELogAuthor)37, "AddInteractOption failed.InteractController is undefined", new ReadOnlySpan<(string, object)>(in reference));
 			return -1;
 		}
 		IInteractOption dynamicConfig = GetDynamicConfig(optionGuid);
@@ -631,7 +631,7 @@ public class InteractionModel : ModelBase
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("PbDataId", entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance2.Error((ELogModule)130, (ELogAuthor)19, "交互选项配置丢失，请确认前后端配置是否一致", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)133, (ELogAuthor)19, "交互选项配置丢失，请确认前后端配置是否一致", new ReadOnlySpan<(string, object)>(in reference2));
 			return -1;
 		}
 		return interactController.AddDynamicInteractOption(dynamicConfig, context, optionText, delayRemove);
@@ -680,7 +680,7 @@ public class InteractionModel : ModelBase
 		}
 		if (!UBlueprintPathsLibrary.FileExists(configPath))
 		{
-			Log.Instance.Warn((ELogModule)81, (ELogAuthor)37, "不存在InteractOption配置文件。", new ReadOnlySpan<(string, object)>(("Path", (object)configPath)));
+			Log.Instance.Warn((ELogModule)83, (ELogAuthor)37, "不存在InteractOption配置文件。", new ReadOnlySpan<(string, object)>(("Path", (object)configPath)));
 			return;
 		}
 		UKuroStaticLibrary.LoadFileToString(ref text, configPath);
@@ -733,7 +733,7 @@ public class InteractionModel : ModelBase
 	{
 		if (LockInteractionEntity.HasValue)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)37, "交互锁定状态不支持多重锁定，请做到配置成对", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)37, "交互锁定状态不支持多重锁定，请做到配置成对", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LockInteractionEntity = entity;
@@ -769,7 +769,7 @@ public class InteractionModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Id", num);
 		buffer[1] = ("Text", info.Text);
-		instance.Info((ELogModule)130, (ELogAuthor)104, "[InteractionModel] 注册外部交互信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)133, (ELogAuthor)104, "[InteractionModel] 注册外部交互信息", (ReadOnlySpan<(string, object)>)buffer);
 		TsInteractionUtils.UpdateInteractHintView();
 		return num;
 	}
@@ -788,7 +788,7 @@ public class InteractionModel : ModelBase
 		if (num >= 0)
 		{
 			ExternalInteractInfos.RemoveAt(num);
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)104, "[InteractionModel] 取消注册外部交互信息", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)104, "[InteractionModel] 取消注册外部交互信息", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			TsInteractionUtils.UpdateInteractHintView();
 		}
 	}
@@ -820,7 +820,7 @@ public class InteractionModel : ModelBase
 		ExternalInteractInfoInternal externalInteractInfoById = GetExternalInteractInfoById(id);
 		if (externalInteractInfoById != null)
 		{
-			Log.Instance.Info((ELogModule)130, (ELogAuthor)104, "[InteractionModel] 触发外部交互回调", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Info((ELogModule)133, (ELogAuthor)104, "[InteractionModel] 触发外部交互回调", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			externalInteractInfoById.Info.Callback();
 		}
 	}

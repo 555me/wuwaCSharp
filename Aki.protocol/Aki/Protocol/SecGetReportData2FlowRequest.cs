@@ -11,7 +11,7 @@ public sealed class SecGetReportData2FlowRequest : IMessage<SecGetReportData2Flo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReportDataFieldNumber = 7;
+	public const int ReportDataFieldNumber = 1;
 
 	private ByteString reportData_ = ByteString.Empty;
 
@@ -126,7 +126,7 @@ public sealed class SecGetReportData2FlowRequest : IMessage<SecGetReportData2Flo
 	{
 		if (ReportData.Length != 0)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)10);
 			output.WriteBytes(ReportData);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SecGetReportData2FlowRequest : IMessage<SecGetReportData2Flo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

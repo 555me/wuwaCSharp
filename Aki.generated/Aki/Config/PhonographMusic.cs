@@ -23,7 +23,7 @@ public struct PhonographMusic : IFlatbufferObject
 		}
 	}
 
-	public int ItemId
+	public int AlbumId
 	{
 		get
 		{
@@ -36,11 +36,24 @@ public struct PhonographMusic : IFlatbufferObject
 		}
 	}
 
-	public string MusicEvent
+	public int ItemId
 	{
 		get
 		{
 			int num = __p.__offset(8);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public string MusicEvent
+	{
+		get
+		{
+			int num = __p.__offset(10);
 			if (num == 0)
 			{
 				return null;
@@ -53,7 +66,7 @@ public struct PhonographMusic : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(10);
+			int num = __p.__offset(12);
 			if (num == 0)
 			{
 				return 0;
@@ -66,7 +79,7 @@ public struct PhonographMusic : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(12);
+			int num = __p.__offset(14);
 			if (num == 0)
 			{
 				return true;
@@ -79,7 +92,7 @@ public struct PhonographMusic : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(14);
+			int num = __p.__offset(16);
 			if (num == 0)
 			{
 				return null;
@@ -92,7 +105,7 @@ public struct PhonographMusic : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(16);
+			int num = __p.__offset(18);
 			if (num == 0)
 			{
 				return null;
@@ -105,7 +118,7 @@ public struct PhonographMusic : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(18);
+			int num = __p.__offset(20);
 			if (num == 0)
 			{
 				return null;
@@ -144,17 +157,17 @@ public struct PhonographMusic : IFlatbufferObject
 
 	public Span<byte> GetMusicEventBytes()
 	{
-		return __p.__vector_as_span<byte>(8, 1);
+		return __p.__vector_as_span<byte>(10, 1);
 	}
 
 	public byte[] GetMusicEventArray()
 	{
-		return __p.__vector_as_array<byte>(8) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
 	}
 
 	public int Album(int j)
 	{
-		int num = __p.__offset(10);
+		int num = __p.__offset(12);
 		if (num == 0)
 		{
 			return 0;
@@ -164,42 +177,42 @@ public struct PhonographMusic : IFlatbufferObject
 
 	public Span<int> GetAlbumBytes()
 	{
-		return __p.__vector_as_span<int>(10, 4);
+		return __p.__vector_as_span<int>(12, 4);
 	}
 
 	public int[] GetAlbumArray()
 	{
-		return __p.__vector_as_array<int>(10) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(12) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetTitleBytes()
 	{
-		return __p.__vector_as_span<byte>(14, 1);
+		return __p.__vector_as_span<byte>(16, 1);
 	}
 
 	public byte[] GetTitleArray()
 	{
-		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetDescBytes()
 	{
-		return __p.__vector_as_span<byte>(16, 1);
+		return __p.__vector_as_span<byte>(18, 1);
 	}
 
 	public byte[] GetDescArray()
 	{
-		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(18) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetUnlockConditionTextBytes()
 	{
-		return __p.__vector_as_span<byte>(18, 1);
+		return __p.__vector_as_span<byte>(20, 1);
 	}
 
 	public byte[] GetUnlockConditionTextArray()
 	{
-		return __p.__vector_as_array<byte>(18) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(20) ?? Array.Empty<byte>();
 	}
 
 	public int[] Album()

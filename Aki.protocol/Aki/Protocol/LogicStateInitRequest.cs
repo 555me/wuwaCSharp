@@ -11,19 +11,19 @@ public sealed class LogicStateInitRequest : IMessage<LogicStateInitRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 4;
+	public const int CombatCommonFieldNumber = 6;
 
 	private CombatCommon combatCommon_;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int InitDataFieldNumber = 10;
+	public const int InitDataFieldNumber = 13;
 
 	private LogicStateComponentPb initData_;
 
-	public const int ClientEntityIdFieldNumber = 12;
+	public const int ClientEntityIdFieldNumber = 5;
 
 	private long clientEntityId_;
 
@@ -205,25 +205,25 @@ public sealed class LogicStateInitRequest : IMessage<LogicStateInitRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
+		if (ClientEntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(EntityId);
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(ClientEntityId);
 		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)CombatCommon);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(EntityId);
 		}
 		if (initData_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)InitData);
-		}
-		if (ClientEntityId != 0L)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(ClientEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -313,25 +313,25 @@ public sealed class LogicStateInitRequest : IMessage<LogicStateInitRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				EntityId = input.ReadInt64();
+			case 40u:
+				ClientEntityId = input.ReadInt64();
 				break;
-			case 34u:
+			case 50u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 82u:
+			case 96u:
+				EntityId = input.ReadInt64();
+				break;
+			case 106u:
 				if (initData_ == null)
 				{
 					InitData = new LogicStateComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)InitData);
-				break;
-			case 96u:
-				ClientEntityId = input.ReadInt64();
 				break;
 			}
 		}

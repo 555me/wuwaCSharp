@@ -34,6 +34,9 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 	private const int FIX_SWITCH_SPAWN_TRACE_HEIGHT = -80;
 
 	[StaticVariableRuleIgnore]
+	private static readonly HashSet<int> FIX_LOCATION_CUSTOM_MOVEMENT_MODES;
+
+	[StaticVariableRuleIgnore]
 	private static readonly FName[] oldLockOnPartNames;
 
 	[StaticVariableRuleIgnore]
@@ -50,6 +53,8 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 
 	private readonly Rotator InputRotatorInternal = Rotator.Create(0f, 0f, 0f);
 
+	private readonly Quat InputQuatInternal = Quat.Create(0.0, 0.0, 0.0, 1.0);
+
 	private readonly Vector InputFacingInternal = Vector.Create(1.0, 0.0, 0.0);
 
 	public bool UseControllerRotation;
@@ -65,6 +70,8 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 	private readonly Vector FloorLocationInternal = Vector.Create(0.0, 0.0, 0.0);
 
 	private bool IsDefaultCapsuleInternal = true;
+
+	private int CurrentCapsuleSizeHandle;
 
 	private bool IsBossInternal;
 
@@ -90,6 +97,8 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 	private static readonly Stat StatOnHitEffectLoaded;
 
 	private FunctionRequestProxy<FunctionRequestWithPriority<ESetRotationPriority>>? SetRotationRequestProxy;
+
+	private readonly Vector InputDirectConvertedInternal = Vector.Create(0.0, 0.0, 0.0);
 
 	protected bool IsPartHitInternal;
 
@@ -123,6 +132,10 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 	public float CompleteHideDistance;
 
 	public float StartDitherValue;
+
+	private readonly List<UPrimitiveComponent> HitEnabledPartComponents = new List<UPrimitiveComponent>();
+
+	private bool HitEnabledPartComponentsDirty = true;
 
 	private readonly Dictionary<string, bool> PartComponentsEnable = new Dictionary<string, bool>();
 
@@ -172,6 +185,15 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 				NewestInputFacingType = ENewestInputFacingType.All;
 			}
 			return InputRotatorInternal;
+		}
+	}
+
+	public Quat InputQuatProxy
+	{
+		get
+		{
+			InputRotatorProxy.Quaternion(InputQuatInternal);
+			return InputQuatInternal;
 		}
 	}
 
@@ -294,26 +316,27 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 
 	static CharacterActorComponent()
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		FIX_LOCATION_CUSTOM_MOVEMENT_MODES = new HashSet<int> { 4, 8, 12, 9, 15, 16, 17 };
 		oldLockOnPartNames = new FName[10]
 		{
 			new FName("ViceAimingCase0"),
@@ -338,6 +361,28 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 	public void SetEnableVoxelDetection(bool enable, string reason)
 	{
 		EnableVoxelDetectionInteral = enable;
+	}
+
+	public Vector GetInputDirect(EInputDirectSpace space)
+	{
+		if (space == InputDirectSpaceInternal)
+		{
+			return InputDirectInternal;
+		}
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("request", space);
+		buffer[1] = ("cached", InputDirectSpaceInternal);
+		instance.Warn((ELogModule)29, (ELogAuthor)6, "GetInputDirect 请求坐标系与当前缓存不一致,已进行转换", (ReadOnlySpan<(string, object)>)buffer);
+		if (space == EInputDirectSpace.World)
+		{
+			ActorQuatProxy.RotateVector(InputDirectInternal, InputDirectConvertedInternal);
+		}
+		else
+		{
+			ActorQuatProxy.UnRotateVector(InputDirectInternal, InputDirectConvertedInternal);
+		}
+		return InputDirectConvertedInternal;
 	}
 
 	public override bool HasMesh()
@@ -1266,7 +1311,24 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		((AActor)Actor).GetAttachedActors(ref val, true);
 		for (int i = 0; i < val.Num(); i++)
 		{
-			val.Get(i).SetActorHiddenInGame(!active);
+			AActor val2 = val.Get(i);
+			if (active && val2 is TsBaseCharacter tsBaseCharacter)
+			{
+				CharacterActorComponent characterActorComponent = tsBaseCharacter.CharacterActorComponent;
+				if (characterActorComponent != null && ((EntityComponent)characterActorComponent).Valid)
+				{
+					if (!((EntityComponent)characterActorComponent).Entity.Active)
+					{
+						continue;
+					}
+					DisableEntityHandle? disableActorHandle = characterActorComponent.DisableActorHandle;
+					if (disableActorHandle == null || !disableActorHandle.Empty)
+					{
+						continue;
+					}
+				}
+			}
+			val2.SetActorHiddenInGame(!active);
 		}
 		CharacterDitherEffectController ditherEffectController = Actor.DitherEffectController;
 		if (ditherEffectController != null)
@@ -1358,17 +1420,17 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0040: Expected I4, but got Unknown
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = false;
 		EMovementMode val = TEnumAsByte<EMovementMode>.op_Implicit(((ACharacter)Actor).CharacterMovement.MovementMode);
 		switch ((int)val)
 		{
 		case 6:
-			if (((ACharacter)Actor).CharacterMovement.CustomMovementMode != 4 && ((ACharacter)Actor).CharacterMovement.CustomMovementMode != 8 && ((ACharacter)Actor).CharacterMovement.CustomMovementMode != 12 && ((ACharacter)Actor).CharacterMovement.CustomMovementMode != 9 && ((ACharacter)Actor).CharacterMovement.CustomMovementMode != 15)
+			if (!FIX_LOCATION_CUSTOM_MOVEMENT_MODES.Contains(((ACharacter)Actor).CharacterMovement.CustomMovementMode))
 			{
 				flag = true;
 			}
@@ -1464,7 +1526,7 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		}
 		if (!MathUtils.Instance.IsValidVector((IVector)(object)v, 100000000))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "Set Invalid Velocity", new ReadOnlySpan<(string, object)>(("v", (object)v)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "Set Invalid Velocity", new ReadOnlySpan<(string, object)>(("v", (object)v)));
 			return;
 		}
 		FVector val = v.ToUeVectorOld();
@@ -1484,20 +1546,26 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		return RadiusInternal;
 	}
 
-	public void SetRadiusAndHalfHeight(float radius, float halfHeight, bool bUpdateOverlaps = true, bool bFixLocation = false)
+	public int SetRadiusAndHalfHeight(float radius, float halfHeight, bool bUpdateOverlaps = true, bool bFixLocation = false)
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Invalid comparison between Unknown and I4
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Invalid comparison between Unknown and I4
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Invalid comparison between Unknown and I4
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Invalid comparison between Unknown and I4
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		CurrentCapsuleSizeHandle++;
+		if (CurrentCapsuleSizeHandle == 0)
+		{
+			CurrentCapsuleSizeHandle = 1;
+		}
+		int currentCapsuleSizeHandle = CurrentCapsuleSizeHandle;
 		double num = HalfHeightInternal;
 		double num2 = Radius;
 		UCharacterMovementComponent characterMovement = ((ACharacter)Actor).CharacterMovement;
@@ -1519,18 +1587,23 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 				Log.Instance.Info((ELogModule)9, (ELogAuthor)68, "[CharacterActorComponent.SetRadiusAndHalfHeight] 地面修正:后", new ReadOnlySpan<(string, object)>(("K2_GetActorLocation", (object)((AActor)Actor).D_K2_GetActorLocation())));
 			}
 		}
+		return currentCapsuleSizeHandle;
 	}
 
-	public void ResetCapsuleRadiusAndHeight(bool bFixLocationOnSet = false)
+	public void ResetCapsuleRadiusAndHeight(bool bFixLocationOnSet = false, int? handle = null)
 	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Invalid comparison between Unknown and I4
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Invalid comparison between Unknown and I4
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Invalid comparison between Unknown and I4
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Invalid comparison between Unknown and I4
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		if (handle.HasValue && handle != CurrentCapsuleSizeHandle)
+		{
+			return;
+		}
 		SetRadiusAndHalfHeight(DefaultRadiusInternal, DefaultHalfHeightInternal, bUpdateOverlaps: true, bFixLocationOnSet);
 		IsDefaultCapsuleInternal = true;
 		if (bFixLocationOnSet)
@@ -1543,7 +1616,7 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		{
 			if ((int)val == 6)
 			{
-				if (((ACharacter)Actor).CharacterMovement.CustomMovementMode != 4 && ((ACharacter)Actor).CharacterMovement.CustomMovementMode != 8 && ((ACharacter)Actor).CharacterMovement.CustomMovementMode != 12 && ((ACharacter)Actor).CharacterMovement.CustomMovementMode != 9 && ((ACharacter)Actor).CharacterMovement.CustomMovementMode != 15)
+				if (!FIX_LOCATION_CUSTOM_MOVEMENT_MODES.Contains(((ACharacter)Actor).CharacterMovement.CustomMovementMode))
 				{
 					flag = true;
 				}
@@ -1705,17 +1778,18 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		{
 			ResourceSystem.Instance.LoadAsync<BP_PartHitEffect_C>(text, (Action<BP_PartHitEffect_C, string>)((BP_PartHitEffect_C? res, string _) =>
 			{
-				//IL_03dc: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0112: Unknown result type (might be due to invalid IL or missing references)
-				//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
-				//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
-				//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-				//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
+				//IL_03e8: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+				//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+				//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
+				//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
+				//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
+				//IL_02f6: Unknown result type (might be due to invalid IL or missing references)
 				TsBaseCharacter actor = Actor;
 				if (actor != null && ((UnrealObject)actor).IsValid())
 				{
 					PartHitConf = res;
+					HitEnabledPartComponentsDirty = true;
 					BP_PartHitEffect_C? partHitConf = PartHitConf;
 					isValid = partHitConf != null && ((UnrealObject)partHitConf).IsValid();
 					if (isValid && Actor != null)
@@ -1891,6 +1965,23 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		return MapPartHitConf.GetValueOrDefault(partName);
 	}
 
+	public List<UPrimitiveComponent> GetHitEnabledPartComponents()
+	{
+		if (HitEnabledPartComponentsDirty)
+		{
+			HitEnabledPartComponentsDirty = false;
+			HitEnabledPartComponents.Clear();
+			foreach (KeyValuePair<string, UPrimitiveComponent> item in MapPartCollision)
+			{
+				if ((UnrealScriptStructProxy)(object)GetPartHitConf(item.Key) != (UnrealScriptStructProxy)null && IsPartComponentEnable(item.Key))
+				{
+					HitEnabledPartComponents.Add(item.Value);
+				}
+			}
+		}
+		return HitEnabledPartComponents;
+	}
+
 	private void SetIsBoss()
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -1934,18 +2025,18 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 	public void SetPartCollisionSwitch(string compName, bool isBlockPawn, bool isBulletDetect, bool isBlockCamera, bool isActiveOcclusionDither, bool isIgnoreAllChannel = false)
 	{
 		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
 		UPrimitiveComponent valueOrDefault = MapPartCollision.GetValueOrDefault(compName);
 		if (valueOrDefault == null || !((UnrealObject)valueOrDefault).IsValid())
 		{
@@ -1970,6 +2061,7 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 			((UActorComponent)valueOrDefault).ComponentTags.Add(CameraCollision.TagIgnoreOcclusionDither);
 		}
 		PartComponentsEnable[compName] = isBulletDetect;
+		HitEnabledPartComponentsDirty = true;
 		if (isIgnoreAllChannel)
 		{
 			valueOrDefault.SetCollisionResponseToAllChannels((ECollisionResponse)0);
@@ -1995,46 +2087,73 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 
 	private void InitDataInternal()
 	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Invalid comparison between I4 and Unknown
-		if (2 != (int)(((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetEntityType()).GetValueOrDefault())
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Invalid comparison between Unknown and I4
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Invalid comparison between Unknown and I4
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Invalid comparison between Unknown and I4
+		CreatureDataComponent component = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
+		Nullable val = component?.GetEntityType();
+		BaseTagComponent tagComponent = ((EntityComponent)this).Entity.GetComponent<BaseTagComponent>();
+		if (!val.HasValue)
 		{
 			return;
 		}
-		BaseTagComponent component = ((EntityComponent)this).Entity.GetComponent<BaseTagComponent>();
-		LockOnConfig? lockOnConfig = LockOnConfig;
-		if (lockOnConfig != null && lockOnConfig.IsOpened)
+		EEntityType valueOrDefault = val.GetValueOrDefault();
+		if ((int)valueOrDefault != 2 && (int)valueOrDefault != 8)
 		{
-			BaseLockOnComponent.EnhancedEntityIds.Add(((ObjectBase)((EntityComponent)this).Entity).Id);
-			int[] lockOnEnhancedTags = BaseLockOnComponent.lockOnEnhancedTags;
-			foreach (int value in lockOnEnhancedTags)
+			return;
+		}
+		if ((int)val.GetValueOrDefault() == 2)
+		{
+			LockOnConfig? lockOnConfig = LockOnConfig;
+			if (lockOnConfig != null && lockOnConfig.IsOpened)
 			{
-				component?.AddTag(value);
+				BaseLockOnComponent.EnhancedEntityIds.Add(((ObjectBase)((EntityComponent)this).Entity).Id);
+				int[] lockOnEnhancedTags = BaseLockOnComponent.lockOnEnhancedTags;
+				foreach (int value in lockOnEnhancedTags)
+				{
+					tagComponent?.AddTag(value);
+				}
 			}
 		}
-		CreatureDataComponent component2 = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
 		object obj;
-		if (component2 == null)
+		if (component == null)
 		{
 			obj = null;
 		}
 		else
 		{
-			MonsterComponent? monsterComponent = component2.GetMonsterComponent();
+			MonsterComponent? monsterComponent = component.GetMonsterComponent();
 			obj = ((monsterComponent != null) ? monsterComponent.InitGasTag : null);
 		}
-		List<string> list = (List<string>)obj;
-		if (list == null || list.Count <= 0)
+		List<string> tags = (List<string>)obj;
+		object tags2;
+		if (component == null)
 		{
-			return;
+			tags2 = null;
 		}
-		foreach (string item in list)
+		else
 		{
-			int? num = GameplayTagUtils.GetTagIdByName(item);
-			if (num.HasValue)
+			AnimalComponent? animalComponent = component.GetAnimalComponent();
+			tags2 = ((animalComponent != null) ? animalComponent.InitGameplayTags : null);
+		}
+		AddTags(tags);
+		AddTags((List<string>?)tags2);
+		void AddTags(List<string>? list)
+		{
+			if (list == null)
 			{
-				component?.AddTag(num.Value);
+				return;
+			}
+			foreach (string item in list)
+			{
+				int tagIdByName = GameplayTagUtils.GetTagIdByName(item);
+				tagComponent?.AddTag(tagIdByName);
 			}
 		}
 	}
@@ -2460,7 +2579,7 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		//IL_00b5: Expected Obj, but got Unknown
 		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0109: Expected Obj, but got Unknown
-		if (!UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
+		if (!UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings().bEnableWorldPartition)
 		{
 			CharacterReady();
 			return;
@@ -2633,6 +2752,10 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		{
 			return false;
 		}
+		if (characterActorComponent.InputQuatInternal != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)InputQuatInternal), "InputQuatInternal"))
+		{
+			return false;
+		}
 		if (characterActorComponent.InputFacingInternal != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)InputFacingInternal), "InputFacingInternal"))
 		{
 			return false;
@@ -2647,6 +2770,7 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 			return false;
 		}
 		IsDefaultCapsuleInternal = characterActorComponent.IsDefaultCapsuleInternal;
+		CurrentCapsuleSizeHandle = characterActorComponent.CurrentCapsuleSizeHandle;
 		IsBossInternal = characterActorComponent.IsBossInternal;
 		MoveControlledInternal = characterActorComponent.MoveControlledInternal;
 		MoveControlledRemainTime = characterActorComponent.MoveControlledRemainTime;
@@ -2676,6 +2800,10 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 			SetRotationRequestProxy = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)SetRotationRequestProxy), "SetRotationRequestProxy"))
+		{
+			return false;
+		}
+		if (characterActorComponent.InputDirectConvertedInternal != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)InputDirectConvertedInternal), "InputDirectConvertedInternal"))
 		{
 			return false;
 		}
@@ -2733,6 +2861,11 @@ public class CharacterActorComponent : BaseCharacterComponent, IStaticVariableRe
 		StartHideDistance = characterActorComponent.StartHideDistance;
 		CompleteHideDistance = characterActorComponent.CompleteHideDistance;
 		StartDitherValue = characterActorComponent.StartDitherValue;
+		if (characterActorComponent.HitEnabledPartComponents != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)HitEnabledPartComponents), "HitEnabledPartComponents"))
+		{
+			return false;
+		}
+		HitEnabledPartComponentsDirty = characterActorComponent.HitEnabledPartComponentsDirty;
 		if (characterActorComponent.PartComponentsEnable != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PartComponentsEnable), "PartComponentsEnable"))
 		{
 			return false;

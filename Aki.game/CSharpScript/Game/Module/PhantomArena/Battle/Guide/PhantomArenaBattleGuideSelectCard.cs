@@ -20,7 +20,7 @@ public class PhantomArenaBattleGuideSelectCard : PhantomArenaBattleGuideDataBase
 		int num = (int)params_[0];
 		if (num == -1)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "PhantomArenaBattleGuideRecycleCardFromMonster invalid value", new ReadOnlySpan<(string, object)>(("cardId", (object)num)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "PhantomArenaBattleGuideRecycleCardFromMonster invalid value", new ReadOnlySpan<(string, object)>(("cardId", (object)num)));
 		}
 		if (Data.CardIdList != null && !Data.CardIdList.Contains(num))
 		{

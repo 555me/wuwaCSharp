@@ -81,7 +81,7 @@ public class ActivityLongShanData : ActivityBaseData
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ActivityId", Id);
 				buffer[1] = ("RewardId", item2);
-				instance.Warn((ELogModule)199, (ELogAuthor)72, "[LongShanActivity] 奖励Id不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)202, (ELogAuthor)72, "[LongShanActivity] 奖励Id不存在", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -195,7 +195,7 @@ public class ActivityLongShanData : ActivityBaseData
 	{
 		if (Stages == null || !Stages.TryGetValue(id, out LongShanStageInfo value))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)72, "龙山活动阶段数据为空", new ReadOnlySpan<(string, object)>(("stageId", (object)id)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)72, "龙山活动阶段数据为空", new ReadOnlySpan<(string, object)>(("stageId", (object)id)));
 			return null;
 		}
 		if (value.ProtoStageInfo == null)
@@ -215,7 +215,7 @@ public class ActivityLongShanData : ActivityBaseData
 		{
 			return value.ProtoStageInfo;
 		}
-		Log.Instance.Error((ELogModule)199, (ELogAuthor)72, "龙山活动阶段数据为空", new ReadOnlySpan<(string, object)>(("stageId", (object)id)));
+		Log.Instance.Error((ELogModule)202, (ELogAuthor)72, "龙山活动阶段数据为空", new ReadOnlySpan<(string, object)>(("stageId", (object)id)));
 		return null;
 	}
 
@@ -303,7 +303,7 @@ public class ActivityLongShanData : ActivityBaseData
 		LongShanStageInfo stageInfoByIdIncludeLock = GetStageInfoByIdIncludeLock(stageId);
 		if (stageInfoByIdIncludeLock == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)72, "龙山活动阶段数据为空", new ReadOnlySpan<(string, object)>(("stageId", (object)stageId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)72, "龙山活动阶段数据为空", new ReadOnlySpan<(string, object)>(("stageId", (object)stageId)));
 			return false;
 		}
 		double serverTimeStamp = TimeUtil.Instance.GetServerTimeStamp();

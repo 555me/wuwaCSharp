@@ -22,6 +22,8 @@ public class BP_SM_TaskPatrol_C : UASMTask, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_允许打断;
 
+	internal static int __PropertyOffset_指定样条实体配置索引;
+
 	public unsafe int 移动方式
 	{
 		get
@@ -55,6 +57,18 @@ public class BP_SM_TaskPatrol_C : UASMTask, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_允许打断) = value;
+		}
+	}
+
+	public unsafe int 指定样条实体配置索引
+	{
+		get
+		{
+			return *(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_指定样条实体配置索引);
+		}
+		set
+		{
+			*(int*)(((UnrealObject)this).NativePtr + __PropertyOffset_指定样条实体配置索引) = value;
 		}
 	}
 

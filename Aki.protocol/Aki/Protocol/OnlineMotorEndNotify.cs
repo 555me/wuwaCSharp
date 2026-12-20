@@ -11,15 +11,15 @@ public sealed class OnlineMotorEndNotify : IMessage<OnlineMotorEndNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 12;
+	public const int PlayerIdFieldNumber = 5;
 
 	private int playerId_;
 
-	public const int EndTimeFieldNumber = 2;
+	public const int EndTimeFieldNumber = 9;
 
 	private long endTime_;
 
-	public const int RankFieldNumber = 3;
+	public const int RankFieldNumber = 1;
 
 	private int rank_;
 
@@ -178,20 +178,20 @@ public sealed class OnlineMotorEndNotify : IMessage<OnlineMotorEndNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EndTime != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(EndTime);
-		}
 		if (Rank != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Rank);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(PlayerId);
+		}
+		if (EndTime != 0L)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt64(EndTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class OnlineMotorEndNotify : IMessage<OnlineMotorEndNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				EndTime = input.ReadInt64();
-				break;
-			case 24u:
+			case 8u:
 				Rank = input.ReadInt32();
 				break;
-			case 96u:
+			case 40u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 72u:
+				EndTime = input.ReadInt64();
 				break;
 			}
 		}

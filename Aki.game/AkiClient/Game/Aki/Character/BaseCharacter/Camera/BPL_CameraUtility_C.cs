@@ -12,7 +12,7 @@ namespace AkiClient.Game.Aki.Character.BaseCharacter.Camera;
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
 public class BPL_CameraUtility_C : UBlueprintFunctionLibrary, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 2232)]
+	[StructLayout(LayoutKind.Explicit, Size = 2392)]
 	protected ref struct __DtGetCameraConfigList_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -83,7 +83,7 @@ public class BPL_CameraUtility_C : UBlueprintFunctionLibrary, IUnrealUObject, IU
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 		StaticClass();
-		__DtGetCameraConfigList_FunctionParams* ptr = (__DtGetCameraConfigList_FunctionParams*)(((long)stackalloc byte[2247] + 15L) & -16);
+		__DtGetCameraConfigList_FunctionParams* ptr = (__DtGetCameraConfigList_FunctionParams*)(((long)stackalloc byte[2407] + 15L) & -16);
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__DtGetCameraConfigList_NativeFunctionPtr), (void*)ptr, 1);
 		TArray<SCameraConfig>? obj = CameraSettings;
 		if (obj != null)

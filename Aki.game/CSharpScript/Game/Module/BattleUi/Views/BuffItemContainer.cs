@@ -86,13 +86,14 @@ public class BuffItemContainer
 
 	public void RefreshBuff(EntityHandle? entityHandle)
 	{
-		ClearAll();
 		if (entityHandle == null || !entityHandle.IsInit)
 		{
 			BuffComponent = null;
 			RoleBuffComponent = null;
+			ClearAll();
 			return;
 		}
+		RecycleAll();
 		BuffComponent = ((Entity)entityHandle.Entity).GetComponent<CharacterBuffComponent>();
 		RoleBuffComponent = ((Entity)entityHandle.Entity).GetComponent<RoleBuffComponent>();
 		CharacterGameplayCueComponent component = ((Entity)entityHandle.Entity).GetComponent<CharacterGameplayCueComponent>();
@@ -429,6 +430,31 @@ public class BuffItemContainer
 		}
 		HidingBuffItemList.Clear();
 		HiddenBuffItemPool.Clear();
+		NextTickFrame = 0;
+	}
+
+	public void RecycleAll()
+	{
+		foreach (BuffItemInfo buffItemInfo in BuffItemInfoList)
+		{
+			BuffItemBase buffItem = buffItemInfo.BuffItem;
+			if (buffItem == null)
+			{
+				break;
+			}
+			buffItem.Deactivate();
+			HiddenBuffItemPool.RecycleBuffItem(buffItem);
+			RecycleBuffItemInfo(buffItemInfo);
+		}
+		BuffItemInfoList.Clear();
+		BuffItemInfoMap.Clear();
+		StateBuffItemInfoMap.Clear();
+		foreach (BuffItemBase hidingBuffItem in HidingBuffItemList)
+		{
+			hidingBuffItem.Deactivate();
+			HiddenBuffItemPool.RecycleBuffItem(hidingBuffItem);
+		}
+		HidingBuffItemList.Clear();
 		NextTickFrame = 0;
 	}
 }

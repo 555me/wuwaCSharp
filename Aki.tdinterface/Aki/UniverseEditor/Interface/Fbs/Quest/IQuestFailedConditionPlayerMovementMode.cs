@@ -35,11 +35,6 @@ public struct IQuestFailedConditionPlayerMovementMode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestFailedConditionPlayerMovementMode GetRootAsIQuestFailedConditionPlayerMovementMode(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestFailedConditionPlayerMovementMode(_bb, default);
@@ -61,60 +56,5 @@ public struct IQuestFailedConditionPlayerMovementMode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestFailedConditionPlayerMovementMode> CreateIQuestFailedConditionPlayerMovementMode(FlatBufferBuilder builder, EPlayerMovementMode Mode = EPlayerMovementMode.Ski, ECompare Compare = ECompare.Eq)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCompare(builder, Compare);
-		AddMode(builder, Mode);
-		return EndIQuestFailedConditionPlayerMovementMode(builder);
-	}
-
-	public static void StartIQuestFailedConditionPlayerMovementMode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddMode(FlatBufferBuilder builder, EPlayerMovementMode mode)
-	{
-		builder.AddByte(0, (byte)mode, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static Offset<IQuestFailedConditionPlayerMovementMode> EndIQuestFailedConditionPlayerMovementMode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestFailedConditionPlayerMovementMode>(builder.EndTable());
-	}
-
-	public IQuestFailedConditionPlayerMovementModeT UnPack()
-	{
-		IQuestFailedConditionPlayerMovementModeT questFailedConditionPlayerMovementModeT = new IQuestFailedConditionPlayerMovementModeT();
-		UnPackTo(questFailedConditionPlayerMovementModeT);
-		return questFailedConditionPlayerMovementModeT;
-	}
-
-	public void UnPackTo(IQuestFailedConditionPlayerMovementModeT _o)
-	{
-		_o.Mode = Mode;
-		_o.Compare = Compare;
-	}
-
-	public static Offset<IQuestFailedConditionPlayerMovementMode> Pack(FlatBufferBuilder builder, IQuestFailedConditionPlayerMovementModeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestFailedConditionPlayerMovementMode(builder, _o.Mode, _o.Compare);
 	}
 }

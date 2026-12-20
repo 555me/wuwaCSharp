@@ -11,17 +11,17 @@ public class DangoBrawlBattleUtil
 		UDamageUiManager ueDamageUiManager = DamageUiManager.Instance.UeDamageUiManager;
 		if (ueDamageUiManager == null)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[Util.ShowUiDamageText] UeDamageUiManager 为空，跳过", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[Util.ShowUiDamageText] UeDamageUiManager 为空，跳过", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (targetUiItem == null)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[Util.ShowUiDamageText] targetUiItem 为空，跳过", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[Util.ShowUiDamageText] targetUiItem 为空，跳过", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!DamageUiManager.Instance.IsUeDamageConfigRegistered(uiDamageConfigId))
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[Util.ShowUiDamageText] 飘字配置未注册进UE，跳过", new ReadOnlySpan<(string, object)>(("uiDamageConfigId", (object)uiDamageConfigId)));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[Util.ShowUiDamageText] 飘字配置未注册进UE，跳过", new ReadOnlySpan<(string, object)>(("uiDamageConfigId", (object)uiDamageConfigId)));
 			return;
 		}
 		FDamageInfo val = DamageUiManager.Instance.CreateDamageInfoForLgui(value, uiDamageConfigId, DamageUiManager.Instance.ConvertUiItemToLguiPosition(targetUiItem, offset), isSelf, isCrit, isCure, "");

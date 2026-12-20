@@ -11,11 +11,11 @@ public sealed class ChangeWeatherResponse : IMessage<ChangeWeatherResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int WeatherIdFieldNumber = 6;
+	public const int WeatherIdFieldNumber = 12;
 
 	private int weatherId_;
 
@@ -153,12 +153,12 @@ public sealed class ChangeWeatherResponse : IMessage<ChangeWeatherResponse>, IMe
 	{
 		if (WeatherId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(WeatherId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ChangeWeatherResponse : IMessage<ChangeWeatherResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 96u:
 				WeatherId = input.ReadInt32();
 				break;
-			case 112u:
+			case 104u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -11,7 +11,7 @@ public sealed class PinballInGameSyncPayloadRequest : IMessage<PinballInGameSync
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PayloadFieldNumber = 5;
+	public const int PayloadFieldNumber = 9;
 
 	private PinballSettlePayload payload_;
 
@@ -126,7 +126,7 @@ public sealed class PinballInGameSyncPayloadRequest : IMessage<PinballInGameSync
 	{
 		if (payload_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)Payload);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PinballInGameSyncPayloadRequest : IMessage<PinballInGameSync
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

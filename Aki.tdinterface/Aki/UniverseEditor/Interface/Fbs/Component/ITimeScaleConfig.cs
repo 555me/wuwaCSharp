@@ -22,36 +22,4 @@ public struct ITimeScaleConfig : IFlatbufferObject
 		__init(_i, _bb);
 		return this;
 	}
-
-	public static Offset<ITimeScaleConfig> CreateITimeScaleConfig(FlatBufferBuilder builder, bool IgnoreGlobalTimeScale)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		builder.Prep(1, 1);
-		builder.PutBool(IgnoreGlobalTimeScale);
-		return new Offset<ITimeScaleConfig>(builder.Offset);
-	}
-
-	public ITimeScaleConfigT UnPack()
-	{
-		ITimeScaleConfigT timeScaleConfigT = new ITimeScaleConfigT();
-		UnPackTo(timeScaleConfigT);
-		return timeScaleConfigT;
-	}
-
-	public void UnPackTo(ITimeScaleConfigT _o)
-	{
-		_o.IgnoreGlobalTimeScale = IgnoreGlobalTimeScale;
-	}
-
-	public static Offset<ITimeScaleConfig> Pack(FlatBufferBuilder builder, ITimeScaleConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITimeScaleConfig(builder, _o.IgnoreGlobalTimeScale);
-	}
 }

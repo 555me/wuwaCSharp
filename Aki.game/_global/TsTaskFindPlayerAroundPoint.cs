@@ -43,10 +43,6 @@ public class TsTaskFindPlayerAroundPoint : TsTaskAbortImmediatelyBase, IUnrealUO
 
 	private readonly Vector TargetPos = Vector.Create();
 
-	private UTraceSphereElement? Element;
-
-	private readonly Vector FloorHit = Vector.Create();
-
 	private readonly Vector TmpStart = Vector.Create();
 
 	private readonly Vector TmpEnd = Vector.Create();
@@ -164,8 +160,6 @@ public class TsTaskFindPlayerAroundPoint : TsTaskAbortImmediatelyBase, IUnrealUO
 
 	private void InitTsVariables()
 	{
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Expected Obj, but got Unknown
 		if (!IsInitTsVariables || GlobalData.IsPlayInEditor)
 		{
 			IsInitTsVariables = true;
@@ -176,7 +170,6 @@ public class TsTaskFindPlayerAroundPoint : TsTaskAbortImmediatelyBase, IUnrealUO
 			TsCheckHeightDiff = CheckHeightDiff;
 			TsStandPointKey = StandPointKey;
 			TsDebugDraw = DebugDraw;
-			Element = new UTraceSphereElement();
 		}
 	}
 
@@ -204,10 +197,11 @@ public class TsTaskFindPlayerAroundPoint : TsTaskAbortImmediatelyBase, IUnrealUO
 
 	protected void ReceiveExecuteAI_Implementation(AAIController? ownerController, APawn? controlledPawn)
 	{
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
 		InitTsVariables();
 		AiController aiController = (ownerController as TsAiController)?.AiController;
 		if (aiController == null)
@@ -230,8 +224,13 @@ public class TsTaskFindPlayerAroundPoint : TsTaskAbortImmediatelyBase, IUnrealUO
 			return;
 		}
 		double z = floorLocation.Z;
-		UTraceSphereElement element = Element;
-		AiLibrary.SetupStandPointTraceElement(element, charActorComp, charActorComp.ScaledRadius, TsDebugDraw);
+		UTraceSphereElement traceTypeElement = TraceElementModel.Instance.GetTraceTypeElement<UTraceSphereElement>(KuroTraceTypeQuery.IkGround, (UObject)(object)charActorComp.Actor, true, true);
+		AiLibrary.SetupStandPointTraceElement(traceTypeElement, charActorComp, charActorComp.ScaledRadius, TsDebugDraw);
+		TsBaseCharacter tsBaseCharacter = Global.BaseCharacter?.CharacterActorComponent?.Actor;
+		if (tsBaseCharacter != null)
+		{
+			((UTraceBaseElement)traceTypeElement).ActorsToIgnore.Add((AActor)(object)tsBaseCharacter);
+		}
 		Offset.Set((double)(0f - TsFallbackSearchRadius), 0.0, 0.0);
 		Vector actorGravityDirectProxy = characterActorComponent.ActorGravityDirectProxy;
 		Transform transformCache = TransformCache;
@@ -248,7 +247,7 @@ public class TsTaskFindPlayerAroundPoint : TsTaskAbortImmediatelyBase, IUnrealUO
 			{
 				UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)GlobalData.World, Candidate.ToUeVector(false), 25f, 10, (Nullable)ColorUtils.LinearGreen, 12f, 0f);
 			}
-			if (AiLibrary.TryValidateStandPoint(charActorComp, element, Candidate, TargetPos, z, TsFloorDetectRange, TsObstacleHeight, TsMaxHeightDiff, TsCheckHeightDiff, TsDebugDraw, "TsTaskFindPlayerAroundPoint", FloorHit, TmpStart, TmpEnd))
+			if (TsCheckHeightDiff ? AiLibrary.TryValidateStandPointWithHeightDiff(charActorComp, traceTypeElement, Candidate, TargetPos, z, TsMaxHeightDiff, TsFloorDetectRange, TsObstacleHeight, TsDebugDraw, "TsTaskFindPlayerAroundPoint", TmpStart, TmpEnd) : AiLibrary.TryValidateStandPoint(charActorComp, traceTypeElement, Candidate, TargetPos, TsFloorDetectRange, TsObstacleHeight, TsDebugDraw, "TsTaskFindPlayerAroundPoint", TmpStart, TmpEnd))
 			{
 				if (TsStandPointKey != "")
 				{

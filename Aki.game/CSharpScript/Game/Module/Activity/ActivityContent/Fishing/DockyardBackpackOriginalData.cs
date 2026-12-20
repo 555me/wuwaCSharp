@@ -78,7 +78,7 @@ public class DockyardBackpackOriginalData
 				stringBuilder.Append(',');
 			}
 		}
-		Log.Instance.Info((ELogModule)253, (ELogAuthor)10, "捕鱼背包数据", new ReadOnlySpan<(string, object)>(("道具以及格子数据", (object)stringBuilder.ToString())));
+		Log.Instance.Info((ELogModule)256, (ELogAuthor)10, "捕鱼背包数据", new ReadOnlySpan<(string, object)>(("道具以及格子数据", (object)stringBuilder.ToString())));
 	}
 
 	public void RefreshPosData()

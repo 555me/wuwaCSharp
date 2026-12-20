@@ -198,7 +198,7 @@ public class RoleLangCustomUpdateManager
 				buffer[0] = ("roleId", info.RoleId);
 				buffer[1] = ("langType", info.LangIndex);
 				buffer[2] = ("name", _003C_003E8__1.name);
-				instance.Error((ELogModule)63, (ELogAuthor)78, "StartDownload CreateRoleVoiceUpdater 返回空", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)65, (ELogAuthor)78, "StartDownload CreateRoleVoiceUpdater 返回空", (ReadOnlySpan<(string, object)>)buffer);
 				result = false;
 				goto end_IL_000e;
 				IL_02d0:
@@ -399,7 +399,7 @@ public class RoleLangCustomUpdateManager
 				{
 					goto IL_0196;
 				}
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)78, "StartDownloadList CreateRoleVoiceUpdater 返回空", new ReadOnlySpan<(string, object)>(("packageNames", (object)string.Join(",", _003C_003E8__1.packageNames))));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)78, "StartDownloadList CreateRoleVoiceUpdater 返回空", new ReadOnlySpan<(string, object)>(("packageNames", (object)string.Join(",", _003C_003E8__1.packageNames))));
 				result = false;
 				goto end_IL_000e;
 				IL_01bb:
@@ -513,7 +513,7 @@ public class RoleLangCustomUpdateManager
 		string roleLangStateGroup = RoleConfig.Instance.GetRoleLangStateGroup(info.RoleId);
 		if (StringUtils.IsBlank(roleLangStateGroup))
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)78, "GetPackageName StateGroup 为空", new ReadOnlySpan<(string, object)>(("roleId", (object)info.RoleId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)78, "GetPackageName StateGroup 为空", new ReadOnlySpan<(string, object)>(("roleId", (object)info.RoleId)));
 			return "";
 		}
 		string audioCode = LanguageSystem.Instance.GetLanguageDefineByType(info.LangIndex).AudioCode;
@@ -614,7 +614,7 @@ public class RoleLangCustomUpdateManager
 			buffer[0] = ("roleId", info.RoleId);
 			buffer[1] = ("langType", info.LangIndex);
 			buffer[2] = ("name", packageName);
-			instance.Error((ELogModule)63, (ELogAuthor)78, "PauseDownload 未找到 Updater", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)65, (ELogAuthor)78, "PauseDownload 未找到 Updater", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -780,7 +780,7 @@ public class RoleLangCustomUpdateManager
 		}
 		else if (ListUpdater == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)78, "PauseDownloadList 未找到 ListUpdater", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)78, "PauseDownloadList 未找到 ListUpdater", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

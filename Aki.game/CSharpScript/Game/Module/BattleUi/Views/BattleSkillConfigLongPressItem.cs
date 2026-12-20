@@ -50,6 +50,10 @@ public class BattleSkillConfigLongPressItem : UiPanelBase
 
 	private float StartTime;
 
+	private bool IsInputFeedbackOnly;
+
+	private string? InputFeedbackActionName;
+
 	private bool IsFirstShow = true;
 
 	private BattleUiTweenAnimPlayer TweenAnimPlayer = new BattleUiTweenAnimPlayer();
@@ -138,6 +142,7 @@ public class BattleSkillConfigLongPressItem : UiPanelBase
 
 	protected override void OnAfterHide()
 	{
+		ResetInputFeedback();
 		if (InputHandler != null)
 		{
 			InputController.Instance.RemoveInputHandler(InputHandler);
@@ -168,6 +173,7 @@ public class BattleSkillConfigLongPressItem : UiPanelBase
 		if (!(Action == action))
 		{
 			Action = action;
+			ResetInputFeedback();
 			InputHandler?.SetActionType(action);
 			InputHandler?.AddActionTypes(ExtraActions);
 			StopProgressA();
@@ -205,7 +211,7 @@ public class BattleSkillConfigLongPressItem : UiPanelBase
 
 	private void OnSkillLongPressStart(EInputAction action)
 	{
-		if (IsValidAction(action) && !(Duration <= 0f))
+		if (!IsInputFeedbackOnly && InputFeedbackActionName == null && IsValidAction(action))
 		{
 			StartProgress();
 		}
@@ -213,7 +219,7 @@ public class BattleSkillConfigLongPressItem : UiPanelBase
 
 	private void OnSkillLongPressEnd(EInputAction action)
 	{
-		if (IsValidAction(action))
+		if (!IsInputFeedbackOnly && InputFeedbackActionName == null && IsValidAction(action))
 		{
 			StopProgressA();
 			UUITexture? progressTexA = ProgressTexA;
@@ -224,9 +230,63 @@ public class BattleSkillConfigLongPressItem : UiPanelBase
 		}
 	}
 
+	public void SetInputFeedbackOnly(bool enabled)
+	{
+		if (IsInputFeedbackOnly != enabled)
+		{
+			IsInputFeedbackOnly = enabled;
+			InputFeedbackActionName = null;
+			StopProgressA();
+		}
+	}
+
+	public void SetInputFeedback(string actionName, bool isPressed)
+	{
+		if (!isPressed)
+		{
+			if (InputFeedbackActionName == actionName)
+			{
+				ResetInputFeedback();
+			}
+			return;
+		}
+		EInputAction? eInputAction = ((Action?.Name == actionName) ? Action : ((EInputAction?)null));
+		if (!eInputAction.HasValue && ExtraActions != null)
+		{
+			foreach (EInputAction extraAction in ExtraActions)
+			{
+				if (extraAction.Name == actionName)
+				{
+					eInputAction = extraAction;
+					break;
+				}
+			}
+		}
+		if (eInputAction.HasValue && TargetActive && IsShowOrShowing)
+		{
+			InputFeedbackActionName = actionName;
+			if (StartTime <= 0f)
+			{
+				StartProgress();
+			}
+		}
+	}
+
+	public void ResetInputFeedback()
+	{
+		if (InputFeedbackActionName != null)
+		{
+			InputFeedbackActionName = null;
+			StopProgressA();
+		}
+	}
+
 	private void StartProgress()
 	{
-		StartTime = (float)Time.Instance.WorldTime;
+		if (!(Duration <= 0f))
+		{
+			StartTime = (float)Time.Instance.WorldTime;
+		}
 	}
 
 	private void StopProgressA()

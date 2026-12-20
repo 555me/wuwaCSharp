@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UISpineRenderable")]
-[UnrealStructLayout(2768, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2768)]
+[UnrealStructLayout(2784, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2784)]
 public class UUISpineRenderable : UUIBaseRenderable, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UISpineRenderable";

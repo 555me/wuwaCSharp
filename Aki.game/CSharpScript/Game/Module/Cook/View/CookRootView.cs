@@ -18,7 +18,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Cook.View;
 
-public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
+public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IUiViewCameraBehavior
 {
 	public enum ECookMainDefine
 	{
@@ -40,7 +40,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C60_0_003Ed : IAsyncStateMachine
+	private struct _003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C63_0_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -81,7 +81,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C60_0_003Ed>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C63_0_003Ed>(ref val, ref this);
 						return;
 					}
 					goto IL_0081;
@@ -122,7 +122,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass58_0
+	private sealed class _003C_003Ec__DisplayClass61_0
 	{
 		public CookRootView _003C_003E4__this;
 
@@ -131,7 +131,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeShowAsyncImplement_003Ed__20 : IAsyncStateMachine
+	private struct _003COnBeforeShowAsyncImplement_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -172,7 +172,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeShowAsyncImplement_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeShowAsyncImplement_003Ed__23>(ref val, ref this);
 						return;
 					}
 					goto IL_0085;
@@ -213,7 +213,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -265,7 +265,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__17>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__20>(ref val2, ref this);
 						return;
 					}
 				}
@@ -332,6 +332,8 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private CustomPromise? WaitUiBlendInCameraSequenceFinished;
 
+	private UiCameraHandleData? ViewHandleData;
+
 	private bool IsEnterSequenceCompleted;
 
 	private TimerHandle? RefreshTimer;
@@ -380,17 +382,43 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__17))]
+	public void PushCameraHandleByOpenView(EUiViewName viewName, int viewId, EUiCameraHandleOperationType operationType)
+	{
+		if (OpenParam is ICookOpenParam cookOpenParam && !string.IsNullOrEmpty(cookOpenParam.UiCameraName))
+		{
+			bool blend = operationType == EUiCameraHandleOperationType.Blend;
+			ViewHandleData = UiCameraModel.Instance.PushCameraHandleByHandleName(cookOpenParam.UiCameraName, blend);
+		}
+		else
+		{
+			UiCameraController.Instance.PushCameraHandleByOpenView(viewName, viewId, operationType);
+		}
+	}
+
+	public void PopCameraHandleByCloseView(EUiViewName viewName, EUiViewName? nextViewName, int closeViewId, EUiCameraHandleOperationType operationType)
+	{
+		if (ViewHandleData != null)
+		{
+			UiCameraModel.Instance.PopCameraHandle(ViewHandleData);
+			ViewHandleData = null;
+		}
+		else
+		{
+			UiCameraController.Instance.PopCameraHandleByCloseView(viewName, nextViewName, closeViewId, operationType);
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__20))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__17 obj = default;
+		_003COnBeforeStartAsync_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -407,7 +435,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		StartLevelComponent = new StarLevelComponent((UUILayoutBase)(object)GetHorizontalLayout(11));
 		if (!InteractionModel.Instance.CurrentInteractEntityId.HasValue)
 		{
-			Log.Instance.Info((ELogModule)166, (ELogAuthor)65, "[LevelEventOpenSystem] 打开烹饪界面时找不到交互对象，直接关闭界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)169, (ELogAuthor)65, "[LevelEventOpenSystem] 打开烹饪界面时找不到交互对象，直接关闭界面", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 		}
 		WaitUiBlendInCameraSequenceFinished = new CustomPromise();
@@ -425,17 +453,17 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ChildPopView?.PopItem?.SetMaskResponsibleState(state: false);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeShowAsyncImplement_003Ed__20))]
+	[AsyncStateMachine(typeof(_003COnBeforeShowAsyncImplement_003Ed__23))]
 	protected override UniTask OnBeforeShowAsyncImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeShowAsyncImplement_003Ed__20 obj = default;
+		_003COnBeforeShowAsyncImplement_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeShowAsyncImplement_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeShowAsyncImplement_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -851,7 +879,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	private void SetSelectedCookItem(bool isNeedScroll = false)
 	{
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass58_0 CS_0024_003C_003E8__locals8 = new _003C_003Ec__DisplayClass58_0();
+		_003C_003Ec__DisplayClass61_0 CS_0024_003C_003E8__locals8 = new _003C_003Ec__DisplayClass61_0();
 		CS_0024_003C_003E8__locals8._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals8.index = 0;
 		if (CookModel.Instance.CurrentCookListType == ECookListType.Cooking)
@@ -870,17 +898,17 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			UniTaskExtensions.Forget(Temp());
 		}
 		CookItemScrollView.SelectGridProxy(CS_0024_003C_003E8__locals8.index);
-		[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass58_0._003C_003CSetSelectedCookItem_003Eg__Temp_007C0_003Ed))]
+		[AsyncStateMachine(typeof(_003C_003Ec__DisplayClass61_0._003C_003CSetSelectedCookItem_003Eg__Temp_007C0_003Ed))]
 		UniTask Temp()
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass58_0._003C_003CSetSelectedCookItem_003Eg__Temp_007C0_003Ed obj = default;
+			_003C_003Ec__DisplayClass61_0._003C_003CSetSelectedCookItem_003Eg__Temp_007C0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals8;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass58_0._003C_003CSetSelectedCookItem_003Eg__Temp_007C0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass61_0._003C_003CSetSelectedCookItem_003Eg__Temp_007C0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 	}
@@ -922,17 +950,17 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		UniTaskExtensions.Forget(Temp());
-		[AsyncStateMachine(typeof(_003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C60_0_003Ed))]
+		[AsyncStateMachine(typeof(_003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C63_0_003Ed))]
 		UniTask Temp()
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C60_0_003Ed obj = default;
+			_003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C63_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = this;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C60_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003COnBeginPlayCookSuccessDisplay_003Eg__Temp_007C63_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}
 	}
@@ -1078,7 +1106,7 @@ public class CookRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				return new UUIItem[2] { gridByDisplayIndex, gridByDisplayIndex };
 			}
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "烹饪界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "烹饪界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 		return null;
 	}
 }

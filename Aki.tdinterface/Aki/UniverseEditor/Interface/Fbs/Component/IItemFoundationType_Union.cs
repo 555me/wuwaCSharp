@@ -7,5 +7,6 @@ public enum IItemFoundationType_Union : byte
 	ICategoryMatchingFoundation,
 	IBuildingBlockFoundation,
 	IPulseDeviceFoundation,
-	IRangeAdsorptionFoundation
+	IRangeAdsorptionFoundation,
+	IThrowAreaFoundation
 }

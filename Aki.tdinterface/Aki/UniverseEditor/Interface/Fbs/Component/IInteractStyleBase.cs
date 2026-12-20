@@ -21,11 +21,6 @@ public struct IInteractStyleBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInteractStyleBase GetRootAsIInteractStyleBase(ByteBuffer _bb)
 	{
 		return GetRootAsIInteractStyleBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IInteractStyleBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInteractStyleBase> CreateIInteractStyleBase(FlatBufferBuilder builder, EInteractStyleType Type = EInteractStyleType.Panorama)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIInteractStyleBase(builder);
-	}
-
-	public static void StartIInteractStyleBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInteractStyleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IInteractStyleBase> EndIInteractStyleBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInteractStyleBase>(builder.EndTable());
-	}
-
-	public IInteractStyleBaseT UnPack()
-	{
-		IInteractStyleBaseT interactStyleBaseT = new IInteractStyleBaseT();
-		UnPackTo(interactStyleBaseT);
-		return interactStyleBaseT;
-	}
-
-	public void UnPackTo(IInteractStyleBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IInteractStyleBase> Pack(FlatBufferBuilder builder, IInteractStyleBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInteractStyleBase(builder, _o.Type);
 	}
 }

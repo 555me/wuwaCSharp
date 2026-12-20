@@ -134,7 +134,7 @@ public class PhantomArenaEntranceGymTabView : PhantomArenaChildViewBase
 					}
 					goto IL_021c;
 				}
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)76, "配置的道馆数量与页面资源不符，请检查配表", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)76, "配置的道馆数量与页面资源不符，请检查配表", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_021c:
 				val.GetResult();

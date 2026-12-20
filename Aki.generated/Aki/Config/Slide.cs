@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct Slide : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, float>? FallingLateralFrictionsCache;
+	private Dictionary<int, float>? FallingLateralFrictionsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -299,13 +298,7 @@ public struct Slide : IFlatbufferObject
 	{
 		if (FallingLateralFrictionsCache == null)
 		{
-			FallingLateralFrictionsCache = FallingLateralFrictionsIter().ToFrozenDictionary((DicIntFloat kvp) => kvp.Key, (DicIntFloat kvp) => kvp.Value);
+			FallingLateralFrictionsCache = FallingLateralFrictionsIter().ToDictionary((DicIntFloat kvp) => kvp.Key, (DicIntFloat kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, float> GetFallingLateralFrictionsFrozenDict()
-	{
-		EnsureFallingLateralFrictionsCacheIfNeeded();
-		return FallingLateralFrictionsCache;
 	}
 }

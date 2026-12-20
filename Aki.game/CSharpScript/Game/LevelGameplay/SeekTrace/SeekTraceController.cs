@@ -22,7 +22,7 @@ public class SeekTraceController : ControllerBase
 		IVector2 boardSize = config.BoardConfig.BoardSize;
 		if (boardSize == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "SeekTrace初始化失败，缺少面板大小配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "SeekTrace初始化失败，缺少面板大小配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		instance.PanelWidth = (int)(boardSize.X ?? 8f);
@@ -130,7 +130,7 @@ public class SeekTraceController : ControllerBase
 		ITraceTracing config = instance.Config;
 		if (config == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "SeekTrace初始化失败，缺少配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "SeekTrace初始化失败，缺少配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		instance.StepLimit = config.StepLimit + instance.AddStep;
@@ -190,7 +190,7 @@ public class SeekTraceController : ControllerBase
 			{
 				if (item2.FilledPositionOffsetList.Count != 1)
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "SeekTrace数据初始化失败，已填充数量错误", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "SeekTrace数据初始化失败，已填充数量错误", default(ReadOnlySpan<(string, object)>));
 					break;
 				}
 				CheckAroundItemPosition(item2, item2.BasePosition);

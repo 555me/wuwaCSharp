@@ -11,11 +11,11 @@ public sealed class MotorFightRankListSelfDataResponse : IMessage<MotorFightRank
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int SelfDataFieldNumber = 9;
+	public const int SelfDataFieldNumber = 13;
 
 	private MotorFightPlayerRankingInfo selfData_;
 
@@ -153,12 +153,12 @@ public sealed class MotorFightRankListSelfDataResponse : IMessage<MotorFightRank
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (selfData_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)SelfData);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class MotorFightRankListSelfDataResponse : IMessage<MotorFightRank
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 74u:
+			case 106u:
 				if (selfData_ == null)
 				{
 					SelfData = new MotorFightPlayerRankingInfo();

@@ -21,11 +21,6 @@ public struct IStopNewMoveWithSplineAtCurrentPos : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IStopNewMoveWithSplineAtCurrentPos GetRootAsIStopNewMoveWithSplineAtCurrentPos(ByteBuffer _bb)
 	{
 		return GetRootAsIStopNewMoveWithSplineAtCurrentPos(_bb, default);
@@ -47,53 +42,5 @@ public struct IStopNewMoveWithSplineAtCurrentPos : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IStopNewMoveWithSplineAtCurrentPos> CreateIStopNewMoveWithSplineAtCurrentPos(FlatBufferBuilder builder, EStopNewMoveWithSplineType Type = EStopNewMoveWithSplineType.StopAtCurrentPos)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIStopNewMoveWithSplineAtCurrentPos(builder);
-	}
-
-	public static void StartIStopNewMoveWithSplineAtCurrentPos(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EStopNewMoveWithSplineType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IStopNewMoveWithSplineAtCurrentPos> EndIStopNewMoveWithSplineAtCurrentPos(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IStopNewMoveWithSplineAtCurrentPos>(builder.EndTable());
-	}
-
-	public IStopNewMoveWithSplineAtCurrentPosT UnPack()
-	{
-		IStopNewMoveWithSplineAtCurrentPosT stopNewMoveWithSplineAtCurrentPosT = new IStopNewMoveWithSplineAtCurrentPosT();
-		UnPackTo(stopNewMoveWithSplineAtCurrentPosT);
-		return stopNewMoveWithSplineAtCurrentPosT;
-	}
-
-	public void UnPackTo(IStopNewMoveWithSplineAtCurrentPosT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IStopNewMoveWithSplineAtCurrentPos> Pack(FlatBufferBuilder builder, IStopNewMoveWithSplineAtCurrentPosT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIStopNewMoveWithSplineAtCurrentPos(builder, _o.Type);
 	}
 }

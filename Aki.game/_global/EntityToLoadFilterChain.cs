@@ -60,33 +60,41 @@ public class EntityToLoadFilterChain : FilterChain<EntityHandle>
 
 	private void OnEntityToLoadParamUpdated(object param)
 	{
-		if (!(param is EntityToLoadParam entityToLoadParam))
+		if (param is IEntityToLoadParam)
+		{
+			RefreshEntityToLoadParam();
+		}
+	}
+
+	private void UpdateEntityToLoadParam(EntityToLoadFilter? filter)
+	{
+		if (filter == null)
 		{
 			return;
 		}
-		if (entityToLoadParam.MaxLoadingCount < EntityToLoadParam.MaxLoadingCount)
+		if (filter.MaxLoadingCount < EntityToLoadParam.MaxLoadingCount)
 		{
-			EntityToLoadParam.MaxLoadingCount = entityToLoadParam.MaxLoadingCount;
-			EntityToLoadParam.MaxLoadingDebugName = entityToLoadParam.MaxLoadingDebugName;
+			EntityToLoadParam.MaxLoadingCount = filter.MaxLoadingCount;
+			EntityToLoadParam.MaxLoadingDebugName = filter.MaxLoadingDebugName;
 			if (CreatureModel.Instance.EnableEntityLog)
 			{
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-				buffer[0] = ("MaxLoadingCount", entityToLoadParam.MaxLoadingCount);
-				buffer[1] = ("DebugName", entityToLoadParam.MaxLoadingDebugName);
+				buffer[0] = ("MaxLoadingCount", filter.MaxLoadingCount);
+				buffer[1] = ("DebugName", filter.MaxLoadingDebugName);
 				instance.Info((ELogModule)25, (ELogAuthor)61, "预加载实体:更新最大加载数量", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
-		if (entityToLoadParam.LoadingInterval > EntityToLoadParam.LoadingInterval)
+		if (filter.LoadingInterval > EntityToLoadParam.LoadingInterval)
 		{
-			EntityToLoadParam.LoadingInterval = entityToLoadParam.LoadingInterval;
-			EntityToLoadParam.LoadingIntervalDebugName = entityToLoadParam.LoadingIntervalDebugName;
+			EntityToLoadParam.LoadingInterval = filter.LoadingInterval;
+			EntityToLoadParam.LoadingIntervalDebugName = filter.LoadingIntervalDebugName;
 			if (CreatureModel.Instance.EnableEntityLog)
 			{
 				Log instance2 = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-				buffer2[0] = ("FrameInterval", entityToLoadParam.LoadingInterval);
-				buffer2[1] = ("DebugName", entityToLoadParam.LoadingIntervalDebugName);
+				buffer2[0] = ("FrameInterval", filter.LoadingInterval);
+				buffer2[1] = ("DebugName", filter.LoadingIntervalDebugName);
 				instance2.Info((ELogModule)25, (ELogAuthor)61, "预加载实体:更新帧间隔", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
@@ -94,10 +102,11 @@ public class EntityToLoadFilterChain : FilterChain<EntityHandle>
 
 	private void RefreshEntityToLoadParam()
 	{
+		EntityToLoadParam.Reset();
 		Filter<EntityHandle>[] allFilters = GetAllFilters();
 		foreach (Filter<EntityHandle> filter in allFilters)
 		{
-			OnEntityToLoadParamUpdated(filter as EntityToLoadFilter);
+			UpdateEntityToLoadParam(filter as EntityToLoadFilter);
 		}
 	}
 
@@ -161,8 +170,12 @@ public class EntityToLoadFilterChain : FilterChain<EntityHandle>
 
 	public override bool RemoveFilter(Filter<EntityHandle> filter)
 	{
+		if (!base.RemoveFilter(filter))
+		{
+			return false;
+		}
 		RefreshEntityToLoadParam();
-		return base.RemoveFilter(filter);
+		return true;
 	}
 
 	public void AddPair(EntityHandleCallbackPair pair)

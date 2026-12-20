@@ -400,12 +400,12 @@ public class KuroSimpleCombatController : ControllerBase
 		EventSystem.Instance.Add(EEventName.AfterLoadMap, (Action)OnAfterLoadMap);
 		EventSystem.Instance.Add(EEventName.WorldDoneAndCloseLoading, (Action)OnWorldDone);
 		EventSystem.Instance.Add(EEventName.ClearWorld, (Action)OnWorldReset);
-		Net.Instance.Register((ENotifyMessageId)18273, (Action<IMessage, CallbackStatus>)SimpleCombatEntityBuffUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29187, (Action<IMessage, CallbackStatus>)SimpleCombatEntityBuffLayerCountNotify);
-		Net.Instance.Register((ENotifyMessageId)25732, (Action<IMessage, CallbackStatus>)SimpleCombatEntitySubTypeChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)16636, (Action<IMessage, CallbackStatus>)SimpleCombatEntityAttributeUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26690, (Action<IMessage, CallbackStatus>)SimpleCombatBeginNotify);
-		Net.Instance.Register((ENotifyMessageId)26778, (Action<IMessage, CallbackStatus>)SimpleCombatEndNotify);
+		Net.Instance.Register((ENotifyMessageId)29769, (Action<IMessage, CallbackStatus>)SimpleCombatEntityBuffUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20573, (Action<IMessage, CallbackStatus>)SimpleCombatEntityBuffLayerCountNotify);
+		Net.Instance.Register((ENotifyMessageId)25697, (Action<IMessage, CallbackStatus>)SimpleCombatEntitySubTypeChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)17508, (Action<IMessage, CallbackStatus>)SimpleCombatEntityAttributeUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28102, (Action<IMessage, CallbackStatus>)SimpleCombatBeginNotify);
+		Net.Instance.Register((ENotifyMessageId)21822, (Action<IMessage, CallbackStatus>)SimpleCombatEndNotify);
 		return true;
 	}
 
@@ -419,11 +419,11 @@ public class KuroSimpleCombatController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.AfterLoadMap, (Action)OnAfterLoadMap);
 		EventSystem.Instance.Remove(EEventName.WorldDoneAndCloseLoading, (Action)OnWorldDone);
 		EventSystem.Instance.Remove(EEventName.ClearWorld, (Action)OnWorldReset);
-		Net.Instance.UnRegister((ENotifyMessageId)18273);
-		Net.Instance.UnRegister((ENotifyMessageId)29187);
-		Net.Instance.UnRegister((ENotifyMessageId)16636);
-		Net.Instance.UnRegister((ENotifyMessageId)26690);
-		Net.Instance.UnRegister((ENotifyMessageId)26778);
+		Net.Instance.UnRegister((ENotifyMessageId)29769);
+		Net.Instance.UnRegister((ENotifyMessageId)20573);
+		Net.Instance.UnRegister((ENotifyMessageId)17508);
+		Net.Instance.UnRegister((ENotifyMessageId)28102);
+		Net.Instance.UnRegister((ENotifyMessageId)21822);
 		StopKscHeadStateManager();
 		ResetObservedLifecycleStage();
 		return true;
@@ -885,7 +885,7 @@ public class KuroSimpleCombatController : ControllerBase
 	{
 		SimpleCombatEntityDieRequest val = SimpleCombatEntityDieRequest.Create();
 		val.EntityDieCtxMap.Add((IDictionary<long, SimpleCombatEntityDieContext>)requestInfos);
-		Net.Instance.Call((ERequestMessageId)24565, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29721, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1064,7 +1064,7 @@ public class KuroSimpleCombatController : ControllerBase
 		val2.AttributeMap.Add((IDictionary<int, int>)dictionary2);
 		dictionary[creatureDataId] = val2;
 		val.EntityAttributeMap.Add((IDictionary<long, SimpleCombatEntityAttributePbInfo>)dictionary);
-		Net.Instance.Send((EPushMessageId)24434, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)16555, (IMessage)(object)val);
 	}
 
 	public void SetDebugOn(bool value)

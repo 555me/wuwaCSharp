@@ -65,6 +65,34 @@ public class TsHideActorBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 8)]
+	protected ref struct __HideTeammateMesh_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint __WorldContext;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 8)]
+	protected ref struct __HideTeammateEffect_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint __WorldContext;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 8)]
+	protected ref struct __ShowTeammateMesh_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint __WorldContext;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 8)]
+	protected ref struct __ShowTeammateEffect_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint __WorldContext;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 24)]
 	protected ref struct __SetHideParameter_FunctionParams
 	{
@@ -137,6 +165,30 @@ public class TsHideActorBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 	public static void ShowNpcEffect()
 	{
 		HideActorController.Instance.ShowNpcEffect();
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void HideTeammateMesh()
+	{
+		HideActorController.Instance.HideTeammateMesh();
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void HideTeammateEffect()
+	{
+		HideActorController.Instance.HideTeammateEffect();
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void ShowTeammateMesh()
+	{
+		HideActorController.Instance.ShowTeammateMesh();
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void ShowTeammateEffect()
+	{
+		HideActorController.Instance.ShowTeammateEffect();
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -223,6 +275,26 @@ public class TsHideActorBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IU
 	protected unsafe static void __CPPCALL_ShowNpcEffect_Implementation(__ShowNpcEffect_FunctionParams* __Params)
 	{
 		ShowNpcEffect();
+	}
+
+	protected unsafe static void __CPPCALL_HideTeammateMesh_Implementation(__HideTeammateMesh_FunctionParams* __Params)
+	{
+		HideTeammateMesh();
+	}
+
+	protected unsafe static void __CPPCALL_HideTeammateEffect_Implementation(__HideTeammateEffect_FunctionParams* __Params)
+	{
+		HideTeammateEffect();
+	}
+
+	protected unsafe static void __CPPCALL_ShowTeammateMesh_Implementation(__ShowTeammateMesh_FunctionParams* __Params)
+	{
+		ShowTeammateMesh();
+	}
+
+	protected unsafe static void __CPPCALL_ShowTeammateEffect_Implementation(__ShowTeammateEffect_FunctionParams* __Params)
+	{
+		ShowTeammateEffect();
 	}
 
 	protected unsafe static void __CPPCALL_SetHideParameter_Implementation(__SetHideParameter_FunctionParams* __Params)

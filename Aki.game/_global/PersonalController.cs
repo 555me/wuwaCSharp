@@ -59,7 +59,7 @@ public class PersonalController : UiControllerBase
 				{
 					ModifyNameRequest val = ModifyNameRequest.Create();
 					val.Name = name;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18421, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27655, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -85,7 +85,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28817);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27101);
 				}
 				errorCode = val3.ErrorCode;
 			}
@@ -161,7 +161,7 @@ public class PersonalController : UiControllerBase
 				{
 					ModifySignatureRequest val = ModifySignatureRequest.Create();
 					val.Signature = sign;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16561, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27790, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -187,7 +187,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18895);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18865);
 				}
 				errorCode = val3.ErrorCode;
 			}
@@ -256,7 +256,7 @@ public class PersonalController : UiControllerBase
 				{
 					RoleShowListUpdateRequest val = RoleShowListUpdateRequest.Create();
 					val.RoleList.AddRange((IEnumerable<int>)roleList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27889, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15938, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -283,7 +283,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23280);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27565);
 					result = false;
 				}
 			}
@@ -348,7 +348,7 @@ public class PersonalController : UiControllerBase
 	private void PlayerHeadRequest()
 	{
 		PlayerHeadRequest val = PlayerHeadRequest.Create();
-		Net.Instance.Call((ERequestMessageId)18199, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17806, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -366,7 +366,7 @@ public class PersonalController : UiControllerBase
 	{
 		BirthdayInitRequest val = BirthdayInitRequest.Create();
 		val.Birthday = birthday;
-		Net.Instance.Call((ERequestMessageId)21136, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25236, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -382,7 +382,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29356);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20352);
 				}
 			}
 		}), 0);
@@ -392,7 +392,7 @@ public class PersonalController : UiControllerBase
 	{
 		BirthdayShowSetRequest val = BirthdayShowSetRequest.Create();
 		val.DisPlay = display;
-		Net.Instance.Call((ERequestMessageId)27980, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28508, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -407,7 +407,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29672);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16850);
 				}
 			}
 		}), 0);
@@ -417,7 +417,7 @@ public class PersonalController : UiControllerBase
 	{
 		RoleShowListUpdateRequest val = RoleShowListUpdateRequest.Create();
 		val.RoleList.AddRange((IEnumerable<int>)roleList);
-		Net.Instance.Call((ERequestMessageId)27889, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15938, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -432,7 +432,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23280);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27565);
 				}
 			}
 		}), 0);
@@ -456,7 +456,7 @@ public class PersonalController : UiControllerBase
 	{
 		ChangeCardRequest val = ChangeCardRequest.Create();
 		val.CardId = cardId;
-		Net.Instance.Call((ERequestMessageId)23459, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27541, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -471,7 +471,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29040);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25227);
 				}
 			}
 		}), 0);
@@ -481,7 +481,7 @@ public class PersonalController : UiControllerBase
 	{
 		ReadCardRequest val = ReadCardRequest.Create();
 		val.CardId = cardId;
-		Net.Instance.Call((ERequestMessageId)15318, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26893, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -496,7 +496,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19779);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24698);
 				}
 			}
 		}), 0);
@@ -506,7 +506,7 @@ public class PersonalController : UiControllerBase
 	{
 		ModifySignatureRequest val = ModifySignatureRequest.Create();
 		val.Signature = sign;
-		Net.Instance.Call((ERequestMessageId)16561, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27790, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -529,7 +529,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18895);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18865);
 				}
 			}
 		}), 0);
@@ -553,7 +553,7 @@ public class PersonalController : UiControllerBase
 	{
 		ChangeHeadPhotoRequest val = ChangeHeadPhotoRequest.Create();
 		val.HeadPhotoId = headPhotoId;
-		Net.Instance.Call((ERequestMessageId)26439, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17662, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -568,7 +568,7 @@ public class PersonalController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28817);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27101);
 				}
 			}
 		}), 0);
@@ -595,35 +595,35 @@ public class PersonalController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22072, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20091, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			UnlockCardNotify val = (UnlockCardNotify)msg;
 			PersonalModel.Instance.AddCardUnlockList(val.CardId, isRead: false);
 		}));
-		Net.Instance.Register((ENotifyMessageId)24865, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)19421, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			HeadIdUpdateNotify val = (HeadIdUpdateNotify)msg;
 			PersonalModel.Instance.SetHeadPhotoId(val.HeadId);
 		}));
-		Net.Instance.Register((ENotifyMessageId)27858, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)25652, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			RoleShowListUpdateNotify val = (RoleShowListUpdateNotify)msg;
 			PersonalModel.Instance.SetRoleShowList((IReadOnlyList<RoleShowEntry>)val.RoleShowList);
 		}));
-		Net.Instance.Register((ENotifyMessageId)28884, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)16356, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			SignatureUpdateNotify val = (SignatureUpdateNotify)msg;
 			PersonalModel.Instance.SetSignature(val.Signature);
 		}));
-		Net.Instance.Register((ENotifyMessageId)26559, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)24712, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -631,7 +631,7 @@ public class PersonalController : UiControllerBase
 			PlayerInfoModel.Instance.SetPlayerName(val.Name);
 			PersonalModel.Instance.SetModifyNameInfo(val.LastModifyNameTime, string.Empty);
 		}));
-		Net.Instance.Register((ENotifyMessageId)29216, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)27749, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -640,14 +640,14 @@ public class PersonalController : UiControllerBase
 			val.AddPlayerHeadIds.CopyTo(array, 0);
 			PersonalModel.Instance.UpdatePlayerHeadData(array);
 		}));
-		Net.Instance.Register((ENotifyMessageId)19561, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)17507, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			DressPlayerTitleUpdateNotify val = (DressPlayerTitleUpdateNotify)msg;
 			PersonalModel.Instance.SetDressedPlayerTitle(val.PlayerTitleId, val.PlayerTitleExtraParam);
 		}));
-		Net.Instance.Register((ENotifyMessageId)24894, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)21818, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -656,7 +656,7 @@ public class PersonalController : UiControllerBase
 			val.PlayerTitleInfos.CopyTo(array, 0);
 			PersonalModel.Instance.UpdateUnDressedPlayerTitleList(array);
 		}));
-		Net.Instance.Register((ENotifyMessageId)20253, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)25635, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -673,15 +673,15 @@ public class PersonalController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22072);
-		Net.Instance.UnRegister((ENotifyMessageId)24865);
-		Net.Instance.UnRegister((ENotifyMessageId)27858);
-		Net.Instance.UnRegister((ENotifyMessageId)28884);
-		Net.Instance.UnRegister((ENotifyMessageId)26559);
-		Net.Instance.UnRegister((ENotifyMessageId)29216);
-		Net.Instance.UnRegister((ENotifyMessageId)19561);
-		Net.Instance.UnRegister((ENotifyMessageId)24894);
-		Net.Instance.UnRegister((ENotifyMessageId)20253);
+		Net.Instance.UnRegister((ENotifyMessageId)20091);
+		Net.Instance.UnRegister((ENotifyMessageId)19421);
+		Net.Instance.UnRegister((ENotifyMessageId)25652);
+		Net.Instance.UnRegister((ENotifyMessageId)16356);
+		Net.Instance.UnRegister((ENotifyMessageId)24712);
+		Net.Instance.UnRegister((ENotifyMessageId)27749);
+		Net.Instance.UnRegister((ENotifyMessageId)17507);
+		Net.Instance.UnRegister((ENotifyMessageId)21818);
+		Net.Instance.UnRegister((ENotifyMessageId)25635);
 	}
 
 	private void OnFunctionOpenSet(EFunctionType id, bool isOpen)
@@ -696,7 +696,7 @@ public class PersonalController : UiControllerBase
 			return;
 		}
 		PlayerTitleRequest val = PlayerTitleRequest.Create();
-		Net.Instance.Call((ERequestMessageId)25420, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25052, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -716,7 +716,7 @@ public class PersonalController : UiControllerBase
 	{
 		ChangePlayerTitleRequest val = ChangePlayerTitleRequest.Create();
 		val.PlayerTitleId = playerTitleId;
-		Net.Instance.Call((ERequestMessageId)28211, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24573, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -725,7 +725,7 @@ public class PersonalController : UiControllerBase
 			ChangePlayerTitleResponse val2 = (ChangePlayerTitleResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23826);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27392);
 			}
 		}), 0);
 	}

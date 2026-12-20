@@ -125,7 +125,7 @@ public class AnimalPerformComponent : BasePerformComponent
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<CharacterActorComponent>();
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)173, (ELogAuthor)30, "[AnimalPerformComponent] 初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)176, (ELogAuthor)30, "[AnimalPerformComponent] 初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		AnimComp = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
@@ -136,7 +136,7 @@ public class AnimalPerformComponent : BasePerformComponent
 			buffer[0] = ("CreatureDataId", ActorComp.CreatureData.GetCreatureDataId());
 			buffer[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer[2] = ("PlayerId", ActorComp.CreatureData.GetPlayerId());
-			instance.Error((ELogModule)173, (ELogAuthor)30, "[AnimalPerformComponent] 初始化失败 Animation Component Undefined", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)176, (ELogAuthor)30, "[AnimalPerformComponent] 初始化失败 Animation Component Undefined", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		AnimComp.EnableSightDirect = CanLookAtPlayer;
@@ -155,7 +155,7 @@ public class AnimalPerformComponent : BasePerformComponent
 						buffer2[0] = ("CreatureDataId", ActorComp.CreatureData.GetCreatureDataId());
 						buffer2[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 						buffer2[2] = ("PlayerId", ActorComp.CreatureData.GetPlayerId());
-						instance2.Error((ELogModule)173, (ELogAuthor)30, "[AnimalPerformComponent] 材质GameplayTag不符合规范", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)176, (ELogAuthor)30, "[AnimalPerformComponent] 材质GameplayTag不符合规范", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 					else
 					{
@@ -176,7 +176,7 @@ public class AnimalPerformComponent : BasePerformComponent
 			buffer3[0] = ("CreatureDataId", ActorComp.CreatureData.GetCreatureDataId());
 			buffer3[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer3[2] = ("PlayerId", ActorComp.CreatureData.GetPlayerId());
-			instance3.Error((ELogModule)173, (ELogAuthor)30, "[AnimalPerformComponent] 初始化失败 Perception Component Undefined", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)176, (ELogAuthor)30, "[AnimalPerformComponent] 初始化失败 Perception Component Undefined", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		PerceptionComp.SetSightRange(300f);
@@ -188,7 +188,7 @@ public class AnimalPerformComponent : BasePerformComponent
 			buffer4[0] = ("CreatureDataId", ActorComp.CreatureData.GetCreatureDataId());
 			buffer4[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 			buffer4[2] = ("PlayerId", ActorComp.CreatureData.GetPlayerId());
-			instance4.Error((ELogModule)173, (ELogAuthor)30, "[AnimalPerformComponent] 初始化失败 GameplayTag Component Undefined", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)176, (ELogAuthor)30, "[AnimalPerformComponent] 初始化失败 GameplayTag Component Undefined", (ReadOnlySpan<(string, object)>)buffer4);
 			return false;
 		}
 		foreach (KeyValuePair<int, string> item in MaterialMap)
@@ -479,7 +479,7 @@ public class AnimalPerformComponent : BasePerformComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ConfigID", ActorComp.CreatureData.GetPbDataId());
 			buffer[1] = ("已开启系统UI", uiViewName);
-			instance.Error((ELogModule)173, (ELogAuthor)30, "开启系统UI失败，系统UI已开启", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)176, (ELogAuthor)30, "开启系统UI失败，系统UI已开启", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

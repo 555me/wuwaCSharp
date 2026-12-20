@@ -60,11 +60,6 @@ public struct IOpenDateConditon : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOpenDateConditon GetRootAsIOpenDateConditon(ByteBuffer _bb)
 	{
 		return GetRootAsIOpenDateConditon(_bb, default);
@@ -86,74 +81,5 @@ public struct IOpenDateConditon : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOpenDateConditon> CreateIOpenDateConditon(FlatBufferBuilder builder, EAccessQuestCondition Type = EAccessQuestCondition.ExploreLevel, int DateId = 0, EQuestOpenDateType OpenType = EQuestOpenDateType.AfterBeginTime, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddDateId(builder, DateId);
-		AddNullMask(builder, NullMask);
-		AddOpenType(builder, OpenType);
-		AddType(builder, Type);
-		return EndIOpenDateConditon(builder);
-	}
-
-	public static void StartIOpenDateConditon(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAccessQuestCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDateId(FlatBufferBuilder builder, int dateId)
-	{
-		builder.AddInt(1, dateId, 0);
-	}
-
-	public static void AddOpenType(FlatBufferBuilder builder, EQuestOpenDateType openType)
-	{
-		builder.AddByte(2, (byte)openType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IOpenDateConditon> EndIOpenDateConditon(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOpenDateConditon>(builder.EndTable());
-	}
-
-	public IOpenDateConditonT UnPack()
-	{
-		IOpenDateConditonT openDateConditonT = new IOpenDateConditonT();
-		UnPackTo(openDateConditonT);
-		return openDateConditonT;
-	}
-
-	public void UnPackTo(IOpenDateConditonT _o)
-	{
-		_o.Type = Type;
-		_o.DateId = DateId;
-		_o.OpenType = OpenType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IOpenDateConditon> Pack(FlatBufferBuilder builder, IOpenDateConditonT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOpenDateConditon(builder, _o.Type, _o.DateId, _o.OpenType, _o.NullMask);
 	}
 }

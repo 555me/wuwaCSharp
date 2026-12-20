@@ -13,9 +13,9 @@ public sealed class SceneBlockSplitClientLoginPush : IMessage<SceneBlockSplitCli
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DownloadBlockIdFieldNumber = 3;
+	public const int DownloadBlockIdFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_downloadBlockId_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_downloadBlockId_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> downloadBlockId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class SceneBlockSplitClientLoginPush : IMessage<SceneBlockSplitCli
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24 && num != 26)
+			if (num != 56 && num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -152,7 +152,7 @@ public class BulletCollisionInfo
 	{
 		if (IsInProcessHit)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!MapHitActorData.ContainsKey(otherActor))
 		{
@@ -165,7 +165,7 @@ public class BulletCollisionInfo
 	{
 		if (IsInProcessHit)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (BulletHitActorData arrayHitActorDatum in ArrayHitActorData)
@@ -181,7 +181,7 @@ public class BulletCollisionInfo
 	{
 		if (IsInProcessHit)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (BulletHitActorData lastArrayHitActorDatum in LastArrayHitActorData)
@@ -196,7 +196,7 @@ public class BulletCollisionInfo
 	{
 		if (IsInProcessHit)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		List<BulletHitActorData> lastArrayHitActorData = LastArrayHitActorData;
@@ -224,7 +224,7 @@ public class BulletCollisionInfo
 	{
 		if (IsInProcessHit)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "处理子弹碰撞期间不允许修改碰撞数组", default(ReadOnlySpan<(string, object)>));
 		}
 		foreach (BulletHitActorData arrayHitActorDatum in ArrayHitActorData)
 		{

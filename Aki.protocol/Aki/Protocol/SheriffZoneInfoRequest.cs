@@ -13,9 +13,9 @@ public sealed class SheriffZoneInfoRequest : IMessage<SheriffZoneInfoRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ZoneIdsFieldNumber = 9;
+	public const int ZoneIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_zoneIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_zoneIds_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> zoneIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class SheriffZoneInfoRequest : IMessage<SheriffZoneInfoRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 64 && num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

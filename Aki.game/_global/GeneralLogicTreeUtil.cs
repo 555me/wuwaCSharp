@@ -217,7 +217,7 @@ public class GeneralLogicTreeUtil : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("entityHandle", entityHandle);
 			buffer[1] = ("targetEntity", val);
-			instance.Error((ELogModule)154, (ELogAuthor)73, "GeneralLogicTreeUtil.GetEntitySpeed 获取速度时Actor无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)157, (ELogAuthor)73, "GeneralLogicTreeUtil.GetEntitySpeed 获取速度时Actor无效", (ReadOnlySpan<(string, object)>)buffer);
 			return 0.0;
 		}
 		return baseActorComponent.SafeActorVelocityProxy.Size();
@@ -276,7 +276,7 @@ public class GeneralLogicTreeUtil : Singleton
 			int? showQuestChapterIdFromConfig = QuestNewModel.Instance.GetShowQuestChapterIdFromConfig(questId);
 			if ((!showQuestChapterIdFromConfig.HasValue || showQuestChapterIdFromConfig.GetValueOrDefault() == 0) ? true : false)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "任务没有配章节ID，章节内容显示不对找策划同学补上章节Id，目前章节提示需要读取“r.任务章节”的ID来显示内容", new ReadOnlySpan<(string, object)>(("出问题的任务Id", (object)questId)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "任务没有配章节ID，章节内容显示不对找策划同学补上章节Id，目前章节提示需要读取“r.任务章节”的ID来显示内容", new ReadOnlySpan<(string, object)>(("出问题的任务Id", (object)questId)));
 			}
 			string showQuestConditionFromConfig = QuestNewModel.Instance.GetShowQuestConditionFromConfig(questId);
 			OpenChapterViewV2((int)@params.ChapterState, showQuestChapterIdFromConfig.Value, bSequenceCall: false, showQuestConditionFromConfig);
@@ -361,7 +361,7 @@ public class GeneralLogicTreeUtil : Singleton
 			}
 			if (num == 0)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "配置了客户端还未支持的状态", new ReadOnlySpan<(string, object)>(("ChapterState", (object)chapterState)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "配置了客户端还未支持的状态", new ReadOnlySpan<(string, object)>(("ChapterState", (object)chapterState)));
 				return;
 			}
 			break;

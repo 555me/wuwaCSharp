@@ -13,13 +13,13 @@ public sealed class SurvivorsOpDoneRequest : IMessage<SurvivorsOpDoneRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 6;
+	public const int IncIdFieldNumber = 9;
 
 	private int incId_;
 
-	public const int ClientSelectIdsFieldNumber = 10;
+	public const int ClientSelectIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_clientSelectIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_clientSelectIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> clientSelectIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class SurvivorsOpDoneRequest : IMessage<SurvivorsOpDoneRequest>, I
 	{
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(IncId);
 		}
 		clientSelectIds_.WriteTo(ref output, _repeated_clientSelectIds_codec);
@@ -205,11 +205,11 @@ public sealed class SurvivorsOpDoneRequest : IMessage<SurvivorsOpDoneRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 72u:
 				IncId = input.ReadInt32();
 				break;
-			case 80u:
-			case 82u:
+			case 88u:
+			case 90u:
 				clientSelectIds_.AddEntriesFrom(ref input, _repeated_clientSelectIds_codec);
 				break;
 			}

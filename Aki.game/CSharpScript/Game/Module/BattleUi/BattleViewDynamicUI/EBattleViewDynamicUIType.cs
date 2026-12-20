@@ -2,5 +2,7 @@ namespace CSharpScript.Game.Module.BattleUi.BattleViewDynamicUI;
 
 public enum EBattleViewDynamicUIType
 {
-	RoverlikeBattleInfo
+	RoverlikeBattleInfo,
+	HeartOfTideCrosshairUi,
+	MechaSyncLink
 }

@@ -47,11 +47,6 @@ public struct INumberWordArtEffectiveTargetType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INumberWordArtEffectiveTargetType GetRootAsINumberWordArtEffectiveTargetType(ByteBuffer _bb)
 	{
 		return GetRootAsINumberWordArtEffectiveTargetType(_bb, default);
@@ -73,67 +68,5 @@ public struct INumberWordArtEffectiveTargetType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<INumberWordArtEffectiveTargetType> CreateINumberWordArtEffectiveTargetType(FlatBufferBuilder builder, EWordArtEffectiveTargetType Type = EWordArtEffectiveTargetType.Number, bool ShowUiMotion = false, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddShowUiMotion(builder, ShowUiMotion);
-		AddType(builder, Type);
-		return EndINumberWordArtEffectiveTargetType(builder);
-	}
-
-	public static void StartINumberWordArtEffectiveTargetType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EWordArtEffectiveTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddShowUiMotion(FlatBufferBuilder builder, bool showUiMotion)
-	{
-		builder.AddBool(1, showUiMotion, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<INumberWordArtEffectiveTargetType> EndINumberWordArtEffectiveTargetType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INumberWordArtEffectiveTargetType>(builder.EndTable());
-	}
-
-	public INumberWordArtEffectiveTargetTypeT UnPack()
-	{
-		INumberWordArtEffectiveTargetTypeT numberWordArtEffectiveTargetTypeT = new INumberWordArtEffectiveTargetTypeT();
-		UnPackTo(numberWordArtEffectiveTargetTypeT);
-		return numberWordArtEffectiveTargetTypeT;
-	}
-
-	public void UnPackTo(INumberWordArtEffectiveTargetTypeT _o)
-	{
-		_o.Type = Type;
-		_o.ShowUiMotion = ShowUiMotion;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<INumberWordArtEffectiveTargetType> Pack(FlatBufferBuilder builder, INumberWordArtEffectiveTargetTypeT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateINumberWordArtEffectiveTargetType(builder, _o.Type, _o.ShowUiMotion, _o.NullMask);
 	}
 }

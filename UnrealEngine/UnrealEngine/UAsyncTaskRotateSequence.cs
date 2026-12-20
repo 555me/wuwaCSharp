@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,126 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(496, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 496)]
 public class UAsyncTaskRotateSequence : UGameplayTask, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 80)]
-	protected ref struct __StartRotateSequenceByTranslation_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FScriptInterface TaskOwner;
-
-		[FieldOffset(16)]
-		public nint InAimPivot;
-
-		[FieldOffset(24)]
-		public byte InTargets;
-
-		[FieldOffset(40)]
-		public float AimSpeedDegPerSec;
-
-		[FieldOffset(44)]
-		public float AimToleranceDeg;
-
-		[FieldOffset(48)]
-		public bool bEaseIn;
-
-		[FieldOffset(49)]
-		public bool bEaseOut;
-
-		[FieldOffset(50)]
-		public bool bForceShortestRoute;
-
-		[FieldOffset(52)]
-		public float PostFireDelay;
-
-		[FieldOffset(56)]
-		public FRotator RotateOffset;
-
-		[FieldOffset(68)]
-		public float TimeDilation;
-
-		[FieldOffset(72)]
-		public nint __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 80)]
-	protected ref struct __StartRotateSequenceByActor_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FScriptInterface TaskOwner;
-
-		[FieldOffset(16)]
-		public nint InAimPivot;
-
-		[FieldOffset(24)]
-		public byte InTargets;
-
-		[FieldOffset(40)]
-		public float AimSpeedDegPerSec;
-
-		[FieldOffset(44)]
-		public float AimToleranceDeg;
-
-		[FieldOffset(48)]
-		public bool bEaseIn;
-
-		[FieldOffset(49)]
-		public bool bEaseOut;
-
-		[FieldOffset(50)]
-		public bool bForceShortestRoute;
-
-		[FieldOffset(52)]
-		public float PostFireDelay;
-
-		[FieldOffset(56)]
-		public FRotator RotateOffset;
-
-		[FieldOffset(68)]
-		public float TimeDilation;
-
-		[FieldOffset(72)]
-		public nint __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 80)]
-	protected ref struct __D_StartRotateSequenceByTranslation_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FScriptInterface TaskOwner;
-
-		[FieldOffset(16)]
-		public nint InAimPivot;
-
-		[FieldOffset(24)]
-		public byte InTargets;
-
-		[FieldOffset(40)]
-		public float AimSpeedDegPerSec;
-
-		[FieldOffset(44)]
-		public float AimToleranceDeg;
-
-		[FieldOffset(48)]
-		public bool bEaseIn;
-
-		[FieldOffset(49)]
-		public bool bEaseOut;
-
-		[FieldOffset(50)]
-		public bool bForceShortestRoute;
-
-		[FieldOffset(52)]
-		public float PostFireDelay;
-
-		[FieldOffset(56)]
-		public FRotator RotateOffset;
-
-		[FieldOffset(68)]
-		public float TimeDilation;
-
-		[FieldOffset(72)]
-		public nint __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroGAS.AsyncTaskRotateSequence";
 
 	private static nint _ClassPtr;
@@ -167,14 +46,6 @@ public class UAsyncTaskRotateSequence : UGameplayTask, IUnrealUObject, IUnrealOb
 	internal static byte __PropertyMask_bForceShortestRoute;
 
 	internal static int __PropertyOffset_RotateOffset;
-
-	private static nint __StartRotateSequenceByTranslation_NativeFunctionPtr;
-
-	private static nint __StartRotateSequenceByActor_NativeFunctionPtr;
-
-	private static nint __OnAimLatentFinished_NativeFunctionPtr;
-
-	private static nint __D_StartRotateSequenceByTranslation_NativeFunctionPtr;
 
 	public FOnRotateStepSignature OnShootStepFired
 	{
@@ -313,92 +184,40 @@ public class UAsyncTaskRotateSequence : UGameplayTask, IUnrealUObject, IUnrealOb
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe static UAsyncTaskRotateSequence? StartRotateSequenceByTranslation(IGameplayTaskOwnerInterface? TaskOwner, USceneComponent? InAimPivot, in TArray<FVector>? InTargets, float AimSpeedDegPerSec = 30f, float AimToleranceDeg = 0.01f, bool bEaseIn = true, bool bEaseOut = true, bool bForceShortestRoute = false, float PostFireDelay = 0.05f, FRotator RotateOffset = default(FRotator), float TimeDilation = 1f)
+	public static UAsyncTaskRotateSequence? StartRotateSequenceByTranslation(IGameplayTaskOwnerInterface? TaskOwner, USceneComponent? InAimPivot, in TArray<FVector>? InTargets, float AimSpeedDegPerSec = 30f, float AimToleranceDeg = 0.01f, bool bEaseIn = true, bool bEaseOut = true, bool bForceShortestRoute = false, float PostFireDelay = 0.05f, FRotator RotateOffset = default(FRotator), float TimeDilation = 1f)
 	{
-		__StartRotateSequenceByTranslation_FunctionParams* ptr = (__StartRotateSequenceByTranslation_FunctionParams*)(((long)stackalloc byte[95] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartRotateSequenceByTranslation_NativeFunctionPtr, ptr);
-		ptr->TaskOwner = new FScriptInterface(TaskOwner, TaskOwner?.InterfaceOffset() ?? 0);
-		ptr->InAimPivot = InAimPivot?.NativePtr ?? IntPtr.Zero;
-		TArray<FVector>? obj = InTargets;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->InTargets));
-		}
-		ptr->AimSpeedDegPerSec = AimSpeedDegPerSec;
-		ptr->AimToleranceDeg = AimToleranceDeg;
-		ptr->bEaseIn = bEaseIn;
-		ptr->bEaseOut = bEaseOut;
-		ptr->bForceShortestRoute = bForceShortestRoute;
-		ptr->PostFireDelay = PostFireDelay;
-		ptr->RotateOffset = RotateOffset;
-		ptr->TimeDilation = TimeDilation;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __StartRotateSequenceByTranslation_NativeFunctionPtr, ptr);
-		InTargets?.MoveAssign((nint)(&ptr->InTargets));
-		UAsyncTaskRotateSequence? orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskRotateSequence>(ptr->__Result);
-		UnrealReflectionUtils.DestroyStruct(__StartRotateSequenceByTranslation_NativeFunctionPtr, ptr);
-		return orCreateUObjectByNativePointer;
+		FScriptInterface TaskOwner2 = new FScriptInterface(TaskOwner, TaskOwner?.InterfaceOffset() ?? 0);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskRotateSequence>(__StartRotateSequenceByTranslation_Internal(in TaskOwner2, InAimPivot?.NativePtr ?? IntPtr.Zero, (InTargets ?? new TArray<FVector>()).NativePtr, AimSpeedDegPerSec, AimToleranceDeg, bEaseIn, bEaseOut, bForceShortestRoute, PostFireDelay, RotateOffset, TimeDilation));
 	}
 
-	[SkipLocalsInit]
-	public unsafe static UAsyncTaskRotateSequence? StartRotateSequenceByActor(IGameplayTaskOwnerInterface? TaskOwner, USceneComponent? InAimPivot, in TArray<AActor>? InTargets, float AimSpeedDegPerSec = 30f, float AimToleranceDeg = 0.01f, bool bEaseIn = true, bool bEaseOut = true, bool bForceShortestRoute = false, float PostFireDelay = 0.05f, FRotator RotateOffset = default(FRotator), float TimeDilation = 1f)
+	public static UAsyncTaskRotateSequence? StartRotateSequenceByActor(IGameplayTaskOwnerInterface? TaskOwner, USceneComponent? InAimPivot, in TArray<AActor>? InTargets, float AimSpeedDegPerSec = 30f, float AimToleranceDeg = 0.01f, bool bEaseIn = true, bool bEaseOut = true, bool bForceShortestRoute = false, float PostFireDelay = 0.05f, FRotator RotateOffset = default(FRotator), float TimeDilation = 1f)
 	{
-		__StartRotateSequenceByActor_FunctionParams* ptr = (__StartRotateSequenceByActor_FunctionParams*)(((long)stackalloc byte[95] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__StartRotateSequenceByActor_NativeFunctionPtr, ptr);
-		ptr->TaskOwner = new FScriptInterface(TaskOwner, TaskOwner?.InterfaceOffset() ?? 0);
-		ptr->InAimPivot = InAimPivot?.NativePtr ?? IntPtr.Zero;
-		TArray<AActor>? obj = InTargets;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->InTargets));
-		}
-		ptr->AimSpeedDegPerSec = AimSpeedDegPerSec;
-		ptr->AimToleranceDeg = AimToleranceDeg;
-		ptr->bEaseIn = bEaseIn;
-		ptr->bEaseOut = bEaseOut;
-		ptr->bForceShortestRoute = bForceShortestRoute;
-		ptr->PostFireDelay = PostFireDelay;
-		ptr->RotateOffset = RotateOffset;
-		ptr->TimeDilation = TimeDilation;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __StartRotateSequenceByActor_NativeFunctionPtr, ptr);
-		InTargets?.MoveAssign((nint)(&ptr->InTargets));
-		UAsyncTaskRotateSequence? orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskRotateSequence>(ptr->__Result);
-		UnrealReflectionUtils.DestroyStruct(__StartRotateSequenceByActor_NativeFunctionPtr, ptr);
-		return orCreateUObjectByNativePointer;
+		FScriptInterface TaskOwner2 = new FScriptInterface(TaskOwner, TaskOwner?.InterfaceOffset() ?? 0);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskRotateSequence>(__StartRotateSequenceByActor_Internal(in TaskOwner2, InAimPivot?.NativePtr ?? IntPtr.Zero, (InTargets ?? new TArray<AActor>()).NativePtr, AimSpeedDegPerSec, AimToleranceDeg, bEaseIn, bEaseOut, bForceShortestRoute, PostFireDelay, RotateOffset, TimeDilation));
 	}
 
-	[SkipLocalsInit]
-	public unsafe void OnAimLatentFinished()
+	public void OnAimLatentFinished()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __OnAimLatentFinished_NativeFunctionPtr, null);
+		__OnAimLatentFinished_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe static UAsyncTaskRotateSequence? D_StartRotateSequenceByTranslation(IGameplayTaskOwnerInterface? TaskOwner, USceneComponent? InAimPivot, in TArray<FVectorDouble>? InTargets, float AimSpeedDegPerSec = 30f, float AimToleranceDeg = 0.01f, bool bEaseIn = true, bool bEaseOut = true, bool bForceShortestRoute = false, float PostFireDelay = 0.05f, FRotator RotateOffset = default(FRotator), float TimeDilation = 1f)
+	public static UAsyncTaskRotateSequence? D_StartRotateSequenceByTranslation(IGameplayTaskOwnerInterface? TaskOwner, USceneComponent? InAimPivot, in TArray<FVectorDouble>? InTargets, float AimSpeedDegPerSec = 30f, float AimToleranceDeg = 0.01f, bool bEaseIn = true, bool bEaseOut = true, bool bForceShortestRoute = false, float PostFireDelay = 0.05f, FRotator RotateOffset = default(FRotator), float TimeDilation = 1f)
 	{
-		__D_StartRotateSequenceByTranslation_FunctionParams* ptr = (__D_StartRotateSequenceByTranslation_FunctionParams*)(((long)stackalloc byte[95] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__D_StartRotateSequenceByTranslation_NativeFunctionPtr, ptr);
-		ptr->TaskOwner = new FScriptInterface(TaskOwner, TaskOwner?.InterfaceOffset() ?? 0);
-		ptr->InAimPivot = InAimPivot?.NativePtr ?? IntPtr.Zero;
-		TArray<FVectorDouble>? obj = InTargets;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->InTargets));
-		}
-		ptr->AimSpeedDegPerSec = AimSpeedDegPerSec;
-		ptr->AimToleranceDeg = AimToleranceDeg;
-		ptr->bEaseIn = bEaseIn;
-		ptr->bEaseOut = bEaseOut;
-		ptr->bForceShortestRoute = bForceShortestRoute;
-		ptr->PostFireDelay = PostFireDelay;
-		ptr->RotateOffset = RotateOffset;
-		ptr->TimeDilation = TimeDilation;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __D_StartRotateSequenceByTranslation_NativeFunctionPtr, ptr);
-		InTargets?.MoveAssign((nint)(&ptr->InTargets));
-		UAsyncTaskRotateSequence? orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskRotateSequence>(ptr->__Result);
-		UnrealReflectionUtils.DestroyStruct(__D_StartRotateSequenceByTranslation_NativeFunctionPtr, ptr);
-		return orCreateUObjectByNativePointer;
+		FScriptInterface TaskOwner2 = new FScriptInterface(TaskOwner, TaskOwner?.InterfaceOffset() ?? 0);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskRotateSequence>(__D_StartRotateSequenceByTranslation_Internal(in TaskOwner2, InAimPivot?.NativePtr ?? IntPtr.Zero, (InTargets ?? new TArray<FVectorDouble>()).NativePtr, AimSpeedDegPerSec, AimToleranceDeg, bEaseIn, bEaseOut, bForceShortestRoute, PostFireDelay, RotateOffset, TimeDilation));
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __StartRotateSequenceByTranslation_Internal(in FScriptInterface TaskOwner, nint InAimPivot, nint InTargets, float AimSpeedDegPerSec, float AimToleranceDeg, bool bEaseIn, bool bEaseOut, bool bForceShortestRoute, float PostFireDelay, FRotator RotateOffset, float TimeDilation);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __StartRotateSequenceByActor_Internal(in FScriptInterface TaskOwner, nint InAimPivot, nint InTargets, float AimSpeedDegPerSec, float AimToleranceDeg, bool bEaseIn, bool bEaseOut, bool bForceShortestRoute, float PostFireDelay, FRotator RotateOffset, float TimeDilation);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __OnAimLatentFinished_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __D_StartRotateSequenceByTranslation_Internal(in FScriptInterface TaskOwner, nint InAimPivot, nint InTargets, float AimSpeedDegPerSec, float AimToleranceDeg, bool bEaseIn, bool bEaseOut, bool bForceShortestRoute, float PostFireDelay, FRotator RotateOffset, float TimeDilation);
 
 	static UAsyncTaskRotateSequence()
 	{

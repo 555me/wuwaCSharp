@@ -58,6 +58,8 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 
 	private EntityHandle? PlayerEntity;
 
+	private int PullbackMoveHandle;
+
 	public bool ForbidVehicleOnEnter => true;
 
 	public bool GetInPullback => IsRunningPullback;
@@ -123,7 +125,7 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 	private void OnRunPullback()
 	{
 		IsRunningPullback = true;
-		Log.Instance.Info((ELogModule)57, (ELogAuthor)43, "开始执行拉回移动操作,禁用玩家输入", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)43, "开始执行拉回移动操作,禁用玩家输入", default(ReadOnlySpan<(string, object)>));
 		EntityHandle? playerEntity = PlayerEntity;
 		bool? flag;
 		if (playerEntity == null)
@@ -149,10 +151,11 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 	private void OnFinishPullback()
 	{
 		IsRunningPullback = false;
-		Log.Instance.Info((ELogModule)57, (ELogAuthor)43, "退出拉回移动操作,恢复玩家控制", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)43, "退出拉回移动操作,恢复玩家控制", default(ReadOnlySpan<(string, object)>));
 		SetTeleportTimer(start: false);
 		SetBattleViewVisibility(visible: true);
 		RegainActivity(PlayerEntity);
+		InputDistributeController.Instance.RefreshInputTag();
 	}
 
 	public void Clear()
@@ -175,13 +178,13 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 		TeleportTimer = null;
 		UpdateEntityInfo();
 		ToggleNotOpenFadeEffect(enable: true);
-		Log.Instance.Info((ELogModule)57, (ELogAuthor)43, "--------进入了未开放区域--------", new ReadOnlySpan<(string, object)>(("EnterLoc", (object)EnterLocation)));
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)43, "--------进入了未开放区域--------", new ReadOnlySpan<(string, object)>(("EnterLoc", (object)EnterLocation)));
 		return true;
 	}
 
 	public void OnExit()
 	{
-		Log.Instance.Info((ELogModule)57, (ELogAuthor)43, "- - - - 离开了未开放区域- - - - ", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)43, "- - - - 离开了未开放区域- - - - ", default(ReadOnlySpan<(string, object)>));
 		ToggleNotOpenFadeEffect(enable: false);
 		if (IsRunningPullback)
 		{
@@ -191,23 +194,22 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 
 	public void OnChangeRole(EntityHandle newEntityHandle, EntityHandle? oldEntityHandle)
 	{
-		UpdateEntityInfo(newEntityHandle);
-		if (IsRunningPullback)
+		if (newEntityHandle.Valid && newEntityHandle.Id != PlayerEntity?.Id)
 		{
-			if (oldEntityHandle != null && oldEntityHandle.Valid)
+			EntityHandle playerEntity = PlayerEntity;
+			UpdateEntityInfo(newEntityHandle);
+			if (IsRunningPullback)
 			{
-				((Entity)oldEntityHandle.Entity).GetComponent<CharacterMoveComponent>().StopMoveToLocation("UnopenedAreaPullback.OnChangeRole");
-				SetPlayerTag(oldEntityHandle, addTag: false);
+				RegainActivity(playerEntity);
+				OnRunPullback();
 			}
-			SetPlayerTag(newEntityHandle, addTag: true);
-			MoveToEnterLocation(newEntityHandle);
 		}
 	}
 
 	private void MoveToEnterLocation(EntityHandle handle)
 	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 		CheckTryExitClimbState(handle);
 		CharacterMoveComponent component = ((Entity)handle.Entity).GetComponent<CharacterMoveComponent>();
 		MoveCharacterPoint moveCharacterPoint = new MoveCharacterPoint
@@ -225,14 +227,18 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 			Distance = 0f,
 			Callback = (ELevelEventState result) =>
 			{
-				if (IsRunningPullback)
+				if (IsRunningPullback && PlayerEntity?.Id == handle.Id)
 				{
 					OnFinishPullback();
 				}
 			},
 			ReturnFalseWhenNavigationFailed = false
 		};
-		component.MoveAlongPath(config, "UnopenedAreaPullback.MoveToEnterLocation");
+		int pullbackMoveHandle = component.MoveAlongPath(config, "UnopenedAreaPullback.MoveToEnterLocation");
+		if (IsRunningPullback && PlayerEntity?.Id == handle.Id)
+		{
+			PullbackMoveHandle = pullbackMoveHandle;
+		}
 	}
 
 	private void CheckTryExitClimbState(EntityHandle handle)
@@ -248,20 +254,20 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 
 	private void TeleportToEnterLocation()
 	{
-		if (!SceneTeamModel.Instance.IsAllDid())
+		if (!SceneTeamModel.Instance.IsAllNormalRoleDid())
 		{
 			if (IsRunningPullback)
 			{
 				OnFinishPullback();
 			}
-			Log.Instance.Info((ELogModule)57, (ELogAuthor)43, "在未开放区域待太久，开始传送", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)59, (ELogAuthor)43, "在未开放区域待太久，开始传送", default(ReadOnlySpan<(string, object)>));
 			RequestUnOpenedAreaPullback();
 		}
 	}
 
 	private void RequestUnOpenedAreaPullback()
 	{
-		Net.Instance.Call((ERequestMessageId)17532, (IMessage)(object)UnOpenedAreaPullbackRequest.Create(), (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29247, (IMessage)(object)UnOpenedAreaPullbackRequest.Create(), (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -272,25 +278,45 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 			UnOpenedAreaPullbackResponse val = (UnOpenedAreaPullbackResponse)msg;
 			if ((int)val.ErrorCode != 300196 && (int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)23277);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)24386);
 			}
 		}), 0);
 	}
 
-	private void RegainActivity(EntityHandle entityHandle)
+	private void RegainActivity(EntityHandle? entityHandle)
 	{
-		CharacterMoveComponent component = ((Entity)entityHandle.Entity).GetComponent<CharacterMoveComponent>();
-		component.StopMove(isStop: false, "UnopenedAreaPullback.OnChangeRole");
-		component.StopMoveWithCallback(ELevelEventState.Success, "UnopenedAreaPullback.OnChangeRole");
-		CharacterInputComponent component2 = ((Entity)entityHandle.Entity).GetComponent<CharacterInputComponent>();
-		component2.ClearMoveVectorCache();
-		component2.SetActive(value: true);
-		SetPlayerTag(entityHandle, addTag: false);
-		InputDistributeController.Instance.RefreshInputTag();
+		int pullbackMoveHandle = PullbackMoveHandle;
+		PullbackMoveHandle = 0;
+		if (entityHandle != null && entityHandle.Valid)
+		{
+			CharacterMoveComponent component = ((Entity)entityHandle.Entity).GetComponent<CharacterMoveComponent>();
+			if (pullbackMoveHandle != 0 && component != null && component.MoveController.GetCurrentMoveHandleId() == pullbackMoveHandle)
+			{
+				component.StopMoveWithCallback(ELevelEventState.Success, "UnopenedAreaPullback.RegainActivity");
+			}
+			CharacterInputComponent component2 = ((Entity)entityHandle.Entity).GetComponent<CharacterInputComponent>();
+			component2.ClearMoveVectorCache();
+			component2.SetActive(value: true, EDisableInputReason.UnopenedAreaPullback);
+			SetPlayerTag(entityHandle, addTag: false);
+		}
 	}
 
 	private void StopActivity()
 	{
+		WorldEntity entity = PlayerEntity.Entity;
+		CharacterHoverComponent component = ((Entity)entity).GetComponent<CharacterHoverComponent>();
+		CharacterInputComponent component2 = ((Entity)entity).GetComponent<CharacterInputComponent>();
+		if (component != null)
+		{
+			int num = GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲喷射飞行.冲刺状态"];
+			BaseTagComponent component3 = ((Entity)entity).GetComponent<BaseTagComponent>();
+			if (component3 != null && component3.HasTag(num))
+			{
+				((Entity)entity).GetComponent<CharacterBuffComponent>()?.RemoveBuffByTag(num, "未开放区域拉回");
+				ActorComp.SetActorVelocity(Vector.ZeroVectorProxy);
+			}
+			component2.ReleaseVerticalMoveInput();
+		}
 		EventSystem.Instance.Emit(EEventName.ForceReleaseInput, Reason);
 		if (StateComp.DirectionState == ECharDirectionState.AimDirection)
 		{
@@ -300,17 +326,38 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 		{
 			StateComp.SetDirectionState(StateComp.DirectionState);
 		}
-		if (SkillComp != null && SkillComp.CurrentSkill != null)
+		bool flag = SkillComp?.CurrentSkill != null;
+		if (flag)
 		{
 			SkillComp.EndOwnerAndFollowSkills();
-			ResetCharacterState(0, 0);
 		}
+		if (component == null)
+		{
+			goto IL_0114;
+		}
+		if (!flag)
+		{
+			CharacterJetFlightComponent component4 = ((Entity)entity).GetComponent<CharacterJetFlightComponent>();
+			if (component4 == null || !component4.IsOwnMode())
+			{
+				goto IL_0114;
+			}
+		}
+		component.TryEnterHoverState("UnopenedAreaPullback.StopActivity");
+		goto IL_011f;
+		IL_011f:
 		ActorComp.ClearInput();
-		CharacterInputComponent component = ((Entity)PlayerEntity.Entity).GetComponent<CharacterInputComponent>();
-		component.ClearMoveVectorCache();
-		component.SetActive(value: false);
+		component2.ClearMoveVectorCache();
+		component2.SetActive(value: false, EDisableInputReason.UnopenedAreaPullback);
 		SetPlayerTag(PlayerEntity, addTag: true);
 		InputDistributeController.Instance.RefreshInputTag();
+		return;
+		IL_0114:
+		if (flag)
+		{
+			ResetCharacterState(0, 0);
+		}
+		goto IL_011f;
 	}
 
 	private void UpdateEntityInfo(EntityHandle? entityHandle = null)
@@ -384,14 +431,14 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 		{
 			if (TeleportTimer != null && TimerSystem.Instance.Has(TeleportTimer))
 			{
-				Log.Instance.Info((ELogModule)57, (ELogAuthor)43, "移除定时器传送", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)59, (ELogAuthor)43, "移除定时器传送", default(ReadOnlySpan<(string, object)>));
 				TimerSystem.Instance.Remove(TeleportTimer);
 			}
 			TeleportTimer = null;
 		}
 		else if (TeleportTimer == null)
 		{
-			Log.Instance.Info((ELogModule)57, (ELogAuthor)43, "开启定时器传送", new ReadOnlySpan<(string, object)>(("Time", (object)20000L)));
+			Log.Instance.Info((ELogModule)59, (ELogAuthor)43, "开启定时器传送", new ReadOnlySpan<(string, object)>(("Time", (object)20000L)));
 			TeleportTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 			{
 				TeleportToEnterLocation();
@@ -410,13 +457,13 @@ public class UnopenedAreaPullback : IUnopenedAreaHandler
 		{
 			if (!TeleportTimer.IsPause())
 			{
-				Log.Instance.Info((ELogModule)57, (ELogAuthor)40, "暂停传送定时器", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "暂停传送定时器", default(ReadOnlySpan<(string, object)>));
 				TeleportTimer.Pause();
 			}
 		}
 		else if (TeleportTimer.IsPause())
 		{
-			Log.Instance.Info((ELogModule)57, (ELogAuthor)40, "恢复传送定时器", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)59, (ELogAuthor)40, "恢复传送定时器", default(ReadOnlySpan<(string, object)>));
 			TeleportTimer.Resume();
 		}
 	}

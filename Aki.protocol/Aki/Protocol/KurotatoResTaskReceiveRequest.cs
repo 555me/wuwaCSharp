@@ -13,9 +13,9 @@ public sealed class KurotatoResTaskReceiveRequest : IMessage<KurotatoResTaskRece
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdsFieldNumber = 10;
+	public const int TaskIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class KurotatoResTaskReceiveRequest : IMessage<KurotatoResTaskRece
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80 && num != 82)
+			if (num != 96 && num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

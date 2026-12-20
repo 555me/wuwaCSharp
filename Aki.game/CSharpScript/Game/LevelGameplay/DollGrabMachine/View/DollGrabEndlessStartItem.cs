@@ -11,7 +11,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.LevelGamePlay.DollGrabMachine.View;
 
-public class DollGrabEndlessStartItem : UiPanelBase, IGridProxy<IGrabItemData>
+public class DollGrabEndlessStartItem : UiPanelBase, IGridProxy<IGrabItemData>, IGridProxy
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
@@ -97,7 +97,7 @@ public class DollGrabEndlessStartItem : UiPanelBase, IGridProxy<IGrabItemData>
 		}
 	}
 
-	public IScrollViewDelegate<IGridProxy<IGrabItemData>, IGrabItemData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

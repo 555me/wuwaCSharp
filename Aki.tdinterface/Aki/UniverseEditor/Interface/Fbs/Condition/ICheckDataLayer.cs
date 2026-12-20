@@ -34,11 +34,6 @@ public struct ICheckDataLayer : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckDataLayer GetRootAsICheckDataLayer(ByteBuffer _bb)
 	{
 		return GetRootAsICheckDataLayer(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckDataLayer : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckDataLayer> CreateICheckDataLayer(FlatBufferBuilder builder, int DataLayerId = 0, bool IsLoad = false)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDataLayerId(builder, DataLayerId);
-		AddIsLoad(builder, IsLoad);
-		return EndICheckDataLayer(builder);
-	}
-
-	public static void StartICheckDataLayer(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddDataLayerId(FlatBufferBuilder builder, int dataLayerId)
-	{
-		builder.AddInt(0, dataLayerId, 0);
-	}
-
-	public static void AddIsLoad(FlatBufferBuilder builder, bool isLoad)
-	{
-		builder.AddBool(1, isLoad, false);
-	}
-
-	public static Offset<ICheckDataLayer> EndICheckDataLayer(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckDataLayer>(builder.EndTable());
-	}
-
-	public ICheckDataLayerT UnPack()
-	{
-		ICheckDataLayerT checkDataLayerT = new ICheckDataLayerT();
-		UnPackTo(checkDataLayerT);
-		return checkDataLayerT;
-	}
-
-	public void UnPackTo(ICheckDataLayerT _o)
-	{
-		_o.DataLayerId = DataLayerId;
-		_o.IsLoad = IsLoad;
-	}
-
-	public static Offset<ICheckDataLayer> Pack(FlatBufferBuilder builder, ICheckDataLayerT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckDataLayer(builder, _o.DataLayerId, _o.IsLoad);
 	}
 }

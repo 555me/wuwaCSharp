@@ -120,30 +120,32 @@ public class ItemDeliverController : UiControllerBase
 
 		public GeneralContext content;
 
+		public ItemDeliverExtraParam extraParam;
+
 		public ItemDeliverController _003C_003E4__this;
 
 		private Awaiter<bool> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-			//IL_020a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fb: Invalid comparison between Unknown and I4
-			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0203: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0208: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0101: Invalid comparison between Unknown and I4
+			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ItemDeliverController itemDeliverController = _003C_003E4__this;
 			bool result;
@@ -155,7 +157,7 @@ public class ItemDeliverController : UiControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0219;
+					goto IL_021f;
 				}
 				if (items == null || items.Count <= 0)
 				{
@@ -166,7 +168,7 @@ public class ItemDeliverController : UiControllerBase
 					if (!UiManager.Instance.IsViewOpen(EUiViewName.ItemDeliverView))
 					{
 						InventoryModel instance = InventoryModel.Instance;
-						DeliverData deliverData = new DeliverData(npcName, titleTextId, descriptionTextId, content);
+						DeliverData deliverData = new DeliverData(npcName, titleTextId, descriptionTextId, content, extraParam);
 						List<IHandInItem>.Enumerator enumerator = items.GetEnumerator();
 						try
 						{
@@ -246,12 +248,12 @@ public class ItemDeliverController : UiControllerBase
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenItemDeliverViewByHandInItem_003Ed__3>(ref val, ref this);
 							return;
 						}
-						goto IL_0219;
+						goto IL_021f;
 					}
 					result = false;
 				}
 				goto end_IL_000e;
-				IL_0219:
+				IL_021f:
 				result = val.GetResult();
 				end_IL_000e:;
 			}
@@ -297,7 +299,7 @@ public class ItemDeliverController : UiControllerBase
 		}
 		if (!(context is GeneralLogicTreeContext generalLogicTreeContext))
 		{
-			Log.Instance.Warn((ELogModule)52, (ELogAuthor)64, "ItemDeliverController::HandInItemRequest context is " + context.GetType().Name + ", not GeneralLogicTreeContext", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)54, (ELogAuthor)64, "ItemDeliverController::HandInItemRequest context is " + context.GetType().Name + ", not GeneralLogicTreeContext", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int? behaviorTreeOwnerId = GeneralLogicTreeModel.Instance.GetBehaviorTreeOwnerId(generalLogicTreeContext.TreeIncId);
@@ -306,7 +308,7 @@ public class ItemDeliverController : UiControllerBase
 		val.TreeIncId = generalLogicTreeContext.TreeIncId;
 		val.NodeId = generalLogicTreeContext.NodeId;
 		val.HandInItem.AddRange((IEnumerable<PbHandInItem>)handInItem);
-		Net.Instance.Call((ERequestMessageId)21324, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21354, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -319,7 +321,7 @@ public class ItemDeliverController : UiControllerBase
 			}
 			else if ((int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, (EResponseMessageId)21737);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, (EResponseMessageId)16887);
 				onResponseCallback?.Invoke(obj: false);
 			}
 			else
@@ -340,7 +342,7 @@ public class ItemDeliverController : UiControllerBase
 		request.Count = 1;
 		request.ItemId = itemConfigId;
 		request.Count = itemCount;
-		Net.Instance.Call((ERequestMessageId)15211, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15964, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -353,7 +355,7 @@ public class ItemDeliverController : UiControllerBase
 			}
 			else if ((int)val.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrCode, (EResponseMessageId)21049);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrCode, (EResponseMessageId)25131);
 				onResponseCallback?.Invoke(obj: false);
 			}
 			else
@@ -379,11 +381,11 @@ public class ItemDeliverController : UiControllerBase
 	}
 
 	[AsyncStateMachine(typeof(_003COpenItemDeliverViewByHandInItem_003Ed__3))]
-	public UniTask<bool> OpenItemDeliverViewByHandInItem(List<IHandInItem> items, string npcName, string? titleTextId = null, string? descriptionTextId = null, GeneralContext? content = null)
+	public UniTask<bool> OpenItemDeliverViewByHandInItem(List<IHandInItem> items, string npcName, string? titleTextId = null, string? descriptionTextId = null, GeneralContext? content = null, ItemDeliverExtraParam? extraParam = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		_003COpenItemDeliverViewByHandInItem_003Ed__3 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
@@ -392,29 +394,30 @@ public class ItemDeliverController : UiControllerBase
 		obj.titleTextId = titleTextId;
 		obj.descriptionTextId = descriptionTextId;
 		obj.content = content;
+		obj.extraParam = extraParam;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003COpenItemDeliverViewByHandInItem_003Ed__3>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	public void OpenItemDeliverViewByHandInGroup(IHandInGroup handInGroup, string npcName, string? titleTextId = null, string? descriptionTextId = null, GeneralContext? content = null)
+	public void OpenItemDeliverViewByHandInGroup(IHandInGroup handInGroup, string npcName, string? titleTextId = null, string? descriptionTextId = null, GeneralContext? content = null, ItemDeliverExtraParam? extraParam = null)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Invalid comparison between Unknown and I4
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Invalid comparison between Unknown and I4
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
 		if (handInGroup == null || UiManager.Instance.IsViewOpen(EUiViewName.ItemDeliverView))
 		{
 			return;
 		}
 		InventoryModel instance = InventoryModel.Instance;
-		DeliverData deliverData = new DeliverData(npcName, titleTextId, descriptionTextId, content);
+		DeliverData deliverData = new DeliverData(npcName, titleTextId, descriptionTextId, content, extraParam);
 		EHandInItemType handInType = ((IHandInItem)handInGroup).HandInType;
 		List<int> itemIds = ((IHandInItem)handInGroup).ItemIds;
 		int count = ((IHandInItem)handInGroup).Count;

@@ -1131,7 +1131,7 @@ public class HonamiStoryRoleEquipItem : UiPanelBase
 		ref(string, object) reference = ref buffer[1];
 		value = val.Value;
 		reference = ("formationId", value.FightFormationId);
-		instance2.Info((ELogModule)284, (ELogAuthor)79, "OnRoleItemClicked 编队配置信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)287, (ELogAuthor)79, "OnRoleItemClicked 编队配置信息", (ReadOnlySpan<(string, object)>)buffer);
 		FightFormation value2 = val3.Value;
 		int[] array = value2.TrialRole();
 		value2 = val3.Value;

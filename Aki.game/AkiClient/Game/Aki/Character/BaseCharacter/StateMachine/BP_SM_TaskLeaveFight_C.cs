@@ -1,4 +1,6 @@
 using System;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using UnrealEngine;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -10,6 +12,13 @@ namespace AkiClient.Game.Aki.Character.BaseCharacter.StateMachine;
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
 public class BP_SM_TaskLeaveFight_C : UASMTask, IUnrealUObject, IUnrealObject
 {
+	[StructLayout(LayoutKind.Explicit, Size = 1)]
+	protected ref struct __CanUseInAnimStateMachine_FunctionParams
+	{
+		[FieldOffset(0)]
+		public bool __Result;
+	}
+
 	public const string __ObjectPath = "/Game/Aki/Character/BaseCharacter/StateMachine/BP_SM_TaskLeaveFight.BP_SM_TaskLeaveFight_C";
 
 	private static nint _ClassPtr;
@@ -21,6 +30,8 @@ public class BP_SM_TaskLeaveFight_C : UASMTask, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_脱战瞬移时间;
 
 	internal static int __PropertyOffset_是否使用最后一个巡逻点;
+
+	private static nint __CanUseInAnimStateMachine_NativeFunctionPtr;
 
 	public unsafe int 最大停止时间超过时长直接传送
 	{
@@ -84,6 +95,26 @@ public class BP_SM_TaskLeaveFight_C : UASMTask, IUnrealUObject, IUnrealObject
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	[SkipLocalsInit]
+	public unsafe override bool CanUseInAnimStateMachine()
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__CanUseInAnimStateMachine_FunctionParams* ptr = (__CanUseInAnimStateMachine_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__CanUseInAnimStateMachine_NativeFunctionPtr), (void*)ptr, 1);
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __CanUseInAnimStateMachine_NativeFunctionPtr, (void*)ptr);
+		return ptr->__Result;
+	}
+
+	[SkipLocalsInit]
+	protected unsafe override bool CanUseInAnimStateMachine_Implementation()
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__CanUseInAnimStateMachine_FunctionParams* ptr = (__CanUseInAnimStateMachine_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__CanUseInAnimStateMachine_NativeFunctionPtr), (void*)ptr, 1);
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __CanUseInAnimStateMachine_NativeFunctionPtr, (void*)ptr);
+		return ptr->__Result;
 	}
 
 	protected BP_SM_TaskLeaveFight_C(nint NativeObjectPtr)

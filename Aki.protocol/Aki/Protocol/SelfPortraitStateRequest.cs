@@ -11,7 +11,7 @@ public sealed class SelfPortraitStateRequest : IMessage<SelfPortraitStateRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StateFieldNumber = 13;
+	public const int StateFieldNumber = 8;
 
 	private SelfPortraitOpState state_;
 
@@ -126,7 +126,7 @@ public sealed class SelfPortraitStateRequest : IMessage<SelfPortraitStateRequest
 	{
 		if (State != SelfPortraitOpState.SelfPortraitEnter)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)State);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SelfPortraitStateRequest : IMessage<SelfPortraitStateRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

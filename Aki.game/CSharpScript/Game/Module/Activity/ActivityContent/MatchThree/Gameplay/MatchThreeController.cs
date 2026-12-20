@@ -63,7 +63,7 @@ public class MatchThreeController : ControllerBase
 				buffer[1] = ("HasRetryContext", _003CretryContext_003E5__3 != null);
 				buffer[2] = ("HasPresenter", _003Cpresenter_003E5__4 != null);
 				buffer[3] = ("ContextMatched", matchThreeController.Context == _003CsettledContext_003E5__2);
-				instance.Error((ELogModule)346, (ELogAuthor)118, "[CompleteRetryAfterWinAsync] 重新挑战失败：关闭弹窗后上下文不完整", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)118, "[CompleteRetryAfterWinAsync] 重新挑战失败：关闭弹窗后上下文不完整", (ReadOnlySpan<(string, object)>)buffer);
 				goto end_IL_000e;
 				IL_0134:
 				bool result;
@@ -91,12 +91,12 @@ public class MatchThreeController : ControllerBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)346, (ELogAuthor)118, "[CompleteRetryAfterWinAsync] 重新挑战原地重置异常", ex, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.ErrorWithStack((ELogModule)349, (ELogAuthor)118, "[CompleteRetryAfterWinAsync] 重新挑战原地重置异常", ex, default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				}
 				if (!result)
 				{
-					Log.Instance.Error((ELogModule)346, (ELogAuthor)118, "[CompleteRetryAfterWinAsync] 重新挑战失败：原地重置未完成", new ReadOnlySpan<(string, object)>(("LevelId", (object)_003CsettledContext_003E5__2.LevelId)));
+					Log.Instance.Error((ELogModule)349, (ELogAuthor)118, "[CompleteRetryAfterWinAsync] 重新挑战失败：原地重置未完成", new ReadOnlySpan<(string, object)>(("LevelId", (object)_003CsettledContext_003E5__2.LevelId)));
 				}
 				else if (matchThreeController.CurrentPresenter == _003Cpresenter_003E5__4 && matchThreeController.SettlementContext == _003CsettledContext_003E5__2 && matchThreeController.Context == _003CsettledContext_003E5__2)
 				{
@@ -219,7 +219,7 @@ public class MatchThreeController : ControllerBase
 				buffer[0] = ("HasSettlementContext", _003CsettledContext_003E5__2 != null);
 				buffer[1] = ("HasSettlementSignal", settlementCompletionSource != null);
 				buffer[2] = ("HasPresenter", _003Cpresenter_003E5__3 != null);
-				instance.Error((ELogModule)346, (ELogAuthor)118, "[PrepareRetryAfterWinAsync] 重新挑战准备失败：结算上下文不完整", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)118, "[PrepareRetryAfterWinAsync] 重新挑战准备失败：结算上下文不完整", (ReadOnlySpan<(string, object)>)buffer);
 				result = false;
 				goto end_IL_000e;
 				IL_030f:
@@ -243,7 +243,7 @@ public class MatchThreeController : ControllerBase
 					}
 					goto IL_030f;
 				}
-				Log.Instance.Error((ELogModule)346, (ELogAuthor)118, "[PrepareRetryAfterWinAsync] 重新挑战准备失败：本局结算未成功", new ReadOnlySpan<(string, object)>(("LevelId", (object)_003CsettledContext_003E5__2.LevelId)));
+				Log.Instance.Error((ELogModule)349, (ELogAuthor)118, "[PrepareRetryAfterWinAsync] 重新挑战准备失败：本局结算未成功", new ReadOnlySpan<(string, object)>(("LevelId", (object)_003CsettledContext_003E5__2.LevelId)));
 				result = false;
 				goto end_IL_000e;
 				IL_020b:
@@ -259,7 +259,7 @@ public class MatchThreeController : ControllerBase
 				buffer2[0] = ("LevelId", _003CsettledContext_003E5__2.LevelId);
 				buffer2[1] = ("RoleId", _003CsettledContext_003E5__2.RoleId);
 				buffer2[2] = ("TraceIdChanged", result2 != _003CsettledContext_003E5__2.TraceId);
-				instance2.Error((ELogModule)346, (ELogAuthor)118, "[PrepareRetryAfterWinAsync] 重新挑战申请新 TraceId 失败或 TraceId 未变化", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)349, (ELogAuthor)118, "[PrepareRetryAfterWinAsync] 重新挑战申请新 TraceId 失败或 TraceId 未变化", (ReadOnlySpan<(string, object)>)buffer2);
 				result = false;
 				end_IL_000e:;
 			}

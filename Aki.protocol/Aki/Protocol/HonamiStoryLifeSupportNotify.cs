@@ -11,7 +11,7 @@ public sealed class HonamiStoryLifeSupportNotify : IMessage<HonamiStoryLifeSuppo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
@@ -158,7 +158,7 @@ public sealed class HonamiStoryLifeSupportNotify : IMessage<HonamiStoryLifeSuppo
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class HonamiStoryLifeSupportNotify : IMessage<HonamiStoryLifeSuppo
 			case 24u:
 				LifeSupportLevel = input.ReadInt32();
 				break;
-			case 88u:
+			case 40u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

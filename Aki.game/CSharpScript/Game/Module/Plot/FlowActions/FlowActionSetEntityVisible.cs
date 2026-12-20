@@ -42,7 +42,7 @@ public class FlowActionSetEntityVisible : FlowActionServerAction
 				buffer[0] = ("pbDataId", entityId);
 				buffer[1] = ("flow", Context.FormatId);
 				buffer[2] = ("id", ActionInfo.ActionId);
-				instance.Warn((ELogModule)112, (ELogAuthor)27, "剧情中显隐实体过远，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)115, (ELogAuthor)27, "剧情中显隐实体过远，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 				flag = true;
 			}
 		}

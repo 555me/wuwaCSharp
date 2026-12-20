@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Camera;
-using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Ui;
-using CSharpScript.Game.World.Controller;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
@@ -56,11 +54,11 @@ public class EavesdropMark : UiPanelBase
 	[StaticVariableRuleIgnore]
 	private static readonly FName HeadName = new FName("Bip001Head");
 
-	private readonly AActor? TrackingActor;
-
 	private readonly int? TrackingEntityId;
 
 	private readonly BaseTagComponent? TargetTagComp;
+
+	private readonly CharacterActorComponent? ActorComp;
 
 	private USkeletalMeshComponent? MeshComp;
 
@@ -82,22 +80,21 @@ public class EavesdropMark : UiPanelBase
 
 	private float ShowDist = -1f;
 
-	public EavesdropMark(AActor trackActor, int entityId)
-	{
-		if (GlobalData.World != null)
-		{
-			TrackingActor = trackActor;
-			TrackingEntityId = entityId;
-			Entity val = EntitySystem.Instance.Get(entityId);
-			if (val != null)
-			{
-				TargetTagComp = val.GetComponent<BaseTagComponent>();
-				TargetTagComp.AddTagAddOrRemoveListener(NormalTag, OnChangeToNormal);
-				TargetTagComp.AddTagAddOrRemoveListener(StartTakingTag, OnStartTaking);
-				TargetTagComp.AddTagAddOrRemoveListener(EndTag, OnGameplayEnd);
-			}
-		}
-	}
+	private bool IsStarted;
+
+	private bool PendingFound;
+
+	private bool PendingEnd;
+
+	private readonly Action<int>? EndFinishedCallback;
+
+	private bool GameplayVisible = true;
+
+	private bool InShowDistance;
+
+	private readonly Vector TargetLocationCache = Vector.Create();
+
+	private readonly Vector PlayerLocationCache = Vector.Create();
 
 	protected override void OnRegisterComponent()
 	{
@@ -118,16 +115,14 @@ public class EavesdropMark : UiPanelBase
 
 	protected override void OnStart()
 	{
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
 		NormalItem = GetItem(0);
 		DistText = GetText(1);
 		TakingItem = GetItem(2);
 		FoundItem = GetItem(3);
 		LevelSequencePlayer = new LevelSequencePlayer(RootItem);
-		LevelSequencePlayer?.BindSequenceCloseEvent(SequenceFinishEvent);
+		LevelSequencePlayer.BindSequenceCloseEvent(SequenceFinishEvent);
 		UUIItem? normalItem = NormalItem;
 		if (normalItem != null)
 		{
@@ -145,43 +140,49 @@ public class EavesdropMark : UiPanelBase
 		}
 		LevelSequencePlayer.PlaySequencePurely("Eavesdrop_Start");
 		SeqState = ESeqState.Normal;
-		UActorComponent componentByClass = TrackingActor.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(USkeletalMeshComponent.StaticClass()));
-		MeshComp = (USkeletalMeshComponent?)(object)((componentByClass is USkeletalMeshComponent) ? componentByClass : null);
+		IsStarted = true;
+		MeshComp = ActorComp.SkeletalMesh;
 		double? num = UpdateDistText();
 		UpdateRotation();
 		UpdateLocation();
-		if (num.HasValue && SneakController.Instance.IsSneaking)
-		{
-			if ((double)ShowDist < num && !GetActive())
-			{
-				SetActive(visibility: true);
-			}
-			else if ((double)ShowDist >= num && GetActive())
-			{
-				SetActive(visibility: false);
-			}
-		}
+		InShowDistance = num.HasValue && num <= (double)ShowDist;
+		RefreshVisible();
 		UUIItem? rootItem = RootItem;
 		FVector val = Vector.Create(0.5, 0.5, 0.5).ToUeVectorOld();
 		rootItem.SetUIRelativeScale3D(ref val);
+		if (PendingFound)
+		{
+			PendingFound = false;
+			PlayFoundSeq();
+		}
+		else if (PendingEnd)
+		{
+			PendingEnd = false;
+			PlayEndSeq();
+		}
 	}
 
 	public void Update()
 	{
-		double? num = UpdateDistText();
-		UpdateRotation();
-		UpdateLocation();
-		if (num.HasValue && SneakController.Instance.IsSneaking)
+		CharacterActorComponent? actorComp = ActorComp;
+		if (actorComp != null && ((EntityComponent)actorComp).Valid)
 		{
-			if ((double)ShowDist < num && GetActive())
+			BaseTagComponent? targetTagComp = TargetTagComp;
+			if (targetTagComp != null && ((EntityComponent)targetTagComp).Valid)
 			{
-				SetActive(visibility: false);
-			}
-			else if ((double)ShowDist >= num && !GetActive())
-			{
-				SetActive(visibility: true);
+				USkeletalMeshComponent? meshComp = MeshComp;
+				if (meshComp != null && ((UnrealObject)meshComp).IsValid())
+				{
+					double? num = UpdateDistText();
+					UpdateRotation();
+					UpdateLocation();
+					InShowDistance = num.HasValue && num <= (double)ShowDist;
+					RefreshVisible();
+					return;
+				}
 			}
 		}
+		SetActive(visibility: false);
 	}
 
 	private void UpdateRotation()
@@ -209,19 +210,20 @@ public class EavesdropMark : UiPanelBase
 
 	private double? UpdateDistText()
 	{
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		Vector val = Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
-		AActor? trackingActor = TrackingActor;
-		Nullable val2 = ((trackingActor != null) ? new Nullable(trackingActor.D_K2_GetActorLocation()) : ((Nullable)null));
-		if (val != null && val2.HasValue)
+		Vector val2 = ActorComp?.ActorLocationProxy;
+		if (val != null && val2 != null)
 		{
-			Vector val3 = Vector.Create((IVector)(object)val2).SubtractionEqual(Vector.Create((IVector)(object)val));
+			TargetLocationCache.DeepCopy(val2);
+			PlayerLocationCache.DeepCopy(val);
+			TargetLocationCache.SubtractionEqual(PlayerLocationCache);
+			double num = TargetLocationCache.Size();
 			UUIText? distText = DistText;
 			if (distText != null)
 			{
-				distText.SetText(Math.Round(val3.Size() / 100.0) + " 米", true);
+				distText.SetText(Math.Round(num / 100.0) + " 米", true);
 			}
-			return val3.Size();
+			return num;
 		}
 		UUIText? distText2 = DistText;
 		if (distText2 != null)
@@ -244,6 +246,24 @@ public class EavesdropMark : UiPanelBase
 		val.Z += 150.0;
 		FVector uIRelativeLocation = UKismetMathLibrary.Conv_VectorDoubleToVector(val);
 		RootItem.SetUIRelativeLocation(uIRelativeLocation);
+	}
+
+	public EavesdropMark(int entityId, Action<int> endFinishedCallback)
+	{
+		if (GlobalData.World != null)
+		{
+			TrackingEntityId = entityId;
+			EndFinishedCallback = endFinishedCallback;
+			Entity val = EntitySystem.Instance.Get(entityId);
+			if (val != null)
+			{
+				TargetTagComp = val.GetComponent<BaseTagComponent>();
+				ActorComp = val.GetComponent<CharacterActorComponent>();
+				TargetTagComp.AddTagAddOrRemoveListener(NormalTag, OnChangeToNormal);
+				TargetTagComp.AddTagAddOrRemoveListener(StartTakingTag, OnStartTaking);
+				TargetTagComp.AddTagAddOrRemoveListener(EndTag, OnGameplayEnd);
+			}
+		}
 	}
 
 	private void OnChangeToNormal(int tagId, bool tagExist)
@@ -272,7 +292,12 @@ public class EavesdropMark : UiPanelBase
 
 	public void PlayFoundSeq()
 	{
-		if (SeqState != ESeqState.Found)
+		if (!IsStarted)
+		{
+			PendingFound = true;
+			PendingEnd = false;
+		}
+		else if (SeqState != ESeqState.Found)
 		{
 			if (SeqState == ESeqState.Normal)
 			{
@@ -303,7 +328,12 @@ public class EavesdropMark : UiPanelBase
 
 	public void PlayEndSeq()
 	{
-		if (SeqState != ESeqState.None)
+		if (!IsStarted)
+		{
+			PendingEnd = true;
+			PendingFound = false;
+		}
+		else if (SeqState != ESeqState.None)
 		{
 			if (SeqState == ESeqState.Taking)
 			{
@@ -356,7 +386,7 @@ public class EavesdropMark : UiPanelBase
 					normalItem.SetUIActive(false);
 				}
 			}
-			else if (sequenceName == "Talk_Close")
+			else
 			{
 				UUIItem? takingItem = TakingItem;
 				if (takingItem != null)
@@ -397,7 +427,7 @@ public class EavesdropMark : UiPanelBase
 				break;
 			}
 			case ESeqState.None:
-				EventSystem.Instance.Emit(EEventName.RemoveEavesdropMark, TrackingEntityId.Value);
+				EndFinishedCallback(TrackingEntityId.Value);
 				break;
 			}
 			break;
@@ -412,25 +442,31 @@ public class EavesdropMark : UiPanelBase
 		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
 		UniTaskExtensions.Forget(CreateThenShowByResourceIdAsync("UiItem_Eavesdrop", parent));
 		ShowDist = showDist;
-		SetActive(SneakController.Instance.IsSneaking);
-		EventSystem.Instance.Add(EEventName.SneakStart, (Action)OnSneakStart);
-		EventSystem.Instance.Add(EEventName.SneakEnd, (Action)OnSneakEnd);
 	}
 
-	private void OnSneakStart()
+	public void SetGameplayVisible(bool visible)
 	{
-		SetActive(visibility: true);
+		GameplayVisible = visible;
+		RefreshVisible();
 	}
 
-	private void OnSneakEnd()
+	private void RefreshVisible()
 	{
-		SetActive(visibility: false);
+		SetActive(GameplayVisible && InShowDistance);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
-		EventSystem.Instance.Remove(EEventName.SneakStart, (Action)OnSneakStart);
-		EventSystem.Instance.Remove(EEventName.SneakEnd, (Action)OnSneakEnd);
+		IsStarted = false;
+		PendingFound = false;
+		PendingEnd = false;
+		TargetTagComp?.RemoveTagAddOrRemoveListener(NormalTag, OnChangeToNormal);
+		TargetTagComp?.RemoveTagAddOrRemoveListener(StartTakingTag, OnStartTaking);
+		TargetTagComp?.RemoveTagAddOrRemoveListener(EndTag, OnGameplayEnd);
+	}
+
+	protected override void OnEnd()
+	{
 	}
 
 	static EavesdropMark()

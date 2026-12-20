@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,69 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(496, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 496)]
 public class UKuroRhythmGameJudgement : UObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsDisableRecordUpLoad_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 272)]
-	protected ref struct __Initialize_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte InGameConfig;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetScorePerfect_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetScoreMiss_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetScoreGreat_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetScoreGood_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetScoreBad_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetRemainUpgradeRatingCount_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetHoldingNoteIndex_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroRhythmGame.KuroRhythmGameJudgement";
 
 	private static nint _ClassPtr;
@@ -103,24 +39,6 @@ public class UKuroRhythmGameJudgement : UObject, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_OnHoldNoteInputReleased;
 
 	private FOnHoldNoteInputReleased? _OnHoldNoteInputReleased;
-
-	private static nint __IsDisableRecordUpLoad_NativeFunctionPtr;
-
-	private static nint __Initialize_NativeFunctionPtr;
-
-	private static nint __GetScorePerfect_NativeFunctionPtr;
-
-	private static nint __GetScoreMiss_NativeFunctionPtr;
-
-	private static nint __GetScoreGreat_NativeFunctionPtr;
-
-	private static nint __GetScoreGood_NativeFunctionPtr;
-
-	private static nint __GetScoreBad_NativeFunctionPtr;
-
-	private static nint __GetRemainUpgradeRatingCount_NativeFunctionPtr;
-
-	private static nint __GetHoldingNoteIndex_NativeFunctionPtr;
 
 	public FOnTunnelFlickSwitch OnTunnelFlickSwitch
 	{
@@ -215,89 +133,77 @@ public class UKuroRhythmGameJudgement : UObject, IUnrealUObject, IUnrealObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsDisableRecordUpLoad()
+	public bool IsDisableRecordUpLoad()
 	{
-		__IsDisableRecordUpLoad_FunctionParams* ptr = (__IsDisableRecordUpLoad_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsDisableRecordUpLoad_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsDisableRecordUpLoad_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsDisableRecordUpLoad_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void Initialize(in FKuroRhythmGameConfig? InGameConfig)
+	public void Initialize(in FKuroRhythmGameConfig? InGameConfig)
 	{
-		__Initialize_FunctionParams* ptr = (__Initialize_FunctionParams*)(((long)stackalloc byte[287] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__Initialize_NativeFunctionPtr, ptr);
-		if (InGameConfig != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FKuroRhythmGameConfig.StaticStruct(), (nint)(&ptr->InGameConfig), InGameConfig.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __Initialize_NativeFunctionPtr, ptr);
+		__Initialize_Internal(NativePtr, (InGameConfig ?? new FKuroRhythmGameConfig()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetScorePerfect()
+	public int GetScorePerfect()
 	{
-		__GetScorePerfect_FunctionParams* ptr = (__GetScorePerfect_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetScorePerfect_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetScorePerfect_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetScorePerfect_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetScoreMiss()
+	public int GetScoreMiss()
 	{
-		__GetScoreMiss_FunctionParams* ptr = (__GetScoreMiss_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetScoreMiss_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetScoreMiss_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetScoreMiss_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetScoreGreat()
+	public int GetScoreGreat()
 	{
-		__GetScoreGreat_FunctionParams* ptr = (__GetScoreGreat_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetScoreGreat_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetScoreGreat_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetScoreGreat_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetScoreGood()
+	public int GetScoreGood()
 	{
-		__GetScoreGood_FunctionParams* ptr = (__GetScoreGood_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetScoreGood_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetScoreGood_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetScoreGood_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetScoreBad()
+	public int GetScoreBad()
 	{
-		__GetScoreBad_FunctionParams* ptr = (__GetScoreBad_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetScoreBad_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetScoreBad_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetScoreBad_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetRemainUpgradeRatingCount()
+	public int GetRemainUpgradeRatingCount()
 	{
-		__GetRemainUpgradeRatingCount_FunctionParams* ptr = (__GetRemainUpgradeRatingCount_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetRemainUpgradeRatingCount_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetRemainUpgradeRatingCount_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetRemainUpgradeRatingCount_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetHoldingNoteIndex()
+	public int GetHoldingNoteIndex()
 	{
-		__GetHoldingNoteIndex_FunctionParams* ptr = (__GetHoldingNoteIndex_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetHoldingNoteIndex_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetHoldingNoteIndex_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetHoldingNoteIndex_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsDisableRecordUpLoad_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __Initialize_Internal(nint @this, nint InGameConfig);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetScorePerfect_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetScoreMiss_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetScoreGreat_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetScoreGood_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetScoreBad_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetRemainUpgradeRatingCount_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetHoldingNoteIndex_Internal(nint @this);
 
 	static UKuroRhythmGameJudgement()
 	{

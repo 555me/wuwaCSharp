@@ -36,6 +36,10 @@ public class RouletteDefine : IStaticVariableResetter
 			{
 				ERouletteType.Motor,
 				(RouletteType)3
+			},
+			{
+				ERouletteType.Mecha,
+				(RouletteType)4
 			}
 		};
 	}

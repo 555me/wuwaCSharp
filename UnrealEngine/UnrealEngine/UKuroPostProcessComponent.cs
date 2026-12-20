@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroPostProcessComponent")]
-[UnrealStructLayout(8544, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 8544)]
+[UnrealStructLayout(9824, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 9824)]
 public class UKuroPostProcessComponent : UPostProcessComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroRenderingRuntimeBPPlugin.KuroPostProcessComponent";

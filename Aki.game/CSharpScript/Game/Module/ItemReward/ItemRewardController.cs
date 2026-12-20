@@ -38,12 +38,12 @@ public class ItemRewardController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18089, (Action<IMessage, CallbackStatus>)OnMsgItemObtainNotify);
+		Net.Instance.Register((ENotifyMessageId)19875, (Action<IMessage, CallbackStatus>)OnMsgItemObtainNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18089);
+		Net.Instance.UnRegister((ENotifyMessageId)19875);
 	}
 
 	protected override void OnAddEvents()
@@ -200,7 +200,7 @@ public class ItemRewardController : UiControllerBase
 				Log instance = Log.Instance;
 				value = val.Value;
 				(string, object) reference = ("rewardViewConfig", value.Id);
-				instance.Info((ELogModule)61, (ELogAuthor)5, "[ItemRewardController]当掉落协议通知时,配置上不触发后续处理", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Info((ELogModule)63, (ELogAuthor)5, "[ItemRewardController]当掉落协议通知时,配置上不触发后续处理", new ReadOnlySpan<(string, object)>(in reference));
 				return;
 			}
 		}
@@ -255,7 +255,7 @@ public class ItemRewardController : UiControllerBase
 			ItemRewardRoleDevelopStateTagUtil.FillRewardRoleDevelopStateTagType(list);
 		}
 		ItemRewardModel instance2 = ItemRewardModel.Instance;
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)38, "[ItemRewardController]当掉落协议通知时", new ReadOnlySpan<(string, object)>(("reasonId", (object)reason)));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)38, "[ItemRewardController]当掉落协议通知时", new ReadOnlySpan<(string, object)>(("reasonId", (object)reason)));
 		if (instance2.CurrentReasonId != reason)
 		{
 			instance2.ClearCurrentRewardData();
@@ -384,8 +384,8 @@ public class ItemRewardController : UiControllerBase
 
 	public void OnItemObtainNotify(ItemObtainNotify notify, Action<bool?>? callback)
 	{
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
 		RepeatedField<RewardItemPackage> rewardItemPackages = notify.RewardItemPackages;
 		if (rewardItemPackages.Count <= 0 || TryShowConsoleExtraPayGiftPreview(notify.Reason, () =>
 		{
@@ -399,32 +399,33 @@ public class ItemRewardController : UiControllerBase
 		List<RewardItemData> list3 = new List<RewardItemData>();
 		List<RewardItemData> list4 = new List<RewardItemData>();
 		List<RewardItemData> list5 = new List<RewardItemData>();
-		List<RewardItemPackage> list6 = new List<RewardItemPackage>();
+		List<RewardItemData> list6 = new List<RewardItemData>();
+		List<RewardItemPackage> list7 = new List<RewardItemPackage>();
 		int num = 0;
-		foreach (RewardItemPackage item6 in rewardItemPackages)
+		foreach (RewardItemPackage item7 in rewardItemPackages)
 		{
-			switch (InventoryConfig.Instance.GetItemDataTypeByConfigId(item6.RewardItem.Id))
+			switch (InventoryConfig.Instance.GetItemDataTypeByConfigId(item7.RewardItem.Id))
 			{
 			case InventoryDefine.EItemDataType.RoleItem:
-				list6.Add(item6);
+				list7.Add(item7);
 				break;
 			case InventoryDefine.EItemDataType.RoleSkinItem:
 			{
-				RewardItemData item2 = new RewardItemData(item6.RewardItem.Id, item6.RewardItem.Count, item6.RewardItem.IncrId);
+				RewardItemData item2 = new RewardItemData(item7.RewardItem.Id, item7.RewardItem.Count, item7.RewardItem.IncrId);
 				list2.Add(item2);
 				break;
 			}
 			case InventoryDefine.EItemDataType.FlySkinItem:
 			{
-				RewardItemData item5 = new RewardItemData(item6.RewardItem.Id, item6.RewardItem.Count, item6.RewardItem.IncrId);
-				FlySkinConfig value = ConfigFlySkinConfigById.GetConfig(item6.RewardItem.Id, true).Value;
+				RewardItemData item6 = new RewardItemData(item7.RewardItem.Id, item7.RewardItem.Count, item7.RewardItem.IncrId);
+				FlySkinConfig value = ConfigFlySkinConfigById.GetConfig(item7.RewardItem.Id, true).Value;
 				if (value.IsSpecialViewAfterObtain)
 				{
-					list3.Add(item5);
+					list3.Add(item6);
 				}
 				else
 				{
-					list.Add(item5);
+					list.Add(item6);
 				}
 				break;
 			}
@@ -433,24 +434,33 @@ public class ItemRewardController : UiControllerBase
 			case InventoryDefine.EItemDataType.MotorDecorationItem:
 			case InventoryDefine.EItemDataType.MotorSkinItem:
 			{
-				RewardItemData item4 = new RewardItemData(item6.RewardItem.Id, item6.RewardItem.Count, item6.RewardItem.IncrId);
-				list4.Add(item4);
-				list.Add(item4);
+				RewardItemData item5 = new RewardItemData(item7.RewardItem.Id, item7.RewardItem.Count, item7.RewardItem.IncrId);
+				list4.Add(item5);
+				list.Add(item5);
 				break;
 			}
 			case InventoryDefine.EItemDataType.OrnamentItem:
 			{
-				RewardItemData item3 = new RewardItemData(item6.RewardItem.Id, item6.RewardItem.Count, item6.RewardItem.IncrId);
-				list5.Add(item3);
+				RewardItemData item4 = new RewardItemData(item7.RewardItem.Id, item7.RewardItem.Count, item7.RewardItem.IncrId);
+				list5.Add(item4);
+				list.Add(item4);
+				break;
+			}
+			case InventoryDefine.EItemDataType.MechaPartItem:
+			case InventoryDefine.EItemDataType.MechaDyeColorItem:
+			case InventoryDefine.EItemDataType.MechaChromaItem:
+			{
+				RewardItemData item3 = new RewardItemData(item7.RewardItem.Id, item7.RewardItem.Count, item7.RewardItem.IncrId);
+				list6.Add(item3);
 				list.Add(item3);
 				break;
 			}
 			default:
 			{
-				RewardItemData item = new RewardItemData(item6.RewardItem.Id, item6.RewardItem.Count, item6.RewardItem.IncrId);
-				if (item6.RewardItem.Id == SoarStrengthItemId)
+				RewardItemData item = new RewardItemData(item7.RewardItem.Id, item7.RewardItem.Count, item7.RewardItem.IncrId);
+				if (item7.RewardItem.Id == SoarStrengthItemId)
 				{
-					num += item6.RewardItem.Count;
+					num += item7.RewardItem.Count;
 				}
 				list.Add(item);
 				break;
@@ -459,11 +469,11 @@ public class ItemRewardController : UiControllerBase
 		}
 		int reason = notify.Reason;
 		ApplyDailyActivityLivenessUnionExpSplitForDisplay(reason, null, list);
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)38, "[ItemRewardController]当服务端通知奖励获得时", new ReadOnlySpan<(string, object)>(("reasonId", (object)reason)));
-		DispatchPackagedReward(reason, list, list6, list2, list3, list4, list5, num, callback, notify);
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)38, "[ItemRewardController]当服务端通知奖励获得时", new ReadOnlySpan<(string, object)>(("reasonId", (object)reason)));
+		DispatchPackagedReward(reason, list, list7, list2, list3, list4, list5, list6, num, callback, notify);
 	}
 
-	public void DispatchPackagedReward(int reasonId, List<RewardItemData> rewardItemDataList, List<RewardItemPackage> characterItemList, List<RewardItemData> obtainSkinItemDataList, List<RewardItemData> obtainFlySkinItemDataList, List<RewardItemData> obtainMotorItemDataList, List<RewardItemData> obtainOrnamentItemDataList, int soarStrengthItemCount, Action<bool?>? callback = null, ItemObtainNotify? originNotify = null)
+	public void DispatchPackagedReward(int reasonId, List<RewardItemData> rewardItemDataList, List<RewardItemPackage> characterItemList, List<RewardItemData> obtainSkinItemDataList, List<RewardItemData> obtainFlySkinItemDataList, List<RewardItemData> obtainMotorItemDataList, List<RewardItemData> obtainOrnamentItemDataList, List<RewardItemData> obtainMechaItemDataList, int soarStrengthItemCount, Action<bool?>? callback = null, ItemObtainNotify? originNotify = null)
 	{
 		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
@@ -549,7 +559,7 @@ public class ItemRewardController : UiControllerBase
 				OpenMotorItemRewardView(rewardViewId, rewardItemDataList, obtainMotorItemDataList);
 				return;
 			}
-			if (characterItemList.Count == 0 && obtainSkinItemDataList.Count == 0 && obtainFlySkinItemDataList.Count == 0 && obtainOrnamentItemDataList.Count == 0)
+			if (characterItemList.Count == 0 && obtainSkinItemDataList.Count == 0 && obtainFlySkinItemDataList.Count == 0 && obtainOrnamentItemDataList.Count == 0 && obtainMechaItemDataList.Count == 0)
 			{
 				OpenObtainItemNormalRewardView(reasonId, rewardViewId, rewardItemDataList, () =>
 				{
@@ -583,6 +593,14 @@ public class ItemRewardController : UiControllerBase
 				});
 				return;
 			}
+			if (obtainMechaItemDataList.Count > 0 && reasonId == 8001)
+			{
+				if (!OpenMechaItemRewardView(rewardViewId, rewardItemDataList, obtainMechaItemDataList, onCloseCallback))
+				{
+					OpenObtainItemNormalRewardView(reasonId, rewardViewId, rewardItemDataList, onCloseCallback);
+				}
+				return;
+			}
 			OpenObtainItemNormalRewardView(reasonId, rewardViewId, rewardItemDataList, () =>
 			{
 				foreach (RewardItemPackage characterItem2 in characterItemList)
@@ -608,8 +626,16 @@ public class ItemRewardController : UiControllerBase
 			AddItemList(rewardItemDataList);
 			if (callback != null)
 			{
-				Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "OnItemObtainNotify err", new ReadOnlySpan<(string, object)>(("notify", (object)originNotify)));
+				Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "OnItemObtainNotify err", new ReadOnlySpan<(string, object)>(("notify", (object)originNotify)));
 			}
+		}
+		void onCloseCallback()
+		{
+			foreach (RewardItemPackage characterItem3 in characterItemList)
+			{
+				GachaController.Instance.CommonShowRoleResult(characterItem3, skipOpenAnime: true, hideExtraReward: false);
+			}
+			callback?.Invoke(null);
 		}
 	}
 
@@ -647,6 +673,31 @@ public class ItemRewardController : UiControllerBase
 		}
 	}
 
+	public bool OpenMechaItemRewardView(int configId, List<RewardItemData> rewardItemDataList, List<RewardItemData> obtainMechaItemDataList, Action? onCloseCallback = null)
+	{
+		MechaSkinBuyDetailView mechaSkinBuyDetailView = UiManager.Instance.GetViewByName(EUiViewName.MechaSkinBuyDetailView) as MechaSkinBuyDetailView;
+		if (obtainMechaItemDataList.Count == 0 || !FunctionModel.Instance.IsOpen(EFunctionType.MechaDevelop) || mechaSkinBuyDetailView == null || !mechaSkinBuyDetailView.TryGetRewardMechaModelId(obtainMechaItemDataList, out var modelId))
+		{
+			return false;
+		}
+		RewardData<ICommonRewardInfo> rewardData = ItemRewardModel.Instance.RefreshCommonRewardDataFromConfig(configId, EUiViewName.CommonRewardView, rewardItemDataList, onCloseCallback, "MotorBike_Shop_CloseButton", "OrnamentShop_text_01", null, goDiyCallback, tipsCanSkip: false);
+		if (rewardData == null)
+		{
+			return false;
+		}
+		Open(rewardData);
+		return true;
+		void goDiyCallback()
+		{
+			if (GameModeModel.Instance.WorldDone && FunctionModel.Instance.IsOpen(EFunctionType.MechaDevelop) && MechaSystemModel.Instance.GetDiyData().IsModelOwned(modelId))
+			{
+				MechaRootViewModel mechaRootViewModel = new MechaRootViewModel();
+				mechaRootViewModel.Init(modelId, EUiTabViewName.MechaDiyTabView);
+				UiManager.Instance.OpenView(EUiViewName.MechaRootView, mechaRootViewModel);
+			}
+		}
+	}
+
 	public void OpenQuestRewardView(int configId, List<RewardItemData>? rewardItemDataList = null, Action? onCloseCallback = null)
 	{
 		RewardData<ICommonRewardInfo> rewardData = ItemRewardModel.Instance.RefreshCommonRewardDataFromConfig(configId, EUiViewName.QuestRewardView, rewardItemDataList, onCloseCallback);
@@ -671,7 +722,7 @@ public class ItemRewardController : UiControllerBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("DefaultConfigId");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)28, "[ConsoleExtraPayGift] DefaultConfigId missing, fallback to normal flow", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)28, "[ConsoleExtraPayGift] DefaultConfigId missing, fallback to normal flow", default(ReadOnlySpan<(string, object)>));
 			instance.ClearPreviewPayGiftEntries();
 			return false;
 		}

@@ -4,6 +4,7 @@ using Aki.Config;
 using Aki.Protocol;
 using Aki.Protocol.Debug;
 using Aki.TDConfigMgr.Component;
+using CSharpScript.Core.Net;
 using CSharpScript.Game.World.Define;
 using Google.Protobuf;
 using UnrealEngine;
@@ -36,25 +37,25 @@ public class AoiController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)19141, (Action<IMessage, CallbackStatus>)LeaveAoiNotify);
-		Net.Instance.Register((ENotifyMessageId)17978, (Action<IMessage, CallbackStatus>)RemoveEntityAoiNotify);
-		Net.Instance.Register((ENotifyMessageId)17622, (Action<IMessage, CallbackStatus>)PlayerAoiRangeNotify);
-		Net.Instance.Register((ENotifyMessageId)20302, (Action<IMessage, CallbackStatus>)EntityAddNotify);
-		Net.Instance.Register((ENotifyMessageId)17927, (Action<IMessage, CallbackStatus>)EntityRemoveNotify);
-		Net.Instance.Register((ENotifyMessageId)23572, (Action<IMessage, CallbackStatus>)GmVoxelInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)26170, (Action<IMessage, CallbackStatus>)VoxelBoxNotify);
+		Net.Instance.Register((ENotifyMessageId)29063, (Action<IMessage, CallbackStatus>)LeaveAoiNotify);
+		Net.Instance.Register((ENotifyMessageId)29559, (Action<IMessage, CallbackStatus>)RemoveEntityAoiNotify);
+		Net.Instance.Register((ENotifyMessageId)15587, (Action<IMessage, CallbackStatus>)PlayerAoiRangeNotify);
+		Net.Instance.Register((ENotifyMessageId)23299, (Action<IMessage, CallbackStatus>)EntityAddNotify);
+		Net.Instance.Register((ENotifyMessageId)26467, (Action<IMessage, CallbackStatus>)EntityRemoveNotify);
+		Net.Instance.Register((ENotifyMessageId)15858, (Action<IMessage, CallbackStatus>)GmVoxelInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)29873, (Action<IMessage, CallbackStatus>)VoxelBoxNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19141);
-		Net.Instance.UnRegister((ENotifyMessageId)17978);
-		Net.Instance.UnRegister((ENotifyMessageId)17622);
-		Net.Instance.UnRegister((ENotifyMessageId)20302);
-		Net.Instance.UnRegister((ENotifyMessageId)17927);
-		Net.Instance.UnRegister((ENotifyMessageId)23572);
-		Net.Instance.UnRegister((ENotifyMessageId)26170);
+		Net.Instance.UnRegister((ENotifyMessageId)29063);
+		Net.Instance.UnRegister((ENotifyMessageId)29559);
+		Net.Instance.UnRegister((ENotifyMessageId)15587);
+		Net.Instance.UnRegister((ENotifyMessageId)23299);
+		Net.Instance.UnRegister((ENotifyMessageId)26467);
+		Net.Instance.UnRegister((ENotifyMessageId)15858);
+		Net.Instance.UnRegister((ENotifyMessageId)29873);
 		return true;
 	}
 
@@ -134,7 +135,7 @@ public class AoiController : ControllerBase
 		}
 		if (CreatureModel.Instance.RemovePreCreature(id))
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[AoiController.AddEntityPb]更新先行创建实体的信息。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)id)));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[AoiController.AddEntityPb]更新先行创建实体的信息。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)id)));
 			((Entity)CreatureModel.Instance.GetEntity(id).Entity).GetComponent<CreatureDataComponent>().SetPbDataByProtocol(val);
 			return;
 		}
@@ -164,32 +165,6 @@ public class AoiController : ControllerBase
 		else
 		{
 			CreatureController.Instance.LoadEntityAsync(entityHandle);
-		}
-	}
-
-	private void EntityRemoveNotify(IMessage? msg, CallbackStatus? status)
-	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		foreach (EntityRemoveInfo removeInfo in ((EntityRemoveNotify)msg).RemoveInfos)
-		{
-			long entityId = removeInfo.EntityId;
-			EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
-			if (entity != null && entity.Valid)
-			{
-				CreatureDataComponent component = ((Entity)entity.Entity).GetComponent<CreatureDataComponent>();
-				if (component.IsClientEntity)
-				{
-					ClientEntityInfo clientEntityInfo = CreatureModel.Instance.GetClientEntityInfo(component.GetPbDataId());
-					if (clientEntityInfo != null)
-					{
-						clientEntityInfo.RemoveFlag(EClientEntityFlag.ServerEntity);
-						CreatureController.Instance.TryRemoveClientEntity(component.GetPbDataId(), "[ClientEntity] EntityRemoveNotify");
-						continue;
-					}
-				}
-			}
-			CreatureController.Instance.RemoveEntity(entityId, "EntityRemoveNotify", removeInfo.Type);
 		}
 	}
 
@@ -345,6 +320,98 @@ public class AoiController : ControllerBase
 		foreach (string item in value2.MonsterSizeTagIter())
 		{
 			component2.AddTag(GameplayTagUtils.GetTagIdByName(item));
+		}
+	}
+
+	private void EntityRemoveNotify(IMessage? msg, CallbackStatus? status)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Expected Obj, but got Unknown
+		EntityRemoveNotify val = (EntityRemoveNotify)msg;
+		int callbackCount = status.CallbackCount;
+		status.IsFinished = callbackCount + 1 >= val.RemoveInfos.Count;
+		if (callbackCount < val.RemoveInfos.Count)
+		{
+			ProcessRemoveEntity(val, callbackCount);
+		}
+	}
+
+	private static void ProcessRemoveEntity(EntityRemoveNotify data, int index)
+	{
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		EntityRemoveInfo val = data.RemoveInfos[index];
+		long entityId = val.EntityId;
+		EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
+		if (entity != null && entity.Valid)
+		{
+			CreatureDataComponent component = ((Entity)entity.Entity).GetComponent<CreatureDataComponent>();
+			if (component.IsClientEntity)
+			{
+				ClientEntityInfo clientEntityInfo = CreatureModel.Instance.GetClientEntityInfo(component.GetPbDataId());
+				if (clientEntityInfo != null)
+				{
+					clientEntityInfo.RemoveFlag(EClientEntityFlag.ServerEntity);
+					CreatureController.Instance.TryRemoveClientEntity(component.GetPbDataId(), "[ClientEntity] EntityRemoveNotify");
+					return;
+				}
+			}
+		}
+		CreatureController.Instance.RemoveEntity(entityId, "EntityRemoveNotify", val.Type);
+	}
+
+	public NetOnceBudgetClass QueryNextBudgetClass()
+	{
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		try
+		{
+			OnceCallbackInfo val = default;
+			if (!Net.Instance.PeekNextRunnableCallback(ref val))
+			{
+				return (NetOnceBudgetClass)2;
+			}
+			if (val.MessageId != 23299 && val.MessageId != 26467)
+			{
+				if (val.MessageId == 18089)
+				{
+					IMessage message = val.Message;
+					EntityActiveResponse val2 = (EntityActiveResponse)(object)((message is EntityActiveResponse) ? message : null);
+					if (val2 != null && (int)val2.ErrorCode == 0)
+					{
+						goto IL_0054;
+					}
+				}
+				if (val.MessageId == 28797)
+				{
+					IMessage message2 = val.Message;
+					ApplySceneClientEntityIncIdResponse val3 = (ApplySceneClientEntityIncIdResponse)(object)((message2 is ApplySceneClientEntityIncIdResponse) ? message2 : null);
+					if (val3 != null && (int)val3.ErrorCode == 0)
+					{
+						return (NetOnceBudgetClass)4;
+					}
+				}
+				return (NetOnceBudgetClass)0;
+			}
+			goto IL_0054;
+			IL_0054:
+			return (NetOnceBudgetClass)1;
+		}
+		catch (Exception item)
+		{
+			Log.Instance.Error((ELogModule)18, (ELogAuthor)37, "[OnceTask]分类查询失败", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
+			return (NetOnceBudgetClass)3;
 		}
 	}
 

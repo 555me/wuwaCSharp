@@ -34,11 +34,6 @@ public struct IFixSpeed : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFixSpeed GetRootAsIFixSpeed(ByteBuffer _bb)
 	{
 		return GetRootAsIFixSpeed(_bb, default);
@@ -60,60 +55,5 @@ public struct IFixSpeed : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFixSpeed> CreateIFixSpeed(FlatBufferBuilder builder, EConveyorBeltMoveType Type = EConveyorBeltMoveType.FixSpeed, int Speed = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSpeed(builder, Speed);
-		AddType(builder, Type);
-		return EndIFixSpeed(builder);
-	}
-
-	public static void StartIFixSpeed(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EConveyorBeltMoveType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSpeed(FlatBufferBuilder builder, int speed)
-	{
-		builder.AddInt(1, speed, 0);
-	}
-
-	public static Offset<IFixSpeed> EndIFixSpeed(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFixSpeed>(builder.EndTable());
-	}
-
-	public IFixSpeedT UnPack()
-	{
-		IFixSpeedT fixSpeedT = new IFixSpeedT();
-		UnPackTo(fixSpeedT);
-		return fixSpeedT;
-	}
-
-	public void UnPackTo(IFixSpeedT _o)
-	{
-		_o.Type = Type;
-		_o.Speed = Speed;
-	}
-
-	public static Offset<IFixSpeed> Pack(FlatBufferBuilder builder, IFixSpeedT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFixSpeed(builder, _o.Type, _o.Speed);
 	}
 }

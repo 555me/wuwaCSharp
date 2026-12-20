@@ -28,7 +28,7 @@ public class GuessJokerPlotActionRunner
 		EGuessJokerPlotTiming timing = action.Timing;
 		if (CurrentAction != null && CurrentAction.CanHardCut && action.CanHardCut)
 		{
-			Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, $"猜鬼牌剧情 - PlotActionRunner.PushPlotAction.硬切：打断当前plot {CurrentAction.PlotId}，执行新plot {action.PlotId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, $"猜鬼牌剧情 - PlotActionRunner.PushPlotAction.硬切：打断当前plot {CurrentAction.PlotId}，执行新plot {action.PlotId}", default(ReadOnlySpan<(string, object)>));
 			InterruptCurrentAction();
 			CurrentAction = action;
 			CurrentAction.Start();

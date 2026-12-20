@@ -34,11 +34,6 @@ public struct IPerfectDodgeCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPerfectDodgeCondition GetRootAsIPerfectDodgeCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIPerfectDodgeCondition(_bb, default);
@@ -80,78 +75,5 @@ public struct IPerfectDodgeCondition : IFlatbufferObject
 	public IOnlinePlayerConditionTargetParticipator OnlinePlayerConditionTargetOptionAsIOnlinePlayerConditionTargetParticipator()
 	{
 		return this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value;
-	}
-
-	public static Offset<IPerfectDodgeCondition> CreateIPerfectDodgeCondition(FlatBufferBuilder builder, EBattleConditionType Type = EBattleConditionType.BattleTag, TOnlinePlayerConditionTarget OnlinePlayerConditionTargetOption_type = TOnlinePlayerConditionTarget.NONE, int OnlinePlayerConditionTargetOptionOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddOnlinePlayerConditionTargetOption(builder, OnlinePlayerConditionTargetOptionOffset);
-		AddOnlinePlayerConditionTargetOptionType(builder, OnlinePlayerConditionTargetOption_type);
-		AddType(builder, Type);
-		return EndIPerfectDodgeCondition(builder);
-	}
-
-	public static void StartIPerfectDodgeCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBattleConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOptionType(FlatBufferBuilder builder, TOnlinePlayerConditionTarget onlinePlayerConditionTargetOptionType)
-	{
-		builder.AddByte(1, (byte)onlinePlayerConditionTargetOptionType, (byte)0);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOption(FlatBufferBuilder builder, int onlinePlayerConditionTargetOptionOffset)
-	{
-		builder.AddOffset(2, onlinePlayerConditionTargetOptionOffset, 0);
-	}
-
-	public static Offset<IPerfectDodgeCondition> EndIPerfectDodgeCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPerfectDodgeCondition>(builder.EndTable());
-	}
-
-	public IPerfectDodgeConditionT UnPack()
-	{
-		IPerfectDodgeConditionT perfectDodgeConditionT = new IPerfectDodgeConditionT();
-		UnPackTo(perfectDodgeConditionT);
-		return perfectDodgeConditionT;
-	}
-
-	public void UnPackTo(IPerfectDodgeConditionT _o)
-	{
-		_o.Type = Type;
-		_o.OnlinePlayerConditionTargetOption = new TOnlinePlayerConditionTargetUnion();
-		_o.OnlinePlayerConditionTargetOption.Type = OnlinePlayerConditionTargetOptionType;
-		switch (OnlinePlayerConditionTargetOptionType)
-		{
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetHost:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().Value.UnPack() : null);
-			break;
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetParticipator:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IPerfectDodgeCondition> Pack(FlatBufferBuilder builder, IPerfectDodgeConditionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TOnlinePlayerConditionTarget onlinePlayerConditionTargetOption_type = ((_o.OnlinePlayerConditionTargetOption != null) ? _o.OnlinePlayerConditionTargetOption.Type : TOnlinePlayerConditionTarget.NONE);
-		int onlinePlayerConditionTargetOptionOffset = ((_o.OnlinePlayerConditionTargetOption != null) ? TOnlinePlayerConditionTargetUnion.Pack(builder, _o.OnlinePlayerConditionTargetOption) : 0);
-		return CreateIPerfectDodgeCondition(builder, _o.Type, onlinePlayerConditionTargetOption_type, onlinePlayerConditionTargetOptionOffset);
 	}
 }

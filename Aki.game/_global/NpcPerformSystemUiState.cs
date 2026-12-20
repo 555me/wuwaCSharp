@@ -362,7 +362,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("EntityId", ((StateBase<EntityHandle, ENpcPerformState>)(object)this).Owner.Id);
 		buffer[1] = ("ViewName", UiViewName);
-		instance.Info((ELogModule)186, (ELogAuthor)37, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的动作 EnterMontage", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)189, (ELogAuthor)37, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的动作 EnterMontage", (ReadOnlySpan<(string, object)>)buffer);
 		bool? isLoop = (((int)NpcUiInteractType == 2 || (int)NpcUiInteractType == 3) ? ((bool?)null) : new bool?(false));
 		PlayMontage(new IPlayMontageParam
 		{
@@ -410,7 +410,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			buffer[0] = ("EntityId", ((StateBase<EntityHandle, ENpcPerformState>)(object)this).Owner.Id);
 			buffer[1] = ("ViewName", UiViewName);
 			buffer[2] = ("FlowId", ShopParams.EnterFlow.FlowId);
-			instance.Info((ELogModule)186, (ELogAuthor)37, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的D级剧情 EnterFlow", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)37, "[NpcPerformSystemUiState]当打开界面时,播放进入界面的D级剧情 EnterFlow", (ReadOnlySpan<(string, object)>)buffer);
 			StartFlow(ShopParams.EnterFlow, UiViewName.Value, canBeAbandoned: false);
 		}
 	}
@@ -578,7 +578,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		PlotModel instance = PlotModel.Instance;
 		if (instance.IsInPlot && instance.PlotConfig.PlotLevel == EPlotLevel.LevelD)
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[NpcPerformSystemUiState]当前正在播放D级剧情，不会再播放购买成功的D级剧情", new ReadOnlySpan<(string, object)>(("EntityId", (object)((StateBase<EntityHandle, ENpcPerformState>)(object)this).Owner.Id)));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[NpcPerformSystemUiState]当前正在播放D级剧情，不会再播放购买成功的D级剧情", new ReadOnlySpan<(string, object)>(("EntityId", (object)((StateBase<EntityHandle, ENpcPerformState>)(object)this).Owner.Id)));
 			return;
 		}
 		double worldTime = Time.Instance.WorldTime;
@@ -589,7 +589,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			buffer[0] = ("worldTime", worldTime);
 			buffer[1] = ("CanPlayBuySuccessTimeStamp", CanPlayBuySuccessTimeStamp);
 			buffer[2] = ("BuySuccessNpcDialogueTimeInterval", BuySuccessNpcDialogueTimeInterval);
-			instance2.Info((ELogModule)186, (ELogAuthor)37, "[NpcPerformSystemUiState]处于冷却间隔中，无法再次播放购买成功D级剧情", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)189, (ELogAuthor)37, "[NpcPerformSystemUiState]处于冷却间隔中，无法再次播放购买成功D级剧情", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -600,7 +600,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			buffer2[1] = ("worldTime", worldTime);
 			buffer2[2] = ("BuySuccessNpcDialogueTimeInterval", BuySuccessNpcDialogueTimeInterval);
 			buffer2[3] = ("CanPlayBuySuccessTimeStamp", CanPlayBuySuccessTimeStamp);
-			instance3.Info((ELogModule)186, (ELogAuthor)37, "[NpcPerformSystemUiState]当购买成功时播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)189, (ELogAuthor)37, "[NpcPerformSystemUiState]当购买成功时播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer2);
 			StartFlow(ShopParams?.ShopSuccessFlow, UiViewName.Value, canBeAbandoned: true);
 			PlayBuySuccessMontage();
 		}
@@ -705,7 +705,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 				num = ((deliverSuccessFlow != null) ? new int?(deliverSuccessFlow.FlowId) : ((int?)null));
 			}
 			reference = ("FlowId", num);
-			instance.Info((ELogModule)186, (ELogAuthor)87, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)87, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer);
 			if (ShopParams?.DeliverSuccessFlow != null)
 			{
 				FlowController.Instance.StartFlow(ShopParams.DeliverSuccessFlow.FlowListName, ShopParams.DeliverSuccessFlow.FlowId, ShopParams.DeliverSuccessFlow.StateId, null, 0L);
@@ -770,7 +770,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 				num = ((completeFlow != null) ? new int?(completeFlow.FlowId) : ((int?)null));
 			}
 			reference = ("FlowId", num);
-			instance.Info((ELogModule)186, (ELogAuthor)87, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)87, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer);
 			if (ShopParams?.CompleteFlow != null)
 			{
 				FlowController.Instance.StartFlow(ShopParams.CompleteFlow.FlowListName, ShopParams.CompleteFlow.FlowId, ShopParams.CompleteFlow.StateId, null, 0L);
@@ -835,7 +835,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 				num = ((shopSuccessFlow != null) ? new int?(shopSuccessFlow.FlowId) : ((int?)null));
 			}
 			reference = ("FlowId", num);
-			instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer);
 			StartFlow(ShopParams?.ShopSuccessFlow, UiViewName.Value, canBeAbandoned: true);
 			PlayBuySuccessMontage();
 		}
@@ -861,7 +861,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 				num = ((shopFailedFlow != null) ? new int?(shopFailedFlow.FlowId) : ((int?)null));
 			}
 			reference = ("FlowId", num);
-			instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品失败时,播放提交物品失败剧情 ShopFailedFlow", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品失败时,播放提交物品失败剧情 ShopFailedFlow", (ReadOnlySpan<(string, object)>)buffer);
 			StartFlow(ShopParams?.ShopFailedFlow, UiViewName.Value, canBeAbandoned: true);
 		}
 	}
@@ -883,7 +883,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)NpcUiInteractType != 2 && (int)NpcUiInteractType != 3 && (int)NpcUiInteractType != 5 && (int)NpcUiInteractType != 6 && (int)NpcUiInteractType != 9)
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,Npc类型不是ChengXiaoShanShop或AntiqueShop,播放失败", new ReadOnlySpan<(string, object)>(("NpcUiInteractType", (object)NpcUiInteractType)));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,Npc类型不是ChengXiaoShanShop或AntiqueShop,播放失败", new ReadOnlySpan<(string, object)>(("NpcUiInteractType", (object)NpcUiInteractType)));
 			return;
 		}
 		if (ShopParams == null)
@@ -899,7 +899,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		}
 		if (!NpcSystemUiMontageInfo.IsPathValid(ShopParams.UpgradeSequencePath) || !NpcSystemUiMontageInfo.IsPathValid(ShopParams.StandByMontageInfo?.Path))
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,UpgradeSequencePath为空或者StandByMontagePath为Empty,播放失败", new ReadOnlySpan<(string, object)>(("NpcUiInteractType", (object)NpcUiInteractType)));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,UpgradeSequencePath为空或者StandByMontagePath为Empty,播放失败", new ReadOnlySpan<(string, object)>(("NpcUiInteractType", (object)NpcUiInteractType)));
 			EventSystem.Instance.Emit(EEventName.OnAntiqueShopUpgradeSequencePlayFail);
 			return;
 		}
@@ -911,7 +911,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("NpcUiInteractType", NpcUiInteractType);
 		buffer[1] = ("UpgradeSequencePath", ShopParams.UpgradeSequencePath);
-		instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,开始加载对应Sequence", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,开始加载对应Sequence", (ReadOnlySpan<(string, object)>)buffer);
 		NpcPerformSequence.Load(ShopParams.UpgradeSequencePath, OnLevelUpSequenceLoadCompelete);
 	}
 
@@ -930,7 +930,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ConfigId);
 			buffer[1] = ("Path", ShopParams.UpgradeSequencePath);
-			instance.Error((ELogModule)88, (ELogAuthor)51, "交付道具播放Sequence时Npc已销毁", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)90, (ELogAuthor)51, "交付道具播放Sequence时Npc已销毁", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.OnAntiqueShopUpgradeSequenceFinished);
 			return;
 		}
@@ -939,7 +939,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		buffer2[0] = ("NpcUiInteractType", NpcUiInteractType);
 		buffer2[1] = ("FinishDeliverySequence", ShopParams.UpgradeSequencePath);
 		buffer2[2] = ("ShowNpcWhilePlayingSequence", ShopParams.ShowNpcWhilePlayingSequence);
-		instance2.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,开始播放对应Sequence", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,开始播放对应Sequence", (ReadOnlySpan<(string, object)>)buffer2);
 		if (!ShopParams.ShowNpcWhilePlayingSequence)
 		{
 			SetNpcAndChildDisable();
@@ -962,7 +962,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ConfigId);
 			buffer[1] = ("Path", ShopParams.UpgradeSequencePath);
-			instance.Error((ELogModule)88, (ELogAuthor)51, "交付道具播放Sequence时Npc已销毁", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)90, (ELogAuthor)51, "交付道具播放Sequence时Npc已销毁", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.OnAntiqueShopUpgradeSequenceFinished);
 		}
 		else
@@ -971,7 +971,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("NpcUiInteractType", NpcUiInteractType);
 			buffer2[1] = ("FinishDeliverySequence", ShopParams.UpgradeSequencePath);
-			instance2.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,Sequence播放完成", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品升级成功时,Sequence播放完成", (ReadOnlySpan<(string, object)>)buffer2);
 			PlayMontage(new IPlayMontageParam
 			{
 				MontageAsset = ShopParams.EnterMontageInfo?.Asset,
@@ -1002,7 +1002,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		//IL_0200: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)NpcUiInteractType != 2 && (int)NpcUiInteractType != 3 && (int)NpcUiInteractType != 5 && (int)NpcUiInteractType != 6 && (int)NpcUiInteractType != 9)
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,Npc类型不是ChengXiaoShanShop,播放失败", new ReadOnlySpan<(string, object)>(("NpcUiInteractType", (object)NpcUiInteractType)));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,Npc类型不是ChengXiaoShanShop,播放失败", new ReadOnlySpan<(string, object)>(("NpcUiInteractType", (object)NpcUiInteractType)));
 			return;
 		}
 		if (ShopParams == null)
@@ -1024,7 +1024,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			buffer[0] = ("NpcUiInteractType", NpcUiInteractType);
 			buffer[1] = ("FinishDeliverySequence", text);
 			buffer[2] = ("StandByMontagePath", ShopParams.StandByMontageInfo?.Path);
-			instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,FinishDeliverySequence为空或者StandByMontagePath为Empty,播放失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,FinishDeliverySequence为空或者StandByMontagePath为Empty,播放失败", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.OnAntiqueShopUpgradeSequencePlayFail);
 			return;
 		}
@@ -1037,7 +1037,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		buffer2[0] = ("NpcUiInteractType", NpcUiInteractType);
 		buffer2[1] = ("FinishDeliverySequence", text);
 		buffer2[2] = ("ShowNpcWhilePlayingSequence", ShopParams.ShowNpcWhilePlayingSequence);
-		instance2.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,开始加载对应Sequence", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,开始加载对应Sequence", (ReadOnlySpan<(string, object)>)buffer2);
 		NpcPerformSequence.Load(text, OnLevelMaxSequenceLoadCompelete);
 	}
 
@@ -1059,7 +1059,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ConfigId);
 			buffer[1] = ("Path", item);
-			instance.Error((ELogModule)88, (ELogAuthor)51, "交付道具播放Sequence时Npc已销毁", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)90, (ELogAuthor)51, "交付道具播放Sequence时Npc已销毁", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.OnAntiqueShopUpgradeSequenceFinished);
 			return;
 		}
@@ -1067,7 +1067,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("NpcUiInteractType", NpcUiInteractType);
 		buffer2[1] = ("FinishDeliverySequence", item);
-		instance2.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,开始播放对应Sequence", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,开始播放对应Sequence", (ReadOnlySpan<(string, object)>)buffer2);
 		if (!ShopParams.ShowNpcWhilePlayingSequence)
 		{
 			SetNpcAndChildDisable();
@@ -1094,7 +1094,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", ConfigId);
 			buffer[1] = ("Path", ShopParams.UpgradeSequencePath);
-			instance.Error((ELogModule)88, (ELogAuthor)51, "交付道具播放Sequence时Npc已销毁", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)90, (ELogAuthor)51, "交付道具播放Sequence时Npc已销毁", (ReadOnlySpan<(string, object)>)buffer);
 			EventSystem.Instance.Emit(EEventName.OnAntiqueShopUpgradeSequenceFinished);
 		}
 		else
@@ -1103,7 +1103,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("NpcUiInteractType", NpcUiInteractType);
 			buffer2[1] = ("FinishDeliverySequence", item);
-			instance2.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,Sequence播放完成", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]当提交物品等级升至满级时,Sequence播放完成", (ReadOnlySpan<(string, object)>)buffer2);
 			PlayMontage(new IPlayMontageParam
 			{
 				MontageAsset = ShopParams.EnterMontageInfo?.Asset,
@@ -1315,7 +1315,7 @@ public class NpcPerformSystemUiState(EntityHandle owner, ENpcPerformState state,
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("isAlreadyFirst", isAlreadyFirst);
 		buffer[1] = ("isComplete", isComplete);
-		instance.Info((ELogModule)186, (ELogAuthor)94, "[DollGrabMachineDelivery]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)189, (ELogAuthor)94, "[DollGrabMachineDelivery]当提交物品成功时,播放提交成功剧情 EnterFlow,播放提交成功动作 ShopSuccessMontage", (ReadOnlySpan<(string, object)>)buffer);
 		PlayFlow playFlow = null;
 		NpcSystemUiMontageInfo playMontage = null;
 		if (!isAlreadyFirst & isComplete)

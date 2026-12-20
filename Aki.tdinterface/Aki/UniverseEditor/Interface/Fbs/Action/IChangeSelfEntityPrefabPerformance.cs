@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -35,11 +34,6 @@ public struct IChangeSelfEntityPrefabPerformance : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IChangeSelfEntityPrefabPerformance GetRootAsIChangeSelfEntityPrefabPerformance(ByteBuffer _bb)
 	{
 		return GetRootAsIChangeSelfEntityPrefabPerformance(_bb, default);
@@ -61,78 +55,5 @@ public struct IChangeSelfEntityPrefabPerformance : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetPerformanceTagBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetPerformanceTagArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<IChangeSelfEntityPrefabPerformance> CreateIChangeSelfEntityPrefabPerformance(FlatBufferBuilder builder, EChangeEntityPrefabPerformanceType Type = EChangeEntityPrefabPerformanceType.Target, StringOffset PerformanceTagOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPerformanceTag(builder, PerformanceTagOffset);
-		AddType(builder, Type);
-		return EndIChangeSelfEntityPrefabPerformance(builder);
-	}
-
-	public static void StartIChangeSelfEntityPrefabPerformance(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EChangeEntityPrefabPerformanceType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPerformanceTag(FlatBufferBuilder builder, StringOffset performanceTagOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, performanceTagOffset.Value, 0);
-	}
-
-	public static Offset<IChangeSelfEntityPrefabPerformance> EndIChangeSelfEntityPrefabPerformance(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IChangeSelfEntityPrefabPerformance>(builder.EndTable());
-	}
-
-	public IChangeSelfEntityPrefabPerformanceT UnPack()
-	{
-		IChangeSelfEntityPrefabPerformanceT changeSelfEntityPrefabPerformanceT = new IChangeSelfEntityPrefabPerformanceT();
-		UnPackTo(changeSelfEntityPrefabPerformanceT);
-		return changeSelfEntityPrefabPerformanceT;
-	}
-
-	public void UnPackTo(IChangeSelfEntityPrefabPerformanceT _o)
-	{
-		_o.Type = Type;
-		_o.PerformanceTag = PerformanceTag;
-	}
-
-	public static Offset<IChangeSelfEntityPrefabPerformance> Pack(FlatBufferBuilder builder, IChangeSelfEntityPrefabPerformanceT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset performanceTagOffset = ((_o.PerformanceTag == null) ? default(StringOffset) : builder.CreateString(_o.PerformanceTag));
-		return CreateIChangeSelfEntityPrefabPerformance(builder, _o.Type, performanceTagOffset);
 	}
 }

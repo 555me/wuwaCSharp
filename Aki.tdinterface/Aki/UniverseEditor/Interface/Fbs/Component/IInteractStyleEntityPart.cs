@@ -60,11 +60,6 @@ public struct IInteractStyleEntityPart : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInteractStyleEntityPart GetRootAsIInteractStyleEntityPart(ByteBuffer _bb)
 	{
 		return GetRootAsIInteractStyleEntityPart(_bb, default);
@@ -106,92 +101,5 @@ public struct IInteractStyleEntityPart : IFlatbufferObject
 	public IInteractEntityPartPrefabBind BindAsIInteractEntityPartPrefabBind()
 	{
 		return this.Bind<IInteractEntityPartPrefabBind>().Value;
-	}
-
-	public static Offset<IInteractStyleEntityPart> CreateIInteractStyleEntityPart(FlatBufferBuilder builder, EInteractStyleType Type = EInteractStyleType.Panorama, TInteractEntityPartBind Bind_type = TInteractEntityPartBind.NONE, int BindOffset = 0, float ShowAngle = 0f, float TriggerAngle = 0f)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddTriggerAngle(builder, TriggerAngle);
-		AddShowAngle(builder, ShowAngle);
-		AddBind(builder, BindOffset);
-		AddBindType(builder, Bind_type);
-		AddType(builder, Type);
-		return EndIInteractStyleEntityPart(builder);
-	}
-
-	public static void StartIInteractStyleEntityPart(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInteractStyleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBindType(FlatBufferBuilder builder, TInteractEntityPartBind bindType)
-	{
-		builder.AddByte(1, (byte)bindType, (byte)0);
-	}
-
-	public static void AddBind(FlatBufferBuilder builder, int bindOffset)
-	{
-		builder.AddOffset(2, bindOffset, 0);
-	}
-
-	public static void AddShowAngle(FlatBufferBuilder builder, float showAngle)
-	{
-		builder.AddFloat(3, showAngle, 0.0);
-	}
-
-	public static void AddTriggerAngle(FlatBufferBuilder builder, float triggerAngle)
-	{
-		builder.AddFloat(4, triggerAngle, 0.0);
-	}
-
-	public static Offset<IInteractStyleEntityPart> EndIInteractStyleEntityPart(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInteractStyleEntityPart>(builder.EndTable());
-	}
-
-	public IInteractStyleEntityPartT UnPack()
-	{
-		IInteractStyleEntityPartT interactStyleEntityPartT = new IInteractStyleEntityPartT();
-		UnPackTo(interactStyleEntityPartT);
-		return interactStyleEntityPartT;
-	}
-
-	public void UnPackTo(IInteractStyleEntityPartT _o)
-	{
-		_o.Type = Type;
-		_o.Bind = new TInteractEntityPartBindUnion();
-		_o.Bind.Type = BindType;
-		switch (BindType)
-		{
-		case TInteractEntityPartBind.IInteractEntityPartModelBind:
-			_o.Bind.Value = (this.Bind<IInteractEntityPartModelBind>().HasValue ? this.Bind<IInteractEntityPartModelBind>().Value.UnPack() : null);
-			break;
-		case TInteractEntityPartBind.IInteractEntityPartPrefabBind:
-			_o.Bind.Value = (this.Bind<IInteractEntityPartPrefabBind>().HasValue ? this.Bind<IInteractEntityPartPrefabBind>().Value.UnPack() : null);
-			break;
-		}
-		_o.ShowAngle = ShowAngle;
-		_o.TriggerAngle = TriggerAngle;
-	}
-
-	public static Offset<IInteractStyleEntityPart> Pack(FlatBufferBuilder builder, IInteractStyleEntityPartT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TInteractEntityPartBind bind_type = ((_o.Bind != null) ? _o.Bind.Type : TInteractEntityPartBind.NONE);
-		int bindOffset = ((_o.Bind != null) ? TInteractEntityPartBindUnion.Pack(builder, _o.Bind) : 0);
-		return CreateIInteractStyleEntityPart(builder, _o.Type, bind_type, bindOffset, _o.ShowAngle, _o.TriggerAngle);
 	}
 }

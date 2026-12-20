@@ -11,15 +11,15 @@ public sealed class PhantomBattleCardDurableEmptyNotify : IMessage<PhantomBattle
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardUidFieldNumber = 15;
+	public const int CardUidFieldNumber = 2;
 
 	private int cardUid_;
 
-	public const int DealTypeFieldNumber = 14;
+	public const int DealTypeFieldNumber = 5;
 
 	private PhantomBattleCardDurableDealType dealType_;
 
-	public const int CardHeapSizeFieldNumber = 5;
+	public const int CardHeapSizeFieldNumber = 1;
 
 	private int cardHeapSize_;
 
@@ -180,18 +180,18 @@ public sealed class PhantomBattleCardDurableEmptyNotify : IMessage<PhantomBattle
 	{
 		if (CardHeapSize != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(CardHeapSize);
-		}
-		if (DealType != PhantomBattleCardDurableDealType.BackHeap)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)DealType);
 		}
 		if (CardUid != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(CardUid);
+		}
+		if (DealType != PhantomBattleCardDurableDealType.BackHeap)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)DealType);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PhantomBattleCardDurableEmptyNotify : IMessage<PhantomBattle
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 8u:
 				CardHeapSize = input.ReadInt32();
 				break;
-			case 112u:
-				DealType = (PhantomBattleCardDurableDealType)input.ReadEnum();
-				break;
-			case 120u:
+			case 16u:
 				CardUid = input.ReadInt32();
+				break;
+			case 40u:
+				DealType = (PhantomBattleCardDurableDealType)input.ReadEnum();
 				break;
 			}
 		}

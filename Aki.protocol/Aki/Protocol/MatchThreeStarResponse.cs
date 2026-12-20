@@ -11,7 +11,7 @@ public sealed class MatchThreeStarResponse : IMessage<MatchThreeStarResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
@@ -158,7 +158,7 @@ public sealed class MatchThreeStarResponse : IMessage<MatchThreeStarResponse>, I
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class MatchThreeStarResponse : IMessage<MatchThreeStarResponse>, I
 			case 34u:
 				TraceId = input.ReadString();
 				break;
-			case 80u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

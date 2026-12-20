@@ -76,7 +76,7 @@ public class ChannelModel : ModelBase
 		IsCustomerServiceOpen = false;
 		if (!LoginController.Instance.IsSdkLoginMode())
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)54, "不可使用SDK", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)54, "不可使用SDK", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool ifGlobalSdk = KuroSdkController.Instance.GetIfGlobalSdk();
@@ -88,7 +88,7 @@ public class ChannelModel : ModelBase
 		buffer[0] = ("是否海外", ifGlobalSdk);
 		buffer[1] = ("当前语言码", packageLanguage);
 		buffer[2] = ("当前渠道", num);
-		instance.Info((ELogModule)113, (ELogAuthor)54, "当前包体信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)116, (ELogAuthor)54, "当前包体信息", (ReadOnlySpan<(string, object)>)buffer);
 		FeatureRestrictionTemplate templateForPioneerClient = FeatureRestrictionTemplate.TemplateForPioneerClient;
 		if (Info.Instance.IsMobilePlatform())
 		{
@@ -132,7 +132,7 @@ public class ChannelModel : ModelBase
 			}
 			return a - b;
 		});
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "开启分享渠道id ", new ReadOnlySpan<(string, object)>(("OpenShareChannel", (object)OpenShareChannel)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "开启分享渠道id ", new ReadOnlySpan<(string, object)>(("OpenShareChannel", (object)OpenShareChannel)));
 		foreach (Community config3 in ConfigCommunityAll.GetConfigList((!ifGlobalSdk) ? 1 : 0, true))
 		{
 			Community current2 = config3;
@@ -141,7 +141,7 @@ public class ChannelModel : ModelBase
 				OpenKuroStreetId.Add((EChannelKuroStreet)current2.Id);
 			}
 		}
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "开启库街区id ", new ReadOnlySpan<(string, object)>(("OpenKuroStreetId", (object)OpenKuroStreetId)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "开启库街区id ", new ReadOnlySpan<(string, object)>(("OpenKuroStreetId", (object)OpenKuroStreetId)));
 		foreach (SetAccount config4 in ConfigSetAccountAll.GetConfigList((!ifGlobalSdk) ? 1 : 0, true))
 		{
 			SetAccount current3 = config4;
@@ -150,7 +150,7 @@ public class ChannelModel : ModelBase
 				OpenAccountSetting.Add((EChannelAccountSetting)current3.Id);
 			}
 		}
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "开启账号中心id ", new ReadOnlySpan<(string, object)>(("OpenAccountSetting", (object)OpenAccountSetting)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "开启账号中心id ", new ReadOnlySpan<(string, object)>(("OpenAccountSetting", (object)OpenAccountSetting)));
 		foreach (CustomerService config5 in ConfigCustomerServiceAll.GetConfigList((!ifGlobalSdk) ? 1 : 0, true))
 		{
 			if (CheckLanguage(packageLanguage, config5.ToLanguageEnumerable()) && CheckChannel(num, config5.ToChannelEnumerable()) && CheckPackageId(sdkPackageId, config5.ToPackageIdEnumerable()))
@@ -158,7 +158,7 @@ public class ChannelModel : ModelBase
 				IsCustomerServiceOpen = true;
 			}
 		}
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)10, "客服开启", new ReadOnlySpan<(string, object)>(("state", (object)IsCustomerServiceOpen)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)10, "客服开启", new ReadOnlySpan<(string, object)>(("state", (object)IsCustomerServiceOpen)));
 		EventSystem.Instance.Emit(EEventName.ChannelReset);
 	}
 
@@ -235,7 +235,7 @@ public class ChannelModel : ModelBase
 	public bool CheckCustomerServiceOpen()
 	{
 		TryResetOpenMap();
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)10, "客服是否开启", new ReadOnlySpan<(string, object)>(("IsCustomerServiceOpen", (object)IsCustomerServiceOpen)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)10, "客服是否开启", new ReadOnlySpan<(string, object)>(("IsCustomerServiceOpen", (object)IsCustomerServiceOpen)));
 		return IsCustomerServiceOpen;
 	}
 

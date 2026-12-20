@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct DungeonDetection : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ShowRewardMapCache;
+	private Dictionary<int, int>? ShowRewardMapCache;
 
-	private FrozenDictionary<int, int>? ShowRewardMapCalabashCache;
+	private Dictionary<int, int>? ShowRewardMapCalabashCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -907,7 +906,7 @@ public struct DungeonDetection : IFlatbufferObject
 	{
 		if (ShowRewardMapCache == null)
 		{
-			ShowRewardMapCache = ShowRewardMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ShowRewardMapCache = ShowRewardMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -915,19 +914,7 @@ public struct DungeonDetection : IFlatbufferObject
 	{
 		if (ShowRewardMapCalabashCache == null)
 		{
-			ShowRewardMapCalabashCache = ShowRewardMapCalabashIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ShowRewardMapCalabashCache = ShowRewardMapCalabashIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetShowRewardMapFrozenDict()
-	{
-		EnsureShowRewardMapCacheIfNeeded();
-		return ShowRewardMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetShowRewardMapCalabashFrozenDict()
-	{
-		EnsureShowRewardMapCalabashCacheIfNeeded();
-		return ShowRewardMapCalabashCache;
 	}
 }

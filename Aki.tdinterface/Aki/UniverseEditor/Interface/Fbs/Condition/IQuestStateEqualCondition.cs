@@ -61,11 +61,6 @@ public struct IQuestStateEqualCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestStateEqualCondition GetRootAsIQuestStateEqualCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestStateEqualCondition(_bb, default);
@@ -87,74 +82,5 @@ public struct IQuestStateEqualCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestStateEqualCondition> CreateIQuestStateEqualCondition(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int QuestId = 0, EQuestState State = EQuestState.InActive, ECompare Compare = ECompare.Eq)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddQuestId(builder, QuestId);
-		AddCompare(builder, Compare);
-		AddState(builder, State);
-		AddType(builder, Type);
-		return EndIQuestStateEqualCondition(builder);
-	}
-
-	public static void StartIQuestStateEqualCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddQuestId(FlatBufferBuilder builder, int questId)
-	{
-		builder.AddInt(1, questId, 0);
-	}
-
-	public static void AddState(FlatBufferBuilder builder, EQuestState state)
-	{
-		builder.AddByte(2, (byte)state, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(3, (byte)compare, (byte)0);
-	}
-
-	public static Offset<IQuestStateEqualCondition> EndIQuestStateEqualCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestStateEqualCondition>(builder.EndTable());
-	}
-
-	public IQuestStateEqualConditionT UnPack()
-	{
-		IQuestStateEqualConditionT questStateEqualConditionT = new IQuestStateEqualConditionT();
-		UnPackTo(questStateEqualConditionT);
-		return questStateEqualConditionT;
-	}
-
-	public void UnPackTo(IQuestStateEqualConditionT _o)
-	{
-		_o.Type = Type;
-		_o.QuestId = QuestId;
-		_o.State = State;
-		_o.Compare = Compare;
-	}
-
-	public static Offset<IQuestStateEqualCondition> Pack(FlatBufferBuilder builder, IQuestStateEqualConditionT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestStateEqualCondition(builder, _o.Type, _o.QuestId, _o.State, _o.Compare);
 	}
 }

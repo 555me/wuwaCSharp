@@ -22,12 +22,12 @@ public class ActivityEncircleController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21412, (Action<IMessage, CallbackStatus>)OnEncircleChallengeUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16326, (Action<IMessage, CallbackStatus>)OnEncircleChallengeUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21412);
+		Net.Instance.UnRegister((ENotifyMessageId)16326);
 	}
 
 	protected override string OnGetActivityResource(ActivityBaseData data)
@@ -100,7 +100,7 @@ public class ActivityEncircleController : ActivityControllerBase
 
 	public void SendCompleteRequest(EncircleChallengeCompleteRequest request, Action callback)
 	{
-		Net.Instance.Call((ERequestMessageId)23593, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27940, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -111,7 +111,7 @@ public class ActivityEncircleController : ActivityControllerBase
 			{
 				if ((int)val.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 28305);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20251);
 				}
 				callback();
 			}
@@ -120,7 +120,7 @@ public class ActivityEncircleController : ActivityControllerBase
 
 	public static void SendEnterRequest(EncircleChallengeStartRequest request, Action callback)
 	{
-		Net.Instance.Call((ERequestMessageId)28751, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23864, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -131,7 +131,7 @@ public class ActivityEncircleController : ActivityControllerBase
 			{
 				if ((int)val.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 28305);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20251);
 				}
 				callback();
 			}

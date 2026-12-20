@@ -12,35 +12,35 @@ public sealed class BuffStackCountPush : IMessage<BuffStackCountPush>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleIdFieldNumber = 9;
+	public const int HandleIdFieldNumber = 12;
 
 	private int handleId_;
 
-	public const int NewStackCountFieldNumber = 8;
+	public const int NewStackCountFieldNumber = 2;
 
 	private int newStackCount_;
 
-	public const int IsPrematureRemovalFieldNumber = 2;
+	public const int IsPrematureRemovalFieldNumber = 13;
 
 	private bool isPrematureRemoval_;
 
-	public const int InstigatorIdFieldNumber = 10;
+	public const int InstigatorIdFieldNumber = 11;
 
 	private long instigatorId_;
 
-	public const int NotRefreshDurationFieldNumber = 3;
+	public const int NotRefreshDurationFieldNumber = 10;
 
 	private bool notRefreshDuration_;
 
-	public const int NotRefreshPeriodFieldNumber = 1;
+	public const int NotRefreshPeriodFieldNumber = 6;
 
 	private bool notRefreshPeriod_;
 
-	public const int DurationFieldNumber = 5;
+	public const int DurationFieldNumber = 7;
 
 	private float duration_;
 
-	public const int ReasonFieldNumber = 7;
+	public const int ReasonFieldNumber = 3;
 
 	private string reason_ = "";
 
@@ -314,45 +314,45 @@ public sealed class BuffStackCountPush : IMessage<BuffStackCountPush>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (NotRefreshPeriod)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(NotRefreshPeriod);
-		}
-		if (IsPrematureRemoval)
+		if (NewStackCount != 0)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteBool(IsPrematureRemoval);
-		}
-		if (NotRefreshDuration)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(NotRefreshDuration);
-		}
-		if (Duration != 0f)
-		{
-			output.WriteRawTag((byte)45);
-			output.WriteFloat(Duration);
+			output.WriteInt32(NewStackCount);
 		}
 		if (Reason.Length != 0)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)26);
 			output.WriteString(Reason);
 		}
-		if (NewStackCount != 0)
+		if (NotRefreshPeriod)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(NewStackCount);
+			output.WriteRawTag((byte)48);
+			output.WriteBool(NotRefreshPeriod);
 		}
-		if (HandleId != 0)
+		if (Duration != 0f)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(HandleId);
+			output.WriteRawTag((byte)61);
+			output.WriteFloat(Duration);
+		}
+		if (NotRefreshDuration)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(NotRefreshDuration);
 		}
 		if (InstigatorId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(InstigatorId);
+		}
+		if (HandleId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(HandleId);
+		}
+		if (IsPrematureRemoval)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(IsPrematureRemoval);
 		}
 		if (_unknownFields != null)
 		{
@@ -465,29 +465,29 @@ public sealed class BuffStackCountPush : IMessage<BuffStackCountPush>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				NotRefreshPeriod = input.ReadBool();
-				break;
 			case 16u:
-				IsPrematureRemoval = input.ReadBool();
-				break;
-			case 24u:
-				NotRefreshDuration = input.ReadBool();
-				break;
-			case 45u:
-				Duration = input.ReadFloat();
-				break;
-			case 58u:
-				Reason = input.ReadString();
-				break;
-			case 64u:
 				NewStackCount = input.ReadInt32();
 				break;
-			case 72u:
-				HandleId = input.ReadInt32();
+			case 26u:
+				Reason = input.ReadString();
+				break;
+			case 48u:
+				NotRefreshPeriod = input.ReadBool();
+				break;
+			case 61u:
+				Duration = input.ReadFloat();
 				break;
 			case 80u:
+				NotRefreshDuration = input.ReadBool();
+				break;
+			case 88u:
 				InstigatorId = input.ReadInt64();
+				break;
+			case 96u:
+				HandleId = input.ReadInt32();
+				break;
+			case 104u:
+				IsPrematureRemoval = input.ReadBool();
 				break;
 			}
 		}

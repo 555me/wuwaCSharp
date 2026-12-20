@@ -21,16 +21,16 @@ public struct ISkipToLevelPlayNode : IFlatbufferObject
 		}
 	}
 
-	public int LevelPlayId
+	public string LevelPlayId
 	{
 		get
 		{
 			int num = __p.__offset(6);
 			if (num == 0)
 			{
-				return 0;
+				return null;
 			}
-			return __p.bb.GetInt(num + __p.bb_pos);
+			return __p.__string(num + __p.bb_pos);
 		}
 	}
 
@@ -60,9 +60,30 @@ public struct ISkipToLevelPlayNode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
+	public bool IsFastMode
 	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
+		get
+		{
+			int num = __p.__offset(12);
+			if (num == 0)
+			{
+				return false;
+			}
+			return __p.bb.Get(num + __p.bb_pos) != 0;
+		}
+	}
+
+	public byte NullMask
+	{
+		get
+		{
+			int num = __p.__offset(14);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.Get(num + __p.bb_pos);
+		}
 	}
 
 	public static ISkipToLevelPlayNode GetRootAsISkipToLevelPlayNode(ByteBuffer _bb)
@@ -86,74 +107,5 @@ public struct ISkipToLevelPlayNode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISkipToLevelPlayNode> CreateISkipToLevelPlayNode(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode, int LevelPlayId = 0, int ChildQuestId = 0, bool IsTeleport = false)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddChildQuestId(builder, ChildQuestId);
-		AddLevelPlayId(builder, LevelPlayId);
-		AddIsTeleport(builder, IsTeleport);
-		AddType(builder, Type);
-		return EndISkipToLevelPlayNode(builder);
-	}
-
-	public static void StartISkipToLevelPlayNode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLevelPlayId(FlatBufferBuilder builder, int levelPlayId)
-	{
-		builder.AddInt(1, levelPlayId, 0);
-	}
-
-	public static void AddChildQuestId(FlatBufferBuilder builder, int childQuestId)
-	{
-		builder.AddInt(2, childQuestId, 0);
-	}
-
-	public static void AddIsTeleport(FlatBufferBuilder builder, bool isTeleport)
-	{
-		builder.AddBool(3, isTeleport, false);
-	}
-
-	public static Offset<ISkipToLevelPlayNode> EndISkipToLevelPlayNode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISkipToLevelPlayNode>(builder.EndTable());
-	}
-
-	public ISkipToLevelPlayNodeT UnPack()
-	{
-		ISkipToLevelPlayNodeT skipToLevelPlayNodeT = new ISkipToLevelPlayNodeT();
-		UnPackTo(skipToLevelPlayNodeT);
-		return skipToLevelPlayNodeT;
-	}
-
-	public void UnPackTo(ISkipToLevelPlayNodeT _o)
-	{
-		_o.Type = Type;
-		_o.LevelPlayId = LevelPlayId;
-		_o.ChildQuestId = ChildQuestId;
-		_o.IsTeleport = IsTeleport;
-	}
-
-	public static Offset<ISkipToLevelPlayNode> Pack(FlatBufferBuilder builder, ISkipToLevelPlayNodeT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISkipToLevelPlayNode(builder, _o.Type, _o.LevelPlayId, _o.ChildQuestId, _o.IsTeleport);
 	}
 }

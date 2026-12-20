@@ -11,6 +11,7 @@ using CSharpScript.Game.Module.Map;
 using CSharpScript.Game.Module.Map.MapDefine;
 using CSharpScript.Game.Module.Map.View.BaseMap;
 using CSharpScript.Game.Module.WorldMap;
+using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
@@ -38,7 +39,7 @@ public class MiniMapView : BattleVisibleChildView
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__15 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -93,7 +94,7 @@ public class MiniMapView : BattleVisibleChildView
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__15>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__16>(ref val2, ref this);
 						return;
 					}
 				}
@@ -139,11 +140,128 @@ public class MiniMapView : BattleVisibleChildView
 		}
 	}
 
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnDestroyAsyncImplementImplement_003Ed__18 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public MiniMapView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			MiniMapView miniMapView = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				UniTask val2;
+				if (num != 0)
+				{
+					if (num == 1)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_00e8;
+					}
+					if (!miniMapView.MiniMapDisposeTask.HasValue)
+					{
+						goto IL_0094;
+					}
+					val2 = miniMapView.MiniMapDisposeTask.Value;
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__18>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val.GetResult();
+				miniMapView.MiniMapDisposeTask = null;
+				goto IL_0094;
+				IL_00e8:
+				val.GetResult();
+				goto end_IL_000e;
+				IL_0094:
+				val2 = ((UiPanelBase)miniMapView).OnDestroyAsyncImplementImplement();
+				val = val2.GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 1);
+					_003C_003Eu__1 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnDestroyAsyncImplementImplement_003Ed__18>(ref val, ref this);
+					return;
+				}
+				goto IL_00e8;
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
 	private const float UPDATE_INTERVAL = 100f;
 
 	private const float PLAYER_ROTATE_UPDATE_THRESHOLD = 10f;
 
 	private MiniMap? MiniMap;
+
+	private Nullable MiniMapDisposeTask;
 
 	private float RealMinimapScale;
 
@@ -171,29 +289,52 @@ public class MiniMapView : BattleVisibleChildView
 		IsInitFinished = false;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__15))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__16))]
 	protected override UniTask InitializeAsync(object? param = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__15 obj = default;
+		_003CInitializeAsync_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__15>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public override void Reset()
 	{
-		MiniMap.Destroy();
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		if (MiniMap != null)
+		{
+			MiniMap.Destroy();
+			if (!MiniMap.DeadPromise.IsFulfilled)
+			{
+				MiniMapDisposeTask = MiniMap.DeadPromise.Promise;
+			}
+			MiniMap = null;
+		}
 		if (TimerId != null)
 		{
 			TimerSystem.GameplayTimeInstance.Remove(TimerId);
 			TimerId = null;
 		}
 		base.Reset();
+	}
+
+	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__18))]
+	protected override UniTask OnDestroyAsyncImplementImplement()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003COnDestroyAsyncImplementImplement_003Ed__18 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__18>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnRegisterComponent()

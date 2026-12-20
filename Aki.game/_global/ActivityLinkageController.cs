@@ -46,7 +46,7 @@ public class ActivityLinkageController : ActivityControllerBase
 		LinkageRewardRequest val = LinkageRewardRequest.Create();
 		val.ActivityId = ActivityId;
 		val.ActivityPageId = tabId;
-		Net.Instance.Call((ERequestMessageId)25785, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19804, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -57,7 +57,7 @@ public class ActivityLinkageController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23303);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17268);
 				}
 				else
 				{

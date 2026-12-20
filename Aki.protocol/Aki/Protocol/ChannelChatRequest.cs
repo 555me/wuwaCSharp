@@ -13,25 +13,25 @@ public sealed class ChannelChatRequest : IMessage<ChannelChatRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChannelTypeFieldNumber = 4;
+	public const int ChannelTypeFieldNumber = 7;
 
 	private ChatChannelType channelType_;
 
-	public const int SubChannelTypeFieldNumber = 2;
+	public const int SubChannelTypeFieldNumber = 15;
 
 	private SubChatChannelType subChannelType_;
 
-	public const int ChatContentTypeFieldNumber = 5;
+	public const int ChatContentTypeFieldNumber = 12;
 
 	private ChatContentType chatContentType_;
 
-	public const int ContentFieldNumber = 12;
+	public const int ContentFieldNumber = 10;
 
 	private string content_ = "";
 
-	public const int XboxBlockedPlayerIdsFieldNumber = 15;
+	public const int XboxBlockedPlayerIdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_xboxBlockedPlayerIds_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_xboxBlockedPlayerIds_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> xboxBlockedPlayerIds_ = new RepeatedField<int>();
 
@@ -223,27 +223,27 @@ public sealed class ChannelChatRequest : IMessage<ChannelChatRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SubChannelType != SubChatChannelType.WorldTeam)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)SubChannelType);
-		}
+		xboxBlockedPlayerIds_.WriteTo(ref output, _repeated_xboxBlockedPlayerIds_codec);
 		if (ChannelType != ChatChannelType.Default)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ChannelType);
-		}
-		if (ChatContentType != ChatContentType.Text)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)ChatContentType);
 		}
 		if (Content.Length != 0)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)82);
 			output.WriteString(Content);
 		}
-		xboxBlockedPlayerIds_.WriteTo(ref output, _repeated_xboxBlockedPlayerIds_codec);
+		if (ChatContentType != ChatContentType.Text)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ChatContentType);
+		}
+		if (SubChannelType != SubChatChannelType.WorldTeam)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)SubChannelType);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -325,21 +325,21 @@ public sealed class ChannelChatRequest : IMessage<ChannelChatRequest>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				SubChannelType = (SubChatChannelType)input.ReadEnum();
+			case 24u:
+			case 26u:
+				xboxBlockedPlayerIds_.AddEntriesFrom(ref input, _repeated_xboxBlockedPlayerIds_codec);
 				break;
-			case 32u:
+			case 56u:
 				ChannelType = (ChatChannelType)input.ReadEnum();
 				break;
-			case 40u:
-				ChatContentType = (ChatContentType)input.ReadEnum();
-				break;
-			case 98u:
+			case 82u:
 				Content = input.ReadString();
 				break;
+			case 96u:
+				ChatContentType = (ChatContentType)input.ReadEnum();
+				break;
 			case 120u:
-			case 122u:
-				xboxBlockedPlayerIds_.AddEntriesFrom(ref input, _repeated_xboxBlockedPlayerIds_codec);
+				SubChannelType = (SubChatChannelType)input.ReadEnum();
 				break;
 			}
 		}

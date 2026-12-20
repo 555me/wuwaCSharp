@@ -28,17 +28,17 @@ public class FullScreenEffectView
 
 		private void MoveNext()
 		{
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Expected Obj, but got Unknown
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			FullScreenEffectView fullScreenEffectView = _003C_003E4__this;
 			try
@@ -48,11 +48,11 @@ public class FullScreenEffectView
 				{
 					FullScreenEffectView fullScreenEffectView2 = _003C_003E4__this;
 					UniTaskCompletionSource customPromise = new UniTaskCompletionSource();
-					fullScreenEffectView.HandleId = LguiResourceManager.Instance.LoadPrefabByResourceId(fullScreenEffectView.Path, UiLayer.Instance.GetLayerRootUiItem(ELayerType.Pop), (AActor? actor, string _, ELguiLoadResultType _1) =>
+					fullScreenEffectView.HandleId = LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync(fullScreenEffectView.Path, UiLayer.Instance.GetLayerRootUiItem(ELayerType.Pop), (AActor? actor, string _, ELguiLoadResultType _1) =>
 					{
 						fullScreenEffectView2.SetRootActor(actor);
 						customPromise.TrySetResult();
-					});
+					}, "js_undefined", (EResourceLoadPriority)100);
 					fullScreenEffectView.Priority = priority;
 					fullScreenEffectView.Path = path;
 					UniTask task = customPromise.Task;
@@ -176,7 +176,7 @@ public class FullScreenEffectView
 
 	public void Destroy()
 	{
-		LguiResourceManager.Instance.CancelLoadPrefab(HandleId);
+		LguiPrefabManager.Instance.CancelAsyncLoad(HandleId);
 		NiagaraSet.Clear();
 		ActorSystem.Instance.Put("FullScreenEffectView.Destroy", RootActor, (TClearFunction)null);
 	}

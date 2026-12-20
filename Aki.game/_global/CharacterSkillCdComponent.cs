@@ -21,6 +21,10 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 
 	private Dictionary<long, SSkillInfo>? SkillInfoMap;
 
+	private readonly Dictionary<int, List<GroupSkillCdInfo>> SkillGenreGroupCdInfoMap = new Dictionary<int, List<GroupSkillCdInfo>>();
+
+	private bool SkillGenreGroupCdInfoDirty = true;
+
 	private MultiSkillData? MultiSkillData;
 
 	public override bool NeedInitInternal => true;
@@ -37,6 +41,8 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 		CurWorldSkillCdData = SkillCdModel.Instance.GetCurWorldSkillCdData();
 		GroupSkillCdInfoMap = new Dictionary<long, GroupSkillCdInfo>();
 		SkillInfoMap = new Dictionary<long, SSkillInfo>();
+		SkillGenreGroupCdInfoMap.Clear();
+		SkillGenreGroupCdInfoDirty = true;
 		MultiSkillData = CurWorldSkillCdData.InitMultiSkill(((ObjectBase)((EntityComponent)this).Entity).Id);
 		MultiSkillData.Init(((ObjectBase)((EntityComponent)this).Entity).Id);
 		return true;
@@ -72,6 +78,8 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 	{
 		base.OnEnd();
 		SkillComp?.RemoveSkillTableChangeListener(this);
+		SkillGenreGroupCdInfoMap.Clear();
+		SkillGenreGroupCdInfoDirty = true;
 		foreach (GroupSkillCdInfo value in GroupSkillCdInfoMap.Values)
 		{
 			value.ClearCdTags(((ObjectBase)((EntityComponent)this).Entity).Id);
@@ -145,6 +153,7 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 
 	public void OnSkillIdsChanged(IReadOnlyList<int> candidateSkillIds)
 	{
+		SkillGenreGroupCdInfoDirty = true;
 		EntityHandle handleByEntity = CharacterModel.Instance.GetHandleByEntity(((EntityComponent)this).Entity);
 		foreach (int candidateSkillId in candidateSkillIds)
 		{
@@ -161,7 +170,7 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 
 	public GroupSkillCdInfo? InitSkillCdBySkillInfo(int skillId, SSkillInfo skillInfo)
 	{
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
 		if (GroupSkillCdInfoMap.TryGetValue(skillId, out GroupSkillCdInfo value))
 		{
 			return value;
@@ -176,6 +185,7 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 			value = CurWorldSkillCdData.InitSkillCd(((EntityComponent)this).Entity, skillId, skillInfo);
 			GroupSkillCdInfoMap[skillId] = value;
 			SkillInfoMap[skillId] = skillInfo;
+			SkillGenreGroupCdInfoDirty = true;
 			return value;
 		}
 		catch (Exception ex)
@@ -263,32 +273,60 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 
 	public void ModifyCdTimeBySkillGenres(int[] skillGenres, float modifyTime, float changeTimePercentage)
 	{
-		List<int> list = new List<int>();
-		foreach (int item in skillGenres)
+		if (skillGenres.Length == 0)
 		{
-			list.Add(item);
+			return;
 		}
+		RefreshSkillGenreGroupCdInfo();
 		HashSet<GroupSkillCdInfo> hashSet = new HashSet<GroupSkillCdInfo>();
-		foreach (KeyValuePair<long, SSkillInfo> item2 in SkillInfoMap)
+		foreach (int key in skillGenres)
 		{
-			bool flag = false;
-			for (int j = 0; j < list.Count; j++)
+			if (!SkillGenreGroupCdInfoMap.TryGetValue(key, out List<GroupSkillCdInfo> value))
 			{
-				if (SkillUtils.HasSkillGenre(item2.Value, (ESkillGenre)list[j]))
+				continue;
+			}
+			foreach (GroupSkillCdInfo item in value)
+			{
+				hashSet.Add(item);
+			}
+		}
+		foreach (GroupSkillCdInfo item2 in hashSet)
+		{
+			item2.ModifyRemainingCd(modifyTime, changeTimePercentage);
+		}
+	}
+
+	private void RefreshSkillGenreGroupCdInfo()
+	{
+		if (!SkillGenreGroupCdInfoDirty)
+		{
+			return;
+		}
+		Dictionary<int, HashSet<GroupSkillCdInfo>> dictionary = new Dictionary<int, HashSet<GroupSkillCdInfo>>();
+		foreach (KeyValuePair<long, SSkillInfo> item in SkillInfoMap)
+		{
+			if (!GroupSkillCdInfoMap.TryGetValue(item.Key, out GroupSkillCdInfo value))
+			{
+				continue;
+			}
+			ESkillGenre[] skillGenres = SkillUtils.GetSkillGenres(item.Value);
+			for (int i = 0; i < skillGenres.Length; i++)
+			{
+				int key = (int)skillGenres[i];
+				if (!dictionary.TryGetValue(key, out var value2))
 				{
-					flag = true;
-					break;
+					value2 = new HashSet<GroupSkillCdInfo>();
+					dictionary.Add(key, value2);
 				}
-			}
-			if (flag && GroupSkillCdInfoMap.TryGetValue(item2.Key, out GroupSkillCdInfo value))
-			{
-				hashSet.Add(value);
+				value2.Add(value);
 			}
 		}
-		foreach (GroupSkillCdInfo item3 in hashSet)
+		SkillGenreGroupCdInfoMap.Clear();
+		foreach (KeyValuePair<int, HashSet<GroupSkillCdInfo>> item2 in dictionary)
 		{
-			item3.ModifyRemainingCd(modifyTime, changeTimePercentage);
+			SkillGenreGroupCdInfoMap.Add(item2.Key, new List<GroupSkillCdInfo>(item2.Value));
 		}
+		SkillGenreGroupCdInfoDirty = false;
 	}
 
 	public bool StartCd(int skillId, IReadOnlyList<ESkillGenre> skillGenres)
@@ -299,6 +337,22 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 		}
 		float cdProportion = (AttrComp?.GetCurrentValue((EAttributeType)12) ?? 10000f) / 10000f;
 		value.StartCd(skillId, cdProportion, CharacterModel.Instance.GetHandleByEntity(((EntityComponent)this).Entity), this, skillGenres);
+		return true;
+	}
+
+	public bool StartTargetCd(int skillId, float targetCd)
+	{
+		if (!GroupSkillCdInfoMap.TryGetValue(skillId, out GroupSkillCdInfo value))
+		{
+			return false;
+		}
+		IReadOnlyList<ESkillGenre> readOnlyList = SkillComp?.GetSkillGenres(skillId);
+		if (readOnlyList == null)
+		{
+			return false;
+		}
+		float cdProportion = (AttrComp?.GetCurrentValue((EAttributeType)12) ?? 10000f) / 10000f;
+		value.StartTargetCd(skillId, targetCd, cdProportion, CharacterModel.Instance.GetHandleByEntity(((EntityComponent)this).Entity), this, readOnlyList);
 		return true;
 	}
 
@@ -418,7 +472,7 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 			{
 				SkillId = skillId
 			};
-			CombatNet.Instance.Send((EPushMessageId)25432, ((EntityComponent)this).Entity, (IMessage)(object)message);
+			CombatNet.Instance.Send((EPushMessageId)26341, ((EntityComponent)this).Entity, (IMessage)(object)message);
 			MultiSkillData?.ResetMultiSkills(skillId, ignoreIsReset: true);
 		}
 		return true;
@@ -471,6 +525,11 @@ public class CharacterSkillCdComponent : BaseSkillCdComponent, ISkillTableChange
 		{
 			return false;
 		}
+		if (characterSkillCdComponent.SkillGenreGroupCdInfoMap != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)SkillGenreGroupCdInfoMap), "SkillGenreGroupCdInfoMap"))
+		{
+			return false;
+		}
+		SkillGenreGroupCdInfoDirty = characterSkillCdComponent.SkillGenreGroupCdInfoDirty;
 		if (characterSkillCdComponent.MultiSkillData == null)
 		{
 			MultiSkillData = null;

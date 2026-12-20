@@ -77,7 +77,7 @@ public class RecordAndRestoreStateEffect(int activeHandleId, int index, RequireA
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("buffId", BuffId);
 					buffer[1] = ("attrId", val);
-					instance.Warn((ELogModule)110, (ELogAuthor)103, "RecordAndRestoreState 仅支持状态属性，已忽略非状态属性", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)113, (ELogAuthor)103, "RecordAndRestoreState 仅支持状态属性，已忽略非状态属性", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{

@@ -25,6 +25,98 @@ public class BossPilingScoreItem : BaseScoreItem
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
+	private struct _003CLoadResource_003Ed__20 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public string path;
+
+		public ULGUISpriteData_BaseObject?[] spriteDataList;
+
+		public int index;
+
+		private ULGUISpriteData_BaseObject?[] _003C_003E7__wrap1;
+
+		private int _003C_003E7__wrap2;
+
+		private Awaiter<ULGUISpriteData_BaseObject?> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			try
+			{
+				Awaiter<ULGUISpriteData_BaseObject> val;
+				if (num != 0)
+				{
+					UniTaskCompletionSource<ULGUISpriteData_BaseObject?> promise = new UniTaskCompletionSource<ULGUISpriteData_BaseObject>();
+					LguiSpriteManager.Instance.LoadAsync(path, (ULGUISpriteData_BaseObject? spriteData) =>
+					{
+						promise.TrySetResult(spriteData);
+					}, 103);
+					_003C_003E7__wrap1 = spriteDataList;
+					_003C_003E7__wrap2 = index;
+					val = promise.Task.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CLoadResource_003Ed__20>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				ULGUISpriteData_BaseObject result = val.GetResult();
+				_003C_003E7__wrap1[_003C_003E7__wrap2] = result;
+				_003C_003E7__wrap1 = null;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
 	private struct _003COnCreateAsync_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
@@ -342,18 +434,20 @@ public class BossPilingScoreItem : BaseScoreItem
 		return obj._003C_003Et__builder.Task;
 	}
 
+	[AsyncStateMachine(typeof(_003CLoadResource_003Ed__20))]
 	private UniTask LoadResource(string path, int index, ULGUISpriteData_BaseObject?[] spriteDataList)
 	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Expected Obj, but got Unknown
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		CustomPromise promise = new CustomPromise();
-		ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(path, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? res, string _) =>
-		{
-			spriteDataList[index] = res;
-			promise.SetResult();
-		}), 103, "js_undefined");
-		return promise.Promise;
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadResource_003Ed__20 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj.path = path;
+		obj.index = index;
+		obj.spriteDataList = spriteDataList;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CLoadResource_003Ed__20>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnStart()

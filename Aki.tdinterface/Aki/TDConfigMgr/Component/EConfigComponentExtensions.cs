@@ -212,9 +212,10 @@ public static class EConfigComponentExtensions
 			EConfigComponent.NoiseRemovalComponent => "NoiseRemovalComponent", 
 			EConfigComponent.SceneTextComponent => "SceneTextComponent", 
 			EConfigComponent.NavMeshComponent => "NavMeshComponent", 
-			EConfigComponent.DynamicLevelPlayComponent => "DynamicLevelPlayComponent", 
 			EConfigComponent.FrequencyPaintComponent => "FrequencyPaintComponent", 
 			EConfigComponent.TurntableConnectorComponent => "TurntableConnectorComponent", 
+			EConfigComponent.AbilityTransferComponent => "AbilityTransferComponent", 
+			EConfigComponent.SceneRadioEmitComponent => "SceneRadioEmitComponent", 
 			_ => value.ToString(), 
 		};
 	}
@@ -849,14 +850,17 @@ public static class EConfigComponentExtensions
 		case "NavMeshComponent":
 			value = EConfigComponent.NavMeshComponent;
 			return true;
-		case "DynamicLevelPlayComponent":
-			value = EConfigComponent.DynamicLevelPlayComponent;
-			return true;
 		case "FrequencyPaintComponent":
 			value = EConfigComponent.FrequencyPaintComponent;
 			return true;
 		case "TurntableConnectorComponent":
 			value = EConfigComponent.TurntableConnectorComponent;
+			return true;
+		case "AbilityTransferComponent":
+			value = EConfigComponent.AbilityTransferComponent;
+			return true;
+		case "SceneRadioEmitComponent":
+			value = EConfigComponent.SceneRadioEmitComponent;
 			return true;
 		default:
 			value = EConfigComponent.AirWallSpawnerComponent;
@@ -866,7 +870,7 @@ public static class EConfigComponentExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[207]
+		return new string[208]
 		{
 			"AirWallSpawnerComponent", "ActorStateComponent", "BehaviorFlowComponent", "CalculateComponent", "EntitySpawnerComponent", "EventComponent", "FlowComponent", "GrabComponent", "InteractiveComponent", "LampComponent",
 			"MoveComponent", "NpcComponent", "RefreshEntityComponent", "RefreshSingleComponent", "RotatorComponent", "RotatorComponent2", "RoleMotionInteractComponent", "SimpleComponent", "SphereComponent", "SphereFactoryComponent",
@@ -888,13 +892,13 @@ public static class EConfigComponentExtensions
 			"SunSpiritCollectComponent", "SunSpiritLauncherComponent", "SunSpiritGearComponent", "MotorSlideComponent", "ProceduralVisualComponent", "RoadNetworkNavigationComponent", "DynamicEntityRewardComponent", "FurnitureSlotComponent", "VisionDisplayComponent", "SystemModuleDataSyncComponent",
 			"ExhibitComponent", "SlidePerformComponent", "TimeScheduleComponent", "ProjectorComponent", "ProceduralMaterialComponent", "GameplayDataPersistenceComponent", "FlowerPollutionComponent", "QuickHackComponent", "DollGrabMachineComponent", "DollGrabShowcaseComponent",
 			"WuWaGoComponent", "DragActorPlayComponent", "PathDrivenActorSpawnerComponent", "ElementalHolderComponent", "ElementalEffectComponent", "IndependentSystemRewardComponent", "Graph3dComponent", "Graph3dEffectComponent", "ElementalBoxFoundationComponent", "ElementalWellComponent",
-			"StreamingSourceTriggerPointComponent", "NoiseRemovalComponent", "SceneTextComponent", "NavMeshComponent", "DynamicLevelPlayComponent", "FrequencyPaintComponent", "TurntableConnectorComponent"
+			"StreamingSourceTriggerPointComponent", "NoiseRemovalComponent", "SceneTextComponent", "NavMeshComponent", "FrequencyPaintComponent", "TurntableConnectorComponent", "AbilityTransferComponent", "SceneRadioEmitComponent"
 		};
 	}
 
 	public static EConfigComponent[] GetValues()
 	{
-		return new EConfigComponent[207]
+		return new EConfigComponent[208]
 		{
 			EConfigComponent.AirWallSpawnerComponent,
 			EConfigComponent.ActorStateComponent,
@@ -1100,15 +1104,16 @@ public static class EConfigComponentExtensions
 			EConfigComponent.NoiseRemovalComponent,
 			EConfigComponent.SceneTextComponent,
 			EConfigComponent.NavMeshComponent,
-			EConfigComponent.DynamicLevelPlayComponent,
 			EConfigComponent.FrequencyPaintComponent,
-			EConfigComponent.TurntableConnectorComponent
+			EConfigComponent.TurntableConnectorComponent,
+			EConfigComponent.AbilityTransferComponent,
+			EConfigComponent.SceneRadioEmitComponent
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[207]
+		return new string[208]
 		{
 			"AirWallSpawnerComponent", "ActorStateComponent", "BehaviorFlowComponent", "CalculateComponent", "EntitySpawnerComponent", "EventComponent", "FlowComponent", "GrabComponent", "InteractiveComponent", "LampComponent",
 			"MoveComponent", "NpcComponent", "RefreshEntityComponent", "RefreshSingleComponent", "RotatorComponent", "RotatorComponent2", "RoleMotionInteractComponent", "SimpleComponent", "SphereComponent", "SphereFactoryComponent",
@@ -1130,7 +1135,7 @@ public static class EConfigComponentExtensions
 			"SunSpiritCollectComponent", "SunSpiritLauncherComponent", "SunSpiritGearComponent", "MotorSlideComponent", "ProceduralVisualComponent", "RoadNetworkNavigationComponent", "DynamicEntityRewardComponent", "FurnitureSlotComponent", "VisionDisplayComponent", "SystemModuleDataSyncComponent",
 			"ExhibitComponent", "SlidePerformComponent", "TimeScheduleComponent", "ProjectorComponent", "ProceduralMaterialComponent", "GameplayDataPersistenceComponent", "FlowerPollutionComponent", "QuickHackComponent", "DollGrabMachineComponent", "DollGrabShowcaseComponent",
 			"WuWaGoComponent", "DragActorPlayComponent", "PathDrivenActorSpawnerComponent", "ElementalHolderComponent", "ElementalEffectComponent", "IndependentSystemRewardComponent", "Graph3dComponent", "Graph3dEffectComponent", "ElementalBoxFoundationComponent", "ElementalWellComponent",
-			"StreamingSourceTriggerPointComponent", "NoiseRemovalComponent", "SceneTextComponent", "NavMeshComponent", "DynamicLevelPlayComponent", "FrequencyPaintComponent", "TurntableConnectorComponent"
+			"StreamingSourceTriggerPointComponent", "NoiseRemovalComponent", "SceneTextComponent", "NavMeshComponent", "FrequencyPaintComponent", "TurntableConnectorComponent", "AbilityTransferComponent", "SceneRadioEmitComponent"
 		};
 	}
 }

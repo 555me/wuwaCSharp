@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
-using CSharpScript.Core.Common;
 using CSharpScript.Core.Extension;
 using CSharpScript.Game.Common;
 using CSharpScript.Game.Ui;
+using UnrealEngine;
 
 [Model(0)]
 public class RecommendQualityModel : ModelBase
@@ -38,7 +38,8 @@ public class RecommendQualityModel : ModelBase
 			SaveApply(recommendQualityLv.Value);
 			return true;
 		}
-		if (Info.Instance.IsHomeConsolePlatform() && !Info.Instance.IsWinGDKPlatform())
+		string consoleModelName = UKuroStaticLibrary.GetConsoleModelName();
+		if ((consoleModelName == "PS5" || consoleModelName == "XSS") ? true : false)
 		{
 			IsFinishRecommendQuality = true;
 			return true;
@@ -78,7 +79,7 @@ public class RecommendQualityModel : ModelBase
 				EGameQualityRange.Zero2One,
 				new List<EGameQualitySettingLevel>
 				{
-					EGameQualitySettingLevel.Middle,
+					EGameQualitySettingLevel.Low,
 					EGameQualitySettingLevel.High
 				}
 			},

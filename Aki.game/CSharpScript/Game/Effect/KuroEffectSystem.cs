@@ -109,6 +109,8 @@ public class KuroEffectSystem
 
 	private readonly OrderedDictionary<int, KuroEffectNiagaraComponentHandle> EffectNiagaraHandleMap = new OrderedDictionary<int, KuroEffectNiagaraComponentHandle>();
 
+	private readonly Dictionary<int, HashSet<int>> EntityEffectHandleMap = new Dictionary<int, HashSet<int>>();
+
 	private readonly UltraSkillEffectStateWatcher UltraSkillStateWatcher = new UltraSkillEffectStateWatcher();
 
 	private const string MIN_NIAGARA_SIMULATION_TICK_TIME = "0.033";
@@ -142,6 +144,7 @@ public class KuroEffectSystem
 			UKuroTimerSystemFunctionLibrary.Initialize((UGameInstance)(object)GlobalData.GameInstance);
 		}
 		EffectHandleMap.Clear();
+		EntityEffectHandleMap.Clear();
 		if (!InitFEffectSystem())
 		{
 			return false;
@@ -332,6 +335,7 @@ public class KuroEffectSystem
 			value.Clear();
 		}
 		EffectHandleMap.Clear();
+		EntityEffectHandleMap.Clear();
 		UKuroEffectSystemFunctionLibrary.Clear();
 		if (Info.Instance.IsGameRunning())
 		{
@@ -368,12 +372,12 @@ public class KuroEffectSystem
 		{
 			SceneTeamItems.AddZeroed(4);
 		}
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
 		for (int i = 0; i < 4; i++)
 		{
-			if (i < teamItems.Count)
+			if (i < teamNormalRoleItems.Count)
 			{
-				SceneTeamItem sceneTeamItem = teamItems[i];
+				SceneTeamItem sceneTeamItem = teamNormalRoleItems[i];
 				EntityHandle entityHandle = sceneTeamItem.EntityHandle;
 				if (sceneTeamItem.IsMyRole() && entityHandle != null)
 				{
@@ -413,7 +417,7 @@ public class KuroEffectSystem
 		}
 		if (HasInitialize)
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)37, "[特效框架]InitializeWithPreview时 FEffectSystem还未Clear,非法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)37, "[特效框架]InitializeWithPreview时 FEffectSystem还未Clear,非法", default(ReadOnlySpan<(string, object)>));
 			return true;
 		}
 		PreviewInitState = true;
@@ -557,20 +561,25 @@ public class KuroEffectSystem
 
 	private static void OpenNiagaraDownSampling()
 	{
-		Log.Instance.Info((ELogModule)77, (ELogAuthor)37, "Open Niagara Down Sampling", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)79, (ELogAuthor)37, "Open Niagara Down Sampling", default(ReadOnlySpan<(string, object)>));
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Kuro.Niagara.SystemSimulation.TickDeltaTime 0.033", (APlayerController)null);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Kuro.Niagara.SystemSimulation.SpawnAlignment 0", (APlayerController)null);
 	}
 
 	private static void CloseNiagaraDownSampling()
 	{
-		Log.Instance.Info((ELogModule)77, (ELogAuthor)37, "Close Niagara Down Sampling", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)79, (ELogAuthor)37, "Close Niagara Down Sampling", default(ReadOnlySpan<(string, object)>));
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Kuro.Niagara.SystemSimulation.TickDeltaTime -1", (APlayerController)null);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "Kuro.Niagara.SystemSimulation.SpawnAlignment 0", (APlayerController)null);
 	}
 
 	private static void OnSetNiagaraQuality()
 	{
+		if (Info.Instance.IsMobilePlatform())
+		{
+			OpenNiagaraDownSampling();
+			return;
+		}
 		int? currentValue = GameSettingsManager.Instance.GetCurrentValue(EFunction.NIAGARAQUALITY);
 		if (!currentValue.HasValue)
 		{
@@ -609,12 +618,13 @@ public class KuroEffectSystem
 		}
 		if (EffectHandleMap.ContainsKey(num))
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)37, "[特效框架]SpawnEffectWithActor 生成了一个已经存在的effectId", new ReadOnlySpan<(string, object)>(("id", (object)num)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)37, "[特效框架]SpawnEffectWithActor 生成了一个已经存在的effectId", new ReadOnlySpan<(string, object)>(("id", (object)num)));
 			return 0;
 		}
 		KuroEffectHandle kuroEffectHandle = new KuroEffectHandle();
 		kuroEffectHandle.Init(context);
 		EffectHandleMap.Add(num, kuroEffectHandle);
+		AddEntityEffectHandle(num, kuroEffectHandle);
 		kuroEffectHandle.OnAfterSpawn(num);
 		return num;
 	}
@@ -623,10 +633,47 @@ public class KuroEffectSystem
 	{
 		if (EffectHandleMap.Remove(effectId, out KuroEffectHandle value))
 		{
+			RemoveEntityEffectHandle(effectId, value);
 			value.Clear(unbind: true);
 			EffectActorHandleMap.Remove(effectId);
 			EffectNiagaraHandleMap.Remove(effectId);
 		}
+	}
+
+	private void AddEntityEffectHandle(int effectId, KuroEffectHandle effectHandle)
+	{
+		int ownerEntityId = effectHandle.OwnerEntityId;
+		if (ownerEntityId != 0)
+		{
+			if (!EntityEffectHandleMap.TryGetValue(ownerEntityId, out HashSet<int> value))
+			{
+				value = new HashSet<int>();
+				EntityEffectHandleMap.Add(ownerEntityId, value);
+			}
+			value.Add(effectId);
+		}
+	}
+
+	private void RemoveEntityEffectHandle(int effectId, KuroEffectHandle effectHandle)
+	{
+		int ownerEntityId = effectHandle.OwnerEntityId;
+		if (ownerEntityId != 0 && EntityEffectHandleMap.TryGetValue(ownerEntityId, out HashSet<int> value))
+		{
+			value.Remove(effectId);
+			if (value.Count == 0)
+			{
+				EntityEffectHandleMap.Remove(ownerEntityId);
+			}
+		}
+	}
+
+	public IReadOnlyCollection<int>? GetEffectHandlesFromEntity(int entityId)
+	{
+		if (!EntityEffectHandleMap.TryGetValue(entityId, out HashSet<int> value))
+		{
+			return null;
+		}
+		return value;
 	}
 
 	public int GetEffectLruCount(string path)
@@ -731,9 +778,10 @@ public class KuroEffectSystem
 		}
 		if (!EffectHandleMap.TryAdd(num2, kuroEffectHandle))
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)37, "[特效框架]SpawnUnloopedEffect 生成了一个已经存在的effectId", new ReadOnlySpan<(string, object)>(("id", (object)num2)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)37, "[特效框架]SpawnUnloopedEffect 生成了一个已经存在的effectId", new ReadOnlySpan<(string, object)>(("id", (object)num2)));
 			return 0;
 		}
+		AddEntityEffectHandle(num2, kuroEffectHandle);
 		kuroEffectHandle.OnAfterSpawn(num2);
 		return num2;
 	}
@@ -820,9 +868,10 @@ public class KuroEffectSystem
 		}
 		if (!EffectHandleMap.TryAdd(num2, kuroEffectHandle))
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)37, "[特效框架]SpawnEffect 生成了一个已经存在的effectId", new ReadOnlySpan<(string, object)>(("id", (object)num2)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)37, "[特效框架]SpawnEffect 生成了一个已经存在的effectId", new ReadOnlySpan<(string, object)>(("id", (object)num2)));
 			return 0;
 		}
+		AddEntityEffectHandle(num2, kuroEffectHandle);
 		kuroEffectHandle.OnAfterSpawn(num2);
 		return num2;
 	}
@@ -1297,13 +1346,13 @@ public class KuroEffectSystem
 			bool flag = false;
 			if (flag)
 			{
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "Try ", new ReadOnlySpan<(string, object)>(("effectModel", (object)effectModel)));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "Try ", new ReadOnlySpan<(string, object)>(("effectModel", (object)effectModel)));
 			}
 			if (value.GetNotRecord())
 			{
 				if (flag)
 				{
-					Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "Continue1  ", new ReadOnlySpan<(string, object)>(("handle.GetIsAnimEffect()", (object)value.GetNotRecord())));
+					Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "Continue1  ", new ReadOnlySpan<(string, object)>(("handle.GetIsAnimEffect()", (object)value.GetNotRecord())));
 				}
 				continue;
 			}
@@ -1318,7 +1367,7 @@ public class KuroEffectSystem
 			{
 				if (flag)
 				{
-					Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, $"Continue3 {((object)tempVector).ToString()} {((object)centerLocation).ToString()} {recordDistSquared}", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, $"Continue3 {((object)tempVector).ToString()} {((object)centerLocation).ToString()} {recordDistSquared}", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			else

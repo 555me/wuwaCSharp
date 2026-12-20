@@ -71,9 +71,9 @@ public class TrainingDegreeModel : ModelBase
 		}
 		bool flag = true;
 		List<RoleDataBase> list = new List<RoleDataBase>();
-		foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems())
+		foreach (SceneTeamItem teamNormalRoleItem in SceneTeamModel.Instance.GetTeamNormalRoleItems())
 		{
-			int getConfigId = teamItem.GetConfigId;
+			int getConfigId = teamNormalRoleItem.GetConfigId;
 			RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(getConfigId);
 			if (roleDataById != null)
 			{

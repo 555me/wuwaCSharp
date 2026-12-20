@@ -22,11 +22,6 @@ public struct IRecallFishingBoat : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRecallFishingBoat GetRootAsIRecallFishingBoat(ByteBuffer _bb)
 	{
 		return GetRootAsIRecallFishingBoat(_bb, default);
@@ -48,53 +43,5 @@ public struct IRecallFishingBoat : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRecallFishingBoat> CreateIRecallFishingBoat(FlatBufferBuilder builder, EVehicleType Type = EVehicleType.Gongduola)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIRecallFishingBoat(builder);
-	}
-
-	public static void StartIRecallFishingBoat(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IRecallFishingBoat> EndIRecallFishingBoat(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRecallFishingBoat>(builder.EndTable());
-	}
-
-	public IRecallFishingBoatT UnPack()
-	{
-		IRecallFishingBoatT recallFishingBoatT = new IRecallFishingBoatT();
-		UnPackTo(recallFishingBoatT);
-		return recallFishingBoatT;
-	}
-
-	public void UnPackTo(IRecallFishingBoatT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IRecallFishingBoat> Pack(FlatBufferBuilder builder, IRecallFishingBoatT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRecallFishingBoat(builder, _o.Type);
 	}
 }

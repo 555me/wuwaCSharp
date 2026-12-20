@@ -32,6 +32,10 @@ public readonly struct ERemoveHatredReason : IEquatable<ERemoveHatredReason>
 
 	public static readonly ERemoveHatredReason Dead = new ERemoveHatredReason("Dead");
 
+	public const string NotInSameRegion_Value = "NotInSameRegion";
+
+	public static readonly ERemoveHatredReason NotInSameRegion = new ERemoveHatredReason("NotInSameRegion");
+
 	private ERemoveHatredReason(string value)
 	{
 		_Value = value;

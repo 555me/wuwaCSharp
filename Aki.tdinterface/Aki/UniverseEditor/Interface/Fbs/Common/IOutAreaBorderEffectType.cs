@@ -21,11 +21,6 @@ public struct IOutAreaBorderEffectType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOutAreaBorderEffectType GetRootAsIOutAreaBorderEffectType(ByteBuffer _bb)
 	{
 		return GetRootAsIOutAreaBorderEffectType(_bb, default);
@@ -47,53 +42,5 @@ public struct IOutAreaBorderEffectType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOutAreaBorderEffectType> CreateIOutAreaBorderEffectType(FlatBufferBuilder builder, EOutAreaBorderEffectType Type = EOutAreaBorderEffectType.BuffId)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIOutAreaBorderEffectType(builder);
-	}
-
-	public static void StartIOutAreaBorderEffectType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EOutAreaBorderEffectType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IOutAreaBorderEffectType> EndIOutAreaBorderEffectType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOutAreaBorderEffectType>(builder.EndTable());
-	}
-
-	public IOutAreaBorderEffectTypeT UnPack()
-	{
-		IOutAreaBorderEffectTypeT outAreaBorderEffectTypeT = new IOutAreaBorderEffectTypeT();
-		UnPackTo(outAreaBorderEffectTypeT);
-		return outAreaBorderEffectTypeT;
-	}
-
-	public void UnPackTo(IOutAreaBorderEffectTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IOutAreaBorderEffectType> Pack(FlatBufferBuilder builder, IOutAreaBorderEffectTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOutAreaBorderEffectType(builder, _o.Type);
 	}
 }

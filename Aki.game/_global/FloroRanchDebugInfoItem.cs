@@ -9,7 +9,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class FloroRanchDebugInfoItem : UiPanelBase, IGridProxy<string>
+public class FloroRanchDebugInfoItem : UiPanelBase, IGridProxy<string>, IGridProxy
 {
 	private class EComponent
 	{
@@ -58,7 +58,7 @@ public class FloroRanchDebugInfoItem : UiPanelBase, IGridProxy<string>
 		}
 	}
 
-	public IScrollViewDelegate<IGridProxy<string>, string>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

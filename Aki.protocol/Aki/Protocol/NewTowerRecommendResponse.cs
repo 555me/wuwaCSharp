@@ -11,11 +11,11 @@ public sealed class NewTowerRecommendResponse : IMessage<NewTowerRecommendRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int NewTowerRecommendDataFieldNumber = 12;
+	public const int NewTowerRecommendDataFieldNumber = 5;
 
 	private NewTowerRecommendData newTowerRecommendData_;
 
@@ -153,12 +153,12 @@ public sealed class NewTowerRecommendResponse : IMessage<NewTowerRecommendRespon
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (newTowerRecommendData_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)NewTowerRecommendData);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class NewTowerRecommendResponse : IMessage<NewTowerRecommendRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 42u:
 				if (newTowerRecommendData_ == null)
 				{
 					NewTowerRecommendData = new NewTowerRecommendData();

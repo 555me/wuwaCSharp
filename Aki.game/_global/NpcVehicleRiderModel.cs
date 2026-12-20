@@ -78,7 +78,7 @@ public class NpcVehicleRiderModel : ModelBase
 			buffer[0] = ("NpcEntityId", npcEntityId);
 			buffer[1] = ("OldVehicleEntityId", ridingVehicle);
 			buffer[2] = ("NewVehicleEntityId", vehicleEntityId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] NPC在已经预占或乘坐一个载具的情况下, 尝试预占另一个载具", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] NPC在已经预占或乘坐一个载具的情况下, 尝试预占另一个载具", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		NpcVehicleInfo valueOrDefault = VehicleToNpcInfoMap.GetValueOrDefault(vehicleEntityId);
@@ -88,7 +88,7 @@ public class NpcVehicleRiderModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("NpcEntityId", npcEntityId);
 			buffer2[1] = ("VehicleEntityId", vehicleEntityId);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 预占载具失败, 载具未注册", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 预占载具失败, 载具未注册", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		int? num = valueOrDefault.ReserveNpc(npcEntityId);
@@ -98,7 +98,7 @@ public class NpcVehicleRiderModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("NpcEntityId", npcEntityId);
 			buffer3[1] = ("VehicleEntityId", vehicleEntityId);
-			instance3.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 预占载具失败, 载具没有可用座位但仍Free状态, 可能数据异常", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 预占载具失败, 载具没有可用座位但仍Free状态, 可能数据异常", (ReadOnlySpan<(string, object)>)buffer3);
 			RefreshVehicleFreeState(vehicleEntityId);
 			return null;
 		}
@@ -108,7 +108,7 @@ public class NpcVehicleRiderModel : ModelBase
 		buffer4[0] = ("NpcEntityId", npcEntityId);
 		buffer4[1] = ("VehicleEntityId", vehicleEntityId);
 		buffer4[2] = ("Seat", num);
-		instance4.Info((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 预占NPC与载具座位成功", (ReadOnlySpan<(string, object)>)buffer4);
+		instance4.Info((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 预占NPC与载具座位成功", (ReadOnlySpan<(string, object)>)buffer4);
 		return num;
 	}
 
@@ -122,7 +122,7 @@ public class NpcVehicleRiderModel : ModelBase
 		NpcVehicleInfo npcVehicleInfo = ((vehicleEntityId != 0) ? VehicleToNpcInfoMap.GetValueOrDefault(vehicleEntityId) : FindVehicleInfoByNpc(npcEntityId));
 		if (npcVehicleInfo == null)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 释放载具失败, NPC没有预占或乘坐任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)npcEntityId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 释放载具失败, NPC没有预占或乘坐任何载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)npcEntityId)));
 			return null;
 		}
 		int? num = npcVehicleInfo.UnregisterNpc(npcEntityId);
@@ -136,7 +136,7 @@ public class NpcVehicleRiderModel : ModelBase
 		buffer[0] = ("NpcEntityId", npcEntityId);
 		buffer[1] = ("VehicleEntityId", npcVehicleInfo.VehicleEntityId);
 		buffer[2] = ("Seat", num);
-		instance.Info((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 解绑NPC与载具成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 解绑NPC与载具成功", (ReadOnlySpan<(string, object)>)buffer);
 		return num;
 	}
 
@@ -154,7 +154,7 @@ public class NpcVehicleRiderModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("NpcEntityId", tmpNpcEntityId);
 				buffer[1] = ("VehicleEntityId", vehicleEntityId);
-				instance.Info((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 移除载具，自动解绑NPC", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 移除载具，自动解绑NPC", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		VehicleToNpcInfoMap.Remove(vehicleEntityId);
@@ -246,7 +246,7 @@ public class NpcVehicleRiderModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("VehicleEntityId", vehicleEntityId);
 			buffer[1] = ("SplinePbDataId", splinePbDataId);
-			instance.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 激活样条路线失败, 载具未注册", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 激活样条路线失败, 载具未注册", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		int? npcEntityIdBySplinePbDataId = valueOrDefault.GetNpcEntityIdBySplinePbDataId(splinePbDataId);
@@ -256,7 +256,7 @@ public class NpcVehicleRiderModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("VehicleEntityId", vehicleEntityId);
 			buffer2[1] = ("SplinePbDataId", splinePbDataId);
-			instance2.Error((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 激活样条路线失败, 该样条在载具上无对应乘客", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 激活样条路线失败, 该样条在载具上无对应乘客", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		if (!valueOrDefault.SetNpcRideState(npcEntityIdBySplinePbDataId.Value, ENpcVehicleRideState.MoveToTargetPoint))
@@ -269,7 +269,7 @@ public class NpcVehicleRiderModel : ModelBase
 		buffer3[0] = ("NpcEntityId", npcEntityIdBySplinePbDataId);
 		buffer3[1] = ("VehicleEntityId", vehicleEntityId);
 		buffer3[2] = ("SplinePbDataId", splinePbDataId);
-		instance3.Info((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 激活样条路线, NPC进入前往目标点状态", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 激活样条路线, NPC进入前往目标点状态", (ReadOnlySpan<(string, object)>)buffer3);
 		return npcEntityIdBySplinePbDataId;
 	}
 
@@ -287,7 +287,7 @@ public class NpcVehicleRiderModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcEntityId", item);
 			buffer[1] = ("VehicleEntityId", vehicleEntityId);
-			instance.Info((ELogModule)243, (ELogAuthor)104, "[NpcVehicleRiderModel] 刷新载具时移除失效NPC占位", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)246, (ELogAuthor)104, "[NpcVehicleRiderModel] 刷新载具时移除失效NPC占位", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		RefreshVehicleFreeState(vehicleEntityId);
 	}

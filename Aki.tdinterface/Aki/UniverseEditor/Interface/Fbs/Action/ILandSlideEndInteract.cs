@@ -21,11 +21,6 @@ public struct ILandSlideEndInteract : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILandSlideEndInteract GetRootAsILandSlideEndInteract(ByteBuffer _bb)
 	{
 		return GetRootAsILandSlideEndInteract(_bb, default);
@@ -47,53 +42,5 @@ public struct ILandSlideEndInteract : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILandSlideEndInteract> CreateILandSlideEndInteract(FlatBufferBuilder builder, ELeisureInteract Type = ELeisureInteract.CustomSkill)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndILandSlideEndInteract(builder);
-	}
-
-	public static void StartILandSlideEndInteract(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELeisureInteract type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILandSlideEndInteract> EndILandSlideEndInteract(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILandSlideEndInteract>(builder.EndTable());
-	}
-
-	public ILandSlideEndInteractT UnPack()
-	{
-		ILandSlideEndInteractT landSlideEndInteractT = new ILandSlideEndInteractT();
-		UnPackTo(landSlideEndInteractT);
-		return landSlideEndInteractT;
-	}
-
-	public void UnPackTo(ILandSlideEndInteractT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ILandSlideEndInteract> Pack(FlatBufferBuilder builder, ILandSlideEndInteractT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILandSlideEndInteract(builder, _o.Type);
 	}
 }

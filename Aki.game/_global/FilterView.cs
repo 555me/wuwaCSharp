@@ -83,7 +83,7 @@ public class FilterView : UiViewBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("配置项id", _003CresultData_003E5__2.ConfigId);
 					buffer[1] = ("路径", _003ClayoutItemPath_003E5__3);
-					instance2.Error((ELogModule)210, (ELogAuthor)10, "动态加载筛选格子失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance2.Error((ELogModule)213, (ELogAuthor)10, "动态加载筛选格子失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{

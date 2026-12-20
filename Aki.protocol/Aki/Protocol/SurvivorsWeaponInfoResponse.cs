@@ -13,9 +13,9 @@ public sealed class SurvivorsWeaponInfoResponse : IMessage<SurvivorsWeaponInfoRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponKillDictFieldNumber = 15;
+	public const int WeaponKillDictFieldNumber = 2;
 
-	private static readonly Codec<int, int> _map_weaponKillDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 122u);
+	private static readonly Codec<int, int> _map_weaponKillDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 18u);
 
 	private readonly MapField<int, int> weaponKillDict_ = new MapField<int, int>();
 
@@ -160,7 +160,7 @@ public sealed class SurvivorsWeaponInfoResponse : IMessage<SurvivorsWeaponInfoRe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

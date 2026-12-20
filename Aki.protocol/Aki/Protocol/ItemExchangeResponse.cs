@@ -11,15 +11,15 @@ public sealed class ItemExchangeResponse : IMessage<ItemExchangeResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemIdFieldNumber = 10;
+	public const int ItemIdFieldNumber = 1;
 
 	private int itemId_;
 
-	public const int ItemCountFieldNumber = 13;
+	public const int ItemCountFieldNumber = 2;
 
 	private int itemCount_;
 
@@ -178,20 +178,20 @@ public sealed class ItemExchangeResponse : IMessage<ItemExchangeResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ItemId);
 		}
 		if (ItemCount != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ItemCount);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ItemExchangeResponse : IMessage<ItemExchangeResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 80u:
+			case 8u:
 				ItemId = input.ReadInt32();
 				break;
-			case 104u:
+			case 16u:
 				ItemCount = input.ReadInt32();
+				break;
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

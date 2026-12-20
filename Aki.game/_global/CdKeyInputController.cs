@@ -48,9 +48,9 @@ public class CdKeyInputController : UiControllerBase
 				{
 					CdKeyVerifyRequest val = CdKeyVerifyRequest.Create();
 					val.CdKey = cdKeyString;
-					Log.Instance.Info((ELogModule)48, (ELogAuthor)38, "请求CdKey兑换", new ReadOnlySpan<(string, object)>(("CdKey", (object)cdKeyString)));
+					Log.Instance.Info((ELogModule)50, (ELogAuthor)38, "请求CdKey兑换", new ReadOnlySpan<(string, object)>(("CdKey", (object)cdKeyString)));
 					cdKeyInputController.StartCdKeyUseCoolDown();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17701, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26546, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);

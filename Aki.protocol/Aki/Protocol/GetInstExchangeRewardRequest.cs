@@ -11,7 +11,7 @@ public sealed class GetInstExchangeRewardRequest : IMessage<GetInstExchangeRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ExchangeCountFieldNumber = 12;
+	public const int ExchangeCountFieldNumber = 11;
 
 	private int exchangeCount_;
 
@@ -126,7 +126,7 @@ public sealed class GetInstExchangeRewardRequest : IMessage<GetInstExchangeRewar
 	{
 		if (ExchangeCount != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ExchangeCount);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GetInstExchangeRewardRequest : IMessage<GetInstExchangeRewar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

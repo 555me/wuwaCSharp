@@ -24,7 +24,7 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInit_003Ed__17 : IAsyncStateMachine
+	private struct _003CInit_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -71,7 +71,7 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__17>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__21>(ref val2, ref this);
 						return;
 					}
 				}
@@ -114,7 +114,7 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewKeySettingRowKeyItem_003Ed__20 : IAsyncStateMachine
+	private struct _003CNewKeySettingRowKeyItem_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -126,15 +126,15 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 
 		private void MoveNext()
 		{
-			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			KeySettingRowContainerItem keySettingRowContainerItem = _003C_003E4__this;
 			try
@@ -145,7 +145,7 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00ac;
+					goto IL_00d2;
 				}
 				UUIItem? item = keySettingRowContainerItem.GetItem(2);
 				AActor val2 = ((item != null) ? ((UActorComponent)item).GetOwner() : null);
@@ -153,19 +153,20 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 				{
 					keySettingRowContainerItem.KeySettingRowKeyItem = new KeySettingRowKeyItem();
 					keySettingRowContainerItem.KeySettingRowKeyItem.BindOnWaitInput(keySettingRowContainerItem.OnWaitKeyInput);
+					keySettingRowContainerItem.KeySettingRowKeyItem.BindHoverCallbacks(keySettingRowContainerItem.OnKeyHover, keySettingRowContainerItem.OnKeyUnHover);
 					UniTask val3 = keySettingRowContainerItem.KeySettingRowKeyItem.CreateThenShowByActorAsync(val2);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewKeySettingRowKeyItem_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewKeySettingRowKeyItem_003Ed__24>(ref val, ref this);
 						return;
 					}
-					goto IL_00ac;
+					goto IL_00d2;
 				}
 				goto end_IL_000e;
-				IL_00ac:
+				IL_00d2:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -200,7 +201,7 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewKeySettingRowTypeItem_003Ed__23 : IAsyncStateMachine
+	private struct _003CNewKeySettingRowTypeItem_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -244,7 +245,7 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewKeySettingRowTypeItem_003Ed__23>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewKeySettingRowTypeItem_003Ed__27>(ref val, ref this);
 						return;
 					}
 					goto IL_0095;
@@ -296,6 +297,18 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 	private Action<KeySettingRowData?>? OnHoverCallback;
 
 	private Action<KeySettingRowData?>? OnUnHoverCallback;
+
+	private bool IsDualKeyRow
+	{
+		get
+		{
+			if (MenuModel.Instance.KeySettingInputControllerType == EInputControllerType.Gamepad)
+			{
+				return KeySettingRowData?.SubRowData != null;
+			}
+			return false;
+		}
+	}
 
 	protected override void OnRegisterComponent()
 	{
@@ -354,12 +367,28 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 
 	private void OnHover()
 	{
-		OnHoverCallback?.Invoke(KeySettingRowData);
+		if (!IsDualKeyRow)
+		{
+			OnHoverCallback?.Invoke(KeySettingRowKeyItem?.GetActiveRowData() ?? KeySettingRowData);
+		}
 	}
 
 	private void OnUnHover()
 	{
-		OnUnHoverCallback?.Invoke(KeySettingRowData);
+		if (!IsDualKeyRow)
+		{
+			OnUnHoverCallback?.Invoke(KeySettingRowKeyItem?.GetActiveRowData() ?? KeySettingRowData);
+		}
+	}
+
+	private void OnKeyHover(KeySettingRowData? data)
+	{
+		OnHoverCallback?.Invoke(data);
+	}
+
+	private void OnKeyUnHover(KeySettingRowData? data)
+	{
+		OnUnHoverCallback?.Invoke(data);
 	}
 
 	public void BindOnToggleStateChanged(Action<KeySettingRowContainerItem, EToggleState> onToggleStateChanged)
@@ -377,23 +406,24 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 		OnUnHoverCallback = onUnHoverCallback;
 	}
 
-	[AsyncStateMachine(typeof(_003CInit_003Ed__17))]
+	[AsyncStateMachine(typeof(_003CInit_003Ed__21))]
 	public UniTask Init(UUIItem actor)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInit_003Ed__17 obj = default;
+		_003CInit_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.actor = actor;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInit_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInit_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void ClearItem()
 	{
+		KeySettingRowKeyItem?.ClearData();
 		KeySettingRowData = null;
 	}
 
@@ -417,6 +447,7 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 		}
 		case EKeySettingRowType.KeyType:
 		{
+			KeySettingRowKeyItem?.ClearData();
 			UUIExtendToggle? extendToggle = GetExtendToggle(0);
 			if (extendToggle != null)
 			{
@@ -432,17 +463,17 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 		SetToggleState(data.IsExpandDetail);
 	}
 
-	[AsyncStateMachine(typeof(_003CNewKeySettingRowKeyItem_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CNewKeySettingRowKeyItem_003Ed__24))]
 	private UniTask NewKeySettingRowKeyItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewKeySettingRowKeyItem_003Ed__20 obj = default;
+		_003CNewKeySettingRowKeyItem_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewKeySettingRowKeyItem_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewKeySettingRowKeyItem_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -456,17 +487,17 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 		OnWaitInput = onWaitInput;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewKeySettingRowTypeItem_003Ed__23))]
+	[AsyncStateMachine(typeof(_003CNewKeySettingRowTypeItem_003Ed__27))]
 	private UniTask NewKeySettingRowTypeItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewKeySettingRowTypeItem_003Ed__23 obj = default;
+		_003CNewKeySettingRowTypeItem_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewKeySettingRowTypeItem_003Ed__23>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewKeySettingRowTypeItem_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -489,9 +520,9 @@ public class KeySettingRowContainerItem : UiPanelBase, IDynamicScrollItem<KeySet
 		}
 	}
 
-	public void SetSelected(bool bSelected)
+	public void SetSelected(bool bSelected, KeySettingRowData? selectedData = null)
 	{
-		KeySettingRowKeyItem?.SetSelected(bSelected);
+		KeySettingRowKeyItem?.SetSelected(bSelected, selectedData);
 	}
 
 	public void SetDetailItemVisible(bool bVisible)

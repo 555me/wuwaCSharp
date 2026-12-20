@@ -159,7 +159,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 				goto end_IL_0007;
 				IL_00a0:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-BattleView已重置", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-BattleView已重置", default(ReadOnlySpan<(string, object)>));
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -329,7 +329,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					goto IL_025b;
 					IL_01a2:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-已到Start段", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-已到Start段", default(ReadOnlySpan<(string, object)>));
 					if (!guqinSubController.CheckAborted())
 					{
 						float currentMontageBlendInTime = guqinSubController.GetCurrentMontageBlendInTime();
@@ -394,7 +394,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					if (!guqinSubController.CheckAborted())
 					{
 						LevelLoadingController.Instance.CloseLoading((qteData == null) ? ELoadingReason.MusicalInstrument : ELoadingReason.Common, "GuqinSubController.Enter", null, 0.5f);
-						Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-黑幕已关闭", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-黑幕已关闭", default(ReadOnlySpan<(string, object)>));
 						val3 = guqinSubController.WaitMontageSection(CharacterNameDefines.Instance.LOOP_SECTION);
 						val2 = val3.GetAwaiter();
 						if (!val2.IsCompleted)
@@ -410,7 +410,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					goto end_IL_000e;
 					IL_0316:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-已到Loop段", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-已到Loop段", default(ReadOnlySpan<(string, object)>));
 					if (!guqinSubController.CheckAborted())
 					{
 						val = guqinSubController.CreateView().GetAwaiter();
@@ -433,12 +433,12 @@ public class GuqinSubController : MusicalInstrumentSubController
 				}
 				else if (!result2)
 				{
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-打开界面失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-打开界面失败", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入完成", default(ReadOnlySpan<(string, object)>));
 					result = true;
 				}
 				end_IL_000e:;
@@ -549,7 +549,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 				goto end_IL_000e;
 				IL_00e0:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-黑幕已打开", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-黑幕已打开", default(ReadOnlySpan<(string, object)>));
 				val2 = guqinSubController.EnterInternal(_003CqteData_003E5__2).GetAwaiter();
 				if (!val2.IsCompleted)
 				{
@@ -694,7 +694,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 				{
 				default:
 					_003CqteData_003E5__2 = guqinSubController.GetSubModel()?.GetQteData();
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:退出开始", new ReadOnlySpan<(string, object)>(("HasQte", (object)(_003CqteData_003E5__2 != null))));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:退出开始", new ReadOnlySpan<(string, object)>(("HasQte", (object)(_003CqteData_003E5__2 != null))));
 					guqinSubController.RemoveExitEvents();
 					guqinSubController.CancelWaitMontage();
 					guqinSubController.DestroyView();
@@ -768,7 +768,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					}
 					IL_01da:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:退出-QTE音频已结束", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:退出-QTE音频已结束", default(ReadOnlySpan<(string, object)>));
 					goto IL_0201;
 					IL_0201:
 					if (guqinSubController.IsEntityOnStage())
@@ -788,7 +788,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					goto IL_029e;
 					IL_0521:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:退出-服务器已应答", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:退出-服务器已应答", default(ReadOnlySpan<(string, object)>));
 					LevelLoadingController.Instance.CloseLoading(ELoadingReason.MusicalInstrument, "GuqinSubController.Exit", null, 0.5f);
 					break;
 					IL_0343:
@@ -797,11 +797,11 @@ public class GuqinSubController : MusicalInstrumentSubController
 					buffer = default;
 					buffer[0] = ("EndTime", _003CendTime_003E5__3);
 					buffer[1] = ("BlendOutTime", _003CblendOutTime_003E5__4);
-					instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:退出-已到淡出位置", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:退出-已到淡出位置", (ReadOnlySpan<(string, object)>)buffer);
 					goto IL_03b4;
 					IL_0277:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:退出-已到End段", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:退出-已到End段", default(ReadOnlySpan<(string, object)>));
 					goto IL_029e;
 					IL_029e:
 					_003CendTime_003E5__3 = guqinSubController.GetMontageSectionEndTime(CharacterNameDefines.Instance.END_SECTION);
@@ -822,7 +822,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					goto IL_03b4;
 					IL_0142:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:退出-已到End段", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:退出-已到End段", default(ReadOnlySpan<(string, object)>));
 					goto IL_029e;
 					IL_03b4:
 					if (EventSystem.Instance.Has<int, int>(EEventName.OnSkillEnd, guqinSubController.OnSkillEnd))
@@ -841,7 +841,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					goto IL_046c;
 					IL_046c:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:退出-黑幕已打开", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:退出-黑幕已打开", default(ReadOnlySpan<(string, object)>));
 					if (_003CqteData_003E5__2 != null)
 					{
 						UiCameraModel.Instance.PopCameraHandle(guqinSubController.CameraHandle);
@@ -871,7 +871,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					guqinSubController.GetSubModel()?.ClearQteData();
 					break;
 				}
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:退出完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:退出完成", default(ReadOnlySpan<(string, object)>));
 				result = true;
 			}
 			catch (Exception exception)
@@ -970,7 +970,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					num = (_003C_003E1__state = -1);
 				}
 				bool result = val.GetResult();
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-服务器应答", new ReadOnlySpan<(string, object)>(("Success", (object)result)));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-服务器应答", new ReadOnlySpan<(string, object)>(("Success", (object)result)));
 				if (!result)
 				{
 					result2 = false;
@@ -1010,7 +1010,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 				else
 				{
 					guqinSubController.IsSkillStarted = true;
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-技能已释放", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-技能已释放", default(ReadOnlySpan<(string, object)>));
 					ItemInfo value = InventoryConfig.Instance.GetItemConfig(80700051).Value;
 					int restrictConditionGroupId = value.RestrictConditionGroupId;
 					guqinSubController.ConditionPassCallback = new ConditionPassCallback(guqinSubController.OnRestrictConditionCallback);
@@ -1099,7 +1099,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					}
 					ZitherPlayStateRequest val = ZitherPlayStateRequest.Create();
 					val.State = state;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21137, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18062, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1123,7 +1123,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 				}
 				else
 				{
-					if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrCode, (EResponseMessageId)25209))
+					if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrCode, (EResponseMessageId)18455))
 					{
 						loadTeamPromise = SceneTeamModel.Instance.LoadTeamPromise;
 						if (loadTeamPromise != null)
@@ -1167,7 +1167,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 				{
 					goto IL_0174;
 				}
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:等待编队期间场景或模式已切换", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:等待编队期间场景或模式已切换", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_0007;
 				IL_0174:
@@ -1256,7 +1256,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					}
 					goto IL_00d5;
 				}
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到当前实体", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到当前实体", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_0007;
 				IL_00cc:
@@ -1266,7 +1266,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 				bool flag2 = flag;
 				if (!flag2)
 				{
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:弹琴技能释放失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:弹琴技能释放失败", default(ReadOnlySpan<(string, object)>));
 				}
 				result = flag2;
 				end_IL_0007:;
@@ -1394,7 +1394,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 						}
 						goto IL_014f;
 					}
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_014f:
@@ -1530,7 +1530,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 						}
 						goto IL_013d;
 					}
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_013d:
@@ -1632,7 +1632,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 					}
 					goto IL_010a;
 				}
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到QTE音频事件", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到QTE音频事件", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_010a:
 				val.GetResult();
@@ -1737,7 +1737,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 		{
 			return false;
 		}
-		Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入中止", new ReadOnlySpan<(string, object)>(("Reason", (object)abortReason)));
+		Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入中止", new ReadOnlySpan<(string, object)>(("Reason", (object)abortReason)));
 		return true;
 	}
 
@@ -1776,7 +1776,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 		{
 			return false;
 		}
-		Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-限制条件已满足,取消进入", new ReadOnlySpan<(string, object)>(("ConditionGroupId", (object)restrictConditionGroupId)));
+		Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-限制条件已满足,取消进入", new ReadOnlySpan<(string, object)>(("ConditionGroupId", (object)restrictConditionGroupId)));
 		string conditionGroupHintText = LevelGeneralCommons.GetConditionGroupHintText(restrictConditionGroupId);
 		if (conditionGroupHintText != null)
 		{
@@ -1907,7 +1907,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 		MusicalInstrumentSubModel subModel = GetSubModel();
 		if (subModel == null)
 		{
-			Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到SubModel", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到SubModel", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1936,7 +1936,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 		CurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (CurrentEntity == null)
 		{
-			Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:进入-取不到弹琴实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:进入-取不到弹琴实体", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;
@@ -1970,7 +1970,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Old", CurrentEntity?.Id);
 			buffer[1] = ("New", SceneTeamModel.Instance.GetCurrentEntity?.Id);
-			instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:弹琴实体已被换下,触发退出", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:弹琴实体已被换下,触发退出", (ReadOnlySpan<(string, object)>)buffer);
 			UniTaskExtensions.Forget<bool>(MusicalInstrumentController.Instance.Exit(new MusicalInstrumentExitParam
 			{
 				Type = GetType()
@@ -1982,7 +1982,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 	{
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:世界模式已切换,触发退出", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:世界模式已切换,触发退出", default(ReadOnlySpan<(string, object)>));
 		UniTaskExtensions.Forget<bool>(MusicalInstrumentController.Instance.Exit(new MusicalInstrumentExitParam
 		{
 			Type = GetType()
@@ -2155,7 +2155,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 		BaseTagComponent baseTagComponent = (BaseTagComponent)obj2;
 		if (baseTagComponent == null)
 		{
-			Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到Tag组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到Tag组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int tagIdByName = GameplayTagUtils.GetTagIdByName("系统.活动.弹琴玩法.结束弹琴");
@@ -2213,7 +2213,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 			CharacterAnimationComponent characterAnimationComponent = (CharacterAnimationComponent)obj;
 			if (characterAnimationComponent == null)
 			{
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			characterAnimationComponent.MontageManager.PlayMontage(new IPlayMontageParam
@@ -2224,7 +2224,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到活动配置", new ReadOnlySpan<(string, object)>(("ActivityId", (object)111400001)));
+			Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到活动配置", new ReadOnlySpan<(string, object)>(("ActivityId", (object)111400001)));
 		}
 	}
 
@@ -2382,7 +2382,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 			CharacterAnimationComponent characterAnimationComponent = (CharacterAnimationComponent)obj;
 			if (characterAnimationComponent == null)
 			{
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			characterAnimationComponent.MontageManager.PlayMontage(new IPlayMontageParam
@@ -2393,7 +2393,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到活动配置", new ReadOnlySpan<(string, object)>(("ActivityId", (object)111400001)));
+			Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到活动配置", new ReadOnlySpan<(string, object)>(("ActivityId", (object)111400001)));
 		}
 	}
 
@@ -2413,7 +2413,7 @@ public class GuqinSubController : MusicalInstrumentSubController
 		CharacterAnimationComponent characterAnimationComponent = (CharacterAnimationComponent)obj;
 		if (characterAnimationComponent == null)
 		{
-			Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "古琴玩法:获取不到动画组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		characterAnimationComponent.MontageManager.StopMontage(new IStopMontageParam

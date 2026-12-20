@@ -182,7 +182,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 		}
 		if (!SeqPlayerToGuid.TryGetValue(sequencePlayerWeakRef, out string value2))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteMissingEventOnSeqOver:找不到Sequence的Guid", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteMissingEventOnSeqOver:找不到Sequence的Guid", new ReadOnlySpan<(string, object)>(("PbDataId", (object)PbDataId)));
 		}
 		else
 		{
@@ -243,7 +243,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 			buffer[0] = ("pbDataId", PbDataId);
 			buffer[1] = ("eventType", eventType);
 			buffer[2] = ("eventName", eventName);
-			instance.Error((ELogModule)74, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:找不到SequencePath", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:找不到SequencePath", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (!EventConfigMap.TryGetValue(pathName, out Dictionary<string, IMechanismEventInfo> value) || !value.TryGetValue(eventName, out var value2))
@@ -254,7 +254,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 			buffer2[1] = ("sequencePath", pathName);
 			buffer2[2] = ("eventType", eventType);
 			buffer2[3] = ("eventName", eventName);
-			instance2.Error((ELogModule)74, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:找不到事件配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)76, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:找不到事件配置", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		ISceneItemSeqEventCbType info = value2.Info;
@@ -266,7 +266,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 			buffer3[1] = ("sequencePath", pathName);
 			buffer3[2] = ("eventType", eventType);
 			buffer3[3] = ("eventName", eventName);
-			instance3.Error((ELogModule)74, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:事件类型不相同，配置有误", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)76, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:事件类型不相同，配置有误", (ReadOnlySpan<(string, object)>)buffer3);
 			return;
 		}
 		if ((int)info.Type == 1 && (int)executeType != 0)
@@ -278,7 +278,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 			buffer4[2] = ("eventType", eventType);
 			buffer4[3] = ("eventName", eventName);
 			buffer4[4] = ("executeType", executeType);
-			instance4.Error((ELogModule)74, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:执行事件错误，事件配置中不为ANS", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)76, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:执行事件错误，事件配置中不为ANS", (ReadOnlySpan<(string, object)>)buffer4);
 			return;
 		}
 		if ((int)info.Type == 0 && (int)executeType == 0)
@@ -290,7 +290,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 			buffer5[2] = ("eventType", eventType);
 			buffer5[3] = ("eventName", eventName);
 			buffer5[4] = ("executeType", executeType);
-			instance5.Error((ELogModule)74, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:执行事件错误，事件配置中不为AN", (ReadOnlySpan<(string, object)>)buffer5);
+			instance5.Error((ELogModule)76, (ELogAuthor)19, "SceneItemEventListenerComponent.ExecuteEvent:执行事件错误，事件配置中不为AN", (ReadOnlySpan<(string, object)>)buffer5);
 			return;
 		}
 		WeakReference<UMovieSceneSequencePlayer> orAddWeakSequencePlayer = GetOrAddWeakSequencePlayer(sequencePlayer);
@@ -354,7 +354,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 			buffer[1] = ("sequence", eventInfo.SeqGuid);
 			buffer[2] = ("eventType", name);
 			buffer[3] = ("eventName", eventInfo.Info.EventName);
-			instance.Error((ELogModule)119, (ELogAuthor)19, "SceneItemEventListenerComponent.GetEventObj,机关时间轴事件未定义", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)19, "SceneItemEventListenerComponent.GetEventObj,机关时间轴事件未定义", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		bool eventIsServerAction = MechanismEventCenter.Instance.GetEventIsServerAction(name);
@@ -384,7 +384,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("PbDataId", PbDataId);
 				buffer2[1] = ("sequence", eventInfo.SeqGuid);
-				instance2.Error((ELogModule)119, (ELogAuthor)19, "SceneItemEventListenerComponent.GetEventObj,通过sequencePlayer获取EventStates失败", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)122, (ELogAuthor)19, "SceneItemEventListenerComponent.GetEventObj,通过sequencePlayer获取EventStates失败", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -414,7 +414,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 			buffer[1] = ("sequence", eventInfo.SeqGuid);
 			buffer[2] = ("eventType", eventInfo.Info.Action.Name);
 			buffer[3] = ("eventName", eventInfo.Info.EventName);
-			instance.Error((ELogModule)119, (ELogAuthor)19, "SceneItemEventListenerComponent.DestroyEventObj,通过sequencePlayer获取EventStates失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)19, "SceneItemEventListenerComponent.DestroyEventObj,通过sequencePlayer获取EventStates失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!value.TryGetValue(eventInfo.Info.EventName, out var value2))
@@ -425,7 +425,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 			buffer2[1] = ("sequence", eventInfo.SeqGuid);
 			buffer2[2] = ("eventType", eventInfo.Info.Action.Name);
 			buffer2[3] = ("eventName", eventInfo.Info.EventName);
-			instance2.Error((ELogModule)119, (ELogAuthor)19, "SceneItemEventListenerComponent.DestroyEventObj,通过sequencePlayer获取EventObj失败", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)122, (ELogAuthor)19, "SceneItemEventListenerComponent.DestroyEventObj,通过sequencePlayer获取EventObj失败", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		value2.Dispose();
@@ -466,7 +466,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 		EntityHandle sceneBulletOwner = BulletController.Instance.GetSceneBulletOwner();
 		if (sceneBulletOwner == null || !sceneBulletOwner.IsInit)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "Bullet生成错误, 找不到场景子弹owner", new ReadOnlySpan<(string, object)>(("EntityID", (object)(long)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)17, "Bullet生成错误, 找不到场景子弹owner", new ReadOnlySpan<(string, object)>(("EntityID", (object)(long)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return 0;
 		}
 		return ((ObjectBase)(BulletController.Instance.CreateBulletCustomTarget((Entity?)(object)sceneBulletOwner.Entity, param.BulletId.ToString(), ActorComponent?.ActorTransform, new BulletController.BulletCreateParams(), ContextId)?)).Id ?? 0;
@@ -508,7 +508,7 @@ public class SceneItemEventListenerComponent : EntityComponent
 		{
 			return false;
 		}
-		if (sceneItemEventListenerComponent.SeqPlayerToWeak != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<UMovieSceneSequencePlayer, WeakReference<UMovieSceneSequencePlayer>>(SeqPlayerToWeak), "SeqPlayerToWeak"))
+		if (sceneItemEventListenerComponent.SeqPlayerToWeak != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)SeqPlayerToWeak), "SeqPlayerToWeak"))
 		{
 			return false;
 		}

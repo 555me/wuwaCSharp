@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.MaterialInstance")]
-[UnrealStructLayout(1888, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1888)]
+[UnrealStructLayout(2008, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2008)]
 public abstract class UMaterialInstance : UMaterialInterface, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.MaterialInstance";
@@ -194,15 +194,15 @@ public abstract class UMaterialInstance : UMaterialInterface, IUnrealUObject, IU
 		}
 	}
 
-	public unsafe uint UsageFlagWarnings
+	public unsafe ulong UsageFlagWarnings
 	{
 		get
 		{
-			return *(uint*)(NativePtr + __PropertyOffset_UsageFlagWarnings);
+			return *(ulong*)(NativePtr + __PropertyOffset_UsageFlagWarnings);
 		}
 		set
 		{
-			*(uint*)(NativePtr + __PropertyOffset_UsageFlagWarnings) = value;
+			*(ulong*)(NativePtr + __PropertyOffset_UsageFlagWarnings) = value;
 		}
 	}
 

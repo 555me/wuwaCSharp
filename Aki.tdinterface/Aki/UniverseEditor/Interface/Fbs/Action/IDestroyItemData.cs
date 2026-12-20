@@ -47,11 +47,6 @@ public struct IDestroyItemData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDestroyItemData GetRootAsIDestroyItemData(ByteBuffer _bb)
 	{
 		return GetRootAsIDestroyItemData(_bb, default);
@@ -73,67 +68,5 @@ public struct IDestroyItemData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDestroyItemData> CreateIDestroyItemData(FlatBufferBuilder builder, int ItemId = 0, int Count = 0, bool IsAll = false)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCount(builder, Count);
-		AddItemId(builder, ItemId);
-		AddIsAll(builder, IsAll);
-		return EndIDestroyItemData(builder);
-	}
-
-	public static void StartIDestroyItemData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddItemId(FlatBufferBuilder builder, int itemId)
-	{
-		builder.AddInt(0, itemId, 0);
-	}
-
-	public static void AddCount(FlatBufferBuilder builder, int count)
-	{
-		builder.AddInt(1, count, 0);
-	}
-
-	public static void AddIsAll(FlatBufferBuilder builder, bool isAll)
-	{
-		builder.AddBool(2, isAll, false);
-	}
-
-	public static Offset<IDestroyItemData> EndIDestroyItemData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDestroyItemData>(builder.EndTable());
-	}
-
-	public IDestroyItemDataT UnPack()
-	{
-		IDestroyItemDataT destroyItemDataT = new IDestroyItemDataT();
-		UnPackTo(destroyItemDataT);
-		return destroyItemDataT;
-	}
-
-	public void UnPackTo(IDestroyItemDataT _o)
-	{
-		_o.ItemId = ItemId;
-		_o.Count = Count;
-		_o.IsAll = IsAll;
-	}
-
-	public static Offset<IDestroyItemData> Pack(FlatBufferBuilder builder, IDestroyItemDataT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDestroyItemData(builder, _o.ItemId, _o.Count, _o.IsAll);
 	}
 }

@@ -13,13 +13,13 @@ public sealed class RoguelikeSeasonRewardReceiveRequest : IMessage<RoguelikeSeas
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SeasonIdFieldNumber = 4;
+	public const int SeasonIdFieldNumber = 12;
 
 	private int seasonId_;
 
-	public const int IndexFieldNumber = 1;
+	public const int IndexFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_index_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_index_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> index_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class RoguelikeSeasonRewardReceiveRequest : IMessage<RoguelikeSeas
 		index_.WriteTo(ref output, _repeated_index_codec);
 		if (SeasonId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(SeasonId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class RoguelikeSeasonRewardReceiveRequest : IMessage<RoguelikeSeas
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
+			case 24u:
+			case 26u:
 				index_.AddEntriesFrom(ref input, _repeated_index_codec);
 				break;
-			case 32u:
+			case 96u:
 				SeasonId = input.ReadInt32();
 				break;
 			}

@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Foliage.FoliageType")]
-[UnrealStructLayout(2472, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2472)]
+[UnrealStructLayout(2560, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2560)]
 public abstract class UFoliageType : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Foliage.FoliageType";

@@ -11,15 +11,15 @@ public sealed class DetectionTargetChangeNotify : IMessage<DetectionTargetChange
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MapIdFieldNumber = 10;
+	public const int MapIdFieldNumber = 12;
 
 	private int mapId_;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 8;
 
 	private int entityId_;
 
-	public const int ReasonFieldNumber = 8;
+	public const int ReasonFieldNumber = 13;
 
 	private DetectionTargetChangeReason reason_;
 
@@ -178,20 +178,20 @@ public sealed class DetectionTargetChangeNotify : IMessage<DetectionTargetChange
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason != DetectionTargetChangeReason.Kill)
+		if (EntityId != 0)
 		{
 			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)Reason);
+			output.WriteInt32(EntityId);
 		}
 		if (MapId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(MapId);
 		}
-		if (EntityId != 0)
+		if (Reason != DetectionTargetChangeReason.Kill)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(EntityId);
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class DetectionTargetChangeNotify : IMessage<DetectionTargetChange
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 64u:
-				Reason = (DetectionTargetChangeReason)input.ReadEnum();
+				EntityId = input.ReadInt32();
 				break;
-			case 80u:
+			case 96u:
 				MapId = input.ReadInt32();
 				break;
-			case 88u:
-				EntityId = input.ReadInt32();
+			case 104u:
+				Reason = (DetectionTargetChangeReason)input.ReadEnum();
 				break;
 			}
 		}

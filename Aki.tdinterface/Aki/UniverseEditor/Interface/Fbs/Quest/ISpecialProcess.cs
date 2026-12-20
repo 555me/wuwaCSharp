@@ -21,11 +21,6 @@ public struct ISpecialProcess : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISpecialProcess GetRootAsISpecialProcess(ByteBuffer _bb)
 	{
 		return GetRootAsISpecialProcess(_bb, default);
@@ -47,53 +42,5 @@ public struct ISpecialProcess : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISpecialProcess> CreateISpecialProcess(FlatBufferBuilder builder, ESpecialProcess Type = ESpecialProcess.LowMemorySceneSwitch)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISpecialProcess(builder);
-	}
-
-	public static void StartISpecialProcess(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpecialProcess type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISpecialProcess> EndISpecialProcess(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISpecialProcess>(builder.EndTable());
-	}
-
-	public ISpecialProcessT UnPack()
-	{
-		ISpecialProcessT specialProcessT = new ISpecialProcessT();
-		UnPackTo(specialProcessT);
-		return specialProcessT;
-	}
-
-	public void UnPackTo(ISpecialProcessT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISpecialProcess> Pack(FlatBufferBuilder builder, ISpecialProcessT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISpecialProcess(builder, _o.Type);
 	}
 }

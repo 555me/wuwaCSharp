@@ -181,7 +181,7 @@ public class TimeOfDayView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("this.StartSecond", StartSecond);
 			buffer[1] = ("this.ToSecond", ToSecond);
-			instance.Warn((ELogModule)92, (ELogAuthor)16, "TodTimeAdjustingClock", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)94, (ELogAuthor)16, "TodTimeAdjustingClock", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -479,7 +479,7 @@ public class TimeOfDayView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		TimeOfDayController.Instance.AdjustTime(TimeAdjustingClock.ToSecond, (SceneDateUpdateReason)2);
 		TimeOfDayController.Instance.PauseTime();
 		UiLayer.Instance.SetShowNormalMaskLayer(show: true);
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)28, "OnClickBtnConfirm:" + ((UnrealUObject)CameraModel.Instance.MainModel.CurrentCameraActor).GetName(), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)28, "OnClickBtnConfirm:" + ((UnrealUObject)CameraModel.Instance.MainModel.CurrentCameraActor).GetName(), default(ReadOnlySpan<(string, object)>));
 		int? intConfig = ConfigCommonParamById.GetIntConfig("TimeCameraSettingName");
 		int? intConfig2 = ConfigCommonParamById.GetIntConfig("TimeCameraBlendDataName");
 		CameraHandleData = UiCameraModel.Instance.PlayCameraAnimationFromCurrent(intConfig.ToString(), intConfig2.ToString());

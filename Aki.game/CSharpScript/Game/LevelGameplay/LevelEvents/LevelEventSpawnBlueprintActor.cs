@@ -394,7 +394,7 @@ public class LevelEventSpawnBlueprintActor : LevelEventBase
 				buffer[0] = ("inParams", _003C_003E8__1.inParams);
 				buffer[1] = ("trackTargetWhileRotateActor", _003C_003E8__1.trackTargetWhileRotateActor);
 				buffer[2] = ("destructibleActor", _003C_003E8__1.destructibleActor);
-				instance.Error((ELogModule)119, (ELogAuthor)73, "[LevelEventSpawnBlueprintActor] 没有生成正确的Actor", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)73, "[LevelEventSpawnBlueprintActor] 没有生成正确的Actor", (ReadOnlySpan<(string, object)>)buffer);
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -449,7 +449,7 @@ public class LevelEventSpawnBlueprintActor : LevelEventBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("inParams", inParams);
 				buffer[1] = ("context", context);
-				instance.Error((ELogModule)119, (ELogAuthor)73, "[LevelEventSpawnBlueprintActor] 无效参数", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)73, "[LevelEventSpawnBlueprintActor] 无效参数", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (actionSpawnBlueprintActor.SpawnBlueprintParam.Type == ELevelEventBlueprintToSpawnType.DestructibleStoneTrackTargetWhileRotate)
 			{

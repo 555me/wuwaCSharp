@@ -46,8 +46,6 @@ public class IGlobalConfig_SetValue
 
 	public string LevelPlayListExportDir;
 
-	public string DynamicLevelPlayListExportDir;
-
 	public string TwoDimensionLevelListDir;
 
 	public string DangoBrawlObjectTemplateDir;
@@ -152,6 +150,8 @@ public class IGlobalConfig_SetValue
 
 	public string? QuestRefMp4Path;
 
+	public string AudioRefDataPath;
+
 	public string? BehaviorTreeFragmentDir;
 
 	public string? CommonBtDir;
@@ -163,6 +163,8 @@ public class IGlobalConfig_SetValue
 	public string GlobalFixConfigPath;
 
 	public string AreaFunctionConfigPath;
+
+	public string GridPaintingLevelConfigPath;
 
 	public string DynamicSpawnMonsterRandomPoolConfigPath;
 

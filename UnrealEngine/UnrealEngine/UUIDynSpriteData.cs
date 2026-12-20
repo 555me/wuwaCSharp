@@ -17,6 +17,10 @@ public class UUIDynSpriteData : ULGUISpriteData_BaseObject, IUnrealUObject, IUnr
 
 	internal static int __PropertyOffset_DynAtlasTexture;
 
+	internal static int __PropertyOffset_SpriteInfo;
+
+	private FLGUISpriteInfo? _SpriteInfo;
+
 	internal static int __PropertyOffset_OriginSpritePath;
 
 	private FSoftObjectPath? _OriginSpritePath;
@@ -34,6 +38,19 @@ public class UUIDynSpriteData : ULGUISpriteData_BaseObject, IUnrealUObject, IUnr
 		set
 		{
 			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_DynAtlasTexture), value);
+		}
+	}
+
+	public FLGUISpriteInfo SpriteInfo
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _SpriteInfo ?? (_SpriteInfo = new FLGUISpriteInfo(NativePtr + __PropertyOffset_SpriteInfo, this));
+		}
+		set
+		{
+			UnrealReflectionUtils.CopyNativeStruct(FLGUISpriteInfo.StaticStruct(), NativePtr + __PropertyOffset_SpriteInfo, value.NativePtr);
 		}
 	}
 

@@ -51,7 +51,7 @@ public sealed class SolarSchoolForumGameplay : SolarSchoolGameplayBase, ISolarSc
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("configId", GameplayId);
 			buffer[1] = ("posts", postListArray);
-			instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Forum] 展示论坛帖子", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Forum] 展示论坛帖子", (ReadOnlySpan<(string, object)>)buffer);
 			SolarSchoolForumView? view = View;
 			if (view != null)
 			{

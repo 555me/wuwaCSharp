@@ -13,33 +13,33 @@ public sealed class TowerDefenceEndNotify : IMessage<TowerDefenceEndNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SuccessFieldNumber = 13;
+	public const int SuccessFieldNumber = 11;
 
 	private bool success_;
 
-	public const int ScoreFieldNumber = 6;
+	public const int ScoreFieldNumber = 10;
 
 	private int score_;
 
-	public const int MaxScoreFieldNumber = 5;
+	public const int MaxScoreFieldNumber = 6;
 
 	private int maxScore_;
 
-	public const int InstIdFieldNumber = 10;
+	public const int InstIdFieldNumber = 1;
 
 	private int instId_;
 
-	public const int PassTimeFieldNumber = 8;
+	public const int PassTimeFieldNumber = 4;
 
 	private int passTime_;
 
-	public const int MinPassTimeFieldNumber = 11;
+	public const int MinPassTimeFieldNumber = 5;
 
 	private int minPassTime_;
 
-	public const int BattleInfoFieldNumber = 15;
+	public const int BattleInfoFieldNumber = 3;
 
-	private static readonly FieldCodec<TowerDefenceRoleScoreInfo> _repeated_battleInfo_codec = FieldCodec.ForMessage<TowerDefenceRoleScoreInfo>(122u, TowerDefenceRoleScoreInfo.Parser);
+	private static readonly FieldCodec<TowerDefenceRoleScoreInfo> _repeated_battleInfo_codec = FieldCodec.ForMessage<TowerDefenceRoleScoreInfo>(26u, TowerDefenceRoleScoreInfo.Parser);
 
 	private readonly RepeatedField<TowerDefenceRoleScoreInfo> battleInfo_ = new RepeatedField<TowerDefenceRoleScoreInfo>();
 
@@ -277,37 +277,37 @@ public sealed class TowerDefenceEndNotify : IMessage<TowerDefenceEndNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (MaxScore != 0)
+		if (InstId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(InstId);
+		}
+		battleInfo_.WriteTo(ref output, _repeated_battleInfo_codec);
+		if (PassTime != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(PassTime);
+		}
+		if (MinPassTime != 0)
 		{
 			output.WriteRawTag((byte)40);
+			output.WriteInt32(MinPassTime);
+		}
+		if (MaxScore != 0)
+		{
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(MaxScore);
 		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(Score);
-		}
-		if (PassTime != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(PassTime);
-		}
-		if (InstId != 0)
-		{
 			output.WriteRawTag((byte)80);
-			output.WriteInt32(InstId);
-		}
-		if (MinPassTime != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(MinPassTime);
+			output.WriteInt32(Score);
 		}
 		if (Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(Success);
 		}
-		battleInfo_.WriteTo(ref output, _repeated_battleInfo_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -405,26 +405,26 @@ public sealed class TowerDefenceEndNotify : IMessage<TowerDefenceEndNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				MaxScore = input.ReadInt32();
-				break;
-			case 48u:
-				Score = input.ReadInt32();
-				break;
-			case 64u:
-				PassTime = input.ReadInt32();
-				break;
-			case 80u:
+			case 8u:
 				InstId = input.ReadInt32();
 				break;
-			case 88u:
+			case 26u:
+				battleInfo_.AddEntriesFrom(ref input, _repeated_battleInfo_codec);
+				break;
+			case 32u:
+				PassTime = input.ReadInt32();
+				break;
+			case 40u:
 				MinPassTime = input.ReadInt32();
 				break;
-			case 104u:
-				Success = input.ReadBool();
+			case 48u:
+				MaxScore = input.ReadInt32();
 				break;
-			case 122u:
-				battleInfo_.AddEntriesFrom(ref input, _repeated_battleInfo_codec);
+			case 80u:
+				Score = input.ReadInt32();
+				break;
+			case 88u:
+				Success = input.ReadBool();
 				break;
 			}
 		}

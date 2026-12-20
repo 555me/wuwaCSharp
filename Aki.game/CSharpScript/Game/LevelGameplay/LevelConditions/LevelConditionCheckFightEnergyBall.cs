@@ -10,13 +10,13 @@ public class LevelConditionCheckFightEnergyBall : LevelConditionBase
 	{
 		if (inConditionInfo.LimitParamsLength == 0)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		int num = int.Parse(inConditionInfo.GetLimitParams("能量球状态"));
 		if (num < 0 || num > 2)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的能量球状态只能是0，1", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{inConditionInfo.Id}的能量球状态只能是0，1", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		EntityHandle? getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;

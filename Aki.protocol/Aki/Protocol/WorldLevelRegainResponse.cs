@@ -11,19 +11,19 @@ public sealed class WorldLevelRegainResponse : IMessage<WorldLevelRegainResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int OriginWorldLevelFieldNumber = 4;
+	public const int OriginWorldLevelFieldNumber = 3;
 
 	private int originWorldLevel_;
 
-	public const int CurWorldLevelFieldNumber = 8;
+	public const int CurWorldLevelFieldNumber = 2;
 
 	private int curWorldLevel_;
 
-	public const int WorldLevelTimeStampFieldNumber = 1;
+	public const int WorldLevelTimeStampFieldNumber = 15;
 
 	private int worldLevelTimeStamp_;
 
@@ -205,25 +205,25 @@ public sealed class WorldLevelRegainResponse : IMessage<WorldLevelRegainResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (WorldLevelTimeStamp != 0)
+		if (CurWorldLevel != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(WorldLevelTimeStamp);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(CurWorldLevel);
 		}
 		if (OriginWorldLevel != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(OriginWorldLevel);
-		}
-		if (CurWorldLevel != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(CurWorldLevel);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (WorldLevelTimeStamp != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(WorldLevelTimeStamp);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class WorldLevelRegainResponse : IMessage<WorldLevelRegainResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				WorldLevelTimeStamp = input.ReadInt32();
-				break;
-			case 32u:
-				OriginWorldLevel = input.ReadInt32();
-				break;
-			case 64u:
+			case 16u:
 				CurWorldLevel = input.ReadInt32();
 				break;
-			case 80u:
+			case 24u:
+				OriginWorldLevel = input.ReadInt32();
+				break;
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 120u:
+				WorldLevelTimeStamp = input.ReadInt32();
 				break;
 			}
 		}

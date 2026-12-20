@@ -198,12 +198,12 @@ public class RangeComponentNetworkHelper
 		buffer[9] = ("RoleTriggerCapsuleRadius", (myRoleCapsuleComponent != null) ? new float?(myRoleCapsuleComponent.CapsuleRadius) : ((float?)null));
 		buffer[10] = ("RoleTriggerCapsuleCollisionEnabled", (myRoleCapsuleComponent != null) ? new Nullable(((UPrimitiveComponent)myRoleCapsuleComponent).GetCollisionEnabled()) : ((Nullable)null));
 		buffer[11] = ("RoleTriggerCapsuleCollisionProfileName", (myRoleCapsuleComponent != null) ? ((object)((UPrimitiveComponent)myRoleCapsuleComponent).GetCollisionProfileName()/*cast due to constrained. prefix*/).ToString() : null);
-		instance.Info((ELogModule)74, (ELogAuthor)40, "[RangeComp] 本机玩家进出:(发起PlayerAccessRange)", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)40, "[RangeComp] 本机玩家进出:(发起PlayerAccessRange)", (ReadOnlySpan<(string, object)>)buffer);
 		PlayerAccessRangeRequest val = PlayerAccessRangeRequest.Create();
 		val.RangeEntityId = CreatureDataComp.GetCreatureDataId();
 		val.AccessRangeType = (AccessRangeType)(!isEnter);
 		CancellationToken requestToken = LifecycleToken;
-		Net.Instance.Call((ERequestMessageId)20505, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27774, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0015: Expected Obj, but got Unknown
@@ -278,7 +278,7 @@ public class RangeComponentNetworkHelper
 					buffer[3] = ("OtherPbDataId", creatureDataComponent?.GetPbDataId());
 					buffer[4] = ("OtherCreatureId", num);
 					buffer[5] = ("OtherPos", baseActorComponent?.ActorLocationProxy);
-					instance.Info((ELogModule)74, (ELogAuthor)40, "[RangeComp] 实体进出:(加入EntityAccessRange队列)", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)76, (ELogAuthor)40, "[RangeComp] 实体进出:(加入EntityAccessRange队列)", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				WorldEntity? entity3 = accessEntityHandle.Entity;
 				((entity3 != null) ? ((Entity)entity3).GetComponent<BaseActorComponent>() : null)?.ResetLocationCachedTime();
@@ -295,7 +295,7 @@ public class RangeComponentNetworkHelper
 		val.AccessEntityIds.Add((IEnumerable<long>)list);
 		val.AccessRangeType = (AccessRangeType)(!isEnter);
 		CancellationToken requestToken = LifecycleToken;
-		Net.Instance.Call((ERequestMessageId)22475, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25863, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0015: Expected Obj, but got Unknown
@@ -349,7 +349,7 @@ public class RangeComponentNetworkHelper
 		val.InRangeEntityIds.Add((IEnumerable<long>)inRangeEntityIds);
 		val.IsPlayerInRange = isPlayerInRange;
 		CancellationToken requestToken = LifecycleToken;
-		Net.Instance.Call((ERequestMessageId)16207, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29172, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0023: Expected Obj, but got Unknown
@@ -382,7 +382,7 @@ public class RangeComponentNetworkHelper
 				buffer[1] = ("PbDataId", pbDataId);
 				buffer[2] = ("PlayerId", playerId);
 				buffer[3] = ("ErrorCode", (response != null) ? new Nullable(response.ErrorCode) : ((Nullable)null));
-				instance.Error((ELogModule)74, (ELogAuthor)40, "[RangeComponent] ReqInitRange出错", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)40, "[RangeComponent] ReqInitRange出错", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -404,7 +404,7 @@ public class RangeComponentNetworkHelper
 				buffer2[0] = ("CreatureDataId", creatureDataId);
 				buffer2[1] = ("PbDataId", pbDataId);
 				buffer2[2] = ("PlayerId", playerId);
-				instance2.Warn((ELogModule)74, (ELogAuthor)40, "[RangeComponent] ReqInitRange服务器返回时，范围实体已销毁", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)76, (ELogAuthor)40, "[RangeComponent] ReqInitRange服务器返回时，范围实体已销毁", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		});
 	}

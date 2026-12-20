@@ -13,21 +13,21 @@ public sealed class SecRoleFightFlowRequest : IMessage<SecRoleFightFlowRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogIdFieldNumber = 7;
+	public const int LogIdFieldNumber = 5;
 
 	private long logId_;
 
-	public const int ClientTimeFieldNumber = 15;
+	public const int ClientTimeFieldNumber = 9;
 
 	private string clientTime_ = "";
 
-	public const int SecRoleFightFlowDataListFieldNumber = 13;
+	public const int SecRoleFightFlowDataListFieldNumber = 12;
 
-	private static readonly FieldCodec<SecRoleFightFlowData> _repeated_secRoleFightFlowDataList_codec = FieldCodec.ForMessage<SecRoleFightFlowData>(106u, SecRoleFightFlowData.Parser);
+	private static readonly FieldCodec<SecRoleFightFlowData> _repeated_secRoleFightFlowDataList_codec = FieldCodec.ForMessage<SecRoleFightFlowData>(98u, SecRoleFightFlowData.Parser);
 
 	private readonly RepeatedField<SecRoleFightFlowData> secRoleFightFlowDataList_ = new RepeatedField<SecRoleFightFlowData>();
 
-	public const int LogTypeFieldNumber = 2;
+	public const int LogTypeFieldNumber = 8;
 
 	private AceBattleAntiCheatingLogType logType_;
 
@@ -196,22 +196,22 @@ public sealed class SecRoleFightFlowRequest : IMessage<SecRoleFightFlowRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (LogType != AceBattleAntiCheatingLogType.LogTypeSecGetReportData2Flow)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)LogType);
-		}
 		if (LogId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(LogId);
 		}
-		secRoleFightFlowDataList_.WriteTo(ref output, _repeated_secRoleFightFlowDataList_codec);
+		if (LogType != AceBattleAntiCheatingLogType.LogTypeSecGetReportData2Flow)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteEnum((int)LogType);
+		}
 		if (ClientTime.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)74);
 			output.WriteString(ClientTime);
 		}
+		secRoleFightFlowDataList_.WriteTo(ref output, _repeated_secRoleFightFlowDataList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class SecRoleFightFlowRequest : IMessage<SecRoleFightFlowRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				LogType = (AceBattleAntiCheatingLogType)input.ReadEnum();
-				break;
-			case 56u:
+			case 40u:
 				LogId = input.ReadInt64();
 				break;
-			case 106u:
-				secRoleFightFlowDataList_.AddEntriesFrom(ref input, _repeated_secRoleFightFlowDataList_codec);
+			case 64u:
+				LogType = (AceBattleAntiCheatingLogType)input.ReadEnum();
 				break;
-			case 122u:
+			case 74u:
 				ClientTime = input.ReadString();
+				break;
+			case 98u:
+				secRoleFightFlowDataList_.AddEntriesFrom(ref input, _repeated_secRoleFightFlowDataList_codec);
 				break;
 			}
 		}

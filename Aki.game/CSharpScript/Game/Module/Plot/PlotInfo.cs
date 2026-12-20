@@ -68,6 +68,8 @@ public class PlotInfo : IStaticVariableResetter
 
 	public IStateProgramSpecialProcessChangeTeamOptimization? ProgramSpecialProcess;
 
+	public bool UseConditionalText;
+
 	private string? FormatIdInner;
 
 	private static Pool<PlotInfo> Pool => _pool;
@@ -115,7 +117,7 @@ public class PlotInfo : IStaticVariableResetter
 		PreloadSequenceUiData = new List<string>();
 	}
 
-	public void Init(bool isServerNotify, long flowIncId, string flowListName, int flowId, int stateId, List<ActionInfo> stateActions, bool keepMusic, GeneralContext? context, bool isAsync, UiParam? uiParam = null, bool canBeAbandoned = false, bool isSkip = false, Vector? pos = null, bool checkPreload = false, Action? callback = null, bool isTeleportTransition = false, IStateProgramSpecialProcessChangeTeamOptimization? programSpecialProcess = null)
+	public void Init(bool isServerNotify, long flowIncId, string flowListName, int flowId, int stateId, List<ActionInfo> stateActions, bool keepMusic, GeneralContext? context, bool isAsync, UiParam? uiParam = null, bool canBeAbandoned = false, bool isSkip = false, Vector? pos = null, bool checkPreload = false, Action? callback = null, bool isTeleportTransition = false, IStateProgramSpecialProcessChangeTeamOptimization? programSpecialProcess = null, bool useConditionalText = false)
 	{
 		FlowListName = flowListName;
 		FlowId = flowId;
@@ -135,6 +137,7 @@ public class PlotInfo : IStaticVariableResetter
 		Callback = callback;
 		IsTeleportTransition = isTeleportTransition;
 		ProgramSpecialProcess = programSpecialProcess;
+		UseConditionalText = useConditionalText;
 		Seamless = checkPreload;
 		AnalyzeLevel(this, stateActions);
 	}
@@ -162,7 +165,7 @@ public class PlotInfo : IStaticVariableResetter
 		if (actions.Count > 0)
 		{
 			ActionInfo val2 = actions[0];
-			if ((int)val2.Name == 79)
+			if ((int)val2.Name == 81)
 			{
 				ActionParams val3 = val2.Params;
 				SetPlotMode val4 = (SetPlotMode)(object)((val3 is SetPlotMode) ? val3 : null);
@@ -184,7 +187,7 @@ public class PlotInfo : IStaticVariableResetter
 		if (!fadeBegin.HasValue && actions.Count > 1)
 		{
 			ActionInfo val5 = actions[1];
-			if ((int)val5.Name == 181)
+			if ((int)val5.Name == 185)
 			{
 				ActionParams val6 = val5.Params;
 				FadeInScreen val7 = (FadeInScreen)(object)((val6 is FadeInScreen) ? val6 : null);
@@ -196,12 +199,12 @@ public class PlotInfo : IStaticVariableResetter
 			string text = "";
 			foreach (ActionInfo action in actions)
 			{
-				if ((int)action.Name == 79)
+				if ((int)action.Name == 81)
 				{
 					ActionParams val8 = action.Params;
 					text = ((SetPlotMode)((val8 is SetPlotMode) ? val8 : null)).Mode;
 				}
-				else if ((int)action.Name == 85 && (text == EPlotLevel.LevelB.ToEnumString() || text == EPlotLevel.LevelA.ToEnumString()))
+				else if ((int)action.Name == 87 && (text == EPlotLevel.LevelB.ToEnumString() || text == EPlotLevel.LevelA.ToEnumString()))
 				{
 					ActionParams val9 = action.Params;
 					ShowTalk val10 = (ShowTalk)(object)((val9 is ShowTalk) ? val9 : null);
@@ -282,7 +285,7 @@ public class PlotInfo : IStaticVariableResetter
 		Dictionary<int, string> dictionary = new Dictionary<int, string>();
 		foreach (ActionInfo action in actions)
 		{
-			if ((int)action.Name != 85)
+			if ((int)action.Name != 87)
 			{
 				continue;
 			}
@@ -381,6 +384,7 @@ public class PlotInfo : IStaticVariableResetter
 		Callback = null;
 		IsTeleportTransition = false;
 		ProgramSpecialProcess = null;
+		UseConditionalText = false;
 	}
 
 	public static PlotInfo Create()

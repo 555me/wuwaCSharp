@@ -15,7 +15,7 @@ public sealed class DressPlayerTitleUpdateNotify : IMessage<DressPlayerTitleUpda
 
 	private int playerTitleId_;
 
-	public const int PlayerTitleExtraParamFieldNumber = 11;
+	public const int PlayerTitleExtraParamFieldNumber = 13;
 
 	private int playerTitleExtraParam_;
 
@@ -158,7 +158,7 @@ public sealed class DressPlayerTitleUpdateNotify : IMessage<DressPlayerTitleUpda
 		}
 		if (PlayerTitleExtraParam != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(PlayerTitleExtraParam);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class DressPlayerTitleUpdateNotify : IMessage<DressPlayerTitleUpda
 			case 40u:
 				PlayerTitleId = input.ReadInt32();
 				break;
-			case 88u:
+			case 104u:
 				PlayerTitleExtraParam = input.ReadInt32();
 				break;
 			}

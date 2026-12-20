@@ -453,6 +453,7 @@ public class MotorcycleTaskTabView : UiTabViewBase
 		{
 			MotorcycleDevelopModel.Instance.UpdateTechTreeNewUnlocked(TreeType, isNew: false);
 			EventSystem.Instance.Emit(EEventName.MotorDevelopTreeTypeRedDotUpdate);
+			EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		}
 	}
 

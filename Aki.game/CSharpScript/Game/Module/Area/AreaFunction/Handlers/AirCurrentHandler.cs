@@ -17,22 +17,22 @@ public class AirCurrentHandler : IAreaFunctionHandler
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("functionId", functionId);
 			buffer[1] = ("minHeight", -1000000f);
-			instance.Warn((ELogModule)134, (ELogAuthor)101, "[AirCurrent] 配置非法:高度不能低于 MinValidHeight", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)137, (ELogAuthor)101, "[AirCurrent] 配置非法:高度不能低于 MinValidHeight", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		if (data.EffectiveHeight >= data.ExitEffectHeight)
 		{
-			Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "[AirCurrent] 配置非法:EffectiveHeight 必须小于 ExitEffectHeight", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
+			Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AirCurrent] 配置非法:EffectiveHeight 必须小于 ExitEffectHeight", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
 			return null;
 		}
 		if (data.FallTeleportHeight >= data.EffectiveHeight)
 		{
-			Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "[AirCurrent] 配置非法:FallTeleportHeight 必须小于 EffectiveHeight", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
+			Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AirCurrent] 配置非法:FallTeleportHeight 必须小于 EffectiveHeight", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
 			return null;
 		}
 		if (data.TopTeleportHeight.HasValue && data.TopTeleportHeight.Value <= data.ExitEffectHeight)
 		{
-			Log.Instance.Warn((ELogModule)134, (ELogAuthor)101, "[AirCurrent] 配置非法:TopTeleportHeight 必须大于 ExitEffectHeight", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
+			Log.Instance.Warn((ELogModule)137, (ELogAuthor)101, "[AirCurrent] 配置非法:TopTeleportHeight 必须大于 ExitEffectHeight", new ReadOnlySpan<(string, object)>(("functionId", (object)functionId)));
 			return null;
 		}
 		return new AirCurrentInstance(data, functionId);

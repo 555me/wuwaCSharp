@@ -292,6 +292,32 @@ public abstract class AutoAttachBaseView<T, TAttachItem> : IAutoAttachBaseView<T
 		}
 	}
 
+	public void StopMovement()
+	{
+		DragState = false;
+		InertiaState = false;
+		VelocityMoveState = false;
+		CheckInertiaSelectState = false;
+		IsMoving = false;
+		ForceToItemIndex = null;
+		ForceSelectItemCache = null;
+		BeginPlanePosition = null;
+		CurrentPlanePosition = null;
+		OnPointerDragDelay = 0;
+		NeedDelayApplyCachePointerDragData = false;
+		OnPointerDragCacheData = null;
+		CurrentRunningElasticTime = 0f;
+		CurrentVelocityRunningTime = 0f;
+		CurrentVelocityMoveDelta = 0f;
+		VelocityDirection = 0f;
+		SetMoveTypeOffset(EMoveType.Inertia, 0f);
+		SetMoveTypeOffset(EMoveType.Velocity, 0f);
+		foreach (TAttachItem item in Items)
+		{
+			item.OnControllerDragEnd();
+		}
+	}
+
 	public float GetGap()
 	{
 		return Gap;
@@ -555,7 +581,7 @@ public abstract class AutoAttachBaseView<T, TAttachItem> : IAutoAttachBaseView<T
 		CurrentSelectState = false;
 	}
 
-	public void ScrollToItem(TAttachItem item, bool force = false)
+	public virtual void ScrollToItem(TAttachItem item, bool force = false)
 	{
 		if (!InertiaState || force)
 		{

@@ -13,13 +13,13 @@ public sealed class OnlineMotorActivityLevelRequest : IMessage<OnlineMotorActivi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardIdsFieldNumber = 5;
+	public const int RewardIdsFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> rewardIds_ = new RepeatedField<int>();
 
-	public const int RewardTypeFieldNumber = 3;
+	public const int RewardTypeFieldNumber = 5;
 
 	private OnlineMotorRewardType rewardType_;
 
@@ -142,12 +142,12 @@ public sealed class OnlineMotorActivityLevelRequest : IMessage<OnlineMotorActivi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		rewardIds_.WriteTo(ref output, _repeated_rewardIds_codec);
 		if (RewardType != OnlineMotorRewardType.LevelReward)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)RewardType);
 		}
-		rewardIds_.WriteTo(ref output, _repeated_rewardIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -206,11 +206,11 @@ public sealed class OnlineMotorActivityLevelRequest : IMessage<OnlineMotorActivi
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 24u:
-				RewardType = (OnlineMotorRewardType)input.ReadEnum();
+			case 26u:
+				rewardIds_.AddEntriesFrom(ref input, _repeated_rewardIds_codec);
 				break;
 			case 40u:
-			case 42u:
-				rewardIds_.AddEntriesFrom(ref input, _repeated_rewardIds_codec);
+				RewardType = (OnlineMotorRewardType)input.ReadEnum();
 				break;
 			}
 		}

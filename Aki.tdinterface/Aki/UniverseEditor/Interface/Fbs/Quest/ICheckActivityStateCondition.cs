@@ -74,11 +74,6 @@ public struct ICheckActivityStateCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckActivityStateCondition GetRootAsICheckActivityStateCondition(ByteBuffer _bb)
 	{
 		return GetRootAsICheckActivityStateCondition(_bb, default);
@@ -100,89 +95,5 @@ public struct ICheckActivityStateCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckActivityStateCondition> CreateICheckActivityStateCondition(FlatBufferBuilder builder, EChildQuest Type = EChildQuest.DoInteract, Offset<IConditionGroup> PreConditionsOffset = default(Offset<IConditionGroup>), int ActivityId = 0, ECompare Compare = ECompare.Eq, EActivityState ActivityState = EActivityState.BeforeOpen)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddActivityId(builder, ActivityId);
-		AddPreConditions(builder, PreConditionsOffset);
-		AddActivityState(builder, ActivityState);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckActivityStateCondition(builder);
-	}
-
-	public static void StartICheckActivityStateCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EChildQuest type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPreConditions(FlatBufferBuilder builder, Offset<IConditionGroup> preConditionsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, preConditionsOffset.Value, 0);
-	}
-
-	public static void AddActivityId(FlatBufferBuilder builder, int activityId)
-	{
-		builder.AddInt(2, activityId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(3, (byte)compare, (byte)0);
-	}
-
-	public static void AddActivityState(FlatBufferBuilder builder, EActivityState activityState)
-	{
-		builder.AddByte(4, (byte)activityState, (byte)0);
-	}
-
-	public static Offset<ICheckActivityStateCondition> EndICheckActivityStateCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckActivityStateCondition>(builder.EndTable());
-	}
-
-	public ICheckActivityStateConditionT UnPack()
-	{
-		ICheckActivityStateConditionT checkActivityStateConditionT = new ICheckActivityStateConditionT();
-		UnPackTo(checkActivityStateConditionT);
-		return checkActivityStateConditionT;
-	}
-
-	public void UnPackTo(ICheckActivityStateConditionT _o)
-	{
-		_o.Type = Type;
-		_o.PreConditions = (PreConditions.HasValue ? PreConditions.Value.UnPack() : null);
-		_o.ActivityId = ActivityId;
-		_o.Compare = Compare;
-		_o.ActivityState = ActivityState;
-	}
-
-	public static Offset<ICheckActivityStateCondition> Pack(FlatBufferBuilder builder, ICheckActivityStateConditionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConditionGroup> preConditionsOffset = ((_o.PreConditions == null) ? default(Offset<IConditionGroup>) : IConditionGroup.Pack(builder, _o.PreConditions));
-		return CreateICheckActivityStateCondition(builder, _o.Type, preConditionsOffset, _o.ActivityId, _o.Compare, _o.ActivityState);
 	}
 }

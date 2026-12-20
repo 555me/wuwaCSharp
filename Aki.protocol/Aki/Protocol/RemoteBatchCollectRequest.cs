@@ -13,13 +13,13 @@ public sealed class RemoteBatchCollectRequest : IMessage<RemoteBatchCollectReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 11;
+	public const int HostPlayerIdFieldNumber = 3;
 
 	private int hostPlayerId_;
 
-	public const int EntityIdsFieldNumber = 5;
+	public const int EntityIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(42u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(114u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
@@ -142,12 +142,12 @@ public sealed class RemoteBatchCollectRequest : IMessage<RemoteBatchCollectReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (HostPlayerId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(HostPlayerId);
 		}
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class RemoteBatchCollectRequest : IMessage<RemoteBatchCollectReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
-				break;
-			case 88u:
+			case 24u:
 				HostPlayerId = input.ReadInt32();
+				break;
+			case 112u:
+			case 114u:
+				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
 			}
 		}

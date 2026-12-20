@@ -21,7 +21,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckAndUnlockMusic_003Ed__13 : IAsyncStateMachine
+	private struct _003CCheckAndUnlockMusic_003Ed__49 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -87,7 +87,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckAndUnlockMusic_003Ed__13>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckAndUnlockMusic_003Ed__49>(ref val, ref this);
 							return;
 						}
 						goto IL_008b;
@@ -97,7 +97,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<int>>, _003CCheckAndUnlockMusic_003Ed__13>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<int>>, _003CCheckAndUnlockMusic_003Ed__49>(ref val2, ref this);
 						return;
 					}
 					goto IL_00f9;
@@ -132,7 +132,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckAndUnlockMusic_003Ed__13>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCheckAndUnlockMusic_003Ed__49>(ref val, ref this);
 						return;
 					}
 					break;
@@ -199,7 +199,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetMusicDurationAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003CGetMusicDurationAsync_003Ed__68 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -241,7 +241,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<float>, _003CGetMusicDurationAsync_003Ed__25>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<float>, _003CGetMusicDurationAsync_003Ed__68>(ref val, ref this);
 						return;
 					}
 					goto IL_0084;
@@ -289,7 +289,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetMusicInfoRequest_003Ed__8 : IAsyncStateMachine
+	private struct _003CGetMusicInfoRequest_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -322,12 +322,12 @@ public class MotorcycleMusicPlayerController : ControllerBase
 				if (num != 0)
 				{
 					PhantomMusicInfoRequest val = PhantomMusicInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16180, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23419, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CGetMusicInfoRequest_003Ed__8>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CGetMusicInfoRequest_003Ed__38>(ref val2, ref this);
 						return;
 					}
 				}
@@ -340,7 +340,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 				PhantomMusicInfoResponse val3 = (PhantomMusicInfoResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16180);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23419);
 				}
 				else
 				{
@@ -405,7 +405,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUnlockMusicRequest_003Ed__20 : IAsyncStateMachine
+	private struct _003CUnlockMusicRequest_003Ed__61 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -439,12 +439,12 @@ public class MotorcycleMusicPlayerController : ControllerBase
 				{
 					PhantomMusicUnlockRequest val = PhantomMusicUnlockRequest.Create();
 					val.Items.Add((IEnumerable<int>)itemList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25144, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24241, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CUnlockMusicRequest_003Ed__20>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CUnlockMusicRequest_003Ed__61>(ref val2, ref this);
 						return;
 					}
 				}
@@ -461,7 +461,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23502);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15129);
 					result = new List<int>();
 				}
 				else
@@ -516,23 +516,65 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	private TimerHandle? LeaveVehicleTimer;
 
+	private const string InFightTagStr = "行为状态.逻辑状态.进入战斗";
+
+	private const string FlyingModeTagStr = "行为状态.动作状态.机甲喷射飞行";
+
+	private BaseTagComponent? MechaTagComponent;
+
+	private ITagTask? InFightTagTask;
+
+	private ITagTask? FlyingModeTagTask;
+
+	private Entity? MechaGoDownEventEntity;
+
 	private HashSet<int> FightMusicBanRadioEntityIdSet = new HashSet<int>();
 
 	private static MotorcycleMusicPlayerController? _Instance;
 
+	public bool IsRadioPlaying => IsPlaying;
+
+	public bool IsOnMotorcycle => IsInVehicle;
+
+	public bool IsInMecha { get; private set; }
+
+	private int InFightTag => GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.进入战斗"];
+
+	private int FlyingModeTag => GameplayTagDefine.EGameplayTagId["行为状态.动作状态.机甲喷射飞行"];
+
+	public bool IsInFight => MechaTagComponent?.HasTag(InFightTag) ?? false;
+
+	public bool IsFlyingMode => MechaTagComponent?.HasTag(FlyingModeTag) ?? false;
+
+	public bool HasLeftLastFight { get; private set; } = true;
+
+	public bool MechaCanPlayMusic { get; private set; } = true;
+
+	public bool FightMusicEnable
+	{
+		get
+		{
+			if (IsInMecha)
+			{
+				return MechaCanPlayMusic;
+			}
+			return FightMusicBanRadioEntityIdSet.Count == 0;
+		}
+	}
+
 	public static MotorcycleMusicPlayerController Instance => _Instance;
 
-	[AsyncStateMachine(typeof(_003CGetMusicInfoRequest_003Ed__8))]
+	[AsyncStateMachine(typeof(_003CGetMusicInfoRequest_003Ed__38))]
 	public UniTask GetMusicInfoRequest()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetMusicInfoRequest_003Ed__8 obj = default;
+		_003CGetMusicInfoRequest_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetMusicInfoRequest_003Ed__8>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetMusicInfoRequest_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -568,28 +610,61 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		EventSystem.Instance.Add(EEventName.OnGetPlayerBasicInfo, (Action)OnGetPlayerBasicInfo);
-		EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnEnterVehicle, OnEnterVehicle);
-		EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnLeaveVehicle, OnLeaveVehicle);
-		EventSystem.Instance.Add(EEventName.BackLoginView, (Action)OnBackLoginView);
-		EventSystem.Instance.Add<IReadOnlyList<int>>(EEventName.OnAggroAdd, OnAggroAdd);
-		EventSystem.Instance.Add<IReadOnlyList<int>>(EEventName.OnAggroRemoved, OnAggroRemoved);
+		OnRegisterNetEvent();
+		OnAddEvents();
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		EventSystem.Instance.Remove(EEventName.OnGetPlayerBasicInfo, (Action)OnGetPlayerBasicInfo);
-		EventSystem.Instance.Remove<VehiclePassengerInfo, bool>(EEventName.OnEnterVehicle, OnEnterVehicle);
-		EventSystem.Instance.Remove<VehiclePassengerInfo, bool>(EEventName.OnLeaveVehicle, OnLeaveVehicle);
-		EventSystem.Instance.Remove(EEventName.BackLoginView, (Action)OnBackLoginView);
-		EventSystem.Instance.Remove<IReadOnlyList<int>>(EEventName.OnAggroAdd, OnAggroAdd);
-		EventSystem.Instance.Remove<IReadOnlyList<int>>(EEventName.OnAggroRemoved, OnAggroRemoved);
+		OnUnRegisterNetEvent();
+		OnRemoveEvents();
 		ClearDelayPlayTimer();
 		ClearDelaySendFavoriteTimer();
 		ClearLeaveVehicleTimer();
 		FightMusicBanRadioEntityIdSet.Clear();
 		return true;
+	}
+
+	private void OnRegisterNetEvent()
+	{
+		Net.Instance.Register((ENotifyMessageId)20221, (Action<IMessage, CallbackStatus>)OnUpdateMotorRadioDisableNotify);
+	}
+
+	private void OnUnRegisterNetEvent()
+	{
+		Net.Instance.UnRegister((ENotifyMessageId)20221);
+	}
+
+	private void OnAddEvents()
+	{
+		EventSystem.Instance.Add(EEventName.OnGetPlayerBasicInfo, (Action)OnGetPlayerBasicInfo);
+		EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnEnterVehicle, OnEnterVehicle);
+		EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnLeaveVehicle, OnLeaveVehicle);
+		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		EventSystem.Instance.Add(EEventName.BackLoginView, (Action)OnBackLoginView);
+		EventSystem.Instance.Add<IReadOnlyList<int>>(EEventName.OnAggroAdd, OnAggroAdd);
+		EventSystem.Instance.Add<IReadOnlyList<int>>(EEventName.OnAggroRemoved, OnAggroRemoved);
+	}
+
+	private void OnRemoveEvents()
+	{
+		EventSystem.Instance.Remove(EEventName.OnGetPlayerBasicInfo, (Action)OnGetPlayerBasicInfo);
+		EventSystem.Instance.Remove<VehiclePassengerInfo, bool>(EEventName.OnEnterVehicle, OnEnterVehicle);
+		EventSystem.Instance.Remove<VehiclePassengerInfo, bool>(EEventName.OnLeaveVehicle, OnLeaveVehicle);
+		EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRole);
+		EventSystem.Instance.Remove(EEventName.BackLoginView, (Action)OnBackLoginView);
+		EventSystem.Instance.Remove<IReadOnlyList<int>>(EEventName.OnAggroAdd, OnAggroAdd);
+		EventSystem.Instance.Remove<IReadOnlyList<int>>(EEventName.OnAggroRemoved, OnAggroRemoved);
+	}
+
+	private void OnUpdateMotorRadioDisableNotify(IMessage? msg, CallbackStatus? status)
+	{
+		UpdateMotorRadioDisableNotify val = (UpdateMotorRadioDisableNotify)(object)((msg is UpdateMotorRadioDisableNotify) ? msg : null);
+		if (val != null)
+		{
+			MotorcycleMusicPlayerModel.Instance.UpdateMotorRadioDisableData(val);
+		}
 	}
 
 	private void DelayPlayMusic(float delta)
@@ -605,17 +680,29 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		DelayPlayTimer = null;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckAndUnlockMusic_003Ed__13))]
+	private void MechaDelayPlayMusic(float delta)
+	{
+		if (CheckIsEnable())
+		{
+			DelayPlayMusic(delta);
+		}
+		else
+		{
+			DelayPlayTimer = null;
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CCheckAndUnlockMusic_003Ed__49))]
 	private UniTask CheckAndUnlockMusic()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckAndUnlockMusic_003Ed__13 obj = default;
+		_003CCheckAndUnlockMusic_003Ed__49 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckAndUnlockMusic_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckAndUnlockMusic_003Ed__49>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -649,9 +736,9 @@ public class MotorcycleMusicPlayerController : ControllerBase
 	{
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Invalid comparison between Unknown and I4
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Expected Obj, but got Unknown
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Expected Obj, but got Unknown
 		if (!FunctionModel.Instance.IsOpen(10098) || !info.IsDriver || (int)info.VehicleType != 5 || !info.IsRolePassenger(control: true))
 		{
 			return;
@@ -662,6 +749,8 @@ public class MotorcycleMusicPlayerController : ControllerBase
 			return;
 		}
 		IsInVehicle = true;
+		EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
+		MotorcycleMusicPlayerModel.Instance.RefreshMotorRadioDisableRanges();
 		CheckAndUnlockMusic();
 		AudioSystem.Instance.SetRtpcValue("phonograph_switch_to_2d", 1f, (Nullable)null);
 		ClearDelayPlayTimer();
@@ -687,13 +776,91 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		{
 			LeaveVehicleTimer = null;
 			IsInVehicle = false;
+			EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
+			MotorcycleMusicPlayerModel.Instance.ClearMotorRadioEnableRefreshTimer();
 			ClearDelayPlayTimer();
 			AudioSystem.Instance.SetRtpcValue("phonograph_switch_to_2d", 0f, (Nullable)null);
-			if (MotorcycleMusicPlayerModel.Instance.IsEnable && !MotorcycleMusicPlayerModel.Instance.GetIsPause())
+			if (!MotorcycleMusicPlayerModel.Instance.GetIsPause())
 			{
 				PauseMusicInner(MotorcycleMusicPlayerConfig.Instance.GetFadeOutTime());
 			}
 		}), (Stat)null, (string)null);
+	}
+
+	private void OnChangeRole(EntityHandle newEntity, EntityHandle? oldEntity)
+	{
+		bool flag = CheckIsMechaEntity(newEntity);
+		if (flag)
+		{
+			WorldEntity? entity = newEntity.Entity;
+			MechaTagComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseTagComponent>() : null);
+		}
+		RefreshMechaRadioActive(flag);
+	}
+
+	private bool CheckIsMechaEntity(EntityHandle? handle)
+	{
+		if (handle == null)
+		{
+			return false;
+		}
+		WorldEntity? entity = handle.Entity;
+		return ((entity == null) ? ((bool?)null) : ((Entity)entity).GetComponent<CreatureDataComponent>()?.IsMecha()) == true;
+	}
+
+	private void RefreshMechaRadioActive(bool isInMecha)
+	{
+		if (IsInMecha != isInMecha)
+		{
+			if (isInMecha)
+			{
+				OnEnterMecha();
+			}
+			else
+			{
+				OnLeaveMecha();
+			}
+		}
+	}
+
+	private void OnEnterMecha()
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Expected Obj, but got Unknown
+		FunctionModel instance = FunctionModel.Instance;
+		if (instance != null && instance.IsOpen(10171))
+		{
+			IsInMecha = true;
+			EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
+			ListenMechaTags();
+			ListenMechaGoDownFinish();
+			MotorcycleMusicPlayerModel.Instance.RefreshMotorRadioDisableRanges();
+			CheckAndUnlockMusic();
+			AudioSystem.Instance.SetRtpcValue("phonograph_switch_to_2d", 1f, (Nullable)null);
+			ClearDelayPlayTimer();
+			RefreshEnableStateByMechaState();
+			if (MotorcycleMusicPlayerModel.Instance.IsEnable)
+			{
+				DelayPlayTimer = TimerSystem.Instance.Delay((TTimerAction)MechaDelayPlayMusic, (float)MotorcycleMusicPlayerConfig.Instance.GetStartDelay(), (Stat)null, (string)null, true, 1f);
+			}
+		}
+	}
+
+	private void OnLeaveMecha()
+	{
+		IsInMecha = false;
+		EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
+		if (!IsInVehicle)
+		{
+			MotorcycleMusicPlayerModel.Instance.ClearMotorRadioEnableRefreshTimer();
+			ClearDelayPlayTimer();
+			AudioSystem.Instance.SetRtpcValue("phonograph_switch_to_2d", 0f, (Nullable)null);
+			if (!MotorcycleMusicPlayerModel.Instance.GetIsPause())
+			{
+				PauseMusicInner(MotorcycleMusicPlayerConfig.Instance.GetFadeOutTime());
+			}
+		}
 	}
 
 	private void OnGetPlayerBasicInfo()
@@ -717,23 +884,41 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CUnlockMusicRequest_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CUnlockMusicRequest_003Ed__61))]
 	public UniTask<List<int>> UnlockMusicRequest(List<int> itemList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CUnlockMusicRequest_003Ed__20 obj = default;
+		_003CUnlockMusicRequest_003Ed__61 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<List<int>>.Create();
 		obj.itemList = itemList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUnlockMusicRequest_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUnlockMusicRequest_003Ed__61>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	public bool IsInRadioVehicle()
+	{
+		if (!IsInVehicle)
+		{
+			return IsInMecha;
+		}
+		return true;
+	}
+
+	public bool CanPlayMusic()
+	{
+		if (IsInMecha)
+		{
+			return MechaCanPlayMusic;
+		}
+		return IsInRadioVehicle();
 	}
 
 	public bool CheckIsEnable(bool showFailTips = false)
 	{
-		if (!MotorcycleMusicPlayerModel.Instance.IsEnable || !IsInVehicle)
+		if (!MotorcycleMusicPlayerModel.Instance.IsEnable || !CanPlayMusic())
 		{
 			if (showFailTips)
 			{
@@ -780,15 +965,17 @@ public class MotorcycleMusicPlayerController : ControllerBase
 
 	public void PlayAlbumMusic(int albumId, int musicId, bool startPaused = false)
 	{
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
 		if (!CheckIsEnable(showFailTips: true))
 		{
 			return;
@@ -796,17 +983,14 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
 		int? num = null;
 		Nullable val = PhonographConfig.Instance?.GetMusicById(musicId);
+		PhonographMusic value;
 		if (val.HasValue)
 		{
-			PhonographMusic value = val.Value;
-			for (int i = 0; i < value.AlbumLength; i++)
+			value = val.Value;
+			if (instance.IsTimeLimitAlbum(value.AlbumId))
 			{
-				int num2 = value.Album(i);
-				if (instance.IsTimeLimitAlbum(num2))
-				{
-					num = num2;
-					break;
-				}
+				value = val.Value;
+				num = value.AlbumId;
 			}
 		}
 		if (instance.ShouldFallbackForExpired(albumId) || (num.HasValue && instance.ShouldFallbackForExpired(num.Value)))
@@ -828,8 +1012,8 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		StopMusic();
 		int handleId = -1;
 		AudioSystem instance2 = AudioSystem.Instance;
-		PhonographMusic value2 = val2.Value;
-		handleId = instance2.PostEvent(value2.MusicEvent, (AActor)(object)Global.CharacterCameraManager, (Nullable)new PostEventArgs
+		value = val2.Value;
+		handleId = instance2.PostEvent(value.MusicEvent, (AActor)(object)Global.CharacterCameraManager, (Nullable)new PostEventArgs
 		{
 			CallbackMask = (ECallbackMask)1,
 			CallbackHandler = (EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo) =>
@@ -850,34 +1034,47 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		}
 		GetMusicDurationAsync(musicId);
 		IsPlaying = !startPaused;
+		EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
 		EventSystem.Instance.Emit(EEventName.OnMotorSwitchMusic);
 		CurHandleId = handleId;
 		AudioSystem.Instance.SetState("system_motor_radio", startPaused ? "none" : "playing", true);
-		MotorcycleMusicPlayLogEvent motorcycleMusicPlayLogEvent = new MotorcycleMusicPlayLogEvent();
-		motorcycleMusicPlayLogEvent.i_item_id = musicId;
-		motorcycleMusicPlayLogEvent.i_album_id = albumId;
-		LogReportController.Instance.LogReport(motorcycleMusicPlayLogEvent);
+		if (IsInMecha)
+		{
+			MechaMusicPlayLogEvent mechaMusicPlayLogEvent = new MechaMusicPlayLogEvent();
+			mechaMusicPlayLogEvent.i_item_id = musicId;
+			mechaMusicPlayLogEvent.i_album_id = albumId;
+			LogReportController.Instance.LogReport(mechaMusicPlayLogEvent);
+		}
+		else
+		{
+			MotorcycleMusicPlayLogEvent motorcycleMusicPlayLogEvent = new MotorcycleMusicPlayLogEvent();
+			motorcycleMusicPlayLogEvent.i_item_id = musicId;
+			motorcycleMusicPlayLogEvent.i_album_id = albumId;
+			LogReportController.Instance.LogReport(motorcycleMusicPlayLogEvent);
+		}
 	}
 
-	[AsyncStateMachine(typeof(_003CGetMusicDurationAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003CGetMusicDurationAsync_003Ed__68))]
 	private UniTask GetMusicDurationAsync(int musicId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetMusicDurationAsync_003Ed__25 obj = default;
+		_003CGetMusicDurationAsync_003Ed__68 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.musicId = musicId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetMusicDurationAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetMusicDurationAsync_003Ed__68>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void StopMusic()
 	{
+		MotorcycleMusicPlayerModel.Instance.ClearMotorRadioEnableRefreshTimer();
 		int curHandleId = CurHandleId;
 		CurHandleId = -1;
 		IsPlaying = false;
+		EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
 		if (curHandleId != -1)
 		{
 			AudioSystem.Instance.ExecuteAction(curHandleId, (EAudioActionType)0, (Nullable)null);
@@ -911,6 +1108,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 				TransitionDuration = fadeOutTime
 			});
 			IsPlaying = false;
+			EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
 			AudioSystem.Instance.SetState("system_motor_radio", "none", true);
 		}
 	}
@@ -982,6 +1180,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 				TransitionDuration = value
 			});
 			IsPlaying = true;
+			EventSystem.Instance.Emit(EEventName.OnMotorRadioStateChanged);
 			MotorcycleMusicPlayerModel.Instance.SetIsPause(isPause: false);
 			AudioSystem.Instance.SetState("system_motor_radio", "playing", true);
 		}
@@ -1140,7 +1339,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		PhantomMusicCollectUpdateRequest val = PhantomMusicCollectUpdateRequest.Create();
 		val.CollectMusicIds.Add((IEnumerable<int>)favoriteMusicList);
 		PrevFavoriteList = new List<int>((IEnumerable<int>)val.CollectMusicIds);
-		Net.Instance.Call((ERequestMessageId)18730, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15951, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1149,7 +1348,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 			PhantomMusicCollectUpdateResponse val2 = (PhantomMusicCollectUpdateResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18049);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21109);
 			}
 		}), 0);
 	}
@@ -1193,29 +1392,23 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		});
 	}
 
+	public void SetBehaviorTreeRangeEnable(bool isEnable)
+	{
+		UpdateEnableStateAndRefresh(() =>
+		{
+			MotorcycleMusicPlayerModel.Instance.SetBehaviorTreeRangeEnable(isEnable);
+		});
+	}
+
 	private void RefreshEnableState()
 	{
 		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
+		instance.ClearMotorRadioEnableRefreshTimer();
 		bool isEnable = instance.IsEnable;
 		EventSystem.Instance.Emit(EEventName.OnMotorMusicEnableStateChanged, isEnable);
-		if (!IsInVehicle)
+		if (IsInRadioVehicle())
 		{
-			return;
-		}
-		if (!isEnable && IsPlaying)
-		{
-			PauseMusicInner(MotorcycleMusicPlayerConfig.Instance.GetInterruptFadeOutTime());
-		}
-		else if (isEnable)
-		{
-			if (instance.ShouldFallbackForExpired(instance.GetCurPlayAlbum()))
-			{
-				HandleCurAlbumTimeLimitExpired();
-			}
-			else if (!instance.GetIsPause())
-			{
-				ResumeMusicInner(MotorcycleMusicPlayerConfig.Instance.GetRestartFadeInTime());
-			}
+			instance.DelayMotorRadioEnableRefresh(ApplyMotorRadioEnableState);
 		}
 	}
 
@@ -1276,7 +1469,7 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		}
 		UpdateEnableStateAndRefresh(() =>
 		{
-			MotorcycleMusicPlayerModel.Instance.SetFightMusicEnable(FightMusicBanRadioEntityIdSet.Count == 0);
+			MotorcycleMusicPlayerModel.Instance.SetFightMusicEnable(FightMusicEnable);
 		});
 	}
 
@@ -1291,8 +1484,94 @@ public class MotorcycleMusicPlayerController : ControllerBase
 		}
 		UpdateEnableStateAndRefresh(() =>
 		{
-			MotorcycleMusicPlayerModel.Instance.SetFightMusicEnable(FightMusicBanRadioEntityIdSet.Count == 0);
+			MotorcycleMusicPlayerModel.Instance.SetFightMusicEnable(FightMusicEnable);
 		});
+	}
+
+	private void ApplyMotorRadioEnableState()
+	{
+		if (!IsInRadioVehicle())
+		{
+			return;
+		}
+		MotorcycleMusicPlayerModel instance = MotorcycleMusicPlayerModel.Instance;
+		if (!instance.IsEnable)
+		{
+			PauseMusicInner(MotorcycleMusicPlayerConfig.Instance.GetInterruptFadeOutTime());
+		}
+		else if (!instance.GetIsPause())
+		{
+			if (instance.ShouldFallbackForExpired(instance.GetCurPlayAlbum()))
+			{
+				HandleCurAlbumTimeLimitExpired();
+			}
+			else if (CurHandleId != -1)
+			{
+				ResumeMusicInner(MotorcycleMusicPlayerConfig.Instance.GetRestartFadeInTime());
+			}
+		}
+	}
+
+	private void ListenMechaTags()
+	{
+		InFightTagTask = MechaTagComponent?.ListenForTagAddOrRemove(InFightTag, OnMechaTagChanged);
+		FlyingModeTagTask = MechaTagComponent?.ListenForTagAddOrRemove(FlyingModeTag, OnMechaTagChanged);
+	}
+
+	private void ClearMechaTagTasks()
+	{
+		InFightTagTask?.EndTask();
+		FlyingModeTagTask?.EndTask();
+		InFightTagTask = null;
+		FlyingModeTagTask = null;
+	}
+
+	private void OnMechaTagChanged(int tagId, bool tagExist)
+	{
+		RefreshEnableStateByMechaState();
+	}
+
+	private void RefreshEnableStateByMechaState()
+	{
+		if (IsInFight)
+		{
+			MechaCanPlayMusic = IsFlyingMode && HasLeftLastFight;
+			HasLeftLastFight = false;
+		}
+		else
+		{
+			MechaCanPlayMusic = true;
+			HasLeftLastFight = true;
+		}
+		UpdateEnableStateAndRefresh(() =>
+		{
+			MotorcycleMusicPlayerModel.Instance.SetFightMusicEnable(FightMusicEnable);
+		});
+	}
+
+	private void ListenMechaGoDownFinish()
+	{
+		WorldEntity worldEntity = CharacterUtils.GetPlayerMecha()?.Entity;
+		if (worldEntity != null && (object)MechaGoDownEventEntity != worldEntity)
+		{
+			ClearMechaGoDownFinishListener();
+			MechaGoDownEventEntity = (Entity?)(object)worldEntity;
+			EventSystem.Instance.AddWithTarget(worldEntity, EEventName.OnRoleGoDownFinish, OnMechaGoDownFinish);
+		}
+	}
+
+	private void ClearMechaGoDownFinishListener()
+	{
+		if (MechaGoDownEventEntity != null)
+		{
+			EventSystem.Instance.RemoveWithTarget(MechaGoDownEventEntity, EEventName.OnRoleGoDownFinish, OnMechaGoDownFinish);
+			MechaGoDownEventEntity = null;
+		}
+	}
+
+	private void OnMechaGoDownFinish()
+	{
+		ClearMechaTagTasks();
 	}
 
 	public static MotorcycleMusicPlayerController GetOrCreateInstance()

@@ -131,7 +131,7 @@ public class TsTaskTurnToPosition : TsTaskAbortImmediatelyBase, IUnrealUObject, 
 		CreatureDataComponent component = entity.GetComponent<CreatureDataComponent>();
 		if (entity == null || !((ObjectBase)entity).Valid)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "执行转向动作时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "执行转向动作时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 			return;
 		}
@@ -139,7 +139,7 @@ public class TsTaskTurnToPosition : TsTaskAbortImmediatelyBase, IUnrealUObject, 
 		UCharacterMovementComponent val2 = entity.GetComponent<BaseMoveComponent>()?.CharacterMovement;
 		if (val2 == null || !((UnrealObject)val2).IsValid())
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)51, "[TsTaskTurnToPosition]无效的CharacterMovement", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)51, "[TsTaskTurnToPosition]无效的CharacterMovement", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 		}
 		else

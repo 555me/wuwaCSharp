@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,19 +8,19 @@ public struct FloroRanchActionType : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? Param1Cache;
+	private Dictionary<string, string>? Param1Cache;
 
-	private FrozenDictionary<string, string>? Param2Cache;
+	private Dictionary<string, string>? Param2Cache;
 
-	private FrozenDictionary<string, string>? Param3Cache;
+	private Dictionary<string, string>? Param3Cache;
 
-	private FrozenDictionary<string, string>? Param4Cache;
+	private Dictionary<string, string>? Param4Cache;
 
-	private FrozenDictionary<string, string>? Param5Cache;
+	private Dictionary<string, string>? Param5Cache;
 
-	private FrozenDictionary<string, string>? Param6Cache;
+	private Dictionary<string, string>? Param6Cache;
 
-	private FrozenDictionary<string, string>? Param7Cache;
+	private Dictionary<string, string>? Param7Cache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -427,7 +426,7 @@ public struct FloroRanchActionType : IFlatbufferObject
 	{
 		if (Param1Cache == null)
 		{
-			Param1Cache = Param1Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param1Cache = Param1Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -435,7 +434,7 @@ public struct FloroRanchActionType : IFlatbufferObject
 	{
 		if (Param2Cache == null)
 		{
-			Param2Cache = Param2Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param2Cache = Param2Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -443,7 +442,7 @@ public struct FloroRanchActionType : IFlatbufferObject
 	{
 		if (Param3Cache == null)
 		{
-			Param3Cache = Param3Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param3Cache = Param3Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -451,7 +450,7 @@ public struct FloroRanchActionType : IFlatbufferObject
 	{
 		if (Param4Cache == null)
 		{
-			Param4Cache = Param4Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param4Cache = Param4Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -459,7 +458,7 @@ public struct FloroRanchActionType : IFlatbufferObject
 	{
 		if (Param5Cache == null)
 		{
-			Param5Cache = Param5Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param5Cache = Param5Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -467,7 +466,7 @@ public struct FloroRanchActionType : IFlatbufferObject
 	{
 		if (Param6Cache == null)
 		{
-			Param6Cache = Param6Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param6Cache = Param6Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -475,49 +474,7 @@ public struct FloroRanchActionType : IFlatbufferObject
 	{
 		if (Param7Cache == null)
 		{
-			Param7Cache = Param7Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param7Cache = Param7Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetParam1FrozenDict()
-	{
-		EnsureParam1CacheIfNeeded();
-		return Param1Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam2FrozenDict()
-	{
-		EnsureParam2CacheIfNeeded();
-		return Param2Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam3FrozenDict()
-	{
-		EnsureParam3CacheIfNeeded();
-		return Param3Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam4FrozenDict()
-	{
-		EnsureParam4CacheIfNeeded();
-		return Param4Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam5FrozenDict()
-	{
-		EnsureParam5CacheIfNeeded();
-		return Param5Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam6FrozenDict()
-	{
-		EnsureParam6CacheIfNeeded();
-		return Param6Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam7FrozenDict()
-	{
-		EnsureParam7CacheIfNeeded();
-		return Param7Cache;
 	}
 }

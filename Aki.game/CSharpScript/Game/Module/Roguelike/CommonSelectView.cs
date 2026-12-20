@@ -422,7 +422,7 @@ public class CommonSelectView(UiViewInfo Info) : RogueSelectBaseView(Info)
 		else
 		{
 			TopPanel.RefreshTitle("RoguelikeView_9_Text");
-			TopPanel.RefreshSelectTipsText("RoguelikeView_10_Text", false, SceneTeamModel.Instance.GetTeamLength() - 1);
+			TopPanel.RefreshSelectTipsText("RoguelikeView_10_Text", false, SceneTeamModel.Instance.GetTeamNormalRoleLength() - 1);
 		}
 	}
 
@@ -493,7 +493,7 @@ public class CommonSelectView(UiViewInfo Info) : RogueSelectBaseView(Info)
 	{
 		if (configParams.Length != 2 && int.TryParse(configParams[0], out var _))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		UUIItem val = null;

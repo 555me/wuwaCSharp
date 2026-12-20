@@ -12,6 +12,7 @@ public static class ERichTextTypeExtensions
 			ERichTextType.InputType => "Ipt", 
 			ERichTextType.SingularAndPlural => "Sap", 
 			ERichTextType.Var => "Var", 
+			ERichTextType.Fix => "Fix", 
 			_ => value.ToString(), 
 		};
 	}
@@ -52,6 +53,9 @@ public static class ERichTextTypeExtensions
 		case "Var":
 			value = ERichTextType.Var;
 			return true;
+		case "Fix":
+			value = ERichTextType.Fix;
+			return true;
 		default:
 			value = ERichTextType.PlayerName;
 			return false;
@@ -60,24 +64,25 @@ public static class ERichTextTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[6] { "PlayerName", "TA", "SexShowName", "Ipt", "Sap", "Var" };
+		return new string[7] { "PlayerName", "TA", "SexShowName", "Ipt", "Sap", "Var", "Fix" };
 	}
 
 	public static ERichTextType[] GetValues()
 	{
-		return new ERichTextType[6]
+		return new ERichTextType[7]
 		{
 			ERichTextType.PlayerName,
 			ERichTextType.SexChooseName,
 			ERichTextType.SexShowName,
 			ERichTextType.InputType,
 			ERichTextType.SingularAndPlural,
-			ERichTextType.Var
+			ERichTextType.Var,
+			ERichTextType.Fix
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[6] { "PlayerName", "SexChooseName", "SexShowName", "InputType", "SingularAndPlural", "Var" };
+		return new string[7] { "PlayerName", "SexChooseName", "SexShowName", "InputType", "SingularAndPlural", "Var", "Fix" };
 	}
 }

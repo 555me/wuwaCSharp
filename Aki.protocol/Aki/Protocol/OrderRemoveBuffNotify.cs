@@ -11,11 +11,11 @@ public sealed class OrderRemoveBuffNotify : IMessage<OrderRemoveBuffNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 2;
+	public const int IdFieldNumber = 14;
 
 	private long id_;
 
-	public const int StackCountFieldNumber = 15;
+	public const int StackCountFieldNumber = 2;
 
 	private int stackCount_;
 
@@ -151,15 +151,15 @@ public sealed class OrderRemoveBuffNotify : IMessage<OrderRemoveBuffNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(Id);
-		}
 		if (StackCount != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(StackCount);
+		}
+		if (Id != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class OrderRemoveBuffNotify : IMessage<OrderRemoveBuffNotify>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				Id = input.ReadInt64();
-				break;
-			case 120u:
 				StackCount = input.ReadInt32();
+				break;
+			case 112u:
+				Id = input.ReadInt64();
 				break;
 			}
 		}

@@ -90,8 +90,6 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 
 	public List<AiStateMachineBase>? Children;
 
-	public Dictionary<string, AiStateMachineBase>? ChildrenMap;
-
 	public AiStateMachineBase? AnyStateNode;
 
 	public float ElapseTime;
@@ -112,7 +110,7 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 
 	private bool TempForbidPrediction;
 
-	public HashSet<long> WaitSwitchStateSet = new HashSet<long>();
+	public HashSet<long>? WaitSwitchStateSet;
 
 	public int? RemoteSwitchPending;
 
@@ -135,7 +133,17 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 		}
 	}
 
-	public bool WaitSwitchState => WaitSwitchStateSet.Count > 0;
+	public bool WaitSwitchState
+	{
+		get
+		{
+			if (WaitSwitchStateSet != null)
+			{
+				return WaitSwitchStateSet.Count > 0;
+			}
+			return false;
+		}
+	}
 
 	public AiStateMachineBase? MappingNode
 	{
@@ -170,46 +178,14 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 		if (owner.Entity != null)
 		{
 			Entity = owner.Entity;
-			AiComponent = Entity.GetComponent<CharacterAiComponent>();
-			TagComponent = Entity.GetComponent<BaseTagComponent>();
-			AttributeComponent = Entity.GetComponent<BaseAttributeComponent>();
-			SkillComponent = Entity.GetComponent<CharacterSkillComponent>();
-			BuffComponent = Entity.GetComponent<CharacterBuffComponent>();
-			ActorComponent = Entity.GetComponent<CharacterActorComponent>();
-			MontageComponent = Entity.GetComponent<CharacterMontageComponent>();
-			DeathComponent = Entity.GetComponent<BaseDeathComponent>();
-			AnimationComponent = Entity.GetComponent<CharacterAnimationComponent>();
-			HitComponent = Entity.GetComponent<CharacterHitComponent>();
-			TimeScaleComponent = Entity.GetComponent<PawnTimeScaleComponent>();
-			GameplayCueComponent = Entity.GetComponent<CharacterGameplayCueComponent>();
-			MoveComponent = Entity.GetComponent<CharacterMoveComponent>();
-			FightStateComponent = Entity.GetComponent<CharacterFightStateComponent>();
-			UnifiedStateComponent = Entity.GetComponent<CharacterUnifiedStateComponent>();
-			FloatingComponent = Entity.GetComponent<CharacterFloatingComponent>();
-			AbilityComponent = Entity.GetComponent<BaseAbilityComponent>();
-			AiController = AiComponent.AiController;
-			long? num = Entity.GetComponent<CreatureDataComponent>()?.GetSummonerId();
-			if (num.HasValue)
-			{
-				EntityHandle? entity = CreatureModel.Instance.GetEntity(num.Value);
-				object obj;
-				if (entity == null)
-				{
-					obj = null;
-				}
-				else
-				{
-					WorldEntity? entity2 = entity.Entity;
-					obj = ((entity2 != null) ? ((Entity)entity2).GetComponent<CharacterAiComponent>() : null);
-				}
-				SummonerAiController = ((CharacterAiComponent)obj)?.AiController;
-			}
+			owner.EnsureNodeComponentsCache();
+			owner.ApplyCachedNodeComponents(this);
 		}
 		Uuid = node.Uuid;
 		Name = node.Name;
 		Dictionary<int, int>? nodeReferenceMap = owner.NodeReferenceMap;
-		int? num2 = ((nodeReferenceMap != null) ? DictionaryExtension.GetValueOrNull<int, int>((IReadOnlyDictionary<int, int>)nodeReferenceMap, node.Uuid) : ((int?)null));
-		IsReferenceNode = num2.HasValue;
+		int? num = ((nodeReferenceMap != null) ? DictionaryExtension.GetValueOrNull<int, int>((IReadOnlyDictionary<int, int>)nodeReferenceMap, node.Uuid) : ((int?)null));
+		IsReferenceNode = num.HasValue;
 		OverrideNodeUuid = node.OverrideCommonUuid.GetValueOrDefault();
 		IsOverrideNode = node.OverrideCommonUuid.HasValue;
 		IsConduitNode = node.IsConduitNode;
@@ -217,19 +193,16 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 		IsAnyStateNode = node.IsAnyState;
 		if (IsReferenceNode)
 		{
-			AiStateMachineBase aiStateMachineBase = base.Owner.GetNodeByUuid(num2.Value);
+			AiStateMachineBase aiStateMachineBase = base.Owner.GetNodeByUuid(num.Value);
 			if (aiStateMachineBase == null)
 			{
-				aiStateMachineBase = new AiStateMachineBase(owner, null, base.Owner.GetNodeData(num2.Value));
+				aiStateMachineBase = new AiStateMachineBase(owner, null, base.Owner.GetNodeData(num.Value));
 			}
 			ReferenceNodeInternal = aiStateMachineBase;
 			base.Owner.RegisterNode(this);
 			return;
 		}
 		TakeControlType = node.TakeControlType;
-		BindStates = new List<AiStateMachineState>();
-		OnEnterActions = new List<AiStateMachineAction>();
-		OnExitActions = new List<AiStateMachineAction>();
 		if (node.Task != null)
 		{
 			Task = AiStateMachineModel.Instance.AiStateMachineFactory.CreateTask(this, node.Task);
@@ -241,6 +214,10 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 				AiStateMachineState aiStateMachineState = AiStateMachineModel.Instance.AiStateMachineFactory.CreateState(this, bindState);
 				if (aiStateMachineState != null)
 				{
+					if (BindStates == null)
+					{
+						BindStates = new List<AiStateMachineState>();
+					}
 					BindStates.Add(aiStateMachineState);
 				}
 			}
@@ -252,6 +229,10 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 				AiStateMachineAction aiStateMachineAction = AiStateMachineModel.Instance.AiStateMachineFactory.CreateAction(this, onEnterAction);
 				if (aiStateMachineAction != null)
 				{
+					if (OnEnterActions == null)
+					{
+						OnEnterActions = new List<AiStateMachineAction>();
+					}
 					OnEnterActions.Add(aiStateMachineAction);
 				}
 			}
@@ -263,6 +244,10 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 				AiStateMachineAction aiStateMachineAction2 = AiStateMachineModel.Instance.AiStateMachineFactory.CreateAction(this, onExitAction);
 				if (aiStateMachineAction2 != null)
 				{
+					if (OnExitActions == null)
+					{
+						OnExitActions = new List<AiStateMachineAction>();
+					}
 					OnExitActions.Add(aiStateMachineAction2);
 				}
 			}
@@ -270,13 +255,11 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 		if (node.Children != null && node.Children.Count > 0)
 		{
 			Children = new List<AiStateMachineBase>();
-			ChildrenMap = new Dictionary<string, AiStateMachineBase>();
 			int count = node.Children.Count;
 			for (int i = 0; i < count; i++)
 			{
 				AiStateMachineBase aiStateMachineBase2 = new AiStateMachineBase(owner, this, base.Owner.GetNodeData(node.Children[i]));
 				Children.Add(aiStateMachineBase2);
-				ChildrenMap[aiStateMachineBase2.Name] = aiStateMachineBase2;
 				base.AddStateInstance(aiStateMachineBase2.Name, (StateMachineCommon<AiStateMachineGroup, string>)(object)aiStateMachineBase2);
 				if (aiStateMachineBase2.IsAnyStateNode)
 				{
@@ -292,20 +275,20 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 				if (nodeByUuid == null)
 				{
 					CombatLog instance = CombatLog.Instance;
-					Entity? entity3 = Entity;
+					Entity? entity = Entity;
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("node", Name);
 					buffer[1] = ("from", transition.From);
-					instance.Error(CombatLog.EDebugModule.StateMachineNew, entity3, "初始化状态机失败，条件创建失败，from节点不存在", buffer);
+					instance.Error(CombatLog.EDebugModule.StateMachineNew, entity, "初始化状态机失败，条件创建失败，from节点不存在", buffer);
 				}
 				else if (base.Owner.GetNodeByUuid(transition.To) == null)
 				{
 					CombatLog instance2 = CombatLog.Instance;
-					Entity? entity4 = Entity;
+					Entity? entity2 = Entity;
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("node", Name);
 					buffer2[1] = ("to", transition.To);
-					instance2.Error(CombatLog.EDebugModule.StateMachineNew, entity4, "初始化状态机失败，条件创建失败，to节点不存在", buffer2);
+					instance2.Error(CombatLog.EDebugModule.StateMachineNew, entity2, "初始化状态机失败，条件创建失败，to节点不存在", buffer2);
 				}
 				else
 				{
@@ -390,7 +373,6 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 		BindStates = null;
 		Transitions = null;
 		Children = null;
-		ChildrenMap = null;
 	}
 
 	protected override void OnActivate(StateMachineCommon<AiStateMachineGroup, string>? lastNode = null, params object[] pairs)
@@ -442,6 +424,10 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 				base.Owner.SetCurrentTaskNode(this);
 				FightStateHandle = FightStateComponent?.TrySwitchState(ECharacterFightState.StateMachine, 0, isLocal);
 			}
+		}
+		if (BindStates == null)
+		{
+			return;
 		}
 		foreach (AiStateMachineState bindState in BindStates)
 		{
@@ -508,6 +494,10 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 				instance.Warn(CombatLog.EDebugModule.StateMachineNew, entity, "状态机退出主状态Handle清理失败", buffer);
 			}
 		}
+		if (BindStates == null)
+		{
+			return;
+		}
 		foreach (AiStateMachineState bindState in BindStates)
 		{
 			bindState.OnDeactivate(nextNode as AiStateMachineBase);
@@ -527,7 +517,7 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 			val.BehaviorType = (FsmStateBehaviorType)4;
 			val.FsmId = uuid;
 			val.State = Uuid;
-			long num = CombatNet.Instance.Call((ERequestMessageId)23005, Entity, (IMessage)(object)val, (IMessage? msg) =>
+			long num = CombatNet.Instance.Call((ERequestMessageId)18198, Entity, (IMessage)(object)val, (IMessage? msg) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -545,13 +535,19 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 				CombatNet.Instance.RemovePendingCall(num);
 			}
 		}
-		foreach (AiStateMachineAction onEnterAction in OnEnterActions)
+		if (OnEnterActions != null)
 		{
-			onEnterAction.DoAction();
+			foreach (AiStateMachineAction onEnterAction in OnEnterActions)
+			{
+				onEnterAction.DoAction();
+			}
 		}
-		foreach (AiStateMachineState bindState in BindStates)
+		if (BindStates != null)
 		{
-			bindState.OnEnter(lastNode as AiStateMachineBase);
+			foreach (AiStateMachineState bindState in BindStates)
+			{
+				bindState.OnEnter(lastNode as AiStateMachineBase);
+			}
 		}
 		if (ActorComponent.IsAutonomousProxy)
 		{
@@ -566,9 +562,16 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 			return;
 		}
 		Task?.OnExit();
-		foreach (AiStateMachineAction onExitAction in OnExitActions)
+		if (OnExitActions != null)
 		{
-			onExitAction.DoAction();
+			foreach (AiStateMachineAction onExitAction in OnExitActions)
+			{
+				onExitAction.DoAction();
+			}
+		}
+		if (BindStates == null)
+		{
+			return;
 		}
 		foreach (AiStateMachineState bindState in BindStates)
 		{
@@ -716,8 +719,13 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 		val.ToState = toNode.Uuid;
 		base.Owner.AnyChange = true;
 		long messageId = CombatMessageModel.Instance.GenMessageId();
+		AiStateMachineBase rootNode = RootNode;
+		if (rootNode.WaitSwitchStateSet == null)
+		{
+			rootNode.WaitSwitchStateSet = new HashSet<long>();
+		}
 		RootNode.WaitSwitchStateSet.Add(messageId);
-		RootNode.CurrentMessageIdCache = CombatNet.Instance.Call((ERequestMessageId)20524, Entity, (IMessage)(object)val, (IMessage? msg) =>
+		RootNode.CurrentMessageIdCache = CombatNet.Instance.Call((ERequestMessageId)16157, Entity, (IMessage)(object)val, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -757,7 +765,7 @@ public class AiStateMachineBase : StateMachineCommon<AiStateMachineGroup, string
 							ChangeStateConfirmPush val3 = ChangeStateConfirmPush.Create();
 							val3.FsmId = RootNode.Uuid;
 							val3.State = to;
-							CombatNet.Instance.Send((EPushMessageId)24241, Entity, (IMessage)(object)val3);
+							CombatNet.Instance.Send((EPushMessageId)27236, Entity, (IMessage)(object)val3);
 						}
 					}
 					else

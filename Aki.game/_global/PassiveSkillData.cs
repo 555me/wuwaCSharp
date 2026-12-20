@@ -11,4 +11,6 @@ public class PassiveSkillData
 	public string? TargetKey;
 
 	public long? CombatMessageId;
+
+	public long InstigatorId;
 }

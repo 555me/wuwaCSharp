@@ -73,11 +73,6 @@ public struct IHollowSphereTipsActor : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHollowSphereTipsActor GetRootAsIHollowSphereTipsActor(ByteBuffer _bb)
 	{
 		return GetRootAsIHollowSphereTipsActor(_bb, default);
@@ -99,81 +94,5 @@ public struct IHollowSphereTipsActor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHollowSphereTipsActor> CreateIHollowSphereTipsActor(FlatBufferBuilder builder, ETipsActorType Type = ETipsActorType.Sphere, ETipsActorColorType ColorType = ETipsActorColorType.Inner, float Radius = 0f, float InnerRadius = 0f, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddInnerRadius(builder, InnerRadius);
-		AddRadius(builder, Radius);
-		AddNullMask(builder, NullMask);
-		AddColorType(builder, ColorType);
-		AddType(builder, Type);
-		return EndIHollowSphereTipsActor(builder);
-	}
-
-	public static void StartIHollowSphereTipsActor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETipsActorType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddColorType(FlatBufferBuilder builder, ETipsActorColorType colorType)
-	{
-		builder.AddByte(1, (byte)colorType, (byte)0);
-	}
-
-	public static void AddRadius(FlatBufferBuilder builder, float radius)
-	{
-		builder.AddFloat(2, radius, 0.0);
-	}
-
-	public static void AddInnerRadius(FlatBufferBuilder builder, float innerRadius)
-	{
-		builder.AddFloat(3, innerRadius, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IHollowSphereTipsActor> EndIHollowSphereTipsActor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHollowSphereTipsActor>(builder.EndTable());
-	}
-
-	public IHollowSphereTipsActorT UnPack()
-	{
-		IHollowSphereTipsActorT hollowSphereTipsActorT = new IHollowSphereTipsActorT();
-		UnPackTo(hollowSphereTipsActorT);
-		return hollowSphereTipsActorT;
-	}
-
-	public void UnPackTo(IHollowSphereTipsActorT _o)
-	{
-		_o.Type = Type;
-		_o.ColorType = ColorType;
-		_o.Radius = Radius;
-		_o.InnerRadius = InnerRadius;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IHollowSphereTipsActor> Pack(FlatBufferBuilder builder, IHollowSphereTipsActorT _o)
-	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHollowSphereTipsActor(builder, _o.Type, _o.ColorType, _o.Radius, _o.InnerRadius, _o.NullMask);
 	}
 }

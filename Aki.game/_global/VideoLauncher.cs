@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using Aki.TDConfigMgr.Action;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Plot.Flow;
+using CSharpScript.Game.Module.Plot.Sequence;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -14,7 +15,7 @@ public class VideoLauncher : IStaticVariableResetter
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowVideoCgAsync_003Ed__9 : IAsyncStateMachine
+	private struct _003CShowVideoCgAsync_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -26,49 +27,41 @@ public class VideoLauncher : IStaticVariableResetter
 
 		public IShowVideoCgConfig config;
 
+		private int? _003CopenedViewId_003E5__2;
+
 		private Awaiter<int?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0282: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0287: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_029e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0360: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0322: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0327: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0330: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0345: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0347: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
-				Awaiter<int?> val;
-				if (num == 0)
+				if ((uint)num <= 1u)
 				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_0253;
-				}
-				if (num == 1)
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_02d0;
+					goto IL_0282;
 				}
 				CloseCallback = videoCloseCb;
 				Nullable videoData = VideoConfig.Instance.GetVideoData(videoName);
+				bool? flag2 = default;
 				if (!videoData.HasValue)
 				{
 					videoCloseCb?.Invoke();
@@ -82,47 +75,92 @@ public class VideoLauncher : IStaticVariableResetter
 						BackgroundColor = config?.BackgroundFade,
 						RemainViewWhenEnd = config?.RemainViewWhenEnd,
 						ProgramSpecialConfig = config?.ProgramSpecialConfig,
+						ProgramSpecialConfigs = config?.ProgramSpecialConfigs,
 						Mp4FadeOutTime = config?.Mp4FadeOutTime,
+						Mp4FadeInTime = config?.Mp4FadeInTime,
 						BlackBorderFadeOutTime = config?.BlackBorderFadeOutTime,
 						Mp4BlendAnim = config?.Mp4BlendAnim,
 						SeamlessEndOnTick = config?.SeamlessEndOnTick,
 						SkipType = (config?.SkipType ?? EVideoSkipType.Plot),
 						SkipCallback = config?.SkipCallback
 					};
-					bool? flag = config?.InPlot;
-					Log.Instance.Info((ELogModule)133, (ELogAuthor)39, "打开视频播放界面", new ReadOnlySpan<(string, object)>(("视频配置", (object)videoName)));
+					bool flag = VideoUtils.HasNoPauseSeq(config?.ProgramSpecialConfigs);
+					if (flag && !SequenceModel.Instance.IsPlaying)
+					{
+						Log.Instance.Warn((ELogModule)136, (ELogAuthor)119, "PlayMovie配置了NoPauseSeq，但当前不在Sequence播放态，回退普通打开", new ReadOnlySpan<(string, object)>(("视频配置", (object)videoName)));
+						flag = false;
+					}
+					flag2 = config?.InPlot;
+					Log.Instance.Info((ELogModule)136, (ELogAuthor)39, "打开视频播放界面", new ReadOnlySpan<(string, object)>(("视频配置", (object)videoName)));
 					if (!UiManager.Instance.IsViewShow(EUiViewName.VideoView))
 					{
-						if (flag == true)
+						if (flag)
 						{
-							val = PreloadModelNew.Instance.PlotAssetManager.OpenVideoViewAsync(Param).GetAwaiter();
-							if (!val.IsCompleted)
-							{
-								num = (_003C_003E1__state = 0);
-								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CShowVideoCgAsync_003Ed__9>(ref val, ref this);
-								return;
-							}
-							goto IL_0253;
+							AddNoPauseSeqWaitTag();
 						}
-						val = UiManager.Instance.OpenViewAsync(EUiViewName.VideoView, Param).GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CShowVideoCgAsync_003Ed__9>(ref val, ref this);
-							return;
-						}
-						goto IL_02d0;
+						_003CopenedViewId_003E5__2 = null;
+						goto IL_0282;
 					}
 					EventSystem.Instance.Emit(EEventName.PlayVideo, Param);
 				}
 				goto end_IL_0007;
-				IL_0253:
-				val.GetResult();
-				goto end_IL_0007;
-				IL_02d0:
-				val.GetResult();
+				IL_0282:
+				try
+				{
+					Awaiter<int?> val;
+					int? result;
+					if (num != 0)
+					{
+						if (num != 1)
+						{
+							if (flag2 == true)
+							{
+								val = PreloadModelNew.Instance.PlotAssetManager.OpenVideoViewAsync(Param).GetAwaiter();
+								if (!val.IsCompleted)
+								{
+									num = (_003C_003E1__state = 0);
+									_003C_003Eu__1 = val;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CShowVideoCgAsync_003Ed__16>(ref val, ref this);
+									return;
+								}
+								goto IL_02fe;
+							}
+							val = UiManager.Instance.OpenViewAsync(EUiViewName.VideoView, Param).GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 1);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CShowVideoCgAsync_003Ed__16>(ref val, ref this);
+								return;
+							}
+						}
+						else
+						{
+							val = _003C_003Eu__1;
+							_003C_003Eu__1 = default;
+							num = (_003C_003E1__state = -1);
+						}
+						result = val.GetResult();
+						goto IL_0385;
+					}
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_02fe;
+					IL_02fe:
+					result = val.GetResult();
+					goto IL_0385;
+					IL_0385:
+					_003CopenedViewId_003E5__2 = result;
+				}
+				finally
+				{
+					if (num < 0 && !_003CopenedViewId_003E5__2.HasValue)
+					{
+						RemoveNoPauseSeqWaitTag();
+						DoCallback();
+					}
+				}
 				end_IL_0007:;
 			}
 			catch (Exception exception)
@@ -154,6 +192,8 @@ public class VideoLauncher : IStaticVariableResetter
 		}
 	}
 
+	private const string NoPauseSeqTimeDilationTag = "VideoView.NoPauseSeq";
+
 	private static Action? CloseCallback;
 
 	private static IVideoParamHub? Param;
@@ -162,6 +202,8 @@ public class VideoLauncher : IStaticVariableResetter
 
 	private static Action<List<ActionInfo>>? FrameEventExecutor;
 
+	public static bool HasNoPauseSeqTimeDilationTag { get; private set; }
+
 	static VideoLauncher()
 	{
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
@@ -169,6 +211,7 @@ public class VideoLauncher : IStaticVariableResetter
 
 	public static void CreateStaticDefaultValue()
 	{
+		HasNoPauseSeqTimeDilationTag = false;
 		CloseCallback = null;
 		Param = null;
 		FrameEvents = null;
@@ -177,10 +220,29 @@ public class VideoLauncher : IStaticVariableResetter
 
 	public static void ResetStaticDefaultValue()
 	{
+		HasNoPauseSeqTimeDilationTag = false;
 		CloseCallback = null;
 		Param = null;
 		FrameEvents = null;
 		FrameEventExecutor = null;
+	}
+
+	private static void AddNoPauseSeqWaitTag()
+	{
+		if (!HasNoPauseSeqTimeDilationTag)
+		{
+			HasNoPauseSeqTimeDilationTag = true;
+			UiTimeDilation.Instance.AddWaitSetTimeDilationTag("VideoView.NoPauseSeq");
+		}
+	}
+
+	public static void RemoveNoPauseSeqWaitTag()
+	{
+		if (HasNoPauseSeqTimeDilationTag)
+		{
+			HasNoPauseSeqTimeDilationTag = false;
+			UiTimeDilation.Instance.DeleteWaitSetTimeDilationTag("VideoView.NoPauseSeq");
+		}
 	}
 
 	private static void DoCallback()
@@ -206,26 +268,30 @@ public class VideoLauncher : IStaticVariableResetter
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CShowVideoCgAsync_003Ed__9))]
+	[AsyncStateMachine(typeof(_003CShowVideoCgAsync_003Ed__16))]
 	public static UniTask ShowVideoCgAsync(string videoName, Action? videoCloseCb = null, IShowVideoCgConfig? config = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowVideoCgAsync_003Ed__9 obj = default;
+		_003CShowVideoCgAsync_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.videoName = videoName;
 		obj.videoCloseCb = videoCloseCb;
 		obj.config = config;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowVideoCgAsync_003Ed__9>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowVideoCgAsync_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public static void CloseVideoCg(Action<bool>? callback = null)
 	{
 		CloseCallback = null;
-		UiManager.Instance.CloseView(EUiViewName.VideoView, callback);
+		UiManager.Instance.CloseView(EUiViewName.VideoView, (bool res) =>
+		{
+			RemoveNoPauseSeqWaitTag();
+			callback?.Invoke(res);
+		});
 	}
 
 	public static void SetupFrameEvent(List<IMp4FrameEvent>? frameEvents, Action<List<ActionInfo>>? executor = null)

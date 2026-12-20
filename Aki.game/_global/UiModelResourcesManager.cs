@@ -12,6 +12,8 @@ public class UiModelResourcesManager : Singleton
 
 	private int UiModelHandleIdInternal;
 
+	private readonly HashSet<int> LoadingReasonScopedBatchIds = new HashSet<int>();
+
 	public readonly int InvalidValue;
 
 	private static UiModelResourcesManager? _instance;
@@ -38,20 +40,29 @@ public class UiModelResourcesManager : Singleton
 		InvalidValue = 0;
 	}
 
-	public int LoadUiModelResources(List<string> paths, Action<EUiRoleLoadResult, Dictionary<string, UObject>?>? callback = null)
+	public int LoadUiModelResources(List<string> paths, Action<EUiRoleLoadResult, Dictionary<string, UObject>?>? callback = null, EResourceLoadPriority priority = (EResourceLoadPriority)100, bool scopeLoadingReason = false)
 	{
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
 		if (paths == null || paths.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)185, (ELogAuthor)10, "加载资源内容为空,检查一下传进来的数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)188, (ELogAuthor)10, "加载资源内容为空,检查一下传进来的数据", default(ReadOnlySpan<(string, object)>));
 			callback?.Invoke(EUiRoleLoadResult.Fail, null);
 			return 0;
 		}
 		List<string> completeList = new List<string>();
 		List<string> finishList = new List<string>();
 		int modelHandleId = UiModelHandleId;
+		if (scopeLoadingReason && modelHandleId == InvalidValue)
+		{
+			modelHandleId = UiModelHandleId;
+		}
 		Dictionary<string, UObject> loadedResources = new Dictionary<string, UObject>();
 		LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)3, (ELoadModeReason)7);
 		LoadUiModelHandleMap[modelHandleId] = Array.Empty<int>();
+		if (scopeLoadingReason)
+		{
+			LoadingReasonScopedBatchIds.Add(modelHandleId);
+		}
 		List<int> list = new List<int>();
 		foreach (string path in paths)
 		{
@@ -66,24 +77,23 @@ public class UiModelResourcesManager : Singleton
 				if (finishList.Count == paths.Count)
 				{
 					LoadUiModelHandleMap.Remove(modelHandleId);
-					if (completeList.Count != finishList.Count)
+					try
 					{
-						callback?.Invoke(EUiRoleLoadResult.LoadingMissing, null);
-						if (LoadModeManager.Instance.IsReasonTargetNotDefault((ELoadModeReason)7))
+						if (completeList.Count != finishList.Count)
 						{
-							LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)7);
+							callback?.Invoke(EUiRoleLoadResult.LoadingMissing, null);
+						}
+						else
+						{
+							callback?.Invoke(EUiRoleLoadResult.Success, loadedResources);
 						}
 					}
-					else
+					finally
 					{
-						callback?.Invoke(EUiRoleLoadResult.Success, loadedResources);
-						if (LoadModeManager.Instance.IsReasonTargetNotDefault((ELoadModeReason)7))
-						{
-							LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)7);
-						}
+						ReleaseLoadingReason(modelHandleId);
 					}
 				}
-			}), 100, "js_undefined");
+			}), priority, "js_undefined");
 			if (LoadUiModelHandleMap.ContainsKey(modelHandleId))
 			{
 				list.Add(item);
@@ -98,7 +108,7 @@ public class UiModelResourcesManager : Singleton
 		List<string> list = new List<string>();
 		list.AddRange(GetRoleResourcesPath(roleId));
 		list.Add(EffectUtil.GetEffectPath("ChangeRoleMaterialController"));
-		return LoadUiModelResources(list, callback);
+		return LoadUiModelResources(list, callback, (EResourceLoadPriority)100);
 	}
 
 	public void CancelUiModelResourceLoad(int handleId)
@@ -110,10 +120,16 @@ public class UiModelResourcesManager : Singleton
 			{
 				ResourceSystem.Instance.CancelAsyncLoad(num);
 			}
-			if (LoadModeManager.Instance.IsReasonTargetNotDefault((ELoadModeReason)7))
-			{
-				LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)7);
-			}
+			ReleaseLoadingReason(handleId);
+		}
+	}
+
+	private void ReleaseLoadingReason(int modelHandleId)
+	{
+		LoadingReasonScopedBatchIds.Remove(modelHandleId);
+		if (LoadingReasonScopedBatchIds.Count <= 0 && LoadModeManager.Instance.IsReasonTargetNotDefault((ELoadModeReason)7))
+		{
+			LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)7);
 		}
 	}
 

@@ -11,7 +11,7 @@ public sealed class AddCombineEntitiesRelationNotify : IMessage<AddCombineEntiti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombinePartInfoFieldNumber = 13;
+	public const int CombinePartInfoFieldNumber = 8;
 
 	private CombinePartInfo combinePartInfo_;
 
@@ -158,7 +158,7 @@ public sealed class AddCombineEntitiesRelationNotify : IMessage<AddCombineEntiti
 		}
 		if (combinePartInfo_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)CombinePartInfo);
 		}
 		if (_unknownFields != null)
@@ -232,7 +232,7 @@ public sealed class AddCombineEntitiesRelationNotify : IMessage<AddCombineEntiti
 			case 24u:
 				TargetEntity = input.ReadInt64();
 				break;
-			case 106u:
+			case 66u:
 				if (combinePartInfo_ == null)
 				{
 					CombinePartInfo = new CombinePartInfo();

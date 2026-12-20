@@ -13,9 +13,9 @@ public sealed class PhantomSettingBatchUpdateRequest : IMessage<PhantomSettingBa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SettingsFieldNumber = 1;
+	public const int SettingsFieldNumber = 6;
 
-	private static readonly FieldCodec<PhantomSettingInfo> _repeated_settings_codec = FieldCodec.ForMessage<PhantomSettingInfo>(10u, PhantomSettingInfo.Parser);
+	private static readonly FieldCodec<PhantomSettingInfo> _repeated_settings_codec = FieldCodec.ForMessage<PhantomSettingInfo>(50u, PhantomSettingInfo.Parser);
 
 	private readonly RepeatedField<PhantomSettingInfo> settings_ = new RepeatedField<PhantomSettingInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomSettingBatchUpdateRequest : IMessage<PhantomSettingBa
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

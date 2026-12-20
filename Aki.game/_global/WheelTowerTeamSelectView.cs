@@ -146,7 +146,7 @@ public class WheelTowerTeamSelectView : UiViewBase
 
 	private WheelTowerStrShowPanel? StrPanel;
 
-	private LevelSequencePlayer? SeqPlayer;
+	private LevelSequencePlayer? SequencePlayer;
 
 	public WheelTowerTeamSelectView(UiViewInfo viewInfo)
 		: base(viewInfo)
@@ -190,18 +190,18 @@ public class WheelTowerTeamSelectView : UiViewBase
 	{
 		Caption?.SetCloseCallBack(CloseSelf);
 		Caption?.SetTitleIcon(UiResourceConfig.Instance.GetResourcePath("WheelTower_ActivityIcon"));
-		SeqPlayer = new LevelSequencePlayer(RootItem);
+		SequencePlayer = new LevelSequencePlayer(RootItem);
 	}
 
 	protected override void OnBeforeShow()
 	{
 		SelectPanel?.RefreshPanel();
-		RefreshInfoPanel(WheelTowerModel.Instance.TmpSelectRoleId, force: true);
+		RefreshInfoPanel(WheelTowerModel.Instance.TmpSelectRoleId, isForce: true);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
-		SeqPlayer?.Clear();
+		SequencePlayer?.Clear();
 	}
 
 	public override UUIItem[]? GetGuideUiItemAndUiItemForShowEx(string[] configParams)
@@ -221,7 +221,7 @@ public class WheelTowerTeamSelectView : UiViewBase
 
 	private void OnRoleSelect(int roleId)
 	{
-		bool force = WheelTowerModel.Instance.SelectedRoleList.Count == 0;
+		bool isForce = WheelTowerModel.Instance.SelectedRoleList.Count == 0;
 		int realRoleId = WheelTowerModel.Instance.GetRealRoleId(roleId);
 		if (realRoleId != 0 && WheelTowerModel.Instance.IsSelectRole(realRoleId))
 		{
@@ -233,7 +233,7 @@ public class WheelTowerTeamSelectView : UiViewBase
 				SelectPanel?.RefreshPanel();
 			};
 			ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
-			RefreshInfoPanel(roleId, force);
+			RefreshInfoPanel(roleId, isForce);
 		}
 		else
 		{
@@ -243,7 +243,7 @@ public class WheelTowerTeamSelectView : UiViewBase
 				WheelTowerModel.Instance.TryAddOrDeleteRole(templateRoleId);
 			}
 			WheelTowerModel.Instance.TryAddOrDeleteRole(roleId);
-			RefreshInfoPanel(roleId, force);
+			RefreshInfoPanel(roleId, isForce);
 		}
 	}
 
@@ -284,18 +284,18 @@ public class WheelTowerTeamSelectView : UiViewBase
 
 	private void OnSelectModeChange(ESelectMode selectMode, int roleId)
 	{
-		RefreshInfoPanel(roleId, force: true);
+		RefreshInfoPanel(roleId, isForce: true);
 		StrPanel?.Refresh();
 		StrPanel?.SetUiActive(selectMode == ESelectMode.Team);
 		InfoPanel?.SetUiActive(selectMode != ESelectMode.Team);
 	}
 
-	private void RefreshInfoPanel(int roleId, bool force = false)
+	private void RefreshInfoPanel(int roleId, bool isForce = false)
 	{
 		InfoPanel?.RefreshLeftBtn();
-		if ((roleId != WheelTowerModel.Instance.TmpSelectRoleId && roleId > 0) || force)
+		if ((roleId != WheelTowerModel.Instance.TmpSelectRoleId && roleId > 0) || isForce)
 		{
-			SeqPlayer?.PlayOrReplaySequenceByName("Switch");
+			SequencePlayer?.PlayOrReplaySequenceByName("Switch");
 			InfoPanel?.Refresh(roleId);
 		}
 	}

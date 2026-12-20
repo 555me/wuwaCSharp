@@ -11,19 +11,19 @@ public sealed class PayItemSuccessNotify : IMessage<PayItemSuccessNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
-	public const int ReceiptIdFieldNumber = 8;
+	public const int ReceiptIdFieldNumber = 15;
 
 	private string receiptId_ = "";
 
-	public const int ItemIdFieldNumber = 13;
+	public const int ItemIdFieldNumber = 4;
 
 	private int itemId_;
 
-	public const int ItemCountFieldNumber = 11;
+	public const int ItemCountFieldNumber = 3;
 
 	private int itemCount_;
 
@@ -205,25 +205,25 @@ public sealed class PayItemSuccessNotify : IMessage<PayItemSuccessNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ReceiptId.Length != 0)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteString(ReceiptId);
-		}
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(Id);
-		}
 		if (ItemCount != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ItemCount);
 		}
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ItemId);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(Id);
+		}
+		if (ReceiptId.Length != 0)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteString(ReceiptId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class PayItemSuccessNotify : IMessage<PayItemSuccessNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
-				ReceiptId = input.ReadString();
-				break;
-			case 80u:
-				Id = input.ReadInt32();
-				break;
-			case 88u:
+			case 24u:
 				ItemCount = input.ReadInt32();
 				break;
-			case 104u:
+			case 32u:
 				ItemId = input.ReadInt32();
+				break;
+			case 56u:
+				Id = input.ReadInt32();
+				break;
+			case 122u:
+				ReceiptId = input.ReadString();
 				break;
 			}
 		}

@@ -22,36 +22,4 @@ public struct IPlayDissolveEffectInActorPosConfig : IFlatbufferObject
 		__init(_i, _bb);
 		return this;
 	}
-
-	public static Offset<IPlayDissolveEffectInActorPosConfig> CreateIPlayDissolveEffectInActorPosConfig(FlatBufferBuilder builder, EAspectRatio AspectRatio)
-	{
-		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
-		builder.Prep(1, 1);
-		builder.PutByte((byte)AspectRatio);
-		return new Offset<IPlayDissolveEffectInActorPosConfig>(builder.Offset);
-	}
-
-	public IPlayDissolveEffectInActorPosConfigT UnPack()
-	{
-		IPlayDissolveEffectInActorPosConfigT playDissolveEffectInActorPosConfigT = new IPlayDissolveEffectInActorPosConfigT();
-		UnPackTo(playDissolveEffectInActorPosConfigT);
-		return playDissolveEffectInActorPosConfigT;
-	}
-
-	public void UnPackTo(IPlayDissolveEffectInActorPosConfigT _o)
-	{
-		_o.AspectRatio = AspectRatio;
-	}
-
-	public static Offset<IPlayDissolveEffectInActorPosConfig> Pack(FlatBufferBuilder builder, IPlayDissolveEffectInActorPosConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPlayDissolveEffectInActorPosConfig(builder, _o.AspectRatio);
-	}
 }

@@ -18,9 +18,22 @@ public class StalkAlertMark : EntityHeadIconItem
 		AlertArrow
 	}
 
+	private const float CENTER_Y = 62.5f;
+
+	private const float MAX_A = 1176f;
+
+	private const float MARGIN_A = 1008f;
+
+	private const float MAX_B = 712.5f;
+
+	private const float MARGIN_B = 495f;
+
 	private const string ADD_AUDIO_ID = "play_ui_fb_warn";
 
-	private readonly AActor? TrackingActor;
+	[StaticVariableRuleIgnore]
+	private static readonly Vector2D Center = Vector2D.Create(0.0, 62.5);
+
+	private readonly CharacterActorComponent? ActorComp;
 
 	private UUISprite? AlertBarItem;
 
@@ -28,48 +41,37 @@ public class StalkAlertMark : EntityHeadIconItem
 
 	private UUIItem? AlertArrowItem;
 
-	private FVector2D ScreenPositionRef = new FVector2D();
+	private FVector2D ScreenPositionRef;
 
 	private readonly Vector2D ScreenPosition = Vector2D.Create();
 
-	private readonly Vector2D ViewportSize = Vector2D.Create();
-
-	private readonly Vector2D PointTransport = new Vector2D(1.0, -1.0);
+	private readonly AlertMarkScreenProjection ScreenProjection = new AlertMarkScreenProjection();
 
 	private readonly Vector TrackPositionCache = Vector.Create();
 
-	private readonly Vector OffsetCache = Vector.Create();
-
 	private readonly Vector CameraForwardCache = Vector.Create();
 
-	private readonly Vector ProjectResult = Vector.Create();
+	private readonly Vector2D DistanceOffset = Vector2D.Create();
 
 	private bool RequestStopUpdateAlertValue;
 
+	private bool RequestRefreshAlertValue;
+
 	private LevelSequencePlayer? LevelSequencePlayer;
 
-	private CharacterAiComponent? AiComp;
+	private readonly CharacterAiComponent? AiComponent;
 
 	private readonly float LimitA;
 
 	private readonly float LimitB;
 
-	private double LastAlertValue;
+	private float LastAlertValue;
 
 	private string? AudioPath;
 
-	public CharacterAiComponent? AiComponent
-	{
-		get
-		{
-			if (AiComp == null)
-			{
-				EntityHandle entityByActor = ActorUtils.GetEntityByActor(TrackingActor);
-				AiComp = ((Entity)entityByActor.Entity).GetComponent<CharacterAiComponent>();
-			}
-			return AiComp;
-		}
-	}
+	private string? PendingAlertIcon;
+
+	private bool RequestActivateFoundEffect;
 
 	protected override void OnRegisterComponent()
 	{
@@ -92,123 +94,126 @@ public class StalkAlertMark : EntityHeadIconItem
 		AlertIconItem = GetSprite(1);
 		AlertArrowItem = GetItem(2);
 		LevelSequencePlayer = new LevelSequencePlayer(RootItem);
+		if (RequestRefreshAlertValue)
+		{
+			RefreshAlertValue();
+		}
 		SetActive(visibility: false);
+		if (PendingAlertIcon != null)
+		{
+			SetAlertIcon(PendingAlertIcon);
+		}
+		if (RequestActivateFoundEffect)
+		{
+			ActivateFoundEffect();
+		}
 	}
 
-	public StalkAlertMark(UUIItem parent, AActor trackActor)
+	public StalkAlertMark(UUIItem parent, int entityId)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Expected Obj, but got Unknown
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		if (GlobalData.World != null)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		if (GlobalData.World == null)
 		{
-			UniTaskExtensions.Forget(CreateThenShowByResourceIdAsync("UiItem_Alert", parent));
-			TrackingActor = trackActor;
-			UUIItem uiRootItem = UiLayer.Instance.UiRootItem;
-			LimitA = Math.Min(1176f, (((uiRootItem != null) ? uiRootItem.GetWidth() : 0f) - 1008f) / 2f);
-			LimitB = Math.Min(712.5f, (((uiRootItem != null) ? uiRootItem.GetHeight() : 0f) - 495f) / 2f);
+			return;
+		}
+		InitEntityId(entityId);
+		Entity val = EntitySystem.Instance.Get(entityId);
+		ActorComp = ((val != null) ? val.GetComponent<CharacterActorComponent>() : null);
+		AiComponent = ((val != null) ? val.GetComponent<CharacterAiComponent>() : null);
+		CharacterActorComponent? actorComp = ActorComp;
+		if (actorComp != null && ((EntityComponent)actorComp).Valid)
+		{
+			CharacterAiComponent? aiComponent = AiComponent;
+			if (aiComponent != null && ((EntityComponent)aiComponent).Valid)
+			{
+				UniTaskExtensions.Forget(CreateThenShowByResourceIdAsync("UiItem_Alert", parent));
+				UUIItem uiRootItem = UiLayer.Instance.UiRootItem;
+				LimitA = Math.Min(1176f, (((uiRootItem != null) ? uiRootItem.GetWidth() : 0f) - 1008f) / 2f);
+				LimitB = Math.Min(712.5f, (((uiRootItem != null) ? uiRootItem.GetHeight() : 0f) - 495f) / 2f);
+			}
 		}
 	}
 
 	public override void Update()
 	{
-		if (GlobalData.World != null && RootItem != null)
+		if (GlobalData.World == null || RootItem == null)
 		{
-			PositionUpdate();
-			if (!RequestStopUpdateAlertValue)
-			{
-				AlertValueUpdate();
-			}
-			base.Update();
+			return;
 		}
+		CharacterActorComponent? actorComp = ActorComp;
+		if (actorComp != null && ((EntityComponent)actorComp).Valid)
+		{
+			CharacterAiComponent? aiComponent = AiComponent;
+			if (aiComponent != null && ((EntityComponent)aiComponent).Valid)
+			{
+				AActor? owner = ActorComp.Owner;
+				if (owner != null && ((UnrealObject)owner).IsValid())
+				{
+					PositionUpdate();
+					if (!RequestStopUpdateAlertValue)
+					{
+						AlertValueUpdate();
+					}
+					base.Update();
+					return;
+				}
+			}
+		}
+		SetActive(visibility: false);
 	}
 
 	private void PositionUpdate()
 	{
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0286: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0290: Expected Obj, but got Unknown
-		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
-		UUIItem uiRootItem = UiLayer.Instance.UiRootItem;
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
 		Vector playerLocation = GeneralLogicTreeUtil.Instance.GetPlayerLocation();
 		if (playerLocation != null)
 		{
 			TsCharacterController characterController = Global.CharacterController;
 			FVectorDouble val;
-			if (AiComp?.AiController.CharActorComp?.SkeletalMesh != null)
+			if (ActorComp?.SkeletalMesh != null)
 			{
 				Vector trackPositionCache = TrackPositionCache;
-				val = ((USceneComponent)AiComp.AiController.CharActorComp.SkeletalMesh).D_K2_GetComponentLocation();
+				val = ((USceneComponent)ActorComp.SkeletalMesh).D_K2_GetComponentLocation();
 				trackPositionCache.DeepCopy(ref val);
-				GravityUtils.Instance.AddZnInGravityForActor(AiComp.AiController.CharActorComp, TrackPositionCache, AiComp.AiController.CharActorComp.HalfHeight);
+				GravityUtils.Instance.AddZnInGravityForActor(ActorComp, TrackPositionCache, ActorComp.HalfHeight);
 			}
 			else
 			{
 				Vector trackPositionCache2 = TrackPositionCache;
-				val = TrackingActor.D_K2_GetActorLocation();
+				val = ActorComp.Owner.D_K2_GetActorLocation();
 				trackPositionCache2.DeepCopy(ref val);
 			}
 			val = TrackPositionCache.ToUeVector(false);
 			bool flag = UGameplayStatics.D_ProjectWorldToScreen((APlayerController)(object)characterController, ref val, ref ScreenPositionRef, false);
 			if (!flag)
 			{
-				TrackPositionCache.Subtraction(playerLocation, OffsetCache);
 				Rotator.Create((IRotator)(object)Global.CharacterCameraManager.GetCameraRotation()).Vector(CameraForwardCache);
-				val = OffsetCache.ToUeVector(false);
-				FVector val2 = FVectorDouble.op_Implicit(ref val);
-				FVectorDouble val3 = CameraForwardCache.ToUeVector(false);
-				FVector val4 = UKismetMathLibrary.ProjectVectorOnToVector(val2, FVectorDouble.op_Implicit(ref val3));
-				FVector val5 = (ref val4) * 2f;
-				ProjectResult.Set((double)val5.X, (double)val5.Y, (double)val5.Z);
-				OffsetCache.SubtractionEqual(ProjectResult);
-				playerLocation.Addition(OffsetCache, TrackPositionCache);
+				ScreenProjection.ProjectTargetToCameraFront(TrackPositionCache, playerLocation, CameraForwardCache, TrackPositionCache);
 				val = TrackPositionCache.ToUeVector(false);
 				UGameplayStatics.D_ProjectWorldToScreen((APlayerController)(object)characterController, ref val, ref ScreenPositionRef, false);
 			}
-			FVector2D screenPositionRef = ScreenPositionRef;
-			int num = 0;
-			int num2 = 0;
-			((APlayerController)characterController).GetViewportSize(ref num, ref num2);
-			ScreenPosition.Set((double)screenPositionRef.X, (double)screenPositionRef.Y);
-			ViewportSize.Set((double)(uiRootItem.GetWidth() * 0.5f), (double)(uiRootItem.GetHeight() * 0.5f));
-			ScreenPosition.MultiplyEqual((double)(uiRootItem.GetWidth() / (float)num)).SubtractionEqual(ViewportSize).MultiplyEqual(PointTransport);
-			bool flag2 = ClampToEllipse(ScreenPosition, flag);
-			Vector2D val6 = ScreenPosition.AdditionEqual(TrackDefine.center);
+			ScreenProjection.Convert(ScreenPositionRef, (APlayerController)(object)characterController, ScreenPosition);
+			bool flag2 = AlertMarkScreenProjection.ClampToEllipse(ScreenPosition, LimitA, LimitB, flag);
+			Vector2D val2 = ScreenPosition.AdditionEqual(Center);
 			if (flag2)
 			{
 				double x = Vector.Distance(playerLocation, TrackPositionCache);
-				val6.AdditionEqual(new Vector2D(0.0, GetOffsetY(x)));
+				DistanceOffset.Set(0.0, (double)GetOffsetY(x));
+				val2.AdditionEqual(DistanceOffset);
 			}
-			RootItem.SetAnchorOffset(val6.ToUeVector2D(false));
+			RootItem.SetAnchorOffset(val2.ToUeVector2D(false));
 			UUIItem? alertArrowItem = AlertArrowItem;
 			if (alertArrowItem != null)
 			{
@@ -217,34 +222,19 @@ public class StalkAlertMark : EntityHeadIconItem
 			UUIItem? alertArrowItem2 = AlertArrowItem;
 			if (alertArrowItem2 != null)
 			{
-				FRotator val7 = new FRotator(0f, (float)(Math.Atan2(val6.Y, val6.X) * 180.0 / Math.PI), 0f);
-				alertArrowItem2.SetUIRelativeRotation(ref val7);
+				FRotator val3 = new FRotator(0f, (float)(Math.Atan2(val2.Y, val2.X) * 180.0 / Math.PI), 0f);
+				alertArrowItem2.SetUIRelativeRotation(ref val3);
 			}
 		}
 	}
 
-	private bool ClampToEllipse(Vector2D vector, bool inFront)
-	{
-		double x = vector.X;
-		double y = vector.Y;
-		float limitA = LimitA;
-		float limitB = LimitB;
-		if (inFront && x * x / (double)(limitA * limitA) + y * y / (double)(limitB * limitB) <= 1.0)
-		{
-			return true;
-		}
-		float num = limitA * limitB / (float)Math.Sqrt((double)(limitB * limitB) * x * x + (double)(limitA * limitA) * y * y);
-		vector.MultiplyEqual((double)num);
-		return false;
-	}
-
 	private void AlertValueUpdate()
 	{
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 		float num = AiComponent?.AiController.AiAlert.AlertValue ?? 0f;
-		AlertBarItem.SetFillAmount(Math.Clamp(num, 0f, 100f) / 100f);
-		if (LastAlertValue == 0.0 && num > 0f)
+		AlertBarItem.SetFillAmount(MathUtils.Instance.Clamp(num, 0f, 100f) / 100f);
+		if (LastAlertValue == 0f && num > 0f)
 		{
 			if (AudioPath == null)
 			{
@@ -269,28 +259,19 @@ public class StalkAlertMark : EntityHeadIconItem
 		LastAlertValue = num;
 	}
 
-	private double GetOffsetY(double x)
+	private float GetOffsetY(double x)
 	{
-		return 367.327774667328 / (1.0 + Math.Pow(x / 537.430940553175, 1.11393060779131)) + 7.776280778151;
+		return (float)(367.327774667328 / (1.0 + Math.Pow(x / 537.430940553175, 1.11393060779131)) + 7.776280778151);
 	}
 
 	public void SetAlertIcon(string iconType)
 	{
-		ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(iconType, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+		PendingAlertIcon = iconType;
+		if (AlertIconItem != null)
 		{
-			if (sprite != null && ((UnrealObject)sprite).IsValid())
-			{
-				UUIItem? rootItem = RootItem;
-				if (rootItem != null && ((UnrealObject)rootItem).IsValid())
-				{
-					UUISprite? alertIconItem = AlertIconItem;
-					if (alertIconItem != null && ((UnrealObject)alertIconItem).IsValid())
-					{
-						((UUISpriteBase)AlertIconItem).SetSprite(sprite, true);
-					}
-				}
-			}
-		}), 100, "js_undefined");
+			string resourcePath = UiResourceConfig.Instance.GetResourcePath(iconType);
+			SetSpriteByPath(resourcePath, AlertIconItem, setSize: false);
+		}
 	}
 
 	public void StopUpdateAlertValue()
@@ -298,39 +279,67 @@ public class StalkAlertMark : EntityHeadIconItem
 		RequestStopUpdateAlertValue = true;
 	}
 
-	public void ActivateAlertEffect()
+	public void ResumeUpdateAlertValue()
 	{
-		LevelSequencePlayer?.PlaySequencePurely("Show");
-		PositionUpdate();
+		RequestStopUpdateAlertValue = false;
 	}
 
-	public bool CheckShowUiCondition()
+	public void RefreshAlertValue()
 	{
-		if (AiComponent == null)
+		if (AlertBarItem == null)
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "警戒NPC不能正常获取AiComponent", default(ReadOnlySpan<(string, object)>));
-			return false;
+			RequestRefreshAlertValue = true;
+			return;
 		}
-		int num;
-		if (!TrackingActor.WasRecentlyRenderedOnScreen(0.2f) && !AiComponent.AiController.AiAlert.CheckInAlertRange())
+		RequestRefreshAlertValue = false;
+		AlertValueUpdate();
+	}
+
+	public void ActivateFoundEffect()
+	{
+		RequestActivateFoundEffect = true;
+		if (LevelSequencePlayer != null)
 		{
-			num = ((AiComponent.AiController.AiAlert.AlertValue > 0f) ? 1 : 0);
-			if (num == 0)
+			RequestActivateFoundEffect = false;
+			LevelSequencePlayer.PlaySequencePurely("Show");
+			PositionUpdate();
+		}
+	}
+
+	public bool CheckShowUiCondition(bool forceShow = false)
+	{
+		AActor val = ActorComp?.Owner;
+		CharacterActorComponent? actorComp = ActorComp;
+		int num;
+		if (actorComp != null && ((EntityComponent)actorComp).Valid)
+		{
+			CharacterAiComponent? aiComponent = AiComponent;
+			if (aiComponent != null && ((EntityComponent)aiComponent).Valid && val != null && ((UnrealObject)val).IsValid())
 			{
-				goto IL_00a3;
+				if (!forceShow && !val.WasRecentlyRenderedOnScreen(0.2f) && !AiComponent.AiController.AiAlert.CheckInAlertRange())
+				{
+					num = ((AiComponent.AiController.AiAlert.AlertValue > 0f) ? 1 : 0);
+					if (num == 0)
+					{
+						goto IL_00f2;
+					}
+				}
+				else
+				{
+					num = 1;
+				}
+				if (!GetActive())
+				{
+					SetActive(visibility: true);
+					LevelSequencePlayer?.PlaySequencePurely("Start");
+				}
+				goto IL_00f2;
 			}
 		}
-		else
-		{
-			num = 1;
-		}
-		if (!GetActive())
-		{
-			SetActive(visibility: true);
-			LevelSequencePlayer?.PlaySequencePurely("Start");
-		}
-		goto IL_00a3;
-		IL_00a3:
+		Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "警戒NPC不能正常获取AiComponent", default(ReadOnlySpan<(string, object)>));
+		SetActive(visibility: false);
+		return false;
+		IL_00f2:
 		if (num == 0 && GetActive())
 		{
 			SetActive(visibility: false);

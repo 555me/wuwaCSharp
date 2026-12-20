@@ -440,7 +440,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CComplete_003Ed__22 : IAsyncStateMachine
+	private struct _003CComplete_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -497,7 +497,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CComplete_003Ed__22>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CComplete_003Ed__26>(ref val, ref this);
 						return;
 					}
 				}
@@ -514,7 +514,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CComplete_003Ed__22>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CComplete_003Ed__26>(ref val, ref this);
 					return;
 				}
 				goto IL_0104;
@@ -696,7 +696,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInternalGetRemoteVersionConfig_003Ed__25 : IAsyncStateMachine
+	private struct _003CInternalGetRemoteVersionConfig_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -793,7 +793,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVersionConfig>, _003CInternalGetRemoteVersionConfig_003Ed__25>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVersionConfig>, _003CInternalGetRemoteVersionConfig_003Ed__29>(ref val, ref this);
 						return;
 					}
 					goto IL_01c6;
@@ -818,7 +818,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInternalGetRemoteVersionConfig_003Ed__25>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInternalGetRemoteVersionConfig_003Ed__29>(ref val2, ref this);
 						return;
 					}
 					goto IL_0265;
@@ -1023,7 +1023,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestRemoteConfig_003Ed__23 : IAsyncStateMachine
+	private struct _003CRequestRemoteConfig_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1155,7 +1155,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CRequestRemoteConfig_003Ed__23>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IResponse>, _003CRequestRemoteConfig_003Ed__27>(ref val, ref this);
 							return;
 						}
 						goto IL_011e;
@@ -1206,7 +1206,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestTierVersionConfig_003Ed__26 : IAsyncStateMachine
+	private struct _003CRequestTierVersionConfig_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1379,7 +1379,7 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVersionConfig>, _003CRequestTierVersionConfig_003Ed__26>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RemoteVersionConfig>, _003CRequestTierVersionConfig_003Ed__30>(ref val, ref this);
 							return;
 						}
 						goto IL_02df;
@@ -1580,156 +1580,165 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 
 		private void MoveNext()
 		{
-			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0186: Unknown result type (might be due to invalid IL or missing references)
-			//IL_018e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0259: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0261: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0328: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0335: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_043c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0441: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0449: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0514: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0519: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0521: Unknown result type (might be due to invalid IL or missing references)
-			//IL_057c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0581: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0589: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0621: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0626: Unknown result type (might be due to invalid IL or missing references)
-			//IL_062e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_069c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06a9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06ff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0704: Unknown result type (might be due to invalid IL or missing references)
-			//IL_070c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0767: Unknown result type (might be due to invalid IL or missing references)
-			//IL_076c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0774: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0265: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0331: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0339: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0438: Unknown result type (might be due to invalid IL or missing references)
+			//IL_043d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0445: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0529: Unknown result type (might be due to invalid IL or missing references)
+			//IL_052e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0536: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0591: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0599: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0601: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0699: Unknown result type (might be due to invalid IL or missing references)
+			//IL_069e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0714: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0719: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0721: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0777: Unknown result type (might be due to invalid IL or missing references)
+			//IL_077c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0784: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
 			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0224: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0289: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0223: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0228: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0292: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0297: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0296: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0367: Unknown result type (might be due to invalid IL or missing references)
-			//IL_036c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0370: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0375: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0472: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0477: Unknown result type (might be due to invalid IL or missing references)
-			//IL_047b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0480: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04de: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_053d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0542: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0546: Unknown result type (might be due to invalid IL or missing references)
-			//IL_054b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_065d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0662: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0666: Unknown result type (might be due to invalid IL or missing references)
-			//IL_066b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0728: Unknown result type (might be due to invalid IL or missing references)
-			//IL_072d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0731: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0736: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_038a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_038c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0374: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0379: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03fa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ff: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0403: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0407: Unknown result type (might be due to invalid IL or missing references)
-			//IL_040c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0496: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0498: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04f9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0561: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0563: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05eb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_05f0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0681: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0683: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_06e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_074c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_074e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0421: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0423: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0606: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0608: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0408: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_054d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0552: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0556: Unknown result type (might be due to invalid IL or missing references)
+			//IL_055b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05be: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0738: Unknown result type (might be due to invalid IL or missing references)
+			//IL_073d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0741: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0746: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0311: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0313: Unknown result type (might be due to invalid IL or missing references)
+			//IL_038e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0390: Unknown result type (might be due to invalid IL or missing references)
+			//IL_041d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_041f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0475: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_047e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0483: Unknown result type (might be due to invalid IL or missing references)
+			//IL_050e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0510: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0571: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0573: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_065a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_065f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0663: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0668: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_06fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_075c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_075e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_07c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0499: Unknown result type (might be due to invalid IL or missing references)
+			//IL_049b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_067e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0680: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BaseDiffPatchProcedure baseDiffPatchProcedure = _003C_003E4__this;
 			bool result4;
 			try
 			{
-				if ((uint)num > 15u)
+				if ((uint)num > 16u)
 				{
 					_003Csuccess_003E5__2 = true;
 				}
@@ -1740,11 +1749,11 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 					Awaiter<(bool, List<RequireFileInfo>, long, EUpdateMode, long, long)> val4;
 					Awaiter<(bool, List<RequireFileInfo>, long)> val3;
 					Awaiter<bool> val;
-					(bool, List<RequireFileInfo>, long, EUpdateMode, long, long) result;
+					List<RequestFileInfo> result;
 					UniTask val6;
-					List<RequestFileInfo> result2;
-					bool result3;
+					bool result2;
 					EUpdateMode patchUpdateMode;
+					(bool, List<RequireFileInfo>, long, EUpdateMode, long, long) result3;
 					switch (num)
 					{
 					default:
@@ -1756,93 +1765,118 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<RequestFileInfo>>, _003CUpdateResource_003Ed__16>(ref val5, ref this);
 							return;
 						}
-						goto IL_00c1;
+						goto IL_00c5;
 					case 0:
 						val5 = _003C_003Eu__1;
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_00c1;
+						goto IL_00c5;
 					case 1:
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_012c;
+						goto IL_0130;
 					case 2:
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_019d;
+						goto IL_01a1;
 					case 3:
 						val2 = _003C_003Eu__3;
 						_003C_003Eu__3 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0208;
+						goto IL_020c;
 					case 4:
 						val2 = _003C_003Eu__3;
 						_003C_003Eu__3 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0270;
+						goto IL_0274;
 					case 5:
 						val2 = _003C_003Eu__3;
 						_003C_003Eu__3 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_02e3;
+						goto IL_02e7;
 					case 6:
 						val2 = _003C_003Eu__3;
 						_003C_003Eu__3 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0344;
+						goto IL_0348;
 					case 7:
 						val4 = _003C_003Eu__4;
 						_003C_003Eu__4 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_03c1;
+						goto IL_03c5;
 					case 8:
 						val2 = _003C_003Eu__3;
 						_003C_003Eu__3 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0458;
+						goto IL_0454;
 					case 9:
-						val = _003C_003Eu__2;
-						_003C_003Eu__2 = default;
-						num = (_003C_003E1__state = -1);
-						goto IL_04cd;
-					case 10:
 						val2 = _003C_003Eu__3;
 						_003C_003Eu__3 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0530;
+						goto IL_04d0;
+					case 10:
+						val = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0545;
 					case 11:
+						val2 = _003C_003Eu__3;
+						_003C_003Eu__3 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_05a8;
+					case 12:
 						val3 = _003C_003Eu__5;
 						_003C_003Eu__5 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0598;
-					case 12:
+						goto IL_0610;
+					case 13:
 						val2 = _003C_003Eu__3;
 						_003C_003Eu__3 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_063d;
-					case 13:
+						goto IL_06b5;
+					case 14:
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_06b8;
-					case 14:
+						goto IL_0730;
+					case 15:
 						val2 = _003C_003Eu__3;
 						_003C_003Eu__3 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_071b;
-					case 15:
+						goto IL_0793;
+					case 16:
 						{
 							val = _003C_003Eu__2;
 							_003C_003Eu__2 = default;
 							num = (_003C_003E1__state = -1);
 							break;
 						}
-						IL_03c1:
-						result = val4.GetResult();
-						_003CresFiles_003E5__3 = result.Item2;
-						_003CneedSize_003E5__4 = result.Item3;
+						IL_06b5:
+						val2.GetResult();
+						val = update.DownloadMissFiles(_003CmissFiles_003E5__6, _003CneedSpace_003E5__7, _003Cret_003E5__5).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 14);
+							_003C_003Eu__2 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdateResource_003Ed__16>(ref val, ref this);
+							return;
+						}
+						goto IL_0730;
+						IL_00c5:
+						result = val5.GetResult();
+						val = update.DownloadManifests(result).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 1);
+							_003C_003Eu__2 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdateResource_003Ed__16>(ref val, ref this);
+							return;
+						}
+						goto IL_0130;
+						IL_0454:
+						val2.GetResult();
 						if (_003CresFiles_003E5__3.Count > 0)
 						{
 							update.HadDiskChange = true;
@@ -1851,38 +1885,15 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 						val2 = val6.GetAwaiter();
 						if (!val2.IsCompleted)
 						{
-							num = (_003C_003E1__state = 8);
+							num = (_003C_003E1__state = 9);
 							_003C_003Eu__3 = val2;
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
 							return;
 						}
-						goto IL_0458;
-						IL_00c1:
-						result2 = val5.GetResult();
-						val = update.DownloadManifests(result2).GetAwaiter();
-						if (!val.IsCompleted)
-						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdateResource_003Ed__16>(ref val, ref this);
-							return;
-						}
-						goto IL_012c;
-						IL_06b8:
-						val.GetResult();
-						val6 = NearbyQuitGate.ParkIfPending();
-						val2 = val6.GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 14);
-							_003C_003Eu__3 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
-							return;
-						}
-						goto IL_071b;
-						IL_012c:
-						result3 = val.GetResult();
-						_003Csuccess_003E5__2 = result3;
+						goto IL_04d0;
+						IL_0130:
+						result2 = val.GetResult();
+						_003Csuccess_003E5__2 = result2;
 						val = update.ResolveManifests().GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -1891,21 +1902,22 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdateResource_003Ed__16>(ref val, ref this);
 							return;
 						}
-						goto IL_019d;
-						IL_0530:
-						val2.GetResult();
-						val3 = update.ExecutePatch().GetAwaiter();
-						if (!val3.IsCompleted)
+						goto IL_01a1;
+						IL_0730:
+						val.GetResult();
+						val6 = NearbyQuitGate.ParkIfPending();
+						val2 = val6.GetAwaiter();
+						if (!val2.IsCompleted)
 						{
-							num = (_003C_003E1__state = 11);
-							_003C_003Eu__5 = val3;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, List<RequireFileInfo>, long)>, _003CUpdateResource_003Ed__16>(ref val3, ref this);
+							num = (_003C_003E1__state = 15);
+							_003C_003Eu__3 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
 							return;
 						}
-						goto IL_0598;
-						IL_019d:
-						result3 = val.GetResult();
-						_003Csuccess_003E5__2 = result3;
+						goto IL_0793;
+						IL_01a1:
+						result2 = val.GetResult();
+						_003Csuccess_003E5__2 = result2;
 						val6 = NearbyQuitGate.ParkIfPending();
 						val2 = val6.GetAwaiter();
 						if (!val2.IsCompleted)
@@ -1915,24 +1927,19 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
 							return;
 						}
-						goto IL_0208;
-						IL_0598:
-						(_003Cret_003E5__5, _003CmissFiles_003E5__6, _003CneedSpace_003E5__7) = val3.GetResult();
-						if (_003CmissFiles_003E5__6.Count > 0)
-						{
-							update.HadDiskChange = true;
-						}
-						val6 = NearbyQuitGate.ParkIfPending();
-						val2 = val6.GetAwaiter();
-						if (!val2.IsCompleted)
+						goto IL_020c;
+						IL_05a8:
+						val2.GetResult();
+						val3 = update.ExecutePatch().GetAwaiter();
+						if (!val3.IsCompleted)
 						{
 							num = (_003C_003E1__state = 12);
-							_003C_003Eu__3 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
+							_003C_003Eu__5 = val3;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, List<RequireFileInfo>, long)>, _003CUpdateResource_003Ed__16>(ref val3, ref this);
 							return;
 						}
-						goto IL_063d;
-						IL_0208:
+						goto IL_0610;
+						IL_020c:
 						val2.GetResult();
 						val6 = baseDiffPatchProcedure.OnAfterResolveManifests(update);
 						val2 = val6.GetAwaiter();
@@ -1943,19 +1950,24 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
 							return;
 						}
-						goto IL_0270;
-						IL_0458:
-						val2.GetResult();
-						val = update.DownloadFiles(_003CresFiles_003E5__3, _003CneedSize_003E5__4).GetAwaiter();
-						if (!val.IsCompleted)
+						goto IL_0274;
+						IL_0610:
+						(_003Cret_003E5__5, _003CmissFiles_003E5__6, _003CneedSpace_003E5__7) = val3.GetResult();
+						if (_003CmissFiles_003E5__6.Count > 0)
 						{
-							num = (_003C_003E1__state = 9);
-							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdateResource_003Ed__16>(ref val, ref this);
+							update.HadDiskChange = true;
+						}
+						val6 = NearbyQuitGate.ParkIfPending();
+						val2 = val6.GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 13);
+							_003C_003Eu__3 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
 							return;
 						}
-						goto IL_04cd;
-						IL_0270:
+						goto IL_06b5;
+						IL_0274:
 						val2.GetResult();
 						val6 = baseDiffPatchProcedure.RegistryExtraPack(update, baseDiffPatchProcedure.ViewMgr);
 						val2 = val6.GetAwaiter();
@@ -1966,19 +1978,19 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
 							return;
 						}
-						goto IL_02e3;
-						IL_071b:
+						goto IL_02e7;
+						IL_04d0:
 						val2.GetResult();
-						val = update.MoveSameFiles().GetAwaiter();
+						val = update.DownloadFiles(_003CresFiles_003E5__3, _003CneedSize_003E5__4).GetAwaiter();
 						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 15);
+							num = (_003C_003E1__state = 10);
 							_003C_003Eu__2 = val;
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdateResource_003Ed__16>(ref val, ref this);
 							return;
 						}
-						break;
-						IL_02e3:
+						goto IL_0545;
+						IL_02e7:
 						val2.GetResult();
 						val6 = NearbyQuitGate.ParkIfPending();
 						val2 = val6.GetAwaiter();
@@ -1989,20 +2001,19 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
 							return;
 						}
-						goto IL_0344;
-						IL_04cd:
-						val.GetResult();
-						val6 = NearbyQuitGate.ParkIfPending();
-						val2 = val6.GetAwaiter();
-						if (!val2.IsCompleted)
+						goto IL_0348;
+						IL_0793:
+						val2.GetResult();
+						val = update.MoveSameFiles().GetAwaiter();
+						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 10);
-							_003C_003Eu__3 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
+							num = (_003C_003E1__state = 16);
+							_003C_003Eu__2 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdateResource_003Ed__16>(ref val, ref this);
 							return;
 						}
-						goto IL_0530;
-						IL_0344:
+						break;
+						IL_0348:
 						val2.GetResult();
 						patchUpdateMode = baseDiffPatchProcedure.GetPatchUpdateMode();
 						val4 = update.AnalyzeRequireFiles(patchUpdateMode, baseDiffPatchProcedure.IsFirstTimeUpdateForPackage(), bIsLauncher).GetAwaiter();
@@ -2013,18 +2024,33 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<(bool, List<RequireFileInfo>, long, EUpdateMode, long, long)>, _003CUpdateResource_003Ed__16>(ref val4, ref this);
 							return;
 						}
-						goto IL_03c1;
-						IL_063d:
-						val2.GetResult();
-						val = update.DownloadMissFiles(_003CmissFiles_003E5__6, _003CneedSpace_003E5__7, _003Cret_003E5__5).GetAwaiter();
-						if (!val.IsCompleted)
+						goto IL_03c5;
+						IL_0545:
+						val.GetResult();
+						val6 = NearbyQuitGate.ParkIfPending();
+						val2 = val6.GetAwaiter();
+						if (!val2.IsCompleted)
 						{
-							num = (_003C_003E1__state = 13);
-							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CUpdateResource_003Ed__16>(ref val, ref this);
+							num = (_003C_003E1__state = 11);
+							_003C_003Eu__3 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
 							return;
 						}
-						goto IL_06b8;
+						goto IL_05a8;
+						IL_03c5:
+						result3 = val4.GetResult();
+						_003CresFiles_003E5__3 = result3.Item2;
+						_003CneedSize_003E5__4 = result3.Item3;
+						val6 = baseDiffPatchProcedure.OnAfterAnalyzeRequireFiles(update, bIsLauncher);
+						val2 = val6.GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 8);
+							_003C_003Eu__3 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateResource_003Ed__16>(ref val2, ref this);
+							return;
+						}
+						goto IL_0454;
 					}
 					val.GetResult();
 					update.ProcessRecord();
@@ -2085,6 +2111,12 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 	public bool HadOldResCleaned { get; private set; }
 
 	public Func<DiffUpdate, HotFixManager, UniTask> RegistryExtraPack { get; set; } = (DiffUpdate update, HotFixManager hotFixManager) =>
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		return UniTask.CompletedTask;
+	};
+
+	public Func<DiffUpdate, bool, UniTask> OnAfterAnalyzeRequireFiles { get; set; } = (DiffUpdate _, bool _) =>
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		return UniTask.CompletedTask;
@@ -2245,33 +2277,33 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CComplete_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CComplete_003Ed__26))]
 	public UniTask<bool> Complete()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CComplete_003Ed__22 obj = default;
+		_003CComplete_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CComplete_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CComplete_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestRemoteConfig_003Ed__23))]
+	[AsyncStateMachine(typeof(_003CRequestRemoteConfig_003Ed__27))]
 	private UniTask<RemoteVersionConfig?> RequestRemoteConfig(List<string> prefixList, string remoteConfigUrl, Dictionary<string, RemoteVersionConfig> configMapRef)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestRemoteConfig_003Ed__23 obj = default;
+		_003CRequestRemoteConfig_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<RemoteVersionConfig>.Create();
 		obj.prefixList = prefixList;
 		obj.remoteConfigUrl = remoteConfigUrl;
 		obj.configMapRef = configMapRef;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestRemoteConfig_003Ed__23>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestRemoteConfig_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2374,34 +2406,34 @@ public abstract class BaseDiffPatchProcedure : IDiffPatchProcedure
 		return ERemoteConfigResult.Success;
 	}
 
-	[AsyncStateMachine(typeof(_003CInternalGetRemoteVersionConfig_003Ed__25))]
+	[AsyncStateMachine(typeof(_003CInternalGetRemoteVersionConfig_003Ed__29))]
 	private UniTask<ERemoteConfigResult> InternalGetRemoteVersionConfig(bool ignoreOutDateAndIllegal = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInternalGetRemoteVersionConfig_003Ed__25 obj = default;
+		_003CInternalGetRemoteVersionConfig_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ERemoteConfigResult>.Create();
 		obj._003C_003E4__this = this;
 		obj.ignoreOutDateAndIllegal = ignoreOutDateAndIllegal;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInternalGetRemoteVersionConfig_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInternalGetRemoteVersionConfig_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestTierVersionConfig_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CRequestTierVersionConfig_003Ed__30))]
 	private UniTask<bool> RequestTierVersionConfig(string urlPath, List<string> prefixList)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestTierVersionConfig_003Ed__26 obj = default;
+		_003CRequestTierVersionConfig_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.urlPath = urlPath;
 		obj.prefixList = prefixList;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestTierVersionConfig_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestTierVersionConfig_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

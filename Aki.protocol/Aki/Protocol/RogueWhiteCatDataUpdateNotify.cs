@@ -11,11 +11,11 @@ public sealed class RogueWhiteCatDataUpdateNotify : IMessage<RogueWhiteCatDataUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int RogueWhiteCatDataFieldNumber = 9;
+	public const int RogueWhiteCatDataFieldNumber = 8;
 
 	private RogueWhiteCatData rogueWhiteCatData_;
 
@@ -151,15 +151,15 @@ public sealed class RogueWhiteCatDataUpdateNotify : IMessage<RogueWhiteCatDataUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ActivityId);
-		}
 		if (rogueWhiteCatData_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)RogueWhiteCatData);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RogueWhiteCatDataUpdateNotify : IMessage<RogueWhiteCatDataUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 74u:
+			case 66u:
 				if (rogueWhiteCatData_ == null)
 				{
 					RogueWhiteCatData = new RogueWhiteCatData();
 				}
 				input.ReadMessage((IMessage)(object)RogueWhiteCatData);
+				break;
+			case 88u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

@@ -182,7 +182,7 @@ public abstract class WuWaGoRole(EWuWaGoRoleType type, Vector coordinate, Rotato
 					buffer[0] = ("type", wuWaGoRole.Type);
 					buffer[1] = ("id", wuWaGoRole.Id);
 					buffer[2] = ("InitPosition", _003CinitPosition_003E5__2);
-					instance.Error((ELogModule)348, (ELogAuthor)19, "创建角色失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)351, (ELogAuthor)19, "创建角色失败", (ReadOnlySpan<(string, object)>)buffer);
 					result2 = false;
 				}
 				else

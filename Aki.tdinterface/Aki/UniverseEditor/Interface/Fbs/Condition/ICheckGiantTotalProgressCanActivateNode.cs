@@ -34,11 +34,6 @@ public struct ICheckGiantTotalProgressCanActivateNode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckGiantTotalProgressCanActivateNode GetRootAsICheckGiantTotalProgressCanActivateNode(ByteBuffer _bb)
 	{
 		return GetRootAsICheckGiantTotalProgressCanActivateNode(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckGiantTotalProgressCanActivateNode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckGiantTotalProgressCanActivateNode> CreateICheckGiantTotalProgressCanActivateNode(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, bool HasActivateNode = false)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddHasActivateNode(builder, HasActivateNode);
-		AddType(builder, Type);
-		return EndICheckGiantTotalProgressCanActivateNode(builder);
-	}
-
-	public static void StartICheckGiantTotalProgressCanActivateNode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddHasActivateNode(FlatBufferBuilder builder, bool hasActivateNode)
-	{
-		builder.AddBool(1, hasActivateNode, false);
-	}
-
-	public static Offset<ICheckGiantTotalProgressCanActivateNode> EndICheckGiantTotalProgressCanActivateNode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckGiantTotalProgressCanActivateNode>(builder.EndTable());
-	}
-
-	public ICheckGiantTotalProgressCanActivateNodeT UnPack()
-	{
-		ICheckGiantTotalProgressCanActivateNodeT checkGiantTotalProgressCanActivateNodeT = new ICheckGiantTotalProgressCanActivateNodeT();
-		UnPackTo(checkGiantTotalProgressCanActivateNodeT);
-		return checkGiantTotalProgressCanActivateNodeT;
-	}
-
-	public void UnPackTo(ICheckGiantTotalProgressCanActivateNodeT _o)
-	{
-		_o.Type = Type;
-		_o.HasActivateNode = HasActivateNode;
-	}
-
-	public static Offset<ICheckGiantTotalProgressCanActivateNode> Pack(FlatBufferBuilder builder, ICheckGiantTotalProgressCanActivateNodeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckGiantTotalProgressCanActivateNode(builder, _o.Type, _o.HasActivateNode);
 	}
 }

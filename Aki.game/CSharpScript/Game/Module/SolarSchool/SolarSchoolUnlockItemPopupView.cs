@@ -73,7 +73,7 @@ public class SolarSchoolUnlockItemPopupView : UiViewBase
 		}
 		catch (Exception item)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 解锁条件弹窗关闭回调异常", new ReadOnlySpan<(string, object)>(("exception", (object)item)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 解锁条件弹窗关闭回调异常", new ReadOnlySpan<(string, object)>(("exception", (object)item)));
 		}
 	}
 

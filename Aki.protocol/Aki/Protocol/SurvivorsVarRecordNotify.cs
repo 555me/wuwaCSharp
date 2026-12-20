@@ -13,9 +13,9 @@ public sealed class SurvivorsVarRecordNotify : IMessage<SurvivorsVarRecordNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VariableKeyNamesFieldNumber = 15;
+	public const int VariableKeyNamesFieldNumber = 4;
 
-	private static readonly Codec<string, string> _map_variableKeyNames_codec = new Codec<string, string>(FieldCodec.ForString(10u, ""), FieldCodec.ForString(18u, ""), 122u);
+	private static readonly Codec<string, string> _map_variableKeyNames_codec = new Codec<string, string>(FieldCodec.ForString(10u, ""), FieldCodec.ForString(18u, ""), 34u);
 
 	private readonly MapField<string, string> variableKeyNames_ = new MapField<string, string>();
 
@@ -160,7 +160,7 @@ public sealed class SurvivorsVarRecordNotify : IMessage<SurvivorsVarRecordNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

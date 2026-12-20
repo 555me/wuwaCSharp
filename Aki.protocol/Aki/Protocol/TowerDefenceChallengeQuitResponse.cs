@@ -11,11 +11,11 @@ public sealed class TowerDefenceChallengeQuitResponse : IMessage<TowerDefenceCha
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int ScoreFieldNumber = 14;
+	public const int ScoreFieldNumber = 2;
 
 	private int score_;
 
@@ -151,15 +151,15 @@ public sealed class TowerDefenceChallengeQuitResponse : IMessage<TowerDefenceCha
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Score);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class TowerDefenceChallengeQuitResponse : IMessage<TowerDefenceCha
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 112u:
+			case 16u:
 				Score = input.ReadInt32();
+				break;
+			case 40u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

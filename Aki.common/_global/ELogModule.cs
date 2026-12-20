@@ -50,6 +50,8 @@ public enum ELogModule
 	MultiPlayerTeam,
 	Formation,
 	PianoGameplay,
+	Darts,
+	Jellyfish,
 	ErrorCode,
 	Functional,
 	Gm,
@@ -111,6 +113,7 @@ public enum ELogModule
 	QuestResource,
 	QuestRecall,
 	LevelPlay,
+	AlertArea,
 	WuYinModel,
 	ControlScreen,
 	BuffItem,
@@ -356,5 +359,9 @@ public enum ELogModule
 	Kurotato,
 	ComboTimeline,
 	SolarSchool,
-	VisualNovel
+	VisualNovel,
+	Mecha,
+	RedNameMonster,
+	MechaSync,
+	AberrantWeather
 }

@@ -73,7 +73,7 @@ public class LevelEventGuideTrigger : LevelEventBase
 			}
 			return;
 		}
-		Log.Instance.Info((ELogModule)50, (ELogAuthor)16, "行为节点调用引导", new ReadOnlySpan<(string, object)>(("组Id", (object)GuideGroupId)));
+		Log.Instance.Info((ELogModule)52, (ELogAuthor)16, "行为节点调用引导", new ReadOnlySpan<(string, object)>(("组Id", (object)GuideGroupId)));
 		if (!GuideController.Instance.TryStartGuide(GuideGroupId))
 		{
 			FinishExecute(value: true);
@@ -104,7 +104,7 @@ public class LevelEventGuideTrigger : LevelEventBase
 			EventSystem.Instance.Remove<int>(EEventName.GuideGroupFinished, OnGuideFinish);
 			EventSystem.Instance.Remove<int>(EEventName.GuideGroupBreak, OnGuideFinish);
 			EventSystem.Instance.Remove<int>(EEventName.GuideGroupRest, OnGuideFinish);
-			Log.Instance.Info((ELogModule)50, (ELogAuthor)16, "行为触发的引导组执行完毕", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
+			Log.Instance.Info((ELogModule)52, (ELogAuthor)16, "行为触发的引导组执行完毕", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
 			FinishExecute(value: true);
 		}
 	}

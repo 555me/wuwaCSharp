@@ -47,11 +47,6 @@ public struct IAiGearStrategyComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAiGearStrategyComponent GetRootAsIAiGearStrategyComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIAiGearStrategyComponent(_bb, default);
@@ -93,85 +88,5 @@ public struct IAiGearStrategyComponent : IFlatbufferObject
 	public IRenjuStrategy StrategyTypeAsIRenjuStrategy()
 	{
 		return this.StrategyType<IRenjuStrategy>().Value;
-	}
-
-	public static Offset<IAiGearStrategyComponent> CreateIAiGearStrategyComponent(FlatBufferBuilder builder, bool Disabled = false, TAiGearStrategy StrategyType_type = TAiGearStrategy.NONE, int StrategyTypeOffset = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddStrategyType(builder, StrategyTypeOffset);
-		AddNullMask(builder, NullMask);
-		AddStrategyTypeType(builder, StrategyType_type);
-		AddDisabled(builder, Disabled);
-		return EndIAiGearStrategyComponent(builder);
-	}
-
-	public static void StartIAiGearStrategyComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddStrategyTypeType(FlatBufferBuilder builder, TAiGearStrategy strategyTypeType)
-	{
-		builder.AddByte(1, (byte)strategyTypeType, (byte)0);
-	}
-
-	public static void AddStrategyType(FlatBufferBuilder builder, int strategyTypeOffset)
-	{
-		builder.AddOffset(2, strategyTypeOffset, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IAiGearStrategyComponent> EndIAiGearStrategyComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAiGearStrategyComponent>(builder.EndTable());
-	}
-
-	public IAiGearStrategyComponentT UnPack()
-	{
-		IAiGearStrategyComponentT aiGearStrategyComponentT = new IAiGearStrategyComponentT();
-		UnPackTo(aiGearStrategyComponentT);
-		return aiGearStrategyComponentT;
-	}
-
-	public void UnPackTo(IAiGearStrategyComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.StrategyType = new TAiGearStrategyUnion();
-		_o.StrategyType.Type = StrategyTypeType;
-		switch (StrategyTypeType)
-		{
-		case TAiGearStrategy.IRaceStrategy:
-			_o.StrategyType.Value = (this.StrategyType<IRaceStrategy>().HasValue ? this.StrategyType<IRaceStrategy>().Value.UnPack() : null);
-			break;
-		case TAiGearStrategy.IRenjuStrategy:
-			_o.StrategyType.Value = (this.StrategyType<IRenjuStrategy>().HasValue ? this.StrategyType<IRenjuStrategy>().Value.UnPack() : null);
-			break;
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IAiGearStrategyComponent> Pack(FlatBufferBuilder builder, IAiGearStrategyComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TAiGearStrategy strategyType_type = ((_o.StrategyType != null) ? _o.StrategyType.Type : TAiGearStrategy.NONE);
-		int strategyTypeOffset = ((_o.StrategyType != null) ? TAiGearStrategyUnion.Pack(builder, _o.StrategyType) : 0);
-		return CreateIAiGearStrategyComponent(builder, _o.Disabled, strategyType_type, strategyTypeOffset, _o.NullMask);
 	}
 }

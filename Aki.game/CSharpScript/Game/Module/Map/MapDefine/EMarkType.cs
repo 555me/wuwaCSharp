@@ -51,5 +51,12 @@ public enum EMarkType
 	VillageInfrTree = 48,
 	SheriffAnomaly = 49,
 	SheriffQuest = 50,
-	DollGrabMachine = 51
+	DollGrabMachine = 51,
+	DarkTidePing = 52,
+	DarkTideBuilding = 53,
+	DartPoint = 54,
+	RedNameMonster = 55,
+	GeographAnswer = 56,
+	DiceGameNpc = 57,
+	WantedCriminal = 58
 }

@@ -51,7 +51,7 @@ public class FloroRanchDebugLogUtil
 	{
 	}
 
-	public static void LogSelfDefineValueActionInfo(FloroRanchEntityBase entity, int n, int m, int p)
+	public static void LogSelfDefineValueActionInfo(FloroRanchEntityBase entity, long n, long m, long p)
 	{
 	}
 

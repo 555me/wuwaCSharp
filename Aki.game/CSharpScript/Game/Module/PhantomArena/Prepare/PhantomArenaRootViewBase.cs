@@ -591,7 +591,7 @@ public abstract class PhantomArenaRootViewBase<TViewModel> : UiViewBase, IPhanto
 				phantomArenaRootViewBase.OnRegisterContentItem();
 				if (!phantomArenaRootViewBase.DefaultChildViewName.HasValue)
 				{
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "未注册默认界面", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "未注册默认界面", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -607,7 +607,7 @@ public abstract class PhantomArenaRootViewBase<TViewModel> : UiViewBase, IPhanto
 						}
 						goto IL_00da;
 					}
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "未注册内容节点", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "未注册内容节点", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_00da:

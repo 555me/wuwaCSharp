@@ -8,6 +8,7 @@ public enum TExploreSkillInteractOption : byte
 	IExploreSkillEavesdrop,
 	IExploreSkillGraffitiPuzzle,
 	IExploreSkillLonelyDollPollutant,
+	IExploreSkillMechaRailParkour,
 	IExploreSkillMechascoutDrag,
 	IExploreSkillPullGiant,
 	IExploreSkillPullStatue,

@@ -17,14 +17,14 @@ public class LevelEventTimeTrackControl : LevelEventBase
 	{
 		if (!(inParams is ActionTimeTrackControl { EntityId: var entityId } actionTimeTrackControl))
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:LevelEventTimeTrackControl params转换失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:LevelEventTimeTrackControl params转换失败", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}
 		EntityHandle? entity = CreatureModel.Instance.GetEntity(entityId);
 		if (entity == null || !entity.Valid)
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)46, "时间控制装置启动请求:LevelEventTimeTrackControl entity不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)46, "时间控制装置启动请求:LevelEventTimeTrackControl entity不合法", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 		}
 		else

@@ -11,11 +11,11 @@ public sealed class EntityRandomInteractRequest : IMessage<EntityRandomInteractR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int OptionIndexFieldNumber = 9;
+	public const int OptionIndexFieldNumber = 11;
 
 	private int optionIndex_;
 
@@ -151,15 +151,15 @@ public sealed class EntityRandomInteractRequest : IMessage<EntityRandomInteractR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (OptionIndex != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(OptionIndex);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
+		}
+		if (OptionIndex != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(OptionIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntityRandomInteractRequest : IMessage<EntityRandomInteractR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				OptionIndex = input.ReadInt32();
+			case 32u:
+				EntityId = input.ReadInt64();
 				break;
 			case 88u:
-				EntityId = input.ReadInt64();
+				OptionIndex = input.ReadInt32();
 				break;
 			}
 		}

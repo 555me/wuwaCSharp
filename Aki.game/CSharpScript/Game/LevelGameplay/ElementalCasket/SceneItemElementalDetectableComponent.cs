@@ -55,7 +55,7 @@ public class SceneItemElementalDetectableComponent : BaseElementalDetectableComp
 			IDynamicDetectableActorSource component = ((EntityComponent)this).Entity.GetComponent<PathDrivenActorSpawnerComponent>();
 			if (component == null)
 			{
-				Log.Instance.Warn((ELogModule)107, (ELogAuthor)101, "[SceneItemElementalDetectableComponent] 配置为运输箱范围但实体未挂 PathDrivenActorSpawnerComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+				Log.Instance.Warn((ELogModule)109, (ELogAuthor)101, "[SceneItemElementalDetectableComponent] 配置为运输箱范围但实体未挂 PathDrivenActorSpawnerComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 				return;
 			}
 			ActorSource = component;
@@ -144,7 +144,7 @@ public class SceneItemElementalDetectableComponent : BaseElementalDetectableComp
 		UKuroFastCollisionShapeComponent val = (UKuroFastCollisionShapeComponent)(object)((componentByClass is UKuroFastCollisionShapeComponent) ? componentByClass : null);
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)101, "[SceneItemElementalDetectableComponent] 动态箱子 actor 缺少预挂 KuroFastCollisionShapeComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)101, "[SceneItemElementalDetectableComponent] 动态箱子 actor 缺少预挂 KuroFastCollisionShapeComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return;
 		}
 		ActorShapeMap[actor] = val;
@@ -200,7 +200,7 @@ public class SceneItemElementalDetectableComponent : BaseElementalDetectableComp
 				buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer[1] = ("ReferenceActorKey", paramsConfig.ReferenceActorKey);
 				buffer[2] = ("class", WoodenBoxProliferateHelper.GetActorClassName(refActor));
-				instance.Warn((ELogModule)107, (ELogAuthor)101, "[SceneItemElementalDetectableComponent] 未取到增生效果 BP Actor", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)109, (ELogAuthor)101, "[SceneItemElementalDetectableComponent] 未取到增生效果 BP Actor", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

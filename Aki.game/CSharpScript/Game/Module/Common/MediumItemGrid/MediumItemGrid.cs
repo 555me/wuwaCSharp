@@ -185,11 +185,13 @@ public class MediumItemGrid : ItemGridBase
 		float? coolDown = parameters.CoolDown;
 		float? totalCoolDown = parameters.TotalCoolDown;
 		bool? isProhibit = parameters.IsProhibit;
+		bool? isProhibitB = parameters.IsProhibitB;
 		LongPressButton reduceButtonInfo = parameters.ReduceButtonInfo;
 		bool? isGreenSelected = parameters.IsGreenSelected;
 		bool? isWarning = parameters.IsWarning;
 		bool? isCheckTick = parameters.IsCheckTick;
 		bool? isTimeFlagVisible = parameters.IsTimeFlagVisible;
+		long endTime = parameters.EndTime;
 		bool? isReceivedFlagVisible = parameters.IsReceivedFlagVisible;
 		RoleHeadInfo roleHeadInfo = parameters.RoleHeadInfo;
 		int? sortIndex = parameters.SortIndex;
@@ -215,17 +217,20 @@ public class MediumItemGrid : ItemGridBase
 		SetItemPrice(parameters.ItemPrice);
 		SetCoolDown(coolDown, totalCoolDown);
 		SetIsProhibit(isProhibit);
+		SetIsProhibitB(isProhibitB);
 		SetReduceButton(reduceButtonInfo);
 		SetGreenSelected(isGreenSelected);
 		SetWarningIcon(isWarning);
 		SetCheckTickVisible(isCheckTick);
 		SetTimeFlagVisible(isTimeFlagVisible);
+		SetEndTimeCountDown(endTime);
 		SetReceivedFlagVisible(isReceivedFlagVisible);
 		SetRoleHead(roleHeadInfo);
 		SetSortIndex(sortIndex);
 		SetIsDisable(isDisable);
 		SetRogueFinish(parameters.IsRogueFinish);
 		SetIsMainVision(isMainVisionVisible);
+		SetBanVisible(parameters.IsBanVisible);
 		if (parameters.IsNewOverRedDot != true)
 		{
 			SetRedDotVisible(isRedDotVisible);
@@ -610,6 +615,16 @@ public class MediumItemGrid : ItemGridBase
 		RefreshComponent(typeof(MediumItemGridProhibitComponent), isProhibit == true, isProhibit);
 	}
 
+	public void SetIsProhibitB(bool? isProhibitB)
+	{
+		RefreshComponent(typeof(MediumItemGridProhibitBComponent), isProhibitB, isProhibitB);
+	}
+
+	public void SetBanVisible(bool? isBanVisible)
+	{
+		RefreshComponent(typeof(MediumItemGridBanComponent), isBanVisible == true, isBanVisible);
+	}
+
 	public void SetReduceButton(LongPressButton? reduceButtonInfo)
 	{
 		bool? flag = reduceButtonInfo?.IsVisible;
@@ -710,6 +725,11 @@ public class MediumItemGrid : ItemGridBase
 	public void SetTimeFlagVisible(bool? isTimeFlagVisible)
 	{
 		RefreshComponent(typeof(MediumItemGridTimeFlagComponent), isTimeFlagVisible == true, isTimeFlagVisible);
+	}
+
+	public void SetEndTimeCountDown(long endTime)
+	{
+		RefreshComponent(typeof(MediumItemGridCountDownComponent), endTime > 0, endTime);
 	}
 
 	public void SetReceivedFlagVisible(bool? isReceivedFlagVisible)
@@ -1006,7 +1026,7 @@ public class MediumItemGrid : ItemGridBase
 		UUITexture texture = GetTexture(1);
 		if (texture == null)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)64, $"{GetType().Name}:GetTexture with {1} return null UUITexture!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)64, $"{GetType().Name}:GetTexture with {1} return null UUITexture!", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!itemConfigId.HasValue)
 		{
@@ -1355,7 +1375,7 @@ public class MediumItemGrid : ItemGridBase
 		}
 	}
 
-	public void SetBottomTextId(string? textId, object[]? textParameter)
+	public void SetBottomTextId(string? textId, params object[]? textParameter)
 	{
 		UUIText text = GetText(2);
 		if (!StringUtils.IsEmpty(textId))

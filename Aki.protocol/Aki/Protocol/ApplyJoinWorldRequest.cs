@@ -11,11 +11,11 @@ public sealed class ApplyJoinWorldRequest : IMessage<ApplyJoinWorldRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 5;
+	public const int PlayerIdFieldNumber = 4;
 
 	private int playerId_;
 
-	public const int WaysFieldNumber = 6;
+	public const int WaysFieldNumber = 5;
 
 	private WorldEnterWay ways_;
 
@@ -153,12 +153,12 @@ public sealed class ApplyJoinWorldRequest : IMessage<ApplyJoinWorldRequest>, IMe
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PlayerId);
 		}
 		if (Ways != WorldEnterWay.LobbyJoin)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)Ways);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ApplyJoinWorldRequest : IMessage<ApplyJoinWorldRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 32u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 48u:
+			case 40u:
 				Ways = (WorldEnterWay)input.ReadEnum();
 				break;
 			}

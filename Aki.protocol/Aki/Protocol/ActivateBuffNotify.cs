@@ -11,11 +11,11 @@ public sealed class ActivateBuffNotify : IMessage<ActivateBuffNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleFieldNumber = 7;
+	public const int HandleFieldNumber = 8;
 
 	private int handle_;
 
-	public const int OnFieldNumber = 2;
+	public const int OnFieldNumber = 3;
 
 	private bool on_;
 
@@ -153,12 +153,12 @@ public sealed class ActivateBuffNotify : IMessage<ActivateBuffNotify>, IMessage,
 	{
 		if (On)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(On);
 		}
 		if (Handle != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Handle);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ActivateBuffNotify : IMessage<ActivateBuffNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				On = input.ReadBool();
 				break;
-			case 56u:
+			case 64u:
 				Handle = input.ReadInt32();
 				break;
 			}

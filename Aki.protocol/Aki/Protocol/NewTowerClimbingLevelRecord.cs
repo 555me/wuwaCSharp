@@ -52,6 +52,10 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 
 	private int historyScore_;
 
+	public const int SpecialBuffRestTimesFieldNumber = 11;
+
+	private int specialBuffRestTimes_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageParser<NewTowerClimbingLevelRecord> Parser => _parser;
@@ -146,6 +150,20 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int SpecialBuffRestTimes
+	{
+		get
+		{
+			return specialBuffRestTimes_;
+		}
+		set
+		{
+			specialBuffRestTimes_ = value;
+		}
+	}
+
 	public static NewTowerClimbingLevelRecord Create()
 	{
 		return new NewTowerClimbingLevelRecord();
@@ -170,6 +188,7 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 		isUnlock_ = other.isUnlock_;
 		roleEnergyDict_ = other.roleEnergyDict_.Clone();
 		historyScore_ = other.historyScore_;
+		specialBuffRestTimes_ = other.specialBuffRestTimes_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -231,6 +250,10 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 		{
 			return false;
 		}
+		if (SpecialBuffRestTimes != other.SpecialBuffRestTimes)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -261,6 +284,10 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 		if (HistoryScore != 0)
 		{
 			num ^= HistoryScore.GetHashCode();
+		}
+		if (SpecialBuffRestTimes != 0)
+		{
+			num ^= SpecialBuffRestTimes.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -315,6 +342,11 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 			output.WriteRawTag((byte)80);
 			output.WriteInt32(HistoryScore);
 		}
+		if (SpecialBuffRestTimes != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(SpecialBuffRestTimes);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -348,6 +380,10 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 		if (HistoryScore != 0)
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(HistoryScore);
+		}
+		if (SpecialBuffRestTimes != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(SpecialBuffRestTimes);
 		}
 		if (_unknownFields != null)
 		{
@@ -390,6 +426,10 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 		if (other.HistoryScore != 0)
 		{
 			HistoryScore = other.HistoryScore;
+		}
+		if (other.SpecialBuffRestTimes != 0)
+		{
+			SpecialBuffRestTimes = other.SpecialBuffRestTimes;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
@@ -441,6 +481,9 @@ public sealed class NewTowerClimbingLevelRecord : IMessage<NewTowerClimbingLevel
 				break;
 			case 80u:
 				HistoryScore = input.ReadInt32();
+				break;
+			case 88u:
+				SpecialBuffRestTimes = input.ReadInt32();
 				break;
 			}
 		}

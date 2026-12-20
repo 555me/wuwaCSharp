@@ -13,21 +13,21 @@ public sealed class BtSuspendNotify : IMessage<BtSuspendNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 11;
+	public const int TreeOwnerIdFieldNumber = 1;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 12;
+	public const int TreeIncIdFieldNumber = 13;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 2;
+	public const int NodeIdFieldNumber = 5;
 
 	private int nodeId_;
 
-	public const int OccupationInfoFieldNumber = 5;
+	public const int OccupationInfoFieldNumber = 15;
 
-	private static readonly FieldCodec<OccupationPbInfo> _repeated_occupationInfo_codec = FieldCodec.ForMessage<OccupationPbInfo>(42u, OccupationPbInfo.Parser);
+	private static readonly FieldCodec<OccupationPbInfo> _repeated_occupationInfo_codec = FieldCodec.ForMessage<OccupationPbInfo>(122u, OccupationPbInfo.Parser);
 
 	private readonly RepeatedField<OccupationPbInfo> occupationInfo_ = new RepeatedField<OccupationPbInfo>();
 
@@ -35,7 +35,7 @@ public sealed class BtSuspendNotify : IMessage<BtSuspendNotify>, IMessage, IEqua
 
 	private int suspendType_;
 
-	public const int IsScreenOccupyFieldNumber = 13;
+	public const int IsScreenOccupyFieldNumber = 9;
 
 	private bool isScreenOccupy_;
 
@@ -250,32 +250,32 @@ public sealed class BtSuspendNotify : IMessage<BtSuspendNotify>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (NodeId != 0)
+		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(NodeId);
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (SuspendType != 0)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteInt32(SuspendType);
 		}
-		occupationInfo_.WriteTo(ref output, _repeated_occupationInfo_codec);
-		if (TreeOwnerId != 0)
+		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(TreeOwnerId);
-		}
-		if (TreeIncId != 0L)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(TreeIncId);
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(NodeId);
 		}
 		if (IsScreenOccupy)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(IsScreenOccupy);
 		}
+		if (TreeIncId != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(TreeIncId);
+		}
+		occupationInfo_.WriteTo(ref output, _repeated_occupationInfo_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -365,23 +365,23 @@ public sealed class BtSuspendNotify : IMessage<BtSuspendNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				NodeId = input.ReadInt32();
+			case 8u:
+				TreeOwnerId = input.ReadInt32();
 				break;
 			case 24u:
 				SuspendType = input.ReadInt32();
 				break;
-			case 42u:
-				occupationInfo_.AddEntriesFrom(ref input, _repeated_occupationInfo_codec);
+			case 40u:
+				NodeId = input.ReadInt32();
 				break;
-			case 88u:
-				TreeOwnerId = input.ReadInt32();
-				break;
-			case 96u:
-				TreeIncId = input.ReadInt64();
+			case 72u:
+				IsScreenOccupy = input.ReadBool();
 				break;
 			case 104u:
-				IsScreenOccupy = input.ReadBool();
+				TreeIncId = input.ReadInt64();
+				break;
+			case 122u:
+				occupationInfo_.AddEntriesFrom(ref input, _repeated_occupationInfo_codec);
 				break;
 			}
 		}

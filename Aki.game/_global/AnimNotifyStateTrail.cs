@@ -123,12 +123,12 @@ public class AnimNotifyStateTrail : TsAnimNotifyStateBase, IUnrealUObject, IUnre
 		Handle = 0;
 		if (meshComp == null)
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)26, "拖尾特效传入空参数", new ReadOnlySpan<(string, object)>(("动画", (object)animation)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)26, "拖尾特效传入空参数", new ReadOnlySpan<(string, object)>(("动画", (object)animation)));
 			return false;
 		}
 		if (TrailingConfigData == (TSoftObjectPtr<EffectModelTrail>)null)
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)26, "拖尾特效缺失配置", new ReadOnlySpan<(string, object)>(("动画", (object)animation)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)26, "拖尾特效缺失配置", new ReadOnlySpan<(string, object)>(("动画", (object)animation)));
 			return false;
 		}
 		USkeletalMeshComponent val = meshComp;

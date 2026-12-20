@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Effect;
 using CSharpScript.Game.Module.RoleUi;
@@ -46,7 +47,7 @@ public class FormationRoleItem : FormationSlotBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateDragAvatarItemAsync_003Ed__63 : IAsyncStateMachine
+	private struct _003CCreateDragAvatarItemAsync_003Ed__66 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -105,7 +106,7 @@ public class FormationRoleItem : FormationSlotBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateDragAvatarItemAsync_003Ed__63>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateDragAvatarItemAsync_003Ed__66>(ref val2, ref this);
 							return;
 						}
 					}
@@ -171,7 +172,7 @@ public class FormationRoleItem : FormationSlotBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__31 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -231,7 +232,7 @@ public class FormationRoleItem : FormationSlotBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__31>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__33>(ref val3, ref this);
 						return;
 					}
 				}
@@ -247,7 +248,7 @@ public class FormationRoleItem : FormationSlotBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<ISlotExtension>>, _003COnBeforeStartAsync_003Ed__31>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<List<ISlotExtension>>, _003COnBeforeStartAsync_003Ed__33>(ref val, ref this);
 					return;
 				}
 				goto IL_0131;
@@ -298,7 +299,7 @@ public class FormationRoleItem : FormationSlotBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshAndWaitModelLoaded_003Ed__44 : IAsyncStateMachine
+	private struct _003CRefreshAndWaitModelLoaded_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -350,7 +351,7 @@ public class FormationRoleItem : FormationSlotBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<long?>, _003CRefreshAndWaitModelLoaded_003Ed__44>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<long?>, _003CRefreshAndWaitModelLoaded_003Ed__47>(ref val, ref this);
 						return;
 					}
 					goto IL_00e6;
@@ -452,6 +453,10 @@ public class FormationRoleItem : FormationSlotBase
 
 	private bool NeedStartSequenceOnRoleChanged;
 
+	private Action<int>? NearMipPreloadRequested;
+
+	private Action<int>? NearMipPreloadInvalidated;
+
 	protected override string LogTag { get; } = "FormationRoleItem";
 
 	private FormationRoleDragAvatarItem? ReadyDragAvatarItem
@@ -464,6 +469,19 @@ public class FormationRoleItem : FormationSlotBase
 				return null;
 			}
 			return dragAvatarItem;
+		}
+	}
+
+	public bool IsModelLoading
+	{
+		get
+		{
+			TsUiSceneRoleActor? sceneRoleActor = SceneRoleActor;
+			if (sceneRoleActor == null)
+			{
+				return false;
+			}
+			return sceneRoleActor.Model?.CheckGetComponent<UiModelDataComponent>()?.GetModelLoadState() == EUiModelLoadState.IsLoading;
 		}
 	}
 
@@ -539,17 +557,17 @@ public class FormationRoleItem : FormationSlotBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__31))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__33))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__31 obj = default;
+		_003COnBeforeStartAsync_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -570,6 +588,24 @@ public class FormationRoleItem : FormationSlotBase
 		CloseSequencePlayer = new LevelSequencePlayer(RootItem);
 	}
 
+	public void SetFormation3DViewActive(bool active)
+	{
+		UiModelBase uiModelBase = SceneRoleActor?.Model;
+		if (!active)
+		{
+			InvalidateNearMipPreload();
+			ResolvePendingModelLoad();
+			RoleRefreshSerial++;
+			IsRoleModelLoading = false;
+			SetModelLoadingActive(active: false);
+			if (uiModelBase != null)
+			{
+				UiModelUtil.Instance.SetVisible(uiModelBase, visible: false);
+			}
+		}
+		uiModelBase?.CheckGetComponent<UiFormationRoleLoadComponent>()?.SetFormation3DViewActive(active);
+	}
+
 	protected override void OnBeforeHide()
 	{
 		base.OnBeforeHide();
@@ -580,6 +616,7 @@ public class FormationRoleItem : FormationSlotBase
 
 	protected override void OnBeforeDestroy()
 	{
+		SetFormation3DViewActive(active: false);
 		ResolvePendingModelLoad();
 		UnbindHoverCallbacks();
 		IsHovering = false;
@@ -695,18 +732,18 @@ public class FormationRoleItem : FormationSlotBase
 		RefreshRoleData(data);
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshAndWaitModelLoaded_003Ed__44))]
+	[AsyncStateMachine(typeof(_003CRefreshAndWaitModelLoaded_003Ed__47))]
 	public UniTask<long?> RefreshAndWaitModelLoaded(IRoleSlotDisplayData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshAndWaitModelLoaded_003Ed__44 obj = default;
+		_003CRefreshAndWaitModelLoaded_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<long?>.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshAndWaitModelLoaded_003Ed__44>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshAndWaitModelLoaded_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -718,6 +755,10 @@ public class FormationRoleItem : FormationSlotBase
 			return;
 		}
 		bool flag = ConfigId != data.ConfigId || SkinId != data.SkinId;
+		if (flag)
+		{
+			InvalidateNearMipPreload();
+		}
 		if (NeedStartSequenceOnRoleChanged && IsSlotVisible && ConfigId != data.ConfigId)
 		{
 			PlayStartSequence();
@@ -787,13 +828,15 @@ public class FormationRoleItem : FormationSlotBase
 		}
 		UiFormationRoleLoadComponent uiFormationRoleLoadComponent = SceneRoleActor.Model.CheckGetComponent<UiFormationRoleLoadComponent>();
 		IsRoleModelLoading = true;
+		uiFormationRoleLoadComponent.UseMipRequest = Formation3DLoadSettings.IsMipRequestEnabled();
+		int? meshStreamingTimeoutMs = (uiFormationRoleLoadComponent.IsFormation3DOptimizationActive ? Formation3DLoadSettings.GetMeshStreamingTimeoutMs() : ((int?)null));
 		if (data.IsSelf)
 		{
-			uiFormationRoleLoadComponent.LoadModelByRoleDataId(data.ConfigId, data.SkinId, waitMeshStreaming: true, OnModelLoadFinish);
+			uiFormationRoleLoadComponent.LoadModelByRoleDataId(data.ConfigId, data.SkinId, waitMeshStreaming: true, OnModelLoadFinish, meshStreamingTimeoutMs);
 		}
 		else
 		{
-			uiFormationRoleLoadComponent.LoadModelByRoleConfigId(data.ConfigId, data.SkinId, waitMeshStreaming: true, OnModelLoadFinish);
+			uiFormationRoleLoadComponent.LoadModelByRoleConfigId(data.ConfigId, data.SkinId, waitMeshStreaming: true, OnModelLoadFinish, meshStreamingTimeoutMs);
 		}
 		if (formationRoleEquip != null && formationRoleEquip.WeaponId > 0)
 		{
@@ -869,6 +912,7 @@ public class FormationRoleItem : FormationSlotBase
 
 	public override void ResetRole()
 	{
+		InvalidateNearMipPreload();
 		ResolvePendingModelLoad();
 		RoleRefreshSerial++;
 		IsRoleModelLoading = false;
@@ -1126,17 +1170,17 @@ public class FormationRoleItem : FormationSlotBase
 		SetTextureByPath(thirdPartyWhiteLogoTexturePath, texture2);
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateDragAvatarItemAsync_003Ed__63))]
+	[AsyncStateMachine(typeof(_003CCreateDragAvatarItemAsync_003Ed__66))]
 	public UniTask<bool> CreateDragAvatarItemAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateDragAvatarItemAsync_003Ed__63 obj = default;
+		_003CCreateDragAvatarItemAsync_003Ed__66 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateDragAvatarItemAsync_003Ed__63>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateDragAvatarItemAsync_003Ed__66>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1278,6 +1322,7 @@ public class FormationRoleItem : FormationSlotBase
 	private void OnChooseButtonPointEnter()
 	{
 		IsHovering = true;
+		RequestNearMipOnHover();
 		PlayFormation3DHoverEffect();
 	}
 
@@ -1295,7 +1340,7 @@ public class FormationRoleItem : FormationSlotBase
 		TsUiSceneRoleActor sceneRoleActor = SceneRoleActor;
 		if (sceneRoleActor == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)108, "PlayFormation3DDeployEffect roleActor is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)108, "PlayFormation3DDeployEffect roleActor is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UiModelBase model = sceneRoleActor.Model;
@@ -1429,11 +1474,13 @@ public class FormationRoleItem : FormationSlotBase
 
 	public void OnHandleLoadScene()
 	{
+		SetFormation3DViewActive(active: true);
 		SceneRoleActor.Model.CheckGetComponent<UiModelActorComponent>()?.SetTransformByTag($"RoleCase{Position}");
 	}
 
 	public void OnHandleReleaseScene()
 	{
+		SetFormation3DViewActive(active: false);
 		ResolvePendingModelLoad();
 		RoleRefreshSerial++;
 		IsRoleModelLoading = false;
@@ -1443,5 +1490,141 @@ public class FormationRoleItem : FormationSlotBase
 		SetModelLoadingActive(active: false);
 		UiModelBase model = SceneRoleActor.Model;
 		UiModelUtil.Instance.SetVisible(model, visible: false);
+	}
+
+	public void SetNearMipPreloadCallbacks(Action<int>? request, Action<int>? invalidate)
+	{
+		NearMipPreloadRequested = request;
+		NearMipPreloadInvalidated = invalidate;
+	}
+
+	private void RequestNearMipOnHover()
+	{
+		if (Info.Instance.IsPcInputModel() && IsSlotVisible && !InDragMode)
+		{
+			NearMipPreloadRequested?.Invoke(Position);
+		}
+	}
+
+	private void InvalidateNearMipPreload()
+	{
+		NearMipPreloadInvalidated?.Invoke(Position);
+	}
+
+	public string? GetNearMipBodyKey()
+	{
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		UiRoleDataComponent uiRoleDataComponent = SceneRoleActor?.Model?.CheckGetComponent<UiRoleDataComponent>();
+		if (uiRoleDataComponent == null)
+		{
+			return null;
+		}
+		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(uiRoleDataComponent.RoleConfigId);
+		if (!roleConfig.HasValue)
+		{
+			return null;
+		}
+		if (uiRoleDataComponent.RoleSkinId > 0)
+		{
+			return RoleSkinModel.Instance.GetRoleSkinData(uiRoleDataComponent.RoleSkinId)?.GetRoleBody();
+		}
+		RoleInfo value = roleConfig.Value;
+		return value.RoleBody;
+	}
+
+	public TargetMipRequest? CreateNearMipPreloadRequest(TargetMipRequestView view)
+	{
+		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+		UiModelBase uiModelBase = SceneRoleActor?.Model;
+		UiModelDataComponent data = uiModelBase?.CheckGetComponent<UiModelDataComponent>();
+		UiFormationRoleLoadComponent uiFormationRoleLoadComponent = uiModelBase?.CheckGetComponent<UiFormationRoleLoadComponent>();
+		UiModelActorComponent actor = uiModelBase?.CheckGetComponent<UiModelActorComponent>();
+		USkeletalMeshComponent mainMesh = actor?.MainMeshComponent;
+		UiModelDataComponent uiModelDataComponent = data;
+		TArray<USkeletalMeshComponent> components;
+		TArray<USkeletalMesh> meshes;
+		HashSet<USkeletalMesh> uniqueMeshes;
+		Dictionary<USkeletalMeshComponent, USkeletalMesh> expectedMeshes;
+		if (uiModelDataComponent != null && uiModelDataComponent.GetModelLoadState() == EUiModelLoadState.LoadComplete && uiFormationRoleLoadComponent != null && uiFormationRoleLoadComponent.UseFormation3DMipRequest)
+		{
+			USkeletalMeshComponent val = mainMesh;
+			if (val != null && ((UnrealObject)val).IsValid())
+			{
+				components = new TArray<USkeletalMeshComponent>();
+				meshes = new TArray<USkeletalMesh>();
+				uniqueMeshes = new HashSet<USkeletalMesh>();
+				expectedMeshes = new Dictionary<USkeletalMeshComponent, USkeletalMesh>();
+				Add((USceneComponent?)(object)mainMesh);
+				if (actor?.ChildMeshComponentList != null)
+				{
+					foreach (USkeletalMeshComponent childMeshComponent in actor.ChildMeshComponentList)
+					{
+						Add((USceneComponent?)(object)childMeshComponent);
+					}
+				}
+				if (actor?.DecorationMeshComponentList != null)
+				{
+					foreach (USkeletalMeshComponent decorationMeshComponent in actor.DecorationMeshComponentList)
+					{
+						Add((USceneComponent?)(object)decorationMeshComponent);
+					}
+				}
+				TArray<USceneComponent> val2 = new TArray<USceneComponent>();
+				((USceneComponent)mainMesh).GetChildrenComponents(true, ref val2);
+				Enumerator<USceneComponent> enumerator2 = val2.GetEnumerator();
+				try
+				{
+					while (enumerator2.MoveNext())
+					{
+						USceneComponent current3 = enumerator2.Current;
+						Add(current3);
+					}
+				}
+				finally
+				{
+					((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+				}
+				if (components.Count == 0)
+				{
+					return null;
+				}
+				return new TargetMipRequest(meshes, $"NearView Position={Position} Role={ConfigId} Skin={SkinId}", () => view, ResolveComponents);
+			}
+		}
+		return null;
+		void Add(USceneComponent? component)
+		{
+			USkeletalMeshComponent val3 = (USkeletalMeshComponent)(object)((component is USkeletalMeshComponent) ? component : null);
+			if (val3 != null && ((UnrealObject)val3).IsValid() && ((USceneComponent)val3).IsVisible())
+			{
+				USkeletalMesh skeletalMesh = ((USkinnedMeshComponent)val3).SkeletalMesh;
+				if (skeletalMesh != null && ((UnrealObject)skeletalMesh).IsValid() && !expectedMeshes.ContainsKey(val3))
+				{
+					components.Add(val3);
+					expectedMeshes.Add(val3, ((USkinnedMeshComponent)val3).SkeletalMesh);
+					if (uniqueMeshes.Add(((USkinnedMeshComponent)val3).SkeletalMesh))
+					{
+						meshes.Add(((USkinnedMeshComponent)val3).SkeletalMesh);
+					}
+				}
+			}
+		}
+		TArray<USkeletalMeshComponent>? ResolveComponents()
+		{
+			if (IsDestroyOrDestroying || actor?.MainMeshComponent != mainMesh || data.GetModelLoadState() != EUiModelLoadState.LoadComplete)
+			{
+				return null;
+			}
+			foreach (KeyValuePair<USkeletalMeshComponent, USkeletalMesh> item in expectedMeshes)
+			{
+				if (!((UnrealObject)item.Key).IsValid() || ((USkinnedMeshComponent)item.Key).SkeletalMesh != item.Value)
+				{
+					return null;
+				}
+			}
+			return components;
+		}
 	}
 }

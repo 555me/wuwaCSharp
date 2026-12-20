@@ -11,12 +11,15 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 	public enum EnterCtxOneofCase
 	{
 		None,
-		SpringFestivalCtx
+		SpringFestivalCtx,
+		DarkTideLobbyCtx
 	}
 
 	private UnknownFieldSet _unknownFields;
 
 	public const int SpringFestivalCtxFieldNumber = 1;
+
+	public const int DarkTideLobbyCtxFieldNumber = 2;
 
 	private object enterCtx_;
 
@@ -51,6 +54,25 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public DarkTideLobbyCtx DarkTideLobbyCtx
+	{
+		get
+		{
+			if (enterCtxCase_ != EnterCtxOneofCase.DarkTideLobbyCtx)
+			{
+				return null;
+			}
+			return (DarkTideLobbyCtx)enterCtx_;
+		}
+		set
+		{
+			enterCtx_ = value;
+			enterCtxCase_ = ((value != null) ? EnterCtxOneofCase.DarkTideLobbyCtx : EnterCtxOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public EnterCtxOneofCase EnterCtxCase => enterCtxCase_;
 
 	public static EnterBigWorldInstContext Create()
@@ -69,9 +91,14 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 	public EnterBigWorldInstContext(EnterBigWorldInstContext other)
 		: this()
 	{
-		if (other.EnterCtxCase == EnterCtxOneofCase.SpringFestivalCtx)
+		switch (other.EnterCtxCase)
 		{
+		case EnterCtxOneofCase.SpringFestivalCtx:
 			SpringFestivalCtx = other.SpringFestivalCtx.Clone();
+			break;
+		case EnterCtxOneofCase.DarkTideLobbyCtx:
+			DarkTideLobbyCtx = other.DarkTideLobbyCtx.Clone();
+			break;
 		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
@@ -114,6 +141,10 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 		{
 			return false;
 		}
+		if (!object.Equals(DarkTideLobbyCtx, other.DarkTideLobbyCtx))
+		{
+			return false;
+		}
 		if (EnterCtxCase != other.EnterCtxCase)
 		{
 			return false;
@@ -129,6 +160,10 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 		if (enterCtxCase_ == EnterCtxOneofCase.SpringFestivalCtx)
 		{
 			num ^= SpringFestivalCtx.GetHashCode();
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.DarkTideLobbyCtx)
+		{
+			num ^= DarkTideLobbyCtx.GetHashCode();
 		}
 		num ^= (int)enterCtxCase_;
 		if (_unknownFields != null)
@@ -161,6 +196,11 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)SpringFestivalCtx);
 		}
+		if (enterCtxCase_ == EnterCtxOneofCase.DarkTideLobbyCtx)
+		{
+			output.WriteRawTag((byte)18);
+			output.WriteMessage((IMessage)(object)DarkTideLobbyCtx);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -175,6 +215,10 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 		if (enterCtxCase_ == EnterCtxOneofCase.SpringFestivalCtx)
 		{
 			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)SpringFestivalCtx);
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.DarkTideLobbyCtx)
+		{
+			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)DarkTideLobbyCtx);
 		}
 		if (_unknownFields != null)
 		{
@@ -191,13 +235,22 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 		{
 			return;
 		}
-		if (other.EnterCtxCase == EnterCtxOneofCase.SpringFestivalCtx)
+		switch (other.EnterCtxCase)
 		{
+		case EnterCtxOneofCase.SpringFestivalCtx:
 			if (SpringFestivalCtx == null)
 			{
 				SpringFestivalCtx = new SpringFestivalCtx();
 			}
 			SpringFestivalCtx.MergeFrom(other.SpringFestivalCtx);
+			break;
+		case EnterCtxOneofCase.DarkTideLobbyCtx:
+			if (DarkTideLobbyCtx == null)
+			{
+				DarkTideLobbyCtx = new DarkTideLobbyCtx();
+			}
+			DarkTideLobbyCtx.MergeFrom(other.DarkTideLobbyCtx);
+			break;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
@@ -216,18 +269,34 @@ public sealed class EnterBigWorldInstContext : IMessage<EnterBigWorldInstContext
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			switch (num)
 			{
+			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-				continue;
-			}
-			SpringFestivalCtx springFestivalCtx = new SpringFestivalCtx();
-			if (enterCtxCase_ == EnterCtxOneofCase.SpringFestivalCtx)
+				break;
+			case 10u:
 			{
-				springFestivalCtx.MergeFrom(SpringFestivalCtx);
+				SpringFestivalCtx springFestivalCtx = new SpringFestivalCtx();
+				if (enterCtxCase_ == EnterCtxOneofCase.SpringFestivalCtx)
+				{
+					springFestivalCtx.MergeFrom(SpringFestivalCtx);
+				}
+				input.ReadMessage((IMessage)(object)springFestivalCtx);
+				SpringFestivalCtx = springFestivalCtx;
+				break;
 			}
-			input.ReadMessage((IMessage)(object)springFestivalCtx);
-			SpringFestivalCtx = springFestivalCtx;
+			case 18u:
+			{
+				DarkTideLobbyCtx darkTideLobbyCtx = new DarkTideLobbyCtx();
+				if (enterCtxCase_ == EnterCtxOneofCase.DarkTideLobbyCtx)
+				{
+					darkTideLobbyCtx.MergeFrom(DarkTideLobbyCtx);
+				}
+				input.ReadMessage((IMessage)(object)darkTideLobbyCtx);
+				DarkTideLobbyCtx = darkTideLobbyCtx;
+				break;
+			}
+			}
 		}
 	}
 }

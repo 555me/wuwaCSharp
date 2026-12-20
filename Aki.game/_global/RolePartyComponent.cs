@@ -21,7 +21,7 @@ public class RolePartyComponent : EntityComponent
 		Nullable influenceConfig = instance.GetInfluenceConfig(value.PartyId);
 		if (!influenceConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)29, "势力.xlsx配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)component.GetRoleId())));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)29, "势力.xlsx配置不存在", new ReadOnlySpan<(string, object)>(("RoleId", (object)component.GetRoleId())));
 			return true;
 		}
 		int num = 0;

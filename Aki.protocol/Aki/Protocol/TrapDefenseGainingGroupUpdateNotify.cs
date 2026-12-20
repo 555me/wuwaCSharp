@@ -11,11 +11,11 @@ public sealed class TrapDefenseGainingGroupUpdateNotify : IMessage<TrapDefenseGa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GainingGroupInfoFieldNumber = 15;
+	public const int GainingGroupInfoFieldNumber = 9;
 
 	private TrapDefenseGainingInfo gainingGroupInfo_;
 
-	public const int ReasonFieldNumber = 4;
+	public const int ReasonFieldNumber = 12;
 
 	private TrapDefenseGainingUpdateReason reason_;
 
@@ -151,15 +151,15 @@ public sealed class TrapDefenseGainingGroupUpdateNotify : IMessage<TrapDefenseGa
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason != TrapDefenseGainingUpdateReason.GmaddGroup)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)Reason);
-		}
 		if (gainingGroupInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)GainingGroupInfo);
+		}
+		if (Reason != TrapDefenseGainingUpdateReason.GmaddGroup)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class TrapDefenseGainingGroupUpdateNotify : IMessage<TrapDefenseGa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Reason = (TrapDefenseGainingUpdateReason)input.ReadEnum();
-				break;
-			case 122u:
+			case 74u:
 				if (gainingGroupInfo_ == null)
 				{
 					GainingGroupInfo = new TrapDefenseGainingInfo();
 				}
 				input.ReadMessage((IMessage)(object)GainingGroupInfo);
+				break;
+			case 96u:
+				Reason = (TrapDefenseGainingUpdateReason)input.ReadEnum();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class PhantomIdentifyRequest : IMessage<PhantomIdentifyRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncrIdFieldNumber = 3;
+	public const int IncrIdFieldNumber = 6;
 
 	private int incrId_;
 
-	public const int CountFieldNumber = 10;
+	public const int CountFieldNumber = 15;
 
 	private int count_;
 
@@ -153,12 +153,12 @@ public sealed class PhantomIdentifyRequest : IMessage<PhantomIdentifyRequest>, I
 	{
 		if (IncrId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(IncrId);
 		}
 		if (Count != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Count);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PhantomIdentifyRequest : IMessage<PhantomIdentifyRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 48u:
 				IncrId = input.ReadInt32();
 				break;
-			case 80u:
+			case 120u:
 				Count = input.ReadInt32();
 				break;
 			}

@@ -94,7 +94,7 @@ public class SolarSchoolFriendData : SolarSchoolRecordBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("delta", delta);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 好感增减失败：角色未解锁", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 好感增减失败：角色未解锁", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		int favorValue = roleData.FavorValue;
@@ -325,7 +325,7 @@ public class SolarSchoolFriendData : SolarSchoolRecordBase
 			SolarSchoolRoleData roleData = GetRoleData(item.NpcId);
 			if (roleData == null)
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 读档角色不在配表中，已跳过", new ReadOnlySpan<(string, object)>(("npcId", (object)item.NpcId)));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 读档角色不在配表中，已跳过", new ReadOnlySpan<(string, object)>(("npcId", (object)item.NpcId)));
 				continue;
 			}
 			roleData.RestoreFromSave(item.Favor, item.FavorLevel, item.MaxFavorReachedOrder, item.GiftReceivedCount);

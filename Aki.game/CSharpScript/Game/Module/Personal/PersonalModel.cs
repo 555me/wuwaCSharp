@@ -247,7 +247,7 @@ public class PersonalModel : ModelBase
 			PersonalCardData cardDataById = GetCardDataById(val.CardId);
 			if (cardDataById == null)
 			{
-				Log.Instance.Error((ELogModule)64, (ELogAuthor)59, "初始化卡牌,无效CardId", new ReadOnlySpan<(string, object)>(("cardId", (object)val.CardId)));
+				Log.Instance.Error((ELogModule)66, (ELogAuthor)59, "初始化卡牌,无效CardId", new ReadOnlySpan<(string, object)>(("cardId", (object)val.CardId)));
 			}
 			else
 			{
@@ -301,7 +301,7 @@ public class PersonalModel : ModelBase
 		PersonalCardData cardDataById = GetCardDataById(cardId);
 		if (cardDataById == null)
 		{
-			Log.Instance.Error((ELogModule)64, (ELogAuthor)59, "新解锁卡牌,无效CardId", new ReadOnlySpan<(string, object)>(("cardId", (object)cardId)));
+			Log.Instance.Error((ELogModule)66, (ELogAuthor)59, "新解锁卡牌,无效CardId", new ReadOnlySpan<(string, object)>(("cardId", (object)cardId)));
 			return;
 		}
 		cardDataById.RefreshData(isRead, isUnLock: true);
@@ -404,7 +404,7 @@ public class PersonalModel : ModelBase
 		PlayerHeadDataMap.TryGetValue(playerHeadId, out PlayerHeadData value);
 		if ((value == null) & needLog)
 		{
-			Log.Instance.Error((ELogModule)64, (ELogAuthor)59, "获取玩家头像数据失败", new ReadOnlySpan<(string, object)>(("playerHeadId", (object)playerHeadId)));
+			Log.Instance.Error((ELogModule)66, (ELogAuthor)59, "获取玩家头像数据失败", new ReadOnlySpan<(string, object)>(("playerHeadId", (object)playerHeadId)));
 		}
 		return value;
 	}
@@ -649,7 +649,7 @@ public class PersonalModel : ModelBase
 		PlayerTitleDataMap.TryGetValue(playerTitleId, out PersonalPlayerTitleData value);
 		if (value == null)
 		{
-			Log.Instance.Error((ELogModule)64, (ELogAuthor)72, "称号id无效", new ReadOnlySpan<(string, object)>(("playerTitleId", (object)playerTitleId)));
+			Log.Instance.Error((ELogModule)66, (ELogAuthor)72, "称号id无效", new ReadOnlySpan<(string, object)>(("playerTitleId", (object)playerTitleId)));
 			return 0;
 		}
 		return value.StarLevel.GetValueOrDefault();

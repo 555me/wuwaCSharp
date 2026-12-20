@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -9,26 +8,9 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.StaticMesh")]
-[UnrealStructLayout(4152, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4152)]
+[UnrealStructLayout(4160, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4160)]
 public class UStaticMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 80)]
-	protected ref struct __GetMinimumLODForPlatforms_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte PlatformMinimumLODs;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetMinimumLODForPlatform_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FName PlatformName;
-
-		[FieldOffset(12)]
-		public int __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/Engine.StaticMesh";
 
 	private static nint _ClassPtr;
@@ -52,6 +34,10 @@ public class UStaticMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 	private TArray<FName>? _Tags;
 
 	internal static int __PropertyOffset_LpvBiasMultiplier;
+
+	internal static int __PropertyOffset_StaticMaterials;
+
+	private TArray<FStaticMaterial>? _StaticMaterials;
 
 	internal static int __PropertyOffset_LightmapUVDensity;
 
@@ -134,10 +120,6 @@ public class UStaticMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_bOnlyUseSimpleCollision;
 
 	internal static int __PropertyOffset_bKuroAutoReduce;
-
-	private static nint __GetMinimumLODForPlatforms_NativeFunctionPtr;
-
-	private static nint __GetMinimumLODForPlatform_NativeFunctionPtr;
 
 	public unsafe bool bUseKuroLODDistance
 	{
@@ -233,6 +215,19 @@ public class UStaticMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_LpvBiasMultiplier) = value;
+		}
+	}
+
+	public TArray<FStaticMaterial> StaticMaterials
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _StaticMaterials ?? (_StaticMaterials = new TArray<FStaticMaterial>(NativePtr + __PropertyOffset_StaticMaterials, this));
+		}
+		set
+		{
+			StaticMaterials.CopyAssign(value);
 		}
 	}
 
@@ -587,6 +582,11 @@ public class UStaticMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 	{
 	}
 
+	public TArray<FStaticMaterial> GetStaticMaterials()
+	{
+		return new TArray<FStaticMaterial>(__GetStaticMaterials_Internal(NativePtr), null);
+	}
+
 	public int GetNumTriangles(int LODIndex)
 	{
 		return __GetNumTriangles_Internal(NativePtr, LODIndex);
@@ -602,29 +602,18 @@ public class UStaticMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 		return __GetNumLODs_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void GetMinimumLODForPlatforms(ref TMap<FName, int>? PlatformMinimumLODs)
+	public void GetMinimumLODForPlatforms(ref TMap<FName, int>? PlatformMinimumLODs)
 	{
-		__GetMinimumLODForPlatforms_FunctionParams* ptr = (__GetMinimumLODForPlatforms_FunctionParams*)(((long)stackalloc byte[95] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetMinimumLODForPlatforms_NativeFunctionPtr, ptr);
-		TMap<FName, int>? obj = PlatformMinimumLODs;
-		if (obj != null)
-		{
-			obj.MoveTo((nint)(&ptr->PlatformMinimumLODs));
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetMinimumLODForPlatforms_NativeFunctionPtr, ptr);
-		PlatformMinimumLODs?.MoveAssign((nint)(&ptr->PlatformMinimumLODs));
-		UnrealReflectionUtils.DestroyStruct(__GetMinimumLODForPlatforms_NativeFunctionPtr, ptr);
+		__GetMinimumLODForPlatforms_Internal(NativePtr, (PlatformMinimumLODs ?? new TMap<FName, int>()).NativeMapPtr);
 	}
 
-	[SkipLocalsInit]
 	public unsafe int GetMinimumLODForPlatform(in FName PlatformName)
 	{
-		__GetMinimumLODForPlatform_FunctionParams* ptr = (__GetMinimumLODForPlatform_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetMinimumLODForPlatform_NativeFunctionPtr, ptr);
-		ptr->PlatformName = PlatformName;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetMinimumLODForPlatform_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		fixed (FName* ptr = &PlatformName)
+		{
+			void* ptr2 = ptr;
+			return __GetMinimumLODForPlatform_Internal(NativePtr, in PlatformName);
+		}
 	}
 
 	public unsafe int GetMaterialIndexByDisplayName(string DiaplayName)
@@ -666,6 +655,9 @@ public class UStaticMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetStaticMaterials_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern int __GetNumTriangles_Internal(nint @this, int LODIndex);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -673,6 +665,12 @@ public class UStaticMesh : UStreamableRenderAsset, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern int __GetNumLODs_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GetMinimumLODForPlatforms_Internal(nint @this, nint PlatformMinimumLODs);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetMinimumLODForPlatform_Internal(nint @this, in FName PlatformName);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern int __GetMaterialIndexByDisplayName_Internal(nint @this, in FString DiaplayName);

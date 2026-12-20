@@ -11,19 +11,19 @@ public sealed class CalabashExpAddNotify : IMessage<CalabashExpAddNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurExpFieldNumber = 14;
+	public const int CurExpFieldNumber = 2;
 
 	private int curExp_;
 
-	public const int AddExpFieldNumber = 13;
+	public const int AddExpFieldNumber = 3;
 
 	private int addExp_;
 
-	public const int CurLevelFieldNumber = 6;
+	public const int CurLevelFieldNumber = 11;
 
 	private int curLevel_;
 
-	public const int CalabashCfgFieldNumber = 5;
+	public const int CalabashCfgFieldNumber = 14;
 
 	private CalabashCfg calabashCfg_;
 
@@ -205,25 +205,25 @@ public sealed class CalabashExpAddNotify : IMessage<CalabashExpAddNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (calabashCfg_ != null)
+		if (CurExp != 0)
 		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)CalabashCfg);
-		}
-		if (CurLevel != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(CurLevel);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(CurExp);
 		}
 		if (AddExp != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(AddExp);
 		}
-		if (CurExp != 0)
+		if (CurLevel != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(CurExp);
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(CurLevel);
+		}
+		if (calabashCfg_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)CalabashCfg);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class CalabashExpAddNotify : IMessage<CalabashExpAddNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 16u:
+				CurExp = input.ReadInt32();
+				break;
+			case 24u:
+				AddExp = input.ReadInt32();
+				break;
+			case 88u:
+				CurLevel = input.ReadInt32();
+				break;
+			case 114u:
 				if (calabashCfg_ == null)
 				{
 					CalabashCfg = new CalabashCfg();
 				}
 				input.ReadMessage((IMessage)(object)CalabashCfg);
-				break;
-			case 48u:
-				CurLevel = input.ReadInt32();
-				break;
-			case 104u:
-				AddExp = input.ReadInt32();
-				break;
-			case 112u:
-				CurExp = input.ReadInt32();
 				break;
 			}
 		}

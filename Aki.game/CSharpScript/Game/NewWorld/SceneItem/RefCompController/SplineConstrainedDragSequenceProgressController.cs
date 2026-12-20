@@ -63,7 +63,7 @@ public class SplineConstrainedDragSequenceProgressController : ISequenceProgress
 		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
 		if (data == null || !((UnrealObject)data).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragSequenceProgressController] Sequence 加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragSequenceProgressController] Sequence 加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 			return;
 		}
 		if (SimpleSequenceActor == null)

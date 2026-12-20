@@ -129,8 +129,23 @@ public class RoleDevelopProjectRolePanel : RoleDevelopProjectBasePanel
 
 	public override void OnCommonItemCountAnyChange(int configId)
 	{
-		RefreshButtonItem();
+		if (IsButtonItemVisible())
+		{
+			RefreshButtonItem();
+		}
 		ItemLayout.RefreshWithoutDataSync();
+	}
+
+	private bool IsButtonItemVisible()
+	{
+		int id = Data.GetId();
+		if (RoleDevelopUtil.IsProspectRole(id) || !RoleModel.Instance.IsRoleOwned(id))
+		{
+			return false;
+		}
+		bool flag = Data.GetProjectData().IsRoleReachTargetLevel();
+		bool flag2 = Data.GetDevelopRoleData().IsRoleMaxLevel();
+		return !(flag & flag2);
 	}
 
 	protected override void OnRefreshView(bool forceRefresh)

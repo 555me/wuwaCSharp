@@ -14,5 +14,7 @@ public enum ERichTextType
 	[EnumStringMember("Sap")]
 	SingularAndPlural,
 	[EnumStringMember("Var")]
-	Var
+	Var,
+	[EnumStringMember("Fix")]
+	Fix
 }

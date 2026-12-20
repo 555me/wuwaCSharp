@@ -26,6 +26,7 @@ public enum TCommonTipOption : byte
 	INightmareSpawnPointTip,
 	IPhotographicTip,
 	IPunishReport,
+	IRandomEventStartTip,
 	IRedNameMonsterTip,
 	IRemainStarWarning,
 	IRoleTowerStrongEnemyWarning,

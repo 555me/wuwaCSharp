@@ -52,7 +52,7 @@ public class LevelConditionCheckEntityGravityDirection : LevelConditionBase
 			component3.ActorQuatProxy.RotateVector(WorldGravityDirection, val);
 			return MathUtils.Instance.RoundVector(val, GravityValueRoundDigit);
 		}
-		Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", new ReadOnlySpan<(string, object)>(("entityHandle", (object)entityHandle)));
+		Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[CheckEntityGravityDirection] 实体获取BaseActorComponent失败", new ReadOnlySpan<(string, object)>(("entityHandle", (object)entityHandle)));
 		return null;
 	}
 
@@ -71,7 +71,7 @@ public class LevelConditionCheckEntityGravityDirection : LevelConditionBase
 			buffer[0] = ("config", config);
 			buffer[1] = ("inTrigger", inTrigger);
 			buffer[2] = ("context", context);
-			instance.Info((ELogModule)120, (ELogAuthor)73, "[CheckEntityGravityDirection] 没有符合条件的联机判断的玩家或者指定的实体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)123, (ELogAuthor)73, "[CheckEntityGravityDirection] 没有符合条件的联机判断的玩家或者指定的实体", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		using (List<EntityHandle>.Enumerator enumerator = checkTargetConditionEntityHandles.GetEnumerator())
@@ -81,13 +81,13 @@ public class LevelConditionCheckEntityGravityDirection : LevelConditionBase
 				EntityHandle current = enumerator.Current;
 				if (current == null || !current.Valid)
 				{
-					Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[CheckEntityGravityDirection] 联机条件判断的玩家或者指定的实体无效", new ReadOnlySpan<(string, object)>(("entityHandle", (object)current)));
+					Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[CheckEntityGravityDirection] 联机条件判断的玩家或者指定的实体无效", new ReadOnlySpan<(string, object)>(("entityHandle", (object)current)));
 					return false;
 				}
 				Vector entityGravityDirection = GetEntityGravityDirection(current);
 				if (entityGravityDirection == null)
 				{
-					Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[CheckEntityGravityDirection] 联机条件判断的玩家或者指定的实体重力无效", new ReadOnlySpan<(string, object)>(("entityHandle", (object)current)));
+					Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[CheckEntityGravityDirection] 联机条件判断的玩家或者指定的实体重力无效", new ReadOnlySpan<(string, object)>(("entityHandle", (object)current)));
 					return false;
 				}
 				EGravityDirectionType type = config.GravityDirection.Type;
@@ -99,13 +99,13 @@ public class LevelConditionCheckEntityGravityDirection : LevelConditionBase
 					EntityHandle entityHandle = LevelGamePlayUtils.GetEntityHandle(inTrigger, context);
 					if (entityHandle == null || !entityHandle.Valid)
 					{
-						Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[CheckEntityGravityDirection] 使用实体朝向计算，实体无效", new ReadOnlySpan<(string, object)>(("selfHandle", (object)entityHandle)));
+						Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[CheckEntityGravityDirection] 使用实体朝向计算，实体无效", new ReadOnlySpan<(string, object)>(("selfHandle", (object)entityHandle)));
 						return false;
 					}
 					val2 = GetEntityGravityDirection(entityHandle);
 					if (val2 == null)
 					{
-						Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[CheckEntityGravityDirection] 使用实体朝向计算，重力方向计算错误", new ReadOnlySpan<(string, object)>(("selfHandle", (object)entityHandle)));
+						Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[CheckEntityGravityDirection] 使用实体朝向计算，重力方向计算错误", new ReadOnlySpan<(string, object)>(("selfHandle", (object)entityHandle)));
 						return false;
 					}
 					break;
@@ -131,14 +131,14 @@ public class LevelConditionCheckEntityGravityDirection : LevelConditionBase
 					EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(val.EntityId);
 					if (entityByPbDataId == null || !entityByPbDataId.Valid)
 					{
-						Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "[CheckEntityGravityDirection] 指定的实体无效", new ReadOnlySpan<(string, object)>(("specificEntityHandle", (object)entityByPbDataId)));
+						Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "[CheckEntityGravityDirection] 指定的实体无效", new ReadOnlySpan<(string, object)>(("specificEntityHandle", (object)entityByPbDataId)));
 						return false;
 					}
 					val2 = GetEntityGravityDirection(entityByPbDataId);
 					break;
 				}
 				default:
-					Log.Instance.Warn((ELogModule)120, (ELogAuthor)73, "[CheckEntityGravityDirection] 未实现的重力方向配置", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)123, (ELogAuthor)73, "[CheckEntityGravityDirection] 未实现的重力方向配置", default(ReadOnlySpan<(string, object)>));
 					return false;
 				}
 				if (val2 == null)

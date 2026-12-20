@@ -21,11 +21,6 @@ public struct IBattleStateFinalMonsterLanding : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBattleStateFinalMonsterLanding GetRootAsIBattleStateFinalMonsterLanding(ByteBuffer _bb)
 	{
 		return GetRootAsIBattleStateFinalMonsterLanding(_bb, default);
@@ -47,53 +42,5 @@ public struct IBattleStateFinalMonsterLanding : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBattleStateFinalMonsterLanding> CreateIBattleStateFinalMonsterLanding(FlatBufferBuilder builder, ESetBattleTagType Type = ESetBattleTagType.BattleMonsterLanding)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBattleStateFinalMonsterLanding(builder);
-	}
-
-	public static void StartIBattleStateFinalMonsterLanding(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetBattleTagType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBattleStateFinalMonsterLanding> EndIBattleStateFinalMonsterLanding(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBattleStateFinalMonsterLanding>(builder.EndTable());
-	}
-
-	public IBattleStateFinalMonsterLandingT UnPack()
-	{
-		IBattleStateFinalMonsterLandingT battleStateFinalMonsterLandingT = new IBattleStateFinalMonsterLandingT();
-		UnPackTo(battleStateFinalMonsterLandingT);
-		return battleStateFinalMonsterLandingT;
-	}
-
-	public void UnPackTo(IBattleStateFinalMonsterLandingT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBattleStateFinalMonsterLanding> Pack(FlatBufferBuilder builder, IBattleStateFinalMonsterLandingT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBattleStateFinalMonsterLanding(builder, _o.Type);
 	}
 }

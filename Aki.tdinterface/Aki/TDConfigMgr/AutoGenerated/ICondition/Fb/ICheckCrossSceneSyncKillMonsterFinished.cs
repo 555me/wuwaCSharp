@@ -6,11 +6,29 @@ public class ICheckCrossSceneSyncKillMonsterFinished : ICondition2
 {
 	private Aki.UniverseEditor.Interface.Fbs.Condition.ICheckCrossSceneSyncKillMonsterFinished Instance;
 
+	private ICheckPhantomSuitDrawMonsterFinishedMechanism? _MechanismTypeCache;
+
+	private bool _MechanismTypeInited;
+
 	public override ECondition Type => (ECondition)Instance.Type;
 
 	public virtual int SyncId => Instance.SyncId;
 
 	public virtual int EntityBundleId => Instance.EntityBundleId;
+
+	public virtual ICheckPhantomSuitDrawMonsterFinishedMechanism? MechanismType
+	{
+		get
+		{
+			if (_MechanismTypeInited)
+			{
+				return _MechanismTypeCache;
+			}
+			_MechanismTypeInited = true;
+			_MechanismTypeCache = ICheckPhantomSuitDrawMonsterFinishedMechanism.Create(Instance.MechanismType);
+			return _MechanismTypeCache;
+		}
+	}
 
 	public virtual ECompare Compare => (ECompare)Instance.Compare;
 

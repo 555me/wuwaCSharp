@@ -19,7 +19,7 @@ internal static class ModuleInitializer
 		{
 			Module manifestModule = item.ManifestModule;
 			RuntimeHelpers.RunModuleConstructor(manifestModule.ModuleHandle);
-			UnrealLogger.Info($"Assembly {manifestModule} mvid {manifestModule.ModuleVersionId}");
+			UnrealLogger.Info($"Assembly mvid {manifestModule} {manifestModule.ModuleVersionId}");
 		}
 	}
 }

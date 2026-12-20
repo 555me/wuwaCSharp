@@ -430,7 +430,7 @@ public class DangoAbyssActivityData : ActivityBaseData
 		{
 			if (!PluginItemMap.TryGetValue(item, out AbyssPluginItemInfo value2) && item > 0)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)76, "团子中含有未初始化的插件", new ReadOnlySpan<(string, object)>(("dangoId", (object)data.Id)));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)76, "团子中含有未初始化的插件", new ReadOnlySpan<(string, object)>(("dangoId", (object)data.Id)));
 			}
 			list.Add(value2?.GetConfigId() ?? 0);
 		}

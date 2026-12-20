@@ -49,7 +49,7 @@ public abstract class RefCompControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("error", ex.Message);
 			buffer[1] = ("Type", Type);
-			instance.ErrorWithStack((ELogModule)74, (ELogAuthor)73, "[RefCompControllerBase:TickController] 执行TickController时出错", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)76, (ELogAuthor)73, "[RefCompControllerBase:TickController] 执行TickController时出错", ex, (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -68,7 +68,7 @@ public abstract class RefCompControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("RefPath", actorRef);
 			buffer[1] = ("Reason", reason);
-			instance.Error((ELogModule)74, (ELogAuthor)73, "[RefCompControllerBase:GetActorByActorRef] actor路径错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)73, "[RefCompControllerBase:GetActorByActorRef] actor路径错误", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		Nullable dynamicFName = FNameUtil.GetDynamicFName(array[1] + "." + array[2]);

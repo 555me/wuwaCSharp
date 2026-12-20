@@ -20,10 +20,6 @@ public class IBehaviorTree
 
 	private bool __SelectedNodeIdsInited;
 
-	private List<IFavoriteBtNodeInfo>? __FavoriteNodesCache;
-
-	private bool __FavoriteNodesInited;
-
 	public virtual List<VarDefine> Vars
 	{
 		get
@@ -77,29 +73,6 @@ public class IBehaviorTree
 				__SelectedNodeIdsCache.Add(Instance._SelectedNodeIds(i));
 			}
 			return __SelectedNodeIdsCache;
-		}
-	}
-
-	public virtual List<IFavoriteBtNodeInfo>? _FavoriteNodes
-	{
-		get
-		{
-			if (__FavoriteNodesInited)
-			{
-				return __FavoriteNodesCache;
-			}
-			__FavoriteNodesInited = true;
-			if ((Instance.NullMask & 2) == 0)
-			{
-				return null;
-			}
-			int favoriteNodesLength = Instance._FavoriteNodesLength;
-			__FavoriteNodesCache = new List<IFavoriteBtNodeInfo>(favoriteNodesLength);
-			for (int i = 0; i < favoriteNodesLength; i++)
-			{
-				__FavoriteNodesCache.Add(IFavoriteBtNodeInfo.Create(Instance._FavoriteNodes(i)));
-			}
-			return __FavoriteNodesCache;
 		}
 	}
 

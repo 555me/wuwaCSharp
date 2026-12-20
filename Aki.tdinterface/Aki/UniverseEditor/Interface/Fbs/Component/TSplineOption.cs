@@ -7,6 +7,7 @@ public enum TSplineOption : byte
 	IButterflySpline,
 	ICommonSpline,
 	IContinuesVariableSpeedMovementSpline,
+	IDynamicCameraSpline,
 	IEffectSpline,
 	ILevelAISpline,
 	IMotorSlideSpline,

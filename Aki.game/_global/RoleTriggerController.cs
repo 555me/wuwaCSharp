@@ -395,7 +395,7 @@ public class RoleTriggerController : ControllerBase
 	{
 		if (SundryModel.Instance.GetModuleDebugLevel("RoleTrigger") > 0)
 		{
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 清理RoleTrigger", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 清理RoleTrigger", default(ReadOnlySpan<(string, object)>));
 		}
 		IsInitTrigger = false;
 		AActor? myRoleTrigger = MyRoleTrigger;
@@ -471,7 +471,7 @@ public class RoleTriggerController : ControllerBase
 			reference = ("TargetTransform", transform.HasValue ? ((object)transform.GetValueOrDefault()/*cast due to constrained. prefix*/).ToString() : null);
 			buffer[1] = ("TargetCapsuleHalfHeight", characterCapsuleParam.HalfHeight);
 			buffer[2] = ("TargetCapsuleRadius", characterCapsuleParam.Radius);
-			instance.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 初始化RoleTrigger: 开始", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 初始化RoleTrigger: 开始", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		MyRoleTrigger = ActorSystem.Instance.Get(AActor.StaticClass(), characterCapsuleParam.Transform ?? MathUtils.Instance.DefaultTransformDouble, (AActor)null, true);
 		UActorComponent val = MyRoleTrigger.AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UCapsuleComponent.StaticClass()), false, ref MathUtils.Instance.DefaultTransform, false, default(FName));
@@ -546,7 +546,7 @@ public class RoleTriggerController : ControllerBase
 			buffer2[3] = ("HalfHeight", (val3 != null) ? new float?(val3.CapsuleHalfHeight) : ((float?)null));
 			buffer2[4] = ("ScaledRadius", (val3 != null) ? new float?(val3.GetScaledCapsuleRadius()) : ((float?)null));
 			buffer2[5] = ("ScaledHalfHeight", (val3 != null) ? new float?(val3.GetScaledCapsuleHalfHeight()) : ((float?)null));
-			instance2.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 初始化RoleTrigger: 完成", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 初始化RoleTrigger: 完成", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -649,7 +649,7 @@ public class RoleTriggerController : ControllerBase
 			buffer[3] = ("HalfHeight", (val2 != null) ? new float?(val2.CapsuleHalfHeight) : ((float?)null));
 			buffer[4] = ("ScaledRadius", (val2 != null) ? new float?(val2.GetScaledCapsuleRadius()) : ((float?)null));
 			buffer[5] = ("ScaledHalfHeight", (val2 != null) ? new float?(val2.GetScaledCapsuleHalfHeight()) : ((float?)null));
-			instance.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 切人更新RoleTrigger: 开始", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 切人更新RoleTrigger: 开始", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (MyRoleCapsuleComponent == null || !((UnrealObject)MyRoleCapsuleComponent).IsValid())
 		{
@@ -668,7 +668,7 @@ public class RoleTriggerController : ControllerBase
 				buffer2[0] = ("NewEntityId", newEntityHandle?.Id);
 				buffer2[1] = ("NewEntityCreatureDataId", newEntityHandle?.CreatureDataId);
 				buffer2[2] = ("NewEntityPbDataId", newEntityHandle?.PbDataId);
-				instance2.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 切人更新RoleTrigger: 新实体无效，跳过本次更新", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 切人更新RoleTrigger: 新实体无效，跳过本次更新", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			return;
 		}
@@ -682,7 +682,7 @@ public class RoleTriggerController : ControllerBase
 				buffer3[0] = ("NewEntityId", newEntityHandle.Id);
 				buffer3[1] = ("NewEntityCreatureDataId", newEntityHandle.CreatureDataId);
 				buffer3[2] = ("NewEntityPbDataId", newEntityHandle.PbDataId);
-				instance3.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 切人更新RoleTrigger: 新角色无效，跳过本次更新", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 切人更新RoleTrigger: 新角色无效，跳过本次更新", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			return;
 		}
@@ -717,7 +717,7 @@ public class RoleTriggerController : ControllerBase
 			buffer4[3] = ("HalfHeight", (val4 != null) ? new float?(val4.CapsuleHalfHeight) : ((float?)null));
 			buffer4[4] = ("ScaledRadius", (val4 != null) ? new float?(val4.GetScaledCapsuleRadius()) : ((float?)null));
 			buffer4[5] = ("ScaledHalfHeight", (val4 != null) ? new float?(val4.GetScaledCapsuleHalfHeight()) : ((float?)null));
-			instance4.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 切人更新RoleTrigger: 完成", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 切人更新RoleTrigger: 完成", (ReadOnlySpan<(string, object)>)buffer4);
 		}
 	}
 
@@ -749,7 +749,7 @@ public class RoleTriggerController : ControllerBase
 			buffer[7] = ("NewRadius", radius);
 			buffer[8] = ("NewHalfHeight", halfHeight);
 			buffer[9] = ("bUpdateOverlaps", bUpdateOverlaps);
-			instance.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 更新RoleTrigger形态: 开始", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 更新RoleTrigger形态: 开始", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (!IsWorldDone)
 		{
@@ -764,7 +764,7 @@ public class RoleTriggerController : ControllerBase
 			InitTrigger();
 			if (SundryModel.Instance.GetModuleDebugLevel("RoleTrigger") > 0)
 			{
-				Log.Instance.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 更新RoleTrigger形态: 更新时发现未初始化，已自动初始化并跳过本次更新", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 更新RoleTrigger形态: 更新时发现未初始化，已自动初始化并跳过本次更新", default(ReadOnlySpan<(string, object)>));
 			}
 			return;
 		}
@@ -792,7 +792,7 @@ public class RoleTriggerController : ControllerBase
 			buffer2[4] = ("HalfHeight", (val4 != null) ? new float?(val4.CapsuleHalfHeight) : ((float?)null));
 			buffer2[5] = ("ScaledRadius", (val4 != null) ? new float?(val4.GetScaledCapsuleRadius()) : ((float?)null));
 			buffer2[6] = ("ScaledHalfHeight", (val4 != null) ? new float?(val4.GetScaledCapsuleHalfHeight()) : ((float?)null));
-			instance2.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 更新RoleTrigger形态: 完成", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 更新RoleTrigger形态: 完成", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -821,7 +821,7 @@ public class RoleTriggerController : ControllerBase
 			buffer[4] = ("HalfHeight", (val2 != null) ? new float?(val2.CapsuleHalfHeight) : ((float?)null));
 			buffer[5] = ("ScaledRadius", (val2 != null) ? new float?(val2.GetScaledCapsuleRadius()) : ((float?)null));
 			buffer[6] = ("ScaledHalfHeight", (val2 != null) ? new float?(val2.GetScaledCapsuleHalfHeight()) : ((float?)null));
-			instance.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 外部更新RoleTrigger Transform: 开始", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 外部更新RoleTrigger Transform: 开始", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		UpdateTransformImpl();
 		if (SundryModel.Instance.GetModuleDebugLevel("RoleTrigger") > 0)
@@ -839,7 +839,7 @@ public class RoleTriggerController : ControllerBase
 			buffer2[4] = ("HalfHeight", (val4 != null) ? new float?(val4.CapsuleHalfHeight) : ((float?)null));
 			buffer2[5] = ("ScaledRadius", (val4 != null) ? new float?(val4.GetScaledCapsuleRadius()) : ((float?)null));
 			buffer2[6] = ("ScaledHalfHeight", (val4 != null) ? new float?(val4.GetScaledCapsuleHalfHeight()) : ((float?)null));
-			instance2.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 外部更新RoleTrigger Transform: 完成", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 外部更新RoleTrigger Transform: 完成", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -884,7 +884,7 @@ public class RoleTriggerController : ControllerBase
 				ref(string, object) reference6 = ref buffer[6];
 				UCapsuleComponent? myRoleCapsuleComponent6 = MyRoleCapsuleComponent;
 				reference6 = ("ScaledHalfHeight", (myRoleCapsuleComponent6 != null) ? new float?(myRoleCapsuleComponent6.GetScaledCapsuleHalfHeight()) : ((float?)null));
-				instance.Info((ELogModule)101, (ELogAuthor)40, "[RoleTriggerController] 外部刷新RoleTrigger Overlaps", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)103, (ELogAuthor)40, "[RoleTriggerController] 外部刷新RoleTrigger Overlaps", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			UCapsuleComponent? myRoleCapsuleComponent7 = MyRoleCapsuleComponent;
 			if (myRoleCapsuleComponent7 != null)

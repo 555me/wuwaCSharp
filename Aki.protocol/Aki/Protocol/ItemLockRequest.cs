@@ -11,11 +11,11 @@ public sealed class ItemLockRequest : IMessage<ItemLockRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OperFieldNumber = 13;
+	public const int OperFieldNumber = 5;
 
 	private int oper_;
 
-	public const int IncrIdFieldNumber = 4;
+	public const int IncrIdFieldNumber = 11;
 
 	private int incrId_;
 
@@ -151,15 +151,15 @@ public sealed class ItemLockRequest : IMessage<ItemLockRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IncrId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(IncrId);
-		}
 		if (Oper != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Oper);
+		}
+		if (IncrId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(IncrId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ItemLockRequest : IMessage<ItemLockRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				IncrId = input.ReadInt32();
-				break;
-			case 104u:
+			case 40u:
 				Oper = input.ReadInt32();
+				break;
+			case 88u:
+				IncrId = input.ReadInt32();
 				break;
 			}
 		}

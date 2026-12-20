@@ -125,7 +125,7 @@ public class WorldLevelController : UiControllerBase
 	public void SendWorldLevelDownRequest()
 	{
 		WorldLevelDownRequest val = WorldLevelDownRequest.Create();
-		Net.Instance.Call((ERequestMessageId)17014, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19725, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -143,7 +143,7 @@ public class WorldLevelController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28190);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25272);
 				}
 			}
 		}), 0);
@@ -152,7 +152,7 @@ public class WorldLevelController : UiControllerBase
 	public void SendWorldLevelRegainRequest()
 	{
 		WorldLevelRegainRequest val = WorldLevelRegainRequest.Create();
-		Net.Instance.Call((ERequestMessageId)26635, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17978, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -170,7 +170,7 @@ public class WorldLevelController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23479);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23129);
 				}
 			}
 		}), 0);

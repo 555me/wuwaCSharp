@@ -11,19 +11,19 @@ public sealed class MotorSummonAndRideNotify : IMessage<MotorSummonAndRideNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 1;
+	public const int PlayerIdFieldNumber = 5;
 
 	private int playerId_;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int VehicleIncIdFieldNumber = 14;
+	public const int VehicleIncIdFieldNumber = 2;
 
 	private long vehicleIncId_;
 
-	public const int TransformFieldNumber = 2;
+	public const int TransformFieldNumber = 8;
 
 	private Transform transform_;
 
@@ -205,25 +205,25 @@ public sealed class MotorSummonAndRideNotify : IMessage<MotorSummonAndRideNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (VehicleIncId != 0L)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt64(VehicleIncId);
+		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(PlayerId);
-		}
-		if (transform_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)Transform);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
 		}
-		if (VehicleIncId != 0L)
+		if (transform_ != null)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(VehicleIncId);
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)Transform);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class MotorSummonAndRideNotify : IMessage<MotorSummonAndRideNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
+				VehicleIncId = input.ReadInt64();
+				break;
+			case 40u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 18u:
+			case 56u:
+				EntityId = input.ReadInt64();
+				break;
+			case 66u:
 				if (transform_ == null)
 				{
 					Transform = new Transform();
 				}
 				input.ReadMessage((IMessage)(object)Transform);
-				break;
-			case 88u:
-				EntityId = input.ReadInt64();
-				break;
-			case 112u:
-				VehicleIncId = input.ReadInt64();
 				break;
 			}
 		}

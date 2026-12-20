@@ -47,11 +47,6 @@ public struct IJigsawItem : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IJigsawItem GetRootAsIJigsawItem(ByteBuffer _bb)
 	{
 		return GetRootAsIJigsawItem(_bb, default);
@@ -93,85 +88,5 @@ public struct IJigsawItem : IFlatbufferObject
 	public IFixedFill FillCfgAsIFixedFill()
 	{
 		return this.FillCfg<IFixedFill>().Value;
-	}
-
-	public static Offset<IJigsawItem> CreateIJigsawItem(FlatBufferBuilder builder, bool Disabled = false, TFillConfig FillCfg_type = TFillConfig.NONE, int FillCfgOffset = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddFillCfg(builder, FillCfgOffset);
-		AddNullMask(builder, NullMask);
-		AddFillCfgType(builder, FillCfg_type);
-		AddDisabled(builder, Disabled);
-		return EndIJigsawItem(builder);
-	}
-
-	public static void StartIJigsawItem(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddFillCfgType(FlatBufferBuilder builder, TFillConfig fillCfgType)
-	{
-		builder.AddByte(1, (byte)fillCfgType, (byte)0);
-	}
-
-	public static void AddFillCfg(FlatBufferBuilder builder, int fillCfgOffset)
-	{
-		builder.AddOffset(2, fillCfgOffset, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IJigsawItem> EndIJigsawItem(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IJigsawItem>(builder.EndTable());
-	}
-
-	public IJigsawItemT UnPack()
-	{
-		IJigsawItemT jigsawItemT = new IJigsawItemT();
-		UnPackTo(jigsawItemT);
-		return jigsawItemT;
-	}
-
-	public void UnPackTo(IJigsawItemT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.FillCfg = new TFillConfigUnion();
-		_o.FillCfg.Type = FillCfgType;
-		switch (FillCfgType)
-		{
-		case TFillConfig.IDirectionFill:
-			_o.FillCfg.Value = (this.FillCfg<IDirectionFill>().HasValue ? this.FillCfg<IDirectionFill>().Value.UnPack() : null);
-			break;
-		case TFillConfig.IFixedFill:
-			_o.FillCfg.Value = (this.FillCfg<IFixedFill>().HasValue ? this.FillCfg<IFixedFill>().Value.UnPack() : null);
-			break;
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IJigsawItem> Pack(FlatBufferBuilder builder, IJigsawItemT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TFillConfig fillCfg_type = ((_o.FillCfg != null) ? _o.FillCfg.Type : TFillConfig.NONE);
-		int fillCfgOffset = ((_o.FillCfg != null) ? TFillConfigUnion.Pack(builder, _o.FillCfg) : 0);
-		return CreateIJigsawItem(builder, _o.Disabled, fillCfg_type, fillCfgOffset, _o.NullMask);
 	}
 }

@@ -13,13 +13,13 @@ public sealed class RoleTowerPhantomAddAttrsRequest : IMessage<RoleTowerPhantomA
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 4;
+	public const int ChallengeIdFieldNumber = 1;
 
 	private int challengeId_;
 
-	public const int RoleIdsFieldNumber = 3;
+	public const int RoleIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class RoleTowerPhantomAddAttrsRequest : IMessage<RoleTowerPhantomA
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ChallengeId);
 		}
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class RoleTowerPhantomAddAttrsRequest : IMessage<RoleTowerPhantomA
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
-				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
-				break;
-			case 32u:
+			case 8u:
 				ChallengeId = input.ReadInt32();
+				break;
+			case 104u:
+			case 106u:
+				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
 				break;
 			}
 		}

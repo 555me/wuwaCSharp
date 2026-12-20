@@ -10,6 +10,8 @@ using AkiClient.Game.Aki.Character.NPC.Common;
 using AkiClient.Game.Aki.Character.Vehicle.Seq;
 using AkiClient.Game.Aki.Sequence.Manager;
 using CSharpScript.Core.Common;
+using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.LevelGamePlay.NpcSequencePerform;
 using CSharpScript.Game.Module.Plot.Flow;
 using CSharpScript.Game.Module.Plot.Sequence.NpcPerformState;
 using CSharpScript.Game.Module.Teleport;
@@ -24,7 +26,7 @@ public class ActorAssistant : SeqBaseAssistant
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAllStopPromise_003Ed__27 : IAsyncStateMachine
+	private struct _003CAllStopPromise_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -41,40 +43,41 @@ public class ActorAssistant : SeqBaseAssistant
 			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04aa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0548: Unknown result type (might be due to invalid IL or missing references)
-			//IL_054d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0555: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0413: Unknown result type (might be due to invalid IL or missing references)
+			//IL_041b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04e5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0588: Unknown result type (might be due to invalid IL or missing references)
+			//IL_058d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0595: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0467: Unknown result type (might be due to invalid IL or missing references)
-			//IL_046c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0470: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0475: Unknown result type (might be due to invalid IL or missing references)
-			//IL_048a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_048c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0390: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0395: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0399: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0419: Unknown result type (might be due to invalid IL or missing references)
-			//IL_050d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0512: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0516: Unknown result type (might be due to invalid IL or missing references)
-			//IL_051b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0530: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0532: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04cc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0459: Unknown result type (might be due to invalid IL or missing references)
+			//IL_054d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0552: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0556: Unknown result type (might be due to invalid IL or missing references)
+			//IL_055b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0570: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0572: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ActorAssistant actorAssistant = _003C_003E4__this;
 			bool result;
@@ -94,7 +97,7 @@ public class ActorAssistant : SeqBaseAssistant
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAllStopPromise_003Ed__27>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CAllStopPromise_003Ed__35>(ref val2, ref this);
 							return;
 						}
 						goto IL_009a;
@@ -109,12 +112,12 @@ public class ActorAssistant : SeqBaseAssistant
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_03ea;
+					goto IL_042a;
 				case 2:
 					val = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_04c1;
+					goto IL_0501;
 				case 3:
 					{
 						val = _003C_003Eu__2;
@@ -122,10 +125,10 @@ public class ActorAssistant : SeqBaseAssistant
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_03ea:
+					IL_0501:
 					result = val.GetResult();
 					goto end_IL_000e;
-					IL_04c1:
+					IL_042a:
 					result = val.GetResult();
 					goto end_IL_000e;
 					IL_009a:
@@ -145,8 +148,6 @@ public class ActorAssistant : SeqBaseAssistant
 					{
 						bool flag = false;
 						actorAssistant.SwitchingNpcList.Clear();
-						string flowName = FlowController.Instance.GetFlowName();
-						bool flag2 = !string.IsNullOrEmpty(flowName) && FlowLaunchResCheckHardCodingList.TempWaitNpcRenderedBeforeEndSwitch.Contains(flowName);
 						HashSet<Entity>.Enumerator enumerator = SequenceModel.Instance.NeedHideNpcSet.GetEnumerator();
 						try
 						{
@@ -163,64 +164,79 @@ public class ActorAssistant : SeqBaseAssistant
 								((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 							}
 						}
-						if (actorAssistant.PreLoadNpcMap != null && actorAssistant.PreLoadNpcMap.Count > 0 && actorAssistant.Model.BlendOutCharacters != null)
+						if (FlowController.Instance.HasPendingShowTalkOrSequenceDataAction())
 						{
-							Dictionary<int, TsBaseCharacter>.KeyCollection.Enumerator enumerator2 = actorAssistant.PreLoadNpcMap.Keys.GetEnumerator();
-							try
-							{
-								while (enumerator2.MoveNext())
-								{
-									int current2 = enumerator2.Current;
-									if (!actorAssistant.PreLoadNpcMap.TryGetValue(current2, out TsBaseCharacter value) || !((UnrealObject)value).IsValid() || actorAssistant.Model.BlendOutCharacters == null)
-									{
-										continue;
-									}
-									List<AActor>? blendOutCharacters = actorAssistant.Model.BlendOutCharacters;
-									USkeletalMeshComponent mesh = ((ACharacter)value).Mesh;
-									AActor val4 = FindBlendRoleByMesh(blendOutCharacters, (mesh != null) ? ((USkinnedMeshComponent)mesh).SkeletalMesh : null);
-									if (value == null || val4 == null)
-									{
-										continue;
-									}
-									if (SequenceUtils.BeginSeqSwitchPose(val4, val4, (AActor?)(object)value, actorAssistant.Model.SequenceData.AnimationBlendOutTime))
-									{
-										flag = true;
-										if (flag2)
-										{
-											actorAssistant.SwitchingNpcList.Add(value);
-										}
-										Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[NPC Blend]BeginSwitchPose 开始", new ReadOnlySpan<(string, object)>(("Actor", (object)value)));
-									}
-									else
-									{
-										Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[NPC Blend]混合姿势派发失败", new ReadOnlySpan<(string, object)>(("Actor", (object)value)));
-									}
-								}
-							}
-							finally
-							{
-								if (num < 0)
-								{
-									((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
-								}
-							}
-						}
-						AActor val5 = actorAssistant.Model.BlendOutCharacter;
-						if (val5 == null)
-						{
-							val5 = actorAssistant.Model.SeqMainCharacter;
-						}
-						if (val5 != null)
-						{
+							Log.Instance.Info((ELogModule)115, (ELogAuthor)75, "当前 FlowState 后续仍有演出，跳过 Seq 混出等待", default(ReadOnlySpan<(string, object)>));
 							actorAssistant.HideBattleActor(valid: false);
-							AActor val6 = val5;
-							TsBaseCharacter baseCharacter = Global.BaseCharacter;
-							if (!actorAssistant.Model.DoNotHandlePlayerForControlEntityMode && baseCharacter != null)
+							actorAssistant.PreLoadNpcMap.Clear();
+							PlotBlendController instance = PlotBlendController.Instance;
+							SequenceModel instance2 = SequenceModel.Instance;
+							object sourceId;
+							if (instance2 == null)
 							{
-								USkeletalMeshComponent? seqBlendMesh = SequenceUtils.GetSeqBlendMesh(val6);
-								USkeletalMesh obj = ((seqBlendMesh != null) ? ((USkinnedMeshComponent)seqBlendMesh).SkeletalMesh : null);
-								USkeletalMeshComponent mesh2 = ((ACharacter)baseCharacter).Mesh;
-								if (obj == ((mesh2 != null) ? ((USkinnedMeshComponent)mesh2).SkeletalMesh : null))
+								sourceId = null;
+							}
+							else
+							{
+								PlaySequenceData? config = instance2.Config;
+								sourceId = ((config != null) ? config.Path : null);
+							}
+							UniTaskExtensions.Forget<bool>(instance.TryExecuteBlend((string?)sourceId));
+							actorAssistant.DeleteBindingActor();
+							actorAssistant.Promise = null;
+							result = true;
+						}
+						else
+						{
+							if (actorAssistant.PreLoadNpcMap != null && actorAssistant.PreLoadNpcMap.Count > 0 && actorAssistant.Model.BlendOutCharacters != null)
+							{
+								Dictionary<int, TsBaseCharacter>.KeyCollection.Enumerator enumerator2 = actorAssistant.PreLoadNpcMap.Keys.GetEnumerator();
+								try
+								{
+									while (enumerator2.MoveNext())
+									{
+										int current2 = enumerator2.Current;
+										if (!actorAssistant.PreLoadNpcMap.TryGetValue(current2, out TsBaseCharacter value) || !((UnrealObject)value).IsValid() || actorAssistant.Model.BlendOutCharacters == null)
+										{
+											continue;
+										}
+										List<AActor>? blendOutCharacters = actorAssistant.Model.BlendOutCharacters;
+										USkeletalMeshComponent mesh = ((ACharacter)value).Mesh;
+										AActor val4 = FindBlendRoleByMesh(blendOutCharacters, (mesh != null) ? ((USkinnedMeshComponent)mesh).SkeletalMesh : null);
+										if (value != null && val4 != null)
+										{
+											if (SequenceUtils.BeginSeqSwitchPose(val4, val4, (AActor?)(object)value, actorAssistant.Model.SequenceData.AnimationBlendOutTime))
+											{
+												flag = true;
+												actorAssistant.SwitchingNpcList.Add(value);
+												Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[NPC Blend]BeginSwitchPose 开始", new ReadOnlySpan<(string, object)>(("Actor", (object)value)));
+											}
+											else
+											{
+												Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[NPC Blend]混合姿势派发失败", new ReadOnlySpan<(string, object)>(("Actor", (object)value)));
+											}
+										}
+									}
+								}
+								finally
+								{
+									if (num < 0)
+									{
+										((IDisposable)enumerator2/*cast due to constrained. prefix*/).Dispose();
+									}
+								}
+							}
+							AActor val5 = actorAssistant.Model.BlendOutCharacter;
+							if (val5 == null)
+							{
+								val5 = actorAssistant.Model.SeqMainCharacter;
+							}
+							if (val5 != null)
+							{
+								actorAssistant.HideBattleActor(valid: false);
+								AActor val6 = val5;
+								TsBaseCharacter baseCharacter = Global.BaseCharacter;
+								if (!actorAssistant.Model.DoNotHandlePlayerForControlEntityMode && baseCharacter != null && CanSwitchPose(SequenceUtils.GetSeqBlendMesh(val6), ((ACharacter)baseCharacter).Mesh, "混出"))
 								{
 									flag = true;
 									SequenceUtils.BeginSeqSwitchPose(val6, val6, (AActor?)(object)baseCharacter, actorAssistant.Model.SequenceData.AnimationBlendOutTime);
@@ -235,63 +251,63 @@ public class ActorAssistant : SeqBaseAssistant
 									{
 										num = (_003C_003E1__state = 3);
 										_003C_003Eu__2 = val;
-										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__27>(ref val, ref this);
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__35>(ref val, ref this);
 										return;
 									}
 									break;
 								}
-							}
-							if (flag)
-							{
-								actorAssistant.Model.BeginSwitchFrame = 2f;
-								actorAssistant.Model.WaitSwitchTargetVisible = false;
-								actorAssistant.Model.SwitchTargetWaitFrame = 0;
-								val = actorAssistant.Promise.Promise.GetAwaiter();
-								if (!val.IsCompleted)
+								if (flag)
 								{
-									num = (_003C_003E1__state = 1);
-									_003C_003Eu__2 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__27>(ref val, ref this);
-									return;
+									actorAssistant.Model.BeginSwitchFrame = 2f;
+									actorAssistant.Model.WaitSwitchTargetVisible = false;
+									actorAssistant.Model.SwitchTargetWaitFrame = 0;
+									val = actorAssistant.Promise.Promise.GetAwaiter();
+									if (!val.IsCompleted)
+									{
+										num = (_003C_003E1__state = 1);
+										_003C_003Eu__2 = val;
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__35>(ref val, ref this);
+										return;
+									}
+									goto IL_042a;
 								}
-								goto IL_03ea;
-							}
-							PlotBlendController instance = PlotBlendController.Instance;
-							SequenceModel instance2 = SequenceModel.Instance;
-							object sourceId;
-							if (instance2 == null)
-							{
-								sourceId = null;
+								PlotBlendController instance3 = PlotBlendController.Instance;
+								SequenceModel instance4 = SequenceModel.Instance;
+								object sourceId2;
+								if (instance4 == null)
+								{
+									sourceId2 = null;
+								}
+								else
+								{
+									PlaySequenceData? config2 = instance4.Config;
+									sourceId2 = ((config2 != null) ? config2.Path : null);
+								}
+								instance3.TryExecuteBlend((string?)sourceId2);
+								actorAssistant.DeleteBindingActor();
+								actorAssistant.Promise = null;
+								result = true;
 							}
 							else
 							{
-								PlaySequenceData? config = instance2.Config;
-								sourceId = ((config != null) ? config.Path : null);
-							}
-							instance.TryExecuteBlend((string?)sourceId);
-							actorAssistant.DeleteBindingActor();
-							actorAssistant.Promise = null;
-							result = true;
-						}
-						else
-						{
-							if (flag)
-							{
-								actorAssistant.Model.BeginSwitchFrame = 2f;
-								actorAssistant.Model.WaitSwitchTargetVisible = false;
-								actorAssistant.Model.SwitchTargetWaitFrame = 0;
-								val = actorAssistant.Promise.Promise.GetAwaiter();
-								if (!val.IsCompleted)
+								if (flag)
 								{
-									num = (_003C_003E1__state = 2);
-									_003C_003Eu__2 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__27>(ref val, ref this);
-									return;
+									actorAssistant.Model.BeginSwitchFrame = 2f;
+									actorAssistant.Model.WaitSwitchTargetVisible = false;
+									actorAssistant.Model.SwitchTargetWaitFrame = 0;
+									val = actorAssistant.Promise.Promise.GetAwaiter();
+									if (!val.IsCompleted)
+									{
+										num = (_003C_003E1__state = 2);
+										_003C_003Eu__2 = val;
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CAllStopPromise_003Ed__35>(ref val, ref this);
+										return;
+									}
+									goto IL_0501;
 								}
-								goto IL_04c1;
+								actorAssistant.Promise = null;
+								result = true;
 							}
-							actorAssistant.Promise = null;
-							result = true;
 						}
 					}
 					goto end_IL_000e;
@@ -330,7 +346,7 @@ public class ActorAssistant : SeqBaseAssistant
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CBeginLoadMouthAssetPromise_003Ed__47 : IAsyncStateMachine
+	private struct _003CBeginLoadMouthAssetPromise_003Ed__58 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -369,7 +385,7 @@ public class ActorAssistant : SeqBaseAssistant
 				actorAssistant.PreLoadMouthAssetMap.Clear();
 				if (actorAssistant.PreLoadMouthAssetName == null)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "预加载口型资源为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "预加载口型资源为空", default(ReadOnlySpan<(string, object)>));
 					result = true;
 				}
 				else
@@ -382,12 +398,12 @@ public class ActorAssistant : SeqBaseAssistant
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CBeginLoadMouthAssetPromise_003Ed__47>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CBeginLoadMouthAssetPromise_003Ed__58>(ref val, ref this);
 							return;
 						}
 						goto IL_00ef;
 					}
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "预加载口型资源为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "预加载口型资源为空", default(ReadOnlySpan<(string, object)>));
 					result = true;
 				}
 				goto end_IL_000e;
@@ -452,9 +468,19 @@ public class ActorAssistant : SeqBaseAssistant
 
 	private bool ControllingEntity;
 
+	private readonly SequenceMotionInheritHandler DefaultMotionInheritHandler = new SequenceMotionInheritHandler();
+
+	private readonly MechaSequenceMotionInheritHandler MechaMotionInheritHandler = new MechaSequenceMotionInheritHandler();
+
+	private SequenceMotionInheritHandler? CapturedMotionInheritHandler;
+
+	private float CapturedVelocityCmPerSecond;
+
 	public Dictionary<int, TsBaseCharacter> PreLoadNpcMap = new Dictionary<int, TsBaseCharacter>();
 
 	private readonly List<TsBaseCharacter> SwitchingNpcList = new List<TsBaseCharacter>();
+
+	private bool FollowingPlayerChangeWhileHide;
 
 	public Dictionary<int, Entity> NpcEntityMap = new Dictionary<int, Entity>();
 
@@ -491,15 +517,16 @@ public class ActorAssistant : SeqBaseAssistant
 
 	public override void PreAllPlay(Action<bool>? callback = null)
 	{
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Invalid comparison between Unknown and I4
-		//IL_033b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0347: Expected Obj, but got Unknown
-		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0225: Expected Obj, but got Unknown
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0333: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033f: Expected Obj, but got Unknown
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Invalid comparison between Unknown and I4
+		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022b: Expected Obj, but got Unknown
+		ClearCapturedSequenceMotion();
 		PlotSequenceInertiaKeeper.Instance.Stop("ActorAssistant.PreAllPlay");
 		int num;
 		if (!Model.DoNotHandlePlayerForControlEntityMode && Model.SequenceData.SaveFinalTransform)
@@ -512,14 +539,14 @@ public class ActorAssistant : SeqBaseAssistant
 				{
 					WorldEntity? entity2 = getCurrentEntity.Entity;
 					num = ((entity2 != null && (int)(((Entity)entity2).GetComponent<CharacterDriveVehicleComponent>()?.VehicleType).GetValueOrDefault() == 5) ? 1 : 0);
-					goto IL_00b7;
+					goto IL_00bd;
 				}
 			}
 			num = 0;
-			goto IL_00b7;
+			goto IL_00bd;
 		}
-		goto IL_00f9;
-		IL_00f9:
+		goto IL_00ff;
+		IL_00ff:
 		if (PreLoadNpcMap != null && PreLoadNpcMap.Count > 0 && Model.BlendInCharacters != null)
 		{
 			foreach (int key in PreLoadNpcMap.Keys)
@@ -537,7 +564,7 @@ public class ActorAssistant : SeqBaseAssistant
 				}
 				if (SequenceUtils.BeginSeqSwitchPose(roleSeq, (AActor?)(object)value, roleSeq, Model.SequenceData.AnimationBlendInTime))
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[NPC Blend]BeginSwitchPose 开始", new ReadOnlySpan<(string, object)>(("Actor", (object)roleSeq)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[NPC Blend]BeginSwitchPose 开始", new ReadOnlySpan<(string, object)>(("Actor", (object)roleSeq)));
 					TTimerAction val3 = default;
 					TimerSystem.Instance.Next((TTimerAction)((float _) =>
 					{
@@ -552,7 +579,7 @@ public class ActorAssistant : SeqBaseAssistant
 							val3 = (float __) =>
 							{
 								SequenceUtils.EndSeqSwitchPose(roleSeq, roleSeq);
-								Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[NPC Blend]EndSwitchPose 结束", new ReadOnlySpan<(string, object)>(("Actor", (object)roleSeq)));
+								Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[NPC Blend]EndSwitchPose 结束", new ReadOnlySpan<(string, object)>(("Actor", (object)roleSeq)));
 							};
 							TTimerAction val4 = val3;
 							val3 = val3;
@@ -567,7 +594,7 @@ public class ActorAssistant : SeqBaseAssistant
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[NPC Blend]混合姿势派发失败", new ReadOnlySpan<(string, object)>(("Actor", (object)roleSeq)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[NPC Blend]混合姿势派发失败", new ReadOnlySpan<(string, object)>(("Actor", (object)roleSeq)));
 				}
 			}
 		}
@@ -580,24 +607,18 @@ public class ActorAssistant : SeqBaseAssistant
 		{
 			AActor SeqRole = val;
 			TsBaseCharacter baseCharacter = Global.BaseCharacter;
-			if (!Model.DoNotHandlePlayerForControlEntityMode && baseCharacter != null)
+			if (!Model.DoNotHandlePlayerForControlEntityMode && baseCharacter != null && CanSwitchPose(((ACharacter)baseCharacter).Mesh, SequenceUtils.GetSeqBlendMesh(SeqRole), "混入"))
 			{
-				USkeletalMeshComponent? seqBlendMesh = SequenceUtils.GetSeqBlendMesh(SeqRole);
-				USkeletalMesh obj = ((seqBlendMesh != null) ? ((USkinnedMeshComponent)seqBlendMesh).SkeletalMesh : null);
-				USkeletalMeshComponent mesh2 = ((ACharacter)baseCharacter).Mesh;
-				if (obj == ((mesh2 != null) ? ((USkinnedMeshComponent)mesh2).SkeletalMesh : null))
+				SequenceUtils.BeginSeqSwitchPose(SeqRole, (AActor?)(object)baseCharacter, SeqRole, Model.SequenceData.AnimationBlendInTime);
+				TimerSystem.Instance.Next((TTimerAction)((float _) =>
 				{
-					SequenceUtils.BeginSeqSwitchPose(SeqRole, (AActor?)(object)baseCharacter, SeqRole, Model.SequenceData.AnimationBlendInTime);
-					TimerSystem.Instance.Next((TTimerAction)((float _) =>
-					{
-						SequenceUtils.EndSeqSwitchPose(SeqRole, SeqRole);
-					}), (Stat)null, (string)null);
-				}
+					SequenceUtils.EndSeqSwitchPose(SeqRole, SeqRole);
+				}), (Stat)null, (string)null);
 			}
 		}
 		callback?.Invoke(obj: true);
 		return;
-		IL_00b7:
+		IL_00bd:
 		TsBaseCharacter baseCharacter2 = Global.BaseCharacter;
 		if (num == 0)
 		{
@@ -608,7 +629,7 @@ public class ActorAssistant : SeqBaseAssistant
 				Context = "[Plot Sequence: ActorAssistant.PreAllPlay]"
 			});
 		}
-		goto IL_00f9;
+		goto IL_00ff;
 	}
 
 	public override void PreEachPlay()
@@ -736,17 +757,85 @@ public class ActorAssistant : SeqBaseAssistant
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CAllStopPromise_003Ed__27))]
+	private void ClearCapturedSequenceMotion()
+	{
+		CapturedVelocityCmPerSecond = 0f;
+		CapturedMotionInheritHandler = null;
+	}
+
+	public void CaptureSequenceMotion()
+	{
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		ClearCapturedSequenceMotion();
+		if (!Model.WillFinish() || Model.DoNotHandlePlayerForControlEntityMode)
+		{
+			return;
+		}
+		AActor val = Model.BlendOutCharacter ?? Model.SeqMainCharacter;
+		if (!SequenceUtils.TryGetSequenceVelocityCmPerSecond(val, out var velocityCmPerSecond))
+		{
+			return;
+		}
+		bool flag = false;
+		ALevelSequenceActor curLevelSeqActor = Model.CurLevelSeqActor;
+		if (curLevelSeqActor != null && ((UnrealObject)curLevelSeqActor).IsValid())
+		{
+			TArray<UObject> bindingByTag = curLevelSeqActor.GetBindingByTag(SequenceDefine.MECHA_TAG, true);
+			int num = bindingByTag.Num();
+			for (int i = 0; i < num; i++)
+			{
+				if ((object)bindingByTag.Get(i) == val)
+				{
+					flag = true;
+					break;
+				}
+			}
+		}
+		CapturedVelocityCmPerSecond = velocityCmPerSecond;
+		CapturedMotionInheritHandler = (flag ? MechaMotionInheritHandler : DefaultMotionInheritHandler);
+	}
+
+	private void ApplyCapturedSequenceMotion()
+	{
+		SequenceMotionInheritHandler capturedMotionInheritHandler = CapturedMotionInheritHandler;
+		float capturedVelocityCmPerSecond = CapturedVelocityCmPerSecond;
+		ClearCapturedSequenceMotion();
+		if (capturedMotionInheritHandler == null || Model.DoNotHandlePlayerForControlEntityMode)
+		{
+			return;
+		}
+		TsBaseCharacter baseCharacter = Global.BaseCharacter;
+		if (baseCharacter == null || !((UnrealObject)baseCharacter).IsValid())
+		{
+			return;
+		}
+		CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
+		if (characterActorComponent == null || !((EntityComponent)characterActorComponent).Valid)
+		{
+			return;
+		}
+		UCharacterMovementComponent characterMovement = ((ACharacter)baseCharacter).CharacterMovement;
+		if (characterMovement != null && ((UnrealObject)characterMovement).IsValid())
+		{
+			USceneComponent rootComponent = ((AActor)baseCharacter).RootComponent;
+			if (rootComponent != null && ((UnrealObject)rootComponent).IsValid())
+			{
+				capturedMotionInheritHandler.Apply(baseCharacter, capturedVelocityCmPerSecond);
+			}
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CAllStopPromise_003Ed__35))]
 	public override UniTask<bool> AllStopPromise()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CAllStopPromise_003Ed__27 obj = default;
+		_003CAllStopPromise_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAllStopPromise_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAllStopPromise_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -768,7 +857,7 @@ public class ActorAssistant : SeqBaseAssistant
 		Model.SwitchTargetWaitFrame++;
 		if (Model.SwitchTargetWaitFrame > 10)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[SwitchPose] 等待实机显示超时，强制结束混出", new ReadOnlySpan<(string, object)>(("Actor", (object)item)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[SwitchPose] 等待实机显示超时，强制结束混出", new ReadOnlySpan<(string, object)>(("Actor", (object)item)));
 			return false;
 		}
 		return true;
@@ -831,6 +920,76 @@ public class ActorAssistant : SeqBaseAssistant
 		return null;
 	}
 
+	private static bool CanSwitchPose(USkeletalMeshComponent? fromComp, USkeletalMeshComponent? toComp, string stage)
+	{
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		USkeletalMesh val = ((fromComp != null) ? ((USkinnedMeshComponent)fromComp).SkeletalMesh : null);
+		USkeletalMesh val2 = ((toComp != null) ? ((USkinnedMeshComponent)toComp).SkeletalMesh : null);
+		if (fromComp == null || toComp == null || val == null || val2 == null)
+		{
+			return false;
+		}
+		if (val == val2)
+		{
+			return true;
+		}
+		if (((UnrealUObject)val).GetFName() == ((UnrealUObject)val2).GetFName())
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("Stage", stage);
+			buffer[1] = ("FromMesh", val);
+			buffer[2] = ("ToMesh", val2);
+			instance.Warn((ELogModule)115, (ELogAuthor)75, "[SwitchPose] 替身与实机mesh同名但非同一资产，跳过动作混合", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		USkeleton skeleton = val.Skeleton;
+		if (skeleton != null && skeleton == val2.Skeleton)
+		{
+			return true;
+		}
+		int numBones = ((USkinnedMeshComponent)toComp).GetNumBones();
+		int num = 0;
+		FName val3 = FNameUtil.NONE;
+		for (int i = 0; i < numBones; i++)
+		{
+			FName boneName = ((USkinnedMeshComponent)toComp).GetBoneName(i);
+			if (((USkinnedMeshComponent)fromComp).GetBoneIndex(boneName) < 0)
+			{
+				if (num == 0)
+				{
+					val3 = boneName;
+				}
+				num++;
+			}
+		}
+		if (numBones > 0 && num == 0)
+		{
+			return true;
+		}
+		Log instance2 = Log.Instance;
+		_003C_003Ey__InlineArray8<(string, object)> buffer2 = default;
+		buffer2[0] = ("Stage", stage);
+		buffer2[1] = ("FromMesh", val);
+		buffer2[2] = ("ToMesh", val2);
+		buffer2[3] = ("FromSkeleton", skeleton);
+		buffer2[4] = ("ToSkeleton", val2.Skeleton);
+		buffer2[5] = ("ToBoneNum", numBones);
+		buffer2[6] = ("MissingNum", num);
+		buffer2[7] = ("FirstMissingBone", val3);
+		instance2.Warn((ELogModule)115, (ELogAuthor)75, "[SwitchPose] 替身与实机骨骼不一致，跳过动作混合", (ReadOnlySpan<(string, object)>)buffer2);
+		return false;
+	}
+
 	public void EndSwitchPose()
 	{
 		Model.WaitSwitchTargetVisible = false;
@@ -857,17 +1016,18 @@ public class ActorAssistant : SeqBaseAssistant
 			{
 				if (SequenceUtils.EndSeqSwitchPose(val2, (AActor?)(object)value))
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[NPC Blend]EndSwitchPose 结束", new ReadOnlySpan<(string, object)>(("Actor", (object)value)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[NPC Blend]EndSwitchPose 结束", new ReadOnlySpan<(string, object)>(("Actor", (object)value)));
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "[NPC Blend]结束混合派发失败", new ReadOnlySpan<(string, object)>(("Actor", (object)value)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "[NPC Blend]结束混合派发失败", new ReadOnlySpan<(string, object)>(("Actor", (object)value)));
 				}
 			}
 		}
 		PreLoadNpcMap.Clear();
 		SwitchingNpcList.Clear();
 		DeleteBindingActor();
+		ApplyCapturedSequenceMotion();
 		if (Promise != null)
 		{
 			Promise.SetResult(true);
@@ -891,20 +1051,51 @@ public class ActorAssistant : SeqBaseAssistant
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "SequenceData内缺失FinalPos，联系演出进行后处理", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "SequenceData内缺失FinalPos，联系演出进行后处理", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
 
+	private Vector GetBlendOutActorLocation(Transform finalTrans)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		Vector location = finalTrans.GetLocation();
+		TEnumAsByte<EPlotSequenceType> 类型 = Model.SequenceData.类型;
+		if (类型 != TEnumAsByte<EPlotSequenceType>.op_Implicit(EPlotSequenceType.过场) && 类型 != TEnumAsByte<EPlotSequenceType>.op_Implicit(EPlotSequenceType.其他))
+		{
+			return location;
+		}
+		TsBaseCharacter? baseCharacter = Global.BaseCharacter;
+		USkeletalMeshComponent val = ((baseCharacter != null) ? ((ACharacter)baseCharacter).Mesh : null);
+		if (val == null || !((UnrealObject)val).IsValid())
+		{
+			return location;
+		}
+		FVector relativeLocation = ((USceneComponent)val).RelativeLocation;
+		Vector val2 = Vector.Create((double)relativeLocation.X, (double)relativeLocation.Y, (double)relativeLocation.Z);
+		finalTrans.GetRotation().RotateVector(val2, val2);
+		return Vector.Create(location.X - val2.X, location.Y - val2.Y, location.Z - val2.Z);
+	}
+
 	private void HandleFinalPos(CharacterActorComponent actorComp, Transform finalTrans)
 	{
-		//IL_020a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0256: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0267: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
@@ -948,28 +1139,29 @@ public class ActorAssistant : SeqBaseAssistant
 						TargetSpeed = (IVector?)(object)val
 					};
 					TeleportController.Instance.TeleportPlayerInVehicle(param);
-					goto IL_021b;
+					goto IL_021c;
 				}
 			}
 		}
-		if (!actorComp.FixBornLocation("Sequence最终位置同步", showLog: true, finalTrans.GetLocation()) && Model.SequenceData.bIsForceFinalTrans)
+		Vector blendOutActorLocation = GetBlendOutActorLocation(finalTrans);
+		if (!actorComp.FixBornLocation("Sequence最终位置同步", showLog: true, blendOutActorLocation) && Model.SequenceData.bIsForceFinalTrans)
 		{
-			actorComp.SetActorLocation(finalTrans.GetLocation().ToUeVector(false), "Sequence最终位置同步", sweep: false);
+			actorComp.SetActorLocation(blendOutActorLocation.ToUeVector(false), "Sequence最终位置同步", sweep: false);
 		}
 		actorComp.SetActorRotation(finalTrans.GetRotation().Rotator((Rotator)null).ToUeRotator(), "Sequence最终位置同步", sweep: false);
-		goto IL_021b;
-		IL_021b:
+		goto IL_021c;
+		IL_021c:
 		actorComp.ClearInput();
 		FlowController.Instance.RequestPosition((IVector)(object)finalTrans.GetLocation(), (IRotator)(object)finalTrans.GetRotation().Rotator((Rotator)null));
 		foreach (FName item2 in Model.NpcGroupPerform)
 		{
 			if (!SequenceModel.Instance.NpcRelationMap.TryGetValue(item2, out NpcRelation value2))
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Relation获取失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Relation获取失败", default(ReadOnlySpan<(string, object)>));
 			}
 			else if (value2 == null)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Relation获取失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Relation获取失败", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -980,7 +1172,8 @@ public class ActorAssistant : SeqBaseAssistant
 
 	public override void End()
 	{
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		ClearCapturedSequenceMotion();
 		if (WaitBindingEntityTask != null)
 		{
 			WaitBindingEntityTask.Cancel();
@@ -1012,7 +1205,7 @@ public class ActorAssistant : SeqBaseAssistant
 		Model.StartTransformBlendCallback = null;
 		if (PlotBlendController.Instance.HasUnexecutedBlendInfo)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "ActorAssistant.End: 执行未执行的Blend信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "ActorAssistant.End: 执行未执行的Blend信息", default(ReadOnlySpan<(string, object)>));
 			PlotBlendController instance = PlotBlendController.Instance;
 			SequenceModel instance2 = SequenceModel.Instance;
 			object sourceId;
@@ -1201,7 +1394,7 @@ public class ActorAssistant : SeqBaseAssistant
 				Log instance = Log.Instance;
 				UClassStackOnlyPtr val8 = val6.Get();
 				(string, object) reference = ("Class", val8.ToUClass());
-				instance.Warn((ELogModule)112, (ELogAuthor)27, "Seq绑定蓝图生成Actor失败", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Warn((ELogModule)115, (ELogAuthor)27, "Seq绑定蓝图生成Actor失败", new ReadOnlySpan<(string, object)>(in reference));
 				continue;
 			}
 			AActor val9 = val7;
@@ -1302,6 +1495,11 @@ public class ActorAssistant : SeqBaseAssistant
 				Model.HidePlayerEntityHandle = getCurrentEntity;
 				((Entity)worldEntity).DisableByKey((EEntityDisableKey)7, true);
 				PlotController.Instance.HideSummonedEntity();
+				if (!FollowingPlayerChangeWhileHide)
+				{
+					FollowingPlayerChangeWhileHide = true;
+					EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnBeforeChangeRole, OnBeforeChangeRoleWhileHide);
+				}
 			}
 			if (SequenceModel.Instance.PlotBindingVehicle?.Entity != null)
 			{
@@ -1318,10 +1516,50 @@ public class ActorAssistant : SeqBaseAssistant
 			}
 			Model.HidePlayerEntityHandle = null;
 		}
+		foreach (EntityHandle extraHidePlayerEntityHandle in Model.ExtraHidePlayerEntityHandles)
+		{
+			WorldEntity? entity2 = extraHidePlayerEntityHandle.Entity;
+			if (entity2 != null)
+			{
+				((Entity)entity2).EnableByKey((EEntityDisableKey)7, true);
+			}
+		}
+		Model.ExtraHidePlayerEntityHandles.Clear();
+		if (FollowingPlayerChangeWhileHide)
+		{
+			FollowingPlayerChangeWhileHide = false;
+			EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnBeforeChangeRole, OnBeforeChangeRoleWhileHide);
+		}
 		if (SequenceModel.Instance.PlotBindingVehicle?.Entity != null)
 		{
 			CreatureController.Instance.SetEntityEnable((Entity?)(object)SequenceModel.Instance.PlotBindingVehicle.Entity, enable: true, "Plot enable vehicle");
 			SequenceModel.Instance.PlotBindingVehicle = null;
+		}
+	}
+
+	private void OnBeforeChangeRoleWhileHide(EntityHandle newEntity, EntityHandle? lastEntity)
+	{
+		if (Model.HidePlayerEntityHandle == null || newEntity.Id == Model.HidePlayerEntityHandle.Id)
+		{
+			return;
+		}
+		foreach (EntityHandle extraHidePlayerEntityHandle in Model.ExtraHidePlayerEntityHandles)
+		{
+			if (extraHidePlayerEntityHandle.Id == newEntity.Id)
+			{
+				return;
+			}
+		}
+		WorldEntity entity = newEntity.Entity;
+		if (entity != null)
+		{
+			((Entity)entity).DisableByKey((EEntityDisableKey)7, true);
+			Model.ExtraHidePlayerEntityHandles.Add(newEntity);
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("entityId", newEntity.Id);
+			buffer[1] = ("lastEntityId", lastEntity?.Id ?? (-1));
+			instance.Info((ELogModule)115, (ELogAuthor)75, "[剧情隐藏实机] 换人后补隐藏新主控", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -1373,7 +1611,7 @@ public class ActorAssistant : SeqBaseAssistant
 		{
 			if (waitResult == false)
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "有需要绑定的实体，但实体创建失败了", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "有需要绑定的实体，但实体创建失败了", default(ReadOnlySpan<(string, object)>));
 			}
 			WaitBindingEntityTask = null;
 			callback?.Invoke(tagAllEntityMap);
@@ -1429,8 +1667,8 @@ public class ActorAssistant : SeqBaseAssistant
 	{
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
 		foreach (KeyValuePair<FName, EntityHandle> item in Model.BindingEntityMap)
 		{
 			FName key = item.Key;
@@ -1439,6 +1677,7 @@ public class ActorAssistant : SeqBaseAssistant
 			{
 				continue;
 			}
+			NpcSequencePerformController.Instance.ForceExitByEntity((Entity?)(object)value.Entity, "ActorAssistant.ControlBindingEntity");
 			SequenceEntityInfo sequenceEntityInfo = new SequenceEntityInfo(-1, -1, (EMovementMode)0);
 			Model.ControlEntityMap[value.Id] = sequenceEntityInfo;
 			CharacterSkillComponent component = ((Entity)value.Entity).GetComponent<CharacterSkillComponent>();
@@ -1511,14 +1750,15 @@ public class ActorAssistant : SeqBaseAssistant
 	{
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
 		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
 		ControllingEntity = false;
 		if (Model.BindingEntityMap == null || Model.BindingEntityMap.Count == 0)
 		{
@@ -1565,6 +1805,15 @@ public class ActorAssistant : SeqBaseAssistant
 						{
 							linkedAnimGraphInstanceByTag.StopSlotAnimation(0.2f, SequenceDefine.ABP_Seq_Slot_Name);
 						}
+						else
+						{
+							UAnimInstance animInstance = val.GetAnimInstance();
+							if (animInstance != null)
+							{
+								animInstance.Montage_Resume((UAnimMontage)null);
+								animInstance.StopSlotAnimation(0.2f, SequenceDefine.ABP_Seq_Slot_Name);
+							}
+						}
 					}
 				}
 			}
@@ -1602,14 +1851,14 @@ public class ActorAssistant : SeqBaseAssistant
 				val3.Location = component.ActorLocationProxy.ToProtocolVector();
 				val3.Rotation = component.ActorRotationProxy.ToProtocolRotator();
 				val2.MoveInfos.Add(val3);
-				Net.Instance.Send((EPushMessageId)23337, (IMessage)(object)val2);
+				Net.Instance.Send((EPushMessageId)27962, (IMessage)(object)val2);
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray4<(string, object)> buffer = default;
 				buffer[0] = ("实体ID", val3.EntityId);
 				buffer[1] = ("X", val3.Location.X);
 				buffer[2] = ("Y", val3.Location.Y);
 				buffer[3] = ("Z", val3.Location.Z);
-				instance.Info((ELogModule)95, (ELogAuthor)43, "向服务器同步NPC位置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)97, (ELogAuthor)43, "向服务器同步NPC位置", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			BaseMoveComponent component5 = ((Entity)value.Entity).GetComponent<BaseMoveComponent>();
 			if (component5 != null && ((EntityComponent)component5).Valid && value2 != null && value2.MoveCompDisableHandle != -1)
@@ -1667,7 +1916,7 @@ public class ActorAssistant : SeqBaseAssistant
 				TSoftObjectPtr<USkeletalMesh> seqMeshRef = SequenceUtils.GetSeqMeshRef(Model.SeqMainCharacter);
 				if (seqMeshRef == (TSoftObjectPtr<USkeletalMesh>)null)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "剧情加载等待-主角Mesh-未取到MeshRef", new ReadOnlySpan<(string, object)>(("Actor", (object)Model.SeqMainCharacter)));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "剧情加载等待-主角Mesh-未取到MeshRef", new ReadOnlySpan<(string, object)>(("Actor", (object)Model.SeqMainCharacter)));
 					callback?.Invoke(obj: true);
 				}
 				else
@@ -1723,7 +1972,7 @@ public class ActorAssistant : SeqBaseAssistant
 		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
 		if (CurLoadMouthIndex >= PreLoadMouthAssetName.Count)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "预加载口型资源完成", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "预加载口型资源完成", default(ReadOnlySpan<(string, object)>));
 			LoadMouthAnimPromise?.SetResult(true);
 			return;
 		}
@@ -1759,23 +2008,23 @@ public class ActorAssistant : SeqBaseAssistant
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("textKey", textKey);
 				buffer[1] = ("assetPath", assetPath);
-				instance.Warn((ELogModule)112, (ELogAuthor)39, "预加载口型资源错误：有语音没口型", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)115, (ELogAuthor)39, "预加载口型资源错误：有语音没口型", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			LoadMouthAssetInternal();
 		}));
 	}
 
-	[AsyncStateMachine(typeof(_003CBeginLoadMouthAssetPromise_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CBeginLoadMouthAssetPromise_003Ed__58))]
 	public UniTask<bool> BeginLoadMouthAssetPromise()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CBeginLoadMouthAssetPromise_003Ed__47 obj = default;
+		_003CBeginLoadMouthAssetPromise_003Ed__58 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CBeginLoadMouthAssetPromise_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CBeginLoadMouthAssetPromise_003Ed__58>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1795,14 +2044,14 @@ public class ActorAssistant : SeqBaseAssistant
 		}
 		if (!PreLoadMouthAssetMap.TryGetValue(TextKey, out UAnimSequence value))
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)39, "MouthAnim 没有口型资源", new ReadOnlySpan<(string, object)>(("TextKey", (object)TextKey)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)39, "MouthAnim 没有口型资源", new ReadOnlySpan<(string, object)>(("TextKey", (object)TextKey)));
 			return;
 		}
 		CurMouthAsset = value;
 		FindApplyMouthAnim(characterIdList);
 		if (CurDialogueUnison.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)39, "MouthAnim 没有找到口型ABP", new ReadOnlySpan<(string, object)>(("ID", (object)characterIdList)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)39, "MouthAnim 没有找到口型ABP", new ReadOnlySpan<(string, object)>(("ID", (object)characterIdList)));
 			return;
 		}
 		foreach (UAnimInstance item in CurDialogueUnison)
@@ -1903,7 +2152,7 @@ public class ActorAssistant : SeqBaseAssistant
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Tag", ((object)mouthEntityTag/*cast due to constrained. prefix*/).ToString());
 			buffer[1] = ("TalkerId", talkerId);
-			instance.Warn((ELogModule)112, (ELogAuthor)39, "MouthAnim ControlEntity 实体无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)115, (ELogAuthor)39, "MouthAnim ControlEntity 实体无效", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CharacterAnimationComponent component = ((Entity)handle.Entity).GetComponent<CharacterAnimationComponent>();
@@ -1913,7 +2162,7 @@ public class ActorAssistant : SeqBaseAssistant
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Tag", ((object)mouthEntityTag/*cast due to constrained. prefix*/).ToString());
 			buffer2[1] = ("TalkerId", talkerId);
-			instance2.Warn((ELogModule)112, (ELogAuthor)39, "MouthAnim ControlEntity 实体缺少动画组件", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)115, (ELogAuthor)39, "MouthAnim ControlEntity 实体缺少动画组件", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		UAnimInstance mainAnimInstance = component.MainAnimInstance;
@@ -1923,7 +2172,7 @@ public class ActorAssistant : SeqBaseAssistant
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("Tag", ((object)mouthEntityTag/*cast due to constrained. prefix*/).ToString());
 			buffer3[1] = ("TalkerId", talkerId);
-			instance3.Warn((ELogModule)112, (ELogAuthor)39, "MouthAnim ControlEntity 实体没有MainAnimInstance", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)115, (ELogAuthor)39, "MouthAnim ControlEntity 实体没有MainAnimInstance", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 		else if (!CurDialogueUnison.Contains(mainAnimInstance))
 		{
@@ -1963,7 +2212,7 @@ public class ActorAssistant : SeqBaseAssistant
 		{
 			FHitResult val = new FHitResult();
 			value.D_K2_SetActorLocation(SequenceModel.Instance.HidePos, false, ref val, true);
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "过场seq内不存在男女主，开始尝试隐藏", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "过场seq内不存在男女主，开始尝试隐藏", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -2016,7 +2265,7 @@ public class ActorAssistant : SeqBaseAssistant
 		ULevelSequence currentSequence = Model.GetCurrentSequence();
 		if (currentSequence == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[StartTransformBlend] 找不到当前Sequence，跳过混合", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[StartTransformBlend] 找不到当前Sequence，跳过混合", default(ReadOnlySpan<(string, object)>));
 			DebugPrintStartBlend("跳过：找不到当前Sequence", new FLinearColor(1f, 0f, 0f, 1f));
 			callback();
 			return;
@@ -2064,7 +2313,7 @@ public class ActorAssistant : SeqBaseAssistant
 		Nullable val9 = ((baseCharacter2 != null) ? new Nullable(((AActor)baseCharacter2).D_GetTransform()) : ((Nullable)null));
 		if (!val9.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)39, "[StartTransformBlend] BaseCharacter为空，跳过混合", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)39, "[StartTransformBlend] BaseCharacter为空，跳过混合", default(ReadOnlySpan<(string, object)>));
 			DebugPrintStartBlend("跳过：BaseCharacter为空", new FLinearColor(1f, 0f, 0f, 1f));
 			callback();
 			return;

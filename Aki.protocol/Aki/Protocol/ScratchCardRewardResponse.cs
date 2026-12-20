@@ -13,29 +13,29 @@ public sealed class ScratchCardRewardResponse : IMessage<ScratchCardRewardRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OpenTypeFieldNumber = 7;
+	public const int OpenTypeFieldNumber = 5;
 
 	private int openType_;
 
-	public const int OpenIndexFieldNumber = 10;
+	public const int OpenIndexFieldNumber = 7;
 
-	private static readonly Codec<int, ScratchCardRewardData> _map_openIndex_codec = new Codec<int, ScratchCardRewardData>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<ScratchCardRewardData>(18u, ScratchCardRewardData.Parser), 82u);
+	private static readonly Codec<int, ScratchCardRewardData> _map_openIndex_codec = new Codec<int, ScratchCardRewardData>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<ScratchCardRewardData>(18u, ScratchCardRewardData.Parser), 58u);
 
 	private readonly MapField<int, ScratchCardRewardData> openIndex_ = new MapField<int, ScratchCardRewardData>();
 
-	public const int ItemMapFieldNumber = 2;
+	public const int ItemMapFieldNumber = 1;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 18u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
-	public const int LeftRewardItemFieldNumber = 13;
+	public const int LeftRewardItemFieldNumber = 8;
 
-	private static readonly Codec<int, int> _map_leftRewardItem_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
+	private static readonly Codec<int, int> _map_leftRewardItem_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 66u);
 
 	private readonly MapField<int, int> leftRewardItem_ = new MapField<int, int>();
 
-	public const int ErrorFieldNumber = 12;
+	public const int ErrorFieldNumber = 14;
 
 	private ErrorCode error_;
 
@@ -204,16 +204,16 @@ public sealed class ScratchCardRewardResponse : IMessage<ScratchCardRewardRespon
 		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (OpenType != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(OpenType);
 		}
 		openIndex_.WriteTo(ref output, _map_openIndex_codec);
+		leftRewardItem_.WriteTo(ref output, _map_leftRewardItem_codec);
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)Error);
 		}
-		leftRewardItem_.WriteTo(ref output, _map_leftRewardItem_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -283,20 +283,20 @@ public sealed class ScratchCardRewardResponse : IMessage<ScratchCardRewardRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 10u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
-			case 56u:
+			case 40u:
 				OpenType = input.ReadInt32();
 				break;
-			case 82u:
+			case 58u:
 				openIndex_.AddEntriesFrom(ref input, _map_openIndex_codec);
 				break;
-			case 96u:
-				Error = (ErrorCode)input.ReadEnum();
-				break;
-			case 106u:
+			case 66u:
 				leftRewardItem_.AddEntriesFrom(ref input, _map_leftRewardItem_codec);
+				break;
+			case 112u:
+				Error = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

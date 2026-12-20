@@ -11,7 +11,7 @@ public sealed class RecallQuestNpcMoveOverResponse : IMessage<RecallQuestNpcMove
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 1;
+	public const int ErrorIdFieldNumber = 5;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class RecallQuestNpcMoveOverResponse : IMessage<RecallQuestNpcMove
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RecallQuestNpcMoveOverResponse : IMessage<RecallQuestNpcMove
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

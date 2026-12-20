@@ -13,13 +13,13 @@ public sealed class HonamiStoryBagOperateRequest : IMessage<HonamiStoryBagOperat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
-	public const int HonamiStoryBagUpdateContextFieldNumber = 7;
+	public const int HonamiStoryBagUpdateContextFieldNumber = 12;
 
-	private static readonly FieldCodec<HonamiStoryBagUpdateContext> _repeated_honamiStoryBagUpdateContext_codec = FieldCodec.ForMessage<HonamiStoryBagUpdateContext>(58u, Aki.Protocol.HonamiStoryBagUpdateContext.Parser);
+	private static readonly FieldCodec<HonamiStoryBagUpdateContext> _repeated_honamiStoryBagUpdateContext_codec = FieldCodec.ForMessage<HonamiStoryBagUpdateContext>(98u, Aki.Protocol.HonamiStoryBagUpdateContext.Parser);
 
 	private readonly RepeatedField<HonamiStoryBagUpdateContext> honamiStoryBagUpdateContext_ = new RepeatedField<HonamiStoryBagUpdateContext>();
 
@@ -144,7 +144,7 @@ public sealed class HonamiStoryBagOperateRequest : IMessage<HonamiStoryBagOperat
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActivityId);
 		}
 		honamiStoryBagUpdateContext_.WriteTo(ref output, _repeated_honamiStoryBagUpdateContext_codec);
@@ -205,10 +205,10 @@ public sealed class HonamiStoryBagOperateRequest : IMessage<HonamiStoryBagOperat
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 16u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 58u:
+			case 98u:
 				honamiStoryBagUpdateContext_.AddEntriesFrom(ref input, _repeated_honamiStoryBagUpdateContext_codec);
 				break;
 			}

@@ -10,6 +10,8 @@ public abstract class RouletteInputBase
 
 	protected bool NeedEmptyChoose = true;
 
+	protected ERouletteType RouletteType;
+
 	public ERouletteViewType RouletteViewType = ERouletteViewType.Main;
 
 	public Vector2D? BeginPos;
@@ -18,10 +20,23 @@ public abstract class RouletteInputBase
 
 	private Action? OnEndInputEvent;
 
-	public RouletteInputBase(Vector2D? pos = null, ERouletteViewType? rouletteViewType = null, int? touchId = null, float? limit = null)
+	public abstract EInputControllerMainType ControllerType { get; }
+
+	protected RouletteInputBase(ERouletteType rouletteType, Vector2D? pos = null, ERouletteViewType? rouletteViewType = null, int? touchId = null, float? limit = null)
 	{
+		RouletteType = rouletteType;
 		BeginPos = pos;
 		RouletteViewType = rouletteViewType ?? ERouletteViewType.Main;
+	}
+
+	public (int, int) SetRouletteType(ERouletteType rouletteType)
+	{
+		RouletteType = rouletteType;
+		if (AreaIndex != 0)
+		{
+			AreaIndex = AngleCalculator.AngleToAreaIndex(rouletteType, Angle);
+		}
+		return (AreaIndex, Angle);
 	}
 
 	public void ActivateInput(bool isOn)

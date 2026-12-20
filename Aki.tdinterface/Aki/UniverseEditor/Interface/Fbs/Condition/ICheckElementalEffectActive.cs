@@ -34,11 +34,6 @@ public struct ICheckElementalEffectActive : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckElementalEffectActive GetRootAsICheckElementalEffectActive(ByteBuffer _bb)
 	{
 		return GetRootAsICheckElementalEffectActive(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckElementalEffectActive : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckElementalEffectActive> CreateICheckElementalEffectActive(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, bool IsActive = false)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddIsActive(builder, IsActive);
-		AddType(builder, Type);
-		return EndICheckElementalEffectActive(builder);
-	}
-
-	public static void StartICheckElementalEffectActive(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddIsActive(FlatBufferBuilder builder, bool isActive)
-	{
-		builder.AddBool(1, isActive, false);
-	}
-
-	public static Offset<ICheckElementalEffectActive> EndICheckElementalEffectActive(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckElementalEffectActive>(builder.EndTable());
-	}
-
-	public ICheckElementalEffectActiveT UnPack()
-	{
-		ICheckElementalEffectActiveT checkElementalEffectActiveT = new ICheckElementalEffectActiveT();
-		UnPackTo(checkElementalEffectActiveT);
-		return checkElementalEffectActiveT;
-	}
-
-	public void UnPackTo(ICheckElementalEffectActiveT _o)
-	{
-		_o.Type = Type;
-		_o.IsActive = IsActive;
-	}
-
-	public static Offset<ICheckElementalEffectActive> Pack(FlatBufferBuilder builder, ICheckElementalEffectActiveT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckElementalEffectActive(builder, _o.Type, _o.IsActive);
 	}
 }

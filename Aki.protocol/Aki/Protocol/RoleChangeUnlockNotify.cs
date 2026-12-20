@@ -13,13 +13,13 @@ public sealed class RoleChangeUnlockNotify : IMessage<RoleChangeUnlockNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockRoleIdsFieldNumber = 3;
+	public const int UnlockRoleIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_unlockRoleIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_unlockRoleIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> unlockRoleIds_ = new RepeatedField<int>();
 
-	public const int CanChangeSexTimeFieldNumber = 14;
+	public const int CanChangeSexTimeFieldNumber = 11;
 
 	private long canChangeSexTime_;
 
@@ -145,7 +145,7 @@ public sealed class RoleChangeUnlockNotify : IMessage<RoleChangeUnlockNotify>, I
 		unlockRoleIds_.WriteTo(ref output, _repeated_unlockRoleIds_codec);
 		if (CanChangeSexTime != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(CanChangeSexTime);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class RoleChangeUnlockNotify : IMessage<RoleChangeUnlockNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
+			case 56u:
+			case 58u:
 				unlockRoleIds_.AddEntriesFrom(ref input, _repeated_unlockRoleIds_codec);
 				break;
-			case 112u:
+			case 88u:
 				CanChangeSexTime = input.ReadInt64();
 				break;
 			}

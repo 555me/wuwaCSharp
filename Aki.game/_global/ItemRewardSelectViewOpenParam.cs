@@ -8,5 +8,7 @@ public class ItemRewardSelectViewOpenParam
 
 	public int AccumulateSourceId;
 
+	public bool IsPreview;
+
 	public Action<int, int>? OnSelectItemCallBack;
 }

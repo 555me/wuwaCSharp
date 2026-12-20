@@ -47,11 +47,6 @@ public struct ICheckNodeStatus : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckNodeStatus GetRootAsICheckNodeStatus(ByteBuffer _bb)
 	{
 		return GetRootAsICheckNodeStatus(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckNodeStatus : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckNodeStatus> CreateICheckNodeStatus(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int NodeId = 0, ENodeStatusType Status = ENodeStatusType.NotActive)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNodeId(builder, NodeId);
-		AddStatus(builder, Status);
-		AddType(builder, Type);
-		return EndICheckNodeStatus(builder);
-	}
-
-	public static void StartICheckNodeStatus(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddNodeId(FlatBufferBuilder builder, int nodeId)
-	{
-		builder.AddInt(1, nodeId, 0);
-	}
-
-	public static void AddStatus(FlatBufferBuilder builder, ENodeStatusType status)
-	{
-		builder.AddByte(2, (byte)status, (byte)0);
-	}
-
-	public static Offset<ICheckNodeStatus> EndICheckNodeStatus(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckNodeStatus>(builder.EndTable());
-	}
-
-	public ICheckNodeStatusT UnPack()
-	{
-		ICheckNodeStatusT checkNodeStatusT = new ICheckNodeStatusT();
-		UnPackTo(checkNodeStatusT);
-		return checkNodeStatusT;
-	}
-
-	public void UnPackTo(ICheckNodeStatusT _o)
-	{
-		_o.Type = Type;
-		_o.NodeId = NodeId;
-		_o.Status = Status;
-	}
-
-	public static Offset<ICheckNodeStatus> Pack(FlatBufferBuilder builder, ICheckNodeStatusT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckNodeStatus(builder, _o.Type, _o.NodeId, _o.Status);
 	}
 }

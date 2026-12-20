@@ -105,7 +105,7 @@ public class FeiXueGoBtnItem : UiPanelBase
 			defaultInterpolatedStringHandler.AppendFormatted(value.Id);
 			defaultInterpolatedStringHandler.AppendLiteral("，时间戳");
 			defaultInterpolatedStringHandler.AppendFormatted(Data.UnlockTime);
-			instance.Error((ELogModule)199, (ELogAuthor)44, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+			instance.Error((ELogModule)202, (ELogAuthor)44, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 			TryDisableRefreshTimer();
 		}
 		else

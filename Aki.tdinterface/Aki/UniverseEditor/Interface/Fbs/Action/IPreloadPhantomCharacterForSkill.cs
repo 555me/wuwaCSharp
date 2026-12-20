@@ -34,11 +34,6 @@ public struct IPreloadPhantomCharacterForSkill : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPreloadPhantomCharacterForSkill GetRootAsIPreloadPhantomCharacterForSkill(ByteBuffer _bb)
 	{
 		return GetRootAsIPreloadPhantomCharacterForSkill(_bb, default);
@@ -60,60 +55,5 @@ public struct IPreloadPhantomCharacterForSkill : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPreloadPhantomCharacterForSkill> CreateIPreloadPhantomCharacterForSkill(FlatBufferBuilder builder, EPreloadObjectType Type = EPreloadObjectType.PreloadTrialCharacterForSkill, int Id = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddId(builder, Id);
-		AddType(builder, Type);
-		return EndIPreloadPhantomCharacterForSkill(builder);
-	}
-
-	public static void StartIPreloadPhantomCharacterForSkill(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPreloadObjectType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static Offset<IPreloadPhantomCharacterForSkill> EndIPreloadPhantomCharacterForSkill(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPreloadPhantomCharacterForSkill>(builder.EndTable());
-	}
-
-	public IPreloadPhantomCharacterForSkillT UnPack()
-	{
-		IPreloadPhantomCharacterForSkillT preloadPhantomCharacterForSkillT = new IPreloadPhantomCharacterForSkillT();
-		UnPackTo(preloadPhantomCharacterForSkillT);
-		return preloadPhantomCharacterForSkillT;
-	}
-
-	public void UnPackTo(IPreloadPhantomCharacterForSkillT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-	}
-
-	public static Offset<IPreloadPhantomCharacterForSkill> Pack(FlatBufferBuilder builder, IPreloadPhantomCharacterForSkillT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPreloadPhantomCharacterForSkill(builder, _o.Type, _o.Id);
 	}
 }

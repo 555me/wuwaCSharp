@@ -23,7 +23,7 @@ public class LevelFlowDeadEyeMode : LevelFlowActionBase
 		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 		if (Params == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "执行行为LevelFlowDeadEyeMode失败，参数错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "执行行为LevelFlowDeadEyeMode失败，参数错误", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 		}
 		else

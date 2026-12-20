@@ -48,7 +48,7 @@ public static class PhotoSelfieTeamHelper
 		{
 			if (TryWaitLanding())
 			{
-				Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "自拍切主角:换人后延迟挂上空中Tag,继续等落地", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "自拍切主角:换人后延迟挂上空中Tag,继续等落地", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -103,7 +103,7 @@ public static class PhotoSelfieTeamHelper
 			}
 			if (reason != null)
 			{
-				Log.Instance.Info((ELogModule)228, (ELogAuthor)72, reason, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)231, (ELogAuthor)72, reason, default(ReadOnlySpan<(string, object)>));
 			}
 			WorldEntity? entity = EntityHandle.Entity;
 			BaseTagComponent baseTagComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseTagComponent>() : null);
@@ -111,10 +111,10 @@ public static class PhotoSelfieTeamHelper
 			{
 				if (baseTagComponent.HasTag(GameplayTagDefine.EGameplayTagId["行为状态.动作状态.悬浮.近地"]))
 				{
-					Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "自拍切主角:解除标记时悬浮近地,忽略空中Tag", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "自拍切主角:解除标记时悬浮近地,忽略空中Tag", default(ReadOnlySpan<(string, object)>));
 					return;
 				}
-				Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "自拍切主角:解除标记时仍在空中,补触发未落地处理", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "自拍切主角:解除标记时仍在空中,补触发未落地处理", default(ReadOnlySpan<(string, object)>));
 				PhotographController.Instance.OnSelfPortraitSettleTimeout();
 			}
 		}
@@ -187,7 +187,7 @@ public static class PhotoSelfieTeamHelper
 			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
 			if (!IsFinished)
 			{
-				Log.Instance.Warn((ELogModule)228, (ELogAuthor)72, "自拍切主角:等待换人超时", new ReadOnlySpan<(string, object)>(("State", (object)State)));
+				Log.Instance.Warn((ELogModule)231, (ELogAuthor)72, "自拍切主角:等待换人超时", new ReadOnlySpan<(string, object)>(("State", (object)State)));
 				PhotographController.Instance.UnmarkSelfPortraitSwitching();
 				FinishWait(success: false);
 			}
@@ -240,7 +240,7 @@ public static class PhotoSelfieTeamHelper
 					}
 					goto IL_00ce;
 				}
-				Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "自拍切主角:当前已是主角,跳过切换请求", new ReadOnlySpan<(string, object)>(("CurrentRoleId", (object)currentRoleId.Value)));
+				Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "自拍切主角:当前已是主角,跳过切换请求", new ReadOnlySpan<(string, object)>(("CurrentRoleId", (object)currentRoleId.Value)));
 				PhotographController.Instance.SetSelfPortraitSwitchedRole(switched: false);
 				result = true;
 				goto end_IL_0007;
@@ -314,7 +314,7 @@ public static class PhotoSelfieTeamHelper
 				}
 				if (!PhotographController.Instance.GetSelfPortraitSwitchedRole())
 				{
-					Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "自拍切主角:进入时未切人,跳过退出请求", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "自拍切主角:进入时未切人,跳过退出请求", default(ReadOnlySpan<(string, object)>));
 					result = true;
 				}
 				else
@@ -332,7 +332,7 @@ public static class PhotoSelfieTeamHelper
 						}
 						goto IL_00ed;
 					}
-					Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "自拍切主角:已不在自拍编队,跳过退出请求", new ReadOnlySpan<(string, object)>(("CurrentGroupType", (object)currentGroupType)));
+					Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "自拍切主角:已不在自拍编队,跳过退出请求", new ReadOnlySpan<(string, object)>(("CurrentGroupType", (object)currentGroupType)));
 					PhotographController.Instance.SetSelfPortraitSwitchedRole(switched: false);
 					result = true;
 				}
@@ -408,13 +408,13 @@ public static class PhotoSelfieTeamHelper
 				Awaiter<bool> val3;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)228, (ELogAuthor)72, "自拍切主角:发送状态请求", new ReadOnlySpan<(string, object)>(("State", (object)state)));
+					Log.Instance.Info((ELogModule)231, (ELogAuthor)72, "自拍切主角:发送状态请求", new ReadOnlySpan<(string, object)>(("State", (object)state)));
 					ChangeRoleWaiter waiter = new ChangeRoleWaiter(state);
 					UniTask<bool> val = waiter.StartWait();
 					SelfPortraitStateRequest val2 = SelfPortraitStateRequest.Create();
 					val2.State = state;
 					PhotographController.Instance.MarkSelfPortraitSwitching();
-					Net.Instance.Call((ERequestMessageId)17018, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)29577, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown

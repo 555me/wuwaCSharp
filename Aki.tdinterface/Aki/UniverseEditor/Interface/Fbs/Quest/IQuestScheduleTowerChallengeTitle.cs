@@ -21,11 +21,6 @@ public struct IQuestScheduleTowerChallengeTitle : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestScheduleTowerChallengeTitle GetRootAsIQuestScheduleTowerChallengeTitle(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestScheduleTowerChallengeTitle(_bb, default);
@@ -47,53 +42,5 @@ public struct IQuestScheduleTowerChallengeTitle : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestScheduleTowerChallengeTitle> CreateIQuestScheduleTowerChallengeTitle(FlatBufferBuilder builder, EQuestScheduleType Type = EQuestScheduleType.None)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIQuestScheduleTowerChallengeTitle(builder);
-	}
-
-	public static void StartIQuestScheduleTowerChallengeTitle(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EQuestScheduleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IQuestScheduleTowerChallengeTitle> EndIQuestScheduleTowerChallengeTitle(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestScheduleTowerChallengeTitle>(builder.EndTable());
-	}
-
-	public IQuestScheduleTowerChallengeTitleT UnPack()
-	{
-		IQuestScheduleTowerChallengeTitleT questScheduleTowerChallengeTitleT = new IQuestScheduleTowerChallengeTitleT();
-		UnPackTo(questScheduleTowerChallengeTitleT);
-		return questScheduleTowerChallengeTitleT;
-	}
-
-	public void UnPackTo(IQuestScheduleTowerChallengeTitleT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IQuestScheduleTowerChallengeTitle> Pack(FlatBufferBuilder builder, IQuestScheduleTowerChallengeTitleT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestScheduleTowerChallengeTitle(builder, _o.Type);
 	}
 }

@@ -39,7 +39,7 @@ public class ResourceManagerModel : ModelBase
 		IReadOnlyList<MapBlockInfo> configList = ConfigMapBlockInfoAll.GetConfigList(false);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)71, "找不到地块配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)71, "找不到地块配置", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		foreach (MapBlockInfo item in configList)
@@ -50,7 +50,7 @@ public class ResourceManagerModel : ModelBase
 		IReadOnlyList<QuestRefMapBlockConfig> configList2 = ConfigQuestRefMapBlockConfigAll.GetConfigList(false);
 		if (configList2 == null)
 		{
-			Log.Instance.Error((ELogModule)105, (ELogAuthor)71, "找不到任务地块引用配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)107, (ELogAuthor)71, "找不到任务地块引用配置", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		foreach (QuestRefMapBlockConfig item2 in configList2)
@@ -67,7 +67,7 @@ public class ResourceManagerModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("quests", quests);
 		buffer[1] = ("sceneInfos", sceneInfos);
-		instance.Info((ELogModule)105, (ELogAuthor)71, "填充登录资源信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)107, (ELogAuthor)71, "填充登录资源信息", (ReadOnlySpan<(string, object)>)buffer);
 		LoginQuestsInternal.Clear();
 		foreach (int item in quests)
 		{
@@ -79,7 +79,7 @@ public class ResourceManagerModel : ModelBase
 
 	public void SetBlockDownloadState(int blockId, bool state)
 	{
-		Log.Instance.Info((ELogModule)105, (ELogAuthor)71, $"设置地块下载状态: {blockId} => {state}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)107, (ELogAuthor)71, $"设置地块下载状态: {blockId} => {state}", default(ReadOnlySpan<(string, object)>));
 		BlockDownloadState[blockId] = state;
 	}
 
@@ -87,7 +87,7 @@ public class ResourceManagerModel : ModelBase
 	{
 		if (!BlockDownloadState.TryGetValue(blockId, out var value))
 		{
-			Log.Instance.Warn((ELogModule)105, (ELogAuthor)71, $"未知或未分包的地块ID: {blockId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)107, (ELogAuthor)71, $"未知或未分包的地块ID: {blockId}", default(ReadOnlySpan<(string, object)>));
 			return true;
 		}
 		return value;

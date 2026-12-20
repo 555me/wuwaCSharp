@@ -21,5 +21,6 @@ public enum EItemFoundationMatchType : byte
 	OilPaintingFoundation,
 	StainedGlassFoundation,
 	PullStatueFoundation,
-	RadioFoundation
+	RadioFoundation,
+	MascotFoundation
 }

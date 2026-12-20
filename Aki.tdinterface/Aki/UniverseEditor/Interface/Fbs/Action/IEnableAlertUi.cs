@@ -47,11 +47,6 @@ public struct IEnableAlertUi : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnableAlertUi GetRootAsIEnableAlertUi(ByteBuffer _bb)
 	{
 		return GetRootAsIEnableAlertUi(_bb, default);
@@ -73,67 +68,5 @@ public struct IEnableAlertUi : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnableAlertUi> CreateIEnableAlertUi(FlatBufferBuilder builder, EAlertSystemOption Type = EAlertSystemOption.EnableAlertArea, int AreaId = 0, bool IsEnable = false)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddAreaId(builder, AreaId);
-		AddIsEnable(builder, IsEnable);
-		AddType(builder, Type);
-		return EndIEnableAlertUi(builder);
-	}
-
-	public static void StartIEnableAlertUi(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAlertSystemOption type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddAreaId(FlatBufferBuilder builder, int areaId)
-	{
-		builder.AddInt(1, areaId, 0);
-	}
-
-	public static void AddIsEnable(FlatBufferBuilder builder, bool isEnable)
-	{
-		builder.AddBool(2, isEnable, false);
-	}
-
-	public static Offset<IEnableAlertUi> EndIEnableAlertUi(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnableAlertUi>(builder.EndTable());
-	}
-
-	public IEnableAlertUiT UnPack()
-	{
-		IEnableAlertUiT enableAlertUiT = new IEnableAlertUiT();
-		UnPackTo(enableAlertUiT);
-		return enableAlertUiT;
-	}
-
-	public void UnPackTo(IEnableAlertUiT _o)
-	{
-		_o.Type = Type;
-		_o.AreaId = AreaId;
-		_o.IsEnable = IsEnable;
-	}
-
-	public static Offset<IEnableAlertUi> Pack(FlatBufferBuilder builder, IEnableAlertUiT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEnableAlertUi(builder, _o.Type, _o.AreaId, _o.IsEnable);
 	}
 }

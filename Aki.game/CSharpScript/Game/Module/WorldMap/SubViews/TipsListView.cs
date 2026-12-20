@@ -33,6 +33,7 @@ public class TipsListView
 		InstanceDungeonCostTip instanceDungeonCostTip = InstanceCostTipView.GetLayoutItemByKey(key) as InstanceDungeonCostTip;
 		instanceDungeonCostTip.SetStarVisible(visible: false);
 		instanceDungeonCostTip.SetIconVisible(visible: false);
+		instanceDungeonCostTip.SetLeftIconActive(active: false);
 		instanceDungeonCostTip.SetLeftText("");
 		instanceDungeonCostTip.SetRightText("");
 		return instanceDungeonCostTip;

@@ -13,9 +13,9 @@ public sealed class MailDeleteResponse : IMessage<MailDeleteResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SuccessIdsFieldNumber = 11;
+	public const int SuccessIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<string> _repeated_successIds_codec = FieldCodec.ForString(90u);
+	private static readonly FieldCodec<string> _repeated_successIds_codec = FieldCodec.ForString(122u);
 
 	private readonly RepeatedField<string> successIds_ = new RepeatedField<string>();
 
@@ -208,7 +208,7 @@ public sealed class MailDeleteResponse : IMessage<MailDeleteResponse>, IMessage,
 			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 122u:
 				successIds_.AddEntriesFrom(ref input, _repeated_successIds_codec);
 				break;
 			}

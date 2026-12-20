@@ -280,7 +280,7 @@ public class PinballRoleSpineItem : UiPanelBase
 				}
 				if (roleId <= 0)
 				{
-					Log.Instance.Error((ELogModule)327, (ELogAuthor)44, "[PinballRoleSpineItem]  角色id无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)330, (ELogAuthor)44, "[PinballRoleSpineItem]  角色id无效", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -291,7 +291,7 @@ public class PinballRoleSpineItem : UiPanelBase
 						pinballRoleSpineItem.RoleSpineAnim = spineAnim;
 						goto IL_008a;
 					}
-					Log.Instance.Error((ELogModule)327, (ELogAuthor)44, "[PinballRoleSpineItem]  正在加载角色资源，无法刷新", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)330, (ELogAuthor)44, "[PinballRoleSpineItem]  正在加载角色资源，无法刷新", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_008a:

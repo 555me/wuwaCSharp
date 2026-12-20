@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -15,7 +14,7 @@ public struct RoleSkin : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? UiCameraSettingOverridesCache;
+	private Dictionary<string, string>? UiCameraSettingOverridesCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -435,33 +434,33 @@ public struct RoleSkin : IFlatbufferObject
 		}
 	}
 
-	public string RoleStand
+	public int CardOffsetOnMechaHudLength
 	{
 		get
 		{
 			int num = __p.__offset(68);
 			if (num == 0)
 			{
-				return null;
+				return 0;
 			}
-			return __p.__string(num + __p.bb_pos);
+			return __p.__vector_len(num);
 		}
 	}
 
-	public string SuitWeaponSkinColor
+	public int CardScaleOnMechaHudLength
 	{
 		get
 		{
 			int num = __p.__offset(70);
 			if (num == 0)
 			{
-				return null;
+				return 0;
 			}
-			return __p.__string(num + __p.bb_pos);
+			return __p.__vector_len(num);
 		}
 	}
 
-	public string RoleObtainColor1
+	public string RoleStand
 	{
 		get
 		{
@@ -474,7 +473,7 @@ public struct RoleSkin : IFlatbufferObject
 		}
 	}
 
-	public string RoleObtainColor2
+	public string SuitWeaponSkinColor
 	{
 		get
 		{
@@ -487,7 +486,7 @@ public struct RoleSkin : IFlatbufferObject
 		}
 	}
 
-	public string RolePortrait
+	public string RoleObtainColor1
 	{
 		get
 		{
@@ -500,11 +499,37 @@ public struct RoleSkin : IFlatbufferObject
 		}
 	}
 
-	public int MeshId
+	public string RoleObtainColor2
 	{
 		get
 		{
 			int num = __p.__offset(78);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public string RolePortrait
+	{
+		get
+		{
+			int num = __p.__offset(80);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public int MeshId
+	{
+		get
+		{
+			int num = __p.__offset(82);
 			if (num == 0)
 			{
 				return 0;
@@ -517,7 +542,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(80);
+			int num = __p.__offset(84);
 			if (num == 0)
 			{
 				return 0;
@@ -530,7 +555,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(82);
+			int num = __p.__offset(86);
 			if (num == 0)
 			{
 				return null;
@@ -543,7 +568,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(84);
+			int num = __p.__offset(88);
 			if (num == 0)
 			{
 				return null;
@@ -556,7 +581,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(86);
+			int num = __p.__offset(90);
 			if (num == 0)
 			{
 				return null;
@@ -569,7 +594,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(88);
+			int num = __p.__offset(92);
 			if (num == 0)
 			{
 				return null;
@@ -582,7 +607,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(90);
+			int num = __p.__offset(94);
 			if (num == 0)
 			{
 				return null;
@@ -595,7 +620,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(92);
+			int num = __p.__offset(96);
 			if (num == 0)
 			{
 				return null;
@@ -608,7 +633,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(94);
+			int num = __p.__offset(98);
 			if (num == 0)
 			{
 				return null;
@@ -621,7 +646,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(96);
+			int num = __p.__offset(100);
 			if (num == 0)
 			{
 				return null;
@@ -634,7 +659,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(98);
+			int num = __p.__offset(102);
 			if (num == 0)
 			{
 				return null;
@@ -647,7 +672,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(100);
+			int num = __p.__offset(104);
 			if (num == 0)
 			{
 				return null;
@@ -660,7 +685,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(102);
+			int num = __p.__offset(106);
 			if (num == 0)
 			{
 				return null;
@@ -673,7 +698,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(104);
+			int num = __p.__offset(108);
 			if (num == 0)
 			{
 				return null;
@@ -686,7 +711,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(106);
+			int num = __p.__offset(110);
 			if (num == 0)
 			{
 				return 0;
@@ -699,7 +724,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(108);
+			int num = __p.__offset(112);
 			if (num == 0)
 			{
 				return null;
@@ -712,7 +737,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(110);
+			int num = __p.__offset(114);
 			if (num == 0)
 			{
 				return null;
@@ -725,7 +750,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(112);
+			int num = __p.__offset(116);
 			if (num == 0)
 			{
 				return 0;
@@ -738,7 +763,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(114);
+			int num = __p.__offset(118);
 			if (num == 0)
 			{
 				return null;
@@ -751,7 +776,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(116);
+			int num = __p.__offset(120);
 			if (num == 0)
 			{
 				return 0;
@@ -764,7 +789,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(118);
+			int num = __p.__offset(122);
 			if (num == 0)
 			{
 				return 0;
@@ -777,7 +802,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(120);
+			int num = __p.__offset(124);
 			if (num == 0)
 			{
 				return 0;
@@ -1044,215 +1069,255 @@ public struct RoleSkin : IFlatbufferObject
 		return __p.__vector_as_array<byte>(66) ?? Array.Empty<byte>();
 	}
 
+	public float CardOffsetOnMechaHud(int j)
+	{
+		int num = __p.__offset(68);
+		if (num == 0)
+		{
+			return 0f;
+		}
+		return __p.bb.GetFloat(__p.__vector(num) + j * 4);
+	}
+
+	public Span<float> GetCardOffsetOnMechaHudBytes()
+	{
+		return __p.__vector_as_span<float>(68, 4);
+	}
+
+	public float[] GetCardOffsetOnMechaHudArray()
+	{
+		return __p.__vector_as_array<float>(68) ?? Array.Empty<float>();
+	}
+
+	public float CardScaleOnMechaHud(int j)
+	{
+		int num = __p.__offset(70);
+		if (num == 0)
+		{
+			return 0f;
+		}
+		return __p.bb.GetFloat(__p.__vector(num) + j * 4);
+	}
+
+	public Span<float> GetCardScaleOnMechaHudBytes()
+	{
+		return __p.__vector_as_span<float>(70, 4);
+	}
+
+	public float[] GetCardScaleOnMechaHudArray()
+	{
+		return __p.__vector_as_array<float>(70) ?? Array.Empty<float>();
+	}
+
 	public Span<byte> GetRoleStandBytes()
-	{
-		return __p.__vector_as_span<byte>(68, 1);
-	}
-
-	public byte[] GetRoleStandArray()
-	{
-		return __p.__vector_as_array<byte>(68) ?? Array.Empty<byte>();
-	}
-
-	public Span<byte> GetSuitWeaponSkinColorBytes()
-	{
-		return __p.__vector_as_span<byte>(70, 1);
-	}
-
-	public byte[] GetSuitWeaponSkinColorArray()
-	{
-		return __p.__vector_as_array<byte>(70) ?? Array.Empty<byte>();
-	}
-
-	public Span<byte> GetRoleObtainColor1Bytes()
 	{
 		return __p.__vector_as_span<byte>(72, 1);
 	}
 
-	public byte[] GetRoleObtainColor1Array()
+	public byte[] GetRoleStandArray()
 	{
 		return __p.__vector_as_array<byte>(72) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetRoleObtainColor2Bytes()
+	public Span<byte> GetSuitWeaponSkinColorBytes()
 	{
 		return __p.__vector_as_span<byte>(74, 1);
 	}
 
-	public byte[] GetRoleObtainColor2Array()
+	public byte[] GetSuitWeaponSkinColorArray()
 	{
 		return __p.__vector_as_array<byte>(74) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetRolePortraitBytes()
+	public Span<byte> GetRoleObtainColor1Bytes()
 	{
 		return __p.__vector_as_span<byte>(76, 1);
 	}
 
-	public byte[] GetRolePortraitArray()
+	public byte[] GetRoleObtainColor1Array()
 	{
 		return __p.__vector_as_array<byte>(76) ?? Array.Empty<byte>();
 	}
 
+	public Span<byte> GetRoleObtainColor2Bytes()
+	{
+		return __p.__vector_as_span<byte>(78, 1);
+	}
+
+	public byte[] GetRoleObtainColor2Array()
+	{
+		return __p.__vector_as_array<byte>(78) ?? Array.Empty<byte>();
+	}
+
+	public Span<byte> GetRolePortraitBytes()
+	{
+		return __p.__vector_as_span<byte>(80, 1);
+	}
+
+	public byte[] GetRolePortraitArray()
+	{
+		return __p.__vector_as_array<byte>(80) ?? Array.Empty<byte>();
+	}
+
 	public Span<byte> GetRoleBodyBytes()
-	{
-		return __p.__vector_as_span<byte>(82, 1);
-	}
-
-	public byte[] GetRoleBodyArray()
-	{
-		return __p.__vector_as_array<byte>(82) ?? Array.Empty<byte>();
-	}
-
-	public Span<byte> GetUiScenePerformanceABPBytes()
-	{
-		return __p.__vector_as_span<byte>(84, 1);
-	}
-
-	public byte[] GetUiScenePerformanceABPArray()
-	{
-		return __p.__vector_as_array<byte>(84) ?? Array.Empty<byte>();
-	}
-
-	public Span<byte> GetUiTeamABPBytes()
 	{
 		return __p.__vector_as_span<byte>(86, 1);
 	}
 
-	public byte[] GetUiTeamABPArray()
+	public byte[] GetRoleBodyArray()
 	{
 		return __p.__vector_as_array<byte>(86) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetFootStepStateBytes()
+	public Span<byte> GetUiScenePerformanceABPBytes()
 	{
 		return __p.__vector_as_span<byte>(88, 1);
 	}
 
-	public byte[] GetFootStepStateArray()
+	public byte[] GetUiScenePerformanceABPArray()
 	{
 		return __p.__vector_as_array<byte>(88) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetPayShopPreviewRoleTexturePathBytes()
+	public Span<byte> GetUiTeamABPBytes()
 	{
 		return __p.__vector_as_span<byte>(90, 1);
 	}
 
-	public byte[] GetPayShopPreviewRoleTexturePathArray()
+	public byte[] GetUiTeamABPArray()
 	{
 		return __p.__vector_as_array<byte>(90) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetPayShopPreviewRoleTextureBgPathBytes()
+	public Span<byte> GetFootStepStateBytes()
 	{
 		return __p.__vector_as_span<byte>(92, 1);
 	}
 
-	public byte[] GetPayShopPreviewRoleTextureBgPathArray()
+	public byte[] GetFootStepStateArray()
 	{
 		return __p.__vector_as_array<byte>(92) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetPayShopPreviewWeaponTexturePathBytes()
+	public Span<byte> GetPayShopPreviewRoleTexturePathBytes()
 	{
 		return __p.__vector_as_span<byte>(94, 1);
 	}
 
-	public byte[] GetPayShopPreviewWeaponTexturePathArray()
+	public byte[] GetPayShopPreviewRoleTexturePathArray()
 	{
 		return __p.__vector_as_array<byte>(94) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetPayShopPreviewBuyRoleTexturePathBytes()
+	public Span<byte> GetPayShopPreviewRoleTextureBgPathBytes()
 	{
 		return __p.__vector_as_span<byte>(96, 1);
 	}
 
-	public byte[] GetPayShopPreviewBuyRoleTexturePathArray()
+	public byte[] GetPayShopPreviewRoleTextureBgPathArray()
 	{
 		return __p.__vector_as_array<byte>(96) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetPayShopPreviewBuyRoleSuitWeaponTexturePathBytes()
+	public Span<byte> GetPayShopPreviewWeaponTexturePathBytes()
 	{
 		return __p.__vector_as_span<byte>(98, 1);
 	}
 
-	public byte[] GetPayShopPreviewBuyRoleSuitWeaponTexturePathArray()
+	public byte[] GetPayShopPreviewWeaponTexturePathArray()
 	{
 		return __p.__vector_as_array<byte>(98) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetShareTexturePathBytes()
+	public Span<byte> GetPayShopPreviewBuyRoleTexturePathBytes()
 	{
 		return __p.__vector_as_span<byte>(100, 1);
 	}
 
-	public byte[] GetShareTexturePathArray()
+	public byte[] GetPayShopPreviewBuyRoleTexturePathArray()
 	{
 		return __p.__vector_as_array<byte>(100) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetSpineSkeletonDataBytes()
+	public Span<byte> GetPayShopPreviewBuyRoleSuitWeaponTexturePathBytes()
 	{
 		return __p.__vector_as_span<byte>(102, 1);
 	}
 
-	public byte[] GetSpineSkeletonDataArray()
+	public byte[] GetPayShopPreviewBuyRoleSuitWeaponTexturePathArray()
 	{
 		return __p.__vector_as_array<byte>(102) ?? Array.Empty<byte>();
 	}
 
-	public Span<byte> GetSmallSpineAtlasBytes()
+	public Span<byte> GetShareTexturePathBytes()
 	{
 		return __p.__vector_as_span<byte>(104, 1);
 	}
 
-	public byte[] GetSmallSpineAtlasArray()
+	public byte[] GetShareTexturePathArray()
 	{
 		return __p.__vector_as_array<byte>(104) ?? Array.Empty<byte>();
 	}
 
+	public Span<byte> GetSpineSkeletonDataBytes()
+	{
+		return __p.__vector_as_span<byte>(106, 1);
+	}
+
+	public byte[] GetSpineSkeletonDataArray()
+	{
+		return __p.__vector_as_array<byte>(106) ?? Array.Empty<byte>();
+	}
+
+	public Span<byte> GetSmallSpineAtlasBytes()
+	{
+		return __p.__vector_as_span<byte>(108, 1);
+	}
+
+	public byte[] GetSmallSpineAtlasArray()
+	{
+		return __p.__vector_as_array<byte>(108) ?? Array.Empty<byte>();
+	}
+
 	public long SkinBuff(int j)
 	{
-		int num = __p.__offset(106);
+		int num = __p.__offset(110);
 		return (long)((num != 0) ? __p.bb.GetDouble(__p.__vector(num) + j * 8) : 0.0);
 	}
 
 	public Span<long> GetSkinBuffBytes()
 	{
-		return MemoryMarshal.Cast<double, long>(__p.__vector_as_span<double>(106, 8));
+		return MemoryMarshal.Cast<double, long>(__p.__vector_as_span<double>(110, 8));
 	}
 
 	public long[] GetSkinBuffArray()
 	{
-		return Array.ConvertAll(__p.__vector_as_array<double>(106) ?? Array.Empty<double>(), (double x) => (long)x);
+		return Array.ConvertAll(__p.__vector_as_array<double>(110) ?? Array.Empty<double>(), (double x) => (long)x);
 	}
 
 	public Span<byte> GetFormationSpineSkeletonDataBytes()
 	{
-		return __p.__vector_as_span<byte>(108, 1);
+		return __p.__vector_as_span<byte>(112, 1);
 	}
 
 	public byte[] GetFormationSpineSkeletonDataArray()
 	{
-		return __p.__vector_as_array<byte>(108) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(112) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetFormationSpineAtlasBytes()
 	{
-		return __p.__vector_as_span<byte>(110, 1);
+		return __p.__vector_as_span<byte>(114, 1);
 	}
 
 	public byte[] GetFormationSpineAtlasArray()
 	{
-		return __p.__vector_as_array<byte>(110) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(114) ?? Array.Empty<byte>();
 	}
 
 	public float SpineParam(int j)
 	{
-		int num = __p.__offset(112);
+		int num = __p.__offset(116);
 		if (num == 0)
 		{
 			return 0f;
@@ -1262,17 +1327,17 @@ public struct RoleSkin : IFlatbufferObject
 
 	public Span<float> GetSpineParamBytes()
 	{
-		return __p.__vector_as_span<float>(112, 4);
+		return __p.__vector_as_span<float>(116, 4);
 	}
 
 	public float[] GetSpineParamArray()
 	{
-		return __p.__vector_as_array<float>(112) ?? Array.Empty<float>();
+		return __p.__vector_as_array<float>(116) ?? Array.Empty<float>();
 	}
 
 	public DicStringString? UiCameraSettingOverrides(int j)
 	{
-		int num = __p.__offset(116);
+		int num = __p.__offset(120);
 		if (num == 0)
 		{
 			return null;
@@ -1282,7 +1347,7 @@ public struct RoleSkin : IFlatbufferObject
 
 	public string UiModelEquipTags(int j)
 	{
-		int num = __p.__offset(118);
+		int num = __p.__offset(122);
 		if (num == 0)
 		{
 			return null;
@@ -1292,7 +1357,7 @@ public struct RoleSkin : IFlatbufferObject
 
 	public int SpinePreviewBoundary(int j)
 	{
-		int num = __p.__offset(120);
+		int num = __p.__offset(124);
 		if (num == 0)
 		{
 			return 0;
@@ -1302,12 +1367,12 @@ public struct RoleSkin : IFlatbufferObject
 
 	public Span<int> GetSpinePreviewBoundaryBytes()
 	{
-		return __p.__vector_as_span<int>(120, 4);
+		return __p.__vector_as_span<int>(124, 4);
 	}
 
 	public int[] GetSpinePreviewBoundaryArray()
 	{
-		return __p.__vector_as_array<int>(120) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(124) ?? Array.Empty<int>();
 	}
 
 	public bool TryGetMember(string key, out string value)
@@ -1440,6 +1505,34 @@ public struct RoleSkin : IFlatbufferObject
 		}
 	}
 
+	public float[] CardOffsetOnMechaHud()
+	{
+		return GetCardOffsetOnMechaHudArray();
+	}
+
+	public IEnumerable<float> CardOffsetOnMechaHudIter()
+	{
+		int length = CardOffsetOnMechaHudLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return CardOffsetOnMechaHud(i);
+		}
+	}
+
+	public float[] CardScaleOnMechaHud()
+	{
+		return GetCardScaleOnMechaHudArray();
+	}
+
+	public IEnumerable<float> CardScaleOnMechaHudIter()
+	{
+		int length = CardScaleOnMechaHudLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return CardScaleOnMechaHud(i);
+		}
+	}
+
 	public int[] ItemAccess()
 	{
 		return GetItemAccessArray();
@@ -1546,13 +1639,7 @@ public struct RoleSkin : IFlatbufferObject
 	{
 		if (UiCameraSettingOverridesCache == null)
 		{
-			UiCameraSettingOverridesCache = UiCameraSettingOverridesIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			UiCameraSettingOverridesCache = UiCameraSettingOverridesIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetUiCameraSettingOverridesFrozenDict()
-	{
-		EnsureUiCameraSettingOverridesCacheIfNeeded();
-		return UiCameraSettingOverridesCache;
 	}
 }

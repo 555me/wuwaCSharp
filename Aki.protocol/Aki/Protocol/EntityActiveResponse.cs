@@ -13,13 +13,13 @@ public sealed class EntityActiveResponse : IMessage<EntityActiveResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int ComponentPbsFieldNumber = 13;
+	public const int ComponentPbsFieldNumber = 10;
 
-	private static readonly FieldCodec<EntityComponentPb> _repeated_componentPbs_codec = FieldCodec.ForMessage<EntityComponentPb>(106u, EntityComponentPb.Parser);
+	private static readonly FieldCodec<EntityComponentPb> _repeated_componentPbs_codec = FieldCodec.ForMessage<EntityComponentPb>(82u, EntityComponentPb.Parser);
 
 	private readonly RepeatedField<EntityComponentPb> componentPbs_ = new RepeatedField<EntityComponentPb>();
 
@@ -27,15 +27,15 @@ public sealed class EntityActiveResponse : IMessage<EntityActiveResponse>, IMess
 
 	private bool isVisible_;
 
-	public const int PosFieldNumber = 15;
+	public const int PosFieldNumber = 11;
 
 	private Vector pos_;
 
-	public const int RotFieldNumber = 10;
+	public const int RotFieldNumber = 14;
 
 	private Rotator rot_;
 
-	public const int AiControlPlayerIdFieldNumber = 7;
+	public const int AiControlPlayerIdFieldNumber = 8;
 
 	private int aiControlPlayerId_;
 
@@ -250,31 +250,31 @@ public sealed class EntityActiveResponse : IMessage<EntityActiveResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (AiControlPlayerId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(AiControlPlayerId);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (rot_ != null)
+		if (AiControlPlayerId != 0)
 		{
-			output.WriteRawTag((byte)82);
-			output.WriteMessage((IMessage)(object)Rot);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(AiControlPlayerId);
+		}
+		componentPbs_.WriteTo(ref output, _repeated_componentPbs_codec);
+		if (pos_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (IsVisible)
 		{
 			output.WriteRawTag((byte)96);
 			output.WriteBool(IsVisible);
 		}
-		componentPbs_.WriteTo(ref output, _repeated_componentPbs_codec);
-		if (pos_ != null)
+		if (rot_ != null)
 		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)Pos);
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)Rot);
 		}
 		if (_unknownFields != null)
 		{
@@ -375,30 +375,30 @@ public sealed class EntityActiveResponse : IMessage<EntityActiveResponse>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 56u:
-				AiControlPlayerId = input.ReadInt32();
-				break;
-			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
+			case 64u:
+				AiControlPlayerId = input.ReadInt32();
+				break;
 			case 82u:
-				if (rot_ == null)
-				{
-					Rot = new Rotator();
-				}
-				input.ReadMessage((IMessage)(object)Rot);
-				break;
-			case 96u:
-				IsVisible = input.ReadBool();
-				break;
-			case 106u:
 				componentPbs_.AddEntriesFrom(ref input, _repeated_componentPbs_codec);
 				break;
-			case 122u:
+			case 90u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
+				break;
+			case 96u:
+				IsVisible = input.ReadBool();
+				break;
+			case 114u:
+				if (rot_ == null)
+				{
+					Rot = new Rotator();
+				}
+				input.ReadMessage((IMessage)(object)Rot);
 				break;
 			}
 		}

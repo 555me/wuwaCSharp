@@ -11,7 +11,7 @@ public sealed class CalabashSkinTakeOnResponse : IMessage<CalabashSkinTakeOnResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
@@ -158,7 +158,7 @@ public sealed class CalabashSkinTakeOnResponse : IMessage<CalabashSkinTakeOnResp
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class CalabashSkinTakeOnResponse : IMessage<CalabashSkinTakeOnResp
 			case 32u:
 				SkinId = input.ReadInt32();
 				break;
-			case 96u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

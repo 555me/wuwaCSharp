@@ -283,6 +283,19 @@ public struct GachaViewInfo : IFlatbufferObject
 		}
 	}
 
+	public string ShopPrefabPath
+	{
+		get
+		{
+			int num = __p.__offset(46);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -489,6 +502,16 @@ public struct GachaViewInfo : IFlatbufferObject
 	public int[] GetPreviewIdListArray()
 	{
 		return __p.__vector_as_array<int>(38) ?? Array.Empty<int>();
+	}
+
+	public Span<byte> GetShopPrefabPathBytes()
+	{
+		return __p.__vector_as_span<byte>(46, 1);
+	}
+
+	public byte[] GetShopPrefabPathArray()
+	{
+		return __p.__vector_as_array<byte>(46) ?? Array.Empty<byte>();
 	}
 
 	public int[] PreviewIdList()

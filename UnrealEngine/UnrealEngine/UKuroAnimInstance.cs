@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroAnim.KuroAnimInstance")]
-[UnrealStructLayout(2576, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2576)]
+[UnrealStructLayout(2624, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2624)]
 public class UKuroAnimInstance : UAnimInstance, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroAnim.KuroAnimInstance";

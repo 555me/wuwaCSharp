@@ -11,15 +11,15 @@ public sealed class MonsterPatrolPointReachedRequest : IMessage<MonsterPatrolPoi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 14;
 
 	private long entityId_;
 
-	public const int SplineEntityConfigIdFieldNumber = 3;
+	public const int SplineEntityConfigIdFieldNumber = 4;
 
 	private int splineEntityConfigId_;
 
-	public const int IndexFieldNumber = 4;
+	public const int IndexFieldNumber = 12;
 
 	private int index_;
 
@@ -180,17 +180,17 @@ public sealed class MonsterPatrolPointReachedRequest : IMessage<MonsterPatrolPoi
 	{
 		if (SplineEntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(SplineEntityConfigId);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Index);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class MonsterPatrolPointReachedRequest : IMessage<MonsterPatrolPoi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 32u:
 				SplineEntityConfigId = input.ReadInt32();
 				break;
-			case 32u:
+			case 96u:
 				Index = input.ReadInt32();
 				break;
-			case 40u:
+			case 112u:
 				EntityId = input.ReadInt64();
 				break;
 			}

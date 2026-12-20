@@ -11,39 +11,39 @@ public sealed class HonamiStoryInstSettleNotify : IMessage<HonamiStoryInstSettle
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsSuccessFieldNumber = 10;
+	public const int IsSuccessFieldNumber = 8;
 
 	private bool isSuccess_;
 
-	public const int UseTimeFieldNumber = 6;
+	public const int UseTimeFieldNumber = 3;
 
 	private int useTime_;
 
-	public const int TalentAddFieldNumber = 1;
+	public const int TalentAddFieldNumber = 11;
 
 	private int talentAdd_;
 
-	public const int TotalValueFieldNumber = 11;
+	public const int TotalValueFieldNumber = 7;
 
 	private int totalValue_;
 
-	public const int IsUpdateTotalValueFieldNumber = 14;
+	public const int IsUpdateTotalValueFieldNumber = 6;
 
 	private bool isUpdateTotalValue_;
 
-	public const int ItemTotalValueFieldNumber = 9;
+	public const int ItemTotalValueFieldNumber = 15;
 
 	private int itemTotalValue_;
 
-	public const int FailAddProportionFieldNumber = 7;
+	public const int FailAddProportionFieldNumber = 4;
 
 	private int failAddProportion_;
 
-	public const int IsDeadSettleFieldNumber = 8;
+	public const int IsDeadSettleFieldNumber = 1;
 
 	private bool isDeadSettle_;
 
-	public const int InnerCoinFieldNumber = 15;
+	public const int InnerCoinFieldNumber = 12;
 
 	private int innerCoin_;
 
@@ -340,50 +340,50 @@ public sealed class HonamiStoryInstSettleNotify : IMessage<HonamiStoryInstSettle
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TalentAdd != 0)
+		if (IsDeadSettle)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt32(TalentAdd);
+			output.WriteBool(IsDeadSettle);
 		}
 		if (UseTime != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(UseTime);
 		}
 		if (FailAddProportion != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(FailAddProportion);
-		}
-		if (IsDeadSettle)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteBool(IsDeadSettle);
-		}
-		if (ItemTotalValue != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ItemTotalValue);
-		}
-		if (IsSuccess)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteBool(IsSuccess);
-		}
-		if (TotalValue != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(TotalValue);
 		}
 		if (IsUpdateTotalValue)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(IsUpdateTotalValue);
+		}
+		if (TotalValue != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(TotalValue);
+		}
+		if (IsSuccess)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(IsSuccess);
+		}
+		if (TalentAdd != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(TalentAdd);
 		}
 		if (InnerCoin != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(InnerCoin);
+		}
+		if (ItemTotalValue != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ItemTotalValue);
 		}
 		if (_unknownFields != null)
 		{
@@ -505,31 +505,31 @@ public sealed class HonamiStoryInstSettleNotify : IMessage<HonamiStoryInstSettle
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				TalentAdd = input.ReadInt32();
-				break;
-			case 48u:
-				UseTime = input.ReadInt32();
-				break;
-			case 56u:
-				FailAddProportion = input.ReadInt32();
-				break;
-			case 64u:
 				IsDeadSettle = input.ReadBool();
 				break;
-			case 72u:
-				ItemTotalValue = input.ReadInt32();
+			case 24u:
+				UseTime = input.ReadInt32();
 				break;
-			case 80u:
+			case 32u:
+				FailAddProportion = input.ReadInt32();
+				break;
+			case 48u:
+				IsUpdateTotalValue = input.ReadBool();
+				break;
+			case 56u:
+				TotalValue = input.ReadInt32();
+				break;
+			case 64u:
 				IsSuccess = input.ReadBool();
 				break;
 			case 88u:
-				TotalValue = input.ReadInt32();
+				TalentAdd = input.ReadInt32();
 				break;
-			case 112u:
-				IsUpdateTotalValue = input.ReadBool();
+			case 96u:
+				InnerCoin = input.ReadInt32();
 				break;
 			case 120u:
-				InnerCoin = input.ReadInt32();
+				ItemTotalValue = input.ReadInt32();
 				break;
 			}
 		}

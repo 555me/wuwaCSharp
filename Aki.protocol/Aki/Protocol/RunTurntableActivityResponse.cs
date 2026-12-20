@@ -17,17 +17,17 @@ public sealed class RunTurntableActivityResponse : IMessage<RunTurntableActivity
 
 	private ErrorCode errorCode_;
 
-	public const int RewardIdFieldNumber = 13;
+	public const int RewardIdFieldNumber = 10;
 
 	private int rewardId_;
 
-	public const int IsFinishCurRoundFieldNumber = 9;
+	public const int IsFinishCurRoundFieldNumber = 13;
 
 	private bool isFinishCurRound_;
 
-	public const int ItemMapFieldNumber = 14;
+	public const int ItemMapFieldNumber = 12;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 114u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -201,17 +201,17 @@ public sealed class RunTurntableActivityResponse : IMessage<RunTurntableActivity
 			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (IsFinishCurRound)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteBool(IsFinishCurRound);
-		}
 		if (RewardId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(RewardId);
 		}
 		itemMap_.WriteTo(ref output, _map_itemMap_codec);
+		if (IsFinishCurRound)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(IsFinishCurRound);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -288,14 +288,14 @@ public sealed class RunTurntableActivityResponse : IMessage<RunTurntableActivity
 			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
-				IsFinishCurRound = input.ReadBool();
-				break;
-			case 104u:
+			case 80u:
 				RewardId = input.ReadInt32();
 				break;
-			case 114u:
+			case 98u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
+				break;
+			case 104u:
+				IsFinishCurRound = input.ReadBool();
 				break;
 			}
 		}

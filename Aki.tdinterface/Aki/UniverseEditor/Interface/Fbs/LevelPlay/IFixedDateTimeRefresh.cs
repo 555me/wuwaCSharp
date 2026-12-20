@@ -34,11 +34,6 @@ public struct IFixedDateTimeRefresh : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFixedDateTimeRefresh GetRootAsIFixedDateTimeRefresh(ByteBuffer _bb)
 	{
 		return GetRootAsIFixedDateTimeRefresh(_bb, default);
@@ -60,60 +55,5 @@ public struct IFixedDateTimeRefresh : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFixedDateTimeRefresh> CreateIFixedDateTimeRefresh(FlatBufferBuilder builder, ELevelPlayRefreshType Type = ELevelPlayRefreshType.None, ELevelPlayInteractResetTime UpdateType = ELevelPlayInteractResetTime.Weekly)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddUpdateType(builder, UpdateType);
-		AddType(builder, Type);
-		return EndIFixedDateTimeRefresh(builder);
-	}
-
-	public static void StartIFixedDateTimeRefresh(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELevelPlayRefreshType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddUpdateType(FlatBufferBuilder builder, ELevelPlayInteractResetTime updateType)
-	{
-		builder.AddByte(1, (byte)updateType, (byte)0);
-	}
-
-	public static Offset<IFixedDateTimeRefresh> EndIFixedDateTimeRefresh(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFixedDateTimeRefresh>(builder.EndTable());
-	}
-
-	public IFixedDateTimeRefreshT UnPack()
-	{
-		IFixedDateTimeRefreshT fixedDateTimeRefreshT = new IFixedDateTimeRefreshT();
-		UnPackTo(fixedDateTimeRefreshT);
-		return fixedDateTimeRefreshT;
-	}
-
-	public void UnPackTo(IFixedDateTimeRefreshT _o)
-	{
-		_o.Type = Type;
-		_o.UpdateType = UpdateType;
-	}
-
-	public static Offset<IFixedDateTimeRefresh> Pack(FlatBufferBuilder builder, IFixedDateTimeRefreshT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFixedDateTimeRefresh(builder, _o.Type, _o.UpdateType);
 	}
 }

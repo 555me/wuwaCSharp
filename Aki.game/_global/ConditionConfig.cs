@@ -14,7 +14,7 @@ public class ConditionConfig : ConfigBase
 		Nullable config = ConfigConditionGroupById.GetConfig(conditionGroupId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "获取条件组配置错误", new ReadOnlySpan<(string, object)>(("conditionGroupId", (object)conditionGroupId)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "获取条件组配置错误", new ReadOnlySpan<(string, object)>(("conditionGroupId", (object)conditionGroupId)));
 			return null;
 		}
 		return config.Value;
@@ -26,7 +26,7 @@ public class ConditionConfig : ConfigBase
 		Nullable config = ConfigConditionById.GetConfig(conditionId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "获取条件配置错误", new ReadOnlySpan<(string, object)>(("conditionId", (object)conditionId)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "获取条件配置错误", new ReadOnlySpan<(string, object)>(("conditionId", (object)conditionId)));
 			return null;
 		}
 		return config.Value;

@@ -19,7 +19,7 @@ public class WheelTowerController : ActivityControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnOpenSubView_003Ed__11 : IAsyncStateMachine
+	private struct _003COnOpenSubView_003Ed__13 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -65,7 +65,7 @@ public class WheelTowerController : ActivityControllerBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COnOpenSubView_003Ed__11>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COnOpenSubView_003Ed__13>(ref val, ref this);
 							return;
 						}
 						goto IL_009a;
@@ -108,7 +108,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestLastCycleReviewInfo_003Ed__38 : IAsyncStateMachine
+	private struct _003CRequestLastCycleReviewInfo_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -139,12 +139,12 @@ public class WheelTowerController : ActivityControllerBase
 				Awaiter<IMessage> val;
 				if (num != 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)17540, (IMessage)new NewTowerLastCycleInfoRequest(), 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25342, (IMessage)new NewTowerLastCycleInfoRequest(), 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestLastCycleReviewInfo_003Ed__38>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestLastCycleReviewInfo_003Ed__40>(ref val, ref this);
 						return;
 					}
 				}
@@ -157,7 +157,7 @@ public class WheelTowerController : ActivityControllerBase
 				NewTowerLastCycleInfoResponse val2 = (NewTowerLastCycleInfoResponse)val.GetResult();
 				if (val2 == null)
 				{
-					Log.Instance.Error((ELogModule)312, (ELogAuthor)72, "请求上期回顾信息，返回为空！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)315, (ELogAuthor)72, "请求上期回顾信息，返回为空！", default(ReadOnlySpan<(string, object)>));
 					result = null;
 				}
 				else
@@ -196,7 +196,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestMedalInfo_003Ed__34 : IAsyncStateMachine
+	private struct _003CRequestMedalInfo_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -225,12 +225,12 @@ public class WheelTowerController : ActivityControllerBase
 				Awaiter<IMessage> val;
 				if (num != 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)26935, (IMessage)new NewTowerMedalInfoRequest(), 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)20015, (IMessage)new NewTowerMedalInfoRequest(), 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestMedalInfo_003Ed__34>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestMedalInfo_003Ed__36>(ref val, ref this);
 						return;
 					}
 				}
@@ -243,7 +243,7 @@ public class WheelTowerController : ActivityControllerBase
 				NewTowerMedalInfoResponse val2 = (NewTowerMedalInfoResponse)val.GetResult();
 				if (val2 == null)
 				{
-					Log.Instance.Error((ELogModule)312, (ELogAuthor)98, "请求赛季徽章信息，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)315, (ELogAuthor)98, "请求赛季徽章信息，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -281,7 +281,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestRecommendInfo_003Ed__37 : IAsyncStateMachine
+	private struct _003CRequestRecommendInfo_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -319,12 +319,12 @@ public class WheelTowerController : ActivityControllerBase
 				}
 				if (!WheelTowerModel.Instance.ActivityData.IsRequestedRecommendLineUp)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)23165, (IMessage)new NewTowerRecommendRequest(), 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)28236, (IMessage)new NewTowerRecommendRequest(), 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestRecommendInfo_003Ed__37>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestRecommendInfo_003Ed__39>(ref val, ref this);
 						return;
 					}
 					goto IL_0086;
@@ -334,13 +334,13 @@ public class WheelTowerController : ActivityControllerBase
 				NewTowerRecommendResponse val2 = (NewTowerRecommendResponse)val.GetResult();
 				if (val2 == null)
 				{
-					Log.Instance.Error((ELogModule)312, (ELogAuthor)72, "请求推荐阵容，返回为空！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)315, (ELogAuthor)72, "请求推荐阵容，返回为空！", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
 					if ((int)val2.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)15290);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)24075);
 					}
 					if (val2.NewTowerRecommendData != null)
 					{
@@ -380,7 +380,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestResetLevelRecord_003Ed__36 : IAsyncStateMachine
+	private struct _003CRequestResetLevelRecord_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -414,7 +414,7 @@ public class WheelTowerController : ActivityControllerBase
 				Awaiter<IMessage> val;
 				if (num != 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)23758, (IMessage)new NewTowerClearRecordRequest
+					val = Net.Instance.CallAsync((ERequestMessageId)26015, (IMessage)new NewTowerClearRecordRequest
 					{
 						LevelId = levelId
 					}, 0).GetAwaiter();
@@ -422,7 +422,7 @@ public class WheelTowerController : ActivityControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestResetLevelRecord_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestResetLevelRecord_003Ed__38>(ref val, ref this);
 						return;
 					}
 				}
@@ -435,11 +435,11 @@ public class WheelTowerController : ActivityControllerBase
 				NewTowerClearRecordResponse val2 = (NewTowerClearRecordResponse)val.GetResult();
 				if (val2 == null)
 				{
-					Log.Instance.Error((ELogModule)312, (ELogAuthor)91, "重置关卡请求异常，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)315, (ELogAuthor)91, "重置关卡请求异常，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
 				}
 				else if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)19209);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)26372);
 				}
 			}
 			catch (Exception exception)
@@ -473,7 +473,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestRoleEnergyUpdate_003Ed__30 : IAsyncStateMachine
+	private struct _003CRequestRoleEnergyUpdate_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -509,12 +509,12 @@ public class WheelTowerController : ActivityControllerBase
 					{
 						CycleId = WheelTowerModel.Instance.ActivityData.CycleId
 					};
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24038, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25179, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestRoleEnergyUpdate_003Ed__30>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestRoleEnergyUpdate_003Ed__32>(ref val2, ref this);
 						return;
 					}
 				}
@@ -529,7 +529,7 @@ public class WheelTowerController : ActivityControllerBase
 				{
 					if (val3 != null)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)25538);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)18418);
 					}
 				}
 				else
@@ -568,7 +568,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestSeasonScoreReceive_003Ed__35 : IAsyncStateMachine
+	private struct _003CRequestSeasonScoreReceive_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -611,29 +611,29 @@ public class WheelTowerController : ActivityControllerBase
 				{
 					NewTowerSeasonScoreRewardRequest val2 = new NewTowerSeasonScoreRewardRequest();
 					val2.Indexs.Add((IEnumerable<int>)_003CcanReceiveScoreList_003E5__2);
-					val = Net.Instance.CallAsync((ERequestMessageId)26245, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25773, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestSeasonScoreReceive_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestSeasonScoreReceive_003Ed__37>(ref val, ref this);
 						return;
 					}
 					goto IL_00d0;
 				}
-				Log.Instance.Error((ELogModule)312, (ELogAuthor)91, "没有可领取的赛季进度奖励，但意外点击到了领取赛季进度奖励按钮！", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)315, (ELogAuthor)91, "没有可领取的赛季进度奖励，但意外点击到了领取赛季进度奖励按钮！", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_0007;
 				IL_00d0:
 				NewTowerSeasonScoreRewardResponse val3 = (NewTowerSeasonScoreRewardResponse)val.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)312, (ELogAuthor)91, "领取赛季进度奖励请求异常，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)315, (ELogAuthor)91, "领取赛季进度奖励请求异常，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)24617);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)20070);
 					}
 					WheelTowerModel.Instance.ActivityData.OnSeasonScoreClaim(_003CcanReceiveScoreList_003E5__2);
 				}
@@ -672,7 +672,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestSeasonTaskProgress_003Ed__33 : IAsyncStateMachine
+	private struct _003CRequestSeasonTaskProgress_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -701,12 +701,12 @@ public class WheelTowerController : ActivityControllerBase
 				Awaiter<IMessage> val;
 				if (num != 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)18463, (IMessage)new NewTowerSeasonTaskDataUpdateRequest(), 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)29384, (IMessage)new NewTowerSeasonTaskDataUpdateRequest(), 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestSeasonTaskProgress_003Ed__33>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestSeasonTaskProgress_003Ed__35>(ref val, ref this);
 						return;
 					}
 				}
@@ -719,7 +719,7 @@ public class WheelTowerController : ActivityControllerBase
 				NewTowerSeasonTaskDataUpdateResponse val2 = (NewTowerSeasonTaskDataUpdateResponse)val.GetResult();
 				if (val2 == null)
 				{
-					Log.Instance.Error((ELogModule)312, (ELogAuthor)72, "请求赛季进度，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)315, (ELogAuthor)72, "请求赛季进度，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -757,7 +757,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestSeasonTaskReceive_003Ed__32 : IAsyncStateMachine
+	private struct _003CRequestSeasonTaskReceive_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -800,27 +800,27 @@ public class WheelTowerController : ActivityControllerBase
 				{
 					NewTowerSeasonRewardRequest val2 = new NewTowerSeasonRewardRequest();
 					val2.Indexs.Add((IEnumerable<int>)_003CcanReceiveTaskList_003E5__2);
-					val = Net.Instance.CallAsync((ERequestMessageId)23587, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)18579, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestSeasonTaskReceive_003Ed__32>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestSeasonTaskReceive_003Ed__34>(ref val, ref this);
 						return;
 					}
 					goto IL_00d0;
 				}
-				Log.Instance.Error((ELogModule)312, (ELogAuthor)72, "没有可领取的赛季奖励，但意外点击到了领取赛季奖励按钮！", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)315, (ELogAuthor)72, "没有可领取的赛季奖励，但意外点击到了领取赛季奖励按钮！", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_0007;
 				IL_00d0:
 				NewTowerSeasonRewardResponse val3 = (NewTowerSeasonRewardResponse)val.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)312, (ELogAuthor)72, "领取赛季奖励请求异常，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)315, (ELogAuthor)72, "领取赛季奖励请求异常，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)20020);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)18717);
 				}
 				else
 				{
@@ -861,7 +861,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRequestTaskReceive_003Ed__31 : IAsyncStateMachine
+	private struct _003CRequestTaskReceive_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -906,27 +906,27 @@ public class WheelTowerController : ActivityControllerBase
 				{
 					NewTowerRewardRequest val2 = new NewTowerRewardRequest();
 					val2.Indexs.Add((IEnumerable<int>)_003CcanReceiveTaskList_003E5__2);
-					val = Net.Instance.CallAsync((ERequestMessageId)19524, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)21587, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestTaskReceive_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRequestTaskReceive_003Ed__33>(ref val, ref this);
 						return;
 					}
 					goto IL_00dc;
 				}
-				Log.Instance.Error((ELogModule)312, (ELogAuthor)91, "没有可领取的奖励，但意外点击到了领取奖励按钮！", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)315, (ELogAuthor)91, "没有可领取的奖励，但意外点击到了领取奖励按钮！", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_0007;
 				IL_00dc:
 				NewTowerRewardResponse val3 = (NewTowerRewardResponse)val.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)312, (ELogAuthor)91, "领取奖励请求异常，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)315, (ELogAuthor)91, "领取奖励请求异常，服务器返回为空！", default(ReadOnlySpan<(string, object)>));
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)15099);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)19288);
 				}
 				else
 				{
@@ -967,7 +967,7 @@ public class WheelTowerController : ActivityControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTryOverrideLevelRecord_003Ed__27 : IAsyncStateMachine
+	private struct _003CTryOverrideLevelRecord_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1005,12 +1005,12 @@ public class WheelTowerController : ActivityControllerBase
 					{
 						LevelId = WheelTowerModel.Instance.GetCurrentLevelRecord().LevelId
 					};
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16212, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18770, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CTryOverrideLevelRecord_003Ed__27>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CTryOverrideLevelRecord_003Ed__29>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1025,7 +1025,7 @@ public class WheelTowerController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)25854);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)21480);
 					}
 					else
 					{
@@ -1063,6 +1063,10 @@ public class WheelTowerController : ActivityControllerBase
 	}
 
 	private const string TAG_WAIT = "WheelTower";
+
+	private TimerHandle? SettlementTimerHandle;
+
+	private bool IsEndingChallenge;
 
 	[StaticVariableRuleIgnore]
 	private static readonly EUiViewName[] WheelTowerViewNameList;
@@ -1105,17 +1109,17 @@ public class WheelTowerController : ActivityControllerBase
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003COnOpenSubView_003Ed__11))]
+	[AsyncStateMachine(typeof(_003COnOpenSubView_003Ed__13))]
 	protected override UniTask<bool> OnOpenSubView(EUiViewName viewName, int activityId = 0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnOpenSubView_003Ed__11 obj = default;
+		_003COnOpenSubView_003Ed__13 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.viewName = viewName;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnOpenSubView_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnOpenSubView_003Ed__13>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1133,22 +1137,22 @@ public class WheelTowerController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23657, (Action<IMessage, CallbackStatus>)OnNewTowerResultNotify);
-		Net.Instance.Register((ENotifyMessageId)23956, (Action<IMessage, CallbackStatus>)OnNewTowerLevelUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)20235, (Action<IMessage, CallbackStatus>)OnNewTowerTaskDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)28883, (Action<IMessage, CallbackStatus>)OnNewTowerUpdateRecordNotify);
-		Net.Instance.Register((ENotifyMessageId)23161, (Action<IMessage, CallbackStatus>)OnNewTowerRoundUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24370, (Action<IMessage, CallbackStatus>)OnNewTowerSeasonTaskDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22826, (Action<IMessage, CallbackStatus>)OnNewTowerResultNotify);
+		Net.Instance.Register((ENotifyMessageId)29296, (Action<IMessage, CallbackStatus>)OnNewTowerLevelUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)17959, (Action<IMessage, CallbackStatus>)OnNewTowerTaskDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20617, (Action<IMessage, CallbackStatus>)OnNewTowerUpdateRecordNotify);
+		Net.Instance.Register((ENotifyMessageId)23907, (Action<IMessage, CallbackStatus>)OnNewTowerRoundUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23954, (Action<IMessage, CallbackStatus>)OnNewTowerSeasonTaskDataUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23657);
-		Net.Instance.UnRegister((ENotifyMessageId)23956);
-		Net.Instance.UnRegister((ENotifyMessageId)20235);
-		Net.Instance.UnRegister((ENotifyMessageId)28883);
-		Net.Instance.UnRegister((ENotifyMessageId)23161);
-		Net.Instance.UnRegister((ENotifyMessageId)24370);
+		Net.Instance.UnRegister((ENotifyMessageId)22826);
+		Net.Instance.UnRegister((ENotifyMessageId)29296);
+		Net.Instance.UnRegister((ENotifyMessageId)17959);
+		Net.Instance.UnRegister((ENotifyMessageId)20617);
+		Net.Instance.UnRegister((ENotifyMessageId)23907);
+		Net.Instance.UnRegister((ENotifyMessageId)23954);
 	}
 
 	private void OnWheelTowerCycleChange()
@@ -1290,15 +1294,15 @@ public class WheelTowerController : ActivityControllerBase
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0014: Expected Obj, but got Unknown
-		//IL_0359: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06f8: Expected Obj, but got Unknown
-		//IL_0706: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0361: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_06ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0712: Expected Obj, but got Unknown
+		//IL_0724: Unknown result type (might be due to invalid IL or missing references)
 		NewTowerResultNotify val = (NewTowerResultNotify)msg;
 		WheelTowerModel model = WheelTowerModel.Instance;
 		int selectedRound = model.SelectedRound;
@@ -1311,6 +1315,7 @@ public class WheelTowerController : ActivityControllerBase
 			if (!flag)
 			{
 				model.ActivityData?.OnAddNewRecord(val);
+				model.ApplyPendingAssistanceBurn();
 			}
 			else
 			{
@@ -1496,11 +1501,19 @@ public class WheelTowerController : ActivityControllerBase
 				param.RightButtonData = rightButtonData;
 			}
 		}
-		TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float num4) =>
+		if (IsEndingChallenge)
 		{
-			UiManager.Instance.OpenView(EUiViewName.WheelTowerSettlementView, param);
 			SetBanTimeStop(ban: false);
-		}), 0.5f * (float)TimeUtil.Instance.InverseMillisecond, (Stat)null, (string)null, true, 1f);
+		}
+		else
+		{
+			SettlementTimerHandle = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float num4) =>
+			{
+				SettlementTimerHandle = null;
+				UiManager.Instance.OpenView(EUiViewName.WheelTowerSettlementView, param);
+				SetBanTimeStop(ban: false);
+			}), 0.5f * (float)TimeUtil.Instance.InverseMillisecond, (Stat)null, (string)null, true, 1f);
+		}
 		model.CachedRoundInProgress = -1;
 		UniTaskExtensions.Forget(RequestMedalInfo());
 	}
@@ -1524,17 +1537,17 @@ public class WheelTowerController : ActivityControllerBase
 		UiManager.Instance.OpenView(EUiViewName.WheelTowerCoverRecordPopupView, recordPopupData);
 	}
 
-	[AsyncStateMachine(typeof(_003CTryOverrideLevelRecord_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CTryOverrideLevelRecord_003Ed__29))]
 	public UniTask TryOverrideLevelRecord(Action finishCallback)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CTryOverrideLevelRecord_003Ed__27 obj = default;
+		_003CTryOverrideLevelRecord_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.finishCallback = finishCallback;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTryOverrideLevelRecord_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTryOverrideLevelRecord_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1550,14 +1563,14 @@ public class WheelTowerController : ActivityControllerBase
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0014: Expected Obj, but got Unknown
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Expected Obj, but got Unknown
-		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Expected Obj, but got Unknown
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Expected Obj, but got Unknown
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Expected Obj, but got Unknown
+		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
 		NewTowerCycleStartParam val = new NewTowerCycleStartParam
 		{
 			LevelId = levelId,
@@ -1565,6 +1578,16 @@ public class WheelTowerController : ActivityControllerBase
 		};
 		val.BuffIds.Add((IEnumerable<int>)buffIdList);
 		WheelTowerModel instance = WheelTowerModel.Instance;
+		int buffId = 0;
+		foreach (int buffId2 in buffIdList)
+		{
+			if (instance.IsSpecialBuff(buffId2))
+			{
+				buffId = buffId2;
+				break;
+			}
+		}
+		val.BurnRoleIds.Add((IEnumerable<int>)instance.PromoteTmpAssistanceBurnToPending(buffId));
 		foreach (int roleId in roleIdList)
 		{
 			RoleSaveInfo val2 = new RoleSaveInfo();
@@ -1599,148 +1622,168 @@ public class WheelTowerController : ActivityControllerBase
 		WheelTowerModel.Instance.DeleteRecordPopupData();
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestRoleEnergyUpdate_003Ed__30))]
+	[AsyncStateMachine(typeof(_003CRequestRoleEnergyUpdate_003Ed__32))]
 	public UniTask RequestRoleEnergyUpdate()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestRoleEnergyUpdate_003Ed__30 obj = default;
+		_003CRequestRoleEnergyUpdate_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestRoleEnergyUpdate_003Ed__30>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestRoleEnergyUpdate_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestTaskReceive_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CRequestTaskReceive_003Ed__33))]
 	public UniTask RequestTaskReceive(bool isEndless)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestTaskReceive_003Ed__31 obj = default;
+		_003CRequestTaskReceive_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.isEndless = isEndless;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestTaskReceive_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestTaskReceive_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestSeasonTaskReceive_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CRequestSeasonTaskReceive_003Ed__34))]
 	public UniTask RequestSeasonTaskReceive()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestSeasonTaskReceive_003Ed__32 obj = default;
+		_003CRequestSeasonTaskReceive_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestSeasonTaskReceive_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestSeasonTaskReceive_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestSeasonTaskProgress_003Ed__33))]
+	[AsyncStateMachine(typeof(_003CRequestSeasonTaskProgress_003Ed__35))]
 	public UniTask RequestSeasonTaskProgress()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestSeasonTaskProgress_003Ed__33 obj = default;
+		_003CRequestSeasonTaskProgress_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestSeasonTaskProgress_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestSeasonTaskProgress_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestMedalInfo_003Ed__34))]
+	[AsyncStateMachine(typeof(_003CRequestMedalInfo_003Ed__36))]
 	public UniTask RequestMedalInfo()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestMedalInfo_003Ed__34 obj = default;
+		_003CRequestMedalInfo_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestMedalInfo_003Ed__34>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestMedalInfo_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestSeasonScoreReceive_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CRequestSeasonScoreReceive_003Ed__37))]
 	public UniTask RequestSeasonScoreReceive()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestSeasonScoreReceive_003Ed__35 obj = default;
+		_003CRequestSeasonScoreReceive_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestSeasonScoreReceive_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestSeasonScoreReceive_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestResetLevelRecord_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CRequestResetLevelRecord_003Ed__38))]
 	public UniTask RequestResetLevelRecord(int levelId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestResetLevelRecord_003Ed__36 obj = default;
+		_003CRequestResetLevelRecord_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.levelId = levelId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestResetLevelRecord_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestResetLevelRecord_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestRecommendInfo_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CRequestRecommendInfo_003Ed__39))]
 	public UniTask RequestRecommendInfo()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestRecommendInfo_003Ed__37 obj = default;
+		_003CRequestRecommendInfo_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestRecommendInfo_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestRecommendInfo_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRequestLastCycleReviewInfo_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CRequestLastCycleReviewInfo_003Ed__40))]
 	public UniTask<NewTowerCycleRecordPb?> RequestLastCycleReviewInfo()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CRequestLastCycleReviewInfo_003Ed__38 obj = default;
+		_003CRequestLastCycleReviewInfo_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<NewTowerCycleRecordPb>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRequestLastCycleReviewInfo_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRequestLastCycleReviewInfo_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void RequestEndChallenge(Action callback)
 	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Expected Obj, but got Unknown
-		Net.Instance.Call((ERequestMessageId)16812, (IMessage)new NewTowerCycleStartRequest(), (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Expected Obj, but got Unknown
+		if (SettlementTimerHandle != null)
+		{
+			SettlementTimerHandle.Remove();
+			SettlementTimerHandle = null;
+			SetBanTimeStop(ban: false);
+		}
+		CloseSettlementViewIfExist();
+		IsEndingChallenge = true;
+		Net.Instance.Call((ERequestMessageId)16261, (IMessage)new NewTowerCycleStartRequest(), (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
-			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 			NewTowerCycleStartResponse val = (NewTowerCycleStartResponse)msg;
-			if (val != null)
+			if (val == null)
 			{
-				if ((int)val.ErrorCode != 0)
-				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)15315);
-				}
-				else
-				{
-					callback();
-				}
+				IsEndingChallenge = false;
+			}
+			else if ((int)val.ErrorCode != 0)
+			{
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, (EResponseMessageId)27537);
+				IsEndingChallenge = false;
+			}
+			else
+			{
+				IsEndingChallenge = false;
+				callback();
 			}
 		}), 0);
+	}
+
+	private static void CloseSettlementViewIfExist()
+	{
+		EUiViewName wheelTowerSettlementView = EUiViewName.WheelTowerSettlementView;
+		if (UiManager.Instance.GetViewByName(wheelTowerSettlementView) != null && !UiManager.Instance.IsViewDestroying(wheelTowerSettlementView))
+		{
+			UiManager.Instance.CloseView(wheelTowerSettlementView);
+		}
 	}
 
 	public void OpenSeasonMedalView(int seasonId = 0, bool autoShare = false)

@@ -463,7 +463,7 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		ReceiveAllRewardButton.BindCallback(PickAllAccessibleAttachment);
 		ReceiveAllRewardButton.RefreshText("GetAllItem");
 		MailSwitchSequence = new LevelSequencePlayer(RootItem);
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：OnStartFinish", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：OnStartFinish", default(ReadOnlySpan<(string, object)>));
 	}
 
 	protected override void OnBeforeShow()
@@ -891,7 +891,7 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void PickAllAccessibleAttachment()
 	{
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：一键领取", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：一键领取", default(ReadOnlySpan<(string, object)>));
 		if (CurrentFilterState == EMailFilter.FilterFavorite)
 		{
 			List<string> list = new List<string>();
@@ -953,7 +953,7 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("selectedIndex", selectedIndex);
 		buffer[1] = ("mailList长度", mailList?.Count);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：刷新列表 RefreshMailScrollList", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：刷新列表 RefreshMailScrollList", (ReadOnlySpan<(string, object)>)buffer);
 		MailLoopScrollList.RefreshByData(mailList.ToArray());
 		if (mailList.Count > 0)
 		{
@@ -1113,7 +1113,7 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			RefreshMailValidTime(SelectedMailData);
 			RefreshFavoriteToggle(SelectedMailData);
 		}
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：选择邮件", new ReadOnlySpan<(string, object)>(("mailId", (object)mailId)));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：选择邮件", new ReadOnlySpan<(string, object)>(("mailId", (object)mailId)));
 	}
 
 	private void ReloadDisplayMailDataList(MailDropDownItem dropDownItem, int defaultSelectedIndex = 0)
@@ -1126,7 +1126,7 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void CallBackPickMailView(EMailAttachmentPickType pickType)
 	{
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackPickMailView领取附件", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackPickMailView领取附件", default(ReadOnlySpan<(string, object)>));
 		if (SelectedMailData == null)
 		{
 			return;
@@ -1152,15 +1152,15 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 		SelectedMailData = MailModel.Instance.GetMailInstanceById(SelectedMailData.Id) ?? SelectedMailData;
 		RefreshMailContentView(SelectedMailData);
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackPickMailView领取附件Finish", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackPickMailView领取附件Finish", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void CallBackDeleteMailView(IReadOnlyList<string> deletedMails)
 	{
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackDeleteMailView删除邮件", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackDeleteMailView删除邮件", default(ReadOnlySpan<(string, object)>));
 		if (SelectedMailData == null)
 		{
-			Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackDeleteMailView没有选择邮件,没有选择邮件的时候但是却删除了邮件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackDeleteMailView没有选择邮件,没有选择邮件的时候但是却删除了邮件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		DropDownList.RefreshAllDropDownItem();
@@ -1174,16 +1174,16 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			{
 				OnSelectMailItem(SelectedMailIndex, SelectedMailData);
 			}
-			Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackDeleteMailView删除邮件结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackDeleteMailView删除邮件结束", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
 	private void CallBackPassivelyDeleteMailView()
 	{
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackPassivelyDeleteMailView被动删除邮件", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackPassivelyDeleteMailView被动删除邮件", default(ReadOnlySpan<(string, object)>));
 		if (SelectedMailData == null)
 		{
-			Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackPassivelyDeleteMailView没有选择邮件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackPassivelyDeleteMailView没有选择邮件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		DropDownList.RefreshAllDropDownItem();
@@ -1196,19 +1196,19 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			{
 				OnSelectMailItem(SelectedMailIndex, SelectedMailData);
 			}
-			Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackPassivelyDeleteMailView被动删除邮件结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackPassivelyDeleteMailView被动删除邮件结束", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
 	private void CallBackAddMailView()
 	{
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackAddMailView,添加新邮件", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackAddMailView,添加新邮件", default(ReadOnlySpan<(string, object)>));
 		if (DropDownList.GetDropDownItemObject(DropDownList.GetSelectedIndex()) is MailDropDownItem dropDownItem)
 		{
 			DropDownList.RefreshAllDropDownItem();
 			ReloadDisplayMailDataList(dropDownItem);
 			RefreshMailScrollList(CurrentMailDataList, SelectedMailIndex);
-			Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：CallBackAddMailView,添加新邮件结束", new ReadOnlySpan<(string, object)>(("CurrentMailDataList", (object)CurrentMailDataList)));
+			Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：CallBackAddMailView,添加新邮件结束", new ReadOnlySpan<(string, object)>(("CurrentMailDataList", (object)CurrentMailDataList)));
 		}
 	}
 
@@ -1220,7 +1220,7 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		buffer[1] = ("title", title);
 		buffer[2] = ("forceUseDefaultBrowser", forceUseDefaultBrowser);
 		buffer[3] = ("ifLandscape", ifLandscape);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：OpenUrl", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：OpenUrl", (ReadOnlySpan<(string, object)>)buffer);
 		if (forceUseDefaultBrowser)
 		{
 			string extendExternalUrl = PublicUtil.Instance.GetExtendExternalUrl(link, forceUseDefaultBrowser);
@@ -1273,7 +1273,7 @@ public class MailBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("index", index);
 		buffer[1] = ("this.CurrentMailDataList.length", CurrentMailDataList?.Count);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件界面：选择下拉item OnSelectDropItem", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件界面：选择下拉item OnSelectDropItem", (ReadOnlySpan<(string, object)>)buffer);
 		SelectedMailIndex = 0;
 		RefreshMailScrollList(CurrentMailDataList);
 	}

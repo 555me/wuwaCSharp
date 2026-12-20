@@ -60,11 +60,6 @@ public struct ILiveInteractDanmakuListenerGroup : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveInteractDanmakuListenerGroup GetRootAsILiveInteractDanmakuListenerGroup(ByteBuffer _bb)
 	{
 		return GetRootAsILiveInteractDanmakuListenerGroup(_bb, default);
@@ -111,95 +106,5 @@ public struct ILiveInteractDanmakuListenerGroup : IFlatbufferObject
 	public ILiveInteractDanmakuTriggerSkillId TriggerAsILiveInteractDanmakuTriggerSkillId()
 	{
 		return this.Trigger<ILiveInteractDanmakuTriggerSkillId>().Value;
-	}
-
-	public static Offset<ILiveInteractDanmakuListenerGroup> CreateILiveInteractDanmakuListenerGroup(FlatBufferBuilder builder, TLiveInteractDanmakuTrigger Trigger_type = TLiveInteractDanmakuTrigger.NONE, int TriggerOffset = 0, int DanmakuPoolId = 0, int TriggerCount = 0, int MaxTriggerCount = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddMaxTriggerCount(builder, MaxTriggerCount);
-		AddTriggerCount(builder, TriggerCount);
-		AddDanmakuPoolId(builder, DanmakuPoolId);
-		AddTrigger(builder, TriggerOffset);
-		AddTriggerType(builder, Trigger_type);
-		return EndILiveInteractDanmakuListenerGroup(builder);
-	}
-
-	public static void StartILiveInteractDanmakuListenerGroup(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddTriggerType(FlatBufferBuilder builder, TLiveInteractDanmakuTrigger triggerType)
-	{
-		builder.AddByte(0, (byte)triggerType, (byte)0);
-	}
-
-	public static void AddTrigger(FlatBufferBuilder builder, int triggerOffset)
-	{
-		builder.AddOffset(1, triggerOffset, 0);
-	}
-
-	public static void AddDanmakuPoolId(FlatBufferBuilder builder, int danmakuPoolId)
-	{
-		builder.AddInt(2, danmakuPoolId, 0);
-	}
-
-	public static void AddTriggerCount(FlatBufferBuilder builder, int triggerCount)
-	{
-		builder.AddInt(3, triggerCount, 0);
-	}
-
-	public static void AddMaxTriggerCount(FlatBufferBuilder builder, int maxTriggerCount)
-	{
-		builder.AddInt(4, maxTriggerCount, 0);
-	}
-
-	public static Offset<ILiveInteractDanmakuListenerGroup> EndILiveInteractDanmakuListenerGroup(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveInteractDanmakuListenerGroup>(builder.EndTable());
-	}
-
-	public ILiveInteractDanmakuListenerGroupT UnPack()
-	{
-		ILiveInteractDanmakuListenerGroupT liveInteractDanmakuListenerGroupT = new ILiveInteractDanmakuListenerGroupT();
-		UnPackTo(liveInteractDanmakuListenerGroupT);
-		return liveInteractDanmakuListenerGroupT;
-	}
-
-	public void UnPackTo(ILiveInteractDanmakuListenerGroupT _o)
-	{
-		_o.Trigger = new TLiveInteractDanmakuTriggerUnion();
-		_o.Trigger.Type = TriggerType;
-		switch (TriggerType)
-		{
-		case TLiveInteractDanmakuTrigger.ILiveInteractDanmakuTriggerBattleEvent:
-			_o.Trigger.Value = (this.Trigger<ILiveInteractDanmakuTriggerBattleEvent>().HasValue ? this.Trigger<ILiveInteractDanmakuTriggerBattleEvent>().Value.UnPack() : null);
-			break;
-		case TLiveInteractDanmakuTrigger.ILiveInteractDanmakuTriggerSkillGenre:
-			_o.Trigger.Value = (this.Trigger<ILiveInteractDanmakuTriggerSkillGenre>().HasValue ? this.Trigger<ILiveInteractDanmakuTriggerSkillGenre>().Value.UnPack() : null);
-			break;
-		case TLiveInteractDanmakuTrigger.ILiveInteractDanmakuTriggerSkillId:
-			_o.Trigger.Value = (this.Trigger<ILiveInteractDanmakuTriggerSkillId>().HasValue ? this.Trigger<ILiveInteractDanmakuTriggerSkillId>().Value.UnPack() : null);
-			break;
-		}
-		_o.DanmakuPoolId = DanmakuPoolId;
-		_o.TriggerCount = TriggerCount;
-		_o.MaxTriggerCount = MaxTriggerCount;
-	}
-
-	public static Offset<ILiveInteractDanmakuListenerGroup> Pack(FlatBufferBuilder builder, ILiveInteractDanmakuListenerGroupT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TLiveInteractDanmakuTrigger trigger_type = ((_o.Trigger != null) ? _o.Trigger.Type : TLiveInteractDanmakuTrigger.NONE);
-		int triggerOffset = ((_o.Trigger != null) ? TLiveInteractDanmakuTriggerUnion.Pack(builder, _o.Trigger) : 0);
-		return CreateILiveInteractDanmakuListenerGroup(builder, trigger_type, triggerOffset, _o.DanmakuPoolId, _o.TriggerCount, _o.MaxTriggerCount);
 	}
 }

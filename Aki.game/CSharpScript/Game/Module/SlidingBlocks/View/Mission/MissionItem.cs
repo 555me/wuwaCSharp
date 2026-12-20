@@ -339,7 +339,7 @@ public class MissionItem : UiPanelBase
 			if (pcKey == null)
 			{
 				item.SetUIActive(false);
-				Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"玩法放弃")));
+				Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "pcKey为空", new ReadOnlySpan<(string, object)>(("actionMapping", (object)"玩法放弃")));
 				return;
 			}
 			string text2 = "<texture=" + pcKey.GetKeyIconPath() + "/>" + textById;

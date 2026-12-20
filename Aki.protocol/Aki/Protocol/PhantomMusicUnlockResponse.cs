@@ -13,13 +13,13 @@ public sealed class PhantomMusicUnlockResponse : IMessage<PhantomMusicUnlockResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddMusicIdsFieldNumber = 2;
+	public const int AddMusicIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_addMusicIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_addMusicIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> addMusicIds_ = new RepeatedField<int>();
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class PhantomMusicUnlockResponse : IMessage<PhantomMusicUnlockResp
 		addMusicIds_.WriteTo(ref output, _repeated_addMusicIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class PhantomMusicUnlockResponse : IMessage<PhantomMusicUnlockResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
+			case 32u:
+			case 34u:
 				addMusicIds_.AddEntriesFrom(ref input, _repeated_addMusicIds_codec);
 				break;
-			case 112u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

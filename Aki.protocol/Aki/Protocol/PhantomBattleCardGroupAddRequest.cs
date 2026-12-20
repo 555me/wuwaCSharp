@@ -13,17 +13,17 @@ public sealed class PhantomBattleCardGroupAddRequest : IMessage<PhantomBattleCar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NameFieldNumber = 13;
+	public const int NameFieldNumber = 11;
 
 	private string name_ = "";
 
-	public const int EquipCardIdsFieldNumber = 5;
+	public const int EquipCardIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_equipCardIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_equipCardIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> equipCardIds_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
@@ -169,17 +169,17 @@ public sealed class PhantomBattleCardGroupAddRequest : IMessage<PhantomBattleCar
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		equipCardIds_.WriteTo(ref output, _repeated_equipCardIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
 		if (Name.Length != 0)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)90);
 			output.WriteString(Name);
 		}
+		equipCardIds_.WriteTo(ref output, _repeated_equipCardIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class PhantomBattleCardGroupAddRequest : IMessage<PhantomBattleCar
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				equipCardIds_.AddEntriesFrom(ref input, _repeated_equipCardIds_codec);
-				break;
-			case 80u:
+			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 106u:
+			case 90u:
 				Name = input.ReadString();
+				break;
+			case 96u:
+			case 98u:
+				equipCardIds_.AddEntriesFrom(ref input, _repeated_equipCardIds_codec);
 				break;
 			}
 		}

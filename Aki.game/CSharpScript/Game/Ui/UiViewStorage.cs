@@ -52,7 +52,7 @@ public class UiViewStorage : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("error", ex.Message);
 				buffer[1] = ("ViewName", viewName);
-				instance.ErrorWithStack((ELogModule)191, (ELogAuthor)16, "[RegisterUiTsInfo]流程执行异常 1", ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)194, (ELogAuthor)16, "[RegisterUiTsInfo]流程执行异常 1", ex, (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}

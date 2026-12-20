@@ -1,11 +1,10 @@
 using System;
 using System.Collections.Generic;
 using CSharpScript.Game.Module.SkipInterface;
-using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class MotorcycleConditionItem : GridProxyAbstract<IMotorLevelConditionData>
+public class MotorcycleConditionItem : SyncGridProxyAbstract<IMotorLevelConditionData>
 {
 	private class EItemComponents
 	{
@@ -51,7 +50,7 @@ public class MotorcycleConditionItem : GridProxyAbstract<IMotorLevelConditionDat
 		};
 	}
 
-	public override void Refresh(IMotorLevelConditionData data, bool isSelected, int gridIndex)
+	public override void Refresh(IMotorLevelConditionData data)
 	{
 		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009a: Unknown result type (might be due to invalid IL or missing references)

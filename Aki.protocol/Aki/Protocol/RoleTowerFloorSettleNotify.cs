@@ -11,19 +11,19 @@ public sealed class RoleTowerFloorSettleNotify : IMessage<RoleTowerFloorSettleNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FloorIdFieldNumber = 9;
+	public const int FloorIdFieldNumber = 5;
 
 	private int floorId_;
 
-	public const int TotalGainTimeMsFieldNumber = 15;
+	public const int TotalGainTimeMsFieldNumber = 4;
 
 	private long totalGainTimeMs_;
 
-	public const int TotalCostTimeMsFieldNumber = 8;
+	public const int TotalCostTimeMsFieldNumber = 15;
 
 	private long totalCostTimeMs_;
 
-	public const int RemainTimeMsFieldNumber = 3;
+	public const int RemainTimeMsFieldNumber = 14;
 
 	private long remainTimeMs_;
 
@@ -205,25 +205,25 @@ public sealed class RoleTowerFloorSettleNotify : IMessage<RoleTowerFloorSettleNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (TotalGainTimeMs != 0L)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(TotalGainTimeMs);
+		}
+		if (FloorId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(FloorId);
+		}
 		if (RemainTimeMs != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(RemainTimeMs);
 		}
 		if (TotalCostTimeMs != 0L)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt64(TotalCostTimeMs);
-		}
-		if (FloorId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(FloorId);
-		}
-		if (TotalGainTimeMs != 0L)
-		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt64(TotalGainTimeMs);
+			output.WriteInt64(TotalCostTimeMs);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RoleTowerFloorSettleNotify : IMessage<RoleTowerFloorSettleNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				RemainTimeMs = input.ReadInt64();
+			case 32u:
+				TotalGainTimeMs = input.ReadInt64();
 				break;
-			case 64u:
-				TotalCostTimeMs = input.ReadInt64();
-				break;
-			case 72u:
+			case 40u:
 				FloorId = input.ReadInt32();
 				break;
+			case 112u:
+				RemainTimeMs = input.ReadInt64();
+				break;
 			case 120u:
-				TotalGainTimeMs = input.ReadInt64();
+				TotalCostTimeMs = input.ReadInt64();
 				break;
 			}
 		}

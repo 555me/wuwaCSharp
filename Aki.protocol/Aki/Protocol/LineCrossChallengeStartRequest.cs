@@ -11,7 +11,7 @@ public sealed class LineCrossChallengeStartRequest : IMessage<LineCrossChallenge
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 12;
+	public const int IdFieldNumber = 6;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class LineCrossChallengeStartRequest : IMessage<LineCrossChallenge
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class LineCrossChallengeStartRequest : IMessage<LineCrossChallenge
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

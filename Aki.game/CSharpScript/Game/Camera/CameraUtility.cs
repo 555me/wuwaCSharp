@@ -490,6 +490,10 @@ public abstract class CameraUtility : IStaticVariableResetter
 		{
 			return false;
 		}
+		if (!cameraModifySettings.IsAiControlModifier && CheckIsAiControlRole((Entity?)(object)entityHandle.Entity))
+		{
+			return false;
+		}
 		if (!CheckCameraEffectiveClientType(entityHandle, cameraEffectiveClientType))
 		{
 			return false;
@@ -539,6 +543,40 @@ public abstract class CameraUtility : IStaticVariableResetter
 			}
 		}
 		return true;
+	}
+
+	public static bool CheckIsAiControlRole(Entity? entity)
+	{
+		if (entity == null || !((ObjectBase)entity).Valid)
+		{
+			return false;
+		}
+		BaseVehiclePerformComponent component = entity.GetComponent<BaseVehiclePerformComponent>();
+		CreatureDataComponent component2;
+		if (component != null && ((EntityComponent)component).Valid)
+		{
+			Entity driver = component.Driver;
+			if (driver != null && ((ObjectBase)driver).Valid)
+			{
+				component2 = component.Driver.GetComponent<CreatureDataComponent>();
+				goto IL_004c;
+			}
+		}
+		component2 = entity.GetComponent<CreatureDataComponent>();
+		goto IL_004c;
+		IL_004c:
+		if (component2 == null || !((EntityComponent)component2).Valid)
+		{
+			return false;
+		}
+		int entityId = ((component2.IsVision() || component2.IsMonster()) ? CreatureModel.Instance.GetEntityId(component2.GetSummonerId()) : ((ObjectBase)((EntityComponent)component2).Entity).Id);
+		EntityHandle? entityById = CreatureModel.Instance.GetEntityById(entityId);
+		if (entityById == null)
+		{
+			return false;
+		}
+		WorldEntity? entity2 = entityById.Entity;
+		return ((entity2 == null) ? ((ETeamState?)null) : ((Entity)entity2).GetComponent<RoleTeamComponent>()?.GetTeamState()) == ETeamState.OnStageWithAi;
 	}
 
 	public static bool CheckCameraEffectiveClientType(EntityHandle? entityHandle, ECameraAnsEffectiveClientType cameraEffectiveClientType)

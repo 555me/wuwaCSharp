@@ -11,15 +11,15 @@ public sealed class SunSpiritActionOperationEndPush : IMessage<SunSpiritActionOp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 7;
+	public const int PlayerIdFieldNumber = 8;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 9;
+	public const int IncIdFieldNumber = 12;
 
 	private int incId_;
 
-	public const int IndexFieldNumber = 14;
+	public const int IndexFieldNumber = 7;
 
 	private int index_;
 
@@ -178,20 +178,20 @@ public sealed class SunSpiritActionOperationEndPush : IMessage<SunSpiritActionOp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
+		if (Index != 0)
 		{
 			output.WriteRawTag((byte)56);
+			output.WriteInt32(Index);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(PlayerId);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(IncId);
-		}
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class SunSpiritActionOperationEndPush : IMessage<SunSpiritActionOp
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 56u:
+				Index = input.ReadInt32();
+				break;
+			case 64u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 72u:
+			case 96u:
 				IncId = input.ReadInt32();
-				break;
-			case 112u:
-				Index = input.ReadInt32();
 				break;
 			}
 		}

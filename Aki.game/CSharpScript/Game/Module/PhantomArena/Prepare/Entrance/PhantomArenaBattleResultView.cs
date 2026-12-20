@@ -100,7 +100,7 @@ public class PhantomArenaBattleResultView : UiViewBase
 		Result = battleResultViewOpenParam.Result;
 		if (Result.Reward == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)76, "结算页数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)76, "结算页数据为空", default(ReadOnlySpan<(string, object)>));
 		}
 		CallbackOnClose = battleResultViewOpenParam.CallbackOnClose;
 		ExpTweenComponent = new ExpTweenComponent(GetSprite(16), GetSprite(10), GetSprite(17), null);
@@ -189,7 +189,7 @@ public class PhantomArenaBattleResultView : UiViewBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)72, "声骸bvb结算类型不存在对应的结算文本", new ReadOnlySpan<(string, object)>(("settleType", (object)(int)settleType)));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)72, "声骸bvb结算类型不存在对应的结算文本", new ReadOnlySpan<(string, object)>(("settleType", (object)(int)settleType)));
 			}
 		}
 	}

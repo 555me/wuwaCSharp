@@ -91,7 +91,7 @@ public abstract class FSparseDelegate : UnrealScriptDelegate
 		SharpherealAssert.Assert(MemoryOwner is UObject);
 	}
 
-	public sealed override void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
+	public sealed override void CopyTo(nint DestPtr)
 	{
 		throw new UnreachableException();
 	}

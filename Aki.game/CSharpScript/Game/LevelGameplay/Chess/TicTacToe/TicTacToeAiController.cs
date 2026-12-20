@@ -82,7 +82,7 @@ public class TicTacToeAiController : TicTacToeController
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("oldIndex", selectIndex);
 			buffer[1] = ("newIndex", newIndex);
-			instance.Info((ELogModule)107, (ELogAuthor)37, "[TicTacToe]AI Move Failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)109, (ELogAuthor)37, "[TicTacToe]AI Move Failed", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return flag;
 	}

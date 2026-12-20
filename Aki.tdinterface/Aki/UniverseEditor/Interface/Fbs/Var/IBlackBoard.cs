@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Var;
@@ -35,11 +34,6 @@ public struct IBlackBoard : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBlackBoard GetRootAsIBlackBoard(ByteBuffer _bb)
 	{
 		return GetRootAsIBlackBoard(_bb, default);
@@ -61,78 +55,5 @@ public struct IBlackBoard : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetKeyBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetKeyArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<IBlackBoard> CreateIBlackBoard(FlatBufferBuilder builder, EBlackBoardType Type = EBlackBoardType.Boolean, StringOffset KeyOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddKey(builder, KeyOffset);
-		AddType(builder, Type);
-		return EndIBlackBoard(builder);
-	}
-
-	public static void StartIBlackBoard(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBlackBoardType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddKey(FlatBufferBuilder builder, StringOffset keyOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, keyOffset.Value, 0);
-	}
-
-	public static Offset<IBlackBoard> EndIBlackBoard(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBlackBoard>(builder.EndTable());
-	}
-
-	public IBlackBoardT UnPack()
-	{
-		IBlackBoardT blackBoardT = new IBlackBoardT();
-		UnPackTo(blackBoardT);
-		return blackBoardT;
-	}
-
-	public void UnPackTo(IBlackBoardT _o)
-	{
-		_o.Type = Type;
-		_o.Key = Key;
-	}
-
-	public static Offset<IBlackBoard> Pack(FlatBufferBuilder builder, IBlackBoardT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset keyOffset = ((_o.Key == null) ? default(StringOffset) : builder.CreateString(_o.Key));
-		return CreateIBlackBoard(builder, _o.Type, keyOffset);
 	}
 }

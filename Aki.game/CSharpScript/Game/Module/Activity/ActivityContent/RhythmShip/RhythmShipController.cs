@@ -145,7 +145,7 @@ public class RhythmShipController : ActivityControllerBase
 				if (num != 0)
 				{
 					RhythmMainLineInfoRequest val = RhythmMainLineInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17348, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19782, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -258,7 +258,7 @@ public class RhythmShipController : ActivityControllerBase
 					rhythmShipController.NextCanRhythmRankListRequestTime = TimeUtil.Instance.GetServerTime() + 1800.0;
 					RhythmRankListRequest val2 = RhythmRankListRequest.Create();
 					val2.ActivityId = RhythmShipModel.Instance.ActivityId;
-					val = Net.Instance.CallAsync((ERequestMessageId)26399, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)23633, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -345,7 +345,7 @@ public class RhythmShipController : ActivityControllerBase
 				{
 					RhythmRankListSelfDataRequest val = RhythmRankListSelfDataRequest.Create();
 					val.ActivityId = RhythmShipModel.Instance.ActivityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25501, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26719, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -420,15 +420,15 @@ public class RhythmShipController : ActivityControllerBase
 
 		private void MoveNext()
 		{
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			RhythmShipController rhythmShipController = _003C_003E4__this;
 			try
@@ -553,18 +553,18 @@ public class RhythmShipController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27775, (Action<IMessage, CallbackStatus>)RhythmRoleUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15309, (Action<IMessage, CallbackStatus>)RhythmTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18647, (Action<IMessage, CallbackStatus>)RhythmSubLevelUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24795, (Action<IMessage, CallbackStatus>)RhythmShipStartNotify);
+		Net.Instance.Register((ENotifyMessageId)22272, (Action<IMessage, CallbackStatus>)RhythmRoleUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16691, (Action<IMessage, CallbackStatus>)RhythmTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19233, (Action<IMessage, CallbackStatus>)RhythmSubLevelUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22529, (Action<IMessage, CallbackStatus>)RhythmShipStartNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27775);
-		Net.Instance.UnRegister((ENotifyMessageId)15309);
-		Net.Instance.UnRegister((ENotifyMessageId)18647);
-		Net.Instance.UnRegister((ENotifyMessageId)24795);
+		Net.Instance.UnRegister((ENotifyMessageId)22272);
+		Net.Instance.UnRegister((ENotifyMessageId)16691);
+		Net.Instance.UnRegister((ENotifyMessageId)19233);
+		Net.Instance.UnRegister((ENotifyMessageId)22529);
 	}
 
 	public void RhythmSetRedDotRequest(List<int>? planetId = null, List<int>? subLevelId = null, List<int>? roleId = null)
@@ -588,7 +588,7 @@ public class RhythmShipController : ActivityControllerBase
 		val.RedDot.ReadPlanet.AddRange((IEnumerable<int>)(planetId ?? new List<int>()));
 		val.RedDot.ReadSubLevel.AddRange((IEnumerable<int>)(subLevelId ?? new List<int>()));
 		val.RedDot.ReadRole.AddRange((IEnumerable<int>)(roleId ?? new List<int>()));
-		Net.Instance.Call((ERequestMessageId)24911, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27367, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -635,7 +635,7 @@ public class RhythmShipController : ActivityControllerBase
 	{
 		RhythmChangePartnerRoleRequest val = RhythmChangePartnerRoleRequest.Create();
 		val.RhythmRoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)23553, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19793, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -672,7 +672,7 @@ public class RhythmShipController : ActivityControllerBase
 		taskId2.AddRange((IEnumerable<int>)instance.GetAllCanGetRewardTaskByType((RhythmTaskTypePb)taskType, value.TaskTab));
 		value = rhythmShipTaskById.Value;
 		val.TaskType = (RhythmTaskTypePb)value.TaskType;
-		Net.Instance.Call((ERequestMessageId)27736, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24752, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -723,7 +723,7 @@ public class RhythmShipController : ActivityControllerBase
 		val.SubLevelId = subLevelId;
 		val.SettleReason = reason;
 		val.Payload = payload;
-		Net.Instance.Call((ERequestMessageId)18268, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22703, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)

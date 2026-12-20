@@ -5,7 +5,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.TextureLightProfile")]
-[UnrealStructLayout(4240, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4240)]
+[UnrealStructLayout(4256, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4256)]
 public class UTextureLightProfile : UTexture2D, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.TextureLightProfile";

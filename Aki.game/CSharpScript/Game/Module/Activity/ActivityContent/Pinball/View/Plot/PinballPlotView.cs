@@ -996,7 +996,7 @@ public class PinballPlotView : UiTickViewBase, IPlotAvgPerformHandler
 		}
 		foreach (ActionInfo item in actions)
 		{
-			if ((int)item.Name != 390)
+			if ((int)item.Name != 395)
 			{
 				continue;
 			}

@@ -83,7 +83,7 @@ public class PinballBattleLevelInfoView : UiPanelBase
 		Nullable pinballLevelConfigById = PinballConfig.Instance.GetPinballLevelConfigById(OpenParam.LevelId);
 		if (!pinballLevelConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "找不到关卡配置", new ReadOnlySpan<(string, object)>(("LevelId", (object)OpenParam.LevelId)));
+			Log.Instance.Error((ELogModule)330, (ELogAuthor)88, "找不到关卡配置", new ReadOnlySpan<(string, object)>(("LevelId", (object)OpenParam.LevelId)));
 			return;
 		}
 		LguiUtil instance = LguiUtil.Instance;

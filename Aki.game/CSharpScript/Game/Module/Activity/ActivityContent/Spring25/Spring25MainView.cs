@@ -432,7 +432,7 @@ public class Spring25MainView(UiViewInfo info) : UiViewBase(info)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("data count", spring25MainViewData.CharacterInvitedMap.Count);
 			buffer[1] = ("item count", CharacterItemCache.Count);
-			instance.Error((ELogModule)236, (ELogAuthor)65, "春节活动角色信息和UI节点不符，隐藏全部节点", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)239, (ELogAuthor)65, "春节活动角色信息和UI节点不符，隐藏全部节点", (ReadOnlySpan<(string, object)>)buffer);
 			{
 				foreach (ItemInMain value2 in CharacterItemCache.Values)
 				{

@@ -31,7 +31,7 @@ public class Tree<T>
 		T element = child.Element;
 		if (ChildMap.ContainsKey(element))
 		{
-			Log.Instance.Error((ELogModule)116, (ELogAuthor)16, "重复添加子节点！", ("element", (object)element));
+			Log.Instance.Error((ELogModule)119, (ELogAuthor)16, "重复添加子节点！", ("element", (object)element));
 			return;
 		}
 		child.Parent = this;
@@ -42,7 +42,7 @@ public class Tree<T>
 	{
 		if (ChildMap.ContainsKey(element))
 		{
-			Log.Instance.Error((ELogModule)116, (ELogAuthor)16, "重复添加子节点！", ("element", (object)element));
+			Log.Instance.Error((ELogModule)119, (ELogAuthor)16, "重复添加子节点！", ("element", (object)element));
 			return;
 		}
 		Tree<T> tree = new Tree<T>(element, this);
@@ -54,7 +54,7 @@ public class Tree<T>
 	{
 		if (Parent != null)
 		{
-			Log.Instance.Error((ELogModule)116, (ELogAuthor)16, "该节点已存在父节点！", ("element", (object)Element));
+			Log.Instance.Error((ELogModule)119, (ELogAuthor)16, "该节点已存在父节点！", ("element", (object)Element));
 			return;
 		}
 		Parent = parent;
@@ -65,7 +65,7 @@ public class Tree<T>
 	{
 		if (Parent != null)
 		{
-			Log.Instance.Error((ELogModule)116, (ELogAuthor)16, "该节点已存在父节点！", ("element", (object)Element));
+			Log.Instance.Error((ELogModule)119, (ELogAuthor)16, "该节点已存在父节点！", ("element", (object)Element));
 			return;
 		}
 		Parent = new Tree<T>(element);

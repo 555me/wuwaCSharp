@@ -11,15 +11,15 @@ public sealed class RogueWeeklyBlackFlowerResponse : IMessage<RogueWeeklyBlackFl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int UseFreeCountFieldNumber = 14;
+	public const int UseFreeCountFieldNumber = 4;
 
 	private int useFreeCount_;
 
-	public const int MaxFreeCountFieldNumber = 9;
+	public const int MaxFreeCountFieldNumber = 1;
 
 	private int maxFreeCount_;
 
@@ -178,20 +178,20 @@ public sealed class RogueWeeklyBlackFlowerResponse : IMessage<RogueWeeklyBlackFl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (MaxFreeCount != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(MaxFreeCount);
 		}
 		if (UseFreeCount != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(UseFreeCount);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RogueWeeklyBlackFlowerResponse : IMessage<RogueWeeklyBlackFl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 72u:
+			case 8u:
 				MaxFreeCount = input.ReadInt32();
 				break;
-			case 112u:
+			case 32u:
 				UseFreeCount = input.ReadInt32();
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

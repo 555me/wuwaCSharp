@@ -6,6 +6,7 @@ using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common;
+using CSharpScript.Game.Module.AdventureGuide;
 using CSharpScript.Game.Module.Common.InputView.Controller;
 using CSharpScript.Game.Module.InstanceDungeon;
 using CSharpScript.Game.Ui;
@@ -125,7 +126,7 @@ public class FormationController : UiControllerBase
 		}
 	}
 
-	private const bool DEFAULT_USE_FORMATION_3D_VIEW = false;
+	private const bool DEFAULT_USE_FORMATION_3D_VIEW = true;
 
 	private long? FormationViewOpenStartTimeMs;
 
@@ -195,6 +196,8 @@ public class FormationController : UiControllerBase
 
 	public void OpenBattleTeamView(int instanceDungeonId, bool isMulti = false, bool isNeedEntrance = true, bool isHideTitle = false, bool? canUseSpecialTrailRole = null)
 	{
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
 		BattleTeamModel instance = BattleTeamModel.Instance;
 		if (!isMulti)
 		{
@@ -205,7 +208,8 @@ public class FormationController : UiControllerBase
 		{
 			flag = RoleModel.Instance.CanUseSpecialTrialRole(instanceDungeonId);
 		}
-		if (!InstanceDungeonConfig.Instance.GetConfig(instanceDungeonId).HasValue)
+		Nullable config = InstanceDungeonConfig.Instance.GetConfig(instanceDungeonId);
+		if (!config.HasValue)
 		{
 			Log.Instance.Info((ELogModule)45, (ELogAuthor)108, "[BattleTeam]找不到副本数据，不能打开战前编队", default(ReadOnlySpan<(string, object)>));
 			return;
@@ -218,12 +222,18 @@ public class FormationController : UiControllerBase
 		}
 		else
 		{
-			RealOpenBattleTeamView(isHideTitle, flag == true);
+			InstanceDungeon value = config.Value;
+			RealOpenBattleTeamView((EDungeonSubType)value.InstSubType, isHideTitle, flag == true);
 		}
 	}
 
-	private void RealOpenBattleTeamView(bool isHideTitle, bool canUseSpecialTrailRole)
+	private void RealOpenBattleTeamView(EDungeonSubType instSubType, bool isHideTitle, bool canUseSpecialTrailRole)
 	{
+		if (instSubType == EDungeonSubType.DarkTide)
+		{
+			UiManager.Instance.OpenView(EUiViewName.DarkTideBattleTeamView);
+			return;
+		}
 		IEditBattleTeamViewParam param = new IEditBattleTeamViewParam
 		{
 			IsHideTitle = isHideTitle,
@@ -235,10 +245,12 @@ public class FormationController : UiControllerBase
 	public void CloseBattleTeamView()
 	{
 		BattleTeamModel.Instance.ResetAllSlots();
+		UiManager.Instance.CloseView(EUiViewName.BattleTeam2DView);
 		if (UiManager.Instance.IsViewShow(EUiViewName.BattleTeam2DView))
 		{
 			UiManager.Instance.CloseView(EUiViewName.BattleTeam2DView);
 		}
+		UiManager.Instance.CloseView(EUiViewName.DarkTideBattleTeamView);
 	}
 
 	public void ExitBattleTeam(bool bRequest = true)
@@ -262,6 +274,13 @@ public class FormationController : UiControllerBase
 		else if (UiManager.Instance.IsViewShow(EUiViewName.TeamRoleSelectView))
 		{
 			UiManager.Instance.CloseView(EUiViewName.TeamRoleSelectView, (bool _) =>
+			{
+				CloseBattleTeamView();
+			});
+		}
+		else if (UiManager.Instance.IsViewShow(EUiViewName.DarkTideBattleSelectRoleView))
+		{
+			UiManager.Instance.CloseView(EUiViewName.DarkTideBattleSelectRoleView, (bool _) =>
 			{
 				CloseBattleTeamView();
 			});
@@ -335,12 +354,12 @@ public class FormationController : UiControllerBase
 		{
 			return false;
 		}
-		return LocalStorage.GetPlayer(ELocalStoragePlayerKey.UseFormation3DView, defaultValue: false);
+		return LocalStorage.GetPlayer(ELocalStoragePlayerKey.UseFormation3DViewV2, defaultValue: true);
 	}
 
 	public void SetUseFormation3DView(bool use3dView)
 	{
-		LocalStorage.SetPlayer(ELocalStoragePlayerKey.UseFormation3DView, use3dView);
+		LocalStorage.SetPlayer(ELocalStoragePlayerKey.UseFormation3DViewV2, use3dView);
 	}
 
 	public void OpenFormationView(object? param = null, TOpenViewCallBack? finishCallback = null)

@@ -1,24 +1,20 @@
 using System;
 using System.Collections.Generic;
 
-public class ConditionListener<TParamType> : IConditionListener
+public class ConditionListener : IConditionListener
 {
-	private readonly Dictionary<TParamType, List<EventHandleEntry>> Handles = new Dictionary<TParamType, List<EventHandleEntry>>();
+	private readonly Dictionary<object, List<EventHandleEntry>> Handles = new Dictionary<object, List<EventHandleEntry>>();
 
-	private Dictionary<TParamType, List<EventHandleEntry>>? PendingAddHandlesInternal;
+	public Dictionary<object, List<EventHandleEntry>>? PendingAddHandles;
 
-	private Dictionary<TParamType, List<Delegate>>? PendingRemoveHandlesInternal;
-
-	public Dictionary<TParamType, List<EventHandleEntry>>? PendingAddHandles => PendingAddHandlesInternal;
-
-	public Dictionary<TParamType, List<Delegate>>? PendingRemoveHandles => PendingRemoveHandlesInternal;
+	public Dictionary<object, List<Delegate>>? PendingRemoveHandles;
 
 	public bool IsHandlesEmpty()
 	{
 		return Handles.Count == 0;
 	}
 
-	public bool Has(TParamType param, Delegate eventHandle)
+	public bool Has(object param, Delegate eventHandle)
 	{
 		if (!Handles.TryGetValue(param, out List<EventHandleEntry> value))
 		{
@@ -27,44 +23,44 @@ public class ConditionListener<TParamType> : IConditionListener
 		return value.ContainsHandle(eventHandle);
 	}
 
-	public bool IsInPendingAdd(TParamType conditionParam, Delegate handle)
+	public bool IsInPendingAdd(object conditionParam, Delegate handle)
 	{
-		if (PendingAddHandlesInternal == null)
+		if (PendingAddHandles == null)
 		{
 			return false;
 		}
-		if (!PendingAddHandlesInternal.TryGetValue(conditionParam, out List<EventHandleEntry> value))
+		if (!PendingAddHandles.TryGetValue(conditionParam, out List<EventHandleEntry> value))
 		{
 			return false;
 		}
 		return value.ContainsHandle(handle);
 	}
 
-	public bool IsInPendingRemove(TParamType conditionParam, Delegate handle)
+	public bool IsInPendingRemove(object conditionParam, Delegate handle)
 	{
-		if (PendingRemoveHandlesInternal == null)
+		if (PendingRemoveHandles == null)
 		{
 			return false;
 		}
-		if (!PendingRemoveHandlesInternal.TryGetValue(conditionParam, out List<Delegate> value))
+		if (!PendingRemoveHandles.TryGetValue(conditionParam, out List<Delegate> value))
 		{
 			return false;
 		}
 		return value.Contains(handle);
 	}
 
-	public List<EventHandleEntry>? GetHandlesByParam(TParamType param)
+	public List<EventHandleEntry>? GetHandlesByParam(object param)
 	{
 		Handles.TryGetValue(param, out List<EventHandleEntry> value);
 		return value;
 	}
 
-	public bool DeleteHandlesByParam(TParamType param)
+	public bool DeleteHandlesByParam(object param)
 	{
 		return Handles.Remove(param);
 	}
 
-	public bool Add(TParamType param, Delegate eventHandle, EHandleType handleType)
+	public bool Add(object param, Delegate eventHandle, EHandleType handleType)
 	{
 		if (!Handles.TryGetValue(param, out List<EventHandleEntry> value))
 		{
@@ -79,7 +75,7 @@ public class ConditionListener<TParamType> : IConditionListener
 		return true;
 	}
 
-	public bool Remove(TParamType param, Delegate eventHandle)
+	public bool Remove(object param, Delegate eventHandle)
 	{
 		if (!Handles.TryGetValue(param, out List<EventHandleEntry> value))
 		{
@@ -88,64 +84,64 @@ public class ConditionListener<TParamType> : IConditionListener
 		return value.RemoveHandle(eventHandle);
 	}
 
-	public bool AddToPendingAddHandles(TParamType conditionParam, Delegate handle, EHandleType handleType)
+	public bool AddToPendingAddHandles(object conditionParam, Delegate handle, EHandleType handleType)
 	{
-		if (PendingAddHandlesInternal == null)
+		if (PendingAddHandles == null)
 		{
-			PendingAddHandlesInternal = new Dictionary<TParamType, List<EventHandleEntry>>();
+			PendingAddHandles = new Dictionary<object, List<EventHandleEntry>>();
 		}
-		if (PendingAddHandlesInternal.TryGetValue(conditionParam, out List<EventHandleEntry> value) && value.ContainsHandle(handle))
+		if (PendingAddHandles.TryGetValue(conditionParam, out List<EventHandleEntry> value) && value.ContainsHandle(handle))
 		{
 			return false;
 		}
 		if (value == null)
 		{
 			value = new List<EventHandleEntry>();
-			PendingAddHandlesInternal[conditionParam] = value;
+			PendingAddHandles[conditionParam] = value;
 		}
 		value.Add(new EventHandleEntry(handle, handleType));
 		return true;
 	}
 
-	public bool AddToPendingRemoveHandles(TParamType conditionParam, Delegate handle)
+	public bool AddToPendingRemoveHandles(object conditionParam, Delegate handle)
 	{
-		if (PendingRemoveHandlesInternal == null)
+		if (PendingRemoveHandles == null)
 		{
-			PendingRemoveHandlesInternal = new Dictionary<TParamType, List<Delegate>>();
+			PendingRemoveHandles = new Dictionary<object, List<Delegate>>();
 		}
-		if (PendingRemoveHandlesInternal.TryGetValue(conditionParam, out List<Delegate> value) && value.Contains(handle))
+		if (PendingRemoveHandles.TryGetValue(conditionParam, out List<Delegate> value) && value.Contains(handle))
 		{
 			return false;
 		}
 		if (value == null)
 		{
 			value = new List<Delegate>();
-			PendingRemoveHandlesInternal[conditionParam] = value;
+			PendingRemoveHandles[conditionParam] = value;
 		}
 		value.Add(handle);
 		return true;
 	}
 
-	public bool RemoveFromPendingAddHandles(TParamType conditionParam, Delegate handle)
+	public bool RemoveFromPendingAddHandles(object conditionParam, Delegate handle)
 	{
-		if (PendingAddHandlesInternal == null)
+		if (PendingAddHandles == null)
 		{
 			return false;
 		}
-		if (!PendingAddHandlesInternal.TryGetValue(conditionParam, out List<EventHandleEntry> value))
+		if (!PendingAddHandles.TryGetValue(conditionParam, out List<EventHandleEntry> value))
 		{
 			return false;
 		}
 		return value.RemoveHandle(handle);
 	}
 
-	public bool RemoveFromPendingMoveHandles(TParamType conditionParam, Delegate handle)
+	public bool RemoveFromPendingMoveHandles(object conditionParam, Delegate handle)
 	{
-		if (PendingRemoveHandlesInternal == null)
+		if (PendingRemoveHandles == null)
 		{
 			return false;
 		}
-		if (!PendingRemoveHandlesInternal.TryGetValue(conditionParam, out List<Delegate> value))
+		if (!PendingRemoveHandles.TryGetValue(conditionParam, out List<Delegate> value))
 		{
 			return false;
 		}

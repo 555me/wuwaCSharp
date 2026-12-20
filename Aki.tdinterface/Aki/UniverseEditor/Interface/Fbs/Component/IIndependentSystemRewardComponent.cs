@@ -47,11 +47,6 @@ public struct IIndependentSystemRewardComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IIndependentSystemRewardComponent GetRootAsIIndependentSystemRewardComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIIndependentSystemRewardComponent(_bb, default);
@@ -73,75 +68,5 @@ public struct IIndependentSystemRewardComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IIndependentSystemRewardComponent> CreateIIndependentSystemRewardComponent(FlatBufferBuilder builder, bool Disabled = false, Offset<IDarkTideIndependentSystemReward> RewardTypeOffset = default(Offset<IDarkTideIndependentSystemReward>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddRewardType(builder, RewardTypeOffset);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIIndependentSystemRewardComponent(builder);
-	}
-
-	public static void StartIIndependentSystemRewardComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddRewardType(FlatBufferBuilder builder, Offset<IDarkTideIndependentSystemReward> rewardTypeOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, rewardTypeOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IIndependentSystemRewardComponent> EndIIndependentSystemRewardComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IIndependentSystemRewardComponent>(builder.EndTable());
-	}
-
-	public IIndependentSystemRewardComponentT UnPack()
-	{
-		IIndependentSystemRewardComponentT independentSystemRewardComponentT = new IIndependentSystemRewardComponentT();
-		UnPackTo(independentSystemRewardComponentT);
-		return independentSystemRewardComponentT;
-	}
-
-	public void UnPackTo(IIndependentSystemRewardComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.RewardType = (RewardType.HasValue ? RewardType.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IIndependentSystemRewardComponent> Pack(FlatBufferBuilder builder, IIndependentSystemRewardComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IDarkTideIndependentSystemReward> rewardTypeOffset = ((_o.RewardType == null) ? default(Offset<IDarkTideIndependentSystemReward>) : IDarkTideIndependentSystemReward.Pack(builder, _o.RewardType));
-		return CreateIIndependentSystemRewardComponent(builder, _o.Disabled, rewardTypeOffset, _o.NullMask);
 	}
 }

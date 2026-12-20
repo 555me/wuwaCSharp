@@ -147,7 +147,7 @@ public class PathDrivenActorRuntimeController
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("PbDataId", pathDrivenActorRuntimeController.OwnerPbDataId);
 								buffer[1] = ("Error", "Behavior 返回 false");
-								instance.Error((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 切轨行为失败，执行箱子切轨兜底", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 切轨行为失败，执行箱子切轨兜底", (ReadOnlySpan<(string, object)>)buffer);
 								ActorExtensions.D_K2_SetActorTransform(runtimeData.Actor, ref _003CstartTransform_003E5__5, false, (FHitResult)null, true);
 							}
 							runtimeData.CurrentTrackIndex = _003CnextTrackIndex_003E5__2;
@@ -490,7 +490,7 @@ public class PathDrivenActorRuntimeController
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", OwnerPbDataId);
 			buffer[1] = ("ActorBlueprintPath", SpawnRule.ActorBlueprintPath);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 创建Actor失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 创建Actor失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		val.SetActorTickEnabled(false);
@@ -502,7 +502,7 @@ public class PathDrivenActorRuntimeController
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("PbDataId", OwnerPbDataId);
 			buffer2[1] = ("ActorBlueprintPath", SpawnRule.ActorBlueprintPath);
-			instance2.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] Actor缺少KuroSceneItemMoveComponent", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] Actor缺少KuroSceneItemMoveComponent", (ReadOnlySpan<(string, object)>)buffer2);
 			ActorSystem.Instance.Put("[PathDrivenActorSpawnerComponent] InvalidMoveComponent", val, (TClearFunction)null);
 			return null;
 		}
@@ -559,13 +559,13 @@ public class PathDrivenActorRuntimeController
 
 	private void StartActorMove(IPathDrivenActorRuntimeData runtimeData, SceneItemMoveComponent.SceneItemSplineMoveAtConstantTimeParam moveParam, int splineEntityId)
 	{
-		if (!runtimeData.MoveComponent.StartMoveWithSplineAtConstantTime(moveParam.Spline, moveParam.IsRepeat, moveParam.IsCycle, moveParam.IsKeepLookAt, moveParam.TimeSec, moveParam.TimeDisCurve, moveParam.StartTimeOffset, moveParam.StartDis, moveParam.EndDis))
+		if (!runtimeData.MoveComponent.StartMoveWithSplineAtConstantTime(moveParam.Spline, moveParam.IsRepeat, moveParam.IsCycle, moveParam.IsKeepLookAt, moveParam.TimeSec, moveParam.TimeDisCurve, moveParam.StartTimeOffset, moveParam.StartDis, moveParam.EndDis, false, 0f))
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", OwnerPbDataId);
 			buffer[1] = ("SplineEntityId", splineEntityId);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 原生样条移动启动失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorSpawnerComponent] 原生样条移动启动失败", (ReadOnlySpan<(string, object)>)buffer);
 			CleanupActiveRuntimeData(runtimeData, "[PathDrivenActorSpawnerComponent] StartMoveFailed");
 		}
 		else
@@ -662,7 +662,7 @@ public class PathDrivenActorRuntimeController
 		}
 		else if (IsLoopMode)
 		{
-			Log.Instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 闭环模式未启用初始铺设，不会生成任何Actor", new ReadOnlySpan<(string, object)>(("PbDataId", (object)OwnerPbDataId)));
+			Log.Instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 闭环模式未启用初始铺设，不会生成任何Actor", new ReadOnlySpan<(string, object)>(("PbDataId", (object)OwnerPbDataId)));
 		}
 		SyncStagnationFromContext();
 		NotifyBatchSpawnedChanged(isBatchSpawned: true);
@@ -679,7 +679,7 @@ public class PathDrivenActorRuntimeController
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", OwnerPbDataId);
 			buffer[1] = ("TrackCount", TrackList.Count);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 未启用链式轨道时初始铺设仅使用第一条样条", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 未启用链式轨道时初始铺设仅使用第一条样条", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		int num = ((!IsChainMode) ? 1 : TrackList.Count);
 		List<float> list = new List<float>();
@@ -724,7 +724,7 @@ public class PathDrivenActorRuntimeController
 				buffer2[1] = ("MaxActiveActorCount", 50);
 				buffer2[2] = ("CoveredTimeSec", num6);
 				buffer2[3] = ("TotalTimeSec", num2);
-				instance2.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 初始铺设数量达到硬上限，停止铺设", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 初始铺设数量达到硬上限，停止铺设", (ReadOnlySpan<(string, object)>)buffer2);
 				break;
 			}
 			if (valueOrDefault > 0 && activeRuntimeCount >= valueOrDefault)
@@ -737,7 +737,7 @@ public class PathDrivenActorRuntimeController
 					buffer3[1] = ("MaxActiveCount", valueOrDefault);
 					buffer3[2] = ("CoveredTimeSec", num6);
 					buffer3[3] = ("TotalTimeSec", num2);
-					instance3.Warn((ELogModule)342, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 链式初始铺设受MaxActiveCount限制提前结束，链尾部分未铺满", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Warn((ELogModule)345, (ELogAuthor)101, "[PathDrivenActorRuntimeController] 链式初始铺设受MaxActiveCount限制提前结束，链尾部分未铺满", (ReadOnlySpan<(string, object)>)buffer3);
 				}
 				break;
 			}

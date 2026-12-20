@@ -13,17 +13,17 @@ public sealed class FloroRanchStartPlayResponse : IMessage<FloroRanchStartPlayRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int PlayInfoFieldNumber = 10;
+	public const int PlayInfoFieldNumber = 13;
 
 	private FloroRanchPlayInfo playInfo_;
 
-	public const int TaskFieldNumber = 12;
+	public const int TaskFieldNumber = 1;
 
-	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(98u, FloroRanchPlayTask.Parser);
+	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(10u, FloroRanchPlayTask.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayTask> task_ = new RepeatedField<FloroRanchPlayTask>();
 
@@ -169,17 +169,17 @@ public sealed class FloroRanchStartPlayResponse : IMessage<FloroRanchStartPlayRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		task_.WriteTo(ref output, _repeated_task_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (playInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)PlayInfo);
 		}
-		task_.WriteTo(ref output, _repeated_task_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -250,18 +250,18 @@ public sealed class FloroRanchStartPlayResponse : IMessage<FloroRanchStartPlayRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 10u:
+				task_.AddEntriesFrom(ref input, _repeated_task_codec);
+				break;
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 106u:
 				if (playInfo_ == null)
 				{
 					PlayInfo = new FloroRanchPlayInfo();
 				}
 				input.ReadMessage((IMessage)(object)PlayInfo);
-				break;
-			case 98u:
-				task_.AddEntriesFrom(ref input, _repeated_task_codec);
 				break;
 			}
 		}

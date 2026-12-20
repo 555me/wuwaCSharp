@@ -63,7 +63,7 @@ public class SolarSchoolDayTransitionAction : SolarSchoolActionBase
 				val2.GetResult();
 				if (!solarSchoolDayTransitionAction.IsDone() && _003Cmodel_003E5__2.RootViewModel?.PlayDayTransition?.Invoke(solarSchoolDayTransitionAction.TransitionType, solarSchoolDayTransitionAction.OnPlayFinish) != true)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 跨天动效起播失败，跳过表现直接跨天", new ReadOnlySpan<(string, object)>(("transitionType", (object)solarSchoolDayTransitionAction.TransitionType)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 跨天动效起播失败，跳过表现直接跨天", new ReadOnlySpan<(string, object)>(("transitionType", (object)solarSchoolDayTransitionAction.TransitionType)));
 					solarSchoolDayTransitionAction.MarkDone();
 				}
 			}
@@ -112,12 +112,12 @@ public class SolarSchoolDayTransitionAction : SolarSchoolActionBase
 		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 		if (TransitionType == ESolarSchoolTimeTransition.None)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] DayTransitionAction 缺少有效 TransitionType", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] DayTransitionAction 缺少有效 TransitionType", default(ReadOnlySpan<(string, object)>));
 			MarkFailed();
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 跨天动效开始", new ReadOnlySpan<(string, object)>(("transitionType", (object)TransitionType)));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 跨天动效开始", new ReadOnlySpan<(string, object)>(("transitionType", (object)TransitionType)));
 			UniTaskExtensions.Forget(PlayAsync());
 		}
 	}

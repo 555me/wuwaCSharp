@@ -11,7 +11,7 @@ public sealed class BossRushBuffChooseResultRequest : IMessage<BossRushBuffChoos
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 5;
+	public const int IndexFieldNumber = 8;
 
 	private int index_;
 
@@ -126,7 +126,7 @@ public sealed class BossRushBuffChooseResultRequest : IMessage<BossRushBuffChoos
 	{
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BossRushBuffChooseResultRequest : IMessage<BossRushBuffChoos
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

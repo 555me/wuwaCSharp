@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -10,56 +9,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(560, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 560)]
 public class UKuroCharacterAnimationComponent : UActorComponent, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __SetOriginLocation_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVector Location;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 112)]
-	protected ref struct __GetTransformOffsetInWorld_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FTransform Child;
-
-		[FieldOffset(48)]
-		public FTransform Parent;
-
-		[FieldOffset(96)]
-		public bool InUseLocalMode;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 144)]
-	protected ref struct __D_GetTransformOffsetInWorld_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FTransformDouble Child;
-
-		[FieldOffset(64)]
-		public FTransformDouble Parent;
-
-		[FieldOffset(128)]
-		public bool InUseLocalMode;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 32)]
-	protected ref struct __AddModelQuat_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FQuat Quat;
-
-		[FieldOffset(16)]
-		public bool LockCenter;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 12)]
-	protected ref struct __AddModelLocation_FunctionParams
-	{
-		[FieldOffset(0)]
-		public FVector Offset;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroComponent.KuroCharacterAnimationComponent";
 
 	private static nint _ClassPtr;
@@ -69,22 +18,6 @@ public class UKuroCharacterAnimationComponent : UActorComponent, IUnrealUObject,
 	internal static int __PropertyOffset_BufferTimeLength;
 
 	internal static int __PropertyOffset_BufferNowTime;
-
-	private static nint __StopModelBuffer_NativeFunctionPtr;
-
-	private static nint __SetOriginLocation_NativeFunctionPtr;
-
-	private static nint __ResetModelQuat_NativeFunctionPtr;
-
-	private static nint __ResetModelLocation_NativeFunctionPtr;
-
-	private static nint __GetTransformOffsetInWorld_NativeFunctionPtr;
-
-	private static nint __D_GetTransformOffsetInWorld_NativeFunctionPtr;
-
-	private static nint __AddModelQuat_NativeFunctionPtr;
-
-	private static nint __AddModelLocation_NativeFunctionPtr;
 
 	public unsafe float BufferTimeLength
 	{
@@ -125,73 +58,79 @@ public class UKuroCharacterAnimationComponent : UActorComponent, IUnrealUObject,
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void StopModelBuffer()
+	public void StopModelBuffer()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __StopModelBuffer_NativeFunctionPtr, null);
+		__StopModelBuffer_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetOriginLocation(FVector Location)
+	public void SetOriginLocation(FVector Location)
 	{
-		__SetOriginLocation_FunctionParams* ptr = (__SetOriginLocation_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetOriginLocation_NativeFunctionPtr, ptr);
-		ptr->Location = Location;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetOriginLocation_NativeFunctionPtr, ptr);
+		__SetOriginLocation_Internal(NativePtr, Location);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void ResetModelQuat()
+	public void ResetModelQuat()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ResetModelQuat_NativeFunctionPtr, null);
+		__ResetModelQuat_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void ResetModelLocation()
+	public void ResetModelLocation()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ResetModelLocation_NativeFunctionPtr, null);
+		__ResetModelLocation_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
 	public unsafe void GetTransformOffsetInWorld(FTransform Child, FTransform Parent, bool InUseLocalMode = false)
 	{
-		__GetTransformOffsetInWorld_FunctionParams* ptr = (__GetTransformOffsetInWorld_FunctionParams*)(((long)stackalloc byte[127] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetTransformOffsetInWorld_NativeFunctionPtr, ptr);
-		ptr->Child = Child;
-		ptr->Parent = Parent;
-		ptr->InUseLocalMode = InUseLocalMode;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetTransformOffsetInWorld_NativeFunctionPtr, ptr);
+		ref FTransform reference = ref *(FTransform*)(((long)stackalloc byte[63] + 15L) & -16);
+		reference = Child;
+		ref FTransform reference2 = ref *(FTransform*)(((long)stackalloc byte[63] + 15L) & -16);
+		reference2 = Parent;
+		__GetTransformOffsetInWorld_Internal(NativePtr, in reference, in reference2, InUseLocalMode);
 	}
 
-	[SkipLocalsInit]
 	public unsafe void D_GetTransformOffsetInWorld(FTransformDouble Child, FTransformDouble Parent, bool InUseLocalMode = false)
 	{
-		__D_GetTransformOffsetInWorld_FunctionParams* ptr = (__D_GetTransformOffsetInWorld_FunctionParams*)(((long)stackalloc byte[159] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__D_GetTransformOffsetInWorld_NativeFunctionPtr, ptr);
-		ptr->Child = Child;
-		ptr->Parent = Parent;
-		ptr->InUseLocalMode = InUseLocalMode;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __D_GetTransformOffsetInWorld_NativeFunctionPtr, ptr);
+		ref FTransformDouble reference = ref *(FTransformDouble*)(((long)stackalloc byte[79] + 15L) & -16);
+		reference = Child;
+		ref FTransformDouble reference2 = ref *(FTransformDouble*)(((long)stackalloc byte[79] + 15L) & -16);
+		reference2 = Parent;
+		__D_GetTransformOffsetInWorld_Internal(NativePtr, in reference, in reference2, InUseLocalMode);
 	}
 
-	[SkipLocalsInit]
 	public unsafe void AddModelQuat(FQuat Quat, bool LockCenter)
 	{
-		__AddModelQuat_FunctionParams* ptr = (__AddModelQuat_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__AddModelQuat_NativeFunctionPtr, ptr);
-		ptr->Quat = Quat;
-		ptr->LockCenter = LockCenter;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __AddModelQuat_NativeFunctionPtr, ptr);
+		ref FQuat reference = ref *(FQuat*)(((long)stackalloc byte[31] + 15L) & -16);
+		reference = Quat;
+		__AddModelQuat_Internal(NativePtr, in reference, LockCenter);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void AddModelLocation(FVector Offset)
+	public void AddModelLocation(FVector Offset)
 	{
-		__AddModelLocation_FunctionParams* ptr = (__AddModelLocation_FunctionParams*)(((long)stackalloc byte[27] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__AddModelLocation_NativeFunctionPtr, ptr);
-		ptr->Offset = Offset;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __AddModelLocation_NativeFunctionPtr, ptr);
+		__AddModelLocation_Internal(NativePtr, Offset);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __StopModelBuffer_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetOriginLocation_Internal(nint @this, FVector Location);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ResetModelQuat_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ResetModelLocation_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GetTransformOffsetInWorld_Internal(nint @this, in FTransform Child, in FTransform Parent, bool InUseLocalMode);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __D_GetTransformOffsetInWorld_Internal(nint @this, in FTransformDouble Child, in FTransformDouble Parent, bool InUseLocalMode);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __AddModelQuat_Internal(nint @this, in FQuat Quat, bool LockCenter);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __AddModelLocation_Internal(nint @this, FVector Offset);
 
 	static UKuroCharacterAnimationComponent()
 	{

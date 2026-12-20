@@ -34,11 +34,6 @@ public struct IPathLineFacingCustomDirection : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPathLineFacingCustomDirection GetRootAsIPathLineFacingCustomDirection(ByteBuffer _bb)
 	{
 		return GetRootAsIPathLineFacingCustomDirection(_bb, default);
@@ -60,60 +55,5 @@ public struct IPathLineFacingCustomDirection : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPathLineFacingCustomDirection> CreateIPathLineFacingCustomDirection(FlatBufferBuilder builder, EPathLineFacingType Type = EPathLineFacingType.Current, float Yaw = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddYaw(builder, Yaw);
-		AddType(builder, Type);
-		return EndIPathLineFacingCustomDirection(builder);
-	}
-
-	public static void StartIPathLineFacingCustomDirection(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPathLineFacingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddYaw(FlatBufferBuilder builder, float yaw)
-	{
-		builder.AddFloat(1, yaw, 0.0);
-	}
-
-	public static Offset<IPathLineFacingCustomDirection> EndIPathLineFacingCustomDirection(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPathLineFacingCustomDirection>(builder.EndTable());
-	}
-
-	public IPathLineFacingCustomDirectionT UnPack()
-	{
-		IPathLineFacingCustomDirectionT pathLineFacingCustomDirectionT = new IPathLineFacingCustomDirectionT();
-		UnPackTo(pathLineFacingCustomDirectionT);
-		return pathLineFacingCustomDirectionT;
-	}
-
-	public void UnPackTo(IPathLineFacingCustomDirectionT _o)
-	{
-		_o.Type = Type;
-		_o.Yaw = Yaw;
-	}
-
-	public static Offset<IPathLineFacingCustomDirection> Pack(FlatBufferBuilder builder, IPathLineFacingCustomDirectionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPathLineFacingCustomDirection(builder, _o.Type, _o.Yaw);
 	}
 }

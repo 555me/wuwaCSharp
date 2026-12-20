@@ -11,11 +11,11 @@ public sealed class SetFanNumberOfTurnsRequest : IMessage<SetFanNumberOfTurnsReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int NumberOfTurnsFieldNumber = 14;
+	public const int NumberOfTurnsFieldNumber = 7;
 
 	private int numberOfTurns_;
 
@@ -151,15 +151,15 @@ public sealed class SetFanNumberOfTurnsRequest : IMessage<SetFanNumberOfTurnsReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt64(EntityId);
-		}
 		if (NumberOfTurns != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(NumberOfTurns);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class SetFanNumberOfTurnsRequest : IMessage<SetFanNumberOfTurnsReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
-				EntityId = input.ReadInt64();
-				break;
-			case 112u:
+			case 56u:
 				NumberOfTurns = input.ReadInt32();
+				break;
+			case 72u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

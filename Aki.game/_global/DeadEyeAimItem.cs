@@ -151,7 +151,7 @@ public class DeadEyeAimItem : UiPanelBase
 		if (sequenceName == "Start")
 		{
 			DeadEyeModeModel.Instance.ViewStartSequenceFinish = true;
-			Log.Instance.Info((ELogModule)311, (ELogAuthor)19, "死眼玩法：播放AimItem动画完成", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)314, (ELogAuthor)19, "死眼玩法：播放AimItem动画完成", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 }

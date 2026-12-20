@@ -480,7 +480,7 @@ public class CalabashUnlockItemView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 		Log instance = Log.Instance;
 		CalabashDevelopReward value = ConfigData.Value;
 		(string, object) reference = ("目标幻象Id", value.MonsterId);
-		instance.Info((ELogModule)158, (ELogAuthor)10, "跳转到鸣域终端收集页签", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)161, (ELogAuthor)10, "跳转到鸣域终端收集页签", new ReadOnlySpan<(string, object)>(in reference));
 		CloseViewOrShowNextData();
 		CalabashController instance2 = CalabashController.Instance;
 		value = ConfigData.Value;
@@ -491,7 +491,7 @@ public class CalabashUnlockItemView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 	{
 		if (UnlockTipsList.Count > 0)
 		{
-			Log.Instance.Info((ELogModule)158, (ELogAuthor)10, "刷新下个声骸数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)161, (ELogAuthor)10, "刷新下个声骸数据", default(ReadOnlySpan<(string, object)>));
 			Refresh();
 		}
 		else

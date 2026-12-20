@@ -13,13 +13,13 @@ public sealed class GivebackRewardRequest : IMessage<GivebackRewardRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardIdFieldNumber = 12;
+	public const int RewardIdFieldNumber = 11;
 
 	private int rewardId_;
 
-	public const int RwdIdFieldNumber = 2;
+	public const int RwdIdFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_rwdId_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_rwdId_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> rwdId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class GivebackRewardRequest : IMessage<GivebackRewardRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		rwdId_.WriteTo(ref output, _repeated_rwdId_codec);
 		if (RewardId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(RewardId);
 		}
+		rwdId_.WriteTo(ref output, _repeated_rwdId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class GivebackRewardRequest : IMessage<GivebackRewardRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
-				rwdId_.AddEntriesFrom(ref input, _repeated_rwdId_codec);
-				break;
-			case 96u:
+			case 88u:
 				RewardId = input.ReadInt32();
+				break;
+			case 120u:
+			case 122u:
+				rwdId_.AddEntriesFrom(ref input, _repeated_rwdId_codec);
 				break;
 			}
 		}

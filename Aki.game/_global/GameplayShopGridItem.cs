@@ -1,8 +1,8 @@
 using CSharpScript.Game.Module.Util;
 
-public class GameplayShopGridItem : GameplayShopItem, IGridProxy<IGameplayShopItemProxy>
+public class GameplayShopGridItem : GameplayShopItem, IGridProxy<IGameplayShopItemProxy>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<IGameplayShopItemProxy>, IGameplayShopItemProxy>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

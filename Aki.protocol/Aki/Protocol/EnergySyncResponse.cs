@@ -13,13 +13,13 @@ public sealed class EnergySyncResponse : IMessage<EnergySyncResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 7;
+	public const int ErrCodeFieldNumber = 4;
 
 	private ErrorCode errCode_;
 
-	public const int SyncInfoListFieldNumber = 3;
+	public const int SyncInfoListFieldNumber = 1;
 
-	private static readonly FieldCodec<EnergyInfo> _repeated_syncInfoList_codec = FieldCodec.ForMessage<EnergyInfo>(26u, EnergyInfo.Parser);
+	private static readonly FieldCodec<EnergyInfo> _repeated_syncInfoList_codec = FieldCodec.ForMessage<EnergyInfo>(10u, EnergyInfo.Parser);
 
 	private readonly RepeatedField<EnergyInfo> syncInfoList_ = new RepeatedField<EnergyInfo>();
 
@@ -145,7 +145,7 @@ public sealed class EnergySyncResponse : IMessage<EnergySyncResponse>, IMessage,
 		syncInfoList_.WriteTo(ref output, _repeated_syncInfoList_codec);
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class EnergySyncResponse : IMessage<EnergySyncResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 10u:
 				syncInfoList_.AddEntriesFrom(ref input, _repeated_syncInfoList_codec);
 				break;
-			case 56u:
+			case 32u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

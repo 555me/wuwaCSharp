@@ -11,23 +11,23 @@ public sealed class RogueWeeklyResultNotify : IMessage<RogueWeeklyResultNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurLayerFieldNumber = 11;
+	public const int CurLayerFieldNumber = 4;
 
 	private int curLayer_;
 
-	public const int MaxLayerFieldNumber = 4;
+	public const int MaxLayerFieldNumber = 1;
 
 	private int maxLayer_;
 
-	public const int ScoreFieldNumber = 10;
+	public const int ScoreFieldNumber = 2;
 
 	private int score_;
 
-	public const int ExtraScoreFieldNumber = 9;
+	public const int ExtraScoreFieldNumber = 11;
 
 	private int extraScore_;
 
-	public const int UseRecommendRoleFieldNumber = 7;
+	public const int UseRecommendRoleFieldNumber = 9;
 
 	private bool useRecommendRole_;
 
@@ -234,28 +234,28 @@ public sealed class RogueWeeklyResultNotify : IMessage<RogueWeeklyResultNotify>,
 	{
 		if (MaxLayer != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(MaxLayer);
-		}
-		if (UseRecommendRole)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(UseRecommendRole);
-		}
-		if (ExtraScore != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ExtraScore);
 		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Score);
 		}
 		if (CurLayer != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(CurLayer);
+		}
+		if (UseRecommendRole)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(UseRecommendRole);
+		}
+		if (ExtraScore != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ExtraScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class RogueWeeklyResultNotify : IMessage<RogueWeeklyResultNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				MaxLayer = input.ReadInt32();
 				break;
-			case 56u:
-				UseRecommendRole = input.ReadBool();
-				break;
-			case 72u:
-				ExtraScore = input.ReadInt32();
-				break;
-			case 80u:
+			case 16u:
 				Score = input.ReadInt32();
 				break;
-			case 88u:
+			case 32u:
 				CurLayer = input.ReadInt32();
+				break;
+			case 72u:
+				UseRecommendRole = input.ReadBool();
+				break;
+			case 88u:
+				ExtraScore = input.ReadInt32();
 				break;
 			}
 		}

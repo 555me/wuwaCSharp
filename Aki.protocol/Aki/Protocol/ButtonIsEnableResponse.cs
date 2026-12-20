@@ -13,21 +13,21 @@ public sealed class ButtonIsEnableResponse : IMessage<ButtonIsEnableResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int TypeFieldNumber = 2;
+	public const int TypeFieldNumber = 6;
 
 	private ButtonType type_;
 
-	public const int EnableFieldNumber = 14;
+	public const int EnableFieldNumber = 15;
 
 	private bool enable_;
 
-	public const int ResultFieldNumber = 11;
+	public const int ResultFieldNumber = 12;
 
-	private static readonly FieldCodec<ButtonEnableResult> _repeated_result_codec = FieldCodec.ForMessage<ButtonEnableResult>(90u, ButtonEnableResult.Parser);
+	private static readonly FieldCodec<ButtonEnableResult> _repeated_result_codec = FieldCodec.ForMessage<ButtonEnableResult>(98u, ButtonEnableResult.Parser);
 
 	private readonly RepeatedField<ButtonEnableResult> result_ = new RepeatedField<ButtonEnableResult>();
 
@@ -198,18 +198,18 @@ public sealed class ButtonIsEnableResponse : IMessage<ButtonIsEnableResponse>, I
 	{
 		if (Type != ButtonType.Home)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Type);
 		}
+		result_.WriteTo(ref output, _repeated_result_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
-		result_.WriteTo(ref output, _repeated_result_codec);
 		if (Enable)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(Enable);
 		}
 		if (_unknownFields != null)
@@ -285,16 +285,16 @@ public sealed class ButtonIsEnableResponse : IMessage<ButtonIsEnableResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 48u:
 				Type = (ButtonType)input.ReadEnum();
 				break;
-			case 72u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 98u:
 				result_.AddEntriesFrom(ref input, _repeated_result_codec);
 				break;
-			case 112u:
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 120u:
 				Enable = input.ReadBool();
 				break;
 			}

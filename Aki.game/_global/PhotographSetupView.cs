@@ -1182,7 +1182,7 @@ public class PhotographSetupView(UiViewInfo info) : UiViewBase(info)
 						}
 						goto IL_00dc;
 					}
-					Log.Instance.Error((ELogModule)292, (ELogAuthor)59, "Invalid OpenParam", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)295, (ELogAuthor)59, "Invalid OpenParam", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;

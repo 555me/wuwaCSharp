@@ -11,7 +11,7 @@ public sealed class HoldWeaponPush : IMessage<HoldWeaponPush>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
@@ -151,15 +151,15 @@ public sealed class HoldWeaponPush : IMessage<HoldWeaponPush>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt64(EntityId);
-		}
 		if (WeaponEntityId != 0L)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt64(WeaponEntityId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HoldWeaponPush : IMessage<HoldWeaponPush>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				EntityId = input.ReadInt64();
-				break;
 			case 64u:
 				WeaponEntityId = input.ReadInt64();
+				break;
+			case 80u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

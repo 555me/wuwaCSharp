@@ -69,5 +69,31 @@ public enum ECharMoveState
 	[OriginalName("MoveGongduola")]
 	MoveGongduola,
 	[OriginalName("MoveVehicle")]
-	MoveVehicle
+	MoveVehicle,
+	[OriginalName("MoveWalkOnAir")]
+	MoveWalkOnAir,
+	[OriginalName("MoveBreakWeakness")]
+	MoveBreakWeakness,
+	[OriginalName("MoveFloating")]
+	MoveFloating,
+	[OriginalName("MoveRise")]
+	MoveRise,
+	[OriginalName("MoveDrop")]
+	MoveDrop,
+	[OriginalName("MoveFloatingGround")]
+	MoveFloatingGround,
+	[OriginalName("MoveMechHover")]
+	MoveMechHover,
+	[OriginalName("MoveMechJetFlight")]
+	MoveMechJetFlight,
+	[OriginalName("MoveDiving")]
+	MoveDiving,
+	[OriginalName("MoveFlowerFlying")]
+	MoveFlowerFlying,
+	[OriginalName("MoveBudClimbing")]
+	MoveBudClimbing,
+	[OriginalName("MoveMechHoverMoving")]
+	MoveMechHoverMoving,
+	[OriginalName("MoveMechHoverMoveStop")]
+	MoveMechHoverMoveStop
 }

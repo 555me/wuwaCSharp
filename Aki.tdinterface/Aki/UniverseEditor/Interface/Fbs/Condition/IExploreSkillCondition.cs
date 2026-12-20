@@ -21,11 +21,6 @@ public struct IExploreSkillCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IExploreSkillCondition GetRootAsIExploreSkillCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIExploreSkillCondition(_bb, default);
@@ -47,53 +42,5 @@ public struct IExploreSkillCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IExploreSkillCondition> CreateIExploreSkillCondition(FlatBufferBuilder builder, EExploreSkillConditionType Type = EExploreSkillConditionType.PlayerAirBubbleEnabled)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIExploreSkillCondition(builder);
-	}
-
-	public static void StartIExploreSkillCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EExploreSkillConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IExploreSkillCondition> EndIExploreSkillCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IExploreSkillCondition>(builder.EndTable());
-	}
-
-	public IExploreSkillConditionT UnPack()
-	{
-		IExploreSkillConditionT exploreSkillConditionT = new IExploreSkillConditionT();
-		UnPackTo(exploreSkillConditionT);
-		return exploreSkillConditionT;
-	}
-
-	public void UnPackTo(IExploreSkillConditionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IExploreSkillCondition> Pack(FlatBufferBuilder builder, IExploreSkillConditionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIExploreSkillCondition(builder, _o.Type);
 	}
 }

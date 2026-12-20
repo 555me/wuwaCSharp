@@ -287,7 +287,7 @@ public class SheriffModel : ModelBase
 			}
 			sheriffAnomalyInfo.UpdateByProto(val, zoneId);
 		}
-		Log.Instance.Info((ELogModule)344, (ELogAuthor)78, $"UpdateAnomalyInfo LastCacheAnomaly={LastCacheAnomaly} LastCacheClue={LastCacheClue}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)347, (ELogAuthor)78, $"UpdateAnomalyInfo LastCacheAnomaly={LastCacheAnomaly} LastCacheClue={LastCacheClue}", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void UpdateCriminalInfo(IEnumerable<SheriffCriminalInfo> info, int? zoneId = null)

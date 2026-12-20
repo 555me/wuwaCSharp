@@ -60,7 +60,7 @@ public class PlayerElementalCoreReturnAbility(ELevelEntityAbilityType Type, EAbi
 		Nullable landedFoundationCoreTransform = component.GetLandedFoundationCoreTransform();
 		if (!landedFoundationCoreTransform.HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "归还核心时取不到目标底座核心位姿，进行重置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "归还核心时取不到目标底座核心位姿，进行重置", default(ReadOnlySpan<(string, object)>));
 			component.ResetElementalCore();
 			return;
 		}

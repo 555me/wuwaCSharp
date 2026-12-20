@@ -95,11 +95,11 @@ public class Rotator : IRotator, IClearable, ILogFormattedPrint
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		AppendInterpolatedStringHandler val = new AppendInterpolatedStringHandler(27, 3, sb);
 		val.AppendLiteral("(Pitch = ");
-		val.AppendFormatted<float>(Pitch);
+		val.AppendFormatted(Pitch);
 		val.AppendLiteral(", Yaw = ");
-		val.AppendFormatted<float>(Yaw);
+		val.AppendFormatted(Yaw);
 		val.AppendLiteral(", Roll = ");
-		val.AppendFormatted<float>(Roll);
+		val.AppendFormatted(Roll);
 		val.AppendLiteral(")");
 		sb.Append(ref val);
 	}

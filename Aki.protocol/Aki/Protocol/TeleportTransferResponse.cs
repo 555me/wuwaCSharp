@@ -12,35 +12,35 @@ public sealed class TeleportTransferResponse : IMessage<TeleportTransferResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int MapIdFieldNumber = 14;
+	public const int MapIdFieldNumber = 7;
 
 	private int mapId_;
 
-	public const int PosXFieldNumber = 9;
+	public const int PosXFieldNumber = 10;
 
 	private float posX_;
 
-	public const int PosYFieldNumber = 3;
+	public const int PosYFieldNumber = 11;
 
 	private float posY_;
 
-	public const int PosZFieldNumber = 2;
+	public const int PosZFieldNumber = 3;
 
 	private float posZ_;
 
-	public const int PitchFieldNumber = 7;
+	public const int PitchFieldNumber = 14;
 
 	private float pitch_;
 
-	public const int YawFieldNumber = 15;
+	public const int YawFieldNumber = 2;
 
 	private float yaw_;
 
-	public const int RollFieldNumber = 12;
+	public const int RollFieldNumber = 15;
 
 	private float roll_;
 
@@ -314,45 +314,45 @@ public sealed class TeleportTransferResponse : IMessage<TeleportTransferResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PosZ != 0f)
+		if (Yaw != 0f)
 		{
 			output.WriteRawTag((byte)21);
-			output.WriteFloat(PosZ);
+			output.WriteFloat(Yaw);
 		}
-		if (PosY != 0f)
+		if (PosZ != 0f)
 		{
 			output.WriteRawTag((byte)29);
-			output.WriteFloat(PosY);
-		}
-		if (Pitch != 0f)
-		{
-			output.WriteRawTag((byte)61);
-			output.WriteFloat(Pitch);
-		}
-		if (PosX != 0f)
-		{
-			output.WriteRawTag((byte)77);
-			output.WriteFloat(PosX);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteEnum((int)ErrorCode);
-		}
-		if (Roll != 0f)
-		{
-			output.WriteRawTag((byte)101);
-			output.WriteFloat(Roll);
+			output.WriteFloat(PosZ);
 		}
 		if (MapId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(MapId);
 		}
-		if (Yaw != 0f)
+		if (PosX != 0f)
+		{
+			output.WriteRawTag((byte)85);
+			output.WriteFloat(PosX);
+		}
+		if (PosY != 0f)
+		{
+			output.WriteRawTag((byte)93);
+			output.WriteFloat(PosY);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
+		}
+		if (Pitch != 0f)
+		{
+			output.WriteRawTag((byte)117);
+			output.WriteFloat(Pitch);
+		}
+		if (Roll != 0f)
 		{
 			output.WriteRawTag((byte)125);
-			output.WriteFloat(Yaw);
+			output.WriteFloat(Roll);
 		}
 		if (_unknownFields != null)
 		{
@@ -466,28 +466,28 @@ public sealed class TeleportTransferResponse : IMessage<TeleportTransferResponse
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 21u:
-				PosZ = input.ReadFloat();
+				Yaw = input.ReadFloat();
 				break;
 			case 29u:
-				PosY = input.ReadFloat();
+				PosZ = input.ReadFloat();
 				break;
-			case 61u:
-				Pitch = input.ReadFloat();
-				break;
-			case 77u:
-				PosX = input.ReadFloat();
-				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 101u:
-				Roll = input.ReadFloat();
-				break;
-			case 112u:
+			case 56u:
 				MapId = input.ReadInt32();
 				break;
+			case 85u:
+				PosX = input.ReadFloat();
+				break;
+			case 93u:
+				PosY = input.ReadFloat();
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 117u:
+				Pitch = input.ReadFloat();
+				break;
 			case 125u:
-				Yaw = input.ReadFloat();
+				Roll = input.ReadFloat();
 				break;
 			}
 		}

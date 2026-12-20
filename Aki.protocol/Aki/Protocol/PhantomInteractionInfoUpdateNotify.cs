@@ -11,7 +11,7 @@ public sealed class PhantomInteractionInfoUpdateNotify : IMessage<PhantomInterac
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockIllustratedPhantomFieldNumber = 15;
+	public const int UnlockIllustratedPhantomFieldNumber = 9;
 
 	private UnlockIllustratedPhantom unlockIllustratedPhantom_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomInteractionInfoUpdateNotify : IMessage<PhantomInterac
 	{
 		if (unlockIllustratedPhantom_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)UnlockIllustratedPhantom);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PhantomInteractionInfoUpdateNotify : IMessage<PhantomInterac
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

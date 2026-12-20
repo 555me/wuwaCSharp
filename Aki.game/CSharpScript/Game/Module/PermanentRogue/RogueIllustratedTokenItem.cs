@@ -191,7 +191,7 @@ public class RogueIllustratedTokenItem : GridProxyAbstract<RogueResGainData>
 		CS_0024_003C_003E8__locals6._003C_003E4__this = this;
 		if (CS_0024_003C_003E8__locals6.data.RogueResToken == null)
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "RogueBattleTokenItem.Refresh data.RogueResToken is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "RogueBattleTokenItem.Refresh data.RogueResToken is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RogueResToken rogueResToken = CS_0024_003C_003E8__locals6.data.RogueResToken;

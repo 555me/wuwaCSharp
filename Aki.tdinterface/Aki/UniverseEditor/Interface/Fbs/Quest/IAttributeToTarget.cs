@@ -21,11 +21,6 @@ public struct IAttributeToTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAttributeToTarget GetRootAsIAttributeToTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIAttributeToTarget(_bb, default);
@@ -47,53 +42,5 @@ public struct IAttributeToTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAttributeToTarget> CreateIAttributeToTarget(FlatBufferBuilder builder, EAttributeToTarget Type = EAttributeToTarget.Health)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIAttributeToTarget(builder);
-	}
-
-	public static void StartIAttributeToTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAttributeToTarget type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IAttributeToTarget> EndIAttributeToTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAttributeToTarget>(builder.EndTable());
-	}
-
-	public IAttributeToTargetT UnPack()
-	{
-		IAttributeToTargetT attributeToTargetT = new IAttributeToTargetT();
-		UnPackTo(attributeToTargetT);
-		return attributeToTargetT;
-	}
-
-	public void UnPackTo(IAttributeToTargetT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IAttributeToTarget> Pack(FlatBufferBuilder builder, IAttributeToTargetT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAttributeToTarget(builder, _o.Type);
 	}
 }

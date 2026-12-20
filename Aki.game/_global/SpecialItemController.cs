@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Core.Framework;
@@ -7,21 +8,16 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Inventory;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Explore;
 using CSharpScript.Game.Ui;
+using UnrealEngine;
 
 [TickController(0)]
 public class SpecialItemController : UiControllerBase
 {
 	private List<(int ConfigId, EntityHandle? EntityHandle)> RecordListForRefreshSpecialItemAllowReqUse = new List<(int, EntityHandle)>();
 
-	private readonly Action OnChangeModeFinish = () =>
-	{
-		int? tagWatchedItemId = SpecialItemModel.Instance.TagWatchedItemId;
-		EntityHandle tagWatchedEntityHandle = SpecialItemModel.Instance.TagWatchedEntityHandle;
-		if (tagWatchedItemId.HasValue && tagWatchedItemId != 0)
-		{
-			Instance.RecordToRefreshSpecialItemAllowReqUse(tagWatchedItemId.Value, tagWatchedEntityHandle);
-		}
-	};
+	private readonly List<SpecialItemDefine.ESpecialItemType> DivingAllowedItemTypes;
+
+	private readonly Action OnChangeModeFinish;
 
 	private static SpecialItemController? _Instance;
 
@@ -88,7 +84,7 @@ public class SpecialItemController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Count", RecordListForRefreshSpecialItemAllowReqUse.Count);
 			buffer[1] = ("List", RecordListForRefreshSpecialItemAllowReqUse);
-			instance.Warn((ELogModule)52, (ELogAuthor)40, "RefreshSpecialItemAllowReqUse单Tick派发次数过多，可能存在性能问题", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)54, (ELogAuthor)40, "RefreshSpecialItemAllowReqUse单Tick派发次数过多，可能存在性能问题", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		List<(int ConfigId, EntityHandle? EntityHandle)> recordListForRefreshSpecialItemAllowReqUse = RecordListForRefreshSpecialItemAllowReqUse;
 		RecordListForRefreshSpecialItemAllowReqUse = new List<(int, EntityHandle)>();
@@ -135,12 +131,12 @@ public class SpecialItemController : UiControllerBase
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
 		Nullable config = SpecialItemConfig.Instance.GetConfig(configId);
 		if (!config.HasValue)
 		{
@@ -173,12 +169,13 @@ public class SpecialItemController : UiControllerBase
 			value = config.Value;
 			return value.AllowTags().Length == 0;
 		}
+		int num = GameplayTagDefine.EGameplayTagId["行为状态.位置状态.地面"];
 		value = config.Value;
 		string[] array = value.AllowTags();
 		for (int i = 0; i < array.Length; i++)
 		{
 			int tagIdByName = GameplayTagUtils.GetTagIdByName(array[i]);
-			if (!baseTagComponent.HasTag(tagIdByName))
+			if (!baseTagComponent.HasTag(tagIdByName) && (tagIdByName != num || !IsDivingAllowedAsGround(configId)))
 			{
 				return false;
 			}
@@ -196,6 +193,26 @@ public class SpecialItemController : UiControllerBase
 		return true;
 	}
 
+	private bool IsDivingAllowedItem(int configId)
+	{
+		return DivingAllowedItemTypes.Contains((SpecialItemDefine.ESpecialItemType)configId);
+	}
+
+	private bool IsDivingAllowedAsGround(int configId)
+	{
+		if (!IsDivingAllowedItem(configId))
+		{
+			return false;
+		}
+		EntityHandle? getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+		if (getCurrentEntity == null)
+		{
+			return false;
+		}
+		WorldEntity? entity = getCurrentEntity.Entity;
+		return ((entity == null) ? ((bool?)null) : ((Entity)entity).GetComponent<CharacterDivingComponent>()?.IsDivingMode()) == true;
+	}
+
 	private void OnChangeRole(EntityHandle newEntity, EntityHandle? oldEntity)
 	{
 		int? tagWatchedItemId = SpecialItemModel.Instance.TagWatchedItemId;
@@ -211,8 +228,8 @@ public class SpecialItemController : UiControllerBase
 	{
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsSpecialItem(configId))
 		{
 			return;
@@ -247,6 +264,11 @@ public class SpecialItemController : UiControllerBase
 				int tagIdByName2 = GameplayTagUtils.GetTagIdByName(array[i]);
 				baseTagComponent?.AddTagAddOrRemoveListener(tagIdByName2, OnSpecialItemRelatedTagAddOrRemove);
 				SpecialItemModel.Instance.WatchedBanTagIds.Add(tagIdByName2);
+			}
+			WorldEntity worldEntity = entityHandle?.Entity;
+			if (worldEntity != null && IsDivingAllowedItem(configId))
+			{
+				EventSystem.Instance.AddWithTarget<int, EMovementMode, EMovementMode, byte, byte>(worldEntity, EEventName.CharMovementModeChanged, OnSpecialItemMovementModeChanged);
 			}
 			SpecialItemModel.Instance.TagWatchedItemId = configId;
 			SpecialItemModel.Instance.TagWatchedEntityHandle = entityHandle;
@@ -291,6 +313,11 @@ public class SpecialItemController : UiControllerBase
 			}
 		}
 		SpecialItemModel.Instance.WatchedBanTagIds.Clear();
+		WorldEntity worldEntity = SpecialItemModel.Instance.TagWatchedEntityHandle?.Entity;
+		if (worldEntity != null && EventSystem.Instance.HasWithTarget<int, EMovementMode, EMovementMode, byte, byte>(worldEntity, EEventName.CharMovementModeChanged, OnSpecialItemMovementModeChanged))
+		{
+			EventSystem.Instance.RemoveWithTarget<int, EMovementMode, EMovementMode, byte, byte>(worldEntity, EEventName.CharMovementModeChanged, OnSpecialItemMovementModeChanged);
+		}
 		SpecialItemModel.Instance.TagWatchedItemId = 0;
 		SpecialItemModel.Instance.TagWatchedEntityHandle = null;
 	}
@@ -302,6 +329,25 @@ public class SpecialItemController : UiControllerBase
 		if (tagWatchedItemId.HasValue && tagWatchedItemId != 0)
 		{
 			RecordToRefreshSpecialItemAllowReqUse(tagWatchedItemId.Value, tagWatchedEntityHandle);
+		}
+	}
+
+	private void OnSpecialItemMovementModeChanged(int charId, EMovementMode prevMovementMode, EMovementMode newMovementMode, byte prevCustomMode, byte newCustomMode)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Invalid comparison between Unknown and I4
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Invalid comparison between Unknown and I4
+		bool num = (int)prevMovementMode == 6 && prevCustomMode == 18;
+		bool flag = (int)newMovementMode == 6 && newCustomMode == 18;
+		if (num != flag)
+		{
+			int? tagWatchedItemId = SpecialItemModel.Instance.TagWatchedItemId;
+			EntityHandle tagWatchedEntityHandle = SpecialItemModel.Instance.TagWatchedEntityHandle;
+			if (tagWatchedItemId.HasValue && tagWatchedItemId != 0)
+			{
+				RecordToRefreshSpecialItemAllowReqUse(tagWatchedItemId.Value, tagWatchedEntityHandle);
+			}
 		}
 	}
 
@@ -320,7 +366,7 @@ public class SpecialItemController : UiControllerBase
 	{
 		if (!IsSpecialItem(configId))
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)38, "特殊道具不存在,请检查是否配置t.特殊道具", new ReadOnlySpan<(string, object)>(("Id", (object)configId)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)38, "特殊道具不存在,请检查是否配置t.特殊道具", new ReadOnlySpan<(string, object)>(("Id", (object)configId)));
 		}
 		else if (SpecialItemDefine.SpecialItemIdSet.Contains((SpecialItemDefine.ESpecialItemType)configId))
 		{
@@ -344,10 +390,11 @@ public class SpecialItemController : UiControllerBase
 
 	public bool EquipSpecialItem(int configId, bool needSwitch = true, bool needTips = true, EExploreSkillLayer layer = EExploreSkillLayer.Roulette)
 	{
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+		ERouletteType rouletteType = RouletteModel.Instance.GetCurrentExploreRouletteListData().RouletteType;
 		if (!RouletteModel.Instance.IsExploreRouletteOpen())
 		{
 			return false;
@@ -355,7 +402,7 @@ public class SpecialItemController : UiControllerBase
 		Nullable config = SpecialItemConfig.Instance.GetConfig(configId);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)52, (ELogAuthor)38, "特殊道具不存在,请检查是否配置t.特殊道具", new ReadOnlySpan<(string, object)>(("Id", (object)configId)));
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)38, "特殊道具不存在,请检查是否配置t.特殊道具", new ReadOnlySpan<(string, object)>(("Id", (object)configId)));
 			return false;
 		}
 		SpecialItem value = config.Value;
@@ -367,12 +414,17 @@ public class SpecialItemController : UiControllerBase
 			ref(string, object) reference = ref buffer[1];
 			value = config.Value;
 			reference = ("SpecialItemType", value.SpecialItemType);
-			instance.Info((ELogModule)52, (ELogAuthor)38, "特殊道具配置类型无法装备", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)54, (ELogAuthor)38, "特殊道具配置类型无法装备", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (InventoryModel.Instance.GetItemCountByConfigId(configId) <= 0)
 		{
-			Log.Instance.Info((ELogModule)52, (ELogAuthor)38, "背包中没有对应特殊道具,无法切换", new ReadOnlySpan<(string, object)>(("Id", (object)configId)));
+			Log.Instance.Info((ELogModule)54, (ELogAuthor)38, "背包中没有对应特殊道具,无法切换", new ReadOnlySpan<(string, object)>(("Id", (object)configId)));
+			return false;
+		}
+		if (!IsSpecialItemCanShowOrEquipInRoulette(configId, rouletteType))
+		{
+			Log.Instance.Error((ELogModule)54, (ELogAuthor)121, $"该特殊道具（id = {configId}）不可装备在该类型的轮盘上（type = {rouletteType}）", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (SpecialItemModel.Instance.GetEquipSpecialItemId() != configId)
@@ -390,7 +442,7 @@ public class SpecialItemController : UiControllerBase
 						ScrollingTipsController.Instance.ShowTipsById("ItemEquiped");
 					}
 				}
-			});
+			}, rouletteType);
 			return true;
 		}
 		if (needSwitch)
@@ -402,24 +454,27 @@ public class SpecialItemController : UiControllerBase
 
 	public void UnEquipSpecialItem(int configId)
 	{
+		ERouletteType rouletteType = RouletteModel.Instance.GetCurrentExploreRouletteListData().RouletteType;
 		if (SpecialItemModel.Instance.GetEquipSpecialItemId() == configId)
 		{
-			RouletteController.Instance.SaveExploreRouletteExtraItemId(0);
+			RouletteController.Instance.SaveExploreRouletteExtraItemId(0, null, rouletteType);
 		}
 	}
 
 	public bool AutoEquipOrUnEquipSpecialItem(int configId)
 	{
-		bool num = configId == SpecialItemModel.Instance.GetEquipSpecialItemId();
-		if (num)
+		if (SpecialItemModel.Instance.GetEquipSpecialItemId() == configId)
 		{
 			UnEquipSpecialItem(configId);
+			return false;
 		}
-		else
+		ERouletteType rouletteType = RouletteModel.Instance.GetCurrentExploreRouletteListData().RouletteType;
+		if (!IsSpecialItemCanShowOrEquipInRoulette(configId, rouletteType))
 		{
-			EquipSpecialItem(configId);
+			ScrollingTipsController.Instance.ShowTipsByTextId("WheelMechaTips004");
+			return false;
 		}
-		return !num;
+		return EquipSpecialItem(configId);
 	}
 
 	private void OnItemUse(int configId, int useCount)
@@ -457,6 +512,31 @@ public class SpecialItemController : UiControllerBase
 		}
 	}
 
+	public bool IsSpecialItemCanShowOrEquipInRoulette(int specialItemConfigId, ERouletteType rouletteType)
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		Nullable config = SpecialItemConfig.Instance.GetConfig(specialItemConfigId);
+		if (!config.HasValue)
+		{
+			return false;
+		}
+		SpecialItem value = config.Value;
+		int[] exploreRouletteTypesToShowArray = value.GetExploreRouletteTypesToShowArray();
+		if (exploreRouletteTypesToShowArray == null || exploreRouletteTypesToShowArray.Length == 0)
+		{
+			return rouletteType == ERouletteType.Explore;
+		}
+		for (int i = 0; i < exploreRouletteTypesToShowArray.Length; i++)
+		{
+			if (exploreRouletteTypesToShowArray[i] == (int)rouletteType)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public static SpecialItemController GetOrCreateInstance()
 	{
 		if (_Instance == null)
@@ -488,5 +568,24 @@ public class SpecialItemController : UiControllerBase
 	static SpecialItemController()
 	{
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+	}
+
+	public SpecialItemController()
+	{
+		int num = 1;
+		List<SpecialItemDefine.ESpecialItemType> list = new List<SpecialItemDefine.ESpecialItemType>(num);
+		CollectionsMarshal.SetCount(list, num);
+		CollectionsMarshal.AsSpan(list)[0] = SpecialItemDefine.ESpecialItemType.EntityCamera;
+		DivingAllowedItemTypes = list;
+		OnChangeModeFinish = () =>
+		{
+			int? tagWatchedItemId = SpecialItemModel.Instance.TagWatchedItemId;
+			EntityHandle tagWatchedEntityHandle = SpecialItemModel.Instance.TagWatchedEntityHandle;
+			if (tagWatchedItemId.HasValue && tagWatchedItemId != 0)
+			{
+				Instance.RecordToRefreshSpecialItemAllowReqUse(tagWatchedItemId.Value, tagWatchedEntityHandle);
+			}
+		};
+		base._002Ector();
 	}
 }

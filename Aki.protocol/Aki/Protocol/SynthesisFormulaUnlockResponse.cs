@@ -11,11 +11,11 @@ public sealed class SynthesisFormulaUnlockResponse : IMessage<SynthesisFormulaUn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 7;
+	public const int CodeFieldNumber = 1;
 
 	private ErrorCode code_;
 
-	public const int IdFieldNumber = 8;
+	public const int IdFieldNumber = 5;
 
 	private int id_;
 
@@ -153,12 +153,12 @@ public sealed class SynthesisFormulaUnlockResponse : IMessage<SynthesisFormulaUn
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)Code);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SynthesisFormulaUnlockResponse : IMessage<SynthesisFormulaUn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 64u:
+			case 40u:
 				Id = input.ReadInt32();
 				break;
 			}

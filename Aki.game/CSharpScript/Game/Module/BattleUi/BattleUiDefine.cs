@@ -5,6 +5,8 @@ namespace CSharpScript.Game.Module.BattleUi;
 
 public class BattleUiDefine
 {
+	public const bool USE_RENDERABLE = true;
+
 	public const float DAMAGE_LEFT_RATIO = 0.25f;
 
 	public const float DAMAGE_MIDDLE_RATIO = 0.75f;

@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Util;
 using Cysharp.Threading.Tasks;
-using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
 public class AchievementDataItem : GridProxyAbstract<AchievementData>
@@ -25,85 +22,6 @@ public class AchievementDataItem : GridProxyAbstract<AchievementData>
 		StarPos
 	}
 
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct _003CInit_003Ed__17 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
-
-		public AchievementDataItem _003C_003E4__this;
-
-		public UUIItem item;
-
-		private Awaiter _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			AchievementDataItem achievementDataItem = _003C_003E4__this;
-			try
-			{
-				Awaiter val2;
-				if (num != 0)
-				{
-					UniTask val = achievementDataItem.CreateByActorAsync(((UActorComponent)item).GetOwner());
-					val2 = val.GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInit_003Ed__17>(ref val2, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val2 = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val2.GetResult();
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
 	private AchievementStarItem? StarItem;
 
 	private AchievementData? AchievementData;
@@ -112,25 +30,10 @@ public class AchievementDataItem : GridProxyAbstract<AchievementData>
 
 	private static readonly int MaxStarCount = 3;
 
-	public new ScrollViewDelegate<IGridProxy<AchievementData>, AchievementData>? ScrollViewDelegate { get; set; }
-
-	public new int GridIndex { get; set; }
-
-	public new int DisplayIndex { get; set; }
-
-	[AsyncStateMachine(typeof(_003CInit_003Ed__17))]
 	public UniTask Init(UUIItem item)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInit_003Ed__17 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.item = item;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInit_003Ed__17>(ref obj);
-		return obj._003C_003Et__builder.Task;
+		return CreateByActorAsync(((UActorComponent)item).GetOwner());
 	}
 
 	protected override void OnRegisterComponent()
@@ -187,7 +90,7 @@ public class AchievementDataItem : GridProxyAbstract<AchievementData>
 	{
 		if (data == null)
 		{
-			Log.Instance.Error((ELogModule)188, (ELogAuthor)59, "AchievementDataItem Data为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)191, (ELogAuthor)59, "AchievementDataItem Data为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AchievementData = data;

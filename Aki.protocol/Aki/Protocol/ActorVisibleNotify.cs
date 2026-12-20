@@ -11,11 +11,11 @@ public sealed class ActorVisibleNotify : IMessage<ActorVisibleNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 15;
+	public const int IdFieldNumber = 3;
 
 	private long id_;
 
-	public const int IsActorVisibleFieldNumber = 11;
+	public const int IsActorVisibleFieldNumber = 12;
 
 	private bool isActorVisible_;
 
@@ -151,15 +151,15 @@ public sealed class ActorVisibleNotify : IMessage<ActorVisibleNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsActorVisible)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(IsActorVisible);
-		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(Id);
+		}
+		if (IsActorVisible)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteBool(IsActorVisible);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ActorVisibleNotify : IMessage<ActorVisibleNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				IsActorVisible = input.ReadBool();
-				break;
-			case 120u:
+			case 24u:
 				Id = input.ReadInt64();
+				break;
+			case 96u:
+				IsActorVisible = input.ReadBool();
 				break;
 			}
 		}

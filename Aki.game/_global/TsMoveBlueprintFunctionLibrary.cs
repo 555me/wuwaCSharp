@@ -423,7 +423,7 @@ public class TsMoveBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 		public float __Result;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 1928)]
+	[StructLayout(LayoutKind.Explicit, Size = 1848)]
 	protected ref struct __GetMovementData_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -1615,6 +1615,35 @@ public class TsMoveBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetCustomMovementFlowerFlying_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public nint __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetCustomMovementExtension_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public int customMovementMode;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public nint __Result;
+	}
+
 	private const int MIN_ROTATOR_ANGLE = 10;
 
 	private const float MAX_SIMPLE_SWIM_DELTA = 0.15f;
@@ -2596,6 +2625,7 @@ public class TsMoveBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static void UpdateAnimInfoMoveMonster(int entityId, BP_ABPLogicParams_C animLogicParams)
 	{
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		CharacterAnimationComponent component = EntitySystem.Instance.GetComponent<CharacterAnimationComponent>(entityId);
 		if (component == null || !((EntityComponent)component).Valid)
@@ -2628,6 +2658,12 @@ public class TsMoveBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 				animLogicParamsSetter.HasMoveInput = hasMoveInput;
 				animLogicParams.HasMoveInputRef = hasMoveInput;
 			}
+		}
+		Rotator extraBlendSpaceFacingRotation = component.GetExtraBlendSpaceFacingRotation();
+		if (!animLogicParamsSetter.ExtraFaceBSRotator.Equals(extraBlendSpaceFacingRotation, 0.0001f))
+		{
+			animLogicParamsSetter.ExtraFaceBSRotator.DeepCopy(extraBlendSpaceFacingRotation);
+			animLogicParams.ExtraFaceBSRotator = extraBlendSpaceFacingRotation.ToUeRotator();
 		}
 	}
 
@@ -3042,6 +3078,7 @@ public class TsMoveBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 		}
 	}
 
+	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static UKuroCustomMovementFlowerFlying? GetCustomMovementFlowerFlying(int entityId)
 	{
 		CharacterFlowerFlyingComponent component = EntitySystem.Instance.GetComponent<CharacterFlowerFlyingComponent>(entityId);
@@ -3050,6 +3087,17 @@ public class TsMoveBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 			return null;
 		}
 		return component.FlowerFlyingExtension;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static UKuroCustomMovementExtension? GetCustomMovementExtension(int entityId, int customMovementMode)
+	{
+		CharacterMoveComponent component = EntitySystem.Instance.GetComponent<CharacterMoveComponent>(entityId);
+		if (component == null || !((EntityComponent)component).Valid || component.CharacterMovement == null)
+		{
+			return null;
+		}
+		return component.CharacterMovement.KuroGetCustomMovementExtension((byte)customMovementMode);
 	}
 
 	public static UClassStackOnlyPtr StaticClass()
@@ -3730,5 +3778,19 @@ public class TsMoveBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStatic
 	protected unsafe static void __CPPCALL_AnimTurnFinish_Implementation(__AnimTurnFinish_FunctionParams* __Params)
 	{
 		AnimTurnFinish(__Params->entityId, __Params->isGoingMove);
+	}
+
+	protected unsafe static void __CPPCALL_GetCustomMovementFlowerFlying_Implementation(__GetCustomMovementFlowerFlying_FunctionParams* __Params)
+	{
+		nint* num = &__Params->__Result;
+		UKuroCustomMovementFlowerFlying? customMovementFlowerFlying = GetCustomMovementFlowerFlying(__Params->entityId);
+		*num = ((customMovementFlowerFlying != null) ? ((UnrealObject)customMovementFlowerFlying).NativePtr : 0);
+	}
+
+	protected unsafe static void __CPPCALL_GetCustomMovementExtension_Implementation(__GetCustomMovementExtension_FunctionParams* __Params)
+	{
+		nint* num = &__Params->__Result;
+		UKuroCustomMovementExtension? customMovementExtension = GetCustomMovementExtension(__Params->entityId, __Params->customMovementMode);
+		*num = ((customMovementExtension != null) ? ((UnrealObject)customMovementExtension).NativePtr : 0);
 	}
 }

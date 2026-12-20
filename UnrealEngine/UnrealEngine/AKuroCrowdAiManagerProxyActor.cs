@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -10,13 +9,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(1072, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1072)]
 public class AKuroCrowdAiManagerProxyActor : AActor, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetEnableParallelUpdate_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bEnable;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroCrowdAi.KuroCrowdAiManagerProxyActor";
 
 	private static nint _ClassPtr;
@@ -28,8 +20,6 @@ public class AKuroCrowdAiManagerProxyActor : AActor, IUnrealUObject, IUnrealObje
 	internal static int __PropertyOffset_MaxSimulationIterations;
 
 	internal static int __PropertyOffset_MaxSimulationTimeStep;
-
-	private static nint __SetEnableParallelUpdate_NativeFunctionPtr;
 
 	public unsafe USceneComponent? RootSceneComponent
 	{
@@ -82,14 +72,13 @@ public class AKuroCrowdAiManagerProxyActor : AActor, IUnrealUObject, IUnrealObje
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetEnableParallelUpdate(bool bEnable)
+	public void SetEnableParallelUpdate(bool bEnable)
 	{
-		__SetEnableParallelUpdate_FunctionParams* ptr = (__SetEnableParallelUpdate_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetEnableParallelUpdate_NativeFunctionPtr, ptr);
-		ptr->bEnable = bEnable;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetEnableParallelUpdate_NativeFunctionPtr, ptr);
+		__SetEnableParallelUpdate_Internal(NativePtr, bEnable);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetEnableParallelUpdate_Internal(nint @this, bool bEnable);
 
 	static AKuroCrowdAiManagerProxyActor()
 	{

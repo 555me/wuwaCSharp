@@ -21,11 +21,6 @@ public struct IDisableUiOperation : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDisableUiOperation GetRootAsIDisableUiOperation(ByteBuffer _bb)
 	{
 		return GetRootAsIDisableUiOperation(_bb, default);
@@ -47,53 +42,5 @@ public struct IDisableUiOperation : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDisableUiOperation> CreateIDisableUiOperation(FlatBufferBuilder builder, EUiOperationType Type = EUiOperationType.Enable)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIDisableUiOperation(builder);
-	}
-
-	public static void StartIDisableUiOperation(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EUiOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IDisableUiOperation> EndIDisableUiOperation(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDisableUiOperation>(builder.EndTable());
-	}
-
-	public IDisableUiOperationT UnPack()
-	{
-		IDisableUiOperationT disableUiOperationT = new IDisableUiOperationT();
-		UnPackTo(disableUiOperationT);
-		return disableUiOperationT;
-	}
-
-	public void UnPackTo(IDisableUiOperationT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IDisableUiOperation> Pack(FlatBufferBuilder builder, IDisableUiOperationT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDisableUiOperation(builder, _o.Type);
 	}
 }

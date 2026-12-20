@@ -11,19 +11,19 @@ public sealed class RogueLevelPlayNotify : IMessage<RogueLevelPlayNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigIdFieldNumber = 12;
+	public const int ConfigIdFieldNumber = 3;
 
 	private int configId_;
 
-	public const int IsSuccessFieldNumber = 6;
+	public const int IsSuccessFieldNumber = 9;
 
 	private bool isSuccess_;
 
-	public const int IsNewRecordFieldNumber = 13;
+	public const int IsNewRecordFieldNumber = 4;
 
 	private bool isNewRecord_;
 
-	public const int UseTimeFieldNumber = 11;
+	public const int UseTimeFieldNumber = 5;
 
 	private int useTime_;
 
@@ -205,25 +205,25 @@ public sealed class RogueLevelPlayNotify : IMessage<RogueLevelPlayNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsSuccess)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(IsSuccess);
-		}
-		if (UseTime != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(UseTime);
-		}
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ConfigId);
 		}
 		if (IsNewRecord)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsNewRecord);
+		}
+		if (UseTime != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(UseTime);
+		}
+		if (IsSuccess)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(IsSuccess);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RogueLevelPlayNotify : IMessage<RogueLevelPlayNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				IsSuccess = input.ReadBool();
-				break;
-			case 88u:
-				UseTime = input.ReadInt32();
-				break;
-			case 96u:
+			case 24u:
 				ConfigId = input.ReadInt32();
 				break;
-			case 104u:
+			case 32u:
 				IsNewRecord = input.ReadBool();
+				break;
+			case 40u:
+				UseTime = input.ReadInt32();
+				break;
+			case 72u:
+				IsSuccess = input.ReadBool();
 				break;
 			}
 		}

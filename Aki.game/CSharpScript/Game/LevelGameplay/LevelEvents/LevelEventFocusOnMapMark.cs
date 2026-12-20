@@ -39,7 +39,7 @@ public class LevelEventFocusOnMapMark : LevelEventBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)64, "[LevelEventFocusOnMapMark]未定义类型", new ReadOnlySpan<(string, object)>(("MapMarkType", (object)val.MapMarkType.Type)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)64, "[LevelEventFocusOnMapMark]未定义类型", new ReadOnlySpan<(string, object)>(("MapMarkType", (object)val.MapMarkType.Type)));
 				Finish();
 			}
 		}
@@ -58,7 +58,7 @@ public class LevelEventFocusOnMapMark : LevelEventBase
 		Nullable val = MapConfig.Instance.SearchMarkConfig(markId);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)64, "[LevelEventFocusOnMapMark]HandleCustomMapFocus->找不到对应的标记配置", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)64, "[LevelEventFocusOnMapMark]HandleCustomMapFocus->找不到对应的标记配置", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 		}
 		else
 		{

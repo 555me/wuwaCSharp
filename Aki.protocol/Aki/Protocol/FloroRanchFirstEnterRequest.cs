@@ -15,7 +15,7 @@ public sealed class FloroRanchFirstEnterRequest : IMessage<FloroRanchFirstEnterR
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 10;
+	public const int SubInsIdFieldNumber = 4;
 
 	private int subInsId_;
 
@@ -153,7 +153,7 @@ public sealed class FloroRanchFirstEnterRequest : IMessage<FloroRanchFirstEnterR
 	{
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(SubInsId);
 		}
 		if (ActivityId != 0)
@@ -224,7 +224,7 @@ public sealed class FloroRanchFirstEnterRequest : IMessage<FloroRanchFirstEnterR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 32u:
 				SubInsId = input.ReadInt32();
 				break;
 			case 96u:

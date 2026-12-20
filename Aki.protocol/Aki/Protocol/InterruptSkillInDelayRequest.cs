@@ -11,7 +11,7 @@ public sealed class InterruptSkillInDelayRequest : IMessage<InterruptSkillInDela
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 4;
+	public const int SkillIdFieldNumber = 11;
 
 	private long skillId_;
 
@@ -126,7 +126,7 @@ public sealed class InterruptSkillInDelayRequest : IMessage<InterruptSkillInDela
 	{
 		if (SkillId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(SkillId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class InterruptSkillInDelayRequest : IMessage<InterruptSkillInDela
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

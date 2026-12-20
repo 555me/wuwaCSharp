@@ -16,6 +16,8 @@ public class LevelEventMoveWithSpline : LevelEventBase
 {
 	private EntityHandle? EntityHandle;
 
+	private int EntityConfigId;
+
 	private int EntityId;
 
 	private MoveWithSpline? EventParam;
@@ -39,9 +41,9 @@ public class LevelEventMoveWithSpline : LevelEventBase
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Invalid comparison between Unknown and I4
+		//IL_003c: Expected I4, but got Unknown
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 		if (inParams == null)
 		{
 			FinishExecute(value: false);
@@ -49,43 +51,62 @@ public class LevelEventMoveWithSpline : LevelEventBase
 		}
 		EventParam = (MoveWithSpline?)(object)((inParams is MoveWithSpline) ? inParams : null);
 		ESplineMoveTargetType type = EventParam.MoveTarget.Type;
-		if ((int)type != 0)
+		switch ((int)type)
 		{
-			if ((int)type == 1)
+		case 0:
+			IsPlayer = false;
+			EntityId = 0;
+			EntityConfigId = ((IEntitySplineMoveTarget)EventParam.MoveTarget).EntityId;
+			break;
+		case 1:
+			IsPlayer = true;
+			EntityConfigId = 0;
+			EntityId = 0;
+			ExecuteWhenEntitiesReady();
+			return;
+		case 2:
+		{
+			int trailRoleId = ((IAssistCharacterSplineMoveTarget)EventParam.MoveTarget).TrailRoleId;
+			EntityHandle trialRoleByGroupId = SceneTeamModel.Instance.GetTrialRoleByGroupId(trailRoleId);
+			if (trialRoleByGroupId == null || !trialRoleByGroupId.Valid)
 			{
-				IsPlayer = true;
-				ExecuteWhenEntitiesReady();
+				FinishExecute(value: false);
 				return;
 			}
-		}
-		else
-		{
-			IsPlayer = false;
-			EntityId = ((IEntitySplineMoveTarget)EventParam.MoveTarget).EntityId;
-		}
-		if (EntityId != 0)
-		{
-			CreateWaitEntityTask(EntityId);
+			EntityId = trialRoleByGroupId.Id;
+			IsPlayer = true;
+			EntityConfigId = 0;
+			ExecuteWhenEntitiesReady();
 			return;
 		}
-		Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "[MoveWithSpline]配置的目标Id无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityId)));
+		}
+		if (EntityConfigId != 0)
+		{
+			CreateWaitEntityTask(EntityConfigId);
+			return;
+		}
+		Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "[MoveWithSpline]配置的目标Id无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityConfigId)));
 		FinishExecute(value: false);
 	}
 
 	protected override void ExecuteWhenEntitiesReady()
 	{
-		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0205: Invalid comparison between Unknown and I4
-		//IL_020d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0213: Invalid comparison between Unknown and I4
-		//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
-		if (IsPlayer)
+		//IL_0251: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0257: Invalid comparison between Unknown and I4
+		//IL_025f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0265: Invalid comparison between Unknown and I4
+		//IL_0326: Unknown result type (might be due to invalid IL or missing references)
+		if (EntityConfigId != 0)
+		{
+			EntityHandle = CreatureModel.Instance.GetEntityByPbDataId(EntityConfigId);
+		}
+		if (EntityId != 0)
+		{
+			EntityHandle = CreatureModel.Instance.GetEntityById(EntityId);
+		}
+		else if (IsPlayer)
 		{
 			EntityHandle = SceneTeamModel.Instance.GetCurrentEntity;
-		}
-		else
-		{
-			EntityHandle = CreatureModel.Instance.GetEntityByPbDataId(EntityId);
 		}
 		if (EntityHandle != null && !EventSystem.Instance.HasWithTarget((object)EntityHandle, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity)))
 		{
@@ -94,7 +115,7 @@ public class LevelEventMoveWithSpline : LevelEventBase
 		EntityHandle? entityHandle = EntityHandle;
 		if (entityHandle == null || !entityHandle.IsInit)
 		{
-			Log.Instance.Warn((ELogModule)119, (ELogAuthor)7, "[MoveWithSpline]实体无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityId)));
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)7, "[MoveWithSpline]实体无效", new ReadOnlySpan<(string, object)>(("PbDataId", (object)EntityConfigId)));
 			FinishExecute(value: true);
 			return;
 		}
@@ -113,12 +134,19 @@ public class LevelEventMoveWithSpline : LevelEventBase
 			FinishExecute(value: false);
 			return;
 		}
+		ISplineMoveTargetType moveTarget = EventParam.MoveTarget;
+		IPlayerSplineMoveTarget val = (IPlayerSplineMoveTarget)(object)((moveTarget is IPlayerSplineMoveTarget) ? moveTarget : null);
+		if (val != null && val.CustomMoveMontage != null)
+		{
+			CharacterMontageMoveAlongPath(component.Option);
+			return;
+		}
 		ITransform transform = completeEntityData.Transform;
 		double num = ((transform != null) ? transform.Pos.X : ((float?)null)).GetValueOrDefault();
 		ITransform transform2 = completeEntityData.Transform;
 		double num2 = ((transform2 != null) ? transform2.Pos.Y : ((float?)null)).GetValueOrDefault();
 		ITransform transform3 = completeEntityData.Transform;
-		Vector val = Vector.Create(num, num2, (double)((transform3 != null) ? transform3.Pos.Z : ((float?)null)).GetValueOrDefault());
+		Vector val2 = Vector.Create(num, num2, (double)((transform3 != null) ? transform3.Pos.Z : ((float?)null)).GetValueOrDefault());
 		if ((int)component.Option.Type != 4 && (int)component.Option.Type != 7)
 		{
 			Log.Instance.Error((ELogModule)33, (ELogAuthor)32, "[LevelEventMoveWithSpline.ExecuteWhenEntitiesReady] SplineComponent配置类型不是patrol或ContinuesVariableSpeedMovement", new ReadOnlySpan<(string, object)>(("SplineEntityId", (object)splineEntityId)));
@@ -135,7 +163,7 @@ public class LevelEventMoveWithSpline : LevelEventBase
 		}
 		else
 		{
-			((AActor)splineActorBySplineId).D_K2_SetActorLocation(val.ToUeVector(false), false, ref WorldGlobal.SweepHitResult, false);
+			((AActor)splineActorBySplineId).D_K2_SetActorLocation(val2.ToUeVector(false), false, ref WorldGlobal.SweepHitResult, false);
 			SetMoveAction(spline, component.Option);
 		}
 	}
@@ -188,7 +216,7 @@ public class LevelEventMoveWithSpline : LevelEventBase
 				TelePortConfig = (ITeleportConfig)(object)telePortConfig
 			};
 			CommonActionInfo commonActionInfo = new CommonActionInfo();
-			((ActionInfo)commonActionInfo).Name = (EAction)114;
+			((ActionInfo)commonActionInfo).Name = (EAction)118;
 			((ActionInfo)commonActionInfo).Params = (ActionParams)(object)val2;
 			Log.Instance.Info((ELogModule)33, (ELogAuthor)32, "[LevelEventMoveWithSpline.SetMoveAction] SetPlayerPos已为服务端行为，无法执行", new ReadOnlySpan<(string, object)>(("ActionInfo", (object)commonActionInfo)));
 		}
@@ -197,7 +225,7 @@ public class LevelEventMoveWithSpline : LevelEventBase
 			((Entity)EntityHandle.Entity).GetComponent<CharacterActorComponent>().ClearInput();
 			CharacterInputComponent component = ((Entity)EntityHandle.Entity).GetComponent<CharacterInputComponent>();
 			component.ClearMoveVectorCache();
-			component.SetActive(value: false);
+			component.SetActive(value: false, EDisableInputReason.SpecialMove);
 			((Entity)EntityHandle.Entity).GetComponent<CharacterSkillComponent>()?.EndOwnerAndFollowSkills();
 		}
 		MoveAlongPath(spline, splineData);
@@ -297,6 +325,19 @@ public class LevelEventMoveWithSpline : LevelEventBase
 		}
 		Log.Instance.Error((ELogModule)33, (ELogAuthor)40, "[LevelEventMoveWithSpline.SceneItemMoveAlongPath] 场景物件样条移动暂不支持该样条类型", default(ReadOnlySpan<(string, object)>));
 		FinishExecute(value: false);
+	}
+
+	private void CharacterMontageMoveAlongPath(ISplineType splineData)
+	{
+		SplineMoveTaskController.Instance.EndEntityTasks(EntityHandle.Id);
+		CharacterMontageSplineMoveTask.Create(EntityHandle, EventParam, splineData, IsAsync ? null : ((Action<bool>)((bool result) =>
+		{
+			FinishExecute(result);
+		}))).StartTask();
+		if (IsAsync)
+		{
+			FinishExecute(value: true);
+		}
 	}
 
 	protected void CharacterMoveAlongPath(USplineComponent spline, ISplineType splineData)
@@ -406,7 +447,7 @@ public class LevelEventMoveWithSpline : LevelEventBase
 		{
 			EventSystem.Instance.RemoveWithTarget((object)EntityHandle, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
 		}
-		long? creatureDataIdByPbDataId = CreatureModel.Instance.GetCreatureDataIdByPbDataId(EntityId);
+		long? creatureDataIdByPbDataId = CreatureModel.Instance.GetCreatureDataIdByPbDataId(EntityConfigId);
 		if (!IsPlayer && creatureDataIdByPbDataId.HasValue)
 		{
 			QuestNewController.Instance.RequestQuestNpcMoveOver(creatureDataIdByPbDataId.Value);
@@ -439,7 +480,7 @@ public class LevelEventMoveWithSpline : LevelEventBase
 
 	private void OnRemoveEntity(ERemoveEntityType removeType, EntityHandle handle)
 	{
-		Log.Instance.Warn((ELogModule)119, (ELogAuthor)43, "[LevelEventMoveWithSpline]检测到移动实体被销毁，直接设置节点执行成功", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)122, (ELogAuthor)43, "[LevelEventMoveWithSpline]检测到移动实体被销毁，直接设置节点执行成功", default(ReadOnlySpan<(string, object)>));
 		FinishExecute(value: true);
 	}
 }

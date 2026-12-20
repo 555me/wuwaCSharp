@@ -7,11 +7,11 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Giant.View;
 
-public class GiantNodeScaleItem : UiPanelBase, IGridProxy<IGiantNodeScaleData>
+public class GiantNodeScaleItem : UiPanelBase, IGridProxy<IGiantNodeScaleData>, IGridProxy
 {
 	private IGiantNodeScaleData? CurrentData;
 
-	public IScrollViewDelegate<IGridProxy<IGiantNodeScaleData>, IGiantNodeScaleData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

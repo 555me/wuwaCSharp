@@ -13,17 +13,17 @@ public sealed class DangoMonopolySceneGridInfoNotify : IMessage<DangoMonopolySce
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int MainRoleEntityIdFieldNumber = 4;
+	public const int MainRoleEntityIdFieldNumber = 1;
 
 	private long mainRoleEntityId_;
 
-	public const int GridInfosFieldNumber = 7;
+	public const int GridInfosFieldNumber = 10;
 
-	private static readonly Codec<int, long> _map_gridInfos_codec = new Codec<int, long>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt64(16u, 0L), 58u);
+	private static readonly Codec<int, long> _map_gridInfos_codec = new Codec<int, long>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt64(16u, 0L), 82u);
 
 	private readonly MapField<int, long> gridInfos_ = new MapField<int, long>();
 
@@ -171,13 +171,13 @@ public sealed class DangoMonopolySceneGridInfoNotify : IMessage<DangoMonopolySce
 	{
 		if (MainRoleEntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(MainRoleEntityId);
 		}
 		gridInfos_.WriteTo(ref output, _map_gridInfos_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class DangoMonopolySceneGridInfoNotify : IMessage<DangoMonopolySce
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				MainRoleEntityId = input.ReadInt64();
 				break;
-			case 58u:
+			case 82u:
 				gridInfos_.AddEntriesFrom(ref input, _map_gridInfos_codec);
 				break;
-			case 120u:
+			case 88u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

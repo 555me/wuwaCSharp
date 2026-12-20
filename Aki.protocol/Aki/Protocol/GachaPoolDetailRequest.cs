@@ -11,7 +11,7 @@ public sealed class GachaPoolDetailRequest : IMessage<GachaPoolDetailRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PoolIdFieldNumber = 7;
+	public const int PoolIdFieldNumber = 4;
 
 	private int poolId_;
 
@@ -126,7 +126,7 @@ public sealed class GachaPoolDetailRequest : IMessage<GachaPoolDetailRequest>, I
 	{
 		if (PoolId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PoolId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GachaPoolDetailRequest : IMessage<GachaPoolDetailRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

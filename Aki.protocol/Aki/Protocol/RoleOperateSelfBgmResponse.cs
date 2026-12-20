@@ -11,15 +11,15 @@ public sealed class RoleOperateSelfBgmResponse : IMessage<RoleOperateSelfBgmResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int RoleIdFieldNumber = 3;
+	public const int RoleIdFieldNumber = 5;
 
 	private int roleId_;
 
-	public const int IsOpenFieldNumber = 4;
+	public const int IsOpenFieldNumber = 8;
 
 	private bool isOpen_;
 
@@ -180,18 +180,18 @@ public sealed class RoleOperateSelfBgmResponse : IMessage<RoleOperateSelfBgmResp
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(RoleId);
-		}
-		if (IsOpen)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(IsOpen);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (IsOpen)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(IsOpen);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoleOperateSelfBgmResponse : IMessage<RoleOperateSelfBgmResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
 				RoleId = input.ReadInt32();
 				break;
-			case 32u:
-				IsOpen = input.ReadBool();
-				break;
-			case 120u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 64u:
+				IsOpen = input.ReadBool();
 				break;
 			}
 		}

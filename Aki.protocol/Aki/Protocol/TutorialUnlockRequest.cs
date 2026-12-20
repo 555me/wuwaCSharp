@@ -11,7 +11,7 @@ public sealed class TutorialUnlockRequest : IMessage<TutorialUnlockRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 1;
+	public const int IdFieldNumber = 3;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class TutorialUnlockRequest : IMessage<TutorialUnlockRequest>, IMe
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TutorialUnlockRequest : IMessage<TutorialUnlockRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

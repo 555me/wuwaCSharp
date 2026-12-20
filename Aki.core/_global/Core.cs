@@ -9,7 +9,6 @@ using CSharpScript.Typing;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class Core : Singleton
 {
@@ -71,7 +70,7 @@ public class Core : Singleton
 				Log.Instance.Info((ELogModule)8, (ELogAuthor)1, Info.Instance.Version, default(ReadOnlySpan<(string, object)>));
 				Log.Instance.SetLevel(ELogLevel.Info);
 				Stat.EnableCreateWithStack = false;
-				GameBudgetInterfaceController.Instance.InitializeEnvironment(UObjectExtensions.GetWorld((UObject)(object)gameInstance));
+				GameBudgetInterfaceController.Instance.InitializeEnvironment(UObjectGlobals.GetWorld((UObject)(object)gameInstance));
 				FKuroCycleCounter.InitializeEnvironment();
 				PerfSight.Instance.Initialize();
 				Time.Instance.Initialize();
@@ -245,6 +244,7 @@ public class Core : Singleton
 			}
 			GameBudgetInterfaceController.UpdateBudgetTime(delta);
 		}
+		GameBudgetInterfaceController.Instance.UpdateOnceBucketPolicy();
 		UKuroGameBudgetAllocatorCSharpInterface.TickOutside(num);
 		if (!TickSystem.Instance.IsPaused)
 		{

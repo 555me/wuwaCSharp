@@ -78,7 +78,7 @@ public class ClientConditionListenerComponent : EntityComponent
 		ConditionListenInfo conditionListenInfo = ListenConditionGroups?.GetValueOrDefault(conditionGroupIncId);
 		if (conditionListenInfo == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)73, "条件监听信息不存在", new ReadOnlySpan<(string, object)>(("incId", (object)conditionGroupIncId)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)73, "条件监听信息不存在", new ReadOnlySpan<(string, object)>(("incId", (object)conditionGroupIncId)));
 			return;
 		}
 		bool checkResult = conditionListenInfo.CheckResult;

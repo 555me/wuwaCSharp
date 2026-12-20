@@ -99,7 +99,7 @@ public class EnrichmentAreaItem : ServerMarkItem
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("富集区Id", serverMarkInfo.EntityConfigId);
 						buffer[1] = ("采集物Id", num);
-						instance.Warn((ELogModule)57, (ELogAuthor)64, "[地图系统]_富集区标记->采集物实体坐标异常，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)59, (ELogAuthor)64, "[地图系统]_富集区标记->采集物实体坐标异常，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{

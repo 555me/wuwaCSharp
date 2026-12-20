@@ -21,6 +21,8 @@ public class AiStateMachineConditionAttributeRate : AiStateMachineCondition
 
 	private float DenominatorValue;
 
+	private bool Listening;
+
 	public AiStateMachineConditionAttributeRate(AiStateMachineTransition transition, CombatStateMachineDefine.Fsm.Condition condition, int index)
 		: base(transition, condition, index)
 	{
@@ -30,26 +32,77 @@ public class AiStateMachineConditionAttributeRate : AiStateMachineCondition
 	{
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Expected I4, but got Unknown
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0074: Expected I4, but got Unknown
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		Numerator = (EAttributeType)condition.CondAttributeRate.AttributeId;
 		Denominator = (EAttributeType)(int)condition.CondAttributeRate.Denominator;
 		Min = condition.CondAttributeRate.Min * 0.0001f;
 		Max = condition.CondAttributeRate.Max * 0.0001f;
-		Node.AttributeComponent.AddListeners(new EAttributeType[2]
+		if (Node.IsAnyStateNode)
 		{
-			(EAttributeType)(int)Numerator,
-			(EAttributeType)(int)Denominator
-		}, OnAttrRateChanged, "AiConditionEvent");
+			RegisterAttributeListeners();
+		}
+		UpdateResult();
+		return true;
+	}
+
+	private void RegisterAttributeListeners()
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Expected I4, but got Unknown
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Expected I4, but got Unknown
+		if (!Listening)
+		{
+			Node.AttributeComponent.AddListeners(new EAttributeType[2]
+			{
+				(EAttributeType)(int)Numerator,
+				(EAttributeType)(int)Denominator
+			}, OnAttrRateChanged, "AiConditionEvent");
+			Listening = true;
+		}
+	}
+
+	private void UnregisterAttributeListeners()
+	{
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Expected I4, but got Unknown
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Expected I4, but got Unknown
+		if (Listening)
+		{
+			Node.AttributeComponent?.RemoveListeners(new EAttributeType[2]
+			{
+				(EAttributeType)(int)Numerator,
+				(EAttributeType)(int)Denominator
+			}, OnAttrRateChanged);
+			Listening = false;
+		}
+	}
+
+	private void UpdateResult()
+	{
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		NumeratorValue = Node.AttributeComponent.GetCurrentValue(Numerator);
 		DenominatorValue = Node.AttributeComponent.GetCurrentValue(Denominator);
 		float num = NumeratorValue / DenominatorValue;
 		ResultSelf = num >= Min && num <= Max;
-		return true;
+	}
+
+	protected override void OnEnter()
+	{
+		if (!Node.IsAnyStateNode)
+		{
+			RegisterAttributeListeners();
+		}
+		UpdateResult();
+	}
+
+	protected override void OnExit()
+	{
+		if (!Node.IsAnyStateNode)
+		{
+			UnregisterAttributeListeners();
+		}
 	}
 
 	private void OnAttrRateChanged(EAttributeType attributeId, float newValue, float oldValue)
@@ -77,15 +130,7 @@ public class AiStateMachineConditionAttributeRate : AiStateMachineCondition
 
 	protected override void OnClear()
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Expected I4, but got Unknown
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Expected I4, but got Unknown
-		Node.AttributeComponent?.RemoveListeners(new EAttributeType[2]
-		{
-			(EAttributeType)(int)Numerator,
-			(EAttributeType)(int)Denominator
-		}, OnAttrRateChanged);
+		UnregisterAttributeListeners();
 	}
 
 	public override void ToString(StringBuilder outBuilder, int depth = 0)

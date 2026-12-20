@@ -13,9 +13,9 @@ public sealed class MotorFightOneKeyRewardRequest : IMessage<MotorFightOneKeyRew
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdsFieldNumber = 2;
+	public const int TaskIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class MotorFightOneKeyRewardRequest : IMessage<MotorFightOneKeyRew
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16 && num != 18)
+			if (num != 48 && num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

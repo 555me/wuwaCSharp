@@ -12,13 +12,13 @@ public sealed class OnlineMotorUpdateNotify : IMessage<OnlineMotorUpdateNotify>,
 	public enum DataOneofCase
 	{
 		None = 0,
-		LevelInfo = 12,
+		LevelInfo = 11,
 		ActivityTasks = 8
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelInfoFieldNumber = 12;
+	public const int LevelInfoFieldNumber = 11;
 
 	public const int ActivityTasksFieldNumber = 8;
 
@@ -199,7 +199,7 @@ public sealed class OnlineMotorUpdateNotify : IMessage<OnlineMotorUpdateNotify>,
 		}
 		if (dataCase_ == DataOneofCase.LevelInfo)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)LevelInfo);
 		}
 		if (_unknownFields != null)
@@ -286,7 +286,7 @@ public sealed class OnlineMotorUpdateNotify : IMessage<OnlineMotorUpdateNotify>,
 				ActivityTasks = onlineMotorTaskUpdate;
 				break;
 			}
-			case 98u:
+			case 90u:
 			{
 				OnlineMotorLevelInfo onlineMotorLevelInfo = new OnlineMotorLevelInfo();
 				if (dataCase_ == DataOneofCase.LevelInfo)

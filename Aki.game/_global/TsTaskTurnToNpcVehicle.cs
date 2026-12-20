@@ -148,7 +148,7 @@ public class TsTaskTurnToNpcVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 		CreatureDataComponent component = entity.GetComponent<CreatureDataComponent>();
 		if (entity == null || !((ObjectBase)entity).Valid)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)104, "执行转向骑乘载具时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)104, "执行转向骑乘载具时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 			return;
 		}
@@ -156,7 +156,7 @@ public class TsTaskTurnToNpcVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 		UCharacterMovementComponent val2 = entity.GetComponent<BaseMoveComponent>()?.CharacterMovement;
 		if (val2 == null || !((UnrealObject)val2).IsValid())
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)104, "[TsTaskTurnToNpcVehicle]无效的CharacterMovement", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)104, "[TsTaskTurnToNpcVehicle]无效的CharacterMovement", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 			return;
 		}
@@ -166,7 +166,7 @@ public class TsTaskTurnToNpcVehicle : TsTaskAbortImmediatelyBase, IUnrealUObject
 		int? ridingVehicle = NpcVehicleRiderController.Instance.GetRidingVehicle(id);
 		if (!ridingVehicle.HasValue)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)104, "[TsTaskTurnToNpcVehicle]NPC没有骑乘载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)id)));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)104, "[TsTaskTurnToNpcVehicle]NPC没有骑乘载具", new ReadOnlySpan<(string, object)>(("NpcEntityId", (object)id)));
 			val2.MovementMode = TEnumAsByte<EMovementMode>.op_Implicit(OriginalMovementMode);
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 			return;

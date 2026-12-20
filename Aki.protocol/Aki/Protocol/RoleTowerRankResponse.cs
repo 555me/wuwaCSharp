@@ -13,13 +13,13 @@ public sealed class RoleTowerRankResponse : IMessage<RoleTowerRankResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int RankInfoFieldNumber = 3;
+	public const int RankInfoFieldNumber = 7;
 
-	private static readonly FieldCodec<RoleTowerRankInfo> _repeated_rankInfo_codec = FieldCodec.ForMessage<RoleTowerRankInfo>(26u, RoleTowerRankInfo.Parser);
+	private static readonly FieldCodec<RoleTowerRankInfo> _repeated_rankInfo_codec = FieldCodec.ForMessage<RoleTowerRankInfo>(58u, RoleTowerRankInfo.Parser);
 
 	private readonly RepeatedField<RoleTowerRankInfo> rankInfo_ = new RepeatedField<RoleTowerRankInfo>();
 
@@ -145,7 +145,7 @@ public sealed class RoleTowerRankResponse : IMessage<RoleTowerRankResponse>, IMe
 		rankInfo_.WriteTo(ref output, _repeated_rankInfo_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class RoleTowerRankResponse : IMessage<RoleTowerRankResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 58u:
 				rankInfo_.AddEntriesFrom(ref input, _repeated_rankInfo_codec);
 				break;
-			case 64u:
+			case 104u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -24,193 +24,9 @@ internal ref struct ValueStringBuilder
 		}
 	}
 
-	public int Capacity => _chars.Length;
-
 	public ref char this[int index] => ref _chars[index];
 
 	public Span<char> RawChars => _chars;
-
-	internal void AppendFormatHelper(IFormatProvider provider, string format, ReadOnlySpan<object> args)
-	{
-		ArgumentNullException.ThrowIfNull(format, "format");
-		ICustomFormatter customFormatter = (ICustomFormatter)(provider?.GetFormat(typeof(ICustomFormatter)));
-		int num = 0;
-		ReadOnlySpan<char> readOnlySpan;
-		while (true)
-		{
-			if ((uint)num >= (uint)format.Length)
-			{
-				return;
-			}
-			readOnlySpan = format.AsSpan(num);
-			int num2 = readOnlySpan.IndexOfAny('{', '}');
-			if (num2 < 0)
-			{
-				break;
-			}
-			Append(readOnlySpan.Slice(0, num2));
-			num += num2;
-			char c = format[num];
-			char c2 = MoveNext(format, ref num);
-			if (c == c2)
-			{
-				Append(c2);
-				num++;
-				continue;
-			}
-			if (c != '{')
-			{
-				ThrowHelper.ThrowFormatInvalidString(num, ExceptionResource.Format_UnexpectedClosingBrace);
-			}
-			int num3 = 0;
-			bool flag = false;
-			ReadOnlySpan<char> readOnlySpan2 = default;
-			int num4 = c2 - 48;
-			if ((uint)num4 >= 10u)
-			{
-				ThrowHelper.ThrowFormatInvalidString(num, ExceptionResource.Format_ExpectedAsciiDigit);
-			}
-			c2 = MoveNext(format, ref num);
-			if (c2 != '}')
-			{
-				while (char.IsAsciiDigit(c2) && num4 < 1000000)
-				{
-					num4 = num4 * 10 + c2 - 48;
-					c2 = MoveNext(format, ref num);
-				}
-				while (c2 == ' ')
-				{
-					c2 = MoveNext(format, ref num);
-				}
-				if (c2 == ',')
-				{
-					while (true)
-					{
-						c2 = MoveNext(format, ref num);
-						switch (c2)
-						{
-						case ' ':
-							continue;
-						case '-':
-							flag = true;
-							c2 = MoveNext(format, ref num);
-							break;
-						}
-						break;
-					}
-					num3 = c2 - 48;
-					if ((uint)num3 >= 10u)
-					{
-						ThrowHelper.ThrowFormatInvalidString(num, ExceptionResource.Format_ExpectedAsciiDigit);
-					}
-					c2 = MoveNext(format, ref num);
-					while (char.IsAsciiDigit(c2) && num3 < 1000000)
-					{
-						num3 = num3 * 10 + c2 - 48;
-						c2 = MoveNext(format, ref num);
-					}
-					while (c2 == ' ')
-					{
-						c2 = MoveNext(format, ref num);
-					}
-				}
-				if (c2 != '}')
-				{
-					if (c2 != ':')
-					{
-						ThrowHelper.ThrowFormatInvalidString(num, ExceptionResource.Format_UnclosedFormatItem);
-					}
-					int num5 = num;
-					while (true)
-					{
-						switch (MoveNext(format, ref num))
-						{
-						default:
-							continue;
-						case '{':
-							goto IL_01a4;
-						case '}':
-							break;
-						}
-						break;
-						IL_01a4:
-						ThrowHelper.ThrowFormatInvalidString(num, ExceptionResource.Format_UnclosedFormatItem);
-					}
-					num5++;
-					readOnlySpan2 = format.AsSpan(num5, num - num5);
-				}
-			}
-			num++;
-			string text = null;
-			string text2 = null;
-			if ((uint)num4 >= (uint)args.Length)
-			{
-				ThrowHelper.ThrowFormatIndexOutOfRange();
-			}
-			object obj = args[num4];
-			if (customFormatter != null)
-			{
-				if (!readOnlySpan2.IsEmpty)
-				{
-					text2 = new string(readOnlySpan2);
-				}
-				text = customFormatter.Format(text2, obj, provider);
-			}
-			if (text == null)
-			{
-				if ((flag || num3 == 0) && obj is ISpanFormattable spanFormattable && spanFormattable.TryFormat(_chars.Slice(_pos), out var charsWritten, readOnlySpan2, provider))
-				{
-					_pos += charsWritten;
-					if (flag && num3 > charsWritten)
-					{
-						Append(' ', num3 - charsWritten);
-					}
-					continue;
-				}
-				if (obj is IFormattable formattable)
-				{
-					if (readOnlySpan2.Length != 0 && text2 == null)
-					{
-						text2 = new string(readOnlySpan2);
-					}
-					text = formattable.ToString(text2, provider);
-				}
-				else
-				{
-					text = obj?.ToString();
-				}
-				if (text == null)
-				{
-					text = string.Empty;
-				}
-			}
-			if (num3 <= text.Length)
-			{
-				Append(text);
-			}
-			else if (flag)
-			{
-				Append(text);
-				Append(' ', num3 - text.Length);
-			}
-			else
-			{
-				Append(' ', num3 - text.Length);
-				Append(text);
-			}
-		}
-		Append(readOnlySpan);
-		[MethodImpl(MethodImplOptions.AggressiveInlining)]
-		static char MoveNext(string text3, ref int pos)
-		{
-			pos++;
-			if ((uint)pos >= (uint)text3.Length)
-			{
-				ThrowHelper.ThrowFormatInvalidString(pos, ExceptionResource.Format_UnclosedFormatItem);
-			}
-			return text3[pos];
-		}
-	}
 
 	public ValueStringBuilder(Span<char> initialBuffer)
 	{
@@ -239,31 +55,11 @@ internal ref struct ValueStringBuilder
 		return ref MemoryMarshal.GetReference(_chars);
 	}
 
-	public ref char GetPinnableReference(bool terminate)
-	{
-		if (terminate)
-		{
-			EnsureCapacity(Length + 1);
-			_chars[Length] = '\0';
-		}
-		return ref MemoryMarshal.GetReference(_chars);
-	}
-
 	public override string ToString()
 	{
 		string result = _chars.Slice(0, _pos).ToString();
 		Dispose();
 		return result;
-	}
-
-	public ReadOnlySpan<char> AsSpan(bool terminate)
-	{
-		if (terminate)
-		{
-			EnsureCapacity(Length + 1);
-			_chars[Length] = '\0';
-		}
-		return _chars.Slice(0, _pos);
 	}
 
 	public ReadOnlySpan<char> AsSpan()
@@ -326,18 +122,18 @@ internal ref struct ValueStringBuilder
 		_pos += s.Length;
 	}
 
-	public void Append(char c, int count)
+	public unsafe void Append(char* value, int length)
 	{
-		if (_pos > _chars.Length - count)
+		if (_pos > _chars.Length - length)
 		{
-			Grow(count);
+			Grow(length);
 		}
-		Span<char> span = _chars.Slice(_pos, count);
+		Span<char> span = _chars.Slice(_pos, length);
 		for (int i = 0; i < span.Length; i++)
 		{
-			span[i] = c;
+			span[i] = *(value++);
 		}
-		_pos += count;
+		_pos += length;
 	}
 
 	public void Append(scoped ReadOnlySpan<char> value)
@@ -394,15 +190,40 @@ internal ref struct ValueStringBuilder
 		}
 	}
 
-	internal void AppendSpanFormattable<T>(T value, string format = null, IFormatProvider provider = null) where T : ISpanFormattable
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public void Append(Rune rune)
 	{
-		if (value.TryFormat(_chars.Slice(_pos), out var charsWritten, format, provider))
+		int pos = _pos;
+		Span<char> chars = _chars;
+		if ((uint)(pos + 1) < (uint)chars.Length && (uint)pos < (uint)chars.Length)
 		{
-			_pos += charsWritten;
+			if (rune.Value <= 65535)
+			{
+				chars[pos] = (char)rune.Value;
+				_pos = pos + 1;
+			}
+			else
+			{
+				chars[pos] = (char)((long)rune.Value + 56557568L >> 10);
+				chars[pos + 1] = (char)(((ulong)rune.Value & 0x3FFuL) + 56320);
+				_pos = pos + 2;
+			}
 		}
 		else
 		{
-			Append(value.ToString(format, provider));
+			GrowAndAppend(rune);
 		}
+	}
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private void GrowAndAppend(Rune rune)
+	{
+		if (rune.Value <= 65535)
+		{
+			Append((char)rune.Value);
+			return;
+		}
+		Grow(2);
+		Append(rune);
 	}
 }

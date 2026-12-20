@@ -440,7 +440,7 @@ public class FloroRanchEmptyUiComponent : FloroRanchUiItemBaseComponent
 
 	public override FloroRanchUiItemBase? GetUiItem()
 	{
-		Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "FloroRanchEmptyUiComponent GetUiItem 实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)OwnerEntity.EntityId)));
+		Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanchEmptyUiComponent GetUiItem 实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)OwnerEntity.EntityId)));
 		return null;
 	}
 

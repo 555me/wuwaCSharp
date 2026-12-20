@@ -226,7 +226,7 @@ public class TimeOfDayModel : ModelBase
 	public void SetUseClientLockState(bool enable)
 	{
 		IsClientState = enable;
-		Log.Instance.Info((ELogModule)92, (ELogAuthor)27, "使用客户端时间锁定状态", new ReadOnlySpan<(string, object)>(("enable", (object)enable)));
+		Log.Instance.Info((ELogModule)94, (ELogAuthor)27, "使用客户端时间锁定状态", new ReadOnlySpan<(string, object)>(("enable", (object)enable)));
 	}
 
 	public static TimeOfDayModel GetOrCreateInstance()

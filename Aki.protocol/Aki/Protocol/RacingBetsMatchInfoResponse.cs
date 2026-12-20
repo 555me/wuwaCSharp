@@ -13,21 +13,21 @@ public sealed class RacingBetsMatchInfoResponse : IMessage<RacingBetsMatchInfoRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
-	public const int ActivityStarAndEndTimeFieldNumber = 11;
+	public const int ActivityStarAndEndTimeFieldNumber = 9;
 
 	private RacingBetsTimeTuple activityStarAndEndTime_;
 
-	public const int MatchInfosFieldNumber = 8;
+	public const int MatchInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<RacingBetsGroupMatchesInfo> _repeated_matchInfos_codec = FieldCodec.ForMessage<RacingBetsGroupMatchesInfo>(66u, RacingBetsGroupMatchesInfo.Parser);
+	private static readonly FieldCodec<RacingBetsGroupMatchesInfo> _repeated_matchInfos_codec = FieldCodec.ForMessage<RacingBetsGroupMatchesInfo>(18u, RacingBetsGroupMatchesInfo.Parser);
 
 	private readonly RepeatedField<RacingBetsGroupMatchesInfo> matchInfos_ = new RepeatedField<RacingBetsGroupMatchesInfo>();
 
@@ -197,20 +197,20 @@ public sealed class RacingBetsMatchInfoResponse : IMessage<RacingBetsMatchInfoRe
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		matchInfos_.WriteTo(ref output, _repeated_matchInfos_codec);
-		if (ErrorCode != ErrorCode.Success)
+		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(ActivityId);
 		}
 		if (activityStarAndEndTime_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)ActivityStarAndEndTime);
 		}
-		if (ActivityId != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(ActivityId);
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -290,21 +290,21 @@ public sealed class RacingBetsMatchInfoResponse : IMessage<RacingBetsMatchInfoRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 18u:
 				matchInfos_.AddEntriesFrom(ref input, _repeated_matchInfos_codec);
 				break;
-			case 80u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 56u:
+				ActivityId = input.ReadInt32();
 				break;
-			case 90u:
+			case 74u:
 				if (activityStarAndEndTime_ == null)
 				{
 					ActivityStarAndEndTime = new RacingBetsTimeTuple();
 				}
 				input.ReadMessage((IMessage)(object)ActivityStarAndEndTime);
 				break;
-			case 104u:
-				ActivityId = input.ReadInt32();
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

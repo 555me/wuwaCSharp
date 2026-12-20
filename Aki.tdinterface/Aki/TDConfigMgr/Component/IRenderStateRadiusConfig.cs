@@ -49,11 +49,27 @@ public class IRenderStateRadiusConfig
 		}
 	}
 
+	public virtual float? TransitionDuration
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.TransitionDuration;
+			}
+			return PocoInterface?.TransitionDuration;
+		}
+		set
+		{
+			GetOrCreatePoco().TransitionDuration = value;
+		}
+	}
+
 	private IRenderStateRadiusConfig_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IRenderStateRadiusConfig 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IRenderStateRadiusConfig_SetValue());
 	}
@@ -87,7 +103,8 @@ public class IRenderStateRadiusConfig
 		return new IRenderStateRadiusConfig_SetValue
 		{
 			State = State,
-			Radius = Radius
+			Radius = Radius,
+			TransitionDuration = TransitionDuration
 		};
 	}
 }

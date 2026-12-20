@@ -11,7 +11,7 @@ public sealed class TrapDefenseChallengeQuitRequest : IMessage<TrapDefenseChalle
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SettleFieldNumber = 11;
+	public const int SettleFieldNumber = 4;
 
 	private bool settle_;
 
@@ -126,7 +126,7 @@ public sealed class TrapDefenseChallengeQuitRequest : IMessage<TrapDefenseChalle
 	{
 		if (Settle)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(Settle);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrapDefenseChallengeQuitRequest : IMessage<TrapDefenseChalle
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

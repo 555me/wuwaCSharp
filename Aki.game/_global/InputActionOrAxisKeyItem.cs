@@ -28,5 +28,7 @@ public class InputActionOrAxisKeyItem
 
 	public string? DescriptionId;
 
+	public string? DescriptionText;
+
 	public string? LinkString;
 }

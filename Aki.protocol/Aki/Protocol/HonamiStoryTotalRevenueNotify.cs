@@ -11,7 +11,7 @@ public sealed class HonamiStoryTotalRevenueNotify : IMessage<HonamiStoryTotalRev
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TotalRevenueFieldNumber = 7;
+	public const int TotalRevenueFieldNumber = 6;
 
 	private int totalRevenue_;
 
@@ -126,7 +126,7 @@ public sealed class HonamiStoryTotalRevenueNotify : IMessage<HonamiStoryTotalRev
 	{
 		if (TotalRevenue != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TotalRevenue);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class HonamiStoryTotalRevenueNotify : IMessage<HonamiStoryTotalRev
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

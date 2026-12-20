@@ -68,7 +68,7 @@ public class LifePointModel : ModelBase
 						lifePointModel.BonusRules = lifePointModel.Config.MaxStepRewardRule.ToArray();
 						Array.Sort(lifePointModel.BonusRules, (ILifePointMaxStepRewardRuleItem a, ILifePointMaxStepRewardRuleItem b) => b.PaintCount.CompareTo(a.PaintCount));
 					}
-					Log.Instance.Info((ELogModule)107, (ELogAuthor)27, "生命点资源开始加载", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)109, (ELogAuthor)27, "生命点资源开始加载", default(ReadOnlySpan<(string, object)>));
 					List<UniTask> list = new List<UniTask>();
 					Dictionary<EPieceColorType, string[]>.Enumerator enumerator = lifePointModel.ColorMap.GetEnumerator();
 					try
@@ -84,7 +84,7 @@ public class LifePointModel : ModelBase
 								//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 								if (!ObjectUtils.IsValid((UObject)(object)texture))
 								{
-									Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "生命点资源加载错误", new ReadOnlySpan<(string, object)>(("path", (object)kvp.Value[2])));
+									Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "生命点资源加载错误", new ReadOnlySpan<(string, object)>(("path", (object)kvp.Value[2])));
 								}
 								else
 								{
@@ -99,7 +99,7 @@ public class LifePointModel : ModelBase
 								//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 								if (!ObjectUtils.IsValid((UObject)(object)texture))
 								{
-									Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "生命点资源加载错误", new ReadOnlySpan<(string, object)>(("path", (object)kvp.Value[2])));
+									Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "生命点资源加载错误", new ReadOnlySpan<(string, object)>(("path", (object)kvp.Value[2])));
 								}
 								else
 								{
@@ -131,7 +131,7 @@ public class LifePointModel : ModelBase
 				IL_0219:
 				val.GetResult();
 				lifePointModel.IsDataInit = true;
-				Log.Instance.Info((ELogModule)107, (ELogAuthor)27, "生命点资源加载完毕", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)109, (ELogAuthor)27, "生命点资源加载完毕", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)

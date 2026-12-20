@@ -58,7 +58,7 @@ public class PlatformController : ControllerBase
 
 	public void ControlScreenSaver(bool state)
 	{
-		Log.Instance.Info((ELogModule)139, (ELogAuthor)28, "控制屏幕", new ReadOnlySpan<(string, object)>(("state", (object)state)));
+		Log.Instance.Info((ELogModule)142, (ELogAuthor)28, "控制屏幕", new ReadOnlySpan<(string, object)>(("state", (object)state)));
 		UKismetSystemLibrary.ControlScreensaver(state);
 	}
 
@@ -69,7 +69,7 @@ public class PlatformController : ControllerBase
 		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
 		ClientBasicInfoRequest val = new ClientBasicInfoRequest();
 		ClientBasicInfo val2 = (val.ClientBasicInfo = PackageClientBasicInfo());
-		Net.Instance.Call((ERequestMessageId)23592, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)26767, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 		if (val2 != null)
 		{
 			Log instance = Log.Instance;
@@ -79,7 +79,7 @@ public class PlatformController : ControllerBase
 			buffer[2] = ("Model", val2.Model);
 			buffer[3] = ("NetStatus", val2.NetStatus);
 			buffer[4] = ("Platform", val2.Platform);
-			instance.Info((ELogModule)139, (ELogAuthor)28, "客户端上报一些设备基础信息", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)142, (ELogAuthor)28, "客户端上报一些设备基础信息", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

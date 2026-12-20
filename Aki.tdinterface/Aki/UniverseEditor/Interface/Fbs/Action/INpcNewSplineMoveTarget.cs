@@ -34,11 +34,6 @@ public struct INpcNewSplineMoveTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INpcNewSplineMoveTarget GetRootAsINpcNewSplineMoveTarget(ByteBuffer _bb)
 	{
 		return GetRootAsINpcNewSplineMoveTarget(_bb, default);
@@ -60,60 +55,5 @@ public struct INpcNewSplineMoveTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<INpcNewSplineMoveTarget> CreateINpcNewSplineMoveTarget(FlatBufferBuilder builder, ENewSplineMoveTargetType Type = ENewSplineMoveTargetType.Player, int NpcId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNpcId(builder, NpcId);
-		AddType(builder, Type);
-		return EndINpcNewSplineMoveTarget(builder);
-	}
-
-	public static void StartINpcNewSplineMoveTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENewSplineMoveTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddNpcId(FlatBufferBuilder builder, int npcId)
-	{
-		builder.AddInt(1, npcId, 0);
-	}
-
-	public static Offset<INpcNewSplineMoveTarget> EndINpcNewSplineMoveTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INpcNewSplineMoveTarget>(builder.EndTable());
-	}
-
-	public INpcNewSplineMoveTargetT UnPack()
-	{
-		INpcNewSplineMoveTargetT npcNewSplineMoveTargetT = new INpcNewSplineMoveTargetT();
-		UnPackTo(npcNewSplineMoveTargetT);
-		return npcNewSplineMoveTargetT;
-	}
-
-	public void UnPackTo(INpcNewSplineMoveTargetT _o)
-	{
-		_o.Type = Type;
-		_o.NpcId = NpcId;
-	}
-
-	public static Offset<INpcNewSplineMoveTarget> Pack(FlatBufferBuilder builder, INpcNewSplineMoveTargetT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateINpcNewSplineMoveTarget(builder, _o.Type, _o.NpcId);
 	}
 }

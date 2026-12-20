@@ -11,11 +11,11 @@ public sealed class EntityMotorOutlookChangeNotify : IMessage<EntityMotorOutlook
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 14;
 
 	private long entityId_;
 
-	public const int MotorOutlookEquippedFieldNumber = 5;
+	public const int MotorOutlookEquippedFieldNumber = 6;
 
 	private MotorOutlookEquippedPb motorOutlookEquipped_;
 
@@ -153,12 +153,12 @@ public sealed class EntityMotorOutlookChangeNotify : IMessage<EntityMotorOutlook
 	{
 		if (motorOutlookEquipped_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)MotorOutlookEquipped);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class EntityMotorOutlookChangeNotify : IMessage<EntityMotorOutlook
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 50u:
 				if (motorOutlookEquipped_ == null)
 				{
 					MotorOutlookEquipped = new MotorOutlookEquippedPb();
 				}
 				input.ReadMessage((IMessage)(object)MotorOutlookEquipped);
 				break;
-			case 72u:
+			case 112u:
 				EntityId = input.ReadInt64();
 				break;
 			}

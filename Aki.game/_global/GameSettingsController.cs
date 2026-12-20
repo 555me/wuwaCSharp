@@ -18,6 +18,8 @@ public class GameSettingsController : ControllerBase
 
 	public int KuroRenderQualityLocalIndex = -1;
 
+	private bool IsRLGHighVideoMemoryPoolSizeApplied;
+
 	private int LowVideoMemoryRayTracingOriginalPoolSize = -1;
 
 	private static GameSettingsController? _Instance;
@@ -50,30 +52,20 @@ public class GameSettingsController : ControllerBase
 	{
 		GameSettingsManager.Instance.ReApply(EFunction.NPCDENSITY, EGameSettingsApplyReason.AnyTime, isLog: false);
 		GameSettingsManager.Instance.ReApply(EFunction.NVIDIADLSSQUALITY, EGameSettingsApplyReason.AnyTime, isLog: false);
-		GameSettingsManager.Instance.ReApply(EFunction.NIAGARAQUALITY, EGameSettingsApplyReason.AnyTime, isLog: false);
-		if (Info.Instance.IsWindowsPlatform())
+		if (KuroRenderQualityLocalIndex >= 100 && KuroRenderQualityLocalIndex < 110)
 		{
-			if (((KuroRenderQualityLocalIndex >= 80 && KuroRenderQualityLocalIndex < 100) || (KuroRenderQualityLocalIndex >= 110 && KuroRenderQualityLocalIndex < 130)) && UKismetSystemLibrary.GetConsoleVariableIntValue("r.RayTracing.Enable") == 0)
-			{
-				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "UBInstancing.Enabled 0", (APlayerController)null);
-			}
-			else
-			{
-				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "UBInstancing.Enabled 1", (APlayerController)null);
-			}
-		}
-		if (Info.Instance.IsWindowsPlatform() && GameSettingsDeviceRender.Instance.DeviceVideoGbRam >= 7 && UKismetSystemLibrary.GetConsoleVariableIntValue("sg.TextureQuality") == 3)
-		{
-			if (KuroRenderQualityLocalIndex >= 100 && KuroRenderQualityLocalIndex < 110)
+			if (Info.Instance.IsWindowsPlatform() && GameSettingsDeviceRender.Instance.DeviceVideoGbRam >= 7 && UKismetSystemLibrary.GetConsoleVariableIntValue("sg.TextureQuality") == 3)
 			{
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Streaming.PoolSize 1350", (APlayerController)null);
-				Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-TS] 高显存提升池子", new ReadOnlySpan<(string, object)>(("PoolSize:", (object)1350)));
+				IsRLGHighVideoMemoryPoolSizeApplied = true;
+				Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-CS] 高显存提升池子", new ReadOnlySpan<(string, object)>(("PoolSize:", (object)1350)));
 			}
-			else
-			{
-				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Streaming.PoolSize 1000", (APlayerController)null);
-				Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-TS] 高显存恢复池子", new ReadOnlySpan<(string, object)>(("PoolSize:", (object)1000)));
-			}
+		}
+		else if (IsRLGHighVideoMemoryPoolSizeApplied)
+		{
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Streaming.PoolSize 1000", (APlayerController)null);
+			IsRLGHighVideoMemoryPoolSizeApplied = false;
+			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-CS] 高显存恢复池子", new ReadOnlySpan<(string, object)>(("PoolSize:", (object)1000)));
 		}
 		if (!Info.Instance.IsWindowsPlatform())
 		{
@@ -90,12 +82,12 @@ public class GameSettingsController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PoolSize:", 800);
 			buffer[1] = ("OriginalPoolSize:", LowVideoMemoryRayTracingOriginalPoolSize);
-			instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-TS] 低显存光追降低池子", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-CS] 低显存光追降低池子", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (LowVideoMemoryRayTracingOriginalPoolSize >= 0)
 		{
 			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_Int("r.Streaming.PoolSize", LowVideoMemoryRayTracingOriginalPoolSize);
-			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-TS] 低显存光追恢复池子", new ReadOnlySpan<(string, object)>(("PoolSize:", (object)LowVideoMemoryRayTracingOriginalPoolSize)));
+			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-CS] 低显存光追恢复池子", new ReadOnlySpan<(string, object)>(("PoolSize:", (object)LowVideoMemoryRayTracingOriginalPoolSize)));
 			LowVideoMemoryRayTracingOriginalPoolSize = -1;
 		}
 	}
@@ -104,21 +96,21 @@ public class GameSettingsController : ControllerBase
 	{
 		Action action = () =>
 		{
-			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-TS] 进入盒子", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-CS] 进入盒子", default(ReadOnlySpan<(string, object)>));
 		};
 		KuroRenderQualityVolumeManager.OnEnterVolumeBlueprintEvent.Add(action);
 		Action<int> action2 = (int localIndex) =>
 		{
 			KuroRenderQualityLocalIndex = localIndex;
 			KuroRenderQualityVolumeReApplyGameSettings();
-			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-TS] 盒子应用索引", new ReadOnlySpan<(string, object)>(("LocalIndex:", (object)localIndex)));
+			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-CS] 盒子应用索引", new ReadOnlySpan<(string, object)>(("LocalIndex:", (object)localIndex)));
 		};
 		KuroRenderQualityVolumeManager.OnApplyKuroRenderLocalSettingsBlueprintEvent.Add(action2);
 		Action action3 = () =>
 		{
 			KuroRenderQualityLocalIndex = -1;
 			KuroRenderQualityVolumeReApplyGameSettings();
-			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-TS] 离开盒子", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)24, (ELogAuthor)93, "[局部性能盒子-CS] 离开盒子", default(ReadOnlySpan<(string, object)>));
 		};
 		KuroRenderQualityVolumeManager.OnLeaveVolumeBlueprintEvent.Add(action3);
 	}
@@ -138,6 +130,7 @@ public class GameSettingsController : ControllerBase
 		EventSystem.Instance.Add(EEventName.OnSubLevelAdded, (Action)OnSubLevelAdded);
 		EventSystem.Instance.Add(EEventName.InputControllerMainTypeChange, (Delegate)new Action<EInputControllerMainType, EInputControllerMainType>(OnInputControllerMainTypeChange));
 		EventSystem.Instance.Add(EEventName.OnBeforeOpenLoginView, (Action)OnBeforeOpenLoginView);
+		EventSystem.Instance.Add<bool>(EEventName.MechaFlyControlModeChangedByShortcut, OnMechaFlyControlModeChangedByShortcut);
 		Application.Instance.AddWindowActivationHandler((Action<bool>)OnWindowActive);
 		AddFoldStateChangeEvent();
 	}
@@ -150,8 +143,20 @@ public class GameSettingsController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.OnSubLevelAdded, (Action)OnSubLevelAdded);
 		EventSystem.Instance.Remove(EEventName.InputControllerMainTypeChange, (Delegate)new Action<EInputControllerMainType, EInputControllerMainType>(OnInputControllerMainTypeChange));
 		EventSystem.Instance.Remove(EEventName.OnBeforeOpenLoginView, (Action)OnBeforeOpenLoginView);
+		EventSystem.Instance.Remove<bool>(EEventName.MechaFlyControlModeChangedByShortcut, OnMechaFlyControlModeChangedByShortcut);
 		Application.Instance.RemoveWindowActivationHandler((Action<bool>)OnWindowActive);
 		RemoveFoldStateChangeEvent();
+	}
+
+	private void OnMechaFlyControlModeChangedByShortcut(bool isFocusMode)
+	{
+		EFunction id = EFunction.MechaFlyDefaultControlMode;
+		int num = ((!isFocusMode) ? 1 : 0);
+		GameSettingsManager instance = GameSettingsManager.Instance;
+		if (instance.GetCurrentValue(id, isLog: false) != num)
+		{
+			instance.HandleValueChange(id, num, EGameSettingsApplyReason.AnyTime);
+		}
 	}
 
 	private void AddFoldStateChangeEvent()
@@ -204,6 +209,14 @@ public class GameSettingsController : ControllerBase
 		EventSystem.Instance.Emit(EEventName.AfterGameSettingsAppliedOnOpenLoading);
 		GameSettingsDeviceRender.Instance.CancelAllPerformanceLimit();
 		GameSettingsManager.Instance.IsGameSettingsAppliedOnOpenLoading = true;
+		if (Info.Instance.IsAndroidPlatform() || Info.Instance.IsIosPlatform())
+		{
+			int? currentValue = GameSettingsManager.Instance.GetCurrentValue(EFunction.NIAGARAQUALITY);
+			if (currentValue.HasValue)
+			{
+				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"fx.Niagara.RecordPlayerQuality {((currentValue.Value > 0) ? 1 : 0)}", (APlayerController)null);
+			}
+		}
 	}
 
 	private void OnOpenLevel()
@@ -242,7 +255,6 @@ public class GameSettingsController : ControllerBase
 		GameSettingsManager.Instance.ReApply(EFunction.GamepadRightStickDeadZone, EGameSettingsApplyReason.WhenLoading, isLog: false);
 		GameSettingsManager.Instance.ReApply(EFunction.GamepadLeftTriggerDeadZone, EGameSettingsApplyReason.WhenLoading, isLog: false);
 		GameSettingsManager.Instance.ReApply(EFunction.GamepadRightTriggerDeadZone, EGameSettingsApplyReason.WhenLoading, isLog: false);
-		GameSettingsUtils.ReApplyLoadingRangeScale();
 	}
 
 	private void OnClearWorld()
@@ -353,15 +365,15 @@ public class GameSettingsController : ControllerBase
 
 	private static void OnBeforeOpenLoginView()
 	{
-		Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "在打开登录界面之前-执行预设置逻辑", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "在打开登录界面之前-执行预设置逻辑", default(ReadOnlySpan<(string, object)>));
 		if (Platform.Instance.IsCloudGame())
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "在云游戏平台下，执行预设置60FPS", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "在云游戏平台下，执行预设置60FPS", default(ReadOnlySpan<(string, object)>));
 			GameSettingsDeviceRender.Instance.ApplyFrameRate(60);
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "在非云游戏平台下，执行预设置FPS", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "在非云游戏平台下，执行预设置FPS", default(ReadOnlySpan<(string, object)>));
 			GameSettingsUtils.ApplyHighestFps(GameSettingsManager.Instance.GetCurrentValueSafely(EFunction.HIGHESTFPS));
 		}
 	}

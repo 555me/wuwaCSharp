@@ -13,9 +13,9 @@ public sealed class FuncShowRequest : IMessage<FuncShowRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FuncIdFieldNumber = 10;
+	public const int FuncIdFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_funcId_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_funcId_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> funcId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class FuncShowRequest : IMessage<FuncShowRequest>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80 && num != 82)
+			if (num != 88 && num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

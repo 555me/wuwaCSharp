@@ -13,35 +13,35 @@ public sealed class AbyssChallengeSubLevelNotify : IMessage<AbyssChallengeSubLev
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int XFieldNumber = 1;
+	public const int XFieldNumber = 14;
 
 	private float x_;
 
-	public const int YFieldNumber = 11;
+	public const int YFieldNumber = 1;
 
 	private float y_;
 
-	public const int ZFieldNumber = 7;
+	public const int ZFieldNumber = 11;
 
 	private float z_;
 
-	public const int AFieldNumber = 2;
+	public const int AFieldNumber = 13;
 
 	private float a_;
 
-	public const int LoadSubLevelsFieldNumber = 14;
+	public const int LoadSubLevelsFieldNumber = 4;
 
-	private static readonly FieldCodec<string> _repeated_loadSubLevels_codec = FieldCodec.ForString(114u);
+	private static readonly FieldCodec<string> _repeated_loadSubLevels_codec = FieldCodec.ForString(34u);
 
 	private readonly RepeatedField<string> loadSubLevels_ = new RepeatedField<string>();
 
-	public const int UnLoadSubLevelsFieldNumber = 3;
+	public const int UnLoadSubLevelsFieldNumber = 10;
 
-	private static readonly FieldCodec<string> _repeated_unLoadSubLevels_codec = FieldCodec.ForString(26u);
+	private static readonly FieldCodec<string> _repeated_unLoadSubLevels_codec = FieldCodec.ForString(82u);
 
 	private readonly RepeatedField<string> unLoadSubLevels_ = new RepeatedField<string>();
 
-	public const int RoomIdFieldNumber = 10;
+	public const int RoomIdFieldNumber = 2;
 
 	private int roomId_;
 
@@ -266,33 +266,33 @@ public sealed class AbyssChallengeSubLevelNotify : IMessage<AbyssChallengeSubLev
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (X != 0f)
+		if (Y != 0f)
 		{
 			output.WriteRawTag((byte)13);
-			output.WriteFloat(X);
-		}
-		if (A != 0f)
-		{
-			output.WriteRawTag((byte)21);
-			output.WriteFloat(A);
-		}
-		unLoadSubLevels_.WriteTo(ref output, _repeated_unLoadSubLevels_codec);
-		if (Z != 0f)
-		{
-			output.WriteRawTag((byte)61);
-			output.WriteFloat(Z);
+			output.WriteFloat(Y);
 		}
 		if (RoomId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(RoomId);
 		}
-		if (Y != 0f)
+		loadSubLevels_.WriteTo(ref output, _repeated_loadSubLevels_codec);
+		unLoadSubLevels_.WriteTo(ref output, _repeated_unLoadSubLevels_codec);
+		if (Z != 0f)
 		{
 			output.WriteRawTag((byte)93);
-			output.WriteFloat(Y);
+			output.WriteFloat(Z);
 		}
-		loadSubLevels_.WriteTo(ref output, _repeated_loadSubLevels_codec);
+		if (A != 0f)
+		{
+			output.WriteRawTag((byte)109);
+			output.WriteFloat(A);
+		}
+		if (X != 0f)
+		{
+			output.WriteRawTag((byte)117);
+			output.WriteFloat(X);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -385,25 +385,25 @@ public sealed class AbyssChallengeSubLevelNotify : IMessage<AbyssChallengeSubLev
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 13u:
-				X = input.ReadFloat();
-				break;
-			case 21u:
-				A = input.ReadFloat();
-				break;
-			case 26u:
-				unLoadSubLevels_.AddEntriesFrom(ref input, _repeated_unLoadSubLevels_codec);
-				break;
-			case 61u:
-				Z = input.ReadFloat();
-				break;
-			case 80u:
-				RoomId = input.ReadInt32();
-				break;
-			case 93u:
 				Y = input.ReadFloat();
 				break;
-			case 114u:
+			case 16u:
+				RoomId = input.ReadInt32();
+				break;
+			case 34u:
 				loadSubLevels_.AddEntriesFrom(ref input, _repeated_loadSubLevels_codec);
+				break;
+			case 82u:
+				unLoadSubLevels_.AddEntriesFrom(ref input, _repeated_unLoadSubLevels_codec);
+				break;
+			case 93u:
+				Z = input.ReadFloat();
+				break;
+			case 109u:
+				A = input.ReadFloat();
+				break;
+			case 117u:
+				X = input.ReadFloat();
 				break;
 			}
 		}

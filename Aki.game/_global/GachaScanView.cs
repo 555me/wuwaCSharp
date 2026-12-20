@@ -57,7 +57,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CFinishAsync_003Ed__66 : IAsyncStateMachine
+	private struct _003CFinishAsync_003Ed__67 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -91,7 +91,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFinishAsync_003Ed__66>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CFinishAsync_003Ed__67>(ref val2, ref this);
 						return;
 					}
 				}
@@ -139,7 +139,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__43 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -223,7 +223,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__43>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__44>(ref val2, ref this);
 							return;
 						}
 						goto IL_013b;
@@ -276,7 +276,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003COnBeforeStartAsync_003Ed__43>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003COnBeforeStartAsync_003Ed__44>(ref val, ref this);
 						return;
 					}
 					goto IL_02c2;
@@ -291,7 +291,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__43>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__44>(ref val2, ref this);
 						return;
 					}
 					goto IL_01bc;
@@ -405,6 +405,8 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 
 	private bool IsWeaponToEnd;
 
+	private bool IsUiShowFinished;
+
 	private AActor? OriginalCamera;
 
 	private bool NeedProcessSkyBlending;
@@ -468,17 +470,17 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__43))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__44))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__43 obj = default;
+		_003COnBeforeStartAsync_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__43>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -641,7 +643,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 		int num = ((proto_GachaReward != null) ? proto_GachaReward.ItemId : 0);
 		if (num <= 0)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)44, "抽卡获得物品为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)44, "抽卡获得物品为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GachaDefine.EItemQuality gachaQuality = GachaModel.Instance.GetGachaQuality(num);
@@ -721,32 +723,32 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 
 	protected void RefreshView()
 	{
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0185: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0238: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0295: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0250: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0213: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a6: Unknown result type (might be due to invalid IL or missing references)
 		GachaResult curResult = GetCurResult();
 		int itemId = curResult.Proto_GachaReward.ItemId;
 		InventoryDefine.EItemDataType itemIdType = GachaConfig.Instance.GetItemIdType(curResult.Proto_GachaReward.ItemId);
@@ -757,7 +759,10 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 		}
 		Nullable val = null;
 		int num = 0;
-		UiLevelSequencePlayer?.StopSequenceByKey("Show");
+		if (UiLevelSequencePlayer.IsPlayingSequence("Show"))
+		{
+			UiLevelSequencePlayer.StopSequenceByKey("Show");
+		}
 		UiLevelSequencePlayer?.StopSequenceByKey("ConvertShow");
 		GetItem(13).SetAlpha(0f);
 		GetItem(22).SetAlpha(0f);
@@ -885,7 +890,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("itemId", val2.ItemId);
 			buffer[1] = ("itemCount", val2.ItemCount);
-			instance2.Error((ELogModule)157, (ELogAuthor)8, "转换奖励只能有一个!, 请检查配置表", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)160, (ELogAuthor)8, "转换奖励只能有一个!, 请检查配置表", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		GachaReward proto_BottomExtraReward = curResult.Proto_BottomExtraReward;
 		GetItem(14).GetParentAsUIItem().SetUIActive(false);
@@ -907,46 +912,43 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 
 	protected void RefreshModel()
 	{
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0103: Expected Obj, but got Unknown
-		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0187: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0266: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0279: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0283: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0287: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0323: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0493: Unknown result type (might be due to invalid IL or missing references)
-		//IL_049b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04b9: Expected Obj, but got Unknown
-		//IL_041b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0420: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0428: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0433: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0445: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0451: Expected Obj, but got Unknown
-		//IL_05b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05c7: Expected Obj, but got Unknown
-		//IL_0520: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0525: Unknown result type (might be due to invalid IL or missing references)
-		//IL_056a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_056f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Expected Obj, but got Unknown
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0213: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0314: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0319: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0484: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0489: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0491: Unknown result type (might be due to invalid IL or missing references)
+		//IL_049c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04af: Expected Obj, but got Unknown
+		//IL_0411: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0416: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0429: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0434: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0447: Expected Obj, but got Unknown
+		//IL_05b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05cf: Expected Obj, but got Unknown
+		//IL_0516: Unknown result type (might be due to invalid IL or missing references)
+		//IL_051b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0560: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0565: Unknown result type (might be due to invalid IL or missing references)
+		IsUiShowFinished = false;
 		GachaResult lastResult = GetLastResult();
 		if (lastResult != null)
 		{
@@ -1024,8 +1026,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 					AActor actorWithTag = UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName("KuroUiSceneRoot").Value, (ECollectActorType)1);
 					if (actorWithTag != null)
 					{
-						FTransform transformOrigin = UKismetMathLibrary.Conv_TransformDoubleToTransform(actorWithTag.D_GetTransform());
-						val4.TransformOrigin = transformOrigin;
+						val4.TransformOriginActor = actorWithTag;
 					}
 				}
 			}
@@ -1109,6 +1110,7 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 				if (!IsWeaponToEnd)
 				{
 					IsWeaponToEnd = true;
+					IsCanContinue = IsUiShowFinished;
 					ULevelSequencePlayer? levelSequencePlayer = LevelSequencePlayer;
 					if (levelSequencePlayer != null)
 					{
@@ -1160,7 +1162,10 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 			break;
 		}
 		}
-		UiLevelSequencePlayer.StopSequenceByKey("Show");
+		if (UiLevelSequencePlayer.IsPlayingSequence("Show"))
+		{
+			UiLevelSequencePlayer.StopSequenceByKey("Show");
+		}
 		PlayUiSequenceTimerId = TimerSystem.GameplayTimeInstance.Forever((TTimerAction)((float _) =>
 		{
 			int value4 = ((UMovieSceneSequencePlayer)LevelSequencePlayer).GetCurrentTime().Time.FrameNumber.Value;
@@ -1506,17 +1511,17 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 		GachaModel.Instance.CanCloseView = false;
 	}
 
-	[AsyncStateMachine(typeof(_003CFinishAsync_003Ed__66))]
+	[AsyncStateMachine(typeof(_003CFinishAsync_003Ed__67))]
 	private UniTask FinishAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CFinishAsync_003Ed__66 obj = default;
+		_003CFinishAsync_003Ed__67 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CFinishAsync_003Ed__66>(ref obj);
+		obj._003C_003Et__builder.Start<_003CFinishAsync_003Ed__67>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1770,9 +1775,30 @@ public class GachaScanView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 
 	private void OnUiLevelSequenceStop(string seqName)
 	{
-		if (seqName == "Show" && IsWeaponToEnd)
+		if (seqName == "Show")
 		{
-			IsCanContinue = true;
+			IsUiShowFinished = true;
+			int itemId = GetCurResult().Proto_GachaReward.ItemId;
+			InventoryDefine.EItemDataType itemIdType = GachaConfig.Instance.GetItemIdType(itemId);
+			if (IsWeaponToEnd)
+			{
+				IsCanContinue = true;
+			}
+			else if (itemIdType == InventoryDefine.EItemDataType.WeaponItem)
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray5<(string, object)> buffer = default;
+				buffer[0] = ("itemId", itemId);
+				buffer[1] = ("beforeEndFrame", GachaModel.Instance.GetGachaSequenceEndFrame(itemId));
+				buffer[2] = ("sequencePath", GachaModel.Instance.GetGachaSequencePath(itemId));
+				ref(string, object) reference = ref buffer[3];
+				ULevelSequencePlayer? levelSequencePlayer = LevelSequencePlayer;
+				reference = ("currentFrame", (levelSequencePlayer != null) ? new int?(((UMovieSceneSequencePlayer)levelSequencePlayer).GetCurrentTime().Time.FrameNumber.Value) : ((int?)null));
+				ref(string, object) reference2 = ref buffer[4];
+				ULevelSequencePlayer? levelSequencePlayer2 = LevelSequencePlayer;
+				reference2 = ("endFrame", (levelSequencePlayer2 != null) ? new int?(((UMovieSceneSequencePlayer)levelSequencePlayer2).GetEndTime().Time.FrameNumber.Value) : ((int?)null));
+				instance.Error((ELogModule)160, (ELogAuthor)44, "武器抽卡UI展示动画已结束，但武器演出尚未触发暂停回调。请检查beforeEndFrame配置是否过大及Sequence的A标记；beforeEndFrame越大，UI展示越早", (ReadOnlySpan<(string, object)>)buffer);
+			}
 		}
 	}
 

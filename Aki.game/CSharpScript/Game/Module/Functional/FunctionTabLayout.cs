@@ -67,7 +67,7 @@ public class FunctionTabLayout : UiPanelBase
 		if (showNum > 1)
 		{
 			SetActive(visibility: true);
-			TabLayout.RebuildLayoutByDataNew<FunctionTabItem>(null, showNum);
+			TabLayout.RebuildLayoutByDataNew(null, showNum);
 		}
 		else
 		{

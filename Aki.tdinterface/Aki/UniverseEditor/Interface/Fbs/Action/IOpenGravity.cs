@@ -60,11 +60,6 @@ public struct IOpenGravity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOpenGravity GetRootAsIOpenGravity(ByteBuffer _bb)
 	{
 		return GetRootAsIOpenGravity(_bb, default);
@@ -86,74 +81,5 @@ public struct IOpenGravity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOpenGravity> CreateIOpenGravity(FlatBufferBuilder builder, ESetTeleControlType Type = ESetTeleControlType.OpenGravity, int EntityId = 0, int PositionEntityId = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddPositionEntityId(builder, PositionEntityId);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIOpenGravity(builder);
-	}
-
-	public static void StartIOpenGravity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetTeleControlType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddPositionEntityId(FlatBufferBuilder builder, int positionEntityId)
-	{
-		builder.AddInt(2, positionEntityId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IOpenGravity> EndIOpenGravity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOpenGravity>(builder.EndTable());
-	}
-
-	public IOpenGravityT UnPack()
-	{
-		IOpenGravityT openGravityT = new IOpenGravityT();
-		UnPackTo(openGravityT);
-		return openGravityT;
-	}
-
-	public void UnPackTo(IOpenGravityT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.PositionEntityId = PositionEntityId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IOpenGravity> Pack(FlatBufferBuilder builder, IOpenGravityT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOpenGravity(builder, _o.Type, _o.EntityId, _o.PositionEntityId, _o.NullMask);
 	}
 }

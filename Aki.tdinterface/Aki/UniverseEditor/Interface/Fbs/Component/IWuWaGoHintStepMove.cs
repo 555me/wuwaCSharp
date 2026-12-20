@@ -35,11 +35,6 @@ public struct IWuWaGoHintStepMove : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWuWaGoHintStepMove GetRootAsIWuWaGoHintStepMove(ByteBuffer _bb)
 	{
 		return GetRootAsIWuWaGoHintStepMove(_bb, default);
@@ -61,68 +56,5 @@ public struct IWuWaGoHintStepMove : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWuWaGoHintStepMove> CreateIWuWaGoHintStepMove(FlatBufferBuilder builder, EWuWaGoHintStepType Type = EWuWaGoHintStepType.Move, Offset<IVectorInfo> PositionOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPosition(builder, PositionOffset);
-		AddType(builder, Type);
-		return EndIWuWaGoHintStepMove(builder);
-	}
-
-	public static void StartIWuWaGoHintStepMove(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EWuWaGoHintStepType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPosition(FlatBufferBuilder builder, Offset<IVectorInfo> positionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, positionOffset.Value, 0);
-	}
-
-	public static Offset<IWuWaGoHintStepMove> EndIWuWaGoHintStepMove(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWuWaGoHintStepMove>(builder.EndTable());
-	}
-
-	public IWuWaGoHintStepMoveT UnPack()
-	{
-		IWuWaGoHintStepMoveT wuWaGoHintStepMoveT = new IWuWaGoHintStepMoveT();
-		UnPackTo(wuWaGoHintStepMoveT);
-		return wuWaGoHintStepMoveT;
-	}
-
-	public void UnPackTo(IWuWaGoHintStepMoveT _o)
-	{
-		_o.Type = Type;
-		_o.Position = (Position.HasValue ? Position.Value.UnPack() : null);
-	}
-
-	public static Offset<IWuWaGoHintStepMove> Pack(FlatBufferBuilder builder, IWuWaGoHintStepMoveT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> positionOffset = ((_o.Position == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Position));
-		return CreateIWuWaGoHintStepMove(builder, _o.Type, positionOffset);
 	}
 }

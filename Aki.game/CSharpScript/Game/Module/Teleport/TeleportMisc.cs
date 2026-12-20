@@ -27,10 +27,10 @@ public class TeleportMisc
 	private static void SendTeleportTransferRequestPurely(int markConfigId, Action? onSuccess = null)
 	{
 		LoadingModel.Instance.TargetTeleportId = markConfigId;
-		Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送: 发送传送点传送请求", new ReadOnlySpan<(string, object)>(("teleportId", (object)markConfigId)));
+		Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送: 发送传送点传送请求", new ReadOnlySpan<(string, object)>(("teleportId", (object)markConfigId)));
 		TeleportTransferRequest val = TeleportTransferRequest.Create();
 		val.Id = markConfigId;
-		Net.Instance.Call((ERequestMessageId)24606, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26385, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -50,10 +50,10 @@ public class TeleportMisc
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("teleportId", markConfigId);
 					buffer[1] = ("errorCode", val2.ErrorCode);
-					instance.Error((ELogModule)201, (ELogAuthor)80, "传送: 传送点传送请求失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)204, (ELogAuthor)80, "传送: 传送点传送请求失败", (ReadOnlySpan<(string, object)>)buffer);
 					if ((int)val2.ErrorCode != 2900027)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29947);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23218);
 					}
 				}
 				else
@@ -91,11 +91,11 @@ public class TeleportMisc
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		InstEntityTeleporter config = MapConfig.Instance.GetInstEntityTeleportConfigById(instEntityTeleportId).Value;
-		Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送: 发送实体传送请求", new ReadOnlySpan<(string, object)>(("instEntityTeleportId", (object)instEntityTeleportId)));
+		Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送: 发送实体传送请求", new ReadOnlySpan<(string, object)>(("instEntityTeleportId", (object)instEntityTeleportId)));
 		InstEntityTeleportRequest val = InstEntityTeleportRequest.Create();
 		val.InstId = config.InstId;
 		val.EntityConfigId = config.EntityConfigId;
-		Net.Instance.Call((ERequestMessageId)20901, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24354, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -113,8 +113,8 @@ public class TeleportMisc
 				buffer[1] = ("instId", config.InstId);
 				buffer[2] = ("entityConfigId", config.EntityConfigId);
 				buffer[3] = ("errorCode", val2.ErrorCode);
-				instance.Error((ELogModule)201, (ELogAuthor)80, "传送: 实体传送请求失败", (ReadOnlySpan<(string, object)>)buffer);
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)25123);
+				instance.Error((ELogModule)204, (ELogAuthor)80, "传送: 实体传送请求失败", (ReadOnlySpan<(string, object)>)buffer);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)26711);
 			}
 		}), 0);
 	}
@@ -144,7 +144,7 @@ public class TeleportMisc
 		buffer[0] = ("mapId", mapId);
 		buffer[1] = ("position", position);
 		buffer[2] = ("reason", reason);
-		instance.Error((ELogModule)200, (ELogAuthor)61, "传送: 目标位置所在区块资源未下载, 回到登录界面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)203, (ELogAuthor)61, "传送: 目标位置所在区块资源未下载, 回到登录界面", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 }

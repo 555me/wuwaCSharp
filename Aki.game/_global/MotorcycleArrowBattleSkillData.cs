@@ -224,10 +224,10 @@ public class MotorcycleArrowBattleSkillData : BattleSkillDataBase
 		TMap<EKSC_AttrType, int> val2 = ((val != null) ? val.Attrs_ : null);
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)69, (ELogAuthor)86, "[摩托战斗]技能按钮获取属性失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)71, (ELogAuthor)86, "[摩托战斗]技能按钮获取属性失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)69, (ELogAuthor)86, "[摩托战斗]技能按钮获取属性成功", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)71, (ELogAuthor)86, "[摩托战斗]技能按钮获取属性成功", default(ReadOnlySpan<(string, object)>));
 		AttrMap = val2;
 		AttrSet = val;
 		DelegateAttrChange = DelegateUtils.ToManualReleaseDelegate<FOnKSCAttrChange>((Delegate)new Action<EKSC_AttrType, int>(OnAttrChange));

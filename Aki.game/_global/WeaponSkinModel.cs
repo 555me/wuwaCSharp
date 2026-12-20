@@ -97,7 +97,7 @@ public class WeaponSkinModel : ModelBase
 		RoleWeaponSkinDataMap.Remove(roleId);
 		EventSystem.Instance.Emit(EEventName.UninstallWeaponSkin, roleId);
 		NotifyFightWeaponSkinChange(roleId, -1);
-		Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "武器皮肤卸载", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+		Log.Instance.Info((ELogModule)254, (ELogAuthor)10, "武器皮肤卸载", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 	}
 
 	public int GetSkinIdByRoleId(int roleId)
@@ -132,7 +132,7 @@ public class WeaponSkinModel : ModelBase
 		{
 			UnLockSkinDataMap[skinId] = 1;
 		}
-		Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "武器皮肤登录推送", new ReadOnlySpan<(string, object)>(("skinIdList", (object)skinIdList)));
+		Log.Instance.Info((ELogModule)254, (ELogAuthor)10, "武器皮肤登录推送", new ReadOnlySpan<(string, object)>(("skinIdList", (object)skinIdList)));
 	}
 
 	public void SetUnlockSkinData(IList<int> skinIdList)
@@ -142,7 +142,7 @@ public class WeaponSkinModel : ModelBase
 			UnLockSkinDataMap[skinId] = 1;
 			TryAddWeaponSkinRedDot(skinId);
 		}
-		Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "武器皮肤添加", new ReadOnlySpan<(string, object)>(("skinIdList", (object)skinIdList)));
+		Log.Instance.Info((ELogModule)254, (ELogAuthor)10, "武器皮肤添加", new ReadOnlySpan<(string, object)>(("skinIdList", (object)skinIdList)));
 	}
 
 	public void RefreshUnlockSkinData(IList<int> skinIdList)

@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,118 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(320, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 320)]
 public abstract class UMovieSceneSection : UMovieSceneSignedObject, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetRowIndex_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int NewRowIndex;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetPreRollFrames_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int InPreRollFrames;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetPostRollFrames_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int InPostRollFrames;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetOverlapPriority_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int NewPriority;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetIsLocked_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bInIsLocked;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetIsActive_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool bInIsActive;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __SetCompletionMode_FunctionParams
-	{
-		[FieldOffset(0)]
-		public EMovieSceneCompletionMode InCompletionMode;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsLocked_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsActive_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __GetStartFrame_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetRowIndex_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetPreRollFrames_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetPostRollFrames_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetOverlapPriority_FunctionParams
-	{
-		[FieldOffset(0)]
-		public int __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __GetEndFrame_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __GetCompletionMode_FunctionParams
-	{
-		[FieldOffset(0)]
-		public EMovieSceneCompletionMode __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/MovieScene.MovieSceneSection";
 
 	private static nint _ClassPtr;
@@ -166,38 +53,6 @@ public abstract class UMovieSceneSection : UMovieSceneSignedObject, IUnrealUObje
 	internal static byte __PropertyMask_bIsInfinite_DEPRECATED;
 
 	internal static int __PropertyOffset_bSupportsInfiniteRange;
-
-	private static nint __SetRowIndex_NativeFunctionPtr;
-
-	private static nint __SetPreRollFrames_NativeFunctionPtr;
-
-	private static nint __SetPostRollFrames_NativeFunctionPtr;
-
-	private static nint __SetOverlapPriority_NativeFunctionPtr;
-
-	private static nint __SetIsLocked_NativeFunctionPtr;
-
-	private static nint __SetIsActive_NativeFunctionPtr;
-
-	private static nint __SetCompletionMode_NativeFunctionPtr;
-
-	private static nint __IsLocked_NativeFunctionPtr;
-
-	private static nint __IsActive_NativeFunctionPtr;
-
-	private static nint __GetStartFrame_NativeFunctionPtr;
-
-	private static nint __GetRowIndex_NativeFunctionPtr;
-
-	private static nint __GetPreRollFrames_NativeFunctionPtr;
-
-	private static nint __GetPostRollFrames_NativeFunctionPtr;
-
-	private static nint __GetOverlapPriority_NativeFunctionPtr;
-
-	private static nint __GetEndFrame_NativeFunctionPtr;
-
-	private static nint __GetCompletionMode_NativeFunctionPtr;
 
 	public FMovieSceneSectionEvalOptions EvalOptions
 	{
@@ -363,149 +218,133 @@ public abstract class UMovieSceneSection : UMovieSceneSignedObject, IUnrealUObje
 		return _ClassPtr;
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetRowIndex(int NewRowIndex)
+	public void SetRowIndex(int NewRowIndex)
 	{
-		__SetRowIndex_FunctionParams* ptr = (__SetRowIndex_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetRowIndex_NativeFunctionPtr, ptr);
-		ptr->NewRowIndex = NewRowIndex;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetRowIndex_NativeFunctionPtr, ptr);
+		__SetRowIndex_Internal(NativePtr, NewRowIndex);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetPreRollFrames(int InPreRollFrames)
+	public void SetPreRollFrames(int InPreRollFrames)
 	{
-		__SetPreRollFrames_FunctionParams* ptr = (__SetPreRollFrames_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetPreRollFrames_NativeFunctionPtr, ptr);
-		ptr->InPreRollFrames = InPreRollFrames;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetPreRollFrames_NativeFunctionPtr, ptr);
+		__SetPreRollFrames_Internal(NativePtr, InPreRollFrames);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetPostRollFrames(int InPostRollFrames)
+	public void SetPostRollFrames(int InPostRollFrames)
 	{
-		__SetPostRollFrames_FunctionParams* ptr = (__SetPostRollFrames_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetPostRollFrames_NativeFunctionPtr, ptr);
-		ptr->InPostRollFrames = InPostRollFrames;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetPostRollFrames_NativeFunctionPtr, ptr);
+		__SetPostRollFrames_Internal(NativePtr, InPostRollFrames);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetOverlapPriority(int NewPriority)
+	public void SetOverlapPriority(int NewPriority)
 	{
-		__SetOverlapPriority_FunctionParams* ptr = (__SetOverlapPriority_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetOverlapPriority_NativeFunctionPtr, ptr);
-		ptr->NewPriority = NewPriority;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetOverlapPriority_NativeFunctionPtr, ptr);
+		__SetOverlapPriority_Internal(NativePtr, NewPriority);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetIsLocked(bool bInIsLocked)
+	public void SetIsLocked(bool bInIsLocked)
 	{
-		__SetIsLocked_FunctionParams* ptr = (__SetIsLocked_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetIsLocked_NativeFunctionPtr, ptr);
-		ptr->bInIsLocked = bInIsLocked;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetIsLocked_NativeFunctionPtr, ptr);
+		__SetIsLocked_Internal(NativePtr, bInIsLocked);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetIsActive(bool bInIsActive)
+	public void SetIsActive(bool bInIsActive)
 	{
-		__SetIsActive_FunctionParams* ptr = (__SetIsActive_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetIsActive_NativeFunctionPtr, ptr);
-		ptr->bInIsActive = bInIsActive;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetIsActive_NativeFunctionPtr, ptr);
+		__SetIsActive_Internal(NativePtr, bInIsActive);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void SetCompletionMode(EMovieSceneCompletionMode InCompletionMode)
+	public void SetCompletionMode(EMovieSceneCompletionMode InCompletionMode)
 	{
-		__SetCompletionMode_FunctionParams* ptr = (__SetCompletionMode_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetCompletionMode_NativeFunctionPtr, ptr);
-		ptr->InCompletionMode = InCompletionMode;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __SetCompletionMode_NativeFunctionPtr, ptr);
+		__SetCompletionMode_Internal(NativePtr, InCompletionMode);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsLocked()
+	public bool IsLocked()
 	{
-		__IsLocked_FunctionParams* ptr = (__IsLocked_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsLocked_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsLocked_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsLocked_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsActive()
+	public bool IsActive()
 	{
-		__IsActive_FunctionParams* ptr = (__IsActive_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsActive_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsActive_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsActive_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FFrameNumberRangeBound GetStartFrame()
+	public FFrameNumberRangeBound GetStartFrame()
 	{
-		__GetStartFrame_FunctionParams* ptr = (__GetStartFrame_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetStartFrame_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetStartFrame_NativeFunctionPtr, ptr);
-		return new FFrameNumberRangeBound((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
+		return new FFrameNumberRangeBound(__GetStartFrame_Internal(NativePtr), null);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetRowIndex()
+	public int GetRowIndex()
 	{
-		__GetRowIndex_FunctionParams* ptr = (__GetRowIndex_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetRowIndex_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetRowIndex_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetRowIndex_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetPreRollFrames()
+	public int GetPreRollFrames()
 	{
-		__GetPreRollFrames_FunctionParams* ptr = (__GetPreRollFrames_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetPreRollFrames_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetPreRollFrames_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetPreRollFrames_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetPostRollFrames()
+	public int GetPostRollFrames()
 	{
-		__GetPostRollFrames_FunctionParams* ptr = (__GetPostRollFrames_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetPostRollFrames_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetPostRollFrames_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetPostRollFrames_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe int GetOverlapPriority()
+	public int GetOverlapPriority()
 	{
-		__GetOverlapPriority_FunctionParams* ptr = (__GetOverlapPriority_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetOverlapPriority_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetOverlapPriority_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetOverlapPriority_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe FFrameNumberRangeBound GetEndFrame()
+	public FFrameNumberRangeBound GetEndFrame()
 	{
-		__GetEndFrame_FunctionParams* ptr = (__GetEndFrame_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetEndFrame_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetEndFrame_NativeFunctionPtr, ptr);
-		return new FFrameNumberRangeBound((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
+		return new FFrameNumberRangeBound(__GetEndFrame_Internal(NativePtr), null);
 	}
 
-	[SkipLocalsInit]
-	public unsafe EMovieSceneCompletionMode GetCompletionMode()
+	public EMovieSceneCompletionMode GetCompletionMode()
 	{
-		__GetCompletionMode_FunctionParams* ptr = (__GetCompletionMode_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetCompletionMode_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetCompletionMode_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetCompletionMode_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetRowIndex_Internal(nint @this, int NewRowIndex);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetPreRollFrames_Internal(nint @this, int InPreRollFrames);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetPostRollFrames_Internal(nint @this, int InPostRollFrames);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetOverlapPriority_Internal(nint @this, int NewPriority);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetIsLocked_Internal(nint @this, bool bInIsLocked);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetIsActive_Internal(nint @this, bool bInIsActive);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetCompletionMode_Internal(nint @this, EMovieSceneCompletionMode InCompletionMode);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsLocked_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsActive_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetStartFrame_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetRowIndex_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetPreRollFrames_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetPostRollFrames_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern int __GetOverlapPriority_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetEndFrame_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern EMovieSceneCompletionMode __GetCompletionMode_Internal(nint @this);
 
 	static UMovieSceneSection()
 	{

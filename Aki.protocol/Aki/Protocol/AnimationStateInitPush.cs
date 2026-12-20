@@ -13,27 +13,27 @@ public sealed class AnimationStateInitPush : IMessage<AnimationStateInitPush>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 2;
+	public const int CombatCommonFieldNumber = 4;
 
 	private CombatCommon combatCommon_;
 
-	public const int IdFieldNumber = 9;
+	public const int IdFieldNumber = 8;
 
 	private long id_;
 
-	public const int StatesFieldNumber = 7;
+	public const int StatesFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_states_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_states_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> states_ = new RepeatedField<int>();
 
-	public const int SpecialStatesFieldNumber = 4;
+	public const int SpecialStatesFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_specialStates_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_specialStates_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> specialStates_ = new RepeatedField<int>();
 
-	public const int ModelIdFieldNumber = 15;
+	public const int ModelIdFieldNumber = 11;
 
 	private int modelId_;
 
@@ -214,21 +214,21 @@ public sealed class AnimationStateInitPush : IMessage<AnimationStateInitPush>, I
 	{
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
-		specialStates_.WriteTo(ref output, _repeated_specialStates_codec);
-		states_.WriteTo(ref output, _repeated_states_codec);
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(Id);
 		}
 		if (ModelId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ModelId);
 		}
+		states_.WriteTo(ref output, _repeated_states_codec);
+		specialStates_.WriteTo(ref output, _repeated_specialStates_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -309,26 +309,26 @@ public sealed class AnimationStateInitPush : IMessage<AnimationStateInitPush>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 34u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 32u:
-			case 34u:
-				specialStates_.AddEntriesFrom(ref input, _repeated_specialStates_codec);
-				break;
-			case 56u:
-			case 58u:
-				states_.AddEntriesFrom(ref input, _repeated_states_codec);
-				break;
-			case 72u:
+			case 64u:
 				Id = input.ReadInt64();
 				break;
-			case 120u:
+			case 88u:
 				ModelId = input.ReadInt32();
+				break;
+			case 96u:
+			case 98u:
+				states_.AddEntriesFrom(ref input, _repeated_states_codec);
+				break;
+			case 120u:
+			case 122u:
+				specialStates_.AddEntriesFrom(ref input, _repeated_specialStates_codec);
 				break;
 			}
 		}

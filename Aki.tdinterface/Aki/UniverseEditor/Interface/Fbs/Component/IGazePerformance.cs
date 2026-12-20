@@ -73,11 +73,6 @@ public struct IGazePerformance : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGazePerformance GetRootAsIGazePerformance(ByteBuffer _bb)
 	{
 		return GetRootAsIGazePerformance(_bb, default);
@@ -99,81 +94,5 @@ public struct IGazePerformance : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGazePerformance> CreateIGazePerformance(FlatBufferBuilder builder, float FadeInTime = 0f, float StayTime = 0f, float FadeOutTime = 0f, bool LockCamera = false, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddFadeOutTime(builder, FadeOutTime);
-		AddStayTime(builder, StayTime);
-		AddFadeInTime(builder, FadeInTime);
-		AddNullMask(builder, NullMask);
-		AddLockCamera(builder, LockCamera);
-		return EndIGazePerformance(builder);
-	}
-
-	public static void StartIGazePerformance(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddFadeInTime(FlatBufferBuilder builder, float fadeInTime)
-	{
-		builder.AddFloat(0, fadeInTime, 0.0);
-	}
-
-	public static void AddStayTime(FlatBufferBuilder builder, float stayTime)
-	{
-		builder.AddFloat(1, stayTime, 0.0);
-	}
-
-	public static void AddFadeOutTime(FlatBufferBuilder builder, float fadeOutTime)
-	{
-		builder.AddFloat(2, fadeOutTime, 0.0);
-	}
-
-	public static void AddLockCamera(FlatBufferBuilder builder, bool lockCamera)
-	{
-		builder.AddBool(3, lockCamera, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IGazePerformance> EndIGazePerformance(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGazePerformance>(builder.EndTable());
-	}
-
-	public IGazePerformanceT UnPack()
-	{
-		IGazePerformanceT gazePerformanceT = new IGazePerformanceT();
-		UnPackTo(gazePerformanceT);
-		return gazePerformanceT;
-	}
-
-	public void UnPackTo(IGazePerformanceT _o)
-	{
-		_o.FadeInTime = FadeInTime;
-		_o.StayTime = StayTime;
-		_o.FadeOutTime = FadeOutTime;
-		_o.LockCamera = LockCamera;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IGazePerformance> Pack(FlatBufferBuilder builder, IGazePerformanceT _o)
-	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGazePerformance(builder, _o.FadeInTime, _o.StayTime, _o.FadeOutTime, _o.LockCamera, _o.NullMask);
 	}
 }

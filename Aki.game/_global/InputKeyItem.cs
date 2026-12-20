@@ -287,7 +287,7 @@ public class InputKeyItem : UiPanelBase
 		SetTextArrowVisible(valueOrDefault2);
 		SetUpArrowVisible(valueOrDefault3);
 		SetDownArrowVisible(valueOrDefault4);
-		SetDescription(descriptionId);
+		SetDescription(descriptionId, data.DescriptionText);
 		DeactivateLongPress();
 		SetLongPressProgressVisible(valueOrDefault);
 		if (valueOrDefault)
@@ -379,20 +379,31 @@ public class InputKeyItem : UiPanelBase
 		}
 	}
 
-	public void SetDescription(string? descriptionId)
+	public void SetDescription(string? descriptionId, string? text = null)
 	{
-		UUIText text = GetText(4);
-		if (!string.IsNullOrEmpty(descriptionId))
+		UUIText text2 = GetText(4);
+		if (text != null)
 		{
-			LguiUtil.Instance.SetLocalTextNew(text, descriptionId);
-			if (text != null)
+			if (text2 != null)
 			{
-				((UUIItem)text).SetUIActive(true);
+				text2.SetText(text, true);
+			}
+			if (text2 != null)
+			{
+				((UUIItem)text2).SetUIActive(!string.IsNullOrEmpty(text));
 			}
 		}
-		else if (text != null)
+		else if (!string.IsNullOrEmpty(descriptionId))
 		{
-			((UUIItem)text).SetUIActive(false);
+			LguiUtil.Instance.SetLocalTextNew(text2, descriptionId);
+			if (text2 != null)
+			{
+				((UUIItem)text2).SetUIActive(true);
+			}
+		}
+		else if (text2 != null)
+		{
+			((UUIItem)text2).SetUIActive(false);
 		}
 	}
 

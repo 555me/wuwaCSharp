@@ -11,7 +11,7 @@ public sealed class BattlePassLevelUpRequest : IMessage<BattlePassLevelUpRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelFieldNumber = 2;
+	public const int LevelFieldNumber = 4;
 
 	private int level_;
 
@@ -126,7 +126,7 @@ public sealed class BattlePassLevelUpRequest : IMessage<BattlePassLevelUpRequest
 	{
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Level);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BattlePassLevelUpRequest : IMessage<BattlePassLevelUpRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

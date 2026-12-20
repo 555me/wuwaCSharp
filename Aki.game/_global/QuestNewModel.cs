@@ -13,6 +13,7 @@ using CSharpScript.Core.Common;
 using CSharpScript.Game.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
+using CSharpScript.Game.Module.Area;
 using CSharpScript.Game.Module.BattleUi.Views;
 using CSharpScript.Game.Module.Inventory;
 using CSharpScript.Game.Module.Map;
@@ -20,6 +21,7 @@ using CSharpScript.Game.Module.Map.MapDefine;
 using CSharpScript.Game.Module.QuestNew.Model;
 using CSharpScript.Game.Module.RecallQuest.Model;
 using CSharpScript.Game.Module.ResManager;
+using CSharpScript.Game.Module.WorldMap;
 using CSharpScript.Launcher.Update.ResourceDiffUpdate;
 using Google.FlatBuffers;
 using UnrealEngine;
@@ -30,6 +32,8 @@ public class QuestNewModel : ModelBase
 	private Dictionary<int, Quest> Quests;
 
 	private Dictionary<int, bool> CanAcceptQuests = new Dictionary<int, bool>();
+
+	private readonly Dictionary<int, int> CanAcceptQuestLevelOneAreaIds = new Dictionary<int, int>();
 
 	private Dictionary<int, bool> FinishedQuests = new Dictionary<int, bool>();
 
@@ -89,6 +93,8 @@ public class QuestNewModel : ModelBase
 
 	private CacheLru<int, IQuest> QuestFbLru => QuestFbLruInternal ?? (QuestFbLruInternal = new CacheLru<int, IQuest>(50, (Func<int, IQuest>)LoadQuestFromFb));
 
+	public bool IsHardBattleModeEnabled { get; private set; }
+
 	public static QuestNewModel Instance => _Instance;
 
 	private IQuest? LoadQuestFromFb(int questId)
@@ -102,7 +108,7 @@ public class QuestNewModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("filePath", text);
 			buffer[1] = ("questId", questId);
-			instance.Error((ELogModule)104, (ELogAuthor)3, "LoadQuestFromFb的任务配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)3, "LoadQuestFromFb的任务配置文件不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return IQuest.Create(IQuest.Create((Nullable)IQuest.GetRootAsIQuest(val)));
@@ -124,6 +130,7 @@ public class QuestNewModel : ModelBase
 		QuestConfig = new Dictionary<int, IQuest>();
 		QuestBehaviorNodeConfig = new Dictionary<int, Dictionary<int, IBtNode>>();
 		CurFocusQuestId = 0;
+		IsHardBattleModeEnabled = false;
 		InitQuestConfig();
 		SetActivityStates();
 		PublicUtil.Instance.RegisterEditorLocalConfig();
@@ -148,6 +155,7 @@ public class QuestNewModel : ModelBase
 		QuestIdToFilePath?.Clear();
 		QuestIdToFilePath = null;
 		CanAcceptQuests?.Clear();
+		CanAcceptQuestLevelOneAreaIds.Clear();
 		FinishedQuests?.Clear();
 		PreShowQuests?.Clear();
 		LackResourceQuests?.Clear();
@@ -157,6 +165,7 @@ public class QuestNewModel : ModelBase
 		QuestRedDotData?.Clear();
 		LockQuests?.Clear();
 		CurFocusQuestId = 0;
+		IsHardBattleModeEnabled = false;
 		IsServerNotifyEnd = false;
 		ServerNotifyEndQuestId = 0;
 		FinishedMainQuests.Clear();
@@ -171,6 +180,7 @@ public class QuestNewModel : ModelBase
 
 	public void InitQuestConfig()
 	{
+		CanAcceptQuestLevelOneAreaIds.Clear();
 	}
 
 	private void LoadQuestConfig(int questId)
@@ -202,7 +212,7 @@ public class QuestNewModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("配置路径", "Source/Config/Raw/Tables/k.可视化编辑/QuestList");
 			buffer[1] = ("任务Id", questId);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "添加任务时找不到任务配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "添加任务时找不到任务配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		Quest valueOrDefault = Quests.GetValueOrDefault(questId);
@@ -257,10 +267,38 @@ public class QuestNewModel : ModelBase
 
 	public void RemoveCanAcceptQuest(int questId)
 	{
+		CanAcceptQuestLevelOneAreaIds.Remove(questId);
 		if (CanAcceptQuests.ContainsKey(questId))
 		{
 			CanAcceptQuests.Remove(questId);
 		}
+	}
+
+	public bool TryGetCanAcceptQuestLevelOneAreaId(int questId, out int levelOneAreaId)
+	{
+		bool flag = !RecallQuestModel.Instance.IsInRecallInstance();
+		if (flag && CanAcceptQuestLevelOneAreaIds.TryGetValue(questId, out levelOneAreaId))
+		{
+			return true;
+		}
+		levelOneAreaId = 0;
+		IQuest questConfig = GetQuestConfig(questId);
+		if (questConfig == null)
+		{
+			return false;
+		}
+		IAddInteractOption addInteractOption = questConfig.AddInteractOption;
+		if (addInteractOption == null)
+		{
+			return false;
+		}
+		int entityAreaId = WorldMapModel.Instance.GetEntityAreaId(addInteractOption.EntityId, questConfig.DungeonId);
+		levelOneAreaId = AreaConfig.Instance.GetLevelOneAreaId(entityAreaId);
+		if (flag && levelOneAreaId != 0)
+		{
+			CanAcceptQuestLevelOneAreaIds[questId] = levelOneAreaId;
+		}
+		return true;
 	}
 
 	public void AddPreShowQuest(int questId)
@@ -355,7 +393,7 @@ public class QuestNewModel : ModelBase
 	{
 		if (TrackSlotProxy != null)
 		{
-			Log.Instance.Warn((ELogModule)104, (ELogAuthor)28, "[追踪槽] 重复 Attach，已忽略", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)106, (ELogAuthor)28, "[追踪槽] 重复 Attach，已忽略", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		TrackSlotProxy = proxy;
@@ -401,7 +439,7 @@ public class QuestNewModel : ModelBase
 			Quest quest = GetQuest(questId);
 			if (quest == null || !quest.IsProgressing)
 			{
-				Log.Instance.Warn((ELogModule)104, (ELogAuthor)19, "更新任务追踪时,找不到进行中的任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)questId)));
+				Log.Instance.Warn((ELogModule)106, (ELogAuthor)19, "更新任务追踪时,找不到进行中的任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)questId)));
 			}
 			else
 			{
@@ -415,6 +453,10 @@ public class QuestNewModel : ModelBase
 					if (track.Id == quest.Id)
 					{
 						return;
+					}
+					if (track is DailyQuest && reason == ESetTrackReason.None)
+					{
+						track.EndTextExpress(ETreeTextExpressReason.InRange);
 					}
 					track.SetTrack(value: false, reason);
 				}
@@ -544,6 +586,18 @@ public class QuestNewModel : ModelBase
 			return list[0] - list[1];
 		}
 		return a.Id - b.Id;
+	}
+
+	public void RequestHardBattleSwitch(bool isOpen, HardBattleChangeReason reason, int? questId = null)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		QuestNewController.Instance.RequestHardBattleSwitch(isOpen, reason, questId);
+	}
+
+	public void SetHardBattleSwitchState(bool isOpen)
+	{
+		IsHardBattleModeEnabled = isOpen;
+		EventSystem.Instance.Emit(EEventName.HardBattleSwitchChange);
 	}
 
 	public int GetCurFocusQuestId()
@@ -1389,7 +1443,7 @@ public class QuestNewModel : ModelBase
 		Quest quest = GetQuest(questId);
 		if (quest == null)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestModel.锁接取的任务不存在", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestModel.锁接取的任务不存在", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
 		}
 		else
 		{

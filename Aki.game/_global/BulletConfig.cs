@@ -49,7 +49,7 @@ public class BulletConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("entityId", entityId);
 			buffer[1] = ("modelId", value);
-			instance.Error((ELogModule)72, (ELogAuthor)17, "删除实体时，子弹缓存里没有对应的数据", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)17, "删除实体时，子弹缓存里没有对应的数据", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -190,7 +190,7 @@ public class BulletConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("角色:", (val != null) ? ((UnrealUObject)val).GetName() : null);
 			buffer[1] = ("子弹名称:", bulletDataName);
-			instance.Error((ELogModule)72, (ELogAuthor)17, message, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)17, message, (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -432,7 +432,7 @@ public class BulletConfig : ConfigBase
 			buffer[1] = ("source", config.Source);
 			buffer[2] = ("modelId", config.ModelId);
 			buffer[3] = ("index", config.CurIndex);
-			instance.Error((ELogModule)72, (ELogAuthor)17, "子弹配置为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)17, "子弹配置为空", (ReadOnlySpan<(string, object)>)buffer);
 			config.CurIndex++;
 		}
 		else
@@ -501,7 +501,7 @@ public class BulletConfig : ConfigBase
 			SReBulletDataMain dataTableRow = DataTableUtil.GetDataTableRow<SReBulletDataMain>(commonBulletDataTable, text);
 			if ((UnrealScriptStructProxy)(object)dataTableRow == (UnrealScriptStructProxy)null)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "公共子弹白名单预热失败：全局公共子弹表中无对应行", new ReadOnlySpan<(string, object)>(("rowName", (object)text)));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "公共子弹白名单预热失败：全局公共子弹表中无对应行", new ReadOnlySpan<(string, object)>(("rowName", (object)text)));
 				continue;
 			}
 			BulletDataMain bulletDataMain = CreateBulletData(dataTableRow, text, 0);

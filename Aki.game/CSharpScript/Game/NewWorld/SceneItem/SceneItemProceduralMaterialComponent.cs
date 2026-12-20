@@ -60,7 +60,7 @@ public class SceneItemProceduralMaterialComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)94, "[ProceduralMaterialComp] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)94, "[ProceduralMaterialComp] 组件配置缺失", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		Config = val;
@@ -136,7 +136,7 @@ public class SceneItemProceduralMaterialComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer[1] = ("KeyPrefix", primitiveConfig.KeyPrefix);
-				instance.Error((ELogModule)74, (ELogAuthor)94, "[ProceduralMaterialComp] 不存在的交互物类型，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)94, "[ProceduralMaterialComp] 不存在的交互物类型，请检查配置", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			if (!CustomPrimitiveDataConfigs.ContainsKey(eCustomPrimitiveDataSceneItemType.Value))
@@ -225,7 +225,7 @@ public class SceneItemProceduralMaterialComponent : EntityComponent
 		CustomPrimitiveDataConfigs.TryGetValue(type, out CustomPrimitiveDataConfig value2);
 		if (value2 == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)94, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)94, "[ProceduralMaterialComp] 没有记录该类型交互物的数据，请检查配置", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return;
 		}
 		foreach (AActor referenceActor in value2.ReferenceActors)

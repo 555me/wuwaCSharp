@@ -14,6 +14,8 @@ public class LevelEntityAbilityContainer
 
 	private readonly Dictionary<int, HashSet<ELevelEntityAbilityBlockKey>> BlockedTagMap = new Dictionary<int, HashSet<ELevelEntityAbilityBlockKey>>();
 
+	private readonly Dictionary<ELevelEntityAbilityType, HashSet<ELevelEntityAbilityBlockKey>> BlockedAbilityMap = new Dictionary<ELevelEntityAbilityType, HashSet<ELevelEntityAbilityBlockKey>>();
+
 	private readonly HashSet<ELevelEntityAbilityType> ActivatedAbilities = new HashSet<ELevelEntityAbilityType>();
 
 	private readonly HashSet<ELevelEntityAbilityType> BlockedAbilities = new HashSet<ELevelEntityAbilityType>();
@@ -54,6 +56,7 @@ public class LevelEntityAbilityContainer
 		AbilityEventHandlers.Clear();
 		BlockedAbilities.Clear();
 		BlockedTagMap.Clear();
+		BlockedAbilityMap.Clear();
 		SortedDirty = false;
 		foreach (List<LevelEntityAbilityBase> phaseBucket in PhaseBuckets)
 		{
@@ -73,6 +76,46 @@ public class LevelEntityAbilityContainer
 		return true;
 	}
 
+	public bool TryAddAbilitiesTransactional(IReadOnlyList<ELevelEntityAbilityType> types, List<ELevelEntityAbilityType>? addedTypes = null)
+	{
+		List<ELevelEntityAbilityType> list = addedTypes ?? new List<ELevelEntityAbilityType>();
+		int count = list.Count;
+		foreach (ELevelEntityAbilityType type in types)
+		{
+			if (Abilities.ContainsKey(type))
+			{
+				continue;
+			}
+			if (AddAbility(type))
+			{
+				list.Add(type);
+				continue;
+			}
+			for (int num = list.Count - 1; num >= count; num--)
+			{
+				RemoveAbility(list[num]);
+				list.RemoveAt(num);
+			}
+			return false;
+		}
+		return true;
+	}
+
+	public LevelEntityAbilityBase? GetAbility(ELevelEntityAbilityType type)
+	{
+		return Abilities.GetValueOrDefault(type);
+	}
+
+	public T? GetAbility<T>(ELevelEntityAbilityType type) where T : LevelEntityAbilityBase
+	{
+		return GetAbility(type) as T;
+	}
+
+	public bool IsAbilityActivated(ELevelEntityAbilityType type)
+	{
+		return ActivatedAbilities.Contains(type);
+	}
+
 	public bool AddAbility(ELevelEntityAbilityType type)
 	{
 		if (Abilities.ContainsKey(type))
@@ -82,7 +125,7 @@ public class LevelEntityAbilityContainer
 		LevelEntityAbilityBase levelEntityAbilityBase = LevelEntityAbilityCenter.Instance.CreateAbility(type);
 		if (levelEntityAbilityBase == null || !levelEntityAbilityBase.OnAddAbility(Entity))
 		{
-			Log.Instance.Error((ELogModule)343, (ELogAuthor)49, "LevelEntityAbility AddAbility失败", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)346, (ELogAuthor)49, "LevelEntityAbility AddAbility失败", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			return false;
 		}
 		Abilities[type] = levelEntityAbilityBase;
@@ -129,6 +172,28 @@ public class LevelEntityAbilityContainer
 		SortedDirty = true;
 	}
 
+	public void BlockAbility(ELevelEntityAbilityType type, ELevelEntityAbilityBlockKey key)
+	{
+		if (!BlockedAbilityMap.TryGetValue(type, out HashSet<ELevelEntityAbilityBlockKey> value))
+		{
+			value = new HashSet<ELevelEntityAbilityBlockKey>();
+			BlockedAbilityMap[type] = value;
+		}
+		if (value.Add(key) && value.Count == 1)
+		{
+			RefreshBlockAbility(type);
+		}
+	}
+
+	public void UnblockAbility(ELevelEntityAbilityType type, ELevelEntityAbilityBlockKey key)
+	{
+		if (BlockedAbilityMap.TryGetValue(type, out HashSet<ELevelEntityAbilityBlockKey> value) && value.Remove(key) && value.Count == 0)
+		{
+			BlockedAbilityMap.Remove(type);
+			RefreshBlockAbility(type);
+		}
+	}
+
 	public void BlockAbilities(int tag, ELevelEntityAbilityBlockKey key)
 	{
 		HashSet<ELevelEntityAbilityBlockKey> hashSet = BlockedTagMap.GetValueOrDefault(tag);
@@ -138,13 +203,9 @@ public class LevelEntityAbilityContainer
 			BlockedTagMap[tag] = hashSet;
 		}
 		int count = hashSet.Count;
-		if (!hashSet.Contains(key))
+		if (hashSet.Add(key) && count <= 0)
 		{
-			hashSet.Add(key);
-			if (count <= 0)
-			{
-				RefreshBlockAbilities(tag);
-			}
+			RefreshBlockAbilities(tag);
 		}
 	}
 
@@ -171,46 +232,47 @@ public class LevelEntityAbilityContainer
 		}
 		foreach (ELevelEntityAbilityType item in abilitiesByBlockTag)
 		{
-			LevelEntityAbilityBase valueOrDefault = Abilities.GetValueOrDefault(item);
-			if (valueOrDefault == null)
+			RefreshBlockAbility(item);
+		}
+	}
+
+	private void RefreshBlockAbility(ELevelEntityAbilityType type)
+	{
+		LevelEntityAbilityBase valueOrDefault = Abilities.GetValueOrDefault(type);
+		if (valueOrDefault == null)
+		{
+			return;
+		}
+		if (!IsAbilityBlocked(type))
+		{
+			if (BlockedAbilities.Remove(type))
 			{
-				continue;
+				SafeEvaluateAbility(valueOrDefault);
 			}
-			if (!IsAbilityBlocked(item))
+		}
+		else if (BlockedAbilities.Add(type))
+		{
+			try
 			{
-				if (BlockedAbilities.Remove(item))
-				{
-					SafeEvaluateAbility(valueOrDefault);
-				}
+				UpdateAbilityActivate(valueOrDefault, activate: false);
 			}
-			else if (!BlockedAbilities.Contains(item))
+			catch (Exception err)
 			{
-				BlockedAbilities.Add(item);
-				try
-				{
-					UpdateAbilityActivate(valueOrDefault, activate: false);
-				}
-				catch (Exception err)
-				{
-					LogAbilityError("LevelEntityAbility Deactivated执行异常", item, err);
-				}
+				LogAbilityError("LevelEntityAbility Deactivated执行异常", type, err);
 			}
 		}
 	}
 
 	private bool IsAbilityBlocked(ELevelEntityAbilityType type)
 	{
-		List<int> list = LevelEntityAbilityCenter.Instance.GetConfig(type)?.BlockedTags;
-		if (list == null)
+		if (BlockedAbilityMap.ContainsKey(type))
 		{
-			return false;
+			return true;
 		}
-		foreach (int item in list)
+		List<int> list = LevelEntityAbilityCenter.Instance.GetConfig(type)?.BlockedTags;
+		if (list != null)
 		{
-			if (BlockedTagMap.ContainsKey(item))
-			{
-				return true;
-			}
+			return NoLinq.Any<int>((IEnumerable<int>)list, (Func<int, bool>)((int tag) => BlockedTagMap.ContainsKey(tag)));
 		}
 		return false;
 	}
@@ -324,7 +386,7 @@ public class LevelEntityAbilityContainer
 			buffer[0] = ("type", type);
 			buffer[1] = ("entity", ((ObjectBase)(Entity?)).Id);
 			buffer[2] = ("error", ex.Message);
-			instance.ErrorWithStack((ELogModule)343, (ELogAuthor)49, message, ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)346, (ELogAuthor)49, message, ex, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -333,7 +395,7 @@ public class LevelEntityAbilityContainer
 			buffer2[0] = ("type", type);
 			buffer2[1] = ("entity", ((ObjectBase)(Entity?)).Id);
 			buffer2[2] = ("error", err?.ToString());
-			instance2.Error((ELogModule)343, (ELogAuthor)49, message, (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)346, (ELogAuthor)49, message, (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 

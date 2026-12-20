@@ -21,11 +21,6 @@ public struct ISetGlobalTimeScaleType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetGlobalTimeScaleType GetRootAsISetGlobalTimeScaleType(ByteBuffer _bb)
 	{
 		return GetRootAsISetGlobalTimeScaleType(_bb, default);
@@ -47,53 +42,5 @@ public struct ISetGlobalTimeScaleType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetGlobalTimeScaleType> CreateISetGlobalTimeScaleType(FlatBufferBuilder builder, ESetTimeScaleType Type = ESetTimeScaleType.Open)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISetGlobalTimeScaleType(builder);
-	}
-
-	public static void StartISetGlobalTimeScaleType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetTimeScaleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISetGlobalTimeScaleType> EndISetGlobalTimeScaleType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetGlobalTimeScaleType>(builder.EndTable());
-	}
-
-	public ISetGlobalTimeScaleTypeT UnPack()
-	{
-		ISetGlobalTimeScaleTypeT setGlobalTimeScaleTypeT = new ISetGlobalTimeScaleTypeT();
-		UnPackTo(setGlobalTimeScaleTypeT);
-		return setGlobalTimeScaleTypeT;
-	}
-
-	public void UnPackTo(ISetGlobalTimeScaleTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISetGlobalTimeScaleType> Pack(FlatBufferBuilder builder, ISetGlobalTimeScaleTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetGlobalTimeScaleType(builder, _o.Type);
 	}
 }

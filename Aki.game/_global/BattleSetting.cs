@@ -22,7 +22,7 @@ public class BattleSetting : IStaticVariableResetter
 		SwitchBattleModeRequest val = SwitchBattleModeRequest.Create();
 		val.ClientControllerModule = module;
 		val.Client = isClientControl;
-		Net.Instance.Call((ERequestMessageId)18672, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27095, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

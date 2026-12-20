@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -124,7 +123,7 @@ public class ComposeController : UiControllerBase
 					}
 					BatchMaterialReplaceRequest val2 = BatchMaterialReplaceRequest.Create();
 					val2.ReplaceItems.Add(val);
-					val3 = Net.Instance.CallAsync((ERequestMessageId)25690, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)20436, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -187,8 +186,8 @@ public class ComposeController : UiControllerBase
 					buffer[1] = ("targetNum", _003CtargetNum_003E5__3);
 					buffer[2] = ("code", val4.Code);
 					buffer[3] = ("consumeItems", FormatConsumeMap(consumeItems));
-					instance.Warn((ELogModule)176, (ELogAuthor)91, "批量置换被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.Code, 21431);
+					instance.Warn((ELogModule)179, (ELogAuthor)91, "批量置换被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.Code, 25369);
 					EventSystem.Instance.Emit(EEventName.ComposeFail);
 				}
 			}
@@ -269,7 +268,7 @@ public class ComposeController : UiControllerBase
 					val.TargetReplaceItemId = targetId;
 					val.ConsumeItemId = consumeItemId;
 					val.ConsumeItemNum = consumeCount;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26427, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25946, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -318,8 +317,8 @@ public class ComposeController : UiControllerBase
 					buffer[1] = ("consumeItemId", consumeItemId);
 					buffer[2] = ("consumeCount", consumeCount);
 					buffer[3] = ("code", val3.Code);
-					instance.Warn((ELogModule)176, (ELogAuthor)91, "置换被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 24774);
+					instance.Warn((ELogModule)179, (ELogAuthor)91, "置换被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 15578);
 					EventSystem.Instance.Emit(EEventName.ComposeFail);
 				}
 			}
@@ -415,7 +414,7 @@ public class ComposeController : UiControllerBase
 				buffer[1] = ("consumeItemId", consumeItemId);
 				buffer[2] = ("need", consumeCount);
 				buffer[3] = ("have", itemCountByConfigId);
-				instance.Warn((ELogModule)176, (ELogAuthor)91, "置换材料不足,本地拦截未发请求", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)179, (ELogAuthor)91, "置换材料不足,本地拦截未发请求", (ReadOnlySpan<(string, object)>)buffer);
 				composeController.PlayCompositeFailDisplay(composeController.PlayCompositeLoopDisplay);
 				goto end_IL_000e;
 				IL_0162:
@@ -519,7 +518,7 @@ public class ComposeController : UiControllerBase
 					{
 						SynthesisFormula value = ComposeConfig.Instance.GetSynthesisFormulaById(configId).Value;
 						int itemId = value.ItemId;
-						List<SingleItemInfo> composeMaterialList = ComposeModel.Instance.GetCurrentComposeMaterialList().ToList();
+						List<SingleItemInfo> composeMaterialList = NoLinq.ToList<SingleItemInfo>((IEnumerable<SingleItemInfo>)ComposeModel.Instance.GetCurrentComposeMaterialList());
 						ComposeModel.Instance.SetCurrentComposeMaterialList(null);
 						val2 = composeController.SendSynthesisItemRequestNew(itemId, count, composeMaterialList);
 						val = val2.GetAwaiter();
@@ -548,7 +547,7 @@ public class ComposeController : UiControllerBase
 				buffer[0] = ("configId", configId);
 				buffer[1] = ("count", count);
 				buffer[2] = ("listType", ComposeModel.Instance.CurrentComposeListType);
-				instance.Warn((ELogModule)176, (ELogAuthor)91, "合成材料不足,本地拦截未发请求", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)179, (ELogAuthor)91, "合成材料不足,本地拦截未发请求", (ReadOnlySpan<(string, object)>)buffer);
 				composeController.PlayCompositeFailDisplay(composeController.PlayCompositeLoopDisplay);
 				goto end_IL_000e;
 				IL_01a1:
@@ -622,7 +621,7 @@ public class ComposeController : UiControllerBase
 				if (num != 0)
 				{
 					SynthesisInfoRequest val = SynthesisInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25534, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21698, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -644,7 +643,7 @@ public class ComposeController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 19842, null, showToScreen: true, isShowErrorCode: false);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 27603, null, showToScreen: true, isShowErrorCode: false);
 					if (UiManager.Instance.IsViewShow(EUiViewName.ComposeCarryOnView))
 					{
 						UiManager.Instance.CloseView(EUiViewName.ComposeCarryOnView);
@@ -728,7 +727,7 @@ public class ComposeController : UiControllerBase
 					_003CgetSynthesisItemRequest_003E5__2.RoleId = roleId;
 					_003CgetSynthesisItemRequest_003E5__2.Count = composeCount;
 					_003CgetSynthesisItemRequest_003E5__2.InteractEntityId = ComposeModel.Instance.CurrentInteractCreatureDataLongId.GetValueOrDefault();
-					val = Net.Instance.CallAsync((ERequestMessageId)24085, (IMessage)(object)_003CgetSynthesisItemRequest_003E5__2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)19177, (IMessage)(object)_003CgetSynthesisItemRequest_003E5__2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -799,8 +798,8 @@ public class ComposeController : UiControllerBase
 					buffer[2] = ("count", composeCount);
 					buffer[3] = ("interactEntityId", _003CgetSynthesisItemRequest_003E5__2.InteractEntityId);
 					buffer[4] = ("code", val2.Code);
-					instance.Warn((ELogModule)176, (ELogAuthor)91, "合成道具被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 24774);
+					instance.Warn((ELogModule)179, (ELogAuthor)91, "合成道具被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 15578);
 					EventSystem.Instance.Emit(EEventName.ComposeFail);
 				}
 			}
@@ -940,7 +939,7 @@ public class ComposeController : UiControllerBase
 				}
 				if (_003Crequest_003E5__2.BatchItems.Count > 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)19088, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)26306, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -985,8 +984,8 @@ public class ComposeController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("code", val3.Code);
 					buffer[1] = ("batchItems", FormatBatchItems((IEnumerable<BatchItem>)_003Crequest_003E5__2.BatchItems));
-					instance.Warn((ELogModule)176, (ELogAuthor)91, "批量合成被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 26720);
+					instance.Warn((ELogModule)179, (ELogAuthor)91, "批量合成被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 24787);
 					EventSystem.Instance.Emit(EEventName.ComposeFail);
 				}
 				end_IL_000e:;
@@ -1079,7 +1078,7 @@ public class ComposeController : UiControllerBase
 					val.CostItems.Clear();
 					val.CostItems.AddRange((IEnumerable<SingleItemInfo>)composeMaterialList.FindAll((SingleItemInfo item) => item.ItemNum > 0));
 					_003Crequest_003E5__2.BatchItems.Add(val);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19088, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26306, (IMessage)(object)_003Crequest_003E5__2, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1128,8 +1127,8 @@ public class ComposeController : UiControllerBase
 					buffer[1] = ("count", composeCount);
 					buffer[2] = ("code", val3.Code);
 					buffer[3] = ("costItems", FormatItemInfoList((IEnumerable<SingleItemInfo>)_003Crequest_003E5__2.BatchItems[0].CostItems));
-					instance.Warn((ELogModule)176, (ELogAuthor)91, "纯化合成被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 26720);
+					instance.Warn((ELogModule)179, (ELogAuthor)91, "纯化合成被服务端拒绝", (ReadOnlySpan<(string, object)>)buffer);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 24787);
 					EventSystem.Instance.Emit(EEventName.ComposeFail);
 				}
 			}
@@ -1297,7 +1296,7 @@ public class ComposeController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)26909, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)29315, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1305,7 +1304,7 @@ public class ComposeController : UiControllerBase
 			ComposeModel.Instance.UpdateComposeDataList((IList<OneSynthesisInfo>)val.SynthesisInfoList);
 			ComposeModel.Instance.HideComposeDataList((IList<int>)val.HideSynthesisIdList);
 		}));
-		Net.Instance.Register((ENotifyMessageId)18205, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)18762, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1317,8 +1316,8 @@ public class ComposeController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)26909);
-		Net.Instance.UnRegister((ENotifyMessageId)18205);
+		Net.Instance.UnRegister((ENotifyMessageId)29315);
+		Net.Instance.UnRegister((ENotifyMessageId)18762);
 	}
 
 	private void HandleSynthesisInfoRequestCore(SynthesisInfoResponse? response)
@@ -1525,7 +1524,7 @@ public class ComposeController : UiControllerBase
 		}
 		SynthesisLevelRewardRequest val = SynthesisLevelRewardRequest.Create();
 		SendRewardFlag = true;
-		Net.Instance.Call((ERequestMessageId)15075, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)20103, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1539,7 +1538,7 @@ public class ComposeController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 21274);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 16846);
 			}
 		}), 0);
 	}
@@ -1548,7 +1547,7 @@ public class ComposeController : UiControllerBase
 	{
 		SynthesisFormulaUnlockRequest val = SynthesisFormulaUnlockRequest.Create();
 		val.Id = formulaId;
-		Net.Instance.Call((ERequestMessageId)23511, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)20649, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1570,7 +1569,7 @@ public class ComposeController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 23763);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 29383);
 			}
 		}), 0);
 	}
@@ -1900,7 +1899,7 @@ public class ComposeController : UiControllerBase
 		PlayFlow composeEnterFlow = ComposeModel.Instance.ComposeEnterFlow;
 		PlayCompositeFlow(composeEnterFlow);
 		PlayCompositeAudio("play_ui_fx_spl_gen_page_open");
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)65, "[CompositeDisplay]播放进入合成表现", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)65, "[CompositeDisplay]播放进入合成表现", default(ReadOnlySpan<(string, object)>));
 		int value = GameplayTagDefine.EGameplayTagId["关卡.场景交互物.进入"];
 		currentEntityTagComponent.AddTag(value);
 		OnEnterDisplayFinished = onFinished;
@@ -1919,7 +1918,7 @@ public class ComposeController : UiControllerBase
 		LevelTagComponent currentEntityTagComponent = GetCurrentEntityTagComponent();
 		if (currentEntityTagComponent != null)
 		{
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)65, "[CompositeDisplay]播放合成循环表现", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)65, "[CompositeDisplay]播放合成循环表现", default(ReadOnlySpan<(string, object)>));
 			currentEntityTagComponent.AddTag(GameplayTagDefine.EGameplayTagId["关卡.场景交互物.循环"]);
 		}
 	}
@@ -1935,7 +1934,7 @@ public class ComposeController : UiControllerBase
 			return false;
 		}
 		EventSystem.Instance.Emit(EEventName.OnBeginPlayCompositeWorkingDisplay);
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)65, "[CompositeDisplay]播放合成工作中表现", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)65, "[CompositeDisplay]播放合成工作中表现", default(ReadOnlySpan<(string, object)>));
 		int value = GameplayTagDefine.EGameplayTagId["关卡.场景交互物.工作中"];
 		currentEntityTagComponent.AddTag(value);
 		OnWorkingDisplayFinished = onFinished;
@@ -1959,7 +1958,7 @@ public class ComposeController : UiControllerBase
 			buffer[0] = ("FlowListName", playFlow.FlowListName);
 			buffer[1] = ("StateId", playFlow.StateId);
 			buffer[2] = ("FlowId", playFlow.FlowId);
-			instance.Info((ELogModule)84, (ELogAuthor)65, "[PlayCompositeFlow]播放D级剧情", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)86, (ELogAuthor)65, "[PlayCompositeFlow]播放D级剧情", (ReadOnlySpan<(string, object)>)buffer);
 			UiParam uiParam = new UiParam
 			{
 				ViewName = EUiViewName.ComposeCarryOnView,
@@ -2000,7 +1999,7 @@ public class ComposeController : UiControllerBase
 		}
 		PlayFlow composeFailFlow = ComposeModel.Instance.ComposeFailFlow;
 		PlayCompositeFlow(composeFailFlow);
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)65, "[CompositeDisplay]播放合成失败表现", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)65, "[CompositeDisplay]播放合成失败表现", default(ReadOnlySpan<(string, object)>));
 		int value = GameplayTagDefine.EGameplayTagId["关卡.场景交互物.失败"];
 		currentEntityTagComponent.AddTag(value);
 		OnFailDisplayFinished = onFinished;
@@ -2022,7 +2021,7 @@ public class ComposeController : UiControllerBase
 			currentEntityTagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["关卡.场景交互物.工作中"]);
 			currentEntityTagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["关卡.场景交互物.循环"]);
 			currentEntityTagComponent.RemoveTag(GameplayTagDefine.EGameplayTagId["关卡.场景交互物.进入"]);
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)65, "[CompositeDisplay]清理所有GameplayTag", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)65, "[CompositeDisplay]清理所有GameplayTag", default(ReadOnlySpan<(string, object)>));
 		}
 		OnEnterDisplayFinished = null;
 		OnWorkingDisplayFinished = null;

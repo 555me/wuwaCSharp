@@ -117,7 +117,7 @@ public class RacingBetsDangoTransmitCommand : RacingBetsCommandBase
 					}
 					goto IL_0233;
 				}
-				Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "无法获取当前赛季ID", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "无法获取当前赛季ID", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_022c:
 				val.GetResult();

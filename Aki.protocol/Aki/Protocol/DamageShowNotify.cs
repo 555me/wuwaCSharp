@@ -11,11 +11,11 @@ public sealed class DamageShowNotify : IMessage<DamageShowNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 8;
+	public const int IdFieldNumber = 6;
 
 	private int id_;
 
-	public const int DamageFieldNumber = 2;
+	public const int DamageFieldNumber = 7;
 
 	private int damage_;
 
@@ -151,15 +151,15 @@ public sealed class DamageShowNotify : IMessage<DamageShowNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Damage != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteSInt32(Damage);
-		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Id);
+		}
+		if (Damage != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteSInt32(Damage);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DamageShowNotify : IMessage<DamageShowNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Damage = input.ReadSInt32();
-				break;
-			case 64u:
+			case 48u:
 				Id = input.ReadInt32();
+				break;
+			case 56u:
+				Damage = input.ReadSInt32();
 				break;
 			}
 		}

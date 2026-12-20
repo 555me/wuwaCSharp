@@ -11,7 +11,7 @@ public sealed class CheckGearRequest : IMessage<CheckGearRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 4;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class CheckGearRequest : IMessage<CheckGearRequest>, IMessage, IEq
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CheckGearRequest : IMessage<CheckGearRequest>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

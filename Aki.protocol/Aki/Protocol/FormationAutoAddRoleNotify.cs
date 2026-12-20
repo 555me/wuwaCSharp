@@ -13,13 +13,13 @@ public sealed class FormationAutoAddRoleNotify : IMessage<FormationAutoAddRoleNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RolesFieldNumber = 11;
+	public const int RolesFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_roles_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_roles_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> roles_ = new RepeatedField<int>();
 
-	public const int FormationIdFieldNumber = 12;
+	public const int FormationIdFieldNumber = 11;
 
 	private int formationId_;
 
@@ -145,7 +145,7 @@ public sealed class FormationAutoAddRoleNotify : IMessage<FormationAutoAddRoleNo
 		roles_.WriteTo(ref output, _repeated_roles_codec);
 		if (FormationId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(FormationId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class FormationAutoAddRoleNotify : IMessage<FormationAutoAddRoleNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-			case 90u:
+			case 16u:
+			case 18u:
 				roles_.AddEntriesFrom(ref input, _repeated_roles_codec);
 				break;
-			case 96u:
+			case 88u:
 				FormationId = input.ReadInt32();
 				break;
 			}

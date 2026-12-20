@@ -319,7 +319,7 @@ public class CyberPunkTrialRolePanel : UiPanelBase
 		}
 		TrialRoleRewardRequest val = TrialRoleRewardRequest.Create();
 		val.RoleId = TrialId;
-		Net.Instance.Call((ERequestMessageId)22659, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20636, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -330,7 +330,7 @@ public class CyberPunkTrialRolePanel : UiPanelBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26824);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20491);
 				}
 				else if (ActivityModel.Instance.GetActivityById(TrialActivityId) is ActivityRoleTrialData activityRoleTrialData)
 				{

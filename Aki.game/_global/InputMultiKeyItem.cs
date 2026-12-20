@@ -171,7 +171,8 @@ public class InputMultiKeyItem(bool bListenPlatformChanged = true, bool bListenK
 		}
 		if (bListenKeyChanged)
 		{
-			EventSystem.Instance.Add(EEventName.OnActionKeyChanged, (Delegate)new Action<string>(OnActionKeyChanged));
+			InputActionKeyChangeBatch.AddDisplayListener(OnActionKeyChanged);
+			EventSystem.Instance.Add(EEventName.OnActionKeysChangedBatch, (Delegate)new Action<InputActionKeysChangedBatch>(OnActionKeysChangedBatch));
 			EventSystem.Instance.Add(EEventName.OnAxisKeyChanged, (Delegate)new Action<string>(OnAxisKeyChanged));
 		}
 		if (ActionOrAxisKeyItem != null)
@@ -188,7 +189,8 @@ public class InputMultiKeyItem(bool bListenPlatformChanged = true, bool bListenK
 		}
 		if (bListenKeyChanged)
 		{
-			EventSystem.Instance.Remove(EEventName.OnActionKeyChanged, (Delegate)new Action<string>(OnActionKeyChanged));
+			InputActionKeyChangeBatch.RemoveDisplayListener(OnActionKeyChanged);
+			EventSystem.Instance.Remove(EEventName.OnActionKeysChangedBatch, (Delegate)new Action<InputActionKeysChangedBatch>(OnActionKeysChangedBatch));
 			EventSystem.Instance.Remove(EEventName.OnAxisKeyChanged, (Delegate)new Action<string>(OnAxisKeyChanged));
 		}
 	}
@@ -198,6 +200,15 @@ public class InputMultiKeyItem(bool bListenPlatformChanged = true, bool bListenK
 		if (ActionOrAxisKeyItem != null)
 		{
 			RefreshByActionOrAxisInternal(ActionOrAxisKeyItem);
+		}
+	}
+
+	private void OnActionKeysChangedBatch(InputActionKeysChangedBatch batch)
+	{
+		string actionName = ActionOrAxisKeyItem?.ActionOrAxisName;
+		if (batch.Contains(actionName))
+		{
+			OnActionKeyChanged(actionName);
 		}
 	}
 
@@ -327,7 +338,8 @@ public class InputMultiKeyItem(bool bListenPlatformChanged = true, bool bListenK
 				IsDownArrowVisible = actionOrAxisKeyItem.IsDownArrowVisible,
 				IsShowTextArrowWhenPress = actionOrAxisKeyItem.IsShowTextArrowWhenPress,
 				IsShowTextArrowWhenRelease = actionOrAxisKeyItem.IsShowTextArrowWhenRelease,
-				DescriptionId = actionOrAxisKeyItem.DescriptionId
+				DescriptionId = actionOrAxisKeyItem.DescriptionId,
+				DescriptionText = actionOrAxisKeyItem.DescriptionText
 			};
 			RefreshByKeyListInternal(singleInputKeyItemData);
 		}
@@ -350,7 +362,8 @@ public class InputMultiKeyItem(bool bListenPlatformChanged = true, bool bListenK
 				IsDownArrowVisible = actionOrAxisKeyItem.IsDownArrowVisible,
 				IsShowTextArrowWhenPress = actionOrAxisKeyItem.IsShowTextArrowWhenPress,
 				IsShowTextArrowWhenRelease = actionOrAxisKeyItem.IsShowTextArrowWhenRelease,
-				DescriptionId = actionOrAxisKeyItem.DescriptionId
+				DescriptionId = actionOrAxisKeyItem.DescriptionId,
+				DescriptionText = actionOrAxisKeyItem.DescriptionText
 			};
 			if (HideMainKey)
 			{

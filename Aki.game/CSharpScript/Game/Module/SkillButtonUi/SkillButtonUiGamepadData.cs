@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using CSharpScript.Core.Common;
@@ -60,20 +59,40 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 		["幻象2"] = 9,
 		["瞄准"] = 101,
 		["通用交互"] = 104,
-		["任务追踪"] = 105
+		["任务追踪"] = 105,
+		["机甲特技"] = 204,
+		["机甲闪避"] = 5,
+		["机甲普攻"] = 4,
+		["机甲跳跃"] = 1,
+		["机甲技能"] = 6,
+		["机甲大招"] = 8,
+		["机甲探索工具"] = 7,
+		["机甲飞行"] = 9
 	};
 
 	[StaticVariableRuleIgnore]
-	private static readonly string[] initActionNames = new string[9] { "跳跃", "攻击", "闪避", "技能1", "幻象1", "大招", "幻象2", "瞄准", "通用交互" };
+	private static readonly string[] initActionNames = new string[17]
+	{
+		"跳跃", "攻击", "闪避", "技能1", "幻象1", "大招", "幻象2", "瞄准", "通用交互", "机甲特技",
+		"机甲闪避", "机甲普攻", "机甲跳跃", "机甲技能", "机甲大招", "机甲探索工具", "机甲飞行"
+	};
 
 	[StaticVariableRuleIgnore]
-	private static readonly HashSet<int> mainSecondButtonTypeSet = new HashSet<int> { 1, 2, 4, 5, 6, 8, 7, 9, 101, 104 };
+	private static readonly HashSet<int> mainSecondButtonTypeSet = new HashSet<int> { 1, 2, 4, 6, 8, 7, 9, 101, 104 };
 
 	[StaticVariableRuleIgnore]
 	private static readonly HashSet<int> subButtonTypeSet = new HashSet<int> { 1, 2, 4, 6, 8, 7, 9, 11, 101, 104 };
 
 	[StaticVariableRuleIgnore]
+	private static readonly HashSet<int> mechaExtraButtonTypeSet = new HashSet<int> { 5, 204 };
+
+	[StaticVariableRuleIgnore]
+	private static readonly HashSet<string> mechaOverriddenActionNameSet = new HashSet<string> { "跳跃", "攻击", "闪避", "技能1", "幻象1", "大招", "幻象2", "瞄准" };
+
+	[StaticVariableRuleIgnore]
 	private static readonly HashSet<int> phantomRoleButtonTypeSet = new HashSet<int> { 101, 104 };
+
+	private static readonly IReadOnlyList<string> musicActionNames = new _003C_003Ez__ReadOnlyArray<string>(new string[3] { "载具音乐上一首", "载具音乐下一首", "载具音乐播放暂停" });
 
 	private readonly List<string> AllActionNameList = new List<string>();
 
@@ -116,6 +135,10 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 	public List<int>? StateButtonTypeList;
 
 	public bool IsPhantomRole;
+
+	public bool IsMechaRole;
+
+	public List<string> MusicSubKeyList = new List<string>();
 
 	public int[]? PhantomRoleButtonTypeList;
 
@@ -199,9 +222,14 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 		AttackActionNormalKeys = null;
 		AttackActionAimKeys = null;
 		ButtonKeyToActionNameMap.Clear();
+		bool flag = InputBindingDefine.IsMechaBindingType(InputSettingsManager.Instance.CurrentBindingType);
 		array = initActionNames;
 		foreach (string text2 in array)
 		{
+			if (!flag && InputBindingDefine.IsMechaExclusiveAction(text2))
+			{
+				continue;
+			}
 			InputActionBinding actionBinding = InputSettingsManager.Instance.GetActionBinding(text2);
 			if (actionBinding == null)
 			{
@@ -213,11 +241,15 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 			{
 				continue;
 			}
+			bool flag2 = flag && mechaOverriddenActionNameSet.Contains(text2);
 			foreach (string item3 in list)
 			{
 				if (ButtonKeyList.Contains(item3))
 				{
-					ButtonKeyToActionNameMap[item3] = text2;
+					if (!flag2)
+					{
+						ButtonKeyToActionNameMap[item3] = text2;
+					}
 					if (item3 == EKey.Gamepad_RightTrigger)
 					{
 						ChangeSkillActionName = text2;
@@ -262,6 +294,10 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 		array = initActionNames;
 		foreach (string text3 in array)
 		{
+			if ((!flag && InputBindingDefine.IsMechaExclusiveAction(text3)) || (flag && mechaOverriddenActionNameSet.Contains(text3)))
+			{
+				continue;
+			}
 			InputCombinationActionBinding combinationActionBindingByActionName = InputSettingsManager.Instance.GetCombinationActionBindingByActionName(text3);
 			if (combinationActionBindingByActionName == null)
 			{
@@ -282,8 +318,37 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 		}
 		RefreshGamepadMainAttackKey();
 		RefreshRouletteKey();
+		RefreshMusicKey();
 		RefreshSkillButtonTypeList();
 		RefreshCombineButtonVisible();
+	}
+
+	private void RefreshMusicKey()
+	{
+		MusicSubKeyList.Clear();
+		foreach (string musicActionName in musicActionNames)
+		{
+			InputCombinationActionBinding combinationActionBindingByActionName = InputSettingsManager.Instance.GetCombinationActionBindingByActionName(musicActionName);
+			if (combinationActionBindingByActionName == null)
+			{
+				continue;
+			}
+			Dictionary<string, string> dictionary = new Dictionary<string, string>();
+			combinationActionBindingByActionName.GetKeyMap(dictionary);
+			foreach (KeyValuePair<string, string> item in dictionary)
+			{
+				string key = item.Key;
+				string value = item.Value;
+				if (!(key != CombineButtonKey))
+				{
+					MusicSubKeyList.Add(value);
+					if (ButtonKeyList.Contains(value))
+					{
+						CombinationKeyToActionNameMap[value] = musicActionName;
+					}
+				}
+			}
+		}
 	}
 
 	private void RefreshRouletteKey()
@@ -577,7 +642,7 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 				CurButtonTypeList[num4] = 2;
 			}
 		}
-		if (Array.IndexOf(SkillButtonUiModel.Instance.GetButtonTypeList().ToArray(), 12) >= 0)
+		if (Array.IndexOf(NoLinq.ToArray<int>((IEnumerable<int>)SkillButtonUiModel.Instance.GetButtonTypeList()), 12) >= 0)
 		{
 			int num5 = CurButtonTypeList.IndexOf(101);
 			if (num5 >= 0)
@@ -612,11 +677,20 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 		{
 			return false;
 		}
-		if (isSecondButton && !mainSecondButtonTypeSet.Contains(buttonType))
+		if (isSecondButton && !mainSecondButtonTypeSet.Contains(buttonType) && !IsMechaExtraButtonVisible(buttonType))
 		{
 			return false;
 		}
 		return true;
+	}
+
+	private bool IsMechaExtraButtonVisible(int buttonType)
+	{
+		if (IsMechaRole)
+		{
+			return mechaExtraButtonTypeSet.Contains(buttonType);
+		}
+		return false;
 	}
 
 	private bool? CheckSkillButtonVisibleByButtonType(int buttonType)
@@ -647,7 +721,7 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 				CurButtonTypeList.Add(buttonType);
 			}
 		}
-		else if (!subButtonTypeSet.Contains(buttonType))
+		else if (!subButtonTypeSet.Contains(buttonType) && !IsMechaExtraButtonVisible(buttonType))
 		{
 			CurButtonTypeList.Add(null);
 		}
@@ -753,11 +827,12 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 
 	private void RefreshIsPhantomRole()
 	{
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
 		IsPhantomRole = false;
+		IsMechaRole = false;
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null || !getCurrentEntity.Valid)
 		{
@@ -768,6 +843,7 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 		{
 			return;
 		}
+		IsMechaRole = component.IsMecha();
 		Nullable roleConfig = component.GetRoleConfig();
 		RoleInfo value = roleConfig.Value;
 		IsPhantomRole = value.RoleType == 2;
@@ -800,6 +876,7 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 
 	public override bool RefreshAimState()
 	{
+		RefreshFollowerAiming();
 		if (ChangeSkillOnAimStateChange())
 		{
 			RefreshButtonData();
@@ -998,6 +1075,11 @@ public class SkillButtonUiGamepadData : SkillButtonUiGamepadDataBase
 				SkillButtonUiModel.Instance.GetCurSkillButtonEntityData()?.RefreshSkillButtonData(ESkillButtonRefreshReason.GamepadRefreshKeyAction);
 			}
 		}
+	}
+
+	public override void ForceRefreshBaseConfigOnRemoveReason()
+	{
+		ChangeKeyActionInMenuView = true;
 	}
 
 	public override void AddAllowChangeKeyReason(string reason)

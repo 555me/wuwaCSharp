@@ -111,7 +111,7 @@ public class TsDecoratorBlackboardHasEntity : UBTDecorator_BlueprintBase, IUnrea
 				num = ((charActorComp != null) ? new int?(((ObjectBase)((EntityComponent)charActorComp).Entity).Id) : ((int?)null));
 			}
 			reference = ("SelfId", num);
-			instance.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug BlackboardHasEntity", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug BlackboardHasEntity", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (aiController == null)
 		{
@@ -132,7 +132,7 @@ public class TsDecoratorBlackboardHasEntity : UBTDecorator_BlueprintBase, IUnrea
 			int? entityIdByEntity = BlackboardController.Instance.GetEntityIdByEntity(((ObjectBase)((EntityComponent)charAiDesignComp).Entity).Id, TsBlackboardKey);
 			if (flag)
 			{
-				Log.Instance.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug BlackboardHasEntity2", new ReadOnlySpan<(string, object)>(("value", (object)entityIdByEntity)));
+				Log.Instance.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug BlackboardHasEntity2", new ReadOnlySpan<(string, object)>(("value", (object)entityIdByEntity)));
 				if (entityIdByEntity.HasValue)
 				{
 					Nullable val2 = EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityIdByEntity.Value)?.CreatureData.GetEntityType();
@@ -153,7 +153,7 @@ public class TsDecoratorBlackboardHasEntity : UBTDecorator_BlueprintBase, IUnrea
 						item = ((mainAnimInstance != null) ? mainAnimInstance.GetMainAnimsDebugText() : null);
 					}
 					reference3 = ("MainAnims", item);
-					instance3.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug BlackboardHasEntity3", (ReadOnlySpan<(string, object)>)buffer2);
+					instance3.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug BlackboardHasEntity3", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 			}
 			if (entityIdByEntity.HasValue && EntitySystem.Instance.Get(entityIdByEntity.Value) != null)

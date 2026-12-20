@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Aki.TDConfigMgr.Action;
 
 public class ShowVideoCgConfig : IShowVideoCgConfig
@@ -11,7 +12,11 @@ public class ShowVideoCgConfig : IShowVideoCgConfig
 
 	public IProgramSpecialConfigBase? ProgramSpecialConfig { get; set; }
 
+	public List<IProgramSpecialConfigBase>? ProgramSpecialConfigs { get; set; }
+
 	public float? Mp4FadeOutTime { get; set; }
+
+	public float? Mp4FadeInTime { get; set; }
 
 	public float? BlackBorderFadeOutTime { get; set; }
 

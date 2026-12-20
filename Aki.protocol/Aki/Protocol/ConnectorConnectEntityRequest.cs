@@ -11,7 +11,7 @@ public sealed class ConnectorConnectEntityRequest : IMessage<ConnectorConnectEnt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConnectEntityInfoFieldNumber = 11;
+	public const int ConnectEntityInfoFieldNumber = 6;
 
 	private ConnectEntityInfo connectEntityInfo_;
 
@@ -126,7 +126,7 @@ public sealed class ConnectorConnectEntityRequest : IMessage<ConnectorConnectEnt
 	{
 		if (connectEntityInfo_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)ConnectEntityInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class ConnectorConnectEntityRequest : IMessage<ConnectorConnectEnt
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

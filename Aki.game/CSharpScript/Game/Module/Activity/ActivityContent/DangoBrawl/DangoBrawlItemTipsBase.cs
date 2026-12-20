@@ -929,7 +929,7 @@ public class DangoBrawlItemTipsBase : UiPanelBase
 		{
 			if (OnCombineInfoClick == null)
 			{
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)78, "ItemTips 未设置 OnCombineInfoClick，无法打开合成界面", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)78, "ItemTips 未设置 OnCombineInfoClick，无法打开合成界面", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

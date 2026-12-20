@@ -47,11 +47,6 @@ public struct IGmTeleportToEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGmTeleportToEntity GetRootAsIGmTeleportToEntity(ByteBuffer _bb)
 	{
 		return GetRootAsIGmTeleportToEntity(_bb, default);
@@ -73,67 +68,5 @@ public struct IGmTeleportToEntity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGmTeleportToEntity> CreateIGmTeleportToEntity(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode, int EntityId = 0, int PreIncId = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddPreIncId(builder, PreIncId);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndIGmTeleportToEntity(builder);
-	}
-
-	public static void StartIGmTeleportToEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static void AddPreIncId(FlatBufferBuilder builder, int preIncId)
-	{
-		builder.AddInt(2, preIncId, 0);
-	}
-
-	public static Offset<IGmTeleportToEntity> EndIGmTeleportToEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGmTeleportToEntity>(builder.EndTable());
-	}
-
-	public IGmTeleportToEntityT UnPack()
-	{
-		IGmTeleportToEntityT gmTeleportToEntityT = new IGmTeleportToEntityT();
-		UnPackTo(gmTeleportToEntityT);
-		return gmTeleportToEntityT;
-	}
-
-	public void UnPackTo(IGmTeleportToEntityT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-		_o.PreIncId = PreIncId;
-	}
-
-	public static Offset<IGmTeleportToEntity> Pack(FlatBufferBuilder builder, IGmTeleportToEntityT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGmTeleportToEntity(builder, _o.Type, _o.EntityId, _o.PreIncId);
 	}
 }

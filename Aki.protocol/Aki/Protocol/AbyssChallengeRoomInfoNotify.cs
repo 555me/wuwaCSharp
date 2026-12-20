@@ -13,51 +13,51 @@ public sealed class AbyssChallengeRoomInfoNotify : IMessage<AbyssChallengeRoomIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurFloorFieldNumber = 8;
+	public const int CurFloorFieldNumber = 2;
 
 	private int curFloor_;
 
-	public const int MaxFloorFieldNumber = 4;
+	public const int MaxFloorFieldNumber = 11;
 
 	private int maxFloor_;
 
-	public const int MaxBoxFieldNumber = 15;
+	public const int MaxBoxFieldNumber = 9;
 
 	private int maxBox_;
 
-	public const int GainBoxFieldNumber = 3;
+	public const int GainBoxFieldNumber = 5;
 
 	private int gainBox_;
 
-	public const int RoomIdFieldNumber = 5;
+	public const int RoomIdFieldNumber = 1;
 
 	private int roomId_;
 
-	public const int RouteIdFieldNumber = 13;
+	public const int RouteIdFieldNumber = 6;
 
 	private int routeId_;
 
-	public const int ChallengeIdFieldNumber = 7;
+	public const int ChallengeIdFieldNumber = 10;
 
 	private int challengeId_;
 
-	public const int RoleEquipMapFieldNumber = 11;
+	public const int RoleEquipMapFieldNumber = 13;
 
-	private static readonly Codec<int, int> _map_roleEquipMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 90u);
+	private static readonly Codec<int, int> _map_roleEquipMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
 
 	private readonly MapField<int, int> roleEquipMap_ = new MapField<int, int>();
 
-	public const int MaxScoreFieldNumber = 2;
+	public const int MaxScoreFieldNumber = 8;
 
 	private int maxScore_;
 
-	public const int CurScoreFieldNumber = 6;
+	public const int CurScoreFieldNumber = 7;
 
 	private int curScore_;
 
-	public const int LikeRecordFieldNumber = 9;
+	public const int LikeRecordFieldNumber = 4;
 
-	private static readonly FieldCodec<AbyssLikeRecord> _repeated_likeRecord_codec = FieldCodec.ForMessage<AbyssLikeRecord>(74u, AbyssLikeRecord.Parser);
+	private static readonly FieldCodec<AbyssLikeRecord> _repeated_likeRecord_codec = FieldCodec.ForMessage<AbyssLikeRecord>(34u, AbyssLikeRecord.Parser);
 
 	private readonly RepeatedField<AbyssLikeRecord> likeRecord_ = new RepeatedField<AbyssLikeRecord>();
 
@@ -374,53 +374,53 @@ public sealed class AbyssChallengeRoomInfoNotify : IMessage<AbyssChallengeRoomIn
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (MaxScore != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(MaxScore);
-		}
-		if (GainBox != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(GainBox);
-		}
-		if (MaxFloor != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(MaxFloor);
-		}
 		if (RoomId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(RoomId);
-		}
-		if (CurScore != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(CurScore);
-		}
-		if (ChallengeId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(ChallengeId);
 		}
 		if (CurFloor != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(CurFloor);
 		}
 		likeRecord_.WriteTo(ref output, _repeated_likeRecord_codec);
-		roleEquipMap_.WriteTo(ref output, _map_roleEquipMap_codec);
+		if (GainBox != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(GainBox);
+		}
 		if (RouteId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(RouteId);
+		}
+		if (CurScore != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(CurScore);
+		}
+		if (MaxScore != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(MaxScore);
 		}
 		if (MaxBox != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(MaxBox);
 		}
+		if (ChallengeId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ChallengeId);
+		}
+		if (MaxFloor != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(MaxFloor);
+		}
+		roleEquipMap_.WriteTo(ref output, _map_roleEquipMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -544,38 +544,38 @@ public sealed class AbyssChallengeRoomInfoNotify : IMessage<AbyssChallengeRoomIn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				MaxScore = input.ReadInt32();
-				break;
-			case 24u:
-				GainBox = input.ReadInt32();
-				break;
-			case 32u:
-				MaxFloor = input.ReadInt32();
-				break;
-			case 40u:
+			case 8u:
 				RoomId = input.ReadInt32();
 				break;
-			case 48u:
-				CurScore = input.ReadInt32();
-				break;
-			case 56u:
-				ChallengeId = input.ReadInt32();
-				break;
-			case 64u:
+			case 16u:
 				CurFloor = input.ReadInt32();
 				break;
-			case 74u:
+			case 34u:
 				likeRecord_.AddEntriesFrom(ref input, _repeated_likeRecord_codec);
 				break;
-			case 90u:
-				roleEquipMap_.AddEntriesFrom(ref input, _map_roleEquipMap_codec);
+			case 40u:
+				GainBox = input.ReadInt32();
 				break;
-			case 104u:
+			case 48u:
 				RouteId = input.ReadInt32();
 				break;
-			case 120u:
+			case 56u:
+				CurScore = input.ReadInt32();
+				break;
+			case 64u:
+				MaxScore = input.ReadInt32();
+				break;
+			case 72u:
 				MaxBox = input.ReadInt32();
+				break;
+			case 80u:
+				ChallengeId = input.ReadInt32();
+				break;
+			case 88u:
+				MaxFloor = input.ReadInt32();
+				break;
+			case 106u:
+				roleEquipMap_.AddEntriesFrom(ref input, _map_roleEquipMap_codec);
 				break;
 			}
 		}

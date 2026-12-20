@@ -11,7 +11,7 @@ public sealed class RoleBreakThroughViewRequest : IMessage<RoleBreakThroughViewR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 8;
+	public const int RoleIdFieldNumber = 11;
 
 	private int roleId_;
 
@@ -126,7 +126,7 @@ public sealed class RoleBreakThroughViewRequest : IMessage<RoleBreakThroughViewR
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleBreakThroughViewRequest : IMessage<RoleBreakThroughViewR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

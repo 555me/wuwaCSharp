@@ -331,7 +331,7 @@ public class RacingBetsGroupMatchData
 			ref(string, object) reference = ref buffer[1];
 			value2 = matchTableConfigById.Value;
 			reference = ("scheduleId", value2.Id);
-			instance2.Error((ELogModule)239, (ELogAuthor)72, "Advanced dango destination config error for previous schedule", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)242, (ELogAuthor)72, "Advanced dango destination config error for previous schedule", (ReadOnlySpan<(string, object)>)buffer);
 			return new List<int>();
 		}
 		RacingBetsGroupMatchData racingBetsGroupMatchData = RacingBetsModel.Instance.GetRacingBetsGroupMatchData(num);

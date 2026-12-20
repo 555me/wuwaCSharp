@@ -53,6 +53,18 @@ public class PowerCurrencyItem : CommonCurrencyItem, IWorldMapItemVisibleControl
 		OnPowerChangedWithId(itemId);
 	}
 
+	public override void RefreshCountText(string? text = null)
+	{
+		if (text != null)
+		{
+			base.RefreshCountText(text);
+		}
+		else if (CurrentCurrentId != 0)
+		{
+			OnPowerChangedWithId(CurrentCurrentId);
+		}
+	}
+
 	public override void RefreshAddButtonActive()
 	{
 		SetButtonActive(CurrentCurrentId == 5 && !UiManager.Instance.IsViewOpen(EUiViewName.PowerView));

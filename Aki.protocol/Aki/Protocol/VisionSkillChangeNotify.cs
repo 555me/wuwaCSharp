@@ -13,13 +13,13 @@ public sealed class VisionSkillChangeNotify : IMessage<VisionSkillChangeNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 14;
 
 	private long entityId_;
 
-	public const int VisionSkillInfosFieldNumber = 1;
+	public const int VisionSkillInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<VisionSkillInformation> _repeated_visionSkillInfos_codec = FieldCodec.ForMessage<VisionSkillInformation>(10u, VisionSkillInformation.Parser);
+	private static readonly FieldCodec<VisionSkillInformation> _repeated_visionSkillInfos_codec = FieldCodec.ForMessage<VisionSkillInformation>(74u, VisionSkillInformation.Parser);
 
 	private readonly RepeatedField<VisionSkillInformation> visionSkillInfos_ = new RepeatedField<VisionSkillInformation>();
 
@@ -169,15 +169,15 @@ public sealed class VisionSkillChangeNotify : IMessage<VisionSkillChangeNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		visionSkillInfos_.WriteTo(ref output, _repeated_visionSkillInfos_codec);
 		if (phantomSkillInfo_ != null)
 		{
 			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)PhantomSkillInfo);
 		}
+		visionSkillInfos_.WriteTo(ref output, _repeated_visionSkillInfos_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -250,9 +250,6 @@ public sealed class VisionSkillChangeNotify : IMessage<VisionSkillChangeNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				visionSkillInfos_.AddEntriesFrom(ref input, _repeated_visionSkillInfos_codec);
-				break;
 			case 66u:
 				if (phantomSkillInfo_ == null)
 				{
@@ -260,7 +257,10 @@ public sealed class VisionSkillChangeNotify : IMessage<VisionSkillChangeNotify>,
 				}
 				input.ReadMessage((IMessage)(object)PhantomSkillInfo);
 				break;
-			case 88u:
+			case 74u:
+				visionSkillInfos_.AddEntriesFrom(ref input, _repeated_visionSkillInfos_codec);
+				break;
+			case 112u:
 				EntityId = input.ReadInt64();
 				break;
 			}

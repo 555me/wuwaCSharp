@@ -11,11 +11,11 @@ public sealed class CharacterDeathRequest : IMessage<CharacterDeathRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 12;
+	public const int RoleIdFieldNumber = 15;
 
 	private int roleId_;
 
-	public const int ResultFieldNumber = 9;
+	public const int ResultFieldNumber = 10;
 
 	private int result_;
 
@@ -153,12 +153,12 @@ public sealed class CharacterDeathRequest : IMessage<CharacterDeathRequest>, IMe
 	{
 		if (Result != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(Result);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class CharacterDeathRequest : IMessage<CharacterDeathRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 80u:
 				Result = input.ReadInt32();
 				break;
-			case 96u:
+			case 120u:
 				RoleId = input.ReadInt32();
 				break;
 			}

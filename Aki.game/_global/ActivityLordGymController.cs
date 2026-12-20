@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Generic;
+using Aki.Config;
 using Aki.Protocol;
 
 [Controller(0)]
@@ -20,12 +20,17 @@ public class ActivityLordGymController : ActivityControllerBase
 
 	protected override string OnGetActivityResource(ActivityBaseData data)
 	{
-		return "UiItem_LordGym35Main";
+		return GetActivityResourceByVersion(GetLordGymVersion(data));
 	}
 
 	protected override ActivitySubViewBase OnCreateSubPageComponent(ActivityBaseData data)
 	{
-		return new LordGymThird5ActivitySubView();
+		return GetLordGymVersion(data) switch
+		{
+			ELordGymVersion.Fourth => (ActivitySubViewBase)new LordGymFourthActivitySubView(), 
+			ELordGymVersion.Third5 => new LordGymThird5ActivitySubView(), 
+			_ => new LordGymActivitySubView(), 
+		};
 	}
 
 	protected override ActivityBaseData OnCreateActivityData(ActivityData data)
@@ -33,18 +38,28 @@ public class ActivityLordGymController : ActivityControllerBase
 		return new LordGymActivityData();
 	}
 
-	public LordGymActivityData GetCurrentActivityData()
+	private static ELordGymVersion GetLordGymVersion(ActivityBaseData data)
 	{
-		List<ActivityBaseData> currentActivitiesByType = ActivityModel.Instance.GetCurrentActivitiesByType((ActivityType)34);
-		LordGymActivityData result = null;
-		if (currentActivitiesByType != null)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		Nullable config = ConfigLordGymActivityVersionByActivityId.GetConfig(data.Id, true);
+		if (!config.HasValue)
 		{
-			foreach (ActivityBaseData item in currentActivitiesByType)
-			{
-				result = item as LordGymActivityData;
-			}
+			return ELordGymVersion.Third5;
 		}
-		return result;
+		LordGymActivityVersion value = config.Value;
+		return (ELordGymVersion)value.Version;
+	}
+
+	private static string GetActivityResourceByVersion(ELordGymVersion version)
+	{
+		return version switch
+		{
+			ELordGymVersion.Fourth => "UiItem_LordGym40Main", 
+			ELordGymVersion.Third5 => "UiItem_LordGym35Main", 
+			ELordGymVersion.Third => "UiItem_ActivityLordGymThird", 
+			_ => "UiItem_ActivityLordGym", 
+		};
 	}
 
 	public static ActivityLordGymController GetOrCreateInstance()

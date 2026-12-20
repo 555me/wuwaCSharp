@@ -47,11 +47,6 @@ public struct IBeamLayoutConfigWall : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBeamLayoutConfigWall GetRootAsIBeamLayoutConfigWall(ByteBuffer _bb)
 	{
 		return GetRootAsIBeamLayoutConfigWall(_bb, default);
@@ -73,67 +68,5 @@ public struct IBeamLayoutConfigWall : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBeamLayoutConfigWall> CreateIBeamLayoutConfigWall(FlatBufferBuilder builder, EBeamLayoutType Type = EBeamLayoutType.BeamWall, int Count = 0, float Distance = 0f)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDistance(builder, Distance);
-		AddCount(builder, Count);
-		AddType(builder, Type);
-		return EndIBeamLayoutConfigWall(builder);
-	}
-
-	public static void StartIBeamLayoutConfigWall(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBeamLayoutType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCount(FlatBufferBuilder builder, int count)
-	{
-		builder.AddInt(1, count, 0);
-	}
-
-	public static void AddDistance(FlatBufferBuilder builder, float distance)
-	{
-		builder.AddFloat(2, distance, 0.0);
-	}
-
-	public static Offset<IBeamLayoutConfigWall> EndIBeamLayoutConfigWall(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBeamLayoutConfigWall>(builder.EndTable());
-	}
-
-	public IBeamLayoutConfigWallT UnPack()
-	{
-		IBeamLayoutConfigWallT beamLayoutConfigWallT = new IBeamLayoutConfigWallT();
-		UnPackTo(beamLayoutConfigWallT);
-		return beamLayoutConfigWallT;
-	}
-
-	public void UnPackTo(IBeamLayoutConfigWallT _o)
-	{
-		_o.Type = Type;
-		_o.Count = Count;
-		_o.Distance = Distance;
-	}
-
-	public static Offset<IBeamLayoutConfigWall> Pack(FlatBufferBuilder builder, IBeamLayoutConfigWallT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBeamLayoutConfigWall(builder, _o.Type, _o.Count, _o.Distance);
 	}
 }

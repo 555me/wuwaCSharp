@@ -13,13 +13,13 @@ public sealed class ActivityPayShopBuyResponse : IMessage<ActivityPayShopBuyResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuyItemsFieldNumber = 12;
+	public const int BuyItemsFieldNumber = 15;
 
-	private static readonly FieldCodec<ActivityBuyItem> _repeated_buyItems_codec = FieldCodec.ForMessage<ActivityBuyItem>(98u, ActivityBuyItem.Parser);
+	private static readonly FieldCodec<ActivityBuyItem> _repeated_buyItems_codec = FieldCodec.ForMessage<ActivityBuyItem>(122u, ActivityBuyItem.Parser);
 
 	private readonly RepeatedField<ActivityBuyItem> buyItems_ = new RepeatedField<ActivityBuyItem>();
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
@@ -144,7 +144,7 @@ public sealed class ActivityPayShopBuyResponse : IMessage<ActivityPayShopBuyResp
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		buyItems_.WriteTo(ref output, _repeated_buyItems_codec);
@@ -205,10 +205,10 @@ public sealed class ActivityPayShopBuyResponse : IMessage<ActivityPayShopBuyResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 122u:
 				buyItems_.AddEntriesFrom(ref input, _repeated_buyItems_codec);
 				break;
 			}

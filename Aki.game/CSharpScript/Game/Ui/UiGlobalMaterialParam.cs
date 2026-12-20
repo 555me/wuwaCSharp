@@ -6,7 +6,6 @@ using AkiClient.Game.Aki.Render.RuntimeBP.Character.Manager;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Ui;
 
@@ -156,8 +155,8 @@ public class UiGlobalMaterialParam : Singleton
 		UMaterialParameterCollection MPC = new UMaterialParameterCollection();
 		BP_CharacterRenderingFunctionLibrary_C.StaticClass();
 		BP_CharacterRenderingFunctionLibrary_C.GetLGUIMPC((UObject?)(object)UiLayer.Instance.UiRoot, ref MPC);
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)UiLayer.Instance.UiRoot), MPC, LguiWidth, UiLayer.Instance.UiRootItem.GetWidth());
-		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)UiLayer.Instance.UiRoot), MPC, LguiRenderOnScreen, 1f);
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)UiLayer.Instance.UiRoot), MPC, LguiWidth, UiLayer.Instance.UiRootItem.GetWidth());
+		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)UiLayer.Instance.UiRoot), MPC, LguiRenderOnScreen, 1f);
 	}
 
 	public static void CreateStaticDefaultValue()

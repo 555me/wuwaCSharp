@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Aki.TDConfigMgr.Action;
 using AkiClient.Game.Aki.Core;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Module.Season;
 
@@ -82,7 +81,7 @@ public class SeasonModel : ModelBase
 		{
 			if (RegisteredVolumesByAreaIdInternal.TryGetValue(seasonAreaId, out TsTriggerVolume value) && value != volume)
 			{
-				Log.Instance.Warn((ELogModule)349, (ELogAuthor)19, "同一 SeasonAreaId 配到多个 volume", new ReadOnlySpan<(string, object)>(("areaId", (object)seasonAreaId)));
+				Log.Instance.Warn((ELogModule)352, (ELogAuthor)19, "同一 SeasonAreaId 配到多个 volume", new ReadOnlySpan<(string, object)>(("areaId", (object)seasonAreaId)));
 			}
 			RegisteredVolumesByAreaIdInternal[seasonAreaId] = volume;
 		}
@@ -205,7 +204,7 @@ public class SeasonModel : ModelBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)349, (ELogAuthor)19, "切换回调抛异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)352, (ELogAuthor)19, "切换回调抛异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 				}
 			}
 		}
@@ -218,14 +217,14 @@ public class SeasonModel : ModelBase
 			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
 			if (result == null || !((UnrealObject)result).IsValid())
 			{
-				Log.Instance.Error((ELogModule)349, (ELogAuthor)19, "MPC加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Render/Shaders/Scene/Interaction/MPC_SceneInteraction.MPC_SceneInteraction")));
+				Log.Instance.Error((ELogModule)352, (ELogAuthor)19, "MPC加载失败", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Render/Shaders/Scene/Interaction/MPC_SceneInteraction.MPC_SceneInteraction")));
 			}
 			else
 			{
 				MaterialAssetInternal = result;
 				TimelineParamName = FNameUtil.GetDynamicFName("SeasonTransitionTimeLine");
 				BP_MainGameInstance_C? gameInstance = GlobalData.GameInstance;
-				UWorld val = ((gameInstance != null) ? UObjectExtensions.GetWorld((UObject)(object)gameInstance) : null);
+				UWorld val = ((gameInstance != null) ? UObjectGlobals.GetWorld((UObject)(object)gameInstance) : null);
 				if (val != null)
 				{
 					if (TimelineParamName.HasValue)

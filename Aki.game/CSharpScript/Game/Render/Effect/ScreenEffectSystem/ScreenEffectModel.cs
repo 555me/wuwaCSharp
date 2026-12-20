@@ -193,7 +193,7 @@ public class ScreenEffectModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("path", path);
 				buffer[1] = ("playerState", bP_ScreenEffectPlayer_C.State);
-				instance.Warn((ELogModule)77, (ELogAuthor)101, "屏幕特效强制播放: 上次特效未结束", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)79, (ELogAuthor)101, "屏幕特效强制播放: 上次特效未结束", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			EndScreenEffectByPath(path);
@@ -266,7 +266,7 @@ public class ScreenEffectModel : ModelBase
 	{
 		if (!PathToHandleMap.TryGetValue(path, out ScreenEffectHandle value))
 		{
-			Log.Instance.Info((ELogModule)77, (ELogAuthor)17, "调用停止镜头特效接口时找不到path对应的Handle，尝试直接获取已加载的PlayData来停止特效", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+			Log.Instance.Info((ELogModule)79, (ELogAuthor)17, "调用停止镜头特效接口时找不到path对应的Handle，尝试直接获取已加载的PlayData来停止特效", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 			EffectScreenPlayData_C loadedAsset = ResourceSystem.Instance.GetLoadedAsset<EffectScreenPlayData_C>(path);
 			if (loadedAsset != null)
 			{
@@ -294,7 +294,7 @@ public class ScreenEffectModel : ModelBase
 				UniTaskExtensions.Forget(ChangeScreenEffectStateAfterPlayed(playedPromise, num, path, state));
 				return num;
 			}
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)75, "ChangeScreenEffectState: 找不到目标特效", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)75, "ChangeScreenEffectState: 找不到目标特效", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 			return null;
 		}
 		ScreenEffectSystem.GetInstance()?.SetEffectExtraState(value.EffectData, state);
@@ -331,6 +331,51 @@ public class ScreenEffectModel : ModelBase
 				ClearEffect(value);
 			}
 		}
+	}
+
+	public bool TrySetScreenEffectPosition(int handleId, float position)
+	{
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		if (!HandleMap.TryGetValue(handleId, out ScreenEffectHandle value))
+		{
+			return false;
+		}
+		if (!value.HandleIds.Contains(handleId))
+		{
+			return false;
+		}
+		if (value.EffectData == null)
+		{
+			return true;
+		}
+		BP_ScreenEffectPlayer_C bP_ScreenEffectPlayer_C = ScreenEffectSystem.GetInstance()?.Effects.Get(value.EffectData);
+		if (bP_ScreenEffectPlayer_C == null || !((UnrealObject)bP_ScreenEffectPlayer_C).IsValid())
+		{
+			return true;
+		}
+		Enumerator<AActor> enumerator = bP_ScreenEffectPlayer_C.CachedUIActors.GetEnumerator();
+		try
+		{
+			while (enumerator.MoveNext())
+			{
+				AActor current = enumerator.Current;
+				if (current != null && ((UnrealObject)current).IsValid())
+				{
+					USceneComponent rootComponent = current.RootComponent;
+					UUINiagara val = (UUINiagara)(object)((rootComponent is UUINiagara) ? rootComponent : null);
+					if (val != null && ((UnrealObject)val).IsValid())
+					{
+						val.SetNiagaraVarFloat("User.Position", position);
+					}
+				}
+			}
+		}
+		finally
+		{
+			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+		}
+		return true;
 	}
 
 	public bool TrySetScreenEffectAlpha(int handleId, float alpha)
@@ -489,7 +534,7 @@ public class ScreenEffectModel : ModelBase
 	{
 		if (HandlePool.Contains(target))
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)17, "镜头特效Handel重复入池", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)17, "镜头特效Handel重复入池", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

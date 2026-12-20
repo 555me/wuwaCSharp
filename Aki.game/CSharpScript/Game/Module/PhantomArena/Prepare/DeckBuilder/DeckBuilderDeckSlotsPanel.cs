@@ -457,7 +457,7 @@ public class DeckBuilderDeckSlotsPanel : UiPanelBase
 		NormalSlotScrollLayout.SelectGridProxy(index);
 		if (index < 0 || index >= CurNormalSlotDataList.Count)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "SelectNormalCardSlotByIndex Error, index out of range", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "SelectNormalCardSlotByIndex Error, index out of range", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SelectedCardId = CurNormalSlotDataList[index].SlotInfo.CardId;

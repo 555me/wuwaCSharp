@@ -13,17 +13,17 @@ public sealed class IllustratedUnlockResponse : IMessage<IllustratedUnlockRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 3;
+	public const int ErrorParamsFieldNumber = 8;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(26u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(66u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
-	public const int EntryFieldNumber = 1;
+	public const int EntryFieldNumber = 7;
 
 	private IllustratedEntry entry_;
 
@@ -171,15 +171,15 @@ public sealed class IllustratedUnlockResponse : IMessage<IllustratedUnlockRespon
 	{
 		if (entry_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)Entry);
 		}
+		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
-		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -250,18 +250,18 @@ public sealed class IllustratedUnlockResponse : IMessage<IllustratedUnlockRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 58u:
 				if (entry_ == null)
 				{
 					Entry = new IllustratedEntry();
 				}
 				input.ReadMessage((IMessage)(object)Entry);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 26u:
+			case 66u:
 				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
+				break;
+			case 72u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

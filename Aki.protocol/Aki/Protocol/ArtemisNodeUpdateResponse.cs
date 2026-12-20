@@ -11,7 +11,7 @@ public sealed class ArtemisNodeUpdateResponse : IMessage<ArtemisNodeUpdateRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorFieldNumber = 12;
+	public const int ErrorFieldNumber = 6;
 
 	private ErrorCode error_;
 
@@ -126,7 +126,7 @@ public sealed class ArtemisNodeUpdateResponse : IMessage<ArtemisNodeUpdateRespon
 	{
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Error);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ArtemisNodeUpdateResponse : IMessage<ArtemisNodeUpdateRespon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -3,6 +3,7 @@ using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Core.Framework;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.AdventureGuide;
 using CSharpScript.Game.Module.BattleUi;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -11,6 +12,8 @@ using UnrealEngine;
 [TickController(0)]
 public class DamageUiController : ControllerBase
 {
+	private DamageOptimizationStrategy? SceneDamageOptimizationStrategy;
+
 	private static DamageUiController? _Instance;
 
 	public static DamageUiController Instance => _Instance;
@@ -25,6 +28,7 @@ public class DamageUiController : ControllerBase
 	protected override bool OnClear()
 	{
 		RemoveEvents();
+		DisableSceneDamageOptimization();
 		DamageUiManager.Instance.Clear();
 		DamageUiManager.Instance.ClearDamageViewData();
 		StopUeDamageUiManager();
@@ -33,6 +37,7 @@ public class DamageUiController : ControllerBase
 
 	protected override bool OnLeaveLevel()
 	{
+		DisableSceneDamageOptimization();
 		DamageUiManager.Instance.OnLeaveLevel();
 		StopUeDamageUiManager();
 		return true;
@@ -50,11 +55,11 @@ public class DamageUiController : ControllerBase
 		{
 			if (error != null)
 			{
-				Log.Instance.ErrorWithStack((ELogModule)144, (ELogAuthor)17, "Preload异常", error, new ReadOnlySpan<(string, object)>(("error", (object)error.Message)));
+				Log.Instance.ErrorWithStack((ELogModule)147, (ELogAuthor)17, "Preload异常", error, new ReadOnlySpan<(string, object)>(("error", (object)error.Message)));
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)144, (ELogAuthor)17, "Preload异常", new ReadOnlySpan<(string, object)>(("error", (object)error)));
+				Log.Instance.Error((ELogModule)147, (ELogAuthor)17, "Preload异常", new ReadOnlySpan<(string, object)>(("error", (object)error)));
 			}
 			promise.SetResult(false);
 		}), true);
@@ -101,6 +106,41 @@ public class DamageUiController : ControllerBase
 	private void OnWorldDone()
 	{
 		StartUeDamageUiManager();
+		RefreshSceneDamageOptimization();
+	}
+
+	private void RefreshSceneDamageOptimization()
+	{
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		int instanceId = CreatureModel.Instance.GetInstanceId();
+		Nullable config = InstanceDungeonConfig.Instance.GetConfig(instanceId);
+		int? num;
+		if (!config.HasValue)
+		{
+			num = null;
+		}
+		else
+		{
+			InstanceDungeon valueOrDefault = config.GetValueOrDefault();
+			num = valueOrDefault.InstSubType;
+		}
+		EDungeonSubType? eDungeonSubType = (EDungeonSubType?)num;
+		if (eDungeonSubType != EDungeonSubType.DangoAbyss && eDungeonSubType != EDungeonSubType.ShipTower)
+		{
+			DisableSceneDamageOptimization();
+		}
+		else if (SceneDamageOptimizationStrategy == null)
+		{
+			SceneDamageOptimizationStrategy = new DamageOptimizationStrategy();
+			SceneDamageOptimizationStrategy.Enable();
+		}
+	}
+
+	private void DisableSceneDamageOptimization()
+	{
+		SceneDamageOptimizationStrategy?.Disable();
+		SceneDamageOptimizationStrategy = null;
 	}
 
 	private void OnFormationLoadCompleted()
@@ -200,7 +240,7 @@ public class DamageUiController : ControllerBase
 	{
 		UUIItem battleViewUnit = UiLayer.Instance.GetBattleViewUnit(0);
 		bool childVisible = BattleUiModel.Instance.ChildViewData.GetChildVisible(EBattleUiChild.DamageView);
-		battleViewUnit.SetUIActive(childVisible);
+		ULGUIBPLibrary.SetUIRenderable(battleViewUnit, childVisible);
 	}
 
 	public void SetDamageTimeScaleEnable(bool bEnable)

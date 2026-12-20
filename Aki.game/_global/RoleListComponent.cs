@@ -158,7 +158,7 @@ public class RoleListComponent : UiPanelBase
 		RoleViewAgent = OpenParam as RoleViewAgent;
 		if (RoleViewAgent == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleListComponent")));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleListComponent")));
 		}
 		else
 		{

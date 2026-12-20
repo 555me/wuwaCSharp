@@ -74,11 +74,6 @@ public struct ILevelPlayExploratoryConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILevelPlayExploratoryConfig GetRootAsILevelPlayExploratoryConfig(ByteBuffer _bb)
 	{
 		return GetRootAsILevelPlayExploratoryConfig(_bb, default);
@@ -100,89 +95,5 @@ public struct ILevelPlayExploratoryConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILevelPlayExploratoryConfig> CreateILevelPlayExploratoryConfig(FlatBufferBuilder builder, ELevelPlayExploratoryCheckTiming When = ELevelPlayExploratoryCheckTiming.OnCompletion, Offset<IConditionGroup> ConditionOffset = default(Offset<IConditionGroup>), int AddType = 0, int AreaId = 0, byte NullMask = 0)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddAreaId(builder, AreaId);
-		AddAddType(builder, AddType);
-		AddCondition(builder, ConditionOffset);
-		AddNullMask(builder, NullMask);
-		AddWhen(builder, When);
-		return EndILevelPlayExploratoryConfig(builder);
-	}
-
-	public static void StartILevelPlayExploratoryConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddWhen(FlatBufferBuilder builder, ELevelPlayExploratoryCheckTiming when)
-	{
-		builder.AddByte(0, (byte)when, (byte)0);
-	}
-
-	public static void AddCondition(FlatBufferBuilder builder, Offset<IConditionGroup> conditionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, conditionOffset.Value, 0);
-	}
-
-	public static void AddAddType(FlatBufferBuilder builder, int addType)
-	{
-		builder.AddInt(2, addType, 0);
-	}
-
-	public static void AddAreaId(FlatBufferBuilder builder, int areaId)
-	{
-		builder.AddInt(3, areaId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<ILevelPlayExploratoryConfig> EndILevelPlayExploratoryConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILevelPlayExploratoryConfig>(builder.EndTable());
-	}
-
-	public ILevelPlayExploratoryConfigT UnPack()
-	{
-		ILevelPlayExploratoryConfigT levelPlayExploratoryConfigT = new ILevelPlayExploratoryConfigT();
-		UnPackTo(levelPlayExploratoryConfigT);
-		return levelPlayExploratoryConfigT;
-	}
-
-	public void UnPackTo(ILevelPlayExploratoryConfigT _o)
-	{
-		_o.When = When;
-		_o.Condition = (Condition.HasValue ? Condition.Value.UnPack() : null);
-		_o.AddType = AddType;
-		_o.AreaId = AreaId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ILevelPlayExploratoryConfig> Pack(FlatBufferBuilder builder, ILevelPlayExploratoryConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConditionGroup> conditionOffset = ((_o.Condition == null) ? default(Offset<IConditionGroup>) : IConditionGroup.Pack(builder, _o.Condition));
-		return CreateILevelPlayExploratoryConfig(builder, _o.When, conditionOffset, _o.AddType, _o.AreaId, _o.NullMask);
 	}
 }

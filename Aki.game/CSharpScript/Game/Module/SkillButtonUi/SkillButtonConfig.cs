@@ -65,6 +65,11 @@ public class SkillButtonConfig : ConfigBase
 		return ConfigBehaviorCommonButtonById.GetConfig(configId, true);
 	}
 
+	public IReadOnlyList<GamepadCustomButton>? GetAllGamepadCustomButtonConfig()
+	{
+		return ConfigGamepadCustomButtonAll.GetConfigList(true);
+	}
+
 	public static SkillButtonConfig GetOrCreateInstance()
 	{
 		if (_Instance == null)

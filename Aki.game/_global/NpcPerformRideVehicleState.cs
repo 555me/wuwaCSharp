@@ -52,7 +52,7 @@ public class NpcPerformRideVehicleState(EntityHandle owner, ENpcPerformState sta
 		CharacterDriveVehicleComponent characterDriveVehicleComponent = (CharacterDriveVehicleComponent)obj;
 		if (characterDriveVehicleComponent == null || !characterDriveVehicleComponent.VehicleType.HasValue)
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[RideVehicle.OnEnter][诊断] VehicleType为空导致早退, ResumeAi未执行", new ReadOnlySpan<(string, object)>(("ConfigId", (object)ConfigId)));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[RideVehicle.OnEnter][诊断] VehicleType为空导致早退, ResumeAi未执行", new ReadOnlySpan<(string, object)>(("ConfigId", (object)ConfigId)));
 			return;
 		}
 		CommonNpcPerformComponent component = ((Entity)((StateBase<EntityHandle, ENpcPerformState>)(object)this).Owner.Entity).GetComponent<CommonNpcPerformComponent>();
@@ -61,13 +61,13 @@ public class NpcPerformRideVehicleState(EntityHandle owner, ENpcPerformState sta
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ConfigId", ConfigId);
 		buffer[1] = ("DisableKeys", component2?.DumpDisableAiInfo());
-		instance.Info((ELogModule)186, (ELogAuthor)51, "[RideVehicle.OnEnter][诊断] ResumeAi之前", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)189, (ELogAuthor)51, "[RideVehicle.OnEnter][诊断] ResumeAi之前", (ReadOnlySpan<(string, object)>)buffer);
 		component?.ResumeAi("NpcPerformIdleState");
 		Log instance2 = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("ConfigId", ConfigId);
 		buffer2[1] = ("DisableKeys", component2?.DumpDisableAiInfo());
-		instance2.Info((ELogModule)186, (ELogAuthor)51, "[RideVehicle.OnEnter][诊断] ResumeAi之后", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)189, (ELogAuthor)51, "[RideVehicle.OnEnter][诊断] ResumeAi之后", (ReadOnlySpan<(string, object)>)buffer2);
 		CurVehicleType = characterDriveVehicleComponent.VehicleType;
 		CurMontagePath = DriveAnimMontageMap.GetValueOrDefault(characterDriveVehicleComponent.VehicleType.Value);
 		if (!string.IsNullOrEmpty(CurMontagePath))
@@ -148,7 +148,7 @@ public class NpcPerformRideVehicleState(EntityHandle owner, ENpcPerformState sta
 
 	public override void OnPlayerInteractTurnActionStart()
 	{
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionStart] 开始执行交互转身", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ConfigId)));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionStart] 开始执行交互转身", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ConfigId)));
 		InteractRequestWaiting = true;
 		EntityHandle owner = ((StateBase<EntityHandle, ENpcPerformState>)(object)this).Owner;
 		object obj;
@@ -190,7 +190,7 @@ public class NpcPerformRideVehicleState(EntityHandle owner, ENpcPerformState sta
 				item = ((mainAnimInstance2 != null) ? mainAnimInstance2.GetCurrentActiveMontage() : null);
 			}
 			reference = ("CurrentMontage", item);
-			instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionStart][交互转身] 停止播放Montage", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionStart][交互转身] 停止播放Montage", (ReadOnlySpan<(string, object)>)buffer);
 			BaseAnimationComponent? animComp = AnimComp;
 			if (animComp != null)
 			{
@@ -210,7 +210,7 @@ public class NpcPerformRideVehicleState(EntityHandle owner, ENpcPerformState sta
 
 	public void OnLoopMontageEndForTurning()
 	{
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcPerformRideVehicleState.OnLoopMontageEndForTurning][交互转身] Montage播放完毕", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ConfigId)));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcPerformRideVehicleState.OnLoopMontageEndForTurning][交互转身] Montage播放完毕", new ReadOnlySpan<(string, object)>(("PbDataID", (object)ConfigId)));
 		BaseAnimationComponent? animComp = AnimComp;
 		if (animComp != null)
 		{
@@ -238,7 +238,7 @@ public class NpcPerformRideVehicleState(EntityHandle owner, ENpcPerformState sta
 			ref(string, object) reference = ref buffer[1];
 			UAnimInstance? mainAnimInstance = component.MainAnimInstance;
 			reference = ("CurrentMontage", (mainAnimInstance != null) ? mainAnimInstance.GetCurrentActiveMontage() : null);
-			instance.Info((ELogModule)186, (ELogAuthor)51, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionEnd][结束交互转身] 停止播放Montage", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)51, "[NpcPerformRideVehicleState.OnPlayerInteractTurnActionEnd][结束交互转身] 停止播放Montage", (ReadOnlySpan<(string, object)>)buffer);
 			ForceStopWithBlendOut();
 		}
 		CharacterDriveVehicleComponent driveComp = ((Entity)((StateBase<EntityHandle, ENpcPerformState>)(object)this).Owner.Entity).GetComponent<CharacterDriveVehicleComponent>();

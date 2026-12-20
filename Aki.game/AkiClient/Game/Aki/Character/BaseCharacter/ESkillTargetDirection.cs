@@ -11,5 +11,6 @@ public enum ESkillTargetDirection : byte
 	角色方向,
 	相机方向,
 	技能目标方向_载具专用_,
+	相机方向_水平_垂直_,
 	ESkillTargetDirection_MAX
 }

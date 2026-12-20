@@ -38,14 +38,14 @@ public class ErrorCodeController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25607, (Action<IMessage, CallbackStatus>)OnMessageDecodeFailNotify);
-		Net.Instance.Register((ENotifyMessageId)23221, (Action<IMessage, CallbackStatus>)OnErrorNotify);
+		Net.Instance.Register((ENotifyMessageId)23909, (Action<IMessage, CallbackStatus>)OnMessageDecodeFailNotify);
+		Net.Instance.Register((ENotifyMessageId)15239, (Action<IMessage, CallbackStatus>)OnErrorNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25607);
-		Net.Instance.UnRegister((ENotifyMessageId)23221);
+		Net.Instance.UnRegister((ENotifyMessageId)23909);
+		Net.Instance.UnRegister((ENotifyMessageId)15239);
 	}
 
 	private void OnMessageDecodeFailNotify(IMessage? msg, CallbackStatus? status)
@@ -110,13 +110,15 @@ public class ErrorCodeController : UiControllerBase
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0006: Invalid comparison between Unknown and I4
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Expected I4, but got Unknown
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		if ((int)errorCode == 2600062)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Invalid comparison between Unknown and I4
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Expected I4, but got Unknown
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)errorCode == 2600062 || (int)errorCode == 600059)
 		{
 			return;
 		}
@@ -146,7 +148,7 @@ public class ErrorCodeController : UiControllerBase
 		buffer[0] = ("error", text);
 		buffer[1] = ("errorCode", errorCode);
 		buffer[2] = ("errorParams", errorParams);
-		instance2.Error((ELogModule)47, (ELogAuthor)8, "服务器错误信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Error((ELogModule)49, (ELogAuthor)8, "服务器错误信息", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private string FormatErrorCodeInfo(int messageId, ErrorCode errorCode, string showText)
@@ -174,7 +176,7 @@ public class ErrorCodeController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("error", value);
 		buffer[1] = ("errorParams", errorParams);
-		instance.Error((ELogModule)47, (ELogAuthor)8, "服务器错误信息", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)49, (ELogAuthor)8, "服务器错误信息", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private string ReplaceWildCard(string text, IReadOnlyList<string>? @params)
@@ -201,7 +203,7 @@ public class ErrorCodeController : UiControllerBase
 		{
 			OpenErrorCodeTipView(errorCode, 0);
 		}
-		Log.Instance.Error((ELogModule)47, (ELogAuthor)8, "Http登录返回错误码", new ReadOnlySpan<(string, object)>(("code", (object)(int)errorCode)));
+		Log.Instance.Error((ELogModule)49, (ELogAuthor)8, "Http登录返回错误码", new ReadOnlySpan<(string, object)>(("code", (object)(int)errorCode)));
 	}
 
 	private void OpenExceptionTipView(int rpcId, int errorCode, int messageId, object message, string errorMessage)
@@ -216,7 +218,7 @@ public class ErrorCodeController : UiControllerBase
 			buffer[2] = ("msgId", messageId);
 			buffer[3] = ("message", message);
 			buffer[4] = ("errorMessage", errorMessage);
-			instance.Info((ELogModule)47, (ELogAuthor)38, "服务器异常: 功能关闭", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)49, (ELogAuthor)38, "服务器异常: 功能关闭", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -227,7 +229,7 @@ public class ErrorCodeController : UiControllerBase
 			buffer2[2] = ("msgId", messageId);
 			buffer2[3] = ("message", message);
 			buffer2[4] = ("errorMessage", errorMessage);
-			instance2.Error((ELogModule)47, (ELogAuthor)8, "服务器异常", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)49, (ELogAuthor)8, "服务器异常", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -269,7 +271,7 @@ public class ErrorCodeController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ErrorCode", response.Value);
 			buffer[1] = ("MsgId", msgId);
-			instance.Info((ELogModule)47, (ELogAuthor)70, "CheckErrorCode", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)49, (ELogAuthor)70, "CheckErrorCode", (ReadOnlySpan<(string, object)>)buffer);
 			if (isShowTip)
 			{
 				OpenErrorCodeTipView(response.Value, msgId);

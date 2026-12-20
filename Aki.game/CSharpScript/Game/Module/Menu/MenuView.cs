@@ -35,7 +35,7 @@ public class MenuView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCloseMySelf_003Ed__67 : IAsyncStateMachine
+	private struct _003CCloseMySelf_003Ed__64 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -115,7 +115,7 @@ public class MenuView : UiViewBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCloseMySelf_003Ed__67>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int>, _003CCloseMySelf_003Ed__64>(ref val, ref this);
 							return;
 						}
 						goto IL_0112;
@@ -138,7 +138,7 @@ public class MenuView : UiViewBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseMySelf_003Ed__67>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseMySelf_003Ed__64>(ref val2, ref this);
 						return;
 					}
 					goto IL_018f;
@@ -184,7 +184,7 @@ public class MenuView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitTabScroll_003Ed__50 : IAsyncStateMachine
+	private struct _003CInitTabScroll_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -221,7 +221,7 @@ public class MenuView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitTabScroll_003Ed__50>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitTabScroll_003Ed__47>(ref val2, ref this);
 						return;
 					}
 				}
@@ -460,8 +460,8 @@ public class MenuView : UiViewBase
 
 	protected override void OnStart()
 	{
-		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		if (CloudGameManager.Instance.IsCloudGame || Info.Instance.IsHomeConsolePlatform())
 		{
 			UUIItem? item = GetItem(9);
@@ -474,7 +474,7 @@ public class MenuView : UiViewBase
 		{
 			ApplyBtnItem = new ButtonItem(GetItem(9));
 			ApplyBtnItem.SetFunction(OnClickApplyBtn);
-			RefreshApplyBtn();
+			ApplyBtnItem.SetLocalTextNew("SystemSettingsButton_ApplyRec");
 		}
 		TabComponent.SelectToggleByIndex(0, bIgnored: true);
 		UUIButtonComponent? button = GetButton(6);
@@ -554,7 +554,6 @@ public class MenuView : UiViewBase
 	{
 		EventSystem.Instance.Add<bool>(EEventName.OnDropDownListVisibleChanged, OnDropDownListVisibleChanged);
 		EventSystem.Instance.Add<string, string>(EEventName.TextLanguageChange, RefreshTextLanguage);
-		EventSystem.Instance.Add<EFunction>(EEventName.RefreshMenuSetting, OnRefreshMenuSetting);
 		if (Platform.Instance.IsMobilePlatform() || Platform.Instance.IsPcPlatform())
 		{
 			EventSystem.Instance.Add<bool>(EEventName.ConfigLoadChange, RefreshGameQualityLoad);
@@ -570,7 +569,6 @@ public class MenuView : UiViewBase
 	{
 		EventSystem.Instance.Remove(EEventName.OnDropDownListVisibleChanged, (Delegate)new Action<bool>(OnDropDownListVisibleChanged));
 		EventSystem.Instance.Remove(EEventName.TextLanguageChange, (Delegate)new Action<string, string>(RefreshTextLanguage));
-		EventSystem.Instance.Remove(EEventName.RefreshMenuSetting, (Delegate)new Action<EFunction>(OnRefreshMenuSetting));
 		if (Platform.Instance.IsMobilePlatform() || Platform.Instance.IsPcPlatform())
 		{
 			EventSystem.Instance.Remove<bool>(EEventName.ConfigLoadChange, RefreshGameQualityLoad);
@@ -585,14 +583,6 @@ public class MenuView : UiViewBase
 	private void RefreshTextLanguage(string s, string s1)
 	{
 		RefreshConfig();
-	}
-
-	private void OnRefreshMenuSetting(EFunction functionId)
-	{
-		if (functionId == EFunction.IMAGEQUALITY)
-		{
-			RefreshApplyBtn();
-		}
 	}
 
 	private void OnDropDownListVisibleChanged(bool bVisible)
@@ -640,46 +630,29 @@ public class MenuView : UiViewBase
 	private void OnClickApplyBtn(int _)
 	{
 		EGameQualitySettingLevel? recommendLevel = GameSettingsDeviceRender.Instance.GetRecommendQualityLv();
-		if (recommendLevel.HasValue)
+		if (!recommendLevel.HasValue)
 		{
-			ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.ApplyImageQualityConfirm);
-			confirmBoxDataNew.FunctionMap.Add(2, () =>
-			{
-				MenuModel.Instance.HasApplyRecommendData = true;
-				MenuController.Instance.HandleFireSaveMenuChange(MenuModel.Instance.GetMenuDataByFunctionId(10), (float)recommendLevel.Value);
-				RefreshApplyBtn();
-			});
-			ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
+			return;
 		}
-	}
-
-	private void RefreshApplyBtn()
-	{
-		EGameQualitySettingLevel? recommendQualityLv = GameSettingsDeviceRender.Instance.GetRecommendQualityLv();
-		if (recommendQualityLv.HasValue && MenuModel.Instance.GetDataCacheOrCurValue(EFunction.IMAGEQUALITY) == (int?)recommendQualityLv.Value && !MenuModel.Instance.IsImageQualityCustom)
+		if (MenuModel.Instance.GetDataCacheOrCurValue(EFunction.IMAGEQUALITY) == (int?)recommendLevel.Value && !MenuModel.Instance.IsImageQualityCustom)
 		{
-			SetEnableApplyButton(enable: false);
+			ScrollingTipsController.Instance.ShowTipsByTextId("SystemSettingsTips_Applied");
+			return;
 		}
-		else
+		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.ApplyImageQualityConfirm);
+		confirmBoxDataNew.FunctionMap.Add(2, () =>
 		{
-			SetEnableApplyButton(enable: true);
-		}
-	}
-
-	private void SetEnableApplyButton(bool enable)
-	{
-		if (ApplyBtnItem != null)
-		{
-			ApplyBtnItem.SetEnableClick(enable);
-			ApplyBtnItem.SetLocalTextNew(enable ? "ImageSetting_ApplyRec" : "ImageSetting_AppledRec");
-		}
+			MenuModel.Instance.HasApplyRecommendData = true;
+			MenuController.Instance.HandleFireSaveMenuChange(MenuModel.Instance.GetMenuDataByFunctionId(10), (float)recommendLevel.Value);
+		});
+		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
 	}
 
 	private UUIItem[]? BuilderForTabType(string[] configParams)
 	{
 		if (configParams.Length < 2)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "引导配置MenuView时参数不足", new ReadOnlySpan<(string, object)>(("ForTabType应有2个参数，但是实际只有", (object)configParams.Length)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "引导配置MenuView时参数不足", new ReadOnlySpan<(string, object)>(("ForTabType应有2个参数，但是实际只有", (object)configParams.Length)));
 			return null;
 		}
 		int num = int.Parse(configParams[1]);
@@ -695,7 +668,7 @@ public class MenuView : UiViewBase
 		CommonTabItem tabItemByIndex = TabComponent.GetTabItemByIndex(num2);
 		if (tabItemByIndex == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "引导配置MenuView时，未找到指定页签", new ReadOnlySpan<(string, object)>(("targetIndex", (object)num2)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "引导配置MenuView时，未找到指定页签", new ReadOnlySpan<(string, object)>(("targetIndex", (object)num2)));
 			return null;
 		}
 		TabComponent.ScrollToToggleByIndex(num2);
@@ -707,7 +680,7 @@ public class MenuView : UiViewBase
 	{
 		if (configParams.Length < 2)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "引导配置MenuView时参数不足", new ReadOnlySpan<(string, object)>(("ForKeySetting应有2个参数，但是实际只有", (object)configParams.Length)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "引导配置MenuView时参数不足", new ReadOnlySpan<(string, object)>(("ForKeySetting应有2个参数，但是实际只有", (object)configParams.Length)));
 			return null;
 		}
 		int num = int.Parse(configParams[1]);
@@ -715,7 +688,7 @@ public class MenuView : UiViewBase
 		UUIItem guideItemByKeySettingId = KeySettingPanel.GetGuideItemByKeySettingId(num, false);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "引导配置MenuView时找不到key setting", new ReadOnlySpan<(string, object)>(("key setting id", (object)num)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "引导配置MenuView时找不到key setting", new ReadOnlySpan<(string, object)>(("key setting id", (object)num)));
 			return null;
 		}
 		if (guideItemByKeySettingId == null)
@@ -731,7 +704,7 @@ public class MenuView : UiViewBase
 		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
 		if (configParams.Length < 2)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "引导配置MenuView时参数不足", new ReadOnlySpan<(string, object)>(("ForMenuConfig应有2个参数，但是实际只有", (object)configParams.Length)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "引导配置MenuView时参数不足", new ReadOnlySpan<(string, object)>(("ForMenuConfig应有2个参数，但是实际只有", (object)configParams.Length)));
 			return null;
 		}
 		int num = int.Parse(configParams[1]);
@@ -787,14 +760,14 @@ public class MenuView : UiViewBase
 	{
 		if (configParams.Length < 1)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "引导配置MenuView时，必须要有Extra参数", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "引导配置MenuView时，必须要有Extra参数", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (GuideUiItemBuilders.TryGetValue(configParams[0], out TGuideItemBuilder value))
 		{
 			return value(configParams);
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "引导配置MenuView，Extra键值与代码不匹配", new ReadOnlySpan<(string, object)>(("配置中的值", (object)configParams[0])));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "引导配置MenuView，Extra键值与代码不匹配", new ReadOnlySpan<(string, object)>(("配置中的值", (object)configParams[0])));
 		return null;
 	}
 
@@ -885,17 +858,17 @@ public class MenuView : UiViewBase
 		SelectedDetailMenuData = null;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitTabScroll_003Ed__50))]
+	[AsyncStateMachine(typeof(_003CInitTabScroll_003Ed__47))]
 	private UniTask InitTabScroll()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitTabScroll_003Ed__50 obj = default;
+		_003CInitTabScroll_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitTabScroll_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitTabScroll_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1253,17 +1226,17 @@ public class MenuView : UiViewBase
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
 	}
 
-	[AsyncStateMachine(typeof(_003CCloseMySelf_003Ed__67))]
+	[AsyncStateMachine(typeof(_003CCloseMySelf_003Ed__64))]
 	private UniTask CloseMySelf()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCloseMySelf_003Ed__67 obj = default;
+		_003CCloseMySelf_003Ed__64 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCloseMySelf_003Ed__67>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCloseMySelf_003Ed__64>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

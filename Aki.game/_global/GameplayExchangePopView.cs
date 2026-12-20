@@ -123,15 +123,15 @@ public class GameplayExchangePopView : UiViewBase
 
 		private void MoveNext()
 		{
-			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			GameplayExchangePopView gameplayExchangePopView = _003C_003E4__this;
 			try
@@ -142,21 +142,21 @@ public class GameplayExchangePopView : UiViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00d1;
+					goto IL_00d3;
 				}
 				GameplayExchangePopView gameplayExchangePopView2 = _003C_003E4__this;
 				gameplayExchangePopView.ViewProxy = gameplayExchangePopView.OpenParam as IGameplayShopExchangePopViewProxy;
 				if (gameplayExchangePopView.ViewProxy != null)
 				{
 					CustomPromise<bool> promise = new CustomPromise<bool>();
-					LguiResourceManager.Instance.LoadPrefabByResourceId(gameplayExchangePopView.ViewProxy.ShopItemResource, null, (AActor? item, string str, ELguiLoadResultType _) =>
+					LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync(gameplayExchangePopView.ViewProxy.ShopItemResource, null, (AActor? item, string str, ELguiLoadResultType _) =>
 					{
 						gameplayExchangePopView2.ShopItem = gameplayExchangePopView2.ViewProxy.ShopItemCreate();
 						gameplayExchangePopView2.ShopItem.CreateThenShowByActor(item);
 						UUIItem item2 = gameplayExchangePopView2.GetItem(2);
 						gameplayExchangePopView2.ShopItem.GetOriginalItem().SetUIParent(item2, false);
 						promise.SetResult(true);
-					});
+					}, "js_undefined", (EResourceLoadPriority)100);
 					val = promise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -165,10 +165,10 @@ public class GameplayExchangePopView : UiViewBase
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBeforeStartAsync_003Ed__9>(ref val, ref this);
 						return;
 					}
-					goto IL_00d1;
+					goto IL_00d3;
 				}
 				goto end_IL_000e;
-				IL_00d1:
+				IL_00d3:
 				val.GetResult();
 				end_IL_000e:;
 			}

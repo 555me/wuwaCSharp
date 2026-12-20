@@ -701,7 +701,7 @@ public class KurotatoSettleView(UiViewInfo info) : UiViewBase(info)
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)350, (ELogAuthor)72, "打开分享界面异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.ErrorWithStack((ELogModule)353, (ELogAuthor)72, "打开分享界面异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 				}
 				finally
 				{

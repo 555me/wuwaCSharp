@@ -1,4 +1,5 @@
 using System;
+using UnrealEngine;
 
 public class WhirlpoolPoint : IClear, IStaticVariableResetter
 {
@@ -19,6 +20,12 @@ public class WhirlpoolPoint : IClear, IStaticVariableResetter
 	private float Duration = -1f;
 
 	private EVelocityCurveType CurveType;
+
+	private UCurveFloat? VelocityCurveAsset;
+
+	private bool HasVelocityCurve;
+
+	private float ArcHeight;
 
 	private bool CancelByHit;
 
@@ -54,7 +61,7 @@ public class WhirlpoolPoint : IClear, IStaticVariableResetter
 		return Id;
 	}
 
-	public void Begin(int id, float moveTime, Vector location, Vector beginLocation, float duration = -1f, EVelocityCurveType curveType = EVelocityCurveType.None, bool cancelByHit = true, int needTagId = 0)
+	public void Begin(int id, float moveTime, Vector location, Vector beginLocation, float duration = -1f, EVelocityCurveType curveType = EVelocityCurveType.None, bool cancelByHit = true, int needTagId = 0, UCurveFloat? curveAsset = null, float arcHeight = 0f)
 	{
 		Id = id;
 		MoveTime = moveTime;
@@ -66,6 +73,9 @@ public class WhirlpoolPoint : IClear, IStaticVariableResetter
 		CurveType = curveType;
 		CancelByHit = cancelByHit;
 		NeedTagId = needTagId;
+		VelocityCurveAsset = curveAsset;
+		HasVelocityCurve = curveAsset != null && ((UnrealObject)curveAsset).IsValid();
+		ArcHeight = arcHeight;
 	}
 
 	public void UpdateLocation(Vector location)
@@ -96,12 +106,19 @@ public class WhirlpoolPoint : IClear, IStaticVariableResetter
 		Enable = false;
 		ElapsedTime = 0f;
 		Duration = 0f;
+		VelocityCurveAsset = null;
+		HasVelocityCurve = false;
+		ArcHeight = 0f;
 		return true;
 	}
 
 	public float GetAlpha()
 	{
 		float num = ElapsedTime / MoveTime;
+		if (HasVelocityCurve)
+		{
+			return VelocityCurveAsset.GetFloatValue(num);
+		}
 		return CurveType switch
 		{
 			EVelocityCurveType.Convex => 1f + MathF.Pow(num - 1f, 3f), 
@@ -124,5 +141,10 @@ public class WhirlpoolPoint : IClear, IStaticVariableResetter
 	public int GetNeedTagId()
 	{
 		return NeedTagId;
+	}
+
+	public float GetArcHeight()
+	{
+		return ArcHeight;
 	}
 }

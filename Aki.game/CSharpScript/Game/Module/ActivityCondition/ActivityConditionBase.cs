@@ -35,7 +35,7 @@ public abstract class ActivityConditionBase
 			buffer[1] = ("uniqueId", UniqueId);
 			buffer[2] = ("conditionType", GetType().Name);
 			buffer[3] = ("state", State);
-			instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] Condition 状态异常，无法初始化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] Condition 状态异常，无法初始化", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		State = EActivityConditionState.Initializing;
@@ -61,7 +61,7 @@ public abstract class ActivityConditionBase
 			buffer2[0] = ("conditionId", ConditionId);
 			buffer2[1] = ("uniqueId", UniqueId);
 			buffer2[2] = ("conditionType", GetType().Name);
-			instance2.ErrorWithStack((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] Condition 初始化异常", ex, (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.ErrorWithStack((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] Condition 初始化异常", ex, (ReadOnlySpan<(string, object)>)buffer2);
 			CleanupFaulted(removeEventListener);
 			return false;
 		}
@@ -77,7 +77,7 @@ public abstract class ActivityConditionBase
 			buffer[1] = ("uniqueId", UniqueId);
 			buffer[2] = ("conditionType", GetType().Name);
 			buffer[3] = ("state", State);
-			instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] 当前状态不允许执行 Check", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] 当前状态不允许执行 Check", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (ActivityConditionCenter.Instance.IsGmForced(ConditionId))
@@ -96,7 +96,7 @@ public abstract class ActivityConditionBase
 			buffer2[0] = ("conditionId", ConditionId);
 			buffer2[1] = ("uniqueId", UniqueId);
 			buffer2[2] = ("conditionType", GetType().Name);
-			instance2.ErrorWithStack((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] Condition 检查异常", ex, (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.ErrorWithStack((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] Condition 检查异常", ex, (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 	}
@@ -148,7 +148,7 @@ public abstract class ActivityConditionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("conditionId", conditionId);
 			buffer[1] = ("uniqueId", uniqueId);
-			instance.ErrorWithStack((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] Condition 业务回调异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] Condition 业务回调异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		finally
 		{
@@ -184,7 +184,7 @@ public abstract class ActivityConditionBase
 			buffer[1] = ("uniqueId", UniqueId);
 			buffer[2] = ("conditionType", GetType().Name);
 			buffer[3] = ("state", State);
-			instance.Error((ELogModule)121, (ELogAuthor)59, "[ActivityCondition] Condition 重复清理", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)124, (ELogAuthor)59, "[ActivityCondition] Condition 重复清理", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		State = EActivityConditionState.Clearing;
@@ -239,7 +239,7 @@ public abstract class ActivityConditionBase
 				buffer[0] = ("conditionId", ConditionId);
 				buffer[1] = ("uniqueId", UniqueId);
 				buffer[2] = ("conditionType", GetType().Name);
-				instance.ErrorWithStack((ELogModule)121, (ELogAuthor)59, text, ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)124, (ELogAuthor)59, text, ex, (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		try
@@ -255,7 +255,7 @@ public abstract class ActivityConditionBase
 			buffer2[0] = ("conditionId", ConditionId);
 			buffer2[1] = ("uniqueId", UniqueId);
 			buffer2[2] = ("conditionType", GetType().Name);
-			instance2.ErrorWithStack((ELogModule)121, (ELogAuthor)59, text2, ex2, (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.ErrorWithStack((ELogModule)124, (ELogAuthor)59, text2, ex2, (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		return result;
 	}

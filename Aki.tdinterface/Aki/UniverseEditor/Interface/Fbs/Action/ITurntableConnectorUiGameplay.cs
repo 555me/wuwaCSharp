@@ -34,11 +34,6 @@ public struct ITurntableConnectorUiGameplay : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITurntableConnectorUiGameplay GetRootAsITurntableConnectorUiGameplay(ByteBuffer _bb)
 	{
 		return GetRootAsITurntableConnectorUiGameplay(_bb, default);
@@ -60,60 +55,5 @@ public struct ITurntableConnectorUiGameplay : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITurntableConnectorUiGameplay> CreateITurntableConnectorUiGameplay(FlatBufferBuilder builder, ESimpleGameplayType Type = ESimpleGameplayType.Cipher, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndITurntableConnectorUiGameplay(builder);
-	}
-
-	public static void StartITurntableConnectorUiGameplay(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESimpleGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<ITurntableConnectorUiGameplay> EndITurntableConnectorUiGameplay(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITurntableConnectorUiGameplay>(builder.EndTable());
-	}
-
-	public ITurntableConnectorUiGameplayT UnPack()
-	{
-		ITurntableConnectorUiGameplayT turntableConnectorUiGameplayT = new ITurntableConnectorUiGameplayT();
-		UnPackTo(turntableConnectorUiGameplayT);
-		return turntableConnectorUiGameplayT;
-	}
-
-	public void UnPackTo(ITurntableConnectorUiGameplayT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<ITurntableConnectorUiGameplay> Pack(FlatBufferBuilder builder, ITurntableConnectorUiGameplayT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITurntableConnectorUiGameplay(builder, _o.Type, _o.EntityId);
 	}
 }

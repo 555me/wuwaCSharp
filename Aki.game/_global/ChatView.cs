@@ -15,7 +15,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
+public class ChatView : UiTickViewBase
 {
 	private class EChildType
 	{
@@ -76,7 +76,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckIfBlockThenAddChatContent_003Ed__38 : IAsyncStateMachine
+	private struct _003CCheckIfBlockThenAddChatContent_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -114,7 +114,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Dictionary<string, bool>>, _003CCheckIfBlockThenAddChatContent_003Ed__38>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Dictionary<string, bool>>, _003CCheckIfBlockThenAddChatContent_003Ed__40>(ref val, ref this);
 						return;
 					}
 				}
@@ -167,7 +167,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__18 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -203,7 +203,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__20>(ref val2, ref this);
 						return;
 					}
 				}
@@ -246,7 +246,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshChatContent_003Ed__55 : IAsyncStateMachine
+	private struct _003CRefreshChatContent_003Ed__57 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -285,7 +285,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Dictionary<string, bool>>, _003CRefreshChatContent_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<Dictionary<string, bool>>, _003CRefreshChatContent_003Ed__57>(ref val, ref this);
 						return;
 					}
 				}
@@ -377,6 +377,21 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private bool IsInTouch;
 
+	private TsUiBlur UiBlur
+	{
+		get
+		{
+			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+			return GetRootActor().GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiBlur.StaticClass())) as TsUiBlur;
+		}
+	}
+
+	public ChatView(UiViewInfo viewInfo)
+		: base(viewInfo)
+	{
+	}
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 27;
@@ -464,17 +479,17 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		UiInteractLogReport.RecordChatOpen();
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__18))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__20))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__18 obj = default;
+		_003COnBeforeStartAsync_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -517,19 +532,21 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void RefreshBlurItem()
 	{
-		bool flag = UiManager.Instance.IsViewShow(EUiViewName.BattleView);
 		UUIItem item = GetItem(23);
 		UUIItem item2 = GetItem(24);
-		if (flag)
+		if (UiManager.Instance.IsViewShow(EUiViewName.BattleView))
 		{
 			item.SetUIActive(true);
 			item2.SetUIActive(false);
+			UiBlur.OverrideItem = ((UActorComponent)item).GetOwner();
 		}
 		else
 		{
 			item.SetUIActive(false);
 			item2.SetUIActive(true);
+			UiBlur.OverrideItem = ((UActorComponent)item2).GetOwner();
 		}
+		RefreshUiBlurBehaviour();
 	}
 
 	protected override void OnBeforeDestroy()
@@ -616,7 +633,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnChatInputSubmit(string content)
 	{
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "当聊天文本提交时", new ReadOnlySpan<(string, object)>(("content", (object)content)));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "当聊天文本提交时", new ReadOnlySpan<(string, object)>(("content", (object)content)));
 		PrivateChatRequest(content, (ChatContentType)0);
 	}
 
@@ -712,18 +729,18 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckIfBlockThenAddChatContent_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CCheckIfBlockThenAddChatContent_003Ed__40))]
 	private UniTask CheckIfBlockThenAddChatContent(ChatContentData chatContentData)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckIfBlockThenAddChatContent_003Ed__38 obj = default;
+		_003CCheckIfBlockThenAddChatContent_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.chatContentData = chatContentData;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckIfBlockThenAddChatContent_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckIfBlockThenAddChatContent_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -798,7 +815,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		ChatRoom joinedChatRoom = ChatModel.Instance.GetJoinedChatRoom();
 		if (joinedChatRoom == null)
 		{
-			Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "当前没有加入任何一个聊天室", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "当前没有加入任何一个聊天室", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (joinedChatRoom is PrivateChatRoom)
@@ -806,7 +823,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			int targetPlayerId = ((PrivateChatRoom)joinedChatRoom).GetTargetPlayerId();
 			if (targetPlayerId == 0)
 			{
-				Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
+				Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
 				return;
 			}
 		}
@@ -905,7 +922,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		ChatRoom joinedChatRoom = ChatModel.Instance.GetJoinedChatRoom();
 		if (joinedChatRoom == null)
 		{
-			Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "当前没有加入任何一个聊天室", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "当前没有加入任何一个聊天室", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		double lastTimeStamp = joinedChatRoom.GetLastTimeStamp();
@@ -919,7 +936,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			int targetPlayerId = ((PrivateChatRoom)joinedChatRoom).GetTargetPlayerId();
 			if (targetPlayerId == 0)
 			{
-				Log.Instance.Warn((ELogModule)151, (ELogAuthor)5, "私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
+				Log.Instance.Warn((ELogModule)154, (ELogAuthor)5, "私聊对象玩家Id不存在", new ReadOnlySpan<(string, object)>(("targetPlayerId", (object)targetPlayerId)));
 				return;
 			}
 			if (FriendModel.Instance.HasBlockedPlayer(targetPlayerId))
@@ -997,18 +1014,18 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshChatContent_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CRefreshChatContent_003Ed__57))]
 	private UniTask RefreshChatContent(ChatRoom chatRoom)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshChatContent_003Ed__55 obj = default;
+		_003CRefreshChatContent_003Ed__57 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.chatRoom = chatRoom;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshChatContent_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshChatContent_003Ed__57>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1354,7 +1371,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)151, (ELogAuthor)5, "加入队伍聊天室失败，聊天室未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)154, (ELogAuthor)5, "加入队伍聊天室失败，聊天室未初始化", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1368,7 +1385,7 @@ public class ChatView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)151, (ELogAuthor)5, "加入世界聊天室失败，聊天室未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)154, (ELogAuthor)5, "加入世界聊天室失败，聊天室未初始化", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

@@ -12,13 +12,13 @@ public class PerformController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)24799, (Action<IMessage, CallbackStatus>)OnCharacterLookAtNotify);
+		Net.Instance.Register((ENotifyMessageId)19101, (Action<IMessage, CallbackStatus>)OnCharacterLookAtNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24799);
+		Net.Instance.UnRegister((ENotifyMessageId)19101);
 		return true;
 	}
 

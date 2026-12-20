@@ -60,11 +60,6 @@ public struct IHitTimeScaleRatio : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHitTimeScaleRatio GetRootAsIHitTimeScaleRatio(ByteBuffer _bb)
 	{
 		return GetRootAsIHitTimeScaleRatio(_bb, default);
@@ -86,74 +81,5 @@ public struct IHitTimeScaleRatio : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHitTimeScaleRatio> CreateIHitTimeScaleRatio(FlatBufferBuilder builder, float TimeRatio = 0f, float MaxExtraTime = 0f, float ValueRatio = 0f, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddValueRatio(builder, ValueRatio);
-		AddMaxExtraTime(builder, MaxExtraTime);
-		AddTimeRatio(builder, TimeRatio);
-		AddNullMask(builder, NullMask);
-		return EndIHitTimeScaleRatio(builder);
-	}
-
-	public static void StartIHitTimeScaleRatio(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddTimeRatio(FlatBufferBuilder builder, float timeRatio)
-	{
-		builder.AddFloat(0, timeRatio, 0.0);
-	}
-
-	public static void AddMaxExtraTime(FlatBufferBuilder builder, float maxExtraTime)
-	{
-		builder.AddFloat(1, maxExtraTime, 0.0);
-	}
-
-	public static void AddValueRatio(FlatBufferBuilder builder, float valueRatio)
-	{
-		builder.AddFloat(2, valueRatio, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IHitTimeScaleRatio> EndIHitTimeScaleRatio(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHitTimeScaleRatio>(builder.EndTable());
-	}
-
-	public IHitTimeScaleRatioT UnPack()
-	{
-		IHitTimeScaleRatioT hitTimeScaleRatioT = new IHitTimeScaleRatioT();
-		UnPackTo(hitTimeScaleRatioT);
-		return hitTimeScaleRatioT;
-	}
-
-	public void UnPackTo(IHitTimeScaleRatioT _o)
-	{
-		_o.TimeRatio = TimeRatio;
-		_o.MaxExtraTime = MaxExtraTime;
-		_o.ValueRatio = ValueRatio;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IHitTimeScaleRatio> Pack(FlatBufferBuilder builder, IHitTimeScaleRatioT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHitTimeScaleRatio(builder, _o.TimeRatio, _o.MaxExtraTime, _o.ValueRatio, _o.NullMask);
 	}
 }

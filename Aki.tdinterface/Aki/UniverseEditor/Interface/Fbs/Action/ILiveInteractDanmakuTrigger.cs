@@ -21,11 +21,6 @@ public struct ILiveInteractDanmakuTrigger : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveInteractDanmakuTrigger GetRootAsILiveInteractDanmakuTrigger(ByteBuffer _bb)
 	{
 		return GetRootAsILiveInteractDanmakuTrigger(_bb, default);
@@ -47,53 +42,5 @@ public struct ILiveInteractDanmakuTrigger : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveInteractDanmakuTrigger> CreateILiveInteractDanmakuTrigger(FlatBufferBuilder builder, ELiveInteractDanmakuTriggerType Type = ELiveInteractDanmakuTriggerType.SkillGenre)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndILiveInteractDanmakuTrigger(builder);
-	}
-
-	public static void StartILiveInteractDanmakuTrigger(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiveInteractDanmakuTriggerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILiveInteractDanmakuTrigger> EndILiveInteractDanmakuTrigger(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveInteractDanmakuTrigger>(builder.EndTable());
-	}
-
-	public ILiveInteractDanmakuTriggerT UnPack()
-	{
-		ILiveInteractDanmakuTriggerT liveInteractDanmakuTriggerT = new ILiveInteractDanmakuTriggerT();
-		UnPackTo(liveInteractDanmakuTriggerT);
-		return liveInteractDanmakuTriggerT;
-	}
-
-	public void UnPackTo(ILiveInteractDanmakuTriggerT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ILiveInteractDanmakuTrigger> Pack(FlatBufferBuilder builder, ILiveInteractDanmakuTriggerT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveInteractDanmakuTrigger(builder, _o.Type);
 	}
 }

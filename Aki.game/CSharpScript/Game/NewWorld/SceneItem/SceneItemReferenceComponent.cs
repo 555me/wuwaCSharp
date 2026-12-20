@@ -107,6 +107,7 @@ public class SceneItemReferenceComponent : EntityComponent
 		OnRefActorReadyCallbacks.Clear();
 		StateComp = ((EntityComponent)this).Entity.CheckGetComponent<SceneItemStateComponent>();
 		InitStateTagId = StateComp.StateTagId;
+		InitStateActionsDone = false;
 		return true;
 	}
 
@@ -119,7 +120,6 @@ public class SceneItemReferenceComponent : EntityComponent
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		TagComponent = ((EntityComponent)this).Entity.GetComponent<LevelTagComponent>();
 		CreatureDataComp = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
-		InitStateActionsDone = StateComp.StateTagId == InitStateTagId;
 		RegisterControllers();
 		foreach (KeyValuePair<RefCompDefine.ERefCompControllerType, RefCompControllerBase> controller in Controllers)
 		{
@@ -306,7 +306,7 @@ public class SceneItemReferenceComponent : EntityComponent
 				buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer[1] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 				buffer[2] = ("EntityIds", list2);
-				instance.Error((ELogModule)74, (ELogAuthor)73, "[RefComp] InitInfluenceMaterialControllers 配置错误: RefactorActorRef2Entities 中 Actors 列表为空", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)73, "[RefComp] InitInfluenceMaterialControllers 配置错误: RefactorActorRef2Entities 中 Actors 列表为空", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			foreach (IActorRef actor2 in item.Actors)
@@ -321,7 +321,7 @@ public class SceneItemReferenceComponent : EntityComponent
 					buffer2[2] = ("PathName", (actor2 != null) ? actor2.PathName : null);
 					buffer2[3] = ("ActorName", (actor2 != null) ? actor2.ActorName : null);
 					buffer2[4] = ("EntityIds", list2);
-					instance2.Error((ELogModule)74, (ELogAuthor)73, "[RefComp] InitInfluenceMaterialControllers 配置错误: ActorRef 解析 actorKey 失败, PathName/ActorName 配置不合法", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)76, (ELogAuthor)73, "[RefComp] InitInfluenceMaterialControllers 配置错误: ActorRef 解析 actorKey 失败, PathName/ActorName 配置不合法", (ReadOnlySpan<(string, object)>)buffer2);
 					continue;
 				}
 				if (InfluenceMaterialControllers.ContainsKey(actorKeyFromRef))
@@ -332,7 +332,7 @@ public class SceneItemReferenceComponent : EntityComponent
 					buffer3[1] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 					buffer3[2] = ("actorKey", actorKeyFromRef);
 					buffer3[3] = ("EntityIds", list2);
-					instance3.Error((ELogModule)74, (ELogAuthor)73, "[RefComp] InitInfluenceMaterialControllers 配置错误: actorKey 重复配置, 已存在对应控制器", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Error((ELogModule)76, (ELogAuthor)73, "[RefComp] InitInfluenceMaterialControllers 配置错误: actorKey 重复配置, 已存在对应控制器", (ReadOnlySpan<(string, object)>)buffer3);
 					continue;
 				}
 				SceneItemElementalFieldActorController sceneItemElementalFieldActorController = new SceneItemElementalFieldActorController(actorKeyFromRef, list2);
@@ -455,23 +455,11 @@ public class SceneItemReferenceComponent : EntityComponent
 	{
 		if (!InitStateActionsDone)
 		{
-			if (!ExecutingActions)
+			if (ExecutingActions || TryExecuteInitStateActions())
 			{
-				ISceneActorRefGroup val = Config.ActorRefGroups.Find((ISceneActorRefGroup data) =>
-				{
-					int tagIdByName2 = GameplayTagUtils.GetTagIdByName(data.EntityState);
-					return tagIdByName2 != 0 && tagIdByName2 == InitStateTagId;
-				});
-				if (val == null)
-				{
-					InitStateActionsDone = true;
-					return;
-				}
-				EntityContext context = EntityContext.Create(((ObjectBase)((EntityComponent)this).Entity).Id);
-				ExecutingActions = true;
-				LevelGeneralController.Instance.ExecuteActionsNew(val.Actions, context, OnInitStateActionEnd);
+				return;
 			}
-			return;
+			InitStateActionsDone = true;
 		}
 		foreach (ISceneActorRefGroup actorRefGroup in Config.ActorRefGroups)
 		{
@@ -502,13 +490,13 @@ public class SceneItemReferenceComponent : EntityComponent
 				buffer[3] = ("State", actorRefGroup.EntityState);
 				buffer[4] = ("IsPreChange", flag);
 				buffer[5] = ("Actions", actorRefGroup.Actions);
-				instance2.Info((ELogModule)74, (ELogAuthor)40, "[RefComp] [疑难杂症] 执行对应状态的action", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Info((ELogModule)76, (ELogAuthor)40, "[RefComp] [疑难杂症] 执行对应状态的action", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			if (flag)
 			{
 				PreChangeTagQueue.Push(tagIdByName);
 			}
-			EntityContext context2 = EntityContext.Create(((ObjectBase)((EntityComponent)this).Entity).Id);
+			EntityContext context = EntityContext.Create(((ObjectBase)((EntityComponent)this).Entity).Id);
 			if (ExecutingActions)
 			{
 				PendingActions = actorRefGroup.Actions;
@@ -518,9 +506,30 @@ public class SceneItemReferenceComponent : EntityComponent
 			{
 				TagForExecutingActions = tagIdByName;
 				ExecutingActions = true;
-				LevelGeneralController.Instance.ExecuteActionsNew(actorRefGroup.Actions, context2, OnActionEnd);
+				LevelGeneralController.Instance.ExecuteActionsNew(actorRefGroup.Actions, context, OnActionEnd);
 			}
 		}
+	}
+
+	private bool TryExecuteInitStateActions()
+	{
+		if (StateComp.StateTagId == InitStateTagId)
+		{
+			return false;
+		}
+		ISceneActorRefGroup val = Config.ActorRefGroups.Find((ISceneActorRefGroup data) =>
+		{
+			int tagIdByName = GameplayTagUtils.GetTagIdByName(data.EntityState);
+			return tagIdByName != 0 && tagIdByName == InitStateTagId;
+		});
+		if (val == null || val.Actions.Count == 0)
+		{
+			return false;
+		}
+		EntityContext context = EntityContext.Create(((ObjectBase)((EntityComponent)this).Entity).Id);
+		ExecutingActions = true;
+		LevelGeneralController.Instance.ExecuteActionsNew(val.Actions, context, OnInitStateActionEnd);
+		return true;
 	}
 
 	private void OnInitStateActionEnd(ELevelEventState result)
@@ -583,7 +592,7 @@ public class SceneItemReferenceComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer[1] = ("IsReady", AllActorReady);
-			instance2.Info((ELogModule)74, (ELogAuthor)40, "[RefComp] [疑难杂症] 实体状态改变，引用的actor未全部加载，继续等待", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)76, (ELogAuthor)40, "[RefComp] [疑难杂症] 实体状态改变，引用的actor未全部加载，继续等待", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -614,7 +623,7 @@ public class SceneItemReferenceComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 			buffer[1] = ("IsReady", AllActorReady);
-			instance2.Info((ELogModule)74, (ELogAuthor)40, "[RefComp] 实体状态预改变，引用的actor未全部加载，继续等待", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)76, (ELogAuthor)40, "[RefComp] 实体状态预改变，引用的actor未全部加载，继续等待", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -668,7 +677,7 @@ public class SceneItemReferenceComponent : EntityComponent
 				buffer[0] = ("error", ex.Message);
 				buffer[1] = ("PbDataId", CreatureDataComp?.GetPbDataId());
 				buffer[2] = ("actorKey", actorKey);
-				instance.ErrorWithStack((ELogModule)74, (ELogAuthor)73, "[SceneItemReferenceComponent] OnActorAdd 回调异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)76, (ELogAuthor)73, "[SceneItemReferenceComponent] OnActorAdd 回调异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 				throw;
 			}
 		}

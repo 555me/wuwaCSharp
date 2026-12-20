@@ -84,7 +84,7 @@ public class ObjectSystem : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("MaxIndex", 32767);
 				buffer[1] = ("Effects.length", Objects.Count);
-				instance.Error((ELogModule)77, (ELogAuthor)3, "无法分配Object的Id，超出设计最大数量", buffer);
+				instance.Error((ELogModule)79, (ELogAuthor)3, "无法分配Object的Id，超出设计最大数量", buffer);
 				return null;
 			}
 			num = Indexes[Indexes.Count - 1];
@@ -122,7 +122,7 @@ public class ObjectSystem : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("MaxIndex", 32767);
 				buffer[1] = ("Effects.length", Objects.Count);
-				instance.Error((ELogModule)77, (ELogAuthor)3, "无法分配Object的Id，超出设计最大数量", buffer);
+				instance.Error((ELogModule)79, (ELogAuthor)3, "无法分配Object的Id，超出设计最大数量", buffer);
 				return false;
 			}
 			num = Indexes[Indexes.Count - 1];

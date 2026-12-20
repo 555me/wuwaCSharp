@@ -83,7 +83,7 @@ public class MatchThreeSuccessPopView : UiViewBase
 						}
 						goto IL_012f;
 					}
-					Log.Instance.Error((ELogModule)346, (ELogAuthor)118, "[OnBeforeStartAsync] 创建通关奖励格失败：奖励布局或模板为空", new ReadOnlySpan<(string, object)>(("RewardCount", (object)readOnlyList.Count)));
+					Log.Instance.Error((ELogModule)349, (ELogAuthor)118, "[OnBeforeStartAsync] 创建通关奖励格失败：奖励布局或模板为空", new ReadOnlySpan<(string, object)>(("RewardCount", (object)readOnlyList.Count)));
 				}
 				goto end_IL_000e;
 				IL_012f:
@@ -183,7 +183,7 @@ public class MatchThreeSuccessPopView : UiViewBase
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)346, (ELogAuthor)118, "[RetryAsync] 无尽关重新挑战异常", ex, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.ErrorWithStack((ELogModule)349, (ELogAuthor)118, "[RetryAsync] 无尽关重新挑战异常", ex, default(ReadOnlySpan<(string, object)>));
 				}
 				if (!matchThreeSuccessPopView.IsDestroyOrDestroying)
 				{

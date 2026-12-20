@@ -12,12 +12,13 @@ public class RoleSelectionMediumItemGrid : LoopScrollMediumItemGrid<RoleDataBase
 
 	protected override void OnRefresh(RoleDataBase data, bool isSelected, int gridIndex)
 	{
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 		int dataId = data.GetDataId();
 		bool value = SceneTeamModel.Instance.GetTeamItem(dataId, new GetTeamItemOptions
 		{
-			ParamType = ETeamParamType.ConfigId
+			ParamType = ETeamParamType.ConfigId,
+			IncludeMecha = false
 		}) != null;
 		CharacterMediumItemGrid characterMediumItemGrid = new CharacterMediumItemGrid();
 		characterMediumItemGrid.Data = data;

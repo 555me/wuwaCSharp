@@ -253,7 +253,7 @@ public class SolarSchoolScheduleBoard
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("weekday", weekday);
 			buffer[1] = ("slot", slot);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 排期格非法(星期非 1~5 或非白天/放学后列)", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 排期格非法(星期非 1~5 或非白天/放学后列)", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!CanModifySlot(weekday, slot, out var type))
@@ -276,7 +276,7 @@ public class SolarSchoolScheduleBoard
 		firstWeekday = 0;
 		if (specialBehaviorId == 0 || weekdays == null || weekdays.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 置入特批参数非法", new ReadOnlySpan<(string, object)>(("specialBehaviorId", (object)specialBehaviorId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 置入特批参数非法", new ReadOnlySpan<(string, object)>(("specialBehaviorId", (object)specialBehaviorId)));
 			return false;
 		}
 		firstWeekday = int.MaxValue;
@@ -290,7 +290,7 @@ public class SolarSchoolScheduleBoard
 				buffer[0] = ("specialBehaviorId", specialBehaviorId);
 				buffer[1] = ("weekday", num);
 				buffer[2] = ("slot", slot);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 置入特批：格非法", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 置入特批：格非法", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 			if (num < firstWeekday)
@@ -358,7 +358,7 @@ public class SolarSchoolScheduleBoard
 			buffer[1] = ("slot", slot);
 			buffer[2] = ("firstWeekday", firstWeekday);
 			buffer[3] = ("weekdays", string.Join(",", weekdays));
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 置入特批", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 置入特批", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return true;
 	}
@@ -396,7 +396,7 @@ public class SolarSchoolScheduleBoard
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("specialBehaviorId", specialBehaviorId);
 			buffer[1] = ("clearedCells", num);
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 移除特批", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 移除特批", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return true;
 	}
@@ -424,7 +424,7 @@ public class SolarSchoolScheduleBoard
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("clearedSpecials", hashSet.Count);
 		buffer[1] = ("clearedNormal", num);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 重置排期", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 重置排期", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public int ClearNormalFromNow()
@@ -650,7 +650,7 @@ public class SolarSchoolScheduleBoard
 			buffer[0] = ("trimmedCount", num);
 			buffer[1] = ("projectedFatigue", GetProjectedFatigue());
 			buffer[2] = ("maxFatigue", GetMaxFatigue());
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 疲劳超标，裁剪排期", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 疲劳超标，裁剪排期", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return num;
 	}

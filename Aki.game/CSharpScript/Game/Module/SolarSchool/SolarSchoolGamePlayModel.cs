@@ -85,7 +85,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				int? result2 = val.GetResult();
 				if (!result2.HasValue)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 打开 RootView 失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 打开 RootView 失败", default(ReadOnlySpan<(string, object)>));
 					result = null;
 				}
 				else
@@ -618,7 +618,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					{
 						goto IL_00ae;
 					}
-					Log.Instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 打开 RewardTipView 前发现残留实例，先关闭", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 打开 RewardTipView 前发现残留实例，先关闭", default(ReadOnlySpan<(string, object)>));
 					val2 = UiManager.Instance.CloseViewAsync(EUiViewName.SolarSchoolRewardTipView).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -639,7 +639,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				IL_011a:
 				if (!val.GetResult().HasValue)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 打开 RewardTipView 失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 打开 RewardTipView 失败", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_00ae:
@@ -739,7 +739,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("actionId", action.ActionId);
 					buffer[1] = ("type", action.GetType().Name);
-					instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 并行 Action 无可归属的当前 Task，已拒绝执行", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 并行 Action 无可归属的当前 Task，已拒绝执行", (ReadOnlySpan<(string, object)>)buffer);
 					result = false;
 				}
 				goto end_IL_000e;
@@ -782,7 +782,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("actionId", action.ActionId);
 						buffer2[1] = ("type", action.GetType().Name);
-						instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 并行 Action 执行失败，记录后继续原流程", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 并行 Action 执行失败，记录后继续原流程", (ReadOnlySpan<(string, object)>)buffer2);
 						result = false;
 					}
 					else
@@ -985,7 +985,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					}
 					goto IL_00e7;
 				}
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 开启下一周目失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 开启下一周目失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_00e7:
@@ -1005,7 +1005,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					buffer[0] = ("activityId", _003CactivityId_003E5__2);
 					buffer[1] = ("cycleCount", _003CnextCycleCount_003E5__3);
 					buffer[2] = ("inheritItemCount", _003CinheritItems_003E5__5.Count);
-					instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 已进入下一周目", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 已进入下一周目", (ReadOnlySpan<(string, object)>)buffer);
 					result = true;
 				}
 				end_IL_000e:;
@@ -1124,7 +1124,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					ref(string, object) reference2 = ref buffer[2];
 					SolarSchoolSavePreviewPb preview2 = save.Preview;
 					reference2 = ("gameDay", (preview2 != null) ? preview2.GameDay : 0);
-					instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 局内中途换档完成", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 局内中途换档完成", (ReadOnlySpan<(string, object)>)buffer);
 					result = true;
 				}
 				end_IL_000e:;
@@ -1797,7 +1797,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("dayIndex", TimeData.DayIndex);
 			buffer[1] = ("targetDayIndex", targetDayIndex);
-			instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 设置跳转日期失败：目标日必须晚于当前日", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 设置跳转日期失败：目标日必须晚于当前日", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		ESolarSchoolStageStateType currentStateType = GetCurrentStateType();
@@ -1810,7 +1810,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			buffer2[0] = ("targetDayIndex", targetDayIndex);
 			buffer2[1] = ("stateType", currentStateType);
 			buffer2[2] = ("timeSlot", TimeData.CurrentSlot);
-			instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 设置跳转日期失败：只能在普通天夜晚或副本收尾阶段执行", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 设置跳转日期失败：只能在普通天夜晚或副本收尾阶段执行", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		if (PendingSkipTargetDayIndex > 0)
@@ -1819,7 +1819,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("pendingTargetDayIndex", PendingSkipTargetDayIndex);
 			buffer3[1] = ("targetDayIndex", targetDayIndex);
-			instance3.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 设置跳转日期失败：当天已经设置过目标日", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 设置跳转日期失败：当天已经设置过目标日", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		int totalDay = TotalDay;
@@ -1830,7 +1830,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			buffer4[0] = ("dayIndex", TimeData.DayIndex);
 			buffer4[1] = ("targetDayIndex", targetDayIndex);
 			buffer4[2] = ("totalDay", totalDay);
-			instance4.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 设置跳转日期失败：目标日超过总天数", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 设置跳转日期失败：目标日超过总天数", (ReadOnlySpan<(string, object)>)buffer4);
 			return false;
 		}
 		PendingSkipTargetDayIndex = targetDayIndex;
@@ -1838,7 +1838,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 		buffer5[0] = ("dayIndex", TimeData.DayIndex);
 		buffer5[1] = ("targetDayIndex", targetDayIndex);
-		instance5.Info((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 已设置跳转目标日", (ReadOnlySpan<(string, object)>)buffer5);
+		instance5.Info((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 已设置跳转目标日", (ReadOnlySpan<(string, object)>)buffer5);
 		return true;
 	}
 
@@ -2086,7 +2086,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("behaviorId", num3);
 				buffer[1] = ("slotCount", availableSlots.Length);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] Span 自动置入行为的 AvailableTimeSlot 必须且只能配一个时段，已跳过", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] Span 自动置入行为的 AvailableTimeSlot 必须且只能配一个时段，已跳过", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			ESolarSchoolTimeSlot eSolarSchoolTimeSlot = availableSlots[0];
@@ -2148,7 +2148,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					buffer[0] = ("instanceId", instanceId);
 					buffer[1] = ("locationId", current.Id);
 					buffer[2] = ("roleCount", roleIdsArray.Length);
-					instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 副本地点配了多个角色，只取首个", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 副本地点配了多个角色，只取首个", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				MapData.SetLocationRole(current.Id, roleIdsArray[0], isResident: true);
 			}
@@ -2217,7 +2217,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("roleId", current.RoleId);
 				buffer[1] = ("weekday", datOfWeek);
-				instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 角色行程当天列只有 type 没配地点，忽略", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 角色行程当天列只有 type 没配地点，忽略", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			int num = weekdayRule[0];
@@ -2231,7 +2231,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 					buffer3[0] = ("roleId", current.RoleId);
 					buffer3[1] = ("weekday", datOfWeek);
-					instance3.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 固定角色一天配了多个地点，取首个", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 固定角色一天配了多个地点，取首个", (ReadOnlySpan<(string, object)>)buffer3);
 				}
 				int num2 = weekdayRule[1];
 				if (residentPlan.TryGetValue(num2, out var value2))
@@ -2241,7 +2241,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					buffer4[0] = ("locationId", num2);
 					buffer4[1] = ("keepRole", value2);
 					buffer4[2] = ("dropRole", current.RoleId);
-					instance4.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 同地点同日配了多个固定角色，取首行", (ReadOnlySpan<(string, object)>)buffer4);
+					instance4.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 同地点同日配了多个固定角色，取首行", (ReadOnlySpan<(string, object)>)buffer4);
 				}
 				else
 				{
@@ -2269,7 +2269,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				buffer2[0] = ("roleId", current.RoleId);
 				buffer2[1] = ("weekday", datOfWeek);
 				buffer2[2] = ("type", num);
-				instance2.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 角色行程当天列 type 非法", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 角色行程当天列 type 非法", (ReadOnlySpan<(string, object)>)buffer2);
 				break;
 			}
 			}
@@ -2327,7 +2327,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("dayIndex", TimeData.DayIndex);
 		buffer[1] = ("totalDay", TotalDay);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 已定格结局快照", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 已定格结局快照", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public int GetConditionAttr(ESolarSchoolSecondAttr attr)
@@ -2409,7 +2409,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			int totalDay = TotalDay;
 			if (totalDay <= 0)
 			{
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 进入结局日失败：总天数读取失败，检查 SolarSchoolParam 的 TotalDays 配置", new ReadOnlySpan<(string, object)>(("activityId", (object)ActivityId)));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 进入结局日失败：总天数读取失败，检查 SolarSchoolParam 的 TotalDays 配置", new ReadOnlySpan<(string, object)>(("activityId", (object)ActivityId)));
 				return;
 			}
 			TimeData.SetEndingDayIndex(totalDay + 1);
@@ -2435,7 +2435,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 	{
 		if (((save != null) ? save.Game : null) == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] " + operation + "失败：存档为空", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] " + operation + "失败：存档为空", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return false;
 		}
 		if (save.ActivityId != activityId)
@@ -2445,7 +2445,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("activityId", activityId);
 			buffer[1] = ("saveActivityId", save.ActivityId);
-			instance.Error((ELogModule)352, (ELogAuthor)59, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)59, text, (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;
@@ -2457,7 +2457,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		{
 			GameSettingsDeviceRender.Instance.TemporarySetIntCVar("fx.NiagaraAllowComputeShaders", 0);
 			GameplayNiagaraComputeShadersOverridden = true;
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)84, "[SolarSchool][NiagaraWorkaround] 活动内禁用 Niagara ComputeShaders", new ReadOnlySpan<(string, object)>(("value", (object)UKismetSystemLibrary.GetConsoleVariableIntValue("fx.NiagaraAllowComputeShaders"))));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)84, "[SolarSchool][NiagaraWorkaround] 活动内禁用 Niagara ComputeShaders", new ReadOnlySpan<(string, object)>(("value", (object)UKismetSystemLibrary.GetConsoleVariableIntValue("fx.NiagaraAllowComputeShaders"))));
 		}
 	}
 
@@ -2467,7 +2467,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		{
 			GameSettingsDeviceRender.Instance.TemporaryResetIntCVar("fx.NiagaraAllowComputeShaders");
 			GameplayNiagaraComputeShadersOverridden = false;
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)84, "[SolarSchool][NiagaraWorkaround] 恢复 Niagara ComputeShaders 原值", new ReadOnlySpan<(string, object)>(("value", (object)UKismetSystemLibrary.GetConsoleVariableIntValue("fx.NiagaraAllowComputeShaders"))));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)84, "[SolarSchool][NiagaraWorkaround] 恢复 Niagara ComputeShaders 原值", new ReadOnlySpan<(string, object)>(("value", (object)UKismetSystemLibrary.GetConsoleVariableIntValue("fx.NiagaraAllowComputeShaders"))));
 		}
 	}
 
@@ -2481,7 +2481,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 	{
 		if (InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "SolarSchool 进入游戏失败：游戏已经开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "SolarSchool 进入游戏失败：游戏已经开始", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SolarSchoolController.Instance.ResetBatchSync();
@@ -2832,7 +2832,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		RestoreGameplayNiagaraComputeShaders();
 		if (!InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "SolarSchool 结束游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "SolarSchool 结束游戏失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EventSystem.Instance.Remove(EEventName.ClearSceneBegin, (Action)OnClearSceneBegin);
@@ -2866,7 +2866,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("reason", reason);
 			buffer[1] = ("state", GetCurrentStateType());
-			instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 强制退出局内", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 强制退出局内", (ReadOnlySpan<(string, object)>)buffer);
 			IsForceExiting = true;
 			AbortCurrentStateTask();
 			ChangeState(ESolarSchoolStageStateType.GameExit);
@@ -3004,7 +3004,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 	{
 		if (LastResetMondayDayIndex == mondayDayIndex)
 		{
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 本周已Reset过，跳过周一Reset", new ReadOnlySpan<(string, object)>(("mondayDayIndex", (object)mondayDayIndex)));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 本周已Reset过，跳过周一Reset", new ReadOnlySpan<(string, object)>(("mondayDayIndex", (object)mondayDayIndex)));
 			return false;
 		}
 		LastResetMondayDayIndex = mondayDayIndex;
@@ -3017,28 +3017,29 @@ public class SolarSchoolGamePlayModel : ModelBase
 			ShopData.Refresh(ActivityId, TimeData.GetWeek(mondayDayIndex));
 		}
 		SettleWeeklyBuffRewards(mondayDayIndex);
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 周一排期视图重排（已预填低级课）", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 周一排期视图重排（已预填低级课）", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
 	private void SettleWeeklyBuffRewards(int mondayDayIndex)
 	{
-		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 		if (PlayerData.IsWeeklyRewardSettled(mondayDayIndex))
 		{
 			return;
 		}
-		foreach (int activeBuffId in PlayerData.GetActiveBuffIds())
+		int[] activeBuffIds = PlayerData.GetActiveBuffIds();
+		foreach (int num in activeBuffIds)
 		{
-			Nullable buff = SolarSchoolConfig.Instance.GetBuff(activeBuffId);
+			Nullable buff = SolarSchoolConfig.Instance.GetBuff(num);
 			if (!buff.HasValue)
 			{
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("dayIndex", mondayDayIndex);
-				buffer[1] = ("buffId", activeBuffId);
-				instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 周 Buff 奖励结算时找不到 Buff 配置", (ReadOnlySpan<(string, object)>)buffer);
+				buffer[1] = ("buffId", num);
+				instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 周 Buff 奖励结算时找不到 Buff 配置", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			SolarSchoolBuff value = buff.Value;
@@ -3051,20 +3052,20 @@ public class SolarSchoolGamePlayModel : ModelBase
 					Log instance2 = Log.Instance;
 					_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
 					buffer2[0] = ("dayIndex", mondayDayIndex);
-					buffer2[1] = ("buffId", activeBuffId);
+					buffer2[1] = ("buffId", num);
 					buffer2[2] = ("weeklyRewardId", weeklyRewardId);
 					buffer2[3] = ("error", "WeeklyRewardId 必须大于等于 0");
-					instance2.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 周 Buff 奖励组配置非法", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 周 Buff 奖励组配置非法", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				else if (!SolarSchoolRewardCenter.Instance.TryGiveWeeklyReward(weeklyRewardId, out error))
 				{
 					Log instance3 = Log.Instance;
 					_003C_003Ey__InlineArray4<(string, object)> buffer3 = default;
 					buffer3[0] = ("dayIndex", mondayDayIndex);
-					buffer3[1] = ("buffId", activeBuffId);
+					buffer3[1] = ("buffId", num);
 					buffer3[2] = ("weeklyRewardId", weeklyRewardId);
 					buffer3[3] = ("error", error);
-					instance3.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 周 Buff 奖励发放失败", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 周 Buff 奖励发放失败", (ReadOnlySpan<(string, object)>)buffer3);
 				}
 			}
 		}
@@ -3099,7 +3100,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		if (!CheckingBehaviorUnlockIds.Add(behaviorId))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为解锁条件存在循环依赖", new ReadOnlySpan<(string, object)>(("behaviorId", (object)behaviorId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为解锁条件存在循环依赖", new ReadOnlySpan<(string, object)>(("behaviorId", (object)behaviorId)));
 			return false;
 		}
 		try
@@ -3212,7 +3213,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			{
 				if (!SolarSchoolUtils.CanPlaceInSlot(current, ESolarSchoolTimeSlot.Day) && !SolarSchoolUtils.CanPlaceInSlot(current, ESolarSchoolTimeSlot.Dusk))
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 可排期行为的 AvailableTimeSlot 必须包含白天或放学后，已跳过", new ReadOnlySpan<(string, object)>(("behaviorId", (object)current.BehaviorId)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 可排期行为的 AvailableTimeSlot 必须包含白天或放学后，已跳过", new ReadOnlySpan<(string, object)>(("behaviorId", (object)current.BehaviorId)));
 				}
 				else if (hashSet.Add(current.BehaviorId))
 				{
@@ -3227,7 +3228,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 	public void SaveScheduleTempData(SolarSchoolScheduleBoard tempData)
 	{
 		ScheduleData.ApplyDraft(tempData);
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 保存排期草稿", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 保存排期草稿", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public bool IsCurrentStageState(object state)
@@ -3244,7 +3245,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		SolarSchoolInProgressStateBase currentInProgressState = CurrentInProgressState;
 		if (currentInProgressState == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前状态不支持【外出】", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前状态不支持【外出】", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!ShouldRemindSchedule() || !TryShowNoScheduleConfirm(currentInProgressState.OnClickGoOut))
 		{
@@ -3290,7 +3291,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			NoScheduleTipMondayDayIndex = TimeData.CurrentMondayDayIndex;
 			return true;
 		}
-		Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 未排程外出确认框弹出失败，直接外出，检查 ConfirmBox 配表", new ReadOnlySpan<(string, object)>(("configId", (object)596)));
+		Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 未排程外出确认框弹出失败，直接外出，检查 ConfirmBox 配表", new ReadOnlySpan<(string, object)>(("configId", (object)596)));
 		return false;
 	}
 
@@ -3299,7 +3300,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		SolarSchoolInProgressStateBase currentInProgressState = CurrentInProgressState;
 		if (currentInProgressState == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前状态不支持点地图地点", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前状态不支持点地图地点", new ReadOnlySpan<(string, object)>(("locationId", (object)locationId)));
 		}
 		else
 		{
@@ -3316,7 +3317,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("locationId", locationId);
 			buffer[1] = ("optionId", optionId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前状态不支持选地点选项", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前状态不支持选地点选项", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -3333,7 +3334,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("optionId", optionId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前状态不支持选角色选项", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前状态不支持选角色选项", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -3346,7 +3347,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		SolarSchoolInProgressStateBase currentInProgressState = CurrentInProgressState;
 		if (currentInProgressState == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 当前状态不支持选行为", new ReadOnlySpan<(string, object)>(("behaviorId", (object)behaviorId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 当前状态不支持选行为", new ReadOnlySpan<(string, object)>(("behaviorId", (object)behaviorId)));
 		}
 		else
 		{
@@ -3427,7 +3428,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 	{
 		if (!(StageFsm?.GetCurrentState() is SolarSchoolExamInProgressState solarSchoolExamInProgressState))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 当前不在考试副本，加分丢弃", new ReadOnlySpan<(string, object)>(("value", (object)value)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 当前不在考试副本，加分丢弃", new ReadOnlySpan<(string, object)>(("value", (object)value)));
 		}
 		else
 		{
@@ -3475,12 +3476,12 @@ public class SolarSchoolGamePlayModel : ModelBase
 			buffer[0] = ("optionId", optionId);
 			buffer[1] = ("ownerDesc", ownerDesc);
 			buffer[2] = ("ownerId", ownerId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 选项不在该选项组内", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 选项不在该选项组内", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!flag)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 选项当前置灰不可点", new ReadOnlySpan<(string, object)>(("optionId", (object)optionId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 选项当前置灰不可点", new ReadOnlySpan<(string, object)>(("optionId", (object)optionId)));
 			return false;
 		}
 		val2 = val.Value;
@@ -3493,7 +3494,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			ref(string, object) reference = ref buffer2[1];
 			val2 = val.Value;
 			reference = ("actionId", val2.ActionId);
-			instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 选项 ActionId 无法造 action", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 选项 ActionId 无法造 action", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		return true;
@@ -3520,7 +3521,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		{
 			return result;
 		}
-		Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] CreateAction 造出的不是 SolarSchoolActionBase(ActionType 非索拉 action?)", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
+		Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] CreateAction 造出的不是 SolarSchoolActionBase(ActionType 非索拉 action?)", new ReadOnlySpan<(string, object)>(("actionId", (object)actionId)));
 		return null;
 	}
 
@@ -3530,7 +3531,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		{
 			return result;
 		}
-		Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] CreateAction 造出的不是 SolarSchoolActionBase(ActionType 非索拉 action?)", new ReadOnlySpan<(string, object)>(("actionType", (object)type)));
+		Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] CreateAction 造出的不是 SolarSchoolActionBase(ActionType 非索拉 action?)", new ReadOnlySpan<(string, object)>(("actionType", (object)type)));
 		return null;
 	}
 
@@ -3550,7 +3551,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		SolarSchoolActionBase solarSchoolActionBase = CreateBehaviorAction(behaviorId);
 		if (solarSchoolActionBase == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为造 action 失败", new ReadOnlySpan<(string, object)>(("behaviorId", (object)behaviorId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为造 action 失败", new ReadOnlySpan<(string, object)>(("behaviorId", (object)behaviorId)));
 			return list;
 		}
 		Nullable currentLevelRow = PlayerData.GetCurrentLevelRow(behaviorId);
@@ -3664,7 +3665,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				buffer[3] = ("rewardGroupId", num);
 				buffer[4] = ("rewardBonus", num2);
 				buffer[5] = ("error", error);
-				instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 行为成功/失败奖励发放失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 行为成功/失败奖励发放失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray6<(string, object)> buffer2 = default;
@@ -3674,7 +3675,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			buffer2[3] = ("completedCount", PlayerData.GetCompletedCount(behaviorId));
 			buffer2[4] = ("rewardId", num);
 			buffer2[5] = ("rewardBonus", num2);
-			instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为结算", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为结算", (ReadOnlySpan<(string, object)>)buffer2);
 			if (flag && SolarSchoolSpecialBehaviorCenter.Instance.TryMarkFinished(behaviorId))
 			{
 				InjectSpecialFinishSequence(behaviorId, value);
@@ -3711,7 +3712,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("behaviorId", behaviorId);
 				buffer[1] = ("actionType", item.GetType().Name);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批完成表现注入失败：当前无可注入 Task", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批完成表现注入失败：当前无可注入 Task", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 		}
@@ -3721,7 +3722,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		buffer2[1] = ("finishAction", behavior.FinishAction);
 		buffer2[2] = ("rewardFinish", behavior.RewardFinish);
 		buffer2[3] = ("actionCount", list.Count);
-		instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批完成表现已注入", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批完成表现已注入", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	private float CalcSuccessRate(SolarSchoolBehavior behavior)
@@ -3749,7 +3750,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				buffer[3] = ("lower", array[i]);
 				buffer[4] = ("upper", array2[i]);
 				buffer[5] = ("weight", array5[i]);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为成功率配表错误：AttrUpper<=AttrLower，该维已置为不参与检定", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为成功率配表错误：AttrUpper<=AttrLower，该维已置为不参与检定", (ReadOnlySpan<(string, object)>)buffer);
 				array5[i] = 0f;
 			}
 		}
@@ -3992,7 +3993,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
 		if (!CanUseItem(itemId))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 道具不可使用", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 道具不可使用", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			return false;
 		}
 		SolarSchoolItem value = SolarSchoolConfig.Instance.GetItem(itemId).Value;
@@ -4015,7 +4016,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 				}
 			}
 		}
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 使用道具", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 使用道具", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 		return true;
 	}
 
@@ -4057,7 +4058,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		}
 		if (itemCount == 0 && num > 0 && value.ItemType == 2)
 		{
-			Log.Instance.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 首次获得特殊道具，结算永久加成", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 首次获得特殊道具，结算永久加成", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			ApplySpecialItemBonus(value);
 		}
 		return num;
@@ -4120,7 +4121,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("buffId", buffId);
 			buffer[1] = ("error", error);
-			instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] Buff 挂载失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] Buff 挂载失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		bool isNew;
@@ -4246,7 +4247,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("type", type);
 			buffer[1] = ("value", value);
-			instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 加成类型未定义，已忽略", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 加成类型未定义，已忽略", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -4280,7 +4281,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		{
 			return false;
 		}
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 角色解锁", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 角色解锁", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 		return true;
 	}
 
@@ -4299,7 +4300,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("roleId", roleId);
 		buffer[1] = ("favorLevel", FriendData.GetFavorLevel(roleId));
-		instance.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 好感等级提升", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 好感等级提升", (ReadOnlySpan<(string, object)>)buffer);
 		AutoLevelUpFavor(roleId);
 		int favorLevel2 = FriendData.GetFavorLevel(roleId);
 		LogReporter.ReportFavorLevelUp(roleId, favorLevel2);
@@ -4318,7 +4319,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("favorLevel", FriendData.GetFavorLevel(roleId));
-			instance.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 好感等级提升（无条件自动升级）", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 好感等级提升（无条件自动升级）", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return result;
 	}
@@ -4342,7 +4343,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 					buffer[1] = ("favorLevel", i);
 					buffer[2] = ("rewardGroupId", unlockRewardId);
 					buffer[3] = ("error", error);
-					instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 好感等级解锁奖励发放失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 好感等级解锁奖励发放失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -4398,23 +4399,23 @@ public class SolarSchoolGamePlayModel : ModelBase
 
 	public List<SolarSchoolBehaviorSkill> GetBehaviorSkills(int behaviorId)
 	{
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0125: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
 		List<SolarSchoolBehaviorSkill> list = new List<SolarSchoolBehaviorSkill>();
 		if (!IsInGamePlay || behaviorId <= 0)
 		{
 			return list;
 		}
-		IReadOnlyList<int> activeBuffIds = PlayerData.GetActiveBuffIds();
-		if (activeBuffIds.Count == 0)
+		int[] activeBuffIds = PlayerData.GetActiveBuffIds();
+		if (activeBuffIds.Length == 0)
 		{
 			return list;
 		}
@@ -4540,12 +4541,12 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("itemId", itemId);
 			buffer[1] = ("itemType", value.ItemType);
-			instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 送礼失败：道具不是礼物", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 送礼失败：道具不是礼物", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		if (InventoryData.GetItemCount(itemId) <= 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 送礼失败：背包里没有该礼物", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 送礼失败：背包里没有该礼物", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			return 0;
 		}
 		if (!SolarSchoolConfig.Instance.GetRole(roleId).HasValue)
@@ -4554,7 +4555,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		}
 		if (!FriendData.IsRoleUnlocked(roleId))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 送礼失败：角色未解锁", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 送礼失败：角色未解锁", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return 0;
 		}
 		if (FriendData.IsFavorFrozen(roleId))
@@ -4564,7 +4565,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			buffer2[0] = ("roleId", roleId);
 			buffer2[1] = ("favorLevel", FriendData.GetFavorLevel(roleId));
 			buffer2[2] = ("preUnlockConditionId", FriendData.GetNextLevelPreUnlockConditionId(roleId));
-			instance2.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 送礼失败：好感被前置条件冻结", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 送礼失败：好感被前置条件冻结", (ReadOnlySpan<(string, object)>)buffer2);
 			return 0;
 		}
 		int currentLevelFavorCap = FriendData.GetCurrentLevelFavorCap(roleId);
@@ -4576,7 +4577,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			buffer3[1] = ("favorLevel", FriendData.GetFavorLevel(roleId));
 			buffer3[2] = ("cap", currentLevelFavorCap);
 			buffer3[3] = ("pendingLevelUp", IsFavorLevelUpPending(roleId));
-			instance3.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 送礼失败：好感已到本级上限", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 送礼失败：好感已到本级上限", (ReadOnlySpan<(string, object)>)buffer3);
 			return 0;
 		}
 		int giftFavorValue = GetGiftFavorValue(value, roleId);
@@ -4586,7 +4587,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 			buffer4[0] = ("itemId", itemId);
 			buffer4[1] = ("roleId", roleId);
-			instance4.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 送礼失败：该道具对该角色没有好感值", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 送礼失败：该道具对该角色没有好感值", (ReadOnlySpan<(string, object)>)buffer4);
 			return 0;
 		}
 		int favor = FriendData.GetFavor(roleId);
@@ -4604,7 +4605,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		buffer5[4] = ("granted", num);
 		buffer5[5] = ("favorLevel", FriendData.GetFavorLevel(roleId));
 		buffer5[6] = ("after", FriendData.GetFavor(roleId));
-		instance5.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 送礼完成", (ReadOnlySpan<(string, object)>)buffer5);
+		instance5.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 送礼完成", (ReadOnlySpan<(string, object)>)buffer5);
 		return num;
 	}
 
@@ -4843,7 +4844,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		SolarSchoolRootView obj = UiManager.Instance.GetView(RootViewId) as SolarSchoolRootView;
 		if (obj == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] RootView 取不到，导航失败", new ReadOnlySpan<(string, object)>(("rootViewId", (object)RootViewId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] RootView 取不到，导航失败", new ReadOnlySpan<(string, object)>(("rootViewId", (object)RootViewId)));
 		}
 		return obj;
 	}
@@ -5155,7 +5156,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("recordType", recordType);
 		buffer[1] = ("recordId", recordId);
-		instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 操作本地记录失败：记录键非法", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 操作本地记录失败：记录键非法", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 
@@ -5212,16 +5213,17 @@ public class SolarSchoolGamePlayModel : ModelBase
 	private void RebuildActiveBuffDerivedEffects(bool silentAttributeChanges)
 	{
 		Dictionary<(int, int), int> effectValues = new Dictionary<(int, int), int>();
-		foreach (int activeBuffId in PlayerData.GetActiveBuffIds())
+		int[] activeBuffIds = PlayerData.GetActiveBuffIds();
+		foreach (int num in activeBuffIds)
 		{
-			if (!TryPrepareBuff(activeBuffId, out SolarSchoolBuff _, out List<BuffEffectInfo> effects, out string error))
+			if (!TryPrepareBuff(num, out SolarSchoolBuff _, out List<BuffEffectInfo> effects, out string error))
 			{
-				PlayerData.RemoveBuff(activeBuffId);
+				PlayerData.RemoveBuff(num);
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-				buffer[0] = ("buffId", activeBuffId);
+				buffer[0] = ("buffId", num);
 				buffer[1] = ("error", error);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 活动 Buff 配置失效，已从运行态移除", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 活动 Buff 配置失效，已从运行态移除", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			foreach (BuffEffectInfo item in effects)
@@ -5313,7 +5315,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
 		if (!InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 定格存档快照失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 定格存档快照失败：游戏未开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CurWeekSnapshot = BuildSavePb();
@@ -5323,7 +5325,7 @@ public class SolarSchoolGamePlayModel : ModelBase
 		buffer[0] = ("dayIndex", TimeData.DayIndex);
 		buffer[1] = ("cycleCount", CycleCount);
 		buffer[2] = ("reason", reason);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 已定格本周存档快照", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 已定格本周存档快照", (ReadOnlySpan<(string, object)>)buffer);
 		if (uploadAutoSave)
 		{
 			if ((int)reason == 2)

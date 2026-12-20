@@ -28,12 +28,12 @@ public class PerceptionRange
 		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
 		if (RangeToken != 0)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "重复初始化静态感知范围", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "重复初始化静态感知范围", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!needRecord && onEnter == null && onLeave == null)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化的静态感知范围没有意义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化的静态感知范围没有意义", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (needRecord)
@@ -50,7 +50,7 @@ public class PerceptionRange
 		RangeToken = FKuroPerceptionCSharpInterface.AddStaticPerceptionRange(center.ToUeVector(false), range, group, GCHandle.ToIntPtr(PerceptionRangeGCHandle), EnterCondition != null, OnEnter != null, OnLeave != null);
 		if (RangeToken == 0)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化静态感知范围失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化静态感知范围失败", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -58,22 +58,22 @@ public class PerceptionRange
 	{
 		if (!entityToken.HasValue)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化动态感知范围绑定的实体Token非法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化动态感知范围绑定的实体Token非法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (range <= 0f)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化动态感知范围时，感知范围大小非法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化动态感知范围时，感知范围大小非法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (RangeToken != 0)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "重复初始化动态感知范围", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "重复初始化动态感知范围", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!needRecord && onEnter == null && onLeave == null)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化的动态感知范围没有意义", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化的动态感知范围没有意义", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GetLocationProxy = getLocationProxy;
@@ -87,7 +87,7 @@ public class PerceptionRange
 		RangeToken = FKuroPerceptionCSharpInterface.AddDynamicPerceptionRange(entityToken.Value, range, group, GCHandle.ToIntPtr(PerceptionRangeGCHandle), bGetLocationProxy: true, EnterCondition != null, OnEnter != null, OnLeave != null);
 		if (RangeToken == 0)
 		{
-			Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "初始化动态感知范围失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "初始化动态感知范围失败", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -116,7 +116,7 @@ public class PerceptionRange
 		{
 			if (range <= 0f)
 			{
-				Log.Instance.Error((ELogModule)232, (ELogAuthor)37, "更新动态感知范围大小时，感知范围大小非法", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)235, (ELogAuthor)37, "更新动态感知范围大小时，感知范围大小非法", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

@@ -13,6 +13,8 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 
 	public ITimerUiConfig? TimerUiConfig;
 
+	public int? TimerTotalSeconds;
+
 	public bool? CanGiveUp;
 
 	private bool? SneakState;
@@ -24,6 +26,8 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 	private Nullable TransitionType;
 
 	public string? GiveUpText;
+
+	public string? GiveUpConfirmText;
 
 	private List<int> EntitiesMonitorStalkAlert = new List<int>();
 
@@ -115,38 +119,50 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 		}
 		TimerUiConfig = (ITimerUiConfig?)timerUiConfig;
 		IQuestFailedCondition failedCondition4 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
-		IRangeLimitingCondition val = ((failedCondition4 != null) ? failedCondition4.RangeLimiting : null);
+		int? timerTotalSeconds;
+		if (failedCondition4 == null)
+		{
+			timerTotalSeconds = null;
+		}
+		else
+		{
+			ITimerConfig timer2 = failedCondition4.Timer;
+			timerTotalSeconds = ((timer2 != null) ? timer2.Time : ((int?)null));
+		}
+		TimerTotalSeconds = timerTotalSeconds;
+		IQuestFailedCondition failedCondition5 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
+		IRangeLimitingCondition val = ((failedCondition5 != null) ? failedCondition5.RangeLimiting : null);
 		if (val != null)
 		{
 			RangeFailedParameterContext = new RangeFailedParameterContext(val);
 		}
-		IQuestFailedCondition failedCondition5 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
+		IQuestFailedCondition failedCondition6 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
 		bool? flag;
-		if (failedCondition5 == null)
+		if (failedCondition6 == null)
 		{
 			flag = null;
 		}
 		else
 		{
-			IRangeLimitingCondition rangeLimiting = failedCondition5.RangeLimiting;
+			IRangeLimitingCondition rangeLimiting = failedCondition6.RangeLimiting;
 			flag = ((rangeLimiting != null) ? rangeLimiting.RequiresSecondConfirmation : ((bool?)null));
 		}
 		bool? flag2 = flag;
 		NeedRequiresSecondConfirmation = flag2 == true;
-		IQuestFailedCondition failedCondition6 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
-		if (((failedCondition6 != null) ? failedCondition6.SneakPlayCondition : null) != null)
+		IQuestFailedCondition failedCondition7 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
+		if (((failedCondition7 != null) ? failedCondition7.SneakPlayCondition : null) != null)
 		{
 			AddSneakEvent();
 		}
-		IQuestFailedCondition failedCondition7 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
+		IQuestFailedCondition failedCondition8 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
 		object obj;
-		if (failedCondition7 == null)
+		if (failedCondition8 == null)
 		{
 			obj = null;
 		}
 		else
 		{
-			IQuestFailedConditionEntityAlert entityAlert = failedCondition7.EntityAlert;
+			IQuestFailedConditionEntityAlert entityAlert = failedCondition8.EntityAlert;
 			obj = ((entityAlert != null) ? entityAlert.EntityIds : null);
 		}
 		if (obj != null && ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition.EntityAlert.EntityIds.Count > 0)
@@ -154,15 +170,39 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 			EntitiesMonitorStalkAlert = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition.EntityAlert.EntityIds;
 			AddStalkEvent();
 		}
-		IQuestFailedCondition failedCondition8 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
-		CanGiveUp = ((failedCondition8 != null) ? failedCondition8.CanGiveUp : ((bool?)null));
 		IQuestFailedCondition failedCondition9 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
-		GiveUpText = ((failedCondition9 != null) ? failedCondition9.TidGiveUpText : null);
+		CanGiveUp = ((failedCondition9 != null) ? failedCondition9.CanGiveUp : ((bool?)null));
+		IQuestFailedCondition failedCondition10 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
+		GiveUpText = ((failedCondition10 != null) ? failedCondition10.TidGiveUpText : null);
+		IQuestFailedCondition failedCondition11 = ((IQuestFailedBtNode)((config is IQuestFailedBtNode) ? config : null)).FailedCondition;
+		GiveUpConfirmText = ((failedCondition11 != null) ? failedCondition11.TidGiveUpConfirmText : null);
+		if (CanGiveUp == true)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray6<(string, object)> buffer = default;
+			buffer[0] = ("TreeConfigId", TreeConfigId);
+			buffer[1] = ("TreeIncId", TreeIncId);
+			buffer[2] = ("NodeId", NodeId);
+			buffer[3] = ("GiveUpTextKey", GiveUpText);
+			buffer[4] = ("ConfirmTextKey", GiveUpConfirmText);
+			buffer[5] = ("UseDbConfig", true);
+			instance.Info((ELogModule)157, (ELogAuthor)96, "[GiveUpConfirm] 创建允许放弃的失败节点", (ReadOnlySpan<(string, object)>)buffer);
+		}
 		return true;
 	}
 
 	protected override void OnNodeActive()
 	{
+		if (CanGiveUp == true)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("TreeConfigId", TreeConfigId);
+			buffer[1] = ("TreeIncId", TreeIncId);
+			buffer[2] = ("NodeId", NodeId);
+			buffer[3] = ("ConfirmTextKey", GiveUpConfirmText);
+			instance.Info((ELogModule)157, (ELogAuthor)96, "[GiveUpConfirm] 激活允许放弃的失败节点", (ReadOnlySpan<(string, object)>)buffer);
+		}
 		if (RangeFailedParameterContext != null)
 		{
 			RangeFailedEffectChain.Handle(RangeFailedParameterContext);
@@ -196,7 +236,7 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 		EventSystem.Instance.Add(EEventName.OnBattleStateChanged, (Delegate)new Action<bool>(OnBattleStateChanged));
 		AddOrRemoveSneakBuff(isAdd: true);
 		RegisterSneakyNotify = true;
-		Net.Instance.Register((ENotifyMessageId)20617, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)20995, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -214,7 +254,7 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 		SneakTimeRequest val = SneakTimeRequest.Create();
 		val.TreeOwnerId = behaviorTreeOwnerId.Value;
 		val.TreeIncId = MathUtils.Instance.BigIntToLong(TreeIncId);
-		Net.Instance.Call((ERequestMessageId)27089, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27422, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -223,7 +263,7 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 			SneakTimeResponse val2 = (SneakTimeResponse)msg;
 			if ((int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 16525);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 25213);
 			}
 		}), 0);
 	}
@@ -237,7 +277,7 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 		}
 		if (RegisterSneakyNotify)
 		{
-			Net.Instance.UnRegister((ENotifyMessageId)20617);
+			Net.Instance.UnRegister((ENotifyMessageId)20995);
 			RegisterSneakyNotify = false;
 		}
 	}
@@ -261,7 +301,7 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 		val.TreeIncId = MathUtils.Instance.BigIntToLong(TreeIncId);
 		val.NodeId = NodeId;
 		val.IsStart = isInBattleState;
-		Net.Instance.Call((ERequestMessageId)15909, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27744, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -272,7 +312,7 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 			int num = (int)val2.ErrorId;
 			if (num != 0 && num != 600067 && num != 1000054)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 27480);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 15149);
 			}
 		}), 0);
 	}
@@ -322,7 +362,7 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 		val.TreeOwnerId = behaviorTreeOwnerId.Value;
 		val.TreeIncId = MathUtils.Instance.BigIntToLong(TreeIncId);
 		val.NodeId = NodeId;
-		Net.Instance.Call((ERequestMessageId)29936, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18693, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -331,7 +371,7 @@ public class QuestFailedBehaviorNode(int NodeId) : BehaviorNodeBase(NodeId), ISt
 			NpcTraceFailedResponse val2 = (NpcTraceFailedResponse)msg;
 			if ((int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 19981);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 26415);
 			}
 		}), 0);
 	}

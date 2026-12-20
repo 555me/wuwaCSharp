@@ -21,11 +21,6 @@ public struct IP4SyncData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IP4SyncData GetRootAsIP4SyncData(ByteBuffer _bb)
 	{
 		return GetRootAsIP4SyncData(_bb, default);
@@ -47,53 +42,5 @@ public struct IP4SyncData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IP4SyncData> CreateIP4SyncData(FlatBufferBuilder builder, EP4SyncMethodType Type = EP4SyncMethodType.EditorSavior)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIP4SyncData(builder);
-	}
-
-	public static void StartIP4SyncData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EP4SyncMethodType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IP4SyncData> EndIP4SyncData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IP4SyncData>(builder.EndTable());
-	}
-
-	public IP4SyncDataT UnPack()
-	{
-		IP4SyncDataT iP4SyncDataT = new IP4SyncDataT();
-		UnPackTo(iP4SyncDataT);
-		return iP4SyncDataT;
-	}
-
-	public void UnPackTo(IP4SyncDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IP4SyncData> Pack(FlatBufferBuilder builder, IP4SyncDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIP4SyncData(builder, _o.Type);
 	}
 }

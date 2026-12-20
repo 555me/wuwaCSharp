@@ -13,22 +13,46 @@ public class UpdateReportEvent : IDiffUpdateReportEvent
 
 	public void Start(CSharpScript.Launcher.Define.HotPatchLog log, string? suffixTag = null)
 	{
-		string s_step_id = ((suffixTag != null) ? $"{EventPrefix}-{suffixTag}_{log.s_step_id}_start" : (EventPrefix + "_" + log.s_step_id + "_start"));
-		log.s_step_id = s_step_id;
-		HotPatchLogReport.Instance.Report(log);
+		string s_step_id = log.s_step_id;
+		string s_step_id2 = ((suffixTag != null) ? $"{EventPrefix}-{suffixTag}_{s_step_id}_start" : (EventPrefix + "_" + s_step_id + "_start"));
+		try
+		{
+			log.s_step_id = s_step_id2;
+			HotPatchLogReport.Instance.Report(log);
+		}
+		finally
+		{
+			log.s_step_id = s_step_id;
+		}
 	}
 
 	public void End(CSharpScript.Launcher.Define.HotPatchLog log, string? suffixTag = null)
 	{
-		string s_step_id = ((suffixTag != null) ? $"{EventPrefix}-{suffixTag}_{log.s_step_id}_end" : (EventPrefix + "_" + log.s_step_id + "_end"));
-		log.s_step_id = s_step_id;
-		HotPatchLogReport.Instance.Report(log);
+		string s_step_id = log.s_step_id;
+		string s_step_id2 = ((suffixTag != null) ? $"{EventPrefix}-{suffixTag}_{s_step_id}_end" : (EventPrefix + "_" + s_step_id + "_end"));
+		try
+		{
+			log.s_step_id = s_step_id2;
+			HotPatchLogReport.Instance.Report(log);
+		}
+		finally
+		{
+			log.s_step_id = s_step_id;
+		}
 	}
 
 	public void Event(CSharpScript.Launcher.Define.HotPatchLog log, string? suffixTag = null)
 	{
-		string s_step_id = ((suffixTag != null) ? $"{EventPrefix}-{suffixTag}_{log.s_step_id}_event" : (EventPrefix + "_" + log.s_step_id + "_event"));
-		log.s_step_id = s_step_id;
-		HotPatchLogReport.Instance.Report(log);
+		string s_step_id = log.s_step_id;
+		string s_step_id2 = ((suffixTag != null) ? $"{EventPrefix}-{suffixTag}_{s_step_id}_event" : (EventPrefix + "_" + s_step_id + "_event"));
+		try
+		{
+			log.s_step_id = s_step_id2;
+			HotPatchLogReport.Instance.Report(log);
+		}
+		finally
+		{
+			log.s_step_id = s_step_id;
+		}
 	}
 }

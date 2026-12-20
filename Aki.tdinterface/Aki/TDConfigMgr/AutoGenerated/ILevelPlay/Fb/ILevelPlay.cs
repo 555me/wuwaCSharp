@@ -210,18 +210,6 @@ public class ILevelPlay : IEditorObject
 		}
 	}
 
-	public virtual int? PrefabId
-	{
-		get
-		{
-			if ((Instance.NullMask & 0x10) == 0)
-			{
-				return null;
-			}
-			return Instance.PrefabId;
-		}
-	}
-
 	public virtual List<ESystemModuleName>? BindSystems
 	{
 		get
@@ -231,7 +219,7 @@ public class ILevelPlay : IEditorObject
 				return _BindSystemsCache;
 			}
 			_BindSystemsInited = true;
-			if ((Instance.NullMask & 0x20) == 0)
+			if ((Instance.NullMask & 0x10) == 0)
 			{
 				return null;
 			}
@@ -255,7 +243,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x40) == 0)
+			if ((Instance.NullMask & 0x20) == 0)
 			{
 				return null;
 			}
@@ -267,7 +255,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x80) == 0)
+			if ((Instance.NullMask & 0x40) == 0)
 			{
 				return null;
 			}
@@ -284,7 +272,7 @@ public class ILevelPlay : IEditorObject
 				return _SpecifiedOnlineStandaloneParentUidsCache;
 			}
 			_SpecifiedOnlineStandaloneParentUidsInited = true;
-			if ((Instance.NullMask & 0x100) == 0)
+			if ((Instance.NullMask & 0x80) == 0)
 			{
 				return null;
 			}
@@ -308,7 +296,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x200) == 0)
+			if ((Instance.NullMask & 0x100) == 0)
 			{
 				return null;
 			}
@@ -344,7 +332,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x400) == 0)
+			if ((Instance.NullMask & 0x200) == 0)
 			{
 				return null;
 			}
@@ -356,7 +344,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x800) == 0)
+			if ((Instance.NullMask & 0x400) == 0)
 			{
 				return null;
 			}
@@ -373,7 +361,7 @@ public class ILevelPlay : IEditorObject
 				return _EnterInRangeActionsCache;
 			}
 			_EnterInRangeActionsInited = true;
-			if ((Instance.NullMask & 0x1000) == 0)
+			if ((Instance.NullMask & 0x800) == 0)
 			{
 				return null;
 			}
@@ -396,7 +384,7 @@ public class ILevelPlay : IEditorObject
 				return _LevelPlayCloseActionsCache;
 			}
 			_LevelPlayCloseActionsInited = true;
-			if ((Instance.NullMask & 0x2000) == 0)
+			if ((Instance.NullMask & 0x1000) == 0)
 			{
 				return null;
 			}
@@ -503,7 +491,7 @@ public class ILevelPlay : IEditorObject
 				return _LevelPlayOpenActionsCache;
 			}
 			_LevelPlayOpenActionsInited = true;
-			if ((Instance.NullMask & 0x4000) == 0)
+			if ((Instance.NullMask & 0x2000) == 0)
 			{
 				return null;
 			}
@@ -526,7 +514,7 @@ public class ILevelPlay : IEditorObject
 				return _EscActionsAfterDungeonCompletionCache;
 			}
 			_EscActionsAfterDungeonCompletionInited = true;
-			if ((Instance.NullMask & 0x8000) == 0)
+			if ((Instance.NullMask & 0x4000) == 0)
 			{
 				return null;
 			}
@@ -544,7 +532,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x10000) == 0)
+			if ((Instance.NullMask & 0x8000) == 0)
 			{
 				return null;
 			}
@@ -575,7 +563,7 @@ public class ILevelPlay : IEditorObject
 				return _ReferenceAllEntityCache;
 			}
 			_ReferenceAllEntityInited = true;
-			if ((Instance.NullMask & 0x20000) == 0)
+			if ((Instance.NullMask & 0x10000) == 0)
 			{
 				return null;
 			}
@@ -621,7 +609,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x40000) == 0)
+			if ((Instance.NullMask & 0x20000) == 0)
 			{
 				return null;
 			}
@@ -633,7 +621,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x80000) == 0)
+			if ((Instance.NullMask & 0x40000) == 0)
 			{
 				return null;
 			}
@@ -673,7 +661,7 @@ public class ILevelPlay : IEditorObject
 	{
 		get
 		{
-			if ((Instance.NullMask & 0x100000) == 0)
+			if ((Instance.NullMask & 0x80000) == 0)
 			{
 				return null;
 			}
@@ -718,7 +706,7 @@ public class ILevelPlay : IEditorObject
 				return __HighlightDataPathsCache;
 			}
 			__HighlightDataPathsInited = true;
-			if ((Instance.NullMask & 0x200000) == 0)
+			if ((Instance.NullMask & 0x100000) == 0)
 			{
 				return null;
 			}

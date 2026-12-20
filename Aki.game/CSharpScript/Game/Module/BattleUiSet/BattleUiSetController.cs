@@ -28,12 +28,12 @@ public class BattleUiSetController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17038, (Action<IMessage, CallbackStatus>)SettingNotify);
+		Net.Instance.Register((ENotifyMessageId)15126, (Action<IMessage, CallbackStatus>)SettingNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17038);
+		Net.Instance.UnRegister((ENotifyMessageId)15126);
 	}
 
 	private static void SettingNotify(IMessage? msg, CallbackStatus? status)
@@ -41,7 +41,7 @@ public class BattleUiSetController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		SettingNotify val = (SettingNotify)msg;
-		Log.Instance.Info((ELogModule)192, (ELogAuthor)17, "SettingNotify 通知移动端按键设置", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
+		Log.Instance.Info((ELogModule)195, (ELogAuthor)17, "SettingNotify 通知移动端按键设置", new ReadOnlySpan<(string, object)>(("notify", (object)val)));
 		RepeatedField<MobileButtonSetting> mobileButtonSettings = val.MobileButtonSettings;
 		if (mobileButtonSettings == null)
 		{
@@ -73,8 +73,8 @@ public class BattleUiSetController : UiControllerBase
 	{
 		MobileButtonSettingUpdateRequest val = MobileButtonSettingUpdateRequest.Create();
 		val.MobileButtonSettings.AddRange((IEnumerable<MobileButtonSetting>)settings);
-		Log.Instance.Info((ELogModule)192, (ELogAuthor)17, "MobileButtonSettingUpdateRequest 客户端请求移动端键位设置", new ReadOnlySpan<(string, object)>(("request", (object)val)));
-		Net.Instance.Call((ERequestMessageId)25947, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)MobileButtonSettingUpdateResponse, 0);
+		Log.Instance.Info((ELogModule)195, (ELogAuthor)17, "MobileButtonSettingUpdateRequest 客户端请求移动端键位设置", new ReadOnlySpan<(string, object)>(("request", (object)val)));
+		Net.Instance.Call((ERequestMessageId)23625, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)MobileButtonSettingUpdateResponse, 0);
 	}
 
 	private static void MobileButtonSettingUpdateResponse(IMessage? msg, CallbackStatus? status)
@@ -84,10 +84,10 @@ public class BattleUiSetController : UiControllerBase
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 		MobileButtonSettingUpdateResponse val = (MobileButtonSettingUpdateResponse)msg;
-		Log.Instance.Info((ELogModule)192, (ELogAuthor)17, "MobileButtonSettingUpdateResponse 服务端返回移动端键位设置", new ReadOnlySpan<(string, object)>(("response", (object)val)));
+		Log.Instance.Info((ELogModule)195, (ELogAuthor)17, "MobileButtonSettingUpdateResponse 服务端返回移动端键位设置", new ReadOnlySpan<(string, object)>(("response", (object)val)));
 		if ((int)val.ErrorCode != 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 22058);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 27009);
 			return;
 		}
 		GenericPromptController instance = GenericPromptController.Instance;

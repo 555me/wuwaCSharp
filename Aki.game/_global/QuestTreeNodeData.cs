@@ -45,6 +45,24 @@ public class QuestTreeNodeData
 
 	public bool IsDummy { get; private set; }
 
+	public bool IsMainOrRoleQuest
+	{
+		get
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+			QuestTreeNode config = Config;
+			if (config.QuestType != 1)
+			{
+				config = Config;
+				return config.QuestType == 2;
+			}
+			return true;
+		}
+	}
+
 	public bool IsTracking
 	{
 		get
@@ -648,7 +666,7 @@ public class QuestTreeNodeData
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("节点Id", questTreeNodeData.Id);
 				buffer[1] = ("任务Id", questId2);
-				instance.Error((ELogModule)295, (ELogAuthor)75, "任务树节点配置了不存在的任务", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)298, (ELogAuthor)75, "任务树节点配置了不存在的任务", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		int questId = questTreeNodeData.QuestId;
@@ -764,7 +782,7 @@ public class QuestTreeNodeData
 		foreach (QuestTreeNodeData value in chapterData.NodeMap.Values)
 		{
 			config = value.Config;
-			if (config.QuestType == 1)
+			if (config.QuestType != 2)
 			{
 				continue;
 			}
@@ -925,7 +943,7 @@ public class QuestTreeNodeData
 		foreach (QuestTreeNodeData value in chapterData.NodeMap.Values)
 		{
 			config = value.Config;
-			if (config.QuestType == 1)
+			if (config.QuestType != 2)
 			{
 				continue;
 			}

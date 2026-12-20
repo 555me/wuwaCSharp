@@ -31,6 +31,11 @@ public class UKuroAttachLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUn
 	{
 	}
 
+	public static void SetSkipParentTransformUpdate(USceneComponent? Component, bool bSkip, bool bSyncOnRestore)
+	{
+		__SetSkipParentTransformUpdate_Internal(Component?.NativePtr ?? IntPtr.Zero, bSkip, bSyncOnRestore);
+	}
+
 	public unsafe static bool KuroAttachToComponentWithLocationAxisFilter(AActor? Child, USceneComponent? ParentComponent, in FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies, bool bIgnoreTargetLocationX, bool bIgnoreTargetLocationY, bool bIgnoreTargetLocationZ)
 	{
 		fixed (FName* ptr = &SocketName)
@@ -53,6 +58,9 @@ public class UKuroAttachLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUn
 	{
 		__ClearKuroLocationAxisFilteredAttach_Internal(Child?.NativePtr ?? IntPtr.Zero);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetSkipParentTransformUpdate_Internal(nint Component, bool bSkip, bool bSyncOnRestore);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __KuroAttachToComponentWithLocationAxisFilter_Internal(nint Child, nint ParentComponent, in FName SocketName, EAttachmentRule LocationRule, EAttachmentRule RotationRule, EAttachmentRule ScaleRule, bool bWeldSimulatedBodies, bool bIgnoreTargetLocationX, bool bIgnoreTargetLocationY, bool bIgnoreTargetLocationZ);

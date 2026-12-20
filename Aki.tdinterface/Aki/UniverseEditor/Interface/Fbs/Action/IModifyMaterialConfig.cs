@@ -21,11 +21,6 @@ public struct IModifyMaterialConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IModifyMaterialConfig GetRootAsIModifyMaterialConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIModifyMaterialConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IModifyMaterialConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IModifyMaterialConfig> CreateIModifyMaterialConfig(FlatBufferBuilder builder, EModifyActorMaterialType Type = EModifyActorMaterialType.ChangeMaterialData)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIModifyMaterialConfig(builder);
-	}
-
-	public static void StartIModifyMaterialConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EModifyActorMaterialType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IModifyMaterialConfig> EndIModifyMaterialConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IModifyMaterialConfig>(builder.EndTable());
-	}
-
-	public IModifyMaterialConfigT UnPack()
-	{
-		IModifyMaterialConfigT modifyMaterialConfigT = new IModifyMaterialConfigT();
-		UnPackTo(modifyMaterialConfigT);
-		return modifyMaterialConfigT;
-	}
-
-	public void UnPackTo(IModifyMaterialConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IModifyMaterialConfig> Pack(FlatBufferBuilder builder, IModifyMaterialConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIModifyMaterialConfig(builder, _o.Type);
 	}
 }

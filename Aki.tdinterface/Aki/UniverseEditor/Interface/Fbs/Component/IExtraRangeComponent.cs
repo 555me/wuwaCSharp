@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -49,11 +47,6 @@ public struct IExtraRangeComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IExtraRangeComponent GetRootAsIExtraRangeComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIExtraRangeComponent(_bb, default);
@@ -85,129 +78,5 @@ public struct IExtraRangeComponent : IFlatbufferObject
 			return null;
 		}
 		return default(ISunSpiritBlockExtraRange).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IExtraRangeComponent> CreateIExtraRangeComponent(FlatBufferBuilder builder, bool Disabled = false, VectorOffset ExtraRangeConfigsOffset = default(VectorOffset), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddExtraRangeConfigs(builder, ExtraRangeConfigsOffset);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIExtraRangeComponent(builder);
-	}
-
-	public static void StartIExtraRangeComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddExtraRangeConfigs(FlatBufferBuilder builder, VectorOffset extraRangeConfigsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, extraRangeConfigsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateExtraRangeConfigsVector(FlatBufferBuilder builder, Offset<ISunSpiritBlockExtraRange>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateExtraRangeConfigsVectorBlock(FlatBufferBuilder builder, Offset<ISunSpiritBlockExtraRange>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<ISunSpiritBlockExtraRange>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateExtraRangeConfigsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<ISunSpiritBlockExtraRange>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<ISunSpiritBlockExtraRange>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateExtraRangeConfigsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<ISunSpiritBlockExtraRange>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartExtraRangeConfigsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IExtraRangeComponent> EndIExtraRangeComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IExtraRangeComponent>(builder.EndTable());
-	}
-
-	public IExtraRangeComponentT UnPack()
-	{
-		IExtraRangeComponentT extraRangeComponentT = new IExtraRangeComponentT();
-		UnPackTo(extraRangeComponentT);
-		return extraRangeComponentT;
-	}
-
-	public void UnPackTo(IExtraRangeComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.ExtraRangeConfigs = new List<ISunSpiritBlockExtraRangeT>();
-		for (int i = 0; i < ExtraRangeConfigsLength; i++)
-		{
-			_o.ExtraRangeConfigs.Add(ExtraRangeConfigs(i).HasValue ? ExtraRangeConfigs(i).Value.UnPack() : null);
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IExtraRangeComponent> Pack(FlatBufferBuilder builder, IExtraRangeComponentT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset extraRangeConfigsOffset = default;
-		if (_o.ExtraRangeConfigs != null)
-		{
-			Offset<ISunSpiritBlockExtraRange>[] array = new Offset<ISunSpiritBlockExtraRange>[_o.ExtraRangeConfigs.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = ISunSpiritBlockExtraRange.Pack(builder, _o.ExtraRangeConfigs[i]);
-			}
-			extraRangeConfigsOffset = CreateExtraRangeConfigsVector(builder, array);
-		}
-		return CreateIExtraRangeComponent(builder, _o.Disabled, extraRangeConfigsOffset, _o.NullMask);
 	}
 }

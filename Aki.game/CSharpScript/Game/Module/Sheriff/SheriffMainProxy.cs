@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.Json;
@@ -198,20 +197,20 @@ public class SheriffMainProxy
 		{
 			if (!QuestionConfigRecord.TryGetValue(num, out ISheriffQuestionJsonConfig value2))
 			{
-				Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffQuestion questionConfig Error", new ReadOnlySpan<(string, object)>(("id", (object)num)));
+				Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffQuestion questionConfig Error", new ReadOnlySpan<(string, object)>(("id", (object)num)));
 				break;
 			}
 			QuestionCount++;
 			if (value2.ResultConfigs.Count == 0)
 			{
-				Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffQuestion ResultConfigs Error", new ReadOnlySpan<(string, object)>(("id", (object)value2.QuestionId)));
+				Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffQuestion ResultConfigs Error", new ReadOnlySpan<(string, object)>(("id", (object)value2.QuestionId)));
 				break;
 			}
 			num = value2.ResultConfigs[0].NextQuestionId.GetValueOrDefault();
 		}
 		if (QuestionCount > 10)
 		{
-			Log.Instance.Error((ELogModule)344, (ELogAuthor)78, "SheriffQuestion Config Error, QuestionCount > 10", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)347, (ELogAuthor)78, "SheriffQuestion Config Error, QuestionCount > 10", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -309,7 +308,7 @@ public class SheriffMainProxy
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		int questionIdByIndex = GetQuestionIdByIndex(CurQuestionIndex);
 		SheriffQuestionCsv value = SheriffConfig.Instance.GetQuestionById(questionIdByIndex).Value;
-		return value.EnterFlowStateId().ToList();
+		return NoLinq.ToList<string>((IEnumerable<string>)value.EnterFlowStateId());
 	}
 
 	public void DoAfterAnalysisClueLogic(bool isReset, ISheriffQuestionResultJsonConfig? config = null)

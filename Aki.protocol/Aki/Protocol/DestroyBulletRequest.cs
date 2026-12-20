@@ -11,11 +11,11 @@ public sealed class DestroyBulletRequest : IMessage<DestroyBulletRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 8;
+	public const int CombatCommonFieldNumber = 11;
 
 	private CombatCommon combatCommon_;
 
-	public const int HandleFieldNumber = 9;
+	public const int HandleFieldNumber = 2;
 
 	private ActiveBulletHandle handle_;
 
@@ -151,15 +151,15 @@ public sealed class DestroyBulletRequest : IMessage<DestroyBulletRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (combatCommon_ != null)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)CombatCommon);
-		}
 		if (handle_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Handle);
+		}
+		if (combatCommon_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (_unknownFields != null)
 		{
@@ -233,19 +233,19 @@ public sealed class DestroyBulletRequest : IMessage<DestroyBulletRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
-				if (combatCommon_ == null)
-				{
-					CombatCommon = new CombatCommon();
-				}
-				input.ReadMessage((IMessage)(object)CombatCommon);
-				break;
-			case 74u:
+			case 18u:
 				if (handle_ == null)
 				{
 					Handle = new ActiveBulletHandle();
 				}
 				input.ReadMessage((IMessage)(object)Handle);
+				break;
+			case 90u:
+				if (combatCommon_ == null)
+				{
+					CombatCommon = new CombatCommon();
+				}
+				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
 			}
 		}

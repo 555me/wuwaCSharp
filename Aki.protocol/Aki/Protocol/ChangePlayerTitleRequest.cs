@@ -11,7 +11,7 @@ public sealed class ChangePlayerTitleRequest : IMessage<ChangePlayerTitleRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerTitleIdFieldNumber = 3;
+	public const int PlayerTitleIdFieldNumber = 2;
 
 	private int playerTitleId_;
 
@@ -126,7 +126,7 @@ public sealed class ChangePlayerTitleRequest : IMessage<ChangePlayerTitleRequest
 	{
 		if (PlayerTitleId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(PlayerTitleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ChangePlayerTitleRequest : IMessage<ChangePlayerTitleRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

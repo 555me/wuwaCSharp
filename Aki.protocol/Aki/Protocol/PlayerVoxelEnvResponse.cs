@@ -11,11 +11,11 @@ public sealed class PlayerVoxelEnvResponse : IMessage<PlayerVoxelEnvResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int VoxelEnvFieldNumber = 6;
+	public const int VoxelEnvFieldNumber = 4;
 
 	private int voxelEnv_;
 
@@ -151,15 +151,15 @@ public sealed class PlayerVoxelEnvResponse : IMessage<PlayerVoxelEnvResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (VoxelEnv != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(VoxelEnv);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PlayerVoxelEnvResponse : IMessage<PlayerVoxelEnvResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 48u:
+			case 32u:
 				VoxelEnv = input.ReadInt32();
+				break;
+			case 56u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

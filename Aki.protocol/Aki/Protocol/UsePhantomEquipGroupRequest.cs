@@ -11,11 +11,11 @@ public sealed class UsePhantomEquipGroupRequest : IMessage<UsePhantomEquipGroupR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 12;
+	public const int IndexFieldNumber = 9;
 
 	private int index_;
 
-	public const int RoleIdFieldNumber = 7;
+	public const int RoleIdFieldNumber = 15;
 
 	private int roleId_;
 
@@ -151,15 +151,15 @@ public sealed class UsePhantomEquipGroupRequest : IMessage<UsePhantomEquipGroupR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(RoleId);
-		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(Index);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class UsePhantomEquipGroupRequest : IMessage<UsePhantomEquipGroupR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				RoleId = input.ReadInt32();
-				break;
-			case 96u:
+			case 72u:
 				Index = input.ReadInt32();
+				break;
+			case 120u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

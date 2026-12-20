@@ -21,11 +21,6 @@ public struct IPhotographSubTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhotographSubTarget GetRootAsIPhotographSubTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIPhotographSubTarget(_bb, default);
@@ -47,53 +42,5 @@ public struct IPhotographSubTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPhotographSubTarget> CreateIPhotographSubTarget(FlatBufferBuilder builder, EPhotographSubTargetType Type = EPhotographSubTargetType.SpecificRole)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPhotographSubTarget(builder);
-	}
-
-	public static void StartIPhotographSubTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhotographSubTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPhotographSubTarget> EndIPhotographSubTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhotographSubTarget>(builder.EndTable());
-	}
-
-	public IPhotographSubTargetT UnPack()
-	{
-		IPhotographSubTargetT photographSubTargetT = new IPhotographSubTargetT();
-		UnPackTo(photographSubTargetT);
-		return photographSubTargetT;
-	}
-
-	public void UnPackTo(IPhotographSubTargetT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPhotographSubTarget> Pack(FlatBufferBuilder builder, IPhotographSubTargetT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPhotographSubTarget(builder, _o.Type);
 	}
 }

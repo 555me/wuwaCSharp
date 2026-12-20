@@ -213,7 +213,7 @@ public class TrapDefenseController : UiControllerBase
 				if (num != 0)
 				{
 					TrapDefenseRefreshGainingGroupRequest val = TrapDefenseRefreshGainingGroupRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25671, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25031, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -229,7 +229,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseRefreshGainingGroupResponse val3 = (TrapDefenseRefreshGainingGroupResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)20307))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26989))
 				{
 					result = false;
 				}
@@ -303,7 +303,7 @@ public class TrapDefenseController : UiControllerBase
 				{
 					TrapDefenseSelectGainingGroupRequest val = TrapDefenseSelectGainingGroupRequest.Create();
 					val.GainingGroupId = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18252, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29325, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -319,7 +319,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseSelectGainingGroupResponse val3 = (TrapDefenseSelectGainingGroupResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25867);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15724);
 			}
 			catch (Exception exception)
 			{
@@ -366,15 +366,15 @@ public class TrapDefenseController : UiControllerBase
 
 		private void MoveNext()
 		{
-			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			bool result;
 			try
@@ -475,7 +475,7 @@ public class TrapDefenseController : UiControllerBase
 					TrapDefenseAuxiliaryBranchRequest val = TrapDefenseAuxiliaryBranchRequest.Create();
 					val.Id = typeId;
 					val.Branch = branch;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16263, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22875, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -491,7 +491,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseAuxiliaryBranchResponse val3 = (TrapDefenseAuxiliaryBranchResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)27327))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)17127))
 				{
 					result = false;
 				}
@@ -570,7 +570,7 @@ public class TrapDefenseController : UiControllerBase
 					TrapDefenseBuildingBranchRequest val = TrapDefenseBuildingBranchRequest.Create();
 					val.Id = typeId;
 					val.Branch = branch;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17310, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21551, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -586,7 +586,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseBuildingBranchResponse val3 = (TrapDefenseBuildingBranchResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16970))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)18102))
 				{
 					result = false;
 				}
@@ -661,7 +661,7 @@ public class TrapDefenseController : UiControllerBase
 					TrapDefenseChallengeQuitRequest val = TrapDefenseChallengeQuitRequest.Create();
 					AudioSystem.Instance.ExecuteAction("play_2_6_tower_defence_music_ingame", (EAudioActionType)0, (Nullable)null);
 					val.Settle = needSettle;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24031, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25142, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -677,7 +677,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseChallengeQuitResponse val3 = (TrapDefenseChallengeQuitResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)27534);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15534);
 			}
 			catch (Exception exception)
 			{
@@ -740,7 +740,7 @@ public class TrapDefenseController : UiControllerBase
 				if (num != 0)
 				{
 					TrapDefenseCurChallengeInfoRequest val = TrapDefenseCurChallengeInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19548, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23217, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -756,7 +756,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseCurChallengeInfoResponse val3 = (TrapDefenseCurChallengeInfoResponse)val2.GetResult();
-				result = ((!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19452)) ? ((val3 == null) ? ((int?)null) : val3.Target?.Count).GetValueOrDefault() : 0);
+				result = ((!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)20852)) ? ((val3 == null) ? ((int?)null) : val3.Target?.Count).GetValueOrDefault() : 0);
 			}
 			catch (Exception exception)
 			{
@@ -934,7 +934,7 @@ public class TrapDefenseController : UiControllerBase
 				{
 					TrapDefenseGetRewardRequest val = TrapDefenseGetRewardRequest.Create();
 					val.Ids.AddRange((IEnumerable<int>)ids);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24481, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24796, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -950,7 +950,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseGetRewardResponse val3 = (TrapDefenseGetRewardResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26764);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24595);
 			}
 			catch (Exception exception)
 			{
@@ -1030,7 +1030,7 @@ public class TrapDefenseController : UiControllerBase
 						val.BdGroupConfigId = id;
 						val.BuyCount = 1;
 					}
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17521, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28688, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1046,7 +1046,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseBuyShopProductResponse val3 = (TrapDefenseBuyShopProductResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29351))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)22989))
 				{
 					result = false;
 				}
@@ -1129,7 +1129,7 @@ public class TrapDefenseController : UiControllerBase
 				if (TrapDefenseModel.Instance.ShopData.RemainingRefreshCount > 0)
 				{
 					TrapDefenseRefreshShopRequest val2 = TrapDefenseRefreshShopRequest.Create();
-					val = Net.Instance.CallAsync((ERequestMessageId)17409, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)24991, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1143,7 +1143,7 @@ public class TrapDefenseController : UiControllerBase
 				goto end_IL_0007;
 				IL_008f:
 				TrapDefenseRefreshShopResponse val3 = (TrapDefenseRefreshShopResponse)val.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29329))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)28408))
 				{
 					result = false;
 				}
@@ -1219,7 +1219,7 @@ public class TrapDefenseController : UiControllerBase
 				{
 					TrapDefenseSlotUpdateRequest val = TrapDefenseSlotUpdateRequest.Create();
 					val.Slot.Add((IEnumerable<TrapDefenseSlot>)slotList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28106, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16311, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1235,7 +1235,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseSlotUpdateResponse val3 = (TrapDefenseSlotUpdateResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)20401);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26184);
 			}
 			catch (Exception exception)
 			{
@@ -1301,7 +1301,7 @@ public class TrapDefenseController : UiControllerBase
 				{
 					TrapDefenseGetSpecialRewardRequest val = TrapDefenseGetSpecialRewardRequest.Create();
 					val.Ids.Add(id);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18758, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20032, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1317,7 +1317,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				TrapDefenseGetSpecialRewardResponse val3 = (TrapDefenseGetSpecialRewardResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)27113);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26164);
 			}
 			catch (Exception exception)
 			{
@@ -1390,7 +1390,7 @@ public class TrapDefenseController : UiControllerBase
 				{
 					TrapDefenseTechUnlockRequest val2 = TrapDefenseTechUnlockRequest.Create();
 					val2.Id = id;
-					val = Net.Instance.CallAsync((ERequestMessageId)21102, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)19949, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1404,7 +1404,7 @@ public class TrapDefenseController : UiControllerBase
 				goto end_IL_0007;
 				IL_00bc:
 				TrapDefenseTechUnlockResponse val3 = (TrapDefenseTechUnlockResponse)val.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19615))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29676))
 				{
 					result = false;
 				}
@@ -1499,7 +1499,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
-				Log.Instance.Info((ELogModule)280, (ELogAuthor)10, "波次提醒结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)283, (ELogAuthor)10, "波次提醒结束", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -1586,7 +1586,7 @@ public class TrapDefenseController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
-				Log.Instance.Info((ELogModule)280, (ELogAuthor)10, "挑战倒计时结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)283, (ELogAuthor)10, "挑战倒计时结束", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -1813,34 +1813,34 @@ public class TrapDefenseController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23974, (Action<IMessage, CallbackStatus>)OnTrapDefenseSystemInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)25763, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)18970, (Action<IMessage, CallbackStatus>)OnTrapDefenseSystemInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)26406, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseSyncGainingGroupsNotify response = (TrapDefenseSyncGainingGroupsNotify)msg;
 			TrapDefenseModel.Instance?.ProtoBdBuffAllUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)22298, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)24152, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseRewardGainingGroupsNotify response = (TrapDefenseRewardGainingGroupsNotify)msg;
 			TrapDefenseModel.Instance?.ProtoBdBuffSelectUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)21410, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)26179, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			TrapDefenseGainingGroupUpdateNotify response = (TrapDefenseGainingGroupUpdateNotify)msg;
 			TrapDefenseModel.Instance?.ProtoBdBuffGetUpdateNotify(response);
 		}));
-		Net.Instance.Register((ENotifyMessageId)19577, (Action<IMessage, CallbackStatus>)OnMonsterConsecutiveKillsNotify);
-		Net.Instance.Register((ENotifyMessageId)26815, (Action<IMessage, CallbackStatus>)OnSpawnMonsterWaveEndNotify);
-		Net.Instance.Register((ENotifyMessageId)16748, (Action<IMessage, CallbackStatus>)OnTrapDefenseDevelopInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)27045, (Action<IMessage, CallbackStatus>)OnTrapDefenseChallengeResultNotify);
-		Net.Instance.Register((ENotifyMessageId)26436, (Action<IMessage, CallbackStatus>)OnTrapDefenseItemUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18546, (Action<IMessage, CallbackStatus>)OnTrapDefenseSystemInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17146, (Action<IMessage, CallbackStatus>)OnMonsterConsecutiveKillsNotify);
+		Net.Instance.Register((ENotifyMessageId)25161, (Action<IMessage, CallbackStatus>)OnSpawnMonsterWaveEndNotify);
+		Net.Instance.Register((ENotifyMessageId)15100, (Action<IMessage, CallbackStatus>)OnTrapDefenseDevelopInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25993, (Action<IMessage, CallbackStatus>)OnTrapDefenseChallengeResultNotify);
+		Net.Instance.Register((ENotifyMessageId)24367, (Action<IMessage, CallbackStatus>)OnTrapDefenseItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23273, (Action<IMessage, CallbackStatus>)OnTrapDefenseSystemInfoUpdateNotify);
 	}
 
 	protected override void OnAddOpenViewCheckFunction()
@@ -1855,15 +1855,15 @@ public class TrapDefenseController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23974);
-		Net.Instance.UnRegister((ENotifyMessageId)25763);
-		Net.Instance.UnRegister((ENotifyMessageId)22298);
-		Net.Instance.UnRegister((ENotifyMessageId)19577);
-		Net.Instance.UnRegister((ENotifyMessageId)26815);
-		Net.Instance.UnRegister((ENotifyMessageId)16748);
-		Net.Instance.UnRegister((ENotifyMessageId)27045);
-		Net.Instance.UnRegister((ENotifyMessageId)26436);
-		Net.Instance.UnRegister((ENotifyMessageId)18546);
+		Net.Instance.UnRegister((ENotifyMessageId)18970);
+		Net.Instance.UnRegister((ENotifyMessageId)26406);
+		Net.Instance.UnRegister((ENotifyMessageId)24152);
+		Net.Instance.UnRegister((ENotifyMessageId)17146);
+		Net.Instance.UnRegister((ENotifyMessageId)25161);
+		Net.Instance.UnRegister((ENotifyMessageId)15100);
+		Net.Instance.UnRegister((ENotifyMessageId)25993);
+		Net.Instance.UnRegister((ENotifyMessageId)24367);
+		Net.Instance.UnRegister((ENotifyMessageId)23273);
 	}
 
 	protected override void OnAddEvents()
@@ -1882,7 +1882,7 @@ public class TrapDefenseController : UiControllerBase
 	{
 		TrapDefenseUseItemRequest val = TrapDefenseUseItemRequest.Create();
 		val.ItemConfigId = itemId;
-		Net.Instance.Call((ERequestMessageId)16123, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19928, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1895,11 +1895,11 @@ public class TrapDefenseController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode == 2200174)
 				{
-					Log.Instance.Info((ELogModule)280, (ELogAuthor)10, "塔防尝试使用道具不足", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
+					Log.Instance.Info((ELogModule)283, (ELogAuthor)10, "塔防尝试使用道具不足", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
 				}
 				else if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28819);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29077);
 				}
 				else
 				{
@@ -1986,7 +1986,7 @@ public class TrapDefenseController : UiControllerBase
 	{
 		TrapDefenseDevelopResetRequest val = TrapDefenseDevelopResetRequest.Create();
 		val.ActivityId = TrapDefenseModel.Instance.GetActivityId();
-		Net.Instance.Call((ERequestMessageId)21084, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19483, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1995,7 +1995,7 @@ public class TrapDefenseController : UiControllerBase
 			TrapDefenseDevelopResetResponse val2 = (TrapDefenseDevelopResetResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24446);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23351);
 			}
 			else
 			{
@@ -2031,7 +2031,7 @@ public class TrapDefenseController : UiControllerBase
 	{
 		TrapDefenseBuildingLevelUpRequest val = TrapDefenseBuildingLevelUpRequest.Create();
 		val.Id = typeId;
-		Net.Instance.Call((ERequestMessageId)18133, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19912, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2040,7 +2040,7 @@ public class TrapDefenseController : UiControllerBase
 			TrapDefenseBuildingLevelUpResponse val2 = (TrapDefenseBuildingLevelUpResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21393);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15415);
 			}
 			else
 			{
@@ -2054,7 +2054,7 @@ public class TrapDefenseController : UiControllerBase
 	{
 		TrapDefenseAuxiliaryLevelUpRequest val = TrapDefenseAuxiliaryLevelUpRequest.Create();
 		val.Id = typeId;
-		Net.Instance.Call((ERequestMessageId)20936, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19904, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2063,7 +2063,7 @@ public class TrapDefenseController : UiControllerBase
 			TrapDefenseAuxiliaryLevelUpResponse val2 = (TrapDefenseAuxiliaryLevelUpResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24981);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19686);
 			}
 			else
 			{
@@ -2098,7 +2098,7 @@ public class TrapDefenseController : UiControllerBase
 	{
 		TrapDefenseBuildingResetRequest val = TrapDefenseBuildingResetRequest.Create();
 		val.Id = typeId;
-		Net.Instance.Call((ERequestMessageId)18594, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21234, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2107,7 +2107,7 @@ public class TrapDefenseController : UiControllerBase
 			TrapDefenseBuildingResetResponse val2 = (TrapDefenseBuildingResetResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20421);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17312);
 			}
 			else
 			{
@@ -2121,7 +2121,7 @@ public class TrapDefenseController : UiControllerBase
 	{
 		TrapDefenseAuxiliaryResetRequest val = TrapDefenseAuxiliaryResetRequest.Create();
 		val.Id = typeId;
-		Net.Instance.Call((ERequestMessageId)26508, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25324, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2130,7 +2130,7 @@ public class TrapDefenseController : UiControllerBase
 			TrapDefenseAuxiliaryResetResponse val2 = (TrapDefenseAuxiliaryResetResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29607);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20121);
 			}
 			else
 			{
@@ -2192,7 +2192,7 @@ public class TrapDefenseController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		TrapDefenseMonsterConsecutiveKillsNotify val = (TrapDefenseMonsterConsecutiveKillsNotify)msg;
-		Log.Instance.Info((ELogModule)281, (ELogAuthor)10, "怪物连击通知", new ReadOnlySpan<(string, object)>(("连击数", (object)val.ConsecutiveKillCount)));
+		Log.Instance.Info((ELogModule)284, (ELogAuthor)10, "怪物连击通知", new ReadOnlySpan<(string, object)>(("连击数", (object)val.ConsecutiveKillCount)));
 		TrapDefenseModel.Instance.BattleData.SetComboNum(val.ConsecutiveKillCount);
 	}
 
@@ -2202,7 +2202,7 @@ public class TrapDefenseController : UiControllerBase
 		//IL_0007: Expected Obj, but got Unknown
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		TrapDefenseSpawnMonsterWaveEndNotify val = (TrapDefenseSpawnMonsterWaveEndNotify)msg;
-		Log.Instance.Info((ELogModule)281, (ELogAuthor)10, "怪物波次结束通知", new ReadOnlySpan<(string, object)>(("倒计时", (object)val.CountdownSecond)));
+		Log.Instance.Info((ELogModule)284, (ELogAuthor)10, "怪物波次结束通知", new ReadOnlySpan<(string, object)>(("倒计时", (object)val.CountdownSecond)));
 		StartRoundTips(val.CountdownSecond);
 	}
 

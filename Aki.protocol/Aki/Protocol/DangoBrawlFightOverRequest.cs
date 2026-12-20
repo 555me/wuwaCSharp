@@ -11,7 +11,7 @@ public sealed class DangoBrawlFightOverRequest : IMessage<DangoBrawlFightOverReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ContinueAdditionFieldNumber = 5;
+	public const int ContinueAdditionFieldNumber = 13;
 
 	private bool continueAddition_;
 
@@ -126,7 +126,7 @@ public sealed class DangoBrawlFightOverRequest : IMessage<DangoBrawlFightOverReq
 	{
 		if (ContinueAddition)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(ContinueAddition);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DangoBrawlFightOverRequest : IMessage<DangoBrawlFightOverReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

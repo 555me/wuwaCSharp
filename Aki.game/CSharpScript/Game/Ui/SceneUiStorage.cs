@@ -35,7 +35,7 @@ public class SceneUiStorage : Singleton
 			var (text, _, _) = tuple;
 			if (SceneUiInfoMap.ContainsKey(text))
 			{
-				Log.Instance.Error((ELogModule)164, (ELogAuthor)75, "[SceneUiStorage]重复注册", new ReadOnlySpan<(string, object)>(("ViewName", (object)text)));
+				Log.Instance.Error((ELogModule)167, (ELogAuthor)75, "[SceneUiStorage]重复注册", new ReadOnlySpan<(string, object)>(("ViewName", (object)text)));
 				continue;
 			}
 			SceneUiInfoMap[text] = new SceneUiInfo

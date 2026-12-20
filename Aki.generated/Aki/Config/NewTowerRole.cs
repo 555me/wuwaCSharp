@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct NewTowerRole : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? EnhanceSkillDescCache;
+	private Dictionary<int, string>? EnhanceSkillDescCache;
 
-	private FrozenDictionary<int, StringArray>? EnhanceSkillDescParamCache;
+	private Dictionary<int, StringArray>? EnhanceSkillDescParamCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -240,7 +239,7 @@ public struct NewTowerRole : IFlatbufferObject
 	{
 		if (EnhanceSkillDescCache == null)
 		{
-			EnhanceSkillDescCache = EnhanceSkillDescIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			EnhanceSkillDescCache = EnhanceSkillDescIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -248,19 +247,7 @@ public struct NewTowerRole : IFlatbufferObject
 	{
 		if (EnhanceSkillDescParamCache == null)
 		{
-			EnhanceSkillDescParamCache = EnhanceSkillDescParamIter().ToFrozenDictionary((DicIntStringArray kvp) => kvp.Key, (DicIntStringArray kvp) => kvp.Value.Value);
+			EnhanceSkillDescParamCache = EnhanceSkillDescParamIter().ToDictionary((DicIntStringArray kvp) => kvp.Key, (DicIntStringArray kvp) => kvp.Value.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetEnhanceSkillDescFrozenDict()
-	{
-		EnsureEnhanceSkillDescCacheIfNeeded();
-		return EnhanceSkillDescCache;
-	}
-
-	public FrozenDictionary<int, StringArray> GetEnhanceSkillDescParamFrozenDict()
-	{
-		EnsureEnhanceSkillDescParamCacheIfNeeded();
-		return EnhanceSkillDescParamCache;
 	}
 }

@@ -386,10 +386,9 @@ public class ActivityDirectTrainSubView : ActivitySubViewBase
 	private void RefreshRewardState()
 	{
 		bool receivedVisible = ActivityDirectTrainHelper.IsGetActivityRewards(ActivityId);
-		CommonItemSmallItemGrid[] layoutItemList = RewardListComponent.GetLayoutItemList();
-		for (int i = 0; i < layoutItemList.Length; i++)
+		foreach (CommonItemSmallItemGrid layoutItem in RewardListComponent.GetLayoutItemList())
 		{
-			layoutItemList[i].SetReceivedVisible(receivedVisible);
+			layoutItem.SetReceivedVisible(receivedVisible);
 		}
 	}
 

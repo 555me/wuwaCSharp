@@ -11,15 +11,15 @@ public sealed class EntityStateReadyNotify : IMessage<EntityStateReadyNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int TagIdFieldNumber = 11;
+	public const int TagIdFieldNumber = 10;
 
 	private int tagId_;
 
-	public const int ReadyFieldNumber = 12;
+	public const int ReadyFieldNumber = 15;
 
 	private bool ready_;
 
@@ -178,20 +178,20 @@ public sealed class EntityStateReadyNotify : IMessage<EntityStateReadyNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt64(EntityId);
+		}
 		if (TagId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(TagId);
 		}
 		if (Ready)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteBool(Ready);
-		}
-		if (EntityId != 0L)
-		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt64(EntityId);
+			output.WriteBool(Ready);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class EntityStateReadyNotify : IMessage<EntityStateReadyNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 24u:
+				EntityId = input.ReadInt64();
+				break;
+			case 80u:
 				TagId = input.ReadInt32();
 				break;
-			case 96u:
-				Ready = input.ReadBool();
-				break;
 			case 120u:
-				EntityId = input.ReadInt64();
+				Ready = input.ReadBool();
 				break;
 			}
 		}

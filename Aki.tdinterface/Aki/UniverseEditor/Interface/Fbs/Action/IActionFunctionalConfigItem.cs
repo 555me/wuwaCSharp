@@ -73,11 +73,6 @@ public struct IActionFunctionalConfigItem : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActionFunctionalConfigItem GetRootAsIActionFunctionalConfigItem(ByteBuffer _bb)
 	{
 		return GetRootAsIActionFunctionalConfigItem(_bb, default);
@@ -99,81 +94,5 @@ public struct IActionFunctionalConfigItem : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActionFunctionalConfigItem> CreateIActionFunctionalConfigItem(FlatBufferBuilder builder, EOnlineParticipateRule OnlineParticipateRule = EOnlineParticipateRule.AnyPlayer, bool IsDetectScreenOccupation = false, bool IsWithResultOnly = false, bool IsOperatePlayer = false, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddNullMask(builder, NullMask);
-		AddIsOperatePlayer(builder, IsOperatePlayer);
-		AddIsWithResultOnly(builder, IsWithResultOnly);
-		AddIsDetectScreenOccupation(builder, IsDetectScreenOccupation);
-		AddOnlineParticipateRule(builder, OnlineParticipateRule);
-		return EndIActionFunctionalConfigItem(builder);
-	}
-
-	public static void StartIActionFunctionalConfigItem(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddOnlineParticipateRule(FlatBufferBuilder builder, EOnlineParticipateRule onlineParticipateRule)
-	{
-		builder.AddByte(0, (byte)onlineParticipateRule, (byte)0);
-	}
-
-	public static void AddIsDetectScreenOccupation(FlatBufferBuilder builder, bool isDetectScreenOccupation)
-	{
-		builder.AddBool(1, isDetectScreenOccupation, false);
-	}
-
-	public static void AddIsWithResultOnly(FlatBufferBuilder builder, bool isWithResultOnly)
-	{
-		builder.AddBool(2, isWithResultOnly, false);
-	}
-
-	public static void AddIsOperatePlayer(FlatBufferBuilder builder, bool isOperatePlayer)
-	{
-		builder.AddBool(3, isOperatePlayer, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IActionFunctionalConfigItem> EndIActionFunctionalConfigItem(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActionFunctionalConfigItem>(builder.EndTable());
-	}
-
-	public IActionFunctionalConfigItemT UnPack()
-	{
-		IActionFunctionalConfigItemT actionFunctionalConfigItemT = new IActionFunctionalConfigItemT();
-		UnPackTo(actionFunctionalConfigItemT);
-		return actionFunctionalConfigItemT;
-	}
-
-	public void UnPackTo(IActionFunctionalConfigItemT _o)
-	{
-		_o.OnlineParticipateRule = OnlineParticipateRule;
-		_o.IsDetectScreenOccupation = IsDetectScreenOccupation;
-		_o.IsWithResultOnly = IsWithResultOnly;
-		_o.IsOperatePlayer = IsOperatePlayer;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IActionFunctionalConfigItem> Pack(FlatBufferBuilder builder, IActionFunctionalConfigItemT _o)
-	{
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActionFunctionalConfigItem(builder, _o.OnlineParticipateRule, _o.IsDetectScreenOccupation, _o.IsWithResultOnly, _o.IsOperatePlayer, _o.NullMask);
 	}
 }

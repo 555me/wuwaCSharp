@@ -150,6 +150,10 @@ public class SmallItemGrid : ItemGridBase
 		{
 			ApplyWeaponSmallItemGrid(parameters as WeaponSmallItemGrid);
 		}
+		if (parameters.Type == ESmallItemGridType.VehicleIntegration)
+		{
+			ApplyVehicleIntegrationSmallItemGrid(parameters as VehicleIntegrationSmallItemGrid);
+		}
 		RefreshComponentVisible();
 		RefreshComponentHierarchyIndex();
 	}
@@ -287,6 +291,27 @@ public class SmallItemGrid : ItemGridBase
 			SetWeaponResonanceLevel(parameters.ResonanceLevel);
 			SetWeaponFlagVisible(parameters.IsWeaponFlagVisible);
 			ApplyWeaponBaseDisplay(parameters);
+		}
+	}
+
+	public void ApplyVehicleIntegrationSmallItemGrid(VehicleIntegrationSmallItemGrid? parameters)
+	{
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		if (parameters != null)
+		{
+			VehicleIntegration value = ConfigVehicleIntegrationById.GetConfig(parameters.VehicleId.Value, true).Value;
+			ExploreTools value2 = ConfigExploreToolsByPhantomSkillId.GetConfig(value.Id, true).Value;
+			string icon = value2.Icon;
+			UUITexture? texture = GetTexture(1);
+			if (texture != null)
+			{
+				((UUIItem)texture).SetUIActive(false);
+			}
+			SetIconSprite(icon);
+			SetNewFlagVisible(parameters.IsNewVisible);
 		}
 	}
 
@@ -448,6 +473,82 @@ public class SmallItemGrid : ItemGridBase
 		RefreshTopRightText(parameters);
 		SetExtendToggleEnable(bEnable: true);
 		RefreshSkin(parameters, itemConfigId);
+		SmallItemGridMechaComponentParams mechaIconParams = GetMechaIconParams(itemConfigId.GetValueOrDefault(), eItemDataType);
+		if (mechaIconParams != null)
+		{
+			RefreshComponent(typeof(SmallItemGridMechaComponent), true, mechaIconParams);
+		}
+	}
+
+	private SmallItemGridMechaComponentParams? GetMechaIconParams(int itemId, InventoryDefine.EItemDataType? itemType)
+	{
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+		MechaPart value2;
+		switch (itemType)
+		{
+		case InventoryDefine.EItemDataType.MechaPartItem:
+		{
+			Nullable config3 = ConfigMechaPartById.GetConfig(itemId, true);
+			if (!config3.HasValue)
+			{
+				return null;
+			}
+			SmallItemGridMechaComponentParams smallItemGridMechaComponentParams2 = new SmallItemGridMechaComponentParams();
+			value2 = config3.Value;
+			smallItemGridMechaComponentParams2.PartType = (EMechaPartType)value2.PartTypeId;
+			smallItemGridMechaComponentParams2.ZoneId = 0;
+			return smallItemGridMechaComponentParams2;
+		}
+		case InventoryDefine.EItemDataType.MechaDyeColorItem:
+		{
+			Nullable config4 = ConfigMechaDyeColorById.GetConfig(itemId, true);
+			if (!config4.HasValue)
+			{
+				return null;
+			}
+			SmallItemGridMechaComponentParams smallItemGridMechaComponentParams3 = new SmallItemGridMechaComponentParams();
+			MechaDyeColor value3 = config4.Value;
+			smallItemGridMechaComponentParams3.PartType = (EMechaPartType)value3.PartTypeId;
+			value3 = config4.Value;
+			smallItemGridMechaComponentParams3.ZoneId = value3.ZoneId;
+			return smallItemGridMechaComponentParams3;
+		}
+		case InventoryDefine.EItemDataType.MechaChromaItem:
+		{
+			Nullable config = ConfigMechaChromaById.GetConfig(itemId, true);
+			if (!config.HasValue)
+			{
+				break;
+			}
+			MechaChroma value = config.Value;
+			if (value.LimitPartIdsLength > 0)
+			{
+				value = config.Value;
+				Nullable config2 = ConfigMechaPartById.GetConfig(value.LimitPartIds(0), true);
+				if (config2.HasValue)
+				{
+					SmallItemGridMechaComponentParams smallItemGridMechaComponentParams = new SmallItemGridMechaComponentParams();
+					value2 = config2.Value;
+					smallItemGridMechaComponentParams.PartType = (EMechaPartType)value2.PartTypeId;
+					smallItemGridMechaComponentParams.ZoneId = 0;
+					return smallItemGridMechaComponentParams;
+				}
+			}
+			break;
+		}
+		}
+		return null;
 	}
 
 	public void SetElement(int? elementId)

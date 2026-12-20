@@ -31,7 +31,7 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 
 	private AnimalMoveToController? AnimalMoveToController;
 
-	private Vector? TargetCache;
+	private FVectorDouble TargetCache;
 
 	private double EndTime;
 
@@ -58,6 +58,12 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 	private static int __PropertyOffset_RootMotion;
 
 	private static int __PropertyOffset_DistanceErrorThreshold;
+
+	private static int __PropertyOffset_IsFly;
+
+	private static int __PropertyOffset_EnablePitchRotation;
+
+	private static int __PropertyOffset_CheckWater;
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe ECharState MoveState
@@ -150,6 +156,45 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 		}
 	}
 
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool IsFly
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsFly);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_IsFly) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool EnablePitchRotation
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnablePitchRotation);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_EnablePitchRotation) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool CheckWater
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_CheckWater);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_CheckWater) = value;
+		}
+	}
+
 	static TsTaskAnimalMoveTo()
 	{
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
@@ -161,6 +206,7 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 		AnimalValidMoveState.Add(ECharMoveState.Walk);
 		AnimalValidMoveState.Add(ECharMoveState.Run);
 		AnimalValidMoveState.Add(ECharMoveState.NormalSwim);
+		AnimalValidMoveState.Add(ECharMoveState.Flying);
 		StaticVariablesInited = true;
 	}
 
@@ -176,21 +222,21 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 		AnimalValidMoveState.Add(ECharMoveState.Walk);
 		AnimalValidMoveState.Add(ECharMoveState.Run);
 		AnimalValidMoveState.Add(ECharMoveState.NormalSwim);
+		AnimalValidMoveState.Add(ECharMoveState.Flying);
 		StaticVariablesInited = true;
 	}
 
 	private void InitTsVariables(Entity entity)
 	{
-		if (!IsInitTsVariables)
+		if (!IsInitTsVariables || GlobalData.IsPlayInEditor)
 		{
 			TsMoveState = (ECharMoveState)MoveState;
 			TsNavigationOn = NavigationOn;
 			TsTargetLocation = TargetLocation;
 			TsLimitTime = LimitTime * TimeUtil.Instance.InverseMillisecond;
 			TsTurnSpeed = TurnSpeed;
-			TargetCache = Vector.Create();
 			TsRootMotion = RootMotion;
-			TsDistanceErrorThreshold = ((TsMoveState == ECharMoveState.NormalSwim) ? ((float)DistanceErrorThreshold) : ((float)Math.Max(100, DistanceErrorThreshold)));
+			TsDistanceErrorThreshold = ((TsMoveState == ECharMoveState.NormalSwim || IsFly) ? ((float)((DistanceErrorThreshold > 0) ? DistanceErrorThreshold : 100)) : ((float)Math.Max(100, DistanceErrorThreshold)));
 			IsInitTsVariables = true;
 		}
 	}
@@ -221,8 +267,15 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 	{
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
 		if (!StaticVariablesInited)
 		{
 			InitStaticVariables();
@@ -238,6 +291,15 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 			return;
 		}
+		if (aiController.CharActorComp == null)
+		{
+			Log instance2 = Log.Instance;
+			val = ((UnrealUObject)ownerController).GetClass();
+			(string, object) reference2 = ("Type", val.GetName());
+			instance2.Error((ELogModule)27, (ELogAuthor)30, "错误的Controller类型: 无CharActorComp", new ReadOnlySpan<(string, object)>(in reference2));
+			((UBTTask_BlueprintBase)this).FinishExecute(false);
+			return;
+		}
 		CharacterActorComponent? charActorComp = aiController.CharActorComp;
 		Entity val2 = ((charActorComp != null) ? ((EntityComponent)charActorComp).Entity : null);
 		if (val2 == null || !((ObjectBase)val2).Valid)
@@ -246,19 +308,34 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 			return;
 		}
 		InitTsVariables(val2);
-		if (!AnimalValidMoveState.Contains(TsMoveState))
+		if (!IsFly && !AnimalValidMoveState.Contains(TsMoveState))
 		{
-			Log instance2 = Log.Instance;
+			Log instance3 = Log.Instance;
 			val = ((UnrealUObject)ownerController).GetClass();
-			(string, object) reference2 = ("Type", val.GetName());
-			instance2.Error((ELogModule)27, (ELogAuthor)30, "错误的移动状态", new ReadOnlySpan<(string, object)>(in reference2));
+			(string, object) reference3 = ("Type", val.GetName());
+			instance3.Error((ELogModule)27, (ELogAuthor)30, "错误的移动状态", new ReadOnlySpan<(string, object)>(in reference3));
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 			return;
 		}
 		Vector vectorValueByEntity = BlackboardController.Instance.GetVectorValueByEntity(((ObjectBase)val2).Id, TsTargetLocation);
-		TargetCache.DeepCopy((IVector)(object)vectorValueByEntity);
+		if (vectorValueByEntity == null)
+		{
+			((UBTTask_BlueprintBase)this).FinishExecute(false);
+			return;
+		}
+		TargetCache = new FVectorDouble((double)vectorValueByEntity.X, (double)vectorValueByEntity.Y, (double)vectorValueByEntity.Z);
+		if (CheckWater && !AiWaterHelper.IsInWater(in TargetCache))
+		{
+			Log instance4 = Log.Instance;
+			val = ((UnrealUObject)ownerController).GetClass();
+			(string, object) reference4 = ("Type", val.GetName());
+			instance4.Warn((ELogModule)27, (ELogAuthor)30, "目标不在水里", new ReadOnlySpan<(string, object)>(in reference4));
+			((UBTTask_BlueprintBase)this).FinishExecute(false);
+			return;
+		}
+		ECharMoveState moveState = (AnimalValidMoveState.Contains(TsMoveState) ? TsMoveState : ECharMoveState.Flying);
 		AnimalMoveToController = new AnimalMoveToController(val2);
-		AnimalMoveToController.Init(TsMoveState, TsRootMotion);
+		AnimalMoveToController.Init(moveState, TsRootMotion, IsFly, EnablePitchRotation);
 		AnimalMoveToController.Start(TargetCache, TsNavigationOn, TsTurnSpeed, TsDistanceErrorThreshold);
 		EndTime = double.MaxValue;
 		if (TsLimitTime > 0.0)
@@ -292,6 +369,23 @@ public class TsTaskAnimalMoveTo : TsTaskAbortImmediatelyBase, IStaticVariableRes
 
 	protected virtual void ReceiveTickAI_Implementation(AAIController? ownerController, APawn? controlledPawn, float deltaSeconds)
 	{
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		if (CheckWater)
+		{
+			CharacterActorComponent characterActorComponent = (ownerController as TsAiController)?.AiController?.CharActorComp;
+			if (characterActorComponent == null || !AiWaterHelper.IsInWater(characterActorComponent.ActorLocation))
+			{
+				Log instance = Log.Instance;
+				UClassStackOnlyPtr val = ((UnrealUObject)ownerController).GetClass();
+				(string, object) reference = ("Type", val.GetName());
+				instance.Warn((ELogModule)27, (ELogAuthor)30, "自身坐标不在水里", new ReadOnlySpan<(string, object)>(in reference));
+				Finish(bSuccess: false);
+				return;
+			}
+		}
 		if (TsLimitTime > 0.0 && EndTime < Time.Instance.WorldTime)
 		{
 			AnimalMoveToController.Stop();

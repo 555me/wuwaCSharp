@@ -48,11 +48,6 @@ public struct IFollowTrackToFoundation : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFollowTrackToFoundation GetRootAsIFollowTrackToFoundation(ByteBuffer _bb)
 	{
 		return GetRootAsIFollowTrackToFoundation(_bb, default);
@@ -74,75 +69,5 @@ public struct IFollowTrackToFoundation : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFollowTrackToFoundation> CreateIFollowTrackToFoundation(FlatBufferBuilder builder, EFollowTrackEndType Type = EFollowTrackEndType.ToStart, int FoundationId = 0, Offset<IVectorInfo> FinalOffsetOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddFinalOffset(builder, FinalOffsetOffset);
-		AddFoundationId(builder, FoundationId);
-		AddType(builder, Type);
-		return EndIFollowTrackToFoundation(builder);
-	}
-
-	public static void StartIFollowTrackToFoundation(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EFollowTrackEndType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddFoundationId(FlatBufferBuilder builder, int foundationId)
-	{
-		builder.AddInt(1, foundationId, 0);
-	}
-
-	public static void AddFinalOffset(FlatBufferBuilder builder, Offset<IVectorInfo> finalOffsetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, finalOffsetOffset.Value, 0);
-	}
-
-	public static Offset<IFollowTrackToFoundation> EndIFollowTrackToFoundation(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFollowTrackToFoundation>(builder.EndTable());
-	}
-
-	public IFollowTrackToFoundationT UnPack()
-	{
-		IFollowTrackToFoundationT followTrackToFoundationT = new IFollowTrackToFoundationT();
-		UnPackTo(followTrackToFoundationT);
-		return followTrackToFoundationT;
-	}
-
-	public void UnPackTo(IFollowTrackToFoundationT _o)
-	{
-		_o.Type = Type;
-		_o.FoundationId = FoundationId;
-		_o.FinalOffset = (FinalOffset.HasValue ? FinalOffset.Value.UnPack() : null);
-	}
-
-	public static Offset<IFollowTrackToFoundation> Pack(FlatBufferBuilder builder, IFollowTrackToFoundationT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> finalOffsetOffset = ((_o.FinalOffset == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.FinalOffset));
-		return CreateIFollowTrackToFoundation(builder, _o.Type, _o.FoundationId, finalOffsetOffset);
 	}
 }

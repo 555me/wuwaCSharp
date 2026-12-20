@@ -13,19 +13,19 @@ public sealed class GachaAccumulateRewardRequest : IMessage<GachaAccumulateRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GachaAccumulateIdFieldNumber = 11;
+	public const int GachaAccumulateIdFieldNumber = 9;
 
 	private int gachaAccumulateId_;
 
-	public const int RewardIdFieldNumber = 8;
+	public const int RewardIdFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_rewardId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_rewardId_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> rewardId_ = new RepeatedField<int>();
 
-	public const int SelectedIdFieldNumber = 14;
+	public const int SelectedIdFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_selectedId_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_selectedId_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> selectedId_ = new RepeatedField<int>();
 
@@ -158,13 +158,13 @@ public sealed class GachaAccumulateRewardRequest : IMessage<GachaAccumulateRewar
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		rewardId_.WriteTo(ref output, _repeated_rewardId_codec);
+		selectedId_.WriteTo(ref output, _repeated_selectedId_codec);
 		if (GachaAccumulateId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(GachaAccumulateId);
 		}
-		selectedId_.WriteTo(ref output, _repeated_selectedId_codec);
+		rewardId_.WriteTo(ref output, _repeated_rewardId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,16 +224,16 @@ public sealed class GachaAccumulateRewardRequest : IMessage<GachaAccumulateRewar
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-			case 66u:
-				rewardId_.AddEntriesFrom(ref input, _repeated_rewardId_codec);
+			case 56u:
+			case 58u:
+				selectedId_.AddEntriesFrom(ref input, _repeated_selectedId_codec);
 				break;
-			case 88u:
+			case 72u:
 				GachaAccumulateId = input.ReadInt32();
 				break;
-			case 112u:
-			case 114u:
-				selectedId_.AddEntriesFrom(ref input, _repeated_selectedId_codec);
+			case 104u:
+			case 106u:
+				rewardId_.AddEntriesFrom(ref input, _repeated_rewardId_codec);
 				break;
 			}
 		}

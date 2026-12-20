@@ -13,15 +13,15 @@ public sealed class RoleTowerPhantomAddAttrsUpdateNotify : IMessage<RoleTowerPha
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomAddAttrsFieldNumber = 15;
+	public const int PhantomAddAttrsFieldNumber = 12;
 
-	private static readonly Codec<int, int> _map_phantomAddAttrs_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 122u);
+	private static readonly Codec<int, int> _map_phantomAddAttrs_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
 
 	private readonly MapField<int, int> phantomAddAttrs_ = new MapField<int, int>();
 
-	public const int PhantomAddAttrInfosFieldNumber = 5;
+	public const int PhantomAddAttrInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<RoleTowerPhantomAddAttr> _repeated_phantomAddAttrInfos_codec = FieldCodec.ForMessage<RoleTowerPhantomAddAttr>(42u, RoleTowerPhantomAddAttr.Parser);
+	private static readonly FieldCodec<RoleTowerPhantomAddAttr> _repeated_phantomAddAttrInfos_codec = FieldCodec.ForMessage<RoleTowerPhantomAddAttr>(18u, RoleTowerPhantomAddAttr.Parser);
 
 	private readonly RepeatedField<RoleTowerPhantomAddAttr> phantomAddAttrInfos_ = new RepeatedField<RoleTowerPhantomAddAttr>();
 
@@ -184,10 +184,10 @@ public sealed class RoleTowerPhantomAddAttrsUpdateNotify : IMessage<RoleTowerPha
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 18u:
 				phantomAddAttrInfos_.AddEntriesFrom(ref input, _repeated_phantomAddAttrInfos_codec);
 				break;
-			case 122u:
+			case 98u:
 				phantomAddAttrs_.AddEntriesFrom(ref input, _map_phantomAddAttrs_codec);
 				break;
 			}

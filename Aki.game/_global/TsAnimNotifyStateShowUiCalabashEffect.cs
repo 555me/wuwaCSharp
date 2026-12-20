@@ -250,13 +250,13 @@ public class TsAnimNotifyStateShowUiCalabashEffect : UKuroEffectMakerANS, IUnrea
 		{
 			if (!ParamsMap.ContainsKey(meshComp))
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 			AnimNotifyStateUiEffectParams animNotifyStateUiEffectParams = ParamsMap[meshComp];
 			if (animNotifyStateUiEffectParams == null || animNotifyStateUiEffectParams.UiEffectAnsContext == null)
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)44, "AnimNotifyStateEffect未成对，UiEffectAnsContext为空", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 			if ((owner as TsUiSceneRoleActor).Model != null)

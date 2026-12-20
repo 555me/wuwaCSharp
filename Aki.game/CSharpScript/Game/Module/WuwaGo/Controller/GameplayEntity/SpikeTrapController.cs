@@ -139,7 +139,7 @@ public class SpikeTrapController : GameplayEntityControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("trapId", spikeTrapController.Entity.Id);
 						buffer[1] = ("targetId", wuWaGoRole.Id);
-						instance.Info((ELogModule)348, (ELogAuthor)19, "地刺陷阱击杀", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)351, (ELogAuthor)19, "地刺陷阱击杀", (ReadOnlySpan<(string, object)>)buffer);
 						val2 = UniTask.WhenAll(new UniTask[2]
 						{
 							spikeTrapController.PlaySinkOnRole(wuWaGoRole, FallSinkDepthCm, FallSinkDurationMs),

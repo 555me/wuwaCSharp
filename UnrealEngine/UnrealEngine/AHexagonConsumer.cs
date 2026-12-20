@@ -48,8 +48,6 @@ public class AHexagonConsumer : AFSRayCastingActor, IUnrealUObject, IUnrealObjec
 
 	internal static int __PropertyOffset_FadeRate;
 
-	private static nint __afterBeginPlay_NativeFunctionPtr;
-
 	public unsafe USceneComponent? Root
 	{
 		get
@@ -235,11 +233,13 @@ public class AHexagonConsumer : AFSRayCastingActor, IUnrealUObject, IUnrealObjec
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe void afterBeginPlay()
+	public void afterBeginPlay()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __afterBeginPlay_NativeFunctionPtr, null);
+		__afterBeginPlay_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __afterBeginPlay_Internal(nint @this);
 
 	static AHexagonConsumer()
 	{

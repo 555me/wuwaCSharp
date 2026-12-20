@@ -11,15 +11,15 @@ public sealed class PressRequest : IMessage<PressRequest>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PayloadSizeFieldNumber = 4;
+	public const int PayloadSizeFieldNumber = 14;
 
 	private int payloadSize_;
 
-	public const int NotifyCountFieldNumber = 2;
+	public const int NotifyCountFieldNumber = 13;
 
 	private int notifyCount_;
 
-	public const int PayloadFieldNumber = 14;
+	public const int PayloadFieldNumber = 11;
 
 	private ByteString payload_ = ByteString.Empty;
 
@@ -178,20 +178,20 @@ public sealed class PressRequest : IMessage<PressRequest>, IMessage, IEquatable<
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Payload.Length != 0)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteBytes(Payload);
+		}
 		if (NotifyCount != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(NotifyCount);
 		}
 		if (PayloadSize != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(PayloadSize);
-		}
-		if (Payload.Length != 0)
-		{
-			output.WriteRawTag((byte)114);
-			output.WriteBytes(Payload);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PressRequest : IMessage<PressRequest>, IMessage, IEquatable<
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 90u:
+				Payload = input.ReadBytes();
+				break;
+			case 104u:
 				NotifyCount = input.ReadInt32();
 				break;
-			case 32u:
+			case 112u:
 				PayloadSize = input.ReadInt32();
-				break;
-			case 114u:
-				Payload = input.ReadBytes();
 				break;
 			}
 		}

@@ -122,6 +122,22 @@ public class IMotorCatapultParam : ICatapultParam
 		}
 	}
 
+	public override bool? InheritVelocityOnRedirect
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.InheritVelocityOnRedirect;
+			}
+			return PocoInterface?.InheritVelocityOnRedirect;
+		}
+		set
+		{
+			GetOrCreatePoco().InheritVelocityOnRedirect = value;
+		}
+	}
+
 	public virtual VectorInfo? P2Rot
 	{
 		get
@@ -168,7 +184,7 @@ public class IMotorCatapultParam : ICatapultParam
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IMotorCatapultParam 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IMotorCatapultParam_SetValue());
 	}
@@ -206,6 +222,7 @@ public class IMotorCatapultParam : ICatapultParam
 			Gravity = Gravity,
 			Time = Time,
 			MotionCurve = MotionCurve,
+			InheritVelocityOnRedirect = InheritVelocityOnRedirect,
 			P2Rot = P2Rot,
 			P2RotCurve = P2RotCurve
 		};

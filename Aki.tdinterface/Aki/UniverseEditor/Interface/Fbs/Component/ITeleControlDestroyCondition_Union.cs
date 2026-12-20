@@ -6,5 +6,6 @@ public enum ITeleControlDestroyCondition_Union : byte
 	ITeleControlDestroyCondition,
 	ILetGoDestroyCondition,
 	ICreateBulletDestroyCondition,
-	IThrowDestroyCondition
+	IThrowDestroyCondition,
+	IThrowNotMatchedDestroyCondition
 }

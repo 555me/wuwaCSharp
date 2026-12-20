@@ -13,9 +13,9 @@ public sealed class RoverRogueGainGetOrLoseNotify : IMessage<RoverRogueGainGetOr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoverRogueGainEntryIncIdGetFieldNumber = 9;
+	public const int RoverRogueGainEntryIncIdGetFieldNumber = 10;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_roverRogueGainEntryIncIdGet_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(74u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_roverRogueGainEntryIncIdGet_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(82u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> roverRogueGainEntryIncIdGet_ = new RepeatedField<RoverRogueGainEntry>();
 
@@ -25,9 +25,9 @@ public sealed class RoverRogueGainGetOrLoseNotify : IMessage<RoverRogueGainGetOr
 
 	private readonly RepeatedField<RoverRogueGainEntry> roverRogueGainEntryIncIdLose_ = new RepeatedField<RoverRogueGainEntry>();
 
-	public const int DataFieldNumber = 4;
+	public const int DataFieldNumber = 9;
 
-	private static readonly FieldCodec<RoverRogueGetOrLoseData> _repeated_data_codec = FieldCodec.ForMessage<RoverRogueGetOrLoseData>(34u, RoverRogueGetOrLoseData.Parser);
+	private static readonly FieldCodec<RoverRogueGetOrLoseData> _repeated_data_codec = FieldCodec.ForMessage<RoverRogueGetOrLoseData>(74u, RoverRogueGetOrLoseData.Parser);
 
 	private readonly RepeatedField<RoverRogueGetOrLoseData> data_ = new RepeatedField<RoverRogueGetOrLoseData>();
 
@@ -147,8 +147,8 @@ public sealed class RoverRogueGainGetOrLoseNotify : IMessage<RoverRogueGainGetOr
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		data_.WriteTo(ref output, _repeated_data_codec);
 		roverRogueGainEntryIncIdLose_.WriteTo(ref output, _repeated_roverRogueGainEntryIncIdLose_codec);
+		data_.WriteTo(ref output, _repeated_data_codec);
 		roverRogueGainEntryIncIdGet_.WriteTo(ref output, _repeated_roverRogueGainEntryIncIdGet_codec);
 		if (_unknownFields != null)
 		{
@@ -203,13 +203,13 @@ public sealed class RoverRogueGainGetOrLoseNotify : IMessage<RoverRogueGainGetOr
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
-				data_.AddEntriesFrom(ref input, _repeated_data_codec);
-				break;
 			case 50u:
 				roverRogueGainEntryIncIdLose_.AddEntriesFrom(ref input, _repeated_roverRogueGainEntryIncIdLose_codec);
 				break;
 			case 74u:
+				data_.AddEntriesFrom(ref input, _repeated_data_codec);
+				break;
+			case 82u:
 				roverRogueGainEntryIncIdGet_.AddEntriesFrom(ref input, _repeated_roverRogueGainEntryIncIdGet_codec);
 				break;
 			}

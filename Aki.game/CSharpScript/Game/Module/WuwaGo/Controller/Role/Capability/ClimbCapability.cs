@@ -60,11 +60,11 @@ public class ClimbCapability : CapabilityBase
 				_003CstandGrid_003E5__2 = climbCapability.GetStandGrid();
 				if (_003CstandGrid_003E5__2 == null || (int)_003CstandGrid_003E5__2.GridShape != 1)
 				{
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "GroundToWall:当前不在H格", new ReadOnlySpan<(string, object)>(("standGridId", (object)_003CstandGrid_003E5__2?.Id)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "GroundToWall:当前不在H格", new ReadOnlySpan<(string, object)>(("standGridId", (object)_003CstandGrid_003E5__2?.Id)));
 				}
 				else if ((int)targetVerticalGrid.GridShape != 0)
 				{
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "GroundToWall:目标不是V格", new ReadOnlySpan<(string, object)>(("gridId", (object)targetVerticalGrid.Id)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "GroundToWall:目标不是V格", new ReadOnlySpan<(string, object)>(("gridId", (object)targetVerticalGrid.Id)));
 				}
 				else if (climbCapability.Role.IsActorValid())
 				{
@@ -86,7 +86,7 @@ public class ClimbCapability : CapabilityBase
 						}
 						goto IL_01d6;
 					}
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "GroundToWall:缺少montage", new ReadOnlySpan<(string, object)>(("type", (object)climbCapability.Role.Type)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "GroundToWall:缺少montage", new ReadOnlySpan<(string, object)>(("type", (object)climbCapability.Role.Type)));
 				}
 				goto end_IL_000e;
 				IL_01d6:
@@ -171,11 +171,11 @@ public class ClimbCapability : CapabilityBase
 				_003CstandGrid_003E5__2 = climbCapability.GetStandGrid();
 				if (_003CstandGrid_003E5__2 == null || (int)_003CstandGrid_003E5__2.GridShape != 0)
 				{
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "MoveOnWall:当前不在V格", new ReadOnlySpan<(string, object)>(("standGridId", (object)_003CstandGrid_003E5__2?.Id)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "MoveOnWall:当前不在V格", new ReadOnlySpan<(string, object)>(("standGridId", (object)_003CstandGrid_003E5__2?.Id)));
 				}
 				else if ((int)targetVertical.GridShape != 0)
 				{
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "MoveOnWall:目标不是V格", new ReadOnlySpan<(string, object)>(("gridId", (object)targetVertical.Id)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "MoveOnWall:目标不是V格", new ReadOnlySpan<(string, object)>(("gridId", (object)targetVertical.Id)));
 				}
 				else if (climbCapability.Role.IsActorValid())
 				{
@@ -186,7 +186,7 @@ public class ClimbCapability : CapabilityBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("from", ((object)_003CstandGrid_003E5__2.Coordinate).ToString());
 						buffer[1] = ("to", ((object)targetVertical.Coordinate).ToString());
-						instance.Warn((ELogModule)348, (ELogAuthor)19, "MoveOnWall:不支持的相邻关系（如拐角V）", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)351, (ELogAuthor)19, "MoveOnWall:不支持的相邻关系（如拐角V）", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{
@@ -209,7 +209,7 @@ public class ClimbCapability : CapabilityBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("type", climbCapability.Role.Type);
 						buffer2[1] = ("action", eWuWaGoClimbMontage);
-						instance2.Error((ELogModule)348, (ELogAuthor)19, "MoveOnWall:缺少montage", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)351, (ELogAuthor)19, "MoveOnWall:缺少montage", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 				}
 				goto end_IL_000e;
@@ -296,11 +296,11 @@ public class ClimbCapability : CapabilityBase
 				_003CstandGrid_003E5__2 = climbCapability.GetStandGrid();
 				if (_003CstandGrid_003E5__2 == null || (int)_003CstandGrid_003E5__2.GridShape != 0)
 				{
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "WallToGround:当前不在V格", new ReadOnlySpan<(string, object)>(("standGridId", (object)_003CstandGrid_003E5__2?.Id)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "WallToGround:当前不在V格", new ReadOnlySpan<(string, object)>(("standGridId", (object)_003CstandGrid_003E5__2?.Id)));
 				}
 				else if ((int)targetHorizontalGrid.GridShape != 1)
 				{
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "WallToGround:目标不是H格", new ReadOnlySpan<(string, object)>(("gridId", (object)targetHorizontalGrid.Id)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "WallToGround:目标不是H格", new ReadOnlySpan<(string, object)>(("gridId", (object)targetHorizontalGrid.Id)));
 				}
 				else if (climbCapability.Role.IsActorValid())
 				{
@@ -320,7 +320,7 @@ public class ClimbCapability : CapabilityBase
 						}
 						goto IL_01c8;
 					}
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "WallToGround:缺少montage", new ReadOnlySpan<(string, object)>(("type", (object)climbCapability.Role.Type)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "WallToGround:缺少montage", new ReadOnlySpan<(string, object)>(("type", (object)climbCapability.Role.Type)));
 				}
 				goto end_IL_000e;
 				IL_01c8:
@@ -470,7 +470,7 @@ public class ClimbCapability : CapabilityBase
 			IWallFrame wallFrame = vGrid.WallFrame;
 			if (wallFrame == null)
 			{
-				Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "FaceTowardsWallNormal:拿不到wallFrame", new ReadOnlySpan<(string, object)>(("vGrid", (object)((object)vGrid.Coordinate).ToString())));
+				Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "FaceTowardsWallNormal:拿不到wallFrame", new ReadOnlySpan<(string, object)>(("vGrid", (object)((object)vGrid.Coordinate).ToString())));
 				return;
 			}
 			Transform originTransform = WuWaGoModel.Instance.GameData.OriginTransform;

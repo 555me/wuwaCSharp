@@ -24,5 +24,6 @@ public enum ETdDeveloper
 	LC,
 	ZZYY,
 	LBY,
-	LYW
+	LYW,
+	ZWC
 }

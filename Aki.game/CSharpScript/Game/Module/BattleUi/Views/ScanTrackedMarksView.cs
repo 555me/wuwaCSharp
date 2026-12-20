@@ -13,6 +13,8 @@ public class ScanTrackedMarksView : BattleChildView
 
 	private readonly HashSet<int> TrackedMarksLoaded = new HashSet<int>();
 
+	private readonly Dictionary<int, int> SpriteLoadIds = new Dictionary<int, int>();
+
 	public override void Initialize(object? param = null)
 	{
 		base.Initialize(param);
@@ -23,6 +25,11 @@ public class ScanTrackedMarksView : BattleChildView
 	{
 		base.Reset();
 		UnbindEvents();
+		foreach (int value in SpriteLoadIds.Values)
+		{
+			LguiSpriteManager.Instance.CancelAsyncLoad(value);
+		}
+		SpriteLoadIds.Clear();
 		TrackedMarks.Clear();
 	}
 
@@ -40,8 +47,8 @@ public class ScanTrackedMarksView : BattleChildView
 		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
 		if (scanComposite == null || scanComposite.ScanInfos.Count <= 0)
 		{
 			return;
@@ -65,8 +72,12 @@ public class ScanTrackedMarksView : BattleChildView
 			{
 				continue;
 			}
-			ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(scanInfoConfig.IconPath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+			CancelSpriteLoad(entityId);
+			bool isCompleted = false;
+			int value = LguiSpriteManager.Instance.LoadAsync(scanInfoConfig.IconPath, (ULGUISpriteData_BaseObject? sprite) =>
 			{
+				isCompleted = true;
+				SpriteLoadIds.Remove(entityId);
 				if (sprite != null && ((UnrealObject)sprite).IsValid() && actor != null && TrackedMarksLoaded.Contains(entityId))
 				{
 					Vector val = Vector.Create(scanInfoConfig.Offset);
@@ -74,7 +85,11 @@ public class ScanTrackedMarksView : BattleChildView
 					GravityUtils.Instance.RotatedVectorByActorInitGravity(component, val);
 					InnerAddTrackMark(entityId, sprite, 0f, string.Empty, null, actor, Vector.Create((IVector)(object)val), level, showDistance, needClampToEllipse);
 				}
-			}), 100, "js_undefined");
+			}, 100);
+			if (!isCompleted)
+			{
+				SpriteLoadIds[entityId] = value;
+			}
 			break;
 		}
 	}
@@ -82,9 +97,18 @@ public class ScanTrackedMarksView : BattleChildView
 	private void ScanTrackedEnd(int entityId)
 	{
 		TrackedMarksLoaded.Remove(entityId);
+		CancelSpriteLoad(entityId);
 		if (TrackedMarks.Remove(entityId, out ScanTrackedMarks value))
 		{
 			value.ToClose();
+		}
+	}
+
+	private void CancelSpriteLoad(int entityId)
+	{
+		if (SpriteLoadIds.Remove(entityId, out var value))
+		{
+			LguiSpriteManager.Instance.CancelAsyncLoad(value);
 		}
 	}
 

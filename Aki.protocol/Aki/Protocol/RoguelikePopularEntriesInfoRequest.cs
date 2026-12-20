@@ -11,11 +11,11 @@ public sealed class RoguelikePopularEntriesInfoRequest : IMessage<RoguelikePopul
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 7;
+	public const int InstIdFieldNumber = 10;
 
 	private int instId_;
 
-	public const int SeasonIdFieldNumber = 4;
+	public const int SeasonIdFieldNumber = 1;
 
 	private int seasonId_;
 
@@ -153,12 +153,12 @@ public sealed class RoguelikePopularEntriesInfoRequest : IMessage<RoguelikePopul
 	{
 		if (SeasonId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SeasonId);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoguelikePopularEntriesInfoRequest : IMessage<RoguelikePopul
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
 				SeasonId = input.ReadInt32();
 				break;
-			case 56u:
+			case 80u:
 				InstId = input.ReadInt32();
 				break;
 			}

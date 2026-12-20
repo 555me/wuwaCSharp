@@ -21,11 +21,6 @@ public struct ISeasonRotationOccupationData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISeasonRotationOccupationData GetRootAsISeasonRotationOccupationData(ByteBuffer _bb)
 	{
 		return GetRootAsISeasonRotationOccupationData(_bb, default);
@@ -47,53 +42,5 @@ public struct ISeasonRotationOccupationData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISeasonRotationOccupationData> CreateISeasonRotationOccupationData(FlatBufferBuilder builder, EOccupationType Type = EOccupationType.Npc)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISeasonRotationOccupationData(builder);
-	}
-
-	public static void StartISeasonRotationOccupationData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EOccupationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISeasonRotationOccupationData> EndISeasonRotationOccupationData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISeasonRotationOccupationData>(builder.EndTable());
-	}
-
-	public ISeasonRotationOccupationDataT UnPack()
-	{
-		ISeasonRotationOccupationDataT seasonRotationOccupationDataT = new ISeasonRotationOccupationDataT();
-		UnPackTo(seasonRotationOccupationDataT);
-		return seasonRotationOccupationDataT;
-	}
-
-	public void UnPackTo(ISeasonRotationOccupationDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISeasonRotationOccupationData> Pack(FlatBufferBuilder builder, ISeasonRotationOccupationDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISeasonRotationOccupationData(builder, _o.Type);
 	}
 }

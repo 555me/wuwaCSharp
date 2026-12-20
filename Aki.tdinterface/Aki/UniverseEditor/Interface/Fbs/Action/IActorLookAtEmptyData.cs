@@ -47,11 +47,6 @@ public struct IActorLookAtEmptyData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorLookAtEmptyData GetRootAsIActorLookAtEmptyData(ByteBuffer _bb)
 	{
 		return GetRootAsIActorLookAtEmptyData(_bb, default);
@@ -73,67 +68,5 @@ public struct IActorLookAtEmptyData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorLookAtEmptyData> CreateIActorLookAtEmptyData(FlatBufferBuilder builder, EActorLookAtMode Type = EActorLookAtMode.Talker, bool Lock = false, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddLock(builder, Lock);
-		AddType(builder, Type);
-		return EndIActorLookAtEmptyData(builder);
-	}
-
-	public static void StartIActorLookAtEmptyData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorLookAtMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLock(FlatBufferBuilder builder, bool @lock)
-	{
-		builder.AddBool(1, @lock, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IActorLookAtEmptyData> EndIActorLookAtEmptyData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorLookAtEmptyData>(builder.EndTable());
-	}
-
-	public IActorLookAtEmptyDataT UnPack()
-	{
-		IActorLookAtEmptyDataT actorLookAtEmptyDataT = new IActorLookAtEmptyDataT();
-		UnPackTo(actorLookAtEmptyDataT);
-		return actorLookAtEmptyDataT;
-	}
-
-	public void UnPackTo(IActorLookAtEmptyDataT _o)
-	{
-		_o.Type = Type;
-		_o.Lock = Lock;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IActorLookAtEmptyData> Pack(FlatBufferBuilder builder, IActorLookAtEmptyDataT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActorLookAtEmptyData(builder, _o.Type, _o.Lock, _o.NullMask);
 	}
 }

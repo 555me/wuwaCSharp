@@ -121,7 +121,7 @@ public class ProtoGachaInfo
 	{
 		if (UsePoolId == 0)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)35, "ProtoGachaInfo.GetCurrentPoolInfo UsePoolId is 0!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)35, "ProtoGachaInfo.GetCurrentPoolInfo UsePoolId is 0!", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return GetPoolInfo(UsePoolId);

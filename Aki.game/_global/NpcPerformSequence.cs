@@ -26,13 +26,13 @@ public class NpcPerformSequence
 		ULevelSequencePlayer? levelSequencePlayer = LevelSequencePlayer;
 		if (levelSequencePlayer != null && ((UnrealObject)levelSequencePlayer).IsValid() && ((UMovieSceneSequencePlayer)LevelSequencePlayer).IsPlaying())
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]开始销毁Npc表现Sequence时，Sequence仍在播放，等播放完成后销毁", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]开始销毁Npc表现Sequence时，Sequence仍在播放，等播放完成后销毁", default(ReadOnlySpan<(string, object)>));
 			((FMulticastScriptDelegate)((UMovieSceneSequencePlayer)LevelSequencePlayer).OnFinished).Clear();
 			((UMovieSceneSequencePlayer)LevelSequencePlayer).OnFinished.Add((Action)OnDestroyedWhenFinished);
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]开始销毁Npc表现Sequence", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]开始销毁Npc表现Sequence", default(ReadOnlySpan<(string, object)>));
 			DestroyInternal();
 		}
 	}
@@ -115,12 +115,12 @@ public class NpcPerformSequence
 		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsValid())
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，LevelSequencePlayer为空或不可用", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，LevelSequencePlayer为空或不可用", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (IsPlaying())
 		{
-			Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，Sequence正在播放中,停止后重新播放", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]尝试播放Npc表现Sequence时，Sequence正在播放中,停止后重新播放", default(ReadOnlySpan<(string, object)>));
 			StopInternal();
 		}
 		BP_CineCamera_C cineCamera = CameraController.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera;
@@ -166,7 +166,7 @@ public class NpcPerformSequence
 		Log instance = Log.Instance;
 		ULevelSequencePlayer? levelSequencePlayer = LevelSequencePlayer;
 		(string, object) reference = ("SequenceName", (levelSequencePlayer != null) ? ((UMovieSceneSequencePlayer)levelSequencePlayer).Sequence : null);
-		instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]开始播放Npc表现Sequence", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]开始播放Npc表现Sequence", new ReadOnlySpan<(string, object)>(in reference));
 		OnFinishedCallback = onFinished;
 		((UMovieSceneSequencePlayer)LevelSequencePlayer).OnFinished.Add((Action)OnFinished);
 		((UMovieSceneSequencePlayer)LevelSequencePlayer).Play();
@@ -174,7 +174,7 @@ public class NpcPerformSequence
 
 	public void Stop()
 	{
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]Npc表现Sequence被停止", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]Npc表现Sequence被停止", default(ReadOnlySpan<(string, object)>));
 		StopInternal();
 	}
 
@@ -231,7 +231,7 @@ public class NpcPerformSequence
 		Log instance = Log.Instance;
 		ULevelSequencePlayer? levelSequencePlayer = LevelSequencePlayer;
 		(string, object) reference = ("SequenceName", (levelSequencePlayer != null) ? ((UMovieSceneSequencePlayer)levelSequencePlayer).Sequence : null);
-		instance.Info((ELogModule)186, (ELogAuthor)37, "[CollectionItemDisplay]Npc表现Sequence播放完成", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)189, (ELogAuthor)37, "[CollectionItemDisplay]Npc表现Sequence播放完成", new ReadOnlySpan<(string, object)>(in reference));
 		Finish();
 	}
 

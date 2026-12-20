@@ -346,7 +346,7 @@ public abstract class HandBookBaseView : UiViewBase
 		{
 			StarItemLayout = new GenericLayoutNew<UiPanelBase>((UUILayoutBase)(object)horizontalLayout, null);
 		}
-		StarItemLayout.RebuildLayoutByDataNew<int>(null, StarCount);
+		StarItemLayout.RebuildLayoutByDataNew(null, StarCount);
 	}
 
 	protected void InitContentItemLayout(List<HandBookContentItemData> contentTextList)

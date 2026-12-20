@@ -5,5 +5,6 @@ public enum ETrackSource
 	Instance,
 	NearbyTrack,
 	SceneGameplay,
-	Quest
+	Quest,
+	PathEffect
 }

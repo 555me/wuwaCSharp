@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct NewTowerLevel : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ScoreLevelRuleCache;
+	private Dictionary<int, int>? ScoreLevelRuleCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -131,11 +130,37 @@ public struct NewTowerLevel : IFlatbufferObject
 		}
 	}
 
-	public int ScoreLevelRuleLength
+	public int SpecialBuffsLength
 	{
 		get
 		{
 			int num = __p.__offset(22);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public int SpecialBuffCount
+	{
+		get
+		{
+			int num = __p.__offset(24);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int ScoreLevelRuleLength
+	{
+		get
+		{
+			int num = __p.__offset(26);
 			if (num == 0)
 			{
 				return 0;
@@ -192,9 +217,29 @@ public struct NewTowerLevel : IFlatbufferObject
 		return __p.__vector_as_array<int>(18) ?? Array.Empty<int>();
 	}
 
-	public DicIntInt? ScoreLevelRule(int j)
+	public int SpecialBuffs(int j)
 	{
 		int num = __p.__offset(22);
+		if (num == 0)
+		{
+			return 0;
+		}
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
+	}
+
+	public Span<int> GetSpecialBuffsBytes()
+	{
+		return __p.__vector_as_span<int>(22, 4);
+	}
+
+	public int[] GetSpecialBuffsArray()
+	{
+		return __p.__vector_as_array<int>(22) ?? Array.Empty<int>();
+	}
+
+	public DicIntInt? ScoreLevelRule(int j)
+	{
+		int num = __p.__offset(26);
 		if (num == 0)
 		{
 			return null;
@@ -234,6 +279,20 @@ public struct NewTowerLevel : IFlatbufferObject
 		}
 	}
 
+	public int[] SpecialBuffs()
+	{
+		return GetSpecialBuffsArray();
+	}
+
+	public IEnumerable<int> SpecialBuffsIter()
+	{
+		int length = SpecialBuffsLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return SpecialBuffs(i);
+		}
+	}
+
 	public int? GetScoreLevelRule(int key)
 	{
 		EnsureScoreLevelRuleCacheIfNeeded();
@@ -248,13 +307,7 @@ public struct NewTowerLevel : IFlatbufferObject
 	{
 		if (ScoreLevelRuleCache == null)
 		{
-			ScoreLevelRuleCache = ScoreLevelRuleIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ScoreLevelRuleCache = ScoreLevelRuleIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetScoreLevelRuleFrozenDict()
-	{
-		EnsureScoreLevelRuleCacheIfNeeded();
-		return ScoreLevelRuleCache;
 	}
 }

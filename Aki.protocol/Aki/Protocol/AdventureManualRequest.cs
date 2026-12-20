@@ -11,7 +11,7 @@ public sealed class AdventureManualRequest : IMessage<AdventureManualRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 7;
+	public const int PlayerIdFieldNumber = 3;
 
 	private int playerId_;
 
@@ -126,7 +126,7 @@ public sealed class AdventureManualRequest : IMessage<AdventureManualRequest>, I
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AdventureManualRequest : IMessage<AdventureManualRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

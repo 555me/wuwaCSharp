@@ -589,7 +589,7 @@ public class MapRogueGridEventView(UiViewInfo info) : UiViewBase(info)
 							}
 							goto IL_0133;
 						}
-						Log.Instance.Error((ELogModule)218, (ELogAuthor)38, "[MapRogue] 无法查询到对应步骤,结束执行", new ReadOnlySpan<(string, object)>(("StepId", (object)stepId)));
+						Log.Instance.Error((ELogModule)221, (ELogAuthor)38, "[MapRogue] 无法查询到对应步骤,结束执行", new ReadOnlySpan<(string, object)>(("StepId", (object)stepId)));
 					}
 					goto end_IL_000e;
 				case 0:
@@ -642,7 +642,7 @@ public class MapRogueGridEventView(UiViewInfo info) : UiViewBase(info)
 					goto end_IL_000e;
 					IL_029c:
 					mapRogueGridEventView.AutoState = false;
-					Log.Instance.Error((ELogModule)218, (ELogAuthor)38, "[MapRogue] 步骤类型生成错误", new ReadOnlySpan<(string, object)>(("StepId", (object)stepId)));
+					Log.Instance.Error((ELogModule)221, (ELogAuthor)38, "[MapRogue] 步骤类型生成错误", new ReadOnlySpan<(string, object)>(("StepId", (object)stepId)));
 					break;
 					IL_022b:
 					mapRogueGridEventView.AutoState = false;

@@ -11,11 +11,11 @@ public sealed class TowerApplyFloorDataResponse : IMessage<TowerApplyFloorDataRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int NeedUpdateSeasonFieldNumber = 10;
+	public const int NeedUpdateSeasonFieldNumber = 9;
 
 	private bool needUpdateSeason_;
 
@@ -151,15 +151,15 @@ public sealed class TowerApplyFloorDataResponse : IMessage<TowerApplyFloorDataRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (NeedUpdateSeason)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(NeedUpdateSeason);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class TowerApplyFloorDataResponse : IMessage<TowerApplyFloorDataRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 80u:
+			case 72u:
 				NeedUpdateSeason = input.ReadBool();
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

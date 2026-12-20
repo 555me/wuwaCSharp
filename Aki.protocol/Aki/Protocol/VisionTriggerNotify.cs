@@ -11,7 +11,7 @@ public sealed class VisionTriggerNotify : IMessage<VisionTriggerNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NumberIdFieldNumber = 6;
+	public const int NumberIdFieldNumber = 15;
 
 	private int numberId_;
 
@@ -126,7 +126,7 @@ public sealed class VisionTriggerNotify : IMessage<VisionTriggerNotify>, IMessag
 	{
 		if (NumberId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(NumberId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class VisionTriggerNotify : IMessage<VisionTriggerNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

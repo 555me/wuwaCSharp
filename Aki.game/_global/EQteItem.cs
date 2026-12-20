@@ -27,6 +27,8 @@ public enum EQteItem
 	RingTapItem,
 	[EnumStringMember("UiItem_QteBtnRingMatch")]
 	RingMatchTapItem,
+	[EnumStringMember("UiItem_QteBtnBossShaduolisi")]
+	IntervalTapItem,
 	[EnumStringMember("UiItem_CompassRotate")]
 	CompassRotateItem,
 	[EnumStringMember("UiItem_FullScreenLongPress")]
@@ -42,5 +44,9 @@ public enum EQteItem
 	[EnumStringMember("UiItem_PlotQteSuisuiDown")]
 	SuisuiDown,
 	[EnumStringMember("UiItem_PlotQteDragItem")]
-	PlotQteDragItem
+	PlotQteDragItem,
+	[EnumStringMember("UiItem_QteHuntBulbs")]
+	HuntBulbsItem,
+	[EnumStringMember("UiItem_QteHuntBulbsCombo")]
+	HuntBulbsComboItem
 }

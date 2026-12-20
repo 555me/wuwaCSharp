@@ -21,11 +21,6 @@ public struct IBattleStatePerceptionBehaviorType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBattleStatePerceptionBehaviorType GetRootAsIBattleStatePerceptionBehaviorType(ByteBuffer _bb)
 	{
 		return GetRootAsIBattleStatePerceptionBehaviorType(_bb, default);
@@ -47,53 +42,5 @@ public struct IBattleStatePerceptionBehaviorType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBattleStatePerceptionBehaviorType> CreateIBattleStatePerceptionBehaviorType(FlatBufferBuilder builder, EBattleStatePerceptionBehavior Type = EBattleStatePerceptionBehavior.NotifyGatherToPlayer)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBattleStatePerceptionBehaviorType(builder);
-	}
-
-	public static void StartIBattleStatePerceptionBehaviorType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBattleStatePerceptionBehavior type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBattleStatePerceptionBehaviorType> EndIBattleStatePerceptionBehaviorType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBattleStatePerceptionBehaviorType>(builder.EndTable());
-	}
-
-	public IBattleStatePerceptionBehaviorTypeT UnPack()
-	{
-		IBattleStatePerceptionBehaviorTypeT battleStatePerceptionBehaviorTypeT = new IBattleStatePerceptionBehaviorTypeT();
-		UnPackTo(battleStatePerceptionBehaviorTypeT);
-		return battleStatePerceptionBehaviorTypeT;
-	}
-
-	public void UnPackTo(IBattleStatePerceptionBehaviorTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBattleStatePerceptionBehaviorType> Pack(FlatBufferBuilder builder, IBattleStatePerceptionBehaviorTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBattleStatePerceptionBehaviorType(builder, _o.Type);
 	}
 }

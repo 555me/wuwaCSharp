@@ -63,7 +63,7 @@ public class PlayMontageUtils : Singleton
 			buffer[0] = ("EntityId", animComp.Actor.EntityId);
 			buffer[1] = ("MontageId", montage.MontageId);
 			buffer[2] = ("IsABP", montage.IsAbp);
-			instance.Error((ELogModule)186, (ELogAuthor)43, "[NpcMontage] 当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)43, "[NpcMontage] 当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", (ReadOnlySpan<(string, object)>)buffer);
 			return -1;
 		}
 		return LoadAndPlayMontage(animComp, val.ActionMontage, config, onPlayMontage, onStopMontage, onCheck);
@@ -78,7 +78,7 @@ public class PlayMontageUtils : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)animComp).Entity).Id);
 			buffer[1] = ("MontageId", overlapId);
-			instance.Error((ELogModule)186, (ELogAuthor)43, "[NpcMontage] 当前MontageId无效,找不到相关蒙太奇配置,请检查叠加蒙太奇csv表格", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)43, "[NpcMontage] 当前MontageId无效,找不到相关蒙太奇配置,请检查叠加蒙太奇csv表格", (ReadOnlySpan<(string, object)>)buffer);
 			return -1;
 		}
 		int num = LoadAndPlayMontage(animComp, overlayAbpMontageConfig.ActionMontage, config, onPlayMontage, onStopMontage, onCheck);
@@ -99,7 +99,7 @@ public class PlayMontageUtils : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", animComp.Actor.EntityId);
 			buffer[1] = ("PlayMontageUid", value);
-			instance.Warn((ELogModule)186, (ELogAuthor)43, "[NpcMontage] 当前正在播放该蒙太奇动画,停止当前动画", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)189, (ELogAuthor)43, "[NpcMontage] 当前正在播放该蒙太奇动画,停止当前动画", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		int num = NewPlayingMontageHandleId();
 		PlayingMontageInfo info = new PlayingMontageInfo(animComp, num, path, config, onPlayMontage, onStopMontage, onCheck);

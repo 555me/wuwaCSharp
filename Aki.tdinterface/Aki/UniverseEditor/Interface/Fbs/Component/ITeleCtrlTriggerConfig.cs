@@ -21,11 +21,6 @@ public struct ITeleCtrlTriggerConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITeleCtrlTriggerConfig GetRootAsITeleCtrlTriggerConfig(ByteBuffer _bb)
 	{
 		return GetRootAsITeleCtrlTriggerConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct ITeleCtrlTriggerConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITeleCtrlTriggerConfig> CreateITeleCtrlTriggerConfig(FlatBufferBuilder builder, ETeleCtrlTriggerType Type = ETeleCtrlTriggerType.MechascoutJavelin)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITeleCtrlTriggerConfig(builder);
-	}
-
-	public static void StartITeleCtrlTriggerConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETeleCtrlTriggerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITeleCtrlTriggerConfig> EndITeleCtrlTriggerConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITeleCtrlTriggerConfig>(builder.EndTable());
-	}
-
-	public ITeleCtrlTriggerConfigT UnPack()
-	{
-		ITeleCtrlTriggerConfigT teleCtrlTriggerConfigT = new ITeleCtrlTriggerConfigT();
-		UnPackTo(teleCtrlTriggerConfigT);
-		return teleCtrlTriggerConfigT;
-	}
-
-	public void UnPackTo(ITeleCtrlTriggerConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITeleCtrlTriggerConfig> Pack(FlatBufferBuilder builder, ITeleCtrlTriggerConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITeleCtrlTriggerConfig(builder, _o.Type);
 	}
 }

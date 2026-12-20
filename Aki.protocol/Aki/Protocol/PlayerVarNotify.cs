@@ -13,9 +13,9 @@ public sealed class PlayerVarNotify : IMessage<PlayerVarNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VarInfosFieldNumber = 2;
+	public const int VarInfosFieldNumber = 8;
 
-	private static readonly Codec<string, VarDefinePb> _map_varInfos_codec = new Codec<string, VarDefinePb>(FieldCodec.ForString(10u, ""), FieldCodec.ForMessage<VarDefinePb>(18u, VarDefinePb.Parser), 18u);
+	private static readonly Codec<string, VarDefinePb> _map_varInfos_codec = new Codec<string, VarDefinePb>(FieldCodec.ForString(10u, ""), FieldCodec.ForMessage<VarDefinePb>(18u, VarDefinePb.Parser), 66u);
 
 	private readonly MapField<string, VarDefinePb> varInfos_ = new MapField<string, VarDefinePb>();
 
@@ -160,7 +160,7 @@ public sealed class PlayerVarNotify : IMessage<PlayerVarNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

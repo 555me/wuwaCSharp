@@ -22,7 +22,7 @@ public class FloroRanchUiItemBase : UiPanelBase
 	{
 		if (!CanBindEntity)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, GetType().Name + " 已经绑定了数据", new ReadOnlySpan<(string, object)>(("entity", (object)entity.Info())));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, GetType().Name + " 已经绑定了数据", new ReadOnlySpan<(string, object)>(("entity", (object)entity.Info())));
 			return;
 		}
 		Entity = entity;

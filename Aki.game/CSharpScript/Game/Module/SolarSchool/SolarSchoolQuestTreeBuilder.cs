@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 
 namespace CSharpScript.Game.Module.SolarSchool;
@@ -35,7 +34,7 @@ public static class SolarSchoolQuestTreeBuilder
 				SolarSchoolSingleQuestData? questData3 = questData.GetQuestData(current.Id);
 				if (questData3 != null && questData3.IsShowing)
 				{
-					parentMap[current.Id] = current.GetShowParentIdListArray().ToList();
+					parentMap[current.Id] = NoLinq.ToList<int>((IEnumerable<int>)current.GetShowParentIdListArray());
 				}
 			}
 		}
@@ -65,7 +64,7 @@ public static class SolarSchoolQuestTreeBuilder
 		}
 		if (!resolving.Add(questId))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务树 ParentIdList 成环，该节点按根处理", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务树 ParentIdList 成环，该节点按根处理", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
 			columnIndexMap[questId] = 0;
 			return 0;
 		}

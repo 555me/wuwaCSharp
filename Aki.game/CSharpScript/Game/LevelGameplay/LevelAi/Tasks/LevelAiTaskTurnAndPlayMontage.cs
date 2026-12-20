@@ -60,7 +60,7 @@ public class LevelAiTaskTurnAndPlayMontage : LevelAiTask
 			Phase = ETaskPhase.Finish;
 			break;
 		default:
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)51, "[TurnToAndPlayMontage] 阶段切换出错", new ReadOnlySpan<(string, object)>(("CurPhase", (object)Phase)));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)51, "[TurnToAndPlayMontage] 阶段切换出错", new ReadOnlySpan<(string, object)>(("CurPhase", (object)Phase)));
 			break;
 		case ETaskPhase.Finish:
 			break;
@@ -101,7 +101,7 @@ public class LevelAiTaskTurnAndPlayMontage : LevelAiTask
 		EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(turnAndPlayMontageParam.EntityId);
 		if (entityByPbDataId == null)
 		{
-			Log.Instance.Error((ELogModule)96, (ELogAuthor)30, "执行转向动作时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)turnAndPlayMontageParam.EntityId)));
+			Log.Instance.Error((ELogModule)98, (ELogAuthor)30, "执行转向动作时实体不存在:", new ReadOnlySpan<(string, object)>(("PbDataId", (object)turnAndPlayMontageParam.EntityId)));
 			FinishLatentTask(ELevelAiNodeResult.Failed);
 			return;
 		}

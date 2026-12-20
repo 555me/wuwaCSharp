@@ -17,9 +17,9 @@ public sealed class PhantomBatchPolishRequest : IMessage<PhantomBatchPolishReque
 
 	private int phantomMainPropItemId_;
 
-	public const int StackEntriesFieldNumber = 14;
+	public const int StackEntriesFieldNumber = 4;
 
-	private static readonly FieldCodec<PhantomStackConsumeEntry> _repeated_stackEntries_codec = FieldCodec.ForMessage<PhantomStackConsumeEntry>(114u, PhantomStackConsumeEntry.Parser);
+	private static readonly FieldCodec<PhantomStackConsumeEntry> _repeated_stackEntries_codec = FieldCodec.ForMessage<PhantomStackConsumeEntry>(34u, PhantomStackConsumeEntry.Parser);
 
 	private readonly RepeatedField<PhantomStackConsumeEntry> stackEntries_ = new RepeatedField<PhantomStackConsumeEntry>();
 
@@ -142,12 +142,12 @@ public sealed class PhantomBatchPolishRequest : IMessage<PhantomBatchPolishReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		stackEntries_.WriteTo(ref output, _repeated_stackEntries_codec);
 		if (PhantomMainPropItemId != 0)
 		{
 			output.WriteRawTag((byte)48);
 			output.WriteInt32(PhantomMainPropItemId);
 		}
-		stackEntries_.WriteTo(ref output, _repeated_stackEntries_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PhantomBatchPolishRequest : IMessage<PhantomBatchPolishReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 34u:
+				stackEntries_.AddEntriesFrom(ref input, _repeated_stackEntries_codec);
+				break;
 			case 48u:
 				PhantomMainPropItemId = input.ReadInt32();
-				break;
-			case 114u:
-				stackEntries_.AddEntriesFrom(ref input, _repeated_stackEntries_codec);
 				break;
 			}
 		}

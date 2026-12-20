@@ -11,7 +11,7 @@ public sealed class MotorFightRefreshNextWaveGroupRequest : IMessage<MotorFightR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WaveGroupIndexFieldNumber = 8;
+	public const int WaveGroupIndexFieldNumber = 13;
 
 	private int waveGroupIndex_;
 
@@ -126,7 +126,7 @@ public sealed class MotorFightRefreshNextWaveGroupRequest : IMessage<MotorFightR
 	{
 		if (WaveGroupIndex != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(WaveGroupIndex);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorFightRefreshNextWaveGroupRequest : IMessage<MotorFightR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

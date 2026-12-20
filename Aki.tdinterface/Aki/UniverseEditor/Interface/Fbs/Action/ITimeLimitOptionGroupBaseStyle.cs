@@ -21,11 +21,6 @@ public struct ITimeLimitOptionGroupBaseStyle : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITimeLimitOptionGroupBaseStyle GetRootAsITimeLimitOptionGroupBaseStyle(ByteBuffer _bb)
 	{
 		return GetRootAsITimeLimitOptionGroupBaseStyle(_bb, default);
@@ -47,53 +42,5 @@ public struct ITimeLimitOptionGroupBaseStyle : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITimeLimitOptionGroupBaseStyle> CreateITimeLimitOptionGroupBaseStyle(FlatBufferBuilder builder, ETimeLimitOptionGroupStyle Type = ETimeLimitOptionGroupStyle.Default)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITimeLimitOptionGroupBaseStyle(builder);
-	}
-
-	public static void StartITimeLimitOptionGroupBaseStyle(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETimeLimitOptionGroupStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITimeLimitOptionGroupBaseStyle> EndITimeLimitOptionGroupBaseStyle(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITimeLimitOptionGroupBaseStyle>(builder.EndTable());
-	}
-
-	public ITimeLimitOptionGroupBaseStyleT UnPack()
-	{
-		ITimeLimitOptionGroupBaseStyleT timeLimitOptionGroupBaseStyleT = new ITimeLimitOptionGroupBaseStyleT();
-		UnPackTo(timeLimitOptionGroupBaseStyleT);
-		return timeLimitOptionGroupBaseStyleT;
-	}
-
-	public void UnPackTo(ITimeLimitOptionGroupBaseStyleT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITimeLimitOptionGroupBaseStyle> Pack(FlatBufferBuilder builder, ITimeLimitOptionGroupBaseStyleT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITimeLimitOptionGroupBaseStyle(builder, _o.Type);
 	}
 }

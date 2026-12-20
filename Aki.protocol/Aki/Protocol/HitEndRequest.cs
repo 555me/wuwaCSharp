@@ -11,11 +11,11 @@ public sealed class HitEndRequest : IMessage<HitEndRequest>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 8;
+	public const int CombatCommonFieldNumber = 9;
 
 	private CombatCommon combatCommon_;
 
-	public const int TargetIdFieldNumber = 10;
+	public const int TargetIdFieldNumber = 14;
 
 	private long targetId_;
 
@@ -153,12 +153,12 @@ public sealed class HitEndRequest : IMessage<HitEndRequest>, IMessage, IEquatabl
 	{
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (TargetId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(TargetId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class HitEndRequest : IMessage<HitEndRequest>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 74u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 80u:
+			case 112u:
 				TargetId = input.ReadInt64();
 				break;
 			}

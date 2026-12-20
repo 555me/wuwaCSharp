@@ -73,11 +73,6 @@ public struct IEntityLookAtPerform : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityLookAtPerform GetRootAsIEntityLookAtPerform(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityLookAtPerform(_bb, default);
@@ -99,89 +94,5 @@ public struct IEntityLookAtPerform : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEntityLookAtPerform> CreateIEntityLookAtPerform(FlatBufferBuilder builder, int EntityId = 0, int FaceExpressionId = 0, int OverlapMontageId = 0, Offset<ILookAtPerformOverlapMontageConfig> OverlapMontageConfigOffset = default(Offset<ILookAtPerformOverlapMontageConfig>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddOverlapMontageConfig(builder, OverlapMontageConfigOffset);
-		AddOverlapMontageId(builder, OverlapMontageId);
-		AddFaceExpressionId(builder, FaceExpressionId);
-		AddEntityId(builder, EntityId);
-		AddNullMask(builder, NullMask);
-		return EndIEntityLookAtPerform(builder);
-	}
-
-	public static void StartIEntityLookAtPerform(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static void AddFaceExpressionId(FlatBufferBuilder builder, int faceExpressionId)
-	{
-		builder.AddInt(1, faceExpressionId, 0);
-	}
-
-	public static void AddOverlapMontageId(FlatBufferBuilder builder, int overlapMontageId)
-	{
-		builder.AddInt(2, overlapMontageId, 0);
-	}
-
-	public static void AddOverlapMontageConfig(FlatBufferBuilder builder, Offset<ILookAtPerformOverlapMontageConfig> overlapMontageConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, overlapMontageConfigOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IEntityLookAtPerform> EndIEntityLookAtPerform(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityLookAtPerform>(builder.EndTable());
-	}
-
-	public IEntityLookAtPerformT UnPack()
-	{
-		IEntityLookAtPerformT entityLookAtPerformT = new IEntityLookAtPerformT();
-		UnPackTo(entityLookAtPerformT);
-		return entityLookAtPerformT;
-	}
-
-	public void UnPackTo(IEntityLookAtPerformT _o)
-	{
-		_o.EntityId = EntityId;
-		_o.FaceExpressionId = FaceExpressionId;
-		_o.OverlapMontageId = OverlapMontageId;
-		_o.OverlapMontageConfig = (OverlapMontageConfig.HasValue ? OverlapMontageConfig.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IEntityLookAtPerform> Pack(FlatBufferBuilder builder, IEntityLookAtPerformT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<ILookAtPerformOverlapMontageConfig> overlapMontageConfigOffset = ((_o.OverlapMontageConfig == null) ? default(Offset<ILookAtPerformOverlapMontageConfig>) : ILookAtPerformOverlapMontageConfig.Pack(builder, _o.OverlapMontageConfig));
-		return CreateIEntityLookAtPerform(builder, _o.EntityId, _o.FaceExpressionId, _o.OverlapMontageId, overlapMontageConfigOffset, _o.NullMask);
 	}
 }

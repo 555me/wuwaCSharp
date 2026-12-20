@@ -950,12 +950,12 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 		}
 		if (IsInit)
 		{
-			Log.Instance.Info((ELogModule)75, (ELogAuthor)13, "材质控制器已初始化", new ReadOnlySpan<(string, object)>(("Actor", (object)CachedOwnerName)));
+			Log.Instance.Info((ELogModule)77, (ELogAuthor)13, "材质控制器已初始化", new ReadOnlySpan<(string, object)>(("Actor", (object)CachedOwnerName)));
 			flag = true;
 		}
 		if (renderType == ECharacterRenderingType.Error)
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)13, "错误：初始化参数错误. 初始化类型不应为Error", new ReadOnlySpan<(string, object)>(("Actor", (object)CachedOwnerName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)13, "错误：初始化参数错误. 初始化类型不应为Error", new ReadOnlySpan<(string, object)>(("Actor", (object)CachedOwnerName)));
 			flag = true;
 		}
 		if (flag)
@@ -989,7 +989,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Actor", CachedOwnerName);
 				buffer[1] = ("渲染模块ID", charRenderBase.GetComponentId());
-				instance.Error((ELogModule)75, (ELogAuthor)13, "错误:重复添加渲染模块 ID", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)13, "错误:重复添加渲染模块 ID", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -1017,7 +1017,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", CachedOwnerName);
 			buffer[1] = ("渲染模块ID", comp.GetComponentId());
-			instance.Error((ELogModule)75, (ELogAuthor)13, "错误:动态重复添加渲染模块 ID", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "错误:动态重复添加渲染模块 ID", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		comp.Awake(this);
@@ -1033,7 +1033,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Actor", ((UActorComponent)this).GetOwner());
 			buffer2[1] = ("组件ID", comp.GetComponentId());
-			instance2.Error((ELogModule)75, (ELogAuthor)26, "错误:动态添加组件初始化错误:", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)77, (ELogAuthor)26, "错误:动态添加组件初始化错误:", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		if (!comp.GetIsInitSuc())
@@ -1042,7 +1042,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("Actor", ((UActorComponent)this).GetOwner());
 			buffer3[1] = ("组件ID", comp.GetComponentId());
-			instance3.Error((ELogModule)75, (ELogAuthor)26, "错误:动态添加组件初始化错误:", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)77, (ELogAuthor)26, "错误:动态添加组件初始化错误:", (ReadOnlySpan<(string, object)>)buffer3);
 			return null;
 		}
 		return comp;
@@ -1104,7 +1104,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 	{
 		if (IsInDebugMode)
 		{
-			Log.Instance.Warn((ELogModule)75, (ELogAuthor)41, "【DEPRECATED】请使用AddComponentByCase接口", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)77, (ELogAuthor)41, "【DEPRECATED】请使用AddComponentByCase接口", default(ReadOnlySpan<(string, object)>));
 		}
 		AddComponentInner(skelName, skeletalComp, useEmptyMaterial: false);
 	}
@@ -1161,7 +1161,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 	{
 		if (IsInDebugMode)
 		{
-			Log.Instance.Warn((ELogModule)75, (ELogAuthor)41, "【DEPRECATED】请使用RemoveComponentByCase接口", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)77, (ELogAuthor)41, "【DEPRECATED】请使用RemoveComponentByCase接口", default(ReadOnlySpan<(string, object)>));
 		}
 		RemoveComponentInner(skelName);
 	}
@@ -1192,7 +1192,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 	{
 		if (skeletalComp == null)
 		{
-			Log.Instance.Warn((ELogModule)75, (ELogAuthor)13, "添加的MeshComponent是失效的", new ReadOnlySpan<(string, object)>(("Actor", (object)CachedOwner)));
+			Log.Instance.Warn((ELogModule)77, (ELogAuthor)13, "添加的MeshComponent是失效的", new ReadOnlySpan<(string, object)>(("Actor", (object)CachedOwner)));
 			return;
 		}
 		string text = RenderConfig.MaterialControlAllCaseArray[(uint)caseType];
@@ -1253,7 +1253,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 			}
 			if (!flag)
 			{
-				Log.Instance.Warn((ELogModule)75, (ELogAuthor)13, "添加的MeshComponent是失效的!", new ReadOnlySpan<(string, object)>(("Actor", (object)CachedOwner)));
+				Log.Instance.Warn((ELogModule)77, (ELogAuthor)13, "添加的MeshComponent是失效的!", new ReadOnlySpan<(string, object)>(("Actor", (object)CachedOwner)));
 			}
 		}
 		AddComponentForDecalShadow(skelName, (UPrimitiveComponent)(object)skeletalComp);
@@ -1308,7 +1308,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 			}
 			if (charMaterialContainer != null && !charMaterialContainer.RemoveSkeletalComponent(skelName))
 			{
-				Log.Instance.Warn((ELogModule)75, (ELogAuthor)13, "无法找到要删除的MeshComponent", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)this).GetOwner())));
+				Log.Instance.Warn((ELogModule)77, (ELogAuthor)13, "无法找到要删除的MeshComponent", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)this).GetOwner())));
 			}
 		}
 		RemoveComponentFromDecalShadow(skelName);
@@ -1801,7 +1801,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 			buffer[0] = ("Actor", ((UActorComponent)this).GetOwner());
 			buffer[1] = ("添加的材质控制器名称", data);
 			buffer[2] = ("ID", num);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "材质控制器添加失败，超过单个角色的材质控制器队列数量，检查是否进行了材质控制器移除和材质控制器特效的持续时间", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "材质控制器添加失败，超过单个角色的材质控制器队列数量，检查是否进行了材质控制器移除和材质控制器特效的持续时间", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (pD_CharacterControllerDataGroup_C.CleanOriginEffect)
 		{
@@ -2133,12 +2133,29 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 				buffer[0] = ("Owner", CachedOwnerName);
 				buffer[1] = ("EntityId", ((ObjectBase)(CachedOwnerEntity?)).Id);
 				buffer[2] = ("实际类型", RenderType);
-				instance.Error((ELogModule)75, (ELogAuthor)26, "NPC更新不是NPC类型", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)26, "NPC更新不是NPC类型", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (GetComponent(3) is CharDitherEffect charDitherEffect)
 			{
 				charDitherEffect.UpdateNpcDitherComponent();
 			}
+		}
+	}
+
+	public void SetjaegerParameterModify(FLinearColor Dyecolor0, FLinearColor Dyecolor1, FLinearColor Dyecolor2, FLinearColor Dyecolor3, string JaegerPartName)
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		CharJaegerParameterModify charJaegerParameterModify = GetComponent(16) as CharJaegerParameterModify;
+		try
+		{
+			charJaegerParameterModify.SetModifyParams(new JaegerParameter(Dyecolor0, Dyecolor1, Dyecolor2, Dyecolor3), JaegerPartName);
+		}
+		catch (Exception ex)
+		{
+			Log.Instance.ErrorWithStack((ELogModule)24, (ELogAuthor)123, "CharacterRenderingComponent.jaegerParameterModify执行异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 		}
 	}
 
@@ -3064,7 +3081,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Actor", ((UActorComponent)this).GetOwner());
 				buffer[1] = ("ID", num);
-				instance.Info((ELogModule)75, (ELogAuthor)41, "移除材质控制器组:", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)77, (ELogAuthor)41, "移除材质控制器组:", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			TempRemoveList.Clear();
 		}
@@ -3219,7 +3236,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 		}
 		if (!RenderModuleController.Instance.RemoveCharRenderShell(this))
 		{
-			Log.Instance.Warn((ELogModule)75, (ELogAuthor)13, "材质控制器销毁失败", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)this).GetOwner())));
+			Log.Instance.Warn((ELogModule)77, (ELogAuthor)13, "材质控制器销毁失败", new ReadOnlySpan<(string, object)>(("Actor", (object)((UActorComponent)this).GetOwner())));
 		}
 	}
 
@@ -3281,7 +3298,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Actor", ((UActorComponent)this).GetOwner());
 				buffer[1] = ("组件ID", allRenderComp.GetComponentId());
-				instance.Error((ELogModule)75, (ELogAuthor)26, "错误:组件初始化错误:", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)77, (ELogAuthor)26, "错误:组件初始化错误:", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		foreach (CharRenderBase allRenderComp2 in AllRenderComps)
@@ -3292,7 +3309,7 @@ public class CharRenderingComponent : UKuroCharRenderingComponent, IStaticVariab
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Actor", ((UActorComponent)this).GetOwner());
 				buffer2[1] = ("组件ID", allRenderComp2.GetComponentId());
-				instance2.Error((ELogModule)75, (ELogAuthor)13, "错误:组件初始化错误:", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)77, (ELogAuthor)13, "错误:组件初始化错误:", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 		if (!IsRecord && Info.Instance.IsGameRunning())

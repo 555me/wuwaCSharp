@@ -13,9 +13,9 @@ public sealed class MailDeleteRequest : IMessage<MailDeleteRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MailIdsFieldNumber = 12;
+	public const int MailIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<string> _repeated_mailIds_codec = FieldCodec.ForString(98u);
+	private static readonly FieldCodec<string> _repeated_mailIds_codec = FieldCodec.ForString(66u);
 
 	private readonly RepeatedField<string> mailIds_ = new RepeatedField<string>();
 
@@ -160,7 +160,7 @@ public sealed class MailDeleteRequest : IMessage<MailDeleteRequest>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

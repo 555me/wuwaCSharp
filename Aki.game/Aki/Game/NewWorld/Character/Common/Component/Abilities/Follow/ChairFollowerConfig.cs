@@ -201,18 +201,18 @@ public class ChairFollowerConfig : IDecorationFollowerConfig
 		}, CompleteLoad);
 		if (string.IsNullOrEmpty(ConfigDaPath))
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] 未配置 DA 路径, 使用默认配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] 未配置 DA 路径, 使用默认配置", default(ReadOnlySpan<(string, object)>));
 			CompleteLoad();
 			return;
 		}
 		string configPath = ConfigDaPath;
-		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)32), (Action)(() =>
+		ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)36), (Action)(() =>
 		{
 			ResourceSystem.Instance.LoadAsync<BP_PlayerFollowerChairConfig_C>(configPath, (Action<BP_PlayerFollowerChairConfig_C, string>)((BP_PlayerFollowerChairConfig_C? asset, string path) =>
 			{
 				if (asset == null || !((UnrealObject)asset).IsValid())
 				{
-					Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] 加载椅子配置 DA 失败, 使用默认值", new ReadOnlySpan<(string, object)>(("Path", (object)configPath)));
+					Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] 加载椅子配置 DA 失败, 使用默认值", new ReadOnlySpan<(string, object)>(("Path", (object)configPath)));
 					CompleteLoad();
 				}
 				else
@@ -238,7 +238,7 @@ public class ChairFollowerConfig : IDecorationFollowerConfig
 		string sequencePath = ConfigCommonParamById.GetStringConfig(configKey);
 		if (string.IsNullOrEmpty(sequencePath))
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] 椅子占用表现 Sequence 路径配置不存在", new ReadOnlySpan<(string, object)>(("Config", (object)configKey)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] 椅子占用表现 Sequence 路径配置不存在", new ReadOnlySpan<(string, object)>(("Config", (object)configKey)));
 			onComplete();
 			return;
 		}
@@ -250,7 +250,7 @@ public class ChairFollowerConfig : IDecorationFollowerConfig
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Path", sequencePath);
 				buffer[1] = ("Config", configKey);
-				instance.Error((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] 椅子占用表现 Sequence 加载失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] 椅子占用表现 Sequence 加载失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -347,7 +347,7 @@ public class ChairFollowerConfig : IDecorationFollowerConfig
 		TickPlayerMoveCheckIntervalMs = ReadTimerInterval(config.TickPlayerMoveCheckIntervalMs, 500f, "TickPlayerMoveCheckIntervalMs");
 		if (EnableBlockObjectCheck && BlockCheckObjectTypes.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] 已开启ObjectType检测,但BlockCheckObjectTypes为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] 已开启ObjectType检测,但BlockCheckObjectTypes为空", default(ReadOnlySpan<(string, object)>));
 		}
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray26<(string, object)> buffer = default;
@@ -377,7 +377,7 @@ public class ChairFollowerConfig : IDecorationFollowerConfig
 		buffer[23] = ("EnableTickCheckPlayerMovement", EnableTickCheckPlayerMovement);
 		buffer[24] = ("PlayerMoveCheckLengthSquared", PlayerMoveCheckLengthSquared);
 		buffer[25] = ("TickPlayerMoveCheckIntervalMs", TickPlayerMoveCheckIntervalMs);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] 椅子配置加载完成", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] 椅子配置加载完成", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private static EObjectTypeQuery[] ReadBlockCheckObjectTypes(TArray<TEnumAsByte<EObjectTypeQuery>> configuredObjectTypes)
@@ -395,7 +395,7 @@ public class ChairFollowerConfig : IDecorationFollowerConfig
 			EObjectTypeQuery val = TEnumAsByte<EObjectTypeQuery>.op_Implicit(configuredObjectTypes.Get(i));
 			if (!hashSet.Add(val))
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] BlockCheckObjectTypes存在重复配置", new ReadOnlySpan<(string, object)>(("ObjectType", (object)val)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] BlockCheckObjectTypes存在重复配置", new ReadOnlySpan<(string, object)>(("ObjectType", (object)val)));
 			}
 			else
 			{
@@ -448,7 +448,7 @@ public class ChairFollowerConfig : IDecorationFollowerConfig
 			buffer[0] = ("Field", fieldName);
 			buffer[1] = ("Value", value.Value);
 			buffer[2] = ("Clamped", 20);
-			instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] 定时器间隔过小, 已抬到最小间隔", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] 定时器间隔过小, 已抬到最小间隔", (ReadOnlySpan<(string, object)>)buffer);
 			return 20f;
 		}
 		if (value.Value > 180000f)
@@ -458,7 +458,7 @@ public class ChairFollowerConfig : IDecorationFollowerConfig
 			buffer2[0] = ("Field", fieldName);
 			buffer2[1] = ("Value", value.Value);
 			buffer2[2] = ("Clamped", 180000);
-			instance2.Warn((ELogModule)74, (ELogAuthor)80, "[ChairFollowerConfig] 定时器间隔过大, 已夹到最大间隔", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)76, (ELogAuthor)80, "[ChairFollowerConfig] 定时器间隔过大, 已夹到最大间隔", (ReadOnlySpan<(string, object)>)buffer2);
 			return 180000f;
 		}
 		return value.Value;

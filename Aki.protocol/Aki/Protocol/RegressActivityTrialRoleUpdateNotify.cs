@@ -13,13 +13,13 @@ public sealed class RegressActivityTrialRoleUpdateNotify : IMessage<RegressActiv
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrialRoleIdFieldNumber = 9;
+	public const int TrialRoleIdFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_trialRoleId_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_trialRoleId_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> trialRoleId_ = new RepeatedField<int>();
 
-	public const int CurUseRoleInfoFieldNumber = 6;
+	public const int CurUseRoleInfoFieldNumber = 13;
 
 	private roleInfo curUseRoleInfo_;
 
@@ -142,12 +142,12 @@ public sealed class RegressActivityTrialRoleUpdateNotify : IMessage<RegressActiv
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		trialRoleId_.WriteTo(ref output, _repeated_trialRoleId_codec);
 		if (curUseRoleInfo_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
 		}
-		trialRoleId_.WriteTo(ref output, _repeated_trialRoleId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -210,16 +210,16 @@ public sealed class RegressActivityTrialRoleUpdateNotify : IMessage<RegressActiv
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 40u:
+			case 42u:
+				trialRoleId_.AddEntriesFrom(ref input, _repeated_trialRoleId_codec);
+				break;
+			case 106u:
 				if (curUseRoleInfo_ == null)
 				{
 					CurUseRoleInfo = new roleInfo();
 				}
 				input.ReadMessage((IMessage)(object)CurUseRoleInfo);
-				break;
-			case 72u:
-			case 74u:
-				trialRoleId_.AddEntriesFrom(ref input, _repeated_trialRoleId_codec);
 				break;
 			}
 		}

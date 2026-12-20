@@ -13,13 +13,13 @@ public sealed class MainPhantomRecommendResponse : IMessage<MainPhantomRecommend
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int MainPhantomRecommendInfosFieldNumber = 12;
+	public const int MainPhantomRecommendInfosFieldNumber = 7;
 
-	private static readonly FieldCodec<MainPhantomRecommendInfo> _repeated_mainPhantomRecommendInfos_codec = FieldCodec.ForMessage<MainPhantomRecommendInfo>(98u, MainPhantomRecommendInfo.Parser);
+	private static readonly FieldCodec<MainPhantomRecommendInfo> _repeated_mainPhantomRecommendInfos_codec = FieldCodec.ForMessage<MainPhantomRecommendInfo>(58u, MainPhantomRecommendInfo.Parser);
 
 	private readonly RepeatedField<MainPhantomRecommendInfo> mainPhantomRecommendInfos_ = new RepeatedField<MainPhantomRecommendInfo>();
 
@@ -144,7 +144,7 @@ public sealed class MainPhantomRecommendResponse : IMessage<MainPhantomRecommend
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
 		mainPhantomRecommendInfos_.WriteTo(ref output, _repeated_mainPhantomRecommendInfos_codec);
@@ -205,10 +205,10 @@ public sealed class MainPhantomRecommendResponse : IMessage<MainPhantomRecommend
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 58u:
 				mainPhantomRecommendInfos_.AddEntriesFrom(ref input, _repeated_mainPhantomRecommendInfos_codec);
 				break;
 			}

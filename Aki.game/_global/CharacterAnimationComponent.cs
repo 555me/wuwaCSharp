@@ -134,6 +134,10 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	private readonly Vector TmpTargetSight = Vector.Create();
 
+	private Vector? PlayerAISightPoint;
+
+	private BaseActorComponent? PlayerAiSightItem;
+
 	private readonly Vector SelfieCameraWorldLocation = Vector.Create();
 
 	private readonly Vector SelfieHeadWorldLocation = Vector.Create();
@@ -202,6 +206,8 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	private readonly Vector SocketLocation = Vector.Create();
 
+	private readonly Rotator ExtraBlendSpaceFacingRotator = Rotator.Create();
+
 	private int LastTickFrame = -1;
 
 	private float BattleIdleEndTimeInternal;
@@ -209,6 +215,9 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 	private int? TemporaryHiddenHandle = 0;
 
 	private int RoleId;
+
+	[StaticVariableRuleIgnore]
+	private static readonly int SIGHT_FOLLOW_CAMERA_TAG_ID = GameplayTagUtils.GetTagIdByName("功能.动画.视线跟随相机");
 
 	private int HiddenCount = -1;
 
@@ -274,6 +283,8 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		ECharMoveState.SprintStop
 	};
 
+	private LevelPlayRoleMontage? LevelPlayRoleMontageInternal;
+
 	private int TickProcessId;
 
 	private bool InitExtendConfig;
@@ -326,6 +337,8 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			}
 		}
 	}
+
+	public QuadrupedControlLogic? QuadrupedControl { get; private set; }
 
 	public override bool NeedInitInternal => true;
 
@@ -578,6 +591,20 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		}
 	}
 
+	public LevelPlayRoleMontage GetLevelPlayRoleMontage()
+	{
+		if (LevelPlayRoleMontageInternal == null)
+		{
+			LevelPlayRoleMontageInternal = new LevelPlayRoleMontage(this);
+		}
+		return LevelPlayRoleMontageInternal;
+	}
+
+	public LevelPlayRoleMontage? GetLevelPlayRoleMontageIfExist()
+	{
+		return LevelPlayRoleMontageInternal;
+	}
+
 	protected override bool OnInitData(IEntityArgs? args = null)
 	{
 		AnimLogicParamsSetter = new AnimLogicParamsSetter();
@@ -587,25 +614,31 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	protected override bool OnClear()
 	{
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0236: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0245: Unknown result type (might be due to invalid IL or missing references)
+		LevelPlayRoleMontageInternal?.Clear();
+		LevelPlayRoleMontageInternal = null;
+		SetQuadrupedControl(null);
+		ResetExtraBlendSpaceFacingRotation();
+		RemovePlayerAISightTarget();
 		if (UKuroStaticLibrary.IsObjectClassByName((UObject)(object)MainAnimInstanceInternal, CharacterNameDefines.Instance.ABP_BASEROLE))
 		{
 			UAnimInstance? mainAnimInstanceInternal = MainAnimInstanceInternal;
@@ -640,6 +673,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 				logicParams.HasMoveInputRef = val.HasMoveInputRef;
 				logicParams.InputDirectRef = Vector.Create((IVector)(object)val.InputDirectRef).ToUeVectorOld();
 				logicParams.InputRotatorRef = val.InputRotatorRef;
+				logicParams.ExtraFaceBSRotatorRef = val.ExtraFaceBSRotatorRef;
 				logicParams.IsFallingIntoWaterRef = val.IsFallingIntoWaterRef;
 				logicParams.IsJumpRef = val.IsJumpRef;
 				logicParams.IsMovingRef = val.IsMovingRef;
@@ -684,24 +718,24 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	protected override bool OnStart()
 	{
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0287: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0292: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0296: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0303: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0308: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0345: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0283: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0323: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0360: Unknown result type (might be due to invalid IL or missing references)
 		base.ActorComp = ((EntityComponent)this).Entity.CheckGetComponent<CharacterActorComponent>();
 		TsBaseCharacter actor = ActorComp.Actor;
 		if (((actor != null) ? ((ACharacter)actor).Mesh : null) == null)
@@ -727,6 +761,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		if (Mesh != null)
 		{
 			Mesh.KuroLodMask = CreatureModel.Instance.KuroLodMask;
+			((USceneComponent)Mesh).bKuroDeferMovementChildTransforms = ActorComp.CreatureData.IsMecha();
 		}
 		if (!Info.Instance.EnableForceTick)
 		{
@@ -782,7 +817,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 				PerformanceCondition value = config.Value;
 				if (value.Id != 0)
 				{
-					goto IL_0335;
+					goto IL_0350;
 				}
 			}
 			int baseRoleId = RoleConfig.Instance.GetBaseRoleId(roleId);
@@ -790,17 +825,17 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			{
 				config = ConfigPerformanceConditionByIdWithZero.GetConfig(baseRoleId, baseRoleId, baseRoleId, true);
 			}
-			goto IL_0335;
+			goto IL_0350;
 		}
-		goto IL_0425;
-		IL_0425:
+		goto IL_0440;
+		IL_0440:
 		RotateBonesToTargetMgr = new RotateBonesToTargetManager(ActorComp);
 		string name = ((UnrealUObject)Actor).GetName();
 		IsDengDengDoll = name.Contains("DengDengDoll");
 		IsLuosela = name.Contains("BP_Luosela");
 		ResetSightSpeedRate();
 		return true;
-		IL_0335:
+		IL_0350:
 		PerformanceConditionParams = (config.HasValue ? new PerformanceConditionParams(this, config.Value) : null);
 		if (!config.HasValue)
 		{
@@ -829,7 +864,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			}
 		}
 		ResetPerformance();
-		goto IL_0425;
+		goto IL_0440;
 	}
 
 	protected override void InitBaseInfo()
@@ -975,6 +1010,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	protected override bool OnEnd()
 	{
+		RemovePlayerAISightTarget();
 		if (ShowActorDisableAnimOptimizationCount > 0)
 		{
 			ShowActorDisableAnimOptimizationCount = 0;
@@ -1052,7 +1088,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("Scale", ActorComp?.ActorScaleProxy);
-				instance.Warn((ELogModule)84, (ELogAuthor)6, "DengDengDoll Log1", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Warn((ELogModule)86, (ELogAuthor)6, "DengDengDoll Log1", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			Vector tmpDirect = TmpDirect;
 			socketTransform = ((USceneComponent)Mesh).GetSocketTransform(CharacterNameDefines.Instance.ROOT, (ERelativeTransformSpace)0);
@@ -1060,7 +1096,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			tmpDirect.FromUeVector(ref scale3D);
 			if (!TmpDirect.Equals(Vector.OneVectorProxy, 9.999999747378752E-05))
 			{
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "DengDengDoll Log2", new ReadOnlySpan<(string, object)>(("Root", (object)TmpDirect)));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "DengDengDoll Log2", new ReadOnlySpan<(string, object)>(("Root", (object)TmpDirect)));
 			}
 			Vector tmpDirect2 = TmpDirect;
 			socketTransform = ((USceneComponent)Mesh).GetSocketTransform(DengDengBoneName, (ERelativeTransformSpace)0);
@@ -1069,7 +1105,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			if (!TmpDirect.Equals(CacheDengDengBone, 9.999999747378752E-05))
 			{
 				CacheDengDengBone.DeepCopy(TmpDirect);
-				Log.Instance.Warn((ELogModule)84, (ELogAuthor)6, "DengDengDoll Log3", new ReadOnlySpan<(string, object)>(("DD_Bip001Pelvis", (object)TmpDirect)));
+				Log.Instance.Warn((ELogModule)86, (ELogAuthor)6, "DengDengDoll Log3", new ReadOnlySpan<(string, object)>(("DD_Bip001Pelvis", (object)TmpDirect)));
 			}
 		}
 		if (IsLuosela && CacheWeaponCase0 != null && LuoselaLogCount < 10)
@@ -1119,7 +1155,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 				ref(string, object) reference4 = ref buffer[8];
 				UAnimInstance animInstance = cacheWeaponCase.GetAnimInstance();
 				reference4 = ("AllAnimsDebugText", (animInstance != null) ? animInstance.GetMainAnimsDebugText() : null);
-				instance2.Warn((ELogModule)84, (ELogAuthor)6, "Luosela WeaponCase0 形变调查", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Warn((ELogModule)86, (ELogAuthor)6, "Luosela WeaponCase0 形变调查", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		if (ShowActorDisableAnimOptimizationCount > 0)
@@ -1577,7 +1613,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			}
 			reference = ("Actor", item);
 			buffer[1] = ("timeLength", timeLength);
-			instance.Error((ELogModule)84, (ELogAuthor)6, "ModelBuffer Time is Too Long", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)86, (ELogAuthor)6, "ModelBuffer Time is Too Long", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (!Info.Instance.EnableForceTick)
@@ -1642,7 +1678,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			}
 			reference = ("Actor", item);
 			buffer[1] = ("timeLength", timeLength);
-			instance.Error((ELogModule)84, (ELogAuthor)6, "ModelBuffer Time is Too Long", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)86, (ELogAuthor)6, "ModelBuffer Time is Too Long", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (!Info.Instance.EnableForceTick)
@@ -1751,7 +1787,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			}
 			reference = ("Actor", item);
 			buffer[1] = ("timeLength", timeLength);
-			instance.Error((ELogModule)84, (ELogAuthor)6, "ModelBuffer Time is Too Long", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)86, (ELogAuthor)6, "ModelBuffer Time is Too Long", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (!Info.Instance.EnableForceTick)
@@ -1998,11 +2034,54 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		LastLocation.FromUeVector(actorLocationProxy);
 	}
 
+	public void SetPlayerAISightTarget(Vector position)
+	{
+		ResetPlayerAISight();
+		PlayerAISightPoint = position;
+		SetSightTargetPoint(position);
+	}
+
+	public void SetPlayerAISightTarget(int entityId)
+	{
+		ResetPlayerAISight();
+		PlayerAiSightItem = EntitySystem.Instance.GetComponent<BaseActorComponent>(entityId);
+		SetSightTargetItem(PlayerAiSightItem);
+	}
+
+	private void ResetPlayerAISight()
+	{
+		PlayerAiSightItem = null;
+		SetSightTargetItem(null);
+		PlayerAISightPoint = null;
+		SetSightTargetPoint(null);
+	}
+
+	public void RemovePlayerAISightTarget()
+	{
+		ResetPlayerAISight();
+		if (!EnableSightDirectInternal)
+		{
+			SightDirect.DeepCopy(Vector.RightVectorProxy);
+			SightDirect2.DeepCopy(Vector.RightVectorProxy);
+			SightDirectIsEqual = true;
+		}
+	}
+
 	private void UpdateHeadRotation(float delta)
 	{
-		if (!EnableSightDirectInternal || IsSelfieSightActive)
+		if ((!EnableSightDirectInternal && PlayerAiSightItem == null && PlayerAISightPoint == null) || IsSelfieSightActive)
 		{
 			return;
+		}
+		BaseTagComponent? tagComp = TagComp;
+		if (tagComp != null && tagComp.HasTag(SIGHT_FOLLOW_CAMERA_TAG_ID))
+		{
+			TsBaseCharacter? actor = Actor;
+			if (((actor != null) ? ((APawn)actor).GetController() : null) != null && Global.IsControlledCharacter((AActor)(object)Actor))
+			{
+				UpdateSightFollowCamera();
+				return;
+			}
 		}
 		if (IsPlayer)
 		{
@@ -2039,13 +2118,13 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 
 	private bool UpdatePlayerHeadRotation(float delta)
 	{
-		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0164: Invalid comparison between Unknown and I4
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016e: Invalid comparison between Unknown and I4
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Invalid comparison between Unknown and I4
+		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Invalid comparison between Unknown and I4
 		if (PlotModel.Instance.IsInTemplate())
 		{
 			if (GetSightTargetItem() != null || SightTargetPoint != null)
@@ -2064,6 +2143,15 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			SightTargetPoint = playerSightTarget;
 			UpdateSightTargetRotation(TmpTargetSight);
 			return true;
+		}
+		if (PlayerAiSightItem != null || PlayerAISightPoint != null)
+		{
+			UpdateSightTargetRotation(TmpTargetSight);
+			return true;
+		}
+		if (!EnableSightDirectInternal)
+		{
+			return false;
 		}
 		if (!InputDistributeController.Instance.IsAllowHeadRotation())
 		{
@@ -2606,6 +2694,44 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		SightFix(outVector);
 	}
 
+	private void UpdateSightFollowCamera()
+	{
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		APlayerCameraManager characterCameraManager = Global.CharacterCameraManager;
+		USkeletalMeshComponent? mesh = Mesh;
+		if (mesh != null && ((UnrealObject)mesh).IsValid() && characterCameraManager != null && ((UnrealObject)characterCameraManager).IsValid())
+		{
+			Vector tmpTargetSight = TmpTargetSight;
+			FRotator cameraRotation = characterCameraManager.GetCameraRotation();
+			FVectorDouble val = cameraRotation.VectorDouble();
+			tmpTargetSight.FromUeVector(ref val);
+			TmpQuat.FromUeQuat(((USceneComponent)Mesh).K2_GetComponentQuaternion());
+			SetSightFollowCameraDirection(TmpTargetSight, TmpQuat);
+		}
+	}
+
+	protected bool SetSightFollowCameraDirection(Vector cameraForward, Quat meshWorldRotation)
+	{
+		if (cameraForward.ContainsNaN() || cameraForward.IsNearlyZero(9.999999747378752E-05))
+		{
+			return false;
+		}
+		meshWorldRotation.Inverse(TmpQuat2);
+		TmpQuat2.RotateVector(cameraForward, TmpTargetSight);
+		if (TmpTargetSight.ContainsNaN() || !TmpTargetSight.Normalize(9.99999993922529E-09))
+		{
+			return false;
+		}
+		SightDirect.DeepCopy(TmpTargetSight);
+		SightDirect2.DeepCopy(SightDirect);
+		SightDirectIsEqual = true;
+		return true;
+	}
+
 	private bool UpdateSelfieSightRotation(Vector outVector)
 	{
 		if (!HasSelfieCameraWorldLocation)
@@ -2782,7 +2908,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 				val.BoneVisibleData = new BoneVisibleData();
 				val.BoneVisibleData.BoneName = ((object)boneName/*cast due to constrained. prefix*/).ToString();
 				val.BoneVisibleData.Visible = !hide;
-				CombatNet.Instance.Send((EPushMessageId)20838, ((EntityComponent)this).Entity, (IMessage)(object)val);
+				CombatNet.Instance.Send((EPushMessageId)21566, ((EntityComponent)this).Entity, (IMessage)(object)val);
 			}
 		}
 	}
@@ -3153,6 +3279,10 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			val.IsOnVehicleWithOther = animLogicParamsSetter.IsOnVehicleWithOther;
 			val.VehicleType = animLogicParamsSetter.VehicleType;
 			val.IsLeavingVehicle = animLogicParamsSetter.IsLeavingVehicle;
+			if (QuadrupedControl != null)
+			{
+				AnimController.Instance.UpdateQuadrupedAnimInfo(this, forceUpdate: true);
+			}
 		}
 	}
 
@@ -3242,6 +3372,35 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 			InitAbpExtendConfig();
 		}
 		return ExtendConfig;
+	}
+
+	public void SetExtraBlendSpaceFacingRotation(Rotator rotator)
+	{
+		ExtraBlendSpaceFacingRotator.DeepCopy(rotator);
+	}
+
+	public void ResetExtraBlendSpaceFacingRotation()
+	{
+		ExtraBlendSpaceFacingRotator.Reset();
+	}
+
+	public Rotator GetExtraBlendSpaceFacingRotation()
+	{
+		BaseTagComponent? tagComp = TagComp;
+		if (tagComp == null || !tagComp.HasTag(MonsterDefine.LevitationPitchTrackingTagId))
+		{
+			ResetExtraBlendSpaceFacingRotation();
+		}
+		return ExtraBlendSpaceFacingRotator;
+	}
+
+	public void SetQuadrupedControl(QuadrupedControlLogic? control)
+	{
+		if (QuadrupedControl != control)
+		{
+			QuadrupedControl = control;
+			AnimController.Instance.UpdateQuadrupedAnimInfo(this, forceUpdate: true);
+		}
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
@@ -3340,6 +3499,22 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		}
 		NextFindSightTargetItemTime = characterAnimationComponent.NextFindSightTargetItemTime;
 		if (characterAnimationComponent.TmpTargetSight != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpTargetSight), "TmpTargetSight"))
+		{
+			return false;
+		}
+		if (characterAnimationComponent.PlayerAISightPoint == null)
+		{
+			PlayerAISightPoint = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PlayerAISightPoint), "PlayerAISightPoint"))
+		{
+			return false;
+		}
+		if (characterAnimationComponent.PlayerAiSightItem == null)
+		{
+			PlayerAiSightItem = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PlayerAiSightItem), "PlayerAiSightItem"))
 		{
 			return false;
 		}
@@ -3454,6 +3629,10 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		{
 			return false;
 		}
+		if (characterAnimationComponent.ExtraBlendSpaceFacingRotator != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ExtraBlendSpaceFacingRotator), "ExtraBlendSpaceFacingRotator"))
+		{
+			return false;
+		}
 		LastTickFrame = characterAnimationComponent.LastTickFrame;
 		BattleIdleEndTimeInternal = characterAnimationComponent.BattleIdleEndTimeInternal;
 		TemporaryHiddenHandle = characterAnimationComponent.TemporaryHiddenHandle;
@@ -3554,9 +3733,25 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		{
 			return false;
 		}
+		if (characterAnimationComponent.LevelPlayRoleMontageInternal == null)
+		{
+			LevelPlayRoleMontageInternal = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LevelPlayRoleMontageInternal), "LevelPlayRoleMontageInternal"))
+		{
+			return false;
+		}
 		TickProcessId = characterAnimationComponent.TickProcessId;
 		InitExtendConfig = characterAnimationComponent.InitExtendConfig;
 		ExtendConfig = characterAnimationComponent.ExtendConfig;
+		if (characterAnimationComponent.QuadrupedControl == null)
+		{
+			QuadrupedControl = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)QuadrupedControl), "QuadrupedControl"))
+		{
+			return false;
+		}
 		return true;
 	}
 
@@ -3570,7 +3765,7 @@ public class CharacterAnimationComponent : BaseAnimationComponent
 		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

@@ -21,11 +21,6 @@ public struct ISceneTextTypeBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISceneTextTypeBase GetRootAsISceneTextTypeBase(ByteBuffer _bb)
 	{
 		return GetRootAsISceneTextTypeBase(_bb, default);
@@ -47,53 +42,5 @@ public struct ISceneTextTypeBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISceneTextTypeBase> CreateISceneTextTypeBase(FlatBufferBuilder builder, ESceneTextType Type = ESceneTextType.SubtitleWithVoice)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISceneTextTypeBase(builder);
-	}
-
-	public static void StartISceneTextTypeBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESceneTextType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISceneTextTypeBase> EndISceneTextTypeBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISceneTextTypeBase>(builder.EndTable());
-	}
-
-	public ISceneTextTypeBaseT UnPack()
-	{
-		ISceneTextTypeBaseT sceneTextTypeBaseT = new ISceneTextTypeBaseT();
-		UnPackTo(sceneTextTypeBaseT);
-		return sceneTextTypeBaseT;
-	}
-
-	public void UnPackTo(ISceneTextTypeBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISceneTextTypeBase> Pack(FlatBufferBuilder builder, ISceneTextTypeBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISceneTextTypeBase(builder, _o.Type);
 	}
 }

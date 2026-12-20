@@ -13,27 +13,27 @@ public sealed class PhantomBattleBoardInfoNotify : IMessage<PhantomBattleBoardIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 10;
+	public const int ChallengeIdFieldNumber = 14;
 
 	private int challengeId_;
 
-	public const int PhantomBattleFighterInfoFieldNumber = 9;
+	public const int PhantomBattleFighterInfoFieldNumber = 3;
 
-	private static readonly FieldCodec<PhantomBattleFighterInfo> _repeated_phantomBattleFighterInfo_codec = FieldCodec.ForMessage<PhantomBattleFighterInfo>(74u, Aki.Protocol.PhantomBattleFighterInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleFighterInfo> _repeated_phantomBattleFighterInfo_codec = FieldCodec.ForMessage<PhantomBattleFighterInfo>(26u, Aki.Protocol.PhantomBattleFighterInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleFighterInfo> phantomBattleFighterInfo_ = new RepeatedField<PhantomBattleFighterInfo>();
 
-	public const int PhantomBattleGamerFourCTaskInfoFieldNumber = 6;
+	public const int PhantomBattleGamerFourCTaskInfoFieldNumber = 9;
 
-	private static readonly FieldCodec<PhantomBattleGamerFourCTaskInfo> _repeated_phantomBattleGamerFourCTaskInfo_codec = FieldCodec.ForMessage<PhantomBattleGamerFourCTaskInfo>(50u, Aki.Protocol.PhantomBattleGamerFourCTaskInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleGamerFourCTaskInfo> _repeated_phantomBattleGamerFourCTaskInfo_codec = FieldCodec.ForMessage<PhantomBattleGamerFourCTaskInfo>(74u, Aki.Protocol.PhantomBattleGamerFourCTaskInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleGamerFourCTaskInfo> phantomBattleGamerFourCTaskInfo_ = new RepeatedField<PhantomBattleGamerFourCTaskInfo>();
 
-	public const int NpcAreaCardSkillUnlockFieldNumber = 13;
+	public const int NpcAreaCardSkillUnlockFieldNumber = 15;
 
 	private bool npcAreaCardSkillUnlock_;
 
-	public const int PlayerAreaCardSkillUnlockFieldNumber = 12;
+	public const int PlayerAreaCardSkillUnlockFieldNumber = 2;
 
 	private bool playerAreaCardSkillUnlock_;
 
@@ -212,21 +212,21 @@ public sealed class PhantomBattleBoardInfoNotify : IMessage<PhantomBattleBoardIn
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		phantomBattleGamerFourCTaskInfo_.WriteTo(ref output, _repeated_phantomBattleGamerFourCTaskInfo_codec);
-		phantomBattleFighterInfo_.WriteTo(ref output, _repeated_phantomBattleFighterInfo_codec);
-		if (ChallengeId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(ChallengeId);
-		}
 		if (PlayerAreaCardSkillUnlock)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(PlayerAreaCardSkillUnlock);
+		}
+		phantomBattleFighterInfo_.WriteTo(ref output, _repeated_phantomBattleFighterInfo_codec);
+		phantomBattleGamerFourCTaskInfo_.WriteTo(ref output, _repeated_phantomBattleGamerFourCTaskInfo_codec);
+		if (ChallengeId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ChallengeId);
 		}
 		if (NpcAreaCardSkillUnlock)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(NpcAreaCardSkillUnlock);
 		}
 		if (_unknownFields != null)
@@ -304,19 +304,19 @@ public sealed class PhantomBattleBoardInfoNotify : IMessage<PhantomBattleBoardIn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				phantomBattleGamerFourCTaskInfo_.AddEntriesFrom(ref input, _repeated_phantomBattleGamerFourCTaskInfo_codec);
-				break;
-			case 74u:
-				phantomBattleFighterInfo_.AddEntriesFrom(ref input, _repeated_phantomBattleFighterInfo_codec);
-				break;
-			case 80u:
-				ChallengeId = input.ReadInt32();
-				break;
-			case 96u:
+			case 16u:
 				PlayerAreaCardSkillUnlock = input.ReadBool();
 				break;
-			case 104u:
+			case 26u:
+				phantomBattleFighterInfo_.AddEntriesFrom(ref input, _repeated_phantomBattleFighterInfo_codec);
+				break;
+			case 74u:
+				phantomBattleGamerFourCTaskInfo_.AddEntriesFrom(ref input, _repeated_phantomBattleGamerFourCTaskInfo_codec);
+				break;
+			case 112u:
+				ChallengeId = input.ReadInt32();
+				break;
+			case 120u:
 				NpcAreaCardSkillUnlock = input.ReadBool();
 				break;
 			}

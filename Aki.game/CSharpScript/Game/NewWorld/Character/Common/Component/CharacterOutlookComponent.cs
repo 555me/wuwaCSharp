@@ -75,7 +75,7 @@ public class CharacterOutlookComponent : BaseOutlookComponent
 		EquipDecoration(decorationIds);
 	}
 
-	protected override void AddRenderMesh(DecorationItem item)
+	public override void AddRenderMesh(DecorationItem item)
 	{
 		CharacterActorComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterActorComponent>();
 		if (component != null && item.MeshComp != null)

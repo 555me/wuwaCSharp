@@ -95,7 +95,7 @@ public class PhantomArenaOwnArea
 					buffer[0] = ("Id", card.Data.CardId);
 					buffer[1] = ("Index", card.Data.Index);
 					buffer[2] = ("SlotIndex", slotIndex);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "手柄从场上拖动卡牌", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "手柄从场上拖动卡牌", (ReadOnlySpan<(string, object)>)buffer);
 					phantomArenaOwnArea.FunctionalArea.RefreshStateByGamepad(card, slotIndex);
 					phantomArenaOwnArea.CommonBeginDragLogic(card);
 					UniTask val = phantomArenaOwnArea.FunctionalArea.FunctionalCardToFunctionalTop(card, slotIndex, needDragUpTween);
@@ -731,7 +731,7 @@ public class PhantomArenaOwnArea
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("Id", card.Data.CardId);
 						buffer[1] = ("Index", index);
-						instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌拖拽失败,返回场上位置", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌拖拽失败,返回场上位置", (ReadOnlySpan<(string, object)>)buffer);
 						UniTask val3 = phantomArenaOwnArea.FunctionalArea.ResetCardPosition(index);
 						val = val3.GetAwaiter();
 						if (!val.IsCompleted)
@@ -747,7 +747,7 @@ public class PhantomArenaOwnArea
 					buffer2 = default;
 					buffer2[0] = ("Id", card.Data.CardId);
 					buffer2[1] = ("Index", index);
-					instance2.Info((ELogModule)269, (ELogAuthor)10, "卡牌从场上回收成功", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)272, (ELogAuthor)10, "卡牌从场上回收成功", (ReadOnlySpan<(string, object)>)buffer2);
 					phantomArenaOwnArea.ViewProxy.RoundOverCheck.RepeatCheck();
 					phantomArenaOwnArea.ViewProxy.CardRecycle.SetEffectActive(ERecycleSequenceType.Success);
 					UniTaskExtensions.Forget(phantomArenaOwnArea.FunctionalArea.DestroyCardByLibrary(index));
@@ -782,7 +782,7 @@ public class PhantomArenaOwnArea
 					buffer3[0] = ("Id", card.Data.CardId);
 					buffer3[1] = ("OriginalIndex", index);
 					buffer3[2] = ("TargetIndex", card.Data.Index);
-					instance3.Info((ELogModule)269, (ELogAuthor)10, "卡牌从场上交换成功", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Info((ELogModule)272, (ELogAuthor)10, "卡牌从场上交换成功", (ReadOnlySpan<(string, object)>)buffer3);
 					if (card.Data.Index != index)
 					{
 						phantomArenaOwnArea.ViewProxy.RoundOverCheck.RepeatCheck();
@@ -913,7 +913,7 @@ public class PhantomArenaOwnArea
 					phantomArenaOwnArea.FunctionalArea.RefreshStateByDragCard(card);
 					if (!phantomArenaOwnArea.FunctionalArea.CheckGuideCondition(card))
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "引导拦截,卡牌回到手上", new ReadOnlySpan<(string, object)>(("Id", (object)card.Data.CardId)));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "引导拦截,卡牌回到手上", new ReadOnlySpan<(string, object)>(("Id", (object)card.Data.CardId)));
 						phantomArenaOwnArea.FunctionalArea.SetAllCardProxyUseActiveState(value: false, card);
 						phantomArenaOwnArea.FunctionalArea.GetNearlyAreaItemProxyByCard(card)?.SetHoverStateActive(value: false);
 						phantomArenaOwnArea.HandleLayoutHoistByFailDrag();
@@ -985,7 +985,7 @@ public class PhantomArenaOwnArea
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("Id", card.Data.CardId);
 						buffer[1] = ("Index", card.Data.Index);
-						instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌从手上放置成功", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌从手上放置成功", (ReadOnlySpan<(string, object)>)buffer);
 						phantomArenaOwnArea.ViewProxy.RoundOverCheck.RepeatCheck();
 						phantomArenaOwnArea.HandleLayoutHoistByFinishDrag();
 						val3 = phantomArenaOwnArea.HandArea.RemoveCard(card);
@@ -1025,7 +1025,7 @@ public class PhantomArenaOwnArea
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("Id", card.Data.CardId);
 						buffer2[1] = ("Index", card.Data.Index);
-						instance2.Info((ELogModule)269, (ELogAuthor)10, "卡牌从手上回收成功", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)272, (ELogAuthor)10, "卡牌从手上回收成功", (ReadOnlySpan<(string, object)>)buffer2);
 						phantomArenaOwnArea.ViewProxy.RoundOverCheck.RepeatCheck();
 						phantomArenaOwnArea.HandleLayoutHoistByFinishDrag();
 						phantomArenaOwnArea.ViewProxy.CardRecycle.SetEffectActive(ERecycleSequenceType.Success);
@@ -1047,7 +1047,7 @@ public class PhantomArenaOwnArea
 						phantomArenaOwnArea.ViewProxy.CardRecycle.ResetSettingFailReason();
 					}
 					phantomArenaOwnArea.ViewProxy.CardRecycle.SetEffectActive(ERecycleSequenceType.DisActive);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌拖拽失败,返回手上", new ReadOnlySpan<(string, object)>(("Id", (object)card.Data.CardId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌拖拽失败,返回手上", new ReadOnlySpan<(string, object)>(("Id", (object)card.Data.CardId)));
 					val3 = phantomArenaOwnArea.HandArea.ResetCardPosition(card);
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1227,7 +1227,7 @@ public class PhantomArenaOwnArea
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Id", card.Data.CardId);
 					buffer[1] = ("SlotIndex", slotIndex);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "手柄从手上拖动卡牌", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "手柄从手上拖动卡牌", (ReadOnlySpan<(string, object)>)buffer);
 					phantomArenaOwnArea.FunctionalArea.RefreshStateByGamepad(card, slotIndex);
 					phantomArenaOwnArea.CommonBeginDragLogic(card);
 					PhantomArenaAreaProxyBase cardProxyByIndex = phantomArenaOwnArea.FunctionalArea.GetCardProxyByIndex(slotIndex);
@@ -2370,7 +2370,7 @@ public class PhantomArenaOwnArea
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("Id", card.Data.CardId);
 						buffer[1] = ("Index", slotIndex);
-						instance.Info((ELogModule)269, (ELogAuthor)10, "变化区卡牌通过手柄从场上回收成功", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)272, (ELogAuthor)10, "变化区卡牌通过手柄从场上回收成功", (ReadOnlySpan<(string, object)>)buffer);
 						phantomArenaOwnArea.ViewProxy.RoundOverCheck.RepeatCheck();
 						phantomArenaOwnArea.ViewProxy.CardRecycle.SetEffectActive(ERecycleSequenceType.Success);
 						val3 = phantomArenaOwnArea.FunctionalArea.FunctionalToRecycle(card);
@@ -2533,7 +2533,7 @@ public class PhantomArenaOwnArea
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("Id", card.Data.CardId);
 						buffer[1] = ("Index", slotIndex);
-						instance.Info((ELogModule)269, (ELogAuthor)10, "怪物区卡牌通过手柄从场上回收成功", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)272, (ELogAuthor)10, "怪物区卡牌通过手柄从场上回收成功", (ReadOnlySpan<(string, object)>)buffer);
 						phantomArenaOwnArea.ViewProxy.RoundOverCheck.RepeatCheck();
 						phantomArenaOwnArea.ViewProxy.CardRecycle.SetEffectActive(ERecycleSequenceType.Success);
 						val3 = phantomArenaOwnArea.HandArea.HandToRecycle(card);
@@ -2719,7 +2719,7 @@ public class PhantomArenaOwnArea
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Id", card.Data.CardId);
 					buffer[1] = ("Index", slotIndex);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "手柄重置卡牌到场上", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "手柄重置卡牌到场上", (ReadOnlySpan<(string, object)>)buffer);
 					phantomArenaOwnArea.CommonGamepadResetSelectCardLogic(card, slotIndex);
 					UniTask val = phantomArenaOwnArea.FunctionalArea.ResetCardPosition(card.Data.Index);
 					val2 = val.GetAwaiter();
@@ -2806,7 +2806,7 @@ public class PhantomArenaOwnArea
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Id", card.Data.CardId);
 					buffer[1] = ("Index", slotIndex);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "手柄重置卡牌到手上", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "手柄重置卡牌到手上", (ReadOnlySpan<(string, object)>)buffer);
 					phantomArenaOwnArea.CommonGamepadResetSelectCardLogic(card, slotIndex);
 					UniTask val = phantomArenaOwnArea.HandArea.ResetCardPosition(card);
 					val2 = val.GetAwaiter();
@@ -3527,7 +3527,7 @@ public class PhantomArenaOwnArea
 
 	public void CardBeginDragByHand(PhantomArenaCard card)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "从手上拖动卡牌", new ReadOnlySpan<(string, object)>(("Id", (object)card.Data.CardId)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "从手上拖动卡牌", new ReadOnlySpan<(string, object)>(("Id", (object)card.Data.CardId)));
 		card.SetUiParent(ViewProxy.GetDragRootItem());
 		FunctionalArea.RefreshStateByDragCard(card);
 		CommonBeginDragLogic(card);
@@ -3540,7 +3540,7 @@ public class PhantomArenaOwnArea
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Id", card.Data.CardId);
 		buffer[1] = ("Index", card.Data.Index);
-		instance.Info((ELogModule)269, (ELogAuthor)10, "从场上拖动卡牌", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)272, (ELogAuthor)10, "从场上拖动卡牌", (ReadOnlySpan<(string, object)>)buffer);
 		card.SetUiParent(ViewProxy.GetDragRootItem());
 		FunctionalArea.RefreshStateByDragCard(card);
 		CommonBeginDragLogic(card);

@@ -11,7 +11,7 @@ public sealed class VehicleChangePassengerRequest : IMessage<VehicleChangePassen
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 12;
+	public const int RoleIdFieldNumber = 13;
 
 	private int roleId_;
 
@@ -158,7 +158,7 @@ public sealed class VehicleChangePassengerRequest : IMessage<VehicleChangePassen
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class VehicleChangePassengerRequest : IMessage<VehicleChangePassen
 			case 56u:
 				SeatId = input.ReadInt32();
 				break;
-			case 96u:
+			case 104u:
 				RoleId = input.ReadInt32();
 				break;
 			}

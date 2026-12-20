@@ -287,7 +287,7 @@ public class WeaponController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25950, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)17697, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -297,7 +297,7 @@ public class WeaponController : UiControllerBase
 				WeaponModel.Instance.WeaponRoleLoadEquip(val.DataList);
 			}
 		}));
-		Net.Instance.Register((ENotifyMessageId)27672, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)20780, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -320,8 +320,8 @@ public class WeaponController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25950);
-		Net.Instance.UnRegister((ENotifyMessageId)27672);
+		Net.Instance.UnRegister((ENotifyMessageId)17697);
+		Net.Instance.UnRegister((ENotifyMessageId)20780);
 	}
 
 	private void OnAddWeaponItem(WeaponItem weaponItem, bool b, bool arg3)
@@ -354,7 +354,7 @@ public class WeaponController : UiControllerBase
 			val2.ItemId = selectedData.ItemId;
 			val.ConsumeList.Add(val2);
 		}
-		Net.Instance.Call((ERequestMessageId)19242, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18952, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -369,7 +369,7 @@ public class WeaponController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17061);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16863);
 				}
 			}
 		}), 0);
@@ -379,7 +379,7 @@ public class WeaponController : UiControllerBase
 	{
 		WeaponBreachRequest val = WeaponBreachRequest.Create();
 		val.IncId = incId;
-		Net.Instance.Call((ERequestMessageId)16833, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25896, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -403,7 +403,7 @@ public class WeaponController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26514);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23056);
 				}
 			}
 		}), 0);
@@ -420,7 +420,7 @@ public class WeaponController : UiControllerBase
 		val.ConsumeItemList.AddRange((IEnumerable<WeaponConsumeItem>)consumeList);
 		WeaponInstance weaponDataByIncId = WeaponModel.Instance.GetWeaponDataByIncId(incId);
 		int lastLevel = weaponDataByIncId.GetResonanceLevel();
-		Net.Instance.Call((ERequestMessageId)17476, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27855, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -436,7 +436,7 @@ public class WeaponController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21310);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17455);
 				}
 			}
 		}), 0);
@@ -454,7 +454,7 @@ public class WeaponController : UiControllerBase
 		val.Data.RoleID = roleId;
 		val.Data.Pos = pos;
 		val.Data.EquipIncID = equipIncId;
-		Net.Instance.Call((ERequestMessageId)21385, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24059, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -469,7 +469,7 @@ public class WeaponController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29980);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20376);
 				}
 			}
 		}), 0);
@@ -489,12 +489,12 @@ public class WeaponController : UiControllerBase
 		}
 		if (models.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)71, (ELogAuthor)79, "武器模型未配置 请检查", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)73, (ELogAuthor)79, "武器模型未配置 请检查", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (models.Length != modelsIndex.Length)
 		{
-			Log.Instance.Error((ELogModule)71, (ELogAuthor)79, "武器模型与索引配置长度不一致 请检查", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)73, (ELogAuthor)79, "武器模型与索引配置长度不一致 请检查", default(ReadOnlySpan<(string, object)>));
 		}
 		CustomPromise weaponPromise = new CustomPromise();
 		CustomPromise scabbardPromise = new CustomPromise();

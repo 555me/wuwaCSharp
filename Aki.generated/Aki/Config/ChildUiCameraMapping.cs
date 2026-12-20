@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct ChildUiCameraMapping : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? BodyCameraSettingsNameMapCache;
+	private Dictionary<string, string>? BodyCameraSettingsNameMapCache;
 
-	private FrozenDictionary<string, string>? UiCameraBlendNameMapCache;
+	private Dictionary<string, string>? UiCameraBlendNameMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -307,7 +306,7 @@ public struct ChildUiCameraMapping : IFlatbufferObject
 	{
 		if (BodyCameraSettingsNameMapCache == null)
 		{
-			BodyCameraSettingsNameMapCache = BodyCameraSettingsNameMapIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			BodyCameraSettingsNameMapCache = BodyCameraSettingsNameMapIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -315,19 +314,7 @@ public struct ChildUiCameraMapping : IFlatbufferObject
 	{
 		if (UiCameraBlendNameMapCache == null)
 		{
-			UiCameraBlendNameMapCache = UiCameraBlendNameMapIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			UiCameraBlendNameMapCache = UiCameraBlendNameMapIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetBodyCameraSettingsNameMapFrozenDict()
-	{
-		EnsureBodyCameraSettingsNameMapCacheIfNeeded();
-		return BodyCameraSettingsNameMapCache;
-	}
-
-	public FrozenDictionary<string, string> GetUiCameraBlendNameMapFrozenDict()
-	{
-		EnsureUiCameraBlendNameMapCacheIfNeeded();
-		return UiCameraBlendNameMapCache;
 	}
 }

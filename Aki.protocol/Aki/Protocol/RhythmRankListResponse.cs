@@ -13,17 +13,17 @@ public sealed class RhythmRankListResponse : IMessage<RhythmRankListResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int FriendDataFieldNumber = 9;
+	public const int FriendDataFieldNumber = 13;
 
-	private static readonly FieldCodec<RhythmPlayerRankingInfo> _repeated_friendData_codec = FieldCodec.ForMessage<RhythmPlayerRankingInfo>(74u, RhythmPlayerRankingInfo.Parser);
+	private static readonly FieldCodec<RhythmPlayerRankingInfo> _repeated_friendData_codec = FieldCodec.ForMessage<RhythmPlayerRankingInfo>(106u, RhythmPlayerRankingInfo.Parser);
 
 	private readonly RepeatedField<RhythmPlayerRankingInfo> friendData_ = new RepeatedField<RhythmPlayerRankingInfo>();
 
-	public const int SelfDataFieldNumber = 1;
+	public const int SelfDataFieldNumber = 14;
 
 	private RhythmPlayerRankingInfo selfData_;
 
@@ -169,17 +169,17 @@ public sealed class RhythmRankListResponse : IMessage<RhythmRankListResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (selfData_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)SelfData);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		friendData_.WriteTo(ref output, _repeated_friendData_codec);
+		if (selfData_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)SelfData);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -250,18 +250,18 @@ public sealed class RhythmRankListResponse : IMessage<RhythmRankListResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
+				friendData_.AddEntriesFrom(ref input, _repeated_friendData_codec);
+				break;
+			case 114u:
 				if (selfData_ == null)
 				{
 					SelfData = new RhythmPlayerRankingInfo();
 				}
 				input.ReadMessage((IMessage)(object)SelfData);
-				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 74u:
-				friendData_.AddEntriesFrom(ref input, _repeated_friendData_codec);
 				break;
 			}
 		}

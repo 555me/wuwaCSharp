@@ -15,7 +15,7 @@ public sealed class ScheduleRewardRequest : IMessage<ScheduleRewardRequest>, IMe
 
 	private int activityId_;
 
-	public const int RewardIdFieldNumber = 9;
+	public const int RewardIdFieldNumber = 5;
 
 	private int rewardId_;
 
@@ -153,7 +153,7 @@ public sealed class ScheduleRewardRequest : IMessage<ScheduleRewardRequest>, IMe
 	{
 		if (RewardId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(RewardId);
 		}
 		if (ActivityId != 0)
@@ -224,7 +224,7 @@ public sealed class ScheduleRewardRequest : IMessage<ScheduleRewardRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 40u:
 				RewardId = input.ReadInt32();
 				break;
 			case 96u:

@@ -67,7 +67,7 @@ public class MailBindView : UiViewBase
 				{
 					if (mailBindView.OpenParam == null)
 					{
-						Log.Instance.Error((ELogModule)199, (ELogAuthor)44, "邮箱绑定界面必须传入参数", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)202, (ELogAuthor)44, "邮箱绑定界面必须传入参数", default(ReadOnlySpan<(string, object)>));
 					}
 					object openParam = mailBindView.OpenParam;
 					bool flag = default;

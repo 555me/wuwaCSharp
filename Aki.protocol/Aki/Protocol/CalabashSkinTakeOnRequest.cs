@@ -11,7 +11,7 @@ public sealed class CalabashSkinTakeOnRequest : IMessage<CalabashSkinTakeOnReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinIdFieldNumber = 10;
+	public const int SkinIdFieldNumber = 9;
 
 	private int skinId_;
 
@@ -126,7 +126,7 @@ public sealed class CalabashSkinTakeOnRequest : IMessage<CalabashSkinTakeOnReque
 	{
 		if (SkinId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(SkinId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CalabashSkinTakeOnRequest : IMessage<CalabashSkinTakeOnReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

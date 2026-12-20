@@ -486,7 +486,7 @@ public class RacingBetsActivityView : ActivitySubViewBase
 			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 			if (RacingBetSeasonData.GetIfFirstOpen())
 			{
 				ActivityController.Instance.RequestReadActivity(RacingBetSeasonData);
@@ -610,7 +610,7 @@ public class RacingBetsActivityView : ActivitySubViewBase
 		}
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "赌马赛程|RacingBetsMatch未找到比赛配置", new ReadOnlySpan<(string, object)>(("legMatchDataId", (object)legMatchData.Id)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "赌马赛程|RacingBetsMatch未找到比赛配置", new ReadOnlySpan<(string, object)>(("legMatchDataId", (object)legMatchData.Id)));
 			return;
 		}
 		UUIText? text = GetText(10);

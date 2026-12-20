@@ -11,11 +11,11 @@ public sealed class RogueTowerTrialResultNotify : IMessage<RogueTowerTrialResult
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int RogueTowerTrialResultInfoFieldNumber = 10;
+	public const int RogueTowerTrialResultInfoFieldNumber = 12;
 
 	private RogueTowerTrialResultInfo rogueTowerTrialResultInfo_;
 
@@ -153,12 +153,12 @@ public sealed class RogueTowerTrialResultNotify : IMessage<RogueTowerTrialResult
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (rogueTowerTrialResultInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)RogueTowerTrialResultInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class RogueTowerTrialResultNotify : IMessage<RogueTowerTrialResult
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 98u:
 				if (rogueTowerTrialResultInfo_ == null)
 				{
 					RogueTowerTrialResultInfo = new RogueTowerTrialResultInfo();

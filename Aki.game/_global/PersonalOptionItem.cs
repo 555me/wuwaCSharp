@@ -56,16 +56,17 @@ public class PersonalOptionItem : GridProxyAbstract<int>
 
 	public override void Refresh(int optionId, bool isSelected, int gridIndex)
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
 		OptionId = optionId;
 		Nullable config = ConfigPersonalTipsById.GetConfig(OptionId, true);
 		PersonalTips value;
@@ -74,28 +75,21 @@ public class PersonalOptionItem : GridProxyAbstract<int>
 			Log instance = Log.Instance;
 			value = config.Value;
 			(string, object) reference = ("config!.Id", value.Id);
-			instance.Error((ELogModule)63, (ELogAuthor)44, "个性化弹窗配置找不到,id为", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)65, (ELogAuthor)44, "个性化弹窗配置找不到,id为", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		UUIText? text = GetText(1);
 		value = config.Value;
 		text.ShowTextNew(value.Description);
-		UUISpriteTransition transition = GetUiSpriteTransition(2);
-		ResourceSystem instance2 = ResourceSystem.Instance;
+		UUISpriteTransition uiSpriteTransition = GetUiSpriteTransition(2);
 		value = config.Value;
-		instance2.LoadAsync<ULGUISpriteData_BaseObject>(value.IconPath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string path) =>
-		{
-			if (((UnrealObject)sprite).IsValid() && ((UnrealObject)transition).IsValid())
-			{
-				transition.SetAllTransitionSprite(sprite);
-			}
-		}), 100, "js_undefined");
+		SetSpriteTransitionByPath(value.IconPath, uiSpriteTransition, (EUISelectableSelectionState)5);
 		value = config.Value;
 		if (value.RedDotName != "")
 		{
-			RedDotController instance3 = RedDotController.Instance;
+			RedDotController instance2 = RedDotController.Instance;
 			value = config.Value;
-			instance3.BindRedDot(Enum.Parse<ERedDotName>(value.RedDotName), GetItem(3));
+			instance2.BindRedDot(Enum.Parse<ERedDotName>(value.RedDotName), GetItem(3));
 		}
 	}
 
@@ -120,7 +114,7 @@ public class PersonalOptionItem : GridProxyAbstract<int>
 			Log instance = Log.Instance;
 			value = config.Value;
 			(string, object) reference = ("config!.Id", value.Id);
-			instance.Error((ELogModule)63, (ELogAuthor)44, "个性化弹窗配置找不到,id为", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)65, (ELogAuthor)44, "个性化弹窗配置找不到,id为", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		value = config.Value;

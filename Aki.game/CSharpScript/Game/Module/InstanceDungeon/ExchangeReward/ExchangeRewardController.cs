@@ -44,7 +44,7 @@ public class ExchangeRewardController : ControllerBase
 				if (num != 0)
 				{
 					ExchangeRewardInfoRequest val = new ExchangeRewardInfoRequest();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25606, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16638, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -121,14 +121,14 @@ public class ExchangeRewardController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22486, (Action<IMessage, CallbackStatus>)OnExchangeRewardInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)23282, (Action<IMessage, CallbackStatus>)OnExchangeSharedInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)23955, (Action<IMessage, CallbackStatus>)OnExchangeRewardInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)16727, (Action<IMessage, CallbackStatus>)OnExchangeSharedInfoNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22486);
-		Net.Instance.UnRegister((ENotifyMessageId)23282);
+		Net.Instance.UnRegister((ENotifyMessageId)23955);
+		Net.Instance.UnRegister((ENotifyMessageId)16727);
 	}
 
 	private void OnExchangeRewardInfoNotify(IMessage? msg, CallbackStatus? callbackStatus)

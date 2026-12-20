@@ -13,9 +13,9 @@ public sealed class MulGetAdventureRewardRequest : IMessage<MulGetAdventureRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 9;
+	public const int IdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_id_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_id_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> id_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class MulGetAdventureRewardRequest : IMessage<MulGetAdventureRewar
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 80 && num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

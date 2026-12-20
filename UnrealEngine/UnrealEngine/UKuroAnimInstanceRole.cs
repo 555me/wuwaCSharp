@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroAnim.KuroAnimInstanceRole")]
-[UnrealStructLayout(3856, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3856)]
+[UnrealStructLayout(3952, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3952)]
 public class UKuroAnimInstanceRole : UKuroAnimInstanceChar, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroAnim.KuroAnimInstanceRole";
@@ -100,6 +100,10 @@ public class UKuroAnimInstanceRole : UKuroAnimInstanceChar, IUnrealUObject, IUnr
 	internal static int __PropertyOffset_SwimAccelOffsetReal;
 
 	internal static int __PropertyOffset_SwimMix;
+
+	internal static int __PropertyOffset_DivingMix;
+
+	internal static int __PropertyOffset_CustomMovementInput;
 
 	internal static int __PropertyOffset_FastClimbMix;
 
@@ -322,6 +326,10 @@ public class UKuroAnimInstanceRole : UKuroAnimInstanceChar, IUnrealUObject, IUnr
 	internal static int __PropertyOffset_SlideRotateLerp;
 
 	internal static int __PropertyOffset_SlideRotateLerp2;
+
+	internal static int __PropertyOffset_DivingSwimMixScale;
+
+	internal static int __PropertyOffset_DivingYawRateToOffsetScale;
 
 	internal static int __PropertyOffset_StandWalkStepCurve;
 
@@ -883,6 +891,30 @@ public class UKuroAnimInstanceRole : UKuroAnimInstanceChar, IUnrealUObject, IUnr
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_SwimMix) = value;
+		}
+	}
+
+	public unsafe float DivingMix
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DivingMix);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DivingMix) = value;
+		}
+	}
+
+	public unsafe FVector CustomMovementInput
+	{
+		get
+		{
+			return *(FVector*)(NativePtr + __PropertyOffset_CustomMovementInput);
+		}
+		set
+		{
+			*(FVector*)(NativePtr + __PropertyOffset_CustomMovementInput) = value;
 		}
 	}
 
@@ -2204,6 +2236,30 @@ public class UKuroAnimInstanceRole : UKuroAnimInstanceChar, IUnrealUObject, IUnr
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_SlideRotateLerp2) = value;
+		}
+	}
+
+	public unsafe float DivingSwimMixScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DivingSwimMixScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DivingSwimMixScale) = value;
+		}
+	}
+
+	public unsafe float DivingYawRateToOffsetScale
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DivingYawRateToOffsetScale);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DivingYawRateToOffsetScale) = value;
 		}
 	}
 

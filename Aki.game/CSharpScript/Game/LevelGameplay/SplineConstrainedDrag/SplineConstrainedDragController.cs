@@ -114,12 +114,12 @@ public class SplineConstrainedDragController : ControllerBase
 		ICapabilityGameObject playerCapabilityHost = GetPlayerCapabilityHost();
 		if (playerCapabilityHost == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] EnableDragActorPlay: 找不到 PlayerEntity 的 Capability Host", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] EnableDragActorPlay: 找不到 PlayerEntity 的 Capability Host", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (playerCapabilityHost.GetCapability<DragActorPlayCapability>(typeof(DragActorPlayCapability)) != null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] EnableDragActorPlay 时玩家已存在 DragActorPlayCapability，先 Disable", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] EnableDragActorPlay 时玩家已存在 DragActorPlayCapability，先 Disable", default(ReadOnlySpan<(string, object)>));
 			DisableDragActorPlay();
 		}
 		(playerCapabilityHost.GetCapabilityData<DragActorPlayCameraConfigDataComponent>(typeof(DragActorPlayCameraConfigDataComponent)) ?? playerCapabilityHost.AddCapabilityData<DragActorPlayCameraConfigDataComponent>(typeof(DragActorPlayCameraConfigDataComponent))).CameraConfig = config.CameraConfig;
@@ -144,7 +144,7 @@ public class SplineConstrainedDragController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("playerGameObject", playerCapabilityHost.GetId());
 		buffer[1] = ("Capabilities", playerCapabilityHost.GetCapabilities());
-		instance2.Info((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] EnableDragActorPlay -> AddCapability on Player", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] EnableDragActorPlay -> AddCapability on Player", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void DisableDragActorPlay()
@@ -153,7 +153,7 @@ public class SplineConstrainedDragController : ControllerBase
 		ICapabilityGameObject playerCapabilityHost = GetPlayerCapabilityHost();
 		if (playerCapabilityHost == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] DisableDragActorPlay: 找不到 PlayerEntity 的 Capability Host", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] DisableDragActorPlay: 找不到 PlayerEntity 的 Capability Host", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		playerCapabilityHost.RemoveCapability<DraggableStateCapability>(typeof(DraggableStateCapability));
@@ -172,7 +172,7 @@ public class SplineConstrainedDragController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("playerGameObject", playerCapabilityHost.GetId());
 		buffer[1] = ("Capabilities", playerCapabilityHost.GetCapabilities());
-		instance2.Info((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] DisableDragActorPlay -> RemoveCapability on Player", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Info((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] DisableDragActorPlay -> RemoveCapability on Player", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private ICapabilityGameObject? GetPlayerCapabilityHost()
@@ -228,7 +228,7 @@ public class SplineConstrainedDragController : ControllerBase
 			{
 				if (asset == null || !((UnrealObject)asset).IsValid())
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] PreloadSelectionMaterials load failed", new ReadOnlySpan<(string, object)>(("path", (object)daPath)));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] PreloadSelectionMaterials load failed", new ReadOnlySpan<(string, object)>(("path", (object)daPath)));
 				}
 				else
 				{
@@ -271,7 +271,7 @@ public class SplineConstrainedDragController : ControllerBase
 		string[] array = UKismetSystemLibrary.GetPathName((UObject)(object)TWeakObjectPtr<AActor>.op_Implicit(val.Actors.Get(0))).Split('.');
 		if (array.Length < 3)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] OnPointerBegin: Invalid actor PathName", new ReadOnlySpan<(string, object)>(("PathNameSplits", (object)array)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] OnPointerBegin: Invalid actor PathName", new ReadOnlySpan<(string, object)>(("PathNameSplits", (object)array)));
 			return;
 		}
 		IKuroSplineConstrainedDrag kuroSplineConstrainedDrag = instance.GetKuroSplineConstrainedDrag(array[1] + "." + array[2]);
@@ -506,13 +506,13 @@ public class SplineConstrainedDragController : ControllerBase
 		AActor? actor = drag.GetActor();
 		if (actor == null || !((UnrealObject)actor).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] OnDraggableRegistered: invalid actor", new ReadOnlySpan<(string, object)>(("actorKey", (object)drag.GetActorKey())));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] OnDraggableRegistered: invalid actor", new ReadOnlySpan<(string, object)>(("actorKey", (object)drag.GetActorKey())));
 			return;
 		}
 		ICapabilityGameObject playerCapabilityHost = GetPlayerCapabilityHost();
 		if (playerCapabilityHost == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] OnDraggableRegistered: invalid host", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] OnDraggableRegistered: invalid host", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SplineConstrainedDragModel.Instance.RegisterKuroSplineConstrainedDrag(drag.GetActorKey(), drag);
@@ -583,7 +583,7 @@ public class SplineConstrainedDragController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("worldLoc", val);
 				buffer[1] = ("actorKey", kuroSplineConstrainedDrag2.GetActorKey());
-				instance2.Warn((ELogModule)107, (ELogAuthor)73, "[SplineConstrainedDragController] PickTopLeftDrag: D_ProjectWorldToScreen failed", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Warn((ELogModule)109, (ELogAuthor)73, "[SplineConstrainedDragController] PickTopLeftDrag: D_ProjectWorldToScreen failed", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			instance.TempActorScreenPos2D = tempActorScreenPos2D;

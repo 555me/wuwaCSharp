@@ -11,7 +11,7 @@ public sealed class TowerDefenceInfoUpdateNotify : IMessage<TowerDefenceInfoUpda
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityInfoFieldNumber = 14;
+	public const int ActivityInfoFieldNumber = 3;
 
 	private TowerDefenceActivityInfo activityInfo_;
 
@@ -126,7 +126,7 @@ public sealed class TowerDefenceInfoUpdateNotify : IMessage<TowerDefenceInfoUpda
 	{
 		if (activityInfo_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)ActivityInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class TowerDefenceInfoUpdateNotify : IMessage<TowerDefenceInfoUpda
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

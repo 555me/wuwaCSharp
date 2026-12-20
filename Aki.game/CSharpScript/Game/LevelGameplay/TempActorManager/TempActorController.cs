@@ -26,7 +26,7 @@ public class TempActorController : ControllerBase
 			buffer[0] = ("playerId", playerId);
 			buffer[1] = ("actorClass", actorClass.GetName());
 			buffer[2] = ("transform", transform);
-			instance.Error((ELogModule)84, (ELogAuthor)6, "[TempActor] not IsPlayInEditor", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)86, (ELogAuthor)6, "[TempActor] not IsPlayInEditor", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		Destroy(playerId);
@@ -36,7 +36,7 @@ public class TempActorController : ControllerBase
 		AActor val3 = UKuroActorManager.D_SpawnActor((UObject)(object)world, val, ref val2, (ESpawnActorCollisionHandlingMethod)1, owner, (APawn)null, false);
 		if (val3 == null || !((UnrealObject)val3).IsValid())
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)6, "[TempActor] 创建临时Actor Failed", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)6, "[TempActor] 创建临时Actor Failed", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		Actors[playerId] = val3;

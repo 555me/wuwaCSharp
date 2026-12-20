@@ -23,12 +23,12 @@ public class GuessJokerShuffleCardsAction : GuessJokerActionBase
 			Done = true;
 			return;
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "【action】开始洗牌动画：" + TargetPosition, default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "【action】开始洗牌动画：" + TargetPosition, default(ReadOnlySpan<(string, object)>));
 		gamePlayView.ClearAllCardsChecking();
 		positionPanel.ShuffleCardsWithAnimation(() =>
 		{
 			gamePlayView.UpdateCardItemsHierarchyIndex();
-			Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "【action】洗牌动画完成", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "【action】洗牌动画完成", default(ReadOnlySpan<(string, object)>));
 			Done = true;
 		});
 	}

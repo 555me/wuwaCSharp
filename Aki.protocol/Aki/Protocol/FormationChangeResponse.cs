@@ -13,17 +13,17 @@ public sealed class FormationChangeResponse : IMessage<FormationChangeResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChangeListFieldNumber = 8;
+	public const int ChangeListFieldNumber = 10;
 
-	private static readonly FieldCodec<FormationChangeInfo> _repeated_changeList_codec = FieldCodec.ForMessage<FormationChangeInfo>(66u, FormationChangeInfo.Parser);
+	private static readonly FieldCodec<FormationChangeInfo> _repeated_changeList_codec = FieldCodec.ForMessage<FormationChangeInfo>(82u, FormationChangeInfo.Parser);
 
 	private readonly RepeatedField<FormationChangeInfo> changeList_ = new RepeatedField<FormationChangeInfo>();
 
-	public const int FormationIdFieldNumber = 2;
+	public const int FormationIdFieldNumber = 9;
 
 	private int formationId_;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
@@ -171,15 +171,15 @@ public sealed class FormationChangeResponse : IMessage<FormationChangeResponse>,
 	{
 		if (FormationId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(FormationId);
 		}
+		changeList_.WriteTo(ref output, _repeated_changeList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
-		changeList_.WriteTo(ref output, _repeated_changeList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class FormationChangeResponse : IMessage<FormationChangeResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 72u:
 				FormationId = input.ReadInt32();
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 66u:
+			case 82u:
 				changeList_.AddEntriesFrom(ref input, _repeated_changeList_codec);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class WorldEnterPermissionsRequest : IMessage<WorldEnterPermission
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 8;
+	public const int TypeFieldNumber = 13;
 
 	private WorldEnterPermission type_;
 
@@ -126,7 +126,7 @@ public sealed class WorldEnterPermissionsRequest : IMessage<WorldEnterPermission
 	{
 		if (Type != WorldEnterPermission.ConfirmJoin)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)Type);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class WorldEnterPermissionsRequest : IMessage<WorldEnterPermission
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

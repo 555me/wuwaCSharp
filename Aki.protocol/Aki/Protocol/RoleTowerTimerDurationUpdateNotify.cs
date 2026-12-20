@@ -13,13 +13,13 @@ public sealed class RoleTowerTimerDurationUpdateNotify : IMessage<RoleTowerTimer
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DurationUpdatesFieldNumber = 8;
+	public const int DurationUpdatesFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_durationUpdates_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_durationUpdates_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> durationUpdates_ = new RepeatedField<int>();
 
-	public const int TimeDataFieldNumber = 2;
+	public const int TimeDataFieldNumber = 5;
 
 	private RoleTowerTimerData timeData_;
 
@@ -142,12 +142,12 @@ public sealed class RoleTowerTimerDurationUpdateNotify : IMessage<RoleTowerTimer
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		durationUpdates_.WriteTo(ref output, _repeated_durationUpdates_codec);
 		if (timeData_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)TimeData);
 		}
-		durationUpdates_.WriteTo(ref output, _repeated_durationUpdates_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -210,16 +210,16 @@ public sealed class RoleTowerTimerDurationUpdateNotify : IMessage<RoleTowerTimer
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 24u:
+			case 26u:
+				durationUpdates_.AddEntriesFrom(ref input, _repeated_durationUpdates_codec);
+				break;
+			case 42u:
 				if (timeData_ == null)
 				{
 					TimeData = new RoleTowerTimerData();
 				}
 				input.ReadMessage((IMessage)(object)TimeData);
-				break;
-			case 64u:
-			case 66u:
-				durationUpdates_.AddEntriesFrom(ref input, _repeated_durationUpdates_codec);
 				break;
 			}
 		}

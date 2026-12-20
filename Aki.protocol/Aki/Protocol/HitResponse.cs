@@ -11,11 +11,11 @@ public sealed class HitResponse : IMessage<HitResponse>, IMessage, IEquatable<Hi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HitInfoFieldNumber = 13;
+	public const int HitInfoFieldNumber = 10;
 
 	private HitInformation hitInfo_;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
@@ -153,12 +153,12 @@ public sealed class HitResponse : IMessage<HitResponse>, IMessage, IEquatable<Hi
 	{
 		if (hitInfo_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)HitInfo);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class HitResponse : IMessage<HitResponse>, IMessage, IEquatable<Hi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 106u:
+			case 82u:
 				if (hitInfo_ == null)
 				{
 					HitInfo = new HitInformation();
 				}
 				input.ReadMessage((IMessage)(object)HitInfo);
 				break;
-			case 120u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

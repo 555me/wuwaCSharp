@@ -11,27 +11,27 @@ public sealed class TimeCheckResponse : IMessage<TimeCheckResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 10;
+	public const int CodeFieldNumber = 5;
 
 	private ErrorCode code_;
 
-	public const int ClientTimeFieldNumber = 15;
+	public const int ClientTimeFieldNumber = 9;
 
 	private long clientTime_;
 
-	public const int ServerTimeFieldNumber = 1;
+	public const int ServerTimeFieldNumber = 3;
 
 	private long serverTime_;
 
-	public const int ServerStopTimeFieldNumber = 4;
+	public const int ServerStopTimeFieldNumber = 12;
 
 	private long serverStopTime_;
 
-	public const int SceneStopTimeFieldNumber = 13;
+	public const int SceneStopTimeFieldNumber = 4;
 
 	private long sceneStopTime_;
 
-	public const int FlowTimeFieldNumber = 7;
+	public const int FlowTimeFieldNumber = 2;
 
 	private long flowTime_;
 
@@ -259,35 +259,35 @@ public sealed class TimeCheckResponse : IMessage<TimeCheckResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ServerTime != 0L)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt64(ServerTime);
-		}
-		if (ServerStopTime != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(ServerStopTime);
-		}
 		if (FlowTime != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(FlowTime);
 		}
-		if (Code != ErrorCode.Success)
+		if (ServerTime != 0L)
 		{
-			output.WriteRawTag((byte)80);
-			output.WriteEnum((int)Code);
+			output.WriteRawTag((byte)24);
+			output.WriteInt64(ServerTime);
 		}
 		if (SceneStopTime != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(SceneStopTime);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteEnum((int)Code);
 		}
 		if (ClientTime != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(ClientTime);
+		}
+		if (ServerStopTime != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(ServerStopTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,23 +384,23 @@ public sealed class TimeCheckResponse : IMessage<TimeCheckResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
+				FlowTime = input.ReadInt64();
+				break;
+			case 24u:
 				ServerTime = input.ReadInt64();
 				break;
 			case 32u:
-				ServerStopTime = input.ReadInt64();
-				break;
-			case 56u:
-				FlowTime = input.ReadInt64();
-				break;
-			case 80u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
 				SceneStopTime = input.ReadInt64();
 				break;
-			case 120u:
+			case 40u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 72u:
 				ClientTime = input.ReadInt64();
+				break;
+			case 96u:
+				ServerStopTime = input.ReadInt64();
 				break;
 			}
 		}

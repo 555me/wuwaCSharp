@@ -107,7 +107,7 @@ public class VoiceLanguageDownloadView : LanguageSettingViewBase<VoiceLanguageTo
 			buffer[2] = ("updaterStatus", updater.Status);
 			buffer[3] = ("isDownloading", updater.IsDownloading);
 			buffer[4] = ("isInUse", flag);
-			instance.Info((ELogModule)247, (ELogAuthor)96, "[语音下载] ChangeButtonByToggleState", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)96, "[语音下载] ChangeButtonByToggleState", (ReadOnlySpan<(string, object)>)buffer);
 			if (updater.IsDownloading)
 			{
 				ConfirmButton.SetLocalText("PauseDownload");
@@ -317,12 +317,12 @@ public class VoiceLanguageDownloadView : LanguageSettingViewBase<VoiceLanguageTo
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("languageCode", SelectedToggle.Updater.LanguageCode);
 					buffer[1] = ("index", index);
-					instance.Info((ELogModule)247, (ELogAuthor)96, "登录界面态下载语音确认", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)250, (ELogAuthor)96, "登录界面态下载语音确认", (ReadOnlySpan<(string, object)>)buffer);
 					ReConnectController.Instance.Logout(ELogoutReason.LoginViewQuit);
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)247, (ELogAuthor)96, "登录界面态下载语音确认时未找到 LoginView 实例，已写入设置但未触发 LogOut", new ReadOnlySpan<(string, object)>(("languageCode", (object)SelectedToggle.Updater.LanguageCode)));
+					Log.Instance.Error((ELogModule)250, (ELogAuthor)96, "登录界面态下载语音确认时未找到 LoginView 实例，已写入设置但未触发 LogOut", new ReadOnlySpan<(string, object)>(("languageCode", (object)SelectedToggle.Updater.LanguageCode)));
 				}
 			}
 			else

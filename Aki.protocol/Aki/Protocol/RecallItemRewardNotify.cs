@@ -13,7 +13,7 @@ public sealed class RecallItemRewardNotify : IMessage<RecallItemRewardNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallIdFieldNumber = 3;
+	public const int RecallIdFieldNumber = 11;
 
 	private int recallId_;
 
@@ -21,13 +21,13 @@ public sealed class RecallItemRewardNotify : IMessage<RecallItemRewardNotify>, I
 
 	private int dropId_;
 
-	public const int ReasonFieldNumber = 5;
+	public const int ReasonFieldNumber = 15;
 
 	private int reason_;
 
-	public const int RewardItemsFieldNumber = 13;
+	public const int RewardItemsFieldNumber = 9;
 
-	private static readonly FieldCodec<RewardItemInfo> _repeated_rewardItems_codec = FieldCodec.ForMessage<RewardItemInfo>(106u, RewardItemInfo.Parser);
+	private static readonly FieldCodec<RewardItemInfo> _repeated_rewardItems_codec = FieldCodec.ForMessage<RewardItemInfo>(74u, RewardItemInfo.Parser);
 
 	private readonly RepeatedField<RewardItemInfo> rewardItems_ = new RepeatedField<RewardItemInfo>();
 
@@ -196,22 +196,22 @@ public sealed class RecallItemRewardNotify : IMessage<RecallItemRewardNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RecallId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(RecallId);
-		}
-		if (Reason != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(Reason);
-		}
 		if (DropId != 0)
 		{
 			output.WriteRawTag((byte)56);
 			output.WriteInt32(DropId);
 		}
 		rewardItems_.WriteTo(ref output, _repeated_rewardItems_codec);
+		if (RecallId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(RecallId);
+		}
+		if (Reason != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(Reason);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class RecallItemRewardNotify : IMessage<RecallItemRewardNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				RecallId = input.ReadInt32();
-				break;
-			case 40u:
-				Reason = input.ReadInt32();
-				break;
 			case 56u:
 				DropId = input.ReadInt32();
 				break;
-			case 106u:
+			case 74u:
 				rewardItems_.AddEntriesFrom(ref input, _repeated_rewardItems_codec);
+				break;
+			case 88u:
+				RecallId = input.ReadInt32();
+				break;
+			case 120u:
+				Reason = input.ReadInt32();
 				break;
 			}
 		}

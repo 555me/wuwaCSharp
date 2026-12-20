@@ -1,16 +1,14 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
-using Aki.Protocol;
 using AkiClient.Game.Aki.Character.Role.Common.Data.Enum;
 using CSharpScript.Game.Common;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.AdventureGuide;
 using CSharpScript.Game.Module.Common;
 using CSharpScript.Game.Module.GenericPrompt;
-using CSharpScript.Game.Module.InstanceDungeon;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
-using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.RoleUi.TabView;
@@ -68,6 +66,10 @@ public class RoleAttributeTabView : UiTabViewBase
 	private GenericLayout<RoleTagSmallIconItem, int>? RoleTagLayout;
 
 	private TsUiSceneRoleActor? SceneRoleActor;
+
+	private UiRoleNatureAudioRequest? NatureAudioRequest;
+
+	private bool CanRequestNatureAudio;
 
 	protected override void OnRegisterComponent()
 	{
@@ -163,84 +165,20 @@ public class RoleAttributeTabView : UiTabViewBase
 
 	protected void TeachClick()
 	{
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-		if (GameModeController.Instance.IsInInstance())
-		{
-			GenericPromptController.Instance.ShowPromptByCode("RoleGuideNotice01");
-			return;
-		}
-		if (FormationDataController.Instance.GlobalIsInFight)
-		{
-			GenericPromptController.Instance.ShowPromptByCode("RoleGuideNotice06");
-			return;
-		}
-		if (GameModeModel.Instance.IsMulti)
-		{
-			GenericPromptController.Instance.ShowPromptByCode("RoleGuideNotice05");
-			return;
-		}
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		int roleId = RoleViewAgent.GetCurSelectRoleId();
-		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
-		RoleConfig instance = RoleConfig.Instance;
-		RoleInfo value = roleConfig.Value;
-		string roleName = instance.GetRoleName(value.Name);
-		value = roleConfig.Value;
-		int dungeonId = value.RoleGuide;
-		if (dungeonId == 0)
+		if (!AdventureGuideModel.Instance.GetRoleTeachingDataList().Exists((RoleTeachingData data) => data.RoleInfo.Id == roleId))
 		{
+			RoleConfig instance = RoleConfig.Instance;
+			RoleInfo roleConfig = RoleInstance.GetRoleConfig();
+			string roleName = instance.GetRoleName(roleConfig.Name);
 			GenericPromptController.Instance.ShowPromptByCode("RoleGuideNotice02", roleName);
-			return;
 		}
-		if (InstanceDungeonController.Instance.IsForbidDungeon(dungeonId))
+		else
 		{
-			ScrollingTipsController.Instance.ShowTipsById("PhantomFormationEnterInstanceTip");
-			return;
+			AdventureGuideController.Instance.OpenGuideView(EUiTabViewName.RoleTeachingView, roleId);
 		}
-		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.RoleTeachTip);
-		confirmBoxDataNew.SetTextArgs(roleName);
-		confirmBoxDataNew.FunctionMap.Add(2, () =>
-		{
-			//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-			InstanceDungeon value2 = InstanceDungeonConfig.Instance.GetConfig(dungeonId).Value;
-			int fightFormationId = value2.FightFormationId;
-			Nullable fightFormationConfig = FormationConfig.Instance.GetFightFormationConfig(fightFormationId);
-			object obj;
-			if (!fightFormationConfig.HasValue)
-			{
-				obj = null;
-			}
-			else
-			{
-				FightFormation valueOrDefault = fightFormationConfig.GetValueOrDefault();
-				obj = valueOrDefault.AutoRole();
-			}
-			int[] array = (int[])obj;
-			if ((array?.Length ?? 0) > 0)
-			{
-				List<int> list = new List<int>();
-				int[] array2 = array;
-				foreach (int id in array2)
-				{
-					list.Add(RoleConfig.Instance.GetTrialRoleIdConfigByGroupId(id));
-				}
-				RoleTeachEnterCtx val = RoleTeachEnterCtx.Create();
-				val.RoleId = roleId;
-				InstanceDungeonModel.Instance.InstanceEnterContentText.RoleTeachCtx = val;
-				UniTaskExtensions.Forget<bool>(InstanceDungeonController.Instance.PrewarTeamFightRequest(dungeonId, list));
-			}
-			else
-			{
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "未配置出战人物", default(ReadOnlySpan<(string, object)>));
-			}
-		});
-		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
 	}
 
 	protected override void OnStart()
@@ -248,7 +186,7 @@ public class RoleAttributeTabView : UiTabViewBase
 		RoleViewAgent = ExtraParams as RoleViewAgent;
 		if (RoleViewAgent == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleAttributeTabView")));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleAttributeTabView")));
 			return;
 		}
 		RoleSystemUiParams = RoleViewAgent.GetRoleSystemUiParams();
@@ -593,16 +531,34 @@ public class RoleAttributeTabView : UiTabViewBase
 
 	protected void PlayMontageStart()
 	{
-		bool instantAttributeBlend = RoleUtils.NeedInstantAttributeBlend(RoleInstance.GetRoleId());
-		RoleController.Instance.SetInstantAttributeBlend(instantAttributeBlend);
-		RoleController.Instance.PlayRoleMontage(EPerformanceRoleState.Attribute_Perform);
+		PlayNature(reLoopFromLoopToStart: false);
 	}
 
 	protected void PlayMontageStartWithReLoop()
 	{
+		PlayNature(reLoopFromLoopToStart: true);
+	}
+
+	private void PlayNature(bool reLoopFromLoopToStart)
+	{
 		bool instantAttributeBlend = RoleUtils.NeedInstantAttributeBlend(RoleInstance.GetRoleId());
 		RoleController.Instance.SetInstantAttributeBlend(instantAttributeBlend);
-		RoleController.Instance.PlayRoleMontage(EPerformanceRoleState.Attribute_Perform, reLoop: false, reLoopFromLoopToStart: true);
+		if (CanRequestNatureAudio)
+		{
+			NatureAudioRequest?.Cancel("NewRequest");
+			NatureAudioRequest = RoleController.Instance.PlayRoleNature("RoleAttributeTabView", reLoopFromLoopToStart);
+		}
+		else
+		{
+			RoleController.Instance.PlayRoleMontage(EPerformanceRoleState.Attribute_Perform, reLoop: false, reLoopFromLoopToStart);
+		}
+	}
+
+	public void StopNatureAudio(string reason)
+	{
+		CanRequestNatureAudio = false;
+		NatureAudioRequest?.Cancel(reason);
+		NatureAudioRequest = null;
 	}
 
 	protected void UpdateAttribute()
@@ -620,6 +576,7 @@ public class RoleAttributeTabView : UiTabViewBase
 
 	protected override void OnBeforeShow()
 	{
+		CanRequestNatureAudio = true;
 		RoleInstance = RoleViewAgent.GetCurSelectRoleData();
 		UpdateRoleInfo();
 		UpdateTeachBtn();
@@ -633,12 +590,14 @@ public class RoleAttributeTabView : UiTabViewBase
 
 	protected override void OnBeforeHide()
 	{
+		StopNatureAudio("AttributeHide");
 		LevelUpButtonItem.UnBindRedDot();
 		RedDotController.Instance.UnBindGivenUi(ERedDotName.RoleSkin);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
+		StopNatureAudio("AttributeDestroy");
 		foreach (AttributeItem attributeItem in AttributeItemList)
 		{
 			attributeItem.Destroy();

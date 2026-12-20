@@ -36,7 +36,7 @@ public class ActivityLinkageData : ActivityBaseData
 	{
 		if (!TabDataMap.TryGetValue(tabId, out ActivityLinkageTabData value))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)72, "活动联合页领取奖励，页签数据错误", new ReadOnlySpan<(string, object)>(("tabId", (object)tabId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)72, "活动联合页领取奖励，页签数据错误", new ReadOnlySpan<(string, object)>(("tabId", (object)tabId)));
 			return;
 		}
 		value.IsReceive = true;
@@ -78,7 +78,7 @@ public class ActivityLinkageData : ActivityBaseData
 	{
 		if (!TabDataMap.TryGetValue(tabId, out ActivityLinkageTabData value))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)72, "活动联动页页签id未找到", new ReadOnlySpan<(string, object)>(("tabId", (object)tabId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)72, "活动联动页页签id未找到", new ReadOnlySpan<(string, object)>(("tabId", (object)tabId)));
 			return false;
 		}
 		return value.IsReceive;

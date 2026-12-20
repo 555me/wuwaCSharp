@@ -42,5 +42,6 @@ public enum EPromptSubViewType
 	VisionSettlementPoint,
 	FlagChallengePrompt,
 	ChallengeWantedAchieve,
-	TowerDefenseStrengthenTips
+	TowerDefenseStrengthenTips,
+	PsWirelessGamepadTip
 }

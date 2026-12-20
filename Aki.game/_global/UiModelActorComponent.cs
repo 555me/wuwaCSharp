@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using AkiClient.Game.Aki.Character.MobilityKit.Mech.uiABP;
 using AkiClient.Game.Aki.Character.NPC.Tuanzi;
 using AkiClient.Game.Aki.Character.Role.Common;
 using AkiClient.Game.Aki.Character.Role.Common.Data.Enum;
-using AkiClient.Game.Aki.Data.Entity.Struct;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.Manager;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
+using CSharpScript.Game.Render;
 using UnrealEngine;
 
 public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiModelSetDitherEffect, IUiModelSetPlanarReflectionRenderOffset
@@ -17,6 +18,10 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 	public List<USkeletalMeshComponent>? ChildMeshComponentList;
 
 	public List<USkeletalMeshComponent>? DecorationMeshComponentList;
+
+	private Dictionary<string, USkeletalMeshComponent>? ChildMeshComponentMap;
+
+	private Dictionary<string, string>? ChildMeshRenderingKeyMap;
 
 	public CharRenderingComponent? CharRenderingComponent;
 
@@ -169,11 +174,15 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 			case EUiModelType.RoleOrnament:
 				CharRenderingComponent.AddComponent("OtherCase0", (UMeshComponent)(object)MainMeshComponent);
 				break;
+			case EUiModelType.Mecha:
+			case EUiModelType.MechaPart:
+				CharRenderingComponent.AddComponent("CharacterMesh0", (UMeshComponent)(object)MainMeshComponent);
+				break;
 			}
 		}
 	}
 
-	public void ChangeMesh(USkeletalMesh newMesh, UClass? newAnimClass = null, List<USkeletalMesh>? childMeshList = null, List<UiModelDecorationParam>? decorationMeshParamList = null, int levelOfDetail = 0)
+	public void ChangeMesh(USkeletalMesh newMesh, UClass? newAnimClass = null, List<UiModelChildMeshParam>? childMeshList = null, List<UiModelDecorationParam>? decorationMeshParamList = null, int levelOfDetail = 0)
 	{
 		EUiModelType? modelType = ModelDataComponent.ModelType;
 		if (modelType.HasValue)
@@ -186,6 +195,9 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 			case EUiModelType.Vision:
 				ChangeMainMeshCommon(newMesh, newAnimClass, childMeshList, decorationMeshParamList, levelOfDetail);
 				break;
+			case EUiModelType.Mecha:
+				ChangeMainMeshCommon(newMesh, newAnimClass, childMeshList, decorationMeshParamList, levelOfDetail);
+				break;
 			case EUiModelType.Weapon:
 			case EUiModelType.Hulu:
 			case EUiModelType.Dango:
@@ -194,6 +206,7 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 			case EUiModelType.RoleOrnament:
 			case EUiModelType.MotorSoarWing:
 			case EUiModelType.SpecialItemSummon:
+			case EUiModelType.MechaPart:
 				ChangeMainMeshCommon(newMesh, newAnimClass, null, decorationMeshParamList, levelOfDetail);
 				break;
 			case EUiModelType.Motor:
@@ -203,7 +216,7 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		}
 	}
 
-	private void ChangeMainMeshCommon(USkeletalMesh newMesh, UClass? newAnimClass = null, List<USkeletalMesh>? childMeshList = null, List<UiModelDecorationParam>? decorationMeshParamList = null, int levelOfDetail = 0)
+	private void ChangeMainMeshCommon(USkeletalMesh newMesh, UClass? newAnimClass = null, List<UiModelChildMeshParam>? childMeshList = null, List<UiModelDecorationParam>? decorationMeshParamList = null, int levelOfDetail = 0)
 	{
 		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		CharRenderingComponent?.ResetAllRenderingState();
@@ -230,7 +243,7 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		}
 		if (childMeshList != null && childMeshList.Count > 0)
 		{
-			foreach (USkeletalMesh childMesh in childMeshList)
+			foreach (UiModelChildMeshParam childMesh in childMeshList)
 			{
 				AddChildMeshComponent(childMesh);
 			}
@@ -265,15 +278,15 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		((USkinnedMeshComponent)skeletalComponent).SetForcedLOD(levelOfDetail);
 	}
 
-	private void ChangeRoleMainMesh(USkeletalMesh newMesh, UClass? newAnimClass = null, List<USkeletalMesh>? childMeshList = null, List<UiModelDecorationParam>? decorationMeshParamList = null, int levelOfDetail = 0)
+	private void ChangeRoleMainMesh(USkeletalMesh newMesh, UClass? newAnimClass = null, List<UiModelChildMeshParam>? childMeshList = null, List<UiModelDecorationParam>? decorationMeshParamList = null, int levelOfDetail = 0)
 	{
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
 		UiModelDataComponent? modelDataComponent = ModelDataComponent;
 		if (modelDataComponent == null || modelDataComponent.ModelActorType != EUiModelActorType.TsUiSceneRoleActor)
 		{
@@ -284,25 +297,36 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		DestroyChildMeshComponent();
 		DestroyDecorationMeshComponent();
 		EffectComponent?.DestroyAllEffect();
-		USkeletalMeshComponent mainMeshComponent = MainMeshComponent;
-		ABP_PerformanceRole_C aBP_PerformanceRole_C = null;
-		if (mainMeshComponent != null && TEnumAsByte<EAnimationMode>.op_Implicit(mainMeshComponent.GetAnimationMode()) == 0)
+		USkeletalMeshComponent val = MainMeshComponent;
+		if (val != null && Owner.UseWay == EUiModelUseWay.RoleInFormation)
 		{
-			aBP_PerformanceRole_C = GetAnimInstanceFromSkeletalMesh(mainMeshComponent);
+			ClearAttachedFollowerPose(val);
+			DestroyMeshComponent(val);
+			MainMeshComponent = null;
+			val = null;
+			Owner.GetComponent<UiModelAnsControllerComponent>()?.ClearAnsContexts(typeof(UiWeaponAnsContext));
+			UiRoleWeaponComponent? component = Owner.GetComponent<UiRoleWeaponComponent>();
+			component?.HideAllWeapon();
+			component?.ResetWeaponStatesOnRole();
+		}
+		ABP_PerformanceRole_C aBP_PerformanceRole_C = null;
+		if (val != null && TEnumAsByte<EAnimationMode>.op_Implicit(val.GetAnimationMode()) == 0)
+		{
+			aBP_PerformanceRole_C = GetAnimInstanceFromSkeletalMesh(val);
 			if (aBP_PerformanceRole_C != null)
 			{
 				UKuroAnimLibrary.EndAnimNotifyStates((UAnimInstance)(object)aBP_PerformanceRole_C);
 			}
 		}
-		USkeletalMeshComponent val = CreateUiModelSkeletalMeshComponent();
-		RefreshMeshAndSetLod(val, newMesh, levelOfDetail);
+		USkeletalMeshComponent val2 = CreateUiModelSkeletalMeshComponent();
+		RefreshMeshAndSetLod(val2, newMesh, levelOfDetail);
 		if (newAnimClass != null)
 		{
-			if (val != null)
+			if (val2 != null)
 			{
-				val.SetAnimClass(newAnimClass.ClassStackOnlyPtr);
+				val2.SetAnimClass(newAnimClass.ClassStackOnlyPtr);
 			}
-			ABP_PerformanceRole_C animInstanceFromSkeletalMesh = GetAnimInstanceFromSkeletalMesh(val);
+			ABP_PerformanceRole_C animInstanceFromSkeletalMesh = GetAnimInstanceFromSkeletalMesh(val2);
 			if (aBP_PerformanceRole_C != null)
 			{
 				bool flag = false;
@@ -317,15 +341,15 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 				}
 			}
 		}
-		MainMeshComponent = val;
-		if (mainMeshComponent != null)
+		MainMeshComponent = val2;
+		if (val != null)
 		{
-			ClearAttachedFollowerPose(mainMeshComponent);
-			DestroyMeshComponent(mainMeshComponent);
+			ClearAttachedFollowerPose(val);
+			DestroyMeshComponent(val);
 		}
 		if (childMeshList != null && childMeshList.Count > 0)
 		{
-			foreach (USkeletalMesh childMesh in childMeshList)
+			foreach (UiModelChildMeshParam childMesh in childMeshList)
 			{
 				AddChildMeshComponent(childMesh);
 			}
@@ -363,49 +387,93 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		}
 	}
 
-	private USkeletalMeshComponent AddChildMeshComponent(USkeletalMesh newMesh)
+	private USkeletalMeshComponent? AddChildMeshComponent(UiModelChildMeshParam param)
 	{
+		if (param.SkeletalMesh == null)
+		{
+			Log.Instance.Error((ELogModule)29, (ELogAuthor)44, "子网格体Mesh为空", new ReadOnlySpan<(string, object)>(("slotKey", (object)param.SlotKey)));
+			return null;
+		}
 		if (ChildMeshComponentList == null)
 		{
 			ChildMeshComponentList = new List<USkeletalMeshComponent>();
 		}
-		SModelChildMeshConfig childMeshConfig = GetChildMeshConfig(newMesh);
-		string componentName = ((!string.IsNullOrEmpty(childMeshConfig?.ComponentName)) ? childMeshConfig.ComponentName : null);
+		if (ChildMeshComponentMap == null)
+		{
+			ChildMeshComponentMap = new Dictionary<string, USkeletalMeshComponent>();
+		}
+		if (ChildMeshRenderingKeyMap == null)
+		{
+			ChildMeshRenderingKeyMap = new Dictionary<string, string>();
+		}
+		string text = ((!string.IsNullOrEmpty(param.SlotKey)) ? param.SlotKey : param.ComponentName);
+		if (string.IsNullOrEmpty(text))
+		{
+			Log.Instance.Error((ELogModule)29, (ELogAuthor)44, "子网格体缺少SlotKey", default(ReadOnlySpan<(string, object)>));
+			return null;
+		}
+		if (ChildMeshComponentMap.ContainsKey(text))
+		{
+			RemoveChildMesh(text);
+		}
+		string componentName = ((!string.IsNullOrEmpty(param.ComponentName)) ? param.ComponentName : null);
 		USkeletalMeshComponent val = CreateUiModelSkeletalMeshComponent(null, componentName);
-		RefreshMeshAndSetLod(val, newMesh);
+		RefreshMeshAndSetLod(val, param.SkeletalMesh);
 		((USkinnedMeshComponent)val).SetMasterPoseComponent((USkinnedMeshComponent)(object)MainMeshComponent, false);
 		ChildMeshComponentList.Add(val);
-		int value = ChildMeshComponentList.Count - 1;
-		CharRenderingComponent.AddComponent($"OtherCase{value}", (UMeshComponent)(object)val);
-		if ((UnrealScriptStructProxy)(object)childMeshConfig != (UnrealScriptStructProxy)null && !childMeshConfig.DefaultVisible)
+		ChildMeshComponentMap[text] = val;
+		string text2 = AcquireChildMeshRenderingKey();
+		if (text2 != null)
+		{
+			ChildMeshRenderingKeyMap[text] = text2;
+			CharRenderingComponent.AddComponent(text2, (UMeshComponent)(object)val);
+		}
+		if (!param.DefaultVisible)
 		{
 			SetMeshComponentVisibility(val, visible: false);
 		}
 		return val;
 	}
 
-	private SModelChildMeshConfig? GetChildMeshConfig(USkeletalMesh mesh)
+	private string? AcquireChildMeshRenderingKey()
 	{
-		int modelConfigId = ModelDataComponent.ModelConfigId;
-		if (modelConfigId <= 0)
+		string[] materialControlOtherCaseArray = RenderConfig.MaterialControlOtherCaseArray;
+		string[] array = materialControlOtherCaseArray;
+		foreach (string text in array)
 		{
-			return null;
-		}
-		TArray<SModelChildMeshConfig> uI用子网格体 = ModelUtil.GetModelConfig(modelConfigId).UI用子网格体;
-		if (uI用子网格体 == null)
-		{
-			return null;
-		}
-		string pathName = UKismetSystemLibrary.GetPathName((UObject)(object)mesh);
-		for (int i = 0; i < uI用子网格体.Num(); i++)
-		{
-			SModelChildMeshConfig sModelChildMeshConfig = uI用子网格体.Get(i);
-			if (((FSoftObjectPtr)sModelChildMeshConfig.SkeletalMesh).ToAssetPathName() == pathName)
+			if (!ChildMeshRenderingKeyMap.ContainsValue(text))
 			{
-				return sModelChildMeshConfig;
+				return text;
 			}
 		}
+		Log.Instance.Warn((ELogModule)29, (ELogAuthor)44, "子网格体数量超出OtherCase槽位上限", new ReadOnlySpan<(string, object)>(("limit", (object)materialControlOtherCaseArray.Length)));
 		return null;
+	}
+
+	public USkeletalMeshComponent? ReplaceChildMesh(UiModelChildMeshParam param)
+	{
+		if (MainMeshComponent == null)
+		{
+			Log.Instance.Error((ELogModule)29, (ELogAuthor)44, "主Mesh未创建，无法挂载子网格体", new ReadOnlySpan<(string, object)>(("slotKey", (object)param.SlotKey)));
+			return null;
+		}
+		return AddChildMeshComponent(param);
+	}
+
+	public void RemoveChildMesh(string slotKey)
+	{
+		if (ChildMeshComponentMap != null && ChildMeshComponentMap.TryGetValue(slotKey, out USkeletalMeshComponent value))
+		{
+			if (ChildMeshRenderingKeyMap != null && ChildMeshRenderingKeyMap.TryGetValue(slotKey, out string value2))
+			{
+				CharRenderingComponent?.RemoveComponent(value2);
+				ChildMeshRenderingKeyMap.Remove(slotKey);
+			}
+			ChildMeshComponentMap.Remove(slotKey);
+			ChildMeshComponentList?.Remove(value);
+			((USkinnedMeshComponent)value).SetMasterPoseComponent((USkinnedMeshComponent)null, false);
+			DestroyMeshComponent(value);
+		}
 	}
 
 	private void AddDecorationMeshComponent(IUiModelDecorationParam decorationMeshParamList)
@@ -425,17 +493,14 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 
 	private void DestroyChildMeshComponent()
 	{
-		if (ChildMeshComponentList != null)
+		if (ChildMeshComponentMap != null)
 		{
-			for (int i = 0; i < ChildMeshComponentList.Count; i++)
+			foreach (string item in new List<string>(ChildMeshComponentMap.Keys))
 			{
-				USkeletalMeshComponent val = ChildMeshComponentList[i];
-				CharRenderingComponent?.RemoveComponent($"OtherCase{i}");
-				((USkinnedMeshComponent)val).SetMasterPoseComponent((USkinnedMeshComponent)null, false);
-				DestroyMeshComponent(val);
+				RemoveChildMesh(item);
 			}
-			ChildMeshComponentList.Clear();
 		}
+		ChildMeshComponentList?.Clear();
 	}
 
 	private void DestroyDecorationMeshComponent()
@@ -486,7 +551,7 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		AActor actorWithTag = UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName(tag).Value, (ECollectActorType)1);
 		if (actorWithTag == null)
 		{
-			Log.Instance.Error((ELogModule)90, (ELogAuthor)44, "查找不到标签对象", new ReadOnlySpan<(string, object)>(("标签Tag", (object)tag)));
+			Log.Instance.Error((ELogModule)92, (ELogAuthor)44, "查找不到标签对象", new ReadOnlySpan<(string, object)>(("标签Tag", (object)tag)));
 			return;
 		}
 		FHitResult val = new FHitResult();
@@ -519,13 +584,13 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		UAnimInstance animInstance = meshComponent.GetAnimInstance();
 		if (animInstance == null)
 		{
-			Log.Instance.Error((ELogModule)69, (ELogAuthor)44, "Ui场景以下网格体AnimInstance获取失败", new ReadOnlySpan<(string, object)>(("Mesh:", (object)((USkinnedMeshComponent)meshComponent).SkeletalMesh)));
+			Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "Ui场景以下网格体AnimInstance获取失败", new ReadOnlySpan<(string, object)>(("Mesh:", (object)((USkinnedMeshComponent)meshComponent).SkeletalMesh)));
 			return null;
 		}
 		UAnimInstance linkedAnimGraphInstanceByTag = animInstance.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines.Instance.ABP_BASE);
 		if (linkedAnimGraphInstanceByTag == null)
 		{
-			Log.Instance.Error((ELogModule)69, (ELogAuthor)44, "Ui场景以下网格体动画状态机ABP_Performance_{角色}_PC需要重新生成", new ReadOnlySpan<(string, object)>(("Mesh:", (object)((USkinnedMeshComponent)meshComponent).SkeletalMesh)));
+			Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "Ui场景以下网格体动画状态机ABP_Performance_{角色}_PC需要重新生成", new ReadOnlySpan<(string, object)>(("Mesh:", (object)((USkinnedMeshComponent)meshComponent).SkeletalMesh)));
 			return null;
 		}
 		if (BaseInstance == null)
@@ -533,7 +598,7 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 			BaseInstance = ResourceSystem.Instance.GetLoadedAsset<UClass>("/Game/Aki/Character/Role/Common/ABP_PerformanceRole.ABP_PerformanceRole_C");
 			if (BaseInstance == null)
 			{
-				Log.Instance.Error((ELogModule)69, (ELogAuthor)44, "Ui场景 基本路径网格体动画蓝图错误", new ReadOnlySpan<(string, object)>(("现错误Path:", (object)"/Game/Aki/Character/Role/Common/ABP_PerformanceRole.ABP_PerformanceRole_C")));
+				Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "Ui场景 基本路径网格体动画蓝图错误", new ReadOnlySpan<(string, object)>(("现错误Path:", (object)"/Game/Aki/Character/Role/Common/ABP_PerformanceRole.ABP_PerformanceRole_C")));
 				return null;
 			}
 		}
@@ -565,10 +630,22 @@ public class UiModelActorComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		UAnimInstance animInstance = meshComponent.GetAnimInstance();
 		if (animInstance == null)
 		{
-			Log.Instance.Error((ELogModule)69, (ELogAuthor)59, "Ui团子获取网格体AnimInstance失败", new ReadOnlySpan<(string, object)>(("Mesh:", (object)((USkinnedMeshComponent)meshComponent).SkeletalMesh)));
+			Log.Instance.Error((ELogModule)71, (ELogAuthor)59, "Ui团子获取网格体AnimInstance失败", new ReadOnlySpan<(string, object)>(("Mesh:", (object)((USkinnedMeshComponent)meshComponent).SkeletalMesh)));
 			return null;
 		}
 		return animInstance as ABP_TuanziNPC_C;
+	}
+
+	public ABP_Performance_MechaUI_C? GetMechaAnimInstanceFromSkeletalMesh(USkeletalMeshComponent meshComponent)
+	{
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		UAnimInstance animInstance = meshComponent.GetAnimInstance();
+		if (animInstance == null)
+		{
+			Log.Instance.Error((ELogModule)71, (ELogAuthor)98, "Ui机甲获取网格体AnimInstance失败", new ReadOnlySpan<(string, object)>(("Mesh:", (object)((USkinnedMeshComponent)meshComponent).SkeletalMesh)));
+			return null;
+		}
+		return animInstance.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines.Instance.ABP_BASE) as ABP_Performance_MechaUI_C;
 	}
 
 	public void SetPlanarReflectionRenderOffset(bool enable, Nullable offset)

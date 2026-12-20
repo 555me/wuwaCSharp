@@ -114,7 +114,7 @@ public class PhotographConfig : ConfigBase
 		SUiCameraFightPhotographSettings dataTableRowFromName = DataTableUtil.GetDataTableRowFromName<SUiCameraFightPhotographSettings>(EDataTable.FightPhotographCameraConfig, handleName);
 		if ((UnrealScriptStructProxy)(object)dataTableRowFromName == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "在UiCameraFightPhotographSettings表里未找到对应数据", new ReadOnlySpan<(string, object)>(("handleName", (object)handleName)));
+			Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "在UiCameraFightPhotographSettings表里未找到对应数据", new ReadOnlySpan<(string, object)>(("handleName", (object)handleName)));
 			return null;
 		}
 		return dataTableRowFromName;
@@ -157,7 +157,7 @@ public class PhotographConfig : ConfigBase
 		Nullable photoModeConfigByType = GetPhotoModeConfigByType((int)type);
 		if (!photoModeConfigByType.HasValue)
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "PhotoMode表里找不到该相机模式类型", new ReadOnlySpan<(string, object)>(("Type", (object)type.ToString())));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "PhotoMode表里找不到该相机模式类型", new ReadOnlySpan<(string, object)>(("Type", (object)type.ToString())));
 			return 0;
 		}
 		PhotoMode value = photoModeConfigByType.Value;
@@ -181,7 +181,7 @@ public class PhotographConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", id);
 			buffer[1] = ("Type", type);
-			instance.Error((ELogModule)228, (ELogAuthor)72, "PhotoMode表配的模式类型不在枚举内", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)231, (ELogAuthor)72, "PhotoMode表配的模式类型不在枚举内", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return (PhotoCameraType)type;

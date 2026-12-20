@@ -13,13 +13,13 @@ public sealed class ValidTimeItemAddNotify : IMessage<ValidTimeItemAddNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemListFieldNumber = 9;
+	public const int ItemListFieldNumber = 5;
 
-	private static readonly FieldCodec<ValidTimeItem> _repeated_itemList_codec = FieldCodec.ForMessage<ValidTimeItem>(74u, ValidTimeItem.Parser);
+	private static readonly FieldCodec<ValidTimeItem> _repeated_itemList_codec = FieldCodec.ForMessage<ValidTimeItem>(42u, ValidTimeItem.Parser);
 
 	private readonly RepeatedField<ValidTimeItem> itemList_ = new RepeatedField<ValidTimeItem>();
 
-	public const int ReasonFieldNumber = 12;
+	public const int ReasonFieldNumber = 15;
 
 	private int reason_;
 
@@ -145,7 +145,7 @@ public sealed class ValidTimeItemAddNotify : IMessage<ValidTimeItemAddNotify>, I
 		itemList_.WriteTo(ref output, _repeated_itemList_codec);
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Reason);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class ValidTimeItemAddNotify : IMessage<ValidTimeItemAddNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 42u:
 				itemList_.AddEntriesFrom(ref input, _repeated_itemList_codec);
 				break;
-			case 96u:
+			case 120u:
 				Reason = input.ReadInt32();
 				break;
 			}

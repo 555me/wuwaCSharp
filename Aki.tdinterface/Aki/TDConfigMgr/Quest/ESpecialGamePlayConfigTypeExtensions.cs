@@ -12,6 +12,7 @@ public static class ESpecialGamePlayConfigTypeExtensions
 			ESpecialGamePlayConfigType.FreezeOnSight => "FreezeOnSight", 
 			ESpecialGamePlayConfigType.FirstPersonTurret => "FirstPersonTurret", 
 			ESpecialGamePlayConfigType.Eavesdrop => "Eavesdrop", 
+			ESpecialGamePlayConfigType.SurfingActivity => "SurfingActivity", 
 			_ => value.ToString(), 
 		};
 	}
@@ -46,6 +47,9 @@ public static class ESpecialGamePlayConfigTypeExtensions
 		case "Eavesdrop":
 			value = ESpecialGamePlayConfigType.Eavesdrop;
 			return true;
+		case "SurfingActivity":
+			value = ESpecialGamePlayConfigType.SurfingActivity;
+			return true;
 		default:
 			value = ESpecialGamePlayConfigType.Stalking;
 			return false;
@@ -54,22 +58,23 @@ public static class ESpecialGamePlayConfigTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[4] { "Stalking", "FreezeOnSight", "FirstPersonTurret", "Eavesdrop" };
+		return new string[5] { "Stalking", "FreezeOnSight", "FirstPersonTurret", "Eavesdrop", "SurfingActivity" };
 	}
 
 	public static ESpecialGamePlayConfigType[] GetValues()
 	{
-		return new ESpecialGamePlayConfigType[4]
+		return new ESpecialGamePlayConfigType[5]
 		{
 			ESpecialGamePlayConfigType.Stalking,
 			ESpecialGamePlayConfigType.FreezeOnSight,
 			ESpecialGamePlayConfigType.FirstPersonTurret,
-			ESpecialGamePlayConfigType.Eavesdrop
+			ESpecialGamePlayConfigType.Eavesdrop,
+			ESpecialGamePlayConfigType.SurfingActivity
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[4] { "Stalking", "FreezeOnSight", "FirstPersonTurret", "Eavesdrop" };
+		return new string[5] { "Stalking", "FreezeOnSight", "FirstPersonTurret", "Eavesdrop", "SurfingActivity" };
 	}
 }

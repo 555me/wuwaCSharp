@@ -13,9 +13,9 @@ public sealed class TrapDefenseSystemInfoUpdateNotify : IMessage<TrapDefenseSyst
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlotsFieldNumber = 10;
+	public const int SlotsFieldNumber = 15;
 
-	private static readonly FieldCodec<TrapDefenseSlot> _repeated_slots_codec = FieldCodec.ForMessage<TrapDefenseSlot>(82u, TrapDefenseSlot.Parser);
+	private static readonly FieldCodec<TrapDefenseSlot> _repeated_slots_codec = FieldCodec.ForMessage<TrapDefenseSlot>(122u, TrapDefenseSlot.Parser);
 
 	private readonly RepeatedField<TrapDefenseSlot> slots_ = new RepeatedField<TrapDefenseSlot>();
 
@@ -160,7 +160,7 @@ public sealed class TrapDefenseSystemInfoUpdateNotify : IMessage<TrapDefenseSyst
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

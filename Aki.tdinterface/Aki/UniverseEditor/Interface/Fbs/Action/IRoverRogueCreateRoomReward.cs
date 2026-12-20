@@ -21,11 +21,6 @@ public struct IRoverRogueCreateRoomReward : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRoverRogueCreateRoomReward GetRootAsIRoverRogueCreateRoomReward(ByteBuffer _bb)
 	{
 		return GetRootAsIRoverRogueCreateRoomReward(_bb, default);
@@ -47,53 +42,5 @@ public struct IRoverRogueCreateRoomReward : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRoverRogueCreateRoomReward> CreateIRoverRogueCreateRoomReward(FlatBufferBuilder builder, int RewardType = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddRewardType(builder, RewardType);
-		return EndIRoverRogueCreateRoomReward(builder);
-	}
-
-	public static void StartIRoverRogueCreateRoomReward(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddRewardType(FlatBufferBuilder builder, int rewardType)
-	{
-		builder.AddInt(0, rewardType, 0);
-	}
-
-	public static Offset<IRoverRogueCreateRoomReward> EndIRoverRogueCreateRoomReward(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRoverRogueCreateRoomReward>(builder.EndTable());
-	}
-
-	public IRoverRogueCreateRoomRewardT UnPack()
-	{
-		IRoverRogueCreateRoomRewardT roverRogueCreateRoomRewardT = new IRoverRogueCreateRoomRewardT();
-		UnPackTo(roverRogueCreateRoomRewardT);
-		return roverRogueCreateRoomRewardT;
-	}
-
-	public void UnPackTo(IRoverRogueCreateRoomRewardT _o)
-	{
-		_o.RewardType = RewardType;
-	}
-
-	public static Offset<IRoverRogueCreateRoomReward> Pack(FlatBufferBuilder builder, IRoverRogueCreateRoomRewardT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRoverRogueCreateRoomReward(builder, _o.RewardType);
 	}
 }

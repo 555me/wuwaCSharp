@@ -47,11 +47,6 @@ public struct ICheckEncircleLevelComplete : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckEncircleLevelComplete GetRootAsICheckEncircleLevelComplete(ByteBuffer _bb)
 	{
 		return GetRootAsICheckEncircleLevelComplete(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckEncircleLevelComplete : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckEncircleLevelComplete> CreateICheckEncircleLevelComplete(FlatBufferBuilder builder, ECheckSystemStateType Type = ECheckSystemStateType.TrackMoonBuilding, int EncircleLevelId = 0, bool IsCompleted = false)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddEncircleLevelId(builder, EncircleLevelId);
-		AddIsCompleted(builder, IsCompleted);
-		AddType(builder, Type);
-		return EndICheckEncircleLevelComplete(builder);
-	}
-
-	public static void StartICheckEncircleLevelComplete(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckSystemStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEncircleLevelId(FlatBufferBuilder builder, int encircleLevelId)
-	{
-		builder.AddInt(1, encircleLevelId, 0);
-	}
-
-	public static void AddIsCompleted(FlatBufferBuilder builder, bool isCompleted)
-	{
-		builder.AddBool(2, isCompleted, false);
-	}
-
-	public static Offset<ICheckEncircleLevelComplete> EndICheckEncircleLevelComplete(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckEncircleLevelComplete>(builder.EndTable());
-	}
-
-	public ICheckEncircleLevelCompleteT UnPack()
-	{
-		ICheckEncircleLevelCompleteT checkEncircleLevelCompleteT = new ICheckEncircleLevelCompleteT();
-		UnPackTo(checkEncircleLevelCompleteT);
-		return checkEncircleLevelCompleteT;
-	}
-
-	public void UnPackTo(ICheckEncircleLevelCompleteT _o)
-	{
-		_o.Type = Type;
-		_o.EncircleLevelId = EncircleLevelId;
-		_o.IsCompleted = IsCompleted;
-	}
-
-	public static Offset<ICheckEncircleLevelComplete> Pack(FlatBufferBuilder builder, ICheckEncircleLevelCompleteT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckEncircleLevelComplete(builder, _o.Type, _o.EncircleLevelId, _o.IsCompleted);
 	}
 }

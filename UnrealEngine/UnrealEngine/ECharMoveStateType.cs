@@ -50,5 +50,8 @@ public enum ECharMoveStateType : byte
 	MechJetFlight,
 	Diving,
 	FlowerFlying,
+	BudClimbing,
+	MechHoverMoving,
+	MechHoverMoveStop,
 	ECharMoveStateType_MAX
 }

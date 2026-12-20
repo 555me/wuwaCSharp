@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
-using Aki.Config;
 using Aki.TDConfigMgr.Action;
 using Aki.TDConfigMgr.Action.Fb;
 using Aki.UniverseEditor.Interface.Fbs.Action;
@@ -48,11 +47,6 @@ public class BubbleConfig : ConfigBase
 	{
 		BubbleDataMap = null;
 		return true;
-	}
-
-	private Nullable GetBubbleConfig(string actionGuid)
-	{
-		return ConfigBubbleDataByActionGuid.GetConfig(actionGuid, false) ?? ((Nullable)null);
 	}
 
 	public AddPlayBubble? GetBubbleData(string actionGuid)

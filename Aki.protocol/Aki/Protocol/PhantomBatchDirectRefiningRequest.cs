@@ -13,13 +13,13 @@ public sealed class PhantomBatchDirectRefiningRequest : IMessage<PhantomBatchDir
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetFetterGroupIdFieldNumber = 1;
+	public const int TargetFetterGroupIdFieldNumber = 2;
 
 	private int targetFetterGroupId_;
 
-	public const int StackEntriesFieldNumber = 2;
+	public const int StackEntriesFieldNumber = 4;
 
-	private static readonly FieldCodec<PhantomStackConsumeEntry> _repeated_stackEntries_codec = FieldCodec.ForMessage<PhantomStackConsumeEntry>(18u, PhantomStackConsumeEntry.Parser);
+	private static readonly FieldCodec<PhantomStackConsumeEntry> _repeated_stackEntries_codec = FieldCodec.ForMessage<PhantomStackConsumeEntry>(34u, PhantomStackConsumeEntry.Parser);
 
 	private readonly RepeatedField<PhantomStackConsumeEntry> stackEntries_ = new RepeatedField<PhantomStackConsumeEntry>();
 
@@ -144,7 +144,7 @@ public sealed class PhantomBatchDirectRefiningRequest : IMessage<PhantomBatchDir
 	{
 		if (TargetFetterGroupId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TargetFetterGroupId);
 		}
 		stackEntries_.WriteTo(ref output, _repeated_stackEntries_codec);
@@ -205,10 +205,10 @@ public sealed class PhantomBatchDirectRefiningRequest : IMessage<PhantomBatchDir
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				TargetFetterGroupId = input.ReadInt32();
 				break;
-			case 18u:
+			case 34u:
 				stackEntries_.AddEntriesFrom(ref input, _repeated_stackEntries_codec);
 				break;
 			}

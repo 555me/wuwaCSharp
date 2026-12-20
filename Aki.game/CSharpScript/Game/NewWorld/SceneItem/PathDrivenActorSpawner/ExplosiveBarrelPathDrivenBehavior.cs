@@ -74,7 +74,7 @@ public class ExplosiveBarrelPathDrivenBehavior : IPathDrivenActorTickBehavior, I
 				item = val2.GetName();
 			}
 			reference = ("ActorClass", item);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] Actor未配置爆炸桶行为Tag", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] Actor未配置爆炸桶行为Tag", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		RuntimeData = runtimeData;
@@ -89,7 +89,7 @@ public class ExplosiveBarrelPathDrivenBehavior : IPathDrivenActorTickBehavior, I
 			ref(string, object) reference2 = ref buffer2[1];
 			val2 = ((UnrealUObject)actor).GetClass();
 			reference2 = ("ActorClass", val2.GetName());
-			instance2.Warn((ELogModule)342, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] 爆炸桶缺少ExplosiveBarrel组件", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)345, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] 爆炸桶缺少ExplosiveBarrel组件", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		if (!(barrelRadius > 0.01f))
@@ -101,7 +101,7 @@ public class ExplosiveBarrelPathDrivenBehavior : IPathDrivenActorTickBehavior, I
 			val2 = ((UnrealUObject)actor).GetClass();
 			reference3 = ("ActorClass", val2.GetName());
 			buffer3[2] = ("BarrelRadius", barrelRadius);
-			instance3.Warn((ELogModule)342, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] 爆炸桶BarrelRadius非法", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)345, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] 爆炸桶BarrelRadius非法", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		BarrelRadius = barrelRadius;
@@ -257,7 +257,7 @@ public class ExplosiveBarrelPathDrivenBehavior : IPathDrivenActorTickBehavior, I
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", OwnerPbDataId);
 				buffer[1] = ("EffectPath", ExplodeEffectPath);
-				instance.Warn((ELogModule)342, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] 爆炸桶爆炸效果播放失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)345, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] 爆炸桶爆炸效果播放失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -272,7 +272,7 @@ public class ExplosiveBarrelPathDrivenBehavior : IPathDrivenActorTickBehavior, I
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", OwnerPbDataId);
 			buffer[1] = ("TagId", EXPLOSIVE_BARREL_HIT_EVENT_TAG_ID);
-			instance.Warn((ELogModule)342, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] 爆炸桶命中事件Tag无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)345, (ELogAuthor)101, "[ExplosiveBarrelPathDrivenBehavior] 爆炸桶命中事件Tag无效", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

@@ -13,21 +13,21 @@ public sealed class MotorFightSelectBuffGateRequest : IMessage<MotorFightSelectB
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SubLevelIndexFieldNumber = 7;
+	public const int SubLevelIndexFieldNumber = 11;
 
 	private int subLevelIndex_;
 
-	public const int WaveGroupIndexFieldNumber = 4;
+	public const int WaveGroupIndexFieldNumber = 5;
 
 	private int waveGroupIndex_;
 
-	public const int BuffGateIdFieldNumber = 6;
+	public const int BuffGateIdFieldNumber = 1;
 
 	private int buffGateId_;
 
-	public const int BuffIdsFieldNumber = 14;
+	public const int BuffIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_buffIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_buffIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> buffIds_ = new RepeatedField<int>();
 
@@ -196,22 +196,22 @@ public sealed class MotorFightSelectBuffGateRequest : IMessage<MotorFightSelectB
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (WaveGroupIndex != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(WaveGroupIndex);
-		}
 		if (BuffGateId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(BuffGateId);
+		}
+		buffIds_.WriteTo(ref output, _repeated_buffIds_codec);
+		if (WaveGroupIndex != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(WaveGroupIndex);
 		}
 		if (SubLevelIndex != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(SubLevelIndex);
 		}
-		buffIds_.WriteTo(ref output, _repeated_buffIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,18 +285,18 @@ public sealed class MotorFightSelectBuffGateRequest : IMessage<MotorFightSelectB
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				WaveGroupIndex = input.ReadInt32();
-				break;
-			case 48u:
+			case 8u:
 				BuffGateId = input.ReadInt32();
 				break;
-			case 56u:
-				SubLevelIndex = input.ReadInt32();
-				break;
-			case 112u:
-			case 114u:
+			case 32u:
+			case 34u:
 				buffIds_.AddEntriesFrom(ref input, _repeated_buffIds_codec);
+				break;
+			case 40u:
+				WaveGroupIndex = input.ReadInt32();
+				break;
+			case 88u:
+				SubLevelIndex = input.ReadInt32();
 				break;
 			}
 		}

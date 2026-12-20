@@ -11,19 +11,19 @@ public sealed class OrderRemoveBuffRequest : IMessage<OrderRemoveBuffRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 8;
 
 	private long id_;
 
-	public const int StackCountFieldNumber = 8;
+	public const int StackCountFieldNumber = 11;
 
 	private int stackCount_;
 
-	public const int ReasonFieldNumber = 6;
+	public const int ReasonFieldNumber = 2;
 
 	private string reason_ = "";
 
-	public const int InstigatorIdFieldNumber = 13;
+	public const int InstigatorIdFieldNumber = 3;
 
 	private long instigatorId_;
 
@@ -207,23 +207,23 @@ public sealed class OrderRemoveBuffRequest : IMessage<OrderRemoveBuffRequest>, I
 	{
 		if (Reason.Length != 0)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)18);
 			output.WriteString(Reason);
-		}
-		if (StackCount != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(StackCount);
-		}
-		if (Id != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(Id);
 		}
 		if (InstigatorId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(InstigatorId);
+		}
+		if (Id != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(Id);
+		}
+		if (StackCount != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(StackCount);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class OrderRemoveBuffRequest : IMessage<OrderRemoveBuffRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 18u:
 				Reason = input.ReadString();
 				break;
-			case 64u:
-				StackCount = input.ReadInt32();
+			case 24u:
+				InstigatorId = input.ReadInt64();
 				break;
-			case 80u:
+			case 64u:
 				Id = input.ReadInt64();
 				break;
-			case 104u:
-				InstigatorId = input.ReadInt64();
+			case 88u:
+				StackCount = input.ReadInt32();
 				break;
 			}
 		}

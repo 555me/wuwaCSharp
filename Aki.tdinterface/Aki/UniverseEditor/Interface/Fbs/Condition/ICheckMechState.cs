@@ -21,22 +21,17 @@ public struct ICheckMechState : IFlatbufferObject
 		}
 	}
 
-	public ICheckPlayerInMech? Condition
+	public TMechCondition ConditionType
 	{
 		get
 		{
 			int num = __p.__offset(6);
 			if (num == 0)
 			{
-				return null;
+				return TMechCondition.NONE;
 			}
-			return default(ICheckPlayerInMech).__assign(__p.__indirect(num + __p.bb_pos), __p.bb);
+			return (TMechCondition)__p.bb.Get(num + __p.bb_pos);
 		}
-	}
-
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
 	}
 
 	public static ICheckMechState GetRootAsICheckMechState(ByteBuffer _bb)
@@ -62,66 +57,23 @@ public struct ICheckMechState : IFlatbufferObject
 		return this;
 	}
 
-	public static Offset<ICheckMechState> CreateICheckMechState(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, Offset<ICheckPlayerInMech> ConditionOffset = default(Offset<ICheckPlayerInMech>))
+	public TTable? Condition<TTable>() where TTable : struct, IFlatbufferObject
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCondition(builder, ConditionOffset);
-		AddType(builder, Type);
-		return EndICheckMechState(builder);
-	}
-
-	public static void StartICheckMechState(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCondition(FlatBufferBuilder builder, Offset<ICheckPlayerInMech> conditionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, conditionOffset.Value, 0);
-	}
-
-	public static Offset<ICheckMechState> EndICheckMechState(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckMechState>(builder.EndTable());
-	}
-
-	public ICheckMechStateT UnPack()
-	{
-		ICheckMechStateT checkMechStateT = new ICheckMechStateT();
-		UnPackTo(checkMechStateT);
-		return checkMechStateT;
-	}
-
-	public void UnPackTo(ICheckMechStateT _o)
-	{
-		_o.Type = Type;
-		_o.Condition = (Condition.HasValue ? Condition.Value.UnPack() : null);
-	}
-
-	public static Offset<ICheckMechState> Pack(FlatBufferBuilder builder, ICheckMechStateT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
+		int num = __p.__offset(8);
+		if (num == 0)
 		{
-			return default;
+			return null;
 		}
-		Offset<ICheckPlayerInMech> conditionOffset = ((_o.Condition == null) ? default(Offset<ICheckPlayerInMech>) : ICheckPlayerInMech.Pack(builder, _o.Condition));
-		return CreateICheckMechState(builder, _o.Type, conditionOffset);
+		return __p.__union<TTable>(num + __p.bb_pos);
+	}
+
+	public ICheckMechSprintMove ConditionAsICheckMechSprintMove()
+	{
+		return this.Condition<ICheckMechSprintMove>().Value;
+	}
+
+	public ICheckPlayerInMech ConditionAsICheckPlayerInMech()
+	{
+		return this.Condition<ICheckPlayerInMech>().Value;
 	}
 }

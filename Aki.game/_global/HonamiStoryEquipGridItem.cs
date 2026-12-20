@@ -92,7 +92,7 @@ public class HonamiStoryEquipGridItem : HonamiStoryGridItemBase
 			buffer[1] = ("DataPos", data.GetPosition());
 			buffer[2] = ("incId", data.GetIncId());
 			buffer[3] = ("id", data.GetItemId());
-			instance.Error((ELogModule)284, (ELogAuthor)78, "获取位置失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)287, (ELogAuthor)78, "获取位置失败", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		bool isActive = roleItemDataByPosition.CheckRoleItemBuffIsActive((HonamiStoryEquipItemData)data);

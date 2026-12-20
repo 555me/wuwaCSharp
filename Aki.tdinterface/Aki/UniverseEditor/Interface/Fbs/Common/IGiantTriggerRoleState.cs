@@ -34,11 +34,6 @@ public struct IGiantTriggerRoleState : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGiantTriggerRoleState GetRootAsIGiantTriggerRoleState(ByteBuffer _bb)
 	{
 		return GetRootAsIGiantTriggerRoleState(_bb, default);
@@ -60,60 +55,5 @@ public struct IGiantTriggerRoleState : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGiantTriggerRoleState> CreateIGiantTriggerRoleState(FlatBufferBuilder builder, EGiantTriggerType Type = EGiantTriggerType.RoleState, EGiantRoleState RoleState = EGiantRoleState.Death)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRoleState(builder, RoleState);
-		AddType(builder, Type);
-		return EndIGiantTriggerRoleState(builder);
-	}
-
-	public static void StartIGiantTriggerRoleState(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGiantTriggerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRoleState(FlatBufferBuilder builder, EGiantRoleState roleState)
-	{
-		builder.AddByte(1, (byte)roleState, (byte)0);
-	}
-
-	public static Offset<IGiantTriggerRoleState> EndIGiantTriggerRoleState(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGiantTriggerRoleState>(builder.EndTable());
-	}
-
-	public IGiantTriggerRoleStateT UnPack()
-	{
-		IGiantTriggerRoleStateT giantTriggerRoleStateT = new IGiantTriggerRoleStateT();
-		UnPackTo(giantTriggerRoleStateT);
-		return giantTriggerRoleStateT;
-	}
-
-	public void UnPackTo(IGiantTriggerRoleStateT _o)
-	{
-		_o.Type = Type;
-		_o.RoleState = RoleState;
-	}
-
-	public static Offset<IGiantTriggerRoleState> Pack(FlatBufferBuilder builder, IGiantTriggerRoleStateT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGiantTriggerRoleState(builder, _o.Type, _o.RoleState);
 	}
 }

@@ -9,5 +9,7 @@ public enum EFormationAttributeId
 	MotorcycleStrength = 14,
 	MotorcycleShield = 16,
 	MotorcycleSoarStrength = 17,
-	LevelQuickHackRam = 18
+	LevelQuickHackRam = 18,
+	LawlessZoneInvisibe = 21,
+	MechaFlyStrength = 22
 }

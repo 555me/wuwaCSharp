@@ -1,5 +1,9 @@
 using System;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Aki.Game.LevelGamePlay.ConsciousnessManifest;
+using AkiClient.Game.Aki.GamePlay.Bubble.Enum;
+using AkiClient.Game.Aki.GamePlay.ConsciousnessManifest;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.LevelGamePlay.Common;
 using CSharpScript.Game.Module.Scan;
@@ -13,6 +17,191 @@ using UnrealEngine.Utils;
 [UnrealObjectPath("/Game/Aki/TypeScript/Game/LevelGamePlay/LevelGamePlayBlueprintFunctionLibrary.LevelGamePlayBlueprintFunctionLibrary_C")]
 public class LevelGamePlayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnrealObject
 {
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __CanEnterConsciousnessManifest_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __IsConsciousnessManifestActive_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __EnterConsciousnessManifest_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public int sourceSkillId;
+
+		[FieldOffset(16)]
+		public nint __WorldContext;
+
+		[FieldOffset(24)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __ExitConsciousnessManifest_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public int reason;
+
+		[FieldOffset(16)]
+		public nint __WorldContext;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __CanFireConsciousnessResonance_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetConsciousnessBubbleShotPlanId_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public int __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 40)]
+	protected ref struct __GetConsciousnessBubbleShotTargetLocation_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public FVectorDouble __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetConsciousnessBubbleColor_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public int __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __RegisterConsciousnessBubbleBullet_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public int bulletEntityId;
+
+		[FieldOffset(12)]
+		public int planId;
+
+		[FieldOffset(16)]
+		public nint __WorldContext;
+
+		[FieldOffset(24)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetConsciousnessManifestMode_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public int __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetConsciousnessManifestRadius_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public float __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __SetConsciousnessManifestProfileSet_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint profileSet;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 8)]
+	protected ref struct __ClearConsciousnessManifestProfileSet_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint __WorldContext;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetActiveConsciousnessManifestProfile_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint actor;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public nint __Result;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 32)]
 	protected ref struct __ApplyScanEffect_FunctionParams
 	{
@@ -130,6 +319,125 @@ public class LevelGamePlayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, 
 
 	private static nint _ClassDefaultObjectPtr;
 
+	private static ConsciousnessManifestComponent? GetConsciousnessManifestComponent(AActor? actor)
+	{
+		if (actor != null && ((UnrealObject)actor).IsValid())
+		{
+			EntityHandle? entityByActor = ActorUtils.GetEntityByActor(actor);
+			if (entityByActor == null)
+			{
+				return null;
+			}
+			WorldEntity? entity = entityByActor.Entity;
+			if (entity == null)
+			{
+				return null;
+			}
+			return ((Entity)entity).GetComponent<ConsciousnessManifestComponent>();
+		}
+		return null;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool CanEnterConsciousnessManifest(AActor actor)
+	{
+		return GetConsciousnessManifestComponent(actor)?.CanEnter() ?? false;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool IsConsciousnessManifestActive(AActor actor)
+	{
+		return GetConsciousnessManifestComponent(actor)?.Context.IsActive ?? false;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool EnterConsciousnessManifest(AActor actor, int sourceSkillId = 0)
+	{
+		return GetConsciousnessManifestComponent(actor)?.Enter(sourceSkillId) ?? false;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void ExitConsciousnessManifest(AActor actor, int reason)
+	{
+		GetConsciousnessManifestComponent(actor)?.Exit((EConsciousnessManifestExitReason)reason);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool CanFireConsciousnessResonance(AActor actor)
+	{
+		ConsciousnessManifestComponent consciousnessManifestComponent = GetConsciousnessManifestComponent(actor);
+		if (consciousnessManifestComponent != null)
+		{
+			return ConsciousnessManifestBubbleShotUtils.CanFire(((EntityComponent)consciousnessManifestComponent).Entity, consciousnessManifestComponent.Context);
+		}
+		return false;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static int GetConsciousnessBubbleShotPlanId(AActor actor)
+	{
+		return (GetConsciousnessManifestComponent(actor)?.Context.CurrentBubbleShotPlan?.PlanId).GetValueOrDefault();
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static FVectorDouble GetConsciousnessBubbleShotTargetLocation(AActor actor)
+	{
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		ConsciousnessManifestContext consciousnessManifestContext = GetConsciousnessManifestComponent(actor)?.Context;
+		return consciousnessManifestContext?.CurrentBubbleShotPlan?.HitWorldPosition ?? consciousnessManifestContext?.AimResult.AimPoint ?? default(FVectorDouble);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static int GetConsciousnessBubbleColor(AActor actor)
+	{
+		return (int)(GetConsciousnessManifestComponent(actor)?.Context.BubbleColor ?? BPE_BubbleColor.Golden);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool RegisterConsciousnessBubbleBullet(AActor actor, int bulletEntityId, int planId)
+	{
+		ConsciousnessManifestComponent consciousnessManifestComponent = GetConsciousnessManifestComponent(actor);
+		if (consciousnessManifestComponent != null)
+		{
+			return ConsciousnessManifestBubbleShotUtils.RegisterFiredBullet(((EntityComponent)consciousnessManifestComponent).Entity, consciousnessManifestComponent.Context, bulletEntityId, planId);
+		}
+		return false;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static int GetConsciousnessManifestMode(AActor actor)
+	{
+		return (int)(GetConsciousnessManifestComponent(actor)?.Context.Mode ?? EConsciousnessManifestMode.None);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static float GetConsciousnessManifestRadius(AActor actor)
+	{
+		return GetConsciousnessManifestComponent(actor)?.Context.CurrentScanRadius ?? 0f;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool SetConsciousnessManifestProfileSet(PDA_ConsciousnessManifestProfileSet_C? profileSet)
+	{
+		return ConsciousnessManifestProfileRegistry.Instance.SetProfileSet(profileSet);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void ClearConsciousnessManifestProfileSet()
+	{
+		ConsciousnessManifestProfileRegistry.Instance.ClearProfileSet();
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static PDA_ConsciousnessManifestProfile_C? GetActiveConsciousnessManifestProfile(AActor actor)
+	{
+		return GetConsciousnessManifestComponent(actor)?.Context.ActiveProfile;
+	}
+
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static bool ApplyScanEffect(AActor inActor, int type)
 	{
@@ -245,6 +553,92 @@ public class LevelGamePlayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, 
 	{
 	}
 
+	protected unsafe static void __CPPCALL_CanEnterConsciousnessManifest_Implementation(__CanEnterConsciousnessManifest_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = CanEnterConsciousnessManifest(orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_IsConsciousnessManifestActive_Implementation(__IsConsciousnessManifestActive_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = IsConsciousnessManifestActive(orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_EnterConsciousnessManifest_Implementation(__EnterConsciousnessManifest_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = EnterConsciousnessManifest(orCreateUObjectByNativePointer, __Params->sourceSkillId);
+	}
+
+	protected unsafe static void __CPPCALL_ExitConsciousnessManifest_Implementation(__ExitConsciousnessManifest_FunctionParams* __Params)
+	{
+		ExitConsciousnessManifest(BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor), __Params->reason);
+	}
+
+	protected unsafe static void __CPPCALL_CanFireConsciousnessResonance_Implementation(__CanFireConsciousnessResonance_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = CanFireConsciousnessResonance(orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_GetConsciousnessBubbleShotPlanId_Implementation(__GetConsciousnessBubbleShotPlanId_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = GetConsciousnessBubbleShotPlanId(orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_GetConsciousnessBubbleShotTargetLocation_Implementation(__GetConsciousnessBubbleShotTargetLocation_FunctionParams* __Params)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		Unsafe.Write(&__Params->__Result, GetConsciousnessBubbleShotTargetLocation(orCreateUObjectByNativePointer));
+	}
+
+	protected unsafe static void __CPPCALL_GetConsciousnessBubbleColor_Implementation(__GetConsciousnessBubbleColor_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = GetConsciousnessBubbleColor(orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_RegisterConsciousnessBubbleBullet_Implementation(__RegisterConsciousnessBubbleBullet_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = RegisterConsciousnessBubbleBullet(orCreateUObjectByNativePointer, __Params->bulletEntityId, __Params->planId);
+	}
+
+	protected unsafe static void __CPPCALL_GetConsciousnessManifestMode_Implementation(__GetConsciousnessManifestMode_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = GetConsciousnessManifestMode(orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_GetConsciousnessManifestRadius_Implementation(__GetConsciousnessManifestRadius_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		__Params->__Result = GetConsciousnessManifestRadius(orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_SetConsciousnessManifestProfileSet_Implementation(__SetConsciousnessManifestProfileSet_FunctionParams* __Params)
+	{
+		PDA_ConsciousnessManifestProfileSet_C orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<PDA_ConsciousnessManifestProfileSet_C>(__Params->profileSet);
+		__Params->__Result = SetConsciousnessManifestProfileSet(orCreateUObjectByNativePointer);
+	}
+
+	protected unsafe static void __CPPCALL_ClearConsciousnessManifestProfileSet_Implementation(__ClearConsciousnessManifestProfileSet_FunctionParams* __Params)
+	{
+		ClearConsciousnessManifestProfileSet();
+	}
+
+	protected unsafe static void __CPPCALL_GetActiveConsciousnessManifestProfile_Implementation(__GetActiveConsciousnessManifestProfile_FunctionParams* __Params)
+	{
+		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->actor);
+		nint* num = &__Params->__Result;
+		PDA_ConsciousnessManifestProfile_C? activeConsciousnessManifestProfile = GetActiveConsciousnessManifestProfile(orCreateUObjectByNativePointer);
+		*num = ((activeConsciousnessManifestProfile != null) ? ((UnrealObject)activeConsciousnessManifestProfile).NativePtr : 0);
+	}
+
 	protected unsafe static void __CPPCALL_ApplyScanEffect_Implementation(__ApplyScanEffect_FunctionParams* __Params)
 	{
 		AActor orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<AActor>(__Params->inActor);
@@ -281,10 +675,6 @@ public class LevelGamePlayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, 
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 		TArray<USplineComponent> subjects = new TArray<USplineComponent>((nint)(&__Params->subjects), true, true);
 		TArray<USplineComponent> openPaths = new TArray<USplineComponent>((nint)(&__Params->openPaths), true, true);
 		EJoinType joinType = (EJoinType)__Params->joinType;
@@ -295,11 +685,11 @@ public class LevelGamePlayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, 
 		UnrealReflectionUtils.CopyNativeStruct(val, (nint)num, (val2 != null) ? ((UnrealObject)val2).NativePtr : 0, 1, false);
 		if (subjects != null)
 		{
-			((UnrealProxyObject)subjects).CopyTo((nint)(&__Params->subjects), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)subjects).CopyTo((nint)(&__Params->subjects));
 		}
 		if (openPaths != null)
 		{
-			((UnrealProxyObject)openPaths).CopyTo((nint)(&__Params->openPaths), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)openPaths).CopyTo((nint)(&__Params->openPaths));
 		}
 	}
 

@@ -11,7 +11,7 @@ public sealed class RecallMapMarkUpdateNotify : IMessage<RecallMapMarkUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkInfoFieldNumber = 4;
+	public const int MarkInfoFieldNumber = 15;
 
 	private MapMarkShowInfo markInfo_;
 
@@ -126,7 +126,7 @@ public sealed class RecallMapMarkUpdateNotify : IMessage<RecallMapMarkUpdateNoti
 	{
 		if (markInfo_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)MarkInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RecallMapMarkUpdateNotify : IMessage<RecallMapMarkUpdateNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -238,8 +238,22 @@ public enum ActivityType
 	SolarSchool = 117,
 	[OriginalName("GiantSystemActivity")]
 	GiantSystemActivity = 118,
+	[OriginalName("DarkTide")]
+	DarkTide = 119,
 	[OriginalName("RoleTower")]
 	RoleTower = 120,
+	[OriginalName("DiceGame")]
+	DiceGame = 121,
+	[OriginalName("Archipelago")]
+	Archipelago = 122,
+	[OriginalName("RedNameMonster")]
+	RedNameMonster = 123,
+	[OriginalName("MechaSync")]
+	MechaSync = 125,
+	[OriginalName("Geograph")]
+	Geograph = 126,
+	[OriginalName("MainlineRewardActivity")]
+	MainlineRewardActivity = 130,
 	[OriginalName("PureUIActivity")]
 	PureUiactivity = 200
 }

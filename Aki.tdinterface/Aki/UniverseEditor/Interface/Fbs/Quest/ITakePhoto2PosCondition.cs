@@ -21,11 +21,6 @@ public struct ITakePhoto2PosCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITakePhoto2PosCondition GetRootAsITakePhoto2PosCondition(ByteBuffer _bb)
 	{
 		return GetRootAsITakePhoto2PosCondition(_bb, default);
@@ -47,53 +42,5 @@ public struct ITakePhoto2PosCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITakePhoto2PosCondition> CreateITakePhoto2PosCondition(FlatBufferBuilder builder, int RangeEntity = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddRangeEntity(builder, RangeEntity);
-		return EndITakePhoto2PosCondition(builder);
-	}
-
-	public static void StartITakePhoto2PosCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddRangeEntity(FlatBufferBuilder builder, int rangeEntity)
-	{
-		builder.AddInt(0, rangeEntity, 0);
-	}
-
-	public static Offset<ITakePhoto2PosCondition> EndITakePhoto2PosCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITakePhoto2PosCondition>(builder.EndTable());
-	}
-
-	public ITakePhoto2PosConditionT UnPack()
-	{
-		ITakePhoto2PosConditionT takePhoto2PosConditionT = new ITakePhoto2PosConditionT();
-		UnPackTo(takePhoto2PosConditionT);
-		return takePhoto2PosConditionT;
-	}
-
-	public void UnPackTo(ITakePhoto2PosConditionT _o)
-	{
-		_o.RangeEntity = RangeEntity;
-	}
-
-	public static Offset<ITakePhoto2PosCondition> Pack(FlatBufferBuilder builder, ITakePhoto2PosConditionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITakePhoto2PosCondition(builder, _o.RangeEntity);
 	}
 }

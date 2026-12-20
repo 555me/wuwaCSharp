@@ -210,7 +210,7 @@ public class VillageInfrController : ActivityControllerBase
 				if (num != 0)
 				{
 					InfrV2InfoRequest val = InfrV2InfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20516, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18838, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -226,7 +226,7 @@ public class VillageInfrController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrV2InfoResponse val3 = (InfrV2InfoResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26149))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)20159))
 				{
 					result = false;
 				}
@@ -297,7 +297,7 @@ public class VillageInfrController : ActivityControllerBase
 				if (num != 0)
 				{
 					InfrV2LevelUpRequest val = InfrV2LevelUpRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26367, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22307, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -313,7 +313,7 @@ public class VillageInfrController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrV2LevelUpResponse val3 = (InfrV2LevelUpResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29561);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25261);
 			}
 			catch (Exception exception)
 			{
@@ -376,7 +376,7 @@ public class VillageInfrController : ActivityControllerBase
 				if (num != 0)
 				{
 					InfrV2ManualCancelTraceTreeRequest val = InfrV2ManualCancelTraceTreeRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25977, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21026, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -392,7 +392,7 @@ public class VillageInfrController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrV2ManualCancelTraceTreeResponse val3 = (InfrV2ManualCancelTraceTreeResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16976);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)17509);
 			}
 			catch (Exception exception)
 			{
@@ -458,7 +458,7 @@ public class VillageInfrController : ActivityControllerBase
 				{
 					InfrV2ManualSwitchTraceTreeRequest val = InfrV2ManualSwitchTraceTreeRequest.Create();
 					val.TreeId = treeId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24316, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18557, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -474,7 +474,7 @@ public class VillageInfrController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrV2ManualSwitchTraceTreeResponse val3 = (InfrV2ManualSwitchTraceTreeResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26046))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24053))
 				{
 					result = false;
 				}
@@ -557,7 +557,7 @@ public class VillageInfrController : ActivityControllerBase
 				{
 					InfrV2ScoreRewardRequest val2 = InfrV2ScoreRewardRequest.Create();
 					val2.ScoreIds.AddRange((IEnumerable<int>)_003CscoreIds_003E5__2);
-					val = Net.Instance.CallAsync((ERequestMessageId)29142, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)27125, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -577,7 +577,7 @@ public class VillageInfrController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 27040);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 21783);
 					result = false;
 				}
 				else
@@ -654,7 +654,7 @@ public class VillageInfrController : ActivityControllerBase
 				{
 					InfrV2TaskRewardRequest val = InfrV2TaskRewardRequest.Create();
 					val.TaskIds.AddRange((IEnumerable<int>)taskIds);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17782, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27811, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -676,7 +676,7 @@ public class VillageInfrController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 16735);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 25721);
 					result = false;
 				}
 				else
@@ -749,7 +749,7 @@ public class VillageInfrController : ActivityControllerBase
 				{
 					InfrV2TreeBuildRequest val = InfrV2TreeBuildRequest.Create();
 					val.Id = treeId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17207, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27216, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -765,7 +765,7 @@ public class VillageInfrController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrV2TreeBuildResponse val3 = (InfrV2TreeBuildResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)28858);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)23090);
 			}
 			catch (Exception exception)
 			{
@@ -847,20 +847,20 @@ public class VillageInfrController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20489, (Action<IMessage, CallbackStatus>)OnTaskUpdate);
-		Net.Instance.Register((ENotifyMessageId)19674, (Action<IMessage, CallbackStatus>)OnTreeUpdate);
-		Net.Instance.Register((ENotifyMessageId)15857, (Action<IMessage, CallbackStatus>)OnVillageUpdate);
-		Net.Instance.Register((ENotifyMessageId)21763, (Action<IMessage, CallbackStatus>)OnFinishConditionUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17182, (Action<IMessage, CallbackStatus>)OnInfrV2InfoNotify);
+		Net.Instance.Register((ENotifyMessageId)25252, (Action<IMessage, CallbackStatus>)OnTaskUpdate);
+		Net.Instance.Register((ENotifyMessageId)19227, (Action<IMessage, CallbackStatus>)OnTreeUpdate);
+		Net.Instance.Register((ENotifyMessageId)27039, (Action<IMessage, CallbackStatus>)OnVillageUpdate);
+		Net.Instance.Register((ENotifyMessageId)19222, (Action<IMessage, CallbackStatus>)OnFinishConditionUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22961, (Action<IMessage, CallbackStatus>)OnInfrV2InfoNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20489);
-		Net.Instance.UnRegister((ENotifyMessageId)19674);
-		Net.Instance.UnRegister((ENotifyMessageId)15857);
-		Net.Instance.UnRegister((ENotifyMessageId)21763);
-		Net.Instance.UnRegister((ENotifyMessageId)17182);
+		Net.Instance.UnRegister((ENotifyMessageId)25252);
+		Net.Instance.UnRegister((ENotifyMessageId)19227);
+		Net.Instance.UnRegister((ENotifyMessageId)27039);
+		Net.Instance.UnRegister((ENotifyMessageId)19222);
+		Net.Instance.UnRegister((ENotifyMessageId)22961);
 	}
 
 	protected override void OnAddEvents()

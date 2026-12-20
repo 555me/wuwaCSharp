@@ -13,7 +13,7 @@ public class AiWeaponNet
 
 	public void RegisterNet()
 	{
-		Net.Instance.Register((ENotifyMessageId)15700, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)28175, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -24,7 +24,7 @@ public class AiWeaponNet
 
 	public void UnRegisterNet()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)15700);
+		Net.Instance.UnRegister((ENotifyMessageId)28175);
 	}
 
 	private void OnHoldWeaponNotify(HoldWeaponNotify response)
@@ -70,7 +70,7 @@ public class AiWeaponNet
 		HoldWeaponPush val = HoldWeaponPush.Create();
 		val.EntityId = GetCreateDataId(entityId);
 		val.WeaponEntityId = GetCreateDataId(itemEntityId);
-		Net.Instance.Send((EPushMessageId)24879, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)25933, (IMessage)(object)val);
 		return true;
 	}
 
@@ -133,7 +133,7 @@ public class AiWeaponNet
 		val2.LinearVelocity.Y = (float)val5.Y;
 		val2.LinearVelocity.Z = (float)val5.Z;
 		val.MovementInformation = val2;
-		Net.Instance.Call((ERequestMessageId)18527, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18868, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 		}), 0);
 		return true;

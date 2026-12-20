@@ -34,11 +34,6 @@ public struct IPlayGuestUiAnimation : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlayGuestUiAnimation GetRootAsIPlayGuestUiAnimation(ByteBuffer _bb)
 	{
 		return GetRootAsIPlayGuestUiAnimation(_bb, default);
@@ -60,68 +55,5 @@ public struct IPlayGuestUiAnimation : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPlayGuestUiAnimation> CreateIPlayGuestUiAnimation(FlatBufferBuilder builder, EGuestOperateUiAnimation Type = EGuestOperateUiAnimation.Play, Offset<IPlayGuestCartethyia> PlayGuestUiAnimationOffset = default(Offset<IPlayGuestCartethyia>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPlayGuestUiAnimation(builder, PlayGuestUiAnimationOffset);
-		AddType(builder, Type);
-		return EndIPlayGuestUiAnimation(builder);
-	}
-
-	public static void StartIPlayGuestUiAnimation(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGuestOperateUiAnimation type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPlayGuestUiAnimation(FlatBufferBuilder builder, Offset<IPlayGuestCartethyia> playGuestUiAnimationOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, playGuestUiAnimationOffset.Value, 0);
-	}
-
-	public static Offset<IPlayGuestUiAnimation> EndIPlayGuestUiAnimation(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlayGuestUiAnimation>(builder.EndTable());
-	}
-
-	public IPlayGuestUiAnimationT UnPack()
-	{
-		IPlayGuestUiAnimationT playGuestUiAnimationT = new IPlayGuestUiAnimationT();
-		UnPackTo(playGuestUiAnimationT);
-		return playGuestUiAnimationT;
-	}
-
-	public void UnPackTo(IPlayGuestUiAnimationT _o)
-	{
-		_o.Type = Type;
-		_o.PlayGuestUiAnimation = (PlayGuestUiAnimation.HasValue ? PlayGuestUiAnimation.Value.UnPack() : null);
-	}
-
-	public static Offset<IPlayGuestUiAnimation> Pack(FlatBufferBuilder builder, IPlayGuestUiAnimationT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IPlayGuestCartethyia> playGuestUiAnimationOffset = ((_o.PlayGuestUiAnimation == null) ? default(Offset<IPlayGuestCartethyia>) : IPlayGuestCartethyia.Pack(builder, _o.PlayGuestUiAnimation));
-		return CreateIPlayGuestUiAnimation(builder, _o.Type, playGuestUiAnimationOffset);
 	}
 }

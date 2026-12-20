@@ -426,15 +426,15 @@ public class HonamiStoryMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IU
 
 		private void MoveNext()
 		{
-			//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0164: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0184: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
@@ -448,7 +448,7 @@ public class HonamiStoryMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IU
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01b4;
+					goto IL_01b6;
 				}
 				if (FunctionModel.Instance.IsOpen(10112))
 				{
@@ -465,7 +465,7 @@ public class HonamiStoryMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IU
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("instId", mainLineInstId);
 						buffer[1] = ("roleIdList", item);
-						instance.Info((ELogModule)284, (ELogAuthor)79, "主线进穗波物语副本:", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)287, (ELogAuthor)79, "主线进穗波物语副本:", (ReadOnlySpan<(string, object)>)buffer);
 						HonamiStoryController.Instance.SetHonamiStoryLoadingInfoByTimingOnly(EHonamiStoryLoadingTimingType.MainEnter);
 						val = InstanceDungeonController.Instance.PrewarTeamFightRequest(mainLineInstId, new List<int>(), 1521).GetAwaiter();
 						if (!val.IsCompleted)
@@ -475,7 +475,7 @@ public class HonamiStoryMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IU
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnBtnEnter_003Ed__50>(ref val, ref this);
 							return;
 						}
-						goto IL_01b4;
+						goto IL_01b6;
 					}
 					HonamiStoryActivityData activityData = HonamiStoryModel.Instance.GetActivityData();
 					if (activityData != null)
@@ -494,7 +494,7 @@ public class HonamiStoryMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IU
 					}
 				}
 				goto end_IL_0007;
-				IL_01b4:
+				IL_01b6:
 				val.GetResult();
 				end_IL_0007:;
 			}
@@ -805,7 +805,7 @@ public class HonamiStoryMainView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IU
 		}
 		if (worldEntity == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "RefreshTalkButton: entity is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "RefreshTalkButton: entity is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BaseActorComponent component = ((Entity)worldEntity).GetComponent<BaseActorComponent>();

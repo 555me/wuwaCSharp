@@ -326,7 +326,7 @@ public class PlotTextAudioComponent
 			buffer[0] = ("id", id);
 			buffer[1] = ("eventName", eventName);
 			buffer[2] = ("type", callbackType);
-			instance.Warn((ELogModule)112, (ELogAuthor)44, "[PlotViewHud] 废弃的音频回调", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)115, (ELogAuthor)44, "[PlotViewHud] 废弃的音频回调", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if ((int)callbackType == 0)
 		{
@@ -345,15 +345,15 @@ public class PlotTextAudioComponent
 		//IL_0093: Expected Obj, but got Unknown
 		if (AudioLoadTimeoutTimer != null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)44, "[PlotAudioComponent] 音频加载超时定时器已存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)44, "[PlotAudioComponent] 音频加载超时定时器已存在", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!IsLoading)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)44, "[PlotAudioComponent] 未处于音频加载状态，无法添加音频加载超时定时器", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)44, "[PlotAudioComponent] 未处于音频加载状态，无法添加音频加载超时定时器", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (IsPlaying)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)44, "[PlotAudioComponent] 正在播放音频，无法添加音频加载超时定时器", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)44, "[PlotAudioComponent] 正在播放音频，无法添加音频加载超时定时器", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -388,7 +388,7 @@ public class PlotTextAudioComponent
 
 	protected void OnAudioLoadTimeout(float _)
 	{
-		Log.Instance.Warn((ELogModule)112, (ELogAuthor)44, "[PlotAudioComponent] 音频加载超时", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)115, (ELogAuthor)44, "[PlotAudioComponent] 音频加载超时", default(ReadOnlySpan<(string, object)>));
 		StopAudio();
 		OnAudioLoadTimeoutDelegate?.Invoke();
 	}

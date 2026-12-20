@@ -34,11 +34,6 @@ public struct IMotorHookPerformanceConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMotorHookPerformanceConfig GetRootAsIMotorHookPerformanceConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMotorHookPerformanceConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IMotorHookPerformanceConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMotorHookPerformanceConfig> CreateIMotorHookPerformanceConfig(FlatBufferBuilder builder, long HookEffectBuffId = 0L, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddHookEffectBuffId(builder, HookEffectBuffId);
-		AddNullMask(builder, NullMask);
-		return EndIMotorHookPerformanceConfig(builder);
-	}
-
-	public static void StartIMotorHookPerformanceConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddHookEffectBuffId(FlatBufferBuilder builder, long hookEffectBuffId)
-	{
-		builder.AddLong(0, hookEffectBuffId, 0L);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IMotorHookPerformanceConfig> EndIMotorHookPerformanceConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMotorHookPerformanceConfig>(builder.EndTable());
-	}
-
-	public IMotorHookPerformanceConfigT UnPack()
-	{
-		IMotorHookPerformanceConfigT motorHookPerformanceConfigT = new IMotorHookPerformanceConfigT();
-		UnPackTo(motorHookPerformanceConfigT);
-		return motorHookPerformanceConfigT;
-	}
-
-	public void UnPackTo(IMotorHookPerformanceConfigT _o)
-	{
-		_o.HookEffectBuffId = HookEffectBuffId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IMotorHookPerformanceConfig> Pack(FlatBufferBuilder builder, IMotorHookPerformanceConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMotorHookPerformanceConfig(builder, _o.HookEffectBuffId, _o.NullMask);
 	}
 }

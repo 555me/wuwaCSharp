@@ -11,19 +11,19 @@ public sealed class ParkourChallengeEndNotify : IMessage<ParkourChallengeEndNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 11;
+	public const int ChallengeIdFieldNumber = 2;
 
 	private int challengeId_;
 
-	public const int ScoreFieldNumber = 5;
+	public const int ScoreFieldNumber = 12;
 
 	private int score_;
 
-	public const int DurationFieldNumber = 2;
+	public const int DurationFieldNumber = 14;
 
 	private int duration_;
 
-	public const int IsCompleteFieldNumber = 4;
+	public const int IsCompleteFieldNumber = 11;
 
 	private bool isComplete_;
 
@@ -205,25 +205,25 @@ public sealed class ParkourChallengeEndNotify : IMessage<ParkourChallengeEndNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Duration != 0)
+		if (ChallengeId != 0)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt32(Duration);
+			output.WriteInt32(ChallengeId);
 		}
 		if (IsComplete)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(IsComplete);
 		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Score);
 		}
-		if (ChallengeId != 0)
+		if (Duration != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(ChallengeId);
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(Duration);
 		}
 		if (_unknownFields != null)
 		{
@@ -305,16 +305,16 @@ public sealed class ParkourChallengeEndNotify : IMessage<ParkourChallengeEndNoti
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				Duration = input.ReadInt32();
-				break;
-			case 32u:
-				IsComplete = input.ReadBool();
-				break;
-			case 40u:
-				Score = input.ReadInt32();
+				ChallengeId = input.ReadInt32();
 				break;
 			case 88u:
-				ChallengeId = input.ReadInt32();
+				IsComplete = input.ReadBool();
+				break;
+			case 96u:
+				Score = input.ReadInt32();
+				break;
+			case 112u:
+				Duration = input.ReadInt32();
 				break;
 			}
 		}

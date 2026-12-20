@@ -75,7 +75,7 @@ public class LoginServerController : UiControllerBase
 				string result = val.GetResult();
 				if (string.IsNullOrEmpty(result))
 				{
-					Log.Instance.Warn((ELogModule)113, (ELogAuthor)28, "GAR域名解析失败", new ReadOnlySpan<(string, object)>(("domain", (object)_003Cdomain_003E5__2)));
+					Log.Instance.Warn((ELogModule)116, (ELogAuthor)28, "GAR域名解析失败", new ReadOnlySpan<(string, object)>(("domain", (object)_003Cdomain_003E5__2)));
 				}
 				else
 				{
@@ -257,10 +257,10 @@ public class LoginServerController : UiControllerBase
 		}
 		long garUrlVersion = BaseConfigController.Instance.GarUrlVersion;
 		string gARUrl = PublicUtil.Instance.GetGARUrl((int)loginType, userId, userName, token, area);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "获得GetLoginPlayerInfo", new ReadOnlySpan<(string, object)>(("url", (object)gARUrl)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "获得GetLoginPlayerInfo", new ReadOnlySpan<(string, object)>(("url", (object)gARUrl)));
 		if (string.IsNullOrEmpty(gARUrl))
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "没有GetLoginPlayerInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "没有GetLoginPlayerInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Http.Get(gARUrl, (Dictionary<string, string>)null, (Action<bool, int, string>)((bool success, int code, string data) =>

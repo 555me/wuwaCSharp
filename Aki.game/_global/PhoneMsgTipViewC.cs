@@ -31,7 +31,7 @@ public class PhoneMsgTipViewC : UiViewBase
 		MsgData = OpenParam as Nullable;
 		if (!MsgData.HasValue)
 		{
-			Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[PhoneMsgTipViewC] MsgData is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[PhoneMsgTipViewC] MsgData is undefined", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -64,7 +64,7 @@ public class PhoneMsgTipViewC : UiViewBase
 	{
 		if (Timer != null)
 		{
-			Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "[PhoneMsgTipViewC] Timer is not released", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "[PhoneMsgTipViewC] Timer is not released", default(ReadOnlySpan<(string, object)>));
 			ReleaseTimer();
 		}
 	}

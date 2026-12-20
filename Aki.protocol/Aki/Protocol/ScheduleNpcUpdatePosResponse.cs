@@ -11,7 +11,7 @@ public sealed class ScheduleNpcUpdatePosResponse : IMessage<ScheduleNpcUpdatePos
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 12;
+	public const int ErrCodeFieldNumber = 4;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class ScheduleNpcUpdatePosResponse : IMessage<ScheduleNpcUpdatePos
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ScheduleNpcUpdatePosResponse : IMessage<ScheduleNpcUpdatePos
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -87,11 +87,11 @@ public class RealKRAnalyticsReporter : Singleton
 				OnCalibrateDelegate = DelegateUtils.ToManualReleaseDelegate<FKAOnTimeCalibrated>((Delegate)new Action<int>(OnCalibrate));
 			}
 			UKuroAnalytics.CalibrateTime(ref OnCalibrateDelegate, 0);
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)9, "KuroData上报实例已重新创建！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)9, "KuroData上报实例已重新创建！", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)9, "未找到 " + text + " 对应的KuroData上报配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)9, "未找到 " + text + " 对应的KuroData上报配置", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -104,7 +104,7 @@ public class RealKRAnalyticsReporter : Singleton
 	{
 		if (!UKuroAnalytics.HasInstanceTimeCalibrated(index))
 		{
-			Log.Instance.Info((ELogModule)137, (ELogAuthor)9, "KuroData上报时间校准失败，可以因为以下问题导致：1.CDNKuroData上报配置错误；2.网络原因连接不上。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)140, (ELogAuthor)9, "KuroData上报时间校准失败，可以因为以下问题导致：1.CDNKuroData上报配置错误；2.网络原因连接不上。", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

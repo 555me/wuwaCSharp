@@ -22,13 +22,13 @@ public class HoldingHandsController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)16932, (Action<IMessage, CallbackStatus>)OnStopHoldHandNotify);
+		Net.Instance.Register((ENotifyMessageId)28942, (Action<IMessage, CallbackStatus>)OnStopHoldHandNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16932);
+		Net.Instance.UnRegister((ENotifyMessageId)28942);
 		return true;
 	}
 
@@ -223,7 +223,7 @@ public class HoldingHandsController : ControllerBase
 		HoldHandRequest val = CreateRequest(leaderComp, followerComp, leaderHandType, isHold: true);
 		if (waitServer)
 		{
-			Net.Instance.Call((ERequestMessageId)15637, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23050, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -243,7 +243,7 @@ public class HoldingHandsController : ControllerBase
 		else
 		{
 			AddInvitation(key, leaderComp, followerComp, leaderHandType);
-			Net.Instance.Call((ERequestMessageId)15637, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23050, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 			{
 			}), 0);
 		}
@@ -267,7 +267,7 @@ public class HoldingHandsController : ControllerBase
 		HoldHandRequest val = CreateRequest(leaderComp, followerComp, leaderHandType, isHold: true);
 		if (waitServer)
 		{
-			Net.Instance.Call((ERequestMessageId)15637, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23050, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -287,7 +287,7 @@ public class HoldingHandsController : ControllerBase
 		else
 		{
 			onSuccess();
-			Net.Instance.Call((ERequestMessageId)15637, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23050, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 			{
 			}), 0);
 		}
@@ -311,7 +311,7 @@ public class HoldingHandsController : ControllerBase
 		if (sendRequest)
 		{
 			HoldHandRequest val = CreateRequest(leader, follower, holdingHandsRelation.LeaderHandType, isHold: false);
-			Net.Instance.Call((ERequestMessageId)15637, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)23050, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 			{
 			}), 0);
 			EntityHandle? entityHandle = SceneTeamModel.Instance?.GetCurrentEntity;

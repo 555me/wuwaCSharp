@@ -11,7 +11,7 @@ public sealed class BattleLogNotify : IMessage<BattleLogNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LogFieldNumber = 10;
+	public const int LogFieldNumber = 12;
 
 	private string log_ = "";
 
@@ -126,7 +126,7 @@ public sealed class BattleLogNotify : IMessage<BattleLogNotify>, IMessage, IEqua
 	{
 		if (Log.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)98);
 			output.WriteString(Log);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BattleLogNotify : IMessage<BattleLogNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

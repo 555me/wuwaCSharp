@@ -579,7 +579,7 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 		//IL_03b4: Unknown result type (might be due to invalid IL or missing references)
 		if (CurSelectGoods == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "商店没有选中商品！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "商店没有选中商品！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		FloroRanchShopItemType type = CurSelectGoods.Type;
@@ -820,7 +820,7 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 		//IL_0120: Expected I4, but got Unknown
 		if (CurSelectGoods == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "商店没有选中商品！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "商店没有选中商品！", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int cardLimitCount = FloroRanchGamePlayModel.Instance.GetCurrentActivityData().CardLimitCount;
@@ -869,7 +869,7 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 	{
 		if (!ShopData.AllowedRefresh)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "商店刷新 allowedRefresh 为 false", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "商店刷新 allowedRefresh 为 false", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (FloroRanchGamePlayModel.Instance.DiamondData.GetAmount() < ShopData.Cost[0].Count)
@@ -901,7 +901,7 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "商店数据为空！ 无法发送关闭任务请求", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "商店数据为空！ 无法发送关闭任务请求", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -978,7 +978,7 @@ public class FloroRanchShopView(UiViewInfo info) : UiViewBase(info)
 		case 2:
 			return new FloroRanchShopItemToyData(item);
 		default:
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "FloroRanch商店物品类型错误", new ReadOnlySpan<(string, object)>(("type", (object)item.Type)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "FloroRanch商店物品类型错误", new ReadOnlySpan<(string, object)>(("type", (object)item.Type)));
 			return null;
 		}
 	}

@@ -227,7 +227,7 @@ public class StrengthItemBase : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("", GetType().Name);
 			buffer[1] = ("", b);
-			instance.Info((ELogModule)170, (ELogAuthor)97, "体力条 SetEnableStrengthItem", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)173, (ELogAuthor)97, "体力条 SetEnableStrengthItem", (ReadOnlySpan<(string, object)>)buffer);
 			EnableByHighPriority = b;
 			if (IsAfterStart)
 			{

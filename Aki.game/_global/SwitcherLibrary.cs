@@ -119,12 +119,10 @@ public class SwitcherLibrary : UBlueprintFunctionLibrary, IUnrealUObject, IUnrea
 
 	protected unsafe static void __CPPCALL_GetAllSwitcher_Implementation(__GetAllSwitcher_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> allSwitcher = GetAllSwitcher();
 		if (allSwitcher != null)
 		{
-			((UnrealProxyObject)allSwitcher).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)allSwitcher).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 

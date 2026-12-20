@@ -13,9 +13,9 @@ public sealed class MotorFightTalentTreeUpdateNotify : IMessage<MotorFightTalent
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TalentFieldNumber = 1;
+	public const int TalentFieldNumber = 11;
 
-	private static readonly FieldCodec<MotorFightTalentPb> _repeated_talent_codec = FieldCodec.ForMessage<MotorFightTalentPb>(10u, MotorFightTalentPb.Parser);
+	private static readonly FieldCodec<MotorFightTalentPb> _repeated_talent_codec = FieldCodec.ForMessage<MotorFightTalentPb>(90u, MotorFightTalentPb.Parser);
 
 	private readonly RepeatedField<MotorFightTalentPb> talent_ = new RepeatedField<MotorFightTalentPb>();
 
@@ -160,7 +160,7 @@ public sealed class MotorFightTalentTreeUpdateNotify : IMessage<MotorFightTalent
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -23,6 +23,16 @@ public class BP_KuroMasterSeqEvent_C : AActor, IUnrealUObject, IUnrealObject
 		public byte 资产;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __实体冒泡_FunctionParams
+	{
+		[FieldOffset(0)]
+		public FString textKey;
+
+		[FieldOffset(16)]
+		public int entityId;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 56)]
 	protected ref struct __打开报幕界面_FunctionParams
 	{
@@ -114,6 +124,22 @@ public class BP_KuroMasterSeqEvent_C : AActor, IUnrealUObject, IUnrealObject
 
 		[FieldOffset(32)]
 		public bool needLoop;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __姓名出场UI_FunctionParams
+	{
+		[FieldOffset(0)]
+		public FString 姓名文本ID;
+
+		[FieldOffset(16)]
+		public float 显示时长ms;
+
+		[FieldOffset(20)]
+		public float offsetX;
+
+		[FieldOffset(24)]
+		public float offsetY;
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 24)]
@@ -275,6 +301,8 @@ public class BP_KuroMasterSeqEvent_C : AActor, IUnrealUObject, IUnrealObject
 
 	private static nint __相机振动_NativeFunctionPtr;
 
+	private static nint __实体冒泡_NativeFunctionPtr;
+
 	private static nint __打开报幕界面_NativeFunctionPtr;
 
 	private static nint __启用剧情交互按钮_NativeFunctionPtr;
@@ -294,6 +322,8 @@ public class BP_KuroMasterSeqEvent_C : AActor, IUnrealUObject, IUnrealObject
 	private static nint __播放Spine动画_数组__NativeFunctionPtr;
 
 	private static nint __播放Spine动画_性别__NativeFunctionPtr;
+
+	private static nint __姓名出场UI_NativeFunctionPtr;
 
 	private static nint __播放Spine动画_NativeFunctionPtr;
 
@@ -477,6 +507,19 @@ public class BP_KuroMasterSeqEvent_C : AActor, IUnrealUObject, IUnrealObject
 	}
 
 	[SkipLocalsInit]
+	public unsafe virtual void 实体冒泡(string textKey, int entityId)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		__实体冒泡_FunctionParams* ptr = (__实体冒泡_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__实体冒泡_NativeFunctionPtr), (void*)ptr, 1);
+		FString.CopyFrom((void*)(&ptr->textKey), textKey);
+		ptr->entityId = entityId;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __实体冒泡_NativeFunctionPtr, (void*)ptr);
+		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(__实体冒泡_NativeFunctionPtr), (void*)ptr, 1);
+	}
+
+	[SkipLocalsInit]
 	public unsafe virtual void 打开报幕界面(string uiPrefabId, float duration, string uiStartAnimName, string uiEndAnimName)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
@@ -625,6 +668,21 @@ public class BP_KuroMasterSeqEvent_C : AActor, IUnrealUObject, IUnrealObject
 		ptr->needLoop = needLoop;
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __播放Spine动画_性别__NativeFunctionPtr, (void*)ptr);
 		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(__播放Spine动画_性别__NativeFunctionPtr), (void*)ptr, 1);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void 姓名出场UI(string 姓名文本ID, float 显示时长ms, float offsetX, float offsetY)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		__姓名出场UI_FunctionParams* ptr = (__姓名出场UI_FunctionParams*)(((long)stackalloc byte[47] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__姓名出场UI_NativeFunctionPtr), (void*)ptr, 1);
+		FString.CopyFrom((void*)(&ptr->姓名文本ID), 姓名文本ID);
+		ptr->显示时长ms = 显示时长ms;
+		ptr->offsetX = offsetX;
+		ptr->offsetY = offsetY;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __姓名出场UI_NativeFunctionPtr, (void*)ptr);
+		UnrealReflectionUtils.DestroyStruct(UScriptStructStackOnlyPtr.op_Implicit(__姓名出场UI_NativeFunctionPtr), (void*)ptr, 1);
 	}
 
 	[SkipLocalsInit]

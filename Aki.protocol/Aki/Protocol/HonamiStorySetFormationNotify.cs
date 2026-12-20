@@ -13,13 +13,13 @@ public sealed class HonamiStorySetFormationNotify : IMessage<HonamiStorySetForma
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EquipRackFieldNumber = 11;
+	public const int EquipRackFieldNumber = 12;
 
 	private HonamiStoryBagInfo equipRack_;
 
-	public const int HonamiStoryRackInfosFieldNumber = 15;
+	public const int HonamiStoryRackInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<HonamiStoryRackInfo> _repeated_honamiStoryRackInfos_codec = FieldCodec.ForMessage<HonamiStoryRackInfo>(122u, HonamiStoryRackInfo.Parser);
+	private static readonly FieldCodec<HonamiStoryRackInfo> _repeated_honamiStoryRackInfos_codec = FieldCodec.ForMessage<HonamiStoryRackInfo>(82u, HonamiStoryRackInfo.Parser);
 
 	private readonly RepeatedField<HonamiStoryRackInfo> honamiStoryRackInfos_ = new RepeatedField<HonamiStoryRackInfo>();
 
@@ -142,12 +142,12 @@ public sealed class HonamiStorySetFormationNotify : IMessage<HonamiStorySetForma
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		honamiStoryRackInfos_.WriteTo(ref output, _repeated_honamiStoryRackInfos_codec);
 		if (equipRack_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)EquipRack);
 		}
-		honamiStoryRackInfos_.WriteTo(ref output, _repeated_honamiStoryRackInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -210,15 +210,15 @@ public sealed class HonamiStorySetFormationNotify : IMessage<HonamiStorySetForma
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 90u:
+			case 82u:
+				honamiStoryRackInfos_.AddEntriesFrom(ref input, _repeated_honamiStoryRackInfos_codec);
+				break;
+			case 98u:
 				if (equipRack_ == null)
 				{
 					EquipRack = new HonamiStoryBagInfo();
 				}
 				input.ReadMessage((IMessage)(object)EquipRack);
-				break;
-			case 122u:
-				honamiStoryRackInfos_.AddEntriesFrom(ref input, _repeated_honamiStoryRackInfos_codec);
 				break;
 			}
 		}

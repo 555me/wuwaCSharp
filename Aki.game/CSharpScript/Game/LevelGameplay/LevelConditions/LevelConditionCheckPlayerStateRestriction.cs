@@ -21,13 +21,13 @@ public class LevelConditionCheckPlayerStateRestriction : LevelConditionBase
 		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
 		if (getCurrentEntity == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)37, "[CheckPlayerStateRestriction]无法获取当前角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)37, "[CheckPlayerStateRestriction]无法获取当前角色", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		BaseTagComponent component = ((Entity)getCurrentEntity.Entity).GetComponent<BaseTagComponent>();
 		if (component == null)
 		{
-			Log.Instance.Warn((ELogModule)120, (ELogAuthor)37, "[CheckPlayerStateRestriction]无法获取当前角色BaseTagComponent组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)123, (ELogAuthor)37, "[CheckPlayerStateRestriction]无法获取当前角色BaseTagComponent组件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		Nullable config = ConfigPlayerStateRestrictionById.GetConfig(val.RestrictionId, true);

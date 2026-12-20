@@ -28,5 +28,7 @@ public enum EUiModelUseWay
 	AdamSmasher,
 	MotorSoarWingOnMotor,
 	BrawlDango,
-	SpecialItemSummonInSkinView
+	SpecialItemSummonInSkinView,
+	MechaInMechaView,
+	MechaPartOnMecha
 }

@@ -13,15 +13,15 @@ public sealed class PlayerTitleUpdateNotify : IMessage<PlayerTitleUpdateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerTitleInfosFieldNumber = 11;
+	public const int PlayerTitleInfosFieldNumber = 4;
 
-	private static readonly FieldCodec<PlayerTitleInfo> _repeated_playerTitleInfos_codec = FieldCodec.ForMessage<PlayerTitleInfo>(90u, PlayerTitleInfo.Parser);
+	private static readonly FieldCodec<PlayerTitleInfo> _repeated_playerTitleInfos_codec = FieldCodec.ForMessage<PlayerTitleInfo>(34u, PlayerTitleInfo.Parser);
 
 	private readonly RepeatedField<PlayerTitleInfo> playerTitleInfos_ = new RepeatedField<PlayerTitleInfo>();
 
-	public const int RemovedPlayerTitleIdsFieldNumber = 7;
+	public const int RemovedPlayerTitleIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_removedPlayerTitleIds_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_removedPlayerTitleIds_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> removedPlayerTitleIds_ = new RepeatedField<int>();
 
@@ -131,8 +131,8 @@ public sealed class PlayerTitleUpdateNotify : IMessage<PlayerTitleUpdateNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		removedPlayerTitleIds_.WriteTo(ref output, _repeated_removedPlayerTitleIds_codec);
 		playerTitleInfos_.WriteTo(ref output, _repeated_playerTitleInfos_codec);
+		removedPlayerTitleIds_.WriteTo(ref output, _repeated_removedPlayerTitleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,12 +184,12 @@ public sealed class PlayerTitleUpdateNotify : IMessage<PlayerTitleUpdateNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-			case 58u:
-				removedPlayerTitleIds_.AddEntriesFrom(ref input, _repeated_removedPlayerTitleIds_codec);
-				break;
-			case 90u:
+			case 34u:
 				playerTitleInfos_.AddEntriesFrom(ref input, _repeated_playerTitleInfos_codec);
+				break;
+			case 112u:
+			case 114u:
+				removedPlayerTitleIds_.AddEntriesFrom(ref input, _repeated_removedPlayerTitleIds_codec);
 				break;
 			}
 		}

@@ -5,11 +5,11 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class GreatSwordGoalItem : UiPanelBase, IGridProxy<TrialSubChallenge>
+public class GreatSwordGoalItem : UiPanelBase, IGridProxy<TrialSubChallenge>, IGridProxy
 {
 	private IGridProxy<TrialSubChallenge> GridProxyImplementation;
 
-	public IScrollViewDelegate<IGridProxy<TrialSubChallenge>, TrialSubChallenge>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

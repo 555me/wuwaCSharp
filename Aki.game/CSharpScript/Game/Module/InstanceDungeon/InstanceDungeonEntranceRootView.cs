@@ -804,7 +804,7 @@ public class InstanceDungeonEntranceRootView(UiViewInfo viewInfo) : UiTickViewBa
 		int instanceId = InstanceId;
 		if (instanceId == 0)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "副本入口界面点击挑战错误，当前未选择副本", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "副本入口界面点击挑战错误，当前未选择副本", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!InstanceDungeonEntranceModel.Instance.CheckInstanceCanChallenge(instanceId))

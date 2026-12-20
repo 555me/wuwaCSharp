@@ -267,11 +267,27 @@ public class EntityStateComponent : IComponentBase
 		}
 	}
 
+	public virtual bool? StopTickOutOfAoi
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.StopTickOutOfAoi;
+			}
+			return PocoInterface?.StopTickOutOfAoi;
+		}
+		set
+		{
+			GetOrCreatePoco().StopTickOutOfAoi = value;
+		}
+	}
+
 	private EntityStateComponent_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("EntityStateComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new EntityStateComponent_SetValue());
 	}
@@ -314,7 +330,8 @@ public class EntityStateComponent : IComponentBase
 			LockConfig = LockConfig,
 			StateConfigs = StateConfigs,
 			CycleStates = CycleStates,
-			PrefabPerformanceType = PrefabPerformanceType
+			PrefabPerformanceType = PrefabPerformanceType,
+			StopTickOutOfAoi = StopTickOutOfAoi
 		};
 	}
 }

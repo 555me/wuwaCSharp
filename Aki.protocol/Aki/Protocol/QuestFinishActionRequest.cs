@@ -11,19 +11,19 @@ public sealed class QuestFinishActionRequest : IMessage<QuestFinishActionRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 14;
+	public const int QuestIdFieldNumber = 6;
 
 	private int questId_;
 
-	public const int NodeIdFieldNumber = 7;
+	public const int NodeIdFieldNumber = 8;
 
 	private int nodeId_;
 
-	public const int ActionIdFieldNumber = 13;
+	public const int ActionIdFieldNumber = 9;
 
 	private int actionId_;
 
-	public const int ActTimeFieldNumber = 8;
+	public const int ActTimeFieldNumber = 15;
 
 	private ActionTime actTime_;
 
@@ -205,25 +205,25 @@ public sealed class QuestFinishActionRequest : IMessage<QuestFinishActionRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (QuestId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(QuestId);
+		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(NodeId);
-		}
-		if (ActTime != ActionTime.Enter)
-		{
 			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)ActTime);
+			output.WriteInt32(NodeId);
 		}
 		if (ActionId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ActionId);
 		}
-		if (QuestId != 0)
+		if (ActTime != ActionTime.Enter)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(QuestId);
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ActTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class QuestFinishActionRequest : IMessage<QuestFinishActionRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				NodeId = input.ReadInt32();
+			case 48u:
+				QuestId = input.ReadInt32();
 				break;
 			case 64u:
-				ActTime = (ActionTime)input.ReadEnum();
+				NodeId = input.ReadInt32();
 				break;
-			case 104u:
+			case 72u:
 				ActionId = input.ReadInt32();
 				break;
-			case 112u:
-				QuestId = input.ReadInt32();
+			case 120u:
+				ActTime = (ActionTime)input.ReadEnum();
 				break;
 			}
 		}

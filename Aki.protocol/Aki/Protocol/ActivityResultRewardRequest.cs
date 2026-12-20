@@ -11,11 +11,11 @@ public sealed class ActivityResultRewardRequest : IMessage<ActivityResultRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 13;
 
 	private int activityId_;
 
-	public const int ResultIdFieldNumber = 8;
+	public const int ResultIdFieldNumber = 6;
 
 	private int resultId_;
 
@@ -153,12 +153,12 @@ public sealed class ActivityResultRewardRequest : IMessage<ActivityResultRewardR
 	{
 		if (ResultId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ResultId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ActivityResultRewardRequest : IMessage<ActivityResultRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 48u:
 				ResultId = input.ReadInt32();
 				break;
-			case 80u:
+			case 104u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

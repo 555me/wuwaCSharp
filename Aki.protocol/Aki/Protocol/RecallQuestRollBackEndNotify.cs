@@ -11,11 +11,11 @@ public sealed class RecallQuestRollBackEndNotify : IMessage<RecallQuestRollBackE
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallQuestIdFieldNumber = 13;
+	public const int RecallQuestIdFieldNumber = 3;
 
 	private int recallQuestId_;
 
-	public const int TreeIncIdFieldNumber = 15;
+	public const int TreeIncIdFieldNumber = 5;
 
 	private long treeIncId_;
 
@@ -153,12 +153,12 @@ public sealed class RecallQuestRollBackEndNotify : IMessage<RecallQuestRollBackE
 	{
 		if (RecallQuestId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RecallQuestId);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RecallQuestRollBackEndNotify : IMessage<RecallQuestRollBackE
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
+			case 24u:
 				RecallQuestId = input.ReadInt32();
 				break;
-			case 120u:
+			case 40u:
 				TreeIncId = input.ReadInt64();
 				break;
 			}

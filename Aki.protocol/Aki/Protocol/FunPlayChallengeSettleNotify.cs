@@ -11,15 +11,15 @@ public sealed class FunPlayChallengeSettleNotify : IMessage<FunPlayChallengeSett
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 12;
+	public const int ChallengeIdFieldNumber = 2;
 
 	private int challengeId_;
 
-	public const int IsSuccessFieldNumber = 4;
+	public const int IsSuccessFieldNumber = 15;
 
 	private bool isSuccess_;
 
-	public const int IsActivityOpenFieldNumber = 9;
+	public const int IsActivityOpenFieldNumber = 13;
 
 	private bool isActivityOpen_;
 
@@ -178,20 +178,20 @@ public sealed class FunPlayChallengeSettleNotify : IMessage<FunPlayChallengeSett
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsSuccess)
+		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(IsSuccess);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(ChallengeId);
 		}
 		if (IsActivityOpen)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(IsActivityOpen);
 		}
-		if (ChallengeId != 0)
+		if (IsSuccess)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(ChallengeId);
+			output.WriteRawTag((byte)120);
+			output.WriteBool(IsSuccess);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class FunPlayChallengeSettleNotify : IMessage<FunPlayChallengeSett
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				IsSuccess = input.ReadBool();
+			case 16u:
+				ChallengeId = input.ReadInt32();
 				break;
-			case 72u:
+			case 104u:
 				IsActivityOpen = input.ReadBool();
 				break;
-			case 96u:
-				ChallengeId = input.ReadInt32();
+			case 120u:
+				IsSuccess = input.ReadBool();
 				break;
 			}
 		}

@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -49,11 +47,6 @@ public struct IFixedAngleTurntable : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFixedAngleTurntable GetRootAsIFixedAngleTurntable(ByteBuffer _bb)
 	{
 		return GetRootAsIFixedAngleTurntable(_bb, default);
@@ -85,129 +78,5 @@ public struct IFixedAngleTurntable : IFlatbufferObject
 			return null;
 		}
 		return default(IFixedAngleItem).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IFixedAngleTurntable> CreateIFixedAngleTurntable(FlatBufferBuilder builder, EControllerType Type = EControllerType.FreeAngle, int RotationSpeed = 0, VectorOffset ItemConfigOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddItemConfig(builder, ItemConfigOffset);
-		AddRotationSpeed(builder, RotationSpeed);
-		AddType(builder, Type);
-		return EndIFixedAngleTurntable(builder);
-	}
-
-	public static void StartIFixedAngleTurntable(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EControllerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRotationSpeed(FlatBufferBuilder builder, int rotationSpeed)
-	{
-		builder.AddInt(1, rotationSpeed, 0);
-	}
-
-	public static void AddItemConfig(FlatBufferBuilder builder, VectorOffset itemConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, itemConfigOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateItemConfigVector(FlatBufferBuilder builder, Offset<IFixedAngleItem>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemConfigVectorBlock(FlatBufferBuilder builder, Offset<IFixedAngleItem>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<IFixedAngleItem>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemConfigVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<IFixedAngleItem>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<IFixedAngleItem>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateItemConfigVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<IFixedAngleItem>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartItemConfigVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IFixedAngleTurntable> EndIFixedAngleTurntable(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFixedAngleTurntable>(builder.EndTable());
-	}
-
-	public IFixedAngleTurntableT UnPack()
-	{
-		IFixedAngleTurntableT fixedAngleTurntableT = new IFixedAngleTurntableT();
-		UnPackTo(fixedAngleTurntableT);
-		return fixedAngleTurntableT;
-	}
-
-	public void UnPackTo(IFixedAngleTurntableT _o)
-	{
-		_o.Type = Type;
-		_o.RotationSpeed = RotationSpeed;
-		_o.ItemConfig = new List<IFixedAngleItemT>();
-		for (int i = 0; i < ItemConfigLength; i++)
-		{
-			_o.ItemConfig.Add(ItemConfig(i).HasValue ? ItemConfig(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<IFixedAngleTurntable> Pack(FlatBufferBuilder builder, IFixedAngleTurntableT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset itemConfigOffset = default;
-		if (_o.ItemConfig != null)
-		{
-			Offset<IFixedAngleItem>[] array = new Offset<IFixedAngleItem>[_o.ItemConfig.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = IFixedAngleItem.Pack(builder, _o.ItemConfig[i]);
-			}
-			itemConfigOffset = CreateItemConfigVector(builder, array);
-		}
-		return CreateIFixedAngleTurntable(builder, _o.Type, _o.RotationSpeed, itemConfigOffset);
 	}
 }

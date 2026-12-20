@@ -530,7 +530,7 @@ public class SortEntrance<T> : UiPanelBase
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 		EToggleState val = (EToggleState)(isAscending ? 1 : 0);
-		GetExtendToggle(2).SetToggleStateForce(val, false, false, false);
+		GetExtendToggle(2).SetToggleStateForce(val, ResultData != null, false, false);
 	}
 
 	public int GetUniqueIdByGroupId(EFilterSortGroupId groupId)

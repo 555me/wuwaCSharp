@@ -244,7 +244,7 @@ public class CalabashController : UiControllerBase
 					PhantomBatchPolishRequest val = PhantomBatchPolishRequest.Create();
 					val.StackEntries.AddRange((IEnumerable<PhantomStackConsumeEntry>)calabashController.BuildPhantomStackConsumeEntries(dataList));
 					val.PhantomMainPropItemId = propItemId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17121, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20797, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -270,7 +270,7 @@ public class CalabashController : UiControllerBase
 						}
 						else
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21024);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28353);
 						}
 					}
 					else
@@ -364,7 +364,7 @@ public class CalabashController : UiControllerBase
 					PhantomVicePolishAckRequest val = PhantomVicePolishAckRequest.Create();
 					val.IncrId = incId;
 					val.Ack = ack;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26021, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19970, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -384,7 +384,7 @@ public class CalabashController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22940);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22960);
 					}
 					else
 					{
@@ -461,7 +461,7 @@ public class CalabashController : UiControllerBase
 					PhantomVicePolishRequest val = PhantomVicePolishRequest.Create();
 					val.IncrId = incId;
 					val.LockPropIndex.AddRange((IEnumerable<int>)propLockIndexList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21223, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21516, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -481,7 +481,7 @@ public class CalabashController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25546);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23904);
 					}
 					else
 					{
@@ -701,20 +701,20 @@ public class CalabashController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29927, (Action<IMessage, CallbackStatus>)CalabashMsgNotify);
-		Net.Instance.Register((ENotifyMessageId)20523, (Action<IMessage, CallbackStatus>)CalabashExpAddNotify);
-		Net.Instance.Register((ENotifyMessageId)17081, (Action<IMessage, CallbackStatus>)CalabashDevelopRewardUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)19440, (Action<IMessage, CallbackStatus>)CalabashLevelsRewardNotify);
-		Net.Instance.Register((ENotifyMessageId)28896, (Action<IMessage, CallbackStatus>)PhantomDirectRefiningWeeklyResetNotify);
+		Net.Instance.Register((ENotifyMessageId)26231, (Action<IMessage, CallbackStatus>)CalabashMsgNotify);
+		Net.Instance.Register((ENotifyMessageId)19232, (Action<IMessage, CallbackStatus>)CalabashExpAddNotify);
+		Net.Instance.Register((ENotifyMessageId)19704, (Action<IMessage, CallbackStatus>)CalabashDevelopRewardUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)29235, (Action<IMessage, CallbackStatus>)CalabashLevelsRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)17696, (Action<IMessage, CallbackStatus>)PhantomDirectRefiningWeeklyResetNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29927);
-		Net.Instance.UnRegister((ENotifyMessageId)20523);
-		Net.Instance.UnRegister((ENotifyMessageId)17081);
-		Net.Instance.UnRegister((ENotifyMessageId)19440);
-		Net.Instance.UnRegister((ENotifyMessageId)28896);
+		Net.Instance.UnRegister((ENotifyMessageId)26231);
+		Net.Instance.UnRegister((ENotifyMessageId)19232);
+		Net.Instance.UnRegister((ENotifyMessageId)19704);
+		Net.Instance.UnRegister((ENotifyMessageId)29235);
+		Net.Instance.UnRegister((ENotifyMessageId)17696);
 	}
 
 	private static void CalabashMsgNotify(IMessage? msg, CallbackStatus? _)
@@ -722,7 +722,7 @@ public class CalabashController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		CalabashMsgNotify val = (CalabashMsgNotify)msg;
-		Log.Instance.Info((ELogModule)158, (ELogAuthor)10, "服务端推送吸收器信息", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)161, (ELogAuthor)10, "服务端推送吸收器信息", default(ReadOnlySpan<(string, object)>));
 		if (CalabashModel.Instance.CalabashInstance != null)
 		{
 			int currentExp = CalabashModel.Instance.GetCurrentExp();
@@ -749,7 +749,7 @@ public class CalabashController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		CalabashExpAddNotify val = (CalabashExpAddNotify)msg;
-		Log.Instance.Info((ELogModule)158, (ELogAuthor)10, "服务端推送吸收器经验变化信息", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)161, (ELogAuthor)10, "服务端推送吸收器经验变化信息", default(ReadOnlySpan<(string, object)>));
 		int curLevel = val.CurLevel;
 		int curExp = val.CurExp;
 		int currentExp = CalabashModel.Instance.GetCurrentExp();
@@ -778,7 +778,7 @@ public class CalabashController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		CalabashDevelopRewardUnlockNotify val = (CalabashDevelopRewardUnlockNotify)msg;
-		Log.Instance.Info((ELogModule)158, (ELogAuthor)10, "服务端更新的葫芦经验图谱信息", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)161, (ELogAuthor)10, "服务端更新的葫芦经验图谱信息", default(ReadOnlySpan<(string, object)>));
 		CalabashModel.Instance.SetUnlockCalabashDevelopReward(val.UnlockedDevelopReward);
 		CalabashModel.Instance.UpdateCalabashDevelopRewardData();
 	}
@@ -788,7 +788,7 @@ public class CalabashController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		CalabashLevelsRewardNotify val = (CalabashLevelsRewardNotify)msg;
-		Log.Instance.Info((ELogModule)158, (ELogAuthor)10, "服务端更新的葫芦已获得奖励等级列表数据", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)161, (ELogAuthor)10, "服务端更新的葫芦已获得奖励等级列表数据", default(ReadOnlySpan<(string, object)>));
 		CalabashModel.Instance.SetCalabashLevelsReward(new List<int>((IEnumerable<int>)val.RewardedLevels));
 	}
 
@@ -797,7 +797,7 @@ public class CalabashController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		PhantomDirectRefiningWeeklyResetNotify val = (PhantomDirectRefiningWeeklyResetNotify)msg;
-		Log.Instance.Info((ELogModule)158, (ELogAuthor)5, "服务端更新定向融合次数", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)161, (ELogAuthor)5, "服务端更新定向融合次数", default(ReadOnlySpan<(string, object)>));
 		CalabashModel.Instance.DirectionalFusionTime = val.DirectRefineWeekTimes;
 		if (UiManager.Instance.IsViewOpen(EUiViewName.CalabashRootView) && (UiManager.Instance.GetViewByName(EUiViewName.CalabashRootView) as CalabashRootView).GetIsVisionRecoveryTabViewOpen())
 		{
@@ -812,10 +812,10 @@ public class CalabashController : UiControllerBase
 
 	public void RequestMultiCalabashLevelReward(int[] levels)
 	{
-		Log.Instance.Info((ELogModule)158, (ELogAuthor)10, "请求领取幻象等级奖励", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)161, (ELogAuthor)10, "请求领取幻象等级奖励", default(ReadOnlySpan<(string, object)>));
 		MulCalabashLevelRewardRequest val = MulCalabashLevelRewardRequest.Create();
 		val.Level.AddRange((IEnumerable<int>)levels);
-		Net.Instance.Call((ERequestMessageId)17463, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24758, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -824,7 +824,7 @@ public class CalabashController : UiControllerBase
 			MulCalabashLevelRewardResponse val2 = (MulCalabashLevelRewardResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17527);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25936);
 			}
 		}), 0);
 	}
@@ -846,7 +846,7 @@ public class CalabashController : UiControllerBase
 	{
 		PhantomRefiningRequest val = PhantomRefiningRequest.Create();
 		val.StackEntries.AddRange((IEnumerable<PhantomStackConsumeEntry>)BuildPhantomStackConsumeEntries(dataList));
-		Net.Instance.Call((ERequestMessageId)27747, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18241, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -858,7 +858,7 @@ public class CalabashController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27651);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23831);
 				}
 				else
 				{
@@ -873,7 +873,7 @@ public class CalabashController : UiControllerBase
 		PhantomBatchDirectRefiningRequest val = PhantomBatchDirectRefiningRequest.Create();
 		val.StackEntries.AddRange((IEnumerable<PhantomStackConsumeEntry>)BuildPhantomStackConsumeEntries(dataList));
 		val.TargetFetterGroupId = CalabashModel.Instance.DirectionalFusionTargetFetterGroup;
-		Net.Instance.Call((ERequestMessageId)29456, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21585, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -885,7 +885,7 @@ public class CalabashController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28755);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25536);
 				}
 				else
 				{
@@ -900,7 +900,7 @@ public class CalabashController : UiControllerBase
 	{
 		PhantomBatchRefiningRequest val = PhantomBatchRefiningRequest.Create();
 		val.StackEntries.AddRange((IEnumerable<PhantomStackConsumeEntry>)BuildPhantomStackConsumeEntries(dataList));
-		Net.Instance.Call((ERequestMessageId)27203, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27681, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -912,7 +912,7 @@ public class CalabashController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18643);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25267);
 				}
 				else
 				{
@@ -974,8 +974,8 @@ public class CalabashController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("id", incId);
 		buffer[1] = ("propItemId", propItemId);
-		instance.Info((ELogModule)158, (ELogAuthor)76, "RequestPhantomPolishRequest", (ReadOnlySpan<(string, object)>)buffer);
-		Net.Instance.Call((ERequestMessageId)25622, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		instance.Info((ELogModule)161, (ELogAuthor)76, "RequestPhantomPolishRequest", (ReadOnlySpan<(string, object)>)buffer);
+		Net.Instance.Call((ERequestMessageId)29975, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -995,7 +995,7 @@ public class CalabashController : UiControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25461);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19231);
 					}
 				}
 				else

@@ -13,13 +13,13 @@ public sealed class FormationAttrRequest : IMessage<FormationAttrRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurTimeFieldNumber = 11;
+	public const int CurTimeFieldNumber = 12;
 
 	private long curTime_;
 
-	public const int FormationAttrsFieldNumber = 3;
+	public const int FormationAttrsFieldNumber = 13;
 
-	private static readonly FieldCodec<FormationAttr> _repeated_formationAttrs_codec = FieldCodec.ForMessage<FormationAttr>(26u, FormationAttr.Parser);
+	private static readonly FieldCodec<FormationAttr> _repeated_formationAttrs_codec = FieldCodec.ForMessage<FormationAttr>(106u, FormationAttr.Parser);
 
 	private readonly RepeatedField<FormationAttr> formationAttrs_ = new RepeatedField<FormationAttr>();
 
@@ -142,12 +142,12 @@ public sealed class FormationAttrRequest : IMessage<FormationAttrRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		formationAttrs_.WriteTo(ref output, _repeated_formationAttrs_codec);
 		if (CurTime != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(CurTime);
 		}
+		formationAttrs_.WriteTo(ref output, _repeated_formationAttrs_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class FormationAttrRequest : IMessage<FormationAttrRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				formationAttrs_.AddEntriesFrom(ref input, _repeated_formationAttrs_codec);
-				break;
-			case 88u:
+			case 96u:
 				CurTime = input.ReadInt64();
+				break;
+			case 106u:
+				formationAttrs_.AddEntriesFrom(ref input, _repeated_formationAttrs_codec);
 				break;
 			}
 		}

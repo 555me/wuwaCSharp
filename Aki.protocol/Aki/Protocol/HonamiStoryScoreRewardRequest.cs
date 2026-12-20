@@ -13,13 +13,13 @@ public sealed class HonamiStoryScoreRewardRequest : IMessage<HonamiStoryScoreRew
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ScoreRewardIdFieldNumber = 7;
+	public const int ScoreRewardIdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_scoreRewardId_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_scoreRewardId_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> scoreRewardId_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class HonamiStoryScoreRewardRequest : IMessage<HonamiStoryScoreRew
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		scoreRewardId_.WriteTo(ref output, _repeated_scoreRewardId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
 		}
+		scoreRewardId_.WriteTo(ref output, _repeated_scoreRewardId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class HonamiStoryScoreRewardRequest : IMessage<HonamiStoryScoreRew
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-			case 58u:
-				scoreRewardId_.AddEntriesFrom(ref input, _repeated_scoreRewardId_codec);
-				break;
-			case 88u:
+			case 64u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 80u:
+			case 82u:
+				scoreRewardId_.AddEntriesFrom(ref input, _repeated_scoreRewardId_codec);
 				break;
 			}
 		}

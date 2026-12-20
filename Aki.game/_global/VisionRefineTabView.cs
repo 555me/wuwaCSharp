@@ -1618,7 +1618,7 @@ public class VisionRefineTabView : UiTabViewBase
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("uid", extraParamsExactly.UniqueId.Value);
-				instance.Error((ELogModule)158, (ELogAuthor)65, "当前声骸没有对应背包数据", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)161, (ELogAuthor)65, "当前声骸没有对应背包数据", new ReadOnlySpan<(string, object)>(in reference));
 				return;
 			}
 			ChoosePanel?.SetSelectionDummy(phantomItemData);
@@ -2246,7 +2246,7 @@ public class VisionRefineTabView : UiTabViewBase
 			}
 			return;
 		}
-		Log.Instance.Error((ELogModule)158, (ELogAuthor)88, "检查数据重构的材料消耗配置，目前只展示一个材料消耗", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)161, (ELogAuthor)88, "检查数据重构的材料消耗配置，目前只展示一个材料消耗", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void OnSequenceTabStart(string sequenceName)

@@ -64,18 +64,18 @@ public class TimeOfDayController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25540, (Action<IMessage, CallbackStatus>)OnSceneDateNotify);
-		Net.Instance.Register((ENotifyMessageId)28973, (Action<IMessage, CallbackStatus>)SyncSceneTimeNotify);
-		Net.Instance.Register((ENotifyMessageId)16370, (Action<IMessage, CallbackStatus>)OnServerTimeLock);
-		Net.Instance.Register((ENotifyMessageId)19363, (Action<IMessage, CallbackStatus>)OnTimeResetNotify);
+		Net.Instance.Register((ENotifyMessageId)21474, (Action<IMessage, CallbackStatus>)OnSceneDateNotify);
+		Net.Instance.Register((ENotifyMessageId)28956, (Action<IMessage, CallbackStatus>)SyncSceneTimeNotify);
+		Net.Instance.Register((ENotifyMessageId)23356, (Action<IMessage, CallbackStatus>)OnServerTimeLock);
+		Net.Instance.Register((ENotifyMessageId)19678, (Action<IMessage, CallbackStatus>)OnTimeResetNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25540);
-		Net.Instance.UnRegister((ENotifyMessageId)28973);
-		Net.Instance.UnRegister((ENotifyMessageId)16370);
-		Net.Instance.UnRegister((ENotifyMessageId)19363);
+		Net.Instance.UnRegister((ENotifyMessageId)21474);
+		Net.Instance.UnRegister((ENotifyMessageId)28956);
+		Net.Instance.UnRegister((ENotifyMessageId)23356);
+		Net.Instance.UnRegister((ENotifyMessageId)19678);
 	}
 
 	protected override void OnTick(float delta)
@@ -139,17 +139,17 @@ public class TimeOfDayController : UiControllerBase
 		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
 		if (Global.BaseCharacter == null)
 		{
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)28, "时间找不到角色", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)28, "时间找不到角色", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (GameModeController.Instance.IsInInstance() && !RecallQuestModel.Instance.IsInRecallInstance())
 		{
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)28, "时间在副本", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)28, "时间在副本", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (GameModeModel.Instance.IsMulti)
 		{
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)28, "时间在联机", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)28, "时间在联机", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		foreach (FGameplayTag banGameplayTag in TimeOfDayConfig.Instance.GetBanGameplayTags())
@@ -160,14 +160,14 @@ public class TimeOfDayController : UiControllerBase
 				Entity entity = ((EntityComponent)characterActorComponent).Entity;
 				if (((entity == null) ? ((bool?)null) : entity.GetComponent<BaseTagComponent>()?.HasTag(GameplayTagExtensions.TagId(banGameplayTag))) == true)
 				{
-					Log.Instance.Info((ELogModule)92, (ELogAuthor)28, "时间在BanTag", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)94, (ELogAuthor)28, "时间在BanTag", default(ReadOnlySpan<(string, object)>));
 					return false;
 				}
 			}
 		}
 		if (TimeOfDayModel.Instance.TimeRunLockState)
 		{
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)27, "时间被锁定", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)27, "时间被锁定", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;
@@ -292,7 +292,7 @@ public class TimeOfDayController : UiControllerBase
 	{
 		if (!WeatherModel.Instance.CanSwitchWeather())
 		{
-			Log.Instance.Info((ELogModule)162, (ELogAuthor)91, "天气切换中途禁止切换时间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)165, (ELogAuthor)91, "天气切换中途禁止切换时间", default(ReadOnlySpan<(string, object)>));
 			ConfirmBoxController.Instance.ShowConfirmBoxNew(new ConfirmBoxDataNew(EConfirmBoxConfigId.WeatherCentralCooldownTips));
 			return false;
 		}
@@ -350,7 +350,7 @@ public class TimeOfDayController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("second", setTime);
 		buffer[1] = ("showUi", showUi);
-		instance.Info((ELogModule)92, (ELogAuthor)27, "服务器同步Tod时间", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)94, (ELogAuthor)27, "服务器同步Tod时间", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void AdjustTime(double second, SceneDateUpdateReason reason, uint addDay = 0u, bool needEmitTs = true)
@@ -381,7 +381,7 @@ public class TimeOfDayController : UiControllerBase
 		val.Minute = minute;
 		val.Reason = reason;
 		val.AddDays = addDay;
-		Net.Instance.Call((ERequestMessageId)25350, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20587, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -392,7 +392,7 @@ public class TimeOfDayController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24289);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15423);
 				}
 				else
 				{
@@ -440,13 +440,13 @@ public class TimeOfDayController : UiControllerBase
 		{
 			TimeOfDayModel.Instance.TimeRunLockStateServer = true;
 			TimeOfDayModel.Instance.TimeRunLockStateServer = true;
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)27, "[TimeRunLockState] 服务器通知锁定时间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)27, "[TimeRunLockState] 服务器通知锁定时间", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
 			TimeOfDayModel.Instance.TimeRunLockStateServer = false;
 			TimeOfDayModel.Instance.TimeRunLockStateServer = false;
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)27, "[TimeRunLockState] 服务器通知解锁时间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)27, "[TimeRunLockState] 服务器通知解锁时间", default(ReadOnlySpan<(string, object)>));
 		}
 		double num = MathUtils.Instance.LongToNumber(val.Hour);
 		double num2 = MathUtils.Instance.LongToNumber(val.Minute);
@@ -464,12 +464,12 @@ public class TimeOfDayController : UiControllerBase
 		TimeResetNotify val = (TimeResetNotify)msg;
 		if (val.ResetId == 1)
 		{
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)38, "[TimeResetNotify] 收到服务器4点跨天通知,触发跨天事件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)38, "[TimeResetNotify] 收到服务器4点跨天通知,触发跨天事件", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Emit(EEventName.CrossDay);
 		}
 		else if (val.ResetId == 4)
 		{
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)38, "[TimeResetNotify] 收到服务器0点跨天通知,触发跨天事件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)38, "[TimeResetNotify] 收到服务器0点跨天通知,触发跨天事件", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Emit(EEventName.CrossDayZone);
 		}
 	}
@@ -516,7 +516,7 @@ public class TimeOfDayController : UiControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)92, (ELogAuthor)28, "TsRequestSetTimeScale转换失败", new ReadOnlySpan<(string, object)>(("scale", (object)scale)));
+			Log.Instance.Error((ELogModule)94, (ELogAuthor)28, "TsRequestSetTimeScale转换失败", new ReadOnlySpan<(string, object)>(("scale", (object)scale)));
 		}
 	}
 

@@ -13,25 +13,25 @@ public sealed class PhantomBatchPolishResponse : IMessage<PhantomBatchPolishResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int UpdateInfosFieldNumber = 15;
+	public const int UpdateInfosFieldNumber = 11;
 
-	private static readonly FieldCodec<PhantomItem> _repeated_updateInfos_codec = FieldCodec.ForMessage<PhantomItem>(122u, PhantomItem.Parser);
+	private static readonly FieldCodec<PhantomItem> _repeated_updateInfos_codec = FieldCodec.ForMessage<PhantomItem>(90u, PhantomItem.Parser);
 
 	private readonly RepeatedField<PhantomItem> updateInfos_ = new RepeatedField<PhantomItem>();
 
-	public const int StackSplitInfosFieldNumber = 3;
+	public const int StackSplitInfosFieldNumber = 7;
 
-	private static readonly FieldCodec<PhantomStackSplitInfo> _repeated_stackSplitInfos_codec = FieldCodec.ForMessage<PhantomStackSplitInfo>(26u, PhantomStackSplitInfo.Parser);
+	private static readonly FieldCodec<PhantomStackSplitInfo> _repeated_stackSplitInfos_codec = FieldCodec.ForMessage<PhantomStackSplitInfo>(58u, PhantomStackSplitInfo.Parser);
 
 	private readonly RepeatedField<PhantomStackSplitInfo> stackSplitInfos_ = new RepeatedField<PhantomStackSplitInfo>();
 
-	public const int StackMergeInfosFieldNumber = 14;
+	public const int StackMergeInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<PhantomStackMergeInfo> _repeated_stackMergeInfos_codec = FieldCodec.ForMessage<PhantomStackMergeInfo>(114u, PhantomStackMergeInfo.Parser);
+	private static readonly FieldCodec<PhantomStackMergeInfo> _repeated_stackMergeInfos_codec = FieldCodec.ForMessage<PhantomStackMergeInfo>(74u, PhantomStackMergeInfo.Parser);
 
 	private readonly RepeatedField<PhantomStackMergeInfo> stackMergeInfos_ = new RepeatedField<PhantomStackMergeInfo>();
 
@@ -174,12 +174,12 @@ public sealed class PhantomBatchPolishResponse : IMessage<PhantomBatchPolishResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		stackSplitInfos_.WriteTo(ref output, _repeated_stackSplitInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
+		stackSplitInfos_.WriteTo(ref output, _repeated_stackSplitInfos_codec);
 		stackMergeInfos_.WriteTo(ref output, _repeated_stackMergeInfos_codec);
 		updateInfos_.WriteTo(ref output, _repeated_updateInfos_codec);
 		if (_unknownFields != null)
@@ -243,16 +243,16 @@ public sealed class PhantomBatchPolishResponse : IMessage<PhantomBatchPolishResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				stackSplitInfos_.AddEntriesFrom(ref input, _repeated_stackSplitInfos_codec);
-				break;
-			case 48u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 114u:
+			case 58u:
+				stackSplitInfos_.AddEntriesFrom(ref input, _repeated_stackSplitInfos_codec);
+				break;
+			case 74u:
 				stackMergeInfos_.AddEntriesFrom(ref input, _repeated_stackMergeInfos_codec);
 				break;
-			case 122u:
+			case 90u:
 				updateInfos_.AddEntriesFrom(ref input, _repeated_updateInfos_codec);
 				break;
 			}

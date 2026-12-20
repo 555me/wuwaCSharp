@@ -6,5 +6,10 @@ internal enum _003CWheelTowerBuffSelectView_003EFC72097D563EEC4E3D665904BEBF007F
 	Num,
 	BtnConfirm,
 	ItemEndlessPanel,
-	ItemNormalPanel
+	ItemNormalPanel,
+	TabMenuPanel,
+	TogTabItem,
+	BuffCardPanel,
+	RoleAssistancePanel,
+	PnlAactivedB
 }

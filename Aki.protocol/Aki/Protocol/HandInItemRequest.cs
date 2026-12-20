@@ -13,21 +13,21 @@ public sealed class HandInItemRequest : IMessage<HandInItemRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 8;
+	public const int TreeOwnerIdFieldNumber = 9;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 15;
+	public const int TreeIncIdFieldNumber = 5;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 13;
+	public const int NodeIdFieldNumber = 1;
 
 	private int nodeId_;
 
-	public const int HandInItemFieldNumber = 2;
+	public const int HandInItemFieldNumber = 12;
 
-	private static readonly FieldCodec<PbHandInItem> _repeated_handInItem_codec = FieldCodec.ForMessage<PbHandInItem>(18u, PbHandInItem.Parser);
+	private static readonly FieldCodec<PbHandInItem> _repeated_handInItem_codec = FieldCodec.ForMessage<PbHandInItem>(98u, PbHandInItem.Parser);
 
 	private readonly RepeatedField<PbHandInItem> handInItem_ = new RepeatedField<PbHandInItem>();
 
@@ -196,22 +196,22 @@ public sealed class HandInItemRequest : IMessage<HandInItemRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		handInItem_.WriteTo(ref output, _repeated_handInItem_codec);
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(TreeOwnerId);
-		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(NodeId);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TreeIncId);
 		}
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(TreeOwnerId);
+		}
+		handInItem_.WriteTo(ref output, _repeated_handInItem_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class HandInItemRequest : IMessage<HandInItemRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				handInItem_.AddEntriesFrom(ref input, _repeated_handInItem_codec);
-				break;
-			case 64u:
-				TreeOwnerId = input.ReadInt32();
-				break;
-			case 104u:
+			case 8u:
 				NodeId = input.ReadInt32();
 				break;
-			case 120u:
+			case 40u:
 				TreeIncId = input.ReadInt64();
+				break;
+			case 72u:
+				TreeOwnerId = input.ReadInt32();
+				break;
+			case 98u:
+				handInItem_.AddEntriesFrom(ref input, _repeated_handInItem_codec);
 				break;
 			}
 		}

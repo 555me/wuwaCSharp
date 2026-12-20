@@ -367,7 +367,7 @@ public class MultiReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 	private void OnClickQuitBtn()
 	{
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		if (SceneTeamModel.Instance.IsAllDid())
+		if (SceneTeamModel.Instance.IsAllNormalRoleDid())
 		{
 			UniTaskExtensions.Forget<bool>(InstanceDungeonEntranceController.Instance.LeaveInstanceDungeon());
 			return;
@@ -384,7 +384,7 @@ public class MultiReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private void OnClickAgainBtn()
 	{
-		if (!SceneTeamModel.Instance.IsAllDid())
+		if (!SceneTeamModel.Instance.IsAllNormalRoleDid())
 		{
 			ScrollingTipsController.Instance.ShowTipsById("NeedAllDeadToChallengeAgain");
 			return;

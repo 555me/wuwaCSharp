@@ -34,11 +34,6 @@ public struct IFocusOnCustomMapMark : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFocusOnCustomMapMark GetRootAsIFocusOnCustomMapMark(ByteBuffer _bb)
 	{
 		return GetRootAsIFocusOnCustomMapMark(_bb, default);
@@ -60,60 +55,5 @@ public struct IFocusOnCustomMapMark : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFocusOnCustomMapMark> CreateIFocusOnCustomMapMark(FlatBufferBuilder builder, EMapMarkType Type = EMapMarkType.Custom, int MarkId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMarkId(builder, MarkId);
-		AddType(builder, Type);
-		return EndIFocusOnCustomMapMark(builder);
-	}
-
-	public static void StartIFocusOnCustomMapMark(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMapMarkType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMarkId(FlatBufferBuilder builder, int markId)
-	{
-		builder.AddInt(1, markId, 0);
-	}
-
-	public static Offset<IFocusOnCustomMapMark> EndIFocusOnCustomMapMark(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFocusOnCustomMapMark>(builder.EndTable());
-	}
-
-	public IFocusOnCustomMapMarkT UnPack()
-	{
-		IFocusOnCustomMapMarkT focusOnCustomMapMarkT = new IFocusOnCustomMapMarkT();
-		UnPackTo(focusOnCustomMapMarkT);
-		return focusOnCustomMapMarkT;
-	}
-
-	public void UnPackTo(IFocusOnCustomMapMarkT _o)
-	{
-		_o.Type = Type;
-		_o.MarkId = MarkId;
-	}
-
-	public static Offset<IFocusOnCustomMapMark> Pack(FlatBufferBuilder builder, IFocusOnCustomMapMarkT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFocusOnCustomMapMark(builder, _o.Type, _o.MarkId);
 	}
 }

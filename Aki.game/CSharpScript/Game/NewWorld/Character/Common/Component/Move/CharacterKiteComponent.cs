@@ -372,7 +372,7 @@ public class CharacterKiteComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("KiteConfig", KiteConfigData != null);
-		instance.Info((ELogModule)83, (ELogAuthor)6, "[CharacterKiteComponent.EnterKite]", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)6, "[CharacterKiteComponent.EnterKite]", (ReadOnlySpan<(string, object)>)buffer);
 		LastTargetEndCount = target.SplineMoveEndCount;
 		LastTargetMoveBrokenCount = target.SplineMoveBrokenCount;
 		MoveComp?.ActorComp?.Actor.KuroSetMovementMode(new SetMovementModeInfo
@@ -449,7 +449,7 @@ public class CharacterKiteComponent : EntityComponent
 		buffer[2] = ("HookCreatureDataId", num2);
 		buffer[3] = ("CueHandle", KiteHookCueHandle);
 		instance.Info((ELogModule)29, (ELogAuthor)43, "[CharacterKiteComponent.EnterKiteOnlyMonster]", (ReadOnlySpan<(string, object)>)buffer);
-		Net.Instance.Call((ERequestMessageId)16301, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19896, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -504,14 +504,14 @@ public class CharacterKiteComponent : EntityComponent
 			buffer[3] = ("CueHandle", KiteHookCueHandle);
 			instance.Info((ELogModule)29, (ELogAuthor)43, "[CharacterKiteComponent.ExitKiteOnlyMonster]", (ReadOnlySpan<(string, object)>)buffer);
 			RemoveKiteCue();
-			Net.Instance.Call((ERequestMessageId)15425, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)17775, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 			{
 			}), 0);
 			if (target.WillBeDestroyedAfterHook)
 			{
 				HookLockPointFinishRequest val2 = HookLockPointFinishRequest.Create();
 				val2.EntityId = creatureDataId;
-				Net.Instance.Call((ERequestMessageId)15520, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+				Net.Instance.Call((ERequestMessageId)21258, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 				{
 				}), 0);
 			}

@@ -52,7 +52,7 @@ public class ExploreProgressController : UiControllerBase
 					instance.InitializeCurrentCountryIdAndAreaId();
 					ExploreProgressRequest val = ExploreProgressRequest.Create();
 					val.AreaIds.AddRange((IEnumerable<int>)instance.GetAllAreaIdList());
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19630, (IMessage)(object)val, timeoutMs).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17916, (IMessage)(object)val, timeoutMs).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -145,7 +145,7 @@ public class ExploreProgressController : UiControllerBase
 					ExploreEntityTraceRequest val = ExploreEntityTraceRequest.Create();
 					val.ExploratoryDegree = exploratoryDegree;
 					val.AreaId = areaId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20228, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16925, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -165,7 +165,7 @@ public class ExploreProgressController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29477);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28393);
 					}
 					else if (val3.EntityIds.Count == 0)
 					{
@@ -244,7 +244,7 @@ public class ExploreProgressController : UiControllerBase
 				if (num != 0)
 				{
 					QueryOnlinePlayersAreaRequest val = QueryOnlinePlayersAreaRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15827, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25251, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -327,7 +327,7 @@ public class ExploreProgressController : UiControllerBase
 				{
 					ExploreProgressRewardRequest val = ExploreProgressRewardRequest.Create();
 					val.RewardIds.AddRange((IEnumerable<int>)rewardIds);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29451, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25210, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -380,12 +380,12 @@ public class ExploreProgressController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25441, (Action<IMessage, CallbackStatus>)HandleExploreProgressRewardIdsNotify);
+		Net.Instance.Register((ENotifyMessageId)25938, (Action<IMessage, CallbackStatus>)HandleExploreProgressRewardIdsNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25441);
+		Net.Instance.UnRegister((ENotifyMessageId)25938);
 	}
 
 	protected override void OnAddEvents()

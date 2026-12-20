@@ -9,21 +9,21 @@ public abstract class UnitTestBase
 
 	protected void Debug(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Debug((ELogModule)84, (ELogAuthor)3, "[测试用例] [" + Name + "] " + message, pairs);
+		Log.Instance.Debug((ELogModule)86, (ELogAuthor)3, "[测试用例] [" + Name + "] " + message, pairs);
 	}
 
 	protected void Info(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)3, "[测试用例] [" + Name + "] " + message, pairs);
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)3, "[测试用例] [" + Name + "] " + message, pairs);
 	}
 
 	protected void Warn(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Warn((ELogModule)84, (ELogAuthor)3, "[测试用例] [" + Name + "] " + message, pairs);
+		Log.Instance.Warn((ELogModule)86, (ELogAuthor)3, "[测试用例] [" + Name + "] " + message, pairs);
 	}
 
 	protected void Error(string message, params ReadOnlySpan<(string, object?)> pairs)
 	{
-		Log.Instance.Error((ELogModule)84, (ELogAuthor)3, "[测试用例] [" + Name + "] " + message, pairs);
+		Log.Instance.Error((ELogModule)86, (ELogAuthor)3, "[测试用例] [" + Name + "] " + message, pairs);
 	}
 }

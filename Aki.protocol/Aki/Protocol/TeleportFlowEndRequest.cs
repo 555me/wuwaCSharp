@@ -11,7 +11,7 @@ public sealed class TeleportFlowEndRequest : IMessage<TeleportFlowEndRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowNameFieldNumber = 12;
+	public const int FlowNameFieldNumber = 9;
 
 	private string flowName_ = "";
 
@@ -126,7 +126,7 @@ public sealed class TeleportFlowEndRequest : IMessage<TeleportFlowEndRequest>, I
 	{
 		if (FlowName.Length != 0)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)74);
 			output.WriteString(FlowName);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TeleportFlowEndRequest : IMessage<TeleportFlowEndRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

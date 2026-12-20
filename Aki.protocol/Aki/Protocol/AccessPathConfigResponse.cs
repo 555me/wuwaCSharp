@@ -13,9 +13,9 @@ public sealed class AccessPathConfigResponse : IMessage<AccessPathConfigResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigsFieldNumber = 4;
+	public const int ConfigsFieldNumber = 10;
 
-	private static readonly FieldCodec<AccessPathConfig> _repeated_configs_codec = FieldCodec.ForMessage<AccessPathConfig>(34u, AccessPathConfig.Parser);
+	private static readonly FieldCodec<AccessPathConfig> _repeated_configs_codec = FieldCodec.ForMessage<AccessPathConfig>(82u, AccessPathConfig.Parser);
 
 	private readonly RepeatedField<AccessPathConfig> configs_ = new RepeatedField<AccessPathConfig>();
 
@@ -160,7 +160,7 @@ public sealed class AccessPathConfigResponse : IMessage<AccessPathConfigResponse
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

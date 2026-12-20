@@ -26,7 +26,7 @@ public class ScoreUpdateManager
 	{
 		if (addScore < 1)
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)6, "AddScore is less than 1", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)6, "AddScore is less than 1", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (ObjectScores.TryGetValue(obj, out var value))
@@ -79,7 +79,7 @@ public class ScoreUpdateManager
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ScoreObject", item.GetType().Name);
 					buffer[1] = ("error", ex.Message);
-					instance.ErrorWithStack((ELogModule)95, (ELogAuthor)6, "ScoreUpdate执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+					instance.ErrorWithStack((ELogModule)97, (ELogAuthor)6, "ScoreUpdate执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 				}
 				ObjectScores[item] = 0;
 				hashSet.Remove(item);

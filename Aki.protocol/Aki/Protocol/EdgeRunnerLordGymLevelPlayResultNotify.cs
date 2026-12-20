@@ -17,15 +17,15 @@ public sealed class EdgeRunnerLordGymLevelPlayResultNotify : IMessage<EdgeRunner
 
 	private bool isSuccess_;
 
-	public const int IsNewRecordFieldNumber = 13;
+	public const int IsNewRecordFieldNumber = 6;
 
 	private bool isNewRecord_;
 
-	public const int LordGymPassRecordFieldNumber = 3;
+	public const int LordGymPassRecordFieldNumber = 10;
 
 	private EdgeRunnerLordGymPassRecord lordGymPassRecord_;
 
-	public const int FailLoadGymIdFieldNumber = 14;
+	public const int FailLoadGymIdFieldNumber = 9;
 
 	private int failLoadGymId_;
 
@@ -35,11 +35,11 @@ public sealed class EdgeRunnerLordGymLevelPlayResultNotify : IMessage<EdgeRunner
 
 	private readonly RepeatedField<ItemData> itemDatas_ = new RepeatedField<ItemData>();
 
-	public const int IsPkgFullFieldNumber = 4;
+	public const int IsPkgFullFieldNumber = 7;
 
 	private bool isPkgFull_;
 
-	public const int PassTimeFieldNumber = 8;
+	public const int PassTimeFieldNumber = 5;
 
 	private int passTime_;
 
@@ -278,35 +278,35 @@ public sealed class EdgeRunnerLordGymLevelPlayResultNotify : IMessage<EdgeRunner
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		itemDatas_.WriteTo(ref output, _repeated_itemDatas_codec);
-		if (lordGymPassRecord_ != null)
+		if (PassTime != 0)
 		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)LordGymPassRecord);
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(PassTime);
+		}
+		if (IsNewRecord)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteBool(IsNewRecord);
 		}
 		if (IsPkgFull)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(IsPkgFull);
 		}
-		if (PassTime != 0)
+		if (FailLoadGymId != 0)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(PassTime);
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(FailLoadGymId);
+		}
+		if (lordGymPassRecord_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)LordGymPassRecord);
 		}
 		if (IsSuccess)
 		{
 			output.WriteRawTag((byte)96);
 			output.WriteBool(IsSuccess);
-		}
-		if (IsNewRecord)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteBool(IsNewRecord);
-		}
-		if (FailLoadGymId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(FailLoadGymId);
 		}
 		if (_unknownFields != null)
 		{
@@ -413,27 +413,27 @@ public sealed class EdgeRunnerLordGymLevelPlayResultNotify : IMessage<EdgeRunner
 			case 18u:
 				itemDatas_.AddEntriesFrom(ref input, _repeated_itemDatas_codec);
 				break;
-			case 26u:
+			case 40u:
+				PassTime = input.ReadInt32();
+				break;
+			case 48u:
+				IsNewRecord = input.ReadBool();
+				break;
+			case 56u:
+				IsPkgFull = input.ReadBool();
+				break;
+			case 72u:
+				FailLoadGymId = input.ReadInt32();
+				break;
+			case 82u:
 				if (lordGymPassRecord_ == null)
 				{
 					LordGymPassRecord = new EdgeRunnerLordGymPassRecord();
 				}
 				input.ReadMessage((IMessage)(object)LordGymPassRecord);
 				break;
-			case 32u:
-				IsPkgFull = input.ReadBool();
-				break;
-			case 64u:
-				PassTime = input.ReadInt32();
-				break;
 			case 96u:
 				IsSuccess = input.ReadBool();
-				break;
-			case 104u:
-				IsNewRecord = input.ReadBool();
-				break;
-			case 112u:
-				FailLoadGymId = input.ReadInt32();
 				break;
 			}
 		}

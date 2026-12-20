@@ -11,11 +11,11 @@ public sealed class ForgeFormulaUnlockResponse : IMessage<ForgeFormulaUnlockResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 4;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
-	public const int IdFieldNumber = 12;
+	public const int IdFieldNumber = 1;
 
 	private int id_;
 
@@ -151,15 +151,15 @@ public sealed class ForgeFormulaUnlockResponse : IMessage<ForgeFormulaUnlockResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)Code);
-		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Id);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ForgeFormulaUnlockResponse : IMessage<ForgeFormulaUnlockResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
+			case 8u:
 				Id = input.ReadInt32();
+				break;
+			case 120u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

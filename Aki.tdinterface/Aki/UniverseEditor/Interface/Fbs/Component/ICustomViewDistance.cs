@@ -34,11 +34,6 @@ public struct ICustomViewDistance : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICustomViewDistance GetRootAsICustomViewDistance(ByteBuffer _bb)
 	{
 		return GetRootAsICustomViewDistance(_bb, default);
@@ -60,60 +55,5 @@ public struct ICustomViewDistance : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICustomViewDistance> CreateICustomViewDistance(FlatBufferBuilder builder, EViewDistanceType Type = EViewDistanceType.Low, int Distance = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddDistance(builder, Distance);
-		AddType(builder, Type);
-		return EndICustomViewDistance(builder);
-	}
-
-	public static void StartICustomViewDistance(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EViewDistanceType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDistance(FlatBufferBuilder builder, int distance)
-	{
-		builder.AddInt(1, distance, 0);
-	}
-
-	public static Offset<ICustomViewDistance> EndICustomViewDistance(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICustomViewDistance>(builder.EndTable());
-	}
-
-	public ICustomViewDistanceT UnPack()
-	{
-		ICustomViewDistanceT customViewDistanceT = new ICustomViewDistanceT();
-		UnPackTo(customViewDistanceT);
-		return customViewDistanceT;
-	}
-
-	public void UnPackTo(ICustomViewDistanceT _o)
-	{
-		_o.Type = Type;
-		_o.Distance = Distance;
-	}
-
-	public static Offset<ICustomViewDistance> Pack(FlatBufferBuilder builder, ICustomViewDistanceT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICustomViewDistance(builder, _o.Type, _o.Distance);
 	}
 }

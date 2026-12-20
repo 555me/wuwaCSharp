@@ -26,7 +26,7 @@ public class FlagChallengeConfig : ConfigBase
 		Nullable config = ConfigFlagChallengeActivityByActivityId.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "活动配置为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)id)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "活动配置为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)id)));
 		}
 		return config;
 	}
@@ -36,7 +36,7 @@ public class FlagChallengeConfig : ConfigBase
 		Nullable config = ConfigFlagChallengeTaskById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "任务配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "任务配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -46,7 +46,7 @@ public class FlagChallengeConfig : ConfigBase
 		Nullable config = ConfigFlagChallengeLevelById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "关卡配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "关卡配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -56,7 +56,7 @@ public class FlagChallengeConfig : ConfigBase
 		Nullable config = ConfigFlagStrongholdById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "据点配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "据点配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -66,7 +66,7 @@ public class FlagChallengeConfig : ConfigBase
 		Nullable config = ConfigFlagChallengeRoleBuffById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "角色Buff配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "角色Buff配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -76,7 +76,7 @@ public class FlagChallengeConfig : ConfigBase
 		IReadOnlyList<FlagChallengeRoleBuff> configList = ConfigFlagChallengeRoleBuffByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "活动角色Buff配置为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "活动角色Buff配置为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
 		}
 		return configList;
 	}
@@ -86,7 +86,7 @@ public class FlagChallengeConfig : ConfigBase
 		Nullable config = ConfigFlagChallengeRoleLevelById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "角色等级配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "角色等级配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -100,7 +100,7 @@ public class FlagChallengeConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ActivityId", activityId);
 			buffer[1] = ("Level", level);
-			instance.Error((ELogModule)330, (ELogAuthor)98, "角色等级配置为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)333, (ELogAuthor)98, "角色等级配置为空", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return config;
 	}
@@ -110,7 +110,7 @@ public class FlagChallengeConfig : ConfigBase
 		IReadOnlyList<FlagChallengeRoleLevel> configList = ConfigFlagChallengeRoleLevelByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "角色等级配置为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "角色等级配置为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
 		}
 		return configList;
 	}
@@ -120,7 +120,7 @@ public class FlagChallengeConfig : ConfigBase
 		IReadOnlyList<FlagChallengeLevelDiffShow> configList = ConfigFlagChallengeLevelDiffShowAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "插旗等级差表现配置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "插旗等级差表现配置为空", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -130,7 +130,7 @@ public class FlagChallengeConfig : ConfigBase
 		Nullable config = ConfigFlagChallengeAreaById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "插旗区域配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "插旗区域配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -140,7 +140,7 @@ public class FlagChallengeConfig : ConfigBase
 		IReadOnlyList<FlagChallengeArea> configList = ConfigFlagChallengeAreaAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "插旗区域配置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "插旗区域配置为空", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -150,7 +150,7 @@ public class FlagChallengeConfig : ConfigBase
 		IReadOnlyList<FlagChallengeArea> configList = ConfigFlagChallengeAreaByLevelId.GetConfigList(levelId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "插旗区域配置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "插旗区域配置为空", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -160,7 +160,7 @@ public class FlagChallengeConfig : ConfigBase
 		Nullable config = ConfigFlagChallengeMonLevelById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "插旗局内怪物等级配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "插旗局内怪物等级配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}
@@ -170,7 +170,7 @@ public class FlagChallengeConfig : ConfigBase
 		IReadOnlyList<FlagChallengeRoleGrowth> configList = ConfigFlagChallengeRoleGrowthByActivityId.GetConfigList(activityId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "插旗局内角色成长配置为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "插旗局内角色成长配置为空", new ReadOnlySpan<(string, object)>(("ActivityId", (object)activityId)));
 		}
 		return configList;
 	}
@@ -240,7 +240,7 @@ public class FlagChallengeConfig : ConfigBase
 		IReadOnlyList<int> intArrayConfig = ConfigCommonParamById.GetIntArrayConfig("FlagChallengeRoleAttrAddIdList");
 		if (intArrayConfig == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "属性加成id列表为空 - FlagChallengeRoleAttrAddIdList", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "属性加成id列表为空 - FlagChallengeRoleAttrAddIdList", default(ReadOnlySpan<(string, object)>));
 			return new List<int>();
 		}
 		return intArrayConfig;
@@ -261,7 +261,7 @@ public class FlagChallengeConfig : ConfigBase
 		string stringConfig = ConfigCommonParamById.GetStringConfig("FlagChallengeLevelButtonIcon");
 		if (stringConfig == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "主界面关卡按钮图标路径配置为空 - FlagChallengeLevelButtonIcon", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "主界面关卡按钮图标路径配置为空 - FlagChallengeLevelButtonIcon", default(ReadOnlySpan<(string, object)>));
 			return "";
 		}
 		return stringConfig;
@@ -272,7 +272,7 @@ public class FlagChallengeConfig : ConfigBase
 		string stringConfig = ConfigCommonParamById.GetStringConfig("FlagChallengeBuffButtonIcon");
 		if (stringConfig == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "主界面增益按钮图标路径配置为空 - FlagChallengeBuffButtonIcon", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "主界面增益按钮图标路径配置为空 - FlagChallengeBuffButtonIcon", default(ReadOnlySpan<(string, object)>));
 			return "";
 		}
 		return stringConfig;
@@ -283,7 +283,7 @@ public class FlagChallengeConfig : ConfigBase
 		string stringConfig = ConfigCommonParamById.GetStringConfig("FlagChallengePauseButtonIcon");
 		if (stringConfig == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "主界面暂停按钮图标路径配置为空 - FlagChallengePauseButtonIcon", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "主界面暂停按钮图标路径配置为空 - FlagChallengePauseButtonIcon", default(ReadOnlySpan<(string, object)>));
 			return "";
 		}
 		return stringConfig;
@@ -294,7 +294,7 @@ public class FlagChallengeConfig : ConfigBase
 		string stringConfig = ConfigCommonParamById.GetStringConfig("FlagChallengeMainViewVideoPath");
 		if (stringConfig == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "主界面视频路径配置为空 - FlagChallengeMainViewVideoPath", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "主界面视频路径配置为空 - FlagChallengeMainViewVideoPath", default(ReadOnlySpan<(string, object)>));
 			return "";
 		}
 		return stringConfig;
@@ -304,7 +304,7 @@ public class FlagChallengeConfig : ConfigBase
 	{
 		if (!FlagChallengeDefine.Instance.flagChallengeStyleVideoPath.TryGetValue(style, out string value) || value == null)
 		{
-			Log.Instance.Error((ELogModule)330, (ELogAuthor)98, "界面视频路径配置为空", new ReadOnlySpan<(string, object)>(("style", (object)style)));
+			Log.Instance.Error((ELogModule)333, (ELogAuthor)98, "界面视频路径配置为空", new ReadOnlySpan<(string, object)>(("style", (object)style)));
 			return "";
 		}
 		return value;

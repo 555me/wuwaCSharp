@@ -11,7 +11,7 @@ public sealed class GuideFinishRequest : IMessage<GuideFinishRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GroupIdFieldNumber = 8;
+	public const int GroupIdFieldNumber = 12;
 
 	private int groupId_;
 
@@ -126,7 +126,7 @@ public sealed class GuideFinishRequest : IMessage<GuideFinishRequest>, IMessage,
 	{
 		if (GroupId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(GroupId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GuideFinishRequest : IMessage<GuideFinishRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

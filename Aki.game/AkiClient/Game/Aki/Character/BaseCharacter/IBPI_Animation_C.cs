@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using AkiClient.Game.Aki.Character.BaseCharacter.Camera;
 using UnrealEngine;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
@@ -10,6 +11,19 @@ namespace AkiClient.Game.Aki.Character.BaseCharacter;
 [UnrealObjectPath("/Game/Aki/Character/BaseCharacter/BPI_Animation.BPI_Animation_C")]
 public interface IBPI_Animation_C : IUnrealBlueprintInterface, IUnrealInterface, IUnrealObject
 {
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __InterfaceSetBodyPitch_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float TargetPitch;
+
+		[FieldOffset(4)]
+		public float Time;
+
+		[FieldOffset(8)]
+		public byte Curve;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 12)]
 	protected ref struct __InterfaceControlPoint_FunctionParams
 	{
@@ -46,6 +60,22 @@ public interface IBPI_Animation_C : IUnrealBlueprintInterface, IUnrealInterface,
 	}
 
 	const string __ObjectPath = "/Game/Aki/Character/BaseCharacter/BPI_Animation.BPI_Animation_C";
+
+	[SkipLocalsInit]
+	unsafe void InterfaceSetBodyPitch(float TargetPitch, float Time, SBaseCurve? Curve)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		__InterfaceSetBodyPitch_FunctionParams* ptr = (__InterfaceSetBodyPitch_FunctionParams*)(((long)stackalloc byte[39] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(IBPI_Animation_C_ReflectionImplementationFields.__InterfaceSetBodyPitch_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->TargetPitch = TargetPitch;
+		ptr->Time = Time;
+		if ((UnrealScriptStructProxy)(object)Curve != (UnrealScriptStructProxy)null)
+		{
+			UnrealReflectionUtils.CopyNativeStruct(SBaseCurve.StaticStruct(), (nint)(&ptr->Curve), ((UnrealObject)Curve).NativePtr, 1, false);
+		}
+		UnrealReflectionUtils.CallVirtualUFunction(((IUnrealObject)this).NativePtr, IBPI_Animation_C_ReflectionImplementationFields.__InterfaceSetBodyPitch_NativeFunctionPtr, (void*)ptr);
+	}
 
 	[SkipLocalsInit]
 	unsafe void InterfaceControlPoint(FVector Offset)

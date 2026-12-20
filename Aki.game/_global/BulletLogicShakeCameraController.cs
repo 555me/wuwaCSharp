@@ -36,33 +36,49 @@ public class BulletLogicShakeCameraController : BulletLogicController<LogicDataS
 
 	protected override void Update(float deltaTime)
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		if (Started && Counter < CountMax)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		if (!Started || Counter >= CountMax)
 		{
-			if (MsTimeCounter < MsInterval)
-			{
-				MsTimeCounter += deltaTime;
-			}
-			else if (ShakeClass != null)
+			return;
+		}
+		if (MsTimeCounter < MsInterval)
+		{
+			MsTimeCounter += deltaTime;
+		}
+		else if (ShakeClass != null)
+		{
+			MsTimeCounter = 0f;
+			Counter++;
+			if (CheckAiControlEffective())
 			{
 				CameraController.Instance.PlayWorldCameraShake(TSubclassOf<UCameraShakeBase>.op_Implicit(ShakeClass), ActorComp.ActorLocation, LogicController.InnerRadius, LogicController.OuterRadius, LogicController.Falloff, LogicController.OrientShakeTowardsEpicenter);
-				MsTimeCounter = 0f;
-				Counter++;
 			}
 		}
 	}
 
+	private bool CheckAiControlEffective()
+	{
+		if (LogicController.AiControlEffective)
+		{
+			return true;
+		}
+		return !CameraUtility.CheckIsAiControlRole((Entity?)(object)Bullet.GetBulletInfo().AttackerHandle?.Entity);
+	}
+
 	public override void BulletLogicAction(object? param = null)
 	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		if (ShakeClass != null)
 		{
-			CameraController.Instance.PlayWorldCameraShake(TSubclassOf<UCameraShakeBase>.op_Implicit(ShakeClass), ActorComp.ActorLocation, LogicController.InnerRadius, LogicController.OuterRadius, LogicController.Falloff, LogicController.OrientShakeTowardsEpicenter);
 			Started = true;
 			MsTimeCounter = 0f;
 			Counter = 1;
+			if (CheckAiControlEffective())
+			{
+				CameraController.Instance.PlayWorldCameraShake(TSubclassOf<UCameraShakeBase>.op_Implicit(ShakeClass), ActorComp.ActorLocation, LogicController.InnerRadius, LogicController.OuterRadius, LogicController.Falloff, LogicController.OrientShakeTowardsEpicenter);
+			}
 		}
 	}
 }

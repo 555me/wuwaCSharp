@@ -13,13 +13,13 @@ public sealed class NormalMonsterManualInfoResponse : IMessage<NormalMonsterManu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 10;
+	public const int CodeFieldNumber = 8;
 
 	private ErrorCode code_;
 
-	public const int DetectionTargetFieldNumber = 11;
+	public const int DetectionTargetFieldNumber = 7;
 
-	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(90u, Aki.Protocol.DetectionTarget.Parser);
+	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(58u, Aki.Protocol.DetectionTarget.Parser);
 
 	private readonly RepeatedField<DetectionTarget> detectionTarget_ = new RepeatedField<DetectionTarget>();
 
@@ -142,12 +142,12 @@ public sealed class NormalMonsterManualInfoResponse : IMessage<NormalMonsterManu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		detectionTarget_.WriteTo(ref output, _repeated_detectionTarget_codec);
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)Code);
 		}
-		detectionTarget_.WriteTo(ref output, _repeated_detectionTarget_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class NormalMonsterManualInfoResponse : IMessage<NormalMonsterManu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 58u:
 				detectionTarget_.AddEntriesFrom(ref input, _repeated_detectionTarget_codec);
+				break;
+			case 64u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

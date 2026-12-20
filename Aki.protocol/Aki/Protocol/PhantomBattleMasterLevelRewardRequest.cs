@@ -11,7 +11,7 @@ public sealed class PhantomBattleMasterLevelRewardRequest : IMessage<PhantomBatt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleMasterLevelIdFieldNumber = 8;
+	public const int PhantomBattleMasterLevelIdFieldNumber = 7;
 
 	private int phantomBattleMasterLevelId_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomBattleMasterLevelRewardRequest : IMessage<PhantomBatt
 	{
 		if (PhantomBattleMasterLevelId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(PhantomBattleMasterLevelId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomBattleMasterLevelRewardRequest : IMessage<PhantomBatt
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

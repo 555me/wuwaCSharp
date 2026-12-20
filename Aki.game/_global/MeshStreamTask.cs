@@ -10,5 +10,7 @@ public class MeshStreamTask
 
 	public EMeshStreamTaskState TaskState;
 
+	public bool CompletionDispatched;
+
 	public FOnStreamedMeshesCompBundleAllMips_ScriptDelegate? MeshStreamFinishDelegate;
 }

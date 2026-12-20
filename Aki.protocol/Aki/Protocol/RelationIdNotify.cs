@@ -11,11 +11,11 @@ public sealed class RelationIdNotify : IMessage<RelationIdNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityConfigIdFieldNumber = 1;
+	public const int EntityConfigIdFieldNumber = 13;
 
 	private int entityConfigId_;
 
-	public const int RelationIdFieldNumber = 9;
+	public const int RelationIdFieldNumber = 7;
 
 	private int relationId_;
 
@@ -23,7 +23,7 @@ public sealed class RelationIdNotify : IMessage<RelationIdNotify>, IMessage, IEq
 
 	private int istId_;
 
-	public const int MatchIndexFieldNumber = 13;
+	public const int MatchIndexFieldNumber = 3;
 
 	private int matchIndex_;
 
@@ -205,20 +205,20 @@ public sealed class RelationIdNotify : IMessage<RelationIdNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityConfigId != 0)
+		if (MatchIndex != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(EntityConfigId);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(MatchIndex);
 		}
 		if (RelationId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RelationId);
 		}
-		if (MatchIndex != 0)
+		if (EntityConfigId != 0)
 		{
 			output.WriteRawTag((byte)104);
-			output.WriteInt32(MatchIndex);
+			output.WriteInt32(EntityConfigId);
 		}
 		if (IstId != 0)
 		{
@@ -304,14 +304,14 @@ public sealed class RelationIdNotify : IMessage<RelationIdNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				EntityConfigId = input.ReadInt32();
+			case 24u:
+				MatchIndex = input.ReadInt32();
 				break;
-			case 72u:
+			case 56u:
 				RelationId = input.ReadInt32();
 				break;
 			case 104u:
-				MatchIndex = input.ReadInt32();
+				EntityConfigId = input.ReadInt32();
 				break;
 			case 112u:
 				IstId = input.ReadInt32();

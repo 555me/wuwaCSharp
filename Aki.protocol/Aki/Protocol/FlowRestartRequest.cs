@@ -11,7 +11,7 @@ public sealed class FlowRestartRequest : IMessage<FlowRestartRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowIncIdFieldNumber = 14;
+	public const int FlowIncIdFieldNumber = 12;
 
 	private long flowIncId_;
 
@@ -126,7 +126,7 @@ public sealed class FlowRestartRequest : IMessage<FlowRestartRequest>, IMessage,
 	{
 		if (FlowIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(FlowIncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FlowRestartRequest : IMessage<FlowRestartRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

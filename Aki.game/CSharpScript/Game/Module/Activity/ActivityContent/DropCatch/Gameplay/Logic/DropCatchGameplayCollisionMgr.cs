@@ -25,7 +25,7 @@ public class DropCatchGameplayCollisionMgr(IGameplayLogicContext context) : Drop
 		IRoleInstance role = Context.GetGameplayRoleMgr().GetRole();
 		if (role == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "Role is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "Role is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IDropCatchBounds bowlBounds = role.GetBowlBounds();

@@ -47,11 +47,6 @@ public struct ICheckBvbActivityRank : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckBvbActivityRank GetRootAsICheckBvbActivityRank(ByteBuffer _bb)
 	{
 		return GetRootAsICheckBvbActivityRank(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckBvbActivityRank : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckBvbActivityRank> CreateICheckBvbActivityRank(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, ECompare Compare = ECompare.Eq, int Rank = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddRank(builder, Rank);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckBvbActivityRank(builder);
-	}
-
-	public static void StartICheckBvbActivityRank(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddRank(FlatBufferBuilder builder, int rank)
-	{
-		builder.AddInt(2, rank, 0);
-	}
-
-	public static Offset<ICheckBvbActivityRank> EndICheckBvbActivityRank(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckBvbActivityRank>(builder.EndTable());
-	}
-
-	public ICheckBvbActivityRankT UnPack()
-	{
-		ICheckBvbActivityRankT checkBvbActivityRankT = new ICheckBvbActivityRankT();
-		UnPackTo(checkBvbActivityRankT);
-		return checkBvbActivityRankT;
-	}
-
-	public void UnPackTo(ICheckBvbActivityRankT _o)
-	{
-		_o.Type = Type;
-		_o.Compare = Compare;
-		_o.Rank = Rank;
-	}
-
-	public static Offset<ICheckBvbActivityRank> Pack(FlatBufferBuilder builder, ICheckBvbActivityRankT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckBvbActivityRank(builder, _o.Type, _o.Compare, _o.Rank);
 	}
 }

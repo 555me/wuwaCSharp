@@ -121,8 +121,11 @@ public class ViewHotKeyHandleRoulette : ViewHotKeyHandle
 
 	protected override void OnOpenViewImplement()
 	{
-		RouletteMainViewProxyBase currentRouletteMainViewProxy = RouletteController.Instance.GetCurrentRouletteMainViewProxy();
-		currentRouletteMainViewProxy.ActionType = (ERouletteActionType)Convert.ToInt32(ViewParam[0]);
-		RouletteController.Instance.OpenRouletteMainView(currentRouletteMainViewProxy);
+		if (!(ActionName == "机甲特技") || MechaFunctionHelper.CurrentIsOnMecha())
+		{
+			RouletteMainViewProxyBase currentRouletteMainViewProxy = RouletteController.Instance.GetCurrentRouletteMainViewProxy();
+			currentRouletteMainViewProxy.ActionType = (ERouletteActionType)Convert.ToInt32(ViewParam[0]);
+			RouletteController.Instance.OpenRouletteMainView(currentRouletteMainViewProxy);
+		}
 	}
 }

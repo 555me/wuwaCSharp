@@ -11,7 +11,7 @@ public sealed class DirectTrainPreOpenCloseNotify : IMessage<DirectTrainPreOpenC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 8;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class DirectTrainPreOpenCloseNotify : IMessage<DirectTrainPreOpenC
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DirectTrainPreOpenCloseNotify : IMessage<DirectTrainPreOpenC
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

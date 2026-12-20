@@ -17,9 +17,9 @@ public sealed class DeletePhantomEquipGroupResponse : IMessage<DeletePhantomEqui
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomEquipGroupInfosFieldNumber = 3;
+	public const int PhantomEquipGroupInfosFieldNumber = 9;
 
-	private static readonly FieldCodec<PhantomEquipGroupInfo> _repeated_phantomEquipGroupInfos_codec = FieldCodec.ForMessage<PhantomEquipGroupInfo>(26u, PhantomEquipGroupInfo.Parser);
+	private static readonly FieldCodec<PhantomEquipGroupInfo> _repeated_phantomEquipGroupInfos_codec = FieldCodec.ForMessage<PhantomEquipGroupInfo>(74u, PhantomEquipGroupInfo.Parser);
 
 	private readonly RepeatedField<PhantomEquipGroupInfo> phantomEquipGroupInfos_ = new RepeatedField<PhantomEquipGroupInfo>();
 
@@ -205,7 +205,7 @@ public sealed class DeletePhantomEquipGroupResponse : IMessage<DeletePhantomEqui
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 74u:
 				phantomEquipGroupInfos_.AddEntriesFrom(ref input, _repeated_phantomEquipGroupInfos_codec);
 				break;
 			case 120u:

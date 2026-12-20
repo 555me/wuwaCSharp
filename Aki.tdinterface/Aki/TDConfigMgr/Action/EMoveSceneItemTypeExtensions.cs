@@ -12,6 +12,7 @@ public static class EMoveSceneItemTypeExtensions
 			EMoveSceneItemType.CycleMoveToPoints => "CycleMoveToPoints", 
 			EMoveSceneItemType.MoveToRelativePosition => "MoveToRelativePosition", 
 			EMoveSceneItemType.MoveToEntity => "MoveToEntity", 
+			EMoveSceneItemType.MoveLimitedByDirection => "MoveLimitedByDirection", 
 			_ => value.ToString(), 
 		};
 	}
@@ -46,6 +47,9 @@ public static class EMoveSceneItemTypeExtensions
 		case "MoveToEntity":
 			value = EMoveSceneItemType.MoveToEntity;
 			return true;
+		case "MoveLimitedByDirection":
+			value = EMoveSceneItemType.MoveLimitedByDirection;
+			return true;
 		default:
 			value = EMoveSceneItemType.MoveToPoint;
 			return false;
@@ -54,22 +58,23 @@ public static class EMoveSceneItemTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[4] { "MoveToPoint", "CycleMoveToPoints", "MoveToRelativePosition", "MoveToEntity" };
+		return new string[5] { "MoveToPoint", "CycleMoveToPoints", "MoveToRelativePosition", "MoveToEntity", "MoveLimitedByDirection" };
 	}
 
 	public static EMoveSceneItemType[] GetValues()
 	{
-		return new EMoveSceneItemType[4]
+		return new EMoveSceneItemType[5]
 		{
 			EMoveSceneItemType.MoveToPoint,
 			EMoveSceneItemType.CycleMoveToPoints,
 			EMoveSceneItemType.MoveToRelativePosition,
-			EMoveSceneItemType.MoveToEntity
+			EMoveSceneItemType.MoveToEntity,
+			EMoveSceneItemType.MoveLimitedByDirection
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[4] { "MoveToPoint", "CycleMoveToPoints", "MoveToRelativePosition", "MoveToEntity" };
+		return new string[5] { "MoveToPoint", "CycleMoveToPoints", "MoveToRelativePosition", "MoveToEntity", "MoveLimitedByDirection" };
 	}
 }

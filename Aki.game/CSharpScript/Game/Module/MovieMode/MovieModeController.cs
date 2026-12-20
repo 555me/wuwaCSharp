@@ -93,7 +93,7 @@ public class MovieModeController : UiControllerBase
 					}
 					goto IL_0159;
 				}
-				Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "执行黑边淡入逻辑失败,黑边已存在", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
+				Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "执行黑边淡入逻辑失败,黑边已存在", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
 				goto end_IL_000e;
 				IL_0159:
 				val.GetResult();
@@ -110,11 +110,11 @@ public class MovieModeController : UiControllerBase
 					}
 					goto IL_0211;
 				}
-				Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "执行黑边淡入逻辑失败,已经不在进入状态", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
+				Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "执行黑边淡入逻辑失败,已经不在进入状态", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
 				goto end_IL_000e;
 				IL_0211:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "电影模式黑边动画完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "电影模式黑边动画完成", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -201,7 +201,7 @@ public class MovieModeController : UiControllerBase
 						}
 						goto IL_012c;
 					}
-					Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "打开电影模式UI界面失败,界面已存在", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
+					Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "打开电影模式UI界面失败,界面已存在", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
 				}
 				goto end_IL_000e;
 				IL_012c:
@@ -280,7 +280,7 @@ public class MovieModeController : UiControllerBase
 				{
 					movieModeController.ReEnterMovieMode();
 					callBack?.Invoke(obj: false);
-					Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "进入电影模式,还在取消进入的过程中,黑边反向", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "进入电影模式,还在取消进入的过程中,黑边反向", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -299,7 +299,7 @@ public class MovieModeController : UiControllerBase
 						goto IL_0114;
 					}
 					callBack?.Invoke(obj: false);
-					Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "进入电影模式失败,非电影模式空闲态", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
+					Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "进入电影模式失败,非电影模式空闲态", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
 				}
 				goto end_IL_000e;
 				IL_0114:
@@ -308,7 +308,7 @@ public class MovieModeController : UiControllerBase
 				{
 					movieModeController.ClearViews();
 					callBack?.Invoke(obj: false);
-					Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "进入电影模式失败,已经不在进入状态", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
+					Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "进入电影模式失败,已经不在进入状态", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
 				}
 				else
 				{
@@ -647,7 +647,7 @@ public class MovieModeController : UiControllerBase
 						movieModeController.CancelEnterMovieMode();
 					}
 					callBack?.Invoke(obj: false);
-					Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "退出电影模式,还在进入的过程中,黑边反向", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "退出电影模式,还在进入的过程中,黑边反向", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -668,7 +668,7 @@ public class MovieModeController : UiControllerBase
 						goto IL_0144;
 					}
 					callBack?.Invoke(obj: false);
-					Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "退出电影模式失败,非电影模式激活态", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
+					Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "退出电影模式失败,非电影模式激活态", new ReadOnlySpan<(string, object)>(("CurrentState", (object)movieModeController.CurrentState)));
 				}
 				goto end_IL_000e;
 				IL_0144:
@@ -719,21 +719,23 @@ public class MovieModeController : UiControllerBase
 
 		public string specialRowName;
 
+		public EntityHandle targetEntity;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Expected Obj, but got Unknown
-			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002a: Expected Obj, but got Unknown
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -748,9 +750,9 @@ public class MovieModeController : UiControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("success", success);
 						buffer[1] = ("specialRowName", specialRowName);
-						instance.Info((ELogModule)310, (ELogAuthor)88, "[电影镜头]通过MovieModeController播放特殊电影镜头结果", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)313, (ELogAuthor)88, "[电影镜头]通过MovieModeController播放特殊电影镜头结果", (ReadOnlySpan<(string, object)>)buffer);
 						promise.SetResult();
-					});
+					}, targetEntity);
 					UniTask promise2 = promise.Promise;
 					val = promise2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -856,7 +858,7 @@ public class MovieModeController : UiControllerBase
 				goto end_IL_000e;
 				IL_00b9:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "电影模式黑边淡出完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "电影模式黑边淡出完成", default(ReadOnlySpan<(string, object)>));
 				movieModeController.MovieModeAspectView.Destroy();
 				movieModeController.MovieModeAspectView = null;
 				end_IL_000e:;
@@ -922,7 +924,7 @@ public class MovieModeController : UiControllerBase
 					CustomPromise promise = new CustomPromise();
 					CameraModel.Instance.MainModel.StopMovieCamera((bool success) =>
 					{
-						Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "[电影镜头]通过MovieModeController离开电影镜头结果", new ReadOnlySpan<(string, object)>(("success", (object)success)));
+						Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "[电影镜头]通过MovieModeController离开电影镜头结果", new ReadOnlySpan<(string, object)>(("success", (object)success)));
 						promise.SetResult();
 					}, "电影模式,停止电影镜头");
 					UniTask promise2 = promise.Promise;
@@ -1163,14 +1165,14 @@ public class MovieModeController : UiControllerBase
 
 	private void CancelEnterMovieMode()
 	{
-		Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "取消进入电影模式", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "取消进入电影模式", default(ReadOnlySpan<(string, object)>));
 		MovieModeAspectView?.FadeReverse();
 		CurrentState = EMovieModeState.CancelEnter;
 	}
 
 	private void ReEnterMovieMode()
 	{
-		Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "重新进入电影模式", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "重新进入电影模式", default(ReadOnlySpan<(string, object)>));
 		MovieModeAspectView?.FadeReverse();
 		CurrentState = EMovieModeState.Entering;
 	}
@@ -1178,11 +1180,11 @@ public class MovieModeController : UiControllerBase
 	private void PlayMovieCamera(IEnterMovieModeParams param)
 	{
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Invalid comparison between Unknown and I4
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Invalid comparison between Unknown and I4
 		if (param.MovieCameraConfig == null)
 		{
-			Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "进入电影模式没有配置对应电影镜头", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "进入电影模式没有配置对应电影镜头", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IEnterMovieCameraType movieCameraType = param.MovieCameraConfig.MovieCameraType;
@@ -1198,8 +1200,8 @@ public class MovieModeController : UiControllerBase
 				buffer[0] = ("success", success);
 				buffer[1] = ("RowName", rowName);
 				buffer[2] = ("InitialIndex", initialIndex);
-				instance.Info((ELogModule)310, (ELogAuthor)88, "[电影镜头]通过MovieModeController进入常规电影镜头结果", (ReadOnlySpan<(string, object)>)buffer);
-			});
+				instance.Info((ELogModule)313, (ELogAuthor)88, "[电影镜头]通过MovieModeController进入常规电影镜头结果", (ReadOnlySpan<(string, object)>)buffer);
+			}, param.FollowTarget);
 		}
 		else if ((int)movieCameraType.Type == 1)
 		{
@@ -1211,8 +1213,8 @@ public class MovieModeController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("success", success);
 				buffer[1] = ("RowName", rowName2);
-				instance.Info((ELogModule)310, (ELogAuthor)88, "[电影镜头]通过MovieModeController进入特殊电影镜头结果", (ReadOnlySpan<(string, object)>)buffer);
-			});
+				instance.Info((ELogModule)313, (ELogAuthor)88, "[电影镜头]通过MovieModeController进入特殊电影镜头结果", (ReadOnlySpan<(string, object)>)buffer);
+			}, param.FollowTarget);
 		}
 	}
 
@@ -1232,18 +1234,19 @@ public class MovieModeController : UiControllerBase
 	public void ResumeMovieCamera()
 	{
 		CameraModel.Instance.MainModel.ResumeMovieCamera();
-		Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "[电影镜头]通过MovieModeController恢复电影镜头播放", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "[电影镜头]通过MovieModeController恢复电影镜头播放", default(ReadOnlySpan<(string, object)>));
 	}
 
 	[AsyncStateMachine(typeof(_003CPlaySpecialMovieCamera_003Ed__30))]
-	public UniTask PlaySpecialMovieCamera(string specialRowName)
+	public UniTask PlaySpecialMovieCamera(string specialRowName, EntityHandle? targetEntity = null)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		_003CPlaySpecialMovieCamera_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.specialRowName = specialRowName;
+		obj.targetEntity = targetEntity;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CPlaySpecialMovieCamera_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
@@ -1267,7 +1270,7 @@ public class MovieModeController : UiControllerBase
 	{
 		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
 		MovieModeUiView?.SetUiActive(visibility: false);
-		Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "电影模式UI显示状态", new ReadOnlySpan<(string, object)>(("isActive", (object)false)));
+		Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "电影模式UI显示状态", new ReadOnlySpan<(string, object)>(("isActive", (object)false)));
 		if (IsAutoExitInFlowSequence)
 		{
 			UniTaskExtensions.Forget(ExitMovieMode(new ExitMovieModeParams
@@ -1281,11 +1284,12 @@ public class MovieModeController : UiControllerBase
 	private void PlotSequenceEnd()
 	{
 		MovieModeUiView?.SetUiActive(visibility: true);
-		Log.Instance.Info((ELogModule)310, (ELogAuthor)88, "电影模式UI显示状态", new ReadOnlySpan<(string, object)>(("isActive", (object)true)));
+		Log.Instance.Info((ELogModule)313, (ELogAuthor)88, "电影模式UI显示状态", new ReadOnlySpan<(string, object)>(("isActive", (object)true)));
 	}
 
 	public void ClearViews()
 	{
+		CurrentState = EMovieModeState.Idle;
 		if (MovieModeAspectView != null)
 		{
 			MovieModeAspectView.Destroy();
@@ -1296,7 +1300,6 @@ public class MovieModeController : UiControllerBase
 			MovieModeUiView.Destroy();
 			MovieModeUiView = null;
 		}
-		CurrentState = EMovieModeState.Idle;
 	}
 
 	public bool IsInMovieMode()

@@ -11,7 +11,7 @@ public sealed class TrapDefenseAuxiliaryResetRequest : IMessage<TrapDefenseAuxil
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 2;
+	public const int IdFieldNumber = 1;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class TrapDefenseAuxiliaryResetRequest : IMessage<TrapDefenseAuxil
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrapDefenseAuxiliaryResetRequest : IMessage<TrapDefenseAuxil
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

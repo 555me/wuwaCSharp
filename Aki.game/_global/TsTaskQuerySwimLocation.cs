@@ -8,7 +8,6 @@ using Aki.TDConfigMgr.Component;
 using CSharpScript.Game.Render;
 using CSharpScript.Game.Utils;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -512,8 +511,8 @@ public class TsTaskQuerySwimLocation : TsTaskAbortImmediatelyBase, IUnrealUObjec
 			TraceElementCommon.Instance.SetTraceColor((UTraceBaseElement)(object)ShallowTraceElement, ColorUtils.LinearGreen);
 			TraceElementCommon.Instance.SetTraceHitColor((UTraceBaseElement)(object)ShallowTraceElement, ColorUtils.LinearRed);
 		}
-		((UTraceBaseElement)TraceElement).WorldContextObject = (UObject)(object)UObjectExtensions.GetWorld((UObject)(object)this);
-		((UTraceBaseElement)ShallowTraceElement).WorldContextObject = (UObject)(object)UObjectExtensions.GetWorld((UObject)(object)this);
+		((UTraceBaseElement)TraceElement).WorldContextObject = (UObject)(object)UObjectGlobals.GetWorld((UObject)(object)this);
+		((UTraceBaseElement)ShallowTraceElement).WorldContextObject = (UObject)(object)UObjectGlobals.GetWorld((UObject)(object)this);
 	}
 
 	private bool CheckInWater(Vector location)

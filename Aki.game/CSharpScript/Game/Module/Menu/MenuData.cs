@@ -10,6 +10,8 @@ public class MenuData
 {
 	private MenuConfig MetaConfig;
 
+	private Dictionary<int, string[]>? OptionsNameOverrideMapCache;
+
 	private (int DeviceId, string[] Names, int[] Values)? TestImageQualityOptions;
 
 	private bool IsDetailTextVisible;
@@ -58,7 +60,9 @@ public class MenuData
 
 	public bool CanShowInLogin => MetaConfig.CanShowInLogin;
 
-	protected string[] OptionsNameListInternal => GetTestImageQualityOptions()?.Names ?? FilterImageQualityOptions(MetaConfig.OptionsName());
+	protected string[] OptionsNameListInternal => GetTestImageQualityOptions()?.Names ?? FilterImageQualityOptions(GetOptionsNameOverride() ?? MetaConfig.OptionsName());
+
+	public int OptionsNameSourceFunctionId => MetaConfig.OptionsNameSourceFunctionId;
 
 	protected int[] OptionsValueListInternal => GetTestImageQualityOptions()?.Values ?? FilterImageQualityOptions(MetaConfig.OptionsValue());
 
@@ -172,6 +176,122 @@ public class MenuData
 			TestImageQualityOptions = ((int)imageQualityTestDeviceId.Value, array3, array4);
 		}
 		return TestImageQualityOptions;
+	}
+
+	private string[]? GetOptionsNameOverride()
+	{
+		if (OptionsNameSourceFunctionId == 0 || MetaConfig.OptionsNameOverrideMapLength == 0)
+		{
+			return null;
+		}
+		Dictionary<int, string[]> optionsNameOverrideMap = GetOptionsNameOverrideMap();
+		if (optionsNameOverrideMap.Count == 0)
+		{
+			return null;
+		}
+		int? num = MenuModel.Instance?.GetDataCacheOrCurValue((EFunction)OptionsNameSourceFunctionId);
+		if (!num.HasValue || !optionsNameOverrideMap.TryGetValue(num.Value, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	private Dictionary<int, string[]> GetOptionsNameOverrideMap()
+	{
+		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0213: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0257: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
+		if (OptionsNameOverrideMapCache != null)
+		{
+			return OptionsNameOverrideMapCache;
+		}
+		Dictionary<int, string[]> dictionary = (OptionsNameOverrideMapCache = new Dictionary<int, string[]>());
+		if (GameSettingsManager.Instance.IsFloatSetting((EFunction)OptionsNameSourceFunctionId))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("functionId", FunctionId);
+			buffer[1] = ("sourceFunctionId", OptionsNameSourceFunctionId);
+			instance.Error((ELogModule)129, (ELogAuthor)96, "[OptionsNameOverride] 选项文本覆写的依赖项必须是整数设置", (ReadOnlySpan<(string, object)>)buffer);
+			return dictionary;
+		}
+		int optionsNameLength = MetaConfig.OptionsNameLength;
+		for (int i = 0; i < MetaConfig.OptionsNameOverrideMapLength; i++)
+		{
+			Nullable val = MetaConfig.OptionsNameOverrideMap(i);
+			if (!val.HasValue)
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+				buffer2[0] = ("functionId", FunctionId);
+				buffer2[1] = ("entryIndex", i);
+				instance2.Error((ELogModule)129, (ELogAuthor)96, "[OptionsNameOverride] 选项文本覆写配置条目为空", (ReadOnlySpan<(string, object)>)buffer2);
+				continue;
+			}
+			DicIntStringArray value = val.Value;
+			int key = value.Key;
+			value = val.Value;
+			Nullable value2 = value.Value;
+			StringArray val2;
+			if (value2.HasValue)
+			{
+				val2 = value2.Value;
+				if (val2.ArrayStringLength == optionsNameLength)
+				{
+					string[] array = new string[optionsNameLength];
+					bool flag = true;
+					for (int j = 0; j < array.Length; j++)
+					{
+						val2 = value2.Value;
+						string text = val2.ArrayString(j);
+						if (string.IsNullOrWhiteSpace(text))
+						{
+							Log instance3 = Log.Instance;
+							_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
+							buffer3[0] = ("functionId", FunctionId);
+							buffer3[1] = ("sourceValue", key);
+							buffer3[2] = ("optionIndex", j);
+							instance3.Error((ELogModule)129, (ELogAuthor)96, "[OptionsNameOverride] 选项文本覆写存在空文本Id", (ReadOnlySpan<(string, object)>)buffer3);
+							flag = false;
+							break;
+						}
+						array[j] = text;
+					}
+					if (flag)
+					{
+						dictionary[key] = array;
+					}
+					continue;
+				}
+			}
+			Log instance4 = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer4 = default;
+			buffer4[0] = ("functionId", FunctionId);
+			buffer4[1] = ("sourceValue", key);
+			buffer4[2] = ("expectedCount", optionsNameLength);
+			ref(string, object) reference = ref buffer4[3];
+			int? num;
+			if (!value2.HasValue)
+			{
+				num = null;
+			}
+			else
+			{
+				val2 = value2.GetValueOrDefault();
+				num = val2.ArrayStringLength;
+			}
+			reference = ("actualCount", num);
+			instance4.Error((ELogModule)129, (ELogAuthor)96, "[OptionsNameOverride] 选项文本覆写数量必须与原始OptionsName一致", (ReadOnlySpan<(string, object)>)buffer4);
+		}
+		return dictionary;
 	}
 
 	private T[] FilterImageQualityOptions<T>(T[] list)

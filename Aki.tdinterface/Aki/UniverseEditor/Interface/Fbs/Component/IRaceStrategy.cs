@@ -1,4 +1,3 @@
-using System;
 using Aki.UniverseEditor.Interface.Fbs.Condition;
 using Google.FlatBuffers;
 
@@ -62,11 +61,6 @@ public struct IRaceStrategy : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRaceStrategy GetRootAsIRaceStrategy(ByteBuffer _bb)
 	{
 		return GetRootAsIRaceStrategy(_bb, default);
@@ -88,100 +82,5 @@ public struct IRaceStrategy : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetCommonConfigBytes()
-	{
-		return __p.__vector_as_span<byte>(10, 1);
-	}
-
-	public byte[] GetCommonConfigArray()
-	{
-		return __p.__vector_as_array<byte>(10);
-	}
-
-	public static Offset<IRaceStrategy> CreateIRaceStrategy(FlatBufferBuilder builder, EAiGearStrategy Type = EAiGearStrategy.RenjuStrategy, Offset<IConditionGroup> ConditionOffset = default(Offset<IConditionGroup>), int SplineEntityId = 0, StringOffset CommonConfigOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddCommonConfig(builder, CommonConfigOffset);
-		AddSplineEntityId(builder, SplineEntityId);
-		AddCondition(builder, ConditionOffset);
-		AddType(builder, Type);
-		return EndIRaceStrategy(builder);
-	}
-
-	public static void StartIRaceStrategy(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAiGearStrategy type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCondition(FlatBufferBuilder builder, Offset<IConditionGroup> conditionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, conditionOffset.Value, 0);
-	}
-
-	public static void AddSplineEntityId(FlatBufferBuilder builder, int splineEntityId)
-	{
-		builder.AddInt(2, splineEntityId, 0);
-	}
-
-	public static void AddCommonConfig(FlatBufferBuilder builder, StringOffset commonConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, commonConfigOffset.Value, 0);
-	}
-
-	public static Offset<IRaceStrategy> EndIRaceStrategy(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRaceStrategy>(builder.EndTable());
-	}
-
-	public IRaceStrategyT UnPack()
-	{
-		IRaceStrategyT raceStrategyT = new IRaceStrategyT();
-		UnPackTo(raceStrategyT);
-		return raceStrategyT;
-	}
-
-	public void UnPackTo(IRaceStrategyT _o)
-	{
-		_o.Type = Type;
-		_o.Condition = (Condition.HasValue ? Condition.Value.UnPack() : null);
-		_o.SplineEntityId = SplineEntityId;
-		_o.CommonConfig = CommonConfig;
-	}
-
-	public static Offset<IRaceStrategy> Pack(FlatBufferBuilder builder, IRaceStrategyT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConditionGroup> conditionOffset = ((_o.Condition == null) ? default(Offset<IConditionGroup>) : IConditionGroup.Pack(builder, _o.Condition));
-		StringOffset commonConfigOffset = ((_o.CommonConfig == null) ? default(StringOffset) : builder.CreateString(_o.CommonConfig));
-		return CreateIRaceStrategy(builder, _o.Type, conditionOffset, _o.SplineEntityId, commonConfigOffset);
 	}
 }

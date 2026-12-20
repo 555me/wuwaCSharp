@@ -60,7 +60,7 @@ public class VisionEquipGroupController : UiControllerBase
 					AddPhantomEquipGroupRequest val = AddPhantomEquipGroupRequest.Create();
 					val.RoleId = roleId;
 					val.Name = name;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18869, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29614, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -78,7 +78,7 @@ public class VisionEquipGroupController : UiControllerBase
 				AddPhantomEquipGroupResponse val3 = (AddPhantomEquipGroupResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17340);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25327);
 					errorCode = val3.ErrorCode;
 				}
 				else
@@ -164,7 +164,7 @@ public class VisionEquipGroupController : UiControllerBase
 					ChangePhantomEquipGroupNameRequest val = ChangePhantomEquipGroupNameRequest.Create();
 					val.Index = index;
 					val.Name = name;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18907, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25395, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -182,7 +182,7 @@ public class VisionEquipGroupController : UiControllerBase
 				ChangePhantomEquipGroupNameResponse val3 = (ChangePhantomEquipGroupNameResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24824);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15428);
 					errorCode = val3.ErrorCode;
 				}
 				else
@@ -251,7 +251,7 @@ public class VisionEquipGroupController : UiControllerBase
 				if (num != 0)
 				{
 					PhantomEquipGroupInfosRequest val = PhantomEquipGroupInfosRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25068, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17188, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -314,12 +314,12 @@ public class VisionEquipGroupController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16384, (Action<IMessage, CallbackStatus>)OnPhantomEquipGroupInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)24673, (Action<IMessage, CallbackStatus>)OnPhantomEquipGroupInfoNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16384);
+		Net.Instance.UnRegister((ENotifyMessageId)24673);
 	}
 
 	private void OnPhantomEquipGroupInfoNotify(IMessage? msg, CallbackStatus? status)
@@ -374,7 +374,7 @@ public class VisionEquipGroupController : UiControllerBase
 	{
 		DeletePhantomEquipGroupRequest val = DeletePhantomEquipGroupRequest.Create();
 		val.Index = index;
-		Net.Instance.Call((ERequestMessageId)28863, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23423, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -383,7 +383,7 @@ public class VisionEquipGroupController : UiControllerBase
 			DeletePhantomEquipGroupResponse val2 = (DeletePhantomEquipGroupResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16721);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15716);
 			}
 			else
 			{
@@ -402,7 +402,7 @@ public class VisionEquipGroupController : UiControllerBase
 		}
 		TopPhantomEquipGroupRequest val = TopPhantomEquipGroupRequest.Create();
 		val.Index = index;
-		Net.Instance.Call((ERequestMessageId)19922, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17197, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -411,7 +411,7 @@ public class VisionEquipGroupController : UiControllerBase
 			TopPhantomEquipGroupResponse val2 = (TopPhantomEquipGroupResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24824);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15428);
 			}
 			else
 			{
@@ -467,7 +467,7 @@ public class VisionEquipGroupController : UiControllerBase
 			UsePhantomEquipGroupRequest val = UsePhantomEquipGroupRequest.Create();
 			val.Index = index;
 			val.RoleId = roleId;
-			Net.Instance.Call((ERequestMessageId)23641, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)19499, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -476,7 +476,7 @@ public class VisionEquipGroupController : UiControllerBase
 				UsePhantomEquipGroupResponse val2 = (UsePhantomEquipGroupResponse)msg;
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19113);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29599);
 				}
 				else
 				{

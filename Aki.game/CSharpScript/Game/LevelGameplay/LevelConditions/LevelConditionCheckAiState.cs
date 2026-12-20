@@ -21,18 +21,18 @@ public class LevelConditionCheckAiState : LevelConditionBase
 		ICheckAiState val = (ICheckAiState)(object)((inConditionInfo is ICheckAiState) ? inConditionInfo : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)30, "参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)30, "参数不合法", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!(generalContext is EntityContext entityContext))
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)30, "上下文不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)30, "上下文不合法", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(entityContext.EntityId.Value);
 		if (entityById == null || !entityById.Valid)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)30, "对象Entity不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)30, "对象Entity不合法", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		BaseTagComponent component = ((Entity)entityById.Entity).GetComponent<BaseTagComponent>();

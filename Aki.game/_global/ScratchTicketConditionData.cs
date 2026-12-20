@@ -61,7 +61,7 @@ public class ScratchTicketConditionData
 		int[] array = value.TaskParams();
 		if (array.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "刮刮乐ScratchCardTimesRe参数TaskParams配置错误", new ReadOnlySpan<(string, object)>(("Id", (object)Id)));
+			Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "刮刮乐ScratchCardTimesRe参数TaskParams配置错误", new ReadOnlySpan<(string, object)>(("Id", (object)Id)));
 			return "";
 		}
 		string[] array2 = new string[4]

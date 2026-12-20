@@ -104,7 +104,7 @@ public class GravityFlipModel : ModelBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ((EntityComponent)gravityFlipComp).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)32, "[GravityFlipModel] 未找到重力方向配置", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)32, "[GravityFlipModel] 未找到重力方向配置", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		foreach (IGravityFlipConfig item in gravityFlipDirection)

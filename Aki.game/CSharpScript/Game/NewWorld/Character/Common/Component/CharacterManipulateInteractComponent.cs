@@ -702,12 +702,12 @@ public class CharacterManipulateInteractComponent : EntityComponent, IStaticVari
 			Log instance = Log.Instance;
 			SceneItemExploreInteractComponent? selectedTargetInternal = SelectedTargetInternal;
 			(string, object) reference = ("PbDataId", (selectedTargetInternal == null) ? ((int?)null) : ((EntityComponent)selectedTargetInternal).Entity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
-			instance.Warn((ELogModule)74, (ELogAuthor)32, "[CharacterManipulateInteractComponent]请求执行的行为组为空", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)76, (ELogAuthor)32, "[CharacterManipulateInteractComponent]请求执行的行为组为空", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		ExploreSkillActionRequest val = ExploreSkillActionRequest.Create();
 		val.EntityId = num.Value;
-		Net.Instance.Call((ERequestMessageId)17369, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20712, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -717,7 +717,7 @@ public class CharacterManipulateInteractComponent : EntityComponent, IStaticVari
 			SelectedTargetInternal = null;
 			if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)19712);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)20783);
 			}
 		}), 0);
 	}
@@ -725,6 +725,11 @@ public class CharacterManipulateInteractComponent : EntityComponent, IStaticVari
 	public Vector GetTargetLocation()
 	{
 		return SelectedTargetInternal?.Location ?? BestTarget.Location;
+	}
+
+	public SceneItemExploreInteractComponent? GetCurrentInteractTarget()
+	{
+		return SelectedTargetInternal ?? BestTargetInternal;
 	}
 
 	public void GetShootSwordManipulateInteractActors(TArray<AActor> actors)

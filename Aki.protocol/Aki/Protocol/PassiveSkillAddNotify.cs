@@ -13,13 +13,13 @@ public sealed class PassiveSkillAddNotify : IMessage<PassiveSkillAddNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 10;
 
 	private long entityId_;
 
-	public const int PassiveSkillItemPbListFieldNumber = 5;
+	public const int PassiveSkillItemPbListFieldNumber = 15;
 
-	private static readonly FieldCodec<PassiveSkillItemPb> _repeated_passiveSkillItemPbList_codec = FieldCodec.ForMessage<PassiveSkillItemPb>(42u, PassiveSkillItemPb.Parser);
+	private static readonly FieldCodec<PassiveSkillItemPb> _repeated_passiveSkillItemPbList_codec = FieldCodec.ForMessage<PassiveSkillItemPb>(122u, PassiveSkillItemPb.Parser);
 
 	private readonly RepeatedField<PassiveSkillItemPb> passiveSkillItemPbList_ = new RepeatedField<PassiveSkillItemPb>();
 
@@ -142,12 +142,12 @@ public sealed class PassiveSkillAddNotify : IMessage<PassiveSkillAddNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		passiveSkillItemPbList_.WriteTo(ref output, _repeated_passiveSkillItemPbList_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(EntityId);
 		}
+		passiveSkillItemPbList_.WriteTo(ref output, _repeated_passiveSkillItemPbList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PassiveSkillAddNotify : IMessage<PassiveSkillAddNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
-				passiveSkillItemPbList_.AddEntriesFrom(ref input, _repeated_passiveSkillItemPbList_codec);
-				break;
-			case 64u:
+			case 80u:
 				EntityId = input.ReadInt64();
+				break;
+			case 122u:
+				passiveSkillItemPbList_.AddEntriesFrom(ref input, _repeated_passiveSkillItemPbList_codec);
 				break;
 			}
 		}

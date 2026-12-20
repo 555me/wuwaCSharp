@@ -65,7 +65,7 @@ public class TsAnimNotifyDetachFromVehicle : TsAnimNotifyBase, IUnrealUObject, I
 		}
 		NpcVehicleRiderController.Instance.SetNpcVehicleRideState(((ObjectBase)((EntityComponent)characterActorComponent).Entity).Id, ENpcVehicleRideState.WaitingToFinishDismount);
 		component.TryLeave(((EntityComponent)characterActorComponent).Entity, ELeaveVehicleType.StandUp);
-		Log.Instance.Info((ELogModule)186, (ELogAuthor)58, "AN提前下载具", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)characterActorComponent).Entity).Id)));
+		Log.Instance.Info((ELogModule)189, (ELogAuthor)58, "AN提前下载具", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)characterActorComponent).Entity).Id)));
 		return true;
 	}
 

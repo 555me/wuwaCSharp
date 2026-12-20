@@ -39,5 +39,8 @@ public enum ESimpleGameplayType
 	RideFlyingCar,
 	FrequencyPaint,
 	FrequencyDetect,
-	TurntableConnector
+	FrequencyPaintPhoto,
+	TurntableConnector,
+	GridPainting,
+	MechaRailParkour
 }

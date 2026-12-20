@@ -35,6 +35,10 @@ public class ITakePhoto2Condition : IQuestCondition
 
 	private bool _PhotoModeInited;
 
+	private ITakePhoto2CustomFovRange _CustomFovRangeCache;
+
+	private bool _CustomFovRangeInited;
+
 	public override EChildQuest Type
 	{
 		get
@@ -311,6 +315,32 @@ public class ITakePhoto2Condition : IQuestCondition
 		}
 	}
 
+	public virtual ITakePhoto2CustomFovRange? CustomFovRange
+	{
+		get
+		{
+			if (_CustomFovRangeInited)
+			{
+				return _CustomFovRangeCache;
+			}
+			_CustomFovRangeInited = true;
+			if (FbInstance != null)
+			{
+				_CustomFovRangeCache = ITakePhoto2CustomFovRange.Create(FbInstance.CustomFovRange);
+			}
+			else
+			{
+				_CustomFovRangeCache = PocoInterface?.CustomFovRange;
+			}
+			return _CustomFovRangeCache;
+		}
+		set
+		{
+			GetOrCreatePoco().CustomFovRange = value;
+			_CustomFovRangeInited = false;
+		}
+	}
+
 	public virtual string? EdTidConditionDescription
 	{
 		get
@@ -331,7 +361,7 @@ public class ITakePhoto2Condition : IQuestCondition
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ITakePhoto2Condition 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ITakePhoto2Condition_SetValue());
 	}
@@ -377,6 +407,7 @@ public class ITakePhoto2Condition : IQuestCondition
 			PhotoTargets = PhotoTargets,
 			PhotoMode = PhotoMode,
 			CanDetectWhenNotTracking = CanDetectWhenNotTracking,
+			CustomFovRange = CustomFovRange,
 			EdTidConditionDescription = EdTidConditionDescription
 		};
 	}

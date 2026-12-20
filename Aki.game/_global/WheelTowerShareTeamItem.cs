@@ -14,7 +14,9 @@ public class WheelTowerShareTeamItem : GridProxyAbstract<TeamChallengeInfo>
 		ItemRole,
 		TextureSkillIcon,
 		SkillEmpty,
-		TextScore
+		TextScore,
+		SprBgNor,
+		SprBuffBgRed
 	}
 
 	private GenericLayout<WheelTowerRoleItem, RoleDataWithBranch>? RoleIconLayout;
@@ -27,7 +29,8 @@ public class WheelTowerShareTeamItem : GridProxyAbstract<TeamChallengeInfo>
 			(2, typeof(UUIItem)),
 			(4, typeof(UUIItem)),
 			(3, typeof(UUITexture)),
-			(5, typeof(UUIText))
+			(5, typeof(UUIText)),
+			(7, typeof(UUISprite))
 		};
 	}
 
@@ -38,11 +41,17 @@ public class WheelTowerShareTeamItem : GridProxyAbstract<TeamChallengeInfo>
 
 	public override void Refresh(TeamChallengeInfo data, bool isSelected, int gridIndex)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		NewTowerBuff value = WheelTowerConfig.Instance.GetBuffConfigById(data.BuffIds[0]).Value;
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		int buffId = data.BuffIds[0];
+		NewTowerBuff value = WheelTowerConfig.Instance.GetBuffConfigById(buffId).Value;
 		string icon = value.Icon;
 		SetTextureByPath(icon, GetTexture(3));
+		UUISprite? sprite = GetSprite(7);
+		if (sprite != null)
+		{
+			((UUIItem)sprite).SetUIActive(WheelTowerModel.Instance.IsSpecialBuff(buffId));
+		}
 		LguiUtil.Instance.SetLocalTextNew(GetText(5), "Share_NewTowerTotal_1004", new _003C_003Ez__ReadOnlySingleElementList<object>(data.TeamScore));
 		List<RoleDataWithBranch> list = new List<RoleDataWithBranch>();
 		foreach (RoleSaveInfo roleSaveInfo in data.RoleSaveInfos)

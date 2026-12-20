@@ -28,8 +28,8 @@ public class InstanceDungeonEntranceFlowTrapDefense : InstanceDungeonEntranceFlo
 			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 			//IL_004f: Expected Obj, but got Unknown
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 			int instanceId = InstanceDungeonEntranceModel.Instance.InstanceId;
 			TrapDefenseLevelData? valueOrDefault = TrapDefenseModel.Instance.LevelDataFromInstIdMap.GetValueOrDefault(instanceId);
 			int configId = ((valueOrDefault == null) ? 1 : valueOrDefault.Config.Id);

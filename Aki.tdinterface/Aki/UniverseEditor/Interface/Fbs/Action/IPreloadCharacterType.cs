@@ -21,11 +21,6 @@ public struct IPreloadCharacterType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPreloadCharacterType GetRootAsIPreloadCharacterType(ByteBuffer _bb)
 	{
 		return GetRootAsIPreloadCharacterType(_bb, default);
@@ -47,53 +42,5 @@ public struct IPreloadCharacterType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPreloadCharacterType> CreateIPreloadCharacterType(FlatBufferBuilder builder, EPreloadObjectType Type = EPreloadObjectType.PreloadTrialCharacterForSkill)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPreloadCharacterType(builder);
-	}
-
-	public static void StartIPreloadCharacterType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPreloadObjectType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPreloadCharacterType> EndIPreloadCharacterType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPreloadCharacterType>(builder.EndTable());
-	}
-
-	public IPreloadCharacterTypeT UnPack()
-	{
-		IPreloadCharacterTypeT preloadCharacterTypeT = new IPreloadCharacterTypeT();
-		UnPackTo(preloadCharacterTypeT);
-		return preloadCharacterTypeT;
-	}
-
-	public void UnPackTo(IPreloadCharacterTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPreloadCharacterType> Pack(FlatBufferBuilder builder, IPreloadCharacterTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPreloadCharacterType(builder, _o.Type);
 	}
 }

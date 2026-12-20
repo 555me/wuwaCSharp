@@ -64,20 +64,20 @@ public class ActivityRegressData : ActivityBaseData
 		RegressRawData = data.RegressData;
 		if (RegressRawData == null)
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRegressData.PhraseEx()->", new ReadOnlySpan<(string, object)>(("协议下发的活动数据没有回流活动相关的, data:", (object)RegressRawData)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRegressData.PhraseEx()->", new ReadOnlySpan<(string, object)>(("协议下发的活动数据没有回流活动相关的, data:", (object)RegressRawData)));
 			return;
 		}
 		if (RegressRawData.SignRewards == null)
 		{
-			Log.Instance.Warn((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRegressData.PhraseEx()->", new ReadOnlySpan<(string, object)>(("协议下发的回流活动数据没有签到数据, data:", (object)RegressRawData.SignRewards)));
+			Log.Instance.Warn((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRegressData.PhraseEx()->", new ReadOnlySpan<(string, object)>(("协议下发的回流活动数据没有签到数据, data:", (object)RegressRawData.SignRewards)));
 		}
 		if (RegressRawData.ActivityTasks == null)
 		{
-			Log.Instance.Warn((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRegressData.PhraseEx()->", new ReadOnlySpan<(string, object)>(("协议下发的回流活动数据没有任务数据, data:", (object)RegressRawData.ActivityTasks)));
+			Log.Instance.Warn((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRegressData.PhraseEx()->", new ReadOnlySpan<(string, object)>(("协议下发的回流活动数据没有任务数据, data:", (object)RegressRawData.ActivityTasks)));
 		}
 		if (RegressRawData.ScoreRewards == null)
 		{
-			Log.Instance.Warn((ELogModule)242, (ELogAuthor)64, "回流活动-ActivityRegressData.PhraseEx()->", new ReadOnlySpan<(string, object)>(("协议下发的回流活动数据没有已经领取的积分奖励, data:", (object)RegressRawData.ScoreRewards)));
+			Log.Instance.Warn((ELogModule)245, (ELogAuthor)64, "回流活动-ActivityRegressData.PhraseEx()->", new ReadOnlySpan<(string, object)>(("协议下发的回流活动数据没有已经领取的积分奖励, data:", (object)RegressRawData.ScoreRewards)));
 		}
 		DisposableReward = RegressRawData.DisposableReward;
 		CurrentUseTrialRole = RegressRawData.CurUseTrialRoleId;
@@ -104,41 +104,9 @@ public class ActivityRegressData : ActivityBaseData
 
 	private void ParseTrialRoles(RepeatedField<NewTrialRoleInfo> roleList)
 	{
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		List<ITrialRoleCreateData> list = new List<ITrialRoleCreateData>();
-		HashSet<int> hashSet = new HashSet<int>();
-		foreach (NewTrialRoleInfo role in roleList)
-		{
-			list.Add(new TrialRoleCreateData
-			{
-				TrialRoleId = role.TrialRoleId,
-				IsUnlocked = true
-			});
-			int? num = TrialRoleConfig.Instance?.GetTrialRoleGroupId(role.TrialRoleId);
-			if (num.HasValue)
-			{
-				hashSet.Add(num.Value);
-			}
-		}
-		Dictionary<int, List<TrialRoleInfo>> dictionary = TrialRoleConfig.Instance?.GetTrialRoleAllConfigByType(ETrialRoleType.ReturnSupportTrial);
-		if (dictionary != null)
-		{
-			foreach (KeyValuePair<int, List<TrialRoleInfo>> item in dictionary)
-			{
-				int key = item.Key;
-				List<TrialRoleInfo> value = item.Value;
-				if (!hashSet.Contains(key) && value.Count > 0)
-				{
-					TrialRoleCreateData trialRoleCreateData = new TrialRoleCreateData();
-					TrialRoleInfo val = value[0];
-					trialRoleCreateData.TrialRoleId = val.Id;
-					trialRoleCreateData.IsUnlocked = false;
-					list.Add(trialRoleCreateData);
-				}
-			}
-		}
-		TrialRoleModel.Instance.AddTrialRoles(list);
+		List<int> trialRoleGroupIds = ActivityRegressConfig.Instance.GetTrialRoleGroupIds(Id);
+		List<ITrialRoleCreateData> dataList = TrialRoleConfig.Instance.BuildTrialRoleCreateDataList((IEnumerable<NewTrialRoleInfo>)roleList, trialRoleGroupIds);
+		TrialRoleModel.Instance.AddTrialRoles(dataList);
 	}
 
 	public EActivityRecallState GetActivityState()
@@ -263,7 +231,7 @@ public class ActivityRegressData : ActivityBaseData
 	{
 		if (!ActivityInternalTaskMap.TryGetValue(taskId, out ActivityTask value))
 		{
-			Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRegressData.GetRawTaskData->", new ReadOnlySpan<(string, object)>(("获取回流任务数据失败, 服务器没下发该任务数据 taskId:", (object)taskId)));
+			Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRegressData.GetRawTaskData->", new ReadOnlySpan<(string, object)>(("获取回流任务数据失败, 服务器没下发该任务数据 taskId:", (object)taskId)));
 			return null;
 		}
 		return value;

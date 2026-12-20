@@ -9,6 +9,11 @@ public class FinishingState : StateBase<GuideGroupInfo, EGuideGroupState>
 
 	protected override void OnEnter(EGuideGroupState? lastState)
 	{
+		if (base.Owner.IsStandalone)
+		{
+			base.Owner.NotifyStandaloneEnded(finished: true);
+			return;
+		}
 		bool isFake = base.Owner.IsFake;
 		GuideController.Instance.FinishGuide(base.Owner.Id, isFake);
 		if (base.Owner.FinishPromise != null)

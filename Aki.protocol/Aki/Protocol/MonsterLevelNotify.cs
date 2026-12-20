@@ -13,11 +13,11 @@ public sealed class MonsterLevelNotify : IMessage<MonsterLevelNotify>, IMessage,
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 8;
+	public const int IdFieldNumber = 11;
 
 	private long id_;
 
-	public const int LevelFieldNumber = 15;
+	public const int LevelFieldNumber = 6;
 
 	private int level_;
 
@@ -157,15 +157,15 @@ public sealed class MonsterLevelNotify : IMessage<MonsterLevelNotify>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0L)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt64(Id);
-		}
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Level);
+		}
+		if (Id != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -230,11 +230,11 @@ public sealed class MonsterLevelNotify : IMessage<MonsterLevelNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				Id = input.ReadInt64();
-				break;
-			case 120u:
+			case 48u:
 				Level = input.ReadInt32();
+				break;
+			case 88u:
+				Id = input.ReadInt64();
 				break;
 			}
 		}

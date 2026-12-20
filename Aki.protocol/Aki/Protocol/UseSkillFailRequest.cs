@@ -11,7 +11,7 @@ public sealed class UseSkillFailRequest : IMessage<UseSkillFailRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 6;
+	public const int SkillIdFieldNumber = 10;
 
 	private long skillId_;
 
@@ -126,7 +126,7 @@ public sealed class UseSkillFailRequest : IMessage<UseSkillFailRequest>, IMessag
 	{
 		if (SkillId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteInt64(SkillId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class UseSkillFailRequest : IMessage<UseSkillFailRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -131,7 +131,7 @@ public class LevelEventEntityTurnTo : LevelEventBase
 			val7.Location = component4.ActorLocationProxy.ToProtocolVector();
 			val7.Rotation = val5.ToProtocolRotator();
 			val6.MoveInfos.Add(val7);
-			Net.Instance.Send((EPushMessageId)23337, (IMessage)(object)val6);
+			Net.Instance.Send((EPushMessageId)27962, (IMessage)(object)val6);
 		}
 		TurnParam param = new TurnParam
 		{
@@ -156,7 +156,7 @@ public class LevelEventEntityTurnTo : LevelEventBase
 	{
 		if (EntityHandle == handle)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)27, "实体被移除 LevelEventEntityTurnTo保底结束", new ReadOnlySpan<(string, object)>(("PbDataId", (object)handle.PbDataId)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)27, "实体被移除 LevelEventEntityTurnTo保底结束", new ReadOnlySpan<(string, object)>(("PbDataId", (object)handle.PbDataId)));
 			OnEnd(0);
 		}
 	}

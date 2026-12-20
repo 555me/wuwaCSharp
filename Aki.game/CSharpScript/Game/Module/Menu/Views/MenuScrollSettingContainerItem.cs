@@ -577,7 +577,7 @@ public class MenuScrollSettingContainerItem : UiPanelBase, IDynamicScrollItem<Me
 
 	private void OnRefreshMenuSetting(EFunction functionId)
 	{
-		if (Data != null && Data.FunctionId == functionId)
+		if (Data != null && (Data.FunctionId == functionId || (Data.OptionsNameSourceFunctionId != 0 && Data.OptionsNameSourceFunctionId == (int)functionId)))
 		{
 			RefreshData();
 		}
@@ -661,6 +661,10 @@ public class MenuScrollSettingContainerItem : UiPanelBase, IDynamicScrollItem<Me
 		else if (Data.FunctionId == EFunction.AnisoLevel)
 		{
 			TryPlayConfirmBoxForAnisoLevel(targetValue);
+		}
+		else if (Data.FunctionId == EFunction.NIAGARAQUALITY)
+		{
+			TryPlayConfirmBoxForNiagaraQuality(targetValue);
 		}
 		else
 		{
@@ -755,6 +759,27 @@ public class MenuScrollSettingContainerItem : UiPanelBase, IDynamicScrollItem<Me
 			MenuModel.Instance.IsAnisoLevelOpenChecked = true;
 		}
 		MenuController.Instance.HandleFireSaveMenuChange(Data, targetValue);
+	}
+
+	private void TryPlayConfirmBoxForNiagaraQuality(int targetValue)
+	{
+		MenuData menuData = Data;
+		if (MenuModel.Instance.GetDataCacheOrCurValue(menuData.FunctionId) == targetValue)
+		{
+			return;
+		}
+		if (UKismetSystemLibrary.GetConsoleVariableIntValue("fx.Niagara.RuntimeStripByQuality") != 1)
+		{
+			MenuController.Instance.HandleFireSaveMenuChange(menuData, targetValue);
+			return;
+		}
+		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.RayTracingOn);
+		confirmBoxDataNew.IsEscViewTriggerCallBack = false;
+		confirmBoxDataNew.FunctionMap.Add(2, () =>
+		{
+			MenuController.Instance.HandleFireSaveMenuChange(menuData, targetValue);
+		});
+		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
 	}
 
 	private void TryPlayConfirmBoxForVulkan(int targetValue)

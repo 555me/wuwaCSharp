@@ -8,6 +8,10 @@ public class IFollowShooterJellyFishConfig : IFollowShooterConfig
 {
 	private Aki.UniverseEditor.Interface.Fbs.Component.IFollowShooterJellyFishConfig Instance;
 
+	private List<int>? _ShineEffectsCache;
+
+	private bool _ShineEffectsInited;
+
 	private List<IFollowShooterMontage>? _MontageListCache;
 
 	private bool _MontageListInited;
@@ -38,15 +42,26 @@ public class IFollowShooterJellyFishConfig : IFollowShooterConfig
 		}
 	}
 
-	public virtual int? ShineEffect
+	public virtual List<int>? ShineEffects
 	{
 		get
 		{
+			if (_ShineEffectsInited)
+			{
+				return _ShineEffectsCache;
+			}
+			_ShineEffectsInited = true;
 			if ((Instance.NullMask & 4) == 0)
 			{
 				return null;
 			}
-			return Instance.ShineEffect;
+			int shineEffectsLength = Instance.ShineEffectsLength;
+			_ShineEffectsCache = new List<int>(shineEffectsLength);
+			for (int i = 0; i < shineEffectsLength; i++)
+			{
+				_ShineEffectsCache.Add(Instance.ShineEffects(i));
+			}
+			return _ShineEffectsCache;
 		}
 	}
 

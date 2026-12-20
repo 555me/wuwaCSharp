@@ -11,11 +11,11 @@ public sealed class ShopUpdateResponse : IMessage<ShopUpdateResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int InfoFieldNumber = 12;
+	public const int InfoFieldNumber = 9;
 
 	private ShopInfo info_;
 
@@ -153,12 +153,12 @@ public sealed class ShopUpdateResponse : IMessage<ShopUpdateResponse>, IMessage,
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class ShopUpdateResponse : IMessage<ShopUpdateResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 74u:
 				if (info_ == null)
 				{
 					Info = new ShopInfo();

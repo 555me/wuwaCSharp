@@ -9,6 +9,7 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Module.AdventureGuide;
 using CSharpScript.Game.Module.BlackScreen;
+using CSharpScript.Game.Module.ComboTimeline;
 using CSharpScript.Game.Module.GenericPrompt;
 using CSharpScript.Game.Module.InstanceDungeon.Define;
 using CSharpScript.Game.Module.InstanceDungeon.Define.InstanceDungeonExitHandler;
@@ -35,11 +36,13 @@ public class InstanceDungeonController : UiControllerBase
 
 		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
+		public bool fromTeachingPopup;
+
 		public InstanceDungeonController _003C_003E4__this;
 
-		public int entranceId;
-
 		public int instanceId;
+
+		public int entranceId;
 
 		public List<int> roleIds;
 
@@ -49,27 +52,29 @@ public class InstanceDungeonController : UiControllerBase
 
 		public List<int> towerDefencePhantomId;
 
+		public int requestTimeoutMs;
+
 		private Awaiter<IMessage> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0233: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0238: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0240: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0203: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0256: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025d: Expected Obj, but got Unknown
-			//IL_0218: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013e: Expected Obj, but got Unknown
+			//IL_025c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0261: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0269: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0223: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0286: Expected Obj, but got Unknown
+			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0243: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0326: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0162: Expected Obj, but got Unknown
 			int num = _003C_003E1__state;
 			InstanceDungeonController instanceDungeonController = _003C_003E4__this;
 			bool result;
@@ -77,11 +82,11 @@ public class InstanceDungeonController : UiControllerBase
 			{
 				if (num == 0)
 				{
-					goto IL_01e5;
+					goto IL_0209;
 				}
 				EnterInstRequest val = default;
 				EnterInstResponse val2;
-				if (!instanceDungeonController.SkipTrailRoleCheckEnterDungeon() && RoleController.Instance.IsInRoleTrial() && !instanceDungeonController.CanTrialRoleEnterDungeon(entranceId, instanceId))
+				if (!fromTeachingPopup && !instanceDungeonController.SkipTrailRoleCheckEnterDungeon() && RoleController.Instance.IsInRoleTrial() && !AdventureGuideModel.Instance.IsSameRoleTeachingDungeon(CreatureModel.Instance.GetInstanceId(), instanceId) && !instanceDungeonController.CanTrialRoleEnterDungeon(entranceId, instanceId))
 				{
 					InstanceDungeonEntranceModel.Instance.IsBanMapSound = false;
 					InstanceDungeonModel.Instance.ClearInstanceEnterContentText();
@@ -132,7 +137,7 @@ public class InstanceDungeonController : UiControllerBase
 						BlackScreenController.Instance.AddBlackScreen("None", "PreWarLeaveScene");
 						instanceDungeonController.IsBlackScreenAdded = true;
 						val2 = null;
-						goto IL_01e5;
+						goto IL_0209;
 					}
 					InstanceDungeonEntranceModel.Instance.IsBanMapSound = false;
 					InstanceDungeonModel.Instance.ClearInstanceEnterContentText();
@@ -140,13 +145,13 @@ public class InstanceDungeonController : UiControllerBase
 					result = false;
 				}
 				goto end_IL_000e;
-				IL_01e5:
+				IL_0209:
 				try
 				{
 					Awaiter<IMessage> val3;
 					if (num != 0)
 					{
-						val3 = Net.Instance.CallAsync((ERequestMessageId)18872, (IMessage)(object)val, 0).GetAwaiter();
+						val3 = Net.Instance.CallAsync((ERequestMessageId)28178, (IMessage)(object)val, requestTimeoutMs).GetAwaiter();
 						if (!val3.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -185,7 +190,7 @@ public class InstanceDungeonController : UiControllerBase
 				else if ((int)val2.ErrorCode != 0)
 				{
 					InstanceDungeonEntranceModel.Instance.IsBanMapSound = false;
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)18932, null, showToScreen: true, instanceDungeonController.OverrideErrorCodeStateGetter(val2.ErrorCode));
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)28871, null, showToScreen: true, instanceDungeonController.OverrideErrorCodeStateGetter(val2.ErrorCode));
 					EventSystem.Instance.Emit<ErrorCode>(EEventName.EnterInstanceDungeonFail, val2.ErrorCode);
 					result = false;
 				}
@@ -308,7 +313,7 @@ public class InstanceDungeonController : UiControllerBase
 					Awaiter<IMessage> val3;
 					if (num != 0)
 					{
-						val3 = Net.Instance.CallAsync((ERequestMessageId)20682, (IMessage)(object)val, 0).GetAwaiter();
+						val3 = Net.Instance.CallAsync((ERequestMessageId)21886, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val3.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -334,7 +339,7 @@ public class InstanceDungeonController : UiControllerBase
 				}
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23802);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20505);
 					result = false;
 				}
 				else
@@ -394,6 +399,7 @@ public class InstanceDungeonController : UiControllerBase
 	protected override void OnAddEvents()
 	{
 		EventSystem.Instance.Add(EEventName.GeneralLogicTreeWakeUp, (Action)OnBehaviorTreeWakedUp);
+		EventSystem.Instance.Add<long>(EEventName.OnCreateBehaviorTree, OnCreateBehaviorTree);
 		EventSystem.Instance.Add(EEventName.WorldDoneAndCloseLoading, (Action)WorldDone);
 		EventSystem.Instance.Add<string>(EEventName.InputDistribute, OnInputDistribute);
 		EventSystem.Instance.Add<InstResultNotify>(EEventName.OnInstResultNotify, EventInstResultNotify);
@@ -403,6 +409,7 @@ public class InstanceDungeonController : UiControllerBase
 	protected override void OnRemoveEvents()
 	{
 		EventSystem.Instance.Remove(EEventName.GeneralLogicTreeWakeUp, (Action)OnBehaviorTreeWakedUp);
+		EventSystem.Instance.Remove<long>(EEventName.OnCreateBehaviorTree, OnCreateBehaviorTree);
 		EventSystem.Instance.Remove(EEventName.WorldDoneAndCloseLoading, (Action)WorldDone);
 		EventSystem.Instance.Remove<string>(EEventName.InputDistribute, OnInputDistribute);
 		EventSystem.Instance.Remove<InstResultNotify>(EEventName.OnInstResultNotify, EventInstResultNotify);
@@ -411,20 +418,20 @@ public class InstanceDungeonController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18768, (Action<IMessage, CallbackStatus>)InstPlayDataNotify);
-		Net.Instance.Register((ENotifyMessageId)26696, (Action<IMessage, CallbackStatus>)InstResultNotify);
-		Net.Instance.Register((ENotifyMessageId)25362, (Action<IMessage, CallbackStatus>)TeleportDungeonActionNotify);
-		Net.Instance.Register((ENotifyMessageId)28830, (Action<IMessage, CallbackStatus>)TeleportDungeonForbidNotify);
-		Net.Instance.Register((ENotifyMessageId)21061, (Action<IMessage, CallbackStatus>)InstSaveDataNotify);
+		Net.Instance.Register((ENotifyMessageId)29042, (Action<IMessage, CallbackStatus>)InstPlayDataNotify);
+		Net.Instance.Register((ENotifyMessageId)26197, (Action<IMessage, CallbackStatus>)InstResultNotify);
+		Net.Instance.Register((ENotifyMessageId)28358, (Action<IMessage, CallbackStatus>)TeleportDungeonActionNotify);
+		Net.Instance.Register((ENotifyMessageId)15741, (Action<IMessage, CallbackStatus>)TeleportDungeonForbidNotify);
+		Net.Instance.Register((ENotifyMessageId)23385, (Action<IMessage, CallbackStatus>)InstSaveDataNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18768);
-		Net.Instance.UnRegister((ENotifyMessageId)26696);
-		Net.Instance.UnRegister((ENotifyMessageId)25362);
-		Net.Instance.UnRegister((ENotifyMessageId)28830);
-		Net.Instance.UnRegister((ENotifyMessageId)21061);
+		Net.Instance.UnRegister((ENotifyMessageId)29042);
+		Net.Instance.UnRegister((ENotifyMessageId)26197);
+		Net.Instance.UnRegister((ENotifyMessageId)28358);
+		Net.Instance.UnRegister((ENotifyMessageId)15741);
+		Net.Instance.UnRegister((ENotifyMessageId)23385);
 	}
 
 	public double GetBeInviteOverdueTime(InstanceBeInviteData? info)
@@ -442,7 +449,7 @@ public class InstanceDungeonController : UiControllerBase
 		//IL_0006: Expected Obj, but got Unknown
 		GetInstExchangeRewardRequest val = new GetInstExchangeRewardRequest();
 		val.ExchangeCount = exchangeCount;
-		Net.Instance.Call((ERequestMessageId)25904, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18837, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -458,9 +465,16 @@ public class InstanceDungeonController : UiControllerBase
 
 	private void OnInputDistribute(string input)
 	{
-		if (GameModeController.Instance.IsInInstance() && input == "功能菜单" && !RecallQuestModel.Instance.IsInRecallInstance() && !LevelEventLockInputState.Instance.InputLimitEsc && !ConfirmBoxController.Instance.CheckIsConfirmBoxOpen())
+		if (GameModeController.Instance.IsInInstance() && input == "功能菜单" && !RecallQuestModel.Instance.IsInRecallInstance() && !LevelEventLockInputState.Instance.InputLimitEsc)
 		{
-			OnClickInstanceDungeonExitButton();
+			if (ComboTimelineReplayController.IsReplaying)
+			{
+				ComboTimelineReplayController.RequestSkip();
+			}
+			else if (!ConfirmBoxController.Instance.CheckIsConfirmBoxOpen())
+			{
+				OnClickInstanceDungeonExitButton();
+			}
 		}
 	}
 
@@ -486,7 +500,7 @@ public class InstanceDungeonController : UiControllerBase
 		}
 	}
 
-	public void OpenNormalInstanceDungeonExitConfirmBox(int id, Action? confirmBack, Action? cancelBack, bool isButton)
+	public void OpenNormalInstanceDungeonExitConfirmBox(int id, Action? confirmBack, Action? cancelBack, bool isButton, Action<ConfirmBoxDataNew>? configureConfirmBox = null)
 	{
 		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 		bool needOpenReChallengeConfirmBox = NeedOpenReChallengeConfirmBox();
@@ -515,6 +529,7 @@ public class InstanceDungeonController : UiControllerBase
 		confirmBoxDataNew.FunctionMap[0] = cancelBack;
 		confirmBoxDataNew.FunctionMap[1] = value;
 		confirmBoxDataNew.FunctionMap[2] = ConfirmCallback;
+		configureConfirmBox?.Invoke(confirmBoxDataNew);
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
 		void ConfirmCallback()
 		{
@@ -583,12 +598,14 @@ public class InstanceDungeonController : UiControllerBase
 		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0113: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
 		int id = InstanceDungeonEntranceModel.Instance.SelectInstanceId;
 		if (GameModeController.Instance.IsInInstance())
 		{
@@ -601,7 +618,7 @@ public class InstanceDungeonController : UiControllerBase
 			valueOrDefault = config.GetValueOrDefault();
 			if (valueOrDefault.InstSubType == 19)
 			{
-				goto IL_0140;
+				goto IL_0164;
 			}
 		}
 		if (config.HasValue)
@@ -609,7 +626,7 @@ public class InstanceDungeonController : UiControllerBase
 			valueOrDefault = config.GetValueOrDefault();
 			if (valueOrDefault.InstSubType == 20)
 			{
-				goto IL_0140;
+				goto IL_0164;
 			}
 		}
 		if (config.HasValue)
@@ -617,7 +634,7 @@ public class InstanceDungeonController : UiControllerBase
 			valueOrDefault = config.GetValueOrDefault();
 			if (valueOrDefault.InstSubType == 24)
 			{
-				goto IL_0140;
+				goto IL_0164;
 			}
 		}
 		if (config.HasValue)
@@ -625,7 +642,7 @@ public class InstanceDungeonController : UiControllerBase
 			valueOrDefault = config.GetValueOrDefault();
 			if (valueOrDefault.InstSubType == 21)
 			{
-				goto IL_0140;
+				goto IL_0164;
 			}
 		}
 		if (config.HasValue)
@@ -633,7 +650,7 @@ public class InstanceDungeonController : UiControllerBase
 			valueOrDefault = config.GetValueOrDefault();
 			if (valueOrDefault.InstSubType == 22)
 			{
-				goto IL_0140;
+				goto IL_0164;
 			}
 		}
 		if (config.HasValue)
@@ -641,7 +658,15 @@ public class InstanceDungeonController : UiControllerBase
 			valueOrDefault = config.GetValueOrDefault();
 			if (valueOrDefault.InstSubType == 25)
 			{
-				goto IL_0140;
+				goto IL_0164;
+			}
+		}
+		if (config.HasValue)
+		{
+			valueOrDefault = config.GetValueOrDefault();
+			if (valueOrDefault.InstSubType == 68)
+			{
+				goto IL_0164;
 			}
 		}
 		if (config.HasValue)
@@ -649,7 +674,7 @@ public class InstanceDungeonController : UiControllerBase
 			valueOrDefault = config.GetValueOrDefault();
 			if (valueOrDefault.InstSubType == 33)
 			{
-				goto IL_0140;
+				goto IL_0164;
 			}
 		}
 		if (!config.HasValue)
@@ -658,16 +683,16 @@ public class InstanceDungeonController : UiControllerBase
 		}
 		valueOrDefault = config.GetValueOrDefault();
 		return valueOrDefault.InstSubType == 42;
-		IL_0140:
+		IL_0164:
 		return true;
 	}
 
 	[AsyncStateMachine(typeof(_003CPrewarTeamFightRequest_003Ed__15))]
-	public UniTask<bool> PrewarTeamFightRequest(int instanceId, List<int> roleIds, int entranceId = 0, int posEntityId = 0, TransitionOptionPb? transitionOption = null, List<int>? towerDefencePhantomId = null)
+	public UniTask<bool> PrewarTeamFightRequest(int instanceId, List<int> roleIds, int entranceId = 0, int posEntityId = 0, TransitionOptionPb? transitionOption = null, List<int>? towerDefencePhantomId = null, int requestTimeoutMs = 0, bool fromTeachingPopup = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 		_003CPrewarTeamFightRequest_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
@@ -677,6 +702,8 @@ public class InstanceDungeonController : UiControllerBase
 		obj.posEntityId = posEntityId;
 		obj.transitionOption = transitionOption;
 		obj.towerDefencePhantomId = towerDefencePhantomId;
+		obj.requestTimeoutMs = requestTimeoutMs;
+		obj.fromTeachingPopup = fromTeachingPopup;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CPrewarTeamFightRequest_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
@@ -694,6 +721,20 @@ public class InstanceDungeonController : UiControllerBase
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CSingleInstReChallengeRequest_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	private void OnCreateBehaviorTree(long treeIncId)
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Invalid comparison between Unknown and I4
+		if (GameModeModel.Instance.WorldDone && GeneralLogicTreeModel.Instance.IsWakeUp && GameModeController.Instance.IsInInstance())
+		{
+			BaseBehaviorTree baseBehaviorTree = InstanceDungeonModel.Instance.GetInstanceDungeonInfo()?.Tree;
+			if (baseBehaviorTree != null && baseBehaviorTree.TreeIncId == treeIncId && (int)baseBehaviorTree.BtType == 3 && !baseBehaviorTree.GetBlackBoard().IsSleeping)
+			{
+				baseBehaviorTree.SetTrack(value: true);
+			}
+		}
 	}
 
 	private void OnBehaviorTreeWakedUp()
@@ -762,9 +803,13 @@ public class InstanceDungeonController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		InstPlayDataNotify val = (InstPlayDataNotify)msg;
-		Log.Instance.Info((ELogModule)103, (ELogAuthor)5, "副本信息通知", new ReadOnlySpan<(string, object)>(("副本玩法Id:", (object)val.Id)));
+		Log.Instance.Info((ELogModule)105, (ELogAuthor)5, "副本信息通知", new ReadOnlySpan<(string, object)>(("副本玩法Id:", (object)val.Id)));
 		InstanceDungeonModel.Instance.ResetInstanceRoundState();
 		InstanceDungeonModel.Instance.CreateInstanceInfo(val.Id);
+		if (GameModeModel.Instance.WorldDone)
+		{
+			InstanceDungeonModel.Instance.CurrentInstanceIsFinish = ExchangeRewardModel.Instance.IsFinishInstance(InstanceDungeonEntranceModel.Instance.InstanceId);
+		}
 	}
 
 	private void EventInstResultNotify(InstResultNotify data)
@@ -777,7 +822,7 @@ public class InstanceDungeonController : UiControllerBase
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Expected Obj, but got Unknown
 		InstResultNotify val = (InstResultNotify)msg;
-		Log.Instance.Info((ELogModule)103, (ELogAuthor)5, "副本结束通知", new ReadOnlySpan<(string, object)>(("副本Id:", (object)val.Id)));
+		Log.Instance.Info((ELogModule)105, (ELogAuthor)5, "副本结束通知", new ReadOnlySpan<(string, object)>(("副本Id:", (object)val.Id)));
 		if (val.Id == CreatureModel.Instance.GetInstanceId())
 		{
 			InstanceDungeonModel.Instance.InstanceFinishSuccess = (val.Succ ? EInstanceFinishState.Success : EInstanceFinishState.Fail);
@@ -906,7 +951,7 @@ public class InstanceDungeonController : UiControllerBase
 			InstanceDungeonEntranceModel.Instance.IsBanMapSound = false;
 		}
 		val.ContinueLastInst = TeleportDungeonContinueLastInst;
-		Net.Instance.Call((ERequestMessageId)17415, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28981, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -916,7 +961,7 @@ public class InstanceDungeonController : UiControllerBase
 			if ((int)val2.Code != 0)
 			{
 				InstanceDungeonEntranceModel.Instance.IsBanMapSound = false;
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)18932);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)28871);
 			}
 		}), 0);
 		InstanceDungeonModel.Instance.LastEnterRoleList = roleIds;
@@ -985,7 +1030,7 @@ public class InstanceDungeonController : UiControllerBase
 
 	public void UpdateTrialRoleDungeonWhiteList(int[] canEnterDungeonList)
 	{
-		Log.Instance.Info((ELogModule)103, (ELogAuthor)49, "更新试用角色副本白名单", new ReadOnlySpan<(string, object)>(("DungeonList", (object)canEnterDungeonList)));
+		Log.Instance.Info((ELogModule)105, (ELogAuthor)49, "更新试用角色副本白名单", new ReadOnlySpan<(string, object)>(("DungeonList", (object)canEnterDungeonList)));
 		List<int> trialRoleDungeonWhiteList = InstanceDungeonModel.Instance.TrialRoleDungeonWhiteList;
 		trialRoleDungeonWhiteList.Clear();
 		trialRoleDungeonWhiteList.AddRange(canEnterDungeonList);

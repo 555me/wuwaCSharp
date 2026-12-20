@@ -54,7 +54,10 @@ public static class ERedDotNameExtensions
 			ERedDotName.FunctionSetting => "FunctionSetting", 
 			ERedDotName.FunctionPhoneMsg => "FunctionPhoneMsg", 
 			ERedDotName.FunctionWeatherCentral => "FunctionWeatherCentral", 
+			ERedDotName.FunctionVehicle => "FunctionVehicle", 
+			ERedDotName.VehicleSwitch => "VehicleSwitch", 
 			ERedDotName.FunctionMotorDevelop => "FunctionMotorDevelop", 
+			ERedDotName.FunctionMechaDevelop => "FunctionMechaDevelop", 
 			ERedDotName.PhoneMsgChatItemRedDot => "PhoneMsgChatItemRedDot", 
 			ERedDotName.PhoneMsgChatPartnerRedDot => "PhoneMsgChatPartnerRedDot", 
 			ERedDotName.PhoneMsgChatPartnerRedDotGiftIcon => "PhoneMsgChatPartnerRedDotGiftIcon", 
@@ -327,6 +330,23 @@ public static class ERedDotNameExtensions
 			ERedDotName.GiantCommission => "GiantCommission", 
 			ERedDotName.RedDotSolarSchoolQuest => "RedDotSolarSchoolQuest", 
 			ERedDotName.RedDotSolarSchoolQuestItem => "RedDotSolarSchoolQuestItem", 
+			ERedDotName.FunctionChronicle => "FunctionChronicle", 
+			ERedDotName.ChronicleFirstOpen => "ChronicleFirstOpen", 
+			ERedDotName.ChronicleNewZone => "ChronicleNewZone", 
+			ERedDotName.ChronicleNewZoneItem => "ChronicleNewZoneItem", 
+			ERedDotName.FunctionMainLineProgress => "FunctionMainLineProgress", 
+			ERedDotName.MechaModel => "MechaModel", 
+			ERedDotName.MechaAttributeTab => "MechaAttributeTab", 
+			ERedDotName.MechaLevelUp => "MechaLevelUp", 
+			ERedDotName.MechaDiyTab => "MechaDiyTab", 
+			ERedDotName.MechaSkillTab => "MechaSkillTab", 
+			ERedDotName.MechaSkillItem => "MechaSkillItem", 
+			ERedDotName.MechaStuntTab => "MechaStuntTab", 
+			ERedDotName.MechaFreeStunt => "MechaFreeStunt", 
+			ERedDotName.MechaFreeStuntItem => "MechaFreeStuntItem", 
+			ERedDotName.MechaDynamicStunt => "MechaDynamicStunt", 
+			ERedDotName.MechaDynamicStuntItem => "MechaDynamicStuntItem", 
+			ERedDotName.MechaSceneButton => "MechaSceneButton", 
 			_ => value.ToString(), 
 		};
 	}
@@ -493,8 +513,17 @@ public static class ERedDotNameExtensions
 		case "FunctionWeatherCentral":
 			value = ERedDotName.FunctionWeatherCentral;
 			return true;
+		case "FunctionVehicle":
+			value = ERedDotName.FunctionVehicle;
+			return true;
+		case "VehicleSwitch":
+			value = ERedDotName.VehicleSwitch;
+			return true;
 		case "FunctionMotorDevelop":
 			value = ERedDotName.FunctionMotorDevelop;
+			return true;
+		case "FunctionMechaDevelop":
+			value = ERedDotName.FunctionMechaDevelop;
 			return true;
 		case "PhoneMsgChatItemRedDot":
 			value = ERedDotName.PhoneMsgChatItemRedDot;
@@ -1312,6 +1341,57 @@ public static class ERedDotNameExtensions
 		case "RedDotSolarSchoolQuestItem":
 			value = ERedDotName.RedDotSolarSchoolQuestItem;
 			return true;
+		case "FunctionChronicle":
+			value = ERedDotName.FunctionChronicle;
+			return true;
+		case "ChronicleFirstOpen":
+			value = ERedDotName.ChronicleFirstOpen;
+			return true;
+		case "ChronicleNewZone":
+			value = ERedDotName.ChronicleNewZone;
+			return true;
+		case "ChronicleNewZoneItem":
+			value = ERedDotName.ChronicleNewZoneItem;
+			return true;
+		case "FunctionMainLineProgress":
+			value = ERedDotName.FunctionMainLineProgress;
+			return true;
+		case "MechaModel":
+			value = ERedDotName.MechaModel;
+			return true;
+		case "MechaAttributeTab":
+			value = ERedDotName.MechaAttributeTab;
+			return true;
+		case "MechaLevelUp":
+			value = ERedDotName.MechaLevelUp;
+			return true;
+		case "MechaDiyTab":
+			value = ERedDotName.MechaDiyTab;
+			return true;
+		case "MechaSkillTab":
+			value = ERedDotName.MechaSkillTab;
+			return true;
+		case "MechaSkillItem":
+			value = ERedDotName.MechaSkillItem;
+			return true;
+		case "MechaStuntTab":
+			value = ERedDotName.MechaStuntTab;
+			return true;
+		case "MechaFreeStunt":
+			value = ERedDotName.MechaFreeStunt;
+			return true;
+		case "MechaFreeStuntItem":
+			value = ERedDotName.MechaFreeStuntItem;
+			return true;
+		case "MechaDynamicStunt":
+			value = ERedDotName.MechaDynamicStunt;
+			return true;
+		case "MechaDynamicStuntItem":
+			value = ERedDotName.MechaDynamicStuntItem;
+			return true;
+		case "MechaSceneButton":
+			value = ERedDotName.MechaSceneButton;
+			return true;
 		default:
 			value = ERedDotName.Test;
 			return false;
@@ -1320,47 +1400,49 @@ public static class ERedDotNameExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[321]
+		return new string[341]
 		{
 			"Test", "BattleViewMenu", "BattleViewResonanceButton", "BattleViewShopButton", "BattleViewGachaButton", "MailFilterAll", "FilterImportant", "FilterUnScanned", "RoleSystemRoleList", "RoleAttributeTab",
 			"RoleAttributeTabLevelUp", "RoleAttributeTabBreakUp", "RoleSkin", "RoleChange", "FlySkinTab", "FlySkinChildTab", "HuluSkinTab", "RoleOrnamentTab", "RoleWeaponTabBreakUp", "RoleFavorTab",
 			"RoleSkillTabPhantomSkill", "RoleChipTab", "RoleChipTabHole", "RoleResonanceTab", "RoleResonanceTabHole", "RedDotResonanceBtn", "RoleSelectionList", "FunctionRole", "FunctionPhantom", "FunctionFriend",
 			"FunctionGacha", "FunctionTutorial", "FunctionAdventure", "FunctionCalabash", "FunctionInventory", "FunctionMail", "FunctionNotice", "FunctionPayShop", "FunctionPhantomExploreSet", "FunctionMailBind",
-			"FunctionKuroStreet", "FunctionMap", "FunctionPhotograph", "PreDownload", "PreDownloadComplete", "FunctionSetting", "FunctionPhoneMsg", "FunctionWeatherCentral", "FunctionMotorDevelop", "PhoneMsgChatItemRedDot",
-			"PhoneMsgChatPartnerRedDot", "PhoneMsgChatPartnerRedDotGiftIcon", "MapAreaExplore", "MapAreaBoxReward", "MapAreaShowTabCountry", "MapAreaShowTabState", "MapAreaShowTabArea", "ShipTower", "ShipTowerReward", "CalabashTab",
-			"VisionRecovery", "VisionRefine", "FriendNewApplication", "ChatRoom", "ChatView", "TutorialItemNew", "TutorialTypeNew", "AdventureManual", "AdventureBattleButton", "AdventureFirstAward",
-			"AdventureFirstAwardCategory", "AdventureFirstAwardResult", "AdventureDailyActivityTab", "AdventureDailyActivityTabDaily", "AdventureDailyActivityTabWeekly", "AdventureNewSoundAreaTab", "AdventureNewSoundAreaGeneral", "AdventureChallengeTab", "AdventurePeriodicityTab", "InfluenceReputation",
-			"InfluenceReward", "CookerLevel", "CookerLevelMain", "BattlePass", "BattlePassTask", "BattlePassReward", "BattlePassAlwaysTaskTab", "BattlePassWeekTaskTab", "BattlePassDayTaskTab", "RoleHandBook",
-			"RoleHandBookActiveButton", "ComposeReagentProduction", "ItemHandBook", "PhantomHandBook", "Achievement", "AchievementCategory", "ActivityEntrance", "CommonActivityPage", "ActivityRun", "BattleViewQuestButton",
-			"QuestViewItem", "QuestTab", "FunctionViewQuestBtn", "InventoryVirtual", "InventoryCommon", "InventoryWeapon", "InventoryPhantom", "InventoryCollection", "InventoryMaterial", "InventoryMission",
-			"InventorySpecial", "InventoryCard", "TowerReward", "TowerRewardByDifficulties", "IdentifyTab", "VisionOneKeyEquip", "VisionTabRedDot", "VisionGridRedDot", "PayShopInstance", "PayShopTab",
-			"CustomerService", "Introduction", "RogueSkillUnlock", "RoguelikeAchievement", "RoguelikeShop", "RoguelikeAchievementGroup", "RogueResIllustratedTokenTab", "RogueResIllustratedNormalTab", "RogueResIllustratedMapTab", "RogueResIllustrated",
-			"RogueResTask", "RogueResShop", "RogueResInst", "RogueResSkillTree", "RogueResEnding", "BossRushReward", "MowingTowerReward", "TowerDefenseReward", "TowerDefenseInstance", "RedDotMowingRiskReward",
-			"RedDotMowingRiskBuffAll", "FragmentMemoryReward", "FragmentMemoryEntrance", "FragmentMemoryTopic", "FragmentMemoryTopicCollectRedDot", "BattlePassPayButton", "PersonalInfo", "PersonalCard", "PersonalTitle", "PersonalBirthday",
-			"PersonalImageBook", "ActivityRecallSignEntry", "ActivityRecallTask", "ActivityRegressQuestionnaire", "ActivityRegressShopDiscount", "ActivityRegressDoubleDrop", "ActivityRegressCultivate", "ActivityRegressConstantTask", "ActivityRegressTrialRole", "ActivityRegressBp",
-			"ActivityRegressBpTask", "ActivityRegressBpReward", "ActivityRegressDisposableReward", "ActivityRegressRecommend", "ActivityRegressAdventure", "ActivityRegressRewardBtn", "VisionLevelUpSetting", "MoonChasingAllQuest", "MoonChasingMainlineTab", "MoonChasingBranchTab",
-			"MoonChasingHandbook", "MoonChasingReward", "MoonChasingShop", "MoonChasingRewardAndShop", "MoonChasingBuilding", "MoonChasingRole", "MoonChasingDelegation", "ActivityCorniceMeeting", "Spring25AllLetter", "Spring25Reward",
-			"Spring25Invite", "Spring25Enter", "FarmGoldReward", "FishingTech", "FishingRoleTechNode", "FishingRoleToggleTech", "FishingNormalTechNode", "FishingNormalTech", "FishingRoleTech", "InviteNewbie",
-			"BabelTowerQuestRedDot", "BabelTowerNewLevelDifficulty", "BabelTowerNewLevel", "CiacconaProgressReward", "CiacconaEndingReward", "CiacconaSubEndingReward", "DangoMonopoly", "DangoMonopolyTask", "DangoMonopolyDiceNum", "DangoMonopolyRound",
-			"Morale", "MoraleScoreBox", "MoraleFlagBox", "MoraleBuff", "MoraleAreaBuff", "TrapDefense", "TrapDefenseFixedReward", "TrapDefenseLimitReward", "TrapDefenseMainLevel", "TrapDefenseLevelModeLevelReachOpenTime",
-			"TrapDefenseRougeLevel", "TrapDefenseTalentTree", "TrapDefenseDevelopBranchAll", "TrapDefenseDevelopBranchAuxiliary", "TrapDefenseDevelopBranchBuilding", "TrapDefenseRougeModeLevelReachOpenTime", "TrapDefenseRougeModeOpen", "TrapDefenseBdSum", "TrapDefenseBdBuffNewUnlock", "RedDotVersionCheck",
-			"RedDotDangoCommonReward", "RedDotDangoLimitReward", "RedDotDangoPayShop", "RedDotDangoDevelop", "RedDotDangoRole", "RedDotDangoFormation", "RedDotDangoFormationRole", "RedDotRacingBetsActivityReward", "RedDotRacingBetsActivityInternalReward", "RedDotPhantomArenaLimitReward",
-			"RedDotPhantomArenaTaskReward", "RedDotPhantomArenaShopUpdate", "RedDotPhantomArenaCardReward", "RedDotPhantomArenaBadgeReward", "RedDotPhantomArenaLevelReward", "RedDotPhantomArenaCollect", "RedDotPhantomArenaRole", "RedDotPhantomArenaGym", "RedDotPhantomArenaActivity", "RedDotPhantomArenaMapUnlock",
-			"RedDotPhantomArenaMapUnlockDropDownItem", "CumulativeShopTaskTabRedDot", "BeginnerCarnivalTaskTabRedDot", "LifePointDrawChallengeRedDot", "LifePointDrawGroupRedDot", "ActivityFunPlay", "InfrShop", "InfrLimitedTask", "InfrArchive", "Infrastructure",
-			"VillageInfrTask", "VillageInfrTree", "VillageInfr", "RedDotNewPlayerSupportTrialRoleEntrance", "RedDotNewPlayerSupportAdventure", "RedDotTrialRoleGroup", "LineCrossChallengeRedDot", "LineCrossGroupRedDot", "RedDotWeaponResonanceTab", "RedDotPhantomInteractUnlock",
-			"RedDotPhantomInteractEditEntry", "RedDotPhantomInteractRouletteGrid", "MotorcycleLevelTab", "MotorcycleTechTreeTab", "MotorcycleTreeTypeTechTab", "MotorcycleTreeTypeTechTabNew", "MotorcycleTreeTypeTaskTab", "MotorcycleTaskTab", "MotorcycleDiyTab", "MotorcycleSceneButtonRedDot",
-			"MotorcycleDiyFrameTab", "MotorcycleDiyStickerTab", "MotorcycleDiyStickerPartTab", "MotorcycleDiyDecorationTab", "MotorcycleDiyDecorationPartTab", "MotorcycleDiyFramePreTab", "MotorcycleDiyStickerPreTab", "MotorcycleDiyStickerPrePartTab", "MotorcycleDiyDecorationPreTab", "MotorcycleDiyDecorationPrePartTab",
-			"ActivityDirectTrainProEntry", "FeedbackReward", "RedDotCyberPunkTask", "RedDotCyberPunkTaskTab", "RedDotCyberPunkTrialRole", "RedDotCyberPunkBoss", "RedDotCyberPunkReward", "SpringManorGameEntrance", "DrinksUnlockLevel", "GuessJokerUnlockLevel",
-			"SpringManorAlbumReward", "SpringManorBrochureReward", "FurnitureEntranceRedDot", "RhythmShipTimeLimitTask", "RhythmShipTask", "RhythmShipTaskTab", "BossPilingReward", "RedDotFlagChallengeActivityReward", "RedDotFlagChallengeActivityLevelNewlyUnlocked", "RedDotFlagChallengeActivityBuffNewlyUnlocked",
-			"RedDotFlagChallengeActivityBuffItemNewlyUnlocked", "RedDotFlagChallengeBattleBuffNewlyUnlocked", "RedDotPinballRole", "RedDotPinballRoleFunction", "RedDotKurotatoRole", "RedDotKurotatoWeaponAndProp", "RedDotKurotatoWeapon", "RedDotKurotatoProp", "RedDotKurotatoNormalRewardBtn", "RedDotKurotatoLimitRewardBtn",
-			"RedDotKurotatoLimitRewardTabItem", "SheriffMap", "RedDotRoverlikeQuestRewardBtn", "RedDotRoverlikeShopRewardBtn", "GiantMindsetEntry", "GiantDeliverable", "GiantAccessNew", "GiantInteract", "GiantCommission", "RedDotSolarSchoolQuest",
-			"RedDotSolarSchoolQuestItem"
+			"FunctionKuroStreet", "FunctionMap", "FunctionPhotograph", "PreDownload", "PreDownloadComplete", "FunctionSetting", "FunctionPhoneMsg", "FunctionWeatherCentral", "FunctionVehicle", "VehicleSwitch",
+			"FunctionMotorDevelop", "FunctionMechaDevelop", "PhoneMsgChatItemRedDot", "PhoneMsgChatPartnerRedDot", "PhoneMsgChatPartnerRedDotGiftIcon", "MapAreaExplore", "MapAreaBoxReward", "MapAreaShowTabCountry", "MapAreaShowTabState", "MapAreaShowTabArea",
+			"ShipTower", "ShipTowerReward", "CalabashTab", "VisionRecovery", "VisionRefine", "FriendNewApplication", "ChatRoom", "ChatView", "TutorialItemNew", "TutorialTypeNew",
+			"AdventureManual", "AdventureBattleButton", "AdventureFirstAward", "AdventureFirstAwardCategory", "AdventureFirstAwardResult", "AdventureDailyActivityTab", "AdventureDailyActivityTabDaily", "AdventureDailyActivityTabWeekly", "AdventureNewSoundAreaTab", "AdventureNewSoundAreaGeneral",
+			"AdventureChallengeTab", "AdventurePeriodicityTab", "InfluenceReputation", "InfluenceReward", "CookerLevel", "CookerLevelMain", "BattlePass", "BattlePassTask", "BattlePassReward", "BattlePassAlwaysTaskTab",
+			"BattlePassWeekTaskTab", "BattlePassDayTaskTab", "RoleHandBook", "RoleHandBookActiveButton", "ComposeReagentProduction", "ItemHandBook", "PhantomHandBook", "Achievement", "AchievementCategory", "ActivityEntrance",
+			"CommonActivityPage", "ActivityRun", "BattleViewQuestButton", "QuestViewItem", "QuestTab", "FunctionViewQuestBtn", "InventoryVirtual", "InventoryCommon", "InventoryWeapon", "InventoryPhantom",
+			"InventoryCollection", "InventoryMaterial", "InventoryMission", "InventorySpecial", "InventoryCard", "TowerReward", "TowerRewardByDifficulties", "IdentifyTab", "VisionOneKeyEquip", "VisionTabRedDot",
+			"VisionGridRedDot", "PayShopInstance", "PayShopTab", "CustomerService", "Introduction", "RogueSkillUnlock", "RoguelikeAchievement", "RoguelikeShop", "RoguelikeAchievementGroup", "RogueResIllustratedTokenTab",
+			"RogueResIllustratedNormalTab", "RogueResIllustratedMapTab", "RogueResIllustrated", "RogueResTask", "RogueResShop", "RogueResInst", "RogueResSkillTree", "RogueResEnding", "BossRushReward", "MowingTowerReward",
+			"TowerDefenseReward", "TowerDefenseInstance", "RedDotMowingRiskReward", "RedDotMowingRiskBuffAll", "FragmentMemoryReward", "FragmentMemoryEntrance", "FragmentMemoryTopic", "FragmentMemoryTopicCollectRedDot", "BattlePassPayButton", "PersonalInfo",
+			"PersonalCard", "PersonalTitle", "PersonalBirthday", "PersonalImageBook", "ActivityRecallSignEntry", "ActivityRecallTask", "ActivityRegressQuestionnaire", "ActivityRegressShopDiscount", "ActivityRegressDoubleDrop", "ActivityRegressCultivate",
+			"ActivityRegressConstantTask", "ActivityRegressTrialRole", "ActivityRegressBp", "ActivityRegressBpTask", "ActivityRegressBpReward", "ActivityRegressDisposableReward", "ActivityRegressRecommend", "ActivityRegressAdventure", "ActivityRegressRewardBtn", "VisionLevelUpSetting",
+			"MoonChasingAllQuest", "MoonChasingMainlineTab", "MoonChasingBranchTab", "MoonChasingHandbook", "MoonChasingReward", "MoonChasingShop", "MoonChasingRewardAndShop", "MoonChasingBuilding", "MoonChasingRole", "MoonChasingDelegation",
+			"ActivityCorniceMeeting", "Spring25AllLetter", "Spring25Reward", "Spring25Invite", "Spring25Enter", "FarmGoldReward", "FishingTech", "FishingRoleTechNode", "FishingRoleToggleTech", "FishingNormalTechNode",
+			"FishingNormalTech", "FishingRoleTech", "InviteNewbie", "BabelTowerQuestRedDot", "BabelTowerNewLevelDifficulty", "BabelTowerNewLevel", "CiacconaProgressReward", "CiacconaEndingReward", "CiacconaSubEndingReward", "DangoMonopoly",
+			"DangoMonopolyTask", "DangoMonopolyDiceNum", "DangoMonopolyRound", "Morale", "MoraleScoreBox", "MoraleFlagBox", "MoraleBuff", "MoraleAreaBuff", "TrapDefense", "TrapDefenseFixedReward",
+			"TrapDefenseLimitReward", "TrapDefenseMainLevel", "TrapDefenseLevelModeLevelReachOpenTime", "TrapDefenseRougeLevel", "TrapDefenseTalentTree", "TrapDefenseDevelopBranchAll", "TrapDefenseDevelopBranchAuxiliary", "TrapDefenseDevelopBranchBuilding", "TrapDefenseRougeModeLevelReachOpenTime", "TrapDefenseRougeModeOpen",
+			"TrapDefenseBdSum", "TrapDefenseBdBuffNewUnlock", "RedDotVersionCheck", "RedDotDangoCommonReward", "RedDotDangoLimitReward", "RedDotDangoPayShop", "RedDotDangoDevelop", "RedDotDangoRole", "RedDotDangoFormation", "RedDotDangoFormationRole",
+			"RedDotRacingBetsActivityReward", "RedDotRacingBetsActivityInternalReward", "RedDotPhantomArenaLimitReward", "RedDotPhantomArenaTaskReward", "RedDotPhantomArenaShopUpdate", "RedDotPhantomArenaCardReward", "RedDotPhantomArenaBadgeReward", "RedDotPhantomArenaLevelReward", "RedDotPhantomArenaCollect", "RedDotPhantomArenaRole",
+			"RedDotPhantomArenaGym", "RedDotPhantomArenaActivity", "RedDotPhantomArenaMapUnlock", "RedDotPhantomArenaMapUnlockDropDownItem", "CumulativeShopTaskTabRedDot", "BeginnerCarnivalTaskTabRedDot", "LifePointDrawChallengeRedDot", "LifePointDrawGroupRedDot", "ActivityFunPlay", "InfrShop",
+			"InfrLimitedTask", "InfrArchive", "Infrastructure", "VillageInfrTask", "VillageInfrTree", "VillageInfr", "RedDotNewPlayerSupportTrialRoleEntrance", "RedDotNewPlayerSupportAdventure", "RedDotTrialRoleGroup", "LineCrossChallengeRedDot",
+			"LineCrossGroupRedDot", "RedDotWeaponResonanceTab", "RedDotPhantomInteractUnlock", "RedDotPhantomInteractEditEntry", "RedDotPhantomInteractRouletteGrid", "MotorcycleLevelTab", "MotorcycleTechTreeTab", "MotorcycleTreeTypeTechTab", "MotorcycleTreeTypeTechTabNew", "MotorcycleTreeTypeTaskTab",
+			"MotorcycleTaskTab", "MotorcycleDiyTab", "MotorcycleSceneButtonRedDot", "MotorcycleDiyFrameTab", "MotorcycleDiyStickerTab", "MotorcycleDiyStickerPartTab", "MotorcycleDiyDecorationTab", "MotorcycleDiyDecorationPartTab", "MotorcycleDiyFramePreTab", "MotorcycleDiyStickerPreTab",
+			"MotorcycleDiyStickerPrePartTab", "MotorcycleDiyDecorationPreTab", "MotorcycleDiyDecorationPrePartTab", "ActivityDirectTrainProEntry", "FeedbackReward", "RedDotCyberPunkTask", "RedDotCyberPunkTaskTab", "RedDotCyberPunkTrialRole", "RedDotCyberPunkBoss", "RedDotCyberPunkReward",
+			"SpringManorGameEntrance", "DrinksUnlockLevel", "GuessJokerUnlockLevel", "SpringManorAlbumReward", "SpringManorBrochureReward", "FurnitureEntranceRedDot", "RhythmShipTimeLimitTask", "RhythmShipTask", "RhythmShipTaskTab", "BossPilingReward",
+			"RedDotFlagChallengeActivityReward", "RedDotFlagChallengeActivityLevelNewlyUnlocked", "RedDotFlagChallengeActivityBuffNewlyUnlocked", "RedDotFlagChallengeActivityBuffItemNewlyUnlocked", "RedDotFlagChallengeBattleBuffNewlyUnlocked", "RedDotPinballRole", "RedDotPinballRoleFunction", "RedDotKurotatoRole", "RedDotKurotatoWeaponAndProp", "RedDotKurotatoWeapon",
+			"RedDotKurotatoProp", "RedDotKurotatoNormalRewardBtn", "RedDotKurotatoLimitRewardBtn", "RedDotKurotatoLimitRewardTabItem", "SheriffMap", "RedDotRoverlikeQuestRewardBtn", "RedDotRoverlikeShopRewardBtn", "GiantMindsetEntry", "GiantDeliverable", "GiantAccessNew",
+			"GiantInteract", "GiantCommission", "RedDotSolarSchoolQuest", "RedDotSolarSchoolQuestItem", "FunctionChronicle", "ChronicleFirstOpen", "ChronicleNewZone", "ChronicleNewZoneItem", "FunctionMainLineProgress", "MechaModel",
+			"MechaAttributeTab", "MechaLevelUp", "MechaDiyTab", "MechaSkillTab", "MechaSkillItem", "MechaStuntTab", "MechaFreeStunt", "MechaFreeStuntItem", "MechaDynamicStunt", "MechaDynamicStuntItem",
+			"MechaSceneButton"
 		};
 	}
 
 	public static ERedDotName[] GetValues()
 	{
-		return new ERedDotName[321]
+		return new ERedDotName[341]
 		{
 			ERedDotName.Test,
 			ERedDotName.BattleViewMenu,
@@ -1410,7 +1492,10 @@ public static class ERedDotNameExtensions
 			ERedDotName.FunctionSetting,
 			ERedDotName.FunctionPhoneMsg,
 			ERedDotName.FunctionWeatherCentral,
+			ERedDotName.FunctionVehicle,
+			ERedDotName.VehicleSwitch,
 			ERedDotName.FunctionMotorDevelop,
+			ERedDotName.FunctionMechaDevelop,
 			ERedDotName.PhoneMsgChatItemRedDot,
 			ERedDotName.PhoneMsgChatPartnerRedDot,
 			ERedDotName.PhoneMsgChatPartnerRedDotGiftIcon,
@@ -1682,47 +1767,66 @@ public static class ERedDotNameExtensions
 			ERedDotName.GiantInteract,
 			ERedDotName.GiantCommission,
 			ERedDotName.RedDotSolarSchoolQuest,
-			ERedDotName.RedDotSolarSchoolQuestItem
+			ERedDotName.RedDotSolarSchoolQuestItem,
+			ERedDotName.FunctionChronicle,
+			ERedDotName.ChronicleFirstOpen,
+			ERedDotName.ChronicleNewZone,
+			ERedDotName.ChronicleNewZoneItem,
+			ERedDotName.FunctionMainLineProgress,
+			ERedDotName.MechaModel,
+			ERedDotName.MechaAttributeTab,
+			ERedDotName.MechaLevelUp,
+			ERedDotName.MechaDiyTab,
+			ERedDotName.MechaSkillTab,
+			ERedDotName.MechaSkillItem,
+			ERedDotName.MechaStuntTab,
+			ERedDotName.MechaFreeStunt,
+			ERedDotName.MechaFreeStuntItem,
+			ERedDotName.MechaDynamicStunt,
+			ERedDotName.MechaDynamicStuntItem,
+			ERedDotName.MechaSceneButton
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[321]
+		return new string[341]
 		{
 			"Test", "BattleViewMenu", "BattleViewResonanceButton", "BattleViewShopButton", "BattleViewGachaButton", "MailFilterAll", "FilterImportant", "FilterUnScanned", "RoleSystemRoleList", "RoleAttributeTab",
 			"RoleAttributeTabLevelUp", "RoleAttributeTabBreakUp", "RoleSkin", "RoleChange", "FlySkinTab", "FlySkinChildTab", "HuluSkinTab", "RoleOrnamentTab", "RoleWeaponTabBreakUp", "RoleFavorTab",
 			"RoleSkillTabPhantomSkill", "RoleChipTab", "RoleChipTabHole", "RoleResonanceTab", "RoleResonanceTabHole", "RedDotResonanceBtn", "RoleSelectionList", "FunctionRole", "FunctionPhantom", "FunctionFriend",
 			"FunctionGacha", "FunctionTutorial", "FunctionAdventure", "FunctionCalabash", "FunctionInventory", "FunctionMail", "FunctionNotice", "FunctionPayShop", "FunctionPhantomExploreSet", "FunctionMailBind",
-			"FunctionKuroStreet", "FunctionMap", "FunctionPhotograph", "PreDownload", "PreDownloadComplete", "FunctionSetting", "FunctionPhoneMsg", "FunctionWeatherCentral", "FunctionMotorDevelop", "PhoneMsgChatItemRedDot",
-			"PhoneMsgChatPartnerRedDot", "PhoneMsgChatPartnerRedDotGiftIcon", "MapAreaExplore", "MapAreaBoxReward", "MapAreaShowTabCountry", "MapAreaShowTabState", "MapAreaShowTabArea", "ShipTower", "ShipTowerReward", "CalabashTab",
-			"VisionRecovery", "VisionRefine", "FriendNewApplication", "ChatRoom", "ChatView", "TutorialItemNew", "TutorialTypeNew", "AdventureManual", "AdventureBattleButton", "AdventureFirstAward",
-			"AdventureFirstAwardCategory", "AdventureFirstAwardResult", "AdventureDailyActivityTab", "AdventureDailyActivityTabDaily", "AdventureDailyActivityTabWeekly", "AdventureNewSoundAreaTab", "AdventureNewSoundAreaGeneral", "AdventureChallengeTab", "AdventurePeriodicityTab", "InfluenceReputation",
-			"InfluenceReward", "CookerLevel", "CookerLevelMain", "BattlePass", "BattlePassTask", "BattlePassReward", "BattlePassAlwaysTaskTab", "BattlePassWeekTaskTab", "BattlePassDayTaskTab", "RoleHandBook",
-			"RoleHandBookActiveButton", "ComposeReagentProduction", "ItemHandBook", "PhantomHandBook", "Achievement", "AchievementCategory", "ActivityEntrance", "CommonActivityPage", "ActivityRun", "BattleViewQuestButton",
-			"QuestViewItem", "QuestTab", "FunctionViewQuestBtn", "InventoryVirtual", "InventoryCommon", "InventoryWeapon", "InventoryPhantom", "InventoryCollection", "InventoryMaterial", "InventoryMission",
-			"InventorySpecial", "InventoryCard", "TowerReward", "TowerRewardByDifficulties", "VisionIdentifyTab", "VisionOneKeyEquip", "VisionTabRedDot", "VisionGridRedDot", "PayShopInstance", "PayShopTab",
-			"CustomerService", "Introduction", "RogueSkillUnlock", "RoguelikeAchievement", "RoguelikeShop", "RoguelikeAchievementGroup", "RogueResIllustratedTokenTab", "RogueResIllustratedNormalTab", "RogueResIllustratedMapTab", "RogueResIllustrated",
-			"RogueResTask", "RogueResShop", "RogueResInst", "RogueResSkillTree", "RogueResEnding", "BossRushReward", "MowingTowerReward", "TowerDefenseReward", "TowerDefenseInstance", "RedDotMowingRiskReward",
-			"RedDotMowingRiskBuffAll", "FragmentMemoryReward", "FragmentMemoryEntrance", "FragmentMemoryTopic", "FragmentMemoryTopicCollectRedDot", "BattlePassPayButton", "PersonalizedInfo", "PersonalCard", "PersonalTitle", "PersonalBirthday",
-			"PersonalImageBook", "ActivityRecallSignEntry", "ActivityRecallTaskEntry", "ActivityRegressQuestionnaire", "ActivityRegressShopDiscount", "ActivityRegressDoubleDrop", "ActivityRegressCultivate", "ActivityRegressConstantTask", "ActivityRegressTrialRole", "ActivityRegressBp",
-			"ActivityRegressBpTask", "ActivityRegressBpReward", "ActivityRegressDisposableReward", "ActivityRegressRecommend", "ActivityRegressAdventure", "ActivityRegressRewardBtn", "VisionLevelUpSetting", "MoonChasingAllQuest", "MoonChasingMainlineTab", "MoonChasingBranchTab",
-			"MoonChasingHandbook", "MoonChasingReward", "MoonChasingShop", "MoonChasingRewardAndShop", "MoonChasingBuilding", "MoonChasingRole", "MoonChasingDelegation", "ActivityCorniceMeeting", "Spring25AllLetter", "Spring25Reward",
-			"Spring25Invite", "Spring25Enter", "FarmGoldReward", "FishingTech", "FishingRoleTechNode", "FishingRoleToggleTech", "FishingNormalTechNode", "FishingNormalTech", "FishingRoleTech", "InviteNewbie",
-			"BabelTowerQuestRedDot", "BabelTowerNewLevelDifficulty", "BabelTowerNewLevel", "CiacconaProgressReward", "CiacconaEndingReward", "CiacconaSubEndingReward", "DangoMonopoly", "DangoMonopolyTask", "DangoMonopolyDiceNum", "DangoMonopolyRound",
-			"Morale", "MoraleScoreBox", "MoraleFlagBox", "MoraleBuff", "MoraleAreaBuff", "TrapDefense", "TrapDefenseFixedReward", "TrapDefenseLimitReward", "TrapDefenseMainLevel", "TrapDefenseLevelModeLevelReachOpenTime",
-			"TrapDefenseRougeLevel", "TrapDefenseTalentTree", "TrapDefenseDevelopBranchAll", "TrapDefenseDevelopBranchAuxiliary", "TrapDefenseDevelopBranchBuilding", "TrapDefenseRougeModeLevelReachOpenTime", "TrapDefenseRougeModeOpen", "TrapDefenseBdSum", "TrapDefenseBdBuffNewUnlock", "RedDotVersionCheck",
-			"RedDotDangoCommonReward", "RedDotDangoLimitReward", "RedDotDangoPayShop", "RedDotDangoDevelop", "RedDotDangoRole", "RedDotDangoFormation", "RedDotDangoFormationRole", "RedDotRacingBetsActivityReward", "RedDotRacingBetsActivityInternalReward", "RedDotPhantomArenaLimitReward",
-			"RedDotPhantomArenaTaskReward", "RedDotPhantomArenaShopUpdate", "RedDotPhantomArenaCardReward", "RedDotPhantomArenaBadgeReward", "RedDotPhantomArenaLevelReward", "RedDotPhantomArenaCollect", "RedDotPhantomArenaRole", "RedDotPhantomArenaGym", "RedDotPhantomArenaActivity", "RedDotPhantomArenaMapUnlock",
-			"RedDotPhantomArenaMapUnlockDropDownItem", "CumulativeShopTaskTabRedDot", "BeginnerCarnivalTaskTabRedDot", "LifePointDrawChallengeRedDot", "LifePointDrawGroupRedDot", "ActivityFunPlay", "InfrShop", "InfrLimitedTask", "InfrArchive", "Infrastructure",
-			"VillageInfrTask", "VillageInfrTree", "VillageInfr", "RedDotNewPlayerSupportTrialRoleEntrance", "RedDotNewPlayerSupportAdventure", "RedDotTrialRoleGroup", "LineCrossChallengeRedDot", "LineCrossGroupRedDot", "RedDotWeaponResonanceTab", "RedDotPhantomInteractUnlock",
-			"RedDotPhantomInteractEditEntry", "RedDotPhantomInteractRouletteGrid", "MotorcycleLevelTab", "MotorcycleTechTreeTab", "MotorcycleTreeTypeTechTab", "MotorcycleTreeTypeTechTabNew", "MotorcycleTreeTypeTaskTab", "MotorcycleTaskTab", "MotorcycleDiyTab", "MotorcycleSceneButtonRedDot",
-			"MotorcycleDiyFrameTab", "MotorcycleDiyStickerTab", "MotorcycleDiyStickerPartTab", "MotorcycleDiyDecorationTab", "MotorcycleDiyDecorationPartTab", "MotorcycleDiyFramePreTab", "MotorcycleDiyStickerPreTab", "MotorcycleDiyStickerPrePartTab", "MotorcycleDiyDecorationPreTab", "MotorcycleDiyDecorationPrePartTab",
-			"ActivityDirectTrainProEntry", "FeedbackReward", "RedDotCyberPunkTask", "RedDotCyberPunkTaskTab", "RedDotCyberPunkTrialRole", "RedDotCyberPunkBoss", "RedDotCyberPunkReward", "SpringManorGameEntrance", "DrinksUnlockLevel", "GuessJokerUnlockLevel",
-			"SpringManorAlbumReward", "SpringManorBrochureReward", "FurnitureEntranceRedDot", "RhythmShipTimeLimitTask", "RhythmShipTask", "RhythmShipTaskTab", "BossPilingReward", "RedDotFlagChallengeActivityReward", "RedDotFlagChallengeActivityLevelNewlyUnlocked", "RedDotFlagChallengeActivityBuffNewlyUnlocked",
-			"RedDotFlagChallengeActivityBuffItemNewlyUnlocked", "RedDotFlagChallengeBattleBuffNewlyUnlocked", "RedDotPinballRole", "RedDotPinballRoleFunction", "RedDotKurotatoRole", "RedDotKurotatoWeaponAndProp", "RedDotKurotatoWeapon", "RedDotKurotatoProp", "RedDotKurotatoNormalRewardBtn", "RedDotKurotatoLimitRewardBtn",
-			"RedDotKurotatoLimitRewardTabItem", "SheriffMap", "RedDotRoverlikeQuestRewardBtn", "RedDotRoverlikeShopRewardBtn", "GiantMindsetEntry", "GiantDeliverable", "GiantAccessNew", "GiantInteract", "GiantCommission", "RedDotSolarSchoolQuest",
-			"RedDotSolarSchoolQuestItem"
+			"FunctionKuroStreet", "FunctionMap", "FunctionPhotograph", "PreDownload", "PreDownloadComplete", "FunctionSetting", "FunctionPhoneMsg", "FunctionWeatherCentral", "FunctionVehicle", "VehicleSwitch",
+			"FunctionMotorDevelop", "FunctionMechaDevelop", "PhoneMsgChatItemRedDot", "PhoneMsgChatPartnerRedDot", "PhoneMsgChatPartnerRedDotGiftIcon", "MapAreaExplore", "MapAreaBoxReward", "MapAreaShowTabCountry", "MapAreaShowTabState", "MapAreaShowTabArea",
+			"ShipTower", "ShipTowerReward", "CalabashTab", "VisionRecovery", "VisionRefine", "FriendNewApplication", "ChatRoom", "ChatView", "TutorialItemNew", "TutorialTypeNew",
+			"AdventureManual", "AdventureBattleButton", "AdventureFirstAward", "AdventureFirstAwardCategory", "AdventureFirstAwardResult", "AdventureDailyActivityTab", "AdventureDailyActivityTabDaily", "AdventureDailyActivityTabWeekly", "AdventureNewSoundAreaTab", "AdventureNewSoundAreaGeneral",
+			"AdventureChallengeTab", "AdventurePeriodicityTab", "InfluenceReputation", "InfluenceReward", "CookerLevel", "CookerLevelMain", "BattlePass", "BattlePassTask", "BattlePassReward", "BattlePassAlwaysTaskTab",
+			"BattlePassWeekTaskTab", "BattlePassDayTaskTab", "RoleHandBook", "RoleHandBookActiveButton", "ComposeReagentProduction", "ItemHandBook", "PhantomHandBook", "Achievement", "AchievementCategory", "ActivityEntrance",
+			"CommonActivityPage", "ActivityRun", "BattleViewQuestButton", "QuestViewItem", "QuestTab", "FunctionViewQuestBtn", "InventoryVirtual", "InventoryCommon", "InventoryWeapon", "InventoryPhantom",
+			"InventoryCollection", "InventoryMaterial", "InventoryMission", "InventorySpecial", "InventoryCard", "TowerReward", "TowerRewardByDifficulties", "VisionIdentifyTab", "VisionOneKeyEquip", "VisionTabRedDot",
+			"VisionGridRedDot", "PayShopInstance", "PayShopTab", "CustomerService", "Introduction", "RogueSkillUnlock", "RoguelikeAchievement", "RoguelikeShop", "RoguelikeAchievementGroup", "RogueResIllustratedTokenTab",
+			"RogueResIllustratedNormalTab", "RogueResIllustratedMapTab", "RogueResIllustrated", "RogueResTask", "RogueResShop", "RogueResInst", "RogueResSkillTree", "RogueResEnding", "BossRushReward", "MowingTowerReward",
+			"TowerDefenseReward", "TowerDefenseInstance", "RedDotMowingRiskReward", "RedDotMowingRiskBuffAll", "FragmentMemoryReward", "FragmentMemoryEntrance", "FragmentMemoryTopic", "FragmentMemoryTopicCollectRedDot", "BattlePassPayButton", "PersonalizedInfo",
+			"PersonalCard", "PersonalTitle", "PersonalBirthday", "PersonalImageBook", "ActivityRecallSignEntry", "ActivityRecallTaskEntry", "ActivityRegressQuestionnaire", "ActivityRegressShopDiscount", "ActivityRegressDoubleDrop", "ActivityRegressCultivate",
+			"ActivityRegressConstantTask", "ActivityRegressTrialRole", "ActivityRegressBp", "ActivityRegressBpTask", "ActivityRegressBpReward", "ActivityRegressDisposableReward", "ActivityRegressRecommend", "ActivityRegressAdventure", "ActivityRegressRewardBtn", "VisionLevelUpSetting",
+			"MoonChasingAllQuest", "MoonChasingMainlineTab", "MoonChasingBranchTab", "MoonChasingHandbook", "MoonChasingReward", "MoonChasingShop", "MoonChasingRewardAndShop", "MoonChasingBuilding", "MoonChasingRole", "MoonChasingDelegation",
+			"ActivityCorniceMeeting", "Spring25AllLetter", "Spring25Reward", "Spring25Invite", "Spring25Enter", "FarmGoldReward", "FishingTech", "FishingRoleTechNode", "FishingRoleToggleTech", "FishingNormalTechNode",
+			"FishingNormalTech", "FishingRoleTech", "InviteNewbie", "BabelTowerQuestRedDot", "BabelTowerNewLevelDifficulty", "BabelTowerNewLevel", "CiacconaProgressReward", "CiacconaEndingReward", "CiacconaSubEndingReward", "DangoMonopoly",
+			"DangoMonopolyTask", "DangoMonopolyDiceNum", "DangoMonopolyRound", "Morale", "MoraleScoreBox", "MoraleFlagBox", "MoraleBuff", "MoraleAreaBuff", "TrapDefense", "TrapDefenseFixedReward",
+			"TrapDefenseLimitReward", "TrapDefenseMainLevel", "TrapDefenseLevelModeLevelReachOpenTime", "TrapDefenseRougeLevel", "TrapDefenseTalentTree", "TrapDefenseDevelopBranchAll", "TrapDefenseDevelopBranchAuxiliary", "TrapDefenseDevelopBranchBuilding", "TrapDefenseRougeModeLevelReachOpenTime", "TrapDefenseRougeModeOpen",
+			"TrapDefenseBdSum", "TrapDefenseBdBuffNewUnlock", "RedDotVersionCheck", "RedDotDangoCommonReward", "RedDotDangoLimitReward", "RedDotDangoPayShop", "RedDotDangoDevelop", "RedDotDangoRole", "RedDotDangoFormation", "RedDotDangoFormationRole",
+			"RedDotRacingBetsActivityReward", "RedDotRacingBetsActivityInternalReward", "RedDotPhantomArenaLimitReward", "RedDotPhantomArenaTaskReward", "RedDotPhantomArenaShopUpdate", "RedDotPhantomArenaCardReward", "RedDotPhantomArenaBadgeReward", "RedDotPhantomArenaLevelReward", "RedDotPhantomArenaCollect", "RedDotPhantomArenaRole",
+			"RedDotPhantomArenaGym", "RedDotPhantomArenaActivity", "RedDotPhantomArenaMapUnlock", "RedDotPhantomArenaMapUnlockDropDownItem", "CumulativeShopTaskTabRedDot", "BeginnerCarnivalTaskTabRedDot", "LifePointDrawChallengeRedDot", "LifePointDrawGroupRedDot", "ActivityFunPlay", "InfrShop",
+			"InfrLimitedTask", "InfrArchive", "Infrastructure", "VillageInfrTask", "VillageInfrTree", "VillageInfr", "RedDotNewPlayerSupportTrialRoleEntrance", "RedDotNewPlayerSupportAdventure", "RedDotTrialRoleGroup", "LineCrossChallengeRedDot",
+			"LineCrossGroupRedDot", "RedDotWeaponResonanceTab", "RedDotPhantomInteractUnlock", "RedDotPhantomInteractEditEntry", "RedDotPhantomInteractRouletteGrid", "MotorcycleLevelTab", "MotorcycleTechTreeTab", "MotorcycleTreeTypeTechTab", "MotorcycleTreeTypeTechTabNew", "MotorcycleTreeTypeTaskTab",
+			"MotorcycleTaskTab", "MotorcycleDiyTab", "MotorcycleSceneButtonRedDot", "MotorcycleDiyFrameTab", "MotorcycleDiyStickerTab", "MotorcycleDiyStickerPartTab", "MotorcycleDiyDecorationTab", "MotorcycleDiyDecorationPartTab", "MotorcycleDiyFramePreTab", "MotorcycleDiyStickerPreTab",
+			"MotorcycleDiyStickerPrePartTab", "MotorcycleDiyDecorationPreTab", "MotorcycleDiyDecorationPrePartTab", "ActivityDirectTrainProEntry", "FeedbackReward", "RedDotCyberPunkTask", "RedDotCyberPunkTaskTab", "RedDotCyberPunkTrialRole", "RedDotCyberPunkBoss", "RedDotCyberPunkReward",
+			"SpringManorGameEntrance", "DrinksUnlockLevel", "GuessJokerUnlockLevel", "SpringManorAlbumReward", "SpringManorBrochureReward", "FurnitureEntranceRedDot", "RhythmShipTimeLimitTask", "RhythmShipTask", "RhythmShipTaskTab", "BossPilingReward",
+			"RedDotFlagChallengeActivityReward", "RedDotFlagChallengeActivityLevelNewlyUnlocked", "RedDotFlagChallengeActivityBuffNewlyUnlocked", "RedDotFlagChallengeActivityBuffItemNewlyUnlocked", "RedDotFlagChallengeBattleBuffNewlyUnlocked", "RedDotPinballRole", "RedDotPinballRoleFunction", "RedDotKurotatoRole", "RedDotKurotatoWeaponAndProp", "RedDotKurotatoWeapon",
+			"RedDotKurotatoProp", "RedDotKurotatoNormalRewardBtn", "RedDotKurotatoLimitRewardBtn", "RedDotKurotatoLimitRewardTabItem", "SheriffMap", "RedDotRoverlikeQuestRewardBtn", "RedDotRoverlikeShopRewardBtn", "GiantMindsetEntry", "GiantDeliverable", "GiantAccessNew",
+			"GiantInteract", "GiantCommission", "RedDotSolarSchoolQuest", "RedDotSolarSchoolQuestItem", "FunctionChronicle", "ChronicleFirstOpen", "ChronicleNewZone", "ChronicleNewZoneItem", "FunctionMainLineProgress", "MechaModel",
+			"MechaAttributeTab", "MechaLevelUp", "MechaDiyTab", "MechaSkillTab", "MechaSkillItem", "MechaStuntTab", "MechaFreeStunt", "MechaFreeStuntItem", "MechaDynamicStunt", "MechaDynamicStuntItem",
+			"MechaSceneButton"
 		};
 	}
 }

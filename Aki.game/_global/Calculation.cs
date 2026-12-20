@@ -20,12 +20,9 @@ public class Calculation : IStaticVariableResetter
 	private static double GetAttrFromSnapshots(SnapshotPayload snap, EAttrOwnerType attrOwnerType, EAttributeType attrId)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0002: Invalid comparison between Unknown and I4
-		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000a: Invalid comparison between Unknown and I4
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		if ((int)attrId < 1 || (int)attrId >= 143)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		if (!CharacterAttributeTypes.IsValidAttributeId(attrId))
 		{
 			return 0.0;
 		}

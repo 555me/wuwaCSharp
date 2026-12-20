@@ -29,7 +29,7 @@ public class BulletKuroFastCollisionInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BulletEntityId", bulletInfo.BulletEntityId);
 			buffer[1] = ("BulletRowName", bulletInfo.BulletRowName);
-			instance.Error((ELogModule)72, (ELogAuthor)17, "BulletKuroFastCollisionInfo只支持CollisionComponent", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)17, "BulletKuroFastCollisionInfo只支持CollisionComponent", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		UPrimitiveComponent? collisionComponent = bulletInfo.CollisionInfo.CollisionComponent;
@@ -53,7 +53,7 @@ public class BulletKuroFastCollisionInfo
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("BulletEntityId", bulletInfo.BulletEntityId);
 				buffer2[1] = ("BulletRowName", bulletInfo.BulletRowName);
-				instance2.Error((ELogModule)72, (ELogAuthor)17, "BulletKuroFastCollisionInfo创建WorldBulletComponent失败", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)74, (ELogAuthor)17, "BulletKuroFastCollisionInfo创建WorldBulletComponent失败", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{

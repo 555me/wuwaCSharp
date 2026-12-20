@@ -27,10 +27,11 @@ public abstract class UnrealUserDefinedStructProxy : UnrealScriptStructProxy
 
 	protected override void OnScriptObjectDestruct()
 	{
-		if (_NativePtr != IntPtr.Zero && IsNativePtrAllocated)
+		bool num = _NativePtr != IntPtr.Zero && IsNativePtrAllocated;
+		base.OnScriptObjectDestruct();
+		if (num)
 		{
 			BuiltinUtils.DecRefForUUserDefinedStruct(GetUStructPtr());
 		}
-		base.OnScriptObjectDestruct();
 	}
 }

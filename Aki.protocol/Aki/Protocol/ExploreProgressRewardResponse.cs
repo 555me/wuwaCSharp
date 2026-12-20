@@ -13,9 +13,9 @@ public sealed class ExploreProgressRewardResponse : IMessage<ExploreProgressRewa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardIdsFieldNumber = 1;
+	public const int RewardIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_rewardIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> rewardIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class ExploreProgressRewardResponse : IMessage<ExploreProgressRewa
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8 && num != 10)
+			if (num != 88 && num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

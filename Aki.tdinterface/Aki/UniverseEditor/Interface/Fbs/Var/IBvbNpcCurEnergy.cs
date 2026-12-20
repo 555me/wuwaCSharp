@@ -21,11 +21,6 @@ public struct IBvbNpcCurEnergy : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbNpcCurEnergy GetRootAsIBvbNpcCurEnergy(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbNpcCurEnergy(_bb, default);
@@ -47,53 +42,5 @@ public struct IBvbNpcCurEnergy : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbNpcCurEnergy> CreateIBvbNpcCurEnergy(FlatBufferBuilder builder, ESystemVarName Type = ESystemVarName.CommonHotFixVar)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBvbNpcCurEnergy(builder);
-	}
-
-	public static void StartIBvbNpcCurEnergy(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemVarName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBvbNpcCurEnergy> EndIBvbNpcCurEnergy(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbNpcCurEnergy>(builder.EndTable());
-	}
-
-	public IBvbNpcCurEnergyT UnPack()
-	{
-		IBvbNpcCurEnergyT bvbNpcCurEnergyT = new IBvbNpcCurEnergyT();
-		UnPackTo(bvbNpcCurEnergyT);
-		return bvbNpcCurEnergyT;
-	}
-
-	public void UnPackTo(IBvbNpcCurEnergyT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBvbNpcCurEnergy> Pack(FlatBufferBuilder builder, IBvbNpcCurEnergyT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbNpcCurEnergy(builder, _o.Type);
 	}
 }

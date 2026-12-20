@@ -207,7 +207,7 @@ public abstract class CardItemBase<TItemData> : UiPanelBase
 		ICardComponentBase cardComponentBase = GetComponent<ICardComponentBase>(key);
 		if (cardComponentBase != null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)44, "重复添加组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)44, "重复添加组件", default(ReadOnlySpan<(string, object)>));
 			return cardComponentBase;
 		}
 		if (CardItemDefine.cardItemCreatorMap.ContainsKey(key))

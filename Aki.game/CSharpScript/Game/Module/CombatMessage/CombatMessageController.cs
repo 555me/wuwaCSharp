@@ -76,29 +76,29 @@ public class CombatMessageController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)21097, (Action<IMessage, CallbackStatus>)ResetLocationForZRangeNotify);
-		Net.Instance.Register((ENotifyMessageId)17980, (Action<IMessage, CallbackStatus>)MovePackageNotify);
-		Net.Instance.Register((ENotifyMessageId)21168, (Action<IMessage, CallbackStatus>)UDPMovePackageNotify);
-		Net.Instance.Register((ENotifyMessageId)17840, (Action<IMessage, CallbackStatus>)UDPMotorAnimNotify);
-		Net.Instance.Register((ENotifyMessageId)22412, (Action<IMessage, CallbackStatus>)SceneItemMoveTargetNotify);
-		Net.Instance.Register((ENotifyMessageId)16041, (Action<IMessage, CallbackStatus>)AiControlSwitchNotify);
-		Net.Instance.Register((ENotifyMessageId)29939, (Action<IMessage, CallbackStatus>)PreAiControlSwitchNotify);
-		Net.Instance.Register((ENotifyMessageId)29973, (Action<IMessage, CallbackStatus>)OnPackNotify);
-		Net.Instance.Register((ENotifyMessageId)26842, (Action<IMessage, CallbackStatus>)SplineMoveNotify);
+		Net.Instance.Register((ENotifyMessageId)26903, (Action<IMessage, CallbackStatus>)ResetLocationForZRangeNotify);
+		Net.Instance.Register((ENotifyMessageId)16536, (Action<IMessage, CallbackStatus>)MovePackageNotify);
+		Net.Instance.Register((ENotifyMessageId)17145, (Action<IMessage, CallbackStatus>)UDPMovePackageNotify);
+		Net.Instance.Register((ENotifyMessageId)19452, (Action<IMessage, CallbackStatus>)UDPMotorAnimNotify);
+		Net.Instance.Register((ENotifyMessageId)23459, (Action<IMessage, CallbackStatus>)SceneItemMoveTargetNotify);
+		Net.Instance.Register((ENotifyMessageId)24485, (Action<IMessage, CallbackStatus>)AiControlSwitchNotify);
+		Net.Instance.Register((ENotifyMessageId)25560, (Action<IMessage, CallbackStatus>)PreAiControlSwitchNotify);
+		Net.Instance.Register((ENotifyMessageId)21416, (Action<IMessage, CallbackStatus>)OnPackNotify);
+		Net.Instance.Register((ENotifyMessageId)16814, (Action<IMessage, CallbackStatus>)SplineMoveNotify);
 		EventSystem.Instance.Add<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, RegisterAiHateEntity);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21097);
-		Net.Instance.UnRegister((ENotifyMessageId)17980);
-		Net.Instance.UnRegister((ENotifyMessageId)21168);
-		Net.Instance.UnRegister((ENotifyMessageId)22412);
-		Net.Instance.UnRegister((ENotifyMessageId)16041);
-		Net.Instance.UnRegister((ENotifyMessageId)29939);
-		Net.Instance.UnRegister((ENotifyMessageId)29973);
-		Net.Instance.UnRegister((ENotifyMessageId)26842);
+		Net.Instance.UnRegister((ENotifyMessageId)26903);
+		Net.Instance.UnRegister((ENotifyMessageId)16536);
+		Net.Instance.UnRegister((ENotifyMessageId)17145);
+		Net.Instance.UnRegister((ENotifyMessageId)23459);
+		Net.Instance.UnRegister((ENotifyMessageId)24485);
+		Net.Instance.UnRegister((ENotifyMessageId)25560);
+		Net.Instance.UnRegister((ENotifyMessageId)21416);
+		Net.Instance.UnRegister((ENotifyMessageId)16814);
 		EventSystem.Instance.Remove<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, RegisterAiHateEntity);
 		EventSystem.Instance.RemoveAllTargetUseKey(this);
 		return true;
@@ -181,7 +181,7 @@ public class CombatMessageController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("MessageCase :", notify.MessageCase);
 			buffer3[1] = ("CombatCommon :", combatCommon);
-			instance3.Error((ELogModule)143, (ELogAuthor)20, "协议找不到对应的监听器", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Error((ELogModule)146, (ELogAuthor)20, "协议找不到对应的监听器", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 		long originator = combatCommon.Originator;
 		CombatMessageBuffer messageBuffer = Model.GetMessageBuffer(originator);
@@ -249,14 +249,14 @@ public class CombatMessageController : ControllerBase
 		int requestId = response.RequestId;
 		if (!requestMap.TryGetValue(requestId, out var value))
 		{
-			Log.Instance.Error((ELogModule)143, (ELogAuthor)20, "unexpected response RPC id from server", new ReadOnlySpan<(string, object)>(("messageType", (object)response.MessageCase)));
+			Log.Instance.Error((ELogModule)146, (ELogAuthor)20, "unexpected response RPC id from server", new ReadOnlySpan<(string, object)>(("messageType", (object)response.MessageCase)));
 			return;
 		}
 		CombatExactResponseDataPack exactResponseDataPack = response.GetExactResponseDataPack();
 		requestMap.Remove(requestId);
 		if (exactResponseDataPack == null)
 		{
-			Log.Instance.Warn((ELogModule)143, (ELogAuthor)20, "unexpected null combat response", new ReadOnlySpan<(string, object)>(("messageType", (object)response.MessageCase)));
+			Log.Instance.Warn((ELogModule)146, (ELogAuthor)20, "unexpected null combat response", new ReadOnlySpan<(string, object)>(("messageType", (object)response.MessageCase)));
 			return;
 		}
 		try
@@ -269,7 +269,7 @@ public class CombatMessageController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("response", exactResponseDataPack.Message);
 			buffer[1] = ("error", ex.Message);
-			instance.ErrorWithStack((ELogModule)144, (ELogAuthor)14, "战斗协议执行response异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)147, (ELogAuthor)14, "战斗协议执行response异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -295,7 +295,7 @@ public class CombatMessageController : ControllerBase
 		{
 			if (!AiHateEntities.Add(handle))
 			{
-				Log.Instance.Warn((ELogModule)144, (ELogAuthor)14, "[CombatMessageController.RegisterAiHateEntity] 当前已经注册过Monster", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)147, (ELogAuthor)14, "[CombatMessageController.RegisterAiHateEntity] 当前已经注册过Monster", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -310,7 +310,7 @@ public class CombatMessageController : ControllerBase
 		{
 			if (!AiHateEntities.Remove(handle))
 			{
-				Log.Instance.Warn((ELogModule)144, (ELogAuthor)14, "[CombatMessageController.RegisterAiHateEntity] 当前Monster未被注册", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)147, (ELogAuthor)14, "[CombatMessageController.RegisterAiHateEntity] 当前Monster未被注册", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -323,7 +323,7 @@ public class CombatMessageController : ControllerBase
 	{
 		if (!PreTickFunctions.TryAdd(comp, func))
 		{
-			Log.Instance.Warn((ELogModule)144, (ELogAuthor)14, "[CombatMessageController.RegisterPreTick] 当前Comp已经注册过PreTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)147, (ELogAuthor)14, "[CombatMessageController.RegisterPreTick] 当前Comp已经注册过PreTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 	}
 
@@ -331,7 +331,7 @@ public class CombatMessageController : ControllerBase
 	{
 		if (!PreTickFunctions.Remove(comp))
 		{
-			Log.Instance.Warn((ELogModule)144, (ELogAuthor)14, "[CombatMessageController.RegisterPreTick] 当前Comp未注册过PreTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)147, (ELogAuthor)14, "[CombatMessageController.RegisterPreTick] 当前Comp未注册过PreTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 	}
 
@@ -339,7 +339,7 @@ public class CombatMessageController : ControllerBase
 	{
 		if (!AfterTickFunctions.TryAdd(comp, func))
 		{
-			Log.Instance.Warn((ELogModule)144, (ELogAuthor)14, "[CombatMessageController.RegisterAfterTick] 当前Comp已经注册过AfterTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)147, (ELogAuthor)14, "[CombatMessageController.RegisterAfterTick] 当前Comp已经注册过AfterTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 	}
 
@@ -347,7 +347,7 @@ public class CombatMessageController : ControllerBase
 	{
 		if (!AfterTickFunctions.Remove(comp))
 		{
-			Log.Instance.Warn((ELogModule)144, (ELogAuthor)14, "[CombatMessageController.UnregisterAfterTick] 当前Comp未注册过AfterTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)147, (ELogAuthor)14, "[CombatMessageController.UnregisterAfterTick] 当前Comp未注册过AfterTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 	}
 
@@ -380,7 +380,7 @@ public class CombatMessageController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("comp", key);
 				buffer[1] = ("error", ex.Message);
-				instance.ErrorWithStack((ELogModule)144, (ELogAuthor)14, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)147, (ELogAuthor)14, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -431,7 +431,7 @@ public class CombatMessageController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("comp", ((object)key).ToString());
 				buffer[1] = ("error", ex.Message);
-				instance.ErrorWithStack((ELogModule)144, (ELogAuthor)14, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)147, (ELogAuthor)14, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		if (Time.Instance.NowSeconds > LastPushAiInformationTime + 1.0 || Model.AnyHateChange)
@@ -471,11 +471,11 @@ public class CombatMessageController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("CreatureData", aiHateEntity.CreatureDataId);
 					buffer2[1] = ("HateList", val.HateList.Count);
-					instance2.Error((ELogModule)143, (ELogAuthor)20, "仇恨数据过大", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)146, (ELogAuthor)20, "仇恨数据过大", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				if (flag2)
 				{
-					CombatNet.Instance.Send((EPushMessageId)22440, (Entity)(object)aiHateEntity.Entity, (IMessage)(object)val);
+					CombatNet.Instance.Send((EPushMessageId)19778, (Entity)(object)aiHateEntity.Entity, (IMessage)(object)val);
 				}
 			}
 			LastPushAiInformationTime = Time.Instance.NowSeconds;
@@ -491,7 +491,7 @@ public class CombatMessageController : ControllerBase
 					if (BlackboardController.Instance.PendingBlackboardParams.TryGetValue(aiHateEntity2.CreatureDataId, out Dictionary<string, BlackboardParam> value2))
 					{
 						val3.AiBlackboards.AddRange((IEnumerable<BlackboardParam>)value2.Values);
-						CombatNet.Instance.Send((EPushMessageId)16697, (Entity)(object)aiHateEntity2.Entity, (IMessage)(object)val3);
+						CombatNet.Instance.Send((EPushMessageId)26804, (Entity)(object)aiHateEntity2.Entity, (IMessage)(object)val3);
 					}
 					if (val3.AiBlackboards.Count > 100)
 					{
@@ -499,7 +499,7 @@ public class CombatMessageController : ControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 						buffer3[0] = ("CreatureData", aiHateEntity2.CreatureDataId);
 						buffer3[1] = ("AiBlackboards", val3.AiBlackboards.Count);
-						instance3.Error((ELogModule)143, (ELogAuthor)20, "黑板数据过大", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Error((ELogModule)146, (ELogAuthor)20, "黑板数据过大", (ReadOnlySpan<(string, object)>)buffer3);
 					}
 				}
 			}
@@ -519,7 +519,7 @@ public class CombatMessageController : ControllerBase
 			}
 			if (val4.MovingEntities.Count > 0)
 			{
-				Net.Instance.Send((EPushMessageId)18855, (IMessage)(object)val4);
+				Net.Instance.Send((EPushMessageId)26098, (IMessage)(object)val4);
 			}
 			CombatMessageModel.Instance.NeedPushMove = false;
 		}
@@ -561,7 +561,7 @@ public class CombatMessageController : ControllerBase
 				list.Add(text);
 			}
 		}
-		Net.Instance.Call((ERequestMessageId)26497, (IMessage)(object)messagePack, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27155, (IMessage)(object)messagePack, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -595,12 +595,12 @@ public class CombatMessageController : ControllerBase
 	private void ResetLocationForZRangeInternal(EntityHandle handle, ResetLocationForZRangeNotify data)
 	{
 		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
 		Vector val = Vector.Create((IVector)(object)data.ResetLocation);
 		WorldEntity? entity = handle.Entity;
 		CreatureDataComponent creatureDataComponent = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
@@ -628,35 +628,45 @@ public class CombatMessageController : ControllerBase
 				FRotator val2 = WorldGlobal.ToUeRotator(data.Rotation);
 				baseActorComponent?.SetActorRotation(val2, "ResetLocationForZRangeNotify");
 				WorldEntity? entity3 = handle.Entity;
-				if (((entity3 != null) ? ((Entity)entity3).GetComponent<NpcMoveComponent>() : null) != null && baseActorComponent is CharacterActorComponent characterActorComponent2)
+				if (((entity3 != null) ? ((Entity)entity3).GetComponent<NpcMoveComponent>() : null) == null)
+				{
+					WorldEntity? entity4 = handle.Entity;
+					if (entity4 == null || ((Entity)entity4).GetComponent<RoleTeamComponent>()?.GetTeamState() != ETeamState.OnStageWithAi)
+					{
+						goto IL_0137;
+					}
+				}
+				if (baseActorComponent is CharacterActorComponent characterActorComponent2)
 				{
 					characterActorComponent2.SetInputRotator((IRotator)(object)val2);
 				}
 			}
-			WorldEntity? entity4 = handle.Entity;
-			CharacterMoveComponent obj = ((entity4 != null) ? ((Entity)entity4).GetComponent<CharacterMoveComponent>() : null);
-			WorldEntity? entity5 = handle.Entity;
-			VehicleMoveComponent vehicleMoveComponent = ((entity5 != null) ? ((Entity)entity5).GetComponent<VehicleMoveComponent>() : null);
-			obj?.SetForceSpeed((IVector)(object)Vector.ZeroVectorProxy);
-			vehicleMoveComponent?.SetForceSpeed((IVector)(object)Vector.ZeroVectorProxy);
-			WorldEntity? entity6 = handle.Entity;
-			((entity6 != null) ? ((Entity)entity6).GetComponent<BaseMovementSyncComponent>() : null)?.ClearReplaySamples();
-			WorldEntity? entity7 = handle.Entity;
-			((entity7 != null) ? ((Entity)entity7).GetComponent<SceneItemManipulatableComponent>() : null)?.ResetManipulatableState();
+			goto IL_0137;
 		}
-		else
+		creatureDataComponent?.SetLocation(val.ToProtocolVector());
+		if (data.NotifyRot)
 		{
-			creatureDataComponent?.SetLocation(val.ToProtocolVector());
-			if (data.NotifyRot)
-			{
-				creatureDataComponent?.SetRotation(data.Rotation);
-			}
+			creatureDataComponent?.SetRotation(data.Rotation);
 		}
+		goto IL_01df;
+		IL_0137:
+		WorldEntity? entity5 = handle.Entity;
+		CharacterMoveComponent obj = ((entity5 != null) ? ((Entity)entity5).GetComponent<CharacterMoveComponent>() : null);
+		WorldEntity? entity6 = handle.Entity;
+		VehicleMoveComponent vehicleMoveComponent = ((entity6 != null) ? ((Entity)entity6).GetComponent<VehicleMoveComponent>() : null);
+		obj?.SetForceSpeed((IVector)(object)Vector.ZeroVectorProxy);
+		vehicleMoveComponent?.SetForceSpeed((IVector)(object)Vector.ZeroVectorProxy);
+		WorldEntity? entity7 = handle.Entity;
+		((entity7 != null) ? ((Entity)entity7).GetComponent<BaseMovementSyncComponent>() : null)?.ClearReplaySamples();
+		WorldEntity? entity8 = handle.Entity;
+		((entity8 != null) ? ((Entity)entity8).GetComponent<SceneItemManipulatableComponent>() : null)?.ResetManipulatableState();
+		goto IL_01df;
+		IL_01df:
 		if (data.ChangeInitPos)
 		{
 			creatureDataComponent?.SetInitLocation(val.ToProtocolVector());
-			WorldEntity? entity8 = handle.Entity;
-			((entity8 != null) ? ((Entity)entity8).GetComponent<CharacterActorComponent>() : null)?.SetInitLocation(OneOf<Vector, FVectorDouble>.op_Implicit(val.ToProtocolVector()));
+			WorldEntity? entity9 = handle.Entity;
+			((entity9 != null) ? ((Entity)entity9).GetComponent<CharacterActorComponent>() : null)?.SetInitLocation(OneOf<Vector, FVectorDouble>.op_Implicit(val.ToProtocolVector()));
 		}
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray7<(string, object)> buffer = default;
@@ -684,7 +694,7 @@ public class CombatMessageController : ControllerBase
 		}
 		if (data.MoveInfos == null || data.MoveInfos.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)143, (ELogAuthor)14, "[CombatMessageController.MoveInfosHandle], MoveInfos 是空的", new ReadOnlySpan<(string, object)>(("Originator", (object)originator)));
+			Log.Instance.Error((ELogModule)146, (ELogAuthor)14, "[CombatMessageController.MoveInfosHandle], MoveInfos 是空的", new ReadOnlySpan<(string, object)>(("Originator", (object)originator)));
 			return;
 		}
 		float timeStamp = data.MoveInfos[0].TimeStamp;
@@ -736,7 +746,7 @@ public class CombatMessageController : ControllerBase
 		{
 			if (data.MotorAnimInfos == null || data.MotorAnimInfos.Count <= 0)
 			{
-				Log.Instance.Error((ELogModule)143, (ELogAuthor)36, "[CombatMessageController.MotorAnimInfoHandle], MotorAnimInfos 是空的", new ReadOnlySpan<(string, object)>(("creatureDataId", (object)entityId)));
+				Log.Instance.Error((ELogModule)146, (ELogAuthor)36, "[CombatMessageController.MotorAnimInfoHandle], MotorAnimInfos 是空的", new ReadOnlySpan<(string, object)>(("creatureDataId", (object)entityId)));
 			}
 			WorldEntity? entity2 = entity.Entity;
 			((entity2 != null) ? ((Entity)entity2).GetComponent<MotorAnimationSyncComponent>() : null)?.ReceiveMotorAnimSample((IList<MotorAnimInfo>)data.MotorAnimInfos);

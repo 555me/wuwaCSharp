@@ -6,7 +6,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class LordGymRecordItem : UiPanelBase, IGridProxy<LordGym>
+public class LordGymRecordItem : UiPanelBase, IGridProxy<LordGym>, IGridProxy
 {
 	private class ERecordComponents
 	{
@@ -29,7 +29,7 @@ public class LordGymRecordItem : UiPanelBase, IGridProxy<LordGym>
 
 	private GenericLayout<RoleItem, RoleBrief>? RoleLayout;
 
-	public IScrollViewDelegate<IGridProxy<LordGym>, LordGym>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,11 +8,11 @@ public struct SCreatureGenBlackboardMaps : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, bool>? MapBoolCache;
+	private Dictionary<string, bool>? MapBoolCache;
 
-	private FrozenDictionary<string, int>? MapIntCache;
+	private Dictionary<string, int>? MapIntCache;
 
-	private FrozenDictionary<string, string>? MapStringCache;
+	private Dictionary<string, string>? MapStringCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -202,7 +201,7 @@ public struct SCreatureGenBlackboardMaps : IFlatbufferObject
 	{
 		if (MapBoolCache == null)
 		{
-			MapBoolCache = MapBoolIter().ToFrozenDictionary((DicStringBool kvp) => kvp.Key, (DicStringBool kvp) => kvp.Value);
+			MapBoolCache = MapBoolIter().ToDictionary((DicStringBool kvp) => kvp.Key, (DicStringBool kvp) => kvp.Value);
 		}
 	}
 
@@ -210,7 +209,7 @@ public struct SCreatureGenBlackboardMaps : IFlatbufferObject
 	{
 		if (MapIntCache == null)
 		{
-			MapIntCache = MapIntIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			MapIntCache = MapIntIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
 	}
 
@@ -218,25 +217,7 @@ public struct SCreatureGenBlackboardMaps : IFlatbufferObject
 	{
 		if (MapStringCache == null)
 		{
-			MapStringCache = MapStringIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			MapStringCache = MapStringIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, bool> GetMapBoolFrozenDict()
-	{
-		EnsureMapBoolCacheIfNeeded();
-		return MapBoolCache;
-	}
-
-	public FrozenDictionary<string, int> GetMapIntFrozenDict()
-	{
-		EnsureMapIntCacheIfNeeded();
-		return MapIntCache;
-	}
-
-	public FrozenDictionary<string, string> GetMapStringFrozenDict()
-	{
-		EnsureMapStringCacheIfNeeded();
-		return MapStringCache;
 	}
 }

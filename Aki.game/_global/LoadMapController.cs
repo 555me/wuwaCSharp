@@ -17,7 +17,6 @@ using CSharpScript.Launcher.DiffPatch.Update;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class LoadMapController : ControllerBase
 {
@@ -105,7 +104,7 @@ public class LoadMapController : ControllerBase
 					((ULevelStreaming)levelStreamingDynamic).SetShouldBeVisible(obj.shouldBeVisible);
 					if (!flag)
 					{
-						Log.Instance.Error((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:加载失败", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:加载失败", default(ReadOnlySpan<(string, object)>));
 						throw new Exception("LoadMapController加载场景");
 					}
 					if (!GameModeModel.Instance.LoadMapControllerDynamicStreamingLevels.ContainsKey(GameModeModel.Instance.LastMapPath))
@@ -372,7 +371,7 @@ public class LoadMapController : ControllerBase
 				}
 				if (VideoResUpdate.Instance.GetIsSeparateVideo())
 				{
-					Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "加载场景:开始检查视频资源", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "加载场景:开始检查视频资源", default(ReadOnlySpan<(string, object)>));
 					if (QuestResourceModel.Instance.NeedCheckQuestResource())
 					{
 						UniTask val2 = QuestResourceModel.Instance.CheckQuestResource();
@@ -390,7 +389,7 @@ public class LoadMapController : ControllerBase
 				}
 				goto end_IL_0007;
 				IL_00a0:
-				Log.Instance.Info((ELogModule)105, (ELogAuthor)71, "加载场景:完成检查视频资源", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)107, (ELogAuthor)71, "加载场景:完成检查视频资源", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_0007;
 				IL_0099:
 				val.GetResult();
@@ -565,7 +564,7 @@ public class LoadMapController : ControllerBase
 							{
 								if (!result)
 								{
-									Log.Instance.Error((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:执行Controller预加载失败", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
+									Log.Instance.Error((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:执行Controller预加载失败", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
 								}
 							}));
 							list2.Add(val2.Promise);
@@ -677,7 +676,7 @@ public class LoadMapController : ControllerBase
 					}
 					CameraController.Instance.ReturnLockOnCameraMode(0f, (EViewTargetBlendFunction)0);
 					CreatureController.Instance.CreateEntityFromPending((EAddEntityType)0);
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:加载编队(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:加载编队(开始)", default(ReadOnlySpan<(string, object)>));
 					val2 = SceneTeamModel.Instance.LoadTeamPromise?.Promise;
 					val3 = (val2.HasValue ? UniTask<bool>.op_Implicit(val2.GetValueOrDefault()) : UniTask.CompletedTask);
 					val = val3.GetAwaiter();
@@ -696,8 +695,8 @@ public class LoadMapController : ControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:加载编队(完成)", default(ReadOnlySpan<(string, object)>));
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:等待场景战斗实体加载(开始)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:加载编队(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:等待场景战斗实体加载(开始)", default(ReadOnlySpan<(string, object)>));
 				val2 = BulletModel.Instance.WaitSceneBulletOwnerInit()?.Promise;
 				val3 = (val2.HasValue ? UniTask<bool>.op_Implicit(val2.GetValueOrDefault()) : UniTask.CompletedTask);
 				val = val3.GetAwaiter();
@@ -711,7 +710,7 @@ public class LoadMapController : ControllerBase
 				goto IL_01b9;
 				IL_01b9:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:等待场景战斗实体加载(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:等待场景战斗实体加载(完成)", default(ReadOnlySpan<(string, object)>));
 				LoadingController.Instance.SetProgress(80);
 			}
 			catch (Exception exception)
@@ -930,7 +929,7 @@ public class LoadMapController : ControllerBase
 				if (num2 == 1)
 				{
 					Exception ex2 = (Exception)_003C_003E7__wrap1;
-					Log.Instance.ErrorWithStack((ELogModule)82, (ELogAuthor)73, "TaskGraph执行异常", ex2, new ReadOnlySpan<(string, object)>(("error", (object)ex2.Message)));
+					Log.Instance.ErrorWithStack((ELogModule)84, (ELogAuthor)73, "TaskGraph执行异常", ex2, new ReadOnlySpan<(string, object)>(("error", (object)ex2.Message)));
 					val2 = GameModeController.Instance.Load(_003C_003E8__1.sceneInformation);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1105,7 +1104,7 @@ public class LoadMapController : ControllerBase
 					}
 					LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)10);
 					WorldController.Instance.ForceGarbageCollection(bFullPurge: false);
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:关闭Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:关闭Loading界面(开始)", default(ReadOnlySpan<(string, object)>));
 					val2 = LoadingController.Instance.GameModeCloseLoading();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1123,8 +1122,8 @@ public class LoadMapController : ControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				val.GetResult();
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:关闭Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:通知服务端加载完成（开始）", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:关闭Loading界面(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:通知服务端加载完成（开始）", default(ReadOnlySpan<(string, object)>));
 				val2 = CreatureController.Instance.SceneLoadingFinishRequest(sceneId);
 				val = val2.GetAwaiter();
 				if (!val.IsCompleted)
@@ -1137,7 +1136,7 @@ public class LoadMapController : ControllerBase
 				goto IL_013f;
 				IL_013f:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:通知服务端加载完成（完成）", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:通知服务端加载完成（完成）", default(ReadOnlySpan<(string, object)>));
 				BlackScreenFadeController.Instance.NeedGuarantee = true;
 				GameModeModel.Instance.WorldDoneAndLoadingClosed = true;
 				EventSystem.Instance.Emit(EEventName.WorldDoneAndCloseLoading);
@@ -1329,7 +1328,7 @@ public class LoadMapController : ControllerBase
 								buffer[0] = ("levelName ", worldAssetPackageFName);
 								buffer[1] = ("bShouldBeLoaded ", val3.bShouldBeLoaded);
 								buffer[2] = ("bShouldBeVisible ", val3.bShouldBeVisible);
-								instance.Info((ELogModule)82, (ELogAuthor)73, "LoadMapController加载场景:", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Info((ELogModule)84, (ELogAuthor)73, "LoadMapController加载场景:", (ReadOnlySpan<(string, object)>)buffer);
 								if (((object)worldAssetPackageFName/*cast due to constrained. prefix*/).ToString() != "")
 								{
 									list.Add(loadMapController.LoadLevelInstanceAsync(((object)worldAssetPackageFName/*cast due to constrained. prefix*/).ToString(), val3.bShouldBeLoaded, val3.bShouldBeVisible));
@@ -1535,7 +1534,7 @@ public class LoadMapController : ControllerBase
 				Awaiter<bool> val2;
 				if (num != 0)
 				{
-					UWorld world = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World);
+					UWorld world = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World);
 					UWorld worldInPackage = UKuroLevelPlayLibrary.GetWorldInPackage(GameModeModel.Instance.MapPath);
 					AWorldSettings val = ((worldInPackage != null) ? worldInPackage.K2_GetWorldSettings() : null);
 					if (world == null || !((UnrealObject)world).IsValid() || val == null || !((UnrealObject)val).IsValid())
@@ -1558,7 +1557,7 @@ public class LoadMapController : ControllerBase
 					}
 					GameModeModel instance = GameModeModel.Instance;
 					instance.RenderAssetDone = false;
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)40, "LoadMapController:加载场景中止DataLayer切换", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)40, "LoadMapController:加载场景中止DataLayer切换", default(ReadOnlySpan<(string, object)>));
 					GameModeController.Instance.InterruptDataLayerSwitch();
 					if (!instance.BornLocation.HasValue || !instance.BornRotator.HasValue)
 					{
@@ -1643,7 +1642,7 @@ public class LoadMapController : ControllerBase
 					bool flag = true;
 					if (!flag)
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)42, "LoadMapController加载场景:编辑器跳过等待Streaming阶段,加速进入场景。你可以在UGS勾选发布模式来恢复等待。", new ReadOnlySpan<(string, object)>(("bWaitStreamingCompleted", (object)flag)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)42, "LoadMapController加载场景:编辑器跳过等待Streaming阶段,加速进入场景。你可以在UGS勾选发布模式来恢复等待。", new ReadOnlySpan<(string, object)>(("bWaitStreamingCompleted", (object)flag)));
 						goto IL_00b9;
 					}
 					val = GameModeController.Instance.CheckRenderAssetsStreamingCompleted(GameModeModel.Instance.BornLocation.Value, "LoadMapController加载场景").GetAwaiter();
@@ -2020,7 +2019,7 @@ public class LoadMapController : ControllerBase
 
 	private void SetAlwaysLoadActorsEnable(bool enableActor)
 	{
-		UWorld world = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World);
+		UWorld world = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World);
 		if (world != null && ((UnrealObject)world).IsValid())
 		{
 			if (enableActor)

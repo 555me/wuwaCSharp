@@ -13,9 +13,9 @@ public sealed class LevelPlayGainRewardInfoNotify : IMessage<LevelPlayGainReward
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GainRewardInfoDictFieldNumber = 10;
+	public const int GainRewardInfoDictFieldNumber = 15;
 
-	private static readonly Codec<int, LevelPlayGainRewardInfo> _map_gainRewardInfoDict_codec = new Codec<int, LevelPlayGainRewardInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<LevelPlayGainRewardInfo>(18u, LevelPlayGainRewardInfo.Parser), 82u);
+	private static readonly Codec<int, LevelPlayGainRewardInfo> _map_gainRewardInfoDict_codec = new Codec<int, LevelPlayGainRewardInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<LevelPlayGainRewardInfo>(18u, LevelPlayGainRewardInfo.Parser), 122u);
 
 	private readonly MapField<int, LevelPlayGainRewardInfo> gainRewardInfoDict_ = new MapField<int, LevelPlayGainRewardInfo>();
 
@@ -160,7 +160,7 @@ public sealed class LevelPlayGainRewardInfoNotify : IMessage<LevelPlayGainReward
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -33,12 +33,12 @@ public class ActivityNoviceJourneyController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18692, (Action<IMessage, CallbackStatus>)OnNewBieCourseRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)24115, (Action<IMessage, CallbackStatus>)OnNewBieCourseRewardNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18692);
+		Net.Instance.UnRegister((ENotifyMessageId)24115);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)
@@ -78,7 +78,7 @@ public class ActivityNoviceJourneyController : ActivityControllerBase
 	{
 		NewBieCourseRewardRequest val = NewBieCourseRewardRequest.Create();
 		val.Level = level;
-		Net.Instance.Call((ERequestMessageId)28328, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28784, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -87,7 +87,7 @@ public class ActivityNoviceJourneyController : ActivityControllerBase
 			NewBieCourseRewardResponse val2 = (NewBieCourseRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17644);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26083);
 			}
 			else
 			{

@@ -45,7 +45,7 @@ public class PhantomInteractController : UiControllerBase
 						PhantomInteractItemData phantomInteractItemData = instance.InteractInfoData.EquippedVisionData[i];
 						val.EquipedMonsterIds.Add(phantomInteractItemData.MonsterId);
 					}
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21354, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22676, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -127,7 +127,7 @@ public class PhantomInteractController : UiControllerBase
 					val2.MonsterId = monsterId;
 					val2.SkinId = skinId;
 					val.SkinChangeInfos.Add(val2);
-					val3 = Net.Instance.CallAsync((ERequestMessageId)21448, (IMessage)(object)val, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)25654, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -179,14 +179,14 @@ public class PhantomInteractController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23244, (Action<IMessage, CallbackStatus>)OnPhantomInteractionUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)29193, (Action<IMessage, CallbackStatus>)OnPhantomInteractionInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24854, (Action<IMessage, CallbackStatus>)OnPhantomInteractionUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)28279, (Action<IMessage, CallbackStatus>)OnPhantomInteractionInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23244);
-		Net.Instance.UnRegister((ENotifyMessageId)29193);
+		Net.Instance.UnRegister((ENotifyMessageId)24854);
+		Net.Instance.UnRegister((ENotifyMessageId)28279);
 	}
 
 	private void OnPhantomInteractionUnlockNotify(IMessage? msg, CallbackStatus? status)

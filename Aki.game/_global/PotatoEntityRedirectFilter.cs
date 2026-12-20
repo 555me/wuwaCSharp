@@ -43,7 +43,7 @@ public class PotatoEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[1] = ("templateId", potatoCombatInfo.TemplateId);
 				buffer[2] = ("combatId", potatoCombatInfo.CombatId);
 				buffer[3] = ("subTypeId", potatoCombatInfo.SubTypeId);
-				instance.Error((ELogModule)290, (ELogAuthor)21, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)293, (ELogAuthor)21, text2, (ReadOnlySpan<(string, object)>)buffer);
 				potatoCombatInfo.Release();
 				return true;
 			}
@@ -75,7 +75,7 @@ public class PotatoEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[0] = ("creatureId", potatoCombatInfo.Uid);
 				buffer[1] = ("templateId", potatoCombatInfo.TemplateId);
 				buffer[2] = ("subTypeId", potatoCombatInfo.SubTypeId);
-				instance.Error((ELogModule)290, (ELogAuthor)21, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)293, (ELogAuthor)21, text2, (ReadOnlySpan<(string, object)>)buffer);
 				potatoCombatInfo.Release();
 				return;
 			}
@@ -490,7 +490,7 @@ public class PotatoEntityRedirectFilter : KscEntityRedirectFilter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("creatureId", entityModel.Uid);
 			buffer[1] = ("waypointsId", item);
-			instance.Error((ELogModule)290, (ELogAuthor)21, "KurotatoWaypoints配置不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)293, (ELogAuthor)21, "KurotatoWaypoints配置不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		KurotatoWaypoints value = waypointsById.Value;
@@ -521,7 +521,7 @@ public class PotatoEntityRedirectFilter : KscEntityRedirectFilter
 				buffer2[0] = ("creatureId", entityModel.Uid);
 				buffer2[1] = ("waypointsId", item);
 				buffer2[2] = ("pbDataId", num);
-				instance2.Error((ELogModule)290, (ELogAuthor)21, "KurotatoWaypoints路径点实体不存在", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)293, (ELogAuthor)21, "KurotatoWaypoints路径点实体不存在", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -554,7 +554,7 @@ public class PotatoEntityRedirectFilter : KscEntityRedirectFilter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("creatureId", entityModel.Uid);
 			buffer[1] = ("spawnConfigId", spawnConfigId);
-			instance.Error((ELogModule)290, (ELogAuthor)21, "KurotatoSpawn配置不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)293, (ELogAuthor)21, "KurotatoSpawn配置不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		KurotatoSpawn value = spawnById.Value;
@@ -571,7 +571,7 @@ public class PotatoEntityRedirectFilter : KscEntityRedirectFilter
 			buffer2[1] = ("spawnConfigId", spawnConfigId);
 			buffer2[2] = ("groupIndex", spawnConfigGroupIndex);
 			buffer2[3] = ("length", waypointIdsLength);
-			instance2.Error((ELogModule)290, (ELogAuthor)21, "KurotatoSpawn.WayPointIds索引越界", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)293, (ELogAuthor)21, "KurotatoSpawn.WayPointIds索引越界", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		value = spawnById.Value;

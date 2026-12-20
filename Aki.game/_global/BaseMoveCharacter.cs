@@ -5,12 +5,12 @@ using Aki.TDConfigMgr.Component;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Module.MonsterGroup;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Move;
 using CSharpScript.Game.Utils;
 using Google.Protobuf;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
-public class BaseMoveCharacter
+public class BaseMoveCharacter : IMoveLogic
 {
 	private const int DEFAULT_TURN_SPEED = 360;
 
@@ -83,6 +83,8 @@ public class BaseMoveCharacter
 	private readonly PatrolMoveLogic MoveLogic = new PatrolMoveLogic();
 
 	private bool PlayerWalkState;
+
+	public Action? OnStopped { get; set; }
 
 	public Vector CurrentToLocation => PointsLogic.TargetPoint.Position;
 
@@ -164,7 +166,7 @@ public class BaseMoveCharacter
 			num2++;
 			flag2 = flag2 || PointsLogic.TargetPoint.Index >= 0;
 			OnArriveMovePoint();
-			if (HandleArriveLastPoint(flag3, deltaSeconds))
+			if (HandleArriveLastPoint(deltaSeconds))
 			{
 				return;
 			}
@@ -175,7 +177,7 @@ public class BaseMoveCharacter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityId", ((ObjectBase)Entity).Id);
 				buffer[1] = ("PbDataId", PbDataId);
-				instance.Warn((ELogModule)95, (ELogAuthor)43, "未能正常获取下个移动点，巡逻失败结束", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)97, (ELogAuthor)43, "未能正常获取下个移动点，巡逻失败结束", (ReadOnlySpan<(string, object)>)buffer);
 				MoveEnd(ELevelEventState.Failure);
 				return;
 			}
@@ -221,6 +223,7 @@ public class BaseMoveCharacter
 		if (((!IsFly) ? GravityUtils.Instance.GetDistSquared2dForActor(actorComp, actorComp.ActorLocationProxy, moveCharacterPoint.Position) : Vector.DistSquared(actorComp.ActorLocationProxy, moveCharacterPoint.Position)) <= (double)(Distance * Distance))
 		{
 			PointsLogic.OnArriveMovePoint(moveCharacterPoint);
+			StopAtLastPoint();
 			SyncToController();
 			MoveEnd(ELevelEventState.Success);
 			return true;
@@ -228,19 +231,37 @@ public class BaseMoveCharacter
 		return false;
 	}
 
-	private bool HandleArriveLastPoint(bool climbOrFly, float deltaSeconds)
+	private bool HandleArriveLastPoint(float deltaSeconds)
 	{
 		if (!PointsLogic.CheckMoveLastPoint())
 		{
 			return false;
 		}
 		bool flag = MoveLogic.ResetLastPointCondition();
-		if (!climbOrFly & flag)
+		BaseUnifiedStateComponent? unifiedComp = UnifiedComp;
+		int num;
+		if (unifiedComp == null || unifiedComp.PositionState != ECharPositionState.Climb)
+		{
+			if (IsFly)
+			{
+				MoveCharacterConfig? moveConfig = MoveConfig;
+				num = ((moveConfig == null || !moveConfig.ContinueMoveOnEnd) ? 1 : 0);
+			}
+			else
+			{
+				num = 1;
+			}
+		}
+		else
+		{
+			num = 0;
+		}
+		if (((uint)num & (flag ? 1u : 0u)) != 0)
 		{
 			ResetLastPatrolPoint(deltaSeconds);
 		}
-		MoveCharacterConfig? moveConfig = MoveConfig;
-		if (moveConfig != null && moveConfig.EnablePlayerAccurateMoveToTarget == true)
+		MoveCharacterConfig? moveConfig2 = MoveConfig;
+		if (moveConfig2 != null && moveConfig2.EnablePlayerAccurateMoveToTarget == true)
 		{
 			ActorComp?.ClearInput();
 			MoveLogic.ForceSetToLastPatrolPoint(CurrentToLocation, deltaSeconds);
@@ -249,13 +270,24 @@ public class BaseMoveCharacter
 				UnifiedComp.SetMoveState(ECharMoveState.Stand);
 			}
 		}
-		MoveCharacterConfig? moveConfig2 = MoveConfig;
-		if (moveConfig2 == null || moveConfig2.NoAsyncPoint != true)
+		StopAtLastPoint();
+		MoveCharacterConfig? moveConfig3 = MoveConfig;
+		if (moveConfig3 == null || moveConfig3.NoAsyncPoint != true)
 		{
 			SyncToController();
 		}
 		MoveEnd(ELevelEventState.Success);
 		return true;
+	}
+
+	private void StopAtLastPoint()
+	{
+		ActorComp.ClearInput();
+		MoveCharacterConfig? moveConfig = MoveConfig;
+		if (moveConfig == null || !moveConfig.ContinueMoveOnEnd)
+		{
+			ActorComp.SetActorVelocity(Vector.ZeroVectorProxy);
+		}
 	}
 
 	private void ResetLastPatrolPoint(float deltaSeconds)
@@ -294,7 +326,7 @@ public class BaseMoveCharacter
 				buffer[0] = ("EntityId", ((ObjectBase)Entity).Id);
 				buffer[1] = ("PbDataId", PbDataId);
 				buffer[2] = ("超时时限", TimeoutTime);
-				instance.Warn((ELogModule)95, (ELogAuthor)43, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)97, (ELogAuthor)43, "检测到移动行为不符合预期,持续卡住超时,返回移动失败", (ReadOnlySpan<(string, object)>)buffer);
 				MoveEnd(ELevelEventState.Failure);
 				return;
 			}
@@ -382,6 +414,9 @@ public class BaseMoveCharacter
 		{
 			EventSystem.Instance.RemoveWithTarget<ECharPositionState, ECharPositionState>(Entity, EEventName.CharOnPositionStateChanged, OnPositionStateChange);
 		}
+		Action? onStopped = OnStopped;
+		OnStopped = null;
+		onStopped?.Invoke();
 	}
 
 	public void MoveAlongPath(MoveCharacterConfig config)
@@ -392,12 +427,12 @@ public class BaseMoveCharacter
 			CreatureDataComponent creatureDataComponent = ((entity != null) ? entity.GetComponent<CreatureDataComponent>() : null);
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", creatureDataComponent?.GetPbDataId());
-			instance.Warn((ELogModule)95, (ELogAuthor)51, "[BaseMoveCharacter.MoveAlongPath]获取ActorComp失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)97, (ELogAuthor)51, "[BaseMoveCharacter.MoveAlongPath]获取ActorComp失败", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		Moving = true;
 		MoveConfig = config;
-		TurnSpeed = config.TurnSpeed ?? 360f;
+		TurnSpeed = config.InitialTurnSpeed ?? config.TurnSpeed ?? 360f;
 		Navigation = config.Navigation && !config.IsFly;
 		Distance = config.Distance ?? 30f;
 		OnMoveEndCallback = config.Callback;
@@ -451,21 +486,23 @@ public class BaseMoveCharacter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)Entity).Id);
 			buffer[1] = ("PbDataId", PbDataId);
-			instance2.Warn((ELogModule)95, (ELogAuthor)43, "未正常生成寻路路径，巡逻失败结束", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Warn((ELogModule)97, (ELogAuthor)43, "未正常生成寻路路径，巡逻失败结束", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
 	public void MoveEnd(ELevelEventState endState)
 	{
 		UsePreLocation = false;
+		Action<ELevelEventState>? onMoveEndCallback = OnMoveEndCallback;
+		OnMoveEndCallback = null;
 		StopMove();
 		PointsLogic.Reset();
-		OnMoveActionEnd(endState);
 		if (PlayerWalkState)
 		{
 			SetPlayerWalkOrRun(ECharMoveState.Run);
 			PlayerWalkState = false;
 		}
+		onMoveEndCallback?.Invoke(endState);
 	}
 
 	private bool GenerateMovePoint(Vector? start, Vector end, bool navigation, bool selfPos)
@@ -524,19 +561,11 @@ public class BaseMoveCharacter
 	{
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		if (AiControllerLibrary.NavigationFindPath((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)ActorComp.Owner), start.ToUeVector(false), end.ToUeVector(false), outPath, false, MoveConfig?.StrictNavigation))
+		if (AiControllerLibrary.NavigationFindPath((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)ActorComp.Owner), start.ToUeVector(false), end.ToUeVector(false), outPath, false, MoveConfig?.StrictNavigation))
 		{
 			return outPath.Count > 0;
 		}
 		return false;
-	}
-
-	private void OnMoveActionEnd(ELevelEventState result)
-	{
-		if (OnMoveEndCallback != null)
-		{
-			OnMoveEndCallback(result);
-		}
 	}
 
 	public void PushMoveInfo()
@@ -550,12 +579,13 @@ public class BaseMoveCharacter
 		val2.Location.Z = (float)ActorComp.ActorLocationProxy.Z;
 		val2.Rotation = null;
 		val.MoveInfos.Add(val2);
-		Net.Instance.Send((EPushMessageId)23337, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)27962, (IMessage)(object)val);
 	}
 
 	private void OnArriveMovePoint()
 	{
 		UpdateMoveStateAndSpeed();
+		TurnSpeed = PointsLogic.TargetPoint?.TurnSpeed ?? MoveConfig?.TurnSpeed ?? 360f;
 		PointsLogic.OnArriveMovePoint();
 		MoveCharacterPoint? targetPoint = PointsLogic.TargetPoint;
 		if (targetPoint != null && targetPoint.PosState.HasValue)

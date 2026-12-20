@@ -10,33 +10,19 @@ public class AwakeEntity : ActionParams
 
 	protected AwakeEntity_SetValue? PocoInterface;
 
-	private IAwakeWithTransformVar _PositionCache;
-
-	private bool _PositionInited;
-
-	public virtual IAwakeWithTransformVar? Position
+	public virtual IAwakePosType? Position
 	{
 		get
 		{
-			if (_PositionInited)
-			{
-				return _PositionCache;
-			}
-			_PositionInited = true;
 			if (FbInstance != null)
 			{
-				_PositionCache = IAwakeWithTransformVar.Create(FbInstance.Position);
+				return FbInstance.Position;
 			}
-			else
-			{
-				_PositionCache = PocoInterface?.Position;
-			}
-			return _PositionCache;
+			return PocoInterface?.Position;
 		}
 		set
 		{
 			GetOrCreatePoco().Position = value;
-			_PositionInited = false;
 		}
 	}
 
@@ -76,7 +62,7 @@ public class AwakeEntity : ActionParams
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("AwakeEntity 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new AwakeEntity_SetValue());
 	}

@@ -1303,7 +1303,7 @@ public class DockyardBackpackPanel : UiPanelBase
 		DockyardItemBlock valueOrDefault = ItemBlockMap.GetValueOrDefault(id);
 		if (valueOrDefault == null)
 		{
-			Log.Instance.Error((ELogModule)253, (ELogAuthor)10, "选择的道具不存在", new ReadOnlySpan<(string, object)>(("ItemBlockId", (object)id)));
+			Log.Instance.Error((ELogModule)256, (ELogAuthor)10, "选择的道具不存在", new ReadOnlySpan<(string, object)>(("ItemBlockId", (object)id)));
 			return null;
 		}
 		return valueOrDefault;
@@ -1795,7 +1795,7 @@ public class DockyardBackpackPanel : UiPanelBase
 		{
 			int allSellPrice = GetAllSellPrice(hashSet);
 			QuicklySellPanel?.RefreshPanel(allSellPrice, PanelModel.TempQuicklySellType);
-			Log.Instance.Info((ELogModule)253, (ELogAuthor)10, "快速出售总价格", new ReadOnlySpan<(string, object)>(("allSellPrice", (object)allSellPrice)));
+			Log.Instance.Info((ELogModule)256, (ELogAuthor)10, "快速出售总价格", new ReadOnlySpan<(string, object)>(("allSellPrice", (object)allSellPrice)));
 		}
 		SetQuicklySellRedDotState(PanelModel.TempQuicklySellType == EBackpackQuicklySellType.Full);
 		return hashSet;

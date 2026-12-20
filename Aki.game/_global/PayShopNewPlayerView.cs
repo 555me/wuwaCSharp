@@ -248,7 +248,7 @@ public class PayShopNewPlayerView : DiscountShopView
 		base.OnStart();
 		SubViewComponent = new TabViewComponent<int>(GetItem(7));
 		GetItem(7).SetUIActive(false);
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:NewPlayer 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:NewPlayer 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)GetViewName())));
 	}
 
 	protected override void RefreshLoopScroll(int tabId)
@@ -264,14 +264,14 @@ public class PayShopNewPlayerView : DiscountShopView
 				GetItem(7).SetUIActive(true);
 				int selectedIndex = TabGroup.GetSelectedIndex();
 				SubViewComponent?.ToggleCallBack(selectedIndex, EUiTabViewName.NewPlayerWeekCardView, TabGroup.GetTabItemByIndex(selectedIndex));
-				Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShopNewPlayerView Reload(WeekCardView)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShopNewPlayerView Reload(WeekCardView)", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
 				GetItem(7).SetUIActive(false);
 				SubViewComponent?.SetCurrentTabViewState(bShow: false);
 				base.RefreshLoopScroll(tabId);
-				Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShopNewPlayerView Reload", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShopNewPlayerView Reload", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}

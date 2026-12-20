@@ -11,7 +11,7 @@ public sealed class MotorTechTreeSwitchRequest : IMessage<MotorTechTreeSwitchReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeIdFieldNumber = 11;
+	public const int TreeIdFieldNumber = 3;
 
 	private int treeId_;
 
@@ -126,7 +126,7 @@ public sealed class MotorTechTreeSwitchRequest : IMessage<MotorTechTreeSwitchReq
 	{
 		if (TreeId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(TreeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorTechTreeSwitchRequest : IMessage<MotorTechTreeSwitchReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

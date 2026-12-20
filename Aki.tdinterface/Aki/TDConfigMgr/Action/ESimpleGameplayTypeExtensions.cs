@@ -42,7 +42,10 @@ public static class ESimpleGameplayTypeExtensions
 			ESimpleGameplayType.RideFlyingCar => "RideFlyingCar", 
 			ESimpleGameplayType.FrequencyPaint => "FrequencyPaint", 
 			ESimpleGameplayType.FrequencyDetect => "FrequencyDetect", 
+			ESimpleGameplayType.FrequencyPaintPhoto => "FrequencyPaintPhoto", 
 			ESimpleGameplayType.TurntableConnector => "TurntableConnector", 
+			ESimpleGameplayType.GridPainting => "GridPainting", 
+			ESimpleGameplayType.MechaRailParkour => "MechaRailParkour", 
 			_ => value.ToString(), 
 		};
 	}
@@ -167,8 +170,17 @@ public static class ESimpleGameplayTypeExtensions
 		case "FrequencyDetect":
 			value = ESimpleGameplayType.FrequencyDetect;
 			return true;
+		case "FrequencyPaintPhoto":
+			value = ESimpleGameplayType.FrequencyPaintPhoto;
+			return true;
 		case "TurntableConnector":
 			value = ESimpleGameplayType.TurntableConnector;
+			return true;
+		case "GridPainting":
+			value = ESimpleGameplayType.GridPainting;
+			return true;
+		case "MechaRailParkour":
+			value = ESimpleGameplayType.MechaRailParkour;
 			return true;
 		default:
 			value = ESimpleGameplayType.Cipher;
@@ -178,18 +190,18 @@ public static class ESimpleGameplayTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[35]
+		return new string[38]
 		{
 			"Cipher", "SignalBreak", "SundialPuzzle", "SignalDevice", "SignalDevice2", "MorseCode", "RenjuChess", "LifePoint", "BrokenRock", "FishingRoulette",
 			"DaolingAuthentication", "Reigns", "TuningStand", "ItemInspection", "TraceTracing", "FindSunSpirit", "ProjectorPuzzle", "DollGrab", "DollGrabShowcase", "DaemonHack",
 			"ProjectionMachine", "DragActor", "WuWaGo", "SheriffReasoning", "WriteLetter", "QteHourglass", "SceneInspection", "InstrumentQte", "PlayPiano", "Dart",
-			"FlowerSeaEscape", "RideFlyingCar", "FrequencyPaint", "FrequencyDetect", "TurntableConnector"
+			"FlowerSeaEscape", "RideFlyingCar", "FrequencyPaint", "FrequencyDetect", "FrequencyPaintPhoto", "TurntableConnector", "GridPainting", "MechaRailParkour"
 		};
 	}
 
 	public static ESimpleGameplayType[] GetValues()
 	{
-		return new ESimpleGameplayType[35]
+		return new ESimpleGameplayType[38]
 		{
 			ESimpleGameplayType.Cipher,
 			ESimpleGameplayType.SignalBreak,
@@ -225,18 +237,21 @@ public static class ESimpleGameplayTypeExtensions
 			ESimpleGameplayType.RideFlyingCar,
 			ESimpleGameplayType.FrequencyPaint,
 			ESimpleGameplayType.FrequencyDetect,
-			ESimpleGameplayType.TurntableConnector
+			ESimpleGameplayType.FrequencyPaintPhoto,
+			ESimpleGameplayType.TurntableConnector,
+			ESimpleGameplayType.GridPainting,
+			ESimpleGameplayType.MechaRailParkour
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[35]
+		return new string[38]
 		{
 			"Cipher", "SignalBreak", "SundialPuzzle", "SignalDevice", "SignalDevice2", "MorseCode", "RenjuChess", "LifePoint", "BrokenRock", "FishingRoulette",
 			"DaolingAuthentication", "Reigns", "TuningStand", "ItemInspection", "TraceTracing", "FindSunSpirit", "ProjectorPuzzle", "DollGrab", "DollGrabShowcase", "DaemonHack",
 			"ProjectionMachine", "DragActor", "WuWaGo", "SheriffReasoning", "WriteLetter", "QteHourglass", "SceneInspection", "InstrumentQte", "PlayPiano", "Dart",
-			"FlowerSeaEscape", "RideFlyingCar", "FrequencyPaint", "FrequencyDetect", "TurntableConnector"
+			"FlowerSeaEscape", "RideFlyingCar", "FrequencyPaint", "FrequencyDetect", "FrequencyPaintPhoto", "TurntableConnector", "GridPainting", "MechaRailParkour"
 		};
 	}
 }

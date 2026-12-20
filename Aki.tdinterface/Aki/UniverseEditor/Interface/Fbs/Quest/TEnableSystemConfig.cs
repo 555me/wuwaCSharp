@@ -3,7 +3,6 @@ namespace Aki.UniverseEditor.Interface.Fbs.Quest;
 public enum TEnableSystemConfig : byte
 {
 	NONE,
-	IDarkTideSystemConfig,
 	IFlagChallengeSystemConfig,
 	IFlipperSystemConfig,
 	IGameDifficultySystemConfig,

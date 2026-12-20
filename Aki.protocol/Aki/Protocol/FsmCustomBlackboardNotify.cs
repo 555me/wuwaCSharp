@@ -11,7 +11,7 @@ public sealed class FsmCustomBlackboardNotify : IMessage<FsmCustomBlackboardNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmCustomBlackboardDatasFieldNumber = 6;
+	public const int FsmCustomBlackboardDatasFieldNumber = 11;
 
 	private FsmCustomBlackboardDatas fsmCustomBlackboardDatas_;
 
@@ -126,7 +126,7 @@ public sealed class FsmCustomBlackboardNotify : IMessage<FsmCustomBlackboardNoti
 	{
 		if (fsmCustomBlackboardDatas_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)FsmCustomBlackboardDatas);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class FsmCustomBlackboardNotify : IMessage<FsmCustomBlackboardNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -56,5 +56,8 @@ public enum EInteractIcon : byte
 	ElementalWell,
 	FoxPush,
 	FoxPickUp,
-	FoxTalk
+	FoxTalk,
+	DiceNpcBattlePreparation,
+	BottleCapCollector,
+	MechEscortFly
 }

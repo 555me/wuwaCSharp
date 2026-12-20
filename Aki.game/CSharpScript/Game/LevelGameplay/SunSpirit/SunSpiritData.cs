@@ -171,7 +171,7 @@ public class SunSpiritData
 	{
 		if (!bDoIfSameState && PendingStateQueue.Size == 0 && State.IsSameState(newState))
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 当前状态和目标状态相同，不执行切换", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 当前状态和目标状态相同，不执行切换", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		StopAllSunSpiritState();

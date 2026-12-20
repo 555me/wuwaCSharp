@@ -195,7 +195,7 @@ public class GamepadLogReportController : UiControllerBase
 	private void SaveUsage()
 	{
 		LocalStorage.SetPlayer(ELocalStoragePlayerKey.GamepadUsageRecord, UsageMap);
-		Log.Instance.Info((ELogModule)137, (ELogAuthor)108, "手柄埋点记录", new ReadOnlySpan<(string, object)>(("UsageMap", (object)UsageMap)));
+		Log.Instance.Info((ELogModule)140, (ELogAuthor)108, "手柄埋点记录", new ReadOnlySpan<(string, object)>(("UsageMap", (object)UsageMap)));
 	}
 
 	private string GetCurrentSuitName()

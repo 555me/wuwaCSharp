@@ -24,15 +24,17 @@ public class PerfExceedStateMachine
 
 	private EState State;
 
-	private double FirstExceedAtMs = -1.0;
+	private double FirstExceedAtMs;
 
-	private double? LastReportOrWindowAtMs;
+	private double LastReportAttemptAtMs;
 
 	private double? FallBelowSinceMs;
 
 	private readonly HashSet<string> ReportedKeys = new HashSet<string>();
 
-	public bool HasReportEvent { get; private set; }
+	public bool HasReportEvent => LastReportedKey != null;
+
+	public bool NeedsReportDetails { get; private set; }
 
 	public double ExceedDurationMs { get; private set; }
 
@@ -40,7 +42,7 @@ public class PerfExceedStateMachine
 
 	public int ReportedKeyCount => ReportedKeys.Count;
 
-	public PerfExceedStateMachine(PerfExceedSubMetric subMetric, int threshold, int triggerWindowMs = 3000, int reReportIntervalMs = 60000, int reArmDelayMs = 3000)
+	public PerfExceedStateMachine(PerfExceedSubMetric subMetric, int threshold, int triggerWindowMs = 2500, int reReportIntervalMs = 60000, int reArmDelayMs = 3000)
 	{
 		SubMetric = subMetric;
 		Threshold = threshold;
@@ -51,10 +53,16 @@ public class PerfExceedStateMachine
 
 	public void Update(double nowMs, PerfExceedSample? sample, List<string> top3AssetIds, bool canReport)
 	{
-		HasReportEvent = false;
+		UpdateTotals(nowMs, sample, canReport);
+		PrepareReport(top3AssetIds);
+	}
+
+	public void UpdateTotals(double nowMs, PerfExceedSample? sample, bool canReport)
+	{
+		NeedsReportDetails = false;
 		LastReportedKey = null;
 		bool num = sample != null && sample.GetValue(SubMetric) > Threshold;
-		ExceedDurationMs = ((State != EState.Idle && FirstExceedAtMs >= 0.0) ? (nowMs - FirstExceedAtMs) : 0.0);
+		ExceedDurationMs = ((State != EState.Idle) ? (nowMs - FirstExceedAtMs) : 0.0);
 		if (!num)
 		{
 			if (State == EState.Exceeding)
@@ -72,22 +80,17 @@ public class PerfExceedStateMachine
 		{
 			State = EState.Exceeding;
 			FirstExceedAtMs = nowMs;
-			LastReportOrWindowAtMs = null;
-			return;
 		}
-		ExceedDurationMs = nowMs - FirstExceedAtMs;
-		if (State == EState.Exceeding)
+		else if (State == EState.Exceeding)
 		{
 			if (ExceedDurationMs >= (double)TriggerWindowMs)
 			{
-				TryReport(nowMs, top3AssetIds, canReport);
+				BeginReportAttempt(nowMs, canReport);
 			}
-			return;
 		}
-		double num2 = LastReportOrWindowAtMs ?? nowMs;
-		if (nowMs - num2 >= (double)ReReportIntervalMs)
+		else if (nowMs - LastReportAttemptAtMs >= (double)ReReportIntervalMs)
 		{
-			TryReport(nowMs, top3AssetIds, canReport);
+			BeginReportAttempt(nowMs, canReport);
 		}
 	}
 
@@ -111,23 +114,34 @@ public class PerfExceedStateMachine
 	private void ResetWindow()
 	{
 		State = EState.Idle;
-		FirstExceedAtMs = -1.0;
-		LastReportOrWindowAtMs = null;
+		FirstExceedAtMs = 0.0;
+		LastReportAttemptAtMs = 0.0;
 		FallBelowSinceMs = null;
 		ExceedDurationMs = 0.0;
 	}
 
-	private void TryReport(double nowMs, List<string> top3AssetIds, bool canReport)
+	public void ResetContinuity()
+	{
+		ResetWindow();
+		NeedsReportDetails = false;
+		LastReportedKey = null;
+	}
+
+	private void BeginReportAttempt(double nowMs, bool canReport)
 	{
 		State = EState.Reporting;
-		LastReportOrWindowAtMs = nowMs;
-		if (canReport)
+		LastReportAttemptAtMs = nowMs;
+		NeedsReportDetails = canReport;
+	}
+
+	public void PrepareReport(List<string> top3AssetIds)
+	{
+		if (NeedsReportDetails)
 		{
+			NeedsReportDetails = false;
 			string text = BuildKey(top3AssetIds);
-			if (!ReportedKeys.Contains(text))
+			if (ReportedKeys.Add(text))
 			{
-				ReportedKeys.Add(text);
-				HasReportEvent = true;
 				LastReportedKey = text;
 			}
 		}

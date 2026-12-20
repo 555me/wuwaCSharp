@@ -34,11 +34,6 @@ public struct IChangeElementalBoxStateTargetBoxId : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IChangeElementalBoxStateTargetBoxId GetRootAsIChangeElementalBoxStateTargetBoxId(ByteBuffer _bb)
 	{
 		return GetRootAsIChangeElementalBoxStateTargetBoxId(_bb, default);
@@ -60,60 +55,5 @@ public struct IChangeElementalBoxStateTargetBoxId : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IChangeElementalBoxStateTargetBoxId> CreateIChangeElementalBoxStateTargetBoxId(FlatBufferBuilder builder, EChangeElementalBoxStateTargetType Type = EChangeElementalBoxStateTargetType.Player, int TargetBoxId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTargetBoxId(builder, TargetBoxId);
-		AddType(builder, Type);
-		return EndIChangeElementalBoxStateTargetBoxId(builder);
-	}
-
-	public static void StartIChangeElementalBoxStateTargetBoxId(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EChangeElementalBoxStateTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetBoxId(FlatBufferBuilder builder, int targetBoxId)
-	{
-		builder.AddInt(1, targetBoxId, 0);
-	}
-
-	public static Offset<IChangeElementalBoxStateTargetBoxId> EndIChangeElementalBoxStateTargetBoxId(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IChangeElementalBoxStateTargetBoxId>(builder.EndTable());
-	}
-
-	public IChangeElementalBoxStateTargetBoxIdT UnPack()
-	{
-		IChangeElementalBoxStateTargetBoxIdT changeElementalBoxStateTargetBoxIdT = new IChangeElementalBoxStateTargetBoxIdT();
-		UnPackTo(changeElementalBoxStateTargetBoxIdT);
-		return changeElementalBoxStateTargetBoxIdT;
-	}
-
-	public void UnPackTo(IChangeElementalBoxStateTargetBoxIdT _o)
-	{
-		_o.Type = Type;
-		_o.TargetBoxId = TargetBoxId;
-	}
-
-	public static Offset<IChangeElementalBoxStateTargetBoxId> Pack(FlatBufferBuilder builder, IChangeElementalBoxStateTargetBoxIdT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIChangeElementalBoxStateTargetBoxId(builder, _o.Type, _o.TargetBoxId);
 	}
 }

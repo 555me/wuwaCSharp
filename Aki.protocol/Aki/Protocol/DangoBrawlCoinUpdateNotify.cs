@@ -11,7 +11,7 @@ public sealed class DangoBrawlCoinUpdateNotify : IMessage<DangoBrawlCoinUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CoinFieldNumber = 10;
+	public const int CoinFieldNumber = 6;
 
 	private int coin_;
 
@@ -126,7 +126,7 @@ public sealed class DangoBrawlCoinUpdateNotify : IMessage<DangoBrawlCoinUpdateNo
 	{
 		if (Coin != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Coin);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DangoBrawlCoinUpdateNotify : IMessage<DangoBrawlCoinUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

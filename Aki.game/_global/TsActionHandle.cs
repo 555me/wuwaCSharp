@@ -91,7 +91,7 @@ public class TsActionHandle : UObject, IUnrealUObject, IUnrealObject
 		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 		if (onInputAction == null)
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)10, "添加Action输入绑定时，回调不存在", new ReadOnlySpan<(string, object)>(("actionName", (object)actionName)));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)10, "添加Action输入绑定时，回调不存在", new ReadOnlySpan<(string, object)>(("actionName", (object)actionName)));
 			return;
 		}
 		ActionName = actionName;

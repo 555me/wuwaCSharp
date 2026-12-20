@@ -82,7 +82,7 @@ public class RacingBetsBlackHoleTransmitCommand : RacingBetsCommandBase
 				UniTask val2;
 				if (!num2.HasValue)
 				{
-					Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "无法获取当前赛季ID", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "无法获取当前赛季ID", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -123,7 +123,7 @@ public class RacingBetsBlackHoleTransmitCommand : RacingBetsCommandBase
 					}
 					if (_003CtargetPointIds_003E5__4.Count == 0)
 					{
-						Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "黑洞传送：目标点位列表为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "黑洞传送：目标点位列表为空", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -131,14 +131,14 @@ public class RacingBetsBlackHoleTransmitCommand : RacingBetsCommandBase
 						_003CtargetPoint_003E5__5 = ChessModel.Instance?.GetChessboardPoint(firstTargetPointId) as StackableChessboardPoint;
 						if (_003CtargetPoint_003E5__5 == null)
 						{
-							Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "黑洞传送：目标点位不存在", new ReadOnlySpan<(string, object)>(("targetPointId", (object)firstTargetPointId)));
+							Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "黑洞传送：目标点位不存在", new ReadOnlySpan<(string, object)>(("targetPointId", (object)firstTargetPointId)));
 						}
 						else
 						{
 							StackableChessItem headItem = _003CtargetPoint_003E5__5.GetHeadItem();
 							if (headItem == null)
 							{
-								Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "黑洞传送：目标点位没有团子", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "黑洞传送：目标点位没有团子", default(ReadOnlySpan<(string, object)>));
 							}
 							else
 							{
@@ -175,7 +175,7 @@ public class RacingBetsBlackHoleTransmitCommand : RacingBetsCommandBase
 									}
 									goto IL_03aa;
 								}
-								Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "黑洞传送：无法获取当前 HeadItem 的 ActorComponent", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "黑洞传送：无法获取当前 HeadItem 的 ActorComponent", default(ReadOnlySpan<(string, object)>));
 							}
 						}
 					}
@@ -193,7 +193,7 @@ public class RacingBetsBlackHoleTransmitCommand : RacingBetsCommandBase
 				StackableChessItem headItem2 = _003CtargetPoint_003E5__5.GetHeadItem();
 				if (headItem2 == null)
 				{
-					Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "黑洞传送：重排后无法获取新的 HeadItem", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "黑洞传送：重排后无法获取新的 HeadItem", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -229,7 +229,7 @@ public class RacingBetsBlackHoleTransmitCommand : RacingBetsCommandBase
 						}
 						goto IL_0530;
 					}
-					Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "黑洞传送：无法获取新 HeadItem 的 ActorComponent", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "黑洞传送：无法获取新 HeadItem 的 ActorComponent", default(ReadOnlySpan<(string, object)>));
 				}
 				end_IL_000e:;
 			}

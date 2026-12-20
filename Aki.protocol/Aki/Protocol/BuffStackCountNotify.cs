@@ -14,35 +14,35 @@ public sealed class BuffStackCountNotify : IMessage<BuffStackCountNotify>, IMess
 
 	private int _hasBits0;
 
-	public const int HandleIdFieldNumber = 5;
+	public const int HandleIdFieldNumber = 7;
 
 	private int handleId_;
 
-	public const int NewStackCountFieldNumber = 6;
+	public const int NewStackCountFieldNumber = 2;
 
 	private int newStackCount_;
 
-	public const int DurationFieldNumber = 13;
+	public const int DurationFieldNumber = 6;
 
 	private static readonly float DurationDefaultValue;
 
 	private float duration_;
 
-	public const int LeftDurationFieldNumber = 2;
+	public const int LeftDurationFieldNumber = 1;
 
 	private static readonly float LeftDurationDefaultValue;
 
 	private float leftDuration_;
 
-	public const int InstigatorIdFieldNumber = 10;
+	public const int InstigatorIdFieldNumber = 5;
 
 	private long instigatorId_;
 
-	public const int NotRefreshDurationFieldNumber = 7;
+	public const int NotRefreshDurationFieldNumber = 15;
 
 	private bool notRefreshDuration_;
 
-	public const int NotRefreshPeriodFieldNumber = 15;
+	public const int NotRefreshPeriodFieldNumber = 13;
 
 	private bool notRefreshPeriod_;
 
@@ -328,38 +328,38 @@ public sealed class BuffStackCountNotify : IMessage<BuffStackCountNotify>, IMess
 	{
 		if (HasLeftDuration)
 		{
-			output.WriteRawTag((byte)21);
+			output.WriteRawTag((byte)13);
 			output.WriteFloat(LeftDuration);
-		}
-		if (HandleId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(HandleId);
 		}
 		if (NewStackCount != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(NewStackCount);
-		}
-		if (NotRefreshDuration)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(NotRefreshDuration);
 		}
 		if (InstigatorId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(InstigatorId);
 		}
 		if (HasDuration)
 		{
-			output.WriteRawTag((byte)109);
+			output.WriteRawTag((byte)53);
 			output.WriteFloat(Duration);
+		}
+		if (HandleId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(HandleId);
 		}
 		if (NotRefreshPeriod)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(NotRefreshPeriod);
+		}
+		if (NotRefreshDuration)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(NotRefreshDuration);
 		}
 		if (_unknownFields != null)
 		{
@@ -464,26 +464,26 @@ public sealed class BuffStackCountNotify : IMessage<BuffStackCountNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 21u:
+			case 13u:
 				LeftDuration = input.ReadFloat();
 				break;
-			case 40u:
-				HandleId = input.ReadInt32();
-				break;
-			case 48u:
+			case 16u:
 				NewStackCount = input.ReadInt32();
 				break;
-			case 56u:
-				NotRefreshDuration = input.ReadBool();
-				break;
-			case 80u:
+			case 40u:
 				InstigatorId = input.ReadInt64();
 				break;
-			case 109u:
+			case 53u:
 				Duration = input.ReadFloat();
 				break;
-			case 120u:
+			case 56u:
+				HandleId = input.ReadInt32();
+				break;
+			case 104u:
 				NotRefreshPeriod = input.ReadBool();
+				break;
+			case 120u:
+				NotRefreshDuration = input.ReadBool();
 				break;
 			}
 		}

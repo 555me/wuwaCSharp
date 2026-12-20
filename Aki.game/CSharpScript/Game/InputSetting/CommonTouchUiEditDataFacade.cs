@@ -37,7 +37,7 @@ public class CommonTouchUiEditDataFacade : ITouchUiEditDataFacade
 		MaxTouchMoveValue = ConfigCommonParamById.GetFloatConfig("MaxTouchMoveValue").Value;
 		MinTouchMoveValue = ConfigCommonParamById.GetFloatConfig("MinTouchMoveValue").Value;
 		ControlScaleRate = ConfigCommonParamById.GetFloatConfig("ControlScaleRate").Value;
-		Net.Instance.Register((ENotifyMessageId)16208, (Action<IMessage, CallbackStatus>)OnSettingUpdate);
+		Net.Instance.Register((ENotifyMessageId)28955, (Action<IMessage, CallbackStatus>)OnSettingUpdate);
 	}
 
 	public void Clear()
@@ -45,7 +45,7 @@ public class CommonTouchUiEditDataFacade : ITouchUiEditDataFacade
 		DataMap.Clear();
 		DataMapFromNotify.Clear();
 		ConfigList = null;
-		Net.Instance.UnRegister((ENotifyMessageId)16208);
+		Net.Instance.UnRegister((ENotifyMessageId)28955);
 	}
 
 	public void SetGroup(int group)
@@ -207,30 +207,18 @@ public class CommonTouchUiEditDataFacade : ITouchUiEditDataFacade
 			array[j] = list[j];
 		}
 		val.MobileButtonSettings.AddRange((IEnumerable<MobileButtonSetting>)array);
-		Net.Instance.Call((ERequestMessageId)21364, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26749, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 			CommonTouchUiSettingUpdateResponse val2 = (CommonTouchUiSettingUpdateResponse)msg;
-			if (!ErrorCodeController.Instance.CheckErrorCode((val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null), (EResponseMessageId)19580))
+			if (!ErrorCodeController.Instance.CheckErrorCode((val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null), (EResponseMessageId)22144))
 			{
 				DataMapFromNotify.Clear();
 				foreach (ITouchUiEditData touchUiEditData2 in dataList)
 				{
-					TouchUiEditDataImpl value = new TouchUiEditDataImpl
-					{
-						StorageId = touchUiEditData2.StorageId,
-						OffsetX = touchUiEditData2.OffsetX,
-						OffsetY = touchUiEditData2.OffsetY,
-						Scale = touchUiEditData2.Scale,
-						Alpha = touchUiEditData2.Alpha,
-						HierarchyIndex = touchUiEditData2.HierarchyIndex,
-						Editable = touchUiEditData2.Editable,
-						DefaultSelect = touchUiEditData2.DefaultSelect,
-						ShouldCheckOverlap = touchUiEditData2.ShouldCheckOverlap
-					};
-					DataMapFromNotify[touchUiEditData2.StorageId.ToString()] = value;
+					DataMapFromNotify[touchUiEditData2.StorageId.ToString()] = CopyData(touchUiEditData2);
 				}
 				BattleUiModel instance = BattleUiModel.Instance;
 				if (instance != null && instance.PureModeData?.IsOpen == true)
@@ -260,18 +248,24 @@ public class CommonTouchUiEditDataFacade : ITouchUiEditDataFacade
 		DataMap.Clear();
 		foreach (ITouchUiEditData value in DataMapFromNotify.Values)
 		{
-			TouchUiEditDataImpl touchUiEditDataImpl = new TouchUiEditDataImpl();
-			touchUiEditDataImpl.StorageId = value.StorageId;
-			touchUiEditDataImpl.OffsetX = value.OffsetX;
-			touchUiEditDataImpl.OffsetY = value.OffsetY;
-			touchUiEditDataImpl.Scale = value.Scale;
-			touchUiEditDataImpl.Alpha = value.Alpha;
-			touchUiEditDataImpl.HierarchyIndex = value.HierarchyIndex;
-			touchUiEditDataImpl.Editable = value.Editable;
-			touchUiEditDataImpl.DefaultSelect = value.DefaultSelect;
-			touchUiEditDataImpl.ShouldCheckOverlap = value.ShouldCheckOverlap;
-			DataMap[value.StorageId] = touchUiEditDataImpl;
+			DataMap[value.StorageId] = CopyData(value);
 		}
+	}
+
+	private static TouchUiEditDataImpl CopyData(ITouchUiEditData data)
+	{
+		return new TouchUiEditDataImpl
+		{
+			StorageId = data.StorageId,
+			OffsetX = data.OffsetX,
+			OffsetY = data.OffsetY,
+			Scale = data.Scale,
+			Alpha = data.Alpha,
+			HierarchyIndex = data.HierarchyIndex,
+			Editable = data.Editable,
+			DefaultSelect = data.DefaultSelect,
+			ShouldCheckOverlap = data.ShouldCheckOverlap
+		};
 	}
 
 	private void OnSettingUpdate(IMessage? msg, CallbackStatus? _)
@@ -309,9 +303,9 @@ public class CommonTouchUiEditDataFacade : ITouchUiEditDataFacade
 				touchUiEditDataImpl.DefaultSelect = value.IsDefaultSelected;
 				value = configById.Value;
 				touchUiEditDataImpl.ShouldCheckOverlap = value.IsCheckOverlap;
-				ITouchUiEditData value2 = touchUiEditDataImpl;
-				DataMap[id] = value2;
-				DataMapFromNotify[val2.Id.ToString()] = value2;
+				ITouchUiEditData touchUiEditData = touchUiEditDataImpl;
+				DataMap[id] = touchUiEditData;
+				DataMapFromNotify[id.ToString()] = CopyData(touchUiEditData);
 			}
 		}
 	}

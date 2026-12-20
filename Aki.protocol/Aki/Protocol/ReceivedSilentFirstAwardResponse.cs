@@ -13,19 +13,19 @@ public sealed class ReceivedSilentFirstAwardResponse : IMessage<ReceivedSilentFi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 14;
+	public const int ErrorParamsFieldNumber = 5;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(114u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(42u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
-	public const int ItemMapFieldNumber = 4;
+	public const int ItemMapFieldNumber = 6;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 34u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 50u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -158,13 +158,13 @@ public sealed class ReceivedSilentFirstAwardResponse : IMessage<ReceivedSilentFi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
+		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class ReceivedSilentFirstAwardResponse : IMessage<ReceivedSilentFi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
-				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
-				break;
-			case 56u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 114u:
+			case 42u:
 				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
+				break;
+			case 50u:
+				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
 			}
 		}

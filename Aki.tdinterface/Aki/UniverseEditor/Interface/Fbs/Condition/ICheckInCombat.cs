@@ -47,11 +47,6 @@ public struct ICheckInCombat : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckInCombat GetRootAsICheckInCombat(ByteBuffer _bb)
 	{
 		return GetRootAsICheckInCombat(_bb, default);
@@ -93,85 +88,5 @@ public struct ICheckInCombat : IFlatbufferObject
 	public IOnlinePlayerConditionTargetParticipator OnlinePlayerConditionTargetOptionAsIOnlinePlayerConditionTargetParticipator()
 	{
 		return this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value;
-	}
-
-	public static Offset<ICheckInCombat> CreateICheckInCombat(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, bool InCombat = false, TOnlinePlayerConditionTarget OnlinePlayerConditionTargetOption_type = TOnlinePlayerConditionTarget.NONE, int OnlinePlayerConditionTargetOptionOffset = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddOnlinePlayerConditionTargetOption(builder, OnlinePlayerConditionTargetOptionOffset);
-		AddOnlinePlayerConditionTargetOptionType(builder, OnlinePlayerConditionTargetOption_type);
-		AddInCombat(builder, InCombat);
-		AddType(builder, Type);
-		return EndICheckInCombat(builder);
-	}
-
-	public static void StartICheckInCombat(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddInCombat(FlatBufferBuilder builder, bool inCombat)
-	{
-		builder.AddBool(1, inCombat, false);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOptionType(FlatBufferBuilder builder, TOnlinePlayerConditionTarget onlinePlayerConditionTargetOptionType)
-	{
-		builder.AddByte(2, (byte)onlinePlayerConditionTargetOptionType, (byte)0);
-	}
-
-	public static void AddOnlinePlayerConditionTargetOption(FlatBufferBuilder builder, int onlinePlayerConditionTargetOptionOffset)
-	{
-		builder.AddOffset(3, onlinePlayerConditionTargetOptionOffset, 0);
-	}
-
-	public static Offset<ICheckInCombat> EndICheckInCombat(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckInCombat>(builder.EndTable());
-	}
-
-	public ICheckInCombatT UnPack()
-	{
-		ICheckInCombatT checkInCombatT = new ICheckInCombatT();
-		UnPackTo(checkInCombatT);
-		return checkInCombatT;
-	}
-
-	public void UnPackTo(ICheckInCombatT _o)
-	{
-		_o.Type = Type;
-		_o.InCombat = InCombat;
-		_o.OnlinePlayerConditionTargetOption = new TOnlinePlayerConditionTargetUnion();
-		_o.OnlinePlayerConditionTargetOption.Type = OnlinePlayerConditionTargetOptionType;
-		switch (OnlinePlayerConditionTargetOptionType)
-		{
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetHost:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetHost>().Value.UnPack() : null);
-			break;
-		case TOnlinePlayerConditionTarget.IOnlinePlayerConditionTargetParticipator:
-			_o.OnlinePlayerConditionTargetOption.Value = (this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().HasValue ? this.OnlinePlayerConditionTargetOption<IOnlinePlayerConditionTargetParticipator>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ICheckInCombat> Pack(FlatBufferBuilder builder, ICheckInCombatT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TOnlinePlayerConditionTarget onlinePlayerConditionTargetOption_type = ((_o.OnlinePlayerConditionTargetOption != null) ? _o.OnlinePlayerConditionTargetOption.Type : TOnlinePlayerConditionTarget.NONE);
-		int onlinePlayerConditionTargetOptionOffset = ((_o.OnlinePlayerConditionTargetOption != null) ? TOnlinePlayerConditionTargetUnion.Pack(builder, _o.OnlinePlayerConditionTargetOption) : 0);
-		return CreateICheckInCombat(builder, _o.Type, _o.InCombat, onlinePlayerConditionTargetOption_type, onlinePlayerConditionTargetOptionOffset);
 	}
 }

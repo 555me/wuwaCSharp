@@ -11,7 +11,7 @@ public sealed class MowTowerLevelsRewardRequest : IMessage<MowTowerLevelsRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardIdFieldNumber = 7;
+	public const int RewardIdFieldNumber = 13;
 
 	private int rewardId_;
 
@@ -126,7 +126,7 @@ public sealed class MowTowerLevelsRewardRequest : IMessage<MowTowerLevelsRewardR
 	{
 		if (RewardId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(RewardId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MowTowerLevelsRewardRequest : IMessage<MowTowerLevelsRewardR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

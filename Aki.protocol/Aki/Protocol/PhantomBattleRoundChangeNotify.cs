@@ -13,13 +13,13 @@ public sealed class PhantomBattleRoundChangeNotify : IMessage<PhantomBattleRound
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoundNumFieldNumber = 6;
+	public const int RoundNumFieldNumber = 1;
 
 	private int roundNum_;
 
-	public const int PhantomBattleFighterInfoFieldNumber = 15;
+	public const int PhantomBattleFighterInfoFieldNumber = 10;
 
-	private static readonly FieldCodec<PhantomBattleFighterInfo> _repeated_phantomBattleFighterInfo_codec = FieldCodec.ForMessage<PhantomBattleFighterInfo>(122u, Aki.Protocol.PhantomBattleFighterInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleFighterInfo> _repeated_phantomBattleFighterInfo_codec = FieldCodec.ForMessage<PhantomBattleFighterInfo>(82u, Aki.Protocol.PhantomBattleFighterInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleFighterInfo> phantomBattleFighterInfo_ = new RepeatedField<PhantomBattleFighterInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleRoundChangeNotify : IMessage<PhantomBattleRound
 	{
 		if (RoundNum != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(RoundNum);
 		}
 		sealInfos_.WriteTo(ref output, _repeated_sealInfos_codec);
@@ -224,13 +224,13 @@ public sealed class PhantomBattleRoundChangeNotify : IMessage<PhantomBattleRound
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 8u:
 				RoundNum = input.ReadInt32();
 				break;
 			case 66u:
 				sealInfos_.AddEntriesFrom(ref input, _repeated_sealInfos_codec);
 				break;
-			case 122u:
+			case 82u:
 				phantomBattleFighterInfo_.AddEntriesFrom(ref input, _repeated_phantomBattleFighterInfo_codec);
 				break;
 			}

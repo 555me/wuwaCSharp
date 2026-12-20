@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aki.Config;
 using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
@@ -29,6 +30,8 @@ public class KeySettingRowKeyItem : UiPanelBase
 		public const int CursorItem = 8;
 
 		public const int DisableButton = 9;
+
+		public const int SubKeySetToggle = 11;
 	}
 
 	private KeySettingRowData? KeySettingRowData;
@@ -37,7 +40,35 @@ public class KeySettingRowKeyItem : UiPanelBase
 
 	private Action<KeySettingRowData, KeySettingRowKeyItem>? OnWaitInput;
 
+	private Action<KeySettingRowData?>? OnHoverCallback;
+
+	private Action<KeySettingRowData?>? OnUnHoverCallback;
+
+	private KeySettingRowData? ActiveRowData;
+
+	private bool IsEditing;
+
+	private UUIItem? SubKeyRootItem;
+
+	private UUIText? SubKeyNameText;
+
+	private UUIItem? SubCursorItem;
+
 	private LevelSequencePlayer? LoopSequencePlayer;
+
+	private LevelSequencePlayer? SubLoopSequencePlayer;
+
+	private KeySettingRowData? SubRowData
+	{
+		get
+		{
+			if (InputControllerType != EInputControllerType.Gamepad)
+			{
+				return null;
+			}
+			return KeySettingRowData?.SubRowData;
+		}
+	}
 
 	protected override void OnRegisterComponent()
 	{
@@ -52,31 +83,88 @@ public class KeySettingRowKeyItem : UiPanelBase
 			(6, typeof(UUISprite)),
 			(7, typeof(UUISprite)),
 			(8, typeof(UUIItem)),
-			(9, typeof(UUIButtonComponent))
+			(9, typeof(UUIButtonComponent)),
+			(11, typeof(UUIExtendToggle))
 		};
 		BtnBindInfo = new List<(int, Delegate)>
 		{
 			(1, new Action<EToggleState>(OnKeySetButtonClicked)),
+			(11, new Action<EToggleState>(OnSubKeySetButtonClicked)),
 			(9, new Action(OnDisableButtonClicked))
 		};
 	}
 
 	private void OnKeySetButtonClicked(EToggleState state)
 	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		BeginEditKey(KeySettingRowData, state);
+	}
+
+	private void OnSubKeySetButtonClicked(EToggleState state)
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		BeginEditKey(SubRowData, state);
+	}
+
+	private void BeginEditKey(KeySettingRowData? rowData, EToggleState state)
+	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0002: Invalid comparison between Unknown and I4
-		if ((int)state == 1 && KeySettingRowData != null)
+		if ((int)state == 1 && rowData != null && !IsEditing)
 		{
-			OnWaitInput?.Invoke(KeySettingRowData, this);
+			SetActiveRow(rowData);
+			OnWaitInput?.Invoke(rowData, this);
 		}
+	}
+
+	public void BindHoverCallbacks(Action<KeySettingRowData?> onHover, Action<KeySettingRowData?> onUnHover)
+	{
+		OnHoverCallback = onHover;
+		OnUnHoverCallback = onUnHover;
+	}
+
+	public KeySettingRowData? GetActiveRowData()
+	{
+		return ActiveRowData ?? KeySettingRowData;
+	}
+
+	private void SetActiveRow(KeySettingRowData? rowData)
+	{
+		if (rowData != null && !IsEditing)
+		{
+			ActiveRowData = rowData;
+		}
+	}
+
+	private void OnMainKeyHover()
+	{
+		SetActiveRow(KeySettingRowData);
+		OnHoverCallback?.Invoke(GetActiveRowData());
+	}
+
+	private void OnSubKeyHover()
+	{
+		SetActiveRow(SubRowData);
+		OnHoverCallback?.Invoke(GetActiveRowData());
+	}
+
+	private void OnMainKeyUnHover()
+	{
+		OnUnHoverCallback?.Invoke(KeySettingRowData);
+	}
+
+	private void OnSubKeyUnHover()
+	{
+		OnUnHoverCallback?.Invoke(SubRowData);
 	}
 
 	private void OnDisableButtonClicked()
 	{
-		if (KeySettingRowData != null && !KeySettingRowData.IsBothAction() && KeySettingRowData.OpenViewType == EKeySettingOpenViewType.None)
+		KeySettingRowData keySettingRowData = KeySettingRowData;
+		if (keySettingRowData != null && !IsEditing && !keySettingRowData.IsLock && keySettingRowData.CanDisable && !keySettingRowData.IsBothAction() && keySettingRowData.OpenViewType == EKeySettingOpenViewType.None)
 		{
-			Log.Instance.Info((ELogModule)32, (ELogAuthor)10, "按下清空按键按钮，清空此输入按键", new ReadOnlySpan<(string, object)>(("ActionOrAxisName", (object)KeySettingRowData.GetActionOrAxisName())));
-			KeySettingRowData.DisableKey(InputControllerType);
+			Log.Instance.Info((ELogModule)32, (ELogAuthor)10, "按下清空按键按钮，清空此输入按键", new ReadOnlySpan<(string, object)>(("ActionOrAxisName", (object)keySettingRowData.GetActionOrAxisName())));
+			keySettingRowData.DisableKey(InputControllerType);
 			RefreshKeyNameText();
 			InputSettings.Instance.SaveKeyMappings();
 		}
@@ -84,19 +172,104 @@ public class KeySettingRowKeyItem : UiPanelBase
 
 	protected override void OnStart()
 	{
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
 		LoopSequencePlayer = new LevelSequencePlayer(GetItem(8));
+		UUIExtendToggle? extendToggle = GetExtendToggle(1);
+		if (extendToggle != null)
+		{
+			extendToggle.OnHover.Add((Action)OnMainKeyHover);
+		}
+		if (extendToggle != null)
+		{
+			extendToggle.OnUnHover.Add((Action)OnMainKeyUnHover);
+		}
+		UUIExtendToggle extendToggle2 = GetExtendToggle(11);
+		if (extendToggle2 != null)
+		{
+			extendToggle2.OnHover.Add((Action)OnSubKeyHover);
+		}
+		if (extendToggle2 != null)
+		{
+			extendToggle2.OnUnHover.Add((Action)OnSubKeyUnHover);
+		}
+		SubKeyRootItem = ((extendToggle2 != null) ? ((ULGUIBehaviour)extendToggle2).RootUIComp.Get() : null);
+		if (SubKeyRootItem == null)
+		{
+			return;
+		}
+		TArray<UUIItem> attachUIChildren = SubKeyRootItem.GetAttachUIChildren();
+		for (int i = 0; i < attachUIChildren.Num(); i++)
+		{
+			UUIItem val = attachUIChildren.Get(i);
+			if (((val != null) ? val.GetDisplayName() : null) == "TxtConfirm")
+			{
+				AActor owner = ((UActorComponent)val).GetOwner();
+				UActorComponent obj = ((owner != null) ? owner.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIText.StaticClass())) : null);
+				SubKeyNameText = (UUIText?)(object)((obj is UUIText) ? obj : null);
+			}
+			else if (((val != null) ? val.GetDisplayName() : null) == "SprRevise")
+			{
+				SubCursorItem = val;
+			}
+		}
+		if (SubCursorItem != null)
+		{
+			SubLoopSequencePlayer = new LevelSequencePlayer(SubCursorItem);
+		}
+		if (SubKeyNameText == null || SubCursorItem == null)
+		{
+			Log.Instance.Error((ELogModule)32, (ELogAuthor)96, "[KeySetting] 第二改键按钮缺少 TxtConfirm 或 SprRevise 节点", default(ReadOnlySpan<(string, object)>));
+		}
+		SubKeyRootItem.SetUIActive(false);
 	}
 
 	protected override void OnBeforeDestroy()
 	{
 		ClearData();
 		OnWaitInput = null;
+		UUIExtendToggle? extendToggle = GetExtendToggle(1);
+		if (extendToggle != null)
+		{
+			extendToggle.OnHover.Remove((Action)OnMainKeyHover);
+		}
+		UUIExtendToggle? extendToggle2 = GetExtendToggle(1);
+		if (extendToggle2 != null)
+		{
+			extendToggle2.OnUnHover.Remove((Action)OnMainKeyUnHover);
+		}
+		UUIExtendToggle? extendToggle3 = GetExtendToggle(11);
+		if (extendToggle3 != null)
+		{
+			extendToggle3.OnHover.Remove((Action)OnSubKeyHover);
+		}
+		UUIExtendToggle? extendToggle4 = GetExtendToggle(11);
+		if (extendToggle4 != null)
+		{
+			extendToggle4.OnUnHover.Remove((Action)OnSubKeyUnHover);
+		}
+		OnHoverCallback = null;
+		OnUnHoverCallback = null;
 		LoopSequencePlayer?.Clear();
 		LoopSequencePlayer = null;
+		SubLoopSequencePlayer?.Clear();
+		SubLoopSequencePlayer = null;
+		SubKeyRootItem = null;
+		SubKeyNameText = null;
+		SubCursorItem = null;
 	}
 
 	public void ClearData()
 	{
+		SetSelected(bSelected: false);
+		UUIItem? subKeyRootItem = SubKeyRootItem;
+		if (subKeyRootItem != null)
+		{
+			subKeyRootItem.SetUIActive(false);
+		}
+		ActiveRowData = null;
 		KeySettingRowData = null;
 		InputControllerType = EInputControllerType.None;
 	}
@@ -110,8 +283,22 @@ public class KeySettingRowKeyItem : UiPanelBase
 	{
 		if (keySettingRowData.GetRowType() == EKeySettingRowType.KeySetting)
 		{
+			if (KeySettingRowData != keySettingRowData || InputControllerType != inputControllerType)
+			{
+				SetSelected(bSelected: false);
+				ActiveRowData = keySettingRowData;
+			}
 			KeySettingRowData = keySettingRowData;
 			InputControllerType = inputControllerType;
+			if (ActiveRowData != keySettingRowData && ActiveRowData != SubRowData)
+			{
+				ActiveRowData = keySettingRowData;
+			}
+			UUIItem? subKeyRootItem = SubKeyRootItem;
+			if (subKeyRootItem != null)
+			{
+				subKeyRootItem.SetUIActive(SubRowData != null);
+			}
 			RefreshTitleText();
 			RefreshKeyNameText();
 			RefreshDetailText();
@@ -137,57 +324,71 @@ public class KeySettingRowKeyItem : UiPanelBase
 
 	private void RefreshKeyNameText()
 	{
-		string buttonTextId = KeySettingRowData.ButtonTextId;
+		RefreshKeyNameText(KeySettingRowData, GetText(2));
+		if (SubRowData != null)
+		{
+			RefreshKeyNameText(SubRowData, SubKeyNameText);
+		}
+	}
+
+	private void RefreshKeyNameText(KeySettingRowData rowData, UUIText? keyNameText)
+	{
+		if (keyNameText == null)
+		{
+			return;
+		}
+		string buttonTextId = rowData.ButtonTextId;
 		if (buttonTextId != null && !StringUtils.IsBlank(buttonTextId))
 		{
-			LguiUtil.Instance.SetLocalTextNew(GetText(2), buttonTextId);
+			LguiUtil.Instance.SetLocalTextNew(keyNameText, buttonTextId);
 			return;
 		}
 		string linkString = "+";
-		List<string> bothActionName = KeySettingRowData.BothActionName;
+		List<string> bothActionName = rowData.BothActionName;
 		if (bothActionName != null && bothActionName.Count > 1)
 		{
 			linkString = "/";
 		}
-		string currentKeyNameRichText = KeySettingRowData.GetCurrentKeyNameRichText(InputControllerType, linkString);
-		if (currentKeyNameRichText.Length <= 0)
+		string text = rowData.GetCurrentKeyNameRichText(InputControllerType, linkString);
+		if (text.Length <= 0)
 		{
-			InputCombinationActionBinding? inputCombinationActionBinding = KeySettingRowData.FindCombinationActionBinding();
-			InputCombinationAxisBinding combinationAxisBinding = KeySettingRowData.CombinationAxisBinding;
-			InputActionBinding? actionBinding = KeySettingRowData.ActionBinding;
-			InputAxisBinding axisBinding = KeySettingRowData.AxisBinding;
+			InputCombinationActionBinding? inputCombinationActionBinding = rowData.FindCombinationActionBinding();
+			InputCombinationAxisBinding combinationAxisBinding = rowData.CombinationAxisBinding;
+			InputActionBinding? actionBinding = rowData.ActionBinding;
+			InputAxisBinding axisBinding = rowData.AxisBinding;
 			List<string> list = new List<string>();
-			actionBinding?.GetKeyNameListByBindingType(list, KeySettingRowData.BindingType);
+			actionBinding?.GetKeyNameListByBindingType(list, rowData.BindingType);
 			List<string> list2 = new List<string>();
-			axisBinding?.GetKeyNameListByBindingType(list2, KeySettingRowData.BindingType);
+			axisBinding?.GetKeyNameListByBindingType(list2, rowData.BindingType);
 			Dictionary<string, string> dictionary = new Dictionary<string, string>();
-			inputCombinationActionBinding?.GetKeyMapByBindingType(dictionary, KeySettingRowData.BindingType);
+			inputCombinationActionBinding?.GetKeyMapByBindingType(dictionary, rowData.BindingType);
 			Dictionary<string, string> dictionary2 = new Dictionary<string, string>();
-			combinationAxisBinding?.GetKeyMap(dictionary2, KeySettingRowData.BindingType);
+			combinationAxisBinding?.GetKeyMap(dictionary2, rowData.BindingType);
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray6<(string, object)> buffer = default;
-			buffer[0] = ("ActionOrAxisName", KeySettingRowData.GetActionOrAxisName());
-			buffer[1] = ("IsActionOrAxis", KeySettingRowData.IsActionOrAxis);
+			buffer[0] = ("ActionOrAxisName", rowData.GetActionOrAxisName());
+			buffer[1] = ("IsActionOrAxis", rowData.IsActionOrAxis);
 			buffer[2] = ("ActionBindingKeys", list);
 			buffer[3] = ("AxisBindingKeys", list2);
 			buffer[4] = ("combinationActionBindingKeyMap", dictionary);
 			buffer[5] = ("combinationAxisBindingKeyMap", dictionary2);
 			instance.Info((ELogModule)32, (ELogAuthor)10, "刷新按键设置项时，按键名称为空", (ReadOnlySpan<(string, object)>)buffer);
-			LguiUtil.Instance.SetLocalTextNew(GetText(2), "NoneText");
+			LguiUtil.Instance.SetLocalTextNew(keyNameText, "NoneText");
 		}
 		else
 		{
-			UUIText? text = GetText(2);
-			if (text != null)
+			if (rowData.ShowLongPress)
 			{
-				text.SetText(currentKeyNameRichText, true);
+				text = ConfigMultiTextLang.GetLocalTextNew("KeySetting_LongPress", (string)null) + " " + text;
 			}
+			keyNameText.SetText(text, true);
 		}
 	}
 
 	private void RefreshDetailText()
 	{
-		if (KeySettingRowData.CanDisable)
+		KeySettingRowData keySettingRowData = KeySettingRowData;
+		if (keySettingRowData == null || keySettingRowData.CanDisable)
 		{
 			UUISprite? sprite = GetSprite(5);
 			if (sprite != null)
@@ -196,7 +397,7 @@ public class KeySettingRowKeyItem : UiPanelBase
 			}
 			return;
 		}
-		string detailTextId = KeySettingRowData.DetailTextId;
+		string detailTextId = keySettingRowData.DetailTextId;
 		if (StringUtils.IsEmpty(detailTextId))
 		{
 			UUISprite? sprite2 = GetSprite(5);
@@ -216,22 +417,29 @@ public class KeySettingRowKeyItem : UiPanelBase
 
 	private void RefreshLock()
 	{
-		bool isLock = KeySettingRowData.IsLock;
 		UUISprite? sprite = GetSprite(6);
 		if (sprite != null)
 		{
-			((UUIItem)sprite).SetUIActive(isLock);
+			((UUIItem)sprite).SetUIActive(KeySettingRowData?.IsLock ?? false);
 		}
-		UUIButtonComponent? button = GetButton(1);
-		if (button != null)
+		UUIExtendToggle? extendToggle = GetExtendToggle(1);
+		if (extendToggle != null)
 		{
-			((UUISelectableComponent)button).SetSelfInteractive(!isLock);
+			KeySettingRowData? keySettingRowData = KeySettingRowData;
+			((UUISelectableComponent)extendToggle).SetSelfInteractive(keySettingRowData != null && !keySettingRowData.IsLock);
+		}
+		UUIExtendToggle? extendToggle2 = GetExtendToggle(11);
+		if (extendToggle2 != null)
+		{
+			KeySettingRowData? subRowData = SubRowData;
+			((UUISelectableComponent)extendToggle2).SetSelfInteractive(subRowData != null && !subRowData.IsLock);
 		}
 	}
 
 	private void RefreshDisableButton()
 	{
-		if (KeySettingRowData == null)
+		KeySettingRowData keySettingRowData = KeySettingRowData;
+		if (keySettingRowData == null)
 		{
 			return;
 		}
@@ -241,19 +449,19 @@ public class KeySettingRowKeyItem : UiPanelBase
 		UUIItem val = ((obj2 != null) ? ((AUIBaseActor)obj2).GetUIItem() : null);
 		if (val != null)
 		{
-			if (!KeySettingRowData.CanDisable)
+			if (!keySettingRowData.CanDisable)
 			{
 				val.SetUIActive(false);
 			}
-			else if (KeySettingRowData.IsLock)
+			else if (keySettingRowData.IsLock)
 			{
 				val.SetUIActive(false);
 			}
-			else if (KeySettingRowData.IsBothAction())
+			else if (keySettingRowData.IsBothAction())
 			{
 				val.SetUIActive(false);
 			}
-			else if (KeySettingRowData.OpenViewType != EKeySettingOpenViewType.None)
+			else if (keySettingRowData.OpenViewType != EKeySettingOpenViewType.None)
 			{
 				val.SetUIActive(false);
 			}
@@ -276,9 +484,17 @@ public class KeySettingRowKeyItem : UiPanelBase
 		}
 	}
 
-	public void SetSelected(bool bSelected)
+	public void SetSelected(bool bSelected, KeySettingRowData? selectedData = null)
 	{
-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		if (bSelected && selectedData != null)
+		{
+			SetActiveRow(selectedData);
+		}
+		IsEditing = bSelected;
+		bool flag = bSelected && SubRowData != null && ActiveRowData == SubRowData;
+		bool flag2 = bSelected && !flag;
 		UUISprite? sprite = GetSprite(7);
 		if (sprite != null)
 		{
@@ -287,25 +503,48 @@ public class KeySettingRowKeyItem : UiPanelBase
 		UUIExtendToggle? extendToggle = GetExtendToggle(1);
 		if (extendToggle != null)
 		{
-			extendToggle.SetToggleState((EToggleState)(bSelected ? 1 : 0), false, false, false);
+			extendToggle.SetToggleState((EToggleState)(flag2 ? 1 : 0), false, false, false);
+		}
+		UUIExtendToggle? extendToggle2 = GetExtendToggle(11);
+		if (extendToggle2 != null)
+		{
+			extendToggle2.SetToggleState((EToggleState)(flag ? 1 : 0), false, false, false);
 		}
 		UUIText? text = GetText(2);
 		if (text != null)
 		{
-			((UUIItem)text).SetUIActive(!bSelected);
+			((UUIItem)text).SetUIActive(!flag2);
 		}
 		UUIItem? item = GetItem(8);
 		if (item != null)
 		{
-			item.SetUIActive(bSelected);
+			item.SetUIActive(flag2);
 		}
-		if (bSelected)
+		UUIText? subKeyNameText = SubKeyNameText;
+		if (subKeyNameText != null)
 		{
-			LoopSequencePlayer.PlayLevelSequenceByName("Loop");
+			((UUIItem)subKeyNameText).SetUIActive(!flag);
+		}
+		UUIItem? subCursorItem = SubCursorItem;
+		if (subCursorItem != null)
+		{
+			subCursorItem.SetUIActive(flag);
+		}
+		if (flag2)
+		{
+			LoopSequencePlayer?.PlayLevelSequenceByName("Loop");
 		}
 		else
 		{
-			LoopSequencePlayer.StopCurrentSequence();
+			LoopSequencePlayer?.StopCurrentSequence();
+		}
+		if (flag)
+		{
+			SubLoopSequencePlayer?.PlayLevelSequenceByName("Loop");
+		}
+		else
+		{
+			SubLoopSequencePlayer?.StopCurrentSequence();
 		}
 	}
 
@@ -317,7 +556,8 @@ public class KeySettingRowKeyItem : UiPanelBase
 			item.SetUIActive(false);
 			return;
 		}
-		if (StringUtils.IsEmpty(KeySettingRowData.DetailTextId))
+		KeySettingRowData keySettingRowData = KeySettingRowData;
+		if (keySettingRowData == null || keySettingRowData.CanDisable || StringUtils.IsEmpty(keySettingRowData.DetailTextId))
 		{
 			item.SetUIActive(false);
 			return;

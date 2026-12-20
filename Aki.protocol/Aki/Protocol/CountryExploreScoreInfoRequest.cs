@@ -11,7 +11,7 @@ public sealed class CountryExploreScoreInfoRequest : IMessage<CountryExploreScor
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CountryIdFieldNumber = 7;
+	public const int CountryIdFieldNumber = 1;
 
 	private int countryId_;
 
@@ -126,7 +126,7 @@ public sealed class CountryExploreScoreInfoRequest : IMessage<CountryExploreScor
 	{
 		if (CountryId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(CountryId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CountryExploreScoreInfoRequest : IMessage<CountryExploreScor
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

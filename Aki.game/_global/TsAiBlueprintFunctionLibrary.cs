@@ -642,7 +642,7 @@ public class TsAiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static void TsLogInfo(string text)
 	{
-		Log.Instance.Info((ELogModule)95, (ELogAuthor)6, text, default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)97, (ELogAuthor)6, text, default(ReadOnlySpan<(string, object)>));
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -834,12 +834,10 @@ public class TsAiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUnrealUO
 
 	protected unsafe static void __CPPCALL_GetFollowActor_Implementation(__GetFollowActor_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<AActor>? followActor = GetFollowActor(__Params->entityId);
 		if (followActor != null)
 		{
-			((UnrealProxyObject)followActor).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)followActor).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 

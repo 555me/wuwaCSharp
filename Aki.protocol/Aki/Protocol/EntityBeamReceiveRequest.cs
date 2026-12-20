@@ -11,11 +11,11 @@ public sealed class EntityBeamReceiveRequest : IMessage<EntityBeamReceiveRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int ReceiveTypeFieldNumber = 10;
+	public const int ReceiveTypeFieldNumber = 14;
 
 	private EntityBeamReceiveType receiveType_;
 
@@ -153,12 +153,12 @@ public sealed class EntityBeamReceiveRequest : IMessage<EntityBeamReceiveRequest
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
 		}
 		if (ReceiveType != EntityBeamReceiveType.BeginAction)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ReceiveType);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EntityBeamReceiveRequest : IMessage<EntityBeamReceiveRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 104u:
 				EntityId = input.ReadInt64();
 				break;
-			case 80u:
+			case 112u:
 				ReceiveType = (EntityBeamReceiveType)input.ReadEnum();
 				break;
 			}

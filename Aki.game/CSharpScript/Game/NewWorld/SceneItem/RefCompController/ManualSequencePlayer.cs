@@ -38,14 +38,16 @@ public class ManualSequencePlayer
 		SequenceActor = (ALevelSequenceActor?)(object)((val is ALevelSequenceActor) ? val : null);
 		if (SequenceActor == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[ManualSequencePlayer] 获取 LevelSequenceActor 失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[ManualSequencePlayer] 获取 LevelSequenceActor 失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		LevelSequencePreprocessHelper.Instance.Apply(sequence, preprocessOperation);
+		UpdateManualAudio(isAdvancing: false);
 		SequenceActor.SetSequence(sequence);
 		ULevelSequencePlayer sequencePlayer = SequenceActor.SequencePlayer;
 		if (sequencePlayer != null)
 		{
+			UKuroAudioManualSequenceLibrary.Execute((UMovieSceneSequencePlayer)(object)sequencePlayer, false);
 			((UMovieSceneSequencePlayer)sequencePlayer).Play();
 			((UMovieSceneSequencePlayer)sequencePlayer).SetPlayRate(0f);
 			((UMovieSceneSequencePlayer)sequencePlayer).Pause();
@@ -81,6 +83,30 @@ public class ManualSequencePlayer
 				UpdateMethod = method
 			};
 			((UMovieSceneSequencePlayer)val).SetPlaybackPosition(playbackPosition);
+		}
+	}
+
+	public void SetPositionSilently(float seconds)
+	{
+		UpdateManualAudio(isAdvancing: false);
+		SetPositionBySeconds(seconds, (EUpdatePositionMethod)1);
+	}
+
+	public void UpdateManualAudio(bool isAdvancing)
+	{
+		UMovieSceneSequencePlayer player = GetPlayer();
+		if (player != null)
+		{
+			UKuroAudioManualSequenceLibrary.Execute(player, isAdvancing);
+		}
+	}
+
+	public void PauseManualAudio()
+	{
+		UMovieSceneSequencePlayer player = GetPlayer();
+		if (player != null)
+		{
+			UKuroAudioManualSequenceLibrary.Pause(player);
 		}
 	}
 
@@ -139,11 +165,15 @@ public class ManualSequencePlayer
 
 	public void Release()
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0048: Expected Obj, but got Unknown
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Expected Obj, but got Unknown
 		if (SequenceActor != null)
 		{
 			ULevelSequencePlayer sequencePlayer = SequenceActor.SequencePlayer;
+			if (sequencePlayer != null)
+			{
+				UKuroAudioManualSequenceLibrary.TearDown((UMovieSceneSequencePlayer)(object)sequencePlayer);
+			}
 			if (sequencePlayer != null)
 			{
 				((UMovieSceneSequencePlayer)sequencePlayer).Stop();
@@ -204,7 +234,7 @@ public class ManualSequencePlayer
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[ManualSequencePlayer] DefaultInstanceData 缺失或类型不符, 中心偏移未写入", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[ManualSequencePlayer] DefaultInstanceData 缺失或类型不符, 中心偏移未写入", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}

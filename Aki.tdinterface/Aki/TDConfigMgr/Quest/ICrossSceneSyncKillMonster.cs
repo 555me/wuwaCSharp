@@ -14,6 +14,10 @@ public class ICrossSceneSyncKillMonster : IQuestCondition
 
 	private bool _PreConditionsInited;
 
+	private IPhantomSuitDrawMonsterMechanism _MechanismTypeCache;
+
+	private bool _MechanismTypeInited;
+
 	public override EChildQuest Type
 	{
 		get
@@ -100,11 +104,37 @@ public class ICrossSceneSyncKillMonster : IQuestCondition
 		}
 	}
 
+	public virtual IPhantomSuitDrawMonsterMechanism? MechanismType
+	{
+		get
+		{
+			if (_MechanismTypeInited)
+			{
+				return _MechanismTypeCache;
+			}
+			_MechanismTypeInited = true;
+			if (FbInstance != null)
+			{
+				_MechanismTypeCache = IPhantomSuitDrawMonsterMechanism.Create(FbInstance.MechanismType);
+			}
+			else
+			{
+				_MechanismTypeCache = PocoInterface?.MechanismType;
+			}
+			return _MechanismTypeCache;
+		}
+		set
+		{
+			GetOrCreatePoco().MechanismType = value;
+			_MechanismTypeInited = false;
+		}
+	}
+
 	private ICrossSceneSyncKillMonster_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ICrossSceneSyncKillMonster 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ICrossSceneSyncKillMonster_SetValue());
 	}
@@ -140,7 +170,8 @@ public class ICrossSceneSyncKillMonster : IQuestCondition
 			Type = Type,
 			PreConditions = PreConditions,
 			EntityBundleId = EntityBundleId,
-			PosEntityId = PosEntityId
+			PosEntityId = PosEntityId,
+			MechanismType = MechanismType
 		};
 	}
 }

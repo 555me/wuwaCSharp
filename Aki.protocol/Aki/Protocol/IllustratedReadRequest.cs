@@ -11,11 +11,11 @@ public sealed class IllustratedReadRequest : IMessage<IllustratedReadRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 14;
+	public const int TypeFieldNumber = 11;
 
 	private IllustratedType type_;
 
-	public const int IdFieldNumber = 2;
+	public const int IdFieldNumber = 1;
 
 	private int id_;
 
@@ -153,12 +153,12 @@ public sealed class IllustratedReadRequest : IMessage<IllustratedReadRequest>, I
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Id);
 		}
 		if (Type != IllustratedType.Monster)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)Type);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class IllustratedReadRequest : IMessage<IllustratedReadRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				Id = input.ReadInt32();
 				break;
-			case 112u:
+			case 88u:
 				Type = (IllustratedType)input.ReadEnum();
 				break;
 			}

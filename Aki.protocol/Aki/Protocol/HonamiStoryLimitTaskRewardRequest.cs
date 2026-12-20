@@ -13,17 +13,17 @@ public sealed class HonamiStoryLimitTaskRewardRequest : IMessage<HonamiStoryLimi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LimitTaskIdFieldNumber = 2;
+	public const int LimitTaskIdFieldNumber = 8;
 
 	private int limitTaskId_;
 
-	public const int LimitTaskIdsFieldNumber = 14;
+	public const int LimitTaskIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_limitTaskIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_limitTaskIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> limitTaskIds_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
@@ -169,15 +169,15 @@ public sealed class HonamiStoryLimitTaskRewardRequest : IMessage<HonamiStoryLimi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (LimitTaskId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(LimitTaskId);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
+		}
+		if (LimitTaskId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(LimitTaskId);
 		}
 		limitTaskIds_.WriteTo(ref output, _repeated_limitTaskIds_codec);
 		if (_unknownFields != null)
@@ -245,14 +245,14 @@ public sealed class HonamiStoryLimitTaskRewardRequest : IMessage<HonamiStoryLimi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				LimitTaskId = input.ReadInt32();
-				break;
-			case 80u:
+			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 112u:
-			case 114u:
+			case 64u:
+				LimitTaskId = input.ReadInt32();
+				break;
+			case 120u:
+			case 122u:
 				limitTaskIds_.AddEntriesFrom(ref input, _repeated_limitTaskIds_codec);
 				break;
 			}

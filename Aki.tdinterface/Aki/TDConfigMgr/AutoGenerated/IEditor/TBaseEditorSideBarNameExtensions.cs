@@ -19,6 +19,8 @@ public static class TBaseEditorSideBarNameExtensions
 			TBaseEditorSideBarName.Member_8 => "Member_8", 
 			TBaseEditorSideBarName.Member_9 => "Member_9", 
 			TBaseEditorSideBarName.Member_10 => "Member_10", 
+			TBaseEditorSideBarName.Member_11 => "Member_11", 
+			TBaseEditorSideBarName.Member_12 => "Member_12", 
 			_ => value.ToString(), 
 		};
 	}
@@ -74,6 +76,12 @@ public static class TBaseEditorSideBarNameExtensions
 		case "Member_10":
 			value = TBaseEditorSideBarName.Member_10;
 			return true;
+		case "Member_11":
+			value = TBaseEditorSideBarName.Member_11;
+			return true;
+		case "Member_12":
+			value = TBaseEditorSideBarName.Member_12;
+			return true;
 		default:
 			value = TBaseEditorSideBarName.Member_0;
 			return false;
@@ -82,16 +90,16 @@ public static class TBaseEditorSideBarNameExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[11]
+		return new string[13]
 		{
 			"Member_0", "Member_1", "Member_2", "Member_3", "Member_4", "Member_5", "Member_6", "Member_7", "Member_8", "Member_9",
-			"Member_10"
+			"Member_10", "Member_11", "Member_12"
 		};
 	}
 
 	public static TBaseEditorSideBarName[] GetValues()
 	{
-		return new TBaseEditorSideBarName[11]
+		return new TBaseEditorSideBarName[13]
 		{
 			TBaseEditorSideBarName.Member_0,
 			TBaseEditorSideBarName.Member_1,
@@ -103,16 +111,18 @@ public static class TBaseEditorSideBarNameExtensions
 			TBaseEditorSideBarName.Member_7,
 			TBaseEditorSideBarName.Member_8,
 			TBaseEditorSideBarName.Member_9,
-			TBaseEditorSideBarName.Member_10
+			TBaseEditorSideBarName.Member_10,
+			TBaseEditorSideBarName.Member_11,
+			TBaseEditorSideBarName.Member_12
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[11]
+		return new string[13]
 		{
 			"Member_0", "Member_1", "Member_2", "Member_3", "Member_4", "Member_5", "Member_6", "Member_7", "Member_8", "Member_9",
-			"Member_10"
+			"Member_10", "Member_11", "Member_12"
 		};
 	}
 }

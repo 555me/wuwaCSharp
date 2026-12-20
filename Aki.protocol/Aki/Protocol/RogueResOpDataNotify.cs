@@ -13,9 +13,9 @@ public sealed class RogueResOpDataNotify : IMessage<RogueResOpDataNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RogueResOpDatasFieldNumber = 6;
+	public const int RogueResOpDatasFieldNumber = 8;
 
-	private static readonly FieldCodec<RogueResOpData> _repeated_rogueResOpDatas_codec = FieldCodec.ForMessage<RogueResOpData>(50u, RogueResOpData.Parser);
+	private static readonly FieldCodec<RogueResOpData> _repeated_rogueResOpDatas_codec = FieldCodec.ForMessage<RogueResOpData>(66u, RogueResOpData.Parser);
 
 	private readonly RepeatedField<RogueResOpData> rogueResOpDatas_ = new RepeatedField<RogueResOpData>();
 
@@ -160,7 +160,7 @@ public sealed class RogueResOpDataNotify : IMessage<RogueResOpDataNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

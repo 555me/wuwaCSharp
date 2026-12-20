@@ -136,19 +136,20 @@ public class LevelEventPreload : LevelEventBase
 
 	private void PreloadLinkRes(PreloadAction @params)
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		IPreloadCharacterType preloadObjectType = @params.PreloadObjectType;
 		IPreloadLinkResource config = (IPreloadLinkResource)(object)((preloadObjectType is IPreloadLinkResource) ? preloadObjectType : null);
+		Log.Instance.Info((ELogModule)10, (ELogAuthor)68, "[BattleLinkRes][LevelEventPreload][PreloadLinkRes] 资源预加载开始", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)config.LinkResourceId)));
 		UniTaskExtensions.ContinueWith<bool>(BattleLinkController.Instance.PreloadRes(config.LinkResourceId), (Action<bool>)((bool r) =>
 		{
 			if (!r)
 			{
-				Log.Instance.Info((ELogModule)10, (ELogAuthor)68, "[PreloadLinkRes]资源预加载失败", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)config.LinkResourceId)));
+				Log.Instance.Info((ELogModule)10, (ELogAuthor)68, "[BattleLinkRes][LevelEventPreload][PreloadLinkRes]资源预加载失败", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)config.LinkResourceId)));
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)10, (ELogAuthor)68, "[PreloadLinkRes]资源预加载完成", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)config.LinkResourceId)));
+				Log.Instance.Info((ELogModule)10, (ELogAuthor)68, "[BattleLinkRes][LevelEventPreload][PreloadLinkRes]资源预加载完成", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)config.LinkResourceId)));
 			}
 			FinishExecute(value: true);
 		}));

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Google.FlatBuffers;
 
 namespace Aki.Config;
@@ -7,6 +8,8 @@ namespace Aki.Config;
 public struct LinkPreload : IFlatbufferObject
 {
 	private Table __p;
+
+	private Dictionary<int, string>? CharacterDataAssetOverrideMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -28,6 +31,45 @@ public struct LinkPreload : IFlatbufferObject
 		get
 		{
 			int num = __p.__offset(6);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public int LinkPreloadType
+	{
+		get
+		{
+			int num = __p.__offset(8);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int CharacterDataAssetOverrideMapLength
+	{
+		get
+		{
+			int num = __p.__offset(10);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public int ExtraSequencePathsLength
+	{
+		get
+		{
+			int num = __p.__offset(12);
 			if (num == 0)
 			{
 				return 0;
@@ -84,6 +126,62 @@ public struct LinkPreload : IFlatbufferObject
 		return __p.__vector_as_array<int>(6) ?? Array.Empty<int>();
 	}
 
+	public DicIntString? CharacterDataAssetOverrideMap(int j)
+	{
+		int num = __p.__offset(10);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(DicIntString).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
+	public string ExtraSequencePaths(int j)
+	{
+		int num = __p.__offset(12);
+		if (num == 0)
+		{
+			return null;
+		}
+		return __p.__string(__p.__vector(num) + j * 4);
+	}
+
+	public Dictionary<int, string> CharacterDataAssetOverrideMap()
+	{
+		return CharacterDataAssetOverrideMapIter().ToDictionary((DicIntString element) => element.Key, (DicIntString element) => element.Value);
+	}
+
+	public IEnumerable<DicIntString> CharacterDataAssetOverrideMapIter()
+	{
+		int length = CharacterDataAssetOverrideMapLength;
+		for (int i = 0; i < length; i++)
+		{
+			DicIntString? dicIntString = CharacterDataAssetOverrideMap(i);
+			if (dicIntString.HasValue)
+			{
+				yield return dicIntString.Value;
+			}
+		}
+	}
+
+	public string[] ExtraSequencePaths()
+	{
+		return ExtraSequencePathsIter().ToArray();
+	}
+
+	public IEnumerable<string> ExtraSequencePathsIter()
+	{
+		int length = ExtraSequencePathsLength;
+		for (int i = 0; i < length; i++)
+		{
+			string text = ExtraSequencePaths(i);
+			if (text != null)
+			{
+				yield return text;
+			}
+		}
+	}
+
 	public int[] RoleIdList()
 	{
 		return GetRoleIdListArray();
@@ -95,6 +193,24 @@ public struct LinkPreload : IFlatbufferObject
 		for (int i = 0; i < length; i++)
 		{
 			yield return RoleIdList(i);
+		}
+	}
+
+	public string? GetCharacterDataAssetOverrideMap(int key)
+	{
+		EnsureCharacterDataAssetOverrideMapCacheIfNeeded();
+		if (!CharacterDataAssetOverrideMapCache.TryGetValue(key, out string value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	private void EnsureCharacterDataAssetOverrideMapCacheIfNeeded()
+	{
+		if (CharacterDataAssetOverrideMapCache == null)
+		{
+			CharacterDataAssetOverrideMapCache = CharacterDataAssetOverrideMapIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 }

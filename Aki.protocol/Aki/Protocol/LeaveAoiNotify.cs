@@ -13,9 +13,9 @@ public sealed class LeaveAoiNotify : IMessage<LeaveAoiNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdsFieldNumber = 10;
+	public const int EntityIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(82u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(66u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class LeaveAoiNotify : IMessage<LeaveAoiNotify>, IMessage, IEquata
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80 && num != 82)
+			if (num != 64 && num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

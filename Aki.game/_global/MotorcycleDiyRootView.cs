@@ -35,7 +35,7 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__17 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__18 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -79,7 +79,7 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__17>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val2, ref this);
 						return;
 					}
 				}
@@ -284,6 +284,8 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
+
 	private List<UiDynamicTab> TabDataList = new List<UiDynamicTab>();
 
 	private TabComponentWithCaptionItem<MotorcycleTabItem>? TabComponent;
@@ -331,33 +333,36 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__17))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__18))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__17 obj = default;
+		_003COnBeforeStartAsync_003Ed__18 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__18>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	protected override void OnHandleLoadScene()
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
 	{
-		int selectedFrameId = MotorcycleDiyModel.Instance.GetSelectedFrameId();
-		List<int> selectedStickerIdList = MotorcycleDiyModel.Instance.GetSelectedStickerIdList();
-		List<int> selectedDecorationIdList = MotorcycleDiyModel.Instance.GetSelectedDecorationIdList();
-		MotorcycleUiModelUtil.Instance.CreateMotor();
-		MotorcycleUiModelParam param = new MotorcycleUiModelParam
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle))
 		{
-			FrameId = selectedFrameId,
-			StickerIds = selectedStickerIdList.ToArray(),
-			DecorationIds = selectedDecorationIdList.ToArray()
-		};
-		MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+			int selectedFrameId = MotorcycleDiyModel.Instance.GetSelectedFrameId();
+			List<int> selectedStickerIdList = MotorcycleDiyModel.Instance.GetSelectedStickerIdList();
+			List<int> selectedDecorationIdList = MotorcycleDiyModel.Instance.GetSelectedDecorationIdList();
+			MotorcycleUiModelParam param = new MotorcycleUiModelParam
+			{
+				FrameId = selectedFrameId,
+				StickerIds = selectedStickerIdList.ToArray(),
+				DecorationIds = selectedDecorationIdList.ToArray()
+			};
+			MotorcycleUiModelUtil.Instance.LoadMotorByParam(VehicleSkeletalHandle, param);
+		}
 	}
 
 	protected override void OnBeforeShow()
@@ -365,13 +370,13 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		RefreshTabListAsync();
 		InitCameraInputData();
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
 		if (TabViewComponent != null && TabViewComponent.GetCurrentTabView() is IMotorcycleDiyTabViewRegister motorcycleDiyTabViewRegister)
 		{
 			motorcycleDiyTabViewRegister.RefreshItemScrollView();
 			motorcycleDiyTabViewRegister.OnTabCameraClick?.Invoke(CurSelectPart);
 		}
-		if (MotorcycleUiModelUtil.Instance.IsMotorCreated())
+		if (MotorcycleUiModelUtil.Instance.IsMotorCreated(VehicleSkeletalHandle))
 		{
 			int selectedFrameId = MotorcycleDiyModel.Instance.GetSelectedFrameId();
 			List<int> selectedStickerIdList = MotorcycleDiyModel.Instance.GetSelectedStickerIdList();
@@ -382,7 +387,7 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				StickerIds = selectedStickerIdList.ToArray(),
 				DecorationIds = selectedDecorationIdList.ToArray()
 			};
-			MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+			MotorcycleUiModelUtil.Instance.LoadMotorByParam(VehicleSkeletalHandle, param);
 		}
 	}
 
@@ -390,14 +395,9 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		if (UiModel.Instance.GetTopView(ELayerType.Normal)?.ViewInfo?.Name != EUiViewName.MotorcycleRootView)
 		{
-			MotorcycleUiModelUtil.Instance.ClearMotorBuff();
+			MotorcycleUiModelUtil.Instance.ClearMotorBuff(VehicleSkeletalHandle);
 		}
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: false);
-	}
-
-	protected override void OnHandleReleaseScene()
-	{
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: false);
 	}
 
 	protected override void OnBeforeDestroy()
@@ -412,6 +412,8 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			TabViewComponent.DestroyTabViewComponent();
 			TabViewComponent = null;
 		}
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
 	}
 
 	protected override void OnAddEventListener()
@@ -471,6 +473,7 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				if (view is IMotorcycleDiyTabViewRegister motorcycleDiyTabViewRegister)
 				{
 					motorcycleDiyTabViewRegister.OnTabCameraClick = OnTabCameraClick;
+					motorcycleDiyTabViewRegister.GetModelHandle = () => (!IsShowOrShowing) ? null : VehicleSkeletalHandle;
 					motorcycleDiyTabViewRegister.OnSelectItemClick = OnSelectItemClick;
 				}
 			}
@@ -757,7 +760,7 @@ public class MotorcycleDiyRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			return;
 		}
 		MotorcycleDiyModel.Instance.ResetSelectedItemInfo();
-		MotorcycleUiModelUtil.Instance.LoadEquippedMotor((UiModelBase _) =>
+		MotorcycleUiModelUtil.Instance.LoadEquippedMotor(VehicleSkeletalHandle, (UiModelBase _) =>
 		{
 			CloseMe();
 		});

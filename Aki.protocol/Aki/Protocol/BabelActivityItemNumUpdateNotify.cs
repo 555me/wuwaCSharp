@@ -11,7 +11,7 @@ public sealed class BabelActivityItemNumUpdateNotify : IMessage<BabelActivityIte
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityItemNumFieldNumber = 4;
+	public const int ActivityItemNumFieldNumber = 15;
 
 	private int activityItemNum_;
 
@@ -126,7 +126,7 @@ public sealed class BabelActivityItemNumUpdateNotify : IMessage<BabelActivityIte
 	{
 		if (ActivityItemNum != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ActivityItemNum);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BabelActivityItemNumUpdateNotify : IMessage<BabelActivityIte
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

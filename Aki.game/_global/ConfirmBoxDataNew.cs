@@ -23,6 +23,8 @@ public class ConfirmBoxDataNew : UiPopViewData, IViewOpenParamMultipleView
 
 	protected string Title = "";
 
+	public string? CustomContentText;
+
 	protected Dictionary<int, string> BtnTextMap = new Dictionary<int, string>();
 
 	public bool HasToggle;
@@ -134,8 +136,12 @@ public class ConfirmBoxDataNew : UiPopViewData, IViewOpenParamMultipleView
 
 	public string? GetContentText()
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		if (!string.IsNullOrEmpty(CustomContentText))
+		{
+			return CustomContentText;
+		}
 		Nullable confirmBoxConfig = ConfirmBoxConfig.Instance.GetConfirmBoxConfig((int)ConfigId);
 		if (!confirmBoxConfig.HasValue)
 		{

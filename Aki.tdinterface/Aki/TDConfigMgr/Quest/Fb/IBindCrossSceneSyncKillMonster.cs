@@ -11,6 +11,10 @@ public class IBindCrossSceneSyncKillMonster
 
 	private bool _EntityBundleIdsInited;
 
+	private IBindPhantomSuitDrawMonsterMechanism? _MechanismTypeCache;
+
+	private bool _MechanismTypeInited;
+
 	public virtual List<int> EntityBundleIds
 	{
 		get
@@ -27,6 +31,20 @@ public class IBindCrossSceneSyncKillMonster
 				_EntityBundleIdsCache.Add(Instance.EntityBundleIds(i));
 			}
 			return _EntityBundleIdsCache;
+		}
+	}
+
+	public virtual IBindPhantomSuitDrawMonsterMechanism? MechanismType
+	{
+		get
+		{
+			if (_MechanismTypeInited)
+			{
+				return _MechanismTypeCache;
+			}
+			_MechanismTypeInited = true;
+			_MechanismTypeCache = IBindPhantomSuitDrawMonsterMechanism.Create(Instance.MechanismType);
+			return _MechanismTypeCache;
 		}
 	}
 

@@ -11,7 +11,7 @@ public sealed class MotorOutlookFullChangeNotify : IMessage<MotorOutlookFullChan
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorOutlookFieldNumber = 12;
+	public const int MotorOutlookFieldNumber = 13;
 
 	private MotorOutlookPb motorOutlook_;
 
@@ -126,7 +126,7 @@ public sealed class MotorOutlookFullChangeNotify : IMessage<MotorOutlookFullChan
 	{
 		if (motorOutlook_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)MotorOutlook);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MotorOutlookFullChangeNotify : IMessage<MotorOutlookFullChan
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -95,7 +95,7 @@ public class MobileSwitchInputController : Singleton
 					num = (_003C_003E1__state = -1);
 				}
 				val3.GetResult();
-				Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "重置回主界面成功", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "重置回主界面成功", default(ReadOnlySpan<(string, object)>));
 				val = UniTask.WhenAll<bool, bool>(UiManager.Instance.CloseViewAsync(EUiViewName.PingView), UiManager.Instance.CloseViewAsync(_003CmainViewName_003E5__2)).GetAwaiter();
 				if (!val.IsCompleted)
 				{
@@ -107,7 +107,7 @@ public class MobileSwitchInputController : Singleton
 				goto IL_0122;
 				IL_0122:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "关闭主界面成功", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "关闭主界面成功", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -228,7 +228,7 @@ public class MobileSwitchInputController : Singleton
 			UiViewName = viewName,
 			Param = param
 		};
-		Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "缓存切换期间打开的界面数据", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+		Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "缓存切换期间打开的界面数据", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 		return false;
 	}
 
@@ -237,7 +237,7 @@ public class MobileSwitchInputController : Singleton
 		foreach (ICacheData value in CacheOpenViewMap.Values)
 		{
 			UiManager.Instance.OpenView(value.UiViewName, value.Param);
-			Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "重新打开切换期间打开的界面数据", new ReadOnlySpan<(string, object)>(("viewName", (object)value.UiViewName)));
+			Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "重新打开切换期间打开的界面数据", new ReadOnlySpan<(string, object)>(("viewName", (object)value.UiViewName)));
 		}
 		CacheOpenViewMap.Clear();
 	}
@@ -289,7 +289,7 @@ public class MobileSwitchInputController : Singleton
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		if (Info.Instance.IsMobileInputModel() && !Info.Instance.IsInGamepad())
 		{
-			Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "[MenuSetting]触屏切换手柄", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "[MenuSetting]触屏切换手柄", default(ReadOnlySpan<(string, object)>));
 			EInputControllerType inputControllerType = PlatformModel.Instance.GetCurrentDeviceInputController();
 			UniTaskExtensions.ContinueWith(ClearAllView(), (Action)(() =>
 			{
@@ -304,14 +304,14 @@ public class MobileSwitchInputController : Singleton
 	{
 		if (!inputType.HasValue)
 		{
-			Log.Instance.Error((ELogModule)248, (ELogAuthor)10, "触屏切换手柄异常,传入无效的输入设备类型", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+			Log.Instance.Error((ELogModule)251, (ELogAuthor)10, "触屏切换手柄异常,传入无效的输入设备类型", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 		}
 		else if (CanMobileSwitchInputCondition())
 		{
 			CacheInputControllerType = inputType;
 			if (!Info.Instance.IsInGamepad() && !IsInSwitching)
 			{
-				Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "触屏切换手柄", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "触屏切换手柄", default(ReadOnlySpan<(string, object)>));
 				IsInSwitching = true;
 				ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.MobileInputSwitch);
 				confirmBoxDataNew.FunctionMap[1] = ResetState;
@@ -328,7 +328,7 @@ public class MobileSwitchInputController : Singleton
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		if (Info.Instance.IsMobileInputModel() && !Info.Instance.IsInTouch())
 		{
-			Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "手柄切换触屏", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "手柄切换触屏", default(ReadOnlySpan<(string, object)>));
 			UniTaskExtensions.ContinueWith(ClearAllView(), (Action)(() =>
 			{
 				EventSystem.Instance.Emit(EEventName.MobileGamepadDisconnect);
@@ -350,7 +350,7 @@ public class MobileSwitchInputController : Singleton
 		{
 			return false;
 		}
-		Log.Instance.Info((ELogModule)248, (ELogAuthor)10, "手柄切换触屏DisconnectGamepad", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)251, (ELogAuthor)10, "手柄切换触屏DisconnectGamepad", default(ReadOnlySpan<(string, object)>));
 		UniTaskExtensions.ContinueWith(ClearAllView(), (Action)(() =>
 		{
 			EventSystem.Instance.Emit(EEventName.MobileGamepadDisconnect);

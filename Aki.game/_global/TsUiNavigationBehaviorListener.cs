@@ -810,7 +810,7 @@ public class TsUiNavigationBehaviorListener : UUINavigationBehaviour, IUnrealUOb
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("GroupName", GroupName);
 				buffer[1] = ("Name", ((ULGUIBehaviour)this).RootUIComp.Get().displayName);
-				instance.Info((ELogModule)149, (ELogAuthor)10, "可能存在从对象池获取的情况[TsUiNavigationBehaviorListener]", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)152, (ELogAuthor)10, "可能存在从对象池获取的情况[TsUiNavigationBehaviorListener]", (ReadOnlySpan<(string, object)>)buffer);
 				IsStartCalled = false;
 				ScrollProxy = null;
 				IsInitLayout = false;
@@ -860,7 +860,7 @@ public class TsUiNavigationBehaviorListener : UUINavigationBehaviour, IUnrealUOb
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("节点", ((ULGUIBehaviour)this).RootUIComp.Get().displayName);
-				instance.Error((ELogModule)149, (ELogAuthor)10, "找不到滚动列表组件", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)152, (ELogAuthor)10, "找不到滚动列表组件", new ReadOnlySpan<(string, object)>(in reference));
 			}
 		}
 	}
@@ -880,7 +880,7 @@ public class TsUiNavigationBehaviorListener : UUINavigationBehaviour, IUnrealUOb
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("节点", ((ULGUIBehaviour)this).RootUIComp.Get().displayName);
-				instance.Error((ELogModule)149, (ELogAuthor)10, "找不到循环滚动列表组件", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)152, (ELogAuthor)10, "找不到循环滚动列表组件", new ReadOnlySpan<(string, object)>(in reference));
 			}
 		}
 	}

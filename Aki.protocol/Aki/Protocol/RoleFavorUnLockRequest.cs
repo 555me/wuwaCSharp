@@ -15,11 +15,11 @@ public sealed class RoleFavorUnLockRequest : IMessage<RoleFavorUnLockRequest>, I
 
 	private FavorItemType itemType_;
 
-	public const int RoleIdFieldNumber = 4;
+	public const int RoleIdFieldNumber = 3;
 
 	private int roleId_;
 
-	public const int UnLockIdFieldNumber = 14;
+	public const int UnLockIdFieldNumber = 1;
 
 	private int unLockId_;
 
@@ -178,20 +178,20 @@ public sealed class RoleFavorUnLockRequest : IMessage<RoleFavorUnLockRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (UnLockId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(UnLockId);
+		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleId);
 		}
 		if (ItemType != FavorItemType.Word)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ItemType);
-		}
-		if (UnLockId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(UnLockId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoleFavorUnLockRequest : IMessage<RoleFavorUnLockRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 8u:
+				UnLockId = input.ReadInt32();
+				break;
+			case 24u:
 				RoleId = input.ReadInt32();
 				break;
 			case 72u:
 				ItemType = (FavorItemType)input.ReadEnum();
-				break;
-			case 112u:
-				UnLockId = input.ReadInt32();
 				break;
 			}
 		}

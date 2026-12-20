@@ -84,7 +84,7 @@ public class HonamiStoryMainQuestData : HonamiStoryQuestDataBase
 
 	public override bool MapTrack(bool isTrack)
 	{
-		Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "主线任务不能追踪", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "主线任务不能追踪", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 

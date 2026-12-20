@@ -13,9 +13,9 @@ public sealed class BabelActivityLevelInfoNotify : IMessage<BabelActivityLevelIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BabelActivityLevelInfosFieldNumber = 14;
+	public const int BabelActivityLevelInfosFieldNumber = 8;
 
-	private static readonly FieldCodec<BabelActivityLevelInfo> _repeated_babelActivityLevelInfos_codec = FieldCodec.ForMessage<BabelActivityLevelInfo>(114u, BabelActivityLevelInfo.Parser);
+	private static readonly FieldCodec<BabelActivityLevelInfo> _repeated_babelActivityLevelInfos_codec = FieldCodec.ForMessage<BabelActivityLevelInfo>(66u, BabelActivityLevelInfo.Parser);
 
 	private readonly RepeatedField<BabelActivityLevelInfo> babelActivityLevelInfos_ = new RepeatedField<BabelActivityLevelInfo>();
 
@@ -160,7 +160,7 @@ public sealed class BabelActivityLevelInfoNotify : IMessage<BabelActivityLevelIn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

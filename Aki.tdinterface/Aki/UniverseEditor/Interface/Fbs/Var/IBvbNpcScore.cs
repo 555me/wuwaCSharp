@@ -21,11 +21,6 @@ public struct IBvbNpcScore : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbNpcScore GetRootAsIBvbNpcScore(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbNpcScore(_bb, default);
@@ -47,53 +42,5 @@ public struct IBvbNpcScore : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbNpcScore> CreateIBvbNpcScore(FlatBufferBuilder builder, ESystemVarName Type = ESystemVarName.CommonHotFixVar)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBvbNpcScore(builder);
-	}
-
-	public static void StartIBvbNpcScore(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemVarName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBvbNpcScore> EndIBvbNpcScore(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbNpcScore>(builder.EndTable());
-	}
-
-	public IBvbNpcScoreT UnPack()
-	{
-		IBvbNpcScoreT bvbNpcScoreT = new IBvbNpcScoreT();
-		UnPackTo(bvbNpcScoreT);
-		return bvbNpcScoreT;
-	}
-
-	public void UnPackTo(IBvbNpcScoreT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBvbNpcScore> Pack(FlatBufferBuilder builder, IBvbNpcScoreT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbNpcScore(builder, _o.Type);
 	}
 }

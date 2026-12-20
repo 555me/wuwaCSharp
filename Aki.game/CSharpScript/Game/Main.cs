@@ -11,7 +11,7 @@ public class Main
 	[ModuleInitializer]
 	public static void Init()
 	{
-		GCEvent.OnEnginePreGarbageCollectDelegate = (Action<bool>)Delegate.Combine(GCEvent.OnEnginePreGarbageCollectDelegate, new Action<bool>(OnPreGC));
+		ScriptEvent.OnEnginePreGarbageCollectDelegate = (Action<bool>)Delegate.Combine(ScriptEvent.OnEnginePreGarbageCollectDelegate, new Action<bool>(OnPreGC));
 	}
 
 	private static void OnPreGC(bool IsLowMemory)

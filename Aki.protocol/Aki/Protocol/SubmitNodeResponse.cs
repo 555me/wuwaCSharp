@@ -15,15 +15,15 @@ public sealed class SubmitNodeResponse : IMessage<SubmitNodeResponse>, IMessage,
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 4;
+	public const int TreeIncIdFieldNumber = 5;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 9;
+	public const int NodeIdFieldNumber = 14;
 
 	private int nodeId_;
 
-	public const int ErrorIdFieldNumber = 7;
+	public const int ErrorIdFieldNumber = 9;
 
 	private ErrorCode errorId_;
 
@@ -207,17 +207,17 @@ public sealed class SubmitNodeResponse : IMessage<SubmitNodeResponse>, IMessage,
 	{
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TreeIncId);
 		}
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(NodeId);
 		}
 		if (TreeOwnerId != 0)
@@ -304,13 +304,13 @@ public sealed class SubmitNodeResponse : IMessage<SubmitNodeResponse>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 40u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 56u:
+			case 72u:
 				ErrorId = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
+			case 112u:
 				NodeId = input.ReadInt32();
 				break;
 			case 120u:

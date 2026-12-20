@@ -26,12 +26,12 @@ public class LevelEventRestorePhantomFormation : LevelEventBase
 		SceneTeamModel instance = SceneTeamModel.Instance;
 		if (!instance.IsPhantomTeam && instance.IsTeamReady)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)49, "[RestorePhantomFormation] 当前已是角色队伍", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)49, "[RestorePhantomFormation] 当前已是角色队伍", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: true);
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)49, "[RestorePhantomFormation] 开始等待队伍更新", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)49, "[RestorePhantomFormation] 开始等待队伍更新", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Add(EEventName.OnUpdateSceneTeam, (Action)OnUpdateSceneTeam);
 		}
 	}
@@ -39,7 +39,7 @@ public class LevelEventRestorePhantomFormation : LevelEventBase
 	private void OnUpdateSceneTeam()
 	{
 		bool flag = !SceneTeamModel.Instance.IsPhantomTeam;
-		Log.Instance.Info((ELogModule)119, (ELogAuthor)49, "[RestorePhantomFormation] 队伍更新完成", new ReadOnlySpan<(string, object)>(("isRole", (object)flag)));
+		Log.Instance.Info((ELogModule)122, (ELogAuthor)49, "[RestorePhantomFormation] 队伍更新完成", new ReadOnlySpan<(string, object)>(("isRole", (object)flag)));
 		EventSystem.Instance.Remove(EEventName.OnUpdateSceneTeam, (Action)OnUpdateSceneTeam);
 		FinishExecute(flag);
 	}

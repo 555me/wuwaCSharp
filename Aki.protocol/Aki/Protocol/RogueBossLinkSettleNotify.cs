@@ -11,27 +11,27 @@ public sealed class RogueBossLinkSettleNotify : IMessage<RogueBossLinkSettleNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsSuccFieldNumber = 9;
+	public const int IsSuccFieldNumber = 2;
 
 	private bool isSucc_;
 
-	public const int TotalScoreFieldNumber = 4;
+	public const int TotalScoreFieldNumber = 9;
 
 	private int totalScore_;
 
-	public const int TimeScoreFieldNumber = 1;
+	public const int TimeScoreFieldNumber = 11;
 
 	private int timeScore_;
 
-	public const int LifeScoreFieldNumber = 10;
+	public const int LifeScoreFieldNumber = 7;
 
 	private int lifeScore_;
 
-	public const int StepScoreFieldNumber = 11;
+	public const int StepScoreFieldNumber = 12;
 
 	private int stepScore_;
 
-	public const int IsNewRecordFieldNumber = 5;
+	public const int IsNewRecordFieldNumber = 8;
 
 	private bool isNewRecord_;
 
@@ -39,7 +39,7 @@ public sealed class RogueBossLinkSettleNotify : IMessage<RogueBossLinkSettleNoti
 
 	private int historyTotalScore_;
 
-	public const int CostTimeFieldNumber = 15;
+	public const int CostTimeFieldNumber = 5;
 
 	private int costTime_;
 
@@ -313,45 +313,45 @@ public sealed class RogueBossLinkSettleNotify : IMessage<RogueBossLinkSettleNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TimeScore != 0)
+		if (IsSucc)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(TimeScore);
+			output.WriteRawTag((byte)16);
+			output.WriteBool(IsSucc);
 		}
 		if (HistoryTotalScore != 0)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteInt32(HistoryTotalScore);
 		}
-		if (TotalScore != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(TotalScore);
-		}
-		if (IsNewRecord)
+		if (CostTime != 0)
 		{
 			output.WriteRawTag((byte)40);
-			output.WriteBool(IsNewRecord);
-		}
-		if (IsSucc)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteBool(IsSucc);
+			output.WriteInt32(CostTime);
 		}
 		if (LifeScore != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(LifeScore);
+		}
+		if (IsNewRecord)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(IsNewRecord);
+		}
+		if (TotalScore != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(TotalScore);
+		}
+		if (TimeScore != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(TimeScore);
 		}
 		if (StepScore != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(StepScore);
-		}
-		if (CostTime != 0)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(CostTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -464,29 +464,29 @@ public sealed class RogueBossLinkSettleNotify : IMessage<RogueBossLinkSettleNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				TimeScore = input.ReadInt32();
+			case 16u:
+				IsSucc = input.ReadBool();
 				break;
 			case 24u:
 				HistoryTotalScore = input.ReadInt32();
 				break;
-			case 32u:
-				TotalScore = input.ReadInt32();
-				break;
 			case 40u:
+				CostTime = input.ReadInt32();
+				break;
+			case 56u:
+				LifeScore = input.ReadInt32();
+				break;
+			case 64u:
 				IsNewRecord = input.ReadBool();
 				break;
 			case 72u:
-				IsSucc = input.ReadBool();
-				break;
-			case 80u:
-				LifeScore = input.ReadInt32();
+				TotalScore = input.ReadInt32();
 				break;
 			case 88u:
-				StepScore = input.ReadInt32();
+				TimeScore = input.ReadInt32();
 				break;
-			case 120u:
-				CostTime = input.ReadInt32();
+			case 96u:
+				StepScore = input.ReadInt32();
 				break;
 			}
 		}

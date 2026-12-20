@@ -209,7 +209,7 @@ public class SolarSchoolMapData : SolarSchoolRecordBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("locationId", locationId);
 			buffer[1] = ("roleId", roleId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 放置地点角色失败：地点表没有该地点", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 放置地点角色失败：地点表没有该地点", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

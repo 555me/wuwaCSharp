@@ -117,6 +117,10 @@ public static class NativeArrayProcessorFactory
 
 	private static UnrealScriptStructProxyArrayProcessor<FCompositeSection> FCompositeSection_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FCompositeSection>();
 
+	private static UnrealScriptStructProxyArrayProcessor<FDiceGameBoardDieInfo> FDiceGameBoardDieInfo_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FDiceGameBoardDieInfo>();
+
+	private static UnrealScriptStructProxyArrayProcessor<FEmitterNode> FEmitterNode_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FEmitterNode>();
+
 	private static UnrealScriptStructProxyArrayProcessor<FEngineShowFlagsSetting> FEngineShowFlagsSetting_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FEngineShowFlagsSetting>();
 
 	private static UnrealScriptStructProxyArrayProcessor<FExtraMaterialInfo> FExtraMaterialInfo_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FExtraMaterialInfo>();
@@ -138,6 +142,8 @@ public static class NativeArrayProcessorFactory
 	private static UnrealScriptStructProxyArrayProcessor<FInterpCurvePointQuat> FInterpCurvePointQuat_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FInterpCurvePointQuat>();
 
 	private static UnrealScriptStructProxyArrayProcessor<FKey> FKey_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKey>();
+
+	private static UnrealScriptStructProxyArrayProcessor<FKMDDiceScrambleTarget> FKMDDiceScrambleTarget_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKMDDiceScrambleTarget>();
 
 	private static UnrealScriptStructProxyArrayProcessor<FKSC_HeadHpContext> FKSC_HeadHpContext_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKSC_HeadHpContext>();
 
@@ -171,6 +177,8 @@ public static class NativeArrayProcessorFactory
 
 	private static UnrealScriptStructProxyArrayProcessor<FKuroGeometrySimplePolygon> FKuroGeometrySimplePolygon_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKuroGeometrySimplePolygon>();
 
+	private static UnrealScriptStructProxyArrayProcessor<FKuroNiagaraFishEffectChannel> FKuroNiagaraFishEffectChannel_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKuroNiagaraFishEffectChannel>();
+
 	private static UnrealScriptStructProxyArrayProcessor<FKuroNpcFootprintEventData> FKuroNpcFootprintEventData_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKuroNpcFootprintEventData>();
 
 	private static UnrealScriptStructProxyArrayProcessor<FKuroParameterArrayVector> FKuroParameterArrayVector_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKuroParameterArrayVector>();
@@ -186,6 +194,8 @@ public static class NativeArrayProcessorFactory
 	private static UnrealScriptStructProxyArrayProcessor<FKuroRhythmGameNote> FKuroRhythmGameNote_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKuroRhythmGameNote>();
 
 	private static UnrealScriptStructProxyArrayProcessor<FKuroRhythmSkillEffectParam> FKuroRhythmSkillEffectParam_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKuroRhythmSkillEffectParam>();
+
+	private static UnrealScriptStructProxyArrayProcessor<FKuroShaderPakTarget> FKuroShaderPakTarget_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FKuroShaderPakTarget>();
 
 	private static UnrealScriptStructProxyArrayProcessor<FMorphTargetPreviewItem> FMorphTargetPreviewItem_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FMorphTargetPreviewItem>();
 
@@ -268,6 +278,8 @@ public static class NativeArrayProcessorFactory
 	private static UnrealScriptStructProxyArrayProcessor<FSpineData> FSpineData_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FSpineData>();
 
 	private static UnrealScriptStructProxyArrayProcessor<FSplinePoint> FSplinePoint_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FSplinePoint>();
+
+	private static UnrealScriptStructProxyArrayProcessor<FStaticMaterial> FStaticMaterial_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FStaticMaterial>();
 
 	private static UnrealScriptStructProxyArrayProcessor<FStaticMeshSourceModel> FStaticMeshSourceModel_ArrayProcessor => new UnrealScriptStructProxyArrayProcessor<FStaticMeshSourceModel>();
 

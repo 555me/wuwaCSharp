@@ -19,7 +19,7 @@ public sealed class PhantomItemAddNotify : IMessage<PhantomItemAddNotify>, IMess
 
 	private readonly RepeatedField<PhantomItem> phantomItemList_ = new RepeatedField<PhantomItem>();
 
-	public const int ReasonFieldNumber = 7;
+	public const int ReasonFieldNumber = 13;
 
 	private int reason_;
 
@@ -144,7 +144,7 @@ public sealed class PhantomItemAddNotify : IMessage<PhantomItemAddNotify>, IMess
 	{
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Reason);
 		}
 		phantomItemList_.WriteTo(ref output, _repeated_phantomItemList_codec);
@@ -205,7 +205,7 @@ public sealed class PhantomItemAddNotify : IMessage<PhantomItemAddNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 104u:
 				Reason = input.ReadInt32();
 				break;
 			case 122u:

@@ -11,5 +11,7 @@ internal enum _003CWheelTowerSeasonMedalItem_003EF7B346746F71F2087ACE03A437CE727
 	MedalNameTxt,
 	ProgressTxt,
 	FillSprite,
-	LineTex
+	LineTex,
+	BgMaskTex,
+	BgMaskATex
 }

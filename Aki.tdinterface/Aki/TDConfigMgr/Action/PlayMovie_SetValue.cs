@@ -8,7 +8,9 @@ public class PlayMovie_SetValue
 
 	public IMovieBackgroundFadeData? BackgroundFade;
 
-	public IMp4UiReplaceMaterial? ProgramSpecialConfig;
+	public IProgramSpecialConfigBase? ProgramSpecialConfig;
+
+	public List<IProgramSpecialConfigBase>? ProgramSpecialConfigs;
 
 	public float? Mp4FadeOutTime;
 

@@ -71,7 +71,7 @@ public class SolarSchoolTimeData : SolarSchoolRecordBase
 	{
 		if (days <= 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 推进天数失败：days 必须大于 0", new ReadOnlySpan<(string, object)>(("days", (object)days)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 推进天数失败：days 必须大于 0", new ReadOnlySpan<(string, object)>(("days", (object)days)));
 			return;
 		}
 		DayIndex += days;
@@ -180,7 +180,7 @@ public class SolarSchoolTimeData : SolarSchoolRecordBase
 			buffer[0] = ("dayIndex", DayIndex);
 			buffer[1] = ("currentSlot", CurrentSlot);
 			buffer[2] = ("displaySlot", DisplaySlot);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] TimeChanged 补发轮数超限，检查监听链是否每轮都在改时间", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] TimeChanged 补发轮数超限，检查监听链是否每轮都在改时间", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		finally
 		{

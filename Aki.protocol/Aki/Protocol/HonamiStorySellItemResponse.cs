@@ -13,17 +13,17 @@ public sealed class HonamiStorySellItemResponse : IMessage<HonamiStorySellItemRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int HonamiStoryItemUidInfosFieldNumber = 11;
+	public const int HonamiStoryItemUidInfosFieldNumber = 8;
 
-	private static readonly Codec<int, HonamiStoryItemUidInfo> _map_honamiStoryItemUidInfos_codec = new Codec<int, HonamiStoryItemUidInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<HonamiStoryItemUidInfo>(18u, HonamiStoryItemUidInfo.Parser), 90u);
+	private static readonly Codec<int, HonamiStoryItemUidInfo> _map_honamiStoryItemUidInfos_codec = new Codec<int, HonamiStoryItemUidInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<HonamiStoryItemUidInfo>(18u, HonamiStoryItemUidInfo.Parser), 66u);
 
 	private readonly MapField<int, HonamiStoryItemUidInfo> honamiStoryItemUidInfos_ = new MapField<int, HonamiStoryItemUidInfo>();
 
@@ -171,15 +171,15 @@ public sealed class HonamiStorySellItemResponse : IMessage<HonamiStorySellItemRe
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
 		}
-		honamiStoryItemUidInfos_.WriteTo(ref output, _map_honamiStoryItemUidInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
+		honamiStoryItemUidInfos_.WriteTo(ref output, _map_honamiStoryItemUidInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class HonamiStorySellItemResponse : IMessage<HonamiStorySellItemRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 40u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 90u:
-				honamiStoryItemUidInfos_.AddEntriesFrom(ref input, _map_honamiStoryItemUidInfos_codec);
-				break;
-			case 104u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 66u:
+				honamiStoryItemUidInfos_.AddEntriesFrom(ref input, _map_honamiStoryItemUidInfos_codec);
 				break;
 			}
 		}

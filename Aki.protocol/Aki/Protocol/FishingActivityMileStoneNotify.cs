@@ -13,9 +13,9 @@ public sealed class FishingActivityMileStoneNotify : IMessage<FishingActivityMil
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MilestoneRewardedFieldNumber = 15;
+	public const int MilestoneRewardedFieldNumber = 9;
 
-	private static readonly Codec<int, SignState> _map_milestoneRewarded_codec = new Codec<int, SignState>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<SignState>(16u, (Func<SignState, int>)((SignState x) => (int)x), (Func<int, SignState>)((int x) => (SignState)x), SignState.Lock), 122u);
+	private static readonly Codec<int, SignState> _map_milestoneRewarded_codec = new Codec<int, SignState>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForEnum<SignState>(16u, (Func<SignState, int>)((SignState x) => (int)x), (Func<int, SignState>)((int x) => (SignState)x), SignState.Lock), 74u);
 
 	private readonly MapField<int, SignState> milestoneRewarded_ = new MapField<int, SignState>();
 
@@ -160,7 +160,7 @@ public sealed class FishingActivityMileStoneNotify : IMessage<FishingActivityMil
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -70,12 +70,12 @@ public class ShipTogetherModel : ModelBase
 					shipTogetherModel.IsInMovieRideSharingMode = enable;
 					if (shipTogetherModel.WaitTeamUpdateHandle != 0)
 					{
-						Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘: 等待编队加载(中断)", new ReadOnlySpan<(string, object)>(("Handle", (object)shipTogetherModel.WaitTeamUpdateHandle)));
+						Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘: 等待编队加载(中断)", new ReadOnlySpan<(string, object)>(("Handle", (object)shipTogetherModel.WaitTeamUpdateHandle)));
 					}
 					else if (shipTogetherModel.WaitExitBlackScreenHandle != 0)
 					{
 						shipTogetherModel.NeedBlackScreen = false;
-						Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘: 等待关闭黑幕(中断)", new ReadOnlySpan<(string, object)>(("Handle", (object)shipTogetherModel.WaitExitBlackScreenHandle)));
+						Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘: 等待关闭黑幕(中断)", new ReadOnlySpan<(string, object)>(("Handle", (object)shipTogetherModel.WaitExitBlackScreenHandle)));
 						shipTogetherModel.WaitExitBlackScreenHandle++;
 					}
 					val = shipTogetherModel.WaitMotorTeamUpdateComplete().GetAwaiter();
@@ -209,7 +209,7 @@ public class ShipTogetherModel : ModelBase
 					buffer[0] = ("Active", enable);
 					buffer[1] = ("BlackScreen", shipTogetherModel.NeedBlackScreen);
 					buffer[2] = ("success", success);
-					instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘：流程结束", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘：流程结束", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise? waitMovieRideSharingModeChangeFinishPromise = shipTogetherModel.WaitMovieRideSharingModeChangeFinishPromise;
 					if (waitMovieRideSharingModeChangeFinishPromise != null)
 					{
@@ -317,10 +317,10 @@ public class ShipTogetherModel : ModelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Active", enable);
 					buffer[1] = ("blackScreen", blackScreen);
-					instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘：流程开始", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘：流程开始", (ReadOnlySpan<(string, object)>)buffer);
 					if (shipTogetherModel.NeedBlackScreen)
 					{
-						Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘: 等待开启黑幕(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘: 等待开启黑幕(开始)", default(ReadOnlySpan<(string, object)>));
 						val2 = LevelLoadingController.Instance.WaitOpenLoading(ELoadingReason.MotorRideSharing, ELoadingPerform.CameraFade, "MotorRideSharing", shipTogetherModel.MotorSharingRideBlackScreenLoad, GameModeModel.Instance.BlackScreenColor, false, false, null, true);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
@@ -341,7 +341,7 @@ public class ShipTogetherModel : ModelBase
 				goto end_IL_000e;
 				IL_0208:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘: 等待开启黑幕(完成)", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘: 等待开启黑幕(完成)", default(ReadOnlySpan<(string, object)>));
 				goto IL_022e;
 				IL_0198:
 				val.GetResult();
@@ -392,7 +392,7 @@ public class ShipTogetherModel : ModelBase
 	{
 		public int _003C_003E1__state;
 
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
 		public ShipTogetherModel _003C_003E4__this;
 
@@ -402,33 +402,36 @@ public class ShipTogetherModel : ModelBase
 
 		private UniTaskCompletionSource _003CmyTcs_003E5__2;
 
+		private CustomPromise _003CfinishPromise_003E5__3;
+
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
 			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0024: Expected Obj, but got Unknown
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00be: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ShipTogetherModel shipTogetherModel = _003C_003E4__this;
+			bool result;
 			try
 			{
 				UniTaskCompletionSource currentRequestTcs = default;
@@ -449,11 +452,11 @@ public class ShipTogetherModel : ModelBase
 							val = _003C_003Eu__1;
 							_003C_003Eu__1 = default;
 							num = (_003C_003E1__state = -1);
-							goto IL_0112;
+							goto IL_0127;
 						}
 						if (currentRequestTcs == null)
 						{
-							goto IL_009d;
+							goto IL_00a0;
 						}
 						val2 = currentRequestTcs.Task;
 						val = val2.GetAwaiter();
@@ -472,12 +475,13 @@ public class ShipTogetherModel : ModelBase
 						num = (_003C_003E1__state = -1);
 					}
 					val.GetResult();
-					goto IL_009d;
-					IL_009d:
+					goto IL_00a0;
+					IL_00a0:
 					shipTogetherModel.PreMovieRideSharingModeChangeForMotorcycle(enable, blackScreen);
-					if (shipTogetherModel.WaitMovieRideSharingModeChangeFinishPromise != null)
+					_003CfinishPromise_003E5__3 = shipTogetherModel.WaitMovieRideSharingModeChangeFinishPromise;
+					if (_003CfinishPromise_003E5__3 != null)
 					{
-						val2 = shipTogetherModel.WaitMovieRideSharingModeChangeFinishPromise.Promise;
+						val2 = _003CfinishPromise_003E5__3.Promise;
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -486,14 +490,15 @@ public class ShipTogetherModel : ModelBase
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRequestMovieRideSharingModeChangeForMotorcycle_003Ed__41>(ref val, ref this);
 							return;
 						}
-						goto IL_0112;
+						goto IL_0127;
 					}
-					goto IL_0119;
-					IL_0112:
+					goto IL_012e;
+					IL_0127:
 					val.GetResult();
-					goto IL_0119;
-					IL_0119:
+					goto IL_012e;
+					IL_012e:
 					_003CmyTcs_003E5__2.TrySetResult();
+					result = _003CfinishPromise_003E5__3 != null && shipTogetherModel.IsInMovieRideSharingMode == enable;
 				}
 				catch (Exception ex)
 				{
@@ -510,7 +515,7 @@ public class ShipTogetherModel : ModelBase
 			}
 			_003C_003E1__state = -2;
 			_003CmyTcs_003E5__2 = null;
-			_003C_003Et__builder.SetResult();
+			_003C_003Et__builder.SetResult(result);
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -583,7 +588,7 @@ public class ShipTogetherModel : ModelBase
 						goto IL_014b;
 					}
 					_003Chandle_003E5__2 = ++shipTogetherModel.WaitExitBlackScreenHandle;
-					Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘: 等待关闭黑幕(开始)", new ReadOnlySpan<(string, object)>(("Handle", (object)_003Chandle_003E5__2)));
+					Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘: 等待关闭黑幕(开始)", new ReadOnlySpan<(string, object)>(("Handle", (object)_003Chandle_003E5__2)));
 					val2 = TimerSystem.Instance.Wait(shipTogetherModel.MotorSharingRideBlackScreenQuit * 1000f, (Stat)null);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -616,7 +621,7 @@ public class ShipTogetherModel : ModelBase
 				bool flag = shipTogetherModel.WaitExitBlackScreenHandle == _003Chandle_003E5__2;
 				if (flag)
 				{
-					Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘: 等待关闭黑幕(完成)", new ReadOnlySpan<(string, object)>(("Handle", (object)_003Chandle_003E5__2)));
+					Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘: 等待关闭黑幕(完成)", new ReadOnlySpan<(string, object)>(("Handle", (object)_003Chandle_003E5__2)));
 				}
 				shipTogetherModel.WaitExitBlackScreenHandle = 0;
 				result = flag;
@@ -684,7 +689,7 @@ public class ShipTogetherModel : ModelBase
 				if (num != 0)
 				{
 					_003Chandle_003E5__2 = ++shipTogetherModel.WaitTeamUpdateHandle;
-					Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘: 等待编队加载(开始)", new ReadOnlySpan<(string, object)>(("Handle", (object)_003Chandle_003E5__2)));
+					Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘: 等待编队加载(开始)", new ReadOnlySpan<(string, object)>(("Handle", (object)_003Chandle_003E5__2)));
 					if (SceneTeamModel.Instance.LoadTeamPromise == null)
 					{
 						goto IL_00d9;
@@ -710,7 +715,7 @@ public class ShipTogetherModel : ModelBase
 				bool flag = shipTogetherModel.WaitTeamUpdateHandle == _003Chandle_003E5__2;
 				if (flag)
 				{
-					Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "摩托共乘: 等待编队加载(完成)", new ReadOnlySpan<(string, object)>(("Handle", (object)_003Chandle_003E5__2)));
+					Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "摩托共乘: 等待编队加载(完成)", new ReadOnlySpan<(string, object)>(("Handle", (object)_003Chandle_003E5__2)));
 				}
 				shipTogetherModel.WaitTeamUpdateHandle = 0;
 				result = flag;
@@ -1009,7 +1014,7 @@ public class ShipTogetherModel : ModelBase
 	{
 		BathChangeCameraRequest val = BathChangeCameraRequest.Create();
 		val.Camera = (BathCameraType)(enable ? 1 : 0);
-		Net.Instance.Call((ERequestMessageId)23750, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18783, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -1017,7 +1022,7 @@ public class ShipTogetherModel : ModelBase
 	private void OnScreenShotDone()
 	{
 		BathPhotoRequest val = BathPhotoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)23123, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15031, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -1057,17 +1062,17 @@ public class ShipTogetherModel : ModelBase
 	private void OnMovieMotorRideSharingModeChangeRequest(bool enable, bool blackScreen)
 	{
 		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
-		UniTaskExtensions.Forget(RequestMovieRideSharingModeChangeForMotorcycle(enable, blackScreen));
+		UniTaskExtensions.Forget<bool>(RequestMovieRideSharingModeChangeForMotorcycle(enable, blackScreen));
 	}
 
 	[AsyncStateMachine(typeof(_003CRequestMovieRideSharingModeChangeForMotorcycle_003Ed__41))]
-	protected UniTask RequestMovieRideSharingModeChangeForMotorcycle(bool enable, bool blackScreen)
+	public UniTask<bool> RequestMovieRideSharingModeChangeForMotorcycle(bool enable, bool blackScreen)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		_003CRequestMovieRideSharingModeChangeForMotorcycle_003Ed__41 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.enable = enable;
 		obj.blackScreen = blackScreen;
@@ -1097,17 +1102,20 @@ public class ShipTogetherModel : ModelBase
 		VehicleEnterSharingRequest val = VehicleEnterSharingRequest.Create();
 		val.IsEnter = enable;
 		val.RideMode = (ShareRideMode)0;
-		Net.Instance.Call((ERequestMessageId)25279, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16312, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
-			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 			VehicleEnterSharingResponse val2 = (VehicleEnterSharingResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25137);
+				if (val2 != null)
+				{
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16719);
+				}
 				PostMovieRideSharingModeChangeForMotorcycle(enable, success: false);
 			}
 		}), 0);

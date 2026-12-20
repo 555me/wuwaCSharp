@@ -11,11 +11,11 @@ public sealed class PhantomVicePolishAckRequest : IMessage<PhantomVicePolishAckR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncrIdFieldNumber = 4;
+	public const int IncrIdFieldNumber = 8;
 
 	private int incrId_;
 
-	public const int AckFieldNumber = 15;
+	public const int AckFieldNumber = 3;
 
 	private bool ack_;
 
@@ -151,15 +151,15 @@ public sealed class PhantomVicePolishAckRequest : IMessage<PhantomVicePolishAckR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IncrId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(IncrId);
-		}
 		if (Ack)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(Ack);
+		}
+		if (IncrId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(IncrId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PhantomVicePolishAckRequest : IMessage<PhantomVicePolishAckR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				IncrId = input.ReadInt32();
-				break;
-			case 120u:
+			case 24u:
 				Ack = input.ReadBool();
+				break;
+			case 64u:
+				IncrId = input.ReadInt32();
 				break;
 			}
 		}

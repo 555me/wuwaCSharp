@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
@@ -11,7 +10,7 @@ public struct Ornament : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? UiCameraBlendCache;
+	private Dictionary<int, string>? UiCameraBlendCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -1031,13 +1030,7 @@ public struct Ornament : IFlatbufferObject
 	{
 		if (UiCameraBlendCache == null)
 		{
-			UiCameraBlendCache = UiCameraBlendIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			UiCameraBlendCache = UiCameraBlendIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetUiCameraBlendFrozenDict()
-	{
-		EnsureUiCameraBlendCacheIfNeeded();
-		return UiCameraBlendCache;
 	}
 }

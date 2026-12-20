@@ -11,7 +11,7 @@ public sealed class PbRoleActiveNotify : IMessage<PbRoleActiveNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleFieldNumber = 4;
+	public const int RoleFieldNumber = 9;
 
 	private roleInfo role_;
 
@@ -126,7 +126,7 @@ public sealed class PbRoleActiveNotify : IMessage<PbRoleActiveNotify>, IMessage,
 	{
 		if (role_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)Role);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PbRoleActiveNotify : IMessage<PbRoleActiveNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

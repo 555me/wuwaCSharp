@@ -13,13 +13,13 @@ public sealed class RogueWeeklyOptionSelectResponse : IMessage<RogueWeeklyOption
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 13;
+	public const int ErrorParamsFieldNumber = 8;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(106u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(66u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
@@ -145,7 +145,7 @@ public sealed class RogueWeeklyOptionSelectResponse : IMessage<RogueWeeklyOption
 		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class RogueWeeklyOptionSelectResponse : IMessage<RogueWeeklyOption
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 106u:
+			case 66u:
 				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
 				break;
-			case 112u:
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

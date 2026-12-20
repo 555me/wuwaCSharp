@@ -13,9 +13,9 @@ public sealed class PlayInstShareFirstInfoNotify : IMessage<PlayInstShareFirstIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FirstInfoFieldNumber = 5;
+	public const int FirstInfoFieldNumber = 15;
 
-	private static readonly FieldCodec<PlayInstShareFirstInfo> _repeated_firstInfo_codec = FieldCodec.ForMessage<PlayInstShareFirstInfo>(42u, PlayInstShareFirstInfo.Parser);
+	private static readonly FieldCodec<PlayInstShareFirstInfo> _repeated_firstInfo_codec = FieldCodec.ForMessage<PlayInstShareFirstInfo>(122u, PlayInstShareFirstInfo.Parser);
 
 	private readonly RepeatedField<PlayInstShareFirstInfo> firstInfo_ = new RepeatedField<PlayInstShareFirstInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PlayInstShareFirstInfoNotify : IMessage<PlayInstShareFirstIn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

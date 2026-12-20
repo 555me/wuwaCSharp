@@ -41,7 +41,7 @@ public class LevelConditionListenerCheckSceneItemDirection : LevelListenerBase
 		Entity? listeningEntity = ListeningEntity;
 		if (listeningEntity == null || !((ObjectBase)listeningEntity).Valid)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体朝向条件监听失败: 实体无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体朝向条件监听失败: 实体无效", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (!EventSystem.Instance.HasWithTarget(ListeningEntity, EEventName.OnSceneItemRotateStopped, EventHandle))
 		{

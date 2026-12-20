@@ -37,6 +37,10 @@ public class SetPlotMode : ActionParams
 
 	private bool _AudioConfigInited;
 
+	private IPlotRenderConfig _RenderConfigCache;
+
+	private bool _RenderConfigInited;
+
 	public virtual string Mode
 	{
 		get
@@ -463,11 +467,37 @@ public class SetPlotMode : ActionParams
 		}
 	}
 
+	public virtual IPlotRenderConfig? RenderConfig
+	{
+		get
+		{
+			if (_RenderConfigInited)
+			{
+				return _RenderConfigCache;
+			}
+			_RenderConfigInited = true;
+			if (FbInstance != null)
+			{
+				_RenderConfigCache = IPlotRenderConfig.Create(FbInstance.RenderConfig);
+			}
+			else
+			{
+				_RenderConfigCache = PocoInterface?.RenderConfig;
+			}
+			return _RenderConfigCache;
+		}
+		set
+		{
+			GetOrCreatePoco().RenderConfig = value;
+			_RenderConfigInited = false;
+		}
+	}
+
 	private SetPlotMode_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("SetPlotMode 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new SetPlotMode_SetValue());
 	}
@@ -521,7 +551,8 @@ public class SetPlotMode : ActionParams
 			EntityControlConfig = EntityControlConfig,
 			VisualNovelConfig = VisualNovelConfig,
 			UiStyle = UiStyle,
-			AudioConfig = AudioConfig
+			AudioConfig = AudioConfig,
+			RenderConfig = RenderConfig
 		};
 	}
 }

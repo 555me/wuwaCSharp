@@ -21,11 +21,6 @@ public struct IEnableSystemConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnableSystemConfig GetRootAsIEnableSystemConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIEnableSystemConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IEnableSystemConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnableSystemConfig> CreateIEnableSystemConfig(FlatBufferBuilder builder, EEnableSystemType Type = EEnableSystemType.GradingSystem)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIEnableSystemConfig(builder);
-	}
-
-	public static void StartIEnableSystemConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEnableSystemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IEnableSystemConfig> EndIEnableSystemConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnableSystemConfig>(builder.EndTable());
-	}
-
-	public IEnableSystemConfigT UnPack()
-	{
-		IEnableSystemConfigT enableSystemConfigT = new IEnableSystemConfigT();
-		UnPackTo(enableSystemConfigT);
-		return enableSystemConfigT;
-	}
-
-	public void UnPackTo(IEnableSystemConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IEnableSystemConfig> Pack(FlatBufferBuilder builder, IEnableSystemConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEnableSystemConfig(builder, _o.Type);
 	}
 }

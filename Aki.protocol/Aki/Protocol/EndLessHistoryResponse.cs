@@ -11,15 +11,15 @@ public sealed class EndLessHistoryResponse : IMessage<EndLessHistoryResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int NowSeasonRecordFieldNumber = 2;
+	public const int NowSeasonRecordFieldNumber = 6;
 
 	private EndlessBattleRecord nowSeasonRecord_;
 
-	public const int HistoryRecordFieldNumber = 8;
+	public const int HistoryRecordFieldNumber = 14;
 
 	private EndlessBattleRecord historyRecord_;
 
@@ -180,17 +180,17 @@ public sealed class EndLessHistoryResponse : IMessage<EndLessHistoryResponse>, I
 	{
 		if (nowSeasonRecord_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)NowSeasonRecord);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (historyRecord_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)HistoryRecord);
 		}
 		if (_unknownFields != null)
@@ -273,17 +273,17 @@ public sealed class EndLessHistoryResponse : IMessage<EndLessHistoryResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 50u:
 				if (nowSeasonRecord_ == null)
 				{
 					NowSeasonRecord = new EndlessBattleRecord();
 				}
 				input.ReadMessage((IMessage)(object)NowSeasonRecord);
 				break;
-			case 24u:
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 66u:
+			case 114u:
 				if (historyRecord_ == null)
 				{
 					HistoryRecord = new EndlessBattleRecord();

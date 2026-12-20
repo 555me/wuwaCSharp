@@ -1,15 +1,12 @@
 using System;
+using Aki.Game.RedDot.RedDots.VehicleSystem;
 using CSharpScript.Game.Common.Event;
 
-public class RedDotMotorcycleDevelop : RedDotBase
+public class RedDotMotorcycleDevelop : RedDotVehicleBase
 {
-	protected override ERedDotName? OnGetParentName()
-	{
-		return ERedDotName.BattleViewMenu;
-	}
-
 	protected override void AddCheckEvent()
 	{
+		base.AddCheckEvent();
 		EventSystem.Instance.Add(EEventName.MotorDevelopInfoUpdate, (Action)EventCheck);
 		EventSystem.Instance.Add<bool>(EEventName.MotorDevelopTechTreeUpdate, OnMotorDevelopTechTreeUpdate);
 		EventSystem.Instance.Add(EEventName.MotorDevelopTaskUpdate, (Action)EventCheck);
@@ -21,6 +18,7 @@ public class RedDotMotorcycleDevelop : RedDotBase
 
 	protected override void RemoveCheckEvent()
 	{
+		base.RemoveCheckEvent();
 		EventSystem.Instance.Remove(EEventName.MotorDevelopInfoUpdate, (Action)EventCheck);
 		EventSystem.Instance.Remove<bool>(EEventName.MotorDevelopTechTreeUpdate, OnMotorDevelopTechTreeUpdate);
 		EventSystem.Instance.Remove(EEventName.MotorDevelopTaskUpdate, (Action)EventCheck);
@@ -32,15 +30,15 @@ public class RedDotMotorcycleDevelop : RedDotBase
 
 	protected override bool OnCheck(int uId = 0)
 	{
-		if (!FunctionModel.Instance.IsOpen(EFunctionType.MotorDevelop))
+		return MotorcycleDevelopModel.Instance.HasMotorcycleDevelopRedDot();
+	}
+
+	protected override void OnFunctionOpenUpdate(EFunctionType functionType, bool isOpen)
+	{
+		if (functionType == EFunctionType.MotorDevelop)
 		{
-			return false;
+			EventCheck();
 		}
-		if (!MotorcycleDevelopModel.Instance.RedDotHasLevelUpReward() && !MotorcycleDevelopModel.Instance.RedDotHasAnyNewTechTree() && !MotorcycleDevelopModel.Instance.RedDotHasUpgradableTechNode(null) && !MotorcycleDevelopModel.Instance.RedDotCanGetAnyTaskReward())
-		{
-			return MotorcycleDiyModel.Instance.RedDotForDiyTab();
-		}
-		return true;
 	}
 
 	private void OnMotorDevelopTechTreeUpdate(bool isUpdateNode)

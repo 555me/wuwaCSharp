@@ -11,11 +11,11 @@ public sealed class TimelineTraceControlRequest : IMessage<TimelineTraceControlR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
-	public const int ForwardFieldNumber = 7;
+	public const int ForwardFieldNumber = 5;
 
 	private bool forward_;
 
@@ -153,12 +153,12 @@ public sealed class TimelineTraceControlRequest : IMessage<TimelineTraceControlR
 	{
 		if (Forward)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(Forward);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TimelineTraceControlRequest : IMessage<TimelineTraceControlR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 40u:
 				Forward = input.ReadBool();
 				break;
-			case 64u:
+			case 120u:
 				EntityId = input.ReadInt64();
 				break;
 			}

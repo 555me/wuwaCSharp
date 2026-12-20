@@ -13,9 +13,9 @@ public sealed class StorageInfoUpdateRequest : IMessage<StorageInfoUpdateRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 2;
+	public const int InfosFieldNumber = 12;
 
-	private static readonly FieldCodec<ClientStorageInfo> _repeated_infos_codec = FieldCodec.ForMessage<ClientStorageInfo>(18u, ClientStorageInfo.Parser);
+	private static readonly FieldCodec<ClientStorageInfo> _repeated_infos_codec = FieldCodec.ForMessage<ClientStorageInfo>(98u, ClientStorageInfo.Parser);
 
 	private readonly RepeatedField<ClientStorageInfo> infos_ = new RepeatedField<ClientStorageInfo>();
 
@@ -160,7 +160,7 @@ public sealed class StorageInfoUpdateRequest : IMessage<StorageInfoUpdateRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

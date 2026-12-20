@@ -11,7 +11,7 @@ public sealed class ChangeCardRequest : IMessage<ChangeCardRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardIdFieldNumber = 6;
+	public const int CardIdFieldNumber = 9;
 
 	private int cardId_;
 
@@ -126,7 +126,7 @@ public sealed class ChangeCardRequest : IMessage<ChangeCardRequest>, IMessage, I
 	{
 		if (CardId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CardId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ChangeCardRequest : IMessage<ChangeCardRequest>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

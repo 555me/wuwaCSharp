@@ -69,7 +69,7 @@ public class PhantomArenaSkill : UiPanelBase, IAreaCanvas, ISkillInteractMainInt
 				ISkillTriggerInfo roleSkillTriggerInfo = PhantomArenaBattleModel.Instance.BuffEffectData.RoleSkillTriggerInfo;
 				if (roleSkillTriggerInfo != null)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行角色技能", new ReadOnlySpan<(string, object)>(("技能", (object)phantomArenaSkill.SkillData.SkillId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行角色技能", new ReadOnlySpan<(string, object)>(("技能", (object)phantomArenaSkill.SkillData.SkillId)));
 					val = PhantomArenaSkillInteractFactory.GetSkillInteract((int)roleSkillTriggerInfo.InteractType).Execute(phantomArenaSkill.ViewProxy, phantomArenaSkill).GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -80,7 +80,7 @@ public class PhantomArenaSkill : UiPanelBase, IAreaCanvas, ISkillInteractMainInt
 					}
 					goto IL_00ed;
 				}
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "角色技能触发信息不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "角色技能触发信息不存在", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00ed:
 				val.GetResult();
@@ -191,7 +191,7 @@ public class PhantomArenaSkill : UiPanelBase, IAreaCanvas, ISkillInteractMainInt
 				catch
 				{
 					CS_0024_003C_003E8__locals8.ViewProxy.UnRegisterCantDragReason(EPhantomArenaCantDragReason.ExecuteRoleSkill);
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "使用角色技能", new ReadOnlySpan<(string, object)>(("技能", (object)CS_0024_003C_003E8__locals8.SkillData.SkillId)));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "使用角色技能", new ReadOnlySpan<(string, object)>(("技能", (object)CS_0024_003C_003E8__locals8.SkillData.SkillId)));
 				}
 			}
 			catch (Exception exception)
@@ -278,7 +278,7 @@ public class PhantomArenaSkill : UiPanelBase, IAreaCanvas, ISkillInteractMainInt
 				ScrollingTipsController.Instance.ShowTipsByTextId("PhantomBattle_1063");
 				return;
 			}
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "使用角色技能", new ReadOnlySpan<(string, object)>(("技能", (object)SkillData.SkillId)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "使用角色技能", new ReadOnlySpan<(string, object)>(("技能", (object)SkillData.SkillId)));
 			UniTaskExtensions.Forget(OnHandleRoleSkillClick());
 		}
 	}

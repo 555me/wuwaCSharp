@@ -171,7 +171,7 @@ public class HonamiStoryBackpackData : IHonamiStoryBackpackData
 		}
 		if (needLog)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, $"ItemDataMap not found instanceId: {instanceId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, $"ItemDataMap not found instanceId: {instanceId}", default(ReadOnlySpan<(string, object)>));
 		}
 		return null;
 	}

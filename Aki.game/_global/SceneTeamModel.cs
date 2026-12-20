@@ -18,6 +18,8 @@ public class SceneTeamModel : ModelBase
 
 	private readonly List<SceneTeamItem> TeamItems = new List<SceneTeamItem>();
 
+	private int TeamLength = -1;
+
 	private readonly HashSet<int> PlayerIdSet = new HashSet<int>();
 
 	private readonly HashSet<long> PreloadEntitySet = new HashSet<long>();
@@ -68,7 +70,17 @@ public class SceneTeamModel : ModelBase
 
 	public TimerHandle? SeamlessWaitUpdateTeamTimer;
 
+	public readonly HashSet<long> ForceGoDownByOnlineCreatureDataIds = new HashSet<long>();
+
+	public readonly HashSet<int> OutOfRangeDisabledEntityIds = new HashSet<int>();
+
+	public readonly List<int> OutOfRangeReleaseBuffer = new List<int>();
+
 	private static SceneTeamModel? _Instance;
+
+	public double AiRoleRangeDisableDistSquared { get; private set; }
+
+	public double AiRoleRangeEnableDistSquared { get; private set; }
 
 	public bool ChangingRole
 	{
@@ -106,6 +118,7 @@ public class SceneTeamModel : ModelBase
 		ResetChangeRoleCooldown();
 		OnChangeRoleStat = Stat.Create("SceneTeamModel.OnChangeRoleStat", "", "STATGROUP_KuroBattle");
 		MarkTeamNotReady();
+		InitAiRoleRangeDistSquared();
 		EventSystem.Instance.Add(EEventName.OnGlobalFootstepMaterialChange, (Delegate)new Action<UPhysicalMaterial>(OnPhysicalMaterialChange));
 		return true;
 	}
@@ -113,6 +126,7 @@ public class SceneTeamModel : ModelBase
 	protected override bool OnClear()
 	{
 		EventSystem.Instance.Remove(EEventName.OnGlobalFootstepMaterialChange, (Delegate)new Action<UPhysicalMaterial>(OnPhysicalMaterialChange));
+		ClearAiRoleRangeData();
 		return true;
 	}
 
@@ -149,6 +163,7 @@ public class SceneTeamModel : ModelBase
 			teamItem.Reset();
 		}
 		TeamItems.Clear();
+		TeamLength = -1;
 		PlayerIdSet.Clear();
 		PreloadEntitySet.Clear();
 		PanelQteHandleId = 0;
@@ -370,6 +385,7 @@ public class SceneTeamModel : ModelBase
 		MarkTeamNotReady();
 		RefreshLastTransform();
 		TeamItems.Clear();
+		TeamLength = -1;
 		PlayerIdSet.Clear();
 		if (SeamlessWaitUpdateTeamTimer != null)
 		{
@@ -423,7 +439,7 @@ public class SceneTeamModel : ModelBase
 				}
 			}
 		}
-		if (GetTeamItems(onlyMyRole: true).Count <= 0)
+		if (GetTeamNormalRoleItems(onlyMyRole: true).Count <= 0)
 		{
 			Log.Instance.Warn((ELogModule)43, (ELogAuthor)49, "刷新出战编队，当前玩家无角色实体", default(ReadOnlySpan<(string, object)>));
 			return;
@@ -454,76 +470,92 @@ public class SceneTeamModel : ModelBase
 					allowRefreshTransform = false;
 				}
 			}
-			if (goBattleItem != null && goBattleItem.CanControl())
+			if (goBattleItem != null && goBattleItem.CanControl() && entityHandle != null)
 			{
-				if (entityHandle != null && entityHandle.Id == entityHandle2?.Id)
+				WorldEntity? entity = entityHandle.Entity;
+				if (((entity == null) ? ((bool?)null) : ((Entity)entity).GetComponent<CreatureDataComponent>()?.GetRemoveState()) == false)
 				{
-					CurrentItem = goBattleItem;
-				}
-				else
-				{
-					if (goBattleItem.GetGroupType() > ETeamGroupType.Default)
+					if (entityHandle != null && entityHandle.Id == entityHandle2?.Id)
 					{
-						SceneTeamController.Instance.SendSwitchRole(goBattleItem);
+						CurrentItem = goBattleItem;
 					}
-					ChangeRoleParams changeRoleParams = new ChangeRoleParams
+					else
 					{
-						UseGoBattleSkill = useGoBattleSkill,
-						AllowRefreshTransform = allowRefreshTransform
-					};
-					ChangeRole(goBattleItem.GetCreatureDataId(), changeRoleParams);
-				}
-				TeamGoBattleFinish();
-			}
-			else
-			{
-				Log.Instance.Warn((ELogModule)43, (ELogAuthor)49, "刷新出战编队，当前角色不可上阵", default(ReadOnlySpan<(string, object)>));
-				foreach (SceneTeamItem teamItem in TeamItems)
-				{
-					if (teamItem.IsMyRole() && teamItem.CanControl())
-					{
-						if (goBattleItem != null && goBattleItem.IsDead())
+						if (goBattleItem.GetGroupType() > ETeamGroupType.Default)
 						{
-							WorldEntity worldEntity2 = goBattleItem.EntityHandle?.Entity;
-							if (worldEntity2 != null)
-							{
-								((Entity)worldEntity2).DisableByKey((EEntityDisableKey)1, true);
-								((Entity)worldEntity2).GetComponent<RoleTeamComponent>()?.SetTeamTag(ETeamState.UnderStage);
-							}
+							SceneTeamController.Instance.SendSwitchRole(goBattleItem);
 						}
-						RequestChangeRoleParams requestChangeRoleParams = new RequestChangeRoleParams
+						ChangeRoleParams changeRoleParams = new ChangeRoleParams
 						{
-							FilterSameRole = false
+							UseGoBattleSkill = useGoBattleSkill,
+							AllowRefreshTransform = allowRefreshTransform
 						};
-						SceneTeamController.Instance.RequestChangeRole(teamItem.GetCreatureDataId(), requestChangeRoleParams);
+						ChangeRole(goBattleItem.GetCreatureDataId(), changeRoleParams);
+					}
+					TeamGoBattleFinish();
+					return;
+				}
+			}
+			Log.Instance.Warn((ELogModule)43, (ELogAuthor)49, "刷新出战编队，当前角色不可上阵", default(ReadOnlySpan<(string, object)>));
+			foreach (SceneTeamItem teamItem in TeamItems)
+			{
+				if (teamItem.IsMyRole() && teamItem.CanControl())
+				{
+					EntityHandle? entityHandle3 = teamItem.EntityHandle;
+					if (entityHandle3 != null)
+					{
+						WorldEntity? entity2 = entityHandle3.Entity;
+						if (((entity2 == null) ? ((bool?)null) : ((Entity)entity2).GetComponent<CreatureDataComponent>()?.GetRemoveState()) == false)
+						{
+							if (goBattleItem != null && goBattleItem.IsDead())
+							{
+								WorldEntity worldEntity2 = goBattleItem.EntityHandle?.Entity;
+								if (worldEntity2 != null)
+								{
+									((Entity)worldEntity2).DisableByKey((EEntityDisableKey)1, true);
+									((Entity)worldEntity2).GetComponent<RoleTeamComponent>()?.SetTeamTag(ETeamState.UnderStage);
+								}
+							}
+							RequestChangeRoleParams requestChangeRoleParams = new RequestChangeRoleParams
+							{
+								FilterSameRole = false
+							};
+							SceneTeamController.Instance.RequestChangeRole(teamItem.GetCreatureDataId(), requestChangeRoleParams);
+							TeamGoBattleFinish();
+							return;
+						}
+					}
+				}
+			}
+			Log.Instance.Warn((ELogModule)43, (ELogAuthor)49, "刷新出战编队，未找到存活角色", default(ReadOnlySpan<(string, object)>));
+			if (goBattleItem != null)
+			{
+				EntityHandle? entityHandle4 = goBattleItem.EntityHandle;
+				if (entityHandle4 != null)
+				{
+					WorldEntity? entity3 = entityHandle4.Entity;
+					if (((entity3 == null) ? ((bool?)null) : ((Entity)entity3).GetComponent<CreatureDataComponent>()?.GetRemoveState()) == false)
+					{
+						ChangeRoleParams changeRoleParams2 = new ChangeRoleParams
+						{
+							ForceChangeRole = true,
+							AllowRefreshTransform = true
+						};
+						ChangeRole(goBattleItem.GetCreatureDataId(), changeRoleParams2);
+						WorldEntity? worldEntity3 = goBattleItem.EntityHandle?.Entity;
+						if (worldEntity3 != null)
+						{
+							((Entity)worldEntity3).DisableByKey((EEntityDisableKey)1, true);
+						}
 						TeamGoBattleFinish();
 						return;
 					}
 				}
-				Log.Instance.Warn((ELogModule)43, (ELogAuthor)49, "刷新出战编队，未找到存活角色", default(ReadOnlySpan<(string, object)>));
-				if (goBattleItem == null)
-				{
-					Log instance = Log.Instance;
-					(string, object) reference = ("CurrentRole", (!TeamPlayerMap.ContainsKey(selfPlayerId)) ? null : TeamPlayerMap[selfPlayerId]?.GetCurrentGroup()?.GetCurrentRole());
-					instance.Warn((ELogModule)43, (ELogAuthor)49, "刷新出战编队，数据错误，当前玩家找不到可上阵角色", new ReadOnlySpan<(string, object)>(in reference));
-					TeamGoBattleFinish();
-				}
-				else
-				{
-					ChangeRoleParams changeRoleParams2 = new ChangeRoleParams
-					{
-						ForceChangeRole = true,
-						AllowRefreshTransform = true
-					};
-					ChangeRole(goBattleItem.GetCreatureDataId(), changeRoleParams2);
-					WorldEntity? worldEntity3 = goBattleItem.EntityHandle?.Entity;
-					if (worldEntity3 != null)
-					{
-						((Entity)worldEntity3).DisableByKey((EEntityDisableKey)1, true);
-					}
-					TeamGoBattleFinish();
-				}
 			}
+			Log instance = Log.Instance;
+			(string, object) reference = ("CurrentRole", (!TeamPlayerMap.ContainsKey(selfPlayerId)) ? null : TeamPlayerMap[selfPlayerId]?.GetCurrentGroup()?.GetCurrentRole());
+			instance.Warn((ELogModule)43, (ELogAuthor)49, "刷新出战编队，数据错误，当前玩家找不到可上阵角色", new ReadOnlySpan<(string, object)>(in reference));
+			TeamGoBattleFinish();
 		}, -1);
 	}
 
@@ -579,9 +611,9 @@ public class SceneTeamModel : ModelBase
 		{
 			int[] array = LastRoleIdList ?? new int[0];
 			List<int> list = new List<int>();
-			foreach (SceneTeamItem teamItem in GetTeamItems())
+			foreach (SceneTeamItem teamNormalRoleItem in GetTeamNormalRoleItems())
 			{
-				list.Add(teamItem.GetConfigId);
+				list.Add(teamNormalRoleItem.GetConfigId);
 			}
 			for (int i = 0; i < 4; i++)
 			{
@@ -728,11 +760,6 @@ public class SceneTeamModel : ModelBase
 		return false;
 	}
 
-	public int GetTeamLength()
-	{
-		return TeamItems.Count;
-	}
-
 	public int GetTeamPlayerSize()
 	{
 		return PlayerIdSet.Count;
@@ -760,6 +787,14 @@ public class SceneTeamModel : ModelBase
 		{
 			return false;
 		}
+		if (options.IncludeMecha == false && item.IsMecha())
+		{
+			return false;
+		}
+		if (options.OwnerPlayerId.HasValue && options.OwnerPlayerId != item.GetPlayerId())
+		{
+			return false;
+		}
 		return options.ParamType switch
 		{
 			ETeamParamType.ConfigId => item.GetConfigId == param, 
@@ -768,69 +803,6 @@ public class SceneTeamModel : ModelBase
 			ETeamParamType.CreatureDataId => item.GetCreatureDataId() == param, 
 			_ => false, 
 		};
-	}
-
-	public List<SceneTeamItem> GetTeamItems(bool onlyMyRole = false)
-	{
-		List<SceneTeamItem> list = new List<SceneTeamItem>();
-		foreach (SceneTeamItem teamItem in TeamItems)
-		{
-			if (!onlyMyRole || teamItem.IsMyRole())
-			{
-				list.Add(teamItem);
-			}
-		}
-		return list;
-	}
-
-	public List<SceneTeamItem> GetTeamItemsByPlayer(int playerId)
-	{
-		List<SceneTeamItem> list = new List<SceneTeamItem>();
-		foreach (SceneTeamItem teamItem in TeamItems)
-		{
-			if (teamItem.GetPlayerId() == playerId)
-			{
-				list.Add(teamItem);
-			}
-		}
-		return list;
-	}
-
-	public List<int> GetTeamRoleConfigIdList(bool onlyMyRole = false, bool getBaseRoleId = false)
-	{
-		List<int> list = new List<int>();
-		foreach (SceneTeamItem teamItem in TeamItems)
-		{
-			if (!onlyMyRole || teamItem.IsMyRole())
-			{
-				if (!getBaseRoleId)
-				{
-					list.Add(teamItem.GetConfigId);
-				}
-				else
-				{
-					list.Add(RoleConfig.Instance.GetBaseRoleId(teamItem.GetConfigId));
-				}
-			}
-		}
-		return list;
-	}
-
-	public List<EntityHandle> GetTeamEntities(bool onlyMyRole = false)
-	{
-		List<EntityHandle> list = new List<EntityHandle>();
-		foreach (SceneTeamItem teamItem in TeamItems)
-		{
-			if (!onlyMyRole || teamItem.IsMyRole())
-			{
-				EntityHandle entityHandle = teamItem.EntityHandle;
-				if (entityHandle != null)
-				{
-					list.Add(entityHandle);
-				}
-			}
-		}
-		return list;
 	}
 
 	public List<EntityHandle> GetAllGroupEntities(int playerId)
@@ -856,22 +828,27 @@ public class SceneTeamModel : ModelBase
 		return list;
 	}
 
-	public List<SceneTeamItem> GetTeamItemsInRange(Vector location, float distance)
+	public EntityHandle? GetTrialRoleByGroupId(int groupId)
 	{
-		List<SceneTeamItem> list = new List<SceneTeamItem>();
-		float num = distance * distance;
-		foreach (SceneTeamItem teamItem in TeamItems)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		if (groupId == 0)
 		{
-			if (teamItem.EntityHandle?.Entity != null)
+			return null;
+		}
+		foreach (SceneTeamItem teamNormalRoleItem in GetTeamNormalRoleItems(onlyMyRole: true))
+		{
+			Nullable trialRoleConfig = RoleConfig.Instance.GetTrialRoleConfig(teamNormalRoleItem.GetConfigId);
+			if (trialRoleConfig.HasValue)
 			{
-				Vector val = CreatureModel.Instance.GetScenePlayerData(teamItem.GetPlayerId())?.GetLocation();
-				if (val != null && Vector.DistSquared(location, val) <= (double)num)
+				TrialRoleInfo valueOrDefault = trialRoleConfig.GetValueOrDefault();
+				if (valueOrDefault.GroupId == groupId)
 				{
-					list.Add(teamItem);
+					return teamNormalRoleItem.EntityHandle;
 				}
 			}
 		}
-		return list;
+		return null;
 	}
 
 	public SceneTeamPlayer? GetTeamPlayerData(int playerId)
@@ -907,7 +884,8 @@ public class SceneTeamModel : ModelBase
 		Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "开始切换角色", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
 		SceneTeamItem teamItem = GetTeamItem(creatureDataId, new GetTeamItemOptions
 		{
-			ParamType = ETeamParamType.CreatureDataId
+			ParamType = ETeamParamType.CreatureDataId,
+			IncludeMecha = true
 		});
 		if (teamItem == null || !teamItem.IsMyRole())
 		{
@@ -928,10 +906,11 @@ public class SceneTeamModel : ModelBase
 			return;
 		}
 		WorldEntity? entity = entityHandle2.Entity;
-		CreatureDataComponent obj = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
-		if (obj == null || obj.GetRemoveState())
+		CreatureDataComponent creatureDataComponent = ((entity != null) ? ((Entity)entity).GetComponent<CreatureDataComponent>() : null);
+		if (creatureDataComponent == null || creatureDataComponent.GetRemoveState())
 		{
 			Log.Instance.Warn((ELogModule)43, (ELogAuthor)114, "角色实体删除中", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			return;
 		}
 		int? id = PlayerInfoModel.Instance.GetId();
 		if (TeamPlayerMap.ContainsKey(id.Value))
@@ -940,28 +919,72 @@ public class SceneTeamModel : ModelBase
 		}
 		CurrentItem = teamItem;
 		EventSystem.Instance.Emit(EEventName.OnBeforeChangeRole, entityHandle2, entityHandle);
+		WorldEntity? entity2 = entityHandle2.Entity;
+		RoleTagComponent roleTagComponent = ((entity2 != null) ? ((Entity)entity2).GetComponent<RoleTagComponent>() : null);
+		WorldEntity? entity3 = entityHandle2.Entity;
+		bool flag = (entity3 == null || !((Entity)entity3).Active) && (roleTagComponent == null || !roleTagComponent.HasAnyTag((IEnumerable<int>)new int[2]
+		{
+			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"],
+			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]
+		}));
+		if (creatureDataComponent != null && creatureDataComponent.IsMecha())
+		{
+			flag = flag || ShouldRefreshMechaPosition(entityHandle, entityHandle2);
+		}
 		bool valueOrDefault2 = @params?.UseGoBattleSkill == true;
 		double valueOrDefault3 = (@params?.CoolDown).GetValueOrDefault();
 		bool valueOrDefault4 = @params?.GoDownWaitSkillEnd == true;
-		bool? flag = @params?.AllowRefreshTransform;
-		bool? flag2;
-		if (!flag.HasValue)
-		{
-			WorldEntity? entity2 = entityHandle2.Entity;
-			flag2 = ((entity2 != null) ? new bool?(!((Entity)entity2).Active) : ((bool?)null));
-		}
-		else
-		{
-			flag2 = flag;
-		}
-		bool? flag3 = flag2;
+		bool allowRefreshTransform = @params?.AllowRefreshTransform ?? flag;
 		bool forceInheritTransform = @params?.ForceInheritTransform ?? true;
-		RoleTeamComponent.OnChangeRole(entityHandle, entityHandle2, valueOrDefault2, valueOrDefault3, valueOrDefault4, flag3 == true, forceInheritTransform);
+		bool valueOrDefault5 = @params?.AiPossessWhenGoDown == true;
+		RoleTeamComponent.OnChangeRole(entityHandle, entityHandle2, valueOrDefault2, valueOrDefault3, valueOrDefault4, allowRefreshTransform, forceInheritTransform, valueOrDefault5);
+		SwitchMechaDriver(entityHandle2, entityHandle, (@params?.MechaDriverPoly).GetValueOrDefault());
 		if (entityHandle != null)
 		{
 			EventSystem.Instance.Emit(EEventName.OnRoleGoDown, entityHandle.Id);
 		}
 		EventSystem.Instance.Emit(EEventName.OnChangeRole, entityHandle2, entityHandle);
+	}
+
+	private bool ShouldRefreshMechaPosition(EntityHandle? lastEntity, EntityHandle? newEntity)
+	{
+		if (lastEntity == null || !lastEntity.Valid || newEntity == null || !newEntity.Valid)
+		{
+			return true;
+		}
+		CharacterActorComponent component = ((Entity)lastEntity.Entity).GetComponent<CharacterActorComponent>();
+		CharacterActorComponent component2 = ((Entity)newEntity.Entity).GetComponent<CharacterActorComponent>();
+		double num = MathUtils.Instance.VectorDistanceSquared((IVector)(object)component.ActorLocationProxy, (IVector)(object)component2.ActorLocationProxy);
+		float num2 = ConfigCommonParamById.GetFloatConfig("MechaRefreshPosDistance") ?? 2500f;
+		if (num > (double)(num2 * num2))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	public void SwitchMechaDriver(EntityHandle goBattle, EntityHandle? goDown, EMechaDriverUpdatePoly method)
+	{
+		switch (method)
+		{
+		case EMechaDriverUpdatePoly.UseGoBattle:
+			CharacterUtils.SetMechaDriver(goBattle.CreatureDataId);
+			break;
+		case EMechaDriverUpdatePoly.UseGoDown:
+			if (goDown != null)
+			{
+				CharacterUtils.SetMechaDriver(goDown.CreatureDataId);
+			}
+			break;
+		case EMechaDriverUpdatePoly.Restore:
+			CharacterUtils.RestoreMechaDriver();
+			break;
+		case EMechaDriverUpdatePoly.Clear:
+			CharacterUtils.ClearMechaDriver();
+			break;
+		case EMechaDriverUpdatePoly.Keep:
+			break;
+		}
 	}
 
 	public void OtherPlayerChangeRole(int playerId, long newCreatureDataId)
@@ -970,6 +993,36 @@ public class SceneTeamModel : ModelBase
 		{
 			TeamPlayerMap[playerId].GetCurrentGroup()?.SetCurrentRole(newCreatureDataId);
 		}
+	}
+
+	public bool SetGroupCurrentRole(int playerId, ETeamGroupType groupType, int roleId)
+	{
+		SceneTeamPlayer sceneTeamPlayer = (TeamPlayerMap.ContainsKey(playerId) ? TeamPlayerMap[playerId] : null);
+		SceneTeamGroup sceneTeamGroup = sceneTeamPlayer?.GetGroup(groupType);
+		if (sceneTeamPlayer == null || sceneTeamGroup == null)
+		{
+			return false;
+		}
+		SceneTeamRole currentRole = sceneTeamGroup.GetCurrentRole();
+		if (!sceneTeamGroup.SetCurrentRoleByRoleId(roleId))
+		{
+			return false;
+		}
+		if (currentRole != sceneTeamGroup.GetCurrentRole())
+		{
+			sceneTeamPlayer.RefreshEntityEnable();
+		}
+		return true;
+	}
+
+	public bool IsCurrentGroup(int playerId, ETeamGroupType groupType)
+	{
+		SceneTeamPlayer obj = (TeamPlayerMap.ContainsKey(playerId) ? TeamPlayerMap[playerId] : null);
+		if (obj == null)
+		{
+			return false;
+		}
+		return obj.GetCurrentGroupType() == groupType;
 	}
 
 	public void RefreshLastTransform()
@@ -1072,7 +1125,8 @@ public class SceneTeamModel : ModelBase
 		Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "开始执行队伍角色死亡逻辑", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 		SceneTeamItem teamItem = GetTeamItem(entityId, new GetTeamItemOptions
 		{
-			ParamType = ETeamParamType.EntityId
+			ParamType = ETeamParamType.EntityId,
+			IncludeMecha = true
 		});
 		WorldEntity worldEntity = teamItem?.EntityHandle?.Entity;
 		if (worldEntity == null)
@@ -1104,6 +1158,13 @@ public class SceneTeamModel : ModelBase
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "非逻辑主控死亡不进行切人", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
+		RoleTeamComponent component2 = ((Entity)worldEntity).GetComponent<RoleTeamComponent>();
+		if (component2 != null && component2.GetTeamState() == ETeamState.OnStageWithAi)
+		{
+			((Entity)worldEntity).GetComponent<CharacterAiComponent>()?.SetAiEnableByPlayerControl(enable: false);
+			component2?.OnGoDownAction();
+			return;
+		}
 		SceneTeamItem getCurrentTeamItem = GetCurrentTeamItem;
 		if (getCurrentTeamItem == null)
 		{
@@ -1115,32 +1176,45 @@ public class SceneTeamModel : ModelBase
 			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "当前角色未死亡", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		foreach (SceneTeamItem teamItem2 in GetTeamItems(onlyMyRole: true))
+		long? num = FindDeadReplaceRole(teamItem);
+		if (num.HasValue && num.Value != 0L)
 		{
-			if (teamItem2.CanControl())
+			Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "前台角色死亡进行切人", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)num)));
+			RequestChangeRoleParams requestChangeRoleParams = new RequestChangeRoleParams
 			{
-				long creatureDataId = teamItem2.GetCreatureDataId();
-				Log.Instance.Info((ELogModule)43, (ELogAuthor)49, "前台角色死亡进行切人", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
-				RequestChangeRoleParams requestChangeRoleParams = new RequestChangeRoleParams
-				{
-					GoBattleInvincible = true
-				};
-				SceneTeamController.Instance.RequestChangeRole(creatureDataId, requestChangeRoleParams);
-				break;
-			}
+				GoBattleInvincible = true
+			};
+			SceneTeamController.Instance.RequestChangeRole(num.Value, requestChangeRoleParams);
 		}
 	}
 
-	public bool IsAllDid()
+	protected long? FindDeadReplaceRole(SceneTeamItem deadItem)
 	{
-		foreach (SceneTeamItem teamItem in TeamItems)
+		if (deadItem.IsMecha())
 		{
-			if (!teamItem.IsDead())
+			long mechaDriver = CharacterUtils.GetMechaDriver();
+			SceneTeamItem teamItem = GetTeamItem(mechaDriver, new GetTeamItemOptions
 			{
-				return false;
+				ParamType = ETeamParamType.CreatureDataId
+			});
+			if (teamItem != null && teamItem.CanControl())
+			{
+				return mechaDriver;
 			}
 		}
-		return true;
+		return FindFirstItemCanGoBattle();
+	}
+
+	public long? FindFirstItemCanGoBattle()
+	{
+		foreach (SceneTeamItem teamNormalRoleItem in GetTeamNormalRoleItems(onlyMyRole: true))
+		{
+			if (teamNormalRoleItem.CanControl())
+			{
+				return teamNormalRoleItem.GetCreatureDataId();
+			}
+		}
+		return null;
 	}
 
 	public ETeamLivingState GetCurrentGroupLivingState(int playerId)
@@ -1240,6 +1314,232 @@ public class SceneTeamModel : ModelBase
 				}
 			});
 		}
+	}
+
+	private void InitAiRoleRangeDistSquared()
+	{
+		float num = ConfigCommonParamById.GetFloatConfig("AiRoleOutOfRangeDisableDistance") ?? 35f;
+		float num2 = Math.Min(ConfigCommonParamById.GetFloatConfig("AiRoleOutOfRangeEnableDistance") ?? 30f, num);
+		double num3 = num * 100f;
+		double num4 = num2 * 100f;
+		AiRoleRangeDisableDistSquared = num3 * num3;
+		AiRoleRangeEnableDistSquared = num4 * num4;
+	}
+
+	private void ClearAiRoleRangeData()
+	{
+		ForceGoDownByOnlineCreatureDataIds.Clear();
+		OutOfRangeDisabledEntityIds.Clear();
+		OutOfRangeReleaseBuffer.Clear();
+	}
+
+	public int GetTeamNormalRoleLength()
+	{
+		if (TeamLength >= 0)
+		{
+			return TeamLength;
+		}
+		int num = 0;
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (teamItem.IsNormalRole())
+			{
+				num++;
+			}
+		}
+		TeamLength = num;
+		return TeamLength;
+	}
+
+	public List<SceneTeamItem> GetTeamNormalRoleItems(bool onlyMyRole = false)
+	{
+		List<SceneTeamItem> list = new List<SceneTeamItem>();
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if ((!onlyMyRole || teamItem.IsMyRole()) && teamItem.IsNormalRole())
+			{
+				list.Add(teamItem);
+			}
+		}
+		return list;
+	}
+
+	public List<SceneTeamItem> GetTeamNormalRoleItemsByPlayer(int playerId)
+	{
+		List<SceneTeamItem> list = new List<SceneTeamItem>();
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (teamItem.IsNormalRole() && teamItem.GetPlayerId() == playerId)
+			{
+				list.Add(teamItem);
+			}
+		}
+		return list;
+	}
+
+	public List<int> GetTeamNormalRoleConfigIdList(bool onlyMyRole = false, bool getBaseRoleId = false)
+	{
+		List<int> list = new List<int>();
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if ((!onlyMyRole || teamItem.IsMyRole()) && teamItem.IsNormalRole())
+			{
+				if (!getBaseRoleId)
+				{
+					list.Add(teamItem.GetConfigId);
+				}
+				else
+				{
+					list.Add(RoleConfig.Instance.GetBaseRoleId(teamItem.GetConfigId));
+				}
+			}
+		}
+		return list;
+	}
+
+	public List<EntityHandle> GetTeamNormalRoleEntities(bool onlyMyRole = false)
+	{
+		List<EntityHandle> list = new List<EntityHandle>();
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if ((!onlyMyRole || teamItem.IsMyRole()) && teamItem.IsNormalRole())
+			{
+				EntityHandle entityHandle = teamItem.EntityHandle;
+				if (entityHandle != null)
+				{
+					list.Add(entityHandle);
+				}
+			}
+		}
+		return list;
+	}
+
+	public bool IsAllNormalRoleDid()
+	{
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (teamItem.IsNormalRole() && !teamItem.IsDead())
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public List<SceneTeamItem> GetTeamNormalRoleItemsInRange(Vector location, float distance)
+	{
+		List<SceneTeamItem> list = new List<SceneTeamItem>();
+		float num = distance * distance;
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (teamItem.EntityHandle?.Entity != null && teamItem.IsNormalRole())
+			{
+				Vector val = CreatureModel.Instance.GetScenePlayerData(teamItem.GetPlayerId())?.GetLocation();
+				if (val != null && Vector.DistSquared(location, val) <= (double)num)
+				{
+					list.Add(teamItem);
+				}
+			}
+		}
+		return list;
+	}
+
+	public int GetTeamLength()
+	{
+		return TeamItems.Count;
+	}
+
+	public List<SceneTeamItem> GetTeamItems(bool onlyMyRole = false)
+	{
+		List<SceneTeamItem> list = new List<SceneTeamItem>();
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (!onlyMyRole || teamItem.IsMyRole())
+			{
+				list.Add(teamItem);
+			}
+		}
+		return list;
+	}
+
+	public List<SceneTeamItem> GetTeamItemsByPlayer(int playerId)
+	{
+		List<SceneTeamItem> list = new List<SceneTeamItem>();
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (teamItem.GetPlayerId() == playerId)
+			{
+				list.Add(teamItem);
+			}
+		}
+		return list;
+	}
+
+	public List<int> GetTeamRoleConfigIdList(bool onlyMyRole = false, bool getBaseRoleId = false)
+	{
+		List<int> list = new List<int>();
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (!onlyMyRole || teamItem.IsMyRole())
+			{
+				if (!getBaseRoleId)
+				{
+					list.Add(teamItem.GetConfigId);
+				}
+				else
+				{
+					list.Add(RoleConfig.Instance.GetBaseRoleId(teamItem.GetConfigId));
+				}
+			}
+		}
+		return list;
+	}
+
+	public List<EntityHandle> GetTeamEntities(bool onlyMyRole = false)
+	{
+		List<EntityHandle> list = new List<EntityHandle>();
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (!onlyMyRole || teamItem.IsMyRole())
+			{
+				EntityHandle entityHandle = teamItem.EntityHandle;
+				if (entityHandle != null)
+				{
+					list.Add(entityHandle);
+				}
+			}
+		}
+		return list;
+	}
+
+	public List<SceneTeamItem> GetTeamItemsInRange(Vector location, float distance)
+	{
+		List<SceneTeamItem> list = new List<SceneTeamItem>();
+		float num = distance * distance;
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (teamItem.EntityHandle?.Entity != null)
+			{
+				Vector val = CreatureModel.Instance.GetScenePlayerData(teamItem.GetPlayerId())?.GetLocation();
+				if (val != null && Vector.DistSquared(location, val) <= (double)num)
+				{
+					list.Add(teamItem);
+				}
+			}
+		}
+		return list;
+	}
+
+	public bool IsAllDid()
+	{
+		foreach (SceneTeamItem teamItem in TeamItems)
+		{
+			if (!teamItem.IsDead())
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public static SceneTeamModel GetOrCreateInstance()

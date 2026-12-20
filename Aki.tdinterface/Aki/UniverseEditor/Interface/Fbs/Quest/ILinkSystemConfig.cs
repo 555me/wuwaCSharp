@@ -34,11 +34,6 @@ public struct ILinkSystemConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILinkSystemConfig GetRootAsILinkSystemConfig(ByteBuffer _bb)
 	{
 		return GetRootAsILinkSystemConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct ILinkSystemConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILinkSystemConfig> CreateILinkSystemConfig(FlatBufferBuilder builder, EEnableSystemType Type = EEnableSystemType.GradingSystem, int LinkDataId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLinkDataId(builder, LinkDataId);
-		AddType(builder, Type);
-		return EndILinkSystemConfig(builder);
-	}
-
-	public static void StartILinkSystemConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEnableSystemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLinkDataId(FlatBufferBuilder builder, int linkDataId)
-	{
-		builder.AddInt(1, linkDataId, 0);
-	}
-
-	public static Offset<ILinkSystemConfig> EndILinkSystemConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILinkSystemConfig>(builder.EndTable());
-	}
-
-	public ILinkSystemConfigT UnPack()
-	{
-		ILinkSystemConfigT linkSystemConfigT = new ILinkSystemConfigT();
-		UnPackTo(linkSystemConfigT);
-		return linkSystemConfigT;
-	}
-
-	public void UnPackTo(ILinkSystemConfigT _o)
-	{
-		_o.Type = Type;
-		_o.LinkDataId = LinkDataId;
-	}
-
-	public static Offset<ILinkSystemConfig> Pack(FlatBufferBuilder builder, ILinkSystemConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILinkSystemConfig(builder, _o.Type, _o.LinkDataId);
 	}
 }

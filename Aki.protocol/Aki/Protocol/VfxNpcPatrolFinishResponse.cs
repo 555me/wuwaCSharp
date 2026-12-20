@@ -11,7 +11,7 @@ public sealed class VfxNpcPatrolFinishResponse : IMessage<VfxNpcPatrolFinishResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 6;
+	public const int CodeFieldNumber = 10;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class VfxNpcPatrolFinishResponse : IMessage<VfxNpcPatrolFinishResp
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class VfxNpcPatrolFinishResponse : IMessage<VfxNpcPatrolFinishResp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

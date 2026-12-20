@@ -11,15 +11,15 @@ public sealed class SolarSchoolLoadRequest : IMessage<SolarSchoolLoadRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
-	public const int SlotIdFieldNumber = 7;
+	public const int SlotIdFieldNumber = 1;
 
 	private int slotId_;
 
-	public const int SolarSchoolClientResVersionFieldNumber = 1;
+	public const int SolarSchoolClientResVersionFieldNumber = 8;
 
 	private int solarSchoolClientResVersion_;
 
@@ -178,20 +178,20 @@ public sealed class SolarSchoolLoadRequest : IMessage<SolarSchoolLoadRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SolarSchoolClientResVersion != 0)
+		if (SlotId != 0)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt32(SolarSchoolClientResVersion);
+			output.WriteInt32(SlotId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
-		if (SlotId != 0)
+		if (SolarSchoolClientResVersion != 0)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(SlotId);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(SolarSchoolClientResVersion);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class SolarSchoolLoadRequest : IMessage<SolarSchoolLoadRequest>, I
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				SolarSchoolClientResVersion = input.ReadInt32();
+				SlotId = input.ReadInt32();
 				break;
-			case 40u:
+			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 56u:
-				SlotId = input.ReadInt32();
+			case 64u:
+				SolarSchoolClientResVersion = input.ReadInt32();
 				break;
 			}
 		}

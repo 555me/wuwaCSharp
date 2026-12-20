@@ -21,11 +21,6 @@ public struct IRecallConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRecallConfig GetRootAsIRecallConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIRecallConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IRecallConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRecallConfig> CreateIRecallConfig(FlatBufferBuilder builder, int RecallId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddRecallId(builder, RecallId);
-		return EndIRecallConfig(builder);
-	}
-
-	public static void StartIRecallConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddRecallId(FlatBufferBuilder builder, int recallId)
-	{
-		builder.AddInt(0, recallId, 0);
-	}
-
-	public static Offset<IRecallConfig> EndIRecallConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRecallConfig>(builder.EndTable());
-	}
-
-	public IRecallConfigT UnPack()
-	{
-		IRecallConfigT recallConfigT = new IRecallConfigT();
-		UnPackTo(recallConfigT);
-		return recallConfigT;
-	}
-
-	public void UnPackTo(IRecallConfigT _o)
-	{
-		_o.RecallId = RecallId;
-	}
-
-	public static Offset<IRecallConfig> Pack(FlatBufferBuilder builder, IRecallConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRecallConfig(builder, _o.RecallId);
 	}
 }

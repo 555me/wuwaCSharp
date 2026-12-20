@@ -13,13 +13,13 @@ public sealed class RegressRepeatedTaskRequest : IMessage<RegressRepeatedTaskReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 8;
+	public const int TaskIdFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> taskId_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class RegressRepeatedTaskRequest : IMessage<RegressRepeatedTaskReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		taskId_.WriteTo(ref output, _repeated_taskId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
-		taskId_.WriteTo(ref output, _repeated_taskId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class RegressRepeatedTaskRequest : IMessage<RegressRepeatedTaskReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 64u:
-			case 66u:
+			case 24u:
+			case 26u:
 				taskId_.AddEntriesFrom(ref input, _repeated_taskId_codec);
+				break;
+			case 32u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

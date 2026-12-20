@@ -4,5 +4,6 @@ public enum ELevelPlayInfoMappingType : byte
 {
 	PunishReport,
 	SoaringChallenge,
-	NightmareSpawnPoint
+	NightmareSpawnPoint,
+	RedNameMonster
 }

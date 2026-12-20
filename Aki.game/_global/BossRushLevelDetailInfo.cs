@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Game.Module.Activity.ActivityContent.BossRush;
@@ -195,7 +194,7 @@ public class BossRushLevelDetailInfo
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		InstanceDungeon value = GetInstanceDungeonConfig().Value;
-		return value.RecommendElement().ToArray();
+		return NoLinq.ToArray<int>((IEnumerable<int>)value.RecommendElement());
 	}
 
 	public bool GetUnLockState()

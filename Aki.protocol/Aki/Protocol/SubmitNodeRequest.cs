@@ -11,15 +11,15 @@ public sealed class SubmitNodeRequest : IMessage<SubmitNodeRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 3;
+	public const int TreeOwnerIdFieldNumber = 2;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 12;
+	public const int TreeIncIdFieldNumber = 1;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 4;
+	public const int NodeIdFieldNumber = 10;
 
 	private int nodeId_;
 
@@ -178,20 +178,20 @@ public sealed class SubmitNodeRequest : IMessage<SubmitNodeRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (TreeIncId != 0L)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt64(TreeIncId);
+		}
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TreeOwnerId);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(NodeId);
-		}
-		if (TreeIncId != 0L)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class SubmitNodeRequest : IMessage<SubmitNodeRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
+				TreeIncId = input.ReadInt64();
+				break;
+			case 16u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 32u:
+			case 80u:
 				NodeId = input.ReadInt32();
-				break;
-			case 96u:
-				TreeIncId = input.ReadInt64();
 				break;
 			}
 		}

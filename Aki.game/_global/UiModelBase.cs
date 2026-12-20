@@ -69,7 +69,7 @@ public class UiModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("uiModelName", GetType().Name);
 			buffer[1] = ("componentName", componentType.Name);
-			instance.Error((ELogModule)69, (ELogAuthor)44, "添加组件失败：组件已存在，请勿重复添加！", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)71, (ELogAuthor)44, "添加组件失败：组件已存在，请勿重复添加！", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (UiModelComponentDefine.Handlers.TryGetValue(componentType, out value))
 		{

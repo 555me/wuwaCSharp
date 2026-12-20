@@ -11,19 +11,19 @@ public sealed class InstResultNotify : IMessage<InstResultNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 14;
+	public const int IdFieldNumber = 3;
 
 	private int id_;
 
-	public const int SuccFieldNumber = 8;
+	public const int SuccFieldNumber = 15;
 
 	private bool succ_;
 
-	public const int ReasonFieldNumber = 5;
+	public const int ReasonFieldNumber = 2;
 
 	private int reason_;
 
-	public const int IsRecRewardFieldNumber = 9;
+	public const int IsRecRewardFieldNumber = 7;
 
 	private bool isRecReward_;
 
@@ -207,23 +207,23 @@ public sealed class InstResultNotify : IMessage<InstResultNotify>, IMessage, IEq
 	{
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Reason);
-		}
-		if (Succ)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteBool(Succ);
-		}
-		if (IsRecReward)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteBool(IsRecReward);
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(Id);
+		}
+		if (IsRecReward)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteBool(IsRecReward);
+		}
+		if (Succ)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(Succ);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class InstResultNotify : IMessage<InstResultNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 16u:
 				Reason = input.ReadInt32();
 				break;
-			case 64u:
-				Succ = input.ReadBool();
+			case 24u:
+				Id = input.ReadInt32();
 				break;
-			case 72u:
+			case 56u:
 				IsRecReward = input.ReadBool();
 				break;
-			case 112u:
-				Id = input.ReadInt32();
+			case 120u:
+				Succ = input.ReadBool();
 				break;
 			}
 		}

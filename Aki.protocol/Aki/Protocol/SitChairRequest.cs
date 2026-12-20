@@ -11,7 +11,7 @@ public sealed class SitChairRequest : IMessage<SitChairRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
@@ -19,11 +19,11 @@ public sealed class SitChairRequest : IMessage<SitChairRequest>, IMessage, IEqua
 
 	private bool isSitDown_;
 
-	public const int DataFieldNumber = 10;
+	public const int DataFieldNumber = 7;
 
 	private CombatCommon data_;
 
-	public const int RequestFieldNumber = 8;
+	public const int RequestFieldNumber = 15;
 
 	private AnimationStateChangedRequest request_;
 
@@ -205,25 +205,25 @@ public sealed class SitChairRequest : IMessage<SitChairRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(EntityId);
-		}
 		if (IsSitDown)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteBool(IsSitDown);
 		}
-		if (request_ != null)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)Request);
-		}
 		if (data_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)Data);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(EntityId);
+		}
+		if (request_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)Request);
 		}
 		if (_unknownFields != null)
 		{
@@ -313,25 +313,25 @@ public sealed class SitChairRequest : IMessage<SitChairRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				EntityId = input.ReadInt64();
-				break;
 			case 24u:
 				IsSitDown = input.ReadBool();
 				break;
-			case 66u:
-				if (request_ == null)
-				{
-					Request = new AnimationStateChangedRequest();
-				}
-				input.ReadMessage((IMessage)(object)Request);
-				break;
-			case 82u:
+			case 58u:
 				if (data_ == null)
 				{
 					Data = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)Data);
+				break;
+			case 96u:
+				EntityId = input.ReadInt64();
+				break;
+			case 122u:
+				if (request_ == null)
+				{
+					Request = new AnimationStateChangedRequest();
+				}
+				input.ReadMessage((IMessage)(object)Request);
 				break;
 			}
 		}

@@ -24,7 +24,7 @@ public class LoginConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("login_fail_reset_time");
 		if (intConfig == 0)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "登录失败次数重置参数错误", new ReadOnlySpan<(string, object)>(("loginFailResetTime", (object)intConfig)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)8, "登录失败次数重置参数错误", new ReadOnlySpan<(string, object)>(("loginFailResetTime", (object)intConfig)));
 		}
 		return intConfig;
 	}
@@ -35,7 +35,7 @@ public class LoginConfig : ConfigBase
 		string[] array = stringConfig?.Split(',', '|');
 		if (array == null || array.Length == 0 || array.Length % 2 != 0)
 		{
-			Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "登录失败重试参数错误, 请检查个数", new ReadOnlySpan<(string, object)>(("params", (object)stringConfig)));
+			Log.Instance.Error((ELogModule)57, (ELogAuthor)8, "登录失败重试参数错误, 请检查个数", new ReadOnlySpan<(string, object)>(("params", (object)stringConfig)));
 			return 0;
 		}
 		int result = 0;
@@ -43,7 +43,7 @@ public class LoginConfig : ConfigBase
 		{
 			if (!int.TryParse(array[i], out var result2) || result2 <= 0 || !int.TryParse(array[i + 1], out var result3) || result3 <= 0)
 			{
-				Log.Instance.Error((ELogModule)55, (ELogAuthor)8, "登录失败重试参数错误, ", new ReadOnlySpan<(string, object)>(("params", (object)stringConfig)));
+				Log.Instance.Error((ELogModule)57, (ELogAuthor)8, "登录失败重试参数错误, ", new ReadOnlySpan<(string, object)>(("params", (object)stringConfig)));
 				return 0;
 			}
 			if (loginFailCount >= result2)

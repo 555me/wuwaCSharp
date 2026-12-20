@@ -17,29 +17,29 @@ public sealed class LordGymLevelPlayResultNotify : IMessage<LordGymLevelPlayResu
 
 	private bool isSuccess_;
 
-	public const int IsNewRecordFieldNumber = 9;
+	public const int IsNewRecordFieldNumber = 12;
 
 	private bool isNewRecord_;
 
-	public const int LordGymPassRecordFieldNumber = 8;
+	public const int LordGymPassRecordFieldNumber = 2;
 
 	private LordGymPassRecord lordGymPassRecord_;
 
-	public const int FailLoadGymIdFieldNumber = 1;
+	public const int FailLoadGymIdFieldNumber = 7;
 
 	private int failLoadGymId_;
 
-	public const int ItemDatasFieldNumber = 12;
+	public const int ItemDatasFieldNumber = 10;
 
-	private static readonly FieldCodec<ItemData> _repeated_itemDatas_codec = FieldCodec.ForMessage<ItemData>(98u, ItemData.Parser);
+	private static readonly FieldCodec<ItemData> _repeated_itemDatas_codec = FieldCodec.ForMessage<ItemData>(82u, ItemData.Parser);
 
 	private readonly RepeatedField<ItemData> itemDatas_ = new RepeatedField<ItemData>();
 
-	public const int IsPkgFullFieldNumber = 11;
+	public const int IsPkgFullFieldNumber = 14;
 
 	private bool isPkgFull_;
 
-	public const int PassTimeFieldNumber = 7;
+	public const int PassTimeFieldNumber = 9;
 
 	private int passTime_;
 
@@ -277,37 +277,37 @@ public sealed class LordGymLevelPlayResultNotify : IMessage<LordGymLevelPlayResu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (FailLoadGymId != 0)
+		if (lordGymPassRecord_ != null)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(FailLoadGymId);
+			output.WriteRawTag((byte)18);
+			output.WriteMessage((IMessage)(object)LordGymPassRecord);
 		}
 		if (IsSuccess)
 		{
 			output.WriteRawTag((byte)32);
 			output.WriteBool(IsSuccess);
 		}
-		if (PassTime != 0)
+		if (FailLoadGymId != 0)
 		{
 			output.WriteRawTag((byte)56);
-			output.WriteInt32(PassTime);
+			output.WriteInt32(FailLoadGymId);
 		}
-		if (lordGymPassRecord_ != null)
-		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)LordGymPassRecord);
-		}
-		if (IsNewRecord)
+		if (PassTime != 0)
 		{
 			output.WriteRawTag((byte)72);
+			output.WriteInt32(PassTime);
+		}
+		itemDatas_.WriteTo(ref output, _repeated_itemDatas_codec);
+		if (IsNewRecord)
+		{
+			output.WriteRawTag((byte)96);
 			output.WriteBool(IsNewRecord);
 		}
 		if (IsPkgFull)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(IsPkgFull);
 		}
-		itemDatas_.WriteTo(ref output, _repeated_itemDatas_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -410,30 +410,30 @@ public sealed class LordGymLevelPlayResultNotify : IMessage<LordGymLevelPlayResu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				FailLoadGymId = input.ReadInt32();
-				break;
-			case 32u:
-				IsSuccess = input.ReadBool();
-				break;
-			case 56u:
-				PassTime = input.ReadInt32();
-				break;
-			case 66u:
+			case 18u:
 				if (lordGymPassRecord_ == null)
 				{
 					LordGymPassRecord = new LordGymPassRecord();
 				}
 				input.ReadMessage((IMessage)(object)LordGymPassRecord);
 				break;
+			case 32u:
+				IsSuccess = input.ReadBool();
+				break;
+			case 56u:
+				FailLoadGymId = input.ReadInt32();
+				break;
 			case 72u:
+				PassTime = input.ReadInt32();
+				break;
+			case 82u:
+				itemDatas_.AddEntriesFrom(ref input, _repeated_itemDatas_codec);
+				break;
+			case 96u:
 				IsNewRecord = input.ReadBool();
 				break;
-			case 88u:
+			case 112u:
 				IsPkgFull = input.ReadBool();
-				break;
-			case 98u:
-				itemDatas_.AddEntriesFrom(ref input, _repeated_itemDatas_codec);
 				break;
 			}
 		}

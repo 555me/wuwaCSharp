@@ -21,11 +21,6 @@ public struct IWaveConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWaveConfig GetRootAsIWaveConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIWaveConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IWaveConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWaveConfig> CreateIWaveConfig(FlatBufferBuilder builder, int Id = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddId(builder, Id);
-		return EndIWaveConfig(builder);
-	}
-
-	public static void StartIWaveConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(0, id, 0);
-	}
-
-	public static Offset<IWaveConfig> EndIWaveConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWaveConfig>(builder.EndTable());
-	}
-
-	public IWaveConfigT UnPack()
-	{
-		IWaveConfigT waveConfigT = new IWaveConfigT();
-		UnPackTo(waveConfigT);
-		return waveConfigT;
-	}
-
-	public void UnPackTo(IWaveConfigT _o)
-	{
-		_o.Id = Id;
-	}
-
-	public static Offset<IWaveConfig> Pack(FlatBufferBuilder builder, IWaveConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWaveConfig(builder, _o.Id);
 	}
 }

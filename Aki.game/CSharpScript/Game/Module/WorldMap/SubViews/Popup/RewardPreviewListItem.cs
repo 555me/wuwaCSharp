@@ -9,7 +9,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.WorldMap.SubViews.Popup;
 
-public class RewardPreviewListItem : UiPanelBase, IGridProxy<TLevelDropReward>
+public class RewardPreviewListItem : UiPanelBase, IGridProxy<TLevelDropReward>, IGridProxy
 {
 	public static class EComponents
 	{
@@ -26,7 +26,7 @@ public class RewardPreviewListItem : UiPanelBase, IGridProxy<TLevelDropReward>
 
 	private GenericLayout<RewardItem, TPreviewItem>? ItemsLayout;
 
-	public IScrollViewDelegate<IGridProxy<TLevelDropReward>, TLevelDropReward>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

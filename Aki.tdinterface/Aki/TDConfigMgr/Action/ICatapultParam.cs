@@ -118,11 +118,27 @@ public class ICatapultParam
 		}
 	}
 
+	public virtual bool? InheritVelocityOnRedirect
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.InheritVelocityOnRedirect;
+			}
+			return PocoInterface?.InheritVelocityOnRedirect;
+		}
+		set
+		{
+			GetOrCreatePoco().InheritVelocityOnRedirect = value;
+		}
+	}
+
 	private ICatapultParam_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ICatapultParam 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ICatapultParam_SetValue());
 	}
@@ -159,7 +175,8 @@ public class ICatapultParam
 			P2 = P2,
 			Gravity = Gravity,
 			Time = Time,
-			MotionCurve = MotionCurve
+			MotionCurve = MotionCurve,
+			InheritVelocityOnRedirect = InheritVelocityOnRedirect
 		};
 	}
 }

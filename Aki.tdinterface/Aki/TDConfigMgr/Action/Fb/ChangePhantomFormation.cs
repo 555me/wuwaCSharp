@@ -37,6 +37,18 @@ public class ChangePhantomFormation : ActionParams
 		}
 	}
 
+	public virtual int? TeleportRuntimeEntityId
+	{
+		get
+		{
+			if ((Instance.NullMask & 4) == 0)
+			{
+				return null;
+			}
+			return Instance.TeleportRuntimeEntityId;
+		}
+	}
+
 	public virtual List<long>? AppendBuffIds
 	{
 		get
@@ -46,7 +58,7 @@ public class ChangePhantomFormation : ActionParams
 				return _AppendBuffIdsCache;
 			}
 			_AppendBuffIdsInited = true;
-			if ((Instance.NullMask & 4) == 0)
+			if ((Instance.NullMask & 8) == 0)
 			{
 				return null;
 			}

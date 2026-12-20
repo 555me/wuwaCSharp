@@ -11,23 +11,23 @@ public sealed class RemoveGameplayEffectPush : IMessage<RemoveGameplayEffectPush
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleFieldNumber = 8;
+	public const int HandleFieldNumber = 11;
 
 	private int handle_;
 
-	public const int EntityIdFieldNumber = 14;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int IsPrematureRemovalFieldNumber = 1;
+	public const int IsPrematureRemovalFieldNumber = 4;
 
 	private bool isPrematureRemoval_;
 
-	public const int ReasonFieldNumber = 5;
+	public const int ReasonFieldNumber = 10;
 
 	private string reason_ = "";
 
-	public const int InstigatorIdFieldNumber = 10;
+	public const int InstigatorIdFieldNumber = 5;
 
 	private long instigatorId_;
 
@@ -232,30 +232,30 @@ public sealed class RemoveGameplayEffectPush : IMessage<RemoveGameplayEffectPush
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt64(EntityId);
+		}
 		if (IsPrematureRemoval)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsPrematureRemoval);
+		}
+		if (InstigatorId != 0L)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(InstigatorId);
 		}
 		if (Reason.Length != 0)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)82);
 			output.WriteString(Reason);
 		}
 		if (Handle != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(Handle);
-		}
-		if (InstigatorId != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(InstigatorId);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class RemoveGameplayEffectPush : IMessage<RemoveGameplayEffectPush
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
+				EntityId = input.ReadInt64();
+				break;
+			case 32u:
 				IsPrematureRemoval = input.ReadBool();
 				break;
-			case 42u:
-				Reason = input.ReadString();
-				break;
-			case 64u:
-				Handle = input.ReadInt32();
-				break;
-			case 80u:
+			case 40u:
 				InstigatorId = input.ReadInt64();
 				break;
-			case 112u:
-				EntityId = input.ReadInt64();
+			case 82u:
+				Reason = input.ReadString();
+				break;
+			case 88u:
+				Handle = input.ReadInt32();
 				break;
 			}
 		}

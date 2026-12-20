@@ -603,7 +603,7 @@ public class MoonChasingTaskView : UiViewBase
 		TaskViewData = (MoonChasingTaskViewData)OpenParam;
 		if (TaskViewData == null)
 		{
-			Log.Instance.Error((ELogModule)233, (ELogAuthor)59, "MoonChasingTaskView Invalid OpenParam", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)236, (ELogAuthor)59, "MoonChasingTaskView Invalid OpenParam", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		InitToggle();

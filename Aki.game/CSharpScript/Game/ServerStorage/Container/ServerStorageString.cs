@@ -20,7 +20,7 @@ public class ServerStorageString : ServerStorageValueEntry<string>
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", Key);
 			buffer[1] = ("info", info);
-			instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorageString Serialize error, Proto_StringData is null", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorageString Serialize error, Proto_StringData is null", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -38,7 +38,7 @@ public class ServerStorageString : ServerStorageValueEntry<string>
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		if (Data == null)
 		{
-			Log.Instance.Error((ELogModule)182, (ELogAuthor)59, "ServerStorageString Deserialize error, Data is null", new ReadOnlySpan<(string, object)>(("key", (object)Key)));
+			Log.Instance.Error((ELogModule)185, (ELogAuthor)59, "ServerStorageString Deserialize error, Data is null", new ReadOnlySpan<(string, object)>(("key", (object)Key)));
 			return null;
 		}
 		ClientStorageInfo val = ServerStorageUtil.CreateDefaultStorageInfo((int)Key);

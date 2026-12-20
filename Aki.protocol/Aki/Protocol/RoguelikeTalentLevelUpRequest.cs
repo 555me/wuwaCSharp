@@ -11,7 +11,7 @@ public sealed class RoguelikeTalentLevelUpRequest : IMessage<RoguelikeTalentLeve
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 2;
+	public const int SkillIdFieldNumber = 7;
 
 	private int skillId_;
 
@@ -126,7 +126,7 @@ public sealed class RoguelikeTalentLevelUpRequest : IMessage<RoguelikeTalentLeve
 	{
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoguelikeTalentLevelUpRequest : IMessage<RoguelikeTalentLeve
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

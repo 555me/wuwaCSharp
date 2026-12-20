@@ -8,7 +8,6 @@ using AkiClient.Game.Aki.Character.BaseSeqCharacter;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.Npc;
 using AkiClient.Game.Aki.Scene.NewGacha.BP;
 using CSharpScript.Game.Camera;
-using CSharpScript.Game.Render;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
@@ -340,78 +339,72 @@ public class PersonalUtil
 		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ad: Expected Obj, but got Unknown
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Expected Obj, but got Unknown
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ca: Expected Obj, but got Unknown
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0176: Expected Obj, but got Unknown
+		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a1: Expected Obj, but got Unknown
 		AActor sceneSequenceCamera = context.SceneSequenceCamera;
 		BP_UpdateInteract_C updateInteractBp = context.UpdateInteractBp;
 		int roleConfigId = context.RoleConfigId;
 		ALevelSequenceActor sequenceActor = context.SequenceActor;
 		Nullable gachaTextureInfo = GachaConfig.Instance.GetGachaTextureInfo(roleConfigId);
-		if (gachaTextureInfo.HasValue)
+		if (!gachaTextureInfo.HasValue)
 		{
-			UKuroSequencePerformanceManager.OpenKuroPerformanceMode(sequenceActor.GetSequence());
-			CameraController.Instance.SetViewTarget(sceneSequenceCamera, "RoleNewJoinView.SceneSequenceCamera", 0f, (EViewTargetBlendFunction)0);
-			sequenceActor.bOverrideInstanceData = true;
-			((AActor)sequenceActor).SetTickableWhenPaused(!GameModeModel.Instance.IsMulti);
-			FName sCENE_CAMERA_TAG = GachaScanView.SCENE_CAMERA_TAG;
-			sequenceActor.AddBindingByTag(sCENE_CAMERA_TAG, sceneSequenceCamera, false, true);
-			UDefaultLevelSequenceInstanceData val = (UDefaultLevelSequenceInstanceData)sequenceActor.DefaultInstanceData;
-			FTransform transformOrigin = UKismetMathLibrary.Conv_TransformDoubleToTransform(RenderModuleController.Instance.GetKuroCurrentUiSceneTransform().Value);
-			val.TransformOrigin = transformOrigin;
-			GachaTextureInfo value = gachaTextureInfo.Value;
-			if (!string.IsNullOrEmpty(value.BindPoint))
-			{
-				value = gachaTextureInfo.Value;
-				val.TransformOriginActor = UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName(value.BindPoint).Value, (ECollectActorType)1);
-			}
-			else
-			{
-				FTransform transformOrigin2 = UKismetMathLibrary.Conv_TransformDoubleToTransform(UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName("KuroUiSceneRoot").Value, (ECollectActorType)1).D_GetTransform());
-				val.TransformOrigin = transformOrigin2;
-			}
-			Nullable roleInfoById = GachaConfig.Instance.GetRoleInfoById(roleConfigId);
-			RoleInfo value2 = roleInfoById.Value;
-			updateInteractBp.UpdateGachaShowItem(roleConfigId, Convert.ToByte(value2.QualityId));
-			ULevelSequencePlayer sequencePlayer = sequenceActor.SequencePlayer;
-			FFrameTime time = ((UMovieSceneSequencePlayer)sequencePlayer).GetStartTime().Time;
-			((UMovieSceneSequencePlayer)sequencePlayer).SetPlaybackPosition(new FMovieSceneSequencePlaybackParams
-			{
-				Frame = time,
-				PositionType = (EMovieScenePositionType)0,
-				UpdateMethod = (EUpdatePositionMethod)1
-			});
-			((UMovieSceneSequencePlayer)sequencePlayer).PlayTo(new FMovieSceneSequencePlaybackParams
-			{
-				Frame = time,
-				MarkedFrame = "A",
-				PositionType = (EMovieScenePositionType)2,
-				UpdateMethod = (EUpdatePositionMethod)0
-			});
+			return;
 		}
+		UKuroSequencePerformanceManager.OpenKuroPerformanceMode(sequenceActor.GetSequence());
+		CameraController.Instance.SetViewTarget(sceneSequenceCamera, "RoleNewJoinView.SceneSequenceCamera", 0f, (EViewTargetBlendFunction)0);
+		sequenceActor.bOverrideInstanceData = true;
+		((AActor)sequenceActor).SetTickableWhenPaused(!GameModeModel.Instance.IsMulti);
+		FName sCENE_CAMERA_TAG = GachaScanView.SCENE_CAMERA_TAG;
+		sequenceActor.AddBindingByTag(sCENE_CAMERA_TAG, sceneSequenceCamera, false, true);
+		UDefaultLevelSequenceInstanceData val = (UDefaultLevelSequenceInstanceData)sequenceActor.DefaultInstanceData;
+		GachaTextureInfo value = gachaTextureInfo.Value;
+		if (!string.IsNullOrEmpty(value.BindPoint))
+		{
+			value = gachaTextureInfo.Value;
+			val.TransformOriginActor = UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName(value.BindPoint).Value, (ECollectActorType)1);
+		}
+		else
+		{
+			AActor actorWithTag = UKuroCollectActorComponent.GetActorWithTag(FNameUtil.GetDynamicFName("KuroUiSceneRoot").Value, (ECollectActorType)1);
+			if (actorWithTag != null)
+			{
+				val.TransformOriginActor = actorWithTag;
+			}
+		}
+		Nullable roleInfoById = GachaConfig.Instance.GetRoleInfoById(roleConfigId);
+		RoleInfo value2 = roleInfoById.Value;
+		updateInteractBp.UpdateGachaShowItem(roleConfigId, Convert.ToByte(value2.QualityId));
+		ULevelSequencePlayer sequencePlayer = sequenceActor.SequencePlayer;
+		FFrameTime time = ((UMovieSceneSequencePlayer)sequencePlayer).GetStartTime().Time;
+		((UMovieSceneSequencePlayer)sequencePlayer).SetPlaybackPosition(new FMovieSceneSequencePlaybackParams
+		{
+			Frame = time,
+			PositionType = (EMovieScenePositionType)0,
+			UpdateMethod = (EUpdatePositionMethod)1
+		});
+		((UMovieSceneSequencePlayer)sequencePlayer).PlayTo(new FMovieSceneSequencePlaybackParams
+		{
+			Frame = time,
+			MarkedFrame = "A",
+			PositionType = (EMovieScenePositionType)2,
+			UpdateMethod = (EUpdatePositionMethod)0
+		});
 	}
 }

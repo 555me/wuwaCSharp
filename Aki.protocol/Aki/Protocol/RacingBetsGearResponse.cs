@@ -15,7 +15,7 @@ public sealed class RacingBetsGearResponse : IMessage<RacingBetsGearResponse>, I
 
 	private ErrorCode errorCode_;
 
-	public const int PlayerInfoFieldNumber = 12;
+	public const int PlayerInfoFieldNumber = 9;
 
 	private RacingBetPlayerInfo playerInfo_;
 
@@ -158,7 +158,7 @@ public sealed class RacingBetsGearResponse : IMessage<RacingBetsGearResponse>, I
 		}
 		if (playerInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)PlayerInfo);
 		}
 		if (_unknownFields != null)
@@ -232,7 +232,7 @@ public sealed class RacingBetsGearResponse : IMessage<RacingBetsGearResponse>, I
 			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 74u:
 				if (playerInfo_ == null)
 				{
 					PlayerInfo = new RacingBetPlayerInfo();

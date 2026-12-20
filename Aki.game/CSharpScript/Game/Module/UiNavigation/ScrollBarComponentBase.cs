@@ -36,7 +36,7 @@ public abstract class ScrollBarComponentBase : HotKeyComponent
 		string bindButtonTag = GetBindButtonTag();
 		if (string.IsNullOrEmpty(bindButtonTag))
 		{
-			Log.Instance.Error((ELogModule)150, (ELogAuthor)10, "ScrollBar需要配置tag", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)153, (ELogAuthor)10, "ScrollBar需要配置tag", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		TsUiNavigationBehaviorListener currentListener = viewHandle.GetScrollbarData().GetCurrentListener();

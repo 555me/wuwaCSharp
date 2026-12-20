@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct FishingTechEffect : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ConsumeCache;
+	private Dictionary<int, int>? ConsumeCache;
 
-	private FrozenDictionary<int, int>? ParamDicCache;
+	private Dictionary<int, int>? ParamDicCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -287,7 +286,7 @@ public struct FishingTechEffect : IFlatbufferObject
 	{
 		if (ConsumeCache == null)
 		{
-			ConsumeCache = ConsumeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ConsumeCache = ConsumeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -295,19 +294,7 @@ public struct FishingTechEffect : IFlatbufferObject
 	{
 		if (ParamDicCache == null)
 		{
-			ParamDicCache = ParamDicIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ParamDicCache = ParamDicIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetConsumeFrozenDict()
-	{
-		EnsureConsumeCacheIfNeeded();
-		return ConsumeCache;
-	}
-
-	public FrozenDictionary<int, int> GetParamDicFrozenDict()
-	{
-		EnsureParamDicCacheIfNeeded();
-		return ParamDicCache;
 	}
 }

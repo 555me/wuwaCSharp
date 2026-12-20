@@ -16,5 +16,6 @@ public enum ISplineType_Union : byte
 	IRangeSpline,
 	IWaySpline,
 	IMotorSlideSpline,
-	ISwordRiderRailSpline
+	ISwordRiderRailSpline,
+	IDynamicCameraSpline
 }

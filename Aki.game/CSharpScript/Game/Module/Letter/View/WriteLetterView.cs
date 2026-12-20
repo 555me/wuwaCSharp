@@ -198,7 +198,7 @@ public class WriteLetterView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				if (!(writeLetterView.OpenParam is IWriteLetterViewOpenParam writeLetterViewOpenParam))
 				{
 					writeLetterView.ApplyStyle(ELetterStyle.A);
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[WriteLetterView] OpenParam缺失", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[WriteLetterView] OpenParam缺失", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -265,7 +265,7 @@ public class WriteLetterView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[WL-Finish] View.PlaySwitchSequence 开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[WL-Finish] View.PlaySwitchSequence 开始", default(ReadOnlySpan<(string, object)>));
 					UniTask val = writeLetterView.PlaySequenceAsync("Switch");
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
@@ -283,7 +283,7 @@ public class WriteLetterView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[WL-Finish] View.PlaySwitchSequence 完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[WL-Finish] View.PlaySwitchSequence 完成", default(ReadOnlySpan<(string, object)>));
 				writeLetterView.SwitchSeqCompleted = true;
 			}
 			catch (Exception exception)
@@ -565,7 +565,7 @@ public class WriteLetterView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		});
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[WriteLetterView] 选项未配置JumpTalk", new ReadOnlySpan<(string, object)>(("TidTalkOption", (object)option.TidTalkOption)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[WriteLetterView] 选项未配置JumpTalk", new ReadOnlySpan<(string, object)>(("TidTalkOption", (object)option.TidTalkOption)));
 			return;
 		}
 		ActionParams val2 = val.Params;
@@ -582,7 +582,7 @@ public class WriteLetterView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void OnLastShowTalkFinished()
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[WL-Finish] View.OnLastShowTalkFinished 被调用", new ReadOnlySpan<(string, object)>(("AlreadyReached", (object)LastShowTalkFinishReached)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[WL-Finish] View.OnLastShowTalkFinished 被调用", new ReadOnlySpan<(string, object)>(("AlreadyReached", (object)LastShowTalkFinishReached)));
 		if (!LastShowTalkFinishReached)
 		{
 			LastShowTalkFinishReached = true;

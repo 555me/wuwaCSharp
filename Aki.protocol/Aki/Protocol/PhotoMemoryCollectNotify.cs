@@ -11,7 +11,7 @@ public sealed class PhotoMemoryCollectNotify : IMessage<PhotoMemoryCollectNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CollectInfoFieldNumber = 10;
+	public const int CollectInfoFieldNumber = 11;
 
 	private PhotoMemoryCollectInfo collectInfo_;
 
@@ -126,7 +126,7 @@ public sealed class PhotoMemoryCollectNotify : IMessage<PhotoMemoryCollectNotify
 	{
 		if (collectInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)CollectInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PhotoMemoryCollectNotify : IMessage<PhotoMemoryCollectNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -96,13 +96,13 @@ public class FloroRanchBuffUpdateActionData : FloroRanchActionDataBase
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("entity", current.TargetUnitIncId);
 								buffer[1] = ("BuffType", current.Type);
-								instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchBuffUpdateActionData OnExecute 实体不存在", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchBuffUpdateActionData OnExecute 实体不存在", (ReadOnlySpan<(string, object)>)buffer);
 								continue;
 							}
 							FloroRanchEntityDataComponent floroRanchEntityDataComponent = entity.CheckGetComponent<FloroRanchEntityDataComponent>();
 							if (!floroRanchEntityDataComponent.IsValid)
 							{
-								Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchBuffUpdateActionData OnExecute 实体数据无效", new ReadOnlySpan<(string, object)>(("entity", (object)entity.Info())));
+								Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchBuffUpdateActionData OnExecute 实体数据无效", new ReadOnlySpan<(string, object)>(("entity", (object)entity.Info())));
 								continue;
 							}
 							floroRanchEntityDataComponent.UpdateBuff(current);

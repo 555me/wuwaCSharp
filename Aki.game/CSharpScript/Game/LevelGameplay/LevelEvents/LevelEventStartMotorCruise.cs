@@ -61,7 +61,7 @@ public class LevelEventStartMotorCruise : LevelEventBase
 					UKuroRoadway roadWay = TransportNetworkController.Instance.GetTransportSystem().GetRoadWay(levelEventStartMotorCruise.InParams.EndPoint.Spline);
 					if (roadWay == null)
 					{
-						Log.Instance.Error((ELogModule)119, (ELogAuthor)88, "巡航终点样条线id不存在", new ReadOnlySpan<(string, object)>(("SplineId", (object)levelEventStartMotorCruise.InParams.EndPoint.Spline)));
+						Log.Instance.Error((ELogModule)122, (ELogAuthor)88, "巡航终点样条线id不存在", new ReadOnlySpan<(string, object)>(("SplineId", (object)levelEventStartMotorCruise.InParams.EndPoint.Spline)));
 						levelEventStartMotorCruise.FinishExecute(value: false);
 					}
 					else
@@ -87,7 +87,7 @@ public class LevelEventStartMotorCruise : LevelEventBase
 							}
 							goto IL_01cb;
 						}
-						Log.Instance.Error((ELogModule)119, (ELogAuthor)88, "巡航终点样条线上的点id不存在", new ReadOnlySpan<(string, object)>(("PointId", (object)levelEventStartMotorCruise.InParams.EndPoint.PointId)));
+						Log.Instance.Error((ELogModule)122, (ELogAuthor)88, "巡航终点样条线上的点id不存在", new ReadOnlySpan<(string, object)>(("PointId", (object)levelEventStartMotorCruise.InParams.EndPoint.PointId)));
 						levelEventStartMotorCruise.FinishExecute(value: false);
 					}
 				}
@@ -197,7 +197,7 @@ public class LevelEventStartMotorCruise : LevelEventBase
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)119, (ELogAuthor)88, "StartMotorCruise:传送到起点", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)122, (ELogAuthor)88, "StartMotorCruise:传送到起点", default(ReadOnlySpan<(string, object)>));
 					levelEventStartMotorCruise.HandleAutoPilot();
 				}
 			}
@@ -248,7 +248,7 @@ public class LevelEventStartMotorCruise : LevelEventBase
 		UKuroRoadway roadWay = TransportNetworkController.Instance.GetTransportSystem().GetRoadWay(InParams.StartPoint.Spline);
 		if (roadWay == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)88, "巡航起点样条线id不存在", new ReadOnlySpan<(string, object)>(("SplineId", (object)InParams.StartPoint.Spline)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)88, "巡航起点样条线id不存在", new ReadOnlySpan<(string, object)>(("SplineId", (object)InParams.StartPoint.Spline)));
 			FinishExecute(value: false);
 			return;
 		}
@@ -258,7 +258,7 @@ public class LevelEventStartMotorCruise : LevelEventBase
 		Nullable val2 = ((roadSpline2 != null) ? new Nullable(roadSpline2.GetRotationAtSplinePoint(InParams.StartPoint.PointId, (ESplineCoordinateSpace)1)) : ((Nullable)null));
 		if (!val.HasValue || !val2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)88, "巡航起点样条线上的点id不存在", new ReadOnlySpan<(string, object)>(("PointId", (object)InParams.StartPoint.PointId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)88, "巡航起点样条线上的点id不存在", new ReadOnlySpan<(string, object)>(("PointId", (object)InParams.StartPoint.PointId)));
 			FinishExecute(value: false);
 		}
 		else
@@ -305,7 +305,7 @@ public class LevelEventStartMotorCruise : LevelEventBase
 	{
 		if (!isInAutoPilot)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)88, "StartMotorCruise:巡航完成", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)88, "StartMotorCruise:巡航完成", default(ReadOnlySpan<(string, object)>));
 			AutoPilotModel.Instance?.SetIsCanShowSkipBtn(value: false);
 			AutoPilotModel.Instance?.ClearTrackingData();
 			FinishExecute(value: true);

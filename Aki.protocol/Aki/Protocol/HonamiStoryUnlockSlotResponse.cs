@@ -11,15 +11,15 @@ public sealed class HonamiStoryUnlockSlotResponse : IMessage<HonamiStoryUnlockSl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int SlotIdFieldNumber = 13;
+	public const int SlotIdFieldNumber = 1;
 
 	private int slotId_;
 
-	public const int RackIndexFieldNumber = 9;
+	public const int RackIndexFieldNumber = 13;
 
 	private int rackIndex_;
 
@@ -178,20 +178,20 @@ public sealed class HonamiStoryUnlockSlotResponse : IMessage<HonamiStoryUnlockSl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
+		if (SlotId != 0)
 		{
 			output.WriteRawTag((byte)8);
+			output.WriteInt32(SlotId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (RackIndex != 0)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(RackIndex);
-		}
-		if (SlotId != 0)
-		{
 			output.WriteRawTag((byte)104);
-			output.WriteInt32(SlotId);
+			output.WriteInt32(RackIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class HonamiStoryUnlockSlotResponse : IMessage<HonamiStoryUnlockSl
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
+				SlotId = input.ReadInt32();
+				break;
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
-				RackIndex = input.ReadInt32();
-				break;
 			case 104u:
-				SlotId = input.ReadInt32();
+				RackIndex = input.ReadInt32();
 				break;
 			}
 		}

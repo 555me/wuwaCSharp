@@ -11,7 +11,7 @@ public sealed class AceAntiDataPush : IMessage<AceAntiDataPush>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AntiDataFieldNumber = 7;
+	public const int AntiDataFieldNumber = 13;
 
 	private ByteString antiData_ = ByteString.Empty;
 
@@ -126,7 +126,7 @@ public sealed class AceAntiDataPush : IMessage<AceAntiDataPush>, IMessage, IEqua
 	{
 		if (AntiData.Length != 0)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)106);
 			output.WriteBytes(AntiData);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AceAntiDataPush : IMessage<AceAntiDataPush>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

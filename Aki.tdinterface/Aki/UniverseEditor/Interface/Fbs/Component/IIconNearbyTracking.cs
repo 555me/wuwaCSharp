@@ -100,11 +100,6 @@ public struct IIconNearbyTracking : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IIconNearbyTracking GetRootAsIIconNearbyTracking(ByteBuffer _bb)
 	{
 		return GetRootAsIIconNearbyTracking(_bb, default);
@@ -126,103 +121,5 @@ public struct IIconNearbyTracking : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IIconNearbyTracking> CreateIIconNearbyTracking(FlatBufferBuilder builder, ENearbyTrackingType Type = ENearbyTrackingType.Icon, int ShowRange = 0, int HideRange = 0, ENearbyTrackingTexture TexturePath = ENearbyTrackingTexture.BigTeleporter, Offset<IVectorInfo> UiOffsetOffset = default(Offset<IVectorInfo>), float Duration = 0f, byte NullMask = 0)
-	{
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(7);
-		AddDuration(builder, Duration);
-		AddUiOffset(builder, UiOffsetOffset);
-		AddHideRange(builder, HideRange);
-		AddShowRange(builder, ShowRange);
-		AddNullMask(builder, NullMask);
-		AddTexturePath(builder, TexturePath);
-		AddType(builder, Type);
-		return EndIIconNearbyTracking(builder);
-	}
-
-	public static void StartIIconNearbyTracking(FlatBufferBuilder builder)
-	{
-		builder.StartTable(7);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ENearbyTrackingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddShowRange(FlatBufferBuilder builder, int showRange)
-	{
-		builder.AddInt(1, showRange, 0);
-	}
-
-	public static void AddHideRange(FlatBufferBuilder builder, int hideRange)
-	{
-		builder.AddInt(2, hideRange, 0);
-	}
-
-	public static void AddTexturePath(FlatBufferBuilder builder, ENearbyTrackingTexture texturePath)
-	{
-		builder.AddByte(3, (byte)texturePath, (byte)0);
-	}
-
-	public static void AddUiOffset(FlatBufferBuilder builder, Offset<IVectorInfo> uiOffsetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(4, uiOffsetOffset.Value, 0);
-	}
-
-	public static void AddDuration(FlatBufferBuilder builder, float duration)
-	{
-		builder.AddFloat(5, duration, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(6, nullMask, (byte)0);
-	}
-
-	public static Offset<IIconNearbyTracking> EndIIconNearbyTracking(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IIconNearbyTracking>(builder.EndTable());
-	}
-
-	public IIconNearbyTrackingT UnPack()
-	{
-		IIconNearbyTrackingT iconNearbyTrackingT = new IIconNearbyTrackingT();
-		UnPackTo(iconNearbyTrackingT);
-		return iconNearbyTrackingT;
-	}
-
-	public void UnPackTo(IIconNearbyTrackingT _o)
-	{
-		_o.Type = Type;
-		_o.ShowRange = ShowRange;
-		_o.HideRange = HideRange;
-		_o.TexturePath = TexturePath;
-		_o.UiOffset = (UiOffset.HasValue ? UiOffset.Value.UnPack() : null);
-		_o.Duration = Duration;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IIconNearbyTracking> Pack(FlatBufferBuilder builder, IIconNearbyTrackingT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> uiOffsetOffset = ((_o.UiOffset == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.UiOffset));
-		return CreateIIconNearbyTracking(builder, _o.Type, _o.ShowRange, _o.HideRange, _o.TexturePath, uiOffsetOffset, _o.Duration, _o.NullMask);
 	}
 }

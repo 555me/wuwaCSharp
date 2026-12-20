@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Character.BaseCharacter.Camera;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Plot;
 using UnrealEngine;
 
@@ -19,6 +20,16 @@ public class SceneCameraPlayerComponent : EntityComponent
 
 	private readonly Dictionary<string, List<SceneSubCamera>> GameplaySceneSubCameraList = new Dictionary<string, List<SceneSubCamera>>();
 
+	private SceneSubCamera? ShownCamera;
+
+	private bool IsPlotFilterActive;
+
+	private const string CSM_STABLE_CVAR = "r.Shadow.EnableCSMStable";
+
+	private bool IsCsmStableDisabled;
+
+	private int CsmStableValueBeforeDisable = 1;
+
 	public override bool NeedCreateInternal => true;
 
 	public override bool NeedClearInternal => true;
@@ -26,6 +37,8 @@ public class SceneCameraPlayerComponent : EntityComponent
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedEndInternal => true;
+
+	public override bool NeedTickInternal => true;
 
 	protected override bool OnCreate(IEntityArgs? args = null)
 	{
@@ -38,59 +51,66 @@ public class SceneCameraPlayerComponent : EntityComponent
 		DisplayComponent = ((EntityComponent)this).Entity.GetComponent<SceneCameraDisplayComponent>();
 		SceneCameraInputComponent = ((EntityComponent)this).Entity.GetComponent<SceneCameraInputComponent>();
 		FixSceneSubCameraList = new List<SceneSubCamera>();
+		if (!EventSystem.Instance.Has<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnModeChanged))
+		{
+			EventSystem.Instance.Add<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnModeChanged);
+		}
+		EventSystem.Instance.Add(EEventName.ClearWorld, (Action)OnClearWorld);
+		EventSystem.Instance.Add<PlotResultInfo>(EEventName.PlotNetworkEnd, OnPlotNetworkEnd);
+		if (DisplayComponent != null)
+		{
+			SyncPlotFilter();
+		}
 		return ((EntityComponent)DisplayComponent).Valid;
 	}
 
 	protected override bool OnEnd()
 	{
+		if (EventSystem.Instance.Has<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnModeChanged))
+		{
+			EventSystem.Instance.Remove<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnModeChanged);
+		}
+		EventSystem.Instance.Remove(EEventName.ClearWorld, (Action)OnClearWorld);
+		EventSystem.Instance.Remove<PlotResultInfo>(EEventName.PlotNetworkEnd, OnPlotNetworkEnd);
+		RestoreCsmStable();
+		ShownCamera = null;
 		DisplayComponent = null;
 		SceneCameraInputComponent = null;
 		FixSceneSubCameraList = null;
 		return true;
 	}
 
-	public void ExitCameraMode(Action? callback = null, SceneSubCamera? camera = null, Nullable transitionType = null)
+	protected override void OnTick(float delta)
 	{
-		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Invalid comparison between Unknown and I4
-		if (!CameraController.Instance.ExitCameraMode(ECustomCameraMode.Scene, (transitionType.HasValue && (int)transitionType.GetValueOrDefault() == 1) ? 0f : (camera?.FadeOut ?? 1f), (EViewTargetBlendFunction)0, 0f, callback, CameraModelInstanceInternal.CameraName))
+		TryReconcilePlotFilter();
+	}
+
+	private void OnPlotNetworkEnd(PlotResultInfo plotResult)
+	{
+		TryReconcilePlotFilter();
+	}
+
+	private void TryReconcilePlotFilter()
+	{
+		if (DisplayComponent != null && ShouldFilterSceneForPlot() != IsPlotFilterActive)
 		{
-			callback?.Invoke();
+			Reconcile(allowEnter: true);
 		}
 	}
 
 	public void ExitSceneSubCamera(SceneSubCamera? camera, Action? callback = null, Nullable transitionType = null)
 	{
-		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Invalid comparison between Unknown and I4
 		DisplayComponent.RemoveBoundSceneCamera(camera);
-		if ((camera == null || !camera.EnableInPlotMode) && PlotModel.Instance.IsInHighLevelPlot())
-		{
-			ExitCameraMode(callback, camera, transitionType);
-		}
-		else if (DisplayComponent.IsIdle())
-		{
-			if (CameraModelInstanceInternal.IsInHigherMode(ECustomCameraMode.Scene))
-			{
-				ExitCameraMode(callback, camera, transitionType);
-				return;
-			}
-			DisplayComponent.UpdateViewTarget(0f);
-			CameraModelInstanceInternal.FightCamera.LogicComponent.SetRotation(new FRotator(CameraModelInstanceInternal.FightCamera.LogicComponent.CameraRotation.Pitch, ((AActor)DisplayComponent.CineCamera).K2_GetActorRotation().Yaw, CameraModelInstanceInternal.FightCamera.LogicComponent.CameraRotation.Roll));
-			ExitCameraMode(callback, camera, transitionType);
-		}
-		else
-		{
-			DisplayComponent.UpdateViewTarget();
-			callback?.Invoke();
-		}
+		Reconcile(allowEnter: false, null, mustCallback: false, callback, !IsInHighLevelPlot(), (transitionType.HasValue && (int)transitionType.GetValueOrDefault() == 1) ? 0f : (camera?.FadeOut ?? 1f));
 	}
 
 	public void EnterSceneSubCamera(SceneSubCamera camera, Action? callback = null)
 	{
-		if (camera == DisplayComponent.CurSceneSubCamera)
+		if (camera == DisplayComponent.CurSceneSubCamera && (camera != ShownCamera || !CommitViewTarget(camera, callback)))
 		{
-			DisplayComponent.UpdateViewTarget(null, callback);
+			Reconcile(allowEnter: false, callback, mustCallback: true);
 		}
 	}
 
@@ -104,21 +124,20 @@ public class SceneCameraPlayerComponent : EntityComponent
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
 		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
 		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_029b: Unknown result type (might be due to invalid IL or missing references)
 		EViewTargetBlendFunction valueOrDefault = blendInFunc.GetValueOrDefault();
 		if (!blendInFunc.HasValue)
 		{
@@ -155,7 +174,7 @@ public class SceneCameraPlayerComponent : EntityComponent
 			valueOrDefault3 = false;
 			canAcceptInput = valueOrDefault3;
 		}
-		if (!enableInPlotMode && PlotModel.Instance.IsInHighLevelPlot())
+		if (!enableInPlotMode && IsInHighLevelPlot())
 		{
 			return;
 		}
@@ -198,21 +217,27 @@ public class SceneCameraPlayerComponent : EntityComponent
 		}
 		else
 		{
+			if (type == ESceneSubCameraType.Gameplay)
+			{
+				Log.Instance.Warn((ELogModule)28, (ELogAuthor)58, "[SceneCamera]玩法相机未提供reason，按固定相机登记，只能由ExitFixSceneSubCamera释放", default(ReadOnlySpan<(string, object)>));
+			}
 			FixSceneSubCameraList.Add(unBoundSceneCamera);
 		}
-		if (CameraModelInstanceInternal.CameraMode == ECustomCameraMode.Scene)
+		bool num = CameraModelInstanceInternal.CameraMode == ECustomCameraMode.Scene;
+		Reconcile(allowEnter: true, callback, mustCallback);
+		if (!num)
 		{
-			EnterSceneSubCamera(unBoundSceneCamera, callback);
-			return;
+			DisplayComponent?.EnableExtraCameraAction();
 		}
-		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Shadow.EnableCSMStable 0", (APlayerController)null);
-		CameraController.Instance.EnterCameraMode(ECustomCameraMode.Scene, fadeInTime, blendInFunc.Value, blendInExp.Value, callback, mustCallback, CameraModelInstanceInternal.CameraName, blendInCurve);
-		DisplayComponent?.EnableExtraCameraAction();
 	}
 
 	public void ExitFixSceneSubCamera(Action? exitFixCameraCallback = null, bool needYaw = true)
 	{
-		if (FixSceneSubCameraList.Count != 0)
+		if (FixSceneSubCameraList.Count == 0)
+		{
+			exitFixCameraCallback?.Invoke();
+		}
+		else
 		{
 			ExitSceneSubCameraByType(ESceneSubCameraType.Fix, exitFixCameraCallback, needYaw);
 		}
@@ -220,7 +245,11 @@ public class SceneCameraPlayerComponent : EntityComponent
 
 	public void ExitGameplaySubCamera(string reason, Action? exitFixCameraCallback = null, bool needYaw = true)
 	{
-		if (GameplaySceneSubCameraList.ContainsKey(reason))
+		if (!GameplaySceneSubCameraList.ContainsKey(reason))
+		{
+			exitFixCameraCallback?.Invoke();
+		}
+		else
 		{
 			ExitSceneSubCameraByType(ESceneSubCameraType.Gameplay, exitFixCameraCallback, needYaw, reason);
 		}
@@ -228,20 +257,7 @@ public class SceneCameraPlayerComponent : EntityComponent
 
 	private void ExitSceneSubCameraByType(ESceneSubCameraType type, Action? exitFixCameraCallback = null, bool needYaw = true, string reason = "")
 	{
-		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0222: Unknown result type (might be due to invalid IL or missing references)
-		Action callback = () =>
-		{
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Shadow.EnableCSMStable 1", (APlayerController)null);
-			exitFixCameraCallback?.Invoke();
-		};
 		CameraModelInstanceInternal.FightCamera.LogicComponent.SetIsDitherEffectEnable(isEnable: true);
-		SceneSubCamera sceneSubCamera = null;
-		if (DisplayComponent.CurSceneSubCamera.Type == type && DisplayComponent.DefaultSceneSubCamera != DisplayComponent.CurSceneSubCamera)
-		{
-			sceneSubCamera = DisplayComponent.CurSceneSubCamera;
-		}
 		if (type != ESceneSubCameraType.Fix)
 		{
 			if (type == ESceneSubCameraType.Gameplay)
@@ -251,10 +267,6 @@ public class SceneCameraPlayerComponent : EntityComponent
 					DisplayComponent.RemoveBoundSceneCamera(item);
 				}
 				GameplaySceneSubCameraList.Remove(reason);
-				if (GameplaySceneSubCameraList.Count > 0)
-				{
-					return;
-				}
 			}
 		}
 		else
@@ -266,27 +278,218 @@ public class SceneCameraPlayerComponent : EntityComponent
 				DisplayComponent.RemoveBoundSceneCamera(camera);
 			}
 		}
-		if (DisplayComponent.IsIdle())
+		Reconcile(allowEnter: false, null, mustCallback: false, exitFixCameraCallback, needYaw);
+	}
+
+	private void OnClearWorld()
+	{
+		if (DisplayComponent != null)
 		{
-			if (CameraModelInstanceInternal.IsInHigherMode(ECustomCameraMode.Scene))
+			bool flag = HasOwnedRequests();
+			FixSceneSubCameraList?.Clear();
+			GameplaySceneSubCameraList.Clear();
+			DisplayComponent.RemoveAllBoundSceneCameras();
+			DisplayComponent.ClearRemovedSceneCamera();
+			ShownCamera = null;
+			RestoreCsmStable(toDefault: true);
+			if (flag)
 			{
-				ExitCameraMode(callback);
+				CameraModelInstanceInternal?.FightCamera?.LogicComponent?.SetIsDitherEffectEnable(isEnable: true);
+			}
+		}
+	}
+
+	private bool CommitViewTarget(SceneSubCamera candidate, Action? callback)
+	{
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		CameraModelInstance cameraModelInstanceInternal = CameraModelInstanceInternal;
+		if (cameraModelInstanceInternal.CameraMode == ECustomCameraMode.Scene)
+		{
+			BP_CineCamera_C? camera = candidate.Camera;
+			if (camera != null && ((UnrealObject)camera).IsValid())
+			{
+				CameraController.Instance.SetViewTarget((AActor?)(object)candidate.Camera, "SceneCamera.CommitViewTarget", candidate.FadeIn, candidate.FadeInFunc, candidate.FadeInExp, true, true, cameraModelInstanceInternal.CameraName, callback, candidate.FadeInCurve);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void Reconcile(bool allowEnter = false, Action? enterCallback = null, bool mustCallback = false, Action? exitCallback = null, bool needYaw = false, float? exitBlendTime = null)
+	{
+		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		CameraModelInstance cameraModelInstanceInternal = CameraModelInstanceInternal;
+		SceneCameraDisplayComponent displayComponent = DisplayComponent;
+		SyncPlotFilter();
+		SceneSubCamera sceneSubCamera = (displayComponent.IsIdle() ? null : displayComponent.CurSceneSubCamera);
+		bool flag = cameraModelInstanceInternal.IsModeEnabled(ECustomCameraMode.Scene);
+		bool flag2 = cameraModelInstanceInternal.CameraMode == ECustomCameraMode.Scene;
+		List<SceneSubCamera> list = displayComponent.TakeRemovedSceneCameras();
+		bool flag3 = false;
+		bool flag4 = false;
+		if (sceneSubCamera == null)
+		{
+			if (flag)
+			{
+				SceneSubCamera sceneSubCamera2 = (flag2 ? ShownCamera : null);
+				if (flag2 & needYaw)
+				{
+					HandOverYawToFightCamera(sceneSubCamera2);
+				}
+				Action action = WrapRecycle(list, exitCallback);
+				list = null;
+				flag4 = true;
+				if (!(exitBlendTime.HasValue ? CameraController.Instance.ExitCameraMode(ECustomCameraMode.Scene, exitBlendTime.Value, (EViewTargetBlendFunction)0, 0f, action, cameraModelInstanceInternal.CameraName) : CameraController.Instance.ExitCameraMode(ECustomCameraMode.Scene, sceneSubCamera2?.FadeOut ?? 1f, (EViewTargetBlendFunction)((sceneSubCamera2 != null) ? ((int)sceneSubCamera2.FadeOutFunc) : 0), sceneSubCamera2?.FadeOutExp ?? 0f, action, cameraModelInstanceInternal.CameraName, sceneSubCamera2?.FadeOutCurve)))
+				{
+					action();
+				}
+			}
+		}
+		else if (!flag)
+		{
+			if (allowEnter)
+			{
+				flag3 = true;
+				CameraController.Instance.EnterCameraMode(ECustomCameraMode.Scene, sceneSubCamera.FadeIn, sceneSubCamera.FadeInFunc, sceneSubCamera.FadeInExp, enterCallback, mustCallback, cameraModelInstanceInternal.CameraName, sceneSubCamera.FadeInCurve);
+			}
+		}
+		else if (flag2 && sceneSubCamera != ShownCamera)
+		{
+			Action callback = WrapRecycle(list, enterCallback);
+			if (CommitViewTarget(sceneSubCamera, callback))
+			{
+				ShownCamera = sceneSubCamera;
+				list = null;
+				flag3 = true;
+			}
+		}
+		RecycleSceneCameras(list);
+		if (!flag3 & mustCallback)
+		{
+			enterCallback?.Invoke();
+		}
+		if (!flag4)
+		{
+			exitCallback?.Invoke();
+		}
+	}
+
+	private void OnModeChanged(ECustomCameraMode newMode, ECustomCameraMode? oldMode, string cameraName)
+	{
+		if (DisplayComponent == null || cameraName != CameraModelInstanceInternal?.CameraName || newMode == oldMode)
+		{
+			return;
+		}
+		if (newMode == ECustomCameraMode.Scene)
+		{
+			SyncPlotFilter();
+			if (DisplayComponent.IsIdle())
+			{
+				Log.Instance.Info((ELogModule)28, (ELogAuthor)46, "SceneCameraPlayerComponent无有效申请，退出Scene相机", default(ReadOnlySpan<(string, object)>));
+				ShownCamera = null;
+				CameraController.Instance.ExitCameraMode(ECustomCameraMode.Scene, 1f, (EViewTargetBlendFunction)0, 0f, null, CameraModelInstanceInternal.CameraName);
 				return;
 			}
-			if (sceneSubCamera != null && DisplayComponent.DefaultSceneSubCamera.Camera != null)
+			ShownCamera = DisplayComponent.CurSceneSubCamera;
+			if (HasOwnedRequests())
 			{
-				DisplayComponent.DefaultSceneSubCamera.CopyData(sceneSubCamera);
-				DisplayComponent.UpdateViewTarget(0f);
+				DisableCsmStable();
 			}
-			if (needYaw && CameraModelInstanceInternal?.FightCamera?.LogicComponent != null && DisplayComponent?.CineCamera != null)
-			{
-				CameraModelInstanceInternal.FightCamera.LogicComponent.SetRotation(new FRotator(CameraModelInstanceInternal.FightCamera.LogicComponent.CameraRotation.Pitch, ((AActor)DisplayComponent.CineCamera).K2_GetActorRotation().Yaw, CameraModelInstanceInternal.FightCamera.LogicComponent.CameraRotation.Roll));
-			}
-			CameraController.Instance.ExitCameraMode(ECustomCameraMode.Scene, DisplayComponent.DefaultSceneSubCamera.FadeOut, DisplayComponent.DefaultSceneSubCamera.FadeOutFunc, DisplayComponent.DefaultSceneSubCamera.FadeOutExp, callback, CameraModelInstanceInternal.CameraName, DisplayComponent.DefaultSceneSubCamera.FadeOutCurve);
 		}
-		else
+		else if (oldMode == ECustomCameraMode.Scene)
 		{
-			DisplayComponent.UpdateViewTarget();
+			ShownCamera = null;
+			RestoreCsmStable();
+		}
+	}
+
+	private void SyncPlotFilter()
+	{
+		IsPlotFilterActive = ShouldFilterSceneForPlot();
+		DisplayComponent.SetPlotFilterActive(IsPlotFilterActive);
+	}
+
+	private static bool ShouldFilterSceneForPlot()
+	{
+		PlotModel instance = PlotModel.Instance;
+		if (instance == null || !instance.IsInHighLevelPlot())
+		{
+			return false;
+		}
+		PlotConfig plotConfig = instance.PlotConfig;
+		if (plotConfig.PlotLevel == EPlotLevel.LevelC)
+		{
+			return plotConfig.UseFlowCamera == true;
+		}
+		return false;
+	}
+
+	private static bool IsInHighLevelPlot()
+	{
+		return PlotModel.Instance?.IsInHighLevelPlot() ?? false;
+	}
+
+	private bool HasOwnedRequests()
+	{
+		List<SceneSubCamera>? fixSceneSubCameraList = FixSceneSubCameraList;
+		if (fixSceneSubCameraList == null || fixSceneSubCameraList.Count <= 0)
+		{
+			return GameplaySceneSubCameraList.Count > 0;
+		}
+		return true;
+	}
+
+	private void HandOverYawToFightCamera(SceneSubCamera? departing)
+	{
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		FightCameraLogicComponent fightCameraLogicComponent = CameraModelInstanceInternal?.FightCamera?.LogicComponent;
+		BP_CineCamera_C bP_CineCamera_C = departing?.Camera;
+		if (fightCameraLogicComponent != null && bP_CineCamera_C != null && ((UnrealObject)bP_CineCamera_C).IsValid())
+		{
+			fightCameraLogicComponent.SetRotation(new FRotator(fightCameraLogicComponent.CameraRotation.Pitch, ((AActor)bP_CineCamera_C).K2_GetActorRotation().Yaw, fightCameraLogicComponent.CameraRotation.Roll));
+		}
+	}
+
+	private void DisableCsmStable()
+	{
+		if (!IsCsmStableDisabled)
+		{
+			IsCsmStableDisabled = true;
+			CsmStableValueBeforeDisable = UKismetSystemLibrary.GetConsoleVariableIntValue("r.Shadow.EnableCSMStable");
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Shadow.EnableCSMStable 0", (APlayerController)null);
+		}
+	}
+
+	private void RestoreCsmStable(bool toDefault = false)
+	{
+		if (IsCsmStableDisabled)
+		{
+			IsCsmStableDisabled = false;
+			int value = (toDefault ? 1 : CsmStableValueBeforeDisable);
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"{"r.Shadow.EnableCSMStable"} {value}", (APlayerController)null);
+		}
+	}
+
+	private static Action WrapRecycle(List<SceneSubCamera>? removed, Action? callback)
+	{
+		return () =>
+		{
+			RecycleSceneCameras(removed);
+			callback?.Invoke();
+		};
+	}
+
+	private static void RecycleSceneCameras(List<SceneSubCamera>? cameras)
+	{
+		if (cameras == null)
+		{
+			return;
+		}
+		foreach (SceneSubCamera camera in cameras)
+		{
+			camera.Clear();
 		}
 	}
 
@@ -385,6 +588,17 @@ public class SceneCameraPlayerComponent : EntityComponent
 		{
 			return false;
 		}
+		if (sceneCameraPlayerComponent.ShownCamera == null)
+		{
+			ShownCamera = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ShownCamera), "ShownCamera"))
+		{
+			return false;
+		}
+		IsPlotFilterActive = sceneCameraPlayerComponent.IsPlotFilterActive;
+		IsCsmStableDisabled = sceneCameraPlayerComponent.IsCsmStableDisabled;
+		CsmStableValueBeforeDisable = sceneCameraPlayerComponent.CsmStableValueBeforeDisable;
 		return true;
 	}
 }

@@ -11,11 +11,11 @@ public sealed class KurotatoNextWaveTypeNotify : IMessage<KurotatoNextWaveTypeNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NextWaveTypeFieldNumber = 12;
+	public const int NextWaveTypeFieldNumber = 13;
 
 	private KurotatoNextWaveType nextWaveType_;
 
-	public const int NextWaveIdFieldNumber = 7;
+	public const int NextWaveIdFieldNumber = 6;
 
 	private int nextWaveId_;
 
@@ -153,12 +153,12 @@ public sealed class KurotatoNextWaveTypeNotify : IMessage<KurotatoNextWaveTypeNo
 	{
 		if (NextWaveId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(NextWaveId);
 		}
 		if (NextWaveType != KurotatoNextWaveType.Default)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)NextWaveType);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class KurotatoNextWaveTypeNotify : IMessage<KurotatoNextWaveTypeNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 48u:
 				NextWaveId = input.ReadInt32();
 				break;
-			case 96u:
+			case 104u:
 				NextWaveType = (KurotatoNextWaveType)input.ReadEnum();
 				break;
 			}

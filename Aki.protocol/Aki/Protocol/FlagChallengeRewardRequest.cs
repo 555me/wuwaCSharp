@@ -13,13 +13,13 @@ public sealed class FlagChallengeRewardRequest : IMessage<FlagChallengeRewardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int FlagChallengeTaskIdsFieldNumber = 14;
+	public const int FlagChallengeTaskIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_flagChallengeTaskIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_flagChallengeTaskIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> flagChallengeTaskIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class FlagChallengeRewardRequest : IMessage<FlagChallengeRewardReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		flagChallengeTaskIds_.WriteTo(ref output, _repeated_flagChallengeTaskIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
 		}
+		flagChallengeTaskIds_.WriteTo(ref output, _repeated_flagChallengeTaskIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class FlagChallengeRewardRequest : IMessage<FlagChallengeRewardReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
-			case 114u:
-				flagChallengeTaskIds_.AddEntriesFrom(ref input, _repeated_flagChallengeTaskIds_codec);
-				break;
-			case 120u:
+			case 40u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 96u:
+			case 98u:
+				flagChallengeTaskIds_.AddEntriesFrom(ref input, _repeated_flagChallengeTaskIds_codec);
 				break;
 			}
 		}

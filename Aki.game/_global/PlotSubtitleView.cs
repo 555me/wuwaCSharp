@@ -230,7 +230,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 				}
 				if (sonUi == null)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:CloseWhichBackgroundUi,但不存在的PlotView子界面", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:CloseWhichBackgroundUi,但不存在的PlotView子界面", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -238,7 +238,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					PlotChildView plotChildView = sonUi;
 					if (plotChildView == null)
 					{
-						Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:tempSonUi为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:tempSonUi为空", default(ReadOnlySpan<(string, object)>));
 					}
 					if (plotChildView != null)
 					{
@@ -477,7 +477,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					}
 					else
 					{
-						Log.Instance.Warn((ELogModule)215, (ELogAuthor)46, "PlotView设置图片,但未找到Path", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)218, (ELogAuthor)46, "PlotView设置图片,但未找到Path", default(ReadOnlySpan<(string, object)>));
 						plotSubtitleView.SetTextureByPath("/Game/Aki/UI/UIResources/Common/Image/T_CommonDefault_UI.T_CommonDefault_UI", plotSubtitleView.WidgetMiddle, null, (bool _) =>
 						{
 							plotSubtitleView2.PlotViewPhotoCallback = (ITalkItem? val2) =>
@@ -1159,7 +1159,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						}
 						goto IL_026c;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:尝试打开预览图但uiName为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:尝试打开预览图但uiName为空", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;
@@ -1383,7 +1383,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						}
 						goto IL_0260;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:尝试打开预览图但uiName为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:尝试打开预览图但uiName为空", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;
@@ -1542,7 +1542,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 				}
 				if (plotSubtitleView.SonUiInclude == null)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -1558,7 +1558,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 						}
 						goto IL_00c6;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:名字为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:名字为空", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_00c6:
@@ -1639,7 +1639,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					plotSubtitleView.HasChildViewPreloaded = true;
 					if (uiNameArray.Count <= 0)
 					{
-						Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:Preload数组数量为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:Preload数组数量为空", default(ReadOnlySpan<(string, object)>));
 					}
 					UUIItem sonUiParentForBackgroundUi = plotSubtitleView.GetSonUiParentForBackgroundUi(useFullscreenAdaptAnchor);
 					plotSubtitleView.SonUiIncludeMap = new Dictionary<string, PlotChildView>();
@@ -1752,7 +1752,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 					plotSubtitleView.HasChildViewPreloaded = true;
 					if (uiNameArray.Num() <= 0)
 					{
-						Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:Preload数组数量为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:Preload数组数量为空", default(ReadOnlySpan<(string, object)>));
 					}
 					UUIItem sonUiParentForBackgroundUi = plotSubtitleView.GetSonUiParentForBackgroundUi(useFullscreenAdaptAnchor);
 					plotSubtitleView.SonUiIncludeMap = new Dictionary<string, PlotChildView>();
@@ -4512,7 +4512,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		}
 		centerText.UniversalTone = (IUniversalTone?)universalTone;
 		PlotController.Instance.HandleShowCenterText(isPopView: true);
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)36, "Sequence黑幕监听日志-打开黑幕", new ReadOnlySpan<(string, object)>(("subtitleKey", (object)SubtitleKey)));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)36, "Sequence黑幕监听日志-打开黑幕", new ReadOnlySpan<(string, object)>(("subtitleKey", (object)SubtitleKey)));
 	}
 
 	private bool CheckAndCloseTransitionView()
@@ -4522,7 +4522,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		if (SubtitleInfo.HasSubtitle() && (int)SubtitleInfo.CurrentConfig.Type.GetValueOrDefault() == 2)
 		{
 			CloseTransitionView();
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)36, "Sequence黑幕监听日志-关闭黑幕", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)36, "Sequence黑幕监听日志-关闭黑幕", default(ReadOnlySpan<(string, object)>));
 			return true;
 		}
 		return false;
@@ -5041,7 +5041,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		{
 			if (IsFadeInPhoto && PlotFadeHidePromise != null)
 			{
-				Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot图片FadeIn结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot图片FadeIn结束", default(ReadOnlySpan<(string, object)>));
 				if (IsAlreadyHavePhoto)
 				{
 					((UUITextureBase)BgWidget).SetTexture(((UUITextureBase)BgWidgetFront).GetTexture());
@@ -5060,7 +5060,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 			}
 			else if (!IsFadeInPhoto && PlotFadeShowPromise != null)
 			{
-				Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot图片FadeOut结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot图片FadeOut结束", default(ReadOnlySpan<(string, object)>));
 				CustomPromise<bool>? plotFadeShowPromise = PlotFadeShowPromise;
 				PlotFadeShowPromise = null;
 				plotFadeShowPromise.SetResult(true);
@@ -5070,7 +5070,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		}
 		else if (IsFadeInPhoto && PlotFadeHidePromise != null)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot Middle图片FadeIn结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot Middle图片FadeIn结束", default(ReadOnlySpan<(string, object)>));
 			if (IsAlreadyHavePhoto)
 			{
 				CustomPromise<bool>? plotFadeHidePromise3 = PlotFadeHidePromise;
@@ -5087,7 +5087,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		}
 		else if (!IsFadeInPhoto && PlotFadeShowPromise != null)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot Middle图片FadeOut结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot Middle图片FadeOut结束", default(ReadOnlySpan<(string, object)>));
 			UUISprite? bgWidgetMiddle = BgWidgetMiddle;
 			if (bgWidgetMiddle != null)
 			{
@@ -5304,7 +5304,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		{
 			if (SonUiInclude == null)
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面，关闭失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面，关闭失败", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -5317,12 +5317,12 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 	{
 		if (string.IsNullOrEmpty(spineName))
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:SpineName为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:SpineName为空", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (SonUiInclude == null)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面,已加入队列", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面,已加入队列", default(ReadOnlySpan<(string, object)>));
 			SpineQueueInfo spineQueueInfo = new SpineQueueInfo();
 			spineQueueInfo.Name = spineName;
 			spineQueueInfo.NeedLoop = needLoop;
@@ -5338,11 +5338,11 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 	{
 		if (spineArray.Num() <= 0)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)46, "Ui预览图:spineArray为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)46, "Ui预览图:spineArray为空", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (SonUiInclude == null)
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面,已加入队列", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面,已加入队列", default(ReadOnlySpan<(string, object)>));
 			for (int i = 0; i < spineArray.Num(); i++)
 			{
 				SpineThingsInfo spineThingsInfo = spineArray.Get(i);
@@ -5383,7 +5383,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 		{
 			if (SonUiInclude == null)
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面,已加入队列", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面,已加入队列", default(ReadOnlySpan<(string, object)>));
 			}
 			SonUiInclude?.ManualUpdateNiagara(niagaraParamNames, value);
 		}
@@ -5393,7 +5393,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 	{
 		if (SonUiInclude == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面,已加入队列", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面,已加入队列", default(ReadOnlySpan<(string, object)>));
 		}
 		SonUiInclude?.RestoreFreezeSpine(spineName, isLoop);
 	}
@@ -5402,7 +5402,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 	{
 		if (SonUiInclude == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)46, "Ui预览图:不存在的PlotView子界面", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SonUiInclude.FiniteSpineEndCallback = callback;
@@ -5420,10 +5420,10 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 			SpineQueueInfo front = SpineQueue.Front;
 			if (front == null)
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:Queue播放但Spine队列异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:Queue播放但Spine队列异常", default(ReadOnlySpan<(string, object)>));
 				break;
 			}
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:Queue播放", new ReadOnlySpan<(string, object)>(("name", (object)front)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:Queue播放", new ReadOnlySpan<(string, object)>(("name", (object)front)));
 			SonUiInclude.PlaySpineAnimation(front.Name, front.NeedLoop.Value, front.Freeze, front.MixDuration);
 			SpineQueue.Pop();
 		}
@@ -5441,7 +5441,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", str);
 			buffer[1] = ("son", value);
-			instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:FindSonViewInMap 找到对应的预制体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:FindSonViewInMap 找到对应的预制体", (ReadOnlySpan<(string, object)>)buffer);
 			return value;
 		}
 		return null;
@@ -5462,7 +5462,7 @@ public class PlotSubtitleView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), I
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("key", item.Key);
 				buffer[1] = ("son", item.Value);
-				instance.Info((ELogModule)112, (ELogAuthor)46, "Ui预览图:DeleteSonViewInMap 找到对应的预制体", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)115, (ELogAuthor)46, "Ui预览图:DeleteSonViewInMap 找到对应的预制体", (ReadOnlySpan<(string, object)>)buffer);
 				text = item.Key;
 				break;
 			}

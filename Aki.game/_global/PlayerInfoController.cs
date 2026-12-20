@@ -18,14 +18,14 @@ public class PlayerInfoController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21993, (Action<IMessage, CallbackStatus>)BasicInfoNotifyHandle);
-		Net.Instance.Register((ENotifyMessageId)17685, (Action<IMessage, CallbackStatus>)PlayerAttrNotifyHandle);
+		Net.Instance.Register((ENotifyMessageId)29229, (Action<IMessage, CallbackStatus>)BasicInfoNotifyHandle);
+		Net.Instance.Register((ENotifyMessageId)24393, (Action<IMessage, CallbackStatus>)PlayerAttrNotifyHandle);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21993);
-		Net.Instance.UnRegister((ENotifyMessageId)17685);
+		Net.Instance.UnRegister((ENotifyMessageId)29229);
+		Net.Instance.UnRegister((ENotifyMessageId)24393);
 	}
 
 	private void BasicInfoNotifyHandle(IMessage? msg, CallbackStatus? status)

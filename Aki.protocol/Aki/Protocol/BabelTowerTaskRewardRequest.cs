@@ -13,17 +13,17 @@ public sealed class BabelTowerTaskRewardRequest : IMessage<BabelTowerTaskRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 10;
+	public const int TaskIdFieldNumber = 14;
 
 	private int taskId_;
 
-	public const int TaskIdsFieldNumber = 9;
+	public const int TaskIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
@@ -169,17 +169,17 @@ public sealed class BabelTowerTaskRewardRequest : IMessage<BabelTowerTaskRewardR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
-		if (TaskId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(TaskId);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
 		}
+		if (TaskId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(TaskId);
+		}
+		taskIds_.WriteTo(ref output, _repeated_taskIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class BabelTowerTaskRewardRequest : IMessage<BabelTowerTaskRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-			case 74u:
-				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
+			case 88u:
+				ActivityId = input.ReadInt32();
 				break;
-			case 80u:
+			case 112u:
 				TaskId = input.ReadInt32();
 				break;
 			case 120u:
-				ActivityId = input.ReadInt32();
+			case 122u:
+				taskIds_.AddEntriesFrom(ref input, _repeated_taskIds_codec);
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class RoleElementChangeRequest : IMessage<RoleElementChangeRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ElementTypeFieldNumber = 2;
+	public const int ElementTypeFieldNumber = 6;
 
 	private int elementType_;
 
@@ -126,7 +126,7 @@ public sealed class RoleElementChangeRequest : IMessage<RoleElementChangeRequest
 	{
 		if (ElementType != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ElementType);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleElementChangeRequest : IMessage<RoleElementChangeRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

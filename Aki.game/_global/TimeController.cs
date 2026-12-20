@@ -155,9 +155,9 @@ public class TimeController : ControllerBase
 		{
 			TimeCheckRequest val = new TimeCheckRequest();
 			val.ClientTime = (long)Time.Instance.WorldTime;
-			val.Dilation = Time.Instance.TimeDilation;
+			val.Dilation = GameModeController.Instance.GetTimeCheckDilation();
 			val.RDilation = Time.Instance.FlowTimeDilation;
-			Net.Instance.Call((ERequestMessageId)28799, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)Response, 0);
+			Net.Instance.Call((ERequestMessageId)22521, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)Response, 0);
 		}
 		void Response(IMessage? msg, CallbackStatus? callbackStatus)
 		{

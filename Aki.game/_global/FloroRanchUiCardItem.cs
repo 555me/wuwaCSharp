@@ -123,7 +123,7 @@ public class FloroRanchUiCardItem : FloroRanchUiItemBase
 				{
 					if (floroRanchUiCardItem.TimerHandle != null)
 					{
-						Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchUiCardItem 已经有一个计时器在运行", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchUiCardItem 已经有一个计时器在运行", default(ReadOnlySpan<(string, object)>));
 						floroRanchUiCardItem.ClearTimerHandle();
 					}
 					floroRanchUiCardItem.WaitPromise = new CustomPromise<object>();
@@ -229,7 +229,7 @@ public class FloroRanchUiCardItem : FloroRanchUiItemBase
 				{
 					if (floroRanchUiCardItem.TimerHandle != null)
 					{
-						Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchUiCardItem 已经有一个计时器在运行", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchUiCardItem 已经有一个计时器在运行", default(ReadOnlySpan<(string, object)>));
 						floroRanchUiCardItem.ClearTimerHandle();
 					}
 					floroRanchUiCardItem.WaitPromise = new CustomPromise<object>();

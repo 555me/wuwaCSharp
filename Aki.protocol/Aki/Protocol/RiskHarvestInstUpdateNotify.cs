@@ -13,9 +13,9 @@ public sealed class RiskHarvestInstUpdateNotify : IMessage<RiskHarvestInstUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstInfosFieldNumber = 4;
+	public const int InstInfosFieldNumber = 14;
 
-	private static readonly FieldCodec<RiskHarvestInstInfo> _repeated_instInfos_codec = FieldCodec.ForMessage<RiskHarvestInstInfo>(34u, RiskHarvestInstInfo.Parser);
+	private static readonly FieldCodec<RiskHarvestInstInfo> _repeated_instInfos_codec = FieldCodec.ForMessage<RiskHarvestInstInfo>(114u, RiskHarvestInstInfo.Parser);
 
 	private readonly RepeatedField<RiskHarvestInstInfo> instInfos_ = new RepeatedField<RiskHarvestInstInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RiskHarvestInstUpdateNotify : IMessage<RiskHarvestInstUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

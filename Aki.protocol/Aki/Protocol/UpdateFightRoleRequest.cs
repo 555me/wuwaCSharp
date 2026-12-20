@@ -13,13 +13,13 @@ public sealed class UpdateFightRoleRequest : IMessage<UpdateFightRoleRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurRoleIdFieldNumber = 6;
+	public const int CurRoleIdFieldNumber = 12;
 
 	private int curRoleId_;
 
-	public const int RoleIdsFieldNumber = 15;
+	public const int RoleIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_roleIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> roleIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class UpdateFightRoleRequest : IMessage<UpdateFightRoleRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (CurRoleId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(CurRoleId);
 		}
-		roleIds_.WriteTo(ref output, _repeated_roleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class UpdateFightRoleRequest : IMessage<UpdateFightRoleRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				CurRoleId = input.ReadInt32();
-				break;
-			case 120u:
-			case 122u:
+			case 32u:
+			case 34u:
 				roleIds_.AddEntriesFrom(ref input, _repeated_roleIds_codec);
+				break;
+			case 96u:
+				CurRoleId = input.ReadInt32();
 				break;
 			}
 		}

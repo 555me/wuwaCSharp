@@ -11,15 +11,15 @@ public sealed class ActiveDragonPoolResponse : IMessage<ActiveDragonPoolResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int DragonPoolIdFieldNumber = 6;
+	public const int DragonPoolIdFieldNumber = 4;
 
 	private int dragonPoolId_;
 
-	public const int ActiveStatusFieldNumber = 14;
+	public const int ActiveStatusFieldNumber = 7;
 
 	private int activeStatus_;
 
@@ -180,17 +180,17 @@ public sealed class ActiveDragonPoolResponse : IMessage<ActiveDragonPoolResponse
 	{
 		if (DragonPoolId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(DragonPoolId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (ActiveStatus != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActiveStatus);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ActiveDragonPoolResponse : IMessage<ActiveDragonPoolResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 32u:
 				DragonPoolId = input.ReadInt32();
 				break;
-			case 88u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 112u:
+			case 56u:
 				ActiveStatus = input.ReadInt32();
 				break;
 			}

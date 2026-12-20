@@ -46,7 +46,10 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 		DarkTideCtx,
 		RecallInstMarkCtx,
 		FarmGoldCtx,
-		RoleTowerCtx
+		DiceGameInsCtx,
+		RoleTowerCtx,
+		MechaSyncCtx,
+		LordGymEnterCtx
 	}
 
 	private UnknownFieldSet _unknownFields;
@@ -121,7 +124,13 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 
 	public const int FarmGoldCtxFieldNumber = 35;
 
-	public const int RoleTowerCtxFieldNumber = 36;
+	public const int DiceGameInsCtxFieldNumber = 36;
+
+	public const int RoleTowerCtxFieldNumber = 37;
+
+	public const int MechaSyncCtxFieldNumber = 38;
+
+	public const int LordGymEnterCtxFieldNumber = 39;
 
 	private object enterCtx_;
 
@@ -802,6 +811,25 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public DiceGameInstanceContext DiceGameInsCtx
+	{
+		get
+		{
+			if (enterCtxCase_ != EnterCtxOneofCase.DiceGameInsCtx)
+			{
+				return null;
+			}
+			return (DiceGameInstanceContext)enterCtx_;
+		}
+		set
+		{
+			enterCtx_ = value;
+			enterCtxCase_ = ((value != null) ? EnterCtxOneofCase.DiceGameInsCtx : EnterCtxOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public RoleTowerCtx RoleTowerCtx
 	{
 		get
@@ -816,6 +844,44 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 		{
 			enterCtx_ = value;
 			enterCtxCase_ = ((value != null) ? EnterCtxOneofCase.RoleTowerCtx : EnterCtxOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public MechaSyncCtx MechaSyncCtx
+	{
+		get
+		{
+			if (enterCtxCase_ != EnterCtxOneofCase.MechaSyncCtx)
+			{
+				return null;
+			}
+			return (MechaSyncCtx)enterCtx_;
+		}
+		set
+		{
+			enterCtx_ = value;
+			enterCtxCase_ = ((value != null) ? EnterCtxOneofCase.MechaSyncCtx : EnterCtxOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public LordGymEnterCtx LordGymEnterCtx
+	{
+		get
+		{
+			if (enterCtxCase_ != EnterCtxOneofCase.LordGymEnterCtx)
+			{
+				return null;
+			}
+			return (LordGymEnterCtx)enterCtx_;
+		}
+		set
+		{
+			enterCtx_ = value;
+			enterCtxCase_ = ((value != null) ? EnterCtxOneofCase.LordGymEnterCtx : EnterCtxOneofCase.None);
 		}
 	}
 
@@ -946,8 +1012,17 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 		case EnterCtxOneofCase.FarmGoldCtx:
 			FarmGoldCtx = other.FarmGoldCtx.Clone();
 			break;
+		case EnterCtxOneofCase.DiceGameInsCtx:
+			DiceGameInsCtx = other.DiceGameInsCtx.Clone();
+			break;
 		case EnterCtxOneofCase.RoleTowerCtx:
 			RoleTowerCtx = other.RoleTowerCtx.Clone();
+			break;
+		case EnterCtxOneofCase.MechaSyncCtx:
+			MechaSyncCtx = other.MechaSyncCtx.Clone();
+			break;
+		case EnterCtxOneofCase.LordGymEnterCtx:
+			LordGymEnterCtx = other.LordGymEnterCtx.Clone();
 			break;
 		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
@@ -1127,7 +1202,19 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 		{
 			return false;
 		}
+		if (!object.Equals(DiceGameInsCtx, other.DiceGameInsCtx))
+		{
+			return false;
+		}
 		if (!object.Equals(RoleTowerCtx, other.RoleTowerCtx))
+		{
+			return false;
+		}
+		if (!object.Equals(MechaSyncCtx, other.MechaSyncCtx))
+		{
+			return false;
+		}
+		if (!object.Equals(LordGymEnterCtx, other.LordGymEnterCtx))
 		{
 			return false;
 		}
@@ -1283,9 +1370,21 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 		{
 			num ^= FarmGoldCtx.GetHashCode();
 		}
+		if (enterCtxCase_ == EnterCtxOneofCase.DiceGameInsCtx)
+		{
+			num ^= DiceGameInsCtx.GetHashCode();
+		}
 		if (enterCtxCase_ == EnterCtxOneofCase.RoleTowerCtx)
 		{
 			num ^= RoleTowerCtx.GetHashCode();
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.MechaSyncCtx)
+		{
+			num ^= MechaSyncCtx.GetHashCode();
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.LordGymEnterCtx)
+		{
+			num ^= LordGymEnterCtx.GetHashCode();
 		}
 		num ^= (int)enterCtxCase_;
 		if (_unknownFields != null)
@@ -1488,10 +1587,25 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 			output.WriteRawTag((byte)154, (byte)2);
 			output.WriteMessage((IMessage)(object)FarmGoldCtx);
 		}
-		if (enterCtxCase_ == EnterCtxOneofCase.RoleTowerCtx)
+		if (enterCtxCase_ == EnterCtxOneofCase.DiceGameInsCtx)
 		{
 			output.WriteRawTag((byte)162, (byte)2);
+			output.WriteMessage((IMessage)(object)DiceGameInsCtx);
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.RoleTowerCtx)
+		{
+			output.WriteRawTag((byte)170, (byte)2);
 			output.WriteMessage((IMessage)(object)RoleTowerCtx);
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.MechaSyncCtx)
+		{
+			output.WriteRawTag((byte)178, (byte)2);
+			output.WriteMessage((IMessage)(object)MechaSyncCtx);
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.LordGymEnterCtx)
+		{
+			output.WriteRawTag((byte)186, (byte)2);
+			output.WriteMessage((IMessage)(object)LordGymEnterCtx);
 		}
 		if (_unknownFields != null)
 		{
@@ -1644,9 +1758,21 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)FarmGoldCtx);
 		}
+		if (enterCtxCase_ == EnterCtxOneofCase.DiceGameInsCtx)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)DiceGameInsCtx);
+		}
 		if (enterCtxCase_ == EnterCtxOneofCase.RoleTowerCtx)
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)RoleTowerCtx);
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.MechaSyncCtx)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)MechaSyncCtx);
+		}
+		if (enterCtxCase_ == EnterCtxOneofCase.LordGymEnterCtx)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)LordGymEnterCtx);
 		}
 		if (_unknownFields != null)
 		{
@@ -1910,12 +2036,33 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 			}
 			FarmGoldCtx.MergeFrom(other.FarmGoldCtx);
 			break;
+		case EnterCtxOneofCase.DiceGameInsCtx:
+			if (DiceGameInsCtx == null)
+			{
+				DiceGameInsCtx = new DiceGameInstanceContext();
+			}
+			DiceGameInsCtx.MergeFrom(other.DiceGameInsCtx);
+			break;
 		case EnterCtxOneofCase.RoleTowerCtx:
 			if (RoleTowerCtx == null)
 			{
 				RoleTowerCtx = new RoleTowerCtx();
 			}
 			RoleTowerCtx.MergeFrom(other.RoleTowerCtx);
+			break;
+		case EnterCtxOneofCase.MechaSyncCtx:
+			if (MechaSyncCtx == null)
+			{
+				MechaSyncCtx = new MechaSyncCtx();
+			}
+			MechaSyncCtx.MergeFrom(other.MechaSyncCtx);
+			break;
+		case EnterCtxOneofCase.LordGymEnterCtx:
+			if (LordGymEnterCtx == null)
+			{
+				LordGymEnterCtx = new LordGymEnterCtx();
+			}
+			LordGymEnterCtx.MergeFrom(other.LordGymEnterCtx);
 			break;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -2327,6 +2474,17 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 			}
 			case 290u:
 			{
+				DiceGameInstanceContext diceGameInstanceContext = new DiceGameInstanceContext();
+				if (enterCtxCase_ == EnterCtxOneofCase.DiceGameInsCtx)
+				{
+					diceGameInstanceContext.MergeFrom(DiceGameInsCtx);
+				}
+				input.ReadMessage((IMessage)(object)diceGameInstanceContext);
+				DiceGameInsCtx = diceGameInstanceContext;
+				break;
+			}
+			case 298u:
+			{
 				RoleTowerCtx roleTowerCtx = new RoleTowerCtx();
 				if (enterCtxCase_ == EnterCtxOneofCase.RoleTowerCtx)
 				{
@@ -2334,6 +2492,28 @@ public sealed class EnterInstContext : IMessage<EnterInstContext>, IMessage, IEq
 				}
 				input.ReadMessage((IMessage)(object)roleTowerCtx);
 				RoleTowerCtx = roleTowerCtx;
+				break;
+			}
+			case 306u:
+			{
+				MechaSyncCtx mechaSyncCtx = new MechaSyncCtx();
+				if (enterCtxCase_ == EnterCtxOneofCase.MechaSyncCtx)
+				{
+					mechaSyncCtx.MergeFrom(MechaSyncCtx);
+				}
+				input.ReadMessage((IMessage)(object)mechaSyncCtx);
+				MechaSyncCtx = mechaSyncCtx;
+				break;
+			}
+			case 314u:
+			{
+				LordGymEnterCtx lordGymEnterCtx = new LordGymEnterCtx();
+				if (enterCtxCase_ == EnterCtxOneofCase.LordGymEnterCtx)
+				{
+					lordGymEnterCtx.MergeFrom(LordGymEnterCtx);
+				}
+				input.ReadMessage((IMessage)(object)lordGymEnterCtx);
+				LordGymEnterCtx = lordGymEnterCtx;
 				break;
 			}
 			}

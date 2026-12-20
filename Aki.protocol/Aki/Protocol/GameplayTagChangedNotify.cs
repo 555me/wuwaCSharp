@@ -13,13 +13,13 @@ public sealed class GameplayTagChangedNotify : IMessage<GameplayTagChangedNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 15;
+	public const int IdFieldNumber = 8;
 
 	private long id_;
 
-	public const int TagsFieldNumber = 5;
+	public const int TagsFieldNumber = 11;
 
-	private static readonly FieldCodec<GameplayTagData> _repeated_tags_codec = FieldCodec.ForMessage<GameplayTagData>(42u, GameplayTagData.Parser);
+	private static readonly FieldCodec<GameplayTagData> _repeated_tags_codec = FieldCodec.ForMessage<GameplayTagData>(90u, GameplayTagData.Parser);
 
 	private readonly RepeatedField<GameplayTagData> tags_ = new RepeatedField<GameplayTagData>();
 
@@ -142,12 +142,12 @@ public sealed class GameplayTagChangedNotify : IMessage<GameplayTagChangedNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		tags_.WriteTo(ref output, _repeated_tags_codec);
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(Id);
 		}
+		tags_.WriteTo(ref output, _repeated_tags_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class GameplayTagChangedNotify : IMessage<GameplayTagChangedNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
-				tags_.AddEntriesFrom(ref input, _repeated_tags_codec);
-				break;
-			case 120u:
+			case 64u:
 				Id = input.ReadInt64();
+				break;
+			case 90u:
+				tags_.AddEntriesFrom(ref input, _repeated_tags_codec);
 				break;
 			}
 		}

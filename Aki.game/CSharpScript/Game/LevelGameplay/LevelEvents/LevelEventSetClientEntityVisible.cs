@@ -15,12 +15,12 @@ public class LevelEventSetClientEntityVisible : LevelEventBase
 		SetEntityClientVisible val = (SetEntityClientVisible)(object)((inParams is SetEntityClientVisible) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "参数类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "参数类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (val.EntityIds == null || val.EntityIds.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "目标Entity未配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "目标Entity未配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (int entityId in val.EntityIds)
@@ -28,7 +28,7 @@ public class LevelEventSetClientEntityVisible : LevelEventBase
 			WorldEntity worldEntity = CreatureModel.Instance.GetEntityByPbDataId(entityId)?.Entity;
 			if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
 			{
-				Log.Instance.Warn((ELogModule)119, (ELogAuthor)32, "目标Entity不存在", new ReadOnlySpan<(string, object)>(("PbDataId", (object)entityId)));
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)32, "目标Entity不存在", new ReadOnlySpan<(string, object)>(("PbDataId", (object)entityId)));
 			}
 			else
 			{

@@ -34,11 +34,6 @@ public struct IRollBlockLaunchMethodRange : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRollBlockLaunchMethodRange GetRootAsIRollBlockLaunchMethodRange(ByteBuffer _bb)
 	{
 		return GetRootAsIRollBlockLaunchMethodRange(_bb, default);
@@ -60,60 +55,5 @@ public struct IRollBlockLaunchMethodRange : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRollBlockLaunchMethodRange> CreateIRollBlockLaunchMethodRange(FlatBufferBuilder builder, ERollBlockLaunchMethod Type = ERollBlockLaunchMethod.Interact, int TargetId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTargetId(builder, TargetId);
-		AddType(builder, Type);
-		return EndIRollBlockLaunchMethodRange(builder);
-	}
-
-	public static void StartIRollBlockLaunchMethodRange(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERollBlockLaunchMethod type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetId(FlatBufferBuilder builder, int targetId)
-	{
-		builder.AddInt(1, targetId, 0);
-	}
-
-	public static Offset<IRollBlockLaunchMethodRange> EndIRollBlockLaunchMethodRange(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRollBlockLaunchMethodRange>(builder.EndTable());
-	}
-
-	public IRollBlockLaunchMethodRangeT UnPack()
-	{
-		IRollBlockLaunchMethodRangeT rollBlockLaunchMethodRangeT = new IRollBlockLaunchMethodRangeT();
-		UnPackTo(rollBlockLaunchMethodRangeT);
-		return rollBlockLaunchMethodRangeT;
-	}
-
-	public void UnPackTo(IRollBlockLaunchMethodRangeT _o)
-	{
-		_o.Type = Type;
-		_o.TargetId = TargetId;
-	}
-
-	public static Offset<IRollBlockLaunchMethodRange> Pack(FlatBufferBuilder builder, IRollBlockLaunchMethodRangeT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRollBlockLaunchMethodRange(builder, _o.Type, _o.TargetId);
 	}
 }

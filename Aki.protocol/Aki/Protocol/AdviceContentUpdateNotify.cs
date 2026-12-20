@@ -13,13 +13,13 @@ public sealed class AdviceContentUpdateNotify : IMessage<AdviceContentUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 2;
 
 	private long id_;
 
-	public const int ContentsFieldNumber = 6;
+	public const int ContentsFieldNumber = 1;
 
-	private static readonly FieldCodec<PbAdviceContent> _repeated_contents_codec = FieldCodec.ForMessage<PbAdviceContent>(50u, PbAdviceContent.Parser);
+	private static readonly FieldCodec<PbAdviceContent> _repeated_contents_codec = FieldCodec.ForMessage<PbAdviceContent>(10u, PbAdviceContent.Parser);
 
 	private readonly RepeatedField<PbAdviceContent> contents_ = new RepeatedField<PbAdviceContent>();
 
@@ -145,7 +145,7 @@ public sealed class AdviceContentUpdateNotify : IMessage<AdviceContentUpdateNoti
 		contents_.WriteTo(ref output, _repeated_contents_codec);
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class AdviceContentUpdateNotify : IMessage<AdviceContentUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 10u:
 				contents_.AddEntriesFrom(ref input, _repeated_contents_codec);
 				break;
-			case 88u:
+			case 16u:
 				Id = input.ReadInt64();
 				break;
 			}

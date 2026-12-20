@@ -15,26 +15,28 @@ public class LevelEventEnableSplineMoveModel(int Id) : LevelEventBase(Id)
 
 	private TimerHandle? DelayExecuteHandle;
 
+	private int? TriggeredEntityId;
+
 	private readonly List<(ActionParams, GeneralContext)> DelayExecuteList = new List<(ActionParams, GeneralContext)>();
 
 	public override void ExecuteNew(ActionParams inParams, GeneralContext context, int? actionId = null)
 	{
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Invalid comparison between Unknown and I4
 		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Invalid comparison between Unknown and I4
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-		//IL_021a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0228: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022e: Invalid comparison between Unknown and I4
-		//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0203: Expected Obj, but got Unknown
-		//IL_029e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Invalid comparison between Unknown and I4
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Invalid comparison between Unknown and I4
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0248: Invalid comparison between Unknown and I4
+		//IL_0206: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021d: Expected Obj, but got Unknown
+		//IL_02b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
 		if (inParams == null)
 		{
 			FinishExecute(value: false);
@@ -42,6 +44,7 @@ public class LevelEventEnableSplineMoveModel(int Id) : LevelEventBase(Id)
 		}
 		InParams = (EnableSplineMoveModel?)(object)((inParams is EnableSplineMoveModel) ? inParams : null);
 		ISplineMoveConfig config = InParams.Config;
+		TriggeredEntityId = null;
 		TriggerContext triggerContext = context as TriggerContext;
 		if (triggerContext != null)
 		{
@@ -61,7 +64,7 @@ public class LevelEventEnableSplineMoveModel(int Id) : LevelEventBase(Id)
 		{
 			if ((int)type != 3)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)6, "EnableSplineMoveModel不接受此对象类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Target.Type)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)6, "EnableSplineMoveModel不接受此对象类型", new ReadOnlySpan<(string, object)>(("Type", (object)config.Target.Type)));
 				FinishExecute(value: false);
 				return;
 			}
@@ -86,7 +89,7 @@ public class LevelEventEnableSplineMoveModel(int Id) : LevelEventBase(Id)
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Type", config.Target.Type);
 				buffer[1] = ("ContextType", context.Type);
-				instance.Error((ELogModule)119, (ELogAuthor)6, "EnableSplineMoveModel: Triggered类型必须对应TriggerContext", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)122, (ELogAuthor)6, "EnableSplineMoveModel: Triggered类型必须对应TriggerContext", (ReadOnlySpan<(string, object)>)buffer);
 				FinishExecute(value: false);
 				return;
 			}
@@ -97,10 +100,11 @@ public class LevelEventEnableSplineMoveModel(int Id) : LevelEventBase(Id)
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Type", config.Target.Type);
 				buffer2[1] = ("ContextType", context.Type);
-				instance2.Error((ELogModule)119, (ELogAuthor)6, "EnableSplineMoveModel: 未找到合法的触发者实体", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)122, (ELogAuthor)6, "EnableSplineMoveModel: 未找到合法的触发者实体", (ReadOnlySpan<(string, object)>)buffer2);
 				FinishExecute(value: false);
 				return;
 			}
+			TriggeredEntityId = triggerContext.OtherEntityId;
 		}
 		BaseSplineMoveComponent baseSplineMoveComponent = ((val != null) ? val.GetComponent<BaseSplineMoveComponent>() : null);
 		if (baseSplineMoveComponent == null || !((EntityComponent)baseSplineMoveComponent).Valid)
@@ -142,36 +146,26 @@ public class LevelEventEnableSplineMoveModel(int Id) : LevelEventBase(Id)
 
 	protected override void OnUpdateGuarantee()
 	{
-		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Expected Obj, but got Unknown
-		//IL_004d: Expected Obj, but got Unknown
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Invalid comparison between Unknown and I4
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Invalid comparison between Unknown and I4
 		if (InParams == null)
 		{
 			return;
 		}
-		EnableSplineMoveModel val = new EnableSplineMoveModel
+		GuaranteeDisableSplineMoveParams guaranteeDisableSplineMoveParams = new GuaranteeDisableSplineMoveParams
 		{
-			Config = (ISplineMoveConfig)new ICloseSplineMove
-			{
-				Type = (ESplineMoveConfigType)1,
-				Target = InParams.Config.Target,
-				SplineEntityId = InParams.Config.SplineEntityId
-			}
+			TargetType = InParams.Config.Target.Type,
+			SplineEntityId = InParams.Config.SplineEntityId,
+			TriggeredEntityId = TriggeredEntityId
 		};
 		GuaranteeActionInfo p = new GuaranteeActionInfo
 		{
 			Name = EGuaranteeAction.DisableSplineMoveModel,
-			Params = (ActionParams?)(object)val
+			Params = (ActionParams?)(object)guaranteeDisableSplineMoveParams
 		};
 		ESplineMoveConfigType type = InParams.Config.Type;
 		if ((int)type != 0)

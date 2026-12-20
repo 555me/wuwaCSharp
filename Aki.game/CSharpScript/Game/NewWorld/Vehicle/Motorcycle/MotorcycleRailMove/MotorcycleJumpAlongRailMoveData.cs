@@ -73,7 +73,7 @@ public class MotorcycleJumpAlongRailMoveData(Entity owner, MotorcycleRailCompone
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: Spline is undefined", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: Spline is undefined", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		if (ParabolaMoveConfig.Duration <= 0f)
@@ -82,7 +82,7 @@ public class MotorcycleJumpAlongRailMoveData(Entity owner, MotorcycleRailCompone
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("SplineId", RelatedRail?.GetRailSplineId());
 			buffer[1] = ("Duration", ParabolaMoveConfig.Duration);
-			instance2.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: Duration有误", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: Duration有误", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		TRailMoveGetter? moveGetter = MoveGetter;
@@ -90,7 +90,7 @@ public class MotorcycleJumpAlongRailMoveData(Entity owner, MotorcycleRailCompone
 		{
 			Log instance3 = Log.Instance;
 			(string, object) reference2 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance3.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: 拿不到位置旋转", new ReadOnlySpan<(string, object)>(in reference2));
+			instance3.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: 拿不到位置旋转", new ReadOnlySpan<(string, object)>(in reference2));
 			return false;
 		}
 		CurrentLocation.FromUeVector(StartLocation);
@@ -102,7 +102,7 @@ public class MotorcycleJumpAlongRailMoveData(Entity owner, MotorcycleRailCompone
 		{
 			Log instance4 = Log.Instance;
 			(string, object) reference3 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance4.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: 拿不到速度", new ReadOnlySpan<(string, object)>(in reference3));
+			instance4.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: 拿不到速度", new ReadOnlySpan<(string, object)>(in reference3));
 			return false;
 		}
 		if (RailMoveContext.SourceVel.IsNearlyZero(1.0))
@@ -114,7 +114,7 @@ public class MotorcycleJumpAlongRailMoveData(Entity owner, MotorcycleRailCompone
 		{
 			Log instance5 = Log.Instance;
 			(string, object) reference4 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance5.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: 计算终点失败", new ReadOnlySpan<(string, object)>(in reference4));
+			instance5.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: 计算终点失败", new ReadOnlySpan<(string, object)>(in reference4));
 			return false;
 		}
 		TRailMoveChecker[] checkList = new TRailMoveChecker[2]
@@ -126,7 +126,7 @@ public class MotorcycleJumpAlongRailMoveData(Entity owner, MotorcycleRailCompone
 		{
 			Log instance6 = Log.Instance;
 			(string, object) reference5 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance6.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: 检查不通过", new ReadOnlySpan<(string, object)>(in reference5));
+			instance6.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] OnEnter Failed: 检查不通过", new ReadOnlySpan<(string, object)>(in reference5));
 			return false;
 		}
 		EndLocation.FromUeVector(RailMoveContext.RailMoveTarget.TargetLoc);
@@ -218,7 +218,7 @@ public class MotorcycleJumpAlongRailMoveData(Entity owner, MotorcycleRailCompone
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BlockingTime", BlockingTime);
 			buffer[1] = ("CurrentLocation", CurrentLocation);
-			instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] Finish move on blocking", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleJumpAlongRailMoveData] Finish move on blocking", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

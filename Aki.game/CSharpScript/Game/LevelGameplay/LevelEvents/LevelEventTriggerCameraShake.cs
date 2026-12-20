@@ -62,7 +62,7 @@ public class LevelEventTriggerCameraShake : LevelEventBase
 						buffer[0] = ("时长类型", val2.Duration.Type);
 						buffer[1] = ("时长", val2.Duration.Duration);
 						buffer[2] = ("限制最大时长", 60f);
-						instance.Error((ELogModule)119, (ELogAuthor)40, "振荡类型为无限或时长过长，取消振荡", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)122, (ELogAuthor)40, "振荡类型为无限或时长过长，取消振荡", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else if ((int)config.Type == 0)
 					{
@@ -121,7 +121,7 @@ public class LevelEventTriggerCameraShake : LevelEventBase
 						}
 						if (!val5.HasValue)
 						{
-							Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[TriggerCameraShake] 找不到对应的实体坐标", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)val4.CenterEntityId)));
+							Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[TriggerCameraShake] 找不到对应的实体坐标", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)val4.CenterEntityId)));
 						}
 						else
 						{
@@ -144,7 +144,7 @@ public class LevelEventTriggerCameraShake : LevelEventBase
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[TriggerCameraShake] 振荡时长检测失败，取消振荡", new ReadOnlySpan<(string, object)>(("CameraShakeClass", (object)csClass)));
+					Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[TriggerCameraShake] 振荡时长检测失败，取消振荡", new ReadOnlySpan<(string, object)>(("CameraShakeClass", (object)csClass)));
 				}
 			}
 		}), 100, "js_undefined");

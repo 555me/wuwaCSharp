@@ -7,6 +7,7 @@ public static class RouletteGridGenerator
 			ERouletteGridType.Explore => (RouletteGridBase)new RouletteGridExplore(), 
 			ERouletteGridType.Function => new RouletteGridFunction(), 
 			ERouletteGridType.EquipItem => new RouletteGridEquipItem(), 
+			ERouletteGridType.Stunt => new RouletteGridStunt(), 
 			_ => new RouletteGridExplore(), 
 		};
 	}

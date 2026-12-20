@@ -11,23 +11,23 @@ public sealed class MailReadResponse : IMessage<MailReadResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 2;
 
 	private string id_ = "";
 
-	public const int StateFieldNumber = 13;
+	public const int StateFieldNumber = 9;
 
 	private int state_;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ReadTimeFieldNumber = 15;
+	public const int ReadTimeFieldNumber = 4;
 
 	private long readTime_;
 
-	public const int ExpiryTimeFieldNumber = 3;
+	public const int ExpiryTimeFieldNumber = 14;
 
 	private long expiryTime_;
 
@@ -232,30 +232,30 @@ public sealed class MailReadResponse : IMessage<MailReadResponse>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ExpiryTime != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(ExpiryTime);
-		}
 		if (Id.Length != 0)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)18);
 			output.WriteString(Id);
-		}
-		if (State != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(State);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (ReadTime != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(ReadTime);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteEnum((int)ErrorCode);
+		}
+		if (State != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(State);
+		}
+		if (ExpiryTime != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(ExpiryTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class MailReadResponse : IMessage<MailReadResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ExpiryTime = input.ReadInt64();
-				break;
-			case 42u:
+			case 18u:
 				Id = input.ReadString();
 				break;
-			case 104u:
+			case 32u:
+				ReadTime = input.ReadInt64();
+				break;
+			case 64u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 72u:
 				State = input.ReadInt32();
 				break;
 			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 120u:
-				ReadTime = input.ReadInt64();
+				ExpiryTime = input.ReadInt64();
 				break;
 			}
 		}

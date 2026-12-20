@@ -13,37 +13,37 @@ public sealed class KurotatoSystemInfoNotify : IMessage<KurotatoSystemInfoNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 6;
+	public const int LevelIdFieldNumber = 1;
 
 	private int levelId_;
 
-	public const int VariableKeyNamesFieldNumber = 1;
+	public const int VariableKeyNamesFieldNumber = 6;
 
-	private static readonly Codec<string, string> _map_variableKeyNames_codec = new Codec<string, string>(FieldCodec.ForString(10u, ""), FieldCodec.ForString(18u, ""), 10u);
+	private static readonly Codec<string, string> _map_variableKeyNames_codec = new Codec<string, string>(FieldCodec.ForString(10u, ""), FieldCodec.ForString(18u, ""), 50u);
 
 	private readonly MapField<string, string> variableKeyNames_ = new MapField<string, string>();
 
-	public const int ItemPanelPbDataFieldNumber = 3;
+	public const int ItemPanelPbDataFieldNumber = 9;
 
 	private KurotatoItemPanelPbData itemPanelPbData_;
 
-	public const int WeaponPanelPbDataFieldNumber = 2;
+	public const int WeaponPanelPbDataFieldNumber = 8;
 
 	private KurotatoWeaponPanelPbData weaponPanelPbData_;
 
-	public const int PropertyValuesFieldNumber = 11;
+	public const int PropertyValuesFieldNumber = 13;
 
-	private static readonly Codec<int, int> _map_propertyValues_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 90u);
+	private static readonly Codec<int, int> _map_propertyValues_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
 
 	private readonly MapField<int, int> propertyValues_ = new MapField<int, int>();
 
-	public const int LockedPropertyValuesFieldNumber = 10;
+	public const int LockedPropertyValuesFieldNumber = 2;
 
-	private static readonly Codec<int, int> _map_lockedPropertyValues_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 82u);
+	private static readonly Codec<int, int> _map_lockedPropertyValues_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 18u);
 
 	private readonly MapField<int, int> lockedPropertyValues_ = new MapField<int, int>();
 
-	public const int CharacterIdFieldNumber = 8;
+	public const int CharacterIdFieldNumber = 15;
 
 	private int characterId_;
 
@@ -255,29 +255,29 @@ public sealed class KurotatoSystemInfoNotify : IMessage<KurotatoSystemInfoNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (LevelId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(LevelId);
+		}
+		lockedPropertyValues_.WriteTo(ref output, _map_lockedPropertyValues_codec);
 		variableKeyNames_.WriteTo(ref output, _map_variableKeyNames_codec);
 		if (weaponPanelPbData_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)WeaponPanelPbData);
 		}
 		if (itemPanelPbData_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)ItemPanelPbData);
 		}
-		if (LevelId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(LevelId);
-		}
+		propertyValues_.WriteTo(ref output, _map_propertyValues_codec);
 		if (CharacterId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(CharacterId);
 		}
-		lockedPropertyValues_.WriteTo(ref output, _map_lockedPropertyValues_codec);
-		propertyValues_.WriteTo(ref output, _map_propertyValues_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -372,34 +372,34 @@ public sealed class KurotatoSystemInfoNotify : IMessage<KurotatoSystemInfoNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				variableKeyNames_.AddEntriesFrom(ref input, _map_variableKeyNames_codec);
+			case 8u:
+				LevelId = input.ReadInt32();
 				break;
 			case 18u:
+				lockedPropertyValues_.AddEntriesFrom(ref input, _map_lockedPropertyValues_codec);
+				break;
+			case 50u:
+				variableKeyNames_.AddEntriesFrom(ref input, _map_variableKeyNames_codec);
+				break;
+			case 66u:
 				if (weaponPanelPbData_ == null)
 				{
 					WeaponPanelPbData = new KurotatoWeaponPanelPbData();
 				}
 				input.ReadMessage((IMessage)(object)WeaponPanelPbData);
 				break;
-			case 26u:
+			case 74u:
 				if (itemPanelPbData_ == null)
 				{
 					ItemPanelPbData = new KurotatoItemPanelPbData();
 				}
 				input.ReadMessage((IMessage)(object)ItemPanelPbData);
 				break;
-			case 48u:
-				LevelId = input.ReadInt32();
-				break;
-			case 64u:
-				CharacterId = input.ReadInt32();
-				break;
-			case 82u:
-				lockedPropertyValues_.AddEntriesFrom(ref input, _map_lockedPropertyValues_codec);
-				break;
-			case 90u:
+			case 106u:
 				propertyValues_.AddEntriesFrom(ref input, _map_propertyValues_codec);
+				break;
+			case 120u:
+				CharacterId = input.ReadInt32();
 				break;
 			}
 		}

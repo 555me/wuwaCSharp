@@ -11,7 +11,7 @@ public sealed class RoguelikeResultRequest : IMessage<RoguelikeResultRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 9;
+	public const int InstIdFieldNumber = 15;
 
 	private int instId_;
 
@@ -126,7 +126,7 @@ public sealed class RoguelikeResultRequest : IMessage<RoguelikeResultRequest>, I
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoguelikeResultRequest : IMessage<RoguelikeResultRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

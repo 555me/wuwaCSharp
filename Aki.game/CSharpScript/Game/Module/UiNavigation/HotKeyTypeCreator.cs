@@ -116,7 +116,7 @@ public class HotKeyTypeCreator
 						}
 						goto IL_0192;
 					}
-					Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "快捷键类型不存在!代码未进行注册", new ReadOnlySpan<(string, object)>(("Type", (object)typeId)));
+					Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "快捷键类型不存在!代码未进行注册", new ReadOnlySpan<(string, object)>(("Type", (object)typeId)));
 					result = null;
 				}
 				goto end_IL_0007;

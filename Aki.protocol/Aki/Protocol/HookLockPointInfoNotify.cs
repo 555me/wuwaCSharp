@@ -11,11 +11,11 @@ public sealed class HookLockPointInfoNotify : IMessage<HookLockPointInfoNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HookLockPointEntityIdFieldNumber = 11;
+	public const int HookLockPointEntityIdFieldNumber = 15;
 
 	private long hookLockPointEntityId_;
 
-	public const int IsDisabledFieldNumber = 3;
+	public const int IsDisabledFieldNumber = 11;
 
 	private bool isDisabled_;
 
@@ -153,12 +153,12 @@ public sealed class HookLockPointInfoNotify : IMessage<HookLockPointInfoNotify>,
 	{
 		if (IsDisabled)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(IsDisabled);
 		}
 		if (HookLockPointEntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(HookLockPointEntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class HookLockPointInfoNotify : IMessage<HookLockPointInfoNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 88u:
 				IsDisabled = input.ReadBool();
 				break;
-			case 88u:
+			case 120u:
 				HookLockPointEntityId = input.ReadInt64();
 				break;
 			}

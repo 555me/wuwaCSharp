@@ -11,15 +11,15 @@ public sealed class EntityBuffProducerOperateResponse : IMessage<EntityBuffProdu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int OpTypeFieldNumber = 11;
+	public const int OpTypeFieldNumber = 12;
 
 	private BuffOperateType opType_;
 
-	public const int OpEntityIdFieldNumber = 7;
+	public const int OpEntityIdFieldNumber = 6;
 
 	private long opEntityId_;
 
@@ -178,20 +178,20 @@ public sealed class EntityBuffProducerOperateResponse : IMessage<EntityBuffProdu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (OpEntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(OpEntityId);
 		}
 		if (OpType != BuffOperateType.AddBuff)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)OpType);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class EntityBuffProducerOperateResponse : IMessage<EntityBuffProdu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 56u:
+			case 48u:
 				OpEntityId = input.ReadInt64();
 				break;
-			case 88u:
+			case 96u:
 				OpType = (BuffOperateType)input.ReadEnum();
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

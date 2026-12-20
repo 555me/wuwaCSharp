@@ -8,7 +8,5 @@ public enum EExecBattleActionType : byte
 	SetMonsterMoveTarget,
 	ExitMonsterMoveTarget,
 	SetMonsterMoveWithSpline,
-	ExitMonsterMoveWithSpline,
-	AssistCharacterMoveToPoint,
-	AssistCharacterStopMoveToPoint
+	ExitMonsterMoveWithSpline
 }

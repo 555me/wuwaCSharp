@@ -13,13 +13,13 @@ public sealed class SolarSchoolSaveResponse : IMessage<SolarSchoolSaveResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int FlowFieldNumber = 11;
+	public const int FlowFieldNumber = 2;
 
-	private static readonly FieldCodec<SolarSchoolFlowPb> _repeated_flow_codec = FieldCodec.ForMessage<SolarSchoolFlowPb>(90u, SolarSchoolFlowPb.Parser);
+	private static readonly FieldCodec<SolarSchoolFlowPb> _repeated_flow_codec = FieldCodec.ForMessage<SolarSchoolFlowPb>(18u, SolarSchoolFlowPb.Parser);
 
 	private readonly RepeatedField<SolarSchoolFlowPb> flow_ = new RepeatedField<SolarSchoolFlowPb>();
 
@@ -145,7 +145,7 @@ public sealed class SolarSchoolSaveResponse : IMessage<SolarSchoolSaveResponse>,
 		flow_.WriteTo(ref output, _repeated_flow_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class SolarSchoolSaveResponse : IMessage<SolarSchoolSaveResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 90u:
+			case 18u:
 				flow_.AddEntriesFrom(ref input, _repeated_flow_codec);
 				break;
-			case 120u:
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -161,7 +161,7 @@ public class SceneInteractionManager : IStaticVariableResetter
 		UWorld world = GlobalData.World;
 		if (world == null)
 		{
-			Log.Instance.Error((ELogModule)79, (ELogAuthor)11, "错误，获取不到World", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)81, (ELogAuthor)11, "错误，获取不到World", default(ReadOnlySpan<(string, object)>));
 			return -1;
 		}
 		string text = inLevelName;
@@ -439,7 +439,7 @@ public class SceneInteractionManager : IStaticVariableResetter
 		int num = WaterObjects.FindIndex((SceneObjectWaterEffect value) => value == objectParam);
 		if (num == -1)
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "要移除的SceneObjectWaterEffect不存在队列中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)26, "要移除的SceneObjectWaterEffect不存在队列中", default(ReadOnlySpan<(string, object)>));
 			if (objectParam != null)
 			{
 				objectParam.BeforeUnregistered();
@@ -464,7 +464,7 @@ public class SceneInteractionManager : IStaticVariableResetter
 		int num = AirWallObjects.FindIndex((SceneObjectAirWallEffect value) => value == objectParam);
 		if (num == -1)
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)32, "要移除的SceneObjectAirWallEffect不存在队列中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)32, "要移除的SceneObjectAirWallEffect不存在队列中", default(ReadOnlySpan<(string, object)>));
 			if (objectParam != null)
 			{
 				objectParam.BeforeUnregistered();

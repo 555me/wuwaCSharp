@@ -11,19 +11,19 @@ public sealed class FloroRanchPlayGachaRequest : IMessage<FloroRanchPlayGachaReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 7;
+	public const int SubInsIdFieldNumber = 2;
 
 	private int subInsId_;
 
-	public const int CardIdFieldNumber = 10;
+	public const int CardIdFieldNumber = 8;
 
 	private int cardId_;
 
-	public const int IncIdFieldNumber = 11;
+	public const int IncIdFieldNumber = 4;
 
 	private int incId_;
 
@@ -205,25 +205,25 @@ public sealed class FloroRanchPlayGachaRequest : IMessage<FloroRanchPlayGachaReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ActivityId);
-		}
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SubInsId);
-		}
-		if (CardId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(CardId);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(IncId);
+		}
+		if (CardId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(CardId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class FloroRanchPlayGachaRequest : IMessage<FloroRanchPlayGachaReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 56u:
+			case 16u:
 				SubInsId = input.ReadInt32();
 				break;
-			case 80u:
+			case 32u:
+				IncId = input.ReadInt32();
+				break;
+			case 64u:
 				CardId = input.ReadInt32();
 				break;
-			case 88u:
-				IncId = input.ReadInt32();
+			case 72u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

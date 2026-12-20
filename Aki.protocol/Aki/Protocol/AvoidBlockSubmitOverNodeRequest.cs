@@ -11,23 +11,23 @@ public sealed class AvoidBlockSubmitOverNodeRequest : IMessage<AvoidBlockSubmitO
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 4;
+	public const int TreeOwnerIdFieldNumber = 2;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 3;
+	public const int TreeIncIdFieldNumber = 1;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 10;
+	public const int NodeIdFieldNumber = 14;
 
 	private int nodeId_;
 
-	public const int WinFieldNumber = 9;
+	public const int WinFieldNumber = 10;
 
 	private bool win_;
 
-	public const int ScoreFieldNumber = 15;
+	public const int ScoreFieldNumber = 13;
 
 	private int score_;
 
@@ -234,28 +234,28 @@ public sealed class AvoidBlockSubmitOverNodeRequest : IMessage<AvoidBlockSubmitO
 	{
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(TreeIncId);
 		}
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TreeOwnerId);
 		}
 		if (Win)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteBool(Win);
-		}
-		if (NodeId != 0)
-		{
 			output.WriteRawTag((byte)80);
-			output.WriteInt32(NodeId);
+			output.WriteBool(Win);
 		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Score);
+		}
+		if (NodeId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(NodeId);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class AvoidBlockSubmitOverNodeRequest : IMessage<AvoidBlockSubmitO
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 32u:
+			case 16u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 72u:
+			case 80u:
 				Win = input.ReadBool();
 				break;
-			case 80u:
-				NodeId = input.ReadInt32();
-				break;
-			case 120u:
+			case 104u:
 				Score = input.ReadInt32();
+				break;
+			case 112u:
+				NodeId = input.ReadInt32();
 				break;
 			}
 		}

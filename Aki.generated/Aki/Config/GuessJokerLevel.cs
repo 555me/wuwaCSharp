@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct GuessJokerLevel : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? FailTextCache;
+	private Dictionary<int, string>? FailTextCache;
 
-	private FrozenDictionary<int, string>? WinTextCache;
+	private Dictionary<int, string>? WinTextCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -477,7 +476,7 @@ public struct GuessJokerLevel : IFlatbufferObject
 	{
 		if (FailTextCache == null)
 		{
-			FailTextCache = FailTextIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			FailTextCache = FailTextIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -485,19 +484,7 @@ public struct GuessJokerLevel : IFlatbufferObject
 	{
 		if (WinTextCache == null)
 		{
-			WinTextCache = WinTextIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			WinTextCache = WinTextIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetFailTextFrozenDict()
-	{
-		EnsureFailTextCacheIfNeeded();
-		return FailTextCache;
-	}
-
-	public FrozenDictionary<int, string> GetWinTextFrozenDict()
-	{
-		EnsureWinTextCacheIfNeeded();
-		return WinTextCache;
 	}
 }

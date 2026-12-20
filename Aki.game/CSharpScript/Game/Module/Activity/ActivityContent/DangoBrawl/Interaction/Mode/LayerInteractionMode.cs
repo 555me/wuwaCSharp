@@ -74,7 +74,7 @@ public sealed class LayerInteractionMode : IInteractionMode
 				}
 				else if (layerInteractionMode.InteractionFsm.IsHolding())
 				{
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[LayerInteractionMode] TryExit 拒绝：有道具放不下", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[LayerInteractionMode] TryExit 拒绝：有道具放不下", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -97,7 +97,7 @@ public sealed class LayerInteractionMode : IInteractionMode
 						}
 						goto IL_0235;
 					}
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[LayerInteractionMode] TryExit 拒绝：请先放下吸附物品", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[LayerInteractionMode] TryExit 拒绝：请先放下吸附物品", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				goto end_IL_000e;
@@ -116,7 +116,7 @@ public sealed class LayerInteractionMode : IInteractionMode
 						}
 						goto IL_01e6;
 					}
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[LayerInteractionMode] 退出补发超过 3 轮仍有新操作，剩余按服务器锚点回滚", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[LayerInteractionMode] 退出补发超过 3 轮仍有新操作，剩余按服务器锚点回滚", default(ReadOnlySpan<(string, object)>));
 				}
 				goto IL_0235;
 				IL_011b:
@@ -125,7 +125,7 @@ public sealed class LayerInteractionMode : IInteractionMode
 					_003Cround_003E5__2 = 0;
 					goto IL_0225;
 				}
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[LayerInteractionMode] TryExit 首次 Flush 失败：退出失败，请重试", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[LayerInteractionMode] TryExit 首次 Flush 失败：退出失败，请重试", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_01e6:
@@ -134,7 +134,7 @@ public sealed class LayerInteractionMode : IInteractionMode
 					_003Cround_003E5__2++;
 					goto IL_0225;
 				}
-				Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[LayerInteractionMode] TryExit 补发 Flush 失败：退出失败，请重试", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[LayerInteractionMode] TryExit 补发 Flush 失败：退出失败，请重试", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_000e;
 				IL_0235:
@@ -225,12 +225,12 @@ public sealed class LayerInteractionMode : IInteractionMode
 		}
 		if (InteractionFsm.IsBlocking())
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[LayerInteractionMode] TryEnter 拒绝：请先处理选中道具", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[LayerInteractionMode] TryEnter 拒绝：请先处理选中道具", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (ActivityDangoBrawlController.Instance.IsBagOperatePending)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[协议闸门] 拒绝进入分层：上一发背包操作未回包", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[协议闸门] 拒绝进入分层：上一发背包操作未回包", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		m_IsActive = true;

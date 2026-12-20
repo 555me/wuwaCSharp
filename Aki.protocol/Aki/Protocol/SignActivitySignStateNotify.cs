@@ -11,11 +11,11 @@ public sealed class SignActivitySignStateNotify : IMessage<SignActivitySignState
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int IndexFieldNumber = 2;
+	public const int IndexFieldNumber = 13;
 
 	private int index_;
 
@@ -178,11 +178,6 @@ public sealed class SignActivitySignStateNotify : IMessage<SignActivitySignState
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(Index);
-		}
 		if (SignState != SignState.Lock)
 		{
 			output.WriteRawTag((byte)56);
@@ -190,8 +185,13 @@ public sealed class SignActivitySignStateNotify : IMessage<SignActivitySignState
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
+		}
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class SignActivitySignStateNotify : IMessage<SignActivitySignState
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Index = input.ReadInt32();
-				break;
 			case 56u:
 				SignState = (SignState)input.ReadEnum();
 				break;
-			case 64u:
+			case 88u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 104u:
+				Index = input.ReadInt32();
 				break;
 			}
 		}

@@ -8,11 +8,6 @@ public struct ITetrisTriggerDelayFall : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITetrisTriggerDelayFall GetRootAsITetrisTriggerDelayFall(ByteBuffer _bb)
 	{
 		return GetRootAsITetrisTriggerDelayFall(_bb, default);
@@ -34,40 +29,5 @@ public struct ITetrisTriggerDelayFall : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartITetrisTriggerDelayFall(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<ITetrisTriggerDelayFall> EndITetrisTriggerDelayFall(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITetrisTriggerDelayFall>(builder.EndTable());
-	}
-
-	public ITetrisTriggerDelayFallT UnPack()
-	{
-		ITetrisTriggerDelayFallT tetrisTriggerDelayFallT = new ITetrisTriggerDelayFallT();
-		UnPackTo(tetrisTriggerDelayFallT);
-		return tetrisTriggerDelayFallT;
-	}
-
-	public void UnPackTo(ITetrisTriggerDelayFallT _o)
-	{
-	}
-
-	public static Offset<ITetrisTriggerDelayFall> Pack(FlatBufferBuilder builder, ITetrisTriggerDelayFallT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartITetrisTriggerDelayFall(builder);
-		return EndITetrisTriggerDelayFall(builder);
 	}
 }

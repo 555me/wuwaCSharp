@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Aki.Config;
 using CSharpScript.Game.Module.Inventory;
-using CSharpScript.Game.Module.Item;
 
 namespace CSharpScript.Game.Module.Reward;
 
@@ -93,7 +92,7 @@ public class RewardConfig : ConfigBase
 				}
 			}
 		}
-		CSharpScript.Game.Module.Item.ItemConfig itemConfig = CSharpScript.Game.Module.Item.ItemConfig.Instance;
+		InventoryConfig inventoryConfig = InventoryConfig.Instance;
 		List<TItem> list = new List<TItem>(dictionary.Count);
 		foreach (KeyValuePair<int, int> item in dictionary)
 		{
@@ -105,30 +104,9 @@ public class RewardConfig : ConfigBase
 		}
 		list.Sort((TItem a, TItem b) =>
 		{
-			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			Nullable config = itemConfig.GetConfig(a.ItemData.ItemId);
-			Nullable config2 = itemConfig.GetConfig(b.ItemData.ItemId);
-			if (config.HasValue && config2.HasValue)
-			{
-				ItemInfo value = config.Value;
-				int qualityId = value.QualityId;
-				value = config2.Value;
-				if (qualityId != value.QualityId)
-				{
-					value = config2.Value;
-					int qualityId2 = value.QualityId;
-					value = config.Value;
-					return qualityId2 - value.QualityId;
-				}
-			}
-			return a.ItemData.ItemId - b.ItemData.ItemId;
+			int num = inventoryConfig.GetItemConfigData(a.ItemData.ItemId)?.QualityId ?? 0;
+			int num2 = inventoryConfig.GetItemConfigData(b.ItemData.ItemId)?.QualityId ?? 0;
+			return (num != num2) ? (num2 - num) : (a.ItemData.ItemId - b.ItemData.ItemId);
 		});
 		return list;
 	}
@@ -290,7 +268,7 @@ public class RewardConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("into_bag_list_low_count");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "慢速模式最大数量无法找到, 请检测c.参数字段\"into_bag_list_low_count\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "慢速模式最大数量无法找到, 请检测c.参数字段\"into_bag_list_low_count\"", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!intConfig.HasValue || intConfig.Value < 0)
 		{
@@ -304,7 +282,7 @@ public class RewardConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("into_bag_list_fast_count");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "快速模式最大数量无法找到, 请检测c.参数字段\"into_bag_list_fast_count\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "快速模式最大数量无法找到, 请检测c.参数字段\"into_bag_list_fast_count\"", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!intConfig.HasValue || intConfig.Value < 0)
 		{
@@ -318,7 +296,7 @@ public class RewardConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("into_bag_next_item_low_time");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "慢速模式下一个物品进包时间无法找到, 请检测c.参数字段\"into_bag_next_item_low_time\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "慢速模式下一个物品进包时间无法找到, 请检测c.参数字段\"into_bag_next_item_low_time\"", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!intConfig.HasValue || intConfig.Value < 0)
 		{
@@ -332,7 +310,7 @@ public class RewardConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("into_bag_next_item_fast_time");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "快速模式下一个物品进包时间无法找到, 请检测c.参数字段\"into_bag_next_item_fast_time\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "快速模式下一个物品进包时间无法找到, 请检测c.参数字段\"into_bag_next_item_fast_time\"", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!intConfig.HasValue || intConfig.Value < 0)
 		{
@@ -346,7 +324,7 @@ public class RewardConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("item_list_max_size");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "外入包列表最大数量无法找到, 请检测c.参数字段\"item_list_max_size\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "外入包列表最大数量无法找到, 请检测c.参数字段\"item_list_max_size\"", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!intConfig.HasValue || intConfig.Value < 0)
 		{
@@ -360,7 +338,7 @@ public class RewardConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("into_bag_show_time");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "入包每个物品的显示时间无法找到, 请检测c.参数字段\"into_bag_show_time\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "入包每个物品的显示时间无法找到, 请检测c.参数字段\"into_bag_show_time\"", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!intConfig.HasValue || intConfig.Value < 0)
 		{
@@ -374,7 +352,7 @@ public class RewardConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("into_bag_next_item_time");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "下一个物品添加进来的时间无法找到, 请检测c.参数字段\"into_bag_next_item_time\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "下一个物品添加进来的时间无法找到, 请检测c.参数字段\"into_bag_next_item_time\"", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!intConfig.HasValue || intConfig.Value < 0)
 		{
@@ -388,7 +366,7 @@ public class RewardConfig : ConfigBase
 		int? intConfig = ConfigCommonParamById.GetIntConfig("into_bag_slide_time");
 		if (!intConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)61, (ELogAuthor)8, "上滑时间无法找到, 请检测c.参数字段\"into_bag_slide_time\"", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)63, (ELogAuthor)8, "上滑时间无法找到, 请检测c.参数字段\"into_bag_slide_time\"", default(ReadOnlySpan<(string, object)>));
 		}
 		if (!intConfig.HasValue || intConfig.Value < 0)
 		{

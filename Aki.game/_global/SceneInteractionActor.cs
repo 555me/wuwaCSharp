@@ -38,6 +38,48 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		public readonly bool JumpToEnd = jumpToEnd;
 	}
 
+	internal sealed class DestructibleDelegateOwnerRegistry : IStaticVariableResetter
+	{
+		private static WeakMap<AKuroDestructibleActor, SceneInteractionActor>? Owners;
+
+		static DestructibleDelegateOwnerRegistry()
+		{
+			StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
+		}
+
+		public static void SetOwner(AKuroDestructibleActor destructibleActor, SceneInteractionActor owner)
+		{
+			if (Owners == null)
+			{
+				Owners = new WeakMap<AKuroDestructibleActor, SceneInteractionActor>();
+			}
+			Owners.Set(destructibleActor, owner);
+		}
+
+		public static bool TryReleaseOwner(AKuroDestructibleActor destructibleActor, SceneInteractionActor expectedOwner)
+		{
+			SceneInteractionActor sceneInteractionActor = default;
+			if (Owners == null || !Owners.TryGetValue(destructibleActor, ref sceneInteractionActor) || sceneInteractionActor != expectedOwner)
+			{
+				return false;
+			}
+			Owners.Remove(destructibleActor);
+			return true;
+		}
+
+		public static void CreateStaticDefaultValue()
+		{
+			Owners?.Clear();
+			Owners = new WeakMap<AKuroDestructibleActor, SceneInteractionActor>();
+		}
+
+		public static void ResetStaticDefaultValue()
+		{
+			Owners?.Clear();
+			Owners = null;
+		}
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 24)]
 	protected ref struct __SetOverrideSeqBindActor_FunctionParams
 	{
@@ -259,6 +301,8 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 
 	private HashSet<AKuroDestructibleActor>? SkeletalMeshDestructibleActorsInternal;
 
+	private HashSet<AKuroDestructibleActor>? BoundDestructibleActors;
+
 	private int DebugTickId = -1;
 
 	private List<BP_EffectActor_C> PendingStateEffects = new List<BP_EffectActor_C>();
@@ -275,17 +319,19 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 
 	public Dictionary<int, int> AkEventPostHandle = new Dictionary<int, int>();
 
-	public Action? OverrideEffectParmaFunc;
-
 	private Dictionary<string, AActor>? OverrideSeqBindActors;
 
 	private bool IsAbpAnimPlayEnd;
 
 	private List<int>? TagCharDaHandleList;
 
+	private readonly Dictionary<(string ReferenceActorKey, FName ParameterName), SceneInteractionEffectParameterBinding> ActorEffectParameterBindings = new Dictionary<(string, FName), SceneInteractionEffectParameterBinding>();
+
+	private readonly Dictionary<(string ReferenceActorKey, FName ParameterName), SceneInteractionMeshParameterBinding> ActorMeshParameterBindings = new Dictionary<(string, FName), SceneInteractionMeshParameterBinding>();
+
 	private Action<int>? OnEffectFinishCallback;
 
-	private Action<ELoadEffectResult, int>? OnEffectPlayingCallback;
+	private Action<ELoadEffectResult, int, bool>? OnEffectPlayingCallback;
 
 	public const string __ObjectPath = "/Game/Aki/TypeScript/Game/Render/Scene/Item/SceneInteractionActor.SceneInteractionActor_C";
 
@@ -736,7 +782,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			buffer[0] = ("PbDataId", PbDataId);
 			buffer[1] = ("LevelName", LevelName);
 			buffer[2] = ("BindingName", bindingName);
-			instance.Error((ELogModule)130, (ELogAuthor)40, "[SetOverrideSeqBindActor] 传入的Actor无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)133, (ELogAuthor)40, "[SetOverrideSeqBindActor] 传入的Actor无效", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -831,6 +877,9 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 
 	protected virtual void ReceiveEndPlay_Implementation(EEndPlayReason EndPlayReason)
 	{
+		ClearActorEffectParameterBindings();
+		ClearActorMeshParameterBindings();
+		UnbindDestructibleDelegates();
 		if (BasePlatformInternal != null)
 		{
 			ActorSystem.Instance.Put("SceneInteractionActor.ReceiveEndPlay1", (AActor)(object)BasePlatformInternal, (TClearFunction)null);
@@ -1201,15 +1250,13 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		{
 			ActiveEffectInfoMap?.Remove(handle);
 		};
-		OnEffectPlayingCallback = (ELoadEffectResult _, int handle) =>
+		OnEffectPlayingCallback = (ELoadEffectResult result, int handle, bool notifyAllEffectPlaying) =>
 		{
-			if (((UnrealObject)this).IsValid())
+			if (((UnrealObject)this).IsValid() && result == ELoadEffectResult.Success && EffectSystem.Instance.IsValid(handle) && ActiveEffectInfoMap != null && ActiveEffectInfoMap.TryGetValue(handle, out EffectInfo value) && ((UnrealObject)value.Effect).IsValid() && value.Effect.EffectComponent == handle)
 			{
-				if (ActiveEffectInfoMap != null && ActiveEffectInfoMap.TryGetValue(handle, out EffectInfo value))
-				{
-					value.IsPlaying = true;
-				}
-				if (CheckAllEffectPlaying())
+				value.IsPlaying = true;
+				EventSystem.Instance.EmitWithTarget(this, EEventName.OnSceneInteractionEffectPlaybackReady, handle);
+				if (notifyAllEffectPlaying && CheckAllEffectPlaying())
 				{
 					EventSystem.Instance.Emit(EEventName.OnSceneInteractionAllEffectPlaying, HandleId);
 				}
@@ -1303,12 +1350,34 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 				}
 			}
 		}
-		if (SkeletalMeshDestructibleActors != null && SkeletalMeshDestructibleActors.Count > 0)
+		UnbindDestructibleDelegates();
+		HashSet<AKuroDestructibleActor> skeletalMeshDestructibleActorsInternal = SkeletalMeshDestructibleActorsInternal;
+		if (skeletalMeshDestructibleActorsInternal != null && skeletalMeshDestructibleActorsInternal.Count > 0)
 		{
 			SkeletalMeshDestructibleActorInitCount = 0;
-			foreach (AKuroDestructibleActor skeletalMeshDestructibleActor in SkeletalMeshDestructibleActors)
+			foreach (AKuroDestructibleActor item2 in SkeletalMeshDestructibleActorsInternal)
 			{
-				skeletalMeshDestructibleActor.TrunksInitializedDelegate.Bind((Action)OnTrunksInitialized);
+				if (item2 == null || !((UnrealObject)item2).IsValid())
+				{
+					SkeletalMeshDestructibleActorInitCount++;
+					continue;
+				}
+				if (item2.IsTrunksInitialized())
+				{
+					SkeletalMeshDestructibleActorInitCount++;
+					continue;
+				}
+				item2.TrunksInitializedDelegate.Bind((Action)OnTrunksInitialized);
+				DestructibleDelegateOwnerRegistry.SetOwner(item2, this);
+				if (BoundDestructibleActors == null)
+				{
+					BoundDestructibleActors = new HashSet<AKuroDestructibleActor>();
+				}
+				BoundDestructibleActors.Add(item2);
+			}
+			if (SkeletalMeshDestructibleActorInitCount >= SkeletalMeshDestructibleActorsInternal.Count)
+			{
+				OnInitCallback?.Invoke();
 			}
 		}
 		else
@@ -1321,8 +1390,28 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		}
 	}
 
+	private void UnbindDestructibleDelegates()
+	{
+		if (BoundDestructibleActors == null)
+		{
+			return;
+		}
+		foreach (AKuroDestructibleActor boundDestructibleActor in BoundDestructibleActors)
+		{
+			if (DestructibleDelegateOwnerRegistry.TryReleaseOwner(boundDestructibleActor, this) && ((UnrealObject)boundDestructibleActor).IsValid())
+			{
+				((FScriptDelegate)boundDestructibleActor.TrunksInitializedDelegate).Unbind();
+			}
+		}
+		BoundDestructibleActors.Clear();
+		BoundDestructibleActors = null;
+	}
+
 	public void Clear()
 	{
+		ClearActorEffectParameterBindings();
+		ClearActorMeshParameterBindings();
+		UnbindDestructibleDelegates();
 		SkeletalMeshDestructibleActorsInternal = null;
 		if (ActiveSequenceDirectorMap == null)
 		{
@@ -1336,20 +1425,15 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 
 	private void OnTrunksInitialized()
 	{
-		if (SkeletalMeshDestructibleActors == null)
+		if (SkeletalMeshDestructibleActorsInternal != null)
 		{
-			return;
+			SkeletalMeshDestructibleActorInitCount++;
+			if (SkeletalMeshDestructibleActorInitCount >= SkeletalMeshDestructibleActorsInternal.Count)
+			{
+				UnbindDestructibleDelegates();
+				OnInitCallback?.Invoke();
+			}
 		}
-		SkeletalMeshDestructibleActorInitCount++;
-		if (SkeletalMeshDestructibleActorInitCount < SkeletalMeshDestructibleActors.Count)
-		{
-			return;
-		}
-		foreach (AKuroDestructibleActor skeletalMeshDestructibleActor in SkeletalMeshDestructibleActors)
-		{
-			((FScriptDelegate)skeletalMeshDestructibleActor.TrunksInitializedDelegate).Unbind();
-		}
-		OnInitCallback?.Invoke();
 	}
 
 	public AActor? GetActorByKey(string key)
@@ -1400,6 +1484,199 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		return null;
 	}
 
+	public bool BindEffectIntParameter(string referenceActorKey, string parameterName, int value)
+	{
+		return GetOrCreateEffectParameterBinding(referenceActorKey, parameterName)?.SetIntParameter(value) ?? false;
+	}
+
+	public bool BindEffectFloatParameter(string referenceActorKey, string parameterName, float value)
+	{
+		return GetOrCreateEffectParameterBinding(referenceActorKey, parameterName)?.SetFloatParameter(value) ?? false;
+	}
+
+	public bool BindEffectVectorParameter(string referenceActorKey, string parameterName, FVector value)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		return GetOrCreateEffectParameterBinding(referenceActorKey, parameterName)?.SetVectorParameter(value) ?? false;
+	}
+
+	public bool BindEffectColorParameter(string referenceActorKey, string parameterName, FLinearColor value)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		return GetOrCreateEffectParameterBinding(referenceActorKey, parameterName)?.SetColorParameter(value) ?? false;
+	}
+
+	public bool BindEffectObjectParameter(string referenceActorKey, string parameterName, UClassStackOnlyPtr declaredClass, UObject? value)
+	{
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		if (!declaredClass.IsValid() || (value != null && (!((UnrealObject)value).IsValid() || !((UnrealUObject)value).IsA(declaredClass))))
+		{
+			return false;
+		}
+		return GetOrCreateEffectParameterBinding(referenceActorKey, parameterName)?.SetObjectParameter(declaredClass, value) ?? false;
+	}
+
+	public void UnbindEffectParameter(string referenceActorKey, string parameterName, bool clearAppliedParameter = true)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		if (!string.IsNullOrEmpty(referenceActorKey) && !string.IsNullOrEmpty(parameterName))
+		{
+			FName checkDynamicFName = FNameUtil.GetCheckDynamicFName(parameterName);
+			if (ActorEffectParameterBindings.Remove((referenceActorKey, checkDynamicFName), out SceneInteractionEffectParameterBinding value))
+			{
+				value.ClearBinding(clearAppliedParameter);
+			}
+		}
+	}
+
+	private SceneInteractionEffectParameterBinding? GetOrCreateEffectParameterBinding(string referenceActorKey, string parameterName)
+	{
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020c: Unknown result type (might be due to invalid IL or missing references)
+		if (!((UnrealObject)this).IsValid() || string.IsNullOrEmpty(referenceActorKey) || string.IsNullOrEmpty(parameterName))
+		{
+			return null;
+		}
+		AActor actorByKey = GetActorByKey(referenceActorKey);
+		if (actorByKey != null && ((UnrealObject)actorByKey).IsValid() && !(actorByKey is BP_EffectActor_C))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("PbDataId", PbDataId);
+			buffer[1] = ("ActorKey", referenceActorKey);
+			buffer[2] = ("ParameterName", parameterName);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "特效参数绑定目标不是特效Actor", (ReadOnlySpan<(string, object)>)buffer);
+			return null;
+		}
+		FName checkDynamicFName = FNameUtil.GetCheckDynamicFName(parameterName);
+		foreach (var (key, sceneInteractionEffectParameterBinding2) in ActorEffectParameterBindings)
+		{
+			if (key.Item2 == checkDynamicFName && key.Item1 != referenceActorKey && actorByKey != null && ((UnrealObject)actorByKey).IsValid() && GetActorByKey(key.Item1) == actorByKey)
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
+				buffer2[0] = ("PbDataId", PbDataId);
+				buffer2[1] = ("OldActorKey", key.Item1);
+				buffer2[2] = ("NewActorKey", referenceActorKey);
+				buffer2[3] = ("ParameterName", parameterName);
+				instance2.Info((ELogModule)76, (ELogAuthor)40, "存在不同引用Key指向同一Actor，清理旧的特效参数绑定", (ReadOnlySpan<(string, object)>)buffer2);
+				ActorEffectParameterBindings.Remove(key);
+				sceneInteractionEffectParameterBinding2.ClearBinding();
+			}
+		}
+		(string, FName) key2 = (referenceActorKey, checkDynamicFName);
+		if (!ActorEffectParameterBindings.TryGetValue(key2, out SceneInteractionEffectParameterBinding value))
+		{
+			value = new SceneInteractionEffectParameterBinding(this, referenceActorKey, checkDynamicFName);
+			ActorEffectParameterBindings[key2] = value;
+			value.StartBinding();
+		}
+		return value;
+	}
+
+	private void ClearActorEffectParameterBindings()
+	{
+		foreach (SceneInteractionEffectParameterBinding value in ActorEffectParameterBindings.Values)
+		{
+			value.ClearBinding();
+		}
+		ActorEffectParameterBindings.Clear();
+	}
+
+	public bool BindMeshTextureParameter(string referenceActorKey, string parameterName, UTexture value)
+	{
+		if (!((UnrealObject)value).IsValid())
+		{
+			return false;
+		}
+		return GetOrCreateMeshParameterBinding(referenceActorKey, parameterName)?.SetTextureParameter(value) ?? false;
+	}
+
+	public bool BindMeshVectorParameter(string referenceActorKey, string parameterName, FLinearColor value)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		return GetOrCreateMeshParameterBinding(referenceActorKey, parameterName)?.SetVectorParameter(value) ?? false;
+	}
+
+	public void UnbindMeshParameter(string referenceActorKey, string parameterName)
+	{
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		if (!string.IsNullOrEmpty(referenceActorKey) && !string.IsNullOrEmpty(parameterName))
+		{
+			FName checkDynamicFName = FNameUtil.GetCheckDynamicFName(parameterName);
+			if (ActorMeshParameterBindings.Remove((referenceActorKey, checkDynamicFName), out SceneInteractionMeshParameterBinding value))
+			{
+				value.ClearBinding();
+			}
+		}
+	}
+
+	private SceneInteractionMeshParameterBinding? GetOrCreateMeshParameterBinding(string referenceActorKey, string parameterName)
+	{
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020b: Unknown result type (might be due to invalid IL or missing references)
+		if (!((UnrealObject)this).IsValid() || string.IsNullOrEmpty(referenceActorKey) || string.IsNullOrEmpty(parameterName))
+		{
+			return null;
+		}
+		AActor actorByKey = GetActorByKey(referenceActorKey);
+		if (actorByKey != null && ((UnrealObject)actorByKey).IsValid() && !(actorByKey is AStaticMeshActor))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("PbDataId", PbDataId);
+			buffer[1] = ("ActorKey", referenceActorKey);
+			buffer[2] = ("ParameterName", parameterName);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "mesh参数绑定目标不是StaticMeshActor", (ReadOnlySpan<(string, object)>)buffer);
+			return null;
+		}
+		FName checkDynamicFName = FNameUtil.GetCheckDynamicFName(parameterName);
+		foreach (var (key, sceneInteractionMeshParameterBinding2) in ActorMeshParameterBindings)
+		{
+			if (key.Item2 == checkDynamicFName && key.Item1 != referenceActorKey && actorByKey != null && ((UnrealObject)actorByKey).IsValid() && GetActorByKey(key.Item1) == actorByKey)
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
+				buffer2[0] = ("PbDataId", PbDataId);
+				buffer2[1] = ("OldActorKey", key.Item1);
+				buffer2[2] = ("NewActorKey", referenceActorKey);
+				buffer2[3] = ("ParameterName", parameterName);
+				instance2.Info((ELogModule)76, (ELogAuthor)40, "存在不同引用Key指向同一Actor，清理旧的mesh参数绑定", (ReadOnlySpan<(string, object)>)buffer2);
+				ActorMeshParameterBindings.Remove(key);
+				sceneInteractionMeshParameterBinding2.ClearBinding();
+			}
+		}
+		(string, FName) key2 = (referenceActorKey, checkDynamicFName);
+		if (!ActorMeshParameterBindings.TryGetValue(key2, out SceneInteractionMeshParameterBinding value))
+		{
+			value = new SceneInteractionMeshParameterBinding(this, referenceActorKey, checkDynamicFName);
+			ActorMeshParameterBindings[key2] = value;
+		}
+		return value;
+	}
+
+	private void ClearActorMeshParameterBindings()
+	{
+		foreach (SceneInteractionMeshParameterBinding value in ActorMeshParameterBindings.Values)
+		{
+			value.ClearBinding();
+		}
+		ActorMeshParameterBindings.Clear();
+	}
+
 	public EKuroSceneInteractionState GetCurrentState()
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -1417,37 +1694,36 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		int Handle = 0;
 		effectActor.GetHandle(ref Handle);
 		int num = Handle;
-		if (EffectSystem.Instance.IsValid(num))
+		if (!EffectSystem.Instance.IsValid(num))
 		{
-			if (ActiveEffectInfoMap == null)
-			{
-				ActiveEffectInfoMap = new Dictionary<int, EffectInfo>();
-			}
-			if (!ActiveEffectInfoMap.TryGetValue(num, out EffectInfo value))
-			{
-				value = new EffectInfo(effectActor, isInheritTimeDilation);
-				value.EffectId = num;
-				ActiveEffectInfoMap.Add(num, value);
-			}
-			if (EffectSystem.Instance.IsPlaying(num))
-			{
-				value.IsPlaying = true;
-			}
-			else
-			{
-				value.IsPlaying = false;
-				EffectSystem.Instance.DynamicRegisterSpawnCallback(num, OnEffectPlayingCallback);
-			}
-			if (value.IsInheritTimeDilation)
-			{
-				EffectSystem.Instance.SetTimeScale(num, ((AActor)this).CustomTimeDilation);
-			}
-			EffectSystem.Instance.AddFinishCallback(num, OnEffectFinishCallback);
-			if (OverrideEffectParmaFunc != null && (object)effectActor == OverrideEffectActor)
-			{
-				OverrideEffectParmaFunc();
-			}
+			return;
 		}
+		if (ActiveEffectInfoMap == null)
+		{
+			ActiveEffectInfoMap = new Dictionary<int, EffectInfo>();
+		}
+		if (!ActiveEffectInfoMap.TryGetValue(num, out EffectInfo value))
+		{
+			value = new EffectInfo(effectActor, isInheritTimeDilation);
+			value.EffectId = num;
+			ActiveEffectInfoMap.Add(num, value);
+		}
+		if (value.IsInheritTimeDilation)
+		{
+			EffectSystem.Instance.SetTimeScale(num, ((AActor)this).CustomTimeDilation);
+		}
+		value.IsPlaying = false;
+		EffectSystem.Instance.AddFinishCallback(num, OnEffectFinishCallback);
+		EventSystem.Instance.EmitWithTarget(this, EEventName.OnSceneInteractionEffectPlayStarted, num);
+		if (EffectSystem.Instance.IsPlaying(num))
+		{
+			OnEffectPlayingCallback(ELoadEffectResult.Success, num, arg3: false);
+			return;
+		}
+		EffectSystem.Instance.DynamicRegisterSpawnCallback(num, (ELoadEffectResult result, int handle) =>
+		{
+			OnEffectPlayingCallback(result, handle, arg3: true);
+		});
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -1516,7 +1792,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			buffer[0] = ("PbDataId", PbDataId);
 			buffer[1] = ("LevelName", LevelName);
 			buffer[2] = ("HandleID", HandleId);
-			instance.Error((ELogModule)130, (ELogAuthor)73, "[PlaySequence] 配置的Sequence已失效(可能已被GC或所在关卡已卸载), 跳过播放", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)133, (ELogAuthor)73, "[PlaySequence] 配置的Sequence已失效(可能已被GC或所在关卡已卸载), 跳过播放", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (!((UnrealObject)this).IsValid())
@@ -1526,7 +1802,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			buffer2[0] = ("PbDataId", PbDataId);
 			buffer2[1] = ("LevelName", LevelName);
 			buffer2[2] = ("HandleID", HandleId);
-			instance2.Error((ELogModule)130, (ELogAuthor)73, "[PlaySequence] SceneInteractionActor自身已失效, 跳过播放", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)133, (ELogAuthor)73, "[PlaySequence] SceneInteractionActor自身已失效, 跳过播放", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		if (DirectorConfigMap == null)
@@ -1756,7 +2032,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("LevelName", LevelName);
 			buffer[1] = ("CurrentState", CurrentState);
-			instance.Error((ELogModule)130, (ELogAuthor)73, "可破坏物SceneInteractionActor配置有错", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)133, (ELogAuthor)73, "可破坏物SceneInteractionActor配置有错", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (isJumpToEnd)
@@ -1769,7 +2045,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("DestructActor:", skeletalMeshDestruction);
 		buffer2[1] = ("Location:", ((AActor)skeletalMeshDestruction).K2_GetActorLocation());
-		instance2.Info((ELogModule)101, (ELogAuthor)58, "[SceneInteractionActor]PlaySkeletalMeshDestruction", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)103, (ELogAuthor)58, "[SceneInteractionActor]PlaySkeletalMeshDestruction", (ReadOnlySpan<(string, object)>)buffer2);
 		OverrideKuroDestructibleActorPhysicsVelocity(skeletalMeshDestruction);
 		Nullable val = null;
 		Nullable val2 = null;
@@ -1953,7 +2229,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 				buffer[0] = ("交互物Actor", LevelName);
 				buffer[1] = ("碰撞Actor", key);
 				buffer[2] = ("碰撞Profile", valueOrDefault);
-				instance.Error((ELogModule)130, (ELogAuthor)80, "场景交互物状态机碰撞预设配置不合法, 检查配置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)133, (ELogAuthor)80, "场景交互物状态机碰撞预设配置不合法, 检查配置", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			UPrimitiveComponent val = null;
@@ -2472,7 +2748,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			ASkeletalMeshActor val2 = AllSkeletalMeshActors.Get(i);
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)130, (ELogAuthor)32, "AllSkeletalMeshActors中有空的值，请找对应策划进行修改", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
+				Log.Instance.Error((ELogModule)133, (ELogAuthor)32, "AllSkeletalMeshActors中有空的值，请找对应策划进行修改", new ReadOnlySpan<(string, object)>(("LevelName", (object)LevelName)));
 				continue;
 			}
 			USkeletalMeshComponent skeletalMeshComponent = val2.SkeletalMeshComponent;
@@ -3507,7 +3783,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
 		if (IsProjecting)
 		{
-			Log.Instance.Error((ELogModule)77, (ELogAuthor)32, "当前已经在投影中，重复调用投影接口", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)79, (ELogAuthor)32, "当前已经在投影中，重复调用投影接口", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		TArray<AActor> actorsForProjection = ActorsForProjection;
@@ -3603,7 +3879,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			AActor? projectionRootActor = ProjectionRootActor;
 			if (projectionRootActor == null || !((UnrealObject)projectionRootActor).IsValid())
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)32, "找不到投影的Root Actor", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)32, "找不到投影的Root Actor", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -3681,7 +3957,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			AActor? projectionRootActor = ProjectionRootActor;
 			if (projectionRootActor == null || !((UnrealObject)projectionRootActor).IsValid())
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)32, "找不到投影的Root Actor", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)32, "找不到投影的Root Actor", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			IsProjecting = false;
@@ -3724,6 +4000,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 
 	protected void DestroySelf_Implementation()
 	{
+		UnbindDestructibleDelegates();
 		SkeletalMeshDestructibleActorsInternal = null;
 		DestroyActor((AActor)(object)this);
 	}
@@ -4057,7 +4334,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", LevelName);
 			buffer[1] = ("MaxPendingStateCount", MaxPendingStateCount);
-			instance.Error((ELogModule)79, (ELogAuthor)40, "场景交互物目标状态队列容量配置不合法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)81, (ELogAuthor)40, "场景交互物目标状态队列容量配置不合法", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (States == null)
@@ -4066,7 +4343,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Actor", LevelName);
 			buffer2[1] = ("HandleID", HandleId);
-			instance2.Error((ELogModule)79, (ELogAuthor)40, "状态为Undefined", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)81, (ELogAuthor)40, "状态为Undefined", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		SSceneInteractionitem valueOrDefault = States.GetValueOrDefault(state);
 		if ((UnrealScriptStructProxy)(object)valueOrDefault == (UnrealScriptStructProxy)null)
@@ -4078,7 +4355,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 				buffer3[0] = ("未配置状态", (object)(EKuroSceneInteractionState)(byte)(state + 1));
 				buffer3[1] = ("Actor", LevelName);
 				buffer3[2] = ("HandleID", HandleId);
-				instance3.Warn((ELogModule)79, (ELogAuthor)13, "状态未配置", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Warn((ELogModule)81, (ELogAuthor)13, "状态未配置", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			return;
 		}
@@ -4108,7 +4385,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 				buffer4[0] = ("Actor", LevelName);
 				buffer4[1] = ("HandleID", HandleId);
 				buffer4[2] = ("MaxPendingStateCount", MaxPendingStateCount);
-				instance4.Warn((ELogModule)79, (ELogAuthor)13, "场景交互物目标状态队列已满，丢弃新目标", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Warn((ELogModule)81, (ELogAuthor)13, "场景交互物目标状态队列已满，丢弃新目标", (ReadOnlySpan<(string, object)>)buffer4);
 			}
 		}
 		else
@@ -4342,7 +4619,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", LevelName);
 			buffer[1] = ("HandleID", HandleId);
-			instance.Error((ELogModule)79, (ELogAuthor)40, "LevelSequenceActor.SequencePlayer invalid", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)81, (ELogAuthor)40, "LevelSequenceActor.SequencePlayer invalid", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		newDirector.bOverrideInstanceData = true;
@@ -4879,7 +5156,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)101, (ELogAuthor)19, "change state", new ReadOnlySpan<(string, object)>(("stateId", (object)stateId)));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)19, "change state", new ReadOnlySpan<(string, object)>(("stateId", (object)stateId)));
 		Active = true;
 		SetState(stateId, 需要过渡状态, 跳过表现过程);
 	}
@@ -4914,7 +5191,7 @@ public class SceneInteractionActor : AKuroSceneInteractionActor, IUnrealUObject,
 		}
 		string text3 = array[^1].Split(':')[0].Split('.')[^1];
 		text = text + "/" + text3;
-		Log.Instance.Info((ELogModule)101, (ELogAuthor)19, "ResetState", new ReadOnlySpan<(string, object)>(("levelName", (object)text)));
+		Log.Instance.Info((ELogModule)103, (ELogAuthor)19, "ResetState", new ReadOnlySpan<(string, object)>(("levelName", (object)text)));
 		TsCharacterController? characterController = Global.CharacterController;
 		if (characterController != null)
 		{

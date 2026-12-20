@@ -104,7 +104,7 @@ public class AnimNotifyAddMeshMaterialControllerData : TsAnimNotifyStateBase, IS
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", (meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null);
 			buffer[1] = ("动画", animation);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "错误：动画Mesh不合法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "错误：动画Mesh不合法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		((USceneComponent)meshComp).SetHiddenInGame(false, false);
@@ -118,7 +118,7 @@ public class AnimNotifyAddMeshMaterialControllerData : TsAnimNotifyStateBase, IS
 				buffer2[0] = ("Actor", (meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null);
 				buffer2[1] = ("动画", animation);
 				buffer2[2] = ("材质控制器", MaterialAssetData);
-				instance2.Warn((ELogModule)75, (ELogAuthor)26, "材质控制器不应该在角色蓝图上使用此动画通知，请检查动画", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)77, (ELogAuthor)26, "材质控制器不应该在角色蓝图上使用此动画通知，请检查动画", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			MaterialControllerData materialControllerData = new MaterialControllerData();
 			if (owner is AEffectSystemActor)
@@ -169,7 +169,7 @@ public class AnimNotifyAddMeshMaterialControllerData : TsAnimNotifyStateBase, IS
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", (meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null);
 			buffer[1] = ("动画", animation);
-			instance.Error((ELogModule)75, (ELogAuthor)13, "错误：特效DA不合法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)13, "错误：特效DA不合法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (meshComp == null || !((UnrealObject)meshComp).IsValid())
@@ -178,7 +178,7 @@ public class AnimNotifyAddMeshMaterialControllerData : TsAnimNotifyStateBase, IS
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Actor", (meshComp != null) ? ((UActorComponent)meshComp).GetOwner() : null);
 			buffer2[1] = ("动画", animation);
-			instance2.Error((ELogModule)75, (ELogAuthor)13, "错误：动画Mesh不合法", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)77, (ELogAuthor)13, "错误：动画Mesh不合法", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		return true;

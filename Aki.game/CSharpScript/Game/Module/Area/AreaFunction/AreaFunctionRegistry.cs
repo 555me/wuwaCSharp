@@ -39,7 +39,7 @@ public sealed class AreaFunctionRegistry : IStaticVariableResetter
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("type", ((object)handler.Type/*cast due to constrained. prefix*/).ToString());
-				instance.Error((ELogModule)134, (ELogAuthor)101, "AreaFunction Handler 重复注册 — 后注册被忽略", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)137, (ELogAuthor)101, "AreaFunction Handler 重复注册 — 后注册被忽略", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			else
 			{

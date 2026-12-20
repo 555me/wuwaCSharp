@@ -13,15 +13,15 @@ public sealed class ExchangeRewardInfoResponse : IMessage<ExchangeRewardInfoResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SharedDictFieldNumber = 13;
+	public const int SharedDictFieldNumber = 3;
 
-	private static readonly Codec<int, int> _map_sharedDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
+	private static readonly Codec<int, int> _map_sharedDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 26u);
 
 	private readonly MapField<int, int> sharedDict_ = new MapField<int, int>();
 
-	public const int ExchangeRewardDictFieldNumber = 12;
+	public const int ExchangeRewardDictFieldNumber = 4;
 
-	private static readonly Codec<int, int> _map_exchangeRewardDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
+	private static readonly Codec<int, int> _map_exchangeRewardDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 34u);
 
 	private readonly MapField<int, int> exchangeRewardDict_ = new MapField<int, int>();
 
@@ -131,8 +131,8 @@ public sealed class ExchangeRewardInfoResponse : IMessage<ExchangeRewardInfoResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		exchangeRewardDict_.WriteTo(ref output, _map_exchangeRewardDict_codec);
 		sharedDict_.WriteTo(ref output, _map_sharedDict_codec);
+		exchangeRewardDict_.WriteTo(ref output, _map_exchangeRewardDict_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class ExchangeRewardInfoResponse : IMessage<ExchangeRewardInfoResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 98u:
-				exchangeRewardDict_.AddEntriesFrom(ref input, _map_exchangeRewardDict_codec);
-				break;
-			case 106u:
+			case 26u:
 				sharedDict_.AddEntriesFrom(ref input, _map_sharedDict_codec);
+				break;
+			case 34u:
+				exchangeRewardDict_.AddEntriesFrom(ref input, _map_exchangeRewardDict_codec);
 				break;
 			}
 		}

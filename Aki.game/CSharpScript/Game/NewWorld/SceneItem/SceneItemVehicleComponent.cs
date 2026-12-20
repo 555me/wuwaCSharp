@@ -95,7 +95,7 @@ public class SceneItemVehicleComponent : EntityComponent
 						reference = ("EntityId", (actorComp2 != null) ? new int?(((ObjectBase)((EntityComponent)actorComp2).Entity).Id) : ((int?)null));
 						buffer[1] = ("PbDataId", ActorComp?.CreatureData?.GetPbDataId());
 						buffer[2] = ("TargetState", item.TargetState);
-						instance.Error((ELogModule)74, (ELogAuthor)43, "[SceneItemVehicle] 机关载具设置移动表现，不存在目标状态Tag", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)76, (ELogAuthor)43, "[SceneItemVehicle] 机关载具设置移动表现，不存在目标状态Tag", (ReadOnlySpan<(string, object)>)buffer);
 					}
 				}
 				return MontageMovementMapping.Count > 0;
@@ -161,7 +161,7 @@ public class SceneItemVehicleComponent : EntityComponent
 					SceneItemActorComponent? actorComp2 = ActorComp;
 					reference = ("EntityId", (actorComp2 != null) ? new int?(((ObjectBase)((EntityComponent)actorComp2).Entity).Id) : ((int?)null));
 					buffer[1] = ("PbDataId", ActorComp?.CreatureData?.GetPbDataId());
-					instance.Error((ELogModule)74, (ELogAuthor)43, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)76, (ELogAuthor)43, "[SceneItemVehicle] 机关载具没有VehicleSceneItemPerformComponent", (ReadOnlySpan<(string, object)>)buffer);
 					return false;
 				}
 				GameplayCueConfigList = new List<ICueMovementMapping>();
@@ -499,7 +499,7 @@ public class SceneItemVehicleComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", CreatureData?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)43, "[SceneItemVehicle] PbEntityInitData.ComponentsData is undefined", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)43, "[SceneItemVehicle] PbEntityInitData.ComponentsData is undefined", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		VehicleComponent component = TdUtils.GetComponent<VehicleComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)137);

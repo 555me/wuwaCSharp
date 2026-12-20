@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct SheriffQuest : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? FinishedDescDicCache;
+	private Dictionary<int, string>? FinishedDescDicCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -257,13 +256,7 @@ public struct SheriffQuest : IFlatbufferObject
 	{
 		if (FinishedDescDicCache == null)
 		{
-			FinishedDescDicCache = FinishedDescDicIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			FinishedDescDicCache = FinishedDescDicIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetFinishedDescDicFrozenDict()
-	{
-		EnsureFinishedDescDicCacheIfNeeded();
-		return FinishedDescDicCache;
 	}
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct KurotatoWeapon : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, float>? InheritScaleCache;
+	private Dictionary<int, float>? InheritScaleCache;
 
-	private FrozenDictionary<int, int>? InheritSourceCache;
+	private Dictionary<int, int>? InheritSourceCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -657,7 +656,7 @@ public struct KurotatoWeapon : IFlatbufferObject
 	{
 		if (InheritScaleCache == null)
 		{
-			InheritScaleCache = InheritScaleIter().ToFrozenDictionary((DicIntFloat kvp) => kvp.Key, (DicIntFloat kvp) => kvp.Value);
+			InheritScaleCache = InheritScaleIter().ToDictionary((DicIntFloat kvp) => kvp.Key, (DicIntFloat kvp) => kvp.Value);
 		}
 	}
 
@@ -665,19 +664,7 @@ public struct KurotatoWeapon : IFlatbufferObject
 	{
 		if (InheritSourceCache == null)
 		{
-			InheritSourceCache = InheritSourceIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			InheritSourceCache = InheritSourceIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, float> GetInheritScaleFrozenDict()
-	{
-		EnsureInheritScaleCacheIfNeeded();
-		return InheritScaleCache;
-	}
-
-	public FrozenDictionary<int, int> GetInheritSourceFrozenDict()
-	{
-		EnsureInheritSourceCacheIfNeeded();
-		return InheritSourceCache;
 	}
 }

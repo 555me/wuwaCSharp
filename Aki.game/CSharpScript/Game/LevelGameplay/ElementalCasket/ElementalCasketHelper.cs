@@ -42,7 +42,7 @@ public class ElementalCasketHelper
 		Nullable config = ConfigElementalBoxDefineById.GetConfig(elementalBoxId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "获得核心配置时错误", new ReadOnlySpan<(string, object)>(("Id", (object)elementalBoxId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "获得核心配置时错误", new ReadOnlySpan<(string, object)>(("Id", (object)elementalBoxId)));
 			return null;
 		}
 		ElementalBoxDefine value = config.Value;
@@ -54,7 +54,7 @@ public class ElementalCasketHelper
 		}
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "获得核心时类型错误", new ReadOnlySpan<(string, object)>(("type", (object)elementalType)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "获得核心时类型错误", new ReadOnlySpan<(string, object)>(("type", (object)elementalType)));
 			return null;
 		}
 		EElementalCoreState? eElementalCoreState = null;
@@ -70,7 +70,7 @@ public class ElementalCasketHelper
 			eElementalCoreState = EElementalCoreState.Finish;
 			break;
 		default:
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "获得核心状态时错误", new ReadOnlySpan<(string, object)>(("state", (object)coreInfo.State)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "获得核心状态时错误", new ReadOnlySpan<(string, object)>(("state", (object)coreInfo.State)));
 			return null;
 		}
 		int sourceEntityId = coreInfo.SourceEntityId;
@@ -153,7 +153,7 @@ public class ElementalCasketHelper
 		ETriggerShape type = shapeConfig.Type;
 		if ((int)type != 0 && (int)type != 1)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "元素机被检测形状不支持", new ReadOnlySpan<(string, object)>(("shape", (object)type)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "元素机被检测形状不支持", new ReadOnlySpan<(string, object)>(("shape", (object)type)));
 			return;
 		}
 		Vector val = Vector.Create();

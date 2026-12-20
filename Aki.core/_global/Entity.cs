@@ -486,6 +486,7 @@ public abstract class Entity : ObjectBase, IGameBudgetManagedObject, IStaticVari
 				GameBudgetGCHandle = GCHandle.Alloc(this, GCHandleType.Normal);
 			}
 			GameBudgetManagedTokenInternal = GameBudgetInterfaceController.Instance.RegisterTick(GameBudgetConfigInternal.GroupName, GameBudgetConfigInternal.SignificanceGroup, this, actor, afterTick, OnBudgetTickEnableChangeComponents != null, OnWasRecentlyRenderComponents != null);
+			AfterRegisterToGameBudget(actor);
 		}
 		else
 		{
@@ -497,10 +498,15 @@ public abstract class Entity : ObjectBase, IGameBudgetManagedObject, IStaticVari
 		}
 	}
 
+	protected virtual void AfterRegisterToGameBudget(AActor? actor)
+	{
+	}
+
 	public void UnregisterFromGameBudgetController()
 	{
 		if (GameBudgetInterfaceController.IsOpen)
 		{
+			BeforeUnregisterFromGameBudget();
 			if (GameBudgetManagedTokenInternal != 0)
 			{
 				GameBudgetManagedTokenInternal = 0u;
@@ -512,6 +518,10 @@ public abstract class Entity : ObjectBase, IGameBudgetManagedObject, IStaticVari
 				GameBudgetGCHandle.Free();
 			}
 		}
+	}
+
+	protected virtual void BeforeUnregisterFromGameBudget()
+	{
 	}
 
 	public bool Create(IEntityArgs? args = null)

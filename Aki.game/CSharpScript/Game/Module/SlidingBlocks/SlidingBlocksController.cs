@@ -261,7 +261,7 @@ public class SlidingBlocksController : ControllerBase
 				}
 				else if (!((UnrealObject)SlidingBlocksModel.Instance.BoxMeshCache).IsValid())
 				{
-					Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "CreatePresetBlocks：加载BoxMesh失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "CreatePresetBlocks：加载BoxMesh失败", default(ReadOnlySpan<(string, object)>));
 					result2 = false;
 				}
 				else
@@ -1233,7 +1233,7 @@ public class SlidingBlocksController : ControllerBase
 					_003C_003E8__1 = new _003C_003Ec__DisplayClass42_0();
 					if (StringUtils.IsBlank(gameData.SequenceEntityInitState))
 					{
-						Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "PlaySequenceOnMainLineMode:找不到对应的Entity的初始状态", new ReadOnlySpan<(string, object)>(("pbDataId", (object)gameData.SequenceEntityPbDataId)));
+						Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "PlaySequenceOnMainLineMode:找不到对应的Entity的初始状态", new ReadOnlySpan<(string, object)>(("pbDataId", (object)gameData.SequenceEntityPbDataId)));
 						result = false;
 					}
 					else
@@ -1258,7 +1258,7 @@ public class SlidingBlocksController : ControllerBase
 							}
 							goto IL_019e;
 						}
-						Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "PlaySequenceOnMainLineMode:找不到对应的Entity", new ReadOnlySpan<(string, object)>(("pbDataId", (object)gameData.SequenceEntityPbDataId)));
+						Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "PlaySequenceOnMainLineMode:找不到对应的Entity", new ReadOnlySpan<(string, object)>(("pbDataId", (object)gameData.SequenceEntityPbDataId)));
 						result = false;
 					}
 					goto end_IL_000e;
@@ -1308,7 +1308,7 @@ public class SlidingBlocksController : ControllerBase
 						}
 						goto IL_02c4;
 					}
-					Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "PlaySequenceOnMainLineMode:找不到sceneItemReferenceComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)gameData.SequenceEntityPbDataId)));
+					Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "PlaySequenceOnMainLineMode:找不到sceneItemReferenceComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)gameData.SequenceEntityPbDataId)));
 					result = false;
 					goto end_IL_000e;
 					IL_02c4:
@@ -1340,7 +1340,7 @@ public class SlidingBlocksController : ControllerBase
 						}
 						break;
 					}
-					Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "PlaySequenceOnMainLineMode:找不到sceneItemTagComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)gameData.SequenceEntityPbDataId)));
+					Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "PlaySequenceOnMainLineMode:找不到sceneItemTagComponent", new ReadOnlySpan<(string, object)>(("pbDataId", (object)gameData.SequenceEntityPbDataId)));
 					result = false;
 					goto end_IL_000e;
 				}
@@ -1977,7 +1977,7 @@ public class SlidingBlocksController : ControllerBase
 						}
 						goto IL_00eb;
 					}
-					Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "StartGame失败，找不到原点位置实体配置", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "StartGame失败，找不到原点位置实体配置", default(ReadOnlySpan<(string, object)>));
 					result = false;
 					goto end_IL_000e;
 				}
@@ -2095,7 +2095,7 @@ public class SlidingBlocksController : ControllerBase
 						}
 						goto IL_0195;
 					}
-					Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "StartGame失败，初始化GameData失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "StartGame失败，初始化GameData失败", default(ReadOnlySpan<(string, object)>));
 					result = false;
 					goto end_IL_000e;
 					IL_0358:
@@ -2509,14 +2509,14 @@ public class SlidingBlocksController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21465, (Action<IMessage, CallbackStatus>)OnAvoidBlockRoundInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)23761, (Action<IMessage, CallbackStatus>)OnAvoidBlockSettlementNotify);
+		Net.Instance.Register((ENotifyMessageId)17221, (Action<IMessage, CallbackStatus>)OnAvoidBlockRoundInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)21078, (Action<IMessage, CallbackStatus>)OnAvoidBlockSettlementNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21465);
-		Net.Instance.UnRegister((ENotifyMessageId)23761);
+		Net.Instance.UnRegister((ENotifyMessageId)17221);
+		Net.Instance.UnRegister((ENotifyMessageId)21078);
 	}
 
 	private void OnAvoidBlockRoundInfoNotify(IMessage? msg, CallbackStatus? status)
@@ -2541,7 +2541,7 @@ public class SlidingBlocksController : ControllerBase
 		GeneralLogicTreeContext context = SlidingBlocksModel.Instance.GameData.Context;
 		if (context == null)
 		{
-			Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "RequestToPlayMainLineSequence:Context为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "RequestToPlayMainLineSequence:Context为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int? behaviorTreeOwnerId = GeneralLogicTreeModel.Instance.GetBehaviorTreeOwnerId(context.TreeIncId);
@@ -2549,7 +2549,7 @@ public class SlidingBlocksController : ControllerBase
 		val.TreeOwnerId = behaviorTreeOwnerId.GetValueOrDefault();
 		val.TreeIncId = context.TreeIncId;
 		val.NodeId = context.NodeId;
-		Net.Instance.Call((ERequestMessageId)15216, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24518, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 			callback?.Invoke();
 		}), 0);
@@ -2769,7 +2769,7 @@ public class SlidingBlocksController : ControllerBase
 		GeneralLogicTreeContext context = gameData.Context;
 		if (context == null)
 		{
-			Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "SendGameEnd:Context为空", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+			Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "SendGameEnd:Context为空", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 			return;
 		}
 		int? behaviorTreeOwnerId = GeneralLogicTreeModel.Instance.GetBehaviorTreeOwnerId(context.TreeIncId);
@@ -2779,7 +2779,7 @@ public class SlidingBlocksController : ControllerBase
 		val.NodeId = context.NodeId;
 		val.Win = win;
 		val.Score = (int)instance.GameData.Score;
-		Net.Instance.Call((ERequestMessageId)28527, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24674, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2789,7 +2789,7 @@ public class SlidingBlocksController : ControllerBase
 			if (val2 != null && (int)val2.ErrorId != 0)
 			{
 				string textByErrorId = ErrorCodeConfig.Instance.GetTextByErrorId(val2.ErrorId);
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)19, textByErrorId, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)19, textByErrorId, default(ReadOnlySpan<(string, object)>));
 			}
 		}), 0);
 	}
@@ -2822,13 +2822,13 @@ public class SlidingBlocksController : ControllerBase
 		SlidingBlocksModel instance = SlidingBlocksModel.Instance;
 		if (!instance.IsGameRunning)
 		{
-			Log.Instance.Warn((ELogModule)326, (ELogAuthor)19, "SpawnTetrominoOnMainLineMode:玩法不在进行中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)329, (ELogAuthor)19, "SpawnTetrominoOnMainLineMode:玩法不在进行中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SlidingBlocksGameData gameData = instance.GameData;
 		if ((int)gameData.PlayMode != 2)
 		{
-			Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "SpawnTetrominoOnMainLineMode:玩法不是主线模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "SpawnTetrominoOnMainLineMode:玩法不是主线模式", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return SpawnTetrominoOnMainLineModeImp(config, gameData);
@@ -2840,7 +2840,7 @@ public class SlidingBlocksController : ControllerBase
 		int num = gameData.AvailableTetrominoConfigs.FindIndex((ITetrominoConfig tetrominoConfig2) => tetrominoConfig2.ShapeName == config.ShapeName);
 		if (num < 0)
 		{
-			Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "SpawnTetrominoOnMainLineMode:找不到Tetromino配置", new ReadOnlySpan<(string, object)>(("ShapeName", (object)config.ShapeName)));
+			Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "SpawnTetrominoOnMainLineMode:找不到Tetromino配置", new ReadOnlySpan<(string, object)>(("ShapeName", (object)config.ShapeName)));
 			return false;
 		}
 		ITetrominoConfig tetrominoConfig = gameData.AvailableTetrominoConfigs[num];
@@ -2860,13 +2860,13 @@ public class SlidingBlocksController : ControllerBase
 		SlidingBlocksModel instance = SlidingBlocksModel.Instance;
 		if (!instance.IsGameRunning)
 		{
-			Log.Instance.Warn((ELogModule)326, (ELogAuthor)19, "MainLineModeTriggerDelayFall:玩法不在进行中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)329, (ELogAuthor)19, "MainLineModeTriggerDelayFall:玩法不在进行中", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SlidingBlocksGameData gameData = instance.GameData;
 		if ((int)gameData.PlayMode != 2)
 		{
-			Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "MainLineModeTriggerDelayFall:玩法不是主线模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "MainLineModeTriggerDelayFall:玩法不是主线模式", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (Tetromino allTetromino in gameData.AllTetrominoList)
@@ -2885,13 +2885,13 @@ public class SlidingBlocksController : ControllerBase
 		SlidingBlocksModel instance = SlidingBlocksModel.Instance;
 		if (!instance.IsGameRunning)
 		{
-			Log.Instance.Warn((ELogModule)326, (ELogAuthor)19, "MainLineModeTriggerDelayFall:玩法不在进行中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)329, (ELogAuthor)19, "MainLineModeTriggerDelayFall:玩法不在进行中", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		SlidingBlocksGameData gameData = instance.GameData;
 		if ((int)gameData.PlayMode != 2)
 		{
-			Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "MainLineModeTriggerDelayFall:玩法不是主线模式", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "MainLineModeTriggerDelayFall:玩法不是主线模式", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		gameData.MainLineGameCompleteTriggered = true;
@@ -2904,7 +2904,7 @@ public class SlidingBlocksController : ControllerBase
 		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(originPosEntityId);
 		if (completeEntityData == null || completeEntityData.Transform == null)
 		{
-			Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "获取OriginEntity实体配置失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)originPosEntityId)));
+			Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "获取OriginEntity实体配置失败", new ReadOnlySpan<(string, object)>(("pbDataId", (object)originPosEntityId)));
 			return null;
 		}
 		Transform val = Transform.Create();
@@ -2958,7 +2958,7 @@ public class SlidingBlocksController : ControllerBase
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("coord", $"({x},{y})");
-			instance.Error((ELogModule)326, (ELogAuthor)19, "CreatePresetBlocks：创建cubeActor失败", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)329, (ELogAuthor)19, "CreatePresetBlocks：创建cubeActor失败", new ReadOnlySpan<(string, object)>(in reference));
 		}
 	}
 
@@ -3405,7 +3405,7 @@ public class SlidingBlocksController : ControllerBase
 			List<ITetrominoConfig> list = TryGetOrSpawnTetrominoList(gameData);
 			if (gameData.CurSpawnTetrominoListIndex >= list.Count)
 			{
-				Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "UpdateBlocksSpawn：找不到可生成的组合方块", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "UpdateBlocksSpawn：找不到可生成的组合方块", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			ITetrominoConfig tetrominoConfig = list[gameData.CurSpawnTetrominoListIndex];

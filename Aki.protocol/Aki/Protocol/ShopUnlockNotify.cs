@@ -13,9 +13,9 @@ public sealed class ShopUnlockNotify : IMessage<ShopUnlockNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockListFieldNumber = 12;
+	public const int UnlockListFieldNumber = 13;
 
-	private static readonly FieldCodec<UnlockInfo> _repeated_unlockList_codec = FieldCodec.ForMessage<UnlockInfo>(98u, UnlockInfo.Parser);
+	private static readonly FieldCodec<UnlockInfo> _repeated_unlockList_codec = FieldCodec.ForMessage<UnlockInfo>(106u, UnlockInfo.Parser);
 
 	private readonly RepeatedField<UnlockInfo> unlockList_ = new RepeatedField<UnlockInfo>();
 
@@ -160,7 +160,7 @@ public sealed class ShopUnlockNotify : IMessage<ShopUnlockNotify>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

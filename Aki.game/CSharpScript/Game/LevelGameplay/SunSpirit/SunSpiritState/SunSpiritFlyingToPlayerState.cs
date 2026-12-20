@@ -33,7 +33,7 @@ public class SunSpiritFlyingToPlayerState : SunSpiritFlyingEffectState
 			}
 			if (FlyingTargetPosCache == null || FlyingTargetRotCache == null)
 			{
-				Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.FlyingTargetGetter缓存的目标位置为空", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+				Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.FlyingTargetGetter缓存的目标位置为空", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 				return false;
 			}
 			outPos.DeepCopy(FlyingTargetPosCache);
@@ -90,7 +90,7 @@ public class SunSpiritFlyingToPlayerState : SunSpiritFlyingEffectState
 		SunSpiritConfig sunSpiritConfig = SunSpiritModel.Instance?.GetSunSpiritConfig();
 		if (sunSpiritConfig == null)
 		{
-			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 更新目标位置失败，配置获取失败", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+			Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 更新目标位置失败，配置获取失败", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 			FlyingTargetPosCache = null;
 			FlyingTargetRotCache = null;
 			return;
@@ -98,7 +98,7 @@ public class SunSpiritFlyingToPlayerState : SunSpiritFlyingEffectState
 		CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 		if (characterActorComponent == null)
 		{
-			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 更新目标位置失败，找不到目标角色", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+			Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 更新目标位置失败，找不到目标角色", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 			FlyingTargetPosCache = null;
 			FlyingTargetRotCache = null;
 			return;
@@ -126,7 +126,7 @@ public class SunSpiritFlyingToPlayerState : SunSpiritFlyingEffectState
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("SpiritConfigId", SunSpiritData.ConfigId);
 		buffer[1] = ("TargetLocation", characterActorComponent.ActorLocationProxy);
-		instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 查找角色附近的可用位置失败", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.UpdateFlyingTargetCache 查找角色附近的可用位置失败", (ReadOnlySpan<(string, object)>)buffer);
 		FlyingTargetPosCache = null;
 		FlyingTargetRotCache = null;
 	}
@@ -148,7 +148,7 @@ public class SunSpiritFlyingToPlayerState : SunSpiritFlyingEffectState
 		MaxOffsetSquaredForReQueryTargetLoc = sunSpiritConfig.FlyFromGearToPlayerMaxOffsetForReQueryTargetLoc * sunSpiritConfig.FlyFromGearToPlayerMaxOffsetForReQueryTargetLoc;
 		if (SunSpiritData.Transform == null || SunSpiritData.Transform.GetLocation().IsZero())
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.OnEnter 找不到已有位置，重设飞行起点", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.OnEnter 找不到已有位置，重设飞行起点", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 			Vector val = Vector.Create();
 			Quat val2 = Quat.Create(0.0, 0.0, 0.0, 1.0);
 			CreatureModel instance = CreatureModel.Instance;
@@ -172,7 +172,7 @@ public class SunSpiritFlyingToPlayerState : SunSpiritFlyingEffectState
 			}
 			if (obj == null || !((SceneItemSunSpiritGearComponent)obj).GetSunSpiritSocketLocAndRot(GearSocketIndex, val, val2))
 			{
-				Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.OnEnter 重设飞行起点位置失败", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+				Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToPlayerState.OnEnter 重设飞行起点位置失败", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 				return false;
 			}
 			SunSpiritData.SetLocationAndRotation(val, val2);

@@ -11,11 +11,11 @@ public sealed class FsmMontageDurationNotify : IMessage<FsmMontageDurationNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MontageHashCodeFieldNumber = 5;
+	public const int MontageHashCodeFieldNumber = 1;
 
 	private int montageHashCode_;
 
-	public const int DurationTimeFieldNumber = 1;
+	public const int DurationTimeFieldNumber = 12;
 
 	private int durationTime_;
 
@@ -151,15 +151,15 @@ public sealed class FsmMontageDurationNotify : IMessage<FsmMontageDurationNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DurationTime != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(DurationTime);
-		}
 		if (MontageHashCode != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(MontageHashCode);
+		}
+		if (DurationTime != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(DurationTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class FsmMontageDurationNotify : IMessage<FsmMontageDurationNotify
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				DurationTime = input.ReadInt32();
-				break;
-			case 40u:
 				MontageHashCode = input.ReadInt32();
+				break;
+			case 96u:
+				DurationTime = input.ReadInt32();
 				break;
 			}
 		}

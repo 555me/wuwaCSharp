@@ -13,17 +13,17 @@ public sealed class WeaponItemAddNotify : IMessage<WeaponItemAddNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WeaponItemListFieldNumber = 2;
+	public const int WeaponItemListFieldNumber = 8;
 
-	private static readonly FieldCodec<WeaponItem> _repeated_weaponItemList_codec = FieldCodec.ForMessage<WeaponItem>(18u, WeaponItem.Parser);
+	private static readonly FieldCodec<WeaponItem> _repeated_weaponItemList_codec = FieldCodec.ForMessage<WeaponItem>(66u, WeaponItem.Parser);
 
 	private readonly RepeatedField<WeaponItem> weaponItemList_ = new RepeatedField<WeaponItem>();
 
-	public const int AddFromRoleFieldNumber = 7;
+	public const int AddFromRoleFieldNumber = 3;
 
 	private bool addFromRole_;
 
-	public const int ReasonFieldNumber = 5;
+	public const int ReasonFieldNumber = 10;
 
 	private int reason_;
 
@@ -169,16 +169,16 @@ public sealed class WeaponItemAddNotify : IMessage<WeaponItemAddNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (AddFromRole)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteBool(AddFromRole);
+		}
 		weaponItemList_.WriteTo(ref output, _repeated_weaponItemList_codec);
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(Reason);
-		}
-		if (AddFromRole)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(AddFromRole);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,14 +245,14 @@ public sealed class WeaponItemAddNotify : IMessage<WeaponItemAddNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 24u:
+				AddFromRole = input.ReadBool();
+				break;
+			case 66u:
 				weaponItemList_.AddEntriesFrom(ref input, _repeated_weaponItemList_codec);
 				break;
-			case 40u:
+			case 80u:
 				Reason = input.ReadInt32();
-				break;
-			case 56u:
-				AddFromRole = input.ReadBool();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class SceneItemAiEnableNotify : IMessage<SceneItemAiEnableNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int AiInfoFieldNumber = 1;
+	public const int AiInfoFieldNumber = 13;
 
 	private SceneItemAiInfoPb aiInfo_;
 
@@ -151,15 +151,15 @@ public sealed class SceneItemAiEnableNotify : IMessage<SceneItemAiEnableNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (aiInfo_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)AiInfo);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
+		}
+		if (aiInfo_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)AiInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class SceneItemAiEnableNotify : IMessage<SceneItemAiEnableNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 96u:
+				EntityId = input.ReadInt64();
+				break;
+			case 106u:
 				if (aiInfo_ == null)
 				{
 					AiInfo = new SceneItemAiInfoPb();
 				}
 				input.ReadMessage((IMessage)(object)AiInfo);
-				break;
-			case 64u:
-				EntityId = input.ReadInt64();
 				break;
 			}
 		}

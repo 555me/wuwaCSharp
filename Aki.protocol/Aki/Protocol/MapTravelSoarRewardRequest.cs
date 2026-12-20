@@ -11,7 +11,7 @@ public sealed class MapTravelSoarRewardRequest : IMessage<MapTravelSoarRewardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 3;
+	public const int TaskIdFieldNumber = 12;
 
 	private int taskId_;
 
@@ -126,7 +126,7 @@ public sealed class MapTravelSoarRewardRequest : IMessage<MapTravelSoarRewardReq
 	{
 		if (TaskId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TaskId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MapTravelSoarRewardRequest : IMessage<MapTravelSoarRewardReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

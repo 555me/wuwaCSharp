@@ -13,9 +13,9 @@ public sealed class ValidTimeItemRemoveNotify : IMessage<ValidTimeItemRemoveNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemListFieldNumber = 10;
+	public const int ItemListFieldNumber = 14;
 
-	private static readonly FieldCodec<RemoveValidTimeItem> _repeated_itemList_codec = FieldCodec.ForMessage<RemoveValidTimeItem>(82u, RemoveValidTimeItem.Parser);
+	private static readonly FieldCodec<RemoveValidTimeItem> _repeated_itemList_codec = FieldCodec.ForMessage<RemoveValidTimeItem>(114u, RemoveValidTimeItem.Parser);
 
 	private readonly RepeatedField<RemoveValidTimeItem> itemList_ = new RepeatedField<RemoveValidTimeItem>();
 
@@ -160,7 +160,7 @@ public sealed class ValidTimeItemRemoveNotify : IMessage<ValidTimeItemRemoveNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

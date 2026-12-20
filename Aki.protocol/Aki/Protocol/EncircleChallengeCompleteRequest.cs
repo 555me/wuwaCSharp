@@ -15,7 +15,7 @@ public sealed class EncircleChallengeCompleteRequest : IMessage<EncircleChalleng
 
 	private int challengeId_;
 
-	public const int StepFieldNumber = 7;
+	public const int StepFieldNumber = 2;
 
 	private int step_;
 
@@ -23,11 +23,11 @@ public sealed class EncircleChallengeCompleteRequest : IMessage<EncircleChalleng
 
 	private int result_;
 
-	public const int ReducedDifficultyFieldNumber = 6;
+	public const int ReducedDifficultyFieldNumber = 1;
 
 	private bool reducedDifficulty_;
 
-	public const int GameSecondsFieldNumber = 2;
+	public const int GameSecondsFieldNumber = 14;
 
 	private int gameSeconds_;
 
@@ -232,30 +232,30 @@ public sealed class EncircleChallengeCompleteRequest : IMessage<EncircleChalleng
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (GameSeconds != 0)
+		if (ReducedDifficulty)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteBool(ReducedDifficulty);
+		}
+		if (Step != 0)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt32(GameSeconds);
+			output.WriteInt32(Step);
 		}
 		if (Result != 0)
 		{
 			output.WriteRawTag((byte)32);
 			output.WriteInt32(Result);
 		}
-		if (ReducedDifficulty)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(ReducedDifficulty);
-		}
-		if (Step != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Step);
-		}
 		if (ChallengeId != 0)
 		{
 			output.WriteRawTag((byte)88);
 			output.WriteInt32(ChallengeId);
+		}
+		if (GameSeconds != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(GameSeconds);
 		}
 		if (_unknownFields != null)
 		{
@@ -344,20 +344,20 @@ public sealed class EncircleChallengeCompleteRequest : IMessage<EncircleChalleng
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				ReducedDifficulty = input.ReadBool();
+				break;
 			case 16u:
-				GameSeconds = input.ReadInt32();
+				Step = input.ReadInt32();
 				break;
 			case 32u:
 				Result = input.ReadInt32();
 				break;
-			case 48u:
-				ReducedDifficulty = input.ReadBool();
-				break;
-			case 56u:
-				Step = input.ReadInt32();
-				break;
 			case 88u:
 				ChallengeId = input.ReadInt32();
+				break;
+			case 112u:
+				GameSeconds = input.ReadInt32();
 				break;
 			}
 		}

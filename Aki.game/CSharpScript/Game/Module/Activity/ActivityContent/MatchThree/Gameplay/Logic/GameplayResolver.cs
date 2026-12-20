@@ -383,7 +383,7 @@ public class GameplayResolver
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("A", $"({a.Row},{a.Col})");
 			buffer[1] = ("B", $"({b.Row},{b.Col})");
-			instance.Error((ELogModule)346, (ELogAuthor)88, "[BeginExchange] 交换门禁拒绝（非相邻格）", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)349, (ELogAuthor)88, "[BeginExchange] 交换门禁拒绝（非相邻格）", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		Piece piece = Board.GetPiece(a.Row, a.Col);
@@ -619,7 +619,7 @@ public class GameplayResolver
 						return result;
 					}
 					Deadlocked = true;
-					Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "[ComputeNext] ValidMoveCheck 重排凑不出可玩盘面，放弃重排并收口结算", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "[ComputeNext] ValidMoveCheck 重排凑不出可玩盘面，放弃重排并收口结算", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{

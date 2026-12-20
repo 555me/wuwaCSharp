@@ -13,9 +13,9 @@ public sealed class RogueWeeklyCurrencyUpdateNotify : IMessage<RogueWeeklyCurren
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurrencyDictFieldNumber = 5;
+	public const int CurrencyDictFieldNumber = 6;
 
-	private static readonly Codec<int, int> _map_currencyDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 42u);
+	private static readonly Codec<int, int> _map_currencyDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 50u);
 
 	private readonly MapField<int, int> currencyDict_ = new MapField<int, int>();
 
@@ -160,7 +160,7 @@ public sealed class RogueWeeklyCurrencyUpdateNotify : IMessage<RogueWeeklyCurren
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

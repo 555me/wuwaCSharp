@@ -11,23 +11,23 @@ public sealed class PhantomBattleSlotCardSkillResponse : IMessage<PhantomBattleS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int CardUIdFieldNumber = 10;
+	public const int CardUIdFieldNumber = 6;
 
 	private int cardUId_;
 
-	public const int PhantomBattleSkillTriggerInfoFieldNumber = 7;
+	public const int PhantomBattleSkillTriggerInfoFieldNumber = 10;
 
 	private PhantomBattleSkillTriggerInfo phantomBattleSkillTriggerInfo_;
 
-	public const int LibraryCountFieldNumber = 6;
+	public const int LibraryCountFieldNumber = 9;
 
 	private int libraryCount_;
 
-	public const int SkillIdFieldNumber = 11;
+	public const int SkillIdFieldNumber = 3;
 
 	private int skillId_;
 
@@ -232,30 +232,30 @@ public sealed class PhantomBattleSlotCardSkillResponse : IMessage<PhantomBattleS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
+		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(SkillId);
+		}
+		if (CardUId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(CardUId);
 		}
 		if (LibraryCount != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(LibraryCount);
 		}
 		if (phantomBattleSkillTriggerInfo_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)PhantomBattleSkillTriggerInfo);
 		}
-		if (CardUId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(CardUId);
-		}
-		if (SkillId != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt32(SkillId);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -349,24 +349,24 @@ public sealed class PhantomBattleSlotCardSkillResponse : IMessage<PhantomBattleS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 24u:
+				SkillId = input.ReadInt32();
 				break;
 			case 48u:
+				CardUId = input.ReadInt32();
+				break;
+			case 72u:
 				LibraryCount = input.ReadInt32();
 				break;
-			case 58u:
+			case 82u:
 				if (phantomBattleSkillTriggerInfo_ == null)
 				{
 					PhantomBattleSkillTriggerInfo = new PhantomBattleSkillTriggerInfo();
 				}
 				input.ReadMessage((IMessage)(object)PhantomBattleSkillTriggerInfo);
 				break;
-			case 80u:
-				CardUId = input.ReadInt32();
-				break;
 			case 88u:
-				SkillId = input.ReadInt32();
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

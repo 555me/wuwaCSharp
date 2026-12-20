@@ -68,6 +68,7 @@ public static class EConditionExtensions
 			ECondition.CheckInRange => "CheckInRange", 
 			ECondition.CheckInRangeProperly => "CheckInRangeProperly", 
 			ECondition.CheckEntityLocked => "CheckEntityLocked", 
+			ECondition.CheckTargetLocked => "CheckTargetLocked", 
 			ECondition.CheckEntityDistance => "CheckEntityDistance", 
 			ECondition.CheckDungeonFinish => "CheckDungeonFinish", 
 			ECondition.CheckEntityIsVisibility => "CheckEntityIsVisibility", 
@@ -145,7 +146,9 @@ public static class EConditionExtensions
 			ECondition.CheckIsInDragActorPlay => "CheckIsInDragActorPlay", 
 			ECondition.CheckIsInDollGrabGamePlay => "CheckIsInDollGrabGamePlay", 
 			ECondition.CheckIsInDartGameplay => "CheckIsInDartGameplay", 
+			ECondition.CheckIsInFrequencyPaint => "CheckIsInFrequencyPaint", 
 			ECondition.CheckIsInRideFlyingCarGameplay => "CheckIsInRideFlyingCarGameplay", 
+			ECondition.CheckIsSurfingActivityGameplayFinished => "CheckIsSurfingActivityGameplayFinished", 
 			ECondition.CheckEntityPrefabPerformanceType => "CheckEntityPrefabPerformanceType", 
 			ECondition.CheckRoverRogueAbilitySelect => "CheckRoverRogueAbilitySelect", 
 			ECondition.CheckIsSupportedWalking => "CheckIsSupportedWalking", 
@@ -164,6 +167,7 @@ public static class EConditionExtensions
 			ECondition.CheckCollectiblesDetectionAllowed => "CheckCollectiblesDetectionAllowed", 
 			ECondition.CheckDiceGameChallengeState => "CheckDiceGameChallengeState", 
 			ECondition.CompareDiceGameRankLevel => "CompareDiceGameRankLevel", 
+			ECondition.CheckIsInFrequencyManifest => "CheckIsInFrequencyManifest", 
 			_ => value.ToString(), 
 		};
 	}
@@ -365,6 +369,9 @@ public static class EConditionExtensions
 			return true;
 		case "CheckEntityLocked":
 			value = ECondition.CheckEntityLocked;
+			return true;
+		case "CheckTargetLocked":
+			value = ECondition.CheckTargetLocked;
 			return true;
 		case "CheckEntityDistance":
 			value = ECondition.CheckEntityDistance;
@@ -597,8 +604,14 @@ public static class EConditionExtensions
 		case "CheckIsInDartGameplay":
 			value = ECondition.CheckIsInDartGameplay;
 			return true;
+		case "CheckIsInFrequencyPaint":
+			value = ECondition.CheckIsInFrequencyPaint;
+			return true;
 		case "CheckIsInRideFlyingCarGameplay":
 			value = ECondition.CheckIsInRideFlyingCarGameplay;
+			return true;
+		case "CheckIsSurfingActivityGameplayFinished":
+			value = ECondition.CheckIsSurfingActivityGameplayFinished;
 			return true;
 		case "CheckEntityPrefabPerformanceType":
 			value = ECondition.CheckEntityPrefabPerformanceType;
@@ -654,6 +667,9 @@ public static class EConditionExtensions
 		case "CompareDiceGameRankLevel":
 			value = ECondition.CompareDiceGameRankLevel;
 			return true;
+		case "CheckIsInFrequencyManifest":
+			value = ECondition.CheckIsInFrequencyManifest;
+			return true;
 		default:
 			value = ECondition.CompareVar;
 			return false;
@@ -662,7 +678,7 @@ public static class EConditionExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[156]
+		return new string[160]
 		{
 			"CompareVar", "CompareQuestState", "CompareExploreLevel", "CompareCalabashLevel", "CompareEntityState", "CompareNpcPerformState", "CheckTreasureBeenClaimed", "CompareEntityGroupState", "CompareLevelPlayRewardState", "CompareEntitySelfState",
 			"HourToHour", "RangeSphere", "CheckItems", "HasBuff", "CheckEntityHasBuff", "CheckEntityBuffStack", "ListenEntitySelfEvent", "CheckSystemFunction", "CompareLift", "CompareDungeonId",
@@ -670,22 +686,22 @@ public static class EConditionExtensions
 			"CheckFollowShooterActive", "CheckChildQuestFinished", "ComparePlayerMotionState", "ComparePlayerMotionState2", "CheckDataLayer", "CheckHookLockPoint", "CheckPlayerSkillReady", "CheckPlayerUseSkill", "CheckPlayerStateRestriction", "CheckJigsawInfo",
 			"CheckLordGymFinish", "CheckCalabashDevelopReward", "CheckGameplayTag", "CheckFormationRoleInfo", "CheckTargetAttribute", "CheckRogueAbilitySelect", "CompareTeammateDie", "CheckNodeStatus", "CheckChildQuestStatus", "CheckEntitesExist",
 			"CheckPlayerPosition", "CheckEntityPosition", "CheckDirection", "CheckSceneItemDirection", "CheckPlayerFaceTo", "CheckPlayerCanJoinActivity", "CheckSystemState", "CheckInRange", "CheckInRangeProperly", "CheckEntityLocked",
-			"CheckEntityDistance", "CheckDungeonFinish", "CheckEntityIsVisibility", "CheckEntityHasSceneItemAttributeTag", "ListenEntityThroughPortal", "CheckTeleControlState", "CustomJson", "CheckChessWinner", "CheckVehicleCondition", "CompareAlertValue",
-			"CheckEntityGravityDirection", "CheckCollectAnimalParts", "CompleteCertainFishingEntrust", "CheckCertainFishingItemCount", "CompareFishingPrestigeLevel", "CompareFishingBoatState", "CheckFinishLoading", "CheckPreloadComplete", "CheckFishingPointHasFish", "CheckFishingCageFillingRatio",
-			"CompareFishingTechLevel", "CheckGuestCharacter", "CheckSubLevelState", "ComparePlayerNumInDungeon", "CheckAlertAreaEnabled", "CheckClientEvent", "CheckIsGramophonePlayingMusic", "CheckEntityReward", "CheckDungeonHasSaveConfig", "CheckBVBEvent",
-			"CheckDangoCultivationProgress", "CheckPlayerMoraleLevelRange", "CheckIsGlobalTimeScaleEnabled", "SaveConfigEnterMethod", "CheckIsEntityTimeScaleEnabled", "CheckIsCharacterHoldingHands", "CheckIsTrackingCurrentQuest", "CheckIsTrackingQuest", "CheckMusicBeatsEvent", "CompareGameDifficulty",
-			"CheckPhotographCameraParam", "CheckAvailableSunSpiritCount", "CheckHonamiStoryGetItem", "CheckHonamiStoryEquipItem", "CheckHonamiStoryActivateTalent", "CheckHonamiStoryUnlockSlot", "CheckHonamiStoryLifeSupportLevel", "CheckHonamiStoryTowerComplete", "CheckHonamiStoryPlayerCorruptedLevel", "CheckHonamiStoryUnlockMascot",
-			"CheckHonamiStoryChestOpenTime", "CheckHonamiStorySuccessfulEvacuation", "CheckPlayerEnterClientTriggerDir", "CheckPlayerRelativeAngle", "CheckBvbChallengeState", "CheckBvbActivityRank", "CheckCollectedSunSpiritCount", "CheckTargetSunSpiritCollected", "CheckPlayerIsInDeadEyeProcess", "CheckTrafficBlocked",
-			"CheckPlayerRelativeDistance", "CheckDrinksPreferenceLevel", "CheckPlayerIsInMotorcycleCruise", "CheckPlayerIsControlledByAi", "CheckEntitySelfDirection", "CheckDollGrabItemComboAchievedInOnceDelivery", "CheckDollGrabShowcaseItemComboAchieved", "CheckDollGrabMachineFinished", "CheckTetrisEndlessScore", "CheckDartLevelComplete",
-			"CheckAtlasUnlocked", "CheckSheriffUnlockEnding", "CheckSyncLevelPlayCompleteNumber", "CheckCrossSceneSyncKillMonsterFinished", "CheckIsInDragActorPlay", "CheckIsInDollGrabGamePlay", "CheckIsInDartGameplay", "CheckIsInRideFlyingCarGameplay", "CheckEntityPrefabPerformanceType", "CheckRoverRogueAbilitySelect",
-			"CheckIsSupportedWalking", "CheckIsTargetHoldElementalBox", "CheckElementalBoxState", "CheckElementalEffectActive", "CheckGiantStableValue", "CheckGiantTotalProgressCanActivateNode", "CheckGiantTotalProgressInteractActivatedNode", "CheckGiantRegionCultivationTriggeredUpgradeLevel", "CheckElementalWaterBoxStagnationSeq", "CheckMechState",
-			"CheckExploreSkillState", "CompareSeasonWeather", "CheckSeasonWeatherSpecialUnlocked", "CheckCollectiblesDetectionAllowed", "CheckDiceGameChallengeState", "CompareDiceGameRankLevel"
+			"CheckTargetLocked", "CheckEntityDistance", "CheckDungeonFinish", "CheckEntityIsVisibility", "CheckEntityHasSceneItemAttributeTag", "ListenEntityThroughPortal", "CheckTeleControlState", "CustomJson", "CheckChessWinner", "CheckVehicleCondition",
+			"CompareAlertValue", "CheckEntityGravityDirection", "CheckCollectAnimalParts", "CompleteCertainFishingEntrust", "CheckCertainFishingItemCount", "CompareFishingPrestigeLevel", "CompareFishingBoatState", "CheckFinishLoading", "CheckPreloadComplete", "CheckFishingPointHasFish",
+			"CheckFishingCageFillingRatio", "CompareFishingTechLevel", "CheckGuestCharacter", "CheckSubLevelState", "ComparePlayerNumInDungeon", "CheckAlertAreaEnabled", "CheckClientEvent", "CheckIsGramophonePlayingMusic", "CheckEntityReward", "CheckDungeonHasSaveConfig",
+			"CheckBVBEvent", "CheckDangoCultivationProgress", "CheckPlayerMoraleLevelRange", "CheckIsGlobalTimeScaleEnabled", "SaveConfigEnterMethod", "CheckIsEntityTimeScaleEnabled", "CheckIsCharacterHoldingHands", "CheckIsTrackingCurrentQuest", "CheckIsTrackingQuest", "CheckMusicBeatsEvent",
+			"CompareGameDifficulty", "CheckPhotographCameraParam", "CheckAvailableSunSpiritCount", "CheckHonamiStoryGetItem", "CheckHonamiStoryEquipItem", "CheckHonamiStoryActivateTalent", "CheckHonamiStoryUnlockSlot", "CheckHonamiStoryLifeSupportLevel", "CheckHonamiStoryTowerComplete", "CheckHonamiStoryPlayerCorruptedLevel",
+			"CheckHonamiStoryUnlockMascot", "CheckHonamiStoryChestOpenTime", "CheckHonamiStorySuccessfulEvacuation", "CheckPlayerEnterClientTriggerDir", "CheckPlayerRelativeAngle", "CheckBvbChallengeState", "CheckBvbActivityRank", "CheckCollectedSunSpiritCount", "CheckTargetSunSpiritCollected", "CheckPlayerIsInDeadEyeProcess",
+			"CheckTrafficBlocked", "CheckPlayerRelativeDistance", "CheckDrinksPreferenceLevel", "CheckPlayerIsInMotorcycleCruise", "CheckPlayerIsControlledByAi", "CheckEntitySelfDirection", "CheckDollGrabItemComboAchievedInOnceDelivery", "CheckDollGrabShowcaseItemComboAchieved", "CheckDollGrabMachineFinished", "CheckTetrisEndlessScore",
+			"CheckDartLevelComplete", "CheckAtlasUnlocked", "CheckSheriffUnlockEnding", "CheckSyncLevelPlayCompleteNumber", "CheckCrossSceneSyncKillMonsterFinished", "CheckIsInDragActorPlay", "CheckIsInDollGrabGamePlay", "CheckIsInDartGameplay", "CheckIsInFrequencyPaint", "CheckIsInRideFlyingCarGameplay",
+			"CheckIsSurfingActivityGameplayFinished", "CheckEntityPrefabPerformanceType", "CheckRoverRogueAbilitySelect", "CheckIsSupportedWalking", "CheckIsTargetHoldElementalBox", "CheckElementalBoxState", "CheckElementalEffectActive", "CheckGiantStableValue", "CheckGiantTotalProgressCanActivateNode", "CheckGiantTotalProgressInteractActivatedNode",
+			"CheckGiantRegionCultivationTriggeredUpgradeLevel", "CheckElementalWaterBoxStagnationSeq", "CheckMechState", "CheckExploreSkillState", "CompareSeasonWeather", "CheckSeasonWeatherSpecialUnlocked", "CheckCollectiblesDetectionAllowed", "CheckDiceGameChallengeState", "CompareDiceGameRankLevel", "CheckIsInFrequencyManifest"
 		};
 	}
 
 	public static ECondition[] GetValues()
 	{
-		return new ECondition[156]
+		return new ECondition[160]
 		{
 			ECondition.CompareVar,
 			ECondition.CompareQuestState,
@@ -747,6 +763,7 @@ public static class EConditionExtensions
 			ECondition.CheckInRange,
 			ECondition.CheckInRangeProperly,
 			ECondition.CheckEntityLocked,
+			ECondition.CheckTargetLocked,
 			ECondition.CheckEntityDistance,
 			ECondition.CheckDungeonFinish,
 			ECondition.CheckEntityIsVisibility,
@@ -824,7 +841,9 @@ public static class EConditionExtensions
 			ECondition.CheckIsInDragActorPlay,
 			ECondition.CheckIsInDollGrabGamePlay,
 			ECondition.CheckIsInDartGameplay,
+			ECondition.CheckIsInFrequencyPaint,
 			ECondition.CheckIsInRideFlyingCarGameplay,
+			ECondition.CheckIsSurfingActivityGameplayFinished,
 			ECondition.CheckEntityPrefabPerformanceType,
 			ECondition.CheckRoverRogueAbilitySelect,
 			ECondition.CheckIsSupportedWalking,
@@ -842,13 +861,14 @@ public static class EConditionExtensions
 			ECondition.CheckSeasonWeatherSpecialUnlocked,
 			ECondition.CheckCollectiblesDetectionAllowed,
 			ECondition.CheckDiceGameChallengeState,
-			ECondition.CompareDiceGameRankLevel
+			ECondition.CompareDiceGameRankLevel,
+			ECondition.CheckIsInFrequencyManifest
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[156]
+		return new string[160]
 		{
 			"CompareVar", "CompareQuestState", "CompareExploreLevel", "CompareCalabashLevel", "CompareEntityState", "CompareNpcPerformState", "CheckTreasureBeenClaimed", "CompareEntityGroupState", "CompareLevelPlayRewardState", "CompareEntitySelfState",
 			"HourToHour", "RangeSphere", "CheckItems", "HasBuff", "CheckEntityHasBuff", "CheckEntityBuffStack", "ListenEntitySelfEvent", "CheckSystemFunction", "CompareLift", "CompareDungeonId",
@@ -856,16 +876,16 @@ public static class EConditionExtensions
 			"CheckFollowShooterActive", "CheckChildQuestFinished", "ComparePlayerMotionState", "ComparePlayerMotionState2", "CheckDataLayer", "CheckHookLockPoint", "CheckPlayerSkillReady", "CheckPlayerUseSkill", "CheckPlayerStateRestriction", "CheckJigsawInfo",
 			"CheckLordGymFinish", "CheckCalabashDevelopReward", "CheckGameplayTag", "CheckFormationRoleInfo", "CheckTargetAttribute", "CheckRogueAbilitySelect", "CompareTeammateDie", "CheckNodeStatus", "CheckChildQuestStatus", "CheckEntitesExist",
 			"CheckPlayerPosition", "CheckEntityPosition", "CheckDirection", "CheckSceneItemDirection", "CheckPlayerFaceTo", "CheckPlayerCanJoinActivity", "CheckSystemState", "CheckInRange", "CheckInRangeProperly", "CheckEntityLocked",
-			"CheckEntityDistance", "CheckDungeonFinish", "CheckEntityIsVisibility", "CheckEntityHasSceneItemAttributeTag", "ListenEntityThroughPortal", "CheckTeleControlState", "CustomJson", "CheckChessWinner", "CheckVehicleCondition", "CompareAlertValue",
-			"CheckEntityGravityDirection", "CheckCollectAnimalParts", "CompleteCertainFishingEntrust", "CheckCertainFishingItemCount", "CompareFishingPrestigeLevel", "CompareFishingBoatState", "CheckFinishLoading", "CheckPreloadComplete", "CheckFishingPointHasFish", "CheckFishingCageFillingRatio",
-			"CompareFishingTechLevel", "CheckGuestCharacter", "CheckSubLevelState", "ComparePlayerNumInDungeon", "CheckAlertAreaEnabled", "CheckClientEvent", "CheckIsGramophonePlayingMusic", "CheckEntityReward", "CheckDungeonHasSaveConfig", "CheckBVBEvent",
-			"CheckDangoCultivationProgress", "CheckPlayerMoraleLevelRange", "CheckIsGlobalTimeScaleEnabled", "SaveConfigEnterMethod", "CheckIsEntityTimeScaleEnabled", "CheckIsCharacterHoldingHands", "CheckIsTrackingCurrentQuest", "CheckIsTrackingQuest", "CheckMusicBeatsEvent", "CompareGameDifficulty",
-			"CheckPhotographCameraParam", "CheckAvailableSunSpiritCount", "CheckHonamiStoryGetItem", "CheckHonamiStoryEquipItem", "CheckHonamiStoryActivateTalent", "CheckHonamiStoryUnlockSlot", "CheckHonamiStoryLifeSupportLevel", "CheckHonamiStoryTowerComplete", "CheckHonamiStoryPlayerCorruptedLevel", "CheckHonamiStoryUnlockMascot",
-			"CheckHonamiStoryChestOpenTime", "CheckHonamiStorySuccessfulEvacuation", "CheckPlayerEnterClientTriggerDir", "CheckPlayerRelativeAngle", "CheckBvbChallengeState", "CheckBvbActivityRank", "CheckCollectedSunSpiritCount", "CheckTargetSunSpiritCollected", "CheckPlayerIsInDeadEyeProcess", "CheckTrafficBlocked",
-			"CheckPlayerRelativeDistance", "CheckDrinksPreferenceLevel", "CheckPlayerIsInMotorcycleCruise", "CheckPlayerIsControlledByAi", "CheckEntitySelfDirection", "CheckDollGrabItemComboAchievedInOnceDelivery", "CheckDollGrabShowcaseItemComboAchieved", "CheckDollGrabMachineFinished", "CheckTetrisEndlessScore", "CheckDartLevelComplete",
-			"CheckAtlasUnlocked", "CheckSheriffUnlockEnding", "CheckSyncLevelPlayCompleteNumber", "CheckCrossSceneSyncKillMonsterFinished", "CheckIsInDragActorPlay", "CheckIsInDollGrabGamePlay", "CheckIsInDartGameplay", "CheckIsInRideFlyingCarGameplay", "CheckEntityPrefabPerformanceType", "CheckRoverRogueAbilitySelect",
-			"CheckIsSupportedWalking", "CheckIsTargetHoldElementalBox", "CheckElementalBoxState", "CheckElementalEffectActive", "CheckGiantStableValue", "CheckGiantTotalProgressCanActivateNode", "CheckGiantTotalProgressInteractActivatedNode", "CheckGiantRegionCultivationTriggeredUpgradeLevel", "CheckElementalWaterBoxStagnationSeq", "CheckMechState",
-			"CheckExploreSkillState", "CompareSeasonWeather", "CheckSeasonWeatherSpecialUnlocked", "CheckCollectiblesDetectionAllowed", "CheckDiceGameChallengeState", "CompareDiceGameRankLevel"
+			"CheckTargetLocked", "CheckEntityDistance", "CheckDungeonFinish", "CheckEntityIsVisibility", "CheckEntityHasSceneItemAttributeTag", "ListenEntityThroughPortal", "CheckTeleControlState", "CustomJson", "CheckChessWinner", "CheckVehicleCondition",
+			"CompareAlertValue", "CheckEntityGravityDirection", "CheckCollectAnimalParts", "CompleteCertainFishingEntrust", "CheckCertainFishingItemCount", "CompareFishingPrestigeLevel", "CompareFishingBoatState", "CheckFinishLoading", "CheckPreloadComplete", "CheckFishingPointHasFish",
+			"CheckFishingCageFillingRatio", "CompareFishingTechLevel", "CheckGuestCharacter", "CheckSubLevelState", "ComparePlayerNumInDungeon", "CheckAlertAreaEnabled", "CheckClientEvent", "CheckIsGramophonePlayingMusic", "CheckEntityReward", "CheckDungeonHasSaveConfig",
+			"CheckBVBEvent", "CheckDangoCultivationProgress", "CheckPlayerMoraleLevelRange", "CheckIsGlobalTimeScaleEnabled", "SaveConfigEnterMethod", "CheckIsEntityTimeScaleEnabled", "CheckIsCharacterHoldingHands", "CheckIsTrackingCurrentQuest", "CheckIsTrackingQuest", "CheckMusicBeatsEvent",
+			"CompareGameDifficulty", "CheckPhotographCameraParam", "CheckAvailableSunSpiritCount", "CheckHonamiStoryGetItem", "CheckHonamiStoryEquipItem", "CheckHonamiStoryActivateTalent", "CheckHonamiStoryUnlockSlot", "CheckHonamiStoryLifeSupportLevel", "CheckHonamiStoryTowerComplete", "CheckHonamiStoryPlayerCorruptedLevel",
+			"CheckHonamiStoryUnlockMascot", "CheckHonamiStoryChestOpenTime", "CheckHonamiStorySuccessfulEvacuation", "CheckPlayerEnterClientTriggerDir", "CheckPlayerRelativeAngle", "CheckBvbChallengeState", "CheckBvbActivityRank", "CheckCollectedSunSpiritCount", "CheckTargetSunSpiritCollected", "CheckPlayerIsInDeadEyeProcess",
+			"CheckTrafficBlocked", "CheckPlayerRelativeDistance", "CheckDrinksPreferenceLevel", "CheckPlayerIsInMotorcycleCruise", "CheckPlayerIsControlledByAi", "CheckEntitySelfDirection", "CheckDollGrabItemComboAchievedInOnceDelivery", "CheckDollGrabShowcaseItemComboAchieved", "CheckDollGrabMachineFinished", "CheckTetrisEndlessScore",
+			"CheckDartLevelComplete", "CheckAtlasUnlocked", "CheckSheriffUnlockEnding", "CheckSyncLevelPlayCompleteNumber", "CheckCrossSceneSyncKillMonsterFinished", "CheckIsInDragActorPlay", "CheckIsInDollGrabGamePlay", "CheckIsInDartGameplay", "CheckIsInFrequencyPaint", "CheckIsInRideFlyingCarGameplay",
+			"CheckIsSurfingActivityGameplayFinished", "CheckEntityPrefabPerformanceType", "CheckRoverRogueAbilitySelect", "CheckIsSupportedWalking", "CheckIsTargetHoldElementalBox", "CheckElementalBoxState", "CheckElementalEffectActive", "CheckGiantStableValue", "CheckGiantTotalProgressCanActivateNode", "CheckGiantTotalProgressInteractActivatedNode",
+			"CheckGiantRegionCultivationTriggeredUpgradeLevel", "CheckElementalWaterBoxStagnationSeq", "CheckMechState", "CheckExploreSkillState", "CompareSeasonWeather", "CheckSeasonWeatherSpecialUnlocked", "CheckCollectiblesDetectionAllowed", "CheckDiceGameChallengeState", "CompareDiceGameRankLevel", "CheckIsInFrequencyManifest"
 		};
 	}
 }

@@ -11,11 +11,11 @@ public sealed class PinballRoleLevelUpRequest : IMessage<PinballRoleLevelUpReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 1;
+	public const int RoleIdFieldNumber = 6;
 
 	private int roleId_;
 
-	public const int AddLvFieldNumber = 15;
+	public const int AddLvFieldNumber = 3;
 
 	private int addLv_;
 
@@ -151,15 +151,15 @@ public sealed class PinballRoleLevelUpRequest : IMessage<PinballRoleLevelUpReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(RoleId);
-		}
 		if (AddLv != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(AddLv);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class PinballRoleLevelUpRequest : IMessage<PinballRoleLevelUpReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				RoleId = input.ReadInt32();
-				break;
-			case 120u:
+			case 24u:
 				AddLv = input.ReadInt32();
+				break;
+			case 48u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

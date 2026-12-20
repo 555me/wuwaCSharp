@@ -11,13 +11,21 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UseItemFieldNumber = 12;
+	public const int UseItemFieldNumber = 5;
 
 	private bool useItem_;
 
-	public const int CustomParamFieldNumber = 7;
+	public const int CustomParamFieldNumber = 3;
 
 	private int customParam_;
+
+	public const int QuestIdFieldNumber = 1;
+
+	private int questId_;
+
+	public const int StepIdFieldNumber = 2;
+
+	private int stepId_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -55,6 +63,34 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int QuestId
+	{
+		get
+		{
+			return questId_;
+		}
+		set
+		{
+			questId_ = value;
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int StepId
+	{
+		get
+		{
+			return stepId_;
+		}
+		set
+		{
+			stepId_ = value;
+		}
+	}
+
 	public static ReviveRequest Create()
 	{
 		return new ReviveRequest();
@@ -73,6 +109,8 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 	{
 		useItem_ = other.useItem_;
 		customParam_ = other.customParam_;
+		questId_ = other.questId_;
+		stepId_ = other.stepId_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -110,6 +148,14 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 		{
 			return false;
 		}
+		if (QuestId != other.QuestId)
+		{
+			return false;
+		}
+		if (StepId != other.StepId)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -125,6 +171,14 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 		if (CustomParam != 0)
 		{
 			num ^= CustomParam.GetHashCode();
+		}
+		if (QuestId != 0)
+		{
+			num ^= QuestId.GetHashCode();
+		}
+		if (StepId != 0)
+		{
+			num ^= StepId.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -151,14 +205,24 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (QuestId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(QuestId);
+		}
+		if (StepId != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(StepId);
+		}
 		if (CustomParam != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(CustomParam);
 		}
 		if (UseItem)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(UseItem);
 		}
 		if (_unknownFields != null)
@@ -180,6 +244,14 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(CustomParam);
 		}
+		if (QuestId != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(QuestId);
+		}
+		if (StepId != 0)
+		{
+			num += 1 + CodedOutputStream.ComputeInt32Size(StepId);
+		}
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -200,6 +272,14 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 			if (other.CustomParam != 0)
 			{
 				CustomParam = other.CustomParam;
+			}
+			if (other.QuestId != 0)
+			{
+				QuestId = other.QuestId;
+			}
+			if (other.StepId != 0)
+			{
+				StepId = other.StepId;
 			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
@@ -224,10 +304,16 @@ public sealed class ReviveRequest : IMessage<ReviveRequest>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
+				QuestId = input.ReadInt32();
+				break;
+			case 16u:
+				StepId = input.ReadInt32();
+				break;
+			case 24u:
 				CustomParam = input.ReadInt32();
 				break;
-			case 96u:
+			case 40u:
 				UseItem = input.ReadBool();
 				break;
 			}

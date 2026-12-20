@@ -13,9 +13,9 @@ public sealed class HonamiStoryBagInfoUpdateNotify : IMessage<HonamiStoryBagInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HonamiStoryBagInfosFieldNumber = 10;
+	public const int HonamiStoryBagInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<HonamiStoryBagInfo> _repeated_honamiStoryBagInfos_codec = FieldCodec.ForMessage<HonamiStoryBagInfo>(82u, HonamiStoryBagInfo.Parser);
+	private static readonly FieldCodec<HonamiStoryBagInfo> _repeated_honamiStoryBagInfos_codec = FieldCodec.ForMessage<HonamiStoryBagInfo>(50u, HonamiStoryBagInfo.Parser);
 
 	private readonly RepeatedField<HonamiStoryBagInfo> honamiStoryBagInfos_ = new RepeatedField<HonamiStoryBagInfo>();
 
@@ -160,7 +160,7 @@ public sealed class HonamiStoryBagInfoUpdateNotify : IMessage<HonamiStoryBagInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

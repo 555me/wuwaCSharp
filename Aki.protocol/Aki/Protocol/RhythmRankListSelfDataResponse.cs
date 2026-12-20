@@ -11,11 +11,11 @@ public sealed class RhythmRankListSelfDataResponse : IMessage<RhythmRankListSelf
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int SelfDataFieldNumber = 5;
+	public const int SelfDataFieldNumber = 13;
 
 	private RhythmPlayerRankingInfo selfData_;
 
@@ -151,15 +151,15 @@ public sealed class RhythmRankListSelfDataResponse : IMessage<RhythmRankListSelf
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (selfData_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)SelfData);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (selfData_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)SelfData);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RhythmRankListSelfDataResponse : IMessage<RhythmRankListSelf
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 16u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
 				if (selfData_ == null)
 				{
 					SelfData = new RhythmPlayerRankingInfo();
 				}
 				input.ReadMessage((IMessage)(object)SelfData);
-				break;
-			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

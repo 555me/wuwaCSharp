@@ -11,7 +11,7 @@ public sealed class PayShopInfoRequest : IMessage<PayShopInfoRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VersionFieldNumber = 15;
+	public const int VersionFieldNumber = 5;
 
 	private string version_ = "";
 
@@ -126,7 +126,7 @@ public sealed class PayShopInfoRequest : IMessage<PayShopInfoRequest>, IMessage,
 	{
 		if (Version.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)42);
 			output.WriteString(Version);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PayShopInfoRequest : IMessage<PayShopInfoRequest>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

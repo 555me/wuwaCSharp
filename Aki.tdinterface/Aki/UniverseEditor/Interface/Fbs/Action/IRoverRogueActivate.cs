@@ -21,11 +21,6 @@ public struct IRoverRogueActivate : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRoverRogueActivate GetRootAsIRoverRogueActivate(ByteBuffer _bb)
 	{
 		return GetRootAsIRoverRogueActivate(_bb, default);
@@ -47,53 +42,5 @@ public struct IRoverRogueActivate : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRoverRogueActivate> CreateIRoverRogueActivate(FlatBufferBuilder builder, ERoverRogueActivateType InteractType = ERoverRogueActivateType.Shop)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddInteractType(builder, InteractType);
-		return EndIRoverRogueActivate(builder);
-	}
-
-	public static void StartIRoverRogueActivate(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddInteractType(FlatBufferBuilder builder, ERoverRogueActivateType interactType)
-	{
-		builder.AddByte(0, (byte)interactType, (byte)0);
-	}
-
-	public static Offset<IRoverRogueActivate> EndIRoverRogueActivate(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRoverRogueActivate>(builder.EndTable());
-	}
-
-	public IRoverRogueActivateT UnPack()
-	{
-		IRoverRogueActivateT roverRogueActivateT = new IRoverRogueActivateT();
-		UnPackTo(roverRogueActivateT);
-		return roverRogueActivateT;
-	}
-
-	public void UnPackTo(IRoverRogueActivateT _o)
-	{
-		_o.InteractType = InteractType;
-	}
-
-	public static Offset<IRoverRogueActivate> Pack(FlatBufferBuilder builder, IRoverRogueActivateT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRoverRogueActivate(builder, _o.InteractType);
 	}
 }

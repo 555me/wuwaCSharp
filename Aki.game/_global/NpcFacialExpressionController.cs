@@ -58,6 +58,8 @@ public class NpcFacialExpressionController
 
 	private FaceExpressionInfo? DefaultFaceInfo;
 
+	private int? HeldFaceExpressionId;
+
 	private bool IsUseFaceExpressionMorph;
 
 	private string? FaceMorphDataCache;
@@ -185,7 +187,7 @@ public class NpcFacialExpressionController
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("FaceExpressionId", faceExpressionId);
 				buffer[1] = ("PbDataId", PbDataId);
-				instance.Error((ELogModule)186, (ELogAuthor)51, "获取表情配置失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)189, (ELogAuthor)51, "获取表情配置失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (ChangeFacialExpressionInternal(faceExpressionInfo))
 			{
@@ -212,7 +214,7 @@ public class NpcFacialExpressionController
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("FaceExpressionId", faceExpressionId);
 			buffer[1] = ("PbDataId", PbDataId);
-			instance.Error((ELogModule)186, (ELogAuthor)51, "获取表情配置失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)51, "获取表情配置失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!ChangeFacialExpressionInternal(faceExpressionInfo))
@@ -489,7 +491,7 @@ public class NpcFacialExpressionController
 			buffer[2] = ("BodyName", skeletalMeshComponentBodyName);
 			buffer[3] = ("MatName", val2);
 			buffer[4] = ("Montage", ExpressionBindingMontage);
-			instance.Warn((ELogModule)186, (ELogAuthor)51, "设置贴图表情失败，无法获取脸部动态材质实例", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)189, (ELogAuthor)51, "设置贴图表情失败，无法获取脸部动态材质实例", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		UTexture val3 = val2.K2_GetTextureParameterValue(FaceAniMapParamName);
@@ -501,7 +503,7 @@ public class NpcFacialExpressionController
 			buffer2[1] = ("ExpressionId", expressId);
 			buffer2[2] = ("MatName", val2);
 			buffer2[3] = ("Montage", ExpressionBindingMontage);
-			instance2.Warn((ELogModule)186, (ELogAuthor)51, "FaceMesh未配置或错误配置FaceAniMap贴图", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)189, (ELogAuthor)51, "FaceMesh未配置或错误配置FaceAniMap贴图", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		if (IsMultiSlotFace())
@@ -525,7 +527,7 @@ public class NpcFacialExpressionController
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", PbDataId);
 				buffer[1] = ("SlotId", slotId);
-				instance.Error((ELogModule)186, (ELogAuthor)51, "单插槽脸使用了多插槽", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)189, (ELogAuthor)51, "单插槽脸使用了多插槽", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return FaceSlotName;
 		}
@@ -693,7 +695,7 @@ public class NpcFacialExpressionController
 		}
 	}
 
-	public void ChangeFaceForExpression(UAnimMontage animMontage, int? faceExpressionId)
+	public void ChangeFaceForExpression(UAnimMontage? animMontage, int? faceExpressionId)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		Nullable expressionTypeById = GetExpressionTypeById(faceExpressionId);
@@ -701,8 +703,12 @@ public class NpcFacialExpressionController
 		{
 			ChangeFacialExpression(faceExpressionId);
 			ExpressionBindingMontage = animMontage;
+			HeldFaceExpressionId = ((animMontage == null) ? faceExpressionId : ((int?)null));
 			SetFaceExpressionMode(EFaceExpressionMode.Expression, "切换表情");
-			AnimComp.MainAnimInstance.OnMontageEnded.Add((Action<UAnimMontage, bool>)OnExpressionBindingMontageEnd);
+			if (animMontage != null)
+			{
+				AnimComp.MainAnimInstance.OnMontageEnded.Add((Action<UAnimMontage, bool>)OnExpressionBindingMontageEnd);
+			}
 		}
 	}
 
@@ -727,7 +733,31 @@ public class NpcFacialExpressionController
 
 	public void ResetFaceForExpressionFromAnimNotify(int uid)
 	{
-		if (AnimNotifyStateExpressionSet.Remove(uid) && AnimNotifyStateExpressionSet.Count <= 0 && ExpressionBindingMontage == null)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Invalid comparison between Unknown and I4
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		if (!AnimNotifyStateExpressionSet.Remove(uid) || AnimNotifyStateExpressionSet.Count > 0)
+		{
+			return;
+		}
+		if (HeldFaceExpressionId.HasValue)
+		{
+			FaceExpressionInfo? curFaceInfo = CurFaceInfo;
+			if (curFaceInfo != null && (int)curFaceInfo.Type.GetValueOrDefault() == 2 && CurFaceInfo.Id != HeldFaceExpressionId)
+			{
+				StopFaceAnimation();
+			}
+			FaceExpressionInfo? curFaceInfo2 = CurFaceInfo;
+			if (curFaceInfo2 != null && curFaceInfo2.Type == (Nullable)0 && CurFaceInfo.Id != HeldFaceExpressionId)
+			{
+				ResetMorphExpression(FaceMorphDataCache);
+				FaceMorphDataCache = null;
+			}
+			RefreshFace("ANS表情结束");
+		}
+		else if (ExpressionBindingMontage == null)
 		{
 			ResetFacialExpression("ANS表情结束");
 			RefreshFace("ANS表情结束");
@@ -780,24 +810,111 @@ public class NpcFacialExpressionController
 				return;
 			}
 		}
-		ResetFacialExpression(context);
+		if (HeldFaceExpressionId.HasValue)
+		{
+			ChangeFacialExpression(HeldFaceExpressionId);
+			SetFaceExpressionMode(EFaceExpressionMode.Expression, context);
+		}
+		else
+		{
+			ResetFacialExpression(context);
+		}
 	}
 
 	private void ResetFacialExpression(string context = "")
 	{
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Expected I4, but got Unknown
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Expected I4, but got Unknown
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f2: Expected I4, but got Unknown
+		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01db: Invalid comparison between Unknown and I4
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f2: Expected I4, but got Unknown
+		//IL_025b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0264: Unknown result type (might be due to invalid IL or missing references)
 		if (!EntityId.HasValue)
 		{
 			return;
 		}
+		StopFaceAnimation();
+		Nullable val = CurFaceInfo?.Type;
+		bool flag = DefaultFaceInfo != null && DefaultFaceInfo.IsValid();
+		bool flag2 = flag && val.HasValue && val != DefaultFaceInfo.Type;
+		EFaceExpressionConfigType val2 = (EFaceExpressionConfigType)(((int?)val) ?? ((int?)DefaultFaceInfo?.Type) ?? ((!IsUseFaceExpressionMorph) ? 1 : 0));
+		switch ((int)val2)
+		{
+		case 1:
+		{
+			IFaceExpressionConfig? obj = DefaultFaceInfo?.Config;
+			IFaceExpressionTextureConfig val3 = (IFaceExpressionTextureConfig)(object)((obj is IFaceExpressionTextureConfig) ? obj : null);
+			SetNpcExpressionByFaceTextureId((val3 == null) ? 1 : val3.FaceIndex, CurSlotId);
+			break;
+		}
+		case 3:
+		{
+			IFaceExpressionConfig? obj2 = DefaultFaceInfo?.Config;
+			IFaceExpressionTextureMultiSlotConfig val4 = (IFaceExpressionTextureMultiSlotConfig)(object)((obj2 is IFaceExpressionTextureMultiSlotConfig) ? obj2 : null);
+			SetNpcExpressionByFaceTextureId((val4 == null) ? 1 : val4.FaceIndex, CurSlotId);
+			break;
+		}
+		case 0:
+		{
+			ResetMorphExpression(FaceMorphDataCache);
+			FaceMorphDataCache = null;
+			IFaceExpressionConfig? obj3 = DefaultFaceInfo?.Config;
+			IFaceExpressionMorphConfig val5 = (IFaceExpressionMorphConfig)(object)((obj3 is IFaceExpressionMorphConfig) ? obj3 : null);
+			if (!string.IsNullOrEmpty((val5 != null) ? val5.MorphData : null))
+			{
+				FaceMorphDataCache = val5.MorphData;
+				SetNpcExpressionByMorphData(val5.MorphData);
+			}
+			break;
+		}
+		case 2:
+			if (flag && (int)DefaultFaceInfo.Type.GetValueOrDefault() == 2)
+			{
+				SetNpcExpressionByAnimSequence(DefaultFaceInfo);
+			}
+			break;
+		}
+		Entity val6 = EntitySystem.Instance.Get(EntityId.Value);
+		BaseAnimationComponent baseAnimationComponent = ((val6 != null) ? val6.GetComponent<BaseAnimationComponent>() : null);
+		if (baseAnimationComponent != null && ((EntityComponent)baseAnimationComponent).Valid)
+		{
+			baseAnimationComponent.DisableBlink = false;
+		}
+		CurFaceInfo = null;
+		ExpressionBindingMontage = null;
+		HeldFaceExpressionId = null;
+		if (flag2)
+		{
+			ChangeFacialExpressionInternal(DefaultFaceInfo);
+			IsUseFaceExpressionMorph = DefaultFaceInfo.Type == (Nullable)0;
+		}
+		ResetFaceExpressionMode(context);
+	}
+
+	private void ResetFaceExpressionMode(string context = "")
+	{
+		if (DefaultFaceInfo != null && DefaultFaceInfo.IsValid())
+		{
+			SetFaceExpressionMode(EFaceExpressionMode.Expression, context);
+		}
+		else
+		{
+			SetFaceExpressionMode(EFaceExpressionMode.Blink, context);
+		}
+	}
+
+	private void StopFaceAnimation()
+	{
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 		if (AnimLoadHandle != -1)
 		{
 			ResourceSystem.Instance.CancelAsyncLoad(AnimLoadHandle);
@@ -811,64 +928,6 @@ public class NpcFacialExpressionController
 			{
 				mainAnimInstance.StopSlotAnimation(0.5f, CharacterNameDefines.Instance.FACE_SLOT);
 			}
-		}
-		EFaceExpressionConfigType val = (EFaceExpressionConfigType)(((int?)CurFaceInfo?.Type) ?? ((int?)DefaultFaceInfo?.Type) ?? ((!IsUseFaceExpressionMorph) ? 1 : 0));
-		switch ((int)val)
-		{
-		case 1:
-		{
-			IFaceExpressionConfig? obj = DefaultFaceInfo?.Config;
-			IFaceExpressionTextureConfig val2 = (IFaceExpressionTextureConfig)(object)((obj is IFaceExpressionTextureConfig) ? obj : null);
-			SetNpcExpressionByFaceTextureId((val2 == null) ? 1 : val2.FaceIndex, CurSlotId);
-			break;
-		}
-		case 3:
-		{
-			IFaceExpressionConfig? obj2 = DefaultFaceInfo?.Config;
-			IFaceExpressionTextureMultiSlotConfig val3 = (IFaceExpressionTextureMultiSlotConfig)(object)((obj2 is IFaceExpressionTextureMultiSlotConfig) ? obj2 : null);
-			SetNpcExpressionByFaceTextureId((val3 == null) ? 1 : val3.FaceIndex, CurSlotId);
-			break;
-		}
-		case 0:
-		{
-			ResetMorphExpression(FaceMorphDataCache);
-			FaceMorphDataCache = null;
-			IFaceExpressionConfig? obj3 = DefaultFaceInfo?.Config;
-			IFaceExpressionMorphConfig val4 = (IFaceExpressionMorphConfig)(object)((obj3 is IFaceExpressionMorphConfig) ? obj3 : null);
-			if (!string.IsNullOrEmpty((val4 != null) ? val4.MorphData : null))
-			{
-				FaceMorphDataCache = val4.MorphData;
-				SetNpcExpressionByMorphData(val4.MorphData);
-			}
-			break;
-		}
-		case 2:
-			if (DefaultFaceInfo != null && DefaultFaceInfo.IsValid())
-			{
-				SetNpcExpressionByAnimSequence(DefaultFaceInfo);
-			}
-			break;
-		}
-		Entity val5 = EntitySystem.Instance.Get(EntityId.Value);
-		BaseAnimationComponent baseAnimationComponent = ((val5 != null) ? val5.GetComponent<BaseAnimationComponent>() : null);
-		if (baseAnimationComponent != null && ((EntityComponent)baseAnimationComponent).Valid)
-		{
-			baseAnimationComponent.DisableBlink = false;
-		}
-		CurFaceInfo = null;
-		ExpressionBindingMontage = null;
-		ResetFaceExpressionMode(context);
-	}
-
-	private void ResetFaceExpressionMode(string context = "")
-	{
-		if (DefaultFaceInfo != null && DefaultFaceInfo.IsValid())
-		{
-			SetFaceExpressionMode(EFaceExpressionMode.Expression, context);
-		}
-		else
-		{
-			SetFaceExpressionMode(EFaceExpressionMode.Blink, context);
 		}
 	}
 

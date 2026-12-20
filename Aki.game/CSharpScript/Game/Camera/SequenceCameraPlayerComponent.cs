@@ -7,6 +7,7 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.BattleUi;
 using CSharpScript.Game.Module.Plot;
 using CSharpScript.Game.Module.Plot.Sequence;
+using CSharpScript.Game.NewWorld.Character.Common.Controller;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
@@ -442,8 +443,8 @@ public class SequenceCameraPlayerComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Expected Obj, but got Unknown
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Expected Obj, but got Unknown
 		UnBindSkillEndEvent();
 		DisplayComponent = null;
 		BindingActors.Empty(true);
@@ -461,9 +462,11 @@ public class SequenceCameraPlayerComponent : EntityComponent
 				((UMovieSceneSequencePlayer)sequencePlayer2).Stop();
 			}
 			ALevelSequenceActor tmp = CameraSequenceActor;
+			ULevelSequence sequence = CameraSequence;
 			TimerSystem.Instance.Next((TTimerAction)((float _) =>
 			{
 				ActorSystem.Instance.Put("SequenceCameraPlayerComponent.OnEnd", (AActor)(object)tmp, (TClearFunction)null);
+				CharacterLevelSeqController.Instance.RePrewarm(sequence);
 			}), (Stat)null, (string)null);
 			CameraSequenceActor = null;
 		}
@@ -478,7 +481,7 @@ public class SequenceCameraPlayerComponent : EntityComponent
 		IsInCinematic = false;
 		if (IsHideHud)
 		{
-			BattleUiModel.Instance.ChildViewData.ShowBattleView(EBattleUiVisibleReason.CameraSeq);
+			BattleUiModel.Instance.ChildViewData.ShowBattleViewRoot(EBattleUiVisibleReason.CameraSeq);
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Float, show: true, "SeqCamera");
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Pop, show: true, "SeqCamera");
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Guide, show: true, "SeqCamera");
@@ -530,7 +533,7 @@ public class SequenceCameraPlayerComponent : EntityComponent
 		}
 		else if (IsHideHud && HideHudTime > 0f && PlayedTime >= HideHudTime)
 		{
-			BattleUiModel.Instance.ChildViewData.ShowBattleView(EBattleUiVisibleReason.CameraSeq);
+			BattleUiModel.Instance.ChildViewData.ShowBattleViewRoot(EBattleUiVisibleReason.CameraSeq);
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Float, show: true, "SeqCamera");
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Pop, show: true, "SeqCamera");
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Guide, show: true, "SeqCamera");
@@ -631,13 +634,13 @@ public class SequenceCameraPlayerComponent : EntityComponent
 	{
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0068: Expected Obj, but got Unknown
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021d: Unknown result type (might be due to invalid IL or missing references)
 		IsEnableCollision = true;
 		SequenceCameraBlendInTime = settings.BlendInTime;
 		SequenceCameraBlendOutTime = settings.BlendOutTime;
@@ -652,10 +655,24 @@ public class SequenceCameraPlayerComponent : EntityComponent
 		FMovieSceneSequencePlaybackSettings val = new FMovieSceneSequencePlaybackSettings();
 		val.bDisableMovementInput = disableMovementInput;
 		val.bDisableLookAtInput = disableLookAtInput;
-		AActor val2 = ActorSystem.Instance.Get(ALevelSequenceActor.StaticClass(), new FTransformDouble(), (AActor)null, false);
-		CameraSequenceActor = (ALevelSequenceActor?)(object)((val2 is ALevelSequenceActor) ? val2 : null);
-		CameraSequenceActor.PlaybackSettings = val;
-		CameraSequenceActor.SetSequence(CameraSequence);
+		CameraSequenceActor = CharacterLevelSeqController.Instance.TakeLevelSeqActor(CameraSequence);
+		if (CameraSequenceActor != null)
+		{
+			if (!CharacterLevelSeqController.IsPrewarmPlaybackSettings(disableMovementInput, disableLookAtInput))
+			{
+				CameraSequenceActor.PlaybackSettings = val;
+			}
+		}
+		else
+		{
+			if (CameraSequenceActor == null)
+			{
+				AActor val2 = ActorSystem.Instance.Get(ALevelSequenceActor.StaticClass(), new FTransformDouble(), (AActor)null, false);
+				CameraSequenceActor = (ALevelSequenceActor?)(object)((val2 is ALevelSequenceActor) ? val2 : null);
+			}
+			CameraSequenceActor.PlaybackSettings = val;
+			CameraSequenceActor.SetSequence(CameraSequence);
+		}
 		RegisterMainLevelSequenceActor(CameraSequenceActor);
 		FQualifiedFrameTime startTime = ((UMovieSceneSequencePlayer)CameraSequenceActor.SequencePlayer).GetStartTime();
 		PlayedTime = ((float)startTime.Time.FrameNumber.Value + startTime.Time.SubFrame) * (float)startTime.Rate.Denominator / (float)startTime.Rate.Numerator;
@@ -684,7 +701,7 @@ public class SequenceCameraPlayerComponent : EntityComponent
 
 	private void HideHud(SSequenceCamera_Settings settings)
 	{
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 		IsHideHud = settings.IsHideHud;
 		if (!IsHideHud)
 		{
@@ -695,7 +712,7 @@ public class SequenceCameraPlayerComponent : EntityComponent
 		int num = visibleChild.Num();
 		if (num <= 0)
 		{
-			BattleUiModel.Instance.ChildViewData.HideBattleView(EBattleUiVisibleReason.CameraSeq);
+			BattleUiModel.Instance.ChildViewData.HideBattleViewRoot(EBattleUiVisibleReason.CameraSeq);
 		}
 		else
 		{
@@ -704,7 +721,7 @@ public class SequenceCameraPlayerComponent : EntityComponent
 			{
 				list.Add((EBattleUiChild)TEnumAsByte<EBattleUIChild>.op_Implicit(visibleChild.Get(i)));
 			}
-			BattleUiModel.Instance.ChildViewData.HideBattleView(EBattleUiVisibleReason.CameraSeq, list);
+			BattleUiModel.Instance.ChildViewData.HideBattleViewRoot(EBattleUiVisibleReason.CameraSeq, list);
 		}
 		UiLayer.Instance.SetLayerRenderable(ELayerType.Float, show: false, "SeqCamera");
 		UiLayer.Instance.SetLayerRenderable(ELayerType.Pop, show: false, "SeqCamera");
@@ -888,11 +905,11 @@ public class SequenceCameraPlayerComponent : EntityComponent
 		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02da: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e6: Expected Obj, but got Unknown
-		//IL_0354: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0388: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f1: Expected Obj, but got Unknown
+		//IL_035f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0393: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0398: Unknown result type (might be due to invalid IL or missing references)
 		UnBindSkillEndEvent();
 		if (IsEnableFrameAbstract && OriginMeshRelativeTransform.HasValue)
 		{
@@ -940,7 +957,7 @@ public class SequenceCameraPlayerComponent : EntityComponent
 		IsInCinematic = false;
 		if (IsHideHud)
 		{
-			BattleUiModel.Instance.ChildViewData.ShowBattleView(EBattleUiVisibleReason.CameraSeq);
+			BattleUiModel.Instance.ChildViewData.ShowBattleViewRoot(EBattleUiVisibleReason.CameraSeq);
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Float, show: true, "SeqCamera");
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Pop, show: true, "SeqCamera");
 			UiLayer.Instance.SetLayerRenderable(ELayerType.Guide, show: true, "SeqCamera");
@@ -971,9 +988,11 @@ public class SequenceCameraPlayerComponent : EntityComponent
 			CameraSequenceActor.PlaybackSettings.bDisableMovementInput = false;
 			CameraSequenceActor.PlaybackSettings.bDisableLookAtInput = false;
 			ALevelSequenceActor tmp = CameraSequenceActor;
+			ULevelSequence sequence = CameraSequence;
 			TimerSystem.Instance.Next((TTimerAction)((float _) =>
 			{
 				ActorSystem.Instance.Put("SequenceCameraPlayerComponent.SequenceStopInternal", (AActor)(object)tmp, (TClearFunction)null);
+				CharacterLevelSeqController.Instance.RePrewarm(sequence);
 			}), (Stat)null, (string)null);
 			CameraSequenceActor = null;
 		}
@@ -1489,7 +1508,7 @@ public class SequenceCameraPlayerComponent : EntityComponent
 		{
 			return false;
 		}
-		if (sequenceCameraPlayerComponent.IgnoreActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<AActor>(IgnoreActors), "IgnoreActors"))
+		if (sequenceCameraPlayerComponent.IgnoreActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)IgnoreActors), "IgnoreActors"))
 		{
 			return false;
 		}
@@ -1544,11 +1563,11 @@ public class SequenceCameraPlayerComponent : EntityComponent
 		IsInCinematic = sequenceCameraPlayerComponent.IsInCinematic;
 		IsHideHud = sequenceCameraPlayerComponent.IsHideHud;
 		HideHudTime = sequenceCameraPlayerComponent.HideHudTime;
-		if (sequenceCameraPlayerComponent.BindingActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<AActor>(BindingActors), "BindingActors"))
+		if (sequenceCameraPlayerComponent.BindingActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BindingActors), "BindingActors"))
 		{
 			return false;
 		}
-		if (sequenceCameraPlayerComponent.BindingCharacterActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<AActor>(BindingCharacterActors), "BindingCharacterActors"))
+		if (sequenceCameraPlayerComponent.BindingCharacterActors != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)BindingCharacterActors), "BindingCharacterActors"))
 		{
 			return false;
 		}

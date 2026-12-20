@@ -189,6 +189,13 @@ public sealed class OrderedSet<T> : ICollection<T>, IEnumerable<T>, IEnumerable,
 		return Entries.EnsureCapacity(capacity);
 	}
 
+	public static void WarmUp()
+	{
+		OrderedSet<T> orderedSet = new OrderedSet<T>();
+		orderedSet.Add(default);
+		orderedSet.Remove(default);
+	}
+
 	private long AcquireLease()
 	{
 		long num = ++LeaseCounter;

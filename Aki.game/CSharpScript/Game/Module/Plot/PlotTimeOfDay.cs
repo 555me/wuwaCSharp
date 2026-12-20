@@ -78,7 +78,7 @@ public class PlotTimeOfDay
 		{
 			TimeOfDayModel.Instance.SetTimeRunLockStateClient(state: true);
 			IsPauseInPlot = true;
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)27, "[TimeRunLockState] 剧情行为锁定时间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)27, "[TimeRunLockState] 剧情行为锁定时间", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -87,7 +87,7 @@ public class PlotTimeOfDay
 		if (IsPauseInPlot)
 		{
 			TimeOfDayModel.Instance.SetTimeRunLockStateClient(state: false);
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)27, "[TimeRunLockState] 剧情行为解锁时间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)27, "[TimeRunLockState] 剧情行为解锁时间", default(ReadOnlySpan<(string, object)>));
 			IsPauseInPlot = false;
 		}
 	}
@@ -129,7 +129,7 @@ public class PlotTimeOfDay
 			num4 = (double)(num2 - num) / num3;
 		}
 		TimeOfDayModel.Instance.SetTimeRunLockStateClient(state: false);
-		Log.Instance.Info((ELogModule)92, (ELogAuthor)27, "[TimeRunLockState] Seq解锁时间", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)94, (ELogAuthor)27, "[TimeRunLockState] Seq解锁时间", default(ReadOnlySpan<(string, object)>));
 		TimeOfDayController.Instance.AdjustTime(num, (SceneDateUpdateReason)1);
 		TimeOfDayController.Instance.ChangeTimeScale((float)num4);
 		TimerId = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
@@ -138,7 +138,7 @@ public class PlotTimeOfDay
 			TimerId = null;
 			TimeOfDayController.Instance.ResumeTimeScale();
 			TimeOfDayModel.Instance.SetTimeRunLockStateClient(IsPauseInPlot);
-			Log.Instance.Info((ELogModule)92, (ELogAuthor)27, "[TimeRunLockState] Seq恢复时间锁定", new ReadOnlySpan<(string, object)>(("IsPauseInPlot", (object)IsPauseInPlot)));
+			Log.Instance.Info((ELogModule)94, (ELogAuthor)27, "[TimeRunLockState] Seq恢复时间锁定", new ReadOnlySpan<(string, object)>(("IsPauseInPlot", (object)IsPauseInPlot)));
 		}), (float)(tweenSecond * TimeUtil.Instance.InverseMillisecond), (Stat)null, (string)null, true, 1f);
 	}
 

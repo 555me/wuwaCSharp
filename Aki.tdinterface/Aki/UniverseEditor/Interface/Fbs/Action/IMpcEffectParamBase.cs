@@ -21,11 +21,6 @@ public struct IMpcEffectParamBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMpcEffectParamBase GetRootAsIMpcEffectParamBase(ByteBuffer _bb)
 	{
 		return GetRootAsIMpcEffectParamBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IMpcEffectParamBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMpcEffectParamBase> CreateIMpcEffectParamBase(FlatBufferBuilder builder, EMpcEffectParamType Type = EMpcEffectParamType.PostProcessVolumeCenterPosition)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMpcEffectParamBase(builder);
-	}
-
-	public static void StartIMpcEffectParamBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMpcEffectParamType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMpcEffectParamBase> EndIMpcEffectParamBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMpcEffectParamBase>(builder.EndTable());
-	}
-
-	public IMpcEffectParamBaseT UnPack()
-	{
-		IMpcEffectParamBaseT mpcEffectParamBaseT = new IMpcEffectParamBaseT();
-		UnPackTo(mpcEffectParamBaseT);
-		return mpcEffectParamBaseT;
-	}
-
-	public void UnPackTo(IMpcEffectParamBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMpcEffectParamBase> Pack(FlatBufferBuilder builder, IMpcEffectParamBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMpcEffectParamBase(builder, _o.Type);
 	}
 }

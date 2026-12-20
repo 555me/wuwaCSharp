@@ -66,7 +66,7 @@ public class LordGymThird5LittleLoadingView : UiViewBase, IUiViewCameraBehavior
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("startSettingsName", text ?? "");
 					buffer[1] = ("bossSettingsName", text2 ?? "");
-					instance.Error((ELogModule)107, (ELogAuthor)79, "[LordGymLittleLoading] camera settings name missing", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)109, (ELogAuthor)79, "[LordGymLittleLoading] camera settings name missing", (ReadOnlySpan<(string, object)>)buffer);
 					lordGymThird5LittleLoadingView.CloseAndOpenBossSelectView();
 				}
 				else

@@ -39,7 +39,7 @@ public class SurvivorsRogueEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[1] = ("templateId", survivorsRogueCombatInfo.TemplateId);
 				buffer[2] = ("combatId", survivorsRogueCombatInfo.CombatId);
 				buffer[3] = ("subTypeId", survivorsRogueCombatInfo.SubTypeId);
-				instance.Error((ELogModule)290, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)293, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
 				survivorsRogueCombatInfo.Release();
 				return true;
 			}
@@ -71,7 +71,7 @@ public class SurvivorsRogueEntityRedirectFilter : KscEntityRedirectFilter
 				buffer[0] = ("creatureId", survivorsRogueCombatInfo.Uid);
 				buffer[1] = ("templateId", survivorsRogueCombatInfo.TemplateId);
 				buffer[2] = ("subTypeId", survivorsRogueCombatInfo.SubTypeId);
-				instance.Error((ELogModule)290, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)293, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
 				survivorsRogueCombatInfo.Release();
 				return;
 			}

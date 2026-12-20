@@ -319,7 +319,7 @@ public class SolarSchoolRewardTipView : UiTickViewBase
 				}
 				catch (Exception item)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchoolRewardTipView] 加载奖励提示项失败", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchoolRewardTipView] 加载奖励提示项失败", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
 					solarSchoolRewardTipView.CancelPendingRewardTip(column, _003Citem_003E5__2);
 				}
 			}
@@ -424,7 +424,7 @@ public class SolarSchoolRewardTipView : UiTickViewBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("type", type);
 					buffer[1] = ("Exception", item);
-					instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchoolRewardTipView] 预创建奖励提示项失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchoolRewardTipView] 预创建奖励提示项失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			catch (Exception exception)
@@ -619,7 +619,7 @@ public class SolarSchoolRewardTipView : UiTickViewBase
 			return;
 		}
 		AreColumnsActive = flag;
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchoolRewardTipView] 奖励提示列显隐变化", new ReadOnlySpan<(string, object)>(("active", (object)flag)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchoolRewardTipView] 奖励提示列显隐变化", new ReadOnlySpan<(string, object)>(("active", (object)flag)));
 		foreach (SolarSchoolRewardTipItemInstance rewardTipItem in RewardTipItems)
 		{
 			rewardTipItem.Item.ActiveStatusChange(flag);
@@ -649,7 +649,7 @@ public class SolarSchoolRewardTipView : UiTickViewBase
 			buffer[2] = ("childView", (topView as SolarSchoolRootView)?.CurrentChildViewName);
 			buffer[3] = ("suppressShow", SuppressShow);
 			buffer[4] = ("isInGamePlay", SolarSchoolGamePlayModel.Instance.IsInGamePlay);
-			instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchoolRewardTipView] 奖励提示放行状态变化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchoolRewardTipView] 奖励提示放行状态变化", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return flag;
 	}

@@ -551,7 +551,7 @@ public class SpringManorModel : ModelBase
 			return false;
 		}
 		double num = CalculateTrackDistance(playerLocation, position);
-		Log.Instance.Warn((ELogModule)199, (ELogAuthor)91, $"{num}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)202, (ELogAuthor)91, $"{num}", default(ReadOnlySpan<(string, object)>));
 		return num < 3.0;
 	}
 

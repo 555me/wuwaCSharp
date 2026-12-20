@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct PinballLevelConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ScoreLevelRewardCache;
+	private Dictionary<int, int>? ScoreLevelRewardCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -628,13 +627,7 @@ public struct PinballLevelConfig : IFlatbufferObject
 	{
 		if (ScoreLevelRewardCache == null)
 		{
-			ScoreLevelRewardCache = ScoreLevelRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ScoreLevelRewardCache = ScoreLevelRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetScoreLevelRewardFrozenDict()
-	{
-		EnsureScoreLevelRewardCacheIfNeeded();
-		return ScoreLevelRewardCache;
 	}
 }

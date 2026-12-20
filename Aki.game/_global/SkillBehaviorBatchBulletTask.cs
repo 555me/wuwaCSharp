@@ -265,7 +265,7 @@ public class SkillBehaviorBatchBulletTask
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "批量生成子弹失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "批量生成子弹失败", default(ReadOnlySpan<(string, object)>));
 			}
 			Counter++;
 			if (StartMoveAfterAllCreate && Counter >= Number)
@@ -283,7 +283,7 @@ public class SkillBehaviorBatchBulletTask
 		TimerHandle? timerHandle = TimerHandle;
 		if (timerHandle == null || !timerHandle.Remove())
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "停止批量生成子弹失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "停止批量生成子弹失败", default(ReadOnlySpan<(string, object)>));
 		}
 		Shape.OnBreak();
 		if (Shape.IsDestroyOnEnd())

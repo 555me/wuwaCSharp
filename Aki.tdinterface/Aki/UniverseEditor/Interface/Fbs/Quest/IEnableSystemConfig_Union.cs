@@ -17,6 +17,5 @@ public enum IEnableSystemConfig_Union : byte
 	IFlagChallengeSystemConfig,
 	IFlipperSystemConfig,
 	IRogueTowerTrialSystemConfig,
-	IKuroSimpleCombatKillMonsterSystemConfig,
-	IDarkTideSystemConfig
+	IKuroSimpleCombatKillMonsterSystemConfig
 }

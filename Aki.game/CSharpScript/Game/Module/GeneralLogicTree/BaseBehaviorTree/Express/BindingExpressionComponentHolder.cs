@@ -331,9 +331,9 @@ public class BindingExpressionComponentHolder(Blackboard Blackboard)
 			{
 				foreach (ITrackData item in value2)
 				{
-					if (item.WeakTrack != true)
+					if (item.MarkViewConfig is TrackMarkViewConfig_Common { IsCustomIcon: false } trackMarkViewConfig_Common)
 					{
-						item.IconPath = questMarkIconPathByQuestId;
+						trackMarkViewConfig_Common.IconPath = questMarkIconPathByQuestId;
 					}
 					list.Add(item);
 				}

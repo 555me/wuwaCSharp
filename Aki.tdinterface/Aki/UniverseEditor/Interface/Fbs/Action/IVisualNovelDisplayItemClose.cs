@@ -21,11 +21,6 @@ public struct IVisualNovelDisplayItemClose : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelDisplayItemClose GetRootAsIVisualNovelDisplayItemClose(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelDisplayItemClose(_bb, default);
@@ -47,53 +42,5 @@ public struct IVisualNovelDisplayItemClose : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelDisplayItemClose> CreateIVisualNovelDisplayItemClose(FlatBufferBuilder builder, EVisualNovelDisplayItemType Type = EVisualNovelDisplayItemType.Image)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIVisualNovelDisplayItemClose(builder);
-	}
-
-	public static void StartIVisualNovelDisplayItemClose(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelDisplayItemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IVisualNovelDisplayItemClose> EndIVisualNovelDisplayItemClose(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelDisplayItemClose>(builder.EndTable());
-	}
-
-	public IVisualNovelDisplayItemCloseT UnPack()
-	{
-		IVisualNovelDisplayItemCloseT visualNovelDisplayItemCloseT = new IVisualNovelDisplayItemCloseT();
-		UnPackTo(visualNovelDisplayItemCloseT);
-		return visualNovelDisplayItemCloseT;
-	}
-
-	public void UnPackTo(IVisualNovelDisplayItemCloseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IVisualNovelDisplayItemClose> Pack(FlatBufferBuilder builder, IVisualNovelDisplayItemCloseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisualNovelDisplayItemClose(builder, _o.Type);
 	}
 }

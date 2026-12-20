@@ -167,7 +167,7 @@ public class ActivityTagInfoHelpView : UiViewBase, IExtraUiPopFrameType
 		int[] openParam = OpenParam;
 		if (openParam == null || openParam.Length != 2)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "ActivityTagInfoHelpView.Init.OpenParams.Length != 2", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "ActivityTagInfoHelpView.Init.OpenParams.Length != 2", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int num = openParam[0];

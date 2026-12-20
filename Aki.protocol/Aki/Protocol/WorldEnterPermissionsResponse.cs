@@ -15,7 +15,7 @@ public sealed class WorldEnterPermissionsResponse : IMessage<WorldEnterPermissio
 
 	private ErrorCode errorCode_;
 
-	public const int TypeFieldNumber = 7;
+	public const int TypeFieldNumber = 1;
 
 	private WorldEnterPermission type_;
 
@@ -153,7 +153,7 @@ public sealed class WorldEnterPermissionsResponse : IMessage<WorldEnterPermissio
 	{
 		if (Type != WorldEnterPermission.ConfirmJoin)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)Type);
 		}
 		if (ErrorCode != ErrorCode.Success)
@@ -224,7 +224,7 @@ public sealed class WorldEnterPermissionsResponse : IMessage<WorldEnterPermissio
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				Type = (WorldEnterPermission)input.ReadEnum();
 				break;
 			case 112u:

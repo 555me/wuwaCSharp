@@ -11,7 +11,7 @@ public sealed class AcceptFocusWaitQuestRequest : IMessage<AcceptFocusWaitQuestR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 13;
+	public const int QuestIdFieldNumber = 2;
 
 	private int questId_;
 
@@ -126,7 +126,7 @@ public sealed class AcceptFocusWaitQuestRequest : IMessage<AcceptFocusWaitQuestR
 	{
 		if (QuestId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(QuestId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AcceptFocusWaitQuestRequest : IMessage<AcceptFocusWaitQuestR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

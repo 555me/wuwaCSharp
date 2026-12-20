@@ -100,10 +100,10 @@ public class FlagChallengeBattleController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)20785, (Action<IMessage, CallbackStatus>)OnTempRoleLevelNotify);
-		Net.Instance.Register((ENotifyMessageId)28262, (Action<IMessage, CallbackStatus>)OnInstNotify);
-		Net.Instance.Register((ENotifyMessageId)26883, (Action<IMessage, CallbackStatus>)OnSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)22380, (Action<IMessage, CallbackStatus>)OnBoxExpNotify);
+		Net.Instance.Register((ENotifyMessageId)17474, (Action<IMessage, CallbackStatus>)OnTempRoleLevelNotify);
+		Net.Instance.Register((ENotifyMessageId)15905, (Action<IMessage, CallbackStatus>)OnInstNotify);
+		Net.Instance.Register((ENotifyMessageId)20361, (Action<IMessage, CallbackStatus>)OnSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)21382, (Action<IMessage, CallbackStatus>)OnBoxExpNotify);
 		EventSystem.Instance.Add(EEventName.OnFlagChallengeStrongholdOccupied, (Delegate)new Action<int>(OnStrongholdOccupied));
 		EventSystem.Instance.Add(EEventName.OnFlagChallengeFixedRoleLevelUpdate, (Delegate)new Action<int, int, int>(OnFixedRoleLevelUpdate));
 		return true;
@@ -111,10 +111,10 @@ public class FlagChallengeBattleController : ControllerBase
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20785);
-		Net.Instance.UnRegister((ENotifyMessageId)28262);
-		Net.Instance.UnRegister((ENotifyMessageId)26883);
-		Net.Instance.UnRegister((ENotifyMessageId)22380);
+		Net.Instance.UnRegister((ENotifyMessageId)17474);
+		Net.Instance.UnRegister((ENotifyMessageId)15905);
+		Net.Instance.UnRegister((ENotifyMessageId)20361);
+		Net.Instance.UnRegister((ENotifyMessageId)21382);
 		EventSystem.Instance.Remove(EEventName.OnFlagChallengeStrongholdOccupied, (Delegate)new Action<int>(OnStrongholdOccupied));
 		EventSystem.Instance.Remove(EEventName.OnFlagChallengeFixedRoleLevelUpdate, (Delegate)new Action<int, int, int>(OnFixedRoleLevelUpdate));
 		return true;

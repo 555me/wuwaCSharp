@@ -52,7 +52,7 @@ public class ActivityTurntableData : ActivityBaseData
 		Nullable turntableInfoByActivityId = ActivityTurntableConfig.Instance.GetTurntableInfoByActivityId(Id);
 		if (!turntableInfoByActivityId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[转盘活动] 未找到对应TurntableInfo", new ReadOnlySpan<(string, object)>(("ActivityId", (object)Id)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[转盘活动] 未找到对应TurntableInfo", new ReadOnlySpan<(string, object)>(("ActivityId", (object)Id)));
 			return;
 		}
 		TurntableInfo value = turntableInfoByActivityId.Value;
@@ -121,7 +121,7 @@ public class ActivityTurntableData : ActivityBaseData
 			}
 			if (list.Count != 1)
 			{
-				Log.Instance.Warn((ELogModule)199, (ELogAuthor)38, "[转盘活动] 转盘奖项配置物品数量错误", new ReadOnlySpan<(string, object)>(("Id", (object)current2.Id)));
+				Log.Instance.Warn((ELogModule)202, (ELogAuthor)38, "[转盘活动] 转盘奖项配置物品数量错误", new ReadOnlySpan<(string, object)>(("Id", (object)current2.Id)));
 				continue;
 			}
 			bool isClaimed = false;

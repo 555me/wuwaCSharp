@@ -9,4 +9,8 @@ public class RequestChangeRoleParams : IRequestChangeRoleParams
 	public bool? GoBattleInvincible { get; set; }
 
 	public bool? CanUseGoBattleSkill { get; set; }
+
+	public bool? AiPossessWhenGoDown { get; set; }
+
+	public EMechaDriverUpdatePoly? MechaDriverPoly { get; set; }
 }

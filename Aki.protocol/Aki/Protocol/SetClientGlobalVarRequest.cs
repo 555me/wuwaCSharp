@@ -11,11 +11,11 @@ public sealed class SetClientGlobalVarRequest : IMessage<SetClientGlobalVarReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VarNameFieldNumber = 6;
+	public const int VarNameFieldNumber = 2;
 
 	private string varName_ = "";
 
-	public const int VarDefinePbFieldNumber = 2;
+	public const int VarDefinePbFieldNumber = 4;
 
 	private VarDefinePb varDefinePb_;
 
@@ -151,15 +151,15 @@ public sealed class SetClientGlobalVarRequest : IMessage<SetClientGlobalVarReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (varDefinePb_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)VarDefinePb);
-		}
 		if (VarName.Length != 0)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)18);
 			output.WriteString(VarName);
+		}
+		if (varDefinePb_ != null)
+		{
+			output.WriteRawTag((byte)34);
+			output.WriteMessage((IMessage)(object)VarDefinePb);
 		}
 		if (_unknownFields != null)
 		{
@@ -230,14 +230,14 @@ public sealed class SetClientGlobalVarRequest : IMessage<SetClientGlobalVarReque
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 18u:
+				VarName = input.ReadString();
+				break;
+			case 34u:
 				if (varDefinePb_ == null)
 				{
 					VarDefinePb = new VarDefinePb();
 				}
 				input.ReadMessage((IMessage)(object)VarDefinePb);
-				break;
-			case 50u:
-				VarName = input.ReadString();
 				break;
 			}
 		}

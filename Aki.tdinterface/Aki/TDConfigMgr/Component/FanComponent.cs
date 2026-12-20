@@ -227,6 +227,22 @@ public class FanComponent : IComponentBase
 		}
 	}
 
+	public virtual List<int>? SupportPortalDeliver
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.SupportPortalDeliver;
+			}
+			return PocoInterface?.SupportPortalDeliver;
+		}
+		set
+		{
+			GetOrCreatePoco().SupportPortalDeliver = value;
+		}
+	}
+
 	public virtual List<IFanStateEffect>? EffectByState
 	{
 		get
@@ -265,7 +281,7 @@ public class FanComponent : IComponentBase
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("FanComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new FanComponent_SetValue());
 	}
@@ -309,6 +325,7 @@ public class FanComponent : IComponentBase
 			InitCircle = InitCircle,
 			TargetEntityId = TargetEntityId,
 			EffectConfig = EffectConfig,
+			SupportPortalDeliver = SupportPortalDeliver,
 			EffectByState = EffectByState
 		};
 	}

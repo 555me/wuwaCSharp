@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -48,11 +47,6 @@ public struct IBaseCurve : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBaseCurve GetRootAsIBaseCurve(ByteBuffer _bb)
 	{
 		return GetRootAsIBaseCurve(_bb, default);
@@ -74,85 +68,5 @@ public struct IBaseCurve : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetCurveAssetBytes()
-	{
-		return __p.__vector_as_span<byte>(8, 1);
-	}
-
-	public byte[] GetCurveAssetArray()
-	{
-		return __p.__vector_as_array<byte>(8);
-	}
-
-	public static Offset<IBaseCurve> CreateIBaseCurve(FlatBufferBuilder builder, EBaseCurveType Type = EBaseCurveType.None, float N = 0f, StringOffset CurveAssetOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCurveAsset(builder, CurveAssetOffset);
-		AddN(builder, N);
-		AddType(builder, Type);
-		return EndIBaseCurve(builder);
-	}
-
-	public static void StartIBaseCurve(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBaseCurveType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddN(FlatBufferBuilder builder, float n)
-	{
-		builder.AddFloat(1, n, 0.0);
-	}
-
-	public static void AddCurveAsset(FlatBufferBuilder builder, StringOffset curveAssetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, curveAssetOffset.Value, 0);
-	}
-
-	public static Offset<IBaseCurve> EndIBaseCurve(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBaseCurve>(builder.EndTable());
-	}
-
-	public IBaseCurveT UnPack()
-	{
-		IBaseCurveT baseCurveT = new IBaseCurveT();
-		UnPackTo(baseCurveT);
-		return baseCurveT;
-	}
-
-	public void UnPackTo(IBaseCurveT _o)
-	{
-		_o.Type = Type;
-		_o.N = N;
-		_o.CurveAsset = CurveAsset;
-	}
-
-	public static Offset<IBaseCurve> Pack(FlatBufferBuilder builder, IBaseCurveT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset curveAssetOffset = ((_o.CurveAsset == null) ? default(StringOffset) : builder.CreateString(_o.CurveAsset));
-		return CreateIBaseCurve(builder, _o.Type, _o.N, curveAssetOffset);
 	}
 }

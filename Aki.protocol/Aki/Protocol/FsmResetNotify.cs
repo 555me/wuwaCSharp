@@ -11,7 +11,7 @@ public sealed class FsmResetNotify : IMessage<FsmResetNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityFsmComponentPbFieldNumber = 14;
+	public const int EntityFsmComponentPbFieldNumber = 15;
 
 	private EntityFsmComponentPb entityFsmComponentPb_;
 
@@ -126,7 +126,7 @@ public sealed class FsmResetNotify : IMessage<FsmResetNotify>, IMessage, IEquata
 	{
 		if (entityFsmComponentPb_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)EntityFsmComponentPb);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class FsmResetNotify : IMessage<FsmResetNotify>, IMessage, IEquata
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -13,6 +13,7 @@ using CSharpScript.Launcher;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.HotPatchKuroSdk;
 using CSharpScript.Launcher.Platform;
+using CSharpScript.Launcher.Util;
 using CSharpScript.Typing;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -30,7 +31,7 @@ public class PlatformSdkBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetExternalCollectionId_003Ed__144 : IAsyncStateMachine
+	private struct _003CGetExternalCollectionId_003Ed__145 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -59,7 +60,7 @@ public class PlatformSdkBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CGetExternalCollectionId_003Ed__144>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CGetExternalCollectionId_003Ed__145>(ref val, ref this);
 						return;
 					}
 				}
@@ -103,7 +104,7 @@ public class PlatformSdkBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetOnlyRegionInfo_003Ed__141 : IAsyncStateMachine
+	private struct _003CGetOnlyRegionInfo_003Ed__142 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -132,7 +133,7 @@ public class PlatformSdkBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CGetOnlyRegionInfo_003Ed__141>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CGetOnlyRegionInfo_003Ed__142>(ref val, ref this);
 						return;
 					}
 				}
@@ -176,7 +177,7 @@ public class PlatformSdkBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetSdkBlockingUser_003Ed__121 : IAsyncStateMachine
+	private struct _003CGetSdkBlockingUser_003Ed__122 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -205,7 +206,7 @@ public class PlatformSdkBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CGetSdkBlockingUser_003Ed__121>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CGetSdkBlockingUser_003Ed__122>(ref val, ref this);
 						return;
 					}
 				}
@@ -249,7 +250,7 @@ public class PlatformSdkBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSaveSingleServerRegion_003Ed__140 : IAsyncStateMachine
+	private struct _003CSaveSingleServerRegion_003Ed__141 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -278,7 +279,7 @@ public class PlatformSdkBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSaveSingleServerRegion_003Ed__140>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSaveSingleServerRegion_003Ed__141>(ref val, ref this);
 						return;
 					}
 				}
@@ -439,7 +440,7 @@ public class PlatformSdkBase
 	{
 		if (KuroSdkController.Instance.CanUseSdk() && Platform.Instance.IsIOSPlatform())
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "ShowExternalLoginUI", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "ShowExternalLoginUI", default(ReadOnlySpan<(string, object)>));
 			UKuroSDKManager.ShowExternalLogin();
 		}
 	}
@@ -478,7 +479,7 @@ public class PlatformSdkBase
 	public virtual void SdkLogout()
 	{
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "游戏注销", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "游戏注销", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			UKuroSDKEventType val = (UKuroSDKEventType)6;
@@ -502,7 +503,7 @@ public class PlatformSdkBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "开始进行Sdk登录!!!", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "开始进行Sdk登录!!!", default(ReadOnlySpan<(string, object)>));
 		if (!KuroSdkController.Instance.CanUseSdk())
 		{
 			return;
@@ -531,7 +532,7 @@ public class PlatformSdkBase
 	public virtual void SdkKick()
 	{
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "响应Sdk踢人完成!!!，返回sdk", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "响应Sdk踢人完成!!!，返回sdk", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			UKuroSDKEventType val = (UKuroSDKEventType)1;
@@ -544,7 +545,7 @@ public class PlatformSdkBase
 	public virtual void SdkSelectRole()
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报选择角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报选择角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string roleInfo = KuroSdkControllerTool.GetRoleInfo();
@@ -556,7 +557,7 @@ public class PlatformSdkBase
 	public virtual void SdkCreateRole()
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报创建新角色", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报创建新角色", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string createRoleInfo = KuroSdkControllerTool.GetCreateRoleInfo();
@@ -568,7 +569,7 @@ public class PlatformSdkBase
 	public virtual void SdkLevelUpRole()
 	{
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "上报角色升级", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "上报角色升级", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			string roleInfo = KuroSdkControllerTool.GetRoleInfo();
@@ -584,7 +585,7 @@ public class PlatformSdkBase
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0089: Invalid comparison between Unknown and I4
 		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "游戏退出", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "游戏退出", default(ReadOnlySpan<(string, object)>));
 		if (GlobalData.IsPlayInEditor)
 		{
 			UKismetSystemLibrary.QuitGame((UObject)(object)GlobalData.World, (APlayerController)null, (EQuitPreference)0, false);
@@ -602,7 +603,7 @@ public class PlatformSdkBase
 		}
 		else if ((int)Info.Instance.PlatformType == 1 || ((int)Info.Instance.PlatformType == 2 && KuroSdkController.Instance.GetIfGlobalSdk()))
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "直接退出", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "直接退出", default(ReadOnlySpan<(string, object)>));
 			KuroApplication.ExitWithReason(false, "SDK");
 		}
 		else
@@ -622,7 +623,7 @@ public class PlatformSdkBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "主动打开sdk登录界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "主动打开sdk登录界面", default(ReadOnlySpan<(string, object)>));
 		if (KuroSdkController.Instance.CanUseSdk())
 		{
 			HotPatchLogReport.Instance.ReportStartupTiming((EStartupTimingStep)1, (string)null);
@@ -727,15 +728,15 @@ public class PlatformSdkBase
 	{
 		if (LoginServerModel.Instance.GetLoginServersByClientRegion() == null)
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "没有登录服务器信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "没有登录服务器信息", default(ReadOnlySpan<(string, object)>));
 			return "0";
 		}
 		string currentLoginServerId = LoginServerModel.Instance.GetCurrentLoginServerId();
 		if (currentLoginServerId == "0")
 		{
-			Log.Instance.Warn((ELogModule)113, (ELogAuthor)28, "海外选服没有服务器", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)116, (ELogAuthor)28, "海外选服没有服务器", default(ReadOnlySpan<(string, object)>));
 		}
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "当前服务器Id", new ReadOnlySpan<(string, object)>(("serverId", (object)currentLoginServerId)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "当前服务器Id", new ReadOnlySpan<(string, object)>(("serverId", (object)currentLoginServerId)));
 		return currentLoginServerId;
 	}
 
@@ -743,7 +744,7 @@ public class PlatformSdkBase
 	{
 		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
 		string currentSelectServerId = GetCurrentSelectServerId();
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "serverId", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "serverId", default(ReadOnlySpan<(string, object)>));
 		InitializePostWebViewParam initializePostWebViewParam = new InitializePostWebViewParam();
 		initializePostWebViewParam.language = LanguageSystem.Instance.PackageLanguage;
 		initializePostWebViewParam.serverId = currentSelectServerId;
@@ -756,7 +757,7 @@ public class PlatformSdkBase
 			initializePostWebViewParam.cdn = new string[1] { PublicUtil.Instance.GetNoticeBaseUrl() + "/gamenotice/" + PublicUtil.Instance.GetGameId() + "/" };
 		}
 		string text = JsonSerializer.Serialize(initializePostWebViewParam);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "初始化公告", new ReadOnlySpan<(string, object)>(("json", (object)text)));
 		UKuroSDKEventType val = (UKuroSDKEventType)10;
 		UKuroSDKManager.KuroSDKEvent(ref val, text);
 	}
@@ -776,7 +777,7 @@ public class PlatformSdkBase
 		string text = JsonSerializer.Serialize(value, options);
 		Log instance = Log.Instance;
 		(string, object) reference = ("sdkJson", text ?? "");
-		instance.Info((ELogModule)113, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)116, (ELogAuthor)28, "SdkJson", new ReadOnlySpan<(string, object)>(in reference));
 		return text;
 	}
 
@@ -828,7 +829,7 @@ public class PlatformSdkBase
 			return;
 		}
 		LastOpenPostViewTime = Time.Instance.Now;
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "打开公告", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "打开公告", default(ReadOnlySpan<(string, object)>));
 		FunctionModel instance = FunctionModel.Instance;
 		PlayerInfoModel instance2 = PlayerInfoModel.Instance;
 		string type = (KuroSdkController.Instance.GetIfGlobalSdk() ? "global" : "cn");
@@ -982,11 +983,11 @@ public class PlatformSdkBase
 
 	public void KuroSdkLoginBindFunction(Action<FLoginStruct> loginFunction)
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "绑定登录回调", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "绑定登录回调", default(ReadOnlySpan<(string, object)>));
 		((FMulticastScriptDelegate)UKuroSDKManager.Get().LoginDelegate).Clear();
 		UKuroSDKManager.Get().LoginDelegate.Add((Action<FLoginStruct>)((FLoginStruct loginInfo) =>
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "登录成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "登录成功", default(ReadOnlySpan<(string, object)>));
 			if ((UnrealScriptStructProxy)(object)loginInfo != (UnrealScriptStructProxy)null)
 			{
 				if (loginInfo.LoginCode >= 1)
@@ -1001,7 +1002,7 @@ public class PlatformSdkBase
 
 	public void KuroSdkLoginBindFunction(Action<ILoginInfo> loginFunction)
 	{
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "绑定登录回调", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "绑定登录回调", default(ReadOnlySpan<(string, object)>));
 		UKuroSDKManager val = UKuroSDKManager.Get();
 		if (val != null)
 		{
@@ -1014,7 +1015,7 @@ public class PlatformSdkBase
 		}
 		val2.LoginDelegate.Add((Action<FLoginStruct>)((FLoginStruct loginInfo) =>
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "登录成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "登录成功", default(ReadOnlySpan<(string, object)>));
 			if (loginInfo.LoginCode >= 1)
 			{
 				HotPatchLogReport.Instance.StartupUserId = loginInfo.Uid;
@@ -1065,7 +1066,7 @@ public class PlatformSdkBase
 		{
 			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "CacheExternalAchievement", new ReadOnlySpan<(string, object)>(("result", (object)success)));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "CacheExternalAchievement", new ReadOnlySpan<(string, object)>(("result", (object)success)));
 			AchievementMap.Clear();
 			if (success && achievementList != null)
 			{
@@ -1138,7 +1139,7 @@ public class PlatformSdkBase
 		((FMulticastScriptDelegate)UKuroSDKManager.Get().DeepLinkDelegate).Clear();
 		UKuroSDKManager.Get().DeepLinkDelegate.Add((Action<string>)((string result) =>
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, " KuroSDKManager.Get()!.DeepLinkDelegate", new ReadOnlySpan<(string, object)>(("deepLink", (object)result)));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, " KuroSDKManager.Get()!.DeepLinkDelegate", new ReadOnlySpan<(string, object)>(("deepLink", (object)result)));
 		}));
 	}
 
@@ -1147,7 +1148,7 @@ public class PlatformSdkBase
 		((FMulticastScriptDelegate)UKuroSDKManager.Get().GameStateChangeCallBack).Clear();
 		UKuroSDKManager.Get().GameStateChangeCallBack.Add((Action<string>)((string result) =>
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, " KuroGameWinStateBindFunction", new ReadOnlySpan<(string, object)>(("data", (object)result)));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, " KuroGameWinStateBindFunction", new ReadOnlySpan<(string, object)>(("data", (object)result)));
 			string? text = ParseGameWindowStateStatus(result);
 			bool sdkGetFocusState = false;
 			if (text == "0")
@@ -1173,7 +1174,7 @@ public class PlatformSdkBase
 			}
 			catch (JsonException)
 			{
-				Log.Instance.Warn((ELogModule)113, (ELogAuthor)28, "GameWindowState JSON解析失败", new ReadOnlySpan<(string, object)>(("result", (object)result)));
+				Log.Instance.Warn((ELogModule)116, (ELogAuthor)28, "GameWindowState JSON解析失败", new ReadOnlySpan<(string, object)>(("result", (object)result)));
 				return null;
 			}
 		}
@@ -1214,13 +1215,13 @@ public class PlatformSdkBase
 						switch (int.Parse(array2[1]))
 						{
 						case 1:
-							Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "sdklog", new ReadOnlySpan<(string, object)>(("Info", (object)logResult)));
+							Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "sdklog", new ReadOnlySpan<(string, object)>(("Info", (object)logResult)));
 							break;
 						case 2:
-							Log.Instance.Warn((ELogModule)113, (ELogAuthor)28, "sdklog", new ReadOnlySpan<(string, object)>(("Warn", (object)logResult)));
+							Log.Instance.Warn((ELogModule)116, (ELogAuthor)28, "sdklog", new ReadOnlySpan<(string, object)>(("Warn", (object)logResult)));
 							break;
 						default:
-							Log.Instance.Error((ELogModule)113, (ELogAuthor)28, "sdklog", new ReadOnlySpan<(string, object)>(("Error", (object)logResult)));
+							Log.Instance.Error((ELogModule)116, (ELogAuthor)28, "sdklog", new ReadOnlySpan<(string, object)>(("Error", (object)logResult)));
 							break;
 						case 0:
 							break;
@@ -1270,7 +1271,7 @@ public class PlatformSdkBase
 		((FMulticastScriptDelegate)UKuroSDKManager.Get().PostProductDelegate).Clear();
 		UKuroSDKManager.Get().PostProductDelegate.Add((Action<string>)((string result) =>
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "sdk:查询商品 queryProduct", new ReadOnlySpan<(string, object)>(("result", (object)result)));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "sdk:查询商品 queryProduct", new ReadOnlySpan<(string, object)>(("result", (object)result)));
 			QueryProductSt[] data = OnQueryProduct(result);
 			KuroSdkModel.Instance.OnQueryProductInfo(data);
 		}));
@@ -1411,7 +1412,7 @@ public class PlatformSdkBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("state", flag);
 		buffer[1] = ("reviewTimeList", item);
-		instance.Info((ELogModule)113, (ELogAuthor)28, "OpenReview Fail", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)116, (ELogAuthor)28, "OpenReview Fail", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	protected virtual void ReportReview(int id)
@@ -1519,17 +1520,39 @@ public class PlatformSdkBase
 
 	protected virtual string GetCustomServerExtendsInfo()
 	{
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		OpenCustomerServiceExtendsInfo openCustomerServiceExtendsInfo = new OpenCustomerServiceExtendsInfo();
 		OpenCustomerServiceExtendsInfoData openCustomerServiceExtendsInfoData = new OpenCustomerServiceExtendsInfoData();
 		openCustomerServiceExtendsInfoData.key = "version";
 		openCustomerServiceExtendsInfoData.label = "version";
 		openCustomerServiceExtendsInfoData.value = BaseConfigController.Instance.GetPatchVersion() + "_" + BaseConfigController.Instance.GetP4Version();
+		string text = LauncherDeviceTierLib.TierToLabel(LauncherDeviceTierLib.GetActiveTier());
+		if (!string.IsNullOrEmpty(text))
+		{
+			openCustomerServiceExtendsInfoData.value = openCustomerServiceExtendsInfoData.value + "_" + text;
+		}
 		OpenCustomerServiceExtendsInfoData openCustomerServiceExtendsInfoData2 = new OpenCustomerServiceExtendsInfoData();
 		openCustomerServiceExtendsInfoData2.key = "custom_info";
 		openCustomerServiceExtendsInfoData2.label = "custom_info";
 		openCustomerServiceExtendsInfoData2.value = GetCustomServerCustomInfo();
-		openCustomerServiceExtendsInfo.data = new OpenCustomerServiceExtendsInfoData[2] { openCustomerServiceExtendsInfoData, openCustomerServiceExtendsInfoData2 };
+		openCustomerServiceExtendsInfo.data = new OpenCustomerServiceExtendsInfoData[3]
+		{
+			openCustomerServiceExtendsInfoData,
+			openCustomerServiceExtendsInfoData2,
+			GetCustomServerDeviceInfo()
+		};
 		return Json.Stringify((object)openCustomerServiceExtendsInfo, (JsonSerializerOptions)null) ?? "";
+	}
+
+	protected virtual OpenCustomerServiceExtendsInfoData GetCustomServerDeviceInfo()
+	{
+		Dictionary<string, string> customerServiceDeviceInfo = HotPatchLogReport.GetCustomerServiceDeviceInfo();
+		return new OpenCustomerServiceExtendsInfoData
+		{
+			key = "deviceinfo",
+			label = "deviceinfo",
+			value = $"device_os: {customerServiceDeviceInfo["device_os"]}; device_info: {customerServiceDeviceInfo["device_info"]}; cpu_info: {customerServiceDeviceInfo["cpu_info"]}"
+		};
 	}
 
 	protected virtual string GetCustomServerCustomInfo()
@@ -1574,16 +1597,16 @@ public class PlatformSdkBase
 	{
 	}
 
-	[AsyncStateMachine(typeof(_003CGetSdkBlockingUser_003Ed__121))]
+	[AsyncStateMachine(typeof(_003CGetSdkBlockingUser_003Ed__122))]
 	public virtual UniTask<Dictionary<string, bool>> GetSdkBlockingUser()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetSdkBlockingUser_003Ed__121 obj = default;
+		_003CGetSdkBlockingUser_003Ed__122 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<Dictionary<string, bool>>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetSdkBlockingUser_003Ed__121>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetSdkBlockingUser_003Ed__122>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1671,29 +1694,29 @@ public class PlatformSdkBase
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CSaveSingleServerRegion_003Ed__140))]
+	[AsyncStateMachine(typeof(_003CSaveSingleServerRegion_003Ed__141))]
 	public virtual UniTask<bool> SaveSingleServerRegion(int loginType, string region, string userId, string userName, string token)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CSaveSingleServerRegion_003Ed__140 obj = default;
+		_003CSaveSingleServerRegion_003Ed__141 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSaveSingleServerRegion_003Ed__140>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSaveSingleServerRegion_003Ed__141>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CGetOnlyRegionInfo_003Ed__141))]
+	[AsyncStateMachine(typeof(_003CGetOnlyRegionInfo_003Ed__142))]
 	public virtual UniTask<string> GetOnlyRegionInfo(ILoginInfo result)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetOnlyRegionInfo_003Ed__141 obj = default;
+		_003CGetOnlyRegionInfo_003Ed__142 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<string>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetOnlyRegionInfo_003Ed__141>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetOnlyRegionInfo_003Ed__142>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1707,16 +1730,16 @@ public class PlatformSdkBase
 		return "";
 	}
 
-	[AsyncStateMachine(typeof(_003CGetExternalCollectionId_003Ed__144))]
+	[AsyncStateMachine(typeof(_003CGetExternalCollectionId_003Ed__145))]
 	public virtual UniTask<string> GetExternalCollectionId()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetExternalCollectionId_003Ed__144 obj = default;
+		_003CGetExternalCollectionId_003Ed__145 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<string>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetExternalCollectionId_003Ed__144>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetExternalCollectionId_003Ed__145>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

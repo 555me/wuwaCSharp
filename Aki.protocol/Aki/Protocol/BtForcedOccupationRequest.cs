@@ -11,7 +11,7 @@ public sealed class BtForcedOccupationRequest : IMessage<BtForcedOccupationReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeIncIdFieldNumber = 3;
+	public const int TreeIncIdFieldNumber = 2;
 
 	private long treeIncId_;
 
@@ -126,7 +126,7 @@ public sealed class BtForcedOccupationRequest : IMessage<BtForcedOccupationReque
 	{
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BtForcedOccupationRequest : IMessage<BtForcedOccupationReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

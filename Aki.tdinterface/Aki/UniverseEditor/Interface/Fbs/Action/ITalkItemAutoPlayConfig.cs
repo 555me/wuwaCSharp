@@ -21,11 +21,6 @@ public struct ITalkItemAutoPlayConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkItemAutoPlayConfig GetRootAsITalkItemAutoPlayConfig(ByteBuffer _bb)
 	{
 		return GetRootAsITalkItemAutoPlayConfig(_bb, default);
@@ -47,61 +42,5 @@ public struct ITalkItemAutoPlayConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkItemAutoPlayConfig> CreateITalkItemAutoPlayConfig(FlatBufferBuilder builder, Offset<ITalkItemDisableAutoSelectOptionGroup> DisableAutoSelectOptionGroupOffset = default(Offset<ITalkItemDisableAutoSelectOptionGroup>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddDisableAutoSelectOptionGroup(builder, DisableAutoSelectOptionGroupOffset);
-		return EndITalkItemAutoPlayConfig(builder);
-	}
-
-	public static void StartITalkItemAutoPlayConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddDisableAutoSelectOptionGroup(FlatBufferBuilder builder, Offset<ITalkItemDisableAutoSelectOptionGroup> disableAutoSelectOptionGroupOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, disableAutoSelectOptionGroupOffset.Value, 0);
-	}
-
-	public static Offset<ITalkItemAutoPlayConfig> EndITalkItemAutoPlayConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkItemAutoPlayConfig>(builder.EndTable());
-	}
-
-	public ITalkItemAutoPlayConfigT UnPack()
-	{
-		ITalkItemAutoPlayConfigT talkItemAutoPlayConfigT = new ITalkItemAutoPlayConfigT();
-		UnPackTo(talkItemAutoPlayConfigT);
-		return talkItemAutoPlayConfigT;
-	}
-
-	public void UnPackTo(ITalkItemAutoPlayConfigT _o)
-	{
-		_o.DisableAutoSelectOptionGroup = (DisableAutoSelectOptionGroup.HasValue ? DisableAutoSelectOptionGroup.Value.UnPack() : null);
-	}
-
-	public static Offset<ITalkItemAutoPlayConfig> Pack(FlatBufferBuilder builder, ITalkItemAutoPlayConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<ITalkItemDisableAutoSelectOptionGroup> disableAutoSelectOptionGroupOffset = ((_o.DisableAutoSelectOptionGroup == null) ? default(Offset<ITalkItemDisableAutoSelectOptionGroup>) : ITalkItemDisableAutoSelectOptionGroup.Pack(builder, _o.DisableAutoSelectOptionGroup));
-		return CreateITalkItemAutoPlayConfig(builder, disableAutoSelectOptionGroupOffset);
 	}
 }

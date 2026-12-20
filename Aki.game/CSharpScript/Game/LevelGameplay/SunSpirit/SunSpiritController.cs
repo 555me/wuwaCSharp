@@ -57,10 +57,10 @@ public class SunSpiritController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)15581, (Action<IMessage, CallbackStatus>)OnSunSpiritListNotify);
-		Net.Instance.Register((ENotifyMessageId)27484, (Action<IMessage, CallbackStatus>)OnSunSpiritCollectNotify);
-		Net.Instance.Register((ENotifyMessageId)28796, (Action<IMessage, CallbackStatus>)OnSunSpiritUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15928, (Action<IMessage, CallbackStatus>)OnSunSpiritActionOperationNotify);
+		Net.Instance.Register((ENotifyMessageId)29895, (Action<IMessage, CallbackStatus>)OnSunSpiritListNotify);
+		Net.Instance.Register((ENotifyMessageId)25288, (Action<IMessage, CallbackStatus>)OnSunSpiritCollectNotify);
+		Net.Instance.Register((ENotifyMessageId)24465, (Action<IMessage, CallbackStatus>)OnSunSpiritUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17365, (Action<IMessage, CallbackStatus>)OnSunSpiritActionOperationNotify);
 		if (!EventSystem.Instance.Has(EEventName.WorldDone, OnWorldDone))
 		{
 			EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
@@ -97,7 +97,7 @@ public class SunSpiritController : ControllerBase
 	private void OnSunSpiritEnableUpdate()
 	{
 		bool newEnable = SunSpiritModel.Instance.GetIsSunSpiritEnable();
-		Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵系统开启状态更新", new ReadOnlySpan<(string, object)>(("NewEnable", (object)newEnable)));
+		Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵系统开启状态更新", new ReadOnlySpan<(string, object)>(("NewEnable", (object)newEnable)));
 		if (newEnable)
 		{
 			SunSpiritModel.Instance.LoadAndInitSunSpiritConfig(bAsync: false, (bool success) =>
@@ -107,7 +107,7 @@ public class SunSpiritController : ControllerBase
 					BP_CrowdAiConfig_C bP_CrowdAiConfig_C = SunSpiritModel.Instance?.GetSunSpiritConfig().CrowdAiConfig;
 					if (bP_CrowdAiConfig_C == null)
 					{
-						Log.Instance.Error((ELogModule)317, (ELogAuthor)40, "日灵: 集群启用失败，日灵集群配置获取不到", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)320, (ELogAuthor)40, "日灵: 集群启用失败，日灵集群配置获取不到", default(ReadOnlySpan<(string, object)>));
 						CrowdAiController.Instance.EnableCrowdAiSystemByConfigPath();
 					}
 					else
@@ -120,7 +120,7 @@ public class SunSpiritController : ControllerBase
 				}
 				else
 				{
-					Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵系统开启失败，加载并初始化SunSpiritConfig时被中断", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵系统开启失败，加载并初始化SunSpiritConfig时被中断", default(ReadOnlySpan<(string, object)>));
 				}
 			});
 		}
@@ -267,10 +267,10 @@ public class SunSpiritController : ControllerBase
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)15581);
-		Net.Instance.UnRegister((ENotifyMessageId)27484);
-		Net.Instance.UnRegister((ENotifyMessageId)28796);
-		Net.Instance.UnRegister((ENotifyMessageId)15928);
+		Net.Instance.UnRegister((ENotifyMessageId)29895);
+		Net.Instance.UnRegister((ENotifyMessageId)25288);
+		Net.Instance.UnRegister((ENotifyMessageId)24465);
+		Net.Instance.UnRegister((ENotifyMessageId)17365);
 		TryCloseHintView();
 		TempSunSpiritList.Clear();
 		if (EventSystem.Instance.Has(EEventName.WorldDone, OnWorldDone))
@@ -356,11 +356,11 @@ public class SunSpiritController : ControllerBase
 		SunSpiritListNotify val = (SunSpiritListNotify)msg;
 		if (IsInDebugMode)
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 列表初始化", new ReadOnlySpan<(string, object)>(("SpiritConfigs", (object)val.SpiritInfo)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 列表初始化", new ReadOnlySpan<(string, object)>(("SpiritConfigs", (object)val.SpiritInfo)));
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 列表初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 列表初始化", default(ReadOnlySpan<(string, object)>));
 		}
 		foreach (SunSpiritPb item in val.SpiritInfo)
 		{
@@ -374,7 +374,7 @@ public class SunSpiritController : ControllerBase
 		SunSpiritPb spiritInfo = ((SunSpiritCollectNotify)msg).SpiritInfo;
 		if (spiritInfo != null)
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 收集", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)spiritInfo.EntityConfigId)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 收集", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)spiritInfo.EntityConfigId)));
 			SunSpiritModel.Instance?.AddOrUpdateSunSpiritDataByPb(spiritInfo);
 		}
 	}
@@ -386,11 +386,11 @@ public class SunSpiritController : ControllerBase
 		SunSpiritUpdateNotify val = (SunSpiritUpdateNotify)msg;
 		if (IsInDebugMode)
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 列表更新", new ReadOnlySpan<(string, object)>(("SpiritConfigs", (object)val.SpiritInfo)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 列表更新", new ReadOnlySpan<(string, object)>(("SpiritConfigs", (object)val.SpiritInfo)));
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 列表更新", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 列表更新", default(ReadOnlySpan<(string, object)>));
 		}
 		foreach (SunSpiritPb item in val.SpiritInfo)
 		{
@@ -402,11 +402,11 @@ public class SunSpiritController : ControllerBase
 	{
 		if (IsInDebugMode)
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 列表更新(实体添加)", new ReadOnlySpan<(string, object)>(("SpiritConfigs", (object)data)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 列表更新(实体添加)", new ReadOnlySpan<(string, object)>(("SpiritConfigs", (object)data)));
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 列表更新(实体添加)", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 列表更新(实体添加)", default(ReadOnlySpan<(string, object)>));
 		}
 		foreach (SunSpiritPb datum in data)
 		{
@@ -433,11 +433,11 @@ public class SunSpiritController : ControllerBase
 			buffer[0] = ("RelatedSceneItemId", val.EntityId);
 			buffer[1] = ("OperationType", val.OperationType);
 			buffer[2] = ("SpiritConfigs", val.TakeUpInfo);
-			instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作", new ReadOnlySpan<(string, object)>(("OperationType", (object)val.OperationType)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作", new ReadOnlySpan<(string, object)>(("OperationType", (object)val.OperationType)));
 		}
 		ActiveActionOperationNotifyHandlerMap[val] = new HashSet<SunSpiritPb>((IEnumerable<SunSpiritPb>)val.TakeUpInfo);
 		SunSpiritOperationType operationType = val.OperationType;
@@ -659,13 +659,13 @@ public class SunSpiritController : ControllerBase
 		SunSpiritData sunSpiritData = SunSpiritModel.Instance?.GetSunSpiritDataByPlayerIdAndConfigId(CreatureModel.Instance.GetPlayerId(), singleSunSpiritPb.InstId, singleSunSpiritPb.EntityConfigId);
 		if (sunSpiritData == null)
 		{
-			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作，未找到日灵数据", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)singleSunSpiritPb.EntityConfigId)));
+			Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作，未找到日灵数据", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)singleSunSpiritPb.EntityConfigId)));
 			OnActionOperationChildTaskFinish(notify, singleSunSpiritPb);
 			return;
 		}
 		if (singleSunSpiritPb.TakeUpData == null)
 		{
-			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 操作协议内容有误", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)singleSunSpiritPb.EntityConfigId)));
+			Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 操作协议内容有误", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)singleSunSpiritPb.EntityConfigId)));
 			OnActionOperationChildTaskFinish(notify, singleSunSpiritPb);
 			return;
 		}
@@ -683,13 +683,13 @@ public class SunSpiritController : ControllerBase
 		SunSpiritData sunSpiritData = SunSpiritModel.Instance?.GetSunSpiritDataByPlayerIdAndConfigId(CreatureModel.Instance.GetPlayerId(), singleSunSpiritPb.InstId, singleSunSpiritPb.EntityConfigId);
 		if (sunSpiritData == null)
 		{
-			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作，未找到日灵数据", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)singleSunSpiritPb.EntityConfigId)));
+			Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作，未找到日灵数据", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)singleSunSpiritPb.EntityConfigId)));
 			OnActionOperationChildTaskFinish(notify, singleSunSpiritPb);
 			return;
 		}
 		if (singleSunSpiritPb.TakeUpData == null)
 		{
-			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 操作协议内容有误", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)singleSunSpiritPb.EntityConfigId)));
+			Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 操作协议内容有误", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)singleSunSpiritPb.EntityConfigId)));
 			OnActionOperationChildTaskFinish(notify, singleSunSpiritPb);
 			return;
 		}
@@ -713,17 +713,17 @@ public class SunSpiritController : ControllerBase
 			buffer[0] = ("RelatedSceneItemId", reqData.EntityId);
 			buffer[1] = ("OperationType", reqData.OperationType);
 			buffer[2] = ("SpiritConfigs", reqData.TakeUpInfo);
-			instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作完成", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作完成", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作完成", new ReadOnlySpan<(string, object)>(("OperationType", (object)reqData.OperationType)));
+			Log.Instance.Info((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作完成", new ReadOnlySpan<(string, object)>(("OperationType", (object)reqData.OperationType)));
 		}
 		SunSpiritActionOperationEndPush val = SunSpiritActionOperationEndPush.Create();
 		val.IncId = reqData.IncId;
 		val.Index = reqData.Index;
 		val.PlayerId = reqData.PlayerId;
-		Net.Instance.Send((EPushMessageId)22214, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)21716, (IMessage)(object)val);
 	}
 
 	private void OnActionOperationChildTaskFinish(SunSpiritActionOperationNotify notify, SunSpiritPb childTaskPb)
@@ -739,7 +739,7 @@ public class SunSpiritController : ControllerBase
 			buffer[0] = ("RelatedSceneItemId", notify.EntityId);
 			buffer[1] = ("OperationType", notify.OperationType);
 			buffer[2] = ("SunSpiritConfigId", childTaskPb.EntityConfigId);
-			instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所属的操作列表已非活跃", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所属的操作列表已非活跃", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (!value.Contains(childTaskPb))
@@ -749,7 +749,7 @@ public class SunSpiritController : ControllerBase
 			buffer2[0] = ("RelatedSceneItemId", notify.EntityId);
 			buffer2[1] = ("OperationType", notify.OperationType);
 			buffer2[2] = ("SunSpiritConfigId", childTaskPb.EntityConfigId);
-			instance2.Warn((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所执行的操作已非活跃", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作，单个日灵执行操作完成回调时，发现所执行的操作已非活跃", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		Log instance3 = Log.Instance;
@@ -757,7 +757,7 @@ public class SunSpiritController : ControllerBase
 		buffer3[0] = ("RelatedSceneItemId", notify.EntityId);
 		buffer3[1] = ("OperationType", notify.OperationType);
 		buffer3[2] = ("SunSpiritConfigId", childTaskPb.EntityConfigId);
-		instance3.Info((ELogModule)317, (ELogAuthor)40, "日灵: 执行操作，单个日灵执行操作完成", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)320, (ELogAuthor)40, "日灵: 执行操作，单个日灵执行操作完成", (ReadOnlySpan<(string, object)>)buffer3);
 		value.Remove(childTaskPb);
 		if (value.Count != 0)
 		{

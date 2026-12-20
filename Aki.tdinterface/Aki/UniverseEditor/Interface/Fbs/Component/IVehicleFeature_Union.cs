@@ -9,5 +9,6 @@ public enum IVehicleFeature_Union : byte
 	IAudioVehicleFeature,
 	IMovablePlatformVehicleFeature,
 	ISharingVehicleFeature,
-	IPerformanceVehicleFeature
+	IPerformanceVehicleFeature,
+	IRoleRideAnimVehicleFeature
 }

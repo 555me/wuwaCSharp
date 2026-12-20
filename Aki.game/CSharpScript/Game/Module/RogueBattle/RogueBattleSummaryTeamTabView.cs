@@ -171,7 +171,7 @@ public class RogueBattleSummaryTeamTabView : UiTabViewBase
 
 	protected override void OnBeforeShow()
 	{
-		int roleId = (MainRole = SceneTeamModel.Instance.GetTeamItems()[0].GetConfigId);
+		int roleId = (MainRole = SceneTeamModel.Instance.GetTeamNormalRoleItems()[0].GetConfigId);
 		OnShowAgain();
 		Attribute?.Refresh(roleId);
 	}

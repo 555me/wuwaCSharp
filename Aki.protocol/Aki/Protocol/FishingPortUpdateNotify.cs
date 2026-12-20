@@ -11,15 +11,15 @@ public sealed class FishingPortUpdateNotify : IMessage<FishingPortUpdateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsInPortFieldNumber = 8;
+	public const int IsInPortFieldNumber = 7;
 
 	private bool isInPort_;
 
-	public const int PortIdFieldNumber = 4;
+	public const int PortIdFieldNumber = 15;
 
 	private int portId_;
 
-	public const int LastPortIdFieldNumber = 10;
+	public const int LastPortIdFieldNumber = 8;
 
 	private int lastPortId_;
 
@@ -178,20 +178,20 @@ public sealed class FishingPortUpdateNotify : IMessage<FishingPortUpdateNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PortId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(PortId);
-		}
 		if (IsInPort)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(IsInPort);
 		}
 		if (LastPortId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(LastPortId);
+		}
+		if (PortId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(PortId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class FishingPortUpdateNotify : IMessage<FishingPortUpdateNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				PortId = input.ReadInt32();
-				break;
-			case 64u:
+			case 56u:
 				IsInPort = input.ReadBool();
 				break;
-			case 80u:
+			case 64u:
 				LastPortId = input.ReadInt32();
+				break;
+			case 120u:
+				PortId = input.ReadInt32();
 				break;
 			}
 		}

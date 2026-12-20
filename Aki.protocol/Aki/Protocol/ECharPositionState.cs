@@ -19,5 +19,11 @@ public enum ECharPositionState
 	[OriginalName("RailSlide")]
 	RailSlide,
 	[OriginalName("Floating")]
-	Floating
+	Floating,
+	[OriginalName("MechAllTerrain")]
+	MechAllTerrain,
+	[OriginalName("FlowerAllTerrain")]
+	FlowerAllTerrain,
+	[OriginalName("BudClimbing")]
+	BudClimbing
 }

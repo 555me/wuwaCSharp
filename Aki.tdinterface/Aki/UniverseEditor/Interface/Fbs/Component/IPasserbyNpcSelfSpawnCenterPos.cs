@@ -21,11 +21,6 @@ public struct IPasserbyNpcSelfSpawnCenterPos : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPasserbyNpcSelfSpawnCenterPos GetRootAsIPasserbyNpcSelfSpawnCenterPos(ByteBuffer _bb)
 	{
 		return GetRootAsIPasserbyNpcSelfSpawnCenterPos(_bb, default);
@@ -47,53 +42,5 @@ public struct IPasserbyNpcSelfSpawnCenterPos : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPasserbyNpcSelfSpawnCenterPos> CreateIPasserbyNpcSelfSpawnCenterPos(FlatBufferBuilder builder, EPasserbyNpcSpawnCenterPosType Type = EPasserbyNpcSpawnCenterPosType.Self)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPasserbyNpcSelfSpawnCenterPos(builder);
-	}
-
-	public static void StartIPasserbyNpcSelfSpawnCenterPos(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPasserbyNpcSpawnCenterPosType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPasserbyNpcSelfSpawnCenterPos> EndIPasserbyNpcSelfSpawnCenterPos(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPasserbyNpcSelfSpawnCenterPos>(builder.EndTable());
-	}
-
-	public IPasserbyNpcSelfSpawnCenterPosT UnPack()
-	{
-		IPasserbyNpcSelfSpawnCenterPosT passerbyNpcSelfSpawnCenterPosT = new IPasserbyNpcSelfSpawnCenterPosT();
-		UnPackTo(passerbyNpcSelfSpawnCenterPosT);
-		return passerbyNpcSelfSpawnCenterPosT;
-	}
-
-	public void UnPackTo(IPasserbyNpcSelfSpawnCenterPosT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPasserbyNpcSelfSpawnCenterPos> Pack(FlatBufferBuilder builder, IPasserbyNpcSelfSpawnCenterPosT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPasserbyNpcSelfSpawnCenterPos(builder, _o.Type);
 	}
 }

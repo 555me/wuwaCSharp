@@ -21,11 +21,6 @@ public struct IKurotatoConditionStepShopping : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IKurotatoConditionStepShopping GetRootAsIKurotatoConditionStepShopping(ByteBuffer _bb)
 	{
 		return GetRootAsIKurotatoConditionStepShopping(_bb, default);
@@ -47,53 +42,5 @@ public struct IKurotatoConditionStepShopping : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IKurotatoConditionStepShopping> CreateIKurotatoConditionStepShopping(FlatBufferBuilder builder, EKurotatoConditionStep Type = EKurotatoConditionStep.Prepare)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIKurotatoConditionStepShopping(builder);
-	}
-
-	public static void StartIKurotatoConditionStepShopping(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EKurotatoConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IKurotatoConditionStepShopping> EndIKurotatoConditionStepShopping(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IKurotatoConditionStepShopping>(builder.EndTable());
-	}
-
-	public IKurotatoConditionStepShoppingT UnPack()
-	{
-		IKurotatoConditionStepShoppingT kurotatoConditionStepShoppingT = new IKurotatoConditionStepShoppingT();
-		UnPackTo(kurotatoConditionStepShoppingT);
-		return kurotatoConditionStepShoppingT;
-	}
-
-	public void UnPackTo(IKurotatoConditionStepShoppingT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IKurotatoConditionStepShopping> Pack(FlatBufferBuilder builder, IKurotatoConditionStepShoppingT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIKurotatoConditionStepShopping(builder, _o.Type);
 	}
 }

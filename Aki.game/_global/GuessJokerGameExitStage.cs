@@ -16,7 +16,7 @@ public class GuessJokerGameExitStage : GuessJokerStageBase
 		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		UniTaskExtensions.Forget(GuessJokerGamePlayModel.Instance.CloseGamePlayViewAsync(), (Action<Exception>)((Exception ex) =>
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker关闭游戏界面失败", new ReadOnlySpan<(string, object)>(("error", (object)ex)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker关闭游戏界面失败", new ReadOnlySpan<(string, object)>(("error", (object)ex)));
 		}), true);
 		int roleId = GuessJokerGamePlayModel.Instance.GetRoleId();
 		Nullable jokerAiConfigByRoleId = GuessJokerConfig.Instance.GetJokerAiConfigByRoleId(roleId);

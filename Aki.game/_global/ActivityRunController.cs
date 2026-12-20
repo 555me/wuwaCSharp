@@ -49,14 +49,14 @@ public class ActivityRunController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21077, (Action<IMessage, CallbackStatus>)OnParkourChallengeOpenNotify);
-		Net.Instance.Register((ENotifyMessageId)21009, (Action<IMessage, CallbackStatus>)OnParkourChallengeEndNotify);
+		Net.Instance.Register((ENotifyMessageId)28600, (Action<IMessage, CallbackStatus>)OnParkourChallengeOpenNotify);
+		Net.Instance.Register((ENotifyMessageId)25237, (Action<IMessage, CallbackStatus>)OnParkourChallengeEndNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21077);
-		Net.Instance.UnRegister((ENotifyMessageId)21009);
+		Net.Instance.UnRegister((ENotifyMessageId)28600);
+		Net.Instance.UnRegister((ENotifyMessageId)25237);
 	}
 
 	public void SelectDefaultChallengeId(ActivityBaseData baseData)
@@ -68,7 +68,7 @@ public class ActivityRunController : ActivityControllerBase
 	private void RequestChallengeInfo()
 	{
 		ParkourChallengeRequest val = ParkourChallengeRequest.Create();
-		Net.Instance.Call((ERequestMessageId)21481, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15418, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -82,7 +82,7 @@ public class ActivityRunController : ActivityControllerBase
 		ParkourChallengeTakeRequest val = ParkourChallengeTakeRequest.Create();
 		val.ChallengeId = challengeId;
 		val.ScoreIndex = scoreIndex;
-		Net.Instance.Call((ERequestMessageId)24399, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18520, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -91,7 +91,7 @@ public class ActivityRunController : ActivityControllerBase
 			ParkourChallengeTakeResponse val2 = (ParkourChallengeTakeResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21667);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21815);
 			}
 			else
 			{
@@ -146,7 +146,7 @@ public class ActivityRunController : ActivityControllerBase
 	{
 		ParkourChallengeTransRequest val = ParkourChallengeTransRequest.Create();
 		val.ChallengeId = challengeId;
-		Net.Instance.Call((ERequestMessageId)27756, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27770, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -155,7 +155,7 @@ public class ActivityRunController : ActivityControllerBase
 			ParkourChallengeTransResponse val2 = (ParkourChallengeTransResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16542);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29037);
 			}
 			else
 			{

@@ -11,11 +11,11 @@ public sealed class EntityPatrolStartRequest : IMessage<EntityPatrolStartRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int DirFieldNumber = 11;
+	public const int DirFieldNumber = 5;
 
 	private bool dir_;
 
@@ -151,15 +151,15 @@ public sealed class EntityPatrolStartRequest : IMessage<EntityPatrolStartRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Dir)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(Dir);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
+		}
+		if (Dir)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteBool(Dir);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntityPatrolStartRequest : IMessage<EntityPatrolStartRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				Dir = input.ReadBool();
-				break;
-			case 96u:
+			case 32u:
 				EntityId = input.ReadInt64();
+				break;
+			case 40u:
+				Dir = input.ReadBool();
 				break;
 			}
 		}

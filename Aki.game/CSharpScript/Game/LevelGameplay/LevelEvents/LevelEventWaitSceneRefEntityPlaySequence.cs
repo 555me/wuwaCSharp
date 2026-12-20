@@ -17,7 +17,7 @@ public class LevelEventWaitSceneRefEntityPlaySequence(int id) : LevelEventBase(i
 		WaitUntilLevelSequenceReachMark val = (WaitUntilLevelSequenceReachMark)(object)((inParams is WaitUntilLevelSequenceReachMark) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为LevelEventWaitSceneRefEntityPlaySequence失败，参数错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为LevelEventWaitSceneRefEntityPlaySequence失败，参数错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PbDataId = val.EntityId;
@@ -54,7 +54,7 @@ public class LevelEventWaitSceneRefEntityPlaySequence(int id) : LevelEventBase(i
 				SceneItemReferenceComponent component = ((Entity)entityByPbDataId.Entity).GetComponent<SceneItemReferenceComponent>();
 				if (component == null)
 				{
-					Log.Instance.Error((ELogModule)154, (ELogAuthor)19, "LevelEventWaitSceneRefEntityPlaySequence:找不到实体身上的SceneItemReferenceComponent组件", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+					Log.Instance.Error((ELogModule)157, (ELogAuthor)19, "LevelEventWaitSceneRefEntityPlaySequence:找不到实体身上的SceneItemReferenceComponent组件", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 					return true;
 				}
 				return component.IsPlayToMarkFinished(mark);

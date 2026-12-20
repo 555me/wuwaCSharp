@@ -8,5 +8,6 @@ public enum EMoveSceneItemType
 	MoveToPoint,
 	CycleMoveToPoints,
 	MoveToRelativePosition,
-	MoveToEntity
+	MoveToEntity,
+	MoveLimitedByDirection
 }

@@ -13,11 +13,11 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 
 	private int _hasBits0;
 
-	public const int MapIdFieldNumber = 15;
+	public const int MapIdFieldNumber = 5;
 
 	private int mapId_;
 
-	public const int PositionFieldNumber = 2;
+	public const int PositionFieldNumber = 7;
 
 	private Vector position_;
 
@@ -25,31 +25,35 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 
 	private Vector rotation_;
 
-	public const int GravityDirectionFieldNumber = 8;
+	public const int GravityDirectionFieldNumber = 6;
 
 	private Vector gravityDirection_;
 
-	public const int ReasonFieldNumber = 7;
+	public const int ReasonFieldNumber = 14;
 
 	private TeleportReason reason_;
 
-	public const int GameCtxFieldNumber = 9;
+	public const int GameCtxFieldNumber = 4;
 
 	private GameCtxPb gameCtx_;
 
-	public const int TransitionOptionFieldNumber = 5;
+	public const int TransitionOptionFieldNumber = 9;
 
 	private TransitionOptionPb transitionOption_;
 
-	public const int DisableAutoFadeInScreenFieldNumber = 12;
+	public const int DisableAutoFadeInScreenFieldNumber = 8;
 
 	private bool disableAutoFadeInScreen_;
 
-	public const int TransferEffectIdFieldNumber = 1;
+	public const int TransferEffectIdFieldNumber = 15;
 
 	private static readonly int TransferEffectIdDefaultValue;
 
 	private int transferEffectId_;
+
+	public const int IsBanMapSoundFieldNumber = 10;
+
+	private bool isBanMapSound_;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -194,6 +198,20 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	public bool HasTransferEffectId => (_hasBits0 & 1) != 0;
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public bool IsBanMapSound
+	{
+		get
+		{
+			return isBanMapSound_;
+		}
+		set
+		{
+			isBanMapSound_ = value;
+		}
+	}
+
 	public static TeleportNotify Create()
 	{
 		return new TeleportNotify();
@@ -220,6 +238,7 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 		transitionOption_ = ((other.transitionOption_ != null) ? other.transitionOption_.Clone() : null);
 		disableAutoFadeInScreen_ = other.disableAutoFadeInScreen_;
 		transferEffectId_ = other.transferEffectId_;
+		isBanMapSound_ = other.isBanMapSound_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -292,6 +311,10 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 		{
 			return false;
 		}
+		if (IsBanMapSound != other.IsBanMapSound)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -336,6 +359,10 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 		{
 			num ^= TransferEffectId.GetHashCode();
 		}
+		if (IsBanMapSound)
+		{
+			num ^= IsBanMapSound.GetHashCode();
+		}
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -361,50 +388,55 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HasTransferEffectId)
+		if (gameCtx_ != null)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(TransferEffectId);
+			output.WriteRawTag((byte)34);
+			output.WriteMessage((IMessage)(object)GameCtx);
 		}
-		if (position_ != null)
+		if (MapId != 0)
 		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)Position);
-		}
-		if (transitionOption_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)TransitionOption);
-		}
-		if (Reason != TeleportReason.Transfer)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)Reason);
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(MapId);
 		}
 		if (gravityDirection_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)GravityDirection);
 		}
-		if (gameCtx_ != null)
+		if (position_ != null)
 		{
-			output.WriteRawTag((byte)74);
-			output.WriteMessage((IMessage)(object)GameCtx);
+			output.WriteRawTag((byte)58);
+			output.WriteMessage((IMessage)(object)Position);
 		}
 		if (DisableAutoFadeInScreen)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(DisableAutoFadeInScreen);
+		}
+		if (transitionOption_ != null)
+		{
+			output.WriteRawTag((byte)74);
+			output.WriteMessage((IMessage)(object)TransitionOption);
+		}
+		if (IsBanMapSound)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(IsBanMapSound);
 		}
 		if (rotation_ != null)
 		{
 			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)Rotation);
 		}
-		if (MapId != 0)
+		if (Reason != TeleportReason.Transfer)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)Reason);
+		}
+		if (HasTransferEffectId)
 		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt32(MapId);
+			output.WriteInt32(TransferEffectId);
 		}
 		if (_unknownFields != null)
 		{
@@ -452,6 +484,10 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 		if (HasTransferEffectId)
 		{
 			num += 1 + CodedOutputStream.ComputeInt32Size(TransferEffectId);
+		}
+		if (IsBanMapSound)
+		{
+			num += 2;
 		}
 		if (_unknownFields != null)
 		{
@@ -524,6 +560,10 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 		{
 			TransferEffectId = other.TransferEffectId;
 		}
+		if (other.IsBanMapSound)
+		{
+			IsBanMapSound = other.IsBanMapSound;
+		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
@@ -546,42 +586,42 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				TransferEffectId = input.ReadInt32();
-				break;
-			case 18u:
-				if (position_ == null)
-				{
-					Position = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)Position);
-				break;
-			case 42u:
-				if (transitionOption_ == null)
-				{
-					TransitionOption = new TransitionOptionPb();
-				}
-				input.ReadMessage((IMessage)(object)TransitionOption);
-				break;
-			case 56u:
-				Reason = (TeleportReason)input.ReadEnum();
-				break;
-			case 66u:
-				if (gravityDirection_ == null)
-				{
-					GravityDirection = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)GravityDirection);
-				break;
-			case 74u:
+			case 34u:
 				if (gameCtx_ == null)
 				{
 					GameCtx = new GameCtxPb();
 				}
 				input.ReadMessage((IMessage)(object)GameCtx);
 				break;
-			case 96u:
+			case 40u:
+				MapId = input.ReadInt32();
+				break;
+			case 50u:
+				if (gravityDirection_ == null)
+				{
+					GravityDirection = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)GravityDirection);
+				break;
+			case 58u:
+				if (position_ == null)
+				{
+					Position = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)Position);
+				break;
+			case 64u:
 				DisableAutoFadeInScreen = input.ReadBool();
+				break;
+			case 74u:
+				if (transitionOption_ == null)
+				{
+					TransitionOption = new TransitionOptionPb();
+				}
+				input.ReadMessage((IMessage)(object)TransitionOption);
+				break;
+			case 80u:
+				IsBanMapSound = input.ReadBool();
 				break;
 			case 106u:
 				if (rotation_ == null)
@@ -590,8 +630,11 @@ public sealed class TeleportNotify : IMessage<TeleportNotify>, IMessage, IEquata
 				}
 				input.ReadMessage((IMessage)(object)Rotation);
 				break;
+			case 112u:
+				Reason = (TeleportReason)input.ReadEnum();
+				break;
 			case 120u:
-				MapId = input.ReadInt32();
+				TransferEffectId = input.ReadInt32();
 				break;
 			}
 		}

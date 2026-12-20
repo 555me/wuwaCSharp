@@ -13,9 +13,9 @@ public sealed class SolarSchoolTaskUpdateNotify : IMessage<SolarSchoolTaskUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 1;
+	public const int TaskFieldNumber = 6;
 
-	private static readonly FieldCodec<SolarSchoolTaskTypePb> _repeated_task_codec = FieldCodec.ForMessage<SolarSchoolTaskTypePb>(10u, SolarSchoolTaskTypePb.Parser);
+	private static readonly FieldCodec<SolarSchoolTaskTypePb> _repeated_task_codec = FieldCodec.ForMessage<SolarSchoolTaskTypePb>(50u, SolarSchoolTaskTypePb.Parser);
 
 	private readonly RepeatedField<SolarSchoolTaskTypePb> task_ = new RepeatedField<SolarSchoolTaskTypePb>();
 
@@ -160,7 +160,7 @@ public sealed class SolarSchoolTaskUpdateNotify : IMessage<SolarSchoolTaskUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

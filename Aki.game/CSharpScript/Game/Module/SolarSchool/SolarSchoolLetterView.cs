@@ -435,7 +435,7 @@ public class SolarSchoolLetterView(UiViewInfo viewInfo) : SolarSchoolHideHudView
 		}
 		if (!(OpenParam is ISolarSchoolLetterViewHandler solarSchoolLetterViewHandler))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Letter] 书信界面打开参数缺失", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Letter] 书信界面打开参数缺失", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Handler = solarSchoolLetterViewHandler;

@@ -11,11 +11,11 @@ public sealed class PlayerXboxSessionNotify : IMessage<PlayerXboxSessionNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int XboxSessionIdFieldNumber = 10;
+	public const int XboxSessionIdFieldNumber = 15;
 
 	private string xboxSessionId_ = "";
 
-	public const int PlayerIdFieldNumber = 1;
+	public const int PlayerIdFieldNumber = 2;
 
 	private int playerId_;
 
@@ -153,12 +153,12 @@ public sealed class PlayerXboxSessionNotify : IMessage<PlayerXboxSessionNotify>,
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(PlayerId);
 		}
 		if (XboxSessionId.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)122);
 			output.WriteString(XboxSessionId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PlayerXboxSessionNotify : IMessage<PlayerXboxSessionNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 16u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 82u:
+			case 122u:
 				XboxSessionId = input.ReadString();
 				break;
 			}

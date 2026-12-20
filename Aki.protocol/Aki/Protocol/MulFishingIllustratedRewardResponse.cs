@@ -13,13 +13,13 @@ public sealed class MulFishingIllustratedRewardResponse : IMessage<MulFishingIll
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int RewardIdFieldNumber = 2;
+	public const int RewardIdFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_rewardId_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_rewardId_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> rewardId_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class MulFishingIllustratedRewardResponse : IMessage<MulFishingIll
 		rewardId_.WriteTo(ref output, _repeated_rewardId_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class MulFishingIllustratedRewardResponse : IMessage<MulFishingIll
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-			case 18u:
+			case 8u:
+			case 10u:
 				rewardId_.AddEntriesFrom(ref input, _repeated_rewardId_codec);
 				break;
-			case 120u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

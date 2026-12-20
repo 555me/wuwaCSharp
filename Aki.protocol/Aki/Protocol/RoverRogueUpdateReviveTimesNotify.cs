@@ -11,11 +11,11 @@ public sealed class RoverRogueUpdateReviveTimesNotify : IMessage<RoverRogueUpdat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReviveTimesFieldNumber = 12;
+	public const int ReviveTimesFieldNumber = 5;
 
 	private int reviveTimes_;
 
-	public const int ReviveTimesMaxFieldNumber = 14;
+	public const int ReviveTimesMaxFieldNumber = 11;
 
 	private int reviveTimesMax_;
 
@@ -153,12 +153,12 @@ public sealed class RoverRogueUpdateReviveTimesNotify : IMessage<RoverRogueUpdat
 	{
 		if (ReviveTimes != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ReviveTimes);
 		}
 		if (ReviveTimesMax != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ReviveTimesMax);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoverRogueUpdateReviveTimesNotify : IMessage<RoverRogueUpdat
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 40u:
 				ReviveTimes = input.ReadInt32();
 				break;
-			case 112u:
+			case 88u:
 				ReviveTimesMax = input.ReadInt32();
 				break;
 			}

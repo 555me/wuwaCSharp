@@ -6,6 +6,7 @@ using Aki.TDConfigMgr.Component;
 using CSharpScript.Game;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Module.Area;
+using CSharpScript.Game.Module.Plot;
 using CSharpScript.Game.Module.Plot.Flow;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
@@ -15,6 +16,10 @@ public class CharacterFlowLogic
 	private const float DEFAULT_WAIT_TIME = 3f;
 
 	private const float DEFAULT_LOOP_TIME = 10f;
+
+	private const int LOAD_AUDIO_TIME = 1;
+
+	private const int BREAK_TIME = 1000;
 
 	private readonly int EntityConfigId;
 
@@ -30,6 +35,18 @@ public class CharacterFlowLogic
 
 	protected List<int> EntityList = new List<int>();
 
+	private int PlayEventHandle;
+
+	private int AudioUniqueId;
+
+	private Entity? AudioEntity;
+
+	private ITalkItem? AudioConfig;
+
+	private float AudioExtraDuration;
+
+	private bool IsAudioLoading;
+
 	private bool? StaticIsAudioOccludedByScene;
 
 	private bool? StaticIsPlayMouthAnim;
@@ -40,6 +57,10 @@ public class CharacterFlowLogic
 
 	protected AddPlayBubble? DynamicFlowData;
 
+	protected bool IsInsertTalk;
+
+	private Entity? CurrentSpeakEntity;
+
 	public bool IsPause = true;
 
 	public bool EnableUpdate;
@@ -49,6 +70,21 @@ public class CharacterFlowLogic
 	protected double WaitSecondsRemain;
 
 	protected bool IsWaitForDialogueUi;
+
+	protected bool CanPlayBubbleAudio
+	{
+		get
+		{
+			CreatureDataComponent creatureData = ActorComp.CreatureData;
+			if (!creatureData.IsNpc())
+			{
+				return creatureData.IsMonster();
+			}
+			return true;
+		}
+	}
+
+	public bool IsInsertPlaying => IsInsertTalk;
 
 	protected bool IsExecuteFlowEnd
 	{
@@ -121,7 +157,13 @@ public class CharacterFlowLogic
 		{
 			return;
 		}
-		if (IsExecuteFlowEnd)
+		if (IsAudioLoading)
+		{
+			Log.Instance.Warn((ELogModule)33, (ELogAuthor)27, "冒泡音频加载超时", default(ReadOnlySpan<(string, object)>));
+			ClearAudio();
+			CallBackDuration(0f, AudioEntity, AudioConfig);
+		}
+		else if (IsExecuteFlowEnd)
 		{
 			if (!IsPause)
 			{
@@ -146,10 +188,20 @@ public class CharacterFlowLogic
 
 	public void StopFlow()
 	{
+		bool isInsertTalk = IsInsertTalk;
+		IsInsertTalk = false;
+		CurrentSpeakEntity = null;
 		IsExecuteFlowEnd = true;
 		WaitSecondsRemain = 0.0;
 		List<int> list = null;
-		list = ((DynamicFlowData == null) ? EntityList : DynamicFlowData.EntityIds);
+		if (isInsertTalk)
+		{
+			list = null;
+		}
+		else
+		{
+			list = ((DynamicFlowData == null) ? EntityList : DynamicFlowData.EntityIds);
+		}
 		if (list != null && list.Count >= 2)
 		{
 			int i = 0;
@@ -158,13 +210,60 @@ public class CharacterFlowLogic
 				Entity entity = GetEntity(list[i]);
 				if (entity != null)
 				{
-					entity.GetComponent<CharacterFlowComponent>()?.RemoveFlowActions();
+					CharacterFlowComponent component = entity.GetComponent<CharacterFlowComponent>();
+					if (entity == ((EntityComponent)ActorComp).Entity || component == null || !component.IsInsertPlaying)
+					{
+						component?.RemoveFlowActions();
+					}
 				}
 			}
 		}
 		else
 		{
 			((EntityComponent)ActorComp).Entity.GetComponent<CharacterFlowComponent>()?.RemoveFlowActions();
+		}
+	}
+
+	public void PlayInsertTalk(string textKey)
+	{
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Expected Obj, but got Unknown
+		CharacterFlowLogic characterFlowLogic = ((EntityComponent)ActorComp).Entity.GetComponent<CharacterFlowComponent>()?.MultiFlowMasterLogic;
+		if (characterFlowLogic != null && characterFlowLogic != this)
+		{
+			characterFlowLogic.InterruptTalkForInsert(((EntityComponent)ActorComp).Entity);
+		}
+		if (IsPlaying)
+		{
+			StopFlow();
+		}
+		ClearAudio();
+		ResetFlowState();
+		ITalkItem item = ITalkItem.CreateFromSetValue(new ITalkItem_SetValue
+		{
+			Type = (ETalkItemType)0,
+			TidTalk = textKey,
+			PlayVoice = true
+		});
+		CurrentTalkItems = new List<ITalkItem> { item };
+		IsInsertTalk = true;
+		EnableUpdate = true;
+		WaitSecondsRemain = 0.0;
+		IsExecuteFlowEnd = false;
+		PlayTalk(0);
+	}
+
+	public void InterruptTalkForInsert(Entity speaker)
+	{
+		if (!IsExecuteFlowEnd && !IsInsertTalk && CurrentSpeakEntity == speaker)
+		{
+			ClearAudio();
+			CurrentSpeakEntity = null;
+			IsWaitForDialogueUi = false;
+			WaitSecondsRemain = 0.0;
 		}
 	}
 
@@ -238,7 +337,15 @@ public class CharacterFlowLogic
 			obj = DynamicFlowData.Flow;
 		}
 		IBubbleIndex val = (IBubbleIndex)obj;
-		List<int> list = ((DynamicFlowData != null) ? DynamicFlowData.EntityIds : EntityList);
+		List<int> list;
+		if (IsInsertTalk)
+		{
+			list = null;
+		}
+		else
+		{
+			list = ((DynamicFlowData != null) ? DynamicFlowData.EntityIds : EntityList);
+		}
 		ITalkItem val2 = currentTalkItems[id];
 		Entity entity = ((EntityComponent)ActorComp).Entity;
 		if (list != null && list.Count >= 2)
@@ -286,7 +393,25 @@ public class CharacterFlowLogic
 				HandleFlowEnd();
 				return;
 			}
+			if (entity != ((EntityComponent)ActorComp).Entity)
+			{
+				CharacterFlowComponent component = entity.GetComponent<CharacterFlowComponent>();
+				if (component != null && component.IsInsertPlaying)
+				{
+					PlayTalk(id + 1);
+					return;
+				}
+			}
+			if (entity != ((EntityComponent)ActorComp).Entity)
+			{
+				CharacterFlowComponent component2 = entity.GetComponent<CharacterFlowComponent>();
+				if (component2 != null)
+				{
+					component2.MultiFlowMasterLogic = this;
+				}
+			}
 		}
+		CurrentSpeakEntity = entity;
 		if (HandleTalkAction(entity, val2))
 		{
 			IsExecuteFlowEnd = false;
@@ -294,8 +419,6 @@ public class CharacterFlowLogic
 			{
 				WaitSecondsRemain = GetWaitSeconds(val2);
 			}
-			ActorComp.CreatureData.GetPbDataId();
-			GetFlowText(val2.TidTalk);
 		}
 		else
 		{
@@ -305,11 +428,51 @@ public class CharacterFlowLogic
 
 	protected virtual bool HandleTalkAction(Entity entity, ITalkItem config)
 	{
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0213: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
 		if (entity == null)
 		{
 			return false;
+		}
+		if (CanPlayBubbleAudio)
+		{
+			PlayAkEvent((config != null) ? config.TalkAkEvent : null);
+		}
+		IsAudioLoading = false;
+		if (config.Montage != null)
+		{
+			entity.GetComponent<NpcFlowComponent>()?.TryPlayMontage(config.Montage.ActionMontage.Path);
+		}
+		if (CanPlayBubbleAudio)
+		{
+			Nullable val = ((config.PlayVoice == true) ? ConfigPlotAudioById.GetConfig(config.TidTalk, true) : ((Nullable)null));
+			if (val.HasValue)
+			{
+				HandleNormalAudio(val.Value, config, entity);
+				return true;
+			}
+			if (config.UniversalTone != null)
+			{
+				int universalToneId = config.UniversalTone.UniversalToneId;
+				int? num = (config.UniversalTone.TimberId.HasValue ? config.UniversalTone.TimberId : entity.GetComponent<NpcFlowComponent>()?.GetTimberId());
+				if (num.HasValue)
+				{
+					Nullable config2 = ConfigInterjectionByTimberIdAndUniversalToneId.GetConfig(num.Value, universalToneId, true);
+					if (config2.HasValue)
+					{
+						HandleInterjection(config2.Value, config, entity);
+						return true;
+					}
+				}
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("entity", ((ObjectBase)entity).Id);
+				buffer[1] = ("timberId", num);
+				buffer[2] = ("universalToneId", universalToneId);
+				instance.Error((ELogModule)115, (ELogAuthor)27, "通用语气配置无法获取，策划检查配置捏", (ReadOnlySpan<(string, object)>)buffer);
+			}
 		}
 		bool result = false;
 		string flowText = GetFlowText(config.TidTalk);
@@ -317,21 +480,207 @@ public class CharacterFlowLogic
 		{
 			result = true;
 			WaitSecondsRemain = GetWaitSeconds(config);
-			double num = WaitSecondsRemain + 0.05000000074505806;
+			double num2 = WaitSecondsRemain + 0.05000000074505806;
 			IsWaitForDialogueUi = true;
 			PawnHeadInfoComponent component = entity.GetComponent<PawnHeadInfoComponent>();
 			if (component != null)
 			{
-				UniTaskExtensions.ContinueWith<bool>(component.SetDialogueText(flowText, (float)num), (Func<bool>)(() => IsWaitForDialogueUi = false));
+				UniTaskExtensions.ContinueWith<bool>(component.SetDialogueText(flowText, (float)num2, GetDialogueRedDot()), (Func<bool>)(() => IsWaitForDialogueUi = false));
 			}
 		}
 		return result;
+	}
+
+	protected virtual bool GetDialogueRedDot()
+	{
+		return false;
+	}
+
+	private void HandleNormalAudio(PlotAudio audioConfig, ITalkItem config, Entity entity)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		Nullable config2 = ConfigExternalSourceSettingById.GetConfig(audioConfig.ExternalSourceSetting, true);
+		BeginAudio(entity, config, (audioConfig.TailTime < 0) ? PlotModel.Instance.PlotGlobalConfig.BubbleAudioEndDelay : ((float)audioConfig.TailTime));
+		int id = AudioUniqueId;
+		AudioSystem instance = AudioSystem.Instance;
+		ExternalSourceSetting value = config2.Value;
+		string eventName = instance.parseAudioEventPath(value.BubbleEvent);
+		PostEventArgs args = default;
+		value = config2.Value;
+		args.ExternalSourceName = value.BubbleSrc;
+		args.ExternalSourceMediaName = PlotAudioModel.Instance.GetExternalSourcesMediaName(audioConfig);
+		args.CallbackMask = (ECallbackMask)8;
+		args.CallbackHandler = (EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo) =>
+		{
+			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+			OnAudioCallback(id, callbackType, callbackInfo, audioConfig);
+		};
+		PlayEventHandle = PostBubbleAudio(eventName, args);
+	}
+
+	private void HandleInterjection(Interjection audioConfig, ITalkItem config, Entity entity)
+	{
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		BeginAudio(entity, config);
+		int id = AudioUniqueId;
+		PlayEventHandle = PostBubbleAudio(AudioSystem.Instance.parseAudioEventPath(audioConfig.AkEvent), new PostEventArgs
+		{
+			CallbackMask = (ECallbackMask)8,
+			CallbackHandler = (EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo) =>
+			{
+				//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+				OnAudioCallback(id, callbackType, callbackInfo);
+			}
+		});
+	}
+
+	private int PostBubbleAudio(string eventName, PostEventArgs args)
+	{
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		AActor val = ActorComp?.Owner;
+		if (val == null || !((UnrealObject)val).IsValid())
+		{
+			return 0;
+		}
+		UAkComponent andPrepareAudioTarget = GetAndPrepareAudioTarget(val);
+		if (andPrepareAudioTarget == null)
+		{
+			return AudioSystem.Instance.PostEvent(eventName, val, (Nullable)args);
+		}
+		return AudioSystem.Instance.PostEvent(eventName, andPrepareAudioTarget, (Nullable)args);
+	}
+
+	private UAkComponent? GetAndPrepareAudioTarget(AActor owner)
+	{
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		UAkComponent akComponent = AudioSystem.Instance.GetAkComponent(OneOf<AActor, USceneComponent>.op_Implicit(owner), (Nullable)FName.NAME_None, (Action<AActor, UAkComponent>)null);
+		if (akComponent == null || !((UnrealObject)akComponent).IsValid())
+		{
+			return null;
+		}
+		akComponent.bEnableOcclusion = IsAudioOccludedByScene;
+		return akComponent;
+	}
+
+	private void PlayAkEvent(IPostAkEventType? config)
+	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Invalid comparison between Unknown and I4
+		if (config == null)
+		{
+			return;
+		}
+		if ((int)config.Type == 0)
+		{
+			string akEvent = ((IPostAkEventGlobal)((config is IPostAkEventGlobal) ? config : null)).AkEvent;
+			AudioController.Instance.PostEvent(akEvent, (AActor)null, (PlayResult)null, (int?)null, (FOnAkPostEventCallback)null, (bool?)null, true, "");
+		}
+		else if ((int)config.Type == 1)
+		{
+			string akEvent2 = ((IPostAkEventTargeted)((config is IPostAkEventTargeted) ? config : null)).AkEvent;
+			int entityId = ((IPostAkEventTargeted)((config is IPostAkEventTargeted) ? config : null)).EntityId;
+			EntityHandle? entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(entityId);
+			if (entityByPbDataId == null)
+			{
+				Log.Instance.Error((ELogModule)10, (ELogAuthor)27, "实体不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+			}
+			AActor val = ((Entity)entityByPbDataId.Entity).GetComponent<BaseActorComponent>()?.Owner;
+			if (val == null || !((UnrealObject)val).IsValid())
+			{
+				Log.Instance.Error((ELogModule)10, (ELogAuthor)27, "未能获取到该实体对应的有效Actor", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+			}
+			else
+			{
+				AudioController.Instance.PostEvent(akEvent2, val, (PlayResult)null, (int?)null, (FOnAkPostEventCallback)null, (bool?)null, true, "");
+			}
+		}
+	}
+
+	private void BeginAudio(Entity entity, ITalkItem config, float extraDuration = 0f)
+	{
+		IsAudioLoading = true;
+		WaitSecondsRemain = 1.0;
+		AudioUniqueId++;
+		AudioEntity = entity;
+		AudioConfig = config;
+		AudioExtraDuration = extraDuration;
+	}
+
+	private void OnAudioCallback(int id, EAkCallbackType callbackType, UAkCallbackInfo? callbackInfo, Nullable plotAudio = null)
+	{
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Invalid comparison between Unknown and I4
+		if (id == AudioUniqueId && (int)callbackType == 3)
+		{
+			PlayMouthAnim(AudioEntity, AudioConfig, plotAudio);
+			float duration = ((UAkDurationCallbackInfo)((callbackInfo is UAkDurationCallbackInfo) ? callbackInfo : null)).Duration;
+			CallBackDuration(duration + AudioExtraDuration, AudioEntity, AudioConfig);
+		}
+	}
+
+	protected virtual void PlayMouthAnim(Entity entity, ITalkItem config, Nullable plotAudio)
+	{
+	}
+
+	private void CallBackDuration(float duration, Entity entity, ITalkItem config)
+	{
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		IsAudioLoading = false;
+		WaitSecondsRemain = ((duration > 0f) ? TimeUtil.Instance.SetTimeSecond(duration) : 3.0);
+		string flowText = GetFlowText(config.TidTalk);
+		if (!StringUtils.IsEmpty(flowText))
+		{
+			double num = ((config.WaitTime.HasValue && config.WaitTime > 0f) ? ((double)(config.WaitTime.Value + 0.05f)) : (WaitSecondsRemain + 0.05000000074505806));
+			PawnHeadInfoComponent component = entity.GetComponent<PawnHeadInfoComponent>();
+			IsWaitForDialogueUi = true;
+			UniTaskExtensions.ContinueWith(component.SetDialogueText(flowText, (float)num), (Action)(() =>
+			{
+				IsWaitForDialogueUi = false;
+			}));
+		}
+	}
+
+	public virtual void ClearAudio()
+	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		IsAudioLoading = false;
+		AudioUniqueId++;
+		if (PlayEventHandle != 0)
+		{
+			AudioSystem.Instance.ExecuteAction(PlayEventHandle, (EAudioActionType)0, (Nullable)new ExecuteActionArgs
+			{
+				TransitionDuration = 1000
+			});
+			PlayEventHandle = 0;
+		}
 	}
 
 	protected void HandleFlowEnd()
 	{
 		IsExecuteFlowEnd = true;
 		IsWaitForDialogueUi = false;
+		if (IsInsertTalk)
+		{
+			IsInsertTalk = false;
+			WaitSecondsRemain = 0.0;
+			ResetFlowState();
+			return;
+		}
 		if (DynamicFlowData != null)
 		{
 			WaitSecondsRemain = ((float?)DynamicFlowData.WaitTime) ?? 10f;
@@ -357,6 +706,7 @@ public class CharacterFlowLogic
 	{
 		CurrentTalkItems = null;
 		CurrentTalkId = 0;
+		CurrentSpeakEntity = null;
 		CurrentFlowInfo = null;
 		DynamicFlowData = null;
 	}

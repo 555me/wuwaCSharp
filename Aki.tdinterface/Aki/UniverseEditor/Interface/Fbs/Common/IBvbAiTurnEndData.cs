@@ -21,11 +21,6 @@ public struct IBvbAiTurnEndData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbAiTurnEndData GetRootAsIBvbAiTurnEndData(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbAiTurnEndData(_bb, default);
@@ -47,53 +42,5 @@ public struct IBvbAiTurnEndData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbAiTurnEndData> CreateIBvbAiTurnEndData(FlatBufferBuilder builder, EBvbEventName Type = EBvbEventName.AIEvolution)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBvbAiTurnEndData(builder);
-	}
-
-	public static void StartIBvbAiTurnEndData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBvbEventName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBvbAiTurnEndData> EndIBvbAiTurnEndData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbAiTurnEndData>(builder.EndTable());
-	}
-
-	public IBvbAiTurnEndDataT UnPack()
-	{
-		IBvbAiTurnEndDataT bvbAiTurnEndDataT = new IBvbAiTurnEndDataT();
-		UnPackTo(bvbAiTurnEndDataT);
-		return bvbAiTurnEndDataT;
-	}
-
-	public void UnPackTo(IBvbAiTurnEndDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBvbAiTurnEndData> Pack(FlatBufferBuilder builder, IBvbAiTurnEndDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbAiTurnEndData(builder, _o.Type);
 	}
 }

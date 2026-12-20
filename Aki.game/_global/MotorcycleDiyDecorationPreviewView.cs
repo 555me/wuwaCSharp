@@ -24,6 +24,8 @@ public class MotorcycleDiyDecorationPreviewView(UiViewInfo viewInfo) : UiViewBas
 		public const int NotHideUIItem = 5;
 	}
 
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
+
 	private bool IsNotHidingUi = true;
 
 	private PopupCaptionItem? CaptionItem;
@@ -74,9 +76,19 @@ public class MotorcycleDiyDecorationPreviewView(UiViewInfo viewInfo) : UiViewBas
 		}
 	}
 
-	protected override void OnHandleLoadScene()
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
 	{
-		InitMotorModel();
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+			InitMotorModel();
+		}
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
 	}
 
 	protected override void OnBeforeShow()
@@ -87,21 +99,15 @@ public class MotorcycleDiyDecorationPreviewView(UiViewInfo viewInfo) : UiViewBas
 		{
 			MotorGeneralPreview value = PreviewConfig.Value;
 			InitCameraInputData(value.FreeCameraConfig);
-			MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+			MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
 			PushExCameraHandle();
 		}
 	}
 
-	protected override void OnHandleReleaseScene()
-	{
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
-	}
-
 	private void InitMotorModel()
 	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		MotorcycleUiModelUtil.Instance.CreateMotor();
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		if (PreviewConfig.HasValue)
 		{
 			MotorGeneralPreview value = PreviewConfig.Value;
@@ -112,7 +118,7 @@ public class MotorcycleDiyDecorationPreviewView(UiViewInfo viewInfo) : UiViewBas
 				FrameId = frame,
 				DecorationIds = decorationsArray
 			};
-			MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+			MotorcycleUiModelUtil.Instance.LoadMotorByParam(VehicleSkeletalHandle, param);
 		}
 	}
 

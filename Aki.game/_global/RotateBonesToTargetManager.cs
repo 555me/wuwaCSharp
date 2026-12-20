@@ -77,7 +77,9 @@ public class RotateBonesToTargetManager : IClear
 
 	public void StopBoneToTarget(long handle, float timeLength)
 	{
-		for (DoublyLinkedNode<RotateBonesParams> val = Params.GetHeadNode()?.Next; val != null; val = val.Next)
+		DoublyLinkedNode<RotateBonesParams> headNode = Params.GetHeadNode();
+		DoublyLinkedNode<RotateBonesParams> val = headNode?.Next;
+		while (val != null && val != headNode)
 		{
 			RotateBonesParams element = val.Element;
 			if (element != null && element.Handle == handle)
@@ -85,6 +87,7 @@ public class RotateBonesToTargetManager : IClear
 				val.Element.Set(timeLength, 0f, CurrentAlphaMap);
 				break;
 			}
+			val = val.Next;
 		}
 	}
 
@@ -98,7 +101,9 @@ public class RotateBonesToTargetManager : IClear
 
 	public void ClearPause(long handle, float endLerpTime)
 	{
-		for (DoublyLinkedNode<RotateBonesParams> val = PauseParams.GetHeadNode()?.Next; val != null; val = val.Next)
+		DoublyLinkedNode<RotateBonesParams> headNode = PauseParams.GetHeadNode();
+		DoublyLinkedNode<RotateBonesParams> val = headNode?.Next;
+		while (val != null && val != headNode)
 		{
 			RotateBonesParams element = val.Element;
 			if (element != null && element.Handle == handle)
@@ -106,6 +111,7 @@ public class RotateBonesToTargetManager : IClear
 				val.Element.Set(endLerpTime, 0f, PauseAlphaMap);
 				break;
 			}
+			val = val.Next;
 		}
 	}
 

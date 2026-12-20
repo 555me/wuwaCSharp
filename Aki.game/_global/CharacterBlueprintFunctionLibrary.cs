@@ -933,7 +933,7 @@ public class CharacterBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISta
 			buffer2[1] = ("timeDilation", timeDilation);
 			buffer2[2] = ("interval(ms)", interval);
 			buffer2[3] = ("timerHandle.Id", ResumeTimeHandle?.Id);
-			instance2.Info((ELogModule)276, (ELogAuthor)58, "EnableSelfCentered StopTimerSystem", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)279, (ELogAuthor)58, "EnableSelfCentered StopTimerSystem", (ReadOnlySpan<(string, object)>)buffer2);
 			if (selfCenteredMode == ESelfCenteredMode.Skill)
 			{
 				CharacterController.Instance.ExitSkillSelfCenteredMode();
@@ -954,14 +954,14 @@ public class CharacterBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISta
 		buffer[1] = ("selfCenteredMode", selfCenteredMode);
 		buffer[2] = ("interval(ms)", interval);
 		buffer[3] = ("timerHandle.Id", ResumeTimeHandle?.Id);
-		instance.Info((ELogModule)276, (ELogAuthor)58, "EnableSelfCentered EnableTimerSystem", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)279, (ELogAuthor)58, "EnableSelfCentered EnableTimerSystem", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static void DisableSelfCentered(ESelfCenteredMode selfCenteredMode)
 	{
 		CharacterController.Instance.ExitSelfCenteredMode(selfCenteredMode);
-		Log.Instance.Info((ELogModule)276, (ELogAuthor)58, "DisableSelfCentered", new ReadOnlySpan<(string, object)>(("selfCenteredMode", (object)selfCenteredMode)));
+		Log.Instance.Info((ELogModule)279, (ELogAuthor)58, "DisableSelfCentered", new ReadOnlySpan<(string, object)>(("selfCenteredMode", (object)selfCenteredMode)));
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -1249,23 +1249,19 @@ public class CharacterBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISta
 
 	protected unsafe static void __CPPCALL_GetAttackerCombatEntities_Implementation(__GetAttackerCombatEntities_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> attackerCombatEntities = GetAttackerCombatEntities();
 		if (attackerCombatEntities != null)
 		{
-			((UnrealProxyObject)attackerCombatEntities).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)attackerCombatEntities).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
 	protected unsafe static void __CPPCALL_GetTargetCombatEntities_Implementation(__GetTargetCombatEntities_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> targetCombatEntities = GetTargetCombatEntities();
 		if (targetCombatEntities != null)
 		{
-			((UnrealProxyObject)targetCombatEntities).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)targetCombatEntities).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -1291,12 +1287,10 @@ public class CharacterBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISta
 
 	protected unsafe static void __CPPCALL_GetSubItemsListView_Implementation(__GetSubItemsListView_FunctionParams* __Params)
 	{
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		TArray<string> subItemsListView = GetSubItemsListView(__Params->startIndex, __Params->length);
 		if (subItemsListView != null)
 		{
-			((UnrealProxyObject)subItemsListView).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)subItemsListView).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 

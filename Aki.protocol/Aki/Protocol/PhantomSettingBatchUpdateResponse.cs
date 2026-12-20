@@ -13,13 +13,13 @@ public sealed class PhantomSettingBatchUpdateResponse : IMessage<PhantomSettingB
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int SettingsFieldNumber = 9;
+	public const int SettingsFieldNumber = 13;
 
-	private static readonly FieldCodec<PhantomSettingInfo> _repeated_settings_codec = FieldCodec.ForMessage<PhantomSettingInfo>(74u, PhantomSettingInfo.Parser);
+	private static readonly FieldCodec<PhantomSettingInfo> _repeated_settings_codec = FieldCodec.ForMessage<PhantomSettingInfo>(106u, PhantomSettingInfo.Parser);
 
 	private readonly RepeatedField<PhantomSettingInfo> settings_ = new RepeatedField<PhantomSettingInfo>();
 
@@ -144,7 +144,7 @@ public sealed class PhantomSettingBatchUpdateResponse : IMessage<PhantomSettingB
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		settings_.WriteTo(ref output, _repeated_settings_codec);
@@ -205,10 +205,10 @@ public sealed class PhantomSettingBatchUpdateResponse : IMessage<PhantomSettingB
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 74u:
+			case 106u:
 				settings_.AddEntriesFrom(ref input, _repeated_settings_codec);
 				break;
 			}

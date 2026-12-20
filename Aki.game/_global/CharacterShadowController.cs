@@ -68,7 +68,7 @@ public class CharacterShadowController : ControllerBase
 					KuroCharacterShadowLibrary.Set(ref val2);
 					CombatMessagePrefixInfoRequest val3 = CombatMessagePrefixInfoRequest.Create();
 					val3.Id = ((object)val2/*cast due to constrained. prefix*/).ToString();
-					val = Net.Instance.CallAsync((ERequestMessageId)28795, (IMessage)(object)val3, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)20053, (IMessage)(object)val3, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);

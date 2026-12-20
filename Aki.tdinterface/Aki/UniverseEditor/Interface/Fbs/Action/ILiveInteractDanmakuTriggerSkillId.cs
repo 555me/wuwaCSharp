@@ -34,11 +34,6 @@ public struct ILiveInteractDanmakuTriggerSkillId : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveInteractDanmakuTriggerSkillId GetRootAsILiveInteractDanmakuTriggerSkillId(ByteBuffer _bb)
 	{
 		return GetRootAsILiveInteractDanmakuTriggerSkillId(_bb, default);
@@ -60,60 +55,5 @@ public struct ILiveInteractDanmakuTriggerSkillId : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveInteractDanmakuTriggerSkillId> CreateILiveInteractDanmakuTriggerSkillId(FlatBufferBuilder builder, ELiveInteractDanmakuTriggerType Type = ELiveInteractDanmakuTriggerType.SkillGenre, int SkillId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSkillId(builder, SkillId);
-		AddType(builder, Type);
-		return EndILiveInteractDanmakuTriggerSkillId(builder);
-	}
-
-	public static void StartILiveInteractDanmakuTriggerSkillId(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiveInteractDanmakuTriggerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSkillId(FlatBufferBuilder builder, int skillId)
-	{
-		builder.AddInt(1, skillId, 0);
-	}
-
-	public static Offset<ILiveInteractDanmakuTriggerSkillId> EndILiveInteractDanmakuTriggerSkillId(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveInteractDanmakuTriggerSkillId>(builder.EndTable());
-	}
-
-	public ILiveInteractDanmakuTriggerSkillIdT UnPack()
-	{
-		ILiveInteractDanmakuTriggerSkillIdT liveInteractDanmakuTriggerSkillIdT = new ILiveInteractDanmakuTriggerSkillIdT();
-		UnPackTo(liveInteractDanmakuTriggerSkillIdT);
-		return liveInteractDanmakuTriggerSkillIdT;
-	}
-
-	public void UnPackTo(ILiveInteractDanmakuTriggerSkillIdT _o)
-	{
-		_o.Type = Type;
-		_o.SkillId = SkillId;
-	}
-
-	public static Offset<ILiveInteractDanmakuTriggerSkillId> Pack(FlatBufferBuilder builder, ILiveInteractDanmakuTriggerSkillIdT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveInteractDanmakuTriggerSkillId(builder, _o.Type, _o.SkillId);
 	}
 }

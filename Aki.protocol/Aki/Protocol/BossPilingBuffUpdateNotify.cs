@@ -13,9 +13,9 @@ public sealed class BossPilingBuffUpdateNotify : IMessage<BossPilingBuffUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BossPilingBuffsFieldNumber = 13;
+	public const int BossPilingBuffsFieldNumber = 11;
 
-	private static readonly Codec<int, int> _map_bossPilingBuffs_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
+	private static readonly Codec<int, int> _map_bossPilingBuffs_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 90u);
 
 	private readonly MapField<int, int> bossPilingBuffs_ = new MapField<int, int>();
 
@@ -160,7 +160,7 @@ public sealed class BossPilingBuffUpdateNotify : IMessage<BossPilingBuffUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

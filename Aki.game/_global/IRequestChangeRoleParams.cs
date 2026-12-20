@@ -9,4 +9,8 @@ public interface IRequestChangeRoleParams
 	bool? GoBattleInvincible { get; set; }
 
 	bool? CanUseGoBattleSkill { get; set; }
+
+	bool? AiPossessWhenGoDown { get; set; }
+
+	EMechaDriverUpdatePoly? MechaDriverPoly { get; set; }
 }

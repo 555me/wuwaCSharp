@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Aki.TDConfigMgr.Action;
 using CSharpScript.Game.Effect;
 using CSharpScript.Game.Render.Effect.ScreenEffectSystem;
@@ -35,20 +34,8 @@ public class GuaranteeActionStopEffect : GuaranteeActionBase, IGuaranteeActionCo
 		}
 	}
 
-	protected override void OnClear(ActionParams? @params, GeneralContext? instigatorContext = null)
+	protected override void OnUnregister(ActionParams? @params, GeneralContext? instigatorContext = null)
 	{
-		if (instigatorContext != null && instigatorContext.Type == EGeneralContextType.GeneralLogicTree)
-		{
-			long treeIncId = (instigatorContext as GeneralLogicTreeContext).TreeIncId;
-			if (!GeneralLogicTreeModel.Instance.GuaranteeActionsWhenLogicTreeRemove.ContainsKey(treeIncId))
-			{
-				GeneralLogicTreeModel.Instance.GuaranteeActionsWhenLogicTreeRemove[treeIncId] = new List<GuaranteeActionInfo>();
-			}
-			GeneralLogicTreeModel.Instance.GuaranteeActionsWhenLogicTreeRemove[treeIncId].Add(new GuaranteeActionInfo
-			{
-				Name = EGuaranteeAction.StopEffect,
-				Params = @params
-			});
-		}
+		GeneralLogicTreeModel.Instance.AddGuaranteeActionsWhenLogicTreeRemove(EGuaranteeAction.StopEffect, @params, instigatorContext);
 	}
 }

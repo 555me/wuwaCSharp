@@ -63,6 +63,12 @@ public class FunctionModel : ModelBase
 		return !FeatureRestrictionTemplate.TemplateForPioneerClient.Check();
 	}
 
+	public bool CheckExCondition(EFunctionType functionType)
+	{
+		ExCheckConditionMap.TryGetValue(functionType, out Func<bool> value);
+		return value?.Invoke() ?? true;
+	}
+
 	public void SetFunctionOpenInfo(FuncOpenNotify? funcOpenNotify)
 	{
 		if (funcOpenNotify == null)
@@ -91,14 +97,14 @@ public class FunctionModel : ModelBase
 		{
 			if (!FunctionMap.TryGetValue(item.Id, out FunctionInstance value))
 			{
-				Log.Instance.Error((ELogModule)48, (ELogAuthor)10, "当前刷新的功能id不在功能列表中", new ReadOnlySpan<(string, object)>(("功能Id", (object)item.Id)));
+				Log.Instance.Error((ELogModule)50, (ELogAuthor)10, "当前刷新的功能id不在功能列表中", new ReadOnlySpan<(string, object)>(("功能Id", (object)item.Id)));
 				continue;
 			}
 			value.SetFlag(item.Flag);
 			bool isOpen = value.GetIsOpen();
 			if (isOpen)
 			{
-				Log.Instance.Info((ELogModule)48, (ELogAuthor)10, "功能数据更新", new ReadOnlySpan<(string, object)>(("Id", (object)item.Id)));
+				Log.Instance.Info((ELogModule)50, (ELogAuthor)10, "功能数据更新", new ReadOnlySpan<(string, object)>(("Id", (object)item.Id)));
 			}
 			EventSystem.Instance.Emit(EEventName.OnFunctionOpenUpdate, (EFunctionType)item.Id, isOpen);
 			Nullable config = ConfigFunctionConditionByFunctionId.GetConfig(item.Id, true);
@@ -112,7 +118,7 @@ public class FunctionModel : ModelBase
 			}
 			if (SundryModel.Instance.IsBlockTips)
 			{
-				Log.Instance.Info((ELogModule)48, (ELogAuthor)10, "[UpdateFunctionOpenInfo]用了GM屏蔽功能开启界面显示", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)50, (ELogAuthor)10, "[UpdateFunctionOpenInfo]用了GM屏蔽功能开启界面显示", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		EventSystem.Instance.Emit(EEventName.OnFunctionOpenUpdateNotify);
@@ -122,7 +128,7 @@ public class FunctionModel : ModelBase
 	{
 		if (!FunctionMap.TryGetValue(functionId, out FunctionInstance value))
 		{
-			Log.Instance.Error((ELogModule)48, (ELogAuthor)10, "[BehaviorTree]当前的功能id不在功能列表中", new ReadOnlySpan<(string, object)>(("功能Id", (object)functionId)));
+			Log.Instance.Error((ELogModule)50, (ELogAuthor)10, "[BehaviorTree]当前的功能id不在功能列表中", new ReadOnlySpan<(string, object)>(("功能Id", (object)functionId)));
 			return;
 		}
 		value.SetIsLockByBehaviorTree(isLockByBehaviorTree);
@@ -130,7 +136,7 @@ public class FunctionModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("功能ID", functionId);
 		buffer[1] = ("是否禁用", isLockByBehaviorTree);
-		instance.Info((ELogModule)48, (ELogAuthor)10, "[UpdateFunctionOpenLockByBehaviorTree]行为树执行了系统功能的启用/禁用", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)50, (ELogAuthor)10, "[UpdateFunctionOpenLockByBehaviorTree]行为树执行了系统功能的启用/禁用", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void RefreshInfoManualState(int[] functionIdList)
@@ -140,7 +146,7 @@ public class FunctionModel : ModelBase
 		{
 			if (!FunctionMap.TryGetValue(num, out FunctionInstance value))
 			{
-				Log.Instance.Error((ELogModule)48, (ELogAuthor)10, "当前刷新的功能id不在功能列表中", new ReadOnlySpan<(string, object)>(("功能Id", (object)num)));
+				Log.Instance.Error((ELogModule)50, (ELogAuthor)10, "当前刷新的功能id不在功能列表中", new ReadOnlySpan<(string, object)>(("功能Id", (object)num)));
 				continue;
 			}
 			Nullable config = ConfigFunctionConditionByFunctionId.GetConfig(num, true);
@@ -148,10 +154,10 @@ public class FunctionModel : ModelBase
 			{
 				NewOpenFunctionList.Add(config.Value);
 			}
-			Log.Instance.Info((ELogModule)48, (ELogAuthor)10, "手动开启功能开启界面成功", new ReadOnlySpan<(string, object)>(("FunctionId", (object)num)));
+			Log.Instance.Info((ELogModule)50, (ELogAuthor)10, "手动开启功能开启界面成功", new ReadOnlySpan<(string, object)>(("FunctionId", (object)num)));
 			if (SundryModel.Instance.IsBlockTips)
 			{
-				Log.Instance.Info((ELogModule)48, (ELogAuthor)10, "[RefreshInfoManualState]用了GM屏蔽功能开启界面显示", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)50, (ELogAuthor)10, "[RefreshInfoManualState]用了GM屏蔽功能开启界面显示", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -343,7 +349,7 @@ public class FunctionModel : ModelBase
 			foreach (FunctionMenu item in list2)
 			{
 				FunctionMenu current = item;
-				if (FunctionMap.TryGetValue(current.FunctionId, out FunctionInstance value))
+				if (current.FunctionId != 10086 && FunctionMap.TryGetValue(current.FunctionId, out FunctionInstance value))
 				{
 					ExCheckConditionMap.TryGetValue((EFunctionType)current.FunctionId, out Func<bool> value2);
 					bool flag = value2?.Invoke() ?? true;
@@ -389,6 +395,10 @@ public class FunctionModel : ModelBase
 			10130 => ERedDotName.FunctionPhoneMsg, 
 			10133 => ERedDotName.FunctionWeatherCentral, 
 			10098 => ERedDotName.FunctionMotorDevelop, 
+			10171 => ERedDotName.FunctionMechaDevelop, 
+			10172 => ERedDotName.FunctionVehicle, 
+			10161 => ERedDotName.FunctionChronicle, 
+			10175 => ERedDotName.FunctionMainLineProgress, 
 			10131 => ERedDotName.Infrastructure, 
 			10150 => ERedDotName.VillageInfr, 
 			10140 => ERedDotName.FeedbackReward, 

@@ -11,15 +11,15 @@ public sealed class PayShopDirectBuyResponse : IMessage<PayShopDirectBuyResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReceiptIdFieldNumber = 8;
+	public const int ReceiptIdFieldNumber = 5;
 
 	private string receiptId_ = "";
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int CallbackUrlFieldNumber = 9;
+	public const int CallbackUrlFieldNumber = 11;
 
 	private string callbackUrl_ = "";
 
@@ -180,17 +180,17 @@ public sealed class PayShopDirectBuyResponse : IMessage<PayShopDirectBuyResponse
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (ReceiptId.Length != 0)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)42);
 			output.WriteString(ReceiptId);
 		}
 		if (CallbackUrl.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)90);
 			output.WriteString(CallbackUrl);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class PayShopDirectBuyResponse : IMessage<PayShopDirectBuyResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 66u:
+			case 42u:
 				ReceiptId = input.ReadString();
 				break;
-			case 74u:
+			case 90u:
 				CallbackUrl = input.ReadString();
 				break;
 			}

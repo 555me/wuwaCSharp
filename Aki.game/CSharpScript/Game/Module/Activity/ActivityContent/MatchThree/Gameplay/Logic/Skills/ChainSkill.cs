@@ -30,7 +30,7 @@ public sealed class ChainSkill(MatchThreeSkill cfg) : ISkill
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", Id);
 			buffer[1] = ("ParamCount", Params.Length);
-			instance.Error((ELogModule)346, (ELogAuthor)88, "[ChainSkill] 技能参数缺失（需 [个数]）", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)349, (ELogAuthor)88, "[ChainSkill] 技能参数缺失（需 [个数]）", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

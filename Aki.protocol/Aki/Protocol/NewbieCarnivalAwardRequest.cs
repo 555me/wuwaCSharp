@@ -11,11 +11,11 @@ public sealed class NewbieCarnivalAwardRequest : IMessage<NewbieCarnivalAwardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 14;
 
 	private int activityId_;
 
-	public const int ConfigFieldNumber = 4;
+	public const int ConfigFieldNumber = 2;
 
 	private int config_;
 
@@ -151,15 +151,15 @@ public sealed class NewbieCarnivalAwardRequest : IMessage<NewbieCarnivalAwardReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ActivityId);
-		}
 		if (Config != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Config);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class NewbieCarnivalAwardRequest : IMessage<NewbieCarnivalAwardReq
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 32u:
 				Config = input.ReadInt32();
+				break;
+			case 112u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

@@ -8,33 +8,33 @@ public static class IExploreSkillInteractTypeExtensions
 {
 	public static IReadOnlyList<ActionInfo> GetActions(this IExploreSkillInteractType p)
 	{
-		if (!(p is IExploreSkillPullGiant { Actions: var actions }))
+		if (!(p is IExploreSkillCustom { Actions: var actions }))
 		{
-			if (!(p is IExploreSkillQuantumDiffusion exploreSkillQuantumDiffusion))
+			if (!(p is IExploreSkillEavesdrop { Actions: var actions2 }))
 			{
-				if (!(p is IExploreSkillCustom { Actions: var actions2 }))
+				if (!(p is IExploreSkillGraffitiPuzzle { Actions: var actions3 }))
 				{
-					if (!(p is IFoxJumpInteractPoint { Actions: var actions3 }))
+					if (!(p is IExploreSkillPullGiant { Actions: var actions4 }))
 					{
-						if (!(p is IMonsterSummonInteractPoint monsterSummonInteractPoint))
+						if (!(p is IExploreSkillQuantumDiffusion exploreSkillQuantumDiffusion))
 						{
-							if (!(p is IExploreSkillEavesdrop { Actions: var actions4 }))
+							if (!(p is IFoxJumpInteractPoint { Actions: var actions5 }))
 							{
-								if (!(p is IExploreSkillGraffitiPuzzle { Actions: var actions5 }))
+								if (p is IMonsterSummonInteractPoint monsterSummonInteractPoint)
 								{
-									throw new NotImplementedException("获取类型:" + p.GetType().Name + "的Actions的字段失败");
+									return monsterSummonInteractPoint.Actions;
 								}
-								return actions5;
+								throw new NotImplementedException("获取类型:" + p.GetType().Name + "的Actions的字段失败");
 							}
-							return actions4;
+							return actions5;
 						}
-						return monsterSummonInteractPoint.Actions;
+						return exploreSkillQuantumDiffusion.Actions;
 					}
-					return actions3;
+					return actions4;
 				}
-				return actions2;
+				return actions3;
 			}
-			return exploreSkillQuantumDiffusion.Actions;
+			return actions2;
 		}
 		return actions;
 	}

@@ -11,19 +11,19 @@ public sealed class RoleFavorUnLockResponse : IMessage<RoleFavorUnLockResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 7;
+	public const int ErrCodeFieldNumber = 3;
 
 	private ErrorCode errCode_;
 
-	public const int ItemTypeFieldNumber = 3;
+	public const int ItemTypeFieldNumber = 15;
 
 	private FavorItemType itemType_;
 
-	public const int RoleIdFieldNumber = 1;
+	public const int RoleIdFieldNumber = 5;
 
 	private int roleId_;
 
-	public const int UnLockIdFieldNumber = 6;
+	public const int UnLockIdFieldNumber = 14;
 
 	private int unLockId_;
 
@@ -205,25 +205,25 @@ public sealed class RoleFavorUnLockResponse : IMessage<RoleFavorUnLockResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(RoleId);
-		}
-		if (ItemType != FavorItemType.Word)
+		if (ErrCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ItemType);
+			output.WriteEnum((int)ErrCode);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(RoleId);
 		}
 		if (UnLockId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(UnLockId);
 		}
-		if (ErrCode != ErrorCode.Success)
+		if (ItemType != FavorItemType.Word)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteEnum((int)ErrCode);
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ItemType);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RoleFavorUnLockResponse : IMessage<RoleFavorUnLockResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
+				ErrCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 40u:
 				RoleId = input.ReadInt32();
 				break;
-			case 24u:
-				ItemType = (FavorItemType)input.ReadEnum();
-				break;
-			case 48u:
+			case 112u:
 				UnLockId = input.ReadInt32();
 				break;
-			case 56u:
-				ErrCode = (ErrorCode)input.ReadEnum();
+			case 120u:
+				ItemType = (FavorItemType)input.ReadEnum();
 				break;
 			}
 		}

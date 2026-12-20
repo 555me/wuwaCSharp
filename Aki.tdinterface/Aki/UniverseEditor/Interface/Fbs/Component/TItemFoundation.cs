@@ -6,5 +6,6 @@ public enum TItemFoundation : byte
 	IBuildingBlockFoundation,
 	ICategoryMatchingFoundation,
 	IPulseDeviceFoundation,
-	IRangeAdsorptionFoundation
+	IRangeAdsorptionFoundation,
+	IThrowAreaFoundation
 }

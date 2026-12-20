@@ -119,14 +119,29 @@ public class CalabashUpgradeSuccessView(UiViewInfo viewInfo) : UiViewBase(viewIn
 
 	private void RefreshExp()
 	{
+		if (IsDestroyOrDestroying)
+		{
+			return;
+		}
 		float num = (IsOverLoop ? (ShowingExp - PreMaxExp) : ShowingExp);
 		float num2 = (IsOverLoop ? CurMaxExp : PreMaxExp);
-		GetText(1).SetText($"{Math.Round(num)}/{num2}", true);
-		GetSprite(2).SetFillAmount(num / num2);
+		UUIText? text = GetText(1);
+		if (text != null)
+		{
+			text.SetText($"{Math.Round(num)}/{num2}", true);
+		}
+		if (num2 > 0f)
+		{
+			UUISprite? sprite = GetSprite(2);
+			if (sprite != null)
+			{
+				sprite.SetFillAmount(num / num2);
+			}
+		}
 		if (AnimTimer != null && num > num2 && !IsOverLevel)
 		{
 			IsOverLevel = true;
-			UiViewSequence.PlaySequence("Stuck");
+			UiViewSequence?.PlaySequence("Stuck");
 		}
 	}
 
@@ -137,6 +152,11 @@ public class CalabashUpgradeSuccessView(UiViewInfo viewInfo) : UiViewBase(viewIn
 			TimerSystem.GameplayTimeInstance.Remove(AnimTimer);
 			AnimTimer = null;
 		}
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		RemoveTimer();
 	}
 
 	protected override void OnAfterPlayStartSequence()
@@ -159,15 +179,29 @@ public class CalabashUpgradeSuccessView(UiViewInfo viewInfo) : UiViewBase(viewIn
 
 	private void BarExpAnime(float delta)
 	{
+		if (IsDestroyOrDestroying)
+		{
+			RemoveTimer();
+			return;
+		}
 		ShowingExp += AddExp * delta;
 		if (ShowingExp >= TargetExp)
 		{
 			ShowingExp = TargetExp;
 			RemoveTimer();
+			RefreshExp();
 			if (IsLevelUp)
 			{
-				GetItem(6).SetUIActive(true);
-				GetItem(5).SetUIActive(false);
+				UUIItem? item = GetItem(6);
+				if (item != null)
+				{
+					item.SetUIActive(true);
+				}
+				UUIItem? item2 = GetItem(5);
+				if (item2 != null)
+				{
+					item2.SetUIActive(false);
+				}
 				UiViewSequence?.PlaySequence("LevelUp");
 			}
 			else
@@ -175,6 +209,9 @@ public class CalabashUpgradeSuccessView(UiViewInfo viewInfo) : UiViewBase(viewIn
 				CloseMe();
 			}
 		}
-		RefreshExp();
+		else
+		{
+			RefreshExp();
+		}
 	}
 }

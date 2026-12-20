@@ -8,6 +8,8 @@ public class ComboTimeline
 {
 	private readonly Dictionary<int, List<IShowTimelineBase>> FrameMap = new Dictionary<int, List<IShowTimelineBase>>();
 
+	private readonly Dictionary<IShowTimelineAction, ComboTimelineSwitchCapture> SwitchCaptures = new Dictionary<IShowTimelineAction, ComboTimelineSwitchCapture>();
+
 	private int MaxFrameValue;
 
 	private readonly string IdValue;
@@ -37,6 +39,11 @@ public class ComboTimeline
 		}
 	}
 
+	public void AssociateSwitchCheckpoint(IShowTimelineAction entry, IShowTimelineCheckpoint checkpoint, ComboTimelineCapturedInput? input)
+	{
+		SwitchCaptures.Add(entry, new ComboTimelineSwitchCapture(checkpoint, input));
+	}
+
 	public IReadOnlyList<IShowTimelineBase> GetEntriesAt(int frame)
 	{
 		if (!FrameMap.TryGetValue(frame, out List<IShowTimelineBase> value))
@@ -46,44 +53,31 @@ public class ComboTimeline
 		return value;
 	}
 
+	public List<int> GetSortedFrameNumbers()
+	{
+		List<int> list = new List<int>(FrameMap.Keys);
+		list.Sort();
+		return list;
+	}
+
 	public void Clear()
 	{
 		FrameMap.Clear();
+		SwitchCaptures.Clear();
 		MaxFrameValue = 0;
 	}
 
 	public IShowTimelineConfig ToConfig()
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Expected Obj, but got Unknown
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Expected Obj, but got Unknown
-		//IL_0092: Expected Obj, but got Unknown
-		List<IShowTimelineFrame> list = new List<IShowTimelineFrame>();
-		List<int> list2 = new List<int>(FrameMap.Keys);
-		list2.Sort();
-		foreach (int item in list2)
+		ComboTimeline comboTimeline = ComboTimelineActionScheduler.Schedule(this);
+		List<ComboTimelineRelativeFrame> list = new List<ComboTimelineRelativeFrame>();
+		int num = 0;
+		foreach (int sortedFrameNumber in comboTimeline.GetSortedFrameNumbers())
 		{
-			list.Add(new IShowTimelineFrame
-			{
-				Frame = item,
-				Entries = new List<IShowTimelineBase>(FrameMap[item])
-			});
+			list.Add(new ComboTimelineRelativeFrame(sortedFrameNumber - num, new List<IShowTimelineBase>(comboTimeline.GetEntriesAt(sortedFrameNumber))));
+			num = sortedFrameNumber;
 		}
-		return new IShowTimelineConfig
-		{
-			Id = IdValue,
-			Track = new IShowTimelineTrack
-			{
-				Frames = list
-			}
-		};
+		return ComboTimelineExportProcessor.BuildConfig(IdValue, list, SwitchCaptures);
 	}
 
 	public static ComboTimeline FromConfig(IShowTimelineConfig config)

@@ -11,11 +11,11 @@ public sealed class DiscardWeaponPush : IMessage<DiscardWeaponPush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int MovementInformationFieldNumber = 7;
+	public const int MovementInformationFieldNumber = 12;
 
 	private MovementInformation movementInformation_;
 
@@ -153,12 +153,12 @@ public sealed class DiscardWeaponPush : IMessage<DiscardWeaponPush>, IMessage, I
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
 		}
 		if (movementInformation_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)MovementInformation);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class DiscardWeaponPush : IMessage<DiscardWeaponPush>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 56u:
 				EntityId = input.ReadInt64();
 				break;
-			case 58u:
+			case 98u:
 				if (movementInformation_ == null)
 				{
 					MovementInformation = new MovementInformation();

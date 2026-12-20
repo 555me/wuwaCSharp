@@ -44,7 +44,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 		RacingBetsActivityData racingBetsData = data.RacingBetsData;
 		if (racingBetsData == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "RacingBetsSeasonData初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "RacingBetsSeasonData初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (IsInit)
@@ -121,7 +121,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 	{
 		if (matchInfos == null || matchInfos.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "RacingBetsSeasonData初始化 无效matchInfos", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "RacingBetsSeasonData初始化 无效matchInfos", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GroupMatchMap.Clear();
@@ -135,7 +135,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 			GroupMatchMap.Add(racingBetsGroupMatchData.Id, racingBetsGroupMatchData);
 			if (legMatchList == null || legMatchList.Count <= 0)
 			{
-				Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "RacingBetsSeasonData初始化 无效legMatchList", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "RacingBetsSeasonData初始化 无效legMatchList", default(ReadOnlySpan<(string, object)>));
 				continue;
 			}
 			foreach (RacingBetsLegMatchData item in legMatchList)
@@ -169,7 +169,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 	{
 		if (matchInfos == null || matchInfos.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "RacingBetsSeasonData刷新 无效matchInfos", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "RacingBetsSeasonData刷新 无效matchInfos", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (RacingBetsGroupMatchesInfo matchInfo in matchInfos)
@@ -191,7 +191,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("AccumulateBetsCashCount", AccumulateBetsCashCount);
 		buffer[1] = ("HitNum", HitNum);
-		instance.Info((ELogModule)239, (ELogAuthor)59, "RacingBetsSeasonData刷新玩家数据", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)242, (ELogAuthor)59, "RacingBetsSeasonData刷新玩家数据", (ReadOnlySpan<(string, object)>)buffer);
 		RefreshBetsInfo(new List<RacingBetsGearInfo>((IEnumerable<RacingBetsGearInfo>)playerInfo.GearInfo));
 	}
 
@@ -267,7 +267,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 	{
 		if (!GroupMatchMap.TryGetValue(matchId, out RacingBetsGroupMatchData value))
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsSeasonData 无效matchId", new ReadOnlySpan<(string, object)>(("matchId", (object)matchId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsSeasonData 无效matchId", new ReadOnlySpan<(string, object)>(("matchId", (object)matchId)));
 		}
 		return value;
 	}
@@ -276,7 +276,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 	{
 		if (!LegMatchMap.TryGetValue(legMatchId, out RacingBetsLegMatchData value))
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsSeasonData 无效legMatchId", new ReadOnlySpan<(string, object)>(("legMatchId", (object)legMatchId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsSeasonData 无效legMatchId", new ReadOnlySpan<(string, object)>(("legMatchId", (object)legMatchId)));
 		}
 		return value;
 	}
@@ -411,7 +411,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 	{
 		if (!RewardDataMap.TryGetValue(rewardId, out RacingBetsRewardData value))
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)59, "RacingBetsSeasonData 无效rewardId", new ReadOnlySpan<(string, object)>(("rewardId", (object)rewardId)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)59, "RacingBetsSeasonData 无效rewardId", new ReadOnlySpan<(string, object)>(("rewardId", (object)rewardId)));
 		}
 		return value;
 	}
@@ -545,7 +545,7 @@ public class RacingBetsSeasonData : ActivityBaseData
 			}
 			return "Dango_ActivityPage_StatusTime_FinalRaceEnd";
 		default:
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "当前比赛处于notOpen|end状态", new ReadOnlySpan<(string, object)>(("state", (object)state)));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "当前比赛处于notOpen|end状态", new ReadOnlySpan<(string, object)>(("state", (object)state)));
 			return "";
 		}
 	}

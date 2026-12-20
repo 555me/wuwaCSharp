@@ -38,7 +38,7 @@ public class AdditionBulletSize(int activeHandleId, int index, RequireAndLimits 
 				buffer[1] = ("参数", text);
 				buffer[2] = ("参数索引", i);
 				buffer[3] = ("参数数量", num);
-				instance.Error((ELogModule)110, (ELogAuthor)21, "参数数量不足, 需要4个", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)113, (ELogAuthor)21, "参数数量不足, 需要4个", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -68,7 +68,7 @@ public class AdditionBulletSize(int activeHandleId, int index, RequireAndLimits 
 			buffer[1] = ("参数索引", value);
 			buffer[2] = ("参数数量", ScaleArray.Count);
 			buffer[3] = ("子弹ID", bulletRowName);
-			instance.Error((ELogModule)110, (ELogAuthor)21, "获取到的索引超过了参数数量", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)113, (ELogAuthor)21, "获取到的索引超过了参数数量", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		int stackCount = Buff.StackCount;

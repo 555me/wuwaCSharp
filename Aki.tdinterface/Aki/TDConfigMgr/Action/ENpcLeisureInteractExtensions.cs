@@ -12,6 +12,7 @@ public static class ENpcLeisureInteractExtensions
 			ENpcLeisureInteract.Swing => "Swing", 
 			ENpcLeisureInteract.SwingGetUp => "SwingGetUp", 
 			ENpcLeisureInteract.ExitCurrentInteract => "ExitCurrentInteract", 
+			ENpcLeisureInteract.BezierMove => "BezierMove", 
 			_ => value.ToString(), 
 		};
 	}
@@ -46,6 +47,9 @@ public static class ENpcLeisureInteractExtensions
 		case "ExitCurrentInteract":
 			value = ENpcLeisureInteract.ExitCurrentInteract;
 			return true;
+		case "BezierMove":
+			value = ENpcLeisureInteract.BezierMove;
+			return true;
 		default:
 			value = ENpcLeisureInteract.SitDown;
 			return false;
@@ -54,22 +58,23 @@ public static class ENpcLeisureInteractExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[4] { "SitDown", "Swing", "SwingGetUp", "ExitCurrentInteract" };
+		return new string[5] { "SitDown", "Swing", "SwingGetUp", "ExitCurrentInteract", "BezierMove" };
 	}
 
 	public static ENpcLeisureInteract[] GetValues()
 	{
-		return new ENpcLeisureInteract[4]
+		return new ENpcLeisureInteract[5]
 		{
 			ENpcLeisureInteract.SitDown,
 			ENpcLeisureInteract.Swing,
 			ENpcLeisureInteract.SwingGetUp,
-			ENpcLeisureInteract.ExitCurrentInteract
+			ENpcLeisureInteract.ExitCurrentInteract,
+			ENpcLeisureInteract.BezierMove
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[4] { "SitDown", "Swing", "SwingGetUp", "ExitCurrentInteract" };
+		return new string[5] { "SitDown", "Swing", "SwingGetUp", "ExitCurrentInteract", "BezierMove" };
 	}
 }

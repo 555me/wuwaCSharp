@@ -11,7 +11,7 @@ public sealed class CorniceChallengeTransRequest : IMessage<CorniceChallengeTran
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelPlayIdFieldNumber = 13;
+	public const int LevelPlayIdFieldNumber = 2;
 
 	private int levelPlayId_;
 
@@ -126,7 +126,7 @@ public sealed class CorniceChallengeTransRequest : IMessage<CorniceChallengeTran
 	{
 		if (LevelPlayId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(LevelPlayId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CorniceChallengeTransRequest : IMessage<CorniceChallengeTran
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

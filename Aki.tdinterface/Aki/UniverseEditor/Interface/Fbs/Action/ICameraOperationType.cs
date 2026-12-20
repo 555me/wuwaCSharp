@@ -21,11 +21,6 @@ public struct ICameraOperationType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICameraOperationType GetRootAsICameraOperationType(ByteBuffer _bb)
 	{
 		return GetRootAsICameraOperationType(_bb, default);
@@ -47,53 +42,5 @@ public struct ICameraOperationType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICameraOperationType> CreateICameraOperationType(FlatBufferBuilder builder, ECameraOperationType Type = ECameraOperationType.Enable)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICameraOperationType(builder);
-	}
-
-	public static void StartICameraOperationType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECameraOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICameraOperationType> EndICameraOperationType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICameraOperationType>(builder.EndTable());
-	}
-
-	public ICameraOperationTypeT UnPack()
-	{
-		ICameraOperationTypeT cameraOperationTypeT = new ICameraOperationTypeT();
-		UnPackTo(cameraOperationTypeT);
-		return cameraOperationTypeT;
-	}
-
-	public void UnPackTo(ICameraOperationTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICameraOperationType> Pack(FlatBufferBuilder builder, ICameraOperationTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICameraOperationType(builder, _o.Type);
 	}
 }

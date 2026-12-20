@@ -116,7 +116,7 @@ public class AssistedWalkLeaderLogic : AttachMoveLogic
 		RestoreLeaderCapsule();
 		Log instance = Log.Instance;
 		(string, object) reference = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-		instance.Info((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] StopMove", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] StopMove", new ReadOnlySpan<(string, object)>(in reference));
 		base.StopMove();
 		ClearLeaderComponents();
 		exitCallback?.Invoke();
@@ -135,7 +135,7 @@ public class AssistedWalkLeaderLogic : AttachMoveLogic
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] Start 组件无效", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] Start 组件无效", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		PrepareAttachMove(entity, data, endCallback);
@@ -155,7 +155,7 @@ public class AssistedWalkLeaderLogic : AttachMoveLogic
 		LastSightLockMode = AssistedWalkUtils.Instance.SaveAndDisableSightLockMode(ActorComp);
 		Log instance2 = Log.Instance;
 		(string, object) reference2 = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-		instance2.Info((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] StartMove", new ReadOnlySpan<(string, object)>(in reference2));
+		instance2.Info((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] StartMove", new ReadOnlySpan<(string, object)>(in reference2));
 	}
 
 	public override void UpdateMove(float deltaSeconds)
@@ -166,7 +166,7 @@ public class AssistedWalkLeaderLogic : AttachMoveLogic
 			{
 				Log instance = Log.Instance;
 				(string, object) reference = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-				instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] UpdateMove 组件无效", new ReadOnlySpan<(string, object)>(in reference));
+				instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] UpdateMove 组件无效", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			else
 			{
@@ -286,7 +286,7 @@ public class AssistedWalkLeaderLogic : AttachMoveLogic
 			FollowerAttachHelper.Init(followerEntity);
 			if (!FollowerAttachHelper.AttachToLeader(actorComp, AssistedWalkParams.AttachSocket, AssistedWalkParams.AttachTransform))
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 失败，终止搀扶", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] EnterAssistedWalkIdle: Attach 失败，终止搀扶", default(ReadOnlySpan<(string, object)>));
 				FollowerAttachHelper = null;
 				ReleaseLeaderInputControl();
 				StopRelationAfterAttachFailed();
@@ -400,7 +400,7 @@ public class AssistedWalkLeaderLogic : AttachMoveLogic
 			ref(string, object) reference = ref buffer[1];
 			BaseTagComponent? tagComp = TagComp;
 			reference = ("LeaderEntityId", (tagComp != null) ? ((ObjectBase)((EntityComponent)tagComp).Entity).Id : 0);
-			instance.Warn((ELogModule)83, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] 获取 Follower 上下文失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)85, (ELogAuthor)43, "[AttachMove][AssistedWalk][Leader] 获取 Follower 上下文失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;

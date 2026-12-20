@@ -12,23 +12,23 @@ public sealed class FsmPlayMontagePush : IMessage<FsmPlayMontagePush>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MontageNameFieldNumber = 12;
+	public const int MontageNameFieldNumber = 5;
 
 	private string montageName_ = "";
 
-	public const int MontageHashCodeFieldNumber = 2;
+	public const int MontageHashCodeFieldNumber = 10;
 
 	private int montageHashCode_;
 
-	public const int SpeedRatioFieldNumber = 13;
+	public const int SpeedRatioFieldNumber = 14;
 
 	private float speedRatio_;
 
-	public const int StartSectionFieldNumber = 9;
+	public const int StartSectionFieldNumber = 4;
 
 	private string startSection_ = "";
 
-	public const int StartTimeSecondsFieldNumber = 15;
+	public const int StartTimeSecondsFieldNumber = 12;
 
 	private float startTimeSeconds_;
 
@@ -233,30 +233,30 @@ public sealed class FsmPlayMontagePush : IMessage<FsmPlayMontagePush>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (MontageHashCode != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(MontageHashCode);
-		}
 		if (StartSection.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)34);
 			output.WriteString(StartSection);
 		}
 		if (MontageName.Length != 0)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)42);
 			output.WriteString(MontageName);
 		}
-		if (SpeedRatio != 0f)
+		if (MontageHashCode != 0)
 		{
-			output.WriteRawTag((byte)109);
-			output.WriteFloat(SpeedRatio);
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(MontageHashCode);
 		}
 		if (StartTimeSeconds != 0f)
 		{
-			output.WriteRawTag((byte)125);
+			output.WriteRawTag((byte)101);
 			output.WriteFloat(StartTimeSeconds);
+		}
+		if (SpeedRatio != 0f)
+		{
+			output.WriteRawTag((byte)117);
+			output.WriteFloat(SpeedRatio);
 		}
 		if (_unknownFields != null)
 		{
@@ -345,20 +345,20 @@ public sealed class FsmPlayMontagePush : IMessage<FsmPlayMontagePush>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				MontageHashCode = input.ReadInt32();
-				break;
-			case 74u:
+			case 34u:
 				StartSection = input.ReadString();
 				break;
-			case 98u:
+			case 42u:
 				MontageName = input.ReadString();
 				break;
-			case 109u:
-				SpeedRatio = input.ReadFloat();
+			case 80u:
+				MontageHashCode = input.ReadInt32();
 				break;
-			case 125u:
+			case 101u:
 				StartTimeSeconds = input.ReadFloat();
+				break;
+			case 117u:
+				SpeedRatio = input.ReadFloat();
 				break;
 			}
 		}

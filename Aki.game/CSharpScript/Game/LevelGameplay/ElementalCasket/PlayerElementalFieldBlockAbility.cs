@@ -150,7 +150,7 @@ public class PlayerElementalFieldBlockAbility(ELevelEntityAbilityType Type, EAbi
 		UCapsuleComponent val = ((actor != null) ? ((ACharacter)actor).CapsuleComponent : null);
 		if (val == null || !((UnrealObject)val).IsValid())
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "PlayerElementalFieldBlockAbility.SetResponse: Capsule is invalid", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "PlayerElementalFieldBlockAbility.SetResponse: Capsule is invalid", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return (UPrimitiveComponent?)(object)val;

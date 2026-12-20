@@ -280,7 +280,7 @@ public class BusinessTipsPopularityUpView : UiViewBase
 					}
 					goto IL_0172;
 				}
-				Log.Instance.Error((ELogModule)233, (ELogAuthor)59, "BusinessTipsPopularityUpView无效输入", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)236, (ELogAuthor)59, "BusinessTipsPopularityUpView无效输入", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0172:
 				val.GetResult();

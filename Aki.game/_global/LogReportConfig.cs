@@ -13,7 +13,7 @@ public class LogReportConfig : ConfigBase
 		Nullable config = ConfigBeginnerGuideById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)137, (ELogAuthor)8, "新手打点表分表BeginnerGuide配置找不到", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)140, (ELogAuthor)8, "新手打点表分表BeginnerGuide配置找不到", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}

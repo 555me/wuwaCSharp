@@ -13,9 +13,9 @@ public sealed class ThirdPartySharedNotify : IMessage<ThirdPartySharedNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SharedIdsFieldNumber = 12;
+	public const int SharedIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_sharedIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_sharedIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> sharedIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class ThirdPartySharedNotify : IMessage<ThirdPartySharedNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96 && num != 98)
+			if (num != 104 && num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

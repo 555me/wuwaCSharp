@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using Aki.Config;
 
 namespace CSharpScript.Game.Module.TrapDefense;
@@ -102,26 +101,6 @@ public class TrapDefenseMonsterData
 		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
 		int simpleCombatSubtypeId = Config.SimpleCombatSubtypeId;
 		int templateId = ConfigType.TemplateId;
 		Nullable buffData = TrapDefenseModel.Instance.ViewModelBuildingDevelop.GetBuffData(templateId, simpleCombatSubtypeId);
@@ -131,59 +110,30 @@ public class TrapDefenseMonsterData
 			List<ITrapDefenseAttrItemData> list = new List<ITrapDefenseAttrItemData>();
 			{
 				int num = default;
+				int num2 = default;
 				foreach (int item in Config.AttrShowIter())
 				{
-					Nullable attrShow = TrapDefenseConfig.Instance.GetAttrShow(item);
-					TrapDefenseAttributeShow value = attrShow.Value;
-					if (!StringUtils.IsEmpty(value.ToMonster))
+					TrapDefenseAttributeShow value = TrapDefenseConfig.Instance.GetAttrShow(item).Value;
+					string toMonster = value.ToMonster;
+					if (!StringUtils.IsEmpty(toMonster))
 					{
-						Type type = ((object)Config).GetType();
-						value = attrShow.Value;
-						PropertyInfo property = type.GetProperty(value.ToMonster, BindingFlags.Instance | BindingFlags.Public);
-						string text;
-						if (!(property != null))
+						string value2 = (Config.TryGetMember(toMonster, ref num) ? num.ToString() : ("UnFind-" + toMonster));
+						list.Add(new TrapDefenseAttrItemData
 						{
-							value = attrShow.Value;
-							text = "UnFind-" + value.ToMonster;
-						}
-						else
-						{
-							text = property.GetValue(Config)?.ToString();
-							if (text == null)
-							{
-								value = attrShow.Value;
-								text = "UnFind-" + value.ToMonster;
-							}
-						}
-						string value2 = text;
-						TrapDefenseAttrItemData trapDefenseAttrItemData = new TrapDefenseAttrItemData();
-						value = attrShow.Value;
-						trapDefenseAttrItemData.NameKey = value.Name;
-						value = attrShow.Value;
-						trapDefenseAttrItemData.IconPath = value.Icon;
-						trapDefenseAttrItemData.Value = value2;
-						list.Add(trapDefenseAttrItemData);
+							NameKey = value.Name,
+							IconPath = value.Icon,
+							Value = value2
+						});
 						return list;
 					}
-					value = attrShow.Value;
-					string text2;
-					if (!valueOrDefault.TryGetMember(value.Key, ref num))
+					string key = value.Key;
+					string value3 = (valueOrDefault.TryGetMember(key, ref num2) ? num2.ToString() : ("UnFind-" + key));
+					list.Add(new TrapDefenseAttrItemData
 					{
-						value = attrShow.Value;
-						text2 = "UnFind-" + value.Key;
-					}
-					else
-					{
-						text2 = num.ToString();
-					}
-					string value3 = text2;
-					TrapDefenseAttrItemData trapDefenseAttrItemData2 = new TrapDefenseAttrItemData();
-					value = attrShow.Value;
-					trapDefenseAttrItemData2.NameKey = value.Name;
-					value = attrShow.Value;
-					trapDefenseAttrItemData2.IconPath = value.Icon;
-					trapDefenseAttrItemData2.Value = value3;
-					list.Add(trapDefenseAttrItemData2);
+						NameKey = value.Name,
+						IconPath = value.Icon,
+						Value = value3
+					});
 				}
 				return list;
 			}

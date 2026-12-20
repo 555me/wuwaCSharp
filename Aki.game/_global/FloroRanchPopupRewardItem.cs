@@ -66,7 +66,7 @@ public class FloroRanchPopupRewardItem : UiPanelBase
 					{
 						if (artTextData == null || !((UnrealObject)artTextData).IsValid())
 						{
-							Log.Instance.Error((ELogModule)206, (ELogAuthor)79, "FloroRanchPopupRewardItem 找不到artTextData：TextData_NumH2", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)209, (ELogAuthor)79, "FloroRanchPopupRewardItem 找不到artTextData：TextData_NumH2", default(ReadOnlySpan<(string, object)>));
 						}
 						floroRanchPopupRewardItem2.YellowArtTextData = artTextData;
 						yellowSource.TrySetResult();
@@ -77,7 +77,7 @@ public class FloroRanchPopupRewardItem : UiPanelBase
 					{
 						if (artTextData == null || !((UnrealObject)artTextData).IsValid())
 						{
-							Log.Instance.Error((ELogModule)206, (ELogAuthor)79, "FloroRanchPopupRewardItem 找不到artTextData：TextData_NumH3", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Error((ELogModule)209, (ELogAuthor)79, "FloroRanchPopupRewardItem 找不到artTextData：TextData_NumH3", default(ReadOnlySpan<(string, object)>));
 						}
 						floroRanchPopupRewardItem2.RedArtTextData = artTextData;
 						redSource.TrySetResult();

@@ -11,7 +11,7 @@ public sealed class MiniWriteLetterSaveContentResponse : IMessage<MiniWriteLette
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 6;
+	public const int ErrorIdFieldNumber = 4;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class MiniWriteLetterSaveContentResponse : IMessage<MiniWriteLette
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MiniWriteLetterSaveContentResponse : IMessage<MiniWriteLette
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

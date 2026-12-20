@@ -4,11 +4,24 @@ using Aki.Protocol;
 
 public class FloroRanchEntityBase
 {
+	[StaticVariableRuleIgnore]
+	private static Dictionary<Type, int> ComponentIndex = new Dictionary<Type, int>();
+
 	public readonly int EntityId;
 
 	public readonly EFloroRanchEntityType EntityType;
 
 	private readonly List<FloroRanchEntityComponentBase?> ComponentList = new List<FloroRanchEntityComponentBase>();
+
+	private static int GetByType(Type type)
+	{
+		if (ComponentIndex.TryGetValue(type, out var value))
+		{
+			return value;
+		}
+		EFloroRanchEntityComponent result;
+		return ComponentIndex[type] = (int)(Enum.TryParse<EFloroRanchEntityComponent>(type.Name, out result) ? result : ((EFloroRanchEntityComponent)(-1)));
+	}
 
 	public FloroRanchEntityBase(FloroRanchPlayUnit entityData)
 	{
@@ -27,7 +40,7 @@ public class FloroRanchEntityBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("entityName", GetType().Name);
 			buffer[1] = ("componentName", typeof(T).Name);
-			instance.Error((ELogModule)246, (ELogAuthor)59, "组件未注册, 请检查是否使用在EFloroRanchEntityComponent注册", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)249, (ELogAuthor)59, "组件未注册, 请检查是否使用在EFloroRanchEntityComponent注册", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (index >= ComponentList.Count)
@@ -43,7 +56,7 @@ public class FloroRanchEntityBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("entityName", GetType().Name);
 			buffer2[1] = ("componentName", typeof(T).Name);
-			instance2.Error((ELogModule)246, (ELogAuthor)59, "添加组件失败：组件已存在，请勿重复添加！", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)249, (ELogAuthor)59, "添加组件失败：组件已存在，请勿重复添加！", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -55,14 +68,14 @@ public class FloroRanchEntityBase
 
 	public void AddComponent(Type componentType, Func<FloroRanchEntityComponentBase> ctor)
 	{
-		int byType = FloroRanchEntityComponentIndexGetter<FloroRanchEntityComponentBase>.GetByType(componentType.Name);
+		int byType = GetByType(componentType);
 		if (byType < 0)
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("entityName", GetType().Name);
 			buffer[1] = ("componentName", componentType.Name);
-			instance.Error((ELogModule)246, (ELogAuthor)59, "组件未注册, 请检查是否使用在EFloroRanchEntityComponent注册", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)249, (ELogAuthor)59, "组件未注册, 请检查是否使用在EFloroRanchEntityComponent注册", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (byType >= ComponentList.Count)
@@ -78,7 +91,7 @@ public class FloroRanchEntityBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("entityName", GetType().Name);
 			buffer2[1] = ("componentName", componentType.Name);
-			instance2.Error((ELogModule)246, (ELogAuthor)59, "添加组件失败：组件已存在，请勿重复添加！", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)249, (ELogAuthor)59, "添加组件失败：组件已存在，请勿重复添加！", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -104,7 +117,7 @@ public class FloroRanchEntityBase
 			buffer[0] = ("entityId", EntityId);
 			buffer[1] = ("entityName", GetType().Name);
 			buffer[2] = ("component", FloroRanchEntityComponentIndexGetter<T>.Index);
-			instance.Error((ELogModule)246, (ELogAuthor)59, "获取组件失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)249, (ELogAuthor)59, "获取组件失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return component;
 	}
@@ -136,7 +149,7 @@ public class FloroRanchEntityBase
 		buffer[0] = ("entityId", EntityId);
 		buffer[1] = ("entityName", GetType().Name);
 		buffer[2] = ("component", "FloroRanchUiItemBaseComponent");
-		instance.Error((ELogModule)246, (ELogAuthor)59, "获取组件失败", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)249, (ELogAuthor)59, "获取组件失败", (ReadOnlySpan<(string, object)>)buffer);
 		return null;
 	}
 

@@ -11,4 +11,6 @@ public class TCommonQteUiConfig
 	public SCommonQte_SelectOption? SelectOption { get; set; }
 
 	public SCommonQte_SingleClick? SingleClick { get; set; }
+
+	public SCommonQte_ContinuousInput? ContinuousInput { get; set; }
 }

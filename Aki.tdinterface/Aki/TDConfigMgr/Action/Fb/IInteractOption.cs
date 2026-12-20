@@ -13,6 +13,10 @@ public class IInteractOption
 
 	private bool _TypeInited;
 
+	private IInteractIconStyleVisionSetSelect? _IconStyleTypeCache;
+
+	private bool _IconStyleTypeInited;
+
 	private VectorInfo? _InteractPointOffsetCache;
 
 	private bool _InteractPointOffsetInited;
@@ -70,6 +74,20 @@ public class IInteractOption
 				return null;
 			}
 			return (EInteractIcon)Instance.Icon;
+		}
+	}
+
+	public virtual IInteractIconStyleVisionSetSelect? IconStyleType
+	{
+		get
+		{
+			if (_IconStyleTypeInited)
+			{
+				return _IconStyleTypeCache;
+			}
+			_IconStyleTypeInited = true;
+			_IconStyleTypeCache = IInteractIconStyleVisionSetSelect.Create(Instance.IconStyleType);
+			return _IconStyleTypeCache;
 		}
 	}
 

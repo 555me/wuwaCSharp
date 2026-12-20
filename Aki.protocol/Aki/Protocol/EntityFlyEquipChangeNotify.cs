@@ -13,9 +13,9 @@ public sealed class EntityFlyEquipChangeNotify : IMessage<EntityFlyEquipChangeNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinChangesFieldNumber = 7;
+	public const int SkinChangesFieldNumber = 3;
 
-	private static readonly FieldCodec<EntityFlySkin> _repeated_skinChanges_codec = FieldCodec.ForMessage<EntityFlySkin>(58u, EntityFlySkin.Parser);
+	private static readonly FieldCodec<EntityFlySkin> _repeated_skinChanges_codec = FieldCodec.ForMessage<EntityFlySkin>(26u, EntityFlySkin.Parser);
 
 	private readonly RepeatedField<EntityFlySkin> skinChanges_ = new RepeatedField<EntityFlySkin>();
 
@@ -160,7 +160,7 @@ public sealed class EntityFlyEquipChangeNotify : IMessage<EntityFlyEquipChangeNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

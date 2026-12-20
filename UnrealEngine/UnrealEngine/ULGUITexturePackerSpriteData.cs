@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI_TexturePackerImporter.LGUITexturePackerSpriteData")]
-[UnrealStructLayout(280, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 280)]
+[UnrealStructLayout(288, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 288)]
 public class ULGUITexturePackerSpriteData : ULGUISpriteData_BaseObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI_TexturePackerImporter.LGUITexturePackerSpriteData";
@@ -43,7 +43,13 @@ public class ULGUITexturePackerSpriteData : ULGUISpriteData_BaseObject, IUnrealU
 
 	internal static int __PropertyOffset_CustomUVOffsetY;
 
+	internal static int __PropertyOffset_AtlasTexture;
+
 	internal static int __PropertyOffset_Texture2D;
+
+	internal static int __PropertyOffset_CacheSpriteInfo;
+
+	private FLGUISpriteInfo? _CacheSpriteInfo;
 
 	internal static int __PropertyOffset_Version;
 
@@ -193,6 +199,18 @@ public class ULGUITexturePackerSpriteData : ULGUISpriteData_BaseObject, IUnrealU
 		}
 	}
 
+	public unsafe UTexture2D? AtlasTexture
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTexture2D>((void**)(NativePtr + __PropertyOffset_AtlasTexture));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_AtlasTexture), value);
+		}
+	}
+
 	public unsafe UTexture2D? Texture2D
 	{
 		get
@@ -202,6 +220,19 @@ public class ULGUITexturePackerSpriteData : ULGUISpriteData_BaseObject, IUnrealU
 		set
 		{
 			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_Texture2D), value);
+		}
+	}
+
+	public FLGUISpriteInfo CacheSpriteInfo
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _CacheSpriteInfo ?? (_CacheSpriteInfo = new FLGUISpriteInfo(NativePtr + __PropertyOffset_CacheSpriteInfo, this));
+		}
+		set
+		{
+			UnrealReflectionUtils.CopyNativeStruct(FLGUISpriteInfo.StaticStruct(), NativePtr + __PropertyOffset_CacheSpriteInfo, value.NativePtr);
 		}
 	}
 

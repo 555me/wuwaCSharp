@@ -11,7 +11,7 @@ public sealed class KurotatoEndShopStepRequest : IMessage<KurotatoEndShopStepReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsEndLessFieldNumber = 9;
+	public const int IsEndLessFieldNumber = 11;
 
 	private bool isEndLess_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoEndShopStepRequest : IMessage<KurotatoEndShopStepReq
 	{
 		if (IsEndLess)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(IsEndLess);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class KurotatoEndShopStepRequest : IMessage<KurotatoEndShopStepReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

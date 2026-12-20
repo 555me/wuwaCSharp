@@ -21,11 +21,6 @@ public struct ISheriffUnlockClue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISheriffUnlockClue GetRootAsISheriffUnlockClue(ByteBuffer _bb)
 	{
 		return GetRootAsISheriffUnlockClue(_bb, default);
@@ -47,53 +42,5 @@ public struct ISheriffUnlockClue : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISheriffUnlockClue> CreateISheriffUnlockClue(FlatBufferBuilder builder, int ClueId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddClueId(builder, ClueId);
-		return EndISheriffUnlockClue(builder);
-	}
-
-	public static void StartISheriffUnlockClue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddClueId(FlatBufferBuilder builder, int clueId)
-	{
-		builder.AddInt(0, clueId, 0);
-	}
-
-	public static Offset<ISheriffUnlockClue> EndISheriffUnlockClue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISheriffUnlockClue>(builder.EndTable());
-	}
-
-	public ISheriffUnlockClueT UnPack()
-	{
-		ISheriffUnlockClueT sheriffUnlockClueT = new ISheriffUnlockClueT();
-		UnPackTo(sheriffUnlockClueT);
-		return sheriffUnlockClueT;
-	}
-
-	public void UnPackTo(ISheriffUnlockClueT _o)
-	{
-		_o.ClueId = ClueId;
-	}
-
-	public static Offset<ISheriffUnlockClue> Pack(FlatBufferBuilder builder, ISheriffUnlockClueT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISheriffUnlockClue(builder, _o.ClueId);
 	}
 }

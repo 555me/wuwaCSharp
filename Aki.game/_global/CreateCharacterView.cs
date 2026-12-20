@@ -396,7 +396,7 @@ public class CreateCharacterView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		if (result)
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "创角界面请求创角成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "创角界面请求创角成功", default(ReadOnlySpan<(string, object)>));
 			LoginModel.Instance.CreateLoginPromise();
 			UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith<bool>(LoginController.Instance.HandleLoginGame(isSmokeTest: false, result), (Action<bool>)((bool ret) =>
 			{
@@ -419,7 +419,7 @@ public class CreateCharacterView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)10, "创角界面请求创角失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)10, "创角界面请求创角失败", default(ReadOnlySpan<(string, object)>));
 			TextInputModule.ClearText();
 			GetItem(3).SetUIActive(true);
 		}

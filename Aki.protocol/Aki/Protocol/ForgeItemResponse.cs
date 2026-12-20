@@ -13,27 +13,27 @@ public sealed class ForgeItemResponse : IMessage<ForgeItemResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 11;
+	public const int CodeFieldNumber = 6;
 
 	private ErrorCode code_;
 
-	public const int IdFieldNumber = 14;
+	public const int IdFieldNumber = 13;
 
 	private int id_;
 
-	public const int ItemInfosFieldNumber = 4;
+	public const int ItemInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<SingleItemInfo> _repeated_itemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(34u, SingleItemInfo.Parser);
+	private static readonly FieldCodec<SingleItemInfo> _repeated_itemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(122u, SingleItemInfo.Parser);
 
 	private readonly RepeatedField<SingleItemInfo> itemInfos_ = new RepeatedField<SingleItemInfo>();
 
-	public const int ActiveSkillTypeFieldNumber = 2;
+	public const int ActiveSkillTypeFieldNumber = 7;
 
 	private int activeSkillType_;
 
-	public const int ExtraItemInfosFieldNumber = 1;
+	public const int ExtraItemInfosFieldNumber = 2;
 
-	private static readonly FieldCodec<SingleItemInfo> _repeated_extraItemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(10u, SingleItemInfo.Parser);
+	private static readonly FieldCodec<SingleItemInfo> _repeated_extraItemInfos_codec = FieldCodec.ForMessage<SingleItemInfo>(18u, SingleItemInfo.Parser);
 
 	private readonly RepeatedField<SingleItemInfo> extraItemInfos_ = new RepeatedField<SingleItemInfo>();
 
@@ -240,16 +240,15 @@ public sealed class ForgeItemResponse : IMessage<ForgeItemResponse>, IMessage, I
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		extraItemInfos_.WriteTo(ref output, _repeated_extraItemInfos_codec);
-		if (ActiveSkillType != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ActiveSkillType);
-		}
-		itemInfos_.WriteTo(ref output, _repeated_itemInfos_codec);
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)Code);
+		}
+		if (ActiveSkillType != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(ActiveSkillType);
 		}
 		if (RoleId != 0)
 		{
@@ -258,9 +257,10 @@ public sealed class ForgeItemResponse : IMessage<ForgeItemResponse>, IMessage, I
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Id);
 		}
+		itemInfos_.WriteTo(ref output, _repeated_itemInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -344,23 +344,23 @@ public sealed class ForgeItemResponse : IMessage<ForgeItemResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 18u:
 				extraItemInfos_.AddEntriesFrom(ref input, _repeated_extraItemInfos_codec);
 				break;
-			case 16u:
-				ActiveSkillType = input.ReadInt32();
-				break;
-			case 34u:
-				itemInfos_.AddEntriesFrom(ref input, _repeated_itemInfos_codec);
-				break;
-			case 88u:
+			case 48u:
 				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 56u:
+				ActiveSkillType = input.ReadInt32();
 				break;
 			case 96u:
 				RoleId = input.ReadInt32();
 				break;
-			case 112u:
+			case 104u:
 				Id = input.ReadInt32();
+				break;
+			case 122u:
+				itemInfos_.AddEntriesFrom(ref input, _repeated_itemInfos_codec);
 				break;
 			}
 		}

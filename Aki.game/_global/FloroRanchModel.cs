@@ -43,7 +43,7 @@ public class FloroRanchModel : ModelBase
 	{
 		if (ActivityDataMap.ContainsKey(activityType))
 		{
-			Log.Instance.Warn((ELogModule)245, (ELogAuthor)79, "ActivityData already exists", new ReadOnlySpan<(string, object)>(("activityType", (object)activityType)));
+			Log.Instance.Warn((ELogModule)248, (ELogAuthor)79, "ActivityData already exists", new ReadOnlySpan<(string, object)>(("activityType", (object)activityType)));
 		}
 		else
 		{
@@ -56,7 +56,7 @@ public class FloroRanchModel : ModelBase
 		ActivityDataMap.TryGetValue(activityType, out FloroRanchActivityData value);
 		if ((value == null) & bShowLog)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "FloroRanchActivityData is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "FloroRanchActivityData is undefined", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return value;
@@ -86,7 +86,7 @@ public class FloroRanchModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "Invalid FloroRanchRarity", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "Invalid FloroRanchRarity", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 
@@ -114,7 +114,7 @@ public class FloroRanchModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "Invalid FloroRanchTerrain", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "Invalid FloroRanchTerrain", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 
@@ -168,7 +168,7 @@ public class FloroRanchModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("type", type);
 			buffer[1] = ("characterType", characterType);
-			instance.Error((ELogModule)245, (ELogAuthor)79, "Invalid FloroRanchAudio", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)248, (ELogAuthor)79, "Invalid FloroRanchAudio", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return ObjectUtils.GetRandomArrayItem<FloroRanchAudioData>((IList<FloroRanchAudioData>)floroRanchAudioListForCharacterAndType);
@@ -198,7 +198,7 @@ public class FloroRanchModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "Invalid FloroRanchCardGroup", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "Invalid FloroRanchCardGroup", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 
@@ -226,7 +226,7 @@ public class FloroRanchModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "Invalid FloroRanchCurrency", new ReadOnlySpan<(string, object)>(("currencyType", (object)currencyType)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "Invalid FloroRanchCurrency", new ReadOnlySpan<(string, object)>(("currencyType", (object)currencyType)));
 		return null;
 	}
 
@@ -264,7 +264,7 @@ public class FloroRanchModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "Invalid FloroRanchCardData", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "Invalid FloroRanchCardData", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 
@@ -311,7 +311,7 @@ public class FloroRanchModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "Invalid FloroRanchToyData", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "Invalid FloroRanchToyData", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 
@@ -348,7 +348,7 @@ public class FloroRanchModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)59, "Invalid FloroRanchSkillData", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)59, "Invalid FloroRanchSkillData", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 
@@ -389,7 +389,7 @@ public class FloroRanchModel : ModelBase
 		{
 			return value;
 		}
-		Log.Instance.Error((ELogModule)245, (ELogAuthor)72, "Invalid FloroRanchRaceData", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+		Log.Instance.Error((ELogModule)248, (ELogAuthor)72, "Invalid FloroRanchRaceData", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		return null;
 	}
 
@@ -457,7 +457,7 @@ public class FloroRanchModel : ModelBase
 		Nullable floroRanchActivityConfig = FloroRanchConfig.Instance.GetFloroRanchActivityConfig(activityId);
 		if (!floroRanchActivityConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)79, "Invalid FloroRanchActivity", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)79, "Invalid FloroRanchActivity", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return EFloroRanchActivityDataType.Normal;
 		}
 		FloroRanchActivity value = floroRanchActivityConfig.Value;

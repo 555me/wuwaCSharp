@@ -12,7 +12,6 @@ public enum IExecClientBattleActionType_Union : byte
 	IChangeAnimalEmotionBubble,
 	IMonsterNpcInteract,
 	IRoboSoldierSpecialTriggerHookSkill,
-	IAssistCharacterMoveToPoint,
-	IAssistCharacterStopMoveToPoint,
-	IMechExecute
+	IMechExecute,
+	IClientSetMonsterMoveWithSpline
 }

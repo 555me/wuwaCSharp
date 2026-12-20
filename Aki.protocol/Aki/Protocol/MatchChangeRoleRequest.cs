@@ -13,25 +13,25 @@ public sealed class MatchChangeRoleRequest : IMessage<MatchChangeRoleRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 5;
+	public const int RoleIdFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_roleId_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> roleId_ = new RepeatedField<int>();
 
-	public const int SkillBranchIdFieldNumber = 11;
+	public const int SkillBranchIdFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_skillBranchId_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_skillBranchId_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> skillBranchId_ = new RepeatedField<int>();
 
-	public const int TowerDefencePhantomIdFieldNumber = 10;
+	public const int TowerDefencePhantomIdFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_towerDefencePhantomId_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_towerDefencePhantomId_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> towerDefencePhantomId_ = new RepeatedField<int>();
 
-	public const int RoleContextFieldNumber = 14;
+	public const int RoleContextFieldNumber = 1;
 
 	private MatchChangeRoleContext roleContext_;
 
@@ -174,14 +174,14 @@ public sealed class MatchChangeRoleRequest : IMessage<MatchChangeRoleRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		roleId_.WriteTo(ref output, _repeated_roleId_codec);
-		towerDefencePhantomId_.WriteTo(ref output, _repeated_towerDefencePhantomId_codec);
-		skillBranchId_.WriteTo(ref output, _repeated_skillBranchId_codec);
 		if (roleContext_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)RoleContext);
 		}
+		towerDefencePhantomId_.WriteTo(ref output, _repeated_towerDefencePhantomId_codec);
+		roleId_.WriteTo(ref output, _repeated_roleId_codec);
+		skillBranchId_.WriteTo(ref output, _repeated_skillBranchId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -248,24 +248,24 @@ public sealed class MatchChangeRoleRequest : IMessage<MatchChangeRoleRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				roleId_.AddEntriesFrom(ref input, _repeated_roleId_codec);
-				break;
-			case 80u:
-			case 82u:
-				towerDefencePhantomId_.AddEntriesFrom(ref input, _repeated_towerDefencePhantomId_codec);
-				break;
-			case 88u:
-			case 90u:
-				skillBranchId_.AddEntriesFrom(ref input, _repeated_skillBranchId_codec);
-				break;
-			case 114u:
+			case 10u:
 				if (roleContext_ == null)
 				{
 					RoleContext = new MatchChangeRoleContext();
 				}
 				input.ReadMessage((IMessage)(object)RoleContext);
+				break;
+			case 56u:
+			case 58u:
+				towerDefencePhantomId_.AddEntriesFrom(ref input, _repeated_towerDefencePhantomId_codec);
+				break;
+			case 88u:
+			case 90u:
+				roleId_.AddEntriesFrom(ref input, _repeated_roleId_codec);
+				break;
+			case 120u:
+			case 122u:
+				skillBranchId_.AddEntriesFrom(ref input, _repeated_skillBranchId_codec);
 				break;
 			}
 		}

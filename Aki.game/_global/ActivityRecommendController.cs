@@ -26,12 +26,12 @@ public class ActivityRecommendController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24619, (Action<IMessage, CallbackStatus>)OnReceiveActivityRecommendNotify);
+		Net.Instance.Register((ENotifyMessageId)25568, (Action<IMessage, CallbackStatus>)OnReceiveActivityRecommendNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24619);
+		Net.Instance.UnRegister((ENotifyMessageId)25568);
 	}
 
 	public void OpenView()

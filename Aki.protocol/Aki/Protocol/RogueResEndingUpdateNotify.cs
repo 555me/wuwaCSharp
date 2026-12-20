@@ -13,9 +13,9 @@ public sealed class RogueResEndingUpdateNotify : IMessage<RogueResEndingUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EndingsFieldNumber = 4;
+	public const int EndingsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_endings_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_endings_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> endings_ = new RepeatedField<int>();
 
@@ -184,8 +184,8 @@ public sealed class RogueResEndingUpdateNotify : IMessage<RogueResEndingUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
+			case 48u:
+			case 50u:
 				endings_.AddEntriesFrom(ref input, _repeated_endings_codec);
 				break;
 			case 106u:

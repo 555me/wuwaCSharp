@@ -44,7 +44,7 @@ public class WeaponModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("roleId", roleId);
 			buffer[1] = ("incId", incId);
-			instance.Info((ELogModule)63, (ELogAuthor)44, "武器设置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)65, (ELogAuthor)44, "武器设置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -118,7 +118,7 @@ public class WeaponModel : ModelBase
 		{
 			return weaponInstanceByRoleId;
 		}
-		Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "获取不到武器数据", new ReadOnlySpan<(string, object)>(("roleDataId", (object)roleDataId)));
+		Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "获取不到武器数据", new ReadOnlySpan<(string, object)>(("roleDataId", (object)roleDataId)));
 		return null;
 	}
 
@@ -141,7 +141,7 @@ public class WeaponModel : ModelBase
 		{
 			return weaponInstanceByRoleId.GetItemId();
 		}
-		Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "获取不到武器数据", new ReadOnlySpan<(string, object)>(("roleDataId", (object)roleDataId)));
+		Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "获取不到武器数据", new ReadOnlySpan<(string, object)>(("roleDataId", (object)roleDataId)));
 		return null;
 	}
 
@@ -219,7 +219,7 @@ public class WeaponModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("lastRoleId", roleId2);
 				buffer[1] = ("incId", 0);
-				instance.Info((ELogModule)63, (ELogAuthor)44, "武器设置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)65, (ELogAuthor)44, "武器设置", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			value.SetRoleId(roleId);
 			if (roleId > 0)
@@ -229,7 +229,7 @@ public class WeaponModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("roleId", roleId);
 				buffer2[1] = ("incId", incId);
-				instance2.Info((ELogModule)63, (ELogAuthor)44, "武器设置", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)65, (ELogAuthor)44, "武器设置", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 	}

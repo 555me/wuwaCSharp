@@ -13,21 +13,21 @@ public sealed class InstEntranceDetailResponse : IMessage<InstEntranceDetailResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int EntranceIdFieldNumber = 3;
+	public const int EntranceIdFieldNumber = 15;
 
 	private int entranceId_;
 
-	public const int LimitEndTimeFieldNumber = 2;
+	public const int LimitEndTimeFieldNumber = 1;
 
 	private long limitEndTime_;
 
-	public const int InstDetailEntryListFieldNumber = 4;
+	public const int InstDetailEntryListFieldNumber = 2;
 
-	private static readonly FieldCodec<InstDetailEntry> _repeated_instDetailEntryList_codec = FieldCodec.ForMessage<InstDetailEntry>(34u, InstDetailEntry.Parser);
+	private static readonly FieldCodec<InstDetailEntry> _repeated_instDetailEntryList_codec = FieldCodec.ForMessage<InstDetailEntry>(18u, InstDetailEntry.Parser);
 
 	private readonly RepeatedField<InstDetailEntry> instDetailEntryList_ = new RepeatedField<InstDetailEntry>();
 
@@ -196,22 +196,22 @@ public sealed class InstEntranceDetailResponse : IMessage<InstEntranceDetailResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (LimitEndTime != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(LimitEndTime);
+		}
+		instDetailEntryList_.WriteTo(ref output, _repeated_instDetailEntryList_codec);
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (EntranceId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(EntranceId);
 		}
-		instDetailEntryList_.WriteTo(ref output, _repeated_instDetailEntryList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -286,16 +286,16 @@ public sealed class InstEntranceDetailResponse : IMessage<InstEntranceDetailResp
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 16u:
 				LimitEndTime = input.ReadInt64();
 				break;
-			case 24u:
-				EntranceId = input.ReadInt32();
-				break;
-			case 34u:
+			case 18u:
 				instDetailEntryList_.AddEntriesFrom(ref input, _repeated_instDetailEntryList_codec);
+				break;
+			case 88u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 120u:
+				EntranceId = input.ReadInt32();
 				break;
 			}
 		}

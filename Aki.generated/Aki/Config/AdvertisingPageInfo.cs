@@ -36,20 +36,20 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 		}
 	}
 
-	public string TitleText
+	public bool IsHalfVersion
 	{
 		get
 		{
 			int num = __p.__offset(8);
 			if (num == 0)
 			{
-				return null;
+				return false;
 			}
-			return __p.__string(num + __p.bb_pos);
+			return __p.bb.Get(num + __p.bb_pos) != 0;
 		}
 	}
 
-	public string ResourceVersion
+	public string TitleText
 	{
 		get
 		{
@@ -62,7 +62,7 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 		}
 	}
 
-	public string TitleVersion
+	public string ResourceVersion
 	{
 		get
 		{
@@ -75,11 +75,24 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 		}
 	}
 
-	public int TabIdArrayLength
+	public string TitleVersion
 	{
 		get
 		{
 			int num = __p.__offset(14);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public int TabIdArrayLength
+	{
+		get
+		{
+			int num = __p.__offset(16);
 			if (num == 0)
 			{
 				return 0;
@@ -92,7 +105,7 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(16);
+			int num = __p.__offset(18);
 			if (num == 0)
 			{
 				return null;
@@ -105,7 +118,7 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(18);
+			int num = __p.__offset(20);
 			if (num == 0)
 			{
 				return 0;
@@ -118,7 +131,7 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(20);
+			int num = __p.__offset(22);
 			if (num == 0)
 			{
 				return null;
@@ -131,7 +144,7 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(22);
+			int num = __p.__offset(24);
 			if (num == 0)
 			{
 				return null;
@@ -170,37 +183,37 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 
 	public Span<byte> GetTitleTextBytes()
 	{
-		return __p.__vector_as_span<byte>(8, 1);
+		return __p.__vector_as_span<byte>(10, 1);
 	}
 
 	public byte[] GetTitleTextArray()
 	{
-		return __p.__vector_as_array<byte>(8) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetResourceVersionBytes()
 	{
-		return __p.__vector_as_span<byte>(10, 1);
+		return __p.__vector_as_span<byte>(12, 1);
 	}
 
 	public byte[] GetResourceVersionArray()
 	{
-		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(12) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetTitleVersionBytes()
 	{
-		return __p.__vector_as_span<byte>(12, 1);
+		return __p.__vector_as_span<byte>(14, 1);
 	}
 
 	public byte[] GetTitleVersionArray()
 	{
-		return __p.__vector_as_array<byte>(12) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
 	}
 
 	public int TabIdArray(int j)
 	{
-		int num = __p.__offset(14);
+		int num = __p.__offset(16);
 		if (num == 0)
 		{
 			return 0;
@@ -210,42 +223,42 @@ public struct AdvertisingPageInfo : IFlatbufferObject
 
 	public Span<int> GetTabIdArrayBytes()
 	{
-		return __p.__vector_as_span<int>(14, 4);
+		return __p.__vector_as_span<int>(16, 4);
 	}
 
 	public int[] GetTabIdArrayArray()
 	{
-		return __p.__vector_as_array<int>(14) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(16) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetOpenTimeTextBytes()
 	{
-		return __p.__vector_as_span<byte>(16, 1);
+		return __p.__vector_as_span<byte>(18, 1);
 	}
 
 	public byte[] GetOpenTimeTextArray()
 	{
-		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(18) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetPVTextBytes()
 	{
-		return __p.__vector_as_span<byte>(20, 1);
+		return __p.__vector_as_span<byte>(22, 1);
 	}
 
 	public byte[] GetPVTextArray()
 	{
-		return __p.__vector_as_array<byte>(20) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(22) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetInscriptionPicBytes()
 	{
-		return __p.__vector_as_span<byte>(22, 1);
+		return __p.__vector_as_span<byte>(24, 1);
 	}
 
 	public byte[] GetInscriptionPicArray()
 	{
-		return __p.__vector_as_array<byte>(22) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(24) ?? Array.Empty<byte>();
 	}
 
 	public int[] TabIdArray()

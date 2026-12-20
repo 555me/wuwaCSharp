@@ -52,7 +52,7 @@ public class RbBreakableObstacleItemLogic(RbItemComponent owner) : RbItemLogicBa
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureDataId", Owner.CreatureDataId);
 			buffer[1] = ("EffectPath", text);
-			instance.Error((ELogModule)304, (ELogAuthor)32, "[RbBreakableObstacleItemLogic] GenerateGuideEffect failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)307, (ELogAuthor)32, "[RbBreakableObstacleItemLogic] GenerateGuideEffect failed", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		EffectHandle = guideEffectSpline.EffectHandle;
@@ -108,7 +108,7 @@ public class RbBreakableObstacleItemLogic(RbItemComponent owner) : RbItemLogicBa
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureDataId", Owner.CreatureDataId);
 			buffer[1] = ("EffectPath", text);
-			instance.Error((ELogModule)304, (ELogAuthor)32, "[RbBreakableObstacleItemLogic] GenerateGuideEffect failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)307, (ELogAuthor)32, "[RbBreakableObstacleItemLogic] GenerateGuideEffect failed", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		EffectHandle = guideEffectSpline.EffectHandle;

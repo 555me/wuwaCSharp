@@ -13,9 +13,9 @@ public sealed class TrapDefenseTechUpdateNotify : IMessage<TrapDefenseTechUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockTechNodesFieldNumber = 8;
+	public const int UnlockTechNodesFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_unlockTechNodes_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_unlockTechNodes_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> unlockTechNodes_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class TrapDefenseTechUpdateNotify : IMessage<TrapDefenseTechUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64 && num != 66)
+			if (num != 40 && num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

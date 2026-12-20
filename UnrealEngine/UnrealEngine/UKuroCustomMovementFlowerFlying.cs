@@ -205,6 +205,11 @@ public class UKuroCustomMovementFlowerFlying : UKuroCustomMovementExtension, IUn
 		return __GetOffsetYawFirst_Internal(NativePtr);
 	}
 
+	public FVector GetInputDirect()
+	{
+		return __GetInputDirect_Internal(NativePtr);
+	}
+
 	public float GetHeightAboveGround()
 	{
 		return __GetHeightAboveGround_Internal(NativePtr);
@@ -258,6 +263,9 @@ public class UKuroCustomMovementFlowerFlying : UKuroCustomMovementExtension, IUn
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern float __GetOffsetYawFirst_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern FVector __GetInputDirect_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern float __GetHeightAboveGround_Internal(nint @this);

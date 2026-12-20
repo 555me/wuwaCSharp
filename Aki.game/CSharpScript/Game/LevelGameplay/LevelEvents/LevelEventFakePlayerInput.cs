@@ -24,7 +24,7 @@ public class LevelEventFakePlayerInput : LevelEventBase
 		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
 		if (inParams == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[LevelEventFakePlayerInput] 参数配置错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[LevelEventFakePlayerInput] 参数配置错误", default(ReadOnlySpan<(string, object)>));
 		}
 		Params = (PlayerInput?)(object)((inParams is PlayerInput) ? inParams : null);
 		CSharpScript.Game.Input.EInputAction eInputAction = CSharpScript.Game.Input.EInputAction.None;
@@ -55,7 +55,7 @@ public class LevelEventFakePlayerInput : LevelEventBase
 		}
 		if (eInputAction == CSharpScript.Game.Input.EInputAction.None)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[LevelEventFakePlayerInput] 未知的输入类型", new ReadOnlySpan<(string, object)>(("Input", (object)Params.Input)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[LevelEventFakePlayerInput] 未知的输入类型", new ReadOnlySpan<(string, object)>(("Input", (object)Params.Input)));
 			return;
 		}
 		InputController.Instance.InputAction(eInputAction, EInputState.Press);

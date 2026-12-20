@@ -13,21 +13,21 @@ public sealed class RacingBetMatchRoundActionResponse : IMessage<RacingBetMatchR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int RoundsFieldNumber = 5;
+	public const int RoundsFieldNumber = 6;
 
 	private RacingBetsMatchRoundInfo rounds_;
 
-	public const int DangoInfoFieldNumber = 13;
+	public const int DangoInfoFieldNumber = 14;
 
-	private static readonly FieldCodec<RacingBetsInstanceDangoInfo> _repeated_dangoInfo_codec = FieldCodec.ForMessage<RacingBetsInstanceDangoInfo>(106u, RacingBetsInstanceDangoInfo.Parser);
+	private static readonly FieldCodec<RacingBetsInstanceDangoInfo> _repeated_dangoInfo_codec = FieldCodec.ForMessage<RacingBetsInstanceDangoInfo>(114u, RacingBetsInstanceDangoInfo.Parser);
 
 	private readonly RepeatedField<RacingBetsInstanceDangoInfo> dangoInfo_ = new RepeatedField<RacingBetsInstanceDangoInfo>();
 
-	public const int IsResultRoundFieldNumber = 12;
+	public const int IsResultRoundFieldNumber = 5;
 
 	private bool isResultRound_;
 
@@ -196,22 +196,22 @@ public sealed class RacingBetMatchRoundActionResponse : IMessage<RacingBetMatchR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
+		if (IsResultRound)
 		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)40);
+			output.WriteBool(IsResultRound);
 		}
 		if (rounds_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)Rounds);
 		}
-		if (IsResultRound)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteBool(IsResultRound);
-		}
 		dangoInfo_.WriteTo(ref output, _repeated_dangoInfo_codec);
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -290,21 +290,21 @@ public sealed class RacingBetMatchRoundActionResponse : IMessage<RacingBetMatchR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 40u:
+				IsResultRound = input.ReadBool();
 				break;
-			case 42u:
+			case 50u:
 				if (rounds_ == null)
 				{
 					Rounds = new RacingBetsMatchRoundInfo();
 				}
 				input.ReadMessage((IMessage)(object)Rounds);
 				break;
-			case 96u:
-				IsResultRound = input.ReadBool();
-				break;
-			case 106u:
+			case 114u:
 				dangoInfo_.AddEntriesFrom(ref input, _repeated_dangoInfo_codec);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

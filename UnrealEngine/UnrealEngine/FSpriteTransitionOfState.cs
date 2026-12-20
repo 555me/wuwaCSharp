@@ -86,7 +86,7 @@ public class FSpriteTransitionOfState : UnrealScriptStructProxy, IUnrealScriptSt
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/LGUI.SpriteTransitionOfState", ref _ScriptStructPtr);
 	}
@@ -110,12 +110,12 @@ public class FSpriteTransitionOfState : UnrealScriptStructProxy, IUnrealScriptSt
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FSpriteTransitionOfState(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FSpriteTransitionOfState(Pointer, MemoryOwner);
 	}

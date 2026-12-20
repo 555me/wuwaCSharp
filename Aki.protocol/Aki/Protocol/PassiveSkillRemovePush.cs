@@ -11,7 +11,7 @@ public sealed class PassiveSkillRemovePush : IMessage<PassiveSkillRemovePush>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PassiveSkillIdFieldNumber = 8;
+	public const int PassiveSkillIdFieldNumber = 7;
 
 	private long passiveSkillId_;
 
@@ -153,7 +153,7 @@ public sealed class PassiveSkillRemovePush : IMessage<PassiveSkillRemovePush>, I
 	{
 		if (PassiveSkillId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(PassiveSkillId);
 		}
 		if (TargetEntityId != 0L)
@@ -224,7 +224,7 @@ public sealed class PassiveSkillRemovePush : IMessage<PassiveSkillRemovePush>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 56u:
 				PassiveSkillId = input.ReadInt64();
 				break;
 			case 72u:

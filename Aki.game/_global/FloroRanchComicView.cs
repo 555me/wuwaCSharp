@@ -124,7 +124,7 @@ public class FloroRanchComicView(UiViewInfo info) : UiViewBase(info)
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)72, "弗洛洛漫画缺少下一个界面的声明", new ReadOnlySpan<(string, object)>(("viewName", (object)ViewInfo.Name)));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)72, "弗洛洛漫画缺少下一个界面的声明", new ReadOnlySpan<(string, object)>(("viewName", (object)ViewInfo.Name)));
 		}
 	}
 

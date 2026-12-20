@@ -69,7 +69,7 @@ public class MotorFightArchiveTip : UiViewBase
 		MotorFightLastSaveData lastSavedLevelData = ActivityData.GetLastSavedLevelData();
 		if (lastSavedLevelData == null)
 		{
-			Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗存档数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗存档数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LastSavedLevelId = lastSavedLevelData.LevelId;

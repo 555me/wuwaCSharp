@@ -21,11 +21,6 @@ public struct IAngularConstraintMotion : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAngularConstraintMotion GetRootAsIAngularConstraintMotion(ByteBuffer _bb)
 	{
 		return GetRootAsIAngularConstraintMotion(_bb, default);
@@ -47,53 +42,5 @@ public struct IAngularConstraintMotion : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAngularConstraintMotion> CreateIAngularConstraintMotion(FlatBufferBuilder builder, EAngularConstraintMotion Type = EAngularConstraintMotion.ACM_Free)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIAngularConstraintMotion(builder);
-	}
-
-	public static void StartIAngularConstraintMotion(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAngularConstraintMotion type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IAngularConstraintMotion> EndIAngularConstraintMotion(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAngularConstraintMotion>(builder.EndTable());
-	}
-
-	public IAngularConstraintMotionT UnPack()
-	{
-		IAngularConstraintMotionT angularConstraintMotionT = new IAngularConstraintMotionT();
-		UnPackTo(angularConstraintMotionT);
-		return angularConstraintMotionT;
-	}
-
-	public void UnPackTo(IAngularConstraintMotionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IAngularConstraintMotion> Pack(FlatBufferBuilder builder, IAngularConstraintMotionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAngularConstraintMotion(builder, _o.Type);
 	}
 }

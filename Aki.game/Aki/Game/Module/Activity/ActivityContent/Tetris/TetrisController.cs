@@ -137,7 +137,7 @@ public class TetrisController : ControllerBase
 
 	public void SendCompleteRequest(TetrisFinishRequest request, Action? callback = null)
 	{
-		Net.Instance.Call((ERequestMessageId)15095, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15878, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0019: Unknown result type (might be due to invalid IL or missing references)
@@ -146,7 +146,7 @@ public class TetrisController : ControllerBase
 			{
 				if ((int)val.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 16139);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 15427);
 				}
 				callback?.Invoke();
 			}

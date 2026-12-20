@@ -40,7 +40,8 @@ public class NewFlagModel : ModelBase
 		ELocalStoragePlayerKey.RoguelikeShopItemChecked,
 		ELocalStoragePlayerKey.FishingHandBookItemRecord,
 		ELocalStoragePlayerKey.FishingShipSkinRecord,
-		ELocalStoragePlayerKey.CalabashSkinRedDot
+		ELocalStoragePlayerKey.CalabashSkinRedDot,
+		ELocalStoragePlayerKey.RouletteVehicleIntegrationNew
 	};
 
 	private readonly Dictionary<ELocalStoragePlayerKey, EClientStorageSystemIdType> localToServerStorageKey = new Dictionary<ELocalStoragePlayerKey, EClientStorageSystemIdType>

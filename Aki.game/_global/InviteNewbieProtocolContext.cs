@@ -29,7 +29,7 @@ public class InviteNewbieProtocolContext : ActivityBaseData
 		{
 			InviteCodeInternal = value;
 			EventSystem.Instance.Emit(EEventName.InviteNewbieInviteCodeChanged, value);
-			Log.Instance.Info((ELogModule)238, (ELogAuthor)65, "邀请码变更", new ReadOnlySpan<(string, object)>(("InviteCode", (object)value)));
+			Log.Instance.Info((ELogModule)241, (ELogAuthor)65, "邀请码变更", new ReadOnlySpan<(string, object)>(("InviteCode", (object)value)));
 		}
 	}
 

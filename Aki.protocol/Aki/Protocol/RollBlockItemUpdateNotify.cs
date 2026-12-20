@@ -11,11 +11,11 @@ public sealed class RollBlockItemUpdateNotify : IMessage<RollBlockItemUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 11;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int ComponentFieldNumber = 7;
+	public const int ComponentFieldNumber = 4;
 
 	private RbItemComponentPb component_;
 
@@ -153,12 +153,12 @@ public sealed class RollBlockItemUpdateNotify : IMessage<RollBlockItemUpdateNoti
 	{
 		if (component_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)Component);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RollBlockItemUpdateNotify : IMessage<RollBlockItemUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 34u:
 				if (component_ == null)
 				{
 					Component = new RbItemComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)Component);
 				break;
-			case 88u:
+			case 56u:
 				EntityId = input.ReadInt64();
 				break;
 			}

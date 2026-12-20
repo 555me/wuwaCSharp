@@ -34,11 +34,6 @@ public struct IOpenDungeonEntrance : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOpenDungeonEntrance GetRootAsIOpenDungeonEntrance(ByteBuffer _bb)
 	{
 		return GetRootAsIOpenDungeonEntrance(_bb, default);
@@ -60,60 +55,5 @@ public struct IOpenDungeonEntrance : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOpenDungeonEntrance> CreateIOpenDungeonEntrance(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode, int EntranceId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntranceId(builder, EntranceId);
-		AddType(builder, Type);
-		return EndIOpenDungeonEntrance(builder);
-	}
-
-	public static void StartIOpenDungeonEntrance(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntranceId(FlatBufferBuilder builder, int entranceId)
-	{
-		builder.AddInt(1, entranceId, 0);
-	}
-
-	public static Offset<IOpenDungeonEntrance> EndIOpenDungeonEntrance(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOpenDungeonEntrance>(builder.EndTable());
-	}
-
-	public IOpenDungeonEntranceT UnPack()
-	{
-		IOpenDungeonEntranceT openDungeonEntranceT = new IOpenDungeonEntranceT();
-		UnPackTo(openDungeonEntranceT);
-		return openDungeonEntranceT;
-	}
-
-	public void UnPackTo(IOpenDungeonEntranceT _o)
-	{
-		_o.Type = Type;
-		_o.EntranceId = EntranceId;
-	}
-
-	public static Offset<IOpenDungeonEntrance> Pack(FlatBufferBuilder builder, IOpenDungeonEntranceT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOpenDungeonEntrance(builder, _o.Type, _o.EntranceId);
 	}
 }

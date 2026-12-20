@@ -504,7 +504,7 @@ public class RoleElementView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				}
 				catch (Exception)
 				{
-					Log.Instance.Error((ELogModule)63, (ELogAuthor)98, "给角色属性切换预览特效寻找坐标参考case点失败，中断后续流程", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)65, (ELogAuthor)98, "给角色属性切换预览特效寻找坐标参考case点失败，中断后续流程", default(ReadOnlySpan<(string, object)>));
 				}
 				roleElementView.IsPreviewEffectSpawning = false;
 				if (roleElementView.IsDestroyOrDestroying)
@@ -623,7 +623,7 @@ public class RoleElementView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_00d1;
 				}
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleElementView")));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleElementView")));
 				goto end_IL_000e;
 				IL_012d:
 				val.GetResult();
@@ -1116,13 +1116,13 @@ public class RoleElementView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		UUIDraggableComponent draggable = GetDraggable(4);
 		if (item == null || draggable == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)98, "拖拽组件或吸附点为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleElementView")));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)98, "拖拽组件或吸附点为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleElementView")));
 			return;
 		}
 		UUIItem item2 = GetItem(5);
 		if (item2 == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)98, "内容容器UUIItem为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleElementView")));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)98, "内容容器UUIItem为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleElementView")));
 			return;
 		}
 		List<UUIItem> list = new List<UUIItem>();

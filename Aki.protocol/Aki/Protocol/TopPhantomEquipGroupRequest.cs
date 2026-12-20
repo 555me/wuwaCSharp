@@ -11,11 +11,11 @@ public sealed class TopPhantomEquipGroupRequest : IMessage<TopPhantomEquipGroupR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IndexFieldNumber = 4;
+	public const int IndexFieldNumber = 10;
 
 	private int index_;
 
-	public const int RoleIdFieldNumber = 1;
+	public const int RoleIdFieldNumber = 7;
 
 	private int roleId_;
 
@@ -153,12 +153,12 @@ public sealed class TopPhantomEquipGroupRequest : IMessage<TopPhantomEquipGroupR
 	{
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RoleId);
 		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TopPhantomEquipGroupRequest : IMessage<TopPhantomEquipGroupR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 56u:
 				RoleId = input.ReadInt32();
 				break;
-			case 32u:
+			case 80u:
 				Index = input.ReadInt32();
 				break;
 			}

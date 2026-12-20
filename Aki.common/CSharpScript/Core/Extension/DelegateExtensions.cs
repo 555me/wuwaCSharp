@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Reflection;
 
 namespace CSharpScript.Core.Extension;
@@ -10,6 +9,6 @@ public static class DelegateExtensions
 	{
 		MethodInfo method = delegateObj.Method;
 		ParameterInfo[] parameters = method.GetParameters();
-		return $"{method.DeclaringType?.FullName ?? "Unknown"}.{method.Name}({string.Join(", ", parameters.Select((ParameterInfo p) => p.ParameterType.Name + " " + p.Name))})";
+		return $"{method.DeclaringType?.FullName ?? "Unknown"}.{method.Name}({string.Join(", ", NoLinq.Select(parameters, (ParameterInfo p) => p.ParameterType.Name + " " + p.Name))})";
 	}
 }

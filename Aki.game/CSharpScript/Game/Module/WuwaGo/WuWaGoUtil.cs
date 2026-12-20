@@ -792,7 +792,7 @@ public class WuWaGoUtil : IStaticVariableResetter
 			if (characterMovement.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)5))
 			{
 				characterMovement.SetMovementMode((EMovementMode)1, (byte)0);
-				Log.Instance.Info((ELogModule)348, (ELogAuthor)19, callerName + ": 重置RootMotion移动模式", new ReadOnlySpan<(string, object)>(("roleId", (object)role.Id)));
+				Log.Instance.Info((ELogModule)351, (ELogAuthor)19, callerName + ": 重置RootMotion移动模式", new ReadOnlySpan<(string, object)>(("roleId", (object)role.Id)));
 			}
 		}
 	}
@@ -839,13 +839,13 @@ public class WuWaGoUtil : IStaticVariableResetter
 	{
 		if (role == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, callerName + ": role 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, callerName + ": role 为空", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		UKuroAnimInstanceChar animInstance = role.GetAnimInstance();
 		if (animInstance == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, callerName + ": AnimInstance 为空", new ReadOnlySpan<(string, object)>(("actor", (object)role.GetActorName())));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, callerName + ": AnimInstance 为空", new ReadOnlySpan<(string, object)>(("actor", (object)role.GetActorName())));
 			return null;
 		}
 		return (UAnimInstance?)(object)animInstance;

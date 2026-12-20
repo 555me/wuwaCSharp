@@ -25,6 +25,10 @@ public abstract class ElevatorMoveStrategyBase : IElevatorMoveStrategy
 	{
 	}
 
+	public virtual void OnMovePaused()
+	{
+	}
+
 	public virtual void PrepareMoveToFloor(Action onReady)
 	{
 		onReady();

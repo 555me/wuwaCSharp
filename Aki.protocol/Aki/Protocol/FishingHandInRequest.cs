@@ -13,27 +13,27 @@ public sealed class FishingHandInRequest : IMessage<FishingHandInRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 15;
+	public const int IdFieldNumber = 8;
 
 	private int id_;
 
-	public const int LeftFishingItemsFieldNumber = 14;
+	public const int LeftFishingItemsFieldNumber = 9;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_leftFishingItems_codec = FieldCodec.ForMessage<FishingItemInfo>(114u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_leftFishingItems_codec = FieldCodec.ForMessage<FishingItemInfo>(74u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> leftFishingItems_ = new RepeatedField<FishingItemInfo>();
 
-	public const int RightFishingItemsFieldNumber = 5;
+	public const int RightFishingItemsFieldNumber = 14;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_rightFishingItems_codec = FieldCodec.ForMessage<FishingItemInfo>(42u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_rightFishingItems_codec = FieldCodec.ForMessage<FishingItemInfo>(114u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> rightFishingItems_ = new RepeatedField<FishingItemInfo>();
 
-	public const int RemoveIncrIdFieldNumber = 7;
+	public const int RemoveIncrIdFieldNumber = 1;
 
 	private int removeIncrId_;
 
-	public const int ActionIncrIdFieldNumber = 2;
+	public const int ActionIncrIdFieldNumber = 12;
 
 	private int actionIncrId_;
 
@@ -212,23 +212,23 @@ public sealed class FishingHandInRequest : IMessage<FishingHandInRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (RemoveIncrId != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(RemoveIncrId);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Id);
+		}
+		leftFishingItems_.WriteTo(ref output, _repeated_leftFishingItems_codec);
 		if (ActionIncrId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActionIncrId);
 		}
 		rightFishingItems_.WriteTo(ref output, _repeated_rightFishingItems_codec);
-		if (RemoveIncrId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(RemoveIncrId);
-		}
-		leftFishingItems_.WriteTo(ref output, _repeated_leftFishingItems_codec);
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(Id);
-		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -304,20 +304,20 @@ public sealed class FishingHandInRequest : IMessage<FishingHandInRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ActionIncrId = input.ReadInt32();
-				break;
-			case 42u:
-				rightFishingItems_.AddEntriesFrom(ref input, _repeated_rightFishingItems_codec);
-				break;
-			case 56u:
+			case 8u:
 				RemoveIncrId = input.ReadInt32();
 				break;
-			case 114u:
+			case 64u:
+				Id = input.ReadInt32();
+				break;
+			case 74u:
 				leftFishingItems_.AddEntriesFrom(ref input, _repeated_leftFishingItems_codec);
 				break;
-			case 120u:
-				Id = input.ReadInt32();
+			case 96u:
+				ActionIncrId = input.ReadInt32();
+				break;
+			case 114u:
+				rightFishingItems_.AddEntriesFrom(ref input, _repeated_rightFishingItems_codec);
 				break;
 			}
 		}

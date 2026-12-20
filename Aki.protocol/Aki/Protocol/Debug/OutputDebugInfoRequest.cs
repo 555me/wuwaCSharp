@@ -11,7 +11,7 @@ public sealed class OutputDebugInfoRequest : IMessage<OutputDebugInfoRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ClientInfoFieldNumber = 13;
+	public const int ClientInfoFieldNumber = 9;
 
 	private string clientInfo_ = "";
 
@@ -126,7 +126,7 @@ public sealed class OutputDebugInfoRequest : IMessage<OutputDebugInfoRequest>, I
 	{
 		if (ClientInfo.Length != 0)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)74);
 			output.WriteString(ClientInfo);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class OutputDebugInfoRequest : IMessage<OutputDebugInfoRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

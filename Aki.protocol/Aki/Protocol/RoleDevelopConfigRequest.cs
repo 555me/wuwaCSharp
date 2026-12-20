@@ -11,7 +11,7 @@ public sealed class RoleDevelopConfigRequest : IMessage<RoleDevelopConfigRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int VersionFieldNumber = 2;
+	public const int VersionFieldNumber = 8;
 
 	private static readonly string VersionDefaultValue = "";
 
@@ -139,7 +139,7 @@ public sealed class RoleDevelopConfigRequest : IMessage<RoleDevelopConfigRequest
 	{
 		if (HasVersion)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)66);
 			output.WriteString(Version);
 		}
 		if (_unknownFields != null)
@@ -192,7 +192,7 @@ public sealed class RoleDevelopConfigRequest : IMessage<RoleDevelopConfigRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

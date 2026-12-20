@@ -65,41 +65,9 @@ public class ActivityNewPlayerSupportData : ActivityBaseData
 
 	private void ParseTrialRoles(RepeatedField<NewTrialRoleInfo> roleList)
 	{
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		List<ITrialRoleCreateData> list = new List<ITrialRoleCreateData>();
-		HashSet<int> hashSet = new HashSet<int>();
-		foreach (NewTrialRoleInfo role in roleList)
-		{
-			list.Add(new TrialRoleCreateData
-			{
-				TrialRoleId = role.TrialRoleId,
-				IsUnlocked = true
-			});
-			int? num = TrialRoleConfig.Instance?.GetTrialRoleGroupId(role.TrialRoleId);
-			if (num.HasValue)
-			{
-				hashSet.Add(num.Value);
-			}
-		}
-		Dictionary<int, List<TrialRoleInfo>> dictionary = TrialRoleConfig.Instance?.GetTrialRoleAllConfigByType(ETrialRoleType.NewbieSupportTrial);
-		if (dictionary != null)
-		{
-			foreach (KeyValuePair<int, List<TrialRoleInfo>> item in dictionary)
-			{
-				int key = item.Key;
-				List<TrialRoleInfo> value = item.Value;
-				if (!hashSet.Contains(key) && value.Count > 0)
-				{
-					TrialRoleCreateData trialRoleCreateData = new TrialRoleCreateData();
-					TrialRoleInfo val = value[0];
-					trialRoleCreateData.TrialRoleId = val.Id;
-					trialRoleCreateData.IsUnlocked = false;
-					list.Add(trialRoleCreateData);
-				}
-			}
-		}
-		TrialRoleModel.Instance.AddTrialRoles(list);
+		List<int> trialRoleGroupIds = ActivityNewPlayerSupportConfig.Instance.GetTrialRoleGroupIds(Id);
+		List<ITrialRoleCreateData> dataList = TrialRoleConfig.Instance.BuildTrialRoleCreateDataList((IEnumerable<NewTrialRoleInfo>)roleList, trialRoleGroupIds);
+		TrialRoleModel.Instance.AddTrialRoles(dataList);
 	}
 
 	private void ParseTaskInfos(RepeatedField<ConditionTask> tasks)

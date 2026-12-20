@@ -41,7 +41,9 @@ public class BulletInitParams
 
 	public readonly EBulletCreateSource CreateSource;
 
-	public BulletInitParams(Entity owner, string bulletRowName, Nullable initialTransform, Nullable initTargetLocation, int skillId = 0, int parentId = 0, int targetId = 0, int baseTransformId = 0, int baseVelocityId = 0, Vector? size = null, bool fromRemote = false, EBulletSyncType syncType = EBulletSyncType.Local, long? contextId = null, long? skillContextId = null, EBulletCreateSource source = (EBulletCreateSource)0, Nullable locationOffset = null, Nullable beginRotatorOffset = null, ISkillBattleContext? battleContext = null, EBulletCreateSource createSource = EBulletCreateSource.Others)
+	public readonly Nullable TrackTargetSocketName;
+
+	public BulletInitParams(Entity owner, string bulletRowName, Nullable initialTransform, Nullable initTargetLocation, int skillId = 0, int parentId = 0, int targetId = 0, int baseTransformId = 0, int baseVelocityId = 0, Vector? size = null, bool fromRemote = false, EBulletSyncType syncType = EBulletSyncType.Local, long? contextId = null, long? skillContextId = null, EBulletCreateSource source = (EBulletCreateSource)0, Nullable locationOffset = null, Nullable beginRotatorOffset = null, ISkillBattleContext? battleContext = null, EBulletCreateSource createSource = EBulletCreateSource.Others, Nullable trackTargetSocketName = null)
 	{
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
@@ -64,5 +66,6 @@ public class BulletInitParams
 		BeginRotatorOffset = beginRotatorOffset;
 		BattleContext = battleContext;
 		CreateSource = createSource;
+		TrackTargetSocketName = trackTargetSocketName;
 	}
 }

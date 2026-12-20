@@ -17,13 +17,15 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 
 	private const int NAVIGATION_COMPLETE_DISTANCE = 20;
 
-	private Vector? RangeCenter;
+	private Nullable RangeCenter;
 
-	private Vector? TargetLocation;
+	private FVectorDouble TargetLocation;
 
 	private bool FoundPath;
 
-	private List<Vector>? NavigationPath;
+	private readonly List<FVectorDouble> NavigationPath = new List<FVectorDouble>();
+
+	private readonly List<Vector> NavigationResult = new List<Vector>();
 
 	private int CurrentNavigationIndex;
 
@@ -33,15 +35,11 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 
 	private BaseUnifiedStateComponent? UnifiedStateComp;
 
-	private Vector? CacheVector;
+	private FVectorDouble CacheVector;
 
 	private double NavigationEndTime;
 
 	private bool IsInitTsVariables;
-
-	private string TsRangeCenterKey = "";
-
-	private float TsRangeRadius;
 
 	private float TsAngle;
 
@@ -55,6 +53,8 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 
 	private bool TsDebugMode;
 
+	private bool TsRun;
+
 	public new const string __ObjectPath = "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/TsTaskTerritoryWander.TsTaskTerritoryWander_C";
 
 	private static nint _ClassPtr;
@@ -65,6 +65,8 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 
 	private static int __PropertyOffset_RangeRadius;
 
+	private static int __PropertyOffset_UseCurrentLocationAsCenter;
+
 	private static int __PropertyOffset_Angle;
 
 	private static int __PropertyOffset_InnerDiameter;
@@ -72,6 +74,8 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 	private static int __PropertyOffset_OuterDiameter;
 
 	private static int __PropertyOffset_ForceNavigation;
+
+	private static int __PropertyOffset_Run;
 
 	private static int __PropertyOffset_TurnSpeed;
 
@@ -100,6 +104,19 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 		set
 		{
 			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_RangeRadius) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool UseCurrentLocationAsCenter
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_UseCurrentLocationAsCenter);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_UseCurrentLocationAsCenter) = value;
 		}
 	}
 
@@ -156,6 +173,19 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 	}
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool Run
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_Run);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_Run) = value;
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe float TurnSpeed
 	{
 		get
@@ -186,14 +216,13 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 		if (!IsInitTsVariables || GlobalData.IsPlayInEditor)
 		{
 			IsInitTsVariables = true;
-			TsRangeCenterKey = RangeCenterKey;
-			TsRangeRadius = RangeRadius;
 			TsAngle = Angle;
 			TsInnerDiameter = InnerDiameter;
 			TsOuterDiameter = OuterDiameter;
 			TsForceNavigation = ForceNavigation;
 			TsTurnSpeed = TurnSpeed;
 			TsDebugMode = DebugMode;
+			TsRun = Run;
 		}
 	}
 
@@ -223,6 +252,9 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 	{
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
 		InitTsVariables();
 		AiController aiController = (ownerController as TsAiController)?.AiController;
 		if (aiController == null)
@@ -245,29 +277,29 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 		CreatureDataComponent component = entity.GetComponent<CreatureDataComponent>();
 		MoveComp = entity.GetComponent<CharacterMoveComponent>();
 		UnifiedStateComp = entity.GetComponent<BaseUnifiedStateComponent>();
-		if (RangeCenter == null)
+		if (!RangeCenter.HasValue)
 		{
-			if (TsRangeCenterKey != "")
+			if (RangeCenterKey != "")
 			{
 				int id = ((ObjectBase)entity).Id;
-				Vector vectorValueByEntity = BlackboardController.Instance.GetVectorValueByEntity(id, TsRangeCenterKey);
+				Vector vectorValueByEntity = BlackboardController.Instance.GetVectorValueByEntity(id, RangeCenterKey);
 				if (vectorValueByEntity == null)
 				{
-					Log.Instance.Error((ELogModule)27, (ELogAuthor)30, "不存在Blackboard Value", new ReadOnlySpan<(string, object)>(("Key", (object)TsRangeCenterKey)));
+					Log.Instance.Error((ELogModule)27, (ELogAuthor)30, "[TaskTerritoryWander] 不存在Blackboard Value", new ReadOnlySpan<(string, object)>(("Key", (object)RangeCenterKey)));
 					Finish(bSuccess: false);
 					return;
 				}
-				RangeCenter = Vector.Create((IVector)(object)vectorValueByEntity);
+				RangeCenter = new FVectorDouble((double)vectorValueByEntity.X, (double)vectorValueByEntity.Y, (double)vectorValueByEntity.Z);
+			}
+			else if (UseCurrentLocationAsCenter)
+			{
+				RangeCenter = ActorComp.ActorLocation;
 			}
 			else
 			{
 				Vector initLocation = component.GetInitLocation();
-				RangeCenter = Vector.Create((double)initLocation.X, (double)initLocation.Y, (double)initLocation.Z);
+				RangeCenter = new FVectorDouble((double)initLocation.X, (double)initLocation.Y, (double)initLocation.Z);
 			}
-		}
-		if (CacheVector == null)
-		{
-			CacheVector = Vector.Create();
 		}
 		FindWanderLocation();
 		FindWanderPath();
@@ -300,7 +332,20 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 
 	protected virtual void ReceiveTickAI_Implementation(AAIController? ownerController, APawn? controlledPawn, float deltaSeconds)
 	{
-		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
 		if (!(ownerController is TsAiController))
 		{
 			Finish(bSuccess: false);
@@ -325,12 +370,29 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 		BaseUnifiedStateComponent? unifiedStateComp = UnifiedStateComp;
 		if (unifiedStateComp != null && ((EntityComponent)unifiedStateComp).Valid)
 		{
-			UnifiedStateComp.SetMoveState(ECharMoveState.Walk);
+			if (TsRun)
+			{
+				UnifiedStateComp.SetMoveState(ECharMoveState.Run);
+			}
+			else
+			{
+				UnifiedStateComp.SetMoveState(ECharMoveState.Walk);
+			}
 		}
-		Vector val = NavigationPath[CurrentNavigationIndex];
-		CacheVector.FromUeVector(val);
-		CacheVector.Subtraction(ActorComp.ActorLocationProxy, CacheVector);
-		GravityUtils.Instance.ConvertToPlanarVectorForActor(ActorComp, CacheVector);
+		FVectorDouble val = NavigationPath[CurrentNavigationIndex];
+		FVectorDouble actorLocation = ActorComp.ActorLocation;
+		CacheVector = (ref val) - (ref actorLocation);
+		if (MoveComp == null || MoveComp.IsStandardGravity)
+		{
+			CacheVector.Z = 0.0;
+		}
+		else
+		{
+			Vector gravityDirect = MoveComp.GravityDirect;
+			ref FVectorDouble cacheVector = ref CacheVector;
+			actorLocation = new FVectorDouble(gravityDirect.X, gravityDirect.Y, gravityDirect.Z);
+			CacheVector = FVectorDouble.VectorPlaneProject(ref cacheVector, ref actorLocation);
+		}
 		double num = CacheVector.Size();
 		CacheVector.Normalize(9.99999993922529E-09);
 		if (CurrentNavigationIndex == NavigationPath.Count - 1 && num < 20.0)
@@ -343,7 +405,8 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 			CurrentNavigationIndex++;
 		}
 		ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(CacheVector));
-		AiControllerLibrary.TurnToDirect(ActorComp, CacheVector, TsTurnSpeed);
+		ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit(FVectorDouble.op_Implicit(ref CacheVector)), clearGravityDirect: true);
+		ActorComp.SetOverrideTurnSpeed(TsTurnSpeed);
 	}
 
 	private (double X, double Y) RandomPointInFanRing(double inner, double outer, double minAngle, double maxAngle)
@@ -389,25 +452,36 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 
 	protected void FindWanderLocation_Implementation()
 	{
-		if (TargetLocation == null)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		FVectorDouble actorLocation = ActorComp.ActorLocation;
+		(double, double) tuple = RandomPointInFanRing(TsInnerDiameter, TsOuterDiameter, (double)((ActorComp.ActorRotation.Yaw - TsAngle / 2f) / 180f) * 3.14, (double)((ActorComp.ActorRotation.Yaw + TsAngle / 2f) / 180f) * 3.14);
+		TargetLocation.X = actorLocation.X + tuple.Item1;
+		TargetLocation.Y = actorLocation.Y + tuple.Item2;
+		TargetLocation.Z = actorLocation.Z;
+		FVectorDouble value = RangeCenter.Value;
+		if (FVectorDouble.DistSquared2D(ref TargetLocation, ref value) >= (double)(RangeRadius * RangeRadius))
 		{
-			TargetLocation = Vector.Create();
-		}
-		Vector actorLocationProxy = ActorComp.ActorLocationProxy;
-		(double, double) tuple = RandomPointInFanRing(TsInnerDiameter, TsOuterDiameter, (double)((ActorComp.ActorRotationProxy.Yaw - TsAngle / 2f) / 180f) * 3.14, (double)((ActorComp.ActorRotationProxy.Yaw + TsAngle / 2f) / 180f) * 3.14);
-		TargetLocation.X = actorLocationProxy.X + tuple.Item1;
-		TargetLocation.Y = actorLocationProxy.Y + tuple.Item2;
-		TargetLocation.Z = actorLocationProxy.Z;
-		if (Vector.DistSquared2D(TargetLocation, RangeCenter) >= (double)(TsRangeRadius * TsRangeRadius))
-		{
-			TargetLocation.X = actorLocationProxy.X - tuple.Item1;
-			TargetLocation.Y = actorLocationProxy.Y - tuple.Item2;
-			if (Vector.DistSquared2D(TargetLocation, RangeCenter) >= (double)(TsRangeRadius * TsRangeRadius))
+			TargetLocation.X = actorLocation.X - tuple.Item1;
+			TargetLocation.Y = actorLocation.Y - tuple.Item2;
+			if (FVectorDouble.DistSquared2D(ref TargetLocation, ref value) >= (double)(RangeRadius * RangeRadius))
 			{
-				TargetLocation.X = RangeCenter.X;
-				TargetLocation.Y = RangeCenter.Y;
+				TargetLocation.X = value.X;
+				TargetLocation.Y = value.Y;
 			}
-			TargetLocation.Z = actorLocationProxy.Z;
+			TargetLocation.Z = actorLocation.Z;
 		}
 		DebugDraw();
 	}
@@ -431,19 +505,24 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 
 	protected void FindWanderPath_Implementation()
 	{
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		if (NavigationPath == null)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		NavigationResult.Clear();
+		FoundPath = AiControllerLibrary.NavigationFindPath((UObject)(object)this, ActorComp.ActorLocation, TargetLocation, NavigationResult);
+		NavigationPath.Clear();
+		if (FoundPath)
 		{
-			NavigationPath = new List<Vector>();
+			foreach (Vector item in NavigationResult)
+			{
+				NavigationPath.Add(new FVectorDouble(item.X, item.Y, item.Z));
+			}
+			return;
 		}
-		FoundPath = AiControllerLibrary.NavigationFindPath((UObject)(object)this, ActorComp.ActorLocation, TargetLocation.ToUeVector(false), NavigationPath);
-		if (!FoundPath)
-		{
-			NavigationPath.Clear();
-			NavigationPath.Add(ActorComp.ActorLocationProxy);
-			NavigationPath.Add(TargetLocation);
-		}
+		NavigationPath.Add(ActorComp.ActorLocation);
+		NavigationPath.Add(TargetLocation);
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -471,18 +550,18 @@ public class TsTaskTerritoryWander : TsTaskAbortImmediatelyBase, IUnrealUObject,
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
 		if (TsDebugMode && GlobalData.IsPlayInEditor)
 		{
 			UKismetSystemLibrary.D_DrawDebugCone((UObject)(object)this, ActorComp.ActorLocation, ActorComp.ActorForward, TsOuterDiameter, (float)((double)(TsAngle / 360f) * 3.14), 0f, 12, ColorUtils.LinearGreen, 3f, 0f);
 			UKismetSystemLibrary.D_DrawDebugCone((UObject)(object)this, ActorComp.ActorLocation, ActorComp.ActorForward, TsInnerDiameter, (float)((double)(TsAngle / 360f) * 3.14), 0f, 12, ColorUtils.LinearRed, 3f, 0f);
-			UKismetSystemLibrary.D_DrawDebugCircle((UObject)(object)this, RangeCenter.ToUeVector(false), TsRangeRadius, 24, (Nullable)ColorUtils.LinearYellow, 3f, 0f, (Nullable)Vector.Create(1.0, 0.0, 0.0).ToUeVector(false), (Nullable)Vector.Create(0.0, 1.0, 0.0).ToUeVector(false), true);
-			UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)this, TargetLocation.ToUeVector(false), 30f, 10, (Nullable)ColorUtils.LinearRed, 3f, 0f);
+			UKismetSystemLibrary.D_DrawDebugCircle((UObject)(object)this, RangeCenter.Value, RangeRadius, 24, (Nullable)ColorUtils.LinearYellow, 3f, 0f, (Nullable)FVectorDouble.ForwardVector, (Nullable)FVectorDouble.RightVector, true);
+			UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)this, TargetLocation, 30f, 10, (Nullable)ColorUtils.LinearRed, 3f, 0f);
 		}
 	}
 

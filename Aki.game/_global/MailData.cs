@@ -88,7 +88,7 @@ public class MailData : ScrollViewDataBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("MailId", Id);
 		buffer[1] = ("attachmentStatus", attachmentStatus);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件详情：设置附件领取状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件详情：设置附件领取状态", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool GetWasScanned()
@@ -103,7 +103,7 @@ public class MailData : ScrollViewDataBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("MailId", Id);
 		buffer[1] = ("scanned", scanned);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件详情：设置阅读状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件详情：设置阅读状态", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void SetShowSubIconId(int iconId)

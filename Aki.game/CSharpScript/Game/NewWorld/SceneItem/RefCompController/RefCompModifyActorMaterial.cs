@@ -22,6 +22,8 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 		public required UMaterialInstanceDynamic TargetMaterialInstanceDynamic;
 
 		public required FName MaterialParamName;
+
+		public required int EntityId;
 	}
 
 	public enum ESplineProgress
@@ -76,8 +78,8 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 
 	private void TickActorMaterialParamBySplineProgress(float delta)
 	{
-		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
 		if (ActorMaterialParamBySplineProgressMapInternal == null || ActorMaterialParamBySplineProgressMapInternal.Count <= 0)
 		{
 			return;
@@ -94,7 +96,7 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 				USplineComponent splineComp = item.SplineComp;
 				if (splineComp != null && ((UnrealObject)splineComp).IsValid())
 				{
-					float splineProgressValue = GetSplineProgressValue(item.SplineComp, item.SplineProgressType);
+					float splineProgressValue = GetSplineProgressValue(item.SplineComp, item.SplineProgressType, item.EntityId);
 					if (SundryModel.Instance.GetModuleDebugLevel("RefCompModifyActorMaterial") > 0)
 					{
 						Log instance = Log.Instance;
@@ -104,7 +106,7 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 						buffer[2] = ("MaterialParamName", item.MaterialParamName);
 						buffer[3] = ("CustomTime", splineProgressValue);
 						buffer[4] = ("Delta", delta);
-						instance.Info((ELogModule)74, (ELogAuthor)73, "[RefCompModifyActorMaterial:OnTick] 设置材质参数", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)76, (ELogAuthor)73, "[RefCompModifyActorMaterial:OnTick] 设置材质参数", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					item.TargetMaterialInstanceDynamic.SetScalarParameterValue(item.MaterialParamName, splineProgressValue);
 				}
@@ -158,31 +160,32 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 		return EnterModifyActorMaterialParamBySplineProgress((IModifyActorMaterialParamBySplineProgressEnterSpline)(object)((config2 is IModifyActorMaterialParamBySplineProgressEnterSpline) ? config2 : null));
 	}
 
-	private bool EnterModifyActorMaterialParamBySplineProgress(IModifyActorMaterialParamBySplineProgressEnterSpline config, ESplineProgress splineProgressType = ESplineProgress.PlayerLocation)
+	private bool EnterModifyActorMaterialParamBySplineProgress(IModifyActorMaterialParamBySplineProgressEnterSpline config)
 	{
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f4: Expected Obj, but got Unknown
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Invalid comparison between Unknown and I4
+		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0390: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0395: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d8: Expected Obj, but got Unknown
 		int? num = null;
-		switch (splineProgressType)
+		ESplineProgress splineProgressType = ESplineProgress.PlayerLocation;
+		if (((IModifyActorMaterialParamBySplineProgressConfig)config).MoveTarget == null || (int)((IModifyActorMaterialParamBySplineProgressConfig)config).MoveTarget.Type == 0)
 		{
-		case ESplineProgress.PlayerLocation:
 			num = Global.BaseCharacter?.EntityId;
-			break;
-		case ESplineProgress.VehicleLocation:
-		{
-			CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
-			if (characterActorComponent != null && ((EntityComponent)characterActorComponent).Valid)
-			{
-				num = ((ObjectBase)(((EntityComponent)characterActorComponent).Entity.CheckGetComponent<CharacterDriveVehicleComponent>()?.VehicleEntity?)).Id;
-			}
-			break;
+			splineProgressType = ESplineProgress.PlayerLocation;
 		}
+		else if ((int)((IModifyActorMaterialParamBySplineProgressConfig)config).MoveTarget.Type == 1)
+		{
+			IModifyActorMaterialParamBySplineProgressTarget moveTarget = ((IModifyActorMaterialParamBySplineProgressConfig)config).MoveTarget;
+			IModifyActorMaterialParamBySplineProgressTarget obj = ((moveTarget is IModifyActorMaterialParamByEntitySplineProgress) ? moveTarget : null);
+			num = ((obj != null) ? new int?(((IModifyActorMaterialParamByEntitySplineProgress)obj).Id) : ((int?)null));
+			splineProgressType = ESplineProgress.SpecificEntityLocation;
 		}
 		if ((!num.HasValue || num.GetValueOrDefault() == 0) ? true : false)
 		{
@@ -197,20 +200,20 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ActorRef", actorRef.ActorRef);
 				buffer[1] = ("MaterialParam", actorRef.MaterialParam);
-				instance.Error((ELogModule)74, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress] 材质参数为空", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)76, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress] 材质参数为空", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			AActor actorByActorRef = GetActorByActorRef(actorRef.ActorRef, "[EnterModifyActorMaterialParamBySplineProgress]");
 			if (actorByActorRef == null || !((UnrealObject)actorByActorRef).IsValid())
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress]无效Actor", new ReadOnlySpan<(string, object)>(("ActorRef", (object)actorRef.ActorRef)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress]无效Actor", new ReadOnlySpan<(string, object)>(("ActorRef", (object)actorRef.ActorRef)));
 				continue;
 			}
 			UActorComponent componentByClass = actorByActorRef.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UMeshComponent.StaticClass()));
 			UMeshComponent val = (UMeshComponent)(object)((componentByClass is UMeshComponent) ? componentByClass : null);
 			if (val == null || !((UnrealObject)val).IsValid())
 			{
-				Log.Instance.Error((ELogModule)74, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress]无效MeshComponent", new ReadOnlySpan<(string, object)>(("ActorRef", (object)actorRef.ActorRef)));
+				Log.Instance.Error((ELogModule)76, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress]无效MeshComponent", new ReadOnlySpan<(string, object)>(("ActorRef", (object)actorRef.ActorRef)));
 				continue;
 			}
 			TArray<UMaterialInterface> materials = val.GetMaterials();
@@ -224,7 +227,7 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("ActorRef", actorRef.ActorRef);
 					buffer2[1] = ("MaterialIndex", i);
-					instance2.Error((ELogModule)74, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress]无效Material", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)76, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress]无效Material", (ReadOnlySpan<(string, object)>)buffer2);
 					continue;
 				}
 				UMaterialInstanceDynamic val3 = ((UPrimitiveComponent)val).CreateDynamicMaterialInstance(i, val2, default(FName));
@@ -234,7 +237,7 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 					buffer3[0] = ("ActorRef", actorRef.ActorRef);
 					buffer3[1] = ("MaterialIndex", i);
-					instance3.Error((ELogModule)74, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress]创建DynamicMaterialInstance失败", (ReadOnlySpan<(string, object)>)buffer3);
+					instance3.Error((ELogModule)76, (ELogAuthor)73, "[EnterModifyActorMaterialParamBySplineProgress]创建DynamicMaterialInstance失败", (ReadOnlySpan<(string, object)>)buffer3);
 					continue;
 				}
 				((UPrimitiveComponent)val).SetMaterial(i, (UMaterialInterface)(object)val3);
@@ -247,7 +250,8 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 					SplineProgressType = splineProgressType,
 					SplineComp = splineComp,
 					TargetMaterialInstanceDynamic = val3,
-					MaterialParamName = FNameUtil.GetDynamicFName(actorRef.MaterialParam).Value
+					MaterialParamName = FNameUtil.GetDynamicFName(actorRef.MaterialParam).Value,
+					EntityId = num.Value
 				});
 				if (SplineProgressTimerHandle == null)
 				{
@@ -268,16 +272,16 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 		return false;
 	}
 
-	public static float GetSplineProgressValue(USplineComponent splineComp, ESplineProgress splineProgressType)
+	public static float GetSplineProgressValue(USplineComponent splineComp, ESplineProgress splineProgressType, int entityId)
 	{
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
 		if (splineComp == null || !((UnrealObject)splineComp).IsValid())
 		{
 			return 0f;
@@ -293,11 +297,20 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 			CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 			if (characterActorComponent != null && ((EntityComponent)characterActorComponent).Valid)
 			{
-				Entity val2 = ((EntityComponent)characterActorComponent).Entity.CheckGetComponent<CharacterDriveVehicleComponent>()?.VehicleEntity;
-				if (val2 != null && ((ObjectBase)val2).Valid)
+				Entity val3 = ((EntityComponent)characterActorComponent).Entity.CheckGetComponent<CharacterDriveVehicleComponent>()?.VehicleEntity;
+				if (val3 != null && ((ObjectBase)val3).Valid)
 				{
-					val = val2.CheckGetComponent<VehicleActorComponent>()?.ActorLocationProxy;
+					val = val3.CheckGetComponent<VehicleActorComponent>()?.ActorLocationProxy;
 				}
+			}
+			break;
+		}
+		case ESplineProgress.SpecificEntityLocation:
+		{
+			Entity val2 = EntitySystem.Instance.Get(entityId);
+			if (val2 != null)
+			{
+				val = val2.CheckGetComponent<BaseActorComponent>()?.ActorLocationProxy;
 			}
 			break;
 		}
@@ -306,14 +319,14 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 		{
 			return 0f;
 		}
-		FVectorDouble val3 = val.ToUeVector(false);
-		float num = splineComp.D_FindInputKeyClosestToWorldLocation(ref val3);
+		FVectorDouble val4 = val.ToUeVector(false);
+		float num = splineComp.D_FindInputKeyClosestToWorldLocation(ref val4);
 		int moduleDebugLevel = SundryModel.Instance.GetModuleDebugLevel("RefCompModifyActorMaterial");
 		if (moduleDebugLevel > 0)
 		{
-			UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)splineComp, val3, (float)(moduleDebugLevel * 50), 16, (Nullable)ColorUtils.LinearGreen, 0f, 0f);
-			FVectorDouble val4 = splineComp.D_GetLocationAtSplineInputKey(num, (ESplineCoordinateSpace)1);
-			UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)splineComp, val4, (float)(moduleDebugLevel * 50), 16, (Nullable)ColorUtils.LinearRed, 0f, 0f);
+			UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)splineComp, val4, (float)(moduleDebugLevel * 50), 16, (Nullable)ColorUtils.LinearGreen, 0f, 0f);
+			FVectorDouble val5 = splineComp.D_GetLocationAtSplineInputKey(num, (ESplineCoordinateSpace)1);
+			UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)splineComp, val5, (float)(moduleDebugLevel * 50), 16, (Nullable)ColorUtils.LinearRed, 0f, 0f);
 		}
 		float distanceAlongSplineAtSplineInputKey = splineComp.GetDistanceAlongSplineAtSplineInputKey(num);
 		float splineLength = splineComp.GetSplineLength();
@@ -328,12 +341,12 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 	{
 		if (string.IsNullOrEmpty(inMaterialPath) || inMaterialPath == "None")
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)7, "[ReferenceComponent]未配置对应MaterialData", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)7, "[ReferenceComponent]未配置对应MaterialData", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (inRefs.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)7, "[ReferenceComponent]目标actor未配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)7, "[ReferenceComponent]目标actor未配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (ActorMaterialClearMap == null)
@@ -348,7 +361,7 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 		{
 			if (data == null || !((UnrealObject)data).IsValid())
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			foreach (IActorRef inRef in inRefs)
@@ -387,14 +400,14 @@ public class RefCompModifyActorMaterial : RefCompControllerBase
 	{
 		if (string.IsNullOrEmpty(inPath) || inPath == "None")
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)7, "[ReferenceComponent]未配置对应MPCData", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)7, "[ReferenceComponent]未配置对应MPCData", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ResourceSystem.Instance.LoadAsync<ItemMaterialControllerMPCData_C>(inPath, (Action<ItemMaterialControllerMPCData_C, string>)((ItemMaterialControllerMPCData_C? data, string _) =>
 		{
 			if (data == null || !((UnrealObject)data).IsValid())
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "此LevelEvent只能配置在SceneActorRefComponent中", default(ReadOnlySpan<(string, object)>));
 			}
 			RenderModuleModel.Instance.UpdateItemMaterialParameterCollection(data);
 		}), 100, "js_undefined");

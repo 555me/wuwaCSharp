@@ -74,8 +74,8 @@ public class RoguelikeSelectRoleView : UiViewBase
 
 		private void MoveNext()
 		{
-			//IL_029d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b3: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
@@ -104,8 +104,8 @@ public class RoguelikeSelectRoleView : UiViewBase
 			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			RoguelikeSelectRoleView roguelikeSelectRoleView = _003C_003E4__this;
 			try
@@ -573,7 +573,7 @@ public class RoguelikeSelectRoleView : UiViewBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)59, "RoguelikeSelectRoleView没有角色数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)59, "RoguelikeSelectRoleView没有角色数据", default(ReadOnlySpan<(string, object)>));
 		}
 		DynamicScrollViewComponent.RefreshByData(RoguelikeSelectRoleDataList.ToArray());
 		FilterComponent?.UpdateData(EFilterSortGroupId.RogueRole, new List<RoleDataBase>(list));

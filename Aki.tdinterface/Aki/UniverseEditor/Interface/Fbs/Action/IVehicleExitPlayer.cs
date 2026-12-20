@@ -47,11 +47,6 @@ public struct IVehicleExitPlayer : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleExitPlayer GetRootAsIVehicleExitPlayer(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleExitPlayer(_bb, default);
@@ -103,91 +98,5 @@ public struct IVehicleExitPlayer : IFlatbufferObject
 	public IExitVehicleTeleport ExitTypeAsIExitVehicleTeleport()
 	{
 		return this.ExitType<IExitVehicleTeleport>().Value;
-	}
-
-	public static Offset<IVehicleExitPlayer> CreateIVehicleExitPlayer(FlatBufferBuilder builder, bool DestroyVehicle = false, TExitVehicleType ExitType_type = TExitVehicleType.NONE, int ExitTypeOffset = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddExitType(builder, ExitTypeOffset);
-		AddNullMask(builder, NullMask);
-		AddExitTypeType(builder, ExitType_type);
-		AddDestroyVehicle(builder, DestroyVehicle);
-		return EndIVehicleExitPlayer(builder);
-	}
-
-	public static void StartIVehicleExitPlayer(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddDestroyVehicle(FlatBufferBuilder builder, bool destroyVehicle)
-	{
-		builder.AddBool(0, destroyVehicle, false);
-	}
-
-	public static void AddExitTypeType(FlatBufferBuilder builder, TExitVehicleType exitTypeType)
-	{
-		builder.AddByte(1, (byte)exitTypeType, (byte)0);
-	}
-
-	public static void AddExitType(FlatBufferBuilder builder, int exitTypeOffset)
-	{
-		builder.AddOffset(2, exitTypeOffset, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IVehicleExitPlayer> EndIVehicleExitPlayer(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleExitPlayer>(builder.EndTable());
-	}
-
-	public IVehicleExitPlayerT UnPack()
-	{
-		IVehicleExitPlayerT vehicleExitPlayerT = new IVehicleExitPlayerT();
-		UnPackTo(vehicleExitPlayerT);
-		return vehicleExitPlayerT;
-	}
-
-	public void UnPackTo(IVehicleExitPlayerT _o)
-	{
-		_o.DestroyVehicle = DestroyVehicle;
-		_o.ExitType = new TExitVehicleTypeUnion();
-		_o.ExitType.Type = ExitTypeType;
-		switch (ExitTypeType)
-		{
-		case TExitVehicleType.IExitVehicleLaunch:
-			_o.ExitType.Value = (this.ExitType<IExitVehicleLaunch>().HasValue ? this.ExitType<IExitVehicleLaunch>().Value.UnPack() : null);
-			break;
-		case TExitVehicleType.IExitVehicleSeatStandUp:
-			_o.ExitType.Value = (this.ExitType<IExitVehicleSeatStandUp>().HasValue ? this.ExitType<IExitVehicleSeatStandUp>().Value.UnPack() : null);
-			break;
-		case TExitVehicleType.IExitVehicleStandUp:
-			_o.ExitType.Value = (this.ExitType<IExitVehicleStandUp>().HasValue ? this.ExitType<IExitVehicleStandUp>().Value.UnPack() : null);
-			break;
-		case TExitVehicleType.IExitVehicleTeleport:
-			_o.ExitType.Value = (this.ExitType<IExitVehicleTeleport>().HasValue ? this.ExitType<IExitVehicleTeleport>().Value.UnPack() : null);
-			break;
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVehicleExitPlayer> Pack(FlatBufferBuilder builder, IVehicleExitPlayerT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TExitVehicleType exitType_type = ((_o.ExitType != null) ? _o.ExitType.Type : TExitVehicleType.NONE);
-		int exitTypeOffset = ((_o.ExitType != null) ? TExitVehicleTypeUnion.Pack(builder, _o.ExitType) : 0);
-		return CreateIVehicleExitPlayer(builder, _o.DestroyVehicle, exitType_type, exitTypeOffset, _o.NullMask);
 	}
 }

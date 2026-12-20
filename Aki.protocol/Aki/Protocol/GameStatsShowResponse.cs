@@ -11,7 +11,7 @@ public sealed class GameStatsShowResponse : IMessage<GameStatsShowResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GoogleGameStatsShowFieldNumber = 2;
+	public const int GoogleGameStatsShowFieldNumber = 10;
 
 	private GoogleGameStatsShow googleGameStatsShow_;
 
@@ -126,7 +126,7 @@ public sealed class GameStatsShowResponse : IMessage<GameStatsShowResponse>, IMe
 	{
 		if (googleGameStatsShow_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)GoogleGameStatsShow);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class GameStatsShowResponse : IMessage<GameStatsShowResponse>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

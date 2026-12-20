@@ -47,7 +47,7 @@ public class PhantomArenaBattleServerActionQueue
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器领域技能效果行为开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器领域技能效果行为开始", default(ReadOnlySpan<(string, object)>));
 					UniTask val = phantomArenaBattleServerActionQueue.Proxy.OwnArea.ShowField();
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
@@ -65,7 +65,7 @@ public class PhantomArenaBattleServerActionQueue
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器领域技能效果行为完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器领域技能效果行为完成", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -126,7 +126,7 @@ public class PhantomArenaBattleServerActionQueue
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器技能效果行为开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器技能效果行为开始", default(ReadOnlySpan<(string, object)>));
 					UniTask val = phantomArenaBattleServerActionQueue.Proxy.BuffEffectManager.ShowSkillEffect();
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
@@ -144,7 +144,7 @@ public class PhantomArenaBattleServerActionQueue
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器技能效果行为完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器技能效果行为完成", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -214,7 +214,7 @@ public class PhantomArenaBattleServerActionQueue
 					{
 						_003C_003E8__1 = new _003C_003Ec__DisplayClass10_1();
 						_003C_003E8__1.CS_0024_003C_003E8__locals1 = obj;
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器召唤卡行为开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器召唤卡行为开始", default(ReadOnlySpan<(string, object)>));
 						_003C_003E8__1.customPromise = new CustomPromise<List<PhantomBattleFighterInfo>>();
 						int canSelectNum = obj.data.CanSelectNum;
 						List<PhantomCardData> cardDataList = PhantomArenaModel.Instance.CreateCardDataList((IReadOnlyList<PhantomBattleHandCardInfo>)obj.data.SelectedCardList);
@@ -258,7 +258,7 @@ public class PhantomArenaBattleServerActionQueue
 						num = (_003C_003E1__state = -1);
 					}
 					List<PhantomBattleFighterInfo> result = val.GetResult();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器召唤卡行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器召唤卡行为完成", default(ReadOnlySpan<(string, object)>));
 					obj._003C_003E4__this.PushBattleCallCardShowAction(_003C_003E8__1.type, result);
 					obj._003C_003E4__this.TryFinishGuide(obj.data.OwnerCardUid);
 				}
@@ -462,7 +462,7 @@ public class PhantomArenaBattleServerActionQueue
 					{
 						if (num != 1)
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器召唤卡展示行为开始", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器召唤卡展示行为开始", default(ReadOnlySpan<(string, object)>));
 							UniTask val;
 							if ((int)obj.type == 1)
 							{
@@ -505,7 +505,7 @@ public class PhantomArenaBattleServerActionQueue
 					goto IL_0137;
 					IL_0137:
 					PhantomArenaBattleModel.Instance.RemoveWaitCallCardIdList(obj.cardIdList);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器召唤卡展示行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器召唤卡展示行为完成", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception exception)
 				{
@@ -612,7 +612,7 @@ public class PhantomArenaBattleServerActionQueue
 						}
 						_003C_003Ec__DisplayClass12_1 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass12_1();
 						CS_0024_003C_003E8__locals4.CS_0024_003C_003E8__locals1 = obj;
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器重构卡牌行为开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器重构卡牌行为开始", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals4.customPromise = new CustomPromise<List<int>>();
 						int canSelectNum = obj.data.CanSelectNum;
 						List<PhantomCardData> cardDataList = PhantomArenaModel.Instance.CreateCardDataList((IReadOnlyList<PhantomBattleHandCardInfo>)obj.data.SelectedCardList);
@@ -667,7 +667,7 @@ public class PhantomArenaBattleServerActionQueue
 					IL_01bb:
 					val.GetResult();
 					obj._003C_003E4__this.TryFinishGuide(obj.data.OwnerCardUid);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器重构卡牌行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器重构卡牌行为完成", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception exception)
 				{
@@ -851,7 +851,7 @@ public class PhantomArenaBattleServerActionQueue
 					Awaiter val2;
 					if (num != 0)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器被动技能选择行为开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器被动技能选择行为开始", default(ReadOnlySpan<(string, object)>));
 						UniTask val = new PhantomArenaPassiveSkillTriggerLogic(obj.data, obj._003C_003E4__this.Proxy).Execute();
 						val2 = val.GetAwaiter();
 						if (!val2.IsCompleted)
@@ -869,7 +869,7 @@ public class PhantomArenaBattleServerActionQueue
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器被动技能选择行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器被动技能选择行为完成", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception exception)
 				{
@@ -965,7 +965,7 @@ public class PhantomArenaBattleServerActionQueue
 					{
 						if (num != 1)
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器卡牌耐久空通知行为开始", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器卡牌耐久空通知行为开始", default(ReadOnlySpan<(string, object)>));
 							PhantomArenaOwnData ownData = PhantomArenaBattleModel.Instance.OwnData;
 							PhantomCardData battleCardByCardId = ownData.GetBattleCardByCardId(obj.data.CardUid);
 							UniTask val;
@@ -1013,7 +1013,7 @@ public class PhantomArenaBattleServerActionQueue
 					goto IL_00f9;
 					IL_01a3:
 					PhantomArenaBattleModel.Instance.RemoveWaitReconstructCardIdList(new List<int> { obj.data.CardUid });
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器卡牌耐久空通知行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器卡牌耐久空通知行为完成", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 					IL_00f9:
 					val2.GetResult();
@@ -1100,7 +1100,7 @@ public class PhantomArenaBattleServerActionQueue
 					Awaiter val2;
 					if (num != 0)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器卡牌计数表现行为开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器卡牌计数表现行为开始", default(ReadOnlySpan<(string, object)>));
 						UniTask val = obj._003C_003E4__this.Proxy.OwnArea.FunctionalArea.RefreshEffect(obj.cardId, obj.curEffectCount);
 						val2 = val.GetAwaiter();
 						if (!val2.IsCompleted)
@@ -1118,7 +1118,7 @@ public class PhantomArenaBattleServerActionQueue
 						num = (_003C_003E1__state = -1);
 					}
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器卡牌计数表现行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器卡牌计数表现行为完成", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception exception)
 				{
@@ -1205,7 +1205,7 @@ public class PhantomArenaBattleServerActionQueue
 					if (num != 0)
 					{
 						_003C_003Ec__DisplayClass6_0 obj2 = obj;
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器4c任务行为开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器4c任务行为开始", default(ReadOnlySpan<(string, object)>));
 						PhantomArenaOwnData ownData = PhantomArenaBattleModel.Instance.OwnData;
 						ownData.AddFourCostCard(obj.data);
 						UniTaskCompletionSource customPromise = new UniTaskCompletionSource();
@@ -1233,7 +1233,7 @@ public class PhantomArenaBattleServerActionQueue
 						num = (_003C_003E1__state = -1);
 					}
 					val.GetResult();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器4c任务行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器4c任务行为完成", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception exception)
 				{
@@ -1319,7 +1319,7 @@ public class PhantomArenaBattleServerActionQueue
 					{
 						_003C_003Ec__DisplayClass7_1 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass7_1();
 						CS_0024_003C_003E8__locals4.CS_0024_003C_003E8__locals1 = obj;
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器抽卡行为开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器抽卡行为开始", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals4.customPromise = new UniTaskCompletionSource();
 						PhantomArenaSelectCardData selectCardData = PhantomArenaBattleModel.Instance.SelectCardData;
 						selectCardData.SelectNum = obj.data.SelectCount;
@@ -1362,7 +1362,7 @@ public class PhantomArenaBattleServerActionQueue
 						num = (_003C_003E1__state = -1);
 					}
 					val.GetResult();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器抽卡行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器抽卡行为完成", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception exception)
 				{
@@ -1552,7 +1552,7 @@ public class PhantomArenaBattleServerActionQueue
 					{
 						_003C_003Ec__DisplayClass8_1 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass8_1();
 						CS_0024_003C_003E8__locals4.CS_0024_003C_003E8__locals1 = obj;
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器弃牌行为开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器弃牌行为开始", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals4.customPromise = new UniTaskCompletionSource();
 						PhantomArenaOwnData ownData = PhantomArenaBattleModel.Instance.OwnData;
 						ownData.DiscardCardNum = obj.data.DiscardCardNum;
@@ -1618,7 +1618,7 @@ public class PhantomArenaBattleServerActionQueue
 						num = (_003C_003E1__state = -1);
 					}
 					val.GetResult();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器弃牌行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器弃牌行为完成", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception exception)
 				{
@@ -1806,7 +1806,7 @@ public class PhantomArenaBattleServerActionQueue
 					{
 						_003C_003Ec__DisplayClass9_1 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass9_1();
 						CS_0024_003C_003E8__locals4.CS_0024_003C_003E8__locals1 = obj;
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器保留卡行为开始", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器保留卡行为开始", default(ReadOnlySpan<(string, object)>));
 						CS_0024_003C_003E8__locals4.customPromise = new UniTaskCompletionSource();
 						int reserveCardNum = obj.data.ReserveCardNum;
 						List<PhantomCardData> cardDataList = PhantomArenaModel.Instance.CreateCardDataList((IReadOnlyList<PhantomBattleHandCardInfo>)obj.data.PhantomBattleHandCardInfos);
@@ -1849,7 +1849,7 @@ public class PhantomArenaBattleServerActionQueue
 						num = (_003C_003E1__state = -1);
 					}
 					val.GetResult();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器保留卡行为完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器保留卡行为完成", default(ReadOnlySpan<(string, object)>));
 				}
 				catch (Exception exception)
 				{
@@ -2145,7 +2145,7 @@ public class PhantomArenaBattleServerActionQueue
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "执行服务器行为队列异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "执行服务器行为队列异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 				}
 				goto IL_0162;
 				IL_01c1:
@@ -2224,7 +2224,7 @@ public class PhantomArenaBattleServerActionQueue
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器行为恢复", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器行为恢复", default(ReadOnlySpan<(string, object)>));
 					phantomArenaBattleServerActionQueue.IsInPause = false;
 					UniTask val = phantomArenaBattleServerActionQueue.HandleAction();
 					val2 = val.GetAwaiter();
@@ -2375,7 +2375,7 @@ public class PhantomArenaBattleServerActionQueue
 		_003C_003Ec__DisplayClass6_0 obj = new _003C_003Ec__DisplayClass6_0();
 		obj.data = data;
 		obj._003C_003E4__this = this;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送4c任务,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送4c任务,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass6_0._003C_003CPushFourTaskAction_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2401,7 +2401,7 @@ public class PhantomArenaBattleServerActionQueue
 		_003C_003Ec__DisplayClass7_0 obj = new _003C_003Ec__DisplayClass7_0();
 		obj.data = data;
 		obj._003C_003E4__this = this;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送抽卡行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送抽卡行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass7_0._003C_003CPushChooseCardAction_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2427,7 +2427,7 @@ public class PhantomArenaBattleServerActionQueue
 		_003C_003Ec__DisplayClass8_0 obj = new _003C_003Ec__DisplayClass8_0();
 		obj.data = data;
 		obj._003C_003E4__this = this;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送弃牌行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送弃牌行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass8_0._003C_003CPushDiscardCardAction_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2453,7 +2453,7 @@ public class PhantomArenaBattleServerActionQueue
 		_003C_003Ec__DisplayClass9_0 obj = new _003C_003Ec__DisplayClass9_0();
 		obj.data = data;
 		obj._003C_003E4__this = this;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送保留卡行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送保留卡行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass9_0._003C_003CPushReserveCardAction_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2479,7 +2479,7 @@ public class PhantomArenaBattleServerActionQueue
 		_003C_003Ec__DisplayClass10_0 obj = new _003C_003Ec__DisplayClass10_0();
 		obj.data = data;
 		obj._003C_003E4__this = this;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送召唤卡行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送召唤卡行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass10_0._003C_003CPushBattleCallCardAction_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2508,7 +2508,7 @@ public class PhantomArenaBattleServerActionQueue
 		CS_0024_003C_003E8__locals8.type = type;
 		CS_0024_003C_003E8__locals8._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals8.resultList = resultList;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送召唤卡展示行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送召唤卡展示行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		CS_0024_003C_003E8__locals8.cardIdList = new List<int>();
 		foreach (PhantomBattleFighterInfo item2 in CS_0024_003C_003E8__locals8.resultList)
 		{
@@ -2540,7 +2540,7 @@ public class PhantomArenaBattleServerActionQueue
 		_003C_003Ec__DisplayClass12_0 obj = new _003C_003Ec__DisplayClass12_0();
 		obj.data = data;
 		obj._003C_003E4__this = this;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送重构卡牌行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送重构卡牌行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass12_0._003C_003CPushReconstructCardAction_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2566,7 +2566,7 @@ public class PhantomArenaBattleServerActionQueue
 		_003C_003Ec__DisplayClass13_0 obj = new _003C_003Ec__DisplayClass13_0();
 		obj.data = data;
 		obj._003C_003E4__this = this;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送被动技能选择行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送被动技能选择行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass13_0._003C_003CPushTriggerPassiveSkillInteractAction_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2589,7 +2589,7 @@ public class PhantomArenaBattleServerActionQueue
 
 	public void PushSkillEffectAction()
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送技能效果行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送技能效果行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003CPushSkillEffectAction_003Eb__14_0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2612,7 +2612,7 @@ public class PhantomArenaBattleServerActionQueue
 
 	public void PushFieldSkillEffectAction()
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "推送领域技能效果行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "推送领域技能效果行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003CPushFieldSkillEffectAction_003Eb__15_0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2638,7 +2638,7 @@ public class PhantomArenaBattleServerActionQueue
 		_003C_003Ec__DisplayClass16_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass16_0();
 		CS_0024_003C_003E8__locals4.data = data;
 		CS_0024_003C_003E8__locals4._003C_003E4__this = this;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送卡牌耐久空通知,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送卡牌耐久空通知,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		PhantomArenaBattleModel.Instance.AddWaitReconstructCardIdList(new List<int> { CS_0024_003C_003E8__locals4.data.CardUid });
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass16_0._003C_003CPushCardDurableEmptyAction_003Eb__0_003Ed))] () =>
 		{
@@ -2666,7 +2666,7 @@ public class PhantomArenaBattleServerActionQueue
 		CS_0024_003C_003E8__locals7._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals7.cardId = cardId;
 		CS_0024_003C_003E8__locals7.curEffectCount = curEffectCount;
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服推送卡牌计数表现,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服推送卡牌计数表现,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass17_0._003C_003CPushCountSkillEffectAction_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
@@ -2702,7 +2702,7 @@ public class PhantomArenaBattleServerActionQueue
 						}
 					}
 					countEffectServerActionList.ActionList.Add(item);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器卡牌计数表现插入到最尾部已存在的行为列表中", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器卡牌计数表现插入到最尾部已存在的行为列表中", default(ReadOnlySpan<(string, object)>));
 					return;
 				}
 			}
@@ -2718,13 +2718,13 @@ public class PhantomArenaBattleServerActionQueue
 
 	public void PushBattleResultAction(PhantomBattleBoardSettleNotify data)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "服务器推送战斗结果行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "服务器推送战斗结果行为,推送到行为队列中", default(ReadOnlySpan<(string, object)>));
 		TServerAction item = () =>
 		{
 			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器战斗结果行为开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器战斗结果行为开始", default(ReadOnlySpan<(string, object)>));
 			PhantomArenaBattleController.Instance.TriggerPhantomBattleResultShow(data);
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器战斗结果行为完成", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器战斗结果行为完成", default(ReadOnlySpan<(string, object)>));
 			return UniTask.CompletedTask;
 		};
 		ServerAction serverAction = new ServerAction
@@ -2737,7 +2737,7 @@ public class PhantomArenaBattleServerActionQueue
 
 	public void PauseAction()
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行服务器行为暂停", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行服务器行为暂停", default(ReadOnlySpan<(string, object)>));
 		IsInPause = true;
 	}
 

@@ -164,7 +164,7 @@ public class GuideStepInfo
 		}
 		if (string.IsNullOrEmpty(viewName))
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "聚焦引导步骤未配置界面名称", new ReadOnlySpan<(string, object)>(("步骤Id", (object)value.GuideId)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "聚焦引导步骤未配置界面名称", new ReadOnlySpan<(string, object)>(("步骤Id", (object)value.GuideId)));
 			return false;
 		}
 		UiViewInfo uiViewInfo = UiConfig.Instance.TryGetViewInfo((EUiViewName)viewName);
@@ -195,7 +195,7 @@ public class GuideStepInfo
 			buffer[0] = ("当前打开界面", uiViewBase.ViewInfo.Name);
 			buffer[1] = ("聚焦引导目标界面", viewName);
 			buffer[2] = ("步骤Id", value.GuideId);
-			instance.Warn((ELogModule)50, (ELogAuthor)16, "当前打开的界面与聚焦步骤的目标界面不一致", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)52, (ELogAuthor)16, "当前打开的界面与聚焦步骤的目标界面不一致", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!string.IsNullOrEmpty(dynamicTabName))
@@ -233,7 +233,7 @@ public class GuideStepInfo
 		GuideModel.Instance.AddGuideLockInput();
 		LockInputTimer = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float id) =>
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "[Guide][引导触发后5秒没打开对应界面,触发保底]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)Id)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "[Guide][引导触发后5秒没打开对应界面,触发保底]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)Id)));
 			SwitchState(EGuideStepState.Break);
 			if (GuideModel.Instance.IsGuideLockingInput)
 			{
@@ -287,7 +287,7 @@ public class GuideStepInfo
 			UiPanelBase viewObj = ViewData.GetAttachedView();
 			if (viewObj == null)
 			{
-				Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "聚焦引导  依附的页签界面不存在或未打开", new ReadOnlySpan<(string, object)>(("this.Id", (object)Id)));
+				Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "聚焦引导  依附的页签界面不存在或未打开", new ReadOnlySpan<(string, object)>(("this.Id", (object)Id)));
 				return false;
 			}
 			if (GuideFocusBehavior == null)
@@ -337,7 +337,7 @@ public class GuideStepInfo
 			}
 			if (!flag)
 			{
-				Log.Instance.Warn((ELogModule)50, (ELogAuthor)65, "tip引导步骤触发时, 玩家没有位于允许触发的界面", new ReadOnlySpan<(string, object)>(("步骤Id", (object)Id)));
+				Log.Instance.Warn((ELogModule)52, (ELogAuthor)65, "tip引导步骤触发时, 玩家没有位于允许触发的界面", new ReadOnlySpan<(string, object)>(("步骤Id", (object)Id)));
 				return false;
 			}
 			if (UiManager.Instance.IsViewOpen(EUiViewName.GuideTipsView))
@@ -352,7 +352,7 @@ public class GuideStepInfo
 				config = Config;
 				if (config.TimeScale < 1f)
 				{
-					Log.Instance.Warn((ELogModule)50, (ELogAuthor)65, "[Guide][有时停的【tip引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)Id)));
+					Log.Instance.Warn((ELogModule)52, (ELogAuthor)65, "[Guide][有时停的【tip引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)Id)));
 					return false;
 				}
 			}
@@ -364,7 +364,7 @@ public class GuideStepInfo
 				config = Config;
 				if (config.TimeScale < 1f)
 				{
-					Log.Instance.Warn((ELogModule)50, (ELogAuthor)65, "[Guide][有时停的【图文引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)Id)));
+					Log.Instance.Warn((ELogModule)52, (ELogAuthor)65, "[Guide][有时停的【图文引导】触发时，有非战斗的页面打开，且ui未时停。引导不可触发]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)Id)));
 					return false;
 				}
 			}

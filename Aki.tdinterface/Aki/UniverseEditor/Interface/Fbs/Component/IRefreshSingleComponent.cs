@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Component;
@@ -74,11 +73,6 @@ public struct IRefreshSingleComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRefreshSingleComponent GetRootAsIRefreshSingleComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIRefreshSingleComponent(_bb, default);
@@ -100,99 +94,5 @@ public struct IRefreshSingleComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetTemplateGuidBytes()
-	{
-		return __p.__vector_as_span<byte>(10, 1);
-	}
-
-	public byte[] GetTemplateGuidArray()
-	{
-		return __p.__vector_as_array<byte>(10);
-	}
-
-	public static Offset<IRefreshSingleComponent> CreateIRefreshSingleComponent(FlatBufferBuilder builder, bool Disabled = false, int RefreshInterval = 0, bool DelayRefresh = false, StringOffset TemplateGuidOffset = default(StringOffset), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddTemplateGuid(builder, TemplateGuidOffset);
-		AddRefreshInterval(builder, RefreshInterval);
-		AddNullMask(builder, NullMask);
-		AddDelayRefresh(builder, DelayRefresh);
-		AddDisabled(builder, Disabled);
-		return EndIRefreshSingleComponent(builder);
-	}
-
-	public static void StartIRefreshSingleComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddRefreshInterval(FlatBufferBuilder builder, int refreshInterval)
-	{
-		builder.AddInt(1, refreshInterval, 0);
-	}
-
-	public static void AddDelayRefresh(FlatBufferBuilder builder, bool delayRefresh)
-	{
-		builder.AddBool(2, delayRefresh, false);
-	}
-
-	public static void AddTemplateGuid(FlatBufferBuilder builder, StringOffset templateGuidOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, templateGuidOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IRefreshSingleComponent> EndIRefreshSingleComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRefreshSingleComponent>(builder.EndTable());
-	}
-
-	public IRefreshSingleComponentT UnPack()
-	{
-		IRefreshSingleComponentT refreshSingleComponentT = new IRefreshSingleComponentT();
-		UnPackTo(refreshSingleComponentT);
-		return refreshSingleComponentT;
-	}
-
-	public void UnPackTo(IRefreshSingleComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.RefreshInterval = RefreshInterval;
-		_o.DelayRefresh = DelayRefresh;
-		_o.TemplateGuid = TemplateGuid;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IRefreshSingleComponent> Pack(FlatBufferBuilder builder, IRefreshSingleComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset templateGuidOffset = ((_o.TemplateGuid == null) ? default(StringOffset) : builder.CreateString(_o.TemplateGuid));
-		return CreateIRefreshSingleComponent(builder, _o.Disabled, _o.RefreshInterval, _o.DelayRefresh, templateGuidOffset, _o.NullMask);
 	}
 }

@@ -50,7 +50,7 @@ public class LevelEventClientSetPlayerPos : LevelEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", entityIdByContext);
 			buffer[1] = ("ActionId", ActionIndex);
-			instance.Error((ELogModule)200, (ELogAuthor)80, "当前正处于传送过程中，无法进行客户端先行传送", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)203, (ELogAuthor)80, "当前正处于传送过程中，无法进行客户端先行传送", (ReadOnlySpan<(string, object)>)buffer);
 			FinishExecute(value: false);
 		}
 		else
@@ -136,7 +136,7 @@ public class LevelEventClientSetPlayerPos : LevelEventBase
 		buffer[2] = ("开始旋转", Global.BaseCharacter.CharacterActorComponent?.ActorRotationProxy);
 		buffer[3] = ("目标旋转", val3.Rotator((Rotator)null));
 		buffer[4] = ("原因", "ClientSetPlayerPos");
-		instance.Info((ELogModule)119, (ELogAuthor)51, "开始客户端传送", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)122, (ELogAuthor)51, "开始客户端传送", (ReadOnlySpan<(string, object)>)buffer);
 		if (TeleportController.Instance.QueryCanTeleportNoLoading(val2.ToUeVector(false)))
 		{
 			UniTaskExtensions.ContinueWith<bool>(TeleportController.Instance.TeleportPlayer(new ITeleportContextParam
@@ -461,7 +461,7 @@ public class LevelEventClientSetPlayerPos : LevelEventBase
 		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
 		if (response == null || (int)response.ErrorCode != 0)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)51, "客户端传送请求失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)51, "客户端传送请求失败", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 }

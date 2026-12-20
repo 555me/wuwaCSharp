@@ -3,11 +3,15 @@ using System.Collections.Generic;
 using Aki.Config;
 using Aki.Protocol;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.LevelGamePlay;
+using CSharpScript.Game.LevelGamePlay.LevelConditions;
 using CSharpScript.Game.Module.Activity.ActivityContent.Mowing;
 
 [Model(0)]
 public class ActivityModel : ModelBase
 {
+	private readonly Dictionary<int, ActivityBpData> BpDataMap = new Dictionary<int, ActivityBpData>();
+
 	private const int ActivityRequestRandomDelaySeconds = 10;
 
 	private readonly Dictionary<int, ActivityBaseData> ActivityMap = new Dictionary<int, ActivityBaseData>();
@@ -40,6 +44,10 @@ public class ActivityModel : ModelBase
 
 	private readonly HashSet<int> CurrentAddActivities = new HashSet<int>();
 
+	private readonly HashSet<int> InLimitTimeActivities = new HashSet<int>();
+
+	private readonly HashSet<int> CurrentLimitEndActivities = new HashSet<int>();
+
 	private readonly Dictionary<int, IActivityLevelFunc> ActivityLevelFuncMap = new Dictionary<int, IActivityLevelFunc>();
 
 	private bool ForceHideActivityTimeTextFlag;
@@ -51,6 +59,227 @@ public class ActivityModel : ModelBase
 	private static ActivityModel? _Instance;
 
 	public static ActivityModel Instance => _Instance;
+
+	public ActivityBpData? GetBpData(int activityId)
+	{
+		if (!BpDataMap.TryGetValue(activityId, out ActivityBpData value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	public void SetBpData(int activityId, ActivityBpInfo? bpInfo, IEnumerable<ConditionTask>? tasks)
+	{
+		if (activityId > 0)
+		{
+			SetBpDataInternal(activityId, ActivityBpData.Create(activityId, bpInfo, tasks));
+		}
+	}
+
+	public void ClearBpData(int activityId)
+	{
+		if (BpDataMap.Remove(activityId))
+		{
+			NotifyBpDataChanged(activityId);
+		}
+	}
+
+	internal void ApplyBpInfo(ActivityBpInfo bpInfo)
+	{
+		int activityId = bpInfo.ActivityId;
+		if (activityId <= 0)
+		{
+			return;
+		}
+		ActivityBpData orEmptyBpData = GetOrEmptyBpData(activityId);
+		ActivityBpData activityBpData = orEmptyBpData.WithBp(bpInfo);
+		if (orEmptyBpData.Bp != null && activityBpData.Bp != null && orEmptyBpData.Bp.HasSameData(activityBpData.Bp))
+		{
+			if (IsBpMaxLevel(activityId, activityBpData.Bp))
+			{
+				EventSystem.Instance.Emit(EEventName.ActivityBpExpOverflow, activityId);
+			}
+		}
+		else
+		{
+			SetBpDataInternal(activityId, activityBpData);
+		}
+	}
+
+	private static bool IsBpMaxLevel(int activityId, ActivityBpSnapshot bp)
+	{
+		if (bp.NextNeedExp > 0)
+		{
+			return false;
+		}
+		IReadOnlyList<ActivityBpLevelConfig> readOnlyList = ActivityBpConfig.Instance.GetActivity(activityId)?.BpLevels;
+		if (readOnlyList == null || readOnlyList.Count == 0)
+		{
+			return false;
+		}
+		int num = 0;
+		foreach (ActivityBpLevelConfig item in readOnlyList)
+		{
+			num = Math.Max(num, item.Level);
+		}
+		return bp.BpLevel >= num;
+	}
+
+	internal void ApplyBpTasks(int activityId, IEnumerable<ConditionTask> tasks)
+	{
+		if (activityId > 0)
+		{
+			SetBpDataInternal(activityId, GetOrEmptyBpData(activityId).WithTasks(tasks));
+		}
+	}
+
+	internal void ApplyBpTaskUpdates(int activityId, IEnumerable<ConditionTask> updates)
+	{
+		if (activityId > 0)
+		{
+			SetBpDataInternal(activityId, GetOrEmptyBpData(activityId).WithTaskUpdates(updates));
+		}
+	}
+
+	internal void MarkBpTaken(int activityId, IEnumerable<int> commonLevels, IEnumerable<int> limitLevels)
+	{
+		if (BpDataMap.TryGetValue(activityId, out ActivityBpData value))
+		{
+			SetBpDataInternal(activityId, value.WithBpTaken(commonLevels, limitLevels));
+		}
+	}
+
+	internal void NotifyBpDataChanged(int activityId)
+	{
+		EventSystem.Instance.Emit(EEventName.ActivityBpDataChanged, activityId);
+		EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, activityId);
+	}
+
+	private ActivityBpData GetOrEmptyBpData(int activityId)
+	{
+		if (!BpDataMap.TryGetValue(activityId, out ActivityBpData value))
+		{
+			return ActivityBpData.Empty(activityId);
+		}
+		return value;
+	}
+
+	private void SetBpDataInternal(int activityId, ActivityBpData data)
+	{
+		BpDataMap.TryGetValue(activityId, out ActivityBpData value);
+		if (value != data)
+		{
+			BpDataMap[activityId] = data;
+			NotifyBpDataChanged(activityId);
+			int? num = value?.Bp?.BpLevel;
+			int? num2 = data.Bp?.BpLevel;
+			if (num.HasValue && num2.HasValue && num2.Value > num.Value)
+			{
+				EventSystem.Instance.Emit(EEventName.ActivityBpLevelUp, activityId, num2.Value);
+			}
+		}
+	}
+
+	private void ClearAllBpData()
+	{
+		BpDataMap.Clear();
+	}
+
+	public bool IsBpLimitRewardOpen(int activityId)
+	{
+		return GetActivityById(activityId)?.CheckIfInLimitTime() ?? false;
+	}
+
+	public bool IsBpLevelTaken(int activityId, int level, ActivityBpTargetRewardType type)
+	{
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		return GetBpData(activityId)?.Bp?.IsTaken(level, type) == true;
+	}
+
+	public bool IsBpLevelClaimable(int activityId, ActivityBpLevelConfig level, int bpLevel, bool showLimited)
+	{
+		if (bpLevel < level.Level)
+		{
+			return false;
+		}
+		if (level.PaidDropId <= 0 || IsBpLevelTaken(activityId, level.Level, (ActivityBpTargetRewardType)0))
+		{
+			if (showLimited && level.LimitDropId > 0)
+			{
+				return !IsBpLevelTaken(activityId, level.Level, (ActivityBpTargetRewardType)1);
+			}
+			return false;
+		}
+		return true;
+	}
+
+	public bool HasClaimableBpReward(int activityId)
+	{
+		int? num = GetBpData(activityId)?.Bp?.BpLevel;
+		ActivityBpRewardConfig activity = ActivityBpConfig.Instance.GetActivity(activityId);
+		if (!num.HasValue || activity == null)
+		{
+			return false;
+		}
+		bool showLimited = IsBpLimitRewardOpen(activityId);
+		foreach (ActivityBpLevelConfig bpLevel in activity.BpLevels)
+		{
+			if (IsBpLevelClaimable(activityId, bpLevel, num.Value, showLimited))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public List<int> GetClaimableBpTaskIds(int activityId)
+	{
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Invalid comparison between Unknown and I4
+		List<int> list = new List<int>();
+		ActivityBpData bpData = GetBpData(activityId);
+		if (bpData == null)
+		{
+			return list;
+		}
+		foreach (ActivityBpTaskSnapshot task in bpData.Tasks)
+		{
+			if ((int)task.Status == 1)
+			{
+				list.Add(task.Id);
+			}
+		}
+		return list;
+	}
+
+	public bool HasClaimableBpTask(int activityId)
+	{
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Invalid comparison between Unknown and I4
+		ActivityBpData bpData = GetBpData(activityId);
+		if (bpData == null)
+		{
+			return false;
+		}
+		foreach (ActivityBpTaskSnapshot task in bpData.Tasks)
+		{
+			if ((int)task.Status == 1)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public bool HasBpRedDot(int activityId)
+	{
+		if (!HasClaimableBpTask(activityId))
+		{
+			return HasClaimableBpReward(activityId);
+		}
+		return true;
+	}
 
 	protected override bool OnInit()
 	{
@@ -68,10 +297,12 @@ public class ActivityModel : ModelBase
 		}
 		ActivityTimeStampHandleMap.Clear();
 		ActivityTimeStampSet.Clear();
+		InLimitTimeActivities.Clear();
 		foreach (ActivityBaseData value2 in ActivityMap.Values)
 		{
 			value2.UnRegisterEvents();
 		}
+		ClearAllBpData();
 		EventSystem.Instance.Remove(EEventName.TextLanguageChange, (Delegate)new Action<string, string>(OnLanguageChange));
 		return true;
 	}
@@ -118,16 +349,16 @@ public class ActivityModel : ModelBase
 
 	public void OnReceiveMessageData(IReadOnlyList<ActivityData> data)
 	{
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Expected I4, but got Unknown
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Expected I4, but got Unknown
 		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0172: Expected I4, but got Unknown
-		//IL_0189: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0193: Expected I4, but got Unknown
-		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0186: Expected I4, but got Unknown
+		//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Expected I4, but got Unknown
+		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a4: Expected I4, but got Unknown
+		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0197: Expected I4, but got Unknown
 		foreach (KeyValuePair<int, ActivityBaseData> item in ActivityMap)
 		{
 			item.Value.ForceClose();
@@ -138,7 +369,9 @@ public class ActivityModel : ModelBase
 			{
 				try
 				{
-					GetOrCreateActivity(datum)?.Phrase(datum);
+					ActivityBaseData orCreateActivity = GetOrCreateActivity(datum);
+					orCreateActivity?.Phrase(datum);
+					TrySetLimitEndTimeCheck(orCreateActivity);
 				}
 				catch (Exception ex)
 				{
@@ -147,14 +380,15 @@ public class ActivityModel : ModelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("id", datum.Id);
 					buffer[1] = ("error", ex.Message);
-					instance.ErrorWithStack((ELogModule)199, (ELogAuthor)38, "[Activity]Phrase执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+					instance.ErrorWithStack((ELogModule)202, (ELogAuthor)38, "[Activity]Phrase执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)199, (ELogAuthor)28, "尚未实现活动", new ReadOnlySpan<(string, object)>(("type", (object)datum.Type)));
+				Log.Instance.Warn((ELogModule)202, (ELogAuthor)28, "尚未实现活动", new ReadOnlySpan<(string, object)>(("type", (object)datum.Type)));
 			}
 		}
+		ReportFinishSinkLog(data);
 		Dictionary<int, List<int>> dictionary = new Dictionary<int, List<int>>();
 		foreach (ActivityData datum2 in data)
 		{
@@ -170,7 +404,7 @@ public class ActivityModel : ModelBase
 		}
 		RefreshShowingActivities();
 		RefreshActivityFirstUnlockState();
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)38, "ActivityRequest 收到活动数据", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)38, "ActivityRequest 收到活动数据", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void OnReceiveActivityRead(int activityId)
@@ -183,23 +417,25 @@ public class ActivityModel : ModelBase
 
 	public void OnActivityUpdate(IReadOnlyList<ActivityData> data)
 	{
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Expected I4, but got Unknown
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Expected I4, but got Unknown
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0174: Expected I4, but got Unknown
-		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0195: Expected I4, but got Unknown
-		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Expected I4, but got Unknown
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0185: Expected I4, but got Unknown
+		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a6: Expected I4, but got Unknown
+		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0199: Expected I4, but got Unknown
 		foreach (ActivityData datum in data)
 		{
 			if (ActivityManager.GetActivityController(datum.Type) != null)
 			{
 				try
 				{
-					GetOrCreateActivity(datum)?.Phrase(datum);
+					ActivityBaseData orCreateActivity = GetOrCreateActivity(datum);
+					orCreateActivity?.Phrase(datum);
+					TrySetLimitEndTimeCheck(orCreateActivity);
 				}
 				catch (Exception ex)
 				{
@@ -211,19 +447,20 @@ public class ActivityModel : ModelBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("id", datum.Id);
 						buffer[1] = ("error", ex2.Message);
-						instance.ErrorWithStack((ELogModule)199, (ELogAuthor)38, "[Activity]Phrase执行异常", ex2, (ReadOnlySpan<(string, object)>)buffer);
+						instance.ErrorWithStack((ELogModule)202, (ELogAuthor)38, "[Activity]Phrase执行异常", ex2, (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[Activity]Phrase执行异常", new ReadOnlySpan<(string, object)>(("id", (object)datum.Id)));
+						Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[Activity]Phrase执行异常", new ReadOnlySpan<(string, object)>(("id", (object)datum.Id)));
 					}
 				}
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)199, (ELogAuthor)28, "尚未实现活动", new ReadOnlySpan<(string, object)>(("type", (object)datum.Type)));
+				Log.Instance.Warn((ELogModule)202, (ELogAuthor)28, "尚未实现活动", new ReadOnlySpan<(string, object)>(("type", (object)datum.Type)));
 			}
 		}
+		ReportFinishSinkLog(data);
 		Dictionary<int, List<int>> dictionary = new Dictionary<int, List<int>>();
 		foreach (ActivityData datum2 in data)
 		{
@@ -259,6 +496,17 @@ public class ActivityModel : ModelBase
 		EventSystem.Instance.Emit(EEventName.OnActivityUpdate);
 	}
 
+	private void ReportFinishSinkLog(IReadOnlyList<ActivityData> data)
+	{
+		foreach (ActivityData datum in data)
+		{
+			if (ActivityMap.TryGetValue(datum.Id, out ActivityBaseData value))
+			{
+				value.TryReportFinishSinkLog();
+			}
+		}
+	}
+
 	private ActivityBaseData? GetOrCreateActivity(ActivityData data)
 	{
 		if (ActivityMap.TryGetValue(data.Id, out ActivityBaseData value))
@@ -277,7 +525,7 @@ public class ActivityModel : ModelBase
 			buffer[0] = ("Id", data.Id);
 			buffer[1] = ("ShowTime", num);
 			buffer[2] = ("OpenTime", num2);
-			instance.Info((ELogModule)199, (ELogAuthor)38, "活动待开启", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)202, (ELogAuthor)38, "活动待开启", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		long val = MathUtils.Instance.LongToBigInt(data.EndShowTime);
@@ -288,6 +536,14 @@ public class ActivityModel : ModelBase
 		ActivityMap[data.Id] = value;
 		CurrentActivityIds.Add(data.Id);
 		return value;
+	}
+
+	private void TrySetLimitEndTimeCheck(ActivityBaseData? activity)
+	{
+		if (activity != null && activity.OpenType == 2 && activity.TimeType == EActivityTimeType.TimeLimit)
+		{
+			SetActivityTimeCheck(activity.EndLimitTime, activity.Id, isOpen: false);
+		}
 	}
 
 	private void SetActivityTimeCheck(long checkTime, int activityId, bool isOpen)
@@ -318,7 +574,7 @@ public class ActivityModel : ModelBase
 	private void ActivityTimeStampCheck(long checkTime)
 	{
 		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)38, "ActivityTimeStampCheck 活动开始结束时间检查", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)38, "ActivityTimeStampCheck 活动开始结束时间检查", default(ReadOnlySpan<(string, object)>));
 		ActivityController.Instance.RequestActivityData();
 		if (ActivityTimeStampHandleMap.TryGetValue(checkTime, out TimerHandle value))
 		{
@@ -567,6 +823,7 @@ public class ActivityModel : ModelBase
 	{
 		CurrentRemoveActivities.Clear();
 		CurrentAddActivities.Clear();
+		CurrentLimitEndActivities.Clear();
 		foreach (KeyValuePair<int, ActivityBaseData> item in ActivityMap)
 		{
 			ActivityBaseData value = item.Value;
@@ -582,6 +839,7 @@ public class ActivityModel : ModelBase
 				CurrentAddActivities.Add(value.Id);
 				CurrentShowingActivitiesMap[value.Id] = value;
 			}
+			RefreshLimitTimeEndState(value, flag);
 		}
 		if (CurrentRemoveActivities.Count > 0)
 		{
@@ -592,6 +850,27 @@ public class ActivityModel : ModelBase
 		{
 			EventSystem.Instance.Emit(EEventName.OnActivityOpen, (IReadOnlySet<int>)CurrentAddActivities);
 			EventSystem.Instance.Emit(EEventName.OnActivityUpdate);
+		}
+		if (CurrentLimitEndActivities.Count > 0)
+		{
+			EventSystem.Instance.Emit(EEventName.OnActivityLimitTimeEnd, (IReadOnlySet<int>)CurrentLimitEndActivities);
+			EventSystem.Instance.Emit(EEventName.OnActivityUpdate);
+		}
+	}
+
+	private void RefreshLimitTimeEndState(ActivityBaseData activity, bool showState)
+	{
+		if (!showState || activity.OpenType != 2)
+		{
+			InLimitTimeActivities.Remove(activity.Id);
+		}
+		else if (activity.TimeType == EActivityTimeType.TimeLimit)
+		{
+			InLimitTimeActivities.Add(activity.Id);
+		}
+		else if (InLimitTimeActivities.Remove(activity.Id))
+		{
+			CurrentLimitEndActivities.Add(activity.Id);
 		}
 	}
 
@@ -760,7 +1039,7 @@ public class ActivityModel : ModelBase
 		IL_00d8:
 		if (activityTabViewOpenLogData.i_type == 0)
 		{
-			Log.Instance.Warn((ELogModule)199, (ELogAuthor)44, "[活动埋点] 活动类型未定义，埋点记录为0. 活动Id: " + openData.Id, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)202, (ELogAuthor)44, "[活动埋点] 活动类型未定义，埋点记录为0. 活动Id: " + openData.Id, default(ReadOnlySpan<(string, object)>));
 		}
 		LogReportController.Instance.LogReport(activityTabViewOpenLogData);
 	}
@@ -1007,46 +1286,124 @@ public class ActivityModel : ModelBase
 
 	public List<IActivityConditionData> GetActivityConditionData(ActivityBaseData activityData)
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b0: Unknown result type (might be due to invalid IL or missing references)
 		List<IActivityConditionData> list = new List<IActivityConditionData>();
 		int conditionGroupId = ((!activityData.HasPreOpenCondition()) ? activityData.ConditionGroupId : activityData.PreOpenConditionGroupId);
 		int[] groupConditionIds = ConditionConfig.Instance.GetGroupConditionIds(conditionGroupId);
-		foreach (int conditionId in groupConditionIds)
+		int[] array = groupConditionIds;
+		foreach (int num in array)
 		{
-			Nullable conditionConfig = ConditionConfig.Instance.GetConditionConfig(conditionId);
-			int accessType = -1;
-			Condition value = conditionConfig.Value;
-			if (value.AccessId != 0)
+			bool flag = false;
+			int[] array2 = groupConditionIds;
+			Condition val;
+			foreach (int num2 in array2)
 			{
-				GetWayConfig instance = GetWayConfig.Instance;
-				value = conditionConfig.Value;
-				AccessPath value2 = instance.GetConfigById(value.AccessId).Value;
-				accessType = value2.SkipName;
+				if (num2 == num)
+				{
+					continue;
+				}
+				Nullable conditionConfig = ConditionConfig.Instance.GetConditionConfig(num2);
+				object obj;
+				if (!conditionConfig.HasValue)
+				{
+					obj = null;
+				}
+				else
+				{
+					val = conditionConfig.GetValueOrDefault();
+					obj = val.GetContainingCheckArray();
+				}
+				int[] array3 = (int[])obj;
+				if (array3 == null)
+				{
+					continue;
+				}
+				int[] array4 = array3;
+				for (int k = 0; k < array4.Length; k++)
+				{
+					if (array4[k] == num)
+					{
+						flag = true;
+						break;
+					}
+				}
+				if (flag)
+				{
+					break;
+				}
 			}
-			ActivityConditionData activityConditionData = new ActivityConditionData
+			if (flag)
 			{
-				ConditionId = conditionId
-			};
-			value = conditionConfig.Value;
-			activityConditionData.ConditionTextId = value.Description;
-			activityConditionData.IsFinished = activityData.IsActivityConditionFinished(conditionId);
-			value = conditionConfig.Value;
-			activityConditionData.AccessId = value.AccessId;
-			activityConditionData.AccessType = accessType;
-			ActivityConditionData item = activityConditionData;
-			list.Add(item);
+				continue;
+			}
+			Nullable conditionConfig2 = ConditionConfig.Instance.GetConditionConfig(num);
+			if (!conditionConfig2.HasValue)
+			{
+				continue;
+			}
+			ActivityConditionData activityConditionData = BuildConditionData(num, conditionConfig2.Value, activityData.IsActivityConditionFinished(num), isChild: false);
+			val = conditionConfig2.Value;
+			array2 = val.GetContainingCheckArray();
+			foreach (int conditionId in array2)
+			{
+				Nullable conditionConfig3 = ConditionConfig.Instance.GetConditionConfig(conditionId);
+				if (conditionConfig3.HasValue)
+				{
+					bool flag2 = false;
+					LevelConditionCenter instance = LevelConditionCenter.Instance;
+					val = conditionConfig3.Value;
+					if (instance.GetCondition(val.Type) != null)
+					{
+						flag2 = LevelGeneralController.Instance.HandleCondition(conditionConfig3.Value, null, conditionGroupId.ToString());
+					}
+					else
+					{
+						val = conditionConfig3.Value;
+						flag2 = activityData.IsActivityConditionFinished(val.Id);
+					}
+					ActivityConditionData activityConditionData2 = activityConditionData;
+					if (activityConditionData2.ChildDataList == null)
+					{
+						List<IActivityConditionData> list2 = (activityConditionData2.ChildDataList = new List<IActivityConditionData>());
+					}
+					activityConditionData.ChildDataList.Add(BuildConditionData(conditionId, conditionConfig3.Value, flag2, isChild: true));
+				}
+			}
+			list.Add(activityConditionData);
 		}
 		list.Sort(SortConditionData);
 		return list;
+	}
+
+	private ActivityConditionData BuildConditionData(int conditionId, Condition conditionConfig, bool isFinished, bool isChild)
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		int accessType = -1;
+		if (conditionConfig.AccessId != 0)
+		{
+			AccessPath value = GetWayConfig.Instance.GetConfigById(conditionConfig.AccessId).Value;
+			accessType = value.SkipName;
+		}
+		return new ActivityConditionData
+		{
+			ConditionId = conditionId,
+			ConditionTextId = conditionConfig.Description,
+			IsFinished = isFinished,
+			AccessId = conditionConfig.AccessId,
+			AccessType = accessType,
+			IsChild = isChild
+		};
 	}
 
 	private int SortConditionData(IActivityConditionData a, IActivityConditionData b)

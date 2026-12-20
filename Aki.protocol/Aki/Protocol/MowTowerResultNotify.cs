@@ -11,27 +11,27 @@ public sealed class MowTowerResultNotify : IMessage<MowTowerResultNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelsIdFieldNumber = 2;
+	public const int LevelsIdFieldNumber = 5;
 
 	private int levelsId_;
 
-	public const int FirstKilMonsterScoreFieldNumber = 15;
+	public const int FirstKilMonsterScoreFieldNumber = 6;
 
 	private int firstKilMonsterScore_;
 
-	public const int FirstTimerScoreFieldNumber = 3;
+	public const int FirstTimerScoreFieldNumber = 7;
 
 	private int firstTimerScore_;
 
-	public const int SecondKilMonsterScoreFieldNumber = 14;
+	public const int SecondKilMonsterScoreFieldNumber = 12;
 
 	private int secondKilMonsterScore_;
 
-	public const int SecondTimerScoreFieldNumber = 11;
+	public const int SecondTimerScoreFieldNumber = 10;
 
 	private int secondTimerScore_;
 
-	public const int HighScoreFieldNumber = 9;
+	public const int HighScoreFieldNumber = 4;
 
 	private int highScore_;
 
@@ -259,35 +259,35 @@ public sealed class MowTowerResultNotify : IMessage<MowTowerResultNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (HighScore != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(HighScore);
+		}
 		if (LevelsId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(LevelsId);
+		}
+		if (FirstKilMonsterScore != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(FirstKilMonsterScore);
 		}
 		if (FirstTimerScore != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(FirstTimerScore);
-		}
-		if (HighScore != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(HighScore);
 		}
 		if (SecondTimerScore != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(SecondTimerScore);
 		}
 		if (SecondKilMonsterScore != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(SecondKilMonsterScore);
-		}
-		if (FirstKilMonsterScore != 0)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(FirstKilMonsterScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -384,23 +384,23 @@ public sealed class MowTowerResultNotify : IMessage<MowTowerResultNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				LevelsId = input.ReadInt32();
-				break;
-			case 24u:
-				FirstTimerScore = input.ReadInt32();
-				break;
-			case 72u:
+			case 32u:
 				HighScore = input.ReadInt32();
 				break;
-			case 88u:
+			case 40u:
+				LevelsId = input.ReadInt32();
+				break;
+			case 48u:
+				FirstKilMonsterScore = input.ReadInt32();
+				break;
+			case 56u:
+				FirstTimerScore = input.ReadInt32();
+				break;
+			case 80u:
 				SecondTimerScore = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
 				SecondKilMonsterScore = input.ReadInt32();
-				break;
-			case 120u:
-				FirstKilMonsterScore = input.ReadInt32();
 				break;
 			}
 		}

@@ -11,11 +11,11 @@ public sealed class TetrisUpdateRequest : IMessage<TetrisUpdateRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int TetrisLevelInfoFieldNumber = 9;
+	public const int TetrisLevelInfoFieldNumber = 4;
 
 	private TetrisLevelInfo tetrisLevelInfo_;
 
@@ -151,15 +151,15 @@ public sealed class TetrisUpdateRequest : IMessage<TetrisUpdateRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(ActivityId);
-		}
 		if (tetrisLevelInfo_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)TetrisLevelInfo);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class TetrisUpdateRequest : IMessage<TetrisUpdateRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 74u:
+			case 34u:
 				if (tetrisLevelInfo_ == null)
 				{
 					TetrisLevelInfo = new TetrisLevelInfo();
 				}
 				input.ReadMessage((IMessage)(object)TetrisLevelInfo);
+				break;
+			case 40u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

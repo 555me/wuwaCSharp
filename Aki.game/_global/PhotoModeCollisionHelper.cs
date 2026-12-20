@@ -76,7 +76,7 @@ public static class PhotoModeCollisionHelper
 				buffer[0] = ("Mode", mode.ToString());
 				buffer[1] = ("CheckRadius", val.Radius);
 				buffer[2] = ("HalfHeight", val.HalfHeight);
-				instance.Info((ELogModule)228, (ELogAuthor)72, "拍照模式预检:放大碰撞体会与场景碰撞,禁止进入", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)231, (ELogAuthor)72, "拍照模式预检:放大碰撞体会与场景碰撞,禁止进入", (ReadOnlySpan<(string, object)>)buffer);
 				return true;
 			}
 		}

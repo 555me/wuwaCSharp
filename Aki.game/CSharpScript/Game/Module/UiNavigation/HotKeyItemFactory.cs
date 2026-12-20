@@ -64,7 +64,7 @@ public class HotKeyItemFactory : IStaticVariableResetter
 				Nullable hotKeyMapConfig = UiNavigationConfig.Instance.GetHotKeyMapConfig(hotKeyMapId);
 				if (!hotKeyMapConfig.HasValue)
 				{
-					Log.Instance.Warn((ELogModule)149, (ELogAuthor)10, "导航组中单个配置找不到", new ReadOnlySpan<(string, object)>(("hotKeyMapId", (object)hotKeyMapId)));
+					Log.Instance.Warn((ELogModule)152, (ELogAuthor)10, "导航组中单个配置找不到", new ReadOnlySpan<(string, object)>(("hotKeyMapId", (object)hotKeyMapId)));
 					result = null;
 				}
 				else
@@ -75,7 +75,7 @@ public class HotKeyItemFactory : IStaticVariableResetter
 					{
 						Log instance = Log.Instance;
 						value = hotKeyMapConfig.Value;
-						instance.Error((ELogModule)149, (ELogAuthor)10, "热键组件类型不存在!代码未进行注册", new ReadOnlySpan<(string, object)>(("type", (object)value.Type)));
+						instance.Error((ELogModule)152, (ELogAuthor)10, "热键组件类型不存在!代码未进行注册", new ReadOnlySpan<(string, object)>(("type", (object)value.Type)));
 						result = null;
 					}
 					else
@@ -226,7 +226,7 @@ public class HotKeyItemFactory : IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Mode", mode);
 				buffer[1] = ("index", index);
-				instance.Error((ELogModule)149, (ELogAuthor)10, "导航快捷键的参数配置错误!", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)152, (ELogAuthor)10, "导航快捷键的参数配置错误!", (ReadOnlySpan<(string, object)>)buffer);
 				result = null;
 				goto end_IL_0007;
 				IL_0110:

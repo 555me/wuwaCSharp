@@ -13,9 +13,9 @@ public sealed class ThemePersonalScoreRequest : IMessage<ThemePersonalScoreReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdsFieldNumber = 10;
+	public const int IdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class ThemePersonalScoreRequest : IMessage<ThemePersonalScoreReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80 && num != 82)
+			if (num != 72 && num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

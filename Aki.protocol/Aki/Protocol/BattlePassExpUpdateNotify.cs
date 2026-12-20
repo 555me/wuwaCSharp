@@ -13,21 +13,21 @@ public sealed class BattlePassExpUpdateNotify : IMessage<BattlePassExpUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelFieldNumber = 11;
+	public const int LevelFieldNumber = 5;
 
 	private int level_;
 
-	public const int ExpFieldNumber = 7;
+	public const int ExpFieldNumber = 12;
 
 	private int exp_;
 
-	public const int WeeklyTotalExpFieldNumber = 13;
+	public const int WeeklyTotalExpFieldNumber = 10;
 
 	private int weeklyTotalExp_;
 
-	public const int RecurringRewardsFieldNumber = 8;
+	public const int RecurringRewardsFieldNumber = 13;
 
-	private static readonly FieldCodec<PbBattlePassRecurringReward> _repeated_recurringRewards_codec = FieldCodec.ForMessage<PbBattlePassRecurringReward>(66u, PbBattlePassRecurringReward.Parser);
+	private static readonly FieldCodec<PbBattlePassRecurringReward> _repeated_recurringRewards_codec = FieldCodec.ForMessage<PbBattlePassRecurringReward>(106u, PbBattlePassRecurringReward.Parser);
 
 	private readonly RepeatedField<PbBattlePassRecurringReward> recurringRewards_ = new RepeatedField<PbBattlePassRecurringReward>();
 
@@ -196,22 +196,22 @@ public sealed class BattlePassExpUpdateNotify : IMessage<BattlePassExpUpdateNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Exp != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Exp);
-		}
-		recurringRewards_.WriteTo(ref output, _repeated_recurringRewards_codec);
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Level);
 		}
 		if (WeeklyTotalExp != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(WeeklyTotalExp);
 		}
+		if (Exp != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(Exp);
+		}
+		recurringRewards_.WriteTo(ref output, _repeated_recurringRewards_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class BattlePassExpUpdateNotify : IMessage<BattlePassExpUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				Exp = input.ReadInt32();
-				break;
-			case 66u:
-				recurringRewards_.AddEntriesFrom(ref input, _repeated_recurringRewards_codec);
-				break;
-			case 88u:
+			case 40u:
 				Level = input.ReadInt32();
 				break;
-			case 104u:
+			case 80u:
 				WeeklyTotalExp = input.ReadInt32();
+				break;
+			case 96u:
+				Exp = input.ReadInt32();
+				break;
+			case 106u:
+				recurringRewards_.AddEntriesFrom(ref input, _repeated_recurringRewards_codec);
 				break;
 			}
 		}

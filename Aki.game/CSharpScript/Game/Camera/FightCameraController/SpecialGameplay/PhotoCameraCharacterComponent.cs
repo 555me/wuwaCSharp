@@ -420,7 +420,7 @@ public class PhotoCameraCharacterComponent : PhotoCameraComponentBase
 			{
 				if (!GameplayTagDefine.EGameplayTagId.TryGetValue(text, out var value))
 				{
-					Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照相机模式Tag配置不存在", new ReadOnlySpan<(string, object)>(("tag", (object)text)));
+					Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照相机模式Tag配置不存在", new ReadOnlySpan<(string, object)>(("tag", (object)text)));
 				}
 				else if (!AppliedModeTagIds.Contains(value))
 				{

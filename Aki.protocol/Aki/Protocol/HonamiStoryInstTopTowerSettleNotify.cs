@@ -13,21 +13,21 @@ public sealed class HonamiStoryInstTopTowerSettleNotify : IMessage<HonamiStoryIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UseTimeFieldNumber = 4;
+	public const int UseTimeFieldNumber = 12;
 
 	private int useTime_;
 
-	public const int DangerLevelFieldNumber = 13;
+	public const int DangerLevelFieldNumber = 7;
 
 	private int dangerLevel_;
 
-	public const int PassFloorFieldNumber = 6;
+	public const int PassFloorFieldNumber = 4;
 
 	private int passFloor_;
 
-	public const int RewardItemsFieldNumber = 7;
+	public const int RewardItemsFieldNumber = 11;
 
-	private static readonly FieldCodec<RewardItem> _repeated_rewardItems_codec = FieldCodec.ForMessage<RewardItem>(58u, RewardItem.Parser);
+	private static readonly FieldCodec<RewardItem> _repeated_rewardItems_codec = FieldCodec.ForMessage<RewardItem>(90u, RewardItem.Parser);
 
 	private readonly RepeatedField<RewardItem> rewardItems_ = new RepeatedField<RewardItem>();
 
@@ -196,21 +196,21 @@ public sealed class HonamiStoryInstTopTowerSettleNotify : IMessage<HonamiStoryIn
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (UseTime != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(UseTime);
-		}
 		if (PassFloor != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PassFloor);
 		}
-		rewardItems_.WriteTo(ref output, _repeated_rewardItems_codec);
 		if (DangerLevel != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(DangerLevel);
+		}
+		rewardItems_.WriteTo(ref output, _repeated_rewardItems_codec);
+		if (UseTime != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(UseTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -286,16 +286,16 @@ public sealed class HonamiStoryInstTopTowerSettleNotify : IMessage<HonamiStoryIn
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-				UseTime = input.ReadInt32();
-				break;
-			case 48u:
 				PassFloor = input.ReadInt32();
 				break;
-			case 58u:
+			case 56u:
+				DangerLevel = input.ReadInt32();
+				break;
+			case 90u:
 				rewardItems_.AddEntriesFrom(ref input, _repeated_rewardItems_codec);
 				break;
-			case 104u:
-				DangerLevel = input.ReadInt32();
+			case 96u:
+				UseTime = input.ReadInt32();
 				break;
 			}
 		}

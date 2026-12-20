@@ -46,7 +46,7 @@ public static class SolarSchoolUtils
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("activityId", activityId);
 			buffer[1] = ("slotId", slotId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 保存本地记录失败：存档定位参数非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 保存本地记录失败：存档定位参数非法", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		SolarSchoolLocalStorageData solarSchoolLocalStorageData = LocalStorage.GetPlayer<SolarSchoolLocalStorageData>(ELocalStoragePlayerKey.SolarSchoolLocalRecords) ?? new SolarSchoolLocalStorageData();
@@ -74,7 +74,7 @@ public static class SolarSchoolUtils
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("activityId", activityId);
 		buffer2[1] = ("slotId", slotId);
-		instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 保存本地记录失败：LocalStorage 写入失败", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 保存本地记录失败：LocalStorage 写入失败", (ReadOnlySpan<(string, object)>)buffer2);
 		return false;
 	}
 
@@ -145,7 +145,7 @@ public static class SolarSchoolUtils
 	{
 		if (activityId <= 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 保存红点记录失败：活动 id 非法", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 保存红点记录失败：活动 id 非法", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 			return false;
 		}
 		SolarSchoolLocalStorageData solarSchoolLocalStorageData = LocalStorage.GetPlayer<SolarSchoolLocalStorageData>(ELocalStoragePlayerKey.SolarSchoolLocalRecords) ?? new SolarSchoolLocalStorageData();
@@ -159,7 +159,7 @@ public static class SolarSchoolUtils
 		{
 			return true;
 		}
-		Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 保存红点记录失败：LocalStorage 写入失败", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+		Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 保存红点记录失败：LocalStorage 写入失败", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 		return false;
 	}
 
@@ -636,7 +636,7 @@ public static class SolarSchoolUtils
 	{
 		if (!ActivityConditionCenter.Instance.TryGetGroupConditionIds(conditionGroupId, out IReadOnlyList<int> _))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 解锁弹窗的条件组不存在", new ReadOnlySpan<(string, object)>(("conditionGroupId", (object)conditionGroupId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 解锁弹窗的条件组不存在", new ReadOnlySpan<(string, object)>(("conditionGroupId", (object)conditionGroupId)));
 		}
 		else
 		{
@@ -709,7 +709,7 @@ public static class SolarSchoolUtils
 					buffer[0] = ("examId", examId);
 					buffer[1] = ("attrType", i);
 					buffer[2] = ("weight", num4);
-					instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考验属性配了权重但没配属性值，跳过该维", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考验属性配了权重但没配属性值，跳过该维", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -865,7 +865,7 @@ public static class SolarSchoolUtils
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("key", key);
 			buffer[1] = ("param", param);
-			instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Text] 未知的文本占位符 Key", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Text] 未知的文本占位符 Key", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		switch (result)
@@ -897,7 +897,7 @@ public static class SolarSchoolUtils
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("placeholder", result);
 			buffer2[1] = ("param", param);
-			instance2.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Text] 文本占位符没有对应的取值实现", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Text] 文本占位符没有对应的取值实现", (ReadOnlySpan<(string, object)>)buffer2);
 			return null;
 		}
 		}
@@ -950,7 +950,7 @@ public static class SolarSchoolUtils
 		};
 		if (StringUtils.IsEmpty(text))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 角色场景没有对应的活动参数键", new ReadOnlySpan<(string, object)>(("scene", (object)scene)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 角色场景没有对应的活动参数键", new ReadOnlySpan<(string, object)>(("scene", (object)scene)));
 			return 0;
 		}
 		IReadOnlyList<int> paramIntArray = SolarSchoolConfig.Instance.GetParamIntArray(SolarSchoolGamePlayModel.Instance.GetActivityId(), text);
@@ -1009,7 +1009,7 @@ public static class SolarSchoolUtils
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("month", month);
 			buffer[1] = ("day", day);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 日期非法，无法计算周几", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 日期非法，无法计算周几", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return new DateTime(year, month, day).DayOfWeek;
@@ -1086,7 +1086,7 @@ public static class SolarSchoolUtils
 		}
 		if (bitFlag >= 64)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 单字位图 BitFlag 越界，该位丢失", new ReadOnlySpan<(string, object)>(("bitFlag", (object)bitFlag)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 单字位图 BitFlag 越界，该位丢失", new ReadOnlySpan<(string, object)>(("bitFlag", (object)bitFlag)));
 			return bits;
 		}
 		return bits | (1L << bitFlag);

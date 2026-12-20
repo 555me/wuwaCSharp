@@ -11,11 +11,11 @@ public sealed class ConstructTrapRequest : IMessage<ConstructTrapRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConfigIdFieldNumber = 9;
+	public const int ConfigIdFieldNumber = 3;
 
 	private int configId_;
 
-	public const int TrapGridPlacementPbInfoFieldNumber = 6;
+	public const int TrapGridPlacementPbInfoFieldNumber = 8;
 
 	private GridPlacementPbInfo trapGridPlacementPbInfo_;
 
@@ -151,15 +151,15 @@ public sealed class ConstructTrapRequest : IMessage<ConstructTrapRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (trapGridPlacementPbInfo_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)TrapGridPlacementPbInfo);
-		}
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ConfigId);
+		}
+		if (trapGridPlacementPbInfo_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)TrapGridPlacementPbInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class ConstructTrapRequest : IMessage<ConstructTrapRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 24u:
+				ConfigId = input.ReadInt32();
+				break;
+			case 66u:
 				if (trapGridPlacementPbInfo_ == null)
 				{
 					TrapGridPlacementPbInfo = new GridPlacementPbInfo();
 				}
 				input.ReadMessage((IMessage)(object)TrapGridPlacementPbInfo);
-				break;
-			case 72u:
-				ConfigId = input.ReadInt32();
 				break;
 			}
 		}

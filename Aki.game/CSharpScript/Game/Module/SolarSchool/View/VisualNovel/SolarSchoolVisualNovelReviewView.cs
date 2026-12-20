@@ -110,7 +110,7 @@ public sealed class SolarSchoolVisualNovelReviewView(UiViewInfo viewInfo) : UiVi
 					}
 					goto IL_015b;
 				}
-				Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "SolarSchoolVisualNovelReviewView 缺少 VisualNovelContext", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "SolarSchoolVisualNovelReviewView 缺少 VisualNovelContext", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_015b:
 				val.GetResult();

@@ -11,15 +11,15 @@ public sealed class EntityIsVisibleRequest : IMessage<EntityIsVisibleRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 2;
+	public const int IdFieldNumber = 4;
 
 	private long id_;
 
-	public const int IsVisibleFieldNumber = 9;
+	public const int IsVisibleFieldNumber = 7;
 
 	private bool isVisible_;
 
-	public const int CombatCommonFieldNumber = 4;
+	public const int CombatCommonFieldNumber = 5;
 
 	private CombatCommon combatCommon_;
 
@@ -180,17 +180,17 @@ public sealed class EntityIsVisibleRequest : IMessage<EntityIsVisibleRequest>, I
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(Id);
 		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (IsVisible)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(IsVisible);
 		}
 		if (_unknownFields != null)
@@ -269,17 +269,17 @@ public sealed class EntityIsVisibleRequest : IMessage<EntityIsVisibleRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 32u:
 				Id = input.ReadInt64();
 				break;
-			case 34u:
+			case 42u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 72u:
+			case 56u:
 				IsVisible = input.ReadBool();
 				break;
 			}

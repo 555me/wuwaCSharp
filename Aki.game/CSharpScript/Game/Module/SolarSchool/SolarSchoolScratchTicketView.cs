@@ -86,7 +86,7 @@ public class SolarSchoolScratchTicketView : UiViewBase
 						}
 						goto IL_00f4;
 					}
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)113, "[SolarSchool][ScratchTicket] View 缺少 Handler", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)113, "[SolarSchool][ScratchTicket] View 缺少 Handler", default(ReadOnlySpan<(string, object)>));
 					goto end_IL_000e;
 				case 0:
 					val = _003C_003Eu__1;

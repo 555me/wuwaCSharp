@@ -11,11 +11,11 @@ public sealed class SurvivorsResultResponse : IMessage<SurvivorsResultResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 2;
+	public const int ErrCodeFieldNumber = 7;
 
 	private ErrorCode errCode_;
 
-	public const int ResultViewFieldNumber = 11;
+	public const int ResultViewFieldNumber = 13;
 
 	private ResultView resultView_;
 
@@ -153,12 +153,12 @@ public sealed class SurvivorsResultResponse : IMessage<SurvivorsResultResponse>,
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (resultView_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)ResultView);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class SurvivorsResultResponse : IMessage<SurvivorsResultResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 56u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 106u:
 				if (resultView_ == null)
 				{
 					ResultView = new ResultView();

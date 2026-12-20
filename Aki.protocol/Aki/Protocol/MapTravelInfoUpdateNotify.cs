@@ -13,20 +13,20 @@ public sealed class MapTravelInfoUpdateNotify : IMessage<MapTravelInfoUpdateNoti
 	{
 		None = 0,
 		ActivityTask = 12,
-		UnLockMonsterId = 14,
-		UnLockArea = 11,
-		SoarLevel = 3
+		UnLockMonsterId = 15,
+		UnLockArea = 2,
+		SoarLevel = 11
 	}
 
 	private UnknownFieldSet _unknownFields;
 
 	public const int ActivityTaskFieldNumber = 12;
 
-	public const int UnLockMonsterIdFieldNumber = 14;
+	public const int UnLockMonsterIdFieldNumber = 15;
 
-	public const int UnLockAreaFieldNumber = 11;
+	public const int UnLockAreaFieldNumber = 2;
 
-	public const int SoarLevelFieldNumber = 3;
+	public const int SoarLevelFieldNumber = 11;
 
 	private object data_;
 
@@ -286,15 +286,15 @@ public sealed class MapTravelInfoUpdateNotify : IMessage<MapTravelInfoUpdateNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (dataCase_ == DataOneofCase.SoarLevel)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)SoarLevel);
-		}
 		if (HasUnLockArea)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(UnLockArea);
+		}
+		if (dataCase_ == DataOneofCase.SoarLevel)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)SoarLevel);
 		}
 		if (dataCase_ == DataOneofCase.ActivityTask)
 		{
@@ -303,7 +303,7 @@ public sealed class MapTravelInfoUpdateNotify : IMessage<MapTravelInfoUpdateNoti
 		}
 		if (HasUnLockMonsterId)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(UnLockMonsterId);
 		}
 		if (_unknownFields != null)
@@ -393,7 +393,10 @@ public sealed class MapTravelInfoUpdateNotify : IMessage<MapTravelInfoUpdateNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 16u:
+				UnLockArea = input.ReadInt32();
+				break;
+			case 90u:
 			{
 				SoarLevelPlayInfo soarLevelPlayInfo = new SoarLevelPlayInfo();
 				if (dataCase_ == DataOneofCase.SoarLevel)
@@ -404,9 +407,6 @@ public sealed class MapTravelInfoUpdateNotify : IMessage<MapTravelInfoUpdateNoti
 				SoarLevel = soarLevelPlayInfo;
 				break;
 			}
-			case 88u:
-				UnLockArea = input.ReadInt32();
-				break;
 			case 98u:
 			{
 				ActivityTask activityTask = new ActivityTask();
@@ -418,7 +418,7 @@ public sealed class MapTravelInfoUpdateNotify : IMessage<MapTravelInfoUpdateNoti
 				ActivityTask = activityTask;
 				break;
 			}
-			case 112u:
+			case 120u:
 				UnLockMonsterId = input.ReadInt32();
 				break;
 			}

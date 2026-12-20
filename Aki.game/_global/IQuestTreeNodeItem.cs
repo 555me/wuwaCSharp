@@ -6,6 +6,8 @@ public interface IQuestTreeNodeItem
 {
 	EQuestTreeNodeType Type { get; }
 
+	bool IsNodeTreeReady { get; }
+
 	int HierarchyIndex { get; set; }
 
 	void Init(IQuestTreeNodeItemLoader loader);

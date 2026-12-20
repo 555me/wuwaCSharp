@@ -297,7 +297,7 @@ public class UiViewPlotContainer : UiViewContainer
 					buffer = default;
 					buffer[0] = ("ViewName", _003C_003E8__1.view.ViewInfo?.Name);
 					buffer[1] = ("path", _003C_003E8__1.view.ViewInfo.UiPath);
-					instance.Info((ELogModule)194, (ELogAuthor)10, "CloseViewImplement 界面关闭完成,栈容器界面Show", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)197, (ELogAuthor)10, "CloseViewImplement 界面关闭完成,栈容器界面Show", (ReadOnlySpan<(string, object)>)buffer);
 					goto end_IL_000e;
 					IL_010e:
 					val.GetResult();
@@ -306,7 +306,7 @@ public class UiViewPlotContainer : UiViewContainer
 					buffer2[0] = ("ViewName", _003C_003E8__1.view.ViewInfo?.Name);
 					buffer2[1] = ("path", _003C_003E8__1.view.ViewInfo.UiPath);
 					buffer2[2] = ("NextViewName", _003C_003E8__1.nextView.ViewInfo?.Name);
-					instance2.Info((ELogModule)194, (ELogAuthor)10, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)197, (ELogAuthor)10, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer2);
 					goto end_IL_000e;
 				}
 				val.GetResult();
@@ -314,7 +314,7 @@ public class UiViewPlotContainer : UiViewContainer
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("ViewName", _003C_003E8__1.view.ViewInfo?.Name);
 				buffer3[1] = ("path", _003C_003E8__1.view.ViewInfo.UiPath);
-				instance3.Info((ELogModule)194, (ELogAuthor)10, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Info((ELogModule)197, (ELogAuthor)10, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer3);
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -456,7 +456,7 @@ public class UiViewPlotContainer : UiViewContainer
 					_003C_003E8__1.view = view;
 					if (lastView == null)
 					{
-						Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "OpenViewImplement 界面Show,栈容器界面Hide", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003C_003E8__1.view.ViewInfo?.Name)));
+						Log.Instance.Info((ELogModule)197, (ELogAuthor)10, "OpenViewImplement 界面Show,栈容器界面Hide", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003C_003E8__1.view.ViewInfo?.Name)));
 						val2 = UiManager.Instance.PauseNormalContainer(CreateView, ShowView);
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
@@ -504,7 +504,7 @@ public class UiViewPlotContainer : UiViewContainer
 					buffer = default;
 					buffer[0] = ("ViewName", _003C_003E8__1.view.ViewInfo?.Name);
 					buffer[1] = ("LastViewName", lastView?.ViewInfo?.Name);
-					instance.Info((ELogModule)194, (ELogAuthor)10, "OpenViewImplement 界面Show,上个界面Hide", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)197, (ELogAuthor)10, "OpenViewImplement 界面Show,上个界面Hide", (ReadOnlySpan<(string, object)>)buffer);
 					array = new UniTask[2];
 					val3 = lastView?.HideAsync();
 					array[0] = (val3.HasValue ? UniTask<bool>.op_Implicit(val3.GetValueOrDefault()) : UniTask.CompletedTask);
@@ -523,7 +523,7 @@ public class UiViewPlotContainer : UiViewContainer
 					val.GetResult();
 					break;
 				}
-				Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "界面打开完成", new ReadOnlySpan<(string, object)>(("path", (object)_003C_003E8__1.view.ViewInfo.UiPath)));
+				Log.Instance.Info((ELogModule)197, (ELogAuthor)10, "界面打开完成", new ReadOnlySpan<(string, object)>(("path", (object)_003C_003E8__1.view.ViewInfo.UiPath)));
 			}
 			catch (Exception exception)
 			{
@@ -673,7 +673,7 @@ public class UiViewPlotContainer : UiViewContainer
 					uiViewPlotContainer.Lock();
 					uiViewPlotContainer.OpenViewMask.SetMask(view.MaskTag, value: true);
 					uiViewPlotContainer.PushView(view);
-					Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "OpenViewAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+					Log.Instance.Info((ELogModule)197, (ELogAuthor)10, "OpenViewAsync 入栈", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 					UniTask val2 = uiViewPlotContainer.OpenStackViewAsync(view, lastView);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -865,7 +865,7 @@ public class UiViewPlotContainer : UiViewContainer
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("界面", _003CfrontPending_003E5__2.View.ViewInfo.Name);
 						buffer[1] = ("操作类型", _003CfrontPending_003E5__2.PendingType);
-						instance.Info((ELogModule)194, (ELogAuthor)10, "[ProcessViewPending]执行已缓存的界面操作", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)197, (ELogAuthor)10, "[ProcessViewPending]执行已缓存的界面操作", (ReadOnlySpan<(string, object)>)buffer);
 						switch (_003CfrontPending_003E5__2.PendingType)
 						{
 						case EViewPendingType.Open:
@@ -995,7 +995,7 @@ public class UiViewPlotContainer : UiViewContainer
 		UiViewBase uiViewBase = Stack.Pop();
 		if (uiViewBase == null)
 		{
-			Log.Instance.Error((ELogModule)194, (ELogAuthor)10, "PlotContainer_PopView 出栈失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)197, (ELogAuthor)10, "PlotContainer_PopView 出栈失败", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return uiViewBase;
@@ -1006,7 +1006,7 @@ public class UiViewPlotContainer : UiViewContainer
 		bool flag = Stack.Delete(view);
 		if (!flag)
 		{
-			Log.Instance.Error((ELogModule)194, (ELogAuthor)10, "PlotContainer_DeleteView删除界面不在栈内", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+			Log.Instance.Error((ELogModule)197, (ELogAuthor)10, "PlotContainer_DeleteView删除界面不在栈内", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 		}
 		return flag;
 	}
@@ -1048,7 +1048,7 @@ public class UiViewPlotContainer : UiViewContainer
 			UiViewPending uiViewPending2 = ViewPendingList[ViewPendingList.Count - 1];
 			if (uiViewPending2.Equal(uiViewPending))
 			{
-				Log.Instance.Warn((ELogModule)194, (ELogAuthor)10, "界面缓存操做重复", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+				Log.Instance.Warn((ELogModule)197, (ELogAuthor)10, "界面缓存操做重复", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 				uiViewPending.ExecutePromise?.SetResult(true);
 				return uiViewPending;
 			}
@@ -1056,7 +1056,7 @@ public class UiViewPlotContainer : UiViewContainer
 			{
 				ViewPendingList.RemoveAt(ViewPendingList.Count - 1);
 				UiManager.Instance.RemoveView(view.GetViewId());
-				Log.Instance.Warn((ELogModule)194, (ELogAuthor)10, "界面缓存操作成对, 自动移除上一个", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+				Log.Instance.Warn((ELogModule)197, (ELogAuthor)10, "界面缓存操作成对, 自动移除上一个", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 				uiViewPending.ExecutePromise?.SetResult(true);
 				return uiViewPending;
 			}
@@ -1066,7 +1066,7 @@ public class UiViewPlotContainer : UiViewContainer
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("界面", view.ViewInfo.Name);
 		buffer[1] = ("操作类型", type);
-		instance.Info((ELogModule)194, (ELogAuthor)10, "缓存界面操作", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)197, (ELogAuthor)10, "缓存界面操作", (ReadOnlySpan<(string, object)>)buffer);
 		return uiViewPending;
 	}
 
@@ -1189,7 +1189,7 @@ public class UiViewPlotContainer : UiViewContainer
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Name", view.GetType().Name);
 				buffer[1] = ("ComponentId", view.ComponentId);
-				instance.Info((ELogModule)194, (ELogAuthor)10, "[Clear] 清理缓存的界面数据", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)197, (ELogAuthor)10, "[Clear] 清理缓存的界面数据", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		list.Clear();
@@ -1206,6 +1206,6 @@ public class UiViewPlotContainer : UiViewContainer
 		{
 			DeleteView(item2);
 		}
-		Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "ClearContainer 清栈", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)197, (ELogAuthor)10, "ClearContainer 清栈", default(ReadOnlySpan<(string, object)>));
 	}
 }

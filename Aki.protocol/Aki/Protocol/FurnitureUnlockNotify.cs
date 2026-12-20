@@ -13,13 +13,13 @@ public sealed class FurnitureUnlockNotify : IMessage<FurnitureUnlockNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int FurnitureIdsFieldNumber = 12;
+	public const int FurnitureIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_furnitureIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_furnitureIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> furnitureIds_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class FurnitureUnlockNotify : IMessage<FurnitureUnlockNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		furnitureIds_.WriteTo(ref output, _repeated_furnitureIds_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
+		furnitureIds_.WriteTo(ref output, _repeated_furnitureIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class FurnitureUnlockNotify : IMessage<FurnitureUnlockNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-			case 98u:
-				furnitureIds_.AddEntriesFrom(ref input, _repeated_furnitureIds_codec);
-				break;
-			case 112u:
+			case 32u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 104u:
+			case 106u:
+				furnitureIds_.AddEntriesFrom(ref input, _repeated_furnitureIds_codec);
 				break;
 			}
 		}

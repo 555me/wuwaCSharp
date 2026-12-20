@@ -63,7 +63,7 @@ public sealed class SolarSchoolSummaryRecordData : SolarSchoolRecordBase
 				value = CurrentSpan.Value;
 				reference = ("endDayIndex", value.EndDayIndex);
 				buffer[2] = ("dayIndex", dayIndex);
-				instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 月度区间过了月末仍未结算，直接切到下个月", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 月度区间过了月末仍未结算，直接切到下个月", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			SpanId = 0;
 			MonthSettled = false;

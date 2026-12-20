@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Var;
@@ -21,11 +19,6 @@ public struct ISystemVarConfigs : IFlatbufferObject
 			}
 			return __p.__vector_len(num);
 		}
-	}
-
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
 	}
 
 	public static ISystemVarConfigs GetRootAsISystemVarConfigs(ByteBuffer _bb)
@@ -59,115 +52,5 @@ public struct ISystemVarConfigs : IFlatbufferObject
 			return null;
 		}
 		return default(Record_ESystemModuleName_ISystemVarDefines).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<ISystemVarConfigs> CreateISystemVarConfigs(FlatBufferBuilder builder, VectorOffset VarsOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddVars(builder, VarsOffset);
-		return EndISystemVarConfigs(builder);
-	}
-
-	public static void StartISystemVarConfigs(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddVars(FlatBufferBuilder builder, VectorOffset varsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, varsOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateVarsVector(FlatBufferBuilder builder, Offset<Record_ESystemModuleName_ISystemVarDefines>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateVarsVectorBlock(FlatBufferBuilder builder, Offset<Record_ESystemModuleName_ISystemVarDefines>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<Record_ESystemModuleName_ISystemVarDefines>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateVarsVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<Record_ESystemModuleName_ISystemVarDefines>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<Record_ESystemModuleName_ISystemVarDefines>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateVarsVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<Record_ESystemModuleName_ISystemVarDefines>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartVarsVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<ISystemVarConfigs> EndISystemVarConfigs(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISystemVarConfigs>(builder.EndTable());
-	}
-
-	public ISystemVarConfigsT UnPack()
-	{
-		ISystemVarConfigsT systemVarConfigsT = new ISystemVarConfigsT();
-		UnPackTo(systemVarConfigsT);
-		return systemVarConfigsT;
-	}
-
-	public void UnPackTo(ISystemVarConfigsT _o)
-	{
-		_o.Vars = new List<Record_ESystemModuleName_ISystemVarDefinesT>();
-		for (int i = 0; i < VarsLength; i++)
-		{
-			_o.Vars.Add(Vars(i).HasValue ? Vars(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<ISystemVarConfigs> Pack(FlatBufferBuilder builder, ISystemVarConfigsT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset varsOffset = default;
-		if (_o.Vars != null)
-		{
-			Offset<Record_ESystemModuleName_ISystemVarDefines>[] array = new Offset<Record_ESystemModuleName_ISystemVarDefines>[_o.Vars.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = Record_ESystemModuleName_ISystemVarDefines.Pack(builder, _o.Vars[i]);
-			}
-			varsOffset = CreateVarsVector(builder, array);
-		}
-		return CreateISystemVarConfigs(builder, varsOffset);
 	}
 }

@@ -57,7 +57,7 @@ public class MotorcycleDiyEditStickerTabView : UiTabViewBase, IMotorcycleDiyEdit
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -120,7 +120,7 @@ public class MotorcycleDiyEditStickerTabView : UiTabViewBase, IMotorcycleDiyEdit
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__25>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__29>(ref val2, ref this);
 						return;
 					}
 				}
@@ -178,6 +178,8 @@ public class MotorcycleDiyEditStickerTabView : UiTabViewBase, IMotorcycleDiyEdit
 
 	private MotorcycleDiyEditPresetPanel? EditPresetPanel;
 
+	public Func<SkeletalObserverHandle?>? GetModelHandle { get; set; }
+
 	public Action<int>? OnTabCameraClick { get; set; }
 
 	public Action<EOutlookType, int, int>? OnSelectItemClick { get; set; }
@@ -234,17 +236,17 @@ public class MotorcycleDiyEditStickerTabView : UiTabViewBase, IMotorcycleDiyEdit
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__29))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__25 obj = default;
+		_003COnBeforeStartAsync_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -434,12 +436,12 @@ public class MotorcycleDiyEditStickerTabView : UiTabViewBase, IMotorcycleDiyEdit
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
 		MotorcycleDiyModel instance = MotorcycleDiyModel.Instance;
 		if (instance.GetStickerState(stickerId) == EOutLookState.IsBan)
 		{
@@ -459,11 +461,11 @@ public class MotorcycleDiyEditStickerTabView : UiTabViewBase, IMotorcycleDiyEdit
 		CurrentSelectToggle.SetToggleState((EToggleState)1, false, false, false);
 		if (stickerId == 0)
 		{
-			MotorcycleUiModelUtil.Instance.SetEmptySticker(CurrentSelectStickerPart);
+			MotorcycleUiModelUtil.Instance.SetEmptySticker(GetModelHandle?.Invoke(), CurrentSelectStickerPart);
 		}
 		else
 		{
-			MotorcycleUiModelUtil.Instance.AddMaterialByStickerId(stickerId);
+			MotorcycleUiModelUtil.Instance.AddMaterialByStickerId(GetModelHandle?.Invoke(), stickerId);
 		}
 		instance.SetSelectStickerInfo(CurrentSelectStickerPart, stickerId);
 		RefreshStickerPreviewRedDots();

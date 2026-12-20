@@ -21,11 +21,6 @@ public struct IProgramSpecialConfigBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IProgramSpecialConfigBase GetRootAsIProgramSpecialConfigBase(ByteBuffer _bb)
 	{
 		return GetRootAsIProgramSpecialConfigBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IProgramSpecialConfigBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IProgramSpecialConfigBase> CreateIProgramSpecialConfigBase(FlatBufferBuilder builder, EPlayMovieProgramSpecialConfigType Type = EPlayMovieProgramSpecialConfigType.Mp4UiReplaceMaterial)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIProgramSpecialConfigBase(builder);
-	}
-
-	public static void StartIProgramSpecialConfigBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPlayMovieProgramSpecialConfigType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IProgramSpecialConfigBase> EndIProgramSpecialConfigBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IProgramSpecialConfigBase>(builder.EndTable());
-	}
-
-	public IProgramSpecialConfigBaseT UnPack()
-	{
-		IProgramSpecialConfigBaseT programSpecialConfigBaseT = new IProgramSpecialConfigBaseT();
-		UnPackTo(programSpecialConfigBaseT);
-		return programSpecialConfigBaseT;
-	}
-
-	public void UnPackTo(IProgramSpecialConfigBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IProgramSpecialConfigBase> Pack(FlatBufferBuilder builder, IProgramSpecialConfigBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIProgramSpecialConfigBase(builder, _o.Type);
 	}
 }

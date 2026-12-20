@@ -13,15 +13,15 @@ public sealed class PhantomBattleBvBLoadingNotify : IMessage<PhantomBattleBvBLoa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NpcMonsterEntityIncIdFieldNumber = 15;
+	public const int NpcMonsterEntityIncIdFieldNumber = 9;
 
-	private static readonly Codec<int, long> _map_npcMonsterEntityIncId_codec = new Codec<int, long>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt64(16u, 0L), 122u);
+	private static readonly Codec<int, long> _map_npcMonsterEntityIncId_codec = new Codec<int, long>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt64(16u, 0L), 74u);
 
 	private readonly MapField<int, long> npcMonsterEntityIncId_ = new MapField<int, long>();
 
-	public const int PlayerMonsterEntityIncIdFieldNumber = 8;
+	public const int PlayerMonsterEntityIncIdFieldNumber = 5;
 
-	private static readonly Codec<int, long> _map_playerMonsterEntityIncId_codec = new Codec<int, long>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt64(16u, 0L), 66u);
+	private static readonly Codec<int, long> _map_playerMonsterEntityIncId_codec = new Codec<int, long>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt64(16u, 0L), 42u);
 
 	private readonly MapField<int, long> playerMonsterEntityIncId_ = new MapField<int, long>();
 
@@ -184,10 +184,10 @@ public sealed class PhantomBattleBvBLoadingNotify : IMessage<PhantomBattleBvBLoa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 42u:
 				playerMonsterEntityIncId_.AddEntriesFrom(ref input, _map_playerMonsterEntityIncId_codec);
 				break;
-			case 122u:
+			case 74u:
 				npcMonsterEntityIncId_.AddEntriesFrom(ref input, _map_npcMonsterEntityIncId_codec);
 				break;
 			}

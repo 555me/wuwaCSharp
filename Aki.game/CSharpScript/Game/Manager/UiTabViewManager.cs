@@ -1,4 +1,6 @@
 using System;
+using Aki.Game.Module.Chronicle.View;
+using Aki.Game.Module.MechaSystem.View;
 using CSharpScript.Game.Module.Activity.ActivityContent.BossRush;
 using CSharpScript.Game.Module.Activity.ActivityContent.DangoBrawl;
 using CSharpScript.Game.Module.Activity.ActivityContent.Fishing;
@@ -16,6 +18,7 @@ using CSharpScript.Game.Module.RogueBattle;
 using CSharpScript.Game.Module.RoleUi.TabView;
 using CSharpScript.Game.Module.Sheriff.View.Item;
 using CSharpScript.Game.Module.Skin.Role.View;
+using CSharpScript.Game.Module.Skin.Tab.Mecha;
 using CSharpScript.Game.Module.Skin.Tab.Motor;
 using CSharpScript.Game.Module.Skin.Tab.Role;
 using CSharpScript.Game.Module.Skin.Tab.Weapon;
@@ -26,7 +29,7 @@ namespace CSharpScript.Game.Manager;
 
 public class UiTabViewManager : Singleton
 {
-	private readonly (EUiTabViewName, Type, string)[] Cache = new (EUiTabViewName, Type, string)[127]
+	private readonly (EUiTabViewName, Type, string)[] Cache = new (EUiTabViewName, Type, string)[143]
 	{
 		(EUiTabViewName.RoleAttributeTabView, typeof(RoleAttributeTabView), "UiTabView_RoleAttribute_Prefab"),
 		(EUiTabViewName.RoleSkillTabView, typeof(RoleSkillTreeView), "UiTabView_RoleSkillTree_Prefab"),
@@ -49,6 +52,7 @@ public class UiTabViewManager : Singleton
 		(EUiTabViewName.RoleShopOrnamentTabView, typeof(RoleShopOrnamentTabView), "UiItem_ShopSkinList"),
 		(EUiTabViewName.ShopFlySkinTabView, typeof(ShopFlySkinTabView), "UiItem_ShopSkinList"),
 		(EUiTabViewName.PayShopNewPlayerView, typeof(PayShopNewPlayerView), "UiItem_Exchange1"),
+		(EUiTabViewName.MechaSkinTabView, typeof(MechaSkinTabView), "UiItem_ShopMechaSkinList"),
 		(EUiTabViewName.RolePreviewDescribeTabView, typeof(RolePreviewDescribeTabView), "UiTabView_RoleDescribe_Prefab"),
 		(EUiTabViewName.RolePreviewSkillTabView, typeof(RolePreviewSkillTabView), "UiTabView_RoleSkill_Prefab"),
 		(EUiTabViewName.RolePreviewResonanceTabView, typeof(RolePreviewResonanceTabView), "UiTabView_RoleResonance_Prefab"),
@@ -58,10 +62,12 @@ public class UiTabViewManager : Singleton
 		(EUiTabViewName.RoleSkinRecommendView, typeof(RoleSkinRecommendView), "UiItem_ShopSkin"),
 		(EUiTabViewName.MotorSkinRecommendView, typeof(MotorSkinRecommendView), "UiItem_ShopSkin"),
 		(EUiTabViewName.RoleResonanceTabNewView, typeof(ResonanceChainView), "UiTabView_RoleResonance_New_Prefab"),
+		(EUiTabViewName.MechaSkinRecommendView, typeof(MechaSkinRecommendView), "UiItem_ShopSkin"),
 		(EUiTabViewName.RoleHandBookPreviewView, typeof(RoleHandBookPreviewView), "UiTabView_RoleDescribe_Prefab"),
 		(EUiTabViewName.AdventureTargetView, typeof(AdventureTargetView), "UiView_Completion"),
 		(EUiTabViewName.MonsterDetectView, typeof(MonsterDetectView), "UiView_Survey"),
 		(EUiTabViewName.DisposableChallengeView, typeof(NewSoundAreaView), "UiView_NewSoundArea"),
+		(EUiTabViewName.RoleTeachingView, typeof(RoleTeachingView), "UiItem_RoleTeaching"),
 		(EUiTabViewName.NewSoundAreaView, typeof(NewSoundAreaView), "UiView_NewSoundArea"),
 		(EUiTabViewName.DailyActivityTabView, typeof(DailyActivityView), "UiItem_Active"),
 		(EUiTabViewName.PeriodicityChallengeView, typeof(PeriodicityChallengeView), "UiItem_DevelopmentPeriodPage"),
@@ -82,6 +88,13 @@ public class UiTabViewManager : Singleton
 		(EUiTabViewName.BattlePassRewardView, typeof(BattlePassRewardView), "UiItem_BattlePassReward"),
 		(EUiTabViewName.BattlePassTaskView, typeof(BattlePassTaskView), "UiItem_BattlePassMission"),
 		(EUiTabViewName.BattlePassWeaponView, typeof(BattlePassWeaponView), "UiItem_WeaponPreview"),
+		(EUiTabViewName.DiceGameBpRewardView, typeof(DiceGameBpRewardView), "UiItem_DiceReward"),
+		(EUiTabViewName.DiceGameTaskRewardView, typeof(DiceGameTaskRewardView), "UiItem_DiceMissionReward"),
+		(EUiTabViewName.DiceGameDiceCollectView, typeof(DiceGameDiceCollectView), "UiItem_DiceItemCollect"),
+		(EUiTabViewName.DiceGameCoreBadgeCollectView, typeof(DiceGameCoreBadgeCollectView), "UiItem_DiceBadgeCollect"),
+		(EUiTabViewName.DiceGameBadgeCollectView, typeof(DiceGameBadgeCollectView), "UiItem_DiceItemCollect"),
+		(EUiTabViewName.DiceGameWeatherCollectView, typeof(DiceGameWeatherCollectView), "UiItem_DiceWeatherCollect"),
+		(EUiTabViewName.DiceGameRuleCollectView, typeof(DiceGameRuleCollectView), "UiItem_DiceRule"),
 		(EUiTabViewName.BossRushBuffSelectView, typeof(BossRushBuffSelectView), "UiItem_BossRushEntryCard"),
 		(EUiTabViewName.BossRushLevelDetailView, typeof(BossRushLevelDetailView), "UiItem_BossrushLevelInfo"),
 		(EUiTabViewName.BossRushSelectView, typeof(BossRushSelectView), "UiItem_BossrushSleLevel"),
@@ -154,7 +167,13 @@ public class UiTabViewManager : Singleton
 		(EUiTabViewName.SolarSchoolInfoFriendTabView, typeof(SolarSchoolInfoFriendTabView), "UiItem_SolarSchoolInfoFriend"),
 		(EUiTabViewName.SolarSchoolGalleryEndingTabView, typeof(SolarSchoolGalleryEndingTabView), "UiItem_SolarSchoolTujianA"),
 		(EUiTabViewName.SolarSchoolGalleryCgTabView, typeof(SolarSchoolGalleryCgTabView), "UiItem_SolarSchoolTujianB"),
-		(EUiTabViewName.SolarSchoolGalleryOpTabView, typeof(SolarSchoolGalleryOpTabView), "UiItem_SolarSchoolTujianC")
+		(EUiTabViewName.SolarSchoolGalleryOpTabView, typeof(SolarSchoolGalleryOpTabView), "UiItem_SolarSchoolTujianC"),
+		(EUiTabViewName.MechaAttributeTabView, typeof(MechaAttributeTabView), "UiItem_MechaDevelopment"),
+		(EUiTabViewName.MechaDiyTabView, typeof(MechaDiyTabView), "UiItem_MechaDIY"),
+		(EUiTabViewName.MechaSkillTabView, typeof(MechaSkillMainView), "UiItem_MechaDevelopmentSkillTree"),
+		(EUiTabViewName.MechaStuntTabView, typeof(MechaStuntTabView), "UiItem_MechaDevelopmentStunt"),
+		(EUiTabViewName.ChronicleFunFactRoleTabView, typeof(ChronicleFunFactRoleTabView), "UiItem_RecordEcology"),
+		(EUiTabViewName.ChronicleFunFactLevelTabView, typeof(ChronicleFunFactLevelTabView), "UiItem_RecordEasteregg")
 	};
 
 	private static UiTabViewManager? _instance;

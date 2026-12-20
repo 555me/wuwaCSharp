@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Aki.TDConfigMgr.Component;
 using AkiClient.Game.Aki.Core.World;
 using CSharpScript.Game.NewWorld.Character.Common.Component;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Explore;
@@ -235,6 +236,19 @@ public class TsExploreComponentBlueprintFunctionLibrary : UBlueprintFunctionLibr
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __CharacterGetInteractingFixHookExitDistance_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int characterEntityId;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public float __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
 	protected ref struct __GetMotorcyclePullCollectionBuffIdByTarget_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -445,7 +459,7 @@ public class TsExploreComponentBlueprintFunctionLibrary : UBlueprintFunctionLibr
 			buffer[0] = ("MotorcycleEntityId", motorcycleEntityId);
 			buffer[1] = ("TargetEntityId", targetEntityId);
 			buffer[2] = ("TargetEntityConfigId", component2?.EntityConfigId);
-			instance.Error((ELogModule)107, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 摩托车强制锁定目标失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 摩托车强制锁定目标失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return component.ForceLockTarget(component2, "MotorcycleForceLockTarget");
@@ -463,7 +477,7 @@ public class TsExploreComponentBlueprintFunctionLibrary : UBlueprintFunctionLibr
 			buffer[0] = ("CharacterEntityId", characterEntityId);
 			buffer[1] = ("TargetEntityId", targetEntityId);
 			buffer[2] = ("TargetEntityConfigId", component2?.EntityConfigId);
-			instance.Error((ELogModule)107, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 角色强制锁定目标失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 角色强制锁定目标失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return component.ForceLockTarget(component2, "CharacterForceLockTarget");
@@ -475,7 +489,7 @@ public class TsExploreComponentBlueprintFunctionLibrary : UBlueprintFunctionLibr
 		CharacterExploreComponent component = EntitySystem.Instance.GetComponent<CharacterExploreComponent>(characterEntityId);
 		if (component == null || !((EntityComponent)component).Valid)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 角色取消锁定目标失败", new ReadOnlySpan<(string, object)>(("CharacterEntityId", (object)characterEntityId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 角色取消锁定目标失败", new ReadOnlySpan<(string, object)>(("CharacterEntityId", (object)characterEntityId)));
 			return false;
 		}
 		component.CancelLockTarget("CharacterCancelLockTarget", resetFocusTarget);
@@ -493,7 +507,7 @@ public class TsExploreComponentBlueprintFunctionLibrary : UBlueprintFunctionLibr
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("MotorcycleEntityId", motorcycleEntityId);
 			buffer[1] = ("TargetEntityConfigId", grapplingHookPointComponent?.EntityConfigId);
-			instance.Error((ELogModule)107, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 摩托车获取钩锁配置失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)109, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 摩托车获取钩锁配置失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		grapplingHookPointComponent.GetMotorcycleFixHookParams(ref speed, ref speedCurve, ref needQuat, ref targetQuat, ref quatCurve);
@@ -538,6 +552,26 @@ public class TsExploreComponentBlueprintFunctionLibrary : UBlueprintFunctionLibr
 			return 0L;
 		}
 		return component.GetFixHookBuffIdByTarget();
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static float CharacterGetInteractingFixHookExitDistance(int characterEntityId)
+	{
+		CharacterExploreComponent component = EntitySystem.Instance.GetComponent<CharacterExploreComponent>(characterEntityId);
+		GrapplingHookPointComponent grapplingHookPointComponent = component?.InteractingTarget;
+		if (component == null || !((EntityComponent)component).Valid || grapplingHookPointComponent == null)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("CharacterEntityId", characterEntityId);
+			buffer[1] = ("ExploreComponent", (component != null) ? new bool?(((EntityComponent)component).Valid) : ((bool?)null));
+			buffer[2] = ("EntityConfigId", grapplingHookPointComponent?.EntityConfigId);
+			instance.Info((ELogModule)29, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary] 角色获取当前交互定点钩锁退出距离失败", (ReadOnlySpan<(string, object)>)buffer);
+			return 0f;
+		}
+		IHookInteractType? hookInteractConfig = grapplingHookPointComponent.GetHookInteractConfig();
+		IHookInteractType? obj = ((hookInteractConfig is IFixedPointHook) ? hookInteractConfig : null);
+		return ((obj != null) ? ((IFixedPointHook)obj).ExitDistance : ((float?)null)).GetValueOrDefault();
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -719,6 +753,11 @@ public class TsExploreComponentBlueprintFunctionLibrary : UBlueprintFunctionLibr
 	protected unsafe static void __CPPCALL_GetCharacterFixHookBuffIdByTarget_Implementation(__GetCharacterFixHookBuffIdByTarget_FunctionParams* __Params)
 	{
 		__Params->__Result = GetCharacterFixHookBuffIdByTarget(__Params->characterEntityId);
+	}
+
+	protected unsafe static void __CPPCALL_CharacterGetInteractingFixHookExitDistance_Implementation(__CharacterGetInteractingFixHookExitDistance_FunctionParams* __Params)
+	{
+		__Params->__Result = CharacterGetInteractingFixHookExitDistance(__Params->characterEntityId);
 	}
 
 	protected unsafe static void __CPPCALL_GetMotorcyclePullCollectionBuffIdByTarget_Implementation(__GetMotorcyclePullCollectionBuffIdByTarget_FunctionParams* __Params)

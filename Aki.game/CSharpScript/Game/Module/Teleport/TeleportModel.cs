@@ -4,6 +4,7 @@ using Aki.TDConfigMgr.Action;
 using Aki.TDConfigMgr.Action.Fb;
 using Aki.UniverseEditor.Interface.Fbs.Action;
 using CSharpScript.Game.Common;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.SeamlessTravel;
 using Google.FlatBuffers;
 using UnrealEngine;
@@ -81,8 +82,13 @@ public class TeleportModel : ModelBase
 		}
 		set
 		{
-			Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "设置是否禁止释放技能", new ReadOnlySpan<(string, object)>(("IsSkillBlocked", (object)value)));
+			Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "设置是否禁止释放技能", new ReadOnlySpan<(string, object)>(("IsSkillBlocked", (object)value)));
+			bool isSkillBlockedInternal = IsSkillBlockedInternal;
 			IsSkillBlockedInternal = value;
+			if (isSkillBlockedInternal != IsSkillBlockedInternal)
+			{
+				EventSystem.Instance.Emit(EEventName.TeleportBlockSkillStateChange);
+			}
 		}
 	}
 
@@ -107,7 +113,7 @@ public class TeleportModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("AllowTeleport", allowTeleport);
 		buffer[1] = ("Reason", reason);
-		instance.Info((ELogModule)201, (ELogAuthor)80, "传送: 设置是否允许UI发起传送", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)204, (ELogAuthor)80, "传送: 设置是否允许UI发起传送", (ReadOnlySpan<(string, object)>)buffer);
 		AllowTeleportInternal = allowTeleport;
 	}
 
@@ -178,7 +184,7 @@ public class TeleportModel : ModelBase
 	{
 		if (TeleportContextQueue.Count > 0)
 		{
-			Log.Instance.Error((ELogModule)200, (ELogAuthor)80, "传送: 尝试在传送过程中再次发起传送, 需要关注", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)203, (ELogAuthor)80, "传送: 尝试在传送过程中再次发起传送, 需要关注", default(ReadOnlySpan<(string, object)>));
 		}
 		TeleportContext teleportContext = CSharpScript.Game.Module.Teleport.TeleportContext.CreateContext(contextParams);
 		TeleportContextQueue.Add(teleportContext);
@@ -187,13 +193,13 @@ public class TeleportModel : ModelBase
 		buffer[0] = ("TeleportContextId", teleportContext.TeleportContextId);
 		buffer[1] = ("ClientReason", teleportContext.ClientReason);
 		buffer[2] = ("ServerReason", teleportContext.ServerReason);
-		instance.Info((ELogModule)201, (ELogAuthor)80, "创建上下文", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)204, (ELogAuthor)80, "创建上下文", (ReadOnlySpan<(string, object)>)buffer);
 		return teleportContext;
 	}
 
 	public void RemoveContext(TeleportContext context)
 	{
-		Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "移除上下文", new ReadOnlySpan<(string, object)>(("TeleportContextId", (object)context.TeleportContextId)));
+		Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "移除上下文", new ReadOnlySpan<(string, object)>(("TeleportContextId", (object)context.TeleportContextId)));
 		for (int i = 0; i < TeleportContextQueue.Count; i++)
 		{
 			if (TeleportContextQueue[i] == context)
@@ -202,14 +208,14 @@ public class TeleportModel : ModelBase
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)201, (ELogAuthor)80, "移除上下文失败", new ReadOnlySpan<(string, object)>(("TeleportContextId", (object)context.TeleportContextId)));
+		Log.Instance.Error((ELogModule)204, (ELogAuthor)80, "移除上下文失败", new ReadOnlySpan<(string, object)>(("TeleportContextId", (object)context.TeleportContextId)));
 	}
 
 	public ITeleportTransitionType? ParseTransitionConfig(int id)
 	{
 		if (Cache.TryGetValue(id, out ITeleportTransitionType value))
 		{
-			Log.Instance.Info((ELogModule)201, (ELogAuthor)80, "传送过渡配置缓存命中, 直接读取缓存结果", new ReadOnlySpan<(string, object)>(("ConfigId", (object)id)));
+			Log.Instance.Info((ELogModule)204, (ELogAuthor)80, "传送过渡配置缓存命中, 直接读取缓存结果", new ReadOnlySpan<(string, object)>(("ConfigId", (object)id)));
 			return value;
 		}
 		ITeleportTransitionType val = TeleportTransitionFbLru.Get(id);
@@ -219,7 +225,7 @@ public class TeleportModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)201, (ELogAuthor)80, "传送过渡配置FB读取失败: 未找到或解析为空", new ReadOnlySpan<(string, object)>(("ConfigId", (object)id)));
+			Log.Instance.Warn((ELogModule)204, (ELogAuthor)80, "传送过渡配置FB读取失败: 未找到或解析为空", new ReadOnlySpan<(string, object)>(("ConfigId", (object)id)));
 		}
 		return val;
 	}

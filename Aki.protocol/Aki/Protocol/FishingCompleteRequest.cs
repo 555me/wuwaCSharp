@@ -11,11 +11,11 @@ public sealed class FishingCompleteRequest : IMessage<FishingCompleteRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InteractIdFieldNumber = 11;
+	public const int InteractIdFieldNumber = 10;
 
 	private int interactId_;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 15;
 
 	private long entityId_;
 
@@ -151,15 +151,15 @@ public sealed class FishingCompleteRequest : IMessage<FishingCompleteRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(EntityId);
-		}
 		if (InteractId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(InteractId);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FishingCompleteRequest : IMessage<FishingCompleteRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				EntityId = input.ReadInt64();
-				break;
-			case 88u:
+			case 80u:
 				InteractId = input.ReadInt32();
+				break;
+			case 120u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

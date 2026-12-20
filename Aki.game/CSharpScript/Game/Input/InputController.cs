@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using Aki.Game.LevelGamePlay.SceneInteractEntityPart.Input;
 using AkiClient.Game.Aki.Character.Input.Enum;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
@@ -11,6 +12,7 @@ using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.LevelGamePlay.ElementalCasket.ElementalField.Input;
 using CSharpScript.Game.Module.AdventureGuide;
 using CSharpScript.Game.Module.Plot;
+using CSharpScript.Game.Module.SkillButtonUi;
 using CSharpScript.Game.Ui;
 using CSharpScript.Launcher.Platform;
 using UnrealEngine;
@@ -353,7 +355,7 @@ public class InputController : ControllerBase
 				InputDistributeController.Instance.BindAxes(moveAxisList, OnInputMoveAxis);
 				InputDistributeController.Instance.BindAxes(cameraAxisList, OnInputCameraAxis);
 				InputManager.Instance.AddViewHotKeyActionByType(currentInputData.Type);
-				InputSettingsManager.Instance.SwitchKeysByBindingType(currentInputData.KeyBindingType);
+				InputSettingsManager.Instance.SwitchKeysByBindingType(currentInputData.KeyBindingType, isGameplaySwitch: true);
 				Log instance = Log.Instance;
 				_003C_003Ey__InlineArray4<(string, object)> buffer = default;
 				buffer[0] = ("输入数据类型", currentInputData.Type);
@@ -472,7 +474,7 @@ public class InputController : ControllerBase
 
 	public void InputAction(EInputAction action, EInputState state)
 	{
-		if (EInputAction.锁定目标 == action && !FunctionModel.Instance.IsOpen(10031))
+		if ((EInputAction.锁定目标 == action && !FunctionModel.Instance.IsOpen(10031)) || (EInputAction.下降 == action && EInputState.Press == state && !AllowLeftThumbstick()))
 		{
 			return;
 		}
@@ -536,6 +538,15 @@ public class InputController : ControllerBase
 			break;
 		}
 		}
+	}
+
+	private bool AllowLeftThumbstick()
+	{
+		if (Info.Instance.IsInGamepad())
+		{
+			return SkillButtonUiModel.Instance.GamepadOccupyData.GetOccupyLeftThumbstick() < EOccupyLeftThumbstickType.Interact;
+		}
+		return true;
 	}
 
 	public void SetMoveControlEnabled(bool bFront, bool bBack, bool bLeft, bool bRight)
@@ -833,7 +844,11 @@ public class InputController : ControllerBase
 			EInputLayer.OverShoulder => new OverShoulderInputLayer(), 
 			EInputLayer.Potato => new PotatoInputLayer(), 
 			EInputLayer.Interaction => new InteractionInputLayer(), 
+			EInputLayer.EntityPartInteraction => new EntityPartInteractionInputLayer(), 
+			EInputLayer.Eavesdrop => new EavesdropInputLayer(), 
 			EInputLayer.Swallow => new SwallowInputLayer(), 
+			EInputLayer.LevelPlayRoleMontage => new LevelPlayRoleMontageInputLayer(), 
+			EInputLayer.PlayerAiControl => new PlayerAiControlInputLayer(), 
 			_ => null, 
 		};
 	}

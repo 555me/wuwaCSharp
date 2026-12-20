@@ -13,13 +13,13 @@ public sealed class PbGetRoleListResponse : IMessage<PbGetRoleListResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 9;
+	public const int CodeFieldNumber = 1;
 
 	private ErrorCode code_;
 
-	public const int RoleListFieldNumber = 7;
+	public const int RoleListFieldNumber = 14;
 
-	private static readonly FieldCodec<roleInfo> _repeated_roleList_codec = FieldCodec.ForMessage<roleInfo>(58u, roleInfo.Parser);
+	private static readonly FieldCodec<roleInfo> _repeated_roleList_codec = FieldCodec.ForMessage<roleInfo>(114u, roleInfo.Parser);
 
 	private readonly RepeatedField<roleInfo> roleList_ = new RepeatedField<roleInfo>();
 
@@ -142,12 +142,12 @@ public sealed class PbGetRoleListResponse : IMessage<PbGetRoleListResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		roleList_.WriteTo(ref output, _repeated_roleList_codec);
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)Code);
 		}
+		roleList_.WriteTo(ref output, _repeated_roleList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PbGetRoleListResponse : IMessage<PbGetRoleListResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
-				roleList_.AddEntriesFrom(ref input, _repeated_roleList_codec);
-				break;
-			case 72u:
+			case 8u:
 				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 114u:
+				roleList_.AddEntriesFrom(ref input, _repeated_roleList_codec);
 				break;
 			}
 		}

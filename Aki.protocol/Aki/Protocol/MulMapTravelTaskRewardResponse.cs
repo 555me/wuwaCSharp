@@ -13,13 +13,13 @@ public sealed class MulMapTravelTaskRewardResponse : IMessage<MulMapTravelTaskRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int TaskIdFieldNumber = 4;
+	public const int TaskIdFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> taskId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class MulMapTravelTaskRewardResponse : IMessage<MulMapTravelTaskRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		taskId_.WriteTo(ref output, _repeated_taskId_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
+		taskId_.WriteTo(ref output, _repeated_taskId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class MulMapTravelTaskRewardResponse : IMessage<MulMapTravelTaskRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
-				taskId_.AddEntriesFrom(ref input, _repeated_taskId_codec);
-				break;
-			case 104u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 96u:
+			case 98u:
+				taskId_.AddEntriesFrom(ref input, _repeated_taskId_codec);
 				break;
 			}
 		}

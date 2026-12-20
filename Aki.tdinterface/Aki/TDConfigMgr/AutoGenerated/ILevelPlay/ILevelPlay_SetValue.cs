@@ -33,8 +33,6 @@ public class ILevelPlay_SetValue
 
 	public EDecisionBtType? DecisionBtType;
 
-	public int? PrefabId;
-
 	public List<ESystemModuleName>? BindSystems;
 
 	public string TidName;

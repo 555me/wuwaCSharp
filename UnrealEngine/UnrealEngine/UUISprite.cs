@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UISprite")]
-[UnrealStructLayout(2288, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2288)]
+[UnrealStructLayout(2304, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2304)]
 public class UUISprite : UUISpriteBase, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UISprite";
@@ -14,6 +14,8 @@ public class UUISprite : UUISpriteBase, IUnrealUObject, IUnrealObject
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
+
+	internal static int __PropertyOffset_type;
 
 	internal static int __PropertyOffset_fillMethod;
 
@@ -38,6 +40,18 @@ public class UUISprite : UUISpriteBase, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_offsetY;
 
 	internal static int __PropertyOffset_HistoryCustomMaterial;
+
+	public unsafe UISpriteType type
+	{
+		get
+		{
+			return *(UISpriteType*)(NativePtr + __PropertyOffset_type);
+		}
+		set
+		{
+			*(UISpriteType*)(NativePtr + __PropertyOffset_type) = value;
+		}
+	}
 
 	public unsafe UISpriteFillMethod fillMethod
 	{
@@ -213,6 +227,11 @@ public class UUISprite : UUISpriteBase, IUnrealUObject, IUnrealObject
 		__SetTileOffset_Internal(NativePtr, in In);
 	}
 
+	public void SetSpriteType(UISpriteType newType)
+	{
+		__SetSpriteType_Internal(NativePtr, newType);
+	}
+
 	public void SetOffsetY(float newValue)
 	{
 		__SetOffsetY_Internal(NativePtr, newValue);
@@ -241,6 +260,11 @@ public class UUISprite : UUISpriteBase, IUnrealUObject, IUnrealObject
 	public void SetFillAmount(float newValue)
 	{
 		__SetFillAmount_Internal(NativePtr, newValue);
+	}
+
+	public UISpriteType GetSpriteType()
+	{
+		return __GetSpriteType_Internal(NativePtr);
 	}
 
 	public byte GetFillOrigin()
@@ -273,6 +297,9 @@ public class UUISprite : UUISpriteBase, IUnrealUObject, IUnrealObject
 	private static extern void __SetTileOffset_Internal(nint @this, in FLinearColor In);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetSpriteType_Internal(nint @this, UISpriteType newType);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetOffsetY_Internal(nint @this, float newValue);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -289,6 +316,9 @@ public class UUISprite : UUISpriteBase, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetFillAmount_Internal(nint @this, float newValue);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern UISpriteType __GetSpriteType_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern byte __GetFillOrigin_Internal(nint @this);

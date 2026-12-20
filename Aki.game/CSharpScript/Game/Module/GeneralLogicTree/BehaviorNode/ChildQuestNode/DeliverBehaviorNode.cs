@@ -48,7 +48,7 @@ public class DeliverBehaviorNode(int nodeId) : ChildQuestNodeBase(nodeId)
 		IAddInteractOption addOption = val2.AddOption;
 		if ((int)addOption.Option.Type.Type != 1)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "交付道具任务配置的交互类型错误，应配置行为序列类型的交互", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "交付道具任务配置的交互类型错误，应配置行为序列类型的交互", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		HandInItems = val2.HandInItems.Items;
@@ -84,7 +84,7 @@ public class DeliverBehaviorNode(int nodeId) : ChildQuestNodeBase(nodeId)
 
 	private void OnDynamicInteract(string optionGuid)
 	{
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
 		if (InnerInteractOption == null || InnerInteractOption.Option.Guid != optionGuid)
 		{
 			return;
@@ -92,7 +92,7 @@ public class DeliverBehaviorNode(int nodeId) : ChildQuestNodeBase(nodeId)
 		EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(InnerInteractEntityDataId);
 		if (entityByPbDataId == null)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)59, "交付道具的NPC不存在", new ReadOnlySpan<(string, object)>(("实体Id", (object)InnerInteractEntityDataId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)59, "交付道具的NPC不存在", new ReadOnlySpan<(string, object)>(("实体Id", (object)InnerInteractEntityDataId)));
 			return;
 		}
 		string npcName = ((Entity)entityByPbDataId.Entity).GetComponent<PawnInfoManageComponent>()?.PawnName ?? "";

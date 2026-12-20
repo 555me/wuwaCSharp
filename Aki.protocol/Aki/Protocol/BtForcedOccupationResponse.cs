@@ -11,7 +11,7 @@ public sealed class BtForcedOccupationResponse : IMessage<BtForcedOccupationResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 13;
+	public const int ErrorIdFieldNumber = 9;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class BtForcedOccupationResponse : IMessage<BtForcedOccupationResp
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BtForcedOccupationResponse : IMessage<BtForcedOccupationResp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

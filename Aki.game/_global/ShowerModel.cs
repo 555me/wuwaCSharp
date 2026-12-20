@@ -61,7 +61,7 @@ public class ShowerModel : ModelBase
 		int num = ((obj != null) ? ((Entity)obj).GetComponent<CharacterDriveVehicleComponent>() : null)?.Seat ?? (-1);
 		if (num == -1)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)79, "共浴 玩家座位id undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "共浴 玩家座位id undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		VehicleSeatConfigIds = configIds;

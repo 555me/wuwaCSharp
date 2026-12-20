@@ -11,31 +11,31 @@ public sealed class TeleportDungeonActionNotify : IMessage<TeleportDungeonAction
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 1;
+	public const int HostPlayerIdFieldNumber = 10;
 
 	private int hostPlayerId_;
 
-	public const int IncIdFieldNumber = 11;
+	public const int IncIdFieldNumber = 12;
 
 	private int incId_;
 
-	public const int DungeonIdFieldNumber = 12;
+	public const int DungeonIdFieldNumber = 7;
 
 	private int dungeonId_;
 
-	public const int IsRegroupFieldNumber = 10;
+	public const int IsRegroupFieldNumber = 13;
 
 	private bool isRegroup_;
 
-	public const int IsNeedSecondaryConfirmationFieldNumber = 6;
+	public const int IsNeedSecondaryConfirmationFieldNumber = 8;
 
 	private bool isNeedSecondaryConfirmation_;
 
-	public const int ContinueLastInstFieldNumber = 15;
+	public const int ContinueLastInstFieldNumber = 4;
 
 	private bool continueLastInst_;
 
-	public const int TransitionOptionFieldNumber = 13;
+	public const int TransitionOptionFieldNumber = 1;
 
 	private TransitionOptionPb transitionOption_;
 
@@ -286,40 +286,40 @@ public sealed class TeleportDungeonActionNotify : IMessage<TeleportDungeonAction
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HostPlayerId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(HostPlayerId);
-		}
-		if (IsNeedSecondaryConfirmation)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(IsNeedSecondaryConfirmation);
-		}
-		if (IsRegroup)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteBool(IsRegroup);
-		}
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(IncId);
-		}
-		if (DungeonId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(DungeonId);
-		}
 		if (transitionOption_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)TransitionOption);
 		}
 		if (ContinueLastInst)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(ContinueLastInst);
+		}
+		if (DungeonId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(DungeonId);
+		}
+		if (IsNeedSecondaryConfirmation)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(IsNeedSecondaryConfirmation);
+		}
+		if (HostPlayerId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(HostPlayerId);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(IncId);
+		}
+		if (IsRegroup)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(IsRegroup);
 		}
 		if (_unknownFields != null)
 		{
@@ -429,30 +429,30 @@ public sealed class TeleportDungeonActionNotify : IMessage<TeleportDungeonAction
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				HostPlayerId = input.ReadInt32();
-				break;
-			case 48u:
-				IsNeedSecondaryConfirmation = input.ReadBool();
-				break;
-			case 80u:
-				IsRegroup = input.ReadBool();
-				break;
-			case 88u:
-				IncId = input.ReadInt32();
-				break;
-			case 96u:
-				DungeonId = input.ReadInt32();
-				break;
-			case 106u:
+			case 10u:
 				if (transitionOption_ == null)
 				{
 					TransitionOption = new TransitionOptionPb();
 				}
 				input.ReadMessage((IMessage)(object)TransitionOption);
 				break;
-			case 120u:
+			case 32u:
 				ContinueLastInst = input.ReadBool();
+				break;
+			case 56u:
+				DungeonId = input.ReadInt32();
+				break;
+			case 64u:
+				IsNeedSecondaryConfirmation = input.ReadBool();
+				break;
+			case 80u:
+				HostPlayerId = input.ReadInt32();
+				break;
+			case 96u:
+				IncId = input.ReadInt32();
+				break;
+			case 104u:
+				IsRegroup = input.ReadBool();
 				break;
 			}
 		}

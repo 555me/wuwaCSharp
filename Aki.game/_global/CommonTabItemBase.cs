@@ -4,7 +4,7 @@ using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
-public abstract class CommonTabItemBase : UiPanelBase, IGridProxy<CommonTabItemData>
+public abstract class CommonTabItemBase : UiPanelBase, IGridProxy<CommonTabItemData>, IGridProxy
 {
 	protected CommonTabItemData? CurrentData;
 
@@ -14,7 +14,7 @@ public abstract class CommonTabItemBase : UiPanelBase, IGridProxy<CommonTabItemD
 
 	private Func<int, bool, bool>? CanExecuteChangeFunction;
 
-	public IScrollViewDelegate<IGridProxy<CommonTabItemData>, CommonTabItemData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

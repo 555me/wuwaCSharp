@@ -21,6 +21,10 @@ public abstract class ULocalLightComponent : ULightComponent, IUnrealUObject, IU
 
 	internal static int __PropertyOffset_IndrectInfluenceFactor;
 
+	internal static int __PropertyOffset_bUseLightFunctionOnMobile;
+
+	internal static byte __PropertyMask_bUseLightFunctionOnMobile;
+
 	internal static int __PropertyOffset_bEnableCullVolume;
 
 	internal static byte __PropertyMask_bEnableCullVolume;
@@ -68,6 +72,18 @@ public abstract class ULocalLightComponent : ULightComponent, IUnrealUObject, IU
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_IndrectInfluenceFactor) = value;
+		}
+	}
+
+	public unsafe bool bUseLightFunctionOnMobile
+	{
+		get
+		{
+			return (*(byte*)(NativePtr + __PropertyOffset_bUseLightFunctionOnMobile) & __PropertyMask_bUseLightFunctionOnMobile) != 0;
+		}
+		set
+		{
+			*(byte*)(_NativePtr + __PropertyOffset_bUseLightFunctionOnMobile) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bUseLightFunctionOnMobile) & ~__PropertyMask_bUseLightFunctionOnMobile) | (value ? __PropertyMask_bUseLightFunctionOnMobile : 0));
 		}
 	}
 
@@ -136,10 +152,18 @@ public abstract class ULocalLightComponent : ULightComponent, IUnrealUObject, IU
 		return _ClassPtr;
 	}
 
+	public void SetUseLightFunctionOnMobile(bool bNewValue)
+	{
+		__SetUseLightFunctionOnMobile_Internal(NativePtr, bNewValue);
+	}
+
 	public void SetAttenuationRadius(float NewRadius)
 	{
 		__SetAttenuationRadius_Internal(NativePtr, NewRadius);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetUseLightFunctionOnMobile_Internal(nint @this, bool bNewValue);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetAttenuationRadius_Internal(nint @this, float NewRadius);

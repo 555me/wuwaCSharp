@@ -582,7 +582,7 @@ public class ComposeRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		EventSystem.Instance.Add(EEventName.OnExecuteUiCameraSequenceEvent, (Delegate)new Action<string>(OnExecuteUiCameraSequenceEvent));
 		if (!InteractionModel.Instance.CurrentInteractEntityId.HasValue)
 		{
-			Log.Instance.Info((ELogModule)176, (ELogAuthor)65, "[LevelEventOpenSystem] 打开合成界面时找不到交互对象，直接关闭界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)179, (ELogAuthor)65, "[LevelEventOpenSystem] 打开合成界面时找不到交互对象，直接关闭界面", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 		}
 	}
@@ -1133,7 +1133,7 @@ public class ComposeRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			return new UUIItem[2] { gridByDisplayIndex, gridByDisplayIndex };
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "合成界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "合成界面聚焦引导的额外参数配置错误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 		return null;
 	}
 }

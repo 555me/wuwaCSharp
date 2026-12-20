@@ -98,7 +98,7 @@ public class VideoBpController : ControllerBase
 							ref(string, object) reference2 = ref buffer[1];
 							value2 = videoData.Value;
 							reference2 = ("视频路径", value2.CgFile);
-							instance2.Error((ELogModule)133, (ELogAuthor)46, "PreloadMp4Internal mediaSource加载失败", (ReadOnlySpan<(string, object)>)buffer);
+							instance2.Error((ELogModule)136, (ELogAuthor)46, "PreloadMp4Internal mediaSource加载失败", (ReadOnlySpan<(string, object)>)buffer);
 							promise.SetResult();
 						}
 						else
@@ -305,17 +305,21 @@ public class VideoBpController : ControllerBase
 
 	public bool PlayEffect(IPlayDissolveEffect inParams)
 	{
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0169: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0228: Unknown result type (might be due to invalid IL or missing references)
 		BP_MediaDissolveManagea_C bp = SpawnOrGetBp();
 		if (bp == null)
 		{
 			Log.Instance.Info((ELogModule)25, (ELogAuthor)46, "[VideoBp]生成VideoBp蓝图失败", default(ReadOnlySpan<(string, object)>));
+			return false;
 		}
 		Nullable videoData = VideoConfig.Instance.GetVideoData(((PlayEffect2)inParams).Path);
 		if (!videoData.HasValue)
@@ -323,23 +327,34 @@ public class VideoBpController : ControllerBase
 			Log.Instance.Info((ELogModule)25, (ELogAuthor)46, "[VideoBp]获取VideoData失败", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
-		VideoBpModel instance = VideoBpModel.Instance;
+		IPlayDissolveEffectInActorPosConfig playInActorPos = inParams.PlayInActorPos;
+		bool playInActorPos2 = playInActorPos != null;
+		FVector2D aspectRatio = GetAspectRatioSize(playInActorPos);
+		VideoBpModel.Instance.UpdateVideoBpAttach(playInActorPos2);
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("视频", ((PlayEffect2)inParams).Path);
+		buffer[1] = ("PlayInActorPos", playInActorPos2);
+		buffer[2] = ("AspectRatio", ((object)aspectRatio/*cast due to constrained. prefix*/).ToString());
+		instance.Info((ELogModule)136, (ELogAuthor)75, "[VideoBp]PlayEffect", (ReadOnlySpan<(string, object)>)buffer);
+		VideoBpModel instance2 = VideoBpModel.Instance;
 		VideoData value = videoData.Value;
-		UMediaSource fromPreloadMap = instance.GetFromPreloadMap(value.CgName);
+		UMediaSource fromPreloadMap = instance2.GetFromPreloadMap(value.CgName);
 		if (fromPreloadMap != null)
 		{
 			BP_MediaDissolveManagea_C bP_MediaDissolveManagea_C = bp;
 			value = videoData.Value;
-			bP_MediaDissolveManagea_C.PlayEffect(value.CgFile, new FVector2D(inParams.ScreenPos.X.GetValueOrDefault(), inParams.ScreenPos.Y.GetValueOrDefault()), inParams.Scale ?? 1f, inParams.FadeInTime ?? 1f, inParams.FadeOutTime ?? 1f, fromPreloadMap, inParams.IsFullScreenMask == true);
+			bP_MediaDissolveManagea_C.PlayEffect(value.CgFile, new FVector2D(inParams.ScreenPos.X.GetValueOrDefault(), inParams.ScreenPos.Y.GetValueOrDefault()), inParams.Scale ?? 1f, inParams.FadeInTime ?? 1f, inParams.FadeOutTime ?? 1f, fromPreloadMap, inParams.IsFullScreenMask == true, playInActorPos2, aspectRatio);
 			return true;
 		}
-		ResourceSystem instance2 = ResourceSystem.Instance;
+		ResourceSystem instance3 = ResourceSystem.Instance;
 		value = videoData.Value;
-		instance2.LoadAsync<UMediaSource>(value.CgFile, (Action<UMediaSource, string>)((UMediaSource? loadedMediaSource, string _) =>
+		instance3.LoadAsync<UMediaSource>(value.CgFile, (Action<UMediaSource, string>)((UMediaSource? loadedMediaSource, string _) =>
 		{
 			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
@@ -347,24 +362,36 @@ public class VideoBpController : ControllerBase
 			VideoData value2;
 			if (loadedMediaSource == null)
 			{
-				Log instance3 = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-				ref(string, object) reference = ref buffer[0];
+				Log instance4 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+				ref(string, object) reference = ref buffer2[0];
 				value2 = videoData.Value;
 				reference = ("配置名称", value2.CgName);
-				ref(string, object) reference2 = ref buffer[1];
+				ref(string, object) reference2 = ref buffer2[1];
 				value2 = videoData.Value;
 				reference2 = ("视频路径", value2.CgFile);
-				instance3.Error((ELogModule)133, (ELogAuthor)46, "VideoBpController mediaSource加载失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance4.Error((ELogModule)136, (ELogAuthor)46, "VideoBpController mediaSource加载失败", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
 				BP_MediaDissolveManagea_C bP_MediaDissolveManagea_C2 = bp;
 				value2 = videoData.Value;
-				bP_MediaDissolveManagea_C2.PlayEffect(value2.CgFile, new FVector2D(inParams.ScreenPos.X.GetValueOrDefault(), inParams.ScreenPos.Y.GetValueOrDefault()), inParams.Scale ?? 1f, inParams.FadeInTime ?? 1f, inParams.FadeOutTime ?? 1f, loadedMediaSource, inParams.IsFullScreenMask == true);
+				bP_MediaDissolveManagea_C2.PlayEffect(value2.CgFile, new FVector2D(inParams.ScreenPos.X.GetValueOrDefault(), inParams.ScreenPos.Y.GetValueOrDefault()), inParams.Scale ?? 1f, inParams.FadeInTime ?? 1f, inParams.FadeOutTime ?? 1f, loadedMediaSource, inParams.IsFullScreenMask == true, playInActorPos2, aspectRatio);
 			}
 		}), (EResourceLoadPriority)102, "js_undefined");
 		return true;
+	}
+
+	private static FVector2D GetAspectRatioSize(IPlayDissolveEffectInActorPosConfig? config)
+	{
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		if (config != null && (int)config.AspectRatio == 0)
+		{
+			return new FVector2D(1920f, 1080f);
+		}
+		return new FVector2D(2560f, 1080f);
 	}
 
 	public static VideoBpController GetOrCreateInstance()

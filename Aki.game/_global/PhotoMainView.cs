@@ -877,7 +877,7 @@ public class PhotoMainView : UiTickViewBase
 	{
 		if (value != 0f && Info.Instance.IsInGamepad() && !IsStickerSelected)
 		{
-			InputDistributeController.Instance.InputAxis("PhotoFov", 0f - value);
+			InputDistributeController.Instance.InputAxis("PhotoFov", value);
 			RightPanel?.SyncFovFromCamera();
 		}
 	}
@@ -886,7 +886,7 @@ public class PhotoMainView : UiTickViewBase
 	{
 		if (value != 0f && Info.Instance.IsInGamepad() && !IsStickerSelected)
 		{
-			InputDistributeController.Instance.InputAxis("PhotoFov", 0f - value);
+			InputDistributeController.Instance.InputAxis("PhotoFov", value);
 			RightPanel?.SyncFovFromCamera();
 		}
 	}
@@ -1773,7 +1773,7 @@ public class PhotoMainView : UiTickViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("frameId", frameId);
 			buffer[1] = ("mode", value.Mode);
-			instance.Error((ELogModule)228, (ELogAuthor)72, "拍照画幅:配表 Mode 非法", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)231, (ELogAuthor)72, "拍照画幅:配表 Mode 非法", (ReadOnlySpan<(string, object)>)buffer);
 			ClearFrame();
 			return;
 		}

@@ -11,11 +11,11 @@ public sealed class ChangeSummonEntityStateRequest : IMessage<ChangeSummonEntity
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SummonEntityIdFieldNumber = 3;
+	public const int SummonEntityIdFieldNumber = 4;
 
 	private long summonEntityId_;
 
-	public const int TagIdFieldNumber = 7;
+	public const int TagIdFieldNumber = 1;
 
 	private int tagId_;
 
@@ -151,15 +151,15 @@ public sealed class ChangeSummonEntityStateRequest : IMessage<ChangeSummonEntity
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SummonEntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(SummonEntityId);
-		}
 		if (TagId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(TagId);
+		}
+		if (SummonEntityId != 0L)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(SummonEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ChangeSummonEntityStateRequest : IMessage<ChangeSummonEntity
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SummonEntityId = input.ReadInt64();
-				break;
-			case 56u:
+			case 8u:
 				TagId = input.ReadInt32();
+				break;
+			case 32u:
+				SummonEntityId = input.ReadInt64();
 				break;
 			}
 		}

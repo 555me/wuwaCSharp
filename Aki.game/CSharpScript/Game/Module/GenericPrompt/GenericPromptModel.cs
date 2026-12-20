@@ -35,7 +35,7 @@ public class GenericPromptModel : ModelBase
 		}
 		if (!WaitQueue.Empty)
 		{
-			Log.Instance.Error((ELogModule)100, (ELogAuthor)10, "播放队列飘字异常,存在从队列中取出又被放回队列的情况", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)102, (ELogAuthor)10, "播放队列飘字异常,存在从队列中取出又被放回队列的情况", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

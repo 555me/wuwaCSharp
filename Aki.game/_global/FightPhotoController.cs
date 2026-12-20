@@ -40,15 +40,15 @@ public class FightPhotoController : ActivityControllerBase
 
 		private void MoveNext()
 		{
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			FightPhotoController fightPhotoController = _003C_003E4__this;
 			try
@@ -232,14 +232,14 @@ public class FightPhotoController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17633, (Action<IMessage, CallbackStatus>)OnTaskInfoUpdate);
-		Net.Instance.Register((ENotifyMessageId)18787, (Action<IMessage, CallbackStatus>)OnLevelInfoUpdate);
+		Net.Instance.Register((ENotifyMessageId)23382, (Action<IMessage, CallbackStatus>)OnTaskInfoUpdate);
+		Net.Instance.Register((ENotifyMessageId)25629, (Action<IMessage, CallbackStatus>)OnLevelInfoUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17633);
-		Net.Instance.UnRegister((ENotifyMessageId)18787);
+		Net.Instance.UnRegister((ENotifyMessageId)23382);
+		Net.Instance.UnRegister((ENotifyMessageId)25629);
 	}
 
 	protected override void OnAddEvents()
@@ -317,7 +317,7 @@ public class FightPhotoController : ActivityControllerBase
 	{
 		if (FightPhotoActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照活动数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照活动数据为空", default(ReadOnlySpan<(string, object)>));
 		}
 		return FightPhotoActivityData;
 	}
@@ -362,7 +362,7 @@ public class FightPhotoController : ActivityControllerBase
 		PhotoFightTaskRewardRequest val = PhotoFightTaskRewardRequest.Create();
 		val.TargetIds.AddRange((IEnumerable<int>)taskIds);
 		val.ActivityId = activityData.Id;
-		Net.Instance.Call((ERequestMessageId)24443, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25780, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -373,7 +373,7 @@ public class FightPhotoController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20913);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25497);
 				}
 				else
 				{
@@ -386,7 +386,7 @@ public class FightPhotoController : ActivityControllerBase
 	public void RequestInstanceSettle()
 	{
 		PhotoFightSettleRequest val = PhotoFightSettleRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15995, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29545, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -395,7 +395,7 @@ public class FightPhotoController : ActivityControllerBase
 			PhotoFightSettleResponse val2 = (PhotoFightSettleResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26567);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25716);
 			}
 		}), 0);
 	}

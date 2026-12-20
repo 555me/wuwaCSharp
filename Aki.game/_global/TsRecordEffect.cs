@@ -239,14 +239,14 @@ public class TsRecordEffect : AKuroRecordEffect, IUnrealUObject, IUnrealObject
 		{
 			if (string.IsNullOrEmpty(EffectModelDataPath))
 			{
-				Log.Instance.Error((ELogModule)174, (ELogAuthor)6, "No EffectModelData", new ReadOnlySpan<(string, object)>(("Actor", (object)this)));
+				Log.Instance.Error((ELogModule)177, (ELogAuthor)6, "No EffectModelData", new ReadOnlySpan<(string, object)>(("Actor", (object)this)));
 				return;
 			}
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", this);
 			buffer[1] = ("Path", EffectModelDataPath);
-			instance.Warn((ELogModule)174, (ELogAuthor)6, "No EffectModelData but TryLoad", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)177, (ELogAuthor)6, "No EffectModelData but TryLoad", (ReadOnlySpan<(string, object)>)buffer);
 			EffectModelData = ResourceSystem.Instance.Load<UEffectModelBase>(EffectModelDataPath, "js_undefined");
 		}
 		if (EffectHandle != 0)

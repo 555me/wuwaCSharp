@@ -14,7 +14,7 @@ public class CreateCharacterConfig : ConfigBase
 		IReadOnlyList<int> intArrayConfig = ConfigCommonParamById.GetIntArrayConfig("initial_role");
 		if (intArrayConfig.Count != 2)
 		{
-			Log.Instance.Error((ELogModule)91, (ELogAuthor)8, "初始化角色数量错误, 应该为2", new ReadOnlySpan<(string, object)>(("count", (object)intArrayConfig.Count)));
+			Log.Instance.Error((ELogModule)93, (ELogAuthor)8, "初始化角色数量错误, 应该为2", new ReadOnlySpan<(string, object)>(("count", (object)intArrayConfig.Count)));
 		}
 		return intArrayConfig;
 	}

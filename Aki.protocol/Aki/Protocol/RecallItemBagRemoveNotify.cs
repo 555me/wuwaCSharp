@@ -13,13 +13,13 @@ public sealed class RecallItemBagRemoveNotify : IMessage<RecallItemBagRemoveNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallIdFieldNumber = 12;
+	public const int RecallIdFieldNumber = 1;
 
 	private int recallId_;
 
-	public const int ItemIdsFieldNumber = 15;
+	public const int ItemIdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_itemIds_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_itemIds_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> itemIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class RecallItemBagRemoveNotify : IMessage<RecallItemBagRemoveNoti
 	{
 		if (RecallId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(RecallId);
 		}
 		itemIds_.WriteTo(ref output, _repeated_itemIds_codec);
@@ -205,11 +205,11 @@ public sealed class RecallItemBagRemoveNotify : IMessage<RecallItemBagRemoveNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 8u:
 				RecallId = input.ReadInt32();
 				break;
-			case 120u:
-			case 122u:
+			case 80u:
+			case 82u:
 				itemIds_.AddEntriesFrom(ref input, _repeated_itemIds_codec);
 				break;
 			}

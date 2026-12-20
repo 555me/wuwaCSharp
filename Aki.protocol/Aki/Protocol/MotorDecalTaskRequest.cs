@@ -11,7 +11,7 @@ public sealed class MotorDecalTaskRequest : IMessage<MotorDecalTaskRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorIpFieldNumber = 12;
+	public const int MotorIpFieldNumber = 4;
 
 	private int motorIp_;
 
@@ -126,7 +126,7 @@ public sealed class MotorDecalTaskRequest : IMessage<MotorDecalTaskRequest>, IMe
 	{
 		if (MotorIp != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(MotorIp);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorDecalTaskRequest : IMessage<MotorDecalTaskRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

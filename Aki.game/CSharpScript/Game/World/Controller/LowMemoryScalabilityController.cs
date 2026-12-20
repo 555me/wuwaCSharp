@@ -18,6 +18,16 @@ public class LowMemoryScalabilityController : ControllerBase
 
 	private const int MAIN_WORLD_MAPID = 8;
 
+	private const int NEW_FEDERATION_ROOT_AREA_ID = 4000;
+
+	private const int MAX_AREA_PARENT_DEPTH = 50;
+
+	[StaticVariableRuleIgnore]
+	private static readonly int[] MengZhouAreas;
+
+	[StaticVariableRuleIgnore]
+	private static readonly HashSet<int> NewFederationRootAreas;
+
 	[StaticVariableRuleIgnore]
 	private static readonly Dictionary<int, HashSet<int>?> LowMemoryMapAreas;
 
@@ -37,13 +47,13 @@ public class LowMemoryScalabilityController : ControllerBase
 
 	private const float UNCLASSIFIED_TEXTURE_FACTOR_LOW_MEMORY = 0.8f;
 
-	private const int IOS_STREAMING_POOL_SIZE_LOW_MEMORY = 100;
+	private const int IOS_STREAMING_POOL_SIZE_LOW_MEMORY = 20;
 
-	private const int IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY = 50;
+	private const int IOS_STREAMING_POOL_SIZE_FOR_MESHES_LOW_MEMORY = 20;
 
-	private const int IOS_STREAMING_POOL_SIZE_IN_LOADING_LOW_MEMORY = 50;
+	private const int IOS_STREAMING_POOL_SIZE_IN_LOADING_LOW_MEMORY = 10;
 
-	private const int IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY = 20;
+	private const int IOS_STREAMING_POOL_SIZE_FOR_MESHES_IN_LOADING_LOW_MEMORY = 10;
 
 	private const string CHAO_YUE_HUI_DATA_LAYER = "DataLayerRuntime_DLTask_37ZCZYH01";
 
@@ -118,7 +128,7 @@ public class LowMemoryScalabilityController : ControllerBase
 
 	private void InitMobileLowMemorySettings()
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)61, "Init Mobile Low Memory Settings", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)61, "Init Mobile Low Memory Settings", default(ReadOnlySpan<(string, object)>));
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "wp.Runtime.UnloadHLODCellWhenAllHLODActorHidden 1", (APlayerController)null);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "wp.Runtime.EnableHLODCellMappingOptimization 1", (APlayerController)null);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.KuroSurfaceRipple.Enable 0", (APlayerController)null);
@@ -147,8 +157,46 @@ public class LowMemoryScalabilityController : ControllerBase
 		{
 			return true;
 		}
-		int currentAreaId = AreaModel.Instance.GetCurrentAreaId(EAreaLevel.FirstLevel);
-		return value.Contains(currentAreaId);
+		return IsInAreaHierarchy(value);
+	}
+
+	private static bool IsNewFederationArea()
+	{
+		if (GameModeModel.Instance.MapId == 8)
+		{
+			return IsInAreaHierarchy(NewFederationRootAreas);
+		}
+		return false;
+	}
+
+	private static bool IsInAreaHierarchy(HashSet<int> areas)
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		Nullable areaInfo = AreaModel.Instance.AreaInfo;
+		int num;
+		if (!areaInfo.HasValue)
+		{
+			num = 0;
+		}
+		else
+		{
+			Area valueOrDefault = areaInfo.GetValueOrDefault();
+			num = valueOrDefault.AreaId;
+		}
+		int num2 = num;
+		AreaConfig instance = AreaConfig.Instance;
+		int num3 = 0;
+		while (num2 > 0 && num3 < 50)
+		{
+			if (areas.Contains(num2))
+			{
+				return true;
+			}
+			num2 = instance.GetParentAreaId(num2);
+			num3++;
+		}
+		return false;
 	}
 
 	public static bool IsMengZhouMap()
@@ -156,19 +204,10 @@ public class LowMemoryScalabilityController : ControllerBase
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		AkiMapSource mapConfig = GameModeModel.Instance.MapConfig;
-		int mapId = mapConfig.MapId;
-		if (mapId == 8)
+		if (mapConfig.MapId == 8)
 		{
-			if (!LowMemoryMapAreas.TryGetValue(mapId, out HashSet<int> value))
-			{
-				return false;
-			}
-			if (value == null)
-			{
-				return false;
-			}
 			int currentAreaId = AreaModel.Instance.GetCurrentAreaId(EAreaLevel.FirstLevel);
-			return value.Contains(currentAreaId);
+			return Array.IndexOf(MengZhouAreas, currentAreaId) >= 0;
 		}
 		return false;
 	}
@@ -222,14 +261,14 @@ public class LowMemoryScalabilityController : ControllerBase
 		//IL_0013: Invalid comparison between Unknown and I4
 		if (UKuroStaticLibrary.IsLowMemoryDevice() && (int)Info.Instance.PlatformType == 1)
 		{
-			if (IsMengZhouMap())
+			if (IsMengZhouMap() || IsNewFederationArea())
 			{
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)37, "Enter MengZhouMap Set Grid_Collision Range 150", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)37, "Apply Reduced Grid Loading Ranges In MengZhou Or New Federation", default(ReadOnlySpan<(string, object)>));
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m=35;Grid_StaticMesh_6m=50;Grid_StaticMesh_12m=50;Grid_Collision=150;Grid_HLOD_6400=0;Grid_CustomSSSuperFar=1500;Grid_CustomSSuperFar=500;Grid_CustomSuperFar=200;Grid_Imposter_400=10;Grid_Imposter_800=10;Grid_Imposter_1600=10;", (APlayerController)null);
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)81, (ELogAuthor)37, "Leave MengZhouMap Resume Grid_Collision Range", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)83, (ELogAuthor)37, "Restore Default Low Memory Grid Loading Ranges", default(ReadOnlySpan<(string, object)>));
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "wp.Runtime.OverrideGridLoadingRanges Grid_StaticMesh_3m=35;Grid_StaticMesh_6m=50;Grid_StaticMesh_12m=50;", (APlayerController)null);
 			}
 		}
@@ -242,8 +281,8 @@ public class LowMemoryScalabilityController : ControllerBase
 
 	private void RefreshChaoYueHuiQuality()
 	{
-		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 		if (!bCanRefreshChaoYueHuiQuality || !ModelManager.Instance.IsInit)
 		{
 			return;
@@ -253,7 +292,8 @@ public class LowMemoryScalabilityController : ControllerBase
 		{
 			return;
 		}
-		if (!GameModeModel.Instance.UseWorldPartition || !IsMengZhouMap() || !UKuroRenderingRuntimeBPPluginBPLibrary.IsWorldPartitionDataLayerEnable((UObject)(object)GlobalData.World, FNameUtil.GetDynamicFName("DataLayerRuntime_DLTask_37ZCZYH01") ?? FName.NAME_None))
+		bool flag = IsNewFederationArea();
+		if (!flag && (!GameModeModel.Instance.UseWorldPartition || !IsMengZhouMap() || !UKuroRenderingRuntimeBPPluginBPLibrary.IsWorldPartitionDataLayerEnable((UObject)(object)GlobalData.World, FNameUtil.GetDynamicFName("DataLayerRuntime_DLTask_37ZCZYH01") ?? FName.NAME_None)))
 		{
 			RestoreChaoYueHuiQuality();
 		}
@@ -274,10 +314,10 @@ public class LowMemoryScalabilityController : ControllerBase
 			}
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-			buffer[0] = ("dataLayer", "DataLayerRuntime_DLTask_37ZCZYH01");
+			buffer[0] = ("scene", flag ? "新联邦" : "朝月会");
 			buffer[1] = ("originalValues", string.Join(", ", dictionary));
 			buffer[2] = ("targetResolution", 60f);
-			instance.Info((ELogModule)81, (ELogAuthor)95, "朝月会低内存设置：应用主画质与独立画质组降级", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)95, "低内存场景画质：应用主画质与独立画质组降级", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -297,7 +337,7 @@ public class LowMemoryScalabilityController : ControllerBase
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, text + " " + qualityValuesBeforeChaoYueHui[text].ToString(CultureInfo.InvariantCulture), (APlayerController)null);
 			}
 			QualityValuesBeforeChaoYueHui = null;
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)95, "朝月会低内存设置：恢复主画质与独立画质组", new ReadOnlySpan<(string, object)>(("originalValues", (object)string.Join(", ", qualityValuesBeforeChaoYueHui))));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)95, "低内存场景画质：恢复主画质与独立画质组", new ReadOnlySpan<(string, object)>(("originalValues", (object)string.Join(", ", qualityValuesBeforeChaoYueHui))));
 		}
 	}
 
@@ -319,9 +359,10 @@ public class LowMemoryScalabilityController : ControllerBase
 		//IL_0021: Invalid comparison between Unknown and I4
 		if (IsSpecialLowMemoryMap() && IsMobileLowMemoryDevice && (int)Info.Instance.PlatformType == 1)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)61, "ManuallyClearStreamingPool In IOS Low Memory for Special Map", default(ReadOnlySpan<(string, object)>));
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSize {50}", (APlayerController)null);
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSizeForMeshes {20}", (APlayerController)null);
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)61, "ManuallyClearStreamingPool In IOS Low Memory for Special Map", default(ReadOnlySpan<(string, object)>));
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSize {10}", (APlayerController)null);
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSizeForMeshes {10}", (APlayerController)null);
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Streaming.MaxTempMemoryAllowed 10", (APlayerController)null);
 		}
 	}
 
@@ -331,9 +372,9 @@ public class LowMemoryScalabilityController : ControllerBase
 		//IL_0021: Invalid comparison between Unknown and I4
 		if (IsSpecialLowMemoryMap() && IsMobileLowMemoryDevice && (int)Info.Instance.PlatformType == 1)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)61, "ManuallyResetStreamingPool In IOS Low Memory for Special Map", default(ReadOnlySpan<(string, object)>));
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSize {100}", (APlayerController)null);
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSizeForMeshes {50}", (APlayerController)null);
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)61, "ManuallyResetStreamingPool In IOS Low Memory for Special Map", default(ReadOnlySpan<(string, object)>));
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSize {20}", (APlayerController)null);
+			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSizeForMeshes {20}", (APlayerController)null);
 		}
 	}
 
@@ -372,15 +413,23 @@ public class LowMemoryScalabilityController : ControllerBase
 
 	static LowMemoryScalabilityController()
 	{
-		LowMemoryMapAreas = new Dictionary<int, HashSet<int>>
+		MengZhouAreas = new int[4] { 44001, 44002, 44003, 44004 };
+		NewFederationRootAreas = new HashSet<int> { 4000 };
+		Dictionary<int, HashSet<int>> dictionary = new Dictionary<int, HashSet<int>>
 		{
 			{ 906, null },
-			{ 912, null },
-			{
-				8,
-				new HashSet<int> { 44001, 44002, 44003, 44004 }
-			}
+			{ 912, null }
 		};
+		Dictionary<int, HashSet<int>> dictionary2 = dictionary;
+		HashSet<int> hashSet = new HashSet<int>();
+		int[] mengZhouAreas = MengZhouAreas;
+		foreach (int item in mengZhouAreas)
+		{
+			hashSet.Add(item);
+		}
+		hashSet.Add(4000);
+		dictionary2.Add(8, hashSet);
+		LowMemoryMapAreas = dictionary;
 		ChaoYueHuiQualityCVars = new string[5] { "sg.KuroRenderQuality", "sg.PostProcessQuality", "sg.EffectsQuality", "sg.ShadowQuality", "r.ScreenPercentage" };
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}

@@ -11,7 +11,7 @@ public sealed class SetFocusModeDeterCondRequest : IMessage<SetFocusModeDeterCon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DeterCondFieldNumber = 4;
+	public const int DeterCondFieldNumber = 6;
 
 	private bool deterCond_;
 
@@ -126,7 +126,7 @@ public sealed class SetFocusModeDeterCondRequest : IMessage<SetFocusModeDeterCon
 	{
 		if (DeterCond)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(DeterCond);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SetFocusModeDeterCondRequest : IMessage<SetFocusModeDeterCon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -64,7 +64,7 @@ public class Deque<T> : IClearable
 			DataArray[i] = val;
 		}
 		SizeInternal = origin.Size;
-		Tail = origin.Size;
+		Tail = ((DataArray.Length != 0) ? (SizeInternal % DataArray.Length) : 0);
 	}
 
 	public void AddFront(T element)

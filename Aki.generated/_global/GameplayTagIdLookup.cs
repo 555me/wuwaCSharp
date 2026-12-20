@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Common.Proxy;
 
 public sealed class GameplayTagIdLookup(GameplayTagRuntimeTable table, bool allowOriginalNameRemap) : IReadOnlyDictionary<string, int>, IEnumerable<KeyValuePair<string, int>>, IEnumerable, IReadOnlyCollection<KeyValuePair<string, int>>
@@ -30,7 +29,7 @@ public sealed class GameplayTagIdLookup(GameplayTagRuntimeTable table, bool allo
 		get
 		{
 			Log.Instance.Error((ELogModule)23, (ELogAuthor)64, "GameplayTagIdLookup按需构建，不支持遍历Values", default(ReadOnlySpan<(string, object)>));
-			return Enumerable.Empty<int>();
+			return Array.Empty<int>();
 		}
 	}
 
@@ -39,7 +38,7 @@ public sealed class GameplayTagIdLookup(GameplayTagRuntimeTable table, bool allo
 		get
 		{
 			Log.Instance.Error((ELogModule)23, (ELogAuthor)64, "GameplayTagIdLookup不存储字符串key，不支持遍历Keys", default(ReadOnlySpan<(string, object)>));
-			return Enumerable.Empty<string>();
+			return Array.Empty<string>();
 		}
 	}
 
@@ -72,7 +71,7 @@ public sealed class GameplayTagIdLookup(GameplayTagRuntimeTable table, bool allo
 	public IEnumerator<KeyValuePair<string, int>> GetEnumerator()
 	{
 		Log.Instance.Error((ELogModule)23, (ELogAuthor)64, "GameplayTagIdLookup不存储字符串key，不支持遍历", default(ReadOnlySpan<(string, object)>));
-		return Enumerable.Empty<KeyValuePair<string, int>>().GetEnumerator();
+		return ((IEnumerable<KeyValuePair<string, int>>)Array.Empty<KeyValuePair<string, int>>()).GetEnumerator();
 	}
 
 	IEnumerator IEnumerable.GetEnumerator()

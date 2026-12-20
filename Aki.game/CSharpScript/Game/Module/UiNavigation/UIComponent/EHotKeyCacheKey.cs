@@ -4,5 +4,6 @@ public enum EHotKeyCacheKey
 {
 	RewardTakeDataCallback,
 	PhonePetInteractCallback,
-	FreeDrag2D
+	FreeDrag2D,
+	RouletteNavigationCallback
 }

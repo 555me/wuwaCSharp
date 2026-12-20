@@ -475,7 +475,7 @@ public class SilentAreaView : UiTabViewBase
 	{
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)160, (ELogAuthor)5, "点击无音区探测按钮 SilentAreaView", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)163, (ELogAuthor)5, "点击无音区探测按钮 SilentAreaView", default(ReadOnlySpan<(string, object)>));
 		if (GameModeController.Instance.IsInInstance())
 		{
 			GenericPromptController.Instance.ShowPromptByCode("DungeonDetection");

@@ -11,7 +11,7 @@ public sealed class TimelineTraceExitResponse : IMessage<TimelineTraceExitRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 6;
+	public const int CodeFieldNumber = 14;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class TimelineTraceExitResponse : IMessage<TimelineTraceExitRespon
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TimelineTraceExitResponse : IMessage<TimelineTraceExitRespon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 112)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

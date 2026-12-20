@@ -11,7 +11,7 @@ public sealed class InstTimeoutNotify : IMessage<InstTimeoutNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TimestampFieldNumber = 6;
+	public const int TimestampFieldNumber = 11;
 
 	private long timestamp_;
 
@@ -126,7 +126,7 @@ public sealed class InstTimeoutNotify : IMessage<InstTimeoutNotify>, IMessage, I
 	{
 		if (Timestamp != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(Timestamp);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class InstTimeoutNotify : IMessage<InstTimeoutNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

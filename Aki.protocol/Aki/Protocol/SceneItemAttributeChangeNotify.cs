@@ -11,15 +11,15 @@ public sealed class SceneItemAttributeChangeNotify : IMessage<SceneItemAttribute
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 4;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int AttributeIdFieldNumber = 9;
+	public const int AttributeIdFieldNumber = 15;
 
 	private int attributeId_;
 
-	public const int IsAddFieldNumber = 6;
+	public const int IsAddFieldNumber = 9;
 
 	private bool isAdd_;
 
@@ -178,19 +178,19 @@ public sealed class SceneItemAttributeChangeNotify : IMessage<SceneItemAttribute
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(EntityId);
-		}
 		if (IsAdd)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(IsAdd);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(EntityId);
 		}
 		if (AttributeId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(AttributeId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class SceneItemAttributeChangeNotify : IMessage<SceneItemAttribute
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				EntityId = input.ReadInt64();
-				break;
-			case 48u:
+			case 72u:
 				IsAdd = input.ReadBool();
 				break;
-			case 72u:
+			case 96u:
+				EntityId = input.ReadInt64();
+				break;
+			case 120u:
 				AttributeId = input.ReadInt32();
 				break;
 			}

@@ -11,7 +11,7 @@ public sealed class RoleTowerSaveDeleteRequest : IMessage<RoleTowerSaveDeleteReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 5;
+	public const int ChallengeIdFieldNumber = 6;
 
 	private int challengeId_;
 
@@ -126,7 +126,7 @@ public sealed class RoleTowerSaveDeleteRequest : IMessage<RoleTowerSaveDeleteReq
 	{
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ChallengeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleTowerSaveDeleteRequest : IMessage<RoleTowerSaveDeleteReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

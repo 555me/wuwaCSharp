@@ -11,11 +11,11 @@ public sealed class KurotatoShopRewardSelectResponse : IMessage<KurotatoShopRewa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int PanelPbDataFieldNumber = 11;
+	public const int PanelPbDataFieldNumber = 6;
 
 	private KurotatoShopPanelPbData panelPbData_;
 
@@ -153,12 +153,12 @@ public sealed class KurotatoShopRewardSelectResponse : IMessage<KurotatoShopRewa
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (panelPbData_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)PanelPbData);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class KurotatoShopRewardSelectResponse : IMessage<KurotatoShopRewa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 50u:
 				if (panelPbData_ == null)
 				{
 					PanelPbData = new KurotatoShopPanelPbData();

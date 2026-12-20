@@ -34,7 +34,7 @@ public class RbRollState(RbBlockComponent owner) : RbBaseMoveState(owner)
 		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
 		if (!RollBlockDefind.isRbBlockRollState(info))
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "RbIdleState Enter without MovingState info", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "RbIdleState Enter without MovingState info", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		StateName = ERollBlockMoveState.Roll;

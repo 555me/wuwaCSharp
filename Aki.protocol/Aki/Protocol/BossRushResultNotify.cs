@@ -15,19 +15,19 @@ public sealed class BossRushResultNotify : IMessage<BossRushResultNotify>, IMess
 
 	private int activityId_;
 
-	public const int InstIdFieldNumber = 4;
+	public const int InstIdFieldNumber = 11;
 
 	private int instId_;
 
-	public const int KilMonsterScoreFieldNumber = 1;
+	public const int KilMonsterScoreFieldNumber = 15;
 
 	private int kilMonsterScore_;
 
-	public const int TimerScoreFieldNumber = 7;
+	public const int TimerScoreFieldNumber = 6;
 
 	private int timerScore_;
 
-	public const int TechnicalScoreFieldNumber = 13;
+	public const int TechnicalScoreFieldNumber = 12;
 
 	private int technicalScore_;
 
@@ -286,11 +286,6 @@ public sealed class BossRushResultNotify : IMessage<BossRushResultNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (KilMonsterScore != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(KilMonsterScore);
-		}
 		if (LeftTime != 0)
 		{
 			output.WriteRawTag((byte)16);
@@ -301,14 +296,9 @@ public sealed class BossRushResultNotify : IMessage<BossRushResultNotify>, IMess
 			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
-		if (InstId != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(InstId);
-		}
 		if (TimerScore != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TimerScore);
 		}
 		if (HighScore != 0)
@@ -316,10 +306,20 @@ public sealed class BossRushResultNotify : IMessage<BossRushResultNotify>, IMess
 			output.WriteRawTag((byte)72);
 			output.WriteInt32(HighScore);
 		}
+		if (InstId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(InstId);
+		}
 		if (TechnicalScore != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TechnicalScore);
+		}
+		if (KilMonsterScore != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(KilMonsterScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -424,26 +424,26 @@ public sealed class BossRushResultNotify : IMessage<BossRushResultNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				KilMonsterScore = input.ReadInt32();
-				break;
 			case 16u:
 				LeftTime = input.ReadInt32();
 				break;
 			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 32u:
-				InstId = input.ReadInt32();
-				break;
-			case 56u:
+			case 48u:
 				TimerScore = input.ReadInt32();
 				break;
 			case 72u:
 				HighScore = input.ReadInt32();
 				break;
-			case 104u:
+			case 88u:
+				InstId = input.ReadInt32();
+				break;
+			case 96u:
 				TechnicalScore = input.ReadInt32();
+				break;
+			case 120u:
+				KilMonsterScore = input.ReadInt32();
 				break;
 			}
 		}

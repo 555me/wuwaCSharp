@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RhythmSubLevel : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? PreLevelCache;
+	private Dictionary<int, int>? PreLevelCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -292,13 +291,7 @@ public struct RhythmSubLevel : IFlatbufferObject
 	{
 		if (PreLevelCache == null)
 		{
-			PreLevelCache = PreLevelIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PreLevelCache = PreLevelIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetPreLevelFrozenDict()
-	{
-		EnsurePreLevelCacheIfNeeded();
-		return PreLevelCache;
 	}
 }

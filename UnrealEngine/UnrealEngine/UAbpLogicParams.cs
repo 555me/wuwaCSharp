@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroAnim.AbpLogicParams")]
-[UnrealStructLayout(560, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 560)]
+[UnrealStructLayout(608, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 608)]
 public class UAbpLogicParams : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroAnim.AbpLogicParams";
@@ -93,6 +93,8 @@ public class UAbpLogicParams : UObject, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_ForceExitStateStopRef;
 
+	internal static int __PropertyOffset_ExtraFaceBSRotatorRef;
+
 	internal static int __PropertyOffset_SkillTarget;
 
 	internal static int __PropertyOffset_HateTarget;
@@ -174,6 +176,16 @@ public class UAbpLogicParams : UObject, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_bSkipEnterAssistedWalkAnim;
 
 	internal static int __PropertyOffset_AssistedWalkAnimRate;
+
+	internal static int __PropertyOffset_QuadrupedFrontTurnAngle;
+
+	internal static int __PropertyOffset_QuadrupedSmoothedTurnAngle;
+
+	internal static int __PropertyOffset_QuadrupedRawTurnAngleNormalized;
+
+	internal static int __PropertyOffset_QuadrupedTurnStartAngle;
+
+	internal static int __PropertyOffset_QuadrupedLeanAlpha;
 
 	internal static int __PropertyOffset_SelfiePhotoArmAngle;
 
@@ -609,6 +621,18 @@ public class UAbpLogicParams : UObject, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(bool*)(NativePtr + __PropertyOffset_ForceExitStateStopRef) = value;
+		}
+	}
+
+	public unsafe FRotator ExtraFaceBSRotatorRef
+	{
+		get
+		{
+			return *(FRotator*)(NativePtr + __PropertyOffset_ExtraFaceBSRotatorRef);
+		}
+		set
+		{
+			*(FRotator*)(NativePtr + __PropertyOffset_ExtraFaceBSRotatorRef) = value;
 		}
 	}
 
@@ -1079,6 +1103,66 @@ public class UAbpLogicParams : UObject, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_AssistedWalkAnimRate) = value;
+		}
+	}
+
+	public unsafe float QuadrupedFrontTurnAngle
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_QuadrupedFrontTurnAngle);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_QuadrupedFrontTurnAngle) = value;
+		}
+	}
+
+	public unsafe float QuadrupedSmoothedTurnAngle
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_QuadrupedSmoothedTurnAngle);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_QuadrupedSmoothedTurnAngle) = value;
+		}
+	}
+
+	public unsafe float QuadrupedRawTurnAngleNormalized
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_QuadrupedRawTurnAngleNormalized);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_QuadrupedRawTurnAngleNormalized) = value;
+		}
+	}
+
+	public unsafe float QuadrupedTurnStartAngle
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_QuadrupedTurnStartAngle);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_QuadrupedTurnStartAngle) = value;
+		}
+	}
+
+	public unsafe float QuadrupedLeanAlpha
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_QuadrupedLeanAlpha);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_QuadrupedLeanAlpha) = value;
 		}
 	}
 

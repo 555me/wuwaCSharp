@@ -34,11 +34,6 @@ public struct IVillageInfrVillageLevel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVillageInfrVillageLevel GetRootAsIVillageInfrVillageLevel(ByteBuffer _bb)
 	{
 		return GetRootAsIVillageInfrVillageLevel(_bb, default);
@@ -60,60 +55,5 @@ public struct IVillageInfrVillageLevel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVillageInfrVillageLevel> CreateIVillageInfrVillageLevel(FlatBufferBuilder builder, EVillageInfrBuildType Type = EVillageInfrBuildType.Village, int Level = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLevel(builder, Level);
-		AddType(builder, Type);
-		return EndIVillageInfrVillageLevel(builder);
-	}
-
-	public static void StartIVillageInfrVillageLevel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVillageInfrBuildType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLevel(FlatBufferBuilder builder, int level)
-	{
-		builder.AddInt(1, level, 0);
-	}
-
-	public static Offset<IVillageInfrVillageLevel> EndIVillageInfrVillageLevel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVillageInfrVillageLevel>(builder.EndTable());
-	}
-
-	public IVillageInfrVillageLevelT UnPack()
-	{
-		IVillageInfrVillageLevelT villageInfrVillageLevelT = new IVillageInfrVillageLevelT();
-		UnPackTo(villageInfrVillageLevelT);
-		return villageInfrVillageLevelT;
-	}
-
-	public void UnPackTo(IVillageInfrVillageLevelT _o)
-	{
-		_o.Type = Type;
-		_o.Level = Level;
-	}
-
-	public static Offset<IVillageInfrVillageLevel> Pack(FlatBufferBuilder builder, IVillageInfrVillageLevelT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVillageInfrVillageLevel(builder, _o.Type, _o.Level);
 	}
 }

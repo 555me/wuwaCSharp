@@ -11,11 +11,11 @@ public sealed class KurotatoUpgradeRewardRefreshResponse : IMessage<KurotatoUpgr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int PanelPbDataFieldNumber = 12;
+	public const int PanelPbDataFieldNumber = 13;
 
 	private KurotatoItemRewardPanelPbData panelPbData_;
 
@@ -153,12 +153,12 @@ public sealed class KurotatoUpgradeRewardRefreshResponse : IMessage<KurotatoUpgr
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (panelPbData_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)PanelPbData);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class KurotatoUpgradeRewardRefreshResponse : IMessage<KurotatoUpgr
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 106u:
 				if (panelPbData_ == null)
 				{
 					PanelPbData = new KurotatoItemRewardPanelPbData();

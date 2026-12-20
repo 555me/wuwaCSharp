@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct FloroRanchCardGroup : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? MinimumCache;
+	private Dictionary<int, int>? MinimumCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -218,13 +217,7 @@ public struct FloroRanchCardGroup : IFlatbufferObject
 	{
 		if (MinimumCache == null)
 		{
-			MinimumCache = MinimumIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MinimumCache = MinimumIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetMinimumFrozenDict()
-	{
-		EnsureMinimumCacheIfNeeded();
-		return MinimumCache;
 	}
 }

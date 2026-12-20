@@ -376,7 +376,7 @@ public class DangoBrawlLoadingView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		Nullable config = ConfigDangoTrashTalkById.GetConfig(randomItem, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)107, "[LoadingTrashTalk] ConfigDangoTrashTalk 不存在", new ReadOnlySpan<(string, object)>(("talkId", (object)randomItem)));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)107, "[LoadingTrashTalk] ConfigDangoTrashTalk 不存在", new ReadOnlySpan<(string, object)>(("talkId", (object)randomItem)));
 			return (TextKey: string.Empty, AudioEvent: string.Empty);
 		}
 		DangoTrashTalk value = config.Value;

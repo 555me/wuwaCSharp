@@ -451,7 +451,7 @@ public class DockyardItemListItem : GridProxyAbstract<DockyardItemBlockOriginalD
 	{
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 		int count = dataDoublyList[0].Count;
-		Log.Instance.Info((ELogModule)253, (ELogAuthor)10, "列表格子显示长度", new ReadOnlySpan<(string, object)>(("tag", (object)count)));
+		Log.Instance.Info((ELogModule)256, (ELogAuthor)10, "列表格子显示长度", new ReadOnlySpan<(string, object)>(("tag", (object)count)));
 		int key = Math.Max(count, 3);
 		ListLayout listLayout = ListLayoutMap[key];
 		TempLayout = listLayout.GetRootItem();

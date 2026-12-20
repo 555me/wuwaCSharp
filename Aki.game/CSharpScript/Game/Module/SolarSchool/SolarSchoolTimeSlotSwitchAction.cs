@@ -24,7 +24,7 @@ public class SolarSchoolTimeSlotSwitchAction : SolarSchoolActionBase
 	{
 		if (TargetSlot == ESolarSchoolTimeSlot.None)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] TimeSlotSwitchAction 缺少有效 TargetSlot", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] TimeSlotSwitchAction 缺少有效 TargetSlot", default(ReadOnlySpan<(string, object)>));
 			MarkFailed();
 			return;
 		}

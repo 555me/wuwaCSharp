@@ -11,11 +11,11 @@ public sealed class ReportPlayerResponse : IMessage<ReportPlayerResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int ReportCountFieldNumber = 6;
+	public const int ReportCountFieldNumber = 2;
 
 	private int reportCount_;
 
@@ -153,12 +153,12 @@ public sealed class ReportPlayerResponse : IMessage<ReportPlayerResponse>, IMess
 	{
 		if (ReportCount != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ReportCount);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ReportPlayerResponse : IMessage<ReportPlayerResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 16u:
 				ReportCount = input.ReadInt32();
 				break;
-			case 104u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

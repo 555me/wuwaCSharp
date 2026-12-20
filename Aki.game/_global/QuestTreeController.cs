@@ -129,12 +129,13 @@ public class QuestTreeController : ControllerBase
 		UiManager.Instance.OpenView(EUiViewName.QuestTreeMainView);
 	}
 
-	public void OpenChapterView(int chapterId, int? id)
+	public void OpenChapterView(int chapterId, int? id, int? chronicleZoneId = null)
 	{
 		QuestTreeChapterViewParam param = new QuestTreeChapterViewParam
 		{
 			ChapterId = chapterId,
-			NodeId = id
+			NodeId = id,
+			ChronicleZoneId = chronicleZoneId
 		};
 		UiManager.Instance.OpenView(EUiViewName.QuestTreeChapterView, param);
 	}
@@ -518,14 +519,14 @@ public class QuestTreeController : ControllerBase
 	protected override bool OnInit()
 	{
 		EventSystem.Instance.Add<int, int>(EEventName.TsHandleQuestTreeNodeResponse, OnTsHandleQuestTreeNodeResponse);
-		Net.Instance.Register((ENotifyMessageId)24869, (Action<IMessage, CallbackStatus>)OnQuestTreeInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)26666, (Action<IMessage, CallbackStatus>)OnQuestTreeInfoNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
 		EventSystem.Instance.Remove(EEventName.TsHandleQuestTreeNodeResponse, (Delegate)new Action<int, int>(OnTsHandleQuestTreeNodeResponse));
-		Net.Instance.UnRegister((ENotifyMessageId)24869);
+		Net.Instance.UnRegister((ENotifyMessageId)26666);
 		return true;
 	}
 

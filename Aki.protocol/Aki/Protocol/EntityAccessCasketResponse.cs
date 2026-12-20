@@ -11,11 +11,11 @@ public sealed class EntityAccessCasketResponse : IMessage<EntityAccessCasketResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int CasketEntityIncIdFieldNumber = 7;
+	public const int CasketEntityIncIdFieldNumber = 4;
 
 	private long casketEntityIncId_;
 
@@ -151,15 +151,15 @@ public sealed class EntityAccessCasketResponse : IMessage<EntityAccessCasketResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CasketEntityIncId != 0L)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt64(CasketEntityIncId);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (CasketEntityIncId != 0L)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(CasketEntityIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntityAccessCasketResponse : IMessage<EntityAccessCasketResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				CasketEntityIncId = input.ReadInt64();
-				break;
-			case 64u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 32u:
+				CasketEntityIncId = input.ReadInt64();
 				break;
 			}
 		}

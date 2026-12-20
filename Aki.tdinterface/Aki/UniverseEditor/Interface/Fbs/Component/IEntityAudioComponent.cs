@@ -60,11 +60,6 @@ public struct IEntityAudioComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEntityAudioComponent GetRootAsIEntityAudioComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIEntityAudioComponent(_bb, default);
@@ -111,95 +106,5 @@ public struct IEntityAudioComponent : IFlatbufferObject
 	public IPointAkEvent AkEventTypeAsIPointAkEvent()
 	{
 		return this.AkEventType<IPointAkEvent>().Value;
-	}
-
-	public static Offset<IEntityAudioComponent> CreateIEntityAudioComponent(FlatBufferBuilder builder, bool Disabled = false, TAkEventType AkEventType_type = TAkEventType.NONE, int AkEventTypeOffset = 0, EAudioRangeType AudioRangeType = EAudioRangeType.SceneActorRefComp, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddAkEventType(builder, AkEventTypeOffset);
-		AddNullMask(builder, NullMask);
-		AddAudioRangeType(builder, AudioRangeType);
-		AddAkEventTypeType(builder, AkEventType_type);
-		AddDisabled(builder, Disabled);
-		return EndIEntityAudioComponent(builder);
-	}
-
-	public static void StartIEntityAudioComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddAkEventTypeType(FlatBufferBuilder builder, TAkEventType akEventTypeType)
-	{
-		builder.AddByte(1, (byte)akEventTypeType, (byte)0);
-	}
-
-	public static void AddAkEventType(FlatBufferBuilder builder, int akEventTypeOffset)
-	{
-		builder.AddOffset(2, akEventTypeOffset, 0);
-	}
-
-	public static void AddAudioRangeType(FlatBufferBuilder builder, EAudioRangeType audioRangeType)
-	{
-		builder.AddByte(3, (byte)audioRangeType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IEntityAudioComponent> EndIEntityAudioComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEntityAudioComponent>(builder.EndTable());
-	}
-
-	public IEntityAudioComponentT UnPack()
-	{
-		IEntityAudioComponentT entityAudioComponentT = new IEntityAudioComponentT();
-		UnPackTo(entityAudioComponentT);
-		return entityAudioComponentT;
-	}
-
-	public void UnPackTo(IEntityAudioComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.AkEventType = new TAkEventTypeUnion();
-		_o.AkEventType.Type = AkEventTypeType;
-		switch (AkEventTypeType)
-		{
-		case TAkEventType.IBoxAkEvent:
-			_o.AkEventType.Value = (this.AkEventType<IBoxAkEvent>().HasValue ? this.AkEventType<IBoxAkEvent>().Value.UnPack() : null);
-			break;
-		case TAkEventType.IDefaultAkEvent:
-			_o.AkEventType.Value = (this.AkEventType<IDefaultAkEvent>().HasValue ? this.AkEventType<IDefaultAkEvent>().Value.UnPack() : null);
-			break;
-		case TAkEventType.IPointAkEvent:
-			_o.AkEventType.Value = (this.AkEventType<IPointAkEvent>().HasValue ? this.AkEventType<IPointAkEvent>().Value.UnPack() : null);
-			break;
-		}
-		_o.AudioRangeType = AudioRangeType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IEntityAudioComponent> Pack(FlatBufferBuilder builder, IEntityAudioComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TAkEventType akEventType_type = ((_o.AkEventType != null) ? _o.AkEventType.Type : TAkEventType.NONE);
-		int akEventTypeOffset = ((_o.AkEventType != null) ? TAkEventTypeUnion.Pack(builder, _o.AkEventType) : 0);
-		return CreateIEntityAudioComponent(builder, _o.Disabled, akEventType_type, akEventTypeOffset, _o.AudioRangeType, _o.NullMask);
 	}
 }

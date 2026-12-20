@@ -11,11 +11,11 @@ public sealed class PartComponentInitNotify : IMessage<PartComponentInitNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int PartComponentFieldNumber = 2;
+	public const int PartComponentFieldNumber = 15;
 
 	private PartComponentPb partComponent_;
 
@@ -151,15 +151,15 @@ public sealed class PartComponentInitNotify : IMessage<PartComponentInitNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (partComponent_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)PartComponent);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
+		}
+		if (partComponent_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)PartComponent);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class PartComponentInitNotify : IMessage<PartComponentInitNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 104u:
+				EntityId = input.ReadInt64();
+				break;
+			case 122u:
 				if (partComponent_ == null)
 				{
 					PartComponent = new PartComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)PartComponent);
-				break;
-			case 48u:
-				EntityId = input.ReadInt64();
 				break;
 			}
 		}

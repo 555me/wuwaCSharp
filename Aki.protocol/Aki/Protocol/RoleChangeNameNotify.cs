@@ -11,11 +11,11 @@ public sealed class RoleChangeNameNotify : IMessage<RoleChangeNameNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 12;
+	public const int RoleIdFieldNumber = 10;
 
 	private int roleId_;
 
-	public const int NameFieldNumber = 14;
+	public const int NameFieldNumber = 6;
 
 	private string name_ = "";
 
@@ -151,15 +151,15 @@ public sealed class RoleChangeNameNotify : IMessage<RoleChangeNameNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(RoleId);
-		}
 		if (Name.Length != 0)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)50);
 			output.WriteString(Name);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoleChangeNameNotify : IMessage<RoleChangeNameNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-				RoleId = input.ReadInt32();
-				break;
-			case 114u:
+			case 50u:
 				Name = input.ReadString();
+				break;
+			case 80u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

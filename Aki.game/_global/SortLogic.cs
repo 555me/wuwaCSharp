@@ -91,6 +91,10 @@ public class SortLogic
 				new WeaponSkinHandBookSort()
 			},
 			{
+				ESortDataType.DiceGameAssembly,
+				new DiceGameAssemblyItemSort()
+			},
+			{
 				ESortDataType.PinballFormation,
 				new PinballFormationSort()
 			},

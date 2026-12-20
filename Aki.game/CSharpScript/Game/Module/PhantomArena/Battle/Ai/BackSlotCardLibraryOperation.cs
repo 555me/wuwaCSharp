@@ -49,7 +49,7 @@ public class BackSlotCardLibraryOperation : NpcAiOperation
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("SlotIndex", battleCardIndexByCardId);
 					buffer[1] = ("CardId", backSlotCardLibraryOperation.Info.CardUId);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "执行场上卡牌回收操作", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "执行场上卡牌回收操作", (ReadOnlySpan<(string, object)>)buffer);
 					PhantomArenaBattleModel.Instance.OpponentData.BackSlotCardToLibrary(battleCardIndexByCardId, backSlotCardLibraryOperation.Info.CurCardLibraryNum);
 					UniTask val = proxy.OpponentArea.FunctionalArea.BackToRecycle(battleCardIndexByCardId);
 					val2 = val.GetAwaiter();

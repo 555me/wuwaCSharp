@@ -20,5 +20,6 @@ public enum EEffectSpecType
 	NDC,
 	CurveTrailDecal,
 	PointCloudNiagara,
+	NiagarawithLight,
 	Max
 }

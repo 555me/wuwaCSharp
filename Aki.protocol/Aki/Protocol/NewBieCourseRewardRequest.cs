@@ -11,7 +11,7 @@ public sealed class NewBieCourseRewardRequest : IMessage<NewBieCourseRewardReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelFieldNumber = 9;
+	public const int LevelFieldNumber = 11;
 
 	private int level_;
 
@@ -126,7 +126,7 @@ public sealed class NewBieCourseRewardRequest : IMessage<NewBieCourseRewardReque
 	{
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(Level);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class NewBieCourseRewardRequest : IMessage<NewBieCourseRewardReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

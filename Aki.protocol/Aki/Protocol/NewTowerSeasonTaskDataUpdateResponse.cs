@@ -13,9 +13,9 @@ public sealed class NewTowerSeasonTaskDataUpdateResponse : IMessage<NewTowerSeas
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SeasonTasksFieldNumber = 13;
+	public const int SeasonTasksFieldNumber = 7;
 
-	private static readonly FieldCodec<ActivityTask> _repeated_seasonTasks_codec = FieldCodec.ForMessage<ActivityTask>(106u, ActivityTask.Parser);
+	private static readonly FieldCodec<ActivityTask> _repeated_seasonTasks_codec = FieldCodec.ForMessage<ActivityTask>(58u, ActivityTask.Parser);
 
 	private readonly RepeatedField<ActivityTask> seasonTasks_ = new RepeatedField<ActivityTask>();
 
@@ -160,7 +160,7 @@ public sealed class NewTowerSeasonTaskDataUpdateResponse : IMessage<NewTowerSeas
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

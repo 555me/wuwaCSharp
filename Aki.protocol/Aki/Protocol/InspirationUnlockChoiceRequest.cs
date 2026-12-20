@@ -11,15 +11,15 @@ public sealed class InspirationUnlockChoiceRequest : IMessage<InspirationUnlockC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int ChapterIdFieldNumber = 4;
+	public const int ChapterIdFieldNumber = 10;
 
 	private int chapterId_;
 
-	public const int ChoiceIdFieldNumber = 2;
+	public const int ChoiceIdFieldNumber = 14;
 
 	private int choiceId_;
 
@@ -178,20 +178,20 @@ public sealed class InspirationUnlockChoiceRequest : IMessage<InspirationUnlockC
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ChoiceId != 0)
+		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ChoiceId);
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(ActivityId);
 		}
 		if (ChapterId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ChapterId);
 		}
-		if (ActivityId != 0)
+		if (ChoiceId != 0)
 		{
 			output.WriteRawTag((byte)112);
-			output.WriteInt32(ActivityId);
+			output.WriteInt32(ChoiceId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class InspirationUnlockChoiceRequest : IMessage<InspirationUnlockC
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ChoiceId = input.ReadInt32();
+			case 48u:
+				ActivityId = input.ReadInt32();
 				break;
-			case 32u:
+			case 80u:
 				ChapterId = input.ReadInt32();
 				break;
 			case 112u:
-				ActivityId = input.ReadInt32();
+				ChoiceId = input.ReadInt32();
 				break;
 			}
 		}

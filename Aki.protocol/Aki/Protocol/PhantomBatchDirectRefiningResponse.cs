@@ -13,7 +13,7 @@ public sealed class PhantomBatchDirectRefiningResponse : IMessage<PhantomBatchDi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
@@ -23,13 +23,13 @@ public sealed class PhantomBatchDirectRefiningResponse : IMessage<PhantomBatchDi
 
 	private readonly RepeatedField<AddCountItemInfo> items_ = new RepeatedField<AddCountItemInfo>();
 
-	public const int CostPhantomsFieldNumber = 3;
+	public const int CostPhantomsFieldNumber = 4;
 
-	private static readonly FieldCodec<PhantomItem> _repeated_costPhantoms_codec = FieldCodec.ForMessage<PhantomItem>(26u, PhantomItem.Parser);
+	private static readonly FieldCodec<PhantomItem> _repeated_costPhantoms_codec = FieldCodec.ForMessage<PhantomItem>(34u, PhantomItem.Parser);
 
 	private readonly RepeatedField<PhantomItem> costPhantoms_ = new RepeatedField<PhantomItem>();
 
-	public const int DirectRefineWeekTimesFieldNumber = 2;
+	public const int DirectRefineWeekTimesFieldNumber = 1;
 
 	private int directRefineWeekTimes_;
 
@@ -187,16 +187,16 @@ public sealed class PhantomBatchDirectRefiningResponse : IMessage<PhantomBatchDi
 	{
 		if (DirectRefineWeekTimes != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(DirectRefineWeekTimes);
 		}
 		costPhantoms_.WriteTo(ref output, _repeated_costPhantoms_codec);
+		items_.WriteTo(ref output, _repeated_items_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
-		items_.WriteTo(ref output, _repeated_items_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -264,17 +264,17 @@ public sealed class PhantomBatchDirectRefiningResponse : IMessage<PhantomBatchDi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				DirectRefineWeekTimes = input.ReadInt32();
 				break;
-			case 26u:
+			case 34u:
 				costPhantoms_.AddEntriesFrom(ref input, _repeated_costPhantoms_codec);
-				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 90u:
 				items_.AddEntriesFrom(ref input, _repeated_items_codec);
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

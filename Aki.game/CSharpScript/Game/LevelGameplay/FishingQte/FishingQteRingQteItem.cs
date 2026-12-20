@@ -454,7 +454,7 @@ public class FishingQteRingQteItem : UiPanelBase
 		ResetAllArea();
 		if (RingConfig.MultiBoxGroup == 0 || 36 % RingConfig.MultiBoxGroup != 0)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)38, "[FishingQte]格子扩展配置有误：不可被等分", new ReadOnlySpan<(string, object)>(("配置组数", (object)RingConfig.MultiBoxGroup)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)38, "[FishingQte]格子扩展配置有误：不可被等分", new ReadOnlySpan<(string, object)>(("配置组数", (object)RingConfig.MultiBoxGroup)));
 			return;
 		}
 		int num2 = 36 / RingConfig.MultiBoxGroup;

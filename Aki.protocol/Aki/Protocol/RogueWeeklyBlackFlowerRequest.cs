@@ -11,19 +11,19 @@ public sealed class RogueWeeklyBlackFlowerRequest : IMessage<RogueWeeklyBlackFlo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityConfigIdFieldNumber = 1;
+	public const int EntityConfigIdFieldNumber = 2;
 
 	private int entityConfigId_;
 
-	public const int RetFieldNumber = 10;
+	public const int RetFieldNumber = 1;
 
 	private bool ret_;
 
-	public const int IsDoubleFieldNumber = 8;
+	public const int IsDoubleFieldNumber = 15;
 
 	private bool isDouble_;
 
-	public const int SilentAreaIdFieldNumber = 15;
+	public const int SilentAreaIdFieldNumber = 11;
 
 	private int silentAreaId_;
 
@@ -205,25 +205,25 @@ public sealed class RogueWeeklyBlackFlowerRequest : IMessage<RogueWeeklyBlackFlo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityConfigId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(EntityConfigId);
-		}
-		if (IsDouble)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteBool(IsDouble);
-		}
 		if (Ret)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(Ret);
+		}
+		if (EntityConfigId != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(EntityConfigId);
 		}
 		if (SilentAreaId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(SilentAreaId);
+		}
+		if (IsDouble)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(IsDouble);
 		}
 		if (_unknownFields != null)
 		{
@@ -305,16 +305,16 @@ public sealed class RogueWeeklyBlackFlowerRequest : IMessage<RogueWeeklyBlackFlo
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				EntityConfigId = input.ReadInt32();
-				break;
-			case 64u:
-				IsDouble = input.ReadBool();
-				break;
-			case 80u:
 				Ret = input.ReadBool();
 				break;
-			case 120u:
+			case 16u:
+				EntityConfigId = input.ReadInt32();
+				break;
+			case 88u:
 				SilentAreaId = input.ReadInt32();
+				break;
+			case 120u:
+				IsDouble = input.ReadBool();
 				break;
 			}
 		}

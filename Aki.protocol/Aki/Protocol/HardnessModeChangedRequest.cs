@@ -11,11 +11,11 @@ public sealed class HardnessModeChangedRequest : IMessage<HardnessModeChangedReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 7;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int HardnessModeIdFieldNumber = 4;
+	public const int HardnessModeIdFieldNumber = 10;
 
 	private int hardnessModeId_;
 
@@ -153,12 +153,12 @@ public sealed class HardnessModeChangedRequest : IMessage<HardnessModeChangedReq
 	{
 		if (HardnessModeId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(HardnessModeId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class HardnessModeChangedRequest : IMessage<HardnessModeChangedReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 80u:
 				HardnessModeId = input.ReadInt32();
 				break;
-			case 56u:
+			case 96u:
 				EntityId = input.ReadInt64();
 				break;
 			}

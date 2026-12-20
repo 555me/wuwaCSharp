@@ -13,15 +13,15 @@ public sealed class RoleFavorListNotify : IMessage<RoleFavorListNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FavorListFieldNumber = 10;
+	public const int FavorListFieldNumber = 14;
 
-	private static readonly FieldCodec<RoleFavor> _repeated_favorList_codec = FieldCodec.ForMessage<RoleFavor>(82u, RoleFavor.Parser);
+	private static readonly FieldCodec<RoleFavor> _repeated_favorList_codec = FieldCodec.ForMessage<RoleFavor>(114u, RoleFavor.Parser);
 
 	private readonly RepeatedField<RoleFavor> favorList_ = new RepeatedField<RoleFavor>();
 
-	public const int RoleConditionInfoMapFieldNumber = 2;
+	public const int RoleConditionInfoMapFieldNumber = 9;
 
-	private static readonly Codec<int, ConditionInfo> _map_roleConditionInfoMap_codec = new Codec<int, ConditionInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<ConditionInfo>(18u, ConditionInfo.Parser), 18u);
+	private static readonly Codec<int, ConditionInfo> _map_roleConditionInfoMap_codec = new Codec<int, ConditionInfo>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<ConditionInfo>(18u, ConditionInfo.Parser), 74u);
 
 	private readonly MapField<int, ConditionInfo> roleConditionInfoMap_ = new MapField<int, ConditionInfo>();
 
@@ -184,10 +184,10 @@ public sealed class RoleFavorListNotify : IMessage<RoleFavorListNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 74u:
 				roleConditionInfoMap_.AddEntriesFrom(ref input, _map_roleConditionInfoMap_codec);
 				break;
-			case 82u:
+			case 114u:
 				favorList_.AddEntriesFrom(ref input, _repeated_favorList_codec);
 				break;
 			}

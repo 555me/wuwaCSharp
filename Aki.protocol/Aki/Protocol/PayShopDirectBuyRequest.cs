@@ -11,7 +11,7 @@ public sealed class PayShopDirectBuyRequest : IMessage<PayShopDirectBuyRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 12;
+	public const int IdFieldNumber = 13;
 
 	private int id_;
 
@@ -158,7 +158,7 @@ public sealed class PayShopDirectBuyRequest : IMessage<PayShopDirectBuyRequest>,
 		}
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class PayShopDirectBuyRequest : IMessage<PayShopDirectBuyRequest>,
 			case 50u:
 				Version = input.ReadString();
 				break;
-			case 96u:
+			case 104u:
 				Id = input.ReadInt32();
 				break;
 			}

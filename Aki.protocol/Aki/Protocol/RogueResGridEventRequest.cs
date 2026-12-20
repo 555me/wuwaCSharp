@@ -11,11 +11,11 @@ public sealed class RogueResGridEventRequest : IMessage<RogueResGridEventRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GridIndexFieldNumber = 14;
+	public const int GridIndexFieldNumber = 1;
 
 	private int gridIndex_;
 
-	public const int OptionIndexFieldNumber = 8;
+	public const int OptionIndexFieldNumber = 15;
 
 	private int optionIndex_;
 
@@ -151,15 +151,15 @@ public sealed class RogueResGridEventRequest : IMessage<RogueResGridEventRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (OptionIndex != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(OptionIndex);
-		}
 		if (GridIndex != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(GridIndex);
+		}
+		if (OptionIndex != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(OptionIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RogueResGridEventRequest : IMessage<RogueResGridEventRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				OptionIndex = input.ReadInt32();
-				break;
-			case 112u:
+			case 8u:
 				GridIndex = input.ReadInt32();
+				break;
+			case 120u:
+				OptionIndex = input.ReadInt32();
 				break;
 			}
 		}

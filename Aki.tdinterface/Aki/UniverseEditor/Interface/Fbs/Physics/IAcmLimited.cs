@@ -34,11 +34,6 @@ public struct IAcmLimited : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAcmLimited GetRootAsIAcmLimited(ByteBuffer _bb)
 	{
 		return GetRootAsIAcmLimited(_bb, default);
@@ -60,60 +55,5 @@ public struct IAcmLimited : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAcmLimited> CreateIAcmLimited(FlatBufferBuilder builder, EAngularConstraintMotion Type = EAngularConstraintMotion.ACM_Free, int LimitValue = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLimitValue(builder, LimitValue);
-		AddType(builder, Type);
-		return EndIAcmLimited(builder);
-	}
-
-	public static void StartIAcmLimited(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAngularConstraintMotion type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLimitValue(FlatBufferBuilder builder, int limitValue)
-	{
-		builder.AddInt(1, limitValue, 0);
-	}
-
-	public static Offset<IAcmLimited> EndIAcmLimited(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAcmLimited>(builder.EndTable());
-	}
-
-	public IAcmLimitedT UnPack()
-	{
-		IAcmLimitedT acmLimitedT = new IAcmLimitedT();
-		UnPackTo(acmLimitedT);
-		return acmLimitedT;
-	}
-
-	public void UnPackTo(IAcmLimitedT _o)
-	{
-		_o.Type = Type;
-		_o.LimitValue = LimitValue;
-	}
-
-	public static Offset<IAcmLimited> Pack(FlatBufferBuilder builder, IAcmLimitedT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAcmLimited(builder, _o.Type, _o.LimitValue);
 	}
 }

@@ -124,7 +124,7 @@ public class NpcDriveVehicleComponent : CharacterDriveVehicleComponent
 			Entity? vehicleEntity = info.VehicleEntity;
 			reference = ("V_PbDataId", (vehicleEntity == null) ? ((int?)null) : vehicleEntity.GetComponent<CreatureDataComponent>()?.GetPbDataId());
 			buffer[2] = ("Type", VehicleType);
-			instance.Error((ELogModule)243, (ELogAuthor)51, "NPC进入载具时无法获取GameplayABP实例", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)51, "NPC进入载具时无法获取GameplayABP实例", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

@@ -302,7 +302,7 @@ public class ShootSwordInteractHandler : ManipulateInteractHandlerBase
 
 	private bool CheckPointAvailable(SceneItemExploreInteractComponent point)
 	{
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		if (point.IsLocked || point.IsForbidden || !point.OnlineTypeCanInteract)
 		{
 			return false;

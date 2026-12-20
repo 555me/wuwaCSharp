@@ -11,7 +11,7 @@ public sealed class ConsumptiveTaskInfoNotify : IMessage<ConsumptiveTaskInfoNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ConsumptiveTaskInfoFieldNumber = 5;
+	public const int ConsumptiveTaskInfoFieldNumber = 6;
 
 	private ConsumptiveTaskInfo consumptiveTaskInfo_;
 
@@ -126,7 +126,7 @@ public sealed class ConsumptiveTaskInfoNotify : IMessage<ConsumptiveTaskInfoNoti
 	{
 		if (consumptiveTaskInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)ConsumptiveTaskInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class ConsumptiveTaskInfoNotify : IMessage<ConsumptiveTaskInfoNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

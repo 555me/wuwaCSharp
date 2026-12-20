@@ -19,12 +19,12 @@ public class WuYinQuBattleStateFighting3 : WuYinQuBattleStateFighting1
 	{
 		base.OnEnter(lastState);
 		((StateBase<WuYinQuBattleActor, EWuYinQuBattleState>)(object)this).Owner.当前状态 = "战斗阶段3";
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "进入战斗阶段3", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "进入战斗阶段3", default(ReadOnlySpan<(string, object)>));
 	}
 
 	protected override void OnExit(EWuYinQuBattleState lastState)
 	{
 		base.OnExit(lastState);
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "退出战斗阶段3", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "退出战斗阶段3", default(ReadOnlySpan<(string, object)>));
 	}
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RoleTowerStage : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? TokenPreviewCache;
+	private Dictionary<int, int>? TokenPreviewCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -402,13 +401,7 @@ public struct RoleTowerStage : IFlatbufferObject
 	{
 		if (TokenPreviewCache == null)
 		{
-			TokenPreviewCache = TokenPreviewIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			TokenPreviewCache = TokenPreviewIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetTokenPreviewFrozenDict()
-	{
-		EnsureTokenPreviewCacheIfNeeded();
-		return TokenPreviewCache;
 	}
 }

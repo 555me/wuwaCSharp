@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Map.Container;
@@ -10,5 +11,7 @@ public interface IMarkSpritePoolObj
 
 	ULGUISpriteData_BaseObject Obj { get; set; }
 
-	int Ref { get; set; }
+	int Ref { get; }
+
+	HashSet<int> RefComponents { get; }
 }

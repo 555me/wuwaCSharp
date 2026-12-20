@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using CSharpScript.Game.Input;
+using CSharpScript.Game.Input.BattleInputData;
 using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.Ui;
 
@@ -166,7 +168,7 @@ public class CombinationActionHandle
 			bool flag = UiManager.Instance.IsViewOpen(EUiViewName.ChineseZitherView);
 			foreach (string item in keyNameList)
 			{
-				if (InputSettingsManager.Instance.IsCombinationAction(PressMainKeyName, item) && (!flag || IsCombinationActionOutputRespondable(PressMainKeyName, item)))
+				if (InputSettingsManager.Instance.IsCombinationAction(PressMainKeyName, item) && IsCombinationActionInCurrentInputData(PressMainKeyName, item) && (!flag || IsCombinationActionOutputRespondable(PressMainKeyName, item)))
 				{
 					return false;
 				}
@@ -211,12 +213,40 @@ public class CombinationActionHandle
 		axisBinding.GetKeyNameList(list);
 		foreach (string item in list)
 		{
-			if (InputSettingsManager.Instance.IsCombinationAction(PressMainKeyName, item) && IsCombinationActionOutputBound(PressMainKeyName, item))
+			if (InputSettingsManager.Instance.IsCombinationAction(PressMainKeyName, item) && IsCombinationActionInCurrentInputData(PressMainKeyName, item) && IsCombinationActionOutputBound(PressMainKeyName, item))
 			{
 				return false;
 			}
 		}
 		return true;
+	}
+
+	private static bool IsCombinationActionInCurrentInputData(string mainKeyName, string secondaryKeyName)
+	{
+		InputModel instance = InputModel.Instance;
+		BattleInputData battleInputData = instance?.GetCurrentInputData();
+		if (instance == null || battleInputData == null)
+		{
+			return true;
+		}
+		IReadOnlyDictionary<string, InputCombinationActionBinding> combinationActionBindingByKeyName = InputSettingsManager.Instance.GetCombinationActionBindingByKeyName(mainKeyName, secondaryKeyName);
+		if (combinationActionBindingByKeyName == null)
+		{
+			return true;
+		}
+		EInputBindingType keyBindingType = battleInputData.KeyBindingType;
+		foreach (InputCombinationActionBinding value in combinationActionBindingByKeyName.Values)
+		{
+			if (value.HasKey(mainKeyName, secondaryKeyName, keyBindingType))
+			{
+				string actionName = value.GetActionName();
+				if (string.IsNullOrEmpty(actionName) || battleInputData.HasAction(actionName) || !instance.IsActionInAnyInputData(actionName))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private bool IsCombinationActionOutputBound(string mainKeyName, string secondaryKeyName)

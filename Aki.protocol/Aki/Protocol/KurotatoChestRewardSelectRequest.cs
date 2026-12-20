@@ -11,7 +11,7 @@ public sealed class KurotatoChestRewardSelectRequest : IMessage<KurotatoChestRew
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int WillSoldFieldNumber = 12;
+	public const int WillSoldFieldNumber = 11;
 
 	private bool willSold_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoChestRewardSelectRequest : IMessage<KurotatoChestRew
 	{
 		if (WillSold)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(WillSold);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class KurotatoChestRewardSelectRequest : IMessage<KurotatoChestRew
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

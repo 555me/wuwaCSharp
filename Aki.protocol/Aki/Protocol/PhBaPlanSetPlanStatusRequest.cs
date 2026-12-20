@@ -13,9 +13,9 @@ public sealed class PhBaPlanSetPlanStatusRequest : IMessage<PhBaPlanSetPlanStatu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SetInfoFieldNumber = 3;
+	public const int SetInfoFieldNumber = 9;
 
-	private static readonly FieldCodec<PhBaPlanSetStatusInfo> _repeated_setInfo_codec = FieldCodec.ForMessage<PhBaPlanSetStatusInfo>(26u, PhBaPlanSetStatusInfo.Parser);
+	private static readonly FieldCodec<PhBaPlanSetStatusInfo> _repeated_setInfo_codec = FieldCodec.ForMessage<PhBaPlanSetStatusInfo>(74u, PhBaPlanSetStatusInfo.Parser);
 
 	private readonly RepeatedField<PhBaPlanSetStatusInfo> setInfo_ = new RepeatedField<PhBaPlanSetStatusInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PhBaPlanSetPlanStatusRequest : IMessage<PhBaPlanSetPlanStatu
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

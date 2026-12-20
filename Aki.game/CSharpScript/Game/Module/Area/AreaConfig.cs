@@ -13,8 +13,6 @@ namespace CSharpScript.Game.Module.Area;
 [Config(0)]
 public class AreaConfig : ConfigBase
 {
-	private readonly Dictionary<int, IAreaFunction> AreaFunctionCache = new Dictionary<int, IAreaFunction>();
-
 	private string AreaFunctionFbPath = UBlueprintPathsLibrary.ProjectContentDir() + "Aki/Config/UniverseEditorConfig/AreaFunctions/";
 
 	private const int AREA_FUNCTION_FB_LRU_CAPACITY = 50;
@@ -151,7 +149,7 @@ public class AreaConfig : ConfigBase
 							buffer[1] = ("areaId", areaId);
 							buffer[2] = ("level", level);
 							buffer[3] = ("ret", num);
-							instance.Error((ELogModule)134, (ELogAuthor)64, "区域配置->获取所属一级区域出现闭环，请联系策划检查配置", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Error((ELogModule)137, (ELogAuthor)64, "区域配置->获取所属一级区域出现闭环，请联系策划检查配置", (ReadOnlySpan<(string, object)>)buffer);
 							break;
 						}
 						value = areaInfo2.Value;
@@ -178,7 +176,7 @@ public class AreaConfig : ConfigBase
 						buffer2[1] = ("areaId", areaId);
 						buffer2[2] = ("level", level);
 						buffer2[3] = ("ret", num);
-						instance2.Error((ELogModule)134, (ELogAuthor)64, "区域配置->获取所属一级区域次数超过上限，请联系策划检查配置", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)137, (ELogAuthor)64, "区域配置->获取所属一级区域次数超过上限，请联系策划检查配置", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 					if (level > 2)
 					{
@@ -187,7 +185,7 @@ public class AreaConfig : ConfigBase
 						buffer3[0] = ("areaId", areaId);
 						buffer3[1] = ("level", level);
 						buffer3[2] = ("ret", num);
-						instance3.Error((ELogModule)134, (ELogAuthor)64, "区域配置->获取所属一级区域,查找失败>请联系策划检查配置", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Error((ELogModule)137, (ELogAuthor)64, "区域配置->获取所属一级区域,查找失败>请联系策划检查配置", (ReadOnlySpan<(string, object)>)buffer3);
 					}
 				}
 				return num;

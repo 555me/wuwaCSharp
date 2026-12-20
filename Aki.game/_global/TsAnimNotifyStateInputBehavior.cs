@@ -89,7 +89,7 @@ public class TsAnimNotifyStateInputBehavior : TsAnimNotifyStateBase, IUnrealUObj
 		int num = 输入行为?.Num() ?? 0;
 		if (num == 0)
 		{
-			Log.Instance.Error((ELogModule)285, (ELogAuthor)18, "输入行为ANS配置为空", new ReadOnlySpan<(string, object)>(("技能Id", (object)skill.SkillId)));
+			Log.Instance.Error((ELogModule)288, (ELogAuthor)18, "输入行为ANS配置为空", new ReadOnlySpan<(string, object)>(("技能Id", (object)skill.SkillId)));
 			return false;
 		}
 		for (int i = 0; i < num; i++)
@@ -100,7 +100,7 @@ public class TsAnimNotifyStateInputBehavior : TsAnimNotifyStateBase, IUnrealUObj
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("技能Id", skill.SkillId);
 				buffer[1] = ("行为索引", i);
-				instance.Error((ELogModule)285, (ELogAuthor)18, "输入行为ANS存在空条件组，终止当前ANS", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)288, (ELogAuthor)18, "输入行为ANS存在空条件组，终止当前ANS", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 		}
@@ -123,7 +123,7 @@ public class TsAnimNotifyStateInputBehavior : TsAnimNotifyStateBase, IUnrealUObj
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("技能Id", skill.SkillId);
 				buffer2[1] = ("行为索引", j);
-				instance2.Error((ELogModule)285, (ELogAuthor)18, "输入行为ANS条件初始化失败，终止当前ANS", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)288, (ELogAuthor)18, "输入行为ANS条件初始化失败，终止当前ANS", (ReadOnlySpan<(string, object)>)buffer2);
 				return false;
 			}
 			list.Add(new InputBehaviorRuntimeState(sInputBehavior, inputBehaviorConditionContext));

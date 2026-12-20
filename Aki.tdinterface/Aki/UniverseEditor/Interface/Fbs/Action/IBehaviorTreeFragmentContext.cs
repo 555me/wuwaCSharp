@@ -34,11 +34,6 @@ public struct IBehaviorTreeFragmentContext : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBehaviorTreeFragmentContext GetRootAsIBehaviorTreeFragmentContext(ByteBuffer _bb)
 	{
 		return GetRootAsIBehaviorTreeFragmentContext(_bb, default);
@@ -60,60 +55,5 @@ public struct IBehaviorTreeFragmentContext : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBehaviorTreeFragmentContext> CreateIBehaviorTreeFragmentContext(FlatBufferBuilder builder, EVarContext Type = EVarContext.None, int Id = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddId(builder, Id);
-		AddType(builder, Type);
-		return EndIBehaviorTreeFragmentContext(builder);
-	}
-
-	public static void StartIBehaviorTreeFragmentContext(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVarContext type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static Offset<IBehaviorTreeFragmentContext> EndIBehaviorTreeFragmentContext(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBehaviorTreeFragmentContext>(builder.EndTable());
-	}
-
-	public IBehaviorTreeFragmentContextT UnPack()
-	{
-		IBehaviorTreeFragmentContextT behaviorTreeFragmentContextT = new IBehaviorTreeFragmentContextT();
-		UnPackTo(behaviorTreeFragmentContextT);
-		return behaviorTreeFragmentContextT;
-	}
-
-	public void UnPackTo(IBehaviorTreeFragmentContextT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-	}
-
-	public static Offset<IBehaviorTreeFragmentContext> Pack(FlatBufferBuilder builder, IBehaviorTreeFragmentContextT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBehaviorTreeFragmentContext(builder, _o.Type, _o.Id);
 	}
 }

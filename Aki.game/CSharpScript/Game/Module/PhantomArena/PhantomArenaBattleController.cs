@@ -68,9 +68,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("技能id", skillId);
 					buffer[1] = ("目标id", fighterIdList);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "使用角色技能请求", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "使用角色技能请求", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)16984, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)19107, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -83,12 +83,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18955);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22621);
 							tcs.SetResult(false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "使用角色技能请求返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "使用角色技能请求返回成功", default(ReadOnlySpan<(string, object)>));
 							PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataBySkill(val3.PhantomBattleSkillTriggerInfo);
 							tcs.SetResult(true);
 						}
@@ -179,9 +179,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("卡牌id", cardId);
 					buffer[1] = ("目标id", fighterIdList);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌技能效果选择对象", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌技能效果选择对象", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)19909, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)20073, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -194,12 +194,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26492);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16432);
 							tcs.SetResult(false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌技能效果选择对象返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌技能效果选择对象返回成功", default(ReadOnlySpan<(string, object)>));
 							PhantomArenaBattleModel.Instance.OwnData.HandleFunctionalAreaCard(val3);
 							TryHandleFieldSkillEffect(cardId);
 							PhantomArenaBattleModel.Instance.OwnData.RefreshCardLibraryNum(val3.LibraryCount);
@@ -271,9 +271,9 @@ public class PhantomArenaBattleController : UiControllerBase
 
 		private void MoveNext()
 		{
-			//IL_016c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+			//IL_017b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
@@ -281,12 +281,12 @@ public class PhantomArenaBattleController : UiControllerBase
 			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0061: Expected Obj, but got Unknown
-			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -312,7 +312,7 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("卡牌角色id", num2);
 					buffer[1] = ("挑战id", challengeId);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "进入道馆数据", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "进入道馆数据", (ReadOnlySpan<(string, object)>)buffer);
 					InstanceDungeonModel.Instance.InstanceEnterContentText.PhantomBattleEnterCtx = val;
 					PhantomArenaBattleModel.Instance.LoadingConfig = val;
 					PhantomArenaBattleModel.Instance.InstId = phantomBattleChallenge.InstId;
@@ -394,9 +394,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleBackLibraryRequest val = PhantomBattleBackLibraryRequest.Create();
 					val.CardUid = cardId;
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌放回牌库", new ReadOnlySpan<(string, object)>(("卡牌id", (object)cardId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌放回牌库", new ReadOnlySpan<(string, object)>(("卡牌id", (object)cardId)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)22264, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)21892, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -409,7 +409,7 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15743);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27245);
 							tcs.SetResult(false);
 						}
 						else
@@ -417,7 +417,7 @@ public class PhantomArenaBattleController : UiControllerBase
 							PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 							instance.OwnData.RefreshCardLibraryNum(val3.CurCardLibraryNum);
 							instance.OwnData.HandCardToRecycle(val3.CardUid);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌放回牌库返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌放回牌库返回成功", default(ReadOnlySpan<(string, object)>));
 							EventSystem.Instance.Emit(EEventName.RefreshHandCardState);
 							tcs.SetResult(true);
 						}
@@ -500,9 +500,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleBackSlotCardLibraryRequest val = PhantomBattleBackSlotCardLibraryRequest.Create();
 					val.CardUid = cardId;
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场上阵卡牌放回牌库", new ReadOnlySpan<(string, object)>(("卡牌id", (object)cardId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场上阵卡牌放回牌库", new ReadOnlySpan<(string, object)>(("卡牌id", (object)cardId)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)18589, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)19723, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -515,13 +515,13 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24521);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27605);
 							tcs.SetResult(false);
 						}
 						else
 						{
 							PhantomArenaBattleModel.Instance.OwnData.FightCardToRecycle(val3);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场上阵卡牌放回牌库返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场上阵卡牌放回牌库返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -615,9 +615,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("效果id", effectUid);
 					buffer[1] = ("卡牌id", cardIdList);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场召唤卡牌请求", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场召唤卡牌请求", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<List<PhantomBattleFighterInfo>> tcs = new CustomPromise<List<PhantomBattleFighterInfo>>();
-					Net.Instance.Call((ERequestMessageId)25399, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)21450, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -631,12 +631,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26502);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19377);
 							tcs.SetResult(new List<PhantomBattleFighterInfo>());
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场召唤卡牌请求返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场召唤卡牌请求返回成功", default(ReadOnlySpan<(string, object)>));
 							PhantomBattleFighterInfo[] array = new PhantomBattleFighterInfo[val3.PhantomBattleFighterInfo.Count];
 							val3.PhantomBattleFighterInfo.CopyTo(array, 0);
 							PhantomArenaBattleModel.Instance.OwnData.CallCardListToFight(array, type);
@@ -722,9 +722,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleCardRoleTargetInfoRequest val = PhantomBattleCardRoleTargetInfoRequest.Create();
 					val.SkillId = skillId;
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "获取角色技能目标信息", new ReadOnlySpan<(string, object)>(("技能id", (object)skillId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "获取角色技能目标信息", new ReadOnlySpan<(string, object)>(("技能id", (object)skillId)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)29346, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)28066, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -737,13 +737,13 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20116);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20408);
 							tcs.SetResult(false);
 						}
 						else
 						{
 							PhantomArenaBattleModel.Instance.BuffEffectData.SetRoleSkillTriggerInfo((EPhantomArenaBuffEffectType)val3.EffectType, new List<int>((IEnumerable<int>)val3.FighterUId), val3.Num, val3.SkillId);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "获取角色技能目标信息返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "获取角色技能目标信息返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -825,9 +825,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleCardSelectRequest val = PhantomBattleCardSelectRequest.Create();
 					val.CardUid.Add((IEnumerable<int>)cardIdList);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "选择卡牌请求", new ReadOnlySpan<(string, object)>(("卡牌id", (object)cardIdList)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "选择卡牌请求", new ReadOnlySpan<(string, object)>(("卡牌id", (object)cardIdList)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)16151, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)27001, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -840,7 +840,7 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.Error != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, 19276);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Error, 29054);
 							tcs.SetResult(false);
 						}
 						else
@@ -850,7 +850,7 @@ public class PhantomArenaBattleController : UiControllerBase
 							PhantomBattleHandCardInfo[] array = new PhantomBattleHandCardInfo[val3.PhantomBattleHandCardInfos.Count];
 							val3.PhantomBattleHandCardInfos.CopyTo(array, 0);
 							ownData.AddHandDataList(array);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "选择卡牌请求返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "选择卡牌请求返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -946,9 +946,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("卡牌id", cardId);
 					buffer[1] = ("技能id", skillId);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "获取技能目标信息", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "获取技能目标信息", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)22368, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)21141, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -961,13 +961,13 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17636);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27682);
 							tcs.SetResult(false);
 						}
 						else
 						{
 							PhantomArenaBattleModel.Instance.BuffEffectData.SetCardSkillTriggerInfo((EPhantomArenaBuffEffectType)val3.EffectType, new List<int>((IEnumerable<int>)val3.FighterUId), val3.Num, val3.CardUId, isFight, skillId, isClickInteract);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "获取技能目标信息返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "获取技能目标信息返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -1049,9 +1049,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleDealCardReplaceRequest val = PhantomBattleDealCardReplaceRequest.Create();
 					val.ReplaceCardUid.Add((IEnumerable<int>)idList);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌替换选择", new ReadOnlySpan<(string, object)>(("卡牌id", (object)idList)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌替换选择", new ReadOnlySpan<(string, object)>(("卡牌id", (object)idList)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)19834, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)18380, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1064,13 +1064,13 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29228);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22899);
 							tcs.SetResult(false);
 						}
 						else
 						{
 							PhantomArenaBattleModel.Instance.SetReplaceCardToHandCard(val3);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌替换选择返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌替换选择返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -1152,9 +1152,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleDiscardCardRequest val = PhantomBattleDiscardCardRequest.Create();
 					val.DiscardCardIds.Add((IEnumerable<int>)cardIdList);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场弃牌请求", new ReadOnlySpan<(string, object)>(("卡牌id", (object)cardIdList)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场弃牌请求", new ReadOnlySpan<(string, object)>(("卡牌id", (object)cardIdList)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)16286, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)25539, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1167,12 +1167,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25508);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23076);
 							tcs.SetResult(false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场弃牌请求返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场弃牌请求返回成功", default(ReadOnlySpan<(string, object)>));
 							PhantomArenaOwnData ownData = PhantomArenaBattleModel.Instance.OwnData;
 							ownData.RefreshCardLibraryNum(val3.CurCardLibraryNum);
 							ownData.RemoveHandDataList(new List<int>((IEnumerable<int>)val3.DiscardCardIds));
@@ -1267,9 +1267,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("卡牌id", id);
 					buffer[1] = ("位置", index);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌上阵", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌上阵", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)21374, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)21307, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1282,13 +1282,13 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16311);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27059);
 							tcs.SetResult(false);
 						}
 						else
 						{
 							PhantomArenaBattleModel.Instance.OwnData.HandCardToFightCard(cardData, val3.PhantomBattleFighterInfo);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌上阵返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌上阵返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -1380,9 +1380,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("卡牌id", id);
 					buffer[1] = ("位置", index);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌进化", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌进化", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)20873, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)27071, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1395,13 +1395,13 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20416);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21992);
 							tcs.SetResult(false);
 						}
 						else
 						{
 							PhantomArenaBattleModel.Instance.OwnData.EvolveBattleCardData(cardData, val3);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌进化返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌进化返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -1482,9 +1482,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleLeaveSlotRequest val = PhantomBattleLeaveSlotRequest.Create();
 					val.SlotIndex = index;
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌下阵", new ReadOnlySpan<(string, object)>(("位置", (object)index)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌下阵", new ReadOnlySpan<(string, object)>(("位置", (object)index)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)19738, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)18487, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1497,13 +1497,13 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25415);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26929);
 							tcs.SetResult(true);
 						}
 						else
 						{
 							PhantomArenaBattleModel.Instance.OwnData.FightCardToHandCard(val3.PhantomBattleHandCardInfo);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场手牌下阵返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场手牌下阵返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -1583,9 +1583,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				if (num != 0)
 				{
 					PhantomBattleNpcShowOverRequest val = PhantomBattleNpcShowOverRequest.Create();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场Npc战报播放完成请求", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场Npc战报播放完成请求", default(ReadOnlySpan<(string, object)>));
 					UniTaskCompletionSource tcs = new UniTaskCompletionSource();
-					Net.Instance.Call((ERequestMessageId)29519, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)20041, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1598,12 +1598,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15620);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22044);
 							tcs.TrySetResult();
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场Npc战报播放完成请求返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场Npc战报播放完成请求返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.TrySetResult();
 						}
 					}), 0);
@@ -1693,9 +1693,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("效果id", effectUid);
 					buffer[1] = ("卡牌id", cardIdList);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场重构卡牌请求", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场重构卡牌请求", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<List<int>> tcs = new CustomPromise<List<int>>();
-					Net.Instance.Call((ERequestMessageId)26025, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)27234, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1708,12 +1708,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26502);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19377);
 							tcs.SetResult(new List<int>());
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场重构卡牌请求返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场重构卡牌请求返回成功", default(ReadOnlySpan<(string, object)>));
 							PhantomArenaBattleModel.Instance.OwnData.RemoveHandCardListToRecycle((IEnumerable<int>)val3.SelectedCardUid);
 							tcs.SetResult(new List<int>((IEnumerable<int>)val3.SelectedCardUid));
 						}
@@ -1793,9 +1793,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				if (num != 0)
 				{
 					PhantomBattleRoundOverRequest val = PhantomBattleRoundOverRequest.Create();
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场结束回合请求", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场结束回合请求", default(ReadOnlySpan<(string, object)>));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)22166, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)24204, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1808,7 +1808,7 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18522);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18691);
 							tcs.SetResult(false);
 						}
 						else
@@ -1819,7 +1819,7 @@ public class PhantomArenaBattleController : UiControllerBase
 							instance.OwnData.ClearHandData();
 							instance.OpponentData.ClearHandData();
 							instance.BattleData.CreatePrepareLoadingPromise();
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场结束回合请求返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场结束回合请求返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -1901,9 +1901,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleSelectReserveCardRequest val = PhantomBattleSelectReserveCardRequest.Create();
 					val.ReserveCardUIds.Add((IEnumerable<int>)saveCardIdList);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "选择保留卡牌请求", new ReadOnlySpan<(string, object)>(("卡牌id", (object)saveCardIdList)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "选择保留卡牌请求", new ReadOnlySpan<(string, object)>(("卡牌id", (object)saveCardIdList)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)22146, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)18026, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -1916,12 +1916,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27073);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25518);
 							tcs.SetResult(false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "选择保留卡牌请求返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "选择保留卡牌请求返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -2003,9 +2003,9 @@ public class PhantomArenaBattleController : UiControllerBase
 				{
 					PhantomBattleSelectTargetRequest val = PhantomBattleSelectTargetRequest.Create();
 					val.FighterUId.Add((IEnumerable<int>)fightIdList);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场选择目标", new ReadOnlySpan<(string, object)>(("目标id", (object)fightIdList)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场选择目标", new ReadOnlySpan<(string, object)>(("目标id", (object)fightIdList)));
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)20698, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)16875, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -2018,12 +2018,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24690);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20083);
 							tcs.SetResult(false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场选择目标返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场选择目标返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -2120,9 +2120,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					buffer[0] = ("卡牌id", cardId);
 					buffer[1] = ("目标id", fighterIdList);
 					buffer[2] = ("技能id", skillId);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌主动使用技能效果选择对象", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌主动使用技能效果选择对象", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)26717, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)21375, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -2135,12 +2135,12 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26700);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16530);
 							tcs.SetResult(false);
 						}
 						else
 						{
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌主动使用技能效果选择对象返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌主动使用技能效果选择对象返回成功", default(ReadOnlySpan<(string, object)>));
 							if (!isClickInteract)
 							{
 								PhantomArenaBattleModel.Instance.OwnData.FightCardToFunctional(cardId);
@@ -2235,9 +2235,9 @@ public class PhantomArenaBattleController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("位置A", startIndex);
 					buffer[1] = ("位置B", targetIndex);
-					instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场卡牌替换交换", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场卡牌替换交换", (ReadOnlySpan<(string, object)>)buffer);
 					CustomPromise<bool> tcs = new CustomPromise<bool>();
-					Net.Instance.Call((ERequestMessageId)28150, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)27754, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 					{
 						//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 						//IL_0007: Expected Obj, but got Unknown
@@ -2250,13 +2250,13 @@ public class PhantomArenaBattleController : UiControllerBase
 						}
 						else if ((int)val3.ErrorCode != 0)
 						{
-							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17240);
+							ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24492);
 							tcs.SetResult(false);
 						}
 						else
 						{
 							PhantomArenaBattleModel.Instance.OwnData.ExchangeBattleCardData(val3.TargetSlotIndex, val3.StartSlotIndex);
-							Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场卡牌替换交换返回成功", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场卡牌替换交换返回成功", default(ReadOnlySpan<(string, object)>));
 							tcs.SetResult(true);
 						}
 					}), 0);
@@ -2324,62 +2324,62 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18147, (Action<IMessage, CallbackStatus>)PhantomBattleBoardInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)19265, (Action<IMessage, CallbackStatus>)PhantomBattleRoundChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)28224, (Action<IMessage, CallbackStatus>)PhantomBattleHandCardInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)21331, (Action<IMessage, CallbackStatus>)NpcPhantomBattleFightInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)25628, (Action<IMessage, CallbackStatus>)PhantomBattleDeployNotify);
-		Net.Instance.Register((ENotifyMessageId)22067, (Action<IMessage, CallbackStatus>)PhantomBattleGamerStatusInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)27398, (Action<IMessage, CallbackStatus>)PhantomBattleCardAttrInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)15397, (Action<IMessage, CallbackStatus>)PhantomBattleDealCardNotify);
-		Net.Instance.Register((ENotifyMessageId)23835, (Action<IMessage, CallbackStatus>)PhantomBattleDealCardReplaceNotify);
-		Net.Instance.Register((ENotifyMessageId)21545, (Action<IMessage, CallbackStatus>)PhantomBattleSelectTargetEffectNotify);
-		Net.Instance.Register((ENotifyMessageId)29886, (Action<IMessage, CallbackStatus>)PhantomBattleSkillTriggerInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)21641, (Action<IMessage, CallbackStatus>)PhantomBattleBuffTriggerInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)21837, (Action<IMessage, CallbackStatus>)PhantomBattleBvbLoadingNotify);
-		Net.Instance.Register((ENotifyMessageId)19494, (Action<IMessage, CallbackStatus>)PhantomBattleBvbFightNotify);
-		Net.Instance.Register((ENotifyMessageId)21619, (Action<IMessage, CallbackStatus>)PhantomBattleBvbSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)19126, (Action<IMessage, CallbackStatus>)PhantomBattleBoardSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)27588, (Action<IMessage, CallbackStatus>)PhantomBattleDiscardCardNotify);
-		Net.Instance.Register((ENotifyMessageId)26498, (Action<IMessage, CallbackStatus>)PhantomBattleFourCostTaskInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20251, (Action<IMessage, CallbackStatus>)PhantomBattleFourCostTaskDealCardNotify);
-		Net.Instance.Register((ENotifyMessageId)15912, (Action<IMessage, CallbackStatus>)PhantomBattleCardUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)23839, (Action<IMessage, CallbackStatus>)PhantomBattleCardPosChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)19284, (Action<IMessage, CallbackStatus>)PhantomBattleSelectReserveCardNotify);
-		Net.Instance.Register((ENotifyMessageId)18581, (Action<IMessage, CallbackStatus>)PhantomBattleBurnBuffNotify);
-		Net.Instance.Register((ENotifyMessageId)24644, (Action<IMessage, CallbackStatus>)PhantomBattleCallCardNotify);
-		Net.Instance.Register((ENotifyMessageId)24020, (Action<IMessage, CallbackStatus>)PhantomBattleCardDurableEmptyNotify);
-		Net.Instance.Register((ENotifyMessageId)15963, (Action<IMessage, CallbackStatus>)PhantomBattleReconstructCardNotify);
-		Net.Instance.Register((ENotifyMessageId)29240, (Action<IMessage, CallbackStatus>)PhantomBattleSkillEffectFailNotify);
+		Net.Instance.Register((ENotifyMessageId)24966, (Action<IMessage, CallbackStatus>)PhantomBattleBoardInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)20831, (Action<IMessage, CallbackStatus>)PhantomBattleRoundChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)20295, (Action<IMessage, CallbackStatus>)PhantomBattleHandCardInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18019, (Action<IMessage, CallbackStatus>)NpcPhantomBattleFightInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)23144, (Action<IMessage, CallbackStatus>)PhantomBattleDeployNotify);
+		Net.Instance.Register((ENotifyMessageId)15981, (Action<IMessage, CallbackStatus>)PhantomBattleGamerStatusInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)27495, (Action<IMessage, CallbackStatus>)PhantomBattleCardAttrInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)16195, (Action<IMessage, CallbackStatus>)PhantomBattleDealCardNotify);
+		Net.Instance.Register((ENotifyMessageId)17920, (Action<IMessage, CallbackStatus>)PhantomBattleDealCardReplaceNotify);
+		Net.Instance.Register((ENotifyMessageId)22526, (Action<IMessage, CallbackStatus>)PhantomBattleSelectTargetEffectNotify);
+		Net.Instance.Register((ENotifyMessageId)18985, (Action<IMessage, CallbackStatus>)PhantomBattleSkillTriggerInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)18820, (Action<IMessage, CallbackStatus>)PhantomBattleBuffTriggerInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)15863, (Action<IMessage, CallbackStatus>)PhantomBattleBvbLoadingNotify);
+		Net.Instance.Register((ENotifyMessageId)27064, (Action<IMessage, CallbackStatus>)PhantomBattleBvbFightNotify);
+		Net.Instance.Register((ENotifyMessageId)23578, (Action<IMessage, CallbackStatus>)PhantomBattleBvbSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)21420, (Action<IMessage, CallbackStatus>)PhantomBattleBoardSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)27636, (Action<IMessage, CallbackStatus>)PhantomBattleDiscardCardNotify);
+		Net.Instance.Register((ENotifyMessageId)19152, (Action<IMessage, CallbackStatus>)PhantomBattleFourCostTaskInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24442, (Action<IMessage, CallbackStatus>)PhantomBattleFourCostTaskDealCardNotify);
+		Net.Instance.Register((ENotifyMessageId)21157, (Action<IMessage, CallbackStatus>)PhantomBattleCardUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20193, (Action<IMessage, CallbackStatus>)PhantomBattleCardPosChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)18794, (Action<IMessage, CallbackStatus>)PhantomBattleSelectReserveCardNotify);
+		Net.Instance.Register((ENotifyMessageId)29284, (Action<IMessage, CallbackStatus>)PhantomBattleBurnBuffNotify);
+		Net.Instance.Register((ENotifyMessageId)20739, (Action<IMessage, CallbackStatus>)PhantomBattleCallCardNotify);
+		Net.Instance.Register((ENotifyMessageId)15682, (Action<IMessage, CallbackStatus>)PhantomBattleCardDurableEmptyNotify);
+		Net.Instance.Register((ENotifyMessageId)17757, (Action<IMessage, CallbackStatus>)PhantomBattleReconstructCardNotify);
+		Net.Instance.Register((ENotifyMessageId)28983, (Action<IMessage, CallbackStatus>)PhantomBattleSkillEffectFailNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18147);
-		Net.Instance.UnRegister((ENotifyMessageId)19265);
-		Net.Instance.UnRegister((ENotifyMessageId)28224);
-		Net.Instance.UnRegister((ENotifyMessageId)21331);
-		Net.Instance.UnRegister((ENotifyMessageId)25628);
-		Net.Instance.UnRegister((ENotifyMessageId)22067);
-		Net.Instance.UnRegister((ENotifyMessageId)27398);
-		Net.Instance.UnRegister((ENotifyMessageId)15397);
-		Net.Instance.UnRegister((ENotifyMessageId)23835);
-		Net.Instance.UnRegister((ENotifyMessageId)21545);
-		Net.Instance.UnRegister((ENotifyMessageId)29886);
-		Net.Instance.UnRegister((ENotifyMessageId)21641);
-		Net.Instance.UnRegister((ENotifyMessageId)21837);
-		Net.Instance.UnRegister((ENotifyMessageId)19494);
-		Net.Instance.UnRegister((ENotifyMessageId)21619);
-		Net.Instance.UnRegister((ENotifyMessageId)19126);
-		Net.Instance.UnRegister((ENotifyMessageId)27588);
-		Net.Instance.UnRegister((ENotifyMessageId)26498);
-		Net.Instance.UnRegister((ENotifyMessageId)20251);
-		Net.Instance.UnRegister((ENotifyMessageId)15912);
-		Net.Instance.UnRegister((ENotifyMessageId)23839);
-		Net.Instance.UnRegister((ENotifyMessageId)19284);
-		Net.Instance.UnRegister((ENotifyMessageId)18581);
-		Net.Instance.UnRegister((ENotifyMessageId)24644);
-		Net.Instance.UnRegister((ENotifyMessageId)24020);
+		Net.Instance.UnRegister((ENotifyMessageId)24966);
+		Net.Instance.UnRegister((ENotifyMessageId)20831);
+		Net.Instance.UnRegister((ENotifyMessageId)20295);
+		Net.Instance.UnRegister((ENotifyMessageId)18019);
+		Net.Instance.UnRegister((ENotifyMessageId)23144);
+		Net.Instance.UnRegister((ENotifyMessageId)15981);
+		Net.Instance.UnRegister((ENotifyMessageId)27495);
+		Net.Instance.UnRegister((ENotifyMessageId)16195);
+		Net.Instance.UnRegister((ENotifyMessageId)17920);
+		Net.Instance.UnRegister((ENotifyMessageId)22526);
+		Net.Instance.UnRegister((ENotifyMessageId)18985);
+		Net.Instance.UnRegister((ENotifyMessageId)18820);
+		Net.Instance.UnRegister((ENotifyMessageId)15863);
+		Net.Instance.UnRegister((ENotifyMessageId)27064);
+		Net.Instance.UnRegister((ENotifyMessageId)23578);
+		Net.Instance.UnRegister((ENotifyMessageId)21420);
+		Net.Instance.UnRegister((ENotifyMessageId)27636);
+		Net.Instance.UnRegister((ENotifyMessageId)19152);
+		Net.Instance.UnRegister((ENotifyMessageId)24442);
+		Net.Instance.UnRegister((ENotifyMessageId)21157);
+		Net.Instance.UnRegister((ENotifyMessageId)20193);
+		Net.Instance.UnRegister((ENotifyMessageId)18794);
+		Net.Instance.UnRegister((ENotifyMessageId)29284);
+		Net.Instance.UnRegister((ENotifyMessageId)20739);
+		Net.Instance.UnRegister((ENotifyMessageId)15682);
 	}
 
 	protected override bool OnLeaveLevel()
@@ -2475,7 +2475,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "游戏开始,通知棋盘数据", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)val.ChallengeId)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "游戏开始,通知棋盘数据", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)val.ChallengeId)));
 		PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 		instance.SetChallengeId(val.ChallengeId);
 		foreach (PhantomBattleFighterInfo item in val.PhantomBattleFighterInfo)
@@ -2514,7 +2514,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "回合切换,通知玩家数据", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "回合切换,通知玩家数据", default(ReadOnlySpan<(string, object)>));
 		PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 		instance.SetRound(val.RoundNum);
 		foreach (PhantomBattleFighterInfo item in val.PhantomBattleFighterInfo)
@@ -2548,7 +2548,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleHandCardInfoUpdateNotify val = (PhantomBattleHandCardInfoUpdateNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "手牌更新,同步手牌状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "手牌更新,同步手牌状态", default(ReadOnlySpan<(string, object)>));
 			PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 			PhantomBattleHandCardInfo[] array = new PhantomBattleHandCardInfo[val.PhantomBattleHandCardInfo.Count];
 			val.PhantomBattleHandCardInfo.CopyTo(array, 0);
@@ -2563,7 +2563,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		NpcPhantomBattleFightInfoNotify val = (NpcPhantomBattleFightInfoNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "Npc战斗信息通知", new ReadOnlySpan<(string, object)>(("操作数量", (object)val.PhantomBattleFightInfos.Count)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "Npc战斗信息通知", new ReadOnlySpan<(string, object)>(("操作数量", (object)val.PhantomBattleFightInfos.Count)));
 			PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 			NpcPhantomBattleFightInfo[] array = new NpcPhantomBattleFightInfo[val.PhantomBattleFightInfos.Count];
 			val.PhantomBattleFightInfos.CopyTo(array, 0);
@@ -2573,7 +2573,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	private void PhantomBattleDeployNotify(IMessage? msg, CallbackStatus? _)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "玩家进入部署", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "玩家进入部署", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void PhantomBattleGamerStatusInfoNotify(IMessage? msg, CallbackStatus? _)
@@ -2585,12 +2585,12 @@ public class PhantomArenaBattleController : UiControllerBase
 		{
 			if (val.GamerIndex == 0)
 			{
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "Npc战斗资源变化通知", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "Npc战斗资源变化通知", default(ReadOnlySpan<(string, object)>));
 				PhantomArenaBattleModel.Instance.OpponentData.RefreshBattleStatus(new Dictionary<int, int>((IDictionary<int, int>)val.BattleStatus));
 			}
 			else if (val.GamerIndex == 1)
 			{
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "玩家战斗资源变化通知", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "玩家战斗资源变化通知", default(ReadOnlySpan<(string, object)>));
 				PhantomArenaBattleModel.Instance.OwnData.RefreshBattleStatus(new Dictionary<int, int>((IDictionary<int, int>)val.BattleStatus));
 			}
 		}
@@ -2605,7 +2605,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌战斗属性变化通知", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌战斗属性变化通知", default(ReadOnlySpan<(string, object)>));
 		PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 		instance.RefreshFighterAttr(val.CardFighterUId, new Dictionary<int, int>((IDictionary<int, int>)val.BattleStatus));
 		PhantomCardData cardDataByFightId = instance.OwnData.GetCardDataByFightId(val.CardFighterUId);
@@ -2628,7 +2628,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场发牌", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场发牌", default(ReadOnlySpan<(string, object)>));
 		PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 		if (!instance.GetTurnCountResultEnd())
 		{
@@ -2653,7 +2653,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleDealCardReplaceNotify val = (PhantomBattleDealCardReplaceNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场发牌替换通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场发牌替换通知", default(ReadOnlySpan<(string, object)>));
 			PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 			instance.ReplaceCardData.ReplaceNum = val.ReplaceNum;
 			if (val.ReplaceNum == 0)
@@ -2677,7 +2677,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleSelectTargetEffectNotify val = (PhantomBattleSelectTargetEffectNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场目标选择通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场目标选择通知", default(ReadOnlySpan<(string, object)>));
 			UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.PhantomArenaBattleView);
 			if (viewByName != null)
 			{
@@ -2693,10 +2693,10 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleSkillTriggerInfoNotify val = (PhantomBattleSkillTriggerInfoNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场被动技能触发通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场被动技能触发通知", default(ReadOnlySpan<(string, object)>));
 			PhantomBattleSkillTriggerInfo[] array = new PhantomBattleSkillTriggerInfo[val.PhantomBattleSkillTriggerInfos.Count];
 			val.PhantomBattleSkillTriggerInfos.CopyTo(array, 0);
-			PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataBySkillList(array, (ENotifyMessageId)29886);
+			PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataBySkillList(array, (ENotifyMessageId)18985);
 		}
 	}
 
@@ -2707,10 +2707,10 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleBuffTriggerInfoNotify val = (PhantomBattleBuffTriggerInfoNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场卡牌buff触发通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场卡牌buff触发通知", default(ReadOnlySpan<(string, object)>));
 			PhantomBattleBuffTriggerInfo[] array = new PhantomBattleBuffTriggerInfo[val.PhantomBattleBuffTriggerInfo.Count];
 			val.PhantomBattleBuffTriggerInfo.CopyTo(array, 0);
-			PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataByEffectList(array, (ENotifyMessageId)21641);
+			PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataByEffectList(array, (ENotifyMessageId)18820);
 		}
 	}
 
@@ -2721,7 +2721,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleBvBLoadingNotify val = (PhantomBattleBvBLoadingNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "BVB部署完成 通知loading", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "BVB部署完成 通知loading", default(ReadOnlySpan<(string, object)>));
 			PhantomArenaBattleData battleData = PhantomArenaBattleModel.Instance.BattleData;
 			battleData.Clear();
 			battleData.SetNpcMonsterEntityData(new Dictionary<int, long>((IDictionary<int, long>)val.NpcMonsterEntityIncId));
@@ -2732,7 +2732,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	private void PhantomBattleBvbFightNotify(IMessage? msg, CallbackStatus? _)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "唤醒实体AI", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "唤醒实体AI", default(ReadOnlySpan<(string, object)>));
 		UiManager.Instance.OpenView(EUiViewName.PhantomArenaBattleFloatTips);
 		PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 		instance.SetIsInBattle(inBattle: true);
@@ -2742,7 +2742,7 @@ public class PhantomArenaBattleController : UiControllerBase
 			WorldEntity worldEntity = entity?.Entity;
 			if (entity != null && entity.Valid && worldEntity != null && ((Entity)worldEntity).IsStart && ((Entity)worldEntity).GetComponent<CharacterAiComponent>()?.EnableAi("PhantomArenaBattle") != true)
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)78, "唤醒实体AI失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)78, "唤醒实体AI失败", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -2756,7 +2756,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		{
 			PhantomArenaBattleModel.Instance.SetIsInBattle(inBattle: false);
 			UiManager.Instance.CloseView(EUiViewName.PhantomArenaBattleFloatTips);
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "BVB结算", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "BVB结算", default(ReadOnlySpan<(string, object)>));
 			EventSystem.Instance.Emit<PhantomBattleBvBSettleNotify>(EEventName.PhantomArenaStartTurnResult, val);
 		}
 	}
@@ -2790,7 +2790,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		instance.SetIsInBattle(inBattle: false);
 		if (!instance.GetTurnCountResultEnd())
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "BVB结算同步, 未到显示时机", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "BVB结算同步, 未到显示时机", default(ReadOnlySpan<(string, object)>));
 			instance.SetPhantomBattleBoardSettleNotify(val);
 			return;
 		}
@@ -2800,7 +2800,7 @@ public class PhantomArenaBattleController : UiControllerBase
 			((PhantomArenaBattleProxy)viewByName.OpenParam).ServerActionQueue.PushBattleResultAction(val);
 			return;
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "BVB结算同步", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "BVB结算同步", default(ReadOnlySpan<(string, object)>));
 		Instance.TriggerPhantomBattleResultShow(val);
 	}
 
@@ -2908,7 +2908,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleDiscardCardNotify val = (PhantomBattleDiscardCardNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场弃牌通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场弃牌通知", default(ReadOnlySpan<(string, object)>));
 			UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.PhantomArenaBattleView);
 			if (viewByName != null)
 			{
@@ -2924,7 +2924,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleFourCTaskInfoUpdateNotify val = (PhantomBattleFourCTaskInfoUpdateNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "任务更新", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "任务更新", default(ReadOnlySpan<(string, object)>));
 			PhantomArenaBattleModel.Instance.RefreshTaskData((IReadOnlyList<PhantomBattleGamerFourCTaskInfo>)val.PhantomBattleGamerFourCTaskInfo);
 		}
 	}
@@ -2938,7 +2938,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "任务卡牌发牌", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "任务卡牌发牌", default(ReadOnlySpan<(string, object)>));
 		UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.PhantomArenaBattleView);
 		if (viewByName != null)
 		{
@@ -2959,7 +2959,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleCardUpdateNotify val = (PhantomBattleCardUpdateNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌数据更新通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌数据更新通知", default(ReadOnlySpan<(string, object)>));
 			PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 			PhantomCardData cardDataByFightId = instance.OpponentData.GetCardDataByFightId(val.CardUId);
 			if (cardDataByFightId != null)
@@ -2980,7 +2980,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleCardPosChangeNotify val = (PhantomBattleCardPosChangeNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "卡牌位置交换", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "卡牌位置交换", default(ReadOnlySpan<(string, object)>));
 			PhantomArenaBattleModel instance = PhantomArenaBattleModel.Instance;
 			if (val.GamerIndex == 0)
 			{
@@ -3006,7 +3006,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleSelectReserveCardNotify val = (PhantomBattleSelectReserveCardNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场选择卡牌保留", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场选择卡牌保留", default(ReadOnlySpan<(string, object)>));
 			UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.PhantomArenaBattleView);
 			if (viewByName != null)
 			{
@@ -3017,7 +3017,7 @@ public class PhantomArenaBattleController : UiControllerBase
 
 	private void PhantomBattleBurnBuffNotify(IMessage? msg, CallbackStatus? _)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场开始燃血buff", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场开始燃血buff", default(ReadOnlySpan<(string, object)>));
 		ScrollingTipsController.Instance.ShowTipsByTextId("PhantomBattle_1107");
 	}
 
@@ -3028,7 +3028,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleCallCardNotify val = (PhantomBattleCallCardNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场召唤卡通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场召唤卡通知", default(ReadOnlySpan<(string, object)>));
 			UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.PhantomArenaBattleView);
 			if (viewByName != null)
 			{
@@ -3044,7 +3044,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleCardDurableEmptyNotify val = (PhantomBattleCardDurableEmptyNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场卡牌耐久空通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场卡牌耐久空通知", default(ReadOnlySpan<(string, object)>));
 			UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.PhantomArenaBattleView);
 			if (viewByName != null)
 			{
@@ -3060,7 +3060,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleReconstructCardNotify val = (PhantomBattleReconstructCardNotify)msg;
 		if (val != null)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场重构卡牌通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场重构卡牌通知", default(ReadOnlySpan<(string, object)>));
 			UiViewBase viewByName = UiManager.Instance.GetViewByName(EUiViewName.PhantomArenaBattleView);
 			if (viewByName != null)
 			{
@@ -3078,8 +3078,8 @@ public class PhantomArenaBattleController : UiControllerBase
 		PhantomBattleSkillEffectFailNotify val = (PhantomBattleSkillEffectFailNotify)msg;
 		if (val != null && (int)val.ErrorCode != 0)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场技能效果失败通知", default(ReadOnlySpan<(string, object)>));
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 29240);
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场技能效果失败通知", default(ReadOnlySpan<(string, object)>));
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 28983);
 		}
 	}
 
@@ -3206,8 +3206,8 @@ public class PhantomArenaBattleController : UiControllerBase
 	public static void RequestPhantomBattleStart()
 	{
 		PhantomBattleStartRequest val = PhantomBattleStartRequest.Create();
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场开始对局", default(ReadOnlySpan<(string, object)>));
-		Net.Instance.Call((ERequestMessageId)18864, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场开始对局", default(ReadOnlySpan<(string, object)>));
+		Net.Instance.Call((ERequestMessageId)20725, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3218,11 +3218,11 @@ public class PhantomArenaBattleController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26552);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23036);
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场开始对局返回成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场开始对局返回成功", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 		}), 0);
@@ -3372,8 +3372,8 @@ public class PhantomArenaBattleController : UiControllerBase
 	public static void RequestBvbLoadingFinish()
 	{
 		PhantomBattleBvBLoadingFinishRequest val = PhantomBattleBvBLoadingFinishRequest.Create();
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场Bvb战斗请求", default(ReadOnlySpan<(string, object)>));
-		Net.Instance.Call((ERequestMessageId)20661, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场Bvb战斗请求", default(ReadOnlySpan<(string, object)>));
+		Net.Instance.Call((ERequestMessageId)25580, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3384,11 +3384,11 @@ public class PhantomArenaBattleController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29345);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26863);
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "声骸竞技场Bvb战斗请求返回成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "声骸竞技场Bvb战斗请求返回成功", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 		}), 0);
@@ -3564,7 +3564,7 @@ public class PhantomArenaBattleController : UiControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "找不到实体,无法设置仇恨以及感知信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "找不到实体,无法设置仇恨以及感知信息", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -3613,12 +3613,12 @@ public class PhantomArenaBattleController : UiControllerBase
 		}
 		if (mapChallengeIdAndMarkIdData == null)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "打开声骇竞技场地图入口失败, 找不到默认challengeId", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "打开声骇竞技场地图入口失败, 找不到默认challengeId", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (mapChallengeIdAndMarkIdData.MarkId == 0)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "打开声骇竞技场地图入口失败, 对应Challenge没有配置markId", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "打开声骇竞技场地图入口失败, 对应Challenge没有配置markId", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PhantomArenaMapEntrancePanelParam phantomArenaMapEntrancePanelParam = new PhantomArenaMapEntrancePanelParam

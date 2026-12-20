@@ -13,43 +13,43 @@ public sealed class RogueWeeklySubLevelNotify : IMessage<RogueWeeklySubLevelNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int XFieldNumber = 11;
+	public const int XFieldNumber = 6;
 
 	private float x_;
 
-	public const int YFieldNumber = 3;
+	public const int YFieldNumber = 14;
 
 	private float y_;
 
-	public const int ZFieldNumber = 1;
+	public const int ZFieldNumber = 10;
 
 	private float z_;
 
-	public const int AFieldNumber = 10;
+	public const int AFieldNumber = 9;
 
 	private float a_;
 
-	public const int LoadSubLevelsFieldNumber = 12;
+	public const int LoadSubLevelsFieldNumber = 8;
 
-	private static readonly FieldCodec<string> _repeated_loadSubLevels_codec = FieldCodec.ForString(98u);
+	private static readonly FieldCodec<string> _repeated_loadSubLevels_codec = FieldCodec.ForString(66u);
 
 	private readonly RepeatedField<string> loadSubLevels_ = new RepeatedField<string>();
 
-	public const int UnLoadSubLevelsFieldNumber = 2;
+	public const int UnLoadSubLevelsFieldNumber = 12;
 
-	private static readonly FieldCodec<string> _repeated_unLoadSubLevels_codec = FieldCodec.ForString(18u);
+	private static readonly FieldCodec<string> _repeated_unLoadSubLevels_codec = FieldCodec.ForString(98u);
 
 	private readonly RepeatedField<string> unLoadSubLevels_ = new RepeatedField<string>();
 
-	public const int IsExtraFieldNumber = 9;
+	public const int IsExtraFieldNumber = 1;
 
 	private bool isExtra_;
 
-	public const int CurScoreFieldNumber = 8;
+	public const int CurScoreFieldNumber = 5;
 
 	private int curScore_;
 
-	public const int MaxScoreFieldNumber = 14;
+	public const int MaxScoreFieldNumber = 4;
 
 	private int maxScore_;
 
@@ -320,42 +320,42 @@ public sealed class RogueWeeklySubLevelNotify : IMessage<RogueWeeklySubLevelNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (IsExtra)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteBool(IsExtra);
+		}
+		if (MaxScore != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(MaxScore);
+		}
+		if (CurScore != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(CurScore);
+		}
+		if (X != 0f)
+		{
+			output.WriteRawTag((byte)53);
+			output.WriteFloat(X);
+		}
+		loadSubLevels_.WriteTo(ref output, _repeated_loadSubLevels_codec);
+		if (A != 0f)
+		{
+			output.WriteRawTag((byte)77);
+			output.WriteFloat(A);
+		}
 		if (Z != 0f)
 		{
-			output.WriteRawTag((byte)13);
+			output.WriteRawTag((byte)85);
 			output.WriteFloat(Z);
 		}
 		unLoadSubLevels_.WriteTo(ref output, _repeated_unLoadSubLevels_codec);
 		if (Y != 0f)
 		{
-			output.WriteRawTag((byte)29);
+			output.WriteRawTag((byte)117);
 			output.WriteFloat(Y);
-		}
-		if (CurScore != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(CurScore);
-		}
-		if (IsExtra)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteBool(IsExtra);
-		}
-		if (A != 0f)
-		{
-			output.WriteRawTag((byte)85);
-			output.WriteFloat(A);
-		}
-		if (X != 0f)
-		{
-			output.WriteRawTag((byte)93);
-			output.WriteFloat(X);
-		}
-		loadSubLevels_.WriteTo(ref output, _repeated_loadSubLevels_codec);
-		if (MaxScore != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(MaxScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -464,32 +464,32 @@ public sealed class RogueWeeklySubLevelNotify : IMessage<RogueWeeklySubLevelNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 13u:
-				Z = input.ReadFloat();
-				break;
-			case 18u:
-				unLoadSubLevels_.AddEntriesFrom(ref input, _repeated_unLoadSubLevels_codec);
-				break;
-			case 29u:
-				Y = input.ReadFloat();
-				break;
-			case 64u:
-				CurScore = input.ReadInt32();
-				break;
-			case 72u:
+			case 8u:
 				IsExtra = input.ReadBool();
 				break;
-			case 85u:
-				A = input.ReadFloat();
+			case 32u:
+				MaxScore = input.ReadInt32();
 				break;
-			case 93u:
+			case 40u:
+				CurScore = input.ReadInt32();
+				break;
+			case 53u:
 				X = input.ReadFloat();
 				break;
-			case 98u:
+			case 66u:
 				loadSubLevels_.AddEntriesFrom(ref input, _repeated_loadSubLevels_codec);
 				break;
-			case 112u:
-				MaxScore = input.ReadInt32();
+			case 77u:
+				A = input.ReadFloat();
+				break;
+			case 85u:
+				Z = input.ReadFloat();
+				break;
+			case 98u:
+				unLoadSubLevels_.AddEntriesFrom(ref input, _repeated_unLoadSubLevels_codec);
+				break;
+			case 117u:
+				Y = input.ReadFloat();
 				break;
 			}
 		}

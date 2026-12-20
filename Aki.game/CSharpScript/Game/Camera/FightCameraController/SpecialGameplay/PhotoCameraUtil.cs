@@ -68,7 +68,7 @@ public class PhotoCameraUtil
 		}
 		if (!Enum.TryParse<EPhotoCameraBodyType>(roleBody, out var result))
 		{
-			Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照体型:配表体型字符串在EPhotoCameraBodyType中没有同名枚举,请先在蓝图枚举中补充", new ReadOnlySpan<(string, object)>(("RoleBody", (object)roleBody)));
+			Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照体型:配表体型字符串在EPhotoCameraBodyType中没有同名枚举,请先在蓝图枚举中补充", new ReadOnlySpan<(string, object)>(("RoleBody", (object)roleBody)));
 			return EPhotoCameraBodyType.None;
 		}
 		return result;
@@ -85,7 +85,7 @@ public class PhotoCameraUtil
 			Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(roleId);
 			if (!roleConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)228, (ELogAuthor)72, "拍照体型:默认形态取不到角色配置", new ReadOnlySpan<(string, object)>(("RoleId", (object)roleId)));
+				Log.Instance.Error((ELogModule)231, (ELogAuthor)72, "拍照体型:默认形态取不到角色配置", new ReadOnlySpan<(string, object)>(("RoleId", (object)roleId)));
 				return EPhotoCameraBodyType.None;
 			}
 			RoleInfo value = roleConfig.Value;
@@ -98,7 +98,7 @@ public class PhotoCameraUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("RoleId", roleId);
 			buffer[1] = ("Morph", (int)morphType);
-			instance.Error((ELogModule)228, (ELogAuthor)72, "拍照体型:非默认形态在拍照体型表中没有配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)231, (ELogAuthor)72, "拍照体型:非默认形态在拍照体型表中没有配置", (ReadOnlySpan<(string, object)>)buffer);
 			return EPhotoCameraBodyType.None;
 		}
 		PhotoRoleBody value2 = config.Value;

@@ -319,7 +319,7 @@ public class DarkCoastDeliveryMainView(UiViewInfo viewInfo) : UiViewBase(viewInf
 					}
 					goto IL_00c4;
 				}
-				Log.Instance.Error((ELogModule)58, (ELogAuthor)59, "DarkCoastDeliveryMainView无效输入！", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)60, (ELogAuthor)59, "DarkCoastDeliveryMainView无效输入！", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_018c:
 				val.GetResult();

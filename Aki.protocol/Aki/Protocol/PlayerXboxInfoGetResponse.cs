@@ -11,7 +11,7 @@ public sealed class PlayerXboxInfoGetResponse : IMessage<PlayerXboxInfoGetRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 10;
+	public const int InfoFieldNumber = 3;
 
 	private PlayerDetails info_;
 
@@ -153,7 +153,7 @@ public sealed class PlayerXboxInfoGetResponse : IMessage<PlayerXboxInfoGetRespon
 	{
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (ErrorCode != ErrorCode.Success)
@@ -229,7 +229,7 @@ public sealed class PlayerXboxInfoGetResponse : IMessage<PlayerXboxInfoGetRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
+			case 26u:
 				if (info_ == null)
 				{
 					Info = new PlayerDetails();

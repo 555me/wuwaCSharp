@@ -19,7 +19,7 @@ public class DropCatchGameplayRoleMgr : DropCatchGameplayBaseMgr
 		Nullable gameplayConfig = Context.GetProxy().GetGameplayConfig();
 		if (!gameplayConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "GameplayConfig is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "GameplayConfig is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (Role == null)

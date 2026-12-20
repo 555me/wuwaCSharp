@@ -4,7 +4,7 @@ using UnrealEngine.Service;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.RootMotionMovementParams")]
-[UnrealStructLayout(64, 16, UnrealReflectionPropertyTypeCode.UnrealScriptStructProxy, PropertiesSize = 64)]
+[UnrealStructLayout(80, 16, UnrealReflectionPropertyTypeCode.UnrealScriptStructProxy, PropertiesSize = 80)]
 public class FRootMotionMovementParams : UnrealScriptStructProxy, IUnrealScriptStructProxy, IUnrealScriptStruct, IUnrealObject
 {
 	public const string __ObjectPath = "/Script/Engine.RootMotionMovementParams";
@@ -16,6 +16,8 @@ public class FRootMotionMovementParams : UnrealScriptStructProxy, IUnrealScriptS
 	internal static int __PropertyOffset_BlendWeight;
 
 	internal static int __PropertyOffset_AccumulatedTime;
+
+	internal static int __PropertyOffset_AccumulatedRotationVector;
 
 	internal static int __PropertyOffset_RootMotionTransform;
 
@@ -55,6 +57,18 @@ public class FRootMotionMovementParams : UnrealScriptStructProxy, IUnrealScriptS
 		}
 	}
 
+	public unsafe FVector AccumulatedRotationVector
+	{
+		get
+		{
+			return *(FVector*)(NativePtr + __PropertyOffset_AccumulatedRotationVector);
+		}
+		set
+		{
+			*(FVector*)(NativePtr + __PropertyOffset_AccumulatedRotationVector) = value;
+		}
+	}
+
 	public unsafe FTransform RootMotionTransform
 	{
 		get
@@ -67,7 +81,7 @@ public class FRootMotionMovementParams : UnrealScriptStructProxy, IUnrealScriptS
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/Engine.RootMotionMovementParams", ref _ScriptStructPtr);
 	}
@@ -91,12 +105,12 @@ public class FRootMotionMovementParams : UnrealScriptStructProxy, IUnrealScriptS
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FRootMotionMovementParams(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FRootMotionMovementParams(Pointer, MemoryOwner);
 	}

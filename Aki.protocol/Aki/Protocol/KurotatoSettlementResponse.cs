@@ -11,11 +11,11 @@ public sealed class KurotatoSettlementResponse : IMessage<KurotatoSettlementResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int KurotatoSettlementInfoFieldNumber = 12;
+	public const int KurotatoSettlementInfoFieldNumber = 11;
 
 	private KurotatoSettlementInfo kurotatoSettlementInfo_;
 
@@ -151,15 +151,15 @@ public sealed class KurotatoSettlementResponse : IMessage<KurotatoSettlementResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (kurotatoSettlementInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)KurotatoSettlementInfo);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class KurotatoSettlementResponse : IMessage<KurotatoSettlementResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 98u:
+			case 90u:
 				if (kurotatoSettlementInfo_ == null)
 				{
 					KurotatoSettlementInfo = new KurotatoSettlementInfo();
 				}
 				input.ReadMessage((IMessage)(object)KurotatoSettlementInfo);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -13,17 +13,17 @@ public sealed class PhantomMusicInfoResponse : IMessage<PhantomMusicInfoResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurMusicIdFieldNumber = 13;
+	public const int CurMusicIdFieldNumber = 11;
 
 	private int curMusicId_;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int AlbumTimeInfosFieldNumber = 7;
+	public const int AlbumTimeInfosFieldNumber = 14;
 
-	private static readonly FieldCodec<PhonographAlbumTimeInfo> _repeated_albumTimeInfos_codec = FieldCodec.ForMessage<PhonographAlbumTimeInfo>(58u, PhonographAlbumTimeInfo.Parser);
+	private static readonly FieldCodec<PhonographAlbumTimeInfo> _repeated_albumTimeInfos_codec = FieldCodec.ForMessage<PhonographAlbumTimeInfo>(114u, PhonographAlbumTimeInfo.Parser);
 
 	private readonly RepeatedField<PhonographAlbumTimeInfo> albumTimeInfos_ = new RepeatedField<PhonographAlbumTimeInfo>();
 
@@ -185,18 +185,18 @@ public sealed class PhantomMusicInfoResponse : IMessage<PhantomMusicInfoResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		collectMusicIds_.WriteTo(ref output, _repeated_collectMusicIds_codec);
-		albumTimeInfos_.WriteTo(ref output, _repeated_albumTimeInfos_codec);
 		if (CurMusicId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(CurMusicId);
 		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
+		}
+		albumTimeInfos_.WriteTo(ref output, _repeated_albumTimeInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -264,18 +264,18 @@ public sealed class PhantomMusicInfoResponse : IMessage<PhantomMusicInfoResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
 			case 16u:
 			case 18u:
 				collectMusicIds_.AddEntriesFrom(ref input, _repeated_collectMusicIds_codec);
 				break;
-			case 58u:
-				albumTimeInfos_.AddEntriesFrom(ref input, _repeated_albumTimeInfos_codec);
+			case 88u:
+				CurMusicId = input.ReadInt32();
 				break;
 			case 104u:
-				CurMusicId = input.ReadInt32();
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 114u:
+				albumTimeInfos_.AddEntriesFrom(ref input, _repeated_albumTimeInfos_codec);
 				break;
 			}
 		}

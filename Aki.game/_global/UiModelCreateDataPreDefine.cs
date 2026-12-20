@@ -28,7 +28,7 @@ public class UiModelCreateDataPreDefine : IStaticVariableResetter
 				typeof(UiRoleStateMachineComponent),
 				typeof(UiModelTagComponent)
 			});
-			dictionary[EUiModelUseWay.RoleInRoleView] = new UiModelCreateData(EUiModelType.Role, EUiModelActorType.TsUiSceneRoleActor, EUiModelUseWay.RoleInRoleView, new Type[19]
+			dictionary[EUiModelUseWay.RoleInRoleView] = new UiModelCreateData(EUiModelType.Role, EUiModelActorType.TsUiSceneRoleActor, EUiModelUseWay.RoleInRoleView, new Type[20]
 			{
 				typeof(UiModelDataComponent),
 				typeof(UiModelActorComponent),
@@ -41,6 +41,7 @@ public class UiModelCreateDataPreDefine : IStaticVariableResetter
 				typeof(UiRoleDataComponent),
 				typeof(UiRoleLoadComponent),
 				typeof(UiRoleStateMachineComponent),
+				typeof(UiRoleNatureAudioComponent),
 				typeof(UiRoleWeaponComponent),
 				typeof(UiRoleHuluComponent),
 				typeof(UiRoleEyeHighLightComponent),
@@ -398,6 +399,36 @@ public class UiModelCreateDataPreDefine : IStaticVariableResetter
 				typeof(UiModelRenderingMaterialComponent),
 				typeof(UiModelAnsControllerComponent),
 				typeof(UiDecorationLoadComponent)
+			});
+			dictionary[EUiModelUseWay.MechaInMechaView] = new UiModelCreateData(EUiModelType.Mecha, EUiModelActorType.TsSkeletalObserver, EUiModelUseWay.MechaInMechaView, new Type[18]
+			{
+				typeof(UiModelDataComponent),
+				typeof(UiModelActorComponent),
+				typeof(UiModelExtraBodyComponent),
+				typeof(UiModelLoadingIconComponent),
+				typeof(UiModelEffectComponent),
+				typeof(UiModelAnimationComponent),
+				typeof(UiModelAnsControllerComponent),
+				typeof(UiModelRenderingMaterialComponent),
+				typeof(UiModelRotateComponent),
+				typeof(UiModelInputDataComponent),
+				typeof(UiModelControlRotateComponent),
+				typeof(UiModelBuffComponent),
+				typeof(UiModelTagComponent),
+				typeof(UiMechaDataComponent),
+				typeof(UiMechaLoadComponent),
+				typeof(UiMechaPartComponent),
+				typeof(UiMechaAttachmentComponent),
+				typeof(UiMechaStateMachineComponent)
+			});
+			dictionary[EUiModelUseWay.MechaPartOnMecha] = new UiModelCreateData(EUiModelType.MechaPart, EUiModelActorType.TsSkeletalObserver, EUiModelUseWay.MechaPartOnMecha, new Type[6]
+			{
+				typeof(UiModelDataComponent),
+				typeof(UiModelActorComponent),
+				typeof(UiModelExtraBodyComponent),
+				typeof(UiModelEffectComponent),
+				typeof(UiModelAnsControllerComponent),
+				typeof(UiModelRenderingMaterialComponent)
 			});
 			uiModelCreateDataPreDefine = dictionary;
 		}

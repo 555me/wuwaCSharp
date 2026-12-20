@@ -11,7 +11,7 @@ public sealed class SetMatchTeamMatchFlagRequest : IMessage<SetMatchTeamMatchFla
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsMatchFieldNumber = 14;
+	public const int IsMatchFieldNumber = 8;
 
 	private bool isMatch_;
 
@@ -126,7 +126,7 @@ public sealed class SetMatchTeamMatchFlagRequest : IMessage<SetMatchTeamMatchFla
 	{
 		if (IsMatch)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteBool(IsMatch);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SetMatchTeamMatchFlagRequest : IMessage<SetMatchTeamMatchFla
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

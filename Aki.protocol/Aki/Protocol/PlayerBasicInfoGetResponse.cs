@@ -11,11 +11,11 @@ public sealed class PlayerBasicInfoGetResponse : IMessage<PlayerBasicInfoGetResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 11;
+	public const int InfoFieldNumber = 6;
 
 	private PlayerDetails info_;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
@@ -153,12 +153,12 @@ public sealed class PlayerBasicInfoGetResponse : IMessage<PlayerBasicInfoGetResp
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class PlayerBasicInfoGetResponse : IMessage<PlayerBasicInfoGetResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 50u:
 				if (info_ == null)
 				{
 					Info = new PlayerDetails();

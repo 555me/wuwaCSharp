@@ -5,7 +5,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.TextureCube")]
-[UnrealStructLayout(4208, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4208)]
+[UnrealStructLayout(4224, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4224)]
 public class UTextureCube : UTexture, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.TextureCube";

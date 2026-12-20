@@ -1,0 +1,8 @@
+internal enum _003CWheelTowerBurnRoleListPanel_003EF66565D9BCAE732B775D98BEFB73FEE834A48710F3CD05A17B68208A4B8AB5E4B__EWheelTowerBurnRoleMainPanelComponent
+{
+	TabLayout,
+	TabItem,
+	RoleSelect,
+	TeamSelect,
+	TemplateSelect
+}

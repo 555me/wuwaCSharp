@@ -27,7 +27,7 @@ public class SceneItemManipulableCastToTargetState(SceneItemManipulatableCompone
 		Entity? targetInternal = TargetInternal;
 		if (targetInternal == null || !((ObjectBase)targetInternal).Valid)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "被控物没有进入CastToTarget时,没有设置目标", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "被控物没有进入CastToTarget时,没有设置目标", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		base.OnEnter();

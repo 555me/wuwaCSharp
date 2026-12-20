@@ -11,5 +11,6 @@ public enum ESplineMovePattern
 	AirPassage,
 	MotorcycleTrack,
 	MechaAirPassage,
-	PetalGrabMove
+	PetalGrabMove,
+	DivingPassage
 }

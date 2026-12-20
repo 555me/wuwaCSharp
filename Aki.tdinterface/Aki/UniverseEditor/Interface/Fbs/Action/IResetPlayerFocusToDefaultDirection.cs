@@ -21,11 +21,6 @@ public struct IResetPlayerFocusToDefaultDirection : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IResetPlayerFocusToDefaultDirection GetRootAsIResetPlayerFocusToDefaultDirection(ByteBuffer _bb)
 	{
 		return GetRootAsIResetPlayerFocusToDefaultDirection(_bb, default);
@@ -47,53 +42,5 @@ public struct IResetPlayerFocusToDefaultDirection : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IResetPlayerFocusToDefaultDirection> CreateIResetPlayerFocusToDefaultDirection(FlatBufferBuilder builder, EResetPlayerFocusType Type = EResetPlayerFocusType.ResetToDefaultDirection)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIResetPlayerFocusToDefaultDirection(builder);
-	}
-
-	public static void StartIResetPlayerFocusToDefaultDirection(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EResetPlayerFocusType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IResetPlayerFocusToDefaultDirection> EndIResetPlayerFocusToDefaultDirection(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IResetPlayerFocusToDefaultDirection>(builder.EndTable());
-	}
-
-	public IResetPlayerFocusToDefaultDirectionT UnPack()
-	{
-		IResetPlayerFocusToDefaultDirectionT resetPlayerFocusToDefaultDirectionT = new IResetPlayerFocusToDefaultDirectionT();
-		UnPackTo(resetPlayerFocusToDefaultDirectionT);
-		return resetPlayerFocusToDefaultDirectionT;
-	}
-
-	public void UnPackTo(IResetPlayerFocusToDefaultDirectionT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IResetPlayerFocusToDefaultDirection> Pack(FlatBufferBuilder builder, IResetPlayerFocusToDefaultDirectionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIResetPlayerFocusToDefaultDirection(builder, _o.Type);
 	}
 }

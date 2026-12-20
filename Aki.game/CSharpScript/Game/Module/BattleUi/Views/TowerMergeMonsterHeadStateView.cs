@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Module.BattleUi.Views;
 
@@ -334,7 +333,7 @@ public class TowerMergeMonsterHeadStateView : BattleChildView
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		if (GlobalShaderCollection != null)
 		{
-			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), GlobalShaderCollection, RgbSplitProgress, param);
+			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), GlobalShaderCollection, RgbSplitProgress, param);
 		}
 	}
 

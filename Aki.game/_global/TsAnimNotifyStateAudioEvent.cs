@@ -6,7 +6,6 @@ using CSharpScript.Core.Common;
 using CSharpScript.Game.Module.Audio;
 using CSharpScript.Game.Utils;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -230,7 +229,7 @@ public class TsAnimNotifyStateAudioEvent : TsAnimNotifyStateBase, IUnrealUObject
 			return false;
 		}
 		string text = ((FSoftObjectPtr)AudioEvent).ToAssetPathName();
-		UObject outer = UObjectExtensions.GetOuter((UObject)(object)meshComponent);
+		UObject outer = UObjectGlobals.GetOuter((UObject)(object)meshComponent);
 		if (Info.Instance.IsGameRunning())
 		{
 			if (outer is TsBaseCharacter)

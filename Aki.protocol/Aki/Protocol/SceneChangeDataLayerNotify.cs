@@ -13,35 +13,35 @@ public sealed class SceneChangeDataLayerNotify : IMessage<SceneChangeDataLayerNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LoadDataLayersFieldNumber = 15;
+	public const int LoadDataLayersFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_loadDataLayers_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_loadDataLayers_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> loadDataLayers_ = new RepeatedField<int>();
 
-	public const int UnloadDataLayersFieldNumber = 5;
+	public const int UnloadDataLayersFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_unloadDataLayers_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_unloadDataLayers_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> unloadDataLayers_ = new RepeatedField<int>();
 
-	public const int SequencePathFieldNumber = 1;
+	public const int SequencePathFieldNumber = 2;
 
 	private string sequencePath_ = "";
 
-	public const int MaterialDataForLoadedLayersFieldNumber = 7;
+	public const int MaterialDataForLoadedLayersFieldNumber = 13;
 
 	private string materialDataForLoadedLayers_ = "";
 
-	public const int MaterialDataForUnloadLayersFieldNumber = 2;
+	public const int MaterialDataForUnloadLayersFieldNumber = 3;
 
 	private string materialDataForUnloadLayers_ = "";
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 5;
 
 	private int entityId_;
 
-	public const int SeqMarkBeforeModifyMatFieldNumber = 10;
+	public const int SeqMarkBeforeModifyMatFieldNumber = 6;
 
 	private string seqMarkBeforeModifyMat_ = "";
 
@@ -268,31 +268,31 @@ public sealed class SceneChangeDataLayerNotify : IMessage<SceneChangeDataLayerNo
 	{
 		if (SequencePath.Length != 0)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)18);
 			output.WriteString(SequencePath);
 		}
 		if (MaterialDataForUnloadLayers.Length != 0)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)26);
 			output.WriteString(MaterialDataForUnloadLayers);
-		}
-		unloadDataLayers_.WriteTo(ref output, _repeated_unloadDataLayers_codec);
-		if (MaterialDataForLoadedLayers.Length != 0)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteString(MaterialDataForLoadedLayers);
 		}
 		if (EntityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(EntityId);
 		}
 		if (SeqMarkBeforeModifyMat.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteString(SeqMarkBeforeModifyMat);
 		}
+		unloadDataLayers_.WriteTo(ref output, _repeated_unloadDataLayers_codec);
 		loadDataLayers_.WriteTo(ref output, _repeated_loadDataLayers_codec);
+		if (MaterialDataForLoadedLayers.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(MaterialDataForLoadedLayers);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -384,28 +384,28 @@ public sealed class SceneChangeDataLayerNotify : IMessage<SceneChangeDataLayerNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 18u:
 				SequencePath = input.ReadString();
 				break;
-			case 18u:
+			case 26u:
 				MaterialDataForUnloadLayers = input.ReadString();
 				break;
 			case 40u:
-			case 42u:
-				unloadDataLayers_.AddEntriesFrom(ref input, _repeated_unloadDataLayers_codec);
-				break;
-			case 58u:
-				MaterialDataForLoadedLayers = input.ReadString();
-				break;
-			case 64u:
 				EntityId = input.ReadInt32();
 				break;
-			case 82u:
+			case 50u:
 				SeqMarkBeforeModifyMat = input.ReadString();
 				break;
-			case 120u:
-			case 122u:
+			case 88u:
+			case 90u:
+				unloadDataLayers_.AddEntriesFrom(ref input, _repeated_unloadDataLayers_codec);
+				break;
+			case 96u:
+			case 98u:
 				loadDataLayers_.AddEntriesFrom(ref input, _repeated_loadDataLayers_codec);
+				break;
+			case 106u:
+				MaterialDataForLoadedLayers = input.ReadString();
 				break;
 			}
 		}

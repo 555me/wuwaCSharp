@@ -11,11 +11,11 @@ public sealed class NewTowerUpdateRecordResponse : IMessage<NewTowerUpdateRecord
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int RecordFieldNumber = 15;
+	public const int RecordFieldNumber = 1;
 
 	private NewTowerClimbingLevelRecord record_;
 
@@ -151,15 +151,15 @@ public sealed class NewTowerUpdateRecordResponse : IMessage<NewTowerUpdateRecord
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (record_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)Record);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class NewTowerUpdateRecordResponse : IMessage<NewTowerUpdateRecord
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 122u:
+			case 10u:
 				if (record_ == null)
 				{
 					Record = new NewTowerClimbingLevelRecord();
 				}
 				input.ReadMessage((IMessage)(object)Record);
+				break;
+			case 72u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

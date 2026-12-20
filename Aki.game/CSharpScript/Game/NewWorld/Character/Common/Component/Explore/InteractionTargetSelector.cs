@@ -241,7 +241,7 @@ public class InteractionTargetSelector : IClear
 	{
 		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0010: Invalid comparison between Unknown and I4
-		if ((int)point.EntityType.GetValueOrDefault() != 64)
+		if ((int)point.EntityType.GetValueOrDefault() != 65)
 		{
 			return true;
 		}
@@ -398,7 +398,7 @@ public class InteractionTargetSelector : IClear
 					}
 				}
 			}
-			Log.Instance.Info((ELogModule)308, (ELogAuthor)73, "InteractionTargetSelector.CheckBlockMidwayByLocation", new ReadOnlySpan<(string, object)>(("Actors", (object)list)));
+			Log.Instance.Info((ELogModule)311, (ELogAuthor)73, "InteractionTargetSelector.CheckBlockMidwayByLocation", new ReadOnlySpan<(string, object)>(("Actors", (object)list)));
 		}
 		if (flag2)
 		{

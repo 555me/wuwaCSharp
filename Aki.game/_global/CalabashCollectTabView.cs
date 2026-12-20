@@ -460,7 +460,7 @@ public class CalabashCollectTabView : UiTabViewBase
 		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
 		if (IsInternal)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)44, "重复进入声骸图鉴的内部界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)44, "重复进入声骸图鉴的内部界面", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IsInternal = true;
@@ -520,7 +520,7 @@ public class CalabashCollectTabView : UiTabViewBase
 		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsInternal)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)44, "重复退出声骸图鉴的内部界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)44, "重复退出声骸图鉴的内部界面", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		IsInternal = false;
@@ -564,7 +564,7 @@ public class CalabashCollectTabView : UiTabViewBase
 		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
 		if (BpHandle != -1 || UiSceneManager.Instance.GetHandBookVision() != null)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)44, "声骸模型重复加载", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)44, "声骸模型重复加载", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LoadingItem.SetLoadingActive(value: true);
@@ -629,12 +629,12 @@ public class CalabashCollectTabView : UiTabViewBase
 		BP_KposeBase_C handBookVision = UiSceneManager.Instance.GetHandBookVision();
 		if (handBookVision == null)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)44, "声骸模型为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)44, "声骸模型为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (handBookVision.CameraArmLength <= 0)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)44, "相机臂长配置为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)44, "相机臂长配置为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Nullable calabashDevelopRewardByMonsterId = CalabashConfig.Instance.GetCalabashDevelopRewardByMonsterId(monsterId);

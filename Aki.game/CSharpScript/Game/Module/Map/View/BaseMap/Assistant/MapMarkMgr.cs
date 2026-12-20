@@ -38,15 +38,15 @@ public class MapMarkMgr
 
 		private void MoveNext()
 		{
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			MapMarkMgr mapMarkMgr = _003C_003E4__this;
 			try
@@ -57,11 +57,11 @@ public class MapMarkMgr
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_008e;
+					goto IL_0094;
 				}
 				List<MarkPanelBase> list = new List<MarkPanelBase>();
 				mapMarkMgr.MapMarkContainer.CollectViews(list);
-				MarkItemViewPoolFactory.CollectViews(list);
+				MarkItemViewPoolFactory.CollectViews(mapMarkMgr.MapType, list);
 				mapMarkMgr.Dispose();
 				if (list.Count != 0)
 				{
@@ -74,10 +74,10 @@ public class MapMarkMgr
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CDisposeAsync_003Ed__10>(ref val, ref this);
 						return;
 					}
-					goto IL_008e;
+					goto IL_0094;
 				}
 				goto end_IL_000e;
-				IL_008e:
+				IL_0094:
 				val.GetResult();
 				end_IL_000e:;
 			}
@@ -225,8 +225,7 @@ public class MapMarkMgr
 	public void Dispose()
 	{
 		RemoveEventListener();
-		MarkItemViewPoolFactory.Dispose();
-		MarkSpritePool.Dispose();
+		MarkItemViewPoolFactory.Dispose(MapType);
 		ClearMarkItems();
 	}
 
@@ -457,7 +456,7 @@ public class MapMarkMgr
 	public void Tick()
 	{
 		MapMarkContainer.Tick();
-		MarkItemViewPoolFactory.Tick();
+		MarkItemViewPoolFactory.Tick(MapType);
 		MarkSpritePool.Tick();
 	}
 

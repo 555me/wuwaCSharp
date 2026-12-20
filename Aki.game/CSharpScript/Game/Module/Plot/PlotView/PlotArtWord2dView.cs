@@ -84,7 +84,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				AActor textActor = panel.GetTextActor();
 				if (textActor == null)
 				{
-					Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]复制体内找不到UIText节点", new ReadOnlySpan<(string, object)>(("tag", (object)tag)));
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]复制体内找不到UIText节点", new ReadOnlySpan<(string, object)>(("tag", (object)tag)));
 				}
 				else
 				{
@@ -199,7 +199,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 							string current = enumerator.Current;
 							if (hashSet3.Contains(current))
 							{
-								Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]同一绑定同时配置VT和HR标签", new ReadOnlySpan<(string, object)>(("bindingGuid", (object)current)));
+								Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]同一绑定同时配置VT和HR标签", new ReadOnlySpan<(string, object)>(("bindingGuid", (object)current)));
 							}
 						}
 					}
@@ -244,7 +244,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 							string item3 = $"{guid.A}_{guid.B}_{guid.C}_{guid.D}";
 							if (!hashSet.Contains(item3))
 							{
-								Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]BindingTag指向失效绑定, 已跳过", new ReadOnlySpan<(string, object)>(("tag", (object)text)));
+								Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]BindingTag指向失效绑定, 已跳过", new ReadOnlySpan<(string, object)>(("tag", (object)text)));
 							}
 							else if (!hashSet5.Contains(item3) || hashSet4.Contains(item3))
 							{
@@ -268,7 +268,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						}
 						goto IL_0410;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]Sequence上没有任何有效BindingTag", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]Sequence上没有任何有效BindingTag", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_0410:
@@ -473,7 +473,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_00ce;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]打开参数未指定SequenceName", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]打开参数未指定SequenceName", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00ce:
 				ULevelSequence result = val.GetResult();
@@ -493,7 +493,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_018b;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]Sequence资产加载失败", new ReadOnlySpan<(string, object)>(("sequenceName", (object)_003Cparam_003E5__2.SequenceName)));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]Sequence资产加载失败", new ReadOnlySpan<(string, object)>(("sequenceName", (object)_003Cparam_003E5__2.SequenceName)));
 				goto end_IL_000e;
 				IL_018b:
 				val2.GetResult();
@@ -585,7 +585,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		USequencePlayContext val = ((rootActor != null) ? rootActor.GetSequencePlayContextOfKey(SequenceName) : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]界面上找不到指定Sequence", new ReadOnlySpan<(string, object)>(("sequenceName", (object)SequenceName)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]界面上找不到指定Sequence", new ReadOnlySpan<(string, object)>(("sequenceName", (object)SequenceName)));
 			return;
 		}
 		val.bIsAsync = false;
@@ -594,7 +594,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		SequenceActor = ((rootActor2 != null) ? rootActor2.GetSequencePlayerByKey(SequenceName) : null);
 		if (SequenceActor == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]Sequence播放器分配失败", new ReadOnlySpan<(string, object)>(("sequenceName", (object)SequenceName)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]Sequence播放器分配失败", new ReadOnlySpan<(string, object)>(("sequenceName", (object)SequenceName)));
 			return;
 		}
 		foreach (var pendingBinding in PendingBindings)
@@ -706,7 +706,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		if (CurSegmentIndex + 1 >= Segments.Count)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]已在最后一个循环段, 忽略切换标记信号", new ReadOnlySpan<(string, object)>(("curIndex", (object)CurSegmentIndex)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]已在最后一个循环段, 忽略切换标记信号", new ReadOnlySpan<(string, object)>(("curIndex", (object)CurSegmentIndex)));
 			return;
 		}
 		CurSegmentIndex++;
@@ -725,7 +725,7 @@ public class PlotArtWord2dView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		list.Sort(((string Label, int Frame) left, (string Label, int Frame) right) => left.Frame.CompareTo(right.Frame));
 		if (list.Count % 2 != 0)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)75, "[PlotArtWord2dView]Sequence标记数不是偶数, 末尾标记被忽略", new ReadOnlySpan<(string, object)>(("count", (object)list.Count)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)75, "[PlotArtWord2dView]Sequence标记数不是偶数, 末尾标记被忽略", new ReadOnlySpan<(string, object)>(("count", (object)list.Count)));
 		}
 		Segments = new List<(string, string)>();
 		for (int num = 0; num + 1 < list.Count; num += 2)

@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using Aki.Config;
+using Aki.Game.LevelGamePlay.SceneInteractExplore;
 using Aki.Protocol;
 using Aki.Protocol.Summon;
 using Aki.TDConfigMgr.Action;
@@ -22,6 +23,7 @@ using CSharpScript.Game.Camera;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelFlow;
 using CSharpScript.Game.LevelFlow.Action;
+using CSharpScript.Game.LevelGamePlay.SceneInteractMonsterSummon;
 using CSharpScript.Game.LevelGamePlay.SplineMoveTask;
 using CSharpScript.Game.LevelGamePlay.TempActorManager;
 using CSharpScript.Game.Module.Activity.ActivityContent.Fishing;
@@ -29,6 +31,7 @@ using CSharpScript.Game.Module.Area;
 using CSharpScript.Game.Module.Battle;
 using CSharpScript.Game.Module.QuickHack;
 using CSharpScript.Game.NewWorld.Character.Common.Component;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Abilities.RemoveWait;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Explore;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Move;
 using CSharpScript.Game.NewWorld.Character.Custom.Components;
@@ -36,7 +39,8 @@ using CSharpScript.Game.NewWorld.Common.Component;
 using CSharpScript.Game.NewWorld.Pawn.Component;
 using CSharpScript.Game.NewWorld.SceneItem.Common.Component;
 using CSharpScript.Game.NewWorld.SceneItem.Controller;
-using CSharpScript.Game.Utils;
+using CSharpScript.Game.Utils.CombatDebug;
+using CSharpScript.Game.World.RemoveWait;
 using Cysharp.Threading.Tasks;
 using UnrealEngine;
 using UnrealEngine.Interface;
@@ -184,6 +188,44 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 		[FieldOffset(16)]
 		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __SetRadiusAndHalfHeight_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public float radius;
+
+		[FieldOffset(8)]
+		public float halfHeight;
+
+		[FieldOffset(12)]
+		public bool updateOverlaps;
+
+		[FieldOffset(13)]
+		public bool fixLocation;
+
+		[FieldOffset(16)]
+		public nint __WorldContext;
+
+		[FieldOffset(24)]
+		public int __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	protected ref struct __ResetCapsuleRadiusAndHeight_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public bool fixLocationOnSet;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 32)]
@@ -683,24 +725,43 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		public nint __WorldContext;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
 	protected ref struct __SetDebugEntityId_FunctionParams
 	{
 		[FieldOffset(0)]
 		public int entityId;
 
 		[FieldOffset(8)]
+		public FString channel;
+
+		[FieldOffset(24)]
 		public nint __WorldContext;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
 	protected ref struct __GetDebugEntityId_FunctionParams
 	{
 		[FieldOffset(0)]
+		public FString channel;
+
+		[FieldOffset(16)]
 		public nint __WorldContext;
 
-		[FieldOffset(8)]
+		[FieldOffset(24)]
 		public int __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __IsDebugEntityIdPinned_FunctionParams
+	{
+		[FieldOffset(0)]
+		public FString channel;
+
+		[FieldOffset(16)]
+		public nint __WorldContext;
+
+		[FieldOffset(24)]
+		public bool __Result;
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 40)]
@@ -1011,7 +1072,7 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		public nint __WorldContext;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 2288)]
+	[StructLayout(LayoutKind.Explicit, Size = 2296)]
 	protected ref struct __OnHit_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -1020,7 +1081,7 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		[FieldOffset(8)]
 		public byte hitData;
 
-		[FieldOffset(2280)]
+		[FieldOffset(2288)]
 		public nint __WorldContext;
 	}
 
@@ -1778,7 +1839,7 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		public bool __Result;
 	}
 
-	[StructLayout(LayoutKind.Explicit, Size = 520)]
+	[StructLayout(LayoutKind.Explicit, Size = 536)]
 	protected ref struct __GetSkillInfo_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -3414,6 +3475,16 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	}
 
 	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	protected ref struct __TriggerMonsterSummonInteract_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 16)]
 	protected ref struct __QuantumDiffusionInteract_FunctionParams
 	{
 		[FieldOffset(0)]
@@ -3949,6 +4020,19 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	protected ref struct __SetPerchWalkOffLedgeRecord_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public bool walkOff;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 48)]
 	protected ref struct __StartFlyingFeather_FunctionParams
 	{
@@ -4259,6 +4343,41 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 928)]
+	protected ref struct __BeginCodeAbility_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public FString abilityName;
+
+		[FieldOffset(24)]
+		public byte payload;
+
+		[FieldOffset(904)]
+		public int sourceSkillId;
+
+		[FieldOffset(912)]
+		public nint __WorldContext;
+
+		[FieldOffset(920)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __EndCodeAbility_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public FString abilityName;
+
+		[FieldOffset(24)]
+		public nint __WorldContext;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 1816)]
 	protected ref struct __CallSpecialSkillCodeFunction_FunctionParams
 	{
@@ -4396,6 +4515,80 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 		[FieldOffset(16)]
 		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 40)]
+	protected ref struct __RegisterMontageRemoveWaitTask_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public FString montagePath;
+
+		[FieldOffset(24)]
+		public nint __WorldContext;
+
+		[FieldOffset(32)]
+		public int __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __UnRegisterMontageRemoveWaitTask_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public int taskToken;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 32)]
+	protected ref struct __ChangeEntityPerformanceState_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public FGameplayTag tag;
+
+		[FieldOffset(16)]
+		public nint __WorldContext;
+
+		[FieldOffset(24)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 64)]
+	protected ref struct __EnableQuadrupedControl_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(4)]
+		public byte config;
+
+		[FieldOffset(48)]
+		public nint __WorldContext;
+
+		[FieldOffset(56)]
+		public bool __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 16)]
+	protected ref struct __DisableQuadrupedControl_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int entityId;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
 	}
 
 	private static TimerHandle? FlyingFeatherHandle;
@@ -4536,6 +4729,18 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	protected static bool IsLogicAutonomousProxy(int entityId)
 	{
 		return EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId)?.IsAutonomousProxy ?? false;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static int SetRadiusAndHalfHeight(int entityId, float radius, float halfHeight, bool updateOverlaps = true, bool fixLocation = false)
+	{
+		return EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId)?.SetRadiusAndHalfHeight(radius, halfHeight, updateOverlaps, fixLocation) ?? 0;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static void ResetCapsuleRadiusAndHeight(int entityId, bool fixLocationOnSet = false)
+	{
+		EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId)?.ResetCapsuleRadiusAndHeight(fixLocationOnSet);
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -5115,15 +5320,29 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
-	protected static void SetDebugEntityId(int entityId)
+	protected static void SetDebugEntityId(int entityId, string channel = "")
 	{
-		CombatDebugController.Instance.DebugEntityId = ((CombatDebugController.Instance.DebugEntityId != entityId) ? entityId : 0);
+		string text = channel.Trim();
+		if (string.IsNullOrEmpty(text))
+		{
+			DebugEntitySelection.Instance.TogglePrimary(entityId);
+		}
+		else
+		{
+			DebugEntitySelection.Instance.Pin(text, entityId);
+		}
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
-	protected static int GetDebugEntityId()
+	protected static int GetDebugEntityId(string channel = "")
 	{
-		return CombatDebugController.Instance?.DebugEntityId ?? 0;
+		return DebugEntitySelection.Instance.Get(channel);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static bool IsDebugEntityIdPinned(string channel)
+	{
+		return DebugEntitySelection.Instance.IsPinned(channel);
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -7436,13 +7655,26 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static bool StartCustomInteract(int entityId)
 	{
+		if (CustomExploreInteractController.Instance.Start(entityId))
+		{
+			return true;
+		}
 		return EntitySystem.Instance.GetComponent<CharacterManipulateInteractComponent>(entityId)?.StartCustomInteract() ?? false;
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	protected static void EndCustomInteract(int entityId)
 	{
-		EntitySystem.Instance.GetComponent<CharacterManipulateInteractComponent>(entityId)?.EndCustomInteract();
+		if (!CustomExploreInteractController.Instance.End(entityId))
+		{
+			EntitySystem.Instance.GetComponent<CharacterManipulateInteractComponent>(entityId)?.EndCustomInteract();
+		}
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	protected static void TriggerMonsterSummonInteract(int entityId)
+	{
+		MonsterSummonInteractController.Instance.TryRequestMonsterSummonInteractAction();
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
@@ -7672,7 +7904,7 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "实体不含AiComp", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "实体不含AiComp", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
 		}
 	}
 
@@ -7720,7 +7952,7 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		}
 		catch
 		{
-			Log.Instance.Error((ELogModule)95, (ELogAuthor)43, "添加监听输入的PbDataId转number异常", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+			Log.Instance.Error((ELogModule)97, (ELogAuthor)43, "添加监听输入的PbDataId转number异常", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 			return null;
 		}
 		if (num == 0)
@@ -7985,6 +8217,16 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void SetPerchWalkOffLedgeRecord(int entityId, bool walkOff)
+	{
+		BaseMoveComponent component = EntitySystem.Instance.GetComponent<BaseMoveComponent>(entityId);
+		if (component != null && ((EntityComponent)component).Valid)
+		{
+			component.SetPerchWalkOffLedgeRecord(walkOff);
+		}
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static void StartFlyingFeather(TsBaseCharacter owner, FVectorDouble initLocation, BP_FlyingFeatherConfig_C config)
 	{
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
@@ -8002,7 +8244,7 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("HandleId", FlyingFeatherHandle?.Id);
-			instance.Warn((ELogModule)84, (ELogAuthor)43, "[FlyingFeather] 存在异常的飞雷神羽毛定时器，移除定时器", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)86, (ELogAuthor)43, "[FlyingFeather] 存在异常的飞雷神羽毛定时器，移除定时器", new ReadOnlySpan<(string, object)>(in reference));
 			TimerSystem.Instance.Remove(FlyingFeatherHandle);
 			FlyingFeatherHandle = null;
 		}
@@ -8349,7 +8591,7 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		GrapplingHookPointComponent component = EntitySystem.Instance.GetComponent<GrapplingHookPointComponent>(targetEntityId);
 		if (component == null || !((EntityComponent)component).Valid)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary]开启铁驭玩法相机失败", new ReadOnlySpan<(string, object)>(("TargetEntityId", (object)targetEntityId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)80, "[TsExploreComponentBlueprintFunctionLibrary]开启铁驭玩法相机失败", new ReadOnlySpan<(string, object)>(("TargetEntityId", (object)targetEntityId)));
 			return;
 		}
 		IHookInteractType val = component?.GetHookInteractConfig();
@@ -8499,6 +8741,28 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool BeginCodeAbility(int entityId, string abilityName, FKuroCodeFunctionPayload payload, int sourceSkillId = -1)
+	{
+		CharacterSpecialSkillComponent component = EntitySystem.Instance.GetComponent<CharacterSpecialSkillComponent>(entityId);
+		if (component == null || !((EntityComponent)component).Valid)
+		{
+			Log.Instance.Warn((ELogModule)35, (ELogAuthor)18, "[CodeAbility]实体不存在CharacterSpecialSkillComponent", new ReadOnlySpan<(string, object)>(("entityId", (object)entityId)));
+			return false;
+		}
+		return component.BeginCodeAbility(abilityName, payload, sourceSkillId);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void EndCodeAbility(int entityId, string abilityName)
+	{
+		CharacterSpecialSkillComponent component = EntitySystem.Instance.GetComponent<CharacterSpecialSkillComponent>(entityId);
+		if (component != null && ((EntityComponent)component).Valid)
+		{
+			component.EndCodeAbility(abilityName, "BlueprintEndCodeAbility");
+		}
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static FKuroCodeFunctionResult CallSpecialSkillCodeFunction(int entityId, string functionName, FKuroCodeFunctionPayload payload)
 	{
 		CharacterSpecialSkillComponent component = EntitySystem.Instance.GetComponent<CharacterSpecialSkillComponent>(entityId);
@@ -8592,6 +8856,45 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		return TempActorController.Instance?.Destroy(playerId) ?? false;
 	}
 
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static int RegisterMontageRemoveWaitTask(int entityId, string montagePath)
+	{
+		return EntityRemoveWaitManager.RegisterTask(entityId, new CharacterMontageRemoveWaitTask(montagePath)) ?? (-1);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool UnRegisterMontageRemoveWaitTask(int entityId, int taskToken)
+	{
+		if (taskToken == -1)
+		{
+			return false;
+		}
+		return EntityRemoveWaitManager.UnregisterTask(entityId, taskToken);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool ChangeEntityPerformanceState(int entityId, FGameplayTag tag)
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		SceneItemStateComponent component = EntitySystem.Instance.GetComponent<SceneItemStateComponent>(entityId);
+		if (component == null)
+		{
+			return false;
+		}
+		int num = GameplayTagExtensions.TagId(tag);
+		if (!component.CheckPerformanceTagAllowUse(num))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("EntityId", entityId);
+			buffer[1] = ("TagId", num);
+			instance.Error((ELogModule)33, (ELogAuthor)10, "不允许实体切换到该表现状态,没有配置信息", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		component.ChangePerformanceState(num);
+		return true;
+	}
+
 	public static void CreateStaticDefaultValue()
 	{
 	}
@@ -8599,6 +8902,23 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	public static void ResetStaticDefaultValue()
 	{
 		FlyingFeatherHandle = null;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static bool EnableQuadrupedControl(int entityId, FQuadrupedControlConfig config)
+	{
+		CharacterInputComponent component = EntitySystem.Instance.GetComponent<CharacterInputComponent>(entityId);
+		if (component != null && ((EntityComponent)component).Valid)
+		{
+			return component.EnableQuadrupedControl(config);
+		}
+		return false;
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static void DisableQuadrupedControl(int entityId)
+	{
+		EntitySystem.Instance.GetComponent<CharacterInputComponent>(entityId)?.DisableQuadrupedControl();
 	}
 
 	public static UClassStackOnlyPtr StaticClass()
@@ -8688,6 +9008,16 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	protected unsafe static void __CPPCALL_IsLogicAutonomousProxy_Implementation(__IsLogicAutonomousProxy_FunctionParams* __Params)
 	{
 		__Params->__Result = IsLogicAutonomousProxy(__Params->entityId);
+	}
+
+	protected unsafe static void __CPPCALL_SetRadiusAndHalfHeight_Implementation(__SetRadiusAndHalfHeight_FunctionParams* __Params)
+	{
+		__Params->__Result = SetRadiusAndHalfHeight(__Params->entityId, __Params->radius, __Params->halfHeight, __Params->updateOverlaps, __Params->fixLocation);
+	}
+
+	protected unsafe static void __CPPCALL_ResetCapsuleRadiusAndHeight_Implementation(__ResetCapsuleRadiusAndHeight_FunctionParams* __Params)
+	{
+		ResetCapsuleRadiusAndHeight(__Params->entityId, __Params->fixLocationOnSet);
 	}
 
 	protected unsafe static void __CPPCALL_RemoveActiveGameplayEffect_Implementation(__RemoveActiveGameplayEffect_FunctionParams* __Params)
@@ -8878,12 +9208,20 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 	protected unsafe static void __CPPCALL_SetDebugEntityId_Implementation(__SetDebugEntityId_FunctionParams* __Params)
 	{
-		SetDebugEntityId(__Params->entityId);
+		string channel = FString.ToString((void*)(&__Params->channel));
+		SetDebugEntityId(__Params->entityId, channel);
 	}
 
 	protected unsafe static void __CPPCALL_GetDebugEntityId_Implementation(__GetDebugEntityId_FunctionParams* __Params)
 	{
-		__Params->__Result = GetDebugEntityId();
+		string channel = FString.ToString((void*)(&__Params->channel));
+		__Params->__Result = GetDebugEntityId(channel);
+	}
+
+	protected unsafe static void __CPPCALL_IsDebugEntityIdPinned_Implementation(__IsDebugEntityIdPinned_FunctionParams* __Params)
+	{
+		string channel = FString.ToString((void*)(&__Params->channel));
+		__Params->__Result = IsDebugEntityIdPinned(channel);
 	}
 
 	protected unsafe static void __CPPCALL_RefreshBuffListView_Implementation(__RefreshBuffListView_FunctionParams* __Params)
@@ -9271,12 +9609,10 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 	protected unsafe static void __CPPCALL_GetDtSkillInfoMapForDebug_Implementation(__GetDtSkillInfoMapForDebug_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TMap<ECharacterLoadType, UDataTable>? dtSkillInfoMapForDebug = GetDtSkillInfoMapForDebug(__Params->entityId);
 		if (dtSkillInfoMapForDebug != null)
 		{
-			((UnrealProxyObject)dtSkillInfoMapForDebug).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)dtSkillInfoMapForDebug).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -9528,12 +9864,10 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 	protected unsafe static void __CPPCALL_GetVisionIdList_Implementation(__GetVisionIdList_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<int> visionIdList = GetVisionIdList(__Params->entityId);
 		if (visionIdList != null)
 		{
-			((UnrealProxyObject)visionIdList).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)visionIdList).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -9554,12 +9888,10 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 	protected unsafe static void __CPPCALL_GetVisionLevelList_Implementation(__GetVisionLevelList_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<int> visionLevelList = GetVisionLevelList(__Params->entityId);
 		if (visionLevelList != null)
 		{
-			((UnrealProxyObject)visionLevelList).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)visionLevelList).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -9660,12 +9992,10 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 	protected unsafe static void __CPPCALL_FixHookTargetPathways_Implementation(__FixHookTargetPathways_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FVectorDouble>? val = FixHookTargetPathways(__Params->entityId);
 		if (val != null)
 		{
-			((UnrealProxyObject)val).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)val).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -9830,14 +10160,12 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Expected Obj, but got Unknown
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FVector> outPathPosition = new TArray<FVector>((nint)(&__Params->outPathPosition), true, true);
 		FHitResult outHit = new FHitResult((nint)(&__Params->outHit), true, true);
 		SetPredictProjectileInfo(__Params->entityId, __Params->returnValue, ref outPathPosition, __Params->outLastTraceDestination, outHit);
 		if (outPathPosition != null)
 		{
-			((UnrealProxyObject)outPathPosition).CopyTo((nint)(&__Params->outPathPosition), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)outPathPosition).CopyTo((nint)(&__Params->outPathPosition));
 		}
 	}
 
@@ -10012,6 +10340,11 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		EndCustomInteract(__Params->entityId);
 	}
 
+	protected unsafe static void __CPPCALL_TriggerMonsterSummonInteract_Implementation(__TriggerMonsterSummonInteract_FunctionParams* __Params)
+	{
+		TriggerMonsterSummonInteract(__Params->entityId);
+	}
+
 	protected unsafe static void __CPPCALL_QuantumDiffusionInteract_Implementation(__QuantumDiffusionInteract_FunctionParams* __Params)
 	{
 		QuantumDiffusionInteract(__Params->entityId);
@@ -10019,12 +10352,10 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 	protected unsafe static void __CPPCALL_GetShootSwordManipulateInteractActors_Implementation(__GetShootSwordManipulateInteractActors_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<AActor> shootSwordManipulateInteractActors = GetShootSwordManipulateInteractActors(__Params->entityId);
 		if (shootSwordManipulateInteractActors != null)
 		{
-			((UnrealProxyObject)shootSwordManipulateInteractActors).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)shootSwordManipulateInteractActors).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -10103,13 +10434,11 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 	protected unsafe static void __CPPCALL_StartInhalation_Implementation(__StartInhalation_FunctionParams* __Params)
 	{
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FGameplayTag> tag = new TArray<FGameplayTag>((nint)(&__Params->tag), true, true);
 		StartInhalation(__Params->entityId, __Params->strength, __Params->distance, __Params->isPowerfulMode, __Params->checkAngle, ref tag);
 		if (tag != null)
 		{
-			((UnrealProxyObject)tag).CopyTo((nint)(&__Params->tag), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)tag).CopyTo((nint)(&__Params->tag));
 		}
 	}
 
@@ -10142,13 +10471,11 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 
 	protected unsafe static void __CPPCALL_ChangePhantomTeam_Implementation(__ChangePhantomTeam_FunctionParams* __Params)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<FGameplayTag> skillTriggerTags = new TArray<FGameplayTag>((nint)(&__Params->skillTriggerTags), true, true);
 		ChangePhantomTeam(__Params->phantomFormationId, ref skillTriggerTags);
 		if (skillTriggerTags != null)
 		{
-			((UnrealProxyObject)skillTriggerTags).CopyTo((nint)(&__Params->skillTriggerTags), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)skillTriggerTags).CopyTo((nint)(&__Params->skillTriggerTags));
 		}
 	}
 
@@ -10248,6 +10575,11 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	protected unsafe static void __CPPCALL_SetWalkOffLedge_Implementation(__SetWalkOffLedge_FunctionParams* __Params)
 	{
 		SetWalkOffLedge(__Params->entityId, __Params->walkOff);
+	}
+
+	protected unsafe static void __CPPCALL_SetPerchWalkOffLedgeRecord_Implementation(__SetPerchWalkOffLedgeRecord_FunctionParams* __Params)
+	{
+		SetPerchWalkOffLedgeRecord(__Params->entityId, __Params->walkOff);
 	}
 
 	protected unsafe static void __CPPCALL_StartFlyingFeather_Implementation(__StartFlyingFeather_FunctionParams* __Params)
@@ -10398,6 +10730,21 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 		LevelFlowPlayLevelSequence(path, mark);
 	}
 
+	protected unsafe static void __CPPCALL_BeginCodeAbility_Implementation(__BeginCodeAbility_FunctionParams* __Params)
+	{
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Expected Obj, but got Unknown
+		string abilityName = FString.ToString((void*)(&__Params->abilityName));
+		FKuroCodeFunctionPayload payload = new FKuroCodeFunctionPayload((nint)(&__Params->payload), true, true);
+		__Params->__Result = BeginCodeAbility(__Params->entityId, abilityName, payload, __Params->sourceSkillId);
+	}
+
+	protected unsafe static void __CPPCALL_EndCodeAbility_Implementation(__EndCodeAbility_FunctionParams* __Params)
+	{
+		string abilityName = FString.ToString((void*)(&__Params->abilityName));
+		EndCodeAbility(__Params->entityId, abilityName);
+	}
+
 	protected unsafe static void __CPPCALL_CallSpecialSkillCodeFunction_Implementation(__CallSpecialSkillCodeFunction_FunctionParams* __Params)
 	{
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
@@ -10458,5 +10805,35 @@ public class TsGameplayBlueprintFunctionLibrary : UBlueprintFunctionLibrary, ISt
 	protected unsafe static void __CPPCALL_DestroyTempActor_Implementation(__DestroyTempActor_FunctionParams* __Params)
 	{
 		__Params->__Result = DestroyTempActor(__Params->playerId);
+	}
+
+	protected unsafe static void __CPPCALL_RegisterMontageRemoveWaitTask_Implementation(__RegisterMontageRemoveWaitTask_FunctionParams* __Params)
+	{
+		string montagePath = FString.ToString((void*)(&__Params->montagePath));
+		__Params->__Result = RegisterMontageRemoveWaitTask(__Params->entityId, montagePath);
+	}
+
+	protected unsafe static void __CPPCALL_UnRegisterMontageRemoveWaitTask_Implementation(__UnRegisterMontageRemoveWaitTask_FunctionParams* __Params)
+	{
+		__Params->__Result = UnRegisterMontageRemoveWaitTask(__Params->entityId, __Params->taskToken);
+	}
+
+	protected unsafe static void __CPPCALL_ChangeEntityPerformanceState_Implementation(__ChangeEntityPerformanceState_FunctionParams* __Params)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		__Params->__Result = ChangeEntityPerformanceState(__Params->entityId, __Params->tag);
+	}
+
+	protected unsafe static void __CPPCALL_EnableQuadrupedControl_Implementation(__EnableQuadrupedControl_FunctionParams* __Params)
+	{
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Expected Obj, but got Unknown
+		FQuadrupedControlConfig config = new FQuadrupedControlConfig((nint)(&__Params->config), true, true);
+		__Params->__Result = EnableQuadrupedControl(__Params->entityId, config);
+	}
+
+	protected unsafe static void __CPPCALL_DisableQuadrupedControl_Implementation(__DisableQuadrupedControl_FunctionParams* __Params)
+	{
+		DisableQuadrupedControl(__Params->entityId);
 	}
 }

@@ -228,7 +228,7 @@ public class RegionalTerminalModel : ModelBase
 	public void InitGameplayPin(RepeatedField<int> gameplayIdList)
 	{
 		PinnedGameplayIds = new List<int>((IEnumerable<int>)gameplayIdList);
-		Log.Instance.Info((ELogModule)57, (ELogAuthor)38, "[RegionalTerminal] 初始化终端信息", new ReadOnlySpan<(string, object)>(("PinnedIdList", (object)gameplayIdList)));
+		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "[RegionalTerminal] 初始化终端信息", new ReadOnlySpan<(string, object)>(("PinnedIdList", (object)gameplayIdList)));
 	}
 
 	public void UpdateGameplayPin(int gameplayId, bool isPin)

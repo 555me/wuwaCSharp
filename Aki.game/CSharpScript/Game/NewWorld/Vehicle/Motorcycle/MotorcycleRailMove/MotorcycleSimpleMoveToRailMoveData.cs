@@ -59,7 +59,7 @@ public class MotorcycleSimpleMoveToRailMoveData(Entity owner, MotorcycleRailComp
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] OnEnter Failed: Spline is undefined", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] OnEnter Failed: Spline is undefined", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		Rotator tmpRotator = TmpRotator1;
@@ -67,7 +67,7 @@ public class MotorcycleSimpleMoveToRailMoveData(Entity owner, MotorcycleRailComp
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance2.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] OnEnter Failed: 拿不到位置旋转", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] OnEnter Failed: 拿不到位置旋转", new ReadOnlySpan<(string, object)>(in reference2));
 			return false;
 		}
 		tmpRotator.Quaternion(StartQuat);
@@ -78,7 +78,7 @@ public class MotorcycleSimpleMoveToRailMoveData(Entity owner, MotorcycleRailComp
 		{
 			Log instance3 = Log.Instance;
 			(string, object) reference3 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance3.Error((ELogModule)314, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] OnEnter Failed: 拿不到速度", new ReadOnlySpan<(string, object)>(in reference3));
+			instance3.Error((ELogModule)317, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] OnEnter Failed: 拿不到速度", new ReadOnlySpan<(string, object)>(in reference3));
 			return false;
 		}
 		if (RailMoveContext.SourceVel.IsNearlyZero(1.0))
@@ -113,7 +113,7 @@ public class MotorcycleSimpleMoveToRailMoveData(Entity owner, MotorcycleRailComp
 		{
 			Log instance4 = Log.Instance;
 			(string, object) reference4 = ("SplineId", RelatedRail?.GetRailSplineId());
-			instance4.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] OnEnter Failed: 计算终点并检查失败", new ReadOnlySpan<(string, object)>(in reference4));
+			instance4.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] OnEnter Failed: 计算终点并检查失败", new ReadOnlySpan<(string, object)>(in reference4));
 			return false;
 		}
 		TargetLocation.FromUeVector(RailMoveContext.RailMoveTarget.TargetLoc);
@@ -202,7 +202,7 @@ public class MotorcycleSimpleMoveToRailMoveData(Entity owner, MotorcycleRailComp
 		{
 			IsFinishMove = true;
 			IsFinishMoveOnFailure = true;
-			Log.Instance.Warn((ELogModule)314, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] Finish move on blocking", new ReadOnlySpan<(string, object)>(("BlockingTime", (object)BlockingTime)));
+			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "[MotorcycleSimpleMoveToRailMoveData] Finish move on blocking", new ReadOnlySpan<(string, object)>(("BlockingTime", (object)BlockingTime)));
 		}
 		else
 		{

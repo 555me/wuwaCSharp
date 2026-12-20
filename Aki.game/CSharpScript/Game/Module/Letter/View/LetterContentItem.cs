@@ -98,7 +98,7 @@ public class LetterContentItem : GridProxyAbstract<ITalkItem>
 		ULGUIPlayTweenComponent val2 = (ULGUIPlayTweenComponent)(object)((obj3 is ULGUIPlayTweenComponent) ? obj3 : null);
 		if (val == null || val2 == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[LetterContentItem] 文本打字机组件缺失", new ReadOnlySpan<(string, object)>(("TalkId", (object)data.Id)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[LetterContentItem] 文本打字机组件缺失", new ReadOnlySpan<(string, object)>(("TalkId", (object)data.Id)));
 			return;
 		}
 		WriterComp = new PlotTextWriterComponent();
@@ -156,7 +156,7 @@ public class LetterContentItem : GridProxyAbstract<ITalkItem>
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("TalkId", BoundTalkId);
 		buffer[1] = ("HasFiredFinished", HasFiredFinished);
-		instance.Info((ELogModule)112, (ELogAuthor)7, "[WL-Finish] ContentItem.SetOnFinished", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)7, "[WL-Finish] ContentItem.SetOnFinished", (ReadOnlySpan<(string, object)>)buffer);
 		if (HasFiredFinished)
 		{
 			callback();

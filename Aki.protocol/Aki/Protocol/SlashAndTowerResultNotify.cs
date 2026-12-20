@@ -11,19 +11,19 @@ public sealed class SlashAndTowerResultNotify : IMessage<SlashAndTowerResultNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelsIdFieldNumber = 8;
+	public const int LevelsIdFieldNumber = 13;
 
 	private int levelsId_;
 
-	public const int FirstKillMonsterScoreFieldNumber = 14;
+	public const int FirstKillMonsterScoreFieldNumber = 11;
 
 	private int firstKillMonsterScore_;
 
-	public const int FirstRoundScoreFieldNumber = 4;
+	public const int FirstRoundScoreFieldNumber = 12;
 
 	private int firstRoundScore_;
 
-	public const int SecondKillMonsterScoreFieldNumber = 2;
+	public const int SecondKillMonsterScoreFieldNumber = 15;
 
 	private int secondKillMonsterScore_;
 
@@ -31,11 +31,11 @@ public sealed class SlashAndTowerResultNotify : IMessage<SlashAndTowerResultNoti
 
 	private int secondRoundScore_;
 
-	public const int FirstFormationFieldNumber = 15;
+	public const int FirstFormationFieldNumber = 10;
 
 	private BattleFormation firstFormation_;
 
-	public const int SecondFormationFieldNumber = 6;
+	public const int SecondFormationFieldNumber = 8;
 
 	private BattleFormation secondFormation_;
 
@@ -286,40 +286,40 @@ public sealed class SlashAndTowerResultNotify : IMessage<SlashAndTowerResultNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SecondKillMonsterScore != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(SecondKillMonsterScore);
-		}
-		if (FirstRoundScore != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(FirstRoundScore);
-		}
-		if (secondFormation_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)SecondFormation);
-		}
 		if (SecondRoundScore != 0)
 		{
 			output.WriteRawTag((byte)56);
 			output.WriteInt32(SecondRoundScore);
 		}
-		if (LevelsId != 0)
+		if (secondFormation_ != null)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(LevelsId);
-		}
-		if (FirstKillMonsterScore != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(FirstKillMonsterScore);
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)SecondFormation);
 		}
 		if (firstFormation_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)FirstFormation);
+		}
+		if (FirstKillMonsterScore != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(FirstKillMonsterScore);
+		}
+		if (FirstRoundScore != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(FirstRoundScore);
+		}
+		if (LevelsId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(LevelsId);
+		}
+		if (SecondKillMonsterScore != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(SecondKillMonsterScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -433,34 +433,34 @@ public sealed class SlashAndTowerResultNotify : IMessage<SlashAndTowerResultNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				SecondKillMonsterScore = input.ReadInt32();
+			case 56u:
+				SecondRoundScore = input.ReadInt32();
 				break;
-			case 32u:
-				FirstRoundScore = input.ReadInt32();
-				break;
-			case 50u:
+			case 66u:
 				if (secondFormation_ == null)
 				{
 					SecondFormation = new BattleFormation();
 				}
 				input.ReadMessage((IMessage)(object)SecondFormation);
 				break;
-			case 56u:
-				SecondRoundScore = input.ReadInt32();
-				break;
-			case 64u:
-				LevelsId = input.ReadInt32();
-				break;
-			case 112u:
-				FirstKillMonsterScore = input.ReadInt32();
-				break;
-			case 122u:
+			case 82u:
 				if (firstFormation_ == null)
 				{
 					FirstFormation = new BattleFormation();
 				}
 				input.ReadMessage((IMessage)(object)FirstFormation);
+				break;
+			case 88u:
+				FirstKillMonsterScore = input.ReadInt32();
+				break;
+			case 96u:
+				FirstRoundScore = input.ReadInt32();
+				break;
+			case 104u:
+				LevelsId = input.ReadInt32();
+				break;
+			case 120u:
+				SecondKillMonsterScore = input.ReadInt32();
 				break;
 			}
 		}

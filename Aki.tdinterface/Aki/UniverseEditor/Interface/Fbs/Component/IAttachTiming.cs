@@ -21,11 +21,6 @@ public struct IAttachTiming : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAttachTiming GetRootAsIAttachTiming(ByteBuffer _bb)
 	{
 		return GetRootAsIAttachTiming(_bb, default);
@@ -47,53 +42,5 @@ public struct IAttachTiming : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAttachTiming> CreateIAttachTiming(FlatBufferBuilder builder, EAttachTimingType Type = EAttachTimingType.Default)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIAttachTiming(builder);
-	}
-
-	public static void StartIAttachTiming(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAttachTimingType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IAttachTiming> EndIAttachTiming(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAttachTiming>(builder.EndTable());
-	}
-
-	public IAttachTimingT UnPack()
-	{
-		IAttachTimingT attachTimingT = new IAttachTimingT();
-		UnPackTo(attachTimingT);
-		return attachTimingT;
-	}
-
-	public void UnPackTo(IAttachTimingT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IAttachTiming> Pack(FlatBufferBuilder builder, IAttachTimingT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAttachTiming(builder, _o.Type);
 	}
 }

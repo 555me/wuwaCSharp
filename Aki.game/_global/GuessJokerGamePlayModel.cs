@@ -363,7 +363,7 @@ public class GuessJokerGamePlayModel : ModelBase
 		IReadOnlyList<GuessJokerLevel> jokerLevelList = GuessJokerConfig.Instance.GetJokerLevelList();
 		if (jokerLevelList.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker初始化失败：关卡配置表为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker初始化失败：关卡配置表为空", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		GuessJokerLevel val = jokerLevelList[0];
@@ -397,12 +397,12 @@ public class GuessJokerGamePlayModel : ModelBase
 	{
 		if (SpringManorModel.Instance.ActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker进入游戏失败：活动数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker进入游戏失败：活动数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (InGamePlay)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker进入游戏失败：游戏已经开始", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker进入游戏失败：游戏已经开始", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		InitGame();
@@ -468,7 +468,7 @@ public class GuessJokerGamePlayModel : ModelBase
 		Nullable jokerLevelById = GuessJokerConfig.Instance.GetJokerLevelById(levelId);
 		if (!jokerLevelById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker初始化数据失败：关卡配置不存在", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker初始化数据失败：关卡配置不存在", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
 			return;
 		}
 		GuessJokerLevel value = jokerLevelById.Value;
@@ -477,7 +477,7 @@ public class GuessJokerGamePlayModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("levelId", levelId);
 		buffer[1] = ("RoleId", RoleId);
-		instance.Info((ELogModule)322, (ELogAuthor)79, "GuessJoker初始化Npc roleId", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)325, (ELogAuthor)79, "GuessJoker初始化Npc roleId", (ReadOnlySpan<(string, object)>)buffer);
 		if (gameData.AiHandCards != null && gameData.AiHandCards.CardIds != null)
 		{
 			foreach (int cardId in gameData.AiHandCards.CardIds)
@@ -486,7 +486,7 @@ public class GuessJokerGamePlayModel : ModelBase
 				guessJokerCardData.SetBelongPlayerType(EGuessJokerPlayerType.Ai);
 				CardDataMap[cardId] = guessJokerCardData;
 			}
-			Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "GuessJoker初始化AI手牌", new ReadOnlySpan<(string, object)>(("cardIdList", (object)string.Join(",", (IEnumerable<int>)gameData.AiHandCards.CardIds))));
+			Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "GuessJoker初始化AI手牌", new ReadOnlySpan<(string, object)>(("cardIdList", (object)string.Join(",", (IEnumerable<int>)gameData.AiHandCards.CardIds))));
 		}
 		if (gameData.PlayerHandCards != null && gameData.PlayerHandCards.CardIds != null)
 		{
@@ -496,7 +496,7 @@ public class GuessJokerGamePlayModel : ModelBase
 				guessJokerCardData2.SetBelongPlayerType(EGuessJokerPlayerType.Me);
 				CardDataMap[cardId2] = guessJokerCardData2;
 			}
-			Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "GuessJoker初始化玩家手牌", new ReadOnlySpan<(string, object)>(("cardIdList", (object)string.Join(",", (IEnumerable<int>)gameData.PlayerHandCards.CardIds))));
+			Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "GuessJoker初始化玩家手牌", new ReadOnlySpan<(string, object)>(("cardIdList", (object)string.Join(",", (IEnumerable<int>)gameData.PlayerHandCards.CardIds))));
 		}
 		RoundNumber = 0;
 		FirstPlayerTurn = GuessJokerUtils.ServerPlayerTransToClient(gameData.FirstActor);
@@ -529,7 +529,7 @@ public class GuessJokerGamePlayModel : ModelBase
 				return value.Id;
 			}
 		}
-		Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker获取鬼牌失败：鬼牌数据不存在", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker获取鬼牌失败：鬼牌数据不存在", default(ReadOnlySpan<(string, object)>));
 		return -1;
 	}
 
@@ -622,7 +622,7 @@ public class GuessJokerGamePlayModel : ModelBase
 		{
 			if (!isSuccess)
 			{
-				Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker打开游戏界面失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker打开游戏界面失败", default(ReadOnlySpan<(string, object)>));
 				ExitGame();
 			}
 			else
@@ -660,7 +660,7 @@ public class GuessJokerGamePlayModel : ModelBase
 	{
 		if (GamePlayView == null)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker获取游戏界面失败：游戏界面未打开", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker获取游戏界面失败：游戏界面未打开", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return GamePlayView;
@@ -670,7 +670,7 @@ public class GuessJokerGamePlayModel : ModelBase
 	{
 		if (ActionRunner == null)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker PushActions Fail：ActionRunner is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker PushActions Fail：ActionRunner is undefined", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -682,7 +682,7 @@ public class GuessJokerGamePlayModel : ModelBase
 	{
 		if (PlotActionRunner == null)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker PushPlotActions Fail：PlotActionRunner is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker PushPlotActions Fail：PlotActionRunner is undefined", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -748,14 +748,14 @@ public class GuessJokerGamePlayModel : ModelBase
 		{
 			if (AiRoleData == null)
 			{
-				Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker获取角色数据失败：AI角色数据不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker获取角色数据失败：AI角色数据不存在", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			return AiRoleData;
 		}
 		if (PlayerRoleData == null)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker获取角色数据失败：玩家角色数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker获取角色数据失败：玩家角色数据不存在", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return PlayerRoleData;
@@ -851,7 +851,7 @@ public class GuessJokerGamePlayModel : ModelBase
 
 	public void UpdateCardBelongPlayerType(IReadOnlyList<int> cardIdList, EGuessJokerPlayerType? playerType = null)
 	{
-		Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, $"更新卡牌归属玩家类型：{string.Join(",", cardIdList)}, {playerType}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, $"更新卡牌归属玩家类型：{string.Join(",", cardIdList)}, {playerType}", default(ReadOnlySpan<(string, object)>));
 		foreach (int cardId in cardIdList)
 		{
 			if (CardDataMap.TryGetValue(cardId, out GuessJokerCardData value))
@@ -1083,7 +1083,7 @@ public class GuessJokerGamePlayModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("NpcId", entityId);
 			buffer[1] = ("AnimInstance", (aBP_BaseRole_Gameplay_Poker_C != null) ? "存在" : "不存在");
-			instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker获取NPC动画实例失败：动画实例不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker获取NPC动画实例失败：动画实例不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return aBP_BaseRole_Gameplay_Poker_C;
@@ -1102,7 +1102,7 @@ public class GuessJokerGamePlayModel : ModelBase
 		}
 		if (list.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJoker获取关卡ID列表失败：关卡配置表为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJoker获取关卡ID列表失败：关卡配置表为空", default(ReadOnlySpan<(string, object)>));
 			return new List<int>();
 		}
 		return list;

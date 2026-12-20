@@ -11,11 +11,11 @@ public sealed class BirthDayCardRoleRequest : IMessage<BirthDayCardRoleRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIDFieldNumber = 5;
+	public const int RoleIDFieldNumber = 3;
 
 	private int roleID_;
 
-	public const int YearIdFieldNumber = 13;
+	public const int YearIdFieldNumber = 8;
 
 	private int yearId_;
 
@@ -153,12 +153,12 @@ public sealed class BirthDayCardRoleRequest : IMessage<BirthDayCardRoleRequest>,
 	{
 		if (RoleID != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(RoleID);
 		}
 		if (YearId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(YearId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class BirthDayCardRoleRequest : IMessage<BirthDayCardRoleRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 24u:
 				RoleID = input.ReadInt32();
 				break;
-			case 104u:
+			case 64u:
 				YearId = input.ReadInt32();
 				break;
 			}

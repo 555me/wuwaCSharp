@@ -60,7 +60,7 @@ public class FightPhotoActivityData : ActivityBaseData
 				Nullable config = ConfigPhotoFightActivityById.GetConfig(num, true);
 				if (!config.HasValue)
 				{
-					Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照关卡配置不存在", new ReadOnlySpan<(string, object)>(("levelId", (object)num)));
+					Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照关卡配置不存在", new ReadOnlySpan<(string, object)>(("levelId", (object)num)));
 					continue;
 				}
 				FightPhotoLevelData fightPhotoLevelData = new FightPhotoLevelData(config.Value);
@@ -76,7 +76,7 @@ public class FightPhotoActivityData : ActivityBaseData
 	{
 		if (!LevelGroupDataMap.TryGetValue(levelGroupId, out FightPhotoLevelGroupData value))
 		{
-			Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照关卡组配置不存在", new ReadOnlySpan<(string, object)>(("levelGroupId", (object)levelGroupId)));
+			Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照关卡组配置不存在", new ReadOnlySpan<(string, object)>(("levelGroupId", (object)levelGroupId)));
 			return null;
 		}
 		return value;
@@ -86,7 +86,7 @@ public class FightPhotoActivityData : ActivityBaseData
 	{
 		if (!LevelDataMap.TryGetValue(levelId, out FightPhotoLevelData value))
 		{
-			Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照关卡配置不存在", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
+			Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照关卡配置不存在", new ReadOnlySpan<(string, object)>(("levelId", (object)levelId)));
 			return null;
 		}
 		return value;
@@ -250,7 +250,7 @@ public class FightPhotoActivityData : ActivityBaseData
 	{
 		if (!TaskDataMap.TryGetValue(taskId, out FightPhotoTaskData value))
 		{
-			Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "战斗拍照任务配置不存在", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
+			Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "战斗拍照任务配置不存在", new ReadOnlySpan<(string, object)>(("taskId", (object)taskId)));
 			return null;
 		}
 		return value;
@@ -396,7 +396,7 @@ public class FightPhotoActivityData : ActivityBaseData
 		{
 			if (isNeedLog)
 			{
-				Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "当前不存在正在进行的战斗拍照关卡", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "当前不存在正在进行的战斗拍照关卡", default(ReadOnlySpan<(string, object)>));
 			}
 			return null;
 		}
@@ -418,7 +418,7 @@ public class FightPhotoActivityData : ActivityBaseData
 		PhotoFightActivityPb photoFightActivityData = data.PhotoFightActivityData;
 		if (photoFightActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)291, (ELogAuthor)72, "PhotoFightActivityData未初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)294, (ELogAuthor)72, "PhotoFightActivityData未初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		InitLevelGroupData();

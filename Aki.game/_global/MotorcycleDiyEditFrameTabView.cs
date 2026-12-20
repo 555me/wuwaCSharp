@@ -47,7 +47,7 @@ public class MotorcycleDiyEditFrameTabView : UiTabViewBase, IMotorcycleDiyEditTa
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__22 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -84,7 +84,7 @@ public class MotorcycleDiyEditFrameTabView : UiTabViewBase, IMotorcycleDiyEditTa
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__22>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__26>(ref val2, ref this);
 						return;
 					}
 				}
@@ -133,6 +133,8 @@ public class MotorcycleDiyEditFrameTabView : UiTabViewBase, IMotorcycleDiyEditTa
 
 	private MotorcycleDiyEditPresetPanel? EditPresetPanel;
 
+	public Func<SkeletalObserverHandle?>? GetModelHandle { get; set; }
+
 	public Action<int>? OnTabCameraClick { get; set; }
 
 	public Action<EOutlookType, int, int>? OnSelectItemClick { get; set; }
@@ -176,17 +178,17 @@ public class MotorcycleDiyEditFrameTabView : UiTabViewBase, IMotorcycleDiyEditTa
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__22))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__26))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__22 obj = default;
+		_003COnBeforeStartAsync_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -340,12 +342,12 @@ public class MotorcycleDiyEditFrameTabView : UiTabViewBase, IMotorcycleDiyEditTa
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0195: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
 		MotorcycleDiyModel instance = MotorcycleDiyModel.Instance;
 		if (instance.GetFrameState(frameId) == EOutLookState.IsBan)
 		{
@@ -371,7 +373,7 @@ public class MotorcycleDiyEditFrameTabView : UiTabViewBase, IMotorcycleDiyEditTa
 			StickerIds = selectedStickerIdList.ToArray(),
 			DecorationIds = selectedDecorationIdList.ToArray()
 		};
-		MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+		MotorcycleUiModelUtil.Instance.LoadMotorByParam(GetModelHandle?.Invoke(), param);
 		instance.SetSelectFrame(frameId);
 		MotorcycleDiyPresetData motorcycleDiyPresetData = GetLocalPresetData?.Invoke();
 		OnEditPresetChanged?.Invoke(EOutlookType.Frame, motorcycleDiyPresetData != null && frameId != motorcycleDiyPresetData.FrameId);

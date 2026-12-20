@@ -13,15 +13,15 @@ public sealed class SceneGroupDataAndCurFormationEntityResponse : IMessage<Scene
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerSceneGroupDataListFieldNumber = 2;
+	public const int PlayerSceneGroupDataListFieldNumber = 12;
 
-	private static readonly FieldCodec<PlayerSceneGroupDataList> _repeated_playerSceneGroupDataList_codec = FieldCodec.ForMessage<PlayerSceneGroupDataList>(18u, Aki.Protocol.PlayerSceneGroupDataList.Parser);
+	private static readonly FieldCodec<PlayerSceneGroupDataList> _repeated_playerSceneGroupDataList_codec = FieldCodec.ForMessage<PlayerSceneGroupDataList>(98u, Aki.Protocol.PlayerSceneGroupDataList.Parser);
 
 	private readonly RepeatedField<PlayerSceneGroupDataList> playerSceneGroupDataList_ = new RepeatedField<PlayerSceneGroupDataList>();
 
-	public const int CurFormationRoleEntitysFieldNumber = 11;
+	public const int CurFormationRoleEntitysFieldNumber = 15;
 
-	private static readonly FieldCodec<EntityPb> _repeated_curFormationRoleEntitys_codec = FieldCodec.ForMessage<EntityPb>(90u, EntityPb.Parser);
+	private static readonly FieldCodec<EntityPb> _repeated_curFormationRoleEntitys_codec = FieldCodec.ForMessage<EntityPb>(122u, EntityPb.Parser);
 
 	private readonly RepeatedField<EntityPb> curFormationRoleEntitys_ = new RepeatedField<EntityPb>();
 
@@ -227,10 +227,10 @@ public sealed class SceneGroupDataAndCurFormationEntityResponse : IMessage<Scene
 			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 18u:
+			case 98u:
 				playerSceneGroupDataList_.AddEntriesFrom(ref input, _repeated_playerSceneGroupDataList_codec);
 				break;
-			case 90u:
+			case 122u:
 				curFormationRoleEntitys_.AddEntriesFrom(ref input, _repeated_curFormationRoleEntitys_codec);
 				break;
 			}

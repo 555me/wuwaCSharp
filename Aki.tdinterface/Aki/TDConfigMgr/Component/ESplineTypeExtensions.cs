@@ -21,6 +21,7 @@ public static class ESplineTypeExtensions
 			ESplineType.Way => "Way", 
 			ESplineType.MotorSlide => "MotorSlide", 
 			ESplineType.SwordRiderRail => "SwordRiderRail", 
+			ESplineType.DynamicCamera => "DynamicCamera", 
 			_ => value.ToString(), 
 		};
 	}
@@ -82,6 +83,9 @@ public static class ESplineTypeExtensions
 		case "SwordRiderRail":
 			value = ESplineType.SwordRiderRail;
 			return true;
+		case "DynamicCamera":
+			value = ESplineType.DynamicCamera;
+			return true;
 		default:
 			value = ESplineType.Common;
 			return false;
@@ -90,16 +94,16 @@ public static class ESplineTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[13]
+		return new string[14]
 		{
 			"Common", "Parkour", "Butterfly", "Effect", "Patrol", "LevelAI", "AirPassage", "ContinuesVariableSpeedMovement", "TimePatrol", "Range",
-			"Way", "MotorSlide", "SwordRiderRail"
+			"Way", "MotorSlide", "SwordRiderRail", "DynamicCamera"
 		};
 	}
 
 	public static ESplineType[] GetValues()
 	{
-		return new ESplineType[13]
+		return new ESplineType[14]
 		{
 			ESplineType.Common,
 			ESplineType.Parkour,
@@ -113,16 +117,17 @@ public static class ESplineTypeExtensions
 			ESplineType.Range,
 			ESplineType.Way,
 			ESplineType.MotorSlide,
-			ESplineType.SwordRiderRail
+			ESplineType.SwordRiderRail,
+			ESplineType.DynamicCamera
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[13]
+		return new string[14]
 		{
 			"Common", "Parkour", "Butterfly", "Effect", "Patrol", "LevelAI", "AirPassage", "ContinuesVariableSpeedMovement", "TimePatrol", "Range",
-			"Way", "MotorSlide", "SwordRiderRail"
+			"Way", "MotorSlide", "SwordRiderRail", "DynamicCamera"
 		};
 	}
 }

@@ -83,7 +83,7 @@ public class HiddenBossWindow : UiViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("弹窗Id", hiddenBossUiParams.UiId);
 			buffer[1] = ("标记Id", value.MarkId);
-			instance.Error((ELogModule)256, (ELogAuthor)64, "[讨伐报告]隐藏boss解锁弹窗找不到对应的标记配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)259, (ELogAuthor)64, "[讨伐报告]隐藏boss解锁弹窗找不到对应的标记配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CloseMe();

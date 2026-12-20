@@ -13,9 +13,9 @@ public sealed class TutorialInfoResponse : IMessage<TutorialInfoResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnLockListFieldNumber = 2;
+	public const int UnLockListFieldNumber = 11;
 
-	private static readonly FieldCodec<TutorialInfo> _repeated_unLockList_codec = FieldCodec.ForMessage<TutorialInfo>(18u, TutorialInfo.Parser);
+	private static readonly FieldCodec<TutorialInfo> _repeated_unLockList_codec = FieldCodec.ForMessage<TutorialInfo>(90u, TutorialInfo.Parser);
 
 	private readonly RepeatedField<TutorialInfo> unLockList_ = new RepeatedField<TutorialInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TutorialInfoResponse : IMessage<TutorialInfoResponse>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

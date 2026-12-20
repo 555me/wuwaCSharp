@@ -13,6 +13,10 @@ public class TurntableConnectorComponent : IComponentBase
 
 	private bool _GameplayInited;
 
+	private ITurntableConnectorNormalDiskSockets _DiskSocketsCache;
+
+	private bool _DiskSocketsInited;
+
 	public override bool? Disabled
 	{
 		get
@@ -71,11 +75,37 @@ public class TurntableConnectorComponent : IComponentBase
 		}
 	}
 
+	public virtual ITurntableConnectorNormalDiskSockets DiskSockets
+	{
+		get
+		{
+			if (_DiskSocketsInited)
+			{
+				return _DiskSocketsCache;
+			}
+			_DiskSocketsInited = true;
+			if (FbInstance != null)
+			{
+				_DiskSocketsCache = ITurntableConnectorNormalDiskSockets.Create(FbInstance.DiskSockets);
+			}
+			else
+			{
+				_DiskSocketsCache = PocoInterface?.DiskSockets;
+			}
+			return _DiskSocketsCache;
+		}
+		set
+		{
+			GetOrCreatePoco().DiskSockets = value;
+			_DiskSocketsInited = false;
+		}
+	}
+
 	private TurntableConnectorComponent_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("TurntableConnectorComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new TurntableConnectorComponent_SetValue());
 	}
@@ -110,7 +140,8 @@ public class TurntableConnectorComponent : IComponentBase
 		{
 			Disabled = Disabled,
 			EdIsLocked = EdIsLocked,
-			Gameplay = Gameplay
+			Gameplay = Gameplay,
+			DiskSockets = DiskSockets
 		};
 	}
 }

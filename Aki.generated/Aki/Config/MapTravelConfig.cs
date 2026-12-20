@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,9 +8,9 @@ public struct MapTravelConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? TabIconCache;
+	private Dictionary<int, string>? TabIconCache;
 
-	private FrozenDictionary<int, string>? TabNameCache;
+	private Dictionary<int, string>? TabNameCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -201,7 +200,7 @@ public struct MapTravelConfig : IFlatbufferObject
 	{
 		if (TabIconCache == null)
 		{
-			TabIconCache = TabIconIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TabIconCache = TabIconIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -209,19 +208,7 @@ public struct MapTravelConfig : IFlatbufferObject
 	{
 		if (TabNameCache == null)
 		{
-			TabNameCache = TabNameIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TabNameCache = TabNameIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetTabIconFrozenDict()
-	{
-		EnsureTabIconCacheIfNeeded();
-		return TabIconCache;
-	}
-
-	public FrozenDictionary<int, string> GetTabNameFrozenDict()
-	{
-		EnsureTabNameCacheIfNeeded();
-		return TabNameCache;
 	}
 }

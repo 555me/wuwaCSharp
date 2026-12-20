@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct Tetris : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? TargetResultCache;
+	private Dictionary<int, int>? TargetResultCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -490,13 +489,7 @@ public struct Tetris : IFlatbufferObject
 	{
 		if (TargetResultCache == null)
 		{
-			TargetResultCache = TargetResultIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			TargetResultCache = TargetResultIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetTargetResultFrozenDict()
-	{
-		EnsureTargetResultCacheIfNeeded();
-		return TargetResultCache;
 	}
 }

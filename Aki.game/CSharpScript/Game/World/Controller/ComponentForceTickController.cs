@@ -92,11 +92,11 @@ public class ComponentForceTickController : ControllerBase
 	{
 		if (!IsTypeApproveRegisterPreTick(comp))
 		{
-			Log.Instance.Error((ELogModule)220, (ELogAuthor)36, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp不允许注册到ForceTickController", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Error((ELogModule)223, (ELogAuthor)36, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp不允许注册到ForceTickController", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else if (PreMoveTickFunctions.ContainsKey(comp))
 		{
-			Log.Instance.Warn((ELogModule)220, (ELogAuthor)36, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp已经注册过ForceTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)223, (ELogAuthor)36, "[ComponentForceTickController.RegisterPreMoveTick] 当前Comp已经注册过ForceTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else
 		{
@@ -108,7 +108,7 @@ public class ComponentForceTickController : ControllerBase
 	{
 		if (!IsTypeApproveRegisterPreTick(comp))
 		{
-			Log.Instance.Error((ELogModule)220, (ELogAuthor)32, "[ComponentForceTickController.RegisterTick] 当前Comp不允许注册到ForceTickController", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Error((ELogModule)223, (ELogAuthor)32, "[ComponentForceTickController.RegisterTick] 当前Comp不允许注册到ForceTickController", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else
 		{
@@ -125,11 +125,11 @@ public class ComponentForceTickController : ControllerBase
 	{
 		if (!IsTypeApproveRegisterTick(comp))
 		{
-			Log.Instance.Error((ELogModule)220, (ELogAuthor)32, "[ComponentForceTickController.RegisterTick] 当前Comp不允许注册到ForceTickController", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Error((ELogModule)223, (ELogAuthor)32, "[ComponentForceTickController.RegisterTick] 当前Comp不允许注册到ForceTickController", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else if (TickFunctions.ContainsKey(comp))
 		{
-			Log.Instance.Warn((ELogModule)220, (ELogAuthor)32, "[ComponentForceTickController.RegisterTick] 当前Comp已经注册过ForceTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)223, (ELogAuthor)32, "[ComponentForceTickController.RegisterTick] 当前Comp已经注册过ForceTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else
 		{
@@ -141,11 +141,11 @@ public class ComponentForceTickController : ControllerBase
 	{
 		if (!IsTypeApproveRegisterAfterTick(comp))
 		{
-			Log.Instance.Error((ELogModule)220, (ELogAuthor)32, "[ComponentForceTickController.RegisterAfterTick] 当前Comp不允许注册到ForceTickController", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Error((ELogModule)223, (ELogAuthor)32, "[ComponentForceTickController.RegisterAfterTick] 当前Comp不允许注册到ForceTickController", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else if (AfterTickFunctions.ContainsKey(comp))
 		{
-			Log.Instance.Warn((ELogModule)220, (ELogAuthor)32, "[ComponentForceTickController.RegisterAfterTick] 当前Comp已经注册过ForceAfterTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)223, (ELogAuthor)32, "[ComponentForceTickController.RegisterAfterTick] 当前Comp已经注册过ForceAfterTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else
 		{
@@ -157,7 +157,7 @@ public class ComponentForceTickController : ControllerBase
 	{
 		if (!PreMoveTickFunctions.ContainsKey(comp))
 		{
-			Log.Instance.Warn((ELogModule)220, (ELogAuthor)36, "[ComponentForceTickController.UnregisterPreTick] 当前Comp未注册过", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)223, (ELogAuthor)36, "[ComponentForceTickController.UnregisterPreTick] 当前Comp未注册过", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else
 		{
@@ -169,7 +169,7 @@ public class ComponentForceTickController : ControllerBase
 	{
 		if (!TickFunctions.ContainsKey(comp))
 		{
-			Log.Instance.Warn((ELogModule)220, (ELogAuthor)32, "[ComponentForceTickController.UnregisterTick] 当前Comp未注册过ForceTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)223, (ELogAuthor)32, "[ComponentForceTickController.UnregisterTick] 当前Comp未注册过ForceTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else
 		{
@@ -181,7 +181,7 @@ public class ComponentForceTickController : ControllerBase
 	{
 		if (!AfterTickFunctions.ContainsKey(comp))
 		{
-			Log.Instance.Warn((ELogModule)220, (ELogAuthor)32, "[ComponentForceTickController.UnregisterAfterTick] 当前Comp未注册过ForceAfterTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
+			Log.Instance.Warn((ELogModule)223, (ELogAuthor)32, "[ComponentForceTickController.UnregisterAfterTick] 当前Comp未注册过ForceAfterTick", new ReadOnlySpan<(string, object)>(("Comp", (object)((object)comp).ToString())));
 		}
 		else
 		{
@@ -206,7 +206,7 @@ public class ComponentForceTickController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("comp", ((object)val2).ToString());
 					buffer[1] = ("error", ex.Message);
-					instance.ErrorWithStack((ELogModule)220, (ELogAuthor)36, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+					instance.ErrorWithStack((ELogModule)223, (ELogAuthor)36, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -229,7 +229,7 @@ public class ComponentForceTickController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("comp", ((object)val2).ToString());
 					buffer[1] = ("error", ex.Message);
-					instance.ErrorWithStack((ELogModule)220, (ELogAuthor)32, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+					instance.ErrorWithStack((ELogModule)223, (ELogAuthor)32, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -253,7 +253,7 @@ public class ComponentForceTickController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("comp", ((object)val2).ToString());
 				buffer[1] = ("error", ex.Message);
-				instance.ErrorWithStack((ELogModule)220, (ELogAuthor)32, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)223, (ELogAuthor)32, "处理方法执行异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}

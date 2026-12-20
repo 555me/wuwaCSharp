@@ -11,19 +11,19 @@ public sealed class FloroRanchEventChoiceRequest : IMessage<FloroRanchEventChoic
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 1;
+	public const int SubInsIdFieldNumber = 8;
 
 	private int subInsId_;
 
-	public const int IncIdFieldNumber = 10;
+	public const int IncIdFieldNumber = 7;
 
 	private int incId_;
 
-	public const int ChoiceFieldNumber = 12;
+	public const int ChoiceFieldNumber = 3;
 
 	private int choice_;
 
@@ -205,25 +205,25 @@ public sealed class FloroRanchEventChoiceRequest : IMessage<FloroRanchEventChoic
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SubInsId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SubInsId);
-		}
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(IncId);
-		}
 		if (Choice != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(Choice);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(IncId);
+		}
+		if (SubInsId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(SubInsId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class FloroRanchEventChoiceRequest : IMessage<FloroRanchEventChoic
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SubInsId = input.ReadInt32();
-				break;
-			case 80u:
-				IncId = input.ReadInt32();
-				break;
-			case 96u:
+			case 24u:
 				Choice = input.ReadInt32();
 				break;
-			case 120u:
+			case 48u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 56u:
+				IncId = input.ReadInt32();
+				break;
+			case 64u:
+				SubInsId = input.ReadInt32();
 				break;
 			}
 		}

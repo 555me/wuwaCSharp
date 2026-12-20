@@ -34,11 +34,6 @@ public struct ILoopTeleportClientPlayEffectLogic : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILoopTeleportClientPlayEffectLogic GetRootAsILoopTeleportClientPlayEffectLogic(ByteBuffer _bb)
 	{
 		return GetRootAsILoopTeleportClientPlayEffectLogic(_bb, default);
@@ -80,78 +75,5 @@ public struct ILoopTeleportClientPlayEffectLogic : IFlatbufferObject
 	public ILoopTeleportClientScreenEffect EffectConfigAsILoopTeleportClientScreenEffect()
 	{
 		return this.EffectConfig<ILoopTeleportClientScreenEffect>().Value;
-	}
-
-	public static Offset<ILoopTeleportClientPlayEffectLogic> CreateILoopTeleportClientPlayEffectLogic(FlatBufferBuilder builder, ELoopTeleportClientLogicType Type = ELoopTeleportClientLogicType.PlayEffect, TLoopTeleportClientPlayEffect EffectConfig_type = TLoopTeleportClientPlayEffect.NONE, int EffectConfigOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddEffectConfig(builder, EffectConfigOffset);
-		AddEffectConfigType(builder, EffectConfig_type);
-		AddType(builder, Type);
-		return EndILoopTeleportClientPlayEffectLogic(builder);
-	}
-
-	public static void StartILoopTeleportClientPlayEffectLogic(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELoopTeleportClientLogicType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEffectConfigType(FlatBufferBuilder builder, TLoopTeleportClientPlayEffect effectConfigType)
-	{
-		builder.AddByte(1, (byte)effectConfigType, (byte)0);
-	}
-
-	public static void AddEffectConfig(FlatBufferBuilder builder, int effectConfigOffset)
-	{
-		builder.AddOffset(2, effectConfigOffset, 0);
-	}
-
-	public static Offset<ILoopTeleportClientPlayEffectLogic> EndILoopTeleportClientPlayEffectLogic(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILoopTeleportClientPlayEffectLogic>(builder.EndTable());
-	}
-
-	public ILoopTeleportClientPlayEffectLogicT UnPack()
-	{
-		ILoopTeleportClientPlayEffectLogicT loopTeleportClientPlayEffectLogicT = new ILoopTeleportClientPlayEffectLogicT();
-		UnPackTo(loopTeleportClientPlayEffectLogicT);
-		return loopTeleportClientPlayEffectLogicT;
-	}
-
-	public void UnPackTo(ILoopTeleportClientPlayEffectLogicT _o)
-	{
-		_o.Type = Type;
-		_o.EffectConfig = new TLoopTeleportClientPlayEffectUnion();
-		_o.EffectConfig.Type = EffectConfigType;
-		switch (EffectConfigType)
-		{
-		case TLoopTeleportClientPlayEffect.ILoopTeleportClientMpcEffect:
-			_o.EffectConfig.Value = (this.EffectConfig<ILoopTeleportClientMpcEffect>().HasValue ? this.EffectConfig<ILoopTeleportClientMpcEffect>().Value.UnPack() : null);
-			break;
-		case TLoopTeleportClientPlayEffect.ILoopTeleportClientScreenEffect:
-			_o.EffectConfig.Value = (this.EffectConfig<ILoopTeleportClientScreenEffect>().HasValue ? this.EffectConfig<ILoopTeleportClientScreenEffect>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<ILoopTeleportClientPlayEffectLogic> Pack(FlatBufferBuilder builder, ILoopTeleportClientPlayEffectLogicT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TLoopTeleportClientPlayEffect effectConfig_type = ((_o.EffectConfig != null) ? _o.EffectConfig.Type : TLoopTeleportClientPlayEffect.NONE);
-		int effectConfigOffset = ((_o.EffectConfig != null) ? TLoopTeleportClientPlayEffectUnion.Pack(builder, _o.EffectConfig) : 0);
-		return CreateILoopTeleportClientPlayEffectLogic(builder, _o.Type, effectConfig_type, effectConfigOffset);
 	}
 }

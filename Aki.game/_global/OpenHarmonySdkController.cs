@@ -102,7 +102,7 @@ public class OpenHarmonySdkController : ControllerBase
 			buffer[3] = ("EngineVersion", engineVersion);
 			buffer[4] = ("GameType", 2);
 			buffer[5] = ("bVulkanSupported", flag);
-			instance.Info((ELogModule)113, (ELogAuthor)28, "[OpenHarmonySdk] InitGamePerformance", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)116, (ELogAuthor)28, "[OpenHarmonySdk] InitGamePerformance", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -126,7 +126,7 @@ public class OpenHarmonySdkController : ControllerBase
 		{
 			if (!IsInitialized)
 			{
-				Log.Instance.Warn((ELogModule)113, (ELogAuthor)28, "[OpenHarmonySdk] UpdateGameConfigInfo skip: not initialized", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)116, (ELogAuthor)28, "[OpenHarmonySdk] UpdateGameConfigInfo skip: not initialized", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			int currentValueSafely = GameSettingsManager.Instance.GetCurrentValueSafely(EFunction.MOBILERESOLUTION);

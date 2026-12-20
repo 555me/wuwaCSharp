@@ -145,11 +145,13 @@ public class InputActionMapping
 		}
 	}
 
-	public void SwitchKeysByBindingType(EInputBindingType bindingType)
+	public void SwitchKeysByBindingType(EInputBindingType bindingType, bool allowDiff, HashSet<string> combinationChangedActionNames)
 	{
+		using InputActionKeyChangeBatch.Scope scope = InputActionKeyChangeBatch.Begin();
 		foreach (InputActionBinding value in ActionBindingMap.Values)
 		{
-			value.SwitchKeysByBindingType(bindingType);
+			value.SwitchKeysByBindingType(bindingType, allowDiff, combinationChangedActionNames);
 		}
+		scope.Complete();
 	}
 }

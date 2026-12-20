@@ -11,7 +11,7 @@ public sealed class KurotatoUpgradeRewardNotify : IMessage<KurotatoUpgradeReward
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PanelPbDataFieldNumber = 15;
+	public const int PanelPbDataFieldNumber = 3;
 
 	private KurotatoItemRewardPanelPbData panelPbData_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoUpgradeRewardNotify : IMessage<KurotatoUpgradeReward
 	{
 		if (panelPbData_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)PanelPbData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class KurotatoUpgradeRewardNotify : IMessage<KurotatoUpgradeReward
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -36,15 +36,15 @@ public class LevelFlowPreload : LevelFlowActionBase
 		{
 			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0027: Expected Obj, but got Unknown
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0075: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			LevelFlowPreload levelFlowPreload = _003C_003E4__this;
 			try
@@ -52,6 +52,7 @@ public class LevelFlowPreload : LevelFlowActionBase
 				if (num != 0)
 				{
 					_003Cconfig_003E5__2 = (IPreloadLinkResource)params_.PreloadObjectType;
+					Log.Instance.Info((ELogModule)10, (ELogAuthor)68, "[LevelFlowPreload][PreloadLinkRes] 开始Link资源预加载", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)_003Cconfig_003E5__2.LinkResourceId)));
 				}
 				try
 				{
@@ -73,12 +74,12 @@ public class LevelFlowPreload : LevelFlowActionBase
 						_003C_003Eu__1 = default;
 						num = (_003C_003E1__state = -1);
 					}
-					val.GetResult();
-					Log.Instance.Info((ELogModule)275, (ELogAuthor)68, "[PreloadLinkRes]资源预加载完成", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)_003Cconfig_003E5__2.LinkResourceId)));
+					bool result = val.GetResult();
+					Log.Instance.Info((ELogModule)278, (ELogAuthor)68, result ? "[PreloadLinkRes]资源预加载完成" : "[PreloadLinkRes]资源预加载失败", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)_003Cconfig_003E5__2.LinkResourceId)));
 				}
 				catch
 				{
-					Log.Instance.Info((ELogModule)275, (ELogAuthor)68, "[PreloadLinkRes]资源预加载失败", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)_003Cconfig_003E5__2.LinkResourceId)));
+					Log.Instance.Info((ELogModule)278, (ELogAuthor)68, "[PreloadLinkRes]资源预加载失败", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)_003Cconfig_003E5__2.LinkResourceId)));
 				}
 				finally
 				{
@@ -165,7 +166,7 @@ public class LevelFlowPreload : LevelFlowActionBase
 				List<string> mp4s = val2.Mp4s;
 				if (mp4s == null || mp4s.Count < 1)
 				{
-					Log.Instance.Info((ELogModule)275, (ELogAuthor)46, "[VideoBp] Mp4数组异常", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)278, (ELogAuthor)46, "[VideoBp] Mp4数组异常", default(ReadOnlySpan<(string, object)>));
 					FinishExecute(isSuccess: true);
 					return;
 				}
@@ -238,14 +239,14 @@ public class LevelFlowPreload : LevelFlowActionBase
 		}
 		if (list2.Count <= 0)
 		{
-			Log.Instance.Info((ELogModule)275, (ELogAuthor)49, "[PreloadRole] 无预加载实体", new ReadOnlySpan<(string, object)>(("RoleIdList", (object)string.Join(",", list))));
+			Log.Instance.Info((ELogModule)278, (ELogAuthor)49, "[PreloadRole] 无预加载实体", new ReadOnlySpan<(string, object)>(("RoleIdList", (object)string.Join(",", list))));
 			FinishExecute(isSuccess: true);
 			return;
 		}
-		Log.Instance.Info((ELogModule)275, (ELogAuthor)49, "[PreloadRole] 开始等待实体加载", new ReadOnlySpan<(string, object)>(("CreatureDataIdList", (object)string.Join(",", list2))));
+		Log.Instance.Info((ELogModule)278, (ELogAuthor)49, "[PreloadRole] 开始等待实体加载", new ReadOnlySpan<(string, object)>(("CreatureDataIdList", (object)string.Join(",", list2))));
 		WaitEntityTask.Create("LevelEventPreloadRole.ExecuteNew", list2, (bool? result) =>
 		{
-			Log.Instance.Info((ELogModule)275, (ELogAuthor)49, "[PreloadRole] 实体加载结束", new ReadOnlySpan<(string, object)>(("Result", (object)result)));
+			Log.Instance.Info((ELogModule)278, (ELogAuthor)49, "[PreloadRole] 实体加载结束", new ReadOnlySpan<(string, object)>(("Result", (object)result)));
 			FinishExecute(isSuccess: true);
 		});
 	}

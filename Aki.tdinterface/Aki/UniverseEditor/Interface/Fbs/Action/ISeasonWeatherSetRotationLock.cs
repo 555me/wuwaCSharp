@@ -21,11 +21,6 @@ public struct ISeasonWeatherSetRotationLock : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISeasonWeatherSetRotationLock GetRootAsISeasonWeatherSetRotationLock(ByteBuffer _bb)
 	{
 		return GetRootAsISeasonWeatherSetRotationLock(_bb, default);
@@ -47,53 +42,5 @@ public struct ISeasonWeatherSetRotationLock : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISeasonWeatherSetRotationLock> CreateISeasonWeatherSetRotationLock(FlatBufferBuilder builder, bool IsLocked = false)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddIsLocked(builder, IsLocked);
-		return EndISeasonWeatherSetRotationLock(builder);
-	}
-
-	public static void StartISeasonWeatherSetRotationLock(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddIsLocked(FlatBufferBuilder builder, bool isLocked)
-	{
-		builder.AddBool(0, isLocked, false);
-	}
-
-	public static Offset<ISeasonWeatherSetRotationLock> EndISeasonWeatherSetRotationLock(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISeasonWeatherSetRotationLock>(builder.EndTable());
-	}
-
-	public ISeasonWeatherSetRotationLockT UnPack()
-	{
-		ISeasonWeatherSetRotationLockT seasonWeatherSetRotationLockT = new ISeasonWeatherSetRotationLockT();
-		UnPackTo(seasonWeatherSetRotationLockT);
-		return seasonWeatherSetRotationLockT;
-	}
-
-	public void UnPackTo(ISeasonWeatherSetRotationLockT _o)
-	{
-		_o.IsLocked = IsLocked;
-	}
-
-	public static Offset<ISeasonWeatherSetRotationLock> Pack(FlatBufferBuilder builder, ISeasonWeatherSetRotationLockT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISeasonWeatherSetRotationLock(builder, _o.IsLocked);
 	}
 }

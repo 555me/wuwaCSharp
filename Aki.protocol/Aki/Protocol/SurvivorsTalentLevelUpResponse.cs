@@ -11,11 +11,11 @@ public sealed class SurvivorsTalentLevelUpResponse : IMessage<SurvivorsTalentLev
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int LevelFieldNumber = 12;
+	public const int LevelFieldNumber = 15;
 
 	private int level_;
 
@@ -153,12 +153,12 @@ public sealed class SurvivorsTalentLevelUpResponse : IMessage<SurvivorsTalentLev
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (Level != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Level);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SurvivorsTalentLevelUpResponse : IMessage<SurvivorsTalentLev
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 96u:
+			case 120u:
 				Level = input.ReadInt32();
 				break;
 			}

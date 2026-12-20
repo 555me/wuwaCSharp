@@ -11,11 +11,11 @@ public sealed class RoleSkinChangeNotify : IMessage<RoleSkinChangeNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 2;
+	public const int RoleIdFieldNumber = 6;
 
 	private int roleId_;
 
-	public const int SkinIdFieldNumber = 13;
+	public const int SkinIdFieldNumber = 5;
 
 	private int skinId_;
 
@@ -151,15 +151,15 @@ public sealed class RoleSkinChangeNotify : IMessage<RoleSkinChangeNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(RoleId);
-		}
 		if (SkinId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(SkinId);
+		}
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoleSkinChangeNotify : IMessage<RoleSkinChangeNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				RoleId = input.ReadInt32();
-				break;
-			case 104u:
+			case 40u:
 				SkinId = input.ReadInt32();
+				break;
+			case 48u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

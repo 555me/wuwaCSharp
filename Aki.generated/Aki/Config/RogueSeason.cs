@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct RogueSeason : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? InstanceDungeonListCache;
+	private Dictionary<int, IntArray>? InstanceDungeonListCache;
 
-	private FrozenDictionary<int, string>? InstanceDungeonTypeNameCache;
+	private Dictionary<int, string>? InstanceDungeonTypeNameCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -336,7 +335,7 @@ public struct RogueSeason : IFlatbufferObject
 	{
 		if (InstanceDungeonListCache == null)
 		{
-			InstanceDungeonListCache = InstanceDungeonListIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			InstanceDungeonListCache = InstanceDungeonListIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -344,19 +343,7 @@ public struct RogueSeason : IFlatbufferObject
 	{
 		if (InstanceDungeonTypeNameCache == null)
 		{
-			InstanceDungeonTypeNameCache = InstanceDungeonTypeNameIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			InstanceDungeonTypeNameCache = InstanceDungeonTypeNameIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetInstanceDungeonListFrozenDict()
-	{
-		EnsureInstanceDungeonListCacheIfNeeded();
-		return InstanceDungeonListCache;
-	}
-
-	public FrozenDictionary<int, string> GetInstanceDungeonTypeNameFrozenDict()
-	{
-		EnsureInstanceDungeonTypeNameCacheIfNeeded();
-		return InstanceDungeonTypeNameCache;
 	}
 }

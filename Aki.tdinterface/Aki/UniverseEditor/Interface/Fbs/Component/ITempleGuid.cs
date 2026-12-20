@@ -21,11 +21,6 @@ public struct ITempleGuid : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITempleGuid GetRootAsITempleGuid(ByteBuffer _bb)
 	{
 		return GetRootAsITempleGuid(_bb, default);
@@ -47,53 +42,5 @@ public struct ITempleGuid : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITempleGuid> CreateITempleGuid(FlatBufferBuilder builder, int TempleGuid = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddTempleGuid(builder, TempleGuid);
-		return EndITempleGuid(builder);
-	}
-
-	public static void StartITempleGuid(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddTempleGuid(FlatBufferBuilder builder, int templeGuid)
-	{
-		builder.AddInt(0, templeGuid, 0);
-	}
-
-	public static Offset<ITempleGuid> EndITempleGuid(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITempleGuid>(builder.EndTable());
-	}
-
-	public ITempleGuidT UnPack()
-	{
-		ITempleGuidT templeGuidT = new ITempleGuidT();
-		UnPackTo(templeGuidT);
-		return templeGuidT;
-	}
-
-	public void UnPackTo(ITempleGuidT _o)
-	{
-		_o.TempleGuid = TempleGuid;
-	}
-
-	public static Offset<ITempleGuid> Pack(FlatBufferBuilder builder, ITempleGuidT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITempleGuid(builder, _o.TempleGuid);
 	}
 }

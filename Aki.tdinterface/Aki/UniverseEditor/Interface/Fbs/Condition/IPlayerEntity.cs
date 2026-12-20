@@ -21,11 +21,6 @@ public struct IPlayerEntity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlayerEntity GetRootAsIPlayerEntity(ByteBuffer _bb)
 	{
 		return GetRootAsIPlayerEntity(_bb, default);
@@ -47,53 +42,5 @@ public struct IPlayerEntity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPlayerEntity> CreateIPlayerEntity(FlatBufferBuilder builder, ETargetEntityType Type = ETargetEntityType.Target)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPlayerEntity(builder);
-	}
-
-	public static void StartIPlayerEntity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetEntityType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPlayerEntity> EndIPlayerEntity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlayerEntity>(builder.EndTable());
-	}
-
-	public IPlayerEntityT UnPack()
-	{
-		IPlayerEntityT playerEntityT = new IPlayerEntityT();
-		UnPackTo(playerEntityT);
-		return playerEntityT;
-	}
-
-	public void UnPackTo(IPlayerEntityT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPlayerEntity> Pack(FlatBufferBuilder builder, IPlayerEntityT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPlayerEntity(builder, _o.Type);
 	}
 }

@@ -24,6 +24,8 @@ public class PawnPerceptionComponent : EntityComponent
 
 	private bool IsEnterNearby;
 
+	private PlayerPerceptionEvent? NearbyTrackingEvent;
+
 	private TMap<int, int>? MonitorConditionIds;
 
 	private PawnSensoryInfoComponent? PawnSensoryInfo;
@@ -211,7 +213,7 @@ public class PawnPerceptionComponent : EntityComponent
 		AActor? owner = OwnActor.Owner;
 		if (owner == null || !((UnrealObject)owner).IsValid())
 		{
-			Log.Instance.Error((ELogModule)73, (ELogAuthor)7, "[PawnPerceptionComponent.OnStart] 非法Actor", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
+			Log.Instance.Error((ELogModule)75, (ELogAuthor)7, "[PawnPerceptionComponent.OnStart] 非法Actor", new ReadOnlySpan<(string, object)>(("PbDataId", (object)component.GetPbDataId())));
 			return false;
 		}
 		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.LeaveLogicRange, OnLeaveLogicRange);
@@ -224,14 +226,13 @@ public class PawnPerceptionComponent : EntityComponent
 		SceneItemNearbyTrackingComponent component = ((EntityComponent)this).Entity.GetComponent<SceneItemNearbyTrackingComponent>();
 		if (component != null)
 		{
-			int value = component.ShowRange.Value;
-			int value2 = component.HideRange.Value;
+			float value = component.ShowRange.Value;
+			float value2 = component.HideRange.Value;
 			NearbyEnable = component.EnableTracking;
 			IsEnterNearby = false;
 			PawnSensoryInfoComponent? pawnSensoryInfo = PawnSensoryInfo;
-			float enterDistance = value;
 			Entity entity = ((EntityComponent)this).Entity;
-			pawnSensoryInfo.CreatePerceptionEvent(enterDistance, (entity != null) ? entity.GameBudgetManagedToken : 0u, () =>
+			NearbyTrackingEvent = pawnSensoryInfo.CreatePerceptionEvent(value, (entity != null) ? entity.GameBudgetManagedToken : 0u, () =>
 			{
 				IsEnterNearby = true;
 				EventSystem.Instance.Emit<Entity>(EEventName.OnEnterNearbyTrackRange, ((EntityComponent)this).Entity);
@@ -241,7 +242,7 @@ public class PawnPerceptionComponent : EntityComponent
 				EventSystem.Instance.Emit<Entity>(EEventName.OnLeaveNearbyTrackRange, ((EntityComponent)this).Entity);
 			}, null, () => NearbyEnable, value2);
 			PawnSensoryInfo.SetLogicRange(value);
-			PawnSensoryInfo.SetLogicRange(value2 + 100);
+			PawnSensoryInfo.SetLogicRange(value2 + 100f);
 		}
 	}
 
@@ -257,6 +258,7 @@ public class PawnPerceptionComponent : EntityComponent
 		ForbiddenRangeEvent = null;
 		SightEvent = null;
 		GuideEvent = null;
+		NearbyTrackingEvent = null;
 		InteractEventWithTagsInternal.Clear();
 		MonitorConditionIds.Empty(0);
 		return true;
@@ -273,8 +275,27 @@ public class PawnPerceptionComponent : EntityComponent
 
 	private void OnUpdateNearbyEnable(bool enable)
 	{
+		bool nearbyEnable = NearbyEnable;
 		NearbyEnable = enable;
 		IsEnterNearby = false;
+		if (!nearbyEnable & enable)
+		{
+			ResetConditionalPerceptionEvent();
+		}
+	}
+
+	private void ResetConditionalPerceptionEvent()
+	{
+		SceneItemNearbyTrackingComponent component = ((EntityComponent)this).Entity.GetComponent<SceneItemNearbyTrackingComponent>();
+		if (component != null && component.EnableConditionalPerception)
+		{
+			uint gameBudgetManagedToken = ((EntityComponent)this).Entity.GameBudgetManagedToken;
+			if (gameBudgetManagedToken != 0 && NearbyTrackingEvent != null)
+			{
+				NearbyTrackingEvent.Unregister();
+				NearbyTrackingEvent.Register(gameBudgetManagedToken);
+			}
+		}
 	}
 
 	public string GetDebugString()
@@ -316,11 +337,19 @@ public class PawnPerceptionComponent : EntityComponent
 		IsInSightRangeInternal = pawnPerceptionComponent.IsInSightRangeInternal;
 		NearbyEnable = pawnPerceptionComponent.NearbyEnable;
 		IsEnterNearby = pawnPerceptionComponent.IsEnterNearby;
+		if (pawnPerceptionComponent.NearbyTrackingEvent == null)
+		{
+			NearbyTrackingEvent = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)NearbyTrackingEvent), "NearbyTrackingEvent"))
+		{
+			return false;
+		}
 		if (pawnPerceptionComponent.MonitorConditionIds == null)
 		{
 			MonitorConditionIds = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<int, int>(MonitorConditionIds), "MonitorConditionIds"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)MonitorConditionIds), "MonitorConditionIds"))
 		{
 			return false;
 		}

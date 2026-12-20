@@ -13,9 +13,9 @@ public sealed class PassiveSkillNotify : IMessage<PassiveSkillNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RolePassiveSkillInfoListFieldNumber = 1;
+	public const int RolePassiveSkillInfoListFieldNumber = 8;
 
-	private static readonly FieldCodec<RolePassiveSkillInfo> _repeated_rolePassiveSkillInfoList_codec = FieldCodec.ForMessage<RolePassiveSkillInfo>(10u, RolePassiveSkillInfo.Parser);
+	private static readonly FieldCodec<RolePassiveSkillInfo> _repeated_rolePassiveSkillInfoList_codec = FieldCodec.ForMessage<RolePassiveSkillInfo>(66u, RolePassiveSkillInfo.Parser);
 
 	private readonly RepeatedField<RolePassiveSkillInfo> rolePassiveSkillInfoList_ = new RepeatedField<RolePassiveSkillInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PassiveSkillNotify : IMessage<PassiveSkillNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

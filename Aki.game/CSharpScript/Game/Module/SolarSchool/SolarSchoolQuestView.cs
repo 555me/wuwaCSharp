@@ -918,7 +918,7 @@ public class SolarSchoolQuestView : SolarSchoolChildViewBase
 											_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 											buffer[0] = ("questId", current.QuestId);
 											buffer[1] = ("columnIndex", num2);
-											instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务树表现缺少数据或节点实例", (ReadOnlySpan<(string, object)>)buffer);
+											instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务树表现缺少数据或节点实例", (ReadOnlySpan<(string, object)>)buffer);
 											goto end_IL_0299;
 										}
 										dictionary.Add(current.QuestId, new SolarSchoolQuestPresentationState(questData.QuestId, questData.IsShowing, questData.IsExpired, questData.InShowTime, questData.IsUnlocked, questData.QuestFirstShow, questData.QuestFirstUnlock));
@@ -944,7 +944,7 @@ public class SolarSchoolQuestView : SolarSchoolChildViewBase
 									SolarSchoolQuestLinePlan current2 = enumerator2.Current;
 									if (!solarSchoolQuestView.Arrows[current2.QuestId].PreparePresentation(dictionary[current2.QuestId], current2))
 									{
-										Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务树节点表现准备失败", new ReadOnlySpan<(string, object)>(("questId", (object)current2.QuestId)));
+										Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务树节点表现准备失败", new ReadOnlySpan<(string, object)>(("questId", (object)current2.QuestId)));
 										goto end_IL_0299;
 									}
 								}
@@ -1002,7 +1002,7 @@ public class SolarSchoolQuestView : SolarSchoolChildViewBase
 							}
 							goto IL_059b;
 						}
-						Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务界面 Start 未触发连线事件", new ReadOnlySpan<(string, object)>(("eventName", (object)"Sequence_Iine_In")));
+						Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务界面 Start 未触发连线事件", new ReadOnlySpan<(string, object)>(("eventName", (object)"Sequence_Iine_In")));
 						goto end_IL_0075;
 						IL_03d0:
 						val2.GetResult();
@@ -1044,7 +1044,7 @@ public class SolarSchoolQuestView : SolarSchoolChildViewBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("appearingQuestIds", _003Cplan_003E5__5.AppearingQuestIds);
 						buffer2[1] = ("unlockingQuestIds", _003Cplan_003E5__5.UnlockingQuestIds);
-						instance2.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务首次表现记录写入失败", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务首次表现记录写入失败", (ReadOnlySpan<(string, object)>)buffer2);
 					}
 					_003Cplan_003E5__5 = null;
 					_003CnewNodes_003E5__6 = default;

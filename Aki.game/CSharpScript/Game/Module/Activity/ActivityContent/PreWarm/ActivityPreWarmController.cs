@@ -45,7 +45,7 @@ public class ActivityPreWarmController : ActivityControllerBase
 		int? num = ActivityPreWarmModel.Instance?.GetProgressId();
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)296, (ELogAuthor)88, "找不到当前正在进行的id", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)299, (ELogAuthor)88, "找不到当前正在进行的id", default(ReadOnlySpan<(string, object)>));
 			return UniTask.FromResult<bool>(false);
 		}
 		IActivityPreWarmParam param = new IActivityPreWarmParam
@@ -55,7 +55,7 @@ public class ActivityPreWarmController : ActivityControllerBase
 			ActivityId = Data?.Id
 		};
 		UiManager.Instance.OpenView(viewName, param);
-		Log.Instance.Info((ELogModule)296, (ELogAuthor)88, "打开预热活动界面（解析）", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)299, (ELogAuthor)88, "打开预热活动界面（解析）", default(ReadOnlySpan<(string, object)>));
 		return UniTask.FromResult<bool>(true);
 	}
 

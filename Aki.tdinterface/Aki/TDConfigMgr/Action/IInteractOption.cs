@@ -12,6 +12,10 @@ public class IInteractOption
 
 	protected IInteractOption_SetValue? PocoInterface;
 
+	private IInteractIconStyleVisionSetSelect _IconStyleTypeCache;
+
+	private bool _IconStyleTypeInited;
+
 	private VectorInfo _InteractPointOffsetCache;
 
 	private bool _InteractPointOffsetInited;
@@ -81,6 +85,32 @@ public class IInteractOption
 		set
 		{
 			GetOrCreatePoco().Icon = value;
+		}
+	}
+
+	public virtual IInteractIconStyleVisionSetSelect? IconStyleType
+	{
+		get
+		{
+			if (_IconStyleTypeInited)
+			{
+				return _IconStyleTypeCache;
+			}
+			_IconStyleTypeInited = true;
+			if (FbInstance != null)
+			{
+				_IconStyleTypeCache = IInteractIconStyleVisionSetSelect.Create(FbInstance.IconStyleType);
+			}
+			else
+			{
+				_IconStyleTypeCache = PocoInterface?.IconStyleType;
+			}
+			return _IconStyleTypeCache;
+		}
+		set
+		{
+			GetOrCreatePoco().IconStyleType = value;
+			_IconStyleTypeInited = false;
 		}
 	}
 
@@ -372,7 +402,7 @@ public class IInteractOption
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IInteractOption 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IInteractOption_SetValue());
 	}
@@ -408,6 +438,7 @@ public class IInteractOption
 			Guid = Guid,
 			Type = Type,
 			Icon = Icon,
+			IconStyleType = IconStyleType,
 			TidContent = TidContent,
 			InteractPointOffset = InteractPointOffset,
 			Condition = Condition,

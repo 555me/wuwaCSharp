@@ -73,7 +73,7 @@ public class SlidingBlocksGlobal : IStaticVariableResetter
 				Bp_Tetris_C? settingDataAsset3 = _settingDataAsset;
 				if (settingDataAsset3 == null || !((UnrealObject)settingDataAsset3).IsValid())
 				{
-					Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "Load Setting Failed", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/Tetris/DA_TetrisSetting.DA_TetrisSetting")));
+					Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "Load Setting Failed", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/Tetris/DA_TetrisSetting.DA_TetrisSetting")));
 				}
 				settingDataAsset2 = _settingDataAsset;
 				end_IL_0007:;
@@ -119,7 +119,7 @@ public class SlidingBlocksGlobal : IStaticVariableResetter
 			{
 				return _settingDataAsset;
 			}
-			Log.Instance.Error((ELogModule)326, (ELogAuthor)19, "SettingDataAsset is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)329, (ELogAuthor)19, "SettingDataAsset is null", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 	}

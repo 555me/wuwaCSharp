@@ -27,13 +27,13 @@ public class BulletLogicBulletCollisionController : BulletLogicController<LogicD
 		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
 		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0377: Unknown result type (might be due to invalid IL or missing references)
-		//IL_037d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0386: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d1: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
 		//IL_021e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
@@ -43,16 +43,16 @@ public class BulletLogicBulletCollisionController : BulletLogicController<LogicD
 		//IL_023c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0241: Unknown result type (might be due to invalid IL or missing references)
 		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0424: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0476: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0405: Unknown result type (might be due to invalid IL or missing references)
+		//IL_040a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0410: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0415: Unknown result type (might be due to invalid IL or missing references)
+		//IL_041e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0423: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0427: Unknown result type (might be due to invalid IL or missing references)
+		//IL_042c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0469: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04bb: Unknown result type (might be due to invalid IL or missing references)
 		if (BulletInfo.AttackerId != otherBulletInfo.AttackerId)
 		{
 			return;
@@ -139,7 +139,7 @@ public class BulletLogicBulletCollisionController : BulletLogicController<LogicD
 		if (LogicController.ScreenShake != (TSoftClassPtr<UCameraShakeBase>)null)
 		{
 			TSoftClassPtr<UObject> val6 = LogicController.ScreenShake.As<UObject>();
-			if (UKismetSystemLibrary.IsValidSoftClassReference(ref val6) && CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(BulletInfo.AttackerHandle))
+			if (UKismetSystemLibrary.IsValidSoftClassReference(ref val6) && CharacterUtils.CanCharacterMonsterOrSummonedDisplayEffect(BulletInfo.AttackerHandle) && BulletUtil.CheckAttackerAiControlEffective(BulletInfo))
 			{
 				ResourceSystem.Instance.LoadAsync<UClass>(((FSoftObjectPtr)LogicController.ScreenShake).ToAssetPathName(), (Action<UClass, string>)((UClass? shakeType, string path) =>
 				{
@@ -152,7 +152,7 @@ public class BulletLogicBulletCollisionController : BulletLogicController<LogicD
 				}), 100, "js_undefined");
 			}
 		}
-		if ((UnrealScriptStructProxy)(object)LogicController.CameraModified != (UnrealScriptStructProxy)null)
+		if ((UnrealScriptStructProxy)(object)LogicController.CameraModified != (UnrealScriptStructProxy)null && (LogicController.CameraModified.摄像机配置.IsAiControlModifier || !CameraUtility.CheckIsAiControlRole((Entity?)(object)BulletInfo.AttackerHandle?.Entity)))
 		{
 			((Entity)CameraController.Instance.MainModel.FightCamera).GetComponent<FightCameraLogicComponent>().ApplyCameraModify(null, LogicController.CameraModified.持续时间, LogicController.CameraModified.淡入时间, LogicController.CameraModified.淡出时间, LogicController.CameraModified.摄像机配置, null);
 		}
@@ -202,7 +202,7 @@ public class BulletLogicBulletCollisionController : BulletLogicController<LogicD
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BulletId", BulletInfo.BulletRowName);
 			buffer[1] = ("Shape", shape);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "子弹互撞：生成位置配置为“GB外径上朝向引信方向的点”时，子弹形状必须为球形或圆柱", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "子弹互撞：生成位置配置为“GB外径上朝向引信方向的点”时，子弹形状必须为球形或圆柱", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		double x = BulletInfo.Size.X;

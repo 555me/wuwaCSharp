@@ -6,11 +6,12 @@ public static class EEnterOrbitalCameraTypeExtensions
 {
 	public static string ToEnumString(this EEnterOrbitalCameraType value)
 	{
-		if (value == EEnterOrbitalCameraType.ControlByMove)
+		return value switch
 		{
-			return "ControlByMove";
-		}
-		return value.ToString();
+			EEnterOrbitalCameraType.ControlByMove => "ControlByMove", 
+			EEnterOrbitalCameraType.ControlBySpline => "ControlBySpline", 
+			_ => value.ToString(), 
+		};
 	}
 
 	public static EEnterOrbitalCameraType FromString(string name)
@@ -29,27 +30,36 @@ public static class EEnterOrbitalCameraTypeExtensions
 			value = EEnterOrbitalCameraType.ControlByMove;
 			return false;
 		}
-		if (name == "ControlByMove")
+		if (!(name == "ControlByMove"))
 		{
+			if (name == "ControlBySpline")
+			{
+				value = EEnterOrbitalCameraType.ControlBySpline;
+				return true;
+			}
 			value = EEnterOrbitalCameraType.ControlByMove;
-			return true;
+			return false;
 		}
 		value = EEnterOrbitalCameraType.ControlByMove;
-		return false;
+		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[1] { "ControlByMove" };
+		return new string[2] { "ControlByMove", "ControlBySpline" };
 	}
 
 	public static EEnterOrbitalCameraType[] GetValues()
 	{
-		return new EEnterOrbitalCameraType[1];
+		return new EEnterOrbitalCameraType[2]
+		{
+			EEnterOrbitalCameraType.ControlByMove,
+			EEnterOrbitalCameraType.ControlBySpline
+		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[1] { "ControlByMove" };
+		return new string[2] { "ControlByMove", "ControlBySpline" };
 	}
 }

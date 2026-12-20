@@ -21,11 +21,6 @@ public struct ITriggeredVehicle : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITriggeredVehicle GetRootAsITriggeredVehicle(ByteBuffer _bb)
 	{
 		return GetRootAsITriggeredVehicle(_bb, default);
@@ -47,53 +42,5 @@ public struct ITriggeredVehicle : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITriggeredVehicle> CreateITriggeredVehicle(FlatBufferBuilder builder, ETargetVehicle Type = ETargetVehicle.Current)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITriggeredVehicle(builder);
-	}
-
-	public static void StartITriggeredVehicle(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetVehicle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITriggeredVehicle> EndITriggeredVehicle(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITriggeredVehicle>(builder.EndTable());
-	}
-
-	public ITriggeredVehicleT UnPack()
-	{
-		ITriggeredVehicleT triggeredVehicleT = new ITriggeredVehicleT();
-		UnPackTo(triggeredVehicleT);
-		return triggeredVehicleT;
-	}
-
-	public void UnPackTo(ITriggeredVehicleT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITriggeredVehicle> Pack(FlatBufferBuilder builder, ITriggeredVehicleT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITriggeredVehicle(builder, _o.Type);
 	}
 }

@@ -164,7 +164,7 @@ public class PilotThrowTargetItem : CommonMarkItem
 			item8.SetUIActive(false);
 		}
 		InitEffect();
-		Log.Instance.Info((ELogModule)309, (ELogAuthor)32, "[PilotThrowTargetItem.OnStart] 初始化目标点", new ReadOnlySpan<(string, object)>(("Id", (object)PilotThrowModel.Instance.GetCurrentInteractHookPoint())));
+		Log.Instance.Info((ELogModule)312, (ELogAuthor)32, "[PilotThrowTargetItem.OnStart] 初始化目标点", new ReadOnlySpan<(string, object)>(("Id", (object)PilotThrowModel.Instance.GetCurrentInteractHookPoint())));
 	}
 
 	private void InitEffect()
@@ -241,7 +241,7 @@ public class PilotThrowTargetItem : CommonMarkItem
 		{
 			EffectSystem.Instance.StopEffectById(EffectHandle.Value, "PilotThrowTargetItem", immediately: false);
 		}
-		Log.Instance.Info((ELogModule)309, (ELogAuthor)32, "[PilotThrowTargetItem.Close] 关闭目标点", new ReadOnlySpan<(string, object)>(("Id", (object)PilotThrowModel.Instance.GetCurrentInteractHookPoint())));
+		Log.Instance.Info((ELogModule)312, (ELogAuthor)32, "[PilotThrowTargetItem.Close] 关闭目标点", new ReadOnlySpan<(string, object)>(("Id", (object)PilotThrowModel.Instance.GetCurrentInteractHookPoint())));
 	}
 
 	public override void OnTick(float delta)

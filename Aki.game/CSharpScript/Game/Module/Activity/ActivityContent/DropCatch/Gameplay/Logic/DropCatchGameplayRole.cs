@@ -158,7 +158,7 @@ public class DropCatchGameplayRole : IRoleInstance
 		Nullable gameplayConfig = Context.GetProxy().GetGameplayConfig();
 		if (!gameplayConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "GetGameplayConfig is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "GetGameplayConfig is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		MoveDirection = EDropCatchRoleDirection.None;
@@ -171,7 +171,7 @@ public class DropCatchGameplayRole : IRoleInstance
 		Nullable dropCatchRoleById = DropCatchConfig.Instance.GetDropCatchRoleById(RoleId);
 		if (!dropCatchRoleById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, $"DropCatchRoleById is null, RoleId: {RoleId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, $"DropCatchRoleById is null, RoleId: {RoleId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		DropCatchRole value = dropCatchRoleById.Value;
@@ -350,14 +350,14 @@ public class DropCatchGameplayRole : IRoleInstance
 	{
 		ShieldTime = time * (float)TimeUtil.Instance.InverseMillisecond;
 		Context.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayShield();
-		Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "添加护盾", new ReadOnlySpan<(string, object)>(("time", (object)time)));
+		Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "添加护盾", new ReadOnlySpan<(string, object)>(("time", (object)time)));
 	}
 
 	public void RemoveShield()
 	{
 		ShieldTime = 0f;
 		Context.GetProxy().GetGameplayView()?.GetRoleView()?.GetFxView()?.PlayShieldEnd();
-		Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "移除护盾", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "移除护盾", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void UpdateShieldTime(float deltaTime)

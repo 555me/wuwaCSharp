@@ -106,7 +106,7 @@ public class PlotSequenceInertiaKeeper : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("reason", reason);
 			buffer[1] = ("velocityXY", CachedHorizontalVelocity);
-			instance.Info((ELogModule)112, (ELogAuthor)75, "[PlotSequenceInertiaKeeper] 起始水平速度过小，跳过维持", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)115, (ELogAuthor)75, "[PlotSequenceInertiaKeeper] 起始水平速度过小，跳过维持", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CachedMovementMode = TEnumAsByte<EMovementMode>.op_Implicit(movementMode);
@@ -128,7 +128,7 @@ public class PlotSequenceInertiaKeeper : Singleton
 		buffer2[3] = ("inputDirect", CachedInputDirect);
 		buffer2[4] = ("movementMode", movementMode);
 		buffer2[5] = ("inputCompDisabled", InputCompDisableHandle.HasValue);
-		instance2.Info((ELogModule)112, (ELogAuthor)75, "[PlotSequenceInertiaKeeper] 开始维持角色运动惯性", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)115, (ELogAuthor)75, "[PlotSequenceInertiaKeeper] 开始维持角色运动惯性", (ReadOnlySpan<(string, object)>)buffer2);
 		DebugPrintScreen($"开始维持 reason={reason} velocityXY={CachedHorizontalVelocity}", new FLinearColor(0f, 1f, 0f, 1f));
 	}
 
@@ -177,7 +177,7 @@ public class PlotSequenceInertiaKeeper : Singleton
 		buffer[2] = ("cachedMovementMode", cachedMovementMode);
 		buffer[3] = ("velocityCleared", baseMoveComponent != null);
 		buffer[4] = ("inputDirectCleared", characterActorComponent != null);
-		instance.Info((ELogModule)112, (ELogAuthor)75, "[PlotSequenceInertiaKeeper] 停止维持角色运动惯性", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)75, "[PlotSequenceInertiaKeeper] 停止维持角色运动惯性", (ReadOnlySpan<(string, object)>)buffer);
 		DebugPrintScreen($"停止维持 reason={reason} entityId={cachedEntityId}", new FLinearColor(1f, 0.5f, 0f, 1f));
 	}
 

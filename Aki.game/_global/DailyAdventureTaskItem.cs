@@ -334,7 +334,7 @@ public class DailyAdventureTaskItem : GridProxyAbstract<DailyAdventureTaskData>
 		}
 		if (list2.Count != 1)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "[日常探险活动] 任务奖励配置不正确", new ReadOnlySpan<(string, object)>(("TaskId", (object)Data.TaskId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "[日常探险活动] 任务奖励配置不正确", new ReadOnlySpan<(string, object)>(("TaskId", (object)Data.TaskId)));
 			return;
 		}
 		ItemGridData data2 = new ItemGridData

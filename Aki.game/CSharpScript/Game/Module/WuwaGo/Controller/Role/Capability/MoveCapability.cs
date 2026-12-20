@@ -293,7 +293,7 @@ public class MoveCapability : CapabilityBase
 					buffer[0] = ("roleId", moveCapability.Role.Id);
 					buffer[1] = ("gridId", grid.Id);
 					buffer[2] = ("occupiedUnitId", grid.OccupiedUnitId);
-					instance.Error((ELogModule)348, (ELogAuthor)19, "MoveToGrid：目标格已被占据，无法移动", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)351, (ELogAuthor)19, "MoveToGrid：目标格已被占据，无法移动", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				goto end_IL_000e;
 				IL_020e:

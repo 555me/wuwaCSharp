@@ -277,7 +277,7 @@ public class PhantomArenaRewardView(UiViewInfo info) : UiViewBase(info)
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)72, "特殊奖励不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)72, "特殊奖励不存在", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

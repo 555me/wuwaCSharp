@@ -30,14 +30,14 @@ public class DangoBrawlMobileAdapter : IDangobrawlInputAdapter
 
 	private void OnSecondFingerTouch(string _, InputDistributeDefine.ITouchData touchData, InputIdentification __)
 	{
-		Log.Instance.Info((ELogModule)345, (ELogAuthor)107, "charsiew : [旋转/Touch2] touchType=" + touchData.TouchType.ToString() + " draggingUid=" + (DragCtrl.DraggingUid?.ToString() ?? "null"), default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)348, (ELogAuthor)107, "charsiew : [旋转/Touch2] touchType=" + touchData.TouchType.ToString() + " draggingUid=" + (DragCtrl.DraggingUid?.ToString() ?? "null"), default(ReadOnlySpan<(string, object)>));
 		if (touchData.TouchType == InputDistributeDefine.ETouchType.TouchBegin)
 		{
 			int? draggingUid = DragCtrl.DraggingUid;
 			if (draggingUid.HasValue)
 			{
 				int valueOrDefault = draggingUid.GetValueOrDefault();
-				Log.Instance.Info((ELogModule)345, (ELogAuthor)107, "charsiew : [旋转/Touch2] 拖拽中第二指按下 → 旋转 uid=" + valueOrDefault, default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)348, (ELogAuthor)107, "charsiew : [旋转/Touch2] 拖拽中第二指按下 → 旋转 uid=" + valueOrDefault, default(ReadOnlySpan<(string, object)>));
 				EventSystem.Instance.Emit(EEventName.OnDangoBrawlRotateRequest, valueOrDefault);
 			}
 		}

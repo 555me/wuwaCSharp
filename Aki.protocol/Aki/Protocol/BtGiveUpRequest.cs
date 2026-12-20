@@ -11,15 +11,15 @@ public sealed class BtGiveUpRequest : IMessage<BtGiveUpRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 13;
+	public const int TreeOwnerIdFieldNumber = 2;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 11;
+	public const int TreeIncIdFieldNumber = 5;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 8;
+	public const int NodeIdFieldNumber = 4;
 
 	private int nodeId_;
 
@@ -178,20 +178,20 @@ public sealed class BtGiveUpRequest : IMessage<BtGiveUpRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(TreeOwnerId);
+		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(NodeId);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(TreeIncId);
-		}
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(TreeOwnerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class BtGiveUpRequest : IMessage<BtGiveUpRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 16u:
+				TreeOwnerId = input.ReadInt32();
+				break;
+			case 32u:
 				NodeId = input.ReadInt32();
 				break;
-			case 88u:
+			case 40u:
 				TreeIncId = input.ReadInt64();
-				break;
-			case 104u:
-				TreeOwnerId = input.ReadInt32();
 				break;
 			}
 		}

@@ -75,7 +75,7 @@ public class PayShopRechargeItem : GridProxyAbstract<IPayShopUnionData>
 
 	private void OnClickItem()
 	{
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 点击充值", new ReadOnlySpan<(string, object)>(("Id", (object)Data.PayItemId)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 点击充值", new ReadOnlySpan<(string, object)>(("Id", (object)Data.PayItemId)));
 		PayItemController.Instance.SdkPay(Data.PayItemId);
 	}
 
@@ -116,7 +116,7 @@ public class PayShopRechargeItem : GridProxyAbstract<IPayShopUnionData>
 			buffer[0] = ("订单号", notify.OrderId);
 			buffer[1] = ("道具id", notify.ItemId);
 			buffer[2] = ("道具数量", notify.ItemCount);
-			instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 充值成功,道具到账", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 充值成功,道具到账", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

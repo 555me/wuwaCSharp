@@ -13,13 +13,13 @@ public sealed class MotorLockedTechUpdateNotify : IMessage<MotorLockedTechUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeIdFieldNumber = 7;
+	public const int TreeIdFieldNumber = 11;
 
 	private int treeId_;
 
-	public const int TechFieldNumber = 14;
+	public const int TechFieldNumber = 2;
 
-	private static readonly FieldCodec<MotorTechPb> _repeated_tech_codec = FieldCodec.ForMessage<MotorTechPb>(114u, MotorTechPb.Parser);
+	private static readonly FieldCodec<MotorTechPb> _repeated_tech_codec = FieldCodec.ForMessage<MotorTechPb>(18u, MotorTechPb.Parser);
 
 	private readonly RepeatedField<MotorTechPb> tech_ = new RepeatedField<MotorTechPb>();
 
@@ -142,12 +142,12 @@ public sealed class MotorLockedTechUpdateNotify : IMessage<MotorLockedTechUpdate
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		tech_.WriteTo(ref output, _repeated_tech_codec);
 		if (TreeId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(TreeId);
 		}
-		tech_.WriteTo(ref output, _repeated_tech_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class MotorLockedTechUpdateNotify : IMessage<MotorLockedTechUpdate
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				TreeId = input.ReadInt32();
-				break;
-			case 114u:
+			case 18u:
 				tech_.AddEntriesFrom(ref input, _repeated_tech_codec);
+				break;
+			case 88u:
+				TreeId = input.ReadInt32();
 				break;
 			}
 		}

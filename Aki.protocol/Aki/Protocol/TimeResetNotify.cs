@@ -11,7 +11,7 @@ public sealed class TimeResetNotify : IMessage<TimeResetNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResetIdFieldNumber = 15;
+	public const int ResetIdFieldNumber = 13;
 
 	private int resetId_;
 
@@ -126,7 +126,7 @@ public sealed class TimeResetNotify : IMessage<TimeResetNotify>, IMessage, IEqua
 	{
 		if (ResetId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ResetId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TimeResetNotify : IMessage<TimeResetNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

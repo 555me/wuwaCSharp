@@ -11,15 +11,15 @@ public sealed class WeaponResonUpResponse : IMessage<WeaponResonUpResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int IncIdFieldNumber = 9;
+	public const int IncIdFieldNumber = 11;
 
 	private int incId_;
 
-	public const int ReaonLevelFieldNumber = 11;
+	public const int ReaonLevelFieldNumber = 4;
 
 	private int reaonLevel_;
 
@@ -178,20 +178,20 @@ public sealed class WeaponResonUpResponse : IMessage<WeaponResonUpResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IncId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(IncId);
-		}
 		if (ReaonLevel != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ReaonLevel);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class WeaponResonUpResponse : IMessage<WeaponResonUpResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				IncId = input.ReadInt32();
-				break;
-			case 88u:
+			case 32u:
 				ReaonLevel = input.ReadInt32();
 				break;
-			case 120u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 88u:
+				IncId = input.ReadInt32();
 				break;
 			}
 		}

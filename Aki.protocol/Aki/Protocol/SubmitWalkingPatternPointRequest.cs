@@ -11,19 +11,19 @@ public sealed class SubmitWalkingPatternPointRequest : IMessage<SubmitWalkingPat
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 9;
+	public const int TreeOwnerIdFieldNumber = 15;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 14;
+	public const int TreeIncIdFieldNumber = 9;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 3;
+	public const int NodeIdFieldNumber = 7;
 
 	private int nodeId_;
 
-	public const int PointFieldNumber = 15;
+	public const int PointFieldNumber = 6;
 
 	private int point_;
 
@@ -205,25 +205,25 @@ public sealed class SubmitWalkingPatternPointRequest : IMessage<SubmitWalkingPat
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Point != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Point);
+		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(NodeId);
-		}
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(TreeOwnerId);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(TreeIncId);
 		}
-		if (Point != 0)
+		if (TreeOwnerId != 0)
 		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt32(Point);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class SubmitWalkingPatternPointRequest : IMessage<SubmitWalkingPat
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 48u:
+				Point = input.ReadInt32();
+				break;
+			case 56u:
 				NodeId = input.ReadInt32();
 				break;
 			case 72u:
-				TreeOwnerId = input.ReadInt32();
-				break;
-			case 112u:
 				TreeIncId = input.ReadInt64();
 				break;
 			case 120u:
-				Point = input.ReadInt32();
+				TreeOwnerId = input.ReadInt32();
 				break;
 			}
 		}

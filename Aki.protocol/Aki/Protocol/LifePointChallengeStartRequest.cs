@@ -11,7 +11,7 @@ public sealed class LifePointChallengeStartRequest : IMessage<LifePointChallenge
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 3;
+	public const int IdFieldNumber = 12;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class LifePointChallengeStartRequest : IMessage<LifePointChallenge
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class LifePointChallengeStartRequest : IMessage<LifePointChallenge
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

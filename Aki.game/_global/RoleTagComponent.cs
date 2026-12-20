@@ -79,12 +79,12 @@ public class RoleTagComponent : BaseTagComponent
 	{
 		if (tagId != 0 && oldCount != newCount)
 		{
-			if ((tagId == GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台"] || tagId == GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.后台"] || tagId == GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"]) && ((newCount > 0 && oldCount <= 0) || (newCount <= 0 && oldCount > 0)))
+			if ((tagId == GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台"] || tagId == GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.后台"] || tagId == GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台不受控制"] || tagId == GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.前台Ai控制"]) && ((newCount > 0 && oldCount <= 0) || (newCount <= 0 && oldCount > 0)))
 			{
 				GameplayTagPush val = GameplayTagPush.Create();
 				val.TagId = tagId;
 				val.TagCount = newCount;
-				CombatNet.Instance.Send((EPushMessageId)24743, ((EntityComponent)this).Entity, (IMessage)(object)val);
+				CombatNet.Instance.Send((EPushMessageId)22007, ((EntityComponent)this).Entity, (IMessage)(object)val);
 			}
 			base.OnAnyTagChanged(tagId, newCount, oldCount, exactTagId);
 			int? num = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>()?.GetPlayerId();

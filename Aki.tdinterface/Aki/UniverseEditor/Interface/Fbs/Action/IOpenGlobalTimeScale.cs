@@ -47,11 +47,6 @@ public struct IOpenGlobalTimeScale : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOpenGlobalTimeScale GetRootAsIOpenGlobalTimeScale(ByteBuffer _bb)
 	{
 		return GetRootAsIOpenGlobalTimeScale(_bb, default);
@@ -73,67 +68,5 @@ public struct IOpenGlobalTimeScale : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IOpenGlobalTimeScale> CreateIOpenGlobalTimeScale(FlatBufferBuilder builder, ESetTimeScaleType Type = ESetTimeScaleType.Open, float TimeScale = 0f, float Duration = 0f)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDuration(builder, Duration);
-		AddTimeScale(builder, TimeScale);
-		AddType(builder, Type);
-		return EndIOpenGlobalTimeScale(builder);
-	}
-
-	public static void StartIOpenGlobalTimeScale(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetTimeScaleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTimeScale(FlatBufferBuilder builder, float timeScale)
-	{
-		builder.AddFloat(1, timeScale, 0.0);
-	}
-
-	public static void AddDuration(FlatBufferBuilder builder, float duration)
-	{
-		builder.AddFloat(2, duration, 0.0);
-	}
-
-	public static Offset<IOpenGlobalTimeScale> EndIOpenGlobalTimeScale(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOpenGlobalTimeScale>(builder.EndTable());
-	}
-
-	public IOpenGlobalTimeScaleT UnPack()
-	{
-		IOpenGlobalTimeScaleT openGlobalTimeScaleT = new IOpenGlobalTimeScaleT();
-		UnPackTo(openGlobalTimeScaleT);
-		return openGlobalTimeScaleT;
-	}
-
-	public void UnPackTo(IOpenGlobalTimeScaleT _o)
-	{
-		_o.Type = Type;
-		_o.TimeScale = TimeScale;
-		_o.Duration = Duration;
-	}
-
-	public static Offset<IOpenGlobalTimeScale> Pack(FlatBufferBuilder builder, IOpenGlobalTimeScaleT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIOpenGlobalTimeScale(builder, _o.Type, _o.TimeScale, _o.Duration);
 	}
 }

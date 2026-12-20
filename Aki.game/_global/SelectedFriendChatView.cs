@@ -78,7 +78,7 @@ public class SelectedFriendChatView : UiViewBase
 
 	private void OnClickedFriendItem(int playerId)
 	{
-		Log.Instance.Info((ELogModule)151, (ELogAuthor)5, "选择玩家", new ReadOnlySpan<(string, object)>(("playerId", (object)playerId)));
+		Log.Instance.Info((ELogModule)154, (ELogAuthor)5, "选择玩家", new ReadOnlySpan<(string, object)>(("playerId", (object)playerId)));
 		if (!FriendModel.Instance.IsMyFriend(playerId))
 		{
 			ScrollingTipsController.Instance.ShowTipsById("SelectChatNoFriendText");

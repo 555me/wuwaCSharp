@@ -1,12 +1,16 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using Aki.Game.NewWorld.Character.Common.Component.Abilities.GameplayCueSFX;
 using Aki.Protocol;
 using CSharpScript.Game.Utils;
 using Google.Protobuf;
 
 public class BaseGameplayCueComponent : EntityComponent
 {
+	[StaticVariableRuleIgnore]
+	private static readonly Stat AddGameplayCueStat = Stat.Create("BaseGameplayCueComponent.AddCue", "", "");
+
 	private readonly Dictionary<long, GameplayCueBase> CueContainer = new Dictionary<long, GameplayCueBase>();
 
 	private readonly Dictionary<int, long> CuePriorityGroup = new Dictionary<int, long>();
@@ -143,7 +147,7 @@ public class BaseGameplayCueComponent : EntityComponent
 	{
 		GameplayCuePush val = GameplayCuePush.Create();
 		val.CueConfigId = cueId;
-		CombatNet.Instance.Send((EPushMessageId)21343, (Entity)(object)GetEntityHandle().Entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)28705, (Entity)(object)GetEntityHandle().Entity, (IMessage)(object)val);
 	}
 
 	[CombatListen(/*Could not decode attribute arguments.*/)]
@@ -288,8 +292,8 @@ public class BaseGameplayCueComponent : EntityComponent
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
 		GameplayCue val = cueConfig;
 		switch ((ECueType)val.CueType)
 		{
@@ -348,6 +352,18 @@ public class BaseGameplayCueComponent : EntityComponent
 			if (!isInstant)
 			{
 				return (() => new GameplayCueMotorcyclePullCollection(), GameplayCueBase.IsSingleInstance());
+			}
+			return null;
+		case ECueType.MechaRangedCollect:
+			if (!isInstant)
+			{
+				return (() => new GameplayCueMechaRangedCollect(), GameplayCueBase.IsSingleInstance());
+			}
+			return null;
+		case ECueType.MechaHookInteract:
+			if (!isInstant)
+			{
+				return (() => new GameplayCueMechaHookInteract(), GameplayCueBase.IsSingleInstance());
 			}
 			return null;
 		case ECueType.MotorcycleAssemble:

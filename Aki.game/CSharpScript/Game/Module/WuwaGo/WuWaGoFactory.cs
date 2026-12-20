@@ -445,7 +445,7 @@ public class WuWaGoFactory : IStaticVariableResetter
 					}
 					goto IL_00f6;
 				}
-				Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "创建角色失败，找不到RoleClass", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+				Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "创建角色失败，找不到RoleClass", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 				result = null;
 				goto end_IL_0007;
 				IL_0367:

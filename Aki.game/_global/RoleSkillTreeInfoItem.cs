@@ -122,7 +122,7 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__40 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -175,7 +175,7 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__40>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__41>(ref val2, ref this);
 						return;
 					}
 				}
@@ -219,7 +219,7 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayItemSequenceAsync_003Ed__103 : IAsyncStateMachine
+	private struct _003CPlayItemSequenceAsync_003Ed__104 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -255,7 +255,7 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayItemSequenceAsync_003Ed__103>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayItemSequenceAsync_003Ed__104>(ref val2, ref this);
 						return;
 					}
 				}
@@ -351,6 +351,8 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 	private bool IsShowSkillBranch;
 
 	private bool IsSkillBranchEnable;
+
+	private bool IsTrialRole;
 
 	private UiViewBase? ParentView;
 
@@ -500,17 +502,17 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__40))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__41))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__40 obj = default;
+		_003COnBeforeStartAsync_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -903,12 +905,9 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 			roleDataBase = RoleModel.Instance.GetRoleDataById(RoleSkillTreeInfoItemData.RoleId);
 		}
 		SkillData = roleDataBase.GetSkillData();
-		RoleSkillInputPanel?.Refresh(roleDataBase.GetRoleId(), roleDataBase.IsTrialRole(), showSkipButton: true);
+		IsTrialRole = roleDataBase.IsTrialRole();
+		RoleSkillInputPanel?.Refresh(roleDataBase.GetRoleId(), IsTrialRole, showSkipButton: true);
 		Refresh();
-		if (roleDataBase.IsTrialRole())
-		{
-			RefreshTrial();
-		}
 		RefreshSkillBranch();
 	}
 
@@ -933,6 +932,10 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 			break;
 		}
 		RefreshRoleBackgroundMusicSwitchItem();
+		if (IsTrialRole)
+		{
+			RefreshTrial();
+		}
 	}
 
 	private void RefreshTrial()
@@ -1999,18 +2002,18 @@ public class RoleSkillTreeInfoItem : UiPanelBase
 		LevelSequencePlayer.PlayOrReplaySequenceByName(seq);
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayItemSequenceAsync_003Ed__103))]
+	[AsyncStateMachine(typeof(_003CPlayItemSequenceAsync_003Ed__104))]
 	public UniTask PlayItemSequenceAsync(string seq)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayItemSequenceAsync_003Ed__103 obj = default;
+		_003CPlayItemSequenceAsync_003Ed__104 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.seq = seq;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayItemSequenceAsync_003Ed__103>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayItemSequenceAsync_003Ed__104>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

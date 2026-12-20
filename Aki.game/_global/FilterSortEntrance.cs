@@ -19,9 +19,12 @@ public class FilterSortEntrance<T> : UiPanelBase
 
 	protected TUpdateDataListFunction<T> UpdateList;
 
-	public FilterSortEntrance(UUIItem uiItem, TUpdateDataListFunction<T> updateList)
+	private readonly bool? DefaultIsAscending;
+
+	public FilterSortEntrance(UUIItem uiItem, TUpdateDataListFunction<T> updateList, bool? defaultIsAscending = null)
 	{
 		UpdateList = updateList;
+		DefaultIsAscending = defaultIsAscending;
 		CreateThenShowByActor(((UActorComponent)uiItem).GetOwner());
 	}
 
@@ -42,6 +45,10 @@ public class FilterSortEntrance<T> : UiPanelBase
 	{
 		FilterEntrance = new FilterEntrance<T>(GetItem(0), UpdateList);
 		SortEntrance = new SortEntrance<T>(GetItem(1), UpdateList);
+		if (DefaultIsAscending.HasValue)
+		{
+			SortEntrance.SetSortToggleState(DefaultIsAscending.Value);
+		}
 	}
 
 	public void UpdateData(EFilterSortGroupId groupId, List<T> dataList, params object[] parameters)
@@ -78,7 +85,10 @@ public class FilterSortEntrance<T> : UiPanelBase
 
 	protected override void OnBeforeDestroy()
 	{
+		FilterEntrance?.Destroy();
+		FilterEntrance = null;
 		SortEntrance?.Destroy();
+		SortEntrance = null;
 		base.OnBeforeDestroy();
 	}
 }

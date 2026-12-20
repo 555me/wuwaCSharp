@@ -23,6 +23,12 @@ public class FSoftClassPath : FSoftObjectPath, IUnrealScriptStructProxy, IUnreal
 		SubPathString = SubPath;
 	}
 
+	public FSoftClassPath(FName InAssetPathName, string SubPath)
+	{
+		AssetPathName = InAssetPathName;
+		SubPathString = SubPath;
+	}
+
 	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/CoreUObject.SoftClassPath", ref _ScriptStructPtr);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aki.Game.Module.GeneralLogicTree.Timer;
 using Aki.Protocol;
 using Aki.TDConfigMgr.Action;
 using Aki.TDConfigMgr.Quest;
@@ -59,13 +60,17 @@ public class BehaviorTreeTimerCenter
 	{
 		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0124: Expected I4, but got Unknown
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0304: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0305: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0326: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0327: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fd: Invalid comparison between Unknown and I4
+		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0305: Unknown result type (might be due to invalid IL or missing references)
 		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
 		LogicTreeTimerBase logicTreeTimerBase = null;
 		ETimerType val = default;
 		if (!ETimerTypeExtensions.TryFromString(timerType, ref val))
@@ -110,25 +115,25 @@ public class BehaviorTreeTimerCenter
 			case 6:
 			case 7:
 			case 8:
-				logicTreeTimerBase = GetTimer(timerType) as CountDownTimer;
+				logicTreeTimerBase = GetTimer(timerType);
 				if (logicTreeTimerBase == null)
 				{
 					BehaviorNodeBase node = Blackboard.GetNode(nodeId);
-					ETimerUiType uiType = (ETimerUiType)0;
+					ETimerUiType val2 = (ETimerUiType)0;
 					string uiTitle = "";
 					if (node is QuestFailedBehaviorNode { TimerUiConfig: var timerUiConfig } questFailedBehaviorNode)
 					{
-						uiType = (ETimerUiType)((timerUiConfig != null) ? ((int)timerUiConfig.UiType) : 0);
+						val2 = (ETimerUiType)((timerUiConfig != null) ? ((int)timerUiConfig.UiType) : 0);
 						ITimerUiConfig? timerUiConfig2 = questFailedBehaviorNode.TimerUiConfig;
 						uiTitle = (string.IsNullOrEmpty((timerUiConfig2 != null) ? timerUiConfig2.TidTitle : null) ? $"{Blackboard.TreeConfigId}-{nodeId}" : (PublicUtil.Instance.GetConfigTextByKey(questFailedBehaviorNode.TimerUiConfig.TidTitle) ?? $"{Blackboard.TreeConfigId}-{nodeId}"));
 					}
 					else if (node is TimerNode { TimerUiConfig: var timerUiConfig3 } timerNode)
 					{
-						uiType = (ETimerUiType)((timerUiConfig3 != null) ? ((int)timerUiConfig3.UiType) : 0);
+						val2 = (ETimerUiType)((timerUiConfig3 != null) ? ((int)timerUiConfig3.UiType) : 0);
 						ITimerUiConfig? timerUiConfig4 = timerNode.TimerUiConfig;
 						uiTitle = (string.IsNullOrEmpty((timerUiConfig4 != null) ? timerUiConfig4.TidTitle : null) ? $"{Blackboard.TreeConfigId}-{nodeId}" : (PublicUtil.Instance.GetConfigTextByKey(timerNode.TimerUiConfig.TidTitle) ?? $"{Blackboard.TreeConfigId}-{nodeId}"));
 					}
-					logicTreeTimerBase = new CountDownTimer(TreeIncId, nodeId, val, uiType, uiTitle, 20.0);
+					logicTreeTimerBase = (((int)val != 0 || (int)val2 != 8) ? ((LogicTreeTimerBase)new CountDownTimer(TreeIncId, nodeId, val, val2, uiTitle, 20.0)) : ((LogicTreeTimerBase)new MechaScoreCountDownTimer(TreeIncId, val, 20.0, GetConfiguredTotalSeconds(node))));
 					Timers[timerType] = logicTreeTimerBase;
 				}
 				break;
@@ -151,6 +156,19 @@ public class BehaviorTreeTimerCenter
 			}
 		}
 		logicTreeTimerBase?.StartShowTimer(endTime, pauseTime);
+	}
+
+	private static int? GetConfiguredTotalSeconds(BehaviorNodeBase? node)
+	{
+		if (!(node is TimerNode { TimerTotalSeconds: var timerTotalSeconds }))
+		{
+			if (!(node is QuestFailedBehaviorNode { TimerTotalSeconds: var timerTotalSeconds2 }))
+			{
+				return null;
+			}
+			return timerTotalSeconds2;
+		}
+		return timerTotalSeconds;
 	}
 
 	private void EndShowTimer(string timerType)

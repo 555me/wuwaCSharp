@@ -24,6 +24,18 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 
 	private readonly RepeatedField<long> avatarEntityIds_ = new RepeatedField<long>();
 
+	public const int WeaponAvatarIdsFieldNumber = 3;
+
+	private static readonly FieldCodec<int> _repeated_weaponAvatarIds_codec = FieldCodec.ForInt32(26u);
+
+	private readonly RepeatedField<int> weaponAvatarIds_ = new RepeatedField<int>();
+
+	public const int WeaponAvatarEntityIdsFieldNumber = 4;
+
+	private static readonly FieldCodec<long> _repeated_weaponAvatarEntityIds_codec = FieldCodec.ForInt64(34u);
+
+	private readonly RepeatedField<long> weaponAvatarEntityIds_ = new RepeatedField<long>();
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageDescriptor Descriptor => null;
@@ -39,6 +51,14 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public RepeatedField<long> AvatarEntityIds => avatarEntityIds_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<int> WeaponAvatarIds => weaponAvatarIds_;
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<long> WeaponAvatarEntityIds => weaponAvatarEntityIds_;
 
 	public static SkillAvatarComponentPb Create()
 	{
@@ -58,6 +78,8 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 	{
 		avatarIds_ = other.avatarIds_.Clone();
 		avatarEntityIds_ = other.avatarEntityIds_.Clone();
+		weaponAvatarIds_ = other.weaponAvatarIds_.Clone();
+		weaponAvatarEntityIds_ = other.weaponAvatarEntityIds_.Clone();
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -95,6 +117,14 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 		{
 			return false;
 		}
+		if (!weaponAvatarIds_.Equals(other.weaponAvatarIds_))
+		{
+			return false;
+		}
+		if (!weaponAvatarEntityIds_.Equals(other.weaponAvatarEntityIds_))
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -105,6 +135,8 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 		int num = 1;
 		num ^= ((object)avatarIds_).GetHashCode();
 		num ^= ((object)avatarEntityIds_).GetHashCode();
+		num ^= ((object)weaponAvatarIds_).GetHashCode();
+		num ^= ((object)weaponAvatarEntityIds_).GetHashCode();
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -132,6 +164,8 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 	{
 		avatarIds_.WriteTo(ref output, _repeated_avatarIds_codec);
 		avatarEntityIds_.WriteTo(ref output, _repeated_avatarEntityIds_codec);
+		weaponAvatarIds_.WriteTo(ref output, _repeated_weaponAvatarIds_codec);
+		weaponAvatarEntityIds_.WriteTo(ref output, _repeated_weaponAvatarEntityIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -145,6 +179,8 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 		int num = 0;
 		num += avatarIds_.CalculateSize(_repeated_avatarIds_codec);
 		num += avatarEntityIds_.CalculateSize(_repeated_avatarEntityIds_codec);
+		num += weaponAvatarIds_.CalculateSize(_repeated_weaponAvatarIds_codec);
+		num += weaponAvatarEntityIds_.CalculateSize(_repeated_weaponAvatarEntityIds_codec);
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -160,6 +196,8 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 		{
 			avatarIds_.Add((IEnumerable<int>)other.avatarIds_);
 			avatarEntityIds_.Add((IEnumerable<long>)other.avatarEntityIds_);
+			weaponAvatarIds_.Add((IEnumerable<int>)other.weaponAvatarIds_);
+			weaponAvatarEntityIds_.Add((IEnumerable<long>)other.weaponAvatarEntityIds_);
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -190,6 +228,14 @@ public sealed class SkillAvatarComponentPb : IMessage<SkillAvatarComponentPb>, I
 			case 16u:
 			case 18u:
 				avatarEntityIds_.AddEntriesFrom(ref input, _repeated_avatarEntityIds_codec);
+				break;
+			case 24u:
+			case 26u:
+				weaponAvatarIds_.AddEntriesFrom(ref input, _repeated_weaponAvatarIds_codec);
+				break;
+			case 32u:
+			case 34u:
+				weaponAvatarEntityIds_.AddEntriesFrom(ref input, _repeated_weaponAvatarEntityIds_codec);
 				break;
 			}
 		}

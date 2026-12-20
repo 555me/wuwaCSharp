@@ -13,13 +13,13 @@ public sealed class MotorAnimReplaySampleUdpPush : IMessage<MotorAnimReplaySampl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorAnimEntitiesFieldNumber = 13;
+	public const int MotorAnimEntitiesFieldNumber = 11;
 
-	private static readonly FieldCodec<MotorAnimEntity> _repeated_motorAnimEntities_codec = FieldCodec.ForMessage<MotorAnimEntity>(106u, MotorAnimEntity.Parser);
+	private static readonly FieldCodec<MotorAnimEntity> _repeated_motorAnimEntities_codec = FieldCodec.ForMessage<MotorAnimEntity>(90u, MotorAnimEntity.Parser);
 
 	private readonly RepeatedField<MotorAnimEntity> motorAnimEntities_ = new RepeatedField<MotorAnimEntity>();
 
-	public const int SceneOwnerIdFieldNumber = 11;
+	public const int SceneOwnerIdFieldNumber = 8;
 
 	private int sceneOwnerId_;
 
@@ -144,7 +144,7 @@ public sealed class MotorAnimReplaySampleUdpPush : IMessage<MotorAnimReplaySampl
 	{
 		if (SceneOwnerId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(SceneOwnerId);
 		}
 		motorAnimEntities_.WriteTo(ref output, _repeated_motorAnimEntities_codec);
@@ -205,10 +205,10 @@ public sealed class MotorAnimReplaySampleUdpPush : IMessage<MotorAnimReplaySampl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
+			case 64u:
 				SceneOwnerId = input.ReadInt32();
 				break;
-			case 106u:
+			case 90u:
 				motorAnimEntities_.AddEntriesFrom(ref input, _repeated_motorAnimEntities_codec);
 				break;
 			}

@@ -15,7 +15,7 @@ public sealed class BanChatNotify : IMessage<BanChatNotify>, IMessage, IEquatabl
 
 	private long banEndTime_;
 
-	public const int BanChatTypeFieldNumber = 15;
+	public const int BanChatTypeFieldNumber = 1;
 
 	private BanChatType banChatType_;
 
@@ -151,15 +151,15 @@ public sealed class BanChatNotify : IMessage<BanChatNotify>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (BanChatType != BanChatType.None)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteEnum((int)BanChatType);
+		}
 		if (BanEndTime != 0L)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteInt64(BanEndTime);
-		}
-		if (BanChatType != BanChatType.None)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)BanChatType);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BanChatNotify : IMessage<BanChatNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				BanChatType = (BanChatType)input.ReadEnum();
+				break;
 			case 24u:
 				BanEndTime = input.ReadInt64();
-				break;
-			case 120u:
-				BanChatType = (BanChatType)input.ReadEnum();
 				break;
 			}
 		}

@@ -13,15 +13,15 @@ public sealed class FishingItemAddNotify : IMessage<FishingItemAddNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NetCabinItemFieldNumber = 1;
+	public const int NetCabinItemFieldNumber = 10;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_netCabinItem_codec = FieldCodec.ForMessage<FishingItemInfo>(10u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_netCabinItem_codec = FieldCodec.ForMessage<FishingItemInfo>(82u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> netCabinItem_ = new RepeatedField<FishingItemInfo>();
 
-	public const int TempCabinItemFieldNumber = 8;
+	public const int TempCabinItemFieldNumber = 2;
 
-	private static readonly FieldCodec<FishingItemInfo> _repeated_tempCabinItem_codec = FieldCodec.ForMessage<FishingItemInfo>(66u, FishingItemInfo.Parser);
+	private static readonly FieldCodec<FishingItemInfo> _repeated_tempCabinItem_codec = FieldCodec.ForMessage<FishingItemInfo>(18u, FishingItemInfo.Parser);
 
 	private readonly RepeatedField<FishingItemInfo> tempCabinItem_ = new RepeatedField<FishingItemInfo>();
 
@@ -131,8 +131,8 @@ public sealed class FishingItemAddNotify : IMessage<FishingItemAddNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		netCabinItem_.WriteTo(ref output, _repeated_netCabinItem_codec);
 		tempCabinItem_.WriteTo(ref output, _repeated_tempCabinItem_codec);
+		netCabinItem_.WriteTo(ref output, _repeated_netCabinItem_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class FishingItemAddNotify : IMessage<FishingItemAddNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				netCabinItem_.AddEntriesFrom(ref input, _repeated_netCabinItem_codec);
-				break;
-			case 66u:
+			case 18u:
 				tempCabinItem_.AddEntriesFrom(ref input, _repeated_tempCabinItem_codec);
+				break;
+			case 82u:
+				netCabinItem_.AddEntriesFrom(ref input, _repeated_netCabinItem_codec);
 				break;
 			}
 		}

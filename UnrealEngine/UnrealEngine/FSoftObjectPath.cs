@@ -68,6 +68,12 @@ public class FSoftObjectPath : UnrealScriptStructProxy, IUnrealScriptStructProxy
 		SubPathString = SubPath;
 	}
 
+	public FSoftObjectPath(FName InAssetPathName, string SubPath)
+	{
+		AssetPathName = InAssetPathName;
+		SubPathString = SubPath;
+	}
+
 	public unsafe void SetPath(string? Path)
 	{
 		if (string.IsNullOrEmpty(Path))
@@ -127,7 +133,7 @@ public class FSoftObjectPath : UnrealScriptStructProxy, IUnrealScriptStructProxy
 		return string.Empty;
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/CoreUObject.SoftObjectPath", ref _ScriptStructPtr);
 	}
@@ -151,12 +157,12 @@ public class FSoftObjectPath : UnrealScriptStructProxy, IUnrealScriptStructProxy
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FSoftObjectPath(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FSoftObjectPath(Pointer, MemoryOwner);
 	}

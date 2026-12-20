@@ -72,7 +72,7 @@ public class ClickCardSkillOperation : NpcAiOperation
 				default:
 					if (clickCardSkillOperation.Info.SelectFighterUId != null && clickCardSkillOperation.Info.SelectFighterUId.Count != 0)
 					{
-						Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "点击卡牌技能", new ReadOnlySpan<(string, object)>(("CardId", (object)clickCardSkillOperation.Info.CardUId)));
+						Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "点击卡牌技能", new ReadOnlySpan<(string, object)>(("CardId", (object)clickCardSkillOperation.Info.CardUId)));
 						_003CopponentData_003E5__2 = PhantomArenaBattleModel.Instance.OpponentData;
 						PhantomBattleCard phantomBattleCardConfig = PhantomArenaConfig.Instance.GetPhantomBattleCardConfig(clickCardSkillOperation.Info.CardConfId);
 						if (phantomBattleCardConfig.Type == 3)
@@ -119,7 +119,7 @@ public class ClickCardSkillOperation : NpcAiOperation
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("最终手牌数量", clickCardSkillOperation.Info.HandCardNum);
 						buffer[1] = ("当前手牌数量", _003CopponentData_003E5__2.HandCardNum);
-						instance.Info((ELogModule)269, (ELogAuthor)10, "使用服务器数量", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)272, (ELogAuthor)10, "使用服务器数量", (ReadOnlySpan<(string, object)>)buffer);
 						_003CopponentData_003E5__2.RefreshHandCardNum(clickCardSkillOperation.Info.HandCardNum, fire: false);
 						val2 = proxy.OpponentArea.HandArea.RefreshHandCardNum(clickCardSkillOperation.Info.HandCardNum);
 						val = val2.GetAwaiter();
@@ -138,8 +138,8 @@ public class ClickCardSkillOperation : NpcAiOperation
 					goto IL_0256;
 					IL_0256:
 					fightId = PhantomArenaBattleModel.Instance.OpponentData.FightId;
-					PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataByNpc(fightId, clickCardSkillOperation.Info, (ENotifyMessageId)21331, isWaitEffect: false);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行点击技能附带效果", new ReadOnlySpan<(string, object)>(("CardId", (object)clickCardSkillOperation.Info.CardUId)));
+					PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataByNpc(fightId, clickCardSkillOperation.Info, (ENotifyMessageId)18019, isWaitEffect: false);
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行点击技能附带效果", new ReadOnlySpan<(string, object)>(("CardId", (object)clickCardSkillOperation.Info.CardUId)));
 					val2 = proxy.BuffEffectManager.ShowSkillEffect();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)

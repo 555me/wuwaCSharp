@@ -253,7 +253,7 @@ public class FSoftObjectPtr : UnrealProxyObject, IEqualityOperators<FSoftObjectP
 		NativeCopy(_NativePtr, FromNativePtr);
 	}
 
-	public override void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
+	public override void CopyTo(nint DestPtr)
 	{
 		NativeCopy(DestPtr, _NativePtr);
 	}

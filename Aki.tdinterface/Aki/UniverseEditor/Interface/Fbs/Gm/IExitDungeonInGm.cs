@@ -21,11 +21,6 @@ public struct IExitDungeonInGm : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IExitDungeonInGm GetRootAsIExitDungeonInGm(ByteBuffer _bb)
 	{
 		return GetRootAsIExitDungeonInGm(_bb, default);
@@ -47,53 +42,5 @@ public struct IExitDungeonInGm : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IExitDungeonInGm> CreateIExitDungeonInGm(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIExitDungeonInGm(builder);
-	}
-
-	public static void StartIExitDungeonInGm(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IExitDungeonInGm> EndIExitDungeonInGm(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IExitDungeonInGm>(builder.EndTable());
-	}
-
-	public IExitDungeonInGmT UnPack()
-	{
-		IExitDungeonInGmT exitDungeonInGmT = new IExitDungeonInGmT();
-		UnPackTo(exitDungeonInGmT);
-		return exitDungeonInGmT;
-	}
-
-	public void UnPackTo(IExitDungeonInGmT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IExitDungeonInGm> Pack(FlatBufferBuilder builder, IExitDungeonInGmT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIExitDungeonInGm(builder, _o.Type);
 	}
 }

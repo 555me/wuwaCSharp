@@ -23,6 +23,8 @@ public class StateMachine<TObject, TState> where TObject : class where TState : 
 	[StaticVariableRuleIgnore]
 	private static readonly Stat Stat3 = Stat.Create("StateMachine.Stat3");
 
+	public bool IsStarted => CurrentNode != null;
+
 	public TState? CurrentState => (CurrentNode != null) ? CurrentNode.State : default(TState);
 
 	public StateMachine(TObject owner, Action<TState, TState>? onSwitchState = null)

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct RoleInfo : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ExchangeConsumeCache;
+	private Dictionary<int, int>? ExchangeConsumeCache;
 
-	private FrozenDictionary<int, int>? SpilloverItemCache;
+	private Dictionary<int, int>? SpilloverItemCache;
 
-	private FrozenDictionary<int, int>? SpiloverCompensateCache;
+	private Dictionary<int, int>? SpiloverCompensateCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -278,11 +277,37 @@ public struct RoleInfo : IFlatbufferObject
 		}
 	}
 
-	public string RoleStand
+	public int CardOffsetOnMechaHudLength
 	{
 		get
 		{
 			int num = __p.__offset(44);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public int CardScaleOnMechaHudLength
+	{
+		get
+		{
+			int num = __p.__offset(46);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public string RoleStand
+	{
+		get
+		{
+			int num = __p.__offset(48);
 			if (num == 0)
 			{
 				return null;
@@ -295,7 +320,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(46);
+			int num = __p.__offset(50);
 			if (num == 0)
 			{
 				return null;
@@ -308,7 +333,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(48);
+			int num = __p.__offset(52);
 			if (num == 0)
 			{
 				return 0;
@@ -321,7 +346,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(50);
+			int num = __p.__offset(54);
 			if (num == 0)
 			{
 				return 0;
@@ -334,7 +359,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(52);
+			int num = __p.__offset(56);
 			if (num == 0)
 			{
 				return 0;
@@ -347,7 +372,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(54);
+			int num = __p.__offset(58);
 			if (num == 0)
 			{
 				return null;
@@ -360,7 +385,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(56);
+			int num = __p.__offset(60);
 			if (num == 0)
 			{
 				return 0;
@@ -373,7 +398,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(58);
+			int num = __p.__offset(62);
 			if (num == 0)
 			{
 				return 0;
@@ -386,7 +411,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(60);
+			int num = __p.__offset(64);
 			if (num == 0)
 			{
 				return null;
@@ -399,7 +424,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(62);
+			int num = __p.__offset(66);
 			if (num == 0)
 			{
 				return 0f;
@@ -412,7 +437,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(64);
+			int num = __p.__offset(68);
 			if (num == 0)
 			{
 				return 0;
@@ -425,7 +450,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(66);
+			int num = __p.__offset(70);
 			if (num == 0)
 			{
 				return 0;
@@ -438,7 +463,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(68);
+			int num = __p.__offset(72);
 			if (num == 0)
 			{
 				return 0;
@@ -451,7 +476,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(70);
+			int num = __p.__offset(74);
 			if (num == 0)
 			{
 				return 0;
@@ -464,7 +489,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(72);
+			int num = __p.__offset(76);
 			if (num == 0)
 			{
 				return 0;
@@ -477,7 +502,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(74);
+			int num = __p.__offset(78);
 			if (num == 0)
 			{
 				return 0;
@@ -490,7 +515,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(76);
+			int num = __p.__offset(80);
 			if (num == 0)
 			{
 				return 0;
@@ -503,7 +528,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(78);
+			int num = __p.__offset(82);
 			if (num == 0)
 			{
 				return 0;
@@ -516,7 +541,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(80);
+			int num = __p.__offset(84);
 			if (num == 0)
 			{
 				return 0;
@@ -529,7 +554,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(82);
+			int num = __p.__offset(86);
 			if (num == 0)
 			{
 				return 0;
@@ -542,7 +567,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(84);
+			int num = __p.__offset(88);
 			if (num == 0)
 			{
 				return true;
@@ -555,7 +580,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(86);
+			int num = __p.__offset(90);
 			if (num == 0)
 			{
 				return 0;
@@ -568,7 +593,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(88);
+			int num = __p.__offset(92);
 			if (num == 0)
 			{
 				return 0;
@@ -581,7 +606,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(90);
+			int num = __p.__offset(94);
 			if (num == 0)
 			{
 				return 0;
@@ -594,7 +619,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(92);
+			int num = __p.__offset(96);
 			if (num == 0)
 			{
 				return null;
@@ -607,7 +632,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(94);
+			int num = __p.__offset(98);
 			if (num == 0)
 			{
 				return null;
@@ -620,7 +645,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(96);
+			int num = __p.__offset(100);
 			if (num == 0)
 			{
 				return null;
@@ -633,7 +658,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(98);
+			int num = __p.__offset(102);
 			if (num == 0)
 			{
 				return 0;
@@ -646,7 +671,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(100);
+			int num = __p.__offset(104);
 			if (num == 0)
 			{
 				return 0;
@@ -659,7 +684,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(102);
+			int num = __p.__offset(106);
 			if (num == 0)
 			{
 				return null;
@@ -672,7 +697,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(104);
+			int num = __p.__offset(108);
 			if (num == 0)
 			{
 				return null;
@@ -685,7 +710,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(106);
+			int num = __p.__offset(110);
 			if (num == 0)
 			{
 				return 0;
@@ -698,7 +723,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(108);
+			int num = __p.__offset(112);
 			if (num == 0)
 			{
 				return null;
@@ -711,7 +736,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(110);
+			int num = __p.__offset(114);
 			if (num == 0)
 			{
 				return null;
@@ -724,7 +749,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(112);
+			int num = __p.__offset(116);
 			if (num == 0)
 			{
 				return 0;
@@ -737,7 +762,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(114);
+			int num = __p.__offset(118);
 			if (num == 0)
 			{
 				return null;
@@ -750,7 +775,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(116);
+			int num = __p.__offset(120);
 			if (num == 0)
 			{
 				return 0;
@@ -763,7 +788,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(118);
+			int num = __p.__offset(122);
 			if (num == 0)
 			{
 				return true;
@@ -776,7 +801,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(120);
+			int num = __p.__offset(124);
 			if (num == 0)
 			{
 				return 0;
@@ -789,7 +814,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(122);
+			int num = __p.__offset(126);
 			if (num == 0)
 			{
 				return false;
@@ -802,7 +827,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(124);
+			int num = __p.__offset(128);
 			if (num == 0)
 			{
 				return null;
@@ -815,7 +840,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(126);
+			int num = __p.__offset(130);
 			if (num == 0)
 			{
 				return 0;
@@ -828,7 +853,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(128);
+			int num = __p.__offset(132);
 			if (num == 0)
 			{
 				return false;
@@ -841,7 +866,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(130);
+			int num = __p.__offset(134);
 			if (num == 0)
 			{
 				return 0;
@@ -854,7 +879,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(132);
+			int num = __p.__offset(136);
 			if (num == 0)
 			{
 				return 0;
@@ -867,7 +892,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(134);
+			int num = __p.__offset(138);
 			if (num == 0)
 			{
 				return 0;
@@ -880,7 +905,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(136);
+			int num = __p.__offset(140);
 			if (num == 0)
 			{
 				return false;
@@ -893,7 +918,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(138);
+			int num = __p.__offset(142);
 			if (num == 0)
 			{
 				return false;
@@ -906,7 +931,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(140);
+			int num = __p.__offset(144);
 			if (num == 0)
 			{
 				return null;
@@ -919,7 +944,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(142);
+			int num = __p.__offset(146);
 			if (num == 0)
 			{
 				return null;
@@ -932,7 +957,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(144);
+			int num = __p.__offset(148);
 			if (num == 0)
 			{
 				return 0;
@@ -945,7 +970,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(146);
+			int num = __p.__offset(150);
 			if (num == 0)
 			{
 				return false;
@@ -954,11 +979,24 @@ public struct RoleInfo : IFlatbufferObject
 		}
 	}
 
+	public int DefaultAiConfig
+	{
+		get
+		{
+			int num = __p.__offset(152);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
 	public int RoleSubTypeLength
 	{
 		get
 		{
-			int num = __p.__offset(148);
+			int num = __p.__offset(154);
 			if (num == 0)
 			{
 				return 0;
@@ -1125,29 +1163,69 @@ public struct RoleInfo : IFlatbufferObject
 		return __p.__vector_as_array<byte>(42) ?? Array.Empty<byte>();
 	}
 
+	public float CardOffsetOnMechaHud(int j)
+	{
+		int num = __p.__offset(44);
+		if (num == 0)
+		{
+			return 0f;
+		}
+		return __p.bb.GetFloat(__p.__vector(num) + j * 4);
+	}
+
+	public Span<float> GetCardOffsetOnMechaHudBytes()
+	{
+		return __p.__vector_as_span<float>(44, 4);
+	}
+
+	public float[] GetCardOffsetOnMechaHudArray()
+	{
+		return __p.__vector_as_array<float>(44) ?? Array.Empty<float>();
+	}
+
+	public float CardScaleOnMechaHud(int j)
+	{
+		int num = __p.__offset(46);
+		if (num == 0)
+		{
+			return 0f;
+		}
+		return __p.bb.GetFloat(__p.__vector(num) + j * 4);
+	}
+
+	public Span<float> GetCardScaleOnMechaHudBytes()
+	{
+		return __p.__vector_as_span<float>(46, 4);
+	}
+
+	public float[] GetCardScaleOnMechaHudArray()
+	{
+		return __p.__vector_as_array<float>(46) ?? Array.Empty<float>();
+	}
+
 	public Span<byte> GetRoleStandBytes()
 	{
-		return __p.__vector_as_span<byte>(44, 1);
+		return __p.__vector_as_span<byte>(48, 1);
 	}
 
 	public byte[] GetRoleStandArray()
 	{
-		return __p.__vector_as_array<byte>(44) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(48) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetRolePortraitBytes()
 	{
-		return __p.__vector_as_span<byte>(46, 1);
+		return __p.__vector_as_span<byte>(50, 1);
 	}
 
 	public byte[] GetRolePortraitArray()
 	{
-		return __p.__vector_as_array<byte>(46) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(50) ?? Array.Empty<byte>();
 	}
 
 	public DicIntInt? SpilloverItem(int j)
 	{
-		int num = __p.__offset(48);
+		int num = __p.__offset(52);
 		if (num == 0)
 		{
 			return null;
@@ -1157,27 +1235,27 @@ public struct RoleInfo : IFlatbufferObject
 
 	public Span<byte> GetRoleBodyBytes()
 	{
-		return __p.__vector_as_span<byte>(54, 1);
+		return __p.__vector_as_span<byte>(58, 1);
 	}
 
 	public byte[] GetRoleBodyArray()
 	{
-		return __p.__vector_as_array<byte>(54) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(58) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetCameraConfigBytes()
 	{
-		return __p.__vector_as_span<byte>(60, 1);
+		return __p.__vector_as_span<byte>(64, 1);
 	}
 
 	public byte[] GetCameraConfigArray()
 	{
-		return __p.__vector_as_array<byte>(60) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(64) ?? Array.Empty<byte>();
 	}
 
 	public int SkillBranchIds(int j)
 	{
-		int num = __p.__offset(80);
+		int num = __p.__offset(84);
 		if (num == 0)
 		{
 			return 0;
@@ -1187,17 +1265,17 @@ public struct RoleInfo : IFlatbufferObject
 
 	public Span<int> GetSkillBranchIdsBytes()
 	{
-		return __p.__vector_as_span<int>(80, 4);
+		return __p.__vector_as_span<int>(84, 4);
 	}
 
 	public int[] GetSkillBranchIdsArray()
 	{
-		return __p.__vector_as_array<int>(80) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(84) ?? Array.Empty<int>();
 	}
 
 	public DicIntInt? ExchangeConsume(int j)
 	{
-		int num = __p.__offset(86);
+		int num = __p.__offset(90);
 		if (num == 0)
 		{
 			return null;
@@ -1207,87 +1285,87 @@ public struct RoleInfo : IFlatbufferObject
 
 	public Span<byte> GetSkillDAPathBytes()
 	{
-		return __p.__vector_as_span<byte>(92, 1);
+		return __p.__vector_as_span<byte>(96, 1);
 	}
 
 	public byte[] GetSkillDAPathArray()
 	{
-		return __p.__vector_as_array<byte>(92) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(96) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetSkillLockDAPathBytes()
 	{
-		return __p.__vector_as_span<byte>(94, 1);
+		return __p.__vector_as_span<byte>(98, 1);
 	}
 
 	public byte[] GetSkillLockDAPathArray()
 	{
-		return __p.__vector_as_array<byte>(94) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(98) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetUiScenePerformanceABPBytes()
 	{
-		return __p.__vector_as_span<byte>(96, 1);
+		return __p.__vector_as_span<byte>(100, 1);
 	}
 
 	public byte[] GetUiScenePerformanceABPArray()
 	{
-		return __p.__vector_as_array<byte>(96) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(100) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetSkillEffectDABytes()
 	{
-		return __p.__vector_as_span<byte>(102, 1);
+		return __p.__vector_as_span<byte>(106, 1);
 	}
 
 	public byte[] GetSkillEffectDAArray()
 	{
-		return __p.__vector_as_array<byte>(102) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(106) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetFootStepStateBytes()
 	{
-		return __p.__vector_as_span<byte>(104, 1);
+		return __p.__vector_as_span<byte>(108, 1);
 	}
 
 	public byte[] GetFootStepStateArray()
 	{
-		return __p.__vector_as_array<byte>(104) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(108) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetAttributesDescriptionBytes()
 	{
-		return __p.__vector_as_span<byte>(108, 1);
+		return __p.__vector_as_span<byte>(112, 1);
 	}
 
 	public byte[] GetAttributesDescriptionArray()
 	{
-		return __p.__vector_as_array<byte>(108) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(112) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetIconBytes()
 	{
-		return __p.__vector_as_span<byte>(110, 1);
+		return __p.__vector_as_span<byte>(114, 1);
 	}
 
 	public byte[] GetIconArray()
 	{
-		return __p.__vector_as_array<byte>(110) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(114) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetObtainedShowDescriptionBytes()
 	{
-		return __p.__vector_as_span<byte>(114, 1);
+		return __p.__vector_as_span<byte>(118, 1);
 	}
 
 	public byte[] GetObtainedShowDescriptionArray()
 	{
-		return __p.__vector_as_array<byte>(114) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(118) ?? Array.Empty<byte>();
 	}
 
 	public float WeaponScale(int j)
 	{
-		int num = __p.__offset(120);
+		int num = __p.__offset(124);
 		if (num == 0)
 		{
 			return 0f;
@@ -1297,27 +1375,27 @@ public struct RoleInfo : IFlatbufferObject
 
 	public Span<float> GetWeaponScaleBytes()
 	{
-		return __p.__vector_as_span<float>(120, 4);
+		return __p.__vector_as_span<float>(124, 4);
 	}
 
 	public float[] GetWeaponScaleArray()
 	{
-		return __p.__vector_as_array<float>(120) ?? Array.Empty<float>();
+		return __p.__vector_as_array<float>(124) ?? Array.Empty<float>();
 	}
 
 	public Span<byte> GetCharacterVoiceBytes()
 	{
-		return __p.__vector_as_span<byte>(124, 1);
+		return __p.__vector_as_span<byte>(128, 1);
 	}
 
 	public byte[] GetCharacterVoiceArray()
 	{
-		return __p.__vector_as_array<byte>(124) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(128) ?? Array.Empty<byte>();
 	}
 
 	public string SkinDamage(int j)
 	{
-		int num = __p.__offset(134);
+		int num = __p.__offset(138);
 		if (num == 0)
 		{
 			return null;
@@ -1327,27 +1405,27 @@ public struct RoleInfo : IFlatbufferObject
 
 	public Span<byte> GetFormationSpineSkeletonDataBytes()
 	{
-		return __p.__vector_as_span<byte>(140, 1);
+		return __p.__vector_as_span<byte>(144, 1);
 	}
 
 	public byte[] GetFormationSpineSkeletonDataArray()
 	{
-		return __p.__vector_as_array<byte>(140) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(144) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetFormationSpineAtlasBytes()
 	{
-		return __p.__vector_as_span<byte>(142, 1);
+		return __p.__vector_as_span<byte>(146, 1);
 	}
 
 	public byte[] GetFormationSpineAtlasArray()
 	{
-		return __p.__vector_as_array<byte>(142) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(146) ?? Array.Empty<byte>();
 	}
 
 	public DicIntInt? SpiloverCompensate(int j)
 	{
-		int num = __p.__offset(144);
+		int num = __p.__offset(148);
 		if (num == 0)
 		{
 			return null;
@@ -1357,7 +1435,7 @@ public struct RoleInfo : IFlatbufferObject
 
 	public int RoleSubType(int j)
 	{
-		int num = __p.__offset(148);
+		int num = __p.__offset(154);
 		if (num == 0)
 		{
 			return 0;
@@ -1367,12 +1445,40 @@ public struct RoleInfo : IFlatbufferObject
 
 	public Span<int> GetRoleSubTypeBytes()
 	{
-		return __p.__vector_as_span<int>(148, 4);
+		return __p.__vector_as_span<int>(154, 4);
 	}
 
 	public int[] GetRoleSubTypeArray()
 	{
-		return __p.__vector_as_array<int>(148) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(154) ?? Array.Empty<int>();
+	}
+
+	public float[] CardOffsetOnMechaHud()
+	{
+		return GetCardOffsetOnMechaHudArray();
+	}
+
+	public IEnumerable<float> CardOffsetOnMechaHudIter()
+	{
+		int length = CardOffsetOnMechaHudLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return CardOffsetOnMechaHud(i);
+		}
+	}
+
+	public float[] CardScaleOnMechaHud()
+	{
+		return GetCardScaleOnMechaHudArray();
+	}
+
+	public IEnumerable<float> CardScaleOnMechaHudIter()
+	{
+		int length = CardScaleOnMechaHudLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return CardScaleOnMechaHud(i);
+		}
 	}
 
 	public Dictionary<int, int> ExchangeConsume()
@@ -1551,7 +1657,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		if (ExchangeConsumeCache == null)
 		{
-			ExchangeConsumeCache = ExchangeConsumeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ExchangeConsumeCache = ExchangeConsumeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1559,7 +1665,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		if (SpilloverItemCache == null)
 		{
-			SpilloverItemCache = SpilloverItemIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SpilloverItemCache = SpilloverItemIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -1567,25 +1673,7 @@ public struct RoleInfo : IFlatbufferObject
 	{
 		if (SpiloverCompensateCache == null)
 		{
-			SpiloverCompensateCache = SpiloverCompensateIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SpiloverCompensateCache = SpiloverCompensateIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetExchangeConsumeFrozenDict()
-	{
-		EnsureExchangeConsumeCacheIfNeeded();
-		return ExchangeConsumeCache;
-	}
-
-	public FrozenDictionary<int, int> GetSpilloverItemFrozenDict()
-	{
-		EnsureSpilloverItemCacheIfNeeded();
-		return SpilloverItemCache;
-	}
-
-	public FrozenDictionary<int, int> GetSpiloverCompensateFrozenDict()
-	{
-		EnsureSpiloverCompensateCacheIfNeeded();
-		return SpiloverCompensateCache;
 	}
 }

@@ -232,7 +232,7 @@ public sealed class VisualNovelMovieAction : VisualNovelAction
 					continue;
 				}
 			}
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, $"视觉小说视频帧事件不支持该行为: {action.Name}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, $"视觉小说视频帧事件不支持该行为: {action.Name}", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -243,7 +243,7 @@ public sealed class VisualNovelMovieAction : VisualNovelAction
 			BackgroundFade = Movie.BackgroundFade,
 			RemainViewWhenEnd = RemainViewWhenEnd,
 			InPlot = false,
-			ProgramSpecialConfig = (IProgramSpecialConfigBase?)(object)Movie.ProgramSpecialConfig,
+			ProgramSpecialConfig = Movie.ProgramSpecialConfig,
 			Mp4FadeOutTime = Movie.Mp4FadeOutTime,
 			BlackBorderFadeOutTime = Movie.BlackBorderFadeOutTime,
 			Mp4BlendAnim = Movie.Mp4BlendAnim,

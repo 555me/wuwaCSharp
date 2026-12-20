@@ -15,7 +15,7 @@ public sealed class ActivateBuffRequest : IMessage<ActivateBuffRequest>, IMessag
 
 	private int handle_;
 
-	public const int OnFieldNumber = 4;
+	public const int OnFieldNumber = 11;
 
 	private bool on_;
 
@@ -151,15 +151,15 @@ public sealed class ActivateBuffRequest : IMessage<ActivateBuffRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (On)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(On);
-		}
 		if (Handle != 0)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteInt32(Handle);
+		}
+		if (On)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(On);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ActivateBuffRequest : IMessage<ActivateBuffRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				On = input.ReadBool();
-				break;
 			case 40u:
 				Handle = input.ReadInt32();
+				break;
+			case 88u:
+				On = input.ReadBool();
 				break;
 			}
 		}

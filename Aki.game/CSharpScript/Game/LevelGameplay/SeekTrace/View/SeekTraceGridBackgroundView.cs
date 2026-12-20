@@ -3,9 +3,9 @@ using CSharpScript.Game.Ui;
 
 namespace CSharpScript.Game.LevelGamePlay.SeekTrace.View;
 
-public class SeekTraceGridBackgroundView : UiPanelBase, IGridProxy<bool>
+public class SeekTraceGridBackgroundView : UiPanelBase, IGridProxy<bool>, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<bool>, bool>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

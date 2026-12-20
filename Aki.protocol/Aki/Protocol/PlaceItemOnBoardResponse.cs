@@ -11,11 +11,11 @@ public sealed class PlaceItemOnBoardResponse : IMessage<PlaceItemOnBoardResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 8;
+	public const int ErrCodeFieldNumber = 7;
 
 	private ErrorCode errCode_;
 
-	public const int ToPlaceFieldNumber = 2;
+	public const int ToPlaceFieldNumber = 5;
 
 	private int toPlace_;
 
@@ -153,12 +153,12 @@ public sealed class PlaceItemOnBoardResponse : IMessage<PlaceItemOnBoardResponse
 	{
 		if (ToPlace != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ToPlace);
 		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PlaceItemOnBoardResponse : IMessage<PlaceItemOnBoardResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 40u:
 				ToPlace = input.ReadInt32();
 				break;
-			case 64u:
+			case 56u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -47,11 +47,6 @@ public struct IMatchPlayerRole : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMatchPlayerRole GetRootAsIMatchPlayerRole(ByteBuffer _bb)
 	{
 		return GetRootAsIMatchPlayerRole(_bb, default);
@@ -73,67 +68,5 @@ public struct IMatchPlayerRole : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMatchPlayerRole> CreateIMatchPlayerRole(FlatBufferBuilder builder, EMatchRoleType Type = EMatchRoleType.Player, bool MatchPhantomSkill = false, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddMatchPhantomSkill(builder, MatchPhantomSkill);
-		AddType(builder, Type);
-		return EndIMatchPlayerRole(builder);
-	}
-
-	public static void StartIMatchPlayerRole(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMatchRoleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMatchPhantomSkill(FlatBufferBuilder builder, bool matchPhantomSkill)
-	{
-		builder.AddBool(1, matchPhantomSkill, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IMatchPlayerRole> EndIMatchPlayerRole(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMatchPlayerRole>(builder.EndTable());
-	}
-
-	public IMatchPlayerRoleT UnPack()
-	{
-		IMatchPlayerRoleT matchPlayerRoleT = new IMatchPlayerRoleT();
-		UnPackTo(matchPlayerRoleT);
-		return matchPlayerRoleT;
-	}
-
-	public void UnPackTo(IMatchPlayerRoleT _o)
-	{
-		_o.Type = Type;
-		_o.MatchPhantomSkill = MatchPhantomSkill;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IMatchPlayerRole> Pack(FlatBufferBuilder builder, IMatchPlayerRoleT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMatchPlayerRole(builder, _o.Type, _o.MatchPhantomSkill, _o.NullMask);
 	}
 }

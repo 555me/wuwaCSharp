@@ -16,22 +16,22 @@ public class FlowActionOpenSimpleGameplay : FlowActionBase
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0024: Invalid comparison between Unknown and I4
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Invalid comparison between Unknown and I4
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Invalid comparison between Unknown and I4
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Invalid comparison between Unknown and I4
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Expected Obj, but got Unknown
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Invalid comparison between Unknown and I4
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Invalid comparison between Unknown and I4
-		//IL_00e1: Expected Obj, but got Unknown
-		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Expected Obj, but got Unknown
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Expected Obj, but got Unknown
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Expected Obj, but got Unknown
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Invalid comparison between Unknown and I4
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Invalid comparison between Unknown and I4
+		//IL_00ec: Expected Obj, but got Unknown
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fa: Expected Obj, but got Unknown
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Expected Obj, but got Unknown
 		ActionParams val = ActionInfo.Params;
 		OpenSimpleGameplay val2 = (OpenSimpleGameplay)(object)((val is OpenSimpleGameplay) ? val : null);
 		if (val2 == null)
@@ -75,6 +75,7 @@ public class FlowActionOpenSimpleGameplay : FlowActionBase
 					Context = context
 				};
 				UiManager.Instance.OpenViewByPlot(EUiViewName.CheckInteractionView, param);
+				FinishExecute(isSuccess: true);
 			}
 		}
 		else

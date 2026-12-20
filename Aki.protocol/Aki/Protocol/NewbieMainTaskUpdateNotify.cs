@@ -13,17 +13,17 @@ public sealed class NewbieMainTaskUpdateNotify : IMessage<NewbieMainTaskUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 3;
 
 	private int activityId_;
 
-	public const int NewbieMainTabsFieldNumber = 15;
+	public const int NewbieMainTabsFieldNumber = 10;
 
-	private static readonly FieldCodec<NewbieMainTabPb> _repeated_newbieMainTabs_codec = FieldCodec.ForMessage<NewbieMainTabPb>(122u, NewbieMainTabPb.Parser);
+	private static readonly FieldCodec<NewbieMainTabPb> _repeated_newbieMainTabs_codec = FieldCodec.ForMessage<NewbieMainTabPb>(82u, NewbieMainTabPb.Parser);
 
 	private readonly RepeatedField<NewbieMainTabPb> newbieMainTabs_ = new RepeatedField<NewbieMainTabPb>();
 
-	public const int ProgressScoreFieldNumber = 8;
+	public const int ProgressScoreFieldNumber = 6;
 
 	private int progressScore_;
 
@@ -171,12 +171,12 @@ public sealed class NewbieMainTaskUpdateNotify : IMessage<NewbieMainTaskUpdateNo
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ActivityId);
 		}
 		if (ProgressScore != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ProgressScore);
 		}
 		newbieMainTabs_.WriteTo(ref output, _repeated_newbieMainTabs_codec);
@@ -245,13 +245,13 @@ public sealed class NewbieMainTaskUpdateNotify : IMessage<NewbieMainTaskUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 64u:
+			case 48u:
 				ProgressScore = input.ReadInt32();
 				break;
-			case 122u:
+			case 82u:
 				newbieMainTabs_.AddEntriesFrom(ref input, _repeated_newbieMainTabs_codec);
 				break;
 			}

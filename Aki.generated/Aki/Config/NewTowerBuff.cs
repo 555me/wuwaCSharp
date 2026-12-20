@@ -24,20 +24,20 @@ public struct NewTowerBuff : IFlatbufferObject
 		}
 	}
 
-	public string Icon
+	public int BuffType
 	{
 		get
 		{
 			int num = __p.__offset(6);
 			if (num == 0)
 			{
-				return null;
+				return 0;
 			}
-			return __p.__string(num + __p.bb_pos);
+			return __p.bb.GetInt(num + __p.bb_pos);
 		}
 	}
 
-	public string Name
+	public string Icon
 	{
 		get
 		{
@@ -50,7 +50,7 @@ public struct NewTowerBuff : IFlatbufferObject
 		}
 	}
 
-	public string Desc
+	public string Name
 	{
 		get
 		{
@@ -63,11 +63,24 @@ public struct NewTowerBuff : IFlatbufferObject
 		}
 	}
 
-	public int DescParamLength
+	public string Desc
 	{
 		get
 		{
 			int num = __p.__offset(12);
+			if (num == 0)
+			{
+				return null;
+			}
+			return __p.__string(num + __p.bb_pos);
+		}
+	}
+
+	public int DescParamLength
+	{
+		get
+		{
+			int num = __p.__offset(14);
 			if (num == 0)
 			{
 				return 0;
@@ -80,7 +93,7 @@ public struct NewTowerBuff : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(14);
+			int num = __p.__offset(16);
 			if (num == 0)
 			{
 				return null;
@@ -119,37 +132,37 @@ public struct NewTowerBuff : IFlatbufferObject
 
 	public Span<byte> GetIconBytes()
 	{
-		return __p.__vector_as_span<byte>(6, 1);
+		return __p.__vector_as_span<byte>(8, 1);
 	}
 
 	public byte[] GetIconArray()
 	{
-		return __p.__vector_as_array<byte>(6) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(8) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetNameBytes()
 	{
-		return __p.__vector_as_span<byte>(8, 1);
+		return __p.__vector_as_span<byte>(10, 1);
 	}
 
 	public byte[] GetNameArray()
 	{
-		return __p.__vector_as_array<byte>(8) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetDescBytes()
 	{
-		return __p.__vector_as_span<byte>(10, 1);
+		return __p.__vector_as_span<byte>(12, 1);
 	}
 
 	public byte[] GetDescArray()
 	{
-		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(12) ?? Array.Empty<byte>();
 	}
 
 	public string DescParam(int j)
 	{
-		int num = __p.__offset(12);
+		int num = __p.__offset(14);
 		if (num == 0)
 		{
 			return null;
@@ -159,12 +172,12 @@ public struct NewTowerBuff : IFlatbufferObject
 
 	public Span<byte> GetSmallIconBytes()
 	{
-		return __p.__vector_as_span<byte>(14, 1);
+		return __p.__vector_as_span<byte>(16, 1);
 	}
 
 	public byte[] GetSmallIconArray()
 	{
-		return __p.__vector_as_array<byte>(14) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(16) ?? Array.Empty<byte>();
 	}
 
 	public string[] DescParam()

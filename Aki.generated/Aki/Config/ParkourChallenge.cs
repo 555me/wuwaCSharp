@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct ParkourChallenge : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RewardsCache;
+	private Dictionary<int, int>? RewardsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -236,13 +235,7 @@ public struct ParkourChallenge : IFlatbufferObject
 	{
 		if (RewardsCache == null)
 		{
-			RewardsCache = RewardsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RewardsCache = RewardsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRewardsFrozenDict()
-	{
-		EnsureRewardsCacheIfNeeded();
-		return RewardsCache;
 	}
 }

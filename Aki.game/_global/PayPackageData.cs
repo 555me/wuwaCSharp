@@ -18,6 +18,12 @@ public class PayPackageData
 
 	public int PayId;
 
+	public int OriPayId;
+
+	public string OriAmount = "";
+
+	public string OriProductId = "";
+
 	public int ItemId;
 
 	public int ItemCount;
@@ -25,6 +31,8 @@ public class PayPackageData
 	public int Sort;
 
 	public int BuyLimit;
+
+	public int BuyLimitGroup;
 
 	public int BoughtCount;
 
@@ -35,6 +43,8 @@ public class PayPackageData
 	public long BeginTime;
 
 	public long EndTime;
+
+	public long ShowEndTime;
 
 	public long UpdateTime;
 
@@ -80,19 +90,24 @@ public class PayPackageData
 
 	public void Phrase(PayGiftInfo payGiftInfo)
 	{
-		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Expected I4, but got Unknown
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ff: Expected I4, but got Unknown
 		Id = payGiftInfo.Id;
 		PayId = payGiftInfo.PayId;
+		OriPayId = payGiftInfo.OriPayId;
+		OriAmount = payGiftInfo.OriAmount ?? "";
+		OriProductId = payGiftInfo.OriProductId;
 		ItemId = payGiftInfo.ItemId;
 		ItemCount = payGiftInfo.ItemCount;
 		Sort = payGiftInfo.Sort;
 		BuyLimit = payGiftInfo.BuyLimit;
+		BuyLimitGroup = payGiftInfo.BuyLimitGroup;
 		BoughtCount = payGiftInfo.BoughtCount;
 		StageImage = payGiftInfo.StageImage ?? "";
 		ShowStageImage = payGiftInfo.ShowStageImage ?? "";
 		BeginTime = payGiftInfo.BeginTime;
 		EndTime = payGiftInfo.EndTime;
+		ShowEndTime = payGiftInfo.ShowEndTime;
 		UpdateTime = payGiftInfo.UpdateTime;
 		LastUpdateTime = payGiftInfo.LastUpdateTime;
 		UpdateType = (PayShopDefine.EPayShopUpdateType)payGiftInfo.UpdateType;
@@ -142,6 +157,7 @@ public class PayPackageData
 		case 0:
 			return PayShopDefine.EPayShopTabType.GiftBag;
 		case 3:
+		case 6:
 		case 7:
 			return (PayShopDefine.EPayShopTabType)rawShopId;
 		default:
@@ -150,7 +166,7 @@ public class PayPackageData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Id", Id);
 			buffer[1] = ("Proto_ShopId", rawShopId);
-			instance.Error((ELogModule)65, (ELogAuthor)96, "[礼包商店区分] PayPackageData unknown Proto_ShopId, fallback to GiftBag", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)67, (ELogAuthor)96, "[礼包商店区分] PayPackageData unknown Proto_ShopId, fallback to GiftBag", (ReadOnlySpan<(string, object)>)buffer);
 			return PayShopDefine.EPayShopTabType.GiftBag;
 		}
 		}
@@ -194,9 +210,9 @@ public class PayPackageData
 		{
 			return false;
 		}
-		if (!payShopGoods.CheckIfRoleSkinGoods() && !payShopGoods.CheckIfFlySkinGoods() && !payShopGoods.CheckIfMotorSkinGoods())
+		if (!payShopGoods.CheckIfRoleSkinGoods() && !payShopGoods.CheckIfFlySkinGoods() && !payShopGoods.CheckIfMotorSkinGoods() && !payShopGoods.CheckIfOrnamentGoods())
 		{
-			return payShopGoods.CheckIfOrnamentGoods();
+			return payShopGoods.CheckIfMechaSkinGoods();
 		}
 		return true;
 	}

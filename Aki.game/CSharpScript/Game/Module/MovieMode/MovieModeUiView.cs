@@ -202,7 +202,7 @@ public class MovieModeUiView : UiPanelBase
 		IMovieModeAspectOffset aspectOffset = MovieModeController.Instance.GetAspectOffset();
 		if (aspectOffset == null)
 		{
-			Log.Instance.Error((ELogModule)310, (ELogAuthor)88, "MovieModeUiView:MovieModeController.GetAspectOffset is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)313, (ELogAuthor)88, "MovieModeUiView:MovieModeController.GetAspectOffset is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		FVector2D anchorOffset = ((ULGUIBehaviour)GetButton(1)).RootUIComp.Get().GetAnchorOffset();

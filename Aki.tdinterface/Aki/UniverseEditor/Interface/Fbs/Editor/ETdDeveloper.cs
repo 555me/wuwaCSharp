@@ -24,5 +24,6 @@ public enum ETdDeveloper : byte
 	LC,
 	ZZYY,
 	LBY,
-	LYW
+	LYW,
+	ZWC
 }

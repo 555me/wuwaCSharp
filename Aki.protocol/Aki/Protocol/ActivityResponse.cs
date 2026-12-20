@@ -13,13 +13,13 @@ public sealed class ActivityResponse : IMessage<ActivityResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivitiesFieldNumber = 6;
+	public const int ActivitiesFieldNumber = 12;
 
-	private static readonly FieldCodec<ActivityData> _repeated_activities_codec = FieldCodec.ForMessage<ActivityData>(50u, ActivityData.Parser);
+	private static readonly FieldCodec<ActivityData> _repeated_activities_codec = FieldCodec.ForMessage<ActivityData>(98u, ActivityData.Parser);
 
 	private readonly RepeatedField<ActivityData> activities_ = new RepeatedField<ActivityData>();
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
@@ -145,7 +145,7 @@ public sealed class ActivityResponse : IMessage<ActivityResponse>, IMessage, IEq
 		activities_.WriteTo(ref output, _repeated_activities_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class ActivityResponse : IMessage<ActivityResponse>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 98u:
 				activities_.AddEntriesFrom(ref input, _repeated_activities_codec);
 				break;
-			case 80u:
+			case 104u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

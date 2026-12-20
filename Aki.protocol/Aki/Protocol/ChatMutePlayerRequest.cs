@@ -11,11 +11,11 @@ public sealed class ChatMutePlayerRequest : IMessage<ChatMutePlayerRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetUIDFieldNumber = 7;
+	public const int TargetUIDFieldNumber = 6;
 
 	private int targetUID_;
 
-	public const int MuteFieldNumber = 1;
+	public const int MuteFieldNumber = 10;
 
 	private bool mute_;
 
@@ -151,15 +151,15 @@ public sealed class ChatMutePlayerRequest : IMessage<ChatMutePlayerRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Mute)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(Mute);
-		}
 		if (TargetUID != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TargetUID);
+		}
+		if (Mute)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(Mute);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ChatMutePlayerRequest : IMessage<ChatMutePlayerRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Mute = input.ReadBool();
-				break;
-			case 56u:
+			case 48u:
 				TargetUID = input.ReadInt32();
+				break;
+			case 80u:
+				Mute = input.ReadBool();
 				break;
 			}
 		}

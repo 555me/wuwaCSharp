@@ -11,7 +11,7 @@ public sealed class PilotThrowOperationRequest : IMessage<PilotThrowOperationReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OpTypeFieldNumber = 10;
+	public const int OpTypeFieldNumber = 6;
 
 	private PilotThrowOperationType opType_;
 
@@ -126,7 +126,7 @@ public sealed class PilotThrowOperationRequest : IMessage<PilotThrowOperationReq
 	{
 		if (OpType != PilotThrowOperationType.Ptothrow)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)OpType);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PilotThrowOperationRequest : IMessage<PilotThrowOperationReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,13 +13,13 @@ public sealed class AdviceModifyRequest : IMessage<AdviceModifyRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 13;
+	public const int IdFieldNumber = 5;
 
 	private long id_;
 
-	public const int ContentsFieldNumber = 5;
+	public const int ContentsFieldNumber = 4;
 
-	private static readonly FieldCodec<PbAdviceContent> _repeated_contents_codec = FieldCodec.ForMessage<PbAdviceContent>(42u, PbAdviceContent.Parser);
+	private static readonly FieldCodec<PbAdviceContent> _repeated_contents_codec = FieldCodec.ForMessage<PbAdviceContent>(34u, PbAdviceContent.Parser);
 
 	private readonly RepeatedField<PbAdviceContent> contents_ = new RepeatedField<PbAdviceContent>();
 
@@ -145,7 +145,7 @@ public sealed class AdviceModifyRequest : IMessage<AdviceModifyRequest>, IMessag
 		contents_.WriteTo(ref output, _repeated_contents_codec);
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class AdviceModifyRequest : IMessage<AdviceModifyRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 34u:
 				contents_.AddEntriesFrom(ref input, _repeated_contents_codec);
 				break;
-			case 104u:
+			case 40u:
 				Id = input.ReadInt64();
 				break;
 			}

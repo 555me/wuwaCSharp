@@ -42,7 +42,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 					buffer[0] = ("type", GameplayName);
 					buffer[1] = ("key", current.Key);
 					buffer[2] = ("value", current.Value);
-					instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 玩法参数首位不是Id", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 玩法参数首位不是Id", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -51,7 +51,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 玩法缺少参数Id", new ReadOnlySpan<(string, object)>(("type", (object)GameplayName)));
+		Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 玩法缺少参数Id", new ReadOnlySpan<(string, object)>(("type", (object)GameplayName)));
 	}
 
 	protected virtual int OnExParse(IReadOnlyDictionary<string, string> parameters)
@@ -65,7 +65,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("type", GameplayName);
 		buffer[1] = ("configId", GameplayId);
-		instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 玩法开始", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 玩法开始", (ReadOnlySpan<(string, object)>)buffer);
 		OnGameplayStart();
 		if (IsRunning() && EntryStateName != string.Empty)
 		{
@@ -85,7 +85,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("type", GameplayName);
 			buffer[1] = ("configId", GameplayId);
-			instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 玩法提前交还 action，继续运行", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 玩法提前交还 action，继续运行", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (!Completed)
@@ -94,7 +94,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("configId", GameplayId);
 			buffer2[1] = ("type", GameplayName);
-			instance2.Warn((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 玩法未标记完成即结束", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 玩法未标记完成即结束", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		EndGameplay();
 	}
@@ -109,7 +109,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("type", GameplayName);
 			buffer[1] = ("configId", GameplayId);
-			instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 玩法结束", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 玩法结束", (ReadOnlySpan<(string, object)>)buffer);
 			OnGameplayEnd();
 		}
 	}
@@ -122,7 +122,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("configId", GameplayId);
 			buffer[1] = ("state", name);
-			instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 玩法已在运行，禁止注册状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 玩法已在运行，禁止注册状态", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (!States.TryAdd(name, enter))
 		{
@@ -130,7 +130,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("configId", GameplayId);
 			buffer2[1] = ("state", name);
-			instance2.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 状态重复注册", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 状态重复注册", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else if (EntryStateName == string.Empty)
 		{
@@ -150,7 +150,7 @@ public abstract class SolarSchoolGameplayBase : SolarSchoolActionBase
 				buffer[1] = ("configId", GameplayId);
 				buffer[2] = ("from", CurrentStateName);
 				buffer[3] = ("to", name);
-				instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 切换到未注册状态", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 切换到未注册状态", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

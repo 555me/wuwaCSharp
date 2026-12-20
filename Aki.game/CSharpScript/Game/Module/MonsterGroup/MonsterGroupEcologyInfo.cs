@@ -296,7 +296,7 @@ public class MonsterGroupEcologyInfo
 			buffer[0] = ("EntityId", info.EntityId);
 			buffer[1] = ("PbDataId", info.PbDataId);
 			buffer[2] = ("Result", result);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Ecology] MoveMemberToTarget 移动失败，强行设置坐标进入生态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Ecology] MoveMemberToTarget 移动失败，强行设置坐标进入生态", (ReadOnlySpan<(string, object)>)buffer);
 			CharacterAnimationComponent component = ((EntityComponent)info.ActorComp).Entity.GetComponent<CharacterAnimationComponent>();
 			Nullable val = component?.GetMeshTransform();
 			info.ActorComp?.SetActorLocationAndRotation(info.TargetLocation.ToUeVector(false), info.TargetRotator.ToUeRotator(), "MoveToInitLocationCallback");

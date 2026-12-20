@@ -13,9 +13,9 @@ public sealed class PlayerRoleVoiceSetRequest : IMessage<PlayerRoleVoiceSetReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleVoicesFieldNumber = 6;
+	public const int RoleVoicesFieldNumber = 11;
 
-	private static readonly FieldCodec<RoleVoiceSetting> _repeated_roleVoices_codec = FieldCodec.ForMessage<RoleVoiceSetting>(50u, RoleVoiceSetting.Parser);
+	private static readonly FieldCodec<RoleVoiceSetting> _repeated_roleVoices_codec = FieldCodec.ForMessage<RoleVoiceSetting>(90u, RoleVoiceSetting.Parser);
 
 	private readonly RepeatedField<RoleVoiceSetting> roleVoices_ = new RepeatedField<RoleVoiceSetting>();
 
@@ -160,7 +160,7 @@ public sealed class PlayerRoleVoiceSetRequest : IMessage<PlayerRoleVoiceSetReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

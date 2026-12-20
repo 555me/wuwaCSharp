@@ -1,4 +1,3 @@
-using System;
 using Aki.UniverseEditor.Interface.Fbs.Action;
 using Google.FlatBuffers;
 
@@ -62,11 +61,6 @@ public struct IRenderBookPage : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRenderBookPage GetRootAsIRenderBookPage(ByteBuffer _bb)
 	{
 		return GetRootAsIRenderBookPage(_bb, default);
@@ -123,119 +117,5 @@ public struct IRenderBookPage : IFlatbufferObject
 	public IVehicleEntity CenterTargetAsIVehicleEntity()
 	{
 		return this.CenterTarget<IVehicleEntity>().Value;
-	}
-
-	public Span<byte> GetAkEventBytes()
-	{
-		return __p.__vector_as_span<byte>(12, 1);
-	}
-
-	public byte[] GetAkEventArray()
-	{
-		return __p.__vector_as_array<byte>(12);
-	}
-
-	public static Offset<IRenderBookPage> CreateIRenderBookPage(FlatBufferBuilder builder, ERenderSpecifiedRangeType Type = ERenderSpecifiedRangeType.FlowerBridge, int Radius = 0, TTargetEntity CenterTarget_type = TTargetEntity.NONE, int CenterTargetOffset = 0, StringOffset AkEventOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddAkEvent(builder, AkEventOffset);
-		AddCenterTarget(builder, CenterTargetOffset);
-		AddRadius(builder, Radius);
-		AddCenterTargetType(builder, CenterTarget_type);
-		AddType(builder, Type);
-		return EndIRenderBookPage(builder);
-	}
-
-	public static void StartIRenderBookPage(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERenderSpecifiedRangeType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRadius(FlatBufferBuilder builder, int radius)
-	{
-		builder.AddInt(1, radius, 0);
-	}
-
-	public static void AddCenterTargetType(FlatBufferBuilder builder, TTargetEntity centerTargetType)
-	{
-		builder.AddByte(2, (byte)centerTargetType, (byte)0);
-	}
-
-	public static void AddCenterTarget(FlatBufferBuilder builder, int centerTargetOffset)
-	{
-		builder.AddOffset(3, centerTargetOffset, 0);
-	}
-
-	public static void AddAkEvent(FlatBufferBuilder builder, StringOffset akEventOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(4, akEventOffset.Value, 0);
-	}
-
-	public static Offset<IRenderBookPage> EndIRenderBookPage(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRenderBookPage>(builder.EndTable());
-	}
-
-	public IRenderBookPageT UnPack()
-	{
-		IRenderBookPageT renderBookPageT = new IRenderBookPageT();
-		UnPackTo(renderBookPageT);
-		return renderBookPageT;
-	}
-
-	public void UnPackTo(IRenderBookPageT _o)
-	{
-		_o.Type = Type;
-		_o.Radius = Radius;
-		_o.CenterTarget = new TTargetEntityUnion();
-		_o.CenterTarget.Type = CenterTargetType;
-		switch (CenterTargetType)
-		{
-		case TTargetEntity.IPlayerEntity:
-			_o.CenterTarget.Value = (this.CenterTarget<IPlayerEntity>().HasValue ? this.CenterTarget<IPlayerEntity>().Value.UnPack() : null);
-			break;
-		case TTargetEntity.ISelfEntity:
-			_o.CenterTarget.Value = (this.CenterTarget<ISelfEntity>().HasValue ? this.CenterTarget<ISelfEntity>().Value.UnPack() : null);
-			break;
-		case TTargetEntity.ITargetEntity:
-			_o.CenterTarget.Value = (this.CenterTarget<ITargetEntity>().HasValue ? this.CenterTarget<ITargetEntity>().Value.UnPack() : null);
-			break;
-		case TTargetEntity.ITriggeredEntity:
-			_o.CenterTarget.Value = (this.CenterTarget<ITriggeredEntity>().HasValue ? this.CenterTarget<ITriggeredEntity>().Value.UnPack() : null);
-			break;
-		case TTargetEntity.IVehicleEntity:
-			_o.CenterTarget.Value = (this.CenterTarget<IVehicleEntity>().HasValue ? this.CenterTarget<IVehicleEntity>().Value.UnPack() : null);
-			break;
-		}
-		_o.AkEvent = AkEvent;
-	}
-
-	public static Offset<IRenderBookPage> Pack(FlatBufferBuilder builder, IRenderBookPageT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TTargetEntity centerTarget_type = ((_o.CenterTarget != null) ? _o.CenterTarget.Type : TTargetEntity.NONE);
-		int centerTargetOffset = ((_o.CenterTarget != null) ? TTargetEntityUnion.Pack(builder, _o.CenterTarget) : 0);
-		StringOffset akEventOffset = ((_o.AkEvent == null) ? default(StringOffset) : builder.CreateString(_o.AkEvent));
-		return CreateIRenderBookPage(builder, _o.Type, _o.Radius, centerTarget_type, centerTargetOffset, akEventOffset);
 	}
 }

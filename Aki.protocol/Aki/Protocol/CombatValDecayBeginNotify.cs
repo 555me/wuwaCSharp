@@ -11,15 +11,15 @@ public sealed class CombatValDecayBeginNotify : IMessage<CombatValDecayBeginNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 6;
+	public const int TypeFieldNumber = 10;
 
 	private CombatValType type_;
 
-	public const int ValueFieldNumber = 13;
+	public const int ValueFieldNumber = 9;
 
 	private int value_;
 
-	public const int DecayRemainFieldNumber = 1;
+	public const int DecayRemainFieldNumber = 13;
 
 	private int decayRemain_;
 
@@ -178,20 +178,20 @@ public sealed class CombatValDecayBeginNotify : IMessage<CombatValDecayBeginNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DecayRemain != 0)
+		if (Value != 0)
 		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(DecayRemain);
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(Value);
 		}
 		if (Type != CombatValType.CvtNone)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)Type);
 		}
-		if (Value != 0)
+		if (DecayRemain != 0)
 		{
 			output.WriteRawTag((byte)104);
-			output.WriteInt32(Value);
+			output.WriteInt32(DecayRemain);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class CombatValDecayBeginNotify : IMessage<CombatValDecayBeginNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				DecayRemain = input.ReadInt32();
+			case 72u:
+				Value = input.ReadInt32();
 				break;
-			case 48u:
+			case 80u:
 				Type = (CombatValType)input.ReadEnum();
 				break;
 			case 104u:
-				Value = input.ReadInt32();
+				DecayRemain = input.ReadInt32();
 				break;
 			}
 		}

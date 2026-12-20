@@ -61,11 +61,6 @@ public struct IParallaxPointPair : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IParallaxPointPair GetRootAsIParallaxPointPair(ByteBuffer _bb)
 	{
 		return GetRootAsIParallaxPointPair(_bb, default);
@@ -87,90 +82,5 @@ public struct IParallaxPointPair : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IParallaxPointPair> CreateIParallaxPointPair(FlatBufferBuilder builder, Offset<IVectorInfo> SourcePosOffset = default(Offset<IVectorInfo>), Offset<IVectorInfo> TargetPosOffset = default(Offset<IVectorInfo>), float ErrorRange = 0f, byte NullMask = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddErrorRange(builder, ErrorRange);
-		AddTargetPos(builder, TargetPosOffset);
-		AddSourcePos(builder, SourcePosOffset);
-		AddNullMask(builder, NullMask);
-		return EndIParallaxPointPair(builder);
-	}
-
-	public static void StartIParallaxPointPair(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddSourcePos(FlatBufferBuilder builder, Offset<IVectorInfo> sourcePosOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, sourcePosOffset.Value, 0);
-	}
-
-	public static void AddTargetPos(FlatBufferBuilder builder, Offset<IVectorInfo> targetPosOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, targetPosOffset.Value, 0);
-	}
-
-	public static void AddErrorRange(FlatBufferBuilder builder, float errorRange)
-	{
-		builder.AddFloat(2, errorRange, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IParallaxPointPair> EndIParallaxPointPair(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IParallaxPointPair>(builder.EndTable());
-	}
-
-	public IParallaxPointPairT UnPack()
-	{
-		IParallaxPointPairT parallaxPointPairT = new IParallaxPointPairT();
-		UnPackTo(parallaxPointPairT);
-		return parallaxPointPairT;
-	}
-
-	public void UnPackTo(IParallaxPointPairT _o)
-	{
-		_o.SourcePos = (SourcePos.HasValue ? SourcePos.Value.UnPack() : null);
-		_o.TargetPos = (TargetPos.HasValue ? TargetPos.Value.UnPack() : null);
-		_o.ErrorRange = ErrorRange;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IParallaxPointPair> Pack(FlatBufferBuilder builder, IParallaxPointPairT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> sourcePosOffset = ((_o.SourcePos == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.SourcePos));
-		Offset<IVectorInfo> targetPosOffset = ((_o.TargetPos == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.TargetPos));
-		return CreateIParallaxPointPair(builder, sourcePosOffset, targetPosOffset, _o.ErrorRange, _o.NullMask);
 	}
 }

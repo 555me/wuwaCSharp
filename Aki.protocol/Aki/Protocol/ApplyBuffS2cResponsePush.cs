@@ -11,15 +11,15 @@ public sealed class ApplyBuffS2cResponsePush : IMessage<ApplyBuffS2cResponsePush
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int HandleFieldNumber = 10;
+	public const int HandleFieldNumber = 12;
 
 	private int handle_;
 
-	public const int IsActiveFieldNumber = 8;
+	public const int IsActiveFieldNumber = 2;
 
 	private bool isActive_;
 
@@ -180,17 +180,17 @@ public sealed class ApplyBuffS2cResponsePush : IMessage<ApplyBuffS2cResponsePush
 	{
 		if (IsActive)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(IsActive);
 		}
 		if (Handle != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(Handle);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ApplyBuffS2cResponsePush : IMessage<ApplyBuffS2cResponsePush
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 16u:
 				IsActive = input.ReadBool();
 				break;
-			case 80u:
+			case 96u:
 				Handle = input.ReadInt32();
 				break;
-			case 104u:
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

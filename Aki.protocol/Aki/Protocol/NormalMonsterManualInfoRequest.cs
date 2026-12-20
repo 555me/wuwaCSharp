@@ -11,7 +11,7 @@ public sealed class NormalMonsterManualInfoRequest : IMessage<NormalMonsterManua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DetectionIdFieldNumber = 5;
+	public const int DetectionIdFieldNumber = 10;
 
 	private int detectionId_;
 
@@ -126,7 +126,7 @@ public sealed class NormalMonsterManualInfoRequest : IMessage<NormalMonsterManua
 	{
 		if (DetectionId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(DetectionId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class NormalMonsterManualInfoRequest : IMessage<NormalMonsterManua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

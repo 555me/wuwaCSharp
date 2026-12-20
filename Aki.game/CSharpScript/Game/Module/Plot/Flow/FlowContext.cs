@@ -245,7 +245,7 @@ public class FlowContext : IStaticVariableResetter
 		array[num] = ("SubActionId", CurSubActionId);
 		num++;
 		array[num] = ("TalkId", CurTalkId);
-		instance.Error((ELogModule)112, (ELogAuthor)27, text2, new ReadOnlySpan<(string, object)>(array));
+		instance.Error((ELogModule)115, (ELogAuthor)27, text2, new ReadOnlySpan<(string, object)>(array));
 	}
 
 	public static void CreateStaticDefaultValue()

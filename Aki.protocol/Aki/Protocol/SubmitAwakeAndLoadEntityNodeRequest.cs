@@ -11,15 +11,15 @@ public sealed class SubmitAwakeAndLoadEntityNodeRequest : IMessage<SubmitAwakeAn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 2;
+	public const int TreeOwnerIdFieldNumber = 5;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 13;
+	public const int TreeIncIdFieldNumber = 12;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 9;
+	public const int NodeIdFieldNumber = 7;
 
 	private int nodeId_;
 
@@ -180,17 +180,17 @@ public sealed class SubmitAwakeAndLoadEntityNodeRequest : IMessage<SubmitAwakeAn
 	{
 		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(TreeOwnerId);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(NodeId);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class SubmitAwakeAndLoadEntityNodeRequest : IMessage<SubmitAwakeAn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 40u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 72u:
+			case 56u:
 				NodeId = input.ReadInt32();
 				break;
-			case 104u:
+			case 96u:
 				TreeIncId = input.ReadInt64();
 				break;
 			}

@@ -14,6 +14,13 @@ namespace AkiClient.Game.Aki.Render.RuntimeBP.Effect;
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
 public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealObject, IBPI_EffectInterface_C, IUnrealBlueprintInterface, IUnrealInterface
 {
+	[StructLayout(LayoutKind.Explicit, Size = 1)]
+	protected ref struct __CacheGroupFade_FunctionParams
+	{
+		[FieldOffset(0)]
+		public bool __Result;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 8)]
 	protected ref struct __GetHandle_FunctionParams
 	{
@@ -88,6 +95,13 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 	{
 		[FieldOffset(0)]
 		public bool bValue;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 4)]
+	protected ref struct __UpdateGroupFade_FunctionParams
+	{
+		[FieldOffset(0)]
+		public float Weight;
 	}
 
 	public const string __ObjectPath = "/Game/Aki/Render/RuntimeBP/Effect/BP_EffectActor.BP_EffectActor_C";
@@ -178,6 +192,14 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 
 	internal static int __PropertyOffset_InUIScene;
 
+	internal static int __PropertyOffset_GroupFadeTriggerThreshold;
+
+	internal static int __PropertyOffset_bGroupFadeInitialized;
+
+	internal static int __PropertyOffset_bGroupFadeActive;
+
+	private static nint __CacheGroupFade_NativeFunctionPtr;
+
 	private static nint __GetHandle_NativeFunctionPtr;
 
 	private static nint __AfterSpawnEffect_NativeFunctionPtr;
@@ -200,9 +222,9 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 
 	private static nint __UserConstructionScript_NativeFunctionPtr;
 
-	private static nint __SetHandle_NativeFunctionPtr;
-
 	private static nint __RemoveHandle_NativeFunctionPtr;
+
+	private static nint __SetHandle_NativeFunctionPtr;
 
 	private static nint __ReceiveBeginPlay_NativeFunctionPtr;
 
@@ -217,6 +239,8 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 	private static nint __OnReceiveShowSceneEffectActor_NativeFunctionPtr;
 
 	private static nint __EditorDestroy_NativeFunctionPtr;
+
+	private static nint __UpdateGroupFade_NativeFunctionPtr;
 
 	public unsafe USceneComponent? DefaultSceneRoot
 	{
@@ -655,6 +679,42 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 		}
 	}
 
+	public unsafe float GroupFadeTriggerThreshold
+	{
+		get
+		{
+			return *(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_GroupFadeTriggerThreshold);
+		}
+		set
+		{
+			*(float*)(((UnrealObject)this).NativePtr + __PropertyOffset_GroupFadeTriggerThreshold) = value;
+		}
+	}
+
+	public unsafe bool bGroupFadeInitialized
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bGroupFadeInitialized);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bGroupFadeInitialized) = value;
+		}
+	}
+
+	public unsafe bool bGroupFadeActive
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bGroupFadeActive);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_bGroupFadeActive) = value;
+		}
+	}
+
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -681,6 +741,26 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual bool CacheGroupFade()
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__CacheGroupFade_FunctionParams* ptr = (__CacheGroupFade_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__CacheGroupFade_NativeFunctionPtr), (void*)ptr, 1);
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __CacheGroupFade_NativeFunctionPtr, (void*)ptr);
+		return ptr->__Result;
+	}
+
+	[SkipLocalsInit]
+	protected unsafe virtual bool CacheGroupFade_Implementation()
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__CacheGroupFade_FunctionParams* ptr = (__CacheGroupFade_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__CacheGroupFade_NativeFunctionPtr), (void*)ptr, 1);
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __CacheGroupFade_NativeFunctionPtr, (void*)ptr);
+		return ptr->__Result;
 	}
 
 	[SkipLocalsInit]
@@ -801,6 +881,12 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 	}
 
 	[SkipLocalsInit]
+	public unsafe virtual void RemoveHandle()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __RemoveHandle_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
 	public unsafe virtual void SetHandle(int Handle)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
@@ -808,12 +894,6 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__SetHandle_NativeFunctionPtr), (void*)ptr, 1);
 		ptr->Handle = Handle;
 		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __SetHandle_NativeFunctionPtr, (void*)ptr);
-	}
-
-	[SkipLocalsInit]
-	public unsafe virtual void RemoveHandle()
-	{
-		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __RemoveHandle_NativeFunctionPtr, (void*)null);
 	}
 
 	[SkipLocalsInit]
@@ -928,6 +1008,26 @@ public class BP_EffectActor_C : AKuroSceneEffectActor, IUnrealUObject, IUnrealOb
 	protected unsafe virtual void EditorDestroy_Implementation()
 	{
 		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __EditorDestroy_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void UpdateGroupFade(float Weight)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__UpdateGroupFade_FunctionParams* ptr = (__UpdateGroupFade_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__UpdateGroupFade_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->Weight = Weight;
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __UpdateGroupFade_NativeFunctionPtr, (void*)ptr);
+	}
+
+	[SkipLocalsInit]
+	protected unsafe virtual void UpdateGroupFade_Implementation(float Weight)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__UpdateGroupFade_FunctionParams* ptr = (__UpdateGroupFade_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__UpdateGroupFade_NativeFunctionPtr), (void*)ptr, 1);
+		ptr->Weight = Weight;
+		UnrealReflectionUtils.CallUFunction(((UnrealObject)this).NativePtr, __UpdateGroupFade_NativeFunctionPtr, (void*)ptr);
 	}
 
 	protected BP_EffectActor_C(nint NativeObjectPtr)

@@ -154,7 +154,7 @@ public class FloroRanchDungeonSuccessSettleView : UiViewBase
 		FloroRanchPlaySettleData val = ((obj != null) ? ((FloroRanchSettleDataResponse)obj).SettleData : null);
 		if (obj == null || val == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "弗洛洛牧场副本成功结算界面参数错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "弗洛洛牧场副本成功结算界面参数错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SettleItem.RefreshAsync(val);

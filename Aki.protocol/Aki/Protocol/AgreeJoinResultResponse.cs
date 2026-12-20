@@ -11,11 +11,11 @@ public sealed class AgreeJoinResultResponse : IMessage<AgreeJoinResultResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int PlayerNameFieldNumber = 11;
+	public const int PlayerNameFieldNumber = 5;
 
 	private string playerName_ = "";
 
@@ -151,15 +151,15 @@ public sealed class AgreeJoinResultResponse : IMessage<AgreeJoinResultResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (PlayerName.Length != 0)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)42);
 			output.WriteString(PlayerName);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AgreeJoinResultResponse : IMessage<AgreeJoinResultResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 42u:
 				PlayerName = input.ReadString();
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

@@ -128,6 +128,8 @@ public class TeleportContext : ITeleportContext, IStaticVariableResetter
 
 	public bool? DisableAutoFade { get; set; } = false;
 
+	public bool? IsBanMapSound { get; set; } = false;
+
 	public int? TeleportCfgId { get; set; }
 
 	public bool? NeedRequestToServer { get; set; } = true;
@@ -150,9 +152,9 @@ public class TeleportContext : ITeleportContext, IStaticVariableResetter
 
 	public TeleportContext(ITeleportContext contextParams)
 	{
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0169: Invalid comparison between Unknown and I4
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0175: Invalid comparison between Unknown and I4
 		ClientReason = contextParams.ClientReason;
 		TargetPosition = contextParams.TargetPosition;
 		TeleportMode = contextParams.TeleportMode ?? ETeleportMode.Auto;
@@ -202,6 +204,10 @@ public class TeleportContext : ITeleportContext, IStaticVariableResetter
 		if (contextParams.DisableAutoFade.HasValue)
 		{
 			DisableAutoFade = contextParams.DisableAutoFade;
+		}
+		if (contextParams.IsBanMapSound.HasValue)
+		{
+			IsBanMapSound = contextParams.IsBanMapSound;
 		}
 		if (contextParams.KeepCameraRelativeRotation.HasValue)
 		{

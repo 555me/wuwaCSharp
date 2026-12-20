@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,22 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(104, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 104)]
 public class UAsyncTaskEffectApplied : UBlueprintAsyncActionBase, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 40)]
-	protected ref struct __ListenForEffectApplied_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint AbilitySystemComponent;
-
-		[FieldOffset(8)]
-		public FGameplayTag EffectGameplayTag;
-
-		[FieldOffset(20)]
-		public FGameplayTag IgnoreGameplayTag;
-
-		[FieldOffset(32)]
-		public nint __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroGAS.AsyncTaskEffectApplied";
 
 	private static nint _ClassPtr;
@@ -39,10 +22,6 @@ public class UAsyncTaskEffectApplied : UBlueprintAsyncActionBase, IUnrealUObject
 	private FOnEffectApplied? _OnEffectApplied;
 
 	internal static int __PropertyOffset_ASC;
-
-	private static nint __ListenForEffectApplied_NativeFunctionPtr;
-
-	private static nint __EndTask_NativeFunctionPtr;
 
 	public FOnEffectApplied OnEffectApplied
 	{
@@ -84,23 +63,21 @@ public class UAsyncTaskEffectApplied : UBlueprintAsyncActionBase, IUnrealUObject
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe static UAsyncTaskEffectApplied? ListenForEffectApplied(UAbilitySystemComponent? AbilitySystemComponent, FGameplayTag EffectGameplayTag, FGameplayTag IgnoreGameplayTag)
+	public static UAsyncTaskEffectApplied? ListenForEffectApplied(UAbilitySystemComponent? AbilitySystemComponent, FGameplayTag EffectGameplayTag, FGameplayTag IgnoreGameplayTag)
 	{
-		__ListenForEffectApplied_FunctionParams* ptr = (__ListenForEffectApplied_FunctionParams*)(((long)stackalloc byte[55] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ListenForEffectApplied_NativeFunctionPtr, ptr);
-		ptr->AbilitySystemComponent = AbilitySystemComponent?.NativePtr ?? IntPtr.Zero;
-		ptr->EffectGameplayTag = EffectGameplayTag;
-		ptr->IgnoreGameplayTag = IgnoreGameplayTag;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __ListenForEffectApplied_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskEffectApplied>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskEffectApplied>(__ListenForEffectApplied_Internal(AbilitySystemComponent?.NativePtr ?? IntPtr.Zero, EffectGameplayTag, IgnoreGameplayTag));
 	}
 
-	[SkipLocalsInit]
-	public unsafe void EndTask()
+	public void EndTask()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __EndTask_NativeFunctionPtr, null);
+		__EndTask_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __ListenForEffectApplied_Internal(nint AbilitySystemComponent, FGameplayTag EffectGameplayTag, FGameplayTag IgnoreGameplayTag);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __EndTask_Internal(nint @this);
 
 	static UAsyncTaskEffectApplied()
 	{

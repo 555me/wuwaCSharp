@@ -131,6 +131,8 @@ public class Skill
 
 	private readonly Dictionary<ESkillEffectType, List<ISkillEffect>> EffectsAttached = new Dictionary<ESkillEffectType, List<ISkillEffect>>();
 
+	private readonly HashSet<EEffectHiddenReason> EffectHiddenReasons = new HashSet<EEffectHiddenReason>();
+
 	private TimerHandle? BurstLockTimer;
 
 	private int InterruptLevelInternal;
@@ -519,6 +521,10 @@ public class Skill
 			WhenSkillEndEnableTime = whenSkillEndEnableTime
 		};
 		value.Add(item);
+		if (EffectHiddenReasons.Count > 0 && EffectSystem.Instance.IsValid(effect))
+		{
+			EffectSystem.Instance.SetEffectHidden(effect, bHidden: true, "Skill");
+		}
 	}
 
 	private void CloseEffect(ESkillEffectType type, int handleId, float whenSkillEndEnableTime)
@@ -714,6 +720,7 @@ public class Skill
 		SkillComp.FightStateComp?.ExitState(FightStateHandle);
 		ClearMontage();
 		ClearEffects();
+		EffectHiddenReasons.Clear();
 		foreach (int activeBuffHandle in ActiveBuffHandles)
 		{
 			BuffComp?.RemoveBuffByHandle(activeBuffHandle, -1, "技能结束移除");
@@ -878,15 +885,29 @@ public class Skill
 		}
 	}
 
-	public void SetEffectHidden(bool hidden)
+	public void SetEffectHidden(bool hidden, EEffectHiddenReason reason)
 	{
+		bool flag = EffectHiddenReasons.Count > 0;
+		if (hidden)
+		{
+			EffectHiddenReasons.Add(reason);
+		}
+		else
+		{
+			EffectHiddenReasons.Remove(reason);
+		}
+		bool flag2 = EffectHiddenReasons.Count > 0;
+		if (flag == flag2)
+		{
+			return;
+		}
 		foreach (List<ISkillEffect> value in EffectsAttached.Values)
 		{
 			foreach (ISkillEffect item in value)
 			{
 				if (EffectSystem.Instance.IsValid(item.EffectHandle))
 				{
-					EffectSystem.Instance.SetEffectHidden(item.EffectHandle, hidden, "Skill");
+					EffectSystem.Instance.SetEffectHidden(item.EffectHandle, flag2, "Skill");
 				}
 			}
 		}

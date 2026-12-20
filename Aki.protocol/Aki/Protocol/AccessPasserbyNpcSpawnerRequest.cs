@@ -11,15 +11,15 @@ public sealed class AccessPasserbyNpcSpawnerRequest : IMessage<AccessPasserbyNpc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int SplineConfigIdFieldNumber = 11;
+	public const int SplineConfigIdFieldNumber = 8;
 
 	private int splineConfigId_;
 
-	public const int IsSplneNotValidFieldNumber = 8;
+	public const int IsSplneNotValidFieldNumber = 4;
 
 	private bool isSplneNotValid_;
 
@@ -178,19 +178,19 @@ public sealed class AccessPasserbyNpcSpawnerRequest : IMessage<AccessPasserbyNpc
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(EntityId);
-		}
 		if (IsSplneNotValid)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsSplneNotValid);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt64(EntityId);
 		}
 		if (SplineConfigId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(SplineConfigId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class AccessPasserbyNpcSpawnerRequest : IMessage<AccessPasserbyNpc
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 32u:
+				IsSplneNotValid = input.ReadBool();
+				break;
+			case 56u:
 				EntityId = input.ReadInt64();
 				break;
 			case 64u:
-				IsSplneNotValid = input.ReadBool();
-				break;
-			case 88u:
 				SplineConfigId = input.ReadInt32();
 				break;
 			}

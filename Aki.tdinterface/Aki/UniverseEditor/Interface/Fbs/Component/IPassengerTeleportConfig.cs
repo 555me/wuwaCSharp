@@ -22,11 +22,6 @@ public struct IPassengerTeleportConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPassengerTeleportConfig GetRootAsIPassengerTeleportConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIPassengerTeleportConfig(_bb, default);
@@ -48,61 +43,5 @@ public struct IPassengerTeleportConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPassengerTeleportConfig> CreateIPassengerTeleportConfig(FlatBufferBuilder builder, Offset<IPosA> PosAOffset = default(Offset<IPosA>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddPosA(builder, PosAOffset);
-		return EndIPassengerTeleportConfig(builder);
-	}
-
-	public static void StartIPassengerTeleportConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddPosA(FlatBufferBuilder builder, Offset<IPosA> posAOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, posAOffset.Value, 0);
-	}
-
-	public static Offset<IPassengerTeleportConfig> EndIPassengerTeleportConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPassengerTeleportConfig>(builder.EndTable());
-	}
-
-	public IPassengerTeleportConfigT UnPack()
-	{
-		IPassengerTeleportConfigT passengerTeleportConfigT = new IPassengerTeleportConfigT();
-		UnPackTo(passengerTeleportConfigT);
-		return passengerTeleportConfigT;
-	}
-
-	public void UnPackTo(IPassengerTeleportConfigT _o)
-	{
-		_o.PosA = (PosA.HasValue ? PosA.Value.UnPack() : null);
-	}
-
-	public static Offset<IPassengerTeleportConfig> Pack(FlatBufferBuilder builder, IPassengerTeleportConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IPosA> posAOffset = ((_o.PosA == null) ? default(Offset<IPosA>) : IPosA.Pack(builder, _o.PosA));
-		return CreateIPassengerTeleportConfig(builder, posAOffset);
 	}
 }

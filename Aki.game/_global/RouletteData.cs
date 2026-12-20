@@ -22,6 +22,8 @@ public class RouletteData
 
 	public EGridUseType UseType;
 
+	public bool ShouldShowSkillChangeCircleIcon;
+
 	public RouletteData DeepCopy()
 	{
 		return new RouletteData
@@ -34,7 +36,8 @@ public class RouletteData
 			State = State,
 			ShowIndex = ShowIndex,
 			ShowRedDot = ShowRedDot,
-			UseType = UseType
+			UseType = UseType,
+			ShouldShowSkillChangeCircleIcon = ShouldShowSkillChangeCircleIcon
 		};
 	}
 }

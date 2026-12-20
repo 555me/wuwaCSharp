@@ -30,6 +30,86 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 
 	private readonly List<bool> WeaponStatesOnRole = new List<bool>();
 
+	private readonly HashSet<int> PendingShowMaterialControllers = new HashSet<int>();
+
+	private readonly Dictionary<int, Formation3DEffectFade> FormationFades = new Dictionary<int, Formation3DEffectFade>();
+
+	private bool UseFormation3DPreparation
+	{
+		get
+		{
+			if (Owner.GetComponentByCtor<UiModelLoadComponent>() is UiFormationRoleLoadComponent uiFormationRoleLoadComponent)
+			{
+				return uiFormationRoleLoadComponent.IsFormation3DOptimizationActive;
+			}
+			return false;
+		}
+	}
+
+	private bool UseFormation3DFade
+	{
+		get
+		{
+			if (Owner.GetComponentByCtor<UiModelLoadComponent>() is UiFormationRoleLoadComponent uiFormationRoleLoadComponent)
+			{
+				return uiFormationRoleLoadComponent.UseFormation3DMipRequest;
+			}
+			return false;
+		}
+	}
+
+	public void ClearFormation3DPreparation()
+	{
+		PendingShowMaterialControllers.Clear();
+		foreach (KeyValuePair<int, Formation3DEffectFade> formationFade in FormationFades)
+		{
+			WeaponHandleList[formationFade.Key].Model?.CheckGetComponent<UiModelDataComponent>()?.SetVisible(visible: false);
+			formationFade.Value.Dispose();
+		}
+		FormationFades.Clear();
+		NeedTick = false;
+	}
+
+	protected override void OnTick(float deltaTime)
+	{
+		if (!UseFormation3DFade)
+		{
+			ClearFormation3DPreparation();
+			return;
+		}
+		for (int i = 0; i < WeaponHandleList.Count; i++)
+		{
+			if (!FormationFades.TryGetValue(i, out Formation3DEffectFade value) || WeaponStateList[i] != EWeaponState.Showing || !ModelDataComponent.GetVisible())
+			{
+				continue;
+			}
+			ShowWeaponByIndex(i);
+			UiModelBase? model = WeaponHandleList[i].Model;
+			if (model != null && model.CheckGetComponent<UiModelDataComponent>()?.GetVisible() == true)
+			{
+				bool isFading = value.IsFading;
+				value.Tick(deltaTime);
+				if (isFading && !value.IsFading)
+				{
+					(WeaponHandleList[i].Model?.CheckGetComponent<UiModelDataComponent>())?.SetDitherEffect(ModelDataComponent.GetDitherEffectValue());
+				}
+			}
+		}
+		NeedTick = HasUnfinishedFormationFade();
+	}
+
+	private bool HasUnfinishedFormationFade()
+	{
+		foreach (Formation3DEffectFade value in FormationFades.Values)
+		{
+			if (!value.IsFinished)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	protected override void OnInit()
 	{
 		RoleDataComponent = Owner.CheckGetComponent<UiRoleDataComponent>();
@@ -48,6 +128,7 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 
 	protected override void OnEnd()
 	{
+		ClearFormation3DPreparation();
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.OnUiModelLoadComplete, OnRoleMeshLoadComplete);
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.OnUiModelSetMorphTypeComplete, OnRoleMeshLoadComplete);
 		EventSystem.Instance.RemoveWithTarget(Owner, EEventName.OnUiModelRoleDataIdChange, OnRoleIdChange);
@@ -81,10 +162,15 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 	{
 		for (int num = WeaponHandleList.Count - 1; num >= targetCount; num--)
 		{
+			if (FormationFades.Remove(num, out Formation3DEffectFade value))
+			{
+				value.Dispose();
+			}
 			SkeletalObserverManager.DestroySkeletalObserver(WeaponHandleList[num]);
 			WeaponHandleList.RemoveAt(num);
 			WeaponStateList.RemoveAt(num);
 			WeaponStatesOnRole.RemoveAt(num);
+			PendingShowMaterialControllers.Remove(num);
 		}
 	}
 
@@ -112,6 +198,10 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 			UiModelUtil.Instance.SetWeaponLevelMaterialBreachLevel(model, WeaponData.GetBreachLevel());
 			UiModelLoadComponent? uiModelLoadComponent = model.CheckGetComponent<UiModelLoadComponent>();
 			int weaponIndex = j;
+			if (uiModelLoadComponent != null)
+			{
+				ResetFormationWeaponFadeForReload(weaponIndex, model);
+			}
 			uiModelLoadComponent?.LoadModelByModelId(models[j], waitMeshStreaming: false, () =>
 			{
 				SyncWeaponVisibleWhenLoaded(weaponIndex);
@@ -119,17 +209,44 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		}
 	}
 
+	private void ResetFormationWeaponFadeForReload(int index, UiModelBase model)
+	{
+		if (UseFormation3DFade)
+		{
+			model.CheckGetComponent<UiModelDataComponent>()?.SetVisible(visible: false);
+			if (FormationFades.Remove(index, out Formation3DEffectFade value))
+			{
+				value.Dispose();
+			}
+			NeedTick = HasUnfinishedFormationFade();
+		}
+	}
+
 	private void SyncWeaponVisibleWhenLoaded(int weaponIndex)
 	{
 		if (weaponIndex < 0 || weaponIndex >= WeaponHandleList.Count)
 		{
-			Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "显示武器索引错误", new ReadOnlySpan<(string, object)>(("weaponIndex", (object)weaponIndex)));
+			Log.Instance.Error((ELogModule)73, (ELogAuthor)44, "显示武器索引错误", new ReadOnlySpan<(string, object)>(("weaponIndex", (object)weaponIndex)));
 			return;
 		}
 		EWeaponState eWeaponState = WeaponStateList[weaponIndex];
 		UiModelBase model = WeaponHandleList[weaponIndex].Model;
 		ApplyPlanarReflectionRenderOffset(model);
-		UiModelUtil.Instance.SetVisible(model, eWeaponState == EWeaponState.Showing);
+		if (UseFormation3DPreparation)
+		{
+			if (eWeaponState == EWeaponState.Showing)
+			{
+				ShowWeaponByIndex(weaponIndex);
+			}
+			else
+			{
+				HideWeaponByIndex(weaponIndex);
+			}
+		}
+		else
+		{
+			UiModelUtil.Instance.SetVisible(model, eWeaponState == EWeaponState.Showing);
+		}
 	}
 
 	public void OnRoleIdChange()
@@ -163,6 +280,17 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 	public void OnRoleMeshLoadComplete()
 	{
 		AttachWeaponToRole();
+		if (!UseFormation3DPreparation || !WeaponStatesOnRole.Contains(item: true))
+		{
+			return;
+		}
+		foreach (UiAnsContextBase item in AnsControllerComponent.GetAnsContextSet(typeof(UiWeaponAnsContext)).ContextSet)
+		{
+			if (item.ExistCount > 0)
+			{
+				OnAnsBegin(item);
+			}
+		}
 	}
 
 	public void ShowAllWeapon(bool addMaterialController = false)
@@ -193,11 +321,15 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 	{
 		if (index < 0 || index >= WeaponHandleList.Count)
 		{
-			Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "显示武器索引错误", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Error((ELogModule)73, (ELogAuthor)44, "显示武器索引错误", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 			return;
 		}
 		UiModelBase model = WeaponHandleList[index].Model;
 		UiModelDataComponent uiModelDataComponent = model.CheckGetComponent<UiModelDataComponent>();
+		if (TryShowWeaponWithPreparation(index, model, uiModelDataComponent, ref addMaterialController))
+		{
+			return;
+		}
 		WeaponStateList[index] = EWeaponState.Showing;
 		if (uiModelDataComponent?.GetVisible() != true)
 		{
@@ -209,16 +341,68 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		}
 	}
 
+	private bool TryShowWeaponWithPreparation(int index, UiModelBase model, UiModelDataComponent? modelDataComponent, ref bool addMaterialController)
+	{
+		if (!UseFormation3DPreparation)
+		{
+			return false;
+		}
+		if (addMaterialController)
+		{
+			PendingShowMaterialControllers.Add(index);
+		}
+		if (!ModelDataComponent.GetVisible() || ModelDataComponent.GetModelLoadState() != EUiModelLoadState.LoadComplete)
+		{
+			WeaponStateList[index] = EWeaponState.Hidden;
+			modelDataComponent?.SetVisible(visible: false);
+			return true;
+		}
+		addMaterialController |= PendingShowMaterialControllers.Remove(index);
+		WeaponStateList[index] = EWeaponState.Showing;
+		if (UseFormation3DFade)
+		{
+			if (!FormationFades.TryGetValue(index, out Formation3DEffectFade value))
+			{
+				value = new Formation3DEffectFade(() => model.CheckGetComponent<UiModelActorComponent>()?.Actor);
+				FormationFades.Add(index, value);
+			}
+			NeedTick |= !value.IsFinished;
+			if (modelDataComponent == null || modelDataComponent.GetModelLoadState() != EUiModelLoadState.LoadComplete || !value.TryStart())
+			{
+				modelDataComponent?.SetVisible(visible: false);
+				return true;
+			}
+			if (value.IsFinished)
+			{
+				float ditherEffectValue = ModelDataComponent.GetDitherEffectValue();
+				if (modelDataComponent.GetDitherEffectValue() != ditherEffectValue)
+				{
+					modelDataComponent.SetDitherEffect(ditherEffectValue);
+				}
+			}
+			modelDataComponent.SetVisible(visible: true);
+			return true;
+		}
+		return false;
+	}
+
 	public void HideWeaponByIndex(int index, bool playEffect = false)
 	{
 		if (index < 0 || index >= WeaponHandleList.Count)
 		{
-			Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "隐藏武器索引错误", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Error((ELogModule)73, (ELogAuthor)44, "隐藏武器索引错误", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 			return;
 		}
 		UiModelBase model = WeaponHandleList[index].Model;
 		UiModelDataComponent uiModelDataComponent = model.CheckGetComponent<UiModelDataComponent>();
 		WeaponStateList[index] = EWeaponState.Hidden;
+		PendingShowMaterialControllers.Remove(index);
+		if (FormationFades.Remove(index, out Formation3DEffectFade value))
+		{
+			uiModelDataComponent?.SetVisible(visible: false);
+			value.Dispose();
+			NeedTick = HasUnfinishedFormationFade();
+		}
 		if (uiModelDataComponent?.GetVisible() == true)
 		{
 			uiModelDataComponent?.SetVisible(visible: false);
@@ -310,7 +494,7 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
 		if (index < 0 || index >= WeaponHandleList.Count)
 		{
-			Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "挂载武器索引错误", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Error((ELogModule)73, (ELogAuthor)44, "挂载武器索引错误", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 			return;
 		}
 		UiModelActorComponent? uiModelActorComponent = WeaponHandleList[index].Model?.CheckGetComponent<UiModelActorComponent>();
@@ -351,15 +535,29 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		for (int j = 0; j < WeaponCount; j++)
 		{
 			UiModelBase model = WeaponHandleList[j].Model;
-			if (model.CheckGetComponent<UiModelDataComponent>()?.ModelConfigId != modelIds[j])
+			if (model.CheckGetComponent<UiModelDataComponent>()?.ModelConfigId == modelIds[j])
 			{
-				UiModelUtil.Instance.SetWeaponLevelMaterialBreachLevel(model, breachLevel);
-				model.CheckGetComponent<UiModelLoadComponent>()?.LoadModelByModelId(modelIds[j], waitMeshStreaming: false, () =>
+				continue;
+			}
+			UiModelUtil.Instance.SetWeaponLevelMaterialBreachLevel(model, breachLevel);
+			UiModelLoadComponent? uiModelLoadComponent = model.CheckGetComponent<UiModelLoadComponent>();
+			int weaponIndex = j;
+			if (uiModelLoadComponent != null)
+			{
+				ResetFormationWeaponFadeForReload(weaponIndex, model);
+			}
+			uiModelLoadComponent?.LoadModelByModelId(modelIds[j], waitMeshStreaming: false, () =>
+			{
+				if (UseFormation3DFade)
+				{
+					SyncWeaponVisibleWhenLoaded(weaponIndex);
+				}
+				else
 				{
 					ApplyPlanarReflectionRenderOffset(model);
-					CallBackCache();
-				});
-			}
+				}
+				CallBackCache();
+			});
 		}
 		void CallBackCache()
 		{
@@ -382,7 +580,7 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 		//IL_0062: Expected Obj, but got Unknown
 		if (index < 0 || index >= WeaponHandleList.Count)
 		{
-			Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "设置武器偏移索引错误", new ReadOnlySpan<(string, object)>(("index", (object)index)));
+			Log.Instance.Error((ELogModule)73, (ELogAuthor)44, "设置武器偏移索引错误", new ReadOnlySpan<(string, object)>(("index", (object)index)));
 			return;
 		}
 		UiModelActorComponent? uiModelActorComponent = WeaponHandleList[index].Model?.CheckGetComponent<UiModelActorComponent>();
@@ -399,9 +597,12 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 
 	public void SetDitherEffect(float ditherRate)
 	{
-		foreach (SkeletalObserverHandle weaponHandle in WeaponHandleList)
+		for (int i = 0; i < WeaponHandleList.Count; i++)
 		{
-			(weaponHandle.Model?.CheckGetComponent<UiModelDataComponent>())?.SetDitherEffect(ditherRate);
+			if (!FormationFades.TryGetValue(i, out Formation3DEffectFade value) || !value.IsFading)
+			{
+				(WeaponHandleList[i].Model?.CheckGetComponent<UiModelDataComponent>())?.SetDitherEffect(ditherRate);
+			}
 		}
 	}
 
@@ -430,15 +631,19 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 
 	public void OnAnsBegin(UiAnsContextBase ansContext)
 	{
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		UiWeaponAnsContext uiWeaponAnsContext = ansContext as UiWeaponAnsContext;
 		int index = uiWeaponAnsContext.Index;
 		if (index >= 0 && index < WeaponStatesOnRole.Count)
 		{
 			WeaponStatesOnRole[index] = true;
-			ShowWeaponByIndex(index, uiWeaponAnsContext.ShowMaterialController);
+			bool useFormation3DPreparation = UseFormation3DPreparation;
+			if (!useFormation3DPreparation)
+			{
+				ShowWeaponByIndex(index, uiWeaponAnsContext.ShowMaterialController);
+			}
 			if (!FNameUtil.IsEmpty((Nullable)uiWeaponAnsContext.HangSocketName))
 			{
 				HangWeaponByIndex(index, uiWeaponAnsContext.HangSocketName);
@@ -446,6 +651,10 @@ public class UiRoleWeaponComponent : UiModelComponentBase, IUiModelVisible, IUiM
 			if (uiWeaponAnsContext.Transform.HasValue)
 			{
 				SetWeaponTransformByIndex(index, uiWeaponAnsContext.Transform.Value);
+			}
+			if (useFormation3DPreparation)
+			{
+				ShowWeaponByIndex(index, uiWeaponAnsContext.ShowMaterialController);
 			}
 		}
 	}

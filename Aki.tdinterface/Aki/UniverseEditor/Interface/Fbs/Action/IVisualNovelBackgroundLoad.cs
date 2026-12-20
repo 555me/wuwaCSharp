@@ -34,11 +34,6 @@ public struct IVisualNovelBackgroundLoad : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelBackgroundLoad GetRootAsIVisualNovelBackgroundLoad(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelBackgroundLoad(_bb, default);
@@ -60,60 +55,5 @@ public struct IVisualNovelBackgroundLoad : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelBackgroundLoad> CreateIVisualNovelBackgroundLoad(FlatBufferBuilder builder, EVisualNovelBackgroundType Type = EVisualNovelBackgroundType.Load, int BackgroundId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddBackgroundId(builder, BackgroundId);
-		AddType(builder, Type);
-		return EndIVisualNovelBackgroundLoad(builder);
-	}
-
-	public static void StartIVisualNovelBackgroundLoad(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelBackgroundType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBackgroundId(FlatBufferBuilder builder, int backgroundId)
-	{
-		builder.AddInt(1, backgroundId, 0);
-	}
-
-	public static Offset<IVisualNovelBackgroundLoad> EndIVisualNovelBackgroundLoad(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelBackgroundLoad>(builder.EndTable());
-	}
-
-	public IVisualNovelBackgroundLoadT UnPack()
-	{
-		IVisualNovelBackgroundLoadT visualNovelBackgroundLoadT = new IVisualNovelBackgroundLoadT();
-		UnPackTo(visualNovelBackgroundLoadT);
-		return visualNovelBackgroundLoadT;
-	}
-
-	public void UnPackTo(IVisualNovelBackgroundLoadT _o)
-	{
-		_o.Type = Type;
-		_o.BackgroundId = BackgroundId;
-	}
-
-	public static Offset<IVisualNovelBackgroundLoad> Pack(FlatBufferBuilder builder, IVisualNovelBackgroundLoadT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisualNovelBackgroundLoad(builder, _o.Type, _o.BackgroundId);
 	}
 }

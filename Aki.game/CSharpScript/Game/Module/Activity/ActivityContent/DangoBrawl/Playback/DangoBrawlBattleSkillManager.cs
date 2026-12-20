@@ -180,7 +180,7 @@ public class DangoBrawlBattleSkillManager
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("skillConfigId", skillConfigId);
 			buffer[1] = ("playEffectId", playEffectId);
-			instance.Warn((ELogModule)345, (ELogAuthor)78, "[SkillManager] DangoBrawlSkillEffectConfig 查不到 playEffectId, 跳过表现", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)348, (ELogAuthor)78, "[SkillManager] DangoBrawlSkillEffectConfig 查不到 playEffectId, 跳过表现", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return value2;
@@ -192,7 +192,7 @@ public class DangoBrawlBattleSkillManager
 		string resourcePath = UiResourceConfig.Instance.GetResourcePath("DangoBrawlSkillEffectConfig");
 		if (string.IsNullOrEmpty(resourcePath))
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[SkillManager] UiResourceConfig 缺 DangoBrawlSkillEffectConfig 资源 id 配置", new ReadOnlySpan<(string, object)>(("resourceId", (object)"DangoBrawlSkillEffectConfig")));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[SkillManager] UiResourceConfig 缺 DangoBrawlSkillEffectConfig 资源 id 配置", new ReadOnlySpan<(string, object)>(("resourceId", (object)"DangoBrawlSkillEffectConfig")));
 			return;
 		}
 		UDataTable val = ResourceSystem.Instance.Load<UDataTable>(resourcePath, "js_undefined");
@@ -202,7 +202,7 @@ public class DangoBrawlBattleSkillManager
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("resourceId", "DangoBrawlSkillEffectConfig");
 			buffer[1] = ("path", resourcePath);
-			instance.Error((ELogModule)345, (ELogAuthor)78, "[SkillManager] 加载 DangoBrawlSkillEffectConfig 失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)348, (ELogAuthor)78, "[SkillManager] 加载 DangoBrawlSkillEffectConfig 失败", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		foreach (SDangoBrawlSkillEffectInfo item in DataTableUtil.GetDataTableAllRowFromTable<SDangoBrawlSkillEffectInfo>(val))

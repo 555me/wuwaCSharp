@@ -17,9 +17,9 @@ public class LevelConditionAnyRoleFullPhantom : LevelConditionBase
 			return false;
 		}
 		bool flag = limitParams == "TRUE";
-		foreach (SceneTeamItem teamItem in SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true))
+		foreach (SceneTeamItem teamNormalRoleItem in SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true))
 		{
-			PhantomRoleEquipmentData battleDataById = PhantomBattleModel.Instance.GetBattleDataById(teamItem.GetConfigId);
+			PhantomRoleEquipmentData battleDataById = PhantomBattleModel.Instance.GetBattleDataById(teamNormalRoleItem.GetConfigId);
 			if (battleDataById == null || !battleDataById.CheckHasEmpty())
 			{
 				return flag;

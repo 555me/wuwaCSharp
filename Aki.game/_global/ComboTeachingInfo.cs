@@ -47,5 +47,9 @@ public class ComboTeachingInfo : IComboTeachingInfo
 
 	public string ActionInfo { get; set; } = "";
 
+	public int? DisplaySkillId { get; set; }
+
+	public int BackgroundNodeCount { get; set; } = 1;
+
 	public bool NeedTickSummon { get; set; }
 }

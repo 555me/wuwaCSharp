@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct SkillCondition : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ConditionParamCache;
+	private Dictionary<int, int>? ConditionParamCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -146,13 +145,7 @@ public struct SkillCondition : IFlatbufferObject
 	{
 		if (ConditionParamCache == null)
 		{
-			ConditionParamCache = ConditionParamIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ConditionParamCache = ConditionParamIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetConditionParamFrozenDict()
-	{
-		EnsureConditionParamCacheIfNeeded();
-		return ConditionParamCache;
 	}
 }

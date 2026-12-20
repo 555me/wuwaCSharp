@@ -851,7 +851,7 @@ public class BaseGroupAiComponent : EntityComponent
 			buffer[4] = ("ActorTarget", PrecisePatrolFollowMoveOffset);
 			buffer[5] = ("ActorLocation", actorComp.ActorLocationProxy);
 			buffer[6] = ("Distance", distance);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 地面修正和非Sweep坐标保底均失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 地面修正和非Sweep坐标保底均失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return flag;
 	}
@@ -1090,7 +1090,7 @@ public class BaseGroupAiComponent : EntityComponent
 				buffer[0] = ("TagId", tagId);
 				buffer[1] = ("OwnerPbDataId", OwnerPbDataId);
 				buffer[2] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-				instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Tag] 收到群组同步事件时已持有Tag，跳过重复添加", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Tag] 收到群组同步事件时已持有Tag，跳过重复添加", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

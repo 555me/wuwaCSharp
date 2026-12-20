@@ -4,19 +4,17 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.UiNavigation;
 
-public class UiNavigationModeModule : IStaticVariableResetter
+public class UiNavigationModeModule(TsUiNavigationBehaviorListener listener) : IStaticVariableResetter
 {
-	private readonly TsUiNavigationBehaviorListener Listener;
-
-	private readonly float NavigateTolerance = 1E-08f;
-
-	private readonly float NavigateToleranceReverse = 0.0001f;
-
 	private ELGUINavigationDirection Direction;
 
 	private static Vector? _tempValue;
 
 	public static FindOppositeNavigationResult? _findOppositeNavigationResult;
+
+	private float NavigateTolerance => listener.NavigateTolerance;
+
+	private float NavigateToleranceReverse => listener.NavigateToleranceReverse;
 
 	private static Vector TempValue => _tempValue;
 
@@ -25,13 +23,6 @@ public class UiNavigationModeModule : IStaticVariableResetter
 	static UiNavigationModeModule()
 	{
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
-	}
-
-	public UiNavigationModeModule(TsUiNavigationBehaviorListener listener)
-	{
-		Listener = listener;
-		NavigateTolerance = listener.NavigateTolerance;
-		NavigateToleranceReverse = listener.NavigateToleranceReverse;
 	}
 
 	private static bool IsInItemRange(Vector offsetPosition, bool isVertical, TsUiNavigationBehaviorListener listener)
@@ -290,12 +281,13 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		}
 		if (((UUIScrollViewComponent)scrollView).Horizontal && TempValue.X != 0.0)
 		{
+			float num = 1f - horizontalScrollValue;
 			bool flag = TempValue.X > 0.0;
-			if (((horizontalScrollValue < 0.9999f) & flag) && groupConfig != null && groupConfig.SlideToRightOrDown)
+			if (((num < 0.9999f) & flag) && groupConfig != null && groupConfig.SlideToRightOrDown)
 			{
 				return false;
 			}
-			if (horizontalScrollValue > 0.0001f && !flag && groupConfig != null && groupConfig.SlideToLeftOrTop)
+			if (num > 0.0001f && !flag && groupConfig != null && groupConfig.SlideToLeftOrTop)
 			{
 				return false;
 			}
@@ -384,7 +376,7 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		return Listener.GetNavigationComponent().FindMultiTemplateScrollViewNavigationComponent(TempValue.ToUeVectorOld(), wrapMode, priorityMode, Direction, NavigateTolerance, NavigateToleranceReverse);
+		return listener.GetNavigationComponent().FindMultiTemplateScrollViewNavigationComponent(TempValue.ToUeVectorOld(), wrapMode, priorityMode, Direction, NavigateTolerance, NavigateToleranceReverse);
 	}
 
 	private ULGUIBehaviour? FindNavigationComponentOld(UINavigationWrapMode wrapMode, UINavigationPriorityMode priorityMode, bool isVertical)
@@ -398,26 +390,26 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-		ULGUIBehaviour val = (ULGUIBehaviour)(object)Listener.GetNavigationComponent().FindLoopScrollViewNavigationComponent(TempValue.ToUeVectorOld(), wrapMode);
+		ULGUIBehaviour val = (ULGUIBehaviour)(object)listener.GetNavigationComponent().FindLoopScrollViewNavigationComponent(TempValue.ToUeVectorOld(), wrapMode);
 		if (val == null)
 		{
-			NavigationGroup navigationGroup = Listener.GetNavigationGroup();
-			UUIScrollViewWithScrollbarComponent val2 = Listener.ScrollProxy?.ScrollView;
-			AActor scrollViewActor = Listener.ScrollViewActor;
-			AActor layoutActor = Listener.LayoutActor;
+			NavigationGroup navigationGroup = listener.GetNavigationGroup();
+			UUIScrollViewWithScrollbarComponent val2 = listener.ScrollProxy?.ScrollView;
+			AActor scrollViewActor = listener.ScrollViewActor;
+			AActor layoutActor = listener.LayoutActor;
 			List<TsUiNavigationBehaviorListener> oppositeListenerListByListener = navigationGroup.GetOppositeListenerListByListener(scrollViewActor, layoutActor);
 			List<TsUiNavigationBehaviorListener> list = new List<TsUiNavigationBehaviorListener>();
 			for (int i = 0; i < oppositeListenerListByListener.Count; i++)
 			{
 				TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener = oppositeListenerListByListener[i];
-				if (tsUiNavigationBehaviorListener != Listener)
+				if (tsUiNavigationBehaviorListener != listener)
 				{
 					list.Add(tsUiNavigationBehaviorListener);
 				}
 			}
-			TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener2 = FindOppositeNavigationComponent(GetComponentPosition(Listener), list.ToArray(), wrapMode, priorityMode, isVertical, NavigateTolerance, NavigateToleranceReverse, (val2 != null) ? ((UUIScrollViewComponent)val2).Progress.Y : 0f, (val2 != null) ? ((UUIScrollViewComponent)val2).Progress.X : 0f, val2, navigationGroup);
-			val = (Listener.PanelConfig?.HandleAfterFindOpposite(Direction, Listener, tsUiNavigationBehaviorListener2, FindOppositeNavigationResult.IsOppositeNavigationPositive))?.GetBehaviorComponent();
-			if (tsUiNavigationBehaviorListener2 == null && Listener.HasDynamicScrollView())
+			TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener2 = FindOppositeNavigationComponent(GetComponentPosition(listener), list.ToArray(), wrapMode, priorityMode, isVertical, NavigateTolerance, NavigateToleranceReverse, (val2 != null) ? ((UUIScrollViewComponent)val2).Progress.Y : 0f, (val2 != null) ? ((UUIScrollViewComponent)val2).Progress.X : 0f, val2, navigationGroup);
+			val = (listener.PanelConfig?.HandleAfterFindOpposite(Direction, listener, tsUiNavigationBehaviorListener2, FindOppositeNavigationResult.IsOppositeNavigationPositive))?.GetBehaviorComponent();
+			if (tsUiNavigationBehaviorListener2 == null && listener.HasDynamicScrollView())
 			{
 				CreateDynamicNavigationContext(isVertical, wrapMode, priorityMode, navigationGroup, EDynamicScrollViewFindNextType.None);
 			}
@@ -431,7 +423,7 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		if (Listener.HasMultiTemplateScrollView())
+		if (listener.HasMultiTemplateScrollView())
 		{
 			return (ULGUIBehaviour?)(object)FindNavigationComponentByMultiTemplateScrollView(wrapMode, priorityMode, isVertical);
 		}
@@ -487,29 +479,34 @@ public class UiNavigationModeModule : IStaticVariableResetter
 	private void CreateDynamicNavigationContext(bool isVertical, UINavigationWrapMode wrapMode, UINavigationPriorityMode priorityMode, NavigationGroup groupConfig, EDynamicScrollViewFindNextType nextType)
 	{
 		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-		if (!Listener.HasDynamicScrollView())
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+		if (!listener.HasDynamicScrollView())
 		{
 			return;
 		}
-		UUIScrollViewWithScrollbarComponent? obj = Listener.ScrollProxy?.ScrollView;
+		UUIScrollViewWithScrollbarComponent? obj = listener.ScrollProxy?.ScrollView;
 		UUIDynScrollViewComponent val = (UUIDynScrollViewComponent)(object)((obj is UUIDynScrollViewComponent) ? obj : null);
-		if ((val == null || isVertical == ((UUIScrollViewComponent)val).Vertical || (int)wrapMode != 0) && !val.IsAllItemDisplayed())
+		if ((val != null && isVertical != ((UUIScrollViewComponent)val).Vertical && (int)wrapMode == 0) || val.IsAllItemDisplayed())
 		{
-			bool isPositive = (isVertical ? (TempValue.Z < 0.0) : (TempValue.X > 0.0));
-			(int, bool, bool, bool) findContextData = GetFindContextData(val, groupConfig, isPositive);
-			Vector componentPosition = GetComponentPosition(Listener);
+			return;
+		}
+		bool isPositive = (isVertical ? (TempValue.Z < 0.0) : (TempValue.X > 0.0));
+		(int, bool, bool, bool) findContextData = GetFindContextData(val, groupConfig, isPositive);
+		if ((int)wrapMode != 0 || !findContextData.Item4)
+		{
+			Vector componentPosition = GetComponentPosition(listener);
 			NavigationDynamicScrollViewFindContext navigationDynamicScrollViewFindContext = new NavigationDynamicScrollViewFindContext();
 			navigationDynamicScrollViewFindContext.LastListenerPosition = componentPosition;
 			navigationDynamicScrollViewFindContext.WrapMode = wrapMode;
@@ -521,7 +518,7 @@ public class UiNavigationModeModule : IStaticVariableResetter
 			navigationDynamicScrollViewFindContext.NavigateToleranceReverse = NavigateToleranceReverse;
 			navigationDynamicScrollViewFindContext.NegativeDirection = findContextData.Item4;
 			navigationDynamicScrollViewFindContext.Reversed = findContextData.Item3;
-			navigationDynamicScrollViewFindContext.LastListener = Listener;
+			navigationDynamicScrollViewFindContext.LastListener = listener;
 			navigationDynamicScrollViewFindContext.NextType = nextType;
 			navigationDynamicScrollViewFindContext.NeedWaitScroll = findContextData.Item2;
 			navigationDynamicScrollViewFindContext.IsScrollToEdge = !findContextData.Item2;
@@ -531,9 +528,9 @@ public class UiNavigationModeModule : IStaticVariableResetter
 			navigationDynamicScrollViewFindContext.HorizontalScrollValue = ((val3 != null) ? val3.Value : 0f);
 			if (isVertical == ((UUIScrollViewComponent)val).Vertical || findContextData.Item4)
 			{
-				Listener.PanelConfig?.MarkToFindDynamicGrid(navigationDynamicScrollViewFindContext);
+				listener.PanelConfig?.MarkToFindDynamicGrid(navigationDynamicScrollViewFindContext);
 			}
-			float num = (isVertical ? ((ULGUIBehaviour)Listener).RootUIComp.Get().Height : ((ULGUIBehaviour)Listener).RootUIComp.Get().Width);
+			float num = (isVertical ? ((ULGUIBehaviour)listener).RootUIComp.Get().Height : ((ULGUIBehaviour)listener).RootUIComp.Get().Width);
 			val.ScrollToItemIndexForNavigation(findContextData.Item1, findContextData.Item3, num);
 		}
 	}
@@ -555,27 +552,27 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		if (Listener.HasMultiTemplateScrollView())
+		if (listener.HasMultiTemplateScrollView())
 		{
 			TempValue.Set(1.0, 0.0, 0.0);
-			return (ULGUIBehaviour?)(object)Listener.GetNavigationComponent().FindMultiTemplateScrollViewNavigationComponent(TempValue.ToUeVectorOld(), (UINavigationWrapMode)2, priorityMode, Direction, NavigateTolerance, NavigateToleranceReverse);
+			return (ULGUIBehaviour?)(object)listener.GetNavigationComponent().FindMultiTemplateScrollViewNavigationComponent(TempValue.ToUeVectorOld(), (UINavigationWrapMode)2, priorityMode, Direction, NavigateTolerance, NavigateToleranceReverse);
 		}
-		if (Listener.HasLoopScrollView())
+		if (listener.HasLoopScrollView())
 		{
 			TempValue.Set(1.0, 0.0, 0.0);
-			UUISelectableComponent val = Listener.ScrollProxy.ScrollView.FindNavigationComponent(Listener.GetSelectableComponent(), TempValue.ToUeVectorOld(), (UINavigationWrapMode)2, false);
+			UUISelectableComponent val = listener.ScrollProxy.ScrollView.FindNavigationComponent(listener.GetSelectableComponent(), TempValue.ToUeVectorOld(), (UINavigationWrapMode)2, false);
 			if (val != null)
 			{
 				return (ULGUIBehaviour?)(object)val;
 			}
 		}
-		List<TsUiNavigationBehaviorListener> listenerListenerList = GetListenerListenerList(Listener);
+		List<TsUiNavigationBehaviorListener> listenerListenerList = GetListenerListenerList(listener);
 		int count = listenerListenerList.Count;
 		if (count <= 0)
 		{
-			return Listener.GetBehaviorComponent();
+			return listener.GetBehaviorComponent();
 		}
-		int num = listenerListenerList.IndexOf(Listener);
+		int num = listenerListenerList.IndexOf(listener);
 		if (num == -1)
 		{
 			return null;
@@ -589,13 +586,13 @@ public class UiNavigationModeModule : IStaticVariableResetter
 				return tsUiNavigationBehaviorListener.GetBehaviorComponent();
 			}
 		}
-		if (Listener.HasDynamicScrollView())
+		if (listener.HasDynamicScrollView())
 		{
-			UUIScrollViewWithScrollbarComponent? obj = Listener.ScrollProxy?.ScrollView;
+			UUIScrollViewWithScrollbarComponent? obj = listener.ScrollProxy?.ScrollView;
 			if (!((UUIDynScrollViewComponent)((obj is UUIDynScrollViewComponent) ? obj : null)).IsAllItemDisplayed())
 			{
 				FindOppositeNavigationResult.IsOppositeNavigationPositive = false;
-				CreateDynamicNavigationContext(isVertical, wrapMode, priorityMode, Listener.GetNavigationGroup(), EDynamicScrollViewFindNextType.ToNext);
+				CreateDynamicNavigationContext(isVertical, wrapMode, priorityMode, listener.GetNavigationGroup(), EDynamicScrollViewFindNextType.ToNext);
 				return null;
 			}
 		}
@@ -619,27 +616,27 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0170: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-		if (Listener.HasMultiTemplateScrollView())
+		if (listener.HasMultiTemplateScrollView())
 		{
 			TempValue.Set(-1.0, 0.0, 0.0);
-			return (ULGUIBehaviour?)(object)Listener.GetNavigationComponent().FindMultiTemplateScrollViewNavigationComponent(TempValue.ToUeVectorOld(), (UINavigationWrapMode)2, priorityMode, Direction, NavigateTolerance, NavigateToleranceReverse);
+			return (ULGUIBehaviour?)(object)listener.GetNavigationComponent().FindMultiTemplateScrollViewNavigationComponent(TempValue.ToUeVectorOld(), (UINavigationWrapMode)2, priorityMode, Direction, NavigateTolerance, NavigateToleranceReverse);
 		}
-		if (Listener.HasLoopScrollView())
+		if (listener.HasLoopScrollView())
 		{
 			TempValue.Set(-1.0, 0.0, 0.0);
-			UUISelectableComponent val = Listener.ScrollProxy.ScrollView.FindNavigationComponent(Listener.GetSelectableComponent(), TempValue.ToUeVectorOld(), (UINavigationWrapMode)2, false);
+			UUISelectableComponent val = listener.ScrollProxy.ScrollView.FindNavigationComponent(listener.GetSelectableComponent(), TempValue.ToUeVectorOld(), (UINavigationWrapMode)2, false);
 			if (val != null)
 			{
 				return (ULGUIBehaviour?)(object)val;
 			}
 		}
-		List<TsUiNavigationBehaviorListener> listenerListenerList = GetListenerListenerList(Listener);
+		List<TsUiNavigationBehaviorListener> listenerListenerList = GetListenerListenerList(listener);
 		int count = listenerListenerList.Count;
 		if (count <= 0)
 		{
-			return Listener.GetBehaviorComponent();
+			return listener.GetBehaviorComponent();
 		}
-		int num = listenerListenerList.IndexOf(Listener);
+		int num = listenerListenerList.IndexOf(listener);
 		if (num == -1)
 		{
 			return null;
@@ -653,13 +650,13 @@ public class UiNavigationModeModule : IStaticVariableResetter
 				return tsUiNavigationBehaviorListener.GetBehaviorComponent();
 			}
 		}
-		if (Listener.HasDynamicScrollView())
+		if (listener.HasDynamicScrollView())
 		{
-			UUIScrollViewWithScrollbarComponent? obj = Listener.ScrollProxy?.ScrollView;
+			UUIScrollViewWithScrollbarComponent? obj = listener.ScrollProxy?.ScrollView;
 			if (!((UUIDynScrollViewComponent)((obj is UUIDynScrollViewComponent) ? obj : null)).IsAllItemDisplayed())
 			{
 				FindOppositeNavigationResult.IsOppositeNavigationPositive = false;
-				CreateDynamicNavigationContext(isVertical, wrapMode, priorityMode, Listener.GetNavigationGroup(), EDynamicScrollViewFindNextType.ToPrev);
+				CreateDynamicNavigationContext(isVertical, wrapMode, priorityMode, listener.GetNavigationGroup(), EDynamicScrollViewFindNextType.ToPrev);
 				return null;
 			}
 		}
@@ -749,19 +746,19 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		//IL_0041: Invalid comparison between Unknown and I4
 		if ((int)direction == 3)
 		{
-			return Listener.NavigationMode.TopActor;
+			return listener.NavigationMode.TopActor;
 		}
 		if ((int)direction == 4)
 		{
-			return Listener.NavigationMode.DownActor;
+			return listener.NavigationMode.DownActor;
 		}
 		if ((int)direction == 1)
 		{
-			return Listener.NavigationMode.LeftActor;
+			return listener.NavigationMode.LeftActor;
 		}
 		if ((int)direction == 2)
 		{
-			return Listener.NavigationMode.RightActor;
+			return listener.NavigationMode.RightActor;
 		}
 		return null;
 	}
@@ -782,19 +779,19 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)direction == 3)
 		{
-			return Listener.NavigationMode.TopMode;
+			return listener.NavigationMode.TopMode;
 		}
 		if ((int)direction == 4)
 		{
-			return Listener.NavigationMode.DownMode;
+			return listener.NavigationMode.DownMode;
 		}
 		if ((int)direction == 1)
 		{
-			return Listener.NavigationMode.LeftMode;
+			return listener.NavigationMode.LeftMode;
 		}
 		if ((int)direction == 2)
 		{
-			return Listener.NavigationMode.RightMode;
+			return listener.NavigationMode.RightMode;
 		}
 		return null;
 	}
@@ -834,22 +831,22 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		Direction = direction;
 		if ((int)direction == 3)
 		{
-			FVectorDouble val = ((USceneComponent)((ULGUIBehaviour)Listener).GetRootComponent()).D_GetRightVector();
+			FVectorDouble val = ((USceneComponent)((ULGUIBehaviour)listener).GetRootComponent()).D_GetRightVector();
 			TempValue.Set(val.X, val.Y, val.Z);
 		}
 		if ((int)direction == 4)
 		{
-			FVectorDouble val2 = ((USceneComponent)((ULGUIBehaviour)Listener).GetRootComponent()).D_GetRightVector();
+			FVectorDouble val2 = ((USceneComponent)((ULGUIBehaviour)listener).GetRootComponent()).D_GetRightVector();
 			TempValue.Set(0.0 - val2.X, 0.0 - val2.Y, 0.0 - val2.Z);
 		}
 		if ((int)direction == 1)
 		{
-			FVectorDouble val3 = ((USceneComponent)((ULGUIBehaviour)Listener).GetRootComponent()).D_GetForwardVector();
+			FVectorDouble val3 = ((USceneComponent)((ULGUIBehaviour)listener).GetRootComponent()).D_GetForwardVector();
 			TempValue.Set(0.0 - val3.X, 0.0 - val3.Y, 0.0 - val3.Z);
 		}
 		if ((int)direction == 2)
 		{
-			FVectorDouble val4 = ((USceneComponent)((ULGUIBehaviour)Listener).GetRootComponent()).D_GetForwardVector();
+			FVectorDouble val4 = ((USceneComponent)((ULGUIBehaviour)listener).GetRootComponent()).D_GetForwardVector();
 			TempValue.Set(val4.X, val4.Y, val4.Z);
 		}
 	}
@@ -858,7 +855,7 @@ public class UiNavigationModeModule : IStaticVariableResetter
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		UUIItem val = ((ULGUIBehaviour)Listener).RootUIComp.Get();
+		UUIItem val = ((ULGUIBehaviour)listener).RootUIComp.Get();
 		if (val == null)
 		{
 			return null;
@@ -881,20 +878,20 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
 		TempValue.Normalize(0.0);
-		NavigationGroup navigationGroup = Listener.GetNavigationGroup();
+		NavigationGroup navigationGroup = listener.GetNavigationGroup();
 		if (navigationGroup != null)
 		{
 			return FindNavigationComponent(navigationGroup);
 		}
-		Vector componentPosition = GetComponentPosition(Listener);
+		Vector componentPosition = GetComponentPosition(listener);
 		double num = double.MinValue;
-		ULGUIBehaviour behaviorComponent = Listener.GetBehaviorComponent();
+		ULGUIBehaviour behaviorComponent = listener.GetBehaviorComponent();
 		TArray<UActorComponent> componentsInChildren = ULGUIBPLibrary.GetComponentsInChildren(((UActorComponent)inParent).GetOwner(), TSubclassOf<UActorComponent>.op_Implicit(TsUiNavigationBehaviorListener.StaticClass()), false);
 		int i = 0;
 		for (int num2 = componentsInChildren.Num(); i < num2; i++)
 		{
 			TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener = componentsInChildren.Get(i) as TsUiNavigationBehaviorListener;
-			if (tsUiNavigationBehaviorListener.GroupName != Listener.GroupName || !tsUiNavigationBehaviorListener.IsCanFocus())
+			if (tsUiNavigationBehaviorListener.GroupName != listener.GroupName || !tsUiNavigationBehaviorListener.IsCanFocus())
 			{
 				continue;
 			}
@@ -946,10 +943,10 @@ public class UiNavigationModeModule : IStaticVariableResetter
 		Nullable navigationMode = GetNavigationMode(direction);
 		if (navigationMode == (Nullable)2)
 		{
-			UUIItem val = ((ULGUIBehaviour)Listener).RootUIComp.Get();
+			UUIItem val = ((ULGUIBehaviour)listener).RootUIComp.Get();
 			if (bCheckSelfActive && !val.IsUIActiveInHierarchy())
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "当前选中的导航监听组件按钮不可视", new ReadOnlySpan<(string, object)>(("DisplayName", (object)val.displayName)));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "当前选中的导航监听组件按钮不可视", new ReadOnlySpan<(string, object)>(("DisplayName", (object)val.displayName)));
 				return null;
 			}
 			TsUiNavigationBehaviorListener tsUiNavigationBehaviorListener = GetNavigationModeActor(direction).GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(TsUiNavigationBehaviorListener.StaticClass())) as TsUiNavigationBehaviorListener;

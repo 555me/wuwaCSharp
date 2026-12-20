@@ -101,7 +101,7 @@ public class RoleSkinRecommendItem : UiPanelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)65, (ELogAuthor)28, "PayShopData is null", new ReadOnlySpan<(string, object)>(("id", (object)recommendId)));
+			Log.Instance.Error((ELogModule)67, (ELogAuthor)28, "PayShopData is null", new ReadOnlySpan<(string, object)>(("id", (object)recommendId)));
 		}
 		RefreshView();
 	}

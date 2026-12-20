@@ -11,11 +11,11 @@ public sealed class NameModifyNotify : IMessage<NameModifyNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NameFieldNumber = 11;
+	public const int NameFieldNumber = 10;
 
 	private string name_ = "";
 
-	public const int LastModifyNameTimeFieldNumber = 4;
+	public const int LastModifyNameTimeFieldNumber = 13;
 
 	private long lastModifyNameTime_;
 
@@ -151,15 +151,15 @@ public sealed class NameModifyNotify : IMessage<NameModifyNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (LastModifyNameTime != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(LastModifyNameTime);
-		}
 		if (Name.Length != 0)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)82);
 			output.WriteString(Name);
+		}
+		if (LastModifyNameTime != 0L)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(LastModifyNameTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class NameModifyNotify : IMessage<NameModifyNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				LastModifyNameTime = input.ReadInt64();
-				break;
-			case 90u:
+			case 82u:
 				Name = input.ReadString();
+				break;
+			case 104u:
+				LastModifyNameTime = input.ReadInt64();
 				break;
 			}
 		}

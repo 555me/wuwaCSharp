@@ -80,7 +80,7 @@ public class CommonQteLongPressContext : CommonQteContextBase
 		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
 		if ((UnrealScriptStructProxy)(object)Config == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)197, (ELogAuthor)68, "Context中获取不到Config", new ReadOnlySpan<(string, object)>(("QteId", (object)QteId)));
+			Log.Instance.Error((ELogModule)200, (ELogAuthor)68, "Context中获取不到Config", new ReadOnlySpan<(string, object)>(("QteId", (object)QteId)));
 			CommonQteController.Instance.StopCurrentQte();
 			return;
 		}

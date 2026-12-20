@@ -37,7 +37,7 @@ public class QuestNewConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("全局表路径", "Source/Config/Raw/Tables/q.全局配置");
 			buffer[1] = ("查询条件", item);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到全局配置表的配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到全局配置表的配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		GlobalConfigFromCsv value = config.Value;
@@ -60,7 +60,7 @@ public class QuestNewConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("全局表路径", "Source/Config/Raw/Tables/q.全局配置");
 			buffer[1] = ("查询条件", item);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到全局配置表的配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到全局配置表的配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		GlobalConfigFromCsv value = config.Value;
@@ -76,7 +76,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable config = ConfigDropPackageById.GetConfig(rewardId.Value, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "DropPackage表配置没找到", new ReadOnlySpan<(string, object)>(("rewardId", (object)rewardId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "DropPackage表配置没找到", new ReadOnlySpan<(string, object)>(("rewardId", (object)rewardId)));
 		}
 		return config;
 	}
@@ -86,7 +86,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable config = ConfigItemInfoById.GetConfig(itemId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "ItemInfo表配置没找到", new ReadOnlySpan<(string, object)>(("Id", (object)itemId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "ItemInfo表配置没找到", new ReadOnlySpan<(string, object)>(("Id", (object)itemId)));
 		}
 		return config;
 	}
@@ -101,7 +101,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable config = ConfigQuestTypeById.GetConfig(questType, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestType表配置没找到", new ReadOnlySpan<(string, object)>(("Id", (object)questType)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestType表配置没找到", new ReadOnlySpan<(string, object)>(("Id", (object)questType)));
 		}
 		return config;
 	}
@@ -111,7 +111,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable config = ConfigQuestMainTypeById.GetConfig(mainTypeId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "QuestMainType表配置没找到", new ReadOnlySpan<(string, object)>(("Id", (object)mainTypeId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "QuestMainType表配置没找到", new ReadOnlySpan<(string, object)>(("Id", (object)mainTypeId)));
 		}
 		return config;
 	}
@@ -156,13 +156,13 @@ public class QuestNewConfig : ConfigBase
 		Nullable config = ConfigTaskMarkByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "地图标记表TaskMark：MarkId = 的配置找不到", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "地图标记表TaskMark：MarkId = 的配置找不到", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 			return "";
 		}
 		TaskMark value = config.Value;
 		if (StringUtils.IsBlank(value.MarkPic))
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)66, "地图标记表MarkPic为空", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)66, "地图标记表MarkPic为空", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 		}
 		value = config.Value;
 		return value.MarkPic;
@@ -173,7 +173,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable config = ConfigTaskMarkByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "地图标记表TaskMark：MarkId = 的配置找不到", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "地图标记表TaskMark：MarkId = 的配置找不到", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 		}
 		return config;
 	}
@@ -197,7 +197,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable config = ConfigQuestChapterById.GetConfig(chapterId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "任务章节表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("chapterId", (object)chapterId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "任务章节表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("chapterId", (object)chapterId)));
 			return null;
 		}
 		return config.Value;
@@ -212,7 +212,7 @@ public class QuestNewConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("全局表路径", "Source/Config/Raw/Tables/k.可视化编辑/z.占用组配置");
 			buffer[1] = ("Id", occupationId);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到占用配置表的配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到占用配置表的配置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return config;
 	}
@@ -226,7 +226,7 @@ public class QuestNewConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("全局表路径", "Source/Config/Raw/Tables/k.可视化编辑/z.占用组配置");
 			buffer[1] = ("Id", occupationId);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到占用配置表的配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到占用配置表的配置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return config;
 	}
@@ -258,30 +258,6 @@ public class QuestNewConfig : ConfigBase
 		return value.OccupationType;
 	}
 
-	public Nullable GetQuestConfig(int questId)
-	{
-		Nullable config = ConfigQuestDataById.GetConfig(questId, false);
-		if (!config.HasValue)
-		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "找不到任务配置", new ReadOnlySpan<(string, object)>(("questId", (object)questId)));
-		}
-		return config;
-	}
-
-	public Nullable GetQuestNodeConfig(int questId, int nodeId)
-	{
-		Nullable config = ConfigQuestNodeDataByKey.GetConfig($"{questId}_{nodeId}", false);
-		if (!config.HasValue)
-		{
-			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("questId", questId);
-			buffer[1] = ("nodeId", nodeId);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到任务节点配置", (ReadOnlySpan<(string, object)>)buffer);
-		}
-		return config;
-	}
-
 	public string? GetQuestTypeColor(int questType)
 	{
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
@@ -289,7 +265,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable questTypeConfig = GetQuestTypeConfig(questType);
 		if (!questTypeConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "任务类型表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("questType", (object)questType)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "任务类型表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("questType", (object)questType)));
 			return null;
 		}
 		QuestType value = questTypeConfig.Value;
@@ -305,7 +281,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable questTypeConfig = GetQuestTypeConfig(questType);
 		if (!questTypeConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "任务类型表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("questType", (object)questType)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "任务类型表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("questType", (object)questType)));
 			return null;
 		}
 		QuestType value = questTypeConfig.Value;
@@ -322,7 +298,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable questTypeConfig = GetQuestTypeConfig(questType);
 		if (!questTypeConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "任务类型表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("questType", (object)questType)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "任务类型表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("questType", (object)questType)));
 			return null;
 		}
 		QuestType value = questTypeConfig.Value;
@@ -337,7 +313,7 @@ public class QuestNewConfig : ConfigBase
 		Nullable questTypeConfig = GetQuestTypeConfig(questType);
 		if (!questTypeConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "任务类型表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("questType", (object)questType)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "任务类型表：id = 的配置找不到", new ReadOnlySpan<(string, object)>(("questType", (object)questType)));
 			return null;
 		}
 		QuestType value = questTypeConfig.Value;
@@ -382,7 +358,7 @@ public class QuestNewConfig : ConfigBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("questId", questId);
 			buffer[1] = ("nodeId", nodeId);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到任务节点所在的区域信息", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到任务节点所在的区域信息", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		AreaQuestTracking value = config.Value;

@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.StaticMeshComponent")]
-[UnrealStructLayout(2016, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2016)]
+[UnrealStructLayout(2096, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2096)]
 public class UStaticMeshComponent : UMeshComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.StaticMeshComponent";
@@ -68,10 +68,6 @@ public class UStaticMeshComponent : UMeshComponent, IUnrealUObject, IUnrealObjec
 	internal static int __PropertyOffset_bForceNavigationObstacle;
 
 	internal static byte __PropertyMask_bForceNavigationObstacle;
-
-	internal static int __PropertyOffset_bSealedWater;
-
-	internal static byte __PropertyMask_bSealedWater;
 
 	internal static int __PropertyOffset_bDisallowMeshPaintPerInstance;
 
@@ -331,18 +327,6 @@ public class UStaticMeshComponent : UMeshComponent, IUnrealUObject, IUnrealObjec
 		set
 		{
 			*(byte*)(_NativePtr + __PropertyOffset_bForceNavigationObstacle) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bForceNavigationObstacle) & ~__PropertyMask_bForceNavigationObstacle) | (value ? __PropertyMask_bForceNavigationObstacle : 0));
-		}
-	}
-
-	public unsafe bool bSealedWater
-	{
-		get
-		{
-			return (*(byte*)(NativePtr + __PropertyOffset_bSealedWater) & __PropertyMask_bSealedWater) != 0;
-		}
-		set
-		{
-			*(byte*)(_NativePtr + __PropertyOffset_bSealedWater) = (byte)((*(byte*)(NativePtr + __PropertyOffset_bSealedWater) & ~__PropertyMask_bSealedWater) | (value ? __PropertyMask_bSealedWater : 0));
 		}
 	}
 

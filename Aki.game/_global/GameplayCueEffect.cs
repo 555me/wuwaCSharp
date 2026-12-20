@@ -266,7 +266,7 @@ public class GameplayCueEffect : GameplayCueMagnitude
 				}
 				reference = ("Weapon", item);
 				buffer[3] = ("IsValid", valueOrDefault);
-				instance.Info((ELogModule)77, (ELogAuthor)17, "GameplayCueEffect.SetTargetMeshAndSocket, 找不到武器Mesh或者武器Mesh不是SkeletalMeshComponent", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)79, (ELogAuthor)17, "GameplayCueEffect.SetTargetMeshAndSocket, 找不到武器Mesh或者武器Mesh不是SkeletalMeshComponent", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -302,7 +302,7 @@ public class GameplayCueEffect : GameplayCueMagnitude
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("CueId", CueConfig.Id);
 		buffer2[1] = ("SocketOverride", socketNameOverride);
-		instance2.Warn((ELogModule)77, (ELogAuthor)104, "[FxEmote] 覆盖挂点不存在于目标Mesh，保持原挂点", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Warn((ELogModule)79, (ELogAuthor)104, "[FxEmote] 覆盖挂点不存在于目标Mesh，保持原挂点", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	public override void OnGameplayCueEffectOverride(IGameplayCueEffectOverride @override)

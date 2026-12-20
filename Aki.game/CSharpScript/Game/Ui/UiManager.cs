@@ -64,7 +64,7 @@ public class UiManager : Singleton, ITickable
 						num = (_003C_003E1__state = -1);
 						goto IL_00fa;
 					}
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[UIManager.ClearAsync] 清理UIManager 开始", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[UIManager.ClearAsync] 清理UIManager 开始", default(ReadOnlySpan<(string, object)>));
 					val2 = uiManager.ClearNonNormalAndPlotContainerView(isSeamlessTravel);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -100,7 +100,7 @@ public class UiManager : Singleton, ITickable
 				uiManager.ClearUiCameraAnimation();
 				uiManager.ResumeNormalViewInClear(isSeamlessTravel);
 				uiManager.IsClear = true;
-				Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[UIManager.ClearAsync] 清理UIManager 完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[UIManager.ClearAsync] 清理UIManager 完成", default(ReadOnlySpan<(string, object)>));
 			}
 			catch (Exception exception)
 			{
@@ -165,7 +165,7 @@ public class UiManager : Singleton, ITickable
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[UIManager.ClearAsync] ClearNonNormalAndPlotContainerView", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[UIManager.ClearAsync] ClearNonNormalAndPlotContainerView", default(ReadOnlySpan<(string, object)>));
 					Dictionary<ELayerType, UiViewContainer>.Enumerator enumerator = uiManager.Containers.GetEnumerator();
 					try
 					{
@@ -201,7 +201,7 @@ public class UiManager : Singleton, ITickable
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("Name", current.GetType().Name);
 							buffer[1] = ("ComponentId", current.ComponentId);
-							instance.Info((ELogModule)191, (ELogAuthor)10, "[UIManager.ClearAsync] 需要等待销毁的界面-非stack plot容器", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)194, (ELogAuthor)10, "[UIManager.ClearAsync] 需要等待销毁的界面-非stack plot容器", (ReadOnlySpan<(string, object)>)buffer);
 							CustomPromise deadPromise = current.DeadPromise;
 							if (deadPromise != null)
 							{
@@ -320,7 +320,7 @@ public class UiManager : Singleton, ITickable
 						num = (_003C_003E1__state = -1);
 						goto IL_0289;
 					}
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[UIManager.ClearAsync] ClearNormalAndPlotContainerView", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[UIManager.ClearAsync] ClearNormalAndPlotContainerView", default(ReadOnlySpan<(string, object)>));
 					_003CstackContainer_003E5__2 = (UiViewStackContainer)uiManager.Containers[ELayerType.Normal];
 					if (UiModel.Instance.PlotNormalStack.Size > 0)
 					{
@@ -361,7 +361,7 @@ public class UiManager : Singleton, ITickable
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("Name", current.GetType().Name);
 						buffer[1] = ("ComponentId", current.ComponentId);
-						instance.Info((ELogModule)191, (ELogAuthor)10, "[UIManager.ClearAsync] 需要等待销毁的界面-Stack和Plot容器", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)194, (ELogAuthor)10, "[UIManager.ClearAsync] 需要等待销毁的界面-Stack和Plot容器", (ReadOnlySpan<(string, object)>)buffer);
 						CustomPromise deadPromise = current.DeadPromise;
 						if (deadPromise != null)
 						{
@@ -474,7 +474,7 @@ public class UiManager : Singleton, ITickable
 				}
 				if (UiConfig.Instance.TryGetViewInfo(openViewName).Type != ELayerType.Normal)
 				{
-					Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "[CloseAndOpenViewAsync]非栈容器的界面不允许使用该接口", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "[CloseAndOpenViewAsync]非栈容器的界面不允许使用该接口", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -482,7 +482,7 @@ public class UiManager : Singleton, ITickable
 					UiViewBase uiViewBase = uiManager.PickViewByName(closeViewName);
 					if (uiViewBase == null)
 					{
-						Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "[CloseAndOpenViewAsync]未找到待关闭界面", new ReadOnlySpan<(string, object)>(("closeViewName", (object)closeViewName)));
+						Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "[CloseAndOpenViewAsync]未找到待关闭界面", new ReadOnlySpan<(string, object)>(("closeViewName", (object)closeViewName)));
 						result = false;
 					}
 					else
@@ -494,7 +494,7 @@ public class UiManager : Singleton, ITickable
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("closeViewName", closeViewName);
 							buffer[1] = ("openViewName", openViewName);
-							instance.Info((ELogModule)191, (ELogAuthor)16, "[CloseAndOpenView]流程执行失败, 不满足界面打开条件", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)194, (ELogAuthor)16, "[CloseAndOpenView]流程执行失败, 不满足界面打开条件", (ReadOnlySpan<(string, object)>)buffer);
 							result = false;
 						}
 						else
@@ -525,7 +525,7 @@ public class UiManager : Singleton, ITickable
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("closeViewName", closeViewName);
 				buffer2[1] = ("openViewName", openViewName);
-				instance2.Info((ELogModule)191, (ELogAuthor)16, "[CloseAndOpenView]流程执行成功", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)194, (ELogAuthor)16, "[CloseAndOpenView]流程执行成功", (ReadOnlySpan<(string, object)>)buffer2);
 				result = true;
 				end_IL_000e:;
 			}
@@ -712,7 +712,7 @@ public class UiManager : Singleton, ITickable
 					}
 					goto IL_010c;
 				}
-				Log.Instance.Warn((ELogModule)191, (ELogAuthor)16, "[CloseViewAsync]关闭界面失败, 界面不存在", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
+				Log.Instance.Warn((ELogModule)194, (ELogAuthor)16, "[CloseViewAsync]关闭界面失败, 界面不存在", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
 				result = true;
 				goto end_IL_000e;
 				IL_010c:
@@ -815,7 +815,7 @@ public class UiManager : Singleton, ITickable
 					}
 					goto IL_00bb;
 				}
-				Log.Instance.Warn((ELogModule)191, (ELogAuthor)16, "[CloseViewByIdAsync]关闭界面失败, 界面不存在", new ReadOnlySpan<(string, object)>(("viewId", (object)viewId)));
+				Log.Instance.Warn((ELogModule)194, (ELogAuthor)16, "[CloseViewByIdAsync]关闭界面失败, 界面不存在", new ReadOnlySpan<(string, object)>(("viewId", (object)viewId)));
 				result = false;
 				goto end_IL_000e;
 				IL_00bb:
@@ -910,7 +910,7 @@ public class UiManager : Singleton, ITickable
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("界面名称", _003Cinfo_003E5__2.Name);
 					buffer[1] = ("ViewId", view.GetViewId());
-					instance.Info((ELogModule)191, (ELogAuthor)16, "[CloseViewAsync]请求关闭界面", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)194, (ELogAuthor)16, "[CloseViewAsync]请求关闭界面", (ReadOnlySpan<(string, object)>)buffer);
 					if (view.OpenPromise != null)
 					{
 						view.OpenPromise.SetResult(true);
@@ -971,7 +971,7 @@ public class UiManager : Singleton, ITickable
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("界面名称", _003Cinfo_003E5__2.Name);
 				buffer2[1] = ("ViewId", view.GetViewId());
-				instance2.Info((ELogModule)191, (ELogAuthor)16, "[CloseViewAsync]关闭界面成功", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)194, (ELogAuthor)16, "[CloseViewAsync]关闭界面成功", (ReadOnlySpan<(string, object)>)buffer2);
 				UiViewInfo viewInfo = view.ViewInfo;
 				if (viewInfo != null && viewInfo.IsFullScreen)
 				{
@@ -1074,13 +1074,13 @@ public class UiManager : Singleton, ITickable
 				default:
 					if (GlobalData.World == null)
 					{
-						Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "游戏世界不存在", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "游戏世界不存在", default(ReadOnlySpan<(string, object)>));
 					}
 					else if (uiManager.InitState == EInitState.None)
 					{
 						uiManager.IsClear = false;
 						uiManager.InitState = EInitState.Initializing;
-						Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[Initialize]初始化UiManager", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[Initialize]初始化UiManager", default(ReadOnlySpan<(string, object)>));
 						val2 = UniTask.WhenAll(new UniTask[2]
 						{
 							UiLayer.Instance.Initialize(),
@@ -1224,7 +1224,7 @@ public class UiManager : Singleton, ITickable
 				UiViewBase uiViewBase = uiManager.PickViewByName(viewName);
 				if (uiViewBase != null)
 				{
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[NormalResetToView]重置到界面", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[NormalResetToView]重置到界面", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 					UniTask val2 = uiViewStackContainer.ResetToViewAsync(uiViewBase);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1236,7 +1236,7 @@ public class UiManager : Singleton, ITickable
 					}
 					goto IL_0125;
 				}
-				Log.Instance.Warn((ELogModule)191, (ELogAuthor)16, "未找到待重置界面", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+				Log.Instance.Warn((ELogModule)194, (ELogAuthor)16, "未找到待重置界面", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 				goto end_IL_000e;
 				IL_0125:
 				val.GetResult();
@@ -1328,7 +1328,7 @@ public class UiManager : Singleton, ITickable
 				else
 				{
 					EUiViewName name = _003Cview_003E5__2.ViewInfo.Name;
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[OpenViewAfterPreOpenedAsync](已预打开过)请求打开界面", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[OpenViewAfterPreOpenedAsync](已预打开过)请求打开界面", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
 					bool isMultipleView = param is IViewOpenParamMultipleView viewOpenParamMultipleView && viewOpenParamMultipleView.IsMultipleView;
 					if (uiManager.CanOpenView(name, isMultipleView, param))
 					{
@@ -1355,7 +1355,7 @@ public class UiManager : Singleton, ITickable
 						}
 						goto IL_01da;
 					}
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[OpenViewAfterPreOpenedAsync](已预打开过)打开界面失败, 不满足界面打开条件", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[OpenViewAfterPreOpenedAsync](已预打开过)打开界面失败, 不满足界面打开条件", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
 					result = false;
 				}
 				goto end_IL_000e;
@@ -1444,11 +1444,11 @@ public class UiManager : Singleton, ITickable
 					num = (_003C_003E1__state = -1);
 					goto IL_01dd;
 				}
-				Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[OpenViewAsync]请求打开界面", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
+				Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[OpenViewAsync]请求打开界面", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
 				bool isMultipleView = param != null && ((param as IViewOpenParamMultipleView)?.IsMultipleView ?? false);
 				if (!uiManager.CanOpenView(name, isMultipleView, param))
 				{
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[OpenViewAsync]打开界面失败, 不满足界面打开条件", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[OpenViewAsync]打开界面失败, 不满足界面打开条件", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
 					result = null;
 				}
 				else
@@ -1470,7 +1470,7 @@ public class UiManager : Singleton, ITickable
 						}
 						goto IL_01dd;
 					}
-					Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "[OpenViewAsync]打开界面失败, 注册界面失败", new ReadOnlySpan<(string, object)>(("name", (object)name)));
+					Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "[OpenViewAsync]打开界面失败, 注册界面失败", new ReadOnlySpan<(string, object)>(("name", (object)name)));
 					result = null;
 				}
 				goto end_IL_000e;
@@ -1479,7 +1479,7 @@ public class UiManager : Singleton, ITickable
 				_003Cview_003E5__2.OpenPromise = null;
 				if (!result2.Item2)
 				{
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[OpenViewAsync]打开界面失败, 界面在缓存队列中被清理", new ReadOnlySpan<(string, object)>(("name", (object)name)));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[OpenViewAsync]打开界面失败, 界面在缓存队列中被清理", new ReadOnlySpan<(string, object)>(("name", (object)name)));
 					result = null;
 				}
 				else
@@ -1598,7 +1598,7 @@ public class UiManager : Singleton, ITickable
 				switch (num)
 				{
 				default:
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[OpenView]指定Plot层级打开界面,暂停Normal层级的表现", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[OpenView]指定Plot层级打开界面,暂停Normal层级的表现", default(ReadOnlySpan<(string, object)>));
 					_003CnormalContainer_003E5__2 = (UiViewStackContainer)uiManager.Containers[ELayerType.Normal];
 					val2 = _003CnormalContainer_003E5__2.WaitSwitchToPlotPending();
 					val = val2.GetAwaiter();
@@ -1634,7 +1634,7 @@ public class UiManager : Singleton, ITickable
 					}
 					IL_0140:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[OpenView]指定pop,normal层级隐藏界面", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[OpenView]指定pop,normal层级隐藏界面", default(ReadOnlySpan<(string, object)>));
 					uiViewListContainer = (UiViewListContainer)uiManager.Containers[ELayerType.Pop];
 					val2 = UniTask.WhenAll(new UniTask[2]
 					{
@@ -1652,7 +1652,7 @@ public class UiManager : Singleton, ITickable
 					goto IL_01f8;
 					IL_00ba:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[OpenView]指定Plot层级创建界面", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[OpenView]指定Plot层级创建界面", default(ReadOnlySpan<(string, object)>));
 					val2 = createPlotView();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
@@ -1665,7 +1665,7 @@ public class UiManager : Singleton, ITickable
 					goto IL_0140;
 					IL_01f8:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[OpenView]指定Plot层级显示界面", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[OpenView]指定Plot层级显示界面", default(ReadOnlySpan<(string, object)>));
 					UiTimeDilation.Instance.TemporarySaveData();
 					val2 = showPlotView();
 					val = val2.GetAwaiter();
@@ -1755,7 +1755,7 @@ public class UiManager : Singleton, ITickable
 					num = (_003C_003E1__state = -1);
 					goto IL_0175;
 				}
-				Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[OpenViewAsync]请求预打开界面", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
+				Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[OpenViewAsync]请求预打开界面", new ReadOnlySpan<(string, object)>(("界面名称", (object)name)));
 				_003Cview_003E5__2 = uiManager.RegisterView(name);
 				if (_003Cview_003E5__2 != null)
 				{
@@ -1776,7 +1776,7 @@ public class UiManager : Singleton, ITickable
 					}
 					goto IL_0175;
 				}
-				Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "[OpenViewAsync]打开界面失败, 注册界面失败", new ReadOnlySpan<(string, object)>(("name", (object)name)));
+				Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "[OpenViewAsync]打开界面失败, 注册界面失败", new ReadOnlySpan<(string, object)>(("name", (object)name)));
 				result = null;
 				goto end_IL_000e;
 				IL_0175:
@@ -1847,7 +1847,7 @@ public class UiManager : Singleton, ITickable
 				Awaiter val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[CloseView]指定Plot层级关闭界面,恢复Normal层级的表现", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[CloseView]指定Plot层级关闭界面,恢复Normal层级的表现", default(ReadOnlySpan<(string, object)>));
 					UiTimeDilation.Instance.RestoreSaveData();
 					UiLayer.Instance.SetLayerActive(ELayerType.Normal, show: true);
 					UiViewStackContainer uiViewStackContainer = (UiViewStackContainer)uiManager.Containers[ELayerType.Normal];
@@ -1942,7 +1942,7 @@ public class UiManager : Singleton, ITickable
 					UiViewBase uiViewBase = UiModel.Instance.NormalStack.Peek();
 					if (uiViewBase != null && uiViewBase.IsHideOrHiding)
 					{
-						Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[UIManager.ClearAsync] ResumeNormalViewInClear", new ReadOnlySpan<(string, object)>(("ViewName", (object)uiViewBase.ViewInfo?.Name)));
+						Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[UIManager.ClearAsync] ResumeNormalViewInClear", new ReadOnlySpan<(string, object)>(("ViewName", (object)uiViewBase.ViewInfo?.Name)));
 						UniTask val2 = ((UiViewStackContainer)uiManager.Containers[ELayerType.Normal]).ShowViewByPlot();
 						val = val2.GetAwaiter();
 						if (!val.IsCompleted)
@@ -2059,17 +2059,17 @@ public class UiManager : Singleton, ITickable
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ViewName", name);
 				buffer[1] = ("ViewId", viewId);
-				instance.Info((ELogModule)191, (ELogAuthor)16, "[OpenView]流程执行成功", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)194, (ELogAuthor)16, "[OpenView]流程执行成功", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
 				finishCallback?.Invoke(success: false, 0);
 				EventSystem.Instance.Emit(EEventName.OpenViewFail, name);
-				Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[OpenView]流程执行失败", new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
+				Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[OpenView]流程执行失败", new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
 			}
 		})), (Action<Exception>)((Exception exception) =>
 		{
-			Log.Instance.ErrorWithStack((ELogModule)191, (ELogAuthor)16, "[OpenView]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
+			Log.Instance.ErrorWithStack((ELogModule)194, (ELogAuthor)16, "[OpenView]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
 			finishCallback?.Invoke(success: false, 0);
 			EventSystem.Instance.Emit(EEventName.OpenViewFail, name);
 		}), true);
@@ -2122,16 +2122,16 @@ public class UiManager : Singleton, ITickable
 		{
 			if (result)
 			{
-				Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[CloseView]流程执行成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
+				Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[CloseView]流程执行成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "[CloseView]流程执行异常", new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
+				Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "[CloseView]流程执行异常", new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
 			}
 			callback?.Invoke(result);
 		})), (Action<Exception>)((Exception exception) =>
 		{
-			Log.Instance.ErrorWithStack((ELogModule)191, (ELogAuthor)16, "[CloseView]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
+			Log.Instance.ErrorWithStack((ELogModule)194, (ELogAuthor)16, "[CloseView]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("ViewName", (object)name)));
 			callback?.Invoke(obj: false);
 		}), true);
 	}
@@ -2157,11 +2157,11 @@ public class UiManager : Singleton, ITickable
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith<bool>(CloseViewByIdAsync(viewId), (Action<bool>)((bool task) =>
 		{
-			Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[CloseViewById]流程执行成功", new ReadOnlySpan<(string, object)>(("viewId", (object)viewId)));
+			Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[CloseViewById]流程执行成功", new ReadOnlySpan<(string, object)>(("viewId", (object)viewId)));
 			callback?.Invoke(obj: true);
 		})), (Action<Exception>)((Exception exception) =>
 		{
-			Log.Instance.ErrorWithStack((ELogModule)191, (ELogAuthor)16, "[CloseViewById]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("viewId", (object)viewId)));
+			Log.Instance.ErrorWithStack((ELogModule)194, (ELogAuthor)16, "[CloseViewById]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("viewId", (object)viewId)));
 			callback?.Invoke(obj: false);
 		}), true);
 	}
@@ -2209,7 +2209,7 @@ public class UiManager : Singleton, ITickable
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("closeViewName", closeViewName);
 			buffer[1] = ("openViewName", openViewName);
-			instance.ErrorWithStack((ELogModule)191, (ELogAuthor)16, "[CloseAndOpenView]流程执行异常", exception, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)194, (ELogAuthor)16, "[CloseAndOpenView]流程执行异常", exception, (ReadOnlySpan<(string, object)>)buffer);
 			finishCallback?.Invoke(obj: false);
 		}), true);
 	}
@@ -2281,13 +2281,13 @@ public class UiManager : Singleton, ITickable
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Name", value.GetType().Name);
 				buffer[1] = ("ComponentId", value.ComponentId);
-				instance.Info((ELogModule)191, (ELogAuthor)10, "[Clear] 尝试执行销毁的界面", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)194, (ELogAuthor)10, "[Clear] 尝试执行销毁的界面", (ReadOnlySpan<(string, object)>)buffer);
 				value.OnOpenAfterPreOpened();
 				value.ClearAsync();
 			}
 			catch (Exception item)
 			{
-				Log.Instance.Error((ELogModule)191, (ELogAuthor)10, "界面同步关闭异常,业务变量可能未初始化完成,需要关注", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
+				Log.Instance.Error((ELogModule)194, (ELogAuthor)10, "界面同步关闭异常,业务变量可能未初始化完成,需要关注", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
 			}
 		}
 		PreOpeningViewMap.Clear();
@@ -2436,20 +2436,20 @@ public class UiManager : Singleton, ITickable
 
 	private void ResetToBattleViewForEvent()
 	{
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "重置回到主界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "重置回到主界面", default(ReadOnlySpan<(string, object)>));
 		((UiViewListContainer)Containers[ELayerType.Pop]).CloseAllView();
 		NormalResetToView(EUiViewName.BattleView);
 	}
 
 	private void ExitNormalQueueState()
 	{
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "退出队列状态,重置回到主界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "退出队列状态,重置回到主界面", default(ReadOnlySpan<(string, object)>));
 		StartFloatWaitingNormalView();
 	}
 
 	public void ResetToBattleView(Action<bool>? callback = null)
 	{
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "重置回到主界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "重置回到主界面", default(ReadOnlySpan<(string, object)>));
 		((UiViewListContainer)Containers[ELayerType.Pop]).CloseAllView();
 		NormalResetToView(UiModel.Instance.MainViewName, callback);
 		EventSystem.Instance.Emit(EEventName.OnResetToBattleView);
@@ -2461,11 +2461,11 @@ public class UiManager : Singleton, ITickable
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(NormalResetToViewAsync(viewName, callJs), (Action)(() =>
 		{
-			Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[NormalResetToView]流程执行成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
+			Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[NormalResetToView]流程执行成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
 			callback?.Invoke(obj: true);
 		})), (Action<Exception>)((Exception exception) =>
 		{
-			Log.Instance.ErrorWithStack((ELogModule)191, (ELogAuthor)16, "[NormalResetToView]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
+			Log.Instance.ErrorWithStack((ELogModule)194, (ELogAuthor)16, "[NormalResetToView]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
 			callback?.Invoke(obj: false);
 		}), true);
 	}
@@ -2492,11 +2492,11 @@ public class UiManager : Singleton, ITickable
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
 		UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith(CloseHistoryRingViewAsync(viewName), (Action)(() =>
 		{
-			Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[CloseHistoryRingView]流程执行成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
+			Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[CloseHistoryRingView]流程执行成功", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
 			callback?.Invoke(obj: true);
 		})), (Action<Exception>)((Exception exception) =>
 		{
-			Log.Instance.ErrorWithStack((ELogModule)191, (ELogAuthor)16, "[CloseHistoryRingView]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
+			Log.Instance.ErrorWithStack((ELogModule)194, (ELogAuthor)16, "[CloseHistoryRingView]流程执行异常", exception, new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
 			callback?.Invoke(obj: false);
 		}), true);
 	}
@@ -2531,13 +2531,13 @@ public class UiManager : Singleton, ITickable
 
 	public void AddTickView(IPanelTickInterface view)
 	{
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[AddTickView] 添加界面Tick", new ReadOnlySpan<(string, object)>(("name", (object)view.GetType().Name)));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[AddTickView] 添加界面Tick", new ReadOnlySpan<(string, object)>(("name", (object)view.GetType().Name)));
 		TickViewSet.Add(view);
 	}
 
 	public void RemoveTickView(IPanelTickInterface view)
 	{
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[RemoveTickView] 移除界面Tick", new ReadOnlySpan<(string, object)>(("name", (object)view.GetType().Name)));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[RemoveTickView] 移除界面Tick", new ReadOnlySpan<(string, object)>(("name", (object)view.GetType().Name)));
 		TickViewSet.Remove(view);
 	}
 
@@ -2546,7 +2546,7 @@ public class UiManager : Singleton, ITickable
 		UiViewInfo uiViewInfo = UiConfig.Instance.TryGetViewInfo(name);
 		if (uiViewInfo == null)
 		{
-			Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "界面信息viewInfo获取失败", new ReadOnlySpan<(string, object)>(("name", (object)name)));
+			Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "界面信息viewInfo获取失败", new ReadOnlySpan<(string, object)>(("name", (object)name)));
 			return null;
 		}
 		uiViewInfo?.SetContainerLayerType(layer);
@@ -2610,31 +2610,31 @@ public class UiManager : Singleton, ITickable
 	{
 		LguiUtil.Instance.SetActorIsPermanent(UiLayer.Instance.UiRoot, isPermanent: true, hasChild: true);
 		OpenLock = true;
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[UIManager.UnLockOpen] 禁止打开界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[UIManager.UnLockOpen] 禁止打开界面", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void UnLockOpen()
 	{
 		OpenLock = false;
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)16, "[UIManager.UnLockOpen] 恢复打开界面", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)16, "[UIManager.UnLockOpen] 恢复打开界面", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private bool CanOpenView(EUiViewName viewName, bool isMultipleView = false, object? param = null)
 	{
 		if (GlobalData.IsSceneClearing && !UiConfig.Instance.CanOpenWhileClearSceneViewNameSet.Contains(viewName))
 		{
-			Log.Instance.Warn((ELogModule)191, (ELogAuthor)16, "[CanOpenView] 退出场景清理时不允许打开UI界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
+			Log.Instance.Warn((ELogModule)194, (ELogAuthor)16, "[CanOpenView] 退出场景清理时不允许打开UI界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)viewName)));
 			return false;
 		}
 		if (OpenLock)
 		{
-			Log.Instance.Warn((ELogModule)191, (ELogAuthor)16, "全局锁定了界面打开!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)194, (ELogAuthor)16, "全局锁定了界面打开!", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		UiViewInfo uiViewInfo = UiConfig.Instance.TryGetViewInfo(viewName);
 		if (uiViewInfo == null)
 		{
-			Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "界面信息viewInfo获取失败", new ReadOnlySpan<(string, object)>(("name", (object)viewName)));
+			Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "界面信息viewInfo获取失败", new ReadOnlySpan<(string, object)>(("name", (object)viewName)));
 			return false;
 		}
 		if (!isMultipleView && (uiViewInfo.Type & ELayerType.Float) == 0)
@@ -2646,7 +2646,7 @@ public class UiManager : Singleton, ITickable
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("name", viewName);
 				buffer[1] = ("reason", item);
-				instance.Warn((ELogModule)191, (ELogAuthor)16, "[多开界面检查]打开界面失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)194, (ELogAuthor)16, "[多开界面检查]打开界面失败", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 			if (IsViewCreating(viewName))
@@ -2656,7 +2656,7 @@ public class UiManager : Singleton, ITickable
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("name", viewName);
 				buffer2[1] = ("reason", item2);
-				instance2.Warn((ELogModule)191, (ELogAuthor)16, "[多开界面检查]打开界面失败", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Warn((ELogModule)194, (ELogAuthor)16, "[多开界面检查]打开界面失败", (ReadOnlySpan<(string, object)>)buffer2);
 				return false;
 			}
 		}
@@ -2707,13 +2707,13 @@ public class UiManager : Singleton, ITickable
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("name", viewName);
 					buffer[1] = ("reason", value2);
-					instance.Warn((ELogModule)191, (ELogAuthor)16, "[自定义检查]打开界面失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)194, (ELogAuthor)16, "[自定义检查]打开界面失败", (ReadOnlySpan<(string, object)>)buffer);
 					return false;
 				}
 			}
 			catch (Exception item)
 			{
-				Log.Instance.Error((ELogModule)191, (ELogAuthor)16, "[自定义检查]检查函数抛出异常", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
+				Log.Instance.Error((ELogModule)194, (ELogAuthor)16, "[自定义检查]检查函数抛出异常", new ReadOnlySpan<(string, object)>(("Exception", (object)item)));
 				if (!isAll)
 				{
 					return false;
@@ -2814,6 +2814,7 @@ public class UiManager : Singleton, ITickable
 		{
 			((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
 		}
+		UiAudioSystem.Instance.AfterTick();
 	}
 
 	[AsyncStateMachine(typeof(_003CPauseNormalContainer_003Ed__78))]
@@ -2849,7 +2850,7 @@ public class UiManager : Singleton, ITickable
 
 	public void ResumeNormalContainerInClear()
 	{
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[UIManager.ClearAsync]ResumeNormalContainerInClear", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[UIManager.ClearAsync]ResumeNormalContainerInClear", default(ReadOnlySpan<(string, object)>));
 		UiTimeDilation.Instance.RestoreSaveData();
 		UiLayer.Instance.SetLayerActive(ELayerType.Normal, show: true);
 		((UiViewStackContainer)Containers[ELayerType.Normal]).TryUnlock();
@@ -2933,7 +2934,7 @@ public class UiManager : Singleton, ITickable
 
 	private void ClearUiCameraAnimation()
 	{
-		Log.Instance.Info((ELogModule)191, (ELogAuthor)10, "[UIManager.ClearAsync] ClearUiCameraAnimation", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)194, (ELogAuthor)10, "[UIManager.ClearAsync] ClearUiCameraAnimation", default(ReadOnlySpan<(string, object)>));
 		try
 		{
 			UiCameraModel.Instance.ClearDisplay();

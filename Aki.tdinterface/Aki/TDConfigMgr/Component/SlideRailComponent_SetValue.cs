@@ -17,4 +17,6 @@ public class SlideRailComponent_SetValue
 	public int RailSplineEntityId;
 
 	public List<IExchangeSlideRailConfig>? ExchangeRailConfigs;
+
+	public List<int>? OwnedEntityIds;
 }

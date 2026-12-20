@@ -25,7 +25,7 @@ public class LevelEventSetSubLevelsVisible : LevelEventBase
 		ClientPreEnableSubLevels val = (ClientPreEnableSubLevels)(object)((inParams is ClientPreEnableSubLevels) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "执行行为.LevelEventSetSubLevelsVisible 参数不正确", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "执行行为.LevelEventSetSubLevelsVisible 参数不正确", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SubLevelController.Instance.SetSubLevelVisible(new SetSubLevelVisibleParams

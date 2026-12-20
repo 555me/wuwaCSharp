@@ -13,13 +13,13 @@ public sealed class PhantomBattleGamerStatusInfoNotify : IMessage<PhantomBattleG
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GamerIndexFieldNumber = 1;
+	public const int GamerIndexFieldNumber = 7;
 
 	private int gamerIndex_;
 
-	public const int BattleStatusFieldNumber = 15;
+	public const int BattleStatusFieldNumber = 14;
 
-	private static readonly Codec<int, int> _map_battleStatus_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 122u);
+	private static readonly Codec<int, int> _map_battleStatus_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 114u);
 
 	private readonly MapField<int, int> battleStatus_ = new MapField<int, int>();
 
@@ -144,7 +144,7 @@ public sealed class PhantomBattleGamerStatusInfoNotify : IMessage<PhantomBattleG
 	{
 		if (GamerIndex != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(GamerIndex);
 		}
 		battleStatus_.WriteTo(ref output, _map_battleStatus_codec);
@@ -205,10 +205,10 @@ public sealed class PhantomBattleGamerStatusInfoNotify : IMessage<PhantomBattleG
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 56u:
 				GamerIndex = input.ReadInt32();
 				break;
-			case 122u:
+			case 114u:
 				battleStatus_.AddEntriesFrom(ref input, _map_battleStatus_codec);
 				break;
 			}

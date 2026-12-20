@@ -31,7 +31,7 @@ public class BattleUiControl : UiControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCheckOpenDungeonMainView_003Ed__40 : IAsyncStateMachine
+	private struct _003CCheckOpenDungeonMainView_003Ed__42 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -73,7 +73,7 @@ public class BattleUiControl : UiControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CCheckOpenDungeonMainView_003Ed__40>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CCheckOpenDungeonMainView_003Ed__42>(ref val, ref this);
 						return;
 					}
 					goto IL_008f;
@@ -116,7 +116,7 @@ public class BattleUiControl : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenBattleViewFromLoading_003Ed__39 : IAsyncStateMachine
+	private struct _003COpenBattleViewFromLoading_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -124,7 +124,9 @@ public class BattleUiControl : UiControllerBase
 
 		public BattleUiControl _003C_003E4__this;
 
-		private GameMainViewProxy _003CmainViewProxy_003E5__2;
+		private EUiViewName _003CmainViewName_003E5__2;
+
+		private GameMainViewProxy _003CmainViewProxy_003E5__3;
 
 		private Awaiter<bool> _003C_003Eu__1;
 
@@ -132,33 +134,33 @@ public class BattleUiControl : UiControllerBase
 
 		private void MoveNext()
 		{
-			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_018f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattleUiControl battleUiControl = _003C_003E4__this;
 			bool result;
@@ -166,29 +168,36 @@ public class BattleUiControl : UiControllerBase
 			{
 				Awaiter<int?> val2;
 				Awaiter<bool> val;
+				bool flag;
+				int? result2;
 				switch (num)
 				{
 				default:
-					_003CmainViewProxy_003E5__2 = battleUiControl.GetMainViewProxy();
-					val = UiManager.Instance.OpenViewAfterPreOpenedAsync(battleUiControl.PreOpenBattleViewId.Value, _003CmainViewProxy_003E5__2).GetAwaiter();
-					if (!val.IsCompleted)
+				{
+					_003CmainViewName_003E5__2 = battleUiControl.GetMainViewName();
+					if (!battleUiControl.OpenedMainViewId.HasValue)
 					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenBattleViewFromLoading_003Ed__39>(ref val, ref this);
-						return;
+						goto IL_0089;
 					}
-					goto IL_009a;
+					UiViewBase view = UiManager.Instance.GetView(battleUiControl.OpenedMainViewId.Value);
+					if (view == null || view.IsDestroyOrDestroying || !(view.ViewInfo.Name == _003CmainViewName_003E5__2))
+					{
+						battleUiControl.OpenedMainViewId = null;
+						goto IL_0089;
+					}
+					result = true;
+					goto end_IL_000e;
+				}
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_009a;
+					goto IL_0115;
 				case 1:
 					val2 = _003C_003Eu__2;
 					_003C_003Eu__2 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_011f;
+					goto IL_01a6;
 				case 2:
 					{
 						val = _003C_003Eu__1;
@@ -196,47 +205,76 @@ public class BattleUiControl : UiControllerBase
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_0127:
+					IL_0089:
+					_003CmainViewProxy_003E5__3 = battleUiControl.GetMainViewProxy();
+					flag = false;
+					if (battleUiControl.PreOpenBattleViewId.HasValue)
+					{
+						val = UiManager.Instance.OpenViewAfterPreOpenedAsync(battleUiControl.PreOpenBattleViewId.Value, _003CmainViewProxy_003E5__3).GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenBattleViewFromLoading_003Ed__41>(ref val, ref this);
+							return;
+						}
+						goto IL_0115;
+					}
+					goto IL_011d;
+					IL_01a6:
+					result2 = val2.GetResult();
+					if (result2.HasValue)
+					{
+						battleUiControl.OpenedMainViewId = result2;
+						goto IL_01f8;
+					}
+					Log.Instance.Error((ELogModule)35, (ELogAuthor)59, "game main view failed to open", new ReadOnlySpan<(string, object)>(("ViewName", (object)_003CmainViewName_003E5__2)));
+					result = false;
+					goto end_IL_000e;
+					IL_0115:
+					flag = val.GetResult();
+					goto IL_011d;
+					IL_011d:
+					if (flag)
+					{
+						battleUiControl.OpenedMainViewId = battleUiControl.PreOpenBattleViewId;
+						goto IL_01f8;
+					}
+					val2 = UiManager.Instance.OpenViewAsync(_003CmainViewName_003E5__2, _003CmainViewProxy_003E5__3).GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__2 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenBattleViewFromLoading_003Ed__41>(ref val2, ref this);
+						return;
+					}
+					goto IL_01a6;
+					IL_01f8:
 					val = battleUiControl.CheckOpenDungeonMainView().GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenBattleViewFromLoading_003Ed__39>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenBattleViewFromLoading_003Ed__41>(ref val, ref this);
 						return;
 					}
 					break;
-					IL_009a:
-					if (!val.GetResult())
-					{
-						EUiViewName mainViewName = battleUiControl.GetMainViewName();
-						val2 = UiManager.Instance.OpenViewAsync(mainViewName, _003CmainViewProxy_003E5__2).GetAwaiter();
-						if (!val2.IsCompleted)
-						{
-							num = (_003C_003E1__state = 1);
-							_003C_003Eu__2 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenBattleViewFromLoading_003Ed__39>(ref val2, ref this);
-							return;
-						}
-						goto IL_011f;
-					}
-					goto IL_0127;
-					IL_011f:
-					val2.GetResult();
-					goto IL_0127;
 				}
 				val.GetResult();
 				result = true;
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
 				_003C_003E1__state = -2;
-				_003CmainViewProxy_003E5__2 = null;
+				_003CmainViewName_003E5__2 = default;
+				_003CmainViewProxy_003E5__3 = null;
 				_003C_003Et__builder.SetException(exception);
 				return;
 			}
 			_003C_003E1__state = -2;
-			_003CmainViewProxy_003E5__2 = null;
+			_003CmainViewName_003E5__2 = default;
+			_003CmainViewProxy_003E5__3 = null;
 			_003C_003Et__builder.SetResult(result);
 		}
 
@@ -261,7 +299,7 @@ public class BattleUiControl : UiControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadBattleViewFromLoading_003Ed__38 : IAsyncStateMachine
+	private struct _003CPreloadBattleViewFromLoading_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -277,33 +315,33 @@ public class BattleUiControl : UiControllerBase
 
 		private void MoveNext()
 		{
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0126: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0148: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattleUiControl battleUiControl = _003C_003E4__this;
 			bool result2;
@@ -316,33 +354,34 @@ public class BattleUiControl : UiControllerBase
 				switch (num)
 				{
 				default:
+					battleUiControl.OpenedMainViewId = null;
 					val2 = battleUiControl.Pool.Init().GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadBattleViewFromLoading_003Ed__38>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadBattleViewFromLoading_003Ed__40>(ref val2, ref this);
 						return;
 					}
-					goto IL_007d;
+					goto IL_0089;
 				case 0:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_007d;
+					goto IL_0089;
 				case 1:
 					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00e1;
+					goto IL_00ed;
 				case 2:
 					{
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0158;
+						goto IL_0164;
 					}
-					IL_00e1:
+					IL_00ed:
 					val2.GetResult();
 					if (isSeamlessTravel)
 					{
@@ -354,22 +393,22 @@ public class BattleUiControl : UiControllerBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CPreloadBattleViewFromLoading_003Ed__38>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CPreloadBattleViewFromLoading_003Ed__40>(ref val, ref this);
 						return;
 					}
-					goto IL_0158;
-					IL_007d:
+					goto IL_0164;
+					IL_0089:
 					val2.GetResult();
 					val2 = BattleUiModel.Instance.Preload().GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadBattleViewFromLoading_003Ed__38>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadBattleViewFromLoading_003Ed__40>(ref val2, ref this);
 						return;
 					}
-					goto IL_00e1;
-					IL_0158:
+					goto IL_00ed;
+					IL_0164:
 					result = val.GetResult();
 					battleUiControl.PreOpenBattleViewId = result;
 					break;
@@ -427,12 +466,16 @@ public class BattleUiControl : UiControllerBase
 
 	private int? PreOpenBattleViewId;
 
+	private int? OpenedMainViewId;
+
 	private static BattleUiControl? _Instance;
 
 	public static BattleUiControl Instance => _Instance;
 
 	protected override bool OnClear()
 	{
+		OpenedMainViewId = null;
+		PreOpenBattleViewId = null;
 		Pool.Clear();
 		foreach (BattleUiHandleBase value in BattleUiHandleMap.Values)
 		{
@@ -444,6 +487,8 @@ public class BattleUiControl : UiControllerBase
 
 	protected override bool OnLeaveLevel()
 	{
+		OpenedMainViewId = null;
+		PreOpenBattleViewId = null;
 		Pool.Clear();
 		foreach (BattleUiHandleBase value in BattleUiHandleMap.Values)
 		{
@@ -531,16 +576,16 @@ public class BattleUiControl : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)15984, (Action<IMessage, CallbackStatus>)OnAddGuestNotify);
-		Net.Instance.Register((ENotifyMessageId)18978, (Action<IMessage, CallbackStatus>)OnRemoveGuestNotify);
-		Net.Instance.Register((ENotifyMessageId)25553, (Action<IMessage, CallbackStatus>)OnNewTowerMonsterHpInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)18991, (Action<IMessage, CallbackStatus>)OnAddGuestNotify);
+		Net.Instance.Register((ENotifyMessageId)22845, (Action<IMessage, CallbackStatus>)OnRemoveGuestNotify);
+		Net.Instance.Register((ENotifyMessageId)17624, (Action<IMessage, CallbackStatus>)OnNewTowerMonsterHpInfoNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)15984);
-		Net.Instance.UnRegister((ENotifyMessageId)18978);
-		Net.Instance.UnRegister((ENotifyMessageId)25553);
+		Net.Instance.UnRegister((ENotifyMessageId)18991);
+		Net.Instance.UnRegister((ENotifyMessageId)22845);
+		Net.Instance.UnRegister((ENotifyMessageId)17624);
 	}
 
 	private static void OnWorldDone()
@@ -750,54 +795,64 @@ public class BattleUiControl : UiControllerBase
 		BattleUiModel.Instance.ExploreModeData.InputAction(actionName, actionType == InputDistributeDefine.EActionType.Press);
 	}
 
-	private static void OnInputChangeRole(string actionName, InputDistributeDefine.EActionType actionType, InputIdentification inputIdentification)
+	public void SetFormationActionInputEnabled(bool enabled)
 	{
-		if (actionType == InputDistributeDefine.EActionType.Press)
+		BattleUiFormationPanelData formationPanelData = BattleUiModel.Instance.FormationPanelData;
+		if (formationPanelData != null)
 		{
-			BattleUiModel.Instance.FormationPanelData?.GetInputHandler()?.Invoke(actionName);
+			formationPanelData.ActionInputEnabled = enabled;
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadBattleViewFromLoading_003Ed__38))]
+	private static void OnInputChangeRole(string actionName, InputDistributeDefine.EActionType actionType, InputIdentification inputIdentification)
+	{
+		BattleUiFormationPanelData formationPanelData = BattleUiModel.Instance.FormationPanelData;
+		if (actionType == InputDistributeDefine.EActionType.Press && formationPanelData != null && formationPanelData.ActionInputEnabled)
+		{
+			formationPanelData.GetInputHandler()?.Invoke(actionName);
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CPreloadBattleViewFromLoading_003Ed__40))]
 	public UniTask<bool> PreloadBattleViewFromLoading(bool isSeamlessTravel)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadBattleViewFromLoading_003Ed__38 obj = default;
+		_003CPreloadBattleViewFromLoading_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.isSeamlessTravel = isSeamlessTravel;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadBattleViewFromLoading_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadBattleViewFromLoading_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenBattleViewFromLoading_003Ed__39))]
+	[AsyncStateMachine(typeof(_003COpenBattleViewFromLoading_003Ed__41))]
 	public UniTask<bool> OpenBattleViewFromLoading()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenBattleViewFromLoading_003Ed__39 obj = default;
+		_003COpenBattleViewFromLoading_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenBattleViewFromLoading_003Ed__39>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenBattleViewFromLoading_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CCheckOpenDungeonMainView_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CCheckOpenDungeonMainView_003Ed__42))]
 	public UniTask<bool> CheckOpenDungeonMainView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCheckOpenDungeonMainView_003Ed__40 obj = default;
+		_003CCheckOpenDungeonMainView_003Ed__42 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCheckOpenDungeonMainView_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCheckOpenDungeonMainView_003Ed__42>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -919,8 +974,8 @@ public class BattleUiControl : UiControllerBase
 	private static void OnBattleFloatVisibleChanged()
 	{
 		bool childVisible = BattleUiModel.Instance.ChildViewData.GetChildVisible(EBattleUiChild.BattleFloat);
-		UiLayer.Instance.GetFloatUnit(ELayerType.BattleFloat, 0).SetUIActive(childVisible);
-		UiLayer.Instance.GetFloatUnit(ELayerType.BattleFloat, 1).SetUIActive(childVisible);
+		ULGUIBPLibrary.SetUIRenderable(UiLayer.Instance.GetFloatUnit(ELayerType.BattleFloat, 0), childVisible);
+		ULGUIBPLibrary.SetUIRenderable(UiLayer.Instance.GetFloatUnit(ELayerType.BattleFloat, 1), childVisible);
 	}
 
 	public FullScreenEffectHandle AddFullScreenEffect(string niagaraPath, long? uniqueId = null)
@@ -1040,6 +1095,15 @@ public class BattleUiControl : UiControllerBase
 	public void UpdateTimeDilationSkillButtonState()
 	{
 		(UiManager.Instance.GetViewByName(EUiViewName.BattleView) as BattleView)?.UpdateTimeDilationButton();
+	}
+
+	public void SetFormationKeyHintsVisible(object owner, bool visible)
+	{
+		BattleUiFormationPanelData? formationPanelData = BattleUiModel.Instance.FormationPanelData;
+		if (formationPanelData != null && formationPanelData.SetKeyHintsVisible(owner, visible))
+		{
+			(UiManager.Instance.GetViewByName(EUiViewName.BattleView) as BattleView)?.RefreshFormationKeyHints();
+		}
 	}
 
 	public static void OffsetMissionAnchor(float y)

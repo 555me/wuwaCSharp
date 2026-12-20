@@ -39,7 +39,7 @@ public class LevelEventFadeInScreen : LevelEventBase
 		if (!KeepFadeAfterTreeEnd && context != null && context.Type == EGeneralContextType.GeneralLogicTree && context is GeneralLogicTreeContext generalLogicTreeContext && (int)generalLogicTreeContext.BtType == 2)
 		{
 			num = generalLogicTreeContext.TreeConfigId;
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "玩法内开启黑幕：", new ReadOnlySpan<(string, object)>(("treeId", (object)generalLogicTreeContext.TreeConfigId)));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "玩法内开启黑幕：", new ReadOnlySpan<(string, object)>(("treeId", (object)generalLogicTreeContext.TreeConfigId)));
 		}
 		PlotModel.Instance.IsFadeIn = true;
 		CameraModel.Instance?.MainModel.FightCamera?.LogicComponent?.ExitCameraHook(fadeOut: false);

@@ -17,8 +17,8 @@ public class EffectSaveController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)17780, (Action<IMessage, CallbackStatus>)EffectAddNotify);
-		Net.Instance.Register((ENotifyMessageId)23152, (Action<IMessage, CallbackStatus>)EffectRemoveNotify);
+		Net.Instance.Register((ENotifyMessageId)26202, (Action<IMessage, CallbackStatus>)EffectAddNotify);
+		Net.Instance.Register((ENotifyMessageId)23179, (Action<IMessage, CallbackStatus>)EffectRemoveNotify);
 		EventSystem.Instance.Add(EEventName.OnEnterOnlineWorld, (Action)RemoveEffectOnOnlineModeChange);
 		EventSystem.Instance.Add(EEventName.OnLeaveOnlineWorld, (Action)RemoveEffectOnOnlineModeChange);
 		EventSystem.Instance.Add(EEventName.LeaveInstanceDungeon, (Action)OnLeaveInstanceDungeon);
@@ -27,8 +27,8 @@ public class EffectSaveController : ControllerBase
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17780);
-		Net.Instance.UnRegister((ENotifyMessageId)23152);
+		Net.Instance.UnRegister((ENotifyMessageId)26202);
+		Net.Instance.UnRegister((ENotifyMessageId)23179);
 		EventSystem.Instance.Remove(EEventName.OnEnterOnlineWorld, (Action)RemoveEffectOnOnlineModeChange);
 		EventSystem.Instance.Remove(EEventName.OnLeaveOnlineWorld, (Action)RemoveEffectOnOnlineModeChange);
 		EventSystem.Instance.Remove(EEventName.LeaveInstanceDungeon, (Action)OnLeaveInstanceDungeon);
@@ -55,7 +55,7 @@ public class EffectSaveController : ControllerBase
 		Nullable config = ConfigEffectSaveByEffectPath.GetConfig(effectPath, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)94, "[EffectSaveController] 特效路径在t.特效保留.xlsx中未配置", new ReadOnlySpan<(string, object)>(("effectPath", (object)effectPath)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)94, "[EffectSaveController] 特效路径在t.特效保留.xlsx中未配置", new ReadOnlySpan<(string, object)>(("effectPath", (object)effectPath)));
 			return;
 		}
 		AddDecalRequest val = AddDecalRequest.Create();
@@ -75,7 +75,7 @@ public class EffectSaveController : ControllerBase
 			Y = effectRotation.Roll,
 			Z = effectRotation.Yaw
 		};
-		Net.Instance.Call((ERequestMessageId)29268, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16748, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -89,7 +89,7 @@ public class EffectSaveController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("effectPath", effectPath);
 				buffer[1] = ("errorCode", (val2 != null) ? new Nullable(val2.ErrCode) : ((Nullable)null));
-				instance.Error((ELogModule)107, (ELogAuthor)94, "[EffectSaveController] 转发特效信息至服务器失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)109, (ELogAuthor)94, "[EffectSaveController] 转发特效信息至服务器失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}), 0);
 	}
@@ -114,7 +114,7 @@ public class EffectSaveController : ControllerBase
 				Nullable config = ConfigEffectSaveByEffectId.GetConfig(item.EffectId, true);
 				if (!config.HasValue)
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)94, "[EffectSaveController] 特效Id在t.特效保留.xlsx中未配置", new ReadOnlySpan<(string, object)>(("effectId", (object)item.EffectId)));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)94, "[EffectSaveController] 特效Id在t.特效保留.xlsx中未配置", new ReadOnlySpan<(string, object)>(("effectId", (object)item.EffectId)));
 					continue;
 				}
 				EffectSaveModel.Instance.TempPosition.X = item.Position.X;

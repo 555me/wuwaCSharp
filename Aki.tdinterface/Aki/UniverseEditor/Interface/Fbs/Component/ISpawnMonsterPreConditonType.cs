@@ -21,11 +21,6 @@ public struct ISpawnMonsterPreConditonType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISpawnMonsterPreConditonType GetRootAsISpawnMonsterPreConditonType(ByteBuffer _bb)
 	{
 		return GetRootAsISpawnMonsterPreConditonType(_bb, default);
@@ -47,53 +42,5 @@ public struct ISpawnMonsterPreConditonType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISpawnMonsterPreConditonType> CreateISpawnMonsterPreConditonType(FlatBufferBuilder builder, ESpawnMonsterPreCondition Type = ESpawnMonsterPreCondition.DependOnPreceding)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISpawnMonsterPreConditonType(builder);
-	}
-
-	public static void StartISpawnMonsterPreConditonType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESpawnMonsterPreCondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISpawnMonsterPreConditonType> EndISpawnMonsterPreConditonType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISpawnMonsterPreConditonType>(builder.EndTable());
-	}
-
-	public ISpawnMonsterPreConditonTypeT UnPack()
-	{
-		ISpawnMonsterPreConditonTypeT spawnMonsterPreConditonTypeT = new ISpawnMonsterPreConditonTypeT();
-		UnPackTo(spawnMonsterPreConditonTypeT);
-		return spawnMonsterPreConditonTypeT;
-	}
-
-	public void UnPackTo(ISpawnMonsterPreConditonTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISpawnMonsterPreConditonType> Pack(FlatBufferBuilder builder, ISpawnMonsterPreConditonTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISpawnMonsterPreConditonType(builder, _o.Type);
 	}
 }

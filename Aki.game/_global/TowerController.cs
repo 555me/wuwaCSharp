@@ -343,7 +343,7 @@ public class TowerController : ControllerBase
 				if (num != 0)
 				{
 					TowerSeasonUpdateRequest val = TowerSeasonUpdateRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24072, (IMessage)(object)val, timeoutMs).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18871, (IMessage)(object)val, timeoutMs).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -455,7 +455,7 @@ public class TowerController : ControllerBase
 				{
 					TowerFormationRecommendRequest val = TowerFormationRecommendRequest.Create();
 					val.TowerConfigId = towerConfigId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16303, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25872, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -479,7 +479,7 @@ public class TowerController : ControllerBase
 					}
 					else if (val3 != null)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26594);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19800);
 					}
 				}
 				else if (val3.Formations != null && val3.Formations.Count > 0)
@@ -600,7 +600,7 @@ public class TowerController : ControllerBase
 					Awaiter<IMessage> val4;
 					if (num != 0)
 					{
-						val4 = Net.Instance.CallAsync((ERequestMessageId)19933, (IMessage)(object)val, 0).GetAwaiter();
+						val4 = Net.Instance.CallAsync((ERequestMessageId)25880, (IMessage)(object)val, 0).GetAwaiter();
 						if (!val4.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -632,7 +632,7 @@ public class TowerController : ControllerBase
 					}
 					else if (val3 != null)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27533);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21286);
 					}
 				}
 				else
@@ -709,18 +709,18 @@ public class TowerController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27219, (Action<IMessage, CallbackStatus>)TowerInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24752, (Action<IMessage, CallbackStatus>)TowerDifficultyUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17128, (Action<IMessage, CallbackStatus>)TowerFloorUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)28183, (Action<IMessage, CallbackStatus>)TowerEndNotify);
+		Net.Instance.Register((ENotifyMessageId)17721, (Action<IMessage, CallbackStatus>)TowerInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28043, (Action<IMessage, CallbackStatus>)TowerDifficultyUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28786, (Action<IMessage, CallbackStatus>)TowerFloorUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22664, (Action<IMessage, CallbackStatus>)TowerEndNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27219);
-		Net.Instance.UnRegister((ENotifyMessageId)24752);
-		Net.Instance.UnRegister((ENotifyMessageId)17128);
-		Net.Instance.UnRegister((ENotifyMessageId)28183);
+		Net.Instance.UnRegister((ENotifyMessageId)17721);
+		Net.Instance.UnRegister((ENotifyMessageId)28043);
+		Net.Instance.UnRegister((ENotifyMessageId)28786);
+		Net.Instance.UnRegister((ENotifyMessageId)22664);
 	}
 
 	private void OnFunctionOpenUpdate(EFunctionType functionType, bool isOpen)
@@ -786,7 +786,7 @@ public class TowerController : ControllerBase
 	{
 		TowerResetRequest val = TowerResetRequest.Create();
 		val.TowerConfigId = towerConfigId;
-		Net.Instance.Call((ERequestMessageId)27650, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28964, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -803,7 +803,7 @@ public class TowerController : ControllerBase
 				}
 				else if (val2 != null)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26793);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22849);
 				}
 			}
 			else
@@ -820,7 +820,7 @@ public class TowerController : ControllerBase
 		val.Difficulty = difficulty;
 		val.RewardIndex = rewardIndex;
 		val.RewardIndexList.AddRange((IEnumerable<int>)rewardIndexList);
-		Net.Instance.Call((ERequestMessageId)27282, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27352, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -837,7 +837,7 @@ public class TowerController : ControllerBase
 				}
 				else if (val2 != null)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16113);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29804);
 				}
 			}
 			else
@@ -868,7 +868,7 @@ public class TowerController : ControllerBase
 	{
 		TowerApplyFloorDataRequest val = TowerApplyFloorDataRequest.Create();
 		val.Apply = apply;
-		Net.Instance.Call((ERequestMessageId)21733, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20069, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -885,7 +885,7 @@ public class TowerController : ControllerBase
 				}
 				else if (val2 != null)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18513);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20887);
 				}
 			}
 			else
@@ -957,7 +957,7 @@ public class TowerController : ControllerBase
 	private void TowerRequest()
 	{
 		TowerRequest val = TowerRequest.Create();
-		Net.Instance.Call((ERequestMessageId)26406, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25233, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

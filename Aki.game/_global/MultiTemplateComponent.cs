@@ -79,7 +79,7 @@ public class MultiTemplateComponent : IGridPreserver
 	{
 		if (DisplayItems.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [RemoveLastItem] Display items is empty", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [RemoveLastItem] Display items is empty", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		int displayIndex = DisplayItems.Count - 1;
@@ -97,7 +97,7 @@ public class MultiTemplateComponent : IGridPreserver
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("displayItemsLength", DisplayItems.Count);
 			buffer[1] = ("dataListLength", DataList.Count);
-			instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [RefreshDirectly] Display items length is not equal to data list length", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [RefreshDirectly] Display items length is not equal to data list length", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		for (int i = 0; i < DataList.Count; i++)
@@ -110,7 +110,7 @@ public class MultiTemplateComponent : IGridPreserver
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("index", i);
 				buffer2[1] = ("item", val);
-				instance2.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [RefreshDirectly] Proxy not found for display item", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [RefreshDirectly] Proxy not found for display item", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -147,7 +147,7 @@ public class MultiTemplateComponent : IGridPreserver
 		UUIItem val2 = CreateItemByTemplateIndex(templateIndex);
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [AcquireItem] Failed to create item by template index", new ReadOnlySpan<(string, object)>(("templateIndex", (object)templateIndex)));
+			Log.Instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [AcquireItem] Failed to create item by template index", new ReadOnlySpan<(string, object)>(("templateIndex", (object)templateIndex)));
 			return null;
 		}
 		return val2;
@@ -208,24 +208,24 @@ public class MultiTemplateComponent : IGridPreserver
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("displayIndex", displayIndex);
 			buffer[1] = ("displayItemsLength", DisplayItems.Count);
-			instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [RecycleItemByIndex] Display index out of range", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [RecycleItemByIndex] Display index out of range", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		UUIItem val = DisplayItems[displayIndex];
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [RecycleItemByIndex] Item not found in display items", new ReadOnlySpan<(string, object)>(("displayIndex", (object)displayIndex)));
+			Log.Instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [RecycleItemByIndex] Item not found in display items", new ReadOnlySpan<(string, object)>(("displayIndex", (object)displayIndex)));
 			return;
 		}
 		if (!ProxyItems.TryGetValue(val, out ISyncGridProxy value))
 		{
-			Log.Instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [RecycleItemByIndex] Proxy not found in proxy items", new ReadOnlySpan<(string, object)>(("displayIndex", (object)displayIndex)));
+			Log.Instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [RecycleItemByIndex] Proxy not found in proxy items", new ReadOnlySpan<(string, object)>(("displayIndex", (object)displayIndex)));
 			return;
 		}
 		int templateIndex = DataList[displayIndex].GetTemplateIndex();
 		if (!PoolItems.TryGetValue(templateIndex, out List<UUIItem> value2))
 		{
-			Log.Instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [RecycleItemByIndex] Template index not found in pool items", new ReadOnlySpan<(string, object)>(("templateIndex", (object)templateIndex)));
+			Log.Instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [RecycleItemByIndex] Template index not found in pool items", new ReadOnlySpan<(string, object)>(("templateIndex", (object)templateIndex)));
 			return;
 		}
 		val.SetUIActive(false);
@@ -244,7 +244,7 @@ public class MultiTemplateComponent : IGridPreserver
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("dataIndex", i);
 				buffer[1] = ("templateIndex", templateIndex);
-				instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [CheckDataListValid] Template index not found in template items", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [CheckDataListValid] Template index not found in template items", (ReadOnlySpan<(string, object)>)buffer);
 				return false;
 			}
 		}
@@ -287,7 +287,7 @@ public class MultiTemplateComponent : IGridPreserver
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("displayIndex", displayIndex);
 			buffer[1] = ("dataListLength", DataList.Count);
-			instance.Error((ELogModule)300, (ELogAuthor)44, "[MultiTemplateComponent] [GetTemplateIndexByDisplayIndex] Display index out of range", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)303, (ELogAuthor)44, "[MultiTemplateComponent] [GetTemplateIndexByDisplayIndex] Display index out of range", (ReadOnlySpan<(string, object)>)buffer);
 			return -1;
 		}
 		return DataList[displayIndex].GetTemplateIndex();

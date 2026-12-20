@@ -11,11 +11,11 @@ public sealed class EntityRemoveDynamicInteractNotify : IMessage<EntityRemoveDyn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int OptionGuidFieldNumber = 11;
+	public const int OptionGuidFieldNumber = 13;
 
 	private string optionGuid_ = "";
 
@@ -151,15 +151,15 @@ public sealed class EntityRemoveDynamicInteractNotify : IMessage<EntityRemoveDyn
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (OptionGuid.Length != 0)
-		{
-			output.WriteRawTag((byte)90);
-			output.WriteString(OptionGuid);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
+		}
+		if (OptionGuid.Length != 0)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteString(OptionGuid);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class EntityRemoveDynamicInteractNotify : IMessage<EntityRemoveDyn
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 90u:
-				OptionGuid = input.ReadString();
-				break;
-			case 96u:
+			case 8u:
 				EntityId = input.ReadInt64();
+				break;
+			case 106u:
+				OptionGuid = input.ReadString();
 				break;
 			}
 		}

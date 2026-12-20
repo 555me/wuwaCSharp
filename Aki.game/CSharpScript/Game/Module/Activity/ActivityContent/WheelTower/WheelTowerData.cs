@@ -122,23 +122,40 @@ public class WheelTowerData : ActivityBaseData
 	public EnergyInfo GetRoundEnergyInfo(bool endless, int round)
 	{
 		NewTowerClimbingLevelRecord levelRecord = GetLevelRecord(endless);
-		Dictionary<int, int> dictionary = new Dictionary<int, int>(EnergyInfoMap[endless].RoleEnergyMap);
-		for (int i = round; i < levelRecord.TeamChallengeInfos.Count; i++)
+		int num = Math.Min(round, levelRecord.TeamChallengeInfos.Count);
+		HashSet<int> hashSet = new HashSet<int>();
+		Dictionary<int, int> dictionary = new Dictionary<int, int>();
+		for (int i = 0; i < num; i++)
 		{
-			foreach (RoleSaveInfo roleSaveInfo in levelRecord.TeamChallengeInfos[i].RoleSaveInfos)
+			TeamChallengeInfo val = levelRecord.TeamChallengeInfos[i];
+			foreach (int burnRoleId in val.BurnRoleIds)
 			{
-				int num = WheelTowerModel.Instance.TryGetRealRoleId(roleSaveInfo.RoleId);
-				int roleCost = WheelTowerModel.Instance.GetRoleCost(num);
-				int num2 = dictionary[num];
-				dictionary[num] = num2 + roleCost;
+				hashSet.Add(WheelTowerModel.Instance.TryGetRealRoleId(burnRoleId));
+			}
+			foreach (RoleSaveInfo roleSaveInfo in val.RoleSaveInfos)
+			{
+				int key = WheelTowerModel.Instance.TryGetRealRoleId(roleSaveInfo.RoleId);
+				dictionary[key] = dictionary.GetValueOrDefault(key, 0) + 1;
 			}
 		}
+		Dictionary<int, int> dictionary2 = new Dictionary<int, int>();
+		foreach (int key2 in EnergyInfoMap[endless].RoleEnergyMap.Keys)
+		{
+			if (hashSet.Contains(key2))
+			{
+				dictionary2[key2] = 0;
+				continue;
+			}
+			int roleMaxEnergy = WheelTowerModel.Instance.GetRoleMaxEnergy(key2);
+			int roleCost = WheelTowerModel.Instance.GetRoleCost(key2);
+			dictionary2[key2] = roleMaxEnergy - dictionary.GetValueOrDefault(key2, 0) * roleCost;
+		}
 		List<TeamChallengeInfo> list = new List<TeamChallengeInfo>();
-		for (int j = 0; j < round && j < levelRecord.TeamChallengeInfos.Count; j++)
+		for (int j = 0; j < num; j++)
 		{
 			list.Add(levelRecord.TeamChallengeInfos[j]);
 		}
-		return CreateEnergyInfo(dictionary, list);
+		return CreateEnergyInfo(dictionary2, list);
 	}
 
 	private EnergyInfo CreateEnergyInfo(Dictionary<int, int> roleEnergyDict, IEnumerable<TeamChallengeInfo> teamChallengeInfos)
@@ -317,6 +334,15 @@ public class WheelTowerData : ActivityBaseData
 	public NewTowerClimbingLevelRecord GetLevelRecord(bool isEndless)
 	{
 		return LevelRecordMap[isEndless];
+	}
+
+	public NewTowerClimbingLevelRecord? TryGetLevelRecord(bool isEndless)
+	{
+		if (!LevelRecordMap.TryGetValue(isEndless, out NewTowerClimbingLevelRecord value))
+		{
+			return null;
+		}
+		return value;
 	}
 
 	public bool IsLevelUnlocked(bool endless)
@@ -565,6 +591,30 @@ public class WheelTowerData : ActivityBaseData
 		if (levelRecord.HistoryScore < notify.AfterLevelScore)
 		{
 			levelRecord.HistoryScore = notify.AfterLevelScore;
+		}
+	}
+
+	public void ApplyAssistanceBurnEnergyCost(bool isEndless, IList<int> roleIdList)
+	{
+		if (!EnergyInfoMap.TryGetValue(isEndless, out EnergyInfo value))
+		{
+			return;
+		}
+		foreach (int roleId in roleIdList)
+		{
+			int key = WheelTowerModel.Instance.TryGetRealRoleId(roleId);
+			if (value.RoleEnergyMap.ContainsKey(key))
+			{
+				value.RoleEnergyMap[key] = 0;
+			}
+		}
+	}
+
+	public void ConsumeSpecialBuffTimes(bool isEndless)
+	{
+		if (LevelRecordMap.TryGetValue(isEndless, out NewTowerClimbingLevelRecord value))
+		{
+			value.SpecialBuffRestTimes = Math.Max(0, value.SpecialBuffRestTimes - 1);
 		}
 	}
 

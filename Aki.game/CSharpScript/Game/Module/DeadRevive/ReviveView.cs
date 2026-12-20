@@ -1,13 +1,19 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using Aki.Protocol;
+using Aki.TDConfigMgr.Quest;
+using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Battle;
 using CSharpScript.Game.Module.InstanceDungeon;
 using CSharpScript.Game.Module.Item;
 using CSharpScript.Game.Module.TrainingDegree;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.DeadRevive;
@@ -41,11 +47,132 @@ public class ReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		public const int ItemText = 11;
 
 		public const int GiveUpBtnText = 12;
+
+		public const int BloodLockModeItem = 13;
+
+		public const int HardBattleActionBtn = 14;
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnBeforeStartAsync_003Ed__22 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public ReviveView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			ReviveView CS_0024_003C_003E8__locals12 = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				UniTask val2;
+				if (num != 0)
+				{
+					if (num == 1)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_0123;
+					}
+					CS_0024_003C_003E8__locals12.HardBattleActionBtnItem = new ButtonItem();
+					val2 = CS_0024_003C_003E8__locals12.HardBattleActionBtnItem.CreateByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals12.GetItem(14)).GetOwner());
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__22>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val.GetResult();
+				CS_0024_003C_003E8__locals12.HardBattleActionBtnItem.SetFunction((int _) =>
+				{
+					CS_0024_003C_003E8__locals12.OnClickHardBattleAction();
+				});
+				CS_0024_003C_003E8__locals12.BloodLockToggleItem = new ReviveBloodLockToggleItem();
+				val2 = CS_0024_003C_003E8__locals12.BloodLockToggleItem.CreateByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals12.GetItem(13)).GetOwner());
+				val = val2.GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 1);
+					_003C_003Eu__1 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__22>(ref val, ref this);
+					return;
+				}
+				goto IL_0123;
+				IL_0123:
+				val.GetResult();
+				CS_0024_003C_003E8__locals12.BloodLockToggleItem.SetToggleStateChangeCallback(CS_0024_003C_003E8__locals12.OnBloodLockToggleStateChange);
+				CS_0024_003C_003E8__locals12.SyncHardBattleModeState();
+				CS_0024_003C_003E8__locals12.BloodLockToggleItem.SetUiActive(GameModeController.Instance.IsInInstance() && IsHardBattleModeActive());
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
 	}
 
 	private const int TIME_SECOND = 1000;
 
 	private const int AUTO_REVIVE_TIME = 60;
+
+	private const long QUEST_HP_LOCK_BUFF_ID = 600300114L;
 
 	private float TimeCount;
 
@@ -75,9 +202,13 @@ public class ReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	private bool IsMorale;
 
+	private ReviveBloodLockToggleItem? BloodLockToggleItem;
+
+	private ButtonItem? HardBattleActionBtnItem;
+
 	protected override void OnRegisterComponent()
 	{
-		int num = 13;
+		int num = 15;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -107,6 +238,10 @@ public class ReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		span[num2] = (11, typeof(UUIText));
 		num2++;
 		span[num2] = (12, typeof(UUIText));
+		num2++;
+		span[num2] = (13, typeof(UUIItem));
+		num2++;
+		span[num2] = (14, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		num2 = 3;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -119,6 +254,73 @@ public class ReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		num++;
 		span2[num] = (8, new Action(OnClickReviveAtLocation));
 		BtnBindInfo = list2;
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__22))]
+	protected override UniTask OnBeforeStartAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003COnBeforeStartAsync_003Ed__22 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__22>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private static bool IsHardBattleModeActive()
+	{
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+		QuestNewModel instance = QuestNewModel.Instance;
+		if (!GameModeController.Instance.IsInInstance())
+		{
+			int num = instance.GetCurTrackedQuest()?.Id ?? 0;
+			int num2;
+			if (num != 0)
+			{
+				IQuest? questConfig = instance.GetQuestConfig(num);
+				if (questConfig == null)
+				{
+					num2 = 0;
+				}
+				else
+				{
+					IHardBattleModeSetting hardBattleModeSetting = questConfig.HardBattleModeSetting;
+					num2 = ((((hardBattleModeSetting != null) ? hardBattleModeSetting.CanOpenHardBattleMode : ((bool?)null)) == true) ? 1 : 0);
+				}
+			}
+			else
+			{
+				num2 = 0;
+			}
+			EntityHandle? getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+			int num3;
+			if (getCurrentEntity == null)
+			{
+				num3 = 0;
+			}
+			else
+			{
+				WorldEntity? entity = getCurrentEntity.Entity;
+				num3 = ((((entity == null) ? ((bool?)null) : ((Entity)entity).GetComponent<BaseBuffComponent>()?.HasBuff(600300114L)) == true) ? 1 : 0);
+			}
+			bool flag = (byte)num3 != 0;
+			return (byte)((uint)num2 & (flag ? 1u : 0u)) != 0;
+		}
+		if (instance.IsHardBattleModeEnabled)
+		{
+			Nullable config = InstanceDungeonConfig.Instance.GetConfig(CreatureModel.Instance.GetInstanceId());
+			if (!config.HasValue)
+			{
+				return false;
+			}
+			InstanceDungeon valueOrDefault = config.GetValueOrDefault();
+			return valueOrDefault.BloodUnlock;
+		}
+		return false;
 	}
 
 	protected override void OnStart()
@@ -210,6 +412,75 @@ public class ReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		}
 		TrainingView = new TrainingView();
 		TrainingView.Show((UUILayoutBase)(object)GetHorizontalLayout(7), GetTrainingDataList());
+		InitHardBattleActionBtn();
+	}
+
+	private void InitHardBattleActionBtn()
+	{
+		if (IsHardBattleModeActive())
+		{
+			((ULGUIBehaviour)GetButton(8)).GetRootComponent().SetUIActive(false);
+			HardBattleActionBtnItem?.Show();
+			HardBattleActionBtnItem?.SetLocalTextNew(IsInInstance ? "BloodUnlock_Button_Exit" : "BloodUnlock_Button_Close");
+			if (!IsInInstance)
+			{
+				HardBattleActionBtnItem?.SetEnableClick(CanRevive);
+			}
+		}
+	}
+
+	protected override void OnAddEventListener()
+	{
+		EventSystem.Instance.Add(EEventName.HardBattleSwitchChange, (Action)SyncHardBattleModeState);
+	}
+
+	protected override void OnRemoveEventListener()
+	{
+		EventSystem.Instance.Remove(EEventName.HardBattleSwitchChange, (Action)SyncHardBattleModeState);
+	}
+
+	private void SyncHardBattleModeState()
+	{
+		bool isHardBattleModeEnabled = QuestNewModel.Instance.IsHardBattleModeEnabled;
+		BloodLockToggleItem?.SetToggleState((EToggleState)(!isHardBattleModeEnabled));
+	}
+
+	private void OnClickHardBattleAction()
+	{
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		if (IsInInstance)
+		{
+			OnClickGiveUp();
+		}
+		else if (ReviveNumber == 0)
+		{
+			ScrollingTipsController.Instance.ShowTipsById("CannotRevive");
+		}
+		else if (CanRevive)
+		{
+			QuestNewModel.Instance.RequestHardBattleSwitch(isOpen: false, GetHardBattleChangeReason());
+			Log.Instance.Info((ELogModule)106, (ELogAuthor)120, "死亡界面关闭历战模式并复苏", default(ReadOnlySpan<(string, object)>));
+			OnClickRevive();
+		}
+	}
+
+	private HardBattleChangeReason GetHardBattleChangeReason()
+	{
+		if (IsInInstance)
+		{
+			return (HardBattleChangeReason)1;
+		}
+		return (HardBattleChangeReason)2;
+	}
+
+	private void OnBloodLockToggleStateChange(EToggleState state)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Invalid comparison between Unknown and I4
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		bool flag = (int)state == 0;
+		QuestNewModel.Instance.RequestHardBattleSwitch(flag, GetHardBattleChangeReason());
+		Log.Instance.Info((ELogModule)106, (ELogAuthor)120, "死亡界面请求切换历战模式", new ReadOnlySpan<(string, object)>(("enabled", (object)flag)));
 	}
 
 	private List<TrainingData>? GetTrainingDataList()
@@ -393,6 +664,7 @@ public class ReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			CanRevive = true;
 			((UUIItem)CountDown).SetUIActive(false);
 			ReviveBtnInteraction.SetInteractable(true);
+			HardBattleActionBtnItem?.SetEnableClick(state: true);
 		}
 		else
 		{
@@ -403,6 +675,8 @@ public class ReviveView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 
 	protected override void OnBeforeDestroy()
 	{
+		BloodLockToggleItem = null;
+		HardBattleActionBtnItem = null;
 		if (TrainingView != null)
 		{
 			TrainingView.Clear();

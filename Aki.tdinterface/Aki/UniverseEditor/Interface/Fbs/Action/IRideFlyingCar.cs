@@ -60,11 +60,6 @@ public struct IRideFlyingCar : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRideFlyingCar GetRootAsIRideFlyingCar(ByteBuffer _bb)
 	{
 		return GetRootAsIRideFlyingCar(_bb, default);
@@ -86,74 +81,5 @@ public struct IRideFlyingCar : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRideFlyingCar> CreateIRideFlyingCar(FlatBufferBuilder builder, ESimpleGameplayType Type = ESimpleGameplayType.Cipher, int FirstPersonCameraTag = 0, int ThirdPersonCameraTag = 0, byte NullMask = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddThirdPersonCameraTag(builder, ThirdPersonCameraTag);
-		AddFirstPersonCameraTag(builder, FirstPersonCameraTag);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIRideFlyingCar(builder);
-	}
-
-	public static void StartIRideFlyingCar(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESimpleGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddFirstPersonCameraTag(FlatBufferBuilder builder, int firstPersonCameraTag)
-	{
-		builder.AddInt(1, firstPersonCameraTag, 0);
-	}
-
-	public static void AddThirdPersonCameraTag(FlatBufferBuilder builder, int thirdPersonCameraTag)
-	{
-		builder.AddInt(2, thirdPersonCameraTag, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IRideFlyingCar> EndIRideFlyingCar(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRideFlyingCar>(builder.EndTable());
-	}
-
-	public IRideFlyingCarT UnPack()
-	{
-		IRideFlyingCarT rideFlyingCarT = new IRideFlyingCarT();
-		UnPackTo(rideFlyingCarT);
-		return rideFlyingCarT;
-	}
-
-	public void UnPackTo(IRideFlyingCarT _o)
-	{
-		_o.Type = Type;
-		_o.FirstPersonCameraTag = FirstPersonCameraTag;
-		_o.ThirdPersonCameraTag = ThirdPersonCameraTag;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IRideFlyingCar> Pack(FlatBufferBuilder builder, IRideFlyingCarT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRideFlyingCar(builder, _o.Type, _o.FirstPersonCameraTag, _o.ThirdPersonCameraTag, _o.NullMask);
 	}
 }

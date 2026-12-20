@@ -11,11 +11,11 @@ public sealed class ConnectorCanConnectRequest : IMessage<ConnectorCanConnectReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 14;
 
 	private long entityId_;
 
-	public const int IsEnterFieldNumber = 4;
+	public const int IsEnterFieldNumber = 15;
 
 	private bool isEnter_;
 
@@ -151,15 +151,15 @@ public sealed class ConnectorCanConnectRequest : IMessage<ConnectorCanConnectReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsEnter)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(IsEnter);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(EntityId);
+		}
+		if (IsEnter)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(IsEnter);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ConnectorCanConnectRequest : IMessage<ConnectorCanConnectReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				IsEnter = input.ReadBool();
+			case 112u:
+				EntityId = input.ReadInt64();
 				break;
 			case 120u:
-				EntityId = input.ReadInt64();
+				IsEnter = input.ReadBool();
 				break;
 			}
 		}

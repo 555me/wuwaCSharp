@@ -610,7 +610,15 @@ public class CameraFocusController(FightCameraLogicComponent camera) : CameraCon
 
 	public bool CanMoveCameraInSoftLock()
 	{
-		return SoftUnlockInputRemainTime > 0.0;
+		if (!(SoftUnlockInputRemainTime > 0.0))
+		{
+			if (!Camera.IsSpecificLockTarget)
+			{
+				return Camera.ContainsTag(GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.不可锁定.软锁定.忽略Special"]);
+			}
+			return false;
+		}
+		return true;
 	}
 
 	private void ClearUnlockInputRemainTime()
@@ -628,19 +636,19 @@ public class CameraFocusController(FightCameraLogicComponent camera) : CameraCon
 		base.PostProcessConfig(config, curveConfig);
 		if (RelativeYawHardMin < 0f || RelativeYawHardMin > 180f)
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)58, $"锁定镜头配置错误，强锁定-镜头偏角最小值{RelativeYawHardMin}不在0-180之间或者大于强锁定-镜头偏角最大值{RelativeYawHardMax}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)58, $"锁定镜头配置错误，强锁定-镜头偏角最小值{RelativeYawHardMin}不在0-180之间或者大于强锁定-镜头偏角最大值{RelativeYawHardMax}", default(ReadOnlySpan<(string, object)>));
 		}
 		if (RelativeYawHardMax < 0f || RelativeYawHardMax > 180f)
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)58, $"锁定镜头配置错误，强锁定-镜头偏角最大值{RelativeYawHardMax}不在0-180之间或者小于强锁定-镜头偏角最小值{RelativeYawHardMin}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)58, $"锁定镜头配置错误，强锁定-镜头偏角最大值{RelativeYawHardMax}不在0-180之间或者小于强锁定-镜头偏角最小值{RelativeYawHardMin}", default(ReadOnlySpan<(string, object)>));
 		}
 		if (RelativePitchHardMin < 0f || RelativePitchHardMin > 180f)
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)58, $"锁定镜头配置错误，强锁定-镜头俯仰角最小值{RelativePitchHardMin}不在0-180之间或者大于强锁定-镜头俯仰角最大值{RelativePitchHardMax}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)58, $"锁定镜头配置错误，强锁定-镜头俯仰角最小值{RelativePitchHardMin}不在0-180之间或者大于强锁定-镜头俯仰角最大值{RelativePitchHardMax}", default(ReadOnlySpan<(string, object)>));
 		}
 		if (RelativePitchHardMax < 0f || RelativePitchHardMax > 180f)
 		{
-			Log.Instance.Error((ELogModule)145, (ELogAuthor)58, $"锁定镜头配置错误，强锁定-镜头俯仰角最大值{RelativePitchHardMax}不在0-180之间或者小于强锁定-镜头俯仰角最小值{RelativePitchHardMin}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)148, (ELogAuthor)58, $"锁定镜头配置错误，强锁定-镜头俯仰角最大值{RelativePitchHardMax}不在0-180之间或者小于强锁定-镜头俯仰角最小值{RelativePitchHardMin}", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

@@ -31,12 +31,12 @@ public class BulletAssetManager
 		}
 		if (BulletMapping.ContainsKey(bulletId))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[预加载] 重复添加子弹", new ReadOnlySpan<(string, object)>(("BulletId", (object)bulletId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[预加载] 重复添加子弹", new ReadOnlySpan<(string, object)>(("BulletId", (object)bulletId)));
 			return false;
 		}
 		if (assetElement == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[预加载] assetElement无效，添加子弹失败", new ReadOnlySpan<(string, object)>(("bulletId", (object)bulletId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[预加载] assetElement无效，添加子弹失败", new ReadOnlySpan<(string, object)>(("bulletId", (object)bulletId)));
 			return false;
 		}
 		int newKey = ++Key;

@@ -59,18 +59,18 @@ public class RogueBattleSummaryRoleItem : UiPanelBase
 	private void RefreshFormation()
 	{
 		List<IRogueBattleMapRoleGridInfo> list = new List<IRogueBattleMapRoleGridInfo>();
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems();
-		List<int> list2 = new List<int> { teamItems[0].GetConfigId };
-		for (int i = 1; i < teamItems.Count; i++)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems();
+		List<int> list2 = new List<int> { teamNormalRoleItems[0].GetConfigId };
+		for (int i = 1; i < teamNormalRoleItems.Count; i++)
 		{
 			RogueBattleMapRoleGridInfo item = new RogueBattleMapRoleGridInfo
 			{
-				ConfigId = teamItems[i].GetConfigId,
+				ConfigId = teamNormalRoleItems[i].GetConfigId,
 				IsGain = true,
 				NeedLevel = false
 			};
 			list.Add(item);
-			list2.Add(teamItems[i].GetConfigId);
+			list2.Add(teamNormalRoleItems[i].GetConfigId);
 		}
 		RogueBattleModel.Instance.SummaryRoleList = list2;
 		LoopScroll?.RefreshByData(list);
@@ -105,7 +105,7 @@ public class RogueBattleSummaryRoleItem : UiPanelBase
 	protected void UpdateAttribute()
 	{
 		IReadOnlyList<int> intArrayConfig = ConfigCommonParamById.GetIntArrayConfig("RoleAttributeDisplay6");
-		SceneTeamItem sceneTeamItem = SceneTeamModel.Instance.GetTeamItems()[0];
+		SceneTeamItem sceneTeamItem = SceneTeamModel.Instance.GetTeamNormalRoleItems()[0];
 		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(sceneTeamItem.GetConfigId);
 		for (int i = 0; i < AttributeItemList.Count; i++)
 		{
@@ -119,7 +119,7 @@ public class RogueBattleSummaryRoleItem : UiPanelBase
 
 	private void OnClickMore()
 	{
-		SceneTeamItem sceneTeamItem = SceneTeamModel.Instance.GetTeamItems()[0];
+		SceneTeamItem sceneTeamItem = SceneTeamModel.Instance.GetTeamNormalRoleItems()[0];
 		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(sceneTeamItem.GetConfigId);
 		UiManager.Instance.OpenView(EUiViewName.RoleAttributeDetailView, roleDataById.GetShowAttrList());
 	}

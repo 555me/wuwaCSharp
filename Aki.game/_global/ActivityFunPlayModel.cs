@@ -48,7 +48,7 @@ public class ActivityFunPlayModel : ModelBase
 		ActivityFunPlayChallengeData challengeData = GetChallengeData(data.ChallengeId);
 		if (challengeData == null)
 		{
-			Log.Instance.Error((ELogModule)286, (ELogAuthor)88, "服务器下发的更新关卡信息的id不存在", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)data.ChallengeId)));
+			Log.Instance.Error((ELogModule)289, (ELogAuthor)88, "服务器下发的更新关卡信息的id不存在", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)data.ChallengeId)));
 			return null;
 		}
 		challengeData.Phrase(data);

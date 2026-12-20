@@ -13,9 +13,9 @@ public sealed class SimpleCombatEntitySyncAttributePush : IMessage<SimpleCombatE
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityAttributeMapFieldNumber = 5;
+	public const int EntityAttributeMapFieldNumber = 2;
 
-	private static readonly Codec<long, SimpleCombatEntityAttributePbInfo> _map_entityAttributeMap_codec = new Codec<long, SimpleCombatEntityAttributePbInfo>(FieldCodec.ForInt64(8u, 0L), FieldCodec.ForMessage<SimpleCombatEntityAttributePbInfo>(18u, SimpleCombatEntityAttributePbInfo.Parser), 42u);
+	private static readonly Codec<long, SimpleCombatEntityAttributePbInfo> _map_entityAttributeMap_codec = new Codec<long, SimpleCombatEntityAttributePbInfo>(FieldCodec.ForInt64(8u, 0L), FieldCodec.ForMessage<SimpleCombatEntityAttributePbInfo>(18u, SimpleCombatEntityAttributePbInfo.Parser), 18u);
 
 	private readonly MapField<long, SimpleCombatEntityAttributePbInfo> entityAttributeMap_ = new MapField<long, SimpleCombatEntityAttributePbInfo>();
 
@@ -160,7 +160,7 @@ public sealed class SimpleCombatEntitySyncAttributePush : IMessage<SimpleCombatE
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

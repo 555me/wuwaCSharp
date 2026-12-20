@@ -15,7 +15,7 @@ public sealed class UpdateInstanceOwnerInfoNotify : IMessage<UpdateInstanceOwner
 
 	private long id_;
 
-	public const int InstanceOwnerInfoFieldNumber = 4;
+	public const int InstanceOwnerInfoFieldNumber = 7;
 
 	private InstanceOwnerInfo instanceOwnerInfo_;
 
@@ -153,7 +153,7 @@ public sealed class UpdateInstanceOwnerInfoNotify : IMessage<UpdateInstanceOwner
 	{
 		if (instanceOwnerInfo_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)InstanceOwnerInfo);
 		}
 		if (Id != 0L)
@@ -229,7 +229,7 @@ public sealed class UpdateInstanceOwnerInfoNotify : IMessage<UpdateInstanceOwner
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 58u:
 				if (instanceOwnerInfo_ == null)
 				{
 					InstanceOwnerInfo = new InstanceOwnerInfo();

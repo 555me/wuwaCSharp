@@ -87,7 +87,7 @@ public sealed class SolarSchoolEndingSummaryView : UiViewBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("viewName", solarSchoolEndingSummaryView.ViewInfo?.Name);
 					buffer[1] = ("openParamType", solarSchoolEndingSummaryView.OpenParam?.GetType().Name ?? "null");
-					instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 结局总结界面打开参数缺失或类型错误", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 结局总结界面打开参数缺失或类型错误", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -114,7 +114,7 @@ public sealed class SolarSchoolEndingSummaryView : UiViewBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 					buffer2[0] = ("viewName", solarSchoolEndingSummaryView.ViewInfo?.Name);
 					buffer2[1] = ("activityId", solarSchoolEndingSummaryView.Param.ActivityId);
-					instance2.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 结局总结配置缺失", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 结局总结配置缺失", (ReadOnlySpan<(string, object)>)buffer2);
 				}
 				goto end_IL_000e;
 				IL_024b:
@@ -392,7 +392,7 @@ public sealed class SolarSchoolEndingSummaryView : UiViewBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("influence", influence);
 		buffer[1] = ("level", influenceLevel);
-		instance2.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 阵营等级配置或名称为空", (ReadOnlySpan<(string, object)>)buffer);
+		instance2.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 阵营等级配置或名称为空", (ReadOnlySpan<(string, object)>)buffer);
 		text.SetText(string.Empty, true);
 	}
 
@@ -463,7 +463,7 @@ public sealed class SolarSchoolEndingSummaryView : UiViewBase
 			contentParams = Array.Empty<string>();
 			return false;
 		default:
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 结局总结条目类型无效", new ReadOnlySpan<(string, object)>(("contentType", (object)(int)type)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 结局总结条目类型无效", new ReadOnlySpan<(string, object)>(("contentType", (object)(int)type)));
 			contentParams = Array.Empty<string>();
 			return false;
 		}
@@ -497,7 +497,7 @@ public sealed class SolarSchoolEndingSummaryView : UiViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("viewName", ViewInfo?.Name);
 			buffer[1] = ("activityId", Param?.ActivityId);
-			instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 结局总结播放时配置为空", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 结局总结播放时配置为空", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

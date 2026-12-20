@@ -13,5 +13,7 @@ internal enum _003CWheelTowerNewTeamItem_003EFE837C8146F904ABB07529E09ED196A86DC
 	ItemRoundEmptyPanel,
 	ItemRoundPanel,
 	ItemScoreEmptyPanel,
-	ItemScorePanel
+	ItemScorePanel,
+	SprBg,
+	SprBgRed
 }

@@ -11,15 +11,15 @@ public sealed class ANStartNotify : IMessage<ANStartNotify>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 8;
+	public const int SkillIdFieldNumber = 1;
 
 	private long skillId_;
 
-	public const int MontageIndexFieldNumber = 15;
+	public const int MontageIndexFieldNumber = 8;
 
 	private int montageIndex_;
 
-	public const int AnIndexFieldNumber = 2;
+	public const int AnIndexFieldNumber = 15;
 
 	private int anIndex_;
 
@@ -178,20 +178,20 @@ public sealed class ANStartNotify : IMessage<ANStartNotify>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (AnIndex != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(AnIndex);
-		}
 		if (SkillId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(SkillId);
 		}
 		if (MontageIndex != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(MontageIndex);
+		}
+		if (AnIndex != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(AnIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ANStartNotify : IMessage<ANStartNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				AnIndex = input.ReadInt32();
-				break;
-			case 64u:
+			case 8u:
 				SkillId = input.ReadInt64();
 				break;
-			case 120u:
+			case 64u:
 				MontageIndex = input.ReadInt32();
+				break;
+			case 120u:
+				AnIndex = input.ReadInt32();
 				break;
 			}
 		}

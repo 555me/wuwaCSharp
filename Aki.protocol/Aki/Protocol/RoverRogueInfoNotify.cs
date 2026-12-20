@@ -13,91 +13,91 @@ public sealed class RoverRogueInfoNotify : IMessage<RoverRogueInfoNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 168;
 
 	private int activityId_;
 
-	public const int InstStateFieldNumber = 189;
+	public const int InstStateFieldNumber = 242;
 
 	private RoverRogueInstState instState_;
 
-	public const int InstIdFieldNumber = 233;
+	public const int InstIdFieldNumber = 88;
 
 	private int instId_;
 
-	public const int BlessFieldNumber = 10;
+	public const int BlessFieldNumber = 28;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_bless_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(82u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_bless_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(226u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> bless_ = new RepeatedField<RoverRogueGainEntry>();
 
-	public const int RoleEnhanceFieldNumber = 163;
+	public const int RoleEnhanceFieldNumber = 121;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_roleEnhance_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(1306u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_roleEnhance_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(970u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> roleEnhance_ = new RepeatedField<RoverRogueGainEntry>();
 
-	public const int LootItemFieldNumber = 229;
+	public const int LootItemFieldNumber = 100;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_lootItem_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(1834u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_lootItem_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(802u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> lootItem_ = new RepeatedField<RoverRogueGainEntry>();
 
-	public const int ItemFieldNumber = 183;
+	public const int ItemFieldNumber = 26;
 
-	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_item_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(1466u, RoverRogueGainEntry.Parser);
+	private static readonly FieldCodec<RoverRogueGainEntry> _repeated_item_codec = FieldCodec.ForMessage<RoverRogueGainEntry>(210u, RoverRogueGainEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueGainEntry> item_ = new RepeatedField<RoverRogueGainEntry>();
 
-	public const int GoldFieldNumber = 136;
+	public const int GoldFieldNumber = 226;
 
 	private int gold_;
 
-	public const int TalentPointFieldNumber = 99;
+	public const int TalentPointFieldNumber = 157;
 
 	private int talentPoint_;
 
-	public const int ResurrectionRestFieldNumber = 122;
+	public const int ResurrectionRestFieldNumber = 96;
 
 	private int resurrectionRest_;
 
-	public const int ResurrectionMaxFieldNumber = 160;
+	public const int ResurrectionMaxFieldNumber = 208;
 
 	private int resurrectionMax_;
 
-	public const int RoverHpFieldNumber = 140;
+	public const int RoverHpFieldNumber = 55;
 
 	private int roverHp_;
 
-	public const int RoverMaxHpFieldNumber = 56;
+	public const int RoverMaxHpFieldNumber = 224;
 
 	private int roverMaxHp_;
 
-	public const int RoverEnergyFieldNumber = 109;
+	public const int RoverEnergyFieldNumber = 219;
 
 	private int roverEnergy_;
 
-	public const int LootDictFieldNumber = 51;
+	public const int LootDictFieldNumber = 193;
 
-	private static readonly FieldCodec<RoverRogueLootEntry> _repeated_lootDict_codec = FieldCodec.ForMessage<RoverRogueLootEntry>(410u, RoverRogueLootEntry.Parser);
+	private static readonly FieldCodec<RoverRogueLootEntry> _repeated_lootDict_codec = FieldCodec.ForMessage<RoverRogueLootEntry>(1546u, RoverRogueLootEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueLootEntry> lootDict_ = new RepeatedField<RoverRogueLootEntry>();
 
-	public const int ItemDataFieldNumber = 213;
+	public const int ItemDataFieldNumber = 189;
 
-	private static readonly FieldCodec<RoverRogueItemCurrencyData> _repeated_itemData_codec = FieldCodec.ForMessage<RoverRogueItemCurrencyData>(1706u, RoverRogueItemCurrencyData.Parser);
+	private static readonly FieldCodec<RoverRogueItemCurrencyData> _repeated_itemData_codec = FieldCodec.ForMessage<RoverRogueItemCurrencyData>(1514u, RoverRogueItemCurrencyData.Parser);
 
 	private readonly RepeatedField<RoverRogueItemCurrencyData> itemData_ = new RepeatedField<RoverRogueItemCurrencyData>();
 
-	public const int RoverRogueRoadTypeFieldNumber = 29;
+	public const int RoverRogueRoadTypeFieldNumber = 61;
 
 	private int roverRogueRoadType_;
 
-	public const int RoverRogueCoinIdFieldNumber = 185;
+	public const int RoverRogueCoinIdFieldNumber = 254;
 
 	private int roverRogueCoinId_;
 
-	public const int RoverTypeFieldNumber = 106;
+	public const int RoverTypeFieldNumber = 33;
 
 	private int roverType_;
 
@@ -546,76 +546,76 @@ public sealed class RoverRogueInfoNotify : IMessage<RoverRogueInfoNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(ActivityId);
-		}
+		item_.WriteTo(ref output, _repeated_item_codec);
 		bless_.WriteTo(ref output, _repeated_bless_codec);
-		if (RoverRogueRoadType != 0)
-		{
-			output.WriteRawTag((byte)232, (byte)1);
-			output.WriteInt32(RoverRogueRoadType);
-		}
-		lootDict_.WriteTo(ref output, _repeated_lootDict_codec);
-		if (RoverMaxHp != 0)
-		{
-			output.WriteRawTag((byte)192, (byte)3);
-			output.WriteInt32(RoverMaxHp);
-		}
-		if (TalentPoint != 0)
-		{
-			output.WriteRawTag((byte)152, (byte)6);
-			output.WriteInt32(TalentPoint);
-		}
 		if (RoverType != 0)
 		{
-			output.WriteRawTag((byte)208, (byte)6);
+			output.WriteRawTag((byte)136, (byte)2);
 			output.WriteInt32(RoverType);
-		}
-		if (RoverEnergy != 0)
-		{
-			output.WriteRawTag((byte)232, (byte)6);
-			output.WriteInt32(RoverEnergy);
-		}
-		if (ResurrectionRest != 0)
-		{
-			output.WriteRawTag((byte)208, (byte)7);
-			output.WriteInt32(ResurrectionRest);
-		}
-		if (Gold != 0)
-		{
-			output.WriteRawTag((byte)192, (byte)8);
-			output.WriteInt32(Gold);
 		}
 		if (RoverHp != 0)
 		{
-			output.WriteRawTag((byte)224, (byte)8);
+			output.WriteRawTag((byte)184, (byte)3);
 			output.WriteInt32(RoverHp);
 		}
+		if (RoverRogueRoadType != 0)
+		{
+			output.WriteRawTag((byte)232, (byte)3);
+			output.WriteInt32(RoverRogueRoadType);
+		}
+		if (InstId != 0)
+		{
+			output.WriteRawTag((byte)192, (byte)5);
+			output.WriteInt32(InstId);
+		}
+		if (ResurrectionRest != 0)
+		{
+			output.WriteRawTag((byte)128, (byte)6);
+			output.WriteInt32(ResurrectionRest);
+		}
+		lootItem_.WriteTo(ref output, _repeated_lootItem_codec);
+		roleEnhance_.WriteTo(ref output, _repeated_roleEnhance_codec);
+		if (TalentPoint != 0)
+		{
+			output.WriteRawTag((byte)232, (byte)9);
+			output.WriteInt32(TalentPoint);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)192, (byte)10);
+			output.WriteInt32(ActivityId);
+		}
+		itemData_.WriteTo(ref output, _repeated_itemData_codec);
+		lootDict_.WriteTo(ref output, _repeated_lootDict_codec);
 		if (ResurrectionMax != 0)
 		{
-			output.WriteRawTag((byte)128, (byte)10);
+			output.WriteRawTag((byte)128, (byte)13);
 			output.WriteInt32(ResurrectionMax);
 		}
-		roleEnhance_.WriteTo(ref output, _repeated_roleEnhance_codec);
-		item_.WriteTo(ref output, _repeated_item_codec);
-		if (RoverRogueCoinId != 0)
+		if (RoverEnergy != 0)
 		{
-			output.WriteRawTag((byte)200, (byte)11);
-			output.WriteInt32(RoverRogueCoinId);
+			output.WriteRawTag((byte)216, (byte)13);
+			output.WriteInt32(RoverEnergy);
+		}
+		if (RoverMaxHp != 0)
+		{
+			output.WriteRawTag((byte)128, (byte)14);
+			output.WriteInt32(RoverMaxHp);
+		}
+		if (Gold != 0)
+		{
+			output.WriteRawTag((byte)144, (byte)14);
+			output.WriteInt32(Gold);
 		}
 		if (InstState != RoverRogueInstState.RoverRogueInstNotStart)
 		{
-			output.WriteRawTag((byte)232, (byte)11);
+			output.WriteRawTag((byte)144, (byte)15);
 			output.WriteEnum((int)InstState);
 		}
-		itemData_.WriteTo(ref output, _repeated_itemData_codec);
-		lootItem_.WriteTo(ref output, _repeated_lootItem_codec);
-		if (InstId != 0)
+		if (RoverRogueCoinId != 0)
 		{
-			output.WriteRawTag((byte)200, (byte)14);
-			output.WriteInt32(InstId);
+			output.WriteRawTag((byte)240, (byte)15);
+			output.WriteInt32(RoverRogueCoinId);
 		}
 		if (_unknownFields != null)
 		{
@@ -630,7 +630,7 @@ public sealed class RoverRogueInfoNotify : IMessage<RoverRogueInfoNotify>, IMess
 		int num = 0;
 		if (ActivityId != 0)
 		{
-			num += 1 + CodedOutputStream.ComputeInt32Size(ActivityId);
+			num += 2 + CodedOutputStream.ComputeInt32Size(ActivityId);
 		}
 		if (InstState != RoverRogueInstState.RoverRogueInstNotStart)
 		{
@@ -780,62 +780,62 @@ public sealed class RoverRogueInfoNotify : IMessage<RoverRogueInfoNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 82u:
-				bless_.AddEntriesFrom(ref input, _repeated_bless_codec);
-				break;
-			case 232u:
-				RoverRogueRoadType = input.ReadInt32();
-				break;
-			case 410u:
-				lootDict_.AddEntriesFrom(ref input, _repeated_lootDict_codec);
-				break;
-			case 448u:
-				RoverMaxHp = input.ReadInt32();
-				break;
-			case 792u:
-				TalentPoint = input.ReadInt32();
-				break;
-			case 848u:
-				RoverType = input.ReadInt32();
-				break;
-			case 872u:
-				RoverEnergy = input.ReadInt32();
-				break;
-			case 976u:
-				ResurrectionRest = input.ReadInt32();
-				break;
-			case 1088u:
-				Gold = input.ReadInt32();
-				break;
-			case 1120u:
-				RoverHp = input.ReadInt32();
-				break;
-			case 1280u:
-				ResurrectionMax = input.ReadInt32();
-				break;
-			case 1306u:
-				roleEnhance_.AddEntriesFrom(ref input, _repeated_roleEnhance_codec);
-				break;
-			case 1466u:
+			case 210u:
 				item_.AddEntriesFrom(ref input, _repeated_item_codec);
 				break;
-			case 1480u:
-				RoverRogueCoinId = input.ReadInt32();
+			case 226u:
+				bless_.AddEntriesFrom(ref input, _repeated_bless_codec);
 				break;
-			case 1512u:
-				InstState = (RoverRogueInstState)input.ReadEnum();
+			case 264u:
+				RoverType = input.ReadInt32();
 				break;
-			case 1706u:
-				itemData_.AddEntriesFrom(ref input, _repeated_itemData_codec);
+			case 440u:
+				RoverHp = input.ReadInt32();
 				break;
-			case 1834u:
+			case 488u:
+				RoverRogueRoadType = input.ReadInt32();
+				break;
+			case 704u:
+				InstId = input.ReadInt32();
+				break;
+			case 768u:
+				ResurrectionRest = input.ReadInt32();
+				break;
+			case 802u:
 				lootItem_.AddEntriesFrom(ref input, _repeated_lootItem_codec);
 				break;
-			case 1864u:
-				InstId = input.ReadInt32();
+			case 970u:
+				roleEnhance_.AddEntriesFrom(ref input, _repeated_roleEnhance_codec);
+				break;
+			case 1256u:
+				TalentPoint = input.ReadInt32();
+				break;
+			case 1344u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 1514u:
+				itemData_.AddEntriesFrom(ref input, _repeated_itemData_codec);
+				break;
+			case 1546u:
+				lootDict_.AddEntriesFrom(ref input, _repeated_lootDict_codec);
+				break;
+			case 1664u:
+				ResurrectionMax = input.ReadInt32();
+				break;
+			case 1752u:
+				RoverEnergy = input.ReadInt32();
+				break;
+			case 1792u:
+				RoverMaxHp = input.ReadInt32();
+				break;
+			case 1808u:
+				Gold = input.ReadInt32();
+				break;
+			case 1936u:
+				InstState = (RoverRogueInstState)input.ReadEnum();
+				break;
+			case 2032u:
+				RoverRogueCoinId = input.ReadInt32();
 				break;
 			}
 		}

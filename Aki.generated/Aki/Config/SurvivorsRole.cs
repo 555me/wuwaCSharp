@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct SurvivorsRole : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? EvolveIdsCache;
+	private Dictionary<int, int>? EvolveIdsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -308,13 +307,7 @@ public struct SurvivorsRole : IFlatbufferObject
 	{
 		if (EvolveIdsCache == null)
 		{
-			EvolveIdsCache = EvolveIdsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			EvolveIdsCache = EvolveIdsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetEvolveIdsFrozenDict()
-	{
-		EnsureEvolveIdsCacheIfNeeded();
-		return EvolveIdsCache;
 	}
 }

@@ -12,5 +12,8 @@ public enum EHudUnitType
 	TDFollowShootAim,
 	AiMiSiHud,
 	FollowShootAutoAimNoRing,
-	RoverlikeMonsterCursor
+	RoverlikeMonsterCursor,
+	MechaHud,
+	LawlessZoneInvisibe,
+	TargetSelectionAim
 }

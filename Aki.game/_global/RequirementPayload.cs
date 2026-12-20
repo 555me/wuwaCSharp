@@ -103,6 +103,10 @@ public class RequirementPayload : Partial_RequirementPayload
 		{
 			SkillDamageCount = payload.SkillDamageCount;
 		}
+		if (payload.SkillDamageCountByVictim.HasValue)
+		{
+			SkillDamageCountByVictim = payload.SkillDamageCountByVictim;
+		}
 		if (payload.BulletDamageCount.HasValue)
 		{
 			BulletDamageCount = payload.BulletDamageCount;

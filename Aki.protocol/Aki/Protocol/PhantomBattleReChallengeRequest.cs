@@ -11,7 +11,7 @@ public sealed class PhantomBattleReChallengeRequest : IMessage<PhantomBattleReCh
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 1;
+	public const int ChallengeIdFieldNumber = 2;
 
 	private int challengeId_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomBattleReChallengeRequest : IMessage<PhantomBattleReCh
 	{
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ChallengeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomBattleReChallengeRequest : IMessage<PhantomBattleReCh
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

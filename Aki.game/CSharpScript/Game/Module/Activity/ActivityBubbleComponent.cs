@@ -10,6 +10,14 @@ public class ActivityBubbleComponent
 
 	private bool IsShowBubble;
 
+	private bool IsBubbleStateInitialized;
+
+	private string? CurrentResourcePath;
+
+	private string? LastRemainTimeText;
+
+	private int LastRemainingDays = -1;
+
 	private static readonly IReadOnlyDictionary<EActivityBubbleType, string> BubbleTypeToResourcePathMap = new Dictionary<EActivityBubbleType, string>
 	{
 		{
@@ -73,26 +81,56 @@ public class ActivityBubbleComponent
 			HideBubble();
 			return false;
 		}
+		double rawRemainTime = GetRawRemainTime(data.BubbleEndShowTime);
+		double remainTime = Math.Max(rawRemainTime, 1.0);
 		ShowBubble();
-		SetSpriteDelegate(resourcePath, BubbleSprite, arg3: false);
-		string countDownText = TimeUtil.Instance.GetRemainTimeDataFormat7(GetRemainTime(data.BubbleEndShowTime)).CountDownText;
-		if (!string.IsNullOrEmpty(countDownText))
+		if (CurrentResourcePath != resourcePath)
 		{
-			BubbleText.SetText(countDownText, true);
+			CurrentResourcePath = resourcePath;
+			SetSpriteDelegate(resourcePath, BubbleSprite, arg3: false);
 		}
+		LastRemainingDays = GetRemainingDays(remainTime);
+		RefreshRemainTimeText(remainTime);
+		return rawRemainTime > 0.0;
+	}
+
+	public bool RefreshTimer()
+	{
+		if (!IsShowBubble || Data == null)
+		{
+			return false;
+		}
+		double rawRemainTime = GetRawRemainTime(Data.BubbleEndShowTime);
+		if (rawRemainTime <= 0.0)
+		{
+			return RefreshBubble(Data);
+		}
+		if (GetRemainingDays(rawRemainTime) != LastRemainingDays)
+		{
+			return RefreshBubble(Data);
+		}
+		RefreshRemainTimeText(rawRemainTime);
 		return true;
 	}
 
 	public void ShowBubble()
 	{
-		IsShowBubble = true;
-		BubbleRootItem.SetUIActive(true);
+		if (!IsBubbleStateInitialized || !IsShowBubble)
+		{
+			IsBubbleStateInitialized = true;
+			IsShowBubble = true;
+			BubbleRootItem.SetUIActive(true);
+		}
 	}
 
 	public void HideBubble()
 	{
-		IsShowBubble = false;
-		BubbleRootItem.SetUIActive(false);
+		if (!IsBubbleStateInitialized || IsShowBubble)
+		{
+			IsBubbleStateInitialized = true;
+			IsShowBubble = false;
+			BubbleRootItem.SetUIActive(false);
+		}
 	}
 
 	public bool CheckToUpdateBubbleClickState()
@@ -116,9 +154,23 @@ public class ActivityBubbleComponent
 		return IsShowBubble;
 	}
 
-	private double GetRemainTime(long endTime)
+	private void RefreshRemainTimeText(double remainTime)
 	{
-		double serverTime = TimeUtil.Instance.GetServerTime();
-		return Math.Max((double)endTime - serverTime, 1.0);
+		string countDownText = TimeUtil.Instance.GetRemainTimeDataFormat7(remainTime).CountDownText;
+		if (!string.IsNullOrEmpty(countDownText) && !(countDownText == LastRemainTimeText))
+		{
+			LastRemainTimeText = countDownText;
+			BubbleText.SetText(countDownText, true);
+		}
+	}
+
+	private int GetRemainingDays(double remainTime)
+	{
+		return (int)(remainTime / 86400.0);
+	}
+
+	private double GetRawRemainTime(long endTime)
+	{
+		return (double)endTime - TimeUtil.Instance.GetServerTime();
 	}
 }

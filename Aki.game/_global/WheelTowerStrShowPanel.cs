@@ -97,6 +97,15 @@ public class WheelTowerStrShowPanel : UiPanelBase
 		}
 	}
 
+	public void SetConfirmInteractive(bool interactive)
+	{
+		UUIButtonComponent? button = GetButton(4);
+		if (button != null)
+		{
+			((UUISelectableComponent)button).SetSelfInteractive(interactive);
+		}
+	}
+
 	private void ButtonClick()
 	{
 		OnClickConfirm?.Invoke();

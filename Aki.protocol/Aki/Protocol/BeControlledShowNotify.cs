@@ -11,15 +11,15 @@ public sealed class BeControlledShowNotify : IMessage<BeControlledShowNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int RoleEntityIdFieldNumber = 3;
+	public const int RoleEntityIdFieldNumber = 11;
 
 	private long roleEntityId_;
 
-	public const int IsShowFieldNumber = 15;
+	public const int IsShowFieldNumber = 13;
 
 	private bool isShow_;
 
@@ -178,19 +178,19 @@ public sealed class BeControlledShowNotify : IMessage<BeControlledShowNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleEntityId != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(RoleEntityId);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
+		}
+		if (RoleEntityId != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(RoleEntityId);
 		}
 		if (IsShow)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(IsShow);
 		}
 		if (_unknownFields != null)
@@ -265,12 +265,12 @@ public sealed class BeControlledShowNotify : IMessage<BeControlledShowNotify>, I
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 24u:
-				RoleEntityId = input.ReadInt64();
-				break;
-			case 64u:
 				EntityId = input.ReadInt64();
 				break;
-			case 120u:
+			case 88u:
+				RoleEntityId = input.ReadInt64();
+				break;
+			case 104u:
 				IsShow = input.ReadBool();
 				break;
 			}

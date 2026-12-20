@@ -9,7 +9,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.PlayerCameraManager")]
-[UnrealStructLayout(18432, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 18432)]
+[UnrealStructLayout(18528, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 18528)]
 public class APlayerCameraManager : AActor, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 48)]

@@ -13,13 +13,13 @@ public class BuildingGridController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)28675, (Action<IMessage, CallbackStatus>)OnGridCellUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18735, (Action<IMessage, CallbackStatus>)OnGridCellUpdateNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28675);
+		Net.Instance.UnRegister((ENotifyMessageId)18735);
 		return true;
 	}
 

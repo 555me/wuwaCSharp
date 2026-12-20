@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,17 +9,17 @@ public struct DrinksBatching : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? FlavorCache;
+	private Dictionary<int, int>? FlavorCache;
 
-	private FrozenDictionary<int, int>? HeighScaleMapCache;
+	private Dictionary<int, int>? HeighScaleMapCache;
 
-	private FrozenDictionary<int, IntArray>? PosOnLiquid1Cache;
+	private Dictionary<int, IntArray>? PosOnLiquid1Cache;
 
-	private FrozenDictionary<int, IntArray>? PosOnLiquid2Cache;
+	private Dictionary<int, IntArray>? PosOnLiquid2Cache;
 
-	private FrozenDictionary<int, int>? PosScaleMapCache;
+	private Dictionary<int, int>? PosScaleMapCache;
 
-	private FrozenDictionary<int, int>? ScaleMapCache;
+	private Dictionary<int, int>? ScaleMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -434,7 +433,7 @@ public struct DrinksBatching : IFlatbufferObject
 	{
 		if (FlavorCache == null)
 		{
-			FlavorCache = FlavorIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FlavorCache = FlavorIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -442,7 +441,7 @@ public struct DrinksBatching : IFlatbufferObject
 	{
 		if (HeighScaleMapCache == null)
 		{
-			HeighScaleMapCache = HeighScaleMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			HeighScaleMapCache = HeighScaleMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -450,7 +449,7 @@ public struct DrinksBatching : IFlatbufferObject
 	{
 		if (PosOnLiquid1Cache == null)
 		{
-			PosOnLiquid1Cache = PosOnLiquid1Iter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			PosOnLiquid1Cache = PosOnLiquid1Iter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -458,7 +457,7 @@ public struct DrinksBatching : IFlatbufferObject
 	{
 		if (PosOnLiquid2Cache == null)
 		{
-			PosOnLiquid2Cache = PosOnLiquid2Iter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			PosOnLiquid2Cache = PosOnLiquid2Iter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -466,7 +465,7 @@ public struct DrinksBatching : IFlatbufferObject
 	{
 		if (PosScaleMapCache == null)
 		{
-			PosScaleMapCache = PosScaleMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PosScaleMapCache = PosScaleMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -474,43 +473,7 @@ public struct DrinksBatching : IFlatbufferObject
 	{
 		if (ScaleMapCache == null)
 		{
-			ScaleMapCache = ScaleMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ScaleMapCache = ScaleMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetFlavorFrozenDict()
-	{
-		EnsureFlavorCacheIfNeeded();
-		return FlavorCache;
-	}
-
-	public FrozenDictionary<int, int> GetHeighScaleMapFrozenDict()
-	{
-		EnsureHeighScaleMapCacheIfNeeded();
-		return HeighScaleMapCache;
-	}
-
-	public FrozenDictionary<int, IntArray> GetPosOnLiquid1FrozenDict()
-	{
-		EnsurePosOnLiquid1CacheIfNeeded();
-		return PosOnLiquid1Cache;
-	}
-
-	public FrozenDictionary<int, IntArray> GetPosOnLiquid2FrozenDict()
-	{
-		EnsurePosOnLiquid2CacheIfNeeded();
-		return PosOnLiquid2Cache;
-	}
-
-	public FrozenDictionary<int, int> GetPosScaleMapFrozenDict()
-	{
-		EnsurePosScaleMapCacheIfNeeded();
-		return PosScaleMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetScaleMapFrozenDict()
-	{
-		EnsureScaleMapCacheIfNeeded();
-		return ScaleMapCache;
 	}
 }

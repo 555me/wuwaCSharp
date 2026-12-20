@@ -13,13 +13,13 @@ public sealed class SpringFestivalAtmosphereRewardRequest : IMessage<SpringFesti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int LevelIdsFieldNumber = 8;
+	public const int LevelIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_levelIds_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_levelIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> levelIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class SpringFestivalAtmosphereRewardRequest : IMessage<SpringFesti
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActivityId);
 		}
 		levelIds_.WriteTo(ref output, _repeated_levelIds_codec);
@@ -205,11 +205,11 @@ public sealed class SpringFestivalAtmosphereRewardRequest : IMessage<SpringFesti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 96u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 64u:
-			case 66u:
+			case 104u:
+			case 106u:
 				levelIds_.AddEntriesFrom(ref input, _repeated_levelIds_codec);
 				break;
 			}

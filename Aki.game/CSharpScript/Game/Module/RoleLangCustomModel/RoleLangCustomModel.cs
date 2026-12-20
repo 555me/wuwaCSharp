@@ -301,12 +301,12 @@ public class RoleLangCustomModel : ModelBase
 		buffer[4] = ("packageAudioCode", packageAudio);
 		buffer[5] = ("packageLangType", languageTypeByAudioCode);
 		buffer[6] = ("roleVoiceMap", JsonSerializer.Serialize(dictionary));
-		instance.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice CheckAndApplyPlayerVoiceAll 进入", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice CheckAndApplyPlayerVoiceAll 进入", (ReadOnlySpan<(string, object)>)buffer);
 		LocalStorage.SetGlobal(ELocalStorageGlobalKey.RoleLangCustomNeedCover, value: false);
 		if (global)
 		{
 			NeedCoverAllPlayer = true;
-			Log.Instance.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice CheckAndApplyPlayerVoiceAll 命中 coverAll，转交 ApplyPlayerVoiceAll", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice CheckAndApplyPlayerVoiceAll 命中 coverAll，转交 ApplyPlayerVoiceAll", default(ReadOnlySpan<(string, object)>));
 			ApplyPlayerVoiceAll();
 			return;
 		}
@@ -337,7 +337,7 @@ public class RoleLangCustomModel : ModelBase
 		buffer2[1] = ("coverRoleCount", list.Count);
 		buffer2[2] = ("coverRoleList", JsonSerializer.Serialize(list));
 		buffer2[3] = ("fallbackLangType", num);
-		instance2.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice CheckAndApplyPlayerVoiceAll 完成", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice CheckAndApplyPlayerVoiceAll 完成", (ReadOnlySpan<(string, object)>)buffer2);
 		if (list.Count > 0)
 		{
 			SystemSettingLogReport(num, ERoleLangLogReportType.NoResource, list.Count == readOnlyList.Count);
@@ -363,7 +363,7 @@ public class RoleLangCustomModel : ModelBase
 		}
 		if (flag)
 		{
-			Log.Instance.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice 清理旧格式 RoleVoiceMap", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice 清理旧格式 RoleVoiceMap", default(ReadOnlySpan<(string, object)>));
 			LocalStorage.SetPlayer(ELocalStoragePlayerKey.RoleVoiceMap, dictionary);
 		}
 		return dictionary;
@@ -396,10 +396,10 @@ public class RoleLangCustomModel : ModelBase
 		buffer[2] = ("NeedCoverAllPlayer", NeedCoverAllPlayer);
 		buffer[3] = ("packageAudioCode", packageAudio);
 		buffer[4] = ("packageLangType", languageTypeByAudioCode);
-		instance.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 进入", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 进入", (ReadOnlySpan<(string, object)>)buffer);
 		if (!GetCanSetCustom())
 		{
-			Log.Instance.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 提前退出：CanSetCustom 为 false", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 提前退出：CanSetCustom 为 false", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool needCoverAllPlayer = NeedCoverAllPlayer;
@@ -439,7 +439,7 @@ public class RoleLangCustomModel : ModelBase
 			buffer2[0] = ("needCoverAll", needCoverAllPlayer);
 			buffer2[1] = ("allRoleCount", readOnlyList.Count);
 			buffer2[2] = ("uploadCount", list.Count);
-			instance2.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 上报服务器", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 上报服务器", (ReadOnlySpan<(string, object)>)buffer2);
 			RoleController.Instance.RequestPlayerRoleVoiceSet(list);
 		}
 		else
@@ -448,7 +448,7 @@ public class RoleLangCustomModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("needCoverAll", needCoverAllPlayer);
 			buffer3[1] = ("allRoleCount", readOnlyList.Count);
-			instance3.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 跳过上报：StartLoadingInited 为 false", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 跳过上报：StartLoadingInited 为 false", (ReadOnlySpan<(string, object)>)buffer3);
 		}
 		StartLoadingInited = true;
 		int num = languageTypeByAudioCode;
@@ -456,7 +456,7 @@ public class RoleLangCustomModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 		buffer4[0] = ("langType", num);
 		buffer4[1] = ("needCoverAll", needCoverAllPlayer);
-		instance4.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 完成", (ReadOnlySpan<(string, object)>)buffer4);
+		instance4.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice ApplyPlayerVoiceAll 完成", (ReadOnlySpan<(string, object)>)buffer4);
 		SystemSettingLogReport(num, ERoleLangLogReportType.Player, needCoverAllPlayer);
 	}
 
@@ -757,7 +757,7 @@ public class RoleLangCustomModel : ModelBase
 			buffer[1] = ("languageCode", lang);
 			buffer[2] = ("isCustom", isCustom);
 			buffer[3] = ("isCover", isCover);
-			instance.Info((ELogModule)63, (ELogAuthor)78, "PlayerVoice 切换语音", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)65, (ELogAuthor)78, "PlayerVoice 切换语音", (ReadOnlySpan<(string, object)>)buffer);
 			if (isCustom)
 			{
 				dictionary[realId] = lang;

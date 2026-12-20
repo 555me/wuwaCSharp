@@ -34,11 +34,6 @@ public struct ILevelPlayInteractResetOption : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILevelPlayInteractResetOption GetRootAsILevelPlayInteractResetOption(ByteBuffer _bb)
 	{
 		return GetRootAsILevelPlayInteractResetOption(_bb, default);
@@ -60,60 +55,5 @@ public struct ILevelPlayInteractResetOption : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILevelPlayInteractResetOption> CreateILevelPlayInteractResetOption(FlatBufferBuilder builder, int Count = 0, ELevelPlayInteractResetTime Type = ELevelPlayInteractResetTime.Weekly)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCount(builder, Count);
-		AddType(builder, Type);
-		return EndILevelPlayInteractResetOption(builder);
-	}
-
-	public static void StartILevelPlayInteractResetOption(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddCount(FlatBufferBuilder builder, int count)
-	{
-		builder.AddInt(0, count, 0);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELevelPlayInteractResetTime type)
-	{
-		builder.AddByte(1, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILevelPlayInteractResetOption> EndILevelPlayInteractResetOption(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILevelPlayInteractResetOption>(builder.EndTable());
-	}
-
-	public ILevelPlayInteractResetOptionT UnPack()
-	{
-		ILevelPlayInteractResetOptionT levelPlayInteractResetOptionT = new ILevelPlayInteractResetOptionT();
-		UnPackTo(levelPlayInteractResetOptionT);
-		return levelPlayInteractResetOptionT;
-	}
-
-	public void UnPackTo(ILevelPlayInteractResetOptionT _o)
-	{
-		_o.Count = Count;
-		_o.Type = Type;
-	}
-
-	public static Offset<ILevelPlayInteractResetOption> Pack(FlatBufferBuilder builder, ILevelPlayInteractResetOptionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILevelPlayInteractResetOption(builder, _o.Count, _o.Type);
 	}
 }

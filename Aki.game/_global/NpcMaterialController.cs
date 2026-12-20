@@ -86,7 +86,7 @@ public class NpcMaterialController
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("EffectPath", daPath);
 					buffer[1] = ("PbDataId", CreatureData?.GetPbDataId());
-					instance.Error((ELogModule)186, (ELogAuthor)51, "[NpcMaterialController.LoadAndSetHolographicEffect] 无法找到投影材质效果DA", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)189, (ELogAuthor)51, "[NpcMaterialController.LoadAndSetHolographicEffect] 无法找到投影材质效果DA", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{
@@ -117,7 +117,7 @@ public class NpcMaterialController
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("EffectPath", daPath);
 						buffer[1] = ("PbDataId", CreatureData?.GetPbDataId());
-						instance.Error((ELogModule)186, (ELogAuthor)51, "[NpcMaterialController.ApplyMaterialEffect] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)189, (ELogAuthor)51, "[NpcMaterialController.ApplyMaterialEffect] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{
@@ -164,7 +164,7 @@ public class NpcMaterialController
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Effect", effect);
 				buffer[1] = ("PbDataId", CreatureData?.GetPbDataId());
-				instance.Error((ELogModule)186, (ELogAuthor)51, "无法识别的材质特效类型", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)189, (ELogAuthor)51, "无法识别的材质特效类型", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -200,7 +200,7 @@ public class NpcMaterialController
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("EffectPath", daPath);
 						buffer[1] = ("PbDataId", CreatureData?.GetPbDataId());
-						instance.Error((ELogModule)186, (ELogAuthor)51, "[NpcMaterialController.ApplySimpleMaterialEffect] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)189, (ELogAuthor)51, "[NpcMaterialController.ApplySimpleMaterialEffect] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					else
 					{

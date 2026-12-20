@@ -11,19 +11,19 @@ public sealed class RhythmSettleResponse : IMessage<RhythmSettleResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 10;
+	public const int ErrCodeFieldNumber = 6;
 
 	private ErrorCode errCode_;
 
-	public const int PayloadFieldNumber = 15;
+	public const int PayloadFieldNumber = 11;
 
 	private RhythmResultPayload payload_;
 
-	public const int BestScoreFlagFieldNumber = 7;
+	public const int BestScoreFlagFieldNumber = 13;
 
 	private bool bestScoreFlag_;
 
-	public const int BestScoreFieldNumber = 3;
+	public const int BestScoreFieldNumber = 8;
 
 	private int bestScore_;
 
@@ -205,25 +205,25 @@ public sealed class RhythmSettleResponse : IMessage<RhythmSettleResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BestScore != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(BestScore);
-		}
-		if (BestScoreFlag)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(BestScoreFlag);
-		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrCode);
+		}
+		if (BestScore != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(BestScore);
 		}
 		if (payload_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Payload);
+		}
+		if (BestScoreFlag)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(BestScoreFlag);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class RhythmSettleResponse : IMessage<RhythmSettleResponse>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				BestScore = input.ReadInt32();
-				break;
-			case 56u:
-				BestScoreFlag = input.ReadBool();
-				break;
-			case 80u:
+			case 48u:
 				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 122u:
+			case 64u:
+				BestScore = input.ReadInt32();
+				break;
+			case 90u:
 				if (payload_ == null)
 				{
 					Payload = new RhythmResultPayload();
 				}
 				input.ReadMessage((IMessage)(object)Payload);
+				break;
+			case 104u:
+				BestScoreFlag = input.ReadBool();
 				break;
 			}
 		}

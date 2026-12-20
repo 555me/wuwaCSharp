@@ -115,7 +115,7 @@ public class PlotFormation
 
 	public void ChangeFormation()
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[剧情加载等待] 剧情切编队-开始", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[剧情加载等待] 剧情切编队-开始", default(ReadOnlySpan<(string, object)>));
 		PlotModel.Instance.InSeamlessFormation = true;
 	}
 

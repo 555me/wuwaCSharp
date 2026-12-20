@@ -11,13 +11,13 @@ public sealed class KurotatoStepAdvanceRequest : IMessage<KurotatoStepAdvanceReq
 {
 	public enum StepPbDataOneofCase
 	{
-		None = 0,
-		EndStepPbData = 12
+		None,
+		EndStepPbData
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int EndStepPbDataFieldNumber = 12;
+	public const int EndStepPbDataFieldNumber = 1;
 
 	private object stepPbData_;
 
@@ -159,7 +159,7 @@ public sealed class KurotatoStepAdvanceRequest : IMessage<KurotatoStepAdvanceReq
 	{
 		if (stepPbDataCase_ == StepPbDataOneofCase.EndStepPbData)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)EndStepPbData);
 		}
 		if (_unknownFields != null)
@@ -217,7 +217,7 @@ public sealed class KurotatoStepAdvanceRequest : IMessage<KurotatoStepAdvanceReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -11,27 +11,27 @@ public sealed class DamageExecuteResponse : IMessage<DamageExecuteResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int AttackerEntityIdFieldNumber = 1;
+	public const int AttackerEntityIdFieldNumber = 11;
 
 	private long attackerEntityId_;
 
-	public const int TargetEntityIdFieldNumber = 4;
+	public const int TargetEntityIdFieldNumber = 3;
 
 	private long targetEntityId_;
 
-	public const int DamageFieldNumber = 9;
+	public const int DamageFieldNumber = 12;
 
 	private int damage_;
 
-	public const int PartIdFieldNumber = 13;
+	public const int PartIdFieldNumber = 7;
 
 	private int partId_;
 
-	public const int IsCritFieldNumber = 3;
+	public const int IsCritFieldNumber = 14;
 
 	private bool isCrit_;
 
@@ -39,23 +39,23 @@ public sealed class DamageExecuteResponse : IMessage<DamageExecuteResponse>, IMe
 
 	private bool killedTarget_;
 
-	public const int ShieldCoverDamageFieldNumber = 8;
+	public const int ShieldCoverDamageFieldNumber = 10;
 
 	private int shieldCoverDamage_;
 
-	public const int ImmuneTypeFieldNumber = 7;
+	public const int ImmuneTypeFieldNumber = 6;
 
 	private EDamageImmune immuneType_;
 
-	public const int ElementTypeFieldNumber = 15;
+	public const int ElementTypeFieldNumber = 9;
 
 	private int elementType_;
 
-	public const int ChangeLifeFieldNumber = 6;
+	public const int ChangeLifeFieldNumber = 1;
 
 	private int changeLife_;
 
-	public const int ChangeWeaknessFieldNumber = 12;
+	public const int ChangeWeaknessFieldNumber = 15;
 
 	private int changeWeakness_;
 
@@ -421,65 +421,65 @@ public sealed class DamageExecuteResponse : IMessage<DamageExecuteResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (AttackerEntityId != 0L)
+		if (ChangeLife != 0)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt64(AttackerEntityId);
+			output.WriteInt32(ChangeLife);
 		}
 		if (KilledTarget)
 		{
 			output.WriteRawTag((byte)16);
 			output.WriteBool(KilledTarget);
 		}
-		if (IsCrit)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(IsCrit);
-		}
 		if (TargetEntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(TargetEntityId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (ChangeLife != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(ChangeLife);
 		}
 		if (ImmuneType != EDamageImmune.Default)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ImmuneType);
-		}
-		if (ShieldCoverDamage != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(ShieldCoverDamage);
-		}
-		if (Damage != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(Damage);
-		}
-		if (ChangeWeakness != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(ChangeWeakness);
 		}
 		if (PartId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(PartId);
 		}
 		if (ElementType != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ElementType);
+		}
+		if (ShieldCoverDamage != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ShieldCoverDamage);
+		}
+		if (AttackerEntityId != 0L)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt64(AttackerEntityId);
+		}
+		if (Damage != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(Damage);
+		}
+		if (IsCrit)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteBool(IsCrit);
+		}
+		if (ChangeWeakness != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(ChangeWeakness);
 		}
 		if (_unknownFields != null)
 		{
@@ -625,40 +625,40 @@ public sealed class DamageExecuteResponse : IMessage<DamageExecuteResponse>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				AttackerEntityId = input.ReadInt64();
+				ChangeLife = input.ReadInt32();
 				break;
 			case 16u:
 				KilledTarget = input.ReadBool();
 				break;
 			case 24u:
-				IsCrit = input.ReadBool();
-				break;
-			case 32u:
 				TargetEntityId = input.ReadInt64();
 				break;
-			case 40u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 48u:
-				ChangeLife = input.ReadInt32();
-				break;
-			case 56u:
 				ImmuneType = (EDamageImmune)input.ReadEnum();
 				break;
-			case 64u:
-				ShieldCoverDamage = input.ReadInt32();
-				break;
-			case 72u:
-				Damage = input.ReadInt32();
-				break;
-			case 96u:
-				ChangeWeakness = input.ReadInt32();
-				break;
-			case 104u:
+			case 56u:
 				PartId = input.ReadInt32();
 				break;
-			case 120u:
+			case 72u:
 				ElementType = input.ReadInt32();
+				break;
+			case 80u:
+				ShieldCoverDamage = input.ReadInt32();
+				break;
+			case 88u:
+				AttackerEntityId = input.ReadInt64();
+				break;
+			case 96u:
+				Damage = input.ReadInt32();
+				break;
+			case 112u:
+				IsCrit = input.ReadBool();
+				break;
+			case 120u:
+				ChangeWeakness = input.ReadInt32();
 				break;
 			}
 		}

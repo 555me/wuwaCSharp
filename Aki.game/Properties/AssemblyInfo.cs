@@ -5,6 +5,7 @@ using System.Runtime.Versioning;
 using System.Security;
 using System.Security.Permissions;
 
+[assembly: InternalsVisibleTo("Aki.Test")]
 [assembly: AssemblyCompany("Aki.Game")]
 [assembly: AssemblyConfiguration("SHIPPING")]
 [assembly: AssemblyFileVersion("1.0.0.0")]

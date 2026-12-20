@@ -39,7 +39,7 @@ public class FSharpherealReflectionPropertyTypeGenerateDefine : UnrealScriptStru
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/Sharphereal.SharpherealReflectionPropertyTypeGenerateDefine", ref _ScriptStructPtr);
 	}
@@ -63,12 +63,12 @@ public class FSharpherealReflectionPropertyTypeGenerateDefine : UnrealScriptStru
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FSharpherealReflectionPropertyTypeGenerateDefine(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FSharpherealReflectionPropertyTypeGenerateDefine(Pointer, MemoryOwner);
 	}

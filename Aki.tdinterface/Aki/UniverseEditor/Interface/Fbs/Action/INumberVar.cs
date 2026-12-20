@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -35,11 +34,6 @@ public struct INumberVar : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INumberVar GetRootAsINumberVar(ByteBuffer _bb)
 	{
 		return GetRootAsINumberVar(_bb, default);
@@ -61,78 +55,5 @@ public struct INumberVar : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetNameBytes()
-	{
-		return __p.__vector_as_span<byte>(4, 1);
-	}
-
-	public byte[] GetNameArray()
-	{
-		return __p.__vector_as_array<byte>(4);
-	}
-
-	public static Offset<INumberVar> CreateINumberVar(FlatBufferBuilder builder, StringOffset NameOffset = default(StringOffset), float Value = 0f)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddValue(builder, Value);
-		AddName(builder, NameOffset);
-		return EndINumberVar(builder);
-	}
-
-	public static void StartINumberVar(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddName(FlatBufferBuilder builder, StringOffset nameOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, nameOffset.Value, 0);
-	}
-
-	public static void AddValue(FlatBufferBuilder builder, float value)
-	{
-		builder.AddFloat(1, value, 0.0);
-	}
-
-	public static Offset<INumberVar> EndINumberVar(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INumberVar>(builder.EndTable());
-	}
-
-	public INumberVarT UnPack()
-	{
-		INumberVarT numberVarT = new INumberVarT();
-		UnPackTo(numberVarT);
-		return numberVarT;
-	}
-
-	public void UnPackTo(INumberVarT _o)
-	{
-		_o.Name = Name;
-		_o.Value = Value;
-	}
-
-	public static Offset<INumberVar> Pack(FlatBufferBuilder builder, INumberVarT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset nameOffset = ((_o.Name == null) ? default(StringOffset) : builder.CreateString(_o.Name));
-		return CreateINumberVar(builder, nameOffset, _o.Value);
 	}
 }

@@ -13,29 +13,29 @@ public sealed class GiantSystemInfoNotify : IMessage<GiantSystemInfoNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DisableGiantModelFieldNumber = 11;
+	public const int DisableGiantModelFieldNumber = 15;
 
 	private bool disableGiantModel_;
 
-	public const int GiantIdleTypeFieldNumber = 13;
+	public const int GiantIdleTypeFieldNumber = 3;
 
 	private GiantIdleNetType giantIdleType_;
 
-	public const int GiantEcoInfosFieldNumber = 12;
+	public const int GiantEcoInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<GiantEcoInfoPb> _repeated_giantEcoInfos_codec = FieldCodec.ForMessage<GiantEcoInfoPb>(98u, GiantEcoInfoPb.Parser);
+	private static readonly FieldCodec<GiantEcoInfoPb> _repeated_giantEcoInfos_codec = FieldCodec.ForMessage<GiantEcoInfoPb>(82u, GiantEcoInfoPb.Parser);
 
 	private readonly RepeatedField<GiantEcoInfoPb> giantEcoInfos_ = new RepeatedField<GiantEcoInfoPb>();
 
-	public const int UnlockItemIdsFieldNumber = 5;
+	public const int UnlockItemIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_unlockItemIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_unlockItemIds_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> unlockItemIds_ = new RepeatedField<int>();
 
-	public const int GiantItemAccessPbsFieldNumber = 4;
+	public const int GiantItemAccessPbsFieldNumber = 1;
 
-	private static readonly FieldCodec<GiantItemAccessPb> _repeated_giantItemAccessPbs_codec = FieldCodec.ForMessage<GiantItemAccessPb>(34u, GiantItemAccessPb.Parser);
+	private static readonly FieldCodec<GiantItemAccessPb> _repeated_giantItemAccessPbs_codec = FieldCodec.ForMessage<GiantItemAccessPb>(10u, GiantItemAccessPb.Parser);
 
 	private readonly RepeatedField<GiantItemAccessPb> giantItemAccessPbs_ = new RepeatedField<GiantItemAccessPb>();
 
@@ -202,17 +202,17 @@ public sealed class GiantSystemInfoNotify : IMessage<GiantSystemInfoNotify>, IMe
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		giantItemAccessPbs_.WriteTo(ref output, _repeated_giantItemAccessPbs_codec);
+		if (GiantIdleType != GiantIdleNetType.Common)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteEnum((int)GiantIdleType);
+		}
+		giantEcoInfos_.WriteTo(ref output, _repeated_giantEcoInfos_codec);
 		unlockItemIds_.WriteTo(ref output, _repeated_unlockItemIds_codec);
 		if (DisableGiantModel)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(DisableGiantModel);
-		}
-		giantEcoInfos_.WriteTo(ref output, _repeated_giantEcoInfos_codec);
-		if (GiantIdleType != GiantIdleNetType.Common)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteEnum((int)GiantIdleType);
 		}
 		if (_unknownFields != null)
 		{
@@ -283,21 +283,21 @@ public sealed class GiantSystemInfoNotify : IMessage<GiantSystemInfoNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 10u:
 				giantItemAccessPbs_.AddEntriesFrom(ref input, _repeated_giantItemAccessPbs_codec);
 				break;
-			case 40u:
-			case 42u:
-				unlockItemIds_.AddEntriesFrom(ref input, _repeated_unlockItemIds_codec);
+			case 24u:
+				GiantIdleType = (GiantIdleNetType)input.ReadEnum();
 				break;
-			case 88u:
-				DisableGiantModel = input.ReadBool();
-				break;
-			case 98u:
+			case 82u:
 				giantEcoInfos_.AddEntriesFrom(ref input, _repeated_giantEcoInfos_codec);
 				break;
-			case 104u:
-				GiantIdleType = (GiantIdleNetType)input.ReadEnum();
+			case 88u:
+			case 90u:
+				unlockItemIds_.AddEntriesFrom(ref input, _repeated_unlockItemIds_codec);
+				break;
+			case 120u:
+				DisableGiantModel = input.ReadBool();
 				break;
 			}
 		}

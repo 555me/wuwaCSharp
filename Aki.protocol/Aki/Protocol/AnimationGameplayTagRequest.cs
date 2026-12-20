@@ -11,7 +11,7 @@ public sealed class AnimationGameplayTagRequest : IMessage<AnimationGameplayTagR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChangedTagIdFieldNumber = 15;
+	public const int ChangedTagIdFieldNumber = 10;
 
 	private int changedTagId_;
 
@@ -158,7 +158,7 @@ public sealed class AnimationGameplayTagRequest : IMessage<AnimationGameplayTagR
 		}
 		if (ChangedTagId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ChangedTagId);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class AnimationGameplayTagRequest : IMessage<AnimationGameplayTagR
 			case 48u:
 				IsAdd = input.ReadBool();
 				break;
-			case 120u:
+			case 80u:
 				ChangedTagId = input.ReadInt32();
 				break;
 			}

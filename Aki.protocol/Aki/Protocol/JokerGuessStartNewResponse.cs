@@ -13,17 +13,17 @@ public sealed class JokerGuessStartNewResponse : IMessage<JokerGuessStartNewResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int InitDataFieldNumber = 11;
+	public const int InitDataFieldNumber = 12;
 
 	private JokerGuessInitGame initData_;
 
-	public const int CmdFieldNumber = 3;
+	public const int CmdFieldNumber = 5;
 
-	private static readonly FieldCodec<JokerGuessOp> _repeated_cmd_codec = FieldCodec.ForMessage<JokerGuessOp>(26u, JokerGuessOp.Parser);
+	private static readonly FieldCodec<JokerGuessOp> _repeated_cmd_codec = FieldCodec.ForMessage<JokerGuessOp>(42u, JokerGuessOp.Parser);
 
 	private readonly RepeatedField<JokerGuessOp> cmd_ = new RepeatedField<JokerGuessOp>();
 
@@ -169,15 +169,15 @@ public sealed class JokerGuessStartNewResponse : IMessage<JokerGuessStartNewResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		cmd_.WriteTo(ref output, _repeated_cmd_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
+		cmd_.WriteTo(ref output, _repeated_cmd_codec);
 		if (initData_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)InitData);
 		}
 		if (_unknownFields != null)
@@ -250,13 +250,13 @@ public sealed class JokerGuessStartNewResponse : IMessage<JokerGuessStartNewResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				cmd_.AddEntriesFrom(ref input, _repeated_cmd_codec);
-				break;
-			case 80u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 42u:
+				cmd_.AddEntriesFrom(ref input, _repeated_cmd_codec);
+				break;
+			case 98u:
 				if (initData_ == null)
 				{
 					InitData = new JokerGuessInitGame();

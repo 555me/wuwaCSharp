@@ -40,7 +40,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass30_0
+	private sealed class _003C_003Ec__DisplayClass34_0
 	{
 		[StructLayout(LayoutKind.Auto)]
 		private struct _003C_003COnClickNode_003Eb__0_003Ed : IAsyncStateMachine
@@ -49,7 +49,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 			public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-			public _003C_003Ec__DisplayClass30_0 _003C_003E4__this;
+			public _003C_003Ec__DisplayClass34_0 _003C_003E4__this;
 
 			private Awaiter _003C_003Eu__1;
 
@@ -65,7 +65,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 				//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 				int num = _003C_003E1__state;
-				_003C_003Ec__DisplayClass30_0 obj = _003C_003E4__this;
+				_003C_003Ec__DisplayClass34_0 obj = _003C_003E4__this;
 				try
 				{
 					Awaiter val2;
@@ -143,7 +143,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__18 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -195,7 +195,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__22>(ref val2, ref this);
 						return;
 					}
 				}
@@ -240,7 +240,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnNodeUpdateAsync_003Ed__24 : IAsyncStateMachine
+	private struct _003COnNodeUpdateAsync_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -300,7 +300,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnNodeUpdateAsync_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnNodeUpdateAsync_003Ed__28>(ref val, ref this);
 						return;
 					}
 				}
@@ -338,7 +338,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnNodeUpdateAsync_003Ed__24>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnNodeUpdateAsync_003Ed__28>(ref val, ref this);
 					return;
 				}
 				goto IL_017c;
@@ -376,7 +376,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnTabItemUpdateAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003COnTabItemUpdateAsync_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -432,7 +432,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnTabItemUpdateAsync_003Ed__25>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnTabItemUpdateAsync_003Ed__29>(ref val2, ref this);
 						return;
 					}
 				}
@@ -475,7 +475,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnTabUpdateAsync_003Ed__26 : IAsyncStateMachine
+	private struct _003COnTabUpdateAsync_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -550,7 +550,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnTabUpdateAsync_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnTabUpdateAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
 				}
@@ -587,7 +587,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnTabUpdateAsync_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnTabUpdateAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
 					goto IL_0217;
@@ -630,7 +630,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshAllNodes_003Ed__36 : IAsyncStateMachine
+	private struct _003CRefreshAllNodes_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -691,7 +691,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAllNodes_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAllNodes_003Ed__40>(ref val, ref this);
 						return;
 					}
 				}
@@ -709,7 +709,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAllNodes_003Ed__36>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAllNodes_003Ed__40>(ref val, ref this);
 					return;
 				}
 				goto IL_0150;
@@ -750,7 +750,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshCommonNodeList_003Ed__35 : IAsyncStateMachine
+	private struct _003CRefreshCommonNodeList_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -815,7 +815,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCommonNodeList_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCommonNodeList_003Ed__39>(ref val, ref this);
 						return;
 					}
 					goto IL_00d0;
@@ -830,7 +830,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCommonNodeList_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCommonNodeList_003Ed__39>(ref val, ref this);
 						return;
 					}
 					goto IL_015a;
@@ -875,7 +875,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshUiAsync_003Ed__32 : IAsyncStateMachine
+	private struct _003CRefreshUiAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -917,7 +917,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshUiAsync_003Ed__32>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshUiAsync_003Ed__36>(ref val2, ref this);
 						return;
 					}
 				}
@@ -933,6 +933,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 				{
 					MotorcycleDevelopModel.Instance.UpdateTechTreeNewUnlocked(motorcycleTechTreeTabView.SelectedTreeType, isNew: false);
 					EventSystem.Instance.Emit(EEventName.MotorDevelopTreeTypeRedDotUpdate);
+					EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 				}
 			}
 			catch (Exception exception)
@@ -988,6 +989,8 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 
 	private bool CanPlayChangeTween;
 
+	public Func<SkeletalObserverHandle?>? GetModelHandle { get; set; }
+
 	private bool IsLockByTime => MotorcycleDevelopModel.Instance.IsSwitchTechTreeTimeLocked();
 
 	private bool IsLockByPlayerStatus => MotorcycleDevelopModel.Instance.IsSwitchTechTreePlayerLocked();
@@ -1011,17 +1014,17 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 		BtnBindInfo = new List<(int, Delegate)> { (5, new Action(OnBtnSwitchClick)) };
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__18))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__22))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__18 obj = default;
+		_003COnBeforeStartAsync_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1034,7 +1037,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 			SelectedTreeType = MotorcycleDevelopModel.Instance.GetCurTreeType();
 		}
 		OnTabUpdateAsync();
-		MotorcycleUiModelUtil.Instance.ShowMotorLoadingIcon(isShow: false);
+		MotorcycleUiModelUtil.Instance.ShowMotorLoadingIcon(GetModelHandle?.Invoke(), isShow: false);
 	}
 
 	protected override void AddEventListener()
@@ -1066,46 +1069,46 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 		RefreshActivateTreeTypeBtn();
 	}
 
-	[AsyncStateMachine(typeof(_003COnNodeUpdateAsync_003Ed__24))]
+	[AsyncStateMachine(typeof(_003COnNodeUpdateAsync_003Ed__28))]
 	private UniTask OnNodeUpdateAsync(bool isPlayNodeTween)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003COnNodeUpdateAsync_003Ed__24 obj = default;
+		_003COnNodeUpdateAsync_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.isPlayNodeTween = isPlayNodeTween;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnNodeUpdateAsync_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnNodeUpdateAsync_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COnTabItemUpdateAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003COnTabItemUpdateAsync_003Ed__29))]
 	private UniTask OnTabItemUpdateAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnTabItemUpdateAsync_003Ed__25 obj = default;
+		_003COnTabItemUpdateAsync_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnTabItemUpdateAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnTabItemUpdateAsync_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COnTabUpdateAsync_003Ed__26))]
+	[AsyncStateMachine(typeof(_003COnTabUpdateAsync_003Ed__30))]
 	private UniTask OnTabUpdateAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnTabUpdateAsync_003Ed__26 obj = default;
+		_003COnTabUpdateAsync_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnTabUpdateAsync_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnTabUpdateAsync_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1136,7 +1139,7 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		_003C_003Ec__DisplayClass30_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass30_0();
+		_003C_003Ec__DisplayClass34_0 CS_0024_003C_003E8__locals4 = new _003C_003Ec__DisplayClass34_0();
 		CS_0024_003C_003E8__locals4._003C_003E4__this = this;
 		CS_0024_003C_003E8__locals4.treeNode = treeNode;
 		if (CurrentSelectToggle != null)
@@ -1146,16 +1149,16 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 		CurrentSelectToggle = toggle;
 		CurrentSelectToggle.SetToggleState((EToggleState)1, false, false, false);
 		CurrentSelectNode = CS_0024_003C_003E8__locals4.treeNode;
-		new UiAsyncTask("UpdateNodeInfoPanel", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass30_0._003C_003COnClickNode_003Eb__0_003Ed))] () =>
+		new UiAsyncTask("UpdateNodeInfoPanel", [AsyncStateMachine(typeof(_003C_003Ec__DisplayClass34_0._003C_003COnClickNode_003Eb__0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003Ec__DisplayClass30_0._003C_003COnClickNode_003Eb__0_003Ed obj = default;
+			_003C_003Ec__DisplayClass34_0._003C_003COnClickNode_003Eb__0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = CS_0024_003C_003E8__locals4;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass30_0._003C_003COnClickNode_003Eb__0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003Ec__DisplayClass34_0._003C_003COnClickNode_003Eb__0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}).Run();
 	}
@@ -1178,18 +1181,18 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshUiAsync_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CRefreshUiAsync_003Ed__36))]
 	private UniTask RefreshUiAsync(int selectIndex)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshUiAsync_003Ed__32 obj = default;
+		_003CRefreshUiAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.selectIndex = selectIndex;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshUiAsync_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshUiAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1226,31 +1229,31 @@ public class MotorcycleTechTreeTabView : UiTabViewBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshCommonNodeList_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CRefreshCommonNodeList_003Ed__39))]
 	private UniTask RefreshCommonNodeList()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshCommonNodeList_003Ed__35 obj = default;
+		_003CRefreshCommonNodeList_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshCommonNodeList_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshCommonNodeList_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshAllNodes_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CRefreshAllNodes_003Ed__40))]
 	private UniTask RefreshAllNodes()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshAllNodes_003Ed__36 obj = default;
+		_003CRefreshAllNodes_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshAllNodes_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshAllNodes_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

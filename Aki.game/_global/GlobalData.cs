@@ -4,7 +4,6 @@ using AkiClient.Game.Aki.Core.Fight.Manager;
 using AkiClient.Game.Aki.UI.Manager;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class GlobalData : IStaticVariableResetter
 {
@@ -57,9 +56,11 @@ public class GlobalData : IStaticVariableResetter
 			{
 				return null;
 			}
-			return UObjectExtensions.GetWorld((UObject)(object)gameInstanceInternal);
+			return UObjectGlobals.GetWorld((UObject)(object)gameInstanceInternal);
 		}
 	}
+
+	public static UKuroWaterDetectionSubsystem? WaterDetectionSubsystem => UKuroWaterDetectionSubsystem.Get((UObject)(object)World);
 
 	public static BP_EventManager_C BpEventManager => BpEventManagerInternal;
 
@@ -118,7 +119,7 @@ public class GlobalData : IStaticVariableResetter
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000b: Expected Obj, but got Unknown
 		GameInstanceInternal = (BP_MainGameInstance_C)gameInstance;
-		IsEditor = UKuroStaticLibrary.IsEditor((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)gameInstance));
+		IsEditor = UKuroStaticLibrary.IsEditor((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)gameInstance));
 		BpEventManagerInternal = new BP_EventManager_C((UnrealUObject)(object)gameInstance, null, (EObjectFlags)0);
 		BpFightManagerInternal = new BP_FightManager_C((UnrealUObject)(object)gameInstance, null, (EObjectFlags)0);
 	}

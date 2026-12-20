@@ -15,7 +15,7 @@ public class SkipTaskManager : IStaticVariableResetter
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAsyncRun_003Ed__11 : IAsyncStateMachine
+	private struct _003CAsyncRun_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -68,7 +68,7 @@ public class SkipTaskManager : IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ESkipTaskFinishType>, _003CAsyncRun_003Ed__11>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ESkipTaskFinishType>, _003CAsyncRun_003Ed__12>(ref val, ref this);
 							return;
 						}
 						goto IL_00aa;
@@ -89,6 +89,170 @@ public class SkipTaskManager : IStaticVariableResetter
 			}
 			_003C_003E1__state = -2;
 			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CRunByConfigIdAsync_003Ed__10 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public int id;
+
+		public object @params;
+
+		private Awaiter<int?> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0254: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0267: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_027f: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			try
+			{
+				int? num2;
+				Awaiter<int?> val;
+				if (num != 0)
+				{
+					num2 = SkipInterfaceModel.Instance.GetCachedResolvedAccessPathId(id);
+					if (num2.HasValue)
+					{
+						goto IL_0091;
+					}
+					val = SkipInterfaceModel.Instance.ResolveAccessPathIdAsync(id).GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CRunByConfigIdAsync_003Ed__10>(ref val, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				num2 = val.GetResult();
+				goto IL_0091;
+				IL_0091:
+				if (num2.HasValue)
+				{
+					Nullable accessPathConfigWithoutResolve = SkipInterfaceConfig.Instance.GetAccessPathConfigWithoutResolve(num2.Value);
+					if (!accessPathConfigWithoutResolve.HasValue)
+					{
+						Log.Instance.Error((ELogModule)222, (ELogAuthor)10, "开始跳转任务时,没有在途径表中找到对应配置", new ReadOnlySpan<(string, object)>(("id", (object)num2.Value)));
+					}
+					else
+					{
+						AccessPath value = accessPathConfigWithoutResolve.Value;
+						ESkipName skipName = (ESkipName)value.SkipName;
+						if (skipName != ESkipName.NoSkip && !CheckSkipForbidden())
+						{
+							FunctionModel instance = FunctionModel.Instance;
+							value = accessPathConfigWithoutResolve.Value;
+							Dictionary<int, string>.Enumerator enumerator = value.FunctionOpenCheckMap().GetEnumerator();
+							try
+							{
+								while (enumerator.MoveNext())
+								{
+									KeyValuePair<int, string> current = enumerator.Current;
+									int key = current.Key;
+									string value2 = current.Value;
+									if (instance.IsOpen(key))
+									{
+										continue;
+									}
+									Log instance2 = Log.Instance;
+									_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+									buffer[0] = ("skipTaskName", skipName);
+									buffer[1] = ("functionId", key);
+									instance2.Info((ELogModule)222, (ELogAuthor)10, "开始跳转任务时,对应功能未开启，不会跳转", (ReadOnlySpan<(string, object)>)buffer);
+									GenericPromptController.Instance.ShowPromptByCode(value2);
+									goto end_IL_0007;
+								}
+							}
+							finally
+							{
+								if (num < 0)
+								{
+									((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+								}
+							}
+							global::SkipTask skipTask = GetSkipTask(skipName);
+							if (skipTask == null)
+							{
+								skipTask = NewSkipTask(skipName);
+							}
+							if (skipTask == null)
+							{
+								Log.Instance.Error((ELogModule)222, (ELogAuthor)10, "开始跳转任务时,没有配对应的跳转任务", new ReadOnlySpan<(string, object)>(("途径表Id", (object)id)));
+							}
+							else
+							{
+								global::SkipTask skipTask2 = skipTask;
+								object[] array = new object[4];
+								value = accessPathConfigWithoutResolve.Value;
+								array[0] = value.Val1;
+								value = accessPathConfigWithoutResolve.Value;
+								array[1] = value.Val2;
+								value = accessPathConfigWithoutResolve.Value;
+								array[2] = value.Val3;
+								array[3] = @params;
+								skipTask2.Run(array);
+							}
+						}
+					}
+				}
+				end_IL_0007:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
 		}
 
 		void IAsyncStateMachine.MoveNext()
@@ -131,8 +295,11 @@ public class SkipTaskManager : IStaticVariableResetter
 			EUiViewName.CalabashRootView,
 			EUiViewName.SkinBuyDetailView,
 			EUiViewName.FlySkinBuyDetailView,
+			EUiViewName.MechaSkinBuyDetailView,
 			EUiViewName.SkinRootView,
 			EUiViewName.MotorcycleRootView,
+			EUiViewName.MechaRootView,
+			EUiViewName.MechaPartRootView,
 			EUiViewName.SpringManorAtmosphereLevelView,
 			EUiViewName.FurnitureAreaSelectView,
 			EUiViewName.CumulativeShopTaskView,
@@ -177,7 +344,7 @@ public class SkipTaskManager : IStaticVariableResetter
 		{
 			if (UiManager.Instance.GetViewByName(skipForbiddenViewName) != null)
 			{
-				Log.Instance.Info((ELogModule)219, (ELogAuthor)38, "存在黑名单界面，禁止跳转", new ReadOnlySpan<(string, object)>(("viewName", (object)skipForbiddenViewName)));
+				Log.Instance.Info((ELogModule)222, (ELogAuthor)38, "存在黑名单界面，禁止跳转", new ReadOnlySpan<(string, object)>(("viewName", (object)skipForbiddenViewName)));
 				ScrollingTipsController.Instance.ShowTipsByTextId("SkipTask_Prevent");
 				return true;
 			}
@@ -187,65 +354,23 @@ public class SkipTaskManager : IStaticVariableResetter
 
 	public static void RunByConfigId(int id, object? @params = null)
 	{
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
-		Nullable accessPathConfig = SkipInterfaceConfig.Instance.GetAccessPathConfig(id);
-		if (!accessPathConfig.HasValue)
-		{
-			Log.Instance.Error((ELogModule)219, (ELogAuthor)10, "开始跳转任务时,没有在途径表中找到对应配置", new ReadOnlySpan<(string, object)>(("id", (object)id)));
-			return;
-		}
-		AccessPath value = accessPathConfig.Value;
-		ESkipName skipName = (ESkipName)value.SkipName;
-		if (skipName == ESkipName.NoSkip || CheckSkipForbidden())
-		{
-			return;
-		}
-		FunctionModel instance = FunctionModel.Instance;
-		value = accessPathConfig.Value;
-		foreach (KeyValuePair<int, string> item in value.FunctionOpenCheckMap())
-		{
-			int key = item.Key;
-			string value2 = item.Value;
-			if (!instance.IsOpen(key))
-			{
-				Log instance2 = Log.Instance;
-				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-				buffer[0] = ("skipTaskName", skipName);
-				buffer[1] = ("functionId", key);
-				instance2.Info((ELogModule)219, (ELogAuthor)10, "开始跳转任务时,对应功能未开启，不会跳转", (ReadOnlySpan<(string, object)>)buffer);
-				GenericPromptController.Instance.ShowPromptByCode(value2);
-				return;
-			}
-		}
-		global::SkipTask skipTask = GetSkipTask(skipName);
-		if (skipTask == null)
-		{
-			skipTask = NewSkipTask(skipName);
-		}
-		if (skipTask == null)
-		{
-			Log.Instance.Error((ELogModule)219, (ELogAuthor)10, "开始跳转任务时,没有配对应的跳转任务", new ReadOnlySpan<(string, object)>(("途径表Id", (object)id)));
-			return;
-		}
-		global::SkipTask skipTask2 = skipTask;
-		object[] array = new object[4];
-		value = accessPathConfig.Value;
-		array[0] = value.Val1;
-		value = accessPathConfig.Value;
-		array[1] = value.Val2;
-		value = accessPathConfig.Value;
-		array[2] = value.Val3;
-		array[3] = @params;
-		skipTask2.Run(array);
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		UniTaskExtensions.Forget(RunByConfigIdAsync(id, @params));
+	}
+
+	[AsyncStateMachine(typeof(_003CRunByConfigIdAsync_003Ed__10))]
+	private static UniTask RunByConfigIdAsync(int id, object? @params = null)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CRunByConfigIdAsync_003Ed__10 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj.id = id;
+		obj.@params = @params;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CRunByConfigIdAsync_003Ed__10>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	public static void Run(ESkipName name, params object?[] @params)
@@ -261,18 +386,18 @@ public class SkipTaskManager : IStaticVariableResetter
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CAsyncRun_003Ed__11))]
+	[AsyncStateMachine(typeof(_003CAsyncRun_003Ed__12))]
 	public static UniTask<ESkipTaskFinishType?> AsyncRun(ESkipName name, params object?[] @params)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CAsyncRun_003Ed__11 obj = default;
+		_003CAsyncRun_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ESkipTaskFinishType?>.Create();
 		obj.name = name;
 		obj.@params = @params;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAsyncRun_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAsyncRun_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -285,7 +410,7 @@ public class SkipTaskManager : IStaticVariableResetter
 		Dictionary<ESkipName, Type> skipClassMap = SkipInterfaceDefine.GetSkipClassMap();
 		if (skipClassMap == null || !skipClassMap.TryGetValue(name, out var value))
 		{
-			Log.Instance.Error((ELogModule)219, (ELogAuthor)10, "创建跳转任务时，skipClassMap中找不到对应类", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
+			Log.Instance.Error((ELogModule)222, (ELogAuthor)10, "创建跳转任务时，skipClassMap中找不到对应类", new ReadOnlySpan<(string, object)>(("Name", (object)name)));
 			return null;
 		}
 		global::SkipTask skipTask = (global::SkipTask)Activator.CreateInstance(value);
@@ -319,6 +444,6 @@ public class SkipTaskManager : IStaticVariableResetter
 			value.Destroy();
 		}
 		SkipTaskMap.Clear();
-		Log.Instance.Info((ELogModule)219, (ELogAuthor)16, "[Clear] 清理所有跳转任务", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)222, (ELogAuthor)16, "[Clear] 清理所有跳转任务", default(ReadOnlySpan<(string, object)>));
 	}
 }

@@ -11,7 +11,7 @@ public sealed class MixDrinkTopicSelectRequest : IMessage<MixDrinkTopicSelectReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TopicIdFieldNumber = 13;
+	public const int TopicIdFieldNumber = 4;
 
 	private int topicId_;
 
@@ -126,7 +126,7 @@ public sealed class MixDrinkTopicSelectRequest : IMessage<MixDrinkTopicSelectReq
 	{
 		if (TopicId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(TopicId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MixDrinkTopicSelectRequest : IMessage<MixDrinkTopicSelectReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,17 +13,17 @@ public sealed class SysInfoNotify : IMessage<SysInfoNotify>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 11;
+	public const int ErrorParamsFieldNumber = 14;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(90u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(114u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
-	public const int IsShowErrorCodeTipsFieldNumber = 14;
+	public const int IsShowErrorCodeTipsFieldNumber = 6;
 
 	private bool isShowErrorCodeTips_;
 
@@ -169,17 +169,17 @@ public sealed class SysInfoNotify : IMessage<SysInfoNotify>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (IsShowErrorCodeTips)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteBool(IsShowErrorCodeTips);
+		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
 		}
 		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
-		if (IsShowErrorCodeTips)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(IsShowErrorCodeTips);
-		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class SysInfoNotify : IMessage<SysInfoNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 48u:
+				IsShowErrorCodeTips = input.ReadBool();
+				break;
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 114u:
 				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
-				break;
-			case 112u:
-				IsShowErrorCodeTips = input.ReadBool();
 				break;
 			}
 		}

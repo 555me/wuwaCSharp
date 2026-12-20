@@ -13,13 +13,13 @@ public sealed class ActivityResultUpdateNotify : IMessage<ActivityResultUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int ActivityResultDatasFieldNumber = 2;
+	public const int ActivityResultDatasFieldNumber = 13;
 
-	private static readonly FieldCodec<CiacconaActivityResultPbData> _repeated_activityResultDatas_codec = FieldCodec.ForMessage<CiacconaActivityResultPbData>(18u, CiacconaActivityResultPbData.Parser);
+	private static readonly FieldCodec<CiacconaActivityResultPbData> _repeated_activityResultDatas_codec = FieldCodec.ForMessage<CiacconaActivityResultPbData>(106u, CiacconaActivityResultPbData.Parser);
 
 	private readonly RepeatedField<CiacconaActivityResultPbData> activityResultDatas_ = new RepeatedField<CiacconaActivityResultPbData>();
 
@@ -142,12 +142,12 @@ public sealed class ActivityResultUpdateNotify : IMessage<ActivityResultUpdateNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		activityResultDatas_.WriteTo(ref output, _repeated_activityResultDatas_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
 		}
+		activityResultDatas_.WriteTo(ref output, _repeated_activityResultDatas_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ActivityResultUpdateNotify : IMessage<ActivityResultUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				activityResultDatas_.AddEntriesFrom(ref input, _repeated_activityResultDatas_codec);
-				break;
-			case 104u:
+			case 88u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 106u:
+				activityResultDatas_.AddEntriesFrom(ref input, _repeated_activityResultDatas_codec);
 				break;
 			}
 		}

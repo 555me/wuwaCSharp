@@ -1,4 +1,3 @@
-using System;
 using Aki.UniverseEditor.Interface.Fbs.Condition;
 using Google.FlatBuffers;
 
@@ -49,11 +48,6 @@ public struct IPlaybackShowTimelineQuestCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlaybackShowTimelineQuestCondition GetRootAsIPlaybackShowTimelineQuestCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIPlaybackShowTimelineQuestCondition(_bb, default);
@@ -75,93 +69,5 @@ public struct IPlaybackShowTimelineQuestCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetShowTimelineFileNameBytes()
-	{
-		return __p.__vector_as_span<byte>(8, 1);
-	}
-
-	public byte[] GetShowTimelineFileNameArray()
-	{
-		return __p.__vector_as_array<byte>(8);
-	}
-
-	public static Offset<IPlaybackShowTimelineQuestCondition> CreateIPlaybackShowTimelineQuestCondition(FlatBufferBuilder builder, EChildQuest Type = EChildQuest.DoInteract, Offset<IConditionGroup> PreConditionsOffset = default(Offset<IConditionGroup>), StringOffset ShowTimelineFileNameOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddShowTimelineFileName(builder, ShowTimelineFileNameOffset);
-		AddPreConditions(builder, PreConditionsOffset);
-		AddType(builder, Type);
-		return EndIPlaybackShowTimelineQuestCondition(builder);
-	}
-
-	public static void StartIPlaybackShowTimelineQuestCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EChildQuest type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPreConditions(FlatBufferBuilder builder, Offset<IConditionGroup> preConditionsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, preConditionsOffset.Value, 0);
-	}
-
-	public static void AddShowTimelineFileName(FlatBufferBuilder builder, StringOffset showTimelineFileNameOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, showTimelineFileNameOffset.Value, 0);
-	}
-
-	public static Offset<IPlaybackShowTimelineQuestCondition> EndIPlaybackShowTimelineQuestCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlaybackShowTimelineQuestCondition>(builder.EndTable());
-	}
-
-	public IPlaybackShowTimelineQuestConditionT UnPack()
-	{
-		IPlaybackShowTimelineQuestConditionT playbackShowTimelineQuestConditionT = new IPlaybackShowTimelineQuestConditionT();
-		UnPackTo(playbackShowTimelineQuestConditionT);
-		return playbackShowTimelineQuestConditionT;
-	}
-
-	public void UnPackTo(IPlaybackShowTimelineQuestConditionT _o)
-	{
-		_o.Type = Type;
-		_o.PreConditions = (PreConditions.HasValue ? PreConditions.Value.UnPack() : null);
-		_o.ShowTimelineFileName = ShowTimelineFileName;
-	}
-
-	public static Offset<IPlaybackShowTimelineQuestCondition> Pack(FlatBufferBuilder builder, IPlaybackShowTimelineQuestConditionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConditionGroup> preConditionsOffset = ((_o.PreConditions == null) ? default(Offset<IConditionGroup>) : IConditionGroup.Pack(builder, _o.PreConditions));
-		StringOffset showTimelineFileNameOffset = ((_o.ShowTimelineFileName == null) ? default(StringOffset) : builder.CreateString(_o.ShowTimelineFileName));
-		return CreateIPlaybackShowTimelineQuestCondition(builder, _o.Type, preConditionsOffset, showTimelineFileNameOffset);
 	}
 }

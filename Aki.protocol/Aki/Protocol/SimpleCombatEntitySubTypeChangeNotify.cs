@@ -11,11 +11,11 @@ public sealed class SimpleCombatEntitySubTypeChangeNotify : IMessage<SimpleComba
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int NewComponentDataFieldNumber = 3;
+	public const int NewComponentDataFieldNumber = 13;
 
 	private SimpleCombatComponentPb newComponentData_;
 
@@ -151,15 +151,15 @@ public sealed class SimpleCombatEntitySubTypeChangeNotify : IMessage<SimpleComba
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (newComponentData_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)NewComponentData);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(EntityId);
+		}
+		if (newComponentData_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)NewComponentData);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class SimpleCombatEntitySubTypeChangeNotify : IMessage<SimpleComba
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 72u:
+				EntityId = input.ReadInt64();
+				break;
+			case 106u:
 				if (newComponentData_ == null)
 				{
 					NewComponentData = new SimpleCombatComponentPb();
 				}
 				input.ReadMessage((IMessage)(object)NewComponentData);
-				break;
-			case 120u:
-				EntityId = input.ReadInt64();
 				break;
 			}
 		}

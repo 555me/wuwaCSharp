@@ -11,7 +11,7 @@ public sealed class PreheatSignSurveyInfoRequest : IMessage<PreheatSignSurveyInf
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PreheatNodeIdFieldNumber = 8;
+	public const int PreheatNodeIdFieldNumber = 3;
 
 	private int preheatNodeId_;
 
@@ -126,7 +126,7 @@ public sealed class PreheatSignSurveyInfoRequest : IMessage<PreheatSignSurveyInf
 	{
 		if (PreheatNodeId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(PreheatNodeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PreheatSignSurveyInfoRequest : IMessage<PreheatSignSurveyInf
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

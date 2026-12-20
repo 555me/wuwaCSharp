@@ -505,7 +505,7 @@ public class ActivityRoleSkinRewardSubView : ActivitySubViewBase
 			SkinRewardActivityReward roleSkinConfig = GetRoleSkinConfig();
 			SkinRewardRequest val = SkinRewardRequest.Create();
 			val.RewardId = roleSkinConfig.Id;
-			Net.Instance.Call((ERequestMessageId)21395, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)25454, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -514,7 +514,7 @@ public class ActivityRoleSkinRewardSubView : ActivitySubViewBase
 				SkinRewardResponse val2 = (SkinRewardResponse)msg;
 				if (val2 != null && (int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28305);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20251);
 				}
 			}), 0);
 		});

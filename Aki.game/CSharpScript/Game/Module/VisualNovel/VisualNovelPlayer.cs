@@ -1371,7 +1371,7 @@ public sealed class VisualNovelPlayer
 	{
 		ErrorMessage = errorMessage;
 		Context.NextItem = null;
-		Log.Instance.Error((ELogModule)353, (ELogAuthor)44, errorMessage, default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)356, (ELogAuthor)44, errorMessage, default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void Stop()

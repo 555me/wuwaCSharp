@@ -13,13 +13,13 @@ public sealed class FormationModifyRequest : IMessage<FormationModifyRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 3;
+	public const int IdFieldNumber = 13;
 
 	private int id_;
 
-	public const int RoleFieldNumber = 11;
+	public const int RoleFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_role_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_role_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> role_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class FormationModifyRequest : IMessage<FormationModifyRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		role_.WriteTo(ref output, _repeated_role_codec);
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Id);
 		}
-		role_.WriteTo(ref output, _repeated_role_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class FormationModifyRequest : IMessage<FormationModifyRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Id = input.ReadInt32();
-				break;
-			case 88u:
-			case 90u:
+			case 72u:
+			case 74u:
 				role_.AddEntriesFrom(ref input, _repeated_role_codec);
+				break;
+			case 104u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

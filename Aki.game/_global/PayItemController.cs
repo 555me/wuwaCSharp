@@ -57,7 +57,7 @@ public class PayItemController : UiControllerBase
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)155, (ELogAuthor)16, "RequestSdkCheckout SDK销单", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
+				Log.Instance.Warn((ELogModule)158, (ELogAuthor)16, "RequestSdkCheckout SDK销单", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
 			}
 		}
 
@@ -269,7 +269,7 @@ public class PayItemController : UiControllerBase
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)155, (ELogAuthor)16, "QueryProductInfoAsync failed, data is null", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)158, (ELogAuthor)16, "QueryProductInfoAsync failed, data is null", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				goto end_IL_0007;
@@ -344,7 +344,7 @@ public class PayItemController : UiControllerBase
 				{
 					PayInfoRequest val = PayInfoRequest.Create();
 					val.Version = PayItemModel.Instance.Version;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23421, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25873, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -368,7 +368,7 @@ public class PayItemController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21829);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16126);
 					}
 					if (val3.Version == null || val3.Infos == null)
 					{
@@ -424,7 +424,7 @@ public class PayItemController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25610, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)17043, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -443,13 +443,13 @@ public class PayItemController : UiControllerBase
 			CutWaitPayResponseTimer();
 			PayItemModel.Instance.CleanPayingItemName();
 		}));
-		Net.Instance.Register((ENotifyMessageId)21478, (Action<IMessage, CallbackStatus>)ResetSpecialBonusNotify);
+		Net.Instance.Register((ENotifyMessageId)21112, (Action<IMessage, CallbackStatus>)ResetSpecialBonusNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21478);
-		Net.Instance.UnRegister((ENotifyMessageId)25610);
+		Net.Instance.UnRegister((ENotifyMessageId)21112);
+		Net.Instance.UnRegister((ENotifyMessageId)17043);
 	}
 
 	protected override void OnAddEvents()
@@ -491,7 +491,7 @@ public class PayItemController : UiControllerBase
 		val.Id = payItemId;
 		val.Version = PayItemModel.Instance.Version;
 		PayItemModel.Instance.UpdatePayingItemName(payItemId);
-		Net.Instance.Call((ERequestMessageId)16704, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)29947, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -500,11 +500,11 @@ public class PayItemController : UiControllerBase
 			PayItemResponse val2 = (PayItemResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22536);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21517);
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)65, (ELogAuthor)10, "PayShop:ShopItem 充值请求成功,调用SDK接口", new ReadOnlySpan<(string, object)>(("Id", (object)payItemId)));
+				Log.Instance.Info((ELogModule)67, (ELogAuthor)10, "PayShop:ShopItem 充值请求成功,调用SDK接口", new ReadOnlySpan<(string, object)>(("Id", (object)payItemId)));
 				ISDKPayment paymentInfo = PayItemModel.Instance.CreateSdkPayment(payItemId, val2.ReceiptId, val2.CallbackUrl);
 				SdkPayGetServerBillEvent logData = new SdkPayGetServerBillEvent
 				{
@@ -568,13 +568,13 @@ public class PayItemController : UiControllerBase
 		//IL_0104: Expected Obj, but got Unknown
 		if (CheckoutDialogTimerHandle != null)
 		{
-			Log.Instance.Warn((ELogModule)155, (ELogAuthor)16, "SdkPayNew failed, duplicate pay request", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)158, (ELogAuthor)16, "SdkPayNew failed, duplicate pay request", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		string productLabelByGoodsId = PayItemModel.Instance.GetProductLabelByGoodsId(productId);
 		if (productLabelByGoodsId == null)
 		{
-			Log.Instance.Error((ELogModule)155, (ELogAuthor)16, "SdkPayNew failed, psnProductLabel is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)158, (ELogAuthor)16, "SdkPayNew failed, psnProductLabel is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		string productChannelGoodsIdByGoodsId = PayItemModel.Instance.GetProductChannelGoodsIdByGoodsId(productId);
@@ -585,7 +585,7 @@ public class PayItemController : UiControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("psnProductId", productLabelByGoodsId);
 			buffer[1] = ("result", flag);
-			instance.Error((ELogModule)155, (ELogAuthor)16, "SdkPayNew failed, OpenCheckoutDialog failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)158, (ELogAuthor)16, "SdkPayNew failed, OpenCheckoutDialog failed", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CheckoutDialogTimerHandle = TimerSystem.Instance.Forever((TTimerAction)((float _) =>
@@ -641,7 +641,7 @@ public class PayItemController : UiControllerBase
 			string productIdByPayItemId = PayItemConfig.Instance.GetProductIdByPayItemId(payItemId);
 			if (productIdByPayItemId == null)
 			{
-				Log.Instance.Error((ELogModule)155, (ELogAuthor)16, "SdkPay failed, productId is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)158, (ELogAuthor)16, "SdkPay failed, productId is null", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			PlatformSdkNew platformSdk = PlatformSdkManagerNew.Instance.GetPlatformSdk();
@@ -707,7 +707,7 @@ public class PayItemController : UiControllerBase
 			RoleId = roleId,
 			RoleName = FunctionModel.Instance.GetPlayerName()
 		};
-		Log.Instance.Info((ELogModule)155, (ELogAuthor)16, "RequestSdkCheckout SDK销单", new ReadOnlySpan<(string, object)>(("param", (object)val)));
+		Log.Instance.Info((ELogModule)158, (ELogAuthor)16, "RequestSdkCheckout SDK销单", new ReadOnlySpan<(string, object)>(("param", (object)val)));
 		PlatformSdkNew platformSdk = PlatformSdkManagerNew.Instance.GetPlatformSdk();
 		TSdkCheckoutProductCallback val2 = _003C_003Ec._003C_003E9__18_0;
 		if (val2 == null)
@@ -728,7 +728,7 @@ public class PayItemController : UiControllerBase
 					}
 					else
 					{
-						Log.Instance.Warn((ELogModule)155, (ELogAuthor)16, "RequestSdkCheckout SDK销单", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
+						Log.Instance.Warn((ELogModule)158, (ELogAuthor)16, "RequestSdkCheckout SDK销单", new ReadOnlySpan<(string, object)>(("msg", (object)msg)));
 					}
 				}
 			};

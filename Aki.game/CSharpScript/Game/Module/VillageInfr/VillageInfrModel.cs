@@ -137,7 +137,7 @@ public class VillageInfrModel : ModelBase
 	{
 		if (ActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)303, (ELogAuthor)87, "VillageInfrActivityData is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)306, (ELogAuthor)87, "VillageInfrActivityData is undefined", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return ActivityData;

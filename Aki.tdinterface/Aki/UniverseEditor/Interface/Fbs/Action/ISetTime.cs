@@ -61,11 +61,6 @@ public struct ISetTime : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetTime GetRootAsISetTime(ByteBuffer _bb)
 	{
 		return GetRootAsISetTime(_bb, default);
@@ -122,101 +117,5 @@ public struct ISetTime : IFlatbufferObject
 	public ISystemVarRef VarForTimeAsISystemVarRef()
 	{
 		return this.VarForTime<ISystemVarRef>().Value;
-	}
-
-	public static Offset<ISetTime> CreateISetTime(FlatBufferBuilder builder, EChangeTimerType Type = EChangeTimerType.Add, int Time = 0, TVarRef VarForTime_type = TVarRef.NONE, int VarForTimeOffset = 0, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddVarForTime(builder, VarForTimeOffset);
-		AddTime(builder, Time);
-		AddNullMask(builder, NullMask);
-		AddVarForTimeType(builder, VarForTime_type);
-		AddType(builder, Type);
-		return EndISetTime(builder);
-	}
-
-	public static void StartISetTime(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EChangeTimerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTime(FlatBufferBuilder builder, int time)
-	{
-		builder.AddInt(1, time, 0);
-	}
-
-	public static void AddVarForTimeType(FlatBufferBuilder builder, TVarRef varForTimeType)
-	{
-		builder.AddByte(2, (byte)varForTimeType, (byte)0);
-	}
-
-	public static void AddVarForTime(FlatBufferBuilder builder, int varForTimeOffset)
-	{
-		builder.AddOffset(3, varForTimeOffset, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<ISetTime> EndISetTime(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetTime>(builder.EndTable());
-	}
-
-	public ISetTimeT UnPack()
-	{
-		ISetTimeT setTimeT = new ISetTimeT();
-		UnPackTo(setTimeT);
-		return setTimeT;
-	}
-
-	public void UnPackTo(ISetTimeT _o)
-	{
-		_o.Type = Type;
-		_o.Time = Time;
-		_o.VarForTime = new TVarRefUnion();
-		_o.VarForTime.Type = VarForTimeType;
-		switch (VarForTimeType)
-		{
-		case TVarRef.IConstVarRef:
-			_o.VarForTime.Value = (this.VarForTime<IConstVarRef>().HasValue ? this.VarForTime<IConstVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IGlobalVarRef:
-			_o.VarForTime.Value = (this.VarForTime<IGlobalVarRef>().HasValue ? this.VarForTime<IGlobalVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IOtherVarRef:
-			_o.VarForTime.Value = (this.VarForTime<IOtherVarRef>().HasValue ? this.VarForTime<IOtherVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISelfVarRef:
-			_o.VarForTime.Value = (this.VarForTime<ISelfVarRef>().HasValue ? this.VarForTime<ISelfVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISystemVarRef:
-			_o.VarForTime.Value = (this.VarForTime<ISystemVarRef>().HasValue ? this.VarForTime<ISystemVarRef>().Value.UnPack() : null);
-			break;
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ISetTime> Pack(FlatBufferBuilder builder, ISetTimeT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TVarRef varForTime_type = ((_o.VarForTime != null) ? _o.VarForTime.Type : TVarRef.NONE);
-		int varForTimeOffset = ((_o.VarForTime != null) ? TVarRefUnion.Pack(builder, _o.VarForTime) : 0);
-		return CreateISetTime(builder, _o.Type, _o.Time, varForTime_type, varForTimeOffset, _o.NullMask);
 	}
 }

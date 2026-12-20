@@ -11,11 +11,11 @@ public sealed class MailAddNotify : IMessage<MailAddNotify>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NewMailFieldNumber = 3;
+	public const int NewMailFieldNumber = 1;
 
 	private PbMailInfo newMail_;
 
-	public const int ReasonFieldNumber = 7;
+	public const int ReasonFieldNumber = 2;
 
 	private MailAddReason reason_;
 
@@ -153,12 +153,12 @@ public sealed class MailAddNotify : IMessage<MailAddNotify>, IMessage, IEquatabl
 	{
 		if (newMail_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)NewMail);
 		}
 		if (Reason != MailAddReason.Gm)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class MailAddNotify : IMessage<MailAddNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 10u:
 				if (newMail_ == null)
 				{
 					NewMail = new PbMailInfo();
 				}
 				input.ReadMessage((IMessage)(object)NewMail);
 				break;
-			case 56u:
+			case 16u:
 				Reason = (MailAddReason)input.ReadEnum();
 				break;
 			}

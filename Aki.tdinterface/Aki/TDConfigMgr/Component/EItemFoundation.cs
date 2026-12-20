@@ -8,5 +8,6 @@ public enum EItemFoundation
 	CategoryMatching,
 	BuildingBlock,
 	PulseDevice,
-	RangeAdsorption
+	RangeAdsorption,
+	ThrowArea
 }

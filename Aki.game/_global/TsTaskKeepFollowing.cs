@@ -28,6 +28,8 @@ public class TsTaskKeepFollowing : TsTaskAbortImmediatelyBase, IUnrealUObject, I
 
 	private TSoftObjectPtr<BP_KeepFollowingConfig_C>? _DataAssetPath;
 
+	private static int __PropertyOffset_LeaderTargetBlackboardKey;
+
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public TSoftObjectPtr<BP_KeepFollowingConfig_C> DataAssetPath
 	{
@@ -39,6 +41,19 @@ public class TsTaskKeepFollowing : TsTaskAbortImmediatelyBase, IUnrealUObject, I
 		set
 		{
 			FSoftObjectPtr.NativeCopy((value != null) ? ((UnrealObject)value).NativePtr : IntPtr.Zero, ((UnrealObject)this).NativePtr + __PropertyOffset_DataAssetPath, 1);
+		}
+	}
+
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe string LeaderTargetBlackboardKey
+	{
+		get
+		{
+			return FString.ToString((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_LeaderTargetBlackboardKey));
+		}
+		set
+		{
+			FString.CopyFrom((void*)(((UnrealObject)this).NativePtr + __PropertyOffset_LeaderTargetBlackboardKey), value);
 		}
 	}
 
@@ -109,7 +124,28 @@ public class TsTaskKeepFollowing : TsTaskAbortImmediatelyBase, IUnrealUObject, I
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 			return;
 		}
-		CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
+		CharacterActorComponent characterActorComponent;
+		if (string.IsNullOrEmpty(LeaderTargetBlackboardKey))
+		{
+			characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
+		}
+		else
+		{
+			CharacterAiComponent? charAiDesignComp = aiController.CharAiDesignComp;
+			int? num = ((charAiDesignComp != null) ? new int?(((ObjectBase)((EntityComponent)charAiDesignComp).Entity).Id) : ((int?)null));
+			int? num2 = (num.HasValue ? BlackboardController.Instance.GetEntityIdByEntity(num.Value, LeaderTargetBlackboardKey) : ((int?)null));
+			characterActorComponent = (num2.HasValue ? EntitySystem.Instance.GetComponent<CharacterActorComponent>(num2.Value) : null);
+			if (characterActorComponent == null || !((EntityComponent)characterActorComponent).Valid)
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("LeaderTargetKey", LeaderTargetBlackboardKey);
+				buffer[1] = ("TargetEntityId", num2);
+				instance2.Error((ELogModule)27, (ELogAuthor)116, "黑板目标无效，无法启动持续跟随", (ReadOnlySpan<(string, object)>)buffer);
+				((UBTTask_BlueprintBase)this).FinishExecute(false);
+				return;
+			}
+		}
 		if (characterActorComponent == null)
 		{
 			Log.Instance.Warn((ELogModule)27, (ELogAuthor)43, "不存在玩家CharacterActorComponent，无法启动持续跟随", default(ReadOnlySpan<(string, object)>));

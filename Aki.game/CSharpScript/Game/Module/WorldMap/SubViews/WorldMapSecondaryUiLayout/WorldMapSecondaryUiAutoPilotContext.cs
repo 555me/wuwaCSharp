@@ -533,7 +533,7 @@ public class WorldMapSecondaryUiAutoPilotContext
 			MarkItem markItem = Map?.GetMarkItem(EMarkType.Custom, info.MarkId.Value);
 			if (markItem == null)
 			{
-				Log.Instance.Error((ELogModule)305, (ELogAuthor)88, "获取不到创建的自定义标记", new ReadOnlySpan<(string, object)>(("MarkId", (object)info.MarkId)));
+				Log.Instance.Error((ELogModule)308, (ELogAuthor)88, "获取不到创建的自定义标记", new ReadOnlySpan<(string, object)>(("MarkId", (object)info.MarkId)));
 				return;
 			}
 			CustomMarkItem customMarkItem = markItem as CustomMarkItem;
@@ -553,7 +553,7 @@ public class WorldMapSecondaryUiAutoPilotContext
 		AutoPilotFindPathResult findPathResult = AutoPilotModel.Instance.GetFindPathResult();
 		if (findPathResult == null)
 		{
-			Log.Instance.Error((ELogModule)305, (ELogAuthor)88, "快速前往寻路起点失败，寻路结果为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)308, (ELogAuthor)88, "快速前往寻路起点失败，寻路结果为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		WorldEntity? worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;

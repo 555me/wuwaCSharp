@@ -626,12 +626,16 @@ public class ExploreAreaData
 
 	private EPlayPointState GetPlayPointState(int playIdNum, LevelPlayStateMsg playData, ExploreAreaItemData itemData)
 	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 		EPlayPointState ePlayPointState = ServerPlayState2Client.Map[playData.StateType];
 		if (ePlayPointState == EPlayPointState.Completed)
+		{
+			return ePlayPointState;
+		}
+		if (playData.ExploratoryType == 19)
 		{
 			return ePlayPointState;
 		}

@@ -106,18 +106,18 @@ public class SurvivorsActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25363, (Action<IMessage, CallbackStatus>)OnSurvivorsHandBookUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)26512, (Action<IMessage, CallbackStatus>)OnSurvivorsTaskDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17917, (Action<IMessage, CallbackStatus>)OnSurvivorsChallengeInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26156, (Action<IMessage, CallbackStatus>)OnSurvivorsTalentUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)20595, (Action<IMessage, CallbackStatus>)OnSurvivorsHandBookUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)26279, (Action<IMessage, CallbackStatus>)OnSurvivorsTaskDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24829, (Action<IMessage, CallbackStatus>)OnSurvivorsChallengeInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23305, (Action<IMessage, CallbackStatus>)OnSurvivorsTalentUnlockNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25363);
-		Net.Instance.UnRegister((ENotifyMessageId)26512);
-		Net.Instance.UnRegister((ENotifyMessageId)17917);
-		Net.Instance.UnRegister((ENotifyMessageId)26156);
+		Net.Instance.UnRegister((ENotifyMessageId)20595);
+		Net.Instance.UnRegister((ENotifyMessageId)26279);
+		Net.Instance.UnRegister((ENotifyMessageId)24829);
+		Net.Instance.UnRegister((ENotifyMessageId)23305);
 	}
 
 	protected override void OnAddEvents()
@@ -219,7 +219,7 @@ public class SurvivorsActivityController : ActivityControllerBase
 	{
 		SurvivorsNormalAwardRequest val = SurvivorsNormalAwardRequest.Create();
 		val.Configs.Add((IEnumerable<int>)taskIdList);
-		Net.Instance.Call((ERequestMessageId)25147, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)27607, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -230,7 +230,7 @@ public class SurvivorsActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)24955);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29910);
 				}
 				else
 				{
@@ -253,7 +253,7 @@ public class SurvivorsActivityController : ActivityControllerBase
 	{
 		SurvivorsScoreAwardRequest val = SurvivorsScoreAwardRequest.Create();
 		val.Configs.Add((IEnumerable<int>)scoreIdList);
-		Net.Instance.Call((ERequestMessageId)19499, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)22662, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -264,7 +264,7 @@ public class SurvivorsActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23924);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20045);
 				}
 				else
 				{
@@ -287,7 +287,7 @@ public class SurvivorsActivityController : ActivityControllerBase
 	{
 		SurvivorsTalentLevelUpRequest val = SurvivorsTalentLevelUpRequest.Create();
 		val.SkillId = nodeId;
-		Net.Instance.Call((ERequestMessageId)24431, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)28082, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -298,7 +298,7 @@ public class SurvivorsActivityController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23700);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)27026);
 				}
 				else
 				{

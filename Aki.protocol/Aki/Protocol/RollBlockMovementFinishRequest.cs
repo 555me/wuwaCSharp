@@ -11,11 +11,11 @@ public sealed class RollBlockMovementFinishRequest : IMessage<RollBlockMovementF
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 12;
+	public const int IncIdFieldNumber = 15;
 
 	private int incId_;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
@@ -153,12 +153,12 @@ public sealed class RollBlockMovementFinishRequest : IMessage<RollBlockMovementF
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RollBlockMovementFinishRequest : IMessage<RollBlockMovementF
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 104u:
 				EntityId = input.ReadInt64();
 				break;
-			case 96u:
+			case 120u:
 				IncId = input.ReadInt32();
 				break;
 			}

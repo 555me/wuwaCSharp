@@ -498,7 +498,7 @@ public class PhantomArenaMapEntrancePanel : WorldMapExtraUiPanel
 					}
 					goto IL_010a;
 				}
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "difficultChallengeIdsMap为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "difficultChallengeIdsMap为空", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_010a:
 				val.GetResult();
@@ -609,7 +609,7 @@ public class PhantomArenaMapEntrancePanel : WorldMapExtraUiPanel
 						Dictionary<int, List<int>> dictionary = PhantomArenaModel.Instance.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(phantomArenaMapEntrancePanel.CurrentMapId);
 						if (dictionary == null || !dictionary.TryGetValue(_003Cdifficult_003E5__2, out var value))
 						{
-							Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "SelectChallenge:当前难度对应的ChallengeIdList为空", new ReadOnlySpan<(string, object)>(("difficult", (object)_003Cdifficult_003E5__2)));
+							Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "SelectChallenge:当前难度对应的ChallengeIdList为空", new ReadOnlySpan<(string, object)>(("difficult", (object)_003Cdifficult_003E5__2)));
 						}
 						else
 						{
@@ -983,7 +983,7 @@ public class PhantomArenaMapEntrancePanel : WorldMapExtraUiPanel
 		(int, int)? permanentDefaultChallengeIdAndMarkId = PhantomArenaModel.Instance.GetPermanentDefaultChallengeIdAndMarkId(data);
 		if (!permanentDefaultChallengeIdAndMarkId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "找不到对应地图的默认挑战数据", new ReadOnlySpan<(string, object)>(("mapId", (object)data)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "找不到对应地图的默认挑战数据", new ReadOnlySpan<(string, object)>(("mapId", (object)data)));
 		}
 		else
 		{
@@ -1227,7 +1227,7 @@ public class PhantomArenaMapEntrancePanel : WorldMapExtraUiPanel
 			List<int> permanentSortedDifficultList = PhantomArenaModel.Instance.GetPermanentSortedDifficultList(CurrentMapId);
 			if (permanentSortedDifficultList == null)
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "difficultList为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "difficultList为空", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			int num = -1;
@@ -1296,7 +1296,7 @@ public class PhantomArenaMapEntrancePanel : WorldMapExtraUiPanel
 		Dictionary<int, List<int>> dictionary = PhantomArenaModel.Instance.GetPermanentPhantomArenaActivityData()?.GetDifficultChallengeIdsMap(CurrentMapId);
 		if (dictionary == null || !dictionary.TryGetValue(CurrentSelectedDifficult, out var value))
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "RefreshNpcList:当前难度对应的ChallengeIdList为空", new ReadOnlySpan<(string, object)>(("difficult", (object)CurrentSelectedDifficult)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "RefreshNpcList:当前难度对应的ChallengeIdList为空", new ReadOnlySpan<(string, object)>(("difficult", (object)CurrentSelectedDifficult)));
 			return;
 		}
 		int index = -1;
@@ -1368,10 +1368,10 @@ public class PhantomArenaMapEntrancePanel : WorldMapExtraUiPanel
 		base.OpenParam = param as PhantomArenaMapEntrancePanelParam;
 		if (OpenParam == null || OpenParam.ChallengeId == 0)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "PhantomArenaMapEntrancePanel:OnHandleShowParam challengeId undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "PhantomArenaMapEntrancePanel:OnHandleShowParam challengeId undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)88, "PhantomArenaMapEntrancePanel:OnHandleShowParam", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)OpenParam.ChallengeId)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)88, "PhantomArenaMapEntrancePanel:OnHandleShowParam", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)OpenParam.ChallengeId)));
 		SelectChallenge(OpenParam.ChallengeId, OpenParam.IsNeedSelect == true);
 	}
 
@@ -1421,13 +1421,13 @@ public class PhantomArenaMapEntrancePanel : WorldMapExtraUiPanel
 		int markId = markItem.MarkId;
 		if (markId == 0)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "markItem.MarkId为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "markItem.MarkId为空", default(ReadOnlySpan<(string, object)>));
 			return ClickMarkItemRetData;
 		}
 		Nullable phantomBattleChallengeByMarkId = PhantomArenaConfig.Instance.GetPhantomBattleChallengeByMarkId(markId);
 		if (!phantomBattleChallengeByMarkId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)88, "对应markId的Challenge为空", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)88, "对应markId的Challenge为空", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 			return ClickMarkItemRetData;
 		}
 		PhantomBattleChallenge value = phantomBattleChallengeByMarkId.Value;

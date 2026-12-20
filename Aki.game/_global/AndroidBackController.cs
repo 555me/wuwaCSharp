@@ -43,7 +43,7 @@ public class AndroidBackController : UiControllerBase
 		}
 		if (IsLogOpen)
 		{
-			Log.Instance.Info((ELogModule)224, (ELogAuthor)10, "安卓返回键触发", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)227, (ELogAuthor)10, "安卓返回键触发", default(ReadOnlySpan<(string, object)>));
 		}
 		if (UUIAndroidBackComponent.GetActiveAndroidBackComponentSize() <= 0)
 		{
@@ -55,7 +55,7 @@ public class AndroidBackController : UiControllerBase
 		{
 			string empty = string.Empty;
 			ULGUIBPLibrary.GetFullPathOfActor((UObject)(object)GlobalData.World, ((UActorComponent)topActiveAndroidBack).GetOwner(), ref empty);
-			Log.Instance.Info((ELogModule)224, (ELogAuthor)10, "触发了关闭按钮", new ReadOnlySpan<(string, object)>(("按钮的节点路径", (object)empty)));
+			Log.Instance.Info((ELogModule)227, (ELogAuthor)10, "触发了关闭按钮", new ReadOnlySpan<(string, object)>(("按钮的节点路径", (object)empty)));
 		}
 		ClickButtonInternal(topActiveAndroidBack);
 	}
@@ -66,7 +66,7 @@ public class AndroidBackController : UiControllerBase
 		{
 			if (IsLogOpen)
 			{
-				Log.Instance.Info((ELogModule)224, (ELogAuthor)10, "在登录界面", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)227, (ELogAuthor)10, "在登录界面", default(ReadOnlySpan<(string, object)>));
 			}
 			ConfirmBoxController.Instance.ShowExitGameConfirmBox();
 		}
@@ -74,21 +74,21 @@ public class AndroidBackController : UiControllerBase
 		{
 			if (IsLogOpen)
 			{
-				Log.Instance.Info((ELogModule)224, (ELogAuthor)10, "不在主界面", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)227, (ELogAuthor)10, "不在主界面", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		else if (LoadingModel.Instance.IsLoading)
 		{
 			if (IsLogOpen)
 			{
-				Log.Instance.Info((ELogModule)224, (ELogAuthor)10, "loading界面打开", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)227, (ELogAuthor)10, "loading界面打开", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		else
 		{
 			if (IsLogOpen)
 			{
-				Log.Instance.Info((ELogModule)224, (ELogAuthor)10, "当前处于主界面并且不在loading界面", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)227, (ELogAuthor)10, "当前处于主界面并且不在loading界面", default(ReadOnlySpan<(string, object)>));
 			}
 			ConfirmBoxController.Instance.ShowReturnLoginConfirmBox();
 		}
@@ -109,20 +109,20 @@ public class AndroidBackController : UiControllerBase
 
 	public void GmTestAndroidBack()
 	{
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
 		if (TestAndroidBack != null)
 		{
 			CloseTestAndroidBack();
 			return;
 		}
-		UPrefabAsset val = ResourceSystem.Instance.Load<UPrefabAsset>("/Game/Aki/UI/UIResources/Common/Prefabs/UiItem_BackBtn1.UiItem_BackBtn1", "Debug");
-		TestAndroidBack = ULGUIBPLibrary.LoadPrefabWithAsset((UObject)(object)GlobalData.World, val, (USceneComponent)(object)UiLayer.Instance.GetLayerRootUiItem(ELayerType.Debug));
+		UPrefabAsset prefab = ResourceSystem.Instance.Load<UPrefabAsset>("/Game/Aki/UI/UIResources/Common/Prefabs/UiItem_BackBtn1.UiItem_BackBtn1", "Debug");
+		TestAndroidBack = LguiPrefabManager.Instance.Instantiate(prefab, UiLayer.Instance.GetLayerRootUiItem(ELayerType.Debug), "Debug");
 		UActorComponent componentByClass = TestAndroidBack.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIItem.StaticClass()));
 		UActorComponent obj = ((componentByClass is UUIItem) ? componentByClass : null);
 		((UUIItem)obj).SetDisplayName("GmTestAndroidBack");
@@ -131,14 +131,14 @@ public class AndroidBackController : UiControllerBase
 		UActorComponent componentByClass2 = TestAndroidBack.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIButtonComponent.StaticClass()));
 		UActorComponent obj2 = ((componentByClass2 is UUIButtonComponent) ? componentByClass2 : null);
 		UActorComponent componentByClass3 = TestAndroidBack.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIAndroidBackComponent.StaticClass()));
-		UUIAndroidBackComponent val2 = (UUIAndroidBackComponent)(object)((componentByClass3 is UUIAndroidBackComponent) ? componentByClass3 : null);
-		if (val2 != null)
+		UUIAndroidBackComponent val = (UUIAndroidBackComponent)(object)((componentByClass3 is UUIAndroidBackComponent) ? componentByClass3 : null);
+		if (val != null)
 		{
-			TestAndroidBack.K2_DestroyComponent((UActorComponent)(object)val2);
+			TestAndroidBack.K2_DestroyComponent((UActorComponent)(object)val);
 		}
 		((UUIButtonComponent)obj2).OnClickCallBack.Bind((Action)(() =>
 		{
-			Log.Instance.Info((ELogModule)224, (ELogAuthor)10, "安卓返回点击", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)227, (ELogAuthor)10, "安卓返回点击", default(ReadOnlySpan<(string, object)>));
 			InputDistributeController.Instance.InputKey("Android_Back", bPress: true);
 			InputDistributeController.Instance.InputKey("Android_Back", bPress: false);
 		}));

@@ -11,7 +11,7 @@ public sealed class RiskHarvestBuffCountRewardRequest : IMessage<RiskHarvestBuff
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 15;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class RiskHarvestBuffCountRewardRequest : IMessage<RiskHarvestBuff
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RiskHarvestBuffCountRewardRequest : IMessage<RiskHarvestBuff
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

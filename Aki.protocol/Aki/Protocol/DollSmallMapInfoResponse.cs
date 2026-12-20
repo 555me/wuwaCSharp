@@ -13,19 +13,19 @@ public sealed class DollSmallMapInfoResponse : IMessage<DollSmallMapInfoResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int SceneUnlimitedScoreInfosFieldNumber = 12;
+	public const int SceneUnlimitedScoreInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<SceneUnlimitedScoreInfo> _repeated_sceneUnlimitedScoreInfos_codec = FieldCodec.ForMessage<SceneUnlimitedScoreInfo>(98u, SceneUnlimitedScoreInfo.Parser);
+	private static readonly FieldCodec<SceneUnlimitedScoreInfo> _repeated_sceneUnlimitedScoreInfos_codec = FieldCodec.ForMessage<SceneUnlimitedScoreInfo>(26u, SceneUnlimitedScoreInfo.Parser);
 
 	private readonly RepeatedField<SceneUnlimitedScoreInfo> sceneUnlimitedScoreInfos_ = new RepeatedField<SceneUnlimitedScoreInfo>();
 
-	public const int SceneDollDeliveryInfosFieldNumber = 8;
+	public const int SceneDollDeliveryInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<SceneDollDeliveryInfo> _repeated_sceneDollDeliveryInfos_codec = FieldCodec.ForMessage<SceneDollDeliveryInfo>(66u, SceneDollDeliveryInfo.Parser);
+	private static readonly FieldCodec<SceneDollDeliveryInfo> _repeated_sceneDollDeliveryInfos_codec = FieldCodec.ForMessage<SceneDollDeliveryInfo>(50u, SceneDollDeliveryInfo.Parser);
 
 	private readonly RepeatedField<SceneDollDeliveryInfo> sceneDollDeliveryInfos_ = new RepeatedField<SceneDollDeliveryInfo>();
 
@@ -158,11 +158,11 @@ public sealed class DollSmallMapInfoResponse : IMessage<DollSmallMapInfoResponse
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		sceneDollDeliveryInfos_.WriteTo(ref output, _repeated_sceneDollDeliveryInfos_codec);
 		sceneUnlimitedScoreInfos_.WriteTo(ref output, _repeated_sceneUnlimitedScoreInfos_codec);
+		sceneDollDeliveryInfos_.WriteTo(ref output, _repeated_sceneDollDeliveryInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,13 +224,13 @@ public sealed class DollSmallMapInfoResponse : IMessage<DollSmallMapInfoResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
-				sceneDollDeliveryInfos_.AddEntriesFrom(ref input, _repeated_sceneDollDeliveryInfos_codec);
-				break;
-			case 98u:
+			case 26u:
 				sceneUnlimitedScoreInfos_.AddEntriesFrom(ref input, _repeated_sceneUnlimitedScoreInfos_codec);
 				break;
-			case 120u:
+			case 50u:
+				sceneDollDeliveryInfos_.AddEntriesFrom(ref input, _repeated_sceneDollDeliveryInfos_codec);
+				break;
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

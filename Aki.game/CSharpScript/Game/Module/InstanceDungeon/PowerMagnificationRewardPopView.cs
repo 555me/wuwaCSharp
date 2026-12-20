@@ -184,7 +184,7 @@ public class PowerMagnificationRewardPopView : UiViewBase
 					}
 					goto IL_0148;
 				}
-				Log.Instance.Error((ELogModule)103, (ELogAuthor)44, "PowerMagnificationRewardPopView传入参数为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)105, (ELogAuthor)44, "PowerMagnificationRewardPopView传入参数为空", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0148:
 				val.GetResult();

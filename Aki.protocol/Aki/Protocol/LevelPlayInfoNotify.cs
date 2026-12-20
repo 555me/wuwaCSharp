@@ -13,9 +13,9 @@ public sealed class LevelPlayInfoNotify : IMessage<LevelPlayInfoNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelPlayInfoFieldNumber = 11;
+	public const int LevelPlayInfoFieldNumber = 13;
 
-	private static readonly FieldCodec<LevelPlayInfo> _repeated_levelPlayInfo_codec = FieldCodec.ForMessage<LevelPlayInfo>(90u, Aki.Protocol.LevelPlayInfo.Parser);
+	private static readonly FieldCodec<LevelPlayInfo> _repeated_levelPlayInfo_codec = FieldCodec.ForMessage<LevelPlayInfo>(106u, Aki.Protocol.LevelPlayInfo.Parser);
 
 	private readonly RepeatedField<LevelPlayInfo> levelPlayInfo_ = new RepeatedField<LevelPlayInfo>();
 
@@ -160,7 +160,7 @@ public sealed class LevelPlayInfoNotify : IMessage<LevelPlayInfoNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

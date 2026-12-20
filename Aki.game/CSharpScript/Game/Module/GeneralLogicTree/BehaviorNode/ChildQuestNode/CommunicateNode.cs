@@ -14,6 +14,8 @@ public class CommunicateNode : ChildQuestNodeBase
 
 	private bool AddedRedDot;
 
+	private bool? AutoAnswer;
+
 	public CommunicateNode(int nodeId)
 		: base(nodeId)
 	{
@@ -37,6 +39,7 @@ public class CommunicateNode : ChildQuestNodeBase
 			return false;
 		}
 		CommunicateId = val2.TelecomId;
+		AutoAnswer = val2.IsAutoAnswer;
 		return true;
 	}
 
@@ -121,7 +124,8 @@ public class CommunicateNode : ChildQuestNodeBase
 	private void OpenCommunicate()
 	{
 		Blackboard.RemoveTag(EBehaviorTreeTag.CanCommunicateAgain);
-		UiManager.Instance.OpenView(EUiViewName.CommunicateView, CommunicateId);
+		CommunicateViewOpenParam param = new CommunicateViewOpenParam(CommunicateId, AutoAnswer == true);
+		UiManager.Instance.OpenView(EUiViewName.CommunicateView, param);
 	}
 
 	private void OnChangeMode()

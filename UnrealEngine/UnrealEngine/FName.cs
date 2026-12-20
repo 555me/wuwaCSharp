@@ -113,6 +113,20 @@ public struct FName : IEqualityOperators<FName, FName, bool>, IEquatable<FName>
 		}
 	}
 
+	public unsafe readonly string ToCppFormatString()
+	{
+		if (IsNone())
+		{
+			return "None";
+		}
+		char* ptr = stackalloc char[1035];
+		fixed (FName* ptr2 = &this)
+		{
+			ToString(ptr2, ptr, 1035, out var OutSize);
+			return new string(ptr, 0, OutSize);
+		}
+	}
+
 	public readonly bool IsNone()
 	{
 		if (ComparisonIndex == 0)

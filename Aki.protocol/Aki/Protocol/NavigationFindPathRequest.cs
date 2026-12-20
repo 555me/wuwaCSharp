@@ -11,15 +11,15 @@ public sealed class NavigationFindPathRequest : IMessage<NavigationFindPathReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int StartPosFieldNumber = 14;
+	public const int StartPosFieldNumber = 5;
 
 	private Vector startPos_;
 
-	public const int EndPosFieldNumber = 5;
+	public const int EndPosFieldNumber = 1;
 
 	private Vector endPos_;
 
-	public const int MapIdFieldNumber = 11;
+	public const int MapIdFieldNumber = 3;
 
 	private int mapId_;
 
@@ -180,17 +180,17 @@ public sealed class NavigationFindPathRequest : IMessage<NavigationFindPathReque
 	{
 		if (endPos_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)EndPos);
 		}
 		if (MapId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(MapId);
 		}
 		if (startPos_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)StartPos);
 		}
 		if (_unknownFields != null)
@@ -273,17 +273,17 @@ public sealed class NavigationFindPathRequest : IMessage<NavigationFindPathReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 10u:
 				if (endPos_ == null)
 				{
 					EndPos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)EndPos);
 				break;
-			case 88u:
+			case 24u:
 				MapId = input.ReadInt32();
 				break;
-			case 114u:
+			case 42u:
 				if (startPos_ == null)
 				{
 					StartPos = new Vector();

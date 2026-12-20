@@ -37,7 +37,7 @@ public class RolePhantomAttributeItem : UiPanelBase
 		Nullable propertyIndexInfo = PropertyIndexConfig.Instance.GetPropertyIndexInfo(attrData.Id);
 		if (!propertyIndexInfo.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "属性表中找不到对应的属性ID配置数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "属性表中找不到对应的属性ID配置数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UUIText? text = GetText(0);

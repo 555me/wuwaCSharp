@@ -1,3 +1,4 @@
+using System;
 using Aki.Protocol;
 
 public class FloroRanchEntityCreateSystem
@@ -8,9 +9,11 @@ public class FloroRanchEntityCreateSystem
 		//IL_000b: Expected I4, but got Unknown
 		FloroRanchEntityCreateData floroRanchEntityComponentDefine = FloroRanchEntityDefine.GetFloroRanchEntityComponentDefine((EFloroRanchEntityType)entityData.Type);
 		FloroRanchEntityBase floroRanchEntityBase = new FloroRanchEntityBase(entityData);
-		foreach (var component in floroRanchEntityComponentDefine.Components)
+		(Type, Func<FloroRanchEntityComponentBase>)[] components = floroRanchEntityComponentDefine.Components;
+		for (int i = 0; i < components.Length; i++)
 		{
-			floroRanchEntityBase.AddComponent(component.ComponentType, component.Ctor);
+			(Type, Func<FloroRanchEntityComponentBase>) tuple = components[i];
+			floroRanchEntityBase.AddComponent(tuple.Item1, tuple.Item2);
 		}
 		floroRanchEntityBase.Init();
 		floroRanchEntityBase.RefreshEntityData(entityData);

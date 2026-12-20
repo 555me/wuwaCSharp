@@ -125,7 +125,6 @@ public class PhantomArenaGuideSubView : ActivitySubViewBase
 			(4, typeof(UUIText)),
 			(5, typeof(UUIButtonComponent))
 		};
-		BtnBindInfo = new List<(int, Delegate)> { (5, new Action(OnClickRewardBtn)) };
 	}
 
 	protected override void OnAddEventListener()
@@ -217,10 +216,5 @@ public class PhantomArenaGuideSubView : ActivitySubViewBase
 				UiManager.Instance.OpenView(EUiViewName.QuestView, questId);
 			}
 		});
-	}
-
-	private void OnClickRewardBtn()
-	{
-		PhantomArenaGuideController.RequestReward(ActivityBaseData.Id);
 	}
 }

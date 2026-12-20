@@ -170,7 +170,7 @@ public class PlatformSdkIos : PlatformSdkBase
 	public override void SetFont()
 	{
 		string deviceFontAsset = KuroSdkModel.Instance.GetDeviceFontAsset();
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("fontPath", (object)deviceFontAsset)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "SetFont", new ReadOnlySpan<(string, object)>(("fontPath", (object)deviceFontAsset)));
 		UKuroSDKManager.SetFont(deviceFontAsset);
 	}
 
@@ -184,7 +184,7 @@ public class PlatformSdkIos : PlatformSdkBase
 		buffer[1] = ("platform", jsonStr);
 		buffer[2] = ("finalMsg", text);
 		buffer[3] = ("shareResult", shareResult);
-		instance.Info((ELogModule)113, (ELogAuthor)28, "OnShareResult", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)116, (ELogAuthor)28, "OnShareResult", (ReadOnlySpan<(string, object)>)buffer);
 		if (shareResult != null && shareResult.KRMAINLAND_SDK_EVENT_KEY_RESULT)
 		{
 			EventSystem.Instance.Emit(EEventName.OnShareResult, p1: true);
@@ -247,7 +247,7 @@ public class PlatformSdkIos : PlatformSdkBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("result", result);
 			buffer[1] = ("msg", msg);
-			instance.Info((ELogModule)113, (ELogAuthor)28, "ShowExternalLoginUI", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)116, (ELogAuthor)28, "ShowExternalLoginUI", (ReadOnlySpan<(string, object)>)buffer);
 			if (result)
 			{
 				ExternalLoginState = true;
@@ -273,7 +273,7 @@ public class PlatformSdkIos : PlatformSdkBase
 	{
 		if (ExternalLoginState && (AchievementMap.ContainsKey(achievementName) ? AchievementMap[achievementName].Progress : 0) < 100)
 		{
-			Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "UpdateExternalAchievementProgress", new ReadOnlySpan<(string, object)>(("achievementName", (object)achievementName)));
+			Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "UpdateExternalAchievementProgress", new ReadOnlySpan<(string, object)>(("achievementName", (object)achievementName)));
 			SdkAchievementContentData sdkAchievementContentData = new SdkAchievementContentData();
 			sdkAchievementContentData.AchievementId = achievementName;
 			sdkAchievementContentData.Progress = progress;

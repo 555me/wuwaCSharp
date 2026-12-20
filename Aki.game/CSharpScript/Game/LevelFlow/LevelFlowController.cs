@@ -60,7 +60,7 @@ public class LevelFlowController : ControllerBase
 		val.TreeIncId = MathUtils.Instance.BigIntToLong(LevelFlowModel.Instance.TreeIncId);
 		val.NodeId = LevelFlowModel.Instance.TreeNodeId;
 		val.SplineEntityId = targetEntityId;
-		Net.Instance.Call((ERequestMessageId)24800, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18931, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -73,7 +73,7 @@ public class LevelFlowController : ControllerBase
 			}
 			else if ((int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 27008);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 20693);
 				callback(obj: false);
 			}
 			else
@@ -104,7 +104,7 @@ public class LevelFlowController : ControllerBase
 		val.TreeIncId = MathUtils.Instance.BigIntToLong(LevelFlowModel.Instance.TreeIncId);
 		val.NodeId = LevelFlowModel.Instance.TreeNodeId;
 		val.BuffIds.AddRange((IEnumerable<long>)buffIdList);
-		Net.Instance.Call((ERequestMessageId)27678, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15441, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -113,7 +113,7 @@ public class LevelFlowController : ControllerBase
 			AtomicProcessAddBuffResponse val2 = (AtomicProcessAddBuffResponse)msg;
 			if (val2 != null && (int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 15504);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 26690);
 			}
 		}), 0);
 	}
@@ -139,7 +139,7 @@ public class LevelFlowController : ControllerBase
 		val.TreeIncId = MathUtils.Instance.BigIntToLong(LevelFlowModel.Instance.TreeIncId);
 		val.NodeId = LevelFlowModel.Instance.TreeNodeId;
 		val.BuffIds.AddRange((IEnumerable<long>)buffIdList);
-		Net.Instance.Call((ERequestMessageId)19269, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26189, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -148,7 +148,7 @@ public class LevelFlowController : ControllerBase
 			AtomicProcessRemoveBuffResponse val2 = (AtomicProcessRemoveBuffResponse)msg;
 			if (val2 != null && (int)val2.ErrorId != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 24883);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorId, 27504);
 			}
 		}), 0);
 	}

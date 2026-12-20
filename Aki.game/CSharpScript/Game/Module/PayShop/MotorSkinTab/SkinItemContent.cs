@@ -105,6 +105,8 @@ internal class SkinItemContent : GridProxyAbstract<SkinItemContentData>
 			motorSkinBuyDetailViewData.SetIndex(CurrentIndex);
 			motorSkinBuyDetailViewData.SetPreviewTitle("MotorSkinShopTitle_Text");
 			UiManager.Instance.OpenView(EUiViewName.MotorSkinBuyDetailView, motorSkinBuyDetailViewData);
+			PayShopGoods currentGoodsData = list[CurrentIndex].GetCurrentGoodsData();
+			PayShopController.Instance.SendSkinTabGiftClickLogData(currentGoodsData.GetGoodsId(), (int)currentGoodsData.PayShopId, currentGoodsData.GetGoodsData().TabId, currentGoodsData.IfPayGift());
 		}
 	}
 

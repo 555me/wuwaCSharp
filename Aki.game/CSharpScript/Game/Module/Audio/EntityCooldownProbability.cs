@@ -57,17 +57,17 @@ public class EntityCooldownProbability
 	public void Clear()
 	{
 		TagComp = null;
-		AudioEventCooldownTimeMapById.Clear();
+		AudioEventCooldownTimeMapByIdInternal?.Clear();
 		AudioEventCooldownTimeMapByIdInternal = null;
-		AudioEventCooldownTimeMapByName.Clear();
+		AudioEventCooldownTimeMapByNameInternal?.Clear();
 		AudioEventCooldownTimeMapByNameInternal = null;
 	}
 
 	public bool CheckTimeOutCooldownRecords()
 	{
-		bool flag = CheckTimeOutCooldownRecordsImpl(AudioEventCooldownTimeMapById);
-		bool flag2 = CheckTimeOutCooldownRecordsImpl(AudioEventCooldownTimeMapByName);
-		return flag & flag2;
+		bool num = AudioEventCooldownTimeMapByIdInternal == null || CheckTimeOutCooldownRecordsImpl(AudioEventCooldownTimeMapByIdInternal);
+		bool flag = AudioEventCooldownTimeMapByNameInternal == null || CheckTimeOutCooldownRecordsImpl(AudioEventCooldownTimeMapByNameInternal);
+		return num & flag;
 	}
 
 	private bool CheckTimeOutCooldownRecordsImpl<T>(Dictionary<T, CooldownRecord> dict) where T : notnull
@@ -89,7 +89,14 @@ public class EntityCooldownProbability
 
 	public bool CheckPlayAudio(OneOf<int, string> eventObj, IAudioCoolDownWithTagInfo info, bool update = true, bool log = true)
 	{
-		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		string rejectReason;
+		return CheckPlayAudio(eventObj, info, out rejectReason, update, log);
+	}
+
+	public bool CheckPlayAudio(OneOf<int, string> eventObj, IAudioCoolDownWithTagInfo info, out string? rejectReason, bool update = true, bool log = true)
+	{
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 		if (info.TagProbability != null && info.TagProbability.Num() > 0)
@@ -107,13 +114,13 @@ public class EntityCooldownProbability
 				SGameplayTagProbabilityCooldownInfo sGameplayTagProbabilityCooldownInfo = info.TagProbability.Get(i);
 				if (sGameplayTagProbabilityCooldownInfo != null && TagComp.HasTag(GameplayTagExtensions.TagId(sGameplayTagProbabilityCooldownInfo.GameplayTag)))
 				{
-					bool flag = CheckCooldownProbability(eventObj, sGameplayTagProbabilityCooldownInfo.Probability, sGameplayTagProbabilityCooldownInfo.CooldownTime, update, log);
+					bool flag = CheckCooldownProbability(eventObj, sGameplayTagProbabilityCooldownInfo.Probability, sGameplayTagProbabilityCooldownInfo.CooldownTime, out rejectReason, update, log);
 					_ = flag & update & log;
 					return flag;
 				}
 			}
 		}
-		bool flag2 = CheckCooldownProbability(eventObj, info.DefaultProbability, info.DefaultCooldownTime, update, log);
+		bool flag2 = CheckCooldownProbability(eventObj, info.DefaultProbability, info.DefaultCooldownTime, out rejectReason, update, log);
 		_ = flag2 & log;
 		return flag2;
 	}
@@ -144,10 +151,11 @@ public class EntityCooldownProbability
 		};
 	}
 
-	private bool CheckCooldownProbability(OneOf<int, string> eventObj, double probability, double cooldownTime, bool update = true, bool log = true)
+	private bool CheckCooldownProbability(OneOf<int, string> eventObj, double probability, double cooldownTime, out string? rejectReason, bool update = true, bool log = true)
 	{
-		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		rejectReason = "概率未命中";
 		if (GetProbabilityResult<OneOf<int, string>>(eventObj, probability, log))
 		{
 			double num = -1.0;
@@ -169,8 +177,10 @@ public class EntityCooldownProbability
 				{
 					UpdateCooldownRecord(eventObj, probability, cooldownTime, log);
 				}
+				rejectReason = null;
 				return true;
 			}
+			rejectReason = "冷却中";
 		}
 		return false;
 	}

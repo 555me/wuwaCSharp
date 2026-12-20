@@ -11,7 +11,7 @@ public sealed class CombatMessagePrefixInfoRequest : IMessage<CombatMessagePrefi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 8;
+	public const int IdFieldNumber = 5;
 
 	private string id_ = "";
 
@@ -126,7 +126,7 @@ public sealed class CombatMessagePrefixInfoRequest : IMessage<CombatMessagePrefi
 	{
 		if (Id.Length != 0)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)42);
 			output.WriteString(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class CombatMessagePrefixInfoRequest : IMessage<CombatMessagePrefi
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,9 +13,9 @@ public sealed class QuestChangeTraceNotify : IMessage<QuestChangeTraceNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdsFieldNumber = 4;
+	public const int QuestIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_questIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> questIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class QuestChangeTraceNotify : IMessage<QuestChangeTraceNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32 && num != 34)
+			if (num != 48 && num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

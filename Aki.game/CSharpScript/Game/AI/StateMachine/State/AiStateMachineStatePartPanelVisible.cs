@@ -32,6 +32,14 @@ public class AiStateMachineStatePartPanelVisible : AiStateMachineState
 
 	public override void OnDeactivate(AiStateMachineBase? nextState = null, long? contextId = null)
 	{
+		if (!Visible)
+		{
+			BaseDeathComponent component = Node.Entity.GetComponent<BaseDeathComponent>();
+			if (component != null && component.IsDead())
+			{
+				return;
+			}
+		}
 		EventSystem.Instance.Emit(EEventName.OnSetPartStateVisible, ((ObjectBase)Node.Entity).Id, PartName, !Visible);
 	}
 

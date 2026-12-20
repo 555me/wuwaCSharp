@@ -13,9 +13,9 @@ public sealed class ExchangeSharedInfoNotify : IMessage<ExchangeSharedInfoNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SharedUpdateDictFieldNumber = 9;
+	public const int SharedUpdateDictFieldNumber = 13;
 
-	private static readonly Codec<int, int> _map_sharedUpdateDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 74u);
+	private static readonly Codec<int, int> _map_sharedUpdateDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
 
 	private readonly MapField<int, int> sharedUpdateDict_ = new MapField<int, int>();
 
@@ -160,7 +160,7 @@ public sealed class ExchangeSharedInfoNotify : IMessage<ExchangeSharedInfoNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

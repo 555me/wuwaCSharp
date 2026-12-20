@@ -11,11 +11,11 @@ public sealed class FloroRanchPlayEventChoiceResponse : IMessage<FloroRanchPlayE
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int UpdateFieldNumber = 11;
+	public const int UpdateFieldNumber = 3;
 
 	private FloroRanchPlayInfo update_;
 
@@ -151,15 +151,15 @@ public sealed class FloroRanchPlayEventChoiceResponse : IMessage<FloroRanchPlayE
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (update_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)Update);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class FloroRanchPlayEventChoiceResponse : IMessage<FloroRanchPlayE
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 26u:
 				if (update_ == null)
 				{
 					Update = new FloroRanchPlayInfo();
 				}
 				input.ReadMessage((IMessage)(object)Update);
+				break;
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

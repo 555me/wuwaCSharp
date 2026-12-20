@@ -98,14 +98,22 @@ public class RoleDevelopProjectData : RoleDevelopProjectBaseData
 
 	public override int GetRoleUpgradeExp()
 	{
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
 		int num = 0;
 		int id = Id;
 		int roleTargetLevel = GetRoleTargetLevel();
 		int roleLevel = GetRoleLevel();
 		int roleExp = GetRoleExp();
-		for (int i = roleLevel + 1; i <= roleTargetLevel; i++)
+		if (roleTargetLevel > roleLevel)
 		{
-			num += RoleModel.Instance.GetRoleLevelUpExp(id, i);
+			RoleInfo value = RoleConfig.Instance.GetRoleConfig(id).Value;
+			int levelConsumeId = value.LevelConsumeId;
+			RoleDevelopModel instance = RoleDevelopModel.Instance;
+			for (int i = roleLevel + 1; i <= roleTargetLevel; i++)
+			{
+				num += instance.GetRoleLevelUpExpCached(levelConsumeId, i);
+			}
 		}
 		return num + GetRoleBreachOverflowExp() - roleExp;
 	}
@@ -494,7 +502,7 @@ public class RoleDevelopProjectData : RoleDevelopProjectBaseData
 		int[] canLevelUpSkillNodeIndexList = RoleDevConfig.Instance.GetCanLevelUpSkillNodeIndexList();
 		if (canLevelUpSkillNodeIndexList.Length != prefectSkillLevelArray.Length)
 		{
-			Log.Instance.Error((ELogModule)289, (ELogAuthor)98, "LevelUpSkillNodeIndexList长度与PrefectSkillLevel长度不一致", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)292, (ELogAuthor)98, "LevelUpSkillNodeIndexList长度与PrefectSkillLevel长度不一致", default(ReadOnlySpan<(string, object)>));
 			return new List<RoleDevelopSkillData>();
 		}
 		List<int> list = new List<int>();
@@ -585,38 +593,26 @@ public class RoleDevelopProjectData : RoleDevelopProjectBaseData
 
 	private void CollectSkillNodeNeedItems(int skillNodeId, int currentLevel, int targetLevel, Dictionary<int, RoleDevelopNeedItem> needItemMap)
 	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		if (targetLevel - currentLevel <= 0)
 		{
 			return;
 		}
+		RoleDevelopModel instance = RoleDevelopModel.Instance;
 		for (int i = currentLevel + 1; i <= targetLevel; i++)
 		{
-			IEnumerable<Nullable> roleSkillTreeConsume = RoleSkillConfig.Instance.GetRoleSkillTreeConsume(skillNodeId, i);
-			if (roleSkillTreeConsume == null)
+			foreach (var (num, num2) in instance.GetSkillTreeConsumeCached(skillNodeId, i))
 			{
-				continue;
-			}
-			foreach (Nullable item in roleSkillTreeConsume)
-			{
-				DicIntInt value = item.Value;
-				int key = value.Key;
-				value = item.Value;
-				int value2 = value.Value;
-				if (!IsShouldSkipItem(key))
+				if (!IsShouldSkipItem(num))
 				{
-					if (needItemMap.TryGetValue(key, out RoleDevelopNeedItem value3))
+					if (needItemMap.TryGetValue(num, out RoleDevelopNeedItem value))
 					{
-						value3.Count += value2;
+						value.Count += num2;
 						continue;
 					}
-					needItemMap[key] = new RoleDevelopNeedItem
+					needItemMap[num] = new RoleDevelopNeedItem
 					{
-						ItemId = key,
-						Count = value2
+						ItemId = num,
+						Count = num2
 					};
 				}
 			}

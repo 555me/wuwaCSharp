@@ -13,21 +13,21 @@ public sealed class SolarSchoolBatchSyncRequest : IMessage<SolarSchoolBatchSyncR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 7;
 
 	private int activityId_;
 
-	public const int SyncDataFieldNumber = 11;
+	public const int SyncDataFieldNumber = 2;
 
-	private static readonly FieldCodec<SolarSchoolBatchSyncData> _repeated_syncData_codec = FieldCodec.ForMessage<SolarSchoolBatchSyncData>(90u, SolarSchoolBatchSyncData.Parser);
+	private static readonly FieldCodec<SolarSchoolBatchSyncData> _repeated_syncData_codec = FieldCodec.ForMessage<SolarSchoolBatchSyncData>(18u, SolarSchoolBatchSyncData.Parser);
 
 	private readonly RepeatedField<SolarSchoolBatchSyncData> syncData_ = new RepeatedField<SolarSchoolBatchSyncData>();
 
-	public const int TraceIdFieldNumber = 5;
+	public const int TraceIdFieldNumber = 14;
 
 	private int traceId_;
 
-	public const int GameDayNowFieldNumber = 4;
+	public const int GameDayNowFieldNumber = 11;
 
 	private int gameDayNow_;
 
@@ -196,22 +196,22 @@ public sealed class SolarSchoolBatchSyncRequest : IMessage<SolarSchoolBatchSyncR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		syncData_.WriteTo(ref output, _repeated_syncData_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActivityId);
 		}
 		if (GameDayNow != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(GameDayNow);
 		}
 		if (TraceId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(TraceId);
 		}
-		syncData_.WriteTo(ref output, _repeated_syncData_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,17 +285,17 @@ public sealed class SolarSchoolBatchSyncRequest : IMessage<SolarSchoolBatchSyncR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 18u:
+				syncData_.AddEntriesFrom(ref input, _repeated_syncData_codec);
+				break;
+			case 56u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 32u:
+			case 88u:
 				GameDayNow = input.ReadInt32();
 				break;
-			case 40u:
+			case 112u:
 				TraceId = input.ReadInt32();
-				break;
-			case 90u:
-				syncData_.AddEntriesFrom(ref input, _repeated_syncData_codec);
 				break;
 			}
 		}

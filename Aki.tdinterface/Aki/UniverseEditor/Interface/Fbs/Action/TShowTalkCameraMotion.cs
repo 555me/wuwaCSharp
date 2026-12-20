@@ -4,5 +4,6 @@ public enum TShowTalkCameraMotion : byte
 {
 	NONE,
 	IShowTalkCameraMotionPreset,
-	IShowTalkCameraMotionTween
+	IShowTalkCameraMotionTween,
+	IShowTalkCameraMotionTweenFromCurrent
 }

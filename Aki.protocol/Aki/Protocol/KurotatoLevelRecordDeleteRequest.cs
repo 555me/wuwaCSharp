@@ -11,7 +11,7 @@ public sealed class KurotatoLevelRecordDeleteRequest : IMessage<KurotatoLevelRec
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 5;
+	public const int LevelIdFieldNumber = 8;
 
 	private int levelId_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoLevelRecordDeleteRequest : IMessage<KurotatoLevelRec
 	{
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(LevelId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class KurotatoLevelRecordDeleteRequest : IMessage<KurotatoLevelRec
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

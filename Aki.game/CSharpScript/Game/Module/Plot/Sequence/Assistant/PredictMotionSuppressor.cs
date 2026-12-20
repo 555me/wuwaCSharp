@@ -12,8 +12,6 @@ public class PredictMotionSuppressor
 		NoCompensate
 	}
 
-	private const byte ENABLE_BIT = 1;
-
 	private const int DISABLE_MIN_FRAME = 3;
 
 	private const int DISABLE_MAX_FRAME = 15;
@@ -28,7 +26,7 @@ public class PredictMotionSuppressor
 
 	private AActor? Actor;
 
-	private bool EnableBitCleared;
+	private bool DisableAdded;
 
 	private bool NeverCompensateAdded;
 
@@ -72,20 +70,19 @@ public class PredictMotionSuppressor
 			EntityMoveComp = characterMoveComponent;
 			Actor = (AActor?)(object)character;
 			byte kuroPredictMotionMask = val.KuroPredictMotionMask;
-			if ((kuroPredictMotionMask & 1) != 0)
+			if (!DisableAdded)
 			{
-				val.KuroPredictMotionMask = (byte)(kuroPredictMotionMask & -2);
-				EnableBitCleared = true;
+				characterMoveComponent.AddPredictMotionDisable();
+				DisableAdded = true;
 			}
 			EnterStage(EStage.Disable);
 			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray5<(string, object)> buffer = default;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
 			buffer[0] = ("Actor", Actor);
 			buffer[1] = ("OriginMask", kuroPredictMotionMask);
 			buffer[2] = ("Mask", val.KuroPredictMotionMask);
-			buffer[3] = ("EnableBitCleared", EnableBitCleared);
-			buffer[4] = ("EngineFrame", StageFrame);
-			instance.Info((ELogModule)112, (ELogAuthor)75, "[PredictMotion] 混出关闭预判移动", (ReadOnlySpan<(string, object)>)buffer);
+			buffer[3] = ("EngineFrame", StageFrame);
+			instance.Info((ELogModule)115, (ELogAuthor)75, "[PredictMotion] 混出关闭预判移动", (ReadOnlySpan<(string, object)>)buffer);
 			ScheduleTick();
 		}
 	}
@@ -100,7 +97,7 @@ public class PredictMotionSuppressor
 		Stage = EStage.None;
 		if (MoveComp != null)
 		{
-			RestoreEnableBit();
+			RemoveDisable();
 			if (NeverCompensateAdded)
 			{
 				EntityMoveComp?.RemovePredictMotionNeverCompensate();
@@ -113,7 +110,7 @@ public class PredictMotionSuppressor
 				buffer[0] = ("Actor", Actor);
 				buffer[1] = ("Mask", MoveComp.KuroPredictMotionMask);
 				buffer[2] = ("EngineFrame", UKismetSystemLibrary.GetFrameCount());
-				instance.Info((ELogModule)112, (ELogAuthor)75, "[PredictMotion] 恢复预判补差", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)115, (ELogAuthor)75, "[PredictMotion] 恢复预判补差", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			MoveComp = null;
 			EntityMoveComp = null;
@@ -121,15 +118,12 @@ public class PredictMotionSuppressor
 		}
 	}
 
-	private void RestoreEnableBit()
+	private void RemoveDisable()
 	{
-		if (EnableBitCleared)
+		if (DisableAdded)
 		{
-			EnableBitCleared = false;
-			if (MoveComp != null && ((UnrealObject)MoveComp).IsValid())
-			{
-				MoveComp.KuroPredictMotionMask |= 1;
-			}
+			DisableAdded = false;
+			EntityMoveComp?.RemovePredictMotionDisable();
 		}
 	}
 
@@ -205,13 +199,13 @@ public class PredictMotionSuppressor
 			EntityMoveComp.AddPredictMotionNeverCompensate();
 			NeverCompensateAdded = true;
 		}
-		RestoreEnableBit();
+		RemoveDisable();
 		EnterStage(EStage.NoCompensate);
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 		buffer[0] = ("Actor", Actor);
 		buffer[1] = ("Mask", MoveComp.KuroPredictMotionMask);
 		buffer[2] = ("EngineFrame", StageFrame);
-		instance.Info((ELogModule)112, (ELogAuthor)75, "[PredictMotion] 混出开启预判移动、屏蔽补差", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)115, (ELogAuthor)75, "[PredictMotion] 混出开启预判移动、屏蔽补差", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

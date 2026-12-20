@@ -10,7 +10,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class RoleAttributeItem : UiPanelBase, IGridProxy<RoleAttributeSt>
+public class RoleAttributeItem : UiPanelBase, IGridProxy<RoleAttributeSt>, IGridProxy
 {
 	private enum EChildType
 	{
@@ -165,7 +165,7 @@ public class RoleAttributeItem : UiPanelBase, IGridProxy<RoleAttributeSt>
 		}
 	}
 
-	public IScrollViewDelegate<IGridProxy<RoleAttributeSt>, RoleAttributeSt>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

@@ -65,7 +65,7 @@ public class HideGroup : ActionParams
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("HideGroup 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new HideGroup_SetValue());
 	}

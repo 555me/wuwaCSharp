@@ -9,7 +9,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Roguelike;
 
-public class RoguelikeSkillGridPanel : UiPanelBase, IGridProxy<List<RogueTalentTree>>
+public class RoguelikeSkillGridPanel : UiPanelBase, IGridProxy<List<RogueTalentTree>>, IGridProxy
 {
 	private class ERoguelikeSkillGridPanelDefine
 	{
@@ -24,7 +24,7 @@ public class RoguelikeSkillGridPanel : UiPanelBase, IGridProxy<List<RogueTalentT
 
 	public List<RogueTalentTree> NodeDataList = new List<RogueTalentTree>();
 
-	public IScrollViewDelegate<IGridProxy<List<RogueTalentTree>>, List<RogueTalentTree>>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

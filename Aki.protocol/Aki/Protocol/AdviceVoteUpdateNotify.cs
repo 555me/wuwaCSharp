@@ -11,11 +11,11 @@ public sealed class AdviceVoteUpdateNotify : IMessage<AdviceVoteUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 13;
+	public const int IdFieldNumber = 9;
 
 	private long id_;
 
-	public const int UpVoteFieldNumber = 6;
+	public const int UpVoteFieldNumber = 10;
 
 	private int upVote_;
 
@@ -151,15 +151,15 @@ public sealed class AdviceVoteUpdateNotify : IMessage<AdviceVoteUpdateNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (UpVote != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(UpVote);
-		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(Id);
+		}
+		if (UpVote != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(UpVote);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AdviceVoteUpdateNotify : IMessage<AdviceVoteUpdateNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				UpVote = input.ReadInt32();
-				break;
-			case 104u:
+			case 72u:
 				Id = input.ReadInt64();
+				break;
+			case 80u:
+				UpVote = input.ReadInt32();
 				break;
 			}
 		}

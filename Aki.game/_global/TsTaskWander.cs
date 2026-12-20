@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using Aki.Protocol;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Effect;
@@ -44,6 +45,8 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 
 	private int MoveStateActural;
 
+	private AiRootMotionSuppressState RootMotionSuppressState;
+
 	private bool IsInitTsVariables;
 
 	private float TsRandomRadius;
@@ -70,7 +73,11 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 
 	private bool TsDebug;
 
-	private Vector CacheVector = Vector.Create();
+	private bool TsDisableAiSense = true;
+
+	private CharacterAiComponent? CharAiComp;
+
+	private Vector TmpMoveDirectProxy = Vector.Create();
 
 	public new const string __ObjectPath = "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/TsTaskWander.TsTaskWander_C";
 
@@ -109,6 +116,8 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 	private FSoftObjectPath? _HideMaterialDa;
 
 	private static int __PropertyOffset_Debug;
+
+	private static int __PropertyOffset_DisableAiSense;
 
 	[UProperty(/*Could not decode attribute arguments.*/)]
 	public unsafe float RandomRadius
@@ -322,6 +331,19 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 		}
 	}
 
+	[UProperty(/*Could not decode attribute arguments.*/)]
+	public unsafe bool DisableAiSense
+	{
+		get
+		{
+			return *(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_DisableAiSense);
+		}
+		set
+		{
+			*(bool*)(((UnrealObject)this).NativePtr + __PropertyOffset_DisableAiSense) = value;
+		}
+	}
+
 	private void InitTsVariables()
 	{
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
@@ -349,8 +371,8 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 			TsShowMaterialDa = ((object)ShowMaterialDa.AssetPathName/*cast due to constrained. prefix*/).ToString();
 			TsHideMaterialDa = ((object)HideMaterialDa.AssetPathName/*cast due to constrained. prefix*/).ToString();
 			TsDebug = Debug;
+			TsDisableAiSense = DisableAiSense;
 			SelectedTargetLocation = Vector.Create();
-			CacheVector = Vector.Create();
 		}
 	}
 
@@ -380,28 +402,30 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 	{
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0126: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0168: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0289: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0295: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0176: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0215: Unknown result type (might be due to invalid IL or missing references)
 		InitTsVariables();
 		AiController aiController = (ownerController as TsAiController)?.AiController;
 		UClassStackOnlyPtr val;
@@ -414,13 +438,23 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 			FoundPath = false;
 			return;
 		}
+		CharAiComp = aiController.CharAiDesignComp;
+		if (CharAiComp == null)
+		{
+			Log instance2 = Log.Instance;
+			val = ((UnrealUObject)ownerController).GetClass();
+			(string, object) reference2 = ("Type", val.GetName());
+			instance2.Error((ELogModule)27, (ELogAuthor)6, "[TsTaskWander]CharAiComp 未初始化", new ReadOnlySpan<(string, object)>(in reference2));
+			FoundPath = false;
+			return;
+		}
 		Nullable aiWander = aiController.AiWanderInfos?.AiWander;
 		if (!aiWander.HasValue)
 		{
-			Log instance2 = Log.Instance;
+			Log instance3 = Log.Instance;
 			AiBase value = aiController.AiBase.Value;
-			(string, object) reference2 = ("AiBaseId", value.Id);
-			instance2.Error((ELogModule)27, (ELogAuthor)6, "[TsTaskWander]没有配置AiWander", new ReadOnlySpan<(string, object)>(in reference2));
+			(string, object) reference3 = ("AiBaseId", value.Id);
+			instance3.Error((ELogModule)27, (ELogAuthor)6, "[TsTaskWander]没有配置AiWander", new ReadOnlySpan<(string, object)>(in reference3));
 			MoveStateActural = 2;
 		}
 		else
@@ -455,75 +489,47 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 			TsMinWanderDistance = value3.MinWanderDistance;
 		}
 		CharacterActorComponent charActorComp = aiController.CharActorComp;
-		Vector val2 = Vector.Create();
+		FVectorDouble initLocation;
 		if (TsUsePatrolPointPriority && aiController.AiPatrol.HasPatrolConfig())
 		{
 			Vector lastPatrolPoint = aiController.AiPatrol.GetLastPatrolPoint();
 			if (lastPatrolPoint != null)
 			{
-				val2.DeepCopy(lastPatrolPoint);
+				initLocation = lastPatrolPoint.ToUeVector(false);
 			}
 			else
 			{
-				val2.DeepCopy((IVector)(object)aiController.CharActorComp.GetInitLocation());
+				Vector initLocation2 = aiController.CharActorComp.GetInitLocation();
+				initLocation = new FVectorDouble((double)initLocation2.X, (double)initLocation2.Y, (double)initLocation2.Z);
 			}
 		}
 		else
 		{
-			val2.DeepCopy((IVector)(object)aiController.CharActorComp.GetInitLocation());
+			Vector initLocation3 = aiController.CharActorComp.GetInitLocation();
+			initLocation = new FVectorDouble((double)initLocation3.X, (double)initLocation3.Y, (double)initLocation3.Z);
 		}
-		FindNavPoint(ownerController, val2, charActorComp);
+		bool force3DMoveAndFacing = CharAiComp.Force3DMoveAndFacing;
+		if (force3DMoveAndFacing)
+		{
+			Find3DNavPoint(in initLocation, charActorComp);
+		}
+		else
+		{
+			FindGroundNavPoint(ownerController, in initLocation, charActorComp);
+		}
 		CheckPreLocationDistance(charActorComp, 0f);
 		switch (MoveStateActural)
 		{
 		case 1:
 		case 2:
 		{
-			if (NavigationPath == null)
+			ECharMoveState eCharMoveState = ((MoveStateActural == 1) ? ECharMoveState.Walk : ECharMoveState.Run);
+			if (!(force3DMoveAndFacing ? Execute3DMove(charActorComp, eCharMoveState) : ExecuteGroundMove(ownerController, charActorComp, eCharMoveState)))
 			{
-				NavigationPath = new List<Vector>();
-			}
-			BaseUnifiedStateComponent component = ((EntityComponent)charActorComp).Entity.GetComponent<BaseUnifiedStateComponent>();
-			if (component != null && component.PositionState == ECharPositionState.Ground)
-			{
-				CacheVector.DeepCopy(charActorComp.FloorLocation);
-			}
-			else
-			{
-				CacheVector.DeepCopy(charActorComp.ActorLocationProxy);
-			}
-			FoundPath = AiControllerLibrary.NavigationFindPath((UObject)(object)ownerController, CacheVector.ToUeVector(false), SelectedTargetLocation.ToUeVector(false), NavigationPath);
-			if (!FoundPath)
-			{
-				if (TsMoveStateForWanderOrReset)
-				{
-					Finish(bSuccess: false);
-					return;
-				}
-				if (BlinkMoveBegin(charActorComp, bForce: true))
-				{
-					Log instance3 = Log.Instance;
-					val = ((UnrealUObject)ownerController).GetClass();
-					(string, object) reference3 = ("Type", val.GetName());
-					instance3.Warn((ELogModule)27, (ELogAuthor)58, "[TsTaskWander]AiWander怪物复位寻路失败", new ReadOnlySpan<(string, object)>(in reference3));
-					return;
-				}
+				return;
 			}
 			CurrentNavigationIndex = 1;
 			NavigationEndTime = Time.Instance.WorldTime + (double)TsMaxNavigationMillisecond;
-			BaseUnifiedStateComponent baseUnifiedStateComponent = ((EntityComponent)charActorComp).Entity.CheckGetComponent<BaseUnifiedStateComponent>();
-			if (((EntityComponent)baseUnifiedStateComponent).Valid)
-			{
-				switch (MoveStateActural)
-				{
-				case 1:
-					baseUnifiedStateComponent.SetMoveState(ECharMoveState.Walk);
-					break;
-				case 2:
-					baseUnifiedStateComponent.SetMoveState(ECharMoveState.Run);
-					break;
-				}
-			}
 			break;
 		}
 		case 3:
@@ -533,55 +539,155 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 			UseSkill(charActorComp, aiWander);
 			break;
 		}
-		SetAiSceneEnable(aiController, enable: false);
+		if (TsDisableAiSense)
+		{
+			SetAiSceneEnable(aiController, enable: false);
+		}
+		CharacterActorComponent actorComp = charActorComp;
+		int moveStateActural2 = MoveStateActural;
+		bool flag = (uint)(moveStateActural2 - 1) <= 1u;
+		AiControllerLibrary.SetRootMotionSuppressed(actorComp, flag && CharAiComp.Force3DMoveAndFacing, ref RootMotionSuppressState);
 	}
 
-	private void FindNavPoint(AAIController? ownerController, Vector initLocation, CharacterActorComponent character)
+	private bool Execute3DMove(CharacterActorComponent character, ECharMoveState speedState)
 	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		if (!FoundPath && !HandlePathNotFound(character))
+		{
+			return false;
+		}
+		AiControllerLibrary.Apply3DMoveState(character, speedState);
+		return true;
+	}
+
+	private bool ExecuteGroundMove(AAIController? ownerController, CharacterActorComponent character, ECharMoveState moveState)
+	{
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		int num = 5;
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		if (NavigationPath == null)
+		{
+			NavigationPath = new List<Vector>();
+		}
+		BaseUnifiedStateComponent component = ((EntityComponent)character).Entity.GetComponent<BaseUnifiedStateComponent>();
+		FVectorDouble val = ((component != null && component.PositionState == ECharPositionState.Ground) ? character.FloorLocation.ToUeVector(false) : character.ActorLocation);
+		FoundPath = AiControllerLibrary.NavigationFindPath((UObject)(object)ownerController, val, SelectedTargetLocation.ToUeVector(false), NavigationPath);
+		if (!FoundPath && !HandlePathNotFound(character))
+		{
+			return false;
+		}
+		BaseUnifiedStateComponent baseUnifiedStateComponent = ((EntityComponent)character).Entity.CheckGetComponent<BaseUnifiedStateComponent>();
+		if (((EntityComponent)baseUnifiedStateComponent).Valid)
+		{
+			baseUnifiedStateComponent.SetMoveState(moveState);
+		}
+		return true;
+	}
+
+	private bool HandlePathNotFound(CharacterActorComponent character)
+	{
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		if (TsMoveStateForWanderOrReset)
+		{
+			Finish(bSuccess: false);
+			return false;
+		}
+		if (BlinkMoveBegin(character, bForce: true))
+		{
+			Log instance = Log.Instance;
+			UClassStackOnlyPtr val = ((UnrealUObject)((UBTTask_BlueprintBase)this).AIOwner).GetClass();
+			(string, object) reference = ("Type", val.GetName());
+			instance.Warn((ELogModule)27, (ELogAuthor)58, "[TsTaskWander]AiWander怪物复位寻路失败", new ReadOnlySpan<(string, object)>(in reference));
+			return false;
+		}
+		return true;
+	}
+
+	private void Find3DNavPoint(in FVectorDouble initLocation, CharacterActorComponent character)
+	{
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
+		float num = Math.Max(0f, TsMinWanderDistance);
+		float num2 = Math.Max(num, TsRandomRadius);
+		float num3 = num * num * num;
+		float num4 = num2 * num2 * num2;
+		float num5 = TsMinWanderDistance * TsMinWanderDistance;
+		FVectorDouble actorLocation = character.ActorLocation;
+		for (int num6 = 5; num6 > 0; num6--)
+		{
+			double num7 = Math.Cbrt(MathUtils.Instance.GetRandomFloatNumber(num3, num4));
+			float randomFloatNumber = MathUtils.Instance.GetRandomFloatNumber(-1f, 1f);
+			double num8 = Math.Sqrt(Math.Max(0f, 1f - randomFloatNumber * randomFloatNumber));
+			float randomFloatNumber2 = MathUtils.Instance.GetRandomFloatNumber(0f, (float)Math.PI * 2f);
+			FVectorDouble target = new FVectorDouble(initLocation.X + num7 * num8 * Math.Cos(randomFloatNumber2), initLocation.Y + num7 * num8 * Math.Sin(randomFloatNumber2), initLocation.Z + num7 * (double)randomFloatNumber);
+			if ((!CharAiComp.InWater || AiWaterHelper.TryClampPoint(character, ref target, 0f)) && FVectorDouble.DistSquared(ref target, ref actorLocation) > (double)num5 && AiLibrary.IsFlightPathClear(character, in target))
+			{
+				SelectedTargetLocation.FromUeVector(ref target);
+				FoundPath = true;
+				return;
+			}
+		}
+		SelectedTargetLocation.FromUeVector(ref initLocation);
+		FoundPath = !TsMoveStateForWanderOrReset;
+	}
+
+	private void FindGroundNavPoint(AAIController? ownerController, in FVectorDouble initLocation, CharacterActorComponent character)
+	{
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = character.MoveComp?.IsStandardGravity ?? true;
-		while (num > 0)
+		float num = TsMinWanderDistance * TsMinWanderDistance;
+		bool flag2 = false;
+		FVectorDouble actorLocation = character.ActorLocation;
+		for (int num2 = 5; num2 > 0; num2--)
 		{
 			FVectorDouble val = default;
-			bool flag2 = false;
+			bool flag3;
 			if (flag)
 			{
-				FVectorDouble val2 = initLocation.ToUeVector(false);
-				flag2 = UNavigationSystemV1.D_K2_GetRandomLocationInNavigableRadius((UObject)(object)ownerController, ref val2, ref val, TsRandomRadius, (ANavigationData)null, default(TSubclassOf<UNavigationQueryFilter>));
+				flag3 = UNavigationSystemV1.D_K2_GetRandomLocationInNavigableRadius((UObject)(object)ownerController, ref initLocation, ref val, TsRandomRadius, (ANavigationData)null, default(TSubclassOf<UNavigationQueryFilter>));
 				SelectedTargetLocation.FromUeVector(ref val);
 			}
 			else
 			{
-				flag2 = true;
+				flag3 = true;
 				float randomFloatNumber = MathUtils.Instance.GetRandomFloatNumber(0f, (float)Math.PI * 2f);
 				SelectedTargetLocation.Set(Math.Cos(randomFloatNumber), Math.Sin(randomFloatNumber), 0.0);
 				character.ActorQuatProxy.RotateVector(SelectedTargetLocation, SelectedTargetLocation);
-				double num2 = Math.Sqrt(MathUtils.Instance.GetRandomFloatNumber(TsMinWanderDistance * TsMinWanderDistance, TsRandomRadius * TsRandomRadius));
-				SelectedTargetLocation.MultiplyEqual(num2);
+				double num3 = Math.Sqrt(MathUtils.Instance.GetRandomFloatNumber(num, TsRandomRadius * TsRandomRadius));
+				SelectedTargetLocation.MultiplyEqual(num3);
 				SelectedTargetLocation.AdditionEqual(character.FloorLocation);
+				val = SelectedTargetLocation.ToUeVector(false);
 			}
-			if (flag2 && Vector.DistSquared(SelectedTargetLocation, character.ActorLocationProxy) > (double)(TsMinWanderDistance * TsMinWanderDistance))
+			if (flag3 && Vector.DistSquared(SelectedTargetLocation, character.ActorLocationProxy) > (double)(TsMinWanderDistance * TsMinWanderDistance))
 			{
+				flag2 = true;
 				break;
 			}
-			num--;
 		}
-		bool flag3 = false;
-		if (Vector.DistSquared(SelectedTargetLocation, character.ActorLocationProxy) <= (double)(TsRandomRadius * TsRandomRadius))
+		FVectorDouble val2 = SelectedTargetLocation.ToUeVector(false);
+		if (FVectorDouble.DistSquared(ref val2, ref actorLocation) <= (double)(TsRandomRadius * TsRandomRadius))
 		{
-			flag3 = true;
+			flag2 = true;
 		}
-		if (!flag3)
+		if (flag2)
 		{
-			FoundPath = false;
-			NavigationPath = null;
-			SelectedTargetLocation.DeepCopy(initLocation);
+			FoundPath = true;
+			return;
 		}
+		NavigationPath = null;
+		SelectedTargetLocation.FromUeVector(ref initLocation);
+		FoundPath = false;
 	}
 
 	private void SetAiSceneEnable(AiController aiController, bool enable)
@@ -617,17 +723,28 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 
 	protected virtual void ReceiveTickAI_Implementation(AAIController? ownerController, APawn? controlledPawn, float deltaSeconds)
 	{
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0160: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ce: Unknown result type (might be due to invalid IL or missing references)
 		AiController aiController = (ownerController as TsAiController)?.AiController;
-		if (aiController == null)
+		if (aiController == null || aiController.CharAiDesignComp == null)
 		{
 			((UBTTask_BlueprintBase)this).FinishExecute(false);
 			return;
@@ -638,6 +755,9 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 			return;
 		}
 		CharacterActorComponent charActorComp = aiController.CharActorComp;
+		CharacterAiComponent charAiDesignComp = aiController.CharAiDesignComp;
+		bool force3DMoveAndFacing = charAiDesignComp.Force3DMoveAndFacing;
+		AiControllerLibrary.SetRootMotionSuppressed(charActorComp, force3DMoveAndFacing && !InBlink, ref RootMotionSuppressState);
 		if (TsDebug)
 		{
 			DrawDebugPath(charActorComp);
@@ -659,24 +779,51 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 				return;
 			}
 		}
-		Vector val2 = Vector.Create((IVector)(object)NavigationPath[CurrentNavigationIndex]);
-		val2.Subtraction(charActorComp.ActorLocationProxy, val2);
-		val2.Z = 0.0;
-		double num = val2.Size();
 		AiWander value = aiController.AiWanderInfos.AiWander.Value;
-		if (num <= (double)value.CompleteDistance)
+		if (force3DMoveAndFacing)
 		{
-			CurrentNavigationIndex++;
-			if (CurrentNavigationIndex == NavigationPath.Count)
+			FVectorDouble val2 = SelectedTargetLocation.ToUeVector(false);
+			FVectorDouble actorLocation = charActorComp.ActorLocation;
+			FVectorDouble moveDirect = (ref val2) - (ref actorLocation);
+			if (moveDirect.Size() <= (double)value.CompleteDistance)
 			{
 				Finish(bSuccess: true);
 				return;
 			}
+			if (moveDirect.SizeSquared() > 9.99999993922529E-09)
+			{
+				moveDirect.Normalize(9.99999993922529E-09);
+			}
+			AiControllerLibrary.Apply3DMoveInput(charAiDesignComp, charActorComp, (MoveStateActural == 1) ? ECharMoveState.Walk : ECharMoveState.Run, in moveDirect, in moveDirect, value.TurnSpeed);
 		}
-		val2.DivisionEqual(num);
-		charActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(val2), clearGravityDirect: true);
-		value = aiController.AiWanderInfos.AiWander.Value;
-		AiControllerLibrary.TurnToDirect(charActorComp, val2, value.TurnSpeed);
+		else
+		{
+			List<Vector> navigationPath = NavigationPath;
+			Vector val3 = ((navigationPath != null && (uint)CurrentNavigationIndex < (uint)navigationPath.Count) ? navigationPath[CurrentNavigationIndex] : null);
+			FVectorDouble val2 = (val3 ?? SelectedTargetLocation).ToUeVector(false);
+			FVectorDouble actorLocation = charActorComp.ActorLocation;
+			FVectorDouble val4 = (ref val2) - (ref actorLocation);
+			val4.Z = 0.0;
+			if (val4.Size() <= (double)value.CompleteDistance)
+			{
+				if (val3 != null)
+				{
+					CurrentNavigationIndex++;
+				}
+				if (val3 == null || CurrentNavigationIndex == navigationPath?.Count)
+				{
+					Finish(bSuccess: true);
+					return;
+				}
+			}
+			if (val4.SizeSquared() > 9.99999993922529E-09)
+			{
+				val4.Normalize(9.99999993922529E-09);
+			}
+			charActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(val4), clearGravityDirect: true);
+			TmpMoveDirectProxy.FromUeVector(ref val4);
+			AiControllerLibrary.TurnToDirect(charActorComp, TmpMoveDirectProxy, value.TurnSpeed);
+		}
 		if (!TsMoveStateForWanderOrReset && !CheckPreLocationDistance(charActorComp, deltaSeconds))
 		{
 			Log instance2 = Log.Instance;
@@ -692,7 +839,11 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 		if (((UBTTask_BlueprintBase)this).AIOwner is TsAiController tsAiController)
 		{
 			AiControllerLibrary.ClearInput(tsAiController);
-			SetAiSceneEnable(tsAiController.AiController, enable: true);
+			AiControllerLibrary.RestoreRootMotion(tsAiController.AiController?.CharActorComp, ref RootMotionSuppressState);
+			if (TsDisableAiSense)
+			{
+				SetAiSceneEnable(tsAiController.AiController, enable: true);
+			}
 			TsBaseCharacter actor = tsAiController.AiController.CharActorComp.Actor;
 			if (InBlink)
 			{
@@ -927,31 +1078,39 @@ public class TsTaskWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IUnrealO
 
 	private void DrawDebugPath(CharacterActorComponent actor)
 	{
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-		int count = NavigationPath.Count;
-		if (count == 0)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		List<Vector> navigationPath = NavigationPath;
+		if (navigationPath != null && navigationPath.Count == 0)
 		{
 			return;
 		}
+		FVectorDouble val = SelectedTargetLocation.ToUeVector(false);
+		UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)actor.Actor, val, 40f, 10, (Nullable)ColorUtils.LinearGreen, 0f, 2f);
+		UKismetSystemLibrary.D_DrawDebugLine((UObject)(object)actor.Actor, actor.ActorLocation, val, ColorUtils.LinearGreen, 0f, 2f);
+		if (navigationPath == null)
+		{
+			return;
+		}
+		int count = navigationPath.Count;
 		int num = 0;
-		UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)actor.Actor, SelectedTargetLocation.ToUeVector(false), 40f, 10, (Nullable)ColorUtils.LinearGreen, 0f, 2f);
-		UKismetSystemLibrary.D_DrawDebugLine((UObject)(object)actor.Actor, actor.ActorLocation, SelectedTargetLocation.ToUeVector(false), ColorUtils.LinearGreen, 0f, 2f);
-		foreach (Vector item in NavigationPath)
+		foreach (Vector item in navigationPath)
 		{
 			UKismetSystemLibrary.D_DrawDebugSphere((UObject)(object)actor.Actor, item.ToUeVector(false), 30f, 10, (Nullable)ColorUtils.LinearRed, 0f, 2f);
 			num++;
 			if (num < count)
 			{
-				UKismetSystemLibrary.D_DrawDebugLine((UObject)(object)actor.Actor, item.ToUeVector(false), NavigationPath[num].ToUeVector(false), ColorUtils.LinearRed, 0f, 2f);
+				UKismetSystemLibrary.D_DrawDebugLine((UObject)(object)actor.Actor, item.ToUeVector(false), navigationPath[num].ToUeVector(false), ColorUtils.LinearRed, 0f, 2f);
 			}
 		}
 	}

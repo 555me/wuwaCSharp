@@ -7,6 +7,10 @@ public class UiEffectAnsContext : UiAnsContextBase
 {
 	public int? Handle;
 
+	private bool WasInterrupted;
+
+	private bool BeforeDelayedEndStart;
+
 	public string EffectPath { get; }
 
 	public USkeletalMeshComponent MeshComponent { get; }
@@ -59,6 +63,38 @@ public class UiEffectAnsContext : UiAnsContextBase
 
 	public bool FasterStop { get; }
 
+	public bool ForceImmediateStop
+	{
+		get
+		{
+			if (WasInterrupted)
+			{
+				if (!ForceImmediateStopOnInterrupt)
+				{
+					return BeforeDelayedEndStart;
+				}
+				return true;
+			}
+			return false;
+		}
+	}
+
+	public bool AllowDelayedEnd
+	{
+		get
+		{
+			if (WasInterrupted && !BeforeDelayedEndStart)
+			{
+				return AllowDelayedEndOnInterrupt;
+			}
+			return false;
+		}
+	}
+
+	private bool ForceImmediateStopOnInterrupt { get; }
+
+	private bool AllowDelayedEndOnInterrupt { get; }
+
 	public EffectContext EffectContext { get; }
 
 	public FName MultiInstanceKey
@@ -83,8 +119,8 @@ public class UiEffectAnsContext : UiAnsContextBase
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
 		EffectPath = effectPath;
 		MeshComponent = meshComponent;
 		Socket = socket;
@@ -95,9 +131,17 @@ public class UiEffectAnsContext : UiAnsContextBase
 		Scale = scale;
 		PlayOnEnd = playOnEnd;
 		FasterStop = fasterStop;
+		ForceImmediateStopOnInterrupt = effectContext.EndInnerAnimNotifyStatesOnStop && !effectContext.EndInnerAnimNotifyStatesOnStopInUi;
+		AllowDelayedEndOnInterrupt = effectContext.EndInnerAnimNotifyStatesOnStop && effectContext.EndInnerAnimNotifyStatesOnStopInUi && !fasterStop;
 		EffectContext = effectContext;
 		MultiInstanceKey = effectInstanceName;
 		OnEffectSpawn = onEffectSpawn;
+	}
+
+	public void SetEndReason(bool interrupted, bool beforeDelayedEndStart = false)
+	{
+		WasInterrupted = interrupted;
+		BeforeDelayedEndStart = beforeDelayedEndStart;
 	}
 
 	public override bool IsValid()
@@ -125,10 +169,10 @@ public class UiEffectAnsContext : UiAnsContextBase
 		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
 		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
 		if (inAnsContext is UiEffectAnsContext uiEffectAnsContext)
 		{
 			if (!IsValid() || !uiEffectAnsContext.IsValid())
@@ -137,7 +181,7 @@ public class UiEffectAnsContext : UiAnsContextBase
 			}
 			FName val = ((MultiInstanceKey == default(FName)) ? FNameUtil.NONE : MultiInstanceKey);
 			FName val2 = ((uiEffectAnsContext.MultiInstanceKey == default(FName)) ? FNameUtil.NONE : uiEffectAnsContext.MultiInstanceKey);
-			if (EffectPath == uiEffectAnsContext.EffectPath && Socket == uiEffectAnsContext.Socket && MeshComponent == uiEffectAnsContext.MeshComponent)
+			if (ForceImmediateStopOnInterrupt == uiEffectAnsContext.ForceImmediateStopOnInterrupt && AllowDelayedEndOnInterrupt == uiEffectAnsContext.AllowDelayedEndOnInterrupt && EffectPath == uiEffectAnsContext.EffectPath && Socket == uiEffectAnsContext.Socket && MeshComponent == uiEffectAnsContext.MeshComponent)
 			{
 				return val == val2;
 			}

@@ -11,11 +11,11 @@ public sealed class DangoBrawlShopBuyResponse : IMessage<DangoBrawlShopBuyRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int UseServerBagUpdateFieldNumber = 6;
+	public const int UseServerBagUpdateFieldNumber = 12;
 
 	private bool useServerBagUpdate_;
 
@@ -153,12 +153,12 @@ public sealed class DangoBrawlShopBuyResponse : IMessage<DangoBrawlShopBuyRespon
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (UseServerBagUpdate)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(UseServerBagUpdate);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class DangoBrawlShopBuyResponse : IMessage<DangoBrawlShopBuyRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 48u:
+			case 96u:
 				UseServerBagUpdate = input.ReadBool();
 				break;
 			}

@@ -11,11 +11,11 @@ public sealed class GameplayTagPush : IMessage<GameplayTagPush>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TagIdFieldNumber = 11;
+	public const int TagIdFieldNumber = 1;
 
 	private int tagId_;
 
-	public const int TagCountFieldNumber = 3;
+	public const int TagCountFieldNumber = 11;
 
 	private int tagCount_;
 
@@ -151,15 +151,15 @@ public sealed class GameplayTagPush : IMessage<GameplayTagPush>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TagCount != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(TagCount);
-		}
 		if (TagId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(TagId);
+		}
+		if (TagCount != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(TagCount);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class GameplayTagPush : IMessage<GameplayTagPush>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				TagCount = input.ReadInt32();
+			case 8u:
+				TagId = input.ReadInt32();
 				break;
 			case 88u:
-				TagId = input.ReadInt32();
+				TagCount = input.ReadInt32();
 				break;
 			}
 		}

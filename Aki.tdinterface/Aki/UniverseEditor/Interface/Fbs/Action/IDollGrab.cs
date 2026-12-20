@@ -34,11 +34,6 @@ public struct IDollGrab : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDollGrab GetRootAsIDollGrab(ByteBuffer _bb)
 	{
 		return GetRootAsIDollGrab(_bb, default);
@@ -60,60 +55,5 @@ public struct IDollGrab : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDollGrab> CreateIDollGrab(FlatBufferBuilder builder, ESimpleGameplayType Type = ESimpleGameplayType.Cipher, int TargetDollGrabMachineId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTargetDollGrabMachineId(builder, TargetDollGrabMachineId);
-		AddType(builder, Type);
-		return EndIDollGrab(builder);
-	}
-
-	public static void StartIDollGrab(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESimpleGameplayType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetDollGrabMachineId(FlatBufferBuilder builder, int targetDollGrabMachineId)
-	{
-		builder.AddInt(1, targetDollGrabMachineId, 0);
-	}
-
-	public static Offset<IDollGrab> EndIDollGrab(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDollGrab>(builder.EndTable());
-	}
-
-	public IDollGrabT UnPack()
-	{
-		IDollGrabT dollGrabT = new IDollGrabT();
-		UnPackTo(dollGrabT);
-		return dollGrabT;
-	}
-
-	public void UnPackTo(IDollGrabT _o)
-	{
-		_o.Type = Type;
-		_o.TargetDollGrabMachineId = TargetDollGrabMachineId;
-	}
-
-	public static Offset<IDollGrab> Pack(FlatBufferBuilder builder, IDollGrabT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDollGrab(builder, _o.Type, _o.TargetDollGrabMachineId);
 	}
 }

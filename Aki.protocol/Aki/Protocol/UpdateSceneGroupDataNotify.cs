@@ -13,9 +13,9 @@ public sealed class UpdateSceneGroupDataNotify : IMessage<UpdateSceneGroupDataNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerSceneGroupDataListFieldNumber = 12;
+	public const int PlayerSceneGroupDataListFieldNumber = 2;
 
-	private static readonly FieldCodec<PlayerSceneGroupDataList> _repeated_playerSceneGroupDataList_codec = FieldCodec.ForMessage<PlayerSceneGroupDataList>(98u, Aki.Protocol.PlayerSceneGroupDataList.Parser);
+	private static readonly FieldCodec<PlayerSceneGroupDataList> _repeated_playerSceneGroupDataList_codec = FieldCodec.ForMessage<PlayerSceneGroupDataList>(18u, Aki.Protocol.PlayerSceneGroupDataList.Parser);
 
 	private readonly RepeatedField<PlayerSceneGroupDataList> playerSceneGroupDataList_ = new RepeatedField<PlayerSceneGroupDataList>();
 
@@ -160,7 +160,7 @@ public sealed class UpdateSceneGroupDataNotify : IMessage<UpdateSceneGroupDataNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

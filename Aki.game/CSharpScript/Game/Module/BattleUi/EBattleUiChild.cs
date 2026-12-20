@@ -48,6 +48,8 @@ public enum EBattleUiChild
 	SpringManorHud,
 	BossPiling,
 	SceneItemDurabilityState,
+	MechaMusicPlayer,
+	MechaMobileSkillButton,
 	Ignore,
 	MaxCount
 }

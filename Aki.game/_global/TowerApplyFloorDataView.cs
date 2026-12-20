@@ -79,7 +79,7 @@ public class TowerApplyFloorDataView : UiViewBase
 		TowerFloorInfo currentNotConfirmedFloor = TowerModel.Instance.CurrentNotConfirmedFloor;
 		if (currentNotConfirmedFloor == null)
 		{
-			Log.Instance.Error((ELogModule)171, (ELogAuthor)5, "打开爬塔成绩确认框时失败，未能获取到新挑战数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)174, (ELogAuthor)5, "打开爬塔成绩确认框时失败，未能获取到新挑战数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		TowerFloorInfo floorData = TowerModel.Instance.GetFloorData(currentNotConfirmedFloor.TowerId);

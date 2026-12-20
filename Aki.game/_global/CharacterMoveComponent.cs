@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Aki.Config;
+using Aki.Game.NewWorld.Character.Common.Component.Move;
 using Aki.Protocol;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using CSharpScript.Game.Common.Event;
@@ -15,6 +16,8 @@ using UnrealEngine;
 public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 {
 	private const int MIN_MOVE_SPEED = 20;
+
+	private const float WHIRLPOOL_ARC_FACTOR = 4f;
 
 	private const float GLIDING_CONTROL_OFFSET = 0.3f;
 
@@ -32,7 +35,12 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 	[StaticVariableRuleIgnore]
 	private static readonly int[] predictMotionNeverCompensateTag;
 
+	[StaticVariableRuleIgnore]
+	private static readonly int[] predictMotionDisableTag;
+
 	private const byte PREDICT_MOTION_NEVER_COMPENSATE_MASK = 4;
+
+	private const byte PREDICT_MOTION_ENABLE_MASK = 1;
 
 	private const int JUMP_FRAME_COUNT = 3;
 
@@ -86,6 +94,12 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 
 	private int PredictMotionNeverCompensateExtraCount;
 
+	private readonly List<ITagTask> PredictMotionDisableTasks = new List<ITagTask>();
+
+	private int PredictMotionDisableCount;
+
+	private int PredictMotionDisableExtraCount;
+
 	public double LastJumpTime;
 
 	protected double TryGlideTime;
@@ -102,6 +116,9 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 
 	[StaticVariableRuleIgnore]
 	protected static readonly Vector TempVelocity;
+
+	[StaticVariableRuleIgnore]
+	private static readonly Vector WhirlpoolArcTmp;
 
 	protected Transform? SlideTrans;
 
@@ -122,6 +139,14 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 	private int PerfConditionCachedInstanceId = int.MinValue;
 
 	private EDungeonSubType? PerfConditionCachedSubType;
+
+	private float QuadrupedSpeedRatio = 1f;
+
+	private float LastRequestedMaxSpeed;
+
+	private bool HasRequestedMaxSpeed;
+
+	private bool QuadrupedSpeedRefreshPending;
 
 	[StaticVariableRuleIgnore]
 	public static bool EnableKuroAsyncRootMotion
@@ -190,12 +215,15 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.濒死"],
 			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.溺水"]
 		};
-		predictMotionNeverCompensateTag = new int[2]
+		predictMotionNeverCompensateTag = new int[3]
 		{
 			GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"],
+			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.技能中"],
 			GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.逻辑.强制更新移动"]
 		};
+		predictMotionDisableTag = new int[1] { GameplayTagDefine.EGameplayTagId["角色.Common.地区运动状态.花苞抓握"] };
 		TempVelocity = Vector.Create();
+		WhirlpoolArcTmp = Vector.Create();
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
 
@@ -246,13 +274,19 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 
 	public override void SetMaxSpeed(float newSpeed)
 	{
-		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0082: Invalid comparison between Unknown and I4
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009d: Invalid comparison between Unknown and I4
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Invalid comparison between Unknown and I4
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Invalid comparison between Unknown and I4
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Invalid comparison between Unknown and I4
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Invalid comparison between Unknown and I4
+		LastRequestedMaxSpeed = newSpeed;
+		HasRequestedMaxSpeed = true;
 		if (OverrideMaxSpeed > 0f)
 		{
 			newSpeed = OverrideMaxSpeed;
@@ -267,16 +301,15 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		if ((int)val == 5)
 		{
 			CharacterMovement.MaxFlySpeed = newSpeed * num.Value;
+			return;
 		}
-		else if ((int)val == 3)
+		if ((int)val == 3)
 		{
 			CharacterMovement.MaxWalkSpeed = ((OverrideMaxFallingSpeed > 0f) ? OverrideMaxFallingSpeed : newSpeed) * num.Value;
+			return;
 		}
-		else
-		{
-			CharacterMovement.MaxWalkSpeed = newSpeed * num.Value;
-		}
-		_ = ActorComp?.IsRoleAndCtrlByMe ?? false;
+		float num2 = (((int)val == 1 || (int)val == 2) ? QuadrupedSpeedRatio : 1f);
+		CharacterMovement.MaxWalkSpeed = newSpeed * num.Value * num2;
 	}
 
 	protected void OnLand()
@@ -292,7 +325,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		}
 	}
 
-	protected void OnPositionStateChanged(ECharPositionState oldPositionState, ECharPositionState newPositionState)
+	protected override void OnPositionStateChanged(ECharPositionState oldPositionState, ECharPositionState newPositionState)
 	{
 		if (oldPositionState == ECharPositionState.Air)
 		{
@@ -340,11 +373,11 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 
 	protected void OnStateInherit(Entity? other, bool notInheritMoveAndAnim)
 	{
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
 		if (other == null || !((ObjectBase)other).Valid)
 		{
 			return;
@@ -364,7 +397,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 				component3.SetAutoMovingConfig(autoMovingConfig);
 				autoMovingConfig.ResetAutoMovingState("切人");
 			}
-			component3.IsLocalInput = component2.IsLocalInput;
+			component3.InputDirectSpace = component2.InputDirectSpace;
 		}
 		((EntityComponent)this).Entity.GetComponent<BaseGravityComponent>()?.SetGravityByPriority(0, (IVector)(object)component.GravityDirect, clearGround: true, -1f, withoutRotate: true);
 		((UPawnMovementComponent)CharacterMovement).ConsumeInputVector();
@@ -393,7 +426,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			instance.Warn((ELogModule)83, (ELogAuthor)43, "因传送打断当前移动,设置移动结果失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)85, (ELogAuthor)43, "因传送打断当前移动,设置移动结果失败", (ReadOnlySpan<(string, object)>)buffer);
 			StopMoveWithCallback(ELevelEventState.Failure, "CharacterMoveComponent.OnTeleportStart");
 		}
 	}
@@ -438,17 +471,20 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0162: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0228: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022d: Unknown result type (might be due to invalid IL or missing references)
 		BaseTagComponent component = other.GetComponent<BaseTagComponent>();
 		CharacterUnifiedStateComponent component2 = other.GetComponent<CharacterUnifiedStateComponent>();
 		if (otherMoveComp.CharacterMovement.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)0) || (component != null && component.HasTag(GameplayTagDefine.EGameplayTagId["角色.BaseRole.技能通用标识.幻象变身中"])))
@@ -480,6 +516,18 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 					Mode = (EMovementMode)3,
 					CustomMode = 0,
 					Context = "[CharacterMoveComponent.OnStateInherit]"
+				});
+			}
+		}
+		else if (component2 != null && component2.PositionState == ECharPositionState.MechAllTerrain)
+		{
+			if (other.GetComponent<CharacterHoverComponent>() != null && other.GetComponent<CharacterJetFlightComponent>() != null)
+			{
+				ActorComp.Actor.KuroSetMovementMode(new SetMovementModeInfo
+				{
+					Mode = TEnumAsByte<EMovementMode>.op_Implicit(otherMoveComp.CharacterMovement.MovementMode),
+					CustomMode = otherMoveComp.CharacterMovement.CustomMovementMode,
+					Context = "[CharacterMoveComponent.OnStateInherit.MechAllTerrain]"
 				});
 			}
 		}
@@ -534,6 +582,80 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		CharacterMovement.bKuroWalkOnAir = tagExist;
 	}
 
+	protected void OnPredictMotionNeverCompensateTagsChanged(int tagId, bool tagExist)
+	{
+		if (tagExist)
+		{
+			PredictMotionNeverCompensateCount++;
+		}
+		else
+		{
+			PredictMotionNeverCompensateCount--;
+		}
+		ApplyPredictMotionNeverCompensate();
+	}
+
+	public void AddPredictMotionNeverCompensate()
+	{
+		PredictMotionNeverCompensateExtraCount++;
+		ApplyPredictMotionNeverCompensate();
+	}
+
+	public void RemovePredictMotionNeverCompensate()
+	{
+		if (PredictMotionNeverCompensateExtraCount > 0)
+		{
+			PredictMotionNeverCompensateExtraCount--;
+			ApplyPredictMotionNeverCompensate();
+		}
+	}
+
+	private void ApplyPredictMotionNeverCompensate()
+	{
+		if (CharacterMovement != null)
+		{
+			byte kuroPredictMotionMask = CharacterMovement.KuroPredictMotionMask;
+			CharacterMovement.KuroPredictMotionMask = ((PredictMotionNeverCompensateCount + PredictMotionNeverCompensateExtraCount > 0) ? ((byte)(kuroPredictMotionMask | 4)) : ((byte)(kuroPredictMotionMask & -5)));
+		}
+	}
+
+	protected void OnPredictMotionDisableTagsChanged(int tagId, bool tagExist)
+	{
+		if (tagExist)
+		{
+			PredictMotionDisableCount++;
+		}
+		else
+		{
+			PredictMotionDisableCount--;
+		}
+		ApplyPredictMotionDisable();
+	}
+
+	public void AddPredictMotionDisable()
+	{
+		PredictMotionDisableExtraCount++;
+		ApplyPredictMotionDisable();
+	}
+
+	public void RemovePredictMotionDisable()
+	{
+		if (PredictMotionDisableExtraCount > 0)
+		{
+			PredictMotionDisableExtraCount--;
+			ApplyPredictMotionDisable();
+		}
+	}
+
+	private void ApplyPredictMotionDisable()
+	{
+		if (CharacterMovement != null)
+		{
+			byte kuroPredictMotionMask = CharacterMovement.KuroPredictMotionMask;
+			CharacterMovement.KuroPredictMotionMask = ((PredictMotionDisableCount + PredictMotionDisableExtraCount > 0) ? ((byte)(kuroPredictMotionMask & -2)) : ((byte)(kuroPredictMotionMask | 1)));
+		}
+	}
+
 	protected void OnVisionMorphBegin(EntityHandle? visionEntity, EntityHandle? roleEntity)
 	{
 		if ((roleEntity != null && roleEntity.Valid && roleEntity.Id == ((ObjectBase)((EntityComponent)this).Entity).Id) || (visionEntity != null && visionEntity.Valid && visionEntity.Id == ((ObjectBase)((EntityComponent)this).Entity).Id))
@@ -574,7 +696,12 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 
 	protected override bool OnClear()
 	{
+		QuadrupedSpeedRatio = 1f;
+		LastRequestedMaxSpeed = 0f;
+		HasRequestedMaxSpeed = false;
+		QuadrupedSpeedRefreshPending = false;
 		base.OnClear();
+		AnimComp?.ResetExtraBlendSpaceFacingRotation();
 		if (JumpDelayTimer != null)
 		{
 			TimerSystem.Instance.Remove(JumpDelayTimer);
@@ -620,6 +747,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		CharacterMovement.bEnablePhysicsInteraction = false;
 		SetKuroPlanarPhysWalking(IsEnablePlanarPhysWalking());
 		SetKuroAsyncRootMotion(IsEnableAsyncRootMotion());
+		CharacterMovement.KuroPredictMotionMask = 1;
 		AnimComp = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
 		GlideComp = ((EntityComponent)this).Entity.GetComponent<CharacterGlideComponent>();
 		SwimComp = ((EntityComponent)this).Entity.GetComponent<CharacterSwimComponent>();
@@ -642,7 +770,6 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, (Delegate)new Action<ECharPositionState, ECharPositionState>(OnPositionStateChange));
 		EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.CharOnDirectionStateChanged, (Delegate)new Action<ECharDirectionState, ECharDirectionState>(OnDirectionStateChange));
 		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.CharOnLand, OnLand);
-		EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, (Delegate)new Action<ECharPositionState, ECharPositionState>(OnPositionStateChanged));
 		EventSystem.Instance.AddWithTarget((object)((EntityComponent)this).Entity, EEventName.RoleOnStateInherit, (Delegate)new Action<Entity, bool>(OnStateInherit));
 		EventSystem.Instance.Add<bool>(EEventName.TeleportStart, OnTeleportStart);
 		if (IsKuroPlanarPhysWalkingEnableInternal)
@@ -683,6 +810,20 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			}
 		}
 		ApplyPredictMotionNeverCompensate();
+		PredictMotionDisableCount = 0;
+		for (int k = 0; k < predictMotionDisableTag.Length; k++)
+		{
+			int num3 = predictMotionDisableTag[k];
+			if (TagComponent != null)
+			{
+				if (TagComponent.HasTag(num3))
+				{
+					PredictMotionDisableCount++;
+				}
+				PredictMotionDisableTasks.Add(TagComponent.ListenForTagAddOrRemove(num3, OnPredictMotionDisableTagsChanged));
+			}
+		}
+		ApplyPredictMotionDisable();
 		InitTraceInfo();
 		TagComponent.AddTagAddOrRemoveListener(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.闪避.前闪"], OnSprintTag);
 		TagComponent.AddTagAddOrRemoveListener(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.闪避.后闪"], OnSprintTag);
@@ -699,7 +840,6 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, (Delegate)new Action<ECharPositionState, ECharPositionState>(OnPositionStateChange));
 		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharOnDirectionStateChanged, (Delegate)new Action<ECharDirectionState, ECharDirectionState>(OnDirectionStateChange));
 		EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.CharOnLand, OnLand);
-		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, (Delegate)new Action<ECharPositionState, ECharPositionState>(OnPositionStateChanged));
 		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.RoleOnStateInherit, (Delegate)new Action<Entity, bool>(OnStateInherit));
 		if (IsKuroPlanarPhysWalkingEnableInternal)
 		{
@@ -726,6 +866,13 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			PredictMotionNeverCompensateTasks[j].EndTask();
 		}
 		PredictMotionNeverCompensateTasks.Clear();
+		for (int k = 0; k < PredictMotionDisableTasks.Count; k++)
+		{
+			PredictMotionDisableTasks[k].EndTask();
+		}
+		PredictMotionDisableTasks.Clear();
+		PredictMotionDisableCount = 0;
+		PredictMotionDisableExtraCount = 0;
 		PredictMotionNeverCompensateCount = 0;
 		PredictMotionNeverCompensateExtraCount = 0;
 		TagComponent.RemoveTagAddOrRemoveListener(GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.闪避.前闪"], OnSprintTag);
@@ -808,9 +955,9 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 
 	protected override void OnTick(float delta)
 	{
-		//IL_0310: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_041e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0449: Unknown result type (might be due to invalid IL or missing references)
 		if ((double)delta < 1E-08)
 		{
 			return;
@@ -825,6 +972,14 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		if (SpeedLockFrame > 0)
 		{
 			SpeedLockFrame--;
+		}
+		if (SpeedLockFrame == 0 && QuadrupedSpeedRefreshPending)
+		{
+			QuadrupedSpeedRefreshPending = false;
+			if (HasRequestedMaxSpeed)
+			{
+				SetMaxSpeed(LastRequestedMaxSpeed);
+			}
 		}
 		if (IsJump)
 		{
@@ -880,7 +1035,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 					buffer[0] = ("velocity", TempVelocity);
 					buffer[1] = ("speed", Speed);
 					buffer[2] = ("max", num);
-					instance.Error((ELogModule)83, (ELogAuthor)6, "Air Speed Limit has NaN", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)85, (ELogAuthor)6, "Air Speed Limit has NaN", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				GravityUtils.Instance.AddZnInGravityForActor(ActorComp, TempVelocity, addZ);
 				ActorComp.SetActorVelocity(TempVelocity);
@@ -948,6 +1103,28 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			}
 			TryGlideTime = (int)Math.Max(TryGlideTime - (double)delta, 0.0);
 		}
+	}
+
+	protected override bool CalcHasMoveInput()
+	{
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		if (base.CalcHasMoveInput())
+		{
+			return true;
+		}
+		UCharacterMovementComponent characterMovement = CharacterMovement;
+		Nullable val = ((characterMovement != null) ? new Nullable(characterMovement.MovementMode) : ((Nullable)null));
+		TEnumAsByte<EMovementMode> val2 = TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6);
+		if (!val.HasValue || val.GetValueOrDefault() != val2 || (characterMovement.CustomMovementMode != 18 && characterMovement.CustomMovementMode != 16))
+		{
+			return false;
+		}
+		CharacterInputComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterInputComponent>();
+		return (component?.IsJumpPressing ?? false) ^ (component?.IsDropPressing ?? false);
 	}
 
 	protected bool ContainsTag(int tag)
@@ -1020,7 +1197,11 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			return true;
 		case ECharPositionState.RailSlide:
 		case ECharPositionState.Floating:
+		case ECharPositionState.MechAllTerrain:
+		case ECharPositionState.BudClimbing:
 			return true;
+		case ECharPositionState.Water:
+			return eCharMoveState == ECharMoveState.Diving;
 		default:
 			return false;
 		}
@@ -1078,7 +1259,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		}
 	}
 
-	public void JumpPress()
+	public virtual void JumpPress()
 	{
 		if (CheckInHit() || !CanJumpPress())
 		{
@@ -1131,7 +1312,14 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 				return;
 			}
 		}
-		else if (eCharPositionState == ECharPositionState.RailSlide && JumpPressInRailSlide())
+		else if (eCharPositionState == ECharPositionState.RailSlide)
+		{
+			if (JumpPressInRailSlide())
+			{
+				return;
+			}
+		}
+		else if (eCharPositionState == ECharPositionState.BudClimbing && JumpPressInBudClimbing())
 		{
 			return;
 		}
@@ -1290,6 +1478,37 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		return false;
 	}
 
+	protected bool JumpPressInBudClimbing()
+	{
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		if (CheckInHit())
+		{
+			return false;
+		}
+		CharacterBudClimbingComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterBudClimbingComponent>();
+		if (!(EntityComponent)(object)component)
+		{
+			return false;
+		}
+		UCharacterMovementComponent? characterMovement = CharacterMovement;
+		Nullable val = ((characterMovement != null) ? new Nullable(characterMovement.MovementMode) : ((Nullable)null));
+		TEnumAsByte<EMovementMode> val2 = TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6);
+		if (val.HasValue && !(val.GetValueOrDefault() != val2))
+		{
+			UCharacterMovementComponent? characterMovement2 = CharacterMovement;
+			if (((characterMovement2 != null) ? new byte?(characterMovement2.CustomMovementMode) : ((byte?)null)) == 20)
+			{
+				component.OnJump();
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public bool TrySetGlide()
 	{
 		BaseUnifiedStateComponent? unifiedStateComponent = UnifiedStateComponent;
@@ -1347,7 +1566,9 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 
 	protected void PlayerMovementInput(FVectorDouble inputDirect)
 	{
-		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
 		CharacterActionComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterActionComponent>();
 		if (component != null && component.GetSitDownState())
 		{
@@ -1362,17 +1583,6 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			}
 			skillComp.StopGroup1Skill("移动打断技能");
 		}
-		if (CanApplyInputMovement())
-		{
-			ApplyCharacterMovementInput(inputDirect);
-		}
-	}
-
-	private void ApplyCharacterMovementInput(FVectorDouble inputDirect)
-	{
-		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
 		ECharPositionState? eCharPositionState = UnifiedStateComponent?.PositionState;
 		if (eCharPositionState.HasValue)
 		{
@@ -1381,8 +1591,9 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			case ECharPositionState.Ground:
 			{
 				TsBaseCharacter actor = ActorComp.Actor;
+				FVectorDouble val = inputDirect;
 				CharacterAnimationComponent? animComp = AnimComp;
-				((APawn)actor).D_AddMovementInput(inputDirect, (animComp != null && ((EntityComponent)animComp).Valid) ? AnimComp.GetWalkRunMix() : 1f, false);
+				((APawn)actor).D_AddMovementInput(val, (animComp != null && ((EntityComponent)animComp).Valid) ? AnimComp.GetWalkRunMix() : 1f, false);
 				break;
 			}
 			case ECharPositionState.Air:
@@ -1399,16 +1610,8 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 
 	protected void UpdateInputOrder()
 	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		if (!CanResponseInput())
-		{
-			if (MoveController.IsMoving() && CanApplyInputMovement())
-			{
-				ApplyCharacterMovementInput(ActorComp.InputDirect);
-			}
-		}
-		else
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		if (CanResponseInput())
 		{
 			PlayerMovementInput(ActorComp.InputDirect);
 		}
@@ -1579,7 +1782,14 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		}
 		if (ActorComp.OverrideTurnSpeed.GetValueOrDefault() != 0f)
 		{
-			SmoothCharacterRotation((IRotator)(object)ActorComp.InputRotatorProxy, ActorComp.OverrideTurnSpeed.Value, DeltaTimeSeconds, clearMeshRotationBuffer: false, "Movement.UpdateFacing");
+			if (ContainsTag(MonsterDefine.LevitationPitchTrackingTagId))
+			{
+				UpdateLevitationRotation((IRotator)(object)ActorComp.InputRotatorProxy, ActorComp.OverrideTurnSpeed.Value, DeltaTimeSeconds, clearMeshRotationBuffer: false, "Movement.UpdateFacing", influenceByTimeDilation: true, !ActorComp.IsMoveAutonomousProxy);
+			}
+			else
+			{
+				SmoothCharacterRotation((IRotator)(object)ActorComp.InputRotatorProxy, ActorComp.OverrideTurnSpeed.Value, DeltaTimeSeconds, clearMeshRotationBuffer: false, "Movement.UpdateFacing");
+			}
 			ActorComp.SetOverrideTurnSpeed(null);
 		}
 		else
@@ -1703,43 +1913,6 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		}
 	}
 
-	protected void OnPredictMotionNeverCompensateTagsChanged(int tagId, bool tagExist)
-	{
-		if (tagExist)
-		{
-			PredictMotionNeverCompensateCount++;
-		}
-		else
-		{
-			PredictMotionNeverCompensateCount--;
-		}
-		ApplyPredictMotionNeverCompensate();
-	}
-
-	public void AddPredictMotionNeverCompensate()
-	{
-		PredictMotionNeverCompensateExtraCount++;
-		ApplyPredictMotionNeverCompensate();
-	}
-
-	public void RemovePredictMotionNeverCompensate()
-	{
-		if (PredictMotionNeverCompensateExtraCount > 0)
-		{
-			PredictMotionNeverCompensateExtraCount--;
-			ApplyPredictMotionNeverCompensate();
-		}
-	}
-
-	private void ApplyPredictMotionNeverCompensate()
-	{
-		if (CharacterMovement != null)
-		{
-			byte kuroPredictMotionMask = CharacterMovement.KuroPredictMotionMask;
-			CharacterMovement.KuroPredictMotionMask = ((PredictMotionNeverCompensateCount + PredictMotionNeverCompensateExtraCount > 0) ? ((byte)(kuroPredictMotionMask | 4)) : ((byte)(kuroPredictMotionMask & -5)));
-		}
-	}
-
 	public void SetChain(float length, Vector? centerLocation = null)
 	{
 		if (length < 0f)
@@ -1785,12 +1958,12 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		PlayerMotionRequest val = PlayerMotionRequest.Create();
 		val.Motion = type;
-		Net.Instance.Call((ERequestMessageId)17665, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)19131, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	private bool UpdateInAreaWhirlpool()
 	{
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
 		int needTagId = WhirlpoolPoint.GetNeedTagId();
 		if (needTagId != 0)
 		{
@@ -1803,11 +1976,18 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		float num = MathUtils.Instance.Clamp(WhirlpoolPoint.GetAlpha(), 0f, 1f);
 		Vector velocityAdditionDestination = BaseMoveComponent.VelocityAdditionDestination;
 		Vector.Lerp(WhirlpoolPoint.BeginLocation, WhirlpoolPoint.ToLocation, (double)num, velocityAdditionDestination);
+		float arcHeight = WhirlpoolPoint.GetArcHeight();
+		if (arcHeight != 0f)
+		{
+			float num2 = 4f * arcHeight * num * (1f - num);
+			GravityDirect.Multiply((double)(0f - num2), WhirlpoolArcTmp);
+			velocityAdditionDestination.AdditionEqual(WhirlpoolArcTmp);
+		}
 		ActorComp.SetActorLocation(velocityAdditionDestination.ToUeVector(false), "移动.被吸引");
 		return true;
 	}
 
-	public void BeginWhirlpool(int id, float moveTime, Vector location, Vector beginLocation, float duration = -1f, EVelocityCurveType curveType = EVelocityCurveType.None, bool cancelByHit = true, int needTagId = 0)
+	public void BeginWhirlpool(int id, float moveTime, Vector location, Vector beginLocation, float duration = -1f, EVelocityCurveType curveType = EVelocityCurveType.None, bool cancelByHit = true, int needTagId = 0, UCurveFloat? curveAsset = null, float arcHeight = 0f)
 	{
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
@@ -1836,7 +2016,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 			}
 		}
 		SetForceFallingSpeed(Vector.ZeroVector, GameplayTagDefine.EGameplayTagId["行为状态.动作状态.受击.击飞"]);
-		WhirlpoolPoint.Begin(id, moveTime, location, beginLocation, duration, curveType, cancelByHit, needTagId);
+		WhirlpoolPoint.Begin(id, moveTime, location, beginLocation, duration, curveType, cancelByHit, needTagId, curveAsset, arcHeight);
 		((EntityComponent)this).Entity.GetComponent<CharacterHitComponent>().ActiveStiff(-1f);
 	}
 
@@ -2016,7 +2196,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 	{
 		IsKuroAsyncRootMotionEnable = enable;
 		CharacterMovement.SetKuroAsyncRootMotion(enable);
-		Log.Instance.Info((ELogModule)83, (ELogAuthor)58, "设置Kuro异步RootMotion", new ReadOnlySpan<(string, object)>(("enable", (object)enable)));
+		Log.Instance.Info((ELogModule)85, (ELogAuthor)58, "设置Kuro异步RootMotion", new ReadOnlySpan<(string, object)>(("enable", (object)enable)));
 	}
 
 	private bool CheckPerformanceOptimizationCondition()
@@ -2083,7 +2263,7 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		}
 		if (refresh)
 		{
-			OnPositionStateChange(ECharPositionState.Ground, ECharPositionState.Ground);
+			RefreshMovementSettingByCurrentState();
 		}
 	}
 
@@ -2166,6 +2346,27 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		BaseMoveComponent.ResetStaticDefaultValue();
 		EnableKuroAsyncRootMotionInternal = false;
 		BaseMoveComponent.BaseMoveInheritCurveInternal = null;
+	}
+
+	public void SetQuadrupedSpeedRatio(float ratio)
+	{
+		ratio = (float.IsFinite(ratio) ? Math.Clamp(ratio, 0.01f, 1f) : 1f);
+		if (Math.Abs(QuadrupedSpeedRatio - ratio) < 0.0001f)
+		{
+			return;
+		}
+		QuadrupedSpeedRatio = ratio;
+		if (SpeedLockFrame > 0)
+		{
+			QuadrupedSpeedRefreshPending = true;
+			return;
+		}
+		QuadrupedSpeedRefreshPending = false;
+		UCharacterMovementComponent? characterMovement = CharacterMovement;
+		if (characterMovement != null && ((UnrealObject)characterMovement).IsValid() && HasRequestedMaxSpeed)
+		{
+			SetMaxSpeed(LastRequestedMaxSpeed);
+		}
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
@@ -2259,6 +2460,12 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		}
 		PredictMotionNeverCompensateCount = characterMoveComponent.PredictMotionNeverCompensateCount;
 		PredictMotionNeverCompensateExtraCount = characterMoveComponent.PredictMotionNeverCompensateExtraCount;
+		if (characterMoveComponent.PredictMotionDisableTasks != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PredictMotionDisableTasks), "PredictMotionDisableTasks"))
+		{
+			return false;
+		}
+		PredictMotionDisableCount = characterMoveComponent.PredictMotionDisableCount;
+		PredictMotionDisableExtraCount = characterMoveComponent.PredictMotionDisableExtraCount;
 		LastJumpTime = characterMoveComponent.LastJumpTime;
 		TryGlideTime = characterMoveComponent.TryGlideTime;
 		if (characterMoveComponent.WhirlpoolPoint != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)WhirlpoolPoint), "WhirlpoolPoint"))
@@ -2295,6 +2502,10 @@ public class CharacterMoveComponent : BaseMoveComponent, IStaticVariableResetter
 		InitStepUpStandardSpeed = characterMoveComponent.InitStepUpStandardSpeed;
 		PerfConditionCachedInstanceId = characterMoveComponent.PerfConditionCachedInstanceId;
 		PerfConditionCachedSubType = characterMoveComponent.PerfConditionCachedSubType;
+		QuadrupedSpeedRatio = characterMoveComponent.QuadrupedSpeedRatio;
+		LastRequestedMaxSpeed = characterMoveComponent.LastRequestedMaxSpeed;
+		HasRequestedMaxSpeed = characterMoveComponent.HasRequestedMaxSpeed;
+		QuadrupedSpeedRefreshPending = characterMoveComponent.QuadrupedSpeedRefreshPending;
 		return true;
 	}
 }

@@ -12,14 +12,14 @@ public class ActivityRoleGiveData : ActivityBaseData
 		ActivityRoleGiveController.Instance.CurrentActivityId = data.Id;
 		if (traceMoonPhaseData == null)
 		{
-			Log.Instance.Error((ELogModule)233, (ELogAuthor)35, "ActivityRoleGiveData无数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)236, (ELogAuthor)35, "ActivityRoleGiveData无数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Log instance = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("IsGetReward:", traceMoonPhaseData.Reward);
 		buffer[1] = ("ActivityId:", data.Id);
-		instance.Info((ELogModule)233, (ELogAuthor)35, "ActivityRoleGiveData Refresh:", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)236, (ELogAuthor)35, "ActivityRoleGiveData Refresh:", (ReadOnlySpan<(string, object)>)buffer);
 		IsGetReward = traceMoonPhaseData.Reward;
 	}
 

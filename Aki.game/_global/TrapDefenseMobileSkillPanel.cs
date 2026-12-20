@@ -127,71 +127,66 @@ public class TrapDefenseMobileSkillPanel : TrapDefenseSkillPanelBase
 
 		public TrapDefenseMobileSkillPanel _003C_003E4__this;
 
-		private Awaiter<object[]> _003C_003Eu__1;
+		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-			//IL_013b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			TrapDefenseMobileSkillPanel trapDefenseMobileSkillPanel = _003C_003E4__this;
 			try
 			{
-				Awaiter<object[]> val;
+				Awaiter val2;
 				if (num != 0)
 				{
-					Dictionary<int, AActor> dictionary = new Dictionary<int, AActor>
+					UniTask val = UniTask.WhenAll(new UniTask[7]
 					{
-						[0] = ((UActorComponent)trapDefenseMobileSkillPanel.GetItem(0)).GetOwner(),
-						[1] = ((UActorComponent)trapDefenseMobileSkillPanel.GetItem(1)).GetOwner(),
-						[2] = ((UActorComponent)trapDefenseMobileSkillPanel.GetItem(2)).GetOwner(),
-						[3] = ((UActorComponent)trapDefenseMobileSkillPanel.GetItem(3)).GetOwner(),
-						[4] = ((UActorComponent)trapDefenseMobileSkillPanel.GetItem(4)).GetOwner(),
-						[5] = ((UActorComponent)trapDefenseMobileSkillPanel.GetItem(5)).GetOwner(),
-						[6] = ((UActorComponent)trapDefenseMobileSkillPanel.GetItem(6)).GetOwner()
-					};
-					List<UniTask<object>> list = new List<UniTask<object>>();
-					Dictionary<int, AActor>.Enumerator enumerator = dictionary.GetEnumerator();
-					try
-					{
-						while (enumerator.MoveNext())
-						{
-							KeyValuePair<int, AActor> current = enumerator.Current;
-							bool useExplore = current.Key == 2;
-							list.Add(trapDefenseMobileSkillPanel.NewBattleSkillItem(current.Value, current.Key, useExplore));
-						}
-					}
-					finally
-					{
-						if (num < 0)
-						{
-							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
-						}
-					}
-					val = UniTask.WhenAll<object>((IEnumerable<UniTask<object>>)list).GetAwaiter();
-					if (!val.IsCompleted)
+						trapDefenseMobileSkillPanel.NewBattleSkillItem(0, useExplore: false),
+						trapDefenseMobileSkillPanel.NewBattleSkillItem(1, useExplore: false),
+						trapDefenseMobileSkillPanel.NewBattleSkillItem(2, useExplore: true),
+						trapDefenseMobileSkillPanel.NewBattleSkillItem(3, useExplore: false),
+						trapDefenseMobileSkillPanel.NewBattleSkillItem(4, useExplore: false),
+						trapDefenseMobileSkillPanel.NewBattleSkillItem(5, useExplore: false),
+						trapDefenseMobileSkillPanel.NewBattleSkillItem(6, useExplore: false)
+					});
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object[]>, _003CNewAllBattleSkillItems_003Ed__9>(ref val, ref this);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CNewAllBattleSkillItems_003Ed__9>(ref val2, ref this);
 						return;
 					}
 				}
 				else
 				{
-					val = _003C_003Eu__1;
+					val2 = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val.GetResult();
+				val2.GetResult();
 			}
 			catch (Exception exception)
 			{

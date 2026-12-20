@@ -13,9 +13,9 @@ public sealed class ShieldUpdateNotify : IMessage<ShieldUpdateNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ShieldsFieldNumber = 11;
+	public const int ShieldsFieldNumber = 1;
 
-	private static readonly FieldCodec<ShieldUpdateInfo> _repeated_shields_codec = FieldCodec.ForMessage<ShieldUpdateInfo>(90u, ShieldUpdateInfo.Parser);
+	private static readonly FieldCodec<ShieldUpdateInfo> _repeated_shields_codec = FieldCodec.ForMessage<ShieldUpdateInfo>(10u, ShieldUpdateInfo.Parser);
 
 	private readonly RepeatedField<ShieldUpdateInfo> shields_ = new RepeatedField<ShieldUpdateInfo>();
 
@@ -160,7 +160,7 @@ public sealed class ShieldUpdateNotify : IMessage<ShieldUpdateNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

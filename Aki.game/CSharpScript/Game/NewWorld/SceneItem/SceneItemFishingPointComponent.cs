@@ -90,7 +90,7 @@ public class SceneItemFishingPointComponent : EntityComponent
 
 	private void RefreshHeadInfoEnable(bool enable)
 	{
-		PawnHeadInfoComp?.EnableHeadInfo(enable);
+		PawnHeadInfoComp?.EnableHeadInfo(enable, EHeadInfoHiddenReason.FishingPoint);
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)

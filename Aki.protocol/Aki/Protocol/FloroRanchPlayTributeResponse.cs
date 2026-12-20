@@ -13,33 +13,33 @@ public sealed class FloroRanchPlayTributeResponse : IMessage<FloroRanchPlayTribu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int SettleFieldNumber = 1;
+	public const int SettleFieldNumber = 11;
 
 	private bool settle_;
 
-	public const int CurCoinFieldNumber = 7;
+	public const int CurCoinFieldNumber = 4;
 
 	private long curCoin_;
 
-	public const int CurDiamondFieldNumber = 15;
+	public const int CurDiamondFieldNumber = 3;
 
 	private long curDiamond_;
 
-	public const int RemainDayFieldNumber = 10;
+	public const int RemainDayFieldNumber = 7;
 
 	private int remainDay_;
 
-	public const int CurStageFieldNumber = 14;
+	public const int CurStageFieldNumber = 9;
 
 	private int curStage_;
 
-	public const int TaskFieldNumber = 4;
+	public const int TaskFieldNumber = 13;
 
-	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(34u, FloroRanchPlayTask.Parser);
+	private static readonly FieldCodec<FloroRanchPlayTask> _repeated_task_codec = FieldCodec.ForMessage<FloroRanchPlayTask>(106u, FloroRanchPlayTask.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayTask> task_ = new RepeatedField<FloroRanchPlayTask>();
 
@@ -277,37 +277,37 @@ public sealed class FloroRanchPlayTributeResponse : IMessage<FloroRanchPlayTribu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Settle)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(Settle);
-		}
-		task_.WriteTo(ref output, _repeated_task_codec);
-		if (CurCoin != 0L)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt64(CurCoin);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (CurDiamond != 0L)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt64(CurDiamond);
+		}
+		if (CurCoin != 0L)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(CurCoin);
 		}
 		if (RemainDay != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RemainDay);
 		}
 		if (CurStage != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CurStage);
 		}
-		if (CurDiamond != 0L)
+		if (Settle)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt64(CurDiamond);
+			output.WriteRawTag((byte)88);
+			output.WriteBool(Settle);
 		}
+		task_.WriteTo(ref output, _repeated_task_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -406,25 +406,25 @@ public sealed class FloroRanchPlayTributeResponse : IMessage<FloroRanchPlayTribu
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				Settle = input.ReadBool();
-				break;
-			case 34u:
-				task_.AddEntriesFrom(ref input, _repeated_task_codec);
-				break;
-			case 56u:
-				CurCoin = input.ReadInt64();
-				break;
-			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 80u:
+			case 24u:
+				CurDiamond = input.ReadInt64();
+				break;
+			case 32u:
+				CurCoin = input.ReadInt64();
+				break;
+			case 56u:
 				RemainDay = input.ReadInt32();
 				break;
-			case 112u:
+			case 72u:
 				CurStage = input.ReadInt32();
 				break;
-			case 120u:
-				CurDiamond = input.ReadInt64();
+			case 88u:
+				Settle = input.ReadBool();
+				break;
+			case 106u:
+				task_.AddEntriesFrom(ref input, _repeated_task_codec);
 				break;
 			}
 		}

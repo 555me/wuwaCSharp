@@ -30,5 +30,6 @@ public enum EDataTable
 	DestructibleTable,
 	GameplayABP,
 	DecorationConfig,
+	DecorationMechConfig,
 	UiModelRotateSettings
 }

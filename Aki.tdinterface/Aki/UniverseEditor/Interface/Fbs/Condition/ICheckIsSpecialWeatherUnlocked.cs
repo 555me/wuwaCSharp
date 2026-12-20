@@ -47,11 +47,6 @@ public struct ICheckIsSpecialWeatherUnlocked : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckIsSpecialWeatherUnlocked GetRootAsICheckIsSpecialWeatherUnlocked(ByteBuffer _bb)
 	{
 		return GetRootAsICheckIsSpecialWeatherUnlocked(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckIsSpecialWeatherUnlocked : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckIsSpecialWeatherUnlocked> CreateICheckIsSpecialWeatherUnlocked(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, bool IsUnlocked = false, int SpecialWeather = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddSpecialWeather(builder, SpecialWeather);
-		AddIsUnlocked(builder, IsUnlocked);
-		AddType(builder, Type);
-		return EndICheckIsSpecialWeatherUnlocked(builder);
-	}
-
-	public static void StartICheckIsSpecialWeatherUnlocked(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddIsUnlocked(FlatBufferBuilder builder, bool isUnlocked)
-	{
-		builder.AddBool(1, isUnlocked, false);
-	}
-
-	public static void AddSpecialWeather(FlatBufferBuilder builder, int specialWeather)
-	{
-		builder.AddInt(2, specialWeather, 0);
-	}
-
-	public static Offset<ICheckIsSpecialWeatherUnlocked> EndICheckIsSpecialWeatherUnlocked(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckIsSpecialWeatherUnlocked>(builder.EndTable());
-	}
-
-	public ICheckIsSpecialWeatherUnlockedT UnPack()
-	{
-		ICheckIsSpecialWeatherUnlockedT checkIsSpecialWeatherUnlockedT = new ICheckIsSpecialWeatherUnlockedT();
-		UnPackTo(checkIsSpecialWeatherUnlockedT);
-		return checkIsSpecialWeatherUnlockedT;
-	}
-
-	public void UnPackTo(ICheckIsSpecialWeatherUnlockedT _o)
-	{
-		_o.Type = Type;
-		_o.IsUnlocked = IsUnlocked;
-		_o.SpecialWeather = SpecialWeather;
-	}
-
-	public static Offset<ICheckIsSpecialWeatherUnlocked> Pack(FlatBufferBuilder builder, ICheckIsSpecialWeatherUnlockedT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckIsSpecialWeatherUnlocked(builder, _o.Type, _o.IsUnlocked, _o.SpecialWeather);
 	}
 }

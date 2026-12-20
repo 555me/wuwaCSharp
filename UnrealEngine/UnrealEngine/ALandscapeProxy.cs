@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,99 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(2640, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2640)]
 public abstract class ALandscapeProxy : AActor, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetKuroLandscapeFOVFactorByCamera_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float InFOVFactor;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __SetKuroLandscapeFOVFactor_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float InFOVFactor;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __LandscapeExportHeightmapToRenderTarget_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint InRenderTarget;
-
-		[FieldOffset(8)]
-		public bool InExportHeightIntoRGChannel;
-
-		[FieldOffset(9)]
-		public bool InExportLandscapeProxies;
-
-		[FieldOffset(10)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetKuroLandscapeFOVFactorByCamera_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __GetKuroLandscapeFOVFactor_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __EditorSetLandscapeMaterial_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint NewLandscapeMaterial;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 8)]
-	protected ref struct __EditorSetKuroColormapTexture_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint NewKuroColormapTexture;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __ChangeUseTessellationComponentScreenSizeFalloff_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool InComponentScreenSizeToUseSubSections;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __ChangeTessellationComponentScreenSizeFalloff_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float InUseTessellationComponentScreenSizeFalloff;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __ChangeTessellationComponentScreenSize_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float InTessellationComponentScreenSize;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __ChangeLODDistanceFactor_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float InLODDistanceFactor;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 4)]
-	protected ref struct __ChangeComponentScreenSizeToUseSubSections_FunctionParams
-	{
-		[FieldOffset(0)]
-		public float InComponentScreenSizeToUseSubSections;
-	}
-
 	public new const string __ObjectPath = "/Script/Landscape.LandscapeProxy";
 
 	private static nint _ClassPtr;
@@ -270,32 +176,6 @@ public abstract class ALandscapeProxy : AActor, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_bUseLandscapeForCullingInvisibleHLODVertices;
 
 	internal static int __PropertyOffset_bHasLayersContent;
-
-	private static nint __SetKuroLandscapeFOVFactorByCamera_NativeFunctionPtr;
-
-	private static nint __SetKuroLandscapeFOVFactor_NativeFunctionPtr;
-
-	private static nint __LandscapeExportHeightmapToRenderTarget_NativeFunctionPtr;
-
-	private static nint __GetKuroLandscapeFOVFactorByCamera_NativeFunctionPtr;
-
-	private static nint __GetKuroLandscapeFOVFactor_NativeFunctionPtr;
-
-	private static nint __GenerateLandscapeLayerParams_NativeFunctionPtr;
-
-	private static nint __EditorSetLandscapeMaterial_NativeFunctionPtr;
-
-	private static nint __EditorSetKuroColormapTexture_NativeFunctionPtr;
-
-	private static nint __ChangeUseTessellationComponentScreenSizeFalloff_NativeFunctionPtr;
-
-	private static nint __ChangeTessellationComponentScreenSizeFalloff_NativeFunctionPtr;
-
-	private static nint __ChangeTessellationComponentScreenSize_NativeFunctionPtr;
-
-	private static nint __ChangeLODDistanceFactor_NativeFunctionPtr;
-
-	private static nint __ChangeComponentScreenSizeToUseSubSections_NativeFunctionPtr;
 
 	public unsafe FGuid LandscapeGuid
 	{
@@ -1040,121 +920,61 @@ public abstract class ALandscapeProxy : AActor, IUnrealUObject, IUnrealObject
 		__SetLandscapeMaterialScalarParameterValue_Internal(NativePtr, ParameterName, Value);
 	}
 
-	[SkipLocalsInit]
-	public unsafe static void SetKuroLandscapeFOVFactorByCamera(float InFOVFactor)
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetKuroLandscapeFOVFactorByCamera(float InFOVFactor);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void SetKuroLandscapeFOVFactor(float InFOVFactor);
+
+	public bool LandscapeExportHeightmapToRenderTarget(UTextureRenderTarget2D? InRenderTarget, bool InExportHeightIntoRGChannel = false, bool InExportLandscapeProxies = true)
 	{
-		__SetKuroLandscapeFOVFactorByCamera_FunctionParams* ptr = (__SetKuroLandscapeFOVFactorByCamera_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetKuroLandscapeFOVFactorByCamera_NativeFunctionPtr, ptr);
-		ptr->InFOVFactor = InFOVFactor;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __SetKuroLandscapeFOVFactorByCamera_NativeFunctionPtr, ptr);
+		return __LandscapeExportHeightmapToRenderTarget_Internal(NativePtr, InRenderTarget?.NativePtr ?? IntPtr.Zero, InExportHeightIntoRGChannel, InExportLandscapeProxies);
 	}
 
-	[SkipLocalsInit]
-	public unsafe static void SetKuroLandscapeFOVFactor(float InFOVFactor)
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern float GetKuroLandscapeFOVFactorByCamera();
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern float GetKuroLandscapeFOVFactor();
+
+	public void GenerateLandscapeLayerParams()
 	{
-		__SetKuroLandscapeFOVFactor_FunctionParams* ptr = (__SetKuroLandscapeFOVFactor_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__SetKuroLandscapeFOVFactor_NativeFunctionPtr, ptr);
-		ptr->InFOVFactor = InFOVFactor;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __SetKuroLandscapeFOVFactor_NativeFunctionPtr, ptr);
+		__GenerateLandscapeLayerParams_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool LandscapeExportHeightmapToRenderTarget(UTextureRenderTarget2D? InRenderTarget, bool InExportHeightIntoRGChannel = false, bool InExportLandscapeProxies = true)
+	public void EditorSetLandscapeMaterial(UMaterialInterface? NewLandscapeMaterial)
 	{
-		__LandscapeExportHeightmapToRenderTarget_FunctionParams* ptr = (__LandscapeExportHeightmapToRenderTarget_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__LandscapeExportHeightmapToRenderTarget_NativeFunctionPtr, ptr);
-		ptr->InRenderTarget = InRenderTarget?.NativePtr ?? IntPtr.Zero;
-		ptr->InExportHeightIntoRGChannel = InExportHeightIntoRGChannel;
-		ptr->InExportLandscapeProxies = InExportLandscapeProxies;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __LandscapeExportHeightmapToRenderTarget_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		__EditorSetLandscapeMaterial_Internal(NativePtr, NewLandscapeMaterial?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe static float GetKuroLandscapeFOVFactorByCamera()
+	public void EditorSetKuroColormapTexture(UTexture2D? NewKuroColormapTexture)
 	{
-		__GetKuroLandscapeFOVFactorByCamera_FunctionParams* ptr = (__GetKuroLandscapeFOVFactorByCamera_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetKuroLandscapeFOVFactorByCamera_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __GetKuroLandscapeFOVFactorByCamera_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		__EditorSetKuroColormapTexture_Internal(NativePtr, NewKuroColormapTexture?.NativePtr ?? IntPtr.Zero);
 	}
 
-	[SkipLocalsInit]
-	public unsafe static float GetKuroLandscapeFOVFactor()
+	public void ChangeUseTessellationComponentScreenSizeFalloff(bool InComponentScreenSizeToUseSubSections)
 	{
-		__GetKuroLandscapeFOVFactor_FunctionParams* ptr = (__GetKuroLandscapeFOVFactor_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetKuroLandscapeFOVFactor_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __GetKuroLandscapeFOVFactor_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		__ChangeUseTessellationComponentScreenSizeFalloff_Internal(NativePtr, InComponentScreenSizeToUseSubSections);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void GenerateLandscapeLayerParams()
+	public void ChangeTessellationComponentScreenSizeFalloff(float InUseTessellationComponentScreenSizeFalloff)
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GenerateLandscapeLayerParams_NativeFunctionPtr, null);
+		__ChangeTessellationComponentScreenSizeFalloff_Internal(NativePtr, InUseTessellationComponentScreenSizeFalloff);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void EditorSetLandscapeMaterial(UMaterialInterface? NewLandscapeMaterial)
+	public void ChangeTessellationComponentScreenSize(float InTessellationComponentScreenSize)
 	{
-		__EditorSetLandscapeMaterial_FunctionParams* ptr = (__EditorSetLandscapeMaterial_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__EditorSetLandscapeMaterial_NativeFunctionPtr, ptr);
-		ptr->NewLandscapeMaterial = NewLandscapeMaterial?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __EditorSetLandscapeMaterial_NativeFunctionPtr, ptr);
+		__ChangeTessellationComponentScreenSize_Internal(NativePtr, InTessellationComponentScreenSize);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void EditorSetKuroColormapTexture(UTexture2D? NewKuroColormapTexture)
+	public void ChangeLODDistanceFactor(float InLODDistanceFactor)
 	{
-		__EditorSetKuroColormapTexture_FunctionParams* ptr = (__EditorSetKuroColormapTexture_FunctionParams*)(((long)stackalloc byte[23] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__EditorSetKuroColormapTexture_NativeFunctionPtr, ptr);
-		ptr->NewKuroColormapTexture = NewKuroColormapTexture?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __EditorSetKuroColormapTexture_NativeFunctionPtr, ptr);
+		__ChangeLODDistanceFactor_Internal(NativePtr, InLODDistanceFactor);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void ChangeUseTessellationComponentScreenSizeFalloff(bool InComponentScreenSizeToUseSubSections)
+	public void ChangeComponentScreenSizeToUseSubSections(float InComponentScreenSizeToUseSubSections)
 	{
-		__ChangeUseTessellationComponentScreenSizeFalloff_FunctionParams* ptr = (__ChangeUseTessellationComponentScreenSizeFalloff_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ChangeUseTessellationComponentScreenSizeFalloff_NativeFunctionPtr, ptr);
-		ptr->InComponentScreenSizeToUseSubSections = InComponentScreenSizeToUseSubSections;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ChangeUseTessellationComponentScreenSizeFalloff_NativeFunctionPtr, ptr);
-	}
-
-	[SkipLocalsInit]
-	public unsafe void ChangeTessellationComponentScreenSizeFalloff(float InUseTessellationComponentScreenSizeFalloff)
-	{
-		__ChangeTessellationComponentScreenSizeFalloff_FunctionParams* ptr = (__ChangeTessellationComponentScreenSizeFalloff_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ChangeTessellationComponentScreenSizeFalloff_NativeFunctionPtr, ptr);
-		ptr->InUseTessellationComponentScreenSizeFalloff = InUseTessellationComponentScreenSizeFalloff;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ChangeTessellationComponentScreenSizeFalloff_NativeFunctionPtr, ptr);
-	}
-
-	[SkipLocalsInit]
-	public unsafe void ChangeTessellationComponentScreenSize(float InTessellationComponentScreenSize)
-	{
-		__ChangeTessellationComponentScreenSize_FunctionParams* ptr = (__ChangeTessellationComponentScreenSize_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ChangeTessellationComponentScreenSize_NativeFunctionPtr, ptr);
-		ptr->InTessellationComponentScreenSize = InTessellationComponentScreenSize;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ChangeTessellationComponentScreenSize_NativeFunctionPtr, ptr);
-	}
-
-	[SkipLocalsInit]
-	public unsafe void ChangeLODDistanceFactor(float InLODDistanceFactor)
-	{
-		__ChangeLODDistanceFactor_FunctionParams* ptr = (__ChangeLODDistanceFactor_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ChangeLODDistanceFactor_NativeFunctionPtr, ptr);
-		ptr->InLODDistanceFactor = InLODDistanceFactor;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ChangeLODDistanceFactor_NativeFunctionPtr, ptr);
-	}
-
-	[SkipLocalsInit]
-	public unsafe void ChangeComponentScreenSizeToUseSubSections(float InComponentScreenSizeToUseSubSections)
-	{
-		__ChangeComponentScreenSizeToUseSubSections_FunctionParams* ptr = (__ChangeComponentScreenSizeToUseSubSections_FunctionParams*)(((long)stackalloc byte[19] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ChangeComponentScreenSizeToUseSubSections_NativeFunctionPtr, ptr);
-		ptr->InComponentScreenSizeToUseSubSections = InComponentScreenSizeToUseSubSections;
-		UnrealReflectionUtils.CallUFunction(NativePtr, __ChangeComponentScreenSizeToUseSubSections_NativeFunctionPtr, ptr);
+		__ChangeComponentScreenSizeToUseSubSections_Internal(NativePtr, InComponentScreenSizeToUseSubSections);
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -1165,6 +985,33 @@ public abstract class ALandscapeProxy : AActor, IUnrealUObject, IUnrealObject
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetLandscapeMaterialScalarParameterValue_Internal(nint @this, FName ParameterName, float Value);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __LandscapeExportHeightmapToRenderTarget_Internal(nint @this, nint InRenderTarget, bool InExportHeightIntoRGChannel, bool InExportLandscapeProxies);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __GenerateLandscapeLayerParams_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __EditorSetLandscapeMaterial_Internal(nint @this, nint NewLandscapeMaterial);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __EditorSetKuroColormapTexture_Internal(nint @this, nint NewKuroColormapTexture);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ChangeUseTessellationComponentScreenSizeFalloff_Internal(nint @this, bool InComponentScreenSizeToUseSubSections);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ChangeTessellationComponentScreenSizeFalloff_Internal(nint @this, float InUseTessellationComponentScreenSizeFalloff);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ChangeTessellationComponentScreenSize_Internal(nint @this, float InTessellationComponentScreenSize);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ChangeLODDistanceFactor_Internal(nint @this, float InLODDistanceFactor);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ChangeComponentScreenSizeToUseSubSections_Internal(nint @this, float InComponentScreenSizeToUseSubSections);
 
 	static ALandscapeProxy()
 	{

@@ -11,19 +11,19 @@ public sealed class PayShopDirectBuyNotify : IMessage<PayShopDirectBuyNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReceiptIdFieldNumber = 6;
+	public const int ReceiptIdFieldNumber = 4;
 
 	private string receiptId_ = "";
 
-	public const int ShopItemIdFieldNumber = 12;
+	public const int ShopItemIdFieldNumber = 11;
 
 	private int shopItemId_;
 
-	public const int ItemIdFieldNumber = 2;
+	public const int ItemIdFieldNumber = 3;
 
 	private int itemId_;
 
-	public const int ItemCountFieldNumber = 13;
+	public const int ItemCountFieldNumber = 8;
 
 	private int itemCount_;
 
@@ -207,23 +207,23 @@ public sealed class PayShopDirectBuyNotify : IMessage<PayShopDirectBuyNotify>, I
 	{
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ItemId);
 		}
 		if (ReceiptId.Length != 0)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)34);
 			output.WriteString(ReceiptId);
-		}
-		if (ShopItemId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(ShopItemId);
 		}
 		if (ItemCount != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ItemCount);
+		}
+		if (ShopItemId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ShopItemId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class PayShopDirectBuyNotify : IMessage<PayShopDirectBuyNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				ItemId = input.ReadInt32();
 				break;
-			case 50u:
+			case 34u:
 				ReceiptId = input.ReadString();
 				break;
-			case 96u:
-				ShopItemId = input.ReadInt32();
-				break;
-			case 104u:
+			case 64u:
 				ItemCount = input.ReadInt32();
+				break;
+			case 88u:
+				ShopItemId = input.ReadInt32();
 				break;
 			}
 		}

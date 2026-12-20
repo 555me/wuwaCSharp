@@ -55,7 +55,7 @@ public class ActivityRogueData : ActivityBaseData
 		RoguelikeActivityData roguelikeActivityData = data.RoguelikeActivityData;
 		if (roguelikeActivityData == null)
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)59, "ActivityRougeData无肉鸽额外数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)59, "ActivityRougeData无肉鸽额外数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SeasonDataInternal = roguelikeActivityData.RogueSeasonData;

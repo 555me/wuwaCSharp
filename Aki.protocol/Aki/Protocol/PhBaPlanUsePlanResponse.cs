@@ -11,23 +11,23 @@ public sealed class PhBaPlanUsePlanResponse : IMessage<PhBaPlanUsePlanResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 9;
+	public const int CodeFieldNumber = 12;
 
 	private ErrorCode code_;
 
-	public const int SelfPlanCodeFieldNumber = 5;
+	public const int SelfPlanCodeFieldNumber = 10;
 
 	private string selfPlanCode_ = "";
 
-	public const int UsePlanFieldNumber = 14;
+	public const int UsePlanFieldNumber = 11;
 
 	private PhBaOneAllSuitPlan usePlan_;
 
-	public const int FiveStarSwitchFieldNumber = 10;
+	public const int FiveStarSwitchFieldNumber = 7;
 
 	private bool fiveStarSwitch_;
 
-	public const int TowPlanSameFieldNumber = 8;
+	public const int TowPlanSameFieldNumber = 1;
 
 	private bool towPlanSame_;
 
@@ -232,30 +232,30 @@ public sealed class PhBaPlanUsePlanResponse : IMessage<PhBaPlanUsePlanResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SelfPlanCode.Length != 0)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteString(SelfPlanCode);
-		}
 		if (TowPlanSame)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(TowPlanSame);
-		}
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteEnum((int)Code);
 		}
 		if (FiveStarSwitch)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(FiveStarSwitch);
+		}
+		if (SelfPlanCode.Length != 0)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteString(SelfPlanCode);
 		}
 		if (usePlan_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)UsePlan);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -349,24 +349,24 @@ public sealed class PhBaPlanUsePlanResponse : IMessage<PhBaPlanUsePlanResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
-				SelfPlanCode = input.ReadString();
-				break;
-			case 64u:
+			case 8u:
 				TowPlanSame = input.ReadBool();
 				break;
-			case 72u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 80u:
+			case 56u:
 				FiveStarSwitch = input.ReadBool();
 				break;
-			case 114u:
+			case 82u:
+				SelfPlanCode = input.ReadString();
+				break;
+			case 90u:
 				if (usePlan_ == null)
 				{
 					UsePlan = new PhBaOneAllSuitPlan();
 				}
 				input.ReadMessage((IMessage)(object)UsePlan);
+				break;
+			case 96u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

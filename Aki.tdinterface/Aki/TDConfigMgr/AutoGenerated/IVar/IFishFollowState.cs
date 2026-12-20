@@ -33,6 +33,22 @@ public class IFishFollowState : IFishState
 		}
 	}
 
+	public override int? FishCount
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.FishCount;
+			}
+			return PocoInterface?.FishCount;
+		}
+		set
+		{
+			GetOrCreatePoco().FishCount = value;
+		}
+	}
+
 	public virtual ITargetType? Target
 	{
 		get
@@ -163,7 +179,7 @@ public class IFishFollowState : IFishState
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IFishFollowState 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IFishFollowState_SetValue());
 	}
@@ -197,6 +213,7 @@ public class IFishFollowState : IFishState
 		return new IFishFollowState_SetValue
 		{
 			Type = Type,
+			FishCount = FishCount,
 			Target = Target,
 			Offset = Offset,
 			FollowOffsetInTargetSpace = FollowOffsetInTargetSpace,

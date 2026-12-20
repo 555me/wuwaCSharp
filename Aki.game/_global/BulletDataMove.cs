@@ -58,6 +58,8 @@ public class BulletDataMove
 
 	private string? TrackTargetBoneInternal;
 
+	private bool? DestroyOnReachDestInternal;
+
 	public EInitialVelocityDirection InitVelocityDirStandard
 	{
 		get
@@ -395,6 +397,18 @@ public class BulletDataMove
 		}
 	}
 
+	public bool DestroyOnReachDest
+	{
+		get
+		{
+			if (!DestroyOnReachDestInternal.HasValue)
+			{
+				DestroyOnReachDestInternal = Data.DestroyOnReachDest;
+			}
+			return DestroyOnReachDestInternal.Value;
+		}
+	}
+
 	public BulletDataMove(SReBulletDataMove data)
 	{
 		Data = data;
@@ -415,6 +429,9 @@ public class BulletDataMove
 		_ = Trajectory;
 		_ = BoneName;
 		_ = SkeletonComponentName;
+		_ = UpDownAngleLimit;
+		_ = IsLockScale;
+		_ = BeginVelocityLimitMap;
 		return true;
 	}
 }

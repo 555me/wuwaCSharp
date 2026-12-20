@@ -258,7 +258,7 @@ public class SolarSchoolInfoOverviewView(UiViewInfo info) : SolarSchoolHideHudVi
 			{
 				item.SetUIActive(false);
 			}
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 角色总览缺少动态页签配置", new ReadOnlySpan<(string, object)>(("tabViewName", (object)tabViewName)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 角色总览缺少动态页签配置", new ReadOnlySpan<(string, object)>(("tabViewName", (object)tabViewName)));
 		}
 		else
 		{

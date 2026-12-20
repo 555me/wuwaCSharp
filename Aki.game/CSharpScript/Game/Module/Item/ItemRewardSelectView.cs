@@ -96,7 +96,7 @@ public class ItemRewardSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 						goto IL_015f;
 					}
 				}
-				Log.Instance.Error((ELogModule)51, (ELogAuthor)28, "找不到礼包配置", new ReadOnlySpan<(string, object)>(("GiftPackageId", (object)itemRewardSelectView.ItemData.GiftPackageId)));
+				Log.Instance.Error((ELogModule)53, (ELogAuthor)28, "找不到礼包配置", new ReadOnlySpan<(string, object)>(("GiftPackageId", (object)itemRewardSelectView.ItemData.GiftPackageId)));
 				goto end_IL_000e;
 				IL_015f:
 				val.GetResult();
@@ -246,9 +246,9 @@ public class ItemRewardSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			//IL_012d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
 			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
@@ -259,16 +259,16 @@ public class ItemRewardSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0048: Unknown result type (might be due to invalid IL or missing references)
 			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0112: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ItemRewardSelectView itemRewardSelectView = _003C_003E4__this;
 			try
@@ -316,6 +316,7 @@ public class ItemRewardSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					itemRewardSelectView.ItemRewardSelectContent.SetOnSelectItemCallBack(itemRewardSelectView.OnSelectItem);
 					itemRewardSelectView.ItemRewardSelectContent.SetOnConfirmButtonCallBack(itemRewardSelectView.OnConfirmButton);
 					itemRewardSelectView.ItemRewardSelectContent.SetLimitInfo(itemRewardSelectView.LimitInfo);
+					itemRewardSelectView.ItemRewardSelectContent.SetPreviewMode(itemRewardSelectView.ItemData.IsPreview);
 					val3 = itemRewardSelectView.InitBgPrefabs();
 					val = val3.GetAwaiter();
 					if (!val.IsCompleted)
@@ -775,7 +776,7 @@ public class ItemRewardSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		int[] resonantItemRoleId = RoleModel.Instance.GetResonantItemRoleId(itemId);
 		if (resonantItemRoleId == null || resonantItemRoleId.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)28, "找不到角色配置", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)28, "找不到角色配置", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 		}
 		else if (CheckSelectItemIfResonant(itemId))
 		{

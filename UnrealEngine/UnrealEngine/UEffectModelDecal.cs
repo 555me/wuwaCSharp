@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGameplay.EffectModelDecal")]
-[UnrealStructLayout(1584, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1584)]
+[UnrealStructLayout(1608, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1608)]
 public class UEffectModelDecal : UEffectModelBase, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroGameplay.EffectModelDecal";
@@ -34,6 +34,8 @@ public class UEffectModelDecal : UEffectModelBase, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_ZfadingFactor;
 
 	internal static int __PropertyOffset_ZfadingPower;
+
+	internal static int __PropertyOffset_bUseGameBudgetVisibilityProxy;
 
 	internal static int __PropertyOffset_ForceRenderScene;
 
@@ -131,6 +133,18 @@ public class UEffectModelDecal : UEffectModelBase, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_ZfadingPower) = value;
+		}
+	}
+
+	public unsafe bool bUseGameBudgetVisibilityProxy
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bUseGameBudgetVisibilityProxy);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bUseGameBudgetVisibilityProxy) = value;
 		}
 	}
 

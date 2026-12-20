@@ -31,7 +31,7 @@ public class InputCombinationActionBinding
 
 	private readonly HashSet<string> BlockInputKeySet = new HashSet<string>();
 
-	public EInputBindingType ConfigBindingType;
+	public int[] ConfigBindingTypes = new int[1];
 
 	public EInputBindingType CurrentBindingType;
 
@@ -39,53 +39,30 @@ public class InputCombinationActionBinding
 	{
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0231: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0201: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0255: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_017c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0181: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00df: Unknown result type (might be due to invalid IL or missing references)
 		Nullable combinationActionConfigByActionName = InputSettingsConfig.Instance.GetCombinationActionConfigByActionName(actionName);
 		if (!combinationActionConfigByActionName.HasValue)
 		{
 			return;
 		}
 		CombinationAction value = combinationActionConfigByActionName.Value;
-		ConfigBindingType = (EInputBindingType)value.ExclusiveType;
-		value = combinationActionConfigByActionName.Value;
-		CurrentBindingType = (EInputBindingType)value.ExclusiveType;
+		ConfigBindingTypes = value.GetExclusiveTypeListArray();
+		CurrentBindingType = (EInputBindingType)NoLinq.FirstOrDefault<int>((IEnumerable<int>)ConfigBindingTypes);
 		int num = 0;
 		while (true)
 		{
@@ -100,146 +77,73 @@ public class InputCombinationActionBinding
 			blockInputKeySet.Add(value.BlockInput(num));
 			num++;
 		}
-		DicStringString value2;
-		if (ConfigBindingType == EInputBindingType.Original)
-		{
-			for (int i = 0; i < InputBindingDefine.inputBindingTypesArray.Length; i++)
-			{
-				EInputBindingType key = InputBindingDefine.inputBindingTypesArray[i];
-				Dictionary<string, string> dictionary = new Dictionary<string, string>();
-				Dictionary<string, string> dictionary2 = new Dictionary<string, string>();
-				Dictionary<string, string> dictionary3 = new Dictionary<string, string>();
-				int num3 = 0;
-				while (true)
-				{
-					int num4 = num3;
-					value = combinationActionConfigByActionName.Value;
-					if (num4 >= value.PcKeysLength)
-					{
-						break;
-					}
-					value = combinationActionConfigByActionName.Value;
-					Nullable val = value.PcKeys(num3);
-					value2 = val.Value;
-					string key2 = value2.Key;
-					value2 = val.Value;
-					string value3 = (dictionary[key2] = value2.Value);
-					dictionary3[key2] = value3;
-					num3++;
-				}
-				PcKeysMapToBindingTypeMap[key] = dictionary;
-				int num5 = 0;
-				while (true)
-				{
-					int num6 = num5;
-					value = combinationActionConfigByActionName.Value;
-					if (num6 >= value.GamepadKeysLength)
-					{
-						break;
-					}
-					value = combinationActionConfigByActionName.Value;
-					Nullable val2 = value.GamepadKeys(num5);
-					value2 = val2.Value;
-					string key3 = value2.Key;
-					value2 = val2.Value;
-					string value5 = (dictionary2[key3] = value2.Value);
-					dictionary3[key3] = value5;
-					num5++;
-				}
-				GamepadKeysMapToBindingTypeMap[key] = dictionary2;
-				KeyMapToBindingTypeMap[key] = dictionary3;
-			}
-			return;
-		}
-		Dictionary<string, string> dictionary4 = new Dictionary<string, string>();
-		Dictionary<string, string> dictionary5 = new Dictionary<string, string>();
-		Dictionary<string, string> dictionary6 = new Dictionary<string, string>();
-		int num7 = 0;
+		int num3 = 0;
 		while (true)
 		{
-			int num8 = num7;
+			int num4 = num3;
 			value = combinationActionConfigByActionName.Value;
-			if (num8 >= value.PcKeysLength)
+			if (num4 >= value.KeyboardVersionMapLength)
 			{
 				break;
 			}
 			value = combinationActionConfigByActionName.Value;
-			Nullable val3 = value.PcKeys(num7);
-			value2 = val3.Value;
-			string key4 = value2.Key;
-			value2 = val3.Value;
-			string value7 = (dictionary4[key4] = value2.Value);
-			dictionary6[key4] = value7;
-			num7++;
+			DicIntInt value2 = value.KeyboardVersionMap(num3).Value;
+			KeyboardVersionMap[(EKeySettingExclusiveType)value2.Key] = value2.Value;
+			num3++;
 		}
-		PcKeysMapToBindingTypeMap[ConfigBindingType] = dictionary4;
-		int num9 = 0;
+		int num5 = 0;
 		while (true)
 		{
-			int num10 = num9;
+			int num6 = num5;
 			value = combinationActionConfigByActionName.Value;
-			if (num10 >= value.GamepadKeysLength)
+			if (num6 >= value.GamepadVersionMapLength)
 			{
 				break;
 			}
 			value = combinationActionConfigByActionName.Value;
-			Nullable val4 = value.GamepadKeys(num9);
-			value2 = val4.Value;
-			string key5 = value2.Key;
-			value2 = val4.Value;
-			string value9 = (dictionary5[key5] = value2.Value);
-			dictionary6[key5] = value9;
-			num9++;
+			DicIntInt value3 = value.GamepadVersionMap(num5).Value;
+			GamepadVersionMap[(EKeySettingExclusiveType)value3.Key] = value3.Value;
+			num5++;
 		}
-		GamepadKeysMapToBindingTypeMap[ConfigBindingType] = dictionary5;
-		KeyMapToBindingTypeMap[ConfigBindingType] = dictionary6;
+		InitEmptyBindingTypeData();
 	}
 
 	private void InitBindingTypeDataByAction(string actionName)
 	{
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
 		Nullable actionMappingConfigByActionName = InputSettingsConfig.Instance.GetActionMappingConfigByActionName(actionName);
-		int configBindingType;
-		ActionMapping value;
+		object obj;
 		if (!actionMappingConfigByActionName.HasValue)
 		{
-			configBindingType = 0;
+			obj = null;
 		}
 		else
 		{
-			value = actionMappingConfigByActionName.Value;
-			configBindingType = value.ExclusiveType;
+			ActionMapping valueOrDefault = actionMappingConfigByActionName.GetValueOrDefault();
+			obj = valueOrDefault.GetExclusiveTypeListArray();
 		}
-		ConfigBindingType = (EInputBindingType)configBindingType;
-		int currentBindingType;
-		if (!actionMappingConfigByActionName.HasValue)
+		if (obj == null)
 		{
-			currentBindingType = 0;
+			obj = new int[1];
 		}
-		else
+		ConfigBindingTypes = (int[])obj;
+		CurrentBindingType = (EInputBindingType)NoLinq.FirstOrDefault<int>((IEnumerable<int>)ConfigBindingTypes);
+		InitEmptyBindingTypeData();
+	}
+
+	private void InitEmptyBindingTypeData()
+	{
+		bool flag = NoLinq.Contains<int>(ConfigBindingTypes, 0);
+		EInputBindingType[] inputBindingTypesArray = InputBindingDefine.inputBindingTypesArray;
+		foreach (EInputBindingType eInputBindingType in inputBindingTypesArray)
 		{
-			value = actionMappingConfigByActionName.Value;
-			currentBindingType = value.ExclusiveType;
-		}
-		CurrentBindingType = (EInputBindingType)currentBindingType;
-		if (ConfigBindingType == EInputBindingType.Original)
-		{
-			for (int i = 0; i < InputBindingDefine.inputBindingTypesArray.Length; i++)
+			if (flag || NoLinq.Contains<int>(ConfigBindingTypes, (int)eInputBindingType))
 			{
-				EInputBindingType key = InputBindingDefine.inputBindingTypesArray[i];
-				PcKeysMapToBindingTypeMap[key] = new Dictionary<string, string>();
-				GamepadKeysMapToBindingTypeMap[key] = new Dictionary<string, string>();
-				KeyMapToBindingTypeMap[key] = new Dictionary<string, string>();
+				PcKeysMapToBindingTypeMap[eInputBindingType] = new Dictionary<string, string>();
+				GamepadKeysMapToBindingTypeMap[eInputBindingType] = new Dictionary<string, string>();
+				KeyMapToBindingTypeMap[eInputBindingType] = new Dictionary<string, string>();
 			}
-		}
-		else
-		{
-			PcKeysMapToBindingTypeMap[ConfigBindingType] = new Dictionary<string, string>();
-			GamepadKeysMapToBindingTypeMap[ConfigBindingType] = new Dictionary<string, string>();
-			KeyMapToBindingTypeMap[ConfigBindingType] = new Dictionary<string, string>();
 		}
 	}
 
@@ -279,7 +183,7 @@ public class InputCombinationActionBinding
 		return BlockInputKeySet;
 	}
 
-	public void SwitchKeysByBindingType(EInputBindingType bindingType)
+	public bool SwitchKeysByBindingType(EInputBindingType bindingType)
 	{
 		Dictionary<string, string> dictionary = null;
 		if (PcKeysMapToBindingTypeMap.TryGetValue(bindingType, out Dictionary<string, string> value))
@@ -318,20 +222,42 @@ public class InputCombinationActionBinding
 				dictionary3[key2] = value6;
 			}
 		}
-		if (dictionary3 == null)
+		if (dictionary3 != null)
 		{
-			return;
+			bool result = !CombinationKeyMapEqual(KeyMap, dictionary3);
+			CurrentBindingType = bindingType;
+			KeyMap.Clear();
+			PcKeyMap.Clear();
+			GamepadKeyMap.Clear();
+			{
+				foreach (KeyValuePair<string, string> item3 in dictionary3)
+				{
+					string key3 = item3.Key;
+					string value7 = item3.Value;
+					AddKey(key3, value7, bindingType);
+				}
+				return result;
+			}
 		}
-		CurrentBindingType = bindingType;
-		KeyMap.Clear();
-		PcKeyMap.Clear();
-		GamepadKeyMap.Clear();
-		foreach (KeyValuePair<string, string> item3 in dictionary3)
+		return false;
+	}
+
+	private static bool CombinationKeyMapEqual(Dictionary<string, string> a, Dictionary<string, string> b)
+	{
+		if (a.Count != b.Count)
 		{
-			string key3 = item3.Key;
-			string value7 = item3.Value;
-			AddKey(key3, value7, bindingType);
+			return false;
 		}
+		using Dictionary<string, string>.Enumerator enumerator = a.GetEnumerator();
+		using Dictionary<string, string>.Enumerator enumerator2 = b.GetEnumerator();
+		while (enumerator.MoveNext() && enumerator2.MoveNext())
+		{
+			if (enumerator.Current.Key != enumerator2.Current.Key || enumerator.Current.Value != enumerator2.Current.Value)
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public void AddKey(string mainKeyName, string secondaryKeyName, EInputBindingType bindingType)
@@ -864,7 +790,7 @@ public class InputCombinationActionBinding
 		{
 			dictionary = value;
 		}
-		if (dictionary == null && ConfigBindingType == EInputBindingType.Original && KeyMapToBindingTypeMap.TryGetValue(ConfigBindingType, out Dictionary<string, string> value2))
+		if (dictionary == null && NoLinq.Contains<int>(ConfigBindingTypes, 0) && KeyMapToBindingTypeMap.TryGetValue(EInputBindingType.Original, out Dictionary<string, string> value2))
 		{
 			dictionary = value2;
 		}
@@ -874,9 +800,9 @@ public class InputCombinationActionBinding
 	private Dictionary<string, string>? GetSuitablePcKeyMap(EInputBindingType bindingType)
 	{
 		PcKeysMapToBindingTypeMap.TryGetValue(bindingType, out Dictionary<string, string> value);
-		if (value == null && ConfigBindingType == EInputBindingType.Original)
+		if (value == null && NoLinq.Contains<int>(ConfigBindingTypes, 0))
 		{
-			PcKeysMapToBindingTypeMap.TryGetValue(ConfigBindingType, out value);
+			PcKeysMapToBindingTypeMap.TryGetValue(EInputBindingType.Original, out value);
 		}
 		return value;
 	}
@@ -884,7 +810,7 @@ public class InputCombinationActionBinding
 	private Dictionary<string, string>? GetSuitableGamepadKeyMap(EInputBindingType bindingType)
 	{
 		GamepadKeysMapToBindingTypeMap.TryGetValue(bindingType, out Dictionary<string, string> value);
-		if (value == null && ConfigBindingType == EInputBindingType.Original)
+		if (value == null && NoLinq.Contains<int>(ConfigBindingTypes, 0))
 		{
 			GamepadKeysMapToBindingTypeMap.TryGetValue(EInputBindingType.Original, out value);
 		}

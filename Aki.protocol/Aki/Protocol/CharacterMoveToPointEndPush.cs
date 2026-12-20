@@ -11,11 +11,11 @@ public sealed class CharacterMoveToPointEndPush : IMessage<CharacterMoveToPointE
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 15;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int IsInterruptFieldNumber = 14;
+	public const int IsInterruptFieldNumber = 7;
 
 	private bool isInterrupt_;
 
@@ -153,12 +153,12 @@ public sealed class CharacterMoveToPointEndPush : IMessage<CharacterMoveToPointE
 	{
 		if (IsInterrupt)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)56);
 			output.WriteBool(IsInterrupt);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class CharacterMoveToPointEndPush : IMessage<CharacterMoveToPointE
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
+			case 56u:
 				IsInterrupt = input.ReadBool();
 				break;
-			case 120u:
+			case 88u:
 				EntityId = input.ReadInt64();
 				break;
 			}

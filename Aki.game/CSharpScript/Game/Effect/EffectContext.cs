@@ -20,6 +20,8 @@ public class EffectContext
 
 	public bool EndInnerAnimNotifyStatesOnStop { get; set; }
 
+	public bool EndInnerAnimNotifyStatesOnStopInUi { get; set; }
+
 	public EHitEffectType HitEffectType { get; set; }
 
 	public Nullable AnsSlotName

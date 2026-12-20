@@ -13,9 +13,9 @@ public sealed class PayShopItemUpdateRequest : IMessage<PayShopItemUpdateRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ShopItemIdsFieldNumber = 11;
+	public const int ShopItemIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_shopItemIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_shopItemIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> shopItemIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PayShopItemUpdateRequest : IMessage<PayShopItemUpdateRequest
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88 && num != 90)
+			if (num != 8 && num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

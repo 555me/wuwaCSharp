@@ -11,7 +11,7 @@ public sealed class JoinSceneNotifyConfirmRequest : IMessage<JoinSceneNotifyConf
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SceneTraceIdFieldNumber = 10;
+	public const int SceneTraceIdFieldNumber = 12;
 
 	private long sceneTraceId_;
 
@@ -126,7 +126,7 @@ public sealed class JoinSceneNotifyConfirmRequest : IMessage<JoinSceneNotifyConf
 	{
 		if (SceneTraceId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(SceneTraceId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class JoinSceneNotifyConfirmRequest : IMessage<JoinSceneNotifyConf
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

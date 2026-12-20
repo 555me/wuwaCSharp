@@ -11,7 +11,7 @@ public sealed class PinballBonusFullWinRequest : IMessage<PinballBonusFullWinReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PayloadFieldNumber = 6;
+	public const int PayloadFieldNumber = 15;
 
 	private PinballSettlePayload payload_;
 
@@ -126,7 +126,7 @@ public sealed class PinballBonusFullWinRequest : IMessage<PinballBonusFullWinReq
 	{
 		if (payload_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)Payload);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class PinballBonusFullWinRequest : IMessage<PinballBonusFullWinReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -13,17 +13,17 @@ public sealed class FloroRanchPlaySelectCardGroupRequest : IMessage<FloroRanchPl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 1;
+	public const int SubInsIdFieldNumber = 14;
 
 	private int subInsId_;
 
-	public const int CardIdFieldNumber = 2;
+	public const int CardIdFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_cardId_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_cardId_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> cardId_ = new RepeatedField<int>();
 
@@ -169,16 +169,16 @@ public sealed class FloroRanchPlaySelectCardGroupRequest : IMessage<FloroRanchPl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SubInsId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SubInsId);
-		}
-		cardId_.WriteTo(ref output, _repeated_cardId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
+		}
+		cardId_.WriteTo(ref output, _repeated_cardId_codec);
+		if (SubInsId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(SubInsId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,15 +245,15 @@ public sealed class FloroRanchPlaySelectCardGroupRequest : IMessage<FloroRanchPl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SubInsId = input.ReadInt32();
+			case 40u:
+				ActivityId = input.ReadInt32();
 				break;
-			case 16u:
-			case 18u:
+			case 88u:
+			case 90u:
 				cardId_.AddEntriesFrom(ref input, _repeated_cardId_codec);
 				break;
-			case 104u:
-				ActivityId = input.ReadInt32();
+			case 112u:
+				SubInsId = input.ReadInt32();
 				break;
 			}
 		}

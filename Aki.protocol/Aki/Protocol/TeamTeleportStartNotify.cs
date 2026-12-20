@@ -11,11 +11,11 @@ public sealed class TeamTeleportStartNotify : IMessage<TeamTeleportStartNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 9;
+	public const int PlayerIdFieldNumber = 4;
 
 	private int playerId_;
 
-	public const int TimeoutSecFieldNumber = 11;
+	public const int TimeoutSecFieldNumber = 8;
 
 	private int timeoutSec_;
 
@@ -153,12 +153,12 @@ public sealed class TeamTeleportStartNotify : IMessage<TeamTeleportStartNotify>,
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PlayerId);
 		}
 		if (TimeoutSec != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(TimeoutSec);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TeamTeleportStartNotify : IMessage<TeamTeleportStartNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 32u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 88u:
+			case 64u:
 				TimeoutSec = input.ReadInt32();
 				break;
 			}

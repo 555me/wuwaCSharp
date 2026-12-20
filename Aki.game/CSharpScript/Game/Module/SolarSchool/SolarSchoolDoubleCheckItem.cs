@@ -286,7 +286,7 @@ public class SolarSchoolDoubleCheckItem : UiPanelBase
 					num = val.ExecuteConditionGroupId;
 				}
 				reference = ("conditionGroupId", num);
-				instance3.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为不可执行但缺少提示文本，检查行为等级行与条件组 HintText", (ReadOnlySpan<(string, object)>)buffer);
+				instance3.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为不可执行但缺少提示文本，检查行为等级行与条件组 HintText", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return false;
 		}

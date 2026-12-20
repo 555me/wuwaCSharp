@@ -20,5 +20,6 @@ public enum EBulletAction
 	DelayDestroyBullet,
 	SceneInteract,
 	UpdateKfc,
+	DestroyOnReachDest,
 	MAX
 }

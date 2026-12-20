@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct KingShipBuff : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ParamMapCache;
+	private Dictionary<int, int>? ParamMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -252,13 +251,7 @@ public struct KingShipBuff : IFlatbufferObject
 	{
 		if (ParamMapCache == null)
 		{
-			ParamMapCache = ParamMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ParamMapCache = ParamMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetParamMapFrozenDict()
-	{
-		EnsureParamMapCacheIfNeeded();
-		return ParamMapCache;
 	}
 }

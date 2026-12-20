@@ -772,7 +772,7 @@ public class FloroRanchGamePlayView(UiViewInfo info) : UiViewBase(info)
 					}
 					goto IL_0131;
 				}
-				Log.Instance.Error((ELogModule)245, (ELogAuthor)79, $"TerrainItem index is out of range: {_003C_003E8__1.point}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)248, (ELogAuthor)79, $"TerrainItem index is out of range: {_003C_003E8__1.point}", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0131:
 				val.GetResult();
@@ -884,7 +884,7 @@ public class FloroRanchGamePlayView(UiViewInfo info) : UiViewBase(info)
 					}
 					goto IL_0169;
 				}
-				Log.Instance.Error((ELogModule)245, (ELogAuthor)79, $"ToyItem index is out of range: {_003C_003E8__1.point}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)248, (ELogAuthor)79, $"ToyItem index is out of range: {_003C_003E8__1.point}", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0169:
 				val.GetResult();
@@ -2170,7 +2170,7 @@ public class FloroRanchGamePlayView(UiViewInfo info) : UiViewBase(info)
 		}
 		player = SpeedList[CurSpeedIndex];
 		LocalStorage.SetPlayer(ELocalStoragePlayerKey.FloroRanchSpeed, player);
-		Log.Instance.Info((ELogModule)245, (ELogAuthor)79, $"speed: {player}, CurSpeedIndex: {CurSpeedIndex}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)248, (ELogAuthor)79, $"speed: {player}, CurSpeedIndex: {CurSpeedIndex}", default(ReadOnlySpan<(string, object)>));
 		FloroRanchGamePlayModel.Instance.SetTimeDilation(player);
 		if (player == 50)
 		{

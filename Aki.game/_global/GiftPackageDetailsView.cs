@@ -70,15 +70,15 @@ public class GiftPackageDetailsView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 		private void MoveNext()
 		{
-			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -98,7 +98,7 @@ public class GiftPackageDetailsView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					if (entry != null)
 					{
-						LguiResourceManager.Instance.LoadPrefabByResourceId(entry.Resource, null, (AActor? actor, string str, ELguiLoadResultType resultType) =>
+						LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync(entry.Resource, null, (AActor? actor, string str, ELguiLoadResultType resultType) =>
 						{
 							//IL_0027: Unknown result type (might be due to invalid IL or missing references)
 							//IL_004b: Unknown result type (might be due to invalid IL or missing references)
@@ -107,11 +107,11 @@ public class GiftPackageDetailsView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 							{
 								promise.SetResult(true);
 							})));
-						});
+						}, "js_undefined", (EResourceLoadPriority)100);
 					}
 					else
 					{
-						LguiResourceManager.Instance.LoadPrefabByResourceId("UiItem_ShopItem", null, (AActor? actor, string str, ELguiLoadResultType resultType) =>
+						LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync("UiItem_ShopItem", null, (AActor? actor, string str, ELguiLoadResultType resultType) =>
 						{
 							//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 							//IL_0040: Unknown result type (might be due to invalid IL or missing references)
@@ -120,7 +120,7 @@ public class GiftPackageDetailsView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 							{
 								promise.SetResult(true);
 							})));
-						});
+						}, "js_undefined", (EResourceLoadPriority)100);
 					}
 					val = promise.Promise.GetAwaiter();
 					if (!val.IsCompleted)

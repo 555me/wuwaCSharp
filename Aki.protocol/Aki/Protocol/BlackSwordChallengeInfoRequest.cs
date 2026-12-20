@@ -11,7 +11,7 @@ public sealed class BlackSwordChallengeInfoRequest : IMessage<BlackSwordChalleng
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeIdFieldNumber = 14;
+	public const int ChallengeIdFieldNumber = 2;
 
 	private int challengeId_;
 
@@ -126,7 +126,7 @@ public sealed class BlackSwordChallengeInfoRequest : IMessage<BlackSwordChalleng
 	{
 		if (ChallengeId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ChallengeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BlackSwordChallengeInfoRequest : IMessage<BlackSwordChalleng
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

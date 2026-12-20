@@ -112,7 +112,7 @@ public class DisjointSet<TKey> where TKey : IEquatable<TKey>
 		{
 			return null;
 		}
-		return value.AsReadOnly();
+		return value;
 	}
 
 	public bool Has(TKey key)

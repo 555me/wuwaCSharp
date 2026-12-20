@@ -9,7 +9,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.Character")]
-[UnrealStructLayout(1808, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1808)]
+[UnrealStructLayout(1824, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1824)]
 public class ACharacter : APawn, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 40)]

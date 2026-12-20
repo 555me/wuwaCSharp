@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public class WeakSet<T> where T : class
+public sealed class WeakSet<T> : WeakSetBase where T : class
 {
 	private struct Entry
 	{

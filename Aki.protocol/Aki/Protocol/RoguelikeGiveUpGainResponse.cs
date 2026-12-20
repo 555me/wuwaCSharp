@@ -13,17 +13,17 @@ public sealed class RoguelikeGiveUpGainResponse : IMessage<RoguelikeGiveUpGainRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BindIdFieldNumber = 8;
+	public const int BindIdFieldNumber = 14;
 
 	private int bindId_;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemMapFieldNumber = 6;
+	public const int ItemMapFieldNumber = 12;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 50u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -169,15 +169,15 @@ public sealed class RoguelikeGiveUpGainResponse : IMessage<RoguelikeGiveUpGainRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
+		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (BindId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(BindId);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class RoguelikeGiveUpGainResponse : IMessage<RoguelikeGiveUpGainRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
-				break;
-			case 56u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 64u:
+			case 98u:
+				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
+				break;
+			case 112u:
 				BindId = input.ReadInt32();
 				break;
 			}

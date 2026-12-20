@@ -1,3 +1,4 @@
+using CSharpScript.Game.Module.Map.MapDefine;
 using CSharpScript.Game.Module.Map.Mark;
 using CSharpScript.Game.Module.Map.Marks.MarkItem;
 using CSharpScript.Game.Module.Map.Marks.MarkItemView.Handles;
@@ -30,11 +31,18 @@ public class TreasureBoxDetectorMarkItemView(TreasureBoxDetectorMarkItem holder)
 
 	public override void SetScale(float scale)
 	{
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
 		if (IsHolderValid())
 		{
-			TempRangeScale.Set((double)scale, (double)scale, (double)scale);
-			((USceneComponent)RootItem).D_SetWorldScale3D(TempRangeScale.ToUeVector(false));
+			if (Holder.MapType == EMapType.MiniMap)
+			{
+				base.SetScale(scale);
+			}
+			else
+			{
+				TempRangeScale.Set((double)scale, (double)scale, (double)scale);
+				((USceneComponent)RootItem).D_SetWorldScale3D(TempRangeScale.ToUeVector(false));
+			}
 			TreasureBoxDetectorItemRangeHandle?.UpdateRangeScale();
 		}
 	}

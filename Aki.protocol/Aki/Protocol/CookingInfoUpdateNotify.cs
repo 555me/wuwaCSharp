@@ -11,7 +11,7 @@ public sealed class CookingInfoUpdateNotify : IMessage<CookingInfoUpdateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CookingInfoFieldNumber = 4;
+	public const int CookingInfoFieldNumber = 11;
 
 	private CookingInfo cookingInfo_;
 
@@ -126,7 +126,7 @@ public sealed class CookingInfoUpdateNotify : IMessage<CookingInfoUpdateNotify>,
 	{
 		if (cookingInfo_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)CookingInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class CookingInfoUpdateNotify : IMessage<CookingInfoUpdateNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

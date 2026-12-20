@@ -11,11 +11,11 @@ public sealed class RoleFavorNewCanUnLockNotify : IMessage<RoleFavorNewCanUnLock
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemTypeFieldNumber = 11;
+	public const int ItemTypeFieldNumber = 8;
 
 	private FavorItemType itemType_;
 
-	public const int RoleIdFieldNumber = 10;
+	public const int RoleIdFieldNumber = 4;
 
 	private int roleId_;
 
@@ -178,19 +178,19 @@ public sealed class RoleFavorNewCanUnLockNotify : IMessage<RoleFavorNewCanUnLock
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(RoleId);
+		}
 		if (CanUnLockId != 0)
 		{
 			output.WriteRawTag((byte)48);
 			output.WriteInt32(CanUnLockId);
 		}
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(RoleId);
-		}
 		if (ItemType != FavorItemType.Word)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ItemType);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class RoleFavorNewCanUnLockNotify : IMessage<RoleFavorNewCanUnLock
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 32u:
+				RoleId = input.ReadInt32();
+				break;
 			case 48u:
 				CanUnLockId = input.ReadInt32();
 				break;
-			case 80u:
-				RoleId = input.ReadInt32();
-				break;
-			case 88u:
+			case 64u:
 				ItemType = (FavorItemType)input.ReadEnum();
 				break;
 			}

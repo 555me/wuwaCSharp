@@ -11,15 +11,15 @@ public sealed class ANStartPush : IMessage<ANStartPush>, IMessage, IEquatable<AN
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 3;
+	public const int SkillIdFieldNumber = 2;
 
 	private long skillId_;
 
-	public const int MontageIndexFieldNumber = 14;
+	public const int MontageIndexFieldNumber = 13;
 
 	private int montageIndex_;
 
-	public const int AnIndexFieldNumber = 13;
+	public const int AnIndexFieldNumber = 15;
 
 	private int anIndex_;
 
@@ -180,18 +180,18 @@ public sealed class ANStartPush : IMessage<ANStartPush>, IMessage, IEquatable<AN
 	{
 		if (SkillId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(SkillId);
-		}
-		if (AnIndex != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(AnIndex);
 		}
 		if (MontageIndex != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(MontageIndex);
+		}
+		if (AnIndex != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(AnIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class ANStartPush : IMessage<ANStartPush>, IMessage, IEquatable<AN
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 16u:
 				SkillId = input.ReadInt64();
 				break;
 			case 104u:
-				AnIndex = input.ReadInt32();
-				break;
-			case 112u:
 				MontageIndex = input.ReadInt32();
+				break;
+			case 120u:
+				AnIndex = input.ReadInt32();
 				break;
 			}
 		}

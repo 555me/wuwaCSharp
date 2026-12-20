@@ -32,7 +32,7 @@ public class BaseGravityComponent : EntityComponent
 		MoveComp = ((EntityComponent)this).Entity.GetComponent<BaseMoveComponent>();
 		if (MoveComp == null)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)4, "[BaseGravityComponent] BaseMoveComponent not found", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)4, "[BaseGravityComponent] BaseMoveComponent not found", default(ReadOnlySpan<(string, object)>));
 		}
 		InitGravityDirect();
 		return true;
@@ -67,7 +67,7 @@ public class BaseGravityComponent : EntityComponent
 		}
 	}
 
-	public void SetGravityByPriority(int priority, IVector direction, bool clearGround = true, float overrideSmoothTime = -1f, bool withoutRotate = false)
+	public void SetGravityByPriority(int priority, IVector direction, bool clearGround = true, float overrideSmoothTime = -1f, bool withoutRotate = false, bool clearInput = true)
 	{
 		if (!GravitySlots.TryGetValue(priority, out GravitySlot value))
 		{
@@ -76,7 +76,7 @@ public class BaseGravityComponent : EntityComponent
 		}
 		value.Direction.Set(((IVector2D)direction).X, ((IVector2D)direction).Y, direction.Z);
 		value.Active = true;
-		EvaluateAndApply(clearGround, overrideSmoothTime, withoutRotate);
+		EvaluateAndApply(clearGround, overrideSmoothTime, withoutRotate, clearInput);
 	}
 
 	public void StopGravityByPriority(int priority, bool clearGround = true, float overrideSmoothTime = -1f, bool withoutRotate = false)
@@ -116,7 +116,7 @@ public class BaseGravityComponent : EntityComponent
 		return false;
 	}
 
-	private void EvaluateAndApply(bool clearGround, float overrideSmoothTime, bool withoutRotate)
+	private void EvaluateAndApply(bool clearGround, float overrideSmoothTime, bool withoutRotate, bool clearInput = true)
 	{
 		int? num = null;
 		foreach (var (num3, gravitySlot2) in GravitySlots)
@@ -130,15 +130,15 @@ public class BaseGravityComponent : EntityComponent
 		if (num.HasValue)
 		{
 			GravitySlot gravitySlot3 = GravitySlots[num.Value];
-			ApplyGravityToMoveComp(gravitySlot3.Direction, clearGround, overrideSmoothTime, withoutRotate);
+			ApplyGravityToMoveComp(gravitySlot3.Direction, clearGround, overrideSmoothTime, withoutRotate, clearInput);
 		}
 		else
 		{
-			ApplyGravityToMoveComp(DefaultGravityDirect, clearGround, overrideSmoothTime, withoutRotate);
+			ApplyGravityToMoveComp(DefaultGravityDirect, clearGround, overrideSmoothTime, withoutRotate, clearInput);
 		}
 	}
 
-	protected virtual void ApplyGravityToMoveComp(Vector direction, bool clearGround = true, float overrideSmoothTime = -1f, bool withoutRotate = false)
+	protected virtual void ApplyGravityToMoveComp(Vector direction, bool clearGround = true, float overrideSmoothTime = -1f, bool withoutRotate = false, bool clearInput = true)
 	{
 		if (MoveComp != null)
 		{
@@ -148,7 +148,7 @@ public class BaseGravityComponent : EntityComponent
 			}
 			else
 			{
-				MoveComp.SetGravityDirectByNumber(direction.X, direction.Y, direction.Z, clearGround, overrideSmoothTime);
+				MoveComp.SetGravityDirectByNumber(direction.X, direction.Y, direction.Z, clearGround, overrideSmoothTime, clearInput);
 			}
 		}
 	}

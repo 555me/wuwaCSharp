@@ -11,11 +11,11 @@ public sealed class MotorTechTreeSwitchResponse : IMessage<MotorTechTreeSwitchRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int TreeInUseFieldNumber = 1;
+	public const int TreeInUseFieldNumber = 15;
 
 	private int treeInUse_;
 
@@ -151,15 +151,15 @@ public sealed class MotorTechTreeSwitchResponse : IMessage<MotorTechTreeSwitchRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeInUse != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(TreeInUse);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (TreeInUse != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(TreeInUse);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class MotorTechTreeSwitchResponse : IMessage<MotorTechTreeSwitchRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				TreeInUse = input.ReadInt32();
-				break;
-			case 40u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 120u:
+				TreeInUse = input.ReadInt32();
 				break;
 			}
 		}

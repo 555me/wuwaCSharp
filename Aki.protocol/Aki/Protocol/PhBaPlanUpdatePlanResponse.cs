@@ -11,11 +11,11 @@ public sealed class PhBaPlanUpdatePlanResponse : IMessage<PhBaPlanUpdatePlanResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 6;
+	public const int CodeFieldNumber = 5;
 
 	private ErrorCode code_;
 
-	public const int SelfPlanCodeFieldNumber = 7;
+	public const int SelfPlanCodeFieldNumber = 12;
 
 	private string selfPlanCode_ = "";
 
@@ -153,12 +153,12 @@ public sealed class PhBaPlanUpdatePlanResponse : IMessage<PhBaPlanUpdatePlanResp
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)Code);
 		}
 		if (SelfPlanCode.Length != 0)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)98);
 			output.WriteString(SelfPlanCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PhBaPlanUpdatePlanResponse : IMessage<PhBaPlanUpdatePlanResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 40u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 58u:
+			case 98u:
 				SelfPlanCode = input.ReadString();
 				break;
 			}

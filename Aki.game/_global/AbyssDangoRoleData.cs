@@ -110,7 +110,7 @@ public class AbyssDangoRoleData
 	{
 		if (incIdList.Count < 9)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)76, "团子插槽信息不足", new ReadOnlySpan<(string, object)>(("dangoId", (object)Id)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)76, "团子插槽信息不足", new ReadOnlySpan<(string, object)>(("dangoId", (object)Id)));
 		}
 		for (int i = 0; i < 9; i++)
 		{
@@ -417,7 +417,7 @@ public class AbyssDangoRoleData
 		Nullable dangoLevelConfigByLevelAndGroupId2 = DangoAbyssConfig.Instance.GetDangoLevelConfigByLevelAndGroupId(newLevel - 1, GetLevelGroupId());
 		if (!dangoLevelConfigByLevelAndGroupId.HasValue || !dangoLevelConfigByLevelAndGroupId2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)76, "获取团子升级信息错误，检查配置表", new ReadOnlySpan<(string, object)>(("level", (object)newLevel)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)76, "获取团子升级信息错误，检查配置表", new ReadOnlySpan<(string, object)>(("level", (object)newLevel)));
 			return 0;
 		}
 		AbyssRoleLevel value = dangoLevelConfigByLevelAndGroupId.Value;

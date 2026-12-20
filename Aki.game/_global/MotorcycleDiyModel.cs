@@ -801,6 +801,7 @@ public class MotorcycleDiyModel : ModelBase
 			}
 		}
 		EventSystem.Instance.Emit(EEventName.MotorDiyInfoRedDotUpdate);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 	}
 
 	public void CheckRedDotForAnyItem(int itemId)
@@ -809,6 +810,7 @@ public class MotorcycleDiyModel : ModelBase
 		{
 			RedDotCache.Remove(itemId);
 			EventSystem.Instance.Emit(EEventName.MotorDiyInfoRedDotUpdate);
+			EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		}
 	}
 
@@ -1392,6 +1394,7 @@ public class MotorcycleDiyModel : ModelBase
 			TryInitSceneRedDotInfo();
 			SceneRedDotCache?.Add(sceneId);
 			EventSystem.Instance.Emit(EEventName.MotorDiySceneItemUpdate);
+			EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 		}
 	}
 
@@ -1419,6 +1422,19 @@ public class MotorcycleDiyModel : ModelBase
 			}
 		}
 		return result;
+	}
+
+	public bool IsEquippedSkinEditable()
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		Nullable motorSkinConfig = MotorDiyConfig.Instance.GetMotorSkinConfig(CurSkinId);
+		if (motorSkinConfig.HasValue)
+		{
+			MotorSkin value = motorSkinConfig.Value;
+			return value.Editable;
+		}
+		return false;
 	}
 
 	public MotorcycleDiySkinEquipRecord? GetSkinSuitRecord(int skinId)

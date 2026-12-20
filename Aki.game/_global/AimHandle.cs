@@ -292,7 +292,7 @@ public class AimHandle : HudUnitHandleBase
 		}
 		catch (Exception item)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)21, "AimTraceHitResultHandle异常", new ReadOnlySpan<(string, object)>(("error", (object)item)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)21, "AimTraceHitResultHandle异常", new ReadOnlySpan<(string, object)>(("error", (object)item)));
 		}
 	}
 

@@ -17,9 +17,9 @@ public sealed class AchievementUpdateResponse : IMessage<AchievementUpdateRespon
 
 	private ErrorCode errorCode_;
 
-	public const int AchievementEntryListFieldNumber = 11;
+	public const int AchievementEntryListFieldNumber = 12;
 
-	private static readonly FieldCodec<AchievementEntry> _repeated_achievementEntryList_codec = FieldCodec.ForMessage<AchievementEntry>(90u, AchievementEntry.Parser);
+	private static readonly FieldCodec<AchievementEntry> _repeated_achievementEntryList_codec = FieldCodec.ForMessage<AchievementEntry>(98u, AchievementEntry.Parser);
 
 	private readonly RepeatedField<AchievementEntry> achievementEntryList_ = new RepeatedField<AchievementEntry>();
 
@@ -208,7 +208,7 @@ public sealed class AchievementUpdateResponse : IMessage<AchievementUpdateRespon
 			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 90u:
+			case 98u:
 				achievementEntryList_.AddEntriesFrom(ref input, _repeated_achievementEntryList_codec);
 				break;
 			}

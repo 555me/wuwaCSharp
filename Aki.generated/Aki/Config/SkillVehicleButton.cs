@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,13 +9,13 @@ public struct SkillVehicleButton : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? AttributeIdTagMapCache;
+	private Dictionary<int, IntArray>? AttributeIdTagMapCache;
 
-	private FrozenDictionary<int, IntArray>? DisableSkillIdTagsCache;
+	private Dictionary<int, IntArray>? DisableSkillIdTagsCache;
 
-	private FrozenDictionary<int, int>? DynamicEffectTagMapCache;
+	private Dictionary<int, int>? DynamicEffectTagMapCache;
 
-	private FrozenDictionary<int, int>? SkillIdTagMapCache;
+	private Dictionary<int, int>? SkillIdTagMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -870,7 +869,7 @@ public struct SkillVehicleButton : IFlatbufferObject
 	{
 		if (AttributeIdTagMapCache == null)
 		{
-			AttributeIdTagMapCache = AttributeIdTagMapIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			AttributeIdTagMapCache = AttributeIdTagMapIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -878,7 +877,7 @@ public struct SkillVehicleButton : IFlatbufferObject
 	{
 		if (DisableSkillIdTagsCache == null)
 		{
-			DisableSkillIdTagsCache = DisableSkillIdTagsIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			DisableSkillIdTagsCache = DisableSkillIdTagsIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
 	}
 
@@ -886,7 +885,7 @@ public struct SkillVehicleButton : IFlatbufferObject
 	{
 		if (DynamicEffectTagMapCache == null)
 		{
-			DynamicEffectTagMapCache = DynamicEffectTagMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DynamicEffectTagMapCache = DynamicEffectTagMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -894,31 +893,7 @@ public struct SkillVehicleButton : IFlatbufferObject
 	{
 		if (SkillIdTagMapCache == null)
 		{
-			SkillIdTagMapCache = SkillIdTagMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			SkillIdTagMapCache = SkillIdTagMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetAttributeIdTagMapFrozenDict()
-	{
-		EnsureAttributeIdTagMapCacheIfNeeded();
-		return AttributeIdTagMapCache;
-	}
-
-	public FrozenDictionary<int, IntArray> GetDisableSkillIdTagsFrozenDict()
-	{
-		EnsureDisableSkillIdTagsCacheIfNeeded();
-		return DisableSkillIdTagsCache;
-	}
-
-	public FrozenDictionary<int, int> GetDynamicEffectTagMapFrozenDict()
-	{
-		EnsureDynamicEffectTagMapCacheIfNeeded();
-		return DynamicEffectTagMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetSkillIdTagMapFrozenDict()
-	{
-		EnsureSkillIdTagMapCacheIfNeeded();
-		return SkillIdTagMapCache;
 	}
 }

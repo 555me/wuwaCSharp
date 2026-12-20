@@ -13,9 +13,9 @@ public sealed class MotorFightTaskUpdateNotify : IMessage<MotorFightTaskUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 5;
+	public const int TaskFieldNumber = 13;
 
-	private static readonly FieldCodec<ConditionTask> _repeated_task_codec = FieldCodec.ForMessage<ConditionTask>(42u, ConditionTask.Parser);
+	private static readonly FieldCodec<ConditionTask> _repeated_task_codec = FieldCodec.ForMessage<ConditionTask>(106u, ConditionTask.Parser);
 
 	private readonly RepeatedField<ConditionTask> task_ = new RepeatedField<ConditionTask>();
 
@@ -160,7 +160,7 @@ public sealed class MotorFightTaskUpdateNotify : IMessage<MotorFightTaskUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

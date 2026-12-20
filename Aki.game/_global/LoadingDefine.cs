@@ -29,13 +29,15 @@ public class LoadingDefine
 	}
 
 	[StaticVariableRuleIgnore]
-	public static readonly EUiViewName[] loadingViewList = new EUiViewName[5]
+	public static readonly EUiViewName[] loadingViewList = new EUiViewName[7]
 	{
 		EUiViewName.LoadingView,
 		EUiViewName.RacingBetsLoadingView,
 		EUiViewName.DangoAbyssWorldLoadingView,
 		EUiViewName.RoleLoadingView,
-		EUiViewName.PhantomArenaCardBattleLoadingView
+		EUiViewName.PhantomArenaCardBattleLoadingView,
+		EUiViewName.DarkTideLoadingView,
+		EUiViewName.DiceGameBattleLoadingView
 	};
 
 	[StaticVariableRuleIgnore]
@@ -81,6 +83,16 @@ public class LoadingDefine
 		[EDungeonSubType.PinballBattle] = new DungeonLoadingData
 		{
 			View = EUiViewName.PinballLoadingView,
+			IgnoreExitLoading = true
+		},
+		[EDungeonSubType.DiceGame] = new DungeonLoadingData
+		{
+			View = EUiViewName.DiceGameBattleLoadingView,
+			IgnoreExitLoading = true
+		},
+		[EDungeonSubType.DarkTide] = new DungeonLoadingData
+		{
+			View = EUiViewName.DarkTideLoadingView,
 			IgnoreExitLoading = true
 		}
 	};

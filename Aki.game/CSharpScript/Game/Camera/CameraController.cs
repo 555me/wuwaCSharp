@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Character.BaseCharacter.Camera;
 using AkiClient.Game.Aki.Data.Camera;
@@ -43,7 +44,10 @@ public class CameraController : ControllerBase
 	private static readonly int ConstrainAspectRatioGameplayTag;
 
 	[StaticVariableRuleIgnore]
-	private static readonly string[] SeparateCameraDisabledCvars;
+	private static readonly (string Cvar, string SplitScreenValue)[] SeparateCameraDisabledCvars;
+
+	[StaticVariableRuleIgnore]
+	private static readonly (string Cvar, string SplitScreenValue)[] SeparateCameraAnimationCvars;
 
 	[StaticVariableRuleIgnore]
 	public static readonly FViewTargetTransitionParams ViewTargetTransitionParams;
@@ -62,7 +66,11 @@ public class CameraController : ControllerBase
 	[StaticVariableRuleIgnore]
 	private static readonly Vector2D TmpVector2D4;
 
-	private readonly Dictionary<string, int> CachedFrameGenCvarValues = new Dictionary<string, int>();
+	private readonly Dictionary<string, string> CachedFrameGenCvarValues = new Dictionary<string, string>();
+
+	private readonly Dictionary<string, string> CachedAnimationCvarValues = new Dictionary<string, string>();
+
+	private int BlendingSeparateCameraCount;
 
 	private bool CameraModeMutex;
 
@@ -116,17 +124,65 @@ public class CameraController : ControllerBase
 		}
 	}
 
+	private void CacheAndDisableAnimationCvars()
+	{
+		if (CachedAnimationCvarValues.Count <= 0)
+		{
+			(string, string)[] separateCameraAnimationCvars = SeparateCameraAnimationCvars;
+			for (int i = 0; i < separateCameraAnimationCvars.Length; i++)
+			{
+				(string, string) tuple = separateCameraAnimationCvars[i];
+				string item = tuple.Item1;
+				string item2 = tuple.Item2;
+				string text = UKismetSystemLibrary.GetConsoleVariableFloatValue(item).ToString("0.######", CultureInfo.InvariantCulture);
+				CachedAnimationCvarValues[item] = text;
+				Log.Instance.Info((ELogModule)28, (ELogAuthor)58, "[分屏相机]缓存动画期CVar", new ReadOnlySpan<(string, object)>((item, (object)text)));
+				UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_String(item, item2);
+			}
+		}
+	}
+
+	private void RestoreAnimationCvars()
+	{
+		if (CachedAnimationCvarValues.Count <= 0)
+		{
+			return;
+		}
+		foreach (KeyValuePair<string, string> cachedAnimationCvarValue in CachedAnimationCvarValues)
+		{
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_String(cachedAnimationCvarValue.Key, cachedAnimationCvarValue.Value);
+		}
+		CachedAnimationCvarValues.Clear();
+		Log.Instance.Info((ELogModule)28, (ELogAuthor)58, "[分屏相机]还原动画期CVar", default(ReadOnlySpan<(string, object)>));
+	}
+
+	private void EndAnimationCvarReservation(CameraModelInstance? model)
+	{
+		if (model != null && model.HasAnimationCvarReservation)
+		{
+			model.HasAnimationCvarReservation = false;
+			if (--BlendingSeparateCameraCount <= 0)
+			{
+				BlendingSeparateCameraCount = 0;
+				RestoreAnimationCvars();
+			}
+		}
+	}
+
 	private void CacheAndDisableFrameGenCvars()
 	{
 		if (CachedFrameGenCvarValues.Count <= 0)
 		{
-			string[] separateCameraDisabledCvars = SeparateCameraDisabledCvars;
-			foreach (string text in separateCameraDisabledCvars)
+			(string, string)[] separateCameraDisabledCvars = SeparateCameraDisabledCvars;
+			for (int i = 0; i < separateCameraDisabledCvars.Length; i++)
 			{
-				int consoleVariableIntValue = UKismetSystemLibrary.GetConsoleVariableIntValue(text);
-				CachedFrameGenCvarValues[text] = consoleVariableIntValue;
-				Log.Instance.Info((ELogModule)28, (ELogAuthor)58, "[分屏相机]缓存帧生成CVar", new ReadOnlySpan<(string, object)>((text, (object)consoleVariableIntValue)));
-				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, text + " 0", (APlayerController)null);
+				(string, string) tuple = separateCameraDisabledCvars[i];
+				string item = tuple.Item1;
+				string item2 = tuple.Item2;
+				string text = UKismetSystemLibrary.GetConsoleVariableFloatValue(item).ToString("0.######", CultureInfo.InvariantCulture);
+				CachedFrameGenCvarValues[item] = text;
+				Log.Instance.Info((ELogModule)28, (ELogAuthor)58, "[分屏相机]缓存帧生成CVar", new ReadOnlySpan<(string, object)>((item, (object)text)));
+				UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_String(item, item2);
 			}
 			GameSettingsDeviceRender.Instance.TemporaryDisableDLSSG("Separate_Camera");
 		}
@@ -138,9 +194,9 @@ public class CameraController : ControllerBase
 		{
 			return;
 		}
-		foreach (KeyValuePair<string, int> cachedFrameGenCvarValue in CachedFrameGenCvarValues)
+		foreach (KeyValuePair<string, string> cachedFrameGenCvarValue in CachedFrameGenCvarValues)
 		{
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"{cachedFrameGenCvarValue.Key} {cachedFrameGenCvarValue.Value}", (APlayerController)null);
+			UKuroStaticLibrary.SetConsoleVariableWithCurrentPriority_String(cachedFrameGenCvarValue.Key, cachedFrameGenCvarValue.Value);
 		}
 		CachedFrameGenCvarValues.Clear();
 		GameSettingsDeviceRender.Instance.CancelTemporaryDisableDLSSG("Separate_Camera");
@@ -171,14 +227,26 @@ public class CameraController : ControllerBase
 
 	public void FadeSeparateCamera(string cameraName, float fadeTime, Vector2D? targetViewLocation = null, Vector2D? targetViewSize = null, bool enableScissorOffset = false, UCurveFloat? curveFloat = null, Action? callback = null, bool enableLog = false)
 	{
-		CameraModelInstance cameraModelInstance = CameraModel.Instance.CreateSeparateCameraModel(cameraName);
+		CameraModelInstance mode = CameraModel.Instance.CreateSeparateCameraModel(cameraName);
 		Vector2D targetViewLocation2 = targetViewLocation ?? Vector2D.Create();
 		Vector2D targetViewSize2 = targetViewSize ?? Vector2D.Create();
 		if (enableLog)
 		{
 			Log.Instance.Info((ELogModule)28, (ELogAuthor)58, "[分屏相机]开始调整分屏", default(ReadOnlySpan<(string, object)>));
 		}
-		cameraModelInstance.SetTargetViewInfo(fadeTime, targetViewLocation2, targetViewSize2, enableScissorOffset, curveFloat, () =>
+		if (!mode.HasAnimationCvarReservation)
+		{
+			mode.HasAnimationCvarReservation = true;
+			if (++BlendingSeparateCameraCount == 1)
+			{
+				CacheAndDisableAnimationCvars();
+			}
+		}
+		mode.OnBlendStopped = () =>
+		{
+			EndAnimationCvarReservation(mode);
+		};
+		mode.SetTargetViewInfo(fadeTime, targetViewLocation2, targetViewSize2, enableScissorOffset, curveFloat, () =>
 		{
 			if (enableLog)
 			{
@@ -525,8 +593,10 @@ public class CameraController : ControllerBase
 
 	public Rotator GetCameraRotation(Rotator outRotator, string cameraName = "MainCamera")
 	{
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
 		outRotator.Reset();
 		CameraModelInstance separateCameraModel = CameraModel.Instance.GetSeparateCameraModel(cameraName);
 		if (separateCameraModel == null)
@@ -534,6 +604,12 @@ public class CameraController : ControllerBase
 			return outRotator;
 		}
 		FightCameraLogicComponent fightCameraLogicComponent = separateCameraModel.FightCamera?.LogicComponent;
+		if (fightCameraLogicComponent != null && fightCameraLogicComponent.CameraSpecialGameplayController?.CheckIsInSpecialGameplay(5) == true)
+		{
+			FRotator cameraRotation = separateCameraModel.PlayerCameraManager.GetCameraRotation();
+			outRotator.FromUeRotator(ref cameraRotation);
+			return outRotator;
+		}
 		if (separateCameraModel.CameraMode == ECustomCameraMode.LockOn && !separateCameraModel.IsInCameraModeBlending && fightCameraLogicComponent != null)
 		{
 			outRotator.FromUeRotator(fightCameraLogicComponent.CameraRotation);
@@ -889,13 +965,18 @@ public class CameraController : ControllerBase
 
 	private void UpdateCameraLayout(float deltaTime)
 	{
-		if (CameraModel.Instance.HasSeparateCamera())
+		if (!CameraModel.Instance.HasSeparateCamera())
 		{
-			CameraModel.Instance.ModelIterator((CameraModelInstance cameraModelInstance) =>
+			SeparateCameraLayout? separateCameraLayout = CameraModel.Instance.MainModel.SeparateCameraLayout;
+			if (separateCameraLayout == null || separateCameraLayout.CurrentBlendState != ESeparateBlendState.Blend)
 			{
-				cameraModelInstance.UpdateCameraLayout(deltaTime);
-			});
+				return;
+			}
 		}
+		CameraModel.Instance.ModelIterator((CameraModelInstance cameraModelInstance) =>
+		{
+			cameraModelInstance.UpdateCameraLayout(deltaTime);
+		});
 	}
 
 	private void UpdateCameraTransform()
@@ -1665,10 +1746,29 @@ public class CameraController : ControllerBase
 
 	static CameraController()
 	{
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Expected Obj, but got Unknown
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0168: Expected Obj, but got Unknown
 		ConstrainAspectRatioGameplayTag = GameplayTagDefine.EGameplayTagId["关卡.副本.跑酷副本.调节长宽比专用"];
-		SeparateCameraDisabledCvars = new string[7] { "r.NGX.DLSS.Enable", "r.Streamline.DLSSG.Enable", "r.FidelityFX.FSR3.Enabled", "r.FidelityFX.FI.Enabled", "r.Xess.Enabled", "r.XeFG.Enabled", "r.VolumetricCloud.MinMaxDepth" };
+		SeparateCameraDisabledCvars = new (string, string)[7]
+		{
+			("r.Streamline.DLSSG.Enable", "0"),
+			("r.FidelityFX.FSR.PrimaryUpscale", "0"),
+			("r.FidelityFX.FSR3.Enabled", "0"),
+			("r.FidelityFX.FI.Enabled", "0"),
+			("r.Xess.Enabled", "0"),
+			("r.XeFG.Enabled", "0"),
+			("r.VolumetricCloud.MinMaxDepth", "0")
+		};
+		SeparateCameraAnimationCvars = new (string, string)[7]
+		{
+			("r.NGX.DLSS.Enable", "0"),
+			("r.Kuro.Underwater.Enable", "0"),
+			("r.ninjafluidsimC.enable", "0"),
+			("r.MotionBlurQuality", "0"),
+			("r.KuroBakedCloud.Enable", "0"),
+			("r.Kuro.StamFluidGPU3D.Enable", "0"),
+			("r.Bloom.CacheKernelResizeTolerance", "0.05")
+		};
 		ViewTargetTransitionParams = new FViewTargetTransitionParams();
 		TmpVector2D1 = Vector2D.Create();
 		TmpVector2D2 = Vector2D.Create();

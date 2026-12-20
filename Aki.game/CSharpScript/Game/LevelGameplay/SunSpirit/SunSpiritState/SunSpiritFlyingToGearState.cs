@@ -63,11 +63,11 @@ public class SunSpiritFlyingToGearState : SunSpiritFlyingEffectState
 		base.OnEnter();
 		if (SunSpiritData.Transform == null || SunSpiritData.Transform.GetLocation().IsZero())
 		{
-			Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToGearState.OnEnter 找不到已有位置，重设飞行起点", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+			Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToGearState.OnEnter 找不到已有位置，重设飞行起点", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 			CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 			if (characterActorComponent == null)
 			{
-				Log.Instance.Warn((ELogModule)317, (ELogAuthor)40, "日灵: SunSpiritFlyingToGearState.OnEnter 重设飞行起点位置失败", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
+				Log.Instance.Warn((ELogModule)320, (ELogAuthor)40, "日灵: SunSpiritFlyingToGearState.OnEnter 重设飞行起点位置失败", new ReadOnlySpan<(string, object)>(("SpiritConfigId", (object)SunSpiritData.ConfigId)));
 				return false;
 			}
 			SunSpiritData.SetLocationAndRotation(characterActorComponent.ActorLocationProxy, characterActorComponent.ActorRotationProxy);

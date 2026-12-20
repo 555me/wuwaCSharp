@@ -35,7 +35,7 @@ public class RoverlikeActionData
 				ChooseDataQueue[num] = roverlikeChooseData;
 			}
 			ChooseDataMap[bindId] = roverlikeChooseData;
-			Log.Instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 更新ChooseData", new ReadOnlySpan<(string, object)>(("BindId", (object)bindId)));
+			Log.Instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 更新ChooseData", new ReadOnlySpan<(string, object)>(("BindId", (object)bindId)));
 			RoverlikeController.Instance.UpdateActionSubView(roverlikeChooseData.SubViewIncId);
 		}
 		else
@@ -46,7 +46,7 @@ public class RoverlikeActionData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Index", ChooseDataQueue.Count - 1);
 			buffer[1] = ("BindId", bindId);
-			instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 新增ChooseData", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 新增ChooseData", (ReadOnlySpan<(string, object)>)buffer);
 			ERoverActionSubViewType type = RoverlikeActionSubViewFactory.ServerTypeToSubViewType(roverlikeChooseData.Type);
 			int subViewIncId = RoverlikeController.Instance.OpenActionSubView(type, roverlikeChooseData.BindId);
 			roverlikeChooseData.SubViewIncId = subViewIncId;
@@ -82,7 +82,7 @@ public class RoverlikeActionData
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Index", num);
 		buffer[1] = ("BindId", bindId);
-		instance.Info((ELogModule)339, (ELogAuthor)38, "[俯视角肉鸽] 删除ChooseData", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)342, (ELogAuthor)38, "[俯视角肉鸽] 删除ChooseData", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public RoverlikeChooseData? GetChooseDataByBindId(int bindId)

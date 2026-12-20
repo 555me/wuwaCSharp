@@ -11,7 +11,7 @@ public sealed class BtGiveUpResponse : IMessage<BtGiveUpResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 9;
+	public const int ErrorIdFieldNumber = 1;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class BtGiveUpResponse : IMessage<BtGiveUpResponse>, IMessage, IEq
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BtGiveUpResponse : IMessage<BtGiveUpResponse>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

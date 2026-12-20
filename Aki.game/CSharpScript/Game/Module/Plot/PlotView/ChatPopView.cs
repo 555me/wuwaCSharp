@@ -161,7 +161,7 @@ public class ChatPopView(UiViewInfo info) : UiViewBase(info)
 		}
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name != 85)
+			if ((int)item.Name != 87)
 			{
 				continue;
 			}
@@ -302,11 +302,11 @@ public class ChatPopView(UiViewInfo info) : UiViewBase(info)
 				//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
 				if ((int)callbackType == 0)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)100, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.EndOfEvent", new ReadOnlySpan<(string, object)>(("DialogVersion", (object)DialogVersion)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)100, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.EndOfEvent", new ReadOnlySpan<(string, object)>(("DialogVersion", (object)DialogVersion)));
 				}
 				else if ((int)callbackType == 3)
 				{
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)100, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.Duration", new ReadOnlySpan<(string, object)>(("DialogVersion", (object)DialogVersion)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)100, "[ChatPopView] [Error_CALLBACK] EAkCallbackType.Duration", new ReadOnlySpan<(string, object)>(("DialogVersion", (object)DialogVersion)));
 				}
 				if (currentVersion != DialogVersion)
 				{
@@ -314,7 +314,7 @@ public class ChatPopView(UiViewInfo info) : UiViewBase(info)
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("DialogVersion", DialogVersion);
 					buffer[1] = ("currentVersion", currentVersion);
-					instance.Error((ELogModule)112, (ELogAuthor)100, "[ChatPopView] [Error_CALLBACK] DialogVersion Not Matched", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)115, (ELogAuthor)100, "[ChatPopView] [Error_CALLBACK] DialogVersion Not Matched", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else if ((int)callbackType == 0)
 				{
@@ -405,7 +405,7 @@ public class ChatPopView(UiViewInfo info) : UiViewBase(info)
 			VoiceCallbackTimeoutTimer = null;
 			if (currentVersion == DialogVersion)
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)100, "[ChatPopView] [Error_CALLBACK] Voice callback timeout, auto continue", new ReadOnlySpan<(string, object)>(("DialogVersion", (object)DialogVersion)));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)100, "[ChatPopView] [Error_CALLBACK] Voice callback timeout, auto continue", new ReadOnlySpan<(string, object)>(("DialogVersion", (object)DialogVersion)));
 				PlotPlayEventResult = 0;
 				OnVoiceFinished();
 			}

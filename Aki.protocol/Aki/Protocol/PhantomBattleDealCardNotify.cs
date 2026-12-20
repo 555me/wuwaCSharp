@@ -13,13 +13,13 @@ public sealed class PhantomBattleDealCardNotify : IMessage<PhantomBattleDealCard
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleHandCardInfosFieldNumber = 15;
+	public const int PhantomBattleHandCardInfosFieldNumber = 8;
 
-	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(122u, PhantomBattleHandCardInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(66u, PhantomBattleHandCardInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleHandCardInfo> phantomBattleHandCardInfos_ = new RepeatedField<PhantomBattleHandCardInfo>();
 
-	public const int CurCardLibraryNumFieldNumber = 10;
+	public const int CurCardLibraryNumFieldNumber = 15;
 
 	private int curCardLibraryNum_;
 
@@ -142,12 +142,12 @@ public sealed class PhantomBattleDealCardNotify : IMessage<PhantomBattleDealCard
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		phantomBattleHandCardInfos_.WriteTo(ref output, _repeated_phantomBattleHandCardInfos_codec);
 		if (CurCardLibraryNum != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(CurCardLibraryNum);
 		}
-		phantomBattleHandCardInfos_.WriteTo(ref output, _repeated_phantomBattleHandCardInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PhantomBattleDealCardNotify : IMessage<PhantomBattleDealCard
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				CurCardLibraryNum = input.ReadInt32();
-				break;
-			case 122u:
+			case 66u:
 				phantomBattleHandCardInfos_.AddEntriesFrom(ref input, _repeated_phantomBattleHandCardInfos_codec);
+				break;
+			case 120u:
+				CurCardLibraryNum = input.ReadInt32();
 				break;
 			}
 		}

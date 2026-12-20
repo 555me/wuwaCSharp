@@ -14,7 +14,7 @@ public class LevelConditionCheckRangeByPbDataId : LevelConditionBase
 		}
 		if (inConditionInfo.LimitParamsLength != 2)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)54, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)54, "配置错误！条件的参数不应该为空", new ReadOnlySpan<(string, object)>(("inConditionInfo.Id", (object)inConditionInfo.Id)));
 			return false;
 		}
 		string limitParams = inConditionInfo.GetLimitParams("PbDataId");

@@ -5,7 +5,6 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Audio;
 using CSharpScript.Game.Utils;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.NewWorld.Vehicle.Motorcycle;
 
@@ -121,7 +120,13 @@ public class MotorcycleAudioComponent : VehicleAudioComponent, IStaticVariableRe
 
 	public override bool NeedStartInternal => true;
 
+	public override bool NeedPostActivateInternal => true;
+
 	public override bool NeedEndInternal => true;
+
+	public override bool NeedEnableInternal => true;
+
+	public override bool NeedDisableInternal => true;
 
 	public override bool NeedTickInternal => true;
 
@@ -754,7 +759,7 @@ public class MotorcycleAudioComponent : VehicleAudioComponent, IStaticVariableRe
 		TWeakObjectPtr<UKuroEnviInteractionComponent> val = new TWeakObjectPtr<UKuroEnviInteractionComponent>((UKuroEnviInteractionComponent)(object)((obj is UKuroEnviInteractionComponent) ? obj : null));
 		if (ActorComp.Owner != null)
 		{
-			UKuroInteractionEffectSystem kuroInteractionEffectSystem = UKuroInteractionEffectSystem.GetKuroInteractionEffectSystem(UObjectExtensions.GetWorld((UObject)(object)ActorComp.Owner));
+			UKuroInteractionEffectSystem kuroInteractionEffectSystem = UKuroInteractionEffectSystem.GetKuroInteractionEffectSystem(UObjectGlobals.GetWorld((UObject)(object)ActorComp.Owner));
 			if (kuroInteractionEffectSystem != null)
 			{
 				FKuroEnviInteractionData val2 = kuroInteractionEffectSystem.EnviInteractionCollections.Get(val);

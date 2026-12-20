@@ -14,10 +14,6 @@ public class PlayMovie : ActionParams
 
 	private bool _BackgroundFadeInited;
 
-	private IMp4UiReplaceMaterial _ProgramSpecialConfigCache;
-
-	private bool _ProgramSpecialConfigInited;
-
 	private List<IMp4FrameEvent>? _Mp4FrameEventsCache;
 
 	private bool _Mp4FrameEventsInited;
@@ -72,29 +68,35 @@ public class PlayMovie : ActionParams
 		}
 	}
 
-	public virtual IMp4UiReplaceMaterial? ProgramSpecialConfig
+	public virtual IProgramSpecialConfigBase? ProgramSpecialConfig
 	{
 		get
 		{
-			if (_ProgramSpecialConfigInited)
-			{
-				return _ProgramSpecialConfigCache;
-			}
-			_ProgramSpecialConfigInited = true;
 			if (FbInstance != null)
 			{
-				_ProgramSpecialConfigCache = IMp4UiReplaceMaterial.Create(FbInstance.ProgramSpecialConfig);
+				return FbInstance.ProgramSpecialConfig;
 			}
-			else
-			{
-				_ProgramSpecialConfigCache = PocoInterface?.ProgramSpecialConfig;
-			}
-			return _ProgramSpecialConfigCache;
+			return PocoInterface?.ProgramSpecialConfig;
 		}
 		set
 		{
 			GetOrCreatePoco().ProgramSpecialConfig = value;
-			_ProgramSpecialConfigInited = false;
+		}
+	}
+
+	public virtual List<IProgramSpecialConfigBase>? ProgramSpecialConfigs
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.ProgramSpecialConfigs;
+			}
+			return PocoInterface?.ProgramSpecialConfigs;
+		}
+		set
+		{
+			GetOrCreatePoco().ProgramSpecialConfigs = value;
 		}
 	}
 
@@ -210,7 +212,7 @@ public class PlayMovie : ActionParams
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("PlayMovie 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new PlayMovie_SetValue());
 	}
@@ -246,6 +248,7 @@ public class PlayMovie : ActionParams
 			VideoName = VideoName,
 			BackgroundFade = BackgroundFade,
 			ProgramSpecialConfig = ProgramSpecialConfig,
+			ProgramSpecialConfigs = ProgramSpecialConfigs,
 			Mp4FadeOutTime = Mp4FadeOutTime,
 			Mp4FadeInTime = Mp4FadeInTime,
 			BlackBorderFadeOutTime = BlackBorderFadeOutTime,

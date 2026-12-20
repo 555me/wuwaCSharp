@@ -21,11 +21,6 @@ public struct ILiftMoveTypeDefault : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiftMoveTypeDefault GetRootAsILiftMoveTypeDefault(ByteBuffer _bb)
 	{
 		return GetRootAsILiftMoveTypeDefault(_bb, default);
@@ -47,53 +42,5 @@ public struct ILiftMoveTypeDefault : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiftMoveTypeDefault> CreateILiftMoveTypeDefault(FlatBufferBuilder builder, ELiftMoveType Type = ELiftMoveType.Default)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndILiftMoveTypeDefault(builder);
-	}
-
-	public static void StartILiftMoveTypeDefault(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiftMoveType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ILiftMoveTypeDefault> EndILiftMoveTypeDefault(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiftMoveTypeDefault>(builder.EndTable());
-	}
-
-	public ILiftMoveTypeDefaultT UnPack()
-	{
-		ILiftMoveTypeDefaultT liftMoveTypeDefaultT = new ILiftMoveTypeDefaultT();
-		UnPackTo(liftMoveTypeDefaultT);
-		return liftMoveTypeDefaultT;
-	}
-
-	public void UnPackTo(ILiftMoveTypeDefaultT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ILiftMoveTypeDefault> Pack(FlatBufferBuilder builder, ILiftMoveTypeDefaultT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiftMoveTypeDefault(builder, _o.Type);
 	}
 }

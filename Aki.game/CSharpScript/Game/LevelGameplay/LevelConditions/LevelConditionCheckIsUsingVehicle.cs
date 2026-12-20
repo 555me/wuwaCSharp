@@ -111,12 +111,12 @@ public class LevelConditionCheckIsUsingVehicle : LevelConditionBase
 	{
 		if (context == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)6, "没有context", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)6, "没有context", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (context.Type != EGeneralContextType.Trigger)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)6, "只有Trigger类型才能承载这个检测的信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)6, "只有Trigger类型才能承载这个检测的信息", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		VehicleActorComponent vehicleActorComponent = null;
@@ -124,7 +124,7 @@ public class LevelConditionCheckIsUsingVehicle : LevelConditionBase
 		vehicleActorComponent = ((component == null || component.VehicleEntity == null) ? EntitySystem.Instance.GetComponent<VehicleActorComponent>((context as TriggerContext).OtherEntityId.Value) : component.VehicleEntity.CheckGetComponent<VehicleActorComponent>());
 		if (vehicleActorComponent == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)6, "缺失目标单位", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)6, "缺失目标单位", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return vehicleActorComponent.ActorVelocityProxy.Size() >= (double)(config.Speed * 100f);
@@ -147,19 +147,19 @@ public class LevelConditionCheckIsUsingVehicle : LevelConditionBase
 		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
 		if (context == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)6, "没有context", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)6, "没有context", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (context.Type != EGeneralContextType.Trigger)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)6, "只有Trigger类型才能承载这个检测的信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)6, "只有Trigger类型才能承载这个检测的信息", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		RangeComponent component = EntitySystem.Instance.GetComponent<RangeComponent>((context as TriggerContext).TriggerEntityId.Value);
 		AActor val = component?.GetRangeActor();
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)6, "缺失TriggerActor", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)6, "缺失TriggerActor", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		Nullable rangeType = component.GetRangeType();
@@ -215,7 +215,7 @@ public class LevelConditionCheckIsUsingVehicle : LevelConditionBase
 		VehicleActorComponent component2 = EntitySystem.Instance.GetComponent<VehicleActorComponent>((context as TriggerContext).OtherEntityId.Value);
 		if (component2 == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)6, "缺失目标单位", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)6, "缺失目标单位", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		TmpQuat.UnRotateVector(component2.ActorVelocityProxy, LocalVelocity);

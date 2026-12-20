@@ -149,7 +149,7 @@ public class PanelQteController : UiControllerBase
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)196, (ELogAuthor)17, "界面qte结束时，场上角色已经被销毁了", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)199, (ELogAuthor)17, "界面qte结束时，场上角色已经被销毁了", default(ReadOnlySpan<(string, object)>));
 			}
 			instance.CurRoleEntity = null;
 			instance.DisableFightInput = false;
@@ -226,7 +226,7 @@ public class PanelQteController : UiControllerBase
 			instance.DisableFightInput = true;
 			break;
 		default:
-			Log.Instance.Error((ELogModule)196, (ELogAuthor)17, "QTE界面类型没有实现", new ReadOnlySpan<(string, object)>(("", (object)num2)));
+			Log.Instance.Error((ELogModule)199, (ELogAuthor)17, "QTE界面类型没有实现", new ReadOnlySpan<(string, object)>(("", (object)num2)));
 			break;
 		}
 		if (panelQteConfig.HideAllBattleUi)

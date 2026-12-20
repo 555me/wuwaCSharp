@@ -11,7 +11,7 @@ public sealed class TotalTopUpActivityInfoNotify : IMessage<TotalTopUpActivityIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TotalTopUpActivityInfoFieldNumber = 3;
+	public const int TotalTopUpActivityInfoFieldNumber = 5;
 
 	private TotalTopUpActivityInfo totalTopUpActivityInfo_;
 
@@ -126,7 +126,7 @@ public sealed class TotalTopUpActivityInfoNotify : IMessage<TotalTopUpActivityIn
 	{
 		if (totalTopUpActivityInfo_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)TotalTopUpActivityInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class TotalTopUpActivityInfoNotify : IMessage<TotalTopUpActivityIn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

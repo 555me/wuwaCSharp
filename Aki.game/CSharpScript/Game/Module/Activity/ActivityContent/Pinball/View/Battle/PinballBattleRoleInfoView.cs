@@ -249,8 +249,8 @@ public class PinballBattleRoleInfoView : UiPanelBase
 
 	private void SelectRoleHeadData(PinballRoleHeadItemData data)
 	{
-		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		PinballRoleConfig roleConfig;
@@ -344,7 +344,7 @@ public class PinballBattleRoleInfoView : UiPanelBase
 			defaultInterpolatedStringHandler.AppendLiteral("找不到角色id对应的KSC实体！RoleId：");
 			roleConfig = data.RoleConfig;
 			defaultInterpolatedStringHandler.AppendFormatted(roleConfig.Id);
-			instance4.Error((ELogModule)332, (ELogAuthor)91, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+			instance4.Error((ELogModule)335, (ELogAuthor)91, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AKSC_Entity? kscEntity = kscEntityByRoleId.KscEntity;
@@ -356,7 +356,7 @@ public class PinballBattleRoleInfoView : UiPanelBase
 			defaultInterpolatedStringHandler.AppendLiteral("找不到角色id对应的技能组件！RoleId：");
 			roleConfig = data.RoleConfig;
 			defaultInterpolatedStringHandler.AppendFormatted(roleConfig.Id);
-			instance5.Error((ELogModule)332, (ELogAuthor)91, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+			instance5.Error((ELogModule)335, (ELogAuthor)91, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UKSC_AttrSet attrSet_ = val.AttrSet_;
@@ -367,7 +367,7 @@ public class PinballBattleRoleInfoView : UiPanelBase
 			defaultInterpolatedStringHandler.AppendLiteral("找不到角色id对应的技能属性组件！RoleId：");
 			roleConfig = data.RoleConfig;
 			defaultInterpolatedStringHandler.AppendFormatted(roleConfig.Id);
-			instance6.Error((ELogModule)332, (ELogAuthor)91, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
+			instance6.Error((ELogModule)335, (ELogAuthor)91, defaultInterpolatedStringHandler.ToStringAndClear(), default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int num2 = default;
@@ -507,7 +507,7 @@ public class PinballBattleRoleInfoView : UiPanelBase
 			Nullable pinballPropertyIndexConfigById = PinballConfig.Instance.GetPinballPropertyIndexConfigById(num);
 			if (!pinballPropertyIndexConfigById.HasValue)
 			{
-				Log.Instance.Warn((ELogModule)327, (ELogAuthor)88, "属性配置不存在", new ReadOnlySpan<(string, object)>(("attrId", (object)num)));
+				Log.Instance.Warn((ELogModule)330, (ELogAuthor)88, "属性配置不存在", new ReadOnlySpan<(string, object)>(("attrId", (object)num)));
 				continue;
 			}
 			int num2 = 0;

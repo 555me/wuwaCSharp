@@ -25,9 +25,21 @@ namespace CSharpScript.Game.Module.Battle;
 [Controller(0)]
 public class BattleLinkController : ControllerBase
 {
+	private sealed class AnSequenceCameraHandoffState
+	{
+		public readonly float TimeoutMs;
+
+		public TimerHandle? Timer;
+
+		public AnSequenceCameraHandoffState(float timeoutMs)
+		{
+			TimeoutMs = timeoutMs;
+		}
+	}
+
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewLinkBurstTest_003Ed__57 : IAsyncStateMachine
+	private struct _003CNewLinkBurstTest_003Ed__78 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -39,83 +51,105 @@ public class BattleLinkController : ControllerBase
 
 		private void MoveNext()
 		{
-			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
 			//IL_010a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			BattleLinkController battleLinkController = _003C_003E4__this;
 			try
 			{
-				Awaiter<bool> val;
-				if (num == 0)
+				if ((uint)num <= 1u)
 				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_0092;
+					goto IL_0057;
 				}
-				if (num == 1)
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-					goto IL_0119;
-				}
-				if (!battleLinkController.IsLinkTesting)
+				if (!battleLinkController.IsLinkTesting && !BattleLinkModel.Instance.IsLinkPreloading && !battleLinkController.IsPlayingSplitScreen)
 				{
 					battleLinkController.IsLinkTesting = true;
-					battleLinkController.InitSequenceActor();
-					if (battleLinkController.RoleIdQueue != null)
+					goto IL_0057;
+				}
+				Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]拒绝加载或演出期间重复GM测试", default(ReadOnlySpan<(string, object)>));
+				goto end_IL_000e;
+				IL_0057:
+				try
+				{
+					Awaiter<bool> val;
+					if (num == 0)
 					{
-						val = battleLinkController.PreloadRes(1).GetAwaiter();
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_00cb;
+					}
+					if (num != 1)
+					{
+						battleLinkController.InitSequenceActor();
+						if (battleLinkController.RoleIdQueue != null)
+						{
+							val = battleLinkController.PreloadRes(1).GetAwaiter();
+							if (!val.IsCompleted)
+							{
+								num = (_003C_003E1__state = 0);
+								_003C_003Eu__1 = val;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CNewLinkBurstTest_003Ed__78>(ref val, ref this);
+								return;
+							}
+							goto IL_00cb;
+						}
+						battleLinkController.RefreshAliveRoleIdList();
+						val = BattleLinkModel.Instance.PreloadRes().Promise.GetAwaiter();
 						if (!val.IsCompleted)
 						{
-							num = (_003C_003E1__state = 0);
+							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CNewLinkBurstTest_003Ed__57>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CNewLinkBurstTest_003Ed__78>(ref val, ref this);
 							return;
 						}
-						goto IL_0092;
 					}
-					battleLinkController.RefreshAliveRoleIdList();
-					val = BattleLinkModel.Instance.PreloadRes().Promise.GetAwaiter();
-					if (!val.IsCompleted)
+					else
 					{
-						num = (_003C_003E1__state = 1);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CNewLinkBurstTest_003Ed__57>(ref val, ref this);
-						return;
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
 					}
-					goto IL_0119;
+					if (val.GetResult())
+					{
+						goto IL_0164;
+					}
+					goto end_IL_0057;
+					IL_00cb:
+					if (val.GetResult())
+					{
+						BattleLinkModel.Instance.SetRoleIdList(battleLinkController.RoleIdQueue);
+						BattleLinkModel.Instance.ResetMainBp();
+						goto IL_0164;
+					}
+					goto end_IL_0057;
+					IL_0164:
+					battleLinkController.TryPlaySplitScreen();
+					end_IL_0057:;
 				}
-				goto end_IL_000e;
-				IL_0121:
-				battleLinkController.TryPlaySplitScreen();
-				battleLinkController.IsLinkTesting = false;
-				goto end_IL_000e;
-				IL_0092:
-				val.GetResult();
-				BattleLinkModel.Instance.SetRoleIdList(battleLinkController.RoleIdQueue);
-				BattleLinkModel.Instance.ResetMainBp();
-				goto IL_0121;
-				IL_0119:
-				val.GetResult();
-				goto IL_0121;
+				finally
+				{
+					if (num < 0)
+					{
+						battleLinkController.IsLinkTesting = false;
+					}
+				}
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -149,7 +183,7 @@ public class BattleLinkController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreloadRes_003Ed__58 : IAsyncStateMachine
+	private struct _003CPreloadRes_003Ed__79 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -161,40 +195,97 @@ public class BattleLinkController : ControllerBase
 
 		private void MoveNext()
 		{
-			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0133: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			bool result;
 			try
 			{
 				Awaiter<bool> val;
-				if (num != 0)
-				{
-					BattleLinkModel.Instance.SetPreloadConfigId(id);
-					val = BattleLinkModel.Instance.PreloadRes().Promise.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadRes_003Ed__58>(ref val, ref this);
-						return;
-					}
-				}
-				else
+				if (num == 0)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
+					goto IL_00f0;
 				}
-				val.GetResult();
-				result = true;
+				if (num == 1)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0168;
+				}
+				Nullable linkPreloadConfig = BattleLinkConfig.Instance.GetLinkPreloadConfig(id);
+				if (!linkPreloadConfig.HasValue)
+				{
+					Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]找不到预加载配置", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+					result = false;
+				}
+				else
+				{
+					LinkPreload value = linkPreloadConfig.Value;
+					int linkPreloadType = value.LinkPreloadType;
+					if (linkPreloadType == 0)
+					{
+						val = BattleLinkModel.Instance.PreloadRes(id, EBattlleLinkType.Normal).Promise.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadRes_003Ed__79>(ref val, ref this);
+							return;
+						}
+						goto IL_00f0;
+					}
+					if (linkPreloadType == 1)
+					{
+						val = BattleLinkModel.Instance.PreloadRes(id, EBattlleLinkType.AnimNotify).Promise.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 1);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreloadRes_003Ed__79>(ref val, ref this);
+							return;
+						}
+						goto IL_0168;
+					}
+					Log instance = Log.Instance;
+					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+					buffer[0] = ("id", id);
+					ref(string, object) reference = ref buffer[1];
+					value = linkPreloadConfig.Value;
+					reference = ("type", value.LinkPreloadType);
+					instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]无效预加载类型", (ReadOnlySpan<(string, object)>)buffer);
+					result = false;
+				}
+				goto end_IL_0007;
+				IL_00f0:
+				result = val.GetResult();
+				goto end_IL_0007;
+				IL_0168:
+				result = val.GetResult();
+				end_IL_0007:;
 			}
 			catch (Exception exception)
 			{
@@ -265,6 +356,8 @@ public class BattleLinkController : ControllerBase
 
 	private List<int>? RoleIdQueue;
 
+	private AnSequenceCameraHandoffState? AnSequenceCameraHandoff;
+
 	private bool IsLinkTesting;
 
 	private static BattleLinkController? _Instance;
@@ -273,15 +366,19 @@ public class BattleLinkController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)27470, (Action<IMessage, CallbackStatus>)HandleLinkingStateNotify);
-		Net.Instance.Register((ENotifyMessageId)16547, (Action<IMessage, CallbackStatus>)HandleLinkExitNotify);
+		Net.Instance.Register((ENotifyMessageId)21249, (Action<IMessage, CallbackStatus>)HandleRemovePreloadLinkResourceNotify);
+		Net.Instance.Register((ENotifyMessageId)17795, (Action<IMessage, CallbackStatus>)HandleLinkingStateNotify);
+		Net.Instance.Register((ENotifyMessageId)23233, (Action<IMessage, CallbackStatus>)HandleLinkExitNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27470);
-		Net.Instance.UnRegister((ENotifyMessageId)16547);
+		StopAnLink();
+		CancelAnSequenceCameraHandoff();
+		Net.Instance.UnRegister((ENotifyMessageId)21249);
+		Net.Instance.UnRegister((ENotifyMessageId)17795);
+		Net.Instance.UnRegister((ENotifyMessageId)23233);
 		UnbindEvents();
 		return true;
 	}
@@ -311,16 +408,24 @@ public class BattleLinkController : ControllerBase
 	protected override bool OnLeaveLevel()
 	{
 		UnbindEvents();
+		StopAnLink();
+		CancelAnSequenceCameraHandoff();
 		IsPlayingSplitScreen = false;
-		if (LevelSeqActor != null)
+		ALevelSequenceActor? levelSeqActor = LevelSeqActor;
+		if (levelSeqActor != null && ((UnrealObject)levelSeqActor).IsValid())
 		{
 			ULevelSequencePlayer sequencePlayer = LevelSeqActor.SequencePlayer;
-			if (sequencePlayer != null && ((UMovieSceneSequencePlayer)sequencePlayer).IsPlaying())
+			if (sequencePlayer != null)
 			{
-				ULevelSequencePlayer sequencePlayer2 = LevelSeqActor.SequencePlayer;
-				if (sequencePlayer2 != null)
+				((FMulticastScriptDelegate)((UMovieSceneSequencePlayer)sequencePlayer).OnFinished).Clear();
+			}
+			ULevelSequencePlayer sequencePlayer2 = LevelSeqActor.SequencePlayer;
+			if (sequencePlayer2 != null && ((UMovieSceneSequencePlayer)sequencePlayer2).IsPlaying())
+			{
+				ULevelSequencePlayer sequencePlayer3 = LevelSeqActor.SequencePlayer;
+				if (sequencePlayer3 != null)
 				{
-					((UMovieSceneSequencePlayer)sequencePlayer2).Stop();
+					((UMovieSceneSequencePlayer)sequencePlayer3).Stop();
 				}
 			}
 			ActorSystem.Instance.Put("BattleLinkController.OnLeaveLevel", (AActor)(object)LevelSeqActor, (TClearFunction)null);
@@ -348,6 +453,7 @@ public class BattleLinkController : ControllerBase
 		RecoverRotation = null;
 		CurrentLinkBurstBuffs = null;
 		RoleIdQueue = null;
+		FinishBattleLinkType();
 		return true;
 	}
 
@@ -430,8 +536,13 @@ public class BattleLinkController : ControllerBase
 
 	private void InitSequenceActor()
 	{
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		ALevelSequenceActor? levelSeqActor = LevelSeqActor;
+		if (levelSeqActor == null || !((UnrealObject)levelSeqActor).IsValid())
+		{
+			LevelSeqActor = null;
+		}
 		if (LevelSeqActor == null)
 		{
 			AActor val = ActorSystem.Instance.Get(ALevelSequenceActor.StaticClass(), MathUtils.Instance.DefaultTransformDouble, (AActor)null, false);
@@ -624,29 +735,63 @@ public class BattleLinkController : ControllerBase
 
 	public void TryPlaySplitScreen()
 	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Expected Obj, but got Unknown
-		if (IsPlayingSplitScreen || !BattleLinkModel.Instance.CheckSplitScreenRes() || LevelSeqActor == null)
+		StartSplitScreen();
+	}
+
+	private bool StartSplitScreen()
+	{
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0110: Expected Obj, but got Unknown
+		if (IsPlayingSplitScreen)
 		{
-			return;
+			return false;
 		}
-		IsPlayingSplitScreen = true;
-		BattleLinkModel.Instance.PlayRoleAnim(isPreload: true);
-		if (BattleLinkModel.Instance.GetSplitScreenMainBp().IsT2)
+		BattleLinkModel instance = BattleLinkModel.Instance;
+		if (instance.CheckInAnLink() && !instance.HasPreloadedResources(instance.BattleLinkType))
 		{
-			Timer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("playType", instance.BattleLinkType);
+			buffer[1] = ("loadedType", instance.PreloadedLinkType);
+			instance2.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]播放类型与预加载资源不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		if (instance.CheckSplitScreenRes())
+		{
+			ALevelSequenceActor? levelSeqActor = LevelSeqActor;
+			if (levelSeqActor != null && ((UnrealObject)levelSeqActor).IsValid())
 			{
-				Timer = null;
-				PlaySplitScreenSeq();
-			}), 100f, (Stat)null, (string)null, true, 1f);
+				try
+				{
+					IsPlayingSplitScreen = true;
+					instance.PlayRoleAnim(isPreload: true);
+					if (instance.GetSplitScreenMainBp().IsT2)
+					{
+						Timer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+						{
+							Timer = null;
+							PlaySplitScreenSeq();
+						}), 100f, (Stat)null, (string)null, true, 1f);
+					}
+					else
+					{
+						PlaySplitScreenEffect();
+					}
+					LinkExplosionStart();
+					return true;
+				}
+				catch (Exception ex)
+				{
+					Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]启动分屏失败", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+					EndSplitScreen();
+					return false;
+				}
+			}
 		}
-		else
-		{
-			PlaySplitScreenEffect();
-		}
-		LinkExplosionStart();
+		Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]分屏播放资源无效", default(ReadOnlySpan<(string, object)>));
+		return false;
 	}
 
 	private void PlaySplitScreenEffect()
@@ -673,100 +818,240 @@ public class BattleLinkController : ControllerBase
 
 	private void OnTimerEnd()
 	{
-		WorldEntity entity = SceneTeamModel.Instance.GetCurrentEntity.Entity;
-		if (entity != null)
+		WorldEntity worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
+		if (worldEntity != null)
 		{
-			((Entity)entity).GetComponent<CharacterGameplayCueComponent>()?.RemoveCueByHandle(ScreenEffectCueHandle);
+			((Entity)worldEntity).GetComponent<CharacterGameplayCueComponent>()?.RemoveCueByHandle(ScreenEffectCueHandle);
 		}
 	}
 
 	private void PlaySplitScreenSeq()
 	{
+		try
+		{
+			PlaySplitScreenSeqInternal();
+		}
+		catch (Exception ex)
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]播放分屏异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+			EndSplitScreen();
+		}
+	}
+
+	private void PlaySplitScreenSeqInternal()
+	{
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0149: Expected Obj, but got Unknown
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0191: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c6: Expected Obj, but got Unknown
+		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
 		BattleLinkModel instance = BattleLinkModel.Instance;
 		OneOf<BP_SplitScreen_C, BP_SplitScreen_New_C> splitScreenMainBp = instance.GetSplitScreenMainBp();
 		ULevelSequence splitScreenSeq = instance.GetSplitScreenSeq();
-		if (!splitScreenMainBp.HasValue || splitScreenSeq == null || LevelSeqActor == null)
+		if ((!instance.CheckInAnLink() || instance.HasPreloadedResources(instance.BattleLinkType)) && splitScreenMainBp.HasValue && ((UnrealObject)(AActor)splitScreenMainBp.GetValue()).IsValid() && splitScreenSeq != null && ((UnrealObject)splitScreenSeq).IsValid())
 		{
-			LinkExplosionEnd();
-			return;
+			ALevelSequenceActor? levelSeqActor = LevelSeqActor;
+			if (levelSeqActor != null && ((UnrealObject)levelSeqActor).IsValid())
+			{
+				AudioSystem.Instance.SetState("sp_rogue_link_vo_reuse_burst", "vo_reuse", true);
+				instance.InitBeforeStart();
+				instance.PlayRoleAnim();
+				AudioSystem.Instance.SetState("game_rogue_link_state", "in_link", true);
+				instance.PlayRoleLinkAudio();
+				Rotator cameraRotator = CameraController.Instance.MainModel.CameraRotator;
+				RecoverRotation = new FRotator(cameraRotator.Pitch, cameraRotator.Yaw, cameraRotator.Roll);
+				CameraController.Instance.MainModel.SequenceCamera.PlayerComponent.SetBlendTime(0f, 0f);
+				CameraController.Instance.MainModel.SequenceCamera.PlayerComponent.StopSequence();
+				BP_CineCamera_C cineCamera = CameraModel.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera;
+				FMovieSceneSequencePlaybackSettings playbackSettings = LevelSeqActor.PlaybackSettings;
+				playbackSettings.bPauseAtEnd = instance.CheckInAnLink() && AnSequenceCameraHandoff != null;
+				LevelSeqActor.PlaybackSettings = playbackSettings;
+				LevelSeqActor.SetSequence(splitScreenSeq);
+				BindingActors.Add((AActor)(object)cineCamera);
+				LevelSeqActor.SetBindingByTag(SeqCameraTag, ref BindingActors, false, false);
+				BindingActors.Empty(true);
+				BindingActors.Add((AActor)splitScreenMainBp.GetValue());
+				LevelSeqActor.SetBindingByTag(CharacterTag, ref BindingActors, false, false);
+				BindingActors.Empty(true);
+				CameraController.Instance.EnterCameraMode(ECustomCameraMode.Sequence, 0f, (EViewTargetBlendFunction)0);
+				if (splitScreenMainBp.IsT1)
+				{
+					BP_SplitScreen_C asT = splitScreenMainBp.AsT1;
+					((AActor)asT).SetActorHiddenInGame(false);
+					asT.Start();
+				}
+				else
+				{
+					BP_SplitScreen_New_C asT2 = splitScreenMainBp.AsT2;
+					((AActor)asT2).SetActorHiddenInGame(false);
+					asT2.Start();
+				}
+				((FMulticastScriptDelegate)((UMovieSceneSequencePlayer)LevelSeqActor.SequencePlayer).OnFinished).Clear();
+				((UMovieSceneSequencePlayer)LevelSeqActor.SequencePlayer).OnFinished.Add((Action)OnSequenceFinished);
+				((UMovieSceneSequencePlayer)LevelSeqActor.SequencePlayer).Play();
+				return;
+			}
 		}
-		AudioSystem.Instance.SetState("sp_rogue_link_vo_reuse_burst", "vo_reuse", true);
-		instance.InitBeforeStart();
-		instance.PlayRoleAnim();
-		AudioSystem.Instance.SetState("game_rogue_link_state", "in_link", true);
-		instance.PlayRoleLinkAudio();
-		Rotator cameraRotator = CameraController.Instance.MainModel.CameraRotator;
-		RecoverRotation = new FRotator(cameraRotator.Pitch, cameraRotator.Yaw, cameraRotator.Roll);
-		CameraController.Instance.MainModel.SequenceCamera.PlayerComponent.SetBlendTime(0f, 0f);
-		CameraController.Instance.MainModel.SequenceCamera.PlayerComponent.StopSequence();
-		BP_CineCamera_C cineCamera = CameraModel.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera;
-		LevelSeqActor.SetSequence(splitScreenSeq);
-		BindingActors.Add((AActor)(object)cineCamera);
-		LevelSeqActor.SetBindingByTag(SeqCameraTag, ref BindingActors, false, false);
-		BindingActors.Empty(true);
-		BindingActors.Add((AActor)splitScreenMainBp.GetValue());
-		LevelSeqActor.SetBindingByTag(CharacterTag, ref BindingActors, false, false);
-		BindingActors.Empty(true);
-		CameraController.Instance.EnterCameraMode(ECustomCameraMode.Sequence, 0f, (EViewTargetBlendFunction)0);
-		if (splitScreenMainBp.IsT1)
-		{
-			BP_SplitScreen_C asT = splitScreenMainBp.AsT1;
-			((AActor)asT).SetActorHiddenInGame(false);
-			asT.Start();
-		}
-		else
-		{
-			BP_SplitScreen_New_C asT2 = splitScreenMainBp.AsT2;
-			((AActor)asT2).SetActorHiddenInGame(false);
-			asT2.Start();
-		}
-		((FMulticastScriptDelegate)((UMovieSceneSequencePlayer)LevelSeqActor.SequencePlayer).OnFinished).Clear();
-		((UMovieSceneSequencePlayer)LevelSeqActor.SequencePlayer).OnFinished.Add((Action)OnSequenceFinished);
-		((UMovieSceneSequencePlayer)LevelSeqActor.SequencePlayer).Play();
+		EndSplitScreen();
 	}
 
 	private void OnSequenceFinished()
 	{
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-		IsPlayingSplitScreen = false;
-		AudioSystem.Instance.SetState("sp_rogue_link_vo_reuse_burst", "none", true);
-		OneOf<BP_SplitScreen_C, BP_SplitScreen_New_C> splitScreenMainBp = BattleLinkModel.Instance.GetSplitScreenMainBp();
-		if (splitScreenMainBp.HasValue)
+		if (BattleLinkModel.Instance.CheckInAnLink() && AnSequenceCameraHandoff != null)
 		{
-			if (splitScreenMainBp.IsT1)
+			EndSplitScreen(preserveVisualForHandoff: true);
+		}
+		else
+		{
+			EndSplitScreen();
+		}
+	}
+
+	private void EndSplitScreen(bool preserveVisualForHandoff = false, bool applyBattleEffects = true)
+	{
+		try
+		{
+			if (Timer != null)
 			{
-				BP_SplitScreen_C asT = splitScreenMainBp.AsT1;
-				asT.End();
-				((AActor)asT).SetActorHiddenInGame(true);
+				TimerSystem.Instance.Remove(Timer);
+				Timer = null;
+				OnTimerEnd();
+			}
+			if (preserveVisualForHandoff)
+			{
+				ALevelSequenceActor? levelSeqActor = LevelSeqActor;
+				if (levelSeqActor != null)
+				{
+					ULevelSequencePlayer sequencePlayer = levelSeqActor.SequencePlayer;
+					if (sequencePlayer != null)
+					{
+						((FMulticastScriptDelegate)((UMovieSceneSequencePlayer)sequencePlayer).OnFinished).Clear();
+					}
+				}
 			}
 			else
 			{
-				BP_SplitScreen_New_C asT2 = splitScreenMainBp.AsT2;
-				asT2.End();
-				((AActor)asT2).SetActorHiddenInGame(true);
+				CleanupSplitScreenVisual();
+			}
+			AudioSystem.Instance.SetState("sp_rogue_link_vo_reuse_burst", "none", true);
+		}
+		finally
+		{
+			try
+			{
+				if (RecoverRotation.HasValue)
+				{
+					if (BattleLinkModel.Instance.CheckInAnLink() && AnSequenceCameraHandoff != null)
+					{
+						if (!preserveVisualForHandoff)
+						{
+							DetachSequenceCamera();
+						}
+						if (!BeginAnSequenceCameraHandoff())
+						{
+							try
+							{
+								CleanupSplitScreenVisual();
+							}
+							finally
+							{
+								RestoreCameraAfterLinkSplitScreen();
+							}
+						}
+					}
+					else
+					{
+						RestoreCameraAfterLinkSplitScreen();
+					}
+				}
+			}
+			finally
+			{
+				try
+				{
+					if (IsInLinkExplosion)
+					{
+						LinkExplosionEnd(applyBattleEffects);
+					}
+				}
+				finally
+				{
+					bool flag = (IsPlayingSplitScreen = AnSequenceCameraHandoff?.Timer != null);
+					if (!flag)
+					{
+						AnSequenceCameraHandoff = null;
+					}
+					try
+					{
+						BindingActors.Empty(true);
+					}
+					finally
+					{
+						if (!flag)
+						{
+							FinishBattleLinkType();
+						}
+					}
+				}
 			}
 		}
-		BP_CineCamera_C cineCamera = CameraModel.Instance.MainModel.SequenceCamera.DisplayComponent.CineCamera;
-		if (((AActor)cineCamera).GetAttachParentActor() != null)
+	}
+
+	private void CleanupSplitScreenVisual()
+	{
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		try
 		{
-			((AActor)cineCamera).K2_DetachFromActor((EDetachmentRule)0, (EDetachmentRule)0, (EDetachmentRule)0);
+			ALevelSequenceActor? levelSeqActor = LevelSeqActor;
+			ULevelSequencePlayer val = ((levelSeqActor != null && ((UnrealObject)levelSeqActor).IsValid()) ? LevelSeqActor.SequencePlayer : null);
+			if (val != null)
+			{
+				((FMulticastScriptDelegate)((UMovieSceneSequencePlayer)val).OnFinished).Clear();
+			}
+			if ((val != null && ((UMovieSceneSequencePlayer)val).IsPlaying()) || (val != null && ((UMovieSceneSequencePlayer)val).IsPaused()))
+			{
+				((UMovieSceneSequencePlayer)val).Stop();
+			}
+			ALevelSequenceActor? levelSeqActor2 = LevelSeqActor;
+			if (levelSeqActor2 != null && ((UnrealObject)levelSeqActor2).IsValid())
+			{
+				FMovieSceneSequencePlaybackSettings playbackSettings = LevelSeqActor.PlaybackSettings;
+				playbackSettings.bPauseAtEnd = false;
+				LevelSeqActor.PlaybackSettings = playbackSettings;
+			}
+			OneOf<BP_SplitScreen_C, BP_SplitScreen_New_C> splitScreenMainBp = BattleLinkModel.Instance.GetSplitScreenMainBp();
+			if (splitScreenMainBp.IsT1 && ((UnrealObject)splitScreenMainBp.AsT1).IsValid())
+			{
+				if (IsPlayingSplitScreen || !((AActor)splitScreenMainBp.AsT1).bHidden)
+				{
+					splitScreenMainBp.AsT1.End();
+					((AActor)splitScreenMainBp.AsT1).SetActorHiddenInGame(true);
+				}
+			}
+			else if (splitScreenMainBp.IsT2 && ((UnrealObject)splitScreenMainBp.AsT2).IsValid() && (IsPlayingSplitScreen || !((AActor)splitScreenMainBp.AsT2).bHidden))
+			{
+				splitScreenMainBp.AsT2.End();
+				((AActor)splitScreenMainBp.AsT2).SetActorHiddenInGame(true);
+			}
 		}
-		CameraController.Instance.ExitCameraMode(ECustomCameraMode.Sequence, 0f, (EViewTargetBlendFunction)0);
-		if (RecoverRotation.HasValue)
+		finally
 		{
-			CameraController.Instance.MainModel.FightCamera.LogicComponent.SetRotation(RecoverRotation.Value);
-			RecoverRotation = null;
+			IsPlayingSplitScreen = false;
 		}
-		LinkExplosionEnd();
+	}
+
+	public void StopAnLink()
+	{
+		if (BattleLinkModel.Instance.CheckInAnLink())
+		{
+			ClearAnSequenceCameraHandoffTimer();
+			AnSequenceCameraHandoff = null;
+			EndSplitScreen();
+		}
 	}
 
 	public void LinkExplosionStart()
@@ -777,19 +1062,39 @@ public class BattleLinkController : ControllerBase
 		GameModeController.Instance.SetTimeDilation(0f);
 	}
 
-	public void LinkExplosionEnd()
+	public void LinkExplosionEnd(bool applyBattleEffects = true)
 	{
-		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		UiTimeDilation.Instance.DeleteWaitSetTimeDilationTag("BattleLinkController.LinkExplosionStart");
-		IsInLinkExplosion = false;
-		if (VisibleId.HasValue)
+		try
 		{
-			BattleUiControl.Instance.SetBattleViewVisible(VisibleId.Value);
+			UiTimeDilation.Instance.DeleteWaitSetTimeDilationTag("BattleLinkController.LinkExplosionStart");
+			IsInLinkExplosion = false;
+			if (VisibleId.HasValue)
+			{
+				BattleUiControl.Instance.SetBattleViewVisible(VisibleId.Value);
+			}
 		}
-		VisibleId = null;
-		GameModeController.Instance.SetTimeDilation(1f);
-		BattleLinkModel.Instance.ResetLinkSkillStatus();
+		finally
+		{
+			VisibleId = null;
+			IsInLinkExplosion = false;
+			GameModeController.Instance.SetTimeDilation(1f);
+		}
+		if (applyBattleEffects)
+		{
+			if (BattleLinkModel.Instance.BattleLinkType != EBattlleLinkType.Normal)
+			{
+				_ = 1;
+				return;
+			}
+			BattleLinkModel.Instance.ResetLinkSkillStatus();
+			ApplyLinkBurstEffects();
+		}
+	}
+
+	private void ApplyLinkBurstEffects()
+	{
+		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
 		if (!MessageId.HasValue)
 		{
 			return;
@@ -831,20 +1136,21 @@ public class BattleLinkController : ControllerBase
 				CurrentLinkBurstBuffs.Add(item);
 			}
 		}
-		if (readOnlyList2 == null)
+		if (readOnlyList2 != null)
 		{
-			return;
+			foreach (long item2 in readOnlyList2)
+			{
+				BulletController.Instance.CreateBulletCustomTarget((Entity?)(object)entity, item2.ToString(), null, new BulletController.BulletCreateParams(), value);
+			}
 		}
-		foreach (long item2 in readOnlyList2)
-		{
-			BulletController.Instance.CreateBulletCustomTarget((Entity?)(object)entity, item2.ToString(), null, new BulletController.BulletCreateParams(), value);
-		}
+		EventSystem.Instance.Emit(EEventName.OnLinkExplosionEndAddBuff);
 	}
 
 	private void ClearLinkBurstBuffs()
 	{
 		if (CurrentLinkBurstBuffs == null || CurrentLinkBurstBuffs.Count == 0)
 		{
+			EventSystem.Instance.Emit(EEventName.OnLinkExplosionEndClearBuff);
 			return;
 		}
 		WorldEntity? worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
@@ -857,6 +1163,7 @@ public class BattleLinkController : ControllerBase
 			}
 		}
 		CurrentLinkBurstBuffs.Clear();
+		EventSystem.Instance.Emit(EEventName.OnLinkExplosionEndClearBuff);
 	}
 
 	public void SetPlayerUltraSkillEnable(bool enable)
@@ -928,6 +1235,312 @@ public class BattleLinkController : ControllerBase
 		return IsInLinkExplosion;
 	}
 
+	public bool CheckPreloadComplete(int linkResourceId)
+	{
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		Nullable linkPreloadConfig = BattleLinkConfig.Instance.GetLinkPreloadConfig(linkResourceId);
+		if (!linkPreloadConfig.HasValue)
+		{
+			return false;
+		}
+		LinkPreload value = linkPreloadConfig.Value;
+		int linkPreloadType = value.LinkPreloadType;
+		return BattleLinkModel.Instance.CheckPreloadComplete(linkResourceId, linkPreloadType switch
+		{
+			0 => EBattlleLinkType.Normal, 
+			1 => EBattlleLinkType.AnimNotify, 
+			_ => EBattlleLinkType.Max, 
+		});
+	}
+
+	public void NotifyResourceComplete(int linkResourceId)
+	{
+		EventSystem.Instance.Emit(EEventName.OnBattleLinkResourceStateChanged, linkResourceId, p2: true);
+	}
+
+	public void UnloadResources(string source)
+	{
+		BattleLinkModel instance = BattleLinkModel.Instance;
+		if (!instance.BeginUnloadPreloadedResources(out var configId))
+		{
+			return;
+		}
+		Log instance2 = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("Source", source);
+		buffer[1] = ("LinkResourceId", configId);
+		instance2.Info((ELogModule)35, (ELogAuthor)18, "[BattleLinkRes][BattleLinkController][UnloadResources]开始卸载 BattleLink 资源", (ReadOnlySpan<(string, object)>)buffer);
+		try
+		{
+			EventSystem.Instance.Emit(EEventName.OnBattleLinkResourceStateChanged, configId, p2: false);
+			if (IsPlayingSplitScreen || IsInLinkExplosion || AnSequenceCameraHandoff != null || instance.CheckInAnLink() || instance.GetLinkStatus() == ELinkStatus.Link || instance.GetLinkStatus() == ELinkStatus.Explosion || instance.GetNewLinkStatus() == ENewLinkStatus.Burst)
+			{
+				Log instance3 = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+				buffer2[0] = ("source", source);
+				buffer2[1] = ("linkResourceId", configId);
+				instance3.Error((ELogModule)35, (ELogAuthor)18, "[BattleLinkRes][BattleLinkController][UnloadResources]Link过程中出现资源卸载请求，将强制结束Link后卸载资源", (ReadOnlySpan<(string, object)>)buffer2);
+				ClearAnSequenceCameraHandoffTimer();
+				AnSequenceCameraHandoff = null;
+				StopLink();
+				try
+				{
+					EndSplitScreen(preserveVisualForHandoff: false, applyBattleEffects: false);
+					return;
+				}
+				finally
+				{
+					instance.ForceStopLinkForResourceUnload();
+					SetMessageId(null);
+					RestoreLinkAudio();
+					ClearLinkBurstBuffs();
+				}
+			}
+			StopAnLink();
+			CancelAnSequenceCameraHandoff();
+		}
+		finally
+		{
+			instance.FinishUnloadPreloadedResources();
+			Log instance4 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+			buffer3[0] = ("Source", source);
+			buffer3[1] = ("LinkResourceId", configId);
+			instance4.Info((ELogModule)35, (ELogAuthor)18, "[BattleLinkRes][BattleLinkController][UnloadResources]Link资源卸载完成", (ReadOnlySpan<(string, object)>)buffer3);
+		}
+	}
+
+	public bool TryPrepareAnSequenceCameraHandoff(bool prepareForPlayback = false)
+	{
+		if (!BattleLinkModel.Instance.CheckInAnLink())
+		{
+			return true;
+		}
+		AnSequenceCameraHandoffState anSequenceCameraHandoff = AnSequenceCameraHandoff;
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("prepareForPlayback", prepareForPlayback);
+		buffer[1] = ("isWaiting", anSequenceCameraHandoff?.Timer != null);
+		buffer[2] = ("isPlayingSplitScreen", IsPlayingSplitScreen);
+		instance.Info((ELogModule)35, (ELogAuthor)18, "[BattleLink][BattleLinkHandoff]检查特写接管", (ReadOnlySpan<(string, object)>)buffer);
+		if (anSequenceCameraHandoff?.Timer != null)
+		{
+			if (prepareForPlayback)
+			{
+				try
+				{
+					CleanupSplitScreenVisual();
+					ClearAnSequenceCameraHandoffTimer();
+				}
+				catch (Exception ex)
+				{
+					Log.Instance.Error((ELogModule)35, (ELogAuthor)18, "[BattleLink][BattleLinkHandoff]后序特写接管前清理AN分屏异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+					try
+					{
+						ClearAnSequenceCameraHandoffTimer();
+					}
+					finally
+					{
+						AnSequenceCameraHandoff = null;
+						try
+						{
+							if (RecoverRotation.HasValue)
+							{
+								RestoreCameraAfterLinkSplitScreen();
+							}
+						}
+						finally
+						{
+							FinishBattleLinkType();
+						}
+					}
+					return false;
+				}
+			}
+			return true;
+		}
+		if (!IsPlayingSplitScreen || anSequenceCameraHandoff == null)
+		{
+			Log.Instance.Warn((ELogModule)35, (ELogAuthor)18, "[BattleLink][BattleLinkHandoff]拒绝特写接管: 分屏状态或交接配置不满足", new ReadOnlySpan<(string, object)>(("isPlayingSplitScreen", (object)IsPlayingSplitScreen)));
+			return false;
+		}
+		try
+		{
+			EndSplitScreen();
+			if (prepareForPlayback)
+			{
+				CleanupSplitScreenVisual();
+				ClearAnSequenceCameraHandoffTimer();
+			}
+		}
+		catch (Exception ex2)
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)18, "[BattleLink][BattleLinkHandoff]后序特写打断AN分屏异常", new ReadOnlySpan<(string, object)>(("error", (object)ex2.ToString())));
+			try
+			{
+				ClearAnSequenceCameraHandoffTimer();
+			}
+			finally
+			{
+				AnSequenceCameraHandoff = null;
+				try
+				{
+					if (RecoverRotation.HasValue)
+					{
+						RestoreCameraAfterLinkSplitScreen();
+					}
+				}
+				finally
+				{
+					FinishBattleLinkType();
+				}
+			}
+			return false;
+		}
+		return true;
+	}
+
+	public void FinishAnSequenceCameraHandoff(bool sequenceStarted)
+	{
+		if (AnSequenceCameraHandoff == null)
+		{
+			return;
+		}
+		Log.Instance.Info((ELogModule)35, (ELogAuthor)18, "[BattleLink][BattleLinkHandoff]特写启动结果", new ReadOnlySpan<(string, object)>(("sequenceStarted", (object)sequenceStarted)));
+		ClearAnSequenceCameraHandoffTimer();
+		AnSequenceCameraHandoff = null;
+		try
+		{
+			if (sequenceStarted)
+			{
+				RecoverRotation = null;
+			}
+			else
+			{
+				RestoreCameraAfterLinkSplitScreen();
+			}
+		}
+		finally
+		{
+			FinishBattleLinkType();
+		}
+	}
+
+	private bool BeginAnSequenceCameraHandoff()
+	{
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Expected Obj, but got Unknown
+		AnSequenceCameraHandoffState handoff = AnSequenceCameraHandoff;
+		if (handoff == null)
+		{
+			return false;
+		}
+		try
+		{
+			ClearAnSequenceCameraHandoffTimer();
+			handoff.Timer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+			{
+				handoff.Timer = null;
+				if (AnSequenceCameraHandoff != handoff)
+				{
+					return;
+				}
+				Log.Instance.Info((ELogModule)35, (ELogAuthor)18, "[BattleLink][BattleLinkHandoff]等待特写超时，恢复战斗相机", new ReadOnlySpan<(string, object)>(("timeoutMs", (object)handoff.TimeoutMs)));
+				try
+				{
+					CleanupSplitScreenVisual();
+				}
+				finally
+				{
+					AnSequenceCameraHandoff = null;
+					try
+					{
+						RestoreCameraAfterLinkSplitScreen();
+					}
+					finally
+					{
+						FinishBattleLinkType();
+					}
+				}
+			}), handoff.TimeoutMs, (Stat)null, (string)null, true, 1f);
+			if (handoff.Timer != null)
+			{
+				return true;
+			}
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN相机交接等待定时器创建失败", new ReadOnlySpan<(string, object)>(("timeoutMs", (object)handoff.TimeoutMs)));
+		}
+		catch (Exception ex)
+		{
+			handoff.Timer = null;
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN相机交接等待定时器创建异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+		}
+		return false;
+	}
+
+	private void CancelAnSequenceCameraHandoff()
+	{
+		bool flag = BattleLinkModel.Instance.CheckInAnLink();
+		bool flag2 = AnSequenceCameraHandoff?.Timer != null;
+		try
+		{
+			ClearAnSequenceCameraHandoffTimer();
+			if (flag2)
+			{
+				try
+				{
+					CleanupSplitScreenVisual();
+					return;
+				}
+				finally
+				{
+					AnSequenceCameraHandoff = null;
+					RestoreCameraAfterLinkSplitScreen();
+				}
+			}
+			AnSequenceCameraHandoff = null;
+		}
+		finally
+		{
+			if (flag)
+			{
+				FinishBattleLinkType();
+			}
+		}
+	}
+
+	private void ClearAnSequenceCameraHandoffTimer()
+	{
+		AnSequenceCameraHandoffState anSequenceCameraHandoff = AnSequenceCameraHandoff;
+		if (anSequenceCameraHandoff?.Timer != null)
+		{
+			TimerSystem.Instance.Remove(anSequenceCameraHandoff.Timer);
+			anSequenceCameraHandoff.Timer = null;
+		}
+	}
+
+	private void RestoreCameraAfterLinkSplitScreen()
+	{
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		Nullable recoverRotation = RecoverRotation;
+		RecoverRotation = null;
+		DetachSequenceCamera();
+		CameraController.Instance.ExitCameraMode(ECustomCameraMode.Sequence, 0f, (EViewTargetBlendFunction)0);
+		if (recoverRotation.HasValue)
+		{
+			CameraController.Instance.MainModel.FightCamera?.LogicComponent?.SetRotation(recoverRotation.Value);
+		}
+	}
+
+	private static void DetachSequenceCamera()
+	{
+		BP_CineCamera_C bP_CineCamera_C = CameraModel.Instance.MainModel.SequenceCamera?.DisplayComponent?.CineCamera;
+		if (bP_CineCamera_C != null && ((UnrealObject)bP_CineCamera_C).IsValid() && ((AActor)bP_CineCamera_C).GetAttachParentActor() != null)
+		{
+			((AActor)bP_CineCamera_C).K2_DetachFromActor((EDetachmentRule)0, (EDetachmentRule)0, (EDetachmentRule)0);
+		}
+	}
+
 	public void SetMessageId(long? msgId)
 	{
 		MessageId = msgId;
@@ -936,6 +1549,23 @@ public class BattleLinkController : ControllerBase
 	public long? GetMessageId()
 	{
 		return MessageId;
+	}
+
+	private void HandleRemovePreloadLinkResourceNotify(IMessage? msg, CallbackStatus? _)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Expected Obj, but got Unknown
+		RemovePreloadLinkResourceNotify val = (RemovePreloadLinkResourceNotify)msg;
+		Log.Instance.Info((ELogModule)35, (ELogAuthor)18, "[BattleLinkRes]收到服务器通知卸载Link资源", new ReadOnlySpan<(string, object)>(("LinkResourceId", (object)val.LinkResourceId)));
+		try
+		{
+			UnloadResources("LevelEventRemovePreloadResource");
+			Log.Instance.Info((ELogModule)35, (ELogAuthor)18, "[BattleLinkRes][BattleLinkController][HandleRemovePreloadLinkResourceNotify]资源卸载完成", default(ReadOnlySpan<(string, object)>));
+		}
+		catch (Exception ex)
+		{
+			Log.Instance.Info((ELogModule)35, (ELogAuthor)18, "[BattleLinkRes][BattleLinkController][HandleRemovePreloadLinkResourceNotify]资源卸载失败", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+		}
 	}
 
 	private static void HandleLinkingStateNotify(IMessage? msg, CallbackStatus? callbackStatus)
@@ -981,8 +1611,29 @@ public class BattleLinkController : ControllerBase
 
 	public void OnExitLinkBurst()
 	{
-		AudioSystem.Instance.SetState("game_rogue_link_state", "not_in_link", true);
+		RestoreLinkAudio();
 		ClearLinkBurstBuffs();
+	}
+
+	private void RestoreLinkAudio()
+	{
+		AudioSystem.Instance.SetState("game_rogue_link_state", "not_in_link", true);
+	}
+
+	private void FinishBattleLinkType()
+	{
+		BattleLinkModel instance = BattleLinkModel.Instance;
+		try
+		{
+			if (instance.BattleLinkType == EBattlleLinkType.AnimNotify)
+			{
+				RestoreLinkAudio();
+			}
+		}
+		finally
+		{
+			instance.ResetBattleLinkType();
+		}
 	}
 
 	public void RequestNewLinkBurst()
@@ -995,7 +1646,7 @@ public class BattleLinkController : ControllerBase
 		if (worldEntity != null)
 		{
 			long value = MessageId.Value;
-			CombatNet.Instance.Send((EPushMessageId)28450, (Entity)(object)worldEntity, (IMessage)(object)NewLinkBurstPush.Create(), value);
+			CombatNet.Instance.Send((EPushMessageId)28706, (Entity)(object)worldEntity, (IMessage)(object)NewLinkBurstPush.Create(), value);
 			if (RoleIdQueue != null)
 			{
 				BattleLinkModel.Instance.SetRoleIdList(RoleIdQueue);
@@ -1009,32 +1660,93 @@ public class BattleLinkController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNewLinkBurstTest_003Ed__57))]
+	[AsyncStateMachine(typeof(_003CNewLinkBurstTest_003Ed__78))]
 	public UniTask NewLinkBurstTest()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewLinkBurstTest_003Ed__57 obj = default;
+		_003CNewLinkBurstTest_003Ed__78 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewLinkBurstTest_003Ed__57>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewLinkBurstTest_003Ed__78>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreloadRes_003Ed__58))]
+	[AsyncStateMachine(typeof(_003CPreloadRes_003Ed__79))]
 	public UniTask<bool> PreloadRes(int id)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreloadRes_003Ed__58 obj = default;
+		_003CPreloadRes_003Ed__79 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.id = id;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreloadRes_003Ed__58>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreloadRes_003Ed__79>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	public bool PlayAnLinkBurst(List<int> roleIds, string seqPath, int roleCount, bool enableSequenceCameraHandoff, float sequenceCameraHandoffTimeoutMs)
+	{
+		BattleLinkModel instance = BattleLinkModel.Instance;
+		if (IsPlayingSplitScreen || instance.CheckInAnLink() || AnSequenceCameraHandoff?.Timer != null)
+		{
+			return false;
+		}
+		if (instance.CheckInDreamLink() || instance.GetNewLinkStatus() != ENewLinkStatus.None || (!enableSequenceCameraHandoff && CameraController.Instance.IsSequenceCameraInCinematic()))
+		{
+			Log.Instance.Warn((ELogModule)35, (ELogAuthor)68, "[BattleLink]当前协议Link或特写镜头不允许AN分屏", default(ReadOnlySpan<(string, object)>));
+			return false;
+		}
+		try
+		{
+			if (!instance.PrepareAnLink(roleIds, seqPath, roleCount))
+			{
+				return false;
+			}
+			SetMessageId(null);
+			InitSequenceActor();
+			ALevelSequenceActor? levelSeqActor = LevelSeqActor;
+			if (levelSeqActor == null || !((UnrealObject)levelSeqActor).IsValid())
+			{
+				Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN创建SequenceActor失败", default(ReadOnlySpan<(string, object)>));
+				return false;
+			}
+			instance.ResetMainBp();
+			AnSequenceCameraHandoff = null;
+			if (enableSequenceCameraHandoff)
+			{
+				AnSequenceCameraHandoff = new AnSequenceCameraHandoffState(sequenceCameraHandoffTimeoutMs);
+			}
+			bool flag = StartSplitScreen();
+			if (!flag)
+			{
+				CancelAnSequenceCameraHandoff();
+			}
+			return flag;
+		}
+		catch (Exception ex)
+		{
+			Log.Instance.Error((ELogModule)35, (ELogAuthor)68, "[BattleLink]AN分屏准备失败", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+			try
+			{
+				EndSplitScreen();
+			}
+			finally
+			{
+				CancelAnSequenceCameraHandoff();
+			}
+			return false;
+		}
+		finally
+		{
+			if (!IsPlayingSplitScreen && instance.CheckInAnLink())
+			{
+				FinishBattleLinkType();
+			}
+		}
 	}
 
 	public static BattleLinkController GetOrCreateInstance()

@@ -13,13 +13,13 @@ public sealed class DangoBrawlItemGiveCoinNotify : IMessage<DangoBrawlItemGiveCo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 2;
+	public const int InfosFieldNumber = 15;
 
-	private static readonly FieldCodec<DangoBrawlItemGiveCoinInfo> _repeated_infos_codec = FieldCodec.ForMessage<DangoBrawlItemGiveCoinInfo>(18u, DangoBrawlItemGiveCoinInfo.Parser);
+	private static readonly FieldCodec<DangoBrawlItemGiveCoinInfo> _repeated_infos_codec = FieldCodec.ForMessage<DangoBrawlItemGiveCoinInfo>(122u, DangoBrawlItemGiveCoinInfo.Parser);
 
 	private readonly RepeatedField<DangoBrawlItemGiveCoinInfo> infos_ = new RepeatedField<DangoBrawlItemGiveCoinInfo>();
 
-	public const int CoinFieldNumber = 14;
+	public const int CoinFieldNumber = 1;
 
 	private int coin_;
 
@@ -142,12 +142,12 @@ public sealed class DangoBrawlItemGiveCoinNotify : IMessage<DangoBrawlItemGiveCo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (Coin != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Coin);
 		}
+		infos_.WriteTo(ref output, _repeated_infos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class DangoBrawlItemGiveCoinNotify : IMessage<DangoBrawlItemGiveCo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
-				break;
-			case 112u:
+			case 8u:
 				Coin = input.ReadInt32();
+				break;
+			case 122u:
+				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
 				break;
 			}
 		}

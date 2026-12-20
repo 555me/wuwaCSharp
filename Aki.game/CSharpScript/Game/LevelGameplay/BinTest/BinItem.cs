@@ -33,7 +33,7 @@ public class BinItem
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)57, (ELogAuthor)43, "样条Asset资源加载错误，或选中的目标样条非BP_BasePathLine_Edgewall类", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
+				Log.Instance.Error((ELogModule)59, (ELogAuthor)43, "样条Asset资源加载错误，或选中的目标样条非BP_BasePathLine_Edgewall类", new ReadOnlySpan<(string, object)>(("Path", (object)path)));
 			}
 		}), 100, "js_undefined");
 	}

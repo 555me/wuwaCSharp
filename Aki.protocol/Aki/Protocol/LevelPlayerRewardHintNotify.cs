@@ -11,11 +11,11 @@ public sealed class LevelPlayerRewardHintNotify : IMessage<LevelPlayerRewardHint
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 2;
+	public const int IdFieldNumber = 6;
 
 	private int id_;
 
-	public const int ResetTimeFieldNumber = 13;
+	public const int ResetTimeFieldNumber = 5;
 
 	private long resetTime_;
 
@@ -151,15 +151,15 @@ public sealed class LevelPlayerRewardHintNotify : IMessage<LevelPlayerRewardHint
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(Id);
-		}
 		if (ResetTime != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt64(ResetTime);
+		}
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class LevelPlayerRewardHintNotify : IMessage<LevelPlayerRewardHint
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Id = input.ReadInt32();
-				break;
-			case 104u:
+			case 40u:
 				ResetTime = input.ReadInt64();
+				break;
+			case 48u:
+				Id = input.ReadInt32();
 				break;
 			}
 		}

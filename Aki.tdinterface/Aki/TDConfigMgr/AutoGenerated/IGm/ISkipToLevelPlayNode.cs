@@ -29,7 +29,7 @@ public class ISkipToLevelPlayNode : IGmCommand
 		}
 	}
 
-	public virtual int LevelPlayId
+	public virtual string LevelPlayId
 	{
 		get
 		{
@@ -39,7 +39,7 @@ public class ISkipToLevelPlayNode : IGmCommand
 			}
 			if (PocoInterface == null)
 			{
-				return 0;
+				return null;
 			}
 			return PocoInterface.LevelPlayId;
 		}
@@ -89,11 +89,27 @@ public class ISkipToLevelPlayNode : IGmCommand
 		}
 	}
 
+	public virtual bool? IsFastMode
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.IsFastMode;
+			}
+			return PocoInterface?.IsFastMode;
+		}
+		set
+		{
+			GetOrCreatePoco().IsFastMode = value;
+		}
+	}
+
 	private ISkipToLevelPlayNode_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ISkipToLevelPlayNode 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ISkipToLevelPlayNode_SetValue());
 	}
@@ -129,7 +145,8 @@ public class ISkipToLevelPlayNode : IGmCommand
 			Type = Type,
 			LevelPlayId = LevelPlayId,
 			ChildQuestId = ChildQuestId,
-			IsTeleport = IsTeleport
+			IsTeleport = IsTeleport,
+			IsFastMode = IsFastMode
 		};
 	}
 }

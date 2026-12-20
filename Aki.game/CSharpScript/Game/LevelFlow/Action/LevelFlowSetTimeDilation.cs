@@ -28,7 +28,7 @@ public class LevelFlowSetTimeDilation : LevelFlowActionBase
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "LevelFlowSetTimeDilation 实体不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
+		Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "LevelFlowSetTimeDilation 实体不存在", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
 		FinishExecute(isSuccess: false);
 	}
 
@@ -40,6 +40,6 @@ public class LevelFlowSetTimeDilation : LevelFlowActionBase
 		buffer[1] = ("ActionName", GetType().Name);
 		buffer[2] = ("EntityId", EntityId);
 		buffer[3] = ("TimeDilation", TimeDilation);
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

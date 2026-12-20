@@ -22,34 +22,39 @@ public class MotorcycleUiModelUtil : Singleton
 		}
 	}
 
-	public void CreateMotor(EUiModelUseWay useWay = EUiModelUseWay.MotorInMotorView)
+	public bool CreateMotor(ref SkeletalObserverHandle? handle, EUiModelUseWay useWay = EUiModelUseWay.MotorInMotorView)
 	{
-		UiSceneManager.Instance.InitMotorSkeletalHandle(useWay);
+		return UiSceneManager.Instance.InitMotorSkeletalHandle(ref handle, useWay);
 	}
 
-	public void DestroyMotor()
+	public void AlignMotorToSceneCase(SkeletalObserverHandle? handle)
 	{
-		UiSceneManager.Instance.DestroyMotorSkeletalHandle();
+		handle?.Model?.CheckGetComponent<UiModelActorComponent>()?.SetTransformByTag("RoleCase");
 	}
 
-	public void ClearMotorBuff()
+	public void DestroyMotor(SkeletalObserverHandle? handle)
 	{
-		GetMotorModel()?.CheckGetComponent<UiModelBuffComponent>()?.RemoveAllBuffId();
+		UiSceneManager.Instance.DestroyMotorSkeletalHandle(handle);
 	}
 
-	public UiModelBase? GetMotorModel()
+	public void ClearMotorBuff(SkeletalObserverHandle? handle)
 	{
-		return UiSceneManager.Instance.GetMotorSkeletalHandle()?.Model;
+		(handle?.Model)?.CheckGetComponent<UiModelBuffComponent>()?.RemoveAllBuffId();
 	}
 
-	public void InitAutoRotateParam(float autoRotateDuration, ERotateAxis axis = ERotateAxis.Yaw, bool isPlus = true)
+	public UiModelBase? GetMotorModel(SkeletalObserverHandle? handle)
 	{
-		(GetMotorModel()?.CheckGetComponent<UiModelRotateComponent>())?.SetRotateParam(autoRotateDuration * 1000f, axis, isPlus);
+		return handle?.Model;
 	}
 
-	public void SetAutoRotate(bool isAutoRotate)
+	public void InitAutoRotateParam(SkeletalObserverHandle? handle, float autoRotateDuration, ERotateAxis axis = ERotateAxis.Yaw, bool isPlus = true)
 	{
-		UiModelRotateComponent uiModelRotateComponent = GetMotorModel()?.CheckGetComponent<UiModelRotateComponent>();
+		((handle?.Model)?.CheckGetComponent<UiModelRotateComponent>())?.SetRotateParam(autoRotateDuration * 1000f, axis, isPlus);
+	}
+
+	public void SetAutoRotate(SkeletalObserverHandle? handle, bool isAutoRotate)
+	{
+		UiModelRotateComponent uiModelRotateComponent = (handle?.Model)?.CheckGetComponent<UiModelRotateComponent>();
 		if (uiModelRotateComponent != null)
 		{
 			if (isAutoRotate)
@@ -76,51 +81,55 @@ public class MotorcycleUiModelUtil : Singleton
 		};
 	}
 
-	public bool IsMotorCreated()
+	public bool IsMotorCreated(SkeletalObserverHandle? handle)
 	{
-		return GetMotorModel() != null;
+		return handle?.Model != null;
 	}
 
-	public void ShowMotor(bool isShow)
+	public void ShowMotor(SkeletalObserverHandle? handle, bool isShow)
 	{
-		UiModelBase motorModel = GetMotorModel();
-		if (motorModel != null)
+		ShowMotor(handle?.Model, isShow);
+	}
+
+	private void ShowMotor(UiModelBase? model, bool isShow)
+	{
+		if (model != null)
 		{
-			UiModelUtil.Instance.SetVisible(motorModel, isShow);
-			motorModel.CheckGetComponent<UiMotorDecorationComponent>()?.ShowAllDecoration(isShow);
-			motorModel.CheckGetComponent<UiMotorSoarWingComponent>()?.TrySetActive(isShow);
+			UiModelUtil.Instance.SetVisible(model, isShow);
+			model.CheckGetComponent<UiMotorDecorationComponent>()?.ShowAllDecoration(isShow);
+			model.CheckGetComponent<UiMotorSoarWingComponent>()?.TrySetActive(isShow);
 		}
 	}
 
-	public void SetSoarWingEnabled(bool isEnabled)
+	public void SetSoarWingEnabled(SkeletalObserverHandle? handle, bool isEnabled)
 	{
-		GetMotorModel()?.CheckGetComponent<UiMotorSoarWingComponent>()?.SetCanShowSoarWing(isEnabled);
+		(handle?.Model)?.CheckGetComponent<UiMotorSoarWingComponent>()?.SetCanShowSoarWing(isEnabled);
 	}
 
-	public void ShowSoarWing(bool isShow)
+	public void ShowSoarWing(SkeletalObserverHandle? handle, bool isShow)
 	{
-		GetMotorModel()?.CheckGetComponent<UiMotorSoarWingComponent>()?.TrySetActive(isShow);
+		(handle?.Model)?.CheckGetComponent<UiMotorSoarWingComponent>()?.TrySetActive(isShow);
 	}
 
-	public void ShowMotorLoadingIcon(bool isShow)
+	public void ShowMotorLoadingIcon(SkeletalObserverHandle? handle, bool isShow)
 	{
-		GetMotorModel()?.CheckGetComponent<UiModelLoadingIconComponent>()?.SetLoadingActive(isShow);
+		(handle?.Model)?.CheckGetComponent<UiModelLoadingIconComponent>()?.SetLoadingActive(isShow);
 	}
 
-	public void LoadEquippedMotor(Action<UiModelBase>? afterLoadCallBack = null)
+	public void LoadEquippedMotor(SkeletalObserverHandle? handle, Action<UiModelBase>? afterLoadCallBack = null)
 	{
 		MotorcycleUiModelParam motorEquipParam = GetMotorEquipParam();
-		LoadMotorByParam(motorEquipParam, afterLoadCallBack);
+		LoadMotorByParam(handle, motorEquipParam, afterLoadCallBack);
 	}
 
-	public void LoadEquippedMotorAndRole(int roleId, int roleSkinId, string? animPath = null)
+	public void LoadEquippedMotorAndRole(SkeletalObserverHandle? handle, int roleId, int roleSkinId, string? animPath = null)
 	{
-		(GetMotorModel()?.CheckGetComponent<UiMotorDataComponent>())?.SetRoleData(roleId, roleSkinId, animPath);
+		((handle?.Model)?.CheckGetComponent<UiMotorDataComponent>())?.SetRoleData(roleId, roleSkinId, animPath);
 		MotorcycleUiModelParam motorEquipParam = GetMotorEquipParam();
-		LoadMotorByParam(motorEquipParam);
+		LoadMotorByParam(handle, motorEquipParam);
 	}
 
-	public void LoadMotorBySkinId(int skinId, Action<UiModelBase>? afterLoadCallBack = null)
+	public void LoadMotorBySkinId(SkeletalObserverHandle? handle, int skinId, Action<UiModelBase>? afterLoadCallBack = null)
 	{
 		MotorcycleDiySkinEquipRecord skinSuitRecord = MotorcycleDiyModel.Instance.GetSkinSuitRecord(skinId);
 		if (skinSuitRecord != null)
@@ -131,7 +140,7 @@ public class MotorcycleUiModelUtil : Singleton
 				StickerIds = skinSuitRecord.StickerIds,
 				DecorationIds = skinSuitRecord.DecorateIds
 			};
-			LoadMotorByParam(param, afterLoadCallBack);
+			LoadMotorByParam(handle, param, afterLoadCallBack);
 		}
 	}
 
@@ -187,27 +196,26 @@ public class MotorcycleUiModelUtil : Singleton
 		return defaultDecorationIdList;
 	}
 
-	public void LoadMotorByParam(MotorcycleUiModelParam param, Action<UiModelBase>? afterLoadCallBack = null)
+	public void LoadMotorByParam(SkeletalObserverHandle? handle, MotorcycleUiModelParam param, Action<UiModelBase>? afterLoadCallBack = null)
 	{
-		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0293: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0298: Unknown result type (might be due to invalid IL or missing references)
-		UiModelBase model = GetMotorModel();
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
+		UiModelBase model = handle?.Model;
 		if (model == null)
 		{
 			return;
 		}
 		UiModelLoadComponent uiModelLoadComponent = model.CheckGetComponent<UiModelLoadComponent>();
-		UiModelActorComponent uiModelActorComponent = model.CheckGetComponent<UiModelActorComponent>();
 		UiMotorDataComponent motorDataComponent = model.CheckGetComponent<UiMotorDataComponent>();
 		UiMotorSoarWingComponent motorSoarWingComponent = model.CheckGetComponent<UiMotorSoarWingComponent>();
 		int frameId = param.FrameId;
@@ -233,13 +241,14 @@ public class MotorcycleUiModelUtil : Singleton
 		}
 		if (requestedFrameId == frameId && motorDataComponent.GetFrameId() == frameId)
 		{
-			HandleSticker(stickerIds);
-			LoadDecorations(list);
+			PlayFrameBuff(model, frameBuffIds, clearExisting: false);
+			HandleSticker(model, stickerIds);
+			LoadDecorations(model, list);
 			motorSoarWingComponent.RefreshCurSoarWing();
 			afterLoadCallBack?.Invoke(model);
 			return;
 		}
-		ShowMotor(isShow: false);
+		ShowMotor(model, isShow: false);
 		List<string> list2 = new List<string>();
 		if (!StringUtils.IsBlank(frameAnimPath))
 		{
@@ -271,7 +280,6 @@ public class MotorcycleUiModelUtil : Singleton
 				totalLoadCount++;
 			}
 		}
-		uiModelActorComponent.SetTransformByTag("RoleCase");
 		int finishCount = 0;
 		value = motorFrameConfig.Value;
 		uiModelLoadComponent.LoadModelByModelId(value.ModelId, waitMeshStreaming: true, () =>
@@ -283,7 +291,7 @@ public class MotorcycleUiModelUtil : Singleton
 				CheckAllLoadFinish();
 			}
 		}, list2);
-		LoadDecorations(list, CheckAllLoadFinish);
+		LoadDecorations(model, list, CheckAllLoadFinish);
 		void CheckAllLoadFinish()
 		{
 			if (!IsStale())
@@ -291,10 +299,10 @@ public class MotorcycleUiModelUtil : Singleton
 				finishCount++;
 				if (finishCount >= totalLoadCount)
 				{
-					PlayFrameBuff(frameBuffIds);
-					PlayFrameAnim(frameAnimPath);
-					HandleSticker(stickerIds);
-					ShowMotor(isShow: true);
+					PlayFrameBuff(model, frameBuffIds);
+					PlayFrameAnim(model, frameAnimPath);
+					HandleSticker(model, stickerIds);
+					ShowMotor(model, isShow: true);
 					motorSoarWingComponent.RefreshCurSoarWing();
 					afterLoadCallBack?.Invoke(model);
 				}
@@ -302,37 +310,53 @@ public class MotorcycleUiModelUtil : Singleton
 		}
 		bool IsStale()
 		{
-			return motorDataComponent.GetLoadSeq() != loadSeq;
+			if (handle?.Model == model)
+			{
+				return motorDataComponent.GetLoadSeq() != loadSeq;
+			}
+			return true;
 		}
 	}
 
-	public void SetEmptySticker(int stickerPart)
+	public void SetEmptySticker(SkeletalObserverHandle? handle, int stickerPart)
+	{
+		SetEmptySticker(handle?.Model, stickerPart);
+	}
+
+	private void SetEmptySticker(UiModelBase? model, int stickerPart)
 	{
 		if (stickerPart > 0)
 		{
-			GetMotorModel()?.CheckGetComponent<UiMotorStickerComponent>()?.RemoveStickerMaterial(stickerPart);
+			model?.CheckGetComponent<UiMotorStickerComponent>()?.RemoveStickerMaterial(stickerPart);
 		}
 	}
 
-	public void AddMaterialByStickerId(int stickerId)
+	public void AddMaterialByStickerId(SkeletalObserverHandle? handle, int stickerId)
+	{
+		AddMaterialByStickerId(handle?.Model, stickerId);
+	}
+
+	private void AddMaterialByStickerId(UiModelBase? model, int stickerId)
 	{
 		if (stickerId > 0)
 		{
-			GetMotorModel()?.CheckGetComponent<UiMotorStickerComponent>()?.AddStickerMaterial(stickerId);
+			model?.CheckGetComponent<UiMotorStickerComponent>()?.AddStickerMaterial(stickerId);
 		}
 	}
 
-	private void PlayFrameBuff(long[] frameBuffIds)
+	private void PlayFrameBuff(UiModelBase? model, long[] frameBuffIds, bool clearExisting = true)
 	{
-		UiModelBase motorModel = GetMotorModel();
-		if (motorModel == null)
+		if (model == null)
 		{
 			return;
 		}
-		UiModelBuffComponent uiModelBuffComponent = motorModel.CheckGetComponent<UiModelBuffComponent>();
+		UiModelBuffComponent uiModelBuffComponent = model.CheckGetComponent<UiModelBuffComponent>();
 		if (uiModelBuffComponent != null)
 		{
-			uiModelBuffComponent.RemoveAllBuffId();
+			if (clearExisting)
+			{
+				uiModelBuffComponent.RemoveAllBuffId();
+			}
 			foreach (long buffId in frameBuffIds)
 			{
 				uiModelBuffComponent.AddBuffByBuffId(buffId);
@@ -340,19 +364,14 @@ public class MotorcycleUiModelUtil : Singleton
 		}
 	}
 
-	private void PlayFrameAnim(string frameAnimPath)
+	private void PlayFrameAnim(UiModelBase? model, string frameAnimPath)
 	{
-		if (StringUtils.IsBlank(frameAnimPath))
+		if (StringUtils.IsBlank(frameAnimPath) || model == null)
 		{
 			return;
 		}
-		UiModelBase motorModel = GetMotorModel();
-		if (motorModel == null)
-		{
-			return;
-		}
-		UiModelLoadComponent uiModelLoadComponent = motorModel.CheckGetComponent<UiModelLoadComponent>();
-		UiModelAnimationComponent uiModelAnimationComponent = motorModel.CheckGetComponent<UiModelAnimationComponent>();
+		UiModelLoadComponent uiModelLoadComponent = model.CheckGetComponent<UiModelLoadComponent>();
+		UiModelAnimationComponent uiModelAnimationComponent = model.CheckGetComponent<UiModelAnimationComponent>();
 		if (uiModelAnimationComponent != null && uiModelLoadComponent != null)
 		{
 			UObject? loadedResource = uiModelLoadComponent.GetLoadedResource(frameAnimPath);
@@ -364,7 +383,7 @@ public class MotorcycleUiModelUtil : Singleton
 		}
 	}
 
-	private void HandleSticker(List<int> stickerIds)
+	private void HandleSticker(UiModelBase? model, List<int> stickerIds)
 	{
 		int[] mOTORCYCLE_DIY_STICKER_PART = MotorcycleDiyDefine.MOTORCYCLE_DIY_STICKER_PART;
 		for (int i = 0; i < mOTORCYCLE_DIY_STICKER_PART.Length; i++)
@@ -372,16 +391,16 @@ public class MotorcycleUiModelUtil : Singleton
 			int num = ((stickerIds.Count > i) ? stickerIds[i] : 0);
 			if (num == 0)
 			{
-				SetEmptySticker(mOTORCYCLE_DIY_STICKER_PART[i]);
+				SetEmptySticker(model, mOTORCYCLE_DIY_STICKER_PART[i]);
 			}
 			else
 			{
-				AddMaterialByStickerId(num);
+				AddMaterialByStickerId(model, num);
 			}
 		}
 	}
 
-	private void LoadDecorations(List<int> decorationIds, Action? oneLoadCallBack = null)
+	private void LoadDecorations(UiModelBase? motorModel, List<int> decorationIds, Action? oneLoadCallBack = null)
 	{
 		int[] mOTORCYCLE_DIY_DECORATION_PART = MotorcycleDiyDefine.MOTORCYCLE_DIY_DECORATION_PART;
 		for (int i = 0; i < mOTORCYCLE_DIY_DECORATION_PART.Length; i++)
@@ -389,28 +408,37 @@ public class MotorcycleUiModelUtil : Singleton
 			int num = ((decorationIds.Count > i) ? decorationIds[i] : 0);
 			if (num == 0)
 			{
-				SetEmptyDecoration(mOTORCYCLE_DIY_DECORATION_PART[i]);
+				SetEmptyDecoration(motorModel, mOTORCYCLE_DIY_DECORATION_PART[i]);
 			}
 			else
 			{
-				AddDecoration(num, oneLoadCallBack);
+				AddDecoration(motorModel, num, oneLoadCallBack);
 			}
 		}
 	}
 
-	public void SetEmptyDecoration(int decorationPart)
+	public void SetEmptyDecoration(SkeletalObserverHandle? handle, int decorationPart)
 	{
-		UiModelBase motorModel = GetMotorModel();
+		SetEmptyDecoration(handle?.Model, decorationPart);
+	}
+
+	private void SetEmptyDecoration(UiModelBase? motorModel, int decorationPart)
+	{
 		if (motorModel != null)
 		{
-			UiMotorDataComponent uiMotorDataComponent = motorModel.CheckGetComponent<UiMotorDataComponent>();
-			UiMotorDecorationComponent? uiMotorDecorationComponent = motorModel.CheckGetComponent<UiMotorDecorationComponent>();
+			UiMotorDataComponent? uiMotorDataComponent = motorModel.CheckGetComponent<UiMotorDataComponent>();
+			UiMotorDecorationComponent uiMotorDecorationComponent = motorModel.CheckGetComponent<UiMotorDecorationComponent>();
 			uiMotorDataComponent?.SetDecorationId(decorationPart, 0);
 			uiMotorDecorationComponent?.RemoveDecorationSkeletalObserver(decorationPart);
 		}
 	}
 
-	public void AddDecoration(int decorationId, Action? finishCallBack = null)
+	public void AddDecoration(SkeletalObserverHandle? handle, int decorationId, Action? finishCallBack = null)
+	{
+		AddDecoration(handle?.Model, decorationId, finishCallBack);
+	}
+
+	private void AddDecoration(UiModelBase? motorModel, int decorationId, Action? finishCallBack = null)
 	{
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
@@ -425,7 +453,6 @@ public class MotorcycleUiModelUtil : Singleton
 		int partId = value.PartId;
 		value = motorDecorationConfig.Value;
 		int modelId = value.ModelId;
-		UiModelBase motorModel = GetMotorModel();
 		if (motorModel == null)
 		{
 			return;
@@ -460,36 +487,40 @@ public class MotorcycleUiModelUtil : Singleton
 		{
 			return;
 		}
-		UiModelBase model = decorationHandle.Model;
-		if (model == null)
+		UiModelBase decorationModel = decorationHandle.Model;
+		if (decorationModel == null)
 		{
 			return;
 		}
-		UiDecorationLoadComponent uiDecorationLoadComponent2 = model.CheckGetComponent<UiDecorationLoadComponent>();
-		if (uiDecorationLoadComponent2 != null)
+		UiDecorationLoadComponent uiDecorationLoadComponent2 = decorationModel.CheckGetComponent<UiDecorationLoadComponent>();
+		if (uiDecorationLoadComponent2 == null)
 		{
-			uiDecorationLoadComponent2.SetAttachActorComponent(uiModelActorComponent);
-			uiDecorationLoadComponent2.SetAttachSkinId(motorDataComponent.GetSkinId());
-			uiDecorationLoadComponent2.LoadModelByModelId(modelId, 0, waitMeshStreaming: true, () =>
+			return;
+		}
+		uiDecorationLoadComponent2.SetAttachActorComponent(uiModelActorComponent);
+		uiDecorationLoadComponent2.SetAttachSkinId(motorDataComponent.GetSkinId());
+		int loadSeq = motorDataComponent.GetLoadSeq();
+		uiDecorationLoadComponent2.LoadModelByModelId(modelId, 0, waitMeshStreaming: true, () =>
+		{
+			if (decorationHandle.Model == decorationModel && motorDataComponent.GetLoadSeq() == loadSeq)
 			{
 				motorDataComponent.SetDecorationId(partId, decorationId);
 				finishCallBack?.Invoke();
-			});
-			if (!uiMotorDecorationComponent.IsMotorModelLoaded())
-			{
-				UiModelUtil.Instance.SetVisible(model, visible: false);
 			}
+		});
+		if (!uiMotorDecorationComponent.IsMotorModelLoaded())
+		{
+			UiModelUtil.Instance.SetVisible(decorationModel, visible: false);
 		}
 	}
 
-	public void RefreshRoleInMotor(int roleId, int skinId, string? animPath = null)
+	public void RefreshRoleInMotor(SkeletalObserverHandle? handle, int roleId, int skinId, string? animPath = null)
 	{
-		SkeletalObserverHandle motorSkeletalHandle = UiSceneManager.Instance.GetMotorSkeletalHandle();
-		if (motorSkeletalHandle == null)
+		if (handle == null)
 		{
 			return;
 		}
-		UiModelBase model = motorSkeletalHandle.Model;
+		UiModelBase model = handle.Model;
 		if (model != null)
 		{
 			UiMotorRoleComponent uiMotorRoleComponent = model.CheckGetComponent<UiMotorRoleComponent>();

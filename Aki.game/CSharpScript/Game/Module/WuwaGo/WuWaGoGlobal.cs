@@ -387,7 +387,7 @@ public class WuWaGoGlobal : IStaticVariableResetter
 				if (settingDataAsset == null || !((UnrealObject)settingDataAsset).IsValid())
 				{
 					CustomPromise<BP_WuWaGo_C?> loadType = new CustomPromise<BP_WuWaGo_C>();
-					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)21), (Action)(() =>
+					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)24), (Action)(() =>
 					{
 						ResourceSystem.Instance.LoadAsync<BP_WuWaGo_C>("/Game/Aki/Data/Gameplay/WuWaGo/DA_WuWaGo.DA_WuWaGo", (Action<BP_WuWaGo_C, string>)((BP_WuWaGo_C? result, string _) =>
 						{
@@ -422,7 +422,7 @@ public class WuWaGoGlobal : IStaticVariableResetter
 					}
 					goto IL_0176;
 				}
-				Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "Load Setting Failed", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/WuWaGo/DA_WuWaGo.DA_WuWaGo")));
+				Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "Load Setting Failed", new ReadOnlySpan<(string, object)>(("Path", (object)"/Game/Aki/Data/Gameplay/WuWaGo/DA_WuWaGo.DA_WuWaGo")));
 				settingDataAsset2 = _settingDataAsset;
 				goto end_IL_0007;
 				IL_0176:
@@ -988,7 +988,7 @@ public class WuWaGoGlobal : IStaticVariableResetter
 		{
 			if (_settingDataAsset == null)
 			{
-				Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "SettingDataAsset is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "SettingDataAsset is null", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			return _settingDataAsset;

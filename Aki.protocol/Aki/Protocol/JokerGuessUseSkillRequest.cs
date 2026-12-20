@@ -11,11 +11,11 @@ public sealed class JokerGuessUseSkillRequest : IMessage<JokerGuessUseSkillReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 4;
+	public const int SkillIdFieldNumber = 7;
 
 	private int skillId_;
 
-	public const int OpFieldNumber = 6;
+	public const int OpFieldNumber = 9;
 
 	private JokerGuessSkillOp op_;
 
@@ -153,12 +153,12 @@ public sealed class JokerGuessUseSkillRequest : IMessage<JokerGuessUseSkillReque
 	{
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(SkillId);
 		}
 		if (Op != JokerGuessSkillOp.Use)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Op);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class JokerGuessUseSkillRequest : IMessage<JokerGuessUseSkillReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 56u:
 				SkillId = input.ReadInt32();
 				break;
-			case 48u:
+			case 72u:
 				Op = (JokerGuessSkillOp)input.ReadEnum();
 				break;
 			}

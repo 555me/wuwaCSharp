@@ -41,16 +41,16 @@ public class MenuScrollSettingDropDown : MenuScrollSettingBaseItem
 
 		private void MoveNext()
 		{
+			//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			MenuScrollSettingDropDown menuScrollSettingDropDown = _003C_003E4__this;
 			try
@@ -61,15 +61,26 @@ public class MenuScrollSettingDropDown : MenuScrollSettingBaseItem
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00ad;
+					goto IL_00c5;
 				}
 				if (menuScrollSettingDropDown.DropDown != null)
 				{
 					List<UniTask<bool>> list = new List<UniTask<bool>>();
-					DropDownItemBase<TableTextArgNew>[] dropDownItemList = menuScrollSettingDropDown.DropDown.GetDropDownItemList();
-					foreach (DropDownItemBase<TableTextArgNew> dropDownItemBase in dropDownItemList)
+					List<DropDownItemBase<TableTextArgNew>>.Enumerator enumerator = menuScrollSettingDropDown.DropDown.GetDropDownItemList().GetEnumerator();
+					try
 					{
-						list.Add(dropDownItemBase.DestroyAsync());
+						while (enumerator.MoveNext())
+						{
+							DropDownItemBase<TableTextArgNew> current = enumerator.Current;
+							list.Add(current.DestroyAsync());
+						}
+					}
+					finally
+					{
+						if (num < 0)
+						{
+							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
+						}
 					}
 					val = UniTask.WhenAll<bool>((IEnumerable<UniTask<bool>>)list).GetAwaiter();
 					if (!val.IsCompleted)
@@ -79,10 +90,10 @@ public class MenuScrollSettingDropDown : MenuScrollSettingBaseItem
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool[]>, _003CClearAsync_003Ed__11>(ref val, ref this);
 						return;
 					}
-					goto IL_00ad;
+					goto IL_00c5;
 				}
 				goto end_IL_000e;
-				IL_00ad:
+				IL_00c5:
 				val.GetResult();
 				end_IL_000e:;
 			}

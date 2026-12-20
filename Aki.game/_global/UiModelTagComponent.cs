@@ -16,12 +16,14 @@ public class UiModelTagComponent : UiModelComponentBase
 		AnsControllerComponent?.RegisterAnsTrigger(typeof(UiTagAnsContext), OnAnsBegin, OnAnsEnd);
 		TagComponent.AddListener(GameplayTagDefine.EGameplayTagId["UI.角色.显示属性切换预览特效"], OnShowElementChangePreviewEffect);
 		TagComponent.AddListener(GameplayTagDefine.EGameplayTagId["UI.角色.葫芦灯光动画"], OnHuluLightSequenceEvent);
+		TagComponent.AddListener(GameplayTagDefine.EGameplayTagId["UI.机甲.显示部件入口"], OnShowMechaPartEntrance);
 	}
 
 	protected override void OnEnd()
 	{
 		TagComponent.RemoveListener(GameplayTagDefine.EGameplayTagId["UI.角色.显示属性切换预览特效"], OnShowElementChangePreviewEffect);
 		TagComponent.RemoveListener(GameplayTagDefine.EGameplayTagId["UI.角色.葫芦灯光动画"], OnHuluLightSequenceEvent);
+		TagComponent.RemoveListener(GameplayTagDefine.EGameplayTagId["UI.机甲.显示部件入口"], OnShowMechaPartEntrance);
 	}
 
 	protected override void OnClear()
@@ -81,6 +83,14 @@ public class UiModelTagComponent : UiModelComponentBase
 		else
 		{
 			uiRoleHuluLightSequenceComponent?.StopLightSequence();
+		}
+	}
+
+	private void OnShowMechaPartEntrance(int tagId, bool tagExist, params object[] _)
+	{
+		if (tagExist)
+		{
+			EventSystem.Instance.Emit(EEventName.MechaShowPartEntrance);
 		}
 	}
 }

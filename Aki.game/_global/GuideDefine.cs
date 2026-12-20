@@ -29,7 +29,8 @@ public class GuideDefine : IStaticVariableResetter
 		guideTipsAllowedViews = new List<EUiViewName>
 		{
 			EUiViewName.BattleView,
-			EUiViewName.CommonGameMainView
+			EUiViewName.CommonGameMainView,
+			EUiViewName.DiceGameBattleMainView
 		};
 	}
 

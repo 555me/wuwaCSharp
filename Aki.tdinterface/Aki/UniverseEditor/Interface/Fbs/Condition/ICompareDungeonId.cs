@@ -47,11 +47,6 @@ public struct ICompareDungeonId : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICompareDungeonId GetRootAsICompareDungeonId(ByteBuffer _bb)
 	{
 		return GetRootAsICompareDungeonId(_bb, default);
@@ -73,67 +68,5 @@ public struct ICompareDungeonId : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICompareDungeonId> CreateICompareDungeonId(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int DungeonId = 0, ECompare Compare = ECompare.Eq)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDungeonId(builder, DungeonId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICompareDungeonId(builder);
-	}
-
-	public static void StartICompareDungeonId(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDungeonId(FlatBufferBuilder builder, int dungeonId)
-	{
-		builder.AddInt(1, dungeonId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static Offset<ICompareDungeonId> EndICompareDungeonId(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICompareDungeonId>(builder.EndTable());
-	}
-
-	public ICompareDungeonIdT UnPack()
-	{
-		ICompareDungeonIdT compareDungeonIdT = new ICompareDungeonIdT();
-		UnPackTo(compareDungeonIdT);
-		return compareDungeonIdT;
-	}
-
-	public void UnPackTo(ICompareDungeonIdT _o)
-	{
-		_o.Type = Type;
-		_o.DungeonId = DungeonId;
-		_o.Compare = Compare;
-	}
-
-	public static Offset<ICompareDungeonId> Pack(FlatBufferBuilder builder, ICompareDungeonIdT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICompareDungeonId(builder, _o.Type, _o.DungeonId, _o.Compare);
 	}
 }

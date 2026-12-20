@@ -21,11 +21,6 @@ public struct ITalkItemStylePhoneSendError : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITalkItemStylePhoneSendError GetRootAsITalkItemStylePhoneSendError(ByteBuffer _bb)
 	{
 		return GetRootAsITalkItemStylePhoneSendError(_bb, default);
@@ -47,53 +42,5 @@ public struct ITalkItemStylePhoneSendError : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITalkItemStylePhoneSendError> CreateITalkItemStylePhoneSendError(FlatBufferBuilder builder, ETalkItemStyle Type = ETalkItemStyle.InnerVoice)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndITalkItemStylePhoneSendError(builder);
-	}
-
-	public static void StartITalkItemStylePhoneSendError(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETalkItemStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ITalkItemStylePhoneSendError> EndITalkItemStylePhoneSendError(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITalkItemStylePhoneSendError>(builder.EndTable());
-	}
-
-	public ITalkItemStylePhoneSendErrorT UnPack()
-	{
-		ITalkItemStylePhoneSendErrorT talkItemStylePhoneSendErrorT = new ITalkItemStylePhoneSendErrorT();
-		UnPackTo(talkItemStylePhoneSendErrorT);
-		return talkItemStylePhoneSendErrorT;
-	}
-
-	public void UnPackTo(ITalkItemStylePhoneSendErrorT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ITalkItemStylePhoneSendError> Pack(FlatBufferBuilder builder, ITalkItemStylePhoneSendErrorT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateITalkItemStylePhoneSendError(builder, _o.Type);
 	}
 }

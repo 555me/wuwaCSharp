@@ -13,11 +13,11 @@ public sealed class RoleBreakThroughViewResponse : IMessage<RoleBreakThroughView
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 1;
+	public const int CodeFieldNumber = 10;
 
 	private ErrorCode code_;
 
-	public const int LevelLimitFieldNumber = 14;
+	public const int LevelLimitFieldNumber = 13;
 
 	private int levelLimit_;
 
@@ -25,21 +25,21 @@ public sealed class RoleBreakThroughViewResponse : IMessage<RoleBreakThroughView
 
 	private int unLockSkillId_;
 
-	public const int CostListFieldNumber = 8;
+	public const int CostListFieldNumber = 11;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_costList_codec = FieldCodec.ForMessage<ArrayIntInt>(66u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_costList_codec = FieldCodec.ForMessage<ArrayIntInt>(90u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> costList_ = new RepeatedField<ArrayIntInt>();
 
-	public const int RewardListFieldNumber = 11;
+	public const int RewardListFieldNumber = 1;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_rewardList_codec = FieldCodec.ForMessage<ArrayIntInt>(90u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_rewardList_codec = FieldCodec.ForMessage<ArrayIntInt>(10u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> rewardList_ = new RepeatedField<ArrayIntInt>();
 
-	public const int FinalPropFieldNumber = 2;
+	public const int FinalPropFieldNumber = 4;
 
-	private static readonly FieldCodec<ArrayIntDouble> _repeated_finalProp_codec = FieldCodec.ForMessage<ArrayIntDouble>(18u, ArrayIntDouble.Parser);
+	private static readonly FieldCodec<ArrayIntDouble> _repeated_finalProp_codec = FieldCodec.ForMessage<ArrayIntDouble>(34u, ArrayIntDouble.Parser);
 
 	private readonly RepeatedField<ArrayIntDouble> finalProp_ = new RepeatedField<ArrayIntDouble>();
 
@@ -255,22 +255,22 @@ public sealed class RoleBreakThroughViewResponse : IMessage<RoleBreakThroughView
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)Code);
-		}
+		rewardList_.WriteTo(ref output, _repeated_rewardList_codec);
 		finalProp_.WriteTo(ref output, _repeated_finalProp_codec);
-		costList_.WriteTo(ref output, _repeated_costList_codec);
 		if (UnLockSkillId != 0)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteInt32(UnLockSkillId);
 		}
-		rewardList_.WriteTo(ref output, _repeated_rewardList_codec);
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)Code);
+		}
+		costList_.WriteTo(ref output, _repeated_costList_codec);
 		if (LevelLimit != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(LevelLimit);
 		}
 		if (IsConditionFinish)
@@ -363,22 +363,22 @@ public sealed class RoleBreakThroughViewResponse : IMessage<RoleBreakThroughView
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Code = (ErrorCode)input.ReadEnum();
+			case 10u:
+				rewardList_.AddEntriesFrom(ref input, _repeated_rewardList_codec);
 				break;
-			case 18u:
+			case 34u:
 				finalProp_.AddEntriesFrom(ref input, _repeated_finalProp_codec);
-				break;
-			case 66u:
-				costList_.AddEntriesFrom(ref input, _repeated_costList_codec);
 				break;
 			case 72u:
 				UnLockSkillId = input.ReadInt32();
 				break;
-			case 90u:
-				rewardList_.AddEntriesFrom(ref input, _repeated_rewardList_codec);
+			case 80u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
-			case 112u:
+			case 90u:
+				costList_.AddEntriesFrom(ref input, _repeated_costList_codec);
+				break;
+			case 104u:
 				LevelLimit = input.ReadInt32();
 				break;
 			case 120u:

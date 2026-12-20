@@ -269,7 +269,7 @@ public class PhoneMsgPanelViewSmall(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				ShortMessageDisplayData result = val.GetResult();
 				if (result == null)
 				{
-					Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "PhoneMsgPanelViewSmall打开失败: 没有找到对应的ShortMessageDisplayData", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "PhoneMsgPanelViewSmall打开失败: 没有找到对应的ShortMessageDisplayData", default(ReadOnlySpan<(string, object)>));
 					phoneMsgPanelViewSmall.CloseMe();
 				}
 				else
@@ -385,7 +385,7 @@ public class PhoneMsgPanelViewSmall(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				UniTask val2;
 				if (!PhoneMsgModel.Instance.IsPhoneChatShowInitDone)
 				{
-					Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "聊天气泡&背景未初始化完成，不能打开手机通讯大界面。", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "聊天气泡&背景未初始化完成，不能打开手机通讯大界面。", default(ReadOnlySpan<(string, object)>));
 					CS_0024_003C_003E8__locals27.CloseMe();
 				}
 				else

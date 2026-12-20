@@ -97,6 +97,10 @@ public class PingView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		OnRefreshPing(GamePingModel.Instance.CurrentPing);
 	}
 
+	protected override void OnBeforeDestroy()
+	{
+	}
+
 	private void RefreshReconnectAnimation(bool reconnectState)
 	{
 		if (reconnectState)

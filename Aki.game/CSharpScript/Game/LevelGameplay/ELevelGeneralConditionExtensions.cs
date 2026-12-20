@@ -190,6 +190,13 @@ public static class ELevelGeneralConditionExtensions
 			ELevelGeneralCondition.OnMoraleTempExpItemShow => "OnMoraleTempExpItemShow", 
 			ELevelGeneralCondition.OnPhantomArenaChildViewShow => "OnPhantomArenaChildViewShow", 
 			ELevelGeneralCondition.CheckNoMoraleAreaFinished => "CheckNoMoraleAreaFinished", 
+			ELevelGeneralCondition.CheckRedNameBossCanChallenge => "CheckRedNameBossCanChallenge", 
+			ELevelGeneralCondition.OnDiceGameRollSettled => "OnDiceGameRollSettled", 
+			ELevelGeneralCondition.OnDiceGameRoundIntroFinished => "OnDiceGameRoundIntroFinished", 
+			ELevelGeneralCondition.CheckDiceGameLevelPassed => "CheckDiceGameLevelPassed", 
+			ELevelGeneralCondition.CheckDiceGameNpcSparringUnlocked => "CheckDiceGameNpcSparringUnlocked", 
+			ELevelGeneralCondition.CheckInDiceGameLevel => "CheckInDiceGameLevel", 
+			ELevelGeneralCondition.CheckDiceGameCoreBadgeEquipped => "CheckDiceGameCoreBadgeEquipped", 
 			ELevelGeneralCondition.OnFloroRanchCardCountReachTarget => "OnFloroRanchCardCountReachTarget", 
 			ELevelGeneralCondition.CheckFloroRanchRound => "CheckFloroRanchRound", 
 			ELevelGeneralCondition.FloroRanchActivityID => "FloroRanchActivityID", 
@@ -242,12 +249,15 @@ public static class ELevelGeneralConditionExtensions
 			ELevelGeneralCondition.OnRollBlockDifficultyChanged => "OnRollBlockDifficultyChanged", 
 			ELevelGeneralCondition.CheckDungeonTypes => "CheckDungeonTypes", 
 			ELevelGeneralCondition.OnEnterWheelTowerEndlessMode => "OnEnterWheelTowerEndlessMode", 
+			ELevelGeneralCondition.CheckWheelTowerEndlessMode => "CheckWheelTowerEndlessMode", 
 			ELevelGeneralCondition.OnGuideTriggerEvent => "OnGuideTriggerEvent", 
 			ELevelGeneralCondition.CheckUiItemShow => "CheckUiItemShow", 
 			ELevelGeneralCondition.CheckExploreSkillFlag => "CheckExploreSkillFlag", 
 			ELevelGeneralCondition.CheckGuessJokerRound => "CheckGuessJokerRound", 
 			ELevelGeneralCondition.CheckMotorFightLevelFinished => "CheckMotorFightLevelFinished", 
 			ELevelGeneralCondition.CheckEncircleChallengeId => "CheckEncircleChallengeId", 
+			ELevelGeneralCondition.CheckCommonHeadStateDefenseRefreshOutsideInstance => "CheckCommonHeadStateDefenseRefreshOutsideInstance", 
+			ELevelGeneralCondition.CheckFunctionItemInCurrentPage => "CheckFunctionItemInCurrentPage", 
 			ELevelGeneralCondition.OnFlagChallengeCalculatedLevelOver => "OnFlagChallengeCalculatedLevelOver", 
 			ELevelGeneralCondition.CheckTetrisLevelId => "CheckTetrisLevelId", 
 			ELevelGeneralCondition.CheckRhythmShipSubLevelHasRank => "CheckRhythmShipSubLevelHasRank", 
@@ -292,6 +302,8 @@ public static class ELevelGeneralConditionExtensions
 			ELevelGeneralCondition.CheckActivityCondition => "CheckActivityCondition", 
 			ELevelGeneralCondition.OnCommonChildViewShowDone => "OnCommonChildViewShowDone", 
 			ELevelGeneralCondition.CheckPlayerInOpenArea => "CheckPlayerInOpenArea", 
+			ELevelGeneralCondition.CheckIsOnMecha => "CheckIsOnMecha", 
+			ELevelGeneralCondition.CheckCanUseMechaSkill => "CheckCanUseMechaSkill", 
 			_ => value.ToString(), 
 		};
 	}
@@ -860,6 +872,27 @@ public static class ELevelGeneralConditionExtensions
 		case "CheckNoMoraleAreaFinished":
 			value = ELevelGeneralCondition.CheckNoMoraleAreaFinished;
 			return true;
+		case "CheckRedNameBossCanChallenge":
+			value = ELevelGeneralCondition.CheckRedNameBossCanChallenge;
+			return true;
+		case "OnDiceGameRollSettled":
+			value = ELevelGeneralCondition.OnDiceGameRollSettled;
+			return true;
+		case "OnDiceGameRoundIntroFinished":
+			value = ELevelGeneralCondition.OnDiceGameRoundIntroFinished;
+			return true;
+		case "CheckDiceGameLevelPassed":
+			value = ELevelGeneralCondition.CheckDiceGameLevelPassed;
+			return true;
+		case "CheckDiceGameNpcSparringUnlocked":
+			value = ELevelGeneralCondition.CheckDiceGameNpcSparringUnlocked;
+			return true;
+		case "CheckInDiceGameLevel":
+			value = ELevelGeneralCondition.CheckInDiceGameLevel;
+			return true;
+		case "CheckDiceGameCoreBadgeEquipped":
+			value = ELevelGeneralCondition.CheckDiceGameCoreBadgeEquipped;
+			return true;
 		case "OnFloroRanchCardCountReachTarget":
 			value = ELevelGeneralCondition.OnFloroRanchCardCountReachTarget;
 			return true;
@@ -1016,6 +1049,9 @@ public static class ELevelGeneralConditionExtensions
 		case "OnEnterWheelTowerEndlessMode":
 			value = ELevelGeneralCondition.OnEnterWheelTowerEndlessMode;
 			return true;
+		case "CheckWheelTowerEndlessMode":
+			value = ELevelGeneralCondition.CheckWheelTowerEndlessMode;
+			return true;
 		case "OnGuideTriggerEvent":
 			value = ELevelGeneralCondition.OnGuideTriggerEvent;
 			return true;
@@ -1033,6 +1069,12 @@ public static class ELevelGeneralConditionExtensions
 			return true;
 		case "CheckEncircleChallengeId":
 			value = ELevelGeneralCondition.CheckEncircleChallengeId;
+			return true;
+		case "CheckCommonHeadStateDefenseRefreshOutsideInstance":
+			value = ELevelGeneralCondition.CheckCommonHeadStateDefenseRefreshOutsideInstance;
+			return true;
+		case "CheckFunctionItemInCurrentPage":
+			value = ELevelGeneralCondition.CheckFunctionItemInCurrentPage;
 			return true;
 		case "OnFlagChallengeCalculatedLevelOver":
 			value = ELevelGeneralCondition.OnFlagChallengeCalculatedLevelOver;
@@ -1166,6 +1208,12 @@ public static class ELevelGeneralConditionExtensions
 		case "CheckPlayerInOpenArea":
 			value = ELevelGeneralCondition.CheckPlayerInOpenArea;
 			return true;
+		case "CheckIsOnMecha":
+			value = ELevelGeneralCondition.CheckIsOnMecha;
+			return true;
+		case "CheckCanUseMechaSkill":
+			value = ELevelGeneralCondition.CheckCanUseMechaSkill;
+			return true;
 		default:
 			value = ELevelGeneralCondition.DistanceLess;
 			return false;
@@ -1174,7 +1222,7 @@ public static class ELevelGeneralConditionExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[284]
+		return new string[296]
 		{
 			"DistanceLess", "SelfTagCheck", "ItemCheck", "CheckItemWithOperator", "CheckDis", "TargetTagCheck", "CheckOnTrap", "CheckDirection", "QuestState", "CheckStrikeInfo",
 			"CheckLevel", "CheckLevelOp", "CheckGuideStatus", "CheckCharacterTag", "CheckCharacterTagByEvent", "CheckCharacterTagNotByEvent", "CheckCharacterVehicleTagByEvent", "CheckCharacterVehicleTagNotByEvent", "DragonPoolState", "SceneStepState",
@@ -1194,23 +1242,24 @@ public static class ELevelGeneralConditionExtensions
 			"OnDangoMonopolyViewStart", "OnCiacconaAvgInspirationChoiceShow", "OnCiacconaChapterFirstStart", "OnCiacconaChapterRestart", "OnMovieRogueInfoRefreshWithMultipleEnds", "CheckMovieRogueFinishedEndingCount", "OnDangoAbyssEnterWithTeamExploreBtn", "OnDangoAbyssEquipPluginWithValidChange", "OnDangoAbyssEquipPluginWithInvalid", "OnMovieRogueLinkRefresh",
 			"OnMovieRogueMapMoveEnd", "OnMapRogueEventDetailShow", "CheckMapRogueEventDetailShow", "OnDangoMonopolyCameraFocusOnMainDango", "CheckDangoAbyssProgress", "CheckDangoAbyssHasItemByType", "CheckDangoMatchFinalEnd", "CheckGridHasExplored", "GolemHackingID", "WeeklyChallengeOpen",
 			"OnUiTabViewShow", "OnNewViewCovered", "OnHandCardsShow", "OnCardDetailShowWithFactor", "OnMonsterNumReachLimit", "OnGetSpCard", "CheckPhantomArenaChallengeId", "CheckClientQuestNodeStatus", "CheckAnyMoraleAreaFinishWithReward", "OnMoraleTempExpItemShow",
-			"OnPhantomArenaChildViewShow", "CheckNoMoraleAreaFinished", "OnFloroRanchCardCountReachTarget", "CheckFloroRanchRound", "FloroRanchActivityID", "CheckFloroRanchHasTechCanUnlock", "OnKingShipFirstAttrShow", "OnKingShipAllAttrShown", "OnFloroRanchSettleViewOpenWithEndlessMode", "CheckFloroRanchLevel",
-			"OnFloroRanchStageStartTaskFinish", "CheckTrapDefenseTalentCanUnlock", "CheckTrapDefenseHasCanUpgradeMachine", "OnTrapDefenseAuxiliaryMachineUpgradeToMax", "OnTrapDefenseMachineCanChooseBranch", "CheckTrapDefenseLevelFinish", "CheckTrapDefenseRogueUnlock", "OnTrapDefenseBuffGroupUpgrade", "TrapDefenseTotalStar", "TrapDefensePassFullStar",
-			"TrapDefenseChallengeStar", "OnTrapDefenseBuildingDevelopPreviewBtnShow", "OnTrapDefenseDeployingBuilding", "OnTrapDefenseBuildingDevelopBottomLayoutShow", "CheckTrapDefenseMachineLevel", "CheckTrapDefenseTalentUnlock", "OnTrapDefenseMainLevelViewOpen", "OnVisionIntensifyViewShow", "OnSurvivorsRogueEndlessToggleShow", "OnSurvivorsRogueComboBuffShow",
-			"CheckFightPhotoHasTarget", "CheckFightPhotoLevelFinished", "CheckCalabashChildFunctionOpen", "OnSurvivorsRoguePopViewRefresh", "CheckSurvivorRogueTalentCanUnlock", "CheckSurvivorRogueHasWeaponBond", "OnSurvivorsRogueWeaponDetailTabViewShow", "AlwaysFalse", "OnEnterOrExitBattle", "OnHonamiStoryLifeSupportChange",
-			"OnPickUpHonamiStoryItem", "OnSceneItemDurabilityEmpty", "CheckPickUpHonamiStoryItemType", "IsHasRecommendRecActivity", "CheckMotorMovieModeStateChange", "OnMotorMusicPlayerShow", "OnMapCustomMarkPanelShow", "OnPhantomArenaChooseCardPanelShow", "OnPhantomArenaDiscardCardPanelShow", "OnMotorDiyViewShow",
-			"OnPhantomArenaPlayFieldEffect", "OnRollBlockDifficultyChanged", "CheckDungeonTypes", "OnEnterWheelTowerEndlessMode", "OnGuideTriggerEvent", "CheckUiItemShow", "CheckExploreSkillFlag", "CheckGuessJokerRound", "CheckMotorFightLevelFinished", "CheckEncircleChallengeId",
+			"OnPhantomArenaChildViewShow", "CheckNoMoraleAreaFinished", "CheckRedNameBossCanChallenge", "OnDiceGameRollSettled", "OnDiceGameRoundIntroFinished", "CheckDiceGameLevelPassed", "CheckDiceGameNpcSparringUnlocked", "CheckInDiceGameLevel", "CheckDiceGameCoreBadgeEquipped", "OnFloroRanchCardCountReachTarget",
+			"CheckFloroRanchRound", "FloroRanchActivityID", "CheckFloroRanchHasTechCanUnlock", "OnKingShipFirstAttrShow", "OnKingShipAllAttrShown", "OnFloroRanchSettleViewOpenWithEndlessMode", "CheckFloroRanchLevel", "OnFloroRanchStageStartTaskFinish", "CheckTrapDefenseTalentCanUnlock", "CheckTrapDefenseHasCanUpgradeMachine",
+			"OnTrapDefenseAuxiliaryMachineUpgradeToMax", "OnTrapDefenseMachineCanChooseBranch", "CheckTrapDefenseLevelFinish", "CheckTrapDefenseRogueUnlock", "OnTrapDefenseBuffGroupUpgrade", "TrapDefenseTotalStar", "TrapDefensePassFullStar", "TrapDefenseChallengeStar", "OnTrapDefenseBuildingDevelopPreviewBtnShow", "OnTrapDefenseDeployingBuilding",
+			"OnTrapDefenseBuildingDevelopBottomLayoutShow", "CheckTrapDefenseMachineLevel", "CheckTrapDefenseTalentUnlock", "OnTrapDefenseMainLevelViewOpen", "OnVisionIntensifyViewShow", "OnSurvivorsRogueEndlessToggleShow", "OnSurvivorsRogueComboBuffShow", "CheckFightPhotoHasTarget", "CheckFightPhotoLevelFinished", "CheckCalabashChildFunctionOpen",
+			"OnSurvivorsRoguePopViewRefresh", "CheckSurvivorRogueTalentCanUnlock", "CheckSurvivorRogueHasWeaponBond", "OnSurvivorsRogueWeaponDetailTabViewShow", "AlwaysFalse", "OnEnterOrExitBattle", "OnHonamiStoryLifeSupportChange", "OnPickUpHonamiStoryItem", "OnSceneItemDurabilityEmpty", "CheckPickUpHonamiStoryItemType",
+			"IsHasRecommendRecActivity", "CheckMotorMovieModeStateChange", "OnMotorMusicPlayerShow", "OnMapCustomMarkPanelShow", "OnPhantomArenaChooseCardPanelShow", "OnPhantomArenaDiscardCardPanelShow", "OnMotorDiyViewShow", "OnPhantomArenaPlayFieldEffect", "OnRollBlockDifficultyChanged", "CheckDungeonTypes",
+			"OnEnterWheelTowerEndlessMode", "CheckWheelTowerEndlessMode", "OnGuideTriggerEvent", "CheckUiItemShow", "CheckExploreSkillFlag", "CheckGuessJokerRound", "CheckMotorFightLevelFinished", "CheckEncircleChallengeId", "CheckCommonHeadStateDefenseRefreshOutsideInstance", "CheckFunctionItemInCurrentPage",
 			"OnFlagChallengeCalculatedLevelOver", "CheckTetrisLevelId", "CheckRhythmShipSubLevelHasRank", "CheckDropCatchGameplayId", "CheckTetrisScore", "CheckNewPlayerSupportV2", "CheckPinballLevelPass", "CheckPinballWeaponCount", "OnNormalTopViewChange", "CheckPopIsTargetOrEmpty",
 			"CheckKurotatoLevelWave", "CheckKurotatoLevelFinished", "CheckTrialRole", "CheckInteractiveItemsFunctionEnable", "CheckPhantomTeam", "CheckTrialAssist", "CheckQuestClosedSegment", "CheckGameplayClosedSegment", "CheckOperationRestrict", "CheckCameraMode",
 			"CheckCharacterMotionState", "CheckCharacterTagsRestrict", "CheckInteracting", "CheckRoverlikeInstPassed", "CheckSubPackageDownLoadBtnShow", "CheckFightSpecialEnergyFull", "CheckNewbieGuideV2", "CheckFormationViewDimension", "CheckGiantCanChangeMood", "CheckInMatchThreeLevel",
 			"CheckMatchThreeLevelUnlocked", "CheckMatchThreeSmallSkillCharged", "CheckMatchThreeBoardHasComponent", "OnDangoBrawlBackpackAddItem", "CheckDangoBrawlLevelRound", "OnDangoBrawlHasCombinableItem", "CheckDangoBrawlLevelPassed", "OnSolarSchoolItemTipsRefreshed", "CheckRoleTowerEquippedToken", "CheckRoleTowerCurrentStage",
-			"CheckRoleTowerEchoLevel", "CheckActivityCondition", "OnCommonChildViewShowDone", "CheckPlayerInOpenArea"
+			"CheckRoleTowerEchoLevel", "CheckActivityCondition", "OnCommonChildViewShowDone", "CheckPlayerInOpenArea", "CheckIsOnMecha", "CheckCanUseMechaSkill"
 		};
 	}
 
 	public static ELevelGeneralCondition[] GetValues()
 	{
-		return new ELevelGeneralCondition[284]
+		return new ELevelGeneralCondition[296]
 		{
 			ELevelGeneralCondition.DistanceLess,
 			ELevelGeneralCondition.SelfTagCheck,
@@ -1394,6 +1443,13 @@ public static class ELevelGeneralConditionExtensions
 			ELevelGeneralCondition.OnMoraleTempExpItemShow,
 			ELevelGeneralCondition.OnPhantomArenaChildViewShow,
 			ELevelGeneralCondition.CheckNoMoraleAreaFinished,
+			ELevelGeneralCondition.CheckRedNameBossCanChallenge,
+			ELevelGeneralCondition.OnDiceGameRollSettled,
+			ELevelGeneralCondition.OnDiceGameRoundIntroFinished,
+			ELevelGeneralCondition.CheckDiceGameLevelPassed,
+			ELevelGeneralCondition.CheckDiceGameNpcSparringUnlocked,
+			ELevelGeneralCondition.CheckInDiceGameLevel,
+			ELevelGeneralCondition.CheckDiceGameCoreBadgeEquipped,
 			ELevelGeneralCondition.OnFloroRanchCardCountReachTarget,
 			ELevelGeneralCondition.CheckFloroRanchRound,
 			ELevelGeneralCondition.FloroRanchActivityID,
@@ -1446,12 +1502,15 @@ public static class ELevelGeneralConditionExtensions
 			ELevelGeneralCondition.OnRollBlockDifficultyChanged,
 			ELevelGeneralCondition.CheckDungeonTypes,
 			ELevelGeneralCondition.OnEnterWheelTowerEndlessMode,
+			ELevelGeneralCondition.CheckWheelTowerEndlessMode,
 			ELevelGeneralCondition.OnGuideTriggerEvent,
 			ELevelGeneralCondition.CheckUiItemShow,
 			ELevelGeneralCondition.CheckExploreSkillFlag,
 			ELevelGeneralCondition.CheckGuessJokerRound,
 			ELevelGeneralCondition.CheckMotorFightLevelFinished,
 			ELevelGeneralCondition.CheckEncircleChallengeId,
+			ELevelGeneralCondition.CheckCommonHeadStateDefenseRefreshOutsideInstance,
+			ELevelGeneralCondition.CheckFunctionItemInCurrentPage,
 			ELevelGeneralCondition.OnFlagChallengeCalculatedLevelOver,
 			ELevelGeneralCondition.CheckTetrisLevelId,
 			ELevelGeneralCondition.CheckRhythmShipSubLevelHasRank,
@@ -1495,13 +1554,15 @@ public static class ELevelGeneralConditionExtensions
 			ELevelGeneralCondition.CheckRoleTowerEchoLevel,
 			ELevelGeneralCondition.CheckActivityCondition,
 			ELevelGeneralCondition.OnCommonChildViewShowDone,
-			ELevelGeneralCondition.CheckPlayerInOpenArea
+			ELevelGeneralCondition.CheckPlayerInOpenArea,
+			ELevelGeneralCondition.CheckIsOnMecha,
+			ELevelGeneralCondition.CheckCanUseMechaSkill
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[284]
+		return new string[296]
 		{
 			"DistanceLess", "SelfTagCheck", "ItemCheck", "CheckItemWithOperator", "CheckDis", "TargetTagCheck", "CheckOnTrap", "CheckDirection", "QuestState", "CheckStrikeInfo",
 			"CheckLevel", "CheckLevelOp", "CheckGuideStatus", "CheckCharacterTag", "CheckCharacterTagByEvent", "CheckCharacterTagNotByEvent", "CheckCharacterVehicleTagByEvent", "CheckCharacterVehicleTagNotByEvent", "DragonPoolState", "SceneStepState",
@@ -1521,17 +1582,18 @@ public static class ELevelGeneralConditionExtensions
 			"OnDangoMonopolyViewStart", "OnCiacconaAvgInspirationChoiceShow", "OnCiacconaChapterFirstStart", "OnCiacconaChapterRestart", "OnMovieRogueInfoRefreshWithMultipleEnds", "CheckMovieRogueFinishedEndingCount", "OnDangoAbyssEnterWithTeamExploreBtn", "OnDangoAbyssEquipPluginWithValidChange", "OnDangoAbyssEquipPluginWithInvalid", "OnMovieRogueLinkRefresh",
 			"OnMovieRogueMapMoveEnd", "OnMapRogueEventDetailShow", "CheckMapRogueEventDetailShow", "OnDangoMonopolyCameraFocusOnMainDango", "CheckDangoAbyssProgress", "CheckDangoAbyssHasItemByType", "CheckDangoMatchFinalEnd", "CheckGridHasExplored", "GolemHackingID", "WeeklyChallengeOpen",
 			"OnUiTabViewShow", "OnNewViewCovered", "OnHandCardsShow", "OnCardDetailShowWithFactor", "OnMonsterNumReachLimit", "OnGetSpCard", "CheckPhantomArenaChallengeId", "CheckClientQuestNodeStatus", "CheckAnyMoraleAreaFinishWithReward", "OnMoraleTempExpItemShow",
-			"OnPhantomArenaChildViewShow", "CheckNoMoraleAreaFinished", "OnFloroRanchCardCountReachTarget", "CheckFloroRanchRound", "FloroRanchActivityID", "CheckFloroRanchHasTechCanUnlock", "OnKingShipFirstAttrShow", "OnKingShipAllAttrShown", "OnFloroRanchSettleViewOpenWithEndlessMode", "CheckFloroRanchLevel",
-			"OnFloroRanchStageStartTaskFinish", "CheckTrapDefenseTalentCanUnlock", "CheckTrapDefenseHasCanUpgradeMachine", "OnTrapDefenseAuxiliaryMachineUpgradeToMax", "OnTrapDefenseMachineCanChooseBranch", "CheckTrapDefenseLevelFinish", "CheckTrapDefenseRogueUnlock", "OnTrapDefenseBuffGroupUpgrade", "TrapDefenseTotalStar", "TrapDefensePassFullStar",
-			"TrapDefenseChallengeStar", "OnTrapDefenseBuildingDevelopPreviewBtnShow", "OnTrapDefenseDeployingBuilding", "OnTrapDefenseBuildingDevelopBottomLayoutShow", "CheckTrapDefenseMachineLevel", "CheckTrapDefenseTalentUnlock", "OnTrapDefenseMainLevelViewOpen", "OnVisionIntensifyViewShow", "OnSurvivorsRogueEndlessToggleShow", "OnSurvivorsRogueComboBuffShow",
-			"CheckFightPhotoHasTarget", "CheckFightPhotoLevelFinished", "CheckCalabashChildFunctionOpen", "OnSurvivorsRoguePopViewRefresh", "CheckSurvivorRogueTalentCanUnlock", "CheckSurvivorRogueHasWeaponBond", "OnSurvivorsRogueWeaponDetailTabViewShow", "AlwaysFalse", "OnEnterOrExitBattle", "OnHonamiStoryLifeSupportChange",
-			"OnPickUpHonamiStoryItem", "OnSceneItemDurabilityEmpty", "CheckPickUpHonamiStoryItemType", "IsHasRecommendRecActivity", "CheckMotorMovieModeStateChange", "OnMotorMusicPlayerShow", "OnMapCustomMarkPanelShow", "OnPhantomArenaChooseCardPanelShow", "OnPhantomArenaDiscardCardPanelShow", "OnMotorDiyViewShow",
-			"OnPhantomArenaPlayFieldEffect", "OnRollBlockDifficultyChanged", "CheckDungeonTypes", "OnEnterWheelTowerEndlessMode", "OnGuideTriggerEvent", "CheckUiItemShow", "CheckExploreSkillFlag", "CheckGuessJokerRound", "CheckMotorFightLevelFinished", "CheckEncircleChallengeId",
+			"OnPhantomArenaChildViewShow", "CheckNoMoraleAreaFinished", "CheckRedNameBossCanChallenge", "OnDiceGameRollSettled", "OnDiceGameRoundIntroFinished", "CheckDiceGameLevelPassed", "CheckDiceGameNpcSparringUnlocked", "CheckInDiceGameLevel", "CheckDiceGameCoreBadgeEquipped", "OnFloroRanchCardCountReachTarget",
+			"CheckFloroRanchRound", "FloroRanchActivityID", "CheckFloroRanchHasTechCanUnlock", "OnKingShipFirstAttrShow", "OnKingShipAllAttrShown", "OnFloroRanchSettleViewOpenWithEndlessMode", "CheckFloroRanchLevel", "OnFloroRanchStageStartTaskFinish", "CheckTrapDefenseTalentCanUnlock", "CheckTrapDefenseHasCanUpgradeMachine",
+			"OnTrapDefenseAuxiliaryMachineUpgradeToMax", "OnTrapDefenseMachineCanChooseBranch", "CheckTrapDefenseLevelFinish", "CheckTrapDefenseRogueUnlock", "OnTrapDefenseBuffGroupUpgrade", "TrapDefenseTotalStar", "TrapDefensePassFullStar", "TrapDefenseChallengeStar", "OnTrapDefenseBuildingDevelopPreviewBtnShow", "OnTrapDefenseDeployingBuilding",
+			"OnTrapDefenseBuildingDevelopBottomLayoutShow", "CheckTrapDefenseMachineLevel", "CheckTrapDefenseTalentUnlock", "OnTrapDefenseMainLevelViewOpen", "OnVisionIntensifyViewShow", "OnSurvivorsRogueEndlessToggleShow", "OnSurvivorsRogueComboBuffShow", "CheckFightPhotoHasTarget", "CheckFightPhotoLevelFinished", "CheckCalabashChildFunctionOpen",
+			"OnSurvivorsRoguePopViewRefresh", "CheckSurvivorRogueTalentCanUnlock", "CheckSurvivorRogueHasWeaponBond", "OnSurvivorsRogueWeaponDetailTabViewShow", "AlwaysFalse", "OnEnterOrExitBattle", "OnHonamiStoryLifeSupportChange", "OnPickUpHonamiStoryItem", "OnSceneItemDurabilityEmpty", "CheckPickUpHonamiStoryItemType",
+			"IsHasRecommendRecActivity", "CheckMotorMovieModeStateChange", "OnMotorMusicPlayerShow", "OnMapCustomMarkPanelShow", "OnPhantomArenaChooseCardPanelShow", "OnPhantomArenaDiscardCardPanelShow", "OnMotorDiyViewShow", "OnPhantomArenaPlayFieldEffect", "OnRollBlockDifficultyChanged", "CheckDungeonTypes",
+			"OnEnterWheelTowerEndlessMode", "CheckWheelTowerEndlessMode", "OnGuideTriggerEvent", "CheckUiItemShow", "CheckExploreSkillFlag", "CheckGuessJokerRound", "CheckMotorFightLevelFinished", "CheckEncircleChallengeId", "CheckCommonHeadStateDefenseRefreshOutsideInstance", "CheckFunctionItemInCurrentPage",
 			"OnFlagChallengeCalculatedLevelOver", "CheckTetrisLevelId", "CheckRhythmShipSubLevelHasRank", "CheckDropCatchGameplayId", "CheckTetrisScore", "CheckNewPlayerSupportV2", "CheckPinballLevelPass", "CheckPinballWeaponCount", "OnNormalTopViewChange", "CheckPopIsTargetOrEmpty",
 			"CheckKurotatoLevelWave", "CheckKurotatoLevelFinished", "CheckTrialRole", "CheckInteractiveItemsFunctionEnable", "CheckPhantomTeam", "CheckTrialAssist", "CheckQuestClosedSegment", "CheckGameplayClosedSegment", "CheckOperationRestrict", "CheckCameraMode",
 			"CheckCharacterMotionState", "CheckCharacterTagsRestrict", "CheckInteracting", "CheckRoverlikeInstPassed", "CheckSubPackageDownLoadBtnShow", "CheckFightSpecialEnergyFull", "CheckNewbieGuideV2", "CheckFormationViewDimension", "CheckGiantCanChangeMood", "CheckInMatchThreeLevel",
 			"CheckMatchThreeLevelUnlocked", "CheckMatchThreeSmallSkillCharged", "CheckMatchThreeBoardHasComponent", "OnDangoBrawlBackpackAddItem", "CheckDangoBrawlLevelRound", "OnDangoBrawlHasCombinableItem", "CheckDangoBrawlLevelPassed", "OnSolarSchoolItemTipsRefreshed", "CheckRoleTowerEquippedToken", "CheckRoleTowerCurrentStage",
-			"CheckRoleTowerEchoLevel", "CheckActivityCondition", "OnCommonChildViewShowDone", "CheckPlayerInOpenArea"
+			"CheckRoleTowerEchoLevel", "CheckActivityCondition", "OnCommonChildViewShowDone", "CheckPlayerInOpenArea", "CheckIsOnMecha", "CheckCanUseMechaSkill"
 		};
 	}
 }

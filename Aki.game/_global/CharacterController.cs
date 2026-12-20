@@ -69,7 +69,7 @@ public class CharacterController : ControllerBase
 					{
 						CombatMessagePostInfoRequest val2 = CombatMessagePostInfoRequest.Create();
 						val2.PostId = ByteString.CopyFrom(ArrayBufferExtension.ToByteArray(_003Cb_003E5__2));
-						val = Net.Instance.CallAsync((ERequestMessageId)17769, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)27513, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);

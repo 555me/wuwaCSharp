@@ -1727,7 +1727,7 @@ public sealed class VisualNovelSpineCharacter : VisualNovelCharacter
 		VisualNovelCharacterAnimation? visualNovelCharacterAnimation = visualNovelConfigCenter?.GetCharacterAnimation(animationId);
 		if (!visualNovelCharacterAnimation.HasValue)
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说角色组合动画配置不存在", new ReadOnlySpan<(string, object)>(("animationId", (object)animationId)));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说角色组合动画配置不存在", new ReadOnlySpan<(string, object)>(("animationId", (object)animationId)));
 			ApplyDefaultAnimation();
 		}
 		else if (avgTalkerId != 0 && visualNovelCharacterAnimation.Value.AvgTalkerId != avgTalkerId)
@@ -1737,7 +1737,7 @@ public sealed class VisualNovelSpineCharacter : VisualNovelCharacter
 			buffer[0] = ("animationId", animationId);
 			buffer[1] = ("expectedAvgTalkerId", avgTalkerId);
 			buffer[2] = ("configuredAvgTalkerId", visualNovelCharacterAnimation.Value.AvgTalkerId);
-			instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说角色组合动画与 AVG 对话人不匹配", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说角色组合动画与 AVG 对话人不匹配", (ReadOnlySpan<(string, object)>)buffer);
 			ApplyDefaultAnimation();
 		}
 		else

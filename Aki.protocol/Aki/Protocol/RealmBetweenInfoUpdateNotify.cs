@@ -12,24 +12,24 @@ public sealed class RealmBetweenInfoUpdateNotify : IMessage<RealmBetweenInfoUpda
 	public enum DataOneofCase
 	{
 		None = 0,
-		ActivityTask = 15,
-		UnLockMonsterId = 4,
-		UnLockArea = 14,
-		MotorcycleLevel = 10,
-		UnlockTask = 11
+		ActivityTask = 1,
+		UnLockMonsterId = 6,
+		UnLockArea = 13,
+		MotorcycleLevel = 9,
+		UnlockTask = 3
 	}
 
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityTaskFieldNumber = 15;
+	public const int ActivityTaskFieldNumber = 1;
 
-	public const int UnLockMonsterIdFieldNumber = 4;
+	public const int UnLockMonsterIdFieldNumber = 6;
 
-	public const int UnLockAreaFieldNumber = 14;
+	public const int UnLockAreaFieldNumber = 13;
 
-	public const int MotorcycleLevelFieldNumber = 10;
+	public const int MotorcycleLevelFieldNumber = 9;
 
-	public const int UnlockTaskFieldNumber = 11;
+	public const int UnlockTaskFieldNumber = 3;
 
 	private object data_;
 
@@ -333,30 +333,30 @@ public sealed class RealmBetweenInfoUpdateNotify : IMessage<RealmBetweenInfoUpda
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (dataCase_ == DataOneofCase.ActivityTask)
+		{
+			output.WriteRawTag((byte)10);
+			output.WriteMessage((IMessage)(object)ActivityTask);
+		}
+		if (HasUnlockTask)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(UnlockTask);
+		}
 		if (HasUnLockMonsterId)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(UnLockMonsterId);
 		}
 		if (dataCase_ == DataOneofCase.MotorcycleLevel)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)MotorcycleLevel);
-		}
-		if (HasUnlockTask)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(UnlockTask);
 		}
 		if (HasUnLockArea)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(UnLockArea);
-		}
-		if (dataCase_ == DataOneofCase.ActivityTask)
-		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)ActivityTask);
 		}
 		if (_unknownFields != null)
 		{
@@ -452,27 +452,7 @@ public sealed class RealmBetweenInfoUpdateNotify : IMessage<RealmBetweenInfoUpda
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				UnLockMonsterId = input.ReadInt32();
-				break;
-			case 82u:
-			{
-				RealmBetweenMotorcycleInfo realmBetweenMotorcycleInfo = new RealmBetweenMotorcycleInfo();
-				if (dataCase_ == DataOneofCase.MotorcycleLevel)
-				{
-					realmBetweenMotorcycleInfo.MergeFrom(MotorcycleLevel);
-				}
-				input.ReadMessage((IMessage)(object)realmBetweenMotorcycleInfo);
-				MotorcycleLevel = realmBetweenMotorcycleInfo;
-				break;
-			}
-			case 88u:
-				UnlockTask = input.ReadInt32();
-				break;
-			case 112u:
-				UnLockArea = input.ReadInt32();
-				break;
-			case 122u:
+			case 10u:
 			{
 				ConditionTask conditionTask = new ConditionTask();
 				if (dataCase_ == DataOneofCase.ActivityTask)
@@ -483,6 +463,26 @@ public sealed class RealmBetweenInfoUpdateNotify : IMessage<RealmBetweenInfoUpda
 				ActivityTask = conditionTask;
 				break;
 			}
+			case 24u:
+				UnlockTask = input.ReadInt32();
+				break;
+			case 48u:
+				UnLockMonsterId = input.ReadInt32();
+				break;
+			case 74u:
+			{
+				RealmBetweenMotorcycleInfo realmBetweenMotorcycleInfo = new RealmBetweenMotorcycleInfo();
+				if (dataCase_ == DataOneofCase.MotorcycleLevel)
+				{
+					realmBetweenMotorcycleInfo.MergeFrom(MotorcycleLevel);
+				}
+				input.ReadMessage((IMessage)(object)realmBetweenMotorcycleInfo);
+				MotorcycleLevel = realmBetweenMotorcycleInfo;
+				break;
+			}
+			case 104u:
+				UnLockArea = input.ReadInt32();
+				break;
 			}
 		}
 	}

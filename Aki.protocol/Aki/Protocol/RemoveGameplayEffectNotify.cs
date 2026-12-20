@@ -11,15 +11,15 @@ public sealed class RemoveGameplayEffectNotify : IMessage<RemoveGameplayEffectNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HandleFieldNumber = 1;
+	public const int HandleFieldNumber = 10;
 
 	private int handle_;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int InstigatorIdFieldNumber = 7;
+	public const int InstigatorIdFieldNumber = 15;
 
 	private long instigatorId_;
 
@@ -180,18 +180,18 @@ public sealed class RemoveGameplayEffectNotify : IMessage<RemoveGameplayEffectNo
 	{
 		if (Handle != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(Handle);
-		}
-		if (InstigatorId != 0L)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt64(InstigatorId);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
+		}
+		if (InstigatorId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(InstigatorId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RemoveGameplayEffectNotify : IMessage<RemoveGameplayEffectNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 80u:
 				Handle = input.ReadInt32();
 				break;
-			case 56u:
-				InstigatorId = input.ReadInt64();
-				break;
-			case 80u:
+			case 88u:
 				EntityId = input.ReadInt64();
+				break;
+			case 120u:
+				InstigatorId = input.ReadInt64();
 				break;
 			}
 		}

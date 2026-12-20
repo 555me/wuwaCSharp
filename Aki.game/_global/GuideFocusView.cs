@@ -1,24 +1,182 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Guide.StepInfo;
+using CSharpScript.Game.Module.UiNavigation;
 using CSharpScript.Game.Ui;
+using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
+public class GuideFocusView : GuideBaseView
 {
 	private enum EGuideFocusView
 	{
 		FocusItem
 	}
 
-	private readonly HashSet<EUiViewName> guidePopupIgnoreView = new HashSet<EUiViewName>
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CInitFocusItem_003Ed__28 : IAsyncStateMachine
 	{
-		EUiViewName.FightPhotoFocusView,
-		EUiViewName.RoleTowerExitButtonView
-	};
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public GuideFocusView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			GuideFocusView guideFocusView = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					UUIItem attachedUiItem = guideFocusView.GuideStepInfo.ViewData.GetAttachedUiItem();
+					UUIItem attachedUiItemForShow = guideFocusView.GuideStepInfo.ViewData.GetAttachedUiItemForShow();
+					UUIItem item = guideFocusView.GetItem(0);
+					guideFocusView.FocusItem = new GuideFocusItem(attachedUiItem, attachedUiItemForShow, guideFocusView);
+					UniTask val = guideFocusView.FocusItem.OnlyCreateByActorAsync(((UActorComponent)item).GetOwner());
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitFocusItem_003Ed__28>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+				guideFocusView.AddChild(guideFocusView.FocusItem);
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003COnBeforeStartAsync_003Ed__12 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public GuideFocusView _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			GuideFocusView guideFocusView = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					UniTask val = guideFocusView.InitFocusItem();
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__12>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
 
 	public Nullable Config;
 
@@ -66,11 +224,34 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 		}
 	}
 
+	private static bool IsGuidePopupIgnored(EUiViewName viewName)
+	{
+		return GuideConfig.Instance.GetGuidePopupIgnoreViews().Contains(viewName);
+	}
+
+	public GuideFocusView(UiViewInfo viewInfo)
+		: base(viewInfo)
+	{
+	}
+
 	protected override void OnBeforeGuideBaseViewCreate()
 	{
 		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
 		Config = (GuideFocusNew)GuideStepInfo.ViewData.ViewConf;
-		BindInputAfterSequence();
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__12))]
+	protected override UniTask OnBeforeStartAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003COnBeforeStartAsync_003Ed__12 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__12>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	protected override void OnGuideBaseViewStart()
@@ -138,7 +319,7 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 		if (topView != null && topView.IsShowOrShowing)
 		{
 			EUiViewName? eUiViewName = topView.ViewInfo?.Name;
-			if (guideFocusTargetViewName != (eUiViewName.HasValue ? ((string)eUiViewName.GetValueOrDefault()) : null) && !guidePopupIgnoreView.Contains(topView.ViewInfo.Name))
+			if (guideFocusTargetViewName != (eUiViewName.HasValue ? ((string)eUiViewName.GetValueOrDefault()) : null) && !IsGuidePopupIgnored(topView.ViewInfo.Name))
 			{
 				OccurredOtherPopupViewName = topView.ViewInfo?.Name;
 			}
@@ -161,39 +342,36 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 
 	protected override void OnGuideViewAfterShow()
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
 		RootItem.SetRaycastTarget(false);
-		CheckAttachedItemVisible();
+		RootItem.SetAlpha(0f);
 		BindInputAfterSequence();
 		InputManager instance = InputManager.Instance;
 		GuideFocusNew value = Config.Value;
 		instance.SetShowCursor(value.ShowMouse);
+		CheckAttachedItemVisible();
 	}
 
 	protected override void OnGuideBaseViewAfterHide()
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		EventSystem.Instance.Emit(EEventName.RefreshCursor);
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		ReadyToShow = false;
 		GuideFocusNew value = Config.Value;
 		string[] inputEnums = value.InputEnums();
 		value = Config.Value;
 		UnbindInput(value.InputEnums(), inputEnums);
 		EventSystem.Instance.Emit(EEventName.RefreshCursor);
+		UiNavigationViewManager.Instance.RequestRefreshCurrentNavigation();
 	}
 
 	protected override void OnGuideBaseViewDestroy()
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		if (FocusItem != null)
-		{
-			FocusItem.Destroy();
-			FocusItem = null;
-		}
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		ref Nullable config = ref Config;
 		if (config.HasValue)
 		{
@@ -251,7 +429,7 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 			FindAttachmentTime -= delta;
 			if (FindAttachmentTime < 0f)
 			{
-				Log.Instance.Warn((ELogModule)50, (ELogAuthor)54, "[Guide][引导界面打开后5秒后目标没有显示出来,触发保底]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)GuideStepInfo.Id)));
+				Log.Instance.Warn((ELogModule)52, (ELogAuthor)54, "[Guide][引导界面打开后5秒后目标没有显示出来,触发保底]", new ReadOnlySpan<(string, object)>(("步骤Id", (object)GuideStepInfo.Id)));
 				CloseMe();
 			}
 		}
@@ -358,7 +536,7 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 		{
 			return false;
 		}
-		if (topView.ViewInfo.Name != guideFocusTargetViewName && !guidePopupIgnoreView.Contains(topView.ViewInfo.Name))
+		if (topView.ViewInfo.Name != guideFocusTargetViewName && !IsGuidePopupIgnored(topView.ViewInfo.Name))
 		{
 			return true;
 		}
@@ -368,16 +546,12 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 	private void CheckAttachedItemVisible()
 	{
 		bool attachedItemVisible = GetAttachedItemVisible();
-		SetActive(attachedItemVisible);
-		if (IsAttachItemsReady != attachedItemVisible)
+		if (attachedItemVisible)
 		{
-			IsAttachItemsReady = attachedItemVisible;
-			if (attachedItemVisible)
-			{
-				GetRootItem().SetAlpha(0f);
-				InitFocusItem();
-			}
+			_ = IsAttachItemsReady;
 		}
+		IsAttachItemsReady = attachedItemVisible;
+		SetActive(attachedItemVisible);
 	}
 
 	private void OnStartSequenceEnd(string _)
@@ -385,14 +559,18 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 		UiViewSequence.PlaySequence("AutoLoopManual");
 	}
 
-	private void InitFocusItem()
+	[AsyncStateMachine(typeof(_003CInitFocusItem_003Ed__28))]
+	private UniTask InitFocusItem()
 	{
-		UUIItem attachedUiItem = GuideStepInfo.ViewData.GetAttachedUiItem();
-		if (attachedUiItem != null && ((UnrealObject)attachedUiItem).IsValid())
-		{
-			UUIItem attachedUiItemForShow = GuideStepInfo.ViewData.GetAttachedUiItemForShow();
-			FocusItem = CreateFocusItem(attachedUiItem, attachedUiItemForShow);
-		}
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CInitFocusItem_003Ed__28 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CInitFocusItem_003Ed__28>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	private void ShowInner()
@@ -477,15 +655,6 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 		FocusItem?.OnBaseViewCloseWhenFinish();
 	}
 
-	private GuideFocusItem CreateFocusItem(UUIItem attachedItem, UUIItem attachedItemForShow)
-	{
-		UUIItem item = GetItem(0);
-		((UActorComponent)item).SetActive(false, false);
-		GuideFocusItem guideFocusItem = new GuideFocusItem(attachedItem, attachedItemForShow, this);
-		guideFocusItem.Init(item);
-		return guideFocusItem;
-	}
-
 	private void OnOtherPopupViewDone(EUiViewName viewName, UiViewBase view)
 	{
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
@@ -494,7 +663,7 @@ public class GuideFocusView(UiViewInfo viewInfo) : GuideBaseView(viewInfo)
 		if (viewInfo != null && viewInfo.GetContainerLayerType() == ELayerType.Pop)
 		{
 			GuideFocusNew value = Config.Value;
-			if (!(GuideTestUtil.GetGuideFocusTargetViewName(value.ViewName, GuideStepInfo.Id) == viewName) && !guidePopupIgnoreView.Contains(viewName))
+			if (!(GuideTestUtil.GetGuideFocusTargetViewName(value.ViewName, GuideStepInfo.Id) == viewName) && !IsGuidePopupIgnored(viewName))
 			{
 				OccurredOtherPopupViewName = viewName;
 			}

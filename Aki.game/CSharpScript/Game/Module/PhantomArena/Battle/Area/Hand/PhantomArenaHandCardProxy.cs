@@ -1411,7 +1411,7 @@ public class PhantomArenaHandCardProxy : IPhantomCardDragProxy, IPhantomCardProx
 
 	public void PointerClickCard(int id, EToggleState state)
 	{
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "点击手牌", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "点击手牌", default(ReadOnlySpan<(string, object)>));
 		Area.CardClick(id);
 	}
 
@@ -1425,7 +1425,7 @@ public class PhantomArenaHandCardProxy : IPhantomCardDragProxy, IPhantomCardProx
 		IsCanDrag = IsCanDragCard(id);
 		if (IsCanDrag)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "按下手牌", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "按下手牌", default(ReadOnlySpan<(string, object)>));
 			Card.RecordLastDragPos(eventData.pointerPosition);
 		}
 	}
@@ -1438,7 +1438,7 @@ public class PhantomArenaHandCardProxy : IPhantomCardDragProxy, IPhantomCardProx
 		}
 		if (PhantomArenaBattleModel.Instance.OwnData.HasBattleCardByCardId(id))
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "场上存在相同卡牌id时不允许操作", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "场上存在相同卡牌id时不允许操作", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return Area.IsCanDragCard(id);
@@ -1448,7 +1448,7 @@ public class PhantomArenaHandCardProxy : IPhantomCardDragProxy, IPhantomCardProx
 	{
 		if (IsCanDrag)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "开始拖动手牌", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "开始拖动手牌", default(ReadOnlySpan<(string, object)>));
 			Area.CardBeginDragByHand(Card);
 			Card.PlaySequence("DragUpHandtoTable");
 			PlayInToOutHandSequence();
@@ -1476,7 +1476,7 @@ public class PhantomArenaHandCardProxy : IPhantomCardDragProxy, IPhantomCardProx
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		if (IsCanDrag)
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "结束拖动手牌", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "结束拖动手牌", default(ReadOnlySpan<(string, object)>));
 			FVector pointerPosition = eventData.pointerPosition;
 			Card.RecordLastDragPos(pointerPosition);
 			UniTaskExtensions.Forget<bool>(Area.CardEndDragByHand(Card));

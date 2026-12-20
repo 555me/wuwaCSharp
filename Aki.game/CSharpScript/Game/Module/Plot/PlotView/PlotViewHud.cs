@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using Aki.Game.Module.Plot.PlotView;
 using Aki.TDConfigMgr.Action;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
@@ -39,7 +40,285 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CGetEntitySequenceButtonRootAsync_003Ed__27 : IAsyncStateMachine
+	private struct _003CCreatePlotContainerAsync_003Ed__56 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<UUIItem> _003C_003Et__builder;
+
+		public PlotViewHud _003C_003E4__this;
+
+		private PlotMechaPortraitContainer _003Ccontainer_003E5__2;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PlotViewHud plotViewHud = _003C_003E4__this;
+			UUIItem result;
+			try
+			{
+				if (num != 0)
+				{
+					_003Ccontainer_003E5__2 = new PlotMechaPortraitContainer();
+					plotViewHud.PlotMechaPortraitContainer = _003Ccontainer_003E5__2;
+				}
+				try
+				{
+					Awaiter val2;
+					if (num != 0)
+					{
+						UniTask val = _003Ccontainer_003E5__2.CreateForPlotViewHudAsync(plotViewHud.GetRootItem());
+						val2 = val.GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreatePlotContainerAsync_003Ed__56>(ref val2, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val2 = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					val2.GetResult();
+				}
+				catch (Exception ex)
+				{
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)119, "剧情通讯容器创建异常", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+					result = null;
+					goto end_IL_000e;
+				}
+				UUIItem? plotCommunicationParent = _003Ccontainer_003E5__2.GetPlotCommunicationParent();
+				if (plotCommunicationParent == null)
+				{
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)119, "剧情通讯容器创建失败或挂点无效", default(ReadOnlySpan<(string, object)>));
+				}
+				result = plotCommunicationParent;
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003Ccontainer_003E5__2 = null;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003Ccontainer_003E5__2 = null;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CDestroyPlotContainerAsync_003Ed__57 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public PlotViewHud _003C_003E4__this;
+
+		private Awaiter<bool> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PlotViewHud plotViewHud = _003C_003E4__this;
+			try
+			{
+				Awaiter<bool> val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0083;
+				}
+				PlotMechaPortraitContainer plotMechaPortraitContainer = plotViewHud.PlotMechaPortraitContainer;
+				plotViewHud.PlotMechaPortraitContainer = null;
+				plotViewHud.PlotMechaPortraitContainerTask = null;
+				if (plotMechaPortraitContainer != null)
+				{
+					val = plotMechaPortraitContainer.DestroyAsync().GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CDestroyPlotContainerAsync_003Ed__57>(ref val, ref this);
+						return;
+					}
+					goto IL_0083;
+				}
+				goto end_IL_000e;
+				IL_0083:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CGetCommunicationParentAsync_003Ed__62 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder<UUIItem> _003C_003Et__builder;
+
+		public PlotViewHud _003C_003E4__this;
+
+		private Awaiter<UUIItem?> _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PlotViewHud plotViewHud = _003C_003E4__this;
+			UUIItem result;
+			try
+			{
+				Awaiter<UUIItem> val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00bb;
+				}
+				if (plotViewHud.CurrentCommunicationConfig != null && !plotViewHud.WaitToDestroy && !plotViewHud.IsDestroyOrDestroying)
+				{
+					if (!plotViewHud.PlotMechaPortraitContainerTask.HasValue)
+					{
+						Log.Instance.Error((ELogModule)115, (ELogAuthor)119, "剧情通讯容器尚未触发创建", default(ReadOnlySpan<(string, object)>));
+						goto IL_00c3;
+					}
+					val = plotViewHud.PlotMechaPortraitContainerTask.Value.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003CGetCommunicationParentAsync_003Ed__62>(ref val, ref this);
+						return;
+					}
+					goto IL_00bb;
+				}
+				result = null;
+				goto end_IL_000e;
+				IL_00bb:
+				val.GetResult();
+				goto IL_00c3;
+				IL_00c3:
+				result = plotViewHud.GetCommunicationParent();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult(result);
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CGetEntitySequenceButtonRootAsync_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -77,12 +356,12 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003CGetEntitySequenceButtonRootAsync_003Ed__27>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003CGetEntitySequenceButtonRootAsync_003Ed__36>(ref val, ref this);
 						return;
 					}
 					goto IL_00a1;
 				}
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "实体剧情加速按钮挂载失败，BattleView不存在", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "实体剧情加速按钮挂载失败，BattleView不存在", default(ReadOnlySpan<(string, object)>));
 				result = null;
 				goto end_IL_0007;
 				IL_00a1:
@@ -93,7 +372,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("IsInTouch", Info.Instance.IsInTouch());
 					buffer[1] = ("IsInGamepad", Info.Instance.IsInGamepad());
-					instance.Error((ELogModule)112, (ELogAuthor)27, "实体剧情加速按钮挂载失败，BattleView顶部挂点不存在", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)115, (ELogAuthor)27, "实体剧情加速按钮挂载失败，BattleView顶部挂点不存在", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				result = result2;
 				end_IL_0007:;
@@ -129,7 +408,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__34 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -170,7 +449,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__25>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__34>(ref val, ref this);
 						return;
 					}
 					goto IL_006d;
@@ -211,7 +490,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnPlayingCloseSequenceAsync_003Ed__35 : IAsyncStateMachine
+	private struct _003COnPlayingCloseSequenceAsync_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -223,39 +502,71 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 		private void MoveNext()
 		{
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			PlotViewHud plotViewHud = _003C_003E4__this;
 			try
 			{
-				Awaiter val2;
+				Awaiter val;
+				UniTask val2;
 				if (num != 0)
 				{
-					UniTask val = plotViewHud.CommonLogic.DestroyPortraitItem();
-					val2 = val.GetAwaiter();
-					if (!val2.IsCompleted)
+					if (num == 1)
+					{
+						val = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_00dd;
+					}
+					plotViewHud.CurrentCommunicationConfig = null;
+					plotViewHud.NeedRefreshCommunication = false;
+					val2 = plotViewHud.CommonLogic.DestroyPortraitItem();
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__35>(ref val2, ref this);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__44>(ref val, ref this);
 						return;
 					}
 				}
 				else
 				{
-					val2 = _003C_003Eu__1;
+					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val2.GetResult();
+				val.GetResult();
+				val2 = plotViewHud.DestroyPlotContainerAsync();
+				val = val2.GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 1);
+					_003C_003Eu__1 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnPlayingCloseSequenceAsync_003Ed__44>(ref val, ref this);
+					return;
+				}
+				goto IL_00dd;
+				IL_00dd:
+				val.GetResult();
+				plotViewHud.SyncMechaHudCommunicationState();
 			}
 			catch (Exception exception)
 			{
@@ -288,7 +599,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenEntitySequenceViewAsync_003Ed__26 : IAsyncStateMachine
+	private struct _003COpenEntitySequenceViewAsync_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -346,7 +657,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003COpenEntitySequenceViewAsync_003Ed__26>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003COpenEntitySequenceViewAsync_003Ed__35>(ref val2, ref this);
 						return;
 					}
 				}
@@ -367,7 +678,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenEntitySequenceViewAsync_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenEntitySequenceViewAsync_003Ed__35>(ref val, ref this);
 						return;
 					}
 					goto IL_0128;
@@ -419,7 +730,110 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshEntitySequenceParentAsync_003Ed__39 : IAsyncStateMachine
+	private struct _003CRebuildCommunicationAsync_003Ed__61 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public PlotViewHud _003C_003E4__this;
+
+		public SetHeadIconVisible config;
+
+		public bool useMecha;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			PlotViewHud CS_0024_003C_003E8__locals9 = _003C_003E4__this;
+			try
+			{
+				try
+				{
+					Awaiter val2;
+					if (num != 0)
+					{
+						UniTask val = CS_0024_003C_003E8__locals9.CommonLogic.RebuildPortraitItemAsync(CS_0024_003C_003E8__locals9.RootItem, config.HeadStyleConfig, useMecha, () => !CS_0024_003C_003E8__locals9.PendingCloseCommunication.HasValue);
+						val2 = val.GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRebuildCommunicationAsync_003Ed__61>(ref val2, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val2 = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					val2.GetResult();
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						CS_0024_003C_003E8__locals9.IsRebuildingCommunication = false;
+						(SetHeadIconVisible, Action)? pendingCloseCommunication = CS_0024_003C_003E8__locals9.PendingCloseCommunication;
+						if (pendingCloseCommunication.HasValue)
+						{
+							(SetHeadIconVisible, Action) valueOrDefault = pendingCloseCommunication.GetValueOrDefault();
+							CS_0024_003C_003E8__locals9.PendingCloseCommunication = null;
+							CS_0024_003C_003E8__locals9.IsPortraitOperationRunning = false;
+							CS_0024_003C_003E8__locals9.HandlePortraitVisible(valueOrDefault.Item1, valueOrDefault.Item2);
+						}
+						else
+						{
+							CS_0024_003C_003E8__locals9.OnPortraitOperationFinished();
+						}
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CRefreshEntitySequenceParentAsync_003Ed__48 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -462,7 +876,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003CRefreshEntitySequenceParentAsync_003Ed__39>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<UUIItem>, _003CRefreshEntitySequenceParentAsync_003Ed__48>(ref val, ref this);
 						return;
 					}
 					goto IL_008d;
@@ -539,6 +953,24 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 	private int EntitySequenceAttachToken;
 
+	private SetHeadIconVisible? CurrentCommunicationConfig;
+
+	private bool UseMechaCommunication;
+
+	private bool ShouldAttachToMechaHud;
+
+	private bool IsPortraitOperationRunning;
+
+	private bool NeedRefreshCommunication;
+
+	private bool IsRebuildingCommunication;
+
+	private (SetHeadIconVisible Config, Action Callback)? PendingCloseCommunication;
+
+	private PlotMechaPortraitContainer? PlotMechaPortraitContainer;
+
+	private Nullable PlotMechaPortraitContainerTask;
+
 	public ITalkItem? CurrentSubtitle => CommonLogic.CurrentContent;
 
 	public void SimulateClickSubtitle()
@@ -609,44 +1041,44 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 		IsHang = false;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__34))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__25 obj = default;
+		_003COnBeforeStartAsync_003Ed__34 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__34>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenEntitySequenceViewAsync_003Ed__26))]
+	[AsyncStateMachine(typeof(_003COpenEntitySequenceViewAsync_003Ed__35))]
 	private UniTask OpenEntitySequenceViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenEntitySequenceViewAsync_003Ed__26 obj = default;
+		_003COpenEntitySequenceViewAsync_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenEntitySequenceViewAsync_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenEntitySequenceViewAsync_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CGetEntitySequenceButtonRootAsync_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CGetEntitySequenceButtonRootAsync_003Ed__36))]
 	private UniTask<UUIItem?> GetEntitySequenceButtonRootAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003CGetEntitySequenceButtonRootAsync_003Ed__27 obj = default;
+		_003CGetEntitySequenceButtonRootAsync_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UUIItem>.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CGetEntitySequenceButtonRootAsync_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CGetEntitySequenceButtonRootAsync_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -737,17 +1169,17 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 		AudioEndDelayTimer = null;
 	}
 
-	[AsyncStateMachine(typeof(_003COnPlayingCloseSequenceAsync_003Ed__35))]
+	[AsyncStateMachine(typeof(_003COnPlayingCloseSequenceAsync_003Ed__44))]
 	protected override UniTask OnPlayingCloseSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnPlayingCloseSequenceAsync_003Ed__35 obj = default;
+		_003COnPlayingCloseSequenceAsync_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnPlayingCloseSequenceAsync_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -793,17 +1225,17 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 		UniTaskExtensions.Forget(RefreshEntitySequenceParentAsync());
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshEntitySequenceParentAsync_003Ed__39))]
+	[AsyncStateMachine(typeof(_003CRefreshEntitySequenceParentAsync_003Ed__48))]
 	private UniTask RefreshEntitySequenceParentAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshEntitySequenceParentAsync_003Ed__39 obj = default;
+		_003CRefreshEntitySequenceParentAsync_003Ed__48 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshEntitySequenceParentAsync_003Ed__39>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshEntitySequenceParentAsync_003Ed__48>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -855,7 +1287,210 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 
 	private void HandlePortraitVisible(SetHeadIconVisible headIconInfo, Action callback)
 	{
-		CommonLogic.HandlePortraitVisible(RootItem, headIconInfo, callback);
+		if (!headIconInfo.Visible && IsRebuildingCommunication)
+		{
+			PendingCloseCommunication = (headIconInfo, callback);
+			return;
+		}
+		if (headIconInfo.Visible && CurrentCommunicationConfig == null)
+		{
+			bool flag = SceneTeamModel.Instance.GetCurrentTeamItem?.IsMecha() ?? false;
+			if (flag && PlotModel.Instance.PlotConfig.PlotLevel == EPlotLevel.LevelD)
+			{
+				UseMechaCommunication = true;
+			}
+			ShouldAttachToMechaHud = flag && PlotController.Instance.PlotViewManager.IsMechaHudShowNotified;
+			if (PlotModel.Instance.PlotConfig.PlotLevel == EPlotLevel.LevelD)
+			{
+				EnsurePlotContainer();
+			}
+		}
+		CurrentCommunicationConfig = (headIconInfo.Visible ? headIconInfo : null);
+		if (headIconInfo.Visible && PlotModel.Instance.PlotConfig.PlotLevel == EPlotLevel.LevelD && ShouldAttachToMechaHud)
+		{
+			SyncMechaHudCommunicationState();
+		}
+		NeedRefreshCommunication = false;
+		IsPortraitOperationRunning = true;
+		CommonLogic.HandlePortraitVisible(RootItem, headIconInfo, () =>
+		{
+			OnPortraitOperationFinished(callback);
+		}, UseMechaCommunication);
+	}
+
+	private void EnsurePlotContainer()
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		if (!PlotMechaPortraitContainerTask.HasValue)
+		{
+			PlotMechaPortraitContainerTask = CreatePlotContainerAsync().Preserve();
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CCreatePlotContainerAsync_003Ed__56))]
+	private UniTask<UUIItem?> CreatePlotContainerAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CCreatePlotContainerAsync_003Ed__56 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UUIItem>.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CCreatePlotContainerAsync_003Ed__56>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CDestroyPlotContainerAsync_003Ed__57))]
+	private UniTask DestroyPlotContainerAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CDestroyPlotContainerAsync_003Ed__57 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CDestroyPlotContainerAsync_003Ed__57>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private void SyncMechaHudCommunicationState()
+	{
+		bool communicationVisible = CurrentCommunicationConfig != null && UseMechaCommunication && ShouldAttachToMechaHud && CanDisplayCommunication();
+		(HudUnitManager.Instance.Get(typeof(MechaHudHandle)) as MechaHudHandle)?.SetCommunicationVisible(communicationVisible);
+	}
+
+	private void OnPortraitOperationFinished(Action? plotCallback = null)
+	{
+		IsPortraitOperationRunning = false;
+		RefreshCommunicationVisibility();
+		try
+		{
+			plotCallback?.Invoke();
+		}
+		finally
+		{
+			CheckCommunicationState();
+		}
+	}
+
+	private void CheckCommunicationState()
+	{
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsPortraitOperationRunning && NeedRefreshCommunication && CurrentCommunicationConfig != null && CanRunPortraitOperation())
+		{
+			NeedRefreshCommunication = false;
+			IsPortraitOperationRunning = true;
+			IsRebuildingCommunication = true;
+			UniTaskExtensions.Forget(RebuildCommunicationAsync(CurrentCommunicationConfig, UseMechaCommunication));
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CRebuildCommunicationAsync_003Ed__61))]
+	private UniTask RebuildCommunicationAsync(SetHeadIconVisible config, bool useMecha)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CRebuildCommunicationAsync_003Ed__61 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.config = config;
+		obj.useMecha = useMecha;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CRebuildCommunicationAsync_003Ed__61>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CGetCommunicationParentAsync_003Ed__62))]
+	public UniTask<UUIItem?> GetCommunicationParentAsync()
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		_003CGetCommunicationParentAsync_003Ed__62 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<UUIItem>.Create();
+		obj._003C_003E4__this = this;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CGetCommunicationParentAsync_003Ed__62>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	private UUIItem? GetCommunicationParent()
+	{
+		if (CurrentCommunicationConfig == null || WaitToDestroy || IsDestroyOrDestroying)
+		{
+			return null;
+		}
+		if (!ShouldAttachToMechaHud)
+		{
+			return PlotMechaPortraitContainer?.GetPlotCommunicationParent();
+		}
+		return GetMechaCommunicationParent();
+	}
+
+	private bool CanRunPortraitOperation()
+	{
+		if (IsShowOrShowing)
+		{
+			return !WaitToDestroy;
+		}
+		return false;
+	}
+
+	public bool CanDisplayCommunication()
+	{
+		if (!WaitToDestroy && !IsDestroyOrDestroying)
+		{
+			return IsUiActiveInHierarchy();
+		}
+		return false;
+	}
+
+	private UUIItem? GetMechaCommunicationParent()
+	{
+		return (HudUnitManager.Instance.Get(typeof(MechaHudHandle)) as MechaHudHandle)?.GetCommunicateBoxContainer();
+	}
+
+	private void RefreshCommunicationVisibility()
+	{
+		if (UseMechaCommunication)
+		{
+			bool flag = CanDisplayCommunication();
+			if (!flag || !IsPortraitOperationRunning)
+			{
+				CommonLogic.SetPortraitItemActive(flag);
+			}
+			SyncMechaHudCommunicationState();
+		}
+	}
+
+	public void HandleMechaHudVisibleChanged(bool shown)
+	{
+		if (WaitToDestroy || IsDestroyOrDestroying || CurrentCommunicationConfig == null)
+		{
+			return;
+		}
+		bool flag = ShouldAttachToMechaHud != shown;
+		ShouldAttachToMechaHud = shown;
+		if (flag)
+		{
+			if (!shown)
+			{
+				UUIItem plotRoot = GetCommunicationParent() ?? RootItem;
+				CommonLogic.MoveMechaPortraitToPlotHud(plotRoot);
+			}
+			if (shown && !UseMechaCommunication)
+			{
+				UseMechaCommunication = true;
+			}
+			SyncMechaHudCommunicationState();
+			NeedRefreshCommunication = true;
+			CheckCommunicationState();
+		}
 	}
 
 	public void StopVoiceOnInterrupt(ExecuteActionArgs args)
@@ -969,6 +1604,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 			ResumeOptions();
 			FlowController.Instance.CountDownSkip(enable: false);
 		}
+		RefreshCommunicationVisibility();
 	}
 
 	protected override void OnAfterPlayStartSequence()
@@ -982,6 +1618,8 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 		OnHang(PlotModel.Instance?.HangViewHud ?? false, bSetActive: false);
 		SetEnableTranslucent(PlotModel.Instance.TranslucentHud);
 		IsControlEntityHudVisible = true;
+		RefreshCommunicationVisibility();
+		CheckCommunicationState();
 	}
 
 	protected override void OnBeforeHide()
@@ -991,9 +1629,17 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 		IsControlEntityHudVisible = false;
 	}
 
+	protected override void OnAfterHide()
+	{
+		RefreshCommunicationVisibility();
+	}
+
 	protected override void OnBeforeDestroy()
 	{
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		(HudUnitManager.Instance.Get(typeof(MechaHudHandle)) as MechaHudHandle)?.SetCommunicationVisible(visible: false);
+		UniTaskExtensions.Forget(DestroyPlotContainerAsync());
 		EntitySequenceAttachToken++;
 		CommonLogic?.Clear();
 		RemoveDelayTimer();
@@ -1117,7 +1763,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 		UiViewBase viewByName = UiManager.Instance.GetViewByName(uiParam.ViewName.Value);
 		if (viewByName == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)27, "[PlotViewHud] 父界面已经不在，子界面直接关闭", new ReadOnlySpan<(string, object)>(("parent", (object)uiParam.ViewName)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)27, "[PlotViewHud] 父界面已经不在，子界面直接关闭", new ReadOnlySpan<(string, object)>(("parent", (object)uiParam.ViewName)));
 			CloseMe();
 			return;
 		}
@@ -1234,6 +1880,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 				{
 					InputDistributeController.Instance.BindActionIgnoreLimit("D级限时选项-1", SelectedOne);
 					InputDistributeController.Instance.BindActionIgnoreLimit("D级限时选项-2", SelectedTwo);
+					InputDistributeController.Instance.BindActionIgnoreLimit("D级限时选项-3", SelectedThree);
 					HasBindActionGamepad = true;
 				}
 			}
@@ -1241,6 +1888,7 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 			{
 				InputDistributeController.Instance.BindActionIgnoreLimit("切换角色1", SelectedOne);
 				InputDistributeController.Instance.BindActionIgnoreLimit("切换角色2", SelectedTwo);
+				InputDistributeController.Instance.BindActionIgnoreLimit("切换角色3", SelectedThree);
 				HasBindActionOther = true;
 			}
 		}
@@ -1251,12 +1899,14 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 				HasBindActionGamepad = false;
 				InputDistributeController.Instance.UnBindActionIgnoreLimit("D级限时选项-1", SelectedOne);
 				InputDistributeController.Instance.UnBindActionIgnoreLimit("D级限时选项-2", SelectedTwo);
+				InputDistributeController.Instance.UnBindActionIgnoreLimit("D级限时选项-3", SelectedThree);
 			}
 			if (HasBindActionOther)
 			{
 				HasBindActionOther = false;
 				InputDistributeController.Instance.UnBindActionIgnoreLimit("切换角色1", SelectedOne);
 				InputDistributeController.Instance.UnBindActionIgnoreLimit("切换角色2", SelectedTwo);
+				InputDistributeController.Instance.UnBindActionIgnoreLimit("切换角色3", SelectedThree);
 			}
 		}
 	}
@@ -1269,6 +1919,11 @@ public class PlotViewHud : UiTickViewBase, ISimulatePlot
 	private void SelectedTwo(string actionName, InputDistributeDefine.EActionType actionType, InputIdentification inputIdentification)
 	{
 		SelectedOption(1);
+	}
+
+	private void SelectedThree(string actionName, InputDistributeDefine.EActionType actionType, InputIdentification inputIdentification)
+	{
+		SelectedOption(2);
 	}
 
 	private void SelectedOption(int index)

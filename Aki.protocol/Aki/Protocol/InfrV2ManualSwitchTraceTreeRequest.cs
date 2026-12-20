@@ -11,7 +11,7 @@ public sealed class InfrV2ManualSwitchTraceTreeRequest : IMessage<InfrV2ManualSw
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeIdFieldNumber = 2;
+	public const int TreeIdFieldNumber = 9;
 
 	private int treeId_;
 
@@ -126,7 +126,7 @@ public sealed class InfrV2ManualSwitchTraceTreeRequest : IMessage<InfrV2ManualSw
 	{
 		if (TreeId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(TreeId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class InfrV2ManualSwitchTraceTreeRequest : IMessage<InfrV2ManualSw
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

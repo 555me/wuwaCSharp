@@ -34,11 +34,6 @@ public struct IInformationView : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInformationView GetRootAsIInformationView(ByteBuffer _bb)
 	{
 		return GetRootAsIInformationView(_bb, default);
@@ -60,60 +55,5 @@ public struct IInformationView : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInformationView> CreateIInformationView(FlatBufferBuilder builder, EShowUiType Type = EShowUiType.All, int InformationViewId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddInformationViewId(builder, InformationViewId);
-		AddType(builder, Type);
-		return EndIInformationView(builder);
-	}
-
-	public static void StartIInformationView(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EShowUiType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddInformationViewId(FlatBufferBuilder builder, int informationViewId)
-	{
-		builder.AddInt(1, informationViewId, 0);
-	}
-
-	public static Offset<IInformationView> EndIInformationView(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInformationView>(builder.EndTable());
-	}
-
-	public IInformationViewT UnPack()
-	{
-		IInformationViewT informationViewT = new IInformationViewT();
-		UnPackTo(informationViewT);
-		return informationViewT;
-	}
-
-	public void UnPackTo(IInformationViewT _o)
-	{
-		_o.Type = Type;
-		_o.InformationViewId = InformationViewId;
-	}
-
-	public static Offset<IInformationView> Pack(FlatBufferBuilder builder, IInformationViewT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInformationView(builder, _o.Type, _o.InformationViewId);
 	}
 }

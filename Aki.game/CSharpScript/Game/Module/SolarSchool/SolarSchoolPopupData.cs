@@ -42,7 +42,7 @@ public static class SolarSchoolPopupData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("level", level);
 			buffer[1] = ("size", size);
-			instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 好感等级没有对应图标", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 好感等级没有对应图标", (ReadOnlySpan<(string, object)>)buffer);
 			return string.Empty;
 		}
 		}

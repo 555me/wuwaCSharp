@@ -22,7 +22,7 @@ public abstract class AbstractHandler<T> : IParameterHandler<T> where T : IParam
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Current Handler:", GetType().Name);
 			buffer[1] = ("NextHandler:", NextHandler?.GetType().Name);
-			instance.Info((ELogModule)255, (ELogAuthor)73, "AbstractHandler ExecuteProcessing", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)258, (ELogAuthor)73, "AbstractHandler ExecuteProcessing", (ReadOnlySpan<(string, object)>)buffer);
 			ExecuteProcessing(context);
 			return true;
 		}
@@ -37,7 +37,7 @@ public abstract class AbstractHandler<T> : IParameterHandler<T> where T : IParam
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Current Handler:", GetType().Name);
 			buffer[1] = ("NextHandler:", NextHandler?.GetType().Name);
-			instance.Info((ELogModule)255, (ELogAuthor)73, "AbstractHandler ExecuteStopping", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)258, (ELogAuthor)73, "AbstractHandler ExecuteStopping", (ReadOnlySpan<(string, object)>)buffer);
 			ExecuteStopping(context);
 			return true;
 		}

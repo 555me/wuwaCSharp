@@ -11,11 +11,11 @@ public sealed class ItemExchangeRequest : IMessage<ItemExchangeRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdFieldNumber = 8;
+	public const int ItemIdFieldNumber = 11;
 
 	private int itemId_;
 
-	public const int ExchangeTimesFieldNumber = 14;
+	public const int ExchangeTimesFieldNumber = 2;
 
 	private int exchangeTimes_;
 
@@ -151,15 +151,15 @@ public sealed class ItemExchangeRequest : IMessage<ItemExchangeRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ItemId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(ItemId);
-		}
 		if (ExchangeTimes != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ExchangeTimes);
+		}
+		if (ItemId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ItemId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ItemExchangeRequest : IMessage<ItemExchangeRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				ItemId = input.ReadInt32();
-				break;
-			case 112u:
+			case 16u:
 				ExchangeTimes = input.ReadInt32();
+				break;
+			case 88u:
+				ItemId = input.ReadInt32();
 				break;
 			}
 		}

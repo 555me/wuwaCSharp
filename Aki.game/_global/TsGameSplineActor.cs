@@ -28,7 +28,7 @@ public class TsGameSplineActor : AActor, IUnrealUObject, IUnrealObject
 		IPatrolSpline val = (IPatrolSpline)(object)((splineData is IPatrolSpline) ? splineData : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)32, "[TsGameSplineActor.GetPatrolSpeedByIndex]当前样条非巡逻样条", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)32, "[TsGameSplineActor.GetPatrolSpeedByIndex]当前样条非巡逻样条", default(ReadOnlySpan<(string, object)>));
 			return -1f;
 		}
 		return val.Points[index].MoveSpeed;

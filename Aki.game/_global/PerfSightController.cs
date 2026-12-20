@@ -43,6 +43,8 @@ public class PerfSightController : ControllerBase
 
 	private bool IsLevelLoadCompleted;
 
+	private bool ExcludeActive;
+
 	private readonly Stat Stat = Stat.Create("PerfSightController.PostFrame", "", "");
 
 	private static PerfSightController? _Instance;
@@ -60,7 +62,7 @@ public class PerfSightController : ControllerBase
 		string appVersion = UKuroLauncherLibrary.GetAppVersion();
 		string deviceSaved = LocalStorage.GetDeviceSaved(ELocalStorageDeviceKey.PatchVersion, appVersion);
 		string text = appVersion + "_" + deviceSaved;
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "当前母包_热更版本号", new ReadOnlySpan<(string, object)>(("version", (object)text)));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "当前母包_热更版本号", new ReadOnlySpan<(string, object)>(("version", (object)text)));
 		if (Info.Instance.IsPcOrGamepadPlatform())
 		{
 			PerfSight.Instance.SetPcAppVersion(text);
@@ -69,6 +71,7 @@ public class PerfSightController : ControllerBase
 		{
 			if (!Info.Instance.IsMobilePlatform())
 			{
+				Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "PerfSight 采集初始化跳过：平台不支持", default(ReadOnlySpan<(string, object)>));
 				return true;
 			}
 			PerfSight.Instance.SetVersionIden(text);
@@ -76,7 +79,7 @@ public class PerfSightController : ControllerBase
 		FKuroPerfSightHelper.EnableTimedReport();
 		PerfSight.Instance.MarkLevelLoad("BeforeLogin", (int?)null);
 		ActiveLevelName = "BeforeLogin";
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "MarkLevelLoad BeforeLogin", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "MarkLevelLoad BeforeLogin", default(ReadOnlySpan<(string, object)>));
 		OnAddEvents();
 		return true;
 	}
@@ -89,6 +92,15 @@ public class PerfSightController : ControllerBase
 			OnRemoveEvents();
 			RemovePositionTimer();
 			ClearAggroSet();
+		}
+		if (ExcludeActive)
+		{
+			UPerfSightHelper.EndExclude();
+		}
+		ExcludeActive = false;
+		if (Info.Instance.IsWindowsOnlyPlatform())
+		{
+			UPerfSightHelper.SetUserId("");
 		}
 		SceneLevelName = null;
 		ActiveLevelName = null;
@@ -130,7 +142,7 @@ public class PerfSightController : ControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)153, (ELogAuthor)55, "PerfSightController.PositionTimer,请检查", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)156, (ELogAuthor)55, "PerfSightController.PositionTimer,请检查", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -145,10 +157,21 @@ public class PerfSightController : ControllerBase
 
 	private static void PositionCheck(float _)
 	{
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		Vector val = Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy;
 		if (val != null)
 		{
 			FKuroPerfSightHelper.PostValueFloat3("PositionAnalysis", "position", (float)val.X, (float)val.Y, (float)val.Z);
+		}
+		Nullable areaInfo = AreaModel.Instance.AreaInfo;
+		if (areaInfo.HasValue)
+		{
+			Area valueOrDefault = areaInfo.GetValueOrDefault();
+			if (valueOrDefault.AreaId > 0)
+			{
+				FKuroPerfSightHelper.PostValueInteger1("PositionAnalysis", "areaId", valueOrDefault.AreaId);
+			}
 		}
 	}
 
@@ -271,10 +294,10 @@ public class PerfSightController : ControllerBase
 		if (force || !(ActiveLevelName == levelName))
 		{
 			PerfSight.Instance.MarkLevelFin();
-			Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "MarkLevelFin", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "MarkLevelFin", default(ReadOnlySpan<(string, object)>));
 			PerfSight.Instance.MarkLevelLoad(levelName, (int?)null);
 			ActiveLevelName = levelName;
-			Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "开始录制MarkLevelLoad", new ReadOnlySpan<(string, object)>(("tagName", (object)levelName)));
+			Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "开始录制MarkLevelLoad", new ReadOnlySpan<(string, object)>(("tagName", (object)levelName)));
 			if (IsLevelLoadCompleted)
 			{
 				PerfSight.Instance.MarkLevelLoadCompleted();
@@ -286,7 +309,7 @@ public class PerfSightController : ControllerBase
 	{
 		string text = FunctionModel.Instance.PlayerId.ToString();
 		PerfSight.Instance.SetUserId(text);
-		Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "SetUserId", new ReadOnlySpan<(string, object)>(("playerId", (object)text)));
+		Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "SetUserId", new ReadOnlySpan<(string, object)>(("playerId", (object)text)));
 		AddPositionTimer();
 	}
 
@@ -303,13 +326,13 @@ public class PerfSightController : ControllerBase
 
 	public void MarkLevelLoadCompleted()
 	{
-		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
 		if (PerfSight.Instance.IsEnable && SceneLevelName != null)
 		{
 			if (!IsLevelLoadCompleted)
 			{
-				Log.Instance.Info((ELogModule)153, (ELogAuthor)55, "MarkLevelLoadCompleted", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)156, (ELogAuthor)55, "MarkLevelLoadCompleted", default(ReadOnlySpan<(string, object)>));
 				PerfSight.Instance.MarkLevelLoadCompleted();
 				IsLevelLoadCompleted = true;
 			}
@@ -391,6 +414,31 @@ public class PerfSightController : ControllerBase
 		if (PerfSight.Instance.IsEnable)
 		{
 			FKuroPerfSightHelper.PostFrame(delta);
+			RefreshExcludeState();
+		}
+	}
+
+	private void RefreshExcludeState()
+	{
+		bool flag = !IsLevelLoadCompleted || TickSystem.Instance.IsPaused || GameSettingsDeviceRender.Instance.IsFrameRateTemporaryLocked;
+		if (flag != ExcludeActive)
+		{
+			ExcludeActive = flag;
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+			buffer[0] = ("excluded", flag);
+			buffer[1] = ("loading", !IsLevelLoadCompleted);
+			buffer[2] = ("paused", TickSystem.Instance.IsPaused);
+			buffer[3] = ("frameLock", GameSettingsDeviceRender.Instance.IsFrameRateTemporaryLocked);
+			instance.Info((ELogModule)156, (ELogAuthor)55, "[PerfSight]剔除区间切换", (ReadOnlySpan<(string, object)>)buffer);
+			if (flag)
+			{
+				UPerfSightHelper.BeginExclude();
+			}
+			else
+			{
+				UPerfSightHelper.EndExclude();
+			}
 		}
 	}
 

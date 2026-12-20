@@ -11,15 +11,15 @@ public sealed class LogicStateInitNotify : IMessage<LogicStateInitNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 15;
+	public const int CombatCommonFieldNumber = 11;
 
 	private CombatCommon combatCommon_;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int InitDataFieldNumber = 2;
+	public const int InitDataFieldNumber = 13;
 
 	private LogicStateComponentPb initData_;
 
@@ -178,20 +178,20 @@ public sealed class LogicStateInitNotify : IMessage<LogicStateInitNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (initData_ != null)
+		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)InitData);
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
 		}
-		if (combatCommon_ != null)
+		if (initData_ != null)
 		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)CombatCommon);
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)InitData);
 		}
 		if (_unknownFields != null)
 		{
@@ -273,22 +273,22 @@ public sealed class LogicStateInitNotify : IMessage<LogicStateInitNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				if (initData_ == null)
-				{
-					InitData = new LogicStateComponentPb();
-				}
-				input.ReadMessage((IMessage)(object)InitData);
-				break;
-			case 80u:
-				EntityId = input.ReadInt64();
-				break;
-			case 122u:
+			case 90u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
+				break;
+			case 96u:
+				EntityId = input.ReadInt64();
+				break;
+			case 106u:
+				if (initData_ == null)
+				{
+					InitData = new LogicStateComponentPb();
+				}
+				input.ReadMessage((IMessage)(object)InitData);
 				break;
 			}
 		}

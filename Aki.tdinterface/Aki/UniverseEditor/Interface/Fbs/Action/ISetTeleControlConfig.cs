@@ -34,11 +34,6 @@ public struct ISetTeleControlConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISetTeleControlConfig GetRootAsISetTeleControlConfig(ByteBuffer _bb)
 	{
 		return GetRootAsISetTeleControlConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct ISetTeleControlConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISetTeleControlConfig> CreateISetTeleControlConfig(FlatBufferBuilder builder, ESetTeleControlType Type = ESetTeleControlType.OpenGravity, int EntityId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddEntityId(builder, EntityId);
-		AddType(builder, Type);
-		return EndISetTeleControlConfig(builder);
-	}
-
-	public static void StartISetTeleControlConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESetTeleControlType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(1, entityId, 0);
-	}
-
-	public static Offset<ISetTeleControlConfig> EndISetTeleControlConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISetTeleControlConfig>(builder.EndTable());
-	}
-
-	public ISetTeleControlConfigT UnPack()
-	{
-		ISetTeleControlConfigT setTeleControlConfigT = new ISetTeleControlConfigT();
-		UnPackTo(setTeleControlConfigT);
-		return setTeleControlConfigT;
-	}
-
-	public void UnPackTo(ISetTeleControlConfigT _o)
-	{
-		_o.Type = Type;
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<ISetTeleControlConfig> Pack(FlatBufferBuilder builder, ISetTeleControlConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISetTeleControlConfig(builder, _o.Type, _o.EntityId);
 	}
 }

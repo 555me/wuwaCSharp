@@ -237,6 +237,13 @@ public class PlotOptionItem : GridProxyAbstract<object?>
 					ActionOrAxisName = "D级限时选项-2"
 				});
 			}
+			else if (OptionIndex == 2)
+			{
+				KeyItem?.RefreshByActionOrAxis(new InputActionOrAxisKeyItem
+				{
+					ActionOrAxisName = "D级限时选项-3"
+				});
+			}
 		}
 		else if (OptionIndex == 0)
 		{
@@ -250,6 +257,13 @@ public class PlotOptionItem : GridProxyAbstract<object?>
 			KeyItem?.RefreshByActionOrAxis(new InputActionOrAxisKeyItem
 			{
 				ActionOrAxisName = "切换角色2"
+			});
+		}
+		else if (OptionIndex == 2)
+		{
+			KeyItem?.RefreshByActionOrAxis(new InputActionOrAxisKeyItem
+			{
+				ActionOrAxisName = "切换角色3"
 			});
 		}
 		KeyItem?.Show();
@@ -609,7 +623,7 @@ public class PlotOptionItem : GridProxyAbstract<object?>
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("index", OptionIndex);
 			buffer[1] = ("id", TalkItemId);
-			instance.Warn((ELogModule)112, (ELogAuthor)27, "剧情选项点击失效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)115, (ELogAuthor)27, "剧情选项点击失效", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		PlotModel.Instance.OptionEnable = false;
@@ -735,7 +749,7 @@ public class PlotOptionItem : GridProxyAbstract<object?>
 			{
 				foreach (ActionInfo action in ((IInteractActions)((IInteractOption)InteractOption).Type).Actions)
 				{
-					if ((int)action.Name == 48)
+					if ((int)action.Name == 49)
 					{
 						return true;
 					}

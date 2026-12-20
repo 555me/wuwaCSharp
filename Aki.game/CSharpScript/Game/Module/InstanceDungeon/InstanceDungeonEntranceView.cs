@@ -2675,7 +2675,7 @@ public class InstanceDungeonEntranceView(UiViewInfo viewInfo) : UiTickViewBase(v
 		InstanceDetectItem scrollItemFromIndex = InstanceLoopScroll.GetScrollItemFromIndex(index);
 		if (scrollItemFromIndex == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "副本入口聚焦引导extraParam字段配置错误, 找不到对应的副本选项", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "副本入口聚焦引导extraParam字段配置错误, 找不到对应的副本选项", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		UUIItem val = ((ULGUIBehaviour)scrollItemFromIndex.GetExtendToggleForGuide()).RootUIComp.Get();
@@ -2696,7 +2696,7 @@ public class InstanceDungeonEntranceView(UiViewInfo viewInfo) : UiTickViewBase(v
 		int instanceId = InstanceId;
 		if (instanceId == 0)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "副本入口界面点击挑战错误，当前未选择副本", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "副本入口界面点击挑战错误，当前未选择副本", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!InstanceDungeonEntranceModel.Instance.CheckInstanceCanChallenge(instanceId))
@@ -2807,7 +2807,7 @@ public class InstanceDungeonEntranceView(UiViewInfo viewInfo) : UiTickViewBase(v
 	{
 		if (!GameModeModel.Instance.IsMulti)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)5, "非联机下无法进行组队挑战，请联系程序查BUG", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)5, "非联机下无法进行组队挑战，请联系程序查BUG", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BattleTeamModel.Instance.Context.SetMultiEntry(value: true);

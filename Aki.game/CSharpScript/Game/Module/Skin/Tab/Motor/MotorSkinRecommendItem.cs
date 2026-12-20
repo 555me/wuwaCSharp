@@ -204,7 +204,7 @@ public class MotorSkinRecommendItem : UiPanelBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)65, (ELogAuthor)5, "PayShopData is null", new ReadOnlySpan<(string, object)>(("id", (object)recommendId)));
+			Log.Instance.Error((ELogModule)67, (ELogAuthor)5, "PayShopData is null", new ReadOnlySpan<(string, object)>(("id", (object)recommendId)));
 		}
 		RefreshView();
 	}

@@ -21,11 +21,6 @@ public struct IBattleVehicleFeature : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBattleVehicleFeature GetRootAsIBattleVehicleFeature(ByteBuffer _bb)
 	{
 		return GetRootAsIBattleVehicleFeature(_bb, default);
@@ -47,53 +42,5 @@ public struct IBattleVehicleFeature : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBattleVehicleFeature> CreateIBattleVehicleFeature(FlatBufferBuilder builder, EVehicleFeatureFlag Type = EVehicleFeatureFlag.None)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBattleVehicleFeature(builder);
-	}
-
-	public static void StartIBattleVehicleFeature(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleFeatureFlag type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBattleVehicleFeature> EndIBattleVehicleFeature(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBattleVehicleFeature>(builder.EndTable());
-	}
-
-	public IBattleVehicleFeatureT UnPack()
-	{
-		IBattleVehicleFeatureT battleVehicleFeatureT = new IBattleVehicleFeatureT();
-		UnPackTo(battleVehicleFeatureT);
-		return battleVehicleFeatureT;
-	}
-
-	public void UnPackTo(IBattleVehicleFeatureT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBattleVehicleFeature> Pack(FlatBufferBuilder builder, IBattleVehicleFeatureT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBattleVehicleFeature(builder, _o.Type);
 	}
 }

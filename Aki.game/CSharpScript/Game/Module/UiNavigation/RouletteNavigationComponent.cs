@@ -5,6 +5,10 @@ namespace CSharpScript.Game.Module.UiNavigation;
 
 public class RouletteNavigationComponent : HotKeyComponent
 {
+	public delegate string Delegate_GetActiveGroup();
+
+	private Delegate_GetActiveGroup? GetActiveGroup;
+
 	private TsUiNavigationBehaviorListener? Listener;
 
 	private bool IsPressSuccess;
@@ -33,13 +37,12 @@ public class RouletteNavigationComponent : HotKeyComponent
 	protected override void OnRefreshSelfHotKeyState(UiNavigationViewHandle viewHandle)
 	{
 		TsUiNavigationBehaviorListener focusListener = viewHandle.GetFocusListener();
-		if (focusListener != null && focusListener.GroupName == "Group1")
-		{
-			SetVisibleMode(HotKeyViewDefine.ELogicMode.ListenerActive, isActive: true);
-		}
-		else
-		{
-			SetVisibleMode(HotKeyViewDefine.ELogicMode.ListenerActive, isActive: false);
-		}
+		bool isActive = GetActiveGroup == null || focusListener?.GroupName == GetActiveGroup();
+		SetVisibleMode(HotKeyViewDefine.ELogicMode.ListenerActive, isActive);
+	}
+
+	public void SetGetActiveGroupCallback(Delegate_GetActiveGroup getActiveGroup)
+	{
+		GetActiveGroup = getActiveGroup;
 	}
 }

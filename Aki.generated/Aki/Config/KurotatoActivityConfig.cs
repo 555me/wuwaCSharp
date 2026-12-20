@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct KurotatoActivityConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? BulletCountMaxCache;
+	private Dictionary<int, int>? BulletCountMaxCache;
 
-	private FrozenDictionary<int, string>? CameraShakeCache;
+	private Dictionary<int, string>? CameraShakeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -400,7 +399,7 @@ public struct KurotatoActivityConfig : IFlatbufferObject
 	{
 		if (BulletCountMaxCache == null)
 		{
-			BulletCountMaxCache = BulletCountMaxIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BulletCountMaxCache = BulletCountMaxIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -408,19 +407,7 @@ public struct KurotatoActivityConfig : IFlatbufferObject
 	{
 		if (CameraShakeCache == null)
 		{
-			CameraShakeCache = CameraShakeIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			CameraShakeCache = CameraShakeIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetBulletCountMaxFrozenDict()
-	{
-		EnsureBulletCountMaxCacheIfNeeded();
-		return BulletCountMaxCache;
-	}
-
-	public FrozenDictionary<int, string> GetCameraShakeFrozenDict()
-	{
-		EnsureCameraShakeCacheIfNeeded();
-		return CameraShakeCache;
 	}
 }

@@ -11,11 +11,11 @@ public sealed class InstEntityTeleportRequest : IMessage<InstEntityTeleportReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 8;
+	public const int InstIdFieldNumber = 14;
 
 	private int instId_;
 
-	public const int EntityConfigIdFieldNumber = 5;
+	public const int EntityConfigIdFieldNumber = 9;
 
 	private int entityConfigId_;
 
@@ -153,12 +153,12 @@ public sealed class InstEntityTeleportRequest : IMessage<InstEntityTeleportReque
 	{
 		if (EntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(EntityConfigId);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class InstEntityTeleportRequest : IMessage<InstEntityTeleportReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 72u:
 				EntityConfigId = input.ReadInt32();
 				break;
-			case 64u:
+			case 112u:
 				InstId = input.ReadInt32();
 				break;
 			}

@@ -11,11 +11,11 @@ public sealed class RacingBetsPlayerInfoResponse : IMessage<RacingBetsPlayerInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int PlayerInfoFieldNumber = 11;
+	public const int PlayerInfoFieldNumber = 9;
 
 	private RacingBetPlayerInfo playerInfo_;
 
@@ -151,15 +151,15 @@ public sealed class RacingBetsPlayerInfoResponse : IMessage<RacingBetsPlayerInfo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (playerInfo_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)PlayerInfo);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class RacingBetsPlayerInfoResponse : IMessage<RacingBetsPlayerInfo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
+			case 74u:
 				if (playerInfo_ == null)
 				{
 					PlayerInfo = new RacingBetPlayerInfo();
 				}
 				input.ReadMessage((IMessage)(object)PlayerInfo);
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

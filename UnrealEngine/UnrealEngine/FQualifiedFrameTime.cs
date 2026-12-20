@@ -44,7 +44,7 @@ public class FQualifiedFrameTime : UnrealScriptStructProxy, IUnrealScriptStructP
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/CoreUObject.QualifiedFrameTime", ref _ScriptStructPtr);
 	}
@@ -68,12 +68,12 @@ public class FQualifiedFrameTime : UnrealScriptStructProxy, IUnrealScriptStructP
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FQualifiedFrameTime(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FQualifiedFrameTime(Pointer, MemoryOwner);
 	}

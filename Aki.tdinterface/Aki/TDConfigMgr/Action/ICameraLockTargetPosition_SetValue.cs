@@ -6,5 +6,7 @@ public class ICameraLockTargetPosition_SetValue
 {
 	public ECameraLockTargetType Type;
 
+	public bool? IsDisableSoftLock;
+
 	public VectorInfo Pos;
 }

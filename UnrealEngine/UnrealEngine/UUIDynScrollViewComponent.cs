@@ -81,6 +81,8 @@ public class UUIDynScrollViewComponent : UUIScrollViewWithScrollbarComponent, IU
 
 	internal static int __PropertyOffset_IsNavigateScrollFixedValue;
 
+	internal static int __PropertyOffset_IsNavigateByHierarchyOrder;
+
 	public unsafe TWeakObjectPtr<AUIBaseActor> TemplateItem
 	{
 		get
@@ -363,6 +365,18 @@ public class UUIDynScrollViewComponent : UUIScrollViewWithScrollbarComponent, IU
 		set
 		{
 			*(bool*)(NativePtr + __PropertyOffset_IsNavigateScrollFixedValue) = value;
+		}
+	}
+
+	public unsafe bool IsNavigateByHierarchyOrder
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_IsNavigateByHierarchyOrder);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_IsNavigateByHierarchyOrder) = value;
 		}
 	}
 

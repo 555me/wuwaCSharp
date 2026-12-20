@@ -96,7 +96,7 @@ public class UiViewFloatContainer : UiViewContainer
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("区域", area);
 							buffer[1] = ("界面", name);
-							instance.Warn((ELogModule)168, (ELogAuthor)10, "[HideViewMap.delete]可能存在同个界面执行多次关闭,业务需要关注", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Warn((ELogModule)171, (ELogAuthor)10, "[HideViewMap.delete]可能存在同个界面执行多次关闭,业务需要关注", (ReadOnlySpan<(string, object)>)buffer);
 						}
 					}
 					else
@@ -112,7 +112,7 @@ public class UiViewFloatContainer : UiViewContainer
 							_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 							buffer2[0] = ("区域", area);
 							buffer2[1] = ("界面", name);
-							instance2.Warn((ELogModule)168, (ELogAuthor)10, "[HandleNextViewFromQueue]可能存在同个界面执行多次关闭,业务需要关注", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Warn((ELogModule)171, (ELogAuthor)10, "[HandleNextViewFromQueue]可能存在同个界面执行多次关闭,业务需要关注", (ReadOnlySpan<(string, object)>)buffer2);
 						}
 					}
 				}
@@ -208,7 +208,7 @@ public class UiViewFloatContainer : UiViewContainer
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("区域", area);
 					buffer[1] = ("当前界面", view.ViewInfo.Name);
-					instance.Info((ELogModule)168, (ELogAuthor)10, "界面关闭成功,显示中关闭", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)171, (ELogAuthor)10, "界面关闭成功,显示中关闭", (ReadOnlySpan<(string, object)>)buffer);
 					result = true;
 				}
 			}
@@ -333,7 +333,7 @@ public class UiViewFloatContainer : UiViewContainer
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("区域", _003Carea_003E5__3);
 				buffer[1] = ("当前界面", _003Cname_003E5__2);
-				instance.Info((ELogModule)168, (ELogAuthor)10, "界面无需再次关闭", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)171, (ELogAuthor)10, "界面无需再次关闭", (ReadOnlySpan<(string, object)>)buffer);
 				goto end_IL_000e;
 				IL_0191:
 				if (!val.GetResult() && !uiViewFloatContainer.CheckInHide(_003Carea_003E5__3, _003Cname_003E5__2, _003CviewId_003E5__4))
@@ -349,7 +349,7 @@ public class UiViewFloatContainer : UiViewContainer
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("区域", _003Carea_003E5__3);
 						buffer2[1] = ("当前界面", _003Cname_003E5__2);
-						instance2.Info((ELogModule)168, (ELogAuthor)10, "界面关闭成功,队列中关闭", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)171, (ELogAuthor)10, "界面关闭成功,队列中关闭", (ReadOnlySpan<(string, object)>)buffer2);
 						EventSystem.Instance.Emit(EEventName.FloatQueueCloseView, _003Cname_003E5__2, _003CviewId_003E5__4.Value);
 					}
 					else
@@ -358,7 +358,7 @@ public class UiViewFloatContainer : UiViewContainer
 						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 						buffer3[0] = ("区域", _003Carea_003E5__3);
 						buffer3[1] = ("当前界面", _003Cname_003E5__2);
-						instance3.Error((ELogModule)168, (ELogAuthor)10, "界面关闭失败", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Error((ELogModule)171, (ELogAuthor)10, "界面关闭失败", (ReadOnlySpan<(string, object)>)buffer3);
 					}
 				}
 				end_IL_000e:;
@@ -667,7 +667,7 @@ public class UiViewFloatContainer : UiViewContainer
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("区域", area);
 		buffer[1] = ("当前界面", name);
-		instance.Info((ELogModule)168, (ELogAuthor)10, "界面关闭成功,隐藏中关闭", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)171, (ELogAuthor)10, "界面关闭成功,隐藏中关闭", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
@@ -681,7 +681,7 @@ public class UiViewFloatContainer : UiViewContainer
 			buffer[1] = ("name", name);
 			buffer[2] = ("view.GetViewId()", view.GetViewId());
 			buffer[3] = ("viewId", viewId);
-			instance.Error((ELogModule)168, (ELogAuthor)10, "界面检查失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)171, (ELogAuthor)10, "界面检查失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;
@@ -731,7 +731,7 @@ public class UiViewFloatContainer : UiViewContainer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("区域", areaType);
 			buffer[1] = ("界面", nextViewFromQueue.ViewInfo.Name);
-			instance.Info((ELogModule)168, (ELogAuthor)10, "从队列中获取要显示的界面", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)171, (ELogAuthor)10, "从队列中获取要显示的界面", (ReadOnlySpan<(string, object)>)buffer);
 			RefreshParentUiItem(nextViewFromQueue);
 			OpenViewImplementAsync(nextViewFromQueue);
 		}
@@ -774,14 +774,14 @@ public class UiViewFloatContainer : UiViewContainer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("区域", text);
 			buffer[1] = ("界面", view.ViewInfo.Name);
-			instance.Info((ELogModule)168, (ELogAuthor)10, "界面添加到区域队列中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)171, (ELogAuthor)10, "界面添加到区域队列中", (ReadOnlySpan<(string, object)>)buffer);
 			return true;
 		}
 		Log instance2 = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("区域", text);
 		buffer2[1] = ("界面", view.ViewInfo.Name);
-		instance2.Info((ELogModule)168, (ELogAuthor)10, "界面直接在区域中显示", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)171, (ELogAuthor)10, "界面直接在区域中显示", (ReadOnlySpan<(string, object)>)buffer2);
 		ShowViewMap[text] = view;
 		return false;
 	}
@@ -831,14 +831,14 @@ public class UiViewFloatContainer : UiViewContainer
 
 	public void ShowFloatTips()
 	{
-		Log.Instance.Info((ELogModule)168, (ELogAuthor)10, "主界面显示", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)171, (ELogAuthor)10, "主界面显示", default(ReadOnlySpan<(string, object)>));
 		RevertHideToShow();
 		RevertFloatQueueToShow();
 	}
 
 	public void HideFloatTips()
 	{
-		Log.Instance.Info((ELogModule)168, (ELogAuthor)10, "主界面隐藏", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)171, (ELogAuthor)10, "主界面隐藏", default(ReadOnlySpan<(string, object)>));
 		RevertShowToHide();
 	}
 
@@ -912,7 +912,7 @@ public class UiViewFloatContainer : UiViewContainer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("view", view.ViewInfo.Name);
 			buffer[1] = ("bActive", bActive);
-			instance.Info((ELogModule)168, (ELogAuthor)10, "界面在打开中", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)171, (ELogAuthor)10, "界面在打开中", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -928,7 +928,7 @@ public class UiViewFloatContainer : UiViewContainer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("view", view.ViewInfo.Name);
 			buffer[1] = ("bActive", bActive);
-			instance.Info((ELogModule)168, (ELogAuthor)10, "界面唤醒界面动画", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)171, (ELogAuthor)10, "界面唤醒界面动画", (ReadOnlySpan<(string, object)>)buffer);
 			view.SetActive(visibility: true);
 		}
 		else
@@ -937,7 +937,7 @@ public class UiViewFloatContainer : UiViewContainer
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("view", view.ViewInfo.Name);
 			buffer2[1] = ("bActive", bActive);
-			instance2.Info((ELogModule)168, (ELogAuthor)10, "界面暂停界面动画", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)171, (ELogAuthor)10, "界面暂停界面动画", (ReadOnlySpan<(string, object)>)buffer2);
 			view.SetActive(visibility: false);
 		}
 	}

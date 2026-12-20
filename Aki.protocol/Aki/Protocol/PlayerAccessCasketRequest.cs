@@ -13,9 +13,9 @@ public sealed class PlayerAccessCasketRequest : IMessage<PlayerAccessCasketReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AccessEntityIncIdsFieldNumber = 13;
+	public const int AccessEntityIncIdsFieldNumber = 11;
 
-	private static readonly FieldCodec<long> _repeated_accessEntityIncIds_codec = FieldCodec.ForInt64(106u);
+	private static readonly FieldCodec<long> _repeated_accessEntityIncIds_codec = FieldCodec.ForInt64(90u);
 
 	private readonly RepeatedField<long> accessEntityIncIds_ = new RepeatedField<long>();
 
@@ -248,8 +248,8 @@ public sealed class PlayerAccessCasketRequest : IMessage<PlayerAccessCasketReque
 			case 8u:
 				IsEnter = input.ReadBool();
 				break;
-			case 104u:
-			case 106u:
+			case 88u:
+			case 90u:
 				accessEntityIncIds_.AddEntriesFrom(ref input, _repeated_accessEntityIncIds_codec);
 				break;
 			case 120u:

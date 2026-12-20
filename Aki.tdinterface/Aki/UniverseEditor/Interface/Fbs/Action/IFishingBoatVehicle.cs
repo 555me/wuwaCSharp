@@ -21,11 +21,6 @@ public struct IFishingBoatVehicle : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFishingBoatVehicle GetRootAsIFishingBoatVehicle(ByteBuffer _bb)
 	{
 		return GetRootAsIFishingBoatVehicle(_bb, default);
@@ -47,53 +42,5 @@ public struct IFishingBoatVehicle : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFishingBoatVehicle> CreateIFishingBoatVehicle(FlatBufferBuilder builder, ETargetVehicle Type = ETargetVehicle.Current)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIFishingBoatVehicle(builder);
-	}
-
-	public static void StartIFishingBoatVehicle(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETargetVehicle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IFishingBoatVehicle> EndIFishingBoatVehicle(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFishingBoatVehicle>(builder.EndTable());
-	}
-
-	public IFishingBoatVehicleT UnPack()
-	{
-		IFishingBoatVehicleT fishingBoatVehicleT = new IFishingBoatVehicleT();
-		UnPackTo(fishingBoatVehicleT);
-		return fishingBoatVehicleT;
-	}
-
-	public void UnPackTo(IFishingBoatVehicleT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IFishingBoatVehicle> Pack(FlatBufferBuilder builder, IFishingBoatVehicleT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFishingBoatVehicle(builder, _o.Type);
 	}
 }

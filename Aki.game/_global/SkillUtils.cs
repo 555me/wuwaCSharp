@@ -274,7 +274,7 @@ public class SkillUtils : IStaticVariableResetter
 			RTimeStopAnimPush val = new RTimeStopAnimPush();
 			val.Dilation = (int)(timeScale * 100f);
 			val.Duration = (int)(duration * (float)TimeUtil.Instance.InverseMillisecond);
-			CombatNet.Instance.Send((EPushMessageId)28729, (Entity)(object)entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)27218, (Entity)(object)entity, (IMessage)(object)val);
 			EventSystem.Instance.Emit(EEventName.OnAbsoluteTimeStop, p1: true, duration);
 			EventSystem.Instance.EmitWithTarget(entity, EEventName.OnAbsoluteTimeStop, p1: true, duration);
 		}
@@ -295,7 +295,7 @@ public class SkillUtils : IStaticVariableResetter
 				RTimeStopAnimPush val = new RTimeStopAnimPush();
 				val.Dilation = 100;
 				val.Duration = 0;
-				CombatNet.Instance.Send((EPushMessageId)28729, (Entity)(object)entity, (IMessage)(object)val);
+				CombatNet.Instance.Send((EPushMessageId)27218, (Entity)(object)entity, (IMessage)(object)val);
 				EventSystem.Instance.Emit(EEventName.OnAbsoluteTimeStop, p1: false, 0f);
 				EventSystem.Instance.EmitWithTarget(entity, EEventName.OnAbsoluteTimeStop, p1: false, 0f);
 			}
@@ -324,7 +324,7 @@ public class SkillUtils : IStaticVariableResetter
 			RTimeStopPush val = new RTimeStopPush();
 			val.Dilation = (int)(timeScale * 100f);
 			val.Duration = (int)(duration * (float)TimeUtil.Instance.InverseMillisecond);
-			CombatNet.Instance.Send((EPushMessageId)21080, (Entity)(object)entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)26866, (Entity)(object)entity, (IMessage)(object)val);
 			EventSystem.Instance.Emit(EEventName.OnTimeStopRequest, p1: true, duration);
 			EventSystem.Instance.EmitWithTarget(entity, EEventName.OnTimeStopRequest, p1: true, duration);
 		}
@@ -345,7 +345,7 @@ public class SkillUtils : IStaticVariableResetter
 				RTimeStopPush val = new RTimeStopPush();
 				val.Dilation = 100;
 				val.Duration = 0;
-				CombatNet.Instance.Send((EPushMessageId)21080, (Entity)(object)entity, (IMessage)(object)val);
+				CombatNet.Instance.Send((EPushMessageId)26866, (Entity)(object)entity, (IMessage)(object)val);
 				EventSystem.Instance.Emit(EEventName.OnTimeStopRequest, p1: false, 0f);
 				EventSystem.Instance.EmitWithTarget(entity, EEventName.OnTimeStopRequest, p1: false, 0f);
 			}

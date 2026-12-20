@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.AnimSingleNodeInstance")]
-[UnrealStructLayout(2224, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2224)]
+[UnrealStructLayout(2288, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2288)]
 public class UAnimSingleNodeInstance : UAnimInstance, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.AnimSingleNodeInstance";

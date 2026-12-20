@@ -31,14 +31,19 @@ public abstract class RoleDataBase
 
 	private bool BackgroundMusicEnable = true;
 
+	private readonly int QualityId;
+
+	private readonly int Priority;
+
 	public RoleDataBase(int id)
 	{
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
 		Id = id;
-		RoleConfig instance = RoleConfig.Instance;
 		RoleInfo roleConfig = GetRoleConfig();
-		Name = instance.GetRoleName(roleConfig.Name);
+		Name = RoleConfig.Instance.GetRoleName(roleConfig.Name);
+		QualityId = roleConfig.QualityId;
+		Priority = roleConfig.Priority;
 		InitModelData();
 	}
 
@@ -135,6 +140,16 @@ public abstract class RoleDataBase
 	{
 		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
 		return RoleConfig.Instance.GetRoleConfig(GetRoleId()).Value;
+	}
+
+	public int GetQualityId()
+	{
+		return QualityId;
+	}
+
+	public int GetPriority()
+	{
+		return Priority;
 	}
 
 	public IReadOnlyList<SkillTree>? GetRoleSkillTreeConfig()

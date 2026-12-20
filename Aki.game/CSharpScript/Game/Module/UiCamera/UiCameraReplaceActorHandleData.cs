@@ -129,7 +129,7 @@ public class UiCameraReplaceActorHandleData : UiCameraConfigHandleData
 						buffer[10] = ("UiViewportSize", viewportSize);
 						buffer[11] = ("GameViewportSize", $"{value}x{value2}");
 						buffer[12] = ("TargetFieldOfView", FieldOfView);
-						instance.Info((ELogModule)67, (ELogAuthor)59, "刷新替换相机动态FOV", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)69, (ELogAuthor)59, "刷新替换相机动态FOV", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					FocalDistance = ReplaceCameraComponent.FocusSettings.ManualFocusDistance;
 					Aperture = ReplaceCameraComponent.CurrentAperture;

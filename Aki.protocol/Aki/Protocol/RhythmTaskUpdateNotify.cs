@@ -13,9 +13,9 @@ public sealed class RhythmTaskUpdateNotify : IMessage<RhythmTaskUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RhythmTaskFieldNumber = 6;
+	public const int RhythmTaskFieldNumber = 8;
 
-	private static readonly FieldCodec<RhythmTaskPb> _repeated_rhythmTask_codec = FieldCodec.ForMessage<RhythmTaskPb>(50u, RhythmTaskPb.Parser);
+	private static readonly FieldCodec<RhythmTaskPb> _repeated_rhythmTask_codec = FieldCodec.ForMessage<RhythmTaskPb>(66u, RhythmTaskPb.Parser);
 
 	private readonly RepeatedField<RhythmTaskPb> rhythmTask_ = new RepeatedField<RhythmTaskPb>();
 
@@ -160,7 +160,7 @@ public sealed class RhythmTaskUpdateNotify : IMessage<RhythmTaskUpdateNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

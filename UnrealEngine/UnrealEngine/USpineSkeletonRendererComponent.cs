@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/SpinePlugin.SpineSkeletonRendererComponent")]
-[UnrealStructLayout(2496, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2496)]
+[UnrealStructLayout(2576, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2576)]
 public class USpineSkeletonRendererComponent : UProceduralMeshComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/SpinePlugin.SpineSkeletonRendererComponent";

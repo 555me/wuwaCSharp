@@ -51,7 +51,7 @@ public class ActivityPhantomCollectController : ActivityControllerBase
 					PhantomCollectReceiveRequest val = PhantomCollectReceiveRequest.Create();
 					val.Type = (PhantomCollectRewardType)taskType;
 					val.ActivityId = activityPhantomCollectController.ActivityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24841, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17024, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -73,7 +73,7 @@ public class ActivityPhantomCollectController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24841);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17024);
 					result = null;
 				}
 				else
@@ -136,12 +136,12 @@ public class ActivityPhantomCollectController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23250, (Action<IMessage, CallbackStatus>)OnPhantomCollectUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)26662, (Action<IMessage, CallbackStatus>)OnPhantomCollectUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23250);
+		Net.Instance.UnRegister((ENotifyMessageId)26662);
 	}
 
 	protected void OnPhantomCollectUpdateNotify(IMessage? msg, CallbackStatus? _)
@@ -154,12 +154,12 @@ public class ActivityPhantomCollectController : ActivityControllerBase
 		ActivityPhantomCollectData currentActivityDataById = GetCurrentActivityDataById();
 		if (currentActivityDataById == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)35, "声骇收集活动数据更新错误，没有活动数据:", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)val.ActivityId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)35, "声骇收集活动数据更新错误，没有活动数据:", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)val.ActivityId)));
 			return;
 		}
 		if (val.PhantomCollectReward == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)35, "声骇收集活动数据更新错误:", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)val.ActivityId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)35, "声骇收集活动数据更新错误:", new ReadOnlySpan<(string, object)>(("ActivityId:", (object)val.ActivityId)));
 			return;
 		}
 		currentActivityDataById.UpadatePhantomCollectReward(val.PhantomCollectReward);

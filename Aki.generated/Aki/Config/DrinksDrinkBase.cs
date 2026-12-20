@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct DrinksDrinkBase : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? FlavorCache;
+	private Dictionary<int, int>? FlavorCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -195,13 +194,7 @@ public struct DrinksDrinkBase : IFlatbufferObject
 	{
 		if (FlavorCache == null)
 		{
-			FlavorCache = FlavorIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FlavorCache = FlavorIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetFlavorFrozenDict()
-	{
-		EnsureFlavorCacheIfNeeded();
-		return FlavorCache;
 	}
 }

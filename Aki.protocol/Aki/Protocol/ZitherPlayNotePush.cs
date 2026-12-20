@@ -11,7 +11,7 @@ public sealed class ZitherPlayNotePush : IMessage<ZitherPlayNotePush>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NoteFieldNumber = 3;
+	public const int NoteFieldNumber = 10;
 
 	private string note_ = "";
 
@@ -126,7 +126,7 @@ public sealed class ZitherPlayNotePush : IMessage<ZitherPlayNotePush>, IMessage,
 	{
 		if (Note.Length != 0)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)82);
 			output.WriteString(Note);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ZitherPlayNotePush : IMessage<ZitherPlayNotePush>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

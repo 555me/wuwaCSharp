@@ -39,7 +39,7 @@ public class RoleTagDetailItem : GridProxyAbstract<int>
 		Nullable roleTagConfig = RoleConfig.Instance.GetRoleTagConfig(tagId);
 		if (!roleTagConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleTagSmallIconItem无效tagId", new ReadOnlySpan<(string, object)>(("TagId", (object)tagId)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleTagSmallIconItem无效tagId", new ReadOnlySpan<(string, object)>(("TagId", (object)tagId)));
 			return;
 		}
 		GetItem(0).SetUIActive(gridIndex % 2 == 0);

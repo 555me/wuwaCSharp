@@ -11,15 +11,15 @@ public sealed class StopHoldHandNotify : IMessage<StopHoldHandNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int TargetEntityIdFieldNumber = 14;
+	public const int TargetEntityIdFieldNumber = 8;
 
 	private long targetEntityId_;
 
-	public const int ActionTypeFieldNumber = 3;
+	public const int ActionTypeFieldNumber = 11;
 
 	private int actionType_;
 
@@ -180,18 +180,18 @@ public sealed class StopHoldHandNotify : IMessage<StopHoldHandNotify>, IMessage,
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(EntityId);
-		}
-		if (ActionType != 0)
-		{
 			output.WriteRawTag((byte)24);
-			output.WriteInt32(ActionType);
+			output.WriteInt64(EntityId);
 		}
 		if (TargetEntityId != 0L)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(TargetEntityId);
+		}
+		if (ActionType != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(ActionType);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class StopHoldHandNotify : IMessage<StopHoldHandNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				EntityId = input.ReadInt64();
 				break;
-			case 24u:
-				ActionType = input.ReadInt32();
-				break;
-			case 112u:
+			case 64u:
 				TargetEntityId = input.ReadInt64();
+				break;
+			case 88u:
+				ActionType = input.ReadInt32();
 				break;
 			}
 		}

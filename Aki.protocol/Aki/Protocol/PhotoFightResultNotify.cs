@@ -13,29 +13,29 @@ public sealed class PhotoFightResultNotify : IMessage<PhotoFightResultNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityIdFieldNumber = 13;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
-	public const int GroupIdFieldNumber = 2;
+	public const int GroupIdFieldNumber = 11;
 
 	private int groupId_;
 
-	public const int LevelIdFieldNumber = 1;
+	public const int LevelIdFieldNumber = 6;
 
 	private int levelId_;
 
-	public const int SuccFieldNumber = 5;
+	public const int SuccFieldNumber = 15;
 
 	private bool succ_;
 
-	public const int TargetsFieldNumber = 9;
+	public const int TargetsFieldNumber = 3;
 
-	private static readonly FieldCodec<PhotoFightTargetPb> _repeated_targets_codec = FieldCodec.ForMessage<PhotoFightTargetPb>(74u, PhotoFightTargetPb.Parser);
+	private static readonly FieldCodec<PhotoFightTargetPb> _repeated_targets_codec = FieldCodec.ForMessage<PhotoFightTargetPb>(26u, PhotoFightTargetPb.Parser);
 
 	private readonly RepeatedField<PhotoFightTargetPb> targets_ = new RepeatedField<PhotoFightTargetPb>();
 
@@ -250,31 +250,31 @@ public sealed class PhotoFightResultNotify : IMessage<PhotoFightResultNotify>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteEnum((int)ErrorCode);
+		}
+		targets_.WriteTo(ref output, _repeated_targets_codec);
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(LevelId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(ActivityId);
 		}
 		if (GroupId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(GroupId);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (Succ)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(Succ);
-		}
-		targets_.WriteTo(ref output, _repeated_targets_codec);
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -365,23 +365,23 @@ public sealed class PhotoFightResultNotify : IMessage<PhotoFightResultNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				LevelId = input.ReadInt32();
-				break;
 			case 16u:
-				GroupId = input.ReadInt32();
-				break;
-			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 40u:
-				Succ = input.ReadBool();
-				break;
-			case 74u:
+			case 26u:
 				targets_.AddEntriesFrom(ref input, _repeated_targets_codec);
 				break;
-			case 104u:
+			case 48u:
+				LevelId = input.ReadInt32();
+				break;
+			case 72u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 88u:
+				GroupId = input.ReadInt32();
+				break;
+			case 120u:
+				Succ = input.ReadBool();
 				break;
 			}
 		}

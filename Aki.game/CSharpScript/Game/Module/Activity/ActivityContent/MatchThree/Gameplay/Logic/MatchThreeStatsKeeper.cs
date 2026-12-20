@@ -102,7 +102,7 @@ public class MatchThreeStatsKeeper : ISolvedSequencesConsumer
 				buffer[0] = ("GradeLevel", gradeLevel);
 				buffer[1] = ("TurnScore", TurnScore);
 				buffer[2] = ("档数", array.Length);
-				instance.Error((ELogModule)346, (ELogAuthor)88, "[CountTurnGrade] 档位越界，本回合不计入", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)88, "[CountTurnGrade] 档位越界，本回合不计入", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

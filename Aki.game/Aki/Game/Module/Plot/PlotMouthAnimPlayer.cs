@@ -27,7 +27,7 @@ public class PlotMouthAnimPlayer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("TidTalk", tidTalk);
 			buffer[1] = ("EntityId", ((ObjectBase)entity).Id);
-			instance.Warn((ELogModule)112, (ELogAuthor)27, "播放口型时无法获取有效AnimInstance", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)115, (ELogAuthor)27, "播放口型时无法获取有效AnimInstance", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		NpcFacialExpressionController faceChangeManager = entity.GetComponent<CommonNpcPerformComponent>()?.ExpressionController;

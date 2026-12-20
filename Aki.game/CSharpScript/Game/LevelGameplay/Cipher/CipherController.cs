@@ -26,7 +26,7 @@ public class CipherController : UiControllerBase
 		UiGamePlayRequest val = UiGamePlayRequest.Create();
 		val.GamePlayKey = CipherModel.Instance.GetCipherConfigId();
 		val.Type = (UiGamePlayType)0;
-		Net.Instance.Call((ERequestMessageId)24744, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)15059, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 
 	public static CipherController GetOrCreateInstance()

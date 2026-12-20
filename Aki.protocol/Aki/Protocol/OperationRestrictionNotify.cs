@@ -11,11 +11,11 @@ public sealed class OperationRestrictionNotify : IMessage<OperationRestrictionNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ParamsFieldNumber = 9;
+	public const int ParamsFieldNumber = 10;
 
 	private string params_ = "";
 
-	public const int IsNullFieldNumber = 6;
+	public const int IsNullFieldNumber = 3;
 
 	private bool isNull_;
 
@@ -153,12 +153,12 @@ public sealed class OperationRestrictionNotify : IMessage<OperationRestrictionNo
 	{
 		if (IsNull)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)24);
 			output.WriteBool(IsNull);
 		}
 		if (Params.Length != 0)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)82);
 			output.WriteString(Params);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class OperationRestrictionNotify : IMessage<OperationRestrictionNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 24u:
 				IsNull = input.ReadBool();
 				break;
-			case 74u:
+			case 82u:
 				Params = input.ReadString();
 				break;
 			}

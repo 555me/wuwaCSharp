@@ -13,21 +13,21 @@ public sealed class RogueResGainDataUpdateNotify : IMessage<RogueResGainDataUpda
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddsFieldNumber = 2;
+	public const int AddsFieldNumber = 6;
 
-	private static readonly FieldCodec<RogueResGainData> _repeated_adds_codec = FieldCodec.ForMessage<RogueResGainData>(18u, RogueResGainData.Parser);
+	private static readonly FieldCodec<RogueResGainData> _repeated_adds_codec = FieldCodec.ForMessage<RogueResGainData>(50u, RogueResGainData.Parser);
 
 	private readonly RepeatedField<RogueResGainData> adds_ = new RepeatedField<RogueResGainData>();
 
-	public const int UpdatesFieldNumber = 13;
+	public const int UpdatesFieldNumber = 10;
 
-	private static readonly FieldCodec<RogueResGainData> _repeated_updates_codec = FieldCodec.ForMessage<RogueResGainData>(106u, RogueResGainData.Parser);
+	private static readonly FieldCodec<RogueResGainData> _repeated_updates_codec = FieldCodec.ForMessage<RogueResGainData>(82u, RogueResGainData.Parser);
 
 	private readonly RepeatedField<RogueResGainData> updates_ = new RepeatedField<RogueResGainData>();
 
-	public const int RemovesFieldNumber = 10;
+	public const int RemovesFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> removes_ = new RepeatedField<int>();
 
@@ -148,8 +148,8 @@ public sealed class RogueResGainDataUpdateNotify : IMessage<RogueResGainDataUpda
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		adds_.WriteTo(ref output, _repeated_adds_codec);
-		removes_.WriteTo(ref output, _repeated_removes_codec);
 		updates_.WriteTo(ref output, _repeated_updates_codec);
+		removes_.WriteTo(ref output, _repeated_removes_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -203,15 +203,15 @@ public sealed class RogueResGainDataUpdateNotify : IMessage<RogueResGainDataUpda
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 50u:
 				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
 				break;
-			case 80u:
 			case 82u:
-				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
-				break;
-			case 106u:
 				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
+				break;
+			case 104u:
+			case 106u:
+				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
 				break;
 			}
 		}

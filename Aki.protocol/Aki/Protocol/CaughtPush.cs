@@ -11,7 +11,7 @@ public sealed class CaughtPush : IMessage<CaughtPush>, IMessage, IEquatable<Caug
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 15;
+	public const int InfoFieldNumber = 2;
 
 	private CaughtInfo info_;
 
@@ -126,7 +126,7 @@ public sealed class CaughtPush : IMessage<CaughtPush>, IMessage, IEquatable<Caug
 	{
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class CaughtPush : IMessage<CaughtPush>, IMessage, IEquatable<Caug
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

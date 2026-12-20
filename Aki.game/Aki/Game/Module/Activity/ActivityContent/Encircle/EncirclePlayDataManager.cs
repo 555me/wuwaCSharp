@@ -249,7 +249,7 @@ public class EncirclePlayDataManager
 			{
 				list.Add(EncircleUtils.Instance.HexPosToPlanePos(hexPos));
 			}
-			Log.Instance.Info((ELogModule)101, (ELogAuthor)100, "RoutePath", new ReadOnlySpan<(string, object)>(("RoutePath", (object)list)));
+			Log.Instance.Info((ELogModule)103, (ELogAuthor)100, "RoutePath", new ReadOnlySpan<(string, object)>(("RoutePath", (object)list)));
 		}
 		MoveMonster(monster, optimalEscapeRoutes);
 		return true;

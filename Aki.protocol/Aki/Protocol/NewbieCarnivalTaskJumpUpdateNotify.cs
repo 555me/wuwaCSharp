@@ -13,15 +13,15 @@ public sealed class NewbieCarnivalTaskJumpUpdateNotify : IMessage<NewbieCarnival
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int JumpTaskIdsFieldNumber = 3;
+	public const int JumpTaskIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_jumpTaskIds_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_jumpTaskIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> jumpTaskIds_ = new RepeatedField<int>();
 
-	public const int JumpTaskCondInfosFieldNumber = 10;
+	public const int JumpTaskCondInfosFieldNumber = 7;
 
-	private static readonly FieldCodec<JumpTaskCondInfo> _repeated_jumpTaskCondInfos_codec = FieldCodec.ForMessage<JumpTaskCondInfo>(82u, JumpTaskCondInfo.Parser);
+	private static readonly FieldCodec<JumpTaskCondInfo> _repeated_jumpTaskCondInfos_codec = FieldCodec.ForMessage<JumpTaskCondInfo>(58u, JumpTaskCondInfo.Parser);
 
 	private readonly RepeatedField<JumpTaskCondInfo> jumpTaskCondInfos_ = new RepeatedField<JumpTaskCondInfo>();
 
@@ -131,8 +131,8 @@ public sealed class NewbieCarnivalTaskJumpUpdateNotify : IMessage<NewbieCarnival
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		jumpTaskIds_.WriteTo(ref output, _repeated_jumpTaskIds_codec);
 		jumpTaskCondInfos_.WriteTo(ref output, _repeated_jumpTaskCondInfos_codec);
+		jumpTaskIds_.WriteTo(ref output, _repeated_jumpTaskIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,12 +184,12 @@ public sealed class NewbieCarnivalTaskJumpUpdateNotify : IMessage<NewbieCarnival
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
-				jumpTaskIds_.AddEntriesFrom(ref input, _repeated_jumpTaskIds_codec);
-				break;
-			case 82u:
+			case 58u:
 				jumpTaskCondInfos_.AddEntriesFrom(ref input, _repeated_jumpTaskCondInfos_codec);
+				break;
+			case 104u:
+			case 106u:
+				jumpTaskIds_.AddEntriesFrom(ref input, _repeated_jumpTaskIds_codec);
 				break;
 			}
 		}

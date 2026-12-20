@@ -8,6 +8,18 @@ public class IFishState
 
 	public virtual EFishState Type => (EFishState)Instance.Type;
 
+	public virtual int? FishCount
+	{
+		get
+		{
+			if ((Instance.NullMask & 1) == 0)
+			{
+				return null;
+			}
+			return Instance.FishCount;
+		}
+	}
+
 	public static IFishState Create(Aki.UniverseEditor.Interface.Fbs.Var.IFishState? instance)
 	{
 		if (!instance.HasValue)

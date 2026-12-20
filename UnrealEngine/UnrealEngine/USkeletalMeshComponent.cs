@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Engine.SkeletalMeshComponent")]
-[UnrealStructLayout(6016, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 6016)]
+[UnrealStructLayout(6176, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 6176)]
 public class USkeletalMeshComponent : USkinnedMeshComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Engine.SkeletalMeshComponent";
@@ -2227,6 +2227,11 @@ public class USkeletalMeshComponent : USkinnedMeshComponent, IUnrealUObject, IUn
 		__OverrideAnimationData_Internal(NativePtr, InAnimToPlay?.NativePtr ?? IntPtr.Zero, bIsLooping, bIsPlaying, Position, PlayRate);
 	}
 
+	public bool NeedsKuroBoneVisibilityUpdate(FName BoneName, bool bHidden)
+	{
+		return __NeedsKuroBoneVisibilityUpdate_Internal(NativePtr, BoneName, bHidden);
+	}
+
 	public void LinkAnimGraphByTag(FName InTag, TSubclassOf<UAnimInstance> InClass)
 	{
 		__LinkAnimGraphByTag_Internal(NativePtr, InTag, InClass._NativePtr);
@@ -2762,6 +2767,9 @@ public class USkeletalMeshComponent : USkinnedMeshComponent, IUnrealUObject, IUn
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __OverrideAnimationData_Internal(nint @this, nint InAnimToPlay, bool bIsLooping, bool bIsPlaying, float Position, float PlayRate);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __NeedsKuroBoneVisibilityUpdate_Internal(nint @this, FName BoneName, bool bHidden);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __LinkAnimGraphByTag_Internal(nint @this, FName InTag, nint InClass);

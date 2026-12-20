@@ -246,7 +246,7 @@ public class SolarSchoolShopView(UiViewInfo info) : UiViewBase(info)
 				List<SolarSchoolShopGoodsData> currentShopGoods = _003Cmodel_003E5__3.GetCurrentShopGoods();
 				if (currentShopGoods.Count > 8)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 商店商品数量超过正式资源上限，仅展示前八个", new ReadOnlySpan<(string, object)>(("goodsCount", (object)currentShopGoods.Count)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 商店商品数量超过正式资源上限，仅展示前八个", new ReadOnlySpan<(string, object)>(("goodsCount", (object)currentShopGoods.Count)));
 				}
 				solarSchoolShopView.AddGoodsBySoldOut(currentShopGoods, isSoldOut: false);
 				solarSchoolShopView.AddGoodsBySoldOut(currentShopGoods, isSoldOut: true);

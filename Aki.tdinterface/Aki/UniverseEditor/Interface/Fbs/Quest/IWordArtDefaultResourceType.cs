@@ -47,11 +47,6 @@ public struct IWordArtDefaultResourceType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IWordArtDefaultResourceType GetRootAsIWordArtDefaultResourceType(ByteBuffer _bb)
 	{
 		return GetRootAsIWordArtDefaultResourceType(_bb, default);
@@ -73,67 +68,5 @@ public struct IWordArtDefaultResourceType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IWordArtDefaultResourceType> CreateIWordArtDefaultResourceType(FlatBufferBuilder builder, EWordArtResourceType Type = EWordArtResourceType.Default, float Scale = 0f, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddScale(builder, Scale);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIWordArtDefaultResourceType(builder);
-	}
-
-	public static void StartIWordArtDefaultResourceType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EWordArtResourceType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddScale(FlatBufferBuilder builder, float scale)
-	{
-		builder.AddFloat(1, scale, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IWordArtDefaultResourceType> EndIWordArtDefaultResourceType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IWordArtDefaultResourceType>(builder.EndTable());
-	}
-
-	public IWordArtDefaultResourceTypeT UnPack()
-	{
-		IWordArtDefaultResourceTypeT wordArtDefaultResourceTypeT = new IWordArtDefaultResourceTypeT();
-		UnPackTo(wordArtDefaultResourceTypeT);
-		return wordArtDefaultResourceTypeT;
-	}
-
-	public void UnPackTo(IWordArtDefaultResourceTypeT _o)
-	{
-		_o.Type = Type;
-		_o.Scale = Scale;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IWordArtDefaultResourceType> Pack(FlatBufferBuilder builder, IWordArtDefaultResourceTypeT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIWordArtDefaultResourceType(builder, _o.Type, _o.Scale, _o.NullMask);
 	}
 }

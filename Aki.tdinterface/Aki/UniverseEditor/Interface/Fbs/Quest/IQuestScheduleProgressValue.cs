@@ -34,11 +34,6 @@ public struct IQuestScheduleProgressValue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestScheduleProgressValue GetRootAsIQuestScheduleProgressValue(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestScheduleProgressValue(_bb, default);
@@ -60,60 +55,5 @@ public struct IQuestScheduleProgressValue : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestScheduleProgressValue> CreateIQuestScheduleProgressValue(FlatBufferBuilder builder, EQuestScheduleType Type = EQuestScheduleType.None, int TargetProgressEntity = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTargetProgressEntity(builder, TargetProgressEntity);
-		AddType(builder, Type);
-		return EndIQuestScheduleProgressValue(builder);
-	}
-
-	public static void StartIQuestScheduleProgressValue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EQuestScheduleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetProgressEntity(FlatBufferBuilder builder, int targetProgressEntity)
-	{
-		builder.AddInt(1, targetProgressEntity, 0);
-	}
-
-	public static Offset<IQuestScheduleProgressValue> EndIQuestScheduleProgressValue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestScheduleProgressValue>(builder.EndTable());
-	}
-
-	public IQuestScheduleProgressValueT UnPack()
-	{
-		IQuestScheduleProgressValueT questScheduleProgressValueT = new IQuestScheduleProgressValueT();
-		UnPackTo(questScheduleProgressValueT);
-		return questScheduleProgressValueT;
-	}
-
-	public void UnPackTo(IQuestScheduleProgressValueT _o)
-	{
-		_o.Type = Type;
-		_o.TargetProgressEntity = TargetProgressEntity;
-	}
-
-	public static Offset<IQuestScheduleProgressValue> Pack(FlatBufferBuilder builder, IQuestScheduleProgressValueT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestScheduleProgressValue(builder, _o.Type, _o.TargetProgressEntity);
 	}
 }

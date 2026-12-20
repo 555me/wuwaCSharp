@@ -505,7 +505,7 @@ public class MoveMonsterController(WuWaGoMoveMonster role, WuWaGoGameData gameDa
 					}
 					goto IL_00b8;
 				}
-				Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "MoveMonster：警戒动画未找到", new ReadOnlySpan<(string, object)>(("monsterId", (object)moveMonsterController.Role.Id)));
+				Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "MoveMonster：警戒动画未找到", new ReadOnlySpan<(string, object)>(("monsterId", (object)moveMonsterController.Role.Id)));
 				goto end_IL_000e;
 				IL_00b8:
 				val.GetResult();
@@ -785,7 +785,7 @@ public class MoveMonsterController(WuWaGoMoveMonster role, WuWaGoGameData gameDa
 		UAnimMontage idleMontage = WuWaGoGlobal.GetIdleMontage();
 		if (idleMontage == null)
 		{
-			Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "MoveMonster：待机动画未找到", new ReadOnlySpan<(string, object)>(("monsterId", (object)Role.Id)));
+			Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "MoveMonster：待机动画未找到", new ReadOnlySpan<(string, object)>(("monsterId", (object)Role.Id)));
 			return;
 		}
 		UAnimInstance actorAnimInstance = WuWaGoUtil.GetActorAnimInstance(Role, "StartIdleMontage");
@@ -798,7 +798,7 @@ public class MoveMonsterController(WuWaGoMoveMonster role, WuWaGoGameData gameDa
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("monsterId", Role.Id);
 				buffer[1] = ("montage", idleMontage);
-				instance.Warn((ELogModule)348, (ELogAuthor)19, "MoveMonster：待机动画播放失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)351, (ELogAuthor)19, "MoveMonster：待机动画播放失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

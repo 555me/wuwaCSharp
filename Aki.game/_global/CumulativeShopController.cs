@@ -41,14 +41,14 @@ public class CumulativeShopController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22181, (Action<IMessage, CallbackStatus>)ConsumptiveTaskInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)22825, (Action<IMessage, CallbackStatus>)ConsumptiveTotalScoreNotify);
+		Net.Instance.Register((ENotifyMessageId)15516, (Action<IMessage, CallbackStatus>)ConsumptiveTaskInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)19045, (Action<IMessage, CallbackStatus>)ConsumptiveTotalScoreNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22181);
-		Net.Instance.UnRegister((ENotifyMessageId)22825);
+		Net.Instance.UnRegister((ENotifyMessageId)15516);
+		Net.Instance.UnRegister((ENotifyMessageId)19045);
 	}
 
 	public void ConsumptiveRewardRequest(int taskTab)
@@ -72,7 +72,7 @@ public class CumulativeShopController : ActivityControllerBase
 		{
 			val.TaskIds.Add(item2);
 		}
-		Net.Instance.Call((ERequestMessageId)26335, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)17609, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -85,7 +85,7 @@ public class CumulativeShopController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25276);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27189);
 				}
 				else
 				{
@@ -158,7 +158,7 @@ public class CumulativeShopController : ActivityControllerBase
 	public void ConsumptiveActivityInfoRequest()
 	{
 		ConsumptiveActivityInfoRequest val = ConsumptiveActivityInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)24785, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)16988, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -197,7 +197,7 @@ public class CumulativeShopController : ActivityControllerBase
 		data.ScoreRequesting = true;
 		ConsumptiveActivityScoreRequest val = ConsumptiveActivityScoreRequest.Create();
 		val.ActivityId = ActivityId;
-		Net.Instance.Call((ERequestMessageId)21065, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)29420, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -209,7 +209,7 @@ public class CumulativeShopController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15654);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18922);
 				}
 				else
 				{

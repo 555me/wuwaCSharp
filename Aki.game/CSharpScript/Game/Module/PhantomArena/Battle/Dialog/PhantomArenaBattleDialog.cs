@@ -120,7 +120,7 @@ public class PhantomArenaBattleDialog : IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ChallengeId", challengeId);
 			buffer[1] = ("DialogType", dialogType);
-			instance.Info((ELogModule)269, (ELogAuthor)10, "找不到对应的对话配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)272, (ELogAuthor)10, "找不到对应的对话配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		PhantomBattleDialog phantomBattleDialog = PhantomArenaConfig.Instance.GetPhantomBattleDialog(value);
@@ -132,12 +132,12 @@ public class PhantomArenaBattleDialog : IStaticVariableResetter
 			buffer2[0] = ("PlotName", phantomBattleDialog.PlotName);
 			buffer2[1] = ("FlowId", phantomBattleDialog.FlowId);
 			buffer2[2] = ("StateId", phantomBattleDialog.StateId);
-			instance2.Error((ELogModule)269, (ELogAuthor)10, "找不到对应的剧本配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)272, (ELogAuthor)10, "找不到对应的剧本配置", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		foreach (ActionInfo item in flowStateActions)
 		{
-			if ((int)item.Name != 85)
+			if ((int)item.Name != 87)
 			{
 				continue;
 			}
@@ -175,7 +175,7 @@ public class PhantomArenaBattleDialog : IStaticVariableResetter
 		buffer[0] = ("编辑器配置ID", talkData.WhoId);
 		buffer[1] = ("己方说话人ID", OwnSpeakId);
 		buffer[2] = ("对方说话人ID", OpponentSpeakId);
-		instance.Error((ELogModule)269, (ELogAuthor)10, "说话人配置错误", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)272, (ELogAuthor)10, "说话人配置错误", (ReadOnlySpan<(string, object)>)buffer);
 		return null;
 	}
 

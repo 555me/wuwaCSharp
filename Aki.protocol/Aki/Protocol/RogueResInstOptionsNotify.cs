@@ -13,9 +13,9 @@ public sealed class RogueResInstOptionsNotify : IMessage<RogueResInstOptionsNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RogueResOptionDictFieldNumber = 10;
+	public const int RogueResOptionDictFieldNumber = 6;
 
-	private static readonly Codec<int, RogueResOption> _map_rogueResOptionDict_codec = new Codec<int, RogueResOption>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueResOption>(18u, RogueResOption.Parser), 82u);
+	private static readonly Codec<int, RogueResOption> _map_rogueResOptionDict_codec = new Codec<int, RogueResOption>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForMessage<RogueResOption>(18u, RogueResOption.Parser), 50u);
 
 	private readonly MapField<int, RogueResOption> rogueResOptionDict_ = new MapField<int, RogueResOption>();
 
@@ -160,7 +160,7 @@ public sealed class RogueResInstOptionsNotify : IMessage<RogueResInstOptionsNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

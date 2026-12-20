@@ -13,17 +13,17 @@ public sealed class RoleFavorExpTipsNotify : IMessage<RoleFavorExpTipsNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ExpTipsFieldNumber = 9;
+	public const int ExpTipsFieldNumber = 6;
 
-	private static readonly FieldCodec<ExpTips> _repeated_expTips_codec = FieldCodec.ForMessage<ExpTips>(74u, Aki.Protocol.ExpTips.Parser);
+	private static readonly FieldCodec<ExpTips> _repeated_expTips_codec = FieldCodec.ForMessage<ExpTips>(50u, Aki.Protocol.ExpTips.Parser);
 
 	private readonly RepeatedField<ExpTips> expTips_ = new RepeatedField<ExpTips>();
 
-	public const int ItemIdFieldNumber = 12;
+	public const int ItemIdFieldNumber = 3;
 
 	private int itemId_;
 
-	public const int CountFieldNumber = 8;
+	public const int CountFieldNumber = 2;
 
 	private int count_;
 
@@ -171,15 +171,15 @@ public sealed class RoleFavorExpTipsNotify : IMessage<RoleFavorExpTipsNotify>, I
 	{
 		if (Count != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Count);
 		}
-		expTips_.WriteTo(ref output, _repeated_expTips_codec);
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(ItemId);
 		}
+		expTips_.WriteTo(ref output, _repeated_expTips_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class RoleFavorExpTipsNotify : IMessage<RoleFavorExpTipsNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 16u:
 				Count = input.ReadInt32();
 				break;
-			case 74u:
-				expTips_.AddEntriesFrom(ref input, _repeated_expTips_codec);
-				break;
-			case 96u:
+			case 24u:
 				ItemId = input.ReadInt32();
+				break;
+			case 50u:
+				expTips_.AddEntriesFrom(ref input, _repeated_expTips_codec);
 				break;
 			}
 		}

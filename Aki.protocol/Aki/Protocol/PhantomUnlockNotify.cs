@@ -13,15 +13,15 @@ public sealed class PhantomUnlockNotify : IMessage<PhantomUnlockNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockQualityItemListFieldNumber = 3;
+	public const int UnlockQualityItemListFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_unlockQualityItemList_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_unlockQualityItemList_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> unlockQualityItemList_ = new RepeatedField<int>();
 
-	public const int UnlockMonsterItemListFieldNumber = 1;
+	public const int UnlockMonsterItemListFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_unlockMonsterItemList_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_unlockMonsterItemList_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> unlockMonsterItemList_ = new RepeatedField<int>();
 
@@ -131,8 +131,8 @@ public sealed class PhantomUnlockNotify : IMessage<PhantomUnlockNotify>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		unlockMonsterItemList_.WriteTo(ref output, _repeated_unlockMonsterItemList_codec);
 		unlockQualityItemList_.WriteTo(ref output, _repeated_unlockQualityItemList_codec);
+		unlockMonsterItemList_.WriteTo(ref output, _repeated_unlockMonsterItemList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,13 +184,13 @@ public sealed class PhantomUnlockNotify : IMessage<PhantomUnlockNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
-				unlockMonsterItemList_.AddEntriesFrom(ref input, _repeated_unlockMonsterItemList_codec);
-				break;
-			case 24u:
-			case 26u:
+			case 48u:
+			case 50u:
 				unlockQualityItemList_.AddEntriesFrom(ref input, _repeated_unlockQualityItemList_codec);
+				break;
+			case 88u:
+			case 90u:
+				unlockMonsterItemList_.AddEntriesFrom(ref input, _repeated_unlockMonsterItemList_codec);
 				break;
 			}
 		}

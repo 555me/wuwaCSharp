@@ -15,11 +15,11 @@ public sealed class JoinSceneNotify : IMessage<JoinSceneNotify>, IMessage, IEqua
 
 	private SceneInformation sceneInfo_;
 
-	public const int MaxEntityIdFieldNumber = 6;
+	public const int MaxEntityIdFieldNumber = 8;
 
 	private long maxEntityId_;
 
-	public const int TransitionOptionFieldNumber = 3;
+	public const int TransitionOptionFieldNumber = 5;
 
 	private TransitionOptionPb transitionOption_;
 
@@ -180,12 +180,12 @@ public sealed class JoinSceneNotify : IMessage<JoinSceneNotify>, IMessage, IEqua
 	{
 		if (transitionOption_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)TransitionOption);
 		}
 		if (MaxEntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(MaxEntityId);
 		}
 		if (sceneInfo_ != null)
@@ -273,14 +273,14 @@ public sealed class JoinSceneNotify : IMessage<JoinSceneNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 42u:
 				if (transitionOption_ == null)
 				{
 					TransitionOption = new TransitionOptionPb();
 				}
 				input.ReadMessage((IMessage)(object)TransitionOption);
 				break;
-			case 48u:
+			case 64u:
 				MaxEntityId = input.ReadInt64();
 				break;
 			case 90u:

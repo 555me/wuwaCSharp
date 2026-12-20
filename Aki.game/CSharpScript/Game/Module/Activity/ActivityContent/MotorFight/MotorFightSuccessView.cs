@@ -114,7 +114,7 @@ public class MotorFightSuccessView : UiViewBase
 					}
 					goto IL_014d;
 				}
-				Log.Instance.Error((ELogModule)319, (ELogAuthor)72, "摩托战斗结算数据异常", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)322, (ELogAuthor)72, "摩托战斗结算数据异常", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_014d:
 				val.GetResult();

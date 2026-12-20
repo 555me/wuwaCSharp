@@ -270,7 +270,7 @@ public class MenuScrollSettingSwitchItem : MenuScrollSettingBaseItem
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("functionId", Data.FunctionId);
 				buffer[1] = ("Default Value", optionsDefault);
-				instance.Error((ELogModule)126, (ELogAuthor)65, "默认值不存在于可选值列表中，请策划策划策划检查配置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)129, (ELogAuthor)65, "默认值不存在于可选值列表中，请策划策划策划检查配置", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			num2 = num3;
 		}

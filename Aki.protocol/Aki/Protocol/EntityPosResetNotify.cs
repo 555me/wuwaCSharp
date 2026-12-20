@@ -11,7 +11,7 @@ public sealed class EntityPosResetNotify : IMessage<EntityPosResetNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 1;
 
 	private int entityId_;
 
@@ -126,7 +126,7 @@ public sealed class EntityPosResetNotify : IMessage<EntityPosResetNotify>, IMess
 	{
 		if (EntityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EntityPosResetNotify : IMessage<EntityPosResetNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -21,11 +21,6 @@ public struct IPetalGrabMoveType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPetalGrabMoveType GetRootAsIPetalGrabMoveType(ByteBuffer _bb)
 	{
 		return GetRootAsIPetalGrabMoveType(_bb, default);
@@ -47,53 +42,5 @@ public struct IPetalGrabMoveType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPetalGrabMoveType> CreateIPetalGrabMoveType(FlatBufferBuilder builder, EPetalGrabMoveType Type = EPetalGrabMoveType.Linear)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPetalGrabMoveType(builder);
-	}
-
-	public static void StartIPetalGrabMoveType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPetalGrabMoveType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPetalGrabMoveType> EndIPetalGrabMoveType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPetalGrabMoveType>(builder.EndTable());
-	}
-
-	public IPetalGrabMoveTypeT UnPack()
-	{
-		IPetalGrabMoveTypeT petalGrabMoveTypeT = new IPetalGrabMoveTypeT();
-		UnPackTo(petalGrabMoveTypeT);
-		return petalGrabMoveTypeT;
-	}
-
-	public void UnPackTo(IPetalGrabMoveTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPetalGrabMoveType> Pack(FlatBufferBuilder builder, IPetalGrabMoveTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPetalGrabMoveType(builder, _o.Type);
 	}
 }

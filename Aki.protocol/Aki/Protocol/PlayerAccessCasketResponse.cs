@@ -11,11 +11,11 @@ public sealed class PlayerAccessCasketResponse : IMessage<PlayerAccessCasketResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int CasketEntityIncIdFieldNumber = 11;
+	public const int CasketEntityIncIdFieldNumber = 12;
 
 	private long casketEntityIncId_;
 
@@ -153,12 +153,12 @@ public sealed class PlayerAccessCasketResponse : IMessage<PlayerAccessCasketResp
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (CasketEntityIncId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(CasketEntityIncId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PlayerAccessCasketResponse : IMessage<PlayerAccessCasketResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 88u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 88u:
+			case 96u:
 				CasketEntityIncId = input.ReadInt64();
 				break;
 			}

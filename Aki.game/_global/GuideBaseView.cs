@@ -27,6 +27,8 @@ public abstract class GuideBaseView : UiViewBase
 
 	private bool TickConditionDirtyFlag;
 
+	private bool IsLimitDistribute;
+
 	private ConditionPassCallback? SuccessConditionCallback;
 
 	private ConditionPassCallback? FailureConditionCallback;
@@ -34,6 +36,8 @@ public abstract class GuideBaseView : UiViewBase
 	protected TimerHandle? TimeTicker;
 
 	private TInputHandle<float>? InputCallback;
+
+	public bool IsFinish => IsFinished;
 
 	public float TotalDuration
 	{
@@ -178,7 +182,7 @@ public abstract class GuideBaseView : UiViewBase
 	private void DoCloseWithMinShowDuration()
 	{
 		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Expected Obj, but got Unknown
+		//IL_003f: Expected Obj, but got Unknown
 		float remainMinShowDuration = RemainMinShowDuration;
 		if (remainMinShowDuration < 20f)
 		{
@@ -188,7 +192,7 @@ public abstract class GuideBaseView : UiViewBase
 		TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 		{
 			DoClose();
-		}), remainMinShowDuration, (Stat)null, (string)null, true, 1f);
+		}), Math.Min(remainMinShowDuration, 180000f), (Stat)null, (string)null, true, 1f);
 	}
 
 	private void DoClose()
@@ -227,7 +231,7 @@ public abstract class GuideBaseView : UiViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("this.GuideStepInfo!.Id", GuideStepInfo.Id);
 			buffer[1] = ("错误的操作映射", text);
-			instance.Error((ELogModule)50, (ELogAuthor)16, "引导步骤  填的操作映射未定义", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)52, (ELogAuthor)16, "引导步骤  填的操作映射未定义", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -283,7 +287,7 @@ public abstract class GuideBaseView : UiViewBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("this.GuideStepInfo!.Id", GuideStepInfo.Id);
 				buffer[1] = ("错误的操作映射", text);
-				instance.Error((ELogModule)50, (ELogAuthor)16, "引导步骤  填的操作映射未定义", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)52, (ELogAuthor)16, "引导步骤  填的操作映射未定义", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			CombineInputMap.Remove(inputEnums[i]);
 		}
@@ -330,9 +334,10 @@ public abstract class GuideBaseView : UiViewBase
 
 	protected override void OnAfterShow()
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		IsLimitDistribute = GuideStepInfo.SetLimitInputDistribute();
 		GuideStep config = GuideStepInfo.Config;
 		if (config.IsDangerous)
 		{
@@ -350,15 +355,20 @@ public abstract class GuideBaseView : UiViewBase
 
 	protected override void OnAfterHide()
 	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if (IsLimitDistribute)
+		{
+			InputDistributeModel.Instance.ClearLimitInputDistributeActions();
+			IsLimitDistribute = false;
+		}
 		GuideStep config = GuideStepInfo.Config;
 		if (config.TimeScale < 1f && !GameModeModel.Instance.IsMulti)
 		{
 			UiTimeDilation.Instance.ResetTimeDilationHighLevel("GuideBase");
-			InputDistributeController.Instance.RefreshInputTag();
 		}
 		UnRegisterFinishCondition();
+		InputDistributeController.Instance.RefreshInputTag();
 		OnGuideBaseViewAfterHide();
 	}
 

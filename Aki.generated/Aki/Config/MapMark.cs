@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct MapMark : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? DeliveryPropCache;
+	private Dictionary<int, int>? DeliveryPropCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -883,13 +882,7 @@ public struct MapMark : IFlatbufferObject
 	{
 		if (DeliveryPropCache == null)
 		{
-			DeliveryPropCache = DeliveryPropIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DeliveryPropCache = DeliveryPropIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetDeliveryPropFrozenDict()
-	{
-		EnsureDeliveryPropCacheIfNeeded();
-		return DeliveryPropCache;
 	}
 }

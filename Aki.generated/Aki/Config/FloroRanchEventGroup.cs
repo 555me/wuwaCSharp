@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct FloroRanchEventGroup : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ProtectCache;
+	private Dictionary<int, int>? ProtectCache;
 
-	private FrozenDictionary<int, int>? RoundCache;
+	private Dictionary<int, int>? RoundCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -262,7 +261,7 @@ public struct FloroRanchEventGroup : IFlatbufferObject
 	{
 		if (ProtectCache == null)
 		{
-			ProtectCache = ProtectIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ProtectCache = ProtectIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -270,19 +269,7 @@ public struct FloroRanchEventGroup : IFlatbufferObject
 	{
 		if (RoundCache == null)
 		{
-			RoundCache = RoundIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RoundCache = RoundIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetProtectFrozenDict()
-	{
-		EnsureProtectCacheIfNeeded();
-		return ProtectCache;
-	}
-
-	public FrozenDictionary<int, int> GetRoundFrozenDict()
-	{
-		EnsureRoundCacheIfNeeded();
-		return RoundCache;
 	}
 }

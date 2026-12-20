@@ -11,6 +11,8 @@ using CSharpScript.Game.Module.FilterSort.Sort.SortEntrance;
 using CSharpScript.Game.Module.Inventory;
 using CSharpScript.Game.Module.Roulette.View.Components;
 using CSharpScript.Game.Module.SkipInterface;
+using CSharpScript.Game.Module.UiNavigation;
+using CSharpScript.Game.Module.UiNavigation.UIComponent;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Explore;
 using CSharpScript.Game.Ui;
@@ -24,7 +26,7 @@ public class RouletteAssemblyView : UiTickViewBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__24 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -39,34 +41,34 @@ public class RouletteAssemblyView : UiTickViewBase
 			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
 			//IL_020f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0275: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0282: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0313: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0318: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0320: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0291: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0296: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_032f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0334: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0178: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0240: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0245: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+			//IL_025c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0261: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
 			//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0278: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0302: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0317: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0319: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			RouletteAssemblyView CS_0024_003C_003E8__locals44 = _003C_003E4__this;
+			RouletteAssemblyView CS_0024_003C_003E8__locals48 = _003C_003E4__this;
 			try
 			{
 				UniTask val2;
@@ -77,44 +79,44 @@ public class RouletteAssemblyView : UiTickViewBase
 				{
 				default:
 				{
-					CS_0024_003C_003E8__locals44.RouletteUiItem = CS_0024_003C_003E8__locals44.GetItem(1);
-					CS_0024_003C_003E8__locals44.ButtonSwitch = new ButtonItem(CS_0024_003C_003E8__locals44.GetItem(7));
-					CS_0024_003C_003E8__locals44.ButtonSwitch.SetFunction(CS_0024_003C_003E8__locals44.SelectedItem);
-					CS_0024_003C_003E8__locals44.ButtonSwitch.SetActive(visibility: false);
-					CS_0024_003C_003E8__locals44.ButtonPhantomEdit = new ButtonItem(CS_0024_003C_003E8__locals44.GetItem(16));
-					CS_0024_003C_003E8__locals44.ButtonPhantomEdit.SetFunction(CS_0024_003C_003E8__locals44.OnPhantomEditClicked);
-					CS_0024_003C_003E8__locals44.ButtonPhantomEdit.SetActive(visibility: false);
-					CS_0024_003C_003E8__locals44.CaptionItem = new PopupCaptionItem(CS_0024_003C_003E8__locals44.GetItem(0));
-					CS_0024_003C_003E8__locals44.CaptionItem.SetCloseCallBack(CS_0024_003C_003E8__locals44.CloseSelf);
-					CS_0024_003C_003E8__locals44.ToggleLeft = CS_0024_003C_003E8__locals44.GetExtendToggle(3);
-					CS_0024_003C_003E8__locals44.ToggleLeft.CanExecuteChange.Bind((Func<bool>)(() =>
+					CS_0024_003C_003E8__locals48.RouletteUiItem = CS_0024_003C_003E8__locals48.GetItem(1);
+					CS_0024_003C_003E8__locals48.ButtonSwitch = new ButtonItem(CS_0024_003C_003E8__locals48.GetItem(7));
+					CS_0024_003C_003E8__locals48.ButtonSwitch.SetFunction(CS_0024_003C_003E8__locals48.SelectedItem);
+					CS_0024_003C_003E8__locals48.ButtonSwitch.SetActive(visibility: false);
+					CS_0024_003C_003E8__locals48.ButtonPhantomEdit = new ButtonItem(CS_0024_003C_003E8__locals48.GetItem(16));
+					CS_0024_003C_003E8__locals48.ButtonPhantomEdit.SetFunction(CS_0024_003C_003E8__locals48.OnPhantomEditClicked);
+					CS_0024_003C_003E8__locals48.ButtonPhantomEdit.SetActive(visibility: false);
+					CS_0024_003C_003E8__locals48.CaptionItem = new PopupCaptionItem(CS_0024_003C_003E8__locals48.GetItem(0));
+					CS_0024_003C_003E8__locals48.CaptionItem.SetCloseCallBack(CS_0024_003C_003E8__locals48.CloseSelf);
+					CS_0024_003C_003E8__locals48.ToggleLeft = CS_0024_003C_003E8__locals48.GetExtendToggle(3);
+					CS_0024_003C_003E8__locals48.ToggleLeft.CanExecuteChange.Bind((Func<bool>)(() =>
 					{
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-						return CS_0024_003C_003E8__locals44.CanTabToggleChanged(CS_0024_003C_003E8__locals44.ToggleLeft.ToggleState, InventoryDefine.EItemType.Common);
+						return CS_0024_003C_003E8__locals48.CanTabToggleChanged(CS_0024_003C_003E8__locals48.ToggleLeft.ToggleState, InventoryDefine.EItemType.Common);
 					}));
-					CS_0024_003C_003E8__locals44.ToggleRight = CS_0024_003C_003E8__locals44.GetExtendToggle(4);
-					CS_0024_003C_003E8__locals44.ToggleRight.CanExecuteChange.Bind((Func<bool>)(() =>
+					CS_0024_003C_003E8__locals48.ToggleRight = CS_0024_003C_003E8__locals48.GetExtendToggle(4);
+					CS_0024_003C_003E8__locals48.ToggleRight.CanExecuteChange.Bind((Func<bool>)(() =>
 					{
 						//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-						return CS_0024_003C_003E8__locals44.CanTabToggleChanged(CS_0024_003C_003E8__locals44.ToggleRight.ToggleState, InventoryDefine.EItemType.SpecialItem);
+						return CS_0024_003C_003E8__locals48.CanTabToggleChanged(CS_0024_003C_003E8__locals48.ToggleRight.ToggleState, InventoryDefine.EItemType.SpecialItem);
 					}));
-					CS_0024_003C_003E8__locals44.GetItem(9).SetUIActive(false);
-					CS_0024_003C_003E8__locals44.SortEntrance = new SortEntrance<AssemblyGridData>(CS_0024_003C_003E8__locals44.GetItem(10), CS_0024_003C_003E8__locals44.OnItemFilterSortRefresh);
-					CS_0024_003C_003E8__locals44.SortEntrance.SetActive(visibility: false);
-					CS_0024_003C_003E8__locals44.InitScrollView();
+					CS_0024_003C_003E8__locals48.GetItem(9).SetUIActive(false);
+					CS_0024_003C_003E8__locals48.SortEntrance = new SortEntrance<AssemblyGridData>(CS_0024_003C_003E8__locals48.GetItem(10), CS_0024_003C_003E8__locals48.OnItemFilterSortRefresh);
+					CS_0024_003C_003E8__locals48.SortEntrance.SetActive(visibility: false);
+					CS_0024_003C_003E8__locals48.InitScrollView();
 					List<UniTask> list = new List<UniTask>();
-					CS_0024_003C_003E8__locals44.AssemblyTips = new RouletteAssemblyTips();
-					list.Add(CS_0024_003C_003E8__locals44.AssemblyTips.CreateByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals44.GetItem(8)).GetOwner()));
-					CS_0024_003C_003E8__locals44.TabItem = new RouletteAssemblyTabItem();
-					CS_0024_003C_003E8__locals44.TabItem.ToggleCallBack = CS_0024_003C_003E8__locals44.OnRouletteTypeSwitch;
-					list.Add(CS_0024_003C_003E8__locals44.TabItem.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals44.GetItem(15)).GetOwner()));
+					CS_0024_003C_003E8__locals48.AssemblyTips = new RouletteAssemblyTips();
+					list.Add(CS_0024_003C_003E8__locals48.AssemblyTips.CreateByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals48.GetItem(8)).GetOwner()));
+					CS_0024_003C_003E8__locals48.TabItem = new RouletteAssemblyTabItem();
+					CS_0024_003C_003E8__locals48.TabItem.ToggleCallBack = CS_0024_003C_003E8__locals48.OnRouletteTypeSwitch;
+					list.Add(CS_0024_003C_003E8__locals48.TabItem.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals48.GetItem(15)).GetOwner()));
 					val2 = UniTask.WhenAll((IEnumerable<UniTask>)list);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
 					goto IL_021e;
@@ -128,7 +130,7 @@ public class RouletteAssemblyView : UiTickViewBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0291;
+					goto IL_02ad;
 				case 2:
 					{
 						val = _003C_003Eu__1;
@@ -136,39 +138,44 @@ public class RouletteAssemblyView : UiTickViewBase
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_0291:
+					IL_02ad:
 					val.GetResult();
-					typeList = CS_0024_003C_003E8__locals44.ViewProxy.TypeList;
+					typeList = CS_0024_003C_003E8__locals48.ViewProxy.TypeList;
 					array = new int[typeList.Count];
 					for (int num2 = 0; num2 < typeList.Count; num2++)
 					{
 						array[num2] = (int)typeList[num2];
 					}
-					val2 = CS_0024_003C_003E8__locals44.TabItem.Refresh(array);
+					val2 = CS_0024_003C_003E8__locals48.TabItem.Refresh(array);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
 					break;
 					IL_021e:
 					val.GetResult();
-					CS_0024_003C_003E8__locals44.AssemblyTips.SetActive(visibility: false);
-					val2 = CS_0024_003C_003E8__locals44.ViewProxy.OnBeforeStartAsync();
+					CS_0024_003C_003E8__locals48.AssemblyTips.SetActive(visibility: false);
+					CS_0024_003C_003E8__locals48.RootActor.OnSequencePlayEvent.Bind((Action<string, string>)CS_0024_003C_003E8__locals48.OnTipsSequenceEvent);
+					val2 = CS_0024_003C_003E8__locals48.ViewProxy.OnBeforeStartAsync();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
-					goto IL_0291;
+					goto IL_02ad;
 				}
 				val.GetResult();
+				if (CS_0024_003C_003E8__locals48.ViewProxy.CurrentRouletteType == ERouletteType.Mecha)
+				{
+					CS_0024_003C_003E8__locals48.EquipItemType = InventoryDefine.EItemType.SpecialItem;
+				}
 			}
 			catch (Exception exception)
 			{
@@ -235,9 +242,21 @@ public class RouletteAssemblyView : UiTickViewBase
 
 	private ButtonItem? ButtonPhantomEdit;
 
+	private const string RouletteTypeSwitchSequenceName = "Switch01";
+
+	private const string RouletteTypeSwitchEventName = "Sequence_Switch01";
+
+	private const string TipsSwitchSequenceName = "Switch02";
+
+	private const string TipsSwitchEventName = "Sequence_Switch02";
+
+	private bool IsFirstFreshTip = true;
+
 	protected int SelectAssemblyGridIndex;
 
 	protected bool TempKeepSelect;
+
+	private int? TempKeepSelectId;
 
 	private RouletteComponentAssembly RouletteComponent => ViewProxy.GetRouletteComponent();
 
@@ -297,14 +316,14 @@ public class RouletteAssemblyView : UiTickViewBase
 	{
 		if (OpenParam == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)38, "[Roulette] 装配界面打开时未获取到参数", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)38, "[Roulette] 装配界面打开时未获取到参数", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
 			ViewProxy = (RouletteAssemblyViewProxy)OpenParam;
 		}
 		ViewProxy.RegisterView(this);
-		int num = 20;
+		int num = 21;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -348,6 +367,8 @@ public class RouletteAssemblyView : UiTickViewBase
 		span[num2] = (18, typeof(UUIItem));
 		num2++;
 		span[num2] = (19, typeof(UUIItem));
+		num2++;
+		span[num2] = (20, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		num2 = 3;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -369,6 +390,7 @@ public class RouletteAssemblyView : UiTickViewBase
 		EventSystem.Instance.Add(EEventName.OnRouletteSaveDataChange, (Action)OnSaveDataChange);
 		EventSystem.Instance.Add(EEventName.OnRouletteItemUnlock, (Action)OnButtonSwitch);
 		EventSystem.Instance.Add(EEventName.RouletteNavigationComponentEmit, (Action)OnRouletteNavigationComponentEmit);
+		EventSystem.Instance.Add(EEventName.OnRouletteOwnedVehiclesChanged, (Action)OnOwnedVehiclesChanged);
 	}
 
 	protected override void OnRemoveEventListener()
@@ -378,19 +400,29 @@ public class RouletteAssemblyView : UiTickViewBase
 		EventSystem.Instance.Remove(EEventName.OnRouletteSaveDataChange, (Action)OnSaveDataChange);
 		EventSystem.Instance.Remove(EEventName.OnRouletteItemUnlock, (Action)OnButtonSwitch);
 		EventSystem.Instance.Remove(EEventName.RouletteNavigationComponentEmit, (Action)OnRouletteNavigationComponentEmit);
+		EventSystem.Instance.Remove(EEventName.OnRouletteOwnedVehiclesChanged, (Action)OnOwnedVehiclesChanged);
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__24))]
+	private void OnOwnedVehiclesChanged()
+	{
+		ViewProxy.AssemblyGridDataMap = ViewProxy.CurrentRouletteDataList.CreateAssemblyGridData();
+		if (CurrentSelectOnGridData != null)
+		{
+			RefreshScrollView(keepSelect: true);
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__30))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__24 obj = default;
+		_003COnBeforeStartAsync_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -410,6 +442,11 @@ public class RouletteAssemblyView : UiTickViewBase
 			InputManager = null;
 		}
 		CurrentSelectOnGridData = null;
+		AUIBaseActor? rootActor = RootActor;
+		if (rootActor != null)
+		{
+			((FScriptDelegate)rootActor.OnSequencePlayEvent).Unbind();
+		}
 		AssemblyTips.Destroy();
 		ButtonSwitch.Destroy();
 		CaptionItem.Destroy();
@@ -424,12 +461,17 @@ public class RouletteAssemblyView : UiTickViewBase
 		if (IsFirstShow)
 		{
 			TabItem.SelectTab((int)ViewProxy.CurrentRouletteType);
+			HotKeyComponentUtil.SetupComponents(RootItem, EHotKeyCacheKey.RouletteNavigationCallback, (RouletteNavigationComponent component) =>
+			{
+				component.SetGetActiveGroupCallback(GetRouletteNavigationActiveGroup);
+			});
 			IsFirstShow = false;
 		}
 		else
 		{
+			ViewProxy.AssemblyGridDataMap = ViewProxy.CurrentRouletteDataList.CreateAssemblyGridData();
 			RefreshScrollView(keepSelect: true);
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)96, "刷新滑动列表2", new ReadOnlySpan<(string, object)>(("this.ViewProxy.AssemblyGridDataMap", (object)ViewProxy.AssemblyGridDataMap)));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)96, "刷新滑动列表2", new ReadOnlySpan<(string, object)>(("this.ViewProxy.AssemblyGridDataMap", (object)ViewProxy.AssemblyGridDataMap)));
 		}
 		ViewProxy.BeforeShow();
 		AssemblyTips?.RefreshPhantomInteractEquipmentPanel();
@@ -439,6 +481,8 @@ public class RouletteAssemblyView : UiTickViewBase
 	protected override void OnAfterHide()
 	{
 		ButtonPhantomEdit?.UnBindGivenUid(0);
+		UiViewSequence?.StopSequenceByKey("Switch02", needEvent: false, toLastFrame: true);
+		UiViewSequence?.StopSequenceByKey("Switch01", needEvent: false, toLastFrame: true);
 	}
 
 	protected override void OnTick(float delta)
@@ -450,11 +494,14 @@ public class RouletteAssemblyView : UiTickViewBase
 	private void OnRouletteTypeSwitch(int typeId)
 	{
 		ViewProxy.OnRouletteTypeSwitch((ERouletteType)typeId);
-		RefreshTypeSwitch();
+		InputManager.SetRouletteType((ERouletteType)typeId);
+		RefreshTypeSwitchWithSequence();
 	}
 
 	private void RefreshTypeSwitch()
 	{
+		CurrentSelectOnGridData = null;
+		IsFirstFreshTip = true;
 		SetRouletteInputType();
 		SetRoulettePlatformType();
 		SetRouletteType();
@@ -463,13 +510,17 @@ public class RouletteAssemblyView : UiTickViewBase
 		AssemblyState = EAssemblyState.RouletteGridChoose;
 		UpdateButtonEnable();
 		SelectDefaultRouletteGrid();
+		if (ViewProxy.CurrentRouletteType == ERouletteType.Mecha)
+		{
+			EquipItemType = InventoryDefine.EItemType.SpecialItem;
+		}
 	}
 
 	public override UUIItem[]? GetGuideUiItemAndUiItemForShowEx(string[] configParams)
 	{
 		if (configParams.Length != 1 || !int.TryParse(configParams[0], out var _))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		int num = int.Parse(configParams[0]);
@@ -525,7 +576,7 @@ public class RouletteAssemblyView : UiTickViewBase
 	private void InputControllerMainTypeChange(EInputControllerMainType eInputControllerMainType, EInputControllerMainType inputControllerMainType)
 	{
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "检测到输入设备变化,切换装配界面表现", new ReadOnlySpan<(string, object)>(("新输入类型", (object)Info.Instance.InputControllerType)));
+		Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "检测到输入设备变化,切换装配界面表现", new ReadOnlySpan<(string, object)>(("新输入类型", (object)Info.Instance.InputControllerType)));
 		SwitchInputType();
 	}
 
@@ -541,7 +592,7 @@ public class RouletteAssemblyView : UiTickViewBase
 		FVector lGUISpaceAbsolutePosition = GetItem(1).GetLGUISpaceAbsolutePosition();
 		Vector2D beginPos = AngleCalculator.ConvertLguiPosToScreenPos(lGUISpaceAbsolutePosition.X, lGUISpaceAbsolutePosition.Y);
 		float? floatConfig = ConfigCommonParamById.GetFloatConfig("Roulette_Assembly_Gamepad_DeadLimit");
-		InputManager = RouletteInputManager.CreateInput(Info.Instance.InputControllerMainType, beginPos, ERouletteViewType.Assembly, null, floatConfig);
+		InputManager = RouletteInputManager.CreateInput(Info.Instance.InputControllerMainType, ViewProxy.CurrentRouletteType, beginPos, ERouletteViewType.Assembly, null, floatConfig);
 		InputManager.BindEvent();
 		InputManager.OnInit();
 		InputManager.SetIsNeedEmpty(canEmpty: true);
@@ -568,16 +619,15 @@ public class RouletteAssemblyView : UiTickViewBase
 			int valueOrDefault = ViewProxy.OpenParam.SelectGridIndex.GetValueOrDefault();
 			rouletteGridBase = RouletteComponent.GetGridByIndex(valueOrDefault);
 		}
-		rouletteGridBase.SetGridToggleState(bSelect: true, bFireEvent: false);
-		rouletteGridBase.SetGridEquipped(bSelect: true);
-		OnRouletteButtonClicked(rouletteGridBase.Data);
-		if (Info.Instance.IsInGamepad())
+		if (rouletteGridBase != null && rouletteGridBase.Data != null)
 		{
-			AssemblyState = EAssemblyState.RouletteGridChoose;
-		}
-		else
-		{
-			AssemblyState = EAssemblyState.ScrollViewChoose;
+			rouletteGridBase.SetGridToggleState(bSelect: true, bFireEvent: false);
+			rouletteGridBase.SetGridEquipped(bSelect: true);
+			OnRouletteButtonClicked(rouletteGridBase.Data);
+			if (Info.Instance.IsInGamepad())
+			{
+				AssemblyState = EAssemblyState.RouletteGridChoose;
+			}
 		}
 	}
 
@@ -642,7 +692,7 @@ public class RouletteAssemblyView : UiTickViewBase
 	{
 		if (CurrentSelectOnGridData == null)
 		{
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "未收到选中轮盘格子数据,无法刷新", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "未收到选中轮盘格子数据,无法刷新", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ERouletteGridType gridType = CurrentSelectOnGridData.GridType;
@@ -659,6 +709,7 @@ public class RouletteAssemblyView : UiTickViewBase
 			}
 		}
 		TempKeepSelect = keepSelect;
+		TempKeepSelectId = ((!keepSelect) ? ((int?)null) : CurrentSelectOnAssemblyData?.Id);
 		RefreshItemFilterSort(30, list2);
 	}
 
@@ -666,8 +717,8 @@ public class RouletteAssemblyView : UiTickViewBase
 	{
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 		LoopScrollView<RouletteAssemblyGridItem, AssemblyGridData> assemblyGridScrollView = GetAssemblyGridScrollView(gridType);
 		bool flag = gridType == ERouletteGridType.EquipItem;
 		CurrentSelectOnAssemblyData = null;
@@ -675,7 +726,22 @@ public class RouletteAssemblyView : UiTickViewBase
 		GetItem(18).SetUIActive(flag);
 		((ULGUIBehaviour)GetLoopScrollViewComponent(5)).RootUIComp.Get().SetUIActive(flag && newDataList.Count > 0);
 		((ULGUIBehaviour)GetLoopScrollViewComponent(17)).RootUIComp.Get().SetUIActive(!flag && newDataList.Count > 0);
-		GetItem(9).SetUIActive(newDataList.Count <= 0);
+		bool uIActive = newDataList.Count <= 0;
+		bool flag2 = ViewProxy.CurrentRouletteType == ERouletteType.Mecha;
+		GetItem(9).SetUIActive(uIActive);
+		if (flag)
+		{
+			UUIItem? item = GetItem(2);
+			if (item != null)
+			{
+				item.SetUIActive(!flag2);
+			}
+			UUIItem? item2 = GetItem(20);
+			if (item2 != null)
+			{
+				item2.SetUIActive(flag2);
+			}
+		}
 		if (newDataList.Count > 0)
 		{
 			if (flag)
@@ -706,6 +772,10 @@ public class RouletteAssemblyView : UiTickViewBase
 
 	private void OnRouletteNavigationComponentEmit()
 	{
+		if (AssemblyState != EAssemblyState.ScrollViewChoose || CurrentSelectOnGridData == null)
+		{
+			return;
+		}
 		LoopScrollView<RouletteAssemblyGridItem, AssemblyGridData> assemblyGridScrollView = GetAssemblyGridScrollView(CurrentSelectOnGridData.GridType);
 		if (assemblyGridScrollView.IsGridDisplaying(SelectAssemblyGridIndex))
 		{
@@ -763,7 +833,7 @@ public class RouletteAssemblyView : UiTickViewBase
 			assemblyGridScrollView.SelectGridProxy(assemblyGridData.Index);
 			assemblyGridScrollView.RefreshGridProxy(selectedGridIndex);
 			RefreshSwitchButton();
-			RefreshTips();
+			RefreshTipsWithSequence();
 			if (RouletteModel.Instance.TryRemoveNewItem(CurrentSelectOnAssemblyData.Id))
 			{
 				assemblyGridScrollView.RefreshGridProxy(rouletteAssemblyGridItem.GridIndex);
@@ -789,7 +859,7 @@ public class RouletteAssemblyView : UiTickViewBase
 			{
 				return;
 			}
-			if (RouletteController.Instance.CheckCanExploreSkillEquip(CurrentSelectOnAssemblyData.Id))
+			if (RouletteController.Instance.CheckCanExploreSkillEquipOnRoulette(CurrentSelectOnAssemblyData.Id))
 			{
 				ExploreTools value = exploreConfigById.Value;
 				if (value.AssemblyEquipButton)
@@ -915,43 +985,42 @@ public class RouletteAssemblyView : UiTickViewBase
 
 	private void OnItemFilterSortRefresh(List<AssemblyGridData> list, bool isOutSideChange, EFilterSortType sortType)
 	{
-		int selectGridIndex = 0;
 		ERouletteGridType gridType = CurrentSelectOnGridData.GridType;
-		LoopScrollView<RouletteAssemblyGridItem, AssemblyGridData> assemblyGridScrollView = GetAssemblyGridScrollView(gridType);
-		if (TempKeepSelect)
+		int num = ((TempKeepSelect && TempKeepSelectId.HasValue) ? list.FindIndex((AssemblyGridData item) => item.Id == TempKeepSelectId.Value) : (-1));
+		TempKeepSelect = false;
+		TempKeepSelectId = null;
+		if (num < 0)
 		{
-			selectGridIndex = assemblyGridScrollView.GetSelectedGridIndex();
-			TempKeepSelect = false;
-		}
-		else
-		{
-			for (int i = 0; i < list.Count; i++)
+			num = 0;
+			for (int num2 = 0; num2 < list.Count; num2++)
 			{
-				if (list[i].State == EAssemblyGridState.CurrentChoose)
+				if (list[num2].State == EAssemblyGridState.CurrentChoose)
 				{
-					selectGridIndex = i;
+					num = num2;
 				}
 			}
 		}
 		int? openParamSelectId = ViewProxy.OpenParam.SelectGridId;
 		if (openParamSelectId.HasValue)
 		{
-			int num = list.FindIndex((AssemblyGridData item) => item.Id == openParamSelectId.Value);
-			if (num != -1)
+			int num3 = list.FindIndex((AssemblyGridData item) => item.Id == openParamSelectId.Value);
+			if (num3 != -1)
 			{
-				selectGridIndex = num;
+				num = num3;
 			}
 		}
-		RefreshScrollViewByData(gridType, selectGridIndex, list);
+		RefreshScrollViewByData(gridType, num, list);
 	}
 
 	public void RefreshTips()
 	{
+		IsFirstFreshTip = false;
 		ERouletteGridType gridType = CurrentSelectOnAssemblyData.GridType;
 		AssemblyTipsData assemblyTipsData = null;
 		switch (gridType)
 		{
 		case ERouletteGridType.Function:
+		case ERouletteGridType.DarkTide:
 			AssemblyTips.SetActive(visibility: false);
 			ButtonPhantomEdit?.SetUiActive(visibility: false);
 			return;
@@ -1044,7 +1113,7 @@ public class RouletteAssemblyView : UiTickViewBase
 		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
 		if (CurrentSelectOnGridData == null)
 		{
-			Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "未收到选中轮盘格子数据,无法刷新", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "未收到选中轮盘格子数据,无法刷新", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool flag = CurrentSelectOnGridData.GridType == ERouletteGridType.EquipItem;
@@ -1126,7 +1195,7 @@ public class RouletteAssemblyView : UiTickViewBase
 
 	private void SaveTempData()
 	{
-		Log.Instance.Info((ELogModule)59, (ELogAuthor)38, "保存当前轮盘数据", new ReadOnlySpan<(string, object)>(("Type", (object)ViewProxy.CurrentRouletteType)));
+		Log.Instance.Info((ELogModule)61, (ELogAuthor)38, "保存当前轮盘数据", new ReadOnlySpan<(string, object)>(("Type", (object)ViewProxy.CurrentRouletteType)));
 		RouletteController.Instance.SaveRouletteDataRequest(ViewProxy.CurrentRouletteListSaveData, (bool success) =>
 		{
 			if (!success)
@@ -1147,5 +1216,51 @@ public class RouletteAssemblyView : UiTickViewBase
 	private void OnPhantomEditClicked(int _)
 	{
 		PhantomInteractController.Instance.OpenPhantomVisionEditView();
+	}
+
+	private void OnTipsSequenceEvent(string sequenceName, string eventName)
+	{
+		if (eventName == "Sequence_Switch02")
+		{
+			if (CurrentSelectOnAssemblyData != null)
+			{
+				RefreshTips();
+			}
+		}
+		else if (eventName == "Sequence_Switch01")
+		{
+			RefreshTypeSwitch();
+		}
+	}
+
+	private void RefreshTipsWithSequence()
+	{
+		ERouletteGridType gridType = CurrentSelectOnAssemblyData.GridType;
+		if ((gridType != ERouletteGridType.Explore && gridType != ERouletteGridType.EquipItem) || !AssemblyTips.GetActive() || UiViewSequence == null || IsFirstFreshTip)
+		{
+			UiViewSequence?.StopSequenceByKey("Switch02", needEvent: false, toLastFrame: true);
+			RefreshTips();
+		}
+		else
+		{
+			UiViewSequence.PlaySequence("Switch02");
+		}
+	}
+
+	private void RefreshTypeSwitchWithSequence()
+	{
+		if (UiViewSequence == null || IsFirstShow)
+		{
+			RefreshTypeSwitch();
+		}
+		else
+		{
+			UiViewSequence.PlaySequence("Switch01");
+		}
+	}
+
+	private static string GetRouletteNavigationActiveGroup()
+	{
+		return "Group1";
 	}
 }

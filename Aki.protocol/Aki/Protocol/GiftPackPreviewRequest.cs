@@ -11,7 +11,7 @@ public sealed class GiftPackPreviewRequest : IMessage<GiftPackPreviewRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GiftPackIdFieldNumber = 5;
+	public const int GiftPackIdFieldNumber = 12;
 
 	private int giftPackId_;
 
@@ -126,7 +126,7 @@ public sealed class GiftPackPreviewRequest : IMessage<GiftPackPreviewRequest>, I
 	{
 		if (GiftPackId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(GiftPackId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GiftPackPreviewRequest : IMessage<GiftPackPreviewRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

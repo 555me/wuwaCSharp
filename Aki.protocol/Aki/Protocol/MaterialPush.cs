@@ -11,11 +11,11 @@ public sealed class MaterialPush : IMessage<MaterialPush>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MaterialInfoFieldNumber = 2;
+	public const int MaterialInfoFieldNumber = 15;
 
 	private MaterialInfo materialInfo_;
 
-	public const int CombatCommonFieldNumber = 3;
+	public const int CombatCommonFieldNumber = 7;
 
 	private CombatCommon combatCommon_;
 
@@ -151,15 +151,15 @@ public sealed class MaterialPush : IMessage<MaterialPush>, IMessage, IEquatable<
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (materialInfo_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)MaterialInfo);
-		}
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)CombatCommon);
+		}
+		if (materialInfo_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)MaterialInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -233,19 +233,19 @@ public sealed class MaterialPush : IMessage<MaterialPush>, IMessage, IEquatable<
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				if (materialInfo_ == null)
-				{
-					MaterialInfo = new MaterialInfo();
-				}
-				input.ReadMessage((IMessage)(object)MaterialInfo);
-				break;
-			case 26u:
+			case 58u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
+				break;
+			case 122u:
+				if (materialInfo_ == null)
+				{
+					MaterialInfo = new MaterialInfo();
+				}
+				input.ReadMessage((IMessage)(object)MaterialInfo);
 				break;
 			}
 		}

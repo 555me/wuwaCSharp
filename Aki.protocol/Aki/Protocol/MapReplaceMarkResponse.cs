@@ -11,15 +11,15 @@ public sealed class MapReplaceMarkResponse : IMessage<MapReplaceMarkResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int MarkIdFieldNumber = 7;
+	public const int MarkIdFieldNumber = 15;
 
 	private int markId_;
 
-	public const int ConfigIdFieldNumber = 2;
+	public const int ConfigIdFieldNumber = 7;
 
 	private int configId_;
 
@@ -180,18 +180,18 @@ public sealed class MapReplaceMarkResponse : IMessage<MapReplaceMarkResponse>, I
 	{
 		if (ConfigId != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(ConfigId);
-		}
-		if (MarkId != 0)
-		{
 			output.WriteRawTag((byte)56);
-			output.WriteInt32(MarkId);
+			output.WriteInt32(ConfigId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (MarkId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(MarkId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class MapReplaceMarkResponse : IMessage<MapReplaceMarkResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 56u:
 				ConfigId = input.ReadInt32();
 				break;
-			case 56u:
-				MarkId = input.ReadInt32();
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+				MarkId = input.ReadInt32();
 				break;
 			}
 		}

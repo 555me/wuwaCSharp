@@ -11,7 +11,7 @@ public sealed class MatchTeamNotify : IMessage<MatchTeamNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TeamInfoFieldNumber = 8;
+	public const int TeamInfoFieldNumber = 6;
 
 	private MatchTeamInfo teamInfo_;
 
@@ -126,7 +126,7 @@ public sealed class MatchTeamNotify : IMessage<MatchTeamNotify>, IMessage, IEqua
 	{
 		if (teamInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)TeamInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MatchTeamNotify : IMessage<MatchTeamNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -48,11 +48,6 @@ public struct IComparePlayerNumInDungeon : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IComparePlayerNumInDungeon GetRootAsIComparePlayerNumInDungeon(ByteBuffer _bb)
 	{
 		return GetRootAsIComparePlayerNumInDungeon(_bb, default);
@@ -109,94 +104,5 @@ public struct IComparePlayerNumInDungeon : IFlatbufferObject
 	public ISystemVarRef CompareValueAsISystemVarRef()
 	{
 		return this.CompareValue<ISystemVarRef>().Value;
-	}
-
-	public static Offset<IComparePlayerNumInDungeon> CreateIComparePlayerNumInDungeon(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, ECompare CompareType = ECompare.Eq, TVarRef CompareValue_type = TVarRef.NONE, int CompareValueOffset = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddCompareValue(builder, CompareValueOffset);
-		AddCompareValueType(builder, CompareValue_type);
-		AddCompareType(builder, CompareType);
-		AddType(builder, Type);
-		return EndIComparePlayerNumInDungeon(builder);
-	}
-
-	public static void StartIComparePlayerNumInDungeon(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompareType(FlatBufferBuilder builder, ECompare compareType)
-	{
-		builder.AddByte(1, (byte)compareType, (byte)0);
-	}
-
-	public static void AddCompareValueType(FlatBufferBuilder builder, TVarRef compareValueType)
-	{
-		builder.AddByte(2, (byte)compareValueType, (byte)0);
-	}
-
-	public static void AddCompareValue(FlatBufferBuilder builder, int compareValueOffset)
-	{
-		builder.AddOffset(3, compareValueOffset, 0);
-	}
-
-	public static Offset<IComparePlayerNumInDungeon> EndIComparePlayerNumInDungeon(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IComparePlayerNumInDungeon>(builder.EndTable());
-	}
-
-	public IComparePlayerNumInDungeonT UnPack()
-	{
-		IComparePlayerNumInDungeonT comparePlayerNumInDungeonT = new IComparePlayerNumInDungeonT();
-		UnPackTo(comparePlayerNumInDungeonT);
-		return comparePlayerNumInDungeonT;
-	}
-
-	public void UnPackTo(IComparePlayerNumInDungeonT _o)
-	{
-		_o.Type = Type;
-		_o.CompareType = CompareType;
-		_o.CompareValue = new TVarRefUnion();
-		_o.CompareValue.Type = CompareValueType;
-		switch (CompareValueType)
-		{
-		case TVarRef.IConstVarRef:
-			_o.CompareValue.Value = (this.CompareValue<IConstVarRef>().HasValue ? this.CompareValue<IConstVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IGlobalVarRef:
-			_o.CompareValue.Value = (this.CompareValue<IGlobalVarRef>().HasValue ? this.CompareValue<IGlobalVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.IOtherVarRef:
-			_o.CompareValue.Value = (this.CompareValue<IOtherVarRef>().HasValue ? this.CompareValue<IOtherVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISelfVarRef:
-			_o.CompareValue.Value = (this.CompareValue<ISelfVarRef>().HasValue ? this.CompareValue<ISelfVarRef>().Value.UnPack() : null);
-			break;
-		case TVarRef.ISystemVarRef:
-			_o.CompareValue.Value = (this.CompareValue<ISystemVarRef>().HasValue ? this.CompareValue<ISystemVarRef>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IComparePlayerNumInDungeon> Pack(FlatBufferBuilder builder, IComparePlayerNumInDungeonT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TVarRef compareValue_type = ((_o.CompareValue != null) ? _o.CompareValue.Type : TVarRef.NONE);
-		int compareValueOffset = ((_o.CompareValue != null) ? TVarRefUnion.Pack(builder, _o.CompareValue) : 0);
-		return CreateIComparePlayerNumInDungeon(builder, _o.Type, _o.CompareType, compareValue_type, compareValueOffset);
 	}
 }

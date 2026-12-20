@@ -11,11 +11,11 @@ public sealed class SceneItemAiPatrolPointNotify : IMessage<SceneItemAiPatrolPoi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 8;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int PatrolPointIndexFieldNumber = 5;
+	public const int PatrolPointIndexFieldNumber = 14;
 
 	private int patrolPointIndex_;
 
@@ -151,15 +151,15 @@ public sealed class SceneItemAiPatrolPointNotify : IMessage<SceneItemAiPatrolPoi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PatrolPointIndex != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(PatrolPointIndex);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
+		}
+		if (PatrolPointIndex != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(PatrolPointIndex);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class SceneItemAiPatrolPointNotify : IMessage<SceneItemAiPatrolPoi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				PatrolPointIndex = input.ReadInt32();
-				break;
-			case 64u:
+			case 32u:
 				EntityId = input.ReadInt64();
+				break;
+			case 112u:
+				PatrolPointIndex = input.ReadInt32();
 				break;
 			}
 		}

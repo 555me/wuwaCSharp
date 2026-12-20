@@ -11,19 +11,19 @@ public sealed class FloroRanchPlayRefreshShopResponse : IMessage<FloroRanchPlayR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int ShopFieldNumber = 3;
+	public const int ShopFieldNumber = 12;
 
 	private FloroRanchShop shop_;
 
-	public const int CurCoinFieldNumber = 13;
+	public const int CurCoinFieldNumber = 3;
 
 	private long curCoin_;
 
-	public const int CurDiamondFieldNumber = 11;
+	public const int CurDiamondFieldNumber = 15;
 
 	private long curDiamond_;
 
@@ -205,25 +205,25 @@ public sealed class FloroRanchPlayRefreshShopResponse : IMessage<FloroRanchPlayR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (shop_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)Shop);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (CurDiamond != 0L)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt64(CurDiamond);
 		}
 		if (CurCoin != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(CurCoin);
+		}
+		if (shop_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)Shop);
+		}
+		if (CurDiamond != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(CurDiamond);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class FloroRanchPlayRefreshShopResponse : IMessage<FloroRanchPlayR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 24u:
+				CurCoin = input.ReadInt64();
+				break;
+			case 98u:
 				if (shop_ == null)
 				{
 					Shop = new FloroRanchShop();
 				}
 				input.ReadMessage((IMessage)(object)Shop);
 				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 88u:
+			case 120u:
 				CurDiamond = input.ReadInt64();
-				break;
-			case 104u:
-				CurCoin = input.ReadInt64();
 				break;
 			}
 		}

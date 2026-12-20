@@ -13,9 +13,9 @@ public sealed class AbyssRoleInfoUpdateNotify : IMessage<AbyssRoleInfoUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleListFieldNumber = 13;
+	public const int RoleListFieldNumber = 10;
 
-	private static readonly FieldCodec<AbyssRoleInfo> _repeated_roleList_codec = FieldCodec.ForMessage<AbyssRoleInfo>(106u, AbyssRoleInfo.Parser);
+	private static readonly FieldCodec<AbyssRoleInfo> _repeated_roleList_codec = FieldCodec.ForMessage<AbyssRoleInfo>(82u, AbyssRoleInfo.Parser);
 
 	private readonly RepeatedField<AbyssRoleInfo> roleList_ = new RepeatedField<AbyssRoleInfo>();
 
@@ -160,7 +160,7 @@ public sealed class AbyssRoleInfoUpdateNotify : IMessage<AbyssRoleInfoUpdateNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -22,7 +22,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnLeaveVehicle_003Ed__65 : IAsyncStateMachine
+	private struct _003COnLeaveVehicle_003Ed__66 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -38,24 +38,24 @@ public class CharacterDriveVehicleComponent : EntityComponent
 
 		private void MoveNext()
 		{
-			//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0152: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0057: Invalid comparison between Unknown and I4
-			//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_022e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0234: Invalid comparison between Unknown and I4
-			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0063: Invalid comparison between Unknown and I4
+			//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0240: Invalid comparison between Unknown and I4
+			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0140: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			CharacterDriveVehicleComponent characterDriveVehicleComponent = _003C_003E4__this;
 			try
@@ -63,6 +63,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 				Awaiter<bool> val;
 				if (num != 0)
 				{
+					characterDriveVehicleComponent.StopRoleRideAnim(info);
 					characterDriveVehicleComponent.MotorHandIkConfigArray = null;
 					characterDriveVehicleComponent.UnregisterExtraFollow(info);
 					if ((characterDriveVehicleComponent.VehicleType == (Nullable)0 || (int)characterDriveVehicleComponent.VehicleType.GetValueOrDefault() == 1) && info.IsRolePassenger(control: true))
@@ -75,7 +76,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 					if (!characterDriveVehicleComponent.WasLeavePerformFinish)
 					{
 						_003CpbDataId_003E5__2 = characterDriveVehicleComponent.ActorComp?.CreatureData.GetPbDataId();
-						Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "等待离开载具表现(开始)", new ReadOnlySpan<(string, object)>(("PbDataId", (object)_003CpbDataId_003E5__2)));
+						Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "等待离开载具表现(开始)", new ReadOnlySpan<(string, object)>(("PbDataId", (object)_003CpbDataId_003E5__2)));
 						GameModePromise? leavePerformEndPromise = characterDriveVehicleComponent.LeavePerformEndPromise;
 						if (leavePerformEndPromise != null)
 						{
@@ -87,24 +88,24 @@ public class CharacterDriveVehicleComponent : EntityComponent
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnLeaveVehicle_003Ed__65>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COnLeaveVehicle_003Ed__66>(ref val, ref this);
 									return;
 								}
-								goto IL_0169;
+								goto IL_0175;
 							}
 						}
-						goto IL_0171;
+						goto IL_017d;
 					}
-					goto IL_01a4;
+					goto IL_01b0;
 				}
 				val = _003C_003Eu__1;
 				_003C_003Eu__1 = default;
 				num = (_003C_003E1__state = -1);
-				goto IL_0169;
-				IL_0171:
-				Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "等待离开载具表现(完成)", new ReadOnlySpan<(string, object)>(("PbDataId", (object)_003CpbDataId_003E5__2)));
-				goto IL_01a4;
-				IL_01a4:
+				goto IL_0175;
+				IL_017d:
+				Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "等待离开载具表现(完成)", new ReadOnlySpan<(string, object)>(("PbDataId", (object)_003CpbDataId_003E5__2)));
+				goto IL_01b0;
+				IL_01b0:
 				if (gongduolaTypes.Contains(characterDriveVehicleComponent.VehicleType.Value))
 				{
 					characterDriveVehicleComponent.SetWaterEffect(enable: true);
@@ -132,9 +133,9 @@ public class CharacterDriveVehicleComponent : EntityComponent
 					UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Kuro.KuroDisableToonVelocity 0", (APlayerController)null);
 				}
 				goto end_IL_000e;
-				IL_0169:
+				IL_0175:
 				val.GetResult();
-				goto IL_0171;
+				goto IL_017d;
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -267,6 +268,8 @@ public class CharacterDriveVehicleComponent : EntityComponent
 
 	protected TimerHandle? WaitPreEnterEffectHandle;
 
+	private VehiclePassengerInfo? PreEnterEffectOwner;
+
 	public bool IsLeavingVehicle;
 
 	protected bool WasLeavePerformFinish;
@@ -298,6 +301,18 @@ public class CharacterDriveVehicleComponent : EntityComponent
 	public bool IsAttachToMoveSceneItem;
 
 	private double VehicleDisableTimeLength;
+
+	private const float RIDE_ANIM_BLEND_OUT_TIME = 0.5f;
+
+	private VehiclePassengerInfo? RideAnimOwner;
+
+	private int RideAnimGeneration;
+
+	private int RideAnimLoadId = -1;
+
+	private UAnimInstance? RideAnimInstance;
+
+	private UAnimMontage? RideAnimMontage;
 
 	protected VehiclePassengerInfo? VehicleInfo
 	{
@@ -464,6 +479,8 @@ public class CharacterDriveVehicleComponent : EntityComponent
 		EventSystem.Instance.RemoveWithTarget<VehiclePassengerInfo, bool>(((EntityComponent)this).Entity, EEventName.OnEnterVehicle, OnEnterVehicleWrapper);
 		EventSystem.Instance.RemoveWithTarget<VehiclePassengerInfo, bool>(((EntityComponent)this).Entity, EEventName.OnLeaveVehicle, OnLeaveVehicleWrapper);
 		EventSystem.Instance.RemoveWithTarget((object)((EntityComponent)this).Entity, EEventName.OnRoleGameplayAnimInstChanged, (Delegate)new Action<UAnimInstance>(OnRoleGameplayAnimInstChanged));
+		CancelPreEnterEffect();
+		StopRoleRideAnim();
 		if (VehicleInfo == null)
 		{
 			return true;
@@ -527,7 +544,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 			}
 		}
 		reference2 = ("Vehicle", item2);
-		instance.Warn((ELogModule)243, (ELogAuthor)6, "座驾长时间处于非激活状态，脱离乘坐", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)246, (ELogAuthor)6, "座驾长时间处于非激活状态，脱离乘坐", (ReadOnlySpan<(string, object)>)buffer);
 		Entity? vehicleEntity3 = VehicleEntity;
 		BaseVehiclePerformComponent baseVehiclePerformComponent = ((vehicleEntity3 != null) ? vehicleEntity3.GetComponent<BaseVehiclePerformComponent>() : null);
 		if (baseVehiclePerformComponent != null)
@@ -561,22 +578,24 @@ public class CharacterDriveVehicleComponent : EntityComponent
 
 	protected void OnEnterVehicle(VehiclePassengerInfo info)
 	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0061: Invalid comparison between Unknown and I4
-		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0091: Invalid comparison between Unknown and I4
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a5: Invalid comparison between Unknown and I4
-		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Invalid comparison between Unknown and I4
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0107: Invalid comparison between Unknown and I4
-		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Invalid comparison between Unknown and I4
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a0: Invalid comparison between Unknown and I4
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Invalid comparison between Unknown and I4
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Invalid comparison between Unknown and I4
+		//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Invalid comparison between Unknown and I4
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+		CancelPreEnterEffect();
+		StopRoleRideAnim();
 		VehicleInfo = info;
 		MoveComp.IsSpecialMove = true;
 		MoveComp.NeedRootMotionWhenAttached = true;
@@ -627,53 +646,92 @@ public class CharacterDriveVehicleComponent : EntityComponent
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnLeaveVehicle_003Ed__65))]
+	[AsyncStateMachine(typeof(_003COnLeaveVehicle_003Ed__66))]
 	protected UniTask OnLeaveVehicle(VehiclePassengerInfo info)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003COnLeaveVehicle_003Ed__65 obj = default;
+		_003COnLeaveVehicle_003Ed__66 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.info = info;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnLeaveVehicle_003Ed__65>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnLeaveVehicle_003Ed__66>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	protected virtual void EnterVehiclePerform(VehiclePassengerInfo info)
 	{
-		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Expected Obj, but got Unknown
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Expected Obj, but got Unknown
 		PreEnterVehiclePerform(info);
+		if (VehicleInfo != info)
+		{
+			return;
+		}
 		if (PreEnterEffectTime > 0f)
 		{
-			WaitPreEnterEffectHandle = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
+			TimerHandle handle = null;
+			handle = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 			{
-				WaitPreEnterEffectHandle = null;
-				ChangeCurrentState();
-				AttachAndSetPassengerTransform();
-				PostEnterVehiclePerform(info);
-				EventSystem.Instance.Emit(EEventName.OnAfterAttachVehicle, info);
+				if (WaitPreEnterEffectHandle == handle)
+				{
+					WaitPreEnterEffectHandle = null;
+					PreEnterEffectOwner = null;
+					CompleteEnterVehiclePerform(info);
+				}
 			}), PreEnterEffectTime * 1000f, (Stat)null, (string)null, true, 1f);
+			if (handle != null)
+			{
+				WaitPreEnterEffectHandle = handle;
+				PreEnterEffectOwner = info;
+				return;
+			}
 		}
-		else
+		CompleteEnterVehiclePerform(info);
+	}
+
+	private bool CancelPreEnterEffect(VehiclePassengerInfo? expectedOwner = null)
+	{
+		if (expectedOwner != null && PreEnterEffectOwner != expectedOwner)
 		{
+			return false;
+		}
+		TimerHandle waitPreEnterEffectHandle = WaitPreEnterEffectHandle;
+		WaitPreEnterEffectHandle = null;
+		PreEnterEffectOwner = null;
+		if (waitPreEnterEffectHandle != null)
+		{
+			return TimerSystem.Instance.Remove(waitPreEnterEffectHandle);
+		}
+		return false;
+	}
+
+	private void CompleteEnterVehiclePerform(VehiclePassengerInfo info)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		if (VehicleInfo == info)
+		{
+			int rideAnimGeneration = RideAnimGeneration;
 			ChangeCurrentState();
-			AttachAndSetPassengerTransform();
+			var (val, socket) = AttachPassengerToSeat();
 			PostEnterVehiclePerform(info);
+			if (val != null && rideAnimGeneration == RideAnimGeneration)
+			{
+				TryStartRoleRideAnim(info, val, socket);
+			}
 			EventSystem.Instance.Emit(EEventName.OnAfterAttachVehicle, info);
 		}
 	}
 
 	protected virtual void LeaveVehiclePerform(VehiclePassengerInfo info)
 	{
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		if (WaitPreEnterEffectHandle != null)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		if (CancelPreEnterEffect(info) && VehicleInfo == info)
 		{
-			TimerSystem.Instance.Remove(WaitPreEnterEffectHandle);
-			WaitPreEnterEffectHandle = null;
 			AttachAndSetPassengerTransform();
 		}
 		BaseTagComponent? tagComp = TagComp;
@@ -695,6 +753,157 @@ public class CharacterDriveVehicleComponent : EntityComponent
 		ActorComp.SetForbidSettingLocAndRot(forbid: false, EForbidSettingLocAndRotReason.RideVehicle);
 		WasLeavePerformFinish = true;
 		LeavePerformEndPromise.SetResult(value: true);
+	}
+
+	private bool IsAttachedToRideSeat(USceneComponent parent, FName socket)
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		TsBaseCharacter tsBaseCharacter = ActorComp?.Actor;
+		if (tsBaseCharacter == null || !((UnrealObject)tsBaseCharacter).IsValid() || !((UnrealObject)parent).IsValid())
+		{
+			return false;
+		}
+		USceneComponent rootComponent = ((AActor)tsBaseCharacter).RootComponent;
+		if (rootComponent != null && ((UnrealObject)rootComponent).IsValid() && rootComponent.GetAttachParent() == parent)
+		{
+			FName attachSocketName = rootComponent.GetAttachSocketName();
+			if (attachSocketName.Equals(socket))
+			{
+				if (!socket.IsNone())
+				{
+					return parent.DoesSocketExist(socket);
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void TryStartRoleRideAnim(VehiclePassengerInfo info, USceneComponent parent, FName socket)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		if (VehicleInfo != info || info.IsLeaving || RideAnimOwner == info || !info.IsRolePassenger())
+		{
+			return;
+		}
+		int roleId = ActorComp?.CreatureData.GetRoleId() ?? 0;
+		Entity? vehicleEntity = info.VehicleEntity;
+		BaseVehiclePerformComponent baseVehiclePerformComponent = ((vehicleEntity != null) ? vehicleEntity.GetComponent<BaseVehiclePerformComponent>() : null);
+		if (baseVehiclePerformComponent == null || !baseVehiclePerformComponent.TryGetRoleRideAnimPath(roleId, out string path) || !IsAttachedToRideSeat(parent, socket))
+		{
+			return;
+		}
+		RideAnimOwner = info;
+		int generation = RideAnimGeneration;
+		bool completed = false;
+		int num = ResourceSystem.Instance.LoadAsync<UAnimMontage>(path, (Action<UAnimMontage, string>)((UAnimMontage? montage, string _) =>
+		{
+			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+			completed = true;
+			if (generation == RideAnimGeneration && RideAnimOwner == info)
+			{
+				RideAnimLoadId = -1;
+				if (((EntityComponent)this).Valid && !info.IsLeaving)
+				{
+					Entity? vehicleEntity2 = info.VehicleEntity;
+					if (vehicleEntity2 != null && ((ObjectBase)vehicleEntity2).Valid)
+					{
+						CharacterActorComponent? actorComp = ActorComp;
+						if (actorComp != null && actorComp.CreatureData.GetRoleId() == roleId && IsAttachedToRideSeat(parent, socket))
+						{
+							if (montage == null || !((UnrealObject)montage).IsValid())
+							{
+								Log instance = Log.Instance;
+								_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+								buffer[0] = ("VehicleId", ((ObjectBase)info.VehicleEntity).Id);
+								buffer[1] = ("RoleId", roleId);
+								buffer[2] = ("Path", path);
+								instance.Warn((ELogModule)246, (ELogAuthor)43, "[RoleRideAnim] 乘坐动画加载失败，保留默认坐姿", (ReadOnlySpan<(string, object)>)buffer);
+							}
+							else
+							{
+								PlayRoleRideAnim(montage, generation);
+							}
+						}
+					}
+				}
+			}
+		}), 100, "js_undefined");
+		if (!completed && num != -1)
+		{
+			if (generation == RideAnimGeneration)
+			{
+				RideAnimLoadId = num;
+			}
+			else
+			{
+				ResourceSystem.Instance.CancelAsyncLoad(num);
+			}
+		}
+	}
+
+	private void PlayRoleRideAnim(UAnimMontage montage, int generation)
+	{
+		CharacterAnimationComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
+		UAnimInstance val = component?.MainAnimInstance;
+		if (component == null || val == null || !((UnrealObject)val).IsValid())
+		{
+			return;
+		}
+		if (val.Montage_Play(montage, 1f, (EMontagePlayReturnType)0, 0f, false) <= 0f)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("RoleId", ActorComp?.CreatureData.GetRoleId());
+			buffer[1] = ("Montage", montage);
+			instance.Warn((ELogModule)246, (ELogAuthor)43, "[RoleRideAnim] 乘坐动画播放失败", (ReadOnlySpan<(string, object)>)buffer);
+		}
+		else if (generation != RideAnimGeneration || component.MainAnimInstance != val)
+		{
+			if (RideAnimInstance != val || RideAnimMontage != montage)
+			{
+				StopRoleRideMontage(val, montage);
+			}
+		}
+		else
+		{
+			RideAnimInstance = val;
+			RideAnimMontage = montage;
+			component.UpdateLoopState(montage, true);
+		}
+	}
+
+	private void StopRoleRideAnim(VehiclePassengerInfo? expectedOwner = null)
+	{
+		if (expectedOwner == null || RideAnimOwner == expectedOwner)
+		{
+			RideAnimOwner = null;
+			RideAnimGeneration++;
+			int rideAnimLoadId = RideAnimLoadId;
+			UAnimInstance? rideAnimInstance = RideAnimInstance;
+			UAnimMontage rideAnimMontage = RideAnimMontage;
+			RideAnimLoadId = -1;
+			RideAnimInstance = null;
+			RideAnimMontage = null;
+			if (rideAnimLoadId != -1)
+			{
+				ResourceSystem.Instance.CancelAsyncLoad(rideAnimLoadId);
+			}
+			StopRoleRideMontage(rideAnimInstance, rideAnimMontage);
+		}
+	}
+
+	private static void StopRoleRideMontage(UAnimInstance? animInstance, UAnimMontage? montage)
+	{
+		if (animInstance != null && ((UnrealObject)animInstance).IsValid() && montage != null && ((UnrealObject)montage).IsValid())
+		{
+			animInstance.Montage_Stop(0.5f, montage);
+		}
 	}
 
 	private void OnCharMovementModeChanged(int charId, EMovementMode prevMovementMode, EMovementMode newMovementMode, byte prevCustomMode, byte newCustomMode)
@@ -722,7 +931,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 			buffer[2] = ("Custom", prevCustomMode);
 			buffer[3] = ("To Mode", newMovementMode);
 			buffer[4] = ("Custom", newCustomMode);
-			instance.Error((ELogModule)243, (ELogAuthor)6, "Error Change MovementMode when Riding", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)6, "Error Change MovementMode when Riding", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -1018,41 +1227,47 @@ public class CharacterDriveVehicleComponent : EntityComponent
 
 	public void AttachAndSetPassengerTransform()
 	{
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		AttachPassengerToSeat();
+	}
+
+	private (USceneComponent? Parent, FName Socket) AttachPassengerToSeat()
+	{
 		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Expected I4, but got Unknown
-		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Expected I4, but got Unknown
+		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0301: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0308: Invalid comparison between Unknown and I4
-		//IL_032f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0316: Unknown result type (might be due to invalid IL or missing references)
-		//IL_034d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0354: Invalid comparison between Unknown and I4
-		//IL_0358: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_04e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0213: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0315: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031c: Invalid comparison between Unknown and I4
+		//IL_0343: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0361: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0368: Invalid comparison between Unknown and I4
+		//IL_036c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_051f: Unknown result type (might be due to invalid IL or missing references)
 		if (VehicleInfo == null)
 		{
-			return;
+			return default;
 		}
 		BaseActorComponent component = VehicleInfo.VehicleEntity.GetComponent<BaseActorComponent>();
 		USceneComponent val = null;
@@ -1118,8 +1333,8 @@ public class CharacterDriveVehicleComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("VehiclePbId", component?.CreatureData.GetPbDataId());
 			buffer[1] = ("VehicleType", VehicleInfo.VehicleType);
-			instance.Error((ELogModule)243, (ELogAuthor)51, "进入载具设置位置时找不到载具的ActorComp或Mesh", (ReadOnlySpan<(string, object)>)buffer);
-			return;
+			instance.Error((ELogModule)246, (ELogAuthor)51, "进入载具设置位置时找不到载具的ActorComp或Mesh", (ReadOnlySpan<(string, object)>)buffer);
+			return default;
 		}
 		FName val2 = (flag ? VehicleInfoDefines.GetSeatSocketName(VehicleInfo.Seat) : FNameUtil.EMPTY);
 		FTransformDouble val3 = (flag ? val.D_GetSocketTransform(val2, (ERelativeTransformSpace)0) : val.D_GetRelativeTransform());
@@ -1146,7 +1361,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 			buffer2[0] = ("VehiclePbId", component?.CreatureData.GetPbDataId());
 			buffer2[1] = ("PassengerPbId", ActorComp?.CreatureData.GetPbDataId());
 			buffer2[2] = ("SocketName", val2);
-			instance2.Warn((ELogModule)243, (ELogAuthor)51, "进入载具设置位置时找不到Socket", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)246, (ELogAuthor)51, "进入载具设置位置时找不到Socket", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		if ((int)VehicleInfo.VehicleType == 9)
 		{
@@ -1195,7 +1410,8 @@ public class CharacterDriveVehicleComponent : EntityComponent
 			val6 = ((rootComponent != null) ? new Nullable(rootComponent.GetRelativeTransform()) : ((Nullable)null));
 		}
 		reference2 = ("RelativeTrans", val6);
-		instance3.Info((ELogModule)84, (ELogAuthor)51, "DriverTransformInfo", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)86, (ELogAuthor)51, "DriverTransformInfo", (ReadOnlySpan<(string, object)>)buffer3);
+		return (Parent: val, Socket: val2);
 	}
 
 	protected bool SetRelativeTransform(USceneComponent parent, FName seatSocketName, bool checkAndLog = false)
@@ -1243,7 +1459,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 			reference = ("Passenger", item);
 			buffer[1] = ("ErrorTrans", TmpTrans2);
 			buffer[2] = ("Seat", seatSocketName);
-			instance.Warn((ELogModule)243, (ELogAuthor)6, "Vehicle.SetRelativeTransform Seat RelativePosError", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)246, (ELogAuthor)6, "Vehicle.SetRelativeTransform Seat RelativePosError", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		FHitResult val2 = new FHitResult();
 		TsBaseCharacter actor2 = ActorComp.Actor;
@@ -1312,7 +1528,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Passenger", ActorComp?.Actor);
 			buffer[1] = ("ErrorScale", scale3D);
-			instance.Error((ELogModule)243, (ELogAuthor)51, "[CharacterDriveVehicleComponent.GetSitPoseRelativeTransform] 座位相对载具的缩放异常", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)51, "[CharacterDriveVehicleComponent.GetSitPoseRelativeTransform] 座位相对载具的缩放异常", (ReadOnlySpan<(string, object)>)buffer);
 			scale3D.Set(1f, 1f, 1f);
 		}
 		Nullable vehicleType = VehicleType;
@@ -1363,7 +1579,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 			reference = ("Passenger", item);
 			buffer[1] = ("Mode", MoveComp.CharacterMovement.MovementMode);
 			buffer[2] = ("Custom", MoveComp.CharacterMovement.CustomMovementMode);
-			instance.Error((ELogModule)243, (ELogAuthor)6, "Vehicle.MotorCheckAndResetRelativeTransform", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)6, "Vehicle.MotorCheckAndResetRelativeTransform", (ReadOnlySpan<(string, object)>)buffer);
 			ActorComp.Actor.KuroSetMovementMode(new SetMovementModeInfo
 			{
 				Mode = (EMovementMode)6,
@@ -1399,37 +1615,71 @@ public class CharacterDriveVehicleComponent : EntityComponent
 
 	public bool GetSeatTransform(Transform outTrans)
 	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001e: Invalid comparison between Unknown and I4
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0022: Invalid comparison between Unknown and I4
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Invalid comparison between Unknown and I4
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Invalid comparison between Unknown and I4
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 		if (VehicleInfo == null)
 		{
 			return false;
 		}
+		Entity vehicleEntity = VehicleInfo.VehicleEntity;
+		if (vehicleEntity == null)
+		{
+			return false;
+		}
 		EVehicleType vehicleType = VehicleInfo.VehicleType;
-		OneOf<CharacterActorComponent, VehicleActorComponent> val = (((int)vehicleType != 2 && (int)vehicleType != 7) ? OneOf<CharacterActorComponent, VehicleActorComponent>.op_Implicit(VehicleInfo.VehicleEntity.GetComponent<VehicleActorComponent>()) : OneOf<CharacterActorComponent, VehicleActorComponent>.op_Implicit(VehicleInfo.VehicleEntity.GetComponent<CharacterActorComponent>()));
 		FName seatSocketName = VehicleInfoDefines.GetSeatSocketName(VehicleInfo.Seat);
-		FTransformDouble val2 = val.Match<FTransformDouble>((Func<CharacterActorComponent, FTransformDouble>)((CharacterActorComponent t1) =>
+		FTransformDouble val2;
+		if ((int)vehicleType != 2 && (int)vehicleType != 7)
 		{
-			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-			return ((USceneComponent)((ACharacter)t1.Actor).Mesh).D_GetSocketTransform(seatSocketName, (ERelativeTransformSpace)0);
-		}), (Func<VehicleActorComponent, FTransformDouble>)((VehicleActorComponent t2) =>
+			VehicleActorComponent component = vehicleEntity.GetComponent<VehicleActorComponent>();
+			object obj;
+			if (component == null)
+			{
+				obj = null;
+			}
+			else
+			{
+				TsBaseVehicle actor = component.Actor;
+				obj = ((actor != null) ? ((ACharacter)actor).Mesh : null);
+			}
+			USkeletalMeshComponent val = (USkeletalMeshComponent)obj;
+			if (val == null)
+			{
+				return false;
+			}
+			val2 = ((USceneComponent)val).D_GetSocketTransform(seatSocketName, (ERelativeTransformSpace)0);
+			outTrans.FromUeTransform(ref val2);
+			return true;
+		}
+		CharacterActorComponent component2 = vehicleEntity.GetComponent<CharacterActorComponent>();
+		object obj2;
+		if (component2 == null)
 		{
-			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-			return ((USceneComponent)((ACharacter)t2.Actor).Mesh).D_GetSocketTransform(seatSocketName, (ERelativeTransformSpace)0);
-		}));
+			obj2 = null;
+		}
+		else
+		{
+			TsBaseCharacter actor2 = component2.Actor;
+			obj2 = ((actor2 != null) ? ((ACharacter)actor2).Mesh : null);
+		}
+		USkeletalMeshComponent val3 = (USkeletalMeshComponent)obj2;
+		if (val3 == null)
+		{
+			return false;
+		}
+		val2 = ((USceneComponent)val3).D_GetSocketTransform(seatSocketName, (ERelativeTransformSpace)0);
 		outTrans.FromUeTransform(ref val2);
 		return true;
 	}
@@ -1548,7 +1798,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("WorldOffset", TmpVector1);
 				buffer[1] = ("RootMotionOffset", TmpVector2);
-				instance.Error((ELogModule)243, (ELogAuthor)51, "[OnMoveRide] RootMotion计算存在NAN", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)51, "[OnMoveRide] RootMotion计算存在NAN", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -1677,7 +1927,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 				buffer[1] = ("Reason", reason);
-				instance.Info((ELogModule)243, (ELogAuthor)51, "开启乘客移动组件", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)246, (ELogAuthor)51, "开启乘客移动组件", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (!enable && UeMovementCompDisableHandle == 0)
 			{
@@ -1686,7 +1936,7 @@ public class CharacterDriveVehicleComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 				buffer2[1] = ("Reason", reason);
-				instance2.Info((ELogModule)243, (ELogAuthor)51, "关闭乘客移动组件", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)246, (ELogAuthor)51, "关闭乘客移动组件", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 	}
@@ -1838,6 +2088,14 @@ public class CharacterDriveVehicleComponent : EntityComponent
 		{
 			return false;
 		}
+		if (characterDriveVehicleComponent.PreEnterEffectOwner == null)
+		{
+			PreEnterEffectOwner = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PreEnterEffectOwner), "PreEnterEffectOwner"))
+		{
+			return false;
+		}
 		IsLeavingVehicle = characterDriveVehicleComponent.IsLeavingVehicle;
 		WasLeavePerformFinish = characterDriveVehicleComponent.WasLeavePerformFinish;
 		if (characterDriveVehicleComponent.LeavePerformEndPromise == null)
@@ -1915,6 +2173,32 @@ public class CharacterDriveVehicleComponent : EntityComponent
 		}
 		IsAttachToMoveSceneItem = characterDriveVehicleComponent.IsAttachToMoveSceneItem;
 		VehicleDisableTimeLength = characterDriveVehicleComponent.VehicleDisableTimeLength;
+		if (characterDriveVehicleComponent.RideAnimOwner == null)
+		{
+			RideAnimOwner = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)RideAnimOwner), "RideAnimOwner"))
+		{
+			return false;
+		}
+		RideAnimGeneration = characterDriveVehicleComponent.RideAnimGeneration;
+		RideAnimLoadId = characterDriveVehicleComponent.RideAnimLoadId;
+		if (characterDriveVehicleComponent.RideAnimInstance == null)
+		{
+			RideAnimInstance = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)RideAnimInstance), "RideAnimInstance"))
+		{
+			return false;
+		}
+		if (characterDriveVehicleComponent.RideAnimMontage == null)
+		{
+			RideAnimMontage = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)RideAnimMontage), "RideAnimMontage"))
+		{
+			return false;
+		}
 		return true;
 	}
 }

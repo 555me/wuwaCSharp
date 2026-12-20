@@ -13,9 +13,9 @@ public sealed class RoguelikeCurrencyUpdateNotify : IMessage<RoguelikeCurrencyUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurrencyUpdateDictFieldNumber = 11;
+	public const int CurrencyUpdateDictFieldNumber = 7;
 
-	private static readonly Codec<int, int> _map_currencyUpdateDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 90u);
+	private static readonly Codec<int, int> _map_currencyUpdateDict_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 58u);
 
 	private readonly MapField<int, int> currencyUpdateDict_ = new MapField<int, int>();
 
@@ -160,7 +160,7 @@ public sealed class RoguelikeCurrencyUpdateNotify : IMessage<RoguelikeCurrencyUp
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

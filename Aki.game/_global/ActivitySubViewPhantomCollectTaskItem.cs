@@ -187,7 +187,7 @@ public class ActivitySubViewPhantomCollectTaskItem : GridProxyAbstract<PhantomCo
 			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 			if (data == null)
 			{
-				Log.Instance.Error((ELogModule)199, (ELogAuthor)35, "声骸收集活动领取奖励失败", new ReadOnlySpan<(string, object)>(("Type", (object)Data.Type)));
+				Log.Instance.Error((ELogModule)202, (ELogAuthor)35, "声骸收集活动领取奖励失败", new ReadOnlySpan<(string, object)>(("Type", (object)Data.Type)));
 			}
 			else
 			{
@@ -251,7 +251,7 @@ public class ActivitySubViewPhantomCollectTaskItem : GridProxyAbstract<PhantomCo
 		Nullable val = ActivityPhantomCollectConfig.Instance?.GetPhantomCollectConfig(ActivityPhantomCollectController.Instance.ActivityId);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)35, "声骸收集活动数据未查询到", new ReadOnlySpan<(string, object)>(("ActivityId", (object)ActivityPhantomCollectController.Instance.ActivityId)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)35, "声骸收集活动数据未查询到", new ReadOnlySpan<(string, object)>(("ActivityId", (object)ActivityPhantomCollectController.Instance.ActivityId)));
 			return;
 		}
 		int num = 0;

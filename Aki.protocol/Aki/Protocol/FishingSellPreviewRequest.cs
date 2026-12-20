@@ -13,9 +13,9 @@ public sealed class FishingSellPreviewRequest : IMessage<FishingSellPreviewReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncrIdsFieldNumber = 15;
+	public const int IncrIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_incrIds_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_incrIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> incrIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class FishingSellPreviewRequest : IMessage<FishingSellPreviewReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120 && num != 122)
+			if (num != 8 && num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

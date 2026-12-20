@@ -193,8 +193,8 @@ public class RouletteAssemblyViewProxy
 	{
 		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006b: Invalid comparison between Unknown and I4
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0074: Invalid comparison between Unknown and I4
 		List<IRouletteAssemblyTabData> list = new List<IRouletteAssemblyTabData>();
 		foreach (KeyValuePair<ERouletteType, RouletteListDataBase> item in RouletteModel.Instance.RouletteListDataMap)
 		{
@@ -206,13 +206,13 @@ public class RouletteAssemblyViewProxy
 			Nullable exploreRouletteTypeById = RouletteConfig.Instance.GetExploreRouletteTypeById((int)key);
 			if (exploreRouletteTypeById.HasValue)
 			{
-				ExploreRouletteType value = exploreRouletteTypeById.Value;
-				if (value.ShowInPad || (int)Info.Instance.OperationType != 1)
+				ExploreRouletteType valueOrDefault = exploreRouletteTypeById.GetValueOrDefault();
+				if (valueOrDefault.ShowInAssemblyView && (valueOrDefault.ShowInPad || (int)Info.Instance.OperationType != 1))
 				{
 					list.Add(new RouletteAssemblyTabData
 					{
 						Type = key,
-						SortId = value.SortId
+						SortId = valueOrDefault.SortId
 					});
 				}
 			}

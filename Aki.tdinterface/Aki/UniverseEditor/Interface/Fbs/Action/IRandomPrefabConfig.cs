@@ -34,11 +34,6 @@ public struct IRandomPrefabConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRandomPrefabConfig GetRootAsIRandomPrefabConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIRandomPrefabConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IRandomPrefabConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRandomPrefabConfig> CreateIRandomPrefabConfig(FlatBufferBuilder builder, ECreatePrefabType Type = ECreatePrefabType.PrefabId, int RandomPrefabId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRandomPrefabId(builder, RandomPrefabId);
-		AddType(builder, Type);
-		return EndIRandomPrefabConfig(builder);
-	}
-
-	public static void StartIRandomPrefabConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECreatePrefabType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddRandomPrefabId(FlatBufferBuilder builder, int randomPrefabId)
-	{
-		builder.AddInt(1, randomPrefabId, 0);
-	}
-
-	public static Offset<IRandomPrefabConfig> EndIRandomPrefabConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRandomPrefabConfig>(builder.EndTable());
-	}
-
-	public IRandomPrefabConfigT UnPack()
-	{
-		IRandomPrefabConfigT randomPrefabConfigT = new IRandomPrefabConfigT();
-		UnPackTo(randomPrefabConfigT);
-		return randomPrefabConfigT;
-	}
-
-	public void UnPackTo(IRandomPrefabConfigT _o)
-	{
-		_o.Type = Type;
-		_o.RandomPrefabId = RandomPrefabId;
-	}
-
-	public static Offset<IRandomPrefabConfig> Pack(FlatBufferBuilder builder, IRandomPrefabConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRandomPrefabConfig(builder, _o.Type, _o.RandomPrefabId);
 	}
 }

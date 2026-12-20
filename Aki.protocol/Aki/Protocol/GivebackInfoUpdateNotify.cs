@@ -11,7 +11,7 @@ public sealed class GivebackInfoUpdateNotify : IMessage<GivebackInfoUpdateNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GivebackInfoFieldNumber = 5;
+	public const int GivebackInfoFieldNumber = 15;
 
 	private GivebackInfoPb givebackInfo_;
 
@@ -126,7 +126,7 @@ public sealed class GivebackInfoUpdateNotify : IMessage<GivebackInfoUpdateNotify
 	{
 		if (givebackInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)GivebackInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class GivebackInfoUpdateNotify : IMessage<GivebackInfoUpdateNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

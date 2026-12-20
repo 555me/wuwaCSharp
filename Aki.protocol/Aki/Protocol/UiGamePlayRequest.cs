@@ -11,7 +11,7 @@ public sealed class UiGamePlayRequest : IMessage<UiGamePlayRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TypeFieldNumber = 12;
+	public const int TypeFieldNumber = 4;
 
 	private UiGamePlayType type_;
 
@@ -19,7 +19,7 @@ public sealed class UiGamePlayRequest : IMessage<UiGamePlayRequest>, IMessage, I
 
 	private string gamePlayKey_ = "";
 
-	public const int GamePlayDataFieldNumber = 2;
+	public const int GamePlayDataFieldNumber = 13;
 
 	private UiGamePlayData gamePlayData_;
 
@@ -178,15 +178,15 @@ public sealed class UiGamePlayRequest : IMessage<UiGamePlayRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (gamePlayData_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)GamePlayData);
-		}
 		if (Type != UiGamePlayType.Cipher)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)Type);
+		}
+		if (gamePlayData_ != null)
+		{
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)GamePlayData);
 		}
 		if (GamePlayKey.Length != 0)
 		{
@@ -269,15 +269,15 @@ public sealed class UiGamePlayRequest : IMessage<UiGamePlayRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 32u:
+				Type = (UiGamePlayType)input.ReadEnum();
+				break;
+			case 106u:
 				if (gamePlayData_ == null)
 				{
 					GamePlayData = new UiGamePlayData();
 				}
 				input.ReadMessage((IMessage)(object)GamePlayData);
-				break;
-			case 96u:
-				Type = (UiGamePlayType)input.ReadEnum();
 				break;
 			case 114u:
 				GamePlayKey = input.ReadString();

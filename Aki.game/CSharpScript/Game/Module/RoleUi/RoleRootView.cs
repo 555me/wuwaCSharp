@@ -1,17 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
 using AkiClient.Game.Aki.Character.Role.Common.Data.Enum;
+using AkiClient.Game.Aki.Data.UiCameraAnimation.Enum;
+using AkiClient.Game.Aki.Data.UiCameraAnimation.Struct;
 using AkiClient.Game.Aki.Data.UiRoleCamera.Struct;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Effect;
 using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.Module.RoleUi.Component;
+using CSharpScript.Game.Module.RoleUi.TabView;
 using CSharpScript.Game.Module.UiCamera;
 using CSharpScript.Game.Module.UiComponent;
 using CSharpScript.Game.Module.Util;
@@ -24,52 +26,10 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.RoleUi;
 
-public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
+public class RoleRootView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 {
-	[Serializable]
 	[CompilerGenerated]
-	private sealed class _003C_003Ec
-	{
-		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
-
-		public static Action _003C_003E9__49_0;
-
-		public static Action _003C_003E9__52_0;
-
-		public static Action _003C_003E9__63_0;
-
-		public static Predicate<string> _003C_003E9__73_0;
-
-		public static TTimerAction _003C_003E9__90_0;
-
-		internal void _003CRefreshTabListAsync_003Eb__49_0()
-		{
-			UiLayer.Instance.SetShowMaskLayer("RefreshTabListAsync", show: false);
-		}
-
-		internal void _003COnRoleSelectAsync_003Eb__52_0()
-		{
-			UiLayer.Instance.SetShowMaskLayer("SelectRoleByDataIdAsync", show: false);
-		}
-
-		internal void _003CRefreshTabHelpId_003Eb__63_0()
-		{
-			HelpController.Instance.OpenHelpById(PhantomBattleConfig.Instance.GetPhantomEquipHelpGroupId());
-		}
-
-		internal bool _003CGetGuideUiItemAndUiItemForShowEx_003Eb__73_0(string param)
-		{
-			return int.Parse(param) == PlayerInfoModel.Instance.GetPlayerRoleId();
-		}
-
-		internal void _003CRefreshRoleCameraConfig_003Eb__90_0(float _)
-		{
-			UiSceneUtils.SetSceneFloorReflection(isShow: false, isForce: false);
-		}
-	}
-
-	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass47_0
+	private sealed class _003C_003Ec__DisplayClass52_0
 	{
 		public IReadOnlyList<int> roleIdList;
 
@@ -82,7 +42,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 			//IL_007e: Expected Obj, but got Unknown
 			UiLayer.Instance.SetShowMaskLayer("RefreshRoleListAsync", show: false);
-			int index = Array.IndexOf(roleIdList.ToArray(), targetRoleId);
+			int index = Array.IndexOf(NoLinq.ToArray<int>((IEnumerable<int>)roleIdList), targetRoleId);
 			RoleListItem targetItem = _003C_003E4__this.RoleListComponent?.GetSelfScrollView()?.GetScrollItemByIndex(index);
 			if (targetItem != null)
 			{
@@ -95,7 +55,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	}
 
 	[CompilerGenerated]
-	private sealed class _003C_003Ec__DisplayClass54_0
+	private sealed class _003C_003Ec__DisplayClass59_0
 	{
 		public EUiTabViewName tabViewName;
 
@@ -107,7 +67,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitRoleDevelopEntranceItem_003Ed__32 : IAsyncStateMachine
+	private struct _003CInitRoleDevelopEntranceItem_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -142,7 +102,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitRoleDevelopEntranceItem_003Ed__32>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitRoleDevelopEntranceItem_003Ed__36>(ref val2, ref this);
 						return;
 					}
 				}
@@ -185,7 +145,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__31 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__35 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -258,17 +218,19 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__35>(ref val, ref this);
 						return;
 					}
 					goto IL_0133;
 				}
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleRootView")));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleRootView")));
 				goto end_IL_000e;
 				IL_019e:
 				val.GetResult();
 				roleRootView.RoleViewAgent.RoleViewState = ERoleViewState.External;
 				roleRootView.TsUiSceneRoleActor = UiSceneManager.Instance.InitRoleSystemRoleActor(EUiModelUseWay.RoleInRoleView);
+				roleRootView.SetOrnamentFollowRoleVisibility();
+				roleRootView.ConfigureRoleViewMipStrategy();
 				AudioController.Instance.SetSwitch("actor_ui_switch", "sys_ui", (AActor)(object)roleRootView.TsUiSceneRoleActor);
 				roleRootView.CurSelectTabView = roleRootView.RoleViewAgent.GetCurSelectTabName();
 				roleRootView.RefreshRoleSystemModeUiParam();
@@ -283,7 +245,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__1 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__31>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__35>(ref val, ref this);
 					return;
 				}
 				goto IL_019e;
@@ -320,7 +282,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnRoleSelectAsync_003Ed__52 : IAsyncStateMachine
+	private struct _003COnRoleSelectAsync_003Ed__57 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -373,7 +335,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnRoleSelectAsync_003Ed__52>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnRoleSelectAsync_003Ed__57>(ref val2, ref this);
 						return;
 					}
 				}
@@ -417,7 +379,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshRoleListAsync_003Ed__46 : IAsyncStateMachine
+	private struct _003CRefreshRoleListAsync_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -451,7 +413,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshRoleListAsync_003Ed__46>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshRoleListAsync_003Ed__51>(ref val2, ref this);
 						return;
 					}
 				}
@@ -494,7 +456,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshTabListAsync_003Ed__49 : IAsyncStateMachine
+	private struct _003CRefreshTabListAsync_003Ed__54 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -560,7 +522,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabListAsync_003Ed__49>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshTabListAsync_003Ed__54>(ref val3, ref this);
 						return;
 					}
 				}
@@ -624,7 +586,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSelectRoleOutside_003Ed__55 : IAsyncStateMachine
+	private struct _003CSelectRoleOutside_003Ed__60 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -667,7 +629,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSelectRoleOutside_003Ed__55>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSelectRoleOutside_003Ed__60>(ref val, ref this);
 						return;
 					}
 					goto IL_0088;
@@ -708,7 +670,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSelectRoleTabOutSide_003Ed__54 : IAsyncStateMachine
+	private struct _003CSelectRoleTabOutSide_003Ed__59 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -720,7 +682,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 		public int roleId;
 
-		private _003C_003Ec__DisplayClass54_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass59_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -748,7 +710,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass54_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass59_0();
 					_003C_003E8__1.tabViewName = tabViewName;
 					CustomPromise<bool> stopPromise = new CustomPromise<bool>();
 					UniTask val = UniTask.WhenAll(new UniTask[3]
@@ -762,7 +724,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSelectRoleTabOutSide_003Ed__54>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CSelectRoleTabOutSide_003Ed__59>(ref val2, ref this);
 						return;
 					}
 				}
@@ -810,7 +772,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowShowTagTips_003Ed__116 : IAsyncStateMachine
+	private struct _003CShowShowTagTips_003Ed__127 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -853,7 +815,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowShowTagTips_003Ed__116>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowShowTagTips_003Ed__127>(ref val2, ref this);
 						return;
 					}
 				}
@@ -900,7 +862,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CTryRequestTrialRoleInfo_003Ed__33 : IAsyncStateMachine
+	private struct _003CTryRequestTrialRoleInfo_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -960,7 +922,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTryRequestTrialRoleInfo_003Ed__33>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CTryRequestTrialRoleInfo_003Ed__37>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1011,7 +973,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CUpdateRoleListAndScrollAsync_003Ed__47 : IAsyncStateMachine
+	private struct _003CUpdateRoleListAndScrollAsync_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1021,7 +983,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 		public RoleRootView _003C_003E4__this;
 
-		private _003C_003Ec__DisplayClass47_0 _003C_003E8__1;
+		private _003C_003Ec__DisplayClass52_0 _003C_003E8__1;
 
 		private Awaiter _003C_003Eu__1;
 
@@ -1044,7 +1006,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				Awaiter val2;
 				if (num != 0)
 				{
-					_003C_003E8__1 = new _003C_003Ec__DisplayClass47_0();
+					_003C_003E8__1 = new _003C_003Ec__DisplayClass52_0();
 					_003C_003E8__1.targetRoleId = targetRoleId;
 					_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 					UiLayer.Instance.SetShowMaskLayer("RefreshRoleListAsync", show: true);
@@ -1053,9 +1015,9 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 						//IL_007e: Expected Obj, but got Unknown
-						_003C_003Ec__DisplayClass47_0 obj = _003C_003E8__1;
+						_003C_003Ec__DisplayClass52_0 obj = _003C_003E8__1;
 						UiLayer.Instance.SetShowMaskLayer("RefreshRoleListAsync", show: false);
-						int index = Array.IndexOf(_003C_003E8__1.roleIdList.ToArray(), _003C_003E8__1.targetRoleId);
+						int index = Array.IndexOf(NoLinq.ToArray<int>((IEnumerable<int>)_003C_003E8__1.roleIdList), _003C_003E8__1.targetRoleId);
 						RoleListItem targetItem = _003C_003E8__1._003C_003E4__this.RoleListComponent?.GetSelfScrollView()?.GetScrollItemByIndex(index);
 						if (targetItem != null)
 						{
@@ -1070,7 +1032,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateRoleListAndScrollAsync_003Ed__47>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateRoleListAndScrollAsync_003Ed__52>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1152,6 +1114,14 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private UiCameraLogicComponent? UiCameraLogicComponent;
 
+	private const int ReflectionRefreshFrameCount = 2;
+
+	private UiModelBase? RoleReflectionModel;
+
+	private bool RoleReflectionRefreshPending;
+
+	private int RoleReflectionReadyFrame = -1;
+
 	private RoleViewAgent? RoleViewAgent;
 
 	private readonly Queue<OperationParam> ViewOperationQueue = new Queue<OperationParam>(4);
@@ -1165,6 +1135,22 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	private DynamicMaskButton? ShowTagTipsMaskButton;
 
 	private Nullable CurrentDragPosition;
+
+	private RoleViewMipPreload? RoleMipPreload;
+
+	private TimerHandle? RoleMipPreloadTimer;
+
+	private UiModelBase? RoleMipPreloadModel;
+
+	private USkeletalMeshComponent? RoleMipPreloadMesh;
+
+	private readonly List<string> RoleMipPreloadTabs = new List<string>();
+
+	private string? RoleMipPreloadCurrentTab;
+
+	private int RoleMipPreloadCameraVersion = -1;
+
+	private UiRoleLoadComponent? RoleViewMipLoadComponent;
 
 	private bool IsLock => Operating;
 
@@ -1224,45 +1210,45 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__31))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__35))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__31 obj = default;
+		_003COnBeforeStartAsync_003Ed__35 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__35>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitRoleDevelopEntranceItem_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CInitRoleDevelopEntranceItem_003Ed__36))]
 	private UniTask InitRoleDevelopEntranceItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitRoleDevelopEntranceItem_003Ed__32 obj = default;
+		_003CInitRoleDevelopEntranceItem_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitRoleDevelopEntranceItem_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitRoleDevelopEntranceItem_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CTryRequestTrialRoleInfo_003Ed__33))]
+	[AsyncStateMachine(typeof(_003CTryRequestTrialRoleInfo_003Ed__37))]
 	private UniTask TryRequestTrialRoleInfo()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CTryRequestTrialRoleInfo_003Ed__33 obj = default;
+		_003CTryRequestTrialRoleInfo_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CTryRequestTrialRoleInfo_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003CTryRequestTrialRoleInfo_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1275,7 +1261,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(trialRoleId);
 			if (roleDataById == null)
 			{
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)72, "角色数据不存在", new ReadOnlySpan<(string, object)>(("角色Id", (object)trialRoleId)));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)72, "角色数据不存在", new ReadOnlySpan<(string, object)>(("角色Id", (object)trialRoleId)));
 				continue;
 			}
 			TrialRoleInfo value = RoleConfig.Instance.GetTrialRoleConfig(trialRoleId).Value;
@@ -1300,7 +1286,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(item);
 			if (roleDataById == null)
 			{
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)72, "角色数据不存在", new ReadOnlySpan<(string, object)>(("角色Id", (object)item)));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)72, "角色数据不存在", new ReadOnlySpan<(string, object)>(("角色Id", (object)item)));
 			}
 			else
 			{
@@ -1318,15 +1304,27 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			{
 				TsUiSceneRoleActor = roleSystemRoleActor;
 			}
+			ConfigureRoleViewMipStrategy();
 			return;
 		}
 		CanHandleLoadScene = false;
 		if (TsUiSceneRoleActor == null)
 		{
 			TsUiSceneRoleActor = UiSceneManager.Instance.InitRoleSystemRoleActor(EUiModelUseWay.RoleInRoleView);
+			SetOrnamentFollowRoleVisibility();
 		}
+		ConfigureRoleViewMipStrategy();
 		LoadFloorEffect();
 		(TsUiSceneRoleActor.Model?.CheckGetComponent<UiModelActorComponent>())?.SetTransformByTag("RoleCase");
+	}
+
+	private void SetOrnamentFollowRoleVisibility()
+	{
+		UiRoleOrnamentComponent uiRoleOrnamentComponent = TsUiSceneRoleActor?.Model?.CheckGetComponent<UiRoleOrnamentComponent>();
+		if (uiRoleOrnamentComponent != null)
+		{
+			uiRoleOrnamentComponent.FollowRoleVisibility = true;
+		}
 	}
 
 	protected override void OnHandleLoadScene()
@@ -1345,6 +1343,9 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	protected override void OnBeforeShow()
 	{
 		HandleLoadScene();
+		UiCameraLogicComponent = UiCameraModel.Instance.GetOrCreateCamera().GetUiCameraComponent<UiCameraLogicComponent>();
+		SetRoleReflectionModel(TsUiSceneRoleActor?.Model);
+		RequestRoleReflectionRefresh();
 		RefreshRoleList();
 		TabViewComponent?.SetCurrentTabViewState(bShow: true);
 	}
@@ -1416,32 +1417,32 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshRoleListAsync_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CRefreshRoleListAsync_003Ed__51))]
 	protected UniTask RefreshRoleListAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshRoleListAsync_003Ed__46 obj = default;
+		_003CRefreshRoleListAsync_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshRoleListAsync_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshRoleListAsync_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CUpdateRoleListAndScrollAsync_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CUpdateRoleListAndScrollAsync_003Ed__52))]
 	private UniTask UpdateRoleListAndScrollAsync(int targetRoleId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CUpdateRoleListAndScrollAsync_003Ed__47 obj = default;
+		_003CUpdateRoleListAndScrollAsync_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.targetRoleId = targetRoleId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CUpdateRoleListAndScrollAsync_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CUpdateRoleListAndScrollAsync_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1461,17 +1462,17 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshTabListAsync_003Ed__49))]
+	[AsyncStateMachine(typeof(_003CRefreshTabListAsync_003Ed__54))]
 	protected UniTask RefreshTabListAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshTabListAsync_003Ed__49 obj = default;
+		_003CRefreshTabListAsync_003Ed__54 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshTabListAsync_003Ed__49>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshTabListAsync_003Ed__54>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1511,17 +1512,17 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnRoleSelectAsync_003Ed__52))]
+	[AsyncStateMachine(typeof(_003COnRoleSelectAsync_003Ed__57))]
 	protected UniTask OnRoleSelectAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnRoleSelectAsync_003Ed__52 obj = default;
+		_003COnRoleSelectAsync_003Ed__57 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnRoleSelectAsync_003Ed__52>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnRoleSelectAsync_003Ed__57>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1533,34 +1534,34 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		UniTaskExtensions.ContinueWith(SelectRoleTabOutSide(tabViewName, roleId), (Action)Unlock);
 	}
 
-	[AsyncStateMachine(typeof(_003CSelectRoleTabOutSide_003Ed__54))]
+	[AsyncStateMachine(typeof(_003CSelectRoleTabOutSide_003Ed__59))]
 	protected UniTask SelectRoleTabOutSide(EUiTabViewName tabViewName, int roleId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSelectRoleTabOutSide_003Ed__54 obj = default;
+		_003CSelectRoleTabOutSide_003Ed__59 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.tabViewName = tabViewName;
 		obj.roleId = roleId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSelectRoleTabOutSide_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSelectRoleTabOutSide_003Ed__59>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSelectRoleOutside_003Ed__55))]
+	[AsyncStateMachine(typeof(_003CSelectRoleOutside_003Ed__60))]
 	protected UniTask SelectRoleOutside(int roleId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CSelectRoleOutside_003Ed__55 obj = default;
+		_003CSelectRoleOutside_003Ed__60 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.roleId = roleId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSelectRoleOutside_003Ed__55>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSelectRoleOutside_003Ed__60>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1682,16 +1683,21 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
 		ClickTimes++;
 		LastClickTime = Time.Instance.Now;
 		UiDynamicTab data = TabDataList[index];
 		EUiTabViewName eUiTabViewName = (EUiTabViewName)data.ChildViewName;
+		if (CurSelectTabView != eUiTabViewName)
+		{
+			StopAttributeNatureAudio("TabChanged");
+		}
 		RoleTabItem tabItemByIndex = TabComponent.GetTabItemByIndex(index);
 		if (CurSelectTabView.HasValue)
 		{
 			RoleViewAgent.SetPreSelectTabName(CurSelectTabView);
 		}
+		RequestRoleViewMipPreload(eUiTabViewName.ToString());
 		TabViewComponent.ToggleCallBack(data, eUiTabViewName, tabItemByIndex, RoleViewAgent);
 		RoleViewAgent.SetCurSelectTabName(eUiTabViewName);
 		CurSelectTabIndex = index;
@@ -1796,7 +1802,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "加载level sequence失败:", new ReadOnlySpan<(string, object)>(("sequencePath", (object)sequencePath)));
+					Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "加载level sequence失败:", new ReadOnlySpan<(string, object)>(("sequencePath", (object)sequencePath)));
 				}
 				LevelSequenceActorLoadStatus[tabIndex] = 0;
 			}), 100, MemoryTag);
@@ -1846,7 +1852,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			UCineCameraComponent? cineCameraComponent = camera.CineCameraComponent;
 			if (cineCameraComponent != null && ((UnrealObject)cineCameraComponent).IsValid() && lastHandleData.Refresh(instance) && !((UnrealScriptStructProxy)(object)lastHandleData.GetUiCameraAnimationConfig() == (UnrealScriptStructProxy)null) && !mode.PushCameraHandle(lastHandleData, lastHandleData, blend: true, playSequence: false, "1001"))
 			{
-				Log.Instance.Warn((ELogModule)67, (ELogAuthor)59, "手柄重置角色Ui镜头失败，当前镜头不可重置", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)69, (ELogAuthor)59, "手柄重置角色Ui镜头失败，当前镜头不可重置", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -1888,7 +1894,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		//IL_0371: Expected Obj, but got Unknown
 		if (IsLock)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)44, "异步操作执行过程中不能触发引导", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)44, "异步操作执行过程中不能触发引导", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (configParams[0] == "Rover")
@@ -1925,14 +1931,14 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			GenericLayout<RoleTabItem, CommonTabItemData> layout = TabComponent.GetTabComponent().GetLayout();
 			if (layout == null)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 				return null;
 			}
 			int index = int.Parse(configParams[1]);
 			RoleTabItem layoutItemByIndex = layout.GetLayoutItemByIndex(index);
 			if (layoutItemByIndex == null)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)44, "Layout加载未完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)44, "Layout加载未完成", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			return new UUIItem[2]
@@ -1956,13 +1962,13 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		int num2 = RoleListComponent?.FindDisplayIndex((int id) => id == roleId) ?? (-1);
 		if (num2 < 0)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "角色界面聚焦引导的额外参数配置有误, 找不到角色Id", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "角色界面聚焦引导的额外参数配置有误, 找不到角色Id", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		RoleListItem targetItem2 = RoleListComponent?.GetSelfScrollView()?.GetScrollItemByIndex(num2);
 		if (targetItem2 == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)44, "角色界面聚焦引导的额外参数配置有误, 找不到角色Id", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)44, "角色界面聚焦引导的额外参数配置有误, 找不到角色Id", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		TimerSystem.Instance.Next((TTimerAction)((float _) =>
@@ -1972,7 +1978,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		UUIItem val2 = targetItem2.RoleIconItem?.GetRootItem();
 		if (val2 == null)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)44, "角色界面聚焦引导的额外参数配置有误, 找不到角色Id", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)44, "角色界面聚焦引导的额外参数配置有误, 找不到角色Id", new ReadOnlySpan<(string, object)>(("roleId", (object)roleId)));
 			return null;
 		}
 		return new UUIItem[2] { val2, val2 };
@@ -2013,6 +2019,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected void RoleListClick()
 	{
+		StopAttributeNatureAudio("RoleSelectionOpen");
 		UiManager.Instance.OpenView(EUiViewName.RoleSelectionView, RoleViewAgent);
 	}
 
@@ -2130,7 +2137,7 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void OnActivateUiCameraAnimationHandle(UiCameraHandleData handleData)
 	{
-		if (CheckCameraViewNameInTabView(handleData.GetViewName()))
+		if (IsShowOrShowing && !CanHandleLoadScene && CheckCameraViewNameInTabView(handleData.GetViewName()))
 		{
 			CSharpScript.Game.Module.UiCamera.UiCamera orCreateCamera = UiCameraModel.Instance.GetOrCreateCamera();
 			UiCameraInputComponent = orCreateCamera.GetUiCameraComponent<UiCameraInputComponent>();
@@ -2141,15 +2148,14 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	private void RefreshRoleCameraConfig()
 	{
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0133: Expected Obj, but got Unknown
-		if (UiCameraInputComponent == null || UiCameraLogicComponent == null)
+		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0137: Expected Obj, but got Unknown
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		if (!IsShowOrShowing || CanHandleLoadScene || UiCameraInputComponent == null || UiCameraLogicComponent == null)
 		{
 			return;
 		}
@@ -2176,18 +2182,103 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			UiCameraInputComponent.ResumeTick();
 			return;
 		}
-		TimerSystemInstance instance = TimerSystem.Instance;
-		TTimerAction val = _003C_003Ec._003C_003E9__90_0;
-		if (val == null)
+		TimerSystem.Instance.Next((TTimerAction)((float _) =>
 		{
-			TTimerAction val2 = (float _) =>
+			if (IsShowOrShowing && RoleReflectionModel != null && UiCameraLogicComponent != null && !CanCameraInput)
 			{
-				UiSceneUtils.SetSceneFloorReflection(isShow: false, isForce: false);
-			};
-			_003C_003Ec._003C_003E9__90_0 = val2;
-			val = val2;
+				UiSceneUtils.SetSceneFloorReflection(ShouldSkipRoleReflectionOff(), isForce: false);
+			}
+		}), (Stat)null, (string)null);
+	}
+
+	private void SetRoleReflectionModel(UiModelBase? model)
+	{
+		if (RoleReflectionModel != model)
+		{
+			if (RoleReflectionModel != null)
+			{
+				EventSystem.Instance.RemoveWithTarget(RoleReflectionModel, EEventName.BeforeUiModelLoadStart, RequestRoleReflectionRefresh);
+			}
+			RoleReflectionModel = model;
+			if (model != null)
+			{
+				EventSystem.Instance.AddWithTarget(model, EEventName.BeforeUiModelLoadStart, RequestRoleReflectionRefresh);
+			}
 		}
-		instance.Next(val, (Stat)null, (string)null);
+	}
+
+	private void RequestRoleReflectionRefresh()
+	{
+		if (IsShowOrShowing && RoleReflectionModel != null)
+		{
+			RoleReflectionRefreshPending = true;
+			RoleReflectionReadyFrame = -1;
+			UiCameraLogicComponent?.SetKeepFloorReflection(ShouldSkipRoleReflectionOff());
+		}
+	}
+
+	private bool ShouldSkipRoleReflectionOff()
+	{
+		if (!IsShowOrShowing || RoleReflectionModel == null)
+		{
+			return false;
+		}
+		if (UiRoleUtils.IsAlwaysEnableReflectionRole(RoleReflectionModel.GetComponent<UiRoleDataComponent>()?.RoleConfigId ?? 0))
+		{
+			return true;
+		}
+		UiModelDataComponent component = RoleReflectionModel.GetComponent<UiModelDataComponent>();
+		if (!RoleReflectionRefreshPending || component == null)
+		{
+			return false;
+		}
+		return component.GetModelLoadState() switch
+		{
+			EUiModelLoadState.LoadComplete => component.GetVisible(), 
+			EUiModelLoadState.IsLoading => component.GetLoadingVisible() != false, 
+			_ => false, 
+		};
+	}
+
+	protected override void OnTick(float delta)
+	{
+		if (!IsShowOrShowing || RoleReflectionModel == null)
+		{
+			return;
+		}
+		CSharpScript.Game.Module.UiCamera.UiCamera? camera = UiCameraModel.Instance.Camera;
+		if (camera == null || !camera.IsEntered)
+		{
+			return;
+		}
+		UiModelDataComponent component = RoleReflectionModel.GetComponent<UiModelDataComponent>();
+		EUiModelLoadState eUiModelLoadState = component?.GetModelLoadState() ?? EUiModelLoadState.None;
+		if (eUiModelLoadState != EUiModelLoadState.None)
+		{
+			if (eUiModelLoadState != EUiModelLoadState.LoadComplete || !component.GetVisible())
+			{
+				RoleReflectionRefreshPending = true;
+				RoleReflectionReadyFrame = -1;
+				UiCameraLogicComponent?.SetKeepFloorReflection(ShouldSkipRoleReflectionOff());
+				return;
+			}
+			if (!RoleReflectionRefreshPending)
+			{
+				return;
+			}
+			UiCameraLogicComponent?.SetKeepFloorReflection(state: true);
+			if (RoleReflectionReadyFrame < 0)
+			{
+				RoleReflectionReadyFrame = Time.Instance.Frame;
+			}
+			if (Time.Instance.Frame - RoleReflectionReadyFrame <= 2)
+			{
+				return;
+			}
+		}
+		RoleReflectionRefreshPending = false;
+		RoleReflectionReadyFrame = -1;
+		UiCameraLogicComponent?.SetKeepFloorReflection(ShouldSkipRoleReflectionOff());
 	}
 
 	private bool CheckCanCameraInput()
@@ -2338,6 +2429,9 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnBeforeHide()
 	{
+		StopAttributeNatureAudio("RoleRootHide");
+		ClearRoleReflection();
+		ClearRoleViewMipStrategy();
 		RemoveCameraEventListener();
 		CanCameraInput = false;
 		if (ShowSequencePlayer != null)
@@ -2365,17 +2459,35 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 
 	protected override void OnBeforeDestroy()
 	{
+		StopAttributeNatureAudio("RoleRootDestroy");
+		ClearRoleReflection();
+		ClearRoleViewMipStrategy();
 		UnBindRedDot();
 		EventSystem.Instance.Remove(EEventName.SelectRoleTabOutside, (Delegate)new Action<EUiTabViewName, int>(OnSelectRoleTabOutside));
 		EventSystem.Instance.Remove(EEventName.RoleDevTargetRoleIdChange, (Action)OnRoleDevTargetRoleIdChange);
 		ShowTagTipsMaskButton?.Destroy();
 	}
 
+	private void StopAttributeNatureAudio(string reason)
+	{
+		(TabViewComponent?.GetTabViewByTabKey(EUiTabViewName.RoleAttributeTabView) as RoleAttributeTabView)?.StopNatureAudio(reason);
+	}
+
+	private void ClearRoleReflection()
+	{
+		SetRoleReflectionModel(null);
+		RoleReflectionRefreshPending = false;
+		RoleReflectionReadyFrame = -1;
+		UiCameraLogicComponent?.SetKeepFloorReflection(state: false);
+	}
+
 	private void HandleReleaseScene()
 	{
+		ClearRoleReflection();
 		if (!CanHandleLoadScene)
 		{
 			CanHandleLoadScene = true;
+			ClearRoleViewMipStrategy();
 			if (EffectSystem.Instance.IsValid(FloorEffect))
 			{
 				EffectSystem.Instance.StopEffectById(FloorEffect, "[RoleRootView.HandleReleaseScene]", immediately: false);
@@ -2499,17 +2611,17 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CShowShowTagTips_003Ed__116))]
+	[AsyncStateMachine(typeof(_003CShowShowTagTips_003Ed__127))]
 	private UniTask ShowShowTagTips()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowShowTagTips_003Ed__116 obj = default;
+		_003CShowShowTagTips_003Ed__127 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowShowTagTips_003Ed__116>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowShowTagTips_003Ed__127>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2529,5 +2641,277 @@ public class RoleRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 		{
 			HideShowTagTips();
 		}
+	}
+
+	private void StartRoleViewMipPreload()
+	{
+		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Expected Obj, but got Unknown
+		if (RoleViewMipSettings.IsMipRequestEnabled() && RoleMipPreloadTimer == null)
+		{
+			RoleMipPreloadModel = TsUiSceneRoleActor?.Model;
+			if (RoleMipPreloadModel != null)
+			{
+				RoleMipPreload = new RoleViewMipPreload(CreateRoleViewMipPreloadRequest);
+				EventSystem.Instance.AddWithTarget(RoleMipPreloadModel, EEventName.BeforeUiModelLoadStart, ResetRoleViewMipPreload);
+				RoleMipPreloadTimer = TimerSystem.RealTimeInstance.Forever((TTimerAction)TickRoleViewMipPreload, 100f, 1f, (Stat)null, "RoleViewMipPreload", true);
+			}
+		}
+	}
+
+	private void RequestRoleViewMipPreload(string tabName)
+	{
+		RoleMipPreload?.Request(tabName);
+	}
+
+	private void ResetRoleViewMipPreload()
+	{
+		RoleMipPreload?.Clear();
+		RoleMipPreloadMesh = null;
+		RoleMipPreloadCurrentTab = null;
+		RoleMipPreloadCameraVersion = -1;
+	}
+
+	private void TickRoleViewMipPreload(float deltaMs)
+	{
+		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+		TsUiSceneRoleActor tsUiSceneRoleActor = TsUiSceneRoleActor;
+		if (IsDestroyOrDestroying || !RoleViewMipSettings.IsMipRequestEnabled() || tsUiSceneRoleActor == null || !((UnrealObject)tsUiSceneRoleActor).IsValid() || tsUiSceneRoleActor.Model != RoleMipPreloadModel || tsUiSceneRoleActor != UiSceneManager.Instance.GetRoleSystemRoleActor() || UKismetSystemLibrary.GetConsoleVariableIntValue("r.Streaming.KuroMipStreamer") == 0 || UKismetSystemLibrary.GetConsoleVariableIntValue("r.TextureStreaming") == 0)
+		{
+			StopRoleViewMipPreload();
+			return;
+		}
+		UiModelDataComponent uiModelDataComponent = tsUiSceneRoleActor.Model?.GetComponent<UiModelDataComponent>();
+		CSharpScript.Game.Module.UiCamera.UiCamera uiCamera = UiCameraModel.Instance.UiCamera;
+		UiCameraNormalMode uiCameraNormalMode = uiCamera?.GetMode<UiCameraNormalMode>();
+		if (!IsShowOrShowing || uiModelDataComponent == null || uiModelDataComponent.GetModelLoadState() != EUiModelLoadState.LoadComplete || !uiModelDataComponent.GetVisible() || uiCamera == null || uiCamera.CurrentMode != EUiCameraMode.Normal || uiCameraNormalMode == null || uiCameraNormalMode.IsPlayingSequence || uiCameraNormalMode.IsPlayingBlendInSequence || uiCameraNormalMode.IsCameraOutputTakenOverBySequence())
+		{
+			ResetRoleViewMipPreload();
+			return;
+		}
+		USkeletalMeshComponent val = tsUiSceneRoleActor.Model?.GetComponent<UiModelActorComponent>()?.MainMeshComponent;
+		if (val == null || !((UnrealObject)val).IsValid())
+		{
+			ResetRoleViewMipPreload();
+			return;
+		}
+		if (val != RoleMipPreloadMesh)
+		{
+			ResetRoleViewMipPreload();
+			RoleMipPreloadMesh = val;
+		}
+		string text = RoleViewAgent?.GetCurSelectTabName()?.ToString();
+		int stateVersion = uiCameraNormalMode.GetComponent<UiCameraLogicComponent>().GetStateVersion();
+		if (text != null && RoleMipPreloadCurrentTab != null && (text != RoleMipPreloadCurrentTab || stateVersion != RoleMipPreloadCameraVersion))
+		{
+			RequestRoleViewMipPreload(text);
+		}
+		RoleMipPreloadCurrentTab = text;
+		RoleMipPreloadCameraVersion = stateVersion;
+		RoleMipPreloadTabs.Clear();
+		foreach (UiDynamicTab tabData in TabDataList)
+		{
+			UiDynamicTab current = tabData;
+			RoleMipPreloadTabs.Add(((EUiTabViewName)current.ChildViewName).ToString());
+		}
+		RoleMipPreload?.Tick(deltaMs, RoleMipPreloadTabs);
+	}
+
+	private TargetMipRequest? CreateRoleViewMipPreloadRequest(string tabName)
+	{
+		TargetMipRequestView view = ResolveRoleViewMipPreloadView(tabName);
+		if (view == null)
+		{
+			return null;
+		}
+		return RoleViewMipLoadComponent?.CreateRoleViewMipPreloadRequest(tabName, () => (RoleViewAgent?.GetCurSelectTabName()?.ToString() == tabName) ? ResolveRoleViewMipPreloadView(tabName) : view);
+	}
+
+	private TargetMipRequestView? ResolveRoleViewMipPreloadView(string tabName)
+	{
+		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0192: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0199: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
+		UiCameraModel instance = UiCameraModel.Instance;
+		UiCameraNormalMode uiCameraNormalMode = instance.UiCamera?.GetMode<UiCameraNormalMode>();
+		if (RoleViewAgent?.GetCurSelectTabName()?.ToString() == tabName && instance.CurrentHandle != null && uiCameraNormalMode?.TryGetLastAppliedData() == instance.CurrentHandle)
+		{
+			TargetMipRequestView targetMipRequestView = ResolveRoleViewMipView();
+			if (targetMipRequestView != null && targetMipRequestView.DisplayStateVerified)
+			{
+				return targetMipRequestView;
+			}
+		}
+		UCineCameraComponent val = instance.UiCamera?.CineCameraComponent;
+		string handleNameByView = instance.GetHandleNameByView(tabName);
+		if (val == null || !((UnrealObject)val).IsValid() || string.IsNullOrEmpty(handleNameByView))
+		{
+			return null;
+		}
+		UiCameraHandleData uiCameraHandleData = UiCameraUtil.CreateHandleData(handleNameByView, tabName);
+		if (uiCameraHandleData == null || (uiCameraHandleData.GetType() != typeof(UiCameraConfigHandleData) && uiCameraHandleData.GetType() != typeof(UiCameraActorTagHandleData)) || !uiCameraHandleData.Refresh(instance))
+		{
+			return null;
+		}
+		SUiCameraAnimationSettings uiCameraAnimationConfig = uiCameraHandleData.GetUiCameraAnimationConfig();
+		if (!((UnrealScriptStructProxy)(object)uiCameraAnimationConfig == (UnrealScriptStructProxy)null) && !uiCameraHandleData.ShouldSkipApply() && !uiCameraHandleData.GetTargetArmCollisionTest() && !uiCameraAnimationConfig.IsTrack && (uiCameraHandleData.GetTargetType() == EUiCameraAnimationTargetType.None || (object)uiCameraHandleData.GetTargetActor() == TsUiSceneRoleActor))
+		{
+			TSoftObjectPtr<UObject> val2 = new TSoftObjectPtr<UObject>((FSoftObjectPtr)(object)uiCameraAnimationConfig.BlendInCameraSequence);
+			if (!UKismetSystemLibrary.IsValidSoftObjectReference(ref val2))
+			{
+				if (instance.CurrentHandle == null)
+				{
+					TSoftObjectPtr<UObject> val3 = new TSoftObjectPtr<UObject>((FSoftObjectPtr)(object)uiCameraAnimationConfig.BlendInSequence);
+					if (UKismetSystemLibrary.IsValidSoftObjectReference(ref val3))
+					{
+						goto IL_0186;
+					}
+				}
+				return CreateRoleViewMipView((UCameraComponent)(object)val, uiCameraHandleData.GetTargetLocation(), uiCameraHandleData.GetTargetRotation(), uiCameraHandleData.GetTargetArmOffsetLocation(), uiCameraHandleData.GetTargetArmOffsetRotation(), uiCameraHandleData.GetTargetArmLength(), uiCameraHandleData.GetTargetFieldOfView(), verified: true);
+			}
+		}
+		goto IL_0186;
+		IL_0186:
+		return null;
+	}
+
+	private void StopRoleViewMipPreload()
+	{
+		TimerHandle? roleMipPreloadTimer = RoleMipPreloadTimer;
+		if (roleMipPreloadTimer != null)
+		{
+			roleMipPreloadTimer.Remove();
+		}
+		RoleMipPreloadTimer = null;
+		if (RoleMipPreloadModel != null)
+		{
+			EventSystem.Instance.RemoveWithTarget(RoleMipPreloadModel, EEventName.BeforeUiModelLoadStart, ResetRoleViewMipPreload);
+		}
+		ResetRoleViewMipPreload();
+		RoleMipPreload = null;
+		RoleMipPreloadModel = null;
+		RoleMipPreloadTabs.Clear();
+	}
+
+	private void ConfigureRoleViewMipStrategy()
+	{
+		UiRoleLoadComponent uiRoleLoadComponent = TsUiSceneRoleActor?.Model?.GetComponent<UiRoleLoadComponent>();
+		if (uiRoleLoadComponent == RoleViewMipLoadComponent)
+		{
+			StartRoleViewMipPreload();
+			return;
+		}
+		ClearRoleViewMipStrategy();
+		RoleViewMipLoadComponent = uiRoleLoadComponent;
+		uiRoleLoadComponent?.SetRoleViewMipStrategy(ResolveRoleViewMipView);
+		StartRoleViewMipPreload();
+	}
+
+	private void ClearRoleViewMipStrategy()
+	{
+		StopRoleViewMipPreload();
+		RoleViewMipLoadComponent?.SetRoleViewMipStrategy(null);
+		RoleViewMipLoadComponent = null;
+	}
+
+	private TargetMipRequestView? ResolveRoleViewMipView()
+	{
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0163: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0171: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0271: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027f: Unknown result type (might be due to invalid IL or missing references)
+		TsUiSceneRoleActor tsUiSceneRoleActor = TsUiSceneRoleActor;
+		if (tsUiSceneRoleActor == null || !((UnrealObject)tsUiSceneRoleActor).IsValid() || tsUiSceneRoleActor != UiSceneManager.Instance.GetRoleSystemRoleActor())
+		{
+			return null;
+		}
+		EUiTabViewName? eUiTabViewName = RoleViewAgent?.GetCurSelectTabName();
+		if (!eUiTabViewName.HasValue)
+		{
+			return null;
+		}
+		UiCameraModel instance = UiCameraModel.Instance;
+		CSharpScript.Game.Module.UiCamera.UiCamera uiCamera = instance?.UiCamera;
+		UCineCameraComponent val = uiCamera?.CineCameraComponent;
+		if (val == null || !((UnrealObject)val).IsValid() || uiCamera.CurrentMode != EUiCameraMode.Normal)
+		{
+			return null;
+		}
+		string text = eUiTabViewName.Value.ToString();
+		string handleNameByView = instance.GetHandleNameByView(text);
+		if (string.IsNullOrEmpty(handleNameByView))
+		{
+			return null;
+		}
+		UiCameraHandleData currentHandle = instance.CurrentHandle;
+		UiCameraNormalMode mode = uiCamera.GetMode<UiCameraNormalMode>();
+		UiCameraHandleData uiCameraHandleData = mode.TryGetLastAppliedData();
+		bool flag = currentHandle is UiCameraConfigHandleData && !currentHandle.ShouldSkipApply() && currentHandle.GetViewId() == GetViewId() && currentHandle.GetViewName() == text && currentHandle.GetHandleName() == handleNameByView && (currentHandle.GetTargetType() == EUiCameraAnimationTargetType.None || (object)currentHandle.GetTargetActor() == tsUiSceneRoleActor);
+		if (flag && uiCameraHandleData == currentHandle)
+		{
+			UiCameraLogicComponent component = mode.GetComponent<UiCameraLogicComponent>();
+			return CreateRoleViewMipView((UCameraComponent)(object)val, component.DesiredLocation, component.DesiredRotation, component.DesiredArmOffsetLocation, component.DesiredArmOffsetRotation, component.DesiredArmLength, component.DesiredFieldOfView, !mode.IsBlending && !mode.IsPlayingSequence && !mode.IsPlayingBlendInSequence && !mode.IsCameraOutputTakenOverBySequence() && !component.DesiredArmCollisionTest);
+		}
+		UiCameraHandleData uiCameraHandleData2 = UiCameraUtil.CreateHandleData(handleNameByView, text);
+		if (!(uiCameraHandleData2 is UiCameraConfigHandleData) || uiCameraHandleData2.ShouldSkipApply() || !uiCameraHandleData2.Refresh(instance))
+		{
+			return null;
+		}
+		SUiCameraAnimationSettings uiCameraAnimationConfig = uiCameraHandleData2.GetUiCameraAnimationConfig();
+		int num;
+		if (uiCameraHandleData == null && ((currentHandle == null) | flag) && (UnrealScriptStructProxy)(object)uiCameraAnimationConfig != (UnrealScriptStructProxy)null && !uiCameraHandleData2.GetTargetArmCollisionTest() && !mode.IsBlending && !mode.IsPlayingSequence && !mode.IsPlayingBlendInSequence && !mode.IsCameraOutputTakenOverBySequence())
+		{
+			TSoftObjectPtr<UObject> val2 = new TSoftObjectPtr<UObject>((FSoftObjectPtr)(object)uiCameraAnimationConfig.BlendInCameraSequence);
+			if (!UKismetSystemLibrary.IsValidSoftObjectReference(ref val2))
+			{
+				TSoftObjectPtr<UObject> val3 = new TSoftObjectPtr<UObject>((FSoftObjectPtr)(object)uiCameraAnimationConfig.BlendInSequence);
+				num = ((!UKismetSystemLibrary.IsValidSoftObjectReference(ref val3)) ? 1 : 0);
+				goto IL_0264;
+			}
+		}
+		num = 0;
+		goto IL_0264;
+		IL_0264:
+		bool verified = (byte)num != 0;
+		return CreateRoleViewMipView((UCameraComponent)(object)val, uiCameraHandleData2.GetTargetLocation(), uiCameraHandleData2.GetTargetRotation(), uiCameraHandleData2.GetTargetArmOffsetLocation(), uiCameraHandleData2.GetTargetArmOffsetRotation(), uiCameraHandleData2.GetTargetArmLength(), uiCameraHandleData2.GetTargetFieldOfView(), verified);
+	}
+
+	private static TargetMipRequestView? CreateRoleViewMipView(UCameraComponent camera, FVectorDouble root, FRotator rotation, FVectorDouble armOffset, FRotator armRotation, float armLength, float fieldOfView, bool verified)
+	{
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		if (!float.IsFinite(fieldOfView) || fieldOfView <= 1f || fieldOfView >= 179f || !float.IsFinite(armLength) || armLength < 0f)
+		{
+			return null;
+		}
+		return new TargetMipRequestView
+		{
+			Camera = camera,
+			Root = new FVector((float)root.X, (float)root.Y, (float)root.Z),
+			Rotation = rotation,
+			ArmOffset = new FVector((float)armOffset.X, (float)armOffset.Y, (float)armOffset.Z),
+			ArmRotation = armRotation,
+			ArmLength = armLength,
+			FieldOfView = fieldOfView,
+			DisplayStateVerified = verified
+		};
 	}
 }

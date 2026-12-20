@@ -399,7 +399,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 		RemoveBuffByTag(tagIdByName, reason);
 	}
 
-	public void RemoveBuffByTag(int? tagId, string? reason = null, long? instigatorId = null)
+	public void RemoveBuffByTag(int? tagId, string? reason = null, long? instigatorId = null, IReadOnlyList<int>? excludeHandles = null)
 	{
 		if (!tagId.HasValue)
 		{
@@ -407,13 +407,13 @@ public class CharacterBuffComponent : BaseBuffComponent
 		}
 		if (HasBuffAuthority())
 		{
-			RemoveBuffByTagLocal(tagId.Value, reason, instigatorId);
+			RemoveBuffByTagLocal(tagId.Value, reason, instigatorId, excludeHandles);
 			return;
 		}
 		OrderRemoveBuffByTagsRequest val = OrderRemoveBuffByTagsRequest.Create();
 		val.TagIds.Add(tagId.Value);
 		val.InstigatorId = MathUtils.Instance.NumberToLong(instigatorId.GetValueOrDefault());
-		CombatNet.Instance.Call((ERequestMessageId)20210, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage? msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)22965, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -425,7 +425,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 				string nameByTagId = GameplayTagUtils.GetNameByTagId(tagId.Value);
 				foreach (ActiveBuffInternal value in BuffContainer.Values)
 				{
-					if (value.Config.GrantedTags != null)
+					if ((excludeHandles == null || !NoLinq.Contains<int>((IEnumerable<int>)excludeHandles, value.Handle)) && value.Config.GrantedTags != null)
 					{
 						bool flag = false;
 						int[] grantedTags = value.Config.GrantedTags;
@@ -542,7 +542,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 	{
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
 		if (buff == null)
 		{
 			return;
@@ -561,6 +561,16 @@ public class CharacterBuffComponent : BaseBuffComponent
 					RemoveBuffByTag(value, reason2);
 				}
 				TagComponent.RemoveTag(value);
+			}
+		}
+		if (config.RemoveBuffWithTags2 != null && config.RemoveBuffWithTags2.Length != 0 && HasBuffAuthority())
+		{
+			string reason3 = $"因为buff{buff.Id}(handle={buff.Handle})的RemoveBuffWithTags2导致移除";
+			List<int> excludeHandles = new List<int> { buff.Handle };
+			int[] removeBuffWithTags = config.RemoveBuffWithTags2;
+			foreach (int value2 in removeBuffWithTags)
+			{
+				RemoveBuffByTag(value2, reason3, null, excludeHandles);
 			}
 		}
 		if (isIterable)
@@ -687,7 +697,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 				val.ConfBuffId = MathUtils.Instance.NumberToLong(id.Value);
 			}
 		}
-		CombatNet.Instance.Send((EPushMessageId)17445, ((EntityComponent)this).Entity, (IMessage)(object)val, buff.PreMessageId, buff.MessageId, isServerRequest);
+		CombatNet.Instance.Send((EPushMessageId)24034, ((EntityComponent)this).Entity, (IMessage)(object)val, buff.PreMessageId, buff.MessageId, isServerRequest);
 	}
 
 	protected override void BroadcastActivateBuff(ActiveBuffInternal buff, bool on)
@@ -697,7 +707,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 			ActivateBuffPush val = ActivateBuffPush.Create();
 			val.Handle = buff.Handle;
 			val.On = on;
-			CombatNet.Instance.Send((EPushMessageId)16028, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)26852, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 
@@ -718,7 +728,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 				val.Duration = remainDuration;
 			}
 			val.Reason = reason ?? "";
-			CombatNet.Instance.Send((EPushMessageId)17747, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)25122, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 
@@ -732,7 +742,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 			val.IsPrematureRemoval = isPrematureRemoval;
 			val.Reason = reason ?? "";
 			val.InstigatorId = MathUtils.Instance.NumberToLong(instigatorId.GetValueOrDefault());
-			CombatNet.Instance.Send((EPushMessageId)29542, ((EntityComponent)this).Entity, (IMessage)(object)val, preMessageId, null, isServerRequest);
+			CombatNet.Instance.Send((EPushMessageId)20960, ((EntityComponent)this).Entity, (IMessage)(object)val, preMessageId, null, isServerRequest);
 		}
 	}
 
@@ -749,7 +759,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 		val.Reason = reason ?? "";
 		val.InstigatorId = MathUtils.Instance.NumberToLong(instigatorId.GetValueOrDefault());
 		WaitRemoveBuffResponse[buffId] = WaitRemoveBuffResponse.GetValueOrDefault(buffId, 0) + 1;
-		CombatNet.Instance.Call((ERequestMessageId)26903, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage? msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)27441, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
@@ -807,7 +817,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 				BulletContextId = MathUtils.Instance.BigIntToLong(param.BulletMessageId.Value)
 			};
 		}
-		CombatNet.Instance.Call((ERequestMessageId)21297, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage? msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)24344, ((EntityComponent)this).Entity, (IMessage)(object)val, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -840,7 +850,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 	{
 		RefreshBuffDurationPush val = RefreshBuffDurationPush.Create();
 		val.BuffIds.AddRange((IEnumerable<long>)buffIds);
-		CombatNet.Instance.Send((EPushMessageId)24982, ((EntityComponent)this).Entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)23990, ((EntityComponent)this).Entity, (IMessage)(object)val);
 	}
 
 	public void UpdateSysGrowBuff(Dictionary<EAttributeType, float> growList)
@@ -935,7 +945,7 @@ public class CharacterBuffComponent : BaseBuffComponent
 			BuffEffectPush val = BuffEffectPush.Create();
 			val.HandleId = num;
 			val.Index = index;
-			CombatNet.Instance.Send((EPushMessageId)26677, ((EntityComponent)this).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)17489, ((EntityComponent)this).Entity, (IMessage)(object)val);
 		}
 	}
 

@@ -193,5 +193,6 @@ public class BulletDataMain
 		Scale.Preload();
 		Obstacle.Preload();
 		Render.Preload();
+		Interact.Preload();
 	}
 }

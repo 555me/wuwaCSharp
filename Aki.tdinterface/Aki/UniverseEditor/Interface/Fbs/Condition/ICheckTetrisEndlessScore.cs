@@ -60,11 +60,6 @@ public struct ICheckTetrisEndlessScore : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckTetrisEndlessScore GetRootAsICheckTetrisEndlessScore(ByteBuffer _bb)
 	{
 		return GetRootAsICheckTetrisEndlessScore(_bb, default);
@@ -86,74 +81,5 @@ public struct ICheckTetrisEndlessScore : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckTetrisEndlessScore> CreateICheckTetrisEndlessScore(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int DungeonId = 0, ECompare Compare = ECompare.Eq, int TargetScore = 0)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddTargetScore(builder, TargetScore);
-		AddDungeonId(builder, DungeonId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckTetrisEndlessScore(builder);
-	}
-
-	public static void StartICheckTetrisEndlessScore(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDungeonId(FlatBufferBuilder builder, int dungeonId)
-	{
-		builder.AddInt(1, dungeonId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static void AddTargetScore(FlatBufferBuilder builder, int targetScore)
-	{
-		builder.AddInt(3, targetScore, 0);
-	}
-
-	public static Offset<ICheckTetrisEndlessScore> EndICheckTetrisEndlessScore(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckTetrisEndlessScore>(builder.EndTable());
-	}
-
-	public ICheckTetrisEndlessScoreT UnPack()
-	{
-		ICheckTetrisEndlessScoreT checkTetrisEndlessScoreT = new ICheckTetrisEndlessScoreT();
-		UnPackTo(checkTetrisEndlessScoreT);
-		return checkTetrisEndlessScoreT;
-	}
-
-	public void UnPackTo(ICheckTetrisEndlessScoreT _o)
-	{
-		_o.Type = Type;
-		_o.DungeonId = DungeonId;
-		_o.Compare = Compare;
-		_o.TargetScore = TargetScore;
-	}
-
-	public static Offset<ICheckTetrisEndlessScore> Pack(FlatBufferBuilder builder, ICheckTetrisEndlessScoreT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckTetrisEndlessScore(builder, _o.Type, _o.DungeonId, _o.Compare, _o.TargetScore);
 	}
 }

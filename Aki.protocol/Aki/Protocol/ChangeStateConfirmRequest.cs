@@ -11,11 +11,11 @@ public sealed class ChangeStateConfirmRequest : IMessage<ChangeStateConfirmReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmIdFieldNumber = 14;
+	public const int FsmIdFieldNumber = 5;
 
 	private int fsmId_;
 
-	public const int StateFieldNumber = 5;
+	public const int StateFieldNumber = 4;
 
 	private int state_;
 
@@ -153,12 +153,12 @@ public sealed class ChangeStateConfirmRequest : IMessage<ChangeStateConfirmReque
 	{
 		if (State != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(State);
 		}
 		if (FsmId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(FsmId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ChangeStateConfirmRequest : IMessage<ChangeStateConfirmReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 32u:
 				State = input.ReadInt32();
 				break;
-			case 112u:
+			case 40u:
 				FsmId = input.ReadInt32();
 				break;
 			}

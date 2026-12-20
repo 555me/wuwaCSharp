@@ -49,14 +49,6 @@ public class LoopTeleportVolumeController : ControllerBase
 
 	private bool LoopMapStreamingBudgetApplied;
 
-	private const long STREAMING_UPDATE_BOOST_FRAMES = 4L;
-
-	private long StreamingUpdateBoostEndFrame;
-
-	private int StreamingUpdateIntervalBeforeBoost = 4;
-
-	private Ticker? StreamingUpdateRestoreTicker;
-
 	private readonly Dictionary<int, List<ILoopTeleportClientLogicItemBase>?> ClientLogicCache = new Dictionary<int, List<ILoopTeleportClientLogicItemBase>>();
 
 	private readonly Dictionary<int, IConditionGroup?> ConditionGroupCache = new Dictionary<int, IConditionGroup>();
@@ -98,7 +90,7 @@ public class LoopTeleportVolumeController : ControllerBase
 	{
 		if (volume == null || !((UnrealObject)volume).IsValid())
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] SetVolumeEnabled 传入的 Volume 无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] SetVolumeEnabled 传入的 Volume 无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Log instance = Log.Instance;
@@ -108,7 +100,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		buffer[2] = ("RequestedEnabled", enabled);
 		buffer[3] = ("RuntimeCount", RuntimeVolumeDataMap.Count);
 		buffer[4] = ("AwaitingFirstTick", AwaitingFirstTick);
-		instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 收到循环 Volume 开关请求", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 收到循环 Volume 开关请求", (ReadOnlySpan<(string, object)>)buffer);
 		LoopVolumeRuntime loopVolumeRuntime = EnsureRuntime(volume);
 		if (loopVolumeRuntime != null && (!enabled || CanEnableVolume(volume)))
 		{
@@ -129,7 +121,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		buffer[1] = ("请求开启的 VolumeId", volume.GetVolumeId());
 		buffer[2] = ("已启用的 Actor", ((UnrealUObject)enabledVolume).GetName());
 		buffer[3] = ("已启用的 VolumeId", enabledVolume.GetVolumeId());
-		instance.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 已存在启用中的循环 Volume, 禁止同时开启多个, 拒绝本次开启", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 已存在启用中的循环 Volume, 禁止同时开启多个, 拒绝本次开启", (ReadOnlySpan<(string, object)>)buffer);
 		return false;
 	}
 
@@ -157,7 +149,7 @@ public class LoopTeleportVolumeController : ControllerBase
 	public void SetFeatureEnabled(bool enabled)
 	{
 		FeatureEnabled = enabled;
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] SetFeatureEnabled 已切换循环传送功能开关", new ReadOnlySpan<(string, object)>(("Enabled", (object)enabled)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] SetFeatureEnabled 已切换循环传送功能开关", new ReadOnlySpan<(string, object)>(("Enabled", (object)enabled)));
 	}
 
 	protected override bool OnInit()
@@ -168,7 +160,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		EventSystem.Instance.Add<bool>(EEventName.TeleportStart, OnTeleportStart);
 		EventSystem.Instance.Add<TeleportContext>(EEventName.TeleportComplete, OnLoopTeleportComplete);
 		((ControllerBase)this).PauseTick();
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 控制器初始化完成, Tick 已暂停", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 控制器初始化完成, Tick 已暂停", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
@@ -193,7 +185,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			ref(string, object) reference = ref buffer[1];
 			AKuroLoopTeleportVolume? enabledVolume = GetEnabledVolume();
 			reference = ("EnabledVolume", ((enabledVolume != null) ? ((UnrealUObject)enabledVolume).GetName() : null) ?? "None");
-			instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] ResumeTick 后已首次进入 OnTick", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] ResumeTick 后已首次进入 OnTick", (ReadOnlySpan<(string, object)>)buffer);
 			AwaitingFirstTick = false;
 		}
 		if (!FeatureEnabled || TeleportModel.Instance.IsTeleport || RuntimeVolumeDataMap.Count == 0)
@@ -245,7 +237,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		}
 		if (num > 1)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 玩家同时处于多个循环 Volume 内, 约定各循环区域应互不相交, 请检查场景摆放", new ReadOnlySpan<(string, object)>(("同时处于的 Volume 数量", (object)num)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 玩家同时处于多个循环 Volume 内, 约定各循环区域应互不相交, 请检查场景摆放", new ReadOnlySpan<(string, object)>(("同时处于的 Volume 数量", (object)num)));
 		}
 		if (loopVolumeRuntime != null)
 		{
@@ -272,12 +264,12 @@ public class LoopTeleportVolumeController : ControllerBase
 	{
 		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02be: Expected Obj, but got Unknown
-		//IL_00e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b7: Expected Obj, but got Unknown
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
 		if (volumeId == 0)
 		{
 			return;
@@ -293,7 +285,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		foreach (LoopTeleportVolumeFunction item in configList)
 		{
 			LoopTeleportVolumeFunction current = item;
-			if (!TryParseConditions(current.Conditions, current.Id, out IConditionGroup conditionGroup))
+			if (!TryParseConditions(current.Id, out IConditionGroup conditionGroup))
 			{
 				configsWithConditions.Add(current);
 				continue;
@@ -316,7 +308,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		buffer[3] = ("ConditionalConfigCount", configsWithConditions.Count);
 		buffer[4] = ("IsMulti", isMulti);
 		buffer[5] = ("IsHost", flag);
-		instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 已处理循环传送功能配置", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 已处理循环传送功能配置", (ReadOnlySpan<(string, object)>)buffer);
 		if (!flag)
 		{
 			Log instance2 = Log.Instance;
@@ -324,15 +316,15 @@ public class LoopTeleportVolumeController : ControllerBase
 			buffer2[0] = ("VolumeId", volumeId);
 			buffer2[1] = ("UnconditionalConfigCount", num);
 			buffer2[2] = ("ConditionalConfigCount", configsWithConditions.Count);
-			instance2.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 联机非主机已执行无条件客户端行为, 跳过服务器请求", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 联机非主机已执行无条件客户端行为, 跳过服务器请求", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		LoopTeleportVolumeActionRequest val = new LoopTeleportVolumeActionRequest
 		{
 			VolumeId = volumeId
 		};
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 请求服务器执行循环传送功能行为", new ReadOnlySpan<(string, object)>(("VolumeId", (object)volumeId)));
-		Net.Instance.Call((ERequestMessageId)22884, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 请求服务器执行循环传送功能行为", new ReadOnlySpan<(string, object)>(("VolumeId", (object)volumeId)));
+		Net.Instance.Call((ERequestMessageId)21003, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -341,7 +333,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			LoopTeleportVolumeActionResponse val2 = (LoopTeleportVolumeActionResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环传送功能请求无响应", new ReadOnlySpan<(string, object)>(("VolumeId", (object)volumeId)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环传送功能请求无响应", new ReadOnlySpan<(string, object)>(("VolumeId", (object)volumeId)));
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
@@ -349,8 +341,8 @@ public class LoopTeleportVolumeController : ControllerBase
 				_003C_003Ey__InlineArray3<(string, object)> buffer3 = default;
 				buffer3[0] = ("VolumeId", volumeId);
 				buffer3[1] = ("ErrorCode", val2.ErrorCode);
-				buffer3[2] = ("ResponseMessageId", (object)(EResponseMessageId)25898);
-				instance3.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环传送功能请求返回错误码", (ReadOnlySpan<(string, object)>)buffer3);
+				buffer3[2] = ("ResponseMessageId", (object)(EResponseMessageId)20470);
+				instance3.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环传送功能请求返回错误码", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			else
 			{
@@ -358,7 +350,7 @@ public class LoopTeleportVolumeController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 				buffer4[0] = ("VolumeId", volumeId);
 				buffer4[1] = ("ConditionMetIds", val2.ConditionMetIds);
-				instance4.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 服务器已执行循环传送功能行为", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 服务器已执行循环传送功能行为", (ReadOnlySpan<(string, object)>)buffer4);
 				HandleConditionMetFunctions((IReadOnlyList<int>?)val2.ConditionMetIds, configsWithConditions, effectPos);
 			}
 		}), 0);
@@ -395,21 +387,15 @@ public class LoopTeleportVolumeController : ControllerBase
 
 	private void ExecuteConfigClientLogic(LoopTeleportVolumeFunction config, Vector effectPos)
 	{
-		string clientLogic = config.ClientLogic;
-		if (string.IsNullOrEmpty(clientLogic))
-		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 客户端行为配置为空, 跳过执行", new ReadOnlySpan<(string, object)>(("FunctionId", (object)config.Id)));
-			return;
-		}
 		int id = config.Id;
-		List<ILoopTeleportClientLogicItemBase> list = ParseClientLogic(clientLogic, id);
+		List<ILoopTeleportClientLogicItemBase> list = ParseClientLogic(id);
 		if (list == null || list.Count == 0)
 		{
 			Log instance = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("FunctionId", id);
 			buffer[1] = ("UseFb", true);
-			instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 客户端行为解析结果为空, 跳过执行", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 客户端行为解析结果为空, 跳过执行", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -418,12 +404,12 @@ public class LoopTeleportVolumeController : ControllerBase
 			buffer2[0] = ("FunctionId", id);
 			buffer2[1] = ("ItemCount", list.Count);
 			buffer2[2] = ("EffectPosition", effectPos);
-			instance2.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 执行循环传送功能客户端行为", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 执行循环传送功能客户端行为", (ReadOnlySpan<(string, object)>)buffer2);
 			ExecuteClientLogic(list, effectPos, id);
 		}
 	}
 
-	private List<ILoopTeleportClientLogicItemBase>? ParseClientLogic(string clientLogic, int functionId)
+	private List<ILoopTeleportClientLogicItemBase>? ParseClientLogic(int functionId)
 	{
 		if (ClientLogicCache.TryGetValue(functionId, out List<ILoopTeleportClientLogicItemBase> value))
 		{
@@ -438,7 +424,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		return list;
 	}
 
-	private bool TryParseConditions(string? conditions, int functionId, out IConditionGroup? conditionGroup)
+	private bool TryParseConditions(int functionId, out IConditionGroup? conditionGroup)
 	{
 		if (ConditionGroupCache.TryGetValue(functionId, out conditionGroup))
 		{
@@ -466,7 +452,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("FunctionId", functionId);
 			buffer[1] = ("FilePath", text);
-			instance.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环传送功能 FB 文件加载失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环传送功能 FB 文件加载失败", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return TCsvLoopTeleportData.Create(TCsvLoopTeleportData.Create((Nullable)TCsvLoopTeleportData.GetRootAsTCsvLoopTeleportData(val)));
@@ -487,7 +473,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("FunctionId", functionId);
 			buffer[1] = ("Type", item.Type);
-			instance.Warn((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 未支持的客户端逻辑类型, 已忽略", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 未支持的客户端逻辑类型, 已忽略", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -508,7 +494,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("FunctionId", functionId);
 			buffer[1] = ("EffectType", effectConfig.Type);
-			instance.Warn((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 特效路径为空, 跳过播放", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 特效路径为空, 跳过播放", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		ELoopTeleportClientEffectType type = effectConfig.Type;
@@ -522,7 +508,7 @@ public class LoopTeleportVolumeController : ControllerBase
 				buffer2[0] = ("FunctionId", functionId);
 				buffer2[1] = ("Path", path);
 				buffer2[2] = ("EffectPosition", effectPos);
-				instance2.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 播放循环传送场景特效", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 播放循环传送场景特效", (ReadOnlySpan<(string, object)>)buffer2);
 				EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, new Nullable(val.ToUeTransform()), path, "[LoopTeleportVolumeController.PlayEffect]");
 			}
 			else
@@ -531,7 +517,7 @@ public class LoopTeleportVolumeController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("FunctionId", functionId);
 				buffer3[1] = ("EffectType", effectConfig.Type);
-				instance3.Warn((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 未支持的特效类型, 已忽略", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Warn((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 未支持的特效类型, 已忽略", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 		}
 		else
@@ -541,7 +527,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 			buffer4[0] = ("FunctionId", functionId);
 			buffer4[1] = ("Path", path);
-			instance5.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 播放循环传送屏幕特效", (ReadOnlySpan<(string, object)>)buffer4);
+			instance5.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 播放循环传送屏幕特效", (ReadOnlySpan<(string, object)>)buffer4);
 			instance4.PlayScreenEffectForce(path);
 			ScheduleScreenEffectForceEnd(path);
 		}
@@ -567,7 +553,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			buffer[0] = ("Path", path);
 			buffer[1] = ("DelayMs", 1500f);
 			buffer[2] = ("HasPlayData", loadedAsset != null);
-			instance2.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环传送屏幕特效已到达强制销毁时间", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环传送屏幕特效已到达强制销毁时间", (ReadOnlySpan<(string, object)>)buffer);
 		}), 1500f, (Stat)null, "LoopTeleportVolume.ScreenEffectForceEnd", true, 1f);
 	}
 
@@ -623,7 +609,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("RuntimeCountBeforeClear", RuntimeVolumeDataMap.Count);
 		buffer[1] = ("AwaitingFirstTick", AwaitingFirstTick);
-		instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 收到 BeforeLoadMap, 开始清理旧世界运行时", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 收到 BeforeLoadMap, 开始清理旧世界运行时", (ReadOnlySpan<(string, object)>)buffer);
 		UnsubscribeCurrentSubsystem();
 		ResetWorldRuntime();
 	}
@@ -693,43 +679,7 @@ public class LoopTeleportVolumeController : ControllerBase
 				RoleTriggerController.Instance.UpdateTransform("LoopTeleportVolume.TeleportComplete");
 			}
 		}
-		int consoleVariableIntValue = UKismetSystemLibrary.GetConsoleVariableIntValue("wp.Runtime.ModifyStreamingUpdateInterval");
-		if (StreamingUpdateRestoreTicker == null || consoleVariableIntValue != 1)
-		{
-			StreamingUpdateIntervalBeforeBoost = consoleVariableIntValue;
-		}
-		StreamingUpdateBoostEndFrame = UKismetSystemLibrary.GetFrameCount() + 4;
-		if (StreamingUpdateRestoreTicker == null)
-		{
-			StreamingUpdateRestoreTicker = TickSystem.Instance.Add((Action<float>)TickStreamingUpdateInterval, "LoopTeleportVolume.RestoreStreamingUpdateInterval", (ETickingGroup)0, true, 0, true);
-		}
-		if (StreamingUpdateRestoreTicker != null)
-		{
-			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)world, "wp.Runtime.ModifyStreamingUpdateInterval 1", (APlayerController)null);
-		}
-	}
-
-	private void TickStreamingUpdateInterval(float delta)
-	{
-		if (UKismetSystemLibrary.GetFrameCount() > StreamingUpdateBoostEndFrame)
-		{
-			RestoreStreamingUpdateInterval();
-		}
-	}
-
-	private void RestoreStreamingUpdateInterval()
-	{
-		if (StreamingUpdateRestoreTicker != null)
-		{
-			TickSystem.Instance.Remove(StreamingUpdateRestoreTicker.Id);
-			StreamingUpdateRestoreTicker = null;
-			StreamingUpdateBoostEndFrame = 0L;
-			if (UKismetSystemLibrary.GetConsoleVariableIntValue("wp.Runtime.ModifyStreamingUpdateInterval") == 1)
-			{
-				UWorld world = GlobalData.World;
-				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)((world != null && ((UnrealObject)world).IsValid()) ? world : null), $"wp.Runtime.ModifyStreamingUpdateInterval {StreamingUpdateIntervalBeforeBoost}", (APlayerController)null);
-			}
-		}
+		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)world, "wp.Runtime.UpdateStreaming.ForceSyncNextUpdate", (APlayerController)null);
 	}
 
 	private UKuroLevelPlaySubsystem? SubscribeCurrentSubsystem()
@@ -770,7 +720,7 @@ public class LoopTeleportVolumeController : ControllerBase
 				buffer[0] = ("Actor", ((UnrealUObject)volume).GetName());
 				buffer[1] = ("VolumeId", volume.GetVolumeId());
 				buffer[2] = ("Enabled", value.Enabled);
-				instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 收到循环 Volume 注册回调, runtime 已存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 收到循环 Volume 注册回调, runtime 已存在", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -802,7 +752,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		buffer[0] = ("Actor", ((UnrealUObject)volume).GetName());
 		buffer[1] = ("VolumeId", volume.GetVolumeId());
 		buffer[2] = ("RuntimeCount", RuntimeVolumeDataMap.Count);
-		instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环 Volume runtime 初始化成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 循环 Volume runtime 初始化成功", (ReadOnlySpan<(string, object)>)buffer);
 		return loopVolumeRuntime;
 	}
 
@@ -820,7 +770,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", ((UnrealUObject)volume).GetName());
 			buffer[1] = ("VolumeId", volume.GetVolumeId());
-			instance.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] BoundsVolume 未设置或无效, 无法接管循环区域", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] BoundsVolume 未设置或无效, 无法接管循环区域", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		runtime.BoundsVolume = boundsVolume;
@@ -841,7 +791,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			buffer2[0] = ("VolumeId", volumeId);
 			buffer2[1] = ("已注册的 Actor", ((UnrealUObject)valueOrDefault).GetName());
 			buffer2[2] = ("重复的 Actor", ((UnrealUObject)volume).GetName());
-			instance2.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] VolumeId 重复, 同一地图内应保持唯一, 请检查配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] VolumeId 重复, 同一地图内应保持唯一, 请检查配置", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -859,7 +809,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", ((UnrealUObject)volume).GetName());
 			buffer[1] = ("VolumeId", volume.GetVolumeId());
-			instance.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] DynamicStreamingSource 无效, 无法应用流送源开关", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] DynamicStreamingSource 无效, 无法应用流送源开关", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -869,7 +819,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			buffer2[0] = ("Actor", ((UnrealUObject)volume).GetName());
 			buffer2[1] = ("VolumeId", volume.GetVolumeId());
 			buffer2[2] = ("Enabled", enabled);
-			instance2.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 已应用循环 Volume 动态流送源开关", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 已应用循环 Volume 动态流送源开关", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -915,7 +865,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		buffer[1] = ("TickEnabled", flag);
 		buffer[2] = ("ActiveVolumeCount", num);
 		buffer[3] = ("RuntimeCount", RuntimeVolumeDataMap.Count);
-		instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 已刷新 Tick 状态", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 已刷新 Tick 状态", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private bool InitBounds(LoopVolumeRuntime runtime)
@@ -939,7 +889,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			buffer[0] = ("Actor", ((UnrealUObject)runtime.Volume).GetName());
 			buffer[1] = ("VolumeId", runtime.Volume.GetVolumeId());
 			buffer[2] = ("Extent", runtime.Extent);
-			instance.Error((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 区域尺寸无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 区域尺寸无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		float bufferDistance = runtime.Volume.GetBufferDistance();
@@ -950,7 +900,7 @@ public class LoopTeleportVolumeController : ControllerBase
 			buffer2[0] = ("Actor", ((UnrealUObject)runtime.Volume).GetName());
 			buffer2[1] = ("VolumeId", runtime.Volume.GetVolumeId());
 			buffer2[2] = ("BufferDistance", bufferDistance);
-			instance2.Warn((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] BufferDistance 为负, 重置为 0", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] BufferDistance 为负, 重置为 0", (ReadOnlySpan<(string, object)>)buffer2);
 			runtime.BufferDistance = 0f;
 		}
 		else
@@ -1225,7 +1175,6 @@ public class LoopTeleportVolumeController : ControllerBase
 
 	private void ResetWorldRuntime()
 	{
-		RestoreStreamingUpdateInterval();
 		RestoreLoopMapStreamingBudget();
 		CancelAllScreenEffectForceEndTimers();
 		int count = RuntimeVolumeDataMap.Count;
@@ -1239,7 +1188,7 @@ public class LoopTeleportVolumeController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("RuntimeCountBeforeClear", count);
 		buffer[1] = ("EnabledVolumeBeforeClear", ((enabledVolume != null) ? ((UnrealUObject)enabledVolume).GetName() : null) ?? "None");
-		instance.Info((ELogModule)81, (ELogAuthor)80, "[LoopTeleportVolumeController] 已重置循环 Volume 世界运行时状态, Tick 已暂停", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)80, "[LoopTeleportVolumeController] 已重置循环 Volume 世界运行时状态, Tick 已暂停", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void ClearAll()
@@ -1286,13 +1235,13 @@ public class LoopTeleportVolumeController : ControllerBase
 
 	public LoopTeleportVolumeController()
 	{
-		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
 	}
 }

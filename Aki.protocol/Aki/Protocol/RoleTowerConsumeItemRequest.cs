@@ -11,7 +11,7 @@ public sealed class RoleTowerConsumeItemRequest : IMessage<RoleTowerConsumeItemR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdFieldNumber = 1;
+	public const int ItemIdFieldNumber = 15;
 
 	private int itemId_;
 
@@ -126,7 +126,7 @@ public sealed class RoleTowerConsumeItemRequest : IMessage<RoleTowerConsumeItemR
 	{
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ItemId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleTowerConsumeItemRequest : IMessage<RoleTowerConsumeItemR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

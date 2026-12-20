@@ -349,7 +349,7 @@ public class SceneItemStreamingTriggerComponent : EntityComponent
 		BaseActorComponent component = ((Entity)entityHandle.Entity).GetComponent<BaseActorComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)49, "StreamingTrigger目标缺少Actor组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)49, "StreamingTrigger目标缺少Actor组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		StopWaitingTargetAdd();
@@ -523,7 +523,7 @@ public class SceneItemStreamingTriggerComponent : EntityComponent
 		BaseActorComponent component = ((EntityComponent)this).Entity.GetComponent<BaseActorComponent>();
 		if (component == null || !((EntityComponent)component).Valid)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)49, "StreamingTrigger自身Actor无效，无法创建流送Portal", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)49, "StreamingTrigger自身Actor无效，无法创建流送Portal", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return null;
 		}
 		Transform val = Transform.Create((ITransform)(object)component.ActorTransform);
@@ -531,7 +531,7 @@ public class SceneItemStreamingTriggerComponent : EntityComponent
 		SelfStreaming = (AWorldPartitionStreamingPortal?)(object)((val2 is AWorldPartitionStreamingPortal) ? val2 : null);
 		if (SelfStreaming == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)49, "StreamingTrigger创建流送Portal失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)49, "StreamingTrigger创建流送Portal失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			return null;
 		}
 		UShapeComponent collisionComponent = ((ATriggerBase)SelfStreaming).CollisionComponent;

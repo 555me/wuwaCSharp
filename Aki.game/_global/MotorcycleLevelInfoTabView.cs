@@ -63,7 +63,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003C_003CPlaySequenceAfterRefresh_003Eb__23_0_003Ed : IAsyncStateMachine
+	private struct _003C_003CPlaySequenceAfterRefresh_003Eb__24_0_003Ed : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -97,7 +97,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CPlaySequenceAfterRefresh_003Eb__23_0_003Ed>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003C_003CPlaySequenceAfterRefresh_003Eb__24_0_003Ed>(ref val2, ref this);
 						return;
 					}
 				}
@@ -270,7 +270,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshAttrAsync_003Ed__36 : IAsyncStateMachine
+	private struct _003CRefreshAttrAsync_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -305,7 +305,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAttrAsync_003Ed__36>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAttrAsync_003Ed__38>(ref val2, ref this);
 						return;
 					}
 				}
@@ -348,7 +348,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshMotorLevelInfo_003Ed__32 : IAsyncStateMachine
+	private struct _003CRefreshMotorLevelInfo_003Ed__33 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -392,7 +392,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshMotorLevelInfo_003Ed__32>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshMotorLevelInfo_003Ed__33>(ref val2, ref this);
 						return;
 					}
 				}
@@ -435,7 +435,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshRewardLayoutAsync_003Ed__37 : IAsyncStateMachine
+	private struct _003CRefreshRewardLayoutAsync_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -470,7 +470,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshRewardLayoutAsync_003Ed__37>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshRewardLayoutAsync_003Ed__39>(ref val2, ref this);
 						return;
 					}
 				}
@@ -593,6 +593,50 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 		MotorcycleDevelopModel.Instance.UpdateSelectedTreeType(0);
 	}
 
+	protected override void OnBeforeDestroy()
+	{
+		if (SeqPlayer != null)
+		{
+			SeqPlayer.Clear();
+			SeqPlayer = null;
+		}
+		if (LongPressAdd != null)
+		{
+			LongPressAdd.Clear();
+			LongPressAdd = null;
+		}
+		if (LongPressReduce != null)
+		{
+			LongPressReduce.Clear();
+			LongPressReduce = null;
+		}
+		if (GetBtnItem != null)
+		{
+			GetBtnItem.Destroy();
+			GetBtnItem = null;
+		}
+		if (LevelAttachView != null)
+		{
+			LevelAttachView.Clear();
+			LevelAttachView = null;
+		}
+		if (ItemLayout != null)
+		{
+			ItemLayout.ClearChildren();
+			ItemLayout = null;
+		}
+		if (AttrLayout != null)
+		{
+			AttrLayout.ClearChildren();
+			AttrLayout = null;
+		}
+		if (ActiveTreeItem != null)
+		{
+			ActiveTreeItem.Destroy();
+			ActiveTreeItem = null;
+		}
+	}
+
 	protected override void AddEventListener()
 	{
 		EventSystem.Instance.Add(EEventName.MotorDevelopInfoUpdate, (Action)OnMotorLevelInfoUpdate);
@@ -658,16 +702,16 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 	private void PlaySequenceAfterRefresh()
 	{
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		new UiAsyncTask("RefreshSkillInfo", [AsyncStateMachine(typeof(_003C_003CPlaySequenceAfterRefresh_003Eb__23_0_003Ed))] () =>
+		new UiAsyncTask("RefreshSkillInfo", [AsyncStateMachine(typeof(_003C_003CPlaySequenceAfterRefresh_003Eb__24_0_003Ed))] () =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-			_003C_003CPlaySequenceAfterRefresh_003Eb__23_0_003Ed obj = default;
+			_003C_003CPlaySequenceAfterRefresh_003Eb__24_0_003Ed obj = default;
 			obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 			obj._003C_003E4__this = this;
 			obj._003C_003E1__state = -1;
-			obj._003C_003Et__builder.Start<_003C_003CPlaySequenceAfterRefresh_003Eb__23_0_003Ed>(ref obj);
+			obj._003C_003Et__builder.Start<_003C_003CPlaySequenceAfterRefresh_003Eb__24_0_003Ed>(ref obj);
 			return obj._003C_003Et__builder.Task;
 		}).Run();
 	}
@@ -737,17 +781,17 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 		return new MotorcycleLevelAttrItem();
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshMotorLevelInfo_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CRefreshMotorLevelInfo_003Ed__33))]
 	private UniTask RefreshMotorLevelInfo()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshMotorLevelInfo_003Ed__32 obj = default;
+		_003CRefreshMotorLevelInfo_003Ed__33 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshMotorLevelInfo_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshMotorLevelInfo_003Ed__33>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -810,10 +854,6 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 
 	private void RefreshLevelAndExp()
 	{
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
 		int curLevel = MotorcycleDevelopModel.Instance.GetCurLevel();
 		int curExp = MotorcycleDevelopModel.Instance.GetCurExp();
 		int nextLevelExp = MotorcycleDevelopModel.Instance.GetNextLevelExp();
@@ -824,39 +864,49 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 		});
 		GetText(4).SetText(text, true);
 		GetItem(21).SetUIActive(MotorcycleDevelopModel.Instance.IsDailyExpToLimit());
-		((ULGUIBehaviour)GetButton(6)).RootUIComp.Get().SetUIActive(SelectedLevel > 1);
-		((ULGUIBehaviour)GetButton(7)).RootUIComp.Get().SetUIActive(SelectedLevel < MaxLevel);
+		RefreshArrowButtons();
 		if (curLevel == MaxLevel)
 		{
 			GetText(4).SetText("--/--", true);
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshAttrAsync_003Ed__36))]
+	private void RefreshArrowButtons()
+	{
+		int currentSelectIndex = LevelAttachView.GetCurrentSelectIndex();
+		bool flag = currentSelectIndex < LevelAttachView.GetDataLength() - 1;
+		bool flag2 = currentSelectIndex > 0;
+		LongPressAdd.SetInteractive(flag);
+		LongPressAdd.SetActive(flag);
+		LongPressReduce.SetInteractive(flag2);
+		LongPressReduce.SetActive(flag2);
+	}
+
+	[AsyncStateMachine(typeof(_003CRefreshAttrAsync_003Ed__38))]
 	private UniTask RefreshAttrAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshAttrAsync_003Ed__36 obj = default;
+		_003CRefreshAttrAsync_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshAttrAsync_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshAttrAsync_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshRewardLayoutAsync_003Ed__37))]
+	[AsyncStateMachine(typeof(_003CRefreshRewardLayoutAsync_003Ed__39))]
 	private UniTask RefreshRewardLayoutAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshRewardLayoutAsync_003Ed__37 obj = default;
+		_003CRefreshRewardLayoutAsync_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshRewardLayoutAsync_003Ed__37>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshRewardLayoutAsync_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -944,6 +994,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 		HandleLevelSwitchDebounce();
 		CanPlayChangeTween = true;
 		LevelAttachView.AttachToNextItem(-1);
+		RefreshArrowButtons();
 	}
 
 	private void OnBtnArrowRightClick()
@@ -951,6 +1002,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 		HandleLevelSwitchDebounce();
 		CanPlayChangeTween = true;
 		LevelAttachView.AttachToNextItem(1);
+		RefreshArrowButtons();
 	}
 
 	private void OnReduce(bool _)
@@ -958,6 +1010,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 		HandleLevelSwitchDebounce();
 		CanPlayChangeTween = true;
 		LevelAttachView.AttachToNextItem(-1);
+		RefreshArrowButtons();
 	}
 
 	private void OnAdd(bool _)
@@ -965,6 +1018,7 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 		HandleLevelSwitchDebounce();
 		CanPlayChangeTween = true;
 		LevelAttachView.AttachToNextItem(1);
+		RefreshArrowButtons();
 	}
 
 	private void OnBtnAttrDetailClick()
@@ -976,7 +1030,13 @@ public class MotorcycleLevelInfoTabView : UiTabViewBase
 	private void OnBtnAskRewardClick()
 	{
 		List<TItem> allPreviewReward = MotorcycleDevelopModel.Instance.GetAllPreviewReward();
-		UiManager.Instance.OpenView(EUiViewName.MotorcycleRewardPreviewView, allPreviewReward);
+		UiManager.Instance.OpenView(EUiViewName.MotorcycleRewardPreviewView, allPreviewReward, (bool success, int viewId) =>
+		{
+			if (success && UiManager.Instance.GetViewByName(EUiViewName.MotorcycleRootView) is MotorcycleRootView motorcycleRootView)
+			{
+				motorcycleRootView.AddChildViewById(viewId);
+			}
+		});
 	}
 
 	private void OnBtnGetRewardClick(int _)

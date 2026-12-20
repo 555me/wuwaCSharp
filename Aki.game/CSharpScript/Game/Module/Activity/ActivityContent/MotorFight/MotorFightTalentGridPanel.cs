@@ -11,7 +11,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Activity.ActivityContent.MotorFight;
 
-public class MotorFightTalentGridPanel : UiPanelBase, IGridProxy<List<MotorFightTalentData>>
+public class MotorFightTalentGridPanel : UiPanelBase, IGridProxy<List<MotorFightTalentData>>, IGridProxy
 {
 	private class EComponents
 	{
@@ -148,7 +148,7 @@ public class MotorFightTalentGridPanel : UiPanelBase, IGridProxy<List<MotorFight
 	{
 	};
 
-	public IScrollViewDelegate<IGridProxy<List<MotorFightTalentData>>, List<MotorFightTalentData>>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

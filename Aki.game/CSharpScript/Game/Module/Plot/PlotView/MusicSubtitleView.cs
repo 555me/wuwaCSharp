@@ -41,6 +41,18 @@ public class MusicSubtitleView : UiTickViewBase
 
 	private readonly MusicSubtitleManager.IMusicSubtitleViewListener AudioListener;
 
+	private float? FadeInDurationMs;
+
+	private float? FadeOutDurationMs;
+
+	private bool IsLoop;
+
+	private bool HasFadeInTriggered;
+
+	private bool IsFadingOut;
+
+	private bool CloseAfterFadeOut;
+
 	private int RequestId => (OpenParam as MusicSubtitleManager.IMusicSubtitleViewParam)?.RequestId ?? 0;
 
 	private bool IsStoppedOrClosing
@@ -73,12 +85,12 @@ public class MusicSubtitleView : UiTickViewBase
 					buffer[0] = ("akEvent", @event);
 					buffer[1] = ("StartTime", AudioStartTime);
 					buffer[2] = ("StartPosition", position);
-					instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕播放开始", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕播放开始", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			},
 			OnAudioEnd = (string @event) =>
 			{
-				Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕播放结束", new ReadOnlySpan<(string, object)>(("akEvent", (object)@event)));
+				Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕播放结束", new ReadOnlySpan<(string, object)>(("akEvent", (object)@event)));
 				StopAndClose();
 			}
 		};
@@ -99,12 +111,17 @@ public class MusicSubtitleView : UiTickViewBase
 
 	protected override void OnStart()
 	{
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
 		if (IsStoppedOrClosing)
 		{
 			return;
 		}
+		MusicSubtitleManager.IMusicSubtitleViewParam musicSubtitleViewParam = OpenParam as MusicSubtitleManager.IMusicSubtitleViewParam;
+		FadeInDurationMs = musicSubtitleViewParam?.FadeInDurationMs;
+		FadeOutDurationMs = musicSubtitleViewParam?.FadeOutDurationMs;
+		IsLoop = musicSubtitleViewParam?.IsLoop ?? false;
+		UiViewSequence.AddSequenceFinishEvent("Close01", OnFadeOutFinished);
 		ResetSubtitle();
 		string musicSubtitleGroupTag = MusicSubtitleManager.GetMusicSubtitleGroupTag(RequestId);
 		if (string.IsNullOrEmpty(musicSubtitleGroupTag))
@@ -113,14 +130,14 @@ public class MusicSubtitleView : UiTickViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("id", musicSubtitleGroupTag);
 			buffer[1] = ("RequestId", RequestId);
-			instance.Error((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕配置错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 音乐字幕配置错误", (ReadOnlySpan<(string, object)>)buffer);
 			StopAndClose();
 			return;
 		}
 		IReadOnlyList<MusicSubTitle> musicSubtitle = MusicSubtitleConfig.Instance.GetMusicSubtitle(musicSubtitleGroupTag);
 		if (musicSubtitle == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 找不到音乐字幕配置", new ReadOnlySpan<(string, object)>(("id", (object)musicSubtitleGroupTag)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 找不到音乐字幕配置", new ReadOnlySpan<(string, object)>(("id", (object)musicSubtitleGroupTag)));
 			StopAndClose();
 			return;
 		}
@@ -180,12 +197,28 @@ public class MusicSubtitleView : UiTickViewBase
 		}
 	}
 
-	public void StopAndClose()
+	public void StopAndClose(float? fadeOutDurationMs = null)
 	{
 		StopAudio();
 		if (ClosePromise == null && !WaitToDestroy && !IsDestroyByClear && !IsDestroyOrDestroying)
 		{
-			CloseMe();
+			if (fadeOutDurationMs.HasValue)
+			{
+				FadeOutDurationMs = fadeOutDurationMs.Value;
+			}
+			if (IsFadingOut)
+			{
+				CloseAfterFadeOut = true;
+			}
+			else if (CurrentSubtitleProxy != null && CanFadeOut())
+			{
+				CloseAfterFadeOut = true;
+				PlayFadeOut();
+			}
+			else
+			{
+				CloseMe();
+			}
 		}
 	}
 
@@ -251,7 +284,7 @@ public class MusicSubtitleView : UiTickViewBase
 		//IL_0018: Expected Obj, but got Unknown
 		TimerSystem.Instance.Next((TTimerAction)((float _) =>
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 应用重新激活", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 应用重新激活", default(ReadOnlySpan<(string, object)>));
 			if (!InVideo)
 			{
 				SeekAudio();
@@ -261,7 +294,7 @@ public class MusicSubtitleView : UiTickViewBase
 
 	private void OnApplicationWillDeactivate()
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitle] 应用将暂停", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitle] 应用将暂停", default(ReadOnlySpan<(string, object)>));
 		if (!InVideo)
 		{
 			ResetAudioStartTime();
@@ -287,6 +320,7 @@ public class MusicSubtitleView : UiTickViewBase
 		if (CurrentSubtitleProxy != subtitleInRange && subtitleInRange != null)
 		{
 			CurrentSubtitleProxy = subtitleInRange;
+			TryPlayFadeIn();
 			((UUIItem)text2).SetUIActive(true);
 			text2.ShowTextNew(subtitleInRange.TranslationSubtitleId);
 			if (subtitleInRange.HideOrigin)
@@ -301,8 +335,15 @@ public class MusicSubtitleView : UiTickViewBase
 		}
 		if (subtitleInRange == null && CurrentSubtitleProxy != null)
 		{
-			((UUIItem)text).SetUIActive(false);
-			((UUIItem)text2).SetUIActive(false);
+			if (CurrentSubtitleProxy == SubtitleConfigList[SubtitleConfigList.Count - 1] && !IsLoop && CanFadeOut())
+			{
+				PlayFadeOut();
+			}
+			else
+			{
+				((UUIItem)text).SetUIActive(false);
+				((UUIItem)text2).SetUIActive(false);
+			}
 			CurrentSubtitleProxy = null;
 		}
 	}
@@ -344,7 +385,7 @@ public class MusicSubtitleView : UiTickViewBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("CurrentTime", CurrentTime);
 				buffer[1] = ("AudioStartTime", AudioStartTime);
-				instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitleSync] 同步音频时间", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitleSync] 同步音频时间", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -363,7 +404,114 @@ public class MusicSubtitleView : UiTickViewBase
 		if (SequenceModel.Instance.IsPlaying)
 		{
 			AudioStartTime = SequenceModel.Instance.GetCurrentPlayPosition() * 1000f - CurrentTime;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[MusicSubtitleSync] 重置音频开始时间", new ReadOnlySpan<(string, object)>(("AudioStartTime", (object)AudioStartTime)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[MusicSubtitleSync] 重置音频开始时间", new ReadOnlySpan<(string, object)>(("AudioStartTime", (object)AudioStartTime)));
 		}
+	}
+
+	private void TryPlayFadeIn()
+	{
+		if (HasFadeInTriggered || !FadeInDurationMs.HasValue || FadeInDurationMs.Value <= 0f)
+		{
+			return;
+		}
+		HasFadeInTriggered = true;
+		if (!LevelSequencePlayer.GetBanned())
+		{
+			UiViewSequence.PlaySequencePurely("Start01");
+			if (!TrySetPlayDuration("Start01", FadeInDurationMs.Value))
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("Sequence", "Start01");
+				buffer[1] = ("FadeInDurationMs", FadeInDurationMs);
+				instance.Error((ELogModule)115, (ELogAuthor)119, "[MusicSubtitle] 淡入动画未配置或未绑定，淡入退化为无", (ReadOnlySpan<(string, object)>)buffer);
+			}
+		}
+	}
+
+	private bool CanFadeOut()
+	{
+		if (FadeOutDurationMs.HasValue && FadeOutDurationMs.Value > 0f)
+		{
+			return !LevelSequencePlayer.GetBanned();
+		}
+		return false;
+	}
+
+	private void PlayFadeOut()
+	{
+		IsFadingOut = true;
+		if (UiViewSequence.HasSequenceNameInPlaying("Start01"))
+		{
+			UiViewSequence.StopSequenceByKey("Start01");
+		}
+		UiViewSequence.PlaySequencePurely("Close01");
+		if (!TrySetPlayDuration("Close01", FadeOutDurationMs.Value))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("Sequence", "Close01");
+			buffer[1] = ("FadeOutDurationMs", FadeOutDurationMs);
+			instance.Error((ELogModule)115, (ELogAuthor)119, "[MusicSubtitle] 淡出动画未配置或未绑定，淡出退化为无", (ReadOnlySpan<(string, object)>)buffer);
+			OnFadeOutFinished("Close01");
+		}
+	}
+
+	private void OnFadeOutFinished(string sequenceName)
+	{
+		if (IsFadingOut)
+		{
+			IsFadingOut = false;
+			UUIText? text = GetText(0);
+			if (text != null)
+			{
+				((UUIItem)text).SetUIActive(false);
+			}
+			UUIText? text2 = GetText(1);
+			if (text2 != null)
+			{
+				((UUIItem)text2).SetUIActive(false);
+			}
+			if (CloseAfterFadeOut)
+			{
+				CloseAfterFadeOut = false;
+				CloseMe();
+			}
+		}
+	}
+
+	private bool TrySetPlayDuration(string sequenceName, float durationMs)
+	{
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		if (durationMs <= 0f)
+		{
+			return false;
+		}
+		AActor? rootActor = GetRootActor();
+		AActor? obj = ((rootActor is AUIBaseActor) ? rootActor : null);
+		object obj2;
+		if (obj == null)
+		{
+			obj2 = null;
+		}
+		else
+		{
+			ALevelSequenceActor sequencePlayerByKey = ((AUIBaseActor)obj).GetSequencePlayerByKey(sequenceName);
+			obj2 = ((sequencePlayerByKey != null) ? sequencePlayerByKey.SequencePlayer : null);
+		}
+		ULevelSequencePlayer val = (ULevelSequencePlayer)obj2;
+		if (val == null)
+		{
+			return false;
+		}
+		FQualifiedFrameTime duration = ((UMovieSceneSequencePlayer)val).GetDuration();
+		float num = ((float)duration.Time.FrameNumber.Value + duration.Time.SubFrame) * (float)duration.Rate.Denominator / (float)duration.Rate.Numerator;
+		if (num <= 0f)
+		{
+			return false;
+		}
+		((UMovieSceneSequencePlayer)val).SetPlayRate(num * 1000f / durationMs);
+		return true;
 	}
 }

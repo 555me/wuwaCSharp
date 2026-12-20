@@ -24,24 +24,154 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using Google.Protobuf;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 [Controller(0)]
 public class WorldController : ControllerBase
 {
+	private sealed class DestroyBucketOnceProvider : BucketOnceConsumerBase
+	{
+		private const int NORMAL_PENDING_REMOVE_COUNT = 300;
+
+		private const int MAX_GUARANTEE_TARGET = 4;
+
+		private const int MAX_BACKLOG_RECOVERY_UNITS = 4;
+
+		private const double BACKLOG_RECOVERY_BUDGET_MS = 1.5;
+
+		private const int MAX_FAILED_ENTITY_ATTEMPTS = 8;
+
+		private readonly WorldController Owner;
+
+		private long FrameId = -1L;
+
+		private int FrameAttempts;
+
+		private int FailedEntityAttempts;
+
+		private bool RecoveringBacklog;
+
+		public override int PendingUnits => CreatureModel.Instance.PendingRemoveEntitySize();
+
+		public override int HighLoadExitPendingCount
+		{
+			get
+			{
+				if (!Info.Instance.IsLowMemoryDevice)
+				{
+					return 500;
+				}
+				return 150;
+			}
+		}
+
+		protected override bool HasQuantityGuarantee => true;
+
+		protected override double OptionalFrameBudgetMs => base.Budget.IsOnceLoading ? 500 : 0;
+
+		public DestroyBucketOnceProvider(WorldController owner)
+			: base(GameBudgetInterfaceController.Instance, "GameBudget_OnceBuckets.Destroy")
+		{
+			Owner = owner;
+			((BucketOnceConsumerBase)this).Register(200, 0f, 0f);
+		}
+
+		protected override void ConsumeWork(FBucketOnceConsumeContext context, double startMs, double deadlineMs)
+		{
+			//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Invalid comparison between Unknown and I4
+			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+			if (TickSystem.Instance.IsPaused)
+			{
+				return;
+			}
+			if (FrameId != context.FrameId)
+			{
+				FrameId = context.FrameId;
+				FrameAttempts = 0;
+				FailedEntityAttempts = 0;
+			}
+			bool destroyed2;
+			bool entityReady2;
+			if ((int)context.Pass == 1)
+			{
+				bool isLowMemoryDevice = Info.Instance.IsLowMemoryDevice;
+				int pendingUnits = ((BucketOnceConsumerBase)this).PendingUnits;
+				int num;
+				if (RecoveringBacklog)
+				{
+					num = (isLowMemoryDevice ? 50 : 300);
+				}
+				else
+				{
+					num = ((BucketOnceConsumerBase)this).HighLoadExitPendingCount;
+				}
+				RecoveringBacklog = pendingUnits > num;
+				Owner.UpdateDestroyPendingNum(300);
+				int num2 = Math.Min(Owner.DestroyPendingNum, 4);
+				bool flag = false;
+				bool entityReady;
+				bool destroyed;
+				while (TryProcessNextUnit(out entityReady, out destroyed))
+				{
+					flag |= destroyed;
+					if (FrameAttempts >= num2 && (flag || !entityReady))
+					{
+						break;
+					}
+				}
+				if ((RecoveringBacklog && !base.Budget.IsOnceLoading) & flag)
+				{
+					int num3 = Math.Min(Owner.DestroyPendingNum, 8);
+					double num4 = BucketOnceConsumerBase.NowMs + 1.5;
+					while (FrameAttempts < num3 && BucketOnceConsumerBase.NowMs < num4 && TryProcessNextUnit(out destroyed2, out entityReady2))
+					{
+					}
+				}
+			}
+			else
+			{
+				while ((base.Budget.IsOnceLoading || FrameAttempts < Owner.DestroyPendingNum) && !(BucketOnceConsumerBase.NowMs >= deadlineMs) && TryProcessNextUnit(out entityReady2, out destroyed2))
+				{
+				}
+			}
+		}
+
+		private bool TryProcessNextUnit(out bool entityReady, out bool destroyed)
+		{
+			if (FailedEntityAttempts >= 8)
+			{
+				entityReady = false;
+				destroyed = false;
+				return false;
+			}
+			if (!Owner.TryProcessDestroyUnit(out entityReady, out destroyed))
+			{
+				return false;
+			}
+			FrameAttempts++;
+			if (entityReady && !destroyed)
+			{
+				FailedEntityAttempts++;
+			}
+			return true;
+		}
+	}
+
 	[Serializable]
 	[CompilerGenerated]
 	private sealed class _003C_003Ec
 	{
 		public static readonly _003C_003Ec _003C_003E9 = new _003C_003Ec();
 
-		public static Action<IMessage?, CallbackStatus?> _003C_003E9__65_0;
+		public static Action<IMessage?, CallbackStatus?> _003C_003E9__69_0;
 
-		public static Action<IMessage> _003C_003E9__71_0;
+		public static Action<IMessage> _003C_003E9__75_0;
 
-		public static TTimerAction _003C_003E9__101_0;
+		public static TTimerAction _003C_003E9__107_0;
 
-		internal void _003CRequestToNearestTeleport_003Eb__65_0(IMessage? msg, CallbackStatus? _)
+		internal void _003CRequestToNearestTeleport_003Eb__69_0(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -52,11 +182,11 @@ public class WorldController : ControllerBase
 			UnOpenedAreaPullbackResponse val = (UnOpenedAreaPullbackResponse)msg;
 			if ((int)val.ErrorCode != 300196 && (int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 23277);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 24386);
 			}
 		}
 
-		internal void _003CChangeCustomEntityState_003Eb__71_0(IMessage msg)
+		internal void _003CChangeCustomEntityState_003Eb__75_0(IMessage msg)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -69,7 +199,7 @@ public class WorldController : ControllerBase
 			}
 		}
 
-		internal void _003CFixWorldOrigin_003Eb__101_0(float _)
+		internal void _003CFixWorldOrigin_003Eb__107_0(float _)
 		{
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1", (APlayerController)null);
 		}
@@ -77,129 +207,7 @@ public class WorldController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEndWorldOriginInUiMode_003Ed__88 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
-
-		public WorldController _003C_003E4__this;
-
-		private Awaiter<object> _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007e: Expected Obj, but got Unknown
-			//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			WorldController worldController = _003C_003E4__this;
-			try
-			{
-				Awaiter<object> val;
-				if (num != 0)
-				{
-					WorldController worldController2 = _003C_003E4__this;
-					CustomPromise<object> customPromise = new CustomPromise<object>();
-					if (worldController.IsWorldOriginInUiMode)
-					{
-						worldController.FixWorldOrigin("UI Enable", worldController.CacheWorldOrigin.ToUeVector(false));
-						worldController.CheckWorldOriginFinishTimerNum = 0;
-						worldController.CheckWorldOriginFinishTimer = TimerSystem.GameplayTimeInstance.Forever((TTimerAction)((float _) =>
-						{
-							if (worldController2.IsWorldOriginFinish())
-							{
-								worldController2.IsWorldOriginInUiMode = false;
-								EventSystem.Instance.Emit(EEventName.OnWorldOriginInUiMode, p1: false);
-								if (worldController2.CheckWorldOriginFinishTimer != null)
-								{
-									TimerSystem.GameplayTimeInstance.Remove(worldController2.CheckWorldOriginFinishTimer);
-									worldController2.CheckWorldOriginFinishTimer = null;
-									customPromise.SetResult((object)null);
-								}
-							}
-							else
-							{
-								worldController2.CheckWorldOriginFinishTimerNum++;
-								if (worldController2.CheckWorldOriginFinishTimerNum > worldController2.CheckWorldOriginFinishTimerNumMax)
-								{
-									worldController2.IsWorldOriginInUiMode = false;
-									EventSystem.Instance.Emit(EEventName.OnWorldOriginInUiMode, p1: false);
-									Log.Instance.Info((ELogModule)81, (ELogAuthor)39, "StartWorldOriginInUiMode 超过循环次数", default(ReadOnlySpan<(string, object)>));
-									if (worldController2.CheckWorldOriginFinishTimer != null)
-									{
-										TimerSystem.GameplayTimeInstance.Remove(worldController2.CheckWorldOriginFinishTimer);
-										worldController2.CheckWorldOriginFinishTimer = null;
-										customPromise.SetResult((object)null);
-									}
-								}
-							}
-						}), 50f, 1f, (Stat)null, (string)null, true);
-					}
-					else
-					{
-						Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "EnableWorldOriginByUi 开关不成对", default(ReadOnlySpan<(string, object)>));
-						customPromise.SetResult((object)null);
-					}
-					val = customPromise.Promise.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<object>, _003CEndWorldOriginInUiMode_003Ed__88>(ref val, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				val.GetResult();
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct _003CStartWorldOriginInUiMode_003Ed__87 : IAsyncStateMachine
+	private struct _003CEndWorldOriginInUiMode_003Ed__94 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -211,84 +219,50 @@ public class WorldController : ControllerBase
 
 		private void MoveNext()
 		{
-			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0111: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0031: Expected Obj, but got Unknown
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Expected Obj, but got Unknown
-			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00da: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WorldController worldController = _003C_003E4__this;
 			try
 			{
 				Awaiter val;
-				if (num != 0)
-				{
-					WorldController worldController2 = _003C_003E4__this;
-					CustomPromise customPromise = new CustomPromise();
-					if (!worldController.IsWorldOriginInUiMode)
-					{
-						worldController.CacheWorldOrigin.DeepCopy(worldController.WorldOriginValue);
-						worldController.FixWorldOrigin("UI Disable", in FVectorDouble.ZeroVector);
-						worldController.IsWorldOriginInUiMode = true;
-						EventSystem.Instance.Emit(EEventName.OnWorldOriginInUiMode, p1: true);
-						worldController.CheckWorldOriginFinishTimerNum = 0;
-						worldController.CheckWorldOriginFinishTimer = TimerSystem.GameplayTimeInstance.Forever((TTimerAction)((float _) =>
-						{
-							if (worldController2.IsWorldOriginFinish())
-							{
-								if (worldController2.CheckWorldOriginFinishTimer != null)
-								{
-									TimerSystem.GameplayTimeInstance.Remove(worldController2.CheckWorldOriginFinishTimer);
-									worldController2.CheckWorldOriginFinishTimer = null;
-									customPromise.SetResult();
-								}
-							}
-							else
-							{
-								worldController2.CheckWorldOriginFinishTimerNum++;
-								if (worldController2.CheckWorldOriginFinishTimerNum > worldController2.CheckWorldOriginFinishTimerNumMax)
-								{
-									Log.Instance.Info((ELogModule)81, (ELogAuthor)39, "StartWorldOriginInUiMode 超过循环次数", default(ReadOnlySpan<(string, object)>));
-									if (worldController2.CheckWorldOriginFinishTimer != null)
-									{
-										TimerSystem.GameplayTimeInstance.Remove(worldController2.CheckWorldOriginFinishTimer);
-										worldController2.CheckWorldOriginFinishTimer = null;
-										customPromise.SetResult();
-									}
-								}
-							}
-						}), 50f, 1f, (Stat)null, (string)null, true);
-					}
-					else
-					{
-						Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "IsWorldOriginInUiMode 开关不成对", default(ReadOnlySpan<(string, object)>));
-						customPromise.SetResult();
-					}
-					UniTask promise = customPromise.Promise;
-					val = promise.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartWorldOriginInUiMode_003Ed__87>(ref val, ref this);
-						return;
-					}
-				}
-				else
+				if (num == 0)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
+					goto IL_0093;
 				}
+				if (worldController.IsWorldOriginInUiMode)
+				{
+					worldController.FixWorldOrigin("UI Enable", worldController.CacheWorldOrigin.ToUeVector(false));
+					UniTask val2 = worldController.WaitWorldOriginFinishAsync("EndWorldOriginInUiMode");
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CEndWorldOriginInUiMode_003Ed__94>(ref val, ref this);
+						return;
+					}
+					goto IL_0093;
+				}
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "EnableWorldOriginByUi 开关不成对", default(ReadOnlySpan<(string, object)>));
+				goto end_IL_000e;
+				IL_0093:
 				val.GetResult();
+				worldController.IsWorldOriginInUiMode = false;
+				EventSystem.Instance.Emit(EEventName.OnWorldOriginInUiMode, p1: false);
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{
@@ -318,6 +292,314 @@ public class WorldController : ControllerBase
 			this.SetStateMachine(stateMachine);
 		}
 	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CStartWorldOriginInUiMode_003Ed__92 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public WorldController _003C_003E4__this;
+
+		public Nullable targetOrigin;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			WorldController worldController = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00d1;
+				}
+				if (!worldController.IsWorldOriginInUiMode)
+				{
+					FVectorDouble origin = targetOrigin ?? FVectorDouble.ZeroVector;
+					worldController.CacheWorldOrigin.DeepCopy(worldController.WorldOriginValue);
+					worldController.FixWorldOrigin("UI Disable", in origin);
+					worldController.IsWorldOriginInUiMode = true;
+					EventSystem.Instance.Emit(EEventName.OnWorldOriginInUiMode, p1: true);
+					UniTask val2 = worldController.WaitWorldOriginFinishAsync("StartWorldOriginInUiMode");
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CStartWorldOriginInUiMode_003Ed__92>(ref val, ref this);
+						return;
+					}
+					goto IL_00d1;
+				}
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "IsWorldOriginInUiMode 开关不成对", default(ReadOnlySpan<(string, object)>));
+				goto end_IL_000e;
+				IL_00d1:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CUpdateWorldOriginInUiMode_003Ed__93 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public WorldController _003C_003E4__this;
+
+		public FVectorDouble targetOrigin;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			WorldController worldController = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_0105;
+				}
+				if (worldController.IsWorldOriginInUiMode && (!(Math.Abs(worldController.WorldOriginValue.X - targetOrigin.X) < 1.0) || !(Math.Abs(worldController.WorldOriginValue.Y - targetOrigin.Y) < 1.0) || !(Math.Abs(worldController.WorldOriginValue.Z - targetOrigin.Z) < 1.0)))
+				{
+					worldController.FixWorldOrigin("UI Switch", in targetOrigin);
+					UniTask val2 = worldController.WaitWorldOriginFinishAsync("UpdateWorldOriginInUiMode");
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateWorldOriginInUiMode_003Ed__93>(ref val, ref this);
+						return;
+					}
+					goto IL_0105;
+				}
+				goto end_IL_000e;
+				IL_0105:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CWaitWorldOriginFinishAsync_003Ed__91 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public WorldController _003C_003E4__this;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Expected Obj, but got Unknown
+			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Expected Obj, but got Unknown
+			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			WorldController CS_0024_003C_003E8__locals8 = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00a3;
+				}
+				if (num == 1)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_013a;
+				}
+				if (GlobalData.World != null && ((UnrealObject)GlobalData.World).IsValid() && !CS_0024_003C_003E8__locals8.IsWorldOriginFinish())
+				{
+					UniTask promise;
+					if (CS_0024_003C_003E8__locals8.CheckWorldOriginFinishPromise != null)
+					{
+						promise = CS_0024_003C_003E8__locals8.CheckWorldOriginFinishPromise.Promise;
+						val = promise.GetAwaiter();
+						if (!val.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitWorldOriginFinishAsync_003Ed__91>(ref val, ref this);
+							return;
+						}
+						goto IL_00a3;
+					}
+					CustomPromise val2 = (CS_0024_003C_003E8__locals8.CheckWorldOriginFinishPromise = new CustomPromise());
+					CS_0024_003C_003E8__locals8.CheckWorldOriginFinishTimer = TimerSystem.Instance.Forever((TTimerAction)((float _) =>
+					{
+						if (GlobalData.World == null || !((UnrealObject)GlobalData.World).IsValid() || CS_0024_003C_003E8__locals8.IsWorldOriginFinish())
+						{
+							CS_0024_003C_003E8__locals8.ClearWaitWorldOriginFinish();
+						}
+					}), 50f, 1f, (Stat)null, (string)null, true);
+					promise = val2.Promise;
+					val = promise.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 1);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitWorldOriginFinishAsync_003Ed__91>(ref val, ref this);
+						return;
+					}
+					goto IL_013a;
+				}
+				CS_0024_003C_003E8__locals8.ClearWaitWorldOriginFinish();
+				goto end_IL_000e;
+				IL_00a3:
+				val.GetResult();
+				goto end_IL_000e;
+				IL_013a:
+				val.GetResult();
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	private DestroyBucketOnceProvider? DestroyBucket;
 
 	private const int DELTA_TIME_LIMIT_LOW = 20;
 
@@ -399,20 +681,33 @@ public class WorldController : ControllerBase
 
 	private TimerHandle? CheckWorldOriginFinishTimer;
 
-	private int CheckWorldOriginFinishTimerNum;
-
-	private readonly int CheckWorldOriginFinishTimerNumMax = 10;
+	private CustomPromise? CheckWorldOriginFinishPromise;
 
 	private static WorldController? _Instance;
 
 	public static WorldController Instance => _Instance;
 
+	private void InitializeDestroyOnceBucket()
+	{
+		if (GameBudgetInterfaceController.Instance.UseOnceBuckets)
+		{
+			DestroyBucket = new DestroyBucketOnceProvider(this);
+		}
+	}
+
+	private bool TryProcessDestroyUnit(out bool entityReady, out bool entityDestroyed)
+	{
+		entityDestroyed = CheckDestroyEntity(out entityReady);
+		bool flag = CheckDestroyActor();
+		return entityReady | flag;
+	}
+
 	protected override bool OnInit()
 	{
-		//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cf: Expected Obj, but got Unknown
-		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f8: Expected Obj, but got Unknown
+		//IL_01ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d5: Expected Obj, but got Unknown
+		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fe: Expected Obj, but got Unknown
 		WorldModel.Instance.CurrentSchedulerDelta = 0.0;
 		if (GameBudgetInterfaceController.IsOpen)
 		{
@@ -429,7 +724,8 @@ public class WorldController : ControllerBase
 		EventSystem.Instance.Add<bool>(EEventName.TeleportStart, OnTeleportStart);
 		EventSystem.Instance.Add<TeleportContext>(EEventName.TeleportComplete, OnTeleportComplete);
 		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
-		Net.Instance.Register((ENotifyMessageId)19104, (Action<IMessage, CallbackStatus>)OnFuncOpenConfirmNotify);
+		Net.Instance.Register((ENotifyMessageId)27648, (Action<IMessage, CallbackStatus>)OnFuncOpenConfirmNotify);
+		InitializeDestroyOnceBucket();
 		DoTickHandle = TickSystem.Instance.Add((Action<float>)DoTick, "WorldController", (ETickingGroup)2, false, 0, false);
 		DoTickFrameEndHandle = TickSystem.Instance.Add((Action<float>)DoTickFrameEnd, "WorldController", (ETickingGroup)5, true, 0, false);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "wo.ParallelOffset 1", (APlayerController)null);
@@ -440,6 +736,13 @@ public class WorldController : ControllerBase
 
 	protected override bool OnClear()
 	{
+		ClearWaitWorldOriginFinish();
+		DestroyBucketOnceProvider? destroyBucket = DestroyBucket;
+		if (destroyBucket != null)
+		{
+			((BucketOnceConsumerBase)destroyBucket).Dispose();
+		}
+		DestroyBucket = null;
 		EventSystem.Instance.Remove(EEventName.SettingFrameRateChanged, (Delegate)new Action<int>(OnSettingFrameRateChanged));
 		EventSystem.Instance.Remove(EEventName.OnBattleStateChanged, (Delegate)new Action<bool>(OnBattleStateChanged));
 		LoadModeManager.Instance.LoadModeApplied -= OnLoadModeApplied;
@@ -450,7 +753,7 @@ public class WorldController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.TeleportStart, (Delegate)new Action<bool>(OnTeleportStart));
 		EventSystem.Instance.Remove(EEventName.TeleportComplete, (Delegate)new Action<TeleportContext>(OnTeleportComplete));
 		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
-		Net.Instance.UnRegister((ENotifyMessageId)19104);
+		Net.Instance.UnRegister((ENotifyMessageId)27648);
 		WorldModel.Instance.ControlPlayerLastLocation = null;
 		if (VoxelCheckTimerId != null)
 		{
@@ -527,7 +830,7 @@ public class WorldController : ControllerBase
 	{
 		IsPerformanceLimitMode = isPerformanceLimitMode;
 		GameBudgetInterfaceController.Instance.SetPerformanceLimitMode(isPerformanceLimitMode && !forceDisable);
-		BP_GlobalGI_C bP_GlobalGI_C = UKuroGISystem.GetKuroGISystem(UObjectExtensions.GetWorld((UObject)(object)GlobalData.World)).GetKuroGlobalGIActor() as BP_GlobalGI_C;
+		BP_GlobalGI_C bP_GlobalGI_C = UKuroGISystem.GetKuroGISystem(UObjectGlobals.GetWorld((UObject)(object)GlobalData.World)).GetKuroGlobalGIActor() as BP_GlobalGI_C;
 		if (isPerformanceLimitMode && !forceDisable)
 		{
 			bP_GlobalGI_C.EnableImposterUpdate = false;
@@ -627,14 +930,14 @@ public class WorldController : ControllerBase
 				string deviceCPU = UKuroStaticLibrary.GetDeviceCPU();
 				if (deviceCPU.Contains("SDM660"))
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)31, "Disable ManuallyGarbageCollection", new ReadOnlySpan<(string, object)>(("cpu", (object)deviceCPU)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)31, "Disable ManuallyGarbageCollection", new ReadOnlySpan<(string, object)>(("cpu", (object)deviceCPU)));
 					DeviceShouldGc = EShouldGc.ShouldNotGc;
 				}
 			}
 		}
 		if (DeviceShouldGc == EShouldGc.ShouldGc)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)25, "ManuallyGarbageCollection", new ReadOnlySpan<(string, object)>(("Reason: ", (object)reason)));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)25, "ManuallyGarbageCollection", new ReadOnlySpan<(string, object)>(("Reason: ", (object)reason)));
 			EventSystem.Instance.Emit(EEventName.TestManuallyGarbageCollection);
 			double milliseconds = KuroTime.GetMilliseconds64();
 			if (reason == EGarbageCollectionReason.CloseUiView)
@@ -659,7 +962,7 @@ public class WorldController : ControllerBase
 		//IL_000b: Invalid comparison between Unknown and I4
 		if ((int)Info.Instance.PlatformType == 1)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)37, "ManuallyClearStreamingPool In IOS", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)37, "ManuallyClearStreamingPool In IOS", default(ReadOnlySpan<(string, object)>));
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSize {90}", (APlayerController)null);
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSizeForMeshes {90}", (APlayerController)null);
 		}
@@ -672,7 +975,7 @@ public class WorldController : ControllerBase
 		//IL_000b: Invalid comparison between Unknown and I4
 		if ((int)Info.Instance.PlatformType == 1)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)37, "ManuallyResetStreamingPool In IOS", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)37, "ManuallyResetStreamingPool In IOS", default(ReadOnlySpan<(string, object)>));
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSize {250}", (APlayerController)null);
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, $"r.Streaming.PoolSizeForMeshes {250}", (APlayerController)null);
 		}
@@ -722,7 +1025,7 @@ public class WorldController : ControllerBase
 					{
 						tickIntervalScheduler.SetCountDelta(instance.CurrentSchedulerDelta);
 					}
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)6, "Decrease max tick count", new ReadOnlySpan<(string, object)>(("Delta", (object)instance.CurrentSchedulerDelta)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "Decrease max tick count", new ReadOnlySpan<(string, object)>(("Delta", (object)instance.CurrentSchedulerDelta)));
 				}
 			}
 			else if (Time.Instance.DeltaTime < 20f && instance.CurrentSchedulerDelta < 0.0)
@@ -740,7 +1043,7 @@ public class WorldController : ControllerBase
 					{
 						tickIntervalScheduler2.SetCountDelta(instance.CurrentSchedulerDelta);
 					}
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)6, "Increase max tick count", new ReadOnlySpan<(string, object)>(("Delta", (object)instance.CurrentSchedulerDelta)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "Increase max tick count", new ReadOnlySpan<(string, object)>(("Delta", (object)instance.CurrentSchedulerDelta)));
 				}
 			}
 			foreach (TickIntervalSchedulerBase tickIntervalScheduler3 in WorldModel.Instance.TickIntervalSchedulers)
@@ -748,23 +1051,25 @@ public class WorldController : ControllerBase
 				tickIntervalScheduler3.Schedule();
 			}
 		}
-		if (UpdateRemoveInterval())
+		if (!GameBudgetInterfaceController.Instance.UseOnceBuckets && UpdateRemoveInterval())
 		{
 			CurrentFrameInterval = 0;
 			UpdateDestroyPendingNum();
 			int destroyPendingNum = DestroyPendingNum;
 			while (destroyPendingNum-- > 0)
 			{
-				CheckDestroyEntity();
-				CheckDestroyActor();
+				TryProcessDestroyUnit(out var _, out var _);
 			}
 		}
 	}
 
-	private void UpdateDestroyPendingNum()
+	private void UpdateDestroyPendingNum(int maxPendingRemoveCount = 100)
 	{
-		int num = (Info.Instance.IsLowMemoryDevice ? 50 : 100);
-		if (CreatureModel.Instance.PendingRemoveEntitySize() > num)
+		if (Info.Instance.IsLowMemoryDevice)
+		{
+			maxPendingRemoveCount = 50;
+		}
+		if (CreatureModel.Instance.PendingRemoveEntitySize() > maxPendingRemoveCount)
 		{
 			DestroyPendingNum++;
 		}
@@ -802,27 +1107,29 @@ public class WorldController : ControllerBase
 		}
 	}
 
-	private void CheckDestroyEntity()
+	private bool CheckDestroyEntity(out bool entityReady)
 	{
 		CreatureModel instance = CreatureModel.Instance;
-		if (instance.PendingRemoveEntitySize() != 0 && instance.PeekPendingRemoveEntity().AllowDestroy)
+		entityReady = instance.PendingRemoveEntitySize() > 0 && instance.PeekPendingRemoveEntity().AllowDestroy;
+		if (entityReady)
 		{
-			DestroyEntity(instance.PopPendingRemoveEntity());
+			return DestroyEntity(instance.PopPendingRemoveEntity());
 		}
+		return false;
 	}
 
-	private void DestroyEntity(EntityHandle? handle)
+	private bool DestroyEntity(EntityHandle? handle)
 	{
-		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
 		if (handle == null)
 		{
 			Log.Instance.Error((ELogModule)9, (ELogAuthor)3, "[WorldController.DestroyEntity] handle参数无效", default(ReadOnlySpan<(string, object)>));
-			return;
+			return false;
 		}
 		if (!handle.Valid)
 		{
 			Log.Instance.Warn((ELogModule)9, (ELogAuthor)3, "[WorldController.DestroyEntity] 重复删除Entity", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)handle.CreatureDataId)));
-			return;
+			return false;
 		}
 		bool flag = AttachToActorController.Instance.DetachActorsBeforeDestroyEntity(handle);
 		AActor actor = ((Entity)handle.Entity).GetComponent<BaseActorComponent>()?.Owner;
@@ -848,21 +1155,24 @@ public class WorldController : ControllerBase
 			buffer[4] = ("AfterDetachActors", flag3);
 			instance.Info((ELogModule)9, (ELogAuthor)3, "[实体生命周期:删除实体] DestroyEntity结束", (ReadOnlySpan<(string, object)>)buffer);
 		}
+		return flag2;
 	}
 
-	private void CheckDestroyActor()
+	private bool CheckDestroyActor()
 	{
 		WorldModel instance = WorldModel.Instance;
-		if (instance.DestroyActorQueue.Size != 0)
+		if (instance.DestroyActorQueue.Size == 0)
 		{
-			(long, int, AActor)? tuple = instance.PopDestroyActor();
-			UWorld? world = GlobalData.World;
-			if (world != null && ((UnrealObject)world).IsValid())
-			{
-				WorldModel.Instance.RemoveIgnore(tuple.Value.Item3);
-				DestroyEntityActor(tuple.Value.Item1, tuple.Value.Item2, tuple.Value.Item3);
-			}
+			return false;
 		}
+		(long, int, AActor)? tuple = instance.PopDestroyActor();
+		UWorld? world = GlobalData.World;
+		if (world != null && ((UnrealObject)world).IsValid())
+		{
+			WorldModel.Instance.RemoveIgnore(tuple.Value.Item3);
+			DestroyEntityActor(tuple.Value.Item1, tuple.Value.Item2, tuple.Value.Item3);
+		}
+		return true;
 	}
 
 	public void DoLeaveLevel()
@@ -1019,7 +1329,7 @@ public class WorldController : ControllerBase
 		{
 			return false;
 		}
-		UWorld world = UObjectExtensions.GetWorld((UObject)(object)actor);
+		UWorld world = UObjectGlobals.GetWorld((UObject)(object)actor);
 		if (world == null || !((UnrealObject)world).IsValid())
 		{
 			return false;
@@ -1039,7 +1349,7 @@ public class WorldController : ControllerBase
 			AActor val5 = destroyActor;
 			if (val5 != null && ((UnrealObject)val5).IsValid())
 			{
-				UWorld world2 = UObjectExtensions.GetWorld((UObject)(object)destroyActor);
+				UWorld world2 = UObjectGlobals.GetWorld((UObject)(object)destroyActor);
 				if (world2 != null && ((UnrealObject)world2).IsValid() && (object)destroyActor != val2)
 				{
 					AttachToActorModel.Instance.GetEntityIdByActor(destroyActor);
@@ -1159,7 +1469,7 @@ public class WorldController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("DataLayer", value);
 		buffer[1] = ("SubDatalayer", value2);
-		instance.Info((ELogModule)119, (ELogAuthor)61, "[WorldController]Streaming:体素参数", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)122, (ELogAuthor)61, "[WorldController]Streaming:体素参数", (ReadOnlySpan<(string, object)>)buffer);
 		switch (eStreamingHandleType)
 		{
 		case EStreamingHandleType.ImmediateEnter:
@@ -1169,17 +1479,17 @@ public class WorldController : ControllerBase
 			UKuroGameBudgetAllocatorCSharpInterface.SetGlobalCavernMode((EActorCavernMode)2);
 			if (!isTeleport)
 			{
-				Log.Instance.Warn((ELogModule)119, (ELogAuthor)7, "[WorldController]Streaming:非传送下,无过渡区域进入封闭空间", new ReadOnlySpan<(string, object)>(("Location", (object)location)));
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)7, "[WorldController]Streaming:非传送下,无过渡区域进入封闭空间", new ReadOnlySpan<(string, object)>(("Location", (object)location)));
 				RequestToNearestTeleport();
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)119, (ELogAuthor)7, "[WorldController]Streaming:进入封闭空间[传送]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)122, (ELogAuthor)7, "[WorldController]Streaming:进入封闭空间[传送]", default(ReadOnlySpan<(string, object)>));
 			}
 			return value;
 		case EStreamingHandleType.EnterEncloseSpace:
 			ChangeCaveOrRoomDatalayer(world, value, value2, isEnter: true);
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)7, "[WorldController]Streaming:进入封闭空间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)7, "[WorldController]Streaming:进入封闭空间", default(ReadOnlySpan<(string, object)>));
 			UKuroGameBudgetAllocatorCSharpInterface.SetGlobalCavernMode((EActorCavernMode)3);
 			return value;
 		case EStreamingHandleType.ImmediateExit:
@@ -1188,12 +1498,12 @@ public class WorldController : ControllerBase
 			UKuroGameBudgetAllocatorCSharpInterface.SetGlobalCavernMode((EActorCavernMode)1);
 			if (!isTeleport)
 			{
-				Log.Instance.Warn((ELogModule)119, (ELogAuthor)7, "[WorldController]Streaming:非传送下,无过渡区域退出封闭空间", new ReadOnlySpan<(string, object)>(("Location", (object)location)));
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)7, "[WorldController]Streaming:非传送下,无过渡区域退出封闭空间", new ReadOnlySpan<(string, object)>(("Location", (object)location)));
 				RequestToNearestTeleport();
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)119, (ELogAuthor)7, "[WorldController]Streaming:退出封闭空间[传送]", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)122, (ELogAuthor)7, "[WorldController]Streaming:退出封闭空间[传送]", default(ReadOnlySpan<(string, object)>));
 			}
 			UKuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(world, false, 20000f, 8000f);
 			break;
@@ -1201,16 +1511,16 @@ public class WorldController : ControllerBase
 			UKuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(world, false, 20000f, 8000f);
 			UKuroGameBudgetAllocatorCSharpInterface.SetGlobalCavernMode((EActorCavernMode)3);
 			EventSystem.Instance.Emit(EEventName.OnOverlapEncloseSpace, p1: false);
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)7, "[WorldController]Streaming:退出封闭空间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)7, "[WorldController]Streaming:退出封闭空间", default(ReadOnlySpan<(string, object)>));
 			break;
 		case EStreamingHandleType.FinishExitEncloseSpace:
 			UKuroGameBudgetAllocatorCSharpInterface.SetGlobalCavernMode((EActorCavernMode)1);
 			ChangeCaveOrRoomDatalayer(world, value, value2, isEnter: false);
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)7, "[WorldController]Streaming:完成退出封闭空间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)7, "[WorldController]Streaming:完成退出封闭空间", default(ReadOnlySpan<(string, object)>));
 			break;
 		case EStreamingHandleType.FinishEnterEncloseSpace:
 			UKuroRenderingRuntimeBPPluginBPLibrary.SetIsUsingInCaveOrIndoorShadow(world, true, 20000f, 8000f);
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)7, "[WorldController]Streaming:完成进入封闭空间", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)7, "[WorldController]Streaming:完成进入封闭空间", default(ReadOnlySpan<(string, object)>));
 			UKuroGameBudgetAllocatorCSharpInterface.SetGlobalCavernMode((EActorCavernMode)2);
 			EventSystem.Instance.Emit(EEventName.OnOverlapEncloseSpace, p1: true);
 			break;
@@ -1275,7 +1585,7 @@ public class WorldController : ControllerBase
 
 	public void RequestToNearestTeleport()
 	{
-		Net.Instance.Call((ERequestMessageId)17532, (IMessage)(object)UnOpenedAreaPullbackRequest.Create(), (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29247, (IMessage)(object)UnOpenedAreaPullbackRequest.Create(), (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1286,7 +1596,7 @@ public class WorldController : ControllerBase
 			UnOpenedAreaPullbackResponse val = (UnOpenedAreaPullbackResponse)msg;
 			if ((int)val.ErrorCode != 300196 && (int)val.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 23277);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 24386);
 			}
 		}), 0);
 	}
@@ -1483,7 +1793,7 @@ public class WorldController : ControllerBase
 		ChangeSummonEntityStateRequest val2 = new ChangeSummonEntityStateRequest();
 		val2.SummonEntityId = summonedEntity.CreatureDataId;
 		val2.TagId = tagId;
-		CombatNet.Instance.Call((ERequestMessageId)23569, val, (IMessage)(object)val2, (IMessage msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)20372, val, (IMessage)(object)val2, (IMessage msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1497,31 +1807,78 @@ public class WorldController : ControllerBase
 		}, preMessageId);
 	}
 
-	[AsyncStateMachine(typeof(_003CStartWorldOriginInUiMode_003Ed__87))]
-	public UniTask StartWorldOriginInUiMode()
+	private void ClearWaitWorldOriginFinish()
+	{
+		if (CheckWorldOriginFinishTimer != null)
+		{
+			TimerSystem.Instance.Remove(CheckWorldOriginFinishTimer);
+			CheckWorldOriginFinishTimer = null;
+		}
+		if (CheckWorldOriginFinishPromise != null)
+		{
+			CustomPromise? checkWorldOriginFinishPromise = CheckWorldOriginFinishPromise;
+			CheckWorldOriginFinishPromise = null;
+			checkWorldOriginFinishPromise.SetResult();
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003CWaitWorldOriginFinishAsync_003Ed__91))]
+	private UniTask WaitWorldOriginFinishAsync(string logContext)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CStartWorldOriginInUiMode_003Ed__87 obj = default;
+		_003CWaitWorldOriginFinishAsync_003Ed__91 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CStartWorldOriginInUiMode_003Ed__87>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitWorldOriginFinishAsync_003Ed__91>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CEndWorldOriginInUiMode_003Ed__88))]
+	[AsyncStateMachine(typeof(_003CStartWorldOriginInUiMode_003Ed__92))]
+	public UniTask StartWorldOriginInUiMode(Nullable targetOrigin = null)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CStartWorldOriginInUiMode_003Ed__92 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.targetOrigin = targetOrigin;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CStartWorldOriginInUiMode_003Ed__92>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CUpdateWorldOriginInUiMode_003Ed__93))]
+	public UniTask UpdateWorldOriginInUiMode(FVectorDouble targetOrigin)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CUpdateWorldOriginInUiMode_003Ed__93 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.targetOrigin = targetOrigin;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CUpdateWorldOriginInUiMode_003Ed__93>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	[AsyncStateMachine(typeof(_003CEndWorldOriginInUiMode_003Ed__94))]
 	public UniTask EndWorldOriginInUiMode()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CEndWorldOriginInUiMode_003Ed__88 obj = default;
+		_003CEndWorldOriginInUiMode_003Ed__94 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEndWorldOriginInUiMode_003Ed__88>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEndWorldOriginInUiMode_003Ed__94>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1538,7 +1895,7 @@ public class WorldController : ControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "IsWorldOriginInLoadingMode 开关不成对", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "IsWorldOriginInLoadingMode 开关不成对", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1558,7 +1915,7 @@ public class WorldController : ControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)39, "IsWorldOriginInLoadingMode 开关不成对", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)39, "IsWorldOriginInLoadingMode 开关不成对", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1566,17 +1923,17 @@ public class WorldController : ControllerBase
 	{
 		if (EnableWorldOriginTickCheck == enableCheck)
 		{
-			Log.Instance.Warn((ELogModule)81, (ELogAuthor)39, "SetEnableWorldOriginTickCheck 调用不成对", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)83, (ELogAuthor)39, "SetEnableWorldOriginTickCheck 调用不成对", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EnableWorldOriginTickCheck = enableCheck;
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)39, "SetEnableWorldOriginTickCheck", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)39, "SetEnableWorldOriginTickCheck", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 	}
 
 	public void SetEnableWorldOrigin(bool enableWorldOrigin)
 	{
 		EnableWorldOrigin = enableWorldOrigin;
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)39, "EnableWorldOrigin", new ReadOnlySpan<(string, object)>(("EnableWorldOrigin", (object)enableWorldOrigin)));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)39, "EnableWorldOrigin", new ReadOnlySpan<(string, object)>(("EnableWorldOrigin", (object)enableWorldOrigin)));
 	}
 
 	public void SetEnableWorldOriginForPlot(bool enable, string reason)
@@ -1605,7 +1962,7 @@ public class WorldController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("enable", enable);
 		buffer[1] = ("reason", reason);
-		instance.Info((ELogModule)81, (ELogAuthor)75, "剧情临时世界偏移", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)75, "剧情临时世界偏移", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void FixWorldOriginTickCheck(in FVectorDouble origin)
@@ -1630,14 +1987,14 @@ public class WorldController : ControllerBase
 	{
 		if (GlobalData.World == null)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)39, "IsWorldOriginFinish false No World", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)39, "IsWorldOriginFinish false No World", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (UKuroRenderingRuntimeBPPluginBPLibrary.IsWorldOriginFinish((UObject)(object)GlobalData.World))
 		{
 			return true;
 		}
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)39, "IsWorldOriginFinish false", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)39, "IsWorldOriginFinish false", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 
@@ -1719,7 +2076,7 @@ public class WorldController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("enable", enable);
 				buffer[1] = ("reason", reason);
-				instance.Info((ELogModule)81, (ELogAuthor)62, "SetEnableZAxisOffset", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)83, (ELogAuthor)62, "SetEnableZAxisOffset", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -1748,7 +2105,7 @@ public class WorldController : ControllerBase
 		WorldOriginValue.Z = val.Z;
 		if (!EnableWorldOrigin)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)39, "SetWorldOriginIgnore", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)39, "SetWorldOriginIgnore", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UKuroRenderingRuntimeBPPluginBPLibrary.SetWorldOrigin((UObject)(object)GlobalData.World, ref val);
@@ -1756,16 +2113,16 @@ public class WorldController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Origin", val);
 		buffer[1] = ("reason", reason);
-		instance.Info((ELogModule)81, (ELogAuthor)39, "SetWorldOrigin", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)39, "SetWorldOrigin", (ReadOnlySpan<(string, object)>)buffer);
 		TimerSystemInstance gameplayTimeInstance = TimerSystem.GameplayTimeInstance;
-		TTimerAction val2 = _003C_003Ec._003C_003E9__101_0;
+		TTimerAction val2 = _003C_003Ec._003C_003E9__107_0;
 		if (val2 == null)
 		{
 			TTimerAction val3 = (float _) =>
 			{
 				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Shadow.ForceUpdateCSMOnce 1", (APlayerController)null);
 			};
-			_003C_003Ec._003C_003E9__101_0 = val3;
+			_003C_003Ec._003C_003E9__107_0 = val3;
 			val2 = val3;
 		}
 		gameplayTimeInstance.Next(val2, (Stat)null, (string)null);

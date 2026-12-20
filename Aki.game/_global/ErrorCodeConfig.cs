@@ -25,7 +25,7 @@ public class ErrorCodeConfig : ConfigBase
 		Nullable config = ConfigErrorCodeById.GetConfig((int)code, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)47, (ELogAuthor)8, "没有错误码配置", new ReadOnlySpan<(string, object)>(("code", (object)code)));
+			Log.Instance.Error((ELogModule)49, (ELogAuthor)8, "没有错误码配置", new ReadOnlySpan<(string, object)>(("code", (object)code)));
 		}
 		return config;
 	}

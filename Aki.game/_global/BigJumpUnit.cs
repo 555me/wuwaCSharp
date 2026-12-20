@@ -147,7 +147,7 @@ public class BigJumpUnit
 
 	public override string ToString()
 	{
-		return $"TimeLength: {TimeLength1} + {TimeLength2}, Points: {((object)StartPoint).ToString()}, {((object)MiddlePoint).ToString()}, {((object)EndPoint).ToString()}\n  Gravity2: {Gravity2}, Speeds: {((object)Speed1).ToString()}, {((object)Speed2).ToString()}";
+		return $"TimeLength: {TimeLength1} + {TimeLength2}, Points: {((object)StartPoint).ToString()}, {((object)MiddlePoint).ToString()}, {((object)EndPoint).ToString()}\n  Gravity2: {Gravity2}, GravityDirect: {((object)GravityDirect).ToString()}, Speeds: {((object)Speed1).ToString()}, {((object)Speed2).ToString()}\n  GotEndQuat: {GotEndQuat}, EndRotator: {((object)EndRotator).ToString()}, Curve: {Curve != null}, RotatorCurve: {RotatorCurve != null}";
 	}
 
 	public void GetLocation(float time, Vector output)
@@ -186,12 +186,27 @@ public class BigJumpUnit
 			Vector.Lerp(Speed1, Speed2, (double)(time / TimeLength1), output);
 			output.AdditionEqual(Speed1);
 			output.MultiplyEqual(0.5);
+			float num = time / TimeLength1;
+			float num4;
+			if (Curve != null)
+			{
+				float num2 = Math.Max(0f, num - 0.001f);
+				float num3 = Math.Min(1f, num + 0.001f);
+				num4 = (Curve.GetFloatValue(num3) - Curve.GetFloatValue(num2)) / (num3 - num2);
+			}
+			else
+			{
+				num4 = 2f * (1f - num);
+			}
+			double znInGravityForDirect = GravityUtils.Instance.GetZnInGravityForDirect(GravityDirect, StartPoint);
+			double znInGravityForDirect2 = GravityUtils.Instance.GetZnInGravityForDirect(GravityDirect, MiddlePoint);
+			GravityUtils.Instance.SetZnInGravity(GravityDirect, output, (double)num4 * (znInGravityForDirect2 - znInGravityForDirect) / (double)TimeLength1);
 		}
 		else
 		{
 			output.DeepCopy(Speed2);
-			float num = time - TimeLength1;
-			GravityUtils.Instance.SetZnInGravity(GravityDirect, output, (0f - Gravity2) * num);
+			float num5 = time - TimeLength1;
+			GravityUtils.Instance.SetZnInGravity(GravityDirect, output, (0f - Gravity2) * num5);
 		}
 	}
 

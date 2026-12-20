@@ -13,7 +13,7 @@ public class GolemHackingConfig : ConfigBase
 		Nullable config = ConfigDaemonHackConfigCsvById.GetConfig(configId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)333, (ELogAuthor)78, "DaemonHackConfigCsv数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)configId)));
+			Log.Instance.Error((ELogModule)336, (ELogAuthor)78, "DaemonHackConfigCsv数据无效", new ReadOnlySpan<(string, object)>(("Id", (object)configId)));
 		}
 		return config;
 	}

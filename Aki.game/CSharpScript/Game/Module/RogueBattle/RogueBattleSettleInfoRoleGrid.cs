@@ -14,7 +14,7 @@ public class RogueBattleSettleInfoRoleGrid : LoopScrollMediumItemGrid<RogueResGa
 		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(data.RogueResRole.RoleIdOrTrialRoleId);
 		if (roleDataById == null)
 		{
-			Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "刷新角色信息失败，角色配置不存在", new ReadOnlySpan<(string, object)>(("ConfigId:", (object)data.RogueResRole.RoleIdOrTrialRoleId)));
+			Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "刷新角色信息失败，角色配置不存在", new ReadOnlySpan<(string, object)>(("ConfigId:", (object)data.RogueResRole.RoleIdOrTrialRoleId)));
 			return;
 		}
 		CharacterMediumItemGrid characterMediumItemGrid = new CharacterMediumItemGrid

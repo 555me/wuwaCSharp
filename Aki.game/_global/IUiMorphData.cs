@@ -5,7 +5,7 @@ public interface IUiMorphData
 {
 	USkeletalMesh? MainSkeletalMesh { get; set; }
 
-	List<USkeletalMesh>? ChildSkeletalMesh { get; set; }
+	List<UiModelChildMeshParam>? ChildSkeletalMesh { get; set; }
 
 	List<UiModelDecorationParam> DecorationParamList { get; set; }
 

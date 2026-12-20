@@ -10,6 +10,7 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.LevelGamePlay;
 using CSharpScript.Game.Module.Menu;
 using CSharpScript.Game.Module.Menu.Views;
+using CSharpScript.Game.Ui;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.Platform;
 using Cysharp.Threading.Tasks;
@@ -375,7 +376,7 @@ public class MenuModel : ModelBase
 			{
 				if (!MenuDataFunctionMap.TryGetValue((EFunction)num, out MenuData value4) || value4 == null)
 				{
-					Log.Instance.Warn((ELogModule)126, (ELogAuthor)65, "目标设置项并未在UI中开启", new ReadOnlySpan<(string, object)>(("target functionId", (object)num)));
+					Log.Instance.Warn((ELogModule)129, (ELogAuthor)65, "目标设置项并未在UI中开启", new ReadOnlySpan<(string, object)>(("target functionId", (object)num)));
 				}
 				else
 				{
@@ -421,8 +422,8 @@ public class MenuModel : ModelBase
 	{
 		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
 		if (Info.Instance.IsPs5Platform() && config.Ps5Hide == 1 && CheckConsoleHide(config))
 		{
 			return false;
@@ -436,6 +437,10 @@ public class MenuModel : ModelBase
 			return false;
 		}
 		if (Info.Instance.IsIosPlatform() && CheckIosReviewShield(config.Id))
+		{
+			return false;
+		}
+		if (config.OpenView == EUiViewName.SubPackageDownLoadView && BaseConfigController.Instance.GetIosAuditFirstDownloadTipWithSkip())
 		{
 			return false;
 		}
@@ -547,7 +552,7 @@ public class MenuModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("main type id", key);
 				buffer[1] = ("MainConfigs", MainConfig);
-				instance.Error((ELogModule)126, (ELogAuthor)65, "未能获得主类型配置（MainType）", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)129, (ELogAuthor)65, "未能获得主类型配置（MainType）", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

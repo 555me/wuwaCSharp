@@ -157,7 +157,7 @@ public class InfrastructureController : ActivityControllerBase
 				{
 					InfrArchiveReadRequest val = InfrArchiveReadRequest.Create();
 					val.ArchiveId.AddRange((IEnumerable<int>)archiveIds);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26051, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29942, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -173,7 +173,7 @@ public class InfrastructureController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrArchiveReadResponse val3 = (InfrArchiveReadResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19607))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)20112))
 				{
 					result = false;
 				}
@@ -248,7 +248,7 @@ public class InfrastructureController : ActivityControllerBase
 				{
 					InfrThemeActivityAwardRequest val = InfrThemeActivityAwardRequest.Create();
 					val.TaskId.AddRange((IEnumerable<int>)taskIds);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20474, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26674, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -264,7 +264,7 @@ public class InfrastructureController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrThemeActivityAwardResponse val3 = (InfrThemeActivityAwardResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)21087);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16587);
 			}
 			catch (Exception exception)
 			{
@@ -327,7 +327,7 @@ public class InfrastructureController : ActivityControllerBase
 				if (num != 0)
 				{
 					InfrManualCancelTraceRoadRequest val = InfrManualCancelTraceRoadRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17676, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17009, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -343,7 +343,7 @@ public class InfrastructureController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrManualCancelTraceRoadResponse val3 = (InfrManualCancelTraceRoadResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)25842))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)28253))
 				{
 					result = false;
 				}
@@ -443,7 +443,7 @@ public class InfrastructureController : ActivityControllerBase
 				{
 					InfrArchiveTaskRewardRequest val2 = InfrArchiveTaskRewardRequest.Create();
 					val2.TargetIds.AddRange((IEnumerable<int>)list);
-					val = Net.Instance.CallAsync((ERequestMessageId)18945, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)26483, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -457,7 +457,7 @@ public class InfrastructureController : ActivityControllerBase
 				goto end_IL_0007;
 				IL_00ed:
 				InfrArchiveTaskRewardResponse val3 = (InfrArchiveTaskRewardResponse)val.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)28194))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15257))
 				{
 					result = false;
 				}
@@ -534,7 +534,7 @@ public class InfrastructureController : ActivityControllerBase
 				if (num != 0)
 				{
 					InfrFireNoticeRequest val = InfrFireNoticeRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29298, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25436, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -640,7 +640,7 @@ public class InfrastructureController : ActivityControllerBase
 				if (num != 0)
 				{
 					InfrInfoRequest val = InfrInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21330, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19492, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -656,7 +656,7 @@ public class InfrastructureController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrInfoResponse val3 = (InfrInfoResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29855))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26842))
 				{
 					result = false;
 				}
@@ -727,7 +727,7 @@ public class InfrastructureController : ActivityControllerBase
 				if (num != 0)
 				{
 					InfrLevelUpRequest val = InfrLevelUpRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18803, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)23320, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -743,7 +743,7 @@ public class InfrastructureController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrLevelUpResponse val3 = (InfrLevelUpResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)17552);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26664);
 			}
 			catch (Exception exception)
 			{
@@ -809,7 +809,7 @@ public class InfrastructureController : ActivityControllerBase
 				{
 					InfrManualSwitchTraceRoadRequest val = InfrManualSwitchTraceRoadRequest.Create();
 					val.RoadId = roadId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20148, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24685, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -825,7 +825,7 @@ public class InfrastructureController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrManualSwitchTraceRoadResponse val3 = (InfrManualSwitchTraceRoadResponse)val2.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19643))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)20357))
 				{
 					result = false;
 				}
@@ -924,7 +924,7 @@ public class InfrastructureController : ActivityControllerBase
 				{
 					InfrPhoneTaskRewardRequest val2 = InfrPhoneTaskRewardRequest.Create();
 					val2.TargetIds.AddRange((IEnumerable<int>)list);
-					val = Net.Instance.CallAsync((ERequestMessageId)16037, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)28864, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -938,7 +938,7 @@ public class InfrastructureController : ActivityControllerBase
 				goto end_IL_0007;
 				IL_00ed:
 				InfrPhoneTaskRewardResponse val3 = (InfrPhoneTaskRewardResponse)val.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)18459))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19468))
 				{
 					result = false;
 				}
@@ -1019,7 +1019,7 @@ public class InfrastructureController : ActivityControllerBase
 				{
 					InfrRoadBuildRequest val = InfrRoadBuildRequest.Create();
 					val.RoadId = roadId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20207, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19898, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -1035,7 +1035,7 @@ public class InfrastructureController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				InfrRoadBuildResponse val3 = (InfrRoadBuildResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)22175);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)22945);
 			}
 			catch (Exception exception)
 			{
@@ -1106,22 +1106,22 @@ public class InfrastructureController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18395, (Action<IMessage, CallbackStatus>)OnInfrFireAddNotify);
-		Net.Instance.Register((ENotifyMessageId)18262, (Action<IMessage, CallbackStatus>)OnInfrFireUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)23036, (Action<IMessage, CallbackStatus>)OnInfrRoadUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15668, (Action<IMessage, CallbackStatus>)OnInfrLibraryTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29285, (Action<IMessage, CallbackStatus>)OnFireShopCoinNotify);
-		Net.Instance.Register((ENotifyMessageId)20438, (Action<IMessage, CallbackStatus>)OnInfrThemeActivityTaskDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24772, (Action<IMessage, CallbackStatus>)OnInfrFireAddNotify);
+		Net.Instance.Register((ENotifyMessageId)18302, (Action<IMessage, CallbackStatus>)OnInfrFireUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)21772, (Action<IMessage, CallbackStatus>)OnInfrRoadUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17716, (Action<IMessage, CallbackStatus>)OnInfrLibraryTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15462, (Action<IMessage, CallbackStatus>)OnFireShopCoinNotify);
+		Net.Instance.Register((ENotifyMessageId)19314, (Action<IMessage, CallbackStatus>)OnInfrThemeActivityTaskDataUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18395);
-		Net.Instance.UnRegister((ENotifyMessageId)18262);
-		Net.Instance.UnRegister((ENotifyMessageId)23036);
-		Net.Instance.UnRegister((ENotifyMessageId)15668);
-		Net.Instance.UnRegister((ENotifyMessageId)29285);
-		Net.Instance.UnRegister((ENotifyMessageId)20438);
+		Net.Instance.UnRegister((ENotifyMessageId)24772);
+		Net.Instance.UnRegister((ENotifyMessageId)18302);
+		Net.Instance.UnRegister((ENotifyMessageId)21772);
+		Net.Instance.UnRegister((ENotifyMessageId)17716);
+		Net.Instance.UnRegister((ENotifyMessageId)15462);
+		Net.Instance.UnRegister((ENotifyMessageId)19314);
 	}
 
 	[AsyncStateMachine(typeof(_003CRequestInfrastructureInfoRequest_003Ed__7))]

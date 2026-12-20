@@ -34,11 +34,6 @@ public struct IShowTimelineGuide : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IShowTimelineGuide GetRootAsIShowTimelineGuide(ByteBuffer _bb)
 	{
 		return GetRootAsIShowTimelineGuide(_bb, default);
@@ -60,60 +55,5 @@ public struct IShowTimelineGuide : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IShowTimelineGuide> CreateIShowTimelineGuide(FlatBufferBuilder builder, EShowTimelineType Type = EShowTimelineType.Checkpoint, int GuideStepId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddGuideStepId(builder, GuideStepId);
-		AddType(builder, Type);
-		return EndIShowTimelineGuide(builder);
-	}
-
-	public static void StartIShowTimelineGuide(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EShowTimelineType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddGuideStepId(FlatBufferBuilder builder, int guideStepId)
-	{
-		builder.AddInt(1, guideStepId, 0);
-	}
-
-	public static Offset<IShowTimelineGuide> EndIShowTimelineGuide(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IShowTimelineGuide>(builder.EndTable());
-	}
-
-	public IShowTimelineGuideT UnPack()
-	{
-		IShowTimelineGuideT showTimelineGuideT = new IShowTimelineGuideT();
-		UnPackTo(showTimelineGuideT);
-		return showTimelineGuideT;
-	}
-
-	public void UnPackTo(IShowTimelineGuideT _o)
-	{
-		_o.Type = Type;
-		_o.GuideStepId = GuideStepId;
-	}
-
-	public static Offset<IShowTimelineGuide> Pack(FlatBufferBuilder builder, IShowTimelineGuideT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIShowTimelineGuide(builder, _o.Type, _o.GuideStepId);
 	}
 }

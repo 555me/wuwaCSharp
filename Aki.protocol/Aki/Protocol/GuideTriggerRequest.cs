@@ -11,7 +11,7 @@ public sealed class GuideTriggerRequest : IMessage<GuideTriggerRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GroupIdFieldNumber = 6;
+	public const int GroupIdFieldNumber = 10;
 
 	private int groupId_;
 
@@ -126,7 +126,7 @@ public sealed class GuideTriggerRequest : IMessage<GuideTriggerRequest>, IMessag
 	{
 		if (GroupId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(GroupId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GuideTriggerRequest : IMessage<GuideTriggerRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

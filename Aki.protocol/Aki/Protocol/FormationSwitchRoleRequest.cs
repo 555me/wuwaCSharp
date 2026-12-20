@@ -11,7 +11,7 @@ public sealed class FormationSwitchRoleRequest : IMessage<FormationSwitchRoleReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIndexFieldNumber = 3;
+	public const int RoleIndexFieldNumber = 4;
 
 	private int roleIndex_;
 
@@ -126,7 +126,7 @@ public sealed class FormationSwitchRoleRequest : IMessage<FormationSwitchRoleReq
 	{
 		if (RoleIndex != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(RoleIndex);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FormationSwitchRoleRequest : IMessage<FormationSwitchRoleReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -270,7 +270,7 @@ public class SceneItemStateAudioComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)74, (ELogAuthor)7, "[PostDefaultAkEvent]Path为空", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)7, "[PostDefaultAkEvent]Path为空", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		Entity entity = ((EntityComponent)this).Entity;
@@ -279,7 +279,7 @@ public class SceneItemStateAudioComponent : EntityComponent
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference2 = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance2.Error((ELogModule)74, (ELogAuthor)7, "[PostDefaultAkEvent]未能获取到该实体对应的有效Actor", new ReadOnlySpan<(string, object)>(in reference2));
+			instance2.Error((ELogModule)76, (ELogAuthor)7, "[PostDefaultAkEvent]未能获取到该实体对应的有效Actor", new ReadOnlySpan<(string, object)>(in reference2));
 			return;
 		}
 		string text = AudioSystem.Instance.parseAudioEventPath(eventPath);

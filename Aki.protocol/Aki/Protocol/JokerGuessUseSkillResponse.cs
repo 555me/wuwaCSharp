@@ -13,13 +13,13 @@ public sealed class JokerGuessUseSkillResponse : IMessage<JokerGuessUseSkillResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int CmdFieldNumber = 10;
+	public const int CmdFieldNumber = 11;
 
-	private static readonly FieldCodec<JokerGuessOp> _repeated_cmd_codec = FieldCodec.ForMessage<JokerGuessOp>(82u, JokerGuessOp.Parser);
+	private static readonly FieldCodec<JokerGuessOp> _repeated_cmd_codec = FieldCodec.ForMessage<JokerGuessOp>(90u, JokerGuessOp.Parser);
 
 	private readonly RepeatedField<JokerGuessOp> cmd_ = new RepeatedField<JokerGuessOp>();
 
@@ -144,7 +144,7 @@ public sealed class JokerGuessUseSkillResponse : IMessage<JokerGuessUseSkillResp
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		cmd_.WriteTo(ref output, _repeated_cmd_codec);
@@ -205,10 +205,10 @@ public sealed class JokerGuessUseSkillResponse : IMessage<JokerGuessUseSkillResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 90u:
 				cmd_.AddEntriesFrom(ref input, _repeated_cmd_codec);
 				break;
 			}

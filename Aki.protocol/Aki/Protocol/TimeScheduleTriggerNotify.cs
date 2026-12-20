@@ -13,13 +13,13 @@ public sealed class TimeScheduleTriggerNotify : IMessage<TimeScheduleTriggerNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TimeScheduleIdFieldNumber = 10;
+	public const int TimeScheduleIdFieldNumber = 4;
 
 	private int timeScheduleId_;
 
-	public const int EntityIdsFieldNumber = 13;
+	public const int EntityIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(106u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(10u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
@@ -142,12 +142,12 @@ public sealed class TimeScheduleTriggerNotify : IMessage<TimeScheduleTriggerNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (TimeScheduleId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(TimeScheduleId);
 		}
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class TimeScheduleTriggerNotify : IMessage<TimeScheduleTriggerNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
-				TimeScheduleId = input.ReadInt32();
-				break;
-			case 104u:
-			case 106u:
+			case 8u:
+			case 10u:
 				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
+				break;
+			case 32u:
+				TimeScheduleId = input.ReadInt32();
 				break;
 			}
 		}

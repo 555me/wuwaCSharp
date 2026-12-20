@@ -12,23 +12,23 @@ public sealed class LastBigSceneMiniMapInfoResponse : IMessage<LastBigSceneMiniM
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 3;
+	public const int CodeFieldNumber = 13;
 
 	private ErrorCode code_;
 
-	public const int PosXFieldNumber = 14;
+	public const int PosXFieldNumber = 1;
 
 	private float posX_;
 
-	public const int PosYFieldNumber = 12;
+	public const int PosYFieldNumber = 10;
 
 	private float posY_;
 
-	public const int PosZFieldNumber = 6;
+	public const int PosZFieldNumber = 2;
 
 	private float posZ_;
 
-	public const int PosAFieldNumber = 2;
+	public const int PosAFieldNumber = 14;
 
 	private float posA_;
 
@@ -233,30 +233,30 @@ public sealed class LastBigSceneMiniMapInfoResponse : IMessage<LastBigSceneMiniM
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PosA != 0f)
+		if (PosX != 0f)
 		{
-			output.WriteRawTag((byte)21);
-			output.WriteFloat(PosA);
-		}
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)Code);
+			output.WriteRawTag((byte)13);
+			output.WriteFloat(PosX);
 		}
 		if (PosZ != 0f)
 		{
-			output.WriteRawTag((byte)53);
+			output.WriteRawTag((byte)21);
 			output.WriteFloat(PosZ);
 		}
 		if (PosY != 0f)
 		{
-			output.WriteRawTag((byte)101);
+			output.WriteRawTag((byte)85);
 			output.WriteFloat(PosY);
 		}
-		if (PosX != 0f)
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)Code);
+		}
+		if (PosA != 0f)
 		{
 			output.WriteRawTag((byte)117);
-			output.WriteFloat(PosX);
+			output.WriteFloat(PosA);
 		}
 		if (_unknownFields != null)
 		{
@@ -345,20 +345,20 @@ public sealed class LastBigSceneMiniMapInfoResponse : IMessage<LastBigSceneMiniM
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 13u:
+				PosX = input.ReadFloat();
+				break;
 			case 21u:
-				PosA = input.ReadFloat();
-				break;
-			case 24u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 53u:
 				PosZ = input.ReadFloat();
 				break;
-			case 101u:
+			case 85u:
 				PosY = input.ReadFloat();
 				break;
+			case 104u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
 			case 117u:
-				PosX = input.ReadFloat();
+				PosA = input.ReadFloat();
 				break;
 			}
 		}

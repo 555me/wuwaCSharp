@@ -46,7 +46,7 @@ internal class TowerDefenseEventSplineMonsterSpawner
 				buffer[1] = ("templateId", towerDefenseEventMonsterModel.TemplateId);
 				buffer[2] = ("combatId", towerDefenseEventMonsterModel.CombatId);
 				buffer[3] = ("subTypeId", towerDefenseEventMonsterModel.SubTypeId);
-				instance.Error((ELogModule)280, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)283, (ELogAuthor)61, text2, (ReadOnlySpan<(string, object)>)buffer);
 				towerDefenseEventMonsterModel.Release();
 			}
 			else
@@ -103,7 +103,7 @@ internal class TowerDefenseEventSplineMonsterSpawner
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("configId", towerDefenseEventMonsterInfo.ConfigId);
 			buffer[1] = ("splineId", SplineId);
-			instance.Error((ELogModule)280, (ELogAuthor)61, "预览怪物生成失败，样条线组件未找到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)283, (ELogAuthor)61, "预览怪物生成失败，样条线组件未找到", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		FVectorDouble val2 = val.D_GetLocationAtSplinePoint(0, (ESplineCoordinateSpace)1);

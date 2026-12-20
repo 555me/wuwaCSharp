@@ -17,17 +17,21 @@ public class PhantomArenaGuideActivityData : ActivityBaseData
 
 	protected override bool GetExDataFinishShowState()
 	{
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0031: Invalid comparison between Unknown and I4
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Invalid comparison between Unknown and I4
 		PhantomArenaModel instance = PhantomArenaModel.Instance;
-		foreach (ActivityTask value in instance.GetPhantomArenaActivityData(PhantomArenaActivityId).GetTaskMap().Values)
+		PhantomArenaActivityData phantomArenaActivityData = instance.GetPhantomArenaActivityData(PhantomArenaActivityId);
+		if (phantomArenaActivityData == null)
+		{
+			return false;
+		}
+		foreach (ActivityTask value in phantomArenaActivityData.GetTaskMap().Values)
 		{
 			if ((int)value.Status != 2)
 			{
 				return false;
 			}
 		}
-		PhantomArenaActivityData phantomArenaActivityData = instance.GetPhantomArenaActivityData(PhantomArenaActivityId);
 		foreach (int cardRewardConfig in instance.GetCardRewardConfigList(PhantomArenaActivityId))
 		{
 			if (!phantomArenaActivityData.GetCardRewardInfoById(cardRewardConfig).IsRewarded)

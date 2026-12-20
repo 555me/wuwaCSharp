@@ -228,7 +228,7 @@ public class FloroRanchCardSelectView(UiViewInfo info) : UiViewBase(info)
 				_003C_003E8__1.totalCount = _003C_003E8__1.itemList.Count;
 				if (_003C_003E8__1.totalCount == 0)
 				{
-					Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "刷新卡牌布局，卡牌列表为空，不播放动画", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "刷新卡牌布局，卡牌列表为空，不播放动画", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -463,7 +463,7 @@ public class FloroRanchCardSelectView(UiViewInfo info) : UiViewBase(info)
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		if (response == null)
 		{
-			Log.Instance.Error((ELogModule)245, (ELogAuthor)72, "刷新抽卡请求，返回数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)248, (ELogAuthor)72, "刷新抽卡请求，返回数据为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GachaData = response.Task;
@@ -520,7 +520,7 @@ public class FloroRanchCardSelectView(UiViewInfo info) : UiViewBase(info)
 		}
 		if (!GachaData.AllowedRefresh)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)79, "抽卡刷新 allowedRefresh 为 false", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)79, "抽卡刷新 allowedRefresh 为 false", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (FloroRanchGamePlayModel.Instance.DiamondData.GetAmount() < GachaData.Cost[0].Count)

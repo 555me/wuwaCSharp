@@ -13,25 +13,25 @@ public sealed class WeaponLevelUpResponse : IMessage<WeaponLevelUpResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int IncIdFieldNumber = 14;
+	public const int IncIdFieldNumber = 5;
 
 	private int incId_;
 
-	public const int WeaponLevelFieldNumber = 9;
+	public const int WeaponLevelFieldNumber = 6;
 
 	private int weaponLevel_;
 
-	public const int WeaponExpFieldNumber = 1;
+	public const int WeaponExpFieldNumber = 15;
 
 	private int weaponExp_;
 
-	public const int ItemMapFieldNumber = 13;
+	public const int ItemMapFieldNumber = 12;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 106u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -223,26 +223,26 @@ public sealed class WeaponLevelUpResponse : IMessage<WeaponLevelUpResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (WeaponExp != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(WeaponExp);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (IncId != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(IncId);
 		}
 		if (WeaponLevel != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(WeaponLevel);
 		}
 		itemMap_.WriteTo(ref output, _map_itemMap_codec);
-		if (IncId != 0)
+		if (WeaponExp != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(IncId);
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(WeaponExp);
 		}
 		if (_unknownFields != null)
 		{
@@ -326,19 +326,19 @@ public sealed class WeaponLevelUpResponse : IMessage<WeaponLevelUpResponse>, IMe
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				WeaponExp = input.ReadInt32();
-				break;
-			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
+			case 40u:
+				IncId = input.ReadInt32();
+				break;
+			case 48u:
 				WeaponLevel = input.ReadInt32();
 				break;
-			case 106u:
+			case 98u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
-			case 112u:
-				IncId = input.ReadInt32();
+			case 120u:
+				WeaponExp = input.ReadInt32();
 				break;
 			}
 		}

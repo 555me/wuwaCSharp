@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Entity;
@@ -21,11 +19,6 @@ public struct IBlueprintConfig : IFlatbufferObject
 			}
 			return __p.__vector_len(num);
 		}
-	}
-
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
 	}
 
 	public static IBlueprintConfig GetRootAsIBlueprintConfig(ByteBuffer _bb)
@@ -59,115 +52,5 @@ public struct IBlueprintConfig : IFlatbufferObject
 			return null;
 		}
 		return default(Record_String_IBlueprintItem).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IBlueprintConfig> CreateIBlueprintConfig(FlatBufferBuilder builder, VectorOffset BlueprintConfigOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddBlueprintConfig(builder, BlueprintConfigOffset);
-		return EndIBlueprintConfig(builder);
-	}
-
-	public static void StartIBlueprintConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddBlueprintConfig(FlatBufferBuilder builder, VectorOffset blueprintConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, blueprintConfigOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateBlueprintConfigVector(FlatBufferBuilder builder, Offset<Record_String_IBlueprintItem>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBlueprintConfigVectorBlock(FlatBufferBuilder builder, Offset<Record_String_IBlueprintItem>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<Record_String_IBlueprintItem>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBlueprintConfigVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<Record_String_IBlueprintItem>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<Record_String_IBlueprintItem>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBlueprintConfigVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<Record_String_IBlueprintItem>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartBlueprintConfigVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IBlueprintConfig> EndIBlueprintConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBlueprintConfig>(builder.EndTable());
-	}
-
-	public IBlueprintConfigT UnPack()
-	{
-		IBlueprintConfigT blueprintConfigT = new IBlueprintConfigT();
-		UnPackTo(blueprintConfigT);
-		return blueprintConfigT;
-	}
-
-	public void UnPackTo(IBlueprintConfigT _o)
-	{
-		_o.BlueprintConfig = new List<Record_String_IBlueprintItemT>();
-		for (int i = 0; i < BlueprintConfigLength; i++)
-		{
-			_o.BlueprintConfig.Add(BlueprintConfig(i).HasValue ? BlueprintConfig(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<IBlueprintConfig> Pack(FlatBufferBuilder builder, IBlueprintConfigT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset blueprintConfigOffset = default;
-		if (_o.BlueprintConfig != null)
-		{
-			Offset<Record_String_IBlueprintItem>[] array = new Offset<Record_String_IBlueprintItem>[_o.BlueprintConfig.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = Record_String_IBlueprintItem.Pack(builder, _o.BlueprintConfig[i]);
-			}
-			blueprintConfigOffset = CreateBlueprintConfigVector(builder, array);
-		}
-		return CreateIBlueprintConfig(builder, blueprintConfigOffset);
 	}
 }

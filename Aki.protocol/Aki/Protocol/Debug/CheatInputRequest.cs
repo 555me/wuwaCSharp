@@ -21,9 +21,9 @@ public sealed class CheatInputRequest : IMessage<CheatInputRequest>, IMessage, I
 
 	private int aoeDestroyEnemyRange_;
 
-	public const int EntityListFieldNumber = 14;
+	public const int EntityListFieldNumber = 9;
 
-	private static readonly FieldCodec<long> _repeated_entityList_codec = FieldCodec.ForInt64(114u);
+	private static readonly FieldCodec<long> _repeated_entityList_codec = FieldCodec.ForInt64(74u);
 
 	private readonly RepeatedField<long> entityList_ = new RepeatedField<long>();
 
@@ -174,12 +174,12 @@ public sealed class CheatInputRequest : IMessage<CheatInputRequest>, IMessage, I
 			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)Type);
 		}
+		entityList_.WriteTo(ref output, _repeated_entityList_codec);
 		if (AoeDestroyEnemyRange != 0)
 		{
 			output.WriteRawTag((byte)104);
 			output.WriteInt32(AoeDestroyEnemyRange);
 		}
-		entityList_.WriteTo(ref output, _repeated_entityList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -248,12 +248,12 @@ public sealed class CheatInputRequest : IMessage<CheatInputRequest>, IMessage, I
 			case 40u:
 				Type = (ECheatInput)input.ReadEnum();
 				break;
+			case 72u:
+			case 74u:
+				entityList_.AddEntriesFrom(ref input, _repeated_entityList_codec);
+				break;
 			case 104u:
 				AoeDestroyEnemyRange = input.ReadInt32();
-				break;
-			case 112u:
-			case 114u:
-				entityList_.AddEntriesFrom(ref input, _repeated_entityList_codec);
 				break;
 			}
 		}

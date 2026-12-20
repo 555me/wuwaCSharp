@@ -13,13 +13,13 @@ public sealed class NewbieCourseV2RewardRequest : IMessage<NewbieCourseV2RewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 15;
 
 	private int activityId_;
 
-	public const int LevelFieldNumber = 1;
+	public const int LevelFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_level_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_level_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> level_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class NewbieCourseV2RewardRequest : IMessage<NewbieCourseV2RewardR
 		level_.WriteTo(ref output, _repeated_level_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class NewbieCourseV2RewardRequest : IMessage<NewbieCourseV2RewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
+			case 24u:
+			case 26u:
 				level_.AddEntriesFrom(ref input, _repeated_level_codec);
 				break;
-			case 88u:
+			case 120u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

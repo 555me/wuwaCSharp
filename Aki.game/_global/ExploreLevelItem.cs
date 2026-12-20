@@ -9,7 +9,7 @@ using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
-public class ExploreLevelItem : UiPanelBase, IGridProxy<CountryExploreScoreData>
+public class ExploreLevelItem : UiPanelBase, IGridProxy<CountryExploreScoreData>, IGridProxy
 {
 	private enum EChildType
 	{
@@ -26,7 +26,7 @@ public class ExploreLevelItem : UiPanelBase, IGridProxy<CountryExploreScoreData>
 
 	private Action<CountryExploreScoreData>? OnClickedReceiveButtonCallback;
 
-	public IScrollViewDelegate<IGridProxy<CountryExploreScoreData>, CountryExploreScoreData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 

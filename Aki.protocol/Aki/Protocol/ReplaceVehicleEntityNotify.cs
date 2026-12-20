@@ -11,23 +11,23 @@ public sealed class ReplaceVehicleEntityNotify : IMessage<ReplaceVehicleEntityNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int LocationFieldNumber = 5;
+	public const int LocationFieldNumber = 8;
 
 	private Vector location_;
 
-	public const int RotationFieldNumber = 6;
+	public const int RotationFieldNumber = 12;
 
 	private Rotator rotation_;
 
-	public const int IsReplaceFieldNumber = 12;
+	public const int IsReplaceFieldNumber = 5;
 
 	private bool isReplace_;
 
-	public const int GravityDirectionFieldNumber = 15;
+	public const int GravityDirectionFieldNumber = 1;
 
 	private Vector gravityDirection_;
 
@@ -232,30 +232,30 @@ public sealed class ReplaceVehicleEntityNotify : IMessage<ReplaceVehicleEntityNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (location_ != null)
+		if (gravityDirection_ != null)
 		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)Location);
-		}
-		if (rotation_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)Rotation);
+			output.WriteRawTag((byte)10);
+			output.WriteMessage((IMessage)(object)GravityDirection);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
 		}
 		if (IsReplace)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteBool(IsReplace);
 		}
-		if (gravityDirection_ != null)
+		if (location_ != null)
 		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)GravityDirection);
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)Location);
+		}
+		if (rotation_ != null)
+		{
+			output.WriteRawTag((byte)98);
+			output.WriteMessage((IMessage)(object)Rotation);
 		}
 		if (_unknownFields != null)
 		{
@@ -357,32 +357,32 @@ public sealed class ReplaceVehicleEntityNotify : IMessage<ReplaceVehicleEntityNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 10u:
+				if (gravityDirection_ == null)
+				{
+					GravityDirection = new Vector();
+				}
+				input.ReadMessage((IMessage)(object)GravityDirection);
+				break;
+			case 24u:
+				EntityId = input.ReadInt64();
+				break;
+			case 40u:
+				IsReplace = input.ReadBool();
+				break;
+			case 66u:
 				if (location_ == null)
 				{
 					Location = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Location);
 				break;
-			case 50u:
+			case 98u:
 				if (rotation_ == null)
 				{
 					Rotation = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rotation);
-				break;
-			case 80u:
-				EntityId = input.ReadInt64();
-				break;
-			case 96u:
-				IsReplace = input.ReadBool();
-				break;
-			case 122u:
-				if (gravityDirection_ == null)
-				{
-					GravityDirection = new Vector();
-				}
-				input.ReadMessage((IMessage)(object)GravityDirection);
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class RogueResTalentSkillLevelRequest : IMessage<RogueResTalentSki
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 8;
+	public const int SkillIdFieldNumber = 15;
 
 	private int skillId_;
 
@@ -126,7 +126,7 @@ public sealed class RogueResTalentSkillLevelRequest : IMessage<RogueResTalentSki
 	{
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueResTalentSkillLevelRequest : IMessage<RogueResTalentSki
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

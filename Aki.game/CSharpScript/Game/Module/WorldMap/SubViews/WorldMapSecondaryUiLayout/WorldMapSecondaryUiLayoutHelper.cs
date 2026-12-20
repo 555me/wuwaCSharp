@@ -233,16 +233,6 @@ public static class WorldMapSecondaryUiLayoutHelper
 		}
 	}
 
-	public static void UpdateBoxDesc(WorldMapSecondaryUiContext context)
-	{
-		IBoxMark boxMark = context.MarkItem as IBoxMark;
-		UUIText? descriptionText = context.DescriptionText;
-		if (descriptionText != null)
-		{
-			descriptionText.ShowTextNew(boxMark?.GetDescText() ?? "");
-		}
-	}
-
 	public static void UpdateServerMarkDesc(WorldMapSecondaryUiContext context)
 	{
 		//IL_002c: Unknown result type (might be due to invalid IL or missing references)

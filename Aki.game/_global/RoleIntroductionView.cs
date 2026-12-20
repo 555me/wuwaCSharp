@@ -47,7 +47,7 @@ public class RoleIntroductionView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__10 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__11 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -59,39 +59,39 @@ public class RoleIntroductionView : UiViewBase
 
 		private void MoveNext()
 		{
-			//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0164: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0169: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0187: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0189: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0171: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0209: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0210: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0103: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0218: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0226: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_023d: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			RoleIntroductionView CS_0024_003C_003E8__locals20 = _003C_003E4__this;
+			RoleIntroductionView CS_0024_003C_003E8__locals26 = _003C_003E4__this;
 			try
 			{
 				UniTask val2;
@@ -100,32 +100,41 @@ public class RoleIntroductionView : UiViewBase
 				{
 				default:
 				{
-					CS_0024_003C_003E8__locals20.RoleId = (int)CS_0024_003C_003E8__locals20.OpenParam;
-					CS_0024_003C_003E8__locals20.CurShowMode = 0;
-					CS_0024_003C_003E8__locals20.StarLayout = new SimpleGenericLayout((UUILayoutBase)(object)CS_0024_003C_003E8__locals20.GetHorizontalLayout(2));
-					CS_0024_003C_003E8__locals20.RoleSkillInputPanel = new RoleSkillInputPanel();
-					AActor owner = ((UActorComponent)CS_0024_003C_003E8__locals20.GetItem(8)).GetOwner();
-					val2 = CS_0024_003C_003E8__locals20.RoleSkillInputPanel.CreateThenShowByActorAsync(owner);
+					if (CS_0024_003C_003E8__locals26.OpenParam is RoleIntroductionViewData roleIntroductionViewData)
+					{
+						CS_0024_003C_003E8__locals26.RoleId = roleIntroductionViewData.RoleId;
+						CS_0024_003C_003E8__locals26.FromTeaching = roleIntroductionViewData.FromTeaching;
+					}
+					else
+					{
+						CS_0024_003C_003E8__locals26.RoleId = (int)CS_0024_003C_003E8__locals26.OpenParam;
+						CS_0024_003C_003E8__locals26.FromTeaching = false;
+					}
+					CS_0024_003C_003E8__locals26.CurShowMode = (CS_0024_003C_003E8__locals26.FromTeaching ? 1 : 0);
+					CS_0024_003C_003E8__locals26.StarLayout = new SimpleGenericLayout((UUILayoutBase)(object)CS_0024_003C_003E8__locals26.GetHorizontalLayout(2));
+					CS_0024_003C_003E8__locals26.RoleSkillInputPanel = new RoleSkillInputPanel();
+					AActor owner = ((UActorComponent)CS_0024_003C_003E8__locals26.GetItem(8)).GetOwner();
+					val2 = CS_0024_003C_003E8__locals26.RoleSkillInputPanel.CreateThenShowByActorAsync(owner);
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__10>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__11>(ref val, ref this);
 						return;
 					}
-					goto IL_00c2;
+					goto IL_00fd;
 				}
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00c2;
+					goto IL_00fd;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0180;
+					goto IL_01be;
 				case 2:
 					{
 						val = _003C_003Eu__1;
@@ -133,45 +142,45 @@ public class RoleIntroductionView : UiViewBase
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_0180:
+					IL_00fd:
 					val.GetResult();
-					CS_0024_003C_003E8__locals20.SwitchBtnItem.SetFunction((int _) =>
-					{
-						CS_0024_003C_003E8__locals20.OnSwitchClick();
-					});
-					CS_0024_003C_003E8__locals20.TrialBtnItem.SetFunction((int _) =>
-					{
-						CS_0024_003C_003E8__locals20.OnTrialClick();
-					});
-					CS_0024_003C_003E8__locals20.TrialBtnItem.SetLocalTextNew("RoleTrialButton3");
-					val2 = CS_0024_003C_003E8__locals20.RefreshAsync();
-					val = val2.GetAwaiter();
-					if (!val.IsCompleted)
-					{
-						num = (_003C_003E1__state = 2);
-						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__10>(ref val, ref this);
-						return;
-					}
-					break;
-					IL_00c2:
-					val.GetResult();
-					CS_0024_003C_003E8__locals20.SwitchBtnItem = new ButtonItem();
-					CS_0024_003C_003E8__locals20.TrialBtnItem = new ButtonItem();
+					CS_0024_003C_003E8__locals26.SwitchBtnItem = new ButtonItem();
+					CS_0024_003C_003E8__locals26.TrialBtnItem = new ButtonItem();
 					val2 = UniTask.WhenAll(new UniTask[2]
 					{
-						CS_0024_003C_003E8__locals20.SwitchBtnItem.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals20.GetItem(9)).GetOwner()),
-						CS_0024_003C_003E8__locals20.TrialBtnItem.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals20.GetItem(10)).GetOwner())
+						CS_0024_003C_003E8__locals26.SwitchBtnItem.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals26.GetItem(9)).GetOwner()),
+						CS_0024_003C_003E8__locals26.TrialBtnItem.CreateThenShowByActorAsync(((UActorComponent)CS_0024_003C_003E8__locals26.GetItem(10)).GetOwner())
 					});
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__10>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__11>(ref val, ref this);
 						return;
 					}
-					goto IL_0180;
+					goto IL_01be;
+					IL_01be:
+					val.GetResult();
+					CS_0024_003C_003E8__locals26.SwitchBtnItem.SetFunction((int _) =>
+					{
+						CS_0024_003C_003E8__locals26.OnSwitchClick();
+					});
+					CS_0024_003C_003E8__locals26.TrialBtnItem.SetFunction((int _) =>
+					{
+						CS_0024_003C_003E8__locals26.OnTrialClick();
+					});
+					CS_0024_003C_003E8__locals26.TrialBtnItem.SetLocalTextNew(CS_0024_003C_003E8__locals26.FromTeaching ? "ConfirmBox_1_ButtonText_1" : "RoleTrialButton3");
+					val2 = CS_0024_003C_003E8__locals26.RefreshAsync();
+					val = val2.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 2);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__11>(ref val, ref this);
+						return;
+					}
+					break;
 				}
 				val.GetResult();
 			}
@@ -206,7 +215,7 @@ public class RoleIntroductionView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshAsync_003Ed__11 : IAsyncStateMachine
+	private struct _003CRefreshAsync_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -298,7 +307,7 @@ public class RoleIntroductionView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAsync_003Ed__11>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshAsync_003Ed__12>(ref val, ref this);
 						return;
 					}
 					goto IL_01e7;
@@ -306,7 +315,7 @@ public class RoleIntroductionView : UiViewBase
 				goto end_IL_000e;
 				IL_01e7:
 				val.GetResult();
-				roleIntroductionView.SwitchBtnItem.SetActive(_003ChasFeature_003E5__2);
+				roleIntroductionView.SwitchBtnItem.SetActive(_003ChasFeature_003E5__2 && !roleIntroductionView.FromTeaching);
 				roleIntroductionView.RefreshBtn();
 				roleIntroductionView.RefreshTips();
 				end_IL_000e:;
@@ -341,6 +350,8 @@ public class RoleIntroductionView : UiViewBase
 	}
 
 	private int RoleId;
+
+	private bool FromTeaching;
 
 	private RoleSkillInputPanel? RoleSkillInputPanel;
 
@@ -395,31 +406,31 @@ public class RoleIntroductionView : UiViewBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__10))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__11))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__10 obj = default;
+		_003COnBeforeStartAsync_003Ed__11 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__10>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__11>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshAsync_003Ed__11))]
+	[AsyncStateMachine(typeof(_003CRefreshAsync_003Ed__12))]
 	public UniTask RefreshAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshAsync_003Ed__11 obj = default;
+		_003CRefreshAsync_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshAsync_003Ed__11>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshAsync_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -435,10 +446,10 @@ public class RoleIntroductionView : UiViewBase
 
 	private void RefreshTips()
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		string text = "";
-		if (!RoleSkinTrialController.CheckIfInRoleSkinTrialInstance())
+		if (!RoleSkinTrialController.CheckIfInRoleSkinTrialInstance() && !FromTeaching)
 		{
 			int instanceId = CreatureModel.Instance.GetInstanceId();
 			foreach (ActivityRoleTrialData currentActivityData in ActivityRoleTrialController.Instance.GetCurrentActivityDataList())
@@ -465,12 +476,18 @@ public class RoleIntroductionView : UiViewBase
 
 	protected override void OnBeforeHide()
 	{
-		EventSystem.Instance.Emit(EEventName.RoleIntroductionViewHide);
+		if (!FromTeaching)
+		{
+			EventSystem.Instance.Emit(EEventName.RoleIntroductionViewHide);
+		}
 	}
 
 	protected override void OnBeforeDestroy()
 	{
-		PushCloseViewDone();
+		if (!FromTeaching)
+		{
+			PushCloseViewDone();
+		}
 	}
 
 	private void PushCloseViewDone()

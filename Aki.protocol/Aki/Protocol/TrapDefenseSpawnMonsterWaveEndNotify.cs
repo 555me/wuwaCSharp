@@ -11,7 +11,7 @@ public sealed class TrapDefenseSpawnMonsterWaveEndNotify : IMessage<TrapDefenseS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CountdownSecondFieldNumber = 11;
+	public const int CountdownSecondFieldNumber = 3;
 
 	private int countdownSecond_;
 
@@ -126,7 +126,7 @@ public sealed class TrapDefenseSpawnMonsterWaveEndNotify : IMessage<TrapDefenseS
 	{
 		if (CountdownSecond != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(CountdownSecond);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrapDefenseSpawnMonsterWaveEndNotify : IMessage<TrapDefenseS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

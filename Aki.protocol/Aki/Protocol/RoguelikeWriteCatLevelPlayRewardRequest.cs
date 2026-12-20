@@ -11,11 +11,11 @@ public sealed class RoguelikeWriteCatLevelPlayRewardRequest : IMessage<Roguelike
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int IndexFieldNumber = 3;
+	public const int IndexFieldNumber = 8;
 
 	private int index_;
 
@@ -151,15 +151,15 @@ public sealed class RoguelikeWriteCatLevelPlayRewardRequest : IMessage<Roguelike
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Index != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(Index);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
+		}
+		if (Index != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(Index);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoguelikeWriteCatLevelPlayRewardRequest : IMessage<Roguelike
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Index = input.ReadInt32();
-				break;
-			case 48u:
+			case 32u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 64u:
+				Index = input.ReadInt32();
 				break;
 			}
 		}

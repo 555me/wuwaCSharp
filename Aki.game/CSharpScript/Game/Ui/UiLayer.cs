@@ -15,7 +15,7 @@ public class UiLayer : Singleton
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitialize_003Ed__31 : IAsyncStateMachine
+	private struct _003CInitialize_003Ed__36 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -90,7 +90,7 @@ public class UiLayer : Singleton
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__31>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__36>(ref val, ref this);
 							return;
 						}
 						goto IL_00aa;
@@ -121,7 +121,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__36>(ref val, ref this);
 						return;
 					}
 					goto IL_0108;
@@ -140,7 +140,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__31>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitialize_003Ed__36>(ref val, ref this);
 						return;
 					}
 					break;
@@ -179,7 +179,7 @@ public class UiLayer : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadAllLayer_003Ed__33 : IAsyncStateMachine
+	private struct _003CLoadAllLayer_003Ed__38 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -232,7 +232,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAllLayer_003Ed__33>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadAllLayer_003Ed__38>(ref val2, ref this);
 						return;
 					}
 				}
@@ -299,7 +299,7 @@ public class UiLayer : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadBattleViewUnit_003Ed__35 : IAsyncStateMachine
+	private struct _003CLoadBattleViewUnit_003Ed__40 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -360,7 +360,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadBattleViewUnit_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadBattleViewUnit_003Ed__40>(ref val, ref this);
 						return;
 					}
 					goto IL_00a4;
@@ -400,7 +400,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadBattleViewUnit_003Ed__35>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadBattleViewUnit_003Ed__40>(ref val, ref this);
 						return;
 					}
 					goto IL_0185;
@@ -442,7 +442,7 @@ public class UiLayer : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadLayer_003Ed__34 : IAsyncStateMachine
+	private struct _003CLoadLayer_003Ed__39 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -479,7 +479,7 @@ public class UiLayer : Singleton
 				}
 				if (uiLayer.LayerMap.ContainsKey(layerType))
 				{
-					Log.Instance.Warn((ELogModule)204, (ELogAuthor)16, "重复加载UI层级", new ReadOnlySpan<(string, object)>(("层级类型", (object)layerType.ToString())));
+					Log.Instance.Warn((ELogModule)207, (ELogAuthor)16, "重复加载UI层级", new ReadOnlySpan<(string, object)>(("层级类型", (object)layerType.ToString())));
 				}
 				else if (layerType != ELayerType.Debug)
 				{
@@ -499,7 +499,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadLayer_003Ed__34>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadLayer_003Ed__39>(ref val, ref this);
 						return;
 					}
 					goto IL_0118;
@@ -553,7 +553,7 @@ public class UiLayer : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadLayerNode_003Ed__21 : IAsyncStateMachine
+	private struct _003CLoadLayerNode_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -603,7 +603,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLayerNode_003Ed__21>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLayerNode_003Ed__23>(ref val, ref this);
 						return;
 					}
 					goto IL_00c7;
@@ -647,7 +647,7 @@ public class UiLayer : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadLayerUnit_003Ed__22 : IAsyncStateMachine
+	private struct _003CLoadLayerUnit_003Ed__24 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -707,7 +707,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadLayerUnit_003Ed__22>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadLayerUnit_003Ed__24>(ref val2, ref this);
 						return;
 					}
 				}
@@ -735,7 +735,7 @@ public class UiLayer : Singleton
 							{
 								num = (_003C_003E1__state = 1);
 								_003C_003Eu__2 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLayerUnit_003Ed__22>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLayerUnit_003Ed__24>(ref val, ref this);
 								return;
 							}
 							goto IL_016b;
@@ -782,7 +782,7 @@ public class UiLayer : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadPureModeUnit_003Ed__24 : IAsyncStateMachine
+	private struct _003CLoadPureModeUnit_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -820,7 +820,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadPureModeUnit_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadPureModeUnit_003Ed__26>(ref val, ref this);
 						return;
 					}
 				}
@@ -874,7 +874,7 @@ public class UiLayer : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadUiRoot_003Ed__32 : IAsyncStateMachine
+	private struct _003CLoadUiRoot_003Ed__37 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -898,7 +898,7 @@ public class UiLayer : Singleton
 			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			UiLayer CS_0024_003C_003E8__locals14 = _003C_003E4__this;
+			UiLayer CS_0024_003C_003E8__locals16 = _003C_003E4__this;
 			try
 			{
 				Awaiter<AActor> val;
@@ -909,14 +909,14 @@ public class UiLayer : Singleton
 					num = (_003C_003E1__state = -1);
 					goto IL_00a7;
 				}
-				if (CS_0024_003C_003E8__locals14.UiRootInternal == null)
+				if (CS_0024_003C_003E8__locals16.UiRootInternal == null)
 				{
 					val = LguiUtil.Instance.LoadPrefabByResourceIdAsync("UiItem_Root_Prefab", null, null, (EResourceLoadPriority)100, "Ui").GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadUiRoot_003Ed__32>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadUiRoot_003Ed__37>(ref val, ref this);
 						return;
 					}
 					goto IL_00a7;
@@ -925,49 +925,51 @@ public class UiLayer : Singleton
 				goto end_IL_000e;
 				IL_00a7:
 				AActor result = val.GetResult();
-				CS_0024_003C_003E8__locals14.UiRootInternal = result;
-				if (CS_0024_003C_003E8__locals14.UiRootInternal == null)
+				CS_0024_003C_003E8__locals16.UiRootInternal = result;
+				if (CS_0024_003C_003E8__locals16.UiRootInternal == null)
 				{
 					Log.Instance.Error((ELogModule)17, (ELogAuthor)1, "界面根节点创建失败", new ReadOnlySpan<(string, object)>(("UI_ROOT_PATH", (object)"UiItem_Root_Prefab")));
 				}
 				else
 				{
-					UActorComponent componentByClass = CS_0024_003C_003E8__locals14.UiRootInternal.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIItem.StaticClass()));
-					CS_0024_003C_003E8__locals14.UiRootItemInternal = (UUIItem?)(object)((componentByClass is UUIItem) ? componentByClass : null);
-					if (CS_0024_003C_003E8__locals14.UiRootItemInternal == null)
+					UActorComponent componentByClass = CS_0024_003C_003E8__locals16.UiRootInternal.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIItem.StaticClass()));
+					CS_0024_003C_003E8__locals16.UiRootItemInternal = (UUIItem?)(object)((componentByClass is UUIItem) ? componentByClass : null);
+					if (CS_0024_003C_003E8__locals16.UiRootItemInternal == null)
 					{
 						Log.Instance.Error((ELogModule)17, (ELogAuthor)1, "界面根节点创建失败", new ReadOnlySpan<(string, object)>(("UI_ROOT_PATH", (object)"UiItem_Root_Prefab")));
 					}
 					else
 					{
-						ULGUICanvasScaler canvasScaler = CS_0024_003C_003E8__locals14.UiRootItemInternal.GetCanvasScaler();
+						ULGUICanvasScaler canvasScaler = CS_0024_003C_003E8__locals16.UiRootItemInternal.GetCanvasScaler();
 						if (canvasScaler != null)
 						{
-							canvasScaler.OnViewportSizeChanged.Bind((Action<FIntPoint>)CS_0024_003C_003E8__locals14.OnViewPortSizeChanged);
+							canvasScaler.OnViewportSizeChanged.Bind((Action<FIntPoint>)CS_0024_003C_003E8__locals16.OnViewPortSizeChanged);
 						}
 						else
 						{
 							Log.Instance.Error((ELogModule)17, (ELogAuthor)17, "界面根节点获取不到canvasScaler, 无法监听ViewportSizeChanged", default(ReadOnlySpan<(string, object)>));
 						}
-						AActor? uiRootInternal = CS_0024_003C_003E8__locals14.UiRootInternal;
+						AActor? uiRootInternal = CS_0024_003C_003E8__locals16.UiRootInternal;
 						AActor? obj = ((uiRootInternal is AUIBaseActor) ? uiRootInternal : null);
 						if (obj != null)
 						{
 							((AUIBaseActor)obj).OnPreDestroyed.Add((Action<AActor>)((AActor? actor) =>
 							{
 								Log.Instance.Info((ELogModule)17, (ELogAuthor)1, "UiRoot被销毁", default(ReadOnlySpan<(string, object)>));
-								CS_0024_003C_003E8__locals14.LayerMap.Clear();
-								UUIItem? uiRootItemInternal = CS_0024_003C_003E8__locals14.UiRootItemInternal;
+								CS_0024_003C_003E8__locals16.LayerMap.Clear();
+								CS_0024_003C_003E8__locals16.LayerBaseActiveMap.Clear();
+								CS_0024_003C_003E8__locals16.LayerHideReasonMap.Clear();
+								UUIItem? uiRootItemInternal = CS_0024_003C_003E8__locals16.UiRootItemInternal;
 								ULGUICanvasScaler val2 = ((uiRootItemInternal != null) ? uiRootItemInternal.GetCanvasScaler() : null);
 								if (val2 != null)
 								{
 									((FScriptDelegate)val2.OnViewportSizeChanged).Unbind();
 								}
-								CS_0024_003C_003E8__locals14.UiRootInternal = null;
-								CS_0024_003C_003E8__locals14.UiRootItemInternal = null;
+								CS_0024_003C_003E8__locals16.UiRootInternal = null;
+								CS_0024_003C_003E8__locals16.UiRootItemInternal = null;
 							}));
 						}
-						LguiUtil.Instance.SetActorIsPermanent(CS_0024_003C_003E8__locals14.UiRoot, isPermanent: true, hasChild: false);
+						LguiUtil.Instance.SetActorIsPermanent(CS_0024_003C_003E8__locals16.UiRoot, isPermanent: true, hasChild: false);
 					}
 				}
 				end_IL_000e:;
@@ -1003,7 +1005,7 @@ public class UiLayer : Singleton
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadWorldSpaceUiRoot_003Ed__36 : IAsyncStateMachine
+	private struct _003CLoadWorldSpaceUiRoot_003Ed__41 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1045,7 +1047,7 @@ public class UiLayer : Singleton
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadWorldSpaceUiRoot_003Ed__36>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<AActor>, _003CLoadWorldSpaceUiRoot_003Ed__41>(ref val, ref this);
 						return;
 					}
 					goto IL_00a7;
@@ -1126,6 +1128,10 @@ public class UiLayer : Singleton
 
 	private readonly Dictionary<ELayerType, UUIItem> LayerMap = new Dictionary<ELayerType, UUIItem>();
 
+	private readonly Dictionary<ELayerType, bool> LayerBaseActiveMap = new Dictionary<ELayerType, bool>();
+
+	private readonly Dictionary<ELayerType, HashSet<string>> LayerHideReasonMap = new Dictionary<ELayerType, HashSet<string>>();
+
 	private bool IsForceHideUiRoot;
 
 	private readonly HashSet<string> MaskTagSet = new HashSet<string>();
@@ -1159,29 +1165,29 @@ public class UiLayer : Singleton
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadLayerNode_003Ed__21))]
+	[AsyncStateMachine(typeof(_003CLoadLayerNode_003Ed__23))]
 	private UniTask LoadLayerNode(ELayerType layer, int unitCount)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadLayerNode_003Ed__21 obj = default;
+		_003CLoadLayerNode_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.layer = layer;
 		obj.unitCount = unitCount;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadLayerNode_003Ed__21>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadLayerNode_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadLayerUnit_003Ed__22))]
+	[AsyncStateMachine(typeof(_003CLoadLayerUnit_003Ed__24))]
 	private UniTask LoadLayerUnit(int index, UUIItem? parent, List<UUIItem> unitList, int unitCount)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadLayerUnit_003Ed__22 obj = default;
+		_003CLoadLayerUnit_003Ed__24 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.index = index;
@@ -1189,7 +1195,7 @@ public class UiLayer : Singleton
 		obj.unitList = unitList;
 		obj.unitCount = unitCount;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadLayerUnit_003Ed__22>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadLayerUnit_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1209,18 +1215,18 @@ public class UiLayer : Singleton
 		return value[index];
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadPureModeUnit_003Ed__24))]
+	[AsyncStateMachine(typeof(_003CLoadPureModeUnit_003Ed__26))]
 	private UniTask LoadPureModeUnit(ELayerType layerType)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadPureModeUnit_003Ed__24 obj = default;
+		_003CLoadPureModeUnit_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.layerType = layerType;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadPureModeUnit_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadPureModeUnit_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1268,17 +1274,76 @@ public class UiLayer : Singleton
 		UUIItem layerRootUiItem = GetLayerRootUiItem(type);
 		if (layerRootUiItem != null)
 		{
-			layerRootUiItem.SetUIActive(show);
+			LayerBaseActiveMap[type] = show;
+			bool flag = ApplyLayerActive(type, layerRootUiItem);
 			Log instance = Log.Instance;
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
 			buffer[0] = ("层级类型", type);
 			buffer[1] = ("显示状态", show);
-			instance.Info((ELogModule)204, (ELogAuthor)10, "有操作设置层级的显隐状态", (ReadOnlySpan<(string, object)>)buffer);
+			buffer[2] = ("实际显示状态", flag);
+			instance.Info((ELogModule)207, (ELogAuthor)10, "有操作设置层级的显隐状态", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)204, (ELogAuthor)10, "找不到对应的uiLayer：", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)207, (ELogAuthor)10, "找不到对应的uiLayer：", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 		}
+	}
+
+	public void AddLayerHideReason(ELayerType type, string reason)
+	{
+		UUIItem layerRootUiItem = GetLayerRootUiItem(type);
+		if (layerRootUiItem == null)
+		{
+			Log.Instance.Error((ELogModule)207, (ELogAuthor)75, "找不到对应的uiLayer：", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			return;
+		}
+		if (!LayerBaseActiveMap.ContainsKey(type))
+		{
+			LayerBaseActiveMap[type] = layerRootUiItem.IsUIActiveSelf();
+		}
+		if (!LayerHideReasonMap.TryGetValue(type, out HashSet<string> value))
+		{
+			value = new HashSet<string>();
+			LayerHideReasonMap[type] = value;
+		}
+		if (value.Add(reason))
+		{
+			bool flag = ApplyLayerActive(type, layerRootUiItem);
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+			buffer[0] = ("层级类型", type);
+			buffer[1] = ("reason", reason);
+			buffer[2] = ("实际显示状态", flag);
+			instance.Info((ELogModule)207, (ELogAuthor)75, "添加层级隐藏原因", (ReadOnlySpan<(string, object)>)buffer);
+		}
+	}
+
+	public void RemoveLayerHideReason(ELayerType type, string reason)
+	{
+		if (LayerHideReasonMap.TryGetValue(type, out HashSet<string> value) && value.Remove(reason))
+		{
+			UUIItem layerRootUiItem = GetLayerRootUiItem(type);
+			if (layerRootUiItem != null)
+			{
+				bool flag = ApplyLayerActive(type, layerRootUiItem);
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("层级类型", type);
+				buffer[1] = ("reason", reason);
+				buffer[2] = ("实际显示状态", flag);
+				instance.Info((ELogModule)207, (ELogAuthor)75, "移除层级隐藏原因", (ReadOnlySpan<(string, object)>)buffer);
+			}
+		}
+	}
+
+	private bool ApplyLayerActive(ELayerType type, UUIItem uiLayer)
+	{
+		bool num = !LayerBaseActiveMap.TryGetValue(type, out var value) | value;
+		bool flag = LayerHideReasonMap.TryGetValue(type, out HashSet<string> value2) && value2.Count > 0;
+		bool flag2 = num && !flag;
+		uiLayer.SetUIActive(flag2);
+		UiBlurLogic.Instance.RefreshUiBlur();
+		return flag2;
 	}
 
 	public void SetLayerRenderable(ELayerType type, bool show, string reason)
@@ -1292,96 +1357,96 @@ public class UiLayer : Singleton
 			buffer[0] = ("层级类型", type);
 			buffer[1] = ("可渲染状态", show);
 			buffer[2] = ("reason", reason);
-			instance.Info((ELogModule)204, (ELogAuthor)10, "有操作设置层级的可渲染状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)207, (ELogAuthor)10, "有操作设置层级的可渲染状态", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)204, (ELogAuthor)10, "找不到对应的uiLayer：", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)207, (ELogAuthor)10, "找不到对应的uiLayer：", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CInitialize_003Ed__31))]
+	[AsyncStateMachine(typeof(_003CInitialize_003Ed__36))]
 	public UniTask Initialize()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitialize_003Ed__31 obj = default;
+		_003CInitialize_003Ed__36 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitialize_003Ed__31>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitialize_003Ed__36>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadUiRoot_003Ed__32))]
+	[AsyncStateMachine(typeof(_003CLoadUiRoot_003Ed__37))]
 	private UniTask LoadUiRoot()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadUiRoot_003Ed__32 obj = default;
+		_003CLoadUiRoot_003Ed__37 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadUiRoot_003Ed__32>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadUiRoot_003Ed__37>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadAllLayer_003Ed__33))]
+	[AsyncStateMachine(typeof(_003CLoadAllLayer_003Ed__38))]
 	private UniTask LoadAllLayer()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadAllLayer_003Ed__33 obj = default;
+		_003CLoadAllLayer_003Ed__38 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadAllLayer_003Ed__33>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadAllLayer_003Ed__38>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadLayer_003Ed__34))]
+	[AsyncStateMachine(typeof(_003CLoadLayer_003Ed__39))]
 	private UniTask LoadLayer(ELayerType layerType)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadLayer_003Ed__34 obj = default;
+		_003CLoadLayer_003Ed__39 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.layerType = layerType;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadLayer_003Ed__34>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadLayer_003Ed__39>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadBattleViewUnit_003Ed__35))]
+	[AsyncStateMachine(typeof(_003CLoadBattleViewUnit_003Ed__40))]
 	private UniTask LoadBattleViewUnit()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadBattleViewUnit_003Ed__35 obj = default;
+		_003CLoadBattleViewUnit_003Ed__40 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadBattleViewUnit_003Ed__35>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadBattleViewUnit_003Ed__40>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadWorldSpaceUiRoot_003Ed__36))]
+	[AsyncStateMachine(typeof(_003CLoadWorldSpaceUiRoot_003Ed__41))]
 	private UniTask LoadWorldSpaceUiRoot()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadWorldSpaceUiRoot_003Ed__36 obj = default;
+		_003CLoadWorldSpaceUiRoot_003Ed__41 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadWorldSpaceUiRoot_003Ed__36>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadWorldSpaceUiRoot_003Ed__41>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

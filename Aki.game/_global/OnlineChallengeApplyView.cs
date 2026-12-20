@@ -148,7 +148,7 @@ public class OnlineChallengeApplyView(UiViewInfo viewInfo) : UiTickViewBase(view
 		UUIText text = GetText(7);
 		item.SetUIActive(true);
 		item2.SetUIActive(false);
-		if (!SceneTeamModel.Instance.IsAllDid())
+		if (!SceneTeamModel.Instance.IsAllNormalRoleDid())
 		{
 			if (CreatureModel.Instance.IsMyWorld())
 			{

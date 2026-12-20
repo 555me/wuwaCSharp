@@ -13,15 +13,15 @@ public sealed class DetectionPreOpenNotify : IMessage<DetectionPreOpenNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PreOpenDungeonDetectionsFieldNumber = 15;
+	public const int PreOpenDungeonDetectionsFieldNumber = 13;
 
-	private static readonly FieldCodec<PreOpenDetections> _repeated_preOpenDungeonDetections_codec = FieldCodec.ForMessage<PreOpenDetections>(122u, PreOpenDetections.Parser);
+	private static readonly FieldCodec<PreOpenDetections> _repeated_preOpenDungeonDetections_codec = FieldCodec.ForMessage<PreOpenDetections>(106u, PreOpenDetections.Parser);
 
 	private readonly RepeatedField<PreOpenDetections> preOpenDungeonDetections_ = new RepeatedField<PreOpenDetections>();
 
-	public const int PreOpenSilenceAreaDetectionsFieldNumber = 9;
+	public const int PreOpenSilenceAreaDetectionsFieldNumber = 1;
 
-	private static readonly FieldCodec<PreOpenDetections> _repeated_preOpenSilenceAreaDetections_codec = FieldCodec.ForMessage<PreOpenDetections>(74u, PreOpenDetections.Parser);
+	private static readonly FieldCodec<PreOpenDetections> _repeated_preOpenSilenceAreaDetections_codec = FieldCodec.ForMessage<PreOpenDetections>(10u, PreOpenDetections.Parser);
 
 	private readonly RepeatedField<PreOpenDetections> preOpenSilenceAreaDetections_ = new RepeatedField<PreOpenDetections>();
 
@@ -184,10 +184,10 @@ public sealed class DetectionPreOpenNotify : IMessage<DetectionPreOpenNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
+			case 10u:
 				preOpenSilenceAreaDetections_.AddEntriesFrom(ref input, _repeated_preOpenSilenceAreaDetections_codec);
 				break;
-			case 122u:
+			case 106u:
 				preOpenDungeonDetections_.AddEntriesFrom(ref input, _repeated_preOpenDungeonDetections_codec);
 				break;
 			}

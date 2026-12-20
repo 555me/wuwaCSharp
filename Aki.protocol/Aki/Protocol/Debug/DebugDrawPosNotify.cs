@@ -19,15 +19,15 @@ public sealed class DebugDrawPosNotify : IMessage<DebugDrawPosNotify>, IMessage,
 
 	private readonly RepeatedField<Vector> posList_ = new RepeatedField<Vector>();
 
-	public const int DurationFieldNumber = 11;
+	public const int DurationFieldNumber = 6;
 
 	private int duration_;
 
-	public const int RadiusFieldNumber = 2;
+	public const int RadiusFieldNumber = 1;
 
 	private int radius_;
 
-	public const int MapIdFieldNumber = 15;
+	public const int MapIdFieldNumber = 5;
 
 	private int mapId_;
 
@@ -198,19 +198,19 @@ public sealed class DebugDrawPosNotify : IMessage<DebugDrawPosNotify>, IMessage,
 	{
 		if (Radius != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Radius);
 		}
 		posList_.WriteTo(ref output, _repeated_posList_codec);
-		if (Duration != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(Duration);
-		}
 		if (MapId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(MapId);
+		}
+		if (Duration != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Duration);
 		}
 		if (_unknownFields != null)
 		{
@@ -285,17 +285,17 @@ public sealed class DebugDrawPosNotify : IMessage<DebugDrawPosNotify>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				Radius = input.ReadInt32();
 				break;
 			case 34u:
 				posList_.AddEntriesFrom(ref input, _repeated_posList_codec);
 				break;
-			case 88u:
-				Duration = input.ReadInt32();
-				break;
-			case 120u:
+			case 40u:
 				MapId = input.ReadInt32();
+				break;
+			case 48u:
+				Duration = input.ReadInt32();
 				break;
 			}
 		}

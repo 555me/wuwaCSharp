@@ -155,7 +155,7 @@ public class OpponentHandArea : UiPanelBase
 						val.GetResult();
 						break;
 					}
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "刷新Npc手牌", new ReadOnlySpan<(string, object)>(("HandCardNum", (object)obj.handCardNum)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "刷新Npc手牌", new ReadOnlySpan<(string, object)>(("HandCardNum", (object)obj.handCardNum)));
 				}
 				catch (Exception exception)
 				{
@@ -797,7 +797,7 @@ public class OpponentHandArea : UiPanelBase
 				}
 				val2.GetResult();
 				opponentHandArea.CalculateLayoutSpace();
-				Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "初始化Npc手牌", new ReadOnlySpan<(string, object)>(("HandCardNum", (object)_003ChandCardNum_003E5__2)));
+				Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "初始化Npc手牌", new ReadOnlySpan<(string, object)>(("HandCardNum", (object)_003ChandCardNum_003E5__2)));
 			}
 			catch (Exception exception)
 			{

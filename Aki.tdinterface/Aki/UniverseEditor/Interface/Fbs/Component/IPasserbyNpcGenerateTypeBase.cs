@@ -21,11 +21,6 @@ public struct IPasserbyNpcGenerateTypeBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPasserbyNpcGenerateTypeBase GetRootAsIPasserbyNpcGenerateTypeBase(ByteBuffer _bb)
 	{
 		return GetRootAsIPasserbyNpcGenerateTypeBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IPasserbyNpcGenerateTypeBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPasserbyNpcGenerateTypeBase> CreateIPasserbyNpcGenerateTypeBase(FlatBufferBuilder builder, EPasserbyNpcGenerateType Type = EPasserbyNpcGenerateType.RandomStand)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPasserbyNpcGenerateTypeBase(builder);
-	}
-
-	public static void StartIPasserbyNpcGenerateTypeBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPasserbyNpcGenerateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPasserbyNpcGenerateTypeBase> EndIPasserbyNpcGenerateTypeBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPasserbyNpcGenerateTypeBase>(builder.EndTable());
-	}
-
-	public IPasserbyNpcGenerateTypeBaseT UnPack()
-	{
-		IPasserbyNpcGenerateTypeBaseT passerbyNpcGenerateTypeBaseT = new IPasserbyNpcGenerateTypeBaseT();
-		UnPackTo(passerbyNpcGenerateTypeBaseT);
-		return passerbyNpcGenerateTypeBaseT;
-	}
-
-	public void UnPackTo(IPasserbyNpcGenerateTypeBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPasserbyNpcGenerateTypeBase> Pack(FlatBufferBuilder builder, IPasserbyNpcGenerateTypeBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPasserbyNpcGenerateTypeBase(builder, _o.Type);
 	}
 }

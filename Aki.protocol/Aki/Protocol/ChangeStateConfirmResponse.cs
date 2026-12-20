@@ -11,15 +11,15 @@ public sealed class ChangeStateConfirmResponse : IMessage<ChangeStateConfirmResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmIdFieldNumber = 2;
+	public const int FsmIdFieldNumber = 6;
 
 	private int fsmId_;
 
-	public const int StateFieldNumber = 13;
+	public const int StateFieldNumber = 5;
 
 	private int state_;
 
-	public const int ErrorFieldNumber = 12;
+	public const int ErrorFieldNumber = 8;
 
 	private DErrorResult error_;
 
@@ -178,20 +178,20 @@ public sealed class ChangeStateConfirmResponse : IMessage<ChangeStateConfirmResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (State != 0)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(State);
+		}
 		if (FsmId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(FsmId);
 		}
 		if (error_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)Error);
-		}
-		if (State != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(State);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class ChangeStateConfirmResponse : IMessage<ChangeStateConfirmResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 40u:
+				State = input.ReadInt32();
+				break;
+			case 48u:
 				FsmId = input.ReadInt32();
 				break;
-			case 98u:
+			case 66u:
 				if (error_ == null)
 				{
 					Error = new DErrorResult();
 				}
 				input.ReadMessage((IMessage)(object)Error);
-				break;
-			case 104u:
-				State = input.ReadInt32();
 				break;
 			}
 		}

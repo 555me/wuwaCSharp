@@ -11,19 +11,19 @@ public sealed class RemoveBuffByServerIdS2cRequestNotify : IMessage<RemoveBuffBy
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ServerIdFieldNumber = 11;
+	public const int ServerIdFieldNumber = 10;
 
 	private int serverId_;
 
-	public const int StackCountFieldNumber = 3;
+	public const int StackCountFieldNumber = 12;
 
 	private int stackCount_;
 
-	public const int ReasonFieldNumber = 2;
+	public const int ReasonFieldNumber = 3;
 
 	private int reason_;
 
-	public const int InstigatorIdFieldNumber = 7;
+	public const int InstigatorIdFieldNumber = 9;
 
 	private long instigatorId_;
 
@@ -207,23 +207,23 @@ public sealed class RemoveBuffByServerIdS2cRequestNotify : IMessage<RemoveBuffBy
 	{
 		if (Reason != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(Reason);
-		}
-		if (StackCount != 0)
-		{
 			output.WriteRawTag((byte)24);
-			output.WriteInt32(StackCount);
+			output.WriteInt32(Reason);
 		}
 		if (InstigatorId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(InstigatorId);
 		}
 		if (ServerId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ServerId);
+		}
+		if (StackCount != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(StackCount);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RemoveBuffByServerIdS2cRequestNotify : IMessage<RemoveBuffBy
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				Reason = input.ReadInt32();
 				break;
-			case 24u:
-				StackCount = input.ReadInt32();
-				break;
-			case 56u:
+			case 72u:
 				InstigatorId = input.ReadInt64();
 				break;
-			case 88u:
+			case 80u:
 				ServerId = input.ReadInt32();
+				break;
+			case 96u:
+				StackCount = input.ReadInt32();
 				break;
 			}
 		}

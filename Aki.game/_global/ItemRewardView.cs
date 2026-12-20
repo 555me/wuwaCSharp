@@ -143,7 +143,7 @@ public class ItemRewardView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			value = DropShowPlan.Value;
 			reference = ("DropGroupId", value.Id);
 			buffer[1] = ("ShowTime", showTime);
-			instance.Error((ELogModule)53, (ELogAuthor)8, "ItemRewardView ShowTime 小于100", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)55, (ELogAuthor)8, "ItemRewardView ShowTime 小于100", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		RestTime = showTime;
 	}

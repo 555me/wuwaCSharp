@@ -13,13 +13,13 @@ public sealed class OrderRemoveBuffByTagsNotify : IMessage<OrderRemoveBuffByTags
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TagIdsFieldNumber = 5;
+	public const int TagIdsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_tagIds_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_tagIds_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> tagIds_ = new RepeatedField<int>();
 
-	public const int InstigatorIdFieldNumber = 3;
+	public const int InstigatorIdFieldNumber = 1;
 
 	private long instigatorId_;
 
@@ -144,7 +144,7 @@ public sealed class OrderRemoveBuffByTagsNotify : IMessage<OrderRemoveBuffByTags
 	{
 		if (InstigatorId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(InstigatorId);
 		}
 		tagIds_.WriteTo(ref output, _repeated_tagIds_codec);
@@ -205,11 +205,11 @@ public sealed class OrderRemoveBuffByTagsNotify : IMessage<OrderRemoveBuffByTags
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				InstigatorId = input.ReadInt64();
 				break;
-			case 40u:
-			case 42u:
+			case 56u:
+			case 58u:
 				tagIds_.AddEntriesFrom(ref input, _repeated_tagIds_codec);
 				break;
 			}

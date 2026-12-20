@@ -180,6 +180,7 @@ public class RoleSceneInteractComponent : BaseSceneInteractComponent, IStaticVar
 			});
 			InitTraceInfo();
 			EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRoleCompleted);
+			EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoBattleWithAi, OnGoBattleWithAi);
 			EventSystem.Instance.AddWithTarget<VehiclePassengerInfo, bool>(((EntityComponent)this).Entity, EEventName.OnEnterVehicle, OnEnterVehicle);
 			EventSystem.Instance.AddWithTarget<VehiclePassengerInfo, bool>(((EntityComponent)this).Entity, EEventName.OnLeaveVehicle, OnLeaveVehicle);
 		}
@@ -195,6 +196,7 @@ public class RoleSceneInteractComponent : BaseSceneInteractComponent, IStaticVar
 		if (IsRoleAndCtrlByMe)
 		{
 			EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRoleCompleted);
+			EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnRoleGoBattleWithAi, OnGoBattleWithAi);
 			EventSystem.Instance.RemoveWithTarget<VehiclePassengerInfo, bool>(((EntityComponent)this).Entity, EEventName.OnEnterVehicle, OnEnterVehicle);
 			EventSystem.Instance.RemoveWithTarget<VehiclePassengerInfo, bool>(((EntityComponent)this).Entity, EEventName.OnLeaveVehicle, OnLeaveVehicle);
 			OnExploreComponentDisable("OnEnd");
@@ -307,16 +309,29 @@ public class RoleSceneInteractComponent : BaseSceneInteractComponent, IStaticVar
 
 	private void OnChangeRoleCompleted(EntityHandle newEntity, EntityHandle? oldEntity)
 	{
-		if (!IsInVehicle && oldEntity != newEntity)
+		if (IsInVehicle || oldEntity == newEntity)
 		{
-			if (oldEntity?.Id == ((ObjectBase)((EntityComponent)this).Entity).Id)
+			return;
+		}
+		if (oldEntity?.Id == ((ObjectBase)((EntityComponent)this).Entity).Id)
+		{
+			RoleTeamComponent component = ((EntityComponent)this).Entity.GetComponent<RoleTeamComponent>();
+			if (component == null || component.GetTeamState() != ETeamState.OnStageWithAi)
 			{
 				OnExploreComponentDisable("OnRoleGoDown");
 			}
-			else if (newEntity.Id == ((ObjectBase)((EntityComponent)this).Entity).Id)
-			{
-				OnExploreComponentEnable("OnRoleGoUp");
-			}
+		}
+		else if (newEntity.Id == ((ObjectBase)((EntityComponent)this).Entity).Id)
+		{
+			OnExploreComponentEnable("OnRoleGoUp");
+		}
+	}
+
+	private void OnGoBattleWithAi()
+	{
+		if (!IsInVehicle)
+		{
+			OnExploreComponentEnable("OnRoleGoUpWithAi");
 		}
 	}
 
@@ -534,7 +549,7 @@ public class RoleSceneInteractComponent : BaseSceneInteractComponent, IStaticVar
 		NewEnterRanges.Clear();
 		if (SphereTrace == null)
 		{
-			Log.Instance.Warn((ELogModule)130, (ELogAuthor)6, "RoleInteract: Missing SphereTrace", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)133, (ELogAuthor)6, "RoleInteract: Missing SphereTrace", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		long portalPairId = 0L;
@@ -713,10 +728,7 @@ public class RoleSceneInteractComponent : BaseSceneInteractComponent, IStaticVar
 		//IL_019b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_059a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0587: Unknown result type (might be due to invalid IL or missing references)
 		if (SphereTrace == null)
 		{
 			return (false, null);
@@ -820,7 +832,7 @@ public class RoleSceneInteractComponent : BaseSceneInteractComponent, IStaticVar
 				continue;
 			}
 			SceneItemStateComponent component2 = ((EntityComponent)playerDetectableHookPoint).Entity.GetComponent<SceneItemStateComponent>();
-			if ((playerDetectableHookPoint.DisableInBornState && component2 != null && component2.IsInState(SceneItemStateComponent.ESceneItemState.Born)) || (component2 != null && component2.IsInState(SceneItemStateComponent.ESceneItemState.Destroy)) || playerDetectableHookPoint.GetHookInteractType() != (Nullable)0 || playerDetectableHookPoint.IsHookDisabled || (playerDetectableHookPoint == CurrentInteractingTarget?.Point && pathwayPortalPairId == CurrentInteractingTarget.PortalPairId && pathwayPortalA2B == CurrentInteractingTarget.PortalA2B))
+			if ((playerDetectableHookPoint.DisableInBornState && component2 != null && component2.IsInState(SceneItemStateComponent.ESceneItemState.Born)) || (component2 != null && component2.IsInState(SceneItemStateComponent.ESceneItemState.Destroy)) || !GrapplingHookPointDefine.IsLegacyFixedPointHook(playerDetectableHookPoint.GetHookInteractType()) || playerDetectableHookPoint.IsHookDisabled || (playerDetectableHookPoint == CurrentInteractingTarget?.Point && pathwayPortalPairId == CurrentInteractingTarget.PortalPairId && pathwayPortalA2B == CurrentInteractingTarget.PortalA2B))
 			{
 				continue;
 			}
@@ -1365,8 +1377,12 @@ public class RoleSceneInteractComponent : BaseSceneInteractComponent, IStaticVar
 
 	public void SetDataFromOldRole(EntityHandle oldEntity)
 	{
-		RoleSceneInteractComponent component = ((Entity)oldEntity.Entity).GetComponent<RoleSceneInteractComponent>();
-		IsInVehicle = component.IsInVehicle;
+		WorldEntity? entity = oldEntity.Entity;
+		RoleSceneInteractComponent roleSceneInteractComponent = ((entity != null) ? ((Entity)entity).GetComponent<RoleSceneInteractComponent>() : null);
+		if (roleSceneInteractComponent != null)
+		{
+			IsInVehicle = roleSceneInteractComponent.IsInVehicle;
+		}
 	}
 
 	public override bool ClearComponent(EntityComponent componentTemplate)

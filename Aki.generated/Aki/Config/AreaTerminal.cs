@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Google.FlatBuffers;
 
 namespace Aki.Config;
@@ -231,6 +232,19 @@ public struct AreaTerminal : IFlatbufferObject
 		}
 	}
 
+	public int GamePlayHintsLength
+	{
+		get
+		{
+			int num = __p.__offset(38);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -379,6 +393,16 @@ public struct AreaTerminal : IFlatbufferObject
 		return __p.__vector_as_array<byte>(30) ?? Array.Empty<byte>();
 	}
 
+	public string GamePlayHints(int j)
+	{
+		int num = __p.__offset(38);
+		if (num == 0)
+		{
+			return null;
+		}
+		return __p.__string(__p.__vector(num) + j * 4);
+	}
+
 	public int[] Area()
 	{
 		return GetAreaArray();
@@ -404,6 +428,24 @@ public struct AreaTerminal : IFlatbufferObject
 		for (int i = 0; i < length; i++)
 		{
 			yield return AreaMapGroup(i);
+		}
+	}
+
+	public string[] GamePlayHints()
+	{
+		return GamePlayHintsIter().ToArray();
+	}
+
+	public IEnumerable<string> GamePlayHintsIter()
+	{
+		int length = GamePlayHintsLength;
+		for (int i = 0; i < length; i++)
+		{
+			string text = GamePlayHints(i);
+			if (text != null)
+			{
+				yield return text;
+			}
 		}
 	}
 }

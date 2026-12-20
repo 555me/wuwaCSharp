@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct RogueResGridExplore : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? DropMapCache;
+	private Dictionary<int, int>? DropMapCache;
 
-	private FrozenDictionary<int, int>? RankMapCache;
+	private Dictionary<int, int>? RankMapCache;
 
-	private FrozenDictionary<int, int>? ScoreMapCache;
+	private Dictionary<int, int>? ScoreMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -440,7 +439,7 @@ public struct RogueResGridExplore : IFlatbufferObject
 	{
 		if (DropMapCache == null)
 		{
-			DropMapCache = DropMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			DropMapCache = DropMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -448,7 +447,7 @@ public struct RogueResGridExplore : IFlatbufferObject
 	{
 		if (RankMapCache == null)
 		{
-			RankMapCache = RankMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RankMapCache = RankMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -456,25 +455,7 @@ public struct RogueResGridExplore : IFlatbufferObject
 	{
 		if (ScoreMapCache == null)
 		{
-			ScoreMapCache = ScoreMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ScoreMapCache = ScoreMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetDropMapFrozenDict()
-	{
-		EnsureDropMapCacheIfNeeded();
-		return DropMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetRankMapFrozenDict()
-	{
-		EnsureRankMapCacheIfNeeded();
-		return RankMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetScoreMapFrozenDict()
-	{
-		EnsureScoreMapCacheIfNeeded();
-		return ScoreMapCache;
 	}
 }

@@ -21,11 +21,6 @@ public struct ICheckJigsawType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckJigsawType GetRootAsICheckJigsawType(ByteBuffer _bb)
 	{
 		return GetRootAsICheckJigsawType(_bb, default);
@@ -47,53 +42,5 @@ public struct ICheckJigsawType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckJigsawType> CreateICheckJigsawType(FlatBufferBuilder builder, ECheckJigsawInfoType Type = ECheckJigsawInfoType.CheckJigsawItemPlaceIndex)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICheckJigsawType(builder);
-	}
-
-	public static void StartICheckJigsawType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckJigsawInfoType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICheckJigsawType> EndICheckJigsawType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckJigsawType>(builder.EndTable());
-	}
-
-	public ICheckJigsawTypeT UnPack()
-	{
-		ICheckJigsawTypeT checkJigsawTypeT = new ICheckJigsawTypeT();
-		UnPackTo(checkJigsawTypeT);
-		return checkJigsawTypeT;
-	}
-
-	public void UnPackTo(ICheckJigsawTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICheckJigsawType> Pack(FlatBufferBuilder builder, ICheckJigsawTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckJigsawType(builder, _o.Type);
 	}
 }

@@ -62,7 +62,7 @@ public class FoliageClusteredEffectManager : Singleton
 		{
 			if (result == null)
 			{
-				Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "植被特效找不到配置", new ReadOnlySpan<(string, object)>(("配置路径", (object)ConfigPath)));
+				Log.Instance.Error((ELogModule)79, (ELogAuthor)26, "植被特效找不到配置", new ReadOnlySpan<(string, object)>(("配置路径", (object)ConfigPath)));
 			}
 			else
 			{

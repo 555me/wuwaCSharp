@@ -71,6 +71,18 @@ public class IInteractPoint
 		}
 	}
 
+	public virtual bool? IsResetObjectAfterInteract
+	{
+		get
+		{
+			if ((Instance.NullMask & 4) == 0)
+			{
+				return null;
+			}
+			return Instance.IsResetObjectAfterInteract;
+		}
+	}
+
 	public static IInteractPoint Create(Aki.UniverseEditor.Interface.Fbs.Action.IInteractPoint? instance)
 	{
 		if (!instance.HasValue)

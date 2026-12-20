@@ -158,7 +158,7 @@ public static class RangeShapeUtils
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ConfigId", rangeConfigId);
 		buffer[1] = ("SocketName", ((object)socketName.Value/*cast due to constrained. prefix*/).ToString());
-		instance.Warn((ELogModule)101, (ELogAuthor)40, "[RangeComponent] 未找到RangeActor挂接Socket，回退到RootComponent", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)103, (ELogAuthor)40, "[RangeComponent] 未找到RangeActor挂接Socket，回退到RootComponent", (ReadOnlySpan<(string, object)>)buffer);
 		return rootComponent;
 	}
 

@@ -20,9 +20,15 @@ public class ExtraInputLayer : InputLayer
 
 	private BP_InputBase_C? BpInputComp;
 
-	private bool IsEnable = true;
+	private BP_InputBase_C? DefaultBpInputComp;
+
+	private bool IsUsingDefaultBpInput = true;
 
 	private Dictionary<EInputFuncType, Dictionary<EInputState, Dictionary<CSharpScript.Game.Input.EInputAction, bool>>>? HasOverrideCache;
+
+	private int LoadHandle = -1;
+
+	private bool LoadFinished;
 
 	public static string? GetBpInputClassPath(EntityHandle entityHandle)
 	{
@@ -50,43 +56,72 @@ public class ExtraInputLayer : InputLayer
 		return null;
 	}
 
-	public void Init(EntityHandle entityHandle, string classPath)
+	public void Init(EntityHandle entityHandle, string? classPath)
 	{
 		WorldEntity entity = entityHandle.Entity;
-		if (!string.IsNullOrEmpty(classPath))
+		LoadFinished = false;
+		LoadHandle = -1;
+		if (string.IsNullOrEmpty(classPath))
 		{
-			CharacterActorComponent component = ((Entity)entity).GetComponent<CharacterActorComponent>();
-			TsBaseCharacter role = component.Actor;
-			ResourceSystem.Instance.LoadAsync<UClass>(classPath, (Action<UClass, string>)((UClass? inputComponentClass, string _) =>
+			return;
+		}
+		CharacterActorComponent component = ((Entity)entity).GetComponent<CharacterActorComponent>();
+		TsBaseCharacter role = component.Actor;
+		LoadHandle = ResourceSystem.Instance.LoadAsync<UClass>(classPath, (Action<UClass, string>)((UClass? inputComponentClass, string _) =>
+		{
+			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			LoadFinished = true;
+			TsBaseCharacter tsBaseCharacter = role;
+			if (tsBaseCharacter == null || !((UnrealObject)tsBaseCharacter).IsValid())
 			{
-				//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-				BpInputComp = ((AActor)role).AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(inputComponentClass), false, ref MathUtils.Instance.DefaultTransform, false, default(FName)) as BP_InputBase_C;
-				if (BpInputComp != null)
-				{
-					BpInputComp.OwnerActor = (ABaseCharacter?)(object)role;
-				}
-			}), 100, "js_undefined");
-			CharacterMorphComponent component2 = ((Entity)entity).GetComponent<CharacterMorphComponent>();
-			if (component2 != null && component2.IsMorphing())
-			{
-				IsEnable = false;
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("EntityId", ((ObjectBase)entity).Id);
+				buffer[1] = ("classPath", classPath);
+				instance.Info((ELogModule)31, (ELogAuthor)68, "[ExtraInputLayer]BpInput异步加载完成时Actor已失效, 丢弃本次挂载", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
-				IsEnable = true;
+				DefaultBpInputComp = ((AActor)role).AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(inputComponentClass), false, ref MathUtils.Instance.DefaultTransform, false, default(FName)) as BP_InputBase_C;
+				if (DefaultBpInputComp != null)
+				{
+					DefaultBpInputComp.OwnerActor = (ABaseCharacter?)(object)role;
+					((UActorComponent)DefaultBpInputComp).SetActive(false, false);
+					if (IsUsingDefaultBpInput)
+					{
+						SetCurrentBpInputComp(DefaultBpInputComp);
+					}
+				}
 			}
-		}
-		else
-		{
-			Log.Instance.Error((ELogModule)31, (ELogAuthor)68, "[ExtraInputLayer]加载BpInput失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)entity).Id)));
-		}
+		}), 100, "js_undefined");
 	}
 
 	public override void Clear()
 	{
+		if (!LoadFinished && LoadHandle != -1)
+		{
+			ResourceSystem.Instance.CancelAsyncLoad(LoadHandle);
+		}
+		LoadHandle = -1;
+		BP_InputBase_C? bpInputComp = BpInputComp;
+		if (bpInputComp != null)
+		{
+			((UActorComponent)bpInputComp).SetActive(false, false);
+		}
+		BP_InputBase_C? defaultBpInputComp = DefaultBpInputComp;
+		if (defaultBpInputComp != null && ((UnrealObject)defaultBpInputComp).IsValid())
+		{
+			AActor owner = ((UActorComponent)DefaultBpInputComp).GetOwner();
+			if (owner != null)
+			{
+				owner.K2_DestroyComponent((UActorComponent)(object)DefaultBpInputComp);
+			}
+		}
+		DefaultBpInputComp = null;
 		BpInputComp = null;
+		IsUsingDefaultBpInput = true;
 		HasOverrideCache?.Clear();
 	}
 
@@ -97,9 +132,9 @@ public class ExtraInputLayer : InputLayer
 
 	public override SInputCommand? HandlePress(CSharpScript.Game.Input.EInputAction action, float time)
 	{
-		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
-		if (BpInputComp == null || !IsEnable)
+		//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		if (BpInputComp == null)
 		{
 			return null;
 		}
@@ -158,9 +193,9 @@ public class ExtraInputLayer : InputLayer
 
 	public override SInputCommand? HandleRelease(CSharpScript.Game.Input.EInputAction action, float time)
 	{
-		//IL_0137: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
-		if (BpInputComp == null || !IsEnable)
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		if (BpInputComp == null)
 		{
 			return null;
 		}
@@ -216,9 +251,9 @@ public class ExtraInputLayer : InputLayer
 
 	public override SInputCommand? HandleHold(CSharpScript.Game.Input.EInputAction action, float time)
 	{
-		//IL_0149: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		if (BpInputComp == null || !IsEnable)
+		//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
+		if (BpInputComp == null)
 		{
 			return null;
 		}
@@ -277,7 +312,7 @@ public class ExtraInputLayer : InputLayer
 
 	public override bool DispatchPressEvent(CSharpScript.Game.Input.EInputAction action, float time)
 	{
-		if (BpInputComp == null || !IsEnable)
+		if (BpInputComp == null)
 		{
 			return false;
 		}
@@ -335,7 +370,7 @@ public class ExtraInputLayer : InputLayer
 
 	public override bool DispatchReleaseEvent(CSharpScript.Game.Input.EInputAction action, float time)
 	{
-		if (BpInputComp == null || !IsEnable)
+		if (BpInputComp == null)
 		{
 			return false;
 		}
@@ -391,24 +426,52 @@ public class ExtraInputLayer : InputLayer
 		return true;
 	}
 
-	public void SetEnable(bool enable)
+	public void SetBpInputComp(BP_InputBase_C? bpInputComp)
 	{
-		IsEnable = enable;
+		IsUsingDefaultBpInput = false;
+		SetCurrentBpInputComp(bpInputComp);
+	}
+
+	public void ResetBpInputComp()
+	{
+		IsUsingDefaultBpInput = true;
+		SetCurrentBpInputComp(DefaultBpInputComp);
+	}
+
+	private void SetCurrentBpInputComp(BP_InputBase_C? bpInputComp)
+	{
+		if (BpInputComp == bpInputComp)
+		{
+			BP_InputBase_C? bpInputComp2 = BpInputComp;
+			if (bpInputComp2 != null)
+			{
+				((UActorComponent)bpInputComp2).SetActive(true, false);
+			}
+			return;
+		}
+		BP_InputBase_C? bpInputComp3 = BpInputComp;
+		if (bpInputComp3 != null)
+		{
+			((UActorComponent)bpInputComp3).SetActive(false, false);
+		}
+		BpInputComp = bpInputComp;
+		BP_InputBase_C? bpInputComp4 = BpInputComp;
+		if (bpInputComp4 != null)
+		{
+			((UActorComponent)bpInputComp4).SetActive(true, false);
+		}
+		HasOverrideCache?.Clear();
 	}
 
 	public override BP_InputBase_C? GetBpInputComp()
 	{
-		if (BpInputComp == null || !IsEnable)
-		{
-			return null;
-		}
 		return BpInputComp;
 	}
 
 	public EInputCompSwallowMode GetBpInputCompSwallowMode()
 	{
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		if (BpInputComp == null || !IsEnable)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		if (BpInputComp == null)
 		{
 			return EInputCompSwallowMode.None;
 		}
@@ -431,8 +494,8 @@ public class ExtraInputLayer : InputLayer
 
 	private bool IsSwallowByOverride(CSharpScript.Game.Input.EInputAction action, EInputState state, EInputFuncType funcType)
 	{
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		if (BpInputComp == null || !IsEnable)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		if (BpInputComp == null)
 		{
 			return false;
 		}

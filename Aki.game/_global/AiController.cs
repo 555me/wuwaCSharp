@@ -544,7 +544,7 @@ public class AiController : IScoreUpdateObject
 			val2.First = id;
 			val2.Second = true;
 			val.AiBlackboardCdComplete.Add(val2);
-			CombatNet.Instance.Send((EPushMessageId)18641, ((EntityComponent)CharAiDesignComp).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)18207, ((EntityComponent)CharAiDesignComp).Entity, (IMessage)(object)val);
 		}
 		if (value2 != null && ((UnrealObject)value2).IsValid())
 		{
@@ -602,7 +602,7 @@ public class AiController : IScoreUpdateObject
 			val3.First = id;
 			val3.Second = false;
 			val.AiBlackboardCdComplete.Add(val3);
-			CombatNet.Instance.Send((EPushMessageId)18641, ((EntityComponent)CharAiDesignComp).Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)18207, ((EntityComponent)CharAiDesignComp).Entity, (IMessage)(object)val);
 		}
 	}
 
@@ -617,7 +617,7 @@ public class AiController : IScoreUpdateObject
 			CharacterActorComponent? charActorComp = CharActorComp;
 			reference = ("Actor", (charActorComp != null) ? ((UnrealUObject)charActorComp.Actor).GetName() : null);
 			buffer[1] = ("id", id);
-			instance.Error((ELogModule)143, (ELogAuthor)20, "重复注册AIC计时器", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)146, (ELogAuthor)20, "重复注册AIC计时器", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -679,7 +679,7 @@ public class AiController : IScoreUpdateObject
 		AiControlSwitchRequest val = AiControlSwitchRequest.Create();
 		long creatureDataId = entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 		val.EntityId = MathUtils.Instance.NumberToLong(creatureDataId);
-		Net.Instance.Call((ERequestMessageId)27014, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26627, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -692,7 +692,7 @@ public class AiController : IScoreUpdateObject
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("EntityId", creatureDataId);
 				buffer[1] = ("ErrorCode", val2.ErrorCode);
-				instance.Info((ELogModule)95, (ELogAuthor)14, "AiControlSwitchRequest返回错误", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)97, (ELogAuthor)14, "AiControlSwitchRequest返回错误", (ReadOnlySpan<(string, object)>)buffer);
 				aiController.ResetSwitchControlState();
 			}
 		}), 0);

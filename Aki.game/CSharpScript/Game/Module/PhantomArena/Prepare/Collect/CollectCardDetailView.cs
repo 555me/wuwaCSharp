@@ -235,7 +235,7 @@ public class CollectCardDetailView(UiViewInfo info) : UiViewBase(info)
 	{
 		if (DataList.Count <= 0)
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)76, "获取卡牌图鉴数据错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)76, "获取卡牌图鉴数据错误", default(ReadOnlySpan<(string, object)>));
 		}
 		if (CardId < 0 || CardIndex < 0)
 		{

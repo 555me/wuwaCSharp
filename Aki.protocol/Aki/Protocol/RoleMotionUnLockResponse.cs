@@ -11,7 +11,7 @@ public sealed class RoleMotionUnLockResponse : IMessage<RoleMotionUnLockResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 15;
+	public const int ErrCodeFieldNumber = 8;
 
 	private ErrorCode errCode_;
 
@@ -19,7 +19,7 @@ public sealed class RoleMotionUnLockResponse : IMessage<RoleMotionUnLockResponse
 
 	private int roleId_;
 
-	public const int UnLockIdFieldNumber = 11;
+	public const int UnLockIdFieldNumber = 15;
 
 	private int unLockId_;
 
@@ -183,15 +183,15 @@ public sealed class RoleMotionUnLockResponse : IMessage<RoleMotionUnLockResponse
 			output.WriteRawTag((byte)32);
 			output.WriteInt32(RoleId);
 		}
-		if (UnLockId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(UnLockId);
-		}
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrCode);
+		}
+		if (UnLockId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(UnLockId);
 		}
 		if (_unknownFields != null)
 		{
@@ -267,11 +267,11 @@ public sealed class RoleMotionUnLockResponse : IMessage<RoleMotionUnLockResponse
 			case 32u:
 				RoleId = input.ReadInt32();
 				break;
-			case 88u:
-				UnLockId = input.ReadInt32();
+			case 64u:
+				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 120u:
-				ErrCode = (ErrorCode)input.ReadEnum();
+				UnLockId = input.ReadInt32();
 				break;
 			}
 		}

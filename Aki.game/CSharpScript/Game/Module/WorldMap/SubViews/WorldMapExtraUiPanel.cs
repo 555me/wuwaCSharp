@@ -4,6 +4,7 @@ using CSharpScript.Game.Module.Map.MapDefine;
 using CSharpScript.Game.Module.Map.Marks.MarkItem;
 using CSharpScript.Game.Module.WorldMap.ViewComponent;
 using CSharpScript.Game.Ui;
+using Cysharp.Threading.Tasks;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.WorldMap.SubViews;
@@ -45,6 +46,11 @@ public class WorldMapExtraUiPanel : UiPanelBase
 		return ClickMarkItemRetData;
 	}
 
+	public virtual bool CanClickMarkToFocus(MarkItem clickedItem)
+	{
+		return true;
+	}
+
 	public virtual bool OnClickMarks(List<MarkItem> clickedItems, Vector2D clickedPosition)
 	{
 		return false;
@@ -60,14 +66,44 @@ public class WorldMapExtraUiPanel : UiPanelBase
 		return true;
 	}
 
+	public virtual bool GetIsEnableDragInertia()
+	{
+		return true;
+	}
+
 	public virtual bool GetIsEnableMapCursorButton()
 	{
 		return true;
 	}
 
+	public virtual Vector2D ClampMapPosition(Vector2D position, float mapScale)
+	{
+		return position;
+	}
+
 	public virtual bool OnPointerDrag(Vector2D delta)
 	{
 		return false;
+	}
+
+	public virtual bool GetIsClickOnlyCloseSecondaryUi()
+	{
+		return false;
+	}
+
+	public virtual void OnOwnerViewAfterShow()
+	{
+	}
+
+	public virtual UniTask OnOwnerViewHideSequenceAsync()
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		return UniTask.CompletedTask;
+	}
+
+	public virtual UUIItem? GetBlurRootItem()
+	{
+		return null;
 	}
 
 	protected void CloseMe()
@@ -110,6 +146,26 @@ public class WorldMapExtraUiPanel : UiPanelBase
 		return null;
 	}
 
+	public virtual bool CanShowTrackedOutOfBound()
+	{
+		return true;
+	}
+
+	public virtual bool CanShowTrackedMark()
+	{
+		return true;
+	}
+
+	public virtual EWorldMapMarkDisplayStyle GetMarkDisplayStyle()
+	{
+		return EWorldMapMarkDisplayStyle.Normal;
+	}
+
+	public virtual EWorldMapCursorDisplayStyle GetCursorDisplayStyle()
+	{
+		return EWorldMapCursorDisplayStyle.Normal;
+	}
+
 	public virtual int[]? GetUnlockFogs()
 	{
 		return null;
@@ -143,6 +199,11 @@ public class WorldMapExtraUiPanel : UiPanelBase
 	public virtual string? GetBackgroundMusicAudioEvent()
 	{
 		return null;
+	}
+
+	public virtual bool GetIsKeepBackgroundMusicOnClose()
+	{
+		return false;
 	}
 
 	public virtual void SetOpenParam(object? openParam)

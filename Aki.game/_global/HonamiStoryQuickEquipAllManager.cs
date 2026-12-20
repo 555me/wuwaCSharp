@@ -173,7 +173,7 @@ public class HonamiStoryQuickEquipAllManager
 		{
 			if (!flag && hashSet.Count > list2.Count)
 			{
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "QuickAll Apply Error", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "QuickAll Apply Error", default(ReadOnlySpan<(string, object)>));
 			}
 			HonamiStoryBackpackData backPackData = HonamiStoryModel.Instance.GetBackPackData(num);
 			foreach (HonamiStoryItemDataBase item3 in hashSet)

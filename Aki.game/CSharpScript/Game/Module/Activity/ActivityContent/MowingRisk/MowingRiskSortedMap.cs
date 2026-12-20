@@ -68,6 +68,6 @@ public class MowingRiskSortedMap<T>
 
 	public IEnumerable<T> GetAll()
 	{
-		return ListCache.AsReadOnly();
+		return ListCache;
 	}
 }

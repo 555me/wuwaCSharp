@@ -177,7 +177,7 @@ public class PerformGroupController
 			buffer[0] = ("EntityId", ((ObjectBase)(Entity?)).Id);
 			buffer[1] = ("Id", group.Id);
 			buffer[2] = ("Key", group.SwitchKey);
-			instance.Info((ELogModule)186, (ELogAuthor)51, "表现组开启", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)51, "表现组开启", (ReadOnlySpan<(string, object)>)buffer);
 			group.Start();
 			CurrentRunningGroupMap[group.Id] = group;
 		}
@@ -192,7 +192,7 @@ public class PerformGroupController
 			buffer[0] = ("EntityId", ((ObjectBase)(Entity?)).Id);
 			buffer[1] = ("Id", group.Id);
 			buffer[2] = ("Key", group.SwitchKey);
-			instance.Info((ELogModule)186, (ELogAuthor)51, "表现组关闭", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)189, (ELogAuthor)51, "表现组关闭", (ReadOnlySpan<(string, object)>)buffer);
 			group.Stop();
 			CurrentRunningGroupMap.Remove(group.Id);
 		}

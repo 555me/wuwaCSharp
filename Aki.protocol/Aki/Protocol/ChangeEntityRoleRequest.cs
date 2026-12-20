@@ -11,7 +11,7 @@ public sealed class ChangeEntityRoleRequest : IMessage<ChangeEntityRoleRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 3;
+	public const int IdFieldNumber = 14;
 
 	private long id_;
 
@@ -151,15 +151,15 @@ public sealed class ChangeEntityRoleRequest : IMessage<ChangeEntityRoleRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0L)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt64(Id);
-		}
 		if (PlayerId != 0)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteInt32(PlayerId);
+		}
+		if (Id != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ChangeEntityRoleRequest : IMessage<ChangeEntityRoleRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Id = input.ReadInt64();
-				break;
 			case 40u:
 				PlayerId = input.ReadInt32();
+				break;
+			case 112u:
+				Id = input.ReadInt64();
 				break;
 			}
 		}

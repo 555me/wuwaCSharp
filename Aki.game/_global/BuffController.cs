@@ -49,7 +49,7 @@ public class BuffController : ControllerBase
 			{
 				AddBuffRef(item);
 			}
-			Log.Instance.Info((ELogModule)144, (ELogAuthor)103, "[热更][db_buff.db] 全量预热完成", new ReadOnlySpan<(string, object)>(("预热条数", (object)configList.Count)));
+			Log.Instance.Info((ELogModule)147, (ELogAuthor)103, "[热更][db_buff.db] 全量预热完成", new ReadOnlySpan<(string, object)>(("预热条数", (object)configList.Count)));
 		}
 		else
 		{
@@ -61,7 +61,7 @@ public class BuffController : ControllerBase
 	{
 		BuffModel.Instance.ClearAllDefs();
 		PreloadAllBuffDefs();
-		Log.Instance.Info((ELogModule)144, (ELogAuthor)103, "[热更][db_buff.db] 配置热更回调：已清空并重建解析后缓存", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)147, (ELogAuthor)103, "[热更][db_buff.db] 配置热更回调：已清空并重建解析后缓存", default(ReadOnlySpan<(string, object)>));
 	}
 
 	protected override bool OnClear()
@@ -243,14 +243,14 @@ public class BuffController : ControllerBase
 
 	public BuffDefinition AddBuffRef(Buff buff)
 	{
-		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_06e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_07fa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0729: Unknown result type (might be due to invalid IL or missing references)
+		//IL_073e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0743: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0746: Unknown result type (might be due to invalid IL or missing references)
+		//IL_085d: Unknown result type (might be due to invalid IL or missing references)
 		BuffDefinition buffDefinition = new BuffDefinition();
 		buffDefinition.Id = buff.Id;
 		buffDefinition.StackLimitCount = buff.StackLimitCount;
@@ -274,7 +274,7 @@ public class BuffController : ControllerBase
 		buffDefinition.ClearStackOnOverflow = buff.BClearStackOnOverflow;
 		if (buff.BOnlyLocalAdd)
 		{
-			if (buff.GameAttributeID == 0 && buff.RelatedAttributeBuffIdLength == 0 && buff.GrantedTagsLength == 0 && buff.OverflowEffectsLength == 0 && buff.RoutineExpirationEffectsLength == 0 && buff.PrematureExpirationEffectsLength == 0 && buff.RelatedExtraEffectBuffIdLength == 0 && buff.ExtraEffectID == 0 && buff.BuffActionLength == 0)
+			if (buff.GameAttributeID == 0 && buff.RelatedAttributeBuffIdLength == 0 && buff.GrantedTagsLength == 0 && buff.RemoveBuffWithTagsLength == 0 && buff.RemoveBuffWithTags2Length == 0 && buff.OverflowEffectsLength == 0 && buff.RoutineExpirationEffectsLength == 0 && buff.PrematureExpirationEffectsLength == 0 && buff.RelatedExtraEffectBuffIdLength == 0 && buff.ExtraEffectID == 0 && buff.BuffActionLength == 0)
 			{
 				buffDefinition.OnlyLocalAdd = buff.BOnlyLocalAdd;
 			}
@@ -322,154 +322,167 @@ public class BuffController : ControllerBase
 			}
 			buffDefinition.RemoveBuffWithTags = list2.ToArray();
 		}
-		if (buff.GrantedTagsLength > 0)
+		if (buff.RemoveBuffWithTags2Length > 0)
 		{
 			List<int> list3 = new List<int>();
-			for (int k = 0; k < buff.GrantedTagsLength; k++)
+			for (int k = 0; k < buff.RemoveBuffWithTags2Length; k++)
 			{
-				int tagIdByName2 = GameplayTagUtils.GetTagIdByName(buff.GrantedTags(k));
+				int tagIdByName2 = GameplayTagUtils.GetTagIdByName(buff.RemoveBuffWithTags2(k));
 				if (tagIdByName2 != 0)
 				{
 					list3.Add(tagIdByName2);
 				}
 			}
-			buffDefinition.GrantedTags = list3.ToArray();
+			buffDefinition.RemoveBuffWithTags2 = list3.ToArray();
 		}
-		if (buff.ApplicationSourceTagRequirementsLength > 0)
+		if (buff.GrantedTagsLength > 0)
 		{
 			List<int> list4 = new List<int>();
-			for (int l = 0; l < buff.ApplicationSourceTagRequirementsLength; l++)
+			for (int l = 0; l < buff.GrantedTagsLength; l++)
 			{
-				int tagIdByName3 = GameplayTagUtils.GetTagIdByName(buff.ApplicationSourceTagRequirements(l));
+				int tagIdByName3 = GameplayTagUtils.GetTagIdByName(buff.GrantedTags(l));
 				if (tagIdByName3 != 0)
 				{
 					list4.Add(tagIdByName3);
 				}
 			}
-			buffDefinition.AddInstigatorTagRequirements = list4.ToArray();
+			buffDefinition.GrantedTags = list4.ToArray();
 		}
-		if (buff.ApplicationSourceTagIgnoresLength > 0)
+		if (buff.ApplicationSourceTagRequirementsLength > 0)
 		{
 			List<int> list5 = new List<int>();
-			for (int m = 0; m < buff.ApplicationSourceTagIgnoresLength; m++)
+			for (int m = 0; m < buff.ApplicationSourceTagRequirementsLength; m++)
 			{
-				int tagIdByName4 = GameplayTagUtils.GetTagIdByName(buff.ApplicationSourceTagIgnores(m));
+				int tagIdByName4 = GameplayTagUtils.GetTagIdByName(buff.ApplicationSourceTagRequirements(m));
 				if (tagIdByName4 != 0)
 				{
 					list5.Add(tagIdByName4);
 				}
 			}
-			buffDefinition.AddInstigatorTagIgnores = list5.ToArray();
+			buffDefinition.AddInstigatorTagRequirements = list5.ToArray();
 		}
-		if (buff.ApplicationTagRequirementsLength > 0)
+		if (buff.ApplicationSourceTagIgnoresLength > 0)
 		{
 			List<int> list6 = new List<int>();
-			for (int n = 0; n < buff.ApplicationTagRequirementsLength; n++)
+			for (int n = 0; n < buff.ApplicationSourceTagIgnoresLength; n++)
 			{
-				int tagIdByName5 = GameplayTagUtils.GetTagIdByName(buff.ApplicationTagRequirements(n));
+				int tagIdByName5 = GameplayTagUtils.GetTagIdByName(buff.ApplicationSourceTagIgnores(n));
 				if (tagIdByName5 != 0)
 				{
 					list6.Add(tagIdByName5);
 				}
 			}
-			buffDefinition.AddTagRequirements = list6.ToArray();
+			buffDefinition.AddInstigatorTagIgnores = list6.ToArray();
 		}
-		if (buff.ApplicationTagIgnoresLength > 0)
+		if (buff.ApplicationTagRequirementsLength > 0)
 		{
 			List<int> list7 = new List<int>();
-			for (int num = 0; num < buff.ApplicationTagIgnoresLength; num++)
+			for (int num = 0; num < buff.ApplicationTagRequirementsLength; num++)
 			{
-				int tagIdByName6 = GameplayTagUtils.GetTagIdByName(buff.ApplicationTagIgnores(num));
+				int tagIdByName6 = GameplayTagUtils.GetTagIdByName(buff.ApplicationTagRequirements(num));
 				if (tagIdByName6 != 0)
 				{
 					list7.Add(tagIdByName6);
 				}
 			}
-			buffDefinition.AddTagIgnores = list7.ToArray();
+			buffDefinition.AddTagRequirements = list7.ToArray();
 		}
-		if (buff.OngoingTagRequirementsLength > 0)
+		if (buff.ApplicationTagIgnoresLength > 0)
 		{
 			List<int> list8 = new List<int>();
-			for (int num2 = 0; num2 < buff.OngoingTagRequirementsLength; num2++)
+			for (int num2 = 0; num2 < buff.ApplicationTagIgnoresLength; num2++)
 			{
-				int tagIdByName7 = GameplayTagUtils.GetTagIdByName(buff.OngoingTagRequirements(num2));
+				int tagIdByName7 = GameplayTagUtils.GetTagIdByName(buff.ApplicationTagIgnores(num2));
 				if (tagIdByName7 != 0)
 				{
 					list8.Add(tagIdByName7);
 				}
 			}
-			buffDefinition.ActivateTagRequirements = list8.ToArray();
+			buffDefinition.AddTagIgnores = list8.ToArray();
 		}
-		if (buff.OngoingTagIgnoresLength > 0)
+		if (buff.OngoingTagRequirementsLength > 0)
 		{
 			List<int> list9 = new List<int>();
-			for (int num3 = 0; num3 < buff.OngoingTagIgnoresLength; num3++)
+			for (int num3 = 0; num3 < buff.OngoingTagRequirementsLength; num3++)
 			{
-				int tagIdByName8 = GameplayTagUtils.GetTagIdByName(buff.OngoingTagIgnores(num3));
+				int tagIdByName8 = GameplayTagUtils.GetTagIdByName(buff.OngoingTagRequirements(num3));
 				if (tagIdByName8 != 0)
 				{
 					list9.Add(tagIdByName8);
 				}
 			}
-			buffDefinition.ActivateTagIgnores = list9.ToArray();
+			buffDefinition.ActivateTagRequirements = list9.ToArray();
 		}
-		if (buff.RemovalTagRequirementsLength > 0)
+		if (buff.OngoingTagIgnoresLength > 0)
 		{
 			List<int> list10 = new List<int>();
-			for (int num4 = 0; num4 < buff.RemovalTagRequirementsLength; num4++)
+			for (int num4 = 0; num4 < buff.OngoingTagIgnoresLength; num4++)
 			{
-				int tagIdByName9 = GameplayTagUtils.GetTagIdByName(buff.RemovalTagRequirements(num4));
+				int tagIdByName9 = GameplayTagUtils.GetTagIdByName(buff.OngoingTagIgnores(num4));
 				if (tagIdByName9 != 0)
 				{
 					list10.Add(tagIdByName9);
 				}
 			}
-			buffDefinition.RemoveTagExistAll = list10.ToArray();
+			buffDefinition.ActivateTagIgnores = list10.ToArray();
 		}
-		if (buff.RemovalTagIgnoresLength > 0)
+		if (buff.RemovalTagRequirementsLength > 0)
 		{
 			List<int> list11 = new List<int>();
-			for (int num5 = 0; num5 < buff.RemovalTagIgnoresLength; num5++)
+			for (int num5 = 0; num5 < buff.RemovalTagRequirementsLength; num5++)
 			{
-				int tagIdByName10 = GameplayTagUtils.GetTagIdByName(buff.RemovalTagIgnores(num5));
+				int tagIdByName10 = GameplayTagUtils.GetTagIdByName(buff.RemovalTagRequirements(num5));
 				if (tagIdByName10 != 0)
 				{
 					list11.Add(tagIdByName10);
 				}
 			}
-			buffDefinition.RemoveTagIgnores = list11.ToArray();
+			buffDefinition.RemoveTagExistAll = list11.ToArray();
 		}
-		if (buff.GrantedApplicationImmunityTagsLength > 0)
+		if (buff.RemovalTagIgnoresLength > 0)
 		{
 			List<int> list12 = new List<int>();
-			for (int num6 = 0; num6 < buff.GrantedApplicationImmunityTagsLength; num6++)
+			for (int num6 = 0; num6 < buff.RemovalTagIgnoresLength; num6++)
 			{
-				int tagIdByName11 = GameplayTagUtils.GetTagIdByName(buff.GrantedApplicationImmunityTags(num6));
+				int tagIdByName11 = GameplayTagUtils.GetTagIdByName(buff.RemovalTagIgnores(num6));
 				if (tagIdByName11 != 0)
 				{
 					list12.Add(tagIdByName11);
 				}
 			}
-			buffDefinition.ImmuneTags = list12.ToArray();
+			buffDefinition.RemoveTagIgnores = list12.ToArray();
 		}
-		if (buff.GrantedApplicationImmunityTagIgnoresLength > 0)
+		if (buff.GrantedApplicationImmunityTagsLength > 0)
 		{
 			List<int> list13 = new List<int>();
-			for (int num7 = 0; num7 < buff.GrantedApplicationImmunityTagIgnoresLength; num7++)
+			for (int num7 = 0; num7 < buff.GrantedApplicationImmunityTagsLength; num7++)
 			{
-				int tagIdByName12 = GameplayTagUtils.GetTagIdByName(buff.GrantedApplicationImmunityTagIgnores(num7));
+				int tagIdByName12 = GameplayTagUtils.GetTagIdByName(buff.GrantedApplicationImmunityTags(num7));
 				if (tagIdByName12 != 0)
 				{
 					list13.Add(tagIdByName12);
 				}
 			}
-			buffDefinition.ImmuneTagIgnores = list13.ToArray();
+			buffDefinition.ImmuneTags = list13.ToArray();
+		}
+		if (buff.GrantedApplicationImmunityTagIgnoresLength > 0)
+		{
+			List<int> list14 = new List<int>();
+			for (int num8 = 0; num8 < buff.GrantedApplicationImmunityTagIgnoresLength; num8++)
+			{
+				int tagIdByName13 = GameplayTagUtils.GetTagIdByName(buff.GrantedApplicationImmunityTagIgnores(num8));
+				if (tagIdByName13 != 0)
+				{
+					list14.Add(tagIdByName13);
+				}
+			}
+			buffDefinition.ImmuneTagIgnores = list14.ToArray();
 		}
 		List<Buff> effectBuffs = GetEffectBuffs(buff);
-		List<ExtraEffectParameters> list14 = null;
-		for (int num8 = 0; num8 < effectBuffs.Count; num8++)
+		List<ExtraEffectParameters> list15 = null;
+		for (int num9 = 0; num9 < effectBuffs.Count; num9++)
 		{
-			Buff buff2 = effectBuffs[num8];
+			Buff buff2 = effectBuffs[num9];
 			if (!CheckExtraEffectParams(buff2))
 			{
 				continue;
@@ -478,65 +491,65 @@ public class BuffController : ControllerBase
 			{
 			case EExtraEffectId.RemoveSelfByTag:
 			{
-				List<int> list16 = ((buffDefinition.RemoveTagExistAny != null) ? new List<int>(buffDefinition.RemoveTagExistAny) : new List<int>());
+				List<int> list17 = ((buffDefinition.RemoveTagExistAny != null) ? new List<int>(buffDefinition.RemoveTagExistAny) : new List<int>());
 				string text2 = buff2.ExtraEffectParameters(0);
 				if (text2 != null)
 				{
 					string[] array = text2.Split('#');
-					for (int num9 = 0; num9 < array.Length; num9++)
+					for (int num10 = 0; num10 < array.Length; num10++)
 					{
-						int tagIdByName13 = GameplayTagUtils.GetTagIdByName(array[num9]?.Trim());
-						if (tagIdByName13 != 0)
+						int tagIdByName14 = GameplayTagUtils.GetTagIdByName(array[num10]?.Trim());
+						if (tagIdByName14 != 0)
 						{
-							list16.Add(tagIdByName13);
+							list17.Add(tagIdByName14);
 						}
 					}
 				}
-				buffDefinition.RemoveTagExistAny = list16.ToArray();
+				buffDefinition.RemoveTagExistAny = list17.ToArray();
 				break;
 			}
 			case EExtraEffectId.GetBuffByStackCountOnRemoved:
 			{
-				List<long> list15 = ((buffDefinition.BuffsAddedByStackCountOnRemoved != null) ? new List<long>(buffDefinition.BuffsAddedByStackCountOnRemoved) : new List<long>());
+				List<long> list16 = ((buffDefinition.BuffsAddedByStackCountOnRemoved != null) ? new List<long>(buffDefinition.BuffsAddedByStackCountOnRemoved) : new List<long>());
 				string text = buff2.ExtraEffectParameters(0);
 				if (text != null)
 				{
 					string[] array = text.Split('#');
 					foreach (string s in array)
 					{
-						list15.Add(long.Parse(s));
+						list16.Add(long.Parse(s));
 					}
 				}
-				buffDefinition.BuffsAddedByStackCountOnRemoved = list15.ToArray();
+				buffDefinition.BuffsAddedByStackCountOnRemoved = list16.ToArray();
 				break;
 			}
 			default:
 			{
-				ExtraEffectParameters extraEffectParameters = ParseExtraEffect(buff2, num8);
+				ExtraEffectParameters extraEffectParameters = ParseExtraEffect(buff2, num9);
 				if (extraEffectParameters != null)
 				{
-					(list14 ?? (list14 = new List<ExtraEffectParameters>())).Add(extraEffectParameters);
+					(list15 ?? (list15 = new List<ExtraEffectParameters>())).Add(extraEffectParameters);
 				}
 				break;
 			}
 			}
 		}
-		buffDefinition.EffectInfos = list14?.ToArray() ?? Array.Empty<ExtraEffectParameters>();
+		buffDefinition.EffectInfos = list15?.ToArray() ?? Array.Empty<ExtraEffectParameters>();
 		if (buff.BuffActionLength > 0)
 		{
-			List<TBuffAction> list17 = new List<TBuffAction>();
-			for (int num10 = 0; num10 < buff.BuffActionLength; num10++)
+			List<TBuffAction> list18 = new List<TBuffAction>();
+			for (int num11 = 0; num11 < buff.BuffActionLength; num11++)
 			{
-				string text3 = buff.BuffAction(num10);
+				string text3 = buff.BuffAction(num11);
 				if (text3 == null)
 				{
 					continue;
 				}
 				string[] array2 = text3.Split('#');
 				string[] array3 = new string[array2.Length];
-				for (int num11 = 0; num11 < array2.Length; num11++)
+				for (int num12 = 0; num12 < array2.Length; num12++)
 				{
-					array3[num11] = array2[num11].Trim();
+					array3[num12] = array2[num12].Trim();
 				}
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("BuffId", buff.Id);
@@ -568,15 +581,15 @@ public class BuffController : ControllerBase
 				case EBuffActionType.InactiveBuffWhenVictimNotHasEveryBuff:
 					try
 					{
-						List<long> list20 = new List<long>();
-						for (int num14 = 1; num14 < array3.Length; num14++)
+						List<long> list21 = new List<long>();
+						for (int num15 = 1; num15 < array3.Length; num15++)
 						{
-							list20.Add(long.Parse(array3[num14]));
+							list21.Add(long.Parse(array3[num15]));
 						}
-						list17.Add(new TBuffAction
+						list18.Add(new TBuffAction
 						{
 							Type = eBuffActionType,
-							Buffs = list20.ToArray()
+							Buffs = list21.ToArray()
 						});
 					}
 					catch (Exception e2)
@@ -601,38 +614,38 @@ public class BuffController : ControllerBase
 				case EBuffActionType.InactiveBuffWhenVictimNotHasSomeTag:
 				case EBuffActionType.InactiveBuffWhenVictimNotHasEveryTag:
 				{
-					List<int> list19 = new List<int>();
-					for (int num13 = 1; num13 < array3.Length; num13++)
+					List<int> list20 = new List<int>();
+					for (int num14 = 1; num14 < array3.Length; num14++)
 					{
-						int tagIdByName14 = GameplayTagUtils.GetTagIdByName(array3[num13]);
-						if (tagIdByName14 == 0)
+						int tagIdByName15 = GameplayTagUtils.GetTagIdByName(array3[num14]);
+						if (tagIdByName15 == 0)
 						{
 							CombatLog.Instance.Error(CombatLog.EDebugModule.Buff, null, "BuffAction找不到对应的Tag", pairs);
 						}
 						else
 						{
-							list19.Add(tagIdByName14);
+							list20.Add(tagIdByName15);
 						}
 					}
-					list17.Add(new TBuffAction
+					list18.Add(new TBuffAction
 					{
 						Type = eBuffActionType,
-						Tags = list19.ToArray()
+						Tags = list20.ToArray()
 					});
 					break;
 				}
 				case EBuffActionType.RemoveBuffWhenInstigatorDeadOrRemoved:
 					try
 					{
-						List<int> list18 = new List<int>();
-						for (int num12 = 1; num12 < array3.Length; num12++)
+						List<int> list19 = new List<int>();
+						for (int num13 = 1; num13 < array3.Length; num13++)
 						{
-							list18.Add(int.Parse(array3[num12]));
+							list19.Add(int.Parse(array3[num13]));
 						}
-						list17.Add(new TBuffAction
+						list18.Add(new TBuffAction
 						{
 							Type = eBuffActionType,
-							CustomParams = list18.ToArray()
+							CustomParams = list19.ToArray()
 						});
 					}
 					catch (Exception e)
@@ -645,7 +658,7 @@ public class BuffController : ControllerBase
 					break;
 				}
 			}
-			buffDefinition.BuffAction = list17.ToArray();
+			buffDefinition.BuffAction = list18.ToArray();
 		}
 		buffDefinition.HasBuffEffect = HasBuffEffects(buffDefinition.EffectInfos);
 		buffDefinition.HasBuffPeriodExecution = HasBuffPeriodExecutions(buffDefinition.EffectInfos);
@@ -664,11 +677,11 @@ public class BuffController : ControllerBase
 			}
 			else
 			{
-				List<IConfigOverrideRule> list21 = new List<IConfigOverrideRule>();
-				for (int num15 = 0; num15 < replaceBuffIdsLength; num15++)
+				List<IConfigOverrideRule> list22 = new List<IConfigOverrideRule>();
+				for (int num16 = 0; num16 < replaceBuffIdsLength; num16++)
 				{
-					long overrideConfigId = buff.ReplaceBuffIds(num15);
-					string text4 = buff.ReplaceConditions(num15);
+					long overrideConfigId = buff.ReplaceBuffIds(num16);
+					string text4 = buff.ReplaceConditions(num16);
 					string[] array4 = text4.Split('#');
 					if (array4.Length < 1)
 					{
@@ -688,10 +701,10 @@ public class BuffController : ControllerBase
 							ConditionType = eConfigOverrideConditionType,
 							ConditionString = text4
 						};
-						list21.Add(item);
+						list22.Add(item);
 					}
 				}
-				buffDefinition.ConfigOverrides = list21.ToArray();
+				buffDefinition.ConfigOverrides = list22.ToArray();
 			}
 		}
 		BuffModel.Instance.Add(buff.Id, buffDefinition);

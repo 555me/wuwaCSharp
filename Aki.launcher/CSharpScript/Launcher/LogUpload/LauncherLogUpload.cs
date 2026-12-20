@@ -176,7 +176,11 @@ public class LauncherLogUpload : Singleton
 			{
 				text3 = array[^1];
 			}
-			if (text2.StartsWith("client") && !text2.StartsWith("client_") && !(text3 != "log"))
+			if (text2 == "cgsdk_.log")
+			{
+				val.Add(text);
+			}
+			else if (text2.StartsWith("client") && !text2.StartsWith("client_") && !(text3 != "log"))
 			{
 				if (text2.StartsWith("client-"))
 				{

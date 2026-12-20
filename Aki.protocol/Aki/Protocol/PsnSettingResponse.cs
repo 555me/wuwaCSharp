@@ -11,7 +11,7 @@ public sealed class PsnSettingResponse : IMessage<PsnSettingResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MatchPsnUserFieldNumber = 5;
+	public const int MatchPsnUserFieldNumber = 11;
 
 	private bool matchPsnUser_;
 
@@ -126,7 +126,7 @@ public sealed class PsnSettingResponse : IMessage<PsnSettingResponse>, IMessage,
 	{
 		if (MatchPsnUser)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(MatchPsnUser);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PsnSettingResponse : IMessage<PsnSettingResponse>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

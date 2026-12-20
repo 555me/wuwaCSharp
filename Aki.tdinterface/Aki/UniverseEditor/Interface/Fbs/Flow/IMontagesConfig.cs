@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Flow;
@@ -21,11 +19,6 @@ public struct IMontagesConfig : IFlatbufferObject
 			}
 			return __p.__vector_len(num);
 		}
-	}
-
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
 	}
 
 	public static IMontagesConfig GetRootAsIMontagesConfig(ByteBuffer _bb)
@@ -59,115 +52,5 @@ public struct IMontagesConfig : IFlatbufferObject
 			return null;
 		}
 		return default(IMontageConfig).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public static Offset<IMontagesConfig> CreateIMontagesConfig(FlatBufferBuilder builder, VectorOffset MontagesOffset = default(VectorOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddMontages(builder, MontagesOffset);
-		return EndIMontagesConfig(builder);
-	}
-
-	public static void StartIMontagesConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddMontages(FlatBufferBuilder builder, VectorOffset montagesOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, montagesOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateMontagesVector(FlatBufferBuilder builder, Offset<IMontageConfig>[] data)
-	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddOffset(data[num].Value);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateMontagesVectorBlock(FlatBufferBuilder builder, Offset<IMontageConfig>[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<Offset<IMontageConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateMontagesVectorBlock(FlatBufferBuilder builder, ArraySegment<Offset<IMontageConfig>> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<Offset<IMontageConfig>>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateMontagesVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<Offset<IMontageConfig>>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartMontagesVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static Offset<IMontagesConfig> EndIMontagesConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMontagesConfig>(builder.EndTable());
-	}
-
-	public IMontagesConfigT UnPack()
-	{
-		IMontagesConfigT montagesConfigT = new IMontagesConfigT();
-		UnPackTo(montagesConfigT);
-		return montagesConfigT;
-	}
-
-	public void UnPackTo(IMontagesConfigT _o)
-	{
-		_o.Montages = new List<IMontageConfigT>();
-		for (int i = 0; i < MontagesLength; i++)
-		{
-			_o.Montages.Add(Montages(i).HasValue ? Montages(i).Value.UnPack() : null);
-		}
-	}
-
-	public static Offset<IMontagesConfig> Pack(FlatBufferBuilder builder, IMontagesConfigT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset montagesOffset = default;
-		if (_o.Montages != null)
-		{
-			Offset<IMontageConfig>[] array = new Offset<IMontageConfig>[_o.Montages.Count];
-			for (int i = 0; i < array.Length; i++)
-			{
-				array[i] = IMontageConfig.Pack(builder, _o.Montages[i]);
-			}
-			montagesOffset = CreateMontagesVector(builder, array);
-		}
-		return CreateIMontagesConfig(builder, montagesOffset);
 	}
 }

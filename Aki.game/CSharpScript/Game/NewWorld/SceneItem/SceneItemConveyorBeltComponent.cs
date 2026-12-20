@@ -68,7 +68,7 @@ public class SceneItemConveyorBeltComponent : EntityComponent
 		int count = val.StateGroups.Count;
 		if (count > 2 || count < 1)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)36, "状态组配置数量不对", new ReadOnlySpan<(string, object)>(("num", (object)count)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)36, "状态组配置数量不对", new ReadOnlySpan<(string, object)>(("num", (object)count)));
 			return false;
 		}
 		StateGroup = val.StateGroups;
@@ -140,7 +140,7 @@ public class SceneItemConveyorBeltComponent : EntityComponent
 			TempLocation.AdditionEqual(TempVector);
 			if (!item.SetActorLocation(TempLocation.ToUeVector(false)))
 			{
-				Log.Instance.Warn((ELogModule)74, (ELogAuthor)36, "传送带设置位置失败", new ReadOnlySpan<(string, object)>(("loc", (object)item.ActorLocationProxy)));
+				Log.Instance.Warn((ELogModule)76, (ELogAuthor)36, "传送带设置位置失败", new ReadOnlySpan<(string, object)>(("loc", (object)item.ActorLocationProxy)));
 			}
 		}
 		foreach (BaseMoveComponent item2 in new List<BaseMoveComponent>(CharacterOnConvey.Keys))
@@ -313,7 +313,7 @@ public class SceneItemConveyorBeltComponent : EntityComponent
 		}
 		if (ActiveConfig == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)36, "传送带静止", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)36, "传送带静止", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

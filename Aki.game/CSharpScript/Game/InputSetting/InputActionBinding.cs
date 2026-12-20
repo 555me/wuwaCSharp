@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using Aki.Config;
 using CSharpScript.Core.Common;
-using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.KeySetting;
+using CSharpScript.Game.Module.Menu;
 using UnrealEngine;
 
 namespace CSharpScript.Game.InputSetting;
@@ -45,22 +45,22 @@ public class InputActionBinding
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
 		ActionName = config.ActionName;
 		Config = config;
 		ActionMapping value = Config.Value;
 		ConfigId = value.Id;
 		value = Config.Value;
 		ActionMappingType = (EActionMappingType)value.ActionType;
-		CurrentBindingType = (EInputBindingType)config.ExclusiveType;
-		LastBindingType = (EInputBindingType)config.ExclusiveType;
+		CurrentBindingType = (EInputBindingType)NoLinq.FirstOrDefault<int>((IEnumerable<int>)config.GetExclusiveTypeListArray());
+		LastBindingType = CurrentBindingType;
 		DicIntInt value2;
 		for (int i = 0; i < config.KeyboardVersionMapLength; i++)
 		{
@@ -209,9 +209,13 @@ public class InputActionBinding
 		return PcKeys;
 	}
 
-	public void GetPcKeyNameListByBindingType(List<string> keyListRef, EInputBindingType bindingType)
+	public void GetPcKeyNameListByBindingType(List<string> keyListRef, EInputBindingType bindingType, bool fallbackToOriginal = false)
 	{
-		if (!PcKeysToBindingTypeMap.TryGetValue(bindingType, out List<string> value))
+		if (!PcKeysToBindingTypeMap.TryGetValue(bindingType, out List<string> value) & fallbackToOriginal)
+		{
+			PcKeysToBindingTypeMap.TryGetValue(EInputBindingType.Original, out value);
+		}
+		if (value == null)
 		{
 			return;
 		}
@@ -247,9 +251,13 @@ public class InputActionBinding
 		return GamepadKeys;
 	}
 
-	public void GetGamepadKeyNameListByBindingType(List<string> keyListRef, EInputBindingType bindingType)
+	public void GetGamepadKeyNameListByBindingType(List<string> keyListRef, EInputBindingType bindingType, bool fallbackToOriginal = false)
 	{
-		if (!GamepadKeysToBindingTypeMap.TryGetValue(bindingType, out List<string> value))
+		if (!GamepadKeysToBindingTypeMap.TryGetValue(bindingType, out List<string> value) & fallbackToOriginal)
+		{
+			GamepadKeysToBindingTypeMap.TryGetValue(EInputBindingType.Original, out value);
+		}
+		if (value == null)
 		{
 			return;
 		}
@@ -330,25 +338,105 @@ public class InputActionBinding
 		return KeyNameList.Count > 0;
 	}
 
-	public void SwitchKeysByBindingType(EInputBindingType bindingType)
+	public void SwitchKeysByBindingType(EInputBindingType bindingType, bool allowDiff, HashSet<string> combinationChangedActionNames)
 	{
 		List<string> list = PcKeysToBindingTypeMap.GetValueOrDefault(bindingType) ?? PcKeysToBindingTypeMap.GetValueOrDefault(EInputBindingType.Original);
 		List<string> list2 = GamepadKeysToBindingTypeMap.GetValueOrDefault(bindingType) ?? GamepadKeysToBindingTypeMap.GetValueOrDefault(EInputBindingType.Original);
-		List<string> list3 = new List<string>();
-		if (list != null)
+		if (list == null && list2 == null)
 		{
-			list3.AddRange(list);
+			return;
 		}
-		if (list2 != null)
+		if (allowDiff && KeyNameListEqualsConcat(KeyNameList, list, list2))
 		{
-			list3.AddRange(list2);
+			if (!TryReuseCachedState(bindingType))
+			{
+				List<string> list3 = ConcatKeyNameList(list, list2);
+				InputSettings.Instance.SetActionMappingApplyInputSettings(ActionName, list3, bindingType, applyRemoveInputSettings: false, applyAddInputSettings: false);
+				KeyNameListToBindingTypeMap[bindingType] = list3;
+				CurrentBindingType = bindingType;
+				KeyNameList = list3;
+				RefreshKeyList();
+			}
+			LastBindingType = bindingType;
+			if (combinationChangedActionNames.Contains(ActionName))
+			{
+				InputActionKeyChangeBatch.Notify(ActionName);
+			}
 		}
-		if (list3.Count > 0)
+		else
 		{
 			CurrentBindingType = bindingType;
-			SetKeys(list3, bindingType);
+			SetKeys(ConcatKeyNameList(list, list2), bindingType);
 			LastBindingType = CurrentBindingType;
 		}
+	}
+
+	private bool TryReuseCachedState(EInputBindingType bindingType)
+	{
+		if (!KeyNameListToBindingTypeMap.TryGetValue(bindingType, out List<string> value) || !PcKeysToBindingTypeMap.TryGetValue(bindingType, out List<string> value2) || !GamepadKeysToBindingTypeMap.TryGetValue(bindingType, out List<string> value3))
+		{
+			return false;
+		}
+		if (!KeyNameListEqualsConcat(value, value2, value3))
+		{
+			return false;
+		}
+		Dictionary<string, InputActionKey> inputActionKeyMapByBindingType = InputSettings.Instance.GetInputActionKeyMapByBindingType(ActionName, bindingType);
+		if (inputActionKeyMapByBindingType == null || inputActionKeyMapByBindingType.Count != value.Count)
+		{
+			return false;
+		}
+		foreach (string item in value)
+		{
+			if (!inputActionKeyMapByBindingType.ContainsKey(item))
+			{
+				return false;
+			}
+		}
+		CurrentBindingType = bindingType;
+		KeyNameList = value;
+		PcKeys = value2;
+		GamepadKeys = value3;
+		return true;
+	}
+
+	private static List<string> ConcatKeyNameList(List<string>? pcKeys, List<string>? gamepadKeys)
+	{
+		List<string> list = new List<string>((pcKeys?.Count ?? 0) + (gamepadKeys?.Count ?? 0));
+		if (pcKeys != null)
+		{
+			list.AddRange(pcKeys);
+		}
+		if (gamepadKeys != null)
+		{
+			list.AddRange(gamepadKeys);
+		}
+		return list;
+	}
+
+	private static bool KeyNameListEqualsConcat(List<string> keyNameList, List<string>? pcKeys, List<string>? gamepadKeys)
+	{
+		int num = pcKeys?.Count ?? 0;
+		int num2 = gamepadKeys?.Count ?? 0;
+		if (keyNameList.Count != num + num2)
+		{
+			return false;
+		}
+		for (int i = 0; i < num; i++)
+		{
+			if (keyNameList[i] != pcKeys[i])
+			{
+				return false;
+			}
+		}
+		for (int j = 0; j < num2; j++)
+		{
+			if (keyNameList[num + j] != gamepadKeys[j])
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public void SetKeys(List<string> keys, EInputBindingType bindingType)
@@ -359,13 +447,22 @@ public class InputActionBinding
 			InputSettings.Instance.SetActionMapping(ActionName, keys, LastBindingType, bindingType);
 			KeyNameList = keys;
 			RefreshKeyList();
-			EventSystem.Instance.Emit(EEventName.OnActionKeyChanged, ActionName);
+			InputActionKeyChangeBatch.Notify(ActionName);
 		}
 		else
 		{
 			InputSettings.Instance.SetActionMappingApplyInputSettings(ActionName, keys, bindingType, applyRemoveInputSettings: false, applyAddInputSettings: false);
 			RefreshKeyListByBindingType(bindingType);
 		}
+	}
+
+	public void SetDeviceKeys(IReadOnlyList<string> pcKeys, IReadOnlyList<string> gamepadKeys, EInputBindingType bindingType)
+	{
+		PcKeysToBindingTypeMap[bindingType] = new List<string>(pcKeys);
+		GamepadKeysToBindingTypeMap[bindingType] = new List<string>(gamepadKeys);
+		List<string> list = new List<string>(pcKeys);
+		list.AddRange(gamepadKeys);
+		SetKeys(list, bindingType);
 	}
 
 	public void SetKeyboardKeys(IReadOnlyList<string> keyboardKeys, EInputBindingType bindingType)
@@ -427,7 +524,7 @@ public class InputActionBinding
 		{
 			KeyNameList = orCreateKeyNameList;
 			RefreshKeyList();
-			EventSystem.Instance.Emit(EEventName.OnActionKeyChanged, ActionName);
+			InputActionKeyChangeBatch.Notify(ActionName);
 		}
 		else
 		{
@@ -441,10 +538,10 @@ public class InputActionBinding
 		Span<string> span = keys;
 		for (int i = 0; i < span.Length; i++)
 		{
-			string text = span[i];
-			if (!keys.Contains(text))
+			string item = span[i];
+			if (!orCreateKeyNameList.Contains(item))
 			{
-				orCreateKeyNameList.Add(text);
+				orCreateKeyNameList.Add(item);
 			}
 		}
 		if (CurrentBindingType == bindingType)
@@ -500,23 +597,24 @@ public class InputActionBinding
 
 	public void ResetKeyStateToConfigBaseline()
 	{
-		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
 		PcKeys.Clear();
 		GamepadKeys.Clear();
 		KeyNameList.Clear();
 		KeyNameListToBindingTypeMap.Clear();
 		PcKeysToBindingTypeMap.Clear();
 		GamepadKeysToBindingTypeMap.Clear();
+		Nullable config = Config;
 		int currentBindingType;
-		if (!Config.HasValue)
+		if (config.HasValue)
 		{
-			currentBindingType = 0;
+			ActionMapping valueOrDefault = config.GetValueOrDefault();
+			currentBindingType = NoLinq.FirstOrDefault<int>((IEnumerable<int>)valueOrDefault.GetExclusiveTypeListArray());
 		}
 		else
 		{
-			ActionMapping value = Config.Value;
-			currentBindingType = value.ExclusiveType;
+			currentBindingType = 0;
 		}
 		CurrentBindingType = (EInputBindingType)currentBindingType;
 		LastBindingType = CurrentBindingType;
@@ -628,30 +726,9 @@ public class InputActionBinding
 
 	public void ConvertSort()
 	{
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
-		Nullable actionMappingConfigByActionName = InputSettingsConfig.Instance.GetActionMappingConfigByActionName(ActionName);
-		List<string> configPcKeys = new List<string>();
-		if (InputSettingsManager.Instance.CheckUseFrenchKeyboard)
-		{
-			ActionMapping value = actionMappingConfigByActionName.Value;
-			int francePcKeysLength = value.FrancePcKeysLength;
-			configPcKeys.EnsureCapacity(francePcKeysLength);
-			for (int i = 0; i < francePcKeysLength; i++)
-			{
-				List<string> list = configPcKeys;
-				value = actionMappingConfigByActionName.Value;
-				list.Add(value.FrancePcKeys(i));
-			}
-		}
-		else
-		{
-			string[] actionPcKeys = LanguageKeyTransUtils.GetKeyTrans(InputSettingsManager.Instance.CurrentDeviceLang).GetActionPcKeys(actionMappingConfigByActionName.Value);
-			configPcKeys.AddRange(actionPcKeys);
-		}
+		InputSettingsManager instance = InputSettingsManager.Instance;
+		List<string> configPcKeys;
+		(configPcKeys, _) = instance.ReadEffectiveActionDefaults(ActionName, CurrentBindingType, EInputControllerType.Keyboard, instance.CurrentDeviceLang);
 		KeyNameList.Sort((string aKeyName, string bKeyName) =>
 		{
 			bool flag = InputSettings.Instance.IsKeyboardKey(aKeyName) || InputSettings.Instance.IsMouseButton(aKeyName);

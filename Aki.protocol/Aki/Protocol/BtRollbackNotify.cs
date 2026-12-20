@@ -11,23 +11,23 @@ public sealed class BtRollbackNotify : IMessage<BtRollbackNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 9;
+	public const int TreeOwnerIdFieldNumber = 7;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 6;
+	public const int TreeIncIdFieldNumber = 14;
 
 	private long treeIncId_;
 
-	public const int BtRollbackInfoFieldNumber = 3;
+	public const int BtRollbackInfoFieldNumber = 5;
 
 	private BtRollbackInfo btRollbackInfo_;
 
-	public const int FailNodeIdFieldNumber = 15;
+	public const int FailNodeIdFieldNumber = 4;
 
 	private int failNodeId_;
 
-	public const int FailReasonFieldNumber = 4;
+	public const int FailReasonFieldNumber = 8;
 
 	private FailReason failReason_;
 
@@ -232,30 +232,30 @@ public sealed class BtRollbackNotify : IMessage<BtRollbackNotify>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (FailNodeId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(FailNodeId);
+		}
 		if (btRollbackInfo_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)BtRollbackInfo);
+		}
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (FailReason != FailReason.DefaultFail)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)FailReason);
 		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(TreeIncId);
-		}
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(TreeOwnerId);
-		}
-		if (FailNodeId != 0)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(FailNodeId);
 		}
 		if (_unknownFields != null)
 		{
@@ -349,24 +349,24 @@ public sealed class BtRollbackNotify : IMessage<BtRollbackNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 32u:
+				FailNodeId = input.ReadInt32();
+				break;
+			case 42u:
 				if (btRollbackInfo_ == null)
 				{
 					BtRollbackInfo = new BtRollbackInfo();
 				}
 				input.ReadMessage((IMessage)(object)BtRollbackInfo);
 				break;
-			case 32u:
-				FailReason = (FailReason)input.ReadEnum();
-				break;
-			case 48u:
-				TreeIncId = input.ReadInt64();
-				break;
-			case 72u:
+			case 56u:
 				TreeOwnerId = input.ReadInt32();
 				break;
-			case 120u:
-				FailNodeId = input.ReadInt32();
+			case 64u:
+				FailReason = (FailReason)input.ReadEnum();
+				break;
+			case 112u:
+				TreeIncId = input.ReadInt64();
 				break;
 			}
 		}

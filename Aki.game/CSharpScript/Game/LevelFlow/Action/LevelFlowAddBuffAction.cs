@@ -21,19 +21,19 @@ public class LevelFlowAddBuffAction : LevelFlowActionBase
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(EntityId);
 		if (entityById == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "Entity加载超时或已被移除", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "Entity加载超时或已被移除", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		WorldEntity entity = entityById.Entity;
 		if (entity == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "未找到实体", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "未找到实体", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
 			FinishExecute(isSuccess: false);
 		}
 		else if (((Entity)entity).GetComponent<CharacterBuffComponent>() == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "实体没有BuffComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "实体没有BuffComponent", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityId)));
 			FinishExecute(isSuccess: false);
 		}
 		else
@@ -51,6 +51,6 @@ public class LevelFlowAddBuffAction : LevelFlowActionBase
 		buffer[1] = ("ActionName", GetType().Name);
 		buffer[2] = ("EntityId", EntityId);
 		buffer[3] = ("BuffIds", string.Join(",", BuffIds));
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

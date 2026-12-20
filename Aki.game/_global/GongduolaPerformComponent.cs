@@ -202,7 +202,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 				buffer[0] = ("P_PbDataId", component?.GetPbDataId());
 				buffer[1] = ("V_PbDataId", CreatureData?.GetPbDataId());
 				buffer[2] = ("Seat", seat);
-				instance.Error((ELogModule)243, (ELogAuthor)51, "[EnterConditionCheck] 攀瀑期间无法主动进入载具", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)51, "[EnterConditionCheck] 攀瀑期间无法主动进入载具", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return false;
 		}
@@ -225,7 +225,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("P_PbDataId", component?.GetPbDataId());
 				buffer[1] = ("V_PbDataId", CreatureData?.GetPbDataId());
-				instance.Error((ELogModule)243, (ELogAuthor)51, "[EnterConditionCheck] 冲刺开始动作期间无法触发离开", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)51, "[EnterConditionCheck] 冲刺开始动作期间无法触发离开", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			return false;
 		}
@@ -237,7 +237,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("P_PbDataId", component?.GetPbDataId());
 				buffer2[1] = ("V_PbDataId", CreatureData?.GetPbDataId());
-				instance2.Error((ELogModule)243, (ELogAuthor)51, "[EnterConditionCheck] 攀瀑期间无法主动离开", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)246, (ELogAuthor)51, "[EnterConditionCheck] 攀瀑期间无法主动离开", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			return false;
 		}
@@ -703,7 +703,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 		buffer[1] = ("SplineId", parameters.SplineId);
 		buffer[2] = ("IsMoveDown", IsWaterfallMoveDown);
 		buffer[3] = ("Direct", parameters.Direct);
-		instance.Info((ELogModule)243, (ELogAuthor)51, "贡多拉攀瀑开始", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)246, (ELogAuthor)51, "贡多拉攀瀑开始", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void OnWaterfallMoveBeginEnd()
@@ -734,7 +734,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 			buffer[1] = ("SplineId", WaterfallSplineId);
 			buffer[2] = ("Passengers", PassengerInfoMap);
 			buffer[3] = ("Direct", WaterfallDirect);
-			instance.Info((ELogModule)243, (ELogAuthor)51, "贡多拉攀瀑进入三阶段", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)246, (ELogAuthor)51, "贡多拉攀瀑进入三阶段", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -749,7 +749,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 			buffer[1] = ("SplineId", WaterfallSplineId);
 			buffer[2] = ("IsMoveDown", IsWaterfallMoveDown);
 			buffer[3] = ("Direct", WaterfallDirect);
-			instance.Info((ELogModule)243, (ELogAuthor)51, "贡多拉攀瀑结束", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)246, (ELogAuthor)51, "贡多拉攀瀑结束", (ReadOnlySpan<(string, object)>)buffer);
 			IsWaterfallMove = false;
 			IsWaterfallMoveDown = false;
 			ResetWaterfallConfig();
@@ -813,7 +813,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 	{
 		if (montage != GetWatefallMontage())
 		{
-			Log.Instance.Info((ELogModule)243, (ELogAuthor)51, "攀瀑被外部打断，触发保底", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)246, (ELogAuthor)51, "攀瀑被外部打断，触发保底", default(ReadOnlySpan<(string, object)>));
 			EndWaterfallMove();
 		}
 	}
@@ -854,7 +854,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 				buffer[1] = ("Path", "/Game/Aki/Character/NPC/AlienNPC/Level_B/SB1Gongduola3/BaseAnim/AM_Waterfall.AM_Waterfall");
-				instance.Error((ELogModule)243, (ELogAuthor)51, "加载向上攀瀑Montage失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)51, "加载向上攀瀑Montage失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -869,7 +869,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 				buffer[1] = ("Path", "/Game/Aki/Character/NPC/AlienNPC/Level_B/SB1Gongduola3/BaseAnim/AM_Waterfall_Down.AM_Waterfall_Down");
-				instance.Error((ELogModule)243, (ELogAuthor)51, "加载向下攀瀑Montage失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)51, "加载向下攀瀑Montage失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -884,7 +884,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
 				buffer[1] = ("Path", "/Game/Aki/Character/NPC/AlienNPC/Level_B/SB1Gongduola3/BaseAnim/AM_Waterfall_GravityFlip.AM_Waterfall_GravityFlip");
-				instance.Error((ELogModule)243, (ELogAuthor)51, "加载异重力攀瀑Montage失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)51, "加载异重力攀瀑Montage失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -1067,7 +1067,7 @@ public class GongduolaPerformComponent : VehiclePerformComponent
 				buffer2[1] = ("PbDataId", ActorComp.CreatureData.GetPbDataId());
 				buffer2[2] = ("K2_GetActorLocation", ((AActor)ActorComp.Actor).D_K2_GetActorLocation());
 				buffer2[3] = ("Context", context);
-				instance2.Info((ELogModule)243, (ELogAuthor)51, "[GongduolaPerformComp.FixBornLocation] 贡多拉水面修正:后", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)246, (ELogAuthor)51, "[GongduolaPerformComp.FixBornLocation] 贡多拉水面修正:后", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 	}

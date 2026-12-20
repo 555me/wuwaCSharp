@@ -13,13 +13,13 @@ public sealed class PhantomBattleCardAttrInfoNotify : IMessage<PhantomBattleCard
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CardFighterUIdFieldNumber = 7;
+	public const int CardFighterUIdFieldNumber = 2;
 
 	private int cardFighterUId_;
 
-	public const int BattleStatusFieldNumber = 14;
+	public const int BattleStatusFieldNumber = 11;
 
-	private static readonly Codec<int, int> _map_battleStatus_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 114u);
+	private static readonly Codec<int, int> _map_battleStatus_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 90u);
 
 	private readonly MapField<int, int> battleStatus_ = new MapField<int, int>();
 
@@ -144,7 +144,7 @@ public sealed class PhantomBattleCardAttrInfoNotify : IMessage<PhantomBattleCard
 	{
 		if (CardFighterUId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(CardFighterUId);
 		}
 		battleStatus_.WriteTo(ref output, _map_battleStatus_codec);
@@ -205,10 +205,10 @@ public sealed class PhantomBattleCardAttrInfoNotify : IMessage<PhantomBattleCard
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 16u:
 				CardFighterUId = input.ReadInt32();
 				break;
-			case 114u:
+			case 90u:
 				battleStatus_.AddEntriesFrom(ref input, _map_battleStatus_codec);
 				break;
 			}

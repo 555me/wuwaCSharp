@@ -114,7 +114,7 @@ public class DynamicPortalCreatorComponent : EntityComponent
 		val.EntityId = CreatureDataComp.GetCreatureDataId();
 		val.BulletId = (int)((hitData.BulletId >= int.MinValue && hitData.BulletId <= int.MaxValue) ? hitData.BulletId : hitData.BulletEntityId);
 		val.IsAwake = true;
-		Net.Instance.Call((ERequestMessageId)24473, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20419, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -135,7 +135,7 @@ public class DynamicPortalCreatorComponent : EntityComponent
 					return;
 				}
 			}
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17133);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25117);
 		}), 0);
 	}
 

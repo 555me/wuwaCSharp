@@ -11,7 +11,7 @@ public sealed class FriendDeleteRequest : IMessage<FriendDeleteRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 6;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class FriendDeleteRequest : IMessage<FriendDeleteRequest>, IMessag
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FriendDeleteRequest : IMessage<FriendDeleteRequest>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

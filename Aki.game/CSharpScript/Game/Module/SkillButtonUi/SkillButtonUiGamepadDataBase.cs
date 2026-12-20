@@ -34,6 +34,8 @@ public class SkillButtonUiGamepadDataBase
 
 	public bool ControlCameraByMoveAxis;
 
+	public float ControlCameraByMoveAxisScale = 1f;
+
 	public string? RouletteKey;
 
 	public string? RouletteMainKey;
@@ -120,6 +122,10 @@ public class SkillButtonUiGamepadDataBase
 	}
 
 	public virtual void RemoveChangeKeyReason(EGamepadChangeKeyReason reason)
+	{
+	}
+
+	public virtual void ForceRefreshBaseConfigOnRemoveReason()
 	{
 	}
 

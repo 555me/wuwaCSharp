@@ -13,7 +13,7 @@ public sealed class ShowPasserByNpcNotify : IMessage<ShowPasserByNpcNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsHideFieldNumber = 5;
+	public const int IsHideFieldNumber = 1;
 
 	private bool isHide_;
 
@@ -144,7 +144,7 @@ public sealed class ShowPasserByNpcNotify : IMessage<ShowPasserByNpcNotify>, IMe
 	{
 		if (IsHide)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsHide);
 		}
 		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
@@ -205,7 +205,7 @@ public sealed class ShowPasserByNpcNotify : IMessage<ShowPasserByNpcNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 8u:
 				IsHide = input.ReadBool();
 				break;
 			case 48u:

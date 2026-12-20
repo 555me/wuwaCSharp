@@ -29,6 +29,7 @@ using CSharpScript.Game.NewWorld.Common.Component;
 using CSharpScript.Game.NewWorld.SceneItem;
 using CSharpScript.Game.NewWorld.SceneItem.Common.Component;
 using CSharpScript.Game.World.Define;
+using CSharpScript.Game.World.RemoveWait;
 using CSharpScript.Launcher.BaseConfig;
 using CSharpScript.Launcher.LogUpload;
 using CSharpScript.Launcher.NetworkDetection;
@@ -66,176 +67,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CApplySceneClientEntityIncIdRequest_003Ed__143 : IAsyncStateMachine
-	{
-		public int _003C_003E1__state;
-
-		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
-
-		public List<int> pbDataIds;
-
-		public CreatureController _003C_003E4__this;
-
-		public bool fromCache;
-
-		private Awaiter<IMessage> _003C_003Eu__1;
-
-		private void MoveNext()
-		{
-			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00cf: Expected Obj, but got Unknown
-			//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011e: Invalid comparison between Unknown and I4
-			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0209: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0196: Unknown result type (might be due to invalid IL or missing references)
-			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-			int num = _003C_003E1__state;
-			CreatureController creatureController = _003C_003E4__this;
-			try
-			{
-				Awaiter<IMessage> val2;
-				if (num != 0)
-				{
-					ApplySceneClientEntityIncIdRequest val = ApplySceneClientEntityIncIdRequest.Create();
-					List<int>.Enumerator enumerator = pbDataIds.GetEnumerator();
-					try
-					{
-						while (enumerator.MoveNext())
-						{
-							int current = enumerator.Current;
-							val.EntityConfigId.Add(current);
-						}
-					}
-					finally
-					{
-						if (num < 0)
-						{
-							((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
-						}
-					}
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24599, (IMessage)(object)val, 0).GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CApplySceneClientEntityIncIdRequest_003Ed__143>(ref val2, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val2 = _003C_003Eu__1;
-					_003C_003Eu__1 = default;
-					num = (_003C_003E1__state = -1);
-				}
-				ApplySceneClientEntityIncIdResponse val3 = (ApplySceneClientEntityIncIdResponse)val2.GetResult();
-				if (val3 == null)
-				{
-					Log.Instance.Error((ELogModule)9, (ELogAuthor)3, "[ClientEntity] ApplySceneClientEntityIncIdResponse无效", new ReadOnlySpan<(string, object)>(("PbDataIds", (object)string.Join(",", pbDataIds))));
-				}
-				else if ((int)val3.ErrorCode != 0)
-				{
-					if ((int)val3.ErrorCode == 1)
-					{
-						Log instance = Log.Instance;
-						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-						buffer[0] = ("PbDataIds", string.Join(",", pbDataIds));
-						buffer[1] = ("ErrorCode", val3.ErrorCode);
-						instance.Warn((ELogModule)9, (ELogAuthor)3, "[ClientEntity] ApplySceneClientEntityIncIdResponse收到RequestParamError的错误码", (ReadOnlySpan<(string, object)>)buffer);
-					}
-					else
-					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20448);
-					}
-				}
-				else
-				{
-					InstanceDungeon value = GameModeModel.Instance.InstanceDungeon.Value;
-					if (value.Id != val3.InstId)
-					{
-						Log instance2 = Log.Instance;
-						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
-						ref(string, object) reference = ref buffer2[0];
-						value = GameModeModel.Instance.InstanceDungeon.Value;
-						reference = ("CurrentInstanceId", value.Id);
-						buffer2[1] = ("response.InstanceId", val3.InstId);
-						instance2.Error((ELogModule)9, (ELogAuthor)3, "[ClientEntity] ApplySceneClientEntityIncIdResponse的InstanceId和当前场景不匹配", (ReadOnlySpan<(string, object)>)buffer2);
-					}
-					else
-					{
-						IEnumerator<ClientEntityInfoPb> enumerator2 = val3.ClientEntityInfo.GetEnumerator();
-						try
-						{
-							while (enumerator2.MoveNext())
-							{
-								ClientEntityInfoPb current2 = enumerator2.Current;
-								ClientEntityInfo clientEntityInfo = CreatureModel.Instance.GetClientEntityInfo(current2.EntityConfigId);
-								long incId = current2.IncId;
-								if (clientEntityInfo != null)
-								{
-									clientEntityInfo.SetCreatureDataId(incId);
-									if (current2.IsClientEntityConfig && !current2.ServerRealExist && !clientEntityInfo.IsClientEntity && !clientEntityInfo.IsServerEntity)
-									{
-										creatureController.CreateClientEntity(current2.EntityConfigId, incId, clientEntityInfo, fromCache);
-									}
-								}
-							}
-						}
-						finally
-						{
-							if (num < 0)
-							{
-								enumerator2?.Dispose();
-							}
-						}
-					}
-				}
-			}
-			catch (Exception exception)
-			{
-				_003C_003E1__state = -2;
-				_003C_003Et__builder.SetException(exception);
-				return;
-			}
-			_003C_003E1__state = -2;
-			_003C_003Et__builder.SetResult();
-		}
-
-		void IAsyncStateMachine.MoveNext()
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
-			this.MoveNext();
-		}
-
-		[DebuggerHidden]
-		private void SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			_003C_003Et__builder.SetStateMachine(stateMachine);
-		}
-
-		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
-		{
-			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
-			this.SetStateMachine(stateMachine);
-		}
-	}
-
-	[StructLayout(LayoutKind.Auto)]
-	[CompilerGenerated]
-	private struct _003CChangeEntityRoleRequest_003Ed__44 : IAsyncStateMachine
+	private struct _003CChangeEntityRoleRequest_003Ed__48 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -276,7 +108,7 @@ public class CreatureController : ControllerBase
 				}
 				if (entityId == 0)
 				{
-					Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleRequest] 实体ID无效。", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+					Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleRequest] 实体ID无效。", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 					result = false;
 				}
 				else
@@ -287,12 +119,12 @@ public class CreatureController : ControllerBase
 						ChangeEntityRoleRequest val2 = ChangeEntityRoleRequest.Create();
 						val2.Id = _003CcreatureDataId_003E5__2;
 						val2.PlayerId = playerId;
-						val = Net.Instance.CallAsync((ERequestMessageId)24621, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)15563, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CChangeEntityRoleRequest_003Ed__44>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CChangeEntityRoleRequest_003Ed__48>(ref val, ref this);
 							return;
 						}
 						goto IL_015b;
@@ -301,7 +133,7 @@ public class CreatureController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("EntityId", entityId);
 					buffer[1] = ("CreatureDataId", _003CcreatureDataId_003E5__2);
-					instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleRequest] 实体ID无效。", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleRequest] 实体ID无效。", (ReadOnlySpan<(string, object)>)buffer);
 					result = false;
 				}
 				goto end_IL_0007;
@@ -313,7 +145,7 @@ public class CreatureController : ControllerBase
 				}
 				else if (!val3.Success)
 				{
-					Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleRequest] 改变权限失败。", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+					Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleRequest] 改变权限失败。", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 					result = false;
 				}
 				else
@@ -321,7 +153,7 @@ public class CreatureController : ControllerBase
 					EntityHandle entity = CreatureModel.Instance.GetEntity(_003CcreatureDataId_003E5__2);
 					if (entity == null)
 					{
-						Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleRequest] 不存在实体Entity。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)_003CcreatureDataId_003E5__2)));
+						Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleRequest] 不存在实体Entity。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)_003CcreatureDataId_003E5__2)));
 						result = false;
 					}
 					else
@@ -368,7 +200,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CHardnessModeChangedRequest_003Ed__64 : IAsyncStateMachine
+	private struct _003CHardnessModeChangedRequest_003Ed__68 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -421,12 +253,12 @@ public class CreatureController : ControllerBase
 					HardnessModeChangedRequest val2 = HardnessModeChangedRequest.Create();
 					val2.EntityId = creatureDataId;
 					val2.HardnessModeId = id;
-					val3 = Net.Instance.CallAsync((ERequestMessageId)19311, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)22299, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val3;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CHardnessModeChangedRequest_003Ed__64>(ref val3, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CHardnessModeChangedRequest_003Ed__68>(ref val3, ref this);
 						return;
 					}
 				}
@@ -442,7 +274,7 @@ public class CreatureController : ControllerBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CHardnessModeChangedRequest_003Ed__64>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CHardnessModeChangedRequest_003Ed__68>(ref val, ref this);
 					return;
 				}
 				goto IL_0101;
@@ -480,7 +312,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CJoinSceneAsync_003Ed__70 : IAsyncStateMachine
+	private struct _003CJoinSceneAsync_003Ed__74 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -576,13 +408,13 @@ public class CreatureController : ControllerBase
 					_003CgameModeModel_003E5__3 = GameModeModel.Instance;
 					if (_003CgameModeModel_003E5__3.HasGameModeData)
 					{
-						Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 未清理前一个场景的数据,就下发了JoinSceneNotify，服务器流程有问题", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 未清理前一个场景的数据,就下发了JoinSceneNotify，服务器流程有问题", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
 						if (!GameModeModel.Instance.Loading)
 						{
-							Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] JoinSceneNotify", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] JoinSceneNotify", default(ReadOnlySpan<(string, object)>));
 							LogLoadPhase("JoinScene: Start");
 							Net.Instance.PauseAllNotifyCallback();
 							LogLoadPhase("JoinScene:WaitLogin Start");
@@ -592,12 +424,12 @@ public class CreatureController : ControllerBase
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__70>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__74>(ref val, ref this);
 								return;
 							}
 							goto IL_014a;
 						}
-						Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 上一次Loading没有完成", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 上一次Loading没有完成", default(ReadOnlySpan<(string, object)>));
 					}
 					goto end_IL_000e;
 				case 0:
@@ -634,22 +466,22 @@ public class CreatureController : ControllerBase
 					}
 					IL_024a:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 场景清理完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 场景清理完成", default(ReadOnlySpan<(string, object)>));
 					LogLoadPhase("JoinScene:ClearScene End");
 					Net.Instance.ResumeAllNotifyCallback();
 					CombatMessageController.Instance.FlushMessagePack();
 					_003CgameModeModel_003E5__3.LoadingPhase = ELoadingPhase.Start;
 					_003CcreatureModel_003E5__2.LeavingLevel = false;
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] Begin", new ReadOnlySpan<(string, object)>(("InstanceId", (object)_003CinstanceId_003E5__5)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] Begin", new ReadOnlySpan<(string, object)>(("InstanceId", (object)_003CinstanceId_003E5__5)));
 					val3 = JoinSceneNotifyConfirmRequest.Create();
 					val3.SceneTraceId = _003CsceneInformation_003E5__4.SceneTraceId;
-					Net.Instance.Call((ERequestMessageId)22643, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+					Net.Instance.Call((ERequestMessageId)17106, (IMessage)(object)val3, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 					{
 					}), 0);
 					_003CcreatureModel_003E5__2.SetIsLoadingScene(isLoading: true);
 					if (!GameModeController.Instance.SetGameModeData(_003CinstanceId_003E5__5, _003CsceneInformation_003E5__4.Mode))
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 设置GameModeData失败。", new ReadOnlySpan<(string, object)>(("InstanceId", (object)_003CinstanceId_003E5__5)));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 设置GameModeData失败。", new ReadOnlySpan<(string, object)>(("InstanceId", (object)_003CinstanceId_003E5__5)));
 					}
 					else
 					{
@@ -685,7 +517,7 @@ public class CreatureController : ControllerBase
 								}
 								if (val4 == null)
 								{
-									Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 未找到自身玩家信息", new ReadOnlySpan<(string, object)>(("PlayerId", (object)id)));
+									Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 未找到自身玩家信息", new ReadOnlySpan<(string, object)>(("PlayerId", (object)id)));
 								}
 								else
 								{
@@ -803,7 +635,7 @@ public class CreatureController : ControllerBase
 										{
 											num = (_003C_003E1__state = 2);
 											_003C_003Eu__1 = val;
-											_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__70>(ref val, ref this);
+											_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__74>(ref val, ref this);
 											return;
 										}
 										goto IL_094d;
@@ -821,7 +653,7 @@ public class CreatureController : ControllerBase
 										{
 											num = (_003C_003E1__state = 4);
 											_003C_003Eu__1 = val;
-											_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__70>(ref val, ref this);
+											_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__74>(ref val, ref this);
 											return;
 										}
 										goto IL_0a51;
@@ -832,7 +664,7 @@ public class CreatureController : ControllerBase
 									{
 										num = (_003C_003E1__state = 3);
 										_003C_003Eu__1 = val;
-										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__70>(ref val, ref this);
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__74>(ref val, ref this);
 										return;
 									}
 									goto IL_09dc;
@@ -843,7 +675,7 @@ public class CreatureController : ControllerBase
 								{
 									num = (_003C_003E1__state = 5);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__70>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__74>(ref val, ref this);
 									return;
 								}
 								goto IL_0ac6;
@@ -851,7 +683,7 @@ public class CreatureController : ControllerBase
 							IosAuditController.Instance.Start(_003CsceneInformation_003E5__4);
 							break;
 						}
-						Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 初始化EntityDataConfig失败。", new ReadOnlySpan<(string, object)>(("InstanceId", (object)_003CinstanceId_003E5__5)));
+						Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.JoinSceneNotify] 初始化EntityDataConfig失败。", new ReadOnlySpan<(string, object)>(("InstanceId", (object)_003CinstanceId_003E5__5)));
 					}
 					goto end_IL_000e;
 					IL_094d:
@@ -886,7 +718,7 @@ public class CreatureController : ControllerBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__70>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CJoinSceneAsync_003Ed__74>(ref val, ref this);
 						return;
 					}
 					goto IL_024a;
@@ -932,7 +764,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLeaveSceneAsync_003Ed__47 : IAsyncStateMachine
+	private struct _003CLeaveSceneAsync_003Ed__51 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -966,18 +798,17 @@ public class CreatureController : ControllerBase
 			//IL_0476: Unknown result type (might be due to invalid IL or missing references)
 			//IL_047b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0483: Unknown result type (might be due to invalid IL or missing references)
-			//IL_056d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0572: Unknown result type (might be due to invalid IL or missing references)
-			//IL_057a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_05b9: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0371: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0376: Unknown result type (might be due to invalid IL or missing references)
 			//IL_037a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_037f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04c0: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04c4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_04c9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04c5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04cb: Invalid comparison between Unknown and I4
 			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
 			//IL_013a: Unknown result type (might be due to invalid IL or missing references)
 			//IL_013f: Unknown result type (might be due to invalid IL or missing references)
@@ -985,24 +816,27 @@ public class CreatureController : ControllerBase
 			//IL_0396: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_04fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0502: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0438: Unknown result type (might be due to invalid IL or missing references)
 			//IL_043d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0441: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0446: Unknown result type (might be due to invalid IL or missing references)
 			//IL_045b: Unknown result type (might be due to invalid IL or missing references)
 			//IL_045d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_052f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0534: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0538: Unknown result type (might be due to invalid IL or missing references)
-			//IL_053d: Unknown result type (might be due to invalid IL or missing references)
 			//IL_02fe: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0303: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0307: Unknown result type (might be due to invalid IL or missing references)
 			//IL_030c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0552: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0554: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0321: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0323: Unknown result type (might be due to invalid IL or missing references)
+			//IL_056e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0573: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0577: Unknown result type (might be due to invalid IL or missing references)
+			//IL_057c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0591: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0593: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			CreatureController creatureController = _003C_003E4__this;
 			try
@@ -1011,14 +845,15 @@ public class CreatureController : ControllerBase
 				Awaiter val;
 				bool flag;
 				Nullable screenColorType;
+				bool flag2;
 				string colorType;
 				TransitionOptionPb val3;
-				bool flag2;
+				bool flag3;
 				SpecialTransitionController instance2;
 				TransitionOptionPb val4;
-				bool flag3;
-				UniTask val5;
 				bool flag4;
+				UniTask val5;
+				bool flag5;
 				TransitionWithSpineLoadingPb? specialTransitionPb;
 				object obj;
 				FadeBackgroundFadeInEffectBlackPb val6;
@@ -1034,17 +869,17 @@ public class CreatureController : ControllerBase
 					buffer[0] = ("leavePlayerId", _003CleavePlayerId_003E5__4);
 					buffer[1] = ("myPlayerId]", _003CmyPlayerId_003E5__2);
 					buffer[2] = ("option", _003Coption_003E5__3);
-					instance.Info((ELogModule)81, (ELogAuthor)16, "[CreatureController.LeaveSceneNotify] LeaveSceneNotify", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)83, (ELogAuthor)16, "[CreatureController.LeaveSceneNotify] LeaveSceneNotify", (ReadOnlySpan<(string, object)>)buffer);
 					if (GameModeModel.Instance.Loading)
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.LeaveSceneNotify] 等待Loading(开始)", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.LeaveSceneNotify] 等待Loading(开始)", default(ReadOnlySpan<(string, object)>));
 						Net.Instance.PauseAllNotifyCallback();
 						val2 = (TaskSystem.Instance.Promise ?? UniTask.FromResult<bool>(true)).GetAwaiter();
 						if (!val2.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLeaveSceneAsync_003Ed__47>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLeaveSceneAsync_003Ed__51>(ref val2, ref this);
 							return;
 						}
 						goto IL_018b;
@@ -1076,7 +911,7 @@ public class CreatureController : ControllerBase
 						val = _003C_003Eu__2;
 						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0589;
+						goto IL_05c8;
 					}
 					IL_0358:
 					val2.GetResult();
@@ -1084,13 +919,14 @@ public class CreatureController : ControllerBase
 					IL_0499:
 					flag = LevelLoadingController.Instance.CheckIsOpen(ELoadingPerform.CameraFade);
 					screenColorType = BlackScreenFadeController.Instance.GetScreenColorType();
-					colorType = ((flag && screenColorType == (Nullable)0) ? "White" : "Black");
+					flag2 = _003Coption_003E5__3 != null && (int)_003Coption_003E5__3.TransitionType == 4 && (!_003Coption_003E5__3.HasFadeInScreenShowType || _003Coption_003E5__3.FadeInScreenShowType == 0);
+					colorType = (((flag && screenColorType == (Nullable)0) | flag2) ? "White" : "Black");
 					val3 = _003Coption_003E5__3;
-					flag2 = SpecialTransitionController.IsTeleportPbLoadingMode((val3 != null) ? val3.TransitionWithSpineLoadingPb : null);
+					flag3 = SpecialTransitionController.IsTeleportPbLoadingMode((val3 != null) ? val3.TransitionWithSpineLoadingPb : null);
 					instance2 = SpecialTransitionController.Instance;
 					val4 = _003Coption_003E5__3;
-					flag3 = instance2.HasScreenEffectFadeIn((val4 != null) ? val4.TransitionWithSpineLoadingPb : null);
-					if (flag2 & flag3)
+					flag4 = instance2.HasScreenEffectFadeIn((val4 != null) ? val4.TransitionWithSpineLoadingPb : null);
+					if (flag3 & flag4)
 					{
 						val5 = SpecialTransitionController.Instance.PlayFadeInEffectBeforeLeavingLevel(_003Coption_003E5__3.TransitionWithSpineLoadingPb);
 						val = val5.GetAwaiter();
@@ -1098,13 +934,13 @@ public class CreatureController : ControllerBase
 						{
 							num = (_003C_003E1__state = 4);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLeaveSceneAsync_003Ed__47>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLeaveSceneAsync_003Ed__51>(ref val, ref this);
 							return;
 						}
-						goto IL_0589;
+						goto IL_05c8;
 					}
-					flag4 = LevelLoadingController.Instance.CameraFade?.IsInFadeOut() ?? false;
-					if (flag && !flag4)
+					flag5 = LevelLoadingController.Instance.CameraFade?.IsInFadeOut() ?? false;
+					if (flag && !flag5)
 					{
 						LevelLoadingController.Instance.HoldMuteForLeaveScene();
 						BlackScreenController.Instance.AddBlackScreenDeferred("None", "LeaveScene");
@@ -1117,7 +953,7 @@ public class CreatureController : ControllerBase
 					IL_0492:
 					val.GetResult();
 					goto IL_0499;
-					IL_0589:
+					IL_05c8:
 					val.GetResult();
 					break;
 					IL_0360:
@@ -1129,7 +965,7 @@ public class CreatureController : ControllerBase
 						{
 							num = (_003C_003E1__state = 2);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLeaveSceneAsync_003Ed__47>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLeaveSceneAsync_003Ed__51>(ref val, ref this);
 							return;
 						}
 						goto IL_03cb;
@@ -1153,7 +989,7 @@ public class CreatureController : ControllerBase
 						{
 							num = (_003C_003E1__state = 3);
 							_003C_003Eu__2 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLeaveSceneAsync_003Ed__47>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLeaveSceneAsync_003Ed__51>(ref val, ref this);
 							return;
 						}
 						goto IL_0492;
@@ -1162,7 +998,7 @@ public class CreatureController : ControllerBase
 					IL_018b:
 					val2.GetResult();
 					Net.Instance.ResumeAllNotifyCallback();
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.LeaveSceneNotify] 等待Loading(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.LeaveSceneNotify] 等待Loading(完成)", default(ReadOnlySpan<(string, object)>));
 					goto IL_01b8;
 					IL_01b8:
 					if (_003CleavePlayerId_003E5__4 != _003CmyPlayerId_003E5__2)
@@ -1174,8 +1010,8 @@ public class CreatureController : ControllerBase
 					}
 					else if (!GameModeModel.Instance.HasGameModeData)
 					{
-						Log.Instance.Warn((ELogModule)81, (ELogAuthor)3, "不存在场景数据，服务器下发LeaveSceneNotify流程有问题", default(ReadOnlySpan<(string, object)>));
-						Log.Instance.Warn((ELogModule)81, (ELogAuthor)16, "[CreatureController.LeaveSceneNotify] 副本Id不存在", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)83, (ELogAuthor)3, "不存在场景数据，服务器下发LeaveSceneNotify流程有问题", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)83, (ELogAuthor)16, "[CreatureController.LeaveSceneNotify] 副本Id不存在", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -1198,14 +1034,14 @@ public class CreatureController : ControllerBase
 									{
 										num = (_003C_003E1__state = 1);
 										_003C_003Eu__1 = val2;
-										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLeaveSceneAsync_003Ed__47>(ref val2, ref this);
+										_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLeaveSceneAsync_003Ed__51>(ref val2, ref this);
 										return;
 									}
 									goto IL_0358;
 								}
 								goto IL_0360;
 							}
-							Log.Instance.Warn((ELogModule)81, (ELogAuthor)16, "[CreatureController.LeaveSceneNotify] 场景加载中", default(ReadOnlySpan<(string, object)>));
+							Log.Instance.Warn((ELogModule)83, (ELogAuthor)16, "[CreatureController.LeaveSceneNotify] 场景加载中", default(ReadOnlySpan<(string, object)>));
 						}
 					}
 					goto end_IL_000e;
@@ -1254,7 +1090,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRemoveSummonEntityByServerIdRequest_003Ed__42 : IAsyncStateMachine
+	private struct _003CRemoveSummonEntityByServerIdRequest_003Ed__46 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1317,12 +1153,12 @@ public class CreatureController : ControllerBase
 					}
 					val3.SkillId = skillId;
 					val3.SummonerId = CreatureModel.Instance.GetServerEntityId(summonerId);
-					val4 = Net.Instance.CallAsync((ERequestMessageId)17165, (IMessage)(object)val3, 0).GetAwaiter();
+					val4 = Net.Instance.CallAsync((ERequestMessageId)26909, (IMessage)(object)val3, 0).GetAwaiter();
 					if (!val4.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val4;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRemoveSummonEntityByServerIdRequest_003Ed__42>(ref val4, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRemoveSummonEntityByServerIdRequest_003Ed__46>(ref val4, ref this);
 						return;
 					}
 				}
@@ -1335,7 +1171,7 @@ public class CreatureController : ControllerBase
 				RemoveSummonEntityResponse val5 = (RemoveSummonEntityResponse)val4.GetResult();
 				if ((int)val5.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val5.ErrCode, 28927);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val5.ErrCode, 26381);
 					result = false;
 				}
 				else
@@ -1374,7 +1210,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRemoveSummonEntityRequest_003Ed__41 : IAsyncStateMachine
+	private struct _003CRemoveSummonEntityRequest_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1415,12 +1251,12 @@ public class CreatureController : ControllerBase
 					val.RemoveType = (ERemoveEntityType)0;
 					val.SkillId = skillId;
 					val.SummonerId = CreatureModel.Instance.GetServerEntityId(summonerId);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17165, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26909, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRemoveSummonEntityRequest_003Ed__41>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CRemoveSummonEntityRequest_003Ed__45>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1433,7 +1269,7 @@ public class CreatureController : ControllerBase
 				RemoveSummonEntityResponse val3 = (RemoveSummonEntityResponse)val2.GetResult();
 				if ((int)val3.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 28927);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 26381);
 					result = false;
 				}
 				else
@@ -1472,7 +1308,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSceneLoadingFinishRequest_003Ed__48 : IAsyncStateMachine
+	private struct _003CSceneLoadingFinishRequest_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1505,15 +1341,15 @@ public class CreatureController : ControllerBase
 				Awaiter<IMessage> val2;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)5, "世界加载完成", new ReadOnlySpan<(string, object)>(("SceneId", (object)sceneId)));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)5, "世界加载完成", new ReadOnlySpan<(string, object)>(("SceneId", (object)sceneId)));
 					SceneLoadingFinishRequest val = new SceneLoadingFinishRequest();
 					val.SceneId = sceneId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27192, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22328, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSceneLoadingFinishRequest_003Ed__48>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSceneLoadingFinishRequest_003Ed__52>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1526,7 +1362,7 @@ public class CreatureController : ControllerBase
 				SceneLoadingFinishResponse val3 = (SceneLoadingFinishResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28792);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27567);
 				}
 			}
 			catch (Exception exception)
@@ -1560,7 +1396,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSummon2RequestInternal_003Ed__40 : IAsyncStateMachine
+	private struct _003CSummon2RequestInternal_003Ed__44 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1599,12 +1435,12 @@ public class CreatureController : ControllerBase
 				Awaiter<IMessage> val;
 				if (num != 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)24593, (IMessage)(object)request, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)21762, (IMessage)(object)request, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSummon2RequestInternal_003Ed__40>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSummon2RequestInternal_003Ed__44>(ref val, ref this);
 						return;
 					}
 				}
@@ -1619,7 +1455,7 @@ public class CreatureController : ControllerBase
 				{
 					CreatureModel.Instance.RemovePreCreature(newEntityServerEntityId);
 					creatureController.RemoveEntity(newEntityServerEntityId, "Summon2RequestInternal", (ERemoveEntityType)0);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20104);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16142);
 					result = false;
 				}
 				else
@@ -1659,7 +1495,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSummonRandomRequestInternal_003Ed__39 : IAsyncStateMachine
+	private struct _003CSummonRandomRequestInternal_003Ed__43 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1691,12 +1527,12 @@ public class CreatureController : ControllerBase
 				Awaiter<IMessage> val;
 				if (num != 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)19590, (IMessage)(object)request, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)26472, (IMessage)(object)request, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSummonRandomRequestInternal_003Ed__39>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSummonRandomRequestInternal_003Ed__43>(ref val, ref this);
 						return;
 					}
 				}
@@ -1709,7 +1545,7 @@ public class CreatureController : ControllerBase
 				SummonRandomResponse val2 = (SummonRandomResponse)val.GetResult();
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17070);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21577);
 					result = false;
 				}
 				else
@@ -1748,7 +1584,7 @@ public class CreatureController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CSummonRequestInternal_003Ed__38 : IAsyncStateMachine
+	private struct _003CSummonRequestInternal_003Ed__42 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1785,12 +1621,12 @@ public class CreatureController : ControllerBase
 				Awaiter<IMessage> val;
 				if (num != 0)
 				{
-					val = Net.Instance.CallAsync((ERequestMessageId)26598, (IMessage)(object)request, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25624, (IMessage)(object)request, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSummonRequestInternal_003Ed__38>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CSummonRequestInternal_003Ed__42>(ref val, ref this);
 						return;
 					}
 				}
@@ -1805,7 +1641,7 @@ public class CreatureController : ControllerBase
 				{
 					CreatureModel.Instance.RemovePreCreature(newEntityServerEntityId);
 					creatureController.RemoveEntity(newEntityServerEntityId, "SummonRequestInternal", (ERemoveEntityType)0);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15829);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16389);
 					result = false;
 				}
 				else
@@ -1867,6 +1703,12 @@ public class CreatureController : ControllerBase
 	private bool IsAddClientEntityStreamingStateChangedHandle;
 
 	private UClientEntityWorldSubsystem? ClientEntityWorldSubsystem;
+
+	private int ClientEntityStreamingGeneration;
+
+	private readonly Queue<(int PbDataId, ClientEntityInfo Info, int StreamingVersion)> ClientEntityStreamingRemovals = new Queue<(int, ClientEntityInfo, int)>();
+
+	private const string ClientEntityStreamingContext = "[ClientEntity] OnClientEntityStreamingStateChanged";
 
 	private readonly List<IEntityRedirectFilter> EntityRedirectFilters = new List<IEntityRedirectFilter>();
 
@@ -1953,34 +1795,34 @@ public class CreatureController : ControllerBase
 		{
 			return false;
 		}
-		Net.Instance.Register((ENotifyMessageId)21944, (Action<IMessage, CallbackStatus>)LeaveSceneNotify);
-		Net.Instance.Register((ENotifyMessageId)25196, (Action<IMessage, CallbackStatus>)VisionSkillChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)22631, (Action<IMessage, CallbackStatus>)ChangeEntityRoleNotify);
-		Net.Instance.Register((ENotifyMessageId)22866, (Action<IMessage, CallbackStatus>)HardnessModeChangedNotify);
-		Net.Instance.Register((ENotifyMessageId)17290, (Action<IMessage, CallbackStatus>)PushContextIdNotify);
-		Net.Instance.Register((ENotifyMessageId)20597, (Action<IMessage, CallbackStatus>)JoinSceneNotify);
-		Net.Instance.Register((ENotifyMessageId)28489, (Action<IMessage, CallbackStatus>)AfterJoinSceneNotify);
-		Net.Instance.Register((ENotifyMessageId)15688, (Action<IMessage, CallbackStatus>)SceneChangeDataLayerNotify);
-		Net.Instance.Register((ENotifyMessageId)22182, (Action<IMessage, CallbackStatus>)OtherJoinSceneNotify);
-		Net.Instance.Register((ENotifyMessageId)24917, (Action<IMessage, CallbackStatus>)EntityLivingStatusNotify);
-		Net.Instance.Register((ENotifyMessageId)24398, (Action<IMessage, CallbackStatus>)MonsterAttributeArrayNotify);
-		Net.Instance.Register((ENotifyMessageId)24840, (Action<IMessage, CallbackStatus>)SwitchBattleModeNotify);
-		Net.Instance.Register((ENotifyMessageId)26798, (Action<IMessage, CallbackStatus>)GravityUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)19877, (Action<IMessage, CallbackStatus>)BattleLogNotify);
-		Net.Instance.Register((ENotifyMessageId)20701, (Action<IMessage, CallbackStatus>)ChangeSceneModeNotify);
-		Net.Instance.Register((ENotifyMessageId)17107, (Action<IMessage, CallbackStatus>)ChangeSceneModeEndNotify);
-		Net.Instance.Register((ENotifyMessageId)17104, (Action<IMessage, CallbackStatus>)OnSilenceNpcNotify);
-		Net.Instance.Register((ENotifyMessageId)15159, (Action<IMessage, CallbackStatus>)SceneLoadingTimeOutNotify);
-		Net.Instance.Register((ENotifyMessageId)29014, (Action<IMessage, CallbackStatus>)ResetPointEntityNotify);
-		Net.Instance.Register((ENotifyMessageId)24686, (Action<IMessage, CallbackStatus>)AnimalDieNotify);
-		Net.Instance.Register((ENotifyMessageId)27186, (Action<IMessage, CallbackStatus>)PlayerVarNotify);
-		Net.Instance.Register((ENotifyMessageId)19653, (Action<IMessage, CallbackStatus>)SummonEntityNotify);
-		Net.Instance.Register((ENotifyMessageId)18938, (Action<IMessage, CallbackStatus>)TimeController.Instance.TimeCheckNotify);
-		Net.Instance.Register((ENotifyMessageId)21816, (Action<IMessage, CallbackStatus>)ScenePlayerOfflineNotify);
-		Net.Instance.Register((ENotifyMessageId)28319, (Action<IMessage, CallbackStatus>)SceneLoadingFinishNotify);
-		Net.Instance.Register((ENotifyMessageId)19879, (Action<IMessage, CallbackStatus>)JsPatchNotify);
-		Net.Instance.Register((ENotifyMessageId)20169, (Action<IMessage, CallbackStatus>)GetDebugInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)28895, (Action<IMessage, CallbackStatus>)SummonRandomNotify);
+		Net.Instance.Register((ENotifyMessageId)19092, (Action<IMessage, CallbackStatus>)LeaveSceneNotify);
+		Net.Instance.Register((ENotifyMessageId)18780, (Action<IMessage, CallbackStatus>)VisionSkillChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)23139, (Action<IMessage, CallbackStatus>)ChangeEntityRoleNotify);
+		Net.Instance.Register((ENotifyMessageId)16731, (Action<IMessage, CallbackStatus>)HardnessModeChangedNotify);
+		Net.Instance.Register((ENotifyMessageId)26116, (Action<IMessage, CallbackStatus>)PushContextIdNotify);
+		Net.Instance.Register((ENotifyMessageId)28655, (Action<IMessage, CallbackStatus>)JoinSceneNotify);
+		Net.Instance.Register((ENotifyMessageId)20439, (Action<IMessage, CallbackStatus>)AfterJoinSceneNotify);
+		Net.Instance.Register((ENotifyMessageId)27238, (Action<IMessage, CallbackStatus>)SceneChangeDataLayerNotify);
+		Net.Instance.Register((ENotifyMessageId)17359, (Action<IMessage, CallbackStatus>)OtherJoinSceneNotify);
+		Net.Instance.Register((ENotifyMessageId)23598, (Action<IMessage, CallbackStatus>)EntityLivingStatusNotify);
+		Net.Instance.Register((ENotifyMessageId)29786, (Action<IMessage, CallbackStatus>)MonsterAttributeArrayNotify);
+		Net.Instance.Register((ENotifyMessageId)27771, (Action<IMessage, CallbackStatus>)SwitchBattleModeNotify);
+		Net.Instance.Register((ENotifyMessageId)21848, (Action<IMessage, CallbackStatus>)GravityUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15339, (Action<IMessage, CallbackStatus>)BattleLogNotify);
+		Net.Instance.Register((ENotifyMessageId)29922, (Action<IMessage, CallbackStatus>)ChangeSceneModeNotify);
+		Net.Instance.Register((ENotifyMessageId)28505, (Action<IMessage, CallbackStatus>)ChangeSceneModeEndNotify);
+		Net.Instance.Register((ENotifyMessageId)27411, (Action<IMessage, CallbackStatus>)OnSilenceNpcNotify);
+		Net.Instance.Register((ENotifyMessageId)21241, (Action<IMessage, CallbackStatus>)SceneLoadingTimeOutNotify);
+		Net.Instance.Register((ENotifyMessageId)21940, (Action<IMessage, CallbackStatus>)ResetPointEntityNotify);
+		Net.Instance.Register((ENotifyMessageId)18159, (Action<IMessage, CallbackStatus>)AnimalDieNotify);
+		Net.Instance.Register((ENotifyMessageId)18118, (Action<IMessage, CallbackStatus>)PlayerVarNotify);
+		Net.Instance.Register((ENotifyMessageId)15762, (Action<IMessage, CallbackStatus>)SummonEntityNotify);
+		Net.Instance.Register((ENotifyMessageId)23282, (Action<IMessage, CallbackStatus>)TimeController.Instance.TimeCheckNotify);
+		Net.Instance.Register((ENotifyMessageId)19544, (Action<IMessage, CallbackStatus>)ScenePlayerOfflineNotify);
+		Net.Instance.Register((ENotifyMessageId)27802, (Action<IMessage, CallbackStatus>)SceneLoadingFinishNotify);
+		Net.Instance.Register((ENotifyMessageId)22407, (Action<IMessage, CallbackStatus>)JsPatchNotify);
+		Net.Instance.Register((ENotifyMessageId)29314, (Action<IMessage, CallbackStatus>)GetDebugInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)23763, (Action<IMessage, CallbackStatus>)SummonRandomNotify);
 		EventSystem.Instance.Add(EEventName.CreateEntityFail, OnCreateEntityFail);
 		EntitySystem.Instance.SetEntityDestroyHandle((TEntityDestroyHandle)OnRemoveTargetEntity);
 		WaitEntityToLoadTask = new WaitEntityToLoadTask(LoadEntityAsyncInternal, AddEntityToAwakeQueue);
@@ -2021,33 +1863,37 @@ public class CreatureController : ControllerBase
 
 	protected override bool OnClear()
 	{
+		ClientEntityStreamingGeneration++;
+		ClientEntityStreamingRemovals.Clear();
+		UnRegisterClientEntityStreamingStateChangedHandle();
+		EntityRemoveWaitManager.ClearAll();
 		WorldGlobal.Clear();
 		if (!WorldEntityHelper.Instance.Clear())
 		{
 			return false;
 		}
 		ClearDelegate();
-		Net.Instance.UnRegister((ENotifyMessageId)21944);
-		Net.Instance.UnRegister((ENotifyMessageId)25196);
-		Net.Instance.UnRegister((ENotifyMessageId)22631);
-		Net.Instance.UnRegister((ENotifyMessageId)22866);
-		Net.Instance.UnRegister((ENotifyMessageId)20597);
-		Net.Instance.UnRegister((ENotifyMessageId)28489);
-		Net.Instance.UnRegister((ENotifyMessageId)22182);
-		Net.Instance.UnRegister((ENotifyMessageId)24917);
-		Net.Instance.UnRegister((ENotifyMessageId)24398);
-		Net.Instance.UnRegister((ENotifyMessageId)24840);
-		Net.Instance.UnRegister((ENotifyMessageId)20701);
-		Net.Instance.UnRegister((ENotifyMessageId)17107);
-		Net.Instance.UnRegister((ENotifyMessageId)15159);
-		Net.Instance.UnRegister((ENotifyMessageId)29014);
-		Net.Instance.UnRegister((ENotifyMessageId)17104);
-		Net.Instance.UnRegister((ENotifyMessageId)24686);
-		Net.Instance.UnRegister((ENotifyMessageId)19653);
-		Net.Instance.UnRegister((ENotifyMessageId)18938);
-		Net.Instance.UnRegister((ENotifyMessageId)21816);
-		Net.Instance.UnRegister((ENotifyMessageId)28319);
-		Net.Instance.UnRegister((ENotifyMessageId)19879);
+		Net.Instance.UnRegister((ENotifyMessageId)19092);
+		Net.Instance.UnRegister((ENotifyMessageId)18780);
+		Net.Instance.UnRegister((ENotifyMessageId)23139);
+		Net.Instance.UnRegister((ENotifyMessageId)16731);
+		Net.Instance.UnRegister((ENotifyMessageId)28655);
+		Net.Instance.UnRegister((ENotifyMessageId)20439);
+		Net.Instance.UnRegister((ENotifyMessageId)17359);
+		Net.Instance.UnRegister((ENotifyMessageId)23598);
+		Net.Instance.UnRegister((ENotifyMessageId)29786);
+		Net.Instance.UnRegister((ENotifyMessageId)27771);
+		Net.Instance.UnRegister((ENotifyMessageId)29922);
+		Net.Instance.UnRegister((ENotifyMessageId)28505);
+		Net.Instance.UnRegister((ENotifyMessageId)21241);
+		Net.Instance.UnRegister((ENotifyMessageId)21940);
+		Net.Instance.UnRegister((ENotifyMessageId)27411);
+		Net.Instance.UnRegister((ENotifyMessageId)18159);
+		Net.Instance.UnRegister((ENotifyMessageId)15762);
+		Net.Instance.UnRegister((ENotifyMessageId)23282);
+		Net.Instance.UnRegister((ENotifyMessageId)19544);
+		Net.Instance.UnRegister((ENotifyMessageId)27802);
+		Net.Instance.UnRegister((ENotifyMessageId)22407);
 		EventSystem.Instance.Remove(EEventName.CreateEntityFail, OnCreateEntityFail);
 		EntitySystem.Instance.SetEntityDestroyHandle((TEntityDestroyHandle)null);
 		WaitEntityToLoadTask.OnClear();
@@ -2067,13 +1913,13 @@ public class CreatureController : ControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Num", allEntitiesNeedToPreAwake.Count);
 		buffer[1] = ("Entity", allEntitiesNeedToPreAwake);
-		instance.Info((ELogModule)124, (ELogAuthor)81, "[PreAwakeEntity]", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)127, (ELogAuthor)81, "[PreAwakeEntity]", (ReadOnlySpan<(string, object)>)buffer);
 		foreach (EntityHandle item in allEntitiesNeedToPreAwake)
 		{
 			if (item != null && item.Valid)
 			{
 				UniTaskCompletionSource completion = new UniTaskCompletionSource();
-				Log.Instance.Info((ELogModule)124, (ELogAuthor)81, "[PreAwakeEntity]", new ReadOnlySpan<(string, object)>(("EntityId", (object)item.PbDataId)));
+				Log.Instance.Info((ELogModule)127, (ELogAuthor)81, "[PreAwakeEntity]", new ReadOnlySpan<(string, object)>(("EntityId", (object)item.PbDataId)));
 				LoadEntityAsync(item, (ELoadResultType result) =>
 				{
 					completion.TrySetResult();
@@ -2113,7 +1959,7 @@ public class CreatureController : ControllerBase
 			EntityHandle entity = CreatureModel.Instance.GetEntity(monster.Id);
 			if (entity == null || !entity.Valid)
 			{
-				Log.Instance.Warn((ELogModule)81, (ELogAuthor)20, "[CreatureController.MonsterAttributeArrayNotify] 更新Monster属性失败, Entity无效或不存在。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)monster.Id)));
+				Log.Instance.Warn((ELogModule)83, (ELogAuthor)20, "[CreatureController.MonsterAttributeArrayNotify] 更新Monster属性失败, Entity无效或不存在。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)monster.Id)));
 				break;
 			}
 			BaseAttributeComponent component = ((Entity)entity.Entity).GetComponent<BaseAttributeComponent>();
@@ -2270,32 +2116,35 @@ public class CreatureController : ControllerBase
 		//IL_0102: Invalid comparison between Unknown and I4
 		//IL_00d8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00da: Invalid comparison between Unknown and I4
-		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0140: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00de: Invalid comparison between Unknown and I4
 		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_009e: Invalid comparison between Unknown and I4
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e2: Invalid comparison between Unknown and I4
-		//IL_016d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e6: Invalid comparison between Unknown and I4
-		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0222: Invalid comparison between Unknown and I4
-		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00eb: Invalid comparison between Unknown and I4
-		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0249: Invalid comparison between Unknown and I4
-		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028b: Invalid comparison between Unknown and I4
-		//IL_029f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a1: Invalid comparison between Unknown and I4
-		//IL_025c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025e: Invalid comparison between Unknown and I4
-		//IL_02bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bf: Invalid comparison between Unknown and I4
-		//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02eb: Invalid comparison between Unknown and I4
+		//IL_02c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0310: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0312: Invalid comparison between Unknown and I4
+		//IL_0369: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036c: Invalid comparison between Unknown and I4
+		//IL_0380: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0382: Invalid comparison between Unknown and I4
+		//IL_039e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a0: Invalid comparison between Unknown and I4
+		//IL_033d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033f: Invalid comparison between Unknown and I4
+		//IL_03ad: Unknown result type (might be due to invalid IL or missing references)
 		CreatureModel instance = CreatureModel.Instance;
 		if (!handle.Valid)
 		{
@@ -2349,6 +2198,21 @@ public class CreatureController : ControllerBase
 		{
 			flag = false;
 		}
+		if (TryHandleEntityRemoveWait(handle, creatureDataId, removeType, context))
+		{
+			component.SetRemoveState(value: false);
+			if (CheckEnableEntityLog(OneOf<EEntityType, EntityHandle>.op_Implicit(handle)))
+			{
+				Log instance2 = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+				buffer[0] = ("Context", context);
+				buffer[1] = ("CreatureDataId", creatureDataId);
+				buffer[2] = ("EntityId", handle.Id);
+				buffer[3] = ("RemoveType", removeType);
+				instance2.Info((ELogModule)9, (ELogAuthor)3, "[实体生命周期:删除实体] 新版框架延迟删除实体", (ReadOnlySpan<(string, object)>)buffer);
+			}
+			return true;
+		}
 		if (flag)
 		{
 			DestroyEntity(handle);
@@ -2356,15 +2220,15 @@ public class CreatureController : ControllerBase
 		}
 		if (CheckEnableEntityLog(OneOf<EEntityType, EntityHandle>.op_Implicit(handle)))
 		{
-			Log instance2 = Log.Instance;
-			_003C_003Ey__InlineArray4<(string, object)> buffer = default;
-			buffer[0] = ("Context", context);
-			buffer[1] = ("CreatureDataId", creatureDataId);
-			buffer[2] = ("EntityId", handle.Id);
-			buffer[3] = ("RemoveType", removeType);
-			instance2.Info((ELogModule)9, (ELogAuthor)3, "[实体生命周期:删除实体] 延迟删除实体", (ReadOnlySpan<(string, object)>)buffer);
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
+			buffer2[0] = ("Context", context);
+			buffer2[1] = ("CreatureDataId", creatureDataId);
+			buffer2[2] = ("EntityId", handle.Id);
+			buffer2[3] = ("RemoveType", removeType);
+			instance3.Info((ELogModule)9, (ELogAuthor)3, "[实体生命周期:删除实体] 延迟删除实体", (ReadOnlySpan<(string, object)>)buffer2);
 		}
-		AddDelayRemoveEntity(creatureDataId, handle);
+		bool flag2 = AddDelayRemoveEntity(creatureDataId, handle);
 		if ((int)entityType == 1)
 		{
 			NpcPerformComponent component3 = ((Entity)handle.Entity).GetComponent<NpcPerformComponent>();
@@ -2380,6 +2244,10 @@ public class CreatureController : ControllerBase
 		}
 		if ((int)entityType == 8)
 		{
+			if (flag2 && ((Entity)handle.Entity).GetComponent<AnimalDeathSyncComponent>().IsDeathPresentationInProgress)
+			{
+				return true;
+			}
 			AnimalPerformComponent component4 = ((Entity)handle.Entity).GetComponent<AnimalPerformComponent>();
 			if (component4 != null && (int)removeType == 3)
 			{
@@ -2408,6 +2276,30 @@ public class CreatureController : ControllerBase
 		{
 			((Entity)handle.Entity).GetComponent<SceneItemStateComponent>().HandleDestroyState(removeType);
 		}
+		return true;
+	}
+
+	private bool TryHandleEntityRemoveWait(EntityHandle handle, long creatureDataId, ERemoveEntityType removeType, string context)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		if (!EntityRemoveWaitManager.PrepareWait(handle, context, removeType, () =>
+		{
+			DelayRemoveEntityFinished(handle);
+		}))
+		{
+			return false;
+		}
+		if (!AddDelayRemoveEntity(creatureDataId, handle))
+		{
+			EntityRemoveWaitManager.AbortWait(handle.Id, EEntityRemoveWaitCancelReason.WaitSetupFailed);
+			return false;
+		}
+		if (EntityRemoveWaitManager.CommitWait(handle.Id))
+		{
+			return true;
+		}
+		EntityRemoveWaitManager.AbortWait(handle.Id, EEntityRemoveWaitCancelReason.WaitSetupFailed);
+		DelayRemoveEntityFinished(handle);
 		return true;
 	}
 
@@ -2497,7 +2389,7 @@ public class CreatureController : ControllerBase
 			buffer[0] = ("召唤表Id", summonConfigId);
 			buffer[1] = ("skillId", skillId);
 			buffer[2] = ("summonerId", summonerId);
-			instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.SummonRequest] 召唤表中找不到对应配置。", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.SummonRequest] 召唤表中找不到对应配置。", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		CreatureModel instance2 = CreatureModel.Instance;
@@ -2507,7 +2399,7 @@ public class CreatureController : ControllerBase
 			Log instance3 = Log.Instance;
 			value = config.Value;
 			(string, object) reference = ("BlueprintType", value.BlueprintType);
-			instance3.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.SummonRequest] 不存在新实体配置。", new ReadOnlySpan<(string, object)>(in reference));
+			instance3.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.SummonRequest] 不存在新实体配置。", new ReadOnlySpan<(string, object)>(in reference));
 			return null;
 		}
 		CreatureModel instance4 = CreatureModel.Instance;
@@ -2517,7 +2409,7 @@ public class CreatureController : ControllerBase
 			Log instance5 = Log.Instance;
 			value = config.Value;
 			(string, object) reference2 = ("BlueprintType", value.BlueprintType);
-			instance5.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.SummonRequest] 找不到新实体配置。", new ReadOnlySpan<(string, object)>(in reference2));
+			instance5.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.SummonRequest] 找不到新实体配置。", new ReadOnlySpan<(string, object)>(in reference2));
 			return null;
 		}
 		Entity val = EntitySystem.Instance.Get(summonerId);
@@ -2576,82 +2468,82 @@ public class CreatureController : ControllerBase
 		return val;
 	}
 
-	[AsyncStateMachine(typeof(_003CSummonRequestInternal_003Ed__38))]
+	[AsyncStateMachine(typeof(_003CSummonRequestInternal_003Ed__42))]
 	protected UniTask<bool> SummonRequestInternal(SummonRequest request, long newEntityServerEntityId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CSummonRequestInternal_003Ed__38 obj = default;
+		_003CSummonRequestInternal_003Ed__42 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.request = request;
 		obj.newEntityServerEntityId = newEntityServerEntityId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSummonRequestInternal_003Ed__38>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSummonRequestInternal_003Ed__42>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSummonRandomRequestInternal_003Ed__39))]
+	[AsyncStateMachine(typeof(_003CSummonRandomRequestInternal_003Ed__43))]
 	protected UniTask<bool> SummonRandomRequestInternal(SummonRandomRequest request)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CSummonRandomRequestInternal_003Ed__39 obj = default;
+		_003CSummonRandomRequestInternal_003Ed__43 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.request = request;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSummonRandomRequestInternal_003Ed__39>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSummonRandomRequestInternal_003Ed__43>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSummon2RequestInternal_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CSummon2RequestInternal_003Ed__44))]
 	protected UniTask<bool> Summon2RequestInternal(Summon2Request request, long newEntityServerEntityId, int summonerId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CSummon2RequestInternal_003Ed__40 obj = default;
+		_003CSummon2RequestInternal_003Ed__44 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.request = request;
 		obj.newEntityServerEntityId = newEntityServerEntityId;
 		obj.summonerId = summonerId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSummon2RequestInternal_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSummon2RequestInternal_003Ed__44>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRemoveSummonEntityRequest_003Ed__41))]
+	[AsyncStateMachine(typeof(_003CRemoveSummonEntityRequest_003Ed__45))]
 	public UniTask<bool> RemoveSummonEntityRequest(int skillId, int summonerId, int removeId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRemoveSummonEntityRequest_003Ed__41 obj = default;
+		_003CRemoveSummonEntityRequest_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.skillId = skillId;
 		obj.summonerId = summonerId;
 		obj.removeId = removeId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRemoveSummonEntityRequest_003Ed__41>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRemoveSummonEntityRequest_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CRemoveSummonEntityByServerIdRequest_003Ed__42))]
+	[AsyncStateMachine(typeof(_003CRemoveSummonEntityByServerIdRequest_003Ed__46))]
 	public UniTask<bool> RemoveSummonEntityByServerIdRequest(int skillId, int summonerId, long removeServerId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CRemoveSummonEntityByServerIdRequest_003Ed__42 obj = default;
+		_003CRemoveSummonEntityByServerIdRequest_003Ed__46 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.skillId = skillId;
 		obj.summonerId = summonerId;
 		obj.removeServerId = removeServerId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRemoveSummonEntityByServerIdRequest_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRemoveSummonEntityByServerIdRequest_003Ed__46>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2673,18 +2565,18 @@ public class CreatureController : ControllerBase
 		EventSystem.Instance.EmitWithTarget(entity, EEventName.EntityVisionSkillChanged);
 	}
 
-	[AsyncStateMachine(typeof(_003CChangeEntityRoleRequest_003Ed__44))]
+	[AsyncStateMachine(typeof(_003CChangeEntityRoleRequest_003Ed__48))]
 	public UniTask<bool> ChangeEntityRoleRequest(int entityId, int playerId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CChangeEntityRoleRequest_003Ed__44 obj = default;
+		_003CChangeEntityRoleRequest_003Ed__48 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.entityId = entityId;
 		obj.playerId = playerId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CChangeEntityRoleRequest_003Ed__44>(ref obj);
+		obj._003C_003Et__builder.Start<_003CChangeEntityRoleRequest_003Ed__48>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2697,7 +2589,7 @@ public class CreatureController : ControllerBase
 		EntityHandle entity = CreatureModel.Instance.GetEntity(id);
 		if (entity == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleNotify] 不存在Entity。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)id)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.ChangeEntityRoleNotify] 不存在Entity。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)id)));
 			return;
 		}
 		CreatureDataComponent component = ((Entity)entity.Entity).GetComponent<CreatureDataComponent>();
@@ -2710,7 +2602,7 @@ public class CreatureController : ControllerBase
 			TsBaseCharacter tsBaseCharacter = ((Entity)entity.Entity).GetComponent<CharacterActorComponent>()?.Actor;
 			if (tsBaseCharacter == null)
 			{
-				Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "ChangeEntityRoleNotify,actor无效。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)id)));
+				Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "ChangeEntityRoleNotify,actor无效。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)id)));
 			}
 			else
 			{
@@ -2728,32 +2620,32 @@ public class CreatureController : ControllerBase
 		LeaveSceneAsync(data);
 	}
 
-	[AsyncStateMachine(typeof(_003CLeaveSceneAsync_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CLeaveSceneAsync_003Ed__51))]
 	private UniTask LeaveSceneAsync(LeaveSceneNotify data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CLeaveSceneAsync_003Ed__47 obj = default;
+		_003CLeaveSceneAsync_003Ed__51 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLeaveSceneAsync_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLeaveSceneAsync_003Ed__51>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CSceneLoadingFinishRequest_003Ed__48))]
+	[AsyncStateMachine(typeof(_003CSceneLoadingFinishRequest_003Ed__52))]
 	public UniTask SceneLoadingFinishRequest(string sceneId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CSceneLoadingFinishRequest_003Ed__48 obj = default;
+		_003CSceneLoadingFinishRequest_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.sceneId = sceneId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CSceneLoadingFinishRequest_003Ed__48>(ref obj);
+		obj._003C_003Et__builder.Start<_003CSceneLoadingFinishRequest_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2782,17 +2674,18 @@ public class CreatureController : ControllerBase
 		{
 			return;
 		}
+		EventSystem.Instance.Emit(EEventName.ScenePlayerLoadingFinish, playerId);
 		ScenePlayerData scenePlayerData = instance.GetScenePlayerData(playerId);
 		if (scenePlayerData == null)
 		{
-			Log.Instance.Warn((ELogModule)81, (ELogAuthor)49, "模拟端加载完成，无法获取玩家数据", new ReadOnlySpan<(string, object)>(("playerId", (object)playerId)));
+			Log.Instance.Warn((ELogModule)83, (ELogAuthor)49, "模拟端加载完成，无法获取玩家数据", new ReadOnlySpan<(string, object)>(("playerId", (object)playerId)));
 			return;
 		}
 		scenePlayerData.SetRemoteSceneLoading(isFinish: false);
 		long? num = SceneTeamModel.Instance.GetTeamPlayerData(playerId)?.GetCurrentGroup()?.GetCurrentRole()?.CreatureDataId;
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)49, "模拟端加载完成，无法获取当前实体id", new ReadOnlySpan<(string, object)>(("playerId", (object)playerId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)49, "模拟端加载完成，无法获取当前实体id", new ReadOnlySpan<(string, object)>(("playerId", (object)playerId)));
 			return;
 		}
 		WorldEntity worldEntity = CreatureModel.Instance.GetEntity(num.Value)?.Entity;
@@ -2848,7 +2741,7 @@ public class CreatureController : ControllerBase
 
 	public void SceneLoadingTimeOutNotify(IMessage? msg, CallbackStatus? status)
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)5, "世界加载超时", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)5, "世界加载超时", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void AnimalDieRequest(long creatureDataId, Vector location)
@@ -2859,7 +2752,7 @@ public class CreatureController : ControllerBase
 		val.Pos.X = (float)location.X;
 		val.Pos.Y = (float)location.Y;
 		val.Pos.Z = (float)location.Z;
-		Net.Instance.Call((ERequestMessageId)20952, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26447, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2870,7 +2763,7 @@ public class CreatureController : ControllerBase
 			AnimalDieResponse val2 = (AnimalDieResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 1000046 && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15258);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22440);
 			}
 		}), 0);
 	}
@@ -2884,7 +2777,7 @@ public class CreatureController : ControllerBase
 		EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
 		if (entity == null)
 		{
-			Log.Instance.Error((ELogModule)173, (ELogAuthor)30, "[CreatureController.AnimalDieNotify] 不存Entity。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)entityId)));
+			Log.Instance.Error((ELogModule)176, (ELogAuthor)30, "[CreatureController.AnimalDieNotify] 不存Entity。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)entityId)));
 			return;
 		}
 		BaseTagComponent component = ((Entity)entity.Entity).GetComponent<BaseTagComponent>();
@@ -2900,7 +2793,7 @@ public class CreatureController : ControllerBase
 	{
 		AnimalDropRequest val = AnimalDropRequest.Create();
 		val.EntityId = creatureDataId;
-		Net.Instance.Call((ERequestMessageId)27068, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29353, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2911,7 +2804,7 @@ public class CreatureController : ControllerBase
 			AnimalDropResponse val2 = (AnimalDropResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 1000046 && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29883);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29090);
 			}
 		}), 0);
 	}
@@ -2920,7 +2813,7 @@ public class CreatureController : ControllerBase
 	{
 		AnimalDestroyRequest val = AnimalDestroyRequest.Create();
 		val.EntityId = creatureDataId;
-		Net.Instance.Call((ERequestMessageId)26360, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28489, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2931,7 +2824,7 @@ public class CreatureController : ControllerBase
 			AnimalDestroyResponse val2 = (AnimalDestroyResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 1000046 && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26151);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19164);
 			}
 		}), 0);
 	}
@@ -2942,7 +2835,7 @@ public class CreatureController : ControllerBase
 		val.EntityId = creatureDataId;
 		val.SpeedZ = (float)speedZ;
 		val.TimeExceeding = timeExceeding;
-		Net.Instance.Call((ERequestMessageId)27510, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15646, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2951,7 +2844,7 @@ public class CreatureController : ControllerBase
 			LandingDamageResponse val2 = (LandingDamageResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27519);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18097);
 			}
 		}), 0);
 	}
@@ -2961,7 +2854,7 @@ public class CreatureController : ControllerBase
 		Entity val = EntitySystem.Instance.Get(entityId);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.AddPublicTags] 不存Entity，添加公有标签失败。", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.AddPublicTags] 不存Entity，添加公有标签失败。", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		CreatureDataComponent component = val.GetComponent<CreatureDataComponent>();
@@ -2976,7 +2869,7 @@ public class CreatureController : ControllerBase
 		Entity val = EntitySystem.Instance.Get(entityId);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.RemovePublicTags] 不存在Entity,删除公有标签失败。", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.RemovePublicTags] 不存在Entity,删除公有标签失败。", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return;
 		}
 		CreatureDataComponent component = val.GetComponent<CreatureDataComponent>();
@@ -2986,18 +2879,18 @@ public class CreatureController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CHardnessModeChangedRequest_003Ed__64))]
+	[AsyncStateMachine(typeof(_003CHardnessModeChangedRequest_003Ed__68))]
 	public UniTask<bool> HardnessModeChangedRequest(int entityId, int id)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CHardnessModeChangedRequest_003Ed__64 obj = default;
+		_003CHardnessModeChangedRequest_003Ed__68 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.entityId = entityId;
 		obj.id = id;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CHardnessModeChangedRequest_003Ed__64>(ref obj);
+		obj._003C_003Et__builder.Start<_003CHardnessModeChangedRequest_003Ed__68>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -3010,7 +2903,7 @@ public class CreatureController : ControllerBase
 		EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
 		if (entity == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)14, "[CreatureController.HardnessModeChangedNotify] entity为空。", new ReadOnlySpan<(string, object)>(("creatureDataId", (object)entityId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)14, "[CreatureController.HardnessModeChangedNotify] entity为空。", new ReadOnlySpan<(string, object)>(("creatureDataId", (object)entityId)));
 			return;
 		}
 		((Entity)entity.Entity).GetComponent<CreatureDataComponent>().SetHardnessModeId(val.HardnessModeId);
@@ -3034,7 +2927,7 @@ public class CreatureController : ControllerBase
 		}
 		else if ((lastId & 1) == 0L)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "服务恢复实体Id有问题。", new ReadOnlySpan<(string, object)>(("LastId", (object)lastId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "服务恢复实体Id有问题。", new ReadOnlySpan<(string, object)>(("LastId", (object)lastId)));
 		}
 		else
 		{
@@ -3059,27 +2952,27 @@ public class CreatureController : ControllerBase
 		JoinSceneAsync(data);
 	}
 
-	[AsyncStateMachine(typeof(_003CJoinSceneAsync_003Ed__70))]
+	[AsyncStateMachine(typeof(_003CJoinSceneAsync_003Ed__74))]
 	private UniTask JoinSceneAsync(JoinSceneNotify data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CJoinSceneAsync_003Ed__70 obj = default;
+		_003CJoinSceneAsync_003Ed__74 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CJoinSceneAsync_003Ed__70>(ref obj);
+		obj._003C_003Et__builder.Start<_003CJoinSceneAsync_003Ed__74>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public void AfterJoinSceneNotify(IMessage? msg, CallbackStatus? status)
 	{
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.AfterJoinSceneAsync] AfterJoinSceneAsync", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.AfterJoinSceneAsync] AfterJoinSceneAsync", default(ReadOnlySpan<(string, object)>));
 		if (!GameModeModel.Instance.HasGameModeData)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "未下发场景数据,就下发了AfterJoinSceneNotify，服务器流程有问题", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "未下发场景数据,就下发了AfterJoinSceneNotify，服务器流程有问题", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -3121,7 +3014,7 @@ public class CreatureController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("unloads", string.Join(",", unloads));
 				buffer[1] = ("newLoads", string.Join(",", newLoads));
-				instance.Error((ELogModule)103, (ELogAuthor)30, "切换DataLayer失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)105, (ELogAuthor)30, "切换DataLayer失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}, val.SequencePath, val.SeqMarkBeforeModifyMat, val.MaterialDataForLoadedLayers, val.MaterialDataForUnloadLayers);
 	}
@@ -3305,7 +3198,7 @@ public class CreatureController : ControllerBase
 			CreatureDataComponent creatureDataComponent = (CreatureDataComponent)obj;
 			if (creatureDataComponent == null)
 			{
-				Log.Instance.Error((ELogModule)209, (ELogAuthor)51, "无缝加载复用Entity失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)212, (ELogAuthor)51, "无缝加载复用Entity失败", default(ReadOnlySpan<(string, object)>));
 				return null;
 			}
 			CreatureModel.Instance.RemoveEntity(creatureDataId, "无缝加载复用实体");
@@ -3448,12 +3341,27 @@ public class CreatureController : ControllerBase
 		}
 	}
 
+	private void CleanupEntityRemoveWaitBeforeDestroy(long creatureDataId, int entityId)
+	{
+		if (EntityRemoveWaitManager.IsManagingDelayRemoveEntity(entityId))
+		{
+			CreatureModel instance = CreatureModel.Instance;
+			EntityHandle? entity = instance.DelayRemoveContainer.GetEntity(creatureDataId);
+			if (entity != null && entity.Id == entityId)
+			{
+				instance.RemoveDelayRemoveEntity(creatureDataId);
+			}
+		}
+		EntityRemoveWaitManager.ClearEntity(entityId);
+	}
+
 	public void DestroyEntity(EntityHandle handle, bool pendingRemove = true)
 	{
-		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a9: Expected Obj, but got Unknown
-		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c5: Expected Obj, but got Unknown
+		//IL_022d: Unknown result type (might be due to invalid IL or missing references)
+		CleanupEntityRemoveWaitBeforeDestroy(handle.CreatureDataId, handle.Id);
 		EntityHandle entityHandle = handle;
 		if (entityHandle == null || !entityHandle.Valid || (pendingRemove && handle.PendingRemoving))
 		{
@@ -3498,7 +3406,7 @@ public class CreatureController : ControllerBase
 							buffer3[1] = ("EntityId", handle.Id);
 							buffer3[2] = ("Reason", item.Key);
 							buffer3[3] = ("Count", item.Value);
-							instance3.Error((ELogModule)81, (ELogAuthor)3, "非法持有PendingRemove的Entity", (ReadOnlySpan<(string, object)>)buffer3);
+							instance3.Error((ELogModule)83, (ELogAuthor)3, "非法持有PendingRemove的Entity", (ReadOnlySpan<(string, object)>)buffer3);
 						}
 						handle.ClearHoldEntity();
 					}
@@ -3821,7 +3729,7 @@ public class CreatureController : ControllerBase
 			buffer[2] = ("EntityId", handle.Id);
 			instance.Info((ELogModule)9, (ELogAuthor)3, "[实体生命周期:创建实体] 请求Activate实体", (ReadOnlySpan<(string, object)>)buffer);
 		}
-		Net.Instance.Call((ERequestMessageId)26157, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20627, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -3853,7 +3761,7 @@ public class CreatureController : ControllerBase
 					else if ((int)val2.ErrorCode != 0)
 					{
 						flag = true;
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19734, null, showToScreen: false);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18089, null, showToScreen: false);
 					}
 					else
 					{
@@ -3991,16 +3899,18 @@ public class CreatureController : ControllerBase
 
 	protected override bool OnLeaveLevel()
 	{
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
+		ClientEntityStreamingGeneration++;
+		ClientEntityStreamingRemovals.Clear();
 		CreatureModel instance = CreatureModel.Instance;
 		if (instance.GetPlayerId() == 0)
 		{
 			return true;
 		}
 		instance.LeavingLevel = true;
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.OnLeaveLevel] OnLeaveLevel 开始", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.OnLeaveLevel] OnLeaveLevel 开始", default(ReadOnlySpan<(string, object)>));
 		if (!SeamlessTravelModel.Instance.IsSeamlessTravel)
 		{
 			CameraController.Instance.MainModel.FightCamera.LogicComponent.SetCharacter(null);
@@ -4015,9 +3925,9 @@ public class CreatureController : ControllerBase
 				UWorldPartitionSubsystem val = (UWorldPartitionSubsystem)(object)((subsystem is UWorldPartitionSubsystem) ? subsystem : null);
 				if (val != null)
 				{
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)19, "[CreatureController.OnLeaveLevel]ReloadActorStreamingCells", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)19, "[CreatureController.OnLeaveLevel]ReloadActorStreamingCells", default(ReadOnlySpan<(string, object)>));
 					val.ReloadActorStreamingCells();
-					Log.Instance.Info((ELogModule)82, (ELogAuthor)19, "[CreatureController.OnLeaveLevel]ReloadActorStreamingCells(完成)", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)84, (ELogAuthor)19, "[CreatureController.OnLeaveLevel]ReloadActorStreamingCells(完成)", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			else
@@ -4041,7 +3951,7 @@ public class CreatureController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("CreatureDataId", component.GetCreatureDataId());
 					buffer[1] = ("实体类型", component.GetEntityType());
-					instance2.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.ClearWorldData] 销毁实体失败。", (ReadOnlySpan<(string, object)>)buffer);
+					instance2.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.ClearWorldData] 销毁实体失败。", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			WorldController.Instance.DoLeaveLevel();
@@ -4052,11 +3962,11 @@ public class CreatureController : ControllerBase
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.ErrorWithStack((ELogModule)81, (ELogAuthor)3, "[CreatureController.ClearWorldData] 销毁实体异常。", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.ErrorWithStack((ELogModule)83, (ELogAuthor)3, "[CreatureController.ClearWorldData] 销毁实体异常。", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 		}
 		CreatureModel.Instance.EnableEntityLog = false;
 		instance.LeavingLevel = false;
-		Log.Instance.Info((ELogModule)81, (ELogAuthor)3, "[CreatureController.OnLeaveLevel] OnLeaveLevel 结束", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)83, (ELogAuthor)3, "[CreatureController.OnLeaveLevel] OnLeaveLevel 结束", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
@@ -4088,7 +3998,7 @@ public class CreatureController : ControllerBase
 		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		if ((UnrealScriptStructProxy)(object)UKismetSystemLibrary.MakeSoftClassPath(modelConfig.BluePrintClass) == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.LoadActorByModelConfig] 加载Actor失败，因为模型的蓝图没有设置。", new ReadOnlySpan<(string, object)>(("BluePrintId", (object)modelConfig.BluePrintId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.LoadActorByModelConfig] 加载Actor失败，因为模型的蓝图没有设置。", new ReadOnlySpan<(string, object)>(("BluePrintId", (object)modelConfig.BluePrintId)));
 			return null;
 		}
 		UClass loadedAsset = ResourceSystem.Instance.GetLoadedAsset<UClass>(modelConfig.BluePrintClass);
@@ -4128,7 +4038,7 @@ public class CreatureController : ControllerBase
 		EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
 		if (entity == null)
 		{
-			Log.Instance.Error((ELogModule)173, (ELogAuthor)30, "[CreatureController.GravityUpdateNotify] 不存Entity。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)entityId)));
+			Log.Instance.Error((ELogModule)176, (ELogAuthor)30, "[CreatureController.GravityUpdateNotify] 不存Entity。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)entityId)));
 			return;
 		}
 		WorldEntity? entity2 = entity.Entity;
@@ -4158,14 +4068,14 @@ public class CreatureController : ControllerBase
 				Vector? targetGravityDirect = TeleportModel.Instance.TargetGravityDirect;
 				if (targetGravityDirect != null && targetGravityDirect.Equals(val2, 9.999999747378752E-05))
 				{
-					Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "[CreatureController.GravityUpdateNotify] 实体传送过程中收到更新重力方向，且重力方向与传送目标重力方向一致，忽略", new ReadOnlySpan<(string, object)>(("GravityDirection", (object)val.CurGravityDirection)));
+					Log.Instance.Info((ELogModule)85, (ELogAuthor)40, "[CreatureController.GravityUpdateNotify] 实体传送过程中收到更新重力方向，且重力方向与传送目标重力方向一致，忽略", new ReadOnlySpan<(string, object)>(("GravityDirection", (object)val.CurGravityDirection)));
 					return;
 				}
 				Log instance2 = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("GravityDirection", val.CurGravityDirection);
 				buffer[1] = ("TeleportTargetGravityDirection", TeleportModel.Instance.TargetGravityDirect);
-				instance2.Warn((ELogModule)83, (ELogAuthor)40, "[CreatureController.GravityUpdateNotify] 实体传送过程中收到更新重力方向，且重力方向与传送目标重力方向不一致，可能造成问题，请关注", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Warn((ELogModule)85, (ELogAuthor)40, "[CreatureController.GravityUpdateNotify] 实体传送过程中收到更新重力方向，且重力方向与传送目标重力方向不一致，可能造成问题，请关注", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		baseGravityComponent.SetGravityByPriority(0, (IVector)(object)val2);
@@ -4193,17 +4103,16 @@ public class CreatureController : ControllerBase
 		GameModeModel.Instance.ChangeSceneModeEndNotifyPromise.SetResult(value: true);
 	}
 
-	public void AddDelayRemoveEntity(long creatureDataId, EntityHandle entity)
+	public bool AddDelayRemoveEntity(long creatureDataId, EntityHandle entity)
 	{
 		CreatureModel instance = CreatureModel.Instance;
 		if (!instance.AddDelayRemoveEntity(creatureDataId, entity))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.AddPendingRemoveEntity] 实体添加到PendingRemoveEntityMap列表失败。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.AddPendingRemoveEntity] 实体添加到PendingRemoveEntityMap列表失败。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)creatureDataId)));
+			return false;
 		}
-		else
-		{
-			instance.RemoveEntity(creatureDataId, "AddDelayRemoveEntity 加入延迟删除列表");
-		}
+		instance.RemoveEntity(creatureDataId, "AddDelayRemoveEntity 加入延迟删除列表");
+		return true;
 	}
 
 	public bool CheckDelayRemove(long creatureDataId, EntityConfigType configType, int configId)
@@ -4263,7 +4172,7 @@ public class CreatureController : ControllerBase
 		long? num = ((Entity)entity.Entity).GetComponent<CreatureDataComponent>()?.GetCreatureDataId();
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[CreatureController.DelayRemoveEntityFinished] CreatureDataId无效, 延迟删除失败。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)num)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[CreatureController.DelayRemoveEntityFinished] CreatureDataId无效, 延迟删除失败。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)num)));
 		}
 		else if (GlobalData.Networking())
 		{
@@ -4301,7 +4210,7 @@ public class CreatureController : ControllerBase
 		{
 			MonsterBoomPush val = MonsterBoomPush.Create();
 			val.Delay = delay;
-			CombatNet.Instance.Send((EPushMessageId)25242, (Entity)(object)entity.Entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)21836, (Entity)(object)entity.Entity, (IMessage)(object)val);
 		}
 	}
 
@@ -4597,7 +4506,7 @@ public class CreatureController : ControllerBase
 		EntityIsVisiblePush val = EntityIsVisiblePush.Create();
 		val.Id = component.GetCreatureDataId();
 		val.IsVisible = visible;
-		CombatNet.Instance.Send((EPushMessageId)29093, entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)20011, entity, (IMessage)(object)val);
 	}
 
 	private void MotorIsEnableRequest(Entity entity, bool enable)
@@ -4606,7 +4515,7 @@ public class CreatureController : ControllerBase
 		MotorIsEnablePush val = MotorIsEnablePush.Create();
 		val.Id = component.GetCreatureDataId();
 		val.IsEnable = enable;
-		CombatNet.Instance.Send((EPushMessageId)16848, entity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)16614, entity, (IMessage)(object)val);
 	}
 
 	private void ActorIsVisibleRequest(Entity entity, bool visible)
@@ -4617,7 +4526,7 @@ public class CreatureController : ControllerBase
 			ActorVisiblePush val = ActorVisiblePush.Create();
 			val.Id = component.GetCreatureDataId();
 			val.IsActorVisible = visible;
-			CombatNet.Instance.Send((EPushMessageId)16875, entity, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)15533, entity, (IMessage)(object)val);
 		}
 	}
 
@@ -4684,7 +4593,7 @@ public class CreatureController : ControllerBase
 	{
 		VfxNpcPatrolFinishRequest val = VfxNpcPatrolFinishRequest.Create();
 		val.EntityId = creatureId;
-		Net.Instance.Call((ERequestMessageId)26210, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22801, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -4693,7 +4602,7 @@ public class CreatureController : ControllerBase
 			VfxNpcPatrolFinishResponse val2 = (VfxNpcPatrolFinishResponse)msg;
 			if (val2 != null && (int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 16241);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 26920);
 			}
 		}), 0);
 	}
@@ -4746,13 +4655,13 @@ public class CreatureController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureId", message.TargetEntityId);
 			buffer[1] = ("EntityId", entityId);
-			instance.Error((ELogModule)81, (ELogAuthor)21, "修改对象阵营时对象已经不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)21, "修改对象阵营时对象已经不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		CharacterActorComponent component = entity.GetComponent<CharacterActorComponent>();
 		if (component == null || !((EntityComponent)component).Valid)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)21, "修改对象阵营时不存在CharacterActorComponent", new ReadOnlySpan<(string, object)>(("CreatureId", (object)message.TargetEntityId)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)21, "修改对象阵营时不存在CharacterActorComponent", new ReadOnlySpan<(string, object)>(("CreatureId", (object)message.TargetEntityId)));
 			return;
 		}
 		ECamp camp = component.Actor.Camp;
@@ -4868,7 +4777,6 @@ public class CreatureController : ControllerBase
 
 	private void RequestCreateClientEntities(List<int> pbDataIds)
 	{
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 		List<int> list = new List<int>();
 		foreach (int pbDataId in pbDataIds)
 		{
@@ -4881,7 +4789,7 @@ public class CreatureController : ControllerBase
 		if (list.Count != 0)
 		{
 			Log.Instance.Info((ELogModule)9, (ELogAuthor)3, "[ClientEntity] 重新发起客户端实体创建", new ReadOnlySpan<(string, object)>(("PbDataIds", (object)string.Join(",", list))));
-			UniTaskExtensions.Forget(ApplySceneClientEntityIncIdRequest(list, fromCache: true));
+			ApplySceneClientEntityIncIdRequest(list, fromCache: true);
 		}
 	}
 
@@ -4903,14 +4811,14 @@ public class CreatureController : ControllerBase
 
 	private void OnClientEntityStreamingStateChanged(in TArray<int>? pbDataIds, EClientEntityStreamingState state)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
 		if (pbDataIds == null)
 		{
 			return;
 		}
+		CreatureModel instance = CreatureModel.Instance;
 		List<int> list = new List<int>();
 		Enumerator<int> enumerator = pbDataIds.GetEnumerator();
 		try
@@ -4918,7 +4826,7 @@ public class CreatureController : ControllerBase
 			while (enumerator.MoveNext())
 			{
 				int current = enumerator.Current;
-				ClientEntityInfo clientEntityInfo = CreatureModel.Instance.GetClientEntityInfo(current);
+				ClientEntityInfo clientEntityInfo = instance.GetClientEntityInfo(current);
 				if ((int)state == 0)
 				{
 					if (clientEntityInfo == null)
@@ -4928,15 +4836,26 @@ public class CreatureController : ControllerBase
 							list.Add(current);
 						}
 					}
-					else
+					else if (!clientEntityInfo.IsStreaming)
 					{
-						clientEntityInfo.UpdateFlag(EClientEntityFlag.Streaming);
+						clientEntityInfo.SetStreaming(streaming: true);
+						if (clientEntityInfo.CreatureDataId == 0L && !clientEntityInfo.IsServerEntity)
+						{
+							list.Add(current);
+						}
 					}
 				}
 				else
 				{
-					clientEntityInfo?.RemoveFlag(EClientEntityFlag.Streaming);
-					TryRemoveClientEntity(current, "[ClientEntity] OnClientEntityStreamingStateChanged");
+					clientEntityInfo?.SetStreaming(streaming: false);
+					if (clientEntityInfo == null || !GameModeModel.Instance.MapDone || instance.LeavingLevel || !Net.Instance.UseBudget)
+					{
+						TryRemoveClientEntity(current, "[ClientEntity] OnClientEntityStreamingStateChanged");
+					}
+					else
+					{
+						ClientEntityStreamingRemovals.Enqueue((current, clientEntityInfo, clientEntityInfo.StreamingVersion));
+					}
 				}
 			}
 		}
@@ -4946,7 +4865,33 @@ public class CreatureController : ControllerBase
 		}
 		if (list.Count > 0)
 		{
-			UniTaskExtensions.Forget(ApplySceneClientEntityIncIdRequest(list));
+			ApplySceneClientEntityIncIdRequest(list);
+		}
+	}
+
+	internal int GetClientEntityStreamingRemovalCount()
+	{
+		return ClientEntityStreamingRemovals.Count;
+	}
+
+	internal void ConsumeClientEntityStreamingRemoval()
+	{
+		if (!ClientEntityStreamingRemovals.TryDequeue(out (int, ClientEntityInfo, int) result))
+		{
+			return;
+		}
+		var (num, clientEntityInfo, num2) = result;
+		if (CreatureModel.Instance.GetClientEntityInfo(num) != clientEntityInfo || clientEntityInfo.StreamingVersion != num2 || clientEntityInfo.IsStreaming || clientEntityInfo.IsServerEntity)
+		{
+			return;
+		}
+		try
+		{
+			TryRemoveClientEntity(num, "[ClientEntity] OnClientEntityStreamingStateChanged");
+		}
+		catch (Exception ex)
+		{
+			Log.Instance.ErrorWithStack((ELogModule)9, (ELogAuthor)3, "[ClientEntity] 流送移除失败", ex, new ReadOnlySpan<(string, object)>(("PbDataId", (object)num)));
 		}
 	}
 
@@ -5064,36 +5009,130 @@ public class CreatureController : ControllerBase
 		foreach (int item in new List<int>(allClientEntityInfos.Keys))
 		{
 			ClientEntityInfo clientEntityInfo = CreatureModel.Instance.GetClientEntityInfo(item);
-			if (clientEntityInfo != null)
+			if (clientEntityInfo == null)
 			{
-				long creatureDataId = clientEntityInfo.CreatureDataId;
-				if (CreatureModel.Instance.CacheClientEntity(item))
-				{
-					Log instance = Log.Instance;
-					_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-					buffer[0] = ("PbDataId", item);
-					buffer[1] = ("CreatureDataId", creatureDataId);
-					buffer[2] = ("Context", context);
-					instance.Info((ELogModule)9, (ELogAuthor)3, "[ClientEntity] 缓存客户端实体", (ReadOnlySpan<(string, object)>)buffer);
-				}
+				continue;
+			}
+			if (!clientEntityInfo.IsStreaming && !clientEntityInfo.IsServerEntity)
+			{
+				CreatureModel.Instance.RemoveClientEntity(item);
+				continue;
+			}
+			long creatureDataId = clientEntityInfo.CreatureDataId;
+			if (CreatureModel.Instance.CacheClientEntity(item))
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("PbDataId", item);
+				buffer[1] = ("CreatureDataId", creatureDataId);
+				buffer[2] = ("Context", context);
+				instance.Info((ELogModule)9, (ELogAuthor)3, "[ClientEntity] 缓存客户端实体", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CApplySceneClientEntityIncIdRequest_003Ed__143))]
-	public UniTask ApplySceneClientEntityIncIdRequest(List<int> pbDataIds, bool fromCache = false)
+	private void ApplySceneClientEntityIncIdRequest(List<int> pbDataIds, bool fromCache = false)
 	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003CApplySceneClientEntityIncIdRequest_003Ed__143 obj = default;
-		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
-		obj._003C_003E4__this = this;
-		obj.pbDataIds = pbDataIds;
-		obj.fromCache = fromCache;
-		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CApplySceneClientEntityIncIdRequest_003Ed__143>(ref obj);
-		return obj._003C_003Et__builder.Task;
+		int generation = ClientEntityStreamingGeneration;
+		ApplySceneClientEntityIncIdRequest val = ApplySceneClientEntityIncIdRequest.Create();
+		Dictionary<int, (ClientEntityInfo Info, int StreamingVersion)> requestedEntities = new Dictionary<int, (ClientEntityInfo, int)>(pbDataIds.Count);
+		foreach (int pbDataId in pbDataIds)
+		{
+			ClientEntityInfo clientEntityInfo = CreatureModel.Instance.GetClientEntityInfo(pbDataId);
+			if (clientEntityInfo != null && clientEntityInfo.IsStreaming && requestedEntities.TryAdd(pbDataId, (clientEntityInfo, clientEntityInfo.StreamingVersion)))
+			{
+				val.EntityConfigId.Add(pbDataId);
+			}
+		}
+		if (val.EntityConfigId.Count == 0)
+		{
+			return;
+		}
+		Net.Instance.Call((ERequestMessageId)24841, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? message, CallbackStatus? status) =>
+		{
+			//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Invalid comparison between Unknown and I4
+			//IL_011a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+			if (status != null)
+			{
+				status.IsFinished = true;
+			}
+			if (generation == ClientEntityStreamingGeneration)
+			{
+				ApplySceneClientEntityIncIdResponse val2 = (ApplySceneClientEntityIncIdResponse)(object)((message is ApplySceneClientEntityIncIdResponse) ? message : null);
+				if (val2 == null)
+				{
+					Log.Instance.Error((ELogModule)9, (ELogAuthor)3, "[ClientEntity] ApplySceneClientEntityIncIdResponse无效", new ReadOnlySpan<(string, object)>(("PbDataIds", (object)string.Join(",", pbDataIds))));
+				}
+				else if ((int)val2.ErrorCode != 0)
+				{
+					if ((int)val2.ErrorCode == 1)
+					{
+						Log instance = Log.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+						buffer[0] = ("PbDataIds", string.Join(",", pbDataIds));
+						buffer[1] = ("ErrorCode", val2.ErrorCode);
+						instance.Warn((ELogModule)9, (ELogAuthor)3, "[ClientEntity] ApplySceneClientEntityIncIdResponse收到RequestParamError的错误码", (ReadOnlySpan<(string, object)>)buffer);
+					}
+					else
+					{
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28797);
+					}
+				}
+				else
+				{
+					Nullable instanceDungeon = GameModeModel.Instance.InstanceDungeon;
+					int? num;
+					if (!instanceDungeon.HasValue)
+					{
+						num = null;
+					}
+					else
+					{
+						InstanceDungeon valueOrDefault = instanceDungeon.GetValueOrDefault();
+						num = valueOrDefault.Id;
+					}
+					int? num2 = num;
+					if (num2 != val2.InstId)
+					{
+						Log instance2 = Log.Instance;
+						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+						buffer2[0] = ("CurrentInstanceId", num2);
+						buffer2[1] = ("response.InstanceId", val2.InstId);
+						instance2.Error((ELogModule)9, (ELogAuthor)3, "[ClientEntity] ApplySceneClientEntityIncIdResponse的InstanceId和当前场景不匹配", (ReadOnlySpan<(string, object)>)buffer2);
+					}
+					else
+					{
+						int i = ((status != null) ? status.CallbackCount : 0);
+						int num3 = ((status != null && GameModeModel.Instance.MapDone) ? Math.Min(i + 1, val2.ClientEntityInfo.Count) : val2.ClientEntityInfo.Count);
+						if (status != null)
+						{
+							status.IsFinished = num3 == val2.ClientEntityInfo.Count;
+						}
+						for (; i < num3; i++)
+						{
+							ClientEntityInfoPb val3 = val2.ClientEntityInfo[i];
+							if (requestedEntities.TryGetValue(val3.EntityConfigId, out (ClientEntityInfo, int) value) && CreatureModel.Instance.GetClientEntityInfo(val3.EntityConfigId) == value.Item1 && value.Item1.StreamingVersion == value.Item2 && value.Item1.IsStreaming)
+							{
+								var (clientEntityInfo2, _) = value;
+								if (!clientEntityInfo2.IsClientEntity && !clientEntityInfo2.IsServerEntity)
+								{
+									clientEntityInfo2.SetCreatureDataId(val3.IncId);
+									if (val3.IsClientEntityConfig && !val3.ServerRealExist)
+									{
+										CreateClientEntity(val3.EntityConfigId, val3.IncId, clientEntityInfo2, fromCache);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}), 0);
 	}
 
 	public void CreateClientEntity(int pbDataId, long creatureDataId, ClientEntityInfo clientEntityInfo, bool fromCache = false)

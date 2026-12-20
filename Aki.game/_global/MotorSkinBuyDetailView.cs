@@ -44,7 +44,7 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__20 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -79,7 +79,7 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__20>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__21>(ref val2, ref this);
 						return;
 					}
 				}
@@ -119,6 +119,8 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 			this.SetStateMachine(stateMachine);
 		}
 	}
+
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
 
 	private const int DEFAULT_MOTOR_SKIN_ID = 89200000;
 
@@ -213,17 +215,17 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__20))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__21))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__20 obj = default;
+		_003COnBeforeStartAsync_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -266,15 +268,19 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 		return new SkinRewardItemGrid();
 	}
 
-	protected override void OnHandleLoadScene()
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
 	{
-		InitMotorModel();
-		InitCameraInputData();
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+			MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(VehicleSkeletalHandle, isEnabled: true);
+			InitMotorModel();
+			InitCameraInputData();
+		}
 	}
 
 	private void InitMotorModel()
 	{
-		MotorcycleUiModelUtil.Instance.CreateMotor();
 		HandleMotorShowByRewardList();
 	}
 
@@ -306,7 +312,7 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 		}
 		if (num != 0)
 		{
-			MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(num);
+			MotorcycleUiModelUtil.Instance.LoadMotorBySkinId(VehicleSkeletalHandle, num);
 			return;
 		}
 		MotorcycleUiModelParam param = new MotorcycleUiModelParam
@@ -315,7 +321,7 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 			StickerIds = list.ToArray(),
 			DecorationIds = list2.ToArray()
 		};
-		MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+		MotorcycleUiModelUtil.Instance.LoadMotorByParam(VehicleSkeletalHandle, param);
 	}
 
 	public void InitCameraInputData()
@@ -342,10 +348,16 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 		}
 	}
 
+	protected override void OnBeforeDestroy()
+	{
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
+	}
+
 	protected override void OnBeforeShow()
 	{
-		MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(isEnabled: true);
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+		MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(VehicleSkeletalHandle, isEnabled: true);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
 		HandleMotorShowByRewardList();
 		RefreshView();
 	}
@@ -527,14 +539,9 @@ public class MotorSkinBuyDetailView(UiViewInfo viewInfo) : UiTickViewBase(viewIn
 	protected override void OnBeforeHide()
 	{
 		CameraInputBinding.Unbind();
-		MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(isEnabled: false);
-		MotorcycleUiModelUtil.Instance.ClearMotorBuff();
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: false);
-	}
-
-	protected override void OnHandleReleaseScene()
-	{
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
+		MotorcycleUiModelUtil.Instance.SetSoarWingEnabled(VehicleSkeletalHandle, isEnabled: false);
+		MotorcycleUiModelUtil.Instance.ClearMotorBuff(VehicleSkeletalHandle);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: false);
 	}
 
 	private void OnCloseView()

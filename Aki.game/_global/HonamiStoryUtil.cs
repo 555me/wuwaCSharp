@@ -438,11 +438,11 @@ public class HonamiStoryUtil
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("消耗组", costGroup);
 			buffer[1] = ("当前危险等级", dangerLevel);
-			instance.Warn((ELogModule)284, (ELogAuthor)94, "根据消耗组获取稳定值 未匹配到危险等级", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)287, (ELogAuthor)94, "根据消耗组获取稳定值 未匹配到危险等级", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)284, (ELogAuthor)94, "根据消耗组获取稳定值", new ReadOnlySpan<(string, object)>(("未配置的消耗组", (object)costGroup)));
+			Log.Instance.Warn((ELogModule)287, (ELogAuthor)94, "根据消耗组获取稳定值", new ReadOnlySpan<(string, object)>(("未配置的消耗组", (object)costGroup)));
 		}
 		return 0;
 	}

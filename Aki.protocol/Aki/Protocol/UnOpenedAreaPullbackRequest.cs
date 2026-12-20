@@ -13,13 +13,13 @@ public sealed class UnOpenedAreaPullbackRequest : IMessage<UnOpenedAreaPullbackR
 
 	private int _hasBits0;
 
-	public const int ReasonFieldNumber = 2;
+	public const int ReasonFieldNumber = 15;
 
 	private static readonly TeleportReason ReasonDefaultValue;
 
 	private TeleportReason reason_;
 
-	public const int TransferEffectIdFieldNumber = 4;
+	public const int TransferEffectIdFieldNumber = 10;
 
 	private static readonly int TransferEffectIdDefaultValue;
 
@@ -39,7 +39,7 @@ public sealed class UnOpenedAreaPullbackRequest : IMessage<UnOpenedAreaPullbackR
 	{
 		get
 		{
-			if ((_hasBits0 & 1) != 0)
+			if ((_hasBits0 & 2) != 0)
 			{
 				return reason_;
 			}
@@ -47,14 +47,14 @@ public sealed class UnOpenedAreaPullbackRequest : IMessage<UnOpenedAreaPullbackR
 		}
 		set
 		{
-			_hasBits0 |= 1;
+			_hasBits0 |= 2;
 			reason_ = value;
 		}
 	}
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
-	public bool HasReason => (_hasBits0 & 1) != 0;
+	public bool HasReason => (_hasBits0 & 2) != 0;
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
@@ -62,7 +62,7 @@ public sealed class UnOpenedAreaPullbackRequest : IMessage<UnOpenedAreaPullbackR
 	{
 		get
 		{
-			if ((_hasBits0 & 2) != 0)
+			if ((_hasBits0 & 1) != 0)
 			{
 				return transferEffectId_;
 			}
@@ -70,14 +70,14 @@ public sealed class UnOpenedAreaPullbackRequest : IMessage<UnOpenedAreaPullbackR
 		}
 		set
 		{
-			_hasBits0 |= 2;
+			_hasBits0 |= 1;
 			transferEffectId_ = value;
 		}
 	}
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
-	public bool HasTransferEffectId => (_hasBits0 & 2) != 0;
+	public bool HasTransferEffectId => (_hasBits0 & 1) != 0;
 
 	public static UnOpenedAreaPullbackRequest Create()
 	{
@@ -112,14 +112,14 @@ public sealed class UnOpenedAreaPullbackRequest : IMessage<UnOpenedAreaPullbackR
 	[GeneratedCode("protoc", null)]
 	public void ClearReason()
 	{
-		_hasBits0 &= -2;
+		_hasBits0 &= -3;
 	}
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public void ClearTransferEffectId()
 	{
-		_hasBits0 &= -3;
+		_hasBits0 &= -2;
 	}
 
 	[DebuggerNonUserCode]
@@ -190,15 +190,15 @@ public sealed class UnOpenedAreaPullbackRequest : IMessage<UnOpenedAreaPullbackR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HasReason)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)Reason);
-		}
 		if (HasTransferEffectId)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(TransferEffectId);
+		}
+		if (HasReason)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -263,11 +263,11 @@ public sealed class UnOpenedAreaPullbackRequest : IMessage<UnOpenedAreaPullbackR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				Reason = (TeleportReason)input.ReadEnum();
-				break;
-			case 32u:
+			case 80u:
 				TransferEffectId = input.ReadInt32();
+				break;
+			case 120u:
+				Reason = (TeleportReason)input.ReadEnum();
 				break;
 			}
 		}

@@ -15,7 +15,7 @@ public abstract class UiViewBase : UiPanelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CClearAsync_003Ed__118 : IAsyncStateMachine
+	private struct _003CClearAsync_003Ed__121 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -53,7 +53,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CClearAsync_003Ed__118>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CClearAsync_003Ed__121>(ref val, ref this);
 						return;
 					}
 				}
@@ -72,7 +72,7 @@ public abstract class UiViewBase : UiPanelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Name", CS_0024_003C_003E8__locals6.GetType().Name);
 					buffer[1] = ("ComponentId", CS_0024_003C_003E8__locals6.ComponentId);
-					instance.Info((ELogModule)191, (ELogAuthor)10, "[Clear] 完成销毁的界面", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)194, (ELogAuthor)10, "[Clear] 完成销毁的界面", (ReadOnlySpan<(string, object)>)buffer);
 				});
 			}
 			catch (Exception exception)
@@ -342,7 +342,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadScene_003Ed__113 : IAsyncStateMachine
+	private struct _003CLoadScene_003Ed__116 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -400,7 +400,7 @@ public abstract class UiViewBase : UiPanelBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__113>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__116>(ref val, ref this);
 							return;
 						}
 						goto IL_0088;
@@ -417,7 +417,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__113>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__116>(ref val, ref this);
 						return;
 					}
 					goto IL_017b;
@@ -450,7 +450,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__113>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadScene_003Ed__116>(ref val, ref this);
 						return;
 					}
 					break;
@@ -490,7 +490,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeShowAsync_003Ed__75 : IAsyncStateMachine
+	private struct _003COnBeforeShowAsync_003Ed__78 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -524,7 +524,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeShowAsync_003Ed__75>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeShowAsync_003Ed__78>(ref val2, ref this);
 						return;
 					}
 				}
@@ -567,7 +567,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeShowAsyncImplement_003Ed__73 : IAsyncStateMachine
+	private struct _003COnBeforeShowAsyncImplement_003Ed__76 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -609,7 +609,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeShowAsyncImplement_003Ed__73>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeShowAsyncImplement_003Ed__76>(ref val2, ref this);
 						return;
 					}
 				}
@@ -661,7 +661,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnCreateAsyncImplementImplement_003Ed__69 : IAsyncStateMachine
+	private struct _003COnCreateAsyncImplementImplement_003Ed__72 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -703,7 +703,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnDestroyAsyncImplementImplement_003Ed__87 : IAsyncStateMachine
+	private struct _003COnDestroyAsyncImplementImplement_003Ed__90 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -751,7 +751,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnHideAsyncImplementImplement_003Ed__83 : IAsyncStateMachine
+	private struct _003COnHideAsyncImplementImplement_003Ed__86 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -828,7 +828,7 @@ public abstract class UiViewBase : UiPanelBase
 							{
 								num = (_003C_003E1__state = 0);
 								_003C_003Eu__1 = val;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnHideAsyncImplementImplement_003Ed__83>(ref val, ref this);
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnHideAsyncImplementImplement_003Ed__86>(ref val, ref this);
 								return;
 							}
 							goto IL_00dd;
@@ -843,7 +843,7 @@ public abstract class UiViewBase : UiPanelBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnHideAsyncImplementImplement_003Ed__83>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnHideAsyncImplementImplement_003Ed__86>(ref val, ref this);
 							return;
 						}
 						goto IL_015c;
@@ -876,7 +876,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnHideAsyncImplementImplement_003Ed__83>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnHideAsyncImplementImplement_003Ed__86>(ref val, ref this);
 						return;
 					}
 					break;
@@ -917,7 +917,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnShowAsyncImplementImplement_003Ed__77 : IAsyncStateMachine
+	private struct _003COnShowAsyncImplementImplement_003Ed__80 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -980,7 +980,7 @@ public abstract class UiViewBase : UiPanelBase
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val2;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnShowAsyncImplementImplement_003Ed__77>(ref val2, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnShowAsyncImplementImplement_003Ed__80>(ref val2, ref this);
 									return;
 								}
 								goto IL_012f;
@@ -998,7 +998,7 @@ public abstract class UiViewBase : UiPanelBase
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val2;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnShowAsyncImplementImplement_003Ed__77>(ref val2, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnShowAsyncImplementImplement_003Ed__80>(ref val2, ref this);
 							return;
 						}
 					}
@@ -1150,7 +1150,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayViewCloseSequenceAsync_003Ed__91 : IAsyncStateMachine
+	private struct _003CPlayViewCloseSequenceAsync_003Ed__94 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1192,7 +1192,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayViewCloseSequenceAsync_003Ed__91>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayViewCloseSequenceAsync_003Ed__94>(ref val, ref this);
 						return;
 					}
 					goto IL_0078;
@@ -1233,7 +1233,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayViewHideSequenceAsync_003Ed__92 : IAsyncStateMachine
+	private struct _003CPlayViewHideSequenceAsync_003Ed__95 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1275,7 +1275,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayViewHideSequenceAsync_003Ed__92>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayViewHideSequenceAsync_003Ed__95>(ref val, ref this);
 						return;
 					}
 					goto IL_0078;
@@ -1316,7 +1316,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPlayViewSequenceAsync_003Ed__50 : IAsyncStateMachine
+	private struct _003CPlayViewSequenceAsync_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1330,15 +1330,15 @@ public abstract class UiViewBase : UiPanelBase
 
 		private void MoveNext()
 		{
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			UiViewBase uiViewBase = _003C_003E4__this;
 			try
@@ -1346,13 +1346,13 @@ public abstract class UiViewBase : UiPanelBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					UniTask val = uiViewBase.PlaySequenceAsync(sequenceName, (uiViewBase.ViewInfo.Type & (ELayerType.Normal | ELayerType.Plot | ELayerType.Pop)) > (ELayerType)0);
+					UniTask val = uiViewBase.PlaySequenceAsync(sequenceName, (uiViewBase.ViewInfo.Type & (ELayerType.Normal | ELayerType.Plot | ELayerType.Pop)) > (ELayerType)0, playReverse: false, uiViewBase.ViewSequencePlayRate);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayViewSequenceAsync_003Ed__50>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CPlayViewSequenceAsync_003Ed__52>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1395,7 +1395,7 @@ public abstract class UiViewBase : UiPanelBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CReleaseScene_003Ed__114 : IAsyncStateMachine
+	private struct _003CReleaseScene_003Ed__117 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1452,7 +1452,7 @@ public abstract class UiViewBase : UiPanelBase
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseScene_003Ed__114>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseScene_003Ed__117>(ref val, ref this);
 							return;
 						}
 						goto IL_0081;
@@ -1469,7 +1469,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseScene_003Ed__114>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseScene_003Ed__117>(ref val, ref this);
 						return;
 					}
 					goto IL_0160;
@@ -1503,7 +1503,7 @@ public abstract class UiViewBase : UiPanelBase
 					{
 						num = (_003C_003E1__state = 2);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseScene_003Ed__114>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CReleaseScene_003Ed__117>(ref val, ref this);
 						return;
 					}
 					break;
@@ -1592,6 +1592,8 @@ public abstract class UiViewBase : UiPanelBase
 	public bool SkipRemoveBlackScreen;
 
 	public bool IsQueueView => ViewInfo.SortIndex >= 0;
+
+	protected virtual float? ViewSequencePlayRate => null;
 
 	protected UiViewBase(UiViewInfo viewInfo)
 	{
@@ -1798,21 +1800,26 @@ public abstract class UiViewBase : UiPanelBase
 
 	private void PlayViewSequence(string sequenceName, Action? onStop = null)
 	{
-		PlaySequence(sequenceName, onStop, (ViewInfo.Type & (ELayerType.Normal | ELayerType.Plot | ELayerType.Pop)) > (ELayerType)0);
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		UniTaskExtensions.ContinueWith(PlayViewSequenceAsync(sequenceName), (Action)(() =>
+		{
+			onStop?.Invoke();
+		}));
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayViewSequenceAsync_003Ed__50))]
+	[AsyncStateMachine(typeof(_003CPlayViewSequenceAsync_003Ed__52))]
 	private UniTask PlayViewSequenceAsync(string sequenceName)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayViewSequenceAsync_003Ed__50 obj = default;
+		_003CPlayViewSequenceAsync_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.sequenceName = sequenceName;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayViewSequenceAsync_003Ed__50>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayViewSequenceAsync_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1874,6 +1881,11 @@ public abstract class UiViewBase : UiPanelBase
 	public void RefreshUiBlurBehaviour()
 	{
 		UiBlurBehaviour?.RefreshBlur();
+	}
+
+	public bool IsPartialBlurActive()
+	{
+		return UiBlurBehaviour?.IsCurrentViewPartialBlurActive() ?? false;
 	}
 
 	public UUIItem GetBlurRootItem()
@@ -1962,16 +1974,16 @@ public abstract class UiViewBase : UiPanelBase
 		ChildPopView?.SetViewPermanent();
 	}
 
-	[AsyncStateMachine(typeof(_003COnCreateAsyncImplementImplement_003Ed__69))]
+	[AsyncStateMachine(typeof(_003COnCreateAsyncImplementImplement_003Ed__72))]
 	protected override UniTask OnCreateAsyncImplementImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		_003COnCreateAsyncImplementImplement_003Ed__69 obj = default;
+		_003COnCreateAsyncImplementImplement_003Ed__72 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnCreateAsyncImplementImplement_003Ed__69>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnCreateAsyncImplementImplement_003Ed__72>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2007,17 +2019,17 @@ public abstract class UiViewBase : UiPanelBase
 	{
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeShowAsyncImplement_003Ed__73))]
+	[AsyncStateMachine(typeof(_003COnBeforeShowAsyncImplement_003Ed__76))]
 	protected override UniTask OnBeforeShowAsyncImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeShowAsyncImplement_003Ed__73 obj = default;
+		_003COnBeforeShowAsyncImplement_003Ed__76 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeShowAsyncImplement_003Ed__73>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeShowAsyncImplement_003Ed__76>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2027,17 +2039,17 @@ public abstract class UiViewBase : UiPanelBase
 		return UniTask.CompletedTask;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeShowAsync_003Ed__75))]
+	[AsyncStateMachine(typeof(_003COnBeforeShowAsync_003Ed__78))]
 	private UniTask OnBeforeShowAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeShowAsync_003Ed__75 obj = default;
+		_003COnBeforeShowAsync_003Ed__78 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeShowAsync_003Ed__75>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeShowAsync_003Ed__78>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2048,17 +2060,17 @@ public abstract class UiViewBase : UiPanelBase
 		ApplyPerformanceLimit();
 	}
 
-	[AsyncStateMachine(typeof(_003COnShowAsyncImplementImplement_003Ed__77))]
+	[AsyncStateMachine(typeof(_003COnShowAsyncImplementImplement_003Ed__80))]
 	protected override UniTask OnShowAsyncImplementImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnShowAsyncImplementImplement_003Ed__77 obj = default;
+		_003COnShowAsyncImplementImplement_003Ed__80 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnShowAsyncImplementImplement_003Ed__77>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnShowAsyncImplementImplement_003Ed__80>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2132,17 +2144,17 @@ public abstract class UiViewBase : UiPanelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnHideAsyncImplementImplement_003Ed__83))]
+	[AsyncStateMachine(typeof(_003COnHideAsyncImplementImplement_003Ed__86))]
 	protected override UniTask OnHideAsyncImplementImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnHideAsyncImplementImplement_003Ed__83 obj = default;
+		_003COnHideAsyncImplementImplement_003Ed__86 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnHideAsyncImplementImplement_003Ed__83>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnHideAsyncImplementImplement_003Ed__86>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2184,17 +2196,17 @@ public abstract class UiViewBase : UiPanelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__87))]
+	[AsyncStateMachine(typeof(_003COnDestroyAsyncImplementImplement_003Ed__90))]
 	protected override UniTask OnDestroyAsyncImplementImplement()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnDestroyAsyncImplementImplement_003Ed__87 obj = default;
+		_003COnDestroyAsyncImplementImplement_003Ed__90 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__87>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnDestroyAsyncImplementImplement_003Ed__90>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2226,31 +2238,31 @@ public abstract class UiViewBase : UiPanelBase
 		AddChild(UiManager.Instance.GetView(childViewId));
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayViewCloseSequenceAsync_003Ed__91))]
+	[AsyncStateMachine(typeof(_003CPlayViewCloseSequenceAsync_003Ed__94))]
 	private UniTask PlayViewCloseSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayViewCloseSequenceAsync_003Ed__91 obj = default;
+		_003CPlayViewCloseSequenceAsync_003Ed__94 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayViewCloseSequenceAsync_003Ed__91>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayViewCloseSequenceAsync_003Ed__94>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CPlayViewHideSequenceAsync_003Ed__92))]
+	[AsyncStateMachine(typeof(_003CPlayViewHideSequenceAsync_003Ed__95))]
 	private UniTask PlayViewHideSequenceAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPlayViewHideSequenceAsync_003Ed__92 obj = default;
+		_003CPlayViewHideSequenceAsync_003Ed__95 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPlayViewHideSequenceAsync_003Ed__92>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPlayViewHideSequenceAsync_003Ed__95>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2345,31 +2357,31 @@ public abstract class UiViewBase : UiPanelBase
 		return false;
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadScene_003Ed__113))]
+	[AsyncStateMachine(typeof(_003CLoadScene_003Ed__116))]
 	public virtual UniTask LoadScene()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadScene_003Ed__113 obj = default;
+		_003CLoadScene_003Ed__116 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadScene_003Ed__113>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadScene_003Ed__116>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CReleaseScene_003Ed__114))]
+	[AsyncStateMachine(typeof(_003CReleaseScene_003Ed__117))]
 	public virtual UniTask ReleaseScene()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CReleaseScene_003Ed__114 obj = default;
+		_003CReleaseScene_003Ed__117 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CReleaseScene_003Ed__114>(ref obj);
+		obj._003C_003Et__builder.Start<_003CReleaseScene_003Ed__117>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2400,17 +2412,17 @@ public abstract class UiViewBase : UiPanelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CClearAsync_003Ed__118))]
+	[AsyncStateMachine(typeof(_003CClearAsync_003Ed__121))]
 	public UniTask ClearAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CClearAsync_003Ed__118 obj = default;
+		_003CClearAsync_003Ed__121 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CClearAsync_003Ed__118>(ref obj);
+		obj._003C_003Et__builder.Start<_003CClearAsync_003Ed__121>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

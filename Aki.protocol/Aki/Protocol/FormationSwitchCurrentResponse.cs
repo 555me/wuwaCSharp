@@ -11,11 +11,11 @@ public sealed class FormationSwitchCurrentResponse : IMessage<FormationSwitchCur
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurrentIdFieldNumber = 14;
+	public const int CurrentIdFieldNumber = 15;
 
 	private int currentId_;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
@@ -153,12 +153,12 @@ public sealed class FormationSwitchCurrentResponse : IMessage<FormationSwitchCur
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (CurrentId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(CurrentId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class FormationSwitchCurrentResponse : IMessage<FormationSwitchCur
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 112u:
+			case 120u:
 				CurrentId = input.ReadInt32();
 				break;
 			}

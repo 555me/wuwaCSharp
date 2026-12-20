@@ -11,11 +11,11 @@ public sealed class RoleTrainResponse : IMessage<RoleTrainResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int GreatSuccFieldNumber = 3;
+	public const int GreatSuccFieldNumber = 1;
 
 	private bool greatSucc_;
 
@@ -153,12 +153,12 @@ public sealed class RoleTrainResponse : IMessage<RoleTrainResponse>, IMessage, I
 	{
 		if (GreatSucc)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(GreatSucc);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoleTrainResponse : IMessage<RoleTrainResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				GreatSucc = input.ReadBool();
 				break;
-			case 64u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

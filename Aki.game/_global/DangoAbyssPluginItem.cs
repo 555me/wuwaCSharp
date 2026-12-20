@@ -317,7 +317,7 @@ public class DangoAbyssPluginItem : UiPanelBase
 
 	private void OnUndeterminedClicked()
 	{
-		Log.Instance.Info((ELogModule)199, (ELogAuthor)76, $"OnToggleClick, {Index}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)202, (ELogAuthor)76, $"OnToggleClick, {Index}", default(ReadOnlySpan<(string, object)>));
 		int dangoId = ViewModel.GetDangoId();
 		if (DangoAbyssModel.Instance.GetDangoIfLock(dangoId))
 		{

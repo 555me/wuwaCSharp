@@ -21,11 +21,6 @@ public struct IModifyMediaConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IModifyMediaConfig GetRootAsIModifyMediaConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIModifyMediaConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IModifyMediaConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IModifyMediaConfig> CreateIModifyMediaConfig(FlatBufferBuilder builder, EModifyActorMediaType Type = EModifyActorMediaType.ChangeMediaPlayDA)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIModifyMediaConfig(builder);
-	}
-
-	public static void StartIModifyMediaConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EModifyActorMediaType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IModifyMediaConfig> EndIModifyMediaConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IModifyMediaConfig>(builder.EndTable());
-	}
-
-	public IModifyMediaConfigT UnPack()
-	{
-		IModifyMediaConfigT modifyMediaConfigT = new IModifyMediaConfigT();
-		UnPackTo(modifyMediaConfigT);
-		return modifyMediaConfigT;
-	}
-
-	public void UnPackTo(IModifyMediaConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IModifyMediaConfig> Pack(FlatBufferBuilder builder, IModifyMediaConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIModifyMediaConfig(builder, _o.Type);
 	}
 }

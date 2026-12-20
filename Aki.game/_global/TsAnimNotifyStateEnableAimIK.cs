@@ -180,7 +180,7 @@ public class TsAnimNotifyStateEnableAimIK : TsAnimNotifyStateBase, IUnrealUObjec
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Name", owner);
 				buffer[1] = ("location", owner.D_K2_GetActorLocation());
-				instance.Warn((ELogModule)84, (ELogAuthor)58, "No Entity for TsBaseCharacter ", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)86, (ELogAuthor)58, "No Entity for TsBaseCharacter ", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		return false;
@@ -242,7 +242,7 @@ public class TsAnimNotifyStateEnableAimIK : TsAnimNotifyStateBase, IUnrealUObjec
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Name", owner);
 				buffer[1] = ("location", owner.D_K2_GetActorLocation());
-				instance.Warn((ELogModule)84, (ELogAuthor)58, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)86, (ELogAuthor)58, "No Entity for TsBaseCharacter", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		return false;

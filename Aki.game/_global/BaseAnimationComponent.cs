@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aki.TDConfigMgr.Component;
 using CSharpScript.Game.Common.Event;
 using UnrealEngine;
 
@@ -491,7 +492,7 @@ public class BaseAnimationComponent : EntityComponent, IStaticVariableResetter
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("AssetName", ((UnrealUObject)ActorComp.Actor).GetName());
 					buffer[1] = ("AnimName", name);
-					instance.Warn((ELogModule)73, (ELogAuthor)30, "Npc移动相关动画资源错误使用了RootMotion", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)75, (ELogAuthor)30, "Npc移动相关动画资源错误使用了RootMotion", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -501,6 +502,8 @@ public class BaseAnimationComponent : EntityComponent, IStaticVariableResetter
 	{
 		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Expected I4, but got Unknown
 		CheckLinkAnimInstance();
 		ShellAnimInstanceInternal = Mesh.GetAnimInstance();
 		MainAnimInstanceInternal = Mesh.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines.Instance.ABP_BASE);
@@ -509,6 +512,13 @@ public class BaseAnimationComponent : EntityComponent, IStaticVariableResetter
 			MainAnimInstanceInternal = ShellAnimInstanceInternal;
 		}
 		SpecialAnimInstanceInternal = Mesh.GetLinkedAnimGraphInstanceByTag(CharacterNameDefines.Instance.ABP_SPECIAL);
+		ModelComponent? modelComponent = ActorComp.CreatureData.GetModelComponent();
+		int valueOrDefault = ((int?)((modelComponent != null) ? modelComponent.AbpAnimScheme : ((Nullable)null))).GetValueOrDefault();
+		UAnimInstance? mainAnimInstanceInternal = MainAnimInstanceInternal;
+		if (mainAnimInstanceInternal != null)
+		{
+			mainAnimInstanceInternal.SetAnimAssetVariantIndex(valueOrDefault, 0f);
+		}
 	}
 
 	protected void StartAnimInstance()

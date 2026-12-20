@@ -53,7 +53,7 @@ public class MonthCardController : UiControllerBase
 				if (num != 0)
 				{
 					MonthCardRequest val = MonthCardRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22235, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17398, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -77,7 +77,7 @@ public class MonthCardController : UiControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26286);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17751);
 					}
 				}
 			}
@@ -164,7 +164,7 @@ public class MonthCardController : UiControllerBase
 		buffer[0] = ("Count", count);
 		buffer[1] = ("itemId", itemId);
 		buffer[2] = ("remainDays", days);
-		instance.Info((ELogModule)65, (ELogAuthor)38, "MonthCard:【月卡每日奖励】信息推送 - MonthCardDailyRewardNotify", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)67, (ELogAuthor)38, "MonthCard:【月卡每日奖励】信息推送 - MonthCardDailyRewardNotify", (ReadOnlySpan<(string, object)>)buffer);
 		TItem value = new TItem(new InventoryDefine.GetItemData(itemId, 0), count);
 		MonthCardModel.Instance.ServerDailyReward = value;
 		MonthCardModel.Instance.CanShowDailyRewardView = true;
@@ -178,7 +178,7 @@ public class MonthCardController : UiControllerBase
 		//IL_0007: Expected Obj, but got Unknown
 		MonthCardUseNotify val = (MonthCardUseNotify)msg;
 		int days = val.Days;
-		Log.Instance.Info((ELogModule)65, (ELogAuthor)38, "MonthCard:【月卡购买通知】-MonthCardBuyNotify-信息推送", new ReadOnlySpan<(string, object)>(("remainDays", (object)days)));
+		Log.Instance.Info((ELogModule)67, (ELogAuthor)38, "MonthCard:【月卡购买通知】-MonthCardBuyNotify-信息推送", new ReadOnlySpan<(string, object)>(("remainDays", (object)days)));
 		TItem value = new TItem(new InventoryDefine.GetItemData(val.ItemId, 0), val.Count);
 		MonthCardModel.Instance.ServerOnceReward = value;
 		if (MonthCardModel.Instance.GetRemainDays() < 0)
@@ -268,14 +268,14 @@ public class MonthCardController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28994, (Action<IMessage, CallbackStatus>)OnReceiveDailyRewardNotify);
-		Net.Instance.Register((ENotifyMessageId)17882, (Action<IMessage, CallbackStatus>)OnMonthCardUse);
+		Net.Instance.Register((ENotifyMessageId)29224, (Action<IMessage, CallbackStatus>)OnReceiveDailyRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)29799, (Action<IMessage, CallbackStatus>)OnMonthCardUse);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28994);
-		Net.Instance.UnRegister((ENotifyMessageId)17882);
+		Net.Instance.UnRegister((ENotifyMessageId)29224);
+		Net.Instance.UnRegister((ENotifyMessageId)29799);
 	}
 
 	public static MonthCardController GetOrCreateInstance()

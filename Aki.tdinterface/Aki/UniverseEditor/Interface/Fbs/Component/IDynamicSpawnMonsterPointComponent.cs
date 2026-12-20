@@ -47,11 +47,6 @@ public struct IDynamicSpawnMonsterPointComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDynamicSpawnMonsterPointComponent GetRootAsIDynamicSpawnMonsterPointComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIDynamicSpawnMonsterPointComponent(_bb, default);
@@ -73,67 +68,5 @@ public struct IDynamicSpawnMonsterPointComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDynamicSpawnMonsterPointComponent> CreateIDynamicSpawnMonsterPointComponent(FlatBufferBuilder builder, bool Disabled = false, int TagId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTagId(builder, TagId);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIDynamicSpawnMonsterPointComponent(builder);
-	}
-
-	public static void StartIDynamicSpawnMonsterPointComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddTagId(FlatBufferBuilder builder, int tagId)
-	{
-		builder.AddInt(1, tagId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IDynamicSpawnMonsterPointComponent> EndIDynamicSpawnMonsterPointComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDynamicSpawnMonsterPointComponent>(builder.EndTable());
-	}
-
-	public IDynamicSpawnMonsterPointComponentT UnPack()
-	{
-		IDynamicSpawnMonsterPointComponentT dynamicSpawnMonsterPointComponentT = new IDynamicSpawnMonsterPointComponentT();
-		UnPackTo(dynamicSpawnMonsterPointComponentT);
-		return dynamicSpawnMonsterPointComponentT;
-	}
-
-	public void UnPackTo(IDynamicSpawnMonsterPointComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.TagId = TagId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IDynamicSpawnMonsterPointComponent> Pack(FlatBufferBuilder builder, IDynamicSpawnMonsterPointComponentT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDynamicSpawnMonsterPointComponent(builder, _o.Disabled, _o.TagId, _o.NullMask);
 	}
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using Aki.TDConfigMgr.Action;
 using AkiClient.Game.Aki.Data.Fight.UI;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.NewWorld.Character.Common.Component.Abilities.Follow;
@@ -49,6 +50,8 @@ public class BattleUiFormationData
 
 	private bool AutoSprintSettingInternal;
 
+	private ETeamDisplayModeInSkillOp TeamDisplayModeInteranl;
+
 	public bool AutoMovingSettingEnable
 	{
 		get
@@ -77,6 +80,28 @@ public class BattleUiFormationData
 			{
 				AutoSprintSettingInternal = value;
 				EventSystem.Instance.Emit(EEventName.AutoSprintSettingChanged, value);
+			}
+		}
+	}
+
+	public ETeamDisplayModeInSkillOp TeamDisplayMode
+	{
+		get
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			return TeamDisplayModeInteranl;
+		}
+		set
+		{
+			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+			if (TeamDisplayModeInteranl != value)
+			{
+				TeamDisplayModeInteranl = value;
+				EventSystem.Instance.Emit<ETeamDisplayModeInSkillOp>(EEventName.TeamDisplayModeChanged, value);
 			}
 		}
 	}

@@ -15,7 +15,7 @@ public sealed class EntityElementalAbilityEnableNotify : IMessage<EntityElementa
 
 	private long entityIncId_;
 
-	public const int EnableFieldNumber = 6;
+	public const int EnableFieldNumber = 9;
 
 	private bool enable_;
 
@@ -158,7 +158,7 @@ public sealed class EntityElementalAbilityEnableNotify : IMessage<EntityElementa
 		}
 		if (Enable)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(Enable);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class EntityElementalAbilityEnableNotify : IMessage<EntityElementa
 			case 32u:
 				EntityIncId = input.ReadInt64();
 				break;
-			case 48u:
+			case 72u:
 				Enable = input.ReadBool();
 				break;
 			}

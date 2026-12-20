@@ -1,7 +1,6 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System;
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -12,16 +11,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(80, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 80)]
 public class UAsyncTaskEffectDebugString : UBlueprintAsyncActionBase, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __ListenForGameplayEffectExecutedDebugString_FunctionParams
-	{
-		[FieldOffset(0)]
-		public nint AbilitySystemComponent;
-
-		[FieldOffset(8)]
-		public nint __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/KuroGAS.AsyncTaskEffectDebugString";
 
 	private static nint _ClassPtr;
@@ -33,10 +22,6 @@ public class UAsyncTaskEffectDebugString : UBlueprintAsyncActionBase, IUnrealUOb
 	private FOnGameplayEffectExecuted? _OnAnyGameplayEffectExecuted;
 
 	internal static int __PropertyOffset_ASC;
-
-	private static nint __ListenForGameplayEffectExecutedDebugString_NativeFunctionPtr;
-
-	private static nint __EndTask_NativeFunctionPtr;
 
 	public FOnGameplayEffectExecuted OnAnyGameplayEffectExecuted
 	{
@@ -78,21 +63,21 @@ public class UAsyncTaskEffectDebugString : UBlueprintAsyncActionBase, IUnrealUOb
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe static UAsyncTaskEffectDebugString? ListenForGameplayEffectExecutedDebugString(UAbilitySystemComponent? AbilitySystemComponent)
+	public static UAsyncTaskEffectDebugString? ListenForGameplayEffectExecutedDebugString(UAbilitySystemComponent? AbilitySystemComponent)
 	{
-		__ListenForGameplayEffectExecutedDebugString_FunctionParams* ptr = (__ListenForGameplayEffectExecutedDebugString_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__ListenForGameplayEffectExecutedDebugString_NativeFunctionPtr, ptr);
-		ptr->AbilitySystemComponent = AbilitySystemComponent?.NativePtr ?? IntPtr.Zero;
-		UnrealReflectionUtils.CallUFunction(_ClassDefaultObjectPtr, __ListenForGameplayEffectExecutedDebugString_NativeFunctionPtr, ptr);
-		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskEffectDebugString>(ptr->__Result);
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UAsyncTaskEffectDebugString>(__ListenForGameplayEffectExecutedDebugString_Internal(AbilitySystemComponent?.NativePtr ?? IntPtr.Zero));
 	}
 
-	[SkipLocalsInit]
-	public unsafe void EndTask()
+	public void EndTask()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __EndTask_NativeFunctionPtr, null);
+		__EndTask_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __ListenForGameplayEffectExecutedDebugString_Internal(nint AbilitySystemComponent);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __EndTask_Internal(nint @this);
 
 	static UAsyncTaskEffectDebugString()
 	{

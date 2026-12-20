@@ -11,7 +11,7 @@ public sealed class FlowActionResponse : IMessage<FlowActionResponse>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 4;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
@@ -126,7 +126,7 @@ public sealed class FlowActionResponse : IMessage<FlowActionResponse>, IMessage,
 	{
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FlowActionResponse : IMessage<FlowActionResponse>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

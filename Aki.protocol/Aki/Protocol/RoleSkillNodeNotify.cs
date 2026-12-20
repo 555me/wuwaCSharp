@@ -13,13 +13,13 @@ public sealed class RoleSkillNodeNotify : IMessage<RoleSkillNodeNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 11;
+	public const int RoleIdFieldNumber = 14;
 
 	private int roleId_;
 
-	public const int SkillNodeStateFieldNumber = 6;
+	public const int SkillNodeStateFieldNumber = 10;
 
-	private static readonly FieldCodec<ArraySkillNode> _repeated_skillNodeState_codec = FieldCodec.ForMessage<ArraySkillNode>(50u, ArraySkillNode.Parser);
+	private static readonly FieldCodec<ArraySkillNode> _repeated_skillNodeState_codec = FieldCodec.ForMessage<ArraySkillNode>(82u, ArraySkillNode.Parser);
 
 	private readonly RepeatedField<ArraySkillNode> skillNodeState_ = new RepeatedField<ArraySkillNode>();
 
@@ -145,7 +145,7 @@ public sealed class RoleSkillNodeNotify : IMessage<RoleSkillNodeNotify>, IMessag
 		skillNodeState_.WriteTo(ref output, _repeated_skillNodeState_codec);
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class RoleSkillNodeNotify : IMessage<RoleSkillNodeNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 82u:
 				skillNodeState_.AddEntriesFrom(ref input, _repeated_skillNodeState_codec);
 				break;
-			case 88u:
+			case 112u:
 				RoleId = input.ReadInt32();
 				break;
 			}

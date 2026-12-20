@@ -11,11 +11,11 @@ public sealed class RhythmSetRedDotRequest : IMessage<RhythmSetRedDotRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int RedDotFieldNumber = 12;
+	public const int RedDotFieldNumber = 6;
 
 	private RhythmRedDotPb redDot_;
 
@@ -153,12 +153,12 @@ public sealed class RhythmSetRedDotRequest : IMessage<RhythmSetRedDotRequest>, I
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
 		}
 		if (redDot_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)RedDot);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class RhythmSetRedDotRequest : IMessage<RhythmSetRedDotRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 8u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 98u:
+			case 50u:
 				if (redDot_ == null)
 				{
 					RedDot = new RhythmRedDotPb();

@@ -30,7 +30,7 @@ public class SceneItemCurveControlComponent : EntityComponent
 		{
 			Log instance2 = Log.Instance;
 			(string, object) reference = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			instance2.Error((ELogModule)271, (ELogAuthor)32, "[CurveControl] CreateCurveControl Failed", new ReadOnlySpan<(string, object)>(in reference));
+			instance2.Error((ELogModule)274, (ELogAuthor)32, "[CurveControl] CreateCurveControl Failed", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		CurveControl.Init(((EntityComponent)this).Entity, val);
@@ -48,7 +48,7 @@ public class SceneItemCurveControlComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			instance.Error((ELogModule)271, (ELogAuthor)32, "[CurveControl] OnTick Failed", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)274, (ELogAuthor)32, "[CurveControl] OnTick Failed", new ReadOnlySpan<(string, object)>(in reference));
 			((EntityComponent)this).DisableByKey((EEntityDisableKey)6, false);
 			FirstTick = true;
 		}
@@ -65,19 +65,19 @@ public class SceneItemCurveControlComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", ActorComp?.CreatureData.GetPbDataId());
-			instance.Error((ELogModule)271, (ELogAuthor)32, "[CurveControl] StartPerformance Failed", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)274, (ELogAuthor)32, "[CurveControl] StartPerformance Failed", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		Entity val = Global.BaseCharacter?.GetEntityNoBlueprint();
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)271, (ELogAuthor)32, "curCharEntity is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)274, (ELogAuthor)32, "curCharEntity is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BaseAttributeComponent component = val.GetComponent<BaseAttributeComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)271, (ELogAuthor)32, "attrComp is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)274, (ELogAuthor)32, "attrComp is null", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		float currentValue = component.GetCurrentValue((EAttributeType)63);

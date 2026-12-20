@@ -56,9 +56,9 @@ public class NpcFlowComponent : CharacterFlowComponent
 		return true;
 	}
 
-	protected override bool CheckCondition()
+	protected override bool CheckCondition(bool ignoreFlowSource = false)
 	{
-		if (!base.CheckCondition())
+		if (!base.CheckCondition(ignoreFlowSource))
 		{
 			return false;
 		}
@@ -124,9 +124,7 @@ public class NpcFlowComponent : CharacterFlowComponent
 
 	public override void RemoveFlowActions()
 	{
-		NpcFlowLogic obj = FlowLogic as NpcFlowLogic;
-		obj?.HideDialogueText();
-		obj?.ClearAudio();
+		base.RemoveFlowActions();
 		StopMontage();
 	}
 

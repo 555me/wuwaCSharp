@@ -59,7 +59,7 @@ public class GreatSwordController : UiControllerBase
 				{
 					BlackSwordChallengeMarkItemPanelInfoRequest val2 = BlackSwordChallengeMarkItemPanelInfoRequest.Create();
 					val2.ChallengeId = challengeId;
-					val = Net.Instance.CallAsync((ERequestMessageId)29544, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)22888, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -69,7 +69,7 @@ public class GreatSwordController : UiControllerBase
 					}
 					goto IL_00d1;
 				}
-				Log.Instance.Error((ELogModule)154, (ELogAuthor)89, "[WMQ] RequestGreatSwordChallengeMarkItemPanelInfo called with challengeId", new ReadOnlySpan<(string, object)>(("challengeId", (object)challengeId)));
+				Log.Instance.Error((ELogModule)157, (ELogAuthor)89, "[WMQ] RequestGreatSwordChallengeMarkItemPanelInfo called with challengeId", new ReadOnlySpan<(string, object)>(("challengeId", (object)challengeId)));
 				result = null;
 				goto end_IL_0007;
 				IL_00d1:
@@ -78,7 +78,7 @@ public class GreatSwordController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22114);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21179);
 						result = null;
 					}
 					else
@@ -171,12 +171,12 @@ public class GreatSwordController : UiControllerBase
 	{
 		if (challengeId == 0 || challengeId <= 0)
 		{
-			Log.Instance.Error((ELogModule)154, (ELogAuthor)89, "未能加载大剑挑战数据，UI 不显示", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
+			Log.Instance.Error((ELogModule)157, (ELogAuthor)89, "未能加载大剑挑战数据，UI 不显示", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
 			return;
 		}
 		BlackSwordChallengeInfoRequest val = BlackSwordChallengeInfoRequest.Create();
 		val.ChallengeId = challengeId;
-		Net.Instance.Call((ERequestMessageId)22114, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21179, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -190,7 +190,7 @@ public class GreatSwordController : UiControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22114);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21179);
 				}
 				else
 				{
@@ -256,7 +256,7 @@ public class GreatSwordController : UiControllerBase
 		LevelPlayOpenRequest val = LevelPlayOpenRequest.Create();
 		val.InstId = instId;
 		val.LevelPlayId = levelId;
-		Net.Instance.Call((ERequestMessageId)23577, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15626, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -273,7 +273,7 @@ public class GreatSwordController : UiControllerBase
 				else
 				{
 					GreatSwordChallengeModel.Instance.SetIsStartChallenge(isStart: false);
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23577);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15626);
 				}
 			}
 		}), 0);

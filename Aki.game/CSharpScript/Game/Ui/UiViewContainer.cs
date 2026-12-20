@@ -60,13 +60,13 @@ public abstract class UiViewContainer
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ViewName", view.ViewInfo?.Name);
 					buffer[1] = ("path", view.ViewInfo.UiPath);
-					instance.Info((ELogModule)203, (ELogAuthor)16, "CloseViewImplement 界面关闭开始", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)206, (ELogAuthor)16, "CloseViewImplement 界面关闭开始", (ReadOnlySpan<(string, object)>)buffer);
 					if (!view.IsShowOrShowing)
 					{
 						goto IL_0178;
 					}
 					view.LastHide = true;
-					Log.Instance.Info((ELogModule)203, (ELogAuthor)16, "CloseViewImplement 界面Hide", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
+					Log.Instance.Info((ELogModule)206, (ELogAuthor)16, "CloseViewImplement 界面Hide", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
 					val = view.HideAsync().GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -85,7 +85,7 @@ public abstract class UiViewContainer
 				val.GetResult();
 				goto IL_0178;
 				IL_0178:
-				Log.Instance.Info((ELogModule)203, (ELogAuthor)16, "CloseViewImplement 界面Destroy", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
+				Log.Instance.Info((ELogModule)206, (ELogAuthor)16, "CloseViewImplement 界面Destroy", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
 				val = view.DestroyAsync().GetAwaiter();
 				if (!val.IsCompleted)
 				{
@@ -101,7 +101,7 @@ public abstract class UiViewContainer
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("ViewName", view.ViewInfo?.Name);
 				buffer2[1] = ("path", view.ViewInfo.UiPath);
-				instance2.Info((ELogModule)203, (ELogAuthor)16, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)206, (ELogAuthor)16, "CloseViewImplement 界面关闭完成", (ReadOnlySpan<(string, object)>)buffer2);
 				result = true;
 			}
 			catch (Exception exception)
@@ -194,7 +194,7 @@ public abstract class UiViewContainer
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("ViewName", view.ViewInfo?.Name);
 					buffer[1] = ("path", view.ViewInfo.UiPath);
-					instance.Info((ELogModule)203, (ELogAuthor)16, "OpenViewImplement 界面打开开始", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)206, (ELogAuthor)16, "OpenViewImplement 界面打开开始", (ReadOnlySpan<(string, object)>)buffer);
 					uiViewContainer.OnContainerOpenView(view);
 					val = view.CreateAsync().GetAwaiter();
 					if (!val.IsCompleted)
@@ -232,7 +232,7 @@ public abstract class UiViewContainer
 						_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 						buffer2[0] = ("ViewName", view.ViewInfo.Name);
 						buffer2[1] = ("Id", view.GetViewId());
-						instance2.Info((ELogModule)203, (ELogAuthor)38, "[OpenViewImplement] 界面打开中断显示,界面已开始关闭流程", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)206, (ELogAuthor)38, "[OpenViewImplement] 界面打开中断显示,界面已开始关闭流程", (ReadOnlySpan<(string, object)>)buffer2);
 						flag = false;
 					}
 					else if (view.Parent != null && view.Parent.GetClosePromiseImplement() != null)
@@ -241,14 +241,14 @@ public abstract class UiViewContainer
 						_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 						buffer3[0] = ("ViewName", view.ViewInfo.Name);
 						buffer3[1] = ("Id", view.GetViewId());
-						instance3.Info((ELogModule)203, (ELogAuthor)38, "[OpenViewImplement] 界面打开中断显示,父界面已开始关闭流程", (ReadOnlySpan<(string, object)>)buffer3);
+						instance3.Info((ELogModule)206, (ELogAuthor)38, "[OpenViewImplement] 界面打开中断显示,父界面已开始关闭流程", (ReadOnlySpan<(string, object)>)buffer3);
 						flag = false;
 					}
 					if (!flag)
 					{
 						break;
 					}
-					Log.Instance.Info((ELogModule)203, (ELogAuthor)16, "OpenViewImplement 界面Show", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
+					Log.Instance.Info((ELogModule)206, (ELogAuthor)16, "OpenViewImplement 界面Show", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
 					val = view.ShowAsync().GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -265,7 +265,7 @@ public abstract class UiViewContainer
 					if (val.GetResult())
 					{
 						EventSystem.Instance.Emit(EEventName.OpenView, view.ViewInfo.Name, view.GetViewId());
-						Log.Instance.Info((ELogModule)203, (ELogAuthor)16, "OpenViewImplement 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
+						Log.Instance.Info((ELogModule)206, (ELogAuthor)16, "OpenViewImplement 界面Start", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo?.Name)));
 						val = view.StartAsync().GetAwaiter();
 						if (!val.IsCompleted)
 						{
@@ -276,7 +276,7 @@ public abstract class UiViewContainer
 						}
 						goto IL_0265;
 					}
-					Log.Instance.Warn((ELogModule)203, (ELogAuthor)16, "[OpenViewImplement] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
+					Log.Instance.Warn((ELogModule)206, (ELogAuthor)16, "[OpenViewImplement] CreateAsync failed", new ReadOnlySpan<(string, object)>(("ViewName", (object)view.ViewInfo.Name)));
 					goto end_IL_000e;
 				}
 				if (!uiViewContainer.IsIgnoreOpenViewMask(view))
@@ -287,7 +287,7 @@ public abstract class UiViewContainer
 				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 				buffer4[0] = ("ViewName", view.ViewInfo?.Name);
 				buffer4[1] = ("path", view.ViewInfo.UiPath);
-				instance4.Info((ELogModule)203, (ELogAuthor)16, "OpenViewImplement 界面打开完成", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Info((ELogModule)206, (ELogAuthor)16, "OpenViewImplement 界面打开完成", (ReadOnlySpan<(string, object)>)buffer4);
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -372,12 +372,12 @@ public abstract class UiViewContainer
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Name", view.GetType().Name);
 			buffer[1] = ("ComponentId", view.ComponentId);
-			instance.Info((ELogModule)203, (ELogAuthor)10, "[Clear] 尝试执行销毁的界面", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)206, (ELogAuthor)10, "[Clear] 尝试执行销毁的界面", (ReadOnlySpan<(string, object)>)buffer);
 			view.ClearAsync();
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.Error((ELogModule)203, (ELogAuthor)10, "界面同步关闭异常,业务变量可能未初始化完成,需要关注", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "界面同步关闭异常,业务变量可能未初始化完成,需要关注", new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 		}
 	}
 

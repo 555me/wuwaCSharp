@@ -18,6 +18,8 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 
 	private const int MOTORCYCLE_LOG_REPORT_SKILL_ID = 10001002;
 
+	private const int SKILL_ID_MECH_EXECUTE = 800074;
+
 	private static Action? OnChangeSelectedExploreId;
 
 	static LevelEventExecClientBattleAction()
@@ -33,20 +35,25 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 	public override void ExecuteNew(ActionParams inParams, GeneralContext context, int? actionId = null)
 	{
 		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Invalid comparison between Unknown and I4
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Invalid comparison between Unknown and I4
-		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0078: Invalid comparison between Unknown and I4
-		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0093: Invalid comparison between Unknown and I4
-		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ae: Invalid comparison between Unknown and I4
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Invalid comparison between Unknown and I4
-		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e7: Invalid comparison between Unknown and I4
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Invalid comparison between Unknown and I4
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Invalid comparison between Unknown and I4
+		//IL_02dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0081: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Invalid comparison between Unknown and I4
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Invalid comparison between Unknown and I4
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Invalid comparison between Unknown and I4
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Invalid comparison between Unknown and I4
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Invalid comparison between Unknown and I4
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Invalid comparison between Unknown and I4
+		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0145: Invalid comparison between Unknown and I4
 		ExecClientBattleAction val = (ExecClientBattleAction)(object)((inParams is ExecClientBattleAction) ? inParams : null);
 		if (val == null)
 		{
@@ -66,112 +73,208 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 				{
 					FinishExecute(value: false);
 				});
+				return;
 			}
+		}
+		else
+		{
+			ITriggerHookPointSkill val3 = (ITriggerHookPointSkill)(object)((clientBattleOption is ITriggerHookPointSkill) ? clientBattleOption : null);
+			if (val3 != null)
+			{
+				if ((int)((IExecClientBattleActionType)val3).Type == 1)
+				{
+					HandleHookPointSkill(val3, () =>
+					{
+						FinishExecute(value: true);
+					}, () =>
+					{
+						FinishExecute(value: false);
+						Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] HandleHookPointSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionGuid", (object)ActionGuid)));
+					});
+					return;
+				}
+			}
+			else
+			{
+				ITriggerMotorSkill val4 = (ITriggerMotorSkill)(object)((clientBattleOption is ITriggerMotorSkill) ? clientBattleOption : null);
+				if (val4 != null)
+				{
+					if ((int)((IExecClientBattleActionType)val4).Type == 2)
+					{
+						HandleMotorSkill(val4, () =>
+						{
+							FinishExecute(value: true);
+						}, () =>
+						{
+							FinishExecute(value: false);
+							Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] HandleMotorSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionGuid", (object)ActionGuid)));
+						}, context);
+						return;
+					}
+				}
+				else
+				{
+					IFollowShooterSkillSkill val5 = (IFollowShooterSkillSkill)(object)((clientBattleOption is IFollowShooterSkillSkill) ? clientBattleOption : null);
+					if (val5 != null)
+					{
+						if ((int)((IExecClientBattleActionType)val5).Type == 3)
+						{
+							HandleFollowShooterSkill(val5, () =>
+							{
+								FinishExecute(value: true);
+							}, () =>
+							{
+								FinishExecute(value: false);
+							});
+							return;
+						}
+					}
+					else
+					{
+						IClientGroupAiCommunicate val6 = (IClientGroupAiCommunicate)(object)((clientBattleOption is IClientGroupAiCommunicate) ? clientBattleOption : null);
+						if (val6 != null)
+						{
+							if ((int)((IExecClientBattleActionType)val6).Type == 4)
+							{
+								HandleGroupAiCommunicate(val6, () =>
+								{
+									FinishExecute(value: true);
+								}, () =>
+								{
+									FinishExecute(value: false);
+								});
+								return;
+							}
+						}
+						else
+						{
+							IMonsterNpcInteract val7 = (IMonsterNpcInteract)(object)((clientBattleOption is IMonsterNpcInteract) ? clientBattleOption : null);
+							if (val7 != null)
+							{
+								if ((int)((IExecClientBattleActionType)val7).Type == 6)
+								{
+									HandleMonsterNpcInteract(val7, () =>
+									{
+										FinishExecute(value: true);
+									}, () =>
+									{
+										FinishExecute(value: false);
+									});
+									return;
+								}
+							}
+							else
+							{
+								IChangeAnimalEmotionBubble val8 = (IChangeAnimalEmotionBubble)(object)((clientBattleOption is IChangeAnimalEmotionBubble) ? clientBattleOption : null);
+								if (val8 != null)
+								{
+									if ((int)((IExecClientBattleActionType)val8).Type == 5)
+									{
+										HandleChangeAnimalEmotionBubble(val8, () =>
+										{
+											FinishExecute(value: true);
+										}, () =>
+										{
+											FinishExecute(value: false);
+										});
+										return;
+									}
+								}
+								else
+								{
+									IRoboSoldierSpecialTriggerHookSkill val9 = (IRoboSoldierSpecialTriggerHookSkill)(object)((clientBattleOption is IRoboSoldierSpecialTriggerHookSkill) ? clientBattleOption : null);
+									if (val9 != null)
+									{
+										if ((int)((IExecClientBattleActionType)val9).Type == 7)
+										{
+											HandleRobotSpecialHookSkill(val9, () =>
+											{
+												FinishExecute(value: true);
+											}, () =>
+											{
+												FinishExecute(value: false);
+												Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] HandleRoboSoldierSpecialHookSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionGuid", (object)ActionGuid)));
+											});
+											return;
+										}
+									}
+									else
+									{
+										IClientSetMonsterMoveWithSpline val10 = (IClientSetMonsterMoveWithSpline)(object)((clientBattleOption is IClientSetMonsterMoveWithSpline) ? clientBattleOption : null);
+										if (val10 != null)
+										{
+											if ((int)((IExecClientBattleActionType)val10).Type == 8)
+											{
+												HandleSetMonsterMoveWithSpline(val10, () =>
+												{
+													FinishExecute(value: true);
+												}, () =>
+												{
+													FinishExecute(value: false);
+												});
+												return;
+											}
+										}
+										else
+										{
+											IMechExecute val11 = (IMechExecute)(object)((clientBattleOption is IMechExecute) ? clientBattleOption : null);
+											if (val11 != null && (int)((IExecClientBattleActionType)val11).Type == 9)
+											{
+												HandleMechExecute(val11, () =>
+												{
+													FinishExecute(value: true);
+												}, () =>
+												{
+													FinishExecute(value: false);
+												});
+												return;
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		FinishExecute(value: false);
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+		buffer[0] = ("ActionGuid", ActionGuid);
+		buffer[1] = ("ActionType", val.ClientBattleOption.Type);
+		instance.Error((ELogModule)122, (ELogAuthor)114, "[LevelEventExecClientBattleAction] 尝试执行未定义的行为", (ReadOnlySpan<(string, object)>)buffer);
+	}
+
+	public static void HandleSetMonsterMoveWithSpline(IClientSetMonsterMoveWithSpline param, Action? onSuccess = null, Action? onFailure = null)
+	{
+		List<IMonsterMoveSplineConfig> moveSplineConfigs = param.MoveSplineConfigs;
+		if (moveSplineConfigs == null)
+		{
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)104, "客户端怪物样条移动未配置移动列表", default(ReadOnlySpan<(string, object)>));
+			onFailure?.Invoke();
 			return;
 		}
-		ITriggerHookPointSkill val3 = (ITriggerHookPointSkill)(object)((clientBattleOption is ITriggerHookPointSkill) ? clientBattleOption : null);
-		if (val3 != null)
+		bool flag = true;
+		foreach (IMonsterMoveSplineConfig item in moveSplineConfigs)
 		{
-			if ((int)((IExecClientBattleActionType)val3).Type == 1)
+			if (item == null)
 			{
-				HandleHookPointSkill(val3, () =>
-				{
-					FinishExecute(value: true);
-				}, () =>
-				{
-					FinishExecute(value: false);
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] HandleHookPointSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionGuid", (object)ActionGuid)));
-				});
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)104, "客户端怪物样条移动配置为空", default(ReadOnlySpan<(string, object)>));
+				flag = false;
 			}
-			return;
-		}
-		ITriggerMotorSkill val4 = (ITriggerMotorSkill)(object)((clientBattleOption is ITriggerMotorSkill) ? clientBattleOption : null);
-		if (val4 != null)
-		{
-			if ((int)((IExecClientBattleActionType)val4).Type == 2)
+			else if (!LevelGeneralCommons.StartMonsterMoveWithSpline(item.TargetEntityId, item.SplineEntityId, item.IsStrict == true))
 			{
-				HandleMotorSkill(val4, () =>
-				{
-					FinishExecute(value: true);
-				}, () =>
-				{
-					FinishExecute(value: false);
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] HandleMotorSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionGuid", (object)ActionGuid)));
-				}, context);
+				flag = false;
 			}
-			return;
 		}
-		IFollowShooterSkillSkill val5 = (IFollowShooterSkillSkill)(object)((clientBattleOption is IFollowShooterSkillSkill) ? clientBattleOption : null);
-		if (val5 != null)
+		if (!flag)
 		{
-			if ((int)((IExecClientBattleActionType)val5).Type == 3)
-			{
-				HandleFollowShooterSkill(val5, () =>
-				{
-					FinishExecute(value: true);
-				}, () =>
-				{
-					FinishExecute(value: false);
-				});
-			}
-			return;
+			onFailure?.Invoke();
 		}
-		IClientGroupAiCommunicate val6 = (IClientGroupAiCommunicate)(object)((clientBattleOption is IClientGroupAiCommunicate) ? clientBattleOption : null);
-		if (val6 != null)
+		else
 		{
-			if ((int)((IExecClientBattleActionType)val6).Type == 4)
-			{
-				HandleGroupAiCommunicate(val6, () =>
-				{
-					FinishExecute(value: true);
-				}, () =>
-				{
-					FinishExecute(value: false);
-				});
-			}
-			return;
-		}
-		IMonsterNpcInteract val7 = (IMonsterNpcInteract)(object)((clientBattleOption is IMonsterNpcInteract) ? clientBattleOption : null);
-		if (val7 != null)
-		{
-			if ((int)((IExecClientBattleActionType)val7).Type == 6)
-			{
-				HandleMonsterNpcInteract(val7, () =>
-				{
-					FinishExecute(value: true);
-				}, () =>
-				{
-					FinishExecute(value: false);
-				});
-			}
-			return;
-		}
-		IChangeAnimalEmotionBubble val8 = (IChangeAnimalEmotionBubble)(object)((clientBattleOption is IChangeAnimalEmotionBubble) ? clientBattleOption : null);
-		if (val8 != null)
-		{
-			if ((int)((IExecClientBattleActionType)val8).Type == 5)
-			{
-				HandleChangeAnimalEmotionBubble(val8, () =>
-				{
-					FinishExecute(value: true);
-				}, () =>
-				{
-					FinishExecute(value: false);
-				});
-			}
-			return;
-		}
-		IRoboSoldierSpecialTriggerHookSkill val9 = (IRoboSoldierSpecialTriggerHookSkill)(object)((clientBattleOption is IRoboSoldierSpecialTriggerHookSkill) ? clientBattleOption : null);
-		if (val9 != null && (int)((IExecClientBattleActionType)val9).Type == 7)
-		{
-			HandleRobotSpecialHookSkill(val9, () =>
-			{
-				FinishExecute(value: true);
-			}, () =>
-			{
-				FinishExecute(value: false);
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] HandleRoboSoldierSpecialHookSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionGuid", (object)ActionGuid)));
-			});
+			onSuccess?.Invoke();
 		}
 	}
 
@@ -338,7 +441,7 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 		List<string> eventTags = param.EventTags;
 		if (eventTags == null || eventTags.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] Tag事件标签未配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] Tag事件标签未配置", default(ReadOnlySpan<(string, object)>));
 			onFailure?.Invoke();
 			return;
 		}
@@ -346,7 +449,7 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 		CharacterAbilityComponent characterAbilityComponent = ((obj != null) ? obj.GetComponent<CharacterAbilityComponent>() : null);
 		if (characterAbilityComponent == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] 角色未找到能力组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] 角色未找到能力组件", default(ReadOnlySpan<(string, object)>));
 			onFailure?.Invoke();
 			return;
 		}
@@ -355,7 +458,7 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 			Nullable gameplayTagByName = GameplayTagUtils.GetGameplayTagByName(item);
 			if (!gameplayTagByName.HasValue)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] Tag事件标签未找到", new ReadOnlySpan<(string, object)>(("TagName", (object)item)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[LevelEventExecClientBattleAction.HandleSendTagEvent] Tag事件标签未找到", new ReadOnlySpan<(string, object)>(("TagName", (object)item)));
 				onFailure?.Invoke();
 				return;
 			}
@@ -379,22 +482,29 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 			obj = ((entity != null) ? ((Entity)entity).GetComponent<GrapplingHookPointComponent>() : null);
 		}
 		GrapplingHookPointComponent grapplingHookPointComponent = (GrapplingHookPointComponent)obj;
+		int? assistCharacterId = param.AssistCharacterId;
+		EntityHandle assistEntityHandle = SceneTeamModel.Instance.GetTrialRoleByGroupId(assistCharacterId.GetValueOrDefault());
 		if (grapplingHookPointComponent == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 行为传入的实体未找到钩锁组件", new ReadOnlySpan<(string, object)>(("PbDataId", (object)hookEntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 行为传入的实体未找到钩锁组件", new ReadOnlySpan<(string, object)>(("PbDataId", (object)hookEntityId)));
 			onFailure?.Invoke();
 			return;
 		}
 		BaseExploreComponent exploreComponent = CharacterExploreModel.Instance.GetActiveExploreComponent();
+		EntityHandle entityHandle = assistEntityHandle;
+		if (entityHandle != null && entityHandle.Valid)
+		{
+			exploreComponent = ((Entity)assistEntityHandle.Entity).GetComponent<BaseExploreComponent>() ?? exploreComponent;
+		}
 		if (exploreComponent == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 未找到已经激活的探索组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 未找到已经激活的探索组件", default(ReadOnlySpan<(string, object)>));
 			onFailure?.Invoke();
 			return;
 		}
 		if (!exploreComponent.ForceLockTarget(grapplingHookPointComponent, "LevelEventExecClientBattleAction"))
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 与当前目标相同", new ReadOnlySpan<(string, object)>(("PbDataId", (object)hookEntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 与当前目标相同", new ReadOnlySpan<(string, object)>(("PbDataId", (object)hookEntityId)));
 			onFailure?.Invoke();
 			return;
 		}
@@ -411,13 +521,13 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 			OnChangeSelectedExploreId = () =>
 			{
 				exploreComponent.HandleSkillIconLogic(isAdd: true, "LevelEventExecClientBattleAction锁定目标后切换到钩锁技能");
-				UseHookSkill(onSuccess, onFailure);
+				UseHookSkill(onSuccess, onFailure, assistEntityHandle);
 			};
 			EventSystem.Instance.Add(EEventName.OnChangeSelectedExploreId, OnChangeSelectedExploreId);
 		}
 		else
 		{
-			UseHookSkill(onSuccess, onFailure);
+			UseHookSkill(onSuccess, onFailure, assistEntityHandle);
 		}
 	}
 
@@ -438,14 +548,14 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 		GrapplingHookPointComponent grapplingHookPointComponent = (GrapplingHookPointComponent)obj;
 		if (grapplingHookPointComponent == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 行为传入的实体未找到钩锁组件", new ReadOnlySpan<(string, object)>(("PbDataId", (object)hookEntityId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 行为传入的实体未找到钩锁组件", new ReadOnlySpan<(string, object)>(("PbDataId", (object)hookEntityId)));
 			onFailure?.Invoke();
 			return;
 		}
 		BaseExploreComponent activeExploreComponent = CharacterExploreModel.Instance.GetActiveExploreComponent();
 		if (activeExploreComponent == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 未找到已经激活的探索组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 未找到已经激活的探索组件", default(ReadOnlySpan<(string, object)>));
 			onFailure?.Invoke();
 			return;
 		}
@@ -472,7 +582,7 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 		CharacterInputComponent characterInputComponent = (CharacterInputComponent)obj2;
 		if (characterInputComponent == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 玩家角色未找到CharacterInputComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 玩家角色未找到CharacterInputComponent", default(ReadOnlySpan<(string, object)>));
 			onFailure?.Invoke();
 		}
 		else
@@ -502,19 +612,25 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 		}
 	}
 
-	private static void UseHookSkill(Action? onSuccess = null, Action? onFailure = null)
+	private static void UseHookSkill(Action? onSuccess = null, Action? onFailure = null, EntityHandle? useEntityHandle = null)
 	{
-		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c9: Expected Obj, but got Unknown
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012d: Expected Obj, but got Unknown
 		if (OnChangeSelectedExploreId != null && EventSystem.Instance.Has(EEventName.OnChangeSelectedExploreId, OnChangeSelectedExploreId))
 		{
 			EventSystem.Instance.Remove(EEventName.OnChangeSelectedExploreId, OnChangeSelectedExploreId);
 			OnChangeSelectedExploreId = null;
 		}
-		int? skillId = InputFunctionVisionSkill1.GetVisionSkill1SkillId();
+		TsBaseCharacter tsBaseCharacter = Global.BaseCharacter;
+		EntityHandle? entityHandle = useEntityHandle;
+		if (entityHandle != null && entityHandle.Valid)
+		{
+			tsBaseCharacter = ((Entity)useEntityHandle.Entity).GetComponent<CharacterActorComponent>()?.Actor ?? tsBaseCharacter;
+		}
+		int? skillId = InputFunctionVisionSkill1.GetVisionSkill1SkillId(tsBaseCharacter);
 		if (!skillId.HasValue)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)49, "[LevelEventExecClientBattleAction.UseHookSkill] 技能释放失败，技能Id为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)49, "[LevelEventExecClientBattleAction.UseHookSkill] 技能释放失败，技能Id为空", default(ReadOnlySpan<(string, object)>));
 			TsBaseCharacter? baseCharacter = Global.BaseCharacter;
 			object obj;
 			if (baseCharacter == null)
@@ -526,15 +642,26 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 				CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
 				obj = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity : null);
 			}
-			if (obj != null)
+			Entity val = (Entity)obj;
+			EntityHandle? entityHandle2 = useEntityHandle;
+			if (entityHandle2 != null && entityHandle2.Valid)
 			{
-				((Entity)obj).CheckGetComponent<CharacterExploreComponent>()?.CancelLockTarget("LevelEventExecClientBattleAction.UseHookSkill", resetFocusTarget: false);
+				val = (Entity)(object)useEntityHandle.Entity;
+			}
+			if (val != null)
+			{
+				val.CheckGetComponent<CharacterExploreComponent>()?.CancelLockTarget("LevelEventExecClientBattleAction.UseHookSkill", resetFocusTarget: false);
 			}
 			return;
 		}
 		TimerSystem.GameplayTimeInstance.Next((TTimerAction)((float _) =>
 		{
 			Entity entity = ((EntityComponent)Global.BaseCharacter.CharacterActorComponent).Entity;
+			EntityHandle? entityHandle3 = useEntityHandle;
+			if (entityHandle3 != null && entityHandle3.Valid)
+			{
+				entity = (Entity)(object)useEntityHandle.Entity;
+			}
 			CharacterSkillComponent characterSkillComponent = ((entity != null) ? entity.GetComponent<CharacterSkillComponent>() : null);
 			bool flag = false;
 			if (characterSkillComponent != null)
@@ -550,7 +677,7 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 			}
 			if (!flag)
 			{
-				Log.Instance.Info((ELogModule)119, (ELogAuthor)32, "[LevelEventExecClientBattleAction.UseHookSkill] 技能释放失败", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+				Log.Instance.Info((ELogModule)122, (ELogAuthor)32, "[LevelEventExecClientBattleAction.UseHookSkill] 技能释放失败", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 				if (entity != null)
 				{
 					entity.CheckGetComponent<CharacterExploreComponent>()?.CancelLockTarget("LevelEventExecClientBattleAction.UseHookSkill", resetFocusTarget: false);
@@ -594,7 +721,7 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 		CharacterActorComponent characterActorComponent = Global.BaseCharacter?.CharacterActorComponent;
 		if (characterActorComponent == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色未找到CharacterActorComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色未找到CharacterActorComponent", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CharacterDriveVehicleComponent component = ((EntityComponent)characterActorComponent).Entity.GetComponent<CharacterDriveVehicleComponent>();
@@ -605,13 +732,13 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 			{
 				if ((int)component.VehicleType.GetValueOrDefault() != 5)
 				{
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)73, $"LevelEventExecClientBattleAction释放摩托车技能失败, EVehicleType{component.VehicleType}不是Motorcycle", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)122, (ELogAuthor)73, $"LevelEventExecClientBattleAction释放摩托车技能失败, EVehicleType{component.VehicleType}不是Motorcycle", default(ReadOnlySpan<(string, object)>));
 					return false;
 				}
 				BaseSkillComponent component2 = component.VehicleEntity.GetComponent<BaseSkillComponent>();
 				if (component2 == null)
 				{
-					Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色绑定的载具未找到BaseSkillComponent", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "LevelEventExecClientBattleAction释放摩托车技能失败, 玩家角色绑定的载具未找到BaseSkillComponent", default(ReadOnlySpan<(string, object)>));
 					return false;
 				}
 				bool flag = false;
@@ -628,13 +755,13 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 				}
 				if (!flag)
 				{
-					Log.Instance.Info((ELogModule)119, (ELogAuthor)80, "LevelEventExecClientBattleAction释放摩托车技能失败", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
+					Log.Instance.Info((ELogModule)122, (ELogAuthor)80, "LevelEventExecClientBattleAction释放摩托车技能失败", new ReadOnlySpan<(string, object)>(("SkillId", (object)skillId)));
 					component.VehicleEntity.GetComponent<MotorcycleExploreComponent>()?.CancelLockTarget("LevelEventExecClientBattleAction.DoUseMotorSkill", resetFocusTarget: false);
 				}
 				return true;
 			}
 		}
-		Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "LevelEventExecClientBattleAction释放摩托车技能失败, 未找到载具实体", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "LevelEventExecClientBattleAction释放摩托车技能失败, 未找到载具实体", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 
@@ -664,6 +791,56 @@ public class LevelEventExecClientBattleAction : LevelEventBase, IStaticVariableR
 		if ((currentSkill == null || currentSkill.SkillId != skillId) && characterSkillComponent.BeginSkill(skillId, new SkillParam
 		{
 			Reason = "ExecClientBattleAction行为触发"
+		}))
+		{
+			onSuccess?.Invoke();
+		}
+		else
+		{
+			onFailure?.Invoke();
+		}
+	}
+
+	public static void HandleMechExecute(IMechExecute param, Action? onSuccess = null, Action? onFailure = null)
+	{
+		TsBaseCharacter? baseCharacter = Global.BaseCharacter;
+		object obj;
+		if (baseCharacter == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			CharacterActorComponent? characterActorComponent = baseCharacter.CharacterActorComponent;
+			obj = ((characterActorComponent != null) ? ((EntityComponent)characterActorComponent).Entity : null);
+		}
+		Entity val = (Entity)obj;
+		if (val == null || val.GetComponent<CreatureDataComponent>()?.IsMecha() != true)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("OwnerEntityId", ((ObjectBase)(val?)).Id);
+			buffer[1] = ("TargetPbDataId", param.EntityId);
+			instance.Warn((ELogModule)122, (ELogAuthor)101, "[LevelEventExecClientBattleAction] MechExecute: 当前施法者不是机甲", (ReadOnlySpan<(string, object)>)buffer);
+			onFailure?.Invoke();
+			return;
+		}
+		CharacterSkillComponent component = val.GetComponent<CharacterSkillComponent>();
+		WorldEntity worldEntity = CreatureModel.Instance?.GetEntityByPbDataId(param.EntityId)?.Entity;
+		if (component == null || !((EntityComponent)component).Valid || worldEntity == null || !((ObjectBase)worldEntity).Valid)
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+			buffer2[0] = ("EntityId", param.EntityId);
+			buffer2[1] = ("SkillComponentValid", (component != null) ? new bool?(((EntityComponent)component).Valid) : ((bool?)null));
+			buffer2[2] = ("TargetValid", (worldEntity != null) ? new bool?(((ObjectBase)worldEntity).Valid) : ((bool?)null));
+			instance2.Error((ELogModule)122, (ELogAuthor)101, "[LevelEventExecClientBattleAction] MechExecute: 技能组件或目标实体无效", (ReadOnlySpan<(string, object)>)buffer2);
+			onFailure?.Invoke();
+		}
+		else if (component.BeginSkill(800074, new SkillParam
+		{
+			Target = (Entity?)(object)worldEntity,
+			Reason = "ExecClientBattleAction行为触发机甲处决"
 		}))
 		{
 			onSuccess?.Invoke();

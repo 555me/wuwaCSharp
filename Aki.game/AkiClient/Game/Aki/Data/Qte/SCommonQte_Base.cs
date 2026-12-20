@@ -43,6 +43,10 @@ public class SCommonQte_Base : UnrealUserDefinedStructProxy, IUnrealScriptStruct
 
 	private SCommonQte_SelectOption? _SelectOptionConfig;
 
+	internal static int __PropertyOffset_ContinuousInputConfig;
+
+	private SCommonQte_ContinuousInput? _ContinuousInputConfig;
+
 	public unsafe TEnumAsByte<ECommonQteType> QteType
 	{
 		get
@@ -161,6 +165,20 @@ public class SCommonQte_Base : UnrealUserDefinedStructProxy, IUnrealScriptStruct
 		{
 			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 			UnrealReflectionUtils.CopyNativeStruct(SCommonQte_SelectOption.StaticStruct(), ((UnrealObject)this).NativePtr + __PropertyOffset_SelectOptionConfig, ((UnrealObject)value).NativePtr, 1, false);
+		}
+	}
+
+	public SCommonQte_ContinuousInput ContinuousInputConfig
+	{
+		get
+		{
+			((UnrealObject)this).FastCheckIsValid();
+			return _ContinuousInputConfig ?? (_ContinuousInputConfig = new SCommonQte_ContinuousInput(((UnrealObject)this).NativePtr + __PropertyOffset_ContinuousInputConfig, (UnrealObject?)(((object)((UnrealProxyObject)this).MemoryOwner) ?? ((object)this))));
+		}
+		set
+		{
+			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+			UnrealReflectionUtils.CopyNativeStruct(SCommonQte_ContinuousInput.StaticStruct(), ((UnrealObject)this).NativePtr + __PropertyOffset_ContinuousInputConfig, ((UnrealObject)value).NativePtr, 1, false);
 		}
 	}
 

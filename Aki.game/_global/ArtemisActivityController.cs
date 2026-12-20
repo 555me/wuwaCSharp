@@ -14,12 +14,12 @@ public class ArtemisActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21651, (Action<IMessage, CallbackStatus>)OnArtemisNodeUpdateResponse);
+		Net.Instance.Register((ENotifyMessageId)19019, (Action<IMessage, CallbackStatus>)OnArtemisNodeUpdateResponse);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21651);
+		Net.Instance.UnRegister((ENotifyMessageId)19019);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)
@@ -66,7 +66,7 @@ public class ArtemisActivityController : ActivityControllerBase
 		ArtemisNodeUpdateRequest val = ArtemisNodeUpdateRequest.Create();
 		val.ActivityId = data.GetCacheActivityId;
 		val.Index = day;
-		Net.Instance.Call((ERequestMessageId)26355, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17256, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -89,7 +89,7 @@ public class ArtemisActivityController : ActivityControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 18649);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 17463);
 				}
 			}
 		}), 0);

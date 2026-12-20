@@ -41,7 +41,7 @@ public class LevelLoadingModel : ModelBase
 		{
 			ClearLoadingReason();
 			ClearLoadingPerforms();
-			Log.Instance.Info((ELogModule)124, (ELogAuthor)7, "LevelLoading:LoadingModeDisable", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)127, (ELogAuthor)7, "LevelLoading:LoadingModeDisable", default(ReadOnlySpan<(string, object)>));
 			if (LoadModeManager.Instance.IsReasonTargetNotDefault((ELoadModeReason)5))
 			{
 				LoadModeManager.Instance.ResetLoadModeByReason((ELoadModeReason)5);
@@ -50,7 +50,7 @@ public class LevelLoadingModel : ModelBase
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)124, (ELogAuthor)7, "LevelLoading:LoadingModeEnable", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)127, (ELogAuthor)7, "LevelLoading:LoadingModeEnable", default(ReadOnlySpan<(string, object)>));
 			LoadModeManager.Instance.SetLoadModeByReason((ELoadMode)3, (ELoadModeReason)5);
 			EventSystem.Instance.Emit(EEventName.AddLevelLoadingTimeDilationTag);
 		}
@@ -60,7 +60,7 @@ public class LevelLoadingModel : ModelBase
 	{
 		OpenLoadingReason[reason] = perform;
 		AddLoadingPerform(perform);
-		Log.Instance.Info((ELogModule)124, (ELogAuthor)19, "LevelLoading:AddLoadingReason", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+		Log.Instance.Info((ELogModule)127, (ELogAuthor)19, "LevelLoading:AddLoadingReason", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 	}
 
 	public void RemoveLoadingReason(ELoadingReason reason)
@@ -68,7 +68,7 @@ public class LevelLoadingModel : ModelBase
 		ELoadingPerform? performByReason = GetPerformByReason(reason);
 		OpenLoadingReason.Remove(reason);
 		RemoveLoadingPerform(performByReason);
-		Log.Instance.Info((ELogModule)124, (ELogAuthor)19, "LevelLoading:RemoveLoadingReason", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+		Log.Instance.Info((ELogModule)127, (ELogAuthor)19, "LevelLoading:RemoveLoadingReason", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 	}
 
 	public void AddLoadingPerform(ELoadingPerform perform)
@@ -79,7 +79,7 @@ public class LevelLoadingModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("perform", perform);
 		buffer[1] = ("count", valueOrDefault + 1);
-		instance.Info((ELogModule)124, (ELogAuthor)19, "LevelLoading:AddLoadingPerform", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)127, (ELogAuthor)19, "LevelLoading:AddLoadingPerform", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void RemoveLoadingPerform(ELoadingPerform? perform)
@@ -91,7 +91,7 @@ public class LevelLoadingModel : ModelBase
 			if (num <= 0)
 			{
 				LoadingPerforms.Remove(perform.Value);
-				Log.Instance.Info((ELogModule)124, (ELogAuthor)19, "LevelLoading:RemoveLoadingPerform", new ReadOnlySpan<(string, object)>(("perform", (object)perform)));
+				Log.Instance.Info((ELogModule)127, (ELogAuthor)19, "LevelLoading:RemoveLoadingPerform", new ReadOnlySpan<(string, object)>(("perform", (object)perform)));
 			}
 		}
 	}
@@ -121,13 +121,13 @@ public class LevelLoadingModel : ModelBase
 	private void ClearLoadingReason()
 	{
 		OpenLoadingReason.Clear();
-		Log.Instance.Info((ELogModule)124, (ELogAuthor)19, "LevelLoading:ClearLoadingReason", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)127, (ELogAuthor)19, "LevelLoading:ClearLoadingReason", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void ClearLoadingPerforms()
 	{
 		LoadingPerforms.Clear();
-		Log.Instance.Info((ELogModule)124, (ELogAuthor)19, "LevelLoading:ClearLoadingPerforms", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)127, (ELogAuthor)19, "LevelLoading:ClearLoadingPerforms", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public bool CheckLoadingPerformsEmpty()

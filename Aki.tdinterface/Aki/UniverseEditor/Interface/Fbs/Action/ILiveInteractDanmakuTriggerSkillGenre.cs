@@ -34,11 +34,6 @@ public struct ILiveInteractDanmakuTriggerSkillGenre : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILiveInteractDanmakuTriggerSkillGenre GetRootAsILiveInteractDanmakuTriggerSkillGenre(ByteBuffer _bb)
 	{
 		return GetRootAsILiveInteractDanmakuTriggerSkillGenre(_bb, default);
@@ -60,60 +55,5 @@ public struct ILiveInteractDanmakuTriggerSkillGenre : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILiveInteractDanmakuTriggerSkillGenre> CreateILiveInteractDanmakuTriggerSkillGenre(FlatBufferBuilder builder, ELiveInteractDanmakuTriggerType Type = ELiveInteractDanmakuTriggerType.SkillGenre, int SkillGenre = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSkillGenre(builder, SkillGenre);
-		AddType(builder, Type);
-		return EndILiveInteractDanmakuTriggerSkillGenre(builder);
-	}
-
-	public static void StartILiveInteractDanmakuTriggerSkillGenre(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELiveInteractDanmakuTriggerType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSkillGenre(FlatBufferBuilder builder, int skillGenre)
-	{
-		builder.AddInt(1, skillGenre, 0);
-	}
-
-	public static Offset<ILiveInteractDanmakuTriggerSkillGenre> EndILiveInteractDanmakuTriggerSkillGenre(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILiveInteractDanmakuTriggerSkillGenre>(builder.EndTable());
-	}
-
-	public ILiveInteractDanmakuTriggerSkillGenreT UnPack()
-	{
-		ILiveInteractDanmakuTriggerSkillGenreT liveInteractDanmakuTriggerSkillGenreT = new ILiveInteractDanmakuTriggerSkillGenreT();
-		UnPackTo(liveInteractDanmakuTriggerSkillGenreT);
-		return liveInteractDanmakuTriggerSkillGenreT;
-	}
-
-	public void UnPackTo(ILiveInteractDanmakuTriggerSkillGenreT _o)
-	{
-		_o.Type = Type;
-		_o.SkillGenre = SkillGenre;
-	}
-
-	public static Offset<ILiveInteractDanmakuTriggerSkillGenre> Pack(FlatBufferBuilder builder, ILiveInteractDanmakuTriggerSkillGenreT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILiveInteractDanmakuTriggerSkillGenre(builder, _o.Type, _o.SkillGenre);
 	}
 }

@@ -32,6 +32,10 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 
 	private long weakVisionEid_;
 
+	public const int CloneEntityIdFieldNumber = 5;
+
+	private long cloneEntityId_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageDescriptor Descriptor => null;
@@ -76,6 +80,20 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public long CloneEntityId
+	{
+		get
+		{
+			return cloneEntityId_;
+		}
+		set
+		{
+			cloneEntityId_ = value;
+		}
+	}
+
 	public static ConcomitantsComponentPb Create()
 	{
 		return new ConcomitantsComponentPb();
@@ -96,6 +114,7 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 		customEntityIds_ = other.customEntityIds_.Clone();
 		phantomRoleEid_ = other.phantomRoleEid_;
 		weakVisionEid_ = other.weakVisionEid_;
+		cloneEntityId_ = other.cloneEntityId_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -141,6 +160,10 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 		{
 			return false;
 		}
+		if (CloneEntityId != other.CloneEntityId)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -158,6 +181,10 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 		if (WeakVisionEid != 0L)
 		{
 			num ^= WeakVisionEid.GetHashCode();
+		}
+		if (CloneEntityId != 0L)
+		{
+			num ^= CloneEntityId.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -196,6 +223,11 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 			output.WriteRawTag((byte)32);
 			output.WriteInt64(WeakVisionEid);
 		}
+		if (CloneEntityId != 0L)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteInt64(CloneEntityId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -216,6 +248,10 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 		if (WeakVisionEid != 0L)
 		{
 			num += 1 + CodedOutputStream.ComputeInt64Size(WeakVisionEid);
+		}
+		if (CloneEntityId != 0L)
+		{
+			num += 1 + CodedOutputStream.ComputeInt64Size(CloneEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -239,6 +275,10 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 			if (other.WeakVisionEid != 0L)
 			{
 				WeakVisionEid = other.WeakVisionEid;
+			}
+			if (other.CloneEntityId != 0L)
+			{
+				CloneEntityId = other.CloneEntityId;
 			}
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
@@ -276,6 +316,9 @@ public sealed class ConcomitantsComponentPb : IMessage<ConcomitantsComponentPb>,
 				break;
 			case 32u:
 				WeakVisionEid = input.ReadInt64();
+				break;
+			case 40u:
+				CloneEntityId = input.ReadInt64();
 				break;
 			}
 		}

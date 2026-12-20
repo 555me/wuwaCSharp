@@ -11,11 +11,11 @@ public sealed class RoleTowerScoreUpdateNotify : IMessage<RoleTowerScoreUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int ScoreFieldNumber = 10;
+	public const int ScoreFieldNumber = 13;
 
 	private int score_;
 
@@ -153,12 +153,12 @@ public sealed class RoleTowerScoreUpdateNotify : IMessage<RoleTowerScoreUpdateNo
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
 		}
 		if (Score != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Score);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class RoleTowerScoreUpdateNotify : IMessage<RoleTowerScoreUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 40u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 80u:
+			case 104u:
 				Score = input.ReadInt32();
 				break;
 			}

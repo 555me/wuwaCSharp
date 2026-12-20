@@ -11,11 +11,11 @@ public sealed class RoleSexChangeResponse : IMessage<RoleSexChangeResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int SexFieldNumber = 15;
+	public const int SexFieldNumber = 8;
 
 	private int sex_;
 
@@ -151,15 +151,15 @@ public sealed class RoleSexChangeResponse : IMessage<RoleSexChangeResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (Sex != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(Sex);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoleSexChangeResponse : IMessage<RoleSexChangeResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 120u:
+			case 64u:
 				Sex = input.ReadInt32();
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

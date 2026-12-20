@@ -4,5 +4,6 @@ public enum TTeleCtrlTriggerConfig : byte
 {
 	NONE,
 	IMechascoutExplosiveBarrelTriggerConfig,
-	IMechascoutJavelinTriggerConfig
+	IMechascoutJavelinTriggerConfig,
+	ISpecialItemProjectileTriggerConfig
 }

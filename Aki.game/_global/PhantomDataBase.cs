@@ -32,6 +32,14 @@ public abstract class PhantomDataBase
 
 	private int SkinIdInternal;
 
+	private List<PhantomSortStruct>? MainSortCache;
+
+	private List<PhantomSortStruct>? SubSortCache;
+
+	private List<PhantomPropInfo>? MainSortCacheSource;
+
+	private List<PhantomPropInfo>? SubSortCacheSource;
+
 	private Nullable ConfigCache;
 
 	public int SkinId => SkinIdInternal;
@@ -1124,6 +1132,62 @@ public abstract class PhantomDataBase
 		return PhantomSubProp;
 	}
 
+	public List<PhantomSortStruct> GetMainPropArray()
+	{
+		List<PhantomPropInfo> phantomMainProp = PhantomMainProp;
+		if (MainSortCache == null || phantomMainProp != MainSortCacheSource)
+		{
+			MainSortCacheSource = phantomMainProp;
+			MainSortCache = BuildPropSortList(phantomMainProp, isMain: true);
+		}
+		return MainSortCache;
+	}
+
+	public List<PhantomSortStruct> GetSubPropArray()
+	{
+		List<PhantomPropInfo> phantomSubProp = PhantomSubProp;
+		if (SubSortCache == null || phantomSubProp != SubSortCacheSource)
+		{
+			SubSortCacheSource = phantomSubProp;
+			SubSortCache = BuildPropSortList(phantomSubProp, isMain: false);
+		}
+		return SubSortCache;
+	}
+
+	private static List<PhantomSortStruct> BuildPropSortList(List<PhantomPropInfo> source, bool isMain)
+	{
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		List<PhantomSortStruct> list = new List<PhantomSortStruct>(source.Count);
+		foreach (PhantomPropInfo item in source)
+		{
+			int propId;
+			int addType;
+			if (isMain)
+			{
+				PhantomMainPropItem phantomMainPropertyItemId = PhantomBattleConfig.Instance.GetPhantomMainPropertyItemId(item.PhantomPropId);
+				propId = phantomMainPropertyItemId.PropId;
+				addType = phantomMainPropertyItemId.AddType;
+			}
+			else
+			{
+				PhantomSubProperty phantomSubPropertyById = PhantomBattleConfig.Instance.GetPhantomSubPropertyById(item.PhantomPropId);
+				propId = phantomSubPropertyById.PropId;
+				addType = phantomSubPropertyById.AddType;
+			}
+			list.Add(new PhantomSortStruct
+			{
+				PhantomPropId = propId,
+				Value = item.Value,
+				AddType = addType,
+				IfPercentage = (addType == 2)
+			});
+		}
+		return list;
+	}
+
 	public List<PhantomPropInfo> GetUnAckSubProp()
 	{
 		return UnAckSubProp;
@@ -1295,19 +1359,17 @@ public abstract class PhantomDataBase
 
 	public bool CheckIfHaveSelectRecommendMainAttr()
 	{
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		List<VisionSelectRecommendData> currentSelectMainAttrArray = VisionRecommendModel.Instance.CurrentSelectMainAttrArray;
 		if (currentSelectMainAttrArray.Count == 0)
 		{
 			return true;
 		}
+		List<PhantomSortStruct> mainPropArray = GetMainPropArray();
 		foreach (VisionSelectRecommendData item in currentSelectMainAttrArray)
 		{
-			foreach (PhantomPropInfo item2 in PhantomMainProp)
+			foreach (PhantomSortStruct item2 in mainPropArray)
 			{
-				PhantomMainPropItem phantomMainPropertyItemId = PhantomBattleConfig.Instance.GetPhantomMainPropertyItemId(item2.PhantomPropId);
-				if (phantomMainPropertyItemId.AddType == item.AddType && phantomMainPropertyItemId.PropId == item.AttrId)
+				if (item2.AddType == item.AddType && item2.PhantomPropId == item.AttrId)
 				{
 					return true;
 				}
@@ -1318,15 +1380,14 @@ public abstract class PhantomDataBase
 
 	public bool CheckIfHaveSelectRecommendSubAttr()
 	{
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		foreach (VisionSelectRecommendData item in VisionRecommendModel.Instance.CurrentSelectSubAttrArray)
+		List<VisionSelectRecommendData> currentSelectSubAttrArray = VisionRecommendModel.Instance.CurrentSelectSubAttrArray;
+		List<PhantomSortStruct> subPropArray = GetSubPropArray();
+		foreach (VisionSelectRecommendData item in currentSelectSubAttrArray)
 		{
 			bool flag = false;
-			foreach (PhantomPropInfo item2 in PhantomSubProp)
+			foreach (PhantomSortStruct item2 in subPropArray)
 			{
-				PhantomSubProperty phantomSubPropertyById = PhantomBattleConfig.Instance.GetPhantomSubPropertyById(item2.PhantomPropId);
-				if (phantomSubPropertyById.AddType == item.AddType && phantomSubPropertyById.PropId == item.AttrId)
+				if (item2.AddType == item.AddType && item2.PhantomPropId == item.AttrId)
 				{
 					flag = true;
 					break;

@@ -21,13 +21,40 @@ public class SceneCameraDisplayComponent : EntityComponent
 
 	private SceneSubCamera? DefaultCamera;
 
+	private long NextQueueOrder;
+
+	private bool IsPlotFilterActive;
+
+	private SceneSubCamera? CandidateScanResult;
+
+	private Func<SceneSubCamera, bool>? CandidateScanVisitor;
+
 	private int UiInActiveCount;
 
 	private float SelfCenteredTimeDilation = 1f;
 
-	public BP_CineCamera_C? CineCamera => CameraQueue.Top?.Camera;
+	public BP_CineCamera_C? CineCamera => CurSceneSubCamera?.Camera;
 
-	public SceneSubCamera? CurSceneSubCamera => CameraQueue?.Top;
+	public SceneSubCamera? CurSceneSubCamera
+	{
+		get
+		{
+			object obj;
+			if (CameraQueue != null)
+			{
+				obj = FindCandidate();
+				if (obj == null)
+				{
+					return DefaultCamera;
+				}
+			}
+			else
+			{
+				obj = null;
+			}
+			return (SceneSubCamera?)obj;
+		}
+	}
 
 	public SceneSubCamera? DefaultSceneSubCamera => DefaultCamera;
 
@@ -53,6 +80,7 @@ public class SceneCameraDisplayComponent : EntityComponent
 	{
 		CameraQueue = new PriorityQueue<SceneSubCamera>((Comparison<SceneSubCamera>)SceneSubCamera.Compare);
 		RemoveCameraList = new List<SceneSubCamera>();
+		CandidateScanVisitor = VisitCandidate;
 		DefaultCamera = new SceneSubCamera();
 		DefaultCamera.Camera = CameraController.Instance.SpawnCineCamera();
 		DefaultCamera.Type = ESceneSubCameraType.Default;
@@ -62,55 +90,13 @@ public class SceneCameraDisplayComponent : EntityComponent
 		EventSystem.Instance.Add(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Add(EEventName.ClearWorld, (Action)OnClearWorld);
 		EventSystem.Instance.Add<ESelfCenteredMode, float>(EEventName.OnSwitchSelfCenteredMode, OnSwitchSelfCenteredMode);
-		AddEvents();
 		return DefaultCineCameraInternal != null;
-	}
-
-	private void AddEvents()
-	{
-		if (!EventSystem.Instance.Has<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnModeChanged))
-		{
-			EventSystem.Instance.Add<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnModeChanged);
-		}
-	}
-
-	private void RemoveEvents()
-	{
-		if (EventSystem.Instance.Has<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnModeChanged))
-		{
-			EventSystem.Instance.Remove<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnModeChanged);
-		}
-	}
-
-	protected void OnModeChanged(ECustomCameraMode newMode, ECustomCameraMode? oldMode, string cameraName)
-	{
-		if (cameraName != CameraModelInstanceInternal?.CameraName)
-		{
-			return;
-		}
-		if (newMode == ECustomCameraMode.Scene && IsIdle())
-		{
-			Log.Instance.Info((ELogModule)28, (ELogAuthor)46, "SceneCameraDisplayComponent退出Scene相机", default(ReadOnlySpan<(string, object)>));
-			CameraController.Instance.ExitCameraMode(ECustomCameraMode.Scene, 1f, (EViewTargetBlendFunction)0, 0f, () =>
-			{
-				UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.Shadow.EnableCSMStable 1", (APlayerController)null);
-			}, CameraModelInstanceInternal.CameraName);
-			ClearRemovedSceneCamera();
-		}
-		else if (oldMode == ECustomCameraMode.Scene && newMode != oldMode)
-		{
-			ClearRemovedSceneCamera();
-		}
 	}
 
 	protected void OnWorldDone()
 	{
 		DefaultCamera.Camera = CameraController.Instance.SpawnCineCamera();
 		DefaultCineCameraInternal = DefaultCamera.Camera;
-		if (CameraModelInstanceInternal.CameraMode == ECustomCameraMode.Scene)
-		{
-			CameraController.Instance.SetViewTarget((AActor?)(object)DefaultCineCameraInternal, "SceneCamera.OnWorldDone", 0f, (EViewTargetBlendFunction)0, 0f, false, false, CameraModelInstanceInternal.CameraName);
-		}
 	}
 
 	protected void OnClearWorld()
@@ -132,7 +118,20 @@ public class SceneCameraDisplayComponent : EntityComponent
 			ActorSystem.Instance.Put("SceneCameraDisplayComponent.OnClear", (AActor)(object)DefaultCineCameraInternal, (TClearFunction)null);
 			DefaultCineCameraInternal = null;
 		}
-		RemoveEvents();
+		if (DefaultCamera != null)
+		{
+			DefaultCamera.Camera = null;
+		}
+		CameraQueue?.ForEach((Func<SceneSubCamera, bool>)((SceneSubCamera subCamera) =>
+		{
+			subCamera.Clear();
+			return true;
+		}));
+		CameraQueue?.Clear();
+		if (RemoveCameraList != null)
+		{
+			ClearRemovedSceneCamera();
+		}
 		EventSystem.Instance.Remove(EEventName.WorldDone, (Action)OnWorldDone);
 		EventSystem.Instance.Remove(EEventName.ClearWorld, (Action)OnClearWorld);
 		EventSystem.Instance.Remove<ESelfCenteredMode, float>(EEventName.OnSwitchSelfCenteredMode, OnSwitchSelfCenteredMode);
@@ -160,48 +159,103 @@ public class SceneCameraDisplayComponent : EntityComponent
 			RestDefaultSubSceneCamera();
 			DefaultCamera.Type = type;
 			DefaultCamera.IsBinding = true;
+			DefaultCamera.QueueOrder = ++NextQueueOrder;
 			CameraQueue.Update(DefaultCamera);
 			return DefaultCamera;
 		}
 		SceneSubCamera sceneSubCamera = new SceneSubCamera();
 		sceneSubCamera.Camera = CameraController.Instance.SpawnCineCamera();
 		sceneSubCamera.Type = type;
+		sceneSubCamera.QueueOrder = ++NextQueueOrder;
 		CameraQueue.Push(sceneSubCamera);
 		return sceneSubCamera;
 	}
 
 	public void RemoveBoundSceneCamera(SceneSubCamera? camera)
 	{
-		if (CameraQueue.Empty || camera == null)
+		if (!CameraQueue.Empty && camera != null)
 		{
-			return;
+			if (DefaultCamera == camera)
+			{
+				camera.IsBinding = false;
+				RestDefaultSubSceneCamera();
+				CameraQueue.Update(DefaultCamera);
+			}
+			else if (CameraQueue.Has(camera))
+			{
+				camera.IsBinding = false;
+				CameraQueue.Remove(camera);
+				RemoveCameraList.Add(camera);
+			}
 		}
-		camera.IsBinding = false;
-		if (DefaultCamera == camera)
+	}
+
+	public void RemoveAllBoundSceneCameras()
+	{
+		List<SceneSubCamera> extraCameras = new List<SceneSubCamera>();
+		CameraQueue?.ForEach((Func<SceneSubCamera, bool>)((SceneSubCamera subCamera) =>
 		{
-			RestDefaultSubSceneCamera();
-			CameraQueue.Update(DefaultCamera);
-			return;
-		}
-		CameraQueue.Remove(camera);
-		RemoveCameraList.Add(camera);
-		if (IsIdle())
+			if (subCamera != DefaultCamera)
+			{
+				extraCameras.Add(subCamera);
+			}
+			return true;
+		}));
+		foreach (SceneSubCamera item in extraCameras)
 		{
-			DefaultCamera.CopyData(camera);
+			RemoveBoundSceneCamera(item);
 		}
+		RemoveBoundSceneCamera(DefaultCamera);
+	}
+
+	public void SetPlotFilterActive(bool isActive)
+	{
+		IsPlotFilterActive = isActive;
 	}
 
 	public bool IsIdle()
 	{
-		if (CameraQueue.Empty)
+		return FindCandidate() == null;
+	}
+
+	private SceneSubCamera? FindCandidate()
+	{
+		if (CameraQueue == null || CameraQueue.Empty)
+		{
+			return null;
+		}
+		SceneSubCamera top = CameraQueue.Top;
+		if (IsCandidate(top))
+		{
+			return top;
+		}
+		CandidateScanResult = null;
+		CameraQueue.ForEach(CandidateScanVisitor);
+		SceneSubCamera? candidateScanResult = CandidateScanResult;
+		CandidateScanResult = null;
+		return candidateScanResult;
+	}
+
+	private bool VisitCandidate(SceneSubCamera subCamera)
+	{
+		if (IsCandidate(subCamera) && (CandidateScanResult == null || SceneSubCamera.Compare(subCamera, CandidateScanResult) < 0))
+		{
+			CandidateScanResult = subCamera;
+		}
+		return true;
+	}
+
+	private bool IsCandidate(SceneSubCamera subCamera)
+	{
+		if (subCamera == DefaultCamera && !DefaultCamera.IsBinding)
 		{
 			return false;
 		}
-		if (CameraQueue.Top == DefaultCamera)
+		if (IsPlotFilterActive)
 		{
-			return !DefaultCamera.IsBinding;
+			return subCamera.EnableInPlotMode;
 		}
-		return false;
+		return true;
 	}
 
 	public void ClearRemovedSceneCamera()
@@ -213,17 +267,15 @@ public class SceneCameraDisplayComponent : EntityComponent
 		RemoveCameraList.Clear();
 	}
 
-	public void UpdateViewTarget(float? fadeIn = null, Action? callback = null)
+	public List<SceneSubCamera>? TakeRemovedSceneCameras()
 	{
-		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
-		if (fadeIn.HasValue)
+		if (RemoveCameraList.Count == 0)
 		{
-			CameraController.Instance.SetViewTarget((AActor?)(object)CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget", fadeIn.Value, (EViewTargetBlendFunction)0, 0f, true, true, CameraModelInstanceInternal.CameraName, callback);
+			return null;
 		}
-		else
-		{
-			CameraController.Instance.SetViewTarget((AActor?)(object)CurSceneSubCamera.Camera, "SceneCamera.UpdateViewTarget2", CurSceneSubCamera.FadeIn, CurSceneSubCamera.FadeInFunc, CurSceneSubCamera.FadeInExp, true, true, CameraModelInstanceInternal.CameraName, callback, CurSceneSubCamera.FadeInCurve);
-		}
+		List<SceneSubCamera> result = new List<SceneSubCamera>(RemoveCameraList);
+		RemoveCameraList.Clear();
+		return result;
 	}
 
 	public void EnableExtraCameraAction()
@@ -272,6 +324,7 @@ public class SceneCameraDisplayComponent : EntityComponent
 		DefaultCamera.Type = ESceneSubCameraType.Default;
 		DefaultCamera.IsKeepUi = true;
 		DefaultCamera.CanAcceptInput = false;
+		DefaultCamera.EnableInPlotMode = false;
 		DefaultCamera.FixInputData = null;
 		DefaultCamera.FollowConfig = null;
 	}
@@ -369,6 +422,24 @@ public class SceneCameraDisplayComponent : EntityComponent
 			DefaultCamera = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)DefaultCamera), "DefaultCamera"))
+		{
+			return false;
+		}
+		NextQueueOrder = sceneCameraDisplayComponent.NextQueueOrder;
+		IsPlotFilterActive = sceneCameraDisplayComponent.IsPlotFilterActive;
+		if (sceneCameraDisplayComponent.CandidateScanResult == null)
+		{
+			CandidateScanResult = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)CandidateScanResult), "CandidateScanResult"))
+		{
+			return false;
+		}
+		if (sceneCameraDisplayComponent.CandidateScanVisitor == null)
+		{
+			CandidateScanVisitor = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)CandidateScanVisitor), "CandidateScanVisitor"))
 		{
 			return false;
 		}

@@ -13,9 +13,9 @@ public sealed class PhantomBattleSelectTargetRequest : IMessage<PhantomBattleSel
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FighterUIdFieldNumber = 14;
+	public const int FighterUIdFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_fighterUId_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_fighterUId_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> fighterUId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleSelectTargetRequest : IMessage<PhantomBattleSel
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112 && num != 114)
+			if (num != 80 && num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

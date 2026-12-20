@@ -139,6 +139,10 @@ public class GameSettingsDumpUtils : Singleton
 
 	public string DumpNvidiaDlssSharpness()
 	{
+		if (!GameSettingsDeviceRender.IsDlssBlueprintModuleLoaded())
+		{
+			return "[DumpNvidiaDlssSharpness] DLSS plugin not loaded";
+		}
 		return $"SetDLSSSharpness: {UDLSSLibrary.GetDLSSSharpness()}";
 	}
 
@@ -476,7 +480,7 @@ public class GameSettingsDumpUtils : Singleton
 
 	public string DumpLoadingRangeScaleLevel()
 	{
-		return DumpConsoleVarNumber("r.Kuro.Foliage.GrassCullDistanceMax") + "; " + DumpConsoleVarNumber("r.Kuro.Foliage.MobileGrassCullDistanceMax") + "; " + DumpConsoleVarNumber("wp.Runtime.LoadingRangeScale") + "; " + DumpConsoleVarNumber("wp.Runtime.PlannedLoadingRangeScale") + "; " + DumpConsoleVarNumber("foliage.LODDistanceScale");
+		return DumpConsoleVarNumber("r.Kuro.Foliage.GrassCullDistanceMax") + "; " + DumpConsoleVarNumber("r.Kuro.Foliage.Grass3_0CullDistanceMax") + "; " + DumpConsoleVarNumber("r.Kuro.Foliage.FarCullDistanceMin") + "; " + DumpConsoleVarNumber("r.Kuro.Foliage.FarCullDistanceMax") + "; " + DumpConsoleVarNumber("r.Kuro.Foliage.MobileGrassCullDistanceMax") + "; " + DumpConsoleVarNumber("r.Kuro.Foliage.MobileGrass3_0CullDistanceMax") + "; " + DumpConsoleVarNumber("r.Kuro.Foliage.MobileFarCullDistanceMin") + "; " + DumpConsoleVarNumber("r.Kuro.Foliage.MobileFarCullDistanceMax") + "; " + DumpConsoleVarNumber("wp.Runtime.LoadingRangeScale") + "; " + DumpConsoleVarNumber("wp.Runtime.PlannedLoadingRangeScale") + "; " + DumpConsoleVarNumber("foliage.LODDistanceScale");
 	}
 
 	public string DumpHarmonySuperResolution()

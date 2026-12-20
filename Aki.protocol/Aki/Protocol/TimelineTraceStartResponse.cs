@@ -17,23 +17,23 @@ public sealed class TimelineTraceStartResponse : IMessage<TimelineTraceStartResp
 
 	private ErrorCode code_;
 
-	public const int IndexFieldNumber = 2;
+	public const int IndexFieldNumber = 7;
 
 	private int index_;
 
-	public const int ControlPointFieldNumber = 4;
+	public const int ControlPointFieldNumber = 13;
 
 	private int controlPoint_;
 
-	public const int EntityIdsFieldNumber = 6;
+	public const int EntityIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(50u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(98u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
-	public const int PointDatasFieldNumber = 7;
+	public const int PointDatasFieldNumber = 6;
 
-	private static readonly FieldCodec<ControlPointData> _repeated_pointDatas_codec = FieldCodec.ForMessage<ControlPointData>(58u, ControlPointData.Parser);
+	private static readonly FieldCodec<ControlPointData> _repeated_pointDatas_codec = FieldCodec.ForMessage<ControlPointData>(50u, ControlPointData.Parser);
 
 	private readonly RepeatedField<ControlPointData> pointDatas_ = new RepeatedField<ControlPointData>();
 
@@ -212,18 +212,18 @@ public sealed class TimelineTraceStartResponse : IMessage<TimelineTraceStartResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		pointDatas_.WriteTo(ref output, _repeated_pointDatas_codec);
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Index);
 		}
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (ControlPoint != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ControlPoint);
 		}
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
-		pointDatas_.WriteTo(ref output, _repeated_pointDatas_codec);
 		if (Code != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)112);
@@ -304,18 +304,18 @@ public sealed class TimelineTraceStartResponse : IMessage<TimelineTraceStartResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 50u:
+				pointDatas_.AddEntriesFrom(ref input, _repeated_pointDatas_codec);
+				break;
+			case 56u:
 				Index = input.ReadInt32();
 				break;
-			case 32u:
-				ControlPoint = input.ReadInt32();
-				break;
-			case 48u:
-			case 50u:
+			case 96u:
+			case 98u:
 				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
-			case 58u:
-				pointDatas_.AddEntriesFrom(ref input, _repeated_pointDatas_codec);
+			case 104u:
+				ControlPoint = input.ReadInt32();
 				break;
 			case 112u:
 				Code = (ErrorCode)input.ReadEnum();

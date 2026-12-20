@@ -13,9 +13,9 @@ public sealed class FlagChallengeUnlockTeleporterNotify : IMessage<FlagChallenge
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TeleporterIdFieldNumber = 8;
+	public const int TeleporterIdFieldNumber = 11;
 
-	private static readonly FieldCodec<int> _repeated_teleporterId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_teleporterId_codec = FieldCodec.ForInt32(90u);
 
 	private readonly RepeatedField<int> teleporterId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class FlagChallengeUnlockTeleporterNotify : IMessage<FlagChallenge
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64 && num != 66)
+			if (num != 88 && num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

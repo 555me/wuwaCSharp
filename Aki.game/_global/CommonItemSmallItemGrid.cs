@@ -45,13 +45,13 @@ public class CommonItemSmallItemGrid : LoopScrollSmallItemGrid<TItem>
 			characterSmallItemGrid.QualityId = value.QualityId;
 			characterSmallItemGrid.IsReceivedVisible = ShowReceivedCallBack?.Invoke(data);
 			characterSmallItemGrid.IsReceivableVisible = ShowReceivableCallBack?.Invoke(data);
-			CharacterSmallItemGrid parameters4 = characterSmallItemGrid;
-			Apply(parameters4);
+			CharacterSmallItemGrid parameters3 = characterSmallItemGrid;
+			Apply(parameters3);
 			break;
 		}
 		case InventoryDefine.EItemDataType.PhantomItem:
 		{
-			PhantomSmallItemGrid parameters3 = new PhantomSmallItemGrid
+			PhantomSmallItemGrid parameters2 = new PhantomSmallItemGrid
 			{
 				Data = data,
 				ItemConfigId = ConfigId,
@@ -59,12 +59,12 @@ public class CommonItemSmallItemGrid : LoopScrollSmallItemGrid<TItem>
 				IsReceivedVisible = ShowReceivedCallBack?.Invoke(data),
 				IsReceivableVisible = ShowReceivableCallBack?.Invoke(data)
 			};
-			Apply(parameters3);
+			Apply(parameters2);
 			break;
 		}
 		case InventoryDefine.EItemDataType.OrnamentItem:
 		{
-			CharacterOrnamentSmallItemGrid parameters2 = new CharacterOrnamentSmallItemGrid
+			CharacterOrnamentSmallItemGrid parameters4 = new CharacterOrnamentSmallItemGrid
 			{
 				Data = data,
 				ItemConfigId = ConfigId,
@@ -72,15 +72,18 @@ public class CommonItemSmallItemGrid : LoopScrollSmallItemGrid<TItem>
 				IsReceivedVisible = ShowReceivedCallBack?.Invoke(data),
 				IsReceivableVisible = ShowReceivableCallBack?.Invoke(data)
 			};
-			Apply(parameters2);
+			Apply(parameters4);
 			break;
 		}
 		default:
 		{
+			string iconSprite = GetIconSprite();
 			PropSmallItemGrid parameters = new PropSmallItemGrid
 			{
 				Data = data,
 				ItemConfigId = ConfigId,
+				SpriteIconPath = iconSprite,
+				IsIconHide = ((iconSprite != null) ? new bool?(true) : ((bool?)null)),
 				BottomText = ((count > 0) ? $"{count}" : ""),
 				IsReceivedVisible = ShowReceivedCallBack?.Invoke(data),
 				IsReceivableVisible = ShowReceivableCallBack?.Invoke(data)
@@ -110,40 +113,43 @@ public class CommonItemSmallItemGrid : LoopScrollSmallItemGrid<TItem>
 			RoleInfo value = roleConfig.Value;
 			characterSmallItemGrid.QualityId = value.QualityId;
 			characterSmallItemGrid.IsReceivedVisible = showReceived;
-			CharacterSmallItemGrid parameters3 = characterSmallItemGrid;
-			Apply(parameters3);
+			CharacterSmallItemGrid parameters2 = characterSmallItemGrid;
+			Apply(parameters2);
 			break;
 		}
 		case InventoryDefine.EItemDataType.PhantomItem:
 		{
-			PhantomSmallItemGrid parameters2 = new PhantomSmallItemGrid
+			PhantomSmallItemGrid parameters4 = new PhantomSmallItemGrid
 			{
 				Data = data,
 				BottomText = ((count.HasValue && count > 0) ? $"{count}" : ""),
 				ItemConfigId = ConfigId,
-				IsReceivedVisible = showReceived
-			};
-			Apply(parameters2);
-			break;
-		}
-		case InventoryDefine.EItemDataType.OrnamentItem:
-		{
-			CharacterOrnamentSmallItemGrid parameters4 = new CharacterOrnamentSmallItemGrid
-			{
-				Data = data,
-				ItemConfigId = ConfigId,
-				BottomText = ((count.HasValue && count > 0) ? $"{count}" : ""),
 				IsReceivedVisible = showReceived
 			};
 			Apply(parameters4);
 			break;
 		}
+		case InventoryDefine.EItemDataType.OrnamentItem:
+		{
+			CharacterOrnamentSmallItemGrid parameters3 = new CharacterOrnamentSmallItemGrid
+			{
+				Data = data,
+				ItemConfigId = ConfigId,
+				BottomText = ((count.HasValue && count > 0) ? $"{count}" : ""),
+				IsReceivedVisible = showReceived
+			};
+			Apply(parameters3);
+			break;
+		}
 		default:
 		{
+			string iconSprite = GetIconSprite();
 			PropSmallItemGrid parameters = new PropSmallItemGrid
 			{
 				Data = data,
 				ItemConfigId = ConfigId,
+				SpriteIconPath = iconSprite,
+				IsIconHide = ((iconSprite != null) ? new bool?(true) : ((bool?)null)),
 				BottomText = ((count.HasValue && count > 0) ? $"{count}" : ""),
 				IsReceivedVisible = showReceived,
 				IsDoubleRewardVisible = isDoubleRewardVisible
@@ -152,6 +158,16 @@ public class CommonItemSmallItemGrid : LoopScrollSmallItemGrid<TItem>
 			break;
 		}
 		}
+	}
+
+	private string? GetIconSprite()
+	{
+		string text = InventoryConfig.Instance.GetItemConfigData(ConfigId)?.IconSprite;
+		if (!string.IsNullOrEmpty(text))
+		{
+			return text;
+		}
+		return null;
 	}
 
 	protected override bool OnCanExecuteChange()

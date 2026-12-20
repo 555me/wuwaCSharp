@@ -5,5 +5,6 @@ namespace Aki.TDConfigMgr.Action;
 [EnumExtensions]
 public enum EEnterOrbitalCameraType
 {
-	ControlByMove
+	ControlByMove,
+	ControlBySpline
 }

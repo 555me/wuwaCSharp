@@ -12,7 +12,6 @@ using CSharpScript.Game.World.StepSequence;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 
 namespace CSharpScript.Game.Module.DataLayerSwitch;
@@ -620,7 +619,7 @@ public class DataLayersTransitionTask : IStaticVariableResetter
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				if (dataLayersTransitionTask.ShouldCheckRenderAssets)
 				{
-					AWorldSettings val2 = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
+					AWorldSettings val2 = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World).K2_GetWorldSettings();
 					if (val2 == null || !val2.bEnableWorldPartition)
 					{
 						GameModeModel.Instance.RenderAssetDone = true;

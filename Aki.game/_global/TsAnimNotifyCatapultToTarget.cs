@@ -61,7 +61,7 @@ public class TsAnimNotifyCatapultToTarget : TsAnimNotifyBase, IUnrealUObject, IU
 	{
 		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 		if (!(((UActorComponent)meshComp).GetOwner() is TsBaseCharacter { CharacterActorComponent: var characterActorComponent }))
 		{
 			return false;

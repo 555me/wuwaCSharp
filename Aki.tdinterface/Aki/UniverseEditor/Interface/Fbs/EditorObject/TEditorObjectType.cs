@@ -4,6 +4,7 @@ public enum TEditorObjectType : byte
 {
 	BehaviorTreeFragment,
 	CommonBt,
+	Csv,
 	Entity,
 	EntityTemplate,
 	Flow,

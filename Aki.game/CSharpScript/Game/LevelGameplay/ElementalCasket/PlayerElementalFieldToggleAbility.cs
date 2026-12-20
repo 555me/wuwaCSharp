@@ -45,7 +45,7 @@ public class PlayerElementalFieldToggleAbility(ELevelEntityAbilityType Type, EAb
 
 	public override void OnActivated(Entity entity)
 	{
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
 		InputLayerHelper.Init(EInputLayer.ElementalField);
 		InputLayerHelper.AddInputLayer();
 		PlayerElementalCasketComponent component = entity.GetComponent<PlayerElementalCasketComponent>();

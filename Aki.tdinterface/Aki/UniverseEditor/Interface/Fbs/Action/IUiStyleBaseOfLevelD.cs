@@ -21,11 +21,6 @@ public struct IUiStyleBaseOfLevelD : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUiStyleBaseOfLevelD GetRootAsIUiStyleBaseOfLevelD(ByteBuffer _bb)
 	{
 		return GetRootAsIUiStyleBaseOfLevelD(_bb, default);
@@ -47,53 +42,5 @@ public struct IUiStyleBaseOfLevelD : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUiStyleBaseOfLevelD> CreateIUiStyleBaseOfLevelD(FlatBufferBuilder builder, EUiStyleTypeOfLevelD Type = EUiStyleTypeOfLevelD.GiantSubtitle)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIUiStyleBaseOfLevelD(builder);
-	}
-
-	public static void StartIUiStyleBaseOfLevelD(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EUiStyleTypeOfLevelD type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IUiStyleBaseOfLevelD> EndIUiStyleBaseOfLevelD(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUiStyleBaseOfLevelD>(builder.EndTable());
-	}
-
-	public IUiStyleBaseOfLevelDT UnPack()
-	{
-		IUiStyleBaseOfLevelDT uiStyleBaseOfLevelDT = new IUiStyleBaseOfLevelDT();
-		UnPackTo(uiStyleBaseOfLevelDT);
-		return uiStyleBaseOfLevelDT;
-	}
-
-	public void UnPackTo(IUiStyleBaseOfLevelDT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IUiStyleBaseOfLevelD> Pack(FlatBufferBuilder builder, IUiStyleBaseOfLevelDT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUiStyleBaseOfLevelD(builder, _o.Type);
 	}
 }

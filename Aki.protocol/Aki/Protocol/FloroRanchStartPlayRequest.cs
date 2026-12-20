@@ -13,21 +13,21 @@ public sealed class FloroRanchStartPlayRequest : IMessage<FloroRanchStartPlayReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 5;
+	public const int SubInsIdFieldNumber = 11;
 
 	private int subInsId_;
 
-	public const int RacesFieldNumber = 15;
+	public const int RacesFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_races_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_races_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> races_ = new RepeatedField<int>();
 
-	public const int SkillIdFieldNumber = 11;
+	public const int SkillIdFieldNumber = 1;
 
 	private int skillId_;
 
@@ -196,22 +196,22 @@ public sealed class FloroRanchStartPlayRequest : IMessage<FloroRanchStartPlayReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SubInsId != 0)
+		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(SubInsId);
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(SkillId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
 		}
-		if (SkillId != 0)
+		races_.WriteTo(ref output, _repeated_races_codec);
+		if (SubInsId != 0)
 		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt32(SkillId);
+			output.WriteInt32(SubInsId);
 		}
-		races_.WriteTo(ref output, _repeated_races_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -285,18 +285,18 @@ public sealed class FloroRanchStartPlayRequest : IMessage<FloroRanchStartPlayReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				SubInsId = input.ReadInt32();
-				break;
-			case 56u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 88u:
+			case 8u:
 				SkillId = input.ReadInt32();
 				break;
-			case 120u:
-			case 122u:
+			case 40u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 72u:
+			case 74u:
 				races_.AddEntriesFrom(ref input, _repeated_races_codec);
+				break;
+			case 88u:
+				SubInsId = input.ReadInt32();
 				break;
 			}
 		}

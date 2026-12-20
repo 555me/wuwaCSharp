@@ -16,7 +16,7 @@ public class SkipToMapTempMark : global::SkipTask
 		Nullable configMark = MapConfig.Instance.GetConfigMark(num);
 		if (!configMark.HasValue)
 		{
-			Log.Instance.Error((ELogModule)219, (ELogAuthor)64, "跳转失败，静态标记配置不存在", new ReadOnlySpan<(string, object)>(("mapMarkId", (object)num)));
+			Log.Instance.Error((ELogModule)222, (ELogAuthor)64, "跳转失败，静态标记配置不存在", new ReadOnlySpan<(string, object)>(("mapMarkId", (object)num)));
 			Finish();
 			return;
 		}

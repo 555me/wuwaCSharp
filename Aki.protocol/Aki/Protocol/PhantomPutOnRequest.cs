@@ -11,15 +11,15 @@ public sealed class PhantomPutOnRequest : IMessage<PhantomPutOnRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 14;
+	public const int IncIdFieldNumber = 12;
 
 	private int incId_;
 
-	public const int RoleIdFieldNumber = 13;
+	public const int RoleIdFieldNumber = 1;
 
 	private int roleId_;
 
-	public const int PosFieldNumber = 7;
+	public const int PosFieldNumber = 6;
 
 	private int pos_;
 
@@ -178,19 +178,19 @@ public sealed class PhantomPutOnRequest : IMessage<PhantomPutOnRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Pos != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(Pos);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(RoleId);
+		}
+		if (Pos != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(Pos);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class PhantomPutOnRequest : IMessage<PhantomPutOnRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				Pos = input.ReadInt32();
-				break;
-			case 104u:
+			case 8u:
 				RoleId = input.ReadInt32();
 				break;
-			case 112u:
+			case 48u:
+				Pos = input.ReadInt32();
+				break;
+			case 96u:
 				IncId = input.ReadInt32();
 				break;
 			}

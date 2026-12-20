@@ -31,7 +31,7 @@ public class SeamlessTravelSceneEffect
 		ActorComp = Global.BaseCharacter?.CharacterActorComponent;
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)209, (ELogAuthor)40, "[SeamlessTravelSceneEffect]初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
+			Log.Instance.Error((ELogModule)212, (ELogAuthor)40, "[SeamlessTravelSceneEffect]初始化失败，无效的ActorComp", new ReadOnlySpan<(string, object)>(("ActorName", (object)Global.BaseCharacter)));
 			return;
 		}
 		Context = config;
@@ -64,7 +64,7 @@ public class SeamlessTravelSceneEffect
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("path", path);
 				buffer[1] = ("ActorName", Global.BaseCharacter);
-				instance.Error((ELogModule)209, (ELogAuthor)40, "[SeamlessTravelSceneEffect] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)212, (ELogAuthor)40, "[SeamlessTravelSceneEffect] 加载DA失败", (ReadOnlySpan<(string, object)>)buffer);
 				callback(obj: false);
 			}
 			else

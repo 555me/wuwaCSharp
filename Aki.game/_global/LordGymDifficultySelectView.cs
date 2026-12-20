@@ -89,7 +89,7 @@ public class LordGymDifficultySelectView : UiViewBase
 				}
 				if (!(lordGymDifficultySelectView.OpenParam is ILordGymDifficultySelectViewParam lordGymDifficultySelectViewParam))
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)44, "领主道馆打开错误, ILordGymDifficultySelectViewParam为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)44, "领主道馆打开错误, ILordGymDifficultySelectViewParam为空", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -277,16 +277,17 @@ public class LordGymDifficultySelectView : UiViewBase
 
 	protected virtual void OnStartChallenge()
 	{
-		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
 		if (!LordGymController.Instance.IsInEntranceEntity())
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("LordGymOpen_ErrorTipText");
 			return;
 		}
 		int selectedGridIndex = LordDifficultyScrollView.GetSelectedGridIndex();
-		int lordId = LordList[selectedGridIndex];
-		UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith<bool>(LordGymController.Instance.LordGymBeginRequest(lordId), (Action<bool>)((bool isSuccess) =>
+		int num = LordList[selectedGridIndex];
+		LordGymModel.Instance.EntryChallengeId = num;
+		UniTaskExtensions.Forget(UniTaskExtensions.ContinueWith<bool>(LordGymController.Instance.LordGymBeginRequest(num), (Action<bool>)((bool isSuccess) =>
 		{
 			if (isSuccess)
 			{
@@ -373,8 +374,8 @@ public class LordGymDifficultySelectView : UiViewBase
 	{
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d1: Unknown result type (might be due to invalid IL or missing references)
 		Nullable lordGymConfig = LordGymConfig.Instance.GetLordGymConfig(SelectedLordId);
 		if (!lordGymConfig.HasValue)
 		{
@@ -405,7 +406,7 @@ public class LordGymDifficultySelectView : UiViewBase
 		}
 		bool flag = !LordGymModel.Instance.GetLordGymIsUnLock(SelectedLordId);
 		bool lastGymFinish = LordGymModel.Instance.GetLastGymFinish(SelectedLordId);
-		bool flag2 = (float)value.MonsterLevel > FormationModel.Instance.GetFormationAverageLevel();
+		bool flag2 = (float)value.MonsterLevel > FormationModel.Instance.GetFormationAverageLevel(includeMecha: false);
 		GetItem(12).SetUIActive(flag || !lastGymFinish);
 		GetItem(9).SetUIActive((flag2 && !flag) & lastGymFinish);
 		UUIItem val = ((ULGUIBehaviour)GetButton(10)).RootUIComp.Get();

@@ -189,7 +189,7 @@ public class BlackScreenTextView : UiViewBase
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "[BlackScreenText] 初始化LevelSequencePlayer失败", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "[BlackScreenText] 初始化LevelSequencePlayer失败", default(ReadOnlySpan<(string, object)>));
 					}
 					object? openParam = blackScreenTextView.OpenParam;
 					IFadeBackgroundUiPrefabBlackScreenWhiteText param = (IFadeBackgroundUiPrefabBlackScreenWhiteText)((openParam is IFadeBackgroundUiPrefabBlackScreenWhiteText) ? openParam : null);
@@ -413,7 +413,7 @@ public class BlackScreenTextView : UiViewBase
 			AudioHandle = AudioSystem.Instance.PostEvent(text);
 			if (AudioHandle == 0)
 			{
-				Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "[BlackScreenText] 音频播放失败", new ReadOnlySpan<(string, object)>(("akEvent", (object)text)));
+				Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "[BlackScreenText] 音频播放失败", new ReadOnlySpan<(string, object)>(("akEvent", (object)text)));
 			}
 		}
 	}

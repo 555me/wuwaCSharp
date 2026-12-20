@@ -47,11 +47,6 @@ public struct IPhotographPlayerPerform : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhotographPlayerPerform GetRootAsIPhotographPlayerPerform(ByteBuffer _bb)
 	{
 		return GetRootAsIPhotographPlayerPerform(_bb, default);
@@ -73,67 +68,5 @@ public struct IPhotographPlayerPerform : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPhotographPlayerPerform> CreateIPhotographPlayerPerform(FlatBufferBuilder builder, int MontageId = 0, int FaceId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddFaceId(builder, FaceId);
-		AddMontageId(builder, MontageId);
-		AddNullMask(builder, NullMask);
-		return EndIPhotographPlayerPerform(builder);
-	}
-
-	public static void StartIPhotographPlayerPerform(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddMontageId(FlatBufferBuilder builder, int montageId)
-	{
-		builder.AddInt(0, montageId, 0);
-	}
-
-	public static void AddFaceId(FlatBufferBuilder builder, int faceId)
-	{
-		builder.AddInt(1, faceId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IPhotographPlayerPerform> EndIPhotographPlayerPerform(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhotographPlayerPerform>(builder.EndTable());
-	}
-
-	public IPhotographPlayerPerformT UnPack()
-	{
-		IPhotographPlayerPerformT photographPlayerPerformT = new IPhotographPlayerPerformT();
-		UnPackTo(photographPlayerPerformT);
-		return photographPlayerPerformT;
-	}
-
-	public void UnPackTo(IPhotographPlayerPerformT _o)
-	{
-		_o.MontageId = MontageId;
-		_o.FaceId = FaceId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPhotographPlayerPerform> Pack(FlatBufferBuilder builder, IPhotographPlayerPerformT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPhotographPlayerPerform(builder, _o.MontageId, _o.FaceId, _o.NullMask);
 	}
 }

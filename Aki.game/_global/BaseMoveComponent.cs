@@ -103,7 +103,21 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 
 	protected readonly Quat TmpQuat2 = Quat.Create(0.0, 0.0, 0.0, 1.0);
 
+	protected readonly Quat TmpQuat3 = Quat.Create(0.0, 0.0, 0.0, 1.0);
+
+	protected readonly Quat TmpQuat4 = Quat.Create(0.0, 0.0, 0.0, 1.0);
+
+	protected readonly Quat TmpQuat5 = Quat.Create(0.0, 0.0, 0.0, 1.0);
+
 	protected readonly Rotator TmpRotator = Rotator.Create();
+
+	protected readonly Rotator TmpRotator2 = Rotator.Create();
+
+	protected readonly Rotator TmpRotator3 = Rotator.Create();
+
+	private readonly Rotator LevitationTargetRotation = Rotator.Create();
+
+	private int LevitationTargetRotationFrame = -1;
 
 	protected float PreviousAimYaw;
 
@@ -161,6 +175,8 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 
 	protected bool IsLockedRotation;
 
+	private readonly HashSet<string> RotationLocks = new HashSet<string>();
+
 	protected bool CaptureFacingMode;
 
 	protected bool HasCapturedFacing;
@@ -194,6 +210,8 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 	public ECharMoveState? AccelerationChangeMoveState;
 
 	protected UCurveFloat? AccelerationLerpCurve;
+
+	protected float DefaultFallingHorizontalMaxSpeed = 700f;
 
 	protected float FallingHorizontalMaxSpeed = 700f;
 
@@ -237,6 +255,12 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 
 	private bool HasInputPrevFrame;
 
+	private readonly List<IMoveDebugToggle> DebugToggles = new List<IMoveDebugToggle>();
+
+	private bool DebugLog;
+
+	private bool DebugDraw;
+
 	protected Dictionary<string, bool> PauseLocks = new Dictionary<string, bool>();
 
 	protected float MaxMoveDegree;
@@ -267,45 +291,48 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		}
 		protected set
 		{
-			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-			//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_003a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00c6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011b: Expected Obj, but got Unknown
-			CurrentMovementSettingsInternal = value;
-			CurrentMovementRotationSetting.UpdateSettings(value.ControllerRotationSpeedSetting);
-			if (CharacterMovement != null)
+			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0100: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Expected Obj, but got Unknown
+			if (CurrentMovementSettingsInternal != value)
 			{
-				UCharacterMovementComponent? characterMovement = CharacterMovement;
-				FKuroMovementSetting val = new FKuroMovementSetting
+				CurrentMovementSettingsInternal = value;
+				CurrentMovementRotationSetting.UpdateSettings(value.ControllerRotationSpeedSetting);
+				if (CharacterMovement != null)
 				{
-					Acceleration = value.Acceleration,
-					ControllerRotationSpeed = value.ControllerRotationSpeed,
-					ControllerRotationSpeedSetting = new FKuroMovementRotationSetting(value.ControllerRotationSpeedSetting.最大旋转速度, value.ControllerRotationSpeedSetting.最大角度差, value.ControllerRotationSpeedSetting.最小旋转速度, value.ControllerRotationSpeedSetting.最小角度差, (int)TEnumAsByte<EBaseCurveType>.op_Implicit(value.ControllerRotationSpeedSetting.渐变曲线.CurveType), value.ControllerRotationSpeedSetting.渐变曲线.N),
-					FastSwimSpeed = value.FastSwimSpeed,
-					GroundFriction = value.GroundFriction,
-					MovementCurve = value.MovementCurve,
-					NormalSwimSpeed = value.NormalSwimSpeed,
-					RotationRateCurve = value.RotationRateCurve,
-					RunSpeed = value.RunSpeed,
-					SprintSpeed = value.SprintSpeed,
-					SwingAcceleration = value.SwingAcceleration,
-					SwingSpeed = value.SwingSpeed,
-					WalkSpeed = value.WalkSpeed
-				};
-				characterMovement.SetKuroMovementSettings(ref val);
+					UCharacterMovementComponent? characterMovement = CharacterMovement;
+					FKuroMovementSetting val = new FKuroMovementSetting
+					{
+						Acceleration = value.Acceleration,
+						ControllerRotationSpeed = value.ControllerRotationSpeed,
+						ControllerRotationSpeedSetting = new FKuroMovementRotationSetting(value.ControllerRotationSpeedSetting.最大旋转速度, value.ControllerRotationSpeedSetting.最大角度差, value.ControllerRotationSpeedSetting.最小旋转速度, value.ControllerRotationSpeedSetting.最小角度差, (int)TEnumAsByte<EBaseCurveType>.op_Implicit(value.ControllerRotationSpeedSetting.渐变曲线.CurveType), value.ControllerRotationSpeedSetting.渐变曲线.N),
+						FastSwimSpeed = value.FastSwimSpeed,
+						GroundFriction = value.GroundFriction,
+						MovementCurve = value.MovementCurve,
+						NormalSwimSpeed = value.NormalSwimSpeed,
+						RotationRateCurve = value.RotationRateCurve,
+						RunSpeed = value.RunSpeed,
+						SprintSpeed = value.SprintSpeed,
+						SwingAcceleration = value.SwingAcceleration,
+						SwingSpeed = value.SwingSpeed,
+						WalkSpeed = value.WalkSpeed
+					};
+					characterMovement.SetKuroMovementSettings(ref val);
+				}
 			}
 		}
 	}
@@ -318,7 +345,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		{
 			if (GravityUpInternal.Equals(Vector.ZeroVectorProxy, 9.999999747378752E-05))
 			{
-				Log.Instance.Error((ELogModule)83, (ELogAuthor)4, "GravityUp is zero", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)85, (ELogAuthor)4, "GravityUp is zero", default(ReadOnlySpan<(string, object)>));
 				return Vector.UpVectorProxy;
 			}
 			return GravityUpInternal;
@@ -340,7 +367,17 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		}
 	}
 
-	public bool LockedRotation => IsLockedRotation;
+	public bool LockedRotation
+	{
+		get
+		{
+			if (!IsLockedRotation)
+			{
+				return RotationLocks.Count > 0;
+			}
+			return true;
+		}
+	}
 
 	public bool FallingIntoWater
 	{
@@ -420,7 +457,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 	{
 		if (VectorExtension.ContainsNaN(speed))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "SetForceSpeed Contains NaN", new ReadOnlySpan<(string, object)>(("speed", (object)speed)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "SetForceSpeed Contains NaN", new ReadOnlySpan<(string, object)>(("speed", (object)speed)));
 		}
 		ForceSpeed.DeepCopy(speed);
 		if (ActorComp != null)
@@ -463,15 +500,15 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		}
 	}
 
-	public void SetGravityDirectByNumber(double x, double y, double z, bool clearGround = true, float overrideSmoothTime = -1f)
+	public void SetGravityDirectByNumber(double x, double y, double z, bool clearGround = true, float overrideSmoothTime = -1f, bool clearInput = true)
 	{
 		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_023b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
 		//IL_021b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0179: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
 		TmpVector.X = x;
 		TmpVector.Y = y;
 		TmpVector.Z = z;
@@ -520,27 +557,30 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 			{
 				ActorComp.SetActorRotation(TmpRotator.ToUeRotator(), "SetGravity", sweep: false);
 			}
-			CharacterActorComponent? actorComp = ActorComp;
-			if (actorComp != null && actorComp.IsRoleAndCtrlByMe)
+			if (clearInput)
 			{
-				CharacterInputComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterInputComponent>();
-				if (component == null || !component.IsLocalInput)
+				CharacterActorComponent? actorComp = ActorComp;
+				if (actorComp != null && actorComp.IsRoleAndCtrlByMe)
 				{
-					TmpQuat.RotateVector(ActorComp.InputDirectProxy, TmpVector);
-					ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(TmpVector), clearGravityDirect: true);
-					TmpQuat.RotateVector(ActorComp.InputFacingProxy, TmpVector);
-					ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit((IVector)(object)TmpVector), clearGravityDirect: true);
-					goto IL_0304;
+					CharacterInputComponent component = ((EntityComponent)this).Entity.GetComponent<CharacterInputComponent>();
+					if (component == null || component.InputDirectSpace != EInputDirectSpace.Relative)
+					{
+						TmpQuat.RotateVector(ActorComp.InputDirectProxy, TmpVector);
+						ActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(TmpVector), clearGravityDirect: true);
+						TmpQuat.RotateVector(ActorComp.InputFacingProxy, TmpVector);
+						ActorComp.SetInputFacing(OneOf<IVector, FVector>.op_Implicit((IVector)(object)TmpVector), clearGravityDirect: true);
+						goto IL_0312;
+					}
 				}
+				ActorComp.ClearInput();
 			}
-			ActorComp.ClearInput();
 		}
-		else
+		else if (clearInput)
 		{
 			ActorComp.ClearInput();
 		}
-		goto IL_0304;
-		IL_0304:
+		goto IL_0312;
+		IL_0312:
 		ActorComp.ResetGravityRelatedCachedTime();
 		EventSystem.Instance.EmitWithTarget<Vector, bool>(((EntityComponent)this).Entity, EEventName.CharGravityDirectChanged, GravityDirect, IsStandardGravity);
 		EventSystem.Instance.Emit<Entity, Vector, bool>(EEventName.AnyCharGravityDirectChanged, ((EntityComponent)this).Entity, GravityDirect, IsStandardGravity);
@@ -563,7 +603,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 
 	public void ClearFallingHorizontalMaxSpeed()
 	{
-		FallingHorizontalMaxSpeed = 700f;
+		FallingHorizontalMaxSpeed = DefaultFallingHorizontalMaxSpeed;
 	}
 
 	protected override bool OnInit()
@@ -616,17 +656,16 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 
 	protected void ResetMovementSetting(ECharDirectionState? newDirectionState)
 	{
-		if ((UnrealScriptStructProxy)(object)MovementData == (UnrealScriptStructProxy)null)
+		if (!((UnrealScriptStructProxy)(object)MovementData == (UnrealScriptStructProxy)null))
 		{
-			Log.Instance.Error((ELogModule)29, (ELogAuthor)58, "以下BP_{Character}没有在蓝图中配置Dt_BaseMovementSetting找对应的蓝图负责人处理", new ReadOnlySpan<(string, object)>(("Character", (object)((UnrealUObject)ActorComp.Actor).GetName())));
-		}
-		else if (UseDebugMovementSetting)
-		{
-			ApplyDebugMovementSetting();
-		}
-		else
-		{
-			ResetMovementSettingByDirectionState(newDirectionState);
+			if (UseDebugMovementSetting)
+			{
+				ApplyDebugMovementSetting();
+			}
+			else
+			{
+				ResetMovementSettingByDirectionState(newDirectionState);
+			}
 		}
 	}
 
@@ -649,6 +688,12 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 			case ECharMoveState.Swing:
 				SetMaxSpeed(maxFixSpeed + (CurrentMovementSettings?.SwingSpeed ?? 0f));
 				break;
+			case ECharMoveState.Flying:
+			{
+				UCharacterMovementComponent? characterMovement = CharacterMovement;
+				SetMaxSpeed(maxFixSpeed + ((characterMovement != null) ? characterMovement.MaxFlySpeed : 0f));
+				break;
+			}
 			default:
 				SetMaxSpeed(maxFixSpeed + (CurrentMovementSettings?.RunSpeed ?? 0f));
 				break;
@@ -710,11 +755,21 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 
 	protected void OnPositionStateChange(ECharPositionState oldPositionState, ECharPositionState newPositionState)
 	{
+		RefreshMovementSettingByCurrentState();
+		OnPositionStateChanged(oldPositionState, newPositionState);
+	}
+
+	protected void RefreshMovementSettingByCurrentState()
+	{
 		ECharDirectionState? newDirectionState = UnifiedStateComponent?.DirectionState;
 		ResetMovementSetting(newDirectionState);
 		ECharMoveState? newMoveState = UnifiedStateComponent?.MoveState;
 		ResetMaxSpeed(newMoveState);
 		ResetCharacterMovementInfo(newMoveState);
+	}
+
+	protected virtual void OnPositionStateChanged(ECharPositionState oldPositionState, ECharPositionState newPositionState)
+	{
 	}
 
 	public void SetAddMoveOffset(Nullable offset)
@@ -727,7 +782,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Actor", ((UnrealUObject)ActorComp.Actor).GetName());
 			buffer[1] = ("Offset", offset);
-			instance.Error((ELogModule)83, (ELogAuthor)6, "AddMove NaN", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)6, "AddMove NaN", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		AddMoveOffset = offset;
 		if (ActorComp.IsRoleAndCtrlByMe && offset.HasValue)
@@ -739,7 +794,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Actor", ((UnrealUObject)ActorComp.Actor).GetName());
 				buffer2[1] = ("Offset", offset);
-				instance2.Error((ELogModule)83, (ELogAuthor)6, "AddMove超过了10米", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)85, (ELogAuthor)6, "AddMove超过了10米", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 	}
@@ -766,11 +821,13 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		MoveController?.StopMove(context);
 	}
 
+	public virtual void StopToIdleMovement(string context)
+	{
+	}
+
 	public void StopMoveByHandleId(int handleId, string? context = null)
 	{
-		Speed = 0f;
-		ActorComp?.SetActorVelocity(Vector.ZeroVectorProxy);
-		MoveController?.StopMoveByHandleId(handleId, context);
+		MoveControllerInternal?.StopMoveByHandleId(handleId, context);
 	}
 
 	public void SetHiddenMovementMode(bool isHidden)
@@ -896,7 +953,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 
 	protected void PrintAnimInstanceMovementInfo()
 	{
-		Log.Instance.Warn((ELogModule)84, (ELogAuthor)58, "TickInfo:", new ReadOnlySpan<(string, object)>(("HasMoveInput", (object)HasMoveInput)));
+		Log.Instance.Warn((ELogModule)86, (ELogAuthor)58, "TickInfo:", new ReadOnlySpan<(string, object)>(("HasMoveInput", (object)HasMoveInput)));
 	}
 
 	protected virtual void InitCreatureProperty()
@@ -943,11 +1000,20 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 			AimYawRate = Math.Abs(ActorComp.ActorRotationProxy.Yaw - PreviousAimYaw) / DeltaTimeSeconds;
 		}
 		bool hasMoveInput = HasMoveInput;
-		HasMoveInput = ActorComp.InputDirectProxy.SizeSquared() > 1E-08 && (double)CharacterMovement.MaxAcceleration > 1E-08;
+		HasMoveInput = CalcHasMoveInput();
 		if (hasMoveInput != HasMoveInput)
 		{
 			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.OnInputMoveChanged, hasMoveInput, HasMoveInput);
 		}
+	}
+
+	protected virtual bool CalcHasMoveInput()
+	{
+		if (ActorComp.InputDirectProxy.SizeSquared() > 1E-08)
+		{
+			return (double)CharacterMovement.MaxAcceleration > 1E-08;
+		}
+		return false;
 	}
 
 	protected void CacheVar()
@@ -1030,6 +1096,16 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		IsLockedRotation = @lock;
 	}
 
+	public void AddRotationLock(string owner)
+	{
+		RotationLocks.Add(owner);
+	}
+
+	public void RemoveRotationLock(string owner)
+	{
+		RotationLocks.Remove(owner);
+	}
+
 	public void SmoothCharacterRotation(IRotator target, float speed, float deltaTimeSeconds, bool clearMeshRotationBuffer = false, string context = "Movement.SmoothCharacterRotation", bool influenceByTimeDilation = true)
 	{
 		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
@@ -1037,7 +1113,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
 		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0133: Unknown result type (might be due to invalid IL or missing references)
-		if (IsLockedRotation)
+		if (LockedRotation)
 		{
 			return;
 		}
@@ -1160,7 +1236,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 			{
 				if (VectorExtension.ContainsNaN((IVector)(object)speed))
 				{
-					Log.Instance.Error((ELogModule)83, (ELogAuthor)6, "SetAddMoveWorld Contains NaN", new ReadOnlySpan<(string, object)>(("speed", (object)speed)));
+					Log.Instance.Error((ELogModule)85, (ELogAuthor)6, "SetAddMoveWorld Contains NaN", new ReadOnlySpan<(string, object)>(("speed", (object)speed)));
 				}
 				value.ElapsedTime = 0f;
 				value.Velocity = speed;
@@ -1354,7 +1430,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 				buffer[1] = ("VelocityVector", VelocityVector);
 				buffer[2] = ("velocityAddition.Velocity", velocityAddition2.Velocity);
 				buffer[3] = ("deltaTimeSeconds", deltaSeconds);
-				instance.Error((ELogModule)83, (ELogAuthor)6, "VelocityVector NaN", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)85, (ELogAuthor)6, "VelocityVector NaN", (ReadOnlySpan<(string, object)>)buffer);
 				VelocityAdditionMap.Remove(num2);
 				return;
 			}
@@ -1367,7 +1443,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 			buffer2[0] = ("VelocityAdditionDestination", VelocityAdditionDestination);
 			buffer2[1] = ("VelocityAdditionTotal", VelocityAdditionTotal);
 			buffer2[2] = ("deltaTimeSeconds", deltaSeconds);
-			instance2.Error((ELogModule)83, (ELogAuthor)6, "VelocityAdditionDestination NaN", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)85, (ELogAuthor)6, "VelocityAdditionDestination NaN", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -1586,12 +1662,70 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		HasInputPrevFrame = angleOffsetFromCurrentToInputAbs > 1f;
 	}
 
-	protected void UpdateInAirRotation()
+	protected virtual void UpdateInAirRotation()
 	{
 		if (UnifiedStateComponent != null && (UnifiedStateComponent.MoveState == ECharMoveState.Glide || UnifiedStateComponent.MoveState == ECharMoveState.Slide))
 		{
 			SmoothCharacterRotation((IRotator)(object)ActorComp.InputRotatorProxy, 60f, DeltaTimeSeconds, clearMeshRotationBuffer: false, "Movement.UpdateInAirRotation");
 		}
+	}
+
+	public void UpdateLevitationRotation(IRotator target, float speed, float deltaTimeSeconds, bool clearMeshRotationBuffer = false, string context = "Movement.SmoothCharacterRotation", bool influenceByTimeDilation = true, bool shouldOnlyUpdateAnimation = false)
+	{
+		Rotator actorRotationProxy = ActorComp.ActorRotationProxy;
+		LevitationTargetRotation.DeepCopy(target);
+		LevitationTargetRotationFrame = Time.Instance.Frame;
+		float maxYawStep = (influenceByTimeDilation ? SpeedScaled(speed) : speed) * TurnRate * deltaTimeSeconds;
+		LimitLevitationTargetYaw(actorRotationProxy, maxYawStep);
+		UpdateExtraBlendSpaceFacingRotation(LevitationTargetRotation, actorRotationProxy);
+		if (!shouldOnlyUpdateAnimation)
+		{
+			GravityUtils.Instance.GetBaseQuatInGravityForActor(ActorComp, TmpQuat);
+			TmpQuat.Inverse(TmpQuat2);
+			GravityUtils.Instance.GetRotInInverseQuat(actorRotationProxy, TmpQuat2, TmpRotator2);
+			GravityUtils.Instance.GetRotInInverseQuat(LevitationTargetRotation, TmpQuat2, TmpRotator);
+			TmpRotator2.Pitch = 0f;
+			TmpRotator2.Yaw = TmpRotator.Yaw;
+			TmpRotator2.Roll = 0f;
+			GravityUtils.Instance.GetRotatorInNormal(TmpRotator2, TmpQuat, TmpRotator2);
+			SmoothCharacterRotation((IRotator)(object)TmpRotator2, speed, deltaTimeSeconds, clearMeshRotationBuffer, context, influenceByTimeDilation);
+		}
+	}
+
+	public bool TryGetRecentLevitationTargetRotation(Rotator outRotation)
+	{
+		if (LevitationTargetRotationFrame < 0 || Time.Instance.Frame - LevitationTargetRotationFrame > 1)
+		{
+			return false;
+		}
+		outRotation.DeepCopy(LevitationTargetRotation);
+		return true;
+	}
+
+	private void LimitLevitationTargetYaw(Rotator actorRotation, float maxYawStep)
+	{
+		GravityUtils.Instance.GetBaseQuatInGravityForActor(ActorComp, TmpQuat);
+		TmpQuat.Inverse(TmpQuat2);
+		GravityUtils.Instance.GetRotInInverseQuat(actorRotation, TmpQuat2, TmpRotator2);
+		GravityUtils.Instance.GetRotInInverseQuat(LevitationTargetRotation, TmpQuat2, TmpRotator);
+		float value = MathUtils.Instance.WrapAngle(TmpRotator.Yaw - TmpRotator2.Yaw);
+		TmpRotator.Yaw = TmpRotator2.Yaw + Math.Clamp(value, 0f - maxYawStep, maxYawStep);
+		GravityUtils.Instance.GetRotatorInNormal(TmpRotator, TmpQuat, LevitationTargetRotation);
+	}
+
+	private void UpdateExtraBlendSpaceFacingRotation(Rotator targetRotation, Rotator actorRotation)
+	{
+		GravityUtils.Instance.GetBaseQuatInGravityForActor(ActorComp, TmpQuat);
+		TmpQuat.Inverse(TmpQuat2);
+		GravityUtils.Instance.GetRotInInverseQuat(actorRotation, TmpQuat2, TmpRotator2);
+		GravityUtils.Instance.GetRotInInverseQuat(targetRotation, TmpQuat2, TmpRotator);
+		TmpRotator.Quaternion(TmpQuat3);
+		TmpRotator2.Quaternion(TmpQuat4);
+		TmpQuat4.Inverse(TmpQuat4);
+		TmpQuat4.Multiply(TmpQuat3, TmpQuat5);
+		TmpQuat5.Rotator(TmpRotator3);
+		TmpRotator3.Roll = 0f;
+		AnimComp?.SetExtraBlendSpaceFacingRotation(TmpRotator3);
 	}
 
 	protected void UpdateUsingControllerRotation()
@@ -1726,7 +1860,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 					ref(string, object) reference = ref buffer[1];
 					AActor owner = ((UActorComponent)basedMovement.MovementBase).GetOwner();
 					reference = ("BasedMovement", (owner != null) ? ((UnrealUObject)owner).GetName() : null);
-					instance.Warn((ELogModule)83, (ELogAuthor)6, "异常惯性速度", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Warn((ELogModule)85, (ELogAuthor)6, "异常惯性速度", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				HasDeltaBaseMovementData = true;
 				goto IL_0349;
@@ -1850,12 +1984,37 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		}
 		IsNeedDelayCheckWalkOffLedge = false;
 		InputMovementLocks.Clear();
+		DebugToggles.Clear();
 		WalkOffLedgeCheckFrame = 0;
 		RootMotionRotationBlendFromSpeed = -1f;
 		RootMotionRotationBlendElapsed = 0f;
 		LastFrameAnimRootMotionRotateAxis.DeepCopy(Vector.UpVectorProxy);
 		LastFrameAnimRootMotionRotateSpeed = 0f;
 		return true;
+	}
+
+	public void RegisterDebugToggle(IMoveDebugToggle toggle)
+	{
+		if (!DebugToggles.Contains(toggle))
+		{
+			toggle.SetMoveDebug(DebugLog, DebugDraw);
+			DebugToggles.Add(toggle);
+		}
+	}
+
+	public void UnregisterDebugToggle(IMoveDebugToggle toggle)
+	{
+		DebugToggles.Remove(toggle);
+	}
+
+	public void SetAllMoveDebug(bool debugLog, bool debugDraw)
+	{
+		DebugLog = debugLog;
+		DebugDraw = debugDraw;
+		foreach (IMoveDebugToggle debugToggle in DebugToggles)
+		{
+			debugToggle.SetMoveDebug(debugLog, debugDraw);
+		}
 	}
 
 	public void AddPauseLock(string key)
@@ -2034,10 +2193,35 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		{
 			return false;
 		}
+		if (baseMoveComponent.TmpQuat3 != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpQuat3), "TmpQuat3"))
+		{
+			return false;
+		}
+		if (baseMoveComponent.TmpQuat4 != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpQuat4), "TmpQuat4"))
+		{
+			return false;
+		}
+		if (baseMoveComponent.TmpQuat5 != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpQuat5), "TmpQuat5"))
+		{
+			return false;
+		}
 		if (baseMoveComponent.TmpRotator != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpRotator), "TmpRotator"))
 		{
 			return false;
 		}
+		if (baseMoveComponent.TmpRotator2 != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpRotator2), "TmpRotator2"))
+		{
+			return false;
+		}
+		if (baseMoveComponent.TmpRotator3 != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)TmpRotator3), "TmpRotator3"))
+		{
+			return false;
+		}
+		if (baseMoveComponent.LevitationTargetRotation != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LevitationTargetRotation), "LevitationTargetRotation"))
+		{
+			return false;
+		}
+		LevitationTargetRotationFrame = baseMoveComponent.LevitationTargetRotationFrame;
 		PreviousAimYaw = baseMoveComponent.PreviousAimYaw;
 		AimYawRate = baseMoveComponent.AimYawRate;
 		RootMotionRotationBlendFromSpeed = baseMoveComponent.RootMotionRotationBlendFromSpeed;
@@ -2132,6 +2316,10 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 			return false;
 		}
 		IsLockedRotation = baseMoveComponent.IsLockedRotation;
+		if (baseMoveComponent.RotationLocks != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<string>(RotationLocks), "RotationLocks"))
+		{
+			return false;
+		}
 		CaptureFacingMode = baseMoveComponent.CaptureFacingMode;
 		HasCapturedFacing = baseMoveComponent.HasCapturedFacing;
 		if (baseMoveComponent.CapturedFacingRotator != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)CapturedFacingRotator), "CapturedFacingRotator"))
@@ -2190,6 +2378,7 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 		{
 			return false;
 		}
+		DefaultFallingHorizontalMaxSpeed = baseMoveComponent.DefaultFallingHorizontalMaxSpeed;
 		FallingHorizontalMaxSpeed = baseMoveComponent.FallingHorizontalMaxSpeed;
 		DesireMaxAccelerationLerpTime = baseMoveComponent.DesireMaxAccelerationLerpTime;
 		MaxAccelerationLerpTime = baseMoveComponent.MaxAccelerationLerpTime;
@@ -2242,6 +2431,12 @@ public class BaseMoveComponent : EntityComponent, IStaticVariableResetter
 			return false;
 		}
 		HasInputPrevFrame = baseMoveComponent.HasInputPrevFrame;
+		if (baseMoveComponent.DebugToggles != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)DebugToggles), "DebugToggles"))
+		{
+			return false;
+		}
+		DebugLog = baseMoveComponent.DebugLog;
+		DebugDraw = baseMoveComponent.DebugDraw;
 		if (baseMoveComponent.PauseLocks == null)
 		{
 			PauseLocks = null;

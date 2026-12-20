@@ -13,9 +13,9 @@ public sealed class ApplySceneClientEntityIncIdRequest : IMessage<ApplySceneClie
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityConfigIdFieldNumber = 8;
+	public const int EntityConfigIdFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_entityConfigId_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_entityConfigId_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> entityConfigId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class ApplySceneClientEntityIncIdRequest : IMessage<ApplySceneClie
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64 && num != 66)
+			if (num != 120 && num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

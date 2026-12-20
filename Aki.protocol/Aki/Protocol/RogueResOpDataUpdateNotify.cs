@@ -13,21 +13,21 @@ public sealed class RogueResOpDataUpdateNotify : IMessage<RogueResOpDataUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddsFieldNumber = 12;
+	public const int AddsFieldNumber = 15;
 
-	private static readonly FieldCodec<RogueResOpData> _repeated_adds_codec = FieldCodec.ForMessage<RogueResOpData>(98u, RogueResOpData.Parser);
+	private static readonly FieldCodec<RogueResOpData> _repeated_adds_codec = FieldCodec.ForMessage<RogueResOpData>(122u, RogueResOpData.Parser);
 
 	private readonly RepeatedField<RogueResOpData> adds_ = new RepeatedField<RogueResOpData>();
 
-	public const int UpdatesFieldNumber = 5;
+	public const int UpdatesFieldNumber = 14;
 
-	private static readonly FieldCodec<RogueResOpData> _repeated_updates_codec = FieldCodec.ForMessage<RogueResOpData>(42u, RogueResOpData.Parser);
+	private static readonly FieldCodec<RogueResOpData> _repeated_updates_codec = FieldCodec.ForMessage<RogueResOpData>(114u, RogueResOpData.Parser);
 
 	private readonly RepeatedField<RogueResOpData> updates_ = new RepeatedField<RogueResOpData>();
 
-	public const int RemovesFieldNumber = 14;
+	public const int RemovesFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> removes_ = new RepeatedField<int>();
 
@@ -147,9 +147,9 @@ public sealed class RogueResOpDataUpdateNotify : IMessage<RogueResOpDataUpdateNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		removes_.WriteTo(ref output, _repeated_removes_codec);
 		updates_.WriteTo(ref output, _repeated_updates_codec);
 		adds_.WriteTo(ref output, _repeated_adds_codec);
-		removes_.WriteTo(ref output, _repeated_removes_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -203,15 +203,15 @@ public sealed class RogueResOpDataUpdateNotify : IMessage<RogueResOpDataUpdateNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 64u:
+			case 66u:
+				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
+				break;
+			case 114u:
 				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
 				break;
-			case 98u:
+			case 122u:
 				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
-				break;
-			case 112u:
-			case 114u:
-				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
 				break;
 			}
 		}

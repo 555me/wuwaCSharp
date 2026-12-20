@@ -94,7 +94,7 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -145,7 +145,7 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__25>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__26>(ref val2, ref this);
 						return;
 					}
 				}
@@ -238,7 +238,7 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnConfirmRenameForCreate_003Ed__53 : IAsyncStateMachine
+	private struct _003COnConfirmRenameForCreate_003Ed__55 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -281,7 +281,7 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003COnConfirmRenameForCreate_003Ed__53>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003COnConfirmRenameForCreate_003Ed__55>(ref val, ref this);
 						return;
 					}
 				}
@@ -333,7 +333,7 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnConfirmRenameForEdit_003Ed__54 : IAsyncStateMachine
+	private struct _003COnConfirmRenameForEdit_003Ed__56 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -381,7 +381,7 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003COnConfirmRenameForEdit_003Ed__54>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ErrorCode>, _003COnConfirmRenameForEdit_003Ed__56>(ref val, ref this);
 						return;
 					}
 					goto IL_00ab;
@@ -426,6 +426,8 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 			this.SetStateMachine(stateMachine);
 		}
 	}
+
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
 
 	private PopupCaptionItem? CaptionItem;
 
@@ -525,23 +527,37 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__26))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__25 obj = default;
+		_003COnBeforeStartAsync_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
+	{
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+		}
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
 	}
 
 	protected override void OnBeforeShow()
 	{
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
 		RefreshLeftPresetInfo(isCustom: true, CustomPresetDataIndex);
 	}
 
@@ -562,13 +578,8 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 
 	protected override void OnBeforeHide()
 	{
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: false);
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: false);
 		CameraInputBinding.Unbind();
-	}
-
-	protected override void OnHandleReleaseScene()
-	{
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
 	}
 
 	private void OnClickPresetItem(MotorcycleDiyPresetData data, int listIndex, UUIExtendToggle toggle)
@@ -709,7 +720,7 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 			StickerIds = PresetStickerIds.ToArray(),
 			DecorationIds = PresetDecorationIds.ToArray()
 		};
-		MotorcycleUiModelUtil.Instance.LoadMotorByParam(param);
+		MotorcycleUiModelUtil.Instance.LoadMotorByParam(VehicleSkeletalHandle, param);
 	}
 
 	private void RefreshStickerPresetInfo(MotorcycleDiyPresetData data)
@@ -1000,33 +1011,33 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 		CommonInputViewController.Instance.OpenMotorcycleDiyNameInputView(OnConfirmRenameForEdit, CurCustomPresetData?.Name ?? string.Empty);
 	}
 
-	[AsyncStateMachine(typeof(_003COnConfirmRenameForCreate_003Ed__53))]
+	[AsyncStateMachine(typeof(_003COnConfirmRenameForCreate_003Ed__55))]
 	private UniTask<ErrorCode> OnConfirmRenameForCreate(string input)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003COnConfirmRenameForCreate_003Ed__53 obj = default;
+		_003COnConfirmRenameForCreate_003Ed__55 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ErrorCode>.Create();
 		obj._003C_003E4__this = this;
 		obj.input = input;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnConfirmRenameForCreate_003Ed__53>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnConfirmRenameForCreate_003Ed__55>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COnConfirmRenameForEdit_003Ed__54))]
+	[AsyncStateMachine(typeof(_003COnConfirmRenameForEdit_003Ed__56))]
 	private UniTask<ErrorCode> OnConfirmRenameForEdit(string input)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003COnConfirmRenameForEdit_003Ed__54 obj = default;
+		_003COnConfirmRenameForEdit_003Ed__56 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<ErrorCode>.Create();
 		obj._003C_003E4__this = this;
 		obj.input = input;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnConfirmRenameForEdit_003Ed__54>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnConfirmRenameForEdit_003Ed__56>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1062,7 +1073,7 @@ public class MotorcycleDiyImportPresetView(UiViewInfo viewInfo) : UiViewBase(vie
 
 	private void OnCloseClick()
 	{
-		MotorcycleUiModelUtil.Instance.LoadEquippedMotor((UiModelBase _) =>
+		MotorcycleUiModelUtil.Instance.LoadEquippedMotor(VehicleSkeletalHandle, (UiModelBase _) =>
 		{
 			CloseMe();
 		});

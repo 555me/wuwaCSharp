@@ -258,7 +258,7 @@ public class WalkingPatternBehaviorNode(int nodeId) : TickBehaviorNode(nodeId)
 		val2.TreeIncId = MathUtils.Instance.BigIntToLong(Context.TreeIncId);
 		val2.NodeId = Context.NodeId;
 		val2.Point = (int)FinalScore;
-		Net.Instance.Call((ERequestMessageId)17328, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)19200, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -272,7 +272,7 @@ public class WalkingPatternBehaviorNode(int nodeId) : TickBehaviorNode(nodeId)
 			Nullable val4 = ((val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null));
 			if (!val4.HasValue || (int)val4.GetValueOrDefault() != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 25667);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28475);
 			}
 		}), 0);
 	}

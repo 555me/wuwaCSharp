@@ -11,11 +11,11 @@ public sealed class SceneGamePlayOpenTimeNotify : IMessage<SceneGamePlayOpenTime
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GamePlayIdFieldNumber = 9;
+	public const int GamePlayIdFieldNumber = 15;
 
 	private int gamePlayId_;
 
-	public const int OpenTimeFieldNumber = 2;
+	public const int OpenTimeFieldNumber = 8;
 
 	private uint openTime_;
 
@@ -153,12 +153,12 @@ public sealed class SceneGamePlayOpenTimeNotify : IMessage<SceneGamePlayOpenTime
 	{
 		if (OpenTime != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)64);
 			output.WriteUInt32(OpenTime);
 		}
 		if (GamePlayId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(GamePlayId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SceneGamePlayOpenTimeNotify : IMessage<SceneGamePlayOpenTime
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 64u:
 				OpenTime = input.ReadUInt32();
 				break;
-			case 72u:
+			case 120u:
 				GamePlayId = input.ReadInt32();
 				break;
 			}

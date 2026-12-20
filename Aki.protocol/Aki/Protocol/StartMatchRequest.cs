@@ -11,15 +11,15 @@ public sealed class StartMatchRequest : IMessage<StartMatchRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 12;
+	public const int InstIdFieldNumber = 13;
 
 	private int instId_;
 
-	public const int IsInviteTeammateFieldNumber = 3;
+	public const int IsInviteTeammateFieldNumber = 2;
 
 	private bool isInviteTeammate_;
 
-	public const int InstEnterIdFieldNumber = 1;
+	public const int InstEnterIdFieldNumber = 15;
 
 	private int instEnterId_;
 
@@ -178,20 +178,20 @@ public sealed class StartMatchRequest : IMessage<StartMatchRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (InstEnterId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(InstEnterId);
-		}
 		if (IsInviteTeammate)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)16);
 			output.WriteBool(IsInviteTeammate);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(InstId);
+		}
+		if (InstEnterId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(InstEnterId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class StartMatchRequest : IMessage<StartMatchRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				InstEnterId = input.ReadInt32();
-				break;
-			case 24u:
+			case 16u:
 				IsInviteTeammate = input.ReadBool();
 				break;
-			case 96u:
+			case 104u:
 				InstId = input.ReadInt32();
+				break;
+			case 120u:
+				InstEnterId = input.ReadInt32();
 				break;
 			}
 		}

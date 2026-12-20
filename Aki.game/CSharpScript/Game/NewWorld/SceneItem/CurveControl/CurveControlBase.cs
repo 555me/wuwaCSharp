@@ -57,7 +57,7 @@ public class CurveControlBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Stage", Stage);
 		buffer[1] = ("Time", CurTime);
-		instance.Info((ELogModule)271, (ELogAuthor)32, "[CurveControlBase.Stop]", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)274, (ELogAuthor)32, "[CurveControlBase.Stop]", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool Tick(float delta)
@@ -105,7 +105,7 @@ public class CurveControlBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Stage", Stage);
 		buffer[1] = ("Time", CurTime);
-		instance.Info((ELogModule)271, (ELogAuthor)32, "[CurveControlBase.TickStage]", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)274, (ELogAuthor)32, "[CurveControlBase.TickStage]", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 

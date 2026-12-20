@@ -47,11 +47,6 @@ public struct IVisionComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisionComponent GetRootAsIVisionComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIVisionComponent(_bb, default);
@@ -73,67 +68,5 @@ public struct IVisionComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisionComponent> CreateIVisionComponent(FlatBufferBuilder builder, bool Disabled = false, int VisionId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddVisionId(builder, VisionId);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIVisionComponent(builder);
-	}
-
-	public static void StartIVisionComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddVisionId(FlatBufferBuilder builder, int visionId)
-	{
-		builder.AddInt(1, visionId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IVisionComponent> EndIVisionComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisionComponent>(builder.EndTable());
-	}
-
-	public IVisionComponentT UnPack()
-	{
-		IVisionComponentT visionComponentT = new IVisionComponentT();
-		UnPackTo(visionComponentT);
-		return visionComponentT;
-	}
-
-	public void UnPackTo(IVisionComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.VisionId = VisionId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVisionComponent> Pack(FlatBufferBuilder builder, IVisionComponentT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisionComponent(builder, _o.Disabled, _o.VisionId, _o.NullMask);
 	}
 }

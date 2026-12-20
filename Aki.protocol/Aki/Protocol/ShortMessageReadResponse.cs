@@ -11,7 +11,7 @@ public sealed class ShortMessageReadResponse : IMessage<ShortMessageReadResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 2;
+	public const int ErrCodeFieldNumber = 5;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class ShortMessageReadResponse : IMessage<ShortMessageReadResponse
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ShortMessageReadResponse : IMessage<ShortMessageReadResponse
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 40)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

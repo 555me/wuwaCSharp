@@ -34,11 +34,6 @@ public struct IVehicleExitPathMove : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleExitPathMove GetRootAsIVehicleExitPathMove(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleExitPathMove(_bb, default);
@@ -95,87 +90,5 @@ public struct IVehicleExitPathMove : IFlatbufferObject
 	public ICloseSlideTrackMove PatternAsICloseSlideTrackMove()
 	{
 		return this.Pattern<ICloseSlideTrackMove>().Value;
-	}
-
-	public static Offset<IVehicleExitPathMove> CreateIVehicleExitPathMove(FlatBufferBuilder builder, EVehicleControlType Type = EVehicleControlType.EnterPathMoving, TCloseSplineMovePattern Pattern_type = TCloseSplineMovePattern.NONE, int PatternOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddPattern(builder, PatternOffset);
-		AddPatternType(builder, Pattern_type);
-		AddType(builder, Type);
-		return EndIVehicleExitPathMove(builder);
-	}
-
-	public static void StartIVehicleExitPathMove(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleControlType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPatternType(FlatBufferBuilder builder, TCloseSplineMovePattern patternType)
-	{
-		builder.AddByte(1, (byte)patternType, (byte)0);
-	}
-
-	public static void AddPattern(FlatBufferBuilder builder, int patternOffset)
-	{
-		builder.AddOffset(2, patternOffset, 0);
-	}
-
-	public static Offset<IVehicleExitPathMove> EndIVehicleExitPathMove(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleExitPathMove>(builder.EndTable());
-	}
-
-	public IVehicleExitPathMoveT UnPack()
-	{
-		IVehicleExitPathMoveT vehicleExitPathMoveT = new IVehicleExitPathMoveT();
-		UnPackTo(vehicleExitPathMoveT);
-		return vehicleExitPathMoveT;
-	}
-
-	public void UnPackTo(IVehicleExitPathMoveT _o)
-	{
-		_o.Type = Type;
-		_o.Pattern = new TCloseSplineMovePatternUnion();
-		_o.Pattern.Type = PatternType;
-		switch (PatternType)
-		{
-		case TCloseSplineMovePattern.ICloseAirPassageMove:
-			_o.Pattern.Value = (this.Pattern<ICloseAirPassageMove>().HasValue ? this.Pattern<ICloseAirPassageMove>().Value.UnPack() : null);
-			break;
-		case TCloseSplineMovePattern.ICloseMotorcycleTrackMove:
-			_o.Pattern.Value = (this.Pattern<ICloseMotorcycleTrackMove>().HasValue ? this.Pattern<ICloseMotorcycleTrackMove>().Value.UnPack() : null);
-			break;
-		case TCloseSplineMovePattern.IClosePathLineMove:
-			_o.Pattern.Value = (this.Pattern<IClosePathLineMove>().HasValue ? this.Pattern<IClosePathLineMove>().Value.UnPack() : null);
-			break;
-		case TCloseSplineMovePattern.ICloseRacingTrackMove:
-			_o.Pattern.Value = (this.Pattern<ICloseRacingTrackMove>().HasValue ? this.Pattern<ICloseRacingTrackMove>().Value.UnPack() : null);
-			break;
-		case TCloseSplineMovePattern.ICloseSlideTrackMove:
-			_o.Pattern.Value = (this.Pattern<ICloseSlideTrackMove>().HasValue ? this.Pattern<ICloseSlideTrackMove>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IVehicleExitPathMove> Pack(FlatBufferBuilder builder, IVehicleExitPathMoveT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TCloseSplineMovePattern pattern_type = ((_o.Pattern != null) ? _o.Pattern.Type : TCloseSplineMovePattern.NONE);
-		int patternOffset = ((_o.Pattern != null) ? TCloseSplineMovePatternUnion.Pack(builder, _o.Pattern) : 0);
-		return CreateIVehicleExitPathMove(builder, _o.Type, pattern_type, patternOffset);
 	}
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Character.BaseCharacter;
+using CSharpScript.Game.Effect;
 using UnrealEngine;
 
 public class AssetElement
@@ -162,7 +163,7 @@ public class AssetElement
 	{
 		if (string.IsNullOrEmpty(asset))
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "搜集资源失败，asset=undefined或asset.length=0。", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "搜集资源失败，asset=undefined或asset.length=0。", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;
@@ -232,6 +233,10 @@ public class AssetElement
 		}
 		string valueOrDefault = ReplaceEffectMap.GetValueOrDefault(asset, asset);
 		if (!AddPath(valueOrDefault))
+		{
+			return false;
+		}
+		if (EffectSystem.Instance.IsEffectSpawnBlocked((((ObjectBase)(EntityAssetElement?.Entity?)).Id).GetValueOrDefault(), valueOrDefault))
 		{
 			return false;
 		}

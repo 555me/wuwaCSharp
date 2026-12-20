@@ -21,11 +21,6 @@ public struct IGiantStableValueType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGiantStableValueType GetRootAsIGiantStableValueType(ByteBuffer _bb)
 	{
 		return GetRootAsIGiantStableValueType(_bb, default);
@@ -47,53 +42,5 @@ public struct IGiantStableValueType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGiantStableValueType> CreateIGiantStableValueType(FlatBufferBuilder builder, EGiantStableValueType Type = EGiantStableValueType.Region)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIGiantStableValueType(builder);
-	}
-
-	public static void StartIGiantStableValueType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGiantStableValueType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IGiantStableValueType> EndIGiantStableValueType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGiantStableValueType>(builder.EndTable());
-	}
-
-	public IGiantStableValueTypeT UnPack()
-	{
-		IGiantStableValueTypeT giantStableValueTypeT = new IGiantStableValueTypeT();
-		UnPackTo(giantStableValueTypeT);
-		return giantStableValueTypeT;
-	}
-
-	public void UnPackTo(IGiantStableValueTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IGiantStableValueType> Pack(FlatBufferBuilder builder, IGiantStableValueTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIGiantStableValueType(builder, _o.Type);
 	}
 }

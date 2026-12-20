@@ -21,11 +21,6 @@ public struct IInteractEntityPartBindBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInteractEntityPartBindBase GetRootAsIInteractEntityPartBindBase(ByteBuffer _bb)
 	{
 		return GetRootAsIInteractEntityPartBindBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IInteractEntityPartBindBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInteractEntityPartBindBase> CreateIInteractEntityPartBindBase(FlatBufferBuilder builder, EInteractEntityPartBindType Type = EInteractEntityPartBindType.Prefab)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIInteractEntityPartBindBase(builder);
-	}
-
-	public static void StartIInteractEntityPartBindBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInteractEntityPartBindType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IInteractEntityPartBindBase> EndIInteractEntityPartBindBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInteractEntityPartBindBase>(builder.EndTable());
-	}
-
-	public IInteractEntityPartBindBaseT UnPack()
-	{
-		IInteractEntityPartBindBaseT interactEntityPartBindBaseT = new IInteractEntityPartBindBaseT();
-		UnPackTo(interactEntityPartBindBaseT);
-		return interactEntityPartBindBaseT;
-	}
-
-	public void UnPackTo(IInteractEntityPartBindBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IInteractEntityPartBindBase> Pack(FlatBufferBuilder builder, IInteractEntityPartBindBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInteractEntityPartBindBase(builder, _o.Type);
 	}
 }

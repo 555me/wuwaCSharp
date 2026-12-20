@@ -1147,7 +1147,7 @@ public class ShipTowerModel : ModelBase
 		Nullable stageCfgById = ShipTowerConfig.Instance.GetStageCfgById(id);
 		if (!stageCfgById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)260, (ELogAuthor)70, "CreateStageDataById", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)263, (ELogAuthor)70, "CreateStageDataById", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return CreateStageDataByCfg(stageCfgById.Value);
@@ -1408,7 +1408,7 @@ public class ShipTowerModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ErrorCode", response.ErrorCode);
 			buffer[1] = ("MsgId", msgId);
-			instance.Info((ELogModule)260, (ELogAuthor)70, "CheckErrorCode", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)263, (ELogAuthor)70, "CheckErrorCode", (ReadOnlySpan<(string, object)>)buffer);
 			if (isShowTip)
 			{
 				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (int)msgId);
@@ -1587,7 +1587,7 @@ public class ShipTowerModel : ModelBase
 		if (CheckErrorCode((response != null) ? new TErrorCode
 		{
 			ErrorCode = response.ErrorCode
-		} : null, (EResponseMessageId)29704, isShowTip: false))
+		} : null, (EResponseMessageId)25770, isShowTip: false))
 		{
 			return;
 		}
@@ -1636,7 +1636,7 @@ public class ShipTowerModel : ModelBase
 		if (CheckErrorCode((response != null) ? new TErrorCode
 		{
 			ErrorCode = response.ErrorCode
-		} : null, (EResponseMessageId)18302))
+		} : null, (EResponseMessageId)26298))
 		{
 			return;
 		}
@@ -1657,7 +1657,7 @@ public class ShipTowerModel : ModelBase
 		if (!CheckErrorCode((response != null) ? new TErrorCode
 		{
 			ErrorCode = response.ErrorCode
-		} : null, (EResponseMessageId)29560))
+		} : null, (EResponseMessageId)15777))
 		{
 			RecordList.Clear();
 			AddRecord("GhostShipCycle_Text1", (response != null) ? response.NowSeasonRecord : null);
@@ -1728,7 +1728,7 @@ public class ShipTowerModel : ModelBase
 		if (!CheckErrorCode((response != null) ? new TErrorCode
 		{
 			ErrorCode = response.ErrorCode
-		} : null, (EResponseMessageId)27817))
+		} : null, (EResponseMessageId)21377))
 		{
 			GetStageDataById(id)?.CoverChallenge();
 			UpdateAreaListState();
@@ -1744,7 +1744,7 @@ public class ShipTowerModel : ModelBase
 		if (!CheckErrorCode((response != null) ? new TErrorCode
 		{
 			ErrorCode = response.ErrorCode
-		} : null, (EResponseMessageId)29466))
+		} : null, (EResponseMessageId)21104))
 		{
 			GetStageDataById(id)?.ResetStage();
 			UpdateAreaListState();
@@ -1759,7 +1759,7 @@ public class ShipTowerModel : ModelBase
 		if (!CheckErrorCode((response != null) ? new TErrorCode
 		{
 			ErrorCode = response.ErrorCode
-		} : null, (EResponseMessageId)23623))
+		} : null, (EResponseMessageId)18221))
 		{
 			GetStageDataById(id)?.ProtoUpdateTeamRecommendList(response);
 		}
@@ -1771,7 +1771,7 @@ public class ShipTowerModel : ModelBase
 		if (CheckErrorCode((response != null) ? new TErrorCode
 		{
 			ErrorCode = response.ErrorCode
-		} : null, (EResponseMessageId)21300))
+		} : null, (EResponseMessageId)27057))
 		{
 			return;
 		}
@@ -1896,7 +1896,7 @@ public class ShipTowerModel : ModelBase
 
 	public void AgainChallenge()
 	{
-		if (!CheckIsNeedShowConfirmSeasonUpdate() && CheckChallengeStageData() && !SceneTeamModel.Instance.IsAllDid())
+		if (!CheckIsNeedShowConfirmSeasonUpdate() && CheckChallengeStageData() && !SceneTeamModel.Instance.IsAllNormalRoleDid())
 		{
 			UiTimeDilation.Instance.DeleteWaitSetTimeDilationTag("ShipTower");
 			int instanceId = CreatureModel.Instance.GetInstanceId();

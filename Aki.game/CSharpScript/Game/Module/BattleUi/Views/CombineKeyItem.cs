@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using Aki.Config;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.InputSetting;
@@ -25,6 +26,8 @@ public class CombineKeyItem : KeyItemBase
 	private bool IsHideMainKey;
 
 	private bool IsCombineKey;
+
+	private bool IsIdleAction;
 
 	protected override void OnRegisterComponent()
 	{
@@ -51,12 +54,22 @@ public class CombineKeyItem : KeyItemBase
 	{
 		base.AddEvents();
 		EventSystem.Instance.Add(EEventName.BattleUiSwitchInteractStateChanged, (Action)OnSwitchInteractStateChanged);
+		EventSystem.Instance.Add(EEventName.OnActionKeyChanged, (Delegate)new Action<string>(OnSwitchInteractActionKeyChanged));
 	}
 
 	protected override void RemoveEvents()
 	{
 		base.RemoveEvents();
 		EventSystem.Instance.Remove(EEventName.BattleUiSwitchInteractStateChanged, (Action)OnSwitchInteractStateChanged);
+		EventSystem.Instance.Remove(EEventName.OnActionKeyChanged, (Delegate)new Action<string>(OnSwitchInteractActionKeyChanged));
+	}
+
+	private void OnSwitchInteractActionKeyChanged(string actionName)
+	{
+		if (actionName == "通用交互" && RootItem != null && ((UnrealObject)RootItem).IsValid())
+		{
+			OnSwitchInteractStateChanged();
+		}
 	}
 
 	private void OnSwitchInteractStateChanged()
@@ -79,6 +92,8 @@ public class CombineKeyItem : KeyItemBase
 
 	public override void RefreshAction(string actionName)
 	{
+		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
 		if (ActionName != actionName)
 		{
 			UnBindAction();
@@ -107,6 +122,7 @@ public class CombineKeyItem : KeyItemBase
 				((UUIItem)GetText(1)).SetUIActive(!IsHideMainKey);
 				((UUIItem)GetKeyTexture()).SetUIActive(!IsHideMainKey);
 				IsCombineKey = true;
+				IsIdleAction = true;
 				return;
 			}
 		}
@@ -114,7 +130,28 @@ public class CombineKeyItem : KeyItemBase
 		((UUIItem)GetTexture(2)).SetUIActive(false);
 		((UUIItem)GetText(1)).SetUIActive(false);
 		((UUIItem)GetKeyTexture()).SetUIActive(!IsHideMainKey);
-		if (InputSettingsManager.Instance.GetActionBinding(ActionName) != null)
+		InputActionBinding actionBinding = InputSettingsManager.Instance.GetActionBinding(ActionName);
+		bool? flag;
+		if (actionBinding == null)
+		{
+			flag = null;
+		}
+		else
+		{
+			Nullable actionMappingConfig = actionBinding.GetActionMappingConfig();
+			if (!actionMappingConfig.HasValue)
+			{
+				flag = null;
+			}
+			else
+			{
+				ActionMapping valueOrDefault = actionMappingConfig.GetValueOrDefault();
+				flag = valueOrDefault.IsIdleAction;
+			}
+		}
+		bool? flag2 = flag;
+		IsIdleAction = flag2 == true;
+		if (actionBinding != null)
 		{
 			base.RefreshAction(actionName);
 		}
@@ -122,6 +159,8 @@ public class CombineKeyItem : KeyItemBase
 
 	private bool CheckGamepadSwitchInteract()
 	{
+		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
 		if (Info.Instance.IsInGamepad() && (ActionName == "幻象1" || ActionName == "载具探索工具"))
 		{
 			SkillButtonUiGamepadDataBase? gamepadData = SkillButtonUiModel.Instance.GamepadData;
@@ -144,6 +183,7 @@ public class CombineKeyItem : KeyItemBase
 						((UUIItem)GetText(1)).SetUIActive(!IsHideMainKey);
 						((UUIItem)GetKeyTexture()).SetUIActive(!IsHideMainKey);
 						IsCombineKey = true;
+						IsIdleAction = true;
 						return true;
 					}
 				}
@@ -151,7 +191,28 @@ public class CombineKeyItem : KeyItemBase
 				((UUIItem)GetTexture(2)).SetUIActive(false);
 				((UUIItem)GetText(1)).SetUIActive(false);
 				((UUIItem)GetKeyTexture()).SetUIActive(!IsHideMainKey);
-				InputKey inputKey = InputSettingsManager.Instance.GetActionBinding("通用交互")?.GetCurrentPlatformKey();
+				InputActionBinding actionBinding = InputSettingsManager.Instance.GetActionBinding("通用交互");
+				bool? flag;
+				if (actionBinding == null)
+				{
+					flag = null;
+				}
+				else
+				{
+					Nullable actionMappingConfig = actionBinding.GetActionMappingConfig();
+					if (!actionMappingConfig.HasValue)
+					{
+						flag = null;
+					}
+					else
+					{
+						ActionMapping valueOrDefault = actionMappingConfig.GetValueOrDefault();
+						flag = valueOrDefault.IsIdleAction;
+					}
+				}
+				bool? flag2 = flag;
+				IsIdleAction = flag2 == true;
+				InputKey inputKey = actionBinding?.GetCurrentPlatformKey();
 				if (inputKey != null)
 				{
 					RefreshKey(inputKey);
@@ -214,5 +275,10 @@ public class CombineKeyItem : KeyItemBase
 	public string? GetKeyName()
 	{
 		return KeyName;
+	}
+
+	public bool GetIsIdleAction()
+	{
+		return IsIdleAction;
 	}
 }

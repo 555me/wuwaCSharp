@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct BabelTowerLevel : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? MonstMaxLifeAddRatioCache;
+	private Dictionary<int, int>? MonstMaxLifeAddRatioCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -610,13 +609,7 @@ public struct BabelTowerLevel : IFlatbufferObject
 	{
 		if (MonstMaxLifeAddRatioCache == null)
 		{
-			MonstMaxLifeAddRatioCache = MonstMaxLifeAddRatioIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			MonstMaxLifeAddRatioCache = MonstMaxLifeAddRatioIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetMonstMaxLifeAddRatioFrozenDict()
-	{
-		EnsureMonstMaxLifeAddRatioCacheIfNeeded();
-		return MonstMaxLifeAddRatioCache;
 	}
 }

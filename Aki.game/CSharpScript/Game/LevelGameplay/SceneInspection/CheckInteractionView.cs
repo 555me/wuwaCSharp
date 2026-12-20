@@ -291,7 +291,7 @@ public class CheckInteractionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 					}
 					goto IL_020d;
 				}
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "[CheckInteractionView] 重建按钮失败：参数不完整", new ReadOnlySpan<(string, object)>(("HasConfig", (object)(config != null))));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "[CheckInteractionView] 重建按钮失败：参数不完整", new ReadOnlySpan<(string, object)>(("HasConfig", (object)(config != null))));
 				goto end_IL_000e;
 				IL_020d:
 				val.GetResult();
@@ -366,7 +366,7 @@ public class CheckInteractionView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			val.VarDefinePb = VarDefinePb.Create();
 			val.VarDefinePb.VarType = 1;
 			val.VarDefinePb.Int = CurrentState;
-			Net.Instance.Call((ERequestMessageId)22272, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)17279, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0006: Unknown result type (might be due to invalid IL or missing references)

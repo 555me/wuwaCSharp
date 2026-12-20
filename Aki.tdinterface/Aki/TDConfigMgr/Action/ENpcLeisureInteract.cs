@@ -8,5 +8,6 @@ public enum ENpcLeisureInteract
 	SitDown,
 	Swing,
 	SwingGetUp,
-	ExitCurrentInteract
+	ExitCurrentInteract,
+	BezierMove
 }

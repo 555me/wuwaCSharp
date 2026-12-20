@@ -13,33 +13,33 @@ public sealed class PayShopInfoResponse : IMessage<PayShopInfoResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 2;
+	public const int InfosFieldNumber = 7;
 
-	private static readonly FieldCodec<PayShopInfo> _repeated_infos_codec = FieldCodec.ForMessage<PayShopInfo>(18u, PayShopInfo.Parser);
+	private static readonly FieldCodec<PayShopInfo> _repeated_infos_codec = FieldCodec.ForMessage<PayShopInfo>(58u, PayShopInfo.Parser);
 
 	private readonly RepeatedField<PayShopInfo> infos_ = new RepeatedField<PayShopInfo>();
 
-	public const int VersionFieldNumber = 3;
+	public const int VersionFieldNumber = 14;
 
 	private string version_ = "";
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int PayGiftShopInfoFieldNumber = 10;
+	public const int PayGiftShopInfoFieldNumber = 6;
 
 	private PayGiftShopInfo payGiftShopInfo_;
 
-	public const int PayShopTabConfigsFieldNumber = 6;
+	public const int PayShopTabConfigsFieldNumber = 11;
 
-	private static readonly FieldCodec<PayShopTabConfigInfo> _repeated_payShopTabConfigs_codec = FieldCodec.ForMessage<PayShopTabConfigInfo>(50u, PayShopTabConfigInfo.Parser);
+	private static readonly FieldCodec<PayShopTabConfigInfo> _repeated_payShopTabConfigs_codec = FieldCodec.ForMessage<PayShopTabConfigInfo>(90u, PayShopTabConfigInfo.Parser);
 
 	private readonly RepeatedField<PayShopTabConfigInfo> payShopTabConfigs_ = new RepeatedField<PayShopTabConfigInfo>();
 
-	public const int PayShopRecommendsFieldNumber = 8;
+	public const int PayShopRecommendsFieldNumber = 3;
 
-	private static readonly FieldCodec<PayShopRecommendConfigInfo> _repeated_payShopRecommends_codec = FieldCodec.ForMessage<PayShopRecommendConfigInfo>(66u, PayShopRecommendConfigInfo.Parser);
+	private static readonly FieldCodec<PayShopRecommendConfigInfo> _repeated_payShopRecommends_codec = FieldCodec.ForMessage<PayShopRecommendConfigInfo>(26u, PayShopRecommendConfigInfo.Parser);
 
 	private readonly RepeatedField<PayShopRecommendConfigInfo> payShopRecommends_ = new RepeatedField<PayShopRecommendConfigInfo>();
 
@@ -228,23 +228,23 @@ public sealed class PayShopInfoResponse : IMessage<PayShopInfoResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		infos_.WriteTo(ref output, _repeated_infos_codec);
-		if (Version.Length != 0)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteString(Version);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)ErrorCode);
-		}
-		payShopTabConfigs_.WriteTo(ref output, _repeated_payShopTabConfigs_codec);
 		payShopRecommends_.WriteTo(ref output, _repeated_payShopRecommends_codec);
 		if (payGiftShopInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)PayGiftShopInfo);
+		}
+		infos_.WriteTo(ref output, _repeated_infos_codec);
+		payShopTabConfigs_.WriteTo(ref output, _repeated_payShopTabConfigs_codec);
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
+		}
+		if (Version.Length != 0)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteString(Version);
 		}
 		if (_unknownFields != null)
 		{
@@ -328,27 +328,27 @@ public sealed class PayShopInfoResponse : IMessage<PayShopInfoResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
-				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
-				break;
 			case 26u:
-				Version = input.ReadString();
-				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 50u:
-				payShopTabConfigs_.AddEntriesFrom(ref input, _repeated_payShopTabConfigs_codec);
-				break;
-			case 66u:
 				payShopRecommends_.AddEntriesFrom(ref input, _repeated_payShopRecommends_codec);
 				break;
-			case 82u:
+			case 50u:
 				if (payGiftShopInfo_ == null)
 				{
 					PayGiftShopInfo = new PayGiftShopInfo();
 				}
 				input.ReadMessage((IMessage)(object)PayGiftShopInfo);
+				break;
+			case 58u:
+				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
+				break;
+			case 90u:
+				payShopTabConfigs_.AddEntriesFrom(ref input, _repeated_payShopTabConfigs_codec);
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 114u:
+				Version = input.ReadString();
 				break;
 			}
 		}

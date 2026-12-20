@@ -13,9 +13,9 @@ public sealed class DangoBrawlBagOperateRequest : IMessage<DangoBrawlBagOperateR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OpsFieldNumber = 2;
+	public const int OpsFieldNumber = 3;
 
-	private static readonly FieldCodec<DangoBrawlBagOpInfo> _repeated_ops_codec = FieldCodec.ForMessage<DangoBrawlBagOpInfo>(18u, DangoBrawlBagOpInfo.Parser);
+	private static readonly FieldCodec<DangoBrawlBagOpInfo> _repeated_ops_codec = FieldCodec.ForMessage<DangoBrawlBagOpInfo>(26u, DangoBrawlBagOpInfo.Parser);
 
 	private readonly RepeatedField<DangoBrawlBagOpInfo> ops_ = new RepeatedField<DangoBrawlBagOpInfo>();
 
@@ -160,7 +160,7 @@ public sealed class DangoBrawlBagOperateRequest : IMessage<DangoBrawlBagOperateR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,13 +13,13 @@ public sealed class SolarSchoolSetFlowRequest : IMessage<SolarSchoolSetFlowReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SolarSchoolFlowIdFieldNumber = 5;
+	public const int SolarSchoolFlowIdFieldNumber = 13;
 
 	private int solarSchoolFlowId_;
 
-	public const int ReadPlotFieldNumber = 6;
+	public const int ReadPlotFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_readPlot_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_readPlot_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> readPlot_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class SolarSchoolSetFlowRequest : IMessage<SolarSchoolSetFlowReque
 	{
 		if (SolarSchoolFlowId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(SolarSchoolFlowId);
 		}
 		readPlot_.WriteTo(ref output, _repeated_readPlot_codec);
@@ -205,11 +205,11 @@ public sealed class SolarSchoolSetFlowRequest : IMessage<SolarSchoolSetFlowReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 104u:
 				SolarSchoolFlowId = input.ReadInt32();
 				break;
-			case 48u:
-			case 50u:
+			case 120u:
+			case 122u:
 				readPlot_.AddEntriesFrom(ref input, _repeated_readPlot_codec);
 				break;
 			}

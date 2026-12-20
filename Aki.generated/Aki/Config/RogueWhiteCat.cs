@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,15 +9,15 @@ public struct RogueWhiteCat : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? BossTabTextCache;
+	private Dictionary<int, string>? BossTabTextCache;
 
-	private FrozenDictionary<int, int>? OpenConditionCache;
+	private Dictionary<int, int>? OpenConditionCache;
 
-	private FrozenDictionary<int, string>? PreloadRoleIdsCache;
+	private Dictionary<int, string>? PreloadRoleIdsCache;
 
-	private FrozenDictionary<int, string>? TabIconCache;
+	private Dictionary<int, string>? TabIconCache;
 
-	private FrozenDictionary<int, string>? TabTextCache;
+	private Dictionary<int, string>? TabTextCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -749,7 +748,7 @@ public struct RogueWhiteCat : IFlatbufferObject
 	{
 		if (BossTabTextCache == null)
 		{
-			BossTabTextCache = BossTabTextIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			BossTabTextCache = BossTabTextIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -757,7 +756,7 @@ public struct RogueWhiteCat : IFlatbufferObject
 	{
 		if (OpenConditionCache == null)
 		{
-			OpenConditionCache = OpenConditionIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			OpenConditionCache = OpenConditionIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -765,7 +764,7 @@ public struct RogueWhiteCat : IFlatbufferObject
 	{
 		if (PreloadRoleIdsCache == null)
 		{
-			PreloadRoleIdsCache = PreloadRoleIdsIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			PreloadRoleIdsCache = PreloadRoleIdsIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -773,7 +772,7 @@ public struct RogueWhiteCat : IFlatbufferObject
 	{
 		if (TabIconCache == null)
 		{
-			TabIconCache = TabIconIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TabIconCache = TabIconIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -781,37 +780,7 @@ public struct RogueWhiteCat : IFlatbufferObject
 	{
 		if (TabTextCache == null)
 		{
-			TabTextCache = TabTextIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TabTextCache = TabTextIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetBossTabTextFrozenDict()
-	{
-		EnsureBossTabTextCacheIfNeeded();
-		return BossTabTextCache;
-	}
-
-	public FrozenDictionary<int, int> GetOpenConditionFrozenDict()
-	{
-		EnsureOpenConditionCacheIfNeeded();
-		return OpenConditionCache;
-	}
-
-	public FrozenDictionary<int, string> GetPreloadRoleIdsFrozenDict()
-	{
-		EnsurePreloadRoleIdsCacheIfNeeded();
-		return PreloadRoleIdsCache;
-	}
-
-	public FrozenDictionary<int, string> GetTabIconFrozenDict()
-	{
-		EnsureTabIconCacheIfNeeded();
-		return TabIconCache;
-	}
-
-	public FrozenDictionary<int, string> GetTabTextFrozenDict()
-	{
-		EnsureTabTextCacheIfNeeded();
-		return TabTextCache;
 	}
 }

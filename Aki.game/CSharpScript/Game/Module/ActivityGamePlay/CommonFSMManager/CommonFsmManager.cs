@@ -125,7 +125,7 @@ public abstract class CommonFsmManager<TStateClass, TStateType> where TStateClas
 					buffer = default;
 					buffer[0] = ("prev", _003ColdType_003E5__3);
 					buffer[1] = ("cur", stateType);
-					instance.Info((ELogModule)199, (ELogAuthor)78, "CommonFsmManager 状态转换", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)202, (ELogAuthor)78, "CommonFsmManager 状态转换", (ReadOnlySpan<(string, object)>)buffer);
 					commonFsmManager.IsChangingState = false;
 					if (commonFsmManager.PendingStateType.HasValue)
 					{
@@ -215,7 +215,7 @@ public abstract class CommonFsmManager<TStateClass, TStateType> where TStateClas
 	{
 		if (IsInited)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)78, "CommonFsmManager 重复初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)78, "CommonFsmManager 重复初始化", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		InitState();
@@ -254,7 +254,7 @@ public abstract class CommonFsmManager<TStateClass, TStateType> where TStateClas
 	{
 		if (StateParentInfo.ContainsKey(from))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)78, "CommonFsmManager 状态流转重复", new ReadOnlySpan<(string, object)>(("from", (object)from)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)78, "CommonFsmManager 状态流转重复", new ReadOnlySpan<(string, object)>(("from", (object)from)));
 		}
 		else
 		{
@@ -266,7 +266,7 @@ public abstract class CommonFsmManager<TStateClass, TStateType> where TStateClas
 	{
 		if (StateMap.ContainsKey(type))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)78, "CommonFsmManager 注册状态失败", new ReadOnlySpan<(string, object)>(("stateType", (object)stateClass)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)78, "CommonFsmManager 注册状态失败", new ReadOnlySpan<(string, object)>(("stateType", (object)stateClass)));
 		}
 		else
 		{
@@ -293,7 +293,7 @@ public abstract class CommonFsmManager<TStateClass, TStateType> where TStateClas
 	{
 		if (!StateMap.ContainsKey(stateType))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)78, "CommonFsmManager 获取状态实例失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)78, "CommonFsmManager 获取状态实例失败", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return StateMap[stateType];

@@ -7,7 +7,7 @@ public class AwakeEntity : ActionParams
 {
 	private IAwakeEntity Instance;
 
-	private IAwakeWithTransformVar? _PositionCache;
+	private Aki.TDConfigMgr.Action.IAwakePosType _PositionCache;
 
 	private bool _PositionInited;
 
@@ -15,7 +15,7 @@ public class AwakeEntity : ActionParams
 
 	private bool _EntityIdsInited;
 
-	public virtual IAwakeWithTransformVar? Position
+	public virtual Aki.TDConfigMgr.Action.IAwakePosType Position
 	{
 		get
 		{
@@ -24,7 +24,7 @@ public class AwakeEntity : ActionParams
 				return _PositionCache;
 			}
 			_PositionInited = true;
-			_PositionCache = IAwakeWithTransformVar.Create(Instance.Position);
+			_PositionCache = ActionReadHelper.ReadAwakeEntity_Position(Instance);
 			return _PositionCache;
 		}
 	}

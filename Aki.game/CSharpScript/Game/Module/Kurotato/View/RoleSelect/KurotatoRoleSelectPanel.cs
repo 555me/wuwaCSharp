@@ -810,7 +810,7 @@ public class KurotatoRoleSelectPanel : UiPanelBase
 		KurotatoRoleData kurotatoRoleData = KurotatoActivityData.GetKurotatoRoleData(RoleId);
 		if (kurotatoRoleData.ArchivedData == null)
 		{
-			Log.Instance.Error((ELogModule)350, (ELogAuthor)72, "点击存档按钮时角色无存档数据", new ReadOnlySpan<(string, object)>(("roleId", (object)RoleId)));
+			Log.Instance.Error((ELogModule)353, (ELogAuthor)72, "点击存档按钮时角色无存档数据", new ReadOnlySpan<(string, object)>(("roleId", (object)RoleId)));
 			return;
 		}
 		KurotatoSaveViewOpenParam kurotatoSaveViewOpenParam = new KurotatoSaveViewOpenParam();

@@ -40,6 +40,68 @@ public class LevelGeneralCommons : IStaticVariableResetter
 		}
 	}
 
+	public static bool StartMonsterMoveWithSpline(int monsterEntityId, int splineEntityId, bool isStrict)
+	{
+		if (monsterEntityId <= 0 || splineEntityId <= 0)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("MonsterEntityId", monsterEntityId);
+			buffer[1] = ("SplineEntityId", splineEntityId);
+			instance.Warn((ELogModule)122, (ELogAuthor)104, "怪物样条移动的实体ID无效", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(monsterEntityId);
+		if (entityByPbDataId == null || !entityByPbDataId.Valid)
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("MonsterEntityId", monsterEntityId);
+			buffer2[1] = ("SplineEntityId", splineEntityId);
+			instance2.Warn((ELogModule)122, (ELogAuthor)104, "开始怪物样条移动时实体未就绪", (ReadOnlySpan<(string, object)>)buffer2);
+			return false;
+		}
+		WorldEntity entity = entityByPbDataId.Entity;
+		CreatureDataComponent component = ((Entity)entity).GetComponent<CreatureDataComponent>();
+		if (component == null || !component.IsMonster())
+		{
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+			buffer3[0] = ("MonsterEntityId", monsterEntityId);
+			buffer3[1] = ("SplineEntityId", splineEntityId);
+			instance3.Warn((ELogModule)122, (ELogAuthor)104, "非怪物实体进行样条移动", (ReadOnlySpan<(string, object)>)buffer3);
+			return false;
+		}
+		BaseActorComponent component2 = ((Entity)entity).GetComponent<BaseActorComponent>();
+		if (component2 == null)
+		{
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)104, "怪物缺少Actor组件", new ReadOnlySpan<(string, object)>(("MonsterEntityId", (object)monsterEntityId)));
+			return false;
+		}
+		if (!component2.IsAutonomousProxy)
+		{
+			return true;
+		}
+		CharacterPatrolComponent component3 = ((Entity)entity).GetComponent<CharacterPatrolComponent>();
+		if (component3 == null)
+		{
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)104, "怪物缺少巡逻组件", new ReadOnlySpan<(string, object)>(("MonsterEntityId", (object)monsterEntityId)));
+			return false;
+		}
+		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(splineEntityId);
+		SplineComponent? obj = ((completeEntityData == null) ? null : TdUtils.GetComponent<SplineComponent>(((IEntityBase)completeEntityData).ComponentsData, (EConfigComponent)98));
+		if (!(((obj != null) ? obj.Option : null) is IPatrolSpline))
+		{
+			Log instance4 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
+			buffer4[0] = ("MonsterEntityId", monsterEntityId);
+			buffer4[1] = ("SplineEntityId", splineEntityId);
+			instance4.Warn((ELogModule)122, (ELogAuthor)104, "怪物样条移动需要有效的巡逻样条", (ReadOnlySpan<(string, object)>)buffer4);
+			return false;
+		}
+		return component3.StartPatrolWithSplineOverride(splineEntityId, debugMode: false, isStrict);
+	}
+
 	public static void AddPublicTag(string inTag, AActor inTarget)
 	{
 		if (TempTags != null && inTarget is IBPI_CreatureInterface_C iBPI_CreatureInterface_C)

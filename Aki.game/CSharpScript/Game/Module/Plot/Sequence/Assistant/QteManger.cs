@@ -35,7 +35,7 @@ public class QteManger
 		CommonQteContextBase commonQteContextBase = CommonQteController.Instance.StartQte(num, OnQteSuccess, OnQteFail, EQteSource.Plot);
 		if (commonQteContextBase == null)
 		{
-			Log.Instance.Error((ELogModule)112, (ELogAuthor)27, "[FlowSequence][PlotQte] Sequence Qte 失败", new ReadOnlySpan<(string, object)>(("QteId", (object)num)));
+			Log.Instance.Error((ELogModule)115, (ELogAuthor)27, "[FlowSequence][PlotQte] Sequence Qte 失败", new ReadOnlySpan<(string, object)>(("QteId", (object)num)));
 			return;
 		}
 		float playRate = commonQteContextBase.Config?.BaseConfig.TimeDilation ?? 1f;

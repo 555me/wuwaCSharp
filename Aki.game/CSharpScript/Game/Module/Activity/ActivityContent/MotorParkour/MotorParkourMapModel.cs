@@ -46,13 +46,13 @@ public class MotorParkourMapModel : ModelBase
 		CenterOffset = centerOffset;
 		if (Global.BaseCharacter == null)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "当前角色实体不存在，样条线组件无法绑定角色实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "当前角色实体不存在，样条线组件无法绑定角色实体", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SplineComponent = GameSplineModel.Instance.LoadAndGetSplineComponent(splineId, Global.BaseCharacter.EntityId, EIdType.EntityId);
 		if (SplineComponent == null)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "摩托车跑酷spline获取失败", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "摩托车跑酷spline获取失败", new ReadOnlySpan<(string, object)>(("SplineId", (object)splineId)));
 			return;
 		}
 		StartDist = SplineComponent.GetDistanceAlongSplineAtSplinePoint(0);
@@ -90,7 +90,7 @@ public class MotorParkourMapModel : ModelBase
 	{
 		if (SplineComponent == null)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "样条线组件不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "样条线组件不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		array.Empty(true);
@@ -116,7 +116,7 @@ public class MotorParkourMapModel : ModelBase
 		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
 		if (SplineComponent == null)
 		{
-			Log.Instance.Error((ELogModule)313, (ELogAuthor)72, "样条线组件不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)316, (ELogAuthor)72, "样条线组件不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		for (float num = startDist; num != endDist; num = Math.Min(num + 1000f, endDist))

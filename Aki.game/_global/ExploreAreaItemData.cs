@@ -890,23 +890,23 @@ public class ExploreAreaItemData
 		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
 		if (EntityList.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)221, (ELogAuthor)88, "实体Id列表为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)224, (ELogAuthor)88, "实体Id列表为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!ExploreProgressDefine.exploreType2MarkType.TryGetValue((int)ExploreType, out var value))
 		{
-			Log.Instance.Error((ELogModule)221, (ELogAuthor)88, "找不到探索项对应的标记类型", new ReadOnlySpan<(string, object)>(("ExploreType", (object)ExploreType)));
+			Log.Instance.Error((ELogModule)224, (ELogAuthor)88, "找不到探索项对应的标记类型", new ReadOnlySpan<(string, object)>(("ExploreType", (object)ExploreType)));
 			return;
 		}
 		if (!ExploreProgressDefine.exploreType2Config.TryGetValue((int)ExploreType, out var value2))
 		{
-			Log.Instance.Error((ELogModule)221, (ELogAuthor)88, "找不到探索项对应的标记id配置", new ReadOnlySpan<(string, object)>(("ExploreType", (object)ExploreType)));
+			Log.Instance.Error((ELogModule)224, (ELogAuthor)88, "找不到探索项对应的标记id配置", new ReadOnlySpan<(string, object)>(("ExploreType", (object)ExploreType)));
 			return;
 		}
 		Nullable areaInfo = AreaConfig.Instance.GetAreaInfo(AreaId);
 		if (!areaInfo.HasValue)
 		{
-			Log.Instance.Error((ELogModule)221, (ELogAuthor)88, "找不到探索项对应的区域id配置", new ReadOnlySpan<(string, object)>(("ExploreType", (object)ExploreType)));
+			Log.Instance.Error((ELogModule)224, (ELogAuthor)88, "找不到探索项对应的区域id配置", new ReadOnlySpan<(string, object)>(("ExploreType", (object)ExploreType)));
 			return;
 		}
 		int entityId = EntityList[0];

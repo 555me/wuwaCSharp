@@ -230,7 +230,7 @@ public class VehiclePathMoveTask
 				buffer[0] = ("EntityId", ((ObjectBase)(VehicleEntity?)).Id);
 				buffer[1] = ("SplineId", CurveInfo.SplineId);
 				buffer[2] = ("TargetPathRatio", targetPathRatio);
-				instance.Error((ELogModule)243, (ELogAuthor)51, "不合法的目标路径进度", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)246, (ELogAuthor)51, "不合法的目标路径进度", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

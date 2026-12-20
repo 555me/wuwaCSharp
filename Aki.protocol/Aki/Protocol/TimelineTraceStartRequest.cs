@@ -11,11 +11,11 @@ public sealed class TimelineTraceStartRequest : IMessage<TimelineTraceStartReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int IndexFieldNumber = 13;
+	public const int IndexFieldNumber = 5;
 
 	private int index_;
 
@@ -151,15 +151,15 @@ public sealed class TimelineTraceStartRequest : IMessage<TimelineTraceStartReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(EntityId);
-		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(Index);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class TimelineTraceStartRequest : IMessage<TimelineTraceStartReque
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 40u:
-				EntityId = input.ReadInt64();
-				break;
-			case 104u:
 				Index = input.ReadInt32();
+				break;
+			case 72u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

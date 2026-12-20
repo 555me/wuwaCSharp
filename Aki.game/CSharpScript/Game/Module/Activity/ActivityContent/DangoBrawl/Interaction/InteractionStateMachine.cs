@@ -76,7 +76,7 @@ public class InteractionStateMachine
 	{
 		if (Current.State != EInteractionState.Idle)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[InteractionFSM] EnterHolding 时已在 {Current.State}，先取消旧 entry", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[InteractionFSM] EnterHolding 时已在 {Current.State}，先取消旧 entry", default(ReadOnlySpan<(string, object)>));
 			CancelCurrent();
 		}
 		Current = new InteractionSnapshot
@@ -98,7 +98,7 @@ public class InteractionStateMachine
 	{
 		if (Current.State != EInteractionState.Idle)
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[InteractionFSM] EnterSticky 时已在 {Current.State}，先取消旧 entry", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[InteractionFSM] EnterSticky 时已在 {Current.State}，先取消旧 entry", default(ReadOnlySpan<(string, object)>));
 			CancelCurrent();
 		}
 		Current = new InteractionSnapshot

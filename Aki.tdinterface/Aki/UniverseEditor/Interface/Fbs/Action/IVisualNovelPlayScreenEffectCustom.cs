@@ -34,11 +34,6 @@ public struct IVisualNovelPlayScreenEffectCustom : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelPlayScreenEffectCustom GetRootAsIVisualNovelPlayScreenEffectCustom(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelPlayScreenEffectCustom(_bb, default);
@@ -60,60 +55,5 @@ public struct IVisualNovelPlayScreenEffectCustom : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelPlayScreenEffectCustom> CreateIVisualNovelPlayScreenEffectCustom(FlatBufferBuilder builder, EVisualNovelScreenEffectType Type = EVisualNovelScreenEffectType.OneShot, EVisualNovelScreenEffectCustomType CustomType = EVisualNovelScreenEffectCustomType.BurstEye)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddCustomType(builder, CustomType);
-		AddType(builder, Type);
-		return EndIVisualNovelPlayScreenEffectCustom(builder);
-	}
-
-	public static void StartIVisualNovelPlayScreenEffectCustom(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelScreenEffectType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCustomType(FlatBufferBuilder builder, EVisualNovelScreenEffectCustomType customType)
-	{
-		builder.AddByte(1, (byte)customType, (byte)0);
-	}
-
-	public static Offset<IVisualNovelPlayScreenEffectCustom> EndIVisualNovelPlayScreenEffectCustom(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelPlayScreenEffectCustom>(builder.EndTable());
-	}
-
-	public IVisualNovelPlayScreenEffectCustomT UnPack()
-	{
-		IVisualNovelPlayScreenEffectCustomT visualNovelPlayScreenEffectCustomT = new IVisualNovelPlayScreenEffectCustomT();
-		UnPackTo(visualNovelPlayScreenEffectCustomT);
-		return visualNovelPlayScreenEffectCustomT;
-	}
-
-	public void UnPackTo(IVisualNovelPlayScreenEffectCustomT _o)
-	{
-		_o.Type = Type;
-		_o.CustomType = CustomType;
-	}
-
-	public static Offset<IVisualNovelPlayScreenEffectCustom> Pack(FlatBufferBuilder builder, IVisualNovelPlayScreenEffectCustomT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisualNovelPlayScreenEffectCustom(builder, _o.Type, _o.CustomType);
 	}
 }

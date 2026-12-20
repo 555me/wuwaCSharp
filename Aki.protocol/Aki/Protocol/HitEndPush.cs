@@ -11,11 +11,11 @@ public sealed class HitEndPush : IMessage<HitEndPush>, IMessage, IEquatable<HitE
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 6;
+	public const int CombatCommonFieldNumber = 15;
 
 	private CombatCommon combatCommon_;
 
-	public const int TargetIdFieldNumber = 12;
+	public const int TargetIdFieldNumber = 6;
 
 	private long targetId_;
 
@@ -151,15 +151,15 @@ public sealed class HitEndPush : IMessage<HitEndPush>, IMessage, IEquatable<HitE
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (combatCommon_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)CombatCommon);
-		}
 		if (TargetId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(TargetId);
+		}
+		if (combatCommon_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class HitEndPush : IMessage<HitEndPush>, IMessage, IEquatable<HitE
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 48u:
+				TargetId = input.ReadInt64();
+				break;
+			case 122u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
-				break;
-			case 96u:
-				TargetId = input.ReadInt64();
 				break;
 			}
 		}

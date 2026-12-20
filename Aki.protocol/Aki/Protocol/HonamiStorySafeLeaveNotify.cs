@@ -11,11 +11,11 @@ public sealed class HonamiStorySafeLeaveNotify : IMessage<HonamiStorySafeLeaveNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
-	public const int CanSafeLeaveFieldNumber = 1;
+	public const int CanSafeLeaveFieldNumber = 11;
 
 	private bool canSafeLeave_;
 
@@ -151,15 +151,15 @@ public sealed class HonamiStorySafeLeaveNotify : IMessage<HonamiStorySafeLeaveNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CanSafeLeave)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteBool(CanSafeLeave);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActivityId);
+		}
+		if (CanSafeLeave)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteBool(CanSafeLeave);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HonamiStorySafeLeaveNotify : IMessage<HonamiStorySafeLeaveNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				CanSafeLeave = input.ReadBool();
-				break;
-			case 48u:
+			case 16u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 88u:
+				CanSafeLeave = input.ReadBool();
 				break;
 			}
 		}

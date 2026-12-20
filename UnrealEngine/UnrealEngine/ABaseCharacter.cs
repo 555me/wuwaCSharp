@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGAS.BaseCharacter")]
-[UnrealStructLayout(2016, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2016)]
+[UnrealStructLayout(2032, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2032)]
 public class ABaseCharacter : ACharacter, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroGAS.BaseCharacter";

@@ -5,6 +5,7 @@ using System.Runtime.InteropServices;
 using Aki.Config;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.InputSetting;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -197,7 +198,7 @@ public class HotKeyComponent : UiPanelBase
 			buffer[1] = ("Tag", GetBindButtonTag());
 			buffer[2] = ("模式", HotKeyViewDefine.LogicModeLogString[logicMode]);
 			buffer[3] = ("值", isActive);
-			instance.Info((ELogModule)150, (ELogAuthor)10, "[LogicMode]模式设置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)153, (ELogAuthor)10, "[LogicMode]模式设置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (isActive)
 		{
@@ -303,7 +304,7 @@ public class HotKeyComponent : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 				buffer4[0] = ("配置id", HotKeyMapIndex);
 				buffer4[1] = ("Tag", GetBindButtonTag());
-				instance4.Info((ELogModule)150, (ELogAuthor)10, "仅键鼠透明", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Info((ELogModule)153, (ELogAuthor)10, "仅键鼠透明", (ReadOnlySpan<(string, object)>)buffer4);
 			}
 			break;
 		}
@@ -318,7 +319,7 @@ public class HotKeyComponent : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("配置id", HotKeyMapIndex);
 				buffer2[1] = ("Tag", GetBindButtonTag());
-				instance2.Info((ELogModule)150, (ELogAuthor)10, "仅手柄透明", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)153, (ELogAuthor)10, "仅手柄透明", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			break;
 		}
@@ -334,7 +335,7 @@ public class HotKeyComponent : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("配置id", HotKeyMapIndex);
 				buffer3[1] = ("Tag", GetBindButtonTag());
-				instance3.Info((ELogModule)150, (ELogAuthor)10, "键盘和手柄透明", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Info((ELogModule)153, (ELogAuthor)10, "键盘和手柄透明", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 			break;
 		}
@@ -349,7 +350,7 @@ public class HotKeyComponent : UiPanelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("配置id", HotKeyMapIndex);
 				buffer[1] = ("Tag", GetBindButtonTag());
-				instance.Info((ELogModule)150, (ELogAuthor)88, "仅键鼠可用且透明,长按时不透明", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)153, (ELogAuthor)88, "仅键鼠可用且透明,长按时不透明", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			break;
 		}
@@ -380,9 +381,10 @@ public class HotKeyComponent : UiPanelBase
 
 	private void AddEventListener()
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		EventSystem.Instance.Add(EEventName.OnActionKeyChanged, (Delegate)new Action<string>(OnActionKeyChanged));
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		InputActionKeyChangeBatch.AddDisplayListener(OnActionKeyChanged);
+		EventSystem.Instance.Add(EEventName.OnActionKeysChangedBatch, (Delegate)new Action<InputActionKeysChangedBatch>(OnActionKeysChangedBatch));
 		ref readonly Nullable hotKeyConfig = ref HotKeyConfig;
 		if (hotKeyConfig.HasValue)
 		{
@@ -398,9 +400,10 @@ public class HotKeyComponent : UiPanelBase
 
 	private void RemoveEventListener()
 	{
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		EventSystem.Instance.Remove(EEventName.OnActionKeyChanged, (Delegate)new Action<string>(OnActionKeyChanged));
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		InputActionKeyChangeBatch.RemoveDisplayListener(OnActionKeyChanged);
+		EventSystem.Instance.Remove(EEventName.OnActionKeysChangedBatch, (Delegate)new Action<InputActionKeysChangedBatch>(OnActionKeysChangedBatch));
 		ref readonly Nullable hotKeyConfig = ref HotKeyConfig;
 		if (hotKeyConfig.HasValue)
 		{
@@ -416,6 +419,15 @@ public class HotKeyComponent : UiPanelBase
 	private void OnShowMouseCursorChanged(bool bShowMouseCursor)
 	{
 		SetVisibleMode(HotKeyViewDefine.ELogicMode.ShowMouseShield, !bShowMouseCursor);
+	}
+
+	private void OnActionKeysChangedBatch(InputActionKeysChangedBatch batch)
+	{
+		string actionName = GetActionName();
+		if (batch.Contains(actionName))
+		{
+			OnActionKeyChanged(actionName);
+		}
 	}
 
 	private void OnActionKeyChanged(string notifyActionName)
@@ -483,7 +495,7 @@ public class HotKeyComponent : UiPanelBase
 
 	public void RefreshMode()
 	{
-		Log.Instance.Info((ELogModule)150, (ELogAuthor)10, "切换了控制器,强制刷新表现", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)153, (ELogAuthor)10, "切换了控制器,强制刷新表现", default(ReadOnlySpan<(string, object)>));
 		RefreshConfigShield(isForce: true);
 		CurComponent?.RefreshPcAndGamepad();
 		OnRefreshByControllerChange();

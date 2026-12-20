@@ -90,7 +90,7 @@ public class BasePerformComponent : EntityComponent
 			buffer[0] = ("EntityId", AnimComp.Actor.EntityId);
 			buffer[1] = ("MontageId", montage.MontageId);
 			buffer[2] = ("IsABP", montage.IsAbp);
-			instance.Error((ELogModule)186, (ELogAuthor)43, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)43, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return val.ActionMontage;
@@ -111,7 +111,7 @@ public class BasePerformComponent : EntityComponent
 			buffer[0] = ("EntityId", AnimComp.Actor.EntityId);
 			buffer[1] = ("MontageId", montage.MontageId);
 			buffer[2] = ("IsABP", montage.IsAbp);
-			instance.Error((ELogModule)186, (ELogAuthor)43, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)189, (ELogAuthor)43, "当前MontageId无效,找不到相关蒙太奇配置,请检查注册蒙太奇csv表格", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return new IAnimStateParam
@@ -389,13 +389,13 @@ public class BasePerformComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("EntityId", AnimComp?.Actor?.EntityId);
-			instance.Error((ELogModule)187, (ELogAuthor)27, "[BasePerformComponent] 蒙太奇资产为空,强制分到DefaultGroup", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)190, (ELogAuthor)27, "[BasePerformComponent] 蒙太奇资产为空,强制分到DefaultGroup", new ReadOnlySpan<(string, object)>(in reference));
 			return EPerformGroup.DefaultGroup;
 		}
 		TArray<FSlotAnimationTrack> slotAnimTracks = montage.SlotAnimTracks;
 		if (slotAnimTracks.Num() == 0)
 		{
-			Log.Instance.Error((ELogModule)187, (ELogAuthor)27, "[BasePerformComponent] 蒙太奇SlotAnimTracks为空", new ReadOnlySpan<(string, object)>(("montage", (object)montage)));
+			Log.Instance.Error((ELogModule)190, (ELogAuthor)27, "[BasePerformComponent] 蒙太奇SlotAnimTracks为空", new ReadOnlySpan<(string, object)>(("montage", (object)montage)));
 			return null;
 		}
 		FName slotName = TArrayExtensions.GetRef_Unsafe<FSlotAnimationTrack>(slotAnimTracks, 0).SlotName;
@@ -438,7 +438,7 @@ public class BasePerformComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("EntityId", AnimComp?.Actor?.EntityId);
-			instance.Error((ELogModule)187, (ELogAuthor)27, "[BasePerformComponent] PlayPerformMontage蒙太奇路径和资产皆为空", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)190, (ELogAuthor)27, "[BasePerformComponent] PlayPerformMontage蒙太奇路径和资产皆为空", new ReadOnlySpan<(string, object)>(in reference));
 		}
 		object obj = param.MontagePath;
 		if (obj == null)

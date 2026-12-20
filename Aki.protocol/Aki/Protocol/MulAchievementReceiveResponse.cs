@@ -13,19 +13,19 @@ public sealed class MulAchievementReceiveResponse : IMessage<MulAchievementRecei
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int AchievementIdsFieldNumber = 6;
+	public const int AchievementIdsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_achievementIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_achievementIds_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> achievementIds_ = new RepeatedField<int>();
 
-	public const int AchievementGroupIdsFieldNumber = 12;
+	public const int AchievementGroupIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_achievementGroupIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_achievementGroupIds_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> achievementGroupIds_ = new RepeatedField<int>();
 
@@ -158,13 +158,13 @@ public sealed class MulAchievementReceiveResponse : IMessage<MulAchievementRecei
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		achievementIds_.WriteTo(ref output, _repeated_achievementIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
 		achievementGroupIds_.WriteTo(ref output, _repeated_achievementGroupIds_codec);
+		achievementIds_.WriteTo(ref output, _repeated_achievementIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,16 +224,16 @@ public sealed class MulAchievementReceiveResponse : IMessage<MulAchievementRecei
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-			case 50u:
-				achievementIds_.AddEntriesFrom(ref input, _repeated_achievementIds_codec);
-				break;
-			case 80u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 96u:
-			case 98u:
+			case 48u:
+			case 50u:
 				achievementGroupIds_.AddEntriesFrom(ref input, _repeated_achievementGroupIds_codec);
+				break;
+			case 80u:
+			case 82u:
+				achievementIds_.AddEntriesFrom(ref input, _repeated_achievementIds_codec);
 				break;
 			}
 		}

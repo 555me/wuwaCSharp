@@ -68,7 +68,7 @@ public class SheriffController : ActivityControllerBase
 					val.GamePlayData.SheriffInferenceData = new UiGameSheriffInferenceData();
 					val.GamePlayData.SheriffInferenceData.ProgressId = progressId;
 					val.GamePlayData.SheriffInferenceData.EndingId = endingId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24744, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15059, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -90,7 +90,7 @@ public class SheriffController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorId != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorId, 19566);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorId, 21067);
 					result = false;
 				}
 				else
@@ -193,16 +193,16 @@ public class SheriffController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17753, (Action<IMessage, CallbackStatus>)OnSheriffAnomalyInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29606, (Action<IMessage, CallbackStatus>)OnSheriffCriminalUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18326, (Action<IMessage, CallbackStatus>)OnSheriffZoneItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22311, (Action<IMessage, CallbackStatus>)OnSheriffAnomalyInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20770, (Action<IMessage, CallbackStatus>)OnSheriffCriminalUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15627, (Action<IMessage, CallbackStatus>)OnSheriffZoneItemUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17753);
-		Net.Instance.UnRegister((ENotifyMessageId)29606);
-		Net.Instance.UnRegister((ENotifyMessageId)18326);
+		Net.Instance.UnRegister((ENotifyMessageId)22311);
+		Net.Instance.UnRegister((ENotifyMessageId)20770);
+		Net.Instance.UnRegister((ENotifyMessageId)15627);
 	}
 
 	public void OpenAnalysisClueView(int questionId)
@@ -271,13 +271,13 @@ public class SheriffController : ActivityControllerBase
 		SheriffZoneInfoRequest val = SheriffZoneInfoRequest.Create();
 		int num = ZoneConfigMap[id];
 		val.ZoneIds.Add(num);
-		Net.Instance.Call((ERequestMessageId)20973, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22828, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			//IL_000d: Unknown result type (might be due to invalid IL or missing references)
 			SheriffZoneInfoResponse val2 = (SheriffZoneInfoResponse)msg;
-			if (!ErrorCodeController.Instance.CheckErrorCode(val2.ErrorCode, (EResponseMessageId)25351))
+			if (!ErrorCodeController.Instance.CheckErrorCode(val2.ErrorCode, (EResponseMessageId)16096))
 			{
 				SheriffModel.Instance.UpdateZoneInfo((IEnumerable<SheriffZoneInfo>)val2.ZoneInfos);
 			}

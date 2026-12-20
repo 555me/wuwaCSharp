@@ -52,6 +52,8 @@ public class BulletController : ControllerBase
 		public IVector? RandomPosOffset;
 
 		public IVector? RandomInitSpeedOffset;
+
+		public string TrackTargetSocket = "";
 	}
 
 	private readonly List<BulletSystemBase> SystemList = new List<BulletSystemBase>();
@@ -273,7 +275,7 @@ public class BulletController : ControllerBase
 		CreateBulletStatStart(bulletRowName);
 		if (owner == null)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "创建子弹时Owner为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "创建子弹时Owner为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
 		}
 		if (!contextId.HasValue && !SpecialIgnoreBullet.CheckBulletInSpecialList(bulletRowName))
 		{
@@ -296,7 +298,7 @@ public class BulletController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("bulletRowName", bulletRowName);
 				buffer[1] = ("SkillId", bulletCreateParams.SkillId);
-				instance.Error((ELogModule)72, (ELogAuthor)21, "勾选了技能结束是否销毁子弹, 技能组件不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)74, (ELogAuthor)21, "勾选了技能结束是否销毁子弹, 技能组件不存在", (ReadOnlySpan<(string, object)>)buffer);
 				CreateBulletStatSop(bulletRowName);
 				return null;
 			}
@@ -415,7 +417,7 @@ public class BulletController : ControllerBase
 		ChatRequest val = new ChatRequest();
 		val.ChannelId = 0;
 		val.Content = $"@gmcreatebullet {creatureDataId} {bulletRowName}";
-		Net.Instance.Call((ERequestMessageId)28634, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)25459, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? status) =>
 		{
 		}), 0);
 		return 0;
@@ -442,21 +444,21 @@ public class BulletController : ControllerBase
 			{
 				return parentVictimId;
 			}
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "父子弹受击者 VictimId为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "父子弹受击者 VictimId为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
 			break;
 		case EBulletTarget.父子弹目标:
 			if (parentTargetId != 0)
 			{
 				return parentTargetId;
 			}
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "父子弹目标为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "父子弹目标为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
 			break;
 		case EBulletTarget.父子弹位置:
 			if (parentId != 0)
 			{
 				return parentId;
 			}
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "父子弹位置 ParentId为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "父子弹位置 ParentId为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
 			break;
 		case EBulletTarget.子弹发射者:
 			return ((ObjectBase)owner).Id;
@@ -540,7 +542,7 @@ public class BulletController : ControllerBase
 			{
 				return parentId;
 			}
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "面向父子弹位置 ParentId为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "面向父子弹位置 ParentId为空", new ReadOnlySpan<(string, object)>(("rowName", (object)bulletRowName)));
 			break;
 		}
 		return 0;
@@ -550,7 +552,7 @@ public class BulletController : ControllerBase
 	{
 		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
 		bool fromRemote = bulletCreateParams.SyncType == EBulletSyncType.SyncFromRemote;
-		BulletEntity bulletEntity = BulletModel.Instance.CreateBullet(owner, bulletRowName, initialTransform, bulletCreateParams.InitTargetLocation, bulletCreateParams.SkillId, bulletCreateParams.ParentId, fromRemote, bulletCreateParams.TargetId.GetValueOrDefault(), bulletCreateParams.BaseTransformId, bulletCreateParams.BaseVelocityId, bulletCreateParams.Size, bulletCreateParams.BulletData, bulletCreateParams.SyncType, contextId, bulletCreateParams.SkillContextId, bulletCreateParams.Source, bulletCreateParams.LocationOffset, bulletCreateParams.BeginRotatorOffset, bulletCreateParams.RandomPosOffset, bulletCreateParams.RandomInitSpeedOffset, bulletCreateParams.BattleContext, bulletCreateParams.ParentIds, createSource);
+		BulletEntity bulletEntity = BulletModel.Instance.CreateBullet(owner, bulletRowName, initialTransform, bulletCreateParams.InitTargetLocation, bulletCreateParams.SkillId, bulletCreateParams.ParentId, fromRemote, bulletCreateParams.TargetId.GetValueOrDefault(), bulletCreateParams.BaseTransformId, bulletCreateParams.BaseVelocityId, bulletCreateParams.Size, bulletCreateParams.BulletData, bulletCreateParams.SyncType, contextId, bulletCreateParams.SkillContextId, bulletCreateParams.Source, bulletCreateParams.LocationOffset, bulletCreateParams.BeginRotatorOffset, bulletCreateParams.RandomPosOffset, bulletCreateParams.RandomInitSpeedOffset, bulletCreateParams.BattleContext, bulletCreateParams.ParentIds, createSource, bulletCreateParams.TrackTargetSocket);
 		if (bulletEntity == null || !((ObjectBase)bulletEntity).Valid)
 		{
 			return null;
@@ -644,7 +646,7 @@ public class BulletController : ControllerBase
 			buffer[0] = ("BulletId", bulletInfo.BulletRowName);
 			buffer[1] = ("EntityId", bulletInfo.BulletEntityId);
 			buffer[2] = ("delayTime", delayTime);
-			instance.Error((ELogModule)72, (ELogAuthor)17, "创建延迟销毁子弹Action失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)17, "创建延迟销毁子弹Action失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -858,7 +860,7 @@ public class BulletController : ControllerBase
 	{
 		if (float.IsNaN(pos))
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)21, "pos NAN！", new ReadOnlySpan<(string, object)>(("bulletRowName", (object)bulletRowName)));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)21, "pos NAN！", new ReadOnlySpan<(string, object)>(("bulletRowName", (object)bulletRowName)));
 			return 0;
 		}
 		IList<long> customServerEntityIds = owner.GetComponent<CreatureDataComponent>().CustomServerEntityIds;
@@ -869,7 +871,7 @@ public class BulletController : ControllerBase
 			buffer[0] = ("bulletRowName", bulletRowName);
 			buffer[1] = ("pos", pos);
 			buffer[2] = ("serverEntityIds", customServerEntityIds);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "pos不合法！", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "pos不合法！", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		EntityHandle entity = CreatureModel.Instance.GetEntity(customServerEntityIds[pos - 1]);
@@ -882,7 +884,7 @@ public class BulletController : ControllerBase
 		buffer2[0] = ("bulletRowName", bulletRowName);
 		buffer2[1] = ("pos", pos);
 		buffer2[2] = ("serverEntityIds", customServerEntityIds);
-		instance2.Error((ELogModule)72, (ELogAuthor)21, "无法找到伴生物实体", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Error((ELogModule)74, (ELogAuthor)21, "无法找到伴生物实体", (ReadOnlySpan<(string, object)>)buffer2);
 		return 0;
 	}
 

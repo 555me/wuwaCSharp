@@ -74,7 +74,7 @@ public sealed class VisualNovelCgMotion
 				_003C_003E8__1._003C_003E4__this = _003C_003E4__this;
 				if (visualNovelCgMotion.CgItem == null)
 				{
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "当前没有正在显示的 CG，无法执行 CgMove", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "当前没有正在显示的 CG，无法执行 CgMove", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{

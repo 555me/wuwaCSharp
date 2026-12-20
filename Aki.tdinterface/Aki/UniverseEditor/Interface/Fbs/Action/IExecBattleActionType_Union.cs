@@ -10,7 +10,5 @@ public enum IExecBattleActionType_Union : byte
 	ISetMonsterMoveTarget,
 	IExitMonsterMoveTarget,
 	ISetMonsterMoveWithSpline,
-	IExitMonsterMoveWithSpline,
-	IAiAssistCharacterMoveToPoint,
-	IAiAssistCharacterStopMoveToPoint
+	IExitMonsterMoveWithSpline
 }

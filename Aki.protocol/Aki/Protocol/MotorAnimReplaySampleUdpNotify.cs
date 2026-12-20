@@ -13,9 +13,9 @@ public sealed class MotorAnimReplaySampleUdpNotify : IMessage<MotorAnimReplaySam
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorAnimEntitiesFieldNumber = 4;
+	public const int MotorAnimEntitiesFieldNumber = 10;
 
-	private static readonly FieldCodec<MotorAnimEntity> _repeated_motorAnimEntities_codec = FieldCodec.ForMessage<MotorAnimEntity>(34u, MotorAnimEntity.Parser);
+	private static readonly FieldCodec<MotorAnimEntity> _repeated_motorAnimEntities_codec = FieldCodec.ForMessage<MotorAnimEntity>(82u, MotorAnimEntity.Parser);
 
 	private readonly RepeatedField<MotorAnimEntity> motorAnimEntities_ = new RepeatedField<MotorAnimEntity>();
 
@@ -160,7 +160,7 @@ public sealed class MotorAnimReplaySampleUdpNotify : IMessage<MotorAnimReplaySam
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

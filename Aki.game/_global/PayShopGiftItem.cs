@@ -62,7 +62,7 @@ public class PayShopGiftItem : GridProxyAbstract<PayShopGoods>
 
 	private EUiViewName? BelongViewName;
 
-	private int DebugTextLoadId = LguiResourceManager.Instance.InvalidId;
+	private int DebugTextLoadId = -1;
 
 	public PayShopGiftItem(EQualityPathType qualityPathType, UUIItem? uiItem = null)
 	{
@@ -194,7 +194,7 @@ public class PayShopGiftItem : GridProxyAbstract<PayShopGoods>
 		RemoveEventListener();
 		RemoveSellTimer();
 		RemoveDiscountTimer();
-		LguiResourceManager.Instance.CancelLoadPrefab(DebugTextLoadId);
+		LguiPrefabManager.Instance.CancelAsyncLoad(DebugTextLoadId);
 	}
 
 	protected void RefreshState()
@@ -386,12 +386,12 @@ public class PayShopGiftItem : GridProxyAbstract<PayShopGoods>
 		}
 		if (DebugText == null)
 		{
-			LguiResourceManager.Instance.CancelLoadPrefab(DebugTextLoadId);
-			DebugTextLoadId = LguiResourceManager.Instance.LoadPrefabByResourceId("UiItem_DebugText_Prefab", RootItem, (AActor? actor, string str, ELguiLoadResultType ELguiLoadResultType) =>
+			LguiPrefabManager.Instance.CancelAsyncLoad(DebugTextLoadId);
+			DebugTextLoadId = LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync("UiItem_DebugText_Prefab", RootItem, (AActor? actor, string str, ELguiLoadResultType ELguiLoadResultType) =>
 			{
-				//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-				DebugTextLoadId = LguiResourceManager.Instance.InvalidId;
+				//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+				//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+				DebugTextLoadId = -1;
 				UActorComponent componentByClass = actor.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIText.StaticClass()));
 				DebugText = (UUIText?)(object)((componentByClass is UUIText) ? componentByClass : null);
 				UUIText? debugText2 = DebugText;
@@ -399,7 +399,7 @@ public class PayShopGiftItem : GridProxyAbstract<PayShopGoods>
 				{
 					debugText2.SetText(Data.GetGoodsId().ToString(), true);
 				}
-			});
+			}, "js_undefined", (EResourceLoadPriority)100);
 		}
 		else
 		{

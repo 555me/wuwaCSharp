@@ -35,11 +35,6 @@ public struct IPlayerPos2 : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPlayerPos2 GetRootAsIPlayerPos2(ByteBuffer _bb)
 	{
 		return GetRootAsIPlayerPos2(_bb, default);
@@ -61,68 +56,5 @@ public struct IPlayerPos2 : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPlayerPos2> CreateIPlayerPos2(FlatBufferBuilder builder, EPos2 Type = EPos2.Player, Offset<IVectorInfo> OffsetOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddOffset(builder, OffsetOffset);
-		AddType(builder, Type);
-		return EndIPlayerPos2(builder);
-	}
-
-	public static void StartIPlayerPos2(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPos2 type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddOffset(FlatBufferBuilder builder, Offset<IVectorInfo> offsetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, offsetOffset.Value, 0);
-	}
-
-	public static Offset<IPlayerPos2> EndIPlayerPos2(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPlayerPos2>(builder.EndTable());
-	}
-
-	public IPlayerPos2T UnPack()
-	{
-		IPlayerPos2T playerPos2T = new IPlayerPos2T();
-		UnPackTo(playerPos2T);
-		return playerPos2T;
-	}
-
-	public void UnPackTo(IPlayerPos2T _o)
-	{
-		_o.Type = Type;
-		_o.Offset = (Offset.HasValue ? Offset.Value.UnPack() : null);
-	}
-
-	public static Offset<IPlayerPos2> Pack(FlatBufferBuilder builder, IPlayerPos2T _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> offsetOffset = ((_o.Offset == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Offset));
-		return CreateIPlayerPos2(builder, _o.Type, offsetOffset);
 	}
 }

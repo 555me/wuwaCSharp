@@ -131,7 +131,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 				int newSeasonId = ActivityPermanentRogueModel.Instance.GetNewSeasonId();
 				if (!UiManager.Instance.IsViewOpen(EUiViewName.RogueSeasonEntranceView))
 				{
-					Log.Instance.Info((ELogModule)218, (ELogAuthor)78, "肉鸽赛季界面数据:", new ReadOnlySpan<(string, object)>(("seasonId:", (object)newSeasonId)));
+					Log.Instance.Info((ELogModule)221, (ELogAuthor)78, "肉鸽赛季界面数据:", new ReadOnlySpan<(string, object)>(("seasonId:", (object)newSeasonId)));
 					val = UiManager.Instance.OpenViewAsync(EUiViewName.RogueSeasonEntranceView, newSeasonId).GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -210,7 +210,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 				if (num != 0)
 				{
 					RogueResLastInstInfoRequest val = RogueResLastInstInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29790, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24062, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -228,7 +228,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 				RogueResLastInstInfoResponse val3 = (RogueResLastInstInfoResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18335);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17810);
 				}
 				result = val3;
 			}
@@ -296,7 +296,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 				{
 					RogueResTalentSkillLevelRequest val = RogueResTalentSkillLevelRequest.Create();
 					val.SkillId = skillId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21757, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26321, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -314,7 +314,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 				RogueResTalentSkillLevelResponse val3 = (RogueResTalentSkillLevelResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15004);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28160);
 				}
 				else
 				{
@@ -405,24 +405,24 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24683, (Action<IMessage, CallbackStatus>)OnRogueResIllustrationUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24660, (Action<IMessage, CallbackStatus>)OnRogueResTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29934, (Action<IMessage, CallbackStatus>)OnRogueResCurrencyNotify);
-		Net.Instance.Register((ENotifyMessageId)16750, (Action<IMessage, CallbackStatus>)OnRogueResEndingUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20861, (Action<IMessage, CallbackStatus>)OnRogueResCurrencyUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)29902, (Action<IMessage, CallbackStatus>)OnRogueResTotalShopItemUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)24327, (Action<IMessage, CallbackStatus>)OnRogueResTalentUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)29938, (Action<IMessage, CallbackStatus>)OnRogueResIllustrationUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22206, (Action<IMessage, CallbackStatus>)OnRogueResTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19065, (Action<IMessage, CallbackStatus>)OnRogueResCurrencyNotify);
+		Net.Instance.Register((ENotifyMessageId)28166, (Action<IMessage, CallbackStatus>)OnRogueResEndingUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17402, (Action<IMessage, CallbackStatus>)OnRogueResCurrencyUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28012, (Action<IMessage, CallbackStatus>)OnRogueResTotalShopItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)21885, (Action<IMessage, CallbackStatus>)OnRogueResTalentUnlockNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24683);
-		Net.Instance.UnRegister((ENotifyMessageId)24660);
-		Net.Instance.UnRegister((ENotifyMessageId)29934);
-		Net.Instance.UnRegister((ENotifyMessageId)16750);
-		Net.Instance.UnRegister((ENotifyMessageId)20861);
-		Net.Instance.UnRegister((ENotifyMessageId)29902);
-		Net.Instance.UnRegister((ENotifyMessageId)24327);
+		Net.Instance.UnRegister((ENotifyMessageId)29938);
+		Net.Instance.UnRegister((ENotifyMessageId)22206);
+		Net.Instance.UnRegister((ENotifyMessageId)19065);
+		Net.Instance.UnRegister((ENotifyMessageId)28166);
+		Net.Instance.UnRegister((ENotifyMessageId)17402);
+		Net.Instance.UnRegister((ENotifyMessageId)28012);
+		Net.Instance.UnRegister((ENotifyMessageId)21885);
 	}
 
 	protected override void OnAddEvents()
@@ -487,7 +487,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 	{
 		RogueResIllustrationAwardRequest val = RogueResIllustrationAwardRequest.Create();
 		val.ConfigIds.AddRange((IEnumerable<int>)configId);
-		Net.Instance.Call((ERequestMessageId)19081, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28516, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -498,7 +498,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 			RogueResIllustrationAwardResponse val2 = (RogueResIllustrationAwardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24417);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27739);
 				return;
 			}
 			if (val2.IsFull)
@@ -530,7 +530,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 	{
 		RogueResTaskAwardRequest val = RogueResTaskAwardRequest.Create();
 		val.ConfigId = configId;
-		Net.Instance.Call((ERequestMessageId)24834, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25886, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -539,7 +539,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 			RogueResTaskAwardResponse val2 = (RogueResTaskAwardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29739);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29758);
 			}
 			else
 			{
@@ -553,7 +553,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 	{
 		RogueResInstStartRequest val = RogueResInstStartRequest.Create();
 		val.InstId = dungeonId;
-		Net.Instance.Call((ERequestMessageId)21018, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19772, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -562,7 +562,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 			RogueResInstStartResponse val2 = (RogueResInstStartResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29103);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21930);
 			}
 		}), 0);
 	}
@@ -647,7 +647,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 		RogueResEndingRewardRequest val = RogueResEndingRewardRequest.Create();
 		val.SeasonId = seasonId;
 		val.Index = index;
-		Net.Instance.Call((ERequestMessageId)28009, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23232, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -656,7 +656,7 @@ public class ActivityPermanentRogueController : ActivityControllerBase
 			RogueResEndingRewardResponse val2 = (RogueResEndingRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17493);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25367);
 			}
 			else
 			{

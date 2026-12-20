@@ -11,11 +11,11 @@ public sealed class EntityInteractingNotify : IMessage<EntityInteractingNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int IsInteractingFieldNumber = 2;
+	public const int IsInteractingFieldNumber = 4;
 
 	private bool isInteracting_;
 
@@ -153,12 +153,12 @@ public sealed class EntityInteractingNotify : IMessage<EntityInteractingNotify>,
 	{
 		if (IsInteracting)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(IsInteracting);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EntityInteractingNotify : IMessage<EntityInteractingNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 32u:
 				IsInteracting = input.ReadBool();
 				break;
-			case 104u:
+			case 56u:
 				EntityId = input.ReadInt64();
 				break;
 			}

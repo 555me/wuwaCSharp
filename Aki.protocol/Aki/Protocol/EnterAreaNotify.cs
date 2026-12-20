@@ -11,11 +11,11 @@ public sealed class EnterAreaNotify : IMessage<EnterAreaNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 8;
+	public const int PlayerIdFieldNumber = 1;
 
 	private int playerId_;
 
-	public const int AreaIdFieldNumber = 12;
+	public const int AreaIdFieldNumber = 11;
 
 	private int areaId_;
 
@@ -153,12 +153,12 @@ public sealed class EnterAreaNotify : IMessage<EnterAreaNotify>, IMessage, IEqua
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(PlayerId);
 		}
 		if (AreaId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(AreaId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class EnterAreaNotify : IMessage<EnterAreaNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 8u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 96u:
+			case 88u:
 				AreaId = input.ReadInt32();
 				break;
 			}

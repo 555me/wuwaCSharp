@@ -117,7 +117,7 @@ public class ManipulateConfig : ConfigBase
 		SManipulateConfig dataTableRowFromName = DataTableUtil.GetDataTableRowFromName<SManipulateConfig>(EDataTable.ManipulatePrecast, rowName);
 		if ((UnrealScriptStructProxy)(object)dataTableRowFromName == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)32, "加载失败，Manipulate Precast表中没有该项", new ReadOnlySpan<(string, object)>(("Row Name", (object)rowName)));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)32, "加载失败，Manipulate Precast表中没有该项", new ReadOnlySpan<(string, object)>(("Row Name", (object)rowName)));
 			return null;
 		}
 		return GetLocationByTime(dataTableRowFromName.ManipulatePoints, dataTableRowFromName.Duration, time);
@@ -129,7 +129,7 @@ public class ManipulateConfig : ConfigBase
 		SManipulateConfig dataTableRowFromName = DataTableUtil.GetDataTableRowFromName<SManipulateConfig>(EDataTable.ManipulateItem, rowName);
 		if ((UnrealScriptStructProxy)(object)dataTableRowFromName == (UnrealScriptStructProxy)null)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)32, "加载失败，Manipulate Item表中没有该项", new ReadOnlySpan<(string, object)>(("Row Name", (object)rowName)));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)32, "加载失败，Manipulate Item表中没有该项", new ReadOnlySpan<(string, object)>(("Row Name", (object)rowName)));
 			return null;
 		}
 		return GetLocationByTime(dataTableRowFromName.ManipulatePoints, dataTableRowFromName.Duration, time);

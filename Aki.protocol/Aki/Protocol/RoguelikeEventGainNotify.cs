@@ -19,9 +19,9 @@ public sealed class RoguelikeEventGainNotify : IMessage<RoguelikeEventGainNotify
 
 	private readonly RepeatedField<RogueGainEntry> rogueGainEntryList_ = new RepeatedField<RogueGainEntry>();
 
-	public const int RogueGainEntryList2FieldNumber = 8;
+	public const int RogueGainEntryList2FieldNumber = 13;
 
-	private static readonly FieldCodec<RogueGainEntry> _repeated_rogueGainEntryList2_codec = FieldCodec.ForMessage<RogueGainEntry>(66u, RogueGainEntry.Parser);
+	private static readonly FieldCodec<RogueGainEntry> _repeated_rogueGainEntryList2_codec = FieldCodec.ForMessage<RogueGainEntry>(106u, RogueGainEntry.Parser);
 
 	private readonly RepeatedField<RogueGainEntry> rogueGainEntryList2_ = new RepeatedField<RogueGainEntry>();
 
@@ -187,7 +187,7 @@ public sealed class RoguelikeEventGainNotify : IMessage<RoguelikeEventGainNotify
 			case 18u:
 				rogueGainEntryList_.AddEntriesFrom(ref input, _repeated_rogueGainEntryList_codec);
 				break;
-			case 66u:
+			case 106u:
 				rogueGainEntryList2_.AddEntriesFrom(ref input, _repeated_rogueGainEntryList2_codec);
 				break;
 			}

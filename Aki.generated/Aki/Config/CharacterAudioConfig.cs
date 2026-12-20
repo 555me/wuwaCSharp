@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct CharacterAudioConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? HpLostCache;
+	private Dictionary<int, string>? HpLostCache;
 
-	private FrozenDictionary<int, string>? RankupCache;
+	private Dictionary<int, string>? RankupCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -360,7 +359,7 @@ public struct CharacterAudioConfig : IFlatbufferObject
 	{
 		if (HpLostCache == null)
 		{
-			HpLostCache = HpLostIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			HpLostCache = HpLostIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
 	}
 
@@ -368,19 +367,7 @@ public struct CharacterAudioConfig : IFlatbufferObject
 	{
 		if (RankupCache == null)
 		{
-			RankupCache = RankupIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			RankupCache = RankupIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetHpLostFrozenDict()
-	{
-		EnsureHpLostCacheIfNeeded();
-		return HpLostCache;
-	}
-
-	public FrozenDictionary<int, string> GetRankupFrozenDict()
-	{
-		EnsureRankupCacheIfNeeded();
-		return RankupCache;
 	}
 }

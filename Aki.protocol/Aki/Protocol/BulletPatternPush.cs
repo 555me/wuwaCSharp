@@ -11,11 +11,11 @@ public sealed class BulletPatternPush : IMessage<BulletPatternPush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BulletPatternHandleIdFieldNumber = 5;
+	public const int BulletPatternHandleIdFieldNumber = 2;
 
 	private long bulletPatternHandleId_;
 
-	public const int BulletPatternIdFieldNumber = 3;
+	public const int BulletPatternIdFieldNumber = 15;
 
 	private int bulletPatternId_;
 
@@ -151,15 +151,15 @@ public sealed class BulletPatternPush : IMessage<BulletPatternPush>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BulletPatternId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(BulletPatternId);
-		}
 		if (BulletPatternHandleId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(BulletPatternHandleId);
+		}
+		if (BulletPatternId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(BulletPatternId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BulletPatternPush : IMessage<BulletPatternPush>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				BulletPatternId = input.ReadInt32();
-				break;
-			case 40u:
+			case 16u:
 				BulletPatternHandleId = input.ReadInt64();
+				break;
+			case 120u:
+				BulletPatternId = input.ReadInt32();
 				break;
 			}
 		}

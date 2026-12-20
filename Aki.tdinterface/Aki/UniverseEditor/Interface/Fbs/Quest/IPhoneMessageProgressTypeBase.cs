@@ -21,11 +21,6 @@ public struct IPhoneMessageProgressTypeBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhoneMessageProgressTypeBase GetRootAsIPhoneMessageProgressTypeBase(ByteBuffer _bb)
 	{
 		return GetRootAsIPhoneMessageProgressTypeBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IPhoneMessageProgressTypeBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPhoneMessageProgressTypeBase> CreateIPhoneMessageProgressTypeBase(FlatBufferBuilder builder, EPhoneMessageProgressType Type = EPhoneMessageProgressType.CompleteMessage)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPhoneMessageProgressTypeBase(builder);
-	}
-
-	public static void StartIPhoneMessageProgressTypeBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhoneMessageProgressType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPhoneMessageProgressTypeBase> EndIPhoneMessageProgressTypeBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhoneMessageProgressTypeBase>(builder.EndTable());
-	}
-
-	public IPhoneMessageProgressTypeBaseT UnPack()
-	{
-		IPhoneMessageProgressTypeBaseT phoneMessageProgressTypeBaseT = new IPhoneMessageProgressTypeBaseT();
-		UnPackTo(phoneMessageProgressTypeBaseT);
-		return phoneMessageProgressTypeBaseT;
-	}
-
-	public void UnPackTo(IPhoneMessageProgressTypeBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPhoneMessageProgressTypeBase> Pack(FlatBufferBuilder builder, IPhoneMessageProgressTypeBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPhoneMessageProgressTypeBase(builder, _o.Type);
 	}
 }

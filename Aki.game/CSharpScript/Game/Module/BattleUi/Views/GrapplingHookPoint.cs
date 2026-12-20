@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using CSharpScript.Core.Common;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Plot;
+using CSharpScript.Game.NewWorld.Character.Role.Mecha.Utils;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -196,7 +197,11 @@ public class GrapplingHookPoint : UiPanelBase
 	{
 		if (KeyItem != null)
 		{
-			if (BattleUiModel.Instance.MotorcycleData.IsDriving)
+			if (MechaFunctionUtils.CurrentIsOnMecha())
+			{
+				KeyItem.RefreshAction("机甲探索工具");
+			}
+			else if (BattleUiModel.Instance.MotorcycleData.IsDriving)
 			{
 				KeyItem.RefreshAction("载具探索工具");
 			}

@@ -71,7 +71,7 @@ public class GachaAccumulateController : UiControllerBase
 					};
 					val2.RewardId.Add((IEnumerable<int>)rewardIds);
 					val2.SelectedId.Add((IEnumerable<int>)selectedIds);
-					val = Net.Instance.CallAsync((ERequestMessageId)21085, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)29566, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -81,19 +81,19 @@ public class GachaAccumulateController : UiControllerBase
 					}
 					goto IL_00ea;
 				}
-				Log.Instance.Warn((ELogModule)157, (ELogAuthor)28, "[GachaAccumulateController] 领取奖励 rewardIds 为空", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)160, (ELogAuthor)28, "[GachaAccumulateController] 领取奖励 rewardIds 为空", default(ReadOnlySpan<(string, object)>));
 				result = false;
 				goto end_IL_0007;
 				IL_00ea:
 				GachaAccumulateRewardResponse val3 = (GachaAccumulateRewardResponse)val.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)157, (ELogAuthor)28, "[GachaAccumulateController] 领取累抽奖励失败，响应为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)160, (ELogAuthor)28, "[GachaAccumulateController] 领取累抽奖励失败，响应为空", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)20196);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)18126);
 					result = false;
 				}
 				else
@@ -166,7 +166,7 @@ public class GachaAccumulateController : UiControllerBase
 				if (num != 0)
 				{
 					ResonantChainOptionalLimitRequest val = new ResonantChainOptionalLimitRequest();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17766, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25893, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -184,7 +184,7 @@ public class GachaAccumulateController : UiControllerBase
 				ResonantChainOptionalLimitResponse val3 = (ResonantChainOptionalLimitResponse)val2.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)157, (ELogAuthor)28, "[GachaAccumulateController] 获取共鸣链选项限制信息失败，响应为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)160, (ELogAuthor)28, "[GachaAccumulateController] 获取共鸣链选项限制信息失败，响应为空", default(ReadOnlySpan<(string, object)>));
 					result = null;
 				}
 				else
@@ -387,7 +387,7 @@ public class GachaAccumulateController : UiControllerBase
 					{
 						GachaAccumulateId = accumulateId
 					};
-					val = Net.Instance.CallAsync((ERequestMessageId)28411, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)18361, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -402,18 +402,18 @@ public class GachaAccumulateController : UiControllerBase
 				GachaAccumulateInfoResponse val3 = (GachaAccumulateInfoResponse)val.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)157, (ELogAuthor)28, "[GachaAccumulateController] 请求累抽信息失败，响应为空", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)160, (ELogAuthor)28, "[GachaAccumulateController] 请求累抽信息失败，响应为空", default(ReadOnlySpan<(string, object)>));
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)21629);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)19356);
 				}
 				else
 				{
 					GachaAccumulateInfo gachaAccumulateInfo = val3.GachaAccumulateInfo;
 					if (gachaAccumulateInfo == null)
 					{
-						Log.Instance.Error((ELogModule)157, (ELogAuthor)28, "[GachaAccumulateController] Response 中 GachaAccumulateInfo 为空", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)160, (ELogAuthor)28, "[GachaAccumulateController] Response 中 GachaAccumulateInfo 为空", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -473,12 +473,12 @@ public class GachaAccumulateController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21430, (Action<IMessage, CallbackStatus>)OnGachaAccumulateInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)29506, (Action<IMessage, CallbackStatus>)OnGachaAccumulateInfoNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21430);
+		Net.Instance.UnRegister((ENotifyMessageId)29506);
 	}
 
 	private void OnOpenGachaChanged()
@@ -507,7 +507,7 @@ public class GachaAccumulateController : UiControllerBase
 		GachaAccumulateInfo gachaAccumulateInfo = ((GachaAccumulateInfoNotify)msg).GachaAccumulateInfo;
 		if (gachaAccumulateInfo == null)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)28, "[GachaAccumulateController] Notify 中 GachaAccumulateInfo 为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)28, "[GachaAccumulateController] Notify 中 GachaAccumulateInfo 为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GachaAccumulateModel.Instance.UpdateAccumulateInfo(gachaAccumulateInfo);

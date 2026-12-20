@@ -104,7 +104,7 @@ public class FindSunSpiritGuideLine
 		int num = EffectSystem.Instance.SpawnEffect((UObject?)(object)GlobalData.World, new Nullable(MathUtils.Instance.DefaultTransformDouble), effectPath, "[FindSunSpiritGuideLine.SpawnGuideLine]", new EffectContext(null, (UObject?)(object)SplineActor));
 		if (!EffectSystem.Instance.IsValid(num))
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "虚影找日灵SpawnGuideLine失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "虚影找日灵SpawnGuideLine失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		EffectHandle = num;

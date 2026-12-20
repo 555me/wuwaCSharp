@@ -61,11 +61,6 @@ public struct IHookGravityConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHookGravityConfig GetRootAsIHookGravityConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIHookGravityConfig(_bb, default);
@@ -117,98 +112,5 @@ public struct IHookGravityConfig : IFlatbufferObject
 	public IGravityDirectionWorldAxis GravityDirectionAsIGravityDirectionWorldAxis()
 	{
 		return this.GravityDirection<IGravityDirectionWorldAxis>().Value;
-	}
-
-	public static Offset<IHookGravityConfig> CreateIHookGravityConfig(FlatBufferBuilder builder, TGravityDirection GravityDirection_type = TGravityDirection.NONE, int GravityDirectionOffset = 0, int SafePointId = 0, int CameraLookAtPointId = 0, byte NullMask = 0)
-	{
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddCameraLookAtPointId(builder, CameraLookAtPointId);
-		AddSafePointId(builder, SafePointId);
-		AddGravityDirection(builder, GravityDirectionOffset);
-		AddNullMask(builder, NullMask);
-		AddGravityDirectionType(builder, GravityDirection_type);
-		return EndIHookGravityConfig(builder);
-	}
-
-	public static void StartIHookGravityConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddGravityDirectionType(FlatBufferBuilder builder, TGravityDirection gravityDirectionType)
-	{
-		builder.AddByte(0, (byte)gravityDirectionType, (byte)0);
-	}
-
-	public static void AddGravityDirection(FlatBufferBuilder builder, int gravityDirectionOffset)
-	{
-		builder.AddOffset(1, gravityDirectionOffset, 0);
-	}
-
-	public static void AddSafePointId(FlatBufferBuilder builder, int safePointId)
-	{
-		builder.AddInt(2, safePointId, 0);
-	}
-
-	public static void AddCameraLookAtPointId(FlatBufferBuilder builder, int cameraLookAtPointId)
-	{
-		builder.AddInt(3, cameraLookAtPointId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IHookGravityConfig> EndIHookGravityConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHookGravityConfig>(builder.EndTable());
-	}
-
-	public IHookGravityConfigT UnPack()
-	{
-		IHookGravityConfigT hookGravityConfigT = new IHookGravityConfigT();
-		UnPackTo(hookGravityConfigT);
-		return hookGravityConfigT;
-	}
-
-	public void UnPackTo(IHookGravityConfigT _o)
-	{
-		_o.GravityDirection = new TGravityDirectionUnion();
-		_o.GravityDirection.Type = GravityDirectionType;
-		switch (GravityDirectionType)
-		{
-		case TGravityDirection.IGravityDirectionByEntityGravity:
-			_o.GravityDirection.Value = (this.GravityDirection<IGravityDirectionByEntityGravity>().HasValue ? this.GravityDirection<IGravityDirectionByEntityGravity>().Value.UnPack() : null);
-			break;
-		case TGravityDirection.IGravityDirectionSelfRotation:
-			_o.GravityDirection.Value = (this.GravityDirection<IGravityDirectionSelfRotation>().HasValue ? this.GravityDirection<IGravityDirectionSelfRotation>().Value.UnPack() : null);
-			break;
-		case TGravityDirection.IGravityDirectionVectorInfo:
-			_o.GravityDirection.Value = (this.GravityDirection<IGravityDirectionVectorInfo>().HasValue ? this.GravityDirection<IGravityDirectionVectorInfo>().Value.UnPack() : null);
-			break;
-		case TGravityDirection.IGravityDirectionWorldAxis:
-			_o.GravityDirection.Value = (this.GravityDirection<IGravityDirectionWorldAxis>().HasValue ? this.GravityDirection<IGravityDirectionWorldAxis>().Value.UnPack() : null);
-			break;
-		}
-		_o.SafePointId = SafePointId;
-		_o.CameraLookAtPointId = CameraLookAtPointId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IHookGravityConfig> Pack(FlatBufferBuilder builder, IHookGravityConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TGravityDirection gravityDirection_type = ((_o.GravityDirection != null) ? _o.GravityDirection.Type : TGravityDirection.NONE);
-		int gravityDirectionOffset = ((_o.GravityDirection != null) ? TGravityDirectionUnion.Pack(builder, _o.GravityDirection) : 0);
-		return CreateIHookGravityConfig(builder, gravityDirection_type, gravityDirectionOffset, _o.SafePointId, _o.CameraLookAtPointId, _o.NullMask);
 	}
 }

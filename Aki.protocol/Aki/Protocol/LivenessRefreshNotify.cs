@@ -11,7 +11,7 @@ public sealed class LivenessRefreshNotify : IMessage<LivenessRefreshNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LivenessInfoFieldNumber = 9;
+	public const int LivenessInfoFieldNumber = 12;
 
 	private LivenessInfo livenessInfo_;
 
@@ -126,7 +126,7 @@ public sealed class LivenessRefreshNotify : IMessage<LivenessRefreshNotify>, IMe
 	{
 		if (livenessInfo_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)LivenessInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class LivenessRefreshNotify : IMessage<LivenessRefreshNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

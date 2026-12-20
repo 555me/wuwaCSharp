@@ -157,8 +157,8 @@ public class AdvanceNoticeSubView : ActivitySubViewBase
 	{
 		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
 		if (ActivityBaseData != null)
 		{
 			AdvertisingPageInfo advertisingPageInfoByActivityId = AdvanceNoticeConfig.Instance.GetAdvertisingPageInfoByActivityId(ActivityBaseData.Id);
@@ -166,7 +166,8 @@ public class AdvanceNoticeSubView : ActivitySubViewBase
 			LguiUtil.Instance.SetLocalTextNew(GetText(4), advertisingPageInfoByActivityId.TitleText);
 			GetText(5).SetText(advertisingPageInfoByActivityId.TitleVersion, true);
 			DateTime dateTime = DateTimeOffset.FromUnixTimeMilliseconds((ActivityBaseData as AdvanceNoticeData).GetUnlockTimeStamp() * TimeUtil.Instance.InverseMillisecond).DateTime;
-			LguiUtil.Instance.SetLocalTextNew(GetText(6), AdvanceNoticeDefine.advanceNoticeDateTextList[dateTime.Month - 1], new _003C_003Ez__ReadOnlySingleElementList<object>(dateTime.Day));
+			string[] array = (advertisingPageInfoByActivityId.IsHalfVersion ? AdvanceNoticeDefine.advanceNoticeHalfVersionDateTextList : AdvanceNoticeDefine.advanceNoticeDateTextList);
+			LguiUtil.Instance.SetLocalTextNew(GetText(6), array[dateTime.Month - 1], new _003C_003Ez__ReadOnlySingleElementList<object>(dateTime.Day));
 			UUIText text = GetText(7);
 			bool flag = advertisingPageInfoByActivityId.PVLinkId > 0;
 			((UUIItem)text).SetUIActive(flag);
@@ -197,7 +198,7 @@ public class AdvanceNoticeSubView : ActivitySubViewBase
 			string text = (KuroSdkController.Instance.GetIfGlobalSdk() ? advertisingUrlConfigById.GlobalLinkUrl : advertisingUrlConfigById.LinkUrl);
 			if (!string.IsNullOrEmpty(text))
 			{
-				KuroSdkController.Instance.OpenWebView("", text, isLandscape: true, transparent: true);
+				KuroSdkController.Instance.OpenWebView("", text, isLandscape: true, WebViewOpenSource.AdvanceNotice);
 			}
 		}
 	}

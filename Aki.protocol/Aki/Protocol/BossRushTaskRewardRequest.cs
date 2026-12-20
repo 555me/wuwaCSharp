@@ -11,7 +11,7 @@ public sealed class BossRushTaskRewardRequest : IMessage<BossRushTaskRewardReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 7;
+	public const int TaskIdFieldNumber = 12;
 
 	private int taskId_;
 
@@ -126,7 +126,7 @@ public sealed class BossRushTaskRewardRequest : IMessage<BossRushTaskRewardReque
 	{
 		if (TaskId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TaskId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BossRushTaskRewardRequest : IMessage<BossRushTaskRewardReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -26,13 +26,13 @@ public class LevelConditionListenerCheckEntityHasSceneItemAttributeTag : LevelLi
 		Entity? listeningEntity = ListeningEntity;
 		if (listeningEntity == null || !((ObjectBase)listeningEntity).Valid)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体状态条件监听失败: 实体无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体状态条件监听失败: 实体无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BaseTagComponent component = ListeningEntity.GetComponent<BaseTagComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "实体状态条件监听失败: 实体无Tag组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "实体状态条件监听失败: 实体无Tag组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		object? listeningInfo = ListeningInfo;

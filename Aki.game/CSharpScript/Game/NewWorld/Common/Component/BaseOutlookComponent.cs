@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using AkiClient.Game.Aki.Data.Entity.Struct;
 using UnrealEngine;
 
 namespace CSharpScript.Game.NewWorld.Common.Component;
@@ -62,13 +63,62 @@ public class BaseOutlookComponent : EntityComponent
 	protected (int, DecorationItem) CreateDecorationPair(USkeletalMeshComponent parentMesh, int index, bool alwaysUpdate = false, bool needDelayShow = false)
 	{
 		DecorationItem decorationItem = new DecorationItem(this, parentMesh, index, alwaysUpdate, needDelayShow);
-		AddRenderMesh(decorationItem);
 		int num = ++DecorationUid;
 		AllDecoration[num] = decorationItem;
 		return (num, decorationItem);
 	}
 
-	protected virtual void AddRenderMesh(DecorationItem item)
+	internal bool CanUseDecorationMesh(DecorationItem item, USkeletalMeshComponent mesh)
+	{
+		foreach (DecorationItem value in AllDecoration.Values)
+		{
+			if (value != item && value.MeshComp == mesh)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public virtual SDecorationConfig? ResolveDecorationConfig(int configId)
+	{
+		return DataTableUtil.GetDataTableRowFromName<SDecorationConfig>(EDataTable.DecorationConfig, configId.ToString());
+	}
+
+	internal virtual bool ShouldUseLogicHiddenForEffects()
+	{
+		return false;
+	}
+
+	internal virtual bool ShouldUnhideSubMeshOnEquip()
+	{
+		return true;
+	}
+
+	public virtual void OnDecorationMeshSelected(DecorationItem item)
+	{
+	}
+
+	public virtual void OnDecorationMeshRemoved(DecorationItem item)
+	{
+	}
+
+	public virtual void OnDecorationAnimationReady(DecorationItem item)
+	{
+	}
+
+	protected bool ReleaseDecorationItem(int uid)
+	{
+		if (!AllDecoration.TryGetValue(uid, out DecorationItem value))
+		{
+			return false;
+		}
+		value.Destroy();
+		AllDecoration.Remove(uid);
+		return true;
+	}
+
+	public virtual void AddRenderMesh(DecorationItem item)
 	{
 	}
 
@@ -86,7 +136,7 @@ public class BaseOutlookComponent : EntityComponent
 	{
 		if (SkelMeshComp == null)
 		{
-			Log.Instance.Error((ELogModule)329, (ELogAuthor)6, "[Decoration] No Mesh to Equip SpecialDecoration.", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)332, (ELogAuthor)6, "[Decoration] No Mesh to Equip SpecialDecoration.", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (SpecialDecoration == null)
@@ -108,63 +158,61 @@ public class BaseOutlookComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("length", list.Count);
-		instance.Info((ELogModule)329, (ELogAuthor)6, "[Decoration] Equip Decorations", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)332, (ELogAuthor)6, "[Decoration] Equip Decorations", (ReadOnlySpan<(string, object)>)buffer);
 		if (SkelMeshComp == null)
 		{
-			Log.Instance.Error((ELogModule)329, (ELogAuthor)6, "[Decoration] No Mesh to Equip.", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)332, (ELogAuthor)6, "[Decoration] No Mesh to Equip.", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		for (int i = 0; i < list.Count; i++)
+		List<int> list2 = new List<int>(list.Count);
+		foreach (int item in list)
 		{
-			DecorationItem value = null;
-			if (!CurrentDecoration.ContainsKey(i))
-			{
-				(int, DecorationItem) tuple = CreateDecorationPair(SkelMeshComp, i);
-				CurrentDecoration[i] = tuple.Item1;
-				value = tuple.Item2;
-			}
-			else
-			{
-				int key = CurrentDecoration[i];
-				AllDecoration.TryGetValue(key, out value);
-			}
-			if (value == null)
-			{
-				continue;
-			}
-			int num = list[i];
-			if (num == 0)
-			{
-				value.SetDecorationId(0);
-				continue;
-			}
-			int? decorationModelId = GetDecorationModelId(num);
-			if (!decorationModelId.HasValue)
+			int? num = ((item == 0) ? new int?(0) : GetDecorationModelId(item));
+			if (!num.HasValue)
 			{
 				Log instance2 = Log.Instance;
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-				buffer2[1] = ("Id", num);
-				instance2.Error((ELogModule)329, (ELogAuthor)6, "[Decoration] Equip Decoration Error. 缺失Excel配置", (ReadOnlySpan<(string, object)>)buffer2);
-				value.SetDecorationId(0);
+				buffer2[1] = ("Id", item);
+				instance2.Error((ELogModule)332, (ELogAuthor)6, "[Decoration] Equip Decoration Error. 缺失Excel配置", (ReadOnlySpan<(string, object)>)buffer2);
+			}
+			list2.Add(num.GetValueOrDefault());
+		}
+		int count = CurrentDecoration.Count;
+		for (int i = list.Count; i < count; i++)
+		{
+			if (CurrentDecoration.TryGetValue(i, out var value))
+			{
+				if (AllDecoration.TryGetValue(value, out DecorationItem value2))
+				{
+					value2?.Clear();
+				}
+				AllDecoration.Remove(value);
+			}
+			CurrentDecoration.Remove(i);
+		}
+		foreach (var (index, key) in CurrentDecoration)
+		{
+			if (AllDecoration.TryGetValue(key, out DecorationItem value3) && value3.UsesSubMesh() && value3.GetDecorationConfigId() != list2[index])
+			{
+				value3.SetDecorationId(0);
+			}
+		}
+		for (int j = 0; j < list2.Count; j++)
+		{
+			DecorationItem value4 = null;
+			if (!CurrentDecoration.ContainsKey(j))
+			{
+				(int, DecorationItem) tuple = CreateDecorationPair(SkelMeshComp, j);
+				CurrentDecoration[j] = tuple.Item1;
+				value4 = tuple.Item2;
 			}
 			else
 			{
-				value.SetDecorationId(decorationModelId.Value);
+				int key2 = CurrentDecoration[j];
+				AllDecoration.TryGetValue(key2, out value4);
 			}
-		}
-		int count = CurrentDecoration.Count;
-		for (int j = list.Count; j < count; j++)
-		{
-			if (CurrentDecoration.TryGetValue(j, out var value2))
-			{
-				if (AllDecoration.TryGetValue(value2, out DecorationItem value3))
-				{
-					value3?.Clear();
-				}
-				AllDecoration.Remove(value2);
-			}
-			CurrentDecoration.Remove(j);
+			value4?.SetDecorationId(list2[j]);
 		}
 	}
 

@@ -49,12 +49,12 @@ public class ActivityDailyAdventureController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28227, (Action<IMessage, CallbackStatus>)OnDailyAdventureTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19844, (Action<IMessage, CallbackStatus>)OnDailyAdventureTaskUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28227);
+		Net.Instance.UnRegister((ENotifyMessageId)19844);
 	}
 
 	protected ActivityDailyAdventureData? GetDailyAdventureData()
@@ -102,7 +102,7 @@ public class ActivityDailyAdventureController : ActivityControllerBase
 	{
 		DailyAdventureTaskRewardRequest val = DailyAdventureTaskRewardRequest.Create();
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)23720, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17503, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -113,7 +113,7 @@ public class ActivityDailyAdventureController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17499);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21574);
 				}
 				else
 				{
@@ -132,7 +132,7 @@ public class ActivityDailyAdventureController : ActivityControllerBase
 	{
 		DailyAdventurePtRewardRequest val = DailyAdventurePtRewardRequest.Create();
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)24837, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25467, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -143,7 +143,7 @@ public class ActivityDailyAdventureController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17678);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21742);
 				}
 				else
 				{

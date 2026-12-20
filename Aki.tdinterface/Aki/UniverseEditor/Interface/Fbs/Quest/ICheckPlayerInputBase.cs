@@ -21,11 +21,6 @@ public struct ICheckPlayerInputBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckPlayerInputBase GetRootAsICheckPlayerInputBase(ByteBuffer _bb)
 	{
 		return GetRootAsICheckPlayerInputBase(_bb, default);
@@ -47,53 +42,5 @@ public struct ICheckPlayerInputBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckPlayerInputBase> CreateICheckPlayerInputBase(FlatBufferBuilder builder, ECheckPlayerInputType Type = ECheckPlayerInputType.PressButton)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndICheckPlayerInputBase(builder);
-	}
-
-	public static void StartICheckPlayerInputBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckPlayerInputType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ICheckPlayerInputBase> EndICheckPlayerInputBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckPlayerInputBase>(builder.EndTable());
-	}
-
-	public ICheckPlayerInputBaseT UnPack()
-	{
-		ICheckPlayerInputBaseT checkPlayerInputBaseT = new ICheckPlayerInputBaseT();
-		UnPackTo(checkPlayerInputBaseT);
-		return checkPlayerInputBaseT;
-	}
-
-	public void UnPackTo(ICheckPlayerInputBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ICheckPlayerInputBase> Pack(FlatBufferBuilder builder, ICheckPlayerInputBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckPlayerInputBase(builder, _o.Type);
 	}
 }

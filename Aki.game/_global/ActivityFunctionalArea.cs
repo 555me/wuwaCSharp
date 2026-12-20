@@ -516,7 +516,7 @@ public class ActivityFunctionalArea : UiPanelBase
 	{
 		if (Data == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)38, "未传递活动数据,请传递数据再刷新", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)38, "未传递活动数据,请传递数据再刷新", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool flag = Data.IsUnLock();

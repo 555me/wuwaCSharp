@@ -13,21 +13,21 @@ public sealed class InitRangeResponse : IMessage<InitRangeResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int RangeEntityIdFieldNumber = 14;
+	public const int RangeEntityIdFieldNumber = 6;
 
 	private long rangeEntityId_;
 
-	public const int EntitiesAccessRangeResultFieldNumber = 12;
+	public const int EntitiesAccessRangeResultFieldNumber = 7;
 
-	private static readonly FieldCodec<AccessRangeResultMessage> _repeated_entitiesAccessRangeResult_codec = FieldCodec.ForMessage<AccessRangeResultMessage>(98u, AccessRangeResultMessage.Parser);
+	private static readonly FieldCodec<AccessRangeResultMessage> _repeated_entitiesAccessRangeResult_codec = FieldCodec.ForMessage<AccessRangeResultMessage>(58u, AccessRangeResultMessage.Parser);
 
 	private readonly RepeatedField<AccessRangeResultMessage> entitiesAccessRangeResult_ = new RepeatedField<AccessRangeResultMessage>();
 
-	public const int PlayerAccessRangeResultFieldNumber = 8;
+	public const int PlayerAccessRangeResultFieldNumber = 14;
 
 	private AccessRangeResultMessage playerAccessRangeResult_;
 
@@ -196,21 +196,21 @@ public sealed class InitRangeResponse : IMessage<InitRangeResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (playerAccessRangeResult_ != null)
+		if (RangeEntityId != 0L)
 		{
-			output.WriteRawTag((byte)66);
-			output.WriteMessage((IMessage)(object)PlayerAccessRangeResult);
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(RangeEntityId);
 		}
 		entitiesAccessRangeResult_.WriteTo(ref output, _repeated_entitiesAccessRangeResult_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (RangeEntityId != 0L)
+		if (playerAccessRangeResult_ != null)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(RangeEntityId);
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)PlayerAccessRangeResult);
 		}
 		if (_unknownFields != null)
 		{
@@ -290,21 +290,21 @@ public sealed class InitRangeResponse : IMessage<InitRangeResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 48u:
+				RangeEntityId = input.ReadInt64();
+				break;
+			case 58u:
+				entitiesAccessRangeResult_.AddEntriesFrom(ref input, _repeated_entitiesAccessRangeResult_codec);
+				break;
+			case 72u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 114u:
 				if (playerAccessRangeResult_ == null)
 				{
 					PlayerAccessRangeResult = new AccessRangeResultMessage();
 				}
 				input.ReadMessage((IMessage)(object)PlayerAccessRangeResult);
-				break;
-			case 98u:
-				entitiesAccessRangeResult_.AddEntriesFrom(ref input, _repeated_entitiesAccessRangeResult_codec);
-				break;
-			case 104u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 112u:
-				RangeEntityId = input.ReadInt64();
 				break;
 			}
 		}

@@ -11,7 +11,7 @@ public sealed class BlackCoastThemeTaskRewardRequest : IMessage<BlackCoastThemeT
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 9;
+	public const int TaskIdFieldNumber = 13;
 
 	private int taskId_;
 
@@ -126,7 +126,7 @@ public sealed class BlackCoastThemeTaskRewardRequest : IMessage<BlackCoastThemeT
 	{
 		if (TaskId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(TaskId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BlackCoastThemeTaskRewardRequest : IMessage<BlackCoastThemeT
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

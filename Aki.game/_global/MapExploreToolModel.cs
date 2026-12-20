@@ -351,7 +351,7 @@ public class MapExploreToolModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("OldVal", CharExploreSkillIsBusy);
 		buffer[1] = ("NewVal", isBusy);
-		instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 设置CharExploreSkillBusy", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 设置CharExploreSkillBusy", (ReadOnlySpan<(string, object)>)buffer);
 		CharExploreSkillIsBusy = isBusy;
 	}
 
@@ -417,7 +417,7 @@ public class MapExploreToolModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PhantomSkillId", phantomSkillId);
 			buffer[1] = ("PlaceNum", placeNum);
-			instance.Info((ELogModule)59, (ELogAuthor)40, "[MapExploreTool] 设置ToolPlaceNum", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)61, (ELogAuthor)40, "[MapExploreTool] 设置ToolPlaceNum", (ReadOnlySpan<(string, object)>)buffer);
 			if (SkillToExploreToolPlaceNum.ContainsKey(phantomSkillId))
 			{
 				SkillToExploreToolPlaceNum[phantomSkillId] = placeNum;

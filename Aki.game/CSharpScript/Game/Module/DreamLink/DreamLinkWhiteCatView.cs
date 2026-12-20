@@ -467,7 +467,7 @@ public class DreamLinkWhiteCatView : UiTickViewBase
 	{
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004d: Expected Obj, but got Unknown
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0098: Unknown result type (might be due to invalid IL or missing references)
 		int[] bossRoleIdList = SelectOnData.GetBossRoleIdList();
 		int[] array = bossRoleIdList;
 		for (int i = 0; i < array.Length; i++)

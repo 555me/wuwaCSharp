@@ -19,7 +19,10 @@ public class LevelFlowExecClientBattleAction : LevelFlowActionBase
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0043: Expected I4, but got Unknown
+		//IL_004b: Expected I4, but got Unknown
+		//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c0: Expected Obj, but got Unknown
 		if (Param == null)
 		{
 			FinishExecute(isSuccess: false);
@@ -49,7 +52,7 @@ public class LevelFlowExecClientBattleAction : LevelFlowActionBase
 			}, () =>
 			{
 				FinishExecute(isSuccess: false);
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
 			});
 			break;
 		}
@@ -62,7 +65,7 @@ public class LevelFlowExecClientBattleAction : LevelFlowActionBase
 			}, () =>
 			{
 				FinishExecute(isSuccess: false);
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)80, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)80, "[LevelFlowExecClientBattleAction] HandleHookPointSkill执行失败", new ReadOnlySpan<(string, object)>(("ActionId", (object)ActionId)));
 			});
 			break;
 		}
@@ -114,6 +117,19 @@ public class LevelFlowExecClientBattleAction : LevelFlowActionBase
 			});
 			break;
 		}
+		case 8:
+			LevelEventExecClientBattleAction.HandleSetMonsterMoveWithSpline((IClientSetMonsterMoveWithSpline)Param.ClientBattleOption, () =>
+			{
+				FinishExecute(isSuccess: true);
+			}, () =>
+			{
+				FinishExecute(isSuccess: false);
+			});
+			break;
+		default:
+			FinishExecute(isSuccess: false);
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)114, "[LevelFlowExecClientBattleAction] 尝试执行未定义的行为", new ReadOnlySpan<(string, object)>(("ActionType", (object)Param.ClientBattleOption.Type)));
+			break;
 		}
 	}
 
@@ -124,6 +140,6 @@ public class LevelFlowExecClientBattleAction : LevelFlowActionBase
 		buffer[0] = ("ActionId", ActionId);
 		buffer[1] = ("ActionName", GetType().Name);
 		buffer[2] = ("Param", Param);
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

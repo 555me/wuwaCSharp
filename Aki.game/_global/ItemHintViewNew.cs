@@ -59,7 +59,7 @@ public class ItemHintViewNew : UiTickViewBase
 	{
 		if (!CheckNext() && !CheckPriorNext())
 		{
-			Log.Instance.Warn((ELogModule)53, (ELogAuthor)8, "进包列表为空, 但打开了界面!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)55, (ELogAuthor)8, "进包列表为空, 但打开了界面!", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 			return;
 		}

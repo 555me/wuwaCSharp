@@ -13,13 +13,13 @@ public sealed class DeadeyeShootHitRequest : IMessage<DeadeyeShootHitRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 3;
+	public const int InstIdFieldNumber = 5;
 
 	private int instId_;
 
-	public const int EntityIdsFieldNumber = 4;
+	public const int EntityIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(34u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(114u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
@@ -144,7 +144,7 @@ public sealed class DeadeyeShootHitRequest : IMessage<DeadeyeShootHitRequest>, I
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(InstId);
 		}
 		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
@@ -205,11 +205,11 @@ public sealed class DeadeyeShootHitRequest : IMessage<DeadeyeShootHitRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 40u:
 				InstId = input.ReadInt32();
 				break;
-			case 32u:
-			case 34u:
+			case 112u:
+			case 114u:
 				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
 			}

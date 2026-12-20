@@ -499,7 +499,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 				{
 					Action callback = this.callback;
 					plotView.PlotFadeHidePromise = new CustomPromise<bool>();
-					Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "FadeInBgBlackScreen黑幕进入", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "FadeInBgBlackScreen黑幕进入", default(ReadOnlySpan<(string, object)>));
 					plotView.PlotViewBlackScreenCallback = ((callback != null) ? ((Action<ITalkItem>)((ITalkItem? talkItem) =>
 					{
 						callback();
@@ -740,7 +740,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 					}
 					else
 					{
-						Log.Instance.Warn((ELogModule)215, (ELogAuthor)46, "PlotView设置图片,但未找到Path", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)218, (ELogAuthor)46, "PlotView设置图片,但未找到Path", default(ReadOnlySpan<(string, object)>));
 						plotView.SetTextureByPath("/Game/Aki/UI/UIResources/Common/Image/T_CommonDefault_UI.T_CommonDefault_UI", plotView.WidgetMiddle, null, (bool _) =>
 						{
 							plotView2.PlotViewPhotoCallback = ((callback != null) ? ((Action<ITalkItem>)((ITalkItem? talkItem) =>
@@ -829,7 +829,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 				if (num != 0)
 				{
 					Action callback = this.callback;
-					Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "FadeInBgBlackScreen黑幕退出", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "FadeInBgBlackScreen黑幕退出", default(ReadOnlySpan<(string, object)>));
 					plotView.PlotViewBlackScreenCallback = ((callback != null) ? ((Action<ITalkItem>)((ITalkItem? talkItem) =>
 					{
 						callback();
@@ -2857,7 +2857,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 				buffer[0] = ("TalkId", CommonLogic.CurrentContent.Id);
 				buffer[1] = ("WaitTime", CommonLogic.CurrentContent.WaitTime);
 				buffer[2] = ("AnimationTime", CommonLogic.GetPlotContentAnimDuration());
-				instance.Warn((ELogModule)112, (ELogAuthor)27, "当前字幕已显示完全，但等待时间未结束，无法点到下一句", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)115, (ELogAuthor)27, "当前字幕已显示完全，但等待时间未结束，无法点到下一句", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else if (CommonLogic.SubtitleAnimationTimer != null)
@@ -3223,7 +3223,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		{
 			if (IsFadeInPhoto && PlotFadeHidePromise != null)
 			{
-				Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot图片FadeIn结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot图片FadeIn结束", default(ReadOnlySpan<(string, object)>));
 				if (IsAlreadyHavePhoto)
 				{
 					((UUITextureBase)BgWidget).SetTexture(((UUITextureBase)BgWidgetFront).GetTexture());
@@ -3242,7 +3242,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 			}
 			else if (!IsFadeInPhoto && PlotFadeShowPromise != null)
 			{
-				Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot图片FadeOut结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot图片FadeOut结束", default(ReadOnlySpan<(string, object)>));
 				CustomPromise<bool>? plotFadeShowPromise = PlotFadeShowPromise;
 				PlotFadeShowPromise = null;
 				plotFadeShowPromise.SetResult(true);
@@ -3253,7 +3253,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		}
 		else if (IsFadeInPhoto && PlotFadeHidePromise != null)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot Middle图片FadeIn结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot Middle图片FadeIn结束", default(ReadOnlySpan<(string, object)>));
 			if (IsAlreadyHavePhoto)
 			{
 				CustomPromise<bool>? plotFadeHidePromise3 = PlotFadeHidePromise;
@@ -3270,7 +3270,7 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 		}
 		else if (!IsFadeInPhoto && PlotFadeShowPromise != null)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot Middle图片FadeOut结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot Middle图片FadeOut结束", default(ReadOnlySpan<(string, object)>));
 			UUISprite? bgWidgetMiddle = BgWidgetMiddle;
 			if (bgWidgetMiddle != null)
 			{
@@ -3402,14 +3402,14 @@ public class PlotView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo), ISimulate
 	{
 		if (IsFadeInBlackScreen && PlotFadeHidePromise != null)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot黑幕FadeIn结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot黑幕FadeIn结束", default(ReadOnlySpan<(string, object)>));
 			CustomPromise<bool>? plotFadeHidePromise = PlotFadeHidePromise;
 			PlotFadeHidePromise = null;
 			plotFadeHidePromise.SetResult(true);
 		}
 		else if (!IsFadeInBlackScreen && PlotFadeShowPromise != null)
 		{
-			Log.Instance.Info((ELogModule)215, (ELogAuthor)46, "Plot黑幕FadeOut结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)218, (ELogAuthor)46, "Plot黑幕FadeOut结束", default(ReadOnlySpan<(string, object)>));
 			CustomPromise<bool>? plotFadeShowPromise = PlotFadeShowPromise;
 			PlotFadeShowPromise = null;
 			plotFadeShowPromise.SetResult(true);

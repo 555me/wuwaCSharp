@@ -11,7 +11,7 @@ public sealed class BlackCoastThemeTaskRewardResponse : IMessage<BlackCoastTheme
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorFieldNumber = 4;
+	public const int ErrorFieldNumber = 10;
 
 	private ErrorCode error_;
 
@@ -126,7 +126,7 @@ public sealed class BlackCoastThemeTaskRewardResponse : IMessage<BlackCoastTheme
 	{
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)Error);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BlackCoastThemeTaskRewardResponse : IMessage<BlackCoastTheme
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 32)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

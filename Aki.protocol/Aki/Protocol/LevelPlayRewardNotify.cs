@@ -13,9 +13,9 @@ public sealed class LevelPlayRewardNotify : IMessage<LevelPlayRewardNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelPlayRewardsFieldNumber = 1;
+	public const int LevelPlayRewardsFieldNumber = 4;
 
-	private static readonly FieldCodec<LevelPlayRewardInfo> _repeated_levelPlayRewards_codec = FieldCodec.ForMessage<LevelPlayRewardInfo>(10u, LevelPlayRewardInfo.Parser);
+	private static readonly FieldCodec<LevelPlayRewardInfo> _repeated_levelPlayRewards_codec = FieldCodec.ForMessage<LevelPlayRewardInfo>(34u, LevelPlayRewardInfo.Parser);
 
 	private readonly RepeatedField<LevelPlayRewardInfo> levelPlayRewards_ = new RepeatedField<LevelPlayRewardInfo>();
 
@@ -160,7 +160,7 @@ public sealed class LevelPlayRewardNotify : IMessage<LevelPlayRewardNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

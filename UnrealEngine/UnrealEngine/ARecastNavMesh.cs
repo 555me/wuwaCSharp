@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/NavigationSystem.RecastNavMesh")]
-[UnrealStructLayout(2424, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2424)]
+[UnrealStructLayout(3488, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3488)]
 public class ARecastNavMesh : ANavigationData, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/NavigationSystem.RecastNavMesh";
@@ -14,6 +14,8 @@ public class ARecastNavMesh : ANavigationData, IUnrealUObject, IUnrealObject
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
+
+	internal static int __PropertyOffset_WaterGeometryVersion;
 
 	internal static int __PropertyOffset_WaterBodyIdToActorName;
 
@@ -141,6 +143,8 @@ public class ARecastNavMesh : ANavigationData, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_DetailSampleDist;
 
+	internal static int __PropertyOffset_DetailSampleMaxError;
+
 	internal static int __PropertyOffset_MaxSimultaneousTileGenerationJobsCount;
 
 	internal static int __PropertyOffset_TileNumberHardLimit;
@@ -232,6 +236,18 @@ public class ARecastNavMesh : ANavigationData, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_HeuristicScale;
 
 	internal static int __PropertyOffset_VerticalDeviationFromGroundCompensation;
+
+	public unsafe int WaterGeometryVersion
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_WaterGeometryVersion);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_WaterGeometryVersion) = value;
+		}
+	}
 
 	public TMap<int, FName> WaterBodyIdToActorName
 	{
@@ -687,6 +703,18 @@ public class ARecastNavMesh : ANavigationData, IUnrealUObject, IUnrealObject
 		set
 		{
 			*(float*)(NativePtr + __PropertyOffset_DetailSampleDist) = value;
+		}
+	}
+
+	public unsafe float DetailSampleMaxError
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_DetailSampleMaxError);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_DetailSampleMaxError) = value;
 		}
 	}
 

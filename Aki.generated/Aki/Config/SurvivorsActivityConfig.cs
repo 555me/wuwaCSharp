@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct SurvivorsActivityConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, string>? TaskTypeCache;
+	private Dictionary<int, string>? TaskTypeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -248,13 +247,7 @@ public struct SurvivorsActivityConfig : IFlatbufferObject
 	{
 		if (TaskTypeCache == null)
 		{
-			TaskTypeCache = TaskTypeIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			TaskTypeCache = TaskTypeIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, string> GetTaskTypeFrozenDict()
-	{
-		EnsureTaskTypeCacheIfNeeded();
-		return TaskTypeCache;
 	}
 }

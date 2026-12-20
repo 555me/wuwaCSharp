@@ -11,7 +11,7 @@ public sealed class RoleMotionUnLockRequest : IMessage<RoleMotionUnLockRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 9;
+	public const int RoleIdFieldNumber = 12;
 
 	private int roleId_;
 
@@ -158,7 +158,7 @@ public sealed class RoleMotionUnLockRequest : IMessage<RoleMotionUnLockRequest>,
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(RoleId);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class RoleMotionUnLockRequest : IMessage<RoleMotionUnLockRequest>,
 			case 8u:
 				UnLockId = input.ReadInt32();
 				break;
-			case 72u:
+			case 96u:
 				RoleId = input.ReadInt32();
 				break;
 			}

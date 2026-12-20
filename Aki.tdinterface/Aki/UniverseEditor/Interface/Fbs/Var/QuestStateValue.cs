@@ -21,11 +21,6 @@ public struct QuestStateValue : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static QuestStateValue GetRootAsQuestStateValue(ByteBuffer _bb)
 	{
 		return GetRootAsQuestStateValue(_bb, default);
@@ -47,53 +42,5 @@ public struct QuestStateValue : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<QuestStateValue> CreateQuestStateValue(FlatBufferBuilder builder, EQuestState value = EQuestState.InActive)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddValue(builder, value);
-		return EndQuestStateValue(builder);
-	}
-
-	public static void StartQuestStateValue(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddValue(FlatBufferBuilder builder, EQuestState value)
-	{
-		builder.AddByte(0, (byte)value, (byte)0);
-	}
-
-	public static Offset<QuestStateValue> EndQuestStateValue(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<QuestStateValue>(builder.EndTable());
-	}
-
-	public QuestStateValueT UnPack()
-	{
-		QuestStateValueT questStateValueT = new QuestStateValueT();
-		UnPackTo(questStateValueT);
-		return questStateValueT;
-	}
-
-	public void UnPackTo(QuestStateValueT _o)
-	{
-		_o.Value = Value;
-	}
-
-	public static Offset<QuestStateValue> Pack(FlatBufferBuilder builder, QuestStateValueT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateQuestStateValue(builder, _o.Value);
 	}
 }

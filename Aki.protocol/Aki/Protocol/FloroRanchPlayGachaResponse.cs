@@ -13,17 +13,17 @@ public sealed class FloroRanchPlayGachaResponse : IMessage<FloroRanchPlayGachaRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int UnitFieldNumber = 9;
+	public const int UnitFieldNumber = 11;
 
 	private FloroRanchPlayUnit unit_;
 
-	public const int GachaResultFieldNumber = 4;
+	public const int GachaResultFieldNumber = 14;
 
-	private static readonly FieldCodec<FloroRanchPlayUnit> _repeated_gachaResult_codec = FieldCodec.ForMessage<FloroRanchPlayUnit>(34u, FloroRanchPlayUnit.Parser);
+	private static readonly FieldCodec<FloroRanchPlayUnit> _repeated_gachaResult_codec = FieldCodec.ForMessage<FloroRanchPlayUnit>(114u, FloroRanchPlayUnit.Parser);
 
 	private readonly RepeatedField<FloroRanchPlayUnit> gachaResult_ = new RepeatedField<FloroRanchPlayUnit>();
 
@@ -171,15 +171,15 @@ public sealed class FloroRanchPlayGachaResponse : IMessage<FloroRanchPlayGachaRe
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
-		gachaResult_.WriteTo(ref output, _repeated_gachaResult_codec);
 		if (unit_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Unit);
 		}
+		gachaResult_.WriteTo(ref output, _repeated_gachaResult_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -250,18 +250,18 @@ public sealed class FloroRanchPlayGachaResponse : IMessage<FloroRanchPlayGachaRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 34u:
-				gachaResult_.AddEntriesFrom(ref input, _repeated_gachaResult_codec);
-				break;
-			case 74u:
+			case 90u:
 				if (unit_ == null)
 				{
 					Unit = new FloroRanchPlayUnit();
 				}
 				input.ReadMessage((IMessage)(object)Unit);
+				break;
+			case 114u:
+				gachaResult_.AddEntriesFrom(ref input, _repeated_gachaResult_codec);
 				break;
 			}
 		}

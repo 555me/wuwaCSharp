@@ -5,6 +5,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.World.Controller;
 
+[Controller(-1)]
 [TickController(0)]
 public class PlayerSoarMonitorController : ControllerBase
 {
@@ -46,7 +47,7 @@ public class PlayerSoarMonitorController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		PlayerSoarMonitorFilter = EntityToLoadFilter.Create();
+		PlayerSoarMonitorFilter = EntityToLoadFilter.Create<PlayerSoarMonitorFilter>();
 		((ControllerBase)this).InitTickOptimize(60, -1);
 		InitConsoleVariables();
 		return ((ControllerBase)this).OnInit();

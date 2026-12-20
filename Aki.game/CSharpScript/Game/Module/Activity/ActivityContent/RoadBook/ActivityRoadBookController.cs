@@ -21,12 +21,12 @@ public class ActivityRoadBookController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20058, (Action<IMessage, CallbackStatus>)OnRoadBookInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17851, (Action<IMessage, CallbackStatus>)OnRoadBookInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20058);
+		Net.Instance.UnRegister((ENotifyMessageId)17851);
 	}
 
 	protected override void OnAddEvents()
@@ -121,7 +121,7 @@ public class ActivityRoadBookController : ActivityControllerBase
 	public void RequestRoadBookLevelUp(Action<bool>? callback = null)
 	{
 		RoadBookLevelUpRequest val = RoadBookLevelUpRequest.Create();
-		Net.Instance.Call((ERequestMessageId)21349, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21243, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -134,7 +134,7 @@ public class ActivityRoadBookController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19714);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20325);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -163,7 +163,7 @@ public class ActivityRoadBookController : ActivityControllerBase
 		}
 		RoadBookTaskRewardRequest val = RoadBookTaskRewardRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)ids);
-		Net.Instance.Call((ERequestMessageId)28058, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24844, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -174,7 +174,7 @@ public class ActivityRoadBookController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24523);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21430);
 				}
 				else
 				{
@@ -197,7 +197,7 @@ public class ActivityRoadBookController : ActivityControllerBase
 	public void RequestTakeTaskFinalReward()
 	{
 		RoadBookFullRewardRequest val = RoadBookFullRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)25619, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22600, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -208,7 +208,7 @@ public class ActivityRoadBookController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26687);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23701);
 				}
 				else
 				{
@@ -232,7 +232,7 @@ public class ActivityRoadBookController : ActivityControllerBase
 		}
 		RoadBookMotorRewardRequest val = RoadBookMotorRewardRequest.Create();
 		val.TaskIds.AddRange((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)19974, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29595, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -243,7 +243,7 @@ public class ActivityRoadBookController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23361);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19669);
 				}
 				else
 				{

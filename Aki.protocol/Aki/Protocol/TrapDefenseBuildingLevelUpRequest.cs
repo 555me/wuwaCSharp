@@ -11,7 +11,7 @@ public sealed class TrapDefenseBuildingLevelUpRequest : IMessage<TrapDefenseBuil
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class TrapDefenseBuildingLevelUpRequest : IMessage<TrapDefenseBuil
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrapDefenseBuildingLevelUpRequest : IMessage<TrapDefenseBuil
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

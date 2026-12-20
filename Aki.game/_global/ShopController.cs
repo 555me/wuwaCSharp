@@ -51,7 +51,7 @@ public class ShopController : UiControllerBase
 				{
 					ShopInfoRequest val = ShopInfoRequest.Create();
 					val.VersionStr = version;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29540, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20590, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -81,7 +81,7 @@ public class ShopController : UiControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28926);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29662);
 					}
 					result = true;
 				}
@@ -150,7 +150,7 @@ public class ShopController : UiControllerBase
 				{
 					ShopUpdateRequest val = ShopUpdateRequest.Create();
 					val.ShopId = shopId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17187, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25672, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -174,7 +174,7 @@ public class ShopController : UiControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27292);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22625);
 					}
 				}
 			}
@@ -244,31 +244,31 @@ public class ShopController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)18614, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)19519, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			ShopInfoNotify val = (ShopInfoNotify)msg;
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)19, "Receive ShopInfoNotify", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)19, "Receive ShopInfoNotify", default(ReadOnlySpan<(string, object)>));
 			ShopModel.Instance.VersionId = val.VersionStr;
 			ShopModel.Instance.UpdateShopListData((IEnumerable<ShopInfo>)val.ShopList);
 		}));
-		Net.Instance.Register((ENotifyMessageId)23429, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Register((ENotifyMessageId)29568, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
 			ShopUnlockNotify val = (ShopUnlockNotify)msg;
-			Log.Instance.Info((ELogModule)65, (ELogAuthor)19, "Receive ShopUnlockNotify", new ReadOnlySpan<(string, object)>(("unlockList", (object)val.UnlockList)));
+			Log.Instance.Info((ELogModule)67, (ELogAuthor)19, "Receive ShopUnlockNotify", new ReadOnlySpan<(string, object)>(("unlockList", (object)val.UnlockList)));
 			OnShopUnlockNotify(val);
 		}));
-		Net.Instance.Register((ENotifyMessageId)28209, OnShopInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16552, OnShopInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)18614);
-		Net.Instance.UnRegister((ENotifyMessageId)23429);
-		Net.Instance.UnRegister((ENotifyMessageId)28209);
+		Net.Instance.UnRegister((ENotifyMessageId)19519);
+		Net.Instance.UnRegister((ENotifyMessageId)29568);
+		Net.Instance.UnRegister((ENotifyMessageId)16552);
 	}
 
 	public bool OpenShop(int shopId, string? uiCameraName = null, Action<bool, int>? finishCallback = null)
@@ -313,7 +313,7 @@ public class ShopController : UiControllerBase
 		val.MoneyId = moneyId;
 		val.Num = count;
 		val.InteractEntityId = ShopModel.Instance.CurrentInteractCreatureDataLongId.GetValueOrDefault();
-		Net.Instance.Call((ERequestMessageId)28078, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20138, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -330,7 +330,7 @@ public class ShopController : UiControllerBase
 					buffer[0] = ("id", val2.Id);
 					buffer[1] = ("buyCount", val2.BoughtCount);
 					buffer[2] = ("response", val2);
-					instance.Info((ELogModule)65, (ELogAuthor)28, "购买物品成功", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)67, (ELogAuthor)28, "购买物品成功", (ReadOnlySpan<(string, object)>)buffer);
 					EventSystem.Instance.Emit(EEventName.BoughtItem, shopId, itemId);
 					if (callback != null)
 					{
@@ -379,7 +379,7 @@ public class ShopController : UiControllerBase
 	{
 		ShopUpdateRequest val = ShopUpdateRequest.Create();
 		val.ShopId = shopId;
-		Net.Instance.Call((ERequestMessageId)17187, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25672, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -394,7 +394,7 @@ public class ShopController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27292);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22625);
 				}
 			}
 		}), 0);
@@ -415,7 +415,7 @@ public class ShopController : UiControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("id", unlock.Id);
 					buffer[1] = ("buyCount", unlock.ShopId);
-					instance.Info((ELogModule)65, (ELogAuthor)28, "新商品解锁", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)67, (ELogAuthor)28, "新商品解锁", (ReadOnlySpan<(string, object)>)buffer);
 					EventSystem.Instance.Emit(EEventName.ShopUpdate, (int?)unlock.ShopId);
 				}
 			}

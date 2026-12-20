@@ -12,11 +12,11 @@ public sealed class EntityTimeFlowPush : IMessage<EntityTimeFlowPush>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int TimeDilationFieldNumber = 7;
+	public const int TimeDilationFieldNumber = 14;
 
 	private float timeDilation_;
 
@@ -154,12 +154,12 @@ public sealed class EntityTimeFlowPush : IMessage<EntityTimeFlowPush>, IMessage,
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(EntityId);
 		}
 		if (TimeDilation != 0f)
 		{
-			output.WriteRawTag((byte)61);
+			output.WriteRawTag((byte)117);
 			output.WriteFloat(TimeDilation);
 		}
 		if (_unknownFields != null)
@@ -225,10 +225,10 @@ public sealed class EntityTimeFlowPush : IMessage<EntityTimeFlowPush>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 8u:
 				EntityId = input.ReadInt64();
 				break;
-			case 61u:
+			case 117u:
 				TimeDilation = input.ReadFloat();
 				break;
 			}

@@ -71,7 +71,7 @@ public class MotorcycleConfigComponent : EntityComponent
 			}
 			Activated = true;
 			MotorConfigHelper.AddSubConfigByNumber(Name, Config.Priority, ref VarInt, (UObject)(object)Config.Configs);
-			Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "MotorConfig AddSubConfig", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)6, "MotorConfig AddSubConfig", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
 		}
 
 		public void Inactivate()
@@ -82,7 +82,7 @@ public class MotorcycleConfigComponent : EntityComponent
 			{
 				Activated = false;
 				MotorConfigHelper.RemoveSubConfig(Name);
-				Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "MotorConfig RemoveSubConfig", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
+				Log.Instance.Info((ELogModule)85, (ELogAuthor)6, "MotorConfig RemoveSubConfig", new ReadOnlySpan<(string, object)>(("Name", (object)Name)));
 			}
 		}
 	}

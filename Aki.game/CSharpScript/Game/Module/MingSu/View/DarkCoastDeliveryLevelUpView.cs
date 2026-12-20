@@ -77,7 +77,7 @@ public class DarkCoastDeliveryLevelUpView : UiViewBase
 					}
 					goto IL_00e8;
 				}
-				Log.Instance.Error((ELogModule)58, (ELogAuthor)59, "DarkCoastDeliveryLevelUpView 无效输入", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)60, (ELogAuthor)59, "DarkCoastDeliveryLevelUpView 无效输入", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_00e8:
 				val.GetResult();

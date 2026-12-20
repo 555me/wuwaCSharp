@@ -105,7 +105,7 @@ public class ActivityPreWarmMainView : UiViewBase
 					}
 					goto IL_010c;
 				}
-				Log.Instance.Error((ELogModule)296, (ELogAuthor)88, "获取活动预热收集项解析材质路径失败", new ReadOnlySpan<(string, object)>(("Id", (object)activityPreWarmMainView.CurrentId)));
+				Log.Instance.Error((ELogModule)299, (ELogAuthor)88, "获取活动预热收集项解析材质路径失败", new ReadOnlySpan<(string, object)>(("Id", (object)activityPreWarmMainView.CurrentId)));
 				goto end_IL_000e;
 				IL_010c:
 				val.GetResult();
@@ -355,10 +355,10 @@ public class ActivityPreWarmMainView : UiViewBase
 	{
 		if (TextAnimDataComp == null || TextPlayTweenComp == null)
 		{
-			Log.Instance.Error((ELogModule)296, (ELogAuthor)88, "打字机组件未初始化", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)299, (ELogAuthor)88, "打字机组件未初始化", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		Log.Instance.Info((ELogModule)296, (ELogAuthor)88, "播放打字动画", new ReadOnlySpan<(string, object)>(("时长", (object)ParsingDuration)));
+		Log.Instance.Info((ELogModule)299, (ELogAuthor)88, "播放打字动画", new ReadOnlySpan<(string, object)>(("时长", (object)ParsingDuration)));
 		TextAnimDataComp.SetSelectorOffset(1f);
 		TextPlayTweenComp.GetPlayTween().duration = ParsingDuration;
 		TextPlayTweenComp.Play();
@@ -386,7 +386,7 @@ public class ActivityPreWarmMainView : UiViewBase
 
 	private void OnClickBtnJump()
 	{
-		Log.Instance.Info((ELogModule)296, (ELogAuthor)88, "点击跳过,设置5倍数", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)299, (ELogAuthor)88, "点击跳过,设置5倍数", default(ReadOnlySpan<(string, object)>));
 		ULGUIPlayTweenComponent textPlayTweenComp = TextPlayTweenComp;
 		if (textPlayTweenComp != null)
 		{
@@ -430,7 +430,7 @@ public class ActivityPreWarmMainView : UiViewBase
 		{
 			PlaySequence("Start01", () =>
 			{
-				Log.Instance.Info((ELogModule)296, (ELogAuthor)88, "解析动画播放完成", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)299, (ELogAuthor)88, "解析动画播放完成", default(ReadOnlySpan<(string, object)>));
 				CaptionItem?.SetCloseBtnActive(state: true);
 				UUIItem? item2 = GetItem(6);
 				if (item2 != null)

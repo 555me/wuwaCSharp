@@ -51,7 +51,7 @@ public class QuestTreeCollectBtnItem : UiPanelBase
 
 	public void Refresh()
 	{
-		List<QuestTreeNodeData> acceptableNodeList = Data.GetAcceptableNodeList();
+		List<QuestTreeNodeData> acceptableNodeList = Data.GetAcceptableNodeList(onlyMainAndRole: true);
 		bool uIActive = false;
 		foreach (QuestTreeNodeData item in acceptableNodeList)
 		{
@@ -72,7 +72,7 @@ public class QuestTreeCollectBtnItem : UiPanelBase
 
 	private void OnCollectClick()
 	{
-		List<QuestTreeNodeData> acceptableNodeList = Data.GetAcceptableNodeList();
+		List<QuestTreeNodeData> acceptableNodeList = Data.GetAcceptableNodeList(onlyMainAndRole: true);
 		if (acceptableNodeList.Count != 0)
 		{
 			QuestTreeController.Instance.OpenAvailableListView(acceptableNodeList);

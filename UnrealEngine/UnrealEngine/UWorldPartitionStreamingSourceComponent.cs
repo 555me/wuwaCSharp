@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,13 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(256, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 256)]
 public class UWorldPartitionStreamingSourceComponent : UActorComponent, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __IsStreamingSourceEnabled_FunctionParams
-	{
-		[FieldOffset(0)]
-		public bool __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/Engine.WorldPartitionStreamingSourceComponent";
 
 	private static nint _ClassPtr;
@@ -41,12 +33,6 @@ public class UWorldPartitionStreamingSourceComponent : UActorComponent, IUnrealU
 	internal static int __PropertyOffset_bStreamingSourceShouldBlockOnSlowStreaming;
 
 	internal static int __PropertyOffset_bStreamingSourceEnabled;
-
-	private static nint __IsStreamingSourceEnabled_NativeFunctionPtr;
-
-	private static nint __EnableStreamingSource_NativeFunctionPtr;
-
-	private static nint __DisableStreamingSource_NativeFunctionPtr;
 
 	public unsafe EStreamingSourceTargetBehavior TargetBehavior
 	{
@@ -154,13 +140,9 @@ public class UWorldPartitionStreamingSourceComponent : UActorComponent, IUnrealU
 		__LogStreamingStuckInfo2_Internal(NativePtr, (InDataLayerLabels ?? new TArray<FName>()).NativePtr, bUseGridLoadingRange, Radius, bRequirePhysicsReady);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool IsStreamingSourceEnabled()
+	public bool IsStreamingSourceEnabled()
 	{
-		__IsStreamingSourceEnabled_FunctionParams* ptr = (__IsStreamingSourceEnabled_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__IsStreamingSourceEnabled_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __IsStreamingSourceEnabled_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __IsStreamingSourceEnabled_Internal(NativePtr);
 	}
 
 	public unsafe bool IsStreamingCompletedForLayers2(TArray<FName>? InDataLayerLabels, bool bUseGridLoadingRange, float Radius, bool bNeedProgress, ref float OutProgress, bool bRequirePhysicsReady)
@@ -172,23 +154,30 @@ public class UWorldPartitionStreamingSourceComponent : UActorComponent, IUnrealU
 		}
 	}
 
-	[SkipLocalsInit]
-	public unsafe void EnableStreamingSource()
+	public void EnableStreamingSource()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __EnableStreamingSource_NativeFunctionPtr, null);
+		__EnableStreamingSource_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void DisableStreamingSource()
+	public void DisableStreamingSource()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __DisableStreamingSource_NativeFunctionPtr, null);
+		__DisableStreamingSource_Internal(NativePtr);
 	}
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __LogStreamingStuckInfo2_Internal(nint @this, nint InDataLayerLabels, bool bUseGridLoadingRange, float Radius, bool bRequirePhysicsReady);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __IsStreamingSourceEnabled_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern bool __IsStreamingCompletedForLayers2_Internal(nint @this, nint InDataLayerLabels, bool bUseGridLoadingRange, float Radius, bool bNeedProgress, ref float OutProgress, bool bRequirePhysicsReady);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __EnableStreamingSource_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __DisableStreamingSource_Internal(nint @this);
 
 	static UWorldPartitionStreamingSourceComponent()
 	{

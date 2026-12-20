@@ -11,7 +11,7 @@ public sealed class StartMatchNotify : IMessage<StartMatchNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 5;
+	public const int InstIdFieldNumber = 11;
 
 	private int instId_;
 
@@ -126,7 +126,7 @@ public sealed class StartMatchNotify : IMessage<StartMatchNotify>, IMessage, IEq
 	{
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class StartMatchNotify : IMessage<StartMatchNotify>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

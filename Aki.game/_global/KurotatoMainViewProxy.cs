@@ -1635,7 +1635,7 @@ public class KurotatoMainViewProxy : GameMainViewProxy
 		{
 			return;
 		}
-		Log.Instance.Warn((ELogModule)350, (ELogAuthor)87, "结束战斗阶段时有BOSS追踪图标残留, 强制清除", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)353, (ELogAuthor)87, "结束战斗阶段时有BOSS追踪图标残留, 强制清除", default(ReadOnlySpan<(string, object)>));
 		foreach (KurotatoBossTrackedMarker value in KurotatoBossTrackedMarkerMap.Values)
 		{
 			value.Recycle();
@@ -1679,7 +1679,7 @@ public class KurotatoMainViewProxy : GameMainViewProxy
 		{
 			return;
 		}
-		Log.Instance.Warn((ELogModule)350, (ELogAuthor)87, "结束战斗阶段时有宝箱追踪图标残留, 强制清除", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)353, (ELogAuthor)87, "结束战斗阶段时有宝箱追踪图标残留, 强制清除", default(ReadOnlySpan<(string, object)>));
 		foreach (KurotatoTreasureBoxTrackedMarker value in KurotatoTreasureBoxTrackedMarkerMap.Values)
 		{
 			value.Recycle();

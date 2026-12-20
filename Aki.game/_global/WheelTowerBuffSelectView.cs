@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Aki.Config;
+using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Activity.ActivityContent.WheelTower;
 using CSharpScript.Game.Module.Util;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
@@ -12,99 +13,9 @@ using UnrealEngine;
 
 public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IUiViewResource
 {
-	private class BuffCard : GridProxyAbstract<int>
-	{
-		private int BuffId = -1;
-
-		private Action<int, int>? ToggleCallback;
-
-		protected override void OnRegisterComponent()
-		{
-			int num = 5;
-			List<(int, Type)> list = new List<(int, Type)>(num);
-			CollectionsMarshal.SetCount(list, num);
-			Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
-			int num2 = 0;
-			span[num2] = (0, typeof(UUIExtendToggle));
-			num2++;
-			span[num2] = (1, typeof(UUITexture));
-			num2++;
-			span[num2] = (2, typeof(UUIText));
-			num2++;
-			span[num2] = (3, typeof(UUIText));
-			num2++;
-			span[num2] = (4, typeof(UUIItem));
-			ComponentRegisterInfos = list;
-			num2 = 1;
-			List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
-			CollectionsMarshal.SetCount(list2, num2);
-			Span<(int, Delegate)> span2 = CollectionsMarshal.AsSpan(list2);
-			num = 0;
-			span2[num] = (0, new Action<EToggleState>(OnToggleClick));
-			BtnBindInfo = list2;
-		}
-
-		public override void Refresh(int data, bool isSelected, int gridIndex)
-		{
-			//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-			//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
-			BuffId = data;
-			Nullable buffConfigById = WheelTowerConfig.Instance.GetBuffConfigById(data);
-			if (buffConfigById.HasValue)
-			{
-				NewTowerBuff value = buffConfigById.Value;
-				SetTextureShowUntilLoaded(value.Icon, GetTexture(1));
-				UUIText? text = GetText(2);
-				if (text != null)
-				{
-					value = buffConfigById.Value;
-					text.ShowTextNew(value.Name);
-				}
-				LguiUtil instance = LguiUtil.Instance;
-				UUIText? text2 = GetText(3);
-				value = buffConfigById.Value;
-				string desc = value.Desc;
-				value = buffConfigById.Value;
-				instance.SetLocalTextNew(text2, desc, value.DescParam());
-				UUIItem? item = GetItem(4);
-				if (item != null)
-				{
-					item.SetUIActive(WheelTowerModel.Instance.SelectedBuff == data);
-				}
-				SetToggleSelect(selected: false, skipAnim: true);
-			}
-		}
-
-		public override void OnDeselected(bool fireEvent)
-		{
-			SetToggleSelect(selected: false);
-		}
-
-		public void SetToggleCallback(Action<int, int> callback)
-		{
-			ToggleCallback = callback;
-		}
-
-		public void SetToggleSelect(bool selected, bool skipAnim = false)
-		{
-			GetExtendToggle(0).SetToggleStateForce((EToggleState)(selected ? 1 : 0), false, false, skipAnim);
-		}
-
-		private void OnToggleClick(EToggleState state)
-		{
-			ToggleCallback?.Invoke(BuffId, GridIndex);
-		}
-	}
-
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__5 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -116,15 +27,19 @@ public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 
 		private void MoveNext()
 		{
-			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0064: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0085: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0116: Unknown result type (might be due to invalid IL or missing references)
+			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WheelTowerBuffSelectView wheelTowerBuffSelectView = _003C_003E4__this;
 			try
@@ -132,17 +47,27 @@ public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 				Awaiter val2;
 				if (num != 0)
 				{
+					wheelTowerBuffSelectView.BurnRoleDraft.AddRange(WheelTowerModel.Instance.GetAssistanceBurnRoleIdList());
 					UUILoopScrollViewComponent? loopScrollViewComponent = wheelTowerBuffSelectView.GetLoopScrollViewComponent(1);
 					AActor owner = ((UActorComponent)wheelTowerBuffSelectView.GetItem(2)).GetOwner();
-					wheelTowerBuffSelectView.CardScroll = new LoopScrollView<BuffCard, int>(loopScrollViewComponent, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null), wheelTowerBuffSelectView.CreateCard);
+					wheelTowerBuffSelectView.CardScroll = new LoopScrollView<WheelTowerBuffCardPanel.BuffCard, int>(loopScrollViewComponent, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null), wheelTowerBuffSelectView.CreateCard);
 					wheelTowerBuffSelectView.CaptionItem = new PopupCaptionItem();
-					UniTask val = wheelTowerBuffSelectView.CaptionItem.CreateThenShowByActorAsync(((UActorComponent)wheelTowerBuffSelectView.GetItem(0)).GetOwner());
+					wheelTowerBuffSelectView.AssistancePanel = new WheelTowerAssistancePanel
+					{
+						OnConfirm = wheelTowerBuffSelectView.OnConfirmAssistance,
+						OnClickAvatarSlot = wheelTowerBuffSelectView.OnClickBurnRoleSlot
+					};
+					UniTask val = UniTask.WhenAll(new UniTask[2]
+					{
+						wheelTowerBuffSelectView.CaptionItem.CreateThenShowByActorAsync(((UActorComponent)wheelTowerBuffSelectView.GetItem(0)).GetOwner()),
+						wheelTowerBuffSelectView.AssistancePanel.CreateThenShowByActorAsync(((UActorComponent)wheelTowerBuffSelectView.GetItem(10)).GetOwner())
+					});
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__5>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__16>(ref val2, ref this);
 						return;
 					}
 				}
@@ -163,6 +88,12 @@ public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 				{
 					item2.SetUIActive(!WheelTowerModel.Instance.EndlessMode);
 				}
+				UUIItem? item3 = wheelTowerBuffSelectView.GetItem(10);
+				if (item3 != null)
+				{
+					item3.SetUIActive(WheelTowerModel.Instance.EndlessMode);
+				}
+				wheelTowerBuffSelectView.InitModeLayout();
 			}
 			catch (Exception exception)
 			{
@@ -195,13 +126,23 @@ public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 
 	private PopupCaptionItem? CaptionItem;
 
-	private LoopScrollView<BuffCard, int>? CardScroll;
+	private LoopScrollView<WheelTowerBuffCardPanel.BuffCard, int>? CardScroll;
 
 	private int SelectedBuffId = -1;
 
+	private readonly List<int> BurnRoleDraft = new List<int>();
+
+	private GenericLayout<WheelTowerBuffModeItem, bool>? ModeLayout;
+
+	private WheelTowerAssistancePanel? AssistancePanel;
+
+	private EWheelTowerBuffTab CurrentTab;
+
+	private UUIExtendToggle? CurrentModeToggle;
+
 	protected override void OnRegisterComponent()
 	{
-		int num = 7;
+		int num = 12;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -219,6 +160,16 @@ public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 		span[num2] = (5, typeof(UUIItem));
 		num2++;
 		span[num2] = (6, typeof(UUIItem));
+		num2++;
+		span[num2] = (7, typeof(UUIHorizontalLayout));
+		num2++;
+		span[num2] = (8, typeof(UUIItem));
+		num2++;
+		span[num2] = (9, typeof(UUIItem));
+		num2++;
+		span[num2] = (10, typeof(UUIItem));
+		num2++;
+		span[num2] = (11, typeof(UUIItem));
 		ComponentRegisterInfos = list;
 		num2 = 1;
 		List<(int, Delegate)> list2 = new List<(int, Delegate)>(num2);
@@ -229,24 +180,229 @@ public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__5))]
+	protected override void OnAddEventListener()
+	{
+		EventSystem.Instance.Add<EUiViewName, int>(EEventName.CloseView, OnCloseView);
+	}
+
+	protected override void OnRemoveEventListener()
+	{
+		EventSystem.Instance.Remove<EUiViewName, int>(EEventName.CloseView, OnCloseView);
+	}
+
+	private void OnCloseView(EUiViewName viewName, int viewId)
+	{
+		if (!(viewName != EUiViewName.WheelTowerBurnRoleSelectView) && CurrentTab == EWheelTowerBuffTab.Assistance)
+		{
+			RefreshAssistancePanel();
+		}
+	}
+
+	protected override void OnBeforeShow()
+	{
+		RefreshAssistancePanel();
+	}
+
+	private void RefreshAssistancePanel()
+	{
+		RefreshNoActiveNumPanel();
+		if (WheelTowerModel.Instance.EndlessMode)
+		{
+			AssistancePanel?.Refresh(WheelTowerModel.Instance.GetAssistanceBuffId(), WheelTowerModel.Instance.GetAssistanceRemainActiveNum(), BurnRoleDraft);
+		}
+	}
+
+	private void RefreshNoActiveNumPanel()
+	{
+		WheelTowerModel instance = WheelTowerModel.Instance;
+		bool uIActive = instance.EndlessMode && CurrentTab == EWheelTowerBuffTab.Assistance && instance.GetAssistanceRemainActiveNum() <= 0;
+		UUIItem? item = GetItem(11);
+		if (item != null)
+		{
+			item.SetUIActive(uIActive);
+		}
+	}
+
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__16))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__5 obj = default;
+		_003COnBeforeStartAsync_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__5>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
+	}
+
+	private void InitModeLayout()
+	{
+		UUIHorizontalLayout horizontalLayout = GetHorizontalLayout(7);
+		if (horizontalLayout == null)
+		{
+			return;
+		}
+		Func<WheelTowerBuffModeItem> gridProxyCreateFunction = CreateModeItem;
+		AActor owner = ((UActorComponent)GetItem(8)).GetOwner();
+		ModeLayout = new GenericLayout<WheelTowerBuffModeItem, bool>((UUILayoutBase)(object)horizontalLayout, gridProxyCreateFunction, (AUIBaseActor?)(object)((owner is AUIBaseActor) ? owner : null));
+		bool endlessMode = WheelTowerModel.Instance.EndlessMode;
+		int defaultTabIndex = ((endlessMode && WheelTowerModel.Instance.GetLastBuffTab() == EWheelTowerBuffTab.Assistance) ? 1 : 0);
+		if (endlessMode)
+		{
+			ModeLayout.RefreshByData(new _003C_003Ez__ReadOnlyArray<bool>(new bool[2] { false, true }), () =>
+			{
+				ModeLayout.SelectGridProxy(defaultTabIndex, fireEvent: true);
+			});
+		}
+		else
+		{
+			ModeLayout.RefreshByData(new _003C_003Ez__ReadOnlySingleElementList<bool>(item: false), () =>
+			{
+				ModeLayout.SelectGridProxy(0, fireEvent: true);
+			});
+		}
+	}
+
+	private WheelTowerBuffModeItem CreateModeItem()
+	{
+		return new WheelTowerBuffModeItem
+		{
+			OnClickToggleBack = OnClickMode
+		};
+	}
+
+	private void OnClickMode(bool isAssistance, UUIExtendToggle toggle, bool fireEvent)
+	{
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		if (isAssistance && !WheelTowerModel.Instance.EndlessMode)
+		{
+			return;
+		}
+		UUIExtendToggle? currentModeToggle = CurrentModeToggle;
+		if (currentModeToggle != null)
+		{
+			currentModeToggle.SetToggleState((EToggleState)0, false, false, false);
+		}
+		CurrentModeToggle = toggle;
+		CurrentModeToggle.SetToggleState((EToggleState)1, false, false, false);
+		if (!fireEvent)
+		{
+			return;
+		}
+		CurrentTab = (isAssistance ? EWheelTowerBuffTab.Assistance : EWheelTowerBuffTab.Normal);
+		WheelTowerModel.Instance.SelectedBuffTab = CurrentTab;
+		UUIItem? item = GetItem(9);
+		if (item != null)
+		{
+			item.SetUIActive(!isAssistance);
+		}
+		UUIItem? item2 = GetItem(10);
+		if (item2 != null)
+		{
+			item2.SetUIActive(isAssistance);
+		}
+		UUIButtonComponent? button = GetButton(4);
+		if (button != null)
+		{
+			((UUISelectableComponent)button).SetSelfInteractive(!isAssistance && SelectedBuffId != -1);
+		}
+		if (isAssistance)
+		{
+			RefreshAssistancePanel();
+		}
+		else
+		{
+			RefreshNoActiveNumPanel();
+		}
+		LoopScrollView<WheelTowerBuffCardPanel.BuffCard, int>? cardScroll = CardScroll;
+		if (cardScroll != null && cardScroll.DataInited)
+		{
+			PlayOrReplaySequence("Switch");
+			if (!isAssistance)
+			{
+				PlayCardListAnim("Start");
+			}
+		}
+	}
+
+	private void OnClickBurnRoleSlot()
+	{
+		UiManager.Instance.OpenView(EUiViewName.WheelTowerBurnRoleSelectView, GetBurnRoleSelectData());
+	}
+
+	private WheelTowerBurnRoleSelectData GetBurnRoleSelectData()
+	{
+		WheelTowerModel instance = WheelTowerModel.Instance;
+		List<WheelTowerBurnRoleGridData> list = new List<WheelTowerBurnRoleGridData>();
+		Dictionary<int, WheelTowerBurnRoleGridData> dictionary = new Dictionary<int, WheelTowerBurnRoleGridData>();
+		foreach (int burnRoleSorted in instance.GetBurnRoleSortedList())
+		{
+			RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(burnRoleSorted);
+			if (roleDataById != null)
+			{
+				WheelTowerBurnRoleGridData wheelTowerBurnRoleGridData = WheelTowerBurnRoleGridData.PhraseBurnRole(roleDataById, instance.GetRoleBurnState(burnRoleSorted));
+				list.Add(wheelTowerBurnRoleGridData);
+				dictionary[instance.TryGetRealRoleId(burnRoleSorted)] = wheelTowerBurnRoleGridData;
+			}
+		}
+		foreach (int burnedRoleId in instance.GetBurnedRoleIdList())
+		{
+			if (dictionary.TryGetValue(burnedRoleId, out var value))
+			{
+				value.SetBurnState(EWheelTowerRoleBurnState.Burned);
+			}
+		}
+		List<WheelTowerBurnRoleGroupData> multiTeamRoleDataList = new List<WheelTowerBurnRoleGroupData> { WheelTowerBurnRoleGroupData.Phrase(string.Empty, list) };
+		WheelTowerBurnRoleSelectData wheelTowerBurnRoleSelectData = WheelTowerBurnRoleSelectData.Phrase(EFilterSortGroupId.EditFormation, 3, BurnRoleDraft.ToArray(), null, null, OnConfirmBurnRoleSelect, null, multiTeamRoleDataList);
+		wheelTowerBurnRoleSelectData.IfCanSelectCheck = IfCanBurnSelectCheck;
+		return wheelTowerBurnRoleSelectData;
+	}
+
+	private bool IfCanBurnSelectCheck(int roleConfigId, int[] selectedRoleList)
+	{
+		if (WheelTowerModel.Instance.IsRoleBurned(roleConfigId))
+		{
+			ScrollingTipsController.Instance.ShowTipsByTextId("NewTower_SPBUFFRoleNofull");
+			return false;
+		}
+		EWheelTowerRoleBurnState roleBurnState = WheelTowerModel.Instance.GetRoleBurnState(roleConfigId);
+		if (roleBurnState == EWheelTowerRoleBurnState.Burnable)
+		{
+			return true;
+		}
+		ScrollingTipsController.Instance.ShowTipsByTextId((roleBurnState == EWheelTowerRoleBurnState.InTeam) ? "NewTower_SPBUFFRoleInteam" : "NewTower_SPBUFFRoleNofull");
+		return false;
+	}
+
+	private void OnConfirmBurnRoleSelect(int[] roleIdList, int[] tagConfigIdList)
+	{
+		BurnRoleDraft.Clear();
+		foreach (int num in roleIdList)
+		{
+			if (num != 0)
+			{
+				BurnRoleDraft.Add(num);
+			}
+		}
+	}
+
+	private void OnConfirmAssistance(int buffId)
+	{
+		WheelTowerModel.Instance.SetTmpAssistanceBurnRoles(BurnRoleDraft);
+		WheelTowerModel.Instance.SelectedBuff = buffId;
+		CloseMe();
 	}
 
 	protected override void OnStart()
 	{
-		List<int> levelBuffList = WheelTowerModel.Instance.GetLevelBuffList();
-		CardScroll?.RefreshByData(new _003C_003Ez__ReadOnlyArray<int>(levelBuffList.ToArray()));
+		List<int> levelNormalBuffList = WheelTowerModel.Instance.GetLevelNormalBuffList();
+		CardScroll?.RefreshByData(new _003C_003Ez__ReadOnlyArray<int>(levelNormalBuffList.ToArray()), keepContentPosition: false, () =>
+		{
+			PlayCardListAnim("Start");
+		});
 		CaptionItem?.SetCloseCallBack(() =>
 		{
 			CloseMe();
@@ -258,9 +414,18 @@ public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 		}
 	}
 
-	private BuffCard CreateCard()
+	private void PlayCardListAnim(string animName)
 	{
-		BuffCard buffCard = new BuffCard();
+		UUIInturnAnimController val = CardScroll?.GetUiAnimController();
+		if (val != null)
+		{
+			val.Play(animName, CardScroll.GetDisplayGridNum(), true);
+		}
+	}
+
+	private WheelTowerBuffCardPanel.BuffCard CreateCard()
+	{
+		WheelTowerBuffCardPanel.BuffCard buffCard = new WheelTowerBuffCardPanel.BuffCard();
 		buffCard.SetToggleCallback(OnClickCard);
 		return buffCard;
 	}
@@ -278,11 +443,26 @@ public class WheelTowerBuffSelectView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 
 	private void OnClickConfirm()
 	{
-		if (SelectedBuffId != -1)
+		if (CurrentTab == EWheelTowerBuffTab.Normal && SelectedBuffId != -1)
 		{
 			WheelTowerModel.Instance.SelectedBuff = SelectedBuffId;
+			WheelTowerModel.Instance.SetTmpAssistanceBurnRoles(new List<int>());
 		}
 		CloseMe();
+	}
+
+	public override UUIItem[]? GetGuideUiItemAndUiItemForShowEx(string[] configParams)
+	{
+		if (configParams.Length < 2 || configParams[0] != "TabMenuPanel" || !int.TryParse(configParams[1], out var result) || result < 1)
+		{
+			return null;
+		}
+		UUIItem val = ModeLayout?.GetItemByIndex(result - 1);
+		if (val == null)
+		{
+			return null;
+		}
+		return new UUIItem[2] { val, val };
 	}
 
 	public string GetExtraResourceId(object? param = null)

@@ -11,7 +11,7 @@ public sealed class RoleGoDownNotify : IMessage<RoleGoDownNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 2;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class RoleGoDownNotify : IMessage<RoleGoDownNotify>, IMessage, IEq
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleGoDownNotify : IMessage<RoleGoDownNotify>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -4,6 +4,8 @@ public class IFishFollowState_SetValue
 {
 	public EFishState Type;
 
+	public int? FishCount;
+
 	public ITargetType? Target;
 
 	public VectorInfo? Offset;

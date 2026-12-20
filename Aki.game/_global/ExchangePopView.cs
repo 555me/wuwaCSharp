@@ -72,15 +72,15 @@ public class ExchangePopView : UiViewBase
 
 		private void MoveNext()
 		{
-			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0076: Unknown result type (might be due to invalid IL or missing references)
 			//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008d: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ExchangePopView exchangePopView = _003C_003E4__this;
 			try
@@ -91,12 +91,12 @@ public class ExchangePopView : UiViewBase
 					ExchangePopView exchangePopView2 = _003C_003E4__this;
 					ExchangePopData exchangePopData = (ExchangePopData)exchangePopView.OpenParam;
 					CustomPromise<bool> promise = new CustomPromise<bool>();
-					LguiResourceManager.Instance.LoadPrefabByResourceId(exchangePopData.ShopItemResource, null, (AActor? actor, string str, ELguiLoadResultType resultType) =>
+					LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync(exchangePopData.ShopItemResource, null, (AActor? actor, string str, ELguiLoadResultType resultType) =>
 					{
 						exchangePopView2.ShowItem = new PayShopItem();
 						exchangePopView2.ShowItem.CreateThenShowByActor(actor);
 						promise.SetResult(true);
-					});
+					}, "js_undefined", (EResourceLoadPriority)100);
 					val = promise.Promise.GetAwaiter();
 					if (!val.IsCompleted)
 					{
@@ -145,7 +145,7 @@ public class ExchangePopView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshCurrency_003Ed__29 : IAsyncStateMachine
+	private struct _003CRefreshCurrency_003Ed__32 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -183,7 +183,7 @@ public class ExchangePopView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCurrency_003Ed__29>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshCurrency_003Ed__32>(ref val2, ref this);
 						return;
 					}
 				}
@@ -343,20 +343,28 @@ public class ExchangePopView : UiViewBase
 			return;
 		}
 		ExchangePopData exchangePopData = (ExchangePopData)OpenParam;
-		if (exchangePopData.CheckIfCanBuy == null || exchangePopData.CheckIfCanBuy())
+		if ((exchangePopData.CheckIfCanBuy == null || exchangePopData.CheckIfCanBuy()) && !CheckShowSecondConfirm())
 		{
-			if (NeedShowSecondConfirm())
-			{
-				ShowBuySecondConfirmBox();
-			}
-			else
-			{
-				SendBuyRequest();
-			}
+			SendBuyRequest();
 		}
 	}
 
-	private bool NeedShowSecondConfirm()
+	private bool CheckShowSecondConfirm()
+	{
+		if (NeedShowLimitCountConfirm())
+		{
+			ShowLimitCountConfirmBox();
+			return true;
+		}
+		if (IsResonantChainOptionalGoods())
+		{
+			ShowResonantChainConfirmBox();
+			return true;
+		}
+		return false;
+	}
+
+	private bool NeedShowLimitCountConfirm()
 	{
 		PayShopGoodsData goodsData = Goods.GetGoodsData();
 		if (goodsData == null)
@@ -370,7 +378,7 @@ public class ExchangePopView : UiViewBase
 		return BuyCount >= goodsData.ConfirmLimitCount;
 	}
 
-	private void ShowBuySecondConfirmBox()
+	private void ShowLimitCountConfirmBox()
 	{
 		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.BuyItemSecondConfirm);
 		confirmBoxDataNew.CanClickDuringTimer = false;
@@ -384,6 +392,39 @@ public class ExchangePopView : UiViewBase
 		string text2 = StringUtils.Format("<texture={0}>", new string[1] { itemConfigData2.IconSmall });
 		string localTextNew2 = ConfigMultiTextLang.GetLocalTextNew(itemConfigData2.Name, (string)null);
 		confirmBoxDataNew.SetTextArgs(text + localTextNew, num.ToString(), text2 + localTextNew2, BuyCount.ToString());
+		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
+	}
+
+	private bool IsResonantChainOptionalGoods()
+	{
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Invalid comparison between Unknown and I4
+		PayShopGoodsData goodsData = Goods.GetGoodsData();
+		if (goodsData == null)
+		{
+			return false;
+		}
+		CSharpScript.Game.Module.Inventory.ItemConfig itemConfigData = InventoryConfig.Instance.GetItemConfigData(goodsData.ItemId);
+		if (itemConfigData == null || !itemConfigData.Parameters.TryGetValue(2, out var value))
+		{
+			return false;
+		}
+		Nullable val = GiftPackageConfig.Instance?.GetGiftPackageConfig(value);
+		if (!val.HasValue)
+		{
+			return false;
+		}
+		GiftPackage valueOrDefault = val.GetValueOrDefault();
+		return (int)valueOrDefault.Type == 6;
+	}
+
+	private void ShowResonantChainConfirmBox()
+	{
+		ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.ResonantChainBuyConfirm);
+		confirmBoxDataNew.CanClickDuringTimer = false;
+		confirmBoxDataNew.FunctionMap[2] = SendBuyRequest;
 		ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew);
 	}
 
@@ -478,17 +519,17 @@ public class ExchangePopView : UiViewBase
 		RefreshCurrentNum();
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshCurrency_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CRefreshCurrency_003Ed__32))]
 	private UniTask RefreshCurrency()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshCurrency_003Ed__29 obj = default;
+		_003CRefreshCurrency_003Ed__32 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshCurrency_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshCurrency_003Ed__32>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -723,10 +764,10 @@ public class ExchangePopView : UiViewBase
 
 	private void RefreshReSellText()
 	{
-		//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ca: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e9: Expected Obj, but got Unknown
+		//IL_018e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+		//IL_023a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0259: Expected Obj, but got Unknown
 		RemoveResellTimer();
 		string exchangePopViewResellText = Goods.GetExchangePopViewResellText();
 		if (Goods.GetIfNeedExtraLimitText())
@@ -735,7 +776,22 @@ public class ExchangePopView : UiViewBase
 			if (!string.IsNullOrEmpty(extraLimitText))
 			{
 				GetItem(11).SetUIActive(true);
-				GetText(12).ShowTextNew(extraLimitText);
+				PayShopGoodsData goodsData = Goods.GetGoodsData();
+				if (goodsData != null && goodsData.ShowBuyCondition)
+				{
+					string configTextByKey = PublicUtil.Instance.GetConfigTextByKey(extraLimitText);
+					string text = StringUtils.Format("{0} (<color=#ffeba2>{1}</color>/{2})", new string[3]
+					{
+						configTextByKey,
+						goodsData.BuyConditionCurrent.ToString(),
+						goodsData.BuyConditionTarget.ToString()
+					});
+					GetText(12).SetText(text, true);
+				}
+				else
+				{
+					GetText(12).ShowTextNew(extraLimitText);
+				}
 			}
 			return;
 		}

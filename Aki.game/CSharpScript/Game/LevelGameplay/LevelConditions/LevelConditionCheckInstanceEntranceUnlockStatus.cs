@@ -8,7 +8,7 @@ public class LevelConditionCheckInstanceEntranceUnlockStatus : LevelConditionBas
 {
 	public override bool Check(Condition inConditionInfo, AActor? inTrigger, params object[] eventArgs)
 	{
-		Log.Instance.Info((ELogModule)103, (ELogAuthor)5, "注意，该条件已经废弃，通知程序处理", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)105, (ELogAuthor)5, "注意，该条件已经废弃，通知程序处理", default(ReadOnlySpan<(string, object)>));
 		return false;
 	}
 }

@@ -13,13 +13,13 @@ public sealed class RacingBetMatchInfoResponse : IMessage<RacingBetMatchInfoResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
-	public const int DangoInfoFieldNumber = 10;
+	public const int DangoInfoFieldNumber = 9;
 
-	private static readonly FieldCodec<RacingBetsInstanceDangoInfo> _repeated_dangoInfo_codec = FieldCodec.ForMessage<RacingBetsInstanceDangoInfo>(82u, RacingBetsInstanceDangoInfo.Parser);
+	private static readonly FieldCodec<RacingBetsInstanceDangoInfo> _repeated_dangoInfo_codec = FieldCodec.ForMessage<RacingBetsInstanceDangoInfo>(74u, RacingBetsInstanceDangoInfo.Parser);
 
 	private readonly RepeatedField<RacingBetsInstanceDangoInfo> dangoInfo_ = new RepeatedField<RacingBetsInstanceDangoInfo>();
 
@@ -142,12 +142,12 @@ public sealed class RacingBetMatchInfoResponse : IMessage<RacingBetMatchInfoResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		dangoInfo_.WriteTo(ref output, _repeated_dangoInfo_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)8);
 			output.WriteEnum((int)ErrorCode);
 		}
+		dangoInfo_.WriteTo(ref output, _repeated_dangoInfo_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RacingBetMatchInfoResponse : IMessage<RacingBetMatchInfoResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
-				dangoInfo_.AddEntriesFrom(ref input, _repeated_dangoInfo_codec);
-				break;
-			case 120u:
+			case 8u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 74u:
+				dangoInfo_.AddEntriesFrom(ref input, _repeated_dangoInfo_codec);
 				break;
 			}
 		}

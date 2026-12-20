@@ -13,13 +13,13 @@ public sealed class DropCatchInfoResponse : IMessage<DropCatchInfoResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 12;
+	public const int InfosFieldNumber = 14;
 
-	private static readonly FieldCodec<DropCatchLevelInfo> _repeated_infos_codec = FieldCodec.ForMessage<DropCatchLevelInfo>(98u, DropCatchLevelInfo.Parser);
+	private static readonly FieldCodec<DropCatchLevelInfo> _repeated_infos_codec = FieldCodec.ForMessage<DropCatchLevelInfo>(114u, DropCatchLevelInfo.Parser);
 
 	private readonly RepeatedField<DropCatchLevelInfo> infos_ = new RepeatedField<DropCatchLevelInfo>();
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
@@ -144,7 +144,7 @@ public sealed class DropCatchInfoResponse : IMessage<DropCatchInfoResponse>, IMe
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
 		}
 		infos_.WriteTo(ref output, _repeated_infos_codec);
@@ -205,10 +205,10 @@ public sealed class DropCatchInfoResponse : IMessage<DropCatchInfoResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 80u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 114u:
 				infos_.AddEntriesFrom(ref input, _repeated_infos_codec);
 				break;
 			}

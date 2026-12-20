@@ -79,7 +79,11 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 		QuickHackRamVerifyPush = 68,
 		QuickHackOpenPush = 69,
 		DodgeInfoPush = 70,
-		RoleTrialSceneRollbackPush = 72
+		RoleTrialSceneRollbackPush = 72,
+		AiTakeControlPush = 73,
+		ActivateLimitResourcePush = 74,
+		SwitchMechaModePush = 76,
+		BattleNetEventPush = 77
 	}
 
 	private UnknownFieldSet _unknownFields;
@@ -223,6 +227,14 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 	public const int DodgeInfoPushFieldNumber = 70;
 
 	public const int RoleTrialSceneRollbackPushFieldNumber = 72;
+
+	public const int AiTakeControlPushFieldNumber = 73;
+
+	public const int ActivateLimitResourcePushFieldNumber = 74;
+
+	public const int SwitchMechaModePushFieldNumber = 76;
+
+	public const int BattleNetEventPushFieldNumber = 77;
 
 	private object message_;
 
@@ -1544,6 +1556,82 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public AiTakeControlPush AiTakeControlPush
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.AiTakeControlPush)
+			{
+				return null;
+			}
+			return (AiTakeControlPush)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.AiTakeControlPush : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ActivateLimitResourcePush ActivateLimitResourcePush
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.ActivateLimitResourcePush)
+			{
+				return null;
+			}
+			return (ActivateLimitResourcePush)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.ActivateLimitResourcePush : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public SwitchMechaModePush SwitchMechaModePush
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.SwitchMechaModePush)
+			{
+				return null;
+			}
+			return (SwitchMechaModePush)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.SwitchMechaModePush : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public BattleNetEventPush BattleNetEventPush
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.BattleNetEventPush)
+			{
+				return null;
+			}
+			return (BattleNetEventPush)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.BattleNetEventPush : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public MessageOneofCase MessageCase => messageCase_;
 
 	public static CombatPushData Create()
@@ -1768,6 +1856,18 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 			break;
 		case MessageOneofCase.RoleTrialSceneRollbackPush:
 			RoleTrialSceneRollbackPush = other.RoleTrialSceneRollbackPush.Clone();
+			break;
+		case MessageOneofCase.AiTakeControlPush:
+			AiTakeControlPush = other.AiTakeControlPush.Clone();
+			break;
+		case MessageOneofCase.ActivateLimitResourcePush:
+			ActivateLimitResourcePush = other.ActivateLimitResourcePush.Clone();
+			break;
+		case MessageOneofCase.SwitchMechaModePush:
+			SwitchMechaModePush = other.SwitchMechaModePush.Clone();
+			break;
+		case MessageOneofCase.BattleNetEventPush:
+			BattleNetEventPush = other.BattleNetEventPush.Clone();
 			break;
 		}
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
@@ -2083,6 +2183,22 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 		{
 			return false;
 		}
+		if (!object.Equals(AiTakeControlPush, other.AiTakeControlPush))
+		{
+			return false;
+		}
+		if (!object.Equals(ActivateLimitResourcePush, other.ActivateLimitResourcePush))
+		{
+			return false;
+		}
+		if (!object.Equals(SwitchMechaModePush, other.SwitchMechaModePush))
+		{
+			return false;
+		}
+		if (!object.Equals(BattleNetEventPush, other.BattleNetEventPush))
+		{
+			return false;
+		}
 		if (MessageCase != other.MessageCase)
 		{
 			return false;
@@ -2370,6 +2486,22 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 		if (messageCase_ == MessageOneofCase.RoleTrialSceneRollbackPush)
 		{
 			num ^= RoleTrialSceneRollbackPush.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.AiTakeControlPush)
+		{
+			num ^= AiTakeControlPush.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.ActivateLimitResourcePush)
+		{
+			num ^= ActivateLimitResourcePush.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.SwitchMechaModePush)
+		{
+			num ^= SwitchMechaModePush.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.BattleNetEventPush)
+		{
+			num ^= BattleNetEventPush.GetHashCode();
 		}
 		num ^= (int)messageCase_;
 		if (_unknownFields != null)
@@ -2742,6 +2874,26 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 			output.WriteRawTag((byte)194, (byte)4);
 			output.WriteMessage((IMessage)(object)RoleTrialSceneRollbackPush);
 		}
+		if (messageCase_ == MessageOneofCase.AiTakeControlPush)
+		{
+			output.WriteRawTag((byte)202, (byte)4);
+			output.WriteMessage((IMessage)(object)AiTakeControlPush);
+		}
+		if (messageCase_ == MessageOneofCase.ActivateLimitResourcePush)
+		{
+			output.WriteRawTag((byte)210, (byte)4);
+			output.WriteMessage((IMessage)(object)ActivateLimitResourcePush);
+		}
+		if (messageCase_ == MessageOneofCase.SwitchMechaModePush)
+		{
+			output.WriteRawTag((byte)226, (byte)4);
+			output.WriteMessage((IMessage)(object)SwitchMechaModePush);
+		}
+		if (messageCase_ == MessageOneofCase.BattleNetEventPush)
+		{
+			output.WriteRawTag((byte)234, (byte)4);
+			output.WriteMessage((IMessage)(object)BattleNetEventPush);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -3028,6 +3180,22 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 		if (messageCase_ == MessageOneofCase.RoleTrialSceneRollbackPush)
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)RoleTrialSceneRollbackPush);
+		}
+		if (messageCase_ == MessageOneofCase.AiTakeControlPush)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)AiTakeControlPush);
+		}
+		if (messageCase_ == MessageOneofCase.ActivateLimitResourcePush)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)ActivateLimitResourcePush);
+		}
+		if (messageCase_ == MessageOneofCase.SwitchMechaModePush)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)SwitchMechaModePush);
+		}
+		if (messageCase_ == MessageOneofCase.BattleNetEventPush)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)BattleNetEventPush);
 		}
 		if (_unknownFields != null)
 		{
@@ -3529,6 +3697,34 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 				RoleTrialSceneRollbackPush = new RoleTrialSceneRollbackPush();
 			}
 			RoleTrialSceneRollbackPush.MergeFrom(other.RoleTrialSceneRollbackPush);
+			break;
+		case MessageOneofCase.AiTakeControlPush:
+			if (AiTakeControlPush == null)
+			{
+				AiTakeControlPush = new AiTakeControlPush();
+			}
+			AiTakeControlPush.MergeFrom(other.AiTakeControlPush);
+			break;
+		case MessageOneofCase.ActivateLimitResourcePush:
+			if (ActivateLimitResourcePush == null)
+			{
+				ActivateLimitResourcePush = new ActivateLimitResourcePush();
+			}
+			ActivateLimitResourcePush.MergeFrom(other.ActivateLimitResourcePush);
+			break;
+		case MessageOneofCase.SwitchMechaModePush:
+			if (SwitchMechaModePush == null)
+			{
+				SwitchMechaModePush = new SwitchMechaModePush();
+			}
+			SwitchMechaModePush.MergeFrom(other.SwitchMechaModePush);
+			break;
+		case MessageOneofCase.BattleNetEventPush:
+			if (BattleNetEventPush == null)
+			{
+				BattleNetEventPush = new BattleNetEventPush();
+			}
+			BattleNetEventPush.MergeFrom(other.BattleNetEventPush);
 			break;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
@@ -4306,6 +4502,50 @@ public sealed class CombatPushData : IMessage<CombatPushData>, IMessage, IEquata
 				}
 				input.ReadMessage((IMessage)(object)roleTrialSceneRollbackPush);
 				RoleTrialSceneRollbackPush = roleTrialSceneRollbackPush;
+				break;
+			}
+			case 586u:
+			{
+				AiTakeControlPush aiTakeControlPush = new AiTakeControlPush();
+				if (messageCase_ == MessageOneofCase.AiTakeControlPush)
+				{
+					aiTakeControlPush.MergeFrom(AiTakeControlPush);
+				}
+				input.ReadMessage((IMessage)(object)aiTakeControlPush);
+				AiTakeControlPush = aiTakeControlPush;
+				break;
+			}
+			case 594u:
+			{
+				ActivateLimitResourcePush activateLimitResourcePush = new ActivateLimitResourcePush();
+				if (messageCase_ == MessageOneofCase.ActivateLimitResourcePush)
+				{
+					activateLimitResourcePush.MergeFrom(ActivateLimitResourcePush);
+				}
+				input.ReadMessage((IMessage)(object)activateLimitResourcePush);
+				ActivateLimitResourcePush = activateLimitResourcePush;
+				break;
+			}
+			case 610u:
+			{
+				SwitchMechaModePush switchMechaModePush = new SwitchMechaModePush();
+				if (messageCase_ == MessageOneofCase.SwitchMechaModePush)
+				{
+					switchMechaModePush.MergeFrom(SwitchMechaModePush);
+				}
+				input.ReadMessage((IMessage)(object)switchMechaModePush);
+				SwitchMechaModePush = switchMechaModePush;
+				break;
+			}
+			case 618u:
+			{
+				BattleNetEventPush battleNetEventPush = new BattleNetEventPush();
+				if (messageCase_ == MessageOneofCase.BattleNetEventPush)
+				{
+					battleNetEventPush.MergeFrom(BattleNetEventPush);
+				}
+				input.ReadMessage((IMessage)(object)battleNetEventPush);
+				BattleNetEventPush = battleNetEventPush;
 				break;
 			}
 			}

@@ -11,7 +11,7 @@ public sealed class ReceiveRechallengeRequest : IMessage<ReceiveRechallengeReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResultFieldNumber = 5;
+	public const int ResultFieldNumber = 9;
 
 	private ERechallengeResultResult result_;
 
@@ -126,7 +126,7 @@ public sealed class ReceiveRechallengeRequest : IMessage<ReceiveRechallengeReque
 	{
 		if (Result != ERechallengeResultResult.Accept)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Result);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ReceiveRechallengeRequest : IMessage<ReceiveRechallengeReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

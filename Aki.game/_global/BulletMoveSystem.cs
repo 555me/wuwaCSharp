@@ -62,7 +62,7 @@ public class BulletMoveSystem : BulletSystemBase
 					buffer[0] = ("BulletEntityId", bulletInfo.BulletEntityId);
 					buffer[1] = ("BulletRowName", bulletInfo.BulletRowName);
 					buffer[2] = ("error", ex.Message);
-					instance.ErrorWithStack((ELogModule)72, (ELogAuthor)17, "BulletMoveTick Error", ex, (ReadOnlySpan<(string, object)>)buffer);
+					instance.ErrorWithStack((ELogModule)74, (ELogAuthor)17, "BulletMoveTick Error", ex, (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			if (PerformanceController.Instance.IsEntityTickPerformanceTest)
@@ -220,7 +220,7 @@ public class BulletMoveSystem : BulletSystemBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("TeamItem", teamItem == null);
 		buffer[1] = ("TeamItemValid", teamItem?.EntityHandle?.Valid);
-		instance.Error((ELogModule)72, (ELogAuthor)21, "找不到技能目标的主控角色", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)74, (ELogAuthor)21, "找不到技能目标的主控角色", (ReadOnlySpan<(string, object)>)buffer);
 		return null;
 	}
 
@@ -511,7 +511,7 @@ public class BulletMoveSystem : BulletSystemBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Id", bulletInfo.BulletRowName);
 					buffer[1] = ("Attacker", bulletInfo.AttackerActorComp?.Owner);
-					instance.Error((ELogModule)72, (ELogAuthor)21, "围绕中心旋转子弹获取不到当前玩家控制的角色", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)74, (ELogAuthor)21, "围绕中心旋转子弹获取不到当前玩家控制的角色", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 			else
@@ -739,35 +739,9 @@ public class BulletMoveSystem : BulletSystemBase
 			buffer[0] = ("Bullet", bulletInfo.BulletRowName);
 			buffer[1] = ("finalDirMove", val);
 			buffer[2] = ("Location", bulletInfo.GetActorLocation());
-			instance.Info((ELogModule)72, (ELogAuthor)21, "OnTickMove", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)74, (ELogAuthor)21, "OnTickMove", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		BulletPool.RecycleVector(val);
-		OnTickIfReached(bulletInfo, moveInfo, move.TrackTarget);
-	}
-
-	private void OnTickIfReached(BulletInfo bulletInfo, BulletMoveInfo moveInfo, EBulletTarget trackTarget)
-	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
-		if (trackTarget != EBulletTarget.外部传入坐标)
-		{
-			return;
-		}
-		EMoveTrajectory trajectory = bulletInfo.BulletDataMain.Move.Trajectory;
-		if (trajectory != EMoveTrajectory.角度限制抛物线子弹 && trajectory != EMoveTrajectory.时间限制抛物线子弹)
-		{
-			Vector val = BulletPool.CreateVector();
-			FVectorDouble value = bulletInfo.BulletInitParams.InitTargetLocation.Value;
-			val.FromUeVector(ref value);
-			double num = moveInfo.BulletSpeedDir.SizeSquared();
-			if (Vector.DistSquared(bulletInfo.GetActorLocation(), val) < num)
-			{
-				bulletInfo.IsTimeNotEnough = true;
-				bulletInfo?.SetActorLocation(val);
-				BulletController.Instance.DestroyBullet(bulletInfo.BulletEntityId, summonChild: false);
-			}
-			BulletPool.RecycleVector(val);
-		}
 	}
 
 	private void AddWorldOffset(BulletInfo bulletInfo, Vector dirMove)
@@ -855,7 +829,7 @@ public class BulletMoveSystem : BulletSystemBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("BulletId", bulletInfo.BulletRowName);
 				buffer[1] = ("Attacker", bulletInfo.AttackerActorComp?.Owner);
-				instance.Error((ELogModule)72, (ELogAuthor)21, "动态改变目标的子弹必须设置 基础设置.网络同步类型 为 网络同步子弹", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)74, (ELogAuthor)21, "动态改变目标的子弹必须设置 基础设置.网络同步类型 为 网络同步子弹", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			ActiveBulletHandle bulletHandleById = BulletModel.Instance.GetBulletHandleById(bulletInfo.BulletEntityId);
@@ -867,7 +841,7 @@ public class BulletMoveSystem : BulletSystemBase
 				Handle = bulletHandleById,
 				TargetId = creatureDataId
 			};
-			CombatNet.Instance.Send((EPushMessageId)16856, bulletInfo.Attacker, (IMessage)(object)val);
+			CombatNet.Instance.Send((EPushMessageId)16960, bulletInfo.Attacker, (IMessage)(object)val);
 			_ = BulletConstant.Instance.OpenMoveLog;
 			bulletInfo.TargetIdLast = targetId;
 		}

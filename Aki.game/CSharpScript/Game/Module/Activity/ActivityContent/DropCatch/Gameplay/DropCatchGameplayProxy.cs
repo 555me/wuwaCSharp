@@ -211,7 +211,7 @@ public class DropCatchGameplayProxy
 				}
 				if (dropCatchGameplayProxy.PauseGate != null)
 				{
-					Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "等待暂停状态", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "等待暂停状态", default(ReadOnlySpan<(string, object)>));
 					UniTask promise = dropCatchGameplayProxy.PauseGate.Promise;
 					val = promise.GetAwaiter();
 					if (!val.IsCompleted)
@@ -227,7 +227,7 @@ public class DropCatchGameplayProxy
 				IL_0097:
 				val.GetResult();
 				dropCatchGameplayProxy.PauseGate = null;
-				Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "暂停状态结束", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "暂停状态结束", default(ReadOnlySpan<(string, object)>));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -298,13 +298,13 @@ public class DropCatchGameplayProxy
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("reason", reason);
 		buffer[1] = ("PauseCount", PauseReason.Count);
-		instance.Info((ELogModule)324, (ELogAuthor)88, "外部调用暂停游戏", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)327, (ELogAuthor)88, "外部调用暂停游戏", (ReadOnlySpan<(string, object)>)buffer);
 		if (PauseReason.Count == 1)
 		{
 			PauseGate = new CustomPromise();
 			GameplayLogic?.Pause();
 			GameplayView?.Pause();
-			Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "暂停游戏逻辑", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "暂停游戏逻辑", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -315,7 +315,7 @@ public class DropCatchGameplayProxy
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("reason", reason);
 		buffer[1] = ("PauseCount", PauseReason.Count);
-		instance.Info((ELogModule)324, (ELogAuthor)88, "外部调用恢复游戏", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)327, (ELogAuthor)88, "外部调用恢复游戏", (ReadOnlySpan<(string, object)>)buffer);
 		if (PauseReason.Count == 0)
 		{
 			CustomPromise? pauseGate = PauseGate;
@@ -325,7 +325,7 @@ public class DropCatchGameplayProxy
 			}
 			GameplayLogic?.Resume();
 			GameplayView?.Resume();
-			Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "恢复游戏逻辑", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "恢复游戏逻辑", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -611,7 +611,7 @@ public class DropCatchGameplayProxy
 	{
 		if (UiManager.Instance.IsViewOpen(EUiViewName.GuideTutorialView) || UiManager.Instance.IsViewOpen(EUiViewName.GuideTutorialPopView))
 		{
-			Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "引导组重置,需要等待引导界面关闭", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
+			Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "引导组重置,需要等待引导界面关闭", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
 			EventSystem.Instance.Once(EEventName.CloseView, (EUiViewName viewName, int viewId) =>
 			{
 				if (viewName == EUiViewName.GuideTutorialView || viewName == EUiViewName.GuideTutorialPopView)

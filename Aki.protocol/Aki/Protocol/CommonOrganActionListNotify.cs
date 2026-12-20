@@ -15,7 +15,7 @@ public sealed class CommonOrganActionListNotify : IMessage<CommonOrganActionList
 
 	private int id_;
 
-	public const int ActionIndexFieldNumber = 14;
+	public const int ActionIndexFieldNumber = 8;
 
 	private int actionIndex_;
 
@@ -158,7 +158,7 @@ public sealed class CommonOrganActionListNotify : IMessage<CommonOrganActionList
 		}
 		if (ActionIndex != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(ActionIndex);
 		}
 		if (_unknownFields != null)
@@ -227,7 +227,7 @@ public sealed class CommonOrganActionListNotify : IMessage<CommonOrganActionList
 			case 56u:
 				Id = input.ReadInt32();
 				break;
-			case 112u:
+			case 64u:
 				ActionIndex = input.ReadInt32();
 				break;
 			}

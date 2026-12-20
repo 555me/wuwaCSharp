@@ -13,13 +13,13 @@ public sealed class RoverRogueInsListResponse : IMessage<RoverRogueInsListRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int ListFieldNumber = 15;
+	public const int ListFieldNumber = 9;
 
-	private static readonly FieldCodec<RoverRogueInsEntry> _repeated_list_codec = FieldCodec.ForMessage<RoverRogueInsEntry>(122u, RoverRogueInsEntry.Parser);
+	private static readonly FieldCodec<RoverRogueInsEntry> _repeated_list_codec = FieldCodec.ForMessage<RoverRogueInsEntry>(74u, RoverRogueInsEntry.Parser);
 
 	private readonly RepeatedField<RoverRogueInsEntry> list_ = new RepeatedField<RoverRogueInsEntry>();
 
@@ -142,12 +142,12 @@ public sealed class RoverRogueInsListResponse : IMessage<RoverRogueInsListRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		list_.WriteTo(ref output, _repeated_list_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
-		list_.WriteTo(ref output, _repeated_list_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RoverRogueInsListResponse : IMessage<RoverRogueInsListRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 122u:
+			case 74u:
 				list_.AddEntriesFrom(ref input, _repeated_list_codec);
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

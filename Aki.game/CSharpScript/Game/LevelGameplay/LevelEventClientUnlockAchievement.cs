@@ -16,28 +16,28 @@ public class LevelEventClientUnlockAchievement : LevelEventBase
 	{
 		if (PlayerInfoModel.Instance.GetId() != CreatureModel.Instance.GetWorldOwner())
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)32, "[LevelEventClientUnlockAchievement] 副机不跑", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)32, "[LevelEventClientUnlockAchievement] 副机不跑", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		ClientUnlockAchievementSystemItem val = (ClientUnlockAchievementSystemItem)(object)((inParams is ClientUnlockAchievementSystemItem) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[LevelEventClientUnlockAchievement] 参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[LevelEventClientUnlockAchievement] 参数不合法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AchievementData achievementData = AchievementModel.Instance.GetAchievementData(val.Id);
 		if (achievementData == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[LevelEventClientUnlockAchievement] 成就数据不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[LevelEventClientUnlockAchievement] 成就数据不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (achievementData.GetFinishState() != EAchievementStateEnum.UnFinished)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)32, "[LevelEventClientUnlockAchievement] 成就已解锁", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)32, "[LevelEventClientUnlockAchievement] 成就已解锁", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AchievementFinishRequest val2 = AchievementFinishRequest.Create();
 		val2.Id = val.Id;
-		Net.Instance.Call((ERequestMessageId)27912, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)null, 0);
+		Net.Instance.Call((ERequestMessageId)22255, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)null, 0);
 	}
 }

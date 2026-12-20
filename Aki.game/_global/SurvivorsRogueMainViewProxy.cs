@@ -1917,7 +1917,7 @@ public class SurvivorsRogueMainViewProxy : GameMainViewProxy
 		{
 			return;
 		}
-		Log.Instance.Warn((ELogModule)290, (ELogAuthor)80, "结束战斗阶段时有BOSS追踪图标残留, 强制清除", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Warn((ELogModule)293, (ELogAuthor)80, "结束战斗阶段时有BOSS追踪图标残留, 强制清除", default(ReadOnlySpan<(string, object)>));
 		foreach (SurvivorsRogueBossTrackedMarker value in BossTrackedMarkerMap.Values)
 		{
 			value.Recycle();

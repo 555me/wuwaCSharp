@@ -30,6 +30,8 @@ public static class GameplayAbilityVisionMisc
 
 	public const int VISION_MORPH_SKILL_ID = 200001;
 
+	public const int VISION_MORPH_DARK_TIDE_AVATAR_SKILL_ID = 6000002;
+
 	public static readonly EAttributeType controlVisionEnergy = (EAttributeType)3;
 
 	public static readonly int morphTag = GameplayTagDefine.EGameplayTagId["角色.BaseRole.技能通用标识.幻象变身中"];

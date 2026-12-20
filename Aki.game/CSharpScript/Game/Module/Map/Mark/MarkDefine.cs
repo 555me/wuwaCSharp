@@ -31,7 +31,8 @@ public class MarkDefine
 		EMarkType.OtherPlayers,
 		EMarkType.EnrichmentArea,
 		EMarkType.TreasureBoxDetector,
-		EMarkType.FishingShip
+		EMarkType.FishingShip,
+		EMarkType.DarkTidePing
 	};
 
 	public static readonly HashSet<EMarkType> CanOutOfBoundUpdateTypeSet = new HashSet<EMarkType> { EMarkType.OtherPlayers };

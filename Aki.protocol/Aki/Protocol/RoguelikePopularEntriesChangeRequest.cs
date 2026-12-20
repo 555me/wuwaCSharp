@@ -13,17 +13,17 @@ public sealed class RoguelikePopularEntriesChangeRequest : IMessage<RoguelikePop
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 8;
+	public const int InstIdFieldNumber = 6;
 
 	private int instId_;
 
-	public const int EntriesFieldNumber = 3;
+	public const int EntriesFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_entries_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_entries_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> entries_ = new RepeatedField<int>();
 
-	public const int SeasonIdFieldNumber = 10;
+	public const int SeasonIdFieldNumber = 5;
 
 	private int seasonId_;
 
@@ -169,17 +169,17 @@ public sealed class RoguelikePopularEntriesChangeRequest : IMessage<RoguelikePop
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		entries_.WriteTo(ref output, _repeated_entries_codec);
-		if (InstId != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(InstId);
-		}
 		if (SeasonId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(SeasonId);
 		}
+		if (InstId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(InstId);
+		}
+		entries_.WriteTo(ref output, _repeated_entries_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class RoguelikePopularEntriesChangeRequest : IMessage<RoguelikePop
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
-				entries_.AddEntriesFrom(ref input, _repeated_entries_codec);
+			case 40u:
+				SeasonId = input.ReadInt32();
 				break;
-			case 64u:
+			case 48u:
 				InstId = input.ReadInt32();
 				break;
-			case 80u:
-				SeasonId = input.ReadInt32();
+			case 72u:
+			case 74u:
+				entries_.AddEntriesFrom(ref input, _repeated_entries_codec);
 				break;
 			}
 		}

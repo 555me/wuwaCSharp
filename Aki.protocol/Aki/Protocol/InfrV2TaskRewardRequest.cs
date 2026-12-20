@@ -13,9 +13,9 @@ public sealed class InfrV2TaskRewardRequest : IMessage<InfrV2TaskRewardRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdsFieldNumber = 13;
+	public const int TaskIdsFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_taskIds_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> taskIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class InfrV2TaskRewardRequest : IMessage<InfrV2TaskRewardRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104 && num != 106)
+			if (num != 16 && num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

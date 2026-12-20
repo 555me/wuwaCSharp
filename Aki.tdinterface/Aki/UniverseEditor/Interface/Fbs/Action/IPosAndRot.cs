@@ -99,11 +99,6 @@ public struct IPosAndRot : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPosAndRot GetRootAsIPosAndRot(ByteBuffer _bb)
 	{
 		return GetRootAsIPosAndRot(_bb, default);
@@ -125,95 +120,5 @@ public struct IPosAndRot : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPosAndRot> CreateIPosAndRot(FlatBufferBuilder builder, float X = 0f, float Y = 0f, float Z = 0f, float A = 0f, float Roll = 0f, float Pitch = 0f, byte NullMask = 0)
-	{
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(7);
-		AddPitch(builder, Pitch);
-		AddRoll(builder, Roll);
-		AddA(builder, A);
-		AddZ(builder, Z);
-		AddY(builder, Y);
-		AddX(builder, X);
-		AddNullMask(builder, NullMask);
-		return EndIPosAndRot(builder);
-	}
-
-	public static void StartIPosAndRot(FlatBufferBuilder builder)
-	{
-		builder.StartTable(7);
-	}
-
-	public static void AddX(FlatBufferBuilder builder, float x)
-	{
-		builder.AddFloat(0, x, 0.0);
-	}
-
-	public static void AddY(FlatBufferBuilder builder, float y)
-	{
-		builder.AddFloat(1, y, 0.0);
-	}
-
-	public static void AddZ(FlatBufferBuilder builder, float z)
-	{
-		builder.AddFloat(2, z, 0.0);
-	}
-
-	public static void AddA(FlatBufferBuilder builder, float a)
-	{
-		builder.AddFloat(3, a, 0.0);
-	}
-
-	public static void AddRoll(FlatBufferBuilder builder, float roll)
-	{
-		builder.AddFloat(4, roll, 0.0);
-	}
-
-	public static void AddPitch(FlatBufferBuilder builder, float pitch)
-	{
-		builder.AddFloat(5, pitch, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(6, nullMask, (byte)0);
-	}
-
-	public static Offset<IPosAndRot> EndIPosAndRot(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPosAndRot>(builder.EndTable());
-	}
-
-	public IPosAndRotT UnPack()
-	{
-		IPosAndRotT posAndRotT = new IPosAndRotT();
-		UnPackTo(posAndRotT);
-		return posAndRotT;
-	}
-
-	public void UnPackTo(IPosAndRotT _o)
-	{
-		_o.X = X;
-		_o.Y = Y;
-		_o.Z = Z;
-		_o.A = A;
-		_o.Roll = Roll;
-		_o.Pitch = Pitch;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IPosAndRot> Pack(FlatBufferBuilder builder, IPosAndRotT _o)
-	{
-		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPosAndRot(builder, _o.X, _o.Y, _o.Z, _o.A, _o.Roll, _o.Pitch, _o.NullMask);
 	}
 }

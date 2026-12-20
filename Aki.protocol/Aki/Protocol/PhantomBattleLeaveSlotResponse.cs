@@ -11,11 +11,11 @@ public sealed class PhantomBattleLeaveSlotResponse : IMessage<PhantomBattleLeave
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomBattleHandCardInfoFieldNumber = 8;
+	public const int PhantomBattleHandCardInfoFieldNumber = 15;
 
 	private PhantomBattleHandCardInfo phantomBattleHandCardInfo_;
 
@@ -153,12 +153,12 @@ public sealed class PhantomBattleLeaveSlotResponse : IMessage<PhantomBattleLeave
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (phantomBattleHandCardInfo_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)PhantomBattleHandCardInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class PhantomBattleLeaveSlotResponse : IMessage<PhantomBattleLeave
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 66u:
+			case 122u:
 				if (phantomBattleHandCardInfo_ == null)
 				{
 					PhantomBattleHandCardInfo = new PhantomBattleHandCardInfo();

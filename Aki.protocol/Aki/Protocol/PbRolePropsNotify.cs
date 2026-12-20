@@ -13,19 +13,19 @@ public sealed class PbRolePropsNotify : IMessage<PbRolePropsNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 14;
+	public const int RoleIdFieldNumber = 1;
 
 	private int roleId_;
 
-	public const int BasePropFieldNumber = 10;
+	public const int BasePropFieldNumber = 3;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_baseProp_codec = FieldCodec.ForMessage<ArrayIntInt>(82u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_baseProp_codec = FieldCodec.ForMessage<ArrayIntInt>(26u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> baseProp_ = new RepeatedField<ArrayIntInt>();
 
-	public const int AddPropFieldNumber = 1;
+	public const int AddPropFieldNumber = 10;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_addProp_codec = FieldCodec.ForMessage<ArrayIntInt>(10u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_addProp_codec = FieldCodec.ForMessage<ArrayIntInt>(82u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> addProp_ = new RepeatedField<ArrayIntInt>();
 
@@ -158,13 +158,13 @@ public sealed class PbRolePropsNotify : IMessage<PbRolePropsNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		addProp_.WriteTo(ref output, _repeated_addProp_codec);
-		baseProp_.WriteTo(ref output, _repeated_baseProp_codec);
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(RoleId);
 		}
+		baseProp_.WriteTo(ref output, _repeated_baseProp_codec);
+		addProp_.WriteTo(ref output, _repeated_addProp_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class PbRolePropsNotify : IMessage<PbRolePropsNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				addProp_.AddEntriesFrom(ref input, _repeated_addProp_codec);
+			case 8u:
+				RoleId = input.ReadInt32();
 				break;
-			case 82u:
+			case 26u:
 				baseProp_.AddEntriesFrom(ref input, _repeated_baseProp_codec);
 				break;
-			case 112u:
-				RoleId = input.ReadInt32();
+			case 82u:
+				addProp_.AddEntriesFrom(ref input, _repeated_addProp_codec);
 				break;
 			}
 		}

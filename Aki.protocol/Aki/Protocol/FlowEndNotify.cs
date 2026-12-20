@@ -11,15 +11,15 @@ public sealed class FlowEndNotify : IMessage<FlowEndNotify>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FlowIncIdFieldNumber = 7;
+	public const int FlowIncIdFieldNumber = 13;
 
 	private long flowIncId_;
 
-	public const int AsyncFieldNumber = 8;
+	public const int AsyncFieldNumber = 9;
 
 	private bool async_;
 
-	public const int IsFinishedFieldNumber = 14;
+	public const int IsFinishedFieldNumber = 8;
 
 	private bool isFinished_;
 
@@ -178,20 +178,20 @@ public sealed class FlowEndNotify : IMessage<FlowEndNotify>, IMessage, IEquatabl
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (FlowIncId != 0L)
+		if (IsFinished)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt64(FlowIncId);
+			output.WriteRawTag((byte)64);
+			output.WriteBool(IsFinished);
 		}
 		if (Async)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(Async);
 		}
-		if (IsFinished)
+		if (FlowIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(IsFinished);
+			output.WriteRawTag((byte)104);
+			output.WriteInt64(FlowIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class FlowEndNotify : IMessage<FlowEndNotify>, IMessage, IEquatabl
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				FlowIncId = input.ReadInt64();
-				break;
 			case 64u:
+				IsFinished = input.ReadBool();
+				break;
+			case 72u:
 				Async = input.ReadBool();
 				break;
-			case 112u:
-				IsFinished = input.ReadBool();
+			case 104u:
+				FlowIncId = input.ReadInt64();
 				break;
 			}
 		}

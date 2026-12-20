@@ -67,7 +67,7 @@ public class TsUiNavigationScrollControlSize : ULGUIBehaviour, IUnrealUObject, I
 		SizeController = (UUISizeControlByOther?)(object)((obj is UUISizeControlByOther) ? obj : null);
 		if (SizeController == null)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "该组件需要放在有SizeControlByOther的Actor上", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "该组件需要放在有SizeControlByOther的Actor上", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AActor? scrollViewActor = ScrollViewActor;

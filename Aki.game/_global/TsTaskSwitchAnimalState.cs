@@ -79,7 +79,7 @@ public class TsTaskSwitchAnimalState : TsTaskAbortImmediatelyBase, IUnrealUObjec
 			buffer[0] = ("Tree", ((UBTNode)this).TreeAsset);
 			buffer[1] = ("CurrentState", component.CurrentState());
 			buffer[2] = ("TargetState", State);
-			instance2.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug SwitchAnimalState", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug SwitchAnimalState", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (component.CurrentState() == State)
 		{
@@ -137,7 +137,7 @@ public class TsTaskSwitchAnimalState : TsTaskAbortImmediatelyBase, IUnrealUObjec
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("Tree", ((UBTNode)this).TreeAsset);
 				buffer[1] = ("CurrentState", component.CurrentState());
-				instance2.Info((ELogModule)95, (ELogAuthor)6, "AnimalDebug SwitchAnimalState2", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Info((ELogModule)97, (ELogAuthor)6, "AnimalDebug SwitchAnimalState2", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			((UBTTask_BlueprintBase)this).FinishExecute(true);
 		}

@@ -41,7 +41,7 @@ public class RoleFavorPreciousItemComponent : RoleFavorViewComponentBase
 		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
 		if (contentData.FavorContentType != EFavorContentType.PreciousItem)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)79, "不支持的好感度类型", new ReadOnlySpan<(string, object)>(("favorTabType", (object)contentData.FavorContentType)));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)79, "不支持的好感度类型", new ReadOnlySpan<(string, object)>(("favorTabType", (object)contentData.FavorContentType)));
 		}
 		else
 		{

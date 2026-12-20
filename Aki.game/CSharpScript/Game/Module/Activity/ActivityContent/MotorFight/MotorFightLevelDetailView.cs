@@ -63,7 +63,7 @@ public class MotorFightLevelDetailView : UiViewBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__7 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__8 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -115,7 +115,7 @@ public class MotorFightLevelDetailView : UiViewBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__7>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__8>(ref val2, ref this);
 						return;
 					}
 				}
@@ -155,6 +155,8 @@ public class MotorFightLevelDetailView : UiViewBase
 			this.SetStateMachine(stateMachine);
 		}
 	}
+
+	private SkeletalObserverHandle? VehicleSkeletalHandle;
 
 	private MotorFightLevelData LevelData;
 
@@ -229,37 +231,46 @@ public class MotorFightLevelDetailView : UiViewBase
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__7))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__8))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__7 obj = default;
+		_003COnBeforeStartAsync_003Ed__8 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__7>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__8>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	protected override void OnHandleLoadScene()
+	protected override void OnHandlePostLoadScene(bool isSceneLoad)
 	{
-		MotorcycleUiModelUtil.Instance.CreateMotor(EUiModelUseWay.MotorTakeRole);
-		int trialRoleId = ViewModel.ActivityData.GetMotorFightRoleData(ViewModel.SelectedRoleId).TrialRoleId;
-		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(trialRoleId);
-		MotorcycleUiModelUtil.Instance.LoadEquippedMotorAndRole(roleDataById.GetRoleId(), roleDataById.GetRoleSkinId());
+		if (MotorcycleUiModelUtil.Instance.CreateMotor(ref VehicleSkeletalHandle, EUiModelUseWay.MotorTakeRole))
+		{
+			MotorcycleUiModelUtil.Instance.AlignMotorToSceneCase(VehicleSkeletalHandle);
+			int trialRoleId = ViewModel.ActivityData.GetMotorFightRoleData(ViewModel.SelectedRoleId).TrialRoleId;
+			RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(trialRoleId);
+			MotorcycleUiModelUtil.Instance.LoadEquippedMotorAndRole(VehicleSkeletalHandle, roleDataById.GetRoleId(), roleDataById.GetRoleSkinId());
+		}
+	}
+
+	protected override void OnBeforeDestroy()
+	{
+		MotorcycleUiModelUtil.Instance.DestroyMotor(VehicleSkeletalHandle);
+		VehicleSkeletalHandle = null;
 	}
 
 	protected override void OnBeforeShow()
 	{
-		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0115: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
-		MotorcycleUiModelUtil.Instance.ShowMotor(isShow: true);
+		//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
+		MotorcycleUiModelUtil.Instance.ShowMotor(VehicleSkeletalHandle, isShow: true);
 		LguiUtil.Instance.SetLocalTextNew(GetText(8), LevelData.LevelName);
 		LguiUtil.Instance.SetLocalTextNew(GetText(14), LevelData.LevelDesc);
 		bool flag = LevelData.Type == EMotorFightLevelType.Difficulty;
@@ -312,12 +323,7 @@ public class MotorFightLevelDetailView : UiViewBase
 		LguiUtil.Instance.SetLocalTextNew(GetText(19), motorFightRoleData.BuffName);
 		LguiUtil.Instance.SetLocalTextNew(GetText(2), motorFightRoleData.BuffDesc, motorFightRoleData.BuffDescParams);
 		RoleDataBase roleDataById = RoleModel.Instance.GetRoleDataById(motorFightRoleData.TrialRoleId);
-		MotorcycleUiModelUtil.Instance.RefreshRoleInMotor(roleDataById.GetRoleId(), roleDataById.GetRoleSkinId(), motorFightRoleData.AnimPath);
-	}
-
-	protected override void OnHandleReleaseScene()
-	{
-		MotorcycleUiModelUtil.Instance.DestroyMotor();
+		MotorcycleUiModelUtil.Instance.RefreshRoleInMotor(VehicleSkeletalHandle, roleDataById.GetRoleId(), roleDataById.GetRoleSkinId(), motorFightRoleData.AnimPath);
 	}
 
 	private CommonItemSmallItemGrid CreateItem()

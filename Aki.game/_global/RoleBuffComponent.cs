@@ -15,7 +15,7 @@ public class RoleBuffComponent : CharacterBuffComponent
 		GameplayTagDefine.EGameplayTagId["角色.Common.技能通用标识.大招"],
 		GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"],
 		GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.无敌"],
-		GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.无敌"]
+		GameplayTagDefine.EGameplayTagId["角色.机甲通用.状态.水中"]
 	};
 
 	protected long SeamlessTravelRetainBuffPreMessage;
@@ -185,13 +185,13 @@ public class RoleBuffComponent : CharacterBuffComponent
 		GetFormationBuffComp()?.RemoveBuffByServerId(serverId, stackCount, preMessageId, reason, instigatorId);
 	}
 
-	public override void RemoveBuffByTagLocal(int tagId, string? reason, long? instigatorId = null)
+	public override void RemoveBuffByTagLocal(int tagId, string? reason, long? instigatorId = null, IReadOnlyList<int>? excludeHandles = null)
 	{
 		if (HasBuffAuthority())
 		{
-			GetFormationBuffComp()?.RemoveBuffByTagLocal(tagId, reason, instigatorId);
+			GetFormationBuffComp()?.RemoveBuffByTagLocal(tagId, reason, instigatorId, excludeHandles);
 		}
-		base.RemoveBuffByTagLocal(tagId, reason, instigatorId);
+		base.RemoveBuffByTagLocal(tagId, reason, instigatorId, excludeHandles);
 	}
 
 	public override int RemoveBuffInner(int handle, int removeStackCount, bool isPrematureRemoval, string? reason, long? preMessageId = null, bool? isServerRequest = null, long? instigatorId = null)

@@ -13,13 +13,13 @@ public sealed class PhantomBattleDealCardReplaceNotify : IMessage<PhantomBattleD
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleHandCardInfosFieldNumber = 13;
+	public const int PhantomBattleHandCardInfosFieldNumber = 5;
 
-	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(106u, PhantomBattleHandCardInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleHandCardInfo> _repeated_phantomBattleHandCardInfos_codec = FieldCodec.ForMessage<PhantomBattleHandCardInfo>(42u, PhantomBattleHandCardInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleHandCardInfo> phantomBattleHandCardInfos_ = new RepeatedField<PhantomBattleHandCardInfo>();
 
-	public const int ReplaceNumFieldNumber = 12;
+	public const int ReplaceNumFieldNumber = 2;
 
 	private int replaceNum_;
 
@@ -144,7 +144,7 @@ public sealed class PhantomBattleDealCardReplaceNotify : IMessage<PhantomBattleD
 	{
 		if (ReplaceNum != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ReplaceNum);
 		}
 		phantomBattleHandCardInfos_.WriteTo(ref output, _repeated_phantomBattleHandCardInfos_codec);
@@ -205,10 +205,10 @@ public sealed class PhantomBattleDealCardReplaceNotify : IMessage<PhantomBattleD
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
+			case 16u:
 				ReplaceNum = input.ReadInt32();
 				break;
-			case 106u:
+			case 42u:
 				phantomBattleHandCardInfos_.AddEntriesFrom(ref input, _repeated_phantomBattleHandCardInfos_codec);
 				break;
 			}

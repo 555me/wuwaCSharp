@@ -107,7 +107,7 @@ public class TsAnimNotifyStateModifyTough : TsAnimNotifyStateBase, IUnrealUObjec
 			ToughCalcExtraRatioChangePush val2 = ToughCalcExtraRatioChangePush.Create();
 			val2.Id = MathUtils.Instance.BigIntToLong(num.Value);
 			val2.Duration = (int)totalDuration;
-			CombatNet.Instance.Send((EPushMessageId)24735, val, (IMessage)(object)val2);
+			CombatNet.Instance.Send((EPushMessageId)20279, val, (IMessage)(object)val2);
 		}
 		return true;
 	}

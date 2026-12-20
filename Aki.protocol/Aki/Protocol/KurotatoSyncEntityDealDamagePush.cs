@@ -13,9 +13,9 @@ public sealed class KurotatoSyncEntityDealDamagePush : IMessage<KurotatoSyncEnti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityDealDamagesFieldNumber = 7;
+	public const int EntityDealDamagesFieldNumber = 9;
 
-	private static readonly Codec<long, int> _map_entityDealDamages_codec = new Codec<long, int>(FieldCodec.ForInt64(8u, 0L), FieldCodec.ForInt32(16u, 0), 58u);
+	private static readonly Codec<long, int> _map_entityDealDamages_codec = new Codec<long, int>(FieldCodec.ForInt64(8u, 0L), FieldCodec.ForInt32(16u, 0), 74u);
 
 	private readonly MapField<long, int> entityDealDamages_ = new MapField<long, int>();
 
@@ -160,7 +160,7 @@ public sealed class KurotatoSyncEntityDealDamagePush : IMessage<KurotatoSyncEnti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

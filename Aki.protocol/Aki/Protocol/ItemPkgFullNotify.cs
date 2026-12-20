@@ -11,7 +11,7 @@ public sealed class ItemPkgFullNotify : IMessage<ItemPkgFullNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PkgTypeFieldNumber = 12;
+	public const int PkgTypeFieldNumber = 3;
 
 	private int pkgType_;
 
@@ -126,7 +126,7 @@ public sealed class ItemPkgFullNotify : IMessage<ItemPkgFullNotify>, IMessage, I
 	{
 		if (PkgType != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(PkgType);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ItemPkgFullNotify : IMessage<ItemPkgFullNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 96)
+			if (num != 24)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

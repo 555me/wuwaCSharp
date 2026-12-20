@@ -13,9 +13,9 @@ public sealed class DailyQuestGetRewardRequest : IMessage<DailyQuestGetRewardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int QuestIdFieldNumber = 1;
+	public const int QuestIdFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_questId_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_questId_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> questId_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class DailyQuestGetRewardRequest : IMessage<DailyQuestGetRewardReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8 && num != 10)
+			if (num != 72 && num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

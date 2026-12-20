@@ -256,7 +256,7 @@ public class WeeklyRogueEntrancePanel : WorldMapSecondaryUiLayoutA
 		EntranceId = SelectedMarkItem.MarkConfigId;
 		if (EntranceId == 0)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)87, "副本入口弹窗打开错误，副本入口表中找不到对应的地图标记Id！", new ReadOnlySpan<(string, object)>(("MarkId", (object)teleportMarkItem.MarkConfigId)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)87, "副本入口弹窗打开错误，副本入口表中找不到对应的地图标记Id！", new ReadOnlySpan<(string, object)>(("MarkId", (object)teleportMarkItem.MarkConfigId)));
 			return;
 		}
 		InitView();

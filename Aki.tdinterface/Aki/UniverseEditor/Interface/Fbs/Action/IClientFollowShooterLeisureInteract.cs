@@ -34,11 +34,6 @@ public struct IClientFollowShooterLeisureInteract : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientFollowShooterLeisureInteract GetRootAsIClientFollowShooterLeisureInteract(ByteBuffer _bb)
 	{
 		return GetRootAsIClientFollowShooterLeisureInteract(_bb, default);
@@ -85,81 +80,5 @@ public struct IClientFollowShooterLeisureInteract : IFlatbufferObject
 	public IClientFollowShooterResetToPlayer InteractTypeAsIClientFollowShooterResetToPlayer()
 	{
 		return this.InteractType<IClientFollowShooterResetToPlayer>().Value;
-	}
-
-	public static Offset<IClientFollowShooterLeisureInteract> CreateIClientFollowShooterLeisureInteract(FlatBufferBuilder builder, int Id = 0, TClientFollowShooterLeisureType InteractType_type = TClientFollowShooterLeisureType.NONE, int InteractTypeOffset = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddInteractType(builder, InteractTypeOffset);
-		AddId(builder, Id);
-		AddInteractTypeType(builder, InteractType_type);
-		return EndIClientFollowShooterLeisureInteract(builder);
-	}
-
-	public static void StartIClientFollowShooterLeisureInteract(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(0, id, 0);
-	}
-
-	public static void AddInteractTypeType(FlatBufferBuilder builder, TClientFollowShooterLeisureType interactTypeType)
-	{
-		builder.AddByte(1, (byte)interactTypeType, (byte)0);
-	}
-
-	public static void AddInteractType(FlatBufferBuilder builder, int interactTypeOffset)
-	{
-		builder.AddOffset(2, interactTypeOffset, 0);
-	}
-
-	public static Offset<IClientFollowShooterLeisureInteract> EndIClientFollowShooterLeisureInteract(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientFollowShooterLeisureInteract>(builder.EndTable());
-	}
-
-	public IClientFollowShooterLeisureInteractT UnPack()
-	{
-		IClientFollowShooterLeisureInteractT clientFollowShooterLeisureInteractT = new IClientFollowShooterLeisureInteractT();
-		UnPackTo(clientFollowShooterLeisureInteractT);
-		return clientFollowShooterLeisureInteractT;
-	}
-
-	public void UnPackTo(IClientFollowShooterLeisureInteractT _o)
-	{
-		_o.Id = Id;
-		_o.InteractType = new TClientFollowShooterLeisureTypeUnion();
-		_o.InteractType.Type = InteractTypeType;
-		switch (InteractTypeType)
-		{
-		case TClientFollowShooterLeisureType.IClientFollowShooterPlayAnimation:
-			_o.InteractType.Value = (this.InteractType<IClientFollowShooterPlayAnimation>().HasValue ? this.InteractType<IClientFollowShooterPlayAnimation>().Value.UnPack() : null);
-			break;
-		case TClientFollowShooterLeisureType.IClientFollowShooterPlaySkill:
-			_o.InteractType.Value = (this.InteractType<IClientFollowShooterPlaySkill>().HasValue ? this.InteractType<IClientFollowShooterPlaySkill>().Value.UnPack() : null);
-			break;
-		case TClientFollowShooterLeisureType.IClientFollowShooterResetToPlayer:
-			_o.InteractType.Value = (this.InteractType<IClientFollowShooterResetToPlayer>().HasValue ? this.InteractType<IClientFollowShooterResetToPlayer>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IClientFollowShooterLeisureInteract> Pack(FlatBufferBuilder builder, IClientFollowShooterLeisureInteractT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TClientFollowShooterLeisureType interactType_type = ((_o.InteractType != null) ? _o.InteractType.Type : TClientFollowShooterLeisureType.NONE);
-		int interactTypeOffset = ((_o.InteractType != null) ? TClientFollowShooterLeisureTypeUnion.Pack(builder, _o.InteractType) : 0);
-		return CreateIClientFollowShooterLeisureInteract(builder, _o.Id, interactType_type, interactTypeOffset);
 	}
 }

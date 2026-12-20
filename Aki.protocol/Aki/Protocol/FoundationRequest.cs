@@ -11,23 +11,23 @@ public sealed class FoundationRequest : IMessage<FoundationRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 1;
 
 	private long entityId_;
 
-	public const int AccusedEntityIdFieldNumber = 8;
+	public const int AccusedEntityIdFieldNumber = 6;
 
 	private long accusedEntityId_;
 
-	public const int ActiveOperateFieldNumber = 12;
+	public const int ActiveOperateFieldNumber = 9;
 
 	private int activeOperate_;
 
-	public const int PosFieldNumber = 1;
+	public const int PosFieldNumber = 7;
 
 	private Vector pos_;
 
-	public const int RotFieldNumber = 4;
+	public const int RotFieldNumber = 14;
 
 	private Rotator rot_;
 
@@ -232,30 +232,30 @@ public sealed class FoundationRequest : IMessage<FoundationRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (pos_ != null)
+		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)Pos);
-		}
-		if (rot_ != null)
-		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)Rot);
+			output.WriteRawTag((byte)8);
+			output.WriteInt64(EntityId);
 		}
 		if (AccusedEntityId != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(AccusedEntityId);
 		}
-		if (EntityId != 0L)
+		if (pos_ != null)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt64(EntityId);
+			output.WriteRawTag((byte)58);
+			output.WriteMessage((IMessage)(object)Pos);
 		}
 		if (ActiveOperate != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ActiveOperate);
+		}
+		if (rot_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)Rot);
 		}
 		if (_unknownFields != null)
 		{
@@ -353,28 +353,28 @@ public sealed class FoundationRequest : IMessage<FoundationRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 8u:
+				EntityId = input.ReadInt64();
+				break;
+			case 48u:
+				AccusedEntityId = input.ReadInt64();
+				break;
+			case 58u:
 				if (pos_ == null)
 				{
 					Pos = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Pos);
 				break;
-			case 34u:
+			case 72u:
+				ActiveOperate = input.ReadInt32();
+				break;
+			case 114u:
 				if (rot_ == null)
 				{
 					Rot = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rot);
-				break;
-			case 64u:
-				AccusedEntityId = input.ReadInt64();
-				break;
-			case 72u:
-				EntityId = input.ReadInt64();
-				break;
-			case 96u:
-				ActiveOperate = input.ReadInt32();
 				break;
 			}
 		}

@@ -11,15 +11,15 @@ public sealed class RoleActivateSkillResponse : IMessage<RoleActivateSkillRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 13;
+	public const int CodeFieldNumber = 14;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 11;
+	public const int RoleIdFieldNumber = 5;
 
 	private int roleId_;
 
-	public const int SkillInfoFieldNumber = 2;
+	public const int SkillInfoFieldNumber = 10;
 
 	private ArrayIntInt skillInfo_;
 
@@ -178,19 +178,19 @@ public sealed class RoleActivateSkillResponse : IMessage<RoleActivateSkillRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (skillInfo_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)SkillInfo);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(RoleId);
+		}
+		if (skillInfo_ != null)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteMessage((IMessage)(object)SkillInfo);
 		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
@@ -269,17 +269,17 @@ public sealed class RoleActivateSkillResponse : IMessage<RoleActivateSkillRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 40u:
+				RoleId = input.ReadInt32();
+				break;
+			case 82u:
 				if (skillInfo_ == null)
 				{
 					SkillInfo = new ArrayIntInt();
 				}
 				input.ReadMessage((IMessage)(object)SkillInfo);
 				break;
-			case 88u:
-				RoleId = input.ReadInt32();
-				break;
-			case 104u:
+			case 112u:
 				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}

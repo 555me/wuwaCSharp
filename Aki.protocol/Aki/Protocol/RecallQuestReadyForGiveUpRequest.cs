@@ -11,7 +11,7 @@ public sealed class RecallQuestReadyForGiveUpRequest : IMessage<RecallQuestReady
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallQuestIdFieldNumber = 8;
+	public const int RecallQuestIdFieldNumber = 12;
 
 	private int recallQuestId_;
 
@@ -126,7 +126,7 @@ public sealed class RecallQuestReadyForGiveUpRequest : IMessage<RecallQuestReady
 	{
 		if (RecallQuestId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(RecallQuestId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RecallQuestReadyForGiveUpRequest : IMessage<RecallQuestReady
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

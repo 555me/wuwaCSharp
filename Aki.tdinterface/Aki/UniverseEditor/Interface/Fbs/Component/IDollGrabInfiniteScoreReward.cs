@@ -34,11 +34,6 @@ public struct IDollGrabInfiniteScoreReward : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDollGrabInfiniteScoreReward GetRootAsIDollGrabInfiniteScoreReward(ByteBuffer _bb)
 	{
 		return GetRootAsIDollGrabInfiniteScoreReward(_bb, default);
@@ -60,60 +55,5 @@ public struct IDollGrabInfiniteScoreReward : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDollGrabInfiniteScoreReward> CreateIDollGrabInfiniteScoreReward(FlatBufferBuilder builder, int TargetScore = 0, int RewardId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRewardId(builder, RewardId);
-		AddTargetScore(builder, TargetScore);
-		return EndIDollGrabInfiniteScoreReward(builder);
-	}
-
-	public static void StartIDollGrabInfiniteScoreReward(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddTargetScore(FlatBufferBuilder builder, int targetScore)
-	{
-		builder.AddInt(0, targetScore, 0);
-	}
-
-	public static void AddRewardId(FlatBufferBuilder builder, int rewardId)
-	{
-		builder.AddInt(1, rewardId, 0);
-	}
-
-	public static Offset<IDollGrabInfiniteScoreReward> EndIDollGrabInfiniteScoreReward(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDollGrabInfiniteScoreReward>(builder.EndTable());
-	}
-
-	public IDollGrabInfiniteScoreRewardT UnPack()
-	{
-		IDollGrabInfiniteScoreRewardT dollGrabInfiniteScoreRewardT = new IDollGrabInfiniteScoreRewardT();
-		UnPackTo(dollGrabInfiniteScoreRewardT);
-		return dollGrabInfiniteScoreRewardT;
-	}
-
-	public void UnPackTo(IDollGrabInfiniteScoreRewardT _o)
-	{
-		_o.TargetScore = TargetScore;
-		_o.RewardId = RewardId;
-	}
-
-	public static Offset<IDollGrabInfiniteScoreReward> Pack(FlatBufferBuilder builder, IDollGrabInfiniteScoreRewardT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDollGrabInfiniteScoreReward(builder, _o.TargetScore, _o.RewardId);
 	}
 }

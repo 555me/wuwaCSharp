@@ -47,11 +47,6 @@ public struct IActorFaceExpressionStop : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorFaceExpressionStop GetRootAsIActorFaceExpressionStop(ByteBuffer _bb)
 	{
 		return GetRootAsIActorFaceExpressionStop(_bb, default);
@@ -73,67 +68,5 @@ public struct IActorFaceExpressionStop : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorFaceExpressionStop> CreateIActorFaceExpressionStop(FlatBufferBuilder builder, EActorFaceExpressionType Type = EActorFaceExpressionType.Play, float DelayTime = 0f, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDelayTime(builder, DelayTime);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIActorFaceExpressionStop(builder);
-	}
-
-	public static void StartIActorFaceExpressionStop(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorFaceExpressionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDelayTime(FlatBufferBuilder builder, float delayTime)
-	{
-		builder.AddFloat(1, delayTime, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IActorFaceExpressionStop> EndIActorFaceExpressionStop(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorFaceExpressionStop>(builder.EndTable());
-	}
-
-	public IActorFaceExpressionStopT UnPack()
-	{
-		IActorFaceExpressionStopT actorFaceExpressionStopT = new IActorFaceExpressionStopT();
-		UnPackTo(actorFaceExpressionStopT);
-		return actorFaceExpressionStopT;
-	}
-
-	public void UnPackTo(IActorFaceExpressionStopT _o)
-	{
-		_o.Type = Type;
-		_o.DelayTime = DelayTime;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IActorFaceExpressionStop> Pack(FlatBufferBuilder builder, IActorFaceExpressionStopT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActorFaceExpressionStop(builder, _o.Type, _o.DelayTime, _o.NullMask);
 	}
 }

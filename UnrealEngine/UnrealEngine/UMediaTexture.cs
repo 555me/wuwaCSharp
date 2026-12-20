@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/MediaAssets.MediaTexture")]
-[UnrealStructLayout(4336, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4336)]
+[UnrealStructLayout(4352, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 4352)]
 public class UMediaTexture : UTexture, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/MediaAssets.MediaTexture";

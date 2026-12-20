@@ -11,7 +11,7 @@ public sealed class UnlockMarkNotify : IMessage<UnlockMarkNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MarkIdFieldNumber = 15;
+	public const int MarkIdFieldNumber = 9;
 
 	private int markId_;
 
@@ -126,7 +126,7 @@ public sealed class UnlockMarkNotify : IMessage<UnlockMarkNotify>, IMessage, IEq
 	{
 		if (MarkId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(MarkId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class UnlockMarkNotify : IMessage<UnlockMarkNotify>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

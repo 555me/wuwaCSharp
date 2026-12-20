@@ -2,5 +2,6 @@ public enum ETeamState
 {
 	OnStage,
 	OnStageWithoutControl,
-	UnderStage
+	UnderStage,
+	OnStageWithAi
 }

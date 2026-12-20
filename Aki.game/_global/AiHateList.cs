@@ -20,6 +20,8 @@ public class AiHateList : IStaticVariableResetter
 
 	private Nullable AiHateInternal;
 
+	public bool ForceNotDisengage;
+
 	private int? ExcludeTag;
 
 	private int? SwornHatredTag;
@@ -65,6 +67,10 @@ public class AiHateList : IStaticVariableResetter
 	private readonly List<int> RemoveList = new List<int>();
 
 	private readonly List<ERemoveHatredReason> RemoveReason = new List<ERemoveHatredReason>();
+
+	private ESyncTargetSource SyncTargetSource;
+
+	private readonly List<AiHateHandlerBase> HandlerList = new List<AiHateHandlerBase>();
 
 	private int NewTargetId;
 
@@ -159,7 +165,7 @@ public class AiHateList : IStaticVariableResetter
 				num = val.Id;
 			}
 			reference2 = ("Id", num);
-			instance.Info((ELogModule)95, (ELogAuthor)6, "AiHateInternal Changed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)97, (ELogAuthor)6, "AiHateInternal Changed", (ReadOnlySpan<(string, object)>)buffer);
 			if (!value.HasValue)
 			{
 				CurrentTarget = null;
@@ -170,7 +176,7 @@ public class AiHateList : IStaticVariableResetter
 				CharacterActorComponent? charActorComp2 = AiController.CharActorComp;
 				reference3 = ("AiActor", (charActorComp2 != null) ? ((UnrealUObject)charActorComp2.Actor).GetName() : null);
 				buffer2[1] = ("Reason", "SetAiHate");
-				instance2.Info((ELogModule)95, (ELogAuthor)6, "RemoveHatredItem", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)97, (ELogAuthor)6, "RemoveHatredItem", (ReadOnlySpan<(string, object)>)buffer2);
 				return;
 			}
 			foreach (HatredItem value6 in HatredMap.Values)
@@ -215,6 +221,7 @@ public class AiHateList : IStaticVariableResetter
 			DisengageTimeRangeMaxCache = value5.Max;
 			DisengageHeightRangeCache = value2.DisengageHeightRange.Value;
 			DisengageHeightRangeMaxCache = value2.DisengageHeightRangeMax.Value;
+			SyncTargetSource = (ESyncTargetSource)value2.SyncFrom;
 		}
 	}
 
@@ -233,9 +240,29 @@ public class AiHateList : IStaticVariableResetter
 		tmpVector = null;
 	}
 
+	public void ResetDisengageTime()
+	{
+		foreach (HatredItem value in HatredMap.Values)
+		{
+			value.DisengageTime = -1.0;
+		}
+	}
+
 	public AiHateList(AiController aiController)
 	{
 		AiController = aiController;
+	}
+
+	private bool InSameBattleRegion(int entityId)
+	{
+		CharacterAiComponent? charAiDesignComp = AiController.CharAiDesignComp;
+		Entity val = ((charAiDesignComp != null) ? ((EntityComponent)charAiDesignComp).Entity : null);
+		Entity val2 = EntitySystem.Instance.Get(entityId);
+		if (val == null || !((ObjectBase)val).Valid || val2 == null || !((ObjectBase)val2).Valid)
+		{
+			return false;
+		}
+		return BattleRegionController.Instance.AreInSameContainer(((ObjectBase)val).Id, entityId);
 	}
 
 	public void RefreshAbilityComp()
@@ -363,20 +390,30 @@ public class AiHateList : IStaticVariableResetter
 				EventSystem.Instance.AddWithTarget((object)val2, EEventName.CharDamage, (Delegate)new Action<Entity, Entity, RequirementPayload, DamageResult, FVectorDouble>(OnPlayerDamage));
 			}
 		}
-		if (oldEntityHandle != null && AiHateInternal.HasValue)
+		if (oldEntityHandle == null || !AiHateInternal.HasValue)
 		{
-			EntityHandle? currentTarget = CurrentTarget;
-			if (currentTarget != null && currentTarget.Valid && CurrentTarget == oldEntityHandle)
+			return;
+		}
+		EntityHandle? currentTarget = CurrentTarget;
+		if (currentTarget != null && currentTarget.Valid && CurrentTarget == oldEntityHandle)
+		{
+			if (InSameBattleRegion(newEntityHandle.Id))
 			{
 				EventSystem.Instance.EmitWithTarget((object)((EntityComponent)AiController.CharAiDesignComp).Entity, EEventName.AiHateTargetChanged, (int?)newEntityHandle.Id, (int?)oldEntityHandle.Id);
 				CurrentTarget = newEntityHandle;
 				BlackboardController.Instance.SetEntityIdByEntity(((ObjectBase)((EntityComponent)AiController.CharActorComp).Entity).Id, "HateTarget", newEntityHandle.Id);
 			}
-			if (HatredMap.TryGetValue(oldEntityHandle.Id, out HatredItem value))
+			else
 			{
-				AddHatredItem(newEntityHandle.Id, value, EAddHatredReason.ChangeRole);
-				RemoveHatredItem(oldEntityHandle.Id, ERemoveHatredReason.InActive);
+				EventSystem.Instance.EmitWithTarget<int?, int?>(((EntityComponent)AiController.CharAiDesignComp).Entity, EEventName.AiHateTargetChanged, null, oldEntityHandle.Id);
+				CurrentTarget = null;
+				BlackboardController.Instance.RemoveValueByEntity(((ObjectBase)((EntityComponent)AiController.CharActorComp).Entity).Id, "HateTarget");
 			}
+		}
+		if (HatredMap.TryGetValue(oldEntityHandle.Id, out HatredItem value))
+		{
+			AddHatredItem(newEntityHandle.Id, value, EAddHatredReason.ChangeRole);
+			RemoveHatredItem(oldEntityHandle.Id, ERemoveHatredReason.InActive);
 		}
 	}
 
@@ -405,6 +442,7 @@ public class AiHateList : IStaticVariableResetter
 			EventSystem.Instance.Add<int>(EEventName.CharOnRoleDead, OnCharDead);
 			EventSystem.Instance.Add(EEventName.VisionMorphBegin, (Delegate)new Action<EntityHandle, EntityHandle>(OnVisionMorphBegin));
 			EventSystem.Instance.Add(EEventName.VisionMorphEnd, (Delegate)new Action<EntityHandle, EntityHandle>(OnVisionMorphEnd));
+			StartHandlerList();
 		}
 	}
 
@@ -430,6 +468,7 @@ public class AiHateList : IStaticVariableResetter
 		{
 			EventSystem.Instance.Remove(EEventName.CharOnRoleDead, (Delegate)new Action<int>(OnCharDead));
 		}
+		ClearHandlerList();
 	}
 
 	public void Clear(bool clearAll = true)
@@ -438,6 +477,7 @@ public class AiHateList : IStaticVariableResetter
 		{
 			AiHateInternal = null;
 		}
+		ForceNotDisengage = false;
 		CurrentTarget = null;
 		TagComp = null;
 		UnBindEvents();
@@ -489,6 +529,10 @@ public class AiHateList : IStaticVariableResetter
 
 	private void AddHatredItem(int entityId, HatredItem item, EAddHatredReason reason)
 	{
+		if (!InSameBattleRegion(entityId))
+		{
+			return;
+		}
 		if (HatredMap.ContainsKey(entityId))
 		{
 			HatredMap[entityId] = item;
@@ -501,7 +545,7 @@ public class AiHateList : IStaticVariableResetter
 		reference = ("Actor", (charActorComp != null) ? ((UnrealUObject)charActorComp.Actor).GetName() : null);
 		buffer[1] = ("entityId", entityId);
 		buffer[2] = ("reason", reason);
-		instance.Info((ELogModule)95, (ELogAuthor)6, "AddHatredItem", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)97, (ELogAuthor)6, "AddHatredItem", (ReadOnlySpan<(string, object)>)buffer);
 		HatredMap[entityId] = item;
 		Entity val = EntitySystem.Instance.Get(entityId);
 		if (val != null && ((ObjectBase)val).Valid)
@@ -515,7 +559,7 @@ public class AiHateList : IStaticVariableResetter
 	private HatredItem? AddHatredItemByValue(int entityId, float hatredValue = 1f, float? tauntValue = null, EAddHatredReason? rs = null)
 	{
 		EAddHatredReason eAddHatredReason = rs ?? EAddHatredReason.None;
-		if (!AiHateInternal.HasValue)
+		if (!AiHateInternal.HasValue || !InSameBattleRegion(entityId))
 		{
 			return null;
 		}
@@ -535,7 +579,7 @@ public class AiHateList : IStaticVariableResetter
 		reference = ("Actor", (charActorComp != null) ? ((UnrealUObject)charActorComp.Actor).GetName() : null);
 		buffer[1] = ("entityId", entityId);
 		buffer[2] = ("reason", eAddHatredReason);
-		instance.Info((ELogModule)95, (ELogAuthor)6, "AddHatredItemByValue", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)97, (ELogAuthor)6, "AddHatredItemByValue", (ReadOnlySpan<(string, object)>)buffer);
 		value = new HatredItem();
 		value.HatredValue = hatredValue;
 		if (tauntValue.GetValueOrDefault() != 0f)
@@ -567,7 +611,7 @@ public class AiHateList : IStaticVariableResetter
 		reference = ("Actor", (charActorComp != null) ? ((UnrealUObject)charActorComp.Actor).GetName() : null);
 		buffer[1] = ("entityId", entityId);
 		buffer[2] = ("reason", reason);
-		instance.Info((ELogModule)95, (ELogAuthor)6, "RemoveHatredItem", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)97, (ELogAuthor)6, "RemoveHatredItem", (ReadOnlySpan<(string, object)>)buffer);
 		if (entityId == 0)
 		{
 			if (HatredMap.Count == 0)
@@ -633,14 +677,29 @@ public class AiHateList : IStaticVariableResetter
 				RemoveReason.Add(ERemoveHatredReason.InActive);
 				continue;
 			}
+			if (!InSameBattleRegion(key))
+			{
+				RemoveList.Add(key);
+				RemoveReason.Add(ERemoveHatredReason.NotInSameRegion);
+				continue;
+			}
 			characterActorComponentById.ActorLocationProxy.Subtraction(selfLocation, tmpVector);
 			double num = GravityUtils.Instance.ConvertToPlanarVectorForActor(AiController.CharActorComp, tmpVector);
 			num += (double)(halfHeight - characterActorComponentById.ScaledHalfHeight);
 			double num2 = tmpVector.SizeSquared();
-			initLocation.Subtraction(characterActorComponentById.ActorLocationProxy, tmpVector);
-			double planarSizeSquared2dForActor = GravityUtils.Instance.GetPlanarSizeSquared2dForActor(AiController.CharActorComp, tmpVector);
-			value.InMaxArea = InMaxArea(num2, num, planarSizeSquared2dForActor);
-			bool flag = value.InMaxArea && InMinArea(num2, num, planarSizeSquared2dForActor);
+			bool flag = true;
+			if (ForceNotDisengage)
+			{
+				value.InMaxArea = true;
+				value.DisengageTime = -1.0;
+			}
+			else
+			{
+				initLocation.Subtraction(characterActorComponentById.ActorLocationProxy, tmpVector);
+				double planarSizeSquared2dForActor = GravityUtils.Instance.GetPlanarSizeSquared2dForActor(AiController.CharActorComp, tmpVector);
+				value.InMaxArea = InMaxArea(num2, num, planarSizeSquared2dForActor);
+				flag = value.InMaxArea && InMinArea(num2, num, planarSizeSquared2dForActor);
+			}
 			if (Time.Instance.WorldTime < value.EarliestClearTime)
 			{
 				if (value.DisengageTime <= 0.0 && (!value.InMaxArea || !flag))
@@ -694,7 +753,7 @@ public class AiHateList : IStaticVariableResetter
 	{
 		if (HatredMap.TryGetValue(entityId, out HatredItem value))
 		{
-			value.TauntValue = tauntValue;
+			value.TauntValue += tauntValue;
 		}
 		else
 		{
@@ -702,11 +761,30 @@ public class AiHateList : IStaticVariableResetter
 		}
 	}
 
-	public void RemoveHateListForTaunt(int entityId)
+	public void RemoveHateListForTaunt(int entityId, float value = -1f)
+	{
+		if (HatredMap.TryGetValue(entityId, out HatredItem value2))
+		{
+			if (value < 0f)
+			{
+				value2.TauntValue = 0f;
+			}
+			else
+			{
+				value2.TauntValue -= value;
+			}
+		}
+	}
+
+	public void AddTauntToEntity(int entityId, float tauntValue, EAddHatredReason reason)
 	{
 		if (HatredMap.TryGetValue(entityId, out HatredItem value))
 		{
-			value.TauntValue = 0f;
+			value.TauntValue += tauntValue;
+		}
+		else if (!(tauntValue < 0f))
+		{
+			AddHatredItemByValue(entityId, 1f, tauntValue, reason);
 		}
 	}
 
@@ -728,7 +806,7 @@ public class AiHateList : IStaticVariableResetter
 				continue;
 			}
 			EHatredPriority eHatredPriority = SpecialHatredState(((EntityComponent)characterActorComponentById).Entity, 0f);
-			if (eHatredPriority <= EHatredPriority.Exclude)
+			if (eHatredPriority <= EHatredPriority.Exclude || !InSameBattleRegion(allEnemy))
 			{
 				continue;
 			}
@@ -736,9 +814,14 @@ public class AiHateList : IStaticVariableResetter
 			double num = GravityUtils.Instance.ConvertToPlanarVectorForActor(AiController.CharActorComp, tmpVector);
 			num += (double)(halfHeight - characterActorComponentById.HalfHeight);
 			double num2 = tmpVector.SizeSquared();
-			initLocation.Subtraction(characterActorComponentById.ActorLocationProxy, tmpVector);
-			double planarSizeSquared2dForActor = GravityUtils.Instance.GetPlanarSizeSquared2dForActor(AiController.CharActorComp, tmpVector);
-			if (InMinArea(num2, num, planarSizeSquared2dForActor))
+			bool flag = true;
+			if (!ForceNotDisengage)
+			{
+				initLocation.Subtraction(characterActorComponentById.ActorLocationProxy, tmpVector);
+				double planarSizeSquared2dForActor = GravityUtils.Instance.GetPlanarSizeSquared2dForActor(AiController.CharActorComp, tmpVector);
+				flag = InMinArea(num2, num, planarSizeSquared2dForActor);
+			}
+			if (flag)
 			{
 				HatredItem hatredItem = AddHatredItemByValue(allEnemy, 1f, 0f, EAddHatredReason.Area);
 				if (hatredItem != null)
@@ -892,7 +975,7 @@ public class AiHateList : IStaticVariableResetter
 		IEntityData completeEntityData = CreatureModel.Instance.GetCompleteEntityData(num.Value);
 		if (completeEntityData == null)
 		{
-			Log.Instance.Warn((ELogModule)95, (ELogAuthor)51, "CenterPoint实体非法, 请指定【TsEntity_用例_投放】以外的实体", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)97, (ELogAuthor)51, "CenterPoint实体非法, 请指定【TsEntity_用例_投放】以外的实体", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		ITransform transform = completeEntityData.Transform;
@@ -999,7 +1082,7 @@ public class AiHateList : IStaticVariableResetter
 		Log instance = Log.Instance;
 		CharacterActorComponent? charActorComp = AiController.CharActorComp;
 		(string, object) reference = ("Actor", (charActorComp != null) ? ((UnrealUObject)charActorComp.Actor).GetName() : null);
-		instance.Info((ELogModule)95, (ELogAuthor)6, "BindPlayerDamageEvents", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)97, (ELogAuthor)6, "BindPlayerDamageEvents", new ReadOnlySpan<(string, object)>(in reference));
 	}
 
 	public void UnBindPlayerDamageEvents()
@@ -1022,6 +1105,25 @@ public class AiHateList : IStaticVariableResetter
 		Log instance = Log.Instance;
 		CharacterActorComponent? charActorComp = AiController.CharActorComp;
 		(string, object) reference = ("Actor", (charActorComp != null) ? ((UnrealUObject)charActorComp.Actor).GetName() : null);
-		instance.Info((ELogModule)95, (ELogAuthor)6, "UnBindPlayerDamageEvents", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)97, (ELogAuthor)6, "UnBindPlayerDamageEvents", new ReadOnlySpan<(string, object)>(in reference));
+	}
+
+	private void ClearHandlerList()
+	{
+		foreach (AiHateHandlerBase handler in HandlerList)
+		{
+			handler.Clear();
+		}
+		HandlerList.Clear();
+	}
+
+	private void StartHandlerList()
+	{
+		if (SyncTargetSource == ESyncTargetSource.PlayerCurEntity)
+		{
+			SyncHateFromPlayerHandler syncHateFromPlayerHandler = new SyncHateFromPlayerHandler(this);
+			syncHateFromPlayerHandler.Init();
+			HandlerList.Add(syncHateFromPlayerHandler);
+		}
 	}
 }

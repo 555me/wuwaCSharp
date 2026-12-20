@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aki.Config;
 using AkiClient.Game.Aki.Character.Vision;
 using CSharpScript.Game.Module.AutoPilot;
 using CSharpScript.Game.Module.QuestMultiLine;
@@ -79,15 +80,47 @@ public class RouletteExploreSkillController : ControllerBase
 
 	public void UseRouletteExploreId(ERouletteExploreId exploreId)
 	{
-		if (!RouletteModel.Instance.GetCurrentExploreRouletteListData().IsExploreSkillIdAllowEquip((int)exploreId))
+		if (RouletteModel.Instance.GetCurrentExploreRouletteListData().IsExploreSkillIdAllowEquip((int)exploreId))
+		{
+			UseRouletteExploreIdInternal(exploreId);
+		}
+	}
+
+	public void UseStuntExploreId(ERouletteExploreId exploreId)
+	{
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		Nullable exploreConfigById = RouletteConfig.Instance.GetExploreConfigById((int)exploreId);
+		if (exploreConfigById.HasValue)
+		{
+			ExploreTools valueOrDefault = exploreConfigById.GetValueOrDefault();
+			if (valueOrDefault.SkillType == 9)
+			{
+				UseRouletteExploreIdInternal(exploreId);
+			}
+		}
+	}
+
+	private void UseRouletteExploreIdInternal(ERouletteExploreId exploreId)
+	{
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+		SVisionData visionData = PhantomUtil.GetVisionData((int)exploreId);
+		if ((UnrealScriptStructProxy)(object)visionData == (UnrealScriptStructProxy)null)
 		{
 			return;
 		}
-		SVisionData visionData = PhantomUtil.GetVisionData((int)exploreId);
-		if (!((UnrealScriptStructProxy)(object)visionData == (UnrealScriptStructProxy)null))
+		EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
+		if (getCurrentEntity == null || getCurrentEntity.Entity == null)
 		{
-			EntityHandle getCurrentEntity = SceneTeamModel.Instance.GetCurrentEntity;
-			if (getCurrentEntity != null && getCurrentEntity.Entity != null && UseExploreSkillId(getCurrentEntity.Id, visionData.技能ID))
+			return;
+		}
+		Nullable exploreConfigById = RouletteConfig.Instance.GetExploreConfigById((int)exploreId);
+		if (exploreConfigById.HasValue)
+		{
+			ExploreTools valueOrDefault = exploreConfigById.GetValueOrDefault();
+			int skillType = valueOrDefault.SkillType;
+			if ((skillType != 9) ? UseExploreSkillId(getCurrentEntity.Id, visionData.技能ID) : UseStuntSkillId(getCurrentEntity.Entity, visionData.技能ID))
 			{
 				RouletteModel.Instance.TrySendExploreToolGeneralUseLogData((int)exploreId);
 			}
@@ -102,6 +135,34 @@ public class RouletteExploreSkillController : ControllerBase
 			return true;
 		}
 		return false;
+	}
+
+	public static bool UseStuntSkillId(WorldEntity entity, int skillId)
+	{
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		CharacterSkillComponent component = ((Entity)entity).GetComponent<CharacterSkillComponent>();
+		int num;
+		if (component != null)
+		{
+			Skill? currentSkill = component.CurrentSkill;
+			if (currentSkill == null)
+			{
+				num = 1;
+			}
+			else
+			{
+				num = ((currentSkill.SkillId != skillId) ? 1 : 0);
+				if (num == 0)
+				{
+					goto IL_0032;
+				}
+			}
+			UniTaskExtensions.Forget<bool>(component.BeginSkillAsync(skillId));
+			goto IL_0032;
+		}
+		return false;
+		IL_0032:
+		return (byte)num != 0;
 	}
 
 	private static void OnUseEquipItem(int entityId, int skillId)

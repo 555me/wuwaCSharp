@@ -11,7 +11,7 @@ public sealed class RemoveReviveRegionRequest : IMessage<RemoveReviveRegionReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ReviveIdFieldNumber = 7;
+	public const int ReviveIdFieldNumber = 9;
 
 	private int reviveId_;
 
@@ -126,7 +126,7 @@ public sealed class RemoveReviveRegionRequest : IMessage<RemoveReviveRegionReque
 	{
 		if (ReviveId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(ReviveId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RemoveReviveRegionRequest : IMessage<RemoveReviveRegionReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -11,7 +11,7 @@ public sealed class MoraleTreasureBoxTraceRequest : IMessage<MoraleTreasureBoxTr
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AreaPosFieldNumber = 11;
+	public const int AreaPosFieldNumber = 12;
 
 	private int areaPos_;
 
@@ -126,7 +126,7 @@ public sealed class MoraleTreasureBoxTraceRequest : IMessage<MoraleTreasureBoxTr
 	{
 		if (AreaPos != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(AreaPos);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MoraleTreasureBoxTraceRequest : IMessage<MoraleTreasureBoxTr
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

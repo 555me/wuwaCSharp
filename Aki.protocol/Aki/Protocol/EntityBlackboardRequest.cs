@@ -13,13 +13,13 @@ public sealed class EntityBlackboardRequest : IMessage<EntityBlackboardRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 13;
+	public const int EntityIdFieldNumber = 3;
 
 	private long entityId_;
 
-	public const int ParamsFieldNumber = 9;
+	public const int ParamsFieldNumber = 6;
 
-	private static readonly FieldCodec<BlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<BlackboardParam>(74u, BlackboardParam.Parser);
+	private static readonly FieldCodec<BlackboardParam> _repeated_params_codec = FieldCodec.ForMessage<BlackboardParam>(50u, BlackboardParam.Parser);
 
 	private readonly RepeatedField<BlackboardParam> params_ = new RepeatedField<BlackboardParam>();
 
@@ -142,12 +142,12 @@ public sealed class EntityBlackboardRequest : IMessage<EntityBlackboardRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		params_.WriteTo(ref output, _repeated_params_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(EntityId);
 		}
+		params_.WriteTo(ref output, _repeated_params_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class EntityBlackboardRequest : IMessage<EntityBlackboardRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 74u:
-				params_.AddEntriesFrom(ref input, _repeated_params_codec);
-				break;
-			case 104u:
+			case 24u:
 				EntityId = input.ReadInt64();
+				break;
+			case 50u:
+				params_.AddEntriesFrom(ref input, _repeated_params_codec);
 				break;
 			}
 		}

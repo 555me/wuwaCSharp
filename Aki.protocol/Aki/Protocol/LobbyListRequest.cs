@@ -11,7 +11,7 @@ public sealed class LobbyListRequest : IMessage<LobbyListRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsFriendFieldNumber = 2;
+	public const int IsFriendFieldNumber = 12;
 
 	private bool isFriend_;
 
@@ -126,7 +126,7 @@ public sealed class LobbyListRequest : IMessage<LobbyListRequest>, IMessage, IEq
 	{
 		if (IsFriend)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(IsFriend);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class LobbyListRequest : IMessage<LobbyListRequest>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

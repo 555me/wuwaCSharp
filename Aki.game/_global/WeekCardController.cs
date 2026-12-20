@@ -47,7 +47,7 @@ public class WeekCardController : UiControllerBase
 				{
 					WeekCardInfoRequest val = WeekCardInfoRequest.Create();
 					val.WeekCardIds.Add(weekCardId);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26823, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25473, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -69,7 +69,7 @@ public class WeekCardController : UiControllerBase
 				{
 					array[i] = list[i].WeekCardId;
 				}
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)16279))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29035))
 				{
 					result = false;
 				}
@@ -143,7 +143,7 @@ public class WeekCardController : UiControllerBase
 				{
 					WeekCardRewardRequest val = WeekCardRewardRequest.Create();
 					val.WeekCardContentId = contentId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18381, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28440, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -159,7 +159,7 @@ public class WeekCardController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				WeekCardRewardResponse val3 = (WeekCardRewardResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15339);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)15433);
 			}
 			catch (Exception exception)
 			{
@@ -201,12 +201,12 @@ public class WeekCardController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22090, (Action<IMessage, CallbackStatus>)OnWeekCardInfoResponse);
+		Net.Instance.Register((ENotifyMessageId)22453, (Action<IMessage, CallbackStatus>)OnWeekCardInfoResponse);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22090);
+		Net.Instance.UnRegister((ENotifyMessageId)22453);
 	}
 
 	private void OnWeekCardInfoResponse(IMessage? msg, CallbackStatus? status)

@@ -63,7 +63,7 @@ public class LevelEventToggleMapMarkState : LevelEventBase
 					Nullable configMark = MapConfig.Instance.GetConfigMark(val3.MarkId);
 					if (!configMark.HasValue)
 					{
-						Log.Instance.Error((ELogModule)57, (ELogAuthor)50, "缺少MapMark表缺少地图配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)val3.MarkId)));
+						Log.Instance.Error((ELogModule)59, (ELogAuthor)50, "缺少MapMark表缺少地图配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)val3.MarkId)));
 						Finish();
 						return;
 					}

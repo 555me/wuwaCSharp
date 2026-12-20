@@ -97,13 +97,13 @@ public class ProjectorComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)334, (ELogAuthor)101, "ProjectorComponent配置缺失", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)337, (ELogAuthor)101, "ProjectorComponent配置缺失", new ReadOnlySpan<(string, object)>(in reference));
 			return false;
 		}
 		Nullable config = ConfigProjectorPatternById.GetConfig(Config.ProjectorPatternId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent找不到投影仪玩法配置", new ReadOnlySpan<(string, object)>(("ProjectorPatternId", (object)Config.ProjectorPatternId)));
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent找不到投影仪玩法配置", new ReadOnlySpan<(string, object)>(("ProjectorPatternId", (object)Config.ProjectorPatternId)));
 			return true;
 		}
 		PatternConfig = config;
@@ -132,7 +132,7 @@ public class ProjectorComponent : EntityComponent
 		{
 			Log instance = Log.Instance;
 			(string, object) reference = ("PbDataId", CreatureDataComp?.GetPbDataId());
-			instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent缺少SceneItemActorComponent", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent缺少SceneItemActorComponent", new ReadOnlySpan<(string, object)>(in reference));
 			ResolveMeshReady(result: false);
 			return true;
 		}
@@ -205,14 +205,14 @@ public class ProjectorComponent : EntityComponent
 		AActor attachActor = ActorComp?.GetActorInSceneInteraction("ProjectedObject");
 		if (attachActor == null || !((UnrealObject)attachActor).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent找不到挂点Actor", new ReadOnlySpan<(string, object)>(("Key", (object)"ProjectedObject")));
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent找不到挂点Actor", new ReadOnlySpan<(string, object)>(("Key", (object)"ProjectedObject")));
 			ResolveMeshReady(result: false);
 			return;
 		}
 		string meshPath = MeshPathInternal;
 		if (string.IsNullOrEmpty(meshPath))
 		{
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent投影网格路径为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格路径为空", default(ReadOnlySpan<(string, object)>));
 			ResolveMeshReady(result: false);
 			return;
 		}
@@ -222,7 +222,7 @@ public class ProjectorComponent : EntityComponent
 		AStaticMeshActor projectedActor = (AStaticMeshActor)(object)((val2 is AStaticMeshActor) ? val2 : null);
 		if (projectedActor == null || !((UnrealObject)projectedActor).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent投影Actor创建失败", new ReadOnlySpan<(string, object)>(("meshPath", (object)meshPath)));
+			Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影Actor创建失败", new ReadOnlySpan<(string, object)>(("meshPath", (object)meshPath)));
 			ResolveMeshReady(result: false);
 			return;
 		}
@@ -235,13 +235,13 @@ public class ProjectorComponent : EntityComponent
 			{
 				if (!((UnrealObject)projectedActor).IsValid() || !((UnrealObject)attachActor).IsValid())
 				{
-					Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent投影Actor失效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影Actor失效", default(ReadOnlySpan<(string, object)>));
 					ReleaseProjectedActor("[ProjectorComponent] InvalidActor");
 					ResolveMeshReady(result: false);
 				}
 				else if (result == null || !((UnrealObject)result).IsValid())
 				{
-					Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent投影网格加载失败", new ReadOnlySpan<(string, object)>(("meshPath", (object)meshPath)));
+					Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格加载失败", new ReadOnlySpan<(string, object)>(("meshPath", (object)meshPath)));
 					ReleaseProjectedActor("[ProjectorComponent] LoadMeshFail");
 					ResolveMeshReady(result: false);
 				}
@@ -250,7 +250,7 @@ public class ProjectorComponent : EntityComponent
 					UStaticMeshComponent staticMeshComponent = projectedActor.StaticMeshComponent;
 					if (staticMeshComponent == null)
 					{
-						Log.Instance.Warn((ELogModule)334, (ELogAuthor)101, "ProjectorComponent投影网格组件缺失", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)337, (ELogAuthor)101, "ProjectorComponent投影网格组件缺失", default(ReadOnlySpan<(string, object)>));
 						ReleaseProjectedActor("[ProjectorComponent] MissingMeshComp");
 						ResolveMeshReady(result: false);
 					}

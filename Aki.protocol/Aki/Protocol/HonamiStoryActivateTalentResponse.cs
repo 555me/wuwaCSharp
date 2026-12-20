@@ -11,11 +11,11 @@ public sealed class HonamiStoryActivateTalentResponse : IMessage<HonamiStoryActi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int TalentIdFieldNumber = 9;
+	public const int TalentIdFieldNumber = 8;
 
 	private int talentId_;
 
@@ -151,15 +151,15 @@ public sealed class HonamiStoryActivateTalentResponse : IMessage<HonamiStoryActi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (TalentId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(TalentId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class HonamiStoryActivateTalentResponse : IMessage<HonamiStoryActi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 72u:
+			case 64u:
 				TalentId = input.ReadInt32();
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

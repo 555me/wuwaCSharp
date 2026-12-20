@@ -13,17 +13,17 @@ public sealed class HookLockBatchCollectResponse : IMessage<HookLockBatchCollect
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int EntityConfigIdFieldNumber = 6;
+	public const int EntityConfigIdFieldNumber = 11;
 
 	private int entityConfigId_;
 
-	public const int SuccessConfigIdsFieldNumber = 9;
+	public const int SuccessConfigIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_successConfigIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_successConfigIds_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> successConfigIds_ = new RepeatedField<int>();
 
@@ -171,15 +171,15 @@ public sealed class HookLockBatchCollectResponse : IMessage<HookLockBatchCollect
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
+		successConfigIds_.WriteTo(ref output, _repeated_successConfigIds_codec);
 		if (EntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(EntityConfigId);
 		}
-		successConfigIds_.WriteTo(ref output, _repeated_successConfigIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class HookLockBatchCollectResponse : IMessage<HookLockBatchCollect
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 48u:
-				EntityConfigId = input.ReadInt32();
-				break;
-			case 72u:
-			case 74u:
+			case 32u:
+			case 34u:
 				successConfigIds_.AddEntriesFrom(ref input, _repeated_successConfigIds_codec);
+				break;
+			case 88u:
+				EntityConfigId = input.ReadInt32();
 				break;
 			}
 		}

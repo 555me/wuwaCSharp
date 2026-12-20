@@ -56,7 +56,7 @@ public class SolarSchoolForumPostItem : GridProxyAbstract<int>
 		Nullable forumPost = SolarSchoolConfig.Instance.GetForumPost(postId);
 		if (!forumPost.HasValue)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Forum] 论坛楼层配置缺失", new ReadOnlySpan<(string, object)>(("postId", (object)postId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Forum] 论坛楼层配置缺失", new ReadOnlySpan<(string, object)>(("postId", (object)postId)));
 			return;
 		}
 		LguiUtil instance = LguiUtil.Instance;

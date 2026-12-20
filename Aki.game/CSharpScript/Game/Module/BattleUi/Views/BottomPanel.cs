@@ -29,7 +29,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateBossBuffNumItem_003Ed__51 : IAsyncStateMachine
+	private struct _003CCreateBossBuffNumItem_003Ed__52 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -73,7 +73,7 @@ public class BottomPanel : BattleChildViewPanel
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BossBuffNumItem>, _003CCreateBossBuffNumItem_003Ed__51>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BossBuffNumItem>, _003CCreateBossBuffNumItem_003Ed__52>(ref val, ref this);
 							return;
 						}
 						goto IL_00a0;
@@ -142,7 +142,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitializeAsync_003Ed__18 : IAsyncStateMachine
+	private struct _003CInitializeAsync_003Ed__19 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -196,7 +196,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__18>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CInitializeAsync_003Ed__19>(ref val2, ref this);
 						return;
 					}
 				}
@@ -247,7 +247,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewElementBallItemAsync_003Ed__25 : IAsyncStateMachine
+	private struct _003CNewElementBallItemAsync_003Ed__26 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -281,7 +281,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ConcertoResponseItem>, _003CNewElementBallItemAsync_003Ed__25>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ConcertoResponseItem>, _003CNewElementBallItemAsync_003Ed__26>(ref val, ref this);
 						return;
 					}
 				}
@@ -326,7 +326,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewFlagChallengeTempExpViewAsync_003Ed__47 : IAsyncStateMachine
+	private struct _003CNewFlagChallengeTempExpViewAsync_003Ed__48 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -368,7 +368,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FlagChallengeTempExpView>, _003CNewFlagChallengeTempExpViewAsync_003Ed__47>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<FlagChallengeTempExpView>, _003CNewFlagChallengeTempExpViewAsync_003Ed__48>(ref val, ref this);
 						return;
 					}
 					goto IL_0095;
@@ -411,7 +411,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewHonamiStoryViewAsync_003Ed__29 : IAsyncStateMachine
+	private struct _003CNewHonamiStoryViewAsync_003Ed__30 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -473,7 +473,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<HonamiStoryView>, _003CNewHonamiStoryViewAsync_003Ed__29>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<HonamiStoryView>, _003CNewHonamiStoryViewAsync_003Ed__30>(ref val, ref this);
 						return;
 					}
 					goto IL_0096;
@@ -495,7 +495,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 1);
 						_003C_003Eu__2 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<HonamiStoryMainQuestView>, _003CNewHonamiStoryViewAsync_003Ed__29>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<HonamiStoryMainQuestView>, _003CNewHonamiStoryViewAsync_003Ed__30>(ref val2, ref this);
 						return;
 					}
 					goto IL_012c;
@@ -535,7 +535,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewMoraleTempExpViewAsync_003Ed__44 : IAsyncStateMachine
+	private struct _003CNewMoraleTempExpViewAsync_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -577,7 +577,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MoraleTempExpView>, _003CNewMoraleTempExpViewAsync_003Ed__44>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<MoraleTempExpView>, _003CNewMoraleTempExpViewAsync_003Ed__45>(ref val, ref this);
 						return;
 					}
 					goto IL_0095;
@@ -620,7 +620,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewRoleBuffViewAsync_003Ed__26 : IAsyncStateMachine
+	private struct _003CNewRoleBuffViewAsync_003Ed__27 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -654,7 +654,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RoleBuffView>, _003CNewRoleBuffViewAsync_003Ed__26>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RoleBuffView>, _003CNewRoleBuffViewAsync_003Ed__27>(ref val, ref this);
 						return;
 					}
 				}
@@ -699,7 +699,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewRoleStateViewAsync_003Ed__24 : IAsyncStateMachine
+	private struct _003CNewRoleStateViewAsync_003Ed__25 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -733,7 +733,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RoleStateView>, _003CNewRoleStateViewAsync_003Ed__24>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RoleStateView>, _003CNewRoleStateViewAsync_003Ed__25>(ref val, ref this);
 						return;
 					}
 				}
@@ -778,7 +778,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewRoleTopBuffViewAsync_003Ed__28 : IAsyncStateMachine
+	private struct _003CNewRoleTopBuffViewAsync_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -812,7 +812,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RoleUniqueBuffView>, _003CNewRoleTopBuffViewAsync_003Ed__28>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<RoleUniqueBuffView>, _003CNewRoleTopBuffViewAsync_003Ed__29>(ref val, ref this);
 						return;
 					}
 				}
@@ -857,7 +857,7 @@ public class BottomPanel : BattleChildViewPanel
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CNewSpecialEnergyBarAsync_003Ed__27 : IAsyncStateMachine
+	private struct _003CNewSpecialEnergyBarAsync_003Ed__28 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -891,7 +891,7 @@ public class BottomPanel : BattleChildViewPanel
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<SpecialEnergyBarContainer>, _003CNewSpecialEnergyBarAsync_003Ed__27>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<SpecialEnergyBarContainer>, _003CNewSpecialEnergyBarAsync_003Ed__28>(ref val, ref this);
 						return;
 					}
 				}
@@ -970,6 +970,11 @@ public class BottomPanel : BattleChildViewPanel
 
 	private readonly List<(int HandleId, int EntityId, EBossBuffNumMode Mode, bool IsAdd)> PendingBossBuffCues = new List<(int, int, EBossBuffNumMode, bool)>();
 
+	protected override void OnStart()
+	{
+		UseRenderableOnStart();
+	}
+
 	protected override void OnRegisterComponent()
 	{
 		int num = 7;
@@ -993,17 +998,17 @@ public class BottomPanel : BattleChildViewPanel
 		ComponentRegisterInfos = list;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CInitializeAsync_003Ed__19))]
 	public override UniTask InitializeAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitializeAsync_003Ed__18 obj = default;
+		_003CInitializeAsync_003Ed__19 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitializeAsync_003Ed__19>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1046,87 +1051,87 @@ public class BottomPanel : BattleChildViewPanel
 		BossBuffNumItem?.Tick(delta);
 	}
 
-	[AsyncStateMachine(typeof(_003CNewRoleStateViewAsync_003Ed__24))]
+	[AsyncStateMachine(typeof(_003CNewRoleStateViewAsync_003Ed__25))]
 	private UniTask NewRoleStateViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewRoleStateViewAsync_003Ed__24 obj = default;
+		_003CNewRoleStateViewAsync_003Ed__25 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewRoleStateViewAsync_003Ed__24>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewRoleStateViewAsync_003Ed__25>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewElementBallItemAsync_003Ed__25))]
+	[AsyncStateMachine(typeof(_003CNewElementBallItemAsync_003Ed__26))]
 	private UniTask NewElementBallItemAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewElementBallItemAsync_003Ed__25 obj = default;
+		_003CNewElementBallItemAsync_003Ed__26 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewElementBallItemAsync_003Ed__25>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewElementBallItemAsync_003Ed__26>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewRoleBuffViewAsync_003Ed__26))]
+	[AsyncStateMachine(typeof(_003CNewRoleBuffViewAsync_003Ed__27))]
 	private UniTask NewRoleBuffViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewRoleBuffViewAsync_003Ed__26 obj = default;
+		_003CNewRoleBuffViewAsync_003Ed__27 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewRoleBuffViewAsync_003Ed__26>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewRoleBuffViewAsync_003Ed__27>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewSpecialEnergyBarAsync_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CNewSpecialEnergyBarAsync_003Ed__28))]
 	private UniTask NewSpecialEnergyBarAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewSpecialEnergyBarAsync_003Ed__27 obj = default;
+		_003CNewSpecialEnergyBarAsync_003Ed__28 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewSpecialEnergyBarAsync_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewSpecialEnergyBarAsync_003Ed__28>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewRoleTopBuffViewAsync_003Ed__28))]
+	[AsyncStateMachine(typeof(_003CNewRoleTopBuffViewAsync_003Ed__29))]
 	private UniTask NewRoleTopBuffViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewRoleTopBuffViewAsync_003Ed__28 obj = default;
+		_003CNewRoleTopBuffViewAsync_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewRoleTopBuffViewAsync_003Ed__28>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewRoleTopBuffViewAsync_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewHonamiStoryViewAsync_003Ed__29))]
+	[AsyncStateMachine(typeof(_003CNewHonamiStoryViewAsync_003Ed__30))]
 	private UniTask NewHonamiStoryViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewHonamiStoryViewAsync_003Ed__29 obj = default;
+		_003CNewHonamiStoryViewAsync_003Ed__30 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewHonamiStoryViewAsync_003Ed__29>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewHonamiStoryViewAsync_003Ed__30>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1351,17 +1356,17 @@ public class BottomPanel : BattleChildViewPanel
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CNewMoraleTempExpViewAsync_003Ed__44))]
+	[AsyncStateMachine(typeof(_003CNewMoraleTempExpViewAsync_003Ed__45))]
 	private UniTask NewMoraleTempExpViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewMoraleTempExpViewAsync_003Ed__44 obj = default;
+		_003CNewMoraleTempExpViewAsync_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewMoraleTempExpViewAsync_003Ed__44>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewMoraleTempExpViewAsync_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1410,17 +1415,17 @@ public class BottomPanel : BattleChildViewPanel
 		return null;
 	}
 
-	[AsyncStateMachine(typeof(_003CNewFlagChallengeTempExpViewAsync_003Ed__47))]
+	[AsyncStateMachine(typeof(_003CNewFlagChallengeTempExpViewAsync_003Ed__48))]
 	private UniTask NewFlagChallengeTempExpViewAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CNewFlagChallengeTempExpViewAsync_003Ed__47 obj = default;
+		_003CNewFlagChallengeTempExpViewAsync_003Ed__48 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CNewFlagChallengeTempExpViewAsync_003Ed__47>(ref obj);
+		obj._003C_003Et__builder.Start<_003CNewFlagChallengeTempExpViewAsync_003Ed__48>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1467,17 +1472,17 @@ public class BottomPanel : BattleChildViewPanel
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateBossBuffNumItem_003Ed__51))]
+	[AsyncStateMachine(typeof(_003CCreateBossBuffNumItem_003Ed__52))]
 	private UniTask CreateBossBuffNumItem()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateBossBuffNumItem_003Ed__51 obj = default;
+		_003CCreateBossBuffNumItem_003Ed__52 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateBossBuffNumItem_003Ed__51>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateBossBuffNumItem_003Ed__52>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

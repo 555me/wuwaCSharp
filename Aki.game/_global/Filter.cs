@@ -57,11 +57,11 @@ public abstract class Filter<T>
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("target", target);
 				buffer[1] = ("error", ex2);
-				instance.ErrorWithStack((ELogModule)254, (ELogAuthor)73, "业务层执行过滤器的判定标准的时候异常", ex2, (ReadOnlySpan<(string, object)>)buffer);
+				instance.ErrorWithStack((ELogModule)257, (ELogAuthor)73, "业务层执行过滤器的判定标准的时候异常", ex2, (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)254, (ELogAuthor)73, "业务层执行过滤器的判定标准的时候异常, 并且捕获的不是Error", new ReadOnlySpan<(string, object)>(("target", (object)target)));
+				Log.Instance.Error((ELogModule)257, (ELogAuthor)73, "业务层执行过滤器的判定标准的时候异常, 并且捕获的不是Error", new ReadOnlySpan<(string, object)>(("target", (object)target)));
 			}
 		}
 		return false;

@@ -827,6 +827,19 @@ public struct Buff : IFlatbufferObject
 		}
 	}
 
+	public int RemoveBuffWithTags2Length
+	{
+		get
+		{
+			int num = __p.__offset(130);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -1397,6 +1410,16 @@ public struct Buff : IFlatbufferObject
 		return __p.__string(__p.__vector(num) + j * 4);
 	}
 
+	public string RemoveBuffWithTags2(int j)
+	{
+		int num = __p.__offset(130);
+		if (num == 0)
+		{
+			return null;
+		}
+		return __p.__string(__p.__vector(num) + j * 4);
+	}
+
 	public string[] ApplicationSourceTagIgnores()
 	{
 		return ApplicationSourceTagIgnoresIter().ToArray();
@@ -1916,6 +1939,24 @@ public struct Buff : IFlatbufferObject
 		for (int i = 0; i < length; i++)
 		{
 			string text = RemoveBuffWithTags(i);
+			if (text != null)
+			{
+				yield return text;
+			}
+		}
+	}
+
+	public string[] RemoveBuffWithTags2()
+	{
+		return RemoveBuffWithTags2Iter().ToArray();
+	}
+
+	public IEnumerable<string> RemoveBuffWithTags2Iter()
+	{
+		int length = RemoveBuffWithTags2Length;
+		for (int i = 0; i < length; i++)
+		{
+			string text = RemoveBuffWithTags2(i);
 			if (text != null)
 			{
 				yield return text;

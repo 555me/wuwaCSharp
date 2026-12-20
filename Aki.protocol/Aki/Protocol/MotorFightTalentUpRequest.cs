@@ -11,7 +11,7 @@ public sealed class MotorFightTalentUpRequest : IMessage<MotorFightTalentUpReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TalentIdFieldNumber = 9;
+	public const int TalentIdFieldNumber = 6;
 
 	private int talentId_;
 
@@ -126,7 +126,7 @@ public sealed class MotorFightTalentUpRequest : IMessage<MotorFightTalentUpReque
 	{
 		if (TalentId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(TalentId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MotorFightTalentUpRequest : IMessage<MotorFightTalentUpReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

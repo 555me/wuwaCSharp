@@ -13,13 +13,13 @@ public sealed class DangoBrawlScoreRewardRequest : IMessage<DangoBrawlScoreRewar
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 2;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int ScoreIdsFieldNumber = 12;
+	public const int ScoreIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_scoreIds_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_scoreIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> scoreIds_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class DangoBrawlScoreRewardRequest : IMessage<DangoBrawlScoreRewar
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActivityId);
 		}
 		scoreIds_.WriteTo(ref output, _repeated_scoreIds_codec);
@@ -205,11 +205,11 @@ public sealed class DangoBrawlScoreRewardRequest : IMessage<DangoBrawlScoreRewar
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 96u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 96u:
-			case 98u:
+			case 120u:
+			case 122u:
 				scoreIds_.AddEntriesFrom(ref input, _repeated_scoreIds_codec);
 				break;
 			}

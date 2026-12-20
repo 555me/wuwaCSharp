@@ -13,13 +13,13 @@ public sealed class RoverRogueCurrencyNotify : IMessage<RoverRogueCurrencyNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResurrectionRestFieldNumber = 1;
+	public const int ResurrectionRestFieldNumber = 6;
 
 	private int resurrectionRest_;
 
-	public const int ItemDataFieldNumber = 13;
+	public const int ItemDataFieldNumber = 8;
 
-	private static readonly FieldCodec<RoverRogueItemCurrencyData> _repeated_itemData_codec = FieldCodec.ForMessage<RoverRogueItemCurrencyData>(106u, RoverRogueItemCurrencyData.Parser);
+	private static readonly FieldCodec<RoverRogueItemCurrencyData> _repeated_itemData_codec = FieldCodec.ForMessage<RoverRogueItemCurrencyData>(66u, RoverRogueItemCurrencyData.Parser);
 
 	private readonly RepeatedField<RoverRogueItemCurrencyData> itemData_ = new RepeatedField<RoverRogueItemCurrencyData>();
 
@@ -144,7 +144,7 @@ public sealed class RoverRogueCurrencyNotify : IMessage<RoverRogueCurrencyNotify
 	{
 		if (ResurrectionRest != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ResurrectionRest);
 		}
 		itemData_.WriteTo(ref output, _repeated_itemData_codec);
@@ -205,10 +205,10 @@ public sealed class RoverRogueCurrencyNotify : IMessage<RoverRogueCurrencyNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 48u:
 				ResurrectionRest = input.ReadInt32();
 				break;
-			case 106u:
+			case 66u:
 				itemData_.AddEntriesFrom(ref input, _repeated_itemData_codec);
 				break;
 			}

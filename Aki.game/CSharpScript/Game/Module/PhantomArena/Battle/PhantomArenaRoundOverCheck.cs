@@ -39,7 +39,7 @@ public class PhantomArenaRoundOverCheck
 		Proxy.HideRoundOverEffect();
 		if (Proxy.CheckRepeatCondition())
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "PhantomArenaRoundOverCheck检测无操作条件满足", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "PhantomArenaRoundOverCheck检测无操作条件满足", default(ReadOnlySpan<(string, object)>));
 			TimerHandle = TimerSystem.GameplayTimeInstance.Delay((TTimerAction)((float _) =>
 			{
 				HasAnyOperationInternal = false;
@@ -49,7 +49,7 @@ public class PhantomArenaRoundOverCheck
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "PhantomArenaRoundOverCheck检测无操作条件不满足", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "PhantomArenaRoundOverCheck检测无操作条件不满足", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

@@ -157,6 +157,18 @@ public class EntityStateComponent : IComponentBase
 
 	public virtual string? PrefabPerformanceType => Instance.PrefabPerformanceType;
 
+	public virtual bool? StopTickOutOfAoi
+	{
+		get
+		{
+			if ((Instance.NullMask & 0x20) == 0)
+			{
+				return null;
+			}
+			return Instance.StopTickOutOfAoi;
+		}
+	}
+
 	public static EntityStateComponent Create(IEntityStateComponent? instance)
 	{
 		if (!instance.HasValue)

@@ -23,5 +23,7 @@ public enum WorldTeamLeaveReason
 	[OriginalName("XboxaccountLogin")]
 	XboxaccountLogin,
 	[OriginalName("InstPlayEnd")]
-	InstPlayEnd
+	InstPlayEnd,
+	[OriginalName("KickOutOnSettleReLogin")]
+	KickOutOnSettleReLogin
 }

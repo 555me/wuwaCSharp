@@ -42,5 +42,8 @@ public enum ECharMoveState
 	MechHover,
 	MechJetFlight,
 	Diving,
-	FlowerFlying
+	FlowerFlying,
+	BudClimbing,
+	MechHoverMoving,
+	MechHoverMoveStop
 }

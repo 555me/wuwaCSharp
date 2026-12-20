@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Character.BaseCharacter;
+using CSharpScript.Core.Net;
 using CSharpScript.Game;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Plot;
@@ -30,13 +31,21 @@ public class GameBudgetController : ControllerBase
 		}
 	}
 
+	public bool IsHighSpeedModeActive => CurrentMode is GameBudgetHighSpeedMode;
+
 	public static GameBudgetController Instance => _Instance;
 
 	protected override bool OnInit()
 	{
+		GameBudgetInterfaceController instance = GameBudgetInterfaceController.Instance;
+		bool useOnceBuckets = instance.UseOnceBuckets;
+		CreatureController instance2 = CreatureController.Instance;
+		instance.StartOnceEntityPolicy((Func<NetOnceBudgetClass>)AoiController.Instance.QueryNextBudgetClass, (Func<int>)instance2.GetClientEntityStreamingRemovalCount, (Action)instance2.ConsumeClientEntityStreamingRemoval);
 		GameBudgetModes.Add((EGameBudgetMode)1, new GameBudgetNormalMode());
 		GameBudgetModes.Add((EGameBudgetMode)2, new GameBudgetPlotMode());
 		GameBudgetModes.Add((EGameBudgetMode)3, new GameBudgetStreamingSourceMode());
+		GameBudgetModes.Add((EGameBudgetMode)4, new GameBudgetMotorcycleHighSpeedMode(useOnceBuckets));
+		GameBudgetModes.Add((EGameBudgetMode)5, new GameBudgetMechaHighSpeedMode(useOnceBuckets));
 		EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, OnChangeRoleRefreshGameBudgetCenterRole);
 		EventSystem.Instance.Add<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnCameraModelChange);
 		return ((ControllerBase)this).OnInit();
@@ -44,6 +53,7 @@ public class GameBudgetController : ControllerBase
 
 	protected override bool OnClear()
 	{
+		GameBudgetInterfaceController.Instance.StopOnceEntityPolicy();
 		EventSystem.Instance.Remove(EEventName.OnChangeRole, (Delegate)new Action<EntityHandle, EntityHandle>(OnChangeRoleRefreshGameBudgetCenterRole));
 		EventSystem.Instance.Remove<ECustomCameraMode, ECustomCameraMode?, string>(EEventName.CameraModeChanged, OnCameraModelChange);
 		ClearStack();
@@ -268,6 +278,17 @@ public class GameBudgetController : ControllerBase
 			}
 		}
 		GameBudgetInterfaceController.Instance.OnChangeCenterRole(centerActor, val);
+	}
+
+	public void ExitMode(EGameBudgetMode modeEnum)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		GameBudgetMode mode = GetMode(modeEnum);
+		if (mode != null)
+		{
+			ExitMode(new GameBudgetModeToken(modeEnum, mode.LatestTokenId));
+		}
 	}
 
 	public static GameBudgetController GetOrCreateInstance()

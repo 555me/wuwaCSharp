@@ -13,17 +13,17 @@ public sealed class ApplySceneClientEntityIncIdResponse : IMessage<ApplySceneCli
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int InstIdFieldNumber = 15;
+	public const int InstIdFieldNumber = 14;
 
 	private int instId_;
 
-	public const int ClientEntityInfoFieldNumber = 13;
+	public const int ClientEntityInfoFieldNumber = 1;
 
-	private static readonly FieldCodec<ClientEntityInfoPb> _repeated_clientEntityInfo_codec = FieldCodec.ForMessage<ClientEntityInfoPb>(106u, ClientEntityInfoPb.Parser);
+	private static readonly FieldCodec<ClientEntityInfoPb> _repeated_clientEntityInfo_codec = FieldCodec.ForMessage<ClientEntityInfoPb>(10u, ClientEntityInfoPb.Parser);
 
 	private readonly RepeatedField<ClientEntityInfoPb> clientEntityInfo_ = new RepeatedField<ClientEntityInfoPb>();
 
@@ -169,15 +169,15 @@ public sealed class ApplySceneClientEntityIncIdResponse : IMessage<ApplySceneCli
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		clientEntityInfo_.WriteTo(ref output, _repeated_clientEntityInfo_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
-		clientEntityInfo_.WriteTo(ref output, _repeated_clientEntityInfo_codec);
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(InstId);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class ApplySceneClientEntityIncIdResponse : IMessage<ApplySceneCli
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 106u:
+			case 10u:
 				clientEntityInfo_.AddEntriesFrom(ref input, _repeated_clientEntityInfo_codec);
 				break;
-			case 120u:
+			case 32u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 112u:
 				InstId = input.ReadInt32();
 				break;
 			}

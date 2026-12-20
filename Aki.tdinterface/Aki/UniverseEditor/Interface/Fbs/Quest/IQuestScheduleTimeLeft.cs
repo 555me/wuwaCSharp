@@ -87,11 +87,6 @@ public struct IQuestScheduleTimeLeft : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IQuestScheduleTimeLeft GetRootAsIQuestScheduleTimeLeft(ByteBuffer _bb)
 	{
 		return GetRootAsIQuestScheduleTimeLeft(_bb, default);
@@ -113,88 +108,5 @@ public struct IQuestScheduleTimeLeft : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IQuestScheduleTimeLeft> CreateIQuestScheduleTimeLeft(FlatBufferBuilder builder, EQuestScheduleType Type = EQuestScheduleType.None, ETimerType TimerType = ETimerType.CountDownChallenge, int TimeLeft = 0, ETimeLeftIconType IconType = ETimeLeftIconType.AkiWorld, bool ShowTime = false, byte NullMask = 0)
-	{
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(6);
-		AddTimeLeft(builder, TimeLeft);
-		AddNullMask(builder, NullMask);
-		AddShowTime(builder, ShowTime);
-		AddIconType(builder, IconType);
-		AddTimerType(builder, TimerType);
-		AddType(builder, Type);
-		return EndIQuestScheduleTimeLeft(builder);
-	}
-
-	public static void StartIQuestScheduleTimeLeft(FlatBufferBuilder builder)
-	{
-		builder.StartTable(6);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EQuestScheduleType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTimerType(FlatBufferBuilder builder, ETimerType timerType)
-	{
-		builder.AddByte(1, (byte)timerType, (byte)0);
-	}
-
-	public static void AddTimeLeft(FlatBufferBuilder builder, int timeLeft)
-	{
-		builder.AddInt(2, timeLeft, 0);
-	}
-
-	public static void AddIconType(FlatBufferBuilder builder, ETimeLeftIconType iconType)
-	{
-		builder.AddByte(3, (byte)iconType, (byte)0);
-	}
-
-	public static void AddShowTime(FlatBufferBuilder builder, bool showTime)
-	{
-		builder.AddBool(4, showTime, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(5, nullMask, (byte)0);
-	}
-
-	public static Offset<IQuestScheduleTimeLeft> EndIQuestScheduleTimeLeft(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IQuestScheduleTimeLeft>(builder.EndTable());
-	}
-
-	public IQuestScheduleTimeLeftT UnPack()
-	{
-		IQuestScheduleTimeLeftT questScheduleTimeLeftT = new IQuestScheduleTimeLeftT();
-		UnPackTo(questScheduleTimeLeftT);
-		return questScheduleTimeLeftT;
-	}
-
-	public void UnPackTo(IQuestScheduleTimeLeftT _o)
-	{
-		_o.Type = Type;
-		_o.TimerType = TimerType;
-		_o.TimeLeft = TimeLeft;
-		_o.IconType = IconType;
-		_o.ShowTime = ShowTime;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IQuestScheduleTimeLeft> Pack(FlatBufferBuilder builder, IQuestScheduleTimeLeftT _o)
-	{
-		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIQuestScheduleTimeLeft(builder, _o.Type, _o.TimerType, _o.TimeLeft, _o.IconType, _o.ShowTime, _o.NullMask);
 	}
 }

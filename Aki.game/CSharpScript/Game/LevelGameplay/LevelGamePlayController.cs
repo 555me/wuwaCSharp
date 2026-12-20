@@ -10,6 +10,7 @@ using Aki.TDConfigMgr.Component;
 using AkiClient.Game.Aki.CreatureTools;
 using CSharpScript.Core.Framework;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.LevelGamePlay.Common;
 using CSharpScript.Game.Module.GenericPrompt;
 using CSharpScript.Game.NewWorld.Character.Common.Component;
 using CSharpScript.Game.NewWorld.Common.Component;
@@ -81,7 +82,7 @@ public class LevelGamePlayController : ControllerBase
 					levelGamePlayController.TreasureBoxRequestCache[entityId] = true;
 					GetRewardTreasureBoxRequest val2 = GetRewardTreasureBoxRequest.Create();
 					val2.EntityId = MathUtils.Instance.NumberToLong(CreatureModel.Instance.GetCreatureDataId(entityId));
-					val = Net.Instance.CallAsync((ERequestMessageId)20848, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)23897, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -105,7 +106,7 @@ public class LevelGamePlayController : ControllerBase
 					ErrorCode errorCode = val3.ErrorCode;
 					if ((int)errorCode != 0 && (int)errorCode != 600073)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)23102);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)20278);
 						result = false;
 					}
 					else
@@ -235,15 +236,16 @@ public class LevelGamePlayController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)20031, (Action<IMessage, CallbackStatus>)EntityCommonTagNotify);
-		Net.Instance.Register((ENotifyMessageId)18961, (Action<IMessage, CallbackStatus>)ThrowDamageNotify);
-		Net.Instance.Register((ENotifyMessageId)25864, (Action<IMessage, CallbackStatus>)SneakGameStateNotify);
-		Net.Instance.Register((ENotifyMessageId)19828, (Action<IMessage, CallbackStatus>)OnElevatorMoveNotify);
-		Net.Instance.Register((ENotifyMessageId)26906, (Action<IMessage, CallbackStatus>)OnEnableNearbyTrackingNotify);
+		Net.Instance.Register((ENotifyMessageId)17049, (Action<IMessage, CallbackStatus>)EntityCommonTagNotify);
+		Net.Instance.Register((ENotifyMessageId)16348, (Action<IMessage, CallbackStatus>)ThrowDamageNotify);
+		Net.Instance.Register((ENotifyMessageId)24907, (Action<IMessage, CallbackStatus>)SneakGameStateNotify);
+		Net.Instance.Register((ENotifyMessageId)17353, (Action<IMessage, CallbackStatus>)OnElevatorMoveNotify);
+		Net.Instance.Register((ENotifyMessageId)20336, (Action<IMessage, CallbackStatus>)OnEnableNearbyTrackingNotify);
 		ChairPresentationNet.Register();
 		EventSystem.Instance.Add<int, int>(EEventName.OnSceneItemVisionCaptureAdd, HandleVisionCaptureAdd);
 		EventSystem.Instance.Add<int, int>(EEventName.OnSceneItemVisionCaptureRemove, HandleVisionCaptureRemove);
 		EventSystem.Instance.Add<int, int>(EEventName.OnSceneItemVisionCaptureAddFinish, HandleVisionCaptureAddFinish);
+		EventSystem.Instance.Add<int, int, bool>(EEventName.CharUseSkill, FishSchoolAttackBridge.OnCharUseSkill);
 		TreasureBoxRequestCache = new Dictionary<int, bool>();
 		((ControllerBase)this).InitTickOptimize(2, 4);
 		return true;
@@ -251,15 +253,16 @@ public class LevelGamePlayController : ControllerBase
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20031);
-		Net.Instance.UnRegister((ENotifyMessageId)18961);
-		Net.Instance.UnRegister((ENotifyMessageId)25864);
-		Net.Instance.UnRegister((ENotifyMessageId)19828);
-		Net.Instance.UnRegister((ENotifyMessageId)26906);
+		Net.Instance.UnRegister((ENotifyMessageId)17049);
+		Net.Instance.UnRegister((ENotifyMessageId)16348);
+		Net.Instance.UnRegister((ENotifyMessageId)24907);
+		Net.Instance.UnRegister((ENotifyMessageId)17353);
+		Net.Instance.UnRegister((ENotifyMessageId)20336);
 		ChairPresentationNet.UnRegister();
 		EventSystem.Instance.Remove<int, int>(EEventName.OnSceneItemVisionCaptureAdd, HandleVisionCaptureAdd);
 		EventSystem.Instance.Remove<int, int>(EEventName.OnSceneItemVisionCaptureRemove, HandleVisionCaptureRemove);
 		EventSystem.Instance.Remove<int, int>(EEventName.OnSceneItemVisionCaptureAddFinish, HandleVisionCaptureAddFinish);
+		EventSystem.Instance.Remove<int, int, bool>(EEventName.CharUseSkill, FishSchoolAttackBridge.OnCharUseSkill);
 		TreasureBoxRequestCache = null;
 		return true;
 	}
@@ -315,7 +318,7 @@ public class LevelGamePlayController : ControllerBase
 		ThrowDamageRequest val = ThrowDamageRequest.Create();
 		val.EntityId = CreatureModel.Instance.GetCreatureDataId(entityId);
 		val.CalculateId = damageId;
-		Net.Instance.Call((ERequestMessageId)25936, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24649, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -331,7 +334,7 @@ public class LevelGamePlayController : ControllerBase
 			ErrorCode errorCode = val2.ErrorCode;
 			if ((int)errorCode != 0 && (int)errorCode != 700121 && (int)errorCode != 800009)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)16431);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20234);
 			}
 		}), 0);
 	}
@@ -342,7 +345,7 @@ public class LevelGamePlayController : ControllerBase
 		BeControlledThrowRequest val = BeControlledThrowRequest.Create();
 		val.EntityId = MathUtils.Instance.NumberToLong(CreatureModel.Instance.GetCreatureDataId(entityId));
 		val.ControlState = state;
-		Net.Instance.Call((ERequestMessageId)25094, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24824, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -356,7 +359,7 @@ public class LevelGamePlayController : ControllerBase
 			ErrorCode errorCode = val2.ErrorCode;
 			if ((int)errorCode != 0 && (int)errorCode != 1000055)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)16431);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)20234);
 			}
 		}), 0);
 	}
@@ -383,7 +386,7 @@ public class LevelGamePlayController : ControllerBase
 		val.EntityId = MathUtils.Instance.NumberToLong(CreatureModel.Instance.GetCreatureDataId(entityId));
 		val.TagState = elevatorFloor;
 		val.State = state;
-		Net.Instance.Call((ERequestMessageId)22336, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)Response, 0);
+		Net.Instance.Call((ERequestMessageId)16801, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)Response, 0);
 		void Response(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -401,7 +404,7 @@ public class LevelGamePlayController : ControllerBase
 				ErrorCode errorCode = val2.ErrorCode;
 				if ((int)errorCode != 0 && (int)errorCode != 900009)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)19002);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)28228);
 				}
 			}
 		}
@@ -415,7 +418,7 @@ public class LevelGamePlayController : ControllerBase
 		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Expected I4, but got Unknown
+		//IL_0082: Expected I4, but got Unknown
 		ElevatorMoveNotify val = (ElevatorMoveNotify)msg;
 		long entityId = val.EntityId;
 		EntityHandle entity = CreatureModel.Instance.GetEntity(entityId);
@@ -434,7 +437,7 @@ public class LevelGamePlayController : ControllerBase
 				LiftMoveTypeTeleportPb moveTeleport = val.MoveType.MoveTeleport;
 				if (moveTeleport == null)
 				{
-					Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "MoveToTargetFloorByTeleport Failed, MoveTeleport is undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)val.EntityId)));
+					Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "MoveToTargetFloorByTeleport Failed, MoveTeleport is undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)val.EntityId)));
 				}
 				else
 				{
@@ -447,7 +450,7 @@ public class LevelGamePlayController : ControllerBase
 				LiftMoveTypeCustomSpeedPb customSpeed = val.MoveType.CustomSpeed;
 				if (customSpeed == null)
 				{
-					Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "MoveToTargetFloorByCurve Failed, CustomSpeed is undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)val.EntityId)));
+					Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "MoveToTargetFloorByCurve Failed, CustomSpeed is undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)val.EntityId)));
 				}
 				else
 				{
@@ -455,6 +458,9 @@ public class LevelGamePlayController : ControllerBase
 				}
 				break;
 			}
+			case (LiftMoveType)3L:
+				component.MoveToTargetFloor(val.Location, "ServerNotify", circular: true);
+				break;
 			default:
 				component.MoveToTargetFloor(val.Location, "ServerNotify");
 				break;
@@ -462,7 +468,7 @@ public class LevelGamePlayController : ControllerBase
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)36, "OnElevatorMoveNotify No Entity", new ReadOnlySpan<(string, object)>(("id", (object)val.EntityId)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)36, "OnElevatorMoveNotify No Entity", new ReadOnlySpan<(string, object)>(("id", (object)val.EntityId)));
 		}
 	}
 
@@ -522,7 +528,7 @@ public class LevelGamePlayController : ControllerBase
 	{
 		FollowTrackRequest val = FollowTrackRequest.Create();
 		val.EntityId = entityId;
-		Net.Instance.Call((ERequestMessageId)25969, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)28607, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Expected Obj, but got Unknown
@@ -534,7 +540,7 @@ public class LevelGamePlayController : ControllerBase
 	{
 		EntityBuffProducerRequest val = EntityBuffProducerRequest.Create();
 		val.BuffConsumerId = consumerId;
-		Net.Instance.Call((ERequestMessageId)18892, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)25804, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Expected Obj, but got Unknown
@@ -552,7 +558,7 @@ public class LevelGamePlayController : ControllerBase
 		{
 			val.HitParts.AddRange((IEnumerable<string>)hitParts);
 		}
-		Net.Instance.Call((ERequestMessageId)20478, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)15970, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Expected Obj, but got Unknown
@@ -590,7 +596,7 @@ public class LevelGamePlayController : ControllerBase
 	{
 		EntityAdsorbRequest val = EntityAdsorbRequest.Create();
 		val.EntityId = entityId;
-		Net.Instance.Call((ERequestMessageId)24232, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)15041, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Expected Obj, but got Unknown
@@ -610,7 +616,7 @@ public class LevelGamePlayController : ControllerBase
 			val.Data = CombatNet.Instance.CreateCombatCommon(num.Value);
 		}
 		val.Request = stateRequest;
-		Net.Instance.Call((ERequestMessageId)25917, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22243, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

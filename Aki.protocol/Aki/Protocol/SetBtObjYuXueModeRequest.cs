@@ -11,15 +11,15 @@ public sealed class SetBtObjYuXueModeRequest : IMessage<SetBtObjYuXueModeRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BtTypeFieldNumber = 5;
+	public const int BtTypeFieldNumber = 2;
 
 	private BtType btType_;
 
-	public const int BtObjIdFieldNumber = 10;
+	public const int BtObjIdFieldNumber = 1;
 
 	private int btObjId_;
 
-	public const int BtObjSettingFieldNumber = 1;
+	public const int BtObjSettingFieldNumber = 8;
 
 	private int btObjSetting_;
 
@@ -178,20 +178,20 @@ public sealed class SetBtObjYuXueModeRequest : IMessage<SetBtObjYuXueModeRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BtObjSetting != 0)
+		if (BtObjId != 0)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt32(BtObjSetting);
+			output.WriteInt32(BtObjId);
 		}
 		if (BtType != BtType.Invalid)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)BtType);
 		}
-		if (BtObjId != 0)
+		if (BtObjSetting != 0)
 		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(BtObjId);
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(BtObjSetting);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class SetBtObjYuXueModeRequest : IMessage<SetBtObjYuXueModeRequest
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				BtObjSetting = input.ReadInt32();
+				BtObjId = input.ReadInt32();
 				break;
-			case 40u:
+			case 16u:
 				BtType = (BtType)input.ReadEnum();
 				break;
-			case 80u:
-				BtObjId = input.ReadInt32();
+			case 64u:
+				BtObjSetting = input.ReadInt32();
 				break;
 			}
 		}

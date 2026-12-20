@@ -175,7 +175,7 @@ public class CharacterSkillTriggerComponent : EntityComponent, ISkillTableChange
 						SocketName = socketName
 					});
 				}
-			});
+			}, null, 0L);
 			if (num != -1)
 			{
 				TriggerComp.SetTriggerActive(num, active: true);

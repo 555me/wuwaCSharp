@@ -11,11 +11,11 @@ public sealed class RoleSkillViewRequest : IMessage<RoleSkillViewRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 7;
+	public const int RoleIdFieldNumber = 1;
 
 	private int roleId_;
 
-	public const int SkillIdFieldNumber = 3;
+	public const int SkillIdFieldNumber = 10;
 
 	private int skillId_;
 
@@ -151,15 +151,15 @@ public sealed class RoleSkillViewRequest : IMessage<RoleSkillViewRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SkillId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(SkillId);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(RoleId);
+		}
+		if (SkillId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoleSkillViewRequest : IMessage<RoleSkillViewRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				SkillId = input.ReadInt32();
-				break;
-			case 56u:
+			case 8u:
 				RoleId = input.ReadInt32();
+				break;
+			case 80u:
+				SkillId = input.ReadInt32();
 				break;
 			}
 		}

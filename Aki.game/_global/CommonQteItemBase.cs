@@ -464,7 +464,7 @@ public abstract class CommonQteItemBase<TContextType> : CommonQteItemBase where 
 
 	public override void PlayQteStart()
 	{
-		Log.Instance.Info((ELogModule)197, (ELogAuthor)68, "[CommonQteItemBase] PlayQteStart", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)200, (ELogAuthor)68, "[CommonQteItemBase] PlayQteStart", default(ReadOnlySpan<(string, object)>));
 		if (IsQtePlayStart || !IsQteActive || IsQteEnd || IsQtePause || CommonQteContext == null)
 		{
 			Log instance = Log.Instance;
@@ -474,7 +474,7 @@ public abstract class CommonQteItemBase<TContextType> : CommonQteItemBase where 
 			buffer[2] = ("IsQteEnd", IsQteEnd);
 			buffer[3] = ("IsQtePause", IsQtePause);
 			buffer[4] = ("CommonQteContext", CommonQteContext != null);
-			instance.Info((ELogModule)197, (ELogAuthor)68, "[CommonQteItemBase] PlayQteStart Failed", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)200, (ELogAuthor)68, "[CommonQteItemBase] PlayQteStart Failed", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -555,14 +555,14 @@ public abstract class CommonQteItemBase<TContextType> : CommonQteItemBase where 
 
 	protected virtual void TryApplyQteIcon(CommonQteContextBase context)
 	{
-		ULGUITexturePackerSpriteData val = context.Resource?.Icon;
+		ULGUISpriteData_BaseObject val = context.Resource?.Icon;
 		if (val != null)
 		{
 			OnRefreshIcon(val);
 		}
 	}
 
-	protected virtual void OnRefreshIcon(ULGUITexturePackerSpriteData sprite)
+	protected virtual void OnRefreshIcon(ULGUISpriteData_BaseObject sprite)
 	{
 	}
 

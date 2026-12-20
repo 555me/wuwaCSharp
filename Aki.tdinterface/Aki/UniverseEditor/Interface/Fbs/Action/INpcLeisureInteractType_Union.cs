@@ -7,5 +7,6 @@ public enum INpcLeisureInteractType_Union : byte
 	INpcSitDown,
 	INpcSwing,
 	INpcSwingGetUp,
-	INpcExitCurrentInteract
+	INpcExitCurrentInteract,
+	INpcBezierMove
 }

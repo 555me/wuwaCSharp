@@ -311,6 +311,18 @@ public class BehaviorTreeParseRegistry : Singleton
 			nodeType = EBTNodeType.Task,
 			parse = (object p, IParserContext c, IMontageConfigProvider? mp) => BehaviorTreeParamsUtils.Instance.ParseTsTaskDisableEntityLookAtParams(p, c)
 		});
+		RegisterNode(EBTNode.TsTaskPlayFlow, new IBTNodeParseEntry
+		{
+			classPath = "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/NPC/LevelAiTask/TsTaskPlayFlow.TsTaskPlayFlow_C",
+			nodeType = EBTNodeType.Task,
+			parse = (object p, IParserContext c, IMontageConfigProvider? mp) => BehaviorTreeParamsUtils.Instance.ParseTsTaskPlayFlowParams(p, c)
+		});
+		RegisterNode(EBTNode.TsTaskSendBattleTag, new IBTNodeParseEntry
+		{
+			classPath = "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/NPC/LevelAiTask/TsTaskSendBattleTag.TsTaskSendBattleTag_C",
+			nodeType = EBTNodeType.Task,
+			parse = (object p, IParserContext c, IMontageConfigProvider? mp) => BehaviorTreeParamsUtils.Instance.ParseTsTaskSendBattleTagParams(p, c)
+		});
 		RegisterNode(EBTNode.TsDecoratorCheck, new IBTNodeParseEntry
 		{
 			classPath = "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Decorator/Npc/LevelAiDecorator/TsDecoratorCheck.TsDecoratorCheck_C",
@@ -418,21 +430,23 @@ public class BehaviorTreeParseRegistry : Singleton
 	private void RegisterDefaultActionMappings()
 	{
 		RegisterActionMapping((EAction)40, EBTNode.TsTaskLog);
-		RegisterActionMapping((EAction)81, EBTNode.TsTaskBlackboardSetValues);
-		RegisterActionMapping((EAction)61, EBTNode.TsTaskPlayMontage);
-		RegisterActionMapping((EAction)364, EBTNode.TsTaskPlayWalkingOverlayMontage);
-		RegisterActionMapping((EAction)66, EBTNode.TsTaskPlayBubble);
-		RegisterActionMapping((EAction)65, EBTNode.TsTaskAddPlayBubble);
-		RegisterActionMapping((EAction)67, EBTNode.TsTaskClearPlayBubble);
-		RegisterActionMapping((EAction)52, EBTNode.TsTaskTurnToPosition);
-		RegisterActionMapping((EAction)53, EBTNode.TsTaskTurnToEntity);
-		RegisterActionMapping((EAction)139, EBTNode.TsTaskNpcLeisureInteract);
-		RegisterActionMapping((EAction)314, EBTNode.TsTaskMoveToTarget);
-		RegisterActionMapping((EAction)315, EBTNode.TsTaskEnterPatrolState);
-		RegisterActionMapping((EAction)91, EBTNode.TsTaskWait);
-		RegisterActionMapping((EAction)365, EBTNode.TsTaskChangeNpcAbpState);
-		RegisterActionMapping((EAction)339, EBTNode.TsTaskEnableEntityLookAt);
-		RegisterActionMapping((EAction)340, EBTNode.TsTaskDisableEntityLookAt);
+		RegisterActionMapping((EAction)83, EBTNode.TsTaskBlackboardSetValues);
+		RegisterActionMapping((EAction)62, EBTNode.TsTaskPlayMontage);
+		RegisterActionMapping((EAction)369, EBTNode.TsTaskPlayWalkingOverlayMontage);
+		RegisterActionMapping((EAction)68, EBTNode.TsTaskPlayBubble);
+		RegisterActionMapping((EAction)67, EBTNode.TsTaskAddPlayBubble);
+		RegisterActionMapping((EAction)69, EBTNode.TsTaskClearPlayBubble);
+		RegisterActionMapping((EAction)53, EBTNode.TsTaskTurnToPosition);
+		RegisterActionMapping((EAction)54, EBTNode.TsTaskTurnToEntity);
+		RegisterActionMapping((EAction)143, EBTNode.TsTaskNpcLeisureInteract);
+		RegisterActionMapping((EAction)319, EBTNode.TsTaskMoveToTarget);
+		RegisterActionMapping((EAction)320, EBTNode.TsTaskEnterPatrolState);
+		RegisterActionMapping((EAction)93, EBTNode.TsTaskWait);
+		RegisterActionMapping((EAction)370, EBTNode.TsTaskChangeNpcAbpState);
+		RegisterActionMapping((EAction)344, EBTNode.TsTaskEnableEntityLookAt);
+		RegisterActionMapping((EAction)345, EBTNode.TsTaskDisableEntityLookAt);
+		RegisterActionMapping((EAction)56, EBTNode.TsTaskPlayFlow);
+		RegisterActionMapping((EAction)129, EBTNode.TsTaskSendBattleTag);
 	}
 
 	private void RegisterDefaultConditionMappings()
@@ -445,7 +459,7 @@ public class BehaviorTreeParseRegistry : Singleton
 		RegisterConditionMapping((ECondition)21, EBTNode.TsDecoratorTimePeriodCheck);
 		RegisterConditionMapping((ECondition)23, EBTNode.TsDecoratorLevelPlayStateCheck);
 		RegisterConditionMapping((ECondition)31, EBTNode.TsDecoratorQuestStepStateCheck);
-		RegisterConditionMapping((ECondition)60, EBTNode.TsDecoratorDistanceCheck);
+		RegisterConditionMapping((ECondition)61, EBTNode.TsDecoratorDistanceCheck);
 	}
 
 	public static void CreateStaticDefaultValue()

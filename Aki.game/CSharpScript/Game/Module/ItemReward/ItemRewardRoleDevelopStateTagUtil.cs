@@ -9,7 +9,7 @@ public class ItemRewardRoleDevelopStateTagUtil
 {
 	private static EItemRequirementState? GetRewardExpItemDevelopUpgradeState(int itemId)
 	{
-		return (RoleDevelopModel.Instance as IRoleDevelopExpStateProvider)?.GetExpItemRequirementState?.Invoke(itemId);
+		return RoleDevelopModel.Instance?.GetExpItemRequirementState(itemId);
 	}
 
 	private static ERoleDevelopStateTagType? ConvertRequirementStateToTagType(EItemRequirementState? state)

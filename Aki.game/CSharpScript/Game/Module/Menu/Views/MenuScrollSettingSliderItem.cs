@@ -30,7 +30,7 @@ public class MenuScrollSettingSliderItem : MenuScrollSettingBaseItem
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshDetailSprite_003Ed__19 : IAsyncStateMachine
+	private struct _003CRefreshDetailSprite_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -74,7 +74,7 @@ public class MenuScrollSettingSliderItem : MenuScrollSettingBaseItem
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshDetailSprite_003Ed__19>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CRefreshDetailSprite_003Ed__20>(ref val, ref this);
 						return;
 					}
 					goto IL_0092;
@@ -114,6 +114,8 @@ public class MenuScrollSettingSliderItem : MenuScrollSettingBaseItem
 	}
 
 	private float DisableValue;
+
+	private bool IsSavingSliderValue;
 
 	protected override void OnRegisterComponent()
 	{
@@ -155,10 +157,10 @@ public class MenuScrollSettingSliderItem : MenuScrollSettingBaseItem
 
 	public override void Update(MenuData data, bool bGameSettingsUpdate)
 	{
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
 		Data = data;
 		RefreshTitle();
-		if (!bGameSettingsUpdate)
+		if (!bGameSettingsUpdate || !IsSavingSliderValue)
 		{
 			RefreshSlider();
 		}
@@ -241,7 +243,9 @@ public class MenuScrollSettingSliderItem : MenuScrollSettingBaseItem
 		GetText(2).SetText(sliderDisplayValue.ToString(), true);
 		if (fire)
 		{
+			IsSavingSliderValue = true;
 			FireSaveMenuChange(sliderDisplayValue);
+			IsSavingSliderValue = false;
 		}
 	}
 
@@ -306,17 +310,17 @@ public class MenuScrollSettingSliderItem : MenuScrollSettingBaseItem
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshDetailSprite_003Ed__19))]
+	[AsyncStateMachine(typeof(_003CRefreshDetailSprite_003Ed__20))]
 	public UniTask RefreshDetailSprite()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshDetailSprite_003Ed__19 obj = default;
+		_003CRefreshDetailSprite_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshDetailSprite_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshDetailSprite_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 }

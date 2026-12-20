@@ -13,9 +13,9 @@ public sealed class BatchSynthesisItemRequest : IMessage<BatchSynthesisItemReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BatchItemsFieldNumber = 14;
+	public const int BatchItemsFieldNumber = 7;
 
-	private static readonly FieldCodec<BatchItem> _repeated_batchItems_codec = FieldCodec.ForMessage<BatchItem>(114u, BatchItem.Parser);
+	private static readonly FieldCodec<BatchItem> _repeated_batchItems_codec = FieldCodec.ForMessage<BatchItem>(58u, BatchItem.Parser);
 
 	private readonly RepeatedField<BatchItem> batchItems_ = new RepeatedField<BatchItem>();
 
@@ -160,7 +160,7 @@ public sealed class BatchSynthesisItemRequest : IMessage<BatchSynthesisItemReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

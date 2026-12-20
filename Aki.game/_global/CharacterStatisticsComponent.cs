@@ -305,7 +305,7 @@ public class CharacterStatisticsComponent : EntityComponent, IStaticVariableRese
 		int baseRoleId = RoleConfig.Instance.GetBaseRoleId(num);
 		if (baseRoleId == 0)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)21, "获取不到roleData", new ReadOnlySpan<(string, object)>(("roleId", (object)num)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)21, "获取不到roleData", new ReadOnlySpan<(string, object)>(("roleId", (object)num)));
 			return;
 		}
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(baseRoleId);
@@ -397,7 +397,7 @@ public class CharacterStatisticsComponent : EntityComponent, IStaticVariableRese
 		int baseRoleId = RoleConfig.Instance.GetBaseRoleId(num);
 		if (baseRoleId == 0)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)21, "获取不到roleData", new ReadOnlySpan<(string, object)>(("roleId", (object)num)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)21, "获取不到roleData", new ReadOnlySpan<(string, object)>(("roleId", (object)num)));
 			return;
 		}
 		Nullable roleConfig = RoleConfig.Instance.GetRoleConfig(baseRoleId);
@@ -655,7 +655,7 @@ public class CharacterStatisticsComponent : EntityComponent, IStaticVariableRese
 				buffer[0] = ("Name", value.Name);
 				buffer[1] = ("Id", value.EntityId);
 				buffer[2] = ("Map", MoveOperationBeginTimeMap);
-				instance2.Error((ELogModule)84, (ELogAuthor)21, "计算出现异常 OnMoveStateEnd", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)86, (ELogAuthor)21, "计算出现异常 OnMoveStateEnd", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -714,7 +714,7 @@ public class CharacterStatisticsComponent : EntityComponent, IStaticVariableRese
 			buffer[0] = ("Name", value.Name);
 			buffer[1] = ("Id", value.EntityId);
 			buffer[2] = ("Map", OperationBeginTimeMap);
-			instance2.Error((ELogModule)84, (ELogAuthor)21, "计算出现异常 EndSkill", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)86, (ELogAuthor)21, "计算出现异常 EndSkill", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -839,7 +839,7 @@ public class CharacterStatisticsComponent : EntityComponent, IStaticVariableRese
 				buffer[1] = ("beginTime", value);
 				buffer[2] = ("Map", TagOperationBeginTimeMap);
 				buffer[3] = ("TagId", tagId);
-				instance2.Error((ELogModule)84, (ELogAuthor)21, "计算出现异常 OnTagChanged", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)86, (ELogAuthor)21, "计算出现异常 OnTagChanged", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

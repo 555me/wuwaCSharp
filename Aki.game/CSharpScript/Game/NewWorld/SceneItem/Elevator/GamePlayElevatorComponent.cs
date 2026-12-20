@@ -59,15 +59,27 @@ public class GamePlayElevatorComponent : EntityComponent
 
 	private bool IsReverseAutoRunning;
 
+	private bool IsSendEventOnArrive;
+
 	private int PendingAutoRunNextFloor;
 
+	private bool PendingAutoRunCircular;
+
 	private int PendingServerTargetFloor;
+
+	private bool PendingServerCircular;
+
+	private int PendingInitTargetFloor;
+
+	private bool PendingInitCircular;
 
 	private UPrimitiveComponent? PrimitiveComp;
 
 	private SceneItemPropertyComponent? PropComp;
 
 	private RangeComponent? RangeComp;
+
+	private GamePlayElevatorPassByNpcHandler? PassByNpcHandler;
 
 	private Vector? SafePosition;
 
@@ -113,6 +125,7 @@ public class GamePlayElevatorComponent : EntityComponent
 		{
 			throw new Exception("创建GamePlayElevatorComponent缺少配置参数");
 		}
+		PassByNpcHandler = new GamePlayElevatorPassByNpcHandler(((EntityComponent)this).Entity);
 		CustomLiftBuffType = val.CustomLiftBuffType;
 		TempVector = Vector.Create(0.0, 0.0, 0.0);
 		TempLocation = Vector.Create(0.0, 0.0, 0.0);
@@ -132,10 +145,23 @@ public class GamePlayElevatorComponent : EntityComponent
 		IAutoConfig autoConfig = val.AutoConfig;
 		IsAnnular = autoConfig != null && autoConfig.IsCircle;
 		IsReverseAutoRunning = false;
+		PendingAutoRunCircular = false;
+		PendingServerCircular = false;
+		PendingInitTargetFloor = 0;
+		PendingInitCircular = false;
 		IAutoConfig autoConfig2 = val.AutoConfig;
 		HoverTime = ((autoConfig2 != null) ? autoConfig2.Interval : 0);
 		HoveringTime = 0f;
 		EnableCustomTimeScale = val.IsAffectedByTimeDilation == true;
+		IsSendEventOnArrive = val.IsSendEventOnArrive == true;
+		if (IsSendEventOnArrive && IsAutoMove && HoverTime <= 0f)
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("EntityConfigId", EntityConfigId);
+			buffer[1] = ("IsAnnular", IsAnnular);
+			instance.Warn((ELogModule)76, (ELogAuthor)116, "电梯勾选了到达发事件，但自动运行Interval=0永不停靠，事件不会触发", (ReadOnlySpan<(string, object)>)buffer);
+		}
 		if (val.SafePoint != null)
 		{
 			SafePosition = Vector.Create((double)val.SafePoint.X.GetValueOrDefault(), (double)val.SafePoint.Y.GetValueOrDefault(), (double)val.SafePoint.Z.GetValueOrDefault());
@@ -176,12 +202,30 @@ public class GamePlayElevatorComponent : EntityComponent
 		if (RangeComp != null)
 		{
 			RangeComp.AddOnPlayerOverlapCallback(SetPlayerOnElevatorBuff);
-			RangeComp.AddOnEntityOverlapCallback(RecordManipulatableItem);
+			RangeComp.AddOnEntityOverlapCallback(HandleEntityOverlap);
 		}
 		PropComp = ((EntityComponent)this).Entity.GetComponent<SceneItemPropertyComponent>();
 		MoveStrategy.OnStart(() =>
 		{
-			TryStartAutoMove();
+			int pendingInitTargetFloor = PendingInitTargetFloor;
+			bool pendingInitCircular = PendingInitCircular;
+			PendingInitTargetFloor = 0;
+			PendingInitCircular = false;
+			if (pendingInitTargetFloor > 0)
+			{
+				if (pendingInitTargetFloor == CurLiftFloor)
+				{
+					SyncElevatorStateToServer(pendingInitTargetFloor, isMoving: false);
+				}
+				else
+				{
+					MoveToTargetFloor(pendingInitTargetFloor, "InitComplete_PendingServerTargetFloor", pendingInitCircular);
+				}
+			}
+			else
+			{
+				TryStartAutoMove();
+			}
 		});
 		EventSystem.Instance.AddWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionLoadCompleted, OnSceneInteractionLoadCompleted);
 		return true;
@@ -192,14 +236,20 @@ public class GamePlayElevatorComponent : EntityComponent
 		if (RangeComp != null)
 		{
 			RangeComp.RemoveOnPlayerOverlapCallback(SetPlayerOnElevatorBuff);
-			RangeComp.RemoveOnEntityOverlapCallback(RecordManipulatableItem);
+			RangeComp.RemoveOnEntityOverlapCallback(HandleEntityOverlap);
 		}
+		PassByNpcHandler?.DetachAllNpcs();
+		PassByNpcHandler = null;
 		if (EventSystem.Instance.HasWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionLoadCompleted, OnSceneInteractionLoadCompleted))
 		{
 			EventSystem.Instance.RemoveWithTarget(((EntityComponent)this).Entity, EEventName.OnSceneInteractionLoadCompleted, OnSceneInteractionLoadCompleted);
 		}
 		EnableAFME();
 		ClearStartMoveDelayTimer();
+		PendingAutoRunCircular = false;
+		PendingServerCircular = false;
+		PendingInitTargetFloor = 0;
+		PendingInitCircular = false;
 		MoveStrategy.OnClear();
 		return true;
 	}
@@ -209,6 +259,10 @@ public class GamePlayElevatorComponent : EntityComponent
 		if (EnableCustomTimeScale)
 		{
 			CustomTimeScale = ((EntityComponent)this).Entity.GetComponent<PawnTimeScaleComponent>()?.CurrentTimeScale ?? 1f;
+		}
+		if (CustomTimeScale <= 0f)
+		{
+			MoveStrategy?.OnMovePaused();
 		}
 	}
 
@@ -228,20 +282,30 @@ public class GamePlayElevatorComponent : EntityComponent
 	{
 		if (GetLock())
 		{
+			MoveStrategy.OnMovePaused();
 			return;
 		}
 		if (State == EGamePlayElevatorState.Hovering)
 		{
+			MoveStrategy.OnMovePaused();
 			TickHovering(deltaSeconds);
+			return;
 		}
-		else if ((State == EGamePlayElevatorState.Moving || State == EGamePlayElevatorState.MovingPhaseTwo) && (!IsDescending || !HasEntityBelow()))
+		if (State != EGamePlayElevatorState.Moving && State != EGamePlayElevatorState.MovingPhaseTwo)
 		{
-			MoveStrategy.TickMove(deltaSeconds);
-			MoveStrategy.CheckAndFinishMove(() =>
-			{
-				OnMoveArrived();
-			});
+			MoveStrategy.OnMovePaused();
+			return;
 		}
+		if (IsDescending && HasEntityBelow())
+		{
+			MoveStrategy.OnMovePaused();
+			return;
+		}
+		MoveStrategy.TickMove(deltaSeconds);
+		MoveStrategy.CheckAndFinishMove(() =>
+		{
+			OnMoveArrived();
+		});
 	}
 
 	private void EnterState(EGamePlayElevatorState newState)
@@ -251,7 +315,7 @@ public class GamePlayElevatorComponent : EntityComponent
 		buffer[0] = ("EntityConfigId", EntityConfigId);
 		buffer[1] = ("Before", State);
 		buffer[2] = ("After", newState);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "EnterState", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "EnterState", (ReadOnlySpan<(string, object)>)buffer);
 		EGamePlayElevatorState state = State;
 		State = newState;
 		MoveCtx.State = newState;
@@ -259,6 +323,7 @@ public class GamePlayElevatorComponent : EntityComponent
 		{
 		case EGamePlayElevatorState.Stop:
 		case EGamePlayElevatorState.Hovering:
+			MoveStrategy.OnMovePaused();
 			SetIsMoving(value: false);
 			UpdateIsDescending();
 			break;
@@ -381,6 +446,7 @@ public class GamePlayElevatorComponent : EntityComponent
 
 	private void OnMovingStateChange(bool isMoving)
 	{
+		PassByNpcHandler?.HandleMovingStateChange(isMoving);
 		TsBaseCharacter? baseCharacter = Global.BaseCharacter;
 		object obj;
 		if (baseCharacter == null)
@@ -512,54 +578,66 @@ public class GamePlayElevatorComponent : EntityComponent
 		{
 			SyncElevatorStateToServer(TargetFloor, isMoving: false);
 		}
-		int curFloor = (CurLiftFloor = TargetFloor);
-		MoveCtx.CurFloor = curFloor;
-		int num = 0;
+		int num = (CurLiftFloor = TargetFloor);
+		MoveCtx.CurFloor = num;
+		int num2 = 0;
+		bool flag2 = false;
 		if (PendingServerTargetFloor > 0)
 		{
 			if (CurLiftFloor != PendingServerTargetFloor)
 			{
-				num = PendingServerTargetFloor;
+				num2 = PendingServerTargetFloor;
+				flag2 = PendingServerCircular;
 			}
 			PendingServerTargetFloor = 0;
+			PendingServerCircular = false;
 		}
 		TargetFloor = 0;
 		MoveCtx.TargetFloor = 0;
+		if (!IsAutoMove || HoverTime > 0f)
+		{
+			PassByNpcHandler?.DetachAllNpcs();
+		}
+		if (IsSendEventOnArrive && (!IsAutoMove || HoverTime > 0f))
+		{
+			EventSystem.Instance.EmitWithTarget(((EntityComponent)this).Entity, EEventName.ElevatorArrived, num);
+		}
 		if (flag && State == EGamePlayElevatorState.MovingPhaseTwo)
 		{
 			EnterState(EGamePlayElevatorState.Stop);
-			if (num > 0)
+			if (num2 > 0)
 			{
-				MoveToTargetFloor(num, "TeleportPhaseTwoComplete_PendingServerTargetFloor");
+				MoveToTargetFloor(num2, "TeleportPhaseTwoComplete_PendingServerTargetFloor", flag2);
 			}
 		}
 		else if (IsAutoMove)
 		{
-			if (num <= 0)
+			if (num2 <= 0)
 			{
-				num = GetNextTargetFloor();
+				num2 = GetNextTargetFloor();
 			}
 			if (HoverTime > 0f)
 			{
-				PendingAutoRunNextFloor = num;
+				PendingAutoRunNextFloor = num2;
+				PendingAutoRunCircular = flag2;
 				EnterState(EGamePlayElevatorState.Hovering);
 			}
 			else
 			{
-				MoveToTargetFloor(num, "AutoRun");
+				MoveToTargetFloor(num2, "AutoRun", flag2);
 			}
 		}
 		else
 		{
 			EnterState(EGamePlayElevatorState.Stop);
-			if (num > 0)
+			if (num2 > 0)
 			{
-				MoveToTargetFloor(num, "MoveComplete_PendingServerTargetFloor");
+				MoveToTargetFloor(num2, "MoveComplete_PendingServerTargetFloor", flag2);
 			}
 		}
 	}
 
-	private bool CheckTargetFloorValid(int targetFloor)
+	private bool CheckTargetFloorValid(int targetFloor, bool circular = false)
 	{
 		if (GetLock())
 		{
@@ -570,7 +648,7 @@ public class GamePlayElevatorComponent : EntityComponent
 			buffer[2] = ("TargetFloor", targetFloor);
 			buffer[3] = ("RunningTargetFloor", TargetFloor);
 			buffer[4] = ("State", State);
-			instance.Warn((ELogModule)74, (ELogAuthor)80, "CheckTargetFloorValid Failed, Elevator is Locked", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)80, "CheckTargetFloorValid Failed, Elevator is Locked", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		int floorCount = MoveStrategy.GetFloorCount();
@@ -584,7 +662,7 @@ public class GamePlayElevatorComponent : EntityComponent
 			buffer2[3] = ("FloorCount", floorCount);
 			buffer2[4] = ("RunningTargetFloor", TargetFloor);
 			buffer2[5] = ("State", State);
-			instance2.Warn((ELogModule)74, (ELogAuthor)80, "CheckTargetFloorValid Failed, Target Floor Out Of Range", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)76, (ELogAuthor)80, "CheckTargetFloorValid Failed, Target Floor Out Of Range", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		if (TargetFloor == targetFloor)
@@ -596,7 +674,7 @@ public class GamePlayElevatorComponent : EntityComponent
 			buffer3[2] = ("TargetFloor", targetFloor);
 			buffer3[3] = ("FloorCount", floorCount);
 			buffer3[4] = ("State", State);
-			instance3.Warn((ELogModule)74, (ELogAuthor)80, "CheckTargetFloorValid Failed, Target Floor Already Running", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)76, (ELogAuthor)80, "CheckTargetFloorValid Failed, Target Floor Already Running", (ReadOnlySpan<(string, object)>)buffer3);
 			PendingServerTargetFloor = 0;
 			return false;
 		}
@@ -610,8 +688,9 @@ public class GamePlayElevatorComponent : EntityComponent
 			buffer4[3] = ("RunningTargetFloor", TargetFloor);
 			buffer4[4] = ("FloorCount", floorCount);
 			buffer4[5] = ("State", State);
-			instance4.Warn((ELogModule)74, (ELogAuthor)80, "CheckTargetFloorValid Failed, Elevator Is Running", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Warn((ELogModule)76, (ELogAuthor)80, "CheckTargetFloorValid Failed, Elevator Is Running", (ReadOnlySpan<(string, object)>)buffer4);
 			PendingServerTargetFloor = targetFloor;
+			PendingServerCircular = circular;
 			return false;
 		}
 		return true;
@@ -644,30 +723,34 @@ public class GamePlayElevatorComponent : EntityComponent
 		}
 	}
 
-	public void MoveToTargetFloor(int targetFloor, string reason)
+	public void MoveToTargetFloor(int targetFloor, string reason, bool circular = false)
 	{
 		Log instance = Log.Instance;
-		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		_003C_003Ey__InlineArray4<(string, object)> buffer = default;
 		buffer[0] = ("EntityConfigId", EntityConfigId);
 		buffer[1] = ("TargetFloor", targetFloor);
 		buffer[2] = ("Reason", reason);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "MoveToTargetFloor", (ReadOnlySpan<(string, object)>)buffer);
+		buffer[3] = ("Circular", circular);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "MoveToTargetFloor", (ReadOnlySpan<(string, object)>)buffer);
 		if (MoveStrategy is ElevatorSequenceMoveStrategy { IsInitializing: not false })
 		{
+			PendingInitTargetFloor = targetFloor;
+			PendingInitCircular = circular;
 			Log instance2 = Log.Instance;
-			_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
+			_003C_003Ey__InlineArray4<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityConfigId", EntityConfigId);
 			buffer2[1] = ("TargetFloor", targetFloor);
 			buffer2[2] = ("Reason", reason);
-			instance2.Error((ELogModule)74, (ELogAuthor)80, "MoveToTargetFloor 电梯正在初始化, 忽略移动请求", (ReadOnlySpan<(string, object)>)buffer2);
+			buffer2[3] = ("Circular", circular);
+			instance2.Info((ELogModule)76, (ELogAuthor)80, "MoveToTargetFloor 电梯正在初始化, 暂存移动请求", (ReadOnlySpan<(string, object)>)buffer2);
 		}
-		else if (PrepareMoveToFloor(targetFloor))
+		else if (PrepareMoveToFloor(targetFloor, circular))
 		{
 			if (MoveStrategy is ElevatorNormalMoveStrategy elevatorNormalMoveStrategy)
 			{
 				elevatorNormalMoveStrategy.StartMoveByDefault();
 			}
-			StartPreparedMove(targetFloor);
+			StartPreparedMove(targetFloor, circular);
 		}
 	}
 
@@ -677,7 +760,7 @@ public class GamePlayElevatorComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("EntityConfigId", EntityConfigId);
 		buffer[1] = ("TargetFloor", targetFloor);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "MoveToTargetFloorByTeleport", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "MoveToTargetFloorByTeleport", (ReadOnlySpan<(string, object)>)buffer);
 		if (PrepareMoveToFloor(targetFloor))
 		{
 			((ElevatorNormalMoveStrategy)MoveStrategy).StartMoveByTeleport(startOffset, endOffset, needEmitEvent, startEventOffset);
@@ -691,7 +774,7 @@ public class GamePlayElevatorComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("EntityConfigId", EntityConfigId);
 		buffer[1] = ("TargetFloor", targetFloor);
-		instance.Info((ELogModule)74, (ELogAuthor)80, "MoveToTargetFloorByPath", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "MoveToTargetFloorByPath", (ReadOnlySpan<(string, object)>)buffer);
 		if (PrepareMoveToFloor(targetFloor))
 		{
 			((ElevatorNormalMoveStrategy)MoveStrategy).StartMoveByCurve(curveName, duration);
@@ -699,9 +782,9 @@ public class GamePlayElevatorComponent : EntityComponent
 		}
 	}
 
-	private bool PrepareMoveToFloor(int targetFloor)
+	private bool PrepareMoveToFloor(int targetFloor, bool circular = false)
 	{
-		if (!CheckTargetFloorValid(targetFloor))
+		if (!CheckTargetFloorValid(targetFloor, circular))
 		{
 			return false;
 		}
@@ -710,10 +793,14 @@ public class GamePlayElevatorComponent : EntityComponent
 		return true;
 	}
 
-	private void StartPreparedMove(int targetFloor)
+	private void StartPreparedMove(int targetFloor, bool circular = false)
 	{
 		MoveStrategy.PrepareMoveToFloor(() =>
 		{
+			if (MoveStrategy is ElevatorSequenceMoveStrategy elevatorSequenceMoveStrategy)
+			{
+				elevatorSequenceMoveStrategy.SetCircularMove(circular);
+			}
 			StartMoveWithDelay(targetFloor);
 		});
 	}
@@ -746,7 +833,7 @@ public class GamePlayElevatorComponent : EntityComponent
 				buffer[2] = ("TargetFloor", targetFloor);
 				buffer[3] = ("State", State);
 				buffer[4] = ("StrategyName", MoveStrategy.GetType().Name);
-				instance.Warn((ELogModule)74, (ELogAuthor)80, "StartMoveWithDelay Failed, OnBeforeEnterMoving Returned False", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)76, (ELogAuthor)80, "StartMoveWithDelay Failed, OnBeforeEnterMoving Returned False", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -799,11 +886,13 @@ public class GamePlayElevatorComponent : EntityComponent
 		{
 			HoveringTime = 0f;
 			int pendingAutoRunNextFloor = PendingAutoRunNextFloor;
+			bool pendingAutoRunCircular = PendingAutoRunCircular;
 			PendingAutoRunNextFloor = 0;
+			PendingAutoRunCircular = false;
 			EnterState(EGamePlayElevatorState.Stop);
 			if (pendingAutoRunNextFloor > 0)
 			{
-				MoveToTargetFloor(pendingAutoRunNextFloor, "HoverFinished");
+				MoveToTargetFloor(pendingAutoRunNextFloor, "HoverFinished", pendingAutoRunCircular);
 			}
 		}
 	}
@@ -825,7 +914,7 @@ public class GamePlayElevatorComponent : EntityComponent
 			return false;
 		}
 		IEnumerable<KeyValuePair<int, EntityHandle>> entitiesInRangeLocal = RangeComp.GetEntitiesInRangeLocal();
-		Dictionary<int, EntityHandle> dictionary = ((entitiesInRangeLocal != null) ? NoLinq.ToDictionary<KeyValuePair<int, EntityHandle>, int, EntityHandle>(entitiesInRangeLocal, (Func<KeyValuePair<int, EntityHandle>, int>)((KeyValuePair<int, EntityHandle> pair) => pair.Key), (Func<KeyValuePair<int, EntityHandle>, EntityHandle>)((KeyValuePair<int, EntityHandle> pair) => pair.Value)) : null);
+		Dictionary<int, EntityHandle> dictionary = ((entitiesInRangeLocal != null) ? NoLinq.ToDictionary<int, EntityHandle>(entitiesInRangeLocal) : null);
 		if (dictionary == null)
 		{
 			return false;
@@ -938,31 +1027,35 @@ public class GamePlayElevatorComponent : EntityComponent
 		return RangeComp.IsEntityInRange(entityId);
 	}
 
-	private void RecordManipulatableItem(bool isEnter, EntityHandle handle)
+	private void HandleEntityOverlap(bool isEnter, EntityHandle handle)
 	{
 		WorldEntity entity = handle.Entity;
-		if (((Entity)entity).GetComponent<SceneItemManipulatableComponent>() == null)
+		if (entity == null)
 		{
 			return;
 		}
-		BaseActorComponent component = ((Entity)entity).GetComponent<BaseActorComponent>();
-		int num = ActorOnElevator.IndexOf(component.Owner);
-		if (isEnter)
+		if (((Entity)entity).GetComponent<SceneItemManipulatableComponent>() != null)
 		{
-			if (num == -1)
+			BaseActorComponent component = ((Entity)entity).GetComponent<BaseActorComponent>();
+			int num = ActorOnElevator.IndexOf(component.Owner);
+			if (isEnter)
 			{
-				ActorOnElevator.Add(component.Owner);
+				if (num == -1)
+				{
+					ActorOnElevator.Add(component.Owner);
+				}
+			}
+			else if (num != -1)
+			{
+				ActorOnElevator.RemoveAt(num);
+			}
+			num = ActorHitElevator.IndexOf(component.Owner);
+			if (num != -1)
+			{
+				ActorHitElevator.RemoveAt(num);
 			}
 		}
-		else if (num != -1)
-		{
-			ActorOnElevator.RemoveAt(num);
-		}
-		num = ActorHitElevator.IndexOf(component.Owner);
-		if (num != -1)
-		{
-			ActorHitElevator.RemoveAt(num);
-		}
+		PassByNpcHandler?.HandleOverlap(isEnter, handle);
 	}
 
 	private void SetPlayerOnElevatorBuff(bool isEnter)
@@ -1017,7 +1110,7 @@ public class GamePlayElevatorComponent : EntityComponent
 		int floorCount = MoveStrategy.GetFloorCount();
 		if (floorCount == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "GetNextTargetFloor 楼层列表为空", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)EntityConfigId)));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "GetNextTargetFloor 楼层列表为空", new ReadOnlySpan<(string, object)>(("EntityConfigId", (object)EntityConfigId)));
 			return CurLiftFloor;
 		}
 		int num = CurLiftFloor - 1;
@@ -1027,7 +1120,7 @@ public class GamePlayElevatorComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityConfigId", EntityConfigId);
 			buffer[1] = ("CurFloor", CurLiftFloor);
-			instance.Error((ELogModule)74, (ELogAuthor)80, "GetNextTargetFloor 当前楼层索引越界", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)80, "GetNextTargetFloor 当前楼层索引越界", (ReadOnlySpan<(string, object)>)buffer);
 			return 1;
 		}
 		int num2 = (IsReverseAutoRunning ? (num - 1) : (num + 1));
@@ -1159,6 +1252,8 @@ public class GamePlayElevatorComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
+		MoveStrategy?.OnMovePaused();
+		PassByNpcHandler?.DetachAllNpcs();
 		if (!Info.Instance.EnableForceTick)
 		{
 			ComponentForceTickController.Instance.UnregisterPreMoveTick((EntityComponent)(object)this);
@@ -1168,6 +1263,7 @@ public class GamePlayElevatorComponent : EntityComponent
 
 	protected override void OnDisable(string reason)
 	{
+		MoveStrategy?.OnMovePaused();
 		if (!Info.Instance.EnableForceTick)
 		{
 			ComponentForceTickController.Instance.UnregisterPreMoveTick((EntityComponent)(object)this);
@@ -1233,8 +1329,13 @@ public class GamePlayElevatorComponent : EntityComponent
 		IsDescending = gamePlayElevatorComponent.IsDescending;
 		IsInStateChange = gamePlayElevatorComponent.IsInStateChange;
 		IsReverseAutoRunning = gamePlayElevatorComponent.IsReverseAutoRunning;
+		IsSendEventOnArrive = gamePlayElevatorComponent.IsSendEventOnArrive;
 		PendingAutoRunNextFloor = gamePlayElevatorComponent.PendingAutoRunNextFloor;
+		PendingAutoRunCircular = gamePlayElevatorComponent.PendingAutoRunCircular;
 		PendingServerTargetFloor = gamePlayElevatorComponent.PendingServerTargetFloor;
+		PendingServerCircular = gamePlayElevatorComponent.PendingServerCircular;
+		PendingInitTargetFloor = gamePlayElevatorComponent.PendingInitTargetFloor;
+		PendingInitCircular = gamePlayElevatorComponent.PendingInitCircular;
 		if (gamePlayElevatorComponent.PrimitiveComp == null)
 		{
 			PrimitiveComp = null;
@@ -1256,6 +1357,14 @@ public class GamePlayElevatorComponent : EntityComponent
 			RangeComp = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)RangeComp), "RangeComp"))
+		{
+			return false;
+		}
+		if (gamePlayElevatorComponent.PassByNpcHandler == null)
+		{
+			PassByNpcHandler = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PassByNpcHandler), "PassByNpcHandler"))
 		{
 			return false;
 		}

@@ -156,7 +156,7 @@ public class LauncherLog : Singleton
 		UnsafeStringBuilder logBuilder = LogBuilder;
 		logBuilder.Clear();
 		logBuilder.Append("[");
-		logBuilder.Append<int>(Increment);
+		logBuilder.Append(Increment);
 		logBuilder.Append("][");
 		logBuilder.Append(LevelName[level]);
 		logBuilder.Append("][Launcher][");

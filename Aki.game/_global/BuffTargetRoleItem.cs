@@ -343,7 +343,7 @@ public class BuffTargetRoleItem : UiPanelBase
 	{
 		if (currentAttribute != targetAttribute)
 		{
-			Log.Instance.Info((ELogModule)84, (ELogAuthor)38, $"播放属性进度条动画，currentAttribute：{currentAttribute},targetAttribute:{targetAttribute},maxAttribute:{maxAttribute}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)86, (ELogAuthor)38, $"播放属性进度条动画，currentAttribute：{currentAttribute},targetAttribute:{targetAttribute},maxAttribute:{maxAttribute}", default(ReadOnlySpan<(string, object)>));
 			if (!IsPlayingAnimation)
 			{
 				AnimationCurrentAttribute = currentAttribute;

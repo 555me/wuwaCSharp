@@ -62,6 +62,19 @@ public struct ExecutionConf : IFlatbufferObject
 		}
 	}
 
+	public int UIType
+	{
+		get
+		{
+			int num = __p.__offset(12);
+			if (num == 0)
+			{
+				return 1;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();

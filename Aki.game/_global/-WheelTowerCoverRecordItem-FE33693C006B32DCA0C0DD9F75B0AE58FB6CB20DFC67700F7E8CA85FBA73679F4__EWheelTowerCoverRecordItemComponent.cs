@@ -5,5 +5,7 @@ internal enum _003CWheelTowerCoverRecordItem_003EFE33693C006B32DCA0C0DD9F75B0AE5
 	TexBuffIcon,
 	TxtRoundTips,
 	TxtBossProgress,
-	TxtRoundScore
+	TxtRoundScore,
+	TexBgNor,
+	SprBuffBgRed
 }

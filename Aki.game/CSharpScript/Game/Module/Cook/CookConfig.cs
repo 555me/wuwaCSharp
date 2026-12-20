@@ -22,7 +22,7 @@ public class CookConfig : ConfigBase
 		Nullable config = ConfigCookFormulaByFormulaItemId.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "烹饪配方获取失败，请检查烹饪配方配置表是否正确", new ReadOnlySpan<(string, object)>(("FormulaItemId=", (object)id)));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "烹饪配方获取失败，请检查烹饪配方配置表是否正确", new ReadOnlySpan<(string, object)>(("FormulaItemId=", (object)id)));
 		}
 		return config.Value;
 	}
@@ -38,7 +38,7 @@ public class CookConfig : ConfigBase
 		Nullable config = ConfigCookFormulaById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "烹饪配方获取失败，请检查烹饪配方配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "烹饪配方获取失败，请检查烹饪配方配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
 		}
 		return config.Value;
 	}
@@ -49,7 +49,7 @@ public class CookConfig : ConfigBase
 		Nullable config = ConfigCookProcessedById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "食材加工获取失败，请检查食材加工配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "食材加工获取失败，请检查食材加工配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
 		}
 		return config.Value;
 	}
@@ -59,7 +59,7 @@ public class CookConfig : ConfigBase
 		IReadOnlyList<CookProcessed> configList = ConfigCookProcessedAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "食材加工列表获取失败，请检查食材加工配置表是否正确", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "食材加工列表获取失败，请检查食材加工配置表是否正确", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -70,7 +70,7 @@ public class CookConfig : ConfigBase
 		Nullable config = ConfigCookProcessMsgById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "食材加工获取失败，请检查食材加工配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "食材加工获取失败，请检查食材加工配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
 		}
 		return config.Value;
 	}
@@ -80,7 +80,7 @@ public class CookConfig : ConfigBase
 		IReadOnlyList<CookLevel> configList = ConfigCookLevelAll.GetConfigList(true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "获取厨师证书相关配置失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "获取厨师证书相关配置失败", default(ReadOnlySpan<(string, object)>));
 		}
 		return configList;
 	}
@@ -91,7 +91,7 @@ public class CookConfig : ConfigBase
 		Nullable config = ConfigCookLevelById.GetConfig(level, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "获取目标等级厨师证书相关配置失败", new ReadOnlySpan<(string, object)>(("Id=", (object)level)));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "获取目标等级厨师证书相关配置失败", new ReadOnlySpan<(string, object)>(("Id=", (object)level)));
 		}
 		return config.Value;
 	}
@@ -102,7 +102,7 @@ public class CookConfig : ConfigBase
 		Nullable config = ConfigCookFixToolById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)50, "食材修理工具获取失败，请检查食材修理工具配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)50, "食材修理工具获取失败，请检查食材修理工具配置表是否正确", new ReadOnlySpan<(string, object)>(("Id=", (object)id)));
 		}
 		return config.Value;
 	}

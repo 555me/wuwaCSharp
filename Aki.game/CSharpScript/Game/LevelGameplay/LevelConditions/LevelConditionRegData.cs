@@ -64,7 +64,7 @@ public class LevelConditionRegData
 					string limitParams3 = ConditionConfig.GetLimitParams("MonsterId");
 					if (limitParams3 == null)
 					{
-						Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{ConditionConfig.Id}的MonsterId参数不符合条件类型{ELevelGeneralCondition.FightWithMonster}的定义", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{ConditionConfig.Id}的MonsterId参数不符合条件类型{ELevelGeneralCondition.FightWithMonster}的定义", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -127,7 +127,7 @@ public class LevelConditionRegData
 					string limitParams3 = ConditionConfig.GetLimitParams("MonsterId");
 					if (limitParams3 == null)
 					{
-						Log.Instance.Error((ELogModule)120, (ELogAuthor)16, $"配置错误！条件{ConditionConfig.Id}的MonsterId参数不符合条件类型{ELevelGeneralCondition.FightWithMonster}的定义", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)123, (ELogAuthor)16, $"配置错误！条件{ConditionConfig.Id}的MonsterId参数不符合条件类型{ELevelGeneralCondition.FightWithMonster}的定义", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{

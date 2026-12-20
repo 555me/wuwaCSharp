@@ -319,7 +319,7 @@ public class RoleWeaponTabView : UiTabViewBase
 					}
 					goto IL_00dd;
 				}
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleWeaponTabView")));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RoleWeaponTabView")));
 				goto end_IL_000e;
 				IL_00dd:
 				val.GetResult();
@@ -532,7 +532,7 @@ public class RoleWeaponTabView : UiTabViewBase
 			WeaponDataBase weaponDataByRoleDataId = WeaponModel.Instance.GetWeaponDataByRoleDataId(curSelectRoleData.GetDataId());
 			if (weaponDataByRoleDataId == null)
 			{
-				Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleWeaponTabView获取不到武器数据", new ReadOnlySpan<(string, object)>(("roleId", (object)curSelectRoleData.GetDataId())));
+				Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleWeaponTabView获取不到武器数据", new ReadOnlySpan<(string, object)>(("roleId", (object)curSelectRoleData.GetDataId())));
 				return;
 			}
 			WeaponDetailTipsComponent.UpdateComponent(weaponDataByRoleDataId);

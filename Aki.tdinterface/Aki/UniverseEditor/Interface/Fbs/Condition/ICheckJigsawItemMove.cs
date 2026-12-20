@@ -47,11 +47,6 @@ public struct ICheckJigsawItemMove : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckJigsawItemMove GetRootAsICheckJigsawItemMove(ByteBuffer _bb)
 	{
 		return GetRootAsICheckJigsawItemMove(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckJigsawItemMove : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckJigsawItemMove> CreateICheckJigsawItemMove(FlatBufferBuilder builder, ECheckJigsawInfoType Type = ECheckJigsawInfoType.CheckJigsawItemPlaceIndex, int ItemEntityId = 0, ECompare Compare = ECompare.Eq)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddItemEntityId(builder, ItemEntityId);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckJigsawItemMove(builder);
-	}
-
-	public static void StartICheckJigsawItemMove(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckJigsawInfoType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddItemEntityId(FlatBufferBuilder builder, int itemEntityId)
-	{
-		builder.AddInt(1, itemEntityId, 0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(2, (byte)compare, (byte)0);
-	}
-
-	public static Offset<ICheckJigsawItemMove> EndICheckJigsawItemMove(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckJigsawItemMove>(builder.EndTable());
-	}
-
-	public ICheckJigsawItemMoveT UnPack()
-	{
-		ICheckJigsawItemMoveT checkJigsawItemMoveT = new ICheckJigsawItemMoveT();
-		UnPackTo(checkJigsawItemMoveT);
-		return checkJigsawItemMoveT;
-	}
-
-	public void UnPackTo(ICheckJigsawItemMoveT _o)
-	{
-		_o.Type = Type;
-		_o.ItemEntityId = ItemEntityId;
-		_o.Compare = Compare;
-	}
-
-	public static Offset<ICheckJigsawItemMove> Pack(FlatBufferBuilder builder, ICheckJigsawItemMoveT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckJigsawItemMove(builder, _o.Type, _o.ItemEntityId, _o.Compare);
 	}
 }

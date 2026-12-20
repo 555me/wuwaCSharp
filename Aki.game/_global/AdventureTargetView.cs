@@ -560,7 +560,7 @@ public class AdventureTargetView : UiTabViewBase
 		{
 			return new UUIItem[2] { gridByDisplayIndex, gridByDisplayIndex };
 		}
-		Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+		Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 		return null;
 	}
 

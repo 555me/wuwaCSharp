@@ -11,7 +11,7 @@ public sealed class SurvivorsLastInfoResponse : IMessage<SurvivorsLastInfoRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SurvivorLastInfoFieldNumber = 1;
+	public const int SurvivorLastInfoFieldNumber = 2;
 
 	private SurvivorLastInfo survivorLastInfo_;
 
@@ -126,7 +126,7 @@ public sealed class SurvivorsLastInfoResponse : IMessage<SurvivorsLastInfoRespon
 	{
 		if (survivorLastInfo_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)SurvivorLastInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class SurvivorsLastInfoResponse : IMessage<SurvivorsLastInfoRespon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

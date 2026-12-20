@@ -13,13 +13,13 @@ public sealed class ItemDecomposePreviewResponse : IMessage<ItemDecomposePreview
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 8;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemMapFieldNumber = 3;
+	public const int ItemMapFieldNumber = 1;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 26u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 10u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -145,7 +145,7 @@ public sealed class ItemDecomposePreviewResponse : IMessage<ItemDecomposePreview
 		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class ItemDecomposePreviewResponse : IMessage<ItemDecomposePreview
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 10u:
 				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
-			case 32u:
+			case 64u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

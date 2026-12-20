@@ -13,13 +13,13 @@ public sealed class MovePackagePush : IMessage<MovePackagePush>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MovingEntitiesFieldNumber = 5;
+	public const int MovingEntitiesFieldNumber = 14;
 
-	private static readonly FieldCodec<MovingEntityData> _repeated_movingEntities_codec = FieldCodec.ForMessage<MovingEntityData>(42u, MovingEntityData.Parser);
+	private static readonly FieldCodec<MovingEntityData> _repeated_movingEntities_codec = FieldCodec.ForMessage<MovingEntityData>(114u, MovingEntityData.Parser);
 
 	private readonly RepeatedField<MovingEntityData> movingEntities_ = new RepeatedField<MovingEntityData>();
 
-	public const int SceneOwnerIdFieldNumber = 13;
+	public const int SceneOwnerIdFieldNumber = 10;
 
 	private int sceneOwnerId_;
 
@@ -142,12 +142,12 @@ public sealed class MovePackagePush : IMessage<MovePackagePush>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		movingEntities_.WriteTo(ref output, _repeated_movingEntities_codec);
 		if (SceneOwnerId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(SceneOwnerId);
 		}
+		movingEntities_.WriteTo(ref output, _repeated_movingEntities_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class MovePackagePush : IMessage<MovePackagePush>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
-				movingEntities_.AddEntriesFrom(ref input, _repeated_movingEntities_codec);
-				break;
-			case 104u:
+			case 80u:
 				SceneOwnerId = input.ReadInt32();
+				break;
+			case 114u:
+				movingEntities_.AddEntriesFrom(ref input, _repeated_movingEntities_codec);
 				break;
 			}
 		}

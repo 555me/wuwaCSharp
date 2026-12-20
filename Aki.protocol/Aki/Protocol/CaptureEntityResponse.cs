@@ -11,11 +11,11 @@ public sealed class CaptureEntityResponse : IMessage<CaptureEntityResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 5;
+	public const int ErrCodeFieldNumber = 12;
 
 	private ErrorCode errCode_;
 
-	public const int IdFieldNumber = 13;
+	public const int IdFieldNumber = 8;
 
 	private long id_;
 
@@ -151,15 +151,15 @@ public sealed class CaptureEntityResponse : IMessage<CaptureEntityResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)ErrCode);
-		}
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(Id);
+		}
+		if (ErrCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class CaptureEntityResponse : IMessage<CaptureEntityResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ErrCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
+			case 64u:
 				Id = input.ReadInt64();
+				break;
+			case 96u:
+				ErrCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

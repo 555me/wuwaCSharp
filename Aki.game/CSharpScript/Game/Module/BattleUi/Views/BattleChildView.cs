@@ -2,14 +2,13 @@ using System;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.BattleUi.Views;
 
-public class BattleChildView : UiPanelBase
+public class BattleChildView : BattleUiRenderablePanelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]

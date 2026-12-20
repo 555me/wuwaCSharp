@@ -24,7 +24,7 @@ public class PerformModel : ModelBase
 		set
 		{
 			PlayerSightTargetInternal = value;
-			Log.Instance.Info((ELogModule)187, (ELogAuthor)27, "NPC行为设置看向", new ReadOnlySpan<(string, object)>(("target", (object)PlayerSightTargetInternal)));
+			Log.Instance.Info((ELogModule)190, (ELogAuthor)27, "NPC行为设置看向", new ReadOnlySpan<(string, object)>(("target", (object)PlayerSightTargetInternal)));
 		}
 	}
 
@@ -95,7 +95,7 @@ public class PerformModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("pbDataId", info.EntityId);
 		buffer[1] = ("type", val);
-		instance.Info((ELogModule)187, (ELogAuthor)27, "NPC行为设置看向", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)190, (ELogAuthor)27, "NPC行为设置看向", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool HasSightTarget(int entityId)

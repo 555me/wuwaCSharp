@@ -6,5 +6,6 @@ public enum ESpecialGameplayCameraId
 	PilotThrow,
 	RhythmGame,
 	ZoneFollow,
-	Photo
+	Photo,
+	Dynamic
 }

@@ -11,7 +11,7 @@ public sealed class RoleSexChangeRequest : IMessage<RoleSexChangeRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SexFieldNumber = 7;
+	public const int SexFieldNumber = 2;
 
 	private int sex_;
 
@@ -126,7 +126,7 @@ public sealed class RoleSexChangeRequest : IMessage<RoleSexChangeRequest>, IMess
 	{
 		if (Sex != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(Sex);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoleSexChangeRequest : IMessage<RoleSexChangeRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

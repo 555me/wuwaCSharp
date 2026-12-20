@@ -575,7 +575,7 @@ public class TimeUtil : Singleton, ITickable
 
 	public void LogTimeZoneOffset()
 	{
-		Log.Instance.Info((ELogModule)156, (ELogAuthor)17, "本地时间和UTC时间的偏移", new ReadOnlySpan<(string, object)>(("", (object)GetTimeZoneOffsetString())));
+		Log.Instance.Info((ELogModule)159, (ELogAuthor)17, "本地时间和UTC时间的偏移", new ReadOnlySpan<(string, object)>(("", (object)GetTimeZoneOffsetString())));
 	}
 
 	public ICountDown GetRemainTimeDataFormat7(double remainTime)

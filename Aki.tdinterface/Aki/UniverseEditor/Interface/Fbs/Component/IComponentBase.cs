@@ -34,11 +34,6 @@ public struct IComponentBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IComponentBase GetRootAsIComponentBase(ByteBuffer _bb)
 	{
 		return GetRootAsIComponentBase(_bb, default);
@@ -60,60 +55,5 @@ public struct IComponentBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IComponentBase> CreateIComponentBase(FlatBufferBuilder builder, bool Disabled = false, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIComponentBase(builder);
-	}
-
-	public static void StartIComponentBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IComponentBase> EndIComponentBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IComponentBase>(builder.EndTable());
-	}
-
-	public IComponentBaseT UnPack()
-	{
-		IComponentBaseT componentBaseT = new IComponentBaseT();
-		UnPackTo(componentBaseT);
-		return componentBaseT;
-	}
-
-	public void UnPackTo(IComponentBaseT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IComponentBase> Pack(FlatBufferBuilder builder, IComponentBaseT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIComponentBase(builder, _o.Disabled, _o.NullMask);
 	}
 }

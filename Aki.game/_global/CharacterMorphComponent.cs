@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Character.Input.Blueprints;
+using AkiClient.Game.Aki.Core.Fight;
 using AkiClient.Game.Aki.Data.Entity.Struct;
 using AkiClient.Game.Aki.Data.Fight.Struct;
 using CSharpScript.Game.Camera;
@@ -105,6 +106,8 @@ public class CharacterMorphComponent : EntityComponent
 
 	private Dictionary<EMorphType, int>? LoadingBpInputTypes;
 
+	private Dictionary<EMorphType, int>? LoadingExtraBpInputTypes;
+
 	private Dictionary<EMorphType, int>? LoadingMovementDataTypes;
 
 	private Dictionary<EMorphType, int>? LoadingCameraConfigTypes;
@@ -206,13 +209,23 @@ public class CharacterMorphComponent : EntityComponent
 				}
 				LoadingBpInputTypes = null;
 			}
+			if (LoadingExtraBpInputTypes != null)
+			{
+				foreach (KeyValuePair<EMorphType, int> loadingExtraBpInputType in LoadingExtraBpInputTypes)
+				{
+					loadingExtraBpInputType.Deconstruct(out key, out value);
+					int num2 = value;
+					ResourceSystem.Instance.CancelAsyncLoad(num2);
+				}
+				LoadingExtraBpInputTypes = null;
+			}
 			if (LoadingMovementDataTypes != null)
 			{
 				foreach (KeyValuePair<EMorphType, int> loadingMovementDataType in LoadingMovementDataTypes)
 				{
 					loadingMovementDataType.Deconstruct(out key, out value);
-					int num2 = value;
-					ResourceSystem.Instance.CancelAsyncLoad(num2);
+					int num3 = value;
+					ResourceSystem.Instance.CancelAsyncLoad(num3);
 				}
 				LoadingMovementDataTypes = null;
 			}
@@ -221,8 +234,8 @@ public class CharacterMorphComponent : EntityComponent
 				foreach (KeyValuePair<EMorphType, int> loadingCameraConfigType in LoadingCameraConfigTypes)
 				{
 					loadingCameraConfigType.Deconstruct(out key, out value);
-					int num3 = value;
-					ResourceSystem.Instance.CancelAsyncLoad(num3);
+					int num4 = value;
+					ResourceSystem.Instance.CancelAsyncLoad(num4);
 				}
 				LoadingCameraConfigTypes = null;
 			}
@@ -305,6 +318,7 @@ public class CharacterMorphComponent : EntityComponent
 				morphData.DtBaseMovementSetting = sCharacterMorphInfo?.DtBaseMovementSetting;
 				morphData.DtCameraConfig = sCharacterMorphInfo?.DtCameraConfig;
 				morphData.InputComponentClass = sCharacterMorphInfo?.InputComponentClass;
+				morphData.ExtraInputComponentClass = GetExtraBpInputClass(sCharacterMorphInfo);
 				InitComponentFloatParams(morphData, sCharacterMorphInfo?.ComponentFloatParams);
 				InitComponentVectorParams(morphData, sCharacterMorphInfo?.ComponentVectorParams);
 				InitComponentStringParams(morphData, sCharacterMorphInfo?.ComponentStringParams);
@@ -565,6 +579,60 @@ public class CharacterMorphComponent : EntityComponent
 		return GetMorphData(morphType)?.InputComponent;
 	}
 
+	public BP_InputBase_C? GetMorphExtraBpInputComp(EMorphType morphType)
+	{
+		return GetMorphData(morphType)?.ExtraInputComponent;
+	}
+
+	public bool HasAnyMorphExtraBpInput()
+	{
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		if (MorphDataMap == null)
+		{
+			return false;
+		}
+		foreach (var (eMorphType2, morphData2) in MorphDataMap)
+		{
+			if (eMorphType2 != EMorphType.默认形态)
+			{
+				FSoftClassPath? extraInputComponentClass = morphData2.ExtraInputComponentClass;
+				string text = ((extraInputComponentClass != null) ? ((object)((FSoftObjectPath)extraInputComponentClass).AssetPathName/*cast due to constrained. prefix*/).ToString() : null);
+				if (!string.IsNullOrEmpty(text) && text != "None")
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private FSoftClassPath? GetExtraBpInputClass(SCharacterMorphInfo? morphInfo)
+	{
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		IReadOnlyList<ECharacterLoadType> readOnlyList = RolePreloadComp?.GetCharacterLoadTypeList();
+		TMap<TEnumAsByte<ECharacterLoadType>, FSoftClassPath> val = morphInfo?.BpInputMap;
+		if (readOnlyList == null || val == null)
+		{
+			return null;
+		}
+		FSoftClassPath val2 = default;
+		foreach (ECharacterLoadType item in readOnlyList)
+		{
+			if (val.TryGetValue(TEnumAsByte<ECharacterLoadType>.op_Implicit(item), ref val2))
+			{
+				string text = ((object)((FSoftObjectPath)val2).AssetPathName/*cast due to constrained. prefix*/).ToString();
+				if (!string.IsNullOrEmpty(text) && text != "None")
+				{
+					return val2;
+				}
+			}
+		}
+		return null;
+	}
+
 	private bool IsValidMorphType(EMorphType morphType)
 	{
 		return (int)morphType < 3;
@@ -578,6 +646,11 @@ public class CharacterMorphComponent : EntityComponent
 	public bool IsMorphing()
 	{
 		return MorphType != EMorphType.默认形态;
+	}
+
+	public bool IsMorphingFirstType()
+	{
+		return MorphType == EMorphType.变身形态;
 	}
 
 	public bool HasComponentFloatParam(EMorphType morphType, string compName, string paramName)
@@ -1191,24 +1264,24 @@ public class CharacterMorphComponent : EntityComponent
 
 	private void UpdateCapsuleComp()
 	{
-		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_038d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0392: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_030f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0324: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0087: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02eb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0394: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0399: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0300: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0305: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0313: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0318: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0217: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0328: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032d: Unknown result type (might be due to invalid IL or missing references)
 		CharacterActorComponent actorComp = ActorComp;
 		if (actorComp == null)
 		{
@@ -1561,6 +1634,7 @@ public class CharacterMorphComponent : EntityComponent
 				{
 					LoadCameraConfigForType(eMorphType2, morphData2);
 					LoadBpInputCompForType(eMorphType2, morphData2);
+					LoadExtraBpInputCompForType(eMorphType2, morphData2);
 				}
 			}
 		}
@@ -1694,6 +1768,55 @@ public class CharacterMorphComponent : EntityComponent
 		if (!isLoadFinish)
 		{
 			LoadingBpInputTypes.Add(morphType, value);
+		}
+	}
+
+	private void LoadExtraBpInputCompForType(EMorphType morphType, IMorphData morphData)
+	{
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+		if (morphData.ExtraInputComponent != null)
+		{
+			return;
+		}
+		Dictionary<EMorphType, int>? loadingExtraBpInputTypes = LoadingExtraBpInputTypes;
+		if (loadingExtraBpInputTypes != null && loadingExtraBpInputTypes.ContainsKey(morphType))
+		{
+			return;
+		}
+		FSoftClassPath? extraInputComponentClass = morphData.ExtraInputComponentClass;
+		string text = ((extraInputComponentClass != null) ? ((object)((FSoftObjectPath)extraInputComponentClass).AssetPathName/*cast due to constrained. prefix*/).ToString() : null);
+		if (string.IsNullOrEmpty(text) || text == "None")
+		{
+			return;
+		}
+		if (LoadingExtraBpInputTypes == null)
+		{
+			LoadingExtraBpInputTypes = new Dictionary<EMorphType, int>();
+		}
+		bool isLoadFinish = false;
+		int value = ResourceSystem.Instance.LoadAsync<UClass>(text, (Action<UClass, string>)((UClass? inputComponentClass, string _) =>
+		{
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+			isLoadFinish = true;
+			TsBaseCharacter tsBaseCharacter = ActorComp?.Actor;
+			if (tsBaseCharacter != null && ((UnrealObject)tsBaseCharacter).IsValid() && MorphDataMap?.GetValueOrDefault(morphType) == morphData && ((AActor)tsBaseCharacter).AddComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(inputComponentClass), false, ref MathUtils.Instance.DefaultTransform, false, default(FName)) is BP_InputBase_C bP_InputBase_C)
+			{
+				bP_InputBase_C.OwnerActor = (ABaseCharacter?)(object)tsBaseCharacter;
+				((UActorComponent)bP_InputBase_C).SetActive(false, false);
+				morphData.ExtraInputComponent = bP_InputBase_C;
+				if (MorphType == morphType)
+				{
+					((EntityComponent)this).Entity.GetComponent<CharacterInputComponent>()?.RefreshMorphExtraBpInput(morphType);
+				}
+			}
+			LoadingExtraBpInputTypes?.Remove(morphType);
+		}), 100, "js_undefined");
+		if (!isLoadFinish)
+		{
+			LoadingExtraBpInputTypes.Add(morphType, value);
 		}
 	}
 
@@ -1841,6 +1964,14 @@ public class CharacterMorphComponent : EntityComponent
 			LoadingBpInputTypes = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LoadingBpInputTypes), "LoadingBpInputTypes"))
+		{
+			return false;
+		}
+		if (characterMorphComponent.LoadingExtraBpInputTypes == null)
+		{
+			LoadingExtraBpInputTypes = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)LoadingExtraBpInputTypes), "LoadingExtraBpInputTypes"))
 		{
 			return false;
 		}

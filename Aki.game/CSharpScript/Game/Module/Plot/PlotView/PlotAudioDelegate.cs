@@ -47,7 +47,7 @@ public class PlotAudioDelegate
 		//IL_0027: Invalid comparison between Unknown and I4
 		if (!AudioDelegateEnable)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)17, "回调没移除成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)17, "回调没移除成功", default(ReadOnlySpan<(string, object)>));
 		}
 		else if ((int)callbackType == 3)
 		{

@@ -11,11 +11,11 @@ public sealed class ToughCalcExtraRatioChangeRequest : IMessage<ToughCalcExtraRa
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 9;
+	public const int IdFieldNumber = 8;
 
 	private long id_;
 
-	public const int DurationFieldNumber = 11;
+	public const int DurationFieldNumber = 15;
 
 	private int duration_;
 
@@ -153,12 +153,12 @@ public sealed class ToughCalcExtraRatioChangeRequest : IMessage<ToughCalcExtraRa
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(Id);
 		}
 		if (Duration != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(Duration);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ToughCalcExtraRatioChangeRequest : IMessage<ToughCalcExtraRa
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
+			case 64u:
 				Id = input.ReadInt64();
 				break;
-			case 88u:
+			case 120u:
 				Duration = input.ReadInt32();
 				break;
 			}

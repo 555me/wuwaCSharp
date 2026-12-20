@@ -125,7 +125,7 @@ public class AdamSmasherSelectView : UiViewBase
 										_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 										buffer[0] = ("StageId", stageConfig.Id);
 										buffer[1] = ("StandAnim", standAnimPath);
-										instance.Error((ELogModule)199, (ELogAuthor)100, "[AdamSmasherSelectView] 待机动画预加载失败", (ReadOnlySpan<(string, object)>)buffer);
+										instance.Error((ELogModule)202, (ELogAuthor)100, "[AdamSmasherSelectView] 待机动画预加载失败", (ReadOnlySpan<(string, object)>)buffer);
 									}
 								}
 								adamSmasherSelectView2.ApplyModelMaterialController(materialControllerPath, loadComponent);
@@ -493,7 +493,7 @@ public class AdamSmasherSelectView : UiViewBase
 		CachedStageList = CyberPunkConfig.Instance?.GetStageConfigList(CyberPunkController.Instance.CurrentActivityId) ?? Array.Empty<EdgeRunnerLordGym>();
 		if (CachedStageList.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)199, (ELogAuthor)100, "[AdamSmasherSelectView] 关卡列表为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)202, (ELogAuthor)100, "[AdamSmasherSelectView] 关卡列表为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int num = 0;
@@ -780,7 +780,7 @@ public class AdamSmasherSelectView : UiViewBase
 		UiModelRenderingMaterialComponent uiModelRenderingMaterialComponent = UiSceneManager.Instance.GetAdamSmasherSkeletalHandle()?.Model?.CheckGetComponent<UiModelRenderingMaterialComponent>();
 		if (!(loadComponent.GetLoadedResource(materialControllerPath) is PD_CharacterControllerData_C data))
 		{
-			Log.Instance.Warn((ELogModule)199, (ELogAuthor)100, "[AdamSmasherSelectView] 材质控制器加载失败", new ReadOnlySpan<(string, object)>(("MaterialController", (object)materialControllerPath)));
+			Log.Instance.Warn((ELogModule)202, (ELogAuthor)100, "[AdamSmasherSelectView] 材质控制器加载失败", new ReadOnlySpan<(string, object)>(("MaterialController", (object)materialControllerPath)));
 			return;
 		}
 		int? num = uiModelRenderingMaterialComponent?.AddRenderingMaterialByData(data);

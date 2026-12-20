@@ -60,11 +60,6 @@ public struct ISkipToInstanceDungeonNode : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISkipToInstanceDungeonNode GetRootAsISkipToInstanceDungeonNode(ByteBuffer _bb)
 	{
 		return GetRootAsISkipToInstanceDungeonNode(_bb, default);
@@ -86,74 +81,5 @@ public struct ISkipToInstanceDungeonNode : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISkipToInstanceDungeonNode> CreateISkipToInstanceDungeonNode(FlatBufferBuilder builder, EGmCommand Type = EGmCommand.SkipToLevelPlayNode, int ChildQuestId = 0, bool IsTeleport = false, bool IsFastMode = false)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddChildQuestId(builder, ChildQuestId);
-		AddIsFastMode(builder, IsFastMode);
-		AddIsTeleport(builder, IsTeleport);
-		AddType(builder, Type);
-		return EndISkipToInstanceDungeonNode(builder);
-	}
-
-	public static void StartISkipToInstanceDungeonNode(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGmCommand type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddChildQuestId(FlatBufferBuilder builder, int childQuestId)
-	{
-		builder.AddInt(1, childQuestId, 0);
-	}
-
-	public static void AddIsTeleport(FlatBufferBuilder builder, bool isTeleport)
-	{
-		builder.AddBool(2, isTeleport, false);
-	}
-
-	public static void AddIsFastMode(FlatBufferBuilder builder, bool isFastMode)
-	{
-		builder.AddBool(3, isFastMode, false);
-	}
-
-	public static Offset<ISkipToInstanceDungeonNode> EndISkipToInstanceDungeonNode(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISkipToInstanceDungeonNode>(builder.EndTable());
-	}
-
-	public ISkipToInstanceDungeonNodeT UnPack()
-	{
-		ISkipToInstanceDungeonNodeT skipToInstanceDungeonNodeT = new ISkipToInstanceDungeonNodeT();
-		UnPackTo(skipToInstanceDungeonNodeT);
-		return skipToInstanceDungeonNodeT;
-	}
-
-	public void UnPackTo(ISkipToInstanceDungeonNodeT _o)
-	{
-		_o.Type = Type;
-		_o.ChildQuestId = ChildQuestId;
-		_o.IsTeleport = IsTeleport;
-		_o.IsFastMode = IsFastMode;
-	}
-
-	public static Offset<ISkipToInstanceDungeonNode> Pack(FlatBufferBuilder builder, ISkipToInstanceDungeonNodeT _o)
-	{
-		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISkipToInstanceDungeonNode(builder, _o.Type, _o.ChildQuestId, _o.IsTeleport, _o.IsFastMode);
 	}
 }

@@ -11,11 +11,11 @@ public sealed class RoverRogueBlessGroupSelectRequest : IMessage<RoverRogueBless
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
-	public const int BlessGroupIdFieldNumber = 5;
+	public const int BlessGroupIdFieldNumber = 12;
 
 	private int blessGroupId_;
 
@@ -151,15 +151,15 @@ public sealed class RoverRogueBlessGroupSelectRequest : IMessage<RoverRogueBless
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BlessGroupId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(BlessGroupId);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
+		}
+		if (BlessGroupId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(BlessGroupId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RoverRogueBlessGroupSelectRequest : IMessage<RoverRogueBless
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				BlessGroupId = input.ReadInt32();
-				break;
-			case 120u:
+			case 88u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 96u:
+				BlessGroupId = input.ReadInt32();
 				break;
 			}
 		}

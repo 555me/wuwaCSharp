@@ -21,11 +21,6 @@ public struct INpcLeisureInteract : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static INpcLeisureInteract GetRootAsINpcLeisureInteract(ByteBuffer _bb)
 	{
 		return GetRootAsINpcLeisureInteract(_bb, default);
@@ -59,6 +54,11 @@ public struct INpcLeisureInteract : IFlatbufferObject
 		return __p.__union<TTable>(num + __p.bb_pos);
 	}
 
+	public INpcBezierMove OptionAsINpcBezierMove()
+	{
+		return this.Option<INpcBezierMove>().Value;
+	}
+
 	public INpcExitCurrentInteract OptionAsINpcExitCurrentInteract()
 	{
 		return this.Option<INpcExitCurrentInteract>().Value;
@@ -77,77 +77,5 @@ public struct INpcLeisureInteract : IFlatbufferObject
 	public INpcSwingGetUp OptionAsINpcSwingGetUp()
 	{
 		return this.Option<INpcSwingGetUp>().Value;
-	}
-
-	public static Offset<INpcLeisureInteract> CreateINpcLeisureInteract(FlatBufferBuilder builder, TNpcLeisureInteractOp Option_type = TNpcLeisureInteractOp.NONE, int OptionOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddOption(builder, OptionOffset);
-		AddOptionType(builder, Option_type);
-		return EndINpcLeisureInteract(builder);
-	}
-
-	public static void StartINpcLeisureInteract(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddOptionType(FlatBufferBuilder builder, TNpcLeisureInteractOp optionType)
-	{
-		builder.AddByte(0, (byte)optionType, (byte)0);
-	}
-
-	public static void AddOption(FlatBufferBuilder builder, int optionOffset)
-	{
-		builder.AddOffset(1, optionOffset, 0);
-	}
-
-	public static Offset<INpcLeisureInteract> EndINpcLeisureInteract(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<INpcLeisureInteract>(builder.EndTable());
-	}
-
-	public INpcLeisureInteractT UnPack()
-	{
-		INpcLeisureInteractT npcLeisureInteractT = new INpcLeisureInteractT();
-		UnPackTo(npcLeisureInteractT);
-		return npcLeisureInteractT;
-	}
-
-	public void UnPackTo(INpcLeisureInteractT _o)
-	{
-		_o.Option = new TNpcLeisureInteractOpUnion();
-		_o.Option.Type = OptionType;
-		switch (OptionType)
-		{
-		case TNpcLeisureInteractOp.INpcExitCurrentInteract:
-			_o.Option.Value = (this.Option<INpcExitCurrentInteract>().HasValue ? this.Option<INpcExitCurrentInteract>().Value.UnPack() : null);
-			break;
-		case TNpcLeisureInteractOp.INpcSitDown:
-			_o.Option.Value = (this.Option<INpcSitDown>().HasValue ? this.Option<INpcSitDown>().Value.UnPack() : null);
-			break;
-		case TNpcLeisureInteractOp.INpcSwing:
-			_o.Option.Value = (this.Option<INpcSwing>().HasValue ? this.Option<INpcSwing>().Value.UnPack() : null);
-			break;
-		case TNpcLeisureInteractOp.INpcSwingGetUp:
-			_o.Option.Value = (this.Option<INpcSwingGetUp>().HasValue ? this.Option<INpcSwingGetUp>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<INpcLeisureInteract> Pack(FlatBufferBuilder builder, INpcLeisureInteractT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TNpcLeisureInteractOp option_type = ((_o.Option != null) ? _o.Option.Type : TNpcLeisureInteractOp.NONE);
-		int optionOffset = ((_o.Option != null) ? TNpcLeisureInteractOpUnion.Pack(builder, _o.Option) : 0);
-		return CreateINpcLeisureInteract(builder, option_type, optionOffset);
 	}
 }

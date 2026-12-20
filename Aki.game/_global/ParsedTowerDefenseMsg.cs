@@ -34,7 +34,7 @@ public class ParsedTowerDefenseMsg : ActivityBaseData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("ActivityId", data.Id);
 			buffer[1] = ("ActivityType", data.Type);
-			instance.Error((ELogModule)172, (ELogAuthor)65, "塔防数据为空，请确认活动协议类型是否正确", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)175, (ELogAuthor)65, "塔防数据为空，请确认活动协议类型是否正确", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -120,7 +120,7 @@ public class ParsedTowerDefenseMsg : ActivityBaseData
 					Nullable config = ConfigTowerDefenceInstanceById.GetConfig(data.Id, true);
 					if (!config.HasValue)
 					{
-						Log.Instance.Error((ELogModule)172, (ELogAuthor)65, "塔防副本协议数据与配置不匹配，协议ID：" + data.Id, default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)175, (ELogAuthor)65, "塔防副本协议数据与配置不匹配，协议ID：" + data.Id, default(ReadOnlySpan<(string, object)>));
 						continue;
 					}
 					TowerDefenseParsedStageMessage towerDefenseParsedStageMessage = new TowerDefenseParsedStageMessage
@@ -147,7 +147,7 @@ public class ParsedTowerDefenseMsg : ActivityBaseData
 		{
 			if (!StageMapCache.ContainsKey(data2.Id))
 			{
-				Log.Instance.Info((ELogModule)172, (ELogAuthor)65, "塔防关卡协议存量更新时，出现未缓存的数据，本条协议不更新", new ReadOnlySpan<(string, object)>(("协议数据", (object)dataList)));
+				Log.Instance.Info((ELogModule)175, (ELogAuthor)65, "塔防关卡协议存量更新时，出现未缓存的数据，本条协议不更新", new ReadOnlySpan<(string, object)>(("协议数据", (object)dataList)));
 				return;
 			}
 		}
@@ -269,7 +269,7 @@ public class ParsedTowerDefenseMsg : ActivityBaseData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("TowerDefenseInstanceId", towerDefenseInstanceId);
 			buffer[1] = ("关卡协议缓存", StageMapCache);
-			instance.Error((ELogModule)172, (ELogAuthor)65, "塔防关卡协议数据丢失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)175, (ELogAuthor)65, "塔防关卡协议数据丢失", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		long unlockTime = value.UnlockTime;
@@ -294,7 +294,7 @@ public class ParsedTowerDefenseMsg : ActivityBaseData
 			value = config.Value;
 			reference = ("TowerDefenseInstanceId", value.Id);
 			buffer[1] = ("关卡协议缓存", StageMapCache);
-			instance.Error((ELogModule)172, (ELogAuthor)65, "是否通关数据查询,塔防关卡协议数据丢失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)175, (ELogAuthor)65, "是否通关数据查询,塔防关卡协议数据丢失", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return towerDefenseParsedStageMessage.Passed;
@@ -318,7 +318,7 @@ public class ParsedTowerDefenseMsg : ActivityBaseData
 			value = config.Value;
 			reference = ("TowerDefenseInstanceId", value.Id);
 			buffer[1] = ("关卡协议缓存", StageMapCache);
-			instance.Error((ELogModule)172, (ELogAuthor)65, "获取通关时间数据,塔防关卡协议数据丢失", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)175, (ELogAuthor)65, "获取通关时间数据,塔防关卡协议数据丢失", (ReadOnlySpan<(string, object)>)buffer);
 			return 0.0;
 		}
 		return towerDefenseParsedStageMessage.PassTime;

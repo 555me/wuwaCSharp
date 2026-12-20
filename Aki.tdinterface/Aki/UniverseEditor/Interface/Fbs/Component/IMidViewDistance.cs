@@ -21,11 +21,6 @@ public struct IMidViewDistance : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMidViewDistance GetRootAsIMidViewDistance(ByteBuffer _bb)
 	{
 		return GetRootAsIMidViewDistance(_bb, default);
@@ -47,53 +42,5 @@ public struct IMidViewDistance : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMidViewDistance> CreateIMidViewDistance(FlatBufferBuilder builder, EViewDistanceType Type = EViewDistanceType.Low)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMidViewDistance(builder);
-	}
-
-	public static void StartIMidViewDistance(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EViewDistanceType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMidViewDistance> EndIMidViewDistance(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMidViewDistance>(builder.EndTable());
-	}
-
-	public IMidViewDistanceT UnPack()
-	{
-		IMidViewDistanceT midViewDistanceT = new IMidViewDistanceT();
-		UnPackTo(midViewDistanceT);
-		return midViewDistanceT;
-	}
-
-	public void UnPackTo(IMidViewDistanceT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMidViewDistance> Pack(FlatBufferBuilder builder, IMidViewDistanceT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMidViewDistance(builder, _o.Type);
 	}
 }

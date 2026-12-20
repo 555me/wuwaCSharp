@@ -39,22 +39,22 @@ public class DangoAbyssActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)17390, (Action<IMessage, CallbackStatus>)OnRoleInfoUpdate);
-		Net.Instance.Register((ENotifyMessageId)23255, (Action<IMessage, CallbackStatus>)OnRoleAdd);
-		Net.Instance.Register((ENotifyMessageId)23091, (Action<IMessage, CallbackStatus>)OnPluginInfoUpdate);
-		Net.Instance.Register((ENotifyMessageId)25037, (Action<IMessage, CallbackStatus>)OnPluginRemove);
-		Net.Instance.Register((ENotifyMessageId)21881, (Action<IMessage, CallbackStatus>)OnRewardStateUpdate);
-		Net.Instance.Register((ENotifyMessageId)15136, (Action<IMessage, CallbackStatus>)OnPluginAdd);
+		Net.Instance.Register((ENotifyMessageId)18696, (Action<IMessage, CallbackStatus>)OnRoleInfoUpdate);
+		Net.Instance.Register((ENotifyMessageId)22624, (Action<IMessage, CallbackStatus>)OnRoleAdd);
+		Net.Instance.Register((ENotifyMessageId)29734, (Action<IMessage, CallbackStatus>)OnPluginInfoUpdate);
+		Net.Instance.Register((ENotifyMessageId)18265, (Action<IMessage, CallbackStatus>)OnPluginRemove);
+		Net.Instance.Register((ENotifyMessageId)25854, (Action<IMessage, CallbackStatus>)OnRewardStateUpdate);
+		Net.Instance.Register((ENotifyMessageId)26856, (Action<IMessage, CallbackStatus>)OnPluginAdd);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)17390);
-		Net.Instance.UnRegister((ENotifyMessageId)23255);
-		Net.Instance.UnRegister((ENotifyMessageId)23091);
-		Net.Instance.UnRegister((ENotifyMessageId)25037);
-		Net.Instance.UnRegister((ENotifyMessageId)21881);
-		Net.Instance.UnRegister((ENotifyMessageId)15136);
+		Net.Instance.UnRegister((ENotifyMessageId)18696);
+		Net.Instance.UnRegister((ENotifyMessageId)22624);
+		Net.Instance.UnRegister((ENotifyMessageId)29734);
+		Net.Instance.UnRegister((ENotifyMessageId)18265);
+		Net.Instance.UnRegister((ENotifyMessageId)25854);
+		Net.Instance.UnRegister((ENotifyMessageId)26856);
 	}
 
 	private DangoAbyssActivityData? GetCurrentOpenAbyssActivityData()
@@ -81,7 +81,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		DangoRootViewData dangoRootViewData = new DangoRootViewData();
@@ -97,7 +97,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		currentOpenAbyssActivityData.OnRoleInfoUpdate(notify);
@@ -112,7 +112,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		currentOpenAbyssActivityData.OnAddRoleInfo(val);
@@ -133,7 +133,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		currentOpenAbyssActivityData.OnPluginInfoUpdate(notify);
@@ -148,7 +148,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		currentOpenAbyssActivityData.OnPluginRemove(notify);
@@ -163,7 +163,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		currentOpenAbyssActivityData.OnPluginAdd(val);
@@ -184,7 +184,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		currentOpenAbyssActivityData.OnUpdateRewardIdList(notify);
@@ -198,7 +198,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 	{
 		AbyssRewardRequest val = AbyssRewardRequest.Create();
 		val.Ids.AddRange((IEnumerable<int>)rewardIdList);
-		Net.Instance.Call((ERequestMessageId)27914, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28762, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -207,7 +207,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 			AbyssRewardResponse val2 = (AbyssRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26593);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20747);
 			}
 		}), 0);
 	}
@@ -217,7 +217,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		AbyssLittleRoleLevelUpRequest val = AbyssLittleRoleLevelUpRequest.Create();
 		val.Id = dangoId;
 		val.Level = level;
-		Net.Instance.Call((ERequestMessageId)21041, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15349, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -226,7 +226,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 			AbyssLittleRoleLevelUpResponse val2 = (AbyssLittleRoleLevelUpResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22337);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25801);
 			}
 			else
 			{
@@ -240,7 +240,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 		AbyssPluginPutRequest val = AbyssPluginPutRequest.Create();
 		val.LittleRoleId = dangoId;
 		val.EquipItems.AddRange((IEnumerable<int>)equipIds);
-		Net.Instance.Call((ERequestMessageId)27978, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16639, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -249,7 +249,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 			AbyssPluginPutResponse val2 = (AbyssPluginPutResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23547);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18816);
 			}
 			else
 			{
@@ -262,7 +262,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 	{
 		AbyssPluginSynthesisRequest val = AbyssPluginSynthesisRequest.Create();
 		val.PluginItemIncrId.AddRange((IEnumerable<int>)incIdList);
-		Net.Instance.Call((ERequestMessageId)15330, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18364, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -271,7 +271,7 @@ public class DangoAbyssActivityController : ActivityControllerBase
 			AbyssPluginSynthesisResponse val2 = (AbyssPluginSynthesisResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20432);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27105);
 			}
 			else
 			{

@@ -11,7 +11,7 @@ public sealed class DangoMonopolyGridRewardRequest : IMessage<DangoMonopolyGridR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class DangoMonopolyGridRewardRequest : IMessage<DangoMonopolyGridR
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DangoMonopolyGridRewardRequest : IMessage<DangoMonopolyGridR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

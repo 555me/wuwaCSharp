@@ -11,11 +11,11 @@ public sealed class DeleteStoryCharacterResponse : IMessage<DeleteStoryCharacter
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int FightRoleIdFieldNumber = 13;
+	public const int FightRoleIdFieldNumber = 10;
 
 	private int fightRoleId_;
 
@@ -151,15 +151,15 @@ public sealed class DeleteStoryCharacterResponse : IMessage<DeleteStoryCharacter
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (FightRoleId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(FightRoleId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DeleteStoryCharacterResponse : IMessage<DeleteStoryCharacter
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
+			case 80u:
 				FightRoleId = input.ReadInt32();
+				break;
+			case 120u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

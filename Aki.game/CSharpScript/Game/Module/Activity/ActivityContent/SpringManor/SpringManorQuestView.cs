@@ -816,14 +816,14 @@ public class SpringManorQuestView : UiTickViewBase
 			int? num = ((questConfig != null) ? questConfig.RewardId : ((int?)null));
 			if (!num.HasValue)
 			{
-				Log.Instance.Error((ELogModule)321, (ELogAuthor)91, $"任务{questId}配置无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)324, (ELogAuthor)91, $"任务{questId}配置无效", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			list = RewardConfig.Instance?.GetDropPackagePreviewItemList(num.Value);
 		}
 		if (list == null)
 		{
-			Log.Instance.Warn((ELogModule)321, (ELogAuthor)91, $"任务{questId}没有任何奖励信息", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)324, (ELogAuthor)91, $"任务{questId}没有任何奖励信息", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

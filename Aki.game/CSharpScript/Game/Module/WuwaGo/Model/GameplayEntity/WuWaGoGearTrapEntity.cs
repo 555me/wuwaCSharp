@@ -69,7 +69,7 @@ public class WuWaGoGearTrapEntity : WuWaGoGameplayEntityBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("coordinate", Position);
 		buffer[1] = ("direction", MoveDirection);
-		instance.Info((ELogModule)348, (ELogAuthor)19, "齿轮轨道中断，保持原地", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)351, (ELogAuthor)19, "齿轮轨道中断，保持原地", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void LogMove()
@@ -78,7 +78,7 @@ public class WuWaGoGearTrapEntity : WuWaGoGameplayEntityBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("coordinate", Position);
 		buffer[1] = ("direction", MoveDirection);
-		instance.Info((ELogModule)348, (ELogAuthor)19, "齿轮移动", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)351, (ELogAuthor)19, "齿轮移动", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void UpdatePosition(Vector newCoordinate)

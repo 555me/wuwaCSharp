@@ -47,11 +47,6 @@ public struct IPhotographCameraCheckBlurIntensity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPhotographCameraCheckBlurIntensity GetRootAsIPhotographCameraCheckBlurIntensity(ByteBuffer _bb)
 	{
 		return GetRootAsIPhotographCameraCheckBlurIntensity(_bb, default);
@@ -73,67 +68,5 @@ public struct IPhotographCameraCheckBlurIntensity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPhotographCameraCheckBlurIntensity> CreateIPhotographCameraCheckBlurIntensity(FlatBufferBuilder builder, EPhotographCameraCheckType Type = EPhotographCameraCheckType.CameraTemplate, int MinBlurIntensity = 0, int MaxBlurIntensity = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddMaxBlurIntensity(builder, MaxBlurIntensity);
-		AddMinBlurIntensity(builder, MinBlurIntensity);
-		AddType(builder, Type);
-		return EndIPhotographCameraCheckBlurIntensity(builder);
-	}
-
-	public static void StartIPhotographCameraCheckBlurIntensity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPhotographCameraCheckType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMinBlurIntensity(FlatBufferBuilder builder, int minBlurIntensity)
-	{
-		builder.AddInt(1, minBlurIntensity, 0);
-	}
-
-	public static void AddMaxBlurIntensity(FlatBufferBuilder builder, int maxBlurIntensity)
-	{
-		builder.AddInt(2, maxBlurIntensity, 0);
-	}
-
-	public static Offset<IPhotographCameraCheckBlurIntensity> EndIPhotographCameraCheckBlurIntensity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPhotographCameraCheckBlurIntensity>(builder.EndTable());
-	}
-
-	public IPhotographCameraCheckBlurIntensityT UnPack()
-	{
-		IPhotographCameraCheckBlurIntensityT photographCameraCheckBlurIntensityT = new IPhotographCameraCheckBlurIntensityT();
-		UnPackTo(photographCameraCheckBlurIntensityT);
-		return photographCameraCheckBlurIntensityT;
-	}
-
-	public void UnPackTo(IPhotographCameraCheckBlurIntensityT _o)
-	{
-		_o.Type = Type;
-		_o.MinBlurIntensity = MinBlurIntensity;
-		_o.MaxBlurIntensity = MaxBlurIntensity;
-	}
-
-	public static Offset<IPhotographCameraCheckBlurIntensity> Pack(FlatBufferBuilder builder, IPhotographCameraCheckBlurIntensityT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPhotographCameraCheckBlurIntensity(builder, _o.Type, _o.MinBlurIntensity, _o.MaxBlurIntensity);
 	}
 }

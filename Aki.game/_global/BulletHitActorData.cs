@@ -27,6 +27,10 @@ public class BulletHitActorData
 
 	public BulletConditionResult? ConditionResult;
 
+	private const int MAX_RETAINED_CAPACITY = 32;
+
+	private BulletHitResult? HitResultCache;
+
 	public Entity? Entity => (Entity?)(object)EntityHandle?.Entity;
 
 	public void AddComponent(UPrimitiveComponent comp)
@@ -42,7 +46,7 @@ public class BulletHitActorData
 	{
 		if (HitResult == null)
 		{
-			HitResult = new BulletHitResult();
+			HitResult = HitResultCache ?? (HitResultCache = new BulletHitResult());
 		}
 		HitResult.AppendHitResult(hitResult, index);
 	}
@@ -51,7 +55,7 @@ public class BulletHitActorData
 	{
 		if (HitResult == null)
 		{
-			HitResult = new BulletHitResult();
+			HitResult = HitResultCache ?? (HitResultCache = new BulletHitResult());
 		}
 		HitResult.AppendHitTempResult(hitTempResult, boneName);
 	}
@@ -65,14 +69,34 @@ public class BulletHitActorData
 	{
 		Type = EBulletHitActorType.Ignore;
 		EntityHandle = null;
-		Components?.Clear();
-		Components = null;
+		if (Components != null)
+		{
+			if (Components.Capacity > 32)
+			{
+				Components = null;
+			}
+			else
+			{
+				Components.Clear();
+			}
+		}
 		Actor = null;
 		IsValidHit = false;
 		IsContinueHit = false;
 		FromObstaclesCollision = false;
 		Priority = 0;
 		ValidProcessIndex = 0;
+		if (HitResultCache != null)
+		{
+			if (HitResultCache.BoneNameArray.Capacity > 32)
+			{
+				HitResultCache = null;
+			}
+			else
+			{
+				HitResultCache.Clear();
+			}
+		}
 		HitResult = null;
 		ConditionResult = null;
 	}

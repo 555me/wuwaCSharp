@@ -70,8 +70,8 @@ public class PhonographAlbumItem : GridProxyAbstract<int>
 
 	private void OnSwitchMusic()
 	{
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		PhonographModel instance = PhonographModel.Instance;
 		if (instance != null && instance.CurrentPlayMusicId == 0 && IsPlayMusic)
 		{
@@ -85,29 +85,20 @@ public class PhonographAlbumItem : GridProxyAbstract<int>
 			return;
 		}
 		Nullable val = PhonographConfig.Instance?.GetMusicById(num.Value);
-		if (!val.HasValue)
+		if (val.HasValue)
 		{
-			return;
-		}
-		bool flag = false;
-		PhonographMusic value = val.Value;
-		for (int i = 0; i < value.AlbumLength; i++)
-		{
-			if (value.Album(i) == AlbumId)
+			PhonographMusic value = val.Value;
+			bool flag = value.AlbumId == AlbumId;
+			if (flag && !IsPlayMusic)
 			{
-				flag = true;
-				break;
+				IsPlayMusic = true;
+				LevelSequencePlayer?.PlaySequencePurely("Play");
 			}
-		}
-		if (flag && !IsPlayMusic)
-		{
-			IsPlayMusic = true;
-			LevelSequencePlayer?.PlaySequencePurely("Play");
-		}
-		else if (!flag && IsPlayMusic)
-		{
-			IsPlayMusic = false;
-			LevelSequencePlayer?.PlaySequencePurely("Stop");
+			else if (!flag && IsPlayMusic)
+			{
+				IsPlayMusic = false;
+				LevelSequencePlayer?.PlaySequencePurely("Stop");
+			}
 		}
 	}
 

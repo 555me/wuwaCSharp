@@ -13,9 +13,9 @@ public sealed class InstSaveDataNotify : IMessage<InstSaveDataNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdsFieldNumber = 15;
+	public const int IdsFieldNumber = 12;
 
-	private static readonly FieldCodec<long> _repeated_ids_codec = FieldCodec.ForInt64(122u);
+	private static readonly FieldCodec<long> _repeated_ids_codec = FieldCodec.ForInt64(98u);
 
 	private readonly RepeatedField<long> ids_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class InstSaveDataNotify : IMessage<InstSaveDataNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120 && num != 122)
+			if (num != 96 && num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

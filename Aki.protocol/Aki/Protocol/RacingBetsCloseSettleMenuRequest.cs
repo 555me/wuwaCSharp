@@ -11,11 +11,11 @@ public sealed class RacingBetsCloseSettleMenuRequest : IMessage<RacingBetsCloseS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int LegMatchIdFieldNumber = 3;
+	public const int LegMatchIdFieldNumber = 15;
 
 	private int legMatchId_;
 
@@ -151,15 +151,15 @@ public sealed class RacingBetsCloseSettleMenuRequest : IMessage<RacingBetsCloseS
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (LegMatchId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(LegMatchId);
-		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
+		}
+		if (LegMatchId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(LegMatchId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RacingBetsCloseSettleMenuRequest : IMessage<RacingBetsCloseS
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				LegMatchId = input.ReadInt32();
+			case 40u:
+				ActivityId = input.ReadInt32();
 				break;
 			case 120u:
-				ActivityId = input.ReadInt32();
+				LegMatchId = input.ReadInt32();
 				break;
 			}
 		}

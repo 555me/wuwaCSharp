@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 
 namespace UnrealEngine;
 
-public sealed class TMap<K, V> : UnrealProxyObject, IDictionary<K, V>, ICollection<KeyValuePair<K, V>>, IEnumerable<KeyValuePair<K, V>>, IEnumerable, IReadOnlyDictionary<K, V>, IReadOnlyCollection<KeyValuePair<K, V>> where K : notnull
+public sealed class TMap<K, V> : TMapBase, IDictionary<K, V>, ICollection<KeyValuePair<K, V>>, IEnumerable<KeyValuePair<K, V>>, IEnumerable, IReadOnlyDictionary<K, V>, IReadOnlyCollection<KeyValuePair<K, V>> where K : notnull
 {
 	public struct Enumerator(TMap<K, V> Map) : IEnumerator<KeyValuePair<K, V>>, IEnumerator, IDisposable
 	{
@@ -327,9 +327,39 @@ public sealed class TMap<K, V> : UnrealProxyObject, IDictionary<K, V>, ICollecti
 		return (nint)FCScriptMapHelperWrapper.AllocNativeMemory(KeyInnerPropertyTypeCode, keyInnerUStructPtr, KeyProcessor.Size, KeyProcessor.MinAlignment, ValueInnerPropertyTypeCode, valueInnerUStructPtr, ValueProcessor.Size, ValueProcessor.MinAlignment);
 	}
 
+	protected override void OnScriptObjectDestruct()
+	{
+		if (IsNativePtrAllocated)
+		{
+			base.OnScriptObjectDestruct();
+		}
+		else
+		{
+			if (_NativePtr == IntPtr.Zero)
+			{
+				return;
+			}
+			try
+			{
+				DeallocNativePtr();
+			}
+			catch (Exception ex)
+			{
+				UnrealLogger.ErrorNoTrace($"Fail to dispose {GetType()} {ex.Message}");
+			}
+			finally
+			{
+				_NativePtr = IntPtr.Zero;
+			}
+		}
+	}
+
 	protected override void DeallocNativePtr()
 	{
-		Empty();
+		if (IsNativePtrAllocated && NativeMapPtr != IntPtr.Zero)
+		{
+			Empty();
+		}
 		FCScriptMapHelperWrapper.DeallocNativeMemory(_NativePtr);
 		NativeArrayProcessorFactory.DecRef(KeyProcessor);
 		NativeArrayProcessorFactory.DecRef(ValueProcessor);
@@ -499,7 +529,7 @@ public sealed class TMap<K, V> : UnrealProxyObject, IDictionary<K, V>, ICollecti
 		FCScriptMapHelperWrapper.Empty(_NativePtr, Slack);
 	}
 
-	public override void CopyTo(nint DestPtr, UScriptStructStackOnlyPtr NativeUStructPtr = default(UScriptStructStackOnlyPtr))
+	public override void CopyTo(nint DestPtr)
 	{
 		FCScriptMapHelperWrapper.CopyTo(DestPtr, NativePtr);
 	}
@@ -524,7 +554,7 @@ public sealed class TMap<K, V> : UnrealProxyObject, IDictionary<K, V>, ICollecti
 		Add(Item.Key, Item.Value);
 	}
 
-	public void Clear()
+	public override void Clear()
 	{
 		Empty();
 	}

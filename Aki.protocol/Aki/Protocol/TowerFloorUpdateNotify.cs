@@ -13,9 +13,9 @@ public sealed class TowerFloorUpdateNotify : IMessage<TowerFloorUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TowerFloorsFieldNumber = 15;
+	public const int TowerFloorsFieldNumber = 8;
 
-	private static readonly FieldCodec<TowerFloorPb> _repeated_towerFloors_codec = FieldCodec.ForMessage<TowerFloorPb>(122u, TowerFloorPb.Parser);
+	private static readonly FieldCodec<TowerFloorPb> _repeated_towerFloors_codec = FieldCodec.ForMessage<TowerFloorPb>(66u, TowerFloorPb.Parser);
 
 	private readonly RepeatedField<TowerFloorPb> towerFloors_ = new RepeatedField<TowerFloorPb>();
 
@@ -160,7 +160,7 @@ public sealed class TowerFloorUpdateNotify : IMessage<TowerFloorUpdateNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

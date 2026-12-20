@@ -34,11 +34,6 @@ public struct IRangedRandom : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRangedRandom GetRootAsIRangedRandom(ByteBuffer _bb)
 	{
 		return GetRootAsIRangedRandom(_bb, default);
@@ -60,60 +55,5 @@ public struct IRangedRandom : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRangedRandom> CreateIRangedRandom(FlatBufferBuilder builder, float Left = 0f, float Right = 0f)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddRight(builder, Right);
-		AddLeft(builder, Left);
-		return EndIRangedRandom(builder);
-	}
-
-	public static void StartIRangedRandom(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddLeft(FlatBufferBuilder builder, float left)
-	{
-		builder.AddFloat(0, left, 0.0);
-	}
-
-	public static void AddRight(FlatBufferBuilder builder, float right)
-	{
-		builder.AddFloat(1, right, 0.0);
-	}
-
-	public static Offset<IRangedRandom> EndIRangedRandom(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRangedRandom>(builder.EndTable());
-	}
-
-	public IRangedRandomT UnPack()
-	{
-		IRangedRandomT rangedRandomT = new IRangedRandomT();
-		UnPackTo(rangedRandomT);
-		return rangedRandomT;
-	}
-
-	public void UnPackTo(IRangedRandomT _o)
-	{
-		_o.Left = Left;
-		_o.Right = Right;
-	}
-
-	public static Offset<IRangedRandom> Pack(FlatBufferBuilder builder, IRangedRandomT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRangedRandom(builder, _o.Left, _o.Right);
 	}
 }

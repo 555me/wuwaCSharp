@@ -9,6 +9,10 @@ public class ITakePhoto2BeforeYourEyesMode : ITakePhoto2ModeBase
 
 	protected new ITakePhoto2BeforeYourEyesMode_SetValue? PocoInterface;
 
+	private ITakePhoto2SuccessCameraRestriction _SuccessCameraRestrictionCache;
+
+	private bool _SuccessCameraRestrictionInited;
+
 	public override ETakePhoto2Mode Type
 	{
 		get
@@ -45,11 +49,37 @@ public class ITakePhoto2BeforeYourEyesMode : ITakePhoto2ModeBase
 		}
 	}
 
+	public virtual ITakePhoto2SuccessCameraRestriction? SuccessCameraRestriction
+	{
+		get
+		{
+			if (_SuccessCameraRestrictionInited)
+			{
+				return _SuccessCameraRestrictionCache;
+			}
+			_SuccessCameraRestrictionInited = true;
+			if (FbInstance != null)
+			{
+				_SuccessCameraRestrictionCache = ITakePhoto2SuccessCameraRestriction.Create(FbInstance.SuccessCameraRestriction);
+			}
+			else
+			{
+				_SuccessCameraRestrictionCache = PocoInterface?.SuccessCameraRestriction;
+			}
+			return _SuccessCameraRestrictionCache;
+		}
+		set
+		{
+			GetOrCreatePoco().SuccessCameraRestriction = value;
+			_SuccessCameraRestrictionInited = false;
+		}
+	}
+
 	private ITakePhoto2BeforeYourEyesMode_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ITakePhoto2BeforeYourEyesMode 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ITakePhoto2BeforeYourEyesMode_SetValue());
 	}
@@ -83,7 +113,8 @@ public class ITakePhoto2BeforeYourEyesMode : ITakePhoto2ModeBase
 		return new ITakePhoto2BeforeYourEyesMode_SetValue
 		{
 			Type = Type,
-			SuccessCameraBehavior = SuccessCameraBehavior
+			SuccessCameraBehavior = SuccessCameraBehavior,
+			SuccessCameraRestriction = SuccessCameraRestriction
 		};
 	}
 }

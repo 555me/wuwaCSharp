@@ -29,7 +29,7 @@ public class HoldingHandsSeqStateHandler : SeqNpcPerformStateHandler
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("leaderHandle", handleByEntity);
 			buffer[1] = ("followerHandle", handleByEntity2);
-			instance3.Error((ELogModule)112, (ELogAuthor)75, "[SeqNpcPerformState] 牵手者获取失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance3.Error((ELogModule)115, (ELogAuthor)75, "[SeqNpcPerformState] 牵手者获取失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

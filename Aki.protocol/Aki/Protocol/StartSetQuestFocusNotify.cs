@@ -15,7 +15,7 @@ public sealed class StartSetQuestFocusNotify : IMessage<StartSetQuestFocusNotify
 
 	private int focusQuestId_;
 
-	public const int ReasonFieldNumber = 6;
+	public const int ReasonFieldNumber = 12;
 
 	private QuestFocusReason reason_;
 
@@ -151,15 +151,15 @@ public sealed class StartSetQuestFocusNotify : IMessage<StartSetQuestFocusNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason != QuestFocusReason.Request)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteEnum((int)Reason);
-		}
 		if (FocusQuestId != 0)
 		{
 			output.WriteRawTag((byte)56);
 			output.WriteInt32(FocusQuestId);
+		}
+		if (Reason != QuestFocusReason.Request)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)Reason);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class StartSetQuestFocusNotify : IMessage<StartSetQuestFocusNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				Reason = (QuestFocusReason)input.ReadEnum();
-				break;
 			case 56u:
 				FocusQuestId = input.ReadInt32();
+				break;
+			case 96u:
+				Reason = (QuestFocusReason)input.ReadEnum();
 				break;
 			}
 		}

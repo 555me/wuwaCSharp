@@ -296,7 +296,7 @@ public class FreeDrag2DComponent(int hotKeyMapIndex) : HotKeyComponent(hotKeyMap
 			buffer[0] = ("HotKeyMapId", HotKeyMapIndex);
 			buffer[1] = ("Callback", item);
 			buffer[2] = ("Exception", item2);
-			instance.Error((ELogModule)150, (ELogAuthor)118, "[DispatchInput] 二维拖拽业务回调异常，禁用当前输入", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)153, (ELogAuthor)118, "[DispatchInput] 二维拖拽业务回调异常，禁用当前输入", (ReadOnlySpan<(string, object)>)buffer);
 			CancelInteraction();
 		}
 	}
@@ -319,7 +319,7 @@ public class FreeDrag2DComponent(int hotKeyMapIndex) : HotKeyComponent(hotKeyMap
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("HotKeyMapId", HotKeyMapIndex);
 			buffer[1] = ("Exception", item);
-			instance.Error((ELogModule)150, (ELogAuthor)118, "[FinishInteraction] 二维拖拽结束回调异常，禁用当前输入", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)153, (ELogAuthor)118, "[FinishInteraction] 二维拖拽结束回调异常，禁用当前输入", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 

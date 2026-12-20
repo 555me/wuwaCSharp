@@ -500,6 +500,6 @@ public sealed class SolarSchoolVisualNovelTransition
 	{
 		Log instance = Log.Instance;
 		(string, object) reference = ("configType", configType ?? string.Empty);
-		instance.Error((ELogModule)353, (ELogAuthor)44, message, new ReadOnlySpan<(string, object)>(in reference));
+		instance.Error((ELogModule)356, (ELogAuthor)44, message, new ReadOnlySpan<(string, object)>(in reference));
 	}
 }

@@ -8,5 +8,6 @@ public enum ESmallItemGridType
 	CharacterOrnament,
 	ForecastCharacter,
 	Kurotato,
-	Weapon
+	Weapon,
+	VehicleIntegration
 }

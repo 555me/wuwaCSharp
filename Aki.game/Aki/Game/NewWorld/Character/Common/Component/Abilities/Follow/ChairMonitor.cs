@@ -94,7 +94,7 @@ public class ChairMonitor
 		UBoxComponent val3 = box;
 		if (val3 == null || !((UnrealObject)val3).IsValid())
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] 创建 overlap 检测 Box 失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] 创建 overlap 检测 Box 失败", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		((USceneComponent)box).SetHiddenInGame(true, false);
@@ -166,7 +166,7 @@ public class ChairMonitor
 			buffer[0] = ("Max", 10);
 			buffer[1] = ("Actor", actor);
 			buffer[2] = ("ActorName", ((UnrealUObject)actor).GetName());
-			instance.Error((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] 占用空间非玩家 Actor 数量超过上限, 不再创建驻留计时器", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] 占用空间非玩家 Actor 数量超过上限, 不再创建驻留计时器", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (OverlapDuration <= 0f)
@@ -195,7 +195,7 @@ public class ChairMonitor
 		}), OverlapDuration, (Stat)null, (string)null, true, 1f);
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] 驻留过滤定时器创建失败, 该 Actor 退化为立即判定占用", new ReadOnlySpan<(string, object)>(("OverlapDuration", (object)OverlapDuration)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] 驻留过滤定时器创建失败, 该 Actor 退化为立即判定占用", new ReadOnlySpan<(string, object)>(("OverlapDuration", (object)OverlapDuration)));
 			OverlapOccupants[actor] = null;
 			ChairHandler.SetChairSpaceOccupied(ChairEntity, occupied: true, actor, actor);
 			ChairHandler.ExitSitDownDueToOverlap();
@@ -350,7 +350,7 @@ public class ChairMonitor
 			buffer[21] = ("BoxBlockChannels", string.Join(",", tuple2.Item1));
 			buffer[22] = ("BoxOverlapChannels", string.Join(",", tuple2.Item2));
 			buffer[23] = ("BoxIgnoreChannels", string.Join(",", tuple2.Item3));
-			instance.Info((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] 椅子占用空间 overlap", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] 椅子占用空间 overlap", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -502,14 +502,14 @@ public class ChairMonitor
 				if (text != null)
 				{
 					TickGroundCheckFailed = true;
-					Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] Tick 地检失败, 召回椅子", new ReadOnlySpan<(string, object)>(("FailReason", (object)text)));
+					Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] Tick 地检失败, 召回椅子", new ReadOnlySpan<(string, object)>(("FailReason", (object)text)));
 					ChairHandler.RecallChairDueToTickGroundCheck();
 				}
 			}
 		}), chairConfig.TickGroundCheckIntervalMs, 1f, (Stat)null, (string)null, true);
 		if (TickGroundCheckTimer == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] Tick 地检定时器创建失败, 检测未启用", new ReadOnlySpan<(string, object)>(("IntervalMs", (object)chairConfig.TickGroundCheckIntervalMs)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] Tick 地检定时器创建失败, 检测未启用", new ReadOnlySpan<(string, object)>(("IntervalMs", (object)chairConfig.TickGroundCheckIntervalMs)));
 		}
 	}
 
@@ -571,13 +571,13 @@ public class ChairMonitor
 			{
 				return;
 			}
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] 离开范围, 启动隐藏计时", new ReadOnlySpan<(string, object)>(("Distance", (object)(float)Math.Sqrt(distSquared))));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] 离开范围, 启动隐藏计时", new ReadOnlySpan<(string, object)>(("Distance", (object)(float)Math.Sqrt(distSquared))));
 			HideDelayTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
 			{
 				HideDelayTimer = null;
 				if (((ObjectBase)ChairEntity).Valid)
 				{
-					Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] 离开范围计时结束, 隐藏椅子", new ReadOnlySpan<(string, object)>(("Distance", (object)(float)Math.Sqrt(distSquared))));
+					Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] 离开范围计时结束, 隐藏椅子", new ReadOnlySpan<(string, object)>(("Distance", (object)(float)Math.Sqrt(distSquared))));
 					ChairHandler.HideChairDueToLeaveRange(ChairEntity, TransactionVersion);
 				}
 			}), chairConfig.HideDelayMs, (Stat)null, (string)null, true, 1f);
@@ -610,7 +610,7 @@ public class ChairMonitor
 		}), chairConfig.TickPlayerMoveCheckIntervalMs, 1f, (Stat)null, (string)null, true);
 		if (PlayerMoveCheckTimer == null)
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] 玩家位移检测定时器创建失败, 检测未启用", new ReadOnlySpan<(string, object)>(("IntervalMs", (object)chairConfig.TickPlayerMoveCheckIntervalMs)));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] 玩家位移检测定时器创建失败, 检测未启用", new ReadOnlySpan<(string, object)>(("IntervalMs", (object)chairConfig.TickPlayerMoveCheckIntervalMs)));
 		}
 	}
 
@@ -647,7 +647,7 @@ public class ChairMonitor
 		double num = Vector.DistSquared(sitBaselineLocation, baseActorComponent.ActorLocationProxy);
 		if (!(num <= (double)chairConfig.PlayerMoveCheckLengthSquared))
 		{
-			Log.Instance.Warn((ELogModule)74, (ELogAuthor)80, "[ChairMonitor] 玩家坐下位移超过阈值, 退出坐下", new ReadOnlySpan<(string, object)>(("Distance", (object)(float)Math.Sqrt(num))));
+			Log.Instance.Warn((ELogModule)76, (ELogAuthor)80, "[ChairMonitor] 玩家坐下位移超过阈值, 退出坐下", new ReadOnlySpan<(string, object)>(("Distance", (object)(float)Math.Sqrt(num))));
 			SitBaselineLocation = null;
 			ChairHandler.ExitSitDownDueToPlayerMove();
 		}

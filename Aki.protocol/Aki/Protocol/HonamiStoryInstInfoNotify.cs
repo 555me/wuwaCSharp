@@ -13,17 +13,17 @@ public sealed class HonamiStoryInstInfoNotify : IMessage<HonamiStoryInstInfoNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HonamiStoryBagInfosFieldNumber = 9;
+	public const int HonamiStoryBagInfosFieldNumber = 13;
 
-	private static readonly FieldCodec<HonamiStoryBagInfo> _repeated_honamiStoryBagInfos_codec = FieldCodec.ForMessage<HonamiStoryBagInfo>(74u, HonamiStoryBagInfo.Parser);
+	private static readonly FieldCodec<HonamiStoryBagInfo> _repeated_honamiStoryBagInfos_codec = FieldCodec.ForMessage<HonamiStoryBagInfo>(106u, HonamiStoryBagInfo.Parser);
 
 	private readonly RepeatedField<HonamiStoryBagInfo> honamiStoryBagInfos_ = new RepeatedField<HonamiStoryBagInfo>();
 
-	public const int HonamiStoryAreaIdFieldNumber = 11;
+	public const int HonamiStoryAreaIdFieldNumber = 15;
 
 	private int honamiStoryAreaId_;
 
-	public const int DangerLevelIdFieldNumber = 2;
+	public const int DangerLevelIdFieldNumber = 7;
 
 	private int dangerLevelId_;
 
@@ -31,19 +31,19 @@ public sealed class HonamiStoryInstInfoNotify : IMessage<HonamiStoryInstInfoNoti
 
 	private int pollutionLevel_;
 
-	public const int PollutionStartTimeFieldNumber = 10;
+	public const int PollutionStartTimeFieldNumber = 4;
 
 	private long pollutionStartTime_;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
-	public const int PollutionGroupFieldNumber = 7;
+	public const int PollutionGroupFieldNumber = 12;
 
 	private int pollutionGroup_;
 
-	public const int CanSafeLeaveFieldNumber = 5;
+	public const int CanSafeLeaveFieldNumber = 9;
 
 	private bool canSafeLeave_;
 
@@ -304,41 +304,41 @@ public sealed class HonamiStoryInstInfoNotify : IMessage<HonamiStoryInstInfoNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (DangerLevelId != 0)
+		if (ActivityId != 0)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt32(DangerLevelId);
+			output.WriteInt32(ActivityId);
 		}
-		if (CanSafeLeave)
+		if (PollutionStartTime != 0L)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteBool(CanSafeLeave);
+			output.WriteRawTag((byte)32);
+			output.WriteInt64(PollutionStartTime);
 		}
-		if (PollutionGroup != 0)
+		if (DangerLevelId != 0)
 		{
 			output.WriteRawTag((byte)56);
-			output.WriteInt32(PollutionGroup);
+			output.WriteInt32(DangerLevelId);
 		}
 		if (PollutionLevel != 0)
 		{
 			output.WriteRawTag((byte)64);
 			output.WriteInt32(PollutionLevel);
 		}
-		honamiStoryBagInfos_.WriteTo(ref output, _repeated_honamiStoryBagInfos_codec);
-		if (PollutionStartTime != 0L)
+		if (CanSafeLeave)
 		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(PollutionStartTime);
+			output.WriteRawTag((byte)72);
+			output.WriteBool(CanSafeLeave);
 		}
+		if (PollutionGroup != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(PollutionGroup);
+		}
+		honamiStoryBagInfos_.WriteTo(ref output, _repeated_honamiStoryBagInfos_codec);
 		if (HonamiStoryAreaId != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(HonamiStoryAreaId);
-		}
-		if (ActivityId != 0)
-		{
 			output.WriteRawTag((byte)120);
-			output.WriteInt32(ActivityId);
+			output.WriteInt32(HonamiStoryAreaId);
 		}
 		if (_unknownFields != null)
 		{
@@ -446,28 +446,28 @@ public sealed class HonamiStoryInstInfoNotify : IMessage<HonamiStoryInstInfoNoti
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				DangerLevelId = input.ReadInt32();
+				ActivityId = input.ReadInt32();
 				break;
-			case 40u:
-				CanSafeLeave = input.ReadBool();
+			case 32u:
+				PollutionStartTime = input.ReadInt64();
 				break;
 			case 56u:
-				PollutionGroup = input.ReadInt32();
+				DangerLevelId = input.ReadInt32();
 				break;
 			case 64u:
 				PollutionLevel = input.ReadInt32();
 				break;
-			case 74u:
+			case 72u:
+				CanSafeLeave = input.ReadBool();
+				break;
+			case 96u:
+				PollutionGroup = input.ReadInt32();
+				break;
+			case 106u:
 				honamiStoryBagInfos_.AddEntriesFrom(ref input, _repeated_honamiStoryBagInfos_codec);
 				break;
-			case 80u:
-				PollutionStartTime = input.ReadInt64();
-				break;
-			case 88u:
-				HonamiStoryAreaId = input.ReadInt32();
-				break;
 			case 120u:
-				ActivityId = input.ReadInt32();
+				HonamiStoryAreaId = input.ReadInt32();
 				break;
 			}
 		}

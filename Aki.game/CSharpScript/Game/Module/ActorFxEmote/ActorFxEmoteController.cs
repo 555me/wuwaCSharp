@@ -48,7 +48,7 @@ public class ActorFxEmoteController : ControllerBase
 		BaseGameplayCueComponent cueComp = GetCueComp(entityId);
 		if (cueComp == null)
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)104, "[ActorFxEmote] 播放失败：找不到 GameplayCue 组件", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)104, "[ActorFxEmote] 播放失败：找不到 GameplayCue 组件", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 			return 0;
 		}
 		string text = socketName ?? "__default";

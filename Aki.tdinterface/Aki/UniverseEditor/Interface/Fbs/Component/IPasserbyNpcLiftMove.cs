@@ -34,11 +34,6 @@ public struct IPasserbyNpcLiftMove : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPasserbyNpcLiftMove GetRootAsIPasserbyNpcLiftMove(ByteBuffer _bb)
 	{
 		return GetRootAsIPasserbyNpcLiftMove(_bb, default);
@@ -60,68 +55,5 @@ public struct IPasserbyNpcLiftMove : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPasserbyNpcLiftMove> CreateIPasserbyNpcLiftMove(FlatBufferBuilder builder, EPasserbyNpcMoveType Type = EPasserbyNpcMoveType.Spline, Offset<IPasserbyNpcRideLiftLeaveOnArrivalMove> NpcLiftConfigOffset = default(Offset<IPasserbyNpcRideLiftLeaveOnArrivalMove>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNpcLiftConfig(builder, NpcLiftConfigOffset);
-		AddType(builder, Type);
-		return EndIPasserbyNpcLiftMove(builder);
-	}
-
-	public static void StartIPasserbyNpcLiftMove(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPasserbyNpcMoveType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddNpcLiftConfig(FlatBufferBuilder builder, Offset<IPasserbyNpcRideLiftLeaveOnArrivalMove> npcLiftConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, npcLiftConfigOffset.Value, 0);
-	}
-
-	public static Offset<IPasserbyNpcLiftMove> EndIPasserbyNpcLiftMove(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPasserbyNpcLiftMove>(builder.EndTable());
-	}
-
-	public IPasserbyNpcLiftMoveT UnPack()
-	{
-		IPasserbyNpcLiftMoveT passerbyNpcLiftMoveT = new IPasserbyNpcLiftMoveT();
-		UnPackTo(passerbyNpcLiftMoveT);
-		return passerbyNpcLiftMoveT;
-	}
-
-	public void UnPackTo(IPasserbyNpcLiftMoveT _o)
-	{
-		_o.Type = Type;
-		_o.NpcLiftConfig = (NpcLiftConfig.HasValue ? NpcLiftConfig.Value.UnPack() : null);
-	}
-
-	public static Offset<IPasserbyNpcLiftMove> Pack(FlatBufferBuilder builder, IPasserbyNpcLiftMoveT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IPasserbyNpcRideLiftLeaveOnArrivalMove> npcLiftConfigOffset = ((_o.NpcLiftConfig == null) ? default(Offset<IPasserbyNpcRideLiftLeaveOnArrivalMove>) : IPasserbyNpcRideLiftLeaveOnArrivalMove.Pack(builder, _o.NpcLiftConfig));
-		return CreateIPasserbyNpcLiftMove(builder, _o.Type, npcLiftConfigOffset);
 	}
 }

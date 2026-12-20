@@ -81,7 +81,7 @@ public class WheelTowerSettlementView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 						num = (_003C_003E1__state = -1);
 						goto IL_03fe;
 					}
-					Log.Instance.Info((ELogModule)312, (ELogAuthor)59, "WheelTowerSettlement Stop Current Skill", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)315, (ELogAuthor)59, "WheelTowerSettlement Stop Current Skill", default(ReadOnlySpan<(string, object)>));
 					List<EntityHandle>.Enumerator enumerator = SceneTeamModel.Instance.GetTeamEntities(onlyMyRole: true).GetEnumerator();
 					try
 					{

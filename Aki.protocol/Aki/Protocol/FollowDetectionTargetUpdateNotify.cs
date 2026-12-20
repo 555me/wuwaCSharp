@@ -13,9 +13,9 @@ public sealed class FollowDetectionTargetUpdateNotify : IMessage<FollowDetection
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DetectionTargetFieldNumber = 15;
+	public const int DetectionTargetFieldNumber = 3;
 
-	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(122u, Aki.Protocol.DetectionTarget.Parser);
+	private static readonly FieldCodec<DetectionTarget> _repeated_detectionTarget_codec = FieldCodec.ForMessage<DetectionTarget>(26u, Aki.Protocol.DetectionTarget.Parser);
 
 	private readonly RepeatedField<DetectionTarget> detectionTarget_ = new RepeatedField<DetectionTarget>();
 
@@ -160,7 +160,7 @@ public sealed class FollowDetectionTargetUpdateNotify : IMessage<FollowDetection
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

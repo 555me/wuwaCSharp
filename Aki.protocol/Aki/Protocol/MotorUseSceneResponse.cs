@@ -11,11 +11,11 @@ public sealed class MotorUseSceneResponse : IMessage<MotorUseSceneResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int SceneInUseFieldNumber = 1;
+	public const int SceneInUseFieldNumber = 13;
 
 	private int sceneInUse_;
 
@@ -151,15 +151,15 @@ public sealed class MotorUseSceneResponse : IMessage<MotorUseSceneResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SceneInUse != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SceneInUse);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (SceneInUse != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(SceneInUse);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class MotorUseSceneResponse : IMessage<MotorUseSceneResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				SceneInUse = input.ReadInt32();
-				break;
-			case 56u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 104u:
+				SceneInUse = input.ReadInt32();
 				break;
 			}
 		}

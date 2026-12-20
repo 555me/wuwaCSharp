@@ -48,8 +48,8 @@ public class MoraleController : UiControllerBase
 				{
 					MoraleTreasureBoxTraceRequest val = MoraleTreasureBoxTraceRequest.Create();
 					val.AreaPos = areaId;
-					Log.Instance.Info((ELogModule)274, (ELogAuthor)70, "Proto_MoraleTreasureBoxTraceRequest", new ReadOnlySpan<(string, object)>(("", (object)val)));
-					val2 = Net.Instance.CallAsync((ERequestMessageId)26624, (IMessage)(object)val, 0).GetAwaiter();
+					Log.Instance.Info((ELogModule)277, (ELogAuthor)70, "Proto_MoraleTreasureBoxTraceRequest", new ReadOnlySpan<(string, object)>(("", (object)val)));
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25316, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -65,8 +65,8 @@ public class MoraleController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				MoraleTreasureBoxTraceResponse val3 = (MoraleTreasureBoxTraceResponse)val2.GetResult();
-				Log.Instance.Info((ELogModule)274, (ELogAuthor)70, "Proto_MoraleTreasureBoxTraceResponse", new ReadOnlySpan<(string, object)>(("", (object)val3)));
-				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)23584))
+				Log.Instance.Info((ELogModule)277, (ELogAuthor)70, "Proto_MoraleTreasureBoxTraceResponse", new ReadOnlySpan<(string, object)>(("", (object)val3)));
+				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)29636))
 				{
 					MoraleModel.Instance?.ProtoMoraleTreasureBoxTraceResponse(val3);
 				}
@@ -130,7 +130,7 @@ public class MoraleController : UiControllerBase
 				if (num != 0)
 				{
 					MoralePosRequest val = MoralePosRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17542, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)18266, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -214,7 +214,7 @@ public class MoraleController : UiControllerBase
 					{
 						val.Ids.AddRange((IEnumerable<int>)ids);
 					}
-					val2 = Net.Instance.CallAsync((ERequestMessageId)18660, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28266, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -230,7 +230,7 @@ public class MoraleController : UiControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				OccupyRewardResponse val3 = (OccupyRewardResponse)val2.GetResult();
-				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24387))
+				if (!ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)24929))
 				{
 					MoraleModel.Instance?.ProtoProgressRewardResponse(val3);
 				}

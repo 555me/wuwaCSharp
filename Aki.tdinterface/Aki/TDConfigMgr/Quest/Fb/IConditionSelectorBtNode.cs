@@ -81,6 +81,10 @@ public class IConditionSelectorBtNode : ILogicBtNode
 
 	private bool _ModifyTrackAreaTextInited;
 
+	private IDisableSceneMusic? _DisableSceneMusicCache;
+
+	private bool _DisableSceneMusicInited;
+
 	private List<IAreaNameSystemPrompt>? _DisableSystemPromptCache;
 
 	private bool _DisableSystemPromptInited;
@@ -493,6 +497,20 @@ public class IConditionSelectorBtNode : ILogicBtNode
 				return null;
 			}
 			return Instance.DisableGlobalTraffic;
+		}
+	}
+
+	public override IDisableSceneMusic? DisableSceneMusic
+	{
+		get
+		{
+			if (_DisableSceneMusicInited)
+			{
+				return _DisableSceneMusicCache;
+			}
+			_DisableSceneMusicInited = true;
+			_DisableSceneMusicCache = IDisableSceneMusic.Create(Instance.DisableSceneMusic);
+			return _DisableSceneMusicCache;
 		}
 	}
 

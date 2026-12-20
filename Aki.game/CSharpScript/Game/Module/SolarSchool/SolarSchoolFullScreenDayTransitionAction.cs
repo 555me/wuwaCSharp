@@ -46,7 +46,7 @@ public class SolarSchoolFullScreenDayTransitionAction : SolarSchoolActionBase
 				{
 					SolarSchoolGamePlayModel instance = SolarSchoolGamePlayModel.Instance;
 					_003CsequenceName_003E5__2 = SolarSchoolUtils.GetDayTransitionSequenceName(instance.TimeData.CurrentMapTimePhase);
-					Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 跨天全屏动效开始", new ReadOnlySpan<(string, object)>(("sequenceName", (object)_003CsequenceName_003E5__2)));
+					Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 跨天全屏动效开始", new ReadOnlySpan<(string, object)>(("sequenceName", (object)_003CsequenceName_003E5__2)));
 					SolarSchoolModel.Instance.BeginDayChangeLoading();
 					val = UiManager.Instance.OpenViewAsync(EUiViewName.SolarSchoolDayChangeLoadingView, new SolarSchoolDayChangeLoadingParam
 					{
@@ -72,7 +72,7 @@ public class SolarSchoolFullScreenDayTransitionAction : SolarSchoolActionBase
 				}
 				if (!val.GetResult().HasValue)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 跨天全屏动效起播失败，跳过表现直接跨天", new ReadOnlySpan<(string, object)>(("sequenceName", (object)_003CsequenceName_003E5__2)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 跨天全屏动效起播失败，跳过表现直接跨天", new ReadOnlySpan<(string, object)>(("sequenceName", (object)_003CsequenceName_003E5__2)));
 					SolarSchoolModel.Instance.OnLoadingViewHidden();
 					solarSchoolFullScreenDayTransitionAction.MarkDone();
 				}

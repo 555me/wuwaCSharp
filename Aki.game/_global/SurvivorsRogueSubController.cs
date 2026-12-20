@@ -8,7 +8,6 @@ using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Input;
 using CSharpScript.Game.KuroSimpleCombat;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class SurvivorsRogueSubController : KscSubControllerBase
 {
@@ -58,7 +57,7 @@ public class SurvivorsRogueSubController : KscSubControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)290, (ELogAuthor)17, "加载子弹DT失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)293, (ELogAuthor)17, "加载子弹DT失败", default(ReadOnlySpan<(string, object)>));
 		}
 		UBulletWorld kuroBulletWorld = BulletModel.Instance.GetKuroBulletWorld();
 		if (kuroBulletWorld != null && val != null)
@@ -171,7 +170,7 @@ public class SurvivorsRogueSubController : KscSubControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("creatureDataId", context.CreatureDataId);
 				buffer[1] = ("reasonName", context.ReasonName);
-				instance.Error((ELogModule)280, (ELogAuthor)61, "移除幸存者实体失败: 未处理移除原因", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)283, (ELogAuthor)61, "移除幸存者实体失败: 未处理移除原因", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			SurvivorsGoldenCoinAbosorbedCtxPb survivorsGoldenCoinAbosorbedCtx = SurvivorsGoldenCoinAbosorbedCtxPb.Create();
@@ -540,7 +539,7 @@ public class SurvivorsRogueSubController : KscSubControllerBase
 		string text = string.Join("\n", list);
 		if (UKuroStaticLibrary.IsEditor((UObject)(object)GlobalData.World))
 		{
-			UWorld world = UObjectExtensions.GetWorld((UObject)(object)GlobalData.World);
+			UWorld world = UObjectGlobals.GetWorld((UObject)(object)GlobalData.World);
 			if (world != null)
 			{
 				UKismetSystemLibrary.PrintString((UObject)(object)world, text, true, false, (Nullable)new FLinearColor(0f, 0.66f, 1f, 1f), 10f);

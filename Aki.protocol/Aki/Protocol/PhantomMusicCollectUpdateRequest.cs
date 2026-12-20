@@ -13,9 +13,9 @@ public sealed class PhantomMusicCollectUpdateRequest : IMessage<PhantomMusicColl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CollectMusicIdsFieldNumber = 6;
+	public const int CollectMusicIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_collectMusicIds_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_collectMusicIds_codec = FieldCodec.ForInt32(106u);
 
 	private readonly RepeatedField<int> collectMusicIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomMusicCollectUpdateRequest : IMessage<PhantomMusicColl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48 && num != 50)
+			if (num != 104 && num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

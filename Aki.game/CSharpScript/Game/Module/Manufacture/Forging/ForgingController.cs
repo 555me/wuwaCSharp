@@ -65,7 +65,7 @@ public class ForgingController : UiControllerBase
 				if (num != 0)
 				{
 					ForgeInfoRequest val = ForgeInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16907, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24509, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -88,7 +88,7 @@ public class ForgingController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 18747, null, showToScreen: true, isShowErrorCode: false);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 16936, null, showToScreen: true, isShowErrorCode: false);
 					if (UiManager.Instance.IsViewShow(EUiViewName.ForgingRootView))
 					{
 						UiManager.Instance.CloseView(EUiViewName.ForgingRootView);
@@ -221,7 +221,7 @@ public class ForgingController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28572, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Register((ENotifyMessageId)28473, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			ForgeItemInfoUpdateNotify val = (ForgeItemInfoUpdateNotify)msg;
@@ -248,7 +248,7 @@ public class ForgingController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28572);
+		Net.Instance.UnRegister((ENotifyMessageId)28473);
 	}
 
 	public void SendForgeInfoRequest()
@@ -259,7 +259,7 @@ public class ForgingController : UiControllerBase
 		}
 		SendForgeInfoRequestFlag = true;
 		ForgeInfoRequest val = ForgeInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)16907, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)24509, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -275,7 +275,7 @@ public class ForgingController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 18747, null, showToScreen: true, isShowErrorCode: false);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 16936, null, showToScreen: true, isShowErrorCode: false);
 				if (UiManager.Instance.IsViewShow(EUiViewName.ForgingRootView))
 				{
 					UiManager.Instance.CloseView(EUiViewName.ForgingRootView);
@@ -305,7 +305,7 @@ public class ForgingController : UiControllerBase
 		val.RoleId = roleId;
 		val.Count = forgingCount;
 		val.InteractEntityId = ForgingModel.Instance.CurrentInteractCreatureDataLongId.Value;
-		Net.Instance.Call((ERequestMessageId)21849, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)29192, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -343,7 +343,7 @@ public class ForgingController : UiControllerBase
 			else
 			{
 				EventSystem.Instance.Emit(EEventName.ForgingFail);
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 24992);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 28144);
 			}
 		}), 0);
 	}
@@ -352,7 +352,7 @@ public class ForgingController : UiControllerBase
 	{
 		ForgeFormulaUnlockRequest val = ForgeFormulaUnlockRequest.Create();
 		val.Id = formulaId;
-		Net.Instance.Call((ERequestMessageId)23395, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)27010, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -372,7 +372,7 @@ public class ForgingController : UiControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 26326);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 25426);
 			}
 		}), 0);
 	}
@@ -597,7 +597,7 @@ public class ForgingController : UiControllerBase
 			buffer[0] = ("FlowListName", playFlow.FlowListName);
 			buffer[1] = ("StateId", playFlow.StateId);
 			buffer[2] = ("FlowId", playFlow.FlowId);
-			instance.Info((ELogModule)84, (ELogAuthor)65, "[PlayForgingFlow]播放D级剧情", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)86, (ELogAuthor)65, "[PlayForgingFlow]播放D级剧情", (ReadOnlySpan<(string, object)>)buffer);
 			UiParam uiParam = new UiParam
 			{
 				ViewName = EUiViewName.ForgingRootView,

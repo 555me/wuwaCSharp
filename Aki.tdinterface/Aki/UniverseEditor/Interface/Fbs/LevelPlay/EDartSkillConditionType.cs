@@ -8,5 +8,7 @@ public enum EDartSkillConditionType : byte
 	BehindScoreLe,
 	RemainScoreCanWin,
 	RoundIndex,
-	FirstRounds
+	FirstRounds,
+	PlayerRemainScore,
+	PlayerLastRoundScore
 }

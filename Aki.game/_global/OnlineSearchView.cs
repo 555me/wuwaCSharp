@@ -92,7 +92,7 @@ public class OnlineSearchView : UiTickViewBase
 			OnlineHallItem onlineHallItem = ResultList.UnsafeGetGridProxy(0);
 			if (onlineHallItem != null)
 			{
-				Log.Instance.Info((ELogModule)69, (ELogAuthor)5, "OnlineSearchView_Item_Alpha:" + onlineHallItem.GetRootItem().GetAlpha(), default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)71, (ELogAuthor)5, "OnlineSearchView_Item_Alpha:" + onlineHallItem.GetRootItem().GetAlpha(), default(ReadOnlySpan<(string, object)>));
 			}
 		}, playGridAnim: true);
 		RefreshUiComponents();

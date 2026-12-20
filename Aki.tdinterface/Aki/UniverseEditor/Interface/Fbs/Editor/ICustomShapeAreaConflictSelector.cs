@@ -49,11 +49,6 @@ public struct ICustomShapeAreaConflictSelector : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICustomShapeAreaConflictSelector GetRootAsICustomShapeAreaConflictSelector(ByteBuffer _bb)
 	{
 		return GetRootAsICustomShapeAreaConflictSelector(_bb, default);
@@ -100,96 +95,5 @@ public struct ICustomShapeAreaConflictSelector : IFlatbufferObject
 	public ISphereTriggerShape ShapeAsAki_UniverseEditor_Interface_Fbs_Shape_ISphereTriggerShape()
 	{
 		return this.Shape<ISphereTriggerShape>().Value;
-	}
-
-	public static Offset<ICustomShapeAreaConflictSelector> CreateICustomShapeAreaConflictSelector(FlatBufferBuilder builder, EAreaConflictSelector Type = EAreaConflictSelector.Quest, TAreaConflictCheckTriggerShape Shape_type = TAreaConflictCheckTriggerShape.NONE, int ShapeOffset = 0, Offset<IVectorInfo> RotatorOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddRotator(builder, RotatorOffset);
-		AddShape(builder, ShapeOffset);
-		AddShapeType(builder, Shape_type);
-		AddType(builder, Type);
-		return EndICustomShapeAreaConflictSelector(builder);
-	}
-
-	public static void StartICustomShapeAreaConflictSelector(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAreaConflictSelector type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddShapeType(FlatBufferBuilder builder, TAreaConflictCheckTriggerShape shapeType)
-	{
-		builder.AddByte(1, (byte)shapeType, (byte)0);
-	}
-
-	public static void AddShape(FlatBufferBuilder builder, int shapeOffset)
-	{
-		builder.AddOffset(2, shapeOffset, 0);
-	}
-
-	public static void AddRotator(FlatBufferBuilder builder, Offset<IVectorInfo> rotatorOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, rotatorOffset.Value, 0);
-	}
-
-	public static Offset<ICustomShapeAreaConflictSelector> EndICustomShapeAreaConflictSelector(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICustomShapeAreaConflictSelector>(builder.EndTable());
-	}
-
-	public ICustomShapeAreaConflictSelectorT UnPack()
-	{
-		ICustomShapeAreaConflictSelectorT customShapeAreaConflictSelectorT = new ICustomShapeAreaConflictSelectorT();
-		UnPackTo(customShapeAreaConflictSelectorT);
-		return customShapeAreaConflictSelectorT;
-	}
-
-	public void UnPackTo(ICustomShapeAreaConflictSelectorT _o)
-	{
-		_o.Type = Type;
-		_o.Shape = new TAreaConflictCheckTriggerShapeUnion();
-		_o.Shape.Type = ShapeType;
-		switch (ShapeType)
-		{
-		case TAreaConflictCheckTriggerShape.Aki_UniverseEditor_Interface_Fbs_Shape_IBoxTriggerShape:
-			_o.Shape.Value = (this.Shape<IBoxTriggerShape>().HasValue ? this.Shape<IBoxTriggerShape>().Value.UnPack() : null);
-			break;
-		case TAreaConflictCheckTriggerShape.Aki_UniverseEditor_Interface_Fbs_Shape_ICylinderTriggerShape:
-			_o.Shape.Value = (this.Shape<ICylinderTriggerShape>().HasValue ? this.Shape<ICylinderTriggerShape>().Value.UnPack() : null);
-			break;
-		case TAreaConflictCheckTriggerShape.Aki_UniverseEditor_Interface_Fbs_Shape_ISphereTriggerShape:
-			_o.Shape.Value = (this.Shape<ISphereTriggerShape>().HasValue ? this.Shape<ISphereTriggerShape>().Value.UnPack() : null);
-			break;
-		}
-		_o.Rotator = (Rotator.HasValue ? Rotator.Value.UnPack() : null);
-	}
-
-	public static Offset<ICustomShapeAreaConflictSelector> Pack(FlatBufferBuilder builder, ICustomShapeAreaConflictSelectorT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TAreaConflictCheckTriggerShape shape_type = ((_o.Shape != null) ? _o.Shape.Type : TAreaConflictCheckTriggerShape.NONE);
-		int shapeOffset = ((_o.Shape != null) ? TAreaConflictCheckTriggerShapeUnion.Pack(builder, _o.Shape) : 0);
-		Offset<IVectorInfo> rotatorOffset = ((_o.Rotator == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Rotator));
-		return CreateICustomShapeAreaConflictSelector(builder, _o.Type, shape_type, shapeOffset, rotatorOffset);
 	}
 }

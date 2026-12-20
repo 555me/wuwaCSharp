@@ -47,11 +47,6 @@ public struct ICheckTrackMoonPopularity : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckTrackMoonPopularity GetRootAsICheckTrackMoonPopularity(ByteBuffer _bb)
 	{
 		return GetRootAsICheckTrackMoonPopularity(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckTrackMoonPopularity : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckTrackMoonPopularity> CreateICheckTrackMoonPopularity(FlatBufferBuilder builder, ECheckSystemStateType Type = ECheckSystemStateType.TrackMoonBuilding, ECompare Compare = ECompare.Eq, int Popularity = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddPopularity(builder, Popularity);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckTrackMoonPopularity(builder);
-	}
-
-	public static void StartICheckTrackMoonPopularity(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckSystemStateType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(1, (byte)compare, (byte)0);
-	}
-
-	public static void AddPopularity(FlatBufferBuilder builder, int popularity)
-	{
-		builder.AddInt(2, popularity, 0);
-	}
-
-	public static Offset<ICheckTrackMoonPopularity> EndICheckTrackMoonPopularity(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckTrackMoonPopularity>(builder.EndTable());
-	}
-
-	public ICheckTrackMoonPopularityT UnPack()
-	{
-		ICheckTrackMoonPopularityT checkTrackMoonPopularityT = new ICheckTrackMoonPopularityT();
-		UnPackTo(checkTrackMoonPopularityT);
-		return checkTrackMoonPopularityT;
-	}
-
-	public void UnPackTo(ICheckTrackMoonPopularityT _o)
-	{
-		_o.Type = Type;
-		_o.Compare = Compare;
-		_o.Popularity = Popularity;
-	}
-
-	public static Offset<ICheckTrackMoonPopularity> Pack(FlatBufferBuilder builder, ICheckTrackMoonPopularityT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckTrackMoonPopularity(builder, _o.Type, _o.Compare, _o.Popularity);
 	}
 }

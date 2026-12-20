@@ -203,7 +203,7 @@ public class InstanceDungeonGrid : UiPanelBase
 		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
 		if (instanceId == 0)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "副本格子视图刷新失败，instanceId非法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "副本格子视图刷新失败，instanceId非法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UUIText? text = GetText(0);

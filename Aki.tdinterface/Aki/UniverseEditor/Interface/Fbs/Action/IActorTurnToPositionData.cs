@@ -35,11 +35,6 @@ public struct IActorTurnToPositionData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorTurnToPositionData GetRootAsIActorTurnToPositionData(ByteBuffer _bb)
 	{
 		return GetRootAsIActorTurnToPositionData(_bb, default);
@@ -61,68 +56,5 @@ public struct IActorTurnToPositionData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorTurnToPositionData> CreateIActorTurnToPositionData(FlatBufferBuilder builder, EActorTurnToMode Type = EActorTurnToMode.Talker, Offset<IVectorInfo> PosOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPos(builder, PosOffset);
-		AddType(builder, Type);
-		return EndIActorTurnToPositionData(builder);
-	}
-
-	public static void StartIActorTurnToPositionData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorTurnToMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPos(FlatBufferBuilder builder, Offset<IVectorInfo> posOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, posOffset.Value, 0);
-	}
-
-	public static Offset<IActorTurnToPositionData> EndIActorTurnToPositionData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorTurnToPositionData>(builder.EndTable());
-	}
-
-	public IActorTurnToPositionDataT UnPack()
-	{
-		IActorTurnToPositionDataT actorTurnToPositionDataT = new IActorTurnToPositionDataT();
-		UnPackTo(actorTurnToPositionDataT);
-		return actorTurnToPositionDataT;
-	}
-
-	public void UnPackTo(IActorTurnToPositionDataT _o)
-	{
-		_o.Type = Type;
-		_o.Pos = (Pos.HasValue ? Pos.Value.UnPack() : null);
-	}
-
-	public static Offset<IActorTurnToPositionData> Pack(FlatBufferBuilder builder, IActorTurnToPositionDataT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> posOffset = ((_o.Pos == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.Pos));
-		return CreateIActorTurnToPositionData(builder, _o.Type, posOffset);
 	}
 }

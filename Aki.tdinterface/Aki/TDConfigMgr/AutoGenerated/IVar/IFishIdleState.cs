@@ -29,6 +29,22 @@ public class IFishIdleState : IFishState
 		}
 	}
 
+	public override int? FishCount
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.FishCount;
+			}
+			return PocoInterface?.FishCount;
+		}
+		set
+		{
+			GetOrCreatePoco().FishCount = value;
+		}
+	}
+
 	public virtual bool EnableFlee
 	{
 		get
@@ -89,7 +105,7 @@ public class IFishIdleState : IFishState
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IFishIdleState 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IFishIdleState_SetValue());
 	}
@@ -123,6 +139,7 @@ public class IFishIdleState : IFishState
 		return new IFishIdleState_SetValue
 		{
 			Type = Type,
+			FishCount = FishCount,
 			EnableFlee = EnableFlee,
 			FleeRadius = FleeRadius,
 			UseRangeComponent = UseRangeComponent

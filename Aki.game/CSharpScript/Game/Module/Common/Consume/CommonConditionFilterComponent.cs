@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -69,7 +70,7 @@ public class CommonConditionFilterComponent : UiNavigationView
 
 	public void RefreshQualityList(IReadOnlyList<QualityInfo> data)
 	{
-		Layout.RebuildLayoutByDataNew(data);
+		Layout.RebuildLayoutByDataNew((IList)data);
 		Layout.GetLayoutItemByKey(0).SetToggleState(bSelected: true);
 	}
 

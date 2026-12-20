@@ -61,7 +61,7 @@ public class CookController : UiControllerBase
 				if (num != 0)
 				{
 					CookingDataRequest val = CookingDataRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24585, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20107, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -84,7 +84,7 @@ public class CookController : UiControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 26168, null, showToScreen: true, isShowErrorCode: false);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, 29974, null, showToScreen: true, isShowErrorCode: false);
 					if (UiManager.Instance.IsViewShow(EUiViewName.CookRootView))
 					{
 						UiManager.Instance.CloseView(EUiViewName.CookRootView);
@@ -341,8 +341,8 @@ public class CookController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24324, (Action<IMessage, CallbackStatus>)HandleCookingInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)28308, (Action<IMessage, CallbackStatus>)HandleCookingFormulaUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16979, (Action<IMessage, CallbackStatus>)HandleCookingInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)16449, (Action<IMessage, CallbackStatus>)HandleCookingFormulaUpdateNotify);
 	}
 
 	private void HandleCookingInfoUpdateNotify(IMessage? msg, CallbackStatus? status)
@@ -365,8 +365,8 @@ public class CookController : UiControllerBase
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24324);
-		Net.Instance.UnRegister((ENotifyMessageId)28308);
+		Net.Instance.UnRegister((ENotifyMessageId)16979);
+		Net.Instance.UnRegister((ENotifyMessageId)16449);
 	}
 
 	public bool CheckCanShowExpItem()
@@ -401,7 +401,7 @@ public class CookController : UiControllerBase
 	{
 		CookFormulaRequest val = CookFormulaRequest.Create();
 		val.CookFormulaId = formulaId;
-		Net.Instance.Call((ERequestMessageId)27218, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleCookFormulaResponse, 0);
+		Net.Instance.Call((ERequestMessageId)23335, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleCookFormulaResponse, 0);
 	}
 
 	private void HandleCookFormulaResponse(IMessage? msg, CallbackStatus? _)
@@ -423,7 +423,7 @@ public class CookController : UiControllerBase
 		}
 		else
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.Code, 23024);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.Code, 26821);
 		}
 	}
 
@@ -434,7 +434,7 @@ public class CookController : UiControllerBase
 		val.RoleId = roleId;
 		val.CookCount = cookCount;
 		val.InteractEntityId = CookModel.Instance.CurrentInteractCreatureDataLongId.Value;
-		Net.Instance.Call((ERequestMessageId)29582, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleCookFoodResponse, 0);
+		Net.Instance.Call((ERequestMessageId)24427, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleCookFoodResponse, 0);
 	}
 
 	private void HandleCookFoodResponse(IMessage? msg, CallbackStatus? _)
@@ -476,7 +476,7 @@ public class CookController : UiControllerBase
 		}
 		else
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.Code, 23883);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.Code, 21982);
 			EventSystem.Instance.Emit(EEventName.CookFail);
 		}
 	}
@@ -555,7 +555,7 @@ public class CookController : UiControllerBase
 		}
 		val.CookCount = cookCount;
 		val.InteractEntityId = CookModel.Instance.CurrentInteractCreatureDataLongId.Value;
-		Net.Instance.Call((ERequestMessageId)21214, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleFoodProcessResponse, 0);
+		Net.Instance.Call((ERequestMessageId)25304, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleFoodProcessResponse, 0);
 	}
 
 	private void HandleFoodProcessResponse(IMessage? msg, CallbackStatus? _)
@@ -607,14 +607,14 @@ public class CookController : UiControllerBase
 		}
 		else
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.Code, 23327);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.Code, 19628);
 		}
 	}
 
 	public void SendCertificateLevelRewardRequest()
 	{
 		CertificateLevelRewardRequest val = CertificateLevelRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15228, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleCertificateLevelRewardResponse, 0);
+		Net.Instance.Call((ERequestMessageId)28593, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleCertificateLevelRewardResponse, 0);
 	}
 
 	private void HandleCertificateLevelRewardResponse(IMessage? msg, CallbackStatus? _)
@@ -630,7 +630,7 @@ public class CookController : UiControllerBase
 		}
 		else
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.Code, 25731);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.Code, 15954);
 		}
 	}
 
@@ -639,7 +639,7 @@ public class CookController : UiControllerBase
 		FixToolRequest val = FixToolRequest.Create();
 		val.FixTool = fixId;
 		val.EntityId = entityId;
-		Net.Instance.Call((ERequestMessageId)16354, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24677, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -654,12 +654,12 @@ public class CookController : UiControllerBase
 		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)response.Code == 0)
 		{
-			Log.Instance.Info((ELogModule)166, (ELogAuthor)50, "请求修复厨具成功", new ReadOnlySpan<(string, object)>(("修复Id", (object)fixId)));
+			Log.Instance.Info((ELogModule)169, (ELogAuthor)50, "请求修复厨具成功", new ReadOnlySpan<(string, object)>(("修复Id", (object)fixId)));
 			EventSystem.Instance.Emit(EEventName.FixSuccess);
 		}
 		else
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(response.Code, 20809);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(response.Code, 18491);
 		}
 	}
 
@@ -1123,13 +1123,13 @@ public class CookController : UiControllerBase
 		int valueOrDefault = InteractionModel.Instance.CurrentInteractEntityId.GetValueOrDefault();
 		if (valueOrDefault == 0)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)65, "当前无法获取交互实体的id", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)65, "当前无法获取交互实体的id", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		long creatureDataId = CreatureModel.Instance.GetCreatureDataId(valueOrDefault);
 		if (creatureDataId == 0L)
 		{
-			Log.Instance.Error((ELogModule)166, (ELogAuthor)65, "当前交互实体无法获取服务端实体uid", new ReadOnlySpan<(string, object)>(("client entity uid", (object)valueOrDefault)));
+			Log.Instance.Error((ELogModule)169, (ELogAuthor)65, "当前交互实体无法获取服务端实体uid", new ReadOnlySpan<(string, object)>(("client entity uid", (object)valueOrDefault)));
 		}
 		else
 		{

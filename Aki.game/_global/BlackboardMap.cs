@@ -568,7 +568,7 @@ public class BlackboardMap
 			buffer[0] = ("Key", key);
 			buffer[1] = ("Old字段类型", GetTypeString(oldValue.GetParamType()));
 			buffer[2] = ("New字段类型", GetTypeString(newValueType));
-			instance.Error((ELogModule)81, (ELogAuthor)3, "[BlackboardMap.CheckValue] 设置黑板值失败,因为相同的Key使用了不同的数据类型。", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)83, (ELogAuthor)3, "[BlackboardMap.CheckValue] 设置黑板值失败,因为相同的Key使用了不同的数据类型。", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;

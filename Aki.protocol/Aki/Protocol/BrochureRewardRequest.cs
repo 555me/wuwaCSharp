@@ -13,17 +13,17 @@ public sealed class BrochureRewardRequest : IMessage<BrochureRewardRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 10;
 
 	private int activityId_;
 
-	public const int BrochureIdFieldNumber = 3;
+	public const int BrochureIdFieldNumber = 12;
 
 	private int brochureId_;
 
-	public const int BookItemsFieldNumber = 13;
+	public const int BookItemsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_bookItems_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_bookItems_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> bookItems_ = new RepeatedField<int>();
 
@@ -169,17 +169,17 @@ public sealed class BrochureRewardRequest : IMessage<BrochureRewardRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BrochureId != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(BrochureId);
-		}
+		bookItems_.WriteTo(ref output, _repeated_bookItems_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ActivityId);
 		}
-		bookItems_.WriteTo(ref output, _repeated_bookItems_codec);
+		if (BrochureId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(BrochureId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class BrochureRewardRequest : IMessage<BrochureRewardRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				BrochureId = input.ReadInt32();
+			case 8u:
+			case 10u:
+				bookItems_.AddEntriesFrom(ref input, _repeated_bookItems_codec);
 				break;
-			case 88u:
+			case 80u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 104u:
-			case 106u:
-				bookItems_.AddEntriesFrom(ref input, _repeated_bookItems_codec);
+			case 96u:
+				BrochureId = input.ReadInt32();
 				break;
 			}
 		}

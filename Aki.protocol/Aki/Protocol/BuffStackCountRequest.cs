@@ -15,15 +15,15 @@ public sealed class BuffStackCountRequest : IMessage<BuffStackCountRequest>, IMe
 
 	private int handleId_;
 
-	public const int NewStackCountFieldNumber = 9;
+	public const int NewStackCountFieldNumber = 2;
 
 	private int newStackCount_;
 
-	public const int IsPrematureRemovalFieldNumber = 3;
+	public const int IsPrematureRemovalFieldNumber = 5;
 
 	private bool isPrematureRemoval_;
 
-	public const int InstigatorIdFieldNumber = 15;
+	public const int InstigatorIdFieldNumber = 7;
 
 	private long instigatorId_;
 
@@ -205,25 +205,25 @@ public sealed class BuffStackCountRequest : IMessage<BuffStackCountRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsPrematureRemoval)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(IsPrematureRemoval);
-		}
 		if (NewStackCount != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(NewStackCount);
+		}
+		if (IsPrematureRemoval)
+		{
+			output.WriteRawTag((byte)40);
+			output.WriteBool(IsPrematureRemoval);
+		}
+		if (InstigatorId != 0L)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt64(InstigatorId);
 		}
 		if (HandleId != 0)
 		{
 			output.WriteRawTag((byte)88);
 			output.WriteInt32(HandleId);
-		}
-		if (InstigatorId != 0L)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt64(InstigatorId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class BuffStackCountRequest : IMessage<BuffStackCountRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 16u:
+				NewStackCount = input.ReadInt32();
+				break;
+			case 40u:
 				IsPrematureRemoval = input.ReadBool();
 				break;
-			case 72u:
-				NewStackCount = input.ReadInt32();
+			case 56u:
+				InstigatorId = input.ReadInt64();
 				break;
 			case 88u:
 				HandleId = input.ReadInt32();
-				break;
-			case 120u:
-				InstigatorId = input.ReadInt64();
 				break;
 			}
 		}

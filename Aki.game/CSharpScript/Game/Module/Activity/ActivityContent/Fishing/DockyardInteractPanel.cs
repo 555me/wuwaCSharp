@@ -562,7 +562,7 @@ public class DockyardInteractPanel : UiPanelBase
 		buffer[0] = ("ItemId", itemId);
 		buffer[1] = ("RowIndex", rowIndex);
 		buffer[2] = ("ColIndex", colIndex);
-		instance.Error((ELogModule)253, (ELogAuthor)10, "查找不到对应的InteractItemBlock", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)256, (ELogAuthor)10, "查找不到对应的InteractItemBlock", (ReadOnlySpan<(string, object)>)buffer);
 		return null;
 	}
 
@@ -730,7 +730,7 @@ public class DockyardInteractPanel : UiPanelBase
 	{
 		if (GetInteractItemBlock(itemId, LastLeftTopPos.RowStartIndex, LastLeftTopPos.ColStartIndex) == null)
 		{
-			Log.Instance.Error((ELogModule)253, (ELogAuthor)10, "查找不到对应的InteractItemBlock", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)256, (ELogAuthor)10, "查找不到对应的InteractItemBlock", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
 			return new PanelPos
 			{
 				RowIndex = -1,

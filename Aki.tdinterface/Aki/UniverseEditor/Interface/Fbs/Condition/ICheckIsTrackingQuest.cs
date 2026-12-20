@@ -47,11 +47,6 @@ public struct ICheckIsTrackingQuest : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckIsTrackingQuest GetRootAsICheckIsTrackingQuest(ByteBuffer _bb)
 	{
 		return GetRootAsICheckIsTrackingQuest(_bb, default);
@@ -73,67 +68,5 @@ public struct ICheckIsTrackingQuest : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckIsTrackingQuest> CreateICheckIsTrackingQuest(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int QuestId = 0, bool IsTracking = false)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddQuestId(builder, QuestId);
-		AddIsTracking(builder, IsTracking);
-		AddType(builder, Type);
-		return EndICheckIsTrackingQuest(builder);
-	}
-
-	public static void StartICheckIsTrackingQuest(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddQuestId(FlatBufferBuilder builder, int questId)
-	{
-		builder.AddInt(1, questId, 0);
-	}
-
-	public static void AddIsTracking(FlatBufferBuilder builder, bool isTracking)
-	{
-		builder.AddBool(2, isTracking, false);
-	}
-
-	public static Offset<ICheckIsTrackingQuest> EndICheckIsTrackingQuest(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckIsTrackingQuest>(builder.EndTable());
-	}
-
-	public ICheckIsTrackingQuestT UnPack()
-	{
-		ICheckIsTrackingQuestT checkIsTrackingQuestT = new ICheckIsTrackingQuestT();
-		UnPackTo(checkIsTrackingQuestT);
-		return checkIsTrackingQuestT;
-	}
-
-	public void UnPackTo(ICheckIsTrackingQuestT _o)
-	{
-		_o.Type = Type;
-		_o.QuestId = QuestId;
-		_o.IsTracking = IsTracking;
-	}
-
-	public static Offset<ICheckIsTrackingQuest> Pack(FlatBufferBuilder builder, ICheckIsTrackingQuestT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckIsTrackingQuest(builder, _o.Type, _o.QuestId, _o.IsTracking);
 	}
 }

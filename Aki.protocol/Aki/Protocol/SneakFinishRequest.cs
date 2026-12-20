@@ -11,11 +11,11 @@ public sealed class SneakFinishRequest : IMessage<SneakFinishRequest>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SneakIdFieldNumber = 2;
+	public const int SneakIdFieldNumber = 13;
 
 	private int sneakId_;
 
-	public const int FinishTypeFieldNumber = 14;
+	public const int FinishTypeFieldNumber = 2;
 
 	private SneakFinishType finishType_;
 
@@ -151,15 +151,15 @@ public sealed class SneakFinishRequest : IMessage<SneakFinishRequest>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SneakId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(SneakId);
-		}
 		if (FinishType != SneakFinishType.SneakSuccess)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)FinishType);
+		}
+		if (SneakId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(SneakId);
 		}
 		if (_unknownFields != null)
 		{
@@ -225,10 +225,10 @@ public sealed class SneakFinishRequest : IMessage<SneakFinishRequest>, IMessage,
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				SneakId = input.ReadInt32();
-				break;
-			case 112u:
 				FinishType = (SneakFinishType)input.ReadEnum();
+				break;
+			case 104u:
+				SneakId = input.ReadInt32();
 				break;
 			}
 		}

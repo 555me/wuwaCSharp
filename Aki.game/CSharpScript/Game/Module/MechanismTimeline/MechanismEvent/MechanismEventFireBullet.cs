@@ -22,7 +22,7 @@ public class MechanismEventFireBullet : MechanismEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("context", Context);
 			buffer[1] = ("eventName", EventName);
-			instance.Error((ELogModule)119, (ELogAuthor)19, "MechanismEventFireBullet.参数类型错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)19, "MechanismEventFireBullet.参数类型错误", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -39,7 +39,7 @@ public class MechanismEventFireBullet : MechanismEventBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("context", Context);
 			buffer[1] = ("eventName", EventName);
-			instance.Error((ELogModule)119, (ELogAuthor)19, "MechanismEventFireBullet.参数类型错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)19, "MechanismEventFireBullet.参数类型错误", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{

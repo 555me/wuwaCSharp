@@ -21,11 +21,6 @@ public struct ISendNpcMail : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISendNpcMail GetRootAsISendNpcMail(ByteBuffer _bb)
 	{
 		return GetRootAsISendNpcMail(_bb, default);
@@ -47,53 +42,5 @@ public struct ISendNpcMail : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISendNpcMail> CreateISendNpcMail(FlatBufferBuilder builder, int MailId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddMailId(builder, MailId);
-		return EndISendNpcMail(builder);
-	}
-
-	public static void StartISendNpcMail(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddMailId(FlatBufferBuilder builder, int mailId)
-	{
-		builder.AddInt(0, mailId, 0);
-	}
-
-	public static Offset<ISendNpcMail> EndISendNpcMail(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISendNpcMail>(builder.EndTable());
-	}
-
-	public ISendNpcMailT UnPack()
-	{
-		ISendNpcMailT sendNpcMailT = new ISendNpcMailT();
-		UnPackTo(sendNpcMailT);
-		return sendNpcMailT;
-	}
-
-	public void UnPackTo(ISendNpcMailT _o)
-	{
-		_o.MailId = MailId;
-	}
-
-	public static Offset<ISendNpcMail> Pack(FlatBufferBuilder builder, ISendNpcMailT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISendNpcMail(builder, _o.MailId);
 	}
 }

@@ -138,10 +138,11 @@ public class SnapModifier : IStaticVariableResetter
 	{
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
-		foreach (var (val2, num2) in resultMap)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		foreach (var (attrId, num2) in resultMap)
 		{
-			snapshot.CurrentValues[val2] += num2;
+			snapshot.SetCurrentValue(attrId, snapshot.GetCurrentValue(attrId) + num2);
 		}
 	}
 }

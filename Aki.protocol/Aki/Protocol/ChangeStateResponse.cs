@@ -11,15 +11,15 @@ public sealed class ChangeStateResponse : IMessage<ChangeStateResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmIdFieldNumber = 7;
+	public const int FsmIdFieldNumber = 14;
 
 	private int fsmId_;
 
-	public const int ErrorFieldNumber = 1;
+	public const int ErrorFieldNumber = 2;
 
 	private DErrorResult error_;
 
-	public const int CurrentStateFieldNumber = 13;
+	public const int CurrentStateFieldNumber = 8;
 
 	private int currentState_;
 
@@ -180,18 +180,18 @@ public sealed class ChangeStateResponse : IMessage<ChangeStateResponse>, IMessag
 	{
 		if (error_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)Error);
-		}
-		if (FsmId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(FsmId);
 		}
 		if (CurrentState != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(CurrentState);
+		}
+		if (FsmId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(FsmId);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class ChangeStateResponse : IMessage<ChangeStateResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 18u:
 				if (error_ == null)
 				{
 					Error = new DErrorResult();
 				}
 				input.ReadMessage((IMessage)(object)Error);
 				break;
-			case 56u:
-				FsmId = input.ReadInt32();
-				break;
-			case 104u:
+			case 64u:
 				CurrentState = input.ReadInt32();
+				break;
+			case 112u:
+				FsmId = input.ReadInt32();
 				break;
 			}
 		}

@@ -184,7 +184,7 @@ public class MainControlRoleController : WuWaGoRoleController<WuWaGoRole>
 						}
 						goto IL_00f9;
 					}
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "拉杆实体不存在", new ReadOnlySpan<(string, object)>(("gridId", (object)obj.grid.Id)));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "拉杆实体不存在", new ReadOnlySpan<(string, object)>(("gridId", (object)obj.grid.Id)));
 					result = EPlayerInputActionResult.Invalid;
 					goto end_IL_000e;
 					IL_00f9:
@@ -357,7 +357,7 @@ public class MainControlRoleController : WuWaGoRoleController<WuWaGoRole>
 					{
 						goto IL_00bf;
 					}
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "攻击失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "攻击失败", default(ReadOnlySpan<(string, object)>));
 					result = EPlayerInputActionResult.Invalid;
 					goto end_IL_000e;
 				}
@@ -932,7 +932,7 @@ public class MainControlRoleController : WuWaGoRoleController<WuWaGoRole>
 				WuWaGoGrid grid = instance.GetGrid(val2);
 				if (grid == null)
 				{
-					Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "播片提示步未命中格", new ReadOnlySpan<(string, object)>(("coordinate", (object)((object)targetCoordinate).ToString())));
+					Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "播片提示步未命中格", new ReadOnlySpan<(string, object)>(("coordinate", (object)((object)targetCoordinate).ToString())));
 				}
 				else if (grid.Id != mainControlRoleController.Role.StandGridId)
 				{
@@ -1553,7 +1553,7 @@ public class MainControlRoleController : WuWaGoRoleController<WuWaGoRole>
 					}
 					goto IL_02fe;
 				}
-				Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "ShowLinkGrids：当前所在的Grid不存在", new ReadOnlySpan<(string, object)>(("StandGridId", (object)mainControlRoleController.Role.StandGridId)));
+				Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "ShowLinkGrids：当前所在的Grid不存在", new ReadOnlySpan<(string, object)>(("StandGridId", (object)mainControlRoleController.Role.StandGridId)));
 				mainControlRoleController.HideAllLinkGrid();
 				goto end_IL_000e;
 				IL_02fe:
@@ -2464,7 +2464,7 @@ public class MainControlRoleController : WuWaGoRoleController<WuWaGoRole>
 		WuWaGoGrid gridById = instance.GetGridById(Role.StandGridId);
 		if (gridById == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "FindLinkGrid：当前所在的Grid不存在", new ReadOnlySpan<(string, object)>(("StandGridId", (object)Role.StandGridId)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "FindLinkGrid：当前所在的Grid不存在", new ReadOnlySpan<(string, object)>(("StandGridId", (object)Role.StandGridId)));
 			return null;
 		}
 		List<WuWaGoGrid> list = new List<WuWaGoGrid>();

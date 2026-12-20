@@ -11,7 +11,7 @@ public sealed class ChangeStateConfirmNotify : IMessage<ChangeStateConfirmNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FsmIdFieldNumber = 9;
+	public const int FsmIdFieldNumber = 14;
 
 	private int fsmId_;
 
@@ -151,15 +151,15 @@ public sealed class ChangeStateConfirmNotify : IMessage<ChangeStateConfirmNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (FsmId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(FsmId);
-		}
 		if (State != 0)
 		{
 			output.WriteRawTag((byte)88);
 			output.WriteInt32(State);
+		}
+		if (FsmId != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(FsmId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ChangeStateConfirmNotify : IMessage<ChangeStateConfirmNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				FsmId = input.ReadInt32();
-				break;
 			case 88u:
 				State = input.ReadInt32();
+				break;
+			case 112u:
+				FsmId = input.ReadInt32();
 				break;
 			}
 		}

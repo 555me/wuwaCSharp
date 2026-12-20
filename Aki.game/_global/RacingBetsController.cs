@@ -55,7 +55,7 @@ public class RacingBetsController : ActivityControllerBase
 				{
 					RacingBetsMatchInfoRequest val = RacingBetsMatchInfoRequest.Create();
 					val.ActivityId = activityId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27743, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16193, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -75,7 +75,7 @@ public class RacingBetsController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27440);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23806);
 					}
 					else
 					{
@@ -154,7 +154,7 @@ public class RacingBetsController : ActivityControllerBase
 					val.ActivityId = activityId;
 					val.LegMatchId = legMatchId;
 					val.Order = roundId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16403, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25992, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -176,7 +176,7 @@ public class RacingBetsController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24685);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26955);
 					result = false;
 				}
 				else
@@ -488,18 +488,18 @@ public class RacingBetsController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24358, (Action<IMessage, CallbackStatus>)OnRacingBetsPlayerInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15994, (Action<IMessage, CallbackStatus>)OnRacingBetsTaskNotify);
-		Net.Instance.Register((ENotifyMessageId)29552, (Action<IMessage, CallbackStatus>)OnRacingBetLegMatchResultNotify);
-		Net.Instance.Register((ENotifyMessageId)27991, (Action<IMessage, CallbackStatus>)OnRacingBetLegMatchSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)26101, (Action<IMessage, CallbackStatus>)OnRacingBetsPlayerInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20435, (Action<IMessage, CallbackStatus>)OnRacingBetsTaskNotify);
+		Net.Instance.Register((ENotifyMessageId)15808, (Action<IMessage, CallbackStatus>)OnRacingBetLegMatchResultNotify);
+		Net.Instance.Register((ENotifyMessageId)22580, (Action<IMessage, CallbackStatus>)OnRacingBetLegMatchSettleNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24358);
-		Net.Instance.UnRegister((ENotifyMessageId)15994);
-		Net.Instance.UnRegister((ENotifyMessageId)29552);
-		Net.Instance.UnRegister((ENotifyMessageId)27991);
+		Net.Instance.UnRegister((ENotifyMessageId)26101);
+		Net.Instance.UnRegister((ENotifyMessageId)20435);
+		Net.Instance.UnRegister((ENotifyMessageId)15808);
+		Net.Instance.UnRegister((ENotifyMessageId)22580);
 	}
 
 	public void RacingBetsGearRequest(int activityId, RacingBetsLegMatchData legMatchData, int dangoId, int gearId, int costCount)
@@ -511,7 +511,7 @@ public class RacingBetsController : ActivityControllerBase
 		val.GearId = gearId;
 		val.Cash = costCount;
 		val.OddsVersion = legMatchData.OddsVersion;
-		Net.Instance.Call((ERequestMessageId)16270, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16864, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -522,7 +522,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29611);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25216);
 				}
 				else
 				{
@@ -541,7 +541,7 @@ public class RacingBetsController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.LegMatchId = legMatchData.Id;
 		val.DangoId = dangoId;
-		Net.Instance.Call((ERequestMessageId)22909, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21358, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -552,7 +552,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17259);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17064);
 				}
 				else
 				{
@@ -569,7 +569,7 @@ public class RacingBetsController : ActivityControllerBase
 	{
 		RacingBetsRankRequest val = RacingBetsRankRequest.Create();
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)28072, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24245, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -586,7 +586,7 @@ public class RacingBetsController : ActivityControllerBase
 				}
 				else if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21901);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27022);
 				}
 				else
 				{
@@ -601,7 +601,7 @@ public class RacingBetsController : ActivityControllerBase
 	{
 		RacingBetsTaskRewardRequest val = RacingBetsTaskRewardRequest.Create();
 		val.TaskId = taskId;
-		Net.Instance.Call((ERequestMessageId)17938, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27100, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -612,7 +612,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20940);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26680);
 				}
 				int id = RacingBetsModel.Instance.GetRacingBetsSeasonData().Id;
 				EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, id);
@@ -627,7 +627,7 @@ public class RacingBetsController : ActivityControllerBase
 		RacingBetsLegMatchData curLegMatchData = seasonData.GetCurLegMatchData();
 		val.ActivityId = seasonData.Id;
 		val.LegMatchId = curLegMatchData.Id;
-		Net.Instance.Call((ERequestMessageId)17175, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? val3) =>
+		Net.Instance.Call((ERequestMessageId)15700, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? val3) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -638,7 +638,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19078);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15335);
 				}
 				else
 				{
@@ -695,7 +695,7 @@ public class RacingBetsController : ActivityControllerBase
 		RacingBetMatchActionRequest val = RacingBetMatchActionRequest.Create();
 		val.ActivityId = activityId;
 		val.LegMatchId = legMatchId;
-		Net.Instance.Call((ERequestMessageId)19065, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17176, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -706,7 +706,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23348);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26676);
 				}
 				else
 				{
@@ -738,7 +738,7 @@ public class RacingBetsController : ActivityControllerBase
 		RacingBetMatchInfoRequest val = RacingBetMatchInfoRequest.Create();
 		val.ActivityId = activityId;
 		val.LegMatchId = legMatchId;
-		Net.Instance.Call((ERequestMessageId)23216, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21713, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -749,7 +749,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23023);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15380);
 				}
 				else
 				{
@@ -763,7 +763,7 @@ public class RacingBetsController : ActivityControllerBase
 	{
 		RacingBetsRepeatedTaskRewardRequest val = RacingBetsRepeatedTaskRewardRequest.Create();
 		val.TaskId.AddRange((IEnumerable<int>)taskId);
-		Net.Instance.Call((ERequestMessageId)25268, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17660, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -774,7 +774,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22994);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19364);
 				}
 				int id = RacingBetsModel.Instance.GetRacingBetsSeasonData().Id;
 				EventSystem.Instance.Emit(EEventName.RefreshCommonActivityRedDot, id);
@@ -788,7 +788,7 @@ public class RacingBetsController : ActivityControllerBase
 		RacingBetsSeasonData racingBetsSeasonData = RacingBetsModel.Instance.GetRacingBetsSeasonData();
 		val.ActivityId = racingBetsSeasonData.Id;
 		val.LegMatchId = legMatchId;
-		Net.Instance.Call((ERequestMessageId)15685, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28182, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -799,7 +799,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23836);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29906);
 				}
 				else
 				{
@@ -831,7 +831,7 @@ public class RacingBetsController : ActivityControllerBase
 		val.LegMatchId = RacingBetsModel.Instance.DungeonMatchId;
 		val.BulletScreenId = bulletScreenId;
 		val.ActionIndex = RacingBetsModel.Instance.GetCommandActionIndex();
-		Net.Instance.Call((ERequestMessageId)21780, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16720, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -842,7 +842,7 @@ public class RacingBetsController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19809);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20431);
 				}
 				else
 				{

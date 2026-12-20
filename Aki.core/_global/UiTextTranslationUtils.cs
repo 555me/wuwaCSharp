@@ -65,7 +65,7 @@ public class UiTextTranslationUtils : IStaticVariableResetter
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("控件Id", uiText.TranslateId);
 				buffer[1] = ("控件自身文本", text);
-				instance.Warn((ELogModule)202, (ELogAuthor)10, "[GetLocalTextNew]预制体固定文本多语言切换失败，该文本控件Id还没有收集到，将显示预制体上的文本", buffer);
+				instance.Warn((ELogModule)205, (ELogAuthor)10, "[GetLocalTextNew]预制体固定文本多语言切换失败，该文本控件Id还没有收集到，将显示预制体上的文本", buffer);
 			}
 			if (text != uiText.GetText())
 			{
@@ -74,7 +74,7 @@ public class UiTextTranslationUtils : IStaticVariableResetter
 		}
 		else if (text == null)
 		{
-			Log.Instance.Error((ELogModule)202, (ELogAuthor)10, "[GetLocalTextNew]格式化字符串传入的表名与文本id无效", ("文本id", (object)textKey));
+			Log.Instance.Error((ELogModule)205, (ELogAuthor)10, "[GetLocalTextNew]格式化字符串传入的表名与文本id无效", ("文本id", (object)textKey));
 		}
 		return text;
 	}

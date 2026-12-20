@@ -132,7 +132,7 @@ public class SpringManorConfig : ConfigBase
 		IReadOnlyList<ExhibitPhantom> configList = ConfigExhibitPhantomByBodyType.GetConfigList(size, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)59, (ELogAuthor)59, "PhantomExtraConfig Invalid size", new ReadOnlySpan<(string, object)>(("size", (object)size)));
+			Log.Instance.Error((ELogModule)61, (ELogAuthor)59, "PhantomExtraConfig Invalid size", new ReadOnlySpan<(string, object)>(("size", (object)size)));
 			return new List<ExhibitPhantom>();
 		}
 		return configList;

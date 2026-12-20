@@ -13,9 +13,9 @@ public sealed class TowerDefenceSelfPassResponse : IMessage<TowerDefenceSelfPass
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SelfPassDataFieldNumber = 15;
+	public const int SelfPassDataFieldNumber = 13;
 
-	private static readonly FieldCodec<OneTowerDefencePassInfo> _repeated_selfPassData_codec = FieldCodec.ForMessage<OneTowerDefencePassInfo>(122u, OneTowerDefencePassInfo.Parser);
+	private static readonly FieldCodec<OneTowerDefencePassInfo> _repeated_selfPassData_codec = FieldCodec.ForMessage<OneTowerDefencePassInfo>(106u, OneTowerDefencePassInfo.Parser);
 
 	private readonly RepeatedField<OneTowerDefencePassInfo> selfPassData_ = new RepeatedField<OneTowerDefencePassInfo>();
 
@@ -160,7 +160,7 @@ public sealed class TowerDefenceSelfPassResponse : IMessage<TowerDefenceSelfPass
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -128,7 +128,7 @@ public class PakManager : Singleton
 			int sha1CheckFailedCount = UKuroPakMountStatic.GetSha1CheckFailedCount();
 			if (sha1CheckFailedCount > 0)
 			{
-				Log.Instance.Error((ELogModule)47, (ELogAuthor)22, "文件Sha1校验失败", new ReadOnlySpan<(string, object)>(("Count", (object)sha1CheckFailedCount)));
+				Log.Instance.Error((ELogModule)49, (ELogAuthor)22, "文件Sha1校验失败", new ReadOnlySpan<(string, object)>(("Count", (object)sha1CheckFailedCount)));
 				ConfirmBoxDataNew confirmBoxDataNew = new ConfirmBoxDataNew(EConfirmBoxConfigId.ErrorCodeTips);
 				string localTextNew = ConfigMultiTextLang.GetLocalTextNew("ResourceVerificationFailed_Text", (string)null);
 				confirmBoxDataNew.SetTextArgs(localTextNew);

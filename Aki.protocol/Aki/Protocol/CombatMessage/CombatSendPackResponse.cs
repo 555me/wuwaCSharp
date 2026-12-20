@@ -11,11 +11,11 @@ public sealed class CombatSendPackResponse : IMessage<CombatSendPackResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 6;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int ReceivePackNotifyFieldNumber = 1;
+	public const int ReceivePackNotifyFieldNumber = 13;
 
 	private CombatReceivePackNotify receivePackNotify_;
 
@@ -153,12 +153,12 @@ public sealed class CombatSendPackResponse : IMessage<CombatSendPackResponse>, I
 	{
 		if (receivePackNotify_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)ReceivePackNotify);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class CombatSendPackResponse : IMessage<CombatSendPackResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 106u:
 				if (receivePackNotify_ == null)
 				{
 					ReceivePackNotify = new CombatReceivePackNotify();
 				}
 				input.ReadMessage((IMessage)(object)ReceivePackNotify);
 				break;
-			case 48u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct InstanceDungeon : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RecommendLevelCache;
+	private Dictionary<int, int>? RecommendLevelCache;
 
-	private FrozenDictionary<int, int>? RenderSettingsCache;
+	private Dictionary<int, int>? RenderSettingsCache;
 
-	private FrozenDictionary<int, string>? SubTitleCache;
+	private Dictionary<int, string>? SubTitleCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -122,20 +121,20 @@ public struct InstanceDungeon : IFlatbufferObject
 		}
 	}
 
-	public int CustomTypesLength
+	public bool BloodUnlock
 	{
 		get
 		{
 			int num = __p.__offset(20);
 			if (num == 0)
 			{
-				return 0;
+				return false;
 			}
-			return __p.__vector_len(num);
+			return __p.bb.Get(num + __p.bb_pos) != 0;
 		}
 	}
 
-	public int EntityLevelIdsLength
+	public int CustomTypesLength
 	{
 		get
 		{
@@ -148,11 +147,24 @@ public struct InstanceDungeon : IFlatbufferObject
 		}
 	}
 
-	public int MiniMapId
+	public int EntityLevelIdsLength
 	{
 		get
 		{
 			int num = __p.__offset(24);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public int MiniMapId
+	{
+		get
+		{
+			int num = __p.__offset(26);
 			if (num == 0)
 			{
 				return 1;
@@ -165,7 +177,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(26);
+			int num = __p.__offset(28);
 			if (num == 0)
 			{
 				return 0;
@@ -178,7 +190,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(28);
+			int num = __p.__offset(30);
 			if (num == 0)
 			{
 				return 2;
@@ -191,7 +203,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(30);
+			int num = __p.__offset(32);
 			if (num == 0)
 			{
 				return 0;
@@ -204,7 +216,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(32);
+			int num = __p.__offset(34);
 			if (num == 0)
 			{
 				return 0;
@@ -217,7 +229,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(34);
+			int num = __p.__offset(36);
 			if (num == 0)
 			{
 				return 0;
@@ -230,7 +242,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(36);
+			int num = __p.__offset(38);
 			if (num == 0)
 			{
 				return 0;
@@ -243,7 +255,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(38);
+			int num = __p.__offset(40);
 			if (num == 0)
 			{
 				return 0;
@@ -256,7 +268,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(40);
+			int num = __p.__offset(42);
 			if (num == 0)
 			{
 				return 0;
@@ -269,7 +281,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(42);
+			int num = __p.__offset(44);
 			if (num == 0)
 			{
 				return 0;
@@ -282,7 +294,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(44);
+			int num = __p.__offset(46);
 			if (num == 0)
 			{
 				return 0;
@@ -295,7 +307,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(46);
+			int num = __p.__offset(48);
 			if (num == 0)
 			{
 				return 0;
@@ -308,7 +320,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(48);
+			int num = __p.__offset(50);
 			if (num == 0)
 			{
 				return 0;
@@ -321,7 +333,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(50);
+			int num = __p.__offset(52);
 			if (num == 0)
 			{
 				return null;
@@ -334,7 +346,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(52);
+			int num = __p.__offset(54);
 			if (num == 0)
 			{
 				return 999;
@@ -347,7 +359,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(54);
+			int num = __p.__offset(56);
 			if (num == 0)
 			{
 				return null;
@@ -360,7 +372,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(56);
+			int num = __p.__offset(58);
 			if (num == 0)
 			{
 				return 0;
@@ -373,7 +385,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(58);
+			int num = __p.__offset(60);
 			if (num == 0)
 			{
 				return null;
@@ -386,7 +398,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(60);
+			int num = __p.__offset(62);
 			if (num == 0)
 			{
 				return 0;
@@ -399,7 +411,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(62);
+			int num = __p.__offset(64);
 			if (num == 0)
 			{
 				return 0;
@@ -412,7 +424,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(64);
+			int num = __p.__offset(66);
 			if (num == 0)
 			{
 				return 0;
@@ -425,7 +437,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(66);
+			int num = __p.__offset(68);
 			if (num == 0)
 			{
 				return 0;
@@ -438,7 +450,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(68);
+			int num = __p.__offset(70);
 			if (num == 0)
 			{
 				return 0;
@@ -451,7 +463,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(70);
+			int num = __p.__offset(72);
 			if (num == 0)
 			{
 				return 0;
@@ -464,7 +476,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(72);
+			int num = __p.__offset(74);
 			if (num == 0)
 			{
 				return 0;
@@ -477,7 +489,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(74);
+			int num = __p.__offset(76);
 			if (num == 0)
 			{
 				return 0;
@@ -490,7 +502,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(76);
+			int num = __p.__offset(78);
 			if (num == 0)
 			{
 				return null;
@@ -503,7 +515,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(78);
+			int num = __p.__offset(80);
 			if (num == 0)
 			{
 				return null;
@@ -516,7 +528,20 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(80);
+			int num = __p.__offset(82);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int CurveId
+	{
+		get
+		{
+			int num = __p.__offset(84);
 			if (num == 0)
 			{
 				return 0;
@@ -529,7 +554,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(82);
+			int num = __p.__offset(86);
 			if (num == 0)
 			{
 				return 0;
@@ -542,7 +567,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(84);
+			int num = __p.__offset(88);
 			if (num == 0)
 			{
 				return 0;
@@ -555,7 +580,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(86);
+			int num = __p.__offset(90);
 			if (num == 0)
 			{
 				return 0;
@@ -568,7 +593,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(88);
+			int num = __p.__offset(92);
 			if (num == 0)
 			{
 				return 0;
@@ -581,7 +606,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(90);
+			int num = __p.__offset(94);
 			if (num == 0)
 			{
 				return 1;
@@ -594,7 +619,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(92);
+			int num = __p.__offset(96);
 			if (num == 0)
 			{
 				return 0;
@@ -607,7 +632,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(94);
+			int num = __p.__offset(98);
 			if (num == 0)
 			{
 				return 0;
@@ -620,7 +645,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(96);
+			int num = __p.__offset(100);
 			if (num == 0)
 			{
 				return 0;
@@ -633,7 +658,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(98);
+			int num = __p.__offset(102);
 			if (num == 0)
 			{
 				return 0;
@@ -646,7 +671,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(100);
+			int num = __p.__offset(104);
 			if (num == 0)
 			{
 				return 1;
@@ -659,7 +684,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(102);
+			int num = __p.__offset(106);
 			if (num == 0)
 			{
 				return 0;
@@ -672,7 +697,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(104);
+			int num = __p.__offset(108);
 			if (num == 0)
 			{
 				return 0;
@@ -685,7 +710,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(106);
+			int num = __p.__offset(110);
 			if (num == 0)
 			{
 				return 0;
@@ -698,7 +723,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(108);
+			int num = __p.__offset(112);
 			if (num == 0)
 			{
 				return 1;
@@ -711,7 +736,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(110);
+			int num = __p.__offset(114);
 			if (num == 0)
 			{
 				return 0;
@@ -724,7 +749,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(112);
+			int num = __p.__offset(116);
 			if (num == 0)
 			{
 				return 0;
@@ -737,7 +762,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(114);
+			int num = __p.__offset(118);
 			if (num == 0)
 			{
 				return 0;
@@ -750,7 +775,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(116);
+			int num = __p.__offset(120);
 			if (num == 0)
 			{
 				return false;
@@ -763,7 +788,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(118);
+			int num = __p.__offset(122);
 			if (num == 0)
 			{
 				return 0;
@@ -776,7 +801,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(120);
+			int num = __p.__offset(124);
 			if (num == 0)
 			{
 				return 0;
@@ -789,7 +814,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(122);
+			int num = __p.__offset(126);
 			if (num == 0)
 			{
 				return 0;
@@ -802,7 +827,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(124);
+			int num = __p.__offset(128);
 			if (num == 0)
 			{
 				return 0;
@@ -815,7 +840,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(126);
+			int num = __p.__offset(130);
 			if (num == 0)
 			{
 				return 0;
@@ -828,7 +853,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(128);
+			int num = __p.__offset(132);
 			if (num == 0)
 			{
 				return 0;
@@ -841,7 +866,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(130);
+			int num = __p.__offset(134);
 			if (num == 0)
 			{
 				return false;
@@ -854,7 +879,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(132);
+			int num = __p.__offset(136);
 			if (num == 0)
 			{
 				return 0;
@@ -867,7 +892,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(134);
+			int num = __p.__offset(138);
 			if (num == 0)
 			{
 				return 0;
@@ -880,7 +905,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(136);
+			int num = __p.__offset(140);
 			if (num == 0)
 			{
 				return null;
@@ -893,7 +918,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(138);
+			int num = __p.__offset(142);
 			if (num == 0)
 			{
 				return 300;
@@ -906,7 +931,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(140);
+			int num = __p.__offset(144);
 			if (num == 0)
 			{
 				return 0;
@@ -919,7 +944,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(142);
+			int num = __p.__offset(146);
 			if (num == 0)
 			{
 				return 0;
@@ -932,7 +957,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(144);
+			int num = __p.__offset(148);
 			if (num == 0)
 			{
 				return null;
@@ -945,7 +970,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(146);
+			int num = __p.__offset(150);
 			if (num == 0)
 			{
 				return true;
@@ -958,7 +983,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(148);
+			int num = __p.__offset(152);
 			if (num == 0)
 			{
 				return 0;
@@ -971,7 +996,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(150);
+			int num = __p.__offset(154);
 			if (num == 0)
 			{
 				return 0;
@@ -984,7 +1009,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(152);
+			int num = __p.__offset(156);
 			if (num == 0)
 			{
 				return 0;
@@ -997,7 +1022,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(154);
+			int num = __p.__offset(158);
 			if (num == 0)
 			{
 				return 0;
@@ -1010,7 +1035,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(156);
+			int num = __p.__offset(160);
 			if (num == 0)
 			{
 				return 0;
@@ -1023,7 +1048,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(158);
+			int num = __p.__offset(162);
 			if (num == 0)
 			{
 				return null;
@@ -1036,7 +1061,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		get
 		{
-			int num = __p.__offset(160);
+			int num = __p.__offset(164);
 			if (num == 0)
 			{
 				return false;
@@ -1085,7 +1110,7 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public int CustomTypes(int j)
 	{
-		int num = __p.__offset(20);
+		int num = __p.__offset(22);
 		if (num == 0)
 		{
 			return 0;
@@ -1095,17 +1120,17 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetCustomTypesBytes()
 	{
-		return __p.__vector_as_span<int>(20, 4);
+		return __p.__vector_as_span<int>(22, 4);
 	}
 
 	public int[] GetCustomTypesArray()
 	{
-		return __p.__vector_as_array<int>(20) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(22) ?? Array.Empty<int>();
 	}
 
 	public int EntityLevelIds(int j)
 	{
-		int num = __p.__offset(22);
+		int num = __p.__offset(24);
 		if (num == 0)
 		{
 			return 0;
@@ -1115,17 +1140,17 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetEntityLevelIdsBytes()
 	{
-		return __p.__vector_as_span<int>(22, 4);
+		return __p.__vector_as_span<int>(24, 4);
 	}
 
 	public int[] GetEntityLevelIdsArray()
 	{
-		return __p.__vector_as_array<int>(22) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(24) ?? Array.Empty<int>();
 	}
 
 	public string SubLevels(int j)
 	{
-		int num = __p.__offset(26);
+		int num = __p.__offset(28);
 		if (num == 0)
 		{
 			return null;
@@ -1135,7 +1160,7 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public int RoleTypeList(int j)
 	{
-		int num = __p.__offset(30);
+		int num = __p.__offset(32);
 		if (num == 0)
 		{
 			return 0;
@@ -1145,17 +1170,17 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetRoleTypeListBytes()
 	{
-		return __p.__vector_as_span<int>(30, 4);
+		return __p.__vector_as_span<int>(32, 4);
 	}
 
 	public int[] GetRoleTypeListArray()
 	{
-		return __p.__vector_as_array<int>(30) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(32) ?? Array.Empty<int>();
 	}
 
 	public int TrialRoleInfo(int j)
 	{
-		int num = __p.__offset(32);
+		int num = __p.__offset(34);
 		if (num == 0)
 		{
 			return 0;
@@ -1165,35 +1190,15 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetTrialRoleInfoBytes()
 	{
-		return __p.__vector_as_span<int>(32, 4);
+		return __p.__vector_as_span<int>(34, 4);
 	}
 
 	public int[] GetTrialRoleInfoArray()
 	{
-		return __p.__vector_as_array<int>(32) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(34) ?? Array.Empty<int>();
 	}
 
 	public int BornPosition(int j)
-	{
-		int num = __p.__offset(38);
-		if (num == 0)
-		{
-			return 0;
-		}
-		return __p.bb.GetInt(__p.__vector(num) + j * 4);
-	}
-
-	public Span<int> GetBornPositionBytes()
-	{
-		return __p.__vector_as_span<int>(38, 4);
-	}
-
-	public int[] GetBornPositionArray()
-	{
-		return __p.__vector_as_array<int>(38) ?? Array.Empty<int>();
-	}
-
-	public int BornRotation(int j)
 	{
 		int num = __p.__offset(40);
 		if (num == 0)
@@ -1203,17 +1208,17 @@ public struct InstanceDungeon : IFlatbufferObject
 		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public Span<int> GetBornRotationBytes()
+	public Span<int> GetBornPositionBytes()
 	{
 		return __p.__vector_as_span<int>(40, 4);
 	}
 
-	public int[] GetBornRotationArray()
+	public int[] GetBornPositionArray()
 	{
 		return __p.__vector_as_array<int>(40) ?? Array.Empty<int>();
 	}
 
-	public int RecoverWorldLocation(int j)
+	public int BornRotation(int j)
 	{
 		int num = __p.__offset(42);
 		if (num == 0)
@@ -1223,17 +1228,17 @@ public struct InstanceDungeon : IFlatbufferObject
 		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public Span<int> GetRecoverWorldLocationBytes()
+	public Span<int> GetBornRotationBytes()
 	{
 		return __p.__vector_as_span<int>(42, 4);
 	}
 
-	public int[] GetRecoverWorldLocationArray()
+	public int[] GetBornRotationArray()
 	{
 		return __p.__vector_as_array<int>(42) ?? Array.Empty<int>();
 	}
 
-	public int ExitDungeonConfirmId(int j)
+	public int RecoverWorldLocation(int j)
 	{
 		int num = __p.__offset(44);
 		if (num == 0)
@@ -1243,19 +1248,39 @@ public struct InstanceDungeon : IFlatbufferObject
 		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public Span<int> GetExitDungeonConfirmIdBytes()
+	public Span<int> GetRecoverWorldLocationBytes()
 	{
 		return __p.__vector_as_span<int>(44, 4);
 	}
 
-	public int[] GetExitDungeonConfirmIdArray()
+	public int[] GetRecoverWorldLocationArray()
 	{
 		return __p.__vector_as_array<int>(44) ?? Array.Empty<int>();
 	}
 
-	public DungeonEntrance? EntranceEntities(int j)
+	public int ExitDungeonConfirmId(int j)
 	{
 		int num = __p.__offset(46);
+		if (num == 0)
+		{
+			return 0;
+		}
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
+	}
+
+	public Span<int> GetExitDungeonConfirmIdBytes()
+	{
+		return __p.__vector_as_span<int>(46, 4);
+	}
+
+	public int[] GetExitDungeonConfirmIdArray()
+	{
+		return __p.__vector_as_array<int>(46) ?? Array.Empty<int>();
+	}
+
+	public DungeonEntrance? EntranceEntities(int j)
+	{
+		int num = __p.__offset(48);
 		if (num == 0)
 		{
 			return null;
@@ -1265,7 +1290,7 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public int ExitEntities(int j)
 	{
-		int num = __p.__offset(48);
+		int num = __p.__offset(50);
 		if (num == 0)
 		{
 			return 0;
@@ -1275,37 +1300,37 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetExitEntitiesBytes()
 	{
-		return __p.__vector_as_span<int>(48, 4);
+		return __p.__vector_as_span<int>(50, 4);
 	}
 
 	public int[] GetExitEntitiesArray()
 	{
-		return __p.__vector_as_array<int>(48) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(50) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetDungeonDescBytes()
 	{
-		return __p.__vector_as_span<byte>(50, 1);
+		return __p.__vector_as_span<byte>(52, 1);
 	}
 
 	public byte[] GetDungeonDescArray()
 	{
-		return __p.__vector_as_array<byte>(50) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(52) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetBannerPathBytes()
 	{
-		return __p.__vector_as_span<byte>(54, 1);
+		return __p.__vector_as_span<byte>(56, 1);
 	}
 
 	public byte[] GetBannerPathArray()
 	{
-		return __p.__vector_as_array<byte>(54) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(56) ?? Array.Empty<byte>();
 	}
 
 	public int MonsterPreview(int j)
 	{
-		int num = __p.__offset(56);
+		int num = __p.__offset(58);
 		if (num == 0)
 		{
 			return 0;
@@ -1315,27 +1340,27 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetMonsterPreviewBytes()
 	{
-		return __p.__vector_as_span<int>(56, 4);
+		return __p.__vector_as_span<int>(58, 4);
 	}
 
 	public int[] GetMonsterPreviewArray()
 	{
-		return __p.__vector_as_array<int>(56) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(58) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetMonsterTipsBytes()
 	{
-		return __p.__vector_as_span<byte>(58, 1);
+		return __p.__vector_as_span<byte>(60, 1);
 	}
 
 	public byte[] GetMonsterTipsArray()
 	{
-		return __p.__vector_as_array<byte>(58) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(60) ?? Array.Empty<byte>();
 	}
 
 	public int SharedTreasureGroup(int j)
 	{
-		int num = __p.__offset(70);
+		int num = __p.__offset(72);
 		if (num == 0)
 		{
 			return 0;
@@ -1345,17 +1370,17 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetSharedTreasureGroupBytes()
 	{
-		return __p.__vector_as_span<int>(70, 4);
+		return __p.__vector_as_span<int>(72, 4);
 	}
 
 	public int[] GetSharedTreasureGroupArray()
 	{
-		return __p.__vector_as_array<int>(70) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(72) ?? Array.Empty<int>();
 	}
 
 	public int EnterCondition(int j)
 	{
-		int num = __p.__offset(74);
+		int num = __p.__offset(76);
 		if (num == 0)
 		{
 			return 0;
@@ -1365,37 +1390,37 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetEnterConditionBytes()
 	{
-		return __p.__vector_as_span<int>(74, 4);
+		return __p.__vector_as_span<int>(76, 4);
 	}
 
 	public int[] GetEnterConditionArray()
 	{
-		return __p.__vector_as_array<int>(74) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(76) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetEnterConditionTextBytes()
 	{
-		return __p.__vector_as_span<byte>(76, 1);
+		return __p.__vector_as_span<byte>(78, 1);
 	}
 
 	public byte[] GetEnterConditionTextArray()
 	{
-		return __p.__vector_as_array<byte>(76) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(78) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetDifficultyIconBytes()
 	{
-		return __p.__vector_as_span<byte>(78, 1);
+		return __p.__vector_as_span<byte>(80, 1);
 	}
 
 	public byte[] GetDifficultyIconArray()
 	{
-		return __p.__vector_as_array<byte>(78) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(80) ?? Array.Empty<byte>();
 	}
 
 	public DicIntInt? RecommendLevel(int j)
 	{
-		int num = __p.__offset(82);
+		int num = __p.__offset(86);
 		if (num == 0)
 		{
 			return null;
@@ -1405,7 +1430,7 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public int RecommendRole(int j)
 	{
-		int num = __p.__offset(84);
+		int num = __p.__offset(88);
 		if (num == 0)
 		{
 			return 0;
@@ -1415,17 +1440,17 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetRecommendRoleBytes()
 	{
-		return __p.__vector_as_span<int>(84, 4);
+		return __p.__vector_as_span<int>(88, 4);
 	}
 
 	public int[] GetRecommendRoleArray()
 	{
-		return __p.__vector_as_array<int>(84) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(88) ?? Array.Empty<int>();
 	}
 
 	public int RecommendRoleBottom(int j)
 	{
-		int num = __p.__offset(86);
+		int num = __p.__offset(90);
 		if (num == 0)
 		{
 			return 0;
@@ -1435,35 +1460,15 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetRecommendRoleBottomBytes()
 	{
-		return __p.__vector_as_span<int>(86, 4);
+		return __p.__vector_as_span<int>(90, 4);
 	}
 
 	public int[] GetRecommendRoleBottomArray()
 	{
-		return __p.__vector_as_array<int>(86) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(90) ?? Array.Empty<int>();
 	}
 
 	public int RecommendElement(int j)
-	{
-		int num = __p.__offset(88);
-		if (num == 0)
-		{
-			return 0;
-		}
-		return __p.bb.GetInt(__p.__vector(num) + j * 4);
-	}
-
-	public Span<int> GetRecommendElementBytes()
-	{
-		return __p.__vector_as_span<int>(88, 4);
-	}
-
-	public int[] GetRecommendElementArray()
-	{
-		return __p.__vector_as_array<int>(88) ?? Array.Empty<int>();
-	}
-
-	public int FightInfoDtType(int j)
 	{
 		int num = __p.__offset(92);
 		if (num == 0)
@@ -1473,19 +1478,39 @@ public struct InstanceDungeon : IFlatbufferObject
 		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public Span<int> GetFightInfoDtTypeBytes()
+	public Span<int> GetRecommendElementBytes()
 	{
 		return __p.__vector_as_span<int>(92, 4);
 	}
 
-	public int[] GetFightInfoDtTypeArray()
+	public int[] GetRecommendElementArray()
 	{
 		return __p.__vector_as_array<int>(92) ?? Array.Empty<int>();
 	}
 
-	public string LimitViewName(int j)
+	public int FightInfoDtType(int j)
 	{
 		int num = __p.__offset(96);
+		if (num == 0)
+		{
+			return 0;
+		}
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
+	}
+
+	public Span<int> GetFightInfoDtTypeBytes()
+	{
+		return __p.__vector_as_span<int>(96, 4);
+	}
+
+	public int[] GetFightInfoDtTypeArray()
+	{
+		return __p.__vector_as_array<int>(96) ?? Array.Empty<int>();
+	}
+
+	public string LimitViewName(int j)
+	{
+		int num = __p.__offset(100);
 		if (num == 0)
 		{
 			return null;
@@ -1495,7 +1520,7 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public int FuncLimit(int j)
 	{
-		int num = __p.__offset(98);
+		int num = __p.__offset(102);
 		if (num == 0)
 		{
 			return 0;
@@ -1505,17 +1530,17 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetFuncLimitBytes()
 	{
-		return __p.__vector_as_span<int>(98, 4);
+		return __p.__vector_as_span<int>(102, 4);
 	}
 
 	public int[] GetFuncLimitArray()
 	{
-		return __p.__vector_as_array<int>(98) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(102) ?? Array.Empty<int>();
 	}
 
 	public DicIntString? SubTitle(int j)
 	{
-		int num = __p.__offset(110);
+		int num = __p.__offset(114);
 		if (num == 0)
 		{
 			return null;
@@ -1525,7 +1550,7 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public DicIntInt? RenderSettings(int j)
 	{
-		int num = __p.__offset(114);
+		int num = __p.__offset(118);
 		if (num == 0)
 		{
 			return null;
@@ -1535,7 +1560,7 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public int SubPackageIdList(int j)
 	{
-		int num = __p.__offset(128);
+		int num = __p.__offset(132);
 		if (num == 0)
 		{
 			return 0;
@@ -1545,17 +1570,17 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetSubPackageIdListBytes()
 	{
-		return __p.__vector_as_span<int>(128, 4);
+		return __p.__vector_as_span<int>(132, 4);
 	}
 
 	public int[] GetSubPackageIdListArray()
 	{
-		return __p.__vector_as_array<int>(128) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(132) ?? Array.Empty<int>();
 	}
 
 	public int TreasureChestStatTypes(int j)
 	{
-		int num = __p.__offset(134);
+		int num = __p.__offset(138);
 		if (num == 0)
 		{
 			return 0;
@@ -1565,65 +1590,35 @@ public struct InstanceDungeon : IFlatbufferObject
 
 	public Span<int> GetTreasureChestStatTypesBytes()
 	{
-		return __p.__vector_as_span<int>(134, 4);
+		return __p.__vector_as_span<int>(138, 4);
 	}
 
 	public int[] GetTreasureChestStatTypesArray()
 	{
-		return __p.__vector_as_array<int>(134) ?? Array.Empty<int>();
+		return __p.__vector_as_array<int>(138) ?? Array.Empty<int>();
 	}
 
 	public Span<byte> GetSubInstanceTitleBytes()
 	{
-		return __p.__vector_as_span<byte>(136, 1);
+		return __p.__vector_as_span<byte>(140, 1);
 	}
 
 	public byte[] GetSubInstanceTitleArray()
 	{
-		return __p.__vector_as_array<byte>(136) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(140) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetFailTipsBytes()
 	{
-		return __p.__vector_as_span<byte>(144, 1);
+		return __p.__vector_as_span<byte>(148, 1);
 	}
 
 	public byte[] GetFailTipsArray()
 	{
-		return __p.__vector_as_array<byte>(144) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(148) ?? Array.Empty<byte>();
 	}
 
 	public int DifficultyLevel(int j)
-	{
-		int num = __p.__offset(148);
-		if (num == 0)
-		{
-			return 0;
-		}
-		return __p.bb.GetInt(__p.__vector(num) + j * 4);
-	}
-
-	public Span<int> GetDifficultyLevelBytes()
-	{
-		return __p.__vector_as_span<int>(148, 4);
-	}
-
-	public int[] GetDifficultyLevelArray()
-	{
-		return __p.__vector_as_array<int>(148) ?? Array.Empty<int>();
-	}
-
-	public string DifficultyDesc(int j)
-	{
-		int num = __p.__offset(150);
-		if (num == 0)
-		{
-			return null;
-		}
-		return __p.__string(__p.__vector(num) + j * 4);
-	}
-
-	public int Drop(int j)
 	{
 		int num = __p.__offset(152);
 		if (num == 0)
@@ -1633,24 +1628,54 @@ public struct InstanceDungeon : IFlatbufferObject
 		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public Span<int> GetDropBytes()
+	public Span<int> GetDifficultyLevelBytes()
 	{
 		return __p.__vector_as_span<int>(152, 4);
 	}
 
-	public int[] GetDropArray()
+	public int[] GetDifficultyLevelArray()
 	{
 		return __p.__vector_as_array<int>(152) ?? Array.Empty<int>();
 	}
 
+	public string DifficultyDesc(int j)
+	{
+		int num = __p.__offset(154);
+		if (num == 0)
+		{
+			return null;
+		}
+		return __p.__string(__p.__vector(num) + j * 4);
+	}
+
+	public int Drop(int j)
+	{
+		int num = __p.__offset(156);
+		if (num == 0)
+		{
+			return 0;
+		}
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
+	}
+
+	public Span<int> GetDropBytes()
+	{
+		return __p.__vector_as_span<int>(156, 4);
+	}
+
+	public int[] GetDropArray()
+	{
+		return __p.__vector_as_array<int>(156) ?? Array.Empty<int>();
+	}
+
 	public Span<byte> GetIconTagPathBytes()
 	{
-		return __p.__vector_as_span<byte>(158, 1);
+		return __p.__vector_as_span<byte>(162, 1);
 	}
 
 	public byte[] GetIconTagPathArray()
 	{
-		return __p.__vector_as_array<byte>(158) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(162) ?? Array.Empty<byte>();
 	}
 
 	public int[] BornPosition()
@@ -2107,7 +2132,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		if (RecommendLevelCache == null)
 		{
-			RecommendLevelCache = RecommendLevelIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RecommendLevelCache = RecommendLevelIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -2115,7 +2140,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		if (RenderSettingsCache == null)
 		{
-			RenderSettingsCache = RenderSettingsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RenderSettingsCache = RenderSettingsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -2123,25 +2148,7 @@ public struct InstanceDungeon : IFlatbufferObject
 	{
 		if (SubTitleCache == null)
 		{
-			SubTitleCache = SubTitleIter().ToFrozenDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
+			SubTitleCache = SubTitleIter().ToDictionary((DicIntString kvp) => kvp.Key, (DicIntString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRecommendLevelFrozenDict()
-	{
-		EnsureRecommendLevelCacheIfNeeded();
-		return RecommendLevelCache;
-	}
-
-	public FrozenDictionary<int, int> GetRenderSettingsFrozenDict()
-	{
-		EnsureRenderSettingsCacheIfNeeded();
-		return RenderSettingsCache;
-	}
-
-	public FrozenDictionary<int, string> GetSubTitleFrozenDict()
-	{
-		EnsureSubTitleCacheIfNeeded();
-		return SubTitleCache;
 	}
 }

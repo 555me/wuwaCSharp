@@ -11,15 +11,15 @@ public sealed class FloroRanchCloseTaskRequest : IMessage<FloroRanchCloseTaskReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 5;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 1;
+	public const int SubInsIdFieldNumber = 4;
 
 	private int subInsId_;
 
-	public const int TaskIncIdFieldNumber = 10;
+	public const int TaskIncIdFieldNumber = 1;
 
 	private int taskIncId_;
 
@@ -178,19 +178,19 @@ public sealed class FloroRanchCloseTaskRequest : IMessage<FloroRanchCloseTaskReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (SubInsId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(SubInsId);
-		}
 		if (TaskIncId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(TaskIncId);
+		}
+		if (SubInsId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(SubInsId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -265,12 +265,12 @@ public sealed class FloroRanchCloseTaskRequest : IMessage<FloroRanchCloseTaskReq
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				SubInsId = input.ReadInt32();
-				break;
-			case 80u:
 				TaskIncId = input.ReadInt32();
 				break;
-			case 120u:
+			case 32u:
+				SubInsId = input.ReadInt32();
+				break;
+			case 40u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

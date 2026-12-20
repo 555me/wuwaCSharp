@@ -1,5 +1,4 @@
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -10,53 +9,11 @@ namespace UnrealEngine;
 [UnrealStructLayout(80, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 80)]
 public class UAkMIDIEventCallbackInfo : UAkEventCallbackInfo, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __GetType_FunctionParams
-	{
-		[FieldOffset(0)]
-		public EAkMidiEventType __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 5)]
-	protected ref struct __GetNoteOn_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte AsNoteOn;
-
-		[FieldOffset(4)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 5)]
-	protected ref struct __GetNoteOff_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte AsNoteOff;
-
-		[FieldOffset(4)]
-		public bool __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 1)]
-	protected ref struct __GetChannel_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/AkAudio.AkMIDIEventCallbackInfo";
 
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
-
-	private static nint __GetType_NativeFunctionPtr;
-
-	private static nint __GetNoteOn_NativeFunctionPtr;
-
-	private static nint __GetNoteOff_NativeFunctionPtr;
-
-	private static nint __GetChannel_NativeFunctionPtr;
 
 	public new static UClassStackOnlyPtr StaticClass()
 	{
@@ -73,57 +30,37 @@ public class UAkMIDIEventCallbackInfo : UAkEventCallbackInfo, IUnrealUObject, IU
 	{
 	}
 
-	[SkipLocalsInit]
-	public new unsafe EAkMidiEventType GetType()
+	public new EAkMidiEventType GetType()
 	{
-		__GetType_FunctionParams* ptr = (__GetType_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetType_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetType_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetType_Internal(NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool GetNoteOn(ref FAkMidiNoteOnOff? AsNoteOn)
+	public bool GetNoteOn(ref FAkMidiNoteOnOff? AsNoteOn)
 	{
-		__GetNoteOn_FunctionParams* ptr = (__GetNoteOn_FunctionParams*)(((long)stackalloc byte[20] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetNoteOn_NativeFunctionPtr, ptr);
-		if (AsNoteOn != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FAkMidiNoteOnOff.StaticStruct(), (nint)(&ptr->AsNoteOn), AsNoteOn.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetNoteOn_NativeFunctionPtr, ptr);
-		if (AsNoteOn != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FAkMidiNoteOnOff.StaticStruct(), AsNoteOn.NativePtr, (nint)(&ptr->AsNoteOn));
-		}
-		return ptr->__Result;
+		return __GetNoteOn_Internal(NativePtr, (AsNoteOn ?? new FAkMidiNoteOnOff()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe bool GetNoteOff(ref FAkMidiNoteOnOff? AsNoteOff)
+	public bool GetNoteOff(ref FAkMidiNoteOnOff? AsNoteOff)
 	{
-		__GetNoteOff_FunctionParams* ptr = (__GetNoteOff_FunctionParams*)(((long)stackalloc byte[20] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetNoteOff_NativeFunctionPtr, ptr);
-		if (AsNoteOff != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FAkMidiNoteOnOff.StaticStruct(), (nint)(&ptr->AsNoteOff), AsNoteOff.NativePtr);
-		}
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetNoteOff_NativeFunctionPtr, ptr);
-		if (AsNoteOff != null)
-		{
-			UnrealReflectionUtils.CopyNativeStruct(FAkMidiNoteOnOff.StaticStruct(), AsNoteOff.NativePtr, (nint)(&ptr->AsNoteOff));
-		}
-		return ptr->__Result;
+		return __GetNoteOff_Internal(NativePtr, (AsNoteOff ?? new FAkMidiNoteOnOff()).NativePtr);
 	}
 
-	[SkipLocalsInit]
-	public unsafe byte GetChannel()
+	public byte GetChannel()
 	{
-		__GetChannel_FunctionParams* ptr = (__GetChannel_FunctionParams*)(((long)stackalloc byte[16] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetChannel_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetChannel_NativeFunctionPtr, ptr);
-		return ptr->__Result;
+		return __GetChannel_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern EAkMidiEventType __GetType_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetNoteOn_Internal(nint @this, nint AsNoteOn);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern bool __GetNoteOff_Internal(nint @this, nint AsNoteOff);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern byte __GetChannel_Internal(nint @this);
 
 	static UAkMIDIEventCallbackInfo()
 	{

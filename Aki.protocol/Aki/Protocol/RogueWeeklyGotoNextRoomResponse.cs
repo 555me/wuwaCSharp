@@ -11,7 +11,7 @@ public sealed class RogueWeeklyGotoNextRoomResponse : IMessage<RogueWeeklyGotoNe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
@@ -126,7 +126,7 @@ public sealed class RogueWeeklyGotoNextRoomResponse : IMessage<RogueWeeklyGotoNe
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueWeeklyGotoNextRoomResponse : IMessage<RogueWeeklyGotoNe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

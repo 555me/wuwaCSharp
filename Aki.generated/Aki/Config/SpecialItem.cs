@@ -167,6 +167,19 @@ public struct SpecialItem : IFlatbufferObject
 		}
 	}
 
+	public int ExploreRouletteTypesToShowLength
+	{
+		get
+		{
+			int num = __p.__offset(28);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
 	public static void ValidateVersion()
 	{
 		FlatBufferConstants.FLATBUFFERS_25_2_10();
@@ -255,6 +268,26 @@ public struct SpecialItem : IFlatbufferObject
 		return __p.__vector_as_array<byte>(26) ?? Array.Empty<byte>();
 	}
 
+	public int ExploreRouletteTypesToShow(int j)
+	{
+		int num = __p.__offset(28);
+		if (num == 0)
+		{
+			return 0;
+		}
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
+	}
+
+	public Span<int> GetExploreRouletteTypesToShowBytes()
+	{
+		return __p.__vector_as_span<int>(28, 4);
+	}
+
+	public int[] GetExploreRouletteTypesToShowArray()
+	{
+		return __p.__vector_as_array<int>(28) ?? Array.Empty<int>();
+	}
+
 	public string[] AllowTags()
 	{
 		return AllowTagsIter().ToArray();
@@ -288,6 +321,20 @@ public struct SpecialItem : IFlatbufferObject
 			{
 				yield return text;
 			}
+		}
+	}
+
+	public int[] ExploreRouletteTypesToShow()
+	{
+		return GetExploreRouletteTypesToShowArray();
+	}
+
+	public IEnumerable<int> ExploreRouletteTypesToShowIter()
+	{
+		int length = ExploreRouletteTypesToShowLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return ExploreRouletteTypesToShow(i);
 		}
 	}
 

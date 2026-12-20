@@ -34,11 +34,6 @@ public struct ICheckLordGymFinishCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckLordGymFinishCondition GetRootAsICheckLordGymFinishCondition(ByteBuffer _bb)
 	{
 		return GetRootAsICheckLordGymFinishCondition(_bb, default);
@@ -60,60 +55,5 @@ public struct ICheckLordGymFinishCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckLordGymFinishCondition> CreateICheckLordGymFinishCondition(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, int LordGymId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddLordGymId(builder, LordGymId);
-		AddType(builder, Type);
-		return EndICheckLordGymFinishCondition(builder);
-	}
-
-	public static void StartICheckLordGymFinishCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddLordGymId(FlatBufferBuilder builder, int lordGymId)
-	{
-		builder.AddInt(1, lordGymId, 0);
-	}
-
-	public static Offset<ICheckLordGymFinishCondition> EndICheckLordGymFinishCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckLordGymFinishCondition>(builder.EndTable());
-	}
-
-	public ICheckLordGymFinishConditionT UnPack()
-	{
-		ICheckLordGymFinishConditionT checkLordGymFinishConditionT = new ICheckLordGymFinishConditionT();
-		UnPackTo(checkLordGymFinishConditionT);
-		return checkLordGymFinishConditionT;
-	}
-
-	public void UnPackTo(ICheckLordGymFinishConditionT _o)
-	{
-		_o.Type = Type;
-		_o.LordGymId = LordGymId;
-	}
-
-	public static Offset<ICheckLordGymFinishCondition> Pack(FlatBufferBuilder builder, ICheckLordGymFinishConditionT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICheckLordGymFinishCondition(builder, _o.Type, _o.LordGymId);
 	}
 }

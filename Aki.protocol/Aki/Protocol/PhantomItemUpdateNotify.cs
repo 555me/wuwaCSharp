@@ -13,9 +13,9 @@ public sealed class PhantomItemUpdateNotify : IMessage<PhantomItemUpdateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UpdateInfoFieldNumber = 11;
+	public const int UpdateInfoFieldNumber = 6;
 
-	private static readonly FieldCodec<PhantomItem> _repeated_updateInfo_codec = FieldCodec.ForMessage<PhantomItem>(90u, PhantomItem.Parser);
+	private static readonly FieldCodec<PhantomItem> _repeated_updateInfo_codec = FieldCodec.ForMessage<PhantomItem>(50u, PhantomItem.Parser);
 
 	private readonly RepeatedField<PhantomItem> updateInfo_ = new RepeatedField<PhantomItem>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomItemUpdateNotify : IMessage<PhantomItemUpdateNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

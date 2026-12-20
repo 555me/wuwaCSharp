@@ -13,13 +13,13 @@ public sealed class ChangePhantomEquipGroupNameResponse : IMessage<ChangePhantom
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomEquipGroupInfosFieldNumber = 6;
+	public const int PhantomEquipGroupInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<PhantomEquipGroupInfo> _repeated_phantomEquipGroupInfos_codec = FieldCodec.ForMessage<PhantomEquipGroupInfo>(50u, PhantomEquipGroupInfo.Parser);
+	private static readonly FieldCodec<PhantomEquipGroupInfo> _repeated_phantomEquipGroupInfos_codec = FieldCodec.ForMessage<PhantomEquipGroupInfo>(122u, PhantomEquipGroupInfo.Parser);
 
 	private readonly RepeatedField<PhantomEquipGroupInfo> phantomEquipGroupInfos_ = new RepeatedField<PhantomEquipGroupInfo>();
 
@@ -142,12 +142,12 @@ public sealed class ChangePhantomEquipGroupNameResponse : IMessage<ChangePhantom
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		phantomEquipGroupInfos_.WriteTo(ref output, _repeated_phantomEquipGroupInfos_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
+		phantomEquipGroupInfos_.WriteTo(ref output, _repeated_phantomEquipGroupInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class ChangePhantomEquipGroupNameResponse : IMessage<ChangePhantom
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				phantomEquipGroupInfos_.AddEntriesFrom(ref input, _repeated_phantomEquipGroupInfos_codec);
-				break;
-			case 96u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 122u:
+				phantomEquipGroupInfos_.AddEntriesFrom(ref input, _repeated_phantomEquipGroupInfos_codec);
 				break;
 			}
 		}

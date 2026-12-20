@@ -11,7 +11,7 @@ public sealed class WuWuTaskUpdateNotify : IMessage<WuWuTaskUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 10;
+	public const int TaskFieldNumber = 8;
 
 	private ConditionTask task_;
 
@@ -126,7 +126,7 @@ public sealed class WuWuTaskUpdateNotify : IMessage<WuWuTaskUpdateNotify>, IMess
 	{
 		if (task_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)Task);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class WuWuTaskUpdateNotify : IMessage<WuWuTaskUpdateNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

@@ -43,12 +43,14 @@ public class SceneSubCamera
 
 	public SceneCameraFollowConfig? FollowConfig;
 
+	public long QueueOrder;
+
 	public static int Compare(SceneSubCamera a, SceneSubCamera b)
 	{
 		int num = a.Type - b.Type;
 		if (num == 0)
 		{
-			num--;
+			return b.QueueOrder.CompareTo(a.QueueOrder);
 		}
 		return num;
 	}
@@ -59,33 +61,6 @@ public class SceneSubCamera
 		{
 			ActorSystem.Instance.Put("SceneSubCamera.Clear", (AActor)(object)Camera, (TClearFunction)null);
 			Camera = null;
-		}
-	}
-
-	public void CopyData(SceneSubCamera camera)
-	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-		if (camera.Camera != null && ((UnrealObject)camera.Camera).IsValid())
-		{
-			BP_CineCamera_C? camera2 = Camera;
-			FRotator val = ((AActor)camera.Camera).K2_GetActorRotation();
-			FVectorDouble val2 = ((AActor)camera.Camera).D_K2_GetActorLocation();
-			FVectorDouble val3 = new FVectorDouble(1.0, 1.0, 1.0);
-			FVector val4 = FVectorDouble.op_Implicit(ref val3);
-			FTransformDouble val5 = new FTransformDouble(ref val, ref val2, ref val4);
-			((AActor)camera2).D_K2_SetActorTransform(ref val5, false, ref WorldGlobal.SweepHitResult, true);
-			FadeIn = camera.FadeIn;
-			FadeOut = camera.FadeOut;
-			IsKeepUi = camera.IsKeepUi;
 		}
 	}
 

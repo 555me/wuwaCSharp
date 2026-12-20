@@ -11,15 +11,15 @@ public sealed class BlackScreenStatePush : IMessage<BlackScreenStatePush>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsOpenFieldNumber = 8;
+	public const int IsOpenFieldNumber = 10;
 
 	private bool isOpen_;
 
-	public const int SourceFieldNumber = 14;
+	public const int SourceFieldNumber = 4;
 
 	private BlackScreenSourceType source_;
 
-	public const int BlackScreenReasonFieldNumber = 15;
+	public const int BlackScreenReasonFieldNumber = 8;
 
 	private string blackScreenReason_ = "";
 
@@ -178,20 +178,20 @@ public sealed class BlackScreenStatePush : IMessage<BlackScreenStatePush>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsOpen)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteBool(IsOpen);
-		}
 		if (Source != BlackScreenSourceType.BehaviorTreeNode)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)Source);
 		}
 		if (BlackScreenReason.Length != 0)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)66);
 			output.WriteString(BlackScreenReason);
+		}
+		if (IsOpen)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteBool(IsOpen);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class BlackScreenStatePush : IMessage<BlackScreenStatePush>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				IsOpen = input.ReadBool();
-				break;
-			case 112u:
+			case 32u:
 				Source = (BlackScreenSourceType)input.ReadEnum();
 				break;
-			case 122u:
+			case 66u:
 				BlackScreenReason = input.ReadString();
+				break;
+			case 80u:
+				IsOpen = input.ReadBool();
 				break;
 			}
 		}

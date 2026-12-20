@@ -21,4 +21,6 @@ public class IEntityDetail
 	public List<EConfigComponent> Components;
 
 	public List<EConfigComponent> DefaultDisabledComponents;
+
+	public List<string> AllowedTemplateBpTypes;
 }

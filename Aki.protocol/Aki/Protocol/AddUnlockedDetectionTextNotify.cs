@@ -13,9 +13,9 @@ public sealed class AddUnlockedDetectionTextNotify : IMessage<AddUnlockedDetecti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockedDetectionTextIdsFieldNumber = 15;
+	public const int UnlockedDetectionTextIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<int> _repeated_unlockedDetectionTextIds_codec = FieldCodec.ForSInt32(122u);
+	private static readonly FieldCodec<int> _repeated_unlockedDetectionTextIds_codec = FieldCodec.ForSInt32(106u);
 
 	private readonly RepeatedField<int> unlockedDetectionTextIds_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class AddUnlockedDetectionTextNotify : IMessage<AddUnlockedDetecti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120 && num != 122)
+			if (num != 104 && num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

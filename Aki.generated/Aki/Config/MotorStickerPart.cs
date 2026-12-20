@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct MotorStickerPart : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? CameraIdCache;
+	private Dictionary<int, int>? CameraIdCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -343,13 +342,7 @@ public struct MotorStickerPart : IFlatbufferObject
 	{
 		if (CameraIdCache == null)
 		{
-			CameraIdCache = CameraIdIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CameraIdCache = CameraIdIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetCameraIdFrozenDict()
-	{
-		EnsureCameraIdCacheIfNeeded();
-		return CameraIdCache;
 	}
 }

@@ -44,8 +44,6 @@ public class BaseExploreComponent : EntityComponent
 
 	protected bool ExploreComponentEnabled;
 
-	protected Action? PendingHighlightSkill;
-
 	public bool IsLockingTarget;
 
 	public GrapplingHookPointComponent? InteractingTarget
@@ -123,12 +121,7 @@ public class BaseExploreComponent : EntityComponent
 			((EntityComponent)this).Disable("CheckDisableComponent");
 			return true;
 		}
-		Log instance = Log.Instance;
-		string text = LogKey + "OnExploreComponentStart";
-		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-		buffer[0] = ("ClientEntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-		buffer[1] = ("PendingHighlightSkill", PendingHighlightSkill != null);
-		instance.Info((ELogModule)29, (ELogAuthor)80, text, (ReadOnlySpan<(string, object)>)buffer);
+		Log.Instance.Info((ELogModule)29, (ELogAuthor)80, LogKey + "OnExploreComponentStart", new ReadOnlySpan<(string, object)>(("ClientEntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		return true;
 	}
 
@@ -283,72 +276,73 @@ public class BaseExploreComponent : EntityComponent
 
 	public void InitHighlightHandle()
 	{
-		if (HighlightLogic != null)
+		if (HighlightLogic == null)
+		{
+			HighlightLogic = new HighlightExploreSkillLogic();
+		}
+		if (HighlightLogic.IsInitializedFor(this))
 		{
 			Log.Instance.Info((ELogModule)29, (ELogAuthor)80, LogKey + "高亮模块已经完成初始化", new ReadOnlySpan<(string, object)>(("ClientEntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
-			return;
-		}
-		HighlightLogic = new HighlightExploreSkillLogic();
-		HighlightLogic.Init(this);
-		PendingHighlightSkill?.Invoke();
-		PendingHighlightSkill = null;
-	}
-
-	public void ShowHighlightExploreSkill(int exploreToolId, float duration, bool? needRevertSkill, string? tagName = null, int? itemId = null, bool? needTips = null, bool? autoHideAfterUseExploreSkill = null)
-	{
-		if (HighlightLogic == null)
-		{
-			Log instance = Log.Instance;
-			string text = LogKey + "尝试高亮探索技能时, 组件还未初始化完成, 缓存高亮操作, 考虑修改配置";
-			_003C_003Ey__InlineArray3<(string, object)> buffer = default;
-			buffer[0] = ("ClientEntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-			buffer[1] = ("ExploreToolId", exploreToolId);
-			buffer[2] = ("Duration", duration);
-			instance.Warn((ELogModule)29, (ELogAuthor)80, text, (ReadOnlySpan<(string, object)>)buffer);
-			PendingHighlightSkill = () =>
-			{
-				Log instance2 = Log.Instance;
-				string text2 = LogKey + "执行缓存的高亮操作";
-				_003C_003Ey__InlineArray3<(string, object)> buffer2 = default;
-				buffer2[0] = ("ClientEntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-				buffer2[1] = ("ExploreToolId", exploreToolId);
-				buffer2[2] = ("Duration", duration);
-				instance2.Info((ELogModule)29, (ELogAuthor)80, text2, (ReadOnlySpan<(string, object)>)buffer2);
-				ShowHighlightExploreSkill(exploreToolId, duration, needRevertSkill, tagName, itemId, needTips, autoHideAfterUseExploreSkill);
-			};
 		}
 		else
 		{
-			HighlightLogic.ShowHighlightExploreSkill(exploreToolId, duration, needRevertSkill == true, tagName, itemId, needTips == true, autoHideAfterUseExploreSkill);
+			HighlightLogic.Init(this);
 		}
 	}
 
-	public void HideHighlightExploreSkill()
+	public ExploreHighlightRequestHandle RequestExploreSkillHighlight(ExploreHighlightRequestSourceContext sourceContext, int exploreToolId, float durationSeconds, bool needRevertSkill, string? highlightTagName = null, bool completeAfterSkillUse = true)
 	{
 		if (HighlightLogic == null)
 		{
-			Log instance = Log.Instance;
-			string text = LogKey + "尝试取消探索技能高亮时, 组件还未初始化完成, 考虑修改配置";
-			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
-			buffer[0] = ("ClientEntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
-			buffer[1] = ("PendingHighlightSkill", PendingHighlightSkill != null);
-			instance.Warn((ELogModule)29, (ELogAuthor)80, text, (ReadOnlySpan<(string, object)>)buffer);
-			PendingHighlightSkill = null;
+			HighlightLogic = new HighlightExploreSkillLogic();
+		}
+		return HighlightLogic.RequestExploreSkillHighlight(sourceContext, exploreToolId, durationSeconds, needRevertSkill, highlightTagName, completeAfterSkillUse);
+	}
+
+	public ExploreHighlightRequestHandle RequestExploreItemHighlight(ExploreHighlightRequestSourceContext sourceContext, int itemId, float durationSeconds, bool needRevertSkill, string? highlightTagName = null, bool completeAfterSkillUse = true, bool showEquipTips = false)
+	{
+		if (HighlightLogic == null)
+		{
+			HighlightLogic = new HighlightExploreSkillLogic();
+		}
+		return HighlightLogic.RequestExploreItemHighlight(sourceContext, itemId, durationSeconds, needRevertSkill, highlightTagName, completeAfterSkillUse, showEquipTips);
+	}
+
+	public bool CancelExploreHighlightRequest(ExploreHighlightRequestHandle requestHandle)
+	{
+		return HighlightLogic?.CancelExploreHighlightRequest(requestHandle) ?? false;
+	}
+
+	public int CancelExploreSkillHighlightRequests(int exploreToolId)
+	{
+		return HighlightLogic?.CancelExploreSkillHighlightRequests(exploreToolId) ?? 0;
+	}
+
+	public int CancelExploreItemHighlightRequests(int? itemId = null)
+	{
+		return HighlightLogic?.CancelExploreItemHighlightRequests(itemId) ?? 0;
+	}
+
+	public void CancelAllExploreHighlightRequests()
+	{
+		if (HighlightLogic == null)
+		{
+			Log.Instance.Warn((ELogModule)29, (ELogAuthor)80, LogKey + "尝试取消探索技能高亮时, 组件还未初始化完成, 考虑修改配置", new ReadOnlySpan<(string, object)>(("ClientEntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		}
 		else
 		{
-			HighlightLogic.HideHighlightExploreSkill();
+			HighlightLogic.CancelAllExploreHighlightRequests();
 		}
 	}
 
-	public int? GetHighlightSkillId()
+	public int GetHighlightSkillId()
 	{
-		return HighlightLogic?.GetHighlightSkillId();
+		return HighlightLogic?.GetHighlightSkillId() ?? 0;
 	}
 
-	public int? GetHighlightExploreToolId()
+	public int GetHighlightExploreToolId()
 	{
-		return HighlightLogic?.GetHighlightExploreToolId();
+		return HighlightLogic?.GetHighlightExploreToolId() ?? 0;
 	}
 
 	public void HandleSkillIconLogic(bool isAdd, string reason)
@@ -493,7 +487,7 @@ public class BaseExploreComponent : EntityComponent
 		buffer[1] = ("CompositeSession", compositeSessionName ?? "None");
 		instance.Info((ELogModule)29, (ELogAuthor)80, text, (ReadOnlySpan<(string, object)>)buffer);
 		FixHookClientLevelEventExecutor.ExecuteHookActions(FixHookClientLevelEventExecutor.EHookPointStage.ClientHook, target);
-		Net.Instance.Call((ERequestMessageId)16301, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19896, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -575,12 +569,12 @@ public class BaseExploreComponent : EntityComponent
 			val.EntityId = creatureDataId;
 			val.HookLockPointExitWay = (HookLockPointExitWay)(!IsHookEndByInterrupt);
 			FixHookClientLevelEventExecutor.ExecuteHookActions(IsHookEndByInterrupt ? FixHookClientLevelEventExecutor.EHookPointStage.ClientMidway : FixHookClientLevelEventExecutor.EHookPointStage.ClientEndpoint, target);
-			Net.Instance.Call((ERequestMessageId)15425, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
+			Net.Instance.Call((ERequestMessageId)17775, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)null, 0);
 			if (target.WillBeDestroyedAfterHook)
 			{
 				HookLockPointFinishRequest val2 = HookLockPointFinishRequest.Create();
 				val2.EntityId = creatureDataId;
-				Net.Instance.Call((ERequestMessageId)15520, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)null, 0);
+				Net.Instance.Call((ERequestMessageId)21258, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)null, 0);
 			}
 			else if (target.WillBeHideAfterHook)
 			{
@@ -675,14 +669,6 @@ public class BaseExploreComponent : EntityComponent
 		IsHookEndByInterrupt = baseExploreComponent.IsHookEndByInterrupt;
 		LogKey = baseExploreComponent.LogKey;
 		ExploreComponentEnabled = baseExploreComponent.ExploreComponentEnabled;
-		if (baseExploreComponent.PendingHighlightSkill == null)
-		{
-			PendingHighlightSkill = null;
-		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)PendingHighlightSkill), "PendingHighlightSkill"))
-		{
-			return false;
-		}
 		IsLockingTarget = baseExploreComponent.IsLockingTarget;
 		return true;
 	}

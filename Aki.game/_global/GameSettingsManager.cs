@@ -54,7 +54,7 @@ public class GameSettingsManager : Singleton
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("cfg id", current.Id);
 							buffer[1] = ("cfg FunctionId", current.FunctionId);
-							instance.Error((ELogModule)247, (ELogAuthor)65, "存在未注册在EFunction中的功能（非按键），视作该功能不存在", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Error((ELogModule)250, (ELogAuthor)65, "存在未注册在EFunction中的功能（非按键），视作该功能不存在", (ReadOnlySpan<(string, object)>)buffer);
 						}
 						else if (ValidApplyConfigMapInternal.ContainsKey((EFunction)current.FunctionId))
 						{
@@ -65,7 +65,7 @@ public class GameSettingsManager : Singleton
 							MenuConfig val = ValidApplyConfigMapInternal[(EFunction)current.FunctionId];
 							reference = ("已保存的设置id", val.Id);
 							buffer2[2] = ("发生冲突的设置id", current.Id);
-							instance2.Error((ELogModule)247, (ELogAuthor)65, "可应用的选项出现冲突，请认真检查配置【CheckList】", (ReadOnlySpan<(string, object)>)buffer2);
+							instance2.Error((ELogModule)250, (ELogAuthor)65, "可应用的选项出现冲突，请认真检查配置【CheckList】", (ReadOnlySpan<(string, object)>)buffer2);
 						}
 						else
 						{
@@ -252,7 +252,7 @@ public class GameSettingsManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("quality", quality);
 		buffer[1] = ("cap", maxQualityLevelByResourceTier.Value);
-		instance.Info((ELogModule)247, (ELogAuthor)5, "[画质预设刷新] 推荐画质超过资源档位上限，夹降", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)5, "[画质预设刷新] 推荐画质超过资源档位上限，夹降", (ReadOnlySpan<(string, object)>)buffer);
 		return maxQualityLevelByResourceTier.Value;
 	}
 
@@ -321,7 +321,7 @@ public class GameSettingsManager : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("cached", num);
 				buffer[1] = ("cap", maxImageDetailByResourceTier.Value);
-				instance.Info((ELogModule)247, (ELogAuthor)5, "[画面细节] 推荐画质联动的画面细节超过资源档位上限，夹降", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)250, (ELogAuthor)5, "[画面细节] 推荐画质联动的画面细节超过资源档位上限，夹降", (ReadOnlySpan<(string, object)>)buffer);
 				valueOrDefault.RefreshCacheValue(OneOf<int, float, double>.op_Implicit(maxImageDetailByResourceTier.Value), sourceType);
 			}
 		}
@@ -466,10 +466,11 @@ public class GameSettingsManager : Singleton
 
 	private (bool, string) CheckPlatform(MenuConfig menuCfg)
 	{
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0173: Unknown result type (might be due to invalid IL or missing references)
 		return (EMenuConfigPlatform)menuCfg.Platform switch
 		{
 			EMenuConfigPlatform.PC_OR_PS => (Info.Instance.IsPcOrGamepadPlatform() && !Platform.Instance.IsCloudGame(), "EMenuConfigPlatform.PC_OR_PS"), 
+			EMenuConfigPlatform.PC_OR_PS_EXCLUDE_XBOX_AND_MAC => (Info.Instance.IsPcOrGamepadPlatform() && !Platform.Instance.IsCloudGame() && !Info.Instance.IsMacPlatform() && (!Info.Instance.IsXboxPlatform() || Info.Instance.IsWinGDKPlatform()), "EMenuConfigPlatform.PC_OR_PS_EXCLUDE_XBOX_AND_MAC"), 
 			EMenuConfigPlatform.MOBILE => (Info.Instance.IsMobilePlatform() || Info.Instance.IsOpenHarmonyPlatform() || Platform.Instance.IsCloudGame(), "EMenuConfigPlatform.MOBILE"), 
 			EMenuConfigPlatform.ANDROID => (Info.Instance.IsAndroidPlatform() || Info.Instance.IsOpenHarmonyPlatform(), "EMenuConfigPlatform.ANDROID"), 
 			EMenuConfigPlatform.IOS => (Info.Instance.IsIosPlatform(), "EMenuConfigPlatform.IOS"), 
@@ -543,7 +544,7 @@ public class GameSettingsManager : Singleton
 
 	private void AssignCacheValueByTransferViewSensitivity(EFunction functionId)
 	{
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0101: Unknown result type (might be due to invalid IL or missing references)
 		int? global = LocalStorage.GetGlobal<int?>((ELocalStorageGlobalKey)GameSettingsDefine.function2GameSettings.GetValueOrDefault(functionId).GetCallbackOrGlobalKey);
 		if (global.HasValue && global < 50)
 		{
@@ -553,7 +554,7 @@ public class GameSettingsManager : Singleton
 			buffer[0] = ("functionId", (int)functionId);
 			buffer[1] = ("value", global);
 			buffer[2] = ("newValue", num);
-			instance.Info((ELogModule)126, (ELogAuthor)65, "[ViewSensitivity]转化视角灵敏度", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)129, (ELogAuthor)65, "[ViewSensitivity]转化视角灵敏度", (ReadOnlySpan<(string, object)>)buffer);
 			ValidInitValueSourceCache.GetValueOrDefault(functionId)?.CacheValue(OneOf<int, float, double>.op_Implicit(num), EGameSettingsInitSourceType.InitOverride);
 		}
 	}
@@ -629,11 +630,11 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("cachedQuality", num2.Value);
 			buffer[1] = ("cap", (int)maxQualityLevelByResourceTier.Value);
-			instance.Info((ELogModule)247, (ELogAuthor)5, "[画质预设刷新] 画质超过资源档位上限，夹降", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)5, "[画质预设刷新] 画质超过资源档位上限，夹降", (ReadOnlySpan<(string, object)>)buffer);
 			Nullable deviceRenderFeature = GameSettingsDeviceRender.Instance.GetDeviceRenderFeature(maxQualityLevelByResourceTier.Value);
 			if (!deviceRenderFeature.HasValue)
 			{
-				Log.Instance.Error((ELogModule)247, (ELogAuthor)5, "[画质预设刷新] 档位上限画质对应的渲染Feature不存在", new ReadOnlySpan<(string, object)>(("cap", (object)(int)maxQualityLevelByResourceTier.Value)));
+				Log.Instance.Error((ELogModule)250, (ELogAuthor)5, "[画质预设刷新] 档位上限画质对应的渲染Feature不存在", new ReadOnlySpan<(string, object)>(("cap", (object)(int)maxQualityLevelByResourceTier.Value)));
 			}
 			else
 			{
@@ -683,7 +684,7 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("cached", num2.Value);
 			buffer[1] = ("cap", maxImageDetailByResourceTier.Value);
-			instance.Info((ELogModule)247, (ELogAuthor)5, "[画面细节] 超过资源档位上限，夹降", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)5, "[画面细节] 超过资源档位上限，夹降", (ReadOnlySpan<(string, object)>)buffer);
 			valueOrDefault.CacheValue(OneOf<int, float, double>.op_Implicit(maxImageDetailByResourceTier.Value), EGameSettingsInitSourceType.InitOverride);
 		}
 	}
@@ -694,7 +695,7 @@ public class GameSettingsManager : Singleton
 		{
 			if (Info.Instance.IsPcPlatform())
 			{
-				Log.Instance.Info((ELogModule)126, (ELogAuthor)65, " [ViewSensitivity]转化Pc视角灵敏度", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)129, (ELogAuthor)65, " [ViewSensitivity]转化Pc视角灵敏度", default(ReadOnlySpan<(string, object)>));
 				AssignCacheValueByTransferViewSensitivity(EFunction.HorizontalViewSensitivity);
 				AssignCacheValueByTransferViewSensitivity(EFunction.VerticalViewSensitivity);
 				AssignCacheValueByTransferViewSensitivity(EFunction.AimHorizontalViewSensitivity);
@@ -702,7 +703,7 @@ public class GameSettingsManager : Singleton
 			}
 			if (Info.Instance.IsMobilePlatform())
 			{
-				Log.Instance.Info((ELogModule)126, (ELogAuthor)65, "[ViewSensitivity]转化Mobile视角灵敏度", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)129, (ELogAuthor)65, "[ViewSensitivity]转化Mobile视角灵敏度", default(ReadOnlySpan<(string, object)>));
 				AssignCacheValueByTransferViewSensitivity(EFunction.MobileHorizontalViewSensitivity);
 				AssignCacheValueByTransferViewSensitivity(EFunction.MobileVerticalViewSensitivity);
 				AssignCacheValueByTransferViewSensitivity(EFunction.MobileAimHorizontalViewSensitivity);
@@ -732,7 +733,7 @@ public class GameSettingsManager : Singleton
 		Nullable defaultDeviceRenderFeature = GameSettingsDeviceRender.Instance.GetDefaultDeviceRenderFeature();
 		if (!defaultDeviceRenderFeature.HasValue)
 		{
-			Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "云游戏时不能获得渲染Feature预设值", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "云游戏时不能获得渲染Feature预设值", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -752,7 +753,7 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CloudGameManager.ScreenWidth", CloudGameManager.Instance.ScreenWidth);
 			buffer[1] = ("CloudGameManager.ScreenHeight", CloudGameManager.Instance.ScreenHeight);
-			instance.Info((ELogModule)225, (ELogAuthor)16, "初始化游戏设置 - 云游戏预启动分辨率设置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)228, (ELogAuthor)16, "初始化游戏设置 - 云游戏预启动分辨率设置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -771,7 +772,7 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CloudGameManager.ScreenWidth", CloudGameManager.Instance.ScreenWidth);
 			buffer[1] = ("CloudGameManager.ScreenHeight", CloudGameManager.Instance.ScreenHeight);
-			instance.Info((ELogModule)225, (ELogAuthor)16, "初始化游戏设置 - 云游戏预启动分辨率设置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)228, (ELogAuthor)16, "初始化游戏设置 - 云游戏预启动分辨率设置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -844,7 +845,7 @@ public class GameSettingsManager : Singleton
 		bool? flag = LocalStorage.GetGlobal<bool?>(ELocalStorageGlobalKey.IsUsingQualityPreset);
 		if (flag == false)
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "[画质预设刷新] 本地保存了不使用画质预设", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "[画质预设刷新] 本地保存了不使用画质预设", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int? cachedQuality = LocalStorage.GetGlobal<int?>(ELocalStorageGlobalKey.ImageQuality);
@@ -873,14 +874,14 @@ public class GameSettingsManager : Singleton
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("cachedQuality", cachedQuality.Value);
 				buffer[1] = ("defaultQuality", num2 ?? (-1));
-				instance.Error((ELogModule)247, (ELogAuthor)96, "[画质预设刷新] 主机老存档画质非法且机型默认画质不可用", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)250, (ELogAuthor)96, "[画质预设刷新] 主机老存档画质非法且机型默认画质不可用", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			Log instance2 = Log.Instance;
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("cachedQuality", cachedQuality.Value);
 			buffer2[1] = ("defaultQuality", num2.Value);
-			instance2.Info((ELogModule)247, (ELogAuthor)96, "[画质预设刷新] 主机老存档画质非法，按机型默认画质处理", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)250, (ELogAuthor)96, "[画质预设刷新] 主机老存档画质非法，按机型默认画质处理", (ReadOnlySpan<(string, object)>)buffer2);
 			cachedQuality = num2;
 			isConsoleQualityMigration = true;
 		}
@@ -896,25 +897,25 @@ public class GameSettingsManager : Singleton
 				{
 					return LocalStorage.GetGlobal<int?>(key);
 				}
-				Log.Instance.Error((ELogModule)247, (ELogAuthor)96, "[画质预设刷新] 画质预设判断逻辑不适用当前配置", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)functionId)));
+				Log.Instance.Error((ELogModule)250, (ELogAuthor)96, "[画质预设刷新] 画质预设判断逻辑不适用当前配置", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)functionId)));
 				return (int?)null;
 			}) && Instance.CheckIsMatchFloatRenderRecommend((EGameQualitySettingLevel)cachedQuality.Value, (EFunction functionId) =>
 			{
 				float? global = LocalStorage.GetGlobal<float?>((ELocalStorageGlobalKey)GameSettingsDefine.function2GameSettings.GetValueOrDefault(functionId).GetCallbackOrGlobalKey);
 				return (!global.HasValue && functionId == EFunction.LOADINGRANGESCALELEVEL) ? GameSettingsDeviceRender.Instance.GetRenderDistanceRecommendation(cachedQuality.Value) : global;
 			});
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", new ReadOnlySpan<(string, object)>(("isMatchRecommendQuality", (object)flag2)));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "[画质预设刷新] 本地未保存是否使用画质预设，比较本地画质与推荐画质是否匹配", new ReadOnlySpan<(string, object)>(("isMatchRecommendQuality", (object)flag2)));
 			SetIsUsingQualityPreset(flag2);
 			flag = flag2;
 		}
 		if (flag != false)
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "[画质预设刷新] 应用推荐画质", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "[画质预设刷新] 应用推荐画质", default(ReadOnlySpan<(string, object)>));
 			EGameQualitySettingLevel eGameQualitySettingLevel = Instance.ClampQualityByResourceTier((EGameQualitySettingLevel)cachedQuality.Value);
 			Nullable deviceRenderFeature = GameSettingsDeviceRender.Instance.GetDeviceRenderFeature(eGameQualitySettingLevel);
 			if (!deviceRenderFeature.HasValue)
 			{
-				Log.Instance.Error((ELogModule)247, (ELogAuthor)96, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", new ReadOnlySpan<(string, object)>(("cachedQuality", (object)(int)eGameQualitySettingLevel)));
+				Log.Instance.Error((ELogModule)250, (ELogAuthor)96, "[画质预设刷新] 推荐画质对应的渲染Feature不存在", new ReadOnlySpan<(string, object)>(("cachedQuality", (object)(int)eGameQualitySettingLevel)));
 				return;
 			}
 			Instance.AssignCacheValueByDeviceRenderFeature(deviceRenderFeature.Value, EGameSettingsInitSourceType.InitOverride);
@@ -953,7 +954,7 @@ public class GameSettingsManager : Singleton
 
 	public static void SetIsUsingQualityPreset(bool isUsingQualityPreset)
 	{
-		Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "[画质预设刷新] 设置是否使用画质预设", new ReadOnlySpan<(string, object)>(("isUsingQualityPreset", (object)isUsingQualityPreset)));
+		Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "[画质预设刷新] 设置是否使用画质预设", new ReadOnlySpan<(string, object)>(("isUsingQualityPreset", (object)isUsingQualityPreset)));
 		LocalStorage.SetGlobal(ELocalStorageGlobalKey.IsUsingQualityPreset, isUsingQualityPreset);
 	}
 
@@ -1068,7 +1069,7 @@ public class GameSettingsManager : Singleton
 		}
 		if (!flag || !flag2)
 		{
-			Log.Instance.Error((ELogModule)247, (ELogAuthor)96, "移动端阴影质量重置逻辑不适用当前配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)250, (ELogAuthor)96, "移动端阴影质量重置逻辑不适用当前配置", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (LocalStorage.GetGlobal<int?>(ELocalStorageGlobalKey.ShadowQuality) == 3)
@@ -1135,7 +1136,7 @@ public class GameSettingsManager : Singleton
 		buffer[0] = ("profileName", deviceProfileProfileName);
 		buffer[1] = ("defaultValue", value?.DefaultValue);
 		buffer[2] = ("revision", value?.Revision);
-		instance.Warn((ELogModule)247, (ELogAuthor)65, "Vulkan服务器配置无效，使用INI配置", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)250, (ELogAuthor)65, "Vulkan服务器配置无效，使用INI配置", (ReadOnlySpan<(string, object)>)buffer);
 		goto IL_01a4;
 		IL_01a4:
 		int valueOrDefault2 = LocalStorage.GetGlobal<int?>(ELocalStorageGlobalKey.VulkanRefreshRevision).GetValueOrDefault();
@@ -1148,7 +1149,7 @@ public class GameSettingsManager : Singleton
 			buffer2[2] = ("revision", valueOrDefault2);
 			buffer2[3] = ("targetRevision", num);
 			buffer2[4] = ("defaultValue", num2);
-			instance2.Info((ELogModule)247, (ELogAuthor)65, "Vulkan设置按版本号刷新为默认值", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)250, (ELogAuthor)65, "Vulkan设置按版本号刷新为默认值", (ReadOnlySpan<(string, object)>)buffer2);
 			ForceSaveValue(EFunction.Vulkan, num2);
 			LocalStorage.SetGlobal(ELocalStorageGlobalKey.VulkanRefreshRevision, num);
 		}
@@ -1254,7 +1255,7 @@ public class GameSettingsManager : Singleton
 				}
 			}
 		}
-		Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "已刷新LoginOverride", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "已刷新LoginOverride", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void OverrideLoginCacheValue(EFunction id, int value)
@@ -1737,7 +1738,7 @@ public class GameSettingsManager : Singleton
 		Nullable defaultDeviceRenderFeature = GameSettingsDeviceRender.Instance.GetDefaultDeviceRenderFeature();
 		if (!defaultDeviceRenderFeature.HasValue)
 		{
-			Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "当前机型没有设置默认画质", new ReadOnlySpan<(string, object)>(("当前机型", (object)GameSettingsDeviceRender.Instance.DeviceType)));
+			Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "当前机型没有设置默认画质", new ReadOnlySpan<(string, object)>(("当前机型", (object)GameSettingsDeviceRender.Instance.DeviceType)));
 		}
 		else
 		{
@@ -1872,7 +1873,7 @@ public class GameSettingsManager : Singleton
 		LanguageDefine languageDefineByCode = LanguageSystem.Instance.GetLanguageDefineByCode(code);
 		if (languageDefineByCode == null)
 		{
-			Log.Instance.Warn((ELogModule)126, (ELogAuthor)10, "LanguageSystem 未定义此语种", new ReadOnlySpan<(string, object)>(("非法值", (object)code)));
+			Log.Instance.Warn((ELogModule)129, (ELogAuthor)10, "LanguageSystem 未定义此语种", new ReadOnlySpan<(string, object)>(("非法值", (object)code)));
 			return GetLanguageIdByCode("en");
 		}
 		return languageDefineByCode.LanguageType;
@@ -1948,13 +1949,13 @@ public class GameSettingsManager : Singleton
 		}
 		if (IsValid(EFunction.Vulkan) && !LocalStorage.GetGlobal(ELocalStorageGlobalKey.VulkanChangeFlag, defaultValue: false) && IsVulkanCanaryTestDevice())
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "通过灰度测试的设备，强制开启Vulkan", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "通过灰度测试的设备，强制开启Vulkan", default(ReadOnlySpan<(string, object)>));
 			ForceSaveValue(EFunction.Vulkan, 1);
 			ForceApplyValue(EFunction.Vulkan, 1, EGameSettingsApplyReason.WhenGameStart);
 		}
 		if (Info.Instance.IsPcPlatform() && !GameSettingsDeviceRender.Instance.IsShowRayTracingSetting())
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "不满足光追条件，强制关闭光追", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "不满足光追条件，强制关闭光追", default(ReadOnlySpan<(string, object)>));
 			ForceSaveValue(EFunction.RayTracing, 0);
 			ForceSaveValue(EFunction.RayTracedReflection, 0);
 			ForceSaveValue(EFunction.RayTracedGI, 0);
@@ -2080,13 +2081,13 @@ public class GameSettingsManager : Singleton
 	{
 		if (!IsValid(id, allowRebuild))
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "在【GetCurrent】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "在【GetCurrent】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return null;
 		}
 		IGameSettings valueOrDefault = GameSettingsDefine.function2GameSettings.GetValueOrDefault(id);
 		if (valueOrDefault == null)
 		{
-			Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "【GetCurrent】当前选项未能获取IGameSettings句柄", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "【GetCurrent】当前选项未能获取IGameSettings句柄", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return null;
 		}
 		object getCallbackOrGlobalKey = valueOrDefault.GetCallbackOrGlobalKey;
@@ -2131,7 +2132,7 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("functionId", (int)id);
 			buffer[1] = ("value", currentValue);
-			instance.Info((ELogModule)247, (ELogAuthor)65, "【GetCurrentValueSafely】使用【Current】", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)65, "【GetCurrentValueSafely】使用【Current】", (ReadOnlySpan<(string, object)>)buffer);
 			return currentValue.Value;
 		}
 		currentValue = GetInitValue(id, isLog: false)?.Match<int>((Func<int, int>)((int i) => i), (Func<float, int>)((float f) => (int)f), (Func<double, int>)((double d) => (int)d));
@@ -2141,14 +2142,14 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("functionId", (int)id);
 			buffer2[1] = ("value", currentValue);
-			instance2.Info((ELogModule)247, (ELogAuthor)65, "【GetCurrentValueSafely】使用【Init】", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)250, (ELogAuthor)65, "【GetCurrentValueSafely】使用【Init】", (ReadOnlySpan<(string, object)>)buffer2);
 			return currentValue.Value;
 		}
 		Log instance3 = Log.Instance;
 		_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 		buffer3[0] = ("functionId", (int)id);
 		buffer3[1] = ("defaultValue", defaultValue);
-		instance3.Warn((ELogModule)247, (ELogAuthor)65, "【GetCurrentValueSafely】当前选项不能正确获取数据来源, 使用【缺省值】", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Warn((ELogModule)250, (ELogAuthor)65, "【GetCurrentValueSafely】当前选项不能正确获取数据来源, 使用【缺省值】", (ReadOnlySpan<(string, object)>)buffer3);
 		return defaultValue;
 	}
 
@@ -2158,7 +2159,7 @@ public class GameSettingsManager : Singleton
 		{
 			if (isLog)
 			{
-				Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "【GetInitValue】当前选项不能正确获取数据来源", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+				Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "【GetInitValue】当前选项不能正确获取数据来源", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			}
 			return null;
 		}
@@ -2169,13 +2170,13 @@ public class GameSettingsManager : Singleton
 	{
 		if (!IsValid(id))
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "在【应用】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "在【应用】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return false;
 		}
 		Func<int, EGameSettingsApplyReason, bool> applyCallback = GameSettingsDefine.function2GameSettings.GetValueOrDefault(id).ApplyCallback;
 		if (applyCallback == null)
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "[ApplyValue]该设置项不必应用", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "[ApplyValue]该设置项不必应用", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return true;
 		}
 		return applyCallback(value, reason);
@@ -2186,7 +2187,7 @@ public class GameSettingsManager : Singleton
 		Func<int, EGameSettingsApplyReason, bool> applyCallback = GameSettingsDefine.function2GameSettings.GetValueOrDefault(id).ApplyCallback;
 		if (applyCallback == null)
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "[ForceApplyValue]该设置项不必应用", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "[ForceApplyValue]该设置项不必应用", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return true;
 		}
 		return applyCallback(value, reason);
@@ -2196,13 +2197,13 @@ public class GameSettingsManager : Singleton
 	{
 		if (!IsValid(id))
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "在【Save】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "在【Save】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return false;
 		}
 		object getCallbackOrGlobalKey = GameSettingsDefine.function2GameSettings.GetValueOrDefault(id).GetCallbackOrGlobalKey;
 		if (getCallbackOrGlobalKey is Func<int>)
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "getter不必【Save】LocalStorage", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "getter不必【Save】LocalStorage", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return false;
 		}
 		LocalStorage.SetGlobal((ELocalStorageGlobalKey)getCallbackOrGlobalKey, value);
@@ -2210,7 +2211,7 @@ public class GameSettingsManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("functionId", (int)id);
 		buffer[1] = ("value", value);
-		instance.Info((ELogModule)247, (ELogAuthor)65, "设置项【Save】成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)65, "设置项【Save】成功", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
@@ -2219,7 +2220,7 @@ public class GameSettingsManager : Singleton
 		object getCallbackOrGlobalKey = GameSettingsDefine.function2GameSettings.GetValueOrDefault(id).GetCallbackOrGlobalKey;
 		if (getCallbackOrGlobalKey is Func<int>)
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "getter不必【Force Save】LocalStorage", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "getter不必【Force Save】LocalStorage", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return false;
 		}
 		LocalStorage.SetGlobal((ELocalStorageGlobalKey)getCallbackOrGlobalKey, value);
@@ -2227,7 +2228,7 @@ public class GameSettingsManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("functionId", (int)id);
 		buffer[1] = ("value", value);
-		instance.Info((ELogModule)247, (ELogAuthor)65, "设置项【Force Save】成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)65, "设置项【Force Save】成功", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
@@ -2250,7 +2251,7 @@ public class GameSettingsManager : Singleton
 			Nullable initValue = GetInitValue(eFunction, isLog: false);
 			if (!initValue.HasValue)
 			{
-				Log.Instance.Warn((ELogModule)247, (ELogAuthor)96, "登录界面态：配对语言项无法取得初始值", new ReadOnlySpan<(string, object)>(("pairedFunctionId", (object)(int)eFunction)));
+				Log.Instance.Warn((ELogModule)250, (ELogAuthor)96, "登录界面态：配对语言项无法取得初始值", new ReadOnlySpan<(string, object)>(("pairedFunctionId", (object)(int)eFunction)));
 				return;
 			}
 			int num = OneOfToInt(initValue.Value);
@@ -2260,7 +2261,7 @@ public class GameSettingsManager : Singleton
 			buffer[0] = ("functionId", (int)id);
 			buffer[1] = ("pairedFunctionId", (int)eFunction);
 			buffer[2] = ("pairedValue", num);
-			instance.Info((ELogModule)247, (ELogAuthor)96, "登录界面态：补齐配对语言项落盘", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)96, "登录界面态：补齐配对语言项落盘", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -2272,7 +2273,7 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("functionId", (int)id);
 			buffer[1] = ("value", value);
-			instance.Error((ELogModule)247, (ELogAuthor)96, "小数设置项不能通过整数接口修改", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)250, (ELogAuthor)96, "小数设置项不能通过整数接口修改", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -2301,7 +2302,7 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("functionId", (int)id);
 			buffer[1] = ("value", value);
-			instance.Info((ELogModule)247, (ELogAuthor)96, "【HandleValueChange】登录界面态：覆盖 InitValueSourceCache", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)96, "【HandleValueChange】登录界面态：覆盖 InitValueSourceCache", (ReadOnlySpan<(string, object)>)buffer);
 			OverrideLoginCacheValue(id, value);
 		}
 		if (ApplyValue(id, value, reason))
@@ -2318,11 +2319,11 @@ public class GameSettingsManager : Singleton
 			buffer2[0] = ("functionId", (int)id);
 			buffer2[1] = ("value", value);
 			buffer2[2] = ("reason", reason);
-			instance2.Info((ELogModule)247, (ELogAuthor)65, "设置项【Handle】成功", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)250, (ELogAuthor)65, "设置项【Handle】成功", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "【HandleValueChange】设置项应用失败", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "【HandleValueChange】设置项应用失败", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 		}
 	}
 
@@ -2330,13 +2331,13 @@ public class GameSettingsManager : Singleton
 	{
 		if (!IsValid(id, allowRebuild))
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "在【GetCurrent】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "在【GetCurrent】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return null;
 		}
 		IGameSettings valueOrDefault = GameSettingsDefine.function2GameSettings.GetValueOrDefault(id);
 		if (valueOrDefault == null)
 		{
-			Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "【GetCurrent】当前选项未能获取IGameSettings句柄", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "【GetCurrent】当前选项未能获取IGameSettings句柄", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return null;
 		}
 		object getCallbackOrGlobalKey = valueOrDefault.GetCallbackOrGlobalKey;
@@ -2353,7 +2354,7 @@ public class GameSettingsManager : Singleton
 		{
 			if (isLog)
 			{
-				Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "【GetCurrent】当前选项未被保存在LocalStorage中", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+				Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "【GetCurrent】当前选项未被保存在LocalStorage中", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			}
 			return null;
 		}
@@ -2381,13 +2382,13 @@ public class GameSettingsManager : Singleton
 	{
 		if (!IsValid(id))
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "在【应用】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "在【应用】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return false;
 		}
 		Func<float, EGameSettingsApplyReason, bool> applyCallbackFloat = GameSettingsDefine.function2GameSettings.GetValueOrDefault(id).ApplyCallbackFloat;
 		if (applyCallbackFloat == null)
 		{
-			Log.Instance.Info((ELogModule)247, (ELogAuthor)65, "[ApplyValue]该设置项不必应用", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Info((ELogModule)250, (ELogAuthor)65, "[ApplyValue]该设置项不必应用", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return true;
 		}
 		return applyCallbackFloat(value, reason);
@@ -2397,13 +2398,13 @@ public class GameSettingsManager : Singleton
 	{
 		if (!IsValid(id))
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "在【Save】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "在【Save】一个不符合条件的值", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return false;
 		}
 		object getCallbackOrGlobalKey = GameSettingsDefine.function2GameSettings.GetValueOrDefault(id).GetCallbackOrGlobalKey;
 		if (getCallbackOrGlobalKey is Delegate)
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "getter不必【Save】LocalStorage", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "getter不必【Save】LocalStorage", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 			return false;
 		}
 		if (id == EFunction.LOADINGRANGESCALELEVEL)
@@ -2415,7 +2416,7 @@ public class GameSettingsManager : Singleton
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("functionId", (int)id);
 		buffer[1] = ("value", value);
-		instance.Info((ELogModule)247, (ELogAuthor)65, "设置项【Save】成功", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)65, "设置项【Save】成功", (ReadOnlySpan<(string, object)>)buffer);
 		return true;
 	}
 
@@ -2427,7 +2428,7 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("functionId", (int)id);
 			buffer[1] = ("value", value);
-			instance.Error((ELogModule)247, (ELogAuthor)96, "整数设置项不能通过小数接口修改", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)250, (ELogAuthor)96, "整数设置项不能通过小数接口修改", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -2447,7 +2448,7 @@ public class GameSettingsManager : Singleton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("functionId", (int)id);
 			buffer[1] = ("value", value);
-			instance.Info((ELogModule)247, (ELogAuthor)96, "【HandleValueChange】登录界面态：覆盖 InitValueSourceCache", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)250, (ELogAuthor)96, "【HandleValueChange】登录界面态：覆盖 InitValueSourceCache", (ReadOnlySpan<(string, object)>)buffer);
 			OverrideLoginCacheValue(id, value);
 		}
 		if (ApplyValueFloat(id, value, reason))
@@ -2460,11 +2461,11 @@ public class GameSettingsManager : Singleton
 			buffer2[0] = ("functionId", (int)id);
 			buffer2[1] = ("value", value);
 			buffer2[2] = ("reason", reason);
-			instance2.Info((ELogModule)247, (ELogAuthor)65, "设置项【Handle】成功", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)250, (ELogAuthor)65, "设置项【Handle】成功", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)65, "【HandleValueChange】设置项应用失败", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)65, "【HandleValueChange】设置项应用失败", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)id)));
 		}
 	}
 
@@ -2489,7 +2490,7 @@ public class GameSettingsManager : Singleton
 		LanguageDefine languageDefineByType = LanguageSystem.Instance.GetLanguageDefineByType(type);
 		if (languageDefineByType == null)
 		{
-			Log.Instance.Error((ELogModule)126, (ELogAuthor)31, "LanguageSystem 未定义此语种", new ReadOnlySpan<(string, object)>(("非法值", (object)type)));
+			Log.Instance.Error((ELogModule)129, (ELogAuthor)31, "LanguageSystem 未定义此语种", new ReadOnlySpan<(string, object)>(("非法值", (object)type)));
 			return "en";
 		}
 		return languageDefineByType.AudioCode;
@@ -2500,7 +2501,7 @@ public class GameSettingsManager : Singleton
 		LanguageDefine languageDefineByType = LanguageSystem.Instance.GetLanguageDefineByType(type);
 		if (languageDefineByType == null)
 		{
-			Log.Instance.Error((ELogModule)126, (ELogAuthor)10, "LanguageSystem 未定义此语种", new ReadOnlySpan<(string, object)>(("非法值", (object)type)));
+			Log.Instance.Error((ELogModule)129, (ELogAuthor)10, "LanguageSystem 未定义此语种", new ReadOnlySpan<(string, object)>(("非法值", (object)type)));
 			return "en";
 		}
 		return languageDefineByType.LanguageCode;
@@ -2514,7 +2515,7 @@ public class GameSettingsManager : Singleton
 		Nullable deviceRenderFeature = GameSettingsDeviceRender.Instance.GetDeviceRenderFeature(quality);
 		if (!deviceRenderFeature.HasValue)
 		{
-			Log.Instance.Warn((ELogModule)247, (ELogAuthor)37, $"[GameSettingsManager::CheckIsMatchQualityRecommend] no device render feature for quality={quality}, return false", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)250, (ELogAuthor)37, $"[GameSettingsManager::CheckIsMatchQualityRecommend] no device render feature for quality={quality}, return false", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		DeviceRenderFeature value = deviceRenderFeature.Value;
@@ -2535,7 +2536,7 @@ public class GameSettingsManager : Singleton
 					(superResolutionId, qualityId, qualityValue) = GameSettingsDeviceRender.Instance.MapSuperResolutionRecommendValue(superResolutionId, qualityId, qualityValue);
 					if (valueGetter(superResolutionId).GetValueOrDefault() == 0)
 					{
-						Log.Instance.Info((ELogModule)247, (ELogAuthor)96, "画质相关项被手动修改过：未开启超级分辨率", new ReadOnlySpan<(string, object)>(("superResolutionId", (object)superResolutionId)));
+						Log.Instance.Info((ELogModule)250, (ELogAuthor)96, "画质相关项被手动修改过：未开启超级分辨率", new ReadOnlySpan<(string, object)>(("superResolutionId", (object)superResolutionId)));
 						return false;
 					}
 					int valueOrDefault = valueGetter(qualityId).GetValueOrDefault();
@@ -2547,7 +2548,7 @@ public class GameSettingsManager : Singleton
 						buffer2[1] = ("qualityId", qualityId);
 						buffer2[2] = ("target value", qualityValue);
 						buffer2[3] = ("current value", valueOrDefault);
-						instance2.Info((ELogModule)247, (ELogAuthor)96, "画质相关项被手动修改过：超级分辨率质量档位", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Info((ELogModule)250, (ELogAuthor)96, "画质相关项被手动修改过：超级分辨率质量档位", (ReadOnlySpan<(string, object)>)buffer2);
 						return false;
 					}
 				}
@@ -2561,7 +2562,7 @@ public class GameSettingsManager : Singleton
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("functionId", (int)eFunction2);
 					buffer[1] = ("target value", num2);
-					instance.Info((ELogModule)247, (ELogAuthor)96, "画质相关项被手动修改过", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)250, (ELogAuthor)96, "画质相关项被手动修改过", (ReadOnlySpan<(string, object)>)buffer);
 					return false;
 				}
 				break;

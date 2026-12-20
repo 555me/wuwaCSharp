@@ -46,7 +46,7 @@ public class ShipTowerController : UiControllerBase
 				if (num != 0)
 				{
 					EndLessHistoryRequest val = EndLessHistoryRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)20333, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20719, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -123,7 +123,7 @@ public class ShipTowerController : UiControllerBase
 				if (num != 0)
 				{
 					SlashAndTowerInfoRequest val = SlashAndTowerInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21662, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15711, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -203,7 +203,7 @@ public class ShipTowerController : UiControllerBase
 				{
 					SlashAndTowerRecommendRequest val = SlashAndTowerRecommendRequest.Create();
 					val.Id = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29840, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25409, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -283,7 +283,7 @@ public class ShipTowerController : UiControllerBase
 				{
 					SlashAndTowerResetRequest val = SlashAndTowerResetRequest.Create();
 					val.Id = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)27317, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26739, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -360,7 +360,7 @@ public class ShipTowerController : UiControllerBase
 				if (num != 0)
 				{
 					LstBattleRecordRequest val = LstBattleRecordRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29144, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)16450, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -440,7 +440,7 @@ public class ShipTowerController : UiControllerBase
 				{
 					SlashAndTowerSaveRecordRequest val = SlashAndTowerSaveRecordRequest.Create();
 					val.Id = id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19751, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)21473, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -523,7 +523,7 @@ public class ShipTowerController : UiControllerBase
 					SlashAndTowerScoreRewardRequest val = SlashAndTowerScoreRewardRequest.Create();
 					val.Id = id;
 					val.RewardIds.AddRange((IEnumerable<int>)ids);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25485, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27162, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -576,16 +576,16 @@ public class ShipTowerController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24868, (Action<IMessage, CallbackStatus>)HandleSlashAndTowerResultNotify);
-		Net.Instance.Register((ENotifyMessageId)18154, (Action<IMessage, CallbackStatus>)HandleSlashAndTowerLevelPlayNotify);
-		Net.Instance.Register((ENotifyMessageId)17309, (Action<IMessage, CallbackStatus>)HandleSlashAndTowerOverNotify);
+		Net.Instance.Register((ENotifyMessageId)17814, (Action<IMessage, CallbackStatus>)HandleSlashAndTowerResultNotify);
+		Net.Instance.Register((ENotifyMessageId)27017, (Action<IMessage, CallbackStatus>)HandleSlashAndTowerLevelPlayNotify);
+		Net.Instance.Register((ENotifyMessageId)16392, (Action<IMessage, CallbackStatus>)HandleSlashAndTowerOverNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24868);
-		Net.Instance.UnRegister((ENotifyMessageId)18154);
-		Net.Instance.UnRegister((ENotifyMessageId)17309);
+		Net.Instance.UnRegister((ENotifyMessageId)17814);
+		Net.Instance.UnRegister((ENotifyMessageId)27017);
+		Net.Instance.UnRegister((ENotifyMessageId)16392);
 	}
 
 	protected override void OnAddEvents()
@@ -713,7 +713,7 @@ public class ShipTowerController : UiControllerBase
 
 	public void RequestChallenge(ShipTowerStageData stageData, bool isFromLast = false, bool isAgain = false)
 	{
-		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
 		ShipTowerTeamData shipTowerTeamData = stageData.TeamDataList[0];
 		ShipTowerTeamData shipTowerTeamData2 = stageData.TeamDataList[1];
 		SlashAndTowerCtx val = SlashAndTowerCtx.Create();

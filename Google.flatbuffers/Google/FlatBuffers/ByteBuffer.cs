@@ -1,6 +1,7 @@
 using System;
 using System.Buffers.Binary;
-using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -11,54 +12,6 @@ public class ByteBuffer
 	private ByteBufferAllocator _buffer;
 
 	private int _pos;
-
-	private static Dictionary<Type, int> genericSizes = new Dictionary<Type, int>
-	{
-		{
-			typeof(bool),
-			1
-		},
-		{
-			typeof(float),
-			4
-		},
-		{
-			typeof(double),
-			8
-		},
-		{
-			typeof(sbyte),
-			1
-		},
-		{
-			typeof(byte),
-			1
-		},
-		{
-			typeof(short),
-			2
-		},
-		{
-			typeof(ushort),
-			2
-		},
-		{
-			typeof(int),
-			4
-		},
-		{
-			typeof(uint),
-			4
-		},
-		{
-			typeof(ulong),
-			8
-		},
-		{
-			typeof(long),
-			8
-		}
-	};
 
 	public int Position
 	{
@@ -118,12 +71,12 @@ public class ByteBuffer
 
 	public static int SizeOf<T>()
 	{
-		return genericSizes[typeof(T)];
+		return Unsafe.SizeOf<T>();
 	}
 
 	public static bool IsSupportedType<T>()
 	{
-		return genericSizes.ContainsKey(typeof(T));
+		return !RuntimeHelpers.IsReferenceOrContainsReferences<T>();
 	}
 
 	public static int ArraySize<T>(T[] x)
@@ -143,10 +96,7 @@ public class ByteBuffer
 
 	public T[] ToArray<T>(int pos, int len) where T : struct
 	{
-		AssertOffsetAndLength(pos, len);
-		ReadOnlySpan<T> readOnlySpan = MemoryMarshal.Cast<byte, T>(_buffer.ReadOnlySpan.Slice(pos));
-		readOnlySpan = readOnlySpan.Slice(0, len);
-		return readOnlySpan.ToArray();
+		return MemoryMarshal.Cast<byte, T>(_buffer.ReadOnlySpan.Slice(pos)).Slice(0, len).ToArray();
 	}
 
 	public byte[] ToSizedArray()
@@ -157,6 +107,11 @@ public class ByteBuffer
 	public byte[] ToFullArray()
 	{
 		return ToArray<byte>(0, Length);
+	}
+
+	public ReadOnlySpan<byte> ToSizedReadOnlySpan()
+	{
+		return _buffer.ReadOnlySpan.Slice(Position, Length - Position);
 	}
 
 	public ReadOnlyMemory<byte> ToReadOnlyMemory(int pos, int len)
@@ -172,6 +127,11 @@ public class ByteBuffer
 	public Span<byte> ToSpan(int pos, int len)
 	{
 		return _buffer.Span.Slice(pos, len);
+	}
+
+	public ReadOnlySpan<byte> ToReadOnlySpan(int pos, int len)
+	{
+		return _buffer.ReadOnlySpan.Slice(pos, len);
 	}
 
 	public static ushort ReverseBytes(ushort input)
@@ -191,71 +151,62 @@ public class ByteBuffer
 
 	protected void WriteLittleEndian(int offset, int count, ulong data)
 	{
+		Span<byte> span = _buffer.Span.Slice(offset, count);
 		if (BitConverter.IsLittleEndian)
 		{
 			for (int i = 0; i < count; i++)
 			{
-				_buffer.Span[offset + i] = (byte)(data >> i * 8);
+				span[i] = (byte)(data >> i * 8);
 			}
 		}
 		else
 		{
 			for (int j = 0; j < count; j++)
 			{
-				_buffer.Span[offset + count - 1 - j] = (byte)(data >> j * 8);
+				span[count - 1 - j] = (byte)(data >> j * 8);
 			}
 		}
 	}
 
 	protected ulong ReadLittleEndian(int offset, int count)
 	{
-		AssertOffsetAndLength(offset, count);
+		ReadOnlySpan<byte> readOnlySpan = _buffer.ReadOnlySpan.Slice(offset, count);
 		ulong num = 0uL;
 		if (BitConverter.IsLittleEndian)
 		{
 			for (int i = 0; i < count; i++)
 			{
-				num |= (ulong)_buffer.Span[offset + i] << i * 8;
+				num |= (ulong)readOnlySpan[i] << i * 8;
 			}
 		}
 		else
 		{
 			for (int j = 0; j < count; j++)
 			{
-				num |= (ulong)_buffer.Span[offset + count - 1 - j] << j * 8;
+				num |= (ulong)readOnlySpan[count - 1 - j] << j * 8;
 			}
 		}
 		return num;
 	}
 
+	[Conditional("DEBUG")]
 	private void AssertOffsetAndLength(int offset, int length)
 	{
-		if (offset < 0 || offset > _buffer.Length - length)
-		{
-			throw new ArgumentOutOfRangeException();
-		}
 	}
 
 	public void PutSbyte(int offset, sbyte value)
 	{
-		AssertOffsetAndLength(offset, 1);
 		_buffer.Span[offset] = (byte)value;
 	}
 
 	public void PutByte(int offset, byte value)
 	{
-		AssertOffsetAndLength(offset, 1);
 		_buffer.Span[offset] = value;
 	}
 
 	public void PutByte(int offset, byte value, int count)
 	{
-		AssertOffsetAndLength(offset, count);
-		Span<byte> span = _buffer.Span.Slice(offset, count);
-		for (int i = 0; i < span.Length; i++)
-		{
-			span[i] = value;
-		}
+		_buffer.Span.Slice(offset, count).Fill(value);
 	}
 
 	public void Put(int offset, byte value)
@@ -265,7 +216,6 @@ public class ByteBuffer
 
 	public unsafe void PutStringUTF8(int offset, string value)
 	{
-		AssertOffsetAndLength(offset, value.Length);
 		fixed (char* chars = value)
 		{
 			fixed (byte* reference = &MemoryMarshal.GetReference(_buffer.Span))
@@ -282,9 +232,7 @@ public class ByteBuffer
 
 	public void PutUshort(int offset, ushort value)
 	{
-		AssertOffsetAndLength(offset, 2);
-		Span<byte> destination = _buffer.Span.Slice(offset);
-		BinaryPrimitives.WriteUInt16LittleEndian(destination, value);
+		BinaryPrimitives.WriteUInt16LittleEndian(_buffer.Span.Slice(offset), value);
 	}
 
 	public void PutInt(int offset, int value)
@@ -294,9 +242,7 @@ public class ByteBuffer
 
 	public void PutUint(int offset, uint value)
 	{
-		AssertOffsetAndLength(offset, 4);
-		Span<byte> destination = _buffer.Span.Slice(offset);
-		BinaryPrimitives.WriteUInt32LittleEndian(destination, value);
+		BinaryPrimitives.WriteUInt32LittleEndian(_buffer.Span.Slice(offset), value);
 	}
 
 	public void PutLong(int offset, long value)
@@ -306,14 +252,11 @@ public class ByteBuffer
 
 	public void PutUlong(int offset, ulong value)
 	{
-		AssertOffsetAndLength(offset, 8);
-		Span<byte> destination = _buffer.Span.Slice(offset);
-		BinaryPrimitives.WriteUInt64LittleEndian(destination, value);
+		BinaryPrimitives.WriteUInt64LittleEndian(_buffer.Span.Slice(offset), value);
 	}
 
 	public unsafe void PutFloat(int offset, float value)
 	{
-		AssertOffsetAndLength(offset, 4);
 		fixed (byte* reference = &MemoryMarshal.GetReference(_buffer.Span))
 		{
 			if (BitConverter.IsLittleEndian)
@@ -329,7 +272,6 @@ public class ByteBuffer
 
 	public unsafe void PutDouble(int offset, double value)
 	{
-		AssertOffsetAndLength(offset, 8);
 		fixed (byte* reference = &MemoryMarshal.GetReference(_buffer.Span))
 		{
 			if (BitConverter.IsLittleEndian)
@@ -345,13 +287,11 @@ public class ByteBuffer
 
 	public sbyte GetSbyte(int index)
 	{
-		AssertOffsetAndLength(index, 1);
 		return (sbyte)_buffer.ReadOnlySpan[index];
 	}
 
 	public byte Get(int index)
 	{
-		AssertOffsetAndLength(index, 1);
 		return _buffer.ReadOnlySpan[index];
 	}
 
@@ -370,9 +310,7 @@ public class ByteBuffer
 
 	public ushort GetUshort(int offset)
 	{
-		AssertOffsetAndLength(offset, 2);
-		ReadOnlySpan<byte> source = _buffer.ReadOnlySpan.Slice(offset);
-		return BinaryPrimitives.ReadUInt16LittleEndian(source);
+		return BinaryPrimitives.ReadUInt16LittleEndian(_buffer.ReadOnlySpan.Slice(offset));
 	}
 
 	public int GetInt(int offset)
@@ -382,9 +320,7 @@ public class ByteBuffer
 
 	public uint GetUint(int offset)
 	{
-		AssertOffsetAndLength(offset, 4);
-		ReadOnlySpan<byte> source = _buffer.ReadOnlySpan.Slice(offset);
-		return BinaryPrimitives.ReadUInt32LittleEndian(source);
+		return BinaryPrimitives.ReadUInt32LittleEndian(_buffer.ReadOnlySpan.Slice(offset));
 	}
 
 	public long GetLong(int offset)
@@ -394,14 +330,11 @@ public class ByteBuffer
 
 	public ulong GetUlong(int offset)
 	{
-		AssertOffsetAndLength(offset, 8);
-		ReadOnlySpan<byte> source = _buffer.ReadOnlySpan.Slice(offset);
-		return BinaryPrimitives.ReadUInt64LittleEndian(source);
+		return BinaryPrimitives.ReadUInt64LittleEndian(_buffer.ReadOnlySpan.Slice(offset));
 	}
 
 	public unsafe float GetFloat(int offset)
 	{
-		AssertOffsetAndLength(offset, 4);
 		fixed (byte* reference = &MemoryMarshal.GetReference(_buffer.ReadOnlySpan))
 		{
 			if (BitConverter.IsLittleEndian)
@@ -415,7 +348,6 @@ public class ByteBuffer
 
 	public unsafe double GetDouble(int offset)
 	{
-		AssertOffsetAndLength(offset, 8);
 		fixed (byte* reference = &MemoryMarshal.GetReference(_buffer.ReadOnlySpan))
 		{
 			if (BitConverter.IsLittleEndian)
@@ -454,14 +386,13 @@ public class ByteBuffer
 		{
 			int num = ArraySize(x);
 			offset -= num;
-			AssertOffsetAndLength(offset, num);
 			MemoryMarshal.Cast<T, byte>((Span<T>)x).CopyTo(_buffer.Span.Slice(offset, num));
 			return offset;
 		}
 		throw new NotImplementedException("Big Endian Support not implemented yet for putting typed arrays");
 	}
 
-	public unsafe int Put<T>(int offset, IntPtr ptr, int sizeInBytes) where T : struct
+	public unsafe int Put<T>(int offset, nint ptr, int sizeInBytes) where T : struct
 	{
 		if (ptr == IntPtr.Zero)
 		{
@@ -478,8 +409,7 @@ public class ByteBuffer
 		if (BitConverter.IsLittleEndian)
 		{
 			offset -= sizeInBytes;
-			AssertOffsetAndLength(offset, sizeInBytes);
-			new Span<byte>(ptr.ToPointer(), sizeInBytes).CopyTo(_buffer.Span.Slice(offset, sizeInBytes));
+			new Span<byte>(((IntPtr)ptr).ToPointer(), sizeInBytes).CopyTo(_buffer.Span.Slice(offset, sizeInBytes));
 			return offset;
 		}
 		throw new NotImplementedException("Big Endian Support not implemented yet for putting typed arrays");
@@ -499,7 +429,6 @@ public class ByteBuffer
 		{
 			int num = ArraySize(x);
 			offset -= num;
-			AssertOffsetAndLength(offset, num);
 			MemoryMarshal.Cast<T, byte>(x).CopyTo(_buffer.Span.Slice(offset, num));
 			return offset;
 		}

@@ -285,7 +285,7 @@ public class SceneItemInhaledItemComponent : EntityComponent
 		val.AdsorbEntityIncId = InhalationEntityId;
 		val.SkillId = SkillId;
 		val.EntityIncIds.Add(ActorComp.CreatureData.GetCreatureDataId());
-		Net.Instance.Call((ERequestMessageId)22748, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24737, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -295,7 +295,7 @@ public class SceneItemInhaledItemComponent : EntityComponent
 			VacuumCleanerResponse val2 = (VacuumCleanerResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)21630);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29030);
 			}
 		}), 0);
 		Log.Instance.Info((ELogModule)4, (ELogAuthor)32, "成功吸取污染物", default(ReadOnlySpan<(string, object)>));

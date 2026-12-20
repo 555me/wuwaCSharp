@@ -134,7 +134,7 @@ public class BossPilingController : ActivityControllerBase
 					BossPilingRewardRequest val2 = BossPilingRewardRequest.Create();
 					val2.ActivityId = activityData.Id;
 					val2.BossPilingTaskIds.AddRange((IEnumerable<int>)list);
-					val = Net.Instance.CallAsync((ERequestMessageId)21613, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)23020, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -148,7 +148,7 @@ public class BossPilingController : ActivityControllerBase
 				goto end_IL_0007;
 				IL_0113:
 				BossPilingRewardResponse val3 = (BossPilingRewardResponse)val.GetResult();
-				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)26058))
+				if (ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)21424))
 				{
 					result = false;
 				}
@@ -241,7 +241,7 @@ public class BossPilingController : ActivityControllerBase
 				if (num != 0)
 				{
 					BossPilingSettleRequest val = BossPilingSettleRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19863, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19755, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -257,7 +257,7 @@ public class BossPilingController : ActivityControllerBase
 					num = (_003C_003E1__state = -1);
 				}
 				BossPilingSettleResponse val3 = (BossPilingSettleResponse)val2.GetResult();
-				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)17879);
+				result = !ErrorCodeController.Instance.CheckErrorCode(val3.ErrorCode, (EResponseMessageId)19539);
 			}
 			catch (Exception exception)
 			{
@@ -351,20 +351,20 @@ public class BossPilingController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29397, (Action<IMessage, CallbackStatus>)OnBossPilingLevelInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15347, (Action<IMessage, CallbackStatus>)OnBossPilingInstNotify);
-		Net.Instance.Register((ENotifyMessageId)19869, (Action<IMessage, CallbackStatus>)OnBossPilingBuffUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)25811, (Action<IMessage, CallbackStatus>)OnBossPilingSettleNotify);
-		Net.Instance.Register((ENotifyMessageId)15232, (Action<IMessage, CallbackStatus>)OnBossPilingTaskNotify);
+		Net.Instance.Register((ENotifyMessageId)26822, (Action<IMessage, CallbackStatus>)OnBossPilingLevelInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22882, (Action<IMessage, CallbackStatus>)OnBossPilingInstNotify);
+		Net.Instance.Register((ENotifyMessageId)23240, (Action<IMessage, CallbackStatus>)OnBossPilingBuffUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25929, (Action<IMessage, CallbackStatus>)OnBossPilingSettleNotify);
+		Net.Instance.Register((ENotifyMessageId)16197, (Action<IMessage, CallbackStatus>)OnBossPilingTaskNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29397);
-		Net.Instance.UnRegister((ENotifyMessageId)15347);
-		Net.Instance.UnRegister((ENotifyMessageId)19869);
-		Net.Instance.UnRegister((ENotifyMessageId)25811);
-		Net.Instance.UnRegister((ENotifyMessageId)15232);
+		Net.Instance.UnRegister((ENotifyMessageId)26822);
+		Net.Instance.UnRegister((ENotifyMessageId)22882);
+		Net.Instance.UnRegister((ENotifyMessageId)23240);
+		Net.Instance.UnRegister((ENotifyMessageId)25929);
+		Net.Instance.UnRegister((ENotifyMessageId)16197);
 	}
 
 	private void OnBossPilingLevelInfoUpdateNotify(IMessage? msg, CallbackStatus? _)
@@ -459,8 +459,8 @@ public class BossPilingController : ActivityControllerBase
 	{
 		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
 		BossPilingLevels value = BossPilingConfig.Instance.GetLevelInfo(levelId).Value;
 		int instanceId = (isBoss ? value.InstIds()[1] : value.InstIds()[0]);
 		BossPilingModel.Instance.GetActivityData().ClearDungeonInfo();

@@ -34,11 +34,6 @@ public struct IRecallConditionBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRecallConditionBase GetRootAsIRecallConditionBase(ByteBuffer _bb)
 	{
 		return GetRootAsIRecallConditionBase(_bb, default);
@@ -60,60 +55,5 @@ public struct IRecallConditionBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRecallConditionBase> CreateIRecallConditionBase(FlatBufferBuilder builder, ERecallConditionType Type = ERecallConditionType.ByEntityType, ERecallOperation Operation = ERecallOperation.Include)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddOperation(builder, Operation);
-		AddType(builder, Type);
-		return EndIRecallConditionBase(builder);
-	}
-
-	public static void StartIRecallConditionBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ERecallConditionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddOperation(FlatBufferBuilder builder, ERecallOperation operation)
-	{
-		builder.AddByte(1, (byte)operation, (byte)0);
-	}
-
-	public static Offset<IRecallConditionBase> EndIRecallConditionBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRecallConditionBase>(builder.EndTable());
-	}
-
-	public IRecallConditionBaseT UnPack()
-	{
-		IRecallConditionBaseT recallConditionBaseT = new IRecallConditionBaseT();
-		UnPackTo(recallConditionBaseT);
-		return recallConditionBaseT;
-	}
-
-	public void UnPackTo(IRecallConditionBaseT _o)
-	{
-		_o.Type = Type;
-		_o.Operation = Operation;
-	}
-
-	public static Offset<IRecallConditionBase> Pack(FlatBufferBuilder builder, IRecallConditionBaseT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRecallConditionBase(builder, _o.Type, _o.Operation);
 	}
 }

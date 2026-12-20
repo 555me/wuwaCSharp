@@ -13,21 +13,21 @@ public sealed class RoguelikeLastInfoResponse : IMessage<RoguelikeLastInfoRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int HasDataFieldNumber = 15;
+	public const int HasDataFieldNumber = 12;
 
 	private bool hasData_;
 
-	public const int RoguelikeLastInfosFieldNumber = 14;
+	public const int RoguelikeLastInfosFieldNumber = 15;
 
-	private static readonly FieldCodec<RoguelikeLastInfo> _repeated_roguelikeLastInfos_codec = FieldCodec.ForMessage<RoguelikeLastInfo>(114u, RoguelikeLastInfo.Parser);
+	private static readonly FieldCodec<RoguelikeLastInfo> _repeated_roguelikeLastInfos_codec = FieldCodec.ForMessage<RoguelikeLastInfo>(122u, RoguelikeLastInfo.Parser);
 
 	private readonly RepeatedField<RoguelikeLastInfo> roguelikeLastInfos_ = new RepeatedField<RoguelikeLastInfo>();
 
-	public const int TempRogueArchiveInfoFieldNumber = 5;
+	public const int TempRogueArchiveInfoFieldNumber = 11;
 
 	private RogueArchiveInfo tempRogueArchiveInfo_;
 
@@ -196,22 +196,22 @@ public sealed class RoguelikeLastInfoResponse : IMessage<RoguelikeLastInfoRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (tempRogueArchiveInfo_ != null)
-		{
-			output.WriteRawTag((byte)42);
-			output.WriteMessage((IMessage)(object)TempRogueArchiveInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
-		roguelikeLastInfos_.WriteTo(ref output, _repeated_roguelikeLastInfos_codec);
+		if (tempRogueArchiveInfo_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)TempRogueArchiveInfo);
+		}
 		if (HasData)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteBool(HasData);
 		}
+		roguelikeLastInfos_.WriteTo(ref output, _repeated_roguelikeLastInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -290,21 +290,21 @@ public sealed class RoguelikeLastInfoResponse : IMessage<RoguelikeLastInfoRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 16u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 90u:
 				if (tempRogueArchiveInfo_ == null)
 				{
 					TempRogueArchiveInfo = new RogueArchiveInfo();
 				}
 				input.ReadMessage((IMessage)(object)TempRogueArchiveInfo);
 				break;
-			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 114u:
-				roguelikeLastInfos_.AddEntriesFrom(ref input, _repeated_roguelikeLastInfos_codec);
-				break;
-			case 120u:
+			case 96u:
 				HasData = input.ReadBool();
+				break;
+			case 122u:
+				roguelikeLastInfos_.AddEntriesFrom(ref input, _repeated_roguelikeLastInfos_codec);
 				break;
 			}
 		}

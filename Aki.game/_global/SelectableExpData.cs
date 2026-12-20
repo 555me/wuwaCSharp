@@ -120,7 +120,7 @@ public class SelectableExpData
 	{
 		if (GetMaxExpFunction == null)
 		{
-			Log.Instance.Error((ELogModule)85, (ELogAuthor)10, "Unregistered SetMaxExpFunction CallBack", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)87, (ELogAuthor)10, "Unregistered SetMaxExpFunction CallBack", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		if (!MaxExpCacheMap.TryGetValue(level, out var value))

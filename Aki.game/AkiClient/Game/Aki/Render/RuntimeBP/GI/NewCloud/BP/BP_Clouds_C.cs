@@ -97,6 +97,16 @@ public class BP_Clouds_C : AKuroCloudsActor, IUnrealUObject, IUnrealObject
 
 	internal static int __PropertyOffset_IsHiddenClouds;
 
+	private static nint ___16_革新场域三阶段_NativeFunctionPtr;
+
+	private static nint ___15_革新场域二阶段_NativeFunctionPtr;
+
+	private static nint ___14_革新场域一阶段_NativeFunctionPtr;
+
+	private static nint ___13_能量海_NativeFunctionPtr;
+
+	private static nint ___12_约会地点_NativeFunctionPtr;
+
 	private static nint ___11_水母天空_NativeFunctionPtr;
 
 	private static nint ___10_裂缝天空_NativeFunctionPtr;
@@ -598,6 +608,36 @@ public class BP_Clouds_C : AKuroCloudsActor, IUnrealUObject, IUnrealObject
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void _16_革新场域三阶段()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, ___16_革新场域三阶段_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void _15_革新场域二阶段()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, ___15_革新场域二阶段_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void _14_革新场域一阶段()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, ___14_革新场域一阶段_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void _13_能量海()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, ___13_能量海_NativeFunctionPtr, (void*)null);
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual void _12_约会地点()
+	{
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, ___12_约会地点_NativeFunctionPtr, (void*)null);
 	}
 
 	[SkipLocalsInit]

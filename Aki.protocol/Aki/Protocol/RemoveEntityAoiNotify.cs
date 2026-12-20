@@ -13,9 +13,9 @@ public sealed class RemoveEntityAoiNotify : IMessage<RemoveEntityAoiNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RemoveInfosFieldNumber = 2;
+	public const int RemoveInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<EntityRemoveInfo> _repeated_removeInfos_codec = FieldCodec.ForMessage<EntityRemoveInfo>(18u, EntityRemoveInfo.Parser);
+	private static readonly FieldCodec<EntityRemoveInfo> _repeated_removeInfos_codec = FieldCodec.ForMessage<EntityRemoveInfo>(26u, EntityRemoveInfo.Parser);
 
 	private readonly RepeatedField<EntityRemoveInfo> removeInfos_ = new RepeatedField<EntityRemoveInfo>();
 
@@ -160,7 +160,7 @@ public sealed class RemoveEntityAoiNotify : IMessage<RemoveEntityAoiNotify>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 26)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

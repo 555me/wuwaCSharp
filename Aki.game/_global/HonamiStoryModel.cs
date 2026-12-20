@@ -1003,7 +1003,7 @@ public class HonamiStoryModel : ModelBase
 		{
 			if (needErrorLog)
 			{
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "HonamiStoryActivityData is undefined", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "HonamiStoryActivityData is undefined", default(ReadOnlySpan<(string, object)>));
 			}
 			return null;
 		}
@@ -1044,7 +1044,7 @@ public class HonamiStoryModel : ModelBase
 		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
 		if (playerInfo == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "InitPlayerBagInfo 无效playerInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "InitPlayerBagInfo 无效playerInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PlayerBackpackData = new HonamiStoryPlayerBackpackData();
@@ -1064,7 +1064,7 @@ public class HonamiStoryModel : ModelBase
 		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
 		if (playerInfo == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "InitPlayerBagInfo 无效playerInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "InitPlayerBagInfo 无效playerInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PlayerBackpackData.RefreshEquipInfo((IReadOnlyList<HonamiStoryRackInfo>)playerInfo.HonamiStoryRackInfos);
@@ -1235,7 +1235,7 @@ public class HonamiStoryModel : ModelBase
 
 	public void SetTotalRevenueInternal(int value)
 	{
-		Log.Instance.Info((ELogModule)284, (ELogAuthor)79, "SetTotalRevenueInternal", new ReadOnlySpan<(string, object)>(("value", (object)value)));
+		Log.Instance.Info((ELogModule)287, (ELogAuthor)79, "SetTotalRevenueInternal", new ReadOnlySpan<(string, object)>(("value", (object)value)));
 		TotalRevenueInternal = value;
 	}
 
@@ -1334,7 +1334,7 @@ public class HonamiStoryModel : ModelBase
 	{
 		if (!TechNodeDataMap.TryGetValue(id, out HonamiStoryTechNodeData value))
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryTechNodeData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryTechNodeData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			return null;
 		}
 		return value;
@@ -1344,7 +1344,7 @@ public class HonamiStoryModel : ModelBase
 	{
 		if (!TechAreaDataMap.TryGetValue(id, out HonamiStoryTechAreaData value))
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryTechAreaData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryTechAreaData 无效Id", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			return null;
 		}
 		return value;
@@ -1594,7 +1594,7 @@ public class HonamiStoryModel : ModelBase
 	{
 		if (!ItemDataMap.TryGetValue(instanceId, out HonamiStoryItemDataBase value))
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, $"ItemDataMap not found instanceId: {instanceId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, $"ItemDataMap not found instanceId: {instanceId}", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return value;
@@ -1604,7 +1604,7 @@ public class HonamiStoryModel : ModelBase
 	{
 		if (GetItemData(instanceId) == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, $"ItemDataMap not found instanceId: {instanceId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, $"ItemDataMap not found instanceId: {instanceId}", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1641,19 +1641,19 @@ public class HonamiStoryModel : ModelBase
 	{
 		if (taskData.TaskType != EHonamiStoryQuestType.Sub)
 		{
-			Log.Instance.Warn((ELogModule)284, (ELogAuthor)79, $"SetSubQuestTrack 任务类型错误: {taskData.Id}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)287, (ELogAuthor)79, $"SetSubQuestTrack 任务类型错误: {taskData.Id}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (taskData.IsFinished())
 		{
-			Log.Instance.Warn((ELogModule)284, (ELogAuthor)79, $"SetSubQuestTrack 任务已结束: {taskData.Id}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)287, (ELogAuthor)79, $"SetSubQuestTrack 任务已结束: {taskData.Id}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool num = CurTrackTaskData?.Id == taskData.Id;
 		bool flag = CurTrackTaskData?.DoMapTrack(isTrack: false) ?? false;
 		if (CurTrackTaskData != null)
 		{
-			Log.Instance.Info((ELogModule)284, (ELogAuthor)79, "SetSubQuestTrack 取消追踪任务" + (flag ? "成功" : "失败") + ": " + ConfigMultiTextLang.GetLocalTextNew(CurTrackTaskData.GetNameKey(), (string)null), default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)287, (ELogAuthor)79, "SetSubQuestTrack 取消追踪任务" + (flag ? "成功" : "失败") + ": " + ConfigMultiTextLang.GetLocalTextNew(CurTrackTaskData.GetNameKey(), (string)null), default(ReadOnlySpan<(string, object)>));
 		}
 		if (flag)
 		{
@@ -1662,7 +1662,7 @@ public class HonamiStoryModel : ModelBase
 		if (!num)
 		{
 			bool flag2 = taskData.DoMapTrack(isTrack: true);
-			Log.Instance.Info((ELogModule)284, (ELogAuthor)79, "SetSubQuestTrack 设置追踪任务" + (flag2 ? "成功" : "失败") + ": " + ConfigMultiTextLang.GetLocalTextNew(taskData.GetNameKey(), (string)null), default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)287, (ELogAuthor)79, "SetSubQuestTrack 设置追踪任务" + (flag2 ? "成功" : "失败") + ": " + ConfigMultiTextLang.GetLocalTextNew(taskData.GetNameKey(), (string)null), default(ReadOnlySpan<(string, object)>));
 			if (flag2)
 			{
 				CurTrackTaskData = taskData;
@@ -1703,7 +1703,7 @@ public class HonamiStoryModel : ModelBase
 	{
 		if (bagInfo == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "InitBackPackInfo 无效bagInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "InitBackPackInfo 无效bagInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (bagInfo.BagConfigId == 1)
@@ -1730,7 +1730,7 @@ public class HonamiStoryModel : ModelBase
 	{
 		if (bagInfo == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "InitBackPackInfo 无效bagInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "InitBackPackInfo 无效bagInfo", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (bagInfo.BagConfigId == 1)
@@ -1776,7 +1776,7 @@ public class HonamiStoryModel : ModelBase
 		HonamiStoryBackpackData backPackData = GetBackPackData(backpackId);
 		if (backPackData == null)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, $"RemoveBackPack 无效backpackId: {backpackId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, $"RemoveBackPack 无效backpackId: {backpackId}", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -1833,7 +1833,7 @@ public class HonamiStoryModel : ModelBase
 			HonamiStoryBackpackData inventory = GetInventory();
 			if (!notLog && inventory == null)
 			{
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)59, $"GetBackPackData 无效backpackId: {backpackId}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)59, $"GetBackPackData 无效backpackId: {backpackId}", default(ReadOnlySpan<(string, object)>));
 			}
 			return inventory;
 		}
@@ -1841,7 +1841,7 @@ public class HonamiStoryModel : ModelBase
 		{
 			if (!notLog)
 			{
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)59, $"GetBackPackData 无效backpackId: {backpackId}", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)59, $"GetBackPackData 无效backpackId: {backpackId}", default(ReadOnlySpan<(string, object)>));
 			}
 			return null;
 		}
@@ -1982,7 +1982,7 @@ public class HonamiStoryModel : ModelBase
 		Nullable honamiStoryItem = HonamiStoryConfig.Instance.GetHonamiStoryItem(itemId);
 		if (!honamiStoryItem.HasValue)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)59, $"AddHonamiStoryItemNewGetTipsList 无效itemId: {itemId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)59, $"AddHonamiStoryItemNewGetTipsList 无效itemId: {itemId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int num = -1;
@@ -2140,7 +2140,7 @@ public class HonamiStoryModel : ModelBase
 		}
 		if (!(itemDataBase is HonamiStoryEquipItemData itemData))
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "获取道具类型出现错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "获取道具类型出现错误", default(ReadOnlySpan<(string, object)>));
 			return -1;
 		}
 		List<HonamiStoryRoleEquipData> roleEquipDataList = GetPlayerBackpackData().GetRoleEquipDataList();
@@ -2181,7 +2181,7 @@ public class HonamiStoryModel : ModelBase
 		}
 		if (!(itemDataBase is HonamiStoryEquipItemData itemData))
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "获取道具类型出现错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "获取道具类型出现错误", default(ReadOnlySpan<(string, object)>));
 			return (equipPosition: -1, equippedItemData: null);
 		}
 		List<HonamiStoryRoleEquipData> roleEquipDataList = GetPlayerBackpackData().GetRoleEquipDataList();

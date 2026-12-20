@@ -364,7 +364,7 @@ public class BigStuffedRingItem : UiPanelBase
 		RingConfig = BigStuffedDollModel.Instance.GetRingConfig(id);
 		if (!RingConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]环配置找不到", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]环配置找不到", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return;
 		}
 		BrokenRockRing asT;
@@ -402,7 +402,7 @@ public class BigStuffedRingItem : UiPanelBase
 		MyRootActor = actor;
 		if (config == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]环配置找不到", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]环配置找不到", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return;
 		}
 		IsWholeRing = config.InvalidBox.Count == 0;
@@ -575,12 +575,12 @@ public class BigStuffedRingItem : UiPanelBase
 		List<Area> validAreas = RingInfo.GetValidAreas();
 		if (validAreas == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]初始化Arrow时：找不到有效区域", new ReadOnlySpan<(string, object)>(("id", (object)Id)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]初始化Arrow时：找不到有效区域", new ReadOnlySpan<(string, object)>(("id", (object)Id)));
 			return;
 		}
 		if (relativeValidAreaIndex < 0 || relativeValidAreaIndex >= validAreas?.Count)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "[BigStuffedDoll]初始化Arrow时：相对有效区域索引越界", new ReadOnlySpan<(string, object)>(("relativeValidAreaIndex", (object)relativeValidAreaIndex)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "[BigStuffedDoll]初始化Arrow时：相对有效区域索引越界", new ReadOnlySpan<(string, object)>(("relativeValidAreaIndex", (object)relativeValidAreaIndex)));
 			return;
 		}
 		Area area = validAreas[relativeValidAreaIndex];

@@ -63,7 +63,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 				Nullable attrConfig = SolarSchoolGamePlayModel.Instance.GetAttrConfig(eSolarSchoolSecondAttr);
 				if (!attrConfig.HasValue)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 属性初始化失败：SolarSchoolAttr 表缺该维度配置", new ReadOnlySpan<(string, object)>(("attr", (object)eSolarSchoolSecondAttr)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 属性初始化失败：SolarSchoolAttr 表缺该维度配置", new ReadOnlySpan<(string, object)>(("attr", (object)eSolarSchoolSecondAttr)));
 					continue;
 				}
 				SolarSchoolAttrData orCreateAttrData = GetOrCreateAttrData(eSolarSchoolSecondAttr);
@@ -172,7 +172,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 		buffer[2] = ("newBase", num);
 		buffer[3] = ("old", attr2);
 		buffer[4] = ("new", attr3);
-		instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 基础属性变化", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 基础属性变化", (ReadOnlySpan<(string, object)>)buffer);
 		EmitAttrChanged(attr, attr2, attr3, requestedDelta);
 	}
 
@@ -198,7 +198,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 			buffer[2] = ("newBonus", GetAttrBonus(attr));
 			buffer[3] = ("old", attr2);
 			buffer[4] = ("new", attr3);
-			instance.Info((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 属性加成变化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 属性加成变化", (ReadOnlySpan<(string, object)>)buffer);
 			EmitAttrChanged(attr, attr2, attr3, delta);
 		}
 	}
@@ -344,12 +344,12 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 		return value;
 	}
 
-	public IReadOnlyList<int> GetActiveBuffIds()
+	public int[] GetActiveBuffIds()
 	{
 		int[] array = new int[Buffs.Count];
 		Buffs.Keys.CopyTo(array, 0);
 		Array.Sort(array);
-		return Array.AsReadOnly(array);
+		return array;
 	}
 
 	public bool TryAddBuff(int buffId, int durationDays, out bool isNew)
@@ -522,7 +522,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("behaviorId", behaviorId);
 			buffer[1] = ("showConditionGroupId", showConditionGroupId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为显示条件禁止包含行为已解锁条件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为显示条件禁止包含行为已解锁条件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (!SolarSchoolGamePlayModel.Instance.IsBehaviorUnlocked(behaviorId))
 		{
@@ -536,7 +536,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("behaviorId", behaviorId);
 				buffer2[1] = ("showConditionGroupId", showConditionGroupId);
-				instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 行为注册解锁监听失败，请检查显示条件是否可监听及条件构建日志", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 行为注册解锁监听失败，请检查显示条件是否可监听及条件构建日志", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			else
 			{
@@ -742,7 +742,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("influence", influence);
 			buffer[1] = ("level", level);
-			instance.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 设置阵营等级参数无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 设置阵营等级参数无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		int influenceLevel = GetInfluenceLevel(influence);
@@ -760,7 +760,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("influence", influence);
 		buffer2[1] = ("level", level);
-		instance2.Info((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 阵营等级变更", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 阵营等级变更", (ReadOnlySpan<(string, object)>)buffer2);
 		EventSystem.Instance.Emit(EEventName.SolarSchoolInfluenceChanged);
 		return true;
 	}
@@ -804,7 +804,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("examId", examId);
 			buffer[1] = ("value", value);
-			instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考试成绩未初始化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考试成绩未初始化", (ReadOnlySpan<(string, object)>)buffer);
 			return -1;
 		}
 		SolarSchoolExamResult solarSchoolExamResult = result;
@@ -928,7 +928,7 @@ public class SolarSchoolPlayerData : SolarSchoolRecordBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("buffId", item3.Id);
 				buffer[1] = ("remainingDays", item3.Count);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存档 Buff 剩余天数非法，已丢弃", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存档 Buff 剩余天数非法，已丢弃", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

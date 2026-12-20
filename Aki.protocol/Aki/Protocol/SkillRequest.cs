@@ -11,11 +11,11 @@ public sealed class SkillRequest : IMessage<SkillRequest>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UseSkillInfoFieldNumber = 12;
+	public const int UseSkillInfoFieldNumber = 7;
 
 	private UseSkillInformation useSkillInfo_;
 
-	public const int SkillNodeInfosFieldNumber = 3;
+	public const int SkillNodeInfosFieldNumber = 15;
 
 	private SkillNodeInfo skillNodeInfos_;
 
@@ -151,15 +151,15 @@ public sealed class SkillRequest : IMessage<SkillRequest>, IMessage, IEquatable<
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (skillNodeInfos_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)SkillNodeInfos);
-		}
 		if (useSkillInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)UseSkillInfo);
+		}
+		if (skillNodeInfos_ != null)
+		{
+			output.WriteRawTag((byte)122);
+			output.WriteMessage((IMessage)(object)SkillNodeInfos);
 		}
 		if (_unknownFields != null)
 		{
@@ -233,19 +233,19 @@ public sealed class SkillRequest : IMessage<SkillRequest>, IMessage, IEquatable<
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				if (skillNodeInfos_ == null)
-				{
-					SkillNodeInfos = new SkillNodeInfo();
-				}
-				input.ReadMessage((IMessage)(object)SkillNodeInfos);
-				break;
-			case 98u:
+			case 58u:
 				if (useSkillInfo_ == null)
 				{
 					UseSkillInfo = new UseSkillInformation();
 				}
 				input.ReadMessage((IMessage)(object)UseSkillInfo);
+				break;
+			case 122u:
+				if (skillNodeInfos_ == null)
+				{
+					SkillNodeInfos = new SkillNodeInfo();
+				}
+				input.ReadMessage((IMessage)(object)SkillNodeInfos);
 				break;
 			}
 		}

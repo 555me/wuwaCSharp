@@ -13,17 +13,17 @@ public sealed class BossRushSelectBuffNotify : IMessage<BossRushSelectBuffNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 14;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
-	public const int InstIdFieldNumber = 10;
+	public const int InstIdFieldNumber = 1;
 
 	private int instId_;
 
-	public const int SelectBuffIndicesFieldNumber = 3;
+	public const int SelectBuffIndicesFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_selectBuffIndices_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_selectBuffIndices_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> selectBuffIndices_ = new RepeatedField<int>();
 
@@ -169,17 +169,17 @@ public sealed class BossRushSelectBuffNotify : IMessage<BossRushSelectBuffNotify
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		selectBuffIndices_.WriteTo(ref output, _repeated_selectBuffIndices_codec);
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(InstId);
 		}
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
+		selectBuffIndices_.WriteTo(ref output, _repeated_selectBuffIndices_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,15 +245,15 @@ public sealed class BossRushSelectBuffNotify : IMessage<BossRushSelectBuffNotify
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
-				selectBuffIndices_.AddEntriesFrom(ref input, _repeated_selectBuffIndices_codec);
-				break;
-			case 80u:
+			case 8u:
 				InstId = input.ReadInt32();
 				break;
-			case 112u:
+			case 32u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 96u:
+			case 98u:
+				selectBuffIndices_.AddEntriesFrom(ref input, _repeated_selectBuffIndices_codec);
 				break;
 			}
 		}

@@ -21,12 +21,12 @@ public class ActivityRoleSkinRewardController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)15316, (Action<IMessage, CallbackStatus>)OnSkinRewardInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22259, (Action<IMessage, CallbackStatus>)OnSkinRewardInfoUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)15316);
+		Net.Instance.UnRegister((ENotifyMessageId)22259);
 	}
 
 	protected override string OnGetActivityResource(ActivityBaseData data)

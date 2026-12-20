@@ -246,7 +246,7 @@ public class SkinConfig : ConfigBase
 			value = roleSkinConfig.Value;
 			return value.RoleHeadIconCircle;
 		default:
-			Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
+			Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
 			return null;
 		}
 	}
@@ -336,6 +336,44 @@ public class SkinConfig : ConfigBase
 	public Nullable GetMotorSkinGiftQualityConfig(int qualityId)
 	{
 		return ConfigMotorGiftQualityByQualityId.GetConfig(qualityId, true);
+	}
+
+	public Nullable GetMechaSkinShowConfig(int id)
+	{
+		return ConfigMechaSkinShowById.GetConfig(id, true);
+	}
+
+	public Nullable GetMechaSkinGiftQualityConfig(int qualityId)
+	{
+		return ConfigMechaGiftQualityByQualityId.GetConfig(qualityId, true);
+	}
+
+	public Nullable GetMechaGiftDescriptionConfig(int id)
+	{
+		return ConfigMechaGiftDescriptionById.GetConfig(id, true);
+	}
+
+	public bool IsMechaGiftPackage(int giftPackageId)
+	{
+		IReadOnlyList<MechaGiftDescription> configList = ConfigMechaGiftDescriptionById.GetConfigList(giftPackageId, true);
+		if (configList == null)
+		{
+			return false;
+		}
+		return configList.Count > 0;
+	}
+
+	public string? GetGiftTipsKey(int id)
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+		Nullable config = ConfigGiftTipsKeyByTypeId.GetConfig(id, true);
+		if (!config.HasValue)
+		{
+			return null;
+		}
+		GiftTipsKey valueOrDefault = config.GetValueOrDefault();
+		return valueOrDefault.Description;
 	}
 
 	public static SkinConfig GetOrCreateInstance()

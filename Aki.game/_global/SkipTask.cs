@@ -40,7 +40,7 @@ public class SkipTask
 				Awaiter<ESkipTaskFinishType> val;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)219, (ELogAuthor)10, "开始跳转任务", new ReadOnlySpan<(string, object)>(("Name", (object)skipTask.GetType().Name)));
+					Log.Instance.Info((ELogModule)222, (ELogAuthor)10, "开始跳转任务", new ReadOnlySpan<(string, object)>(("Name", (object)skipTask.GetType().Name)));
 					skipTask.CustomPromise = new CustomPromise<ESkipTaskFinishType>();
 					skipTask.Activate(data);
 					val = skipTask.CustomPromise.Promise.GetAwaiter();
@@ -108,7 +108,7 @@ public class SkipTask
 
 	public void Run(params object?[] data)
 	{
-		Log.Instance.Info((ELogModule)219, (ELogAuthor)10, "开始跳转任务", new ReadOnlySpan<(string, object)>(("Name", (object)GetType().Name)));
+		Log.Instance.Info((ELogModule)222, (ELogAuthor)10, "开始跳转任务", new ReadOnlySpan<(string, object)>(("Name", (object)GetType().Name)));
 		Activate(data);
 	}
 
@@ -134,7 +134,7 @@ public class SkipTask
 
 	protected void Finish()
 	{
-		Log.Instance.Info((ELogModule)219, (ELogAuthor)10, "结束跳转任务", new ReadOnlySpan<(string, object)>(("Name", (object)GetType().Name)));
+		Log.Instance.Info((ELogModule)222, (ELogAuthor)10, "结束跳转任务", new ReadOnlySpan<(string, object)>(("Name", (object)GetType().Name)));
 		if (CustomPromise != null)
 		{
 			CustomPromise.SetResult(ESkipTaskFinishType.Finish);
@@ -145,7 +145,7 @@ public class SkipTask
 
 	public void Stop()
 	{
-		Log.Instance.Info((ELogModule)219, (ELogAuthor)10, "停止跳转任务", new ReadOnlySpan<(string, object)>(("Name", (object)GetType().Name)));
+		Log.Instance.Info((ELogModule)222, (ELogAuthor)10, "停止跳转任务", new ReadOnlySpan<(string, object)>(("Name", (object)GetType().Name)));
 		if (CustomPromise != null)
 		{
 			CustomPromise.SetResult(ESkipTaskFinishType.Stop);

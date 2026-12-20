@@ -34,11 +34,6 @@ public struct IGiantResponsePlayFlow : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGiantResponsePlayFlow GetRootAsIGiantResponsePlayFlow(ByteBuffer _bb)
 	{
 		return GetRootAsIGiantResponsePlayFlow(_bb, default);
@@ -60,68 +55,5 @@ public struct IGiantResponsePlayFlow : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGiantResponsePlayFlow> CreateIGiantResponsePlayFlow(FlatBufferBuilder builder, EGiantResponseType Type = EGiantResponseType.PlayAnimation, Offset<IGiantFlowConfig> FlowConfigOffset = default(Offset<IGiantFlowConfig>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddFlowConfig(builder, FlowConfigOffset);
-		AddType(builder, Type);
-		return EndIGiantResponsePlayFlow(builder);
-	}
-
-	public static void StartIGiantResponsePlayFlow(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EGiantResponseType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddFlowConfig(FlatBufferBuilder builder, Offset<IGiantFlowConfig> flowConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, flowConfigOffset.Value, 0);
-	}
-
-	public static Offset<IGiantResponsePlayFlow> EndIGiantResponsePlayFlow(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGiantResponsePlayFlow>(builder.EndTable());
-	}
-
-	public IGiantResponsePlayFlowT UnPack()
-	{
-		IGiantResponsePlayFlowT giantResponsePlayFlowT = new IGiantResponsePlayFlowT();
-		UnPackTo(giantResponsePlayFlowT);
-		return giantResponsePlayFlowT;
-	}
-
-	public void UnPackTo(IGiantResponsePlayFlowT _o)
-	{
-		_o.Type = Type;
-		_o.FlowConfig = (FlowConfig.HasValue ? FlowConfig.Value.UnPack() : null);
-	}
-
-	public static Offset<IGiantResponsePlayFlow> Pack(FlatBufferBuilder builder, IGiantResponsePlayFlowT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IGiantFlowConfig> flowConfigOffset = ((_o.FlowConfig == null) ? default(Offset<IGiantFlowConfig>) : IGiantFlowConfig.Pack(builder, _o.FlowConfig));
-		return CreateIGiantResponsePlayFlow(builder, _o.Type, flowConfigOffset);
 	}
 }

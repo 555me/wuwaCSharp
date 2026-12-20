@@ -25,7 +25,7 @@ public class LevelEventAddBuffToPlayer : LevelEventAddBuffClientPrePerformance
 			return SceneTeamModel.Instance.GetCurrentEntity;
 		case ETeamGroupType.Plot:
 		case ETeamGroupType.Performance:
-			Log.Instance.Warn((ELogModule)119, (ELogAuthor)73, "[" + GetDebugName() + "] 剧情、玩法演出编队类型角色触发了实体的TriggerComponent，不合理", new ReadOnlySpan<(string, object)>(("context", (object)context)));
+			Log.Instance.Warn((ELogModule)122, (ELogAuthor)73, "[" + GetDebugName() + "] 剧情、玩法演出编队类型角色触发了实体的TriggerComponent，不合理", new ReadOnlySpan<(string, object)>(("context", (object)context)));
 			break;
 		}
 		return null;

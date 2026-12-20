@@ -21,11 +21,6 @@ public struct IRecoverDurability : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRecoverDurability GetRootAsIRecoverDurability(ByteBuffer _bb)
 	{
 		return GetRootAsIRecoverDurability(_bb, default);
@@ -47,53 +42,5 @@ public struct IRecoverDurability : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRecoverDurability> CreateIRecoverDurability(FlatBufferBuilder builder, int EntityId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddEntityId(builder, EntityId);
-		return EndIRecoverDurability(builder);
-	}
-
-	public static void StartIRecoverDurability(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddEntityId(FlatBufferBuilder builder, int entityId)
-	{
-		builder.AddInt(0, entityId, 0);
-	}
-
-	public static Offset<IRecoverDurability> EndIRecoverDurability(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRecoverDurability>(builder.EndTable());
-	}
-
-	public IRecoverDurabilityT UnPack()
-	{
-		IRecoverDurabilityT recoverDurabilityT = new IRecoverDurabilityT();
-		UnPackTo(recoverDurabilityT);
-		return recoverDurabilityT;
-	}
-
-	public void UnPackTo(IRecoverDurabilityT _o)
-	{
-		_o.EntityId = EntityId;
-	}
-
-	public static Offset<IRecoverDurability> Pack(FlatBufferBuilder builder, IRecoverDurabilityT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRecoverDurability(builder, _o.EntityId);
 	}
 }

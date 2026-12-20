@@ -22,7 +22,7 @@ public class SolarSchoolScoreNotifyGameplay : SolarSchoolLetterGameplay
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("letterId", paramInt);
 			buffer[1] = ("examId", ExamId);
-			instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][ScoreNotify] 缺少书信Id或考试Id，成绩无法公示", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][ScoreNotify] 缺少书信Id或考试Id，成绩无法公示", (ReadOnlySpan<(string, object)>)buffer);
 			return -1;
 		}
 		SolarSchoolPlayerData playerData = SolarSchoolGamePlayModel.Instance.PlayerData;
@@ -32,7 +32,7 @@ public class SolarSchoolScoreNotifyGameplay : SolarSchoolLetterGameplay
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("letterId", paramInt);
 			buffer2[1] = ("examId", ExamId);
-			instance2.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][ScoreNotify] 考试结果不存在，检查流程是否先跑过考试", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][ScoreNotify] 考试结果不存在，检查流程是否先跑过考试", (ReadOnlySpan<(string, object)>)buffer2);
 			return -1;
 		}
 		playerData.SetExamPublish(ExamId, isPublished: true);
@@ -42,7 +42,7 @@ public class SolarSchoolScoreNotifyGameplay : SolarSchoolLetterGameplay
 		buffer3[1] = ("examId", ExamId);
 		buffer3[2] = ("score", result.Score);
 		buffer3[3] = ("rank", result.Rank);
-		instance3.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][ScoreNotify] 成绩已公示", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][ScoreNotify] 成绩已公示", (ReadOnlySpan<(string, object)>)buffer3);
 		return paramInt;
 	}
 }

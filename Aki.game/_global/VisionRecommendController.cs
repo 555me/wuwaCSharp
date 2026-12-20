@@ -51,7 +51,7 @@ public class VisionRecommendController : UiControllerBase
 	{
 		PhantomFetterRecommendRequest val = PhantomFetterRecommendRequest.Create();
 		val.RoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)29643, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27718, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -64,7 +64,7 @@ public class VisionRecommendController : UiControllerBase
 	{
 		PhantomAttrRecommendRequest val = PhantomAttrRecommendRequest.Create();
 		val.RoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)18178, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23725, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown

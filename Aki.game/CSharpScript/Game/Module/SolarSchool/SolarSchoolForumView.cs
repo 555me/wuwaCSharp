@@ -109,7 +109,7 @@ public class SolarSchoolForumView : SolarSchoolHideHudViewBase
 		GetExtendToggle(4).CanExecuteChange.Bind((Func<bool>)OnCanLikeChange);
 		if (!(OpenParam is ISolarSchoolForumViewHandler handler))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Forum] 论坛界面打开参数缺失", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Forum] 论坛界面打开参数缺失", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Handler = handler;

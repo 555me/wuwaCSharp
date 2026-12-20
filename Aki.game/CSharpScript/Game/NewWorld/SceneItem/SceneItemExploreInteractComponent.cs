@@ -104,6 +104,10 @@ public class SceneItemExploreInteractComponent : EntityComponent, IStaticVariabl
 
 	private Vector? OverwriteLocation;
 
+	private AActor? OverwriteLocationActor;
+
+	private FVectorDouble RealtimeOverwriteLocation;
+
 	private bool IsForbidByCustomCondition;
 
 	private CustomConditionListener? CustomConditionListener;
@@ -146,7 +150,7 @@ public class SceneItemExploreInteractComponent : EntityComponent, IStaticVariabl
 					string[] array = value.Value.Split(',');
 					if (array.Length != 3)
 					{
-						Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "雕像移动射线检测盒体FloatStatue.BoundSize配置错误,非x,y,z形式", new ReadOnlySpan<(string, object)>(("Value", (object)config.Value)));
+						Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "雕像移动射线检测盒体FloatStatue.BoundSize配置错误,非x,y,z形式", new ReadOnlySpan<(string, object)>(("Value", (object)config.Value)));
 					}
 					else
 					{
@@ -450,6 +454,30 @@ public class SceneItemExploreInteractComponent : EntityComponent, IStaticVariabl
 		StatueTraceDebug = false;
 	}
 
+	public FVectorDouble GetRealtimeLocation()
+	{
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		ActorComp?.ResetLocationCachedTime();
+		if (OverwriteLocationActor == null)
+		{
+			Vector? overwriteLocation = OverwriteLocation;
+			if (overwriteLocation == null)
+			{
+				return ActorComp.ActorLocation;
+			}
+			return overwriteLocation.ToUeVector(false);
+		}
+		if (((UnrealObject)OverwriteLocationActor).IsValid())
+		{
+			RealtimeOverwriteLocation = OverwriteLocationActor.D_K2_GetActorLocation();
+		}
+		return RealtimeOverwriteLocation;
+	}
+
 	public EMechascoutDragType GetUeDragType()
 	{
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
@@ -728,19 +756,27 @@ public class SceneItemExploreInteractComponent : EntityComponent, IStaticVariabl
 
 	private void OnSceneInteractionLoadCompleted()
 	{
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006c: Expected I4, but got Unknown
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Invalid comparison between Unknown and I4
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Expected I4, but got Unknown
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0094: Invalid comparison between Unknown and I4
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
 		if (ActorComp.GetInteractionMainActor() is SceneInteractionActor sceneInteractionActor)
 		{
 			AActor actorByKey = sceneInteractionActor.GetActorByKey("OverwriteLocation");
 			if (actorByKey != null)
 			{
 				OverwriteLocation = Vector.Create((IVector)(object)actorByKey.D_K2_GetActorLocation());
+				if ((int)Config.Option.Type == 0)
+				{
+					OverwriteLocationActor = actorByKey;
+					RealtimeOverwriteLocation = actorByKey.D_K2_GetActorLocation();
+				}
 			}
 		}
 		EExploreSkillInteractType type = Config.Option.Type;
@@ -864,7 +900,7 @@ public class SceneItemExploreInteractComponent : EntityComponent, IStaticVariabl
 			Log instance = Log.Instance;
 			IExploreSkillInteractType option = Config.Option;
 			(string, object) reference = ("PbDataId", ((IExploreSkillPullStatue)((option is IExploreSkillPullStatue) ? option : null)).StatueInteractPointId);
-			instance.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemExploreInteractComponent]雕像交互点挂点数量不正确", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemExploreInteractComponent]雕像交互点挂点数量不正确", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		HangPointDataSet.Clear();
@@ -879,7 +915,7 @@ public class SceneItemExploreInteractComponent : EntityComponent, IStaticVariabl
 				IExploreSkillInteractType option2 = Config.Option;
 				reference2 = ("PbDataId", ((IExploreSkillPullStatue)((option2 is IExploreSkillPullStatue) ? option2 : null)).StatueInteractPointId);
 				buffer[1] = ("PointKey", item);
-				instance2.Error((ELogModule)74, (ELogAuthor)32, "[SceneItemExploreInteractComponent]雕像交互点挂点不存在", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)76, (ELogAuthor)32, "[SceneItemExploreInteractComponent]雕像交互点挂点不存在", (ReadOnlySpan<(string, object)>)buffer);
 				break;
 			}
 			Vector val = Vector.Create((IVector)(object)actorByKey.D_K2_GetActorLocation());
@@ -1402,6 +1438,8 @@ public class SceneItemExploreInteractComponent : EntityComponent, IStaticVariabl
 
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
+		//IL_0384: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0389: Unknown result type (might be due to invalid IL or missing references)
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
 		{
 			return false;
@@ -1553,6 +1591,15 @@ public class SceneItemExploreInteractComponent : EntityComponent, IStaticVariabl
 		{
 			return false;
 		}
+		if (sceneItemExploreInteractComponent.OverwriteLocationActor == null)
+		{
+			OverwriteLocationActor = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)OverwriteLocationActor), "OverwriteLocationActor"))
+		{
+			return false;
+		}
+		RealtimeOverwriteLocation = sceneItemExploreInteractComponent.RealtimeOverwriteLocation;
 		IsForbidByCustomCondition = sceneItemExploreInteractComponent.IsForbidByCustomCondition;
 		if (sceneItemExploreInteractComponent.CustomConditionListener == null)
 		{

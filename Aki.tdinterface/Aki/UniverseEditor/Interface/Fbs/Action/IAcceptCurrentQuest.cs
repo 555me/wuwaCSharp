@@ -8,11 +8,6 @@ public struct IAcceptCurrentQuest : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAcceptCurrentQuest GetRootAsIAcceptCurrentQuest(ByteBuffer _bb)
 	{
 		return GetRootAsIAcceptCurrentQuest(_bb, default);
@@ -34,40 +29,5 @@ public struct IAcceptCurrentQuest : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIAcceptCurrentQuest(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IAcceptCurrentQuest> EndIAcceptCurrentQuest(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAcceptCurrentQuest>(builder.EndTable());
-	}
-
-	public IAcceptCurrentQuestT UnPack()
-	{
-		IAcceptCurrentQuestT acceptCurrentQuestT = new IAcceptCurrentQuestT();
-		UnPackTo(acceptCurrentQuestT);
-		return acceptCurrentQuestT;
-	}
-
-	public void UnPackTo(IAcceptCurrentQuestT _o)
-	{
-	}
-
-	public static Offset<IAcceptCurrentQuest> Pack(FlatBufferBuilder builder, IAcceptCurrentQuestT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIAcceptCurrentQuest(builder);
-		return EndIAcceptCurrentQuest(builder);
 	}
 }

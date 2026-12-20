@@ -47,11 +47,6 @@ public struct IActorParam : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorParam GetRootAsIActorParam(ByteBuffer _bb)
 	{
 		return GetRootAsIActorParam(_bb, default);
@@ -73,67 +68,5 @@ public struct IActorParam : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorParam> CreateIActorParam(FlatBufferBuilder builder, ETipsActorType Type = ETipsActorType.Sphere, ETipsActorColorType ColorType = ETipsActorColorType.Inner, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddColorType(builder, ColorType);
-		AddType(builder, Type);
-		return EndIActorParam(builder);
-	}
-
-	public static void StartIActorParam(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETipsActorType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddColorType(FlatBufferBuilder builder, ETipsActorColorType colorType)
-	{
-		builder.AddByte(1, (byte)colorType, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IActorParam> EndIActorParam(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorParam>(builder.EndTable());
-	}
-
-	public IActorParamT UnPack()
-	{
-		IActorParamT actorParamT = new IActorParamT();
-		UnPackTo(actorParamT);
-		return actorParamT;
-	}
-
-	public void UnPackTo(IActorParamT _o)
-	{
-		_o.Type = Type;
-		_o.ColorType = ColorType;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IActorParam> Pack(FlatBufferBuilder builder, IActorParamT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActorParam(builder, _o.Type, _o.ColorType, _o.NullMask);
 	}
 }

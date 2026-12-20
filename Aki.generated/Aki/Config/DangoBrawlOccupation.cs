@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct DangoBrawlOccupation : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? AccumulateProCache;
+	private Dictionary<int, int>? AccumulateProCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -657,13 +656,7 @@ public struct DangoBrawlOccupation : IFlatbufferObject
 	{
 		if (AccumulateProCache == null)
 		{
-			AccumulateProCache = AccumulateProIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			AccumulateProCache = AccumulateProIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetAccumulateProFrozenDict()
-	{
-		EnsureAccumulateProCacheIfNeeded();
-		return AccumulateProCache;
 	}
 }

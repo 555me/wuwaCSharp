@@ -78,7 +78,7 @@ public class PhantomManageConfigSelectView : UiViewBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("GridType", _003CgridType_003E5__2);
 					buffer[1] = ("路径", _003ClayoutItemPath_003E5__3);
-					instance.Error((ELogModule)210, (ELogAuthor)76, "动态加载筛选格子失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)213, (ELogAuthor)76, "动态加载筛选格子失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{

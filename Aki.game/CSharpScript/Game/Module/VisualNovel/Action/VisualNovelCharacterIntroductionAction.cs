@@ -49,7 +49,7 @@ public sealed class VisualNovelCharacterIntroductionAction : VisualNovelAction
 				}
 				if (visualNovelCharacterIntroductionAction.CharacterId <= 0)
 				{
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "角色介绍配置缺少有效角色 Id", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "角色介绍配置缺少有效角色 Id", default(ReadOnlySpan<(string, object)>));
 				}
 				else if (!visualNovelCharacterIntroductionAction.Context.View.ShowCharacterIntroduction(visualNovelCharacterIntroductionAction.CharacterId))
 				{
@@ -57,7 +57,7 @@ public sealed class VisualNovelCharacterIntroductionAction : VisualNovelAction
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("view", visualNovelCharacterIntroductionAction.Context.View.GetType().Name);
 					buffer[1] = ("characterId", visualNovelCharacterIntroductionAction.CharacterId);
-					instance.Error((ELogModule)353, (ELogAuthor)44, "当前视觉小说界面不支持角色介绍表现", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)356, (ELogAuthor)44, "当前视觉小说界面不支持角色介绍表现", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				else
 				{

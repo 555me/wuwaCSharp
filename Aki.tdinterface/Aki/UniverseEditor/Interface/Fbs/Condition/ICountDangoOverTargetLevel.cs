@@ -47,11 +47,6 @@ public struct ICountDangoOverTargetLevel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICountDangoOverTargetLevel GetRootAsICountDangoOverTargetLevel(ByteBuffer _bb)
 	{
 		return GetRootAsICountDangoOverTargetLevel(_bb, default);
@@ -73,67 +68,5 @@ public struct ICountDangoOverTargetLevel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICountDangoOverTargetLevel> CreateICountDangoOverTargetLevel(FlatBufferBuilder builder, ECheckDangoCultivationProgressType Type = ECheckDangoCultivationProgressType.CountDangoOverTargetLevel, int TargetNumber = 0, int TargetLevel = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTargetLevel(builder, TargetLevel);
-		AddTargetNumber(builder, TargetNumber);
-		AddType(builder, Type);
-		return EndICountDangoOverTargetLevel(builder);
-	}
-
-	public static void StartICountDangoOverTargetLevel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECheckDangoCultivationProgressType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetNumber(FlatBufferBuilder builder, int targetNumber)
-	{
-		builder.AddInt(1, targetNumber, 0);
-	}
-
-	public static void AddTargetLevel(FlatBufferBuilder builder, int targetLevel)
-	{
-		builder.AddInt(2, targetLevel, 0);
-	}
-
-	public static Offset<ICountDangoOverTargetLevel> EndICountDangoOverTargetLevel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICountDangoOverTargetLevel>(builder.EndTable());
-	}
-
-	public ICountDangoOverTargetLevelT UnPack()
-	{
-		ICountDangoOverTargetLevelT countDangoOverTargetLevelT = new ICountDangoOverTargetLevelT();
-		UnPackTo(countDangoOverTargetLevelT);
-		return countDangoOverTargetLevelT;
-	}
-
-	public void UnPackTo(ICountDangoOverTargetLevelT _o)
-	{
-		_o.Type = Type;
-		_o.TargetNumber = TargetNumber;
-		_o.TargetLevel = TargetLevel;
-	}
-
-	public static Offset<ICountDangoOverTargetLevel> Pack(FlatBufferBuilder builder, ICountDangoOverTargetLevelT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateICountDangoOverTargetLevel(builder, _o.Type, _o.TargetNumber, _o.TargetLevel);
 	}
 }

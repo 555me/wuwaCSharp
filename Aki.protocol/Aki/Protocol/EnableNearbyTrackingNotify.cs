@@ -13,13 +13,13 @@ public sealed class EnableNearbyTrackingNotify : IMessage<EnableNearbyTrackingNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdsFieldNumber = 5;
+	public const int EntityIdsFieldNumber = 9;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(42u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(74u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
-	public const int IsEnableFieldNumber = 8;
+	public const int IsEnableFieldNumber = 1;
 
 	private bool isEnable_;
 
@@ -142,12 +142,12 @@ public sealed class EnableNearbyTrackingNotify : IMessage<EnableNearbyTrackingNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (IsEnable)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsEnable);
 		}
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class EnableNearbyTrackingNotify : IMessage<EnableNearbyTrackingNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-			case 42u:
-				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
-				break;
-			case 64u:
+			case 8u:
 				IsEnable = input.ReadBool();
+				break;
+			case 72u:
+			case 74u:
+				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
 				break;
 			}
 		}

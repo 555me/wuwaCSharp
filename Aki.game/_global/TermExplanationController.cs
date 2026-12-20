@@ -121,7 +121,7 @@ public class TermExplanationController : ControllerBase
 		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
 		if (GetIdByUiText(uiText) != 0)
 		{
-			Log.Instance.Warn((ELogModule)267, (ELogAuthor)75, "术语解释文本控件注册失败: 控件重复注册", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)270, (ELogAuthor)75, "术语解释文本控件注册失败: 控件重复注册", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		OnAddGroup(group);
@@ -153,7 +153,7 @@ public class TermExplanationController : ControllerBase
 		AActor owner = ((UActorComponent)uiText).GetOwner();
 		((AUIBaseActor)((owner is AUIBaseActor) ? owner : null)).OnPreDestroyed.Add((Action<AActor>)((AActor? _) =>
 		{
-			Log.Instance.Info((ELogModule)267, (ELogAuthor)75, "存在文本控件销毁前未解注册!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)270, (ELogAuthor)75, "存在文本控件销毁前未解注册!", default(ReadOnlySpan<(string, object)>));
 			UnRegisterTextHyperlink(uiText);
 		}));
 		EventSystem.Instance.Emit(EEventName.OnTermExplanationRegisteredTextContentChange, (IReadOnlyList<int>)new _003C_003Ez__ReadOnlySingleElementList<int>(handle.Id));
@@ -169,7 +169,7 @@ public class TermExplanationController : ControllerBase
 		int idByUiText = GetIdByUiText(uiText);
 		if (idByUiText == 0)
 		{
-			Log.Instance.Info((ELogModule)267, (ELogAuthor)75, "解注册失败: 未注册的text控件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)270, (ELogAuthor)75, "解注册失败: 未注册的text控件", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -181,7 +181,7 @@ public class TermExplanationController : ControllerBase
 	{
 		if (!RegistryMap.TryGetValue(id, out TermTextRegistryHandle value))
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "解注册失败: 不存在此id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "解注册失败: 不存在此id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return;
 		}
 		OnRemoveGroup(value.Group);
@@ -195,7 +195,7 @@ public class TermExplanationController : ControllerBase
 		int idByUiText = GetIdByUiText(uiText);
 		if (idByUiText == 0)
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "设置启禁用失败: 未注册的text控件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "设置启禁用失败: 未注册的text控件", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -207,7 +207,7 @@ public class TermExplanationController : ControllerBase
 	{
 		if (!RegistryMap.TryGetValue(id, out TermTextRegistryHandle value))
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "设置启禁用失败: 不存在此id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "设置启禁用失败: 不存在此id", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		else if (value.Enable != enable)
 		{
@@ -220,18 +220,18 @@ public class TermExplanationController : ControllerBase
 		int idByUiText = GetIdByUiText(uiText);
 		if (idByUiText == 0)
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "术语解释打开失败: 未注册的text控件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "术语解释打开失败: 未注册的text控件", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!RegistryMap.TryGetValue(idByUiText, out TermTextRegistryHandle value))
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "术语解释打开失败: 不存在此id", new ReadOnlySpan<(string, object)>(("id", (object)idByUiText)));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "术语解释打开失败: 不存在此id", new ReadOnlySpan<(string, object)>(("id", (object)idByUiText)));
 			return false;
 		}
 		List<string> list = ParseText2HyperLinkList(uiText.text);
 		if (list.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "术语解释打开失败: 文本中无超链接", new ReadOnlySpan<(string, object)>(("id", (object)idByUiText)));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "术语解释打开失败: 文本中无超链接", new ReadOnlySpan<(string, object)>(("id", (object)idByUiText)));
 			return false;
 		}
 		return OpenTermExplanationViewImp(value, list[0]);
@@ -255,12 +255,12 @@ public class TermExplanationController : ControllerBase
 		}
 		if (list.Count == 0 || termTextRegistryHandle == null)
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "术语解释打开失败: 当前文本中无超链接", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "术语解释打开失败: 当前文本中无超链接", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!termTextRegistryHandle.Enable)
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "术语解释打开失败: 当前文本术语功能已被手动设为失效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "术语解释打开失败: 当前文本术语功能已被手动设为失效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		termTextRegistryHandle.NeedHighlight = false;
@@ -367,7 +367,7 @@ public class TermExplanationController : ControllerBase
 		}
 		if (num == -1)
 		{
-			Log.Instance.Warn((ELogModule)267, (ELogAuthor)75, "术语解释组不存在: ", new ReadOnlySpan<(string, object)>(("Group", (object)inGroup)));
+			Log.Instance.Warn((ELogModule)270, (ELogAuthor)75, "术语解释组不存在: ", new ReadOnlySpan<(string, object)>(("Group", (object)inGroup)));
 			return;
 		}
 		CurGroup = inGroup;
@@ -488,12 +488,12 @@ public class TermExplanationController : ControllerBase
 	{
 		if (!int.TryParse(hyperLink, out var result))
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "超链接id无法转换为数字id", new ReadOnlySpan<(string, object)>(("Id", (object)hyperLink)));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "超链接id无法转换为数字id", new ReadOnlySpan<(string, object)>(("Id", (object)hyperLink)));
 			return false;
 		}
 		if (!ConfigTermConfigById.GetConfig(result, true).HasValue)
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "词条未在表s.术语中注册", new ReadOnlySpan<(string, object)>(("词条", (object)hyperLink)));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "词条未在表s.术语中注册", new ReadOnlySpan<(string, object)>(("词条", (object)hyperLink)));
 			return false;
 		}
 		return true;
@@ -515,7 +515,7 @@ public class TermExplanationController : ControllerBase
 		{
 			if (handle.AttachDir != ETermExplanationViewAttachDirection.Left && handle.AttachDir != ETermExplanationViewAttachDirection.Right)
 			{
-				Log.Instance.Warn((ELogModule)267, (ELogAuthor)75, "界面吸附失败: 吸附方向与界面类型不匹配", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)270, (ELogAuthor)75, "界面吸附失败: 吸附方向与界面类型不匹配", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			int num = ((handle.AttachDir != ETermExplanationViewAttachDirection.Left) ? 1 : (-1));
@@ -548,7 +548,7 @@ public class TermExplanationController : ControllerBase
 		{
 			if (handle.AttachDir != ETermExplanationViewAttachDirection.Up && handle.AttachDir != ETermExplanationViewAttachDirection.Down)
 			{
-				Log.Instance.Warn((ELogModule)267, (ELogAuthor)75, "界面吸附失败: 吸附方向与界面类型不匹配", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)270, (ELogAuthor)75, "界面吸附失败: 吸附方向与界面类型不匹配", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			int num = ((handle.AttachDir == ETermExplanationViewAttachDirection.Up) ? 1 : (-1));
@@ -593,7 +593,7 @@ public class TermExplanationController : ControllerBase
 		Nullable config = ConfigTermExplanationViewStyleById.GetConfig((int)style, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)267, (ELogAuthor)75, "术语解释风格化配置不存在: ", new ReadOnlySpan<(string, object)>(("id", (object)style)));
+			Log.Instance.Error((ELogModule)270, (ELogAuthor)75, "术语解释风格化配置不存在: ", new ReadOnlySpan<(string, object)>(("id", (object)style)));
 			return Type2ViewName[type];
 		}
 		TermExplanationViewStyle value = config.Value;

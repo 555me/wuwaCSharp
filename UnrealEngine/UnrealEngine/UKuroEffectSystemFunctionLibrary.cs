@@ -432,6 +432,9 @@ public class UKuroEffectSystemFunctionLibrary : UBlueprintFunctionLibrary, IUnre
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public static extern void DebugPrintAllErrorEffects();
 
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	public static extern void CommitNiagaraPostPhysics(float DeltaSeconds);
+
 	public static void CollectMaterialVectorCurve(int Id, FName Key, in FKuroCurveVector? Value)
 	{
 		__CollectMaterialVectorCurve_Internal(Id, Key, (Value ?? new FKuroCurveVector()).NativePtr);

@@ -1,15 +1,8 @@
 using System;
-using System.Collections.Generic;
 
-public class FloroRanchEntityCreateData
+public class FloroRanchEntityCreateData(EFloroRanchEntityType entityType, (Type ComponentType, Func<FloroRanchEntityComponentBase> Ctor)[] components)
 {
-	public EFloroRanchEntityType EntityType;
+	public EFloroRanchEntityType EntityType = entityType;
 
-	public List<(Type ComponentType, Func<FloroRanchEntityComponentBase> Ctor)> Components;
-
-	public FloroRanchEntityCreateData(EFloroRanchEntityType entityType, List<(Type ComponentType, Func<FloroRanchEntityComponentBase> Ctor)> components)
-	{
-		EntityType = entityType;
-		Components = components;
-	}
+	public (Type ComponentType, Func<FloroRanchEntityComponentBase> Ctor)[] Components = components;
 }

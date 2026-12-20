@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using Aki.Config;
 using Aki.Protocol;
-using CSharpScript.Game.Common;
 
 public class QuestReviewNodeData(QuestReviewNode config)
 {
@@ -148,22 +146,11 @@ public class QuestReviewNodeData(QuestReviewNode config)
 	{
 		get
 		{
-			Dictionary<int, bool> player = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim);
-			if (player != null && player.TryGetValue(Id, out var value))
-			{
-				return value;
-			}
-			return true;
+			return QuestReviewModel.Instance.GetNodeFirstTimeShow(Id);
 		}
 		set
 		{
-			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim);
-			if (dictionary == null)
-			{
-				dictionary = new Dictionary<int, bool>();
-			}
-			dictionary[Id] = value;
-			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewNodeUnlockAnim, dictionary);
+			QuestReviewModel.Instance.SetNodeFirstTimeShow(Id, value);
 		}
 	}
 
@@ -171,22 +158,11 @@ public class QuestReviewNodeData(QuestReviewNode config)
 	{
 		get
 		{
-			Dictionary<int, bool> player = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewNodeRedDot);
-			if (player != null && player.TryGetValue(Id, out var value))
-			{
-				return value;
-			}
-			return true;
+			return QuestReviewModel.Instance.GetNodeRedDot(Id);
 		}
 		set
 		{
-			Dictionary<int, bool> dictionary = LocalStorage.GetPlayer<Dictionary<int, bool>>(ELocalStoragePlayerKey.QuestReviewNodeRedDot);
-			if (dictionary == null)
-			{
-				dictionary = new Dictionary<int, bool>();
-			}
-			dictionary[Id] = value;
-			LocalStorage.SetPlayer(ELocalStoragePlayerKey.QuestReviewNodeRedDot, dictionary);
+			QuestReviewModel.Instance.SetNodeRedDot(Id, value);
 		}
 	}
 

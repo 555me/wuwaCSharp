@@ -117,7 +117,7 @@ public class BoardFillStrategy
 			Nullable fillRulesConfig = MatchThreeConfig.Instance.GetFillRulesConfig(num);
 			if (!fillRulesConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)346, (ELogAuthor)88, "填充规则配置缺失: MatchThreeFillRules", new ReadOnlySpan<(string, object)>(("Id", (object)num)));
+				Log.Instance.Error((ELogModule)349, (ELogAuthor)88, "填充规则配置缺失: MatchThreeFillRules", new ReadOnlySpan<(string, object)>(("Id", (object)num)));
 				continue;
 			}
 			MatchThreeFillRules value = fillRulesConfig.Value;
@@ -129,7 +129,7 @@ public class BoardFillStrategy
 				ref(string, object) reference = ref buffer[1];
 				value = fillRulesConfig.Value;
 				reference = ("Count", value.Count);
-				instance.Error((ELogModule)346, (ELogAuthor)88, "填充规则 Count 非法（须 >0），跳过该档", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)349, (ELogAuthor)88, "填充规则 Count 非法（须 >0），跳过该档", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			EPieceType[] array = DefaultPool;

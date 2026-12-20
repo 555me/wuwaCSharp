@@ -11,7 +11,7 @@ public sealed class MotorDecalUpdateNotify : IMessage<MotorDecalUpdateNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskFieldNumber = 2;
+	public const int TaskFieldNumber = 12;
 
 	private ConditionTask task_;
 
@@ -126,7 +126,7 @@ public sealed class MotorDecalUpdateNotify : IMessage<MotorDecalUpdateNotify>, I
 	{
 		if (task_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)Task);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MotorDecalUpdateNotify : IMessage<MotorDecalUpdateNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 98)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

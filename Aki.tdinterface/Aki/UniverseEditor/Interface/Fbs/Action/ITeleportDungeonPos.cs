@@ -35,11 +35,6 @@ public struct ITeleportDungeonPos : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITeleportDungeonPos GetRootAsITeleportDungeonPos(ByteBuffer _bb)
 	{
 		return GetRootAsITeleportDungeonPos(_bb, default);
@@ -61,68 +56,5 @@ public struct ITeleportDungeonPos : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ITeleportDungeonPos> CreateITeleportDungeonPos(FlatBufferBuilder builder, int DungeonId = 0, Offset<IVectorInfo> TeleportPosOffset = default(Offset<IVectorInfo>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTeleportPos(builder, TeleportPosOffset);
-		AddDungeonId(builder, DungeonId);
-		return EndITeleportDungeonPos(builder);
-	}
-
-	public static void StartITeleportDungeonPos(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddDungeonId(FlatBufferBuilder builder, int dungeonId)
-	{
-		builder.AddInt(0, dungeonId, 0);
-	}
-
-	public static void AddTeleportPos(FlatBufferBuilder builder, Offset<IVectorInfo> teleportPosOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, teleportPosOffset.Value, 0);
-	}
-
-	public static Offset<ITeleportDungeonPos> EndITeleportDungeonPos(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITeleportDungeonPos>(builder.EndTable());
-	}
-
-	public ITeleportDungeonPosT UnPack()
-	{
-		ITeleportDungeonPosT teleportDungeonPosT = new ITeleportDungeonPosT();
-		UnPackTo(teleportDungeonPosT);
-		return teleportDungeonPosT;
-	}
-
-	public void UnPackTo(ITeleportDungeonPosT _o)
-	{
-		_o.DungeonId = DungeonId;
-		_o.TeleportPos = (TeleportPos.HasValue ? TeleportPos.Value.UnPack() : null);
-	}
-
-	public static Offset<ITeleportDungeonPos> Pack(FlatBufferBuilder builder, ITeleportDungeonPosT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVectorInfo> teleportPosOffset = ((_o.TeleportPos == null) ? default(Offset<IVectorInfo>) : IVectorInfo.Pack(builder, _o.TeleportPos));
-		return CreateITeleportDungeonPos(builder, _o.DungeonId, teleportPosOffset);
 	}
 }

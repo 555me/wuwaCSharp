@@ -373,11 +373,89 @@ public struct DeviceRenderFeature : IFlatbufferObject
 		}
 	}
 
-	public string OtherCommand
+	public int Grass30CullDistance
 	{
 		get
 		{
 			int num = __p.__offset(60);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int Grass30CullDistanceMax
+	{
+		get
+		{
+			int num = __p.__offset(62);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int FarCullDistanceMin
+	{
+		get
+		{
+			int num = __p.__offset(64);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int FarCullDistanceMinMax
+	{
+		get
+		{
+			int num = __p.__offset(66);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int FarCullDistanceMax
+	{
+		get
+		{
+			int num = __p.__offset(68);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public int FarCullDistanceMaxMax
+	{
+		get
+		{
+			int num = __p.__offset(70);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.bb.GetInt(num + __p.bb_pos);
+		}
+	}
+
+	public string OtherCommand
+	{
+		get
+		{
+			int num = __p.__offset(72);
 			if (num == 0)
 			{
 				return null;
@@ -416,11 +494,11 @@ public struct DeviceRenderFeature : IFlatbufferObject
 
 	public Span<byte> GetOtherCommandBytes()
 	{
-		return __p.__vector_as_span<byte>(60, 1);
+		return __p.__vector_as_span<byte>(72, 1);
 	}
 
 	public byte[] GetOtherCommandArray()
 	{
-		return __p.__vector_as_array<byte>(60) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(72) ?? Array.Empty<byte>();
 	}
 }

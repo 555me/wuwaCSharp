@@ -11,11 +11,11 @@ public sealed class QuestBranchSelectRequest : IMessage<QuestBranchSelectRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BranchPageIdFieldNumber = 13;
+	public const int BranchPageIdFieldNumber = 4;
 
 	private int branchPageId_;
 
-	public const int BranchIdFieldNumber = 6;
+	public const int BranchIdFieldNumber = 7;
 
 	private int branchId_;
 
@@ -151,15 +151,15 @@ public sealed class QuestBranchSelectRequest : IMessage<QuestBranchSelectRequest
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BranchId != 0)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteInt32(BranchId);
-		}
 		if (BranchPageId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(BranchPageId);
+		}
+		if (BranchId != 0)
+		{
+			output.WriteRawTag((byte)56);
+			output.WriteInt32(BranchId);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class QuestBranchSelectRequest : IMessage<QuestBranchSelectRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
-				BranchId = input.ReadInt32();
-				break;
-			case 104u:
+			case 32u:
 				BranchPageId = input.ReadInt32();
+				break;
+			case 56u:
+				BranchId = input.ReadInt32();
 				break;
 			}
 		}

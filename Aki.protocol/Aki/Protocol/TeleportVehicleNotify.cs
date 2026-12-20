@@ -13,39 +13,39 @@ public sealed class TeleportVehicleNotify : IMessage<TeleportVehicleNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LocationFieldNumber = 13;
+	public const int LocationFieldNumber = 5;
 
 	private Vector location_;
 
-	public const int RotationFieldNumber = 8;
+	public const int RotationFieldNumber = 11;
 
 	private Rotator rotation_;
 
-	public const int ReasonFieldNumber = 3;
+	public const int ReasonFieldNumber = 6;
 
 	private TeleportReason reason_;
 
-	public const int PsgPlayerIdsFieldNumber = 14;
+	public const int PsgPlayerIdsFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_psgPlayerIds_codec = FieldCodec.ForInt32(114u);
+	private static readonly FieldCodec<int> _repeated_psgPlayerIds_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> psgPlayerIds_ = new RepeatedField<int>();
 
-	public const int PsgEntityIdsFieldNumber = 10;
+	public const int PsgEntityIdsFieldNumber = 14;
 
-	private static readonly FieldCodec<long> _repeated_psgEntityIds_codec = FieldCodec.ForInt64(82u);
+	private static readonly FieldCodec<long> _repeated_psgEntityIds_codec = FieldCodec.ForInt64(114u);
 
 	private readonly RepeatedField<long> psgEntityIds_ = new RepeatedField<long>();
 
-	public const int VehicleFieldNumber = 4;
+	public const int VehicleFieldNumber = 12;
 
 	private long vehicle_;
 
-	public const int NoLoadingFieldNumber = 7;
+	public const int NoLoadingFieldNumber = 13;
 
 	private bool noLoading_;
 
-	public const int TransitionOptionFieldNumber = 5;
+	public const int TransitionOptionFieldNumber = 4;
 
 	private TransitionOptionPb transitionOption_;
 
@@ -293,37 +293,37 @@ public sealed class TeleportVehicleNotify : IMessage<TeleportVehicleNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Reason != TeleportReason.Transfer)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)Reason);
-		}
-		if (Vehicle != 0L)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(Vehicle);
-		}
 		if (transitionOption_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)TransitionOption);
 		}
-		if (NoLoading)
+		if (location_ != null)
 		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(NoLoading);
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)Location);
+		}
+		if (Reason != TeleportReason.Transfer)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)Reason);
 		}
 		if (rotation_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Rotation);
 		}
-		psgEntityIds_.WriteTo(ref output, _repeated_psgEntityIds_codec);
-		if (location_ != null)
+		if (Vehicle != 0L)
 		{
-			output.WriteRawTag((byte)106);
-			output.WriteMessage((IMessage)(object)Location);
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(Vehicle);
 		}
+		if (NoLoading)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(NoLoading);
+		}
+		psgEntityIds_.WriteTo(ref output, _repeated_psgEntityIds_codec);
 		psgPlayerIds_.WriteTo(ref output, _repeated_psgPlayerIds_codec);
 		if (_unknownFields != null)
 		{
@@ -437,42 +437,42 @@ public sealed class TeleportVehicleNotify : IMessage<TeleportVehicleNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				Reason = (TeleportReason)input.ReadEnum();
-				break;
-			case 32u:
-				Vehicle = input.ReadInt64();
-				break;
-			case 42u:
+			case 34u:
 				if (transitionOption_ == null)
 				{
 					TransitionOption = new TransitionOptionPb();
 				}
 				input.ReadMessage((IMessage)(object)TransitionOption);
 				break;
-			case 56u:
-				NoLoading = input.ReadBool();
-				break;
-			case 66u:
-				if (rotation_ == null)
-				{
-					Rotation = new Rotator();
-				}
-				input.ReadMessage((IMessage)(object)Rotation);
-				break;
-			case 80u:
-			case 82u:
-				psgEntityIds_.AddEntriesFrom(ref input, _repeated_psgEntityIds_codec);
-				break;
-			case 106u:
+			case 42u:
 				if (location_ == null)
 				{
 					Location = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)Location);
 				break;
+			case 48u:
+				Reason = (TeleportReason)input.ReadEnum();
+				break;
+			case 90u:
+				if (rotation_ == null)
+				{
+					Rotation = new Rotator();
+				}
+				input.ReadMessage((IMessage)(object)Rotation);
+				break;
+			case 96u:
+				Vehicle = input.ReadInt64();
+				break;
+			case 104u:
+				NoLoading = input.ReadBool();
+				break;
 			case 112u:
 			case 114u:
+				psgEntityIds_.AddEntriesFrom(ref input, _repeated_psgEntityIds_codec);
+				break;
+			case 120u:
+			case 122u:
 				psgPlayerIds_.AddEntriesFrom(ref input, _repeated_psgPlayerIds_codec);
 				break;
 			}

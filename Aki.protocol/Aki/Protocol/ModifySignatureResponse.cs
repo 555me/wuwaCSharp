@@ -11,11 +11,11 @@ public sealed class ModifySignatureResponse : IMessage<ModifySignatureResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SignatureFieldNumber = 10;
+	public const int SignatureFieldNumber = 14;
 
 	private string signature_ = "";
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
@@ -153,12 +153,12 @@ public sealed class ModifySignatureResponse : IMessage<ModifySignatureResponse>,
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (Signature.Length != 0)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)114);
 			output.WriteString(Signature);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class ModifySignatureResponse : IMessage<ModifySignatureResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 114u:
 				Signature = input.ReadString();
 				break;
 			}

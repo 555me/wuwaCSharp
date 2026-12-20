@@ -13,7 +13,7 @@ public sealed class RecallQuestGiveUpNotify : IMessage<RecallQuestGiveUpNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallQuestIdFieldNumber = 14;
+	public const int RecallQuestIdFieldNumber = 11;
 
 	private int recallQuestId_;
 
@@ -21,9 +21,9 @@ public sealed class RecallQuestGiveUpNotify : IMessage<RecallQuestGiveUpNotify>,
 
 	private long treeIncId_;
 
-	public const int FlowIncIdsFieldNumber = 7;
+	public const int FlowIncIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<long> _repeated_flowIncIds_codec = FieldCodec.ForInt64(58u);
+	private static readonly FieldCodec<long> _repeated_flowIncIds_codec = FieldCodec.ForInt64(66u);
 
 	private readonly RepeatedField<long> flowIncIds_ = new RepeatedField<long>();
 
@@ -170,15 +170,15 @@ public sealed class RecallQuestGiveUpNotify : IMessage<RecallQuestGiveUpNotify>,
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		flowIncIds_.WriteTo(ref output, _repeated_flowIncIds_codec);
+		if (RecallQuestId != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(RecallQuestId);
+		}
 		if (TreeIncId != 0L)
 		{
 			output.WriteRawTag((byte)96);
 			output.WriteInt64(TreeIncId);
-		}
-		if (RecallQuestId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(RecallQuestId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,15 +245,15 @@ public sealed class RecallQuestGiveUpNotify : IMessage<RecallQuestGiveUpNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-			case 58u:
+			case 64u:
+			case 66u:
 				flowIncIds_.AddEntriesFrom(ref input, _repeated_flowIncIds_codec);
+				break;
+			case 88u:
+				RecallQuestId = input.ReadInt32();
 				break;
 			case 96u:
 				TreeIncId = input.ReadInt64();
-				break;
-			case 112u:
-				RecallQuestId = input.ReadInt32();
 				break;
 			}
 		}

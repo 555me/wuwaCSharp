@@ -78,7 +78,7 @@ public class PlotBlendController : ControllerBase
 				}
 				else if (PlotModel.Instance.IsBlendProcessing)
 				{
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] Blend 已在进行中，跳过新请求", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] Blend 已在进行中，跳过新请求", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else if (plotBlendController.CurrentBlendInfo == null)
@@ -91,7 +91,7 @@ public class PlotBlendController : ControllerBase
 					_003Centity_003E5__2 = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
 					if (_003Centity_003E5__2 == null)
 					{
-						Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] TryExecuteBlend: 当前角色不存在", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] TryExecuteBlend: 当前角色不存在", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 					else
@@ -104,7 +104,7 @@ public class PlotBlendController : ControllerBase
 							_003CblendType_003E5__5 = plotBlendController.CurrentBlendInfo.BlendType;
 							goto IL_013f;
 						}
-						Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] TryExecuteBlend: animInstance不存在", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] TryExecuteBlend: animInstance不存在", default(ReadOnlySpan<(string, object)>));
 						result = false;
 					}
 				}
@@ -120,7 +120,7 @@ public class PlotBlendController : ControllerBase
 						num = (_003C_003E1__state = -1);
 						goto IL_0229;
 					}
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[PlotBlend] 开始执行Blend操作", new ReadOnlySpan<(string, object)>(("type", (object)_003CblendType_003E5__5.Type)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[PlotBlend] 开始执行Blend操作", new ReadOnlySpan<(string, object)>(("type", (object)_003CblendType_003E5__5.Type)));
 					if ((int)_003CblendType_003E5__5.Type != 1)
 					{
 						goto IL_027d;
@@ -149,7 +149,7 @@ public class PlotBlendController : ControllerBase
 					val.GetResult();
 					goto IL_0231;
 					IL_02f0:
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[PlotBlend] Blend操作执行完成", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[PlotBlend] Blend操作执行完成", default(ReadOnlySpan<(string, object)>));
 					plotBlendController.ClearBlendData();
 					result = true;
 					goto end_IL_013f;
@@ -159,7 +159,7 @@ public class PlotBlendController : ControllerBase
 						_003CanimPath_003E5__6 = null;
 						goto IL_027d;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] 动画资源预加载失败", new ReadOnlySpan<(string, object)>(("path", (object)_003CanimPath_003E5__6)));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] 动画资源预加载失败", new ReadOnlySpan<(string, object)>(("path", (object)_003CanimPath_003E5__6)));
 					result = false;
 					goto end_IL_013f;
 					IL_027d:
@@ -174,13 +174,13 @@ public class PlotBlendController : ControllerBase
 						plotBlendController.ExecuteAnimSequenceBlend(_003CanimInstance_003E5__4, _003CblendType_003E5__5);
 						goto IL_02f0;
 					}
-					Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] TryExecuteBlend: 未知的BlendType", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] TryExecuteBlend: 未知的BlendType", default(ReadOnlySpan<(string, object)>));
 					result = false;
 					end_IL_013f:;
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.Error((ELogModule)112, (ELogAuthor)7, "[PlotBlend] TryExecuteBlend 执行失败", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
+					Log.Instance.Error((ELogModule)115, (ELogAuthor)7, "[PlotBlend] TryExecuteBlend 执行失败", new ReadOnlySpan<(string, object)>(("error", (object)ex.ToString())));
 					plotBlendController.ClearBlendData();
 					result = false;
 				}
@@ -395,7 +395,7 @@ public class PlotBlendController : ControllerBase
 		foreach (KeyValuePair<string, CustomPromise<bool>> preloadPromise in PreloadPromises)
 		{
 			preloadPromise.Value.SetResult(false);
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[PlotBlend] 取消预加载Promise", new ReadOnlySpan<(string, object)>(("path", (object)preloadPromise.Key)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[PlotBlend] 取消预加载Promise", new ReadOnlySpan<(string, object)>(("path", (object)preloadPromise.Key)));
 		}
 		PreloadPromises.Clear();
 		return true;
@@ -412,7 +412,7 @@ public class PlotBlendController : ControllerBase
 
 	protected override bool OnLeaveLevel()
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[PlotBlend] PlotBlendController 离开关卡", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[PlotBlend] PlotBlendController 离开关卡", default(ReadOnlySpan<(string, object)>));
 		PlotModel.Instance.IsBlendProcessing = false;
 		ClearProtectTime();
 		ClearAnimEndTimer();
@@ -426,7 +426,7 @@ public class PlotBlendController : ControllerBase
 
 	protected override bool OnChangeMode()
 	{
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[PlotBlend] PlotBlendController 改变模式", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[PlotBlend] PlotBlendController 改变模式", default(ReadOnlySpan<(string, object)>));
 		return true;
 	}
 
@@ -450,7 +450,7 @@ public class PlotBlendController : ControllerBase
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] SetupInfo: 未知的BlendType", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] SetupInfo: 未知的BlendType", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -476,7 +476,7 @@ public class PlotBlendController : ControllerBase
 			else
 			{
 				preloadPromise.SetResult(false);
-				Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] 动画资源预加载失败", new ReadOnlySpan<(string, object)>(("path", (object)animPath)));
+				Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] 动画资源预加载失败", new ReadOnlySpan<(string, object)>(("path", (object)animPath)));
 			}
 		}), 100, "js_undefined");
 	}
@@ -490,7 +490,7 @@ public class PlotBlendController : ControllerBase
 		//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
 		if (animComp == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] ExecuteStateMachineBlend: animComp不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] ExecuteStateMachineBlend: animComp不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CharacterMoveComponent component = ((Entity)entity).GetComponent<CharacterMoveComponent>();
@@ -563,7 +563,7 @@ public class PlotBlendController : ControllerBase
 			}
 			break;
 		default:
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] ExecuteStateMachineBlend: 未知的状态", new ReadOnlySpan<(string, object)>(("state", (object)targetState)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] ExecuteStateMachineBlend: 未知的状态", new ReadOnlySpan<(string, object)>(("state", (object)targetState)));
 			break;
 		}
 	}
@@ -585,12 +585,12 @@ public class PlotBlendController : ControllerBase
 		PreloadedAnimationAssets.TryGetValue(animSequence, out UAnimSequence value);
 		if (value == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] ExecuteAnimSequenceBlend: 动画资源未预加载", new ReadOnlySpan<(string, object)>(("path", (object)animSequence)));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] ExecuteAnimSequenceBlend: 动画资源未预加载", new ReadOnlySpan<(string, object)>(("path", (object)animSequence)));
 			return;
 		}
 		if (animInstance == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] ExecuteAnimSequenceBlend: AnimInstance不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] ExecuteAnimSequenceBlend: AnimInstance不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (animInstance != null)
@@ -644,22 +644,22 @@ public class PlotBlendController : ControllerBase
 		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
 		if (!PlotModel.Instance.IsBlendProcessing)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] 没有正在进行的BlendOut操作", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] 没有正在进行的BlendOut操作", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UnBindInputActions();
 		UnBindInputAxes();
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[PlotBlend] 结束BlendOut姿势切换", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[PlotBlend] 结束BlendOut姿势切换", default(ReadOnlySpan<(string, object)>));
 		WorldEntity worldEntity = SceneTeamModel.Instance.GetCurrentEntity?.Entity;
 		if (worldEntity == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] EndBlendOutSwitchPose: 当前角色不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] EndBlendOutSwitchPose: 当前角色不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UAnimInstance val = ((Entity)worldEntity).GetComponent<CharacterAnimationComponent>()?.MainAnimInstance;
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)112, (ELogAuthor)7, "[PlotBlend] EndBlendOutSwitchPose: animInstance不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)115, (ELogAuthor)7, "[PlotBlend] EndBlendOutSwitchPose: animInstance不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		val.StopSlotAnimation(0.1f, SequenceDefine.DEFAULT_SEQ_SLOT);
@@ -730,7 +730,7 @@ public class PlotBlendController : ControllerBase
 		CurrentBlendInfo = null;
 		TriggerSourceId = null;
 		SetupInfoExecuted = false;
-		Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "[PlotBlend] 手动清理Blend信息", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "[PlotBlend] 手动清理Blend信息", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void BindInputActions(string[]? actionNames = null)

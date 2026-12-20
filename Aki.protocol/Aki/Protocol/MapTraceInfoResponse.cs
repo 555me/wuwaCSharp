@@ -13,13 +13,13 @@ public sealed class MapTraceInfoResponse : IMessage<MapTraceInfoResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 2;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int MarkIdListFieldNumber = 5;
+	public const int MarkIdListFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_markIdList_codec = FieldCodec.ForInt32(42u);
+	private static readonly FieldCodec<int> _repeated_markIdList_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> markIdList_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class MapTraceInfoResponse : IMessage<MapTraceInfoResponse>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		markIdList_.WriteTo(ref output, _repeated_markIdList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
-		markIdList_.WriteTo(ref output, _repeated_markIdList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -206,11 +206,11 @@ public sealed class MapTraceInfoResponse : IMessage<MapTraceInfoResponse>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 40u:
-			case 42u:
+			case 18u:
 				markIdList_.AddEntriesFrom(ref input, _repeated_markIdList_codec);
+				break;
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

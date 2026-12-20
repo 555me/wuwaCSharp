@@ -464,7 +464,8 @@ public static class IActionDefine
 		{
 			["待机"] = "关卡.Common.表现.鱼群.待机",
 			["跟随玩家"] = "关卡.Common.表现.鱼群.跟随玩家",
-			["样条巡逻"] = "关卡.Common.表现.鱼群.样条巡逻"
+			["样条巡逻"] = "关卡.Common.表现.鱼群.样条巡逻",
+			["销毁"] = "关卡.Common.表现.鱼群.销毁"
 		}
 	};
 
@@ -487,10 +488,39 @@ public static class IActionDefine
 		["[EExploreSkillType.SummonMotorcyclePark]"] = "摩托召唤-停靠",
 		["[EExploreSkillType.MotorcycleCruise]"] = "摩托巡航",
 		["[EExploreSkillType.MotorcycleHook]"] = "摩托钩锁-定点无人机",
-		["[EExploreSkillType.MotorcycleCollect]"] = "摩托钩锁-采集"
+		["[EExploreSkillType.MotorcycleCollect]"] = "摩托钩锁-采集",
+		["[EExploreSkillType.MechStuntHook]"] = "机甲特技-钩锁",
+		["[EExploreSkillType.MechBurrowStunt]"] = "机甲特技-钻洞特技",
+		["[EExploreSkillType.MechRemoteCollect]"] = "机甲远程采集"
 	};
 
 	public static readonly IReadOnlyDictionary<EInstrumentType, string> InstrumentTypeCnMap = new Dictionary<EInstrumentType, string> { [EInstrumentType.ChineseZither] = "古琴" };
+
+	public static readonly IReadOnlyDictionary<ECharacterDtLoadType, string> CharacterLoadTypeNameByValue = new Dictionary<ECharacterDtLoadType, string>
+	{
+		[ECharacterDtLoadType.Common] = "通用",
+		[ECharacterDtLoadType.Roguelike] = "肉鸽",
+		[ECharacterDtLoadType.AiCharacter] = "Ai角色",
+		[ECharacterDtLoadType.KanteleilaSpecialPlay] = "坎特蕾拉特殊玩法",
+		[ECharacterDtLoadType.MainlineBookPageInstance] = "主线书页副本2.4",
+		[ECharacterDtLoadType.TowerDefenseItem] = "塔防道具2.6",
+		[ECharacterDtLoadType.PhotographActivity] = "拍照活动2.7",
+		[ECharacterDtLoadType.Survivors] = "幸存者2.7",
+		[ECharacterDtLoadType.QiuyuanMainlineInstance] = "仇远主线副本2.7",
+		[ECharacterDtLoadType.MainlineDarkTideInstance] = "主线黑潮副本2.7",
+		[ECharacterDtLoadType.MainlineXinjiLemuInstance] = "主线辛吉勒姆副本3.1",
+		[ECharacterDtLoadType.BabelTower] = "巴别塔3.5",
+		[ECharacterDtLoadType.GodRoguelike] = "神肉鸽3.6",
+		[ECharacterDtLoadType.BlackDream] = "黑梦3.4",
+		[ECharacterDtLoadType.MainlineChongLouInstance] = "主线重楼副本3.5",
+		[ECharacterDtLoadType.SwordFlightFlow] = "御剑流程3.6",
+		[ECharacterDtLoadType.WuguanzheBattle3_6] = "无冠者战斗3.6",
+		[ECharacterDtLoadType.MainlineJuouChase] = "主线聚偶追逐4.1",
+		[ECharacterDtLoadType.MainlineSuxinInstance] = "主线溯心副本3.7",
+		[ECharacterDtLoadType.RoleTower] = "角色爬塔3.8",
+		[ECharacterDtLoadType.MechaSync] = "4.0机甲同步率玩法",
+		[ECharacterDtLoadType.MechaSyncFinale] = "4.0机甲同步率玩法-终局"
+	};
 
 	public static bool IsStateTypeContainsState(string type, string state)
 	{

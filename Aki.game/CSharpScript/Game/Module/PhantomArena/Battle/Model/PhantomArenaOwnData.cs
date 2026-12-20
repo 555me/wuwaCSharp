@@ -104,7 +104,7 @@ public class PhantomArenaOwnData
 		{
 			AddHandCardData(dataInfo);
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "初始化手牌数据", new ReadOnlySpan<(string, object)>(("Id", (object)HandCardIdList)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "初始化手牌数据", new ReadOnlySpan<(string, object)>(("Id", (object)HandCardIdList)));
 	}
 
 	public void RefreshHandData(PhantomBattleHandCardInfo[] dataInfoList)
@@ -122,7 +122,7 @@ public class PhantomArenaOwnData
 			}
 			AddHandCardData(val);
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "刷新手牌数据", new ReadOnlySpan<(string, object)>(("Id", (object)HandCardIdList)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "刷新手牌数据", new ReadOnlySpan<(string, object)>(("Id", (object)HandCardIdList)));
 	}
 
 	public void AddHandDataList(PhantomBattleHandCardInfo[] dataInfoList, bool fire = true)
@@ -136,7 +136,7 @@ public class PhantomArenaOwnData
 			}
 			list.Add(val.CardUid);
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "新增手牌数据", new ReadOnlySpan<(string, object)>(("数据", (object)list)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "新增手牌数据", new ReadOnlySpan<(string, object)>(("数据", (object)list)));
 		if (fire)
 		{
 			EventSystem.Instance.Emit(EEventName.OwnHandCardAdd, (IReadOnlyList<int>)list);
@@ -149,7 +149,7 @@ public class PhantomArenaOwnData
 		{
 			RemoveHandCardByCardId(discardId);
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "移除手牌数据", new ReadOnlySpan<(string, object)>(("数据", (object)discardIdList)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "移除手牌数据", new ReadOnlySpan<(string, object)>(("数据", (object)discardIdList)));
 		EventSystem.Instance.Emit(EEventName.OwnHandCardRemove, (IReadOnlyList<int>)discardIdList);
 	}
 
@@ -161,13 +161,13 @@ public class PhantomArenaOwnData
 		{
 			HandCardIdList.RemoveAt(num);
 		}
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "移除手牌数据", new ReadOnlySpan<(string, object)>(("CardId", (object)cardId)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "移除手牌数据", new ReadOnlySpan<(string, object)>(("CardId", (object)cardId)));
 	}
 
 	public void AddFourCostCard(PhantomBattleHandCardInfo dataInfo)
 	{
 		AddHandCardData(dataInfo);
-		Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "新增4Cost手牌", new ReadOnlySpan<(string, object)>(("CardId", (object)dataInfo.CardUid)));
+		Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "新增4Cost手牌", new ReadOnlySpan<(string, object)>(("CardId", (object)dataInfo.CardUid)));
 		CanShowFourCostView = true;
 		CoreCardId = dataInfo.CardUid;
 		EventSystem.Instance.Emit(EEventName.OwnHandCardAddFourCost, dataInfo.CardUid);
@@ -450,7 +450,7 @@ public class PhantomArenaOwnData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("AfterPos", changeInfos[0].AfterPos);
 			buffer[1] = ("Index", cardDataByFightId.Index);
-			instance.Error((ELogModule)269, (ELogAuthor)10, "卡牌A位置不正确,不满足交换条件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)272, (ELogAuthor)10, "卡牌A位置不正确,不满足交换条件", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (SlotCardMap.ContainsKey(changeInfos[0].AfterPos))
@@ -462,7 +462,7 @@ public class PhantomArenaOwnData
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("AfterPos", changeInfos[1].AfterPos);
 				buffer2[1] = ("Index", phantomCardData.Index);
-				instance2.Error((ELogModule)269, (ELogAuthor)10, "卡牌B位置不正确,不满足交换条件", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)272, (ELogAuthor)10, "卡牌B位置不正确,不满足交换条件", (ReadOnlySpan<(string, object)>)buffer2);
 				return;
 			}
 		}
@@ -634,7 +634,7 @@ public class PhantomArenaOwnData
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "任务数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "任务数据为空", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

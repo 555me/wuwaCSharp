@@ -53,7 +53,7 @@ public class ObtainedRoleDevSkillData : RoleDevSkillViewItemDataBase
 		int[] canLevelUpSkillNodeIndexList = RoleDevConfig.Instance.GetCanLevelUpSkillNodeIndexList();
 		if (canLevelUpSkillNodeIndexList.Length != list.Count || canLevelUpSkillNodeIndexList.Length != list2.Count)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)44, "LevelUpSkillNodeIndexList长度与NormalSkillLevel或PrefectSkillLevel长度不一致", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)44, "LevelUpSkillNodeIndexList长度与NormalSkillLevel或PrefectSkillLevel长度不一致", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		List<int> list3 = new List<int>();

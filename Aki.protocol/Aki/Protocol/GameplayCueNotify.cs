@@ -11,7 +11,7 @@ public sealed class GameplayCueNotify : IMessage<GameplayCueNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CueConfigIdFieldNumber = 11;
+	public const int CueConfigIdFieldNumber = 15;
 
 	private long cueConfigId_;
 
@@ -126,7 +126,7 @@ public sealed class GameplayCueNotify : IMessage<GameplayCueNotify>, IMessage, I
 	{
 		if (CueConfigId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(CueConfigId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GameplayCueNotify : IMessage<GameplayCueNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

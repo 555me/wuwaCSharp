@@ -46,11 +46,11 @@ public class AutoPilotSkillHighLightLogic
 	{
 		if (Highlighting)
 		{
-			Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "上一次高亮探索技能未结束", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "上一次高亮探索技能未结束", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		LastExploreToolId = (ERouletteExploreId)RouletteModel.Instance.CurrentExploreSkillId;
-		Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "主动触发玩家探索技能高亮", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "主动触发玩家探索技能高亮", default(ReadOnlySpan<(string, object)>));
 		OnShowHighlightExploreSkill();
 	}
 
@@ -58,7 +58,7 @@ public class AutoPilotSkillHighLightLogic
 	{
 		if (Highlighting)
 		{
-			Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "主动触发玩家探索技能取消高亮", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "主动触发玩家探索技能取消高亮", default(ReadOnlySpan<(string, object)>));
 			OnHideHighlightExploreSkill();
 		}
 	}
@@ -105,7 +105,7 @@ public class AutoPilotSkillHighLightLogic
 
 	private void OnHighlightTimeUp(float delta)
 	{
-		Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "高亮时间结束，玩家探索技能取消高亮", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "高亮时间结束，玩家探索技能取消高亮", default(ReadOnlySpan<(string, object)>));
 		OnHideHighlightExploreSkill();
 	}
 
@@ -113,12 +113,12 @@ public class AutoPilotSkillHighLightLogic
 	{
 		if (RouletteModel.Instance.CurrentExploreSkillId == (int)ExploreToolId)
 		{
-			Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "切换探索技能，玩家探索技能高亮", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "切换探索技能，玩家探索技能高亮", default(ReadOnlySpan<(string, object)>));
 			TryAddTag();
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "切换探索技能，玩家探索技能取消高亮", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "切换探索技能，玩家探索技能取消高亮", default(ReadOnlySpan<(string, object)>));
 			TryRemoveTag();
 		}
 	}
@@ -131,7 +131,7 @@ public class AutoPilotSkillHighLightLogic
 			int 技能ID = visionData.技能ID;
 			if (skillId == 技能ID)
 			{
-				Log.Instance.Info((ELogModule)305, (ELogAuthor)88, "使用高亮技能，玩家探索技能取消高亮", new ReadOnlySpan<(string, object)>(("Id", (object)ExploreToolId)));
+				Log.Instance.Info((ELogModule)308, (ELogAuthor)88, "使用高亮技能，玩家探索技能取消高亮", new ReadOnlySpan<(string, object)>(("Id", (object)ExploreToolId)));
 				OnHideHighlightExploreSkill();
 			}
 		}

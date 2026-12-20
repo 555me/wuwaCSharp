@@ -167,7 +167,7 @@ public class UiRoleSpecialCaseComponent : UiModelComponentBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("tagName", tagName);
 			buffer[1] = ("roleConfigId", RoleDataComponent?.RoleConfigId);
-			instance.Error((ELogModule)69, (ELogAuthor)98, "UiRoleSpecialCaseComponent: GameplayTag 不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)71, (ELogAuthor)98, "UiRoleSpecialCaseComponent: GameplayTag 不存在", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		return tagIdByName;

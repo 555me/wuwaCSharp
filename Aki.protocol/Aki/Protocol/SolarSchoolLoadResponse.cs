@@ -13,17 +13,17 @@ public sealed class SolarSchoolLoadResponse : IMessage<SolarSchoolLoadResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int SavePbFieldNumber = 12;
+	public const int SavePbFieldNumber = 4;
 
 	private SolarSchoolSavePb savePb_;
 
-	public const int FlowFieldNumber = 10;
+	public const int FlowFieldNumber = 5;
 
-	private static readonly FieldCodec<SolarSchoolFlowPb> _repeated_flow_codec = FieldCodec.ForMessage<SolarSchoolFlowPb>(82u, SolarSchoolFlowPb.Parser);
+	private static readonly FieldCodec<SolarSchoolFlowPb> _repeated_flow_codec = FieldCodec.ForMessage<SolarSchoolFlowPb>(42u, SolarSchoolFlowPb.Parser);
 
 	private readonly RepeatedField<SolarSchoolFlowPb> flow_ = new RepeatedField<SolarSchoolFlowPb>();
 
@@ -169,16 +169,16 @@ public sealed class SolarSchoolLoadResponse : IMessage<SolarSchoolLoadResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ErrorCode);
-		}
-		flow_.WriteTo(ref output, _repeated_flow_codec);
 		if (savePb_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)34);
 			output.WriteMessage((IMessage)(object)SavePb);
+		}
+		flow_.WriteTo(ref output, _repeated_flow_codec);
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -250,18 +250,18 @@ public sealed class SolarSchoolLoadResponse : IMessage<SolarSchoolLoadResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 82u:
-				flow_.AddEntriesFrom(ref input, _repeated_flow_codec);
-				break;
-			case 98u:
+			case 34u:
 				if (savePb_ == null)
 				{
 					SavePb = new SolarSchoolSavePb();
 				}
 				input.ReadMessage((IMessage)(object)SavePb);
+				break;
+			case 42u:
+				flow_.AddEntriesFrom(ref input, _repeated_flow_codec);
+				break;
+			case 88u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

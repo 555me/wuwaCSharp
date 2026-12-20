@@ -28,6 +28,8 @@ public class AiStateMachineTaskMoveToTarget(AiStateMachineBase stateMachineNode,
 
 	private double LastMoveToTargetTime;
 
+	private int MoveHandleId;
+
 	private const int TRIGGER_PERIOD = 500;
 
 	protected override bool OnInit(CombatStateMachineDefine.Fsm.Task state)
@@ -43,6 +45,7 @@ public class AiStateMachineTaskMoveToTarget(AiStateMachineBase stateMachineNode,
 	public override void OnEnter(long? contextId = null)
 	{
 		Running = true;
+		MoveHandleId = 0;
 		if (!WalkOff)
 		{
 			Node.MoveComponent?.SetWalkOffLedgeRecord(walkOff: false);
@@ -137,6 +140,7 @@ public class AiStateMachineTaskMoveToTarget(AiStateMachineBase stateMachineNode,
 				break;
 			}
 		}
+		MoveHandleId = Node.MoveComponent.MoveController.GetCurrentMoveHandleId();
 		LastMoveToTargetTime = Node.ElapseTime;
 	}
 
@@ -151,10 +155,12 @@ public class AiStateMachineTaskMoveToTarget(AiStateMachineBase stateMachineNode,
 
 	public override void OnExit(long? contextId = null)
 	{
+		Node.MoveComponent?.MoveController.StopMoveByHandleId(MoveHandleId, "AiStateMachineTaskMoveToTarget.OnExit");
+		MoveHandleId = 0;
 		AiController aiController = Node.AiComponent.AiController;
 		if (aiController != null)
 		{
-			AiControllerLibrary.ClearInputForAiController(aiController);
+			AiControllerLibrary.ClearInput(aiController);
 			if (!WalkOff)
 			{
 				Node.MoveComponent?.SetWalkOffLedgeRecord(walkOff: true);

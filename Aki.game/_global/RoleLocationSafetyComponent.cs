@@ -162,7 +162,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 			}
 			reference = ("Char", item);
 			buffer[1] = ("Location", component.LastValidLocation);
-			instance.Error((ELogModule)83, (ELogAuthor)6, "Safety Inherit: Invalid Location", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)6, "Safety Inherit: Invalid Location", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (MathUtils.Instance.IsValidRotator((IRotator)(object)component.LastValidRotator, 100000000))
 		{
@@ -186,7 +186,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 			}
 			reference2 = ("Char", item2);
 			buffer2[1] = ("Rotator", component.LastValidRotator);
-			instance2.Error((ELogModule)83, (ELogAuthor)6, "Safety Inherit: Invalid Rotator", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)85, (ELogAuthor)6, "Safety Inherit: Invalid Rotator", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		if (!ActorComp.IsRoleAndCtrlByMe)
 		{
@@ -225,7 +225,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 		buffer3[0] = ("IsSafety", LastSafetyLocationRecorder.IsSafety);
 		buffer3[1] = ("OldLocation", component.LastSafetyLocationRecorder.SafetyLocation);
 		buffer3[2] = ("NewLocation", LastSafetyLocationRecorder.SafetyLocation);
-		instance3.Info((ELogModule)83, (ELogAuthor)6, "Inherit LastSafety", (ReadOnlySpan<(string, object)>)buffer3);
+		instance3.Info((ELogModule)85, (ELogAuthor)6, "Inherit LastSafety", (ReadOnlySpan<(string, object)>)buffer3);
 	}
 
 	private void OnTeleportStart(bool b)
@@ -297,7 +297,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 			}
 			reference = ("Character", item);
 			buffer[1] = ("ErrorLocation", ActorComp?.ActorLocationProxy);
-			instance.Error((ELogModule)83, (ELogAuthor)6, "Safety Init: InValid Location", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)6, "Safety Init: InValid Location", (ReadOnlySpan<(string, object)>)buffer);
 			LastValidLocation.Set(0.0, 0.0, 0.0);
 		}
 		if (MathUtils.Instance.IsValidRotator((IRotator)(object)ActorComp.ActorRotationProxy, 100000000))
@@ -322,7 +322,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 			}
 			reference2 = ("Character", item2);
 			buffer2[1] = ("ErrorRotator", ActorComp?.ActorRotationProxy);
-			instance2.Error((ELogModule)83, (ELogAuthor)6, "Safety Init: InValid Rotator", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)85, (ELogAuthor)6, "Safety Init: InValid Rotator", (ReadOnlySpan<(string, object)>)buffer2);
 			LastValidRotator.Set(0f, 0f, 0f);
 		}
 		return true;
@@ -395,7 +395,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
 		if (!MathUtils.Instance.IsValidVector((IVector)(object)location, 100000000))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)32, "当前角色坐标包含NaN", new ReadOnlySpan<(string, object)>(("location", (object)location)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)32, "当前角色坐标包含NaN", new ReadOnlySpan<(string, object)>(("location", (object)location)));
 			return false;
 		}
 		StartLocation.DeepCopy(location);
@@ -494,7 +494,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 			}
 			reference = ("Character", item);
 			buffer[1] = ("ErrorLocation", ActorComp?.ActorLocationProxy);
-			instance.Error((ELogModule)83, (ELogAuthor)6, "Safety: InValid Location", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)6, "Safety: InValid Location", (ReadOnlySpan<(string, object)>)buffer);
 			UniTaskExtensions.Forget<bool>(TeleportController.Instance.TeleportToPositionNoLoading(LastValidLocation.ToUeVector(false), null, "RoleLocationSafetyComponent.OnAfterTick"));
 		}
 		if (MathUtils.Instance.IsValidRotator((IRotator)(object)ActorComp.ActorRotationProxy, 100000000))
@@ -518,7 +518,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 		}
 		reference2 = ("Character", item2);
 		buffer2[1] = ("ErrorRotator", ActorComp?.ActorRotationProxy);
-		instance2.Error((ELogModule)83, (ELogAuthor)6, "Safety: InValid Rotator", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Error((ELogModule)85, (ELogAuthor)6, "Safety: InValid Rotator", (ReadOnlySpan<(string, object)>)buffer2);
 		ActorComp.SetActorRotation(LastValidRotator.ToUeRotator(), "RoleSafetyNotValid", sweep: false);
 	}
 
@@ -526,7 +526,7 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 	{
 		if (Math.Abs(location.X) > 3200000.0 || Math.Abs(location.Y) > 3200000.0 || location.Z < -1000000.0)
 		{
-			Log.Instance.Warn((ELogModule)63, (ELogAuthor)7, "超过极限区间", new ReadOnlySpan<(string, object)>(("location", (object)location)));
+			Log.Instance.Warn((ELogModule)65, (ELogAuthor)7, "超过极限区间", new ReadOnlySpan<(string, object)>(("location", (object)location)));
 			return false;
 		}
 		return true;
@@ -572,14 +572,14 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 
 	public void AddSafetyLocationConfig(Entity sceneItem, LocationSafetyComponent sceneItemConfig)
 	{
-		Log.Instance.Info((ELogModule)63, (ELogAuthor)40, "场景实体向玩家注册安全位置信息", new ReadOnlySpan<(string, object)>(("SceneItemId", (object)((ObjectBase)sceneItem).Id)));
+		Log.Instance.Info((ELogModule)65, (ELogAuthor)40, "场景实体向玩家注册安全位置信息", new ReadOnlySpan<(string, object)>(("SceneItemId", (object)((ObjectBase)sceneItem).Id)));
 		SceneSafetyLocationRecorder.SafetyLocationConfigMap[((ObjectBase)sceneItem).Id] = sceneItemConfig;
 		UpdateSafetyTestFreq();
 	}
 
 	public void RemoveSafetyLocationConfig(Entity sceneItem)
 	{
-		Log.Instance.Info((ELogModule)63, (ELogAuthor)40, "场景实体向玩家注册安全位置信息", new ReadOnlySpan<(string, object)>(("SceneItemId", (object)((ObjectBase)sceneItem).Id)));
+		Log.Instance.Info((ELogModule)65, (ELogAuthor)40, "场景实体向玩家注册安全位置信息", new ReadOnlySpan<(string, object)>(("SceneItemId", (object)((ObjectBase)sceneItem).Id)));
 		SceneSafetyLocationRecorder.SafetyLocationConfigMap.Remove(((ObjectBase)sceneItem).Id);
 		UpdateSafetyTestFreq();
 	}
@@ -603,21 +603,21 @@ public class RoleLocationSafetyComponent : EntityComponent, IStaticVariableReset
 		ref(string, object) reference2 = ref buffer[3];
 		AActor? cacheHitActor2 = CacheHitActor;
 		reference2 = ("Transform", (cacheHitActor2 != null) ? new Nullable(cacheHitActor2.D_GetTransform()) : ((Nullable)null));
-		instance.Info((ELogModule)83, (ELogAuthor)6, "BackToSafetyPlace", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)85, (ELogAuthor)6, "BackToSafetyPlace", (ReadOnlySpan<(string, object)>)buffer);
 		Vector val = null;
 		if ((val = SceneSafetyLocationRecorder.GetSafetyLocation()) != null)
 		{
-			Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "BackToSafetyPlace Scene", new ReadOnlySpan<(string, object)>(("To", (object)val)));
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)6, "BackToSafetyPlace Scene", new ReadOnlySpan<(string, object)>(("To", (object)val)));
 			UniTaskExtensions.Forget<bool>(TeleportController.Instance.TeleportToPositionNoLoading(val.ToUeVector(false), null, "BackToSafetyPlace.Scene"));
 		}
 		else if (LocomotionUtils.FindSpaceForSafety(ActorComp, ActorComp.ScaledHalfHeight, ActorComp.ScaledRadius, TmpVector))
 		{
-			Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "BackToSafetyPlace Space", new ReadOnlySpan<(string, object)>(("To", (object)TmpVector)));
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)6, "BackToSafetyPlace Space", new ReadOnlySpan<(string, object)>(("To", (object)TmpVector)));
 			ActorComp.SetActorLocation(TmpVector.ToUeVector(false), "BackToSafetyPlace.Space", sweep: false);
 		}
 		else if ((val = LastSafetyLocationRecorder.GetSafetyLocation()) != null)
 		{
-			Log.Instance.Info((ELogModule)83, (ELogAuthor)6, "BackToSafetyPlace Last", new ReadOnlySpan<(string, object)>(("To", (object)val)));
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)6, "BackToSafetyPlace Last", new ReadOnlySpan<(string, object)>(("To", (object)val)));
 			if (Vector.DistSquared(ActorComp.ActorLocationProxy, val) > 1000000.0)
 			{
 				UniTaskExtensions.Forget<bool>(TeleportController.Instance.TeleportToPositionNoLoading(val.ToUeVector(false), null, "BackToSafetyPlace.Last"));

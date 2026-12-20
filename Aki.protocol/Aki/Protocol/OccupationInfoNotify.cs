@@ -13,9 +13,9 @@ public sealed class OccupationInfoNotify : IMessage<OccupationInfoNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OccupationInfoFieldNumber = 1;
+	public const int OccupationInfoFieldNumber = 11;
 
-	private static readonly FieldCodec<OccupationPbInfo> _repeated_occupationInfo_codec = FieldCodec.ForMessage<OccupationPbInfo>(10u, OccupationPbInfo.Parser);
+	private static readonly FieldCodec<OccupationPbInfo> _repeated_occupationInfo_codec = FieldCodec.ForMessage<OccupationPbInfo>(90u, OccupationPbInfo.Parser);
 
 	private readonly RepeatedField<OccupationPbInfo> occupationInfo_ = new RepeatedField<OccupationPbInfo>();
 
@@ -160,7 +160,7 @@ public sealed class OccupationInfoNotify : IMessage<OccupationInfoNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 10)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

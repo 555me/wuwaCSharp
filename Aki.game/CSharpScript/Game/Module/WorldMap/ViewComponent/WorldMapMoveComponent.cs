@@ -21,6 +21,12 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 
 	private FLTweenVector2SetterDynamic? TweenerDelegate;
 
+	private bool IsScaleFocusTweening;
+
+	private Vector2D? ScaleFocusFromPosition;
+
+	private Vector2D? ScaleFocusTargetUi;
+
 	private IArea? SafeArea;
 
 	private IArea? DangerousArea;
@@ -37,7 +43,17 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 
 	public override EMapComponent ComponentType => EMapComponent.WorldMapMove;
 
-	public bool IsTweeningMove => IsTweening;
+	public bool IsTweeningMove
+	{
+		get
+		{
+			if (!IsTweening)
+			{
+				return IsScaleFocusTweening;
+			}
+			return true;
+		}
+	}
 
 	public Vector2D? TweenTarget => TweenTargetInner;
 
@@ -203,6 +219,7 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 		{
 			DelegateUtils.ReleaseManualReleaseDelegate((Delegate)new Action<FVector2D>(OnTweenUpdate));
 		}
+		KillScaleFocusTweener();
 		TweenerDelegate = null;
 		SafeArea = null;
 		DangerousArea = null;
@@ -215,6 +232,7 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 			KillPositionTweener();
 		}
 		IsTweening = false;
+		KillScaleFocusTweener(snapToEnd: true);
 	}
 
 	private void AddEventListener()
@@ -243,7 +261,7 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 	{
 		if (UiParams == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "请于根节点挂KuroWorldMapUIParams组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "请于根节点挂KuroWorldMapUIParams组件", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -262,7 +280,7 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
 		if (UiParams == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)19, "请于根节点挂KuroWorldMapUIParams组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)19, "请于根节点挂KuroWorldMapUIParams组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		double x = uiPosition.X;
@@ -284,6 +302,79 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 		}
 	}
 
+	public void PushMapByUiPositionWithScale(Vector uiPosition, float targetScale, float? tweenTime = null, Nullable tweenEase = null)
+	{
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		WorldMapUiEntity worldMapUiComponent = WorldMapUiComponent;
+		if (UiParams != null && worldMapUiComponent != null)
+		{
+			KillTweening();
+			WorldMapScaleComponent scaleComponent = worldMapUiComponent.ScaleComponent;
+			float mapScale = scaleComponent.MapScale;
+			FVector2D anchorOffset = worldMapUiComponent.Map.GetRootItem().GetAnchorOffset();
+			ScaleFocusFromPosition = Vector2D.Create(uiPosition.X * (double)mapScale + (double)anchorOffset.X, uiPosition.Y * (double)mapScale + (double)anchorOffset.Y);
+			ScaleFocusTargetUi = Vector2D.Create(uiPosition.X, uiPosition.Y);
+			IsScaleFocusTweening = true;
+			IsDragDisabled = true;
+			if (!scaleComponent.TweenMapScale(targetScale, tweenTime ?? UiParams.TweenTime, tweenEase ?? UiParams.TweenTypeEase, OnScaleFocusFrame, OnScaleFocusTweenComplete))
+			{
+				ClearScaleFocusState();
+				PushMapByUiPosition(uiPosition);
+			}
+		}
+	}
+
+	private void OnScaleFocusFrame(float progress, float scale)
+	{
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		if (IsScaleFocusTweening && UiParams != null && ScaleFocusFromPosition != null && ScaleFocusTargetUi != null)
+		{
+			FVector2D focusMark_AnchoredPosition = UiParams.FocusMark_AnchoredPosition;
+			double num = ScaleFocusFromPosition.X + ((double)focusMark_AnchoredPosition.X - ScaleFocusFromPosition.X) * (double)progress;
+			double num2 = ScaleFocusFromPosition.Y + ((double)focusMark_AnchoredPosition.Y - ScaleFocusFromPosition.Y) * (double)progress;
+			double num3 = num - ScaleFocusTargetUi.X * (double)scale;
+			double num4 = num2 - ScaleFocusTargetUi.Y * (double)scale;
+			SetMapPosition(Vector2D.Create(num3, num4), bUseTween: false, EClampType.ClampToDangerousArea);
+		}
+	}
+
+	private void OnScaleFocusTweenComplete()
+	{
+		ClearScaleFocusState();
+		WorldMapUiComponent?.Map?.AutoPilotLine?.RefreshFindPathLine();
+		EventSystem.Instance.Emit(EEventName.WorldMapPositionChanged);
+		EventSystem.Instance.Emit(EEventName.WorldMapUpdateMultiMap);
+	}
+
+	private void ClearScaleFocusState()
+	{
+		IsScaleFocusTweening = false;
+		IsDragDisabled = false;
+		ScaleFocusFromPosition = null;
+		ScaleFocusTargetUi = null;
+	}
+
+	private void KillScaleFocusTweener(bool snapToEnd = false)
+	{
+		if (IsScaleFocusTweening)
+		{
+			WorldMapScaleComponent worldMapScaleComponent = WorldMapUiComponent?.ScaleComponent;
+			if (worldMapScaleComponent != null && worldMapScaleComponent.IsTweeningScale)
+			{
+				worldMapScaleComponent.KillScaleTween(snapToEnd);
+			}
+			ClearScaleFocusState();
+		}
+	}
+
 	public void SetMapPosition(object? inTarget, bool bUseTween, EClampType clampType = EClampType.NotClamp, Nullable tweenEase = null, float? tweenTime = null, bool sendEvent = true, bool disableDrag = false)
 	{
 		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
@@ -301,7 +392,7 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 		}
 		if (UiParams == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "请于根节点挂KuroWorldMapUIParams组件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "请于根节点挂KuroWorldMapUIParams组件", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Vector2D val = Vector2D.Create();
@@ -470,7 +561,7 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 		{
 			val = Vector2D.Create(num, num2);
 		}
-		return val;
+		return WorldMapUiComponent?.WorldMapExtraUiPanelComponent?.CurrentPanel?.ClampMapPosition(val, MapScale) ?? val;
 	}
 
 	private void KillPositionTweener(bool callComplete = false)
@@ -495,10 +586,14 @@ public class WorldMapMoveComponent(OneOf<MapComponent, MapComponentContainer, Ma
 
 	private void WorldMapDragInertia(Vector2D speed)
 	{
-		Vector2D val = Vector2D.Create();
-		speed.Multiply((double)UiParams.TweenTime, val);
-		Vector2D inTarget = Vector2D.Create((IVector2D)(object)MapUiPosition).AdditionEqual(val);
-		SetMapPosition(inTarget, bUseTween: true, EClampType.ClampToSafeArea, (LTweenEase)2, ConfigCommonParamById.GetFloatConfig("MapDragInertiaTime").GetValueOrDefault());
+		WorldMapUiEntity? worldMapUiComponent = WorldMapUiComponent;
+		if (worldMapUiComponent == null || worldMapUiComponent.WorldMapExtraUiPanelComponent?.IsEnableDragInertia != false)
+		{
+			Vector2D val = Vector2D.Create();
+			speed.Multiply((double)UiParams.TweenTime, val);
+			Vector2D inTarget = Vector2D.Create((IVector2D)(object)MapUiPosition).AdditionEqual(val);
+			SetMapPosition(inTarget, bUseTween: true, EClampType.ClampToSafeArea, (LTweenEase)2, ConfigCommonParamById.GetFloatConfig("MapDragInertiaTime").GetValueOrDefault());
+		}
 	}
 
 	private void OnPointerDown()

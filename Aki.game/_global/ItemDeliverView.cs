@@ -229,6 +229,18 @@ public class ItemDeliverView : UiViewBase
 				ItemDeliverController.Instance.ItemUseRequest(context, deliverSlotData.GetCurrentItemConfigId(), deliverSlotData.GetCurrentCount(), OnDeliverResponse);
 			}
 		}
+		else if (context.Type == EGeneralContextType.CollectiblesDetection)
+		{
+			ItemDeliverExtraParam extraParam = DeliverData.ExtraParam;
+			if (extraParam != null)
+			{
+				MapExploreToolController.Instance.CollectiblesDetectionRequest(extraParam.Id, OnDeliverResponse);
+			}
+			else
+			{
+				IsDelivering = false;
+			}
+		}
 	}
 
 	private void OnDeliverResponse(bool bSuccess)

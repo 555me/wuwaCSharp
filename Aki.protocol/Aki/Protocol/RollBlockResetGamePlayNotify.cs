@@ -11,7 +11,7 @@ public sealed class RollBlockResetGamePlayNotify : IMessage<RollBlockResetGamePl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfoFieldNumber = 5;
+	public const int InfoFieldNumber = 11;
 
 	private RollBlockGamePlayPbInfo info_;
 
@@ -126,7 +126,7 @@ public sealed class RollBlockResetGamePlayNotify : IMessage<RollBlockResetGamePl
 	{
 		if (info_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Info);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class RollBlockResetGamePlayNotify : IMessage<RollBlockResetGamePl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 42)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

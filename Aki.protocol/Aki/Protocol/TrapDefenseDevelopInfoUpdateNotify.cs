@@ -13,15 +13,15 @@ public sealed class TrapDefenseDevelopInfoUpdateNotify : IMessage<TrapDefenseDev
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AuxiliariesFieldNumber = 10;
+	public const int AuxiliariesFieldNumber = 15;
 
-	private static readonly FieldCodec<TrapDefenseAuxiliaryInfo> _repeated_auxiliaries_codec = FieldCodec.ForMessage<TrapDefenseAuxiliaryInfo>(82u, TrapDefenseAuxiliaryInfo.Parser);
+	private static readonly FieldCodec<TrapDefenseAuxiliaryInfo> _repeated_auxiliaries_codec = FieldCodec.ForMessage<TrapDefenseAuxiliaryInfo>(122u, TrapDefenseAuxiliaryInfo.Parser);
 
 	private readonly RepeatedField<TrapDefenseAuxiliaryInfo> auxiliaries_ = new RepeatedField<TrapDefenseAuxiliaryInfo>();
 
-	public const int BuildingsFieldNumber = 2;
+	public const int BuildingsFieldNumber = 5;
 
-	private static readonly FieldCodec<TrapDefenseBuildingInfo> _repeated_buildings_codec = FieldCodec.ForMessage<TrapDefenseBuildingInfo>(18u, TrapDefenseBuildingInfo.Parser);
+	private static readonly FieldCodec<TrapDefenseBuildingInfo> _repeated_buildings_codec = FieldCodec.ForMessage<TrapDefenseBuildingInfo>(42u, TrapDefenseBuildingInfo.Parser);
 
 	private readonly RepeatedField<TrapDefenseBuildingInfo> buildings_ = new RepeatedField<TrapDefenseBuildingInfo>();
 
@@ -184,10 +184,10 @@ public sealed class TrapDefenseDevelopInfoUpdateNotify : IMessage<TrapDefenseDev
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 42u:
 				buildings_.AddEntriesFrom(ref input, _repeated_buildings_codec);
 				break;
-			case 82u:
+			case 122u:
 				auxiliaries_.AddEntriesFrom(ref input, _repeated_auxiliaries_codec);
 				break;
 			}

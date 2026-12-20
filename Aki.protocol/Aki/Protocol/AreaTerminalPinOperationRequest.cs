@@ -11,11 +11,11 @@ public sealed class AreaTerminalPinOperationRequest : IMessage<AreaTerminalPinOp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 2;
+	public const int IdFieldNumber = 7;
 
 	private int id_;
 
-	public const int OpTypeFieldNumber = 9;
+	public const int OpTypeFieldNumber = 15;
 
 	private bool opType_;
 
@@ -153,12 +153,12 @@ public sealed class AreaTerminalPinOperationRequest : IMessage<AreaTerminalPinOp
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Id);
 		}
 		if (OpType)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)120);
 			output.WriteBool(OpType);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class AreaTerminalPinOperationRequest : IMessage<AreaTerminalPinOp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 56u:
 				Id = input.ReadInt32();
 				break;
-			case 72u:
+			case 120u:
 				OpType = input.ReadBool();
 				break;
 			}

@@ -11,15 +11,15 @@ public sealed class TowerDefenceRoleReviveNotify : IMessage<TowerDefenceRoleRevi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 2;
+	public const int PlayerIdFieldNumber = 12;
 
 	private int playerId_;
 
-	public const int RoleIdFieldNumber = 9;
+	public const int RoleIdFieldNumber = 5;
 
 	private int roleId_;
 
-	public const int ReviveTimeFieldNumber = 8;
+	public const int ReviveTimeFieldNumber = 9;
 
 	private long reviveTime_;
 
@@ -178,20 +178,20 @@ public sealed class TowerDefenceRoleReviveNotify : IMessage<TowerDefenceRoleRevi
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
+		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(PlayerId);
+			output.WriteRawTag((byte)40);
+			output.WriteInt32(RoleId);
 		}
 		if (ReviveTime != 0L)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(ReviveTime);
 		}
-		if (RoleId != 0)
+		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(RoleId);
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class TowerDefenceRoleReviveNotify : IMessage<TowerDefenceRoleRevi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 64u:
-				ReviveTime = input.ReadInt64();
+			case 40u:
+				RoleId = input.ReadInt32();
 				break;
 			case 72u:
-				RoleId = input.ReadInt32();
+				ReviveTime = input.ReadInt64();
+				break;
+			case 96u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

@@ -62,7 +62,8 @@ public static class CharacterUnifiedStateTypes
 		{
 			ECharMoveState.Other,
 			ECharMoveState.FastSwim,
-			ECharMoveState.NormalSwim
+			ECharMoveState.NormalSwim,
+			ECharMoveState.Diving
 		},
 		[ECharPositionState.Ski] = new HashSet<ECharMoveState>
 		{
@@ -96,10 +97,23 @@ public static class CharacterUnifiedStateTypes
 			ECharMoveState.Drop,
 			ECharMoveState.FloatingGround
 		},
+		[ECharPositionState.MechAllTerrain] = new HashSet<ECharMoveState>
+		{
+			ECharMoveState.Other,
+			ECharMoveState.MechHover,
+			ECharMoveState.MechJetFlight,
+			ECharMoveState.MechHoverMoving,
+			ECharMoveState.MechHoverMoveStop
+		},
 		[ECharPositionState.FlowerAllTerrain] = new HashSet<ECharMoveState>
 		{
 			ECharMoveState.Other,
 			ECharMoveState.FlowerFlying
+		},
+		[ECharPositionState.BudClimbing] = new HashSet<ECharMoveState>
+		{
+			ECharMoveState.Other,
+			ECharMoveState.BudClimbing
 		}
 	};
 }

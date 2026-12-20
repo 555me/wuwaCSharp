@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct RoverRogueRoleType : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? TagCache;
+	private Dictionary<string, string>? TagCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -349,13 +348,7 @@ public struct RoverRogueRoleType : IFlatbufferObject
 	{
 		if (TagCache == null)
 		{
-			TagCache = TagIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			TagCache = TagIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetTagFrozenDict()
-	{
-		EnsureTagCacheIfNeeded();
-		return TagCache;
 	}
 }

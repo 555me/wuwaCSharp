@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct InfrV2TreeBuild : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? FireExpRewardCache;
+	private Dictionary<int, int>? FireExpRewardCache;
 
-	private FrozenDictionary<int, int>? RequirementCache;
+	private Dictionary<int, int>? RequirementCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -490,7 +489,7 @@ public struct InfrV2TreeBuild : IFlatbufferObject
 	{
 		if (FireExpRewardCache == null)
 		{
-			FireExpRewardCache = FireExpRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			FireExpRewardCache = FireExpRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -498,19 +497,7 @@ public struct InfrV2TreeBuild : IFlatbufferObject
 	{
 		if (RequirementCache == null)
 		{
-			RequirementCache = RequirementIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RequirementCache = RequirementIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetFireExpRewardFrozenDict()
-	{
-		EnsureFireExpRewardCacheIfNeeded();
-		return FireExpRewardCache;
-	}
-
-	public FrozenDictionary<int, int> GetRequirementFrozenDict()
-	{
-		EnsureRequirementCacheIfNeeded();
-		return RequirementCache;
 	}
 }

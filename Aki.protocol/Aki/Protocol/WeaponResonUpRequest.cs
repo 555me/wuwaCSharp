@@ -13,19 +13,19 @@ public sealed class WeaponResonUpRequest : IMessage<WeaponResonUpRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 1;
+	public const int IncIdFieldNumber = 8;
 
 	private int incId_;
 
-	public const int ConsumeListFieldNumber = 2;
+	public const int ConsumeListFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_consumeList_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_consumeList_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> consumeList_ = new RepeatedField<int>();
 
-	public const int ConsumeItemListFieldNumber = 6;
+	public const int ConsumeItemListFieldNumber = 4;
 
-	private static readonly FieldCodec<WeaponConsumeItem> _repeated_consumeItemList_codec = FieldCodec.ForMessage<WeaponConsumeItem>(50u, WeaponConsumeItem.Parser);
+	private static readonly FieldCodec<WeaponConsumeItem> _repeated_consumeItemList_codec = FieldCodec.ForMessage<WeaponConsumeItem>(34u, WeaponConsumeItem.Parser);
 
 	private readonly RepeatedField<WeaponConsumeItem> consumeItemList_ = new RepeatedField<WeaponConsumeItem>();
 
@@ -158,13 +158,13 @@ public sealed class WeaponResonUpRequest : IMessage<WeaponResonUpRequest>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		consumeItemList_.WriteTo(ref output, _repeated_consumeItemList_codec);
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(IncId);
 		}
 		consumeList_.WriteTo(ref output, _repeated_consumeList_codec);
-		consumeItemList_.WriteTo(ref output, _repeated_consumeItemList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,15 +224,15 @@ public sealed class WeaponResonUpRequest : IMessage<WeaponResonUpRequest>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 34u:
+				consumeItemList_.AddEntriesFrom(ref input, _repeated_consumeItemList_codec);
+				break;
+			case 64u:
 				IncId = input.ReadInt32();
 				break;
-			case 16u:
-			case 18u:
+			case 96u:
+			case 98u:
 				consumeList_.AddEntriesFrom(ref input, _repeated_consumeList_codec);
-				break;
-			case 50u:
-				consumeItemList_.AddEntriesFrom(ref input, _repeated_consumeItemList_codec);
 				break;
 			}
 		}

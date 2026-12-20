@@ -13,13 +13,13 @@ public sealed class FlySkinWearAllRoleResponse : IMessage<FlySkinWearAllRoleResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int SkinChangesFieldNumber = 4;
+	public const int SkinChangesFieldNumber = 12;
 
-	private static readonly FieldCodec<RoleFlySkinChange> _repeated_skinChanges_codec = FieldCodec.ForMessage<RoleFlySkinChange>(34u, RoleFlySkinChange.Parser);
+	private static readonly FieldCodec<RoleFlySkinChange> _repeated_skinChanges_codec = FieldCodec.ForMessage<RoleFlySkinChange>(98u, RoleFlySkinChange.Parser);
 
 	private readonly RepeatedField<RoleFlySkinChange> skinChanges_ = new RepeatedField<RoleFlySkinChange>();
 
@@ -145,7 +145,7 @@ public sealed class FlySkinWearAllRoleResponse : IMessage<FlySkinWearAllRoleResp
 		skinChanges_.WriteTo(ref output, _repeated_skinChanges_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class FlySkinWearAllRoleResponse : IMessage<FlySkinWearAllRoleResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 98u:
 				skinChanges_.AddEntriesFrom(ref input, _repeated_skinChanges_codec);
 				break;
-			case 56u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

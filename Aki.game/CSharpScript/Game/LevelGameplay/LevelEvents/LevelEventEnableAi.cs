@@ -20,7 +20,7 @@ public class LevelEventEnableAi : LevelEventBase
 		}
 		if (val.EntityIds == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "LevelEventEnableAi行为执行失败：配置的实体Id列表为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "LevelEventEnableAi行为执行失败：配置的实体Id列表为空", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}
@@ -29,13 +29,13 @@ public class LevelEventEnableAi : LevelEventBase
 			EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(entityId);
 			if (entityByPbDataId == null)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "LevelEventEnableAi行为执行时找不到实体", new ReadOnlySpan<(string, object)>(("实体Id", (object)entityId)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "LevelEventEnableAi行为执行时找不到实体", new ReadOnlySpan<(string, object)>(("实体Id", (object)entityId)));
 				continue;
 			}
 			BaseMoveComponent component = ((Entity)entityByPbDataId.Entity).GetComponent<BaseMoveComponent>();
 			if (component == null || !((EntityComponent)component).Valid)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "LevelEventEnableAi行为执行时,实体不存在CharacterMoveComponent", new ReadOnlySpan<(string, object)>(("实体Id", (object)entityId)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "LevelEventEnableAi行为执行时,实体不存在CharacterMoveComponent", new ReadOnlySpan<(string, object)>(("实体Id", (object)entityId)));
 			}
 			else
 			{

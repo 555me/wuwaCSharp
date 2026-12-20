@@ -13,9 +13,9 @@ public sealed class CommonTouchUiSettingUpdateRequest : IMessage<CommonTouchUiSe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MobileButtonSettingsFieldNumber = 10;
+	public const int MobileButtonSettingsFieldNumber = 15;
 
-	private static readonly FieldCodec<MobileButtonSetting> _repeated_mobileButtonSettings_codec = FieldCodec.ForMessage<MobileButtonSetting>(82u, MobileButtonSetting.Parser);
+	private static readonly FieldCodec<MobileButtonSetting> _repeated_mobileButtonSettings_codec = FieldCodec.ForMessage<MobileButtonSetting>(122u, MobileButtonSetting.Parser);
 
 	private readonly RepeatedField<MobileButtonSetting> mobileButtonSettings_ = new RepeatedField<MobileButtonSetting>();
 
@@ -160,7 +160,7 @@ public sealed class CommonTouchUiSettingUpdateRequest : IMessage<CommonTouchUiSe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 82)
+			if (num != 122)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

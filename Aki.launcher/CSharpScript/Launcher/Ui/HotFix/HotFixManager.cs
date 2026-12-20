@@ -40,9 +40,9 @@ public class HotFixManager : IStaticVariableResetter
 
 		private void MoveNext()
 		{
-			//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001f: Unknown result type (might be due to invalid IL or missing references)
@@ -74,6 +74,14 @@ public class HotFixManager : IStaticVariableResetter
 				}
 				val2.GetResult();
 				hotFixManager.HotFixView.Destroy();
+				try
+				{
+					ALGUIManagerActor.ForceClearBatchDestroyUIBaseActors();
+				}
+				catch (Exception ex)
+				{
+					LauncherLog.Instance.Error(ex.ToString(), default(ReadOnlySpan<(string, object)>));
+				}
 			}
 			catch (Exception exception)
 			{
@@ -379,7 +387,7 @@ public class HotFixManager : IStaticVariableResetter
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitConfirmItemLeftRight_003Ed__78 : IAsyncStateMachine
+	private struct _003CInitConfirmItemLeftRight_003Ed__79 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -440,7 +448,7 @@ public class HotFixManager : IStaticVariableResetter
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitConfirmItemLeftRight_003Ed__78>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitConfirmItemLeftRight_003Ed__79>(ref val, ref this);
 						return;
 					}
 				}
@@ -483,7 +491,7 @@ public class HotFixManager : IStaticVariableResetter
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CInitConfirmItemMiddle_003Ed__79 : IAsyncStateMachine
+	private struct _003CInitConfirmItemMiddle_003Ed__80 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -539,7 +547,7 @@ public class HotFixManager : IStaticVariableResetter
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitConfirmItemMiddle_003Ed__79>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CInitConfirmItemMiddle_003Ed__80>(ref val, ref this);
 						return;
 					}
 				}
@@ -730,9 +738,9 @@ public class HotFixManager : IStaticVariableResetter
 
 		public AsyncUniTaskMethodBuilder<bool> _003C_003Et__builder;
 
-		public string contentId;
-
 		public HotFixManager _003C_003E4__this;
+
+		public string contentId;
 
 		public string[] contentArgs;
 
@@ -748,72 +756,102 @@ public class HotFixManager : IStaticVariableResetter
 
 		private bool _003CneedShowUploadLogToggle_003E5__2;
 
+		private Awaiter _003C_003Eu__1;
+
 		private bool _003Cresult_003E5__3;
 
-		private Awaiter<bool> _003C_003Eu__1;
-
-		private Awaiter _003C_003Eu__2;
+		private Awaiter<bool> _003C_003Eu__2;
 
 		private void MoveNext()
 		{
-			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0241: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02cd: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02d5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0348: Unknown result type (might be due to invalid IL or missing references)
-			//IL_034d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0355: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03b5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03ba: Unknown result type (might be due to invalid IL or missing references)
-			//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0313: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0318: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0377: Unknown result type (might be due to invalid IL or missing references)
-			//IL_037c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0380: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0385: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_028f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0293: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0298: Unknown result type (might be due to invalid IL or missing references)
-			//IL_039a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0337: Unknown result type (might be due to invalid IL or missing references)
+			//IL_033c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0344: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03bc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03c4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0422: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0427: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0379: Unknown result type (might be due to invalid IL or missing references)
+			//IL_037e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0382: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0387: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03e6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ef: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03f4: Unknown result type (might be due to invalid IL or missing references)
 			//IL_039c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ad: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_039e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fe: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0302: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0307: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0408: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0409: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0265: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0273: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0288: Unknown result type (might be due to invalid IL or missing references)
+			//IL_028a: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			HotFixManager hotFixManager = _003C_003E4__this;
 			bool result;
 			try
 			{
-				if ((uint)num <= 3u)
+				UniTask val;
+				Awaiter val2;
+				if (num != 0)
 				{
-					goto IL_00fd;
+					if ((uint)(num - 1) <= 3u)
+					{
+						goto IL_016a;
+					}
+					val = hotFixManager.WaitForLogUploadProgressClosed(contentId);
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowDialog_003Ed__70>(ref val2, ref this);
+						return;
+					}
 				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
 				LauncherNoticeUtils.Instance.CloseNotice(contentId);
 				if (UKuroVariableFunctionLibrary.HasStringValue("back_to_game"))
 				{
 					UKuroAudioStatics.SetState("reconnect_auto_login", "not_in_auto_login");
 					UKuroVariableFunctionLibrary.RemoveStringValue("back_to_game");
-					UObject val = null;
-					if (UKuroVariableFunctionLibrary.GetObject("loading_widget", ref val) && val != null)
+					UObject val3 = null;
+					if (UKuroVariableFunctionLibrary.GetObject("loading_widget", ref val3) && val3 != null)
 					{
-						UUserWidget val2 = (UUserWidget)(object)((val is UUserWidget) ? val : null);
-						if (val2 != null && ((UnrealObject)val2).IsValid())
+						UUserWidget val4 = (UUserWidget)(object)((val3 is UUserWidget) ? val3 : null);
+						if (val4 != null && ((UnrealObject)val4).IsValid())
 						{
 							UKuroVariableFunctionLibrary.RemoveObject("loading_widget");
-							((UWidget)val2).RemoveFromParent();
+							((UWidget)val4).RemoveFromParent();
 						}
 					}
 				}
@@ -828,7 +866,7 @@ public class HotFixManager : IStaticVariableResetter
 					{
 						hotFixManager.HotFixView.SetUploadLogToggleActive(active: true);
 					}
-					goto IL_00fd;
+					goto IL_016a;
 				}
 				if (contentId == ERestartTipType.HotFixComplete.ToEnumString())
 				{
@@ -840,13 +878,11 @@ public class HotFixManager : IStaticVariableResetter
 				}
 				result = true;
 				goto end_IL_000e;
-				IL_00fd:
+				IL_016a:
 				try
 				{
-					Awaiter<bool> val4;
-					Awaiter val3;
+					Awaiter<bool> val5;
 					bool result2;
-					UniTask val5;
 					switch (num)
 					{
 					default:
@@ -872,86 +908,86 @@ public class HotFixManager : IStaticVariableResetter
 							if (CSharpScript.Launcher.Platform.Platform.Instance.IsXboxPlatform() && leftId == "HotFixQuit")
 							{
 								hotFixManager.HotFixView.SetConfirmationMiddleButtonText(rightId);
-								val4 = hotFixManager.InitConfirmItemMiddle(canCloseOff: true).GetAwaiter();
-								if (!val4.IsCompleted)
+								val5 = hotFixManager.InitConfirmItemMiddle(canCloseOff: true).GetAwaiter();
+								if (!val5.IsCompleted)
 								{
-									num = (_003C_003E1__state = 0);
-									_003C_003Eu__1 = val4;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowDialog_003Ed__70>(ref val4, ref this);
+									num = (_003C_003E1__state = 1);
+									_003C_003Eu__2 = val5;
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowDialog_003Ed__70>(ref val5, ref this);
 									return;
 								}
-								goto IL_0250;
+								goto IL_02bf;
 							}
 							hotFixManager.HotFixView.SetConfirmationLeftButtonText(leftId);
 							hotFixManager.HotFixView.SetConfirmationRightButtonText(rightId);
-							val4 = hotFixManager.InitConfirmItemLeftRight(canCloseOff: true).GetAwaiter();
-							if (!val4.IsCompleted)
+							val5 = hotFixManager.InitConfirmItemLeftRight(canCloseOff: true).GetAwaiter();
+							if (!val5.IsCompleted)
 							{
-								num = (_003C_003E1__state = 1);
-								_003C_003Eu__1 = val4;
-								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowDialog_003Ed__70>(ref val4, ref this);
+								num = (_003C_003E1__state = 2);
+								_003C_003Eu__2 = val5;
+								_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowDialog_003Ed__70>(ref val5, ref this);
 								return;
 							}
-							goto IL_02e4;
+							goto IL_0353;
 						}
 						hotFixManager.HotFixView.SetConfirmationMiddleButtonText(middleId);
-						val4 = hotFixManager.InitConfirmItemMiddle(canCloseOff: true).GetAwaiter();
-						if (!val4.IsCompleted)
+						val5 = hotFixManager.InitConfirmItemMiddle(canCloseOff: true).GetAwaiter();
+						if (!val5.IsCompleted)
 						{
-							num = (_003C_003E1__state = 2);
-							_003C_003Eu__1 = val4;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowDialog_003Ed__70>(ref val4, ref this);
+							num = (_003C_003E1__state = 3);
+							_003C_003Eu__2 = val5;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowDialog_003Ed__70>(ref val5, ref this);
 							return;
 						}
-						goto IL_0364;
+						goto IL_03d3;
 					}
-					case 0:
-						val4 = _003C_003Eu__1;
-						_003C_003Eu__1 = default;
-						num = (_003C_003E1__state = -1);
-						goto IL_0250;
 					case 1:
-						val4 = _003C_003Eu__1;
-						_003C_003Eu__1 = default;
+						val5 = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_02e4;
+						goto IL_02bf;
 					case 2:
-						val4 = _003C_003Eu__1;
-						_003C_003Eu__1 = default;
+						val5 = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
 						num = (_003C_003E1__state = -1);
-						goto IL_0364;
+						goto IL_0353;
 					case 3:
+						val5 = _003C_003Eu__2;
+						_003C_003Eu__2 = default;
+						num = (_003C_003E1__state = -1);
+						goto IL_03d3;
+					case 4:
 						{
-							val3 = _003C_003Eu__2;
-							_003C_003Eu__2 = default;
+							val2 = _003C_003Eu__1;
+							_003C_003Eu__1 = default;
 							num = (_003C_003E1__state = -1);
 							break;
 						}
-						IL_0250:
-						result2 = val4.GetResult();
+						IL_02bf:
+						result2 = val5.GetResult();
 						_003Cresult_003E5__3 = result2;
-						goto IL_0375;
-						IL_02e4:
-						result2 = val4.GetResult();
+						goto IL_03e4;
+						IL_0353:
+						result2 = val5.GetResult();
 						_003Cresult_003E5__3 = result2;
-						goto IL_0375;
-						IL_0364:
-						result2 = val4.GetResult();
+						goto IL_03e4;
+						IL_03d3:
+						result2 = val5.GetResult();
 						_003Cresult_003E5__3 = result2;
-						goto IL_0375;
-						IL_0375:
-						val5 = hotFixManager.WaitFrame();
-						val3 = val5.GetAwaiter();
-						if (!val3.IsCompleted)
+						goto IL_03e4;
+						IL_03e4:
+						val = hotFixManager.WaitFrame();
+						val2 = val.GetAwaiter();
+						if (!val2.IsCompleted)
 						{
-							num = (_003C_003E1__state = 3);
-							_003C_003Eu__2 = val3;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowDialog_003Ed__70>(ref val3, ref this);
+							num = (_003C_003E1__state = 4);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CShowDialog_003Ed__70>(ref val2, ref this);
 							return;
 						}
 						break;
 					}
-					val3.GetResult();
+					val2.GetResult();
 					hotFixManager.ResetDialogState();
 					HotPatchLog data2 = new HotPatchLog
 					{
@@ -1193,7 +1229,7 @@ public class HotFixManager : IStaticVariableResetter
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowPrivacyProtocolView_003Ed__81 : IAsyncStateMachine
+	private struct _003CShowPrivacyProtocolView_003Ed__82 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1258,7 +1294,7 @@ public class HotFixManager : IStaticVariableResetter
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowPrivacyProtocolView_003Ed__81>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CShowPrivacyProtocolView_003Ed__82>(ref val, ref this);
 							return;
 						}
 						goto IL_0123;
@@ -1494,7 +1530,101 @@ public class HotFixManager : IStaticVariableResetter
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CWaitFrame_003Ed__76 : IAsyncStateMachine
+	private struct _003CWaitForLogUploadProgressClosed_003Ed__71 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public HotFixManager _003C_003E4__this;
+
+		public string pendingDialogContentId;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0099: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			HotFixManager hotFixManager = _003C_003E4__this;
+			try
+			{
+				Awaiter val;
+				if (num == 0)
+				{
+					val = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+					goto IL_00ce;
+				}
+				UUIItem val2 = (hotFixManager.HotFixView?.GetLogUploadProgressView())?.GetRootItem();
+				if (val2 != null && ((UnrealObject)val2).IsValid() && val2.IsUIActiveInHierarchy())
+				{
+					LauncherLog.Instance.Info("[HotFixDialog] Defer dialog while log upload view is active", ("ContentId", (object)pendingDialogContentId));
+					goto IL_0072;
+				}
+				goto end_IL_000e;
+				IL_0072:
+				UniTask val3 = hotFixManager.WaitFrame();
+				val = val3.GetAwaiter();
+				if (!val.IsCompleted)
+				{
+					num = (_003C_003E1__state = 0);
+					_003C_003Eu__1 = val;
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitForLogUploadProgressClosed_003Ed__71>(ref val, ref this);
+					return;
+				}
+				goto IL_00ce;
+				IL_00ce:
+				val.GetResult();
+				val2 = (hotFixManager.HotFixView?.GetLogUploadProgressView())?.GetRootItem();
+				if (val2 != null && ((UnrealObject)val2).IsValid() && val2.IsUIActiveInHierarchy())
+				{
+					goto IL_0072;
+				}
+				LauncherLog.Instance.Info("[HotFixDialog] Resume deferred dialog after log upload view closed", ("ContentId", (object)pendingDialogContentId));
+				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CWaitFrame_003Ed__77 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1543,7 +1673,7 @@ public class HotFixManager : IStaticVariableResetter
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitFrame_003Ed__76>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CWaitFrame_003Ed__77>(ref val, ref this);
 						return;
 					}
 					goto IL_0074;
@@ -2166,6 +2296,21 @@ public class HotFixManager : IStaticVariableResetter
 		return obj._003C_003Et__builder.Task;
 	}
 
+	[AsyncStateMachine(typeof(_003CWaitForLogUploadProgressClosed_003Ed__71))]
+	private UniTask WaitForLogUploadProgressClosed(string pendingDialogContentId)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CWaitForLogUploadProgressClosed_003Ed__71 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.pendingDialogContentId = pendingDialogContentId;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CWaitForLogUploadProgressClosed_003Ed__71>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
 	private static bool IsErrorDialog(string contentId)
 	{
 		return ErrorDialogIds.Contains(contentId);
@@ -2199,17 +2344,17 @@ public class HotFixManager : IStaticVariableResetter
 		LauncherNoticeUtils.Instance.OpenNoticeByUser();
 	}
 
-	[AsyncStateMachine(typeof(_003CWaitFrame_003Ed__76))]
+	[AsyncStateMachine(typeof(_003CWaitFrame_003Ed__77))]
 	public UniTask WaitFrame(int num = 1)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CWaitFrame_003Ed__76 obj = default;
+		_003CWaitFrame_003Ed__77 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.num = num;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CWaitFrame_003Ed__76>(ref obj);
+		obj._003C_003Et__builder.Start<_003CWaitFrame_003Ed__77>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2219,33 +2364,33 @@ public class HotFixManager : IStaticVariableResetter
 		HotFixView.SetConfirmationItemActive(value: false);
 	}
 
-	[AsyncStateMachine(typeof(_003CInitConfirmItemLeftRight_003Ed__78))]
+	[AsyncStateMachine(typeof(_003CInitConfirmItemLeftRight_003Ed__79))]
 	private UniTask<bool> InitConfirmItemLeftRight(bool canCloseOff)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitConfirmItemLeftRight_003Ed__78 obj = default;
+		_003CInitConfirmItemLeftRight_003Ed__79 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.canCloseOff = canCloseOff;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitConfirmItemLeftRight_003Ed__78>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitConfirmItemLeftRight_003Ed__79>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CInitConfirmItemMiddle_003Ed__79))]
+	[AsyncStateMachine(typeof(_003CInitConfirmItemMiddle_003Ed__80))]
 	private UniTask<bool> InitConfirmItemMiddle(bool canCloseOff)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CInitConfirmItemMiddle_003Ed__79 obj = default;
+		_003CInitConfirmItemMiddle_003Ed__80 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.canCloseOff = canCloseOff;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CInitConfirmItemMiddle_003Ed__79>(ref obj);
+		obj._003C_003Et__builder.Start<_003CInitConfirmItemMiddle_003Ed__80>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2259,17 +2404,17 @@ public class HotFixManager : IStaticVariableResetter
 		HotFixView.SetConfirmationItemActive(value: false);
 	}
 
-	[AsyncStateMachine(typeof(_003CShowPrivacyProtocolView_003Ed__81))]
+	[AsyncStateMachine(typeof(_003CShowPrivacyProtocolView_003Ed__82))]
 	public UniTask<bool> ShowPrivacyProtocolView()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowPrivacyProtocolView_003Ed__81 obj = default;
+		_003CShowPrivacyProtocolView_003Ed__82 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowPrivacyProtocolView_003Ed__81>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowPrivacyProtocolView_003Ed__82>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -2380,6 +2525,10 @@ public class HotFixManager : IStaticVariableResetter
 
 	public static long GetAllCanClearVoiceSpace()
 	{
+		if (!ResourceDiffUpdaterManager.Instance.VoiceModule.IsVoiceClearEnable())
+		{
+			return 0L;
+		}
 		long num = 0L;
 		string packageAudioLanguage = LauncherLanguageLib.Instance.GetPackageAudioLanguage();
 		IReadOnlyList<LaunchLangDefine> allLanguageDefines = LauncherLanguageLib.Instance.GetAllLanguageDefines();

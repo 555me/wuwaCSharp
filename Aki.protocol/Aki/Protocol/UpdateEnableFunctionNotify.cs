@@ -13,9 +13,9 @@ public sealed class UpdateEnableFunctionNotify : IMessage<UpdateEnableFunctionNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FuncInfoFieldNumber = 7;
+	public const int FuncInfoFieldNumber = 13;
 
-	private static readonly FieldCodec<EnableFunctionInfo> _repeated_funcInfo_codec = FieldCodec.ForMessage<EnableFunctionInfo>(58u, EnableFunctionInfo.Parser);
+	private static readonly FieldCodec<EnableFunctionInfo> _repeated_funcInfo_codec = FieldCodec.ForMessage<EnableFunctionInfo>(106u, EnableFunctionInfo.Parser);
 
 	private readonly RepeatedField<EnableFunctionInfo> funcInfo_ = new RepeatedField<EnableFunctionInfo>();
 
@@ -160,7 +160,7 @@ public sealed class UpdateEnableFunctionNotify : IMessage<UpdateEnableFunctionNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 106)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

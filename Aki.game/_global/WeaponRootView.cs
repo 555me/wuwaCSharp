@@ -133,7 +133,7 @@ public class WeaponRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 	{
 		if (!(OpenParam is IWeaponRootViewParam weaponRootViewParam))
 		{
-			Log.Instance.Error((ELogModule)71, (ELogAuthor)44, "进入武器培养界面未传参", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)73, (ELogAuthor)44, "进入武器培养界面未传参", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!weaponRootViewParam.IsFromRoleRootView)
@@ -340,7 +340,7 @@ public class WeaponRootView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			}
 			if (TabComponent.GetTabComponent().GetLayout() == null)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 				return null;
 			}
 			int tabId = int.Parse(configParams[0]);

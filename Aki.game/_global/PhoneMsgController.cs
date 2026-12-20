@@ -70,7 +70,7 @@ public class PhoneMsgController : ControllerBase
 					{
 						ShortMessageReadRequest val2 = ShortMessageReadRequest.Create();
 						val2.ConfigId = shortMessageId;
-						val = Net.Instance.CallAsync((ERequestMessageId)25131, (IMessage)(object)val2, 0).GetAwaiter();
+						val = Net.Instance.CallAsync((ERequestMessageId)22565, (IMessage)(object)val2, 0).GetAwaiter();
 						if (!val.IsCompleted)
 						{
 							num = (_003C_003E1__state = 0);
@@ -97,7 +97,7 @@ public class PhoneMsgController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 16177);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 22561);
 					result = false;
 				}
 				end_IL_0007:;
@@ -179,7 +179,7 @@ public class PhoneMsgController : ControllerBase
 				{
 					ShortMessageReceivedRequest val2 = ShortMessageReceivedRequest.Create();
 					val2.ConfigId = shortMessageId;
-					val = Net.Instance.CallAsync((ERequestMessageId)29328, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)25967, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -205,7 +205,7 @@ public class PhoneMsgController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 24310);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 15611);
 					result = false;
 				}
 				end_IL_0007:;
@@ -283,7 +283,7 @@ public class PhoneMsgController : ControllerBase
 					val.ConfigId = shortMessageId;
 					val.CurOptionId = talkIndex;
 					val.SelectId = selectId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22894, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19917, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -310,7 +310,7 @@ public class PhoneMsgController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 24310);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 15611);
 					result = false;
 				}
 			}
@@ -398,7 +398,7 @@ public class PhoneMsgController : ControllerBase
 					val2.ConfigId = shortMessageId;
 					val2.LastConfigId = _003Cprogress_003E5__2;
 					val2.IsFinish = isFinish;
-					val = Net.Instance.CallAsync((ERequestMessageId)22887, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)27550, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -424,7 +424,7 @@ public class PhoneMsgController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 19489);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, 16431);
 					result = false;
 				}
 				end_IL_0007:;
@@ -497,14 +497,14 @@ public class PhoneMsgController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23082, (Action<IMessage, CallbackStatus>)OnPhoneMsgNotify);
-		Net.Instance.Register((ENotifyMessageId)18965, (Action<IMessage, CallbackStatus>)OnPhoneMsgDialogAndBgAddNotify);
+		Net.Instance.Register((ENotifyMessageId)19319, (Action<IMessage, CallbackStatus>)OnPhoneMsgNotify);
+		Net.Instance.Register((ENotifyMessageId)16878, (Action<IMessage, CallbackStatus>)OnPhoneMsgDialogAndBgAddNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23082);
-		Net.Instance.UnRegister((ENotifyMessageId)18965);
+		Net.Instance.UnRegister((ENotifyMessageId)19319);
+		Net.Instance.UnRegister((ENotifyMessageId)16878);
 	}
 
 	public void OpenPhoneMsgPanelViewBigByShortKey()
@@ -551,7 +551,7 @@ public class PhoneMsgController : ControllerBase
 		Nullable phoneMsgConfig = PhoneMsgConfig.Instance.GetPhoneMsgConfig(msgId);
 		if (!phoneMsgConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "短信配置不存在，msgId: " + msgId, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "短信配置不存在，msgId: " + msgId, default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PhoneMsgPanelViewData param = new PhoneMsgPanelViewData
@@ -591,7 +591,7 @@ public class PhoneMsgController : ControllerBase
 		List<int> currentToBeNotifiedMsgArray = PhoneMsgModel.Instance.CurrentToBeNotifiedMsgArray;
 		if (!PhoneMsgModel.Instance.IsPhoneChatShowInitDone)
 		{
-			Log.Instance.Warn((ELogModule)316, (ELogAuthor)44, "[仅警告，无需处理] 聊天气泡&背景未初始化完成，不能弹出短信弹窗提示，已缓存等待初始化完成后会正常弹出", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)319, (ELogAuthor)44, "[仅警告，无需处理] 聊天气泡&背景未初始化完成，不能弹出短信弹窗提示，已缓存等待初始化完成后会正常弹出", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int count = currentToBeNotifiedMsgArray.Count;
@@ -605,7 +605,7 @@ public class PhoneMsgController : ControllerBase
 				switch ((ETipsType)value.TipType)
 				{
 				case ETipsType.TipsB:
-					Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "短信弹窗提示类型B未已经弃用,请通知策划更改配置", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "短信弹窗提示类型B未已经弃用,请通知策划更改配置", default(ReadOnlySpan<(string, object)>));
 					break;
 				case ETipsType.TipsC:
 				{
@@ -701,7 +701,7 @@ public class PhoneMsgController : ControllerBase
 	public void RequestAllMsg()
 	{
 		ShortMessageInfoRequest val = ShortMessageInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)19425, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleRequestAllMsgResponse, 0);
+		Net.Instance.Call((ERequestMessageId)27824, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)HandleRequestAllMsgResponse, 0);
 	}
 
 	private void HandleRequestAllMsgResponse(IMessage? msg, CallbackStatus? _)
@@ -785,7 +785,7 @@ public class PhoneMsgController : ControllerBase
 		ShortMessageShowChangeRequest val = ShortMessageShowChangeRequest.Create();
 		val.BubbleId = chatDialogId;
 		val.ChatBgId = chatBgId;
-		Net.Instance.Call((ERequestMessageId)27855, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15866, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -802,7 +802,7 @@ public class PhoneMsgController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 27652);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 26988);
 				}
 			}
 		}), 0);
@@ -812,7 +812,7 @@ public class PhoneMsgController : ControllerBase
 	{
 		ShortMessageChatThemeChangeRequest val = ShortMessageChatThemeChangeRequest.Create();
 		val.ChatThemeId = chatThemeId;
-		Net.Instance.Call((ERequestMessageId)29084, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28714, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -828,7 +828,7 @@ public class PhoneMsgController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 21146);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 22066);
 				}
 			}
 		}), 0);
@@ -838,7 +838,7 @@ public class PhoneMsgController : ControllerBase
 	{
 		ShortMessageChatCharmChangeRequest val = ShortMessageChatCharmChangeRequest.Create();
 		val.ChatCharmId = chatCharmId;
-		Net.Instance.Call((ERequestMessageId)23634, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16253, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -854,7 +854,7 @@ public class PhoneMsgController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 15958);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 27617);
 				}
 			}
 		}), 0);
@@ -929,11 +929,11 @@ public class PhoneMsgController : ControllerBase
 				if (type == EAttachmentType.Mp4.ToEnumString())
 				{
 					InfoDisplayModel.Instance.SetCurrentShowAttachmentType(EAttachmentType.Mp4);
-					Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "尚未支持附件类型为 " + type + ",的放大功能。 附件Id: " + attachmentId, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "尚未支持附件类型为 " + type + ",的放大功能。 附件Id: " + attachmentId, default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)316, (ELogAuthor)44, "未知的附件类型 " + type + ", 附件Id: " + attachmentId, default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)319, (ELogAuthor)44, "未知的附件类型 " + type + ", 附件Id: " + attachmentId, default(ReadOnlySpan<(string, object)>));
 				}
 				return;
 			}

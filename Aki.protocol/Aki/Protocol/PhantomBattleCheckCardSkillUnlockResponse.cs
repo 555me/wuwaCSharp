@@ -13,25 +13,25 @@ public sealed class PhantomBattleCheckCardSkillUnlockResponse : IMessage<Phantom
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 7;
 
 	private ErrorCode errorCode_;
 
-	public const int CardConfigFieldNumber = 8;
+	public const int CardConfigFieldNumber = 5;
 
-	private static readonly FieldCodec<int> _repeated_cardConfig_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_cardConfig_codec = FieldCodec.ForInt32(42u);
 
 	private readonly RepeatedField<int> cardConfig_ = new RepeatedField<int>();
 
-	public const int IsUnlockFieldNumber = 6;
+	public const int IsUnlockFieldNumber = 8;
 
 	private bool isUnlock_;
 
-	public const int CurNumFieldNumber = 15;
+	public const int CurNumFieldNumber = 11;
 
 	private int curNum_;
 
-	public const int TargetNumFieldNumber = 2;
+	public const int TargetNumFieldNumber = 4;
 
 	private int targetNum_;
 
@@ -225,23 +225,23 @@ public sealed class PhantomBattleCheckCardSkillUnlockResponse : IMessage<Phantom
 	{
 		if (TargetNum != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(TargetNum);
-		}
-		if (IsUnlock)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(IsUnlock);
 		}
 		cardConfig_.WriteTo(ref output, _repeated_cardConfig_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (IsUnlock)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(IsUnlock);
 		}
 		if (CurNum != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(CurNum);
 		}
 		if (_unknownFields != null)
@@ -325,20 +325,20 @@ public sealed class PhantomBattleCheckCardSkillUnlockResponse : IMessage<Phantom
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 32u:
 				TargetNum = input.ReadInt32();
 				break;
-			case 48u:
-				IsUnlock = input.ReadBool();
-				break;
-			case 64u:
-			case 66u:
+			case 40u:
+			case 42u:
 				cardConfig_.AddEntriesFrom(ref input, _repeated_cardConfig_codec);
 				break;
-			case 104u:
+			case 56u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 120u:
+			case 64u:
+				IsUnlock = input.ReadBool();
+				break;
+			case 88u:
 				CurNum = input.ReadInt32();
 				break;
 			}

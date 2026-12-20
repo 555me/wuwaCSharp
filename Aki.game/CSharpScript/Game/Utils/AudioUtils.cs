@@ -97,7 +97,7 @@ public class AudioUtils : Singleton
 		}
 		if (entity != null)
 		{
-			entity.GetComponent<RoleAudioComponent>()?.UpdateIsInAudioShrubEvent(foliageAudioInfo.IsAudioShrub, foliageAudioInfo.AudioShrubTag);
+			entity.GetComponent<CharacterAudioComponent>()?.UpdateIsInAudioShrubEvent(foliageAudioInfo.IsAudioShrub, foliageAudioInfo.AudioShrubTag);
 		}
 		return foliageAudioInfo;
 	}

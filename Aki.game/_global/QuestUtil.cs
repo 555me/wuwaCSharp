@@ -145,17 +145,17 @@ public class QuestUtil : Singleton
 			Nullable phoneMsgConfig = PhoneMsgConfig.Instance.GetPhoneMsgConfig(valueOrDefault);
 			if (!phoneMsgConfig.HasValue)
 			{
-				Log.Instance.Error((ELogModule)104, (ELogAuthor)75, "找不到对应的短信配置", new ReadOnlySpan<(string, object)>(("短信ID", (object)valueOrDefault)));
+				Log.Instance.Error((ELogModule)106, (ELogAuthor)75, "找不到对应的短信配置", new ReadOnlySpan<(string, object)>(("短信ID", (object)valueOrDefault)));
 				return false;
 			}
 			if (!PhoneMsgModel.Instance.IsPhoneMsgUnlock(valueOrDefault))
 			{
-				Log.Instance.Warn((ELogModule)104, (ELogAuthor)75, "短信未解锁，无法追踪", new ReadOnlySpan<(string, object)>(("短信ID", (object)valueOrDefault)));
+				Log.Instance.Warn((ELogModule)106, (ELogAuthor)75, "短信未解锁，无法追踪", new ReadOnlySpan<(string, object)>(("短信ID", (object)valueOrDefault)));
 				return false;
 			}
 			if (UiManager.Instance.IsViewOpen(EUiViewName.PhoneMsgPanelViewBig) || UiManager.Instance.IsViewOpen(EUiViewName.PhoneMsgPanelViewSmall))
 			{
-				Log.Instance.Info((ELogModule)104, (ELogAuthor)75, "手机短信界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)106, (ELogAuthor)75, "手机短信界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
 				return true;
 			}
 			PhoneMsgPanelViewData param = new PhoneMsgPanelViewData
@@ -174,7 +174,7 @@ public class QuestUtil : Singleton
 		{
 			if (UiManager.Instance.IsViewOpen(EUiViewName.QuestMultiLineView))
 			{
-				Log.Instance.Info((ELogModule)341, (ELogAuthor)106, "分线界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)344, (ELogAuthor)106, "分线界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
 				return true;
 			}
 			int id = trackQuestBranchBoard.Id;
@@ -206,14 +206,14 @@ public class QuestUtil : Singleton
 		{
 			if (UiManager.Instance.IsViewOpen(EUiViewName.SheriffReportPop))
 			{
-				Log.Instance.Info((ELogModule)344, (ELogAuthor)108, "案情进展界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)347, (ELogAuthor)108, "案情进展界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
 				return true;
 			}
 			int anomalyId = sheriffAnomalyProgressBoard.AnomalyId;
 			Nullable anomalyConfigById = SheriffConfig.Instance.GetAnomalyConfigById(anomalyId);
 			if (!anomalyConfigById.HasValue)
 			{
-				Log.Instance.Error((ELogModule)344, (ELogAuthor)108, "找不到对应的案情事件配置", new ReadOnlySpan<(string, object)>(("事件Id", (object)anomalyId)));
+				Log.Instance.Error((ELogModule)347, (ELogAuthor)108, "找不到对应的案情事件配置", new ReadOnlySpan<(string, object)>(("事件Id", (object)anomalyId)));
 				return false;
 			}
 			SheriffAnomaly value = anomalyConfigById.Value;
@@ -231,7 +231,7 @@ public class QuestUtil : Singleton
 		{
 			if (UiManager.Instance.IsViewOpen(EUiViewName.SheriffMainView))
 			{
-				Log.Instance.Info((ELogModule)344, (ELogAuthor)78, "推理进展界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)347, (ELogAuthor)78, "推理进展界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
 				return true;
 			}
 			int id = sheriffReasoningBoard.Id;
@@ -247,7 +247,7 @@ public class QuestUtil : Singleton
 		{
 			if (UiManager.Instance.IsViewOpen(EUiViewName.SheriffShowClueViewPop))
 			{
-				Log.Instance.Info((ELogModule)344, (ELogAuthor)78, "推理线索界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)347, (ELogAuthor)78, "推理线索界面已打开，无需重复打开", default(ReadOnlySpan<(string, object)>));
 				return true;
 			}
 			SheriffController.Instance.OpenDetailClueFromQuestPanel();

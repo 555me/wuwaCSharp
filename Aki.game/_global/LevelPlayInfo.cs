@@ -268,7 +268,7 @@ public class LevelPlayInfo : LogicTreeContainer
 		ILevelPlay levelPlayConfig = LevelPlayModel.Instance.GetLevelPlayConfig(InnerId);
 		if (levelPlayConfig == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)19, "创建玩法时找不到玩法配置", new ReadOnlySpan<(string, object)>(("玩法id", (object)InnerId)));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)19, "创建玩法时找不到玩法配置", new ReadOnlySpan<(string, object)>(("玩法id", (object)InnerId)));
 			return;
 		}
 		InnerMapId = levelPlayConfig.LevelId;
@@ -355,7 +355,7 @@ public class LevelPlayInfo : LogicTreeContainer
 		Vector entityConfigPosition = GeneralLogicTreeUtil.Instance.GetEntityConfigPosition(LevelPlayEntityId);
 		if (entityConfigPosition == null)
 		{
-			Log.Instance.Warn((ELogModule)101, (ELogAuthor)19, "配置的玩法追踪坐标为空", new ReadOnlySpan<(string, object)>(("玩法id", (object)InnerId)));
+			Log.Instance.Warn((ELogModule)103, (ELogAuthor)19, "配置的玩法追踪坐标为空", new ReadOnlySpan<(string, object)>(("玩法id", (object)InnerId)));
 		}
 		else
 		{
@@ -448,7 +448,7 @@ public class LevelPlayInfo : LogicTreeContainer
 		ILevelPlayTrack trackConfig = TrackConfig;
 		reference = ("原优先级", (trackConfig != null) ? trackConfig.TrackPriority : (-10000));
 		buffer[3] = ("新优先级", priority.HasValue ? priority.Value.ToString() : "使用配置值");
-		instance.Info((ELogModule)101, (ELogAuthor)79, "设置玩法追踪优先级覆盖", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)103, (ELogAuthor)79, "设置玩法追踪优先级覆盖", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void ResetTrackPriorityOverride()

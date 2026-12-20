@@ -134,14 +134,14 @@ public class MovableFloorController(WuWaGoGameplayEntityBase entity, WuWaGoGameD
 		WuWaGoGridController gridControllerById = GameMode.GetGridControllerById(Entity.StandGridId);
 		if (gridControllerById == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "移动板关联GridController不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)Entity.Id)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "移动板关联GridController不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)Entity.Id)));
 			MovableFloor.CancelPendingMove();
 			return null;
 		}
 		Vector targetCoordinate = MovableFloor.GetTargetCoordinate();
 		if (targetCoordinate == null)
 		{
-			Log.Instance.Error((ELogModule)348, (ELogAuthor)19, "移动板目标坐标不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)Entity.Id)));
+			Log.Instance.Error((ELogModule)351, (ELogAuthor)19, "移动板目标坐标不存在", new ReadOnlySpan<(string, object)>(("entityId", (object)Entity.Id)));
 			MovableFloor.CancelPendingMove();
 			return null;
 		}

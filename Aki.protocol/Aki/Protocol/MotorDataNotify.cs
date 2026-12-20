@@ -11,7 +11,7 @@ public sealed class MotorDataNotify : IMessage<MotorDataNotify>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorFieldNumber = 7;
+	public const int MotorFieldNumber = 10;
 
 	private MotorPb motor_;
 
@@ -126,7 +126,7 @@ public sealed class MotorDataNotify : IMessage<MotorDataNotify>, IMessage, IEqua
 	{
 		if (motor_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Motor);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class MotorDataNotify : IMessage<MotorDataNotify>, IMessage, IEqua
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

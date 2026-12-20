@@ -17,7 +17,7 @@ public class ModifyDropPoolTimeIntervalCommand : IDropCatchCommand
 					DropCatchGameplayAttribute spawnTimeInterval = value.SpawnTimeInterval;
 					if (spawnTimeInterval == null)
 					{
-						Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "掉落池时间间隔属性不存在", new ReadOnlySpan<(string, object)>(("PoolId", (object)modifyDropPoolTimeInterval.PoolId)));
+						Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "掉落池时间间隔属性不存在", new ReadOnlySpan<(string, object)>(("PoolId", (object)modifyDropPoolTimeInterval.PoolId)));
 					}
 					else
 					{
@@ -30,7 +30,7 @@ public class ModifyDropPoolTimeIntervalCommand : IDropCatchCommand
 				DropCatchGameplayAttribute spawnTimeIntervalAttrByPoolId = context.GetLogicContext().GetGameplayDropItemMgr().GetSpawnTimeIntervalAttrByPoolId(modifyDropPoolTimeInterval.PoolId.Value);
 				if (spawnTimeIntervalAttrByPoolId == null)
 				{
-					Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "掉落池时间间隔属性不存在", new ReadOnlySpan<(string, object)>(("PoolId", (object)modifyDropPoolTimeInterval.PoolId)));
+					Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "掉落池时间间隔属性不存在", new ReadOnlySpan<(string, object)>(("PoolId", (object)modifyDropPoolTimeInterval.PoolId)));
 				}
 				else
 				{

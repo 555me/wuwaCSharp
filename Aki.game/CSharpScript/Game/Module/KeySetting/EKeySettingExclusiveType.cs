@@ -5,5 +5,7 @@ public enum EKeySettingExclusiveType
 	None,
 	TrapDefense,
 	Motor,
-	RhythmShip
+	RhythmShip,
+	MeleeMecha,
+	RemoteMecha
 }

@@ -646,7 +646,7 @@ public class FriendController : ControllerBase
 						}
 						goto IL_00c4;
 					}
-					Log.Instance.Warn((ELogModule)147, (ELogAuthor)28, "RequestAllFriend Null", new ReadOnlySpan<(string, object)>(("当前登录状态", (object)LoginModel.Instance.GetLoginStatus())));
+					Log.Instance.Warn((ELogModule)150, (ELogAuthor)28, "RequestAllFriend Null", new ReadOnlySpan<(string, object)>(("当前登录状态", (object)LoginModel.Instance.GetLoginStatus())));
 					goto end_IL_0007;
 				case 0:
 					val2 = _003C_003Eu__1;
@@ -928,7 +928,7 @@ public class FriendController : ControllerBase
 					_003Cmessage_003E5__2 = FriendRemarkRequest.Create();
 					_003Cmessage_003E5__2.Id = id.Value;
 					_003Cmessage_003E5__2.Remark = remark;
-					val = Net.Instance.CallAsync((ERequestMessageId)19201, (IMessage)(object)_003Cmessage_003E5__2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)24715, (IMessage)(object)_003Cmessage_003E5__2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -938,14 +938,14 @@ public class FriendController : ControllerBase
 					}
 					goto IL_00e1;
 				}
-				Log.Instance.Error((ELogModule)147, (ELogAuthor)28, "RequestFriendRemarkChange id is null", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)150, (ELogAuthor)28, "RequestFriendRemarkChange id is null", default(ReadOnlySpan<(string, object)>));
 				result = (ErrorCode)400048;
 				goto end_IL_0007;
 				IL_00e1:
 				FriendRemarkResponse val2 = (FriendRemarkResponse)val.GetResult();
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15562);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28766);
 					if ((int)val2.ErrorCode == 400054)
 					{
 						EventSystem.Instance.Emit(EEventName.FriendRemarkLengthLimit);
@@ -1132,18 +1132,18 @@ public class FriendController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23136, (Action<IMessage, CallbackStatus>)FriendAddedNotify);
-		Net.Instance.Register((ENotifyMessageId)15578, (Action<IMessage, CallbackStatus>)FriendDeletedNotify);
-		Net.Instance.Register((ENotifyMessageId)17101, (Action<IMessage, CallbackStatus>)FriendApplyReceivedNotify);
-		Net.Instance.Register((ENotifyMessageId)18666, (Action<IMessage, CallbackStatus>)FriendApplyDeletedNotify);
+		Net.Instance.Register((ENotifyMessageId)15920, (Action<IMessage, CallbackStatus>)FriendAddedNotify);
+		Net.Instance.Register((ENotifyMessageId)20493, (Action<IMessage, CallbackStatus>)FriendDeletedNotify);
+		Net.Instance.Register((ENotifyMessageId)29585, (Action<IMessage, CallbackStatus>)FriendApplyReceivedNotify);
+		Net.Instance.Register((ENotifyMessageId)17202, (Action<IMessage, CallbackStatus>)FriendApplyDeletedNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23136);
-		Net.Instance.UnRegister((ENotifyMessageId)15578);
-		Net.Instance.UnRegister((ENotifyMessageId)17101);
-		Net.Instance.UnRegister((ENotifyMessageId)18666);
+		Net.Instance.UnRegister((ENotifyMessageId)15920);
+		Net.Instance.UnRegister((ENotifyMessageId)20493);
+		Net.Instance.UnRegister((ENotifyMessageId)29585);
+		Net.Instance.UnRegister((ENotifyMessageId)17202);
 	}
 
 	public void RequestAllFriend(bool force = false, Action? call = null)
@@ -1168,7 +1168,7 @@ public class FriendController : ControllerBase
 		LastSendTime = TimeUtil.Instance.GetServerTime();
 		if (Net.Instance.IsServerConnected())
 		{
-			Net.Instance.Call((ERequestMessageId)29479, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)29759, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1267,7 +1267,7 @@ public class FriendController : ControllerBase
 		FriendApplySendRequest message = FriendApplySendRequest.Create();
 		message.Id = id;
 		message.Way = fromWhere;
-		Net.Instance.Call((ERequestMessageId)19323, (IMessage)(object)message, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17077, (IMessage)(object)message, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1327,7 +1327,7 @@ public class FriendController : ControllerBase
 					GenericPromptController.Instance.ShowPromptByCode("AlreadyOnFriendList");
 					return;
 				}
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 15562);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 28766);
 			}
 			FriendModel.Instance.AddPlayerToApplyFriendList(message.Id);
 			GenericPromptController.Instance.ShowPromptByCode("FriendApplicationSent");
@@ -1349,7 +1349,7 @@ public class FriendController : ControllerBase
 		}
 		message.Ids.AddRange((IEnumerable<int>)ids);
 		message.Operator = operation;
-		Net.Instance.Call((ERequestMessageId)24610, (IMessage)(object)message, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15892, (IMessage)(object)message, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1510,7 +1510,7 @@ public class FriendController : ControllerBase
 	{
 		FriendDeleteRequest val = FriendDeleteRequest.Create();
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)27693, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21887, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1534,7 +1534,7 @@ public class FriendController : ControllerBase
 			}
 			else
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 17425);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 24378);
 			}
 		}
 		else
@@ -1549,7 +1549,7 @@ public class FriendController : ControllerBase
 	public void RequestBlackList()
 	{
 		BlockListRequest val = BlockListRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22469, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28949, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1559,7 +1559,7 @@ public class FriendController : ControllerBase
 			BlockListResponse val2 = (BlockListResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23512);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21042);
 			}
 			else
 			{
@@ -1586,7 +1586,7 @@ public class FriendController : ControllerBase
 	{
 		BlockPlayerRequest val = BlockPlayerRequest.Create();
 		val.Id = playerId;
-		Net.Instance.Call((ERequestMessageId)26186, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21200, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1612,7 +1612,7 @@ public class FriendController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25057);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20096);
 				}
 			}
 			else
@@ -1641,7 +1641,7 @@ public class FriendController : ControllerBase
 	{
 		UnblockPlayerRequest val = UnblockPlayerRequest.Create();
 		val.Id = playerId;
-		Net.Instance.Call((ERequestMessageId)25581, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22814, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1659,7 +1659,7 @@ public class FriendController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26572);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15120);
 				}
 			}
 			else
@@ -1677,7 +1677,7 @@ public class FriendController : ControllerBase
 		{
 			PlayerPsnInfoGetRequest val = PlayerPsnInfoGetRequest.Create();
 			val.PsnOnlineId = thirdPartyId;
-			Net.Instance.Call((ERequestMessageId)29956, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)17234, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1701,7 +1701,7 @@ public class FriendController : ControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 21086);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18108);
 					}
 				}
 				else
@@ -1718,7 +1718,7 @@ public class FriendController : ControllerBase
 			}
 			PlayerXboxInfoGetRequest val2 = PlayerXboxInfoGetRequest.Create();
 			val2.XboxOnlineId = thirdPartyId;
-			Net.Instance.Call((ERequestMessageId)17106, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)25791, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_0007: Expected Obj, but got Unknown
@@ -1742,7 +1742,7 @@ public class FriendController : ControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29123);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18847);
 					}
 				}
 				else
@@ -1757,7 +1757,7 @@ public class FriendController : ControllerBase
 	{
 		PlayerBasicInfoGetRequest val = PlayerBasicInfoGetRequest.Create();
 		val.Id = playerId;
-		Net.Instance.Call((ERequestMessageId)23383, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27989, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)
@@ -1777,7 +1777,7 @@ public class FriendController : ControllerBase
 	{
 		PlayerBasicInfoGetRequest val = PlayerBasicInfoGetRequest.Create();
 		val.Id = playerId;
-		Net.Instance.Call((ERequestMessageId)23383, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27989, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1810,7 +1810,7 @@ public class FriendController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19022);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25498);
 				}
 			}
 			else if (!(((int)val2.ErrorCode > 0) & silenceQuery))
@@ -1987,7 +1987,7 @@ public class FriendController : ControllerBase
 	public void RequestFriendRecentlyTeam()
 	{
 		FriendRecentlyTeamRequest val = FriendRecentlyTeamRequest.Create();
-		Net.Instance.Call((ERequestMessageId)22709, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)response, 0);
+		Net.Instance.Call((ERequestMessageId)21666, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)response, 0);
 		static void response(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -2006,7 +2006,7 @@ public class FriendController : ControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26286);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17751);
 				}
 			}
 		}

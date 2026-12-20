@@ -10,5 +10,7 @@ public enum IDartSkillConditionType_Union : byte
 	IBehindScoreLeCondition,
 	IRemainScoreCanWinCondition,
 	IRoundIndexCondition,
-	IFirstRoundsCondition
+	IFirstRoundsCondition,
+	IPlayerRemainScoreCondition,
+	IPlayerLastRoundScoreCondition
 }

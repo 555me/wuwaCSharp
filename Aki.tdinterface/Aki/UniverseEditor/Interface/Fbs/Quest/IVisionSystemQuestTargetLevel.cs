@@ -34,11 +34,6 @@ public struct IVisionSystemQuestTargetLevel : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisionSystemQuestTargetLevel GetRootAsIVisionSystemQuestTargetLevel(ByteBuffer _bb)
 	{
 		return GetRootAsIVisionSystemQuestTargetLevel(_bb, default);
@@ -60,60 +55,5 @@ public struct IVisionSystemQuestTargetLevel : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisionSystemQuestTargetLevel> CreateIVisionSystemQuestTargetLevel(FlatBufferBuilder builder, EVisionSystemQuestType Type = EVisionSystemQuestType.HasVisionGetTargetLevel, int TargetLevel = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTargetLevel(builder, TargetLevel);
-		AddType(builder, Type);
-		return EndIVisionSystemQuestTargetLevel(builder);
-	}
-
-	public static void StartIVisionSystemQuestTargetLevel(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisionSystemQuestType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetLevel(FlatBufferBuilder builder, int targetLevel)
-	{
-		builder.AddInt(1, targetLevel, 0);
-	}
-
-	public static Offset<IVisionSystemQuestTargetLevel> EndIVisionSystemQuestTargetLevel(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisionSystemQuestTargetLevel>(builder.EndTable());
-	}
-
-	public IVisionSystemQuestTargetLevelT UnPack()
-	{
-		IVisionSystemQuestTargetLevelT visionSystemQuestTargetLevelT = new IVisionSystemQuestTargetLevelT();
-		UnPackTo(visionSystemQuestTargetLevelT);
-		return visionSystemQuestTargetLevelT;
-	}
-
-	public void UnPackTo(IVisionSystemQuestTargetLevelT _o)
-	{
-		_o.Type = Type;
-		_o.TargetLevel = TargetLevel;
-	}
-
-	public static Offset<IVisionSystemQuestTargetLevel> Pack(FlatBufferBuilder builder, IVisionSystemQuestTargetLevelT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisionSystemQuestTargetLevel(builder, _o.Type, _o.TargetLevel);
 	}
 }

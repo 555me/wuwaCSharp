@@ -1105,7 +1105,7 @@ public class FightDebugUtil : IStaticVariableResetter
 			ChatRequest val = ChatRequest.Create();
 			val.ChannelId = 0;
 			val.Content = $"@ChangeInstFightInfoDtType {dtType}";
-			Net.Instance.Call((ERequestMessageId)28634, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+			Net.Instance.Call((ERequestMessageId)25459, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 			{
 			}), 0);
 			EventSystem.Instance.Emit(EEventName.SetFightDtTypeForDebug);

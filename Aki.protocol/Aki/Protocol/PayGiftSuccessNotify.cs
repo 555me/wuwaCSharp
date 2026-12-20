@@ -11,7 +11,7 @@ public sealed class PayGiftSuccessNotify : IMessage<PayGiftSuccessNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 14;
+	public const int IdFieldNumber = 1;
 
 	private int id_;
 
@@ -19,15 +19,15 @@ public sealed class PayGiftSuccessNotify : IMessage<PayGiftSuccessNotify>, IMess
 
 	private string receiptId_ = "";
 
-	public const int ItemIdFieldNumber = 5;
+	public const int ItemIdFieldNumber = 6;
 
 	private int itemId_;
 
-	public const int ItemCountFieldNumber = 11;
+	public const int ItemCountFieldNumber = 4;
 
 	private int itemCount_;
 
-	public const int PayGiftInfoFieldNumber = 15;
+	public const int PayGiftInfoFieldNumber = 13;
 
 	private PayGiftInfo payGiftInfo_;
 
@@ -232,29 +232,29 @@ public sealed class PayGiftSuccessNotify : IMessage<PayGiftSuccessNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Id != 0)
+		{
+			output.WriteRawTag((byte)8);
+			output.WriteInt32(Id);
+		}
 		if (ReceiptId.Length != 0)
 		{
 			output.WriteRawTag((byte)26);
 			output.WriteString(ReceiptId);
 		}
-		if (ItemId != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(ItemId);
-		}
 		if (ItemCount != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ItemCount);
 		}
-		if (Id != 0)
+		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(Id);
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(ItemId);
 		}
 		if (payGiftInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)PayGiftInfo);
 		}
 		if (_unknownFields != null)
@@ -349,19 +349,19 @@ public sealed class PayGiftSuccessNotify : IMessage<PayGiftSuccessNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 8u:
+				Id = input.ReadInt32();
+				break;
 			case 26u:
 				ReceiptId = input.ReadString();
 				break;
-			case 40u:
-				ItemId = input.ReadInt32();
-				break;
-			case 88u:
+			case 32u:
 				ItemCount = input.ReadInt32();
 				break;
-			case 112u:
-				Id = input.ReadInt32();
+			case 48u:
+				ItemId = input.ReadInt32();
 				break;
-			case 122u:
+			case 106u:
 				if (payGiftInfo_ == null)
 				{
 					PayGiftInfo = new PayGiftInfo();

@@ -20,11 +20,11 @@ public class FlatBufferBuilder
 
 	private int[] _vtables = new int[16];
 
-	private int _numVtables = 0;
+	private int _numVtables;
 
-	private int _vectorNumElems = 0;
+	private int _vectorNumElems;
 
-	private Dictionary<string, StringOffset> _sharedStringMap = null;
+	private Dictionary<string, StringOffset> _sharedStringMap;
 
 	public bool ForceDefaults { get; set; }
 
@@ -99,7 +99,7 @@ public class FlatBufferBuilder
 
 	public void PutBool(bool x)
 	{
-		_bb.PutByte(--_space, (byte)(x ? 1u : 0u));
+		_bb.PutByte(--_space, x ? ((byte)1) : ((byte)0));
 	}
 
 	public void PutSbyte(sbyte x)
@@ -157,7 +157,7 @@ public class FlatBufferBuilder
 		_space = _bb.Put(_space, x);
 	}
 
-	public void Put<T>(IntPtr ptr, int sizeInBytes) where T : struct
+	public void Put<T>(nint ptr, int sizeInBytes) where T : struct
 	{
 		_space = _bb.Put<T>(_space, ptr, sizeInBytes);
 	}
@@ -255,7 +255,7 @@ public class FlatBufferBuilder
 		}
 	}
 
-	public void Add<T>(IntPtr ptr, int sizeInBytes) where T : struct
+	public void Add<T>(nint ptr, int sizeInBytes) where T : struct
 	{
 		if (sizeInBytes != 0)
 		{
@@ -669,16 +669,19 @@ public class FlatBufferBuilder
 			{
 				continue;
 			}
-			for (int num6 = 2; num6 < num5; num6 += 2)
+			int num6 = 2;
+			while (num6 < num5)
 			{
-				if (_bb.GetShort(num4 + num6) != _bb.GetShort(space + num6))
+				if (_bb.GetShort(num4 + num6) == _bb.GetShort(space + num6))
 				{
-					goto IL_0156;
+					num6 += 2;
+					continue;
 				}
+				goto IL_0118;
 			}
 			num3 = _vtables[num];
 			break;
-			IL_0156:;
+			IL_0118:;
 		}
 		if (num3 != 0)
 		{
@@ -734,6 +737,11 @@ public class FlatBufferBuilder
 	public byte[] SizedByteArray()
 	{
 		return _bb.ToSizedArray();
+	}
+
+	public ReadOnlySpan<byte> SizedReadOnlySpan()
+	{
+		return _bb.ToSizedReadOnlySpan();
 	}
 
 	protected void Finish(int rootTable, string fileIdentifier, bool sizePrefix)

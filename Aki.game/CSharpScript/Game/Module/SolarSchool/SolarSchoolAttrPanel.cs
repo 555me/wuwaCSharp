@@ -117,7 +117,7 @@ public class SolarSchoolAttrPanel : UiPanelBase
 		{
 			if (above)
 			{
-				Log.Instance.Warn((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 属性面板没挂 LGUICanvas，无法抬到二次确认遮罩之上", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 属性面板没挂 LGUICanvas，无法抬到二次确认遮罩之上", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 		else

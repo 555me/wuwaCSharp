@@ -11,11 +11,11 @@ public sealed class InteractiveUpdateResponse : IMessage<InteractiveUpdateRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 9;
+	public const int CodeFieldNumber = 14;
 
 	private ErrorCode code_;
 
-	public const int InteractiveIdFieldNumber = 13;
+	public const int InteractiveIdFieldNumber = 10;
 
 	private int interactiveId_;
 
@@ -151,15 +151,15 @@ public sealed class InteractiveUpdateResponse : IMessage<InteractiveUpdateRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteEnum((int)Code);
-		}
 		if (InteractiveId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(InteractiveId);
+		}
+		if (Code != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class InteractiveUpdateResponse : IMessage<InteractiveUpdateRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
+			case 80u:
 				InteractiveId = input.ReadInt32();
+				break;
+			case 112u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

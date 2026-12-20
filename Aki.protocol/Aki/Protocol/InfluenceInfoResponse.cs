@@ -13,9 +13,9 @@ public sealed class InfluenceInfoResponse : IMessage<InfluenceInfoResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfluenceInfosFieldNumber = 3;
+	public const int InfluenceInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<OneInfluenceInfo> _repeated_influenceInfos_codec = FieldCodec.ForMessage<OneInfluenceInfo>(26u, OneInfluenceInfo.Parser);
+	private static readonly FieldCodec<OneInfluenceInfo> _repeated_influenceInfos_codec = FieldCodec.ForMessage<OneInfluenceInfo>(50u, OneInfluenceInfo.Parser);
 
 	private readonly RepeatedField<OneInfluenceInfo> influenceInfos_ = new RepeatedField<OneInfluenceInfo>();
 
@@ -160,7 +160,7 @@ public sealed class InfluenceInfoResponse : IMessage<InfluenceInfoResponse>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 26)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

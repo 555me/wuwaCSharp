@@ -135,7 +135,7 @@ public class ActivityTetrisController : ActivityControllerBase
 
 	public void SendCompleteRequest(TetrisUpdateRequest request, Delegate_OnTetrisUpdateFinished? callback)
 	{
-		Net.Instance.Call((ERequestMessageId)25007, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23472, (IMessage)(object)request, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 			//IL_000e: Unknown result type (might be due to invalid IL or missing references)
 			//IL_001b: Unknown result type (might be due to invalid IL or missing references)
@@ -144,7 +144,7 @@ public class ActivityTetrisController : ActivityControllerBase
 			{
 				if ((int)val.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrCode, 21709);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrCode, 26094);
 				}
 				List<RewardItemData> list = new List<RewardItemData>(val.Items.Count);
 				foreach (KeyValuePair<int, int> item in val.Items)

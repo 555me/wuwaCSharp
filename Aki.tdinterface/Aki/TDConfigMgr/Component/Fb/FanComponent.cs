@@ -20,6 +20,10 @@ public class FanComponent : IComponentBase
 
 	private bool _EffectConfigInited;
 
+	private List<int>? _SupportPortalDeliverCache;
+
+	private bool _SupportPortalDeliverInited;
+
 	private List<IFanStateEffect>? _EffectByStateCache;
 
 	private bool _EffectByStateInited;
@@ -112,6 +116,29 @@ public class FanComponent : IComponentBase
 		}
 	}
 
+	public virtual List<int>? SupportPortalDeliver
+	{
+		get
+		{
+			if (_SupportPortalDeliverInited)
+			{
+				return _SupportPortalDeliverCache;
+			}
+			_SupportPortalDeliverInited = true;
+			if ((Instance.NullMask & 8) == 0)
+			{
+				return null;
+			}
+			int supportPortalDeliverLength = Instance.SupportPortalDeliverLength;
+			_SupportPortalDeliverCache = new List<int>(supportPortalDeliverLength);
+			for (int i = 0; i < supportPortalDeliverLength; i++)
+			{
+				_SupportPortalDeliverCache.Add(Instance.SupportPortalDeliver(i));
+			}
+			return _SupportPortalDeliverCache;
+		}
+	}
+
 	public virtual List<IFanStateEffect>? EffectByState
 	{
 		get
@@ -121,7 +148,7 @@ public class FanComponent : IComponentBase
 				return _EffectByStateCache;
 			}
 			_EffectByStateInited = true;
-			if ((Instance.NullMask & 8) == 0)
+			if ((Instance.NullMask & 0x10) == 0)
 			{
 				return null;
 			}

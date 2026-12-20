@@ -4,6 +4,8 @@ public class IFishIdleState_SetValue
 {
 	public EFishState Type;
 
+	public int? FishCount;
+
 	public bool EnableFlee;
 
 	public float? FleeRadius;

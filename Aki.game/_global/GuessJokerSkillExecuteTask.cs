@@ -31,7 +31,7 @@ public class GuessJokerSkillExecuteTask : GuessJokerTaskBase
 		{
 			return;
 		}
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, $"技能执行：玩家类型{PlayerType} 技能ID{SkillId} 是否使用{IsUseSkill}", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, $"技能执行：玩家类型{PlayerType} 技能ID{SkillId} 是否使用{IsUseSkill}", default(ReadOnlySpan<(string, object)>));
 		bool isJokerReturnFlagForGuide = false;
 		if (Data.PlayerHandCards != null && Data.PlayerHandCards.CardIds != null)
 		{

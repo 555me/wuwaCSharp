@@ -1,18 +1,30 @@
 using System.Text;
+using CSharpScript.Core.Utils.StateMachine;
 using CSharpScript.Game.Utils.CombatStateMachine;
 
 namespace CSharpScript.Game.AI.StateMachine.State;
 
-public class AiStateMachineState
+public class AiStateMachineState : IAiStateMachineResource
 {
 	public AiStateMachineBase? Node;
 
 	public readonly CombatStateMachineDefine.Fsm.State? StateData;
 
+	private bool Cleared;
+
 	public AiStateMachineState(AiStateMachineBase stateMachineNode, CombatStateMachineDefine.Fsm.State state)
 	{
 		Node = stateMachineNode;
 		StateData = state;
+		if (AiStateMachineGroup.ShouldCollectAsResourceHolder(this, OnClear, typeof(AiStateMachineState)))
+		{
+			((StateMachineCommon<AiStateMachineGroup, string>)(object)Node).Owner.RegisterResourceHolder(this);
+		}
+	}
+
+	public virtual void ReleaseResource()
+	{
+		Clear();
 	}
 
 	public bool Init()
@@ -56,8 +68,12 @@ public class AiStateMachineState
 
 	public void Clear()
 	{
-		OnClear();
-		Node = null;
+		if (!Cleared)
+		{
+			Cleared = true;
+			OnClear();
+			Node = null;
+		}
 	}
 
 	protected virtual void OnClear()

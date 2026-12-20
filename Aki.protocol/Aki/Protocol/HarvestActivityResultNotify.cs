@@ -19,11 +19,11 @@ public sealed class HarvestActivityResultNotify : IMessage<HarvestActivityResult
 
 	private int curPoint_;
 
-	public const int HisPointFieldNumber = 5;
+	public const int HisPointFieldNumber = 13;
 
 	private int hisPoint_;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 1;
 
 	private ErrorCode errorCode_;
 
@@ -205,10 +205,10 @@ public sealed class HarvestActivityResultNotify : IMessage<HarvestActivityResult
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (HisPoint != 0)
+		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(HisPoint);
+			output.WriteRawTag((byte)8);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (Succ)
 		{
@@ -220,10 +220,10 @@ public sealed class HarvestActivityResultNotify : IMessage<HarvestActivityResult
 			output.WriteRawTag((byte)96);
 			output.WriteInt32(CurPoint);
 		}
-		if (ErrorCode != ErrorCode.Success)
+		if (HisPoint != 0)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(HisPoint);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,8 +304,8 @@ public sealed class HarvestActivityResultNotify : IMessage<HarvestActivityResult
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				HisPoint = input.ReadInt32();
+			case 8u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 56u:
 				Succ = input.ReadBool();
@@ -313,8 +313,8 @@ public sealed class HarvestActivityResultNotify : IMessage<HarvestActivityResult
 			case 96u:
 				CurPoint = input.ReadInt32();
 				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 104u:
+				HisPoint = input.ReadInt32();
 				break;
 			}
 		}

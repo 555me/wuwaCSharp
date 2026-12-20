@@ -13,13 +13,13 @@ public sealed class KurotatoRefineWeaponNotify : IMessage<KurotatoRefineWeaponNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RefinedWeaponIncIdsFieldNumber = 4;
+	public const int RefinedWeaponIncIdsFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_refinedWeaponIncIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_refinedWeaponIncIds_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> refinedWeaponIncIds_ = new RepeatedField<int>();
 
-	public const int NewWeaponIncIdFieldNumber = 3;
+	public const int NewWeaponIncIdFieldNumber = 10;
 
 	private int newWeaponIncId_;
 
@@ -142,12 +142,12 @@ public sealed class KurotatoRefineWeaponNotify : IMessage<KurotatoRefineWeaponNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		refinedWeaponIncIds_.WriteTo(ref output, _repeated_refinedWeaponIncIds_codec);
 		if (NewWeaponIncId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(NewWeaponIncId);
 		}
-		refinedWeaponIncIds_.WriteTo(ref output, _repeated_refinedWeaponIncIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class KurotatoRefineWeaponNotify : IMessage<KurotatoRefineWeaponNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				NewWeaponIncId = input.ReadInt32();
-				break;
-			case 32u:
-			case 34u:
+			case 64u:
+			case 66u:
 				refinedWeaponIncIds_.AddEntriesFrom(ref input, _repeated_refinedWeaponIncIds_codec);
+				break;
+			case 80u:
+				NewWeaponIncId = input.ReadInt32();
 				break;
 			}
 		}

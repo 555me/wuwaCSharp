@@ -73,11 +73,6 @@ public struct ICheckEntityBuffStack : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ICheckEntityBuffStack GetRootAsICheckEntityBuffStack(ByteBuffer _bb)
 	{
 		return GetRootAsICheckEntityBuffStack(_bb, default);
@@ -99,89 +94,5 @@ public struct ICheckEntityBuffStack : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ICheckEntityBuffStack> CreateICheckEntityBuffStack(FlatBufferBuilder builder, ECondition Type = ECondition.CompareVar, Offset<IMonsterBuffContainer> TargetOffset = default(Offset<IMonsterBuffContainer>), long BuffId = 0L, ECompare Compare = ECompare.Eq, int Stack = 0)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddBuffId(builder, BuffId);
-		AddStack(builder, Stack);
-		AddTarget(builder, TargetOffset);
-		AddCompare(builder, Compare);
-		AddType(builder, Type);
-		return EndICheckEntityBuffStack(builder);
-	}
-
-	public static void StartICheckEntityBuffStack(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECondition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTarget(FlatBufferBuilder builder, Offset<IMonsterBuffContainer> targetOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, targetOffset.Value, 0);
-	}
-
-	public static void AddBuffId(FlatBufferBuilder builder, long buffId)
-	{
-		builder.AddLong(2, buffId, 0L);
-	}
-
-	public static void AddCompare(FlatBufferBuilder builder, ECompare compare)
-	{
-		builder.AddByte(3, (byte)compare, (byte)0);
-	}
-
-	public static void AddStack(FlatBufferBuilder builder, int stack)
-	{
-		builder.AddInt(4, stack, 0);
-	}
-
-	public static Offset<ICheckEntityBuffStack> EndICheckEntityBuffStack(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ICheckEntityBuffStack>(builder.EndTable());
-	}
-
-	public ICheckEntityBuffStackT UnPack()
-	{
-		ICheckEntityBuffStackT checkEntityBuffStackT = new ICheckEntityBuffStackT();
-		UnPackTo(checkEntityBuffStackT);
-		return checkEntityBuffStackT;
-	}
-
-	public void UnPackTo(ICheckEntityBuffStackT _o)
-	{
-		_o.Type = Type;
-		_o.Target = (Target.HasValue ? Target.Value.UnPack() : null);
-		_o.BuffId = BuffId;
-		_o.Compare = Compare;
-		_o.Stack = Stack;
-	}
-
-	public static Offset<ICheckEntityBuffStack> Pack(FlatBufferBuilder builder, ICheckEntityBuffStackT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IMonsterBuffContainer> targetOffset = ((_o.Target == null) ? default(Offset<IMonsterBuffContainer>) : IMonsterBuffContainer.Pack(builder, _o.Target));
-		return CreateICheckEntityBuffStack(builder, _o.Type, targetOffset, _o.BuffId, _o.Compare, _o.Stack);
 	}
 }

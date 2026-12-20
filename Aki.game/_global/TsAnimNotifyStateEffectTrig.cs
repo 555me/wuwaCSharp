@@ -171,17 +171,17 @@ public class TsAnimNotifyStateEffectTrig : TsAnimNotifyStateBase, IUnrealUObject
 		ElapsedTime = 0f;
 		if (!(((UActorComponent)meshComp).GetOwner() is ACharacter))
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)104, "TsAnimNotifyEffectTrig Owner非Character", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)104, "TsAnimNotifyEffectTrig Owner非Character", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (AteMPC == null)
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)104, "TsAnimNotifyEffectTrig 未配置 MPC", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)104, "TsAnimNotifyEffectTrig 未配置 MPC", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!EffectTriggerMaterialParameterRegistry.IsValidActionAndIndex(攻击类型, AteIndex))
 		{
-			Log.Instance.Warn((ELogModule)77, (ELogAuthor)104, $"TsAnimNotifyEffectTrig 攻击类型或AteIndex无效 攻击类型={攻击类型} AteIndex={AteIndex}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)79, (ELogAuthor)104, $"TsAnimNotifyEffectTrig 攻击类型或AteIndex无效 攻击类型={攻击类型} AteIndex={AteIndex}", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)GlobalData.World, AteMPC, EffectTriggerMaterialParameterRegistry.GetTriggerParameterName(攻击类型, AteIndex), UGameplayStatics.GetRealTimeSeconds((UObject)(object)GlobalData.World));

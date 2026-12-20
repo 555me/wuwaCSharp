@@ -15,6 +15,97 @@ public class SceneUiController : ControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
+	private struct _003CCloseAndReleaseAsync_003Ed__24 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public SceneUiController _003C_003E4__this;
+
+		public ASceneUiAnchorActor anchor;
+
+		public Action onClosed;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+			//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			SceneUiController sceneUiController = _003C_003E4__this;
+			try
+			{
+				try
+				{
+					Awaiter val2;
+					if (num != 0)
+					{
+						UniTask val = sceneUiController.DestroyAnchorUiAsync(anchor, playCloseSequence: true);
+						val2 = val.GetAwaiter();
+						if (!val2.IsCompleted)
+						{
+							num = (_003C_003E1__state = 0);
+							_003C_003Eu__1 = val2;
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCloseAndReleaseAsync_003Ed__24>(ref val2, ref this);
+							return;
+						}
+					}
+					else
+					{
+						val2 = _003C_003Eu__1;
+						_003C_003Eu__1 = default;
+						num = (_003C_003E1__state = -1);
+					}
+					val2.GetResult();
+				}
+				finally
+				{
+					if (num < 0)
+					{
+						onClosed();
+					}
+				}
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
 	private struct _003CDestroyAnchorUiAsync_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
@@ -138,7 +229,7 @@ public class SceneUiController : ControllerBase
 						}
 					}
 				}
-				Log.Instance.Info((ELogModule)164, (ELogAuthor)75, "[SceneUiController]界面已带动效销毁", new ReadOnlySpan<(string, object)>(("view", (object)_003Cview_003E5__2.GetType().Name)));
+				Log.Instance.Info((ELogModule)167, (ELogAuthor)75, "[SceneUiController]界面已带动效销毁", new ReadOnlySpan<(string, object)>(("view", (object)_003Cview_003E5__2.GetType().Name)));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -228,15 +319,15 @@ public class SceneUiController : ControllerBase
 				SceneUiView valueOrDefault = default;
 				if (string.IsNullOrEmpty(viewName))
 				{
-					Log.Instance.Error((ELogModule)164, (ELogAuthor)75, "[SceneUiController]viewName为空", new ReadOnlySpan<(string, object)>(("anchor", (object)((UnrealUObject)anchor).GetName())));
+					Log.Instance.Error((ELogModule)167, (ELogAuthor)75, "[SceneUiController]viewName为空", new ReadOnlySpan<(string, object)>(("anchor", (object)((UnrealUObject)anchor).GetName())));
 					result = null;
 				}
 				else
 				{
-					Log.Instance.Info((ELogModule)164, (ELogAuthor)75, "[SceneUiController]请求打开/加载界面", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+					Log.Instance.Info((ELogModule)167, (ELogAuthor)75, "[SceneUiController]请求打开/加载界面", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 					if (sceneUiController.CreatingAnchorSet.Contains((AActor)(object)anchor))
 					{
-						Log.Instance.Warn((ELogModule)164, (ELogAuthor)75, "[SceneUiController]界面创建中, 忽略本次请求", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+						Log.Instance.Warn((ELogModule)167, (ELogAuthor)75, "[SceneUiController]界面创建中, 忽略本次请求", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 						result = null;
 					}
 					else
@@ -254,7 +345,7 @@ public class SceneUiController : ControllerBase
 								sceneUiController.CreatingAnchorSet.Add((AActor)(object)anchor);
 								goto IL_0182;
 							}
-							Log.Instance.Error((ELogModule)164, (ELogAuthor)75, "[SceneUiController]界面未在SceneUiDefine注册", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+							Log.Instance.Error((ELogModule)167, (ELogAuthor)75, "[SceneUiController]界面未在SceneUiDefine注册", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 							result = null;
 						}
 					}
@@ -298,16 +389,16 @@ public class SceneUiController : ControllerBase
 					goto IL_01f8;
 					IL_02ba:
 					val.GetResult();
-					Log.Instance.Info((ELogModule)164, (ELogAuthor)75, "[SceneUiController]界面创建完成", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+					Log.Instance.Info((ELogModule)167, (ELogAuthor)75, "[SceneUiController]界面创建完成", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 					if (sceneUiController.AnchorViewMap.GetValueOrDefault((AActor)(object)anchor) != _003Cview_003E5__3)
 					{
-						Log.Instance.Warn((ELogModule)164, (ELogAuthor)75, "[SceneUiController]加载期间界面已被销毁", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+						Log.Instance.Warn((ELogModule)167, (ELogAuthor)75, "[SceneUiController]加载期间界面已被销毁", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 						result = null;
 					}
 					else if (!((UnrealObject)anchor).IsValid())
 					{
 						sceneUiController.DestroyAnchorUi(anchor, playCloseSequence: false);
-						Log.Instance.Warn((ELogModule)164, (ELogAuthor)75, "[SceneUiController]加载期间锚点已销毁", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+						Log.Instance.Warn((ELogModule)167, (ELogAuthor)75, "[SceneUiController]加载期间锚点已销毁", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 						result = null;
 					}
 					else
@@ -459,11 +550,11 @@ public class SceneUiController : ControllerBase
 					}
 					goto IL_013b;
 				}
-				Log.Instance.Warn((ELogModule)164, (ELogAuthor)75, "[SceneUiController]界面创建失败", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+				Log.Instance.Warn((ELogModule)167, (ELogAuthor)75, "[SceneUiController]界面创建失败", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 				goto end_IL_000e;
 				IL_013b:
 				val.GetResult();
-				Log.Instance.Info((ELogModule)164, (ELogAuthor)75, "[SceneUiController]界面显示完成", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
+				Log.Instance.Info((ELogModule)167, (ELogAuthor)75, "[SceneUiController]界面显示完成", new ReadOnlySpan<(string, object)>(("viewName", (object)viewName)));
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -565,10 +656,11 @@ public class SceneUiController : ControllerBase
 				val.OnPreloadRequest.Add((Action<ASceneUiAnchorActor, string>)OnPreloadRequest);
 				val.OnOpenRequest.Add((Action<ASceneUiAnchorActor, string, string>)OnOpenRequest);
 				val.OnOpenWithMapRequest.Add((Action<ASceneUiAnchorActor, string>)OnOpenWithMapRequest);
+				val.OnHideRequest.Add((Action<ASceneUiAnchorActor>)OnHideRequest);
 				val.OnCloseRequest.Add((Action<ASceneUiAnchorActor>)OnCloseRequest);
 				val.OnAnchorEndPlay.Add((Action<ASceneUiAnchorActor>)OnAnchorEndPlay);
 				SubscribedSubsystem = val;
-				Log.Instance.Info((ELogModule)164, (ELogAuthor)75, "[SceneUiController]已订阅SceneUiAnchorSubsystem", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)167, (ELogAuthor)75, "[SceneUiController]已订阅SceneUiAnchorSubsystem", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}
@@ -582,6 +674,7 @@ public class SceneUiController : ControllerBase
 			subscribedSubsystem.OnPreloadRequest.Remove((Action<ASceneUiAnchorActor, string>)OnPreloadRequest);
 			subscribedSubsystem.OnOpenRequest.Remove((Action<ASceneUiAnchorActor, string, string>)OnOpenRequest);
 			subscribedSubsystem.OnOpenWithMapRequest.Remove((Action<ASceneUiAnchorActor, string>)OnOpenWithMapRequest);
+			subscribedSubsystem.OnHideRequest.Remove((Action<ASceneUiAnchorActor>)OnHideRequest);
 			subscribedSubsystem.OnCloseRequest.Remove((Action<ASceneUiAnchorActor>)OnCloseRequest);
 			subscribedSubsystem.OnAnchorEndPlay.Remove((Action<ASceneUiAnchorActor>)OnAnchorEndPlay);
 		}
@@ -662,7 +755,7 @@ public class SceneUiController : ControllerBase
 		UniTaskExtensions.Forget(OpenAsync(anchor, viewName, dictionary));
 	}
 
-	private void OnCloseRequest(ASceneUiAnchorActor? anchor)
+	private void OnHideRequest(ASceneUiAnchorActor? anchor)
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		if (anchor != null)
@@ -675,7 +768,7 @@ public class SceneUiController : ControllerBase
 		}
 	}
 
-	private void OnDestroyRequest(ASceneUiAnchorActor? anchor)
+	private void OnCloseRequest(ASceneUiAnchorActor? anchor)
 	{
 		if (anchor != null)
 		{
@@ -759,6 +852,28 @@ public class SceneUiController : ControllerBase
 		obj.playCloseSequence = playCloseSequence;
 		obj._003C_003E1__state = -1;
 		obj._003C_003Et__builder.Start<_003CDestroyAnchorUiAsync_003Ed__22>(ref obj);
+		return obj._003C_003Et__builder.Task;
+	}
+
+	public void CloseAndRelease(ASceneUiAnchorActor anchor, Action onClosed)
+	{
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		UniTaskExtensions.Forget(CloseAndReleaseAsync(anchor, onClosed));
+	}
+
+	[AsyncStateMachine(typeof(_003CCloseAndReleaseAsync_003Ed__24))]
+	private UniTask CloseAndReleaseAsync(ASceneUiAnchorActor anchor, Action onClosed)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		_003CCloseAndReleaseAsync_003Ed__24 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.anchor = anchor;
+		obj.onClosed = onClosed;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CCloseAndReleaseAsync_003Ed__24>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

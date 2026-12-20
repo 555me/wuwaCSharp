@@ -46,52 +46,43 @@ public class EnvironmentItem : UiPanelBase
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
+		public string path;
+
 		public EnvironmentItem _003C_003E4__this;
 
 		public int index;
 
-		public string path;
-
-		private Awaiter<bool> _003C_003Eu__1;
+		private Awaiter<ULGUISpriteData_BaseObject?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
-			//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
+			//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
+			EnvironmentItem environmentItem = _003C_003E4__this;
 			try
 			{
-				Awaiter<bool> val;
+				Awaiter<ULGUISpriteData_BaseObject> val;
 				if (num != 0)
 				{
-					EnvironmentItem environmentItem = _003C_003E4__this;
-					int index = this.index;
-					CustomPromise<bool> promise = new CustomPromise<bool>();
-					ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(path, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+					UniTaskCompletionSource<ULGUISpriteData_BaseObject?> promise = new UniTaskCompletionSource<ULGUISpriteData_BaseObject>();
+					LguiSpriteManager.Instance.LoadAsync(path, (ULGUISpriteData_BaseObject? spriteData) =>
 					{
-						if (sprite != null && ((UnrealObject)sprite).IsValid())
-						{
-							while (environmentItem.SpriteDataList.Count <= index)
-							{
-								environmentItem.SpriteDataList.Add(null);
-							}
-							environmentItem.SpriteDataList[index] = sprite;
-						}
-						promise.SetResult(true);
-					}), 100, "js_undefined");
-					val = promise.Promise.GetAwaiter();
+						promise.TrySetResult(spriteData);
+					}, 100);
+					val = promise.Task.GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CLoadSprite_003Ed__18>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<ULGUISpriteData_BaseObject>, _003CLoadSprite_003Ed__18>(ref val, ref this);
 						return;
 					}
 				}
@@ -101,7 +92,15 @@ public class EnvironmentItem : UiPanelBase
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
 				}
-				val.GetResult();
+				ULGUISpriteData_BaseObject result = val.GetResult();
+				if (result != null && ((UnrealObject)result).IsValid())
+				{
+					while (environmentItem.SpriteDataList.Count <= index)
+					{
+						environmentItem.SpriteDataList.Add(null);
+					}
+					environmentItem.SpriteDataList[index] = result;
+				}
 			}
 			catch (Exception exception)
 			{

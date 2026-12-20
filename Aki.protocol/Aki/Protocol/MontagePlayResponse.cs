@@ -11,15 +11,15 @@ public sealed class MontagePlayResponse : IMessage<MontagePlayResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 11;
+	public const int SkillIdFieldNumber = 6;
 
 	private long skillId_;
 
-	public const int MontageIndexFieldNumber = 8;
+	public const int MontageIndexFieldNumber = 12;
 
 	private int montageIndex_;
 
-	public const int ErrorFieldNumber = 4;
+	public const int ErrorFieldNumber = 10;
 
 	private DErrorResult error_;
 
@@ -178,20 +178,20 @@ public sealed class MontagePlayResponse : IMessage<MontagePlayResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (SkillId != 0L)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(SkillId);
+		}
 		if (error_ != null)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)Error);
 		}
 		if (MontageIndex != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(MontageIndex);
-		}
-		if (SkillId != 0L)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt64(SkillId);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class MontagePlayResponse : IMessage<MontagePlayResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 48u:
+				SkillId = input.ReadInt64();
+				break;
+			case 82u:
 				if (error_ == null)
 				{
 					Error = new DErrorResult();
 				}
 				input.ReadMessage((IMessage)(object)Error);
 				break;
-			case 64u:
+			case 96u:
 				MontageIndex = input.ReadInt32();
-				break;
-			case 88u:
-				SkillId = input.ReadInt64();
 				break;
 			}
 		}

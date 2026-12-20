@@ -13,33 +13,33 @@ public sealed class CookingDataResponse : IMessage<CookingDataResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 9;
+	public const int CodeFieldNumber = 11;
 
 	private ErrorCode code_;
 
-	public const int CookingInfoFieldNumber = 14;
+	public const int CookingInfoFieldNumber = 8;
 
 	private CookingInfo cookingInfo_;
 
-	public const int FoodFormulaInfosFieldNumber = 6;
+	public const int FoodFormulaInfosFieldNumber = 5;
 
-	private static readonly FieldCodec<SingleFoodFormulaInfo> _repeated_foodFormulaInfos_codec = FieldCodec.ForMessage<SingleFoodFormulaInfo>(50u, SingleFoodFormulaInfo.Parser);
+	private static readonly FieldCodec<SingleFoodFormulaInfo> _repeated_foodFormulaInfos_codec = FieldCodec.ForMessage<SingleFoodFormulaInfo>(42u, SingleFoodFormulaInfo.Parser);
 
 	private readonly RepeatedField<SingleFoodFormulaInfo> foodFormulaInfos_ = new RepeatedField<SingleFoodFormulaInfo>();
 
-	public const int ProcessedFoodFormulaInfosFieldNumber = 1;
+	public const int ProcessedFoodFormulaInfosFieldNumber = 12;
 
-	private static readonly FieldCodec<SingleProcessedFoodFormulaInfo> _repeated_processedFoodFormulaInfos_codec = FieldCodec.ForMessage<SingleProcessedFoodFormulaInfo>(10u, SingleProcessedFoodFormulaInfo.Parser);
+	private static readonly FieldCodec<SingleProcessedFoodFormulaInfo> _repeated_processedFoodFormulaInfos_codec = FieldCodec.ForMessage<SingleProcessedFoodFormulaInfo>(98u, SingleProcessedFoodFormulaInfo.Parser);
 
 	private readonly RepeatedField<SingleProcessedFoodFormulaInfo> processedFoodFormulaInfos_ = new RepeatedField<SingleProcessedFoodFormulaInfo>();
 
-	public const int FormulaConfigsFieldNumber = 4;
+	public const int FormulaConfigsFieldNumber = 7;
 
-	private static readonly FieldCodec<OneFormulaConfig> _repeated_formulaConfigs_codec = FieldCodec.ForMessage<OneFormulaConfig>(34u, OneFormulaConfig.Parser);
+	private static readonly FieldCodec<OneFormulaConfig> _repeated_formulaConfigs_codec = FieldCodec.ForMessage<OneFormulaConfig>(58u, OneFormulaConfig.Parser);
 
 	private readonly RepeatedField<OneFormulaConfig> formulaConfigs_ = new RepeatedField<OneFormulaConfig>();
 
-	public const int LimitRefreshTimeFieldNumber = 12;
+	public const int LimitRefreshTimeFieldNumber = 9;
 
 	private long limitRefreshTime_;
 
@@ -228,24 +228,24 @@ public sealed class CookingDataResponse : IMessage<CookingDataResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		processedFoodFormulaInfos_.WriteTo(ref output, _repeated_processedFoodFormulaInfos_codec);
-		formulaConfigs_.WriteTo(ref output, _repeated_formulaConfigs_codec);
 		foodFormulaInfos_.WriteTo(ref output, _repeated_foodFormulaInfos_codec);
-		if (Code != ErrorCode.Success)
+		formulaConfigs_.WriteTo(ref output, _repeated_formulaConfigs_codec);
+		if (cookingInfo_ != null)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteEnum((int)Code);
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)CookingInfo);
 		}
 		if (LimitRefreshTime != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(LimitRefreshTime);
 		}
-		if (cookingInfo_ != null)
+		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)114);
-			output.WriteMessage((IMessage)(object)CookingInfo);
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)Code);
 		}
+		processedFoodFormulaInfos_.WriteTo(ref output, _repeated_processedFoodFormulaInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -328,27 +328,27 @@ public sealed class CookingDataResponse : IMessage<CookingDataResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				processedFoodFormulaInfos_.AddEntriesFrom(ref input, _repeated_processedFoodFormulaInfos_codec);
-				break;
-			case 34u:
-				formulaConfigs_.AddEntriesFrom(ref input, _repeated_formulaConfigs_codec);
-				break;
-			case 50u:
+			case 42u:
 				foodFormulaInfos_.AddEntriesFrom(ref input, _repeated_foodFormulaInfos_codec);
 				break;
-			case 72u:
-				Code = (ErrorCode)input.ReadEnum();
+			case 58u:
+				formulaConfigs_.AddEntriesFrom(ref input, _repeated_formulaConfigs_codec);
 				break;
-			case 96u:
-				LimitRefreshTime = input.ReadInt64();
-				break;
-			case 114u:
+			case 66u:
 				if (cookingInfo_ == null)
 				{
 					CookingInfo = new CookingInfo();
 				}
 				input.ReadMessage((IMessage)(object)CookingInfo);
+				break;
+			case 72u:
+				LimitRefreshTime = input.ReadInt64();
+				break;
+			case 88u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 98u:
+				processedFoodFormulaInfos_.AddEntriesFrom(ref input, _repeated_processedFoodFormulaInfos_codec);
 				break;
 			}
 		}

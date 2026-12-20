@@ -5,7 +5,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.AI.StateMachine.Task;
 
-public class AiStateMachineTaskPatrol : AiStateMachineTask
+public class AiStateMachineTaskPatrol(AiStateMachineBase stateMachineNode, CombatStateMachineDefine.Fsm.Task state) : AiStateMachineTask(stateMachineNode, state)
 {
 	private AiPatrolController? PatrolLogic;
 
@@ -27,15 +27,13 @@ public class AiStateMachineTaskPatrol : AiStateMachineTask
 
 	public bool OpenDebugMode;
 
-	public AiStateMachineTaskPatrol(AiStateMachineBase stateMachineNode, CombatStateMachineDefine.Fsm.Task state)
-		: base(stateMachineNode, state)
-	{
-	}
+	public int SplineIndex = -1;
 
 	protected override bool OnInit(CombatStateMachineDefine.Fsm.Task state)
 	{
 		MoveState = state.TaskPatrol.MoveState;
 		OpenDebugMode = state.TaskPatrol.OpenDebugMode;
+		SplineIndex = state.TaskPatrol.SplineIndex;
 		return true;
 	}
 
@@ -60,6 +58,10 @@ public class AiStateMachineTaskPatrol : AiStateMachineTask
 		PatrolComp = Entity.GetComponent<CharacterPatrolComponent>();
 		ActorComp = AiController.CharActorComp;
 		if (PatrolComp == null)
+		{
+			Finish();
+		}
+		else if (SplineIndex >= 0 && !PatrolLogic.SwitchPatrolSplineByIndex(SplineIndex))
 		{
 			Finish();
 		}
@@ -118,7 +120,7 @@ public class AiStateMachineTaskPatrol : AiStateMachineTask
 		{
 			return;
 		}
-		if (PatrolComp.HasPatrolRecord())
+		if (PatrolComp.HasPatrolRecord(PatrolConfig.SplineEntityId))
 		{
 			PatrolComp.ResumePatrol(PatrolConfig.SplineEntityId, "AiStateMachineTaskPatrol");
 			return;

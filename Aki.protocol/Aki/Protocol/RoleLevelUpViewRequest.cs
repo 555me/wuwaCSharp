@@ -13,7 +13,7 @@ public sealed class RoleLevelUpViewRequest : IMessage<RoleLevelUpViewRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 2;
+	public const int RoleIdFieldNumber = 12;
 
 	private int roleId_;
 
@@ -21,9 +21,9 @@ public sealed class RoleLevelUpViewRequest : IMessage<RoleLevelUpViewRequest>, I
 
 	private int maxItemId_;
 
-	public const int ItemListFieldNumber = 9;
+	public const int ItemListFieldNumber = 11;
 
-	private static readonly FieldCodec<ArrayIntInt> _repeated_itemList_codec = FieldCodec.ForMessage<ArrayIntInt>(74u, ArrayIntInt.Parser);
+	private static readonly FieldCodec<ArrayIntInt> _repeated_itemList_codec = FieldCodec.ForMessage<ArrayIntInt>(90u, ArrayIntInt.Parser);
 
 	private readonly RepeatedField<ArrayIntInt> itemList_ = new RepeatedField<ArrayIntInt>();
 
@@ -169,17 +169,17 @@ public sealed class RoleLevelUpViewRequest : IMessage<RoleLevelUpViewRequest>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RoleId != 0)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(RoleId);
-		}
 		if (MaxItemId != 0)
 		{
 			output.WriteRawTag((byte)24);
 			output.WriteInt32(MaxItemId);
 		}
 		itemList_.WriteTo(ref output, _repeated_itemList_codec);
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(RoleId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class RoleLevelUpViewRequest : IMessage<RoleLevelUpViewRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				RoleId = input.ReadInt32();
-				break;
 			case 24u:
 				MaxItemId = input.ReadInt32();
 				break;
-			case 74u:
+			case 90u:
 				itemList_.AddEntriesFrom(ref input, _repeated_itemList_codec);
+				break;
+			case 96u:
+				RoleId = input.ReadInt32();
 				break;
 			}
 		}

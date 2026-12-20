@@ -11,7 +11,7 @@ public sealed class TrapDefenseSelectGainingGroupRequest : IMessage<TrapDefenseS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GainingGroupIdFieldNumber = 10;
+	public const int GainingGroupIdFieldNumber = 11;
 
 	private int gainingGroupId_;
 
@@ -126,7 +126,7 @@ public sealed class TrapDefenseSelectGainingGroupRequest : IMessage<TrapDefenseS
 	{
 		if (GainingGroupId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(GainingGroupId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TrapDefenseSelectGainingGroupRequest : IMessage<TrapDefenseS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

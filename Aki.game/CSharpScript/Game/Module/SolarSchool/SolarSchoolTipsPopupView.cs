@@ -90,7 +90,7 @@ public class SolarSchoolTipsPopupView : UiViewBase
 		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
 		if (!(OpenParam is SolarSchoolTipsPopupParam solarSchoolTipsPopupParam))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 道具提示弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 道具提示弹窗打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UUIItem? item = GetItem(2);
@@ -102,7 +102,7 @@ public class SolarSchoolTipsPopupView : UiViewBase
 		Nullable item2 = SolarSchoolConfig.Instance.GetItem(solarSchoolTipsPopupParam.ItemId);
 		if (!item2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)100, "[SolarSchool] 道具提示弹窗道具不存在", new ReadOnlySpan<(string, object)>(("itemId", (object)solarSchoolTipsPopupParam.ItemId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)100, "[SolarSchool] 道具提示弹窗道具不存在", new ReadOnlySpan<(string, object)>(("itemId", (object)solarSchoolTipsPopupParam.ItemId)));
 			return;
 		}
 		SolarSchoolItem value = item2.Value;

@@ -7,7 +7,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroBackgroundDownload.KuroBgPrefixDownload")]
-[UnrealStructLayout(104, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 104)]
+[UnrealStructLayout(120, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 120)]
 public class UKuroBgPrefixDownload : UObject, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroBackgroundDownload.KuroBgPrefixDownload";
@@ -27,6 +27,10 @@ public class UKuroBgPrefixDownload : UObject, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_ProgressDelegateNew;
 
 	private FBackgroundDownloadProgressDelegateNew? _ProgressDelegateNew;
+
+	internal static int __PropertyOffset_FileCompleteDelegate;
+
+	private FBackgroundDownloadFileCompleteDelegate? _FileCompleteDelegate;
 
 	public FBackgroundDownloadAllCompleteDelegate AllCompleteDelegate
 	{
@@ -64,6 +68,19 @@ public class UKuroBgPrefixDownload : UObject, IUnrealUObject, IUnrealObject
 		set
 		{
 			FMulticastScriptDelegate.NativeCopy(NativePtr + __PropertyOffset_ProgressDelegateNew, value?.NativePtr ?? 0);
+		}
+	}
+
+	public FBackgroundDownloadFileCompleteDelegate FileCompleteDelegate
+	{
+		get
+		{
+			FastCheckIsValid();
+			return _FileCompleteDelegate ?? (_FileCompleteDelegate = new FBackgroundDownloadFileCompleteDelegate(NativePtr + __PropertyOffset_FileCompleteDelegate, this));
+		}
+		set
+		{
+			FMulticastScriptDelegate.NativeCopy(NativePtr + __PropertyOffset_FileCompleteDelegate, value?.NativePtr ?? 0);
 		}
 	}
 

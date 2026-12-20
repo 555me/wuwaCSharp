@@ -378,7 +378,7 @@ public class WeeklyRogueData : ActivityBaseData
 		RogueWeeklyData rogueWeeklyData = data.RogueWeeklyData;
 		if (rogueWeeklyData == null)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)35, "WeeklyRogueData无周常数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)35, "WeeklyRogueData无周常数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (CheckIfInShowTime())

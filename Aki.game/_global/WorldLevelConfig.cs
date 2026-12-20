@@ -13,7 +13,7 @@ public class WorldLevelConfig : ConfigBase
 		Nullable config = ConfigWorldLevelById.GetConfig(worldLevel, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)98, (ELogAuthor)19, "找不到worldLevel = 的配置", new ReadOnlySpan<(string, object)>(("worldLevel", (object)worldLevel)));
+			Log.Instance.Error((ELogModule)100, (ELogAuthor)19, "找不到worldLevel = 的配置", new ReadOnlySpan<(string, object)>(("worldLevel", (object)worldLevel)));
 			return null;
 		}
 		return config;

@@ -31,6 +31,8 @@ public static class WorldMapDefine
 
 	public const float SCALE_STEP = 0.1f;
 
+	public const float TRANSLUCENT_MARK_ALPHA = 0.5f;
+
 	public const int HUANG_LONG_COUNTRY_ID = 1;
 
 	[StaticVariableRuleIgnore]
@@ -47,7 +49,7 @@ public static class WorldMapDefine
 
 	static WorldMapDefine()
 	{
-		int num = 55;
+		int num = 57;
 		List<(int, Type)> list = new List<(int, Type)>(num);
 		CollectionsMarshal.SetCount(list, num);
 		Span<(int, Type)> span = CollectionsMarshal.AsSpan(list);
@@ -161,6 +163,10 @@ public static class WorldMapDefine
 		span[num2] = (54, typeof(UUIItem));
 		num2++;
 		span[num2] = (55, typeof(UUIScrollViewWithScrollbarComponent));
+		num2++;
+		span[num2] = (56, typeof(UUIItem));
+		num2++;
+		span[num2] = (57, typeof(UUIItem));
 		SecondaryUiPanelComponentsRegisterInfoA = list;
 		num2 = 17;
 		List<(int, Type)> list2 = new List<(int, Type)>(num2);

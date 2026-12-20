@@ -17,9 +17,9 @@ public sealed class DropInBagNotify : IMessage<DropInBagNotify>, IMessage, IEqua
 
 	private int dropId_;
 
-	public const int DropItemInfosFieldNumber = 1;
+	public const int DropItemInfosFieldNumber = 3;
 
-	private static readonly FieldCodec<DropBagItemInfo> _repeated_dropItemInfos_codec = FieldCodec.ForMessage<DropBagItemInfo>(10u, DropBagItemInfo.Parser);
+	private static readonly FieldCodec<DropBagItemInfo> _repeated_dropItemInfos_codec = FieldCodec.ForMessage<DropBagItemInfo>(26u, DropBagItemInfo.Parser);
 
 	private readonly RepeatedField<DropBagItemInfo> dropItemInfos_ = new RepeatedField<DropBagItemInfo>();
 
@@ -205,7 +205,7 @@ public sealed class DropInBagNotify : IMessage<DropInBagNotify>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 26u:
 				dropItemInfos_.AddEntriesFrom(ref input, _repeated_dropItemInfos_codec);
 				break;
 			case 96u:

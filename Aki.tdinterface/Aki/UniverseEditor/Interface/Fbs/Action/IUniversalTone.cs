@@ -47,11 +47,6 @@ public struct IUniversalTone : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUniversalTone GetRootAsIUniversalTone(ByteBuffer _bb)
 	{
 		return GetRootAsIUniversalTone(_bb, default);
@@ -73,67 +68,5 @@ public struct IUniversalTone : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUniversalTone> CreateIUniversalTone(FlatBufferBuilder builder, int UniversalToneId = 0, int TimberId = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTimberId(builder, TimberId);
-		AddUniversalToneId(builder, UniversalToneId);
-		AddNullMask(builder, NullMask);
-		return EndIUniversalTone(builder);
-	}
-
-	public static void StartIUniversalTone(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddUniversalToneId(FlatBufferBuilder builder, int universalToneId)
-	{
-		builder.AddInt(0, universalToneId, 0);
-	}
-
-	public static void AddTimberId(FlatBufferBuilder builder, int timberId)
-	{
-		builder.AddInt(1, timberId, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IUniversalTone> EndIUniversalTone(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUniversalTone>(builder.EndTable());
-	}
-
-	public IUniversalToneT UnPack()
-	{
-		IUniversalToneT universalToneT = new IUniversalToneT();
-		UnPackTo(universalToneT);
-		return universalToneT;
-	}
-
-	public void UnPackTo(IUniversalToneT _o)
-	{
-		_o.UniversalToneId = UniversalToneId;
-		_o.TimberId = TimberId;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IUniversalTone> Pack(FlatBufferBuilder builder, IUniversalToneT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUniversalTone(builder, _o.UniversalToneId, _o.TimberId, _o.NullMask);
 	}
 }

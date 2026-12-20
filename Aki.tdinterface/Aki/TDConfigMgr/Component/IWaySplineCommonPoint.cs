@@ -33,7 +33,7 @@ public class IWaySplineCommonPoint : IWaySplinePointType
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IWaySplineCommonPoint 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IWaySplineCommonPoint_SetValue());
 	}

@@ -34,11 +34,6 @@ public struct IDungeonEntryComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IDungeonEntryComponent GetRootAsIDungeonEntryComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIDungeonEntryComponent(_bb, default);
@@ -60,60 +55,5 @@ public struct IDungeonEntryComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IDungeonEntryComponent> CreateIDungeonEntryComponent(FlatBufferBuilder builder, bool Disabled = false, byte NullMask = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIDungeonEntryComponent(builder);
-	}
-
-	public static void StartIDungeonEntryComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(1, nullMask, (byte)0);
-	}
-
-	public static Offset<IDungeonEntryComponent> EndIDungeonEntryComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IDungeonEntryComponent>(builder.EndTable());
-	}
-
-	public IDungeonEntryComponentT UnPack()
-	{
-		IDungeonEntryComponentT dungeonEntryComponentT = new IDungeonEntryComponentT();
-		UnPackTo(dungeonEntryComponentT);
-		return dungeonEntryComponentT;
-	}
-
-	public void UnPackTo(IDungeonEntryComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IDungeonEntryComponent> Pack(FlatBufferBuilder builder, IDungeonEntryComponentT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIDungeonEntryComponent(builder, _o.Disabled, _o.NullMask);
 	}
 }

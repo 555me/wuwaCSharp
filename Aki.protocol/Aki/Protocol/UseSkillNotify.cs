@@ -11,15 +11,15 @@ public sealed class UseSkillNotify : IMessage<UseSkillNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 1;
+	public const int CombatCommonFieldNumber = 2;
 
 	private CombatCommon combatCommon_;
 
-	public const int UseSkillInfoFieldNumber = 15;
+	public const int UseSkillInfoFieldNumber = 9;
 
 	private UseSkillInformation useSkillInfo_;
 
-	public const int SkillSingleIdFieldNumber = 13;
+	public const int SkillSingleIdFieldNumber = 5;
 
 	private int skillSingleId_;
 
@@ -180,17 +180,17 @@ public sealed class UseSkillNotify : IMessage<UseSkillNotify>, IMessage, IEquata
 	{
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (SkillSingleId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(SkillSingleId);
 		}
 		if (useSkillInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)UseSkillInfo);
 		}
 		if (_unknownFields != null)
@@ -273,17 +273,17 @@ public sealed class UseSkillNotify : IMessage<UseSkillNotify>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 18u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 104u:
+			case 40u:
 				SkillSingleId = input.ReadInt32();
 				break;
-			case 122u:
+			case 74u:
 				if (useSkillInfo_ == null)
 				{
 					UseSkillInfo = new UseSkillInformation();

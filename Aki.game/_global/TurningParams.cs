@@ -36,7 +36,7 @@ internal class TurningParams
 		buffer[1] = ("endAngle", EndAngle);
 		buffer[2] = ("startTime", startTime);
 		buffer[3] = ("startAngle", StartAngle);
-		instance.Info((ELogModule)84, (ELogAuthor)6, "TurnAdd 1058338", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)86, (ELogAuthor)6, "TurnAdd 1058338", (ReadOnlySpan<(string, object)>)buffer);
 		float num = EndAngle - StartAngle;
 		if (!MathUtils.Instance.IsNearlyZero((double)num, (double?)null))
 		{
@@ -54,7 +54,7 @@ internal class TurningParams
 			buffer2[2] = ("Current", actorComp.ActorRotationProxy);
 			buffer2[3] = ("Input", actorComp.InputRotatorProxy);
 			buffer2[4] = ("Delta", num2);
-			instance2.Info((ELogModule)84, (ELogAuthor)6, "TurnAdd 1058338", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)86, (ELogAuthor)6, "TurnAdd 1058338", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 }

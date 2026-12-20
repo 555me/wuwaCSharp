@@ -1,5 +1,6 @@
 public enum EInputDirectSpace
 {
 	World,
-	Relative
+	Relative,
+	World3D
 }

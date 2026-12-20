@@ -362,38 +362,40 @@ public class ConfirmBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IExtraU
 
 		private void MoveNext()
 		{
-			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0279: Unknown result type (might be due to invalid IL or missing references)
-			//IL_027e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0286: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0320: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0325: Unknown result type (might be due to invalid IL or missing references)
-			//IL_032d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02e5: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ea: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
-			//IL_02f3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0309: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0316: Unknown result type (might be due to invalid IL or missing references)
+			//IL_039e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_03ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0445: Unknown result type (might be due to invalid IL or missing references)
+			//IL_044a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0452: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_040f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0413: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0418: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
 			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_023b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0240: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0244: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0308: Unknown result type (might be due to invalid IL or missing references)
-			//IL_030a: Unknown result type (might be due to invalid IL or missing references)
-			//IL_025e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0260: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0146: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01af: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0360: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0365: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0369: Unknown result type (might be due to invalid IL or missing references)
+			//IL_036e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_042f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0383: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0385: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_026b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02cb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02d9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f0: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			ConfirmBoxView confirmBoxView = _003C_003E4__this;
 			try
@@ -423,11 +425,32 @@ public class ConfirmBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IExtraU
 					}
 					string text = title;
 					confirmBoxView.GetText(0).SetText(text, true);
-					string[] args = confirmBoxDataNew.TextArgs ?? Array.Empty<string>();
-					LguiUtil instance2 = LguiUtil.Instance;
-					UUIText? text2 = confirmBoxView.GetText(1);
-					value = confirmBoxView.Config.Value;
-					instance2.SetLocalTextNew(text2, value.Content, args);
+					if (!string.IsNullOrEmpty(confirmBoxDataNew.CustomContentText))
+					{
+						confirmBoxView.GetText(1).SetText(confirmBoxDataNew.CustomContentText, true);
+					}
+					else
+					{
+						string[] args = confirmBoxDataNew.TextArgs ?? Array.Empty<string>();
+						LguiUtil instance2 = LguiUtil.Instance;
+						UUIText? text2 = confirmBoxView.GetText(1);
+						value = confirmBoxView.Config.Value;
+						instance2.SetLocalTextNew(text2, value.Content, args);
+					}
+					if (confirmBoxDataNew.ConfigId == EConfirmBoxConfigId.PlayEnd)
+					{
+						Log instance3 = Log.Instance;
+						_003C_003Ey__InlineArray6<(string, object)> buffer = default;
+						buffer[0] = ("ViewId", confirmBoxView.GetViewId());
+						buffer[1] = ("ConfigId", (int)confirmBoxDataNew.ConfigId);
+						buffer[2] = ("UseCustomContent", !string.IsNullOrEmpty(confirmBoxDataNew.CustomContentText));
+						buffer[3] = ("CustomContentText", confirmBoxDataNew.CustomContentText);
+						ref(string, object) reference = ref buffer[4];
+						value = confirmBoxView.Config.Value;
+						reference = ("DefaultContentKey", value.Content);
+						buffer[5] = ("DisplayText", confirmBoxDataNew.GetContentText());
+						instance3.Info((ELogModule)41, (ELogAuthor)96, "[GiveUpConfirm] 确认框已设置正文", (ReadOnlySpan<(string, object)>)buffer);
+					}
 					bool uIActive = !string.IsNullOrEmpty(confirmBoxDataNew.Tip) || confirmBoxDataNew.TableTxtArgNew != null;
 					confirmBoxView.GetItem(8).SetUIActive(uIActive);
 					if (confirmBoxDataNew.SetTipsBgRed)
@@ -453,18 +476,18 @@ public class ConfirmBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IExtraU
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val, ref this);
 						return;
 					}
-					goto IL_0200;
+					goto IL_0325;
 				}
 				case 0:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0200;
+					goto IL_0325;
 				case 1:
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_0295;
+					goto IL_03ba;
 				case 2:
 					{
 						val = _003C_003Eu__1;
@@ -472,7 +495,7 @@ public class ConfirmBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IExtraU
 						num = (_003C_003E1__state = -1);
 						break;
 					}
-					IL_0295:
+					IL_03ba:
 					val.GetResult();
 					confirmBoxView.OverPowerCurrencyItem.ShowWithoutText(6);
 					confirmBoxView.OverPowerCurrencyItem.RefreshAddButtonActive();
@@ -488,7 +511,7 @@ public class ConfirmBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IExtraU
 						return;
 					}
 					break;
-					IL_0200:
+					IL_0325:
 					val.GetResult();
 					confirmBoxView.InitPropItem();
 					confirmBoxView.InitToggle();
@@ -504,7 +527,7 @@ public class ConfirmBoxView(UiViewInfo viewInfo) : UiViewBase(viewInfo), IExtraU
 							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__18>(ref val, ref this);
 							return;
 						}
-						goto IL_0295;
+						goto IL_03ba;
 					}
 					goto end_IL_000e;
 				}

@@ -149,6 +149,18 @@ public class PasserbyNpcSpawnComponent : IComponentBase
 		}
 	}
 
+	public virtual bool? DestroyImmediatelyOutOfAoi
+	{
+		get
+		{
+			if ((Instance.NullMask & 2) == 0)
+			{
+				return null;
+			}
+			return Instance.DestroyImmediatelyOutOfAoi;
+		}
+	}
+
 	public static PasserbyNpcSpawnComponent Create(IPasserbyNpcSpawnComponent? instance)
 	{
 		if (!instance.HasValue)

@@ -6,5 +6,6 @@ public enum TNpcRideInVehiclePerformType : byte
 	ICyberpunkShareEmptyVehiclePerform,
 	INpcRideInAutoGongduolaPerform,
 	INpcRideInGongduolaPerform,
+	ISceneItemAutoMoveVehiclePerform,
 	IWoodenOxenAndFlowingHorsesPerform
 }

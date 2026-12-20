@@ -163,7 +163,7 @@ public class TsAnimNotifyStateEnterVehicleFixOffset : TsAnimNotifyStateBase, ISt
 		buffer[5] = ("配置Offset", FmtVec(enterVehiclePerformMontage.Offset));
 		buffer[6] = ("配置IdealRot", FmtRot(enterVehiclePerformMontage.IdealRotationOffset));
 		buffer[7] = ("理想起点Pos", FmtVec(tmpVector2));
-		instance.Info((ELogModule)186, (ELogAuthor)58, "[EnterVehicleFixOffset] Begin", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)189, (ELogAuthor)58, "[EnterVehicleFixOffset] Begin", (ReadOnlySpan<(string, object)>)buffer);
 		Log instance2 = Log.Instance;
 		_003C_003Ey__InlineArray13<(string, object)> buffer2 = default;
 		buffer2[0] = ("EntityId", ((ObjectBase)entity).Id);
@@ -179,7 +179,7 @@ public class TsAnimNotifyStateEnterVehicleFixOffset : TsAnimNotifyStateBase, ISt
 		buffer2[10] = ("通道Y.Range", FmtNum(fixOffsetParams.ChY.Range));
 		buffer2[11] = ("通道Z.Range", FmtNum(fixOffsetParams.ChZ.Range));
 		buffer2[12] = ("通道Look.Range", FmtNum(fixOffsetParams.ChLook.Range));
-		instance2.Info((ELogModule)186, (ELogAuthor)58, "[EnterVehicleFixOffset] Begin", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Info((ELogModule)189, (ELogAuthor)58, "[EnterVehicleFixOffset] Begin", (ReadOnlySpan<(string, object)>)buffer2);
 		return true;
 	}
 
@@ -232,7 +232,7 @@ public class TsAnimNotifyStateEnterVehicleFixOffset : TsAnimNotifyStateBase, ISt
 				buffer[7] = ("累加位移Z", FmtNum(value.AppliedZ));
 				buffer[8] = ("预期偏差Z", FmtNum(value.DeltaPos.Z));
 				buffer[9] = ("误差Z", FmtNum((double)value.AppliedZ - value.DeltaPos.Z));
-				instance.Info((ELogModule)186, (ELogAuthor)58, "[EnterVehicleFixOffset] 累加校验", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)189, (ELogAuthor)58, "[EnterVehicleFixOffset] 累加校验", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		CachedMap?.Remove(val);

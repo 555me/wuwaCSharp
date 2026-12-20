@@ -56,7 +56,7 @@ public class ActivityRegressController : ActivityControllerBase
 				if (num != 0)
 				{
 					NewTrialRoleGetNightmarePhantomInstInfoRequest val = NewTrialRoleGetNightmarePhantomInstInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17854, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)27788, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -76,7 +76,7 @@ public class ActivityRegressController : ActivityControllerBase
 				{
 					if ((int)val3.Code != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, (EResponseMessageId)19481);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.Code, (EResponseMessageId)21077);
 					}
 					else
 					{
@@ -163,7 +163,7 @@ public class ActivityRegressController : ActivityControllerBase
 				{
 					GachaInfoRequest val = GachaInfoRequest.Create();
 					val.Language = LanguageSystem.Instance.GetLanguageDefineByCode(LanguageSystem.Instance.PackageLanguage).LanguageType;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)25069, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24769, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -181,11 +181,11 @@ public class ActivityRegressController : ActivityControllerBase
 				GachaInfoResponse val3 = (GachaInfoResponse)val2.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)242, (ELogAuthor)64, "回流活动->ActivityRegressController.RequestGachaInfo 请求抽卡数据失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)245, (ELogAuthor)64, "回流活动->ActivityRegressController.RequestGachaInfo 请求抽卡数据失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)22256);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)24599);
 				}
 				else
 				{
@@ -258,14 +258,14 @@ public class ActivityRegressController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)19657, (Action<IMessage, CallbackStatus>)RegressActivityTrialRoleUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)21529, (Action<IMessage, CallbackStatus>)RegressTrialRoleUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)26198, (Action<IMessage, CallbackStatus>)RegressActivityTrialRoleUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)17684, (Action<IMessage, CallbackStatus>)RegressTrialRoleUnlockNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19657);
-		Net.Instance.UnRegister((ENotifyMessageId)21529);
+		Net.Instance.UnRegister((ENotifyMessageId)26198);
+		Net.Instance.UnRegister((ENotifyMessageId)17684);
 	}
 
 	protected override bool OnClear()
@@ -326,7 +326,7 @@ public class ActivityRegressController : ActivityControllerBase
 		RegressBonusRequest val = RegressBonusRequest.Create();
 		val.Ids.AddRange((IEnumerable<int>)rewardIds);
 		val.ActivityId = activityId;
-		Net.Instance.Call((ERequestMessageId)27943, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)Response, 0);
+		Net.Instance.Call((ERequestMessageId)28051, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)Response, 0);
 		void Response(IMessage? msg, CallbackStatus? _)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -338,7 +338,7 @@ public class ActivityRegressController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)23806);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, (EResponseMessageId)29120);
 				}
 				else
 				{
@@ -363,7 +363,7 @@ public class ActivityRegressController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.RewardType = rewardType;
 		val.TaskId = taskId;
-		Net.Instance.Call((ERequestMessageId)17178, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)16957, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000c: Expected Obj, but got Unknown
@@ -377,7 +377,7 @@ public class ActivityRegressController : ActivityControllerBase
 			{
 				if ((int)response.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)29284);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)27111);
 				}
 				EventSystem.Instance.Emit(EEventName.RecallActivityInfoUpdate);
 			}
@@ -415,7 +415,7 @@ public class ActivityRegressController : ActivityControllerBase
 			RegressRepeatedTaskRequest val2 = RegressRepeatedTaskRequest.Create();
 			val2.ActivityId = activityId;
 			val2.TaskId.AddRange((IEnumerable<int>)list2);
-			Net.Instance.Call((ERequestMessageId)26659, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+			Net.Instance.Call((ERequestMessageId)28721, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 			{
 				//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 				//IL_000c: Expected Obj, but got Unknown
@@ -430,7 +430,7 @@ public class ActivityRegressController : ActivityControllerBase
 			{
 				if ((int)response.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)26837);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)24405);
 				}
 				EventSystem.Instance.Emit(EEventName.RecallActivityInfoUpdate);
 			}
@@ -454,7 +454,7 @@ public class ActivityRegressController : ActivityControllerBase
 	{
 		RegressSetCurUseTrialRoleRequest val = RegressSetCurUseTrialRoleRequest.Create();
 		val.TrialRoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)27245, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)25834, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000d: Expected Obj, but got Unknown
@@ -468,7 +468,7 @@ public class ActivityRegressController : ActivityControllerBase
 			{
 				if ((int)response.Code != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.Code, (EResponseMessageId)26837);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.Code, (EResponseMessageId)24405);
 				}
 				ActivityRegressModel.Instance.ActivityData.CurrentUseTrialRole = response.RoleId;
 				TrialRoleModel.Instance.SetCurUseTrialRole(response.RoleId, response.CurUseRoleInfo);
@@ -520,7 +520,7 @@ public class ActivityRegressController : ActivityControllerBase
 	{
 		RegressTrialRoleLvUpRequest val = RegressTrialRoleLvUpRequest.Create();
 		val.TrialRoleId = trialRoleId;
-		Net.Instance.Call((ERequestMessageId)16654, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15289, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -531,7 +531,7 @@ public class ActivityRegressController : ActivityControllerBase
 			{
 				if (val2 != null)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)29813);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, (EResponseMessageId)24032);
 				}
 			}
 			else
@@ -605,7 +605,7 @@ public class ActivityRegressController : ActivityControllerBase
 
 	public void OpenQuestionnaire(ERegressQuestionnaireType type)
 	{
-		Log.Instance.Info((ELogModule)242, (ELogAuthor)64, "回流活动->打开调查问卷", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+		Log.Instance.Info((ELogModule)245, (ELogAuthor)64, "回流活动->打开调查问卷", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 		bool flag = !KuroSdkController.Instance.CanUseSdk();
 		string questionnaireUrl = GetQuestionnaireUrl(type);
 		bool isLandscape = true;
@@ -631,7 +631,7 @@ public class ActivityRegressController : ActivityControllerBase
 			questionConfig = regressQuestionnaireConfig.Value;
 			RegressQuestionOpenRequest val = RegressQuestionOpenRequest.Create();
 			val.QuestionId = questionConfig.Id;
-			Net.Instance.Call((ERequestMessageId)21964, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+			Net.Instance.Call((ERequestMessageId)19262, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 			{
 				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 				//IL_000d: Expected Obj, but got Unknown
@@ -646,7 +646,7 @@ public class ActivityRegressController : ActivityControllerBase
 			{
 				if ((int)response.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)22169);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)26352);
 				}
 				ActivityRegressModel.Instance.ActivityData.SetQuestionnaireReached(questionConfig.Id);
 				EventSystem.Instance.Emit(EEventName.RecallActivityInfoUpdate);
@@ -760,7 +760,7 @@ public class ActivityRegressController : ActivityControllerBase
 			buffer[0] = ("taskType: ", taskType);
 			buffer[1] = ("taskSubType: ", config.TaskSubType);
 			buffer[2] = ("config: ", config);
-			instance.Warn((ELogModule)242, (ELogAuthor)64, "回流活动->JumpToQuestView 没有定义该类型的回流活动任务跳转！", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)245, (ELogAuthor)64, "回流活动->JumpToQuestView 没有定义该类型的回流活动任务跳转！", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		}
@@ -841,7 +841,7 @@ public class ActivityRegressController : ActivityControllerBase
 		if (list.Count <= 0)
 		{
 			ScrollingTipsController.Instance.ShowTipsByTextId("RecallActivity_Tips_01");
-			Log.Instance.Warn((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRegress->RecallDailyExploreTaskJump 探索任务跳转失败，当前没有探索度数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRegress->RecallDailyExploreTaskJump 探索任务跳转失败，当前没有探索度数据", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		foreach (ExploreAreaData item2 in list)
@@ -850,7 +850,7 @@ public class ActivityRegressController : ActivityControllerBase
 			Nullable areaInfo = AreaConfig.Instance.GetAreaInfo(areaId);
 			if (!areaInfo.HasValue)
 			{
-				Log.Instance.Warn((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRegress->RecallDailyExploreTaskJump 探索任务跳转缺少area配置, 请检查q.区域表", new ReadOnlySpan<(string, object)>(("areaId: ", (object)areaId)));
+				Log.Instance.Warn((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRegress->RecallDailyExploreTaskJump 探索任务跳转缺少area配置, 请检查q.区域表", new ReadOnlySpan<(string, object)>(("areaId: ", (object)areaId)));
 				continue;
 			}
 			Area value = areaInfo.Value;
@@ -861,7 +861,7 @@ public class ActivityRegressController : ActivityControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("areaId: ", areaId);
 				buffer[1] = ("DeliveryMarkId: ", value.DeliveryMarkId);
-				instance.Warn((ELogModule)242, (ELogAuthor)64, "[回流活动]ActivityRegress-> 探索任务跳转缺少DeliveryMarkId配置, 请检查q.区域表,并联系技术策划对齐", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)245, (ELogAuthor)64, "[回流活动]ActivityRegress-> 探索任务跳转缺少DeliveryMarkId配置, 请检查q.区域表,并联系技术策划对齐", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			return item2;
@@ -872,7 +872,7 @@ public class ActivityRegressController : ActivityControllerBase
 	public void RegressDisposableRewardRequest()
 	{
 		RegressDisposableRewardRequest val = RegressDisposableRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)29911, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)27472, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_000c: Expected Obj, but got Unknown
@@ -886,7 +886,7 @@ public class ActivityRegressController : ActivityControllerBase
 			{
 				if ((int)response.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)23423);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, (EResponseMessageId)20050);
 				}
 				else
 				{
@@ -979,7 +979,7 @@ public class ActivityRegressController : ActivityControllerBase
 	{
 		RegressBuyBonusLvRequest val = RegressBuyBonusLvRequest.Create();
 		val.BuyLv = level;
-		Net.Instance.Call((ERequestMessageId)25368, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? __) =>
+		Net.Instance.Call((ERequestMessageId)18085, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? __) =>
 		{
 			EventSystem.Instance.Emit(EEventName.RecallActivityInfoUpdate);
 		}), 0);
@@ -1005,7 +1005,7 @@ public class ActivityRegressController : ActivityControllerBase
 		string url = PublicUtil.Instance.GetExternalUrl(text, PublicUtil.EExternalUrlReason.GameIntroduction) + $"&role_id={roleId}";
 		GameInformationClickLogEvent logData = new GameInformationClickLogEvent();
 		LogReportController.Instance.LogReport(logData);
-		KuroSdkController.Instance.OpenWebView("", url, isLandscape: true, transparent: true);
+		KuroSdkController.Instance.OpenWebView("", url, isLandscape: true, WebViewOpenSource.GameIntroduction);
 	}
 
 	public void OpenTrialRoleView(int? selectedGroupId = null)
@@ -1013,7 +1013,7 @@ public class ActivityRegressController : ActivityControllerBase
 		NewPlayerSupportTrialRoleViewModel newPlayerSupportTrialRoleViewModel = new NewPlayerSupportTrialRoleViewModel(ETrialRoleType.ReturnSupportTrial, ConfigCommonParamById.GetStringConfig("NewPlayerSupportTrialRoleIcon"), ConfigCommonParamById.GetStringConfig("NewPlayerSupportTrialRoleTitle"), 465, selectedGroupId);
 		newPlayerSupportTrialRoleViewModel.SetRequestTrialRoleLvUpFunc(RegressTrialRoleLvUpRequest);
 		newPlayerSupportTrialRoleViewModel.SetRequestSetCurUseTrialRoleFunc(RegressSetCurUseTrialRoleRequest);
-		Dictionary<int, string> trialRoleUnlockDesc = ActivityRegressConfig.Instance.GetTrialRoleUnlockDesc();
+		Dictionary<int, string> trialRoleUnlockDesc = ActivityRegressConfig.Instance.GetTrialRoleUnlockDesc(ActivityRegressModel.Instance.ActivityId);
 		newPlayerSupportTrialRoleViewModel.SetTrialRoleGroupUnlockDesc(trialRoleUnlockDesc);
 		UiManager.Instance.OpenView(EUiViewName.ActivityNewPlayerSupportTrialRoleView, newPlayerSupportTrialRoleViewModel);
 	}

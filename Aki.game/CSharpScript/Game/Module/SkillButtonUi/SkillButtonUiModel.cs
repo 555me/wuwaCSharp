@@ -38,6 +38,8 @@ public class SkillButtonUiModel : ModelBase
 
 	public readonly Dictionary<ESkillButtonGamepadDataType, SkillButtonUiGamepadDataBase> GamepadDataMap = new Dictionary<ESkillButtonGamepadDataType, SkillButtonUiGamepadDataBase>();
 
+	public SkillButtonUiGamepadOccupyData GamepadOccupyData = new SkillButtonUiGamepadOccupyData();
+
 	private Dictionary<int, string>? SkillNameMap;
 
 	public List<ESkillButtonType> ExtraSkillButtonActionList = new List<ESkillButtonType>();

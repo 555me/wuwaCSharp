@@ -11,7 +11,7 @@ public sealed class RoguelikeGotoNextRoomResponse : IMessage<RoguelikeGotoNextRo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
@@ -126,7 +126,7 @@ public sealed class RoguelikeGotoNextRoomResponse : IMessage<RoguelikeGotoNextRo
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoguelikeGotoNextRoomResponse : IMessage<RoguelikeGotoNextRo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

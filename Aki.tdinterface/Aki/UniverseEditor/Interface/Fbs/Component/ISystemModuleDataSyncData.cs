@@ -21,11 +21,6 @@ public struct ISystemModuleDataSyncData : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISystemModuleDataSyncData GetRootAsISystemModuleDataSyncData(ByteBuffer _bb)
 	{
 		return GetRootAsISystemModuleDataSyncData(_bb, default);
@@ -47,53 +42,5 @@ public struct ISystemModuleDataSyncData : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISystemModuleDataSyncData> CreateISystemModuleDataSyncData(FlatBufferBuilder builder, ESyncDataSystemType Type = ESyncDataSystemType.MotorRacing)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISystemModuleDataSyncData(builder);
-	}
-
-	public static void StartISystemModuleDataSyncData(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESyncDataSystemType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISystemModuleDataSyncData> EndISystemModuleDataSyncData(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISystemModuleDataSyncData>(builder.EndTable());
-	}
-
-	public ISystemModuleDataSyncDataT UnPack()
-	{
-		ISystemModuleDataSyncDataT systemModuleDataSyncDataT = new ISystemModuleDataSyncDataT();
-		UnPackTo(systemModuleDataSyncDataT);
-		return systemModuleDataSyncDataT;
-	}
-
-	public void UnPackTo(ISystemModuleDataSyncDataT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISystemModuleDataSyncData> Pack(FlatBufferBuilder builder, ISystemModuleDataSyncDataT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISystemModuleDataSyncData(builder, _o.Type);
 	}
 }

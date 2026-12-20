@@ -12,6 +12,8 @@ public class PatrolPoint
 
 	public float MoveSpeed;
 
+	public float? TurnSpeed;
+
 	public Nullable CharPositionState;
 
 	public bool IsIgnorePoint;

@@ -24,7 +24,7 @@ public class SolarSchoolDayEndState : SolarSchoolTaskStateBase
 	{
 		SolarSchoolGamePlayModel instance = SolarSchoolGamePlayModel.Instance;
 		SolarSchoolTimeData timeData = instance.TimeData;
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] DayEnd", new ReadOnlySpan<(string, object)>(("dayIndex", (object)timeData.DayIndex)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] DayEnd", new ReadOnlySpan<(string, object)>(("dayIndex", (object)timeData.DayIndex)));
 		timeData.SyncDisplaySlot();
 		TransitionType = ESolarSchoolTimeTransition.None;
 		DayAdvanceCount = instance.GetDayEndAdvanceDays();
@@ -43,7 +43,7 @@ public class SolarSchoolDayEndState : SolarSchoolTaskStateBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("activityId", instance.ActivityId);
 			buffer[1] = ("dayIndex", timeData.DayIndex);
-			instance2.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 总天数读取失败，跳过结局判定继续下一天，检查 SolarSchoolParam 的 TotalDays 配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 总天数读取失败，跳过结局判定继续下一天，检查 SolarSchoolParam 的 TotalDays 配置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (instance.IsLastDay(timeData.DayIndex))
 		{
@@ -51,7 +51,7 @@ public class SolarSchoolDayEndState : SolarSchoolTaskStateBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("lastDayIndex", timeData.DayIndex);
 			buffer2[1] = ("totalDay", totalDay);
-			instance3.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 已到总天数，进入结局流程", (ReadOnlySpan<(string, object)>)buffer2);
+			instance3.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 已到总天数，进入结局流程", (ReadOnlySpan<(string, object)>)buffer2);
 			SolarSchoolController.Instance.FlushDayEndBatchSync();
 			instance.ChangeState(ESolarSchoolStageStateType.Ending);
 			return;
@@ -134,7 +134,7 @@ public class SolarSchoolDayEndState : SolarSchoolTaskStateBase
 		buffer[0] = ("dayIndex", model.TimeData.DayIndex);
 		buffer[1] = ("advanceDays", DayAdvanceCount);
 		buffer[2] = ("dayTransition", TransitionType);
-		instance.Info((ELogModule)352, (ELogAuthor)59, "[SolarSchool] DayEnd 跨天动效", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)59, "[SolarSchool] DayEnd 跨天动效", (ReadOnlySpan<(string, object)>)buffer);
 		List<SolarSchoolActionBase> list = new List<SolarSchoolActionBase>();
 		SolarSchoolActionBase solarSchoolActionBase = CreateDayTransitionAction(model);
 		if (solarSchoolActionBase != null)

@@ -13,13 +13,13 @@ public sealed class MotorOutlookEquippedChangeNotify : IMessage<MotorOutlookEqui
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorOutlookEquippedFieldNumber = 8;
+	public const int MotorOutlookEquippedFieldNumber = 6;
 
 	private MotorOutlookEquippedPb motorOutlookEquipped_;
 
-	public const int LatestMotorSkinSuitFieldNumber = 11;
+	public const int LatestMotorSkinSuitFieldNumber = 14;
 
-	private static readonly FieldCodec<MotorOutlookEquippedPb> _repeated_latestMotorSkinSuit_codec = FieldCodec.ForMessage<MotorOutlookEquippedPb>(90u, MotorOutlookEquippedPb.Parser);
+	private static readonly FieldCodec<MotorOutlookEquippedPb> _repeated_latestMotorSkinSuit_codec = FieldCodec.ForMessage<MotorOutlookEquippedPb>(114u, MotorOutlookEquippedPb.Parser);
 
 	private readonly RepeatedField<MotorOutlookEquippedPb> latestMotorSkinSuit_ = new RepeatedField<MotorOutlookEquippedPb>();
 
@@ -144,7 +144,7 @@ public sealed class MotorOutlookEquippedChangeNotify : IMessage<MotorOutlookEqui
 	{
 		if (motorOutlookEquipped_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)MotorOutlookEquipped);
 		}
 		latestMotorSkinSuit_.WriteTo(ref output, _repeated_latestMotorSkinSuit_codec);
@@ -210,14 +210,14 @@ public sealed class MotorOutlookEquippedChangeNotify : IMessage<MotorOutlookEqui
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 66u:
+			case 50u:
 				if (motorOutlookEquipped_ == null)
 				{
 					MotorOutlookEquipped = new MotorOutlookEquippedPb();
 				}
 				input.ReadMessage((IMessage)(object)MotorOutlookEquipped);
 				break;
-			case 90u:
+			case 114u:
 				latestMotorSkinSuit_.AddEntriesFrom(ref input, _repeated_latestMotorSkinSuit_codec);
 				break;
 			}

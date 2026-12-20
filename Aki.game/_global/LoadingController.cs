@@ -238,7 +238,7 @@ public class LoadingController : UiControllerBase
 				default:
 					if (NormalLoadingViewGlobalData.FirstProgressPromise != null)
 					{
-						Log.Instance.Info((ELogModule)124, (ELogAuthor)8, "Loading界面正在打开中", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)127, (ELogAuthor)8, "Loading界面正在打开中", default(ReadOnlySpan<(string, object)>));
 						promise = NormalLoadingViewGlobalData.FirstProgressPromise.Promise;
 						val = promise.GetAwaiter();
 						if (!val.IsCompleted)
@@ -252,9 +252,9 @@ public class LoadingController : UiControllerBase
 					}
 					if (LoadingModel.Instance.GetIsLoginToWorld())
 					{
-						Log.Instance.Info((ELogModule)124, (ELogAuthor)64, "预备请求Loading配置", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)127, (ELogAuthor)64, "预备请求Loading配置", default(ReadOnlySpan<(string, object)>));
 						UiLoginSceneManager.Instance.Destroy();
-						Log.Instance.Info((ELogModule)124, (ELogAuthor)64, "请求Loading配置", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)127, (ELogAuthor)64, "请求Loading配置", default(ReadOnlySpan<(string, object)>));
 						val2 = loadingController.RequestLoadingConfigAsync().GetAwaiter();
 						if (!val2.IsCompleted)
 						{
@@ -285,7 +285,7 @@ public class LoadingController : UiControllerBase
 					}
 					IL_0172:
 					val2.GetResult();
-					Log.Instance.Info((ELogModule)124, (ELogAuthor)64, "结束请求Loading配置", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)127, (ELogAuthor)64, "结束请求Loading配置", default(ReadOnlySpan<(string, object)>));
 					goto IL_0196;
 					IL_0196:
 					loadingController.OpenLoadingView(null, openCallback);
@@ -499,7 +499,7 @@ public class LoadingController : UiControllerBase
 				if (num != 0)
 				{
 					LoadingLevelAreaRequest val = new LoadingLevelAreaRequest();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15203, (IMessage)(object)val, LoadingConfig.Instance.LoadingConfigRequestTimeoutMs).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)24984, (IMessage)(object)val, LoadingConfig.Instance.LoadingConfigRequestTimeoutMs).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -517,7 +517,7 @@ public class LoadingController : UiControllerBase
 				LoadingLevelAreaResponse val3 = (LoadingLevelAreaResponse)val2.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)124, (ELogAuthor)64, "RequestLoadingConfigAsync无有效返回", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)127, (ELogAuthor)64, "RequestLoadingConfigAsync无有效返回", default(ReadOnlySpan<(string, object)>));
 					result = false;
 				}
 				else
@@ -574,7 +574,7 @@ public class LoadingController : UiControllerBase
 	protected override void OnRegisterNetEvent()
 	{
 		Net.Instance.Register((ENotifyMessageId)113, (Action<IMessage, CallbackStatus>)OnPushDataCompleteNotify);
-		Net.Instance.Register((ENotifyMessageId)28553, (Action<IMessage, CallbackStatus>)OnServerConfigVersionInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)21195, (Action<IMessage, CallbackStatus>)OnServerConfigVersionInfoNotify);
 	}
 
 	private void OnPushDataCompleteNotify(IMessage? msg, CallbackStatus? status)
@@ -597,7 +597,7 @@ public class LoadingController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("ClientUniverseEditor", configVersion);
 				buffer[1] = ("ServerUniverseEditor", val.UniverseEditor);
-				instance.Error((ELogModule)55, (ELogAuthor)119, "客户端与服务端配置版本不一致", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)57, (ELogAuthor)122, "客户端与服务端配置版本不一致", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 	}
@@ -605,7 +605,7 @@ public class LoadingController : UiControllerBase
 	protected override void OnUnRegisterNetEvent()
 	{
 		Net.Instance.UnRegister((ENotifyMessageId)113);
-		Net.Instance.UnRegister((ENotifyMessageId)28553);
+		Net.Instance.UnRegister((ENotifyMessageId)21195);
 	}
 
 	protected override void OnAddEvents()
@@ -813,7 +813,7 @@ public class LoadingController : UiControllerBase
 
 	public void SetProgress(int progress, Action? reachHandle = null, int speedRate = 1, bool reset = false, bool smooth = true)
 	{
-		Log.Instance.Info((ELogModule)124, (ELogAuthor)16, "SetProgress", new ReadOnlySpan<(string, object)>(("progress", (object)progress)));
+		Log.Instance.Info((ELogModule)127, (ELogAuthor)16, "SetProgress", new ReadOnlySpan<(string, object)>(("progress", (object)progress)));
 		LoadingModel instance = LoadingModel.Instance;
 		if (reachHandle != null)
 		{
@@ -849,7 +849,7 @@ public class LoadingController : UiControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("progress", progress);
 				buffer[1] = ("maxProgress", maxProgress);
-				instance2.Info((ELogModule)124, (ELogAuthor)16, "AddProgress", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Info((ELogModule)127, (ELogAuthor)16, "AddProgress", (ReadOnlySpan<(string, object)>)buffer);
 				continue;
 			}
 			break;

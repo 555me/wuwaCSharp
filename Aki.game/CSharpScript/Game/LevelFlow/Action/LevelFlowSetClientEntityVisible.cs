@@ -18,13 +18,13 @@ public class LevelFlowSetClientEntityVisible : LevelFlowActionBase
 		SetEntityClientVisible param = Param;
 		if (param == null)
 		{
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "参数类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "参数类型错误", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}
 		if (param.EntityIds == null || param.EntityIds.Count == 0)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "目标Entity未配置", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "目标Entity未配置", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(isSuccess: false);
 			return;
 		}
@@ -33,7 +33,7 @@ public class LevelFlowSetClientEntityVisible : LevelFlowActionBase
 			WorldEntity worldEntity = CreatureModel.Instance.GetEntityByPbDataId(entityId)?.Entity;
 			if (worldEntity == null || !((ObjectBase)worldEntity).Valid)
 			{
-				Log.Instance.Warn((ELogModule)119, (ELogAuthor)32, "目标Entity不存在", new ReadOnlySpan<(string, object)>(("PbDataId", (object)entityId)));
+				Log.Instance.Warn((ELogModule)122, (ELogAuthor)32, "目标Entity不存在", new ReadOnlySpan<(string, object)>(("PbDataId", (object)entityId)));
 			}
 			else
 			{
@@ -55,6 +55,6 @@ public class LevelFlowSetClientEntityVisible : LevelFlowActionBase
 		ref(string, object) reference2 = ref buffer[3];
 		SetEntityClientVisible? param2 = Param;
 		reference2 = ("Visible", (param2 != null) ? new bool?(param2.Visible) : ((bool?)null));
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

@@ -11,11 +11,11 @@ public sealed class MailFavoriteRequest : IMessage<MailFavoriteRequest>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 7;
+	public const int IdFieldNumber = 10;
 
 	private string id_ = "";
 
-	public const int IsFavoriteFieldNumber = 8;
+	public const int IsFavoriteFieldNumber = 1;
 
 	private bool isFavorite_;
 
@@ -151,15 +151,15 @@ public sealed class MailFavoriteRequest : IMessage<MailFavoriteRequest>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id.Length != 0)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteString(Id);
-		}
 		if (IsFavorite)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(IsFavorite);
+		}
+		if (Id.Length != 0)
+		{
+			output.WriteRawTag((byte)82);
+			output.WriteString(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class MailFavoriteRequest : IMessage<MailFavoriteRequest>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
-				Id = input.ReadString();
-				break;
-			case 64u:
+			case 8u:
 				IsFavorite = input.ReadBool();
+				break;
+			case 82u:
+				Id = input.ReadString();
 				break;
 			}
 		}

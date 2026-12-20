@@ -45,19 +45,19 @@ public class FloroRanchTagData
 					{
 						return config.N;
 					}
-					return parameters.N.ToString();
+					return FloroRanchModel.Instance.GetCoinText(parameters.N);
 				case 'M':
 					if (parameters == null)
 					{
 						return config.M;
 					}
-					return parameters.M.ToString();
+					return FloroRanchModel.Instance.GetCoinText(parameters.M);
 				default:
 					if (parameters == null)
 					{
 						return config.P;
 					}
-					return parameters.P.ToString();
+					return FloroRanchModel.Instance.GetCoinText(parameters.P);
 				}
 			});
 		}
@@ -73,7 +73,7 @@ public class FloroRanchTagData
 		}
 	}
 
-	public void SetDynamicParams(int n, int m, int p)
+	public void SetDynamicParams(long n, long m, long p)
 	{
 		DynamicParams = new TagDynamicParams
 		{

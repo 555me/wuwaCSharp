@@ -21,11 +21,6 @@ public struct IStreamingSourceConfigBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IStreamingSourceConfigBase GetRootAsIStreamingSourceConfigBase(ByteBuffer _bb)
 	{
 		return GetRootAsIStreamingSourceConfigBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IStreamingSourceConfigBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IStreamingSourceConfigBase> CreateIStreamingSourceConfigBase(FlatBufferBuilder builder, EStreamingSourceMode Type = EStreamingSourceMode.Fixed)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIStreamingSourceConfigBase(builder);
-	}
-
-	public static void StartIStreamingSourceConfigBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EStreamingSourceMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IStreamingSourceConfigBase> EndIStreamingSourceConfigBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IStreamingSourceConfigBase>(builder.EndTable());
-	}
-
-	public IStreamingSourceConfigBaseT UnPack()
-	{
-		IStreamingSourceConfigBaseT streamingSourceConfigBaseT = new IStreamingSourceConfigBaseT();
-		UnPackTo(streamingSourceConfigBaseT);
-		return streamingSourceConfigBaseT;
-	}
-
-	public void UnPackTo(IStreamingSourceConfigBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IStreamingSourceConfigBase> Pack(FlatBufferBuilder builder, IStreamingSourceConfigBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIStreamingSourceConfigBase(builder, _o.Type);
 	}
 }

@@ -29,7 +29,7 @@ public class FExtraMaterialInfo : UnrealScriptStructProxy, IUnrealScriptStructPr
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/Engine.ExtraMaterialInfo", ref _ScriptStructPtr);
 	}
@@ -53,12 +53,12 @@ public class FExtraMaterialInfo : UnrealScriptStructProxy, IUnrealScriptStructPr
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FExtraMaterialInfo(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FExtraMaterialInfo(Pointer, MemoryOwner);
 	}

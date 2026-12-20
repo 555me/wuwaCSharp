@@ -148,12 +148,12 @@ public class LifePointDrawActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21262, (Action<IMessage, CallbackStatus>)OnLifePointUpdate);
+		Net.Instance.Register((ENotifyMessageId)29211, (Action<IMessage, CallbackStatus>)OnLifePointUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21262);
+		Net.Instance.UnRegister((ENotifyMessageId)29211);
 	}
 
 	private LifePointDrawActivityData? GetActivityDataById(int id)
@@ -206,7 +206,7 @@ public class LifePointDrawActivityController : ActivityControllerBase
 		LifePointChallengeStartRequest val = LifePointChallengeStartRequest.Create();
 		val.Id = challengeId;
 		LifePointDrawModel.Instance.CurrentChallengeFinishState = LifePointDrawModel.Instance.GetChallengeFinishState(activityId, challengeId);
-		Net.Instance.Call((ERequestMessageId)17900, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28829, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -215,7 +215,7 @@ public class LifePointDrawActivityController : ActivityControllerBase
 			LifePointChallengeStartResponse val2 = (LifePointChallengeStartResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22206);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26155);
 			}
 		}), 0);
 	}

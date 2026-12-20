@@ -277,11 +277,6 @@ public class HandBookConfig : ConfigBase
 		return null;
 	}
 
-	public Nullable GetQuestPlotConfig(int questId)
-	{
-		return ConfigPlotHandBookConfigByQuestId.GetConfig(questId, true);
-	}
-
 	public static HandBookConfig GetOrCreateInstance()
 	{
 		if (_Instance == null)

@@ -74,12 +74,12 @@ public class DropCatchActivityController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)22284, (Action<IMessage, CallbackStatus>)OnDropCatchLevelRewardResponse);
+		Net.Instance.Register((ENotifyMessageId)17472, (Action<IMessage, CallbackStatus>)OnDropCatchLevelRewardResponse);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22284);
+		Net.Instance.UnRegister((ENotifyMessageId)17472);
 	}
 
 	protected override void OnOpenView(ActivityBaseData data)
@@ -142,7 +142,7 @@ public class DropCatchActivityController : ActivityControllerBase
 			}
 		}
 		val.RewardIdxs.AddRange((IEnumerable<int>)list);
-		Net.Instance.Call((ERequestMessageId)26230, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16558, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -151,7 +151,7 @@ public class DropCatchActivityController : ActivityControllerBase
 			DropCatchLevelRewardResponse val2 = (DropCatchLevelRewardResponse)msg;
 			if (val2 != null && (int)val2.Error != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 27201);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 24285);
 			}
 		}), 0);
 	}
@@ -194,7 +194,7 @@ public class DropCatchActivityController : ActivityControllerBase
 	{
 		if (!(ActivityModel.Instance.GetActivityById(ActivityId) is DropCatchActivityData dropCatchActivityData))
 		{
-			Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "找不到对应活动信息", new ReadOnlySpan<(string, object)>(("ActivityId", (object)ActivityId)));
+			Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "找不到对应活动信息", new ReadOnlySpan<(string, object)>(("ActivityId", (object)ActivityId)));
 			return false;
 		}
 		return dropCatchActivityData.CheckLevelCompleted(levelId);
@@ -204,7 +204,7 @@ public class DropCatchActivityController : ActivityControllerBase
 	{
 		if (!(ActivityModel.Instance.GetActivityById(ActivityId) is DropCatchActivityData dropCatchActivityData))
 		{
-			Log.Instance.Info((ELogModule)324, (ELogAuthor)88, "找不到对应活动信息", new ReadOnlySpan<(string, object)>(("ActivityId", (object)ActivityId)));
+			Log.Instance.Info((ELogModule)327, (ELogAuthor)88, "找不到对应活动信息", new ReadOnlySpan<(string, object)>(("ActivityId", (object)ActivityId)));
 			return false;
 		}
 		return dropCatchActivityData.GetLevelData(levelId)?.IsUnlock ?? false;

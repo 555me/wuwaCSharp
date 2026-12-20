@@ -11,7 +11,7 @@ public sealed class AddDecalResponse : IMessage<AddDecalResponse>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 8;
+	public const int ErrCodeFieldNumber = 13;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class AddDecalResponse : IMessage<AddDecalResponse>, IMessage, IEq
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AddDecalResponse : IMessage<AddDecalResponse>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

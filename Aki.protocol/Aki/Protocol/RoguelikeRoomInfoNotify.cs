@@ -11,23 +11,23 @@ public sealed class RoguelikeRoomInfoNotify : IMessage<RoguelikeRoomInfoNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CurLayerFieldNumber = 3;
+	public const int CurLayerFieldNumber = 6;
 
 	private int curLayer_;
 
-	public const int MaxLayerFieldNumber = 7;
+	public const int MaxLayerFieldNumber = 13;
 
 	private int maxLayer_;
 
-	public const int RoguelikeRoomTypeIdFieldNumber = 10;
+	public const int RoguelikeRoomTypeIdFieldNumber = 12;
 
 	private int roguelikeRoomTypeId_;
 
-	public const int SkyBoxIdFieldNumber = 8;
+	public const int SkyBoxIdFieldNumber = 5;
 
 	private int skyBoxId_;
 
-	public const int RoguelikeRoomIdFieldNumber = 13;
+	public const int RoguelikeRoomIdFieldNumber = 14;
 
 	private int roguelikeRoomId_;
 
@@ -232,29 +232,29 @@ public sealed class RoguelikeRoomInfoNotify : IMessage<RoguelikeRoomInfoNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (CurLayer != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(CurLayer);
-		}
-		if (MaxLayer != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(MaxLayer);
-		}
 		if (SkyBoxId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(SkyBoxId);
+		}
+		if (CurLayer != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(CurLayer);
 		}
 		if (RoguelikeRoomTypeId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(RoguelikeRoomTypeId);
+		}
+		if (MaxLayer != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(MaxLayer);
 		}
 		if (RoguelikeRoomId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(RoguelikeRoomId);
 		}
 		if (_unknownFields != null)
@@ -344,19 +344,19 @@ public sealed class RoguelikeRoomInfoNotify : IMessage<RoguelikeRoomInfoNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				CurLayer = input.ReadInt32();
-				break;
-			case 56u:
-				MaxLayer = input.ReadInt32();
-				break;
-			case 64u:
+			case 40u:
 				SkyBoxId = input.ReadInt32();
 				break;
-			case 80u:
+			case 48u:
+				CurLayer = input.ReadInt32();
+				break;
+			case 96u:
 				RoguelikeRoomTypeId = input.ReadInt32();
 				break;
 			case 104u:
+				MaxLayer = input.ReadInt32();
+				break;
+			case 112u:
 				RoguelikeRoomId = input.ReadInt32();
 				break;
 			}

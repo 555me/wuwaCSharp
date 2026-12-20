@@ -162,7 +162,7 @@ public class MonsterGroupPatrolController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("GroupEntityId", groupEntityId);
 			buffer[1] = ("PbDataId", pbDataId);
-			instance2.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol] 注册的PbDataId不在群组配置中", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol] 注册的PbDataId不在群组配置中", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		EntityIdToGroupId[((ObjectBase)entity).Id] = groupEntityId;
@@ -335,7 +335,7 @@ public class MonsterGroupPatrolController : ControllerBase
 			buffer[0] = ("GroupEntityId", groupEntityId);
 			buffer[1] = ("HasGroup", monsterGroupInfo != null);
 			buffer[2] = ("HasPlayerPlaceholder", flag);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol.Player] 加入失败，群组或玩家占位无效", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol.Player] 加入失败，群组或玩家占位无效", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		PlayerGroupPatrolSession playerPatrolSession = PlayerPatrolSession;
@@ -356,7 +356,7 @@ public class MonsterGroupPatrolController : ControllerBase
 			buffer2[2] = ("HasActorComp", component != null);
 			buffer2[3] = ("HasMoveComp", component2 != null);
 			buffer2[4] = ("HasCustomActionComp", component3 != null);
-			instance2.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol.Player] 加入失败，玩家巡逻组件无效", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol.Player] 加入失败，玩家巡逻组件无效", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		StopPlayerGroupPatrol("切换参与的群组巡逻");
@@ -408,7 +408,7 @@ public class MonsterGroupPatrolController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 			buffer3[0] = ("GroupEntityId", groupEntityId);
 			buffer3[1] = ("PlayerEntityId", ((ObjectBase)playerEntity).Id);
-			instance4.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol.Player] 加入失败，无法计算玩家实时占位", (ReadOnlySpan<(string, object)>)buffer3);
+			instance4.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol.Player] 加入失败，无法计算玩家实时占位", (ReadOnlySpan<(string, object)>)buffer3);
 			return false;
 		}
 		playerGroupPatrolSession2.LastTargetLocation.DeepCopy(playerGroupPatrolSession2.TargetLocation);
@@ -530,7 +530,7 @@ public class MonsterGroupPatrolController : ControllerBase
 				buffer[0] = ("GroupEntityId", playerPatrolSession.GroupEntityId);
 				buffer[1] = ("PlayerEntityId", playerPatrolSession.PlayerEntityId);
 				buffer[2] = ("TagId", tagId);
-				instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol.Player] 玩家已持有群组同步Tag，跳过重复添加", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol.Player] 玩家已持有群组同步Tag，跳过重复添加", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -770,7 +770,7 @@ public class MonsterGroupPatrolController : ControllerBase
 		buffer[1] = ("PlayerEntityId", session.PlayerEntityId);
 		buffer[2] = ("Result", result);
 		buffer[3] = ("FailureCount", session.MoveFailureCount);
-		instance.Warn((ELogModule)95, (ELogAuthor)43, "[GroupAi.Patrol.Player] 玩家移动到实时占位失败", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Warn((ELogModule)97, (ELogAuthor)43, "[GroupAi.Patrol.Player] 玩家移动到实时占位失败", (ReadOnlySpan<(string, object)>)buffer);
 		if (session.MoveFailureCount >= 3)
 		{
 			StopPlayerGroupPatrol("移动到玩家占位连续失败");

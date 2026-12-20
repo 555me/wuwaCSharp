@@ -11,11 +11,11 @@ public sealed class FlagChallengeBoxExpNotify : IMessage<FlagChallengeBoxExpNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChallengeLevelIdFieldNumber = 6;
+	public const int ChallengeLevelIdFieldNumber = 2;
 
 	private int challengeLevelId_;
 
-	public const int BoxExpFieldNumber = 4;
+	public const int BoxExpFieldNumber = 8;
 
 	private int boxExp_;
 
@@ -151,15 +151,15 @@ public sealed class FlagChallengeBoxExpNotify : IMessage<FlagChallengeBoxExpNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (BoxExp != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(BoxExp);
-		}
 		if (ChallengeLevelId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ChallengeLevelId);
+		}
+		if (BoxExp != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(BoxExp);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FlagChallengeBoxExpNotify : IMessage<FlagChallengeBoxExpNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				BoxExp = input.ReadInt32();
-				break;
-			case 48u:
+			case 16u:
 				ChallengeLevelId = input.ReadInt32();
+				break;
+			case 64u:
+				BoxExp = input.ReadInt32();
 				break;
 			}
 		}

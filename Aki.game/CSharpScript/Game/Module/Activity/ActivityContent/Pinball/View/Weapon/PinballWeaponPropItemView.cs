@@ -54,7 +54,7 @@ public class PinballWeaponPropItemView : GridProxyAbstract<int>
 		Nullable pinballWeaponAttrConfigById = PinballConfig.Instance.GetPinballWeaponAttrConfigById(data);
 		if (!pinballWeaponAttrConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)332, (ELogAuthor)88, "武器属性配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)data)));
+			Log.Instance.Error((ELogModule)335, (ELogAuthor)88, "武器属性配置不存在", new ReadOnlySpan<(string, object)>(("Id", (object)data)));
 			return;
 		}
 		PinballConfig instance = PinballConfig.Instance;
@@ -65,7 +65,7 @@ public class PinballWeaponPropItemView : GridProxyAbstract<int>
 			Log instance2 = Log.Instance;
 			value = pinballWeaponAttrConfigById.Value;
 			(string, object) reference = ("Id", value.ProperKey);
-			instance2.Error((ELogModule)332, (ELogAuthor)88, "属性索引配置不存在", new ReadOnlySpan<(string, object)>(in reference));
+			instance2.Error((ELogModule)335, (ELogAuthor)88, "属性索引配置不存在", new ReadOnlySpan<(string, object)>(in reference));
 			return;
 		}
 		LguiUtil instance3 = LguiUtil.Instance;

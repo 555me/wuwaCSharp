@@ -8,5 +8,7 @@ public class ICheckCrossSceneSyncKillMonsterFinished_SetValue
 
 	public int EntityBundleId;
 
+	public ICheckPhantomSuitDrawMonsterFinishedMechanism? MechanismType;
+
 	public ECompare Compare;
 }

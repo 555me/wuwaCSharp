@@ -13,13 +13,13 @@ public sealed class TutorialUnlockResponse : IMessage<TutorialUnlockResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 14;
+	public const int ErrorParamsFieldNumber = 11;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(114u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(90u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
@@ -169,16 +169,16 @@ public sealed class TutorialUnlockResponse : IMessage<TutorialUnlockResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)ErrorCode);
+		}
+		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (unLockInfo_ != null)
 		{
 			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)UnLockInfo);
-		}
-		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)120);
-			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -250,18 +250,18 @@ public sealed class TutorialUnlockResponse : IMessage<TutorialUnlockResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 90u:
+				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
+				break;
 			case 98u:
 				if (unLockInfo_ == null)
 				{
 					UnLockInfo = new TutorialInfo();
 				}
 				input.ReadMessage((IMessage)(object)UnLockInfo);
-				break;
-			case 114u:
-				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
-				break;
-			case 120u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

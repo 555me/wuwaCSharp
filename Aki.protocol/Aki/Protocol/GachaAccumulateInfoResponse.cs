@@ -11,11 +11,11 @@ public sealed class GachaAccumulateInfoResponse : IMessage<GachaAccumulateInfoRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GachaAccumulateInfoFieldNumber = 12;
+	public const int GachaAccumulateInfoFieldNumber = 5;
 
 	private GachaAccumulateInfo gachaAccumulateInfo_;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
@@ -153,12 +153,12 @@ public sealed class GachaAccumulateInfoResponse : IMessage<GachaAccumulateInfoRe
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (gachaAccumulateInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)GachaAccumulateInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class GachaAccumulateInfoResponse : IMessage<GachaAccumulateInfoRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 98u:
+			case 42u:
 				if (gachaAccumulateInfo_ == null)
 				{
 					GachaAccumulateInfo = new GachaAccumulateInfo();

@@ -11,11 +11,11 @@ public sealed class TowerDefencePlayerReviveNotify : IMessage<TowerDefencePlayer
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 12;
+	public const int PlayerIdFieldNumber = 15;
 
 	private int playerId_;
 
-	public const int ReviveTimeFieldNumber = 2;
+	public const int ReviveTimeFieldNumber = 12;
 
 	private long reviveTime_;
 
@@ -153,12 +153,12 @@ public sealed class TowerDefencePlayerReviveNotify : IMessage<TowerDefencePlayer
 	{
 		if (ReviveTime != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(ReviveTime);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TowerDefencePlayerReviveNotify : IMessage<TowerDefencePlayer
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 96u:
 				ReviveTime = input.ReadInt64();
 				break;
-			case 96u:
+			case 120u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

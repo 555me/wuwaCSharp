@@ -11,7 +11,7 @@ public sealed class DetectionInvisibleNotify : IMessage<DetectionInvisibleNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetChangeFieldNumber = 9;
+	public const int TargetChangeFieldNumber = 11;
 
 	private DetectionTarget targetChange_;
 
@@ -126,7 +126,7 @@ public sealed class DetectionInvisibleNotify : IMessage<DetectionInvisibleNotify
 	{
 		if (targetChange_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)TargetChange);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class DetectionInvisibleNotify : IMessage<DetectionInvisibleNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 90)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

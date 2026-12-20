@@ -13,9 +13,9 @@ public sealed class AdviceUpdateNotify : IMessage<AdviceUpdateNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UpVoteIdsFieldNumber = 14;
+	public const int UpVoteIdsFieldNumber = 4;
 
-	private static readonly FieldCodec<long> _repeated_upVoteIds_codec = FieldCodec.ForInt64(114u);
+	private static readonly FieldCodec<long> _repeated_upVoteIds_codec = FieldCodec.ForInt64(34u);
 
 	private readonly RepeatedField<long> upVoteIds_ = new RepeatedField<long>();
 
@@ -160,7 +160,7 @@ public sealed class AdviceUpdateNotify : IMessage<AdviceUpdateNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112 && num != 114)
+			if (num != 32 && num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

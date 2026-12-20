@@ -17,7 +17,7 @@ public class GuessJokerPlayerPlayCardTask : GuessJokerTaskBase
 			return;
 		}
 		GuessJokerGamePlayModel.Instance.SetNpcEnterInteractiveStage(isInteractive: true);
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "【task】玩家出牌", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "【task】玩家出牌", default(ReadOnlySpan<(string, object)>));
 		List<IPlayCardInfo> playerPlayCardIdList = GuessJokerGamePlayModel.Instance.GetPlayerPlayCardIdList();
 		List<int> playCardList = new List<int>();
 		int normalCardPairCount = 0;
@@ -51,7 +51,7 @@ public class GuessJokerPlayerPlayCardTask : GuessJokerTaskBase
 		{
 			if (!CanSendRequest())
 			{
-				Log.Instance.Warn((ELogModule)322, (ELogAuthor)79, "出牌请求进行中，忽略重复点击", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)325, (ELogAuthor)79, "出牌请求进行中，忽略重复点击", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{

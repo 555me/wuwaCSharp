@@ -11,27 +11,27 @@ public sealed class FloroRanchPlayShopBuyRequest : IMessage<FloroRanchPlayShopBu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 8;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 11;
+	public const int SubInsIdFieldNumber = 1;
 
 	private int subInsId_;
 
-	public const int TypeFieldNumber = 13;
+	public const int TypeFieldNumber = 9;
 
 	private FloroRanchShopItemType type_;
 
-	public const int BuyIdFieldNumber = 4;
+	public const int BuyIdFieldNumber = 2;
 
 	private int buyId_;
 
-	public const int IncIdFieldNumber = 1;
+	public const int IncIdFieldNumber = 3;
 
 	private int incId_;
 
-	public const int ItemIncIdFieldNumber = 9;
+	public const int ItemIncIdFieldNumber = 10;
 
 	private int itemIncId_;
 
@@ -259,35 +259,35 @@ public sealed class FloroRanchPlayShopBuyRequest : IMessage<FloroRanchPlayShopBu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IncId != 0)
+		if (SubInsId != 0)
 		{
 			output.WriteRawTag((byte)8);
-			output.WriteInt32(IncId);
+			output.WriteInt32(SubInsId);
 		}
 		if (BuyId != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(BuyId);
 		}
-		if (ActivityId != 0)
+		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(ActivityId);
-		}
-		if (ItemIncId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ItemIncId);
-		}
-		if (SubInsId != 0)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(SubInsId);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(IncId);
 		}
 		if (Type != FloroRanchShopItemType.Card)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Type);
+		}
+		if (ItemIncId != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(ItemIncId);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -385,22 +385,22 @@ public sealed class FloroRanchPlayShopBuyRequest : IMessage<FloroRanchPlayShopBu
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				IncId = input.ReadInt32();
-				break;
-			case 32u:
-				BuyId = input.ReadInt32();
-				break;
-			case 64u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 72u:
-				ItemIncId = input.ReadInt32();
-				break;
-			case 88u:
 				SubInsId = input.ReadInt32();
 				break;
-			case 104u:
+			case 16u:
+				BuyId = input.ReadInt32();
+				break;
+			case 24u:
+				IncId = input.ReadInt32();
+				break;
+			case 72u:
 				Type = (FloroRanchShopItemType)input.ReadEnum();
+				break;
+			case 80u:
+				ItemIncId = input.ReadInt32();
+				break;
+			case 96u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

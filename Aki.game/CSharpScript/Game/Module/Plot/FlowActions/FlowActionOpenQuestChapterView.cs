@@ -34,7 +34,7 @@ public class FlowActionOpenQuestChapterView : FlowActionBase
 		}
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)19, "非任务系统不可使用章节提示事件", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)19, "非任务系统不可使用章节提示事件", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

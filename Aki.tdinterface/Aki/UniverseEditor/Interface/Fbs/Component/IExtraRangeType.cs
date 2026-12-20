@@ -21,11 +21,6 @@ public struct IExtraRangeType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IExtraRangeType GetRootAsIExtraRangeType(ByteBuffer _bb)
 	{
 		return GetRootAsIExtraRangeType(_bb, default);
@@ -47,53 +42,5 @@ public struct IExtraRangeType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IExtraRangeType> CreateIExtraRangeType(FlatBufferBuilder builder, EExtraRangeType Type = EExtraRangeType.SunSpiritBlock)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIExtraRangeType(builder);
-	}
-
-	public static void StartIExtraRangeType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EExtraRangeType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IExtraRangeType> EndIExtraRangeType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IExtraRangeType>(builder.EndTable());
-	}
-
-	public IExtraRangeTypeT UnPack()
-	{
-		IExtraRangeTypeT extraRangeTypeT = new IExtraRangeTypeT();
-		UnPackTo(extraRangeTypeT);
-		return extraRangeTypeT;
-	}
-
-	public void UnPackTo(IExtraRangeTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IExtraRangeType> Pack(FlatBufferBuilder builder, IExtraRangeTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIExtraRangeType(builder, _o.Type);
 	}
 }

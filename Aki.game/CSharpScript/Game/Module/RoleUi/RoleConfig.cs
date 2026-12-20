@@ -84,7 +84,7 @@ public class RoleConfig : ConfigBase
 			value = roleConfig.Value;
 			return value.RoleHeadIconCircle;
 		default:
-			Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
+			Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
 			return null;
 		}
 	}
@@ -597,7 +597,7 @@ public class RoleConfig : ConfigBase
 		Nullable config = ConfigOrnamentById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)328, (ELogAuthor)98, "饰品配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)331, (ELogAuthor)98, "饰品配置为空", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 		}
 		return config;
 	}

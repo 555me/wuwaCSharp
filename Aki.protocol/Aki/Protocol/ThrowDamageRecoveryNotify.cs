@@ -11,11 +11,11 @@ public sealed class ThrowDamageRecoveryNotify : IMessage<ThrowDamageRecoveryNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 7;
 
 	private long entityId_;
 
-	public const int DurabilityFieldNumber = 4;
+	public const int DurabilityFieldNumber = 12;
 
 	private int durability_;
 
@@ -151,15 +151,15 @@ public sealed class ThrowDamageRecoveryNotify : IMessage<ThrowDamageRecoveryNoti
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Durability != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(Durability);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(EntityId);
+		}
+		if (Durability != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(Durability);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class ThrowDamageRecoveryNotify : IMessage<ThrowDamageRecoveryNoti
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				Durability = input.ReadInt32();
-				break;
-			case 72u:
+			case 56u:
 				EntityId = input.ReadInt64();
+				break;
+			case 96u:
+				Durability = input.ReadInt32();
 				break;
 			}
 		}

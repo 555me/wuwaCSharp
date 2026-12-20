@@ -21,11 +21,6 @@ public struct IHookLockScreenDetectTypeFullScreen : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHookLockScreenDetectTypeFullScreen GetRootAsIHookLockScreenDetectTypeFullScreen(ByteBuffer _bb)
 	{
 		return GetRootAsIHookLockScreenDetectTypeFullScreen(_bb, default);
@@ -47,53 +42,5 @@ public struct IHookLockScreenDetectTypeFullScreen : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHookLockScreenDetectTypeFullScreen> CreateIHookLockScreenDetectTypeFullScreen(FlatBufferBuilder builder, EHookLockScreenDetectType Type = EHookLockScreenDetectType.CentralEllipse)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIHookLockScreenDetectTypeFullScreen(builder);
-	}
-
-	public static void StartIHookLockScreenDetectTypeFullScreen(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EHookLockScreenDetectType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IHookLockScreenDetectTypeFullScreen> EndIHookLockScreenDetectTypeFullScreen(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHookLockScreenDetectTypeFullScreen>(builder.EndTable());
-	}
-
-	public IHookLockScreenDetectTypeFullScreenT UnPack()
-	{
-		IHookLockScreenDetectTypeFullScreenT hookLockScreenDetectTypeFullScreenT = new IHookLockScreenDetectTypeFullScreenT();
-		UnPackTo(hookLockScreenDetectTypeFullScreenT);
-		return hookLockScreenDetectTypeFullScreenT;
-	}
-
-	public void UnPackTo(IHookLockScreenDetectTypeFullScreenT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IHookLockScreenDetectTypeFullScreen> Pack(FlatBufferBuilder builder, IHookLockScreenDetectTypeFullScreenT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHookLockScreenDetectTypeFullScreen(builder, _o.Type);
 	}
 }

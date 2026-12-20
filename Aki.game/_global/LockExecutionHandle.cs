@@ -40,14 +40,39 @@ public class LockExecutionHandle : HudUnitHandleBase
 
 	private void OnEnterOrExitExecutionRange(bool isEnter, int entityId, ECustomOptionType? optionType)
 	{
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		if (isEnter && optionType == ECustomOptionType.Execution)
 		{
-			OnShowExecutionUi(entityId);
+			Nullable executionConfByEntityId = GetExecutionConfByEntityId(entityId);
+			if (executionConfByEntityId.HasValue)
+			{
+				ExecutionConf value = executionConfByEntityId.Value;
+				if (value.UIType == 1)
+				{
+					OnShowExecutionUi(entityId);
+					return;
+				}
+			}
+			if (EntityHandle != null)
+			{
+				OnHideExecutionUi(EntityHandle.Id);
+			}
 		}
 		else
 		{
 			OnHideExecutionUi(entityId);
 		}
+	}
+
+	private Nullable GetExecutionConfByEntityId(int entityId)
+	{
+		EntityHandle handle = CharacterModel.Instance.GetHandle(entityId);
+		if (handle == null || !handle.Valid)
+		{
+			return null;
+		}
+		return ((Entity)handle.Entity).GetComponent<ExecutionComponent>()?.GetExecutionConf();
 	}
 
 	private void OnShowExecutionUi(int entityId)

@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Action;
@@ -62,11 +60,6 @@ public struct IBvbChangeBoardCard : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbChangeBoardCard GetRootAsIBvbChangeBoardCard(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbChangeBoardCard(_bb, default);
@@ -98,140 +91,5 @@ public struct IBvbChangeBoardCard : IFlatbufferObject
 			return 0;
 		}
 		return __p.bb.GetInt(__p.__vector(num) + j * 4);
-	}
-
-	public Span<int> GetBoardPosIndexListBytes()
-	{
-		return __p.__vector_as_span<int>(8, 4);
-	}
-
-	public int[] GetBoardPosIndexListArray()
-	{
-		return __p.__vector_as_array<int>(8);
-	}
-
-	public static Offset<IBvbChangeBoardCard> CreateIBvbChangeBoardCard(FlatBufferBuilder builder, EBvbPlayerOperationType Type = EBvbPlayerOperationType.BvbDeploy, int BoardPosIndex = 0, VectorOffset BoardPosIndexListOffset = default(VectorOffset), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(4);
-		AddBoardPosIndexList(builder, BoardPosIndexListOffset);
-		AddBoardPosIndex(builder, BoardPosIndex);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIBvbChangeBoardCard(builder);
-	}
-
-	public static void StartIBvbChangeBoardCard(FlatBufferBuilder builder)
-	{
-		builder.StartTable(4);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBvbPlayerOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddBoardPosIndex(FlatBufferBuilder builder, int boardPosIndex)
-	{
-		builder.AddInt(1, boardPosIndex, 0);
-	}
-
-	public static void AddBoardPosIndexList(FlatBufferBuilder builder, VectorOffset boardPosIndexListOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(2, boardPosIndexListOffset.Value, 0);
-	}
-
-	public static VectorOffset CreateBoardPosIndexListVector(FlatBufferBuilder builder, int[] data)
-	{
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		for (int num = data.Length - 1; num >= 0; num--)
-		{
-			builder.AddInt(data[num]);
-		}
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBoardPosIndexListVectorBlock(FlatBufferBuilder builder, int[] data)
-	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Length, 4);
-		builder.Add<int>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBoardPosIndexListVectorBlock(FlatBufferBuilder builder, ArraySegment<int> data)
-	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(4, data.Count, 4);
-		builder.Add<int>(data);
-		return builder.EndVector();
-	}
-
-	public static VectorOffset CreateBoardPosIndexListVectorBlock(FlatBufferBuilder builder, nint dataPtr, int sizeInBytes)
-	{
-		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartVector(1, sizeInBytes, 1);
-		builder.Add<int>(dataPtr, sizeInBytes);
-		return builder.EndVector();
-	}
-
-	public static void StartBoardPosIndexListVector(FlatBufferBuilder builder, int numElems)
-	{
-		builder.StartVector(4, numElems, 4);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(3, nullMask, (byte)0);
-	}
-
-	public static Offset<IBvbChangeBoardCard> EndIBvbChangeBoardCard(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbChangeBoardCard>(builder.EndTable());
-	}
-
-	public IBvbChangeBoardCardT UnPack()
-	{
-		IBvbChangeBoardCardT bvbChangeBoardCardT = new IBvbChangeBoardCardT();
-		UnPackTo(bvbChangeBoardCardT);
-		return bvbChangeBoardCardT;
-	}
-
-	public void UnPackTo(IBvbChangeBoardCardT _o)
-	{
-		_o.Type = Type;
-		_o.BoardPosIndex = BoardPosIndex;
-		_o.BoardPosIndexList = new List<int>();
-		for (int i = 0; i < BoardPosIndexListLength; i++)
-		{
-			_o.BoardPosIndexList.Add(BoardPosIndexList(i));
-		}
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IBvbChangeBoardCard> Pack(FlatBufferBuilder builder, IBvbChangeBoardCardT _o)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		VectorOffset boardPosIndexListOffset = default;
-		if (_o.BoardPosIndexList != null)
-		{
-			int[] data = _o.BoardPosIndexList.ToArray();
-			boardPosIndexListOffset = CreateBoardPosIndexListVector(builder, data);
-		}
-		return CreateIBvbChangeBoardCard(builder, _o.Type, _o.BoardPosIndex, boardPosIndexListOffset, _o.NullMask);
 	}
 }

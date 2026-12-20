@@ -13,9 +13,9 @@ public sealed class AiInformationNotify : IMessage<AiInformationNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AiBlackboardCdFieldNumber = 4;
+	public const int AiBlackboardCdFieldNumber = 2;
 
-	private static readonly FieldCodec<Int2Long> _repeated_aiBlackboardCd_codec = FieldCodec.ForMessage<Int2Long>(34u, Int2Long.Parser);
+	private static readonly FieldCodec<Int2Long> _repeated_aiBlackboardCd_codec = FieldCodec.ForMessage<Int2Long>(18u, Int2Long.Parser);
 
 	private readonly RepeatedField<Int2Long> aiBlackboardCd_ = new RepeatedField<Int2Long>();
 
@@ -160,7 +160,7 @@ public sealed class AiInformationNotify : IMessage<AiInformationNotify>, IMessag
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -48,6 +48,8 @@ public class HotPatchLog
 
 	public string player_id = "";
 
+	public int? i_need_update;
+
 	public int? i_type = 0;
 
 	public int? i_download_time = 0;

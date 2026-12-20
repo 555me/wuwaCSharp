@@ -45,5 +45,7 @@ public enum FailReason
 	[OriginalName("ClearCabinFail")]
 	ClearCabinFail,
 	[OriginalName("YuXueModeChange")]
-	YuXueModeChange
+	YuXueModeChange,
+	[OriginalName("QuestHpUnlockSwitch")]
+	QuestHpUnlockSwitch
 }

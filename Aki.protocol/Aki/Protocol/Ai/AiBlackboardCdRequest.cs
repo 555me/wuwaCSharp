@@ -13,15 +13,15 @@ public sealed class AiBlackboardCdRequest : IMessage<AiBlackboardCdRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AiBlackboardCdModifyFieldNumber = 5;
+	public const int AiBlackboardCdModifyFieldNumber = 7;
 
-	private static readonly FieldCodec<Int2Long> _repeated_aiBlackboardCdModify_codec = FieldCodec.ForMessage<Int2Long>(42u, Int2Long.Parser);
+	private static readonly FieldCodec<Int2Long> _repeated_aiBlackboardCdModify_codec = FieldCodec.ForMessage<Int2Long>(58u, Int2Long.Parser);
 
 	private readonly RepeatedField<Int2Long> aiBlackboardCdModify_ = new RepeatedField<Int2Long>();
 
-	public const int AiBlackboardCdCompleteFieldNumber = 11;
+	public const int AiBlackboardCdCompleteFieldNumber = 13;
 
-	private static readonly FieldCodec<Int2Bool> _repeated_aiBlackboardCdComplete_codec = FieldCodec.ForMessage<Int2Bool>(90u, Int2Bool.Parser);
+	private static readonly FieldCodec<Int2Bool> _repeated_aiBlackboardCdComplete_codec = FieldCodec.ForMessage<Int2Bool>(106u, Int2Bool.Parser);
 
 	private readonly RepeatedField<Int2Bool> aiBlackboardCdComplete_ = new RepeatedField<Int2Bool>();
 
@@ -184,10 +184,10 @@ public sealed class AiBlackboardCdRequest : IMessage<AiBlackboardCdRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 58u:
 				aiBlackboardCdModify_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdModify_codec);
 				break;
-			case 90u:
+			case 106u:
 				aiBlackboardCdComplete_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdComplete_codec);
 				break;
 			}

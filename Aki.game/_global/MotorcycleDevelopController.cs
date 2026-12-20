@@ -114,13 +114,13 @@ public class MotorcycleDevelopController : ControllerBase
 		EventSystem.Instance.Add<EFunctionType, bool>(EEventName.OnFunctionOpenUpdate, OnFunctionOpenUpdate);
 		EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnEnterVehicle, OnEnterVehicle);
 		EventSystem.Instance.Add<VehiclePassengerInfo, bool>(EEventName.OnLeaveVehicle, OnLeaveVehicle);
-		Net.Instance.Register((ENotifyMessageId)25272, (Action<IMessage, CallbackStatus>)OnMotorDataNotify);
-		Net.Instance.Register((ENotifyMessageId)20982, (Action<IMessage, CallbackStatus>)OnMotorExpAddNotify);
-		Net.Instance.Register((ENotifyMessageId)22808, (Action<IMessage, CallbackStatus>)OnMotorTaskInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)22342, (Action<IMessage, CallbackStatus>)OnMotorTaskUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17862, (Action<IMessage, CallbackStatus>)OnMotorTechUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)20699, (Action<IMessage, CallbackStatus>)OnMotorTechTreeUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)23811, (Action<IMessage, CallbackStatus>)OnMotorLockedTechUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)18779, (Action<IMessage, CallbackStatus>)OnMotorDataNotify);
+		Net.Instance.Register((ENotifyMessageId)16583, (Action<IMessage, CallbackStatus>)OnMotorExpAddNotify);
+		Net.Instance.Register((ENotifyMessageId)25550, (Action<IMessage, CallbackStatus>)OnMotorTaskInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)25100, (Action<IMessage, CallbackStatus>)OnMotorTaskUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20170, (Action<IMessage, CallbackStatus>)OnMotorTechUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)22130, (Action<IMessage, CallbackStatus>)OnMotorTechTreeUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)26030, (Action<IMessage, CallbackStatus>)OnMotorLockedTechUpdateNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
@@ -129,13 +129,13 @@ public class MotorcycleDevelopController : ControllerBase
 		EventSystem.Instance.Remove(EEventName.OnFunctionOpenUpdate, (Delegate)new Action<EFunctionType, bool>(OnFunctionOpenUpdate));
 		EventSystem.Instance.Remove<VehiclePassengerInfo, bool>(EEventName.OnEnterVehicle, OnEnterVehicle);
 		EventSystem.Instance.Remove<VehiclePassengerInfo, bool>(EEventName.OnLeaveVehicle, OnLeaveVehicle);
-		Net.Instance.UnRegister((ENotifyMessageId)25272);
-		Net.Instance.UnRegister((ENotifyMessageId)20982);
-		Net.Instance.UnRegister((ENotifyMessageId)22808);
-		Net.Instance.UnRegister((ENotifyMessageId)22342);
-		Net.Instance.UnRegister((ENotifyMessageId)17862);
-		Net.Instance.UnRegister((ENotifyMessageId)20699);
-		Net.Instance.UnRegister((ENotifyMessageId)23811);
+		Net.Instance.UnRegister((ENotifyMessageId)18779);
+		Net.Instance.UnRegister((ENotifyMessageId)16583);
+		Net.Instance.UnRegister((ENotifyMessageId)25550);
+		Net.Instance.UnRegister((ENotifyMessageId)25100);
+		Net.Instance.UnRegister((ENotifyMessageId)20170);
+		Net.Instance.UnRegister((ENotifyMessageId)22130);
+		Net.Instance.UnRegister((ENotifyMessageId)26030);
 	}
 
 	private void OnFunctionOpenSet(EFunctionType functionType, bool isOpen)
@@ -183,6 +183,7 @@ public class MotorcycleDevelopController : ControllerBase
 		MotorDataNotify val = (MotorDataNotify)msg;
 		MotorcycleDevelopModel.Instance.UpdateMotorInfo(val.Motor);
 		EventSystem.Instance.Emit(EEventName.MotorDevelopInfoUpdate);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 	}
 
 	private static void OnMotorExpAddNotify(IMessage? msg, CallbackStatus? _)
@@ -193,6 +194,7 @@ public class MotorcycleDevelopController : ControllerBase
 		MotorcycleDevelopModel.Instance.UpdateMotorExpAndLevel(data);
 		MotorcycleDevelopModel.Instance.CheckMotorExpChange();
 		EventSystem.Instance.Emit(EEventName.MotorDevelopInfoUpdate);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 	}
 
 	private static void OnMotorTaskInfoNotify(IMessage? msg, CallbackStatus? _)
@@ -202,6 +204,7 @@ public class MotorcycleDevelopController : ControllerBase
 		MotorTaskInfoNotify val = (MotorTaskInfoNotify)msg;
 		MotorcycleDevelopModel.Instance.UpdateAllTreeTask((IReadOnlyList<MotorTaskTreePb>)val.TaskTrees);
 		EventSystem.Instance.Emit(EEventName.MotorDevelopTaskUpdate);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 	}
 
 	private static void OnMotorTaskUpdateNotify(IMessage? msg, CallbackStatus? _)
@@ -211,6 +214,7 @@ public class MotorcycleDevelopController : ControllerBase
 		MotorTaskUpdateNotify val = (MotorTaskUpdateNotify)msg;
 		MotorcycleDevelopModel.Instance.UpdateOneTreeTask((IReadOnlyList<MotorTaskPb>)val.Task);
 		EventSystem.Instance.Emit(EEventName.MotorDevelopTaskUpdate);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 	}
 
 	private static void OnMotorTechUnlockNotify(IMessage? msg, CallbackStatus? _)
@@ -220,6 +224,7 @@ public class MotorcycleDevelopController : ControllerBase
 		MotorTechUnlockNotify val = (MotorTechUnlockNotify)msg;
 		MotorcycleDevelopModel.Instance.UnlockTechNode((IReadOnlyList<int>)val.TechId);
 		EventSystem.Instance.Emit(EEventName.MotorDevelopTechTreeUpdate, p1: true);
+		EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 	}
 
 	private static void OnMotorTechTreeUnlockNotify(IMessage? msg, CallbackStatus? _)
@@ -249,7 +254,7 @@ public class MotorcycleDevelopController : ControllerBase
 	public void RequestMotorInfo()
 	{
 		MotorInfoRequest val = MotorInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)17813, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25016, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -258,12 +263,13 @@ public class MotorcycleDevelopController : ControllerBase
 			MotorInfoResponse val2 = (MotorInfoResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22936);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27483);
 			}
 			else
 			{
 				MotorcycleDevelopModel.Instance.UpdateMotorInfo(val2.Motor);
 				EventSystem.Instance.Emit(EEventName.MotorDevelopInfoUpdate);
+				EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 				IsRequestDevelopInfo = false;
 			}
 		}), 0);
@@ -273,7 +279,7 @@ public class MotorcycleDevelopController : ControllerBase
 	{
 		MotorTechLevelUpRequest val = MotorTechLevelUpRequest.Create();
 		val.TechId = techId;
-		Net.Instance.Call((ERequestMessageId)27727, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16662, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -282,13 +288,14 @@ public class MotorcycleDevelopController : ControllerBase
 			MotorTechLevelUpResponse val2 = (MotorTechLevelUpResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15127);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22236);
 			}
 			else
 			{
 				MotorcycleDevelopModel.Instance.UpdateOneTechTree(val2.Tree);
 				ShowTechLevelUpTips(techId);
 				EventSystem.Instance.Emit(EEventName.MotorDevelopTechTreeUpdate, p1: true);
+				EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 			}
 		}), 0);
 	}
@@ -322,7 +329,7 @@ public class MotorcycleDevelopController : ControllerBase
 	{
 		MotorTechTreeSwitchRequest val = MotorTechTreeSwitchRequest.Create();
 		val.TreeId = treeId;
-		Net.Instance.Call((ERequestMessageId)25166, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22573, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -331,7 +338,7 @@ public class MotorcycleDevelopController : ControllerBase
 			MotorTechTreeSwitchResponse val2 = (MotorTechTreeSwitchResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17554);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28407);
 			}
 			else
 			{
@@ -341,6 +348,7 @@ public class MotorcycleDevelopController : ControllerBase
 				}
 				MotorcycleDevelopModel.Instance.UpdateCurTreeType(val2.TreeInUse);
 				EventSystem.Instance.Emit(EEventName.MotorDevelopTechTreeUpdate, p1: false);
+				EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 			}
 		}), 0);
 	}
@@ -348,7 +356,7 @@ public class MotorcycleDevelopController : ControllerBase
 	public void RequestMotorLevelOneKeyReward()
 	{
 		MotorLevelOneKeyRewardRequest val = MotorLevelOneKeyRewardRequest.Create();
-		Net.Instance.Call((ERequestMessageId)15900, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24916, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -357,12 +365,13 @@ public class MotorcycleDevelopController : ControllerBase
 			MotorLevelOneKeyRewardResponse val2 = (MotorLevelOneKeyRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17604);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28021);
 			}
 			else
 			{
 				MotorcycleDevelopModel.Instance.UpdateMotorRewardedMaxLevel(val2);
 				EventSystem.Instance.Emit(EEventName.MotorDevelopInfoUpdate);
+				EventSystem.Instance.Emit(EEventName.VehicleRedDotChanged);
 			}
 		}), 0);
 	}
@@ -371,7 +380,7 @@ public class MotorcycleDevelopController : ControllerBase
 	{
 		MotorTaskOneKeyRewardRequest val = MotorTaskOneKeyRewardRequest.Create();
 		val.TaskIds.Add((IEnumerable<int>)taskIds);
-		Net.Instance.Call((ERequestMessageId)27567, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23284, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -380,7 +389,7 @@ public class MotorcycleDevelopController : ControllerBase
 			MotorTaskOneKeyRewardResponse val2 = (MotorTaskOneKeyRewardResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26986);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20310);
 			}
 		}), 0);
 	}

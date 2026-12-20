@@ -21,11 +21,6 @@ public struct IOpenQteAction : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IOpenQteAction GetRootAsIOpenQteAction(ByteBuffer _bb)
 	{
 		return GetRootAsIOpenQteAction(_bb, default);
@@ -67,71 +62,5 @@ public struct IOpenQteAction : IFlatbufferObject
 	public IOpenPanelQteQte ConfigAsIOpenPanelQteQte()
 	{
 		return this.Config<IOpenPanelQteQte>().Value;
-	}
-
-	public static Offset<IOpenQteAction> CreateIOpenQteAction(FlatBufferBuilder builder, TOpenQteConfig Config_type = TOpenQteConfig.NONE, int ConfigOffset = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddConfig(builder, ConfigOffset);
-		AddConfigType(builder, Config_type);
-		return EndIOpenQteAction(builder);
-	}
-
-	public static void StartIOpenQteAction(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddConfigType(FlatBufferBuilder builder, TOpenQteConfig configType)
-	{
-		builder.AddByte(0, (byte)configType, (byte)0);
-	}
-
-	public static void AddConfig(FlatBufferBuilder builder, int configOffset)
-	{
-		builder.AddOffset(1, configOffset, 0);
-	}
-
-	public static Offset<IOpenQteAction> EndIOpenQteAction(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IOpenQteAction>(builder.EndTable());
-	}
-
-	public IOpenQteActionT UnPack()
-	{
-		IOpenQteActionT openQteActionT = new IOpenQteActionT();
-		UnPackTo(openQteActionT);
-		return openQteActionT;
-	}
-
-	public void UnPackTo(IOpenQteActionT _o)
-	{
-		_o.Config = new TOpenQteConfigUnion();
-		_o.Config.Type = ConfigType;
-		switch (ConfigType)
-		{
-		case TOpenQteConfig.IOpenLevelQte:
-			_o.Config.Value = (this.Config<IOpenLevelQte>().HasValue ? this.Config<IOpenLevelQte>().Value.UnPack() : null);
-			break;
-		case TOpenQteConfig.IOpenPanelQteQte:
-			_o.Config.Value = (this.Config<IOpenPanelQteQte>().HasValue ? this.Config<IOpenPanelQteQte>().Value.UnPack() : null);
-			break;
-		}
-	}
-
-	public static Offset<IOpenQteAction> Pack(FlatBufferBuilder builder, IOpenQteActionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		TOpenQteConfig config_type = ((_o.Config != null) ? _o.Config.Type : TOpenQteConfig.NONE);
-		int configOffset = ((_o.Config != null) ? TOpenQteConfigUnion.Pack(builder, _o.Config) : 0);
-		return CreateIOpenQteAction(builder, config_type, configOffset);
 	}
 }

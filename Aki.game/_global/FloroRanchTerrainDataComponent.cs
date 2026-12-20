@@ -12,7 +12,7 @@ public class FloroRanchTerrainDataComponent : FloroRanchEntityDataBaseComponent
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		if ((int)entityData.Type != 0)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "FloroRanchTerrainDataComponent刷新数据类型错误", new ReadOnlySpan<(string, object)>(("EntityType", (object)entityData.Type)));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "FloroRanchTerrainDataComponent刷新数据类型错误", new ReadOnlySpan<(string, object)>(("EntityType", (object)entityData.Type)));
 			return;
 		}
 		FloroRanchTerrainData floroRanchTerrain = FloroRanchModel.Instance.GetFloroRanchTerrain(entityData.Id);

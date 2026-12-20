@@ -34,6 +34,8 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 
 	private double NextPickDirectTime;
 
+	private double RandomVerticalRatio;
+
 	private Vector TmpVector = Vector.Create();
 
 	private Vector TmpOffset = Vector.Create();
@@ -49,6 +51,8 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 	private double NextTriggerTime;
 
 	private float NavigationInterval;
+
+	private AiRootMotionSuppressState RootMotionSuppressState;
 
 	public new const string __ObjectPath = "/Game/Aki/TypeScript/Game/AI/BehaviorTree/Task/TsTaskBattleWander.TsTaskBattleWander_C";
 
@@ -162,16 +166,24 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 
 	protected virtual void ReceiveExecuteAI_Implementation(AAIController? ownerController, APawn? controlledPawn)
 	{
-		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
 		InitTsVariables();
 		DistanceIndex = 4;
-		if (ownerController is TsAiController tsAiController)
+		if (!(ownerController is TsAiController tsAiController))
 		{
-			AiController aiController = tsAiController.AiController;
+			return;
+		}
+		AiController aiController = tsAiController.AiController;
+		if (aiController.CharAiDesignComp != null)
+		{
 			if (!TsWalkOff)
 			{
 				((EntityComponent)aiController.CharActorComp).Entity.GetComponent<CharacterMoveComponent>()?.SetWalkOffLedgeRecord(walkOff: false);
+			}
+			if (aiController.CharAiDesignComp.Force3DMoveAndFacing)
+			{
+				AiControllerLibrary.Apply3DMoveState(aiController.CharActorComp, ECharMoveState.Stand);
 			}
 			if (aiController.AiWanderInfos?.AiBattleWanderGroups == null || aiController.AiWanderInfos.AiBattleWanderGroups.Count == 0)
 			{
@@ -179,17 +191,17 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 				AiBase value = aiController.AiBase.Value;
 				(string, object) reference = ("AiBaseId", value.Id);
 				instance.Error((ELogModule)27, (ELogAuthor)6, "没有配置战斗游荡", new ReadOnlySpan<(string, object)>(in reference));
+				return;
 			}
-			else
-			{
-				EndTime = Time.Instance.WorldTime + aiController.AiWanderInfos.RandomBattleWanderEndTime();
-				aiController.AiWanderInfos.BattleWanderAddTime = 0f;
-				NextPickDirectTime = 0.0;
-				NextTriggerTime = 0.0;
-				NavigationInterval = 3f;
-				DistanceIndex = -1;
-				DirectIndex = EMoveDirection.None;
-			}
+			EndTime = Time.Instance.WorldTime + aiController.AiWanderInfos.RandomBattleWanderEndTime();
+			aiController.AiWanderInfos.BattleWanderAddTime = 0f;
+			NextPickDirectTime = 0.0;
+			NextTriggerTime = 0.0;
+			NavigationInterval = 3f;
+			DistanceIndex = -1;
+			DirectIndex = EMoveDirection.None;
+			RandomVerticalRatio = 0.0;
+			AiControllerLibrary.SetRootMotionSuppressed(aiController.CharActorComp, aiController.CharAiDesignComp.Force3DMoveAndFacing, ref RootMotionSuppressState);
 		}
 	}
 
@@ -220,16 +232,16 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 	{
 		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0207: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
-		//IL_022e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0243: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0146: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0276: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0290: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0295: Unknown result type (might be due to invalid IL or missing references)
 		NavigationInterval += deltaSeconds;
 		if (!(ownerController is TsAiController tsAiController))
 		{
@@ -241,7 +253,7 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 			return;
 		}
 		AiController aiController = tsAiController.AiController;
-		if (aiController.AiWanderInfos?.AiBattleWanderGroups == null || aiController.AiWanderInfos.AiBattleWanderGroups.Count == 0)
+		if (aiController.CharAiDesignComp == null || aiController.AiWanderInfos?.AiBattleWanderGroups == null || aiController.AiWanderInfos.AiBattleWanderGroups.Count == 0)
 		{
 			Finish(bSuccess: false);
 			return;
@@ -253,6 +265,8 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 		}
 		AiBattleWanderGroup wanderData = GetWanderData(aiController);
 		CharacterActorComponent charActorComp = aiController.CharActorComp;
+		bool force3DMoveAndFacing = aiController.CharAiDesignComp.Force3DMoveAndFacing;
+		AiControllerLibrary.SetRootMotionSuppressed(charActorComp, force3DMoveAndFacing, ref RootMotionSuppressState);
 		EntityHandle currentTarget = aiController.AiHateList.GetCurrentTarget();
 		if (currentTarget == null || !currentTarget.Valid)
 		{
@@ -265,30 +279,39 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 			Finish(bSuccess: false);
 			return;
 		}
+		if (force3DMoveAndFacing)
+		{
+			StopMoveToLocation(charActorComp);
+		}
 		if (Time.Instance.Now < NextTriggerTime)
 		{
-			SetInputParams(tsAiController.AiController.CharActorComp, component, wanderData);
+			SetInputParams(aiController, charActorComp, component, wanderData, force3DMoveAndFacing);
 			return;
 		}
 		NextTriggerTime = Time.Instance.Now + 500.0;
 		component.ActorLocationProxy.Subtraction(charActorComp.ActorLocationProxy, TmpOffset);
-		GravityUtils.Instance.ConvertToPlanarVectorForActor(charActorComp, TmpOffset);
+		if (!force3DMoveAndFacing)
+		{
+			GravityUtils.Instance.ConvertToPlanarVectorForActor(charActorComp, TmpOffset);
+		}
 		double num = TmpOffset.Size();
 		if (num < 1E-08)
 		{
 			charActorComp.ActorForwardProxy.Multiply(-1.0, TmpVector);
-			charActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(TmpVector));
+			charActorComp.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(TmpVector), !force3DMoveAndFacing);
 			return;
 		}
 		if (num <= (double)wanderData.DistanceRange(0))
 		{
 			DistanceIndex = 0;
 			DirectIndex = EMoveDirection.Backward;
+			RandomVerticalRatio = 0.0;
 		}
 		else if (num > (double)wanderData.DistanceRange(3))
 		{
 			DistanceIndex = 4;
 			DirectIndex = EMoveDirection.Forward;
+			RandomVerticalRatio = 0.0;
 		}
 		else if (NextPickDirectTime < Time.Instance.WorldTime)
 		{
@@ -300,7 +323,7 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 			value = wanderData.WanderTime.Value;
 			NextPickDirectTime = worldTime + instance2.GetRandomRange(num2, (double)value.Max);
 		}
-		SetInputParams(tsAiController.AiController.CharActorComp, component, wanderData);
+		SetInputParams(aiController, charActorComp, component, wanderData, force3DMoveAndFacing);
 	}
 
 	protected override void OnClear()
@@ -311,6 +334,7 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 			component?.MoveController.StopMoveToLocation("TsTaskBattleWander.OnClear");
 			LastDestination.Reset();
 			AiControllerLibrary.ClearInput(tsAiController);
+			AiControllerLibrary.RestoreRootMotion(tsAiController.AiController?.CharActorComp, ref RootMotionSuppressState);
 			if (!TsWalkOff)
 			{
 				component?.SetWalkOffLedgeRecord(walkOff: true);
@@ -324,10 +348,21 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 		return aiController.AiWanderInfos.GetCurrentBattleWander();
 	}
 
+	private static ECharMoveState ToSpeedState(int moveState)
+	{
+		return moveState switch
+		{
+			1 => ECharMoveState.Walk, 
+			2 => ECharMoveState.Run, 
+			3 => ECharMoveState.Sprint, 
+			_ => ECharMoveState.Walk, 
+		};
+	}
+
 	private bool PickDirect(AiController aiController, AiBattleWanderGroup wanderData)
 	{
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_008c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
 		EntityHandle currentTarget = aiController.AiHateList.GetCurrentTarget();
 		CharacterActorComponent charActorComp = aiController.CharActorComp;
 		if (currentTarget == null || !currentTarget.Valid)
@@ -339,26 +374,29 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 		{
 			return false;
 		}
+		CharacterAiComponent charAiDesignComp = aiController.CharAiDesignComp;
+		bool force3DMoveAndFacing = charAiDesignComp.Force3DMoveAndFacing;
 		component.ActorLocationProxy.Subtraction(charActorComp.ActorLocationProxy, TmpOffset);
-		GravityUtils.Instance.ConvertToPlanarVectorForActor(charActorComp, TmpOffset);
+		if (!force3DMoveAndFacing)
+		{
+			GravityUtils.Instance.ConvertToPlanarVectorForActor(charActorComp, TmpOffset);
+		}
 		double distance = TmpOffset.Size() - (double)charActorComp.ScaledRadius - (double)component.ScaledRadius;
 		DistanceIndex = FindDistanceIndexByDistance(wanderData, distance);
 		FindDirectByWeights(wanderData);
 		CheckNavigationAndAllyBlock(aiController, TmpOffset, distance);
-		CharacterUnifiedStateComponent component2 = ((EntityComponent)aiController.CharAiDesignComp).Entity.GetComponent<CharacterUnifiedStateComponent>();
-		if (((EntityComponent)component2).Valid)
+		ECharMoveState moveState = ((DirectIndex == EMoveDirection.None) ? ECharMoveState.Stand : ToSpeedState(TsMoveState));
+		if (force3DMoveAndFacing)
 		{
-			switch (TsMoveState)
+			RandomVerticalRatio = ((DirectIndex == EMoveDirection.None) ? 0.0 : PickRandomVerticalRatio(charAiDesignComp, charActorComp));
+			AiControllerLibrary.Apply3DMoveState(charActorComp, moveState);
+		}
+		else if (!ShouldUseStraightMove())
+		{
+			CharacterUnifiedStateComponent component2 = ((EntityComponent)charAiDesignComp).Entity.GetComponent<CharacterUnifiedStateComponent>();
+			if (((EntityComponent)component2).Valid)
 			{
-			case 1:
-				component2.SetMoveState(ECharMoveState.Walk);
-				break;
-			case 2:
-				component2.SetMoveState(ECharMoveState.Run);
-				break;
-			case 3:
-				component2.SetMoveState(ECharMoveState.Sprint);
-				break;
+				component2.SetMoveState(moveState);
 			}
 		}
 		return true;
@@ -417,13 +455,55 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 		}
 	}
 
-	private void SetInputParams(CharacterActorComponent character, CharacterActorComponent targetCharacter, AiBattleWanderGroup wanderData)
+	private void SetInputParams(AiController aiController, CharacterActorComponent character, CharacterActorComponent targetCharacter, AiBattleWanderGroup wanderData, bool force3DMoveAndFacing)
 	{
-		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+		CharacterAiComponent charAiDesignComp = aiController.CharAiDesignComp;
+		FVectorDouble actorLocation = targetCharacter.ActorLocation;
+		FVectorDouble actorLocation2 = character.ActorLocation;
+		FVectorDouble faceDirect = (ref actorLocation) - (ref actorLocation2);
+		if (DirectIndex == EMoveDirection.None)
+		{
+			AiControllerLibrary.ClearInput(aiController);
+			if (force3DMoveAndFacing)
+			{
+				AiControllerLibrary.Set3DMoveFace(character, in faceDirect, wanderData.RunTurnSpeed);
+			}
+			else if (ShouldUseStraightMove())
+			{
+				AiControllerLibrary.TurnToTarget(character, targetCharacter.ActorLocationProxy, wanderData.RunTurnSpeed);
+			}
+			return;
+		}
+		float turnSpeed = ((TsMoveState == 2) ? wanderData.RunTurnSpeed : wanderData.TurnSpeeds((int)DirectIndex));
+		if (force3DMoveAndFacing)
+		{
+			FVectorDouble inOutVector = faceDirect;
+			GravityUtils.Instance.TurnVectorByDirection3DForActor(character, ref inOutVector, DirectIndex, RandomVerticalRatio);
+			if (inOutVector.SizeSquared() > 9.99999993922529E-09)
+			{
+				inOutVector.Normalize(9.99999993922529E-09);
+			}
+			AiControllerLibrary.Apply3DMoveInput(charAiDesignComp, character, ToSpeedState(TsMoveState), in inOutVector, in faceDirect, turnSpeed);
+			return;
+		}
+		if (ShouldUseStraightMove())
+		{
+			StopMoveToLocation(character);
+			SetStraightMoveInput(character, targetCharacter, turnSpeed);
+			return;
+		}
 		targetCharacter.ActorLocationProxy.Subtraction(character.ActorLocationProxy, TmpOffset);
 		TmpDirection.DeepCopy(TmpOffset);
 		GravityUtils.Instance.TurnVectorByDirectionInGravityForActor(character, TmpOffset, DirectIndex);
-		float turnSpeed = ((TsMoveState == 2) ? wanderData.RunTurnSpeed : wanderData.TurnSpeeds((int)DirectIndex));
 		if (NavigationInterval > 3f)
 		{
 			NavigationInterval = 0f;
@@ -436,7 +516,7 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 		if (DirectIndex != EMoveDirection.None && AiControllerLibrary.NavigationBlockDirectionE(((UBTTask_BlueprintBase)this).AIOwner, character.ActorLocationProxy, character.ActorForwardProxy, DirectIndex))
 		{
 			DirectIndex = EMoveDirection.None;
-			character.ClearInput();
+			AiControllerLibrary.ClearInput(aiController);
 			return;
 		}
 		BaseMoveComponent component = ((EntityComponent)character).Entity.GetComponent<BaseMoveComponent>();
@@ -446,13 +526,55 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 			if (component2 == null || component2.MoveState != ECharMoveState.Walk)
 			{
 				AiControllerLibrary.TurnToDirect(character, TmpOffset, turnSpeed);
-				character.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(character.ActorForwardProxy));
+				character.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(character.ActorForwardProxy), clearGravityDirect: true);
 			}
 			else
 			{
+				GravityUtils.Instance.ConvertToPlanarVectorForActor(character, TmpOffset);
 				AiControllerLibrary.InputNearestDirection(character, TmpOffset, TmpQuat, TmpVector2, turnSpeed, useNearestDirection: true, TmpDirection);
 			}
 		}
+	}
+
+	private bool ShouldUseStraightMove()
+	{
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		AAIController aIOwner = ((UBTTask_BlueprintBase)this).AIOwner;
+		object obj;
+		if (aIOwner == null)
+		{
+			obj = null;
+		}
+		else
+		{
+			ACharacter character = ((AController)aIOwner).Character;
+			obj = ((character != null) ? character.CharacterMovement : null);
+		}
+		UCharacterMovementComponent val = (UCharacterMovementComponent)obj;
+		if (val == null)
+		{
+			return false;
+		}
+		if (val.MovementMode == TEnumAsByte<EMovementMode>.op_Implicit((EMovementMode)6))
+		{
+			return val.CustomMovementMode == 16;
+		}
+		return false;
+	}
+
+	private void SetStraightMoveInput(CharacterActorComponent character, CharacterActorComponent targetCharacter, float turnSpeed)
+	{
+		//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+		targetCharacter.ActorLocationProxy.Subtraction(character.ActorLocationProxy, TmpOffset);
+		GravityUtils.Instance.ConvertToPlanarVectorForActor(character, TmpOffset);
+		GravityUtils.Instance.TurnVectorByDirectionInGravityForActor(character, TmpOffset, DirectIndex);
+		if (!TmpOffset.IsNearlyZero(9.999999747378752E-05))
+		{
+			TmpOffset.Normalize(9.99999993922529E-09);
+		}
+		AiControllerLibrary.TurnToTarget(character, targetCharacter.ActorLocationProxy, turnSpeed);
+		character.SetInputDirect(OneOf<Vector, FVectorDouble, FVector>.op_Implicit(TmpOffset), clearGravityDirect: true);
 	}
 
 	private void StopMoveToLocation(CharacterActorComponent character)
@@ -489,6 +611,26 @@ public class TsTaskBattleWander : TsTaskAbortImmediatelyBase, IUnrealUObject, IU
 			FaceToPosition = (flag ? null : facingDirection),
 			ResetCondition = () => false
 		}, true, clear: false, "TsTaskBattleWander.SetMoveToLocation");
+	}
+
+	private static double PickRandomVerticalRatio(CharacterAiComponent aiComp, CharacterActorComponent character)
+	{
+		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		double num = MathUtils.Instance.GetRandomFloatNumber(-0.6f, 0.6f);
+		if (aiComp.InWater && WaterUtils.TryGetWaterSurfaceAndBottomDeltaZ(character.ActorLocation, out var surfaceDeltaZ, out var bottomDeltaZ, out var inAirVolume) && !inAirVolume)
+		{
+			float num2 = character.ScaledHalfHeight + 100f;
+			if (surfaceDeltaZ < (double)num2 && num > 0.0)
+			{
+				num = 0.0 - Math.Abs(num);
+			}
+			else if (0.0 - bottomDeltaZ < (double)num2 && num < 0.0)
+			{
+				num = Math.Abs(num);
+			}
+		}
+		return num;
 	}
 
 	public new static UClassStackOnlyPtr StaticClass()

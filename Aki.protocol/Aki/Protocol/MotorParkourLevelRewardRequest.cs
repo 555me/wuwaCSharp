@@ -13,13 +13,13 @@ public sealed class MotorParkourLevelRewardRequest : IMessage<MotorParkourLevelR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MotorParkourIdFieldNumber = 6;
+	public const int MotorParkourIdFieldNumber = 5;
 
 	private int motorParkourId_;
 
-	public const int RewardIdxsFieldNumber = 7;
+	public const int RewardIdxsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_rewardIdxs_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_rewardIdxs_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> rewardIdxs_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class MotorParkourLevelRewardRequest : IMessage<MotorParkourLevelR
 	{
 		if (MotorParkourId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(MotorParkourId);
 		}
 		rewardIdxs_.WriteTo(ref output, _repeated_rewardIdxs_codec);
@@ -205,11 +205,11 @@ public sealed class MotorParkourLevelRewardRequest : IMessage<MotorParkourLevelR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 40u:
 				MotorParkourId = input.ReadInt32();
 				break;
-			case 56u:
-			case 58u:
+			case 96u:
+			case 98u:
 				rewardIdxs_.AddEntriesFrom(ref input, _repeated_rewardIdxs_codec);
 				break;
 			}

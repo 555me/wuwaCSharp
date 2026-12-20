@@ -13,17 +13,17 @@ public sealed class BookItemUpdateNotify : IMessage<BookItemUpdateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 12;
+	public const int ActivityIdFieldNumber = 1;
 
 	private int activityId_;
 
-	public const int BrochureIdFieldNumber = 14;
+	public const int BrochureIdFieldNumber = 3;
 
 	private int brochureId_;
 
-	public const int BookItemsFieldNumber = 6;
+	public const int BookItemsFieldNumber = 2;
 
-	private static readonly FieldCodec<BookItemInfo> _repeated_bookItems_codec = FieldCodec.ForMessage<BookItemInfo>(50u, BookItemInfo.Parser);
+	private static readonly FieldCodec<BookItemInfo> _repeated_bookItems_codec = FieldCodec.ForMessage<BookItemInfo>(18u, BookItemInfo.Parser);
 
 	private readonly RepeatedField<BookItemInfo> bookItems_ = new RepeatedField<BookItemInfo>();
 
@@ -169,15 +169,15 @@ public sealed class BookItemUpdateNotify : IMessage<BookItemUpdateNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		bookItems_.WriteTo(ref output, _repeated_bookItems_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ActivityId);
 		}
+		bookItems_.WriteTo(ref output, _repeated_bookItems_codec);
 		if (BrochureId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(BrochureId);
 		}
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class BookItemUpdateNotify : IMessage<BookItemUpdateNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				bookItems_.AddEntriesFrom(ref input, _repeated_bookItems_codec);
-				break;
-			case 96u:
+			case 8u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 112u:
+			case 18u:
+				bookItems_.AddEntriesFrom(ref input, _repeated_bookItems_codec);
+				break;
+			case 24u:
 				BrochureId = input.ReadInt32();
 				break;
 			}

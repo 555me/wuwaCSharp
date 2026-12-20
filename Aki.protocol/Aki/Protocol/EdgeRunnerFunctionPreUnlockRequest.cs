@@ -11,7 +11,7 @@ public sealed class EdgeRunnerFunctionPreUnlockRequest : IMessage<EdgeRunnerFunc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FuncIdFieldNumber = 9;
+	public const int FuncIdFieldNumber = 4;
 
 	private int funcId_;
 
@@ -126,7 +126,7 @@ public sealed class EdgeRunnerFunctionPreUnlockRequest : IMessage<EdgeRunnerFunc
 	{
 		if (FuncId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(FuncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EdgeRunnerFunctionPreUnlockRequest : IMessage<EdgeRunnerFunc
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72)
+			if (num != 32)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

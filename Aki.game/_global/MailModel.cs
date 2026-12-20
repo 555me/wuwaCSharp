@@ -217,7 +217,7 @@ public class MailModel : ModelBase
 				int value = val.Count + num.GetValueOrDefault();
 				dictionary[val.Id] = value;
 			}
-			Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件数据：领取邮件奖励", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件数据：领取邮件奖励", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			SetMailStatusByStatusCode(successIdMap[key], mailInstanceById);
 		}
 		foreach (KeyValuePair<int, int> item in dictionary)
@@ -339,7 +339,7 @@ public class MailModel : ModelBase
 	{
 		if (MailMap.Count >= GetMailCapacity())
 		{
-			Log.Instance.Error((ELogModule)56, (ELogAuthor)28, "后端新增邮件时超出容量！", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)58, (ELogAuthor)28, "后端新增邮件时超出容量！", default(ReadOnlySpan<(string, object)>));
 		}
 		MakeMailInstance(mailInfo);
 		if (reloadList)
@@ -354,7 +354,7 @@ public class MailModel : ModelBase
 		{
 			if (Instance.GetMailListLength() >= Instance.GetMailCapacity())
 			{
-				Log.Instance.Error((ELogModule)56, (ELogAuthor)28, "[MailError]MailBox is fulfilled", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)58, (ELogAuthor)28, "[MailError]MailBox is fulfilled", default(ReadOnlySpan<(string, object)>));
 			}
 			PbMailInfo val = PbMailInfo.Create();
 			val.MergeFrom(mailInfo);
@@ -402,7 +402,7 @@ public class MailModel : ModelBase
 	{
 		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0076: Expected I4, but got Unknown
-		Log.Instance.Info((ELogModule)56, (ELogAuthor)28, "邮件数据：创建邮件 ", new ReadOnlySpan<(string, object)>(("mailInformation.Id", (object)mailInformation.Id)));
+		Log.Instance.Info((ELogModule)58, (ELogAuthor)28, "邮件数据：创建邮件 ", new ReadOnlySpan<(string, object)>(("mailInformation.Id", (object)mailInformation.Id)));
 		int state = mailInformation.State;
 		MailData mailData = new MailData();
 		ObjectUtils.CopyValue((object)mailInformation, (object)mailData);
@@ -433,7 +433,7 @@ public class MailModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("newMail.Id", mailData.Id);
 		buffer[1] = ("title", mailData.Title);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件数据：创建邮件成功： ", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件数据：创建邮件成功： ", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool IfNeedShowNewMail()
@@ -519,7 +519,7 @@ public class MailModel : ModelBase
 		buffer[2] = ("scanned:", flag);
 		buffer[3] = ("taken:", flag2);
 		buffer[4] = ("this.UnFinishedMailSet.length", UnFinishedMailSet?.Count);
-		instance.Info((ELogModule)56, (ELogAuthor)28, "邮件数据：邮件状态改变", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)58, (ELogAuthor)28, "邮件数据：邮件状态改变", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool CheckOpenCondition()

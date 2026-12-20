@@ -11,4 +11,6 @@ public class ICrossSceneSyncKillMonster_SetValue
 	public int EntityBundleId;
 
 	public int PosEntityId;
+
+	public IPhantomSuitDrawMonsterMechanism? MechanismType;
 }

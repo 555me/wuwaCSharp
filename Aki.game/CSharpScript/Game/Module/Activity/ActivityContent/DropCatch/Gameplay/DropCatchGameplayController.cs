@@ -48,7 +48,7 @@ public class DropCatchGameplayController : UiControllerBase
 				if (num != 0)
 				{
 					DropCatchInfoRequest val = DropCatchInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21673, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)25984, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -68,7 +68,7 @@ public class DropCatchGameplayController : UiControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 26513);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 20610);
 					}
 					else
 					{
@@ -160,7 +160,7 @@ public class DropCatchGameplayController : UiControllerBase
 		DropCatchLevelFinishRequest val = DropCatchLevelFinishRequest.Create();
 		val.DropCatchId = @params.GameplayId;
 		val.Score = (int)MathUtils.Instance.Clamp(@params.Score, 0f, 2.1474836E+09f);
-		Net.Instance.Call((ERequestMessageId)23994, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29223, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -171,7 +171,7 @@ public class DropCatchGameplayController : UiControllerBase
 			{
 				if ((int)val2.Error != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 23994);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Error, 29223);
 				}
 				successCallback();
 			}

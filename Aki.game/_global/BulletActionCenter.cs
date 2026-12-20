@@ -56,7 +56,7 @@ public class BulletActionCenter
 
 	private void InitActions()
 	{
-		BulletActionContainerList = new BulletActionContainer[20];
+		BulletActionContainerList = new BulletActionContainer[21];
 		InitAction(EBulletAction.Test, typeof(BulletActionInfoSimple), typeof(BulletActionTest));
 		InitAction(EBulletAction.InitBullet, typeof(BulletActionInfoSimple), typeof(BulletActionInitBullet));
 		InitAction(EBulletAction.InitHit, typeof(BulletActionInfoSimple), typeof(BulletActionInitHit));
@@ -77,6 +77,7 @@ public class BulletActionCenter
 		InitAction(EBulletAction.DelayDestroyBullet, typeof(BulletActionInfoDelayDestroyBullet), typeof(BulletActionDelayDestroyBullet), isPersistentAction: true);
 		InitAction(EBulletAction.SceneInteract, typeof(BulletActionInfoSimple), typeof(BulletActionSceneInteract), isPersistentAction: true);
 		InitAction(EBulletAction.UpdateKfc, typeof(BulletActionInfoSimple), typeof(BulletActionUpdateKfc), isPersistentAction: true);
+		InitAction(EBulletAction.DestroyOnReachDest, typeof(BulletActionInfoSimple), typeof(BulletActionDestroyOnReachDest), isPersistentAction: true);
 	}
 
 	private void InitAction(EBulletAction type, Type actionInfoClass, Type actionClass, bool isPersistentAction = false)

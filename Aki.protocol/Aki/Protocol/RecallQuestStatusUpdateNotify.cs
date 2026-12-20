@@ -11,11 +11,11 @@ public sealed class RecallQuestStatusUpdateNotify : IMessage<RecallQuestStatusUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallQuestIdFieldNumber = 13;
+	public const int RecallQuestIdFieldNumber = 5;
 
 	private int recallQuestId_;
 
-	public const int StatusFieldNumber = 9;
+	public const int StatusFieldNumber = 10;
 
 	private RecallQuestStatus status_;
 
@@ -151,15 +151,15 @@ public sealed class RecallQuestStatusUpdateNotify : IMessage<RecallQuestStatusUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Status != RecallQuestStatus.InActive)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteEnum((int)Status);
-		}
 		if (RecallQuestId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(RecallQuestId);
+		}
+		if (Status != RecallQuestStatus.InActive)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteEnum((int)Status);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class RecallQuestStatusUpdateNotify : IMessage<RecallQuestStatusUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				Status = (RecallQuestStatus)input.ReadEnum();
-				break;
-			case 104u:
+			case 40u:
 				RecallQuestId = input.ReadInt32();
+				break;
+			case 80u:
+				Status = (RecallQuestStatus)input.ReadEnum();
 				break;
 			}
 		}

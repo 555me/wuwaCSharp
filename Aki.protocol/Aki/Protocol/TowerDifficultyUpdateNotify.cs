@@ -13,9 +13,9 @@ public sealed class TowerDifficultyUpdateNotify : IMessage<TowerDifficultyUpdate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TowerDifficultiesFieldNumber = 15;
+	public const int TowerDifficultiesFieldNumber = 1;
 
-	private static readonly FieldCodec<TowerDifficultyPb> _repeated_towerDifficulties_codec = FieldCodec.ForMessage<TowerDifficultyPb>(122u, TowerDifficultyPb.Parser);
+	private static readonly FieldCodec<TowerDifficultyPb> _repeated_towerDifficulties_codec = FieldCodec.ForMessage<TowerDifficultyPb>(10u, TowerDifficultyPb.Parser);
 
 	private readonly RepeatedField<TowerDifficultyPb> towerDifficulties_ = new RepeatedField<TowerDifficultyPb>();
 
@@ -160,7 +160,7 @@ public sealed class TowerDifficultyUpdateNotify : IMessage<TowerDifficultyUpdate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 122)
+			if (num != 10)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

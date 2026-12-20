@@ -44,7 +44,7 @@ public class ItemHintPanel<T, TData> : UiPanelBase where T : ItemHintItemBase<TD
 	{
 		if (!CheckNext())
 		{
-			Log.Instance.Warn((ELogModule)53, (ELogAuthor)8, "进包列表为空, 但打开了界面!", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)55, (ELogAuthor)8, "进包列表为空, 但打开了界面!", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UUIItem? item = GetItem(0);

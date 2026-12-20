@@ -32,6 +32,12 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 
 	private readonly RepeatedField<RoleSaveInfo> roleSaveInfos_ = new RepeatedField<RoleSaveInfo>();
 
+	public const int BurnRoleIdsFieldNumber = 5;
+
+	private static readonly FieldCodec<int> _repeated_burnRoleIds_codec = FieldCodec.ForInt32(42u);
+
+	private readonly RepeatedField<int> burnRoleIds_ = new RepeatedField<int>();
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageDescriptor Descriptor => null;
@@ -76,6 +82,10 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 	[GeneratedCode("protoc", null)]
 	public RepeatedField<RoleSaveInfo> RoleSaveInfos => roleSaveInfos_;
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public RepeatedField<int> BurnRoleIds => burnRoleIds_;
+
 	public static NewTowerCycleStartParam Create()
 	{
 		return new NewTowerCycleStartParam();
@@ -96,6 +106,7 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 		index_ = other.index_;
 		buffIds_ = other.buffIds_.Clone();
 		roleSaveInfos_ = other.roleSaveInfos_.Clone();
+		burnRoleIds_ = other.burnRoleIds_.Clone();
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -141,6 +152,10 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 		{
 			return false;
 		}
+		if (!burnRoleIds_.Equals(other.burnRoleIds_))
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -159,6 +174,7 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 		}
 		num ^= ((object)buffIds_).GetHashCode();
 		num ^= ((object)roleSaveInfos_).GetHashCode();
+		num ^= ((object)burnRoleIds_).GetHashCode();
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -196,6 +212,7 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 		}
 		buffIds_.WriteTo(ref output, _repeated_buffIds_codec);
 		roleSaveInfos_.WriteTo(ref output, _repeated_roleSaveInfos_codec);
+		burnRoleIds_.WriteTo(ref output, _repeated_burnRoleIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -217,6 +234,7 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 		}
 		num += buffIds_.CalculateSize(_repeated_buffIds_codec);
 		num += roleSaveInfos_.CalculateSize(_repeated_roleSaveInfos_codec);
+		num += burnRoleIds_.CalculateSize(_repeated_burnRoleIds_codec);
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -240,6 +258,7 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 			}
 			buffIds_.Add((IEnumerable<int>)other.buffIds_);
 			roleSaveInfos_.Add((IEnumerable<RoleSaveInfo>)other.roleSaveInfos_);
+			burnRoleIds_.Add((IEnumerable<int>)other.burnRoleIds_);
 			_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 		}
 	}
@@ -275,6 +294,10 @@ public sealed class NewTowerCycleStartParam : IMessage<NewTowerCycleStartParam>,
 				break;
 			case 34u:
 				roleSaveInfos_.AddEntriesFrom(ref input, _repeated_roleSaveInfos_codec);
+				break;
+			case 40u:
+			case 42u:
+				burnRoleIds_.AddEntriesFrom(ref input, _repeated_burnRoleIds_codec);
 				break;
 			}
 		}

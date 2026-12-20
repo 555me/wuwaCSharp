@@ -152,7 +152,7 @@ public class QuestItem : UiPanelBase
 		Quest quest = QuestNewModel.Instance.GetQuest(QuestId);
 		if (quest == null)
 		{
-			Log.Instance.Error((ELogModule)104, (ELogAuthor)19, "任务界面任务Item更新时找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)QuestId)));
+			Log.Instance.Error((ELogModule)106, (ELogAuthor)19, "任务界面任务Item更新时找不到任务", new ReadOnlySpan<(string, object)>(("任务Id", (object)QuestId)));
 			return;
 		}
 		TreeId = quest.TreeId.GetValueOrDefault();
@@ -568,7 +568,7 @@ public class QuestItem : UiPanelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("questId", quest.Id);
 			buffer[1] = ("TagId", num);
-			instance.Error((ELogModule)104, (ELogAuthor)19, "找不到任务标签配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)106, (ELogAuthor)19, "找不到任务标签配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		UUIText tagText = GetText(13);

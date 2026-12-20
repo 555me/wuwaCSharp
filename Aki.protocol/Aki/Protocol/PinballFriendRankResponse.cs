@@ -13,17 +13,17 @@ public sealed class PinballFriendRankResponse : IMessage<PinballFriendRankRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 4;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int RankDataFieldNumber = 5;
+	public const int RankDataFieldNumber = 10;
 
-	private static readonly FieldCodec<PinballRankData> _repeated_rankData_codec = FieldCodec.ForMessage<PinballRankData>(42u, PinballRankData.Parser);
+	private static readonly FieldCodec<PinballRankData> _repeated_rankData_codec = FieldCodec.ForMessage<PinballRankData>(82u, PinballRankData.Parser);
 
 	private readonly RepeatedField<PinballRankData> rankData_ = new RepeatedField<PinballRankData>();
 
-	public const int PlayerSelfFieldNumber = 11;
+	public const int PlayerSelfFieldNumber = 13;
 
 	private PinballRankData playerSelf_;
 
@@ -169,15 +169,15 @@ public sealed class PinballFriendRankResponse : IMessage<PinballFriendRankRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		rankData_.WriteTo(ref output, _repeated_rankData_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
-		rankData_.WriteTo(ref output, _repeated_rankData_codec);
 		if (playerSelf_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)PlayerSelf);
 		}
 		if (_unknownFields != null)
@@ -250,13 +250,13 @@ public sealed class PinballFriendRankResponse : IMessage<PinballFriendRankRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 42u:
+			case 82u:
 				rankData_.AddEntriesFrom(ref input, _repeated_rankData_codec);
 				break;
-			case 90u:
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
 				if (playerSelf_ == null)
 				{
 					PlayerSelf = new PinballRankData();

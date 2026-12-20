@@ -13,13 +13,13 @@ public sealed class InitRangeRequest : IMessage<InitRangeRequest>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RangeEntityIdFieldNumber = 4;
+	public const int RangeEntityIdFieldNumber = 7;
 
 	private long rangeEntityId_;
 
-	public const int InRangeEntityIdsFieldNumber = 8;
+	public const int InRangeEntityIdsFieldNumber = 6;
 
-	private static readonly FieldCodec<long> _repeated_inRangeEntityIds_codec = FieldCodec.ForInt64(66u);
+	private static readonly FieldCodec<long> _repeated_inRangeEntityIds_codec = FieldCodec.ForInt64(50u);
 
 	private readonly RepeatedField<long> inRangeEntityIds_ = new RepeatedField<long>();
 
@@ -169,12 +169,12 @@ public sealed class InitRangeRequest : IMessage<InitRangeRequest>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		inRangeEntityIds_.WriteTo(ref output, _repeated_inRangeEntityIds_codec);
 		if (RangeEntityId != 0L)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(RangeEntityId);
 		}
-		inRangeEntityIds_.WriteTo(ref output, _repeated_inRangeEntityIds_codec);
 		if (IsPlayerInRange)
 		{
 			output.WriteRawTag((byte)80);
@@ -245,12 +245,12 @@ public sealed class InitRangeRequest : IMessage<InitRangeRequest>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				RangeEntityId = input.ReadInt64();
-				break;
-			case 64u:
-			case 66u:
+			case 48u:
+			case 50u:
 				inRangeEntityIds_.AddEntriesFrom(ref input, _repeated_inRangeEntityIds_codec);
+				break;
+			case 56u:
+				RangeEntityId = input.ReadInt64();
 				break;
 			case 80u:
 				IsPlayerInRange = input.ReadBool();

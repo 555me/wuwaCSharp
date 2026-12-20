@@ -11,7 +11,7 @@ public sealed class EntityBattleInfoRequest : IMessage<EntityBattleInfoRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
@@ -126,7 +126,7 @@ public sealed class EntityBattleInfoRequest : IMessage<EntityBattleInfoRequest>,
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)64);
 			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class EntityBattleInfoRequest : IMessage<EntityBattleInfoRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

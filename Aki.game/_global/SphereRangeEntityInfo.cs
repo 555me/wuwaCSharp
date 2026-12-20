@@ -18,6 +18,25 @@ public class SphereRangeEntityInfo : RangeEntityInfo
 		NoRotation = true;
 	}
 
+	public SphereRangeEntityInfo(ISphereTriggerShape config, in FTransformDouble rootTransform)
+		: this(config, (ITransform?)null)
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
+		FVectorDouble val = Transform.GetLocation().ToUeVector(false);
+		val = (ref val) + (ref rootTransform.Translation);
+		Transform.SetLocation((IVector)(object)val);
+	}
+
+	public SphereRangeEntityInfo(Vector center, float radius)
+		: base((ETriggerShape)1, center)
+	{
+		Radius = radius;
+	}
+
 	public override bool IsInRange(Vector sample)
 	{
 		InverseTransformNoScale(sample, RangeEntityInfo.TmpVector3);

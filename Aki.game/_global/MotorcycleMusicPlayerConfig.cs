@@ -64,6 +64,16 @@ public class MotorcycleMusicPlayerConfig : ConfigBase
 		return (int)Math.Round((ConfigCommonParamById.GetFloatConfig("MotorMusicUnlockTipTime") ?? 3f) * 1000f);
 	}
 
+	public int GetInterruptDelay()
+	{
+		return (int)Math.Round(ConfigCommonParamById.GetFloatConfig("MotorMusicInterruptDelay").GetValueOrDefault() * 1000f);
+	}
+
+	public int GetRestartDelay()
+	{
+		return (int)Math.Round(ConfigCommonParamById.GetFloatConfig("MotorMusicRestartDelay").GetValueOrDefault() * 1000f);
+	}
+
 	public int GetRestartFadeInTime()
 	{
 		return (int)Math.Round((ConfigCommonParamById.GetFloatConfig("MotorMusicRestartFadein") ?? 1f) * 1000f);

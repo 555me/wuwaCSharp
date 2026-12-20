@@ -14,6 +14,7 @@ public static class EHitBulletTypeExtensions
 			EHitBulletType.FixedBulletId => "FixedBulletId", 
 			EHitBulletType.AllCharacterAttack => "AllCharacterAttack", 
 			EHitBulletType.PlayerOrThrenodianAttack => "PlayerOrThrenodianAttack", 
+			EHitBulletType.MechaAttack => "MechaAttack", 
 			_ => value.ToString(), 
 		};
 	}
@@ -54,6 +55,9 @@ public static class EHitBulletTypeExtensions
 		case "PlayerOrThrenodianAttack":
 			value = EHitBulletType.PlayerOrThrenodianAttack;
 			return true;
+		case "MechaAttack":
+			value = EHitBulletType.MechaAttack;
+			return true;
 		default:
 			value = EHitBulletType.OnlyDropAttack;
 			return false;
@@ -62,24 +66,25 @@ public static class EHitBulletTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[6] { "OnlyDropAttack", "CrystalAttack", "PlayerAttack", "FixedBulletId", "AllCharacterAttack", "PlayerOrThrenodianAttack" };
+		return new string[7] { "OnlyDropAttack", "CrystalAttack", "PlayerAttack", "FixedBulletId", "AllCharacterAttack", "PlayerOrThrenodianAttack", "MechaAttack" };
 	}
 
 	public static EHitBulletType[] GetValues()
 	{
-		return new EHitBulletType[6]
+		return new EHitBulletType[7]
 		{
 			EHitBulletType.OnlyDropAttack,
 			EHitBulletType.CrystalAttack,
 			EHitBulletType.PlayerAttack,
 			EHitBulletType.FixedBulletId,
 			EHitBulletType.AllCharacterAttack,
-			EHitBulletType.PlayerOrThrenodianAttack
+			EHitBulletType.PlayerOrThrenodianAttack,
+			EHitBulletType.MechaAttack
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[6] { "OnlyDropAttack", "CrystalAttack", "PlayerAttack", "FixedBulletId", "AllCharacterAttack", "PlayerOrThrenodianAttack" };
+		return new string[7] { "OnlyDropAttack", "CrystalAttack", "PlayerAttack", "FixedBulletId", "AllCharacterAttack", "PlayerOrThrenodianAttack", "MechaAttack" };
 	}
 }

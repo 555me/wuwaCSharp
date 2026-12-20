@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct SurvivorsWeaponEvolve : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? ConditionArgsCache;
+	private Dictionary<int, int>? ConditionArgsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -236,13 +235,7 @@ public struct SurvivorsWeaponEvolve : IFlatbufferObject
 	{
 		if (ConditionArgsCache == null)
 		{
-			ConditionArgsCache = ConditionArgsIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			ConditionArgsCache = ConditionArgsIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetConditionArgsFrozenDict()
-	{
-		EnsureConditionArgsCacheIfNeeded();
-		return ConditionArgsCache;
 	}
 }

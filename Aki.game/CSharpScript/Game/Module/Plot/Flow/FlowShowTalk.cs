@@ -534,7 +534,7 @@ public class FlowShowTalk
 					{
 						PlotModel.Instance.PlotTemplate.StopLevelDMouthAnim();
 					}
-					Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowShowTalk][Subtitle] 字幕显示", new ReadOnlySpan<(string, object)>(("id", (object)talkItem.Id)));
+					Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowShowTalk][Subtitle] 字幕显示", new ReadOnlySpan<(string, object)>(("id", (object)talkItem.Id)));
 					flowShowTalk.Context.CurTalkId = talkItem.Id;
 					flowShowTalk.Context.CurOptionId = -1;
 					flowShowTalk.CurTalkSubtitleEnd = false;
@@ -1137,7 +1137,7 @@ public class FlowShowTalk
 				buffer[1] = ("HasConfig", config != null);
 				instance.LogError("HandleShowTalkItemEnd 在 IsShowCompleted==false 时被调用，展示流程可能被提前打断", buffer);
 			}
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowShowTalk][Subtitle] 字幕完成", new ReadOnlySpan<(string, object)>(("id", (object)val.Id)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowShowTalk][Subtitle] 字幕完成", new ReadOnlySpan<(string, object)>(("id", (object)val.Id)));
 			CurTalkSubtitleEnd = true;
 			CurTalkItem = null;
 			PlotController.Instance.PlotViewManager.OnSubmitSubtitle();
@@ -1193,7 +1193,7 @@ public class FlowShowTalk
 		if (Context?.CurShowTalk != null && Context.CurOptionId == -1 && CurOptionShowing)
 		{
 			LastSelectedOption = true;
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)27, "[FlowShowTalk][Subtitle] 选择选项", new ReadOnlySpan<(string, object)>(("index", (object)optionId)));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)27, "[FlowShowTalk][Subtitle] 选择选项", new ReadOnlySpan<(string, object)>(("index", (object)optionId)));
 			Context.CurOptionId = optionId;
 			CurOptionShowing = false;
 			PlotController.Instance.PlotViewManager.OnSelectedOptions();

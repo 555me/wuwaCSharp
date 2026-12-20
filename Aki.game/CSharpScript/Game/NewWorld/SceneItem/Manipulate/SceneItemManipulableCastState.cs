@@ -126,7 +126,7 @@ public class SceneItemManipulableCastState : SceneItemManipulableBaseState
 					TimerHandle val = TimerSystem.Instance.Delay((TTimerAction)RemoveCueFunc, num4 * (float)TimeUtil.Instance.InverseMillisecond, (Stat)null, (string)null, true, 1f);
 					if (val == null)
 					{
-						Log.Instance.Error((ELogModule)74, (ELogAuthor)32, "创建TimerHandle失败", new ReadOnlySpan<(string, object)>(("CueId", (object)num3)));
+						Log.Instance.Error((ELogModule)76, (ELogAuthor)32, "创建TimerHandle失败", new ReadOnlySpan<(string, object)>(("CueId", (object)num3)));
 						CueComp.RemoveCueByHandle(cueHandleId);
 					}
 					else

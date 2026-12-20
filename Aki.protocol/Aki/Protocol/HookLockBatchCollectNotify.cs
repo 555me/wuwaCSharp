@@ -13,17 +13,17 @@ public sealed class HookLockBatchCollectNotify : IMessage<HookLockBatchCollectNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 13;
+	public const int PlayerIdFieldNumber = 6;
 
 	private int playerId_;
 
-	public const int EntityConfigIdFieldNumber = 14;
+	public const int EntityConfigIdFieldNumber = 15;
 
 	private int entityConfigId_;
 
-	public const int SuccessConfigIdsFieldNumber = 11;
+	public const int SuccessConfigIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_successConfigIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_successConfigIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> successConfigIds_ = new RepeatedField<int>();
 
@@ -169,15 +169,15 @@ public sealed class HookLockBatchCollectNotify : IMessage<HookLockBatchCollectNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		successConfigIds_.WriteTo(ref output, _repeated_successConfigIds_codec);
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(PlayerId);
 		}
+		successConfigIds_.WriteTo(ref output, _repeated_successConfigIds_codec);
 		if (EntityConfigId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(EntityConfigId);
 		}
 		if (_unknownFields != null)
@@ -245,14 +245,14 @@ public sealed class HookLockBatchCollectNotify : IMessage<HookLockBatchCollectNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-			case 90u:
-				successConfigIds_.AddEntriesFrom(ref input, _repeated_successConfigIds_codec);
-				break;
-			case 104u:
+			case 48u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
+			case 98u:
+				successConfigIds_.AddEntriesFrom(ref input, _repeated_successConfigIds_codec);
+				break;
+			case 120u:
 				EntityConfigId = input.ReadInt32();
 				break;
 			}

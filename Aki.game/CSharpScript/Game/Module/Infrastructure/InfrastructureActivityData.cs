@@ -15,7 +15,7 @@ public class InfrastructureActivityData : ActivityBaseData
 		InfrThemeActivityPb infrThemeActivityPb = data.InfrThemeActivityPb;
 		if (infrThemeActivityPb == null)
 		{
-			Log.Instance.Error((ELogModule)302, (ELogAuthor)87, "InfrastructureActivityData初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)305, (ELogAuthor)87, "InfrastructureActivityData初始化 无效activityInfo", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -28,7 +28,7 @@ public class InfrastructureActivityData : ActivityBaseData
 		InfrThemeActivityPb infrThemeActivityPb = data.InfrThemeActivityPb;
 		if (infrThemeActivityPb == null)
 		{
-			Log.Instance.Error((ELogModule)302, (ELogAuthor)87, "InfrastructureActivityDataPhrase 无效activityInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)305, (ELogAuthor)87, "InfrastructureActivityDataPhrase 无效activityInfo", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

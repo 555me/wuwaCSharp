@@ -25,7 +25,7 @@ public class CharExtraMesh : CharRenderBase
 			USkeletalMeshComponent skeletalMeshComponent = RenderComponent.GetSkeletalMeshComponent(RenderConfig.MaterialControlBodyCaseArray[0]);
 			if (skeletalMeshComponent == null)
 			{
-				Log.Instance.Error((ELogModule)75, (ELogAuthor)26, "EnsureExtraMesh未找到源骨骼网格体组件", new ReadOnlySpan<(string, object)>(("SourceSkeletalName", (object)sourceSkeletalName)));
+				Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "EnsureExtraMesh未找到源骨骼网格体组件", new ReadOnlySpan<(string, object)>(("SourceSkeletalName", (object)sourceSkeletalName)));
 				return;
 			}
 			string text = RenderConfig.GenerateExtraMeshName(sourceSkeletalName);
@@ -44,7 +44,7 @@ public class CharExtraMesh : CharRenderBase
 	{
 		if (!ExtraMeshes.ContainsKey(sourceSkeletalName))
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)26, "找不到ExtraMesh", new ReadOnlySpan<(string, object)>(("SourceSkeletalName", (object)sourceSkeletalName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "找不到ExtraMesh", new ReadOnlySpan<(string, object)>(("SourceSkeletalName", (object)sourceSkeletalName)));
 		}
 		else
 		{
@@ -56,7 +56,7 @@ public class CharExtraMesh : CharRenderBase
 	{
 		if (!ExtraMeshes.ContainsKey(sourceSkeletalName))
 		{
-			Log.Instance.Error((ELogModule)75, (ELogAuthor)26, "找不到ExtraMesh", new ReadOnlySpan<(string, object)>(("SourceSkeletalName", (object)sourceSkeletalName)));
+			Log.Instance.Error((ELogModule)77, (ELogAuthor)26, "找不到ExtraMesh", new ReadOnlySpan<(string, object)>(("SourceSkeletalName", (object)sourceSkeletalName)));
 		}
 		else
 		{

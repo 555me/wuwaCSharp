@@ -5,7 +5,7 @@ using CSharpScript.Game.LevelGamePlay;
 
 namespace CSharpScript.Game.NewWorld.Character.Common.Component.Move.AttachMove;
 
-public class AttachMoveLogic
+public class AttachMoveLogic : IMoveLogic
 {
 	protected bool InState;
 
@@ -16,6 +16,10 @@ public class AttachMoveLogic
 	protected BaseTagComponent? TagComp;
 
 	protected FollowerAttachHelper? AttachHelper;
+
+	public Action? OnStopped { get; set; }
+
+	public bool IsRunning => IsMoving();
 
 	public virtual bool IsMoving()
 	{
@@ -46,6 +50,9 @@ public class AttachMoveLogic
 			AttachHelper = null;
 			Action? exitCallback = ExitCallback;
 			ExitCallback = null;
+			Action? onStopped = OnStopped;
+			OnStopped = null;
+			onStopped?.Invoke();
 			exitCallback?.Invoke();
 		}
 	}
@@ -74,21 +81,21 @@ public class AttachMoveLogic
 		InState = true;
 		Log instance = Log.Instance;
 		(string, object) reference = ("PbDataId", entity.GetComponent<CharacterActorComponent>()?.CreatureData.GetPbDataId());
-		instance.Info((ELogModule)83, (ELogAuthor)43, "[AttachMove] PrepareAttachMove", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)85, (ELogAuthor)43, "[AttachMove] PrepareAttachMove", new ReadOnlySpan<(string, object)>(in reference));
 	}
 
 	protected bool ExecuteAttach(Entity entity, CharacterActorComponent leader)
 	{
 		if (Params == null)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove] ExecuteAttach 未 Prepare", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove] ExecuteAttach 未 Prepare", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		AttachHelper = new FollowerAttachHelper();
 		AttachHelper.Init(entity);
 		if (!AttachHelper.AttachToLeader(leader, Params.AttachSocket, Params.AttachTransform))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove] ExecuteAttach Attach 失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove] ExecuteAttach Attach 失败", default(ReadOnlySpan<(string, object)>));
 			RemoveTags(TagComp, Params.GameplayTagList);
 			AttachHelper = null;
 			Params = null;
@@ -98,7 +105,7 @@ public class AttachMoveLogic
 		}
 		Log instance = Log.Instance;
 		(string, object) reference = ("PbDataId", entity.GetComponent<CharacterActorComponent>()?.CreatureData.GetPbDataId());
-		instance.Info((ELogModule)83, (ELogAuthor)43, "[AttachMove] ExecuteAttach", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)85, (ELogAuthor)43, "[AttachMove] ExecuteAttach", new ReadOnlySpan<(string, object)>(in reference));
 		return true;
 	}
 
@@ -146,7 +153,7 @@ public class AttachMoveLogic
 	{
 		if (tagComp == null)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)43, "[AttachMove] SetOnlyTag tagComp 无效", new ReadOnlySpan<(string, object)>(("Context", (object)context)));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)43, "[AttachMove] SetOnlyTag tagComp 无效", new ReadOnlySpan<(string, object)>(("Context", (object)context)));
 		}
 		else if (add && !tagComp.HasTag(tagId))
 		{

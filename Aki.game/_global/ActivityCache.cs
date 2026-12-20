@@ -56,7 +56,7 @@ public class ActivityCache
 			buffer[2] = ("key3", key3);
 			buffer[3] = ("wideKey", num);
 			buffer[4] = ("wrappedKey", (int)num);
-			instance.Warn((ELogModule)199, (ELogAuthor)38, "GetCacheKey 结果超出int32范围，key会回绕并可能与其它key冲突，请检查key1/key2/key3的取值范围", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)202, (ELogAuthor)38, "GetCacheKey 结果超出int32范围，key会回绕并可能与其它key冲突，请检查key1/key2/key3的取值范围", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return key1 * 100000 + key2 * 1000 + key3 * 100;
 	}

@@ -11,7 +11,7 @@ public sealed class BirthDayRewardRequest : IMessage<BirthDayRewardRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int YearIdFieldNumber = 15;
+	public const int YearIdFieldNumber = 12;
 
 	private int yearId_;
 
@@ -126,7 +126,7 @@ public sealed class BirthDayRewardRequest : IMessage<BirthDayRewardRequest>, IMe
 	{
 		if (YearId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(YearId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BirthDayRewardRequest : IMessage<BirthDayRewardRequest>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

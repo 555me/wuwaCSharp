@@ -11,15 +11,15 @@ public sealed class AwakeDynamicPortalRequest : IMessage<AwakeDynamicPortalReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 7;
+	public const int EntityIdFieldNumber = 6;
 
 	private long entityId_;
 
-	public const int IsAwakeFieldNumber = 5;
+	public const int IsAwakeFieldNumber = 9;
 
 	private bool isAwake_;
 
-	public const int BulletIdFieldNumber = 1;
+	public const int BulletIdFieldNumber = 4;
 
 	private int bulletId_;
 
@@ -180,18 +180,18 @@ public sealed class AwakeDynamicPortalRequest : IMessage<AwakeDynamicPortalReque
 	{
 		if (BulletId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(BulletId);
-		}
-		if (IsAwake)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteBool(IsAwake);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(EntityId);
+		}
+		if (IsAwake)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteBool(IsAwake);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class AwakeDynamicPortalRequest : IMessage<AwakeDynamicPortalReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 32u:
 				BulletId = input.ReadInt32();
 				break;
-			case 40u:
-				IsAwake = input.ReadBool();
-				break;
-			case 56u:
+			case 48u:
 				EntityId = input.ReadInt64();
+				break;
+			case 72u:
+				IsAwake = input.ReadBool();
 				break;
 			}
 		}

@@ -108,7 +108,7 @@ public class QteHourglassView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				FloatCurve val2 = ((result2 == null) ? ((FloatCurve)null) : new FloatCurve(result2));
 				if (val2 == null)
 				{
-					Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "[QteHourglassView] Trail曲线加载失败", new ReadOnlySpan<(string, object)>(("CurvePath", (object)curvePath)));
+					Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "[QteHourglassView] Trail曲线加载失败", new ReadOnlySpan<(string, object)>(("CurvePath", (object)curvePath)));
 				}
 				qteHourglassView.TrailCurveCache[curvePath] = val2;
 				result = val2;
@@ -211,7 +211,7 @@ public class QteHourglassView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 					}
 					goto IL_0156;
 				}
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)30, "[QteHourglassView] 配置不合法", new ReadOnlySpan<(string, object)>(("QteConfigs", (object)list)));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)30, "[QteHourglassView] 配置不合法", new ReadOnlySpan<(string, object)>(("QteConfigs", (object)list)));
 				qteHourglassView.State = EHourglassState.Ended;
 				qteHourglassView.LastHide = true;
 				qteHourglassView.CloseMe();
@@ -588,7 +588,7 @@ public class QteHourglassView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		int currentQteIndex = GetCurrentQteIndex();
 		if (currentQteIndex < 0 || currentQteIndex >= QteConfigs.Count)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "[QteHourglassView] QTE索引越界", new ReadOnlySpan<(string, object)>(("QteIndex", (object)currentQteIndex)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "[QteHourglassView] QTE索引越界", new ReadOnlySpan<(string, object)>(("QteIndex", (object)currentQteIndex)));
 			HandleQteSuccess(null);
 			return;
 		}
@@ -596,7 +596,7 @@ public class QteHourglassView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		CommonQteContextBase commonQteContextBase = CommonQteController.Instance.StartQte(qteId);
 		if (commonQteContextBase == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "[QteHourglassView] 启动QTE失败", new ReadOnlySpan<(string, object)>(("QteId", (object)qteId)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "[QteHourglassView] 启动QTE失败", new ReadOnlySpan<(string, object)>(("QteId", (object)qteId)));
 			HandleQteSuccess(null);
 		}
 		else
@@ -702,7 +702,7 @@ public class QteHourglassView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		IQteHourglassConfig val = ((currentQteIndex >= 0 && currentQteIndex < QteConfigs.Count) ? QteConfigs[currentQteIndex] : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)27, "[QteHourglassView] QTE配置不存在", new ReadOnlySpan<(string, object)>(("QteIndex", (object)currentQteIndex)));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)27, "[QteHourglassView] QTE配置不存在", new ReadOnlySpan<(string, object)>(("QteIndex", (object)currentQteIndex)));
 		}
 		else if (!AutoStartQte || completedInfo.HandleId == ActiveQteHandleId)
 		{

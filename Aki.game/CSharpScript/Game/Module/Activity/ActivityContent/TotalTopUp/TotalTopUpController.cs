@@ -71,7 +71,7 @@ public class TotalTopUpController : ActivityControllerBase
 					TotalTopUpUtil.Debug("发送请求更新积分信息", default(ReadOnlySpan<(string, object)>));
 					TotalTopUpScoreInfoRequest val2 = TotalTopUpScoreInfoRequest.Create();
 					val2.ActivityId = _003CactId_003E5__3;
-					val = Net.Instance.CallAsync((ERequestMessageId)18368, (IMessage)(object)val2, timeoutMs).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)29365, (IMessage)(object)val2, timeoutMs).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -91,7 +91,7 @@ public class TotalTopUpController : ActivityControllerBase
 					buffer[0] = ("ActivityId", _003CactId_003E5__3);
 					buffer[1] = ("ErrorCode", ((object)((val3 != null) ? new Nullable(val3.ErrorCode) : ((Nullable)null))) ?? ((object)(ErrorCode)3));
 					TotalTopUpUtil.Error("请求积分信息失败", buffer);
-					ErrorCodeController.Instance.OpenErrorCodeTipView((ErrorCode)((val3 == null) ? 3 : ((int)val3.ErrorCode)), 18368);
+					ErrorCodeController.Instance.OpenErrorCodeTipView((ErrorCode)((val3 == null) ? 3 : ((int)val3.ErrorCode)), 29365);
 					result = false;
 				}
 				else
@@ -138,14 +138,14 @@ public class TotalTopUpController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)24740, (Action<IMessage, CallbackStatus>)OnTotalTopUpUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17958, (Action<IMessage, CallbackStatus>)OnRewardNotify);
+		Net.Instance.Register((ENotifyMessageId)23378, (Action<IMessage, CallbackStatus>)OnTotalTopUpUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28888, (Action<IMessage, CallbackStatus>)OnRewardNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)24740);
-		Net.Instance.UnRegister((ENotifyMessageId)17958);
+		Net.Instance.UnRegister((ENotifyMessageId)23378);
+		Net.Instance.UnRegister((ENotifyMessageId)28888);
 	}
 
 	protected override void OnAddEvents()
@@ -181,7 +181,7 @@ public class TotalTopUpController : ActivityControllerBase
 		}
 		if (activitiesByType.Count > 1)
 		{
-			Log.Instance.Error((ELogModule)320, (ELogAuthor)96, $"multiple data found: {activitiesByType.Count}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)323, (ELogAuthor)96, $"multiple data found: {activitiesByType.Count}", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		ActivityBaseData activityBaseData = activitiesByType[0];
@@ -292,7 +292,7 @@ public class TotalTopUpController : ActivityControllerBase
 		{
 			val.SelectedId.Add(selectId.Value);
 		}
-		Net.Instance.Call((ERequestMessageId)27942, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19078, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -306,7 +306,7 @@ public class TotalTopUpController : ActivityControllerBase
 				buffer[0] = ("RewardId", rewardId);
 				buffer[1] = ("ErrorCode", ((object)((val2 != null) ? new Nullable(val2.ErrorCode) : ((Nullable)null))) ?? ((object)(ErrorCode)3));
 				TotalTopUpUtil.Error("领取奖励失败", buffer);
-				ErrorCodeController.Instance.OpenErrorCodeTipView((ErrorCode)((val2 == null) ? 3 : ((int)val2.ErrorCode)), 27942);
+				ErrorCodeController.Instance.OpenErrorCodeTipView((ErrorCode)((val2 == null) ? 3 : ((int)val2.ErrorCode)), 19078);
 			}
 		}), 0);
 	}

@@ -47,11 +47,6 @@ public struct ILevelSequenceTransitionType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ILevelSequenceTransitionType GetRootAsILevelSequenceTransitionType(ByteBuffer _bb)
 	{
 		return GetRootAsILevelSequenceTransitionType(_bb, default);
@@ -73,67 +68,5 @@ public struct ILevelSequenceTransitionType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ILevelSequenceTransitionType> CreateILevelSequenceTransitionType(FlatBufferBuilder builder, ELevelSequenceTransition Type = ELevelSequenceTransition.Camera, float Duration = 0f, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDuration(builder, Duration);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndILevelSequenceTransitionType(builder);
-	}
-
-	public static void StartILevelSequenceTransitionType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ELevelSequenceTransition type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDuration(FlatBufferBuilder builder, float duration)
-	{
-		builder.AddFloat(1, duration, 0.0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<ILevelSequenceTransitionType> EndILevelSequenceTransitionType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ILevelSequenceTransitionType>(builder.EndTable());
-	}
-
-	public ILevelSequenceTransitionTypeT UnPack()
-	{
-		ILevelSequenceTransitionTypeT levelSequenceTransitionTypeT = new ILevelSequenceTransitionTypeT();
-		UnPackTo(levelSequenceTransitionTypeT);
-		return levelSequenceTransitionTypeT;
-	}
-
-	public void UnPackTo(ILevelSequenceTransitionTypeT _o)
-	{
-		_o.Type = Type;
-		_o.Duration = Duration;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<ILevelSequenceTransitionType> Pack(FlatBufferBuilder builder, ILevelSequenceTransitionTypeT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateILevelSequenceTransitionType(builder, _o.Type, _o.Duration, _o.NullMask);
 	}
 }

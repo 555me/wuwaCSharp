@@ -13,13 +13,13 @@ public sealed class TowerStartRequest : IMessage<TowerStartRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TowerConfigIdFieldNumber = 7;
+	public const int TowerConfigIdFieldNumber = 10;
 
 	private int towerConfigId_;
 
-	public const int FormationFieldNumber = 12;
+	public const int FormationFieldNumber = 14;
 
-	private static readonly FieldCodec<TowerRolePb> _repeated_formation_codec = FieldCodec.ForMessage<TowerRolePb>(98u, TowerRolePb.Parser);
+	private static readonly FieldCodec<TowerRolePb> _repeated_formation_codec = FieldCodec.ForMessage<TowerRolePb>(114u, TowerRolePb.Parser);
 
 	private readonly RepeatedField<TowerRolePb> formation_ = new RepeatedField<TowerRolePb>();
 
@@ -144,7 +144,7 @@ public sealed class TowerStartRequest : IMessage<TowerStartRequest>, IMessage, I
 	{
 		if (TowerConfigId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(TowerConfigId);
 		}
 		formation_.WriteTo(ref output, _repeated_formation_codec);
@@ -205,10 +205,10 @@ public sealed class TowerStartRequest : IMessage<TowerStartRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
+			case 80u:
 				TowerConfigId = input.ReadInt32();
 				break;
-			case 98u:
+			case 114u:
 				formation_.AddEntriesFrom(ref input, _repeated_formation_codec);
 				break;
 			}

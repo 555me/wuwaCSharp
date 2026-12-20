@@ -13,17 +13,17 @@ public sealed class QuickHackRamVerifyPush : IMessage<QuickHackRamVerifyPush>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DeviceIDFieldNumber = 11;
+	public const int DeviceIDFieldNumber = 8;
 
 	private int deviceID_;
 
-	public const int QuickHackSkillIdListFieldNumber = 4;
+	public const int QuickHackSkillIdListFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_quickHackSkillIdList_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_quickHackSkillIdList_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> quickHackSkillIdList_ = new RepeatedField<int>();
 
-	public const int OpenQuickHackPreMessageIdFieldNumber = 10;
+	public const int OpenQuickHackPreMessageIdFieldNumber = 15;
 
 	private long openQuickHackPreMessageId_;
 
@@ -170,15 +170,15 @@ public sealed class QuickHackRamVerifyPush : IMessage<QuickHackRamVerifyPush>, I
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
 		quickHackSkillIdList_.WriteTo(ref output, _repeated_quickHackSkillIdList_codec);
-		if (OpenQuickHackPreMessageId != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(OpenQuickHackPreMessageId);
-		}
 		if (DeviceID != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(DeviceID);
+		}
+		if (OpenQuickHackPreMessageId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(OpenQuickHackPreMessageId);
 		}
 		if (_unknownFields != null)
 		{
@@ -245,15 +245,15 @@ public sealed class QuickHackRamVerifyPush : IMessage<QuickHackRamVerifyPush>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-			case 34u:
+			case 56u:
+			case 58u:
 				quickHackSkillIdList_.AddEntriesFrom(ref input, _repeated_quickHackSkillIdList_codec);
 				break;
-			case 80u:
-				OpenQuickHackPreMessageId = input.ReadInt64();
-				break;
-			case 88u:
+			case 64u:
 				DeviceID = input.ReadInt32();
+				break;
+			case 120u:
+				OpenQuickHackPreMessageId = input.ReadInt64();
 				break;
 			}
 		}

@@ -116,7 +116,7 @@ public class InfoDisplayController : ControllerBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("groupId", groupId);
 					buffer[1] = ("type", infoDisplayType);
-					instance.Error((ELogModule)163, (ELogAuthor)75, "信息展示组配置错误，仅支持类型1和3", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)166, (ELogAuthor)75, "信息展示组配置错误，仅支持类型1和3", (ReadOnlySpan<(string, object)>)buffer);
 					return false;
 				}
 				foreach (int item in list)
@@ -130,7 +130,7 @@ public class InfoDisplayController : ControllerBase
 						buffer2[1] = ("infoId", item);
 						buffer2[2] = ("type", infoDisplayType2);
 						buffer2[3] = ("groupType", infoDisplayType);
-						instance2.Error((ELogModule)163, (ELogAuthor)75, "信息展示组配置错误，组内信息类型不一致", (ReadOnlySpan<(string, object)>)buffer2);
+						instance2.Error((ELogModule)166, (ELogAuthor)75, "信息展示组配置错误，组内信息类型不一致", (ReadOnlySpan<(string, object)>)buffer2);
 						return false;
 					}
 				}
@@ -142,7 +142,7 @@ public class InfoDisplayController : ControllerBase
 				return flag;
 			}
 		}
-		Log.Instance.Error((ELogModule)163, (ELogAuthor)75, "信息展示组配置不存在或信息列表为空", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
+		Log.Instance.Error((ELogModule)166, (ELogAuthor)75, "信息展示组配置不存在或信息列表为空", new ReadOnlySpan<(string, object)>(("groupId", (object)groupId)));
 		return false;
 	}
 
@@ -221,7 +221,7 @@ public class InfoDisplayController : ControllerBase
 	{
 		ReadDisplayInfoRequest val = ReadDisplayInfoRequest.Create();
 		val.DisplayId = displayId;
-		Net.Instance.Call((ERequestMessageId)22933, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18549, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -230,7 +230,7 @@ public class InfoDisplayController : ControllerBase
 			ReadDisplayInfoResponse val2 = (ReadDisplayInfoResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20372);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28940);
 			}
 		}), 0);
 	}

@@ -165,6 +165,30 @@ public class UiScenePathResolver : IStaticVariableResetter
 			{
 				EUiViewName.TeamSceneRoleSelectView,
 				EUiViewName.Formation3DView
+			},
+			{
+				EUiViewName.MechaAttributeDetailView,
+				EUiViewName.MechaRootView
+			},
+			{
+				EUiViewName.MechaLevelUpView,
+				EUiViewName.MechaRootView
+			},
+			{
+				EUiViewName.MechaPartRootView,
+				EUiViewName.MechaRootView
+			},
+			{
+				EUiViewName.MechaDiyPresetRootView,
+				EUiViewName.MechaRootView
+			},
+			{
+				EUiViewName.MechaDiyPresetEditRootView,
+				EUiViewName.MechaRootView
+			},
+			{
+				EUiViewName.MechaDiyRecommendedPresetExpandView,
+				EUiViewName.MechaRootView
 			}
 		};
 	}

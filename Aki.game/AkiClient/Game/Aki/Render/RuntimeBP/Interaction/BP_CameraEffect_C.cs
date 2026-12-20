@@ -12,6 +12,13 @@ namespace AkiClient.Game.Aki.Render.RuntimeBP.Interaction;
 [UnrealStructLayout(/*Could not decode attribute arguments.*/)]
 public class BP_CameraEffect_C : AKuroEditorTickActor, IUnrealUObject, IUnrealObject
 {
+	[StructLayout(LayoutKind.Explicit, Size = 20)]
+	protected ref struct __IsDefaultLightParams_FunctionParams
+	{
+		[FieldOffset(0)]
+		public bool __Result;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 8)]
 	protected ref struct __SetPPVWeatherDA_FunctionParams
 	{
@@ -170,6 +177,8 @@ public class BP_CameraEffect_C : AKuroEditorTickActor, IUnrealUObject, IUnrealOb
 	internal static int __PropertyOffset_SavedDlssFixDof;
 
 	internal static int __PropertyOffset_HasSavedDlssFixDof;
+
+	private static nint __IsDefaultLightParams_NativeFunctionPtr;
 
 	private static nint __SetPPVWeatherDA_NativeFunctionPtr;
 
@@ -873,6 +882,16 @@ public class BP_CameraEffect_C : AKuroEditorTickActor, IUnrealUObject, IUnrealOb
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0012: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+	}
+
+	[SkipLocalsInit]
+	public unsafe virtual bool IsDefaultLightParams()
+	{
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		__IsDefaultLightParams_FunctionParams* ptr = (__IsDefaultLightParams_FunctionParams*)(((long)stackalloc byte[35] + 15L) & -16);
+		UnrealReflectionUtils.InitializeStruct(UScriptStructStackOnlyPtr.op_Implicit(__IsDefaultLightParams_NativeFunctionPtr), (void*)ptr, 1);
+		UnrealReflectionUtils.CallVirtualUFunction(((UnrealObject)this).NativePtr, __IsDefaultLightParams_NativeFunctionPtr, (void*)ptr);
+		return ptr->__Result;
 	}
 
 	[SkipLocalsInit]

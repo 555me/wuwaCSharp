@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -85,55 +86,27 @@ public class PhantomArenaEntranceShopTabItem : CommonTabItemBase
 
 	protected void UpdateIcon(PhantomArenaEntranceShopTabData data)
 	{
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
 		EUiTabViewName tabViewName = data.GetTabViewName();
-		if (!PhantomArenaDefine.phantomArenaEntranceShopTabIconMap.TryGetValue(tabViewName, out string[] value))
+		if (PhantomArenaDefine.phantomArenaEntranceShopTabIconMap.TryGetValue(tabViewName, out string[] value))
 		{
-			return;
+			string resourcePath = UiResourceConfig.Instance.GetResourcePath(value[0]);
+			string resourcePath2 = UiResourceConfig.Instance.GetResourcePath(value[1]);
+			UUIExtendToggleSpriteTransition uiExtendToggleSpriteTransition = GetUiExtendToggleSpriteTransition(2);
+			if (uiExtendToggleSpriteTransition != null)
+			{
+				SetExtendToggleSpriteTransitionByStateList(resourcePath, uiExtendToggleSpriteTransition, new EToggleTransitionState[3]
+				{
+					default,
+					(EToggleTransitionState)1,
+					(EToggleTransitionState)2
+				});
+				EToggleTransitionState[] array = new EToggleTransitionState[3];
+				RuntimeHelpers.InitializeArray(array, __ldtoken(_003CPrivateImplementationDetails_003E._2848698AA4B3431E3DB06C343CA2CB0455F8AAF16C85CDD828C92DDF7DC134F8));
+				SetExtendToggleSpriteTransitionByStateList(resourcePath2, uiExtendToggleSpriteTransition, array);
+			}
 		}
-		string resourcePath = UiResourceConfig.Instance.GetResourcePath(value[0]);
-		string resourcePath2 = UiResourceConfig.Instance.GetResourcePath(value[1]);
-		ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(resourcePath, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
-		{
-			if (sprite != null)
-			{
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition = GetUiExtendToggleSpriteTransition(2);
-				if (uiExtendToggleSpriteTransition != null)
-				{
-					uiExtendToggleSpriteTransition.SetStateSprite((EToggleTransitionState)0, sprite, false);
-				}
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition2 = GetUiExtendToggleSpriteTransition(2);
-				if (uiExtendToggleSpriteTransition2 != null)
-				{
-					uiExtendToggleSpriteTransition2.SetStateSprite((EToggleTransitionState)1, sprite, false);
-				}
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition3 = GetUiExtendToggleSpriteTransition(2);
-				if (uiExtendToggleSpriteTransition3 != null)
-				{
-					uiExtendToggleSpriteTransition3.SetStateSprite((EToggleTransitionState)2, sprite, false);
-				}
-			}
-		}), (EResourceLoadPriority)100, MemoryTag);
-		ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(resourcePath2, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
-		{
-			if (sprite != null)
-			{
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition = GetUiExtendToggleSpriteTransition(2);
-				if (uiExtendToggleSpriteTransition != null)
-				{
-					uiExtendToggleSpriteTransition.SetStateSprite((EToggleTransitionState)3, sprite, false);
-				}
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition2 = GetUiExtendToggleSpriteTransition(2);
-				if (uiExtendToggleSpriteTransition2 != null)
-				{
-					uiExtendToggleSpriteTransition2.SetStateSprite((EToggleTransitionState)4, sprite, false);
-				}
-				UUIExtendToggleSpriteTransition? uiExtendToggleSpriteTransition3 = GetUiExtendToggleSpriteTransition(2);
-				if (uiExtendToggleSpriteTransition3 != null)
-				{
-					uiExtendToggleSpriteTransition3.SetStateSprite((EToggleTransitionState)5, sprite, false);
-				}
-			}
-		}), (EResourceLoadPriority)100, MemoryTag);
 	}
 
 	protected void UpdateTabTitle(string titleId)

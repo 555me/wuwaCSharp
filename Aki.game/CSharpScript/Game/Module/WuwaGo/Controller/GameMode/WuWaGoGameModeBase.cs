@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
@@ -942,7 +941,7 @@ public abstract class WuWaGoGameModeBase
 								_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 								buffer[0] = ("coordinate", current.Coordinate);
 								buffer[1] = ("roleType", current.Type);
-								instance.Error((ELogModule)348, (ELogAuthor)19, "角色所在的grid不存在", (ReadOnlySpan<(string, object)>)buffer);
+								instance.Error((ELogModule)351, (ELogAuthor)19, "角色所在的grid不存在", (ReadOnlySpan<(string, object)>)buffer);
 							}
 							else
 							{
@@ -2742,7 +2741,7 @@ public abstract class WuWaGoGameModeBase
 		}
 		if (!ActiveDamageBatchReasons.TryGetValue(reason, out var value2))
 		{
-			Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "收到未开始的批处理伤害机关结束事件", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+			Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "收到未开始的批处理伤害机关结束事件", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 			return;
 		}
 		if (value2 <= 1)
@@ -3275,7 +3274,7 @@ public abstract class WuWaGoGameModeBase
 
 	private void TryRegisterTick(IExecutableUnit controller)
 	{
-		if (controller.GetType().GetField("EnableTick", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(null) as bool? == true)
+		if (controller.EnableTick)
 		{
 			TickListeners.Add(controller);
 		}
@@ -3410,7 +3409,7 @@ public abstract class WuWaGoGameModeBase
 		{
 			if (list.Find((MovableFloorController controller) => controller.Entity.EntityPbDataId == pbDataId) == null)
 			{
-				Log.Instance.Warn((ELogModule)348, (ELogAuthor)19, "移动板批量执行找不到目标Controller", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
+				Log.Instance.Warn((ELogModule)351, (ELogAuthor)19, "移动板批量执行找不到目标Controller", new ReadOnlySpan<(string, object)>(("pbDataId", (object)pbDataId)));
 			}
 		}
 		return list;

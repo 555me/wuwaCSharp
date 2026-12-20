@@ -13,13 +13,13 @@ public sealed class MulPhantomBattleMasterLevelRewardRequest : IMessage<MulPhant
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PhantomBattleMasterLevelIdFieldNumber = 1;
+	public const int PhantomBattleMasterLevelIdFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_phantomBattleMasterLevelId_codec = FieldCodec.ForInt32(10u);
+	private static readonly FieldCodec<int> _repeated_phantomBattleMasterLevelId_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> phantomBattleMasterLevelId_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 2;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class MulPhantomBattleMasterLevelRewardRequest : IMessage<MulPhant
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		phantomBattleMasterLevelId_.WriteTo(ref output, _repeated_phantomBattleMasterLevelId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(ActivityId);
 		}
+		phantomBattleMasterLevelId_.WriteTo(ref output, _repeated_phantomBattleMasterLevelId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class MulPhantomBattleMasterLevelRewardRequest : IMessage<MulPhant
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-			case 10u:
-				phantomBattleMasterLevelId_.AddEntriesFrom(ref input, _repeated_phantomBattleMasterLevelId_codec);
-				break;
-			case 56u:
+			case 16u:
 				ActivityId = input.ReadInt32();
+				break;
+			case 48u:
+			case 50u:
+				phantomBattleMasterLevelId_.AddEntriesFrom(ref input, _repeated_phantomBattleMasterLevelId_codec);
 				break;
 			}
 		}

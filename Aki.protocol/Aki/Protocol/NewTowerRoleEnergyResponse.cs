@@ -13,13 +13,13 @@ public sealed class NewTowerRoleEnergyResponse : IMessage<NewTowerRoleEnergyResp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 15;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int RecordRoleEnergysFieldNumber = 10;
+	public const int RecordRoleEnergysFieldNumber = 13;
 
-	private static readonly FieldCodec<RecordRoleEnergy> _repeated_recordRoleEnergys_codec = FieldCodec.ForMessage<RecordRoleEnergy>(82u, RecordRoleEnergy.Parser);
+	private static readonly FieldCodec<RecordRoleEnergy> _repeated_recordRoleEnergys_codec = FieldCodec.ForMessage<RecordRoleEnergy>(106u, RecordRoleEnergy.Parser);
 
 	private readonly RepeatedField<RecordRoleEnergy> recordRoleEnergys_ = new RepeatedField<RecordRoleEnergy>();
 
@@ -142,12 +142,12 @@ public sealed class NewTowerRoleEnergyResponse : IMessage<NewTowerRoleEnergyResp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		recordRoleEnergys_.WriteTo(ref output, _repeated_recordRoleEnergys_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
+		recordRoleEnergys_.WriteTo(ref output, _repeated_recordRoleEnergys_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class NewTowerRoleEnergyResponse : IMessage<NewTowerRoleEnergyResp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 82u:
-				recordRoleEnergys_.AddEntriesFrom(ref input, _repeated_recordRoleEnergys_codec);
-				break;
-			case 120u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 106u:
+				recordRoleEnergys_.AddEntriesFrom(ref input, _repeated_recordRoleEnergys_codec);
 				break;
 			}
 		}

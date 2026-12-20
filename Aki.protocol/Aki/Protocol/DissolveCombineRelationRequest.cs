@@ -11,11 +11,11 @@ public sealed class DissolveCombineRelationRequest : IMessage<DissolveCombineRel
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityAFieldNumber = 2;
+	public const int EntityAFieldNumber = 10;
 
 	private long entityA_;
 
-	public const int EntityBFieldNumber = 3;
+	public const int EntityBFieldNumber = 6;
 
 	private long entityB_;
 
@@ -151,15 +151,15 @@ public sealed class DissolveCombineRelationRequest : IMessage<DissolveCombineRel
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityA != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(EntityA);
-		}
 		if (EntityB != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(EntityB);
+		}
+		if (EntityA != 0L)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt64(EntityA);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class DissolveCombineRelationRequest : IMessage<DissolveCombineRel
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				EntityA = input.ReadInt64();
-				break;
-			case 24u:
+			case 48u:
 				EntityB = input.ReadInt64();
+				break;
+			case 80u:
+				EntityA = input.ReadInt64();
 				break;
 			}
 		}

@@ -13,13 +13,13 @@ public sealed class SolarSchoolOneKeyRewardRequest : IMessage<SolarSchoolOneKeyR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskTypeFieldNumber = 5;
+	public const int TaskTypeFieldNumber = 6;
 
 	private SolarSchoolTaskType taskType_;
 
-	public const int TaskIdFieldNumber = 15;
+	public const int TaskIdFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(122u);
+	private static readonly FieldCodec<int> _repeated_taskId_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> taskId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class SolarSchoolOneKeyRewardRequest : IMessage<SolarSchoolOneKeyR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		taskId_.WriteTo(ref output, _repeated_taskId_codec);
 		if (TaskType != SolarSchoolTaskType.SolarSchoolResident)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)TaskType);
 		}
-		taskId_.WriteTo(ref output, _repeated_taskId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class SolarSchoolOneKeyRewardRequest : IMessage<SolarSchoolOneKeyR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				TaskType = (SolarSchoolTaskType)input.ReadEnum();
-				break;
-			case 120u:
-			case 122u:
+			case 16u:
+			case 18u:
 				taskId_.AddEntriesFrom(ref input, _repeated_taskId_codec);
+				break;
+			case 48u:
+				TaskType = (SolarSchoolTaskType)input.ReadEnum();
 				break;
 			}
 		}

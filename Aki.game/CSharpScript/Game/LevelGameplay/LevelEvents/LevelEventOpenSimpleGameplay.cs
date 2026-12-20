@@ -1,5 +1,6 @@
 using System;
 using Aki.Config;
+using Aki.Game.LevelGamePlay.LevelEvents.SimpleGameplay;
 using Aki.TDConfigMgr.Action;
 using CSharpScript.Game.LevelGamePlay.BigStuffedDoll;
 using CSharpScript.Game.LevelGamePlay.Cipher;
@@ -8,7 +9,6 @@ using CSharpScript.Game.LevelGamePlay.FindSunSprite;
 using CSharpScript.Game.LevelGamePlay.FishingQte;
 using CSharpScript.Game.LevelGamePlay.Hourglass;
 using CSharpScript.Game.LevelGamePlay.ItemInspect;
-using CSharpScript.Game.LevelGamePlay.LevelEvents.SimpleGameplay;
 using CSharpScript.Game.LevelGamePlay.LevelPickControl;
 using CSharpScript.Game.LevelGamePlay.LifePoint;
 using CSharpScript.Game.LevelGamePlay.PianoGameplay;
@@ -36,6 +36,22 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 	private long CreatureDataId = -1L;
 
 	public GeneralContext Context { get; set; } = new GeneralContext();
+
+	public int? ContextEntityId { get; private set; }
+
+	public Entity? ContextEntity
+	{
+		get
+		{
+			int? contextEntityId = ContextEntityId;
+			if (contextEntityId.HasValue)
+			{
+				int valueOrDefault = contextEntityId.GetValueOrDefault();
+				return EntitySystem.Instance.Get(valueOrDefault);
+			}
+			return null;
+		}
+	}
 
 	public Action<string?> SetFinishSendSelfEvent => SetFinishSendSelfEventImpl;
 
@@ -69,37 +85,35 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 
 	public override void ExecuteNew(ActionParams inParams, GeneralContext context, int? actionId = null)
 	{
-		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_098d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0a09: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0a0e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0a5c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0973: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_09f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0a41: Unknown result type (might be due to invalid IL or missing references)
 		OpenSimpleGameplay val = (OpenSimpleGameplay)(object)((inParams is OpenSimpleGameplay) ? inParams : null);
 		if (val == null)
 		{
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)30, "参数不合法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
-		int? num = null;
+		int? contextEntityId = null;
 		if (context is EntityContext entityContext)
 		{
-			num = entityContext.EntityId;
+			contextEntityId = entityContext.EntityId;
 		}
 		else if (context is DynamicInteractContext dynamicInteractContext)
 		{
-			num = dynamicInteractContext.EntityId;
+			contextEntityId = dynamicInteractContext.EntityId;
 		}
 		IUiGame gameplayConfig = val.GameplayConfig;
-		if ((gameplayConfig is ISignalDevice || gameplayConfig is ISignalDevice2 || gameplayConfig is ILifePoint || gameplayConfig is IFishingRoulette || gameplayConfig is ITuningStand || gameplayConfig is IItemInspection || gameplayConfig is ITraceTracing || gameplayConfig is IFindSunSpirit || gameplayConfig is IDaemonHack || gameplayConfig is IProjectorPuzzle || gameplayConfig is IProjectionMachine) && !num.HasValue)
+		if ((gameplayConfig is ISignalDevice || gameplayConfig is ISignalDevice2 || gameplayConfig is ILifePoint || gameplayConfig is IFishingRoulette || gameplayConfig is ITuningStand || gameplayConfig is IItemInspection || gameplayConfig is ITraceTracing || gameplayConfig is IFindSunSpirit || gameplayConfig is IDaemonHack || gameplayConfig is IProjectorPuzzle || gameplayConfig is IProjectionMachine) && !contextEntityId.HasValue)
 		{
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)30, "上下文不合法", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Context = context;
-		ISimpleGameplayOpenHandler simpleGameplayOpenHandler = SimpleGameplayHandlerRegistry.Open.Get(val.GameplayConfig.Type);
-		if (simpleGameplayOpenHandler != null)
+		ContextEntityId = contextEntityId;
+		if (SimpleGameplayHandlerRegistry.TryOpen(val, this))
 		{
-			simpleGameplayOpenHandler.Open(val.GameplayConfig, val, this);
 			return;
 		}
 		gameplayConfig = val.GameplayConfig;
@@ -198,7 +212,7 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 																															{
 																																int valueOrDefault = entityId.GetValueOrDefault();
 																																val26 = EntitySystem.Instance.Get(valueOrDefault);
-																																goto IL_0b0c;
+																																goto IL_0af1;
 																															}
 																														}
 																													}
@@ -215,7 +229,7 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 																															}
 																														}
 																													}
-																													goto IL_0b0c;
+																													goto IL_0af1;
 																												}
 																												Nullable config = ConfigMusicalInstrumentQteConfigById.GetConfig(val24.Id, true);
 																												if (config.HasValue)
@@ -229,7 +243,7 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 																												}
 																												else
 																												{
-																													Log.Instance.Error((ELogModule)340, (ELogAuthor)88, "乐器Qte:获取乐器Qte配置失败", default(ReadOnlySpan<(string, object)>));
+																													Log.Instance.Error((ELogModule)343, (ELogAuthor)88, "乐器Qte:获取乐器Qte配置失败", default(ReadOnlySpan<(string, object)>));
 																												}
 																												return;
 																											}
@@ -250,21 +264,21 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 																								}
 																								FinishSendSelfEvent = val.FinishSendSelfEvent;
 																								FailSendSelfEvent = val.FailSendSelfEvent;
-																								Entity val27 = EntitySystem.Instance.Get(num.Value);
+																								Entity val27 = EntitySystem.Instance.Get(contextEntityId.Value);
 																								CreatureDataId = val27.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 																								UniTaskExtensions.Forget<bool>(WuWaGoController.Instance.StartGameplay(val20.LevelCenterId, FinishWithResultCallback));
 																								return;
 																							}
 																							FinishSendSelfEvent = val.FinishSendSelfEvent;
 																							FailSendSelfEvent = val.FailSendSelfEvent;
-																							CreatureDataComponent component = EntitySystem.Instance.Get(num.Value).GetComponent<CreatureDataComponent>();
+																							CreatureDataComponent component = EntitySystem.Instance.Get(contextEntityId.Value).GetComponent<CreatureDataComponent>();
 																							CreatureDataId = component.GetCreatureDataId();
 																							DollGrabShowcaseController.Instance.StartDollGrabShowcaseView(val19);
 																							return;
 																						}
 																						FinishSendSelfEvent = val.FinishSendSelfEvent;
 																						FailSendSelfEvent = val.FailSendSelfEvent;
-																						CreatureDataComponent component2 = EntitySystem.Instance.Get(num.Value).GetComponent<CreatureDataComponent>();
+																						CreatureDataComponent component2 = EntitySystem.Instance.Get(contextEntityId.Value).GetComponent<CreatureDataComponent>();
 																						CreatureDataId = component2.GetCreatureDataId();
 																						int pbDataId = component2.GetPbDataId();
 																						TsInteractionUtils.RegisterOpenViewName(EUiViewName.ProjectionPhotoView);
@@ -273,22 +287,22 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 																					}
 																					FinishSendSelfEvent = val.FinishSendSelfEvent;
 																					FailSendSelfEvent = val.FailSendSelfEvent;
-																					CreatureDataComponent component3 = EntitySystem.Instance.Get(num.Value).GetComponent<CreatureDataComponent>();
+																					CreatureDataComponent component3 = EntitySystem.Instance.Get(contextEntityId.Value).GetComponent<CreatureDataComponent>();
 																					CreatureDataId = component3.GetCreatureDataId();
 																					DollGrabMachineController.Instance.StartDollGrabMachine(val17);
 																					return;
 																				}
 																				FinishSendSelfEvent = val.FinishSendSelfEvent;
 																				FailSendSelfEvent = val.FailSendSelfEvent;
-																				CreatureDataComponent component4 = EntitySystem.Instance.Get(num.Value).GetComponent<CreatureDataComponent>();
+																				CreatureDataComponent component4 = EntitySystem.Instance.Get(contextEntityId.Value).GetComponent<CreatureDataComponent>();
 																				CreatureDataId = component4.GetCreatureDataId();
 																				TsInteractionUtils.RegisterOpenViewName(EUiViewName.ProjectorPuzzleView);
-																				ProjectorPuzzleController.StartProjectorPuzzle(num.Value, FinishWithResultCallback);
+																				ProjectorPuzzleController.StartProjectorPuzzle(contextEntityId.Value, FinishWithResultCallback);
 																				return;
 																			}
 																			FinishSendSelfEvent = val.FinishSendSelfEvent;
 																			FailSendSelfEvent = val.FailSendSelfEvent;
-																			Entity val28 = EntitySystem.Instance.Get(num.Value);
+																			Entity val28 = EntitySystem.Instance.Get(contextEntityId.Value);
 																			if (val28 != null)
 																			{
 																				CreatureDataComponent component5 = val28.GetComponent<CreatureDataComponent>();
@@ -308,17 +322,17 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 																		}
 																		FinishSendSelfEvent = val.FinishSendSelfEvent;
 																		FailSendSelfEvent = val.FailSendSelfEvent;
-																		CreatureDataComponent component6 = EntitySystem.Instance.Get(num.Value).GetComponent<CreatureDataComponent>();
+																		CreatureDataComponent component6 = EntitySystem.Instance.Get(contextEntityId.Value).GetComponent<CreatureDataComponent>();
 																		CreatureDataId = component6.GetCreatureDataId();
 																		TsInteractionUtils.RegisterOpenViewName(EUiViewName.FindSunSpiritView);
 																		FindSunSpiritController.Instance.StartFindSunSpirit(val15, FinishWithResultCallback, component6.GetPbDataId());
 																		return;
 																	}
 																	FinishSendSelfEvent = val.FinishSendSelfEvent;
-																	Entity val29 = EntitySystem.Instance.Get(num.Value);
+																	Entity val29 = EntitySystem.Instance.Get(contextEntityId.Value);
 																	CreatureDataId = val29.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 																	TsInteractionUtils.RegisterOpenViewName(EUiViewName.SeekTraceView);
-																	SeekTraceController.OpenSeekTrace(val14, num.Value, (bool result) =>
+																	SeekTraceController.OpenSeekTrace(val14, contextEntityId.Value, (bool result) =>
 																	{
 																		if (result)
 																		{
@@ -337,7 +351,7 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 																return;
 															}
 															FinishSendSelfEvent = val.FinishSendSelfEvent;
-															Entity val30 = EntitySystem.Instance.Get(num.Value);
+															Entity val30 = EntitySystem.Instance.Get(contextEntityId.Value);
 															CreatureDataId = val30.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 															ItemInspectController.Instance.OpenItemInspect(val12, TsInteractionUtils.RegisterOpenViewName, (bool result) =>
 															{
@@ -349,7 +363,7 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 															return;
 														}
 														FinishSendSelfEvent = val.FinishSendSelfEvent;
-														Entity val31 = EntitySystem.Instance.Get(num.Value);
+														Entity val31 = EntitySystem.Instance.Get(contextEntityId.Value);
 														CreatureDataId = val31.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 														TsInteractionUtils.RegisterOpenViewName(EUiViewName.TuningStandView);
 														TuningStandView.Params param3 = new TuningStandView.Params
@@ -370,7 +384,7 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 												return;
 											}
 											FinishSendSelfEvent = val.FinishSendSelfEvent;
-											Entity val32 = EntitySystem.Instance.Get(num.Value);
+											Entity val32 = EntitySystem.Instance.Get(contextEntityId.Value);
 											CreatureDataId = val32.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 											FishingQteController.Instance.OpenGameplay(val32, (bool success) =>
 											{
@@ -398,11 +412,11 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 									LifePointView.Params param4 = new LifePointView.Params
 									{
 										Config = val8,
-										EntityId = num.Value,
+										EntityId = contextEntityId.Value,
 										Callback = FinishCallback
 									};
 									FinishSendSelfEvent = val.FinishSendSelfEvent;
-									Entity val33 = EntitySystem.Instance.Get(num.Value);
+									Entity val33 = EntitySystem.Instance.Get(contextEntityId.Value);
 									CreatureDataId = val33.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 									TsInteractionUtils.RegisterOpenViewName(EUiViewName.LifePointView);
 									UiManager.Instance.OpenView(EUiViewName.LifePointView, param4);
@@ -416,14 +430,14 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 							return;
 						}
 						FinishSendSelfEvent = val.FinishSendSelfEvent;
-						Entity val34 = EntitySystem.Instance.Get(num.Value);
+						Entity val34 = EntitySystem.Instance.Get(contextEntityId.Value);
 						CreatureDataId = val34.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 						TsInteractionUtils.RegisterOpenViewName(EUiViewName.SignalDeviceChasingMoonView);
 						SignalDeviceController.Instance.OpenGameplayChasingMoon(val5.Config, FinishCallback);
 						return;
 					}
 					FinishSendSelfEvent = val.FinishSendSelfEvent;
-					Entity val35 = EntitySystem.Instance.Get(num.Value);
+					Entity val35 = EntitySystem.Instance.Get(contextEntityId.Value);
 					CreatureDataId = val35.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 					TsInteractionUtils.RegisterOpenViewName(EUiViewName.SignalDeviceView);
 					SignalDeviceController.Instance.OpenGameplay(val4.Config, FinishCallback);
@@ -440,7 +454,7 @@ public class LevelEventOpenSimpleGameplay : LevelEventBase, ISimpleGameplayOpenH
 		TsInteractionUtils.RegisterOpenViewName(EUiViewName.CipherView);
 		OpenCipher(val2.CipherId);
 		return;
-		IL_0b0c:
+		IL_0af1:
 		if (val26 == null)
 		{
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)94, "钢琴玩法开启失败：找不到实体", default(ReadOnlySpan<(string, object)>));

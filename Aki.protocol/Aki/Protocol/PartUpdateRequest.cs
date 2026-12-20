@@ -13,13 +13,13 @@ public sealed class PartUpdateRequest : IMessage<PartUpdateRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 1;
+	public const int EntityIdFieldNumber = 11;
 
 	private long entityId_;
 
-	public const int PartUpdateInfosFieldNumber = 2;
+	public const int PartUpdateInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<PartUpdateInfo> _repeated_partUpdateInfos_codec = FieldCodec.ForMessage<PartUpdateInfo>(18u, PartUpdateInfo.Parser);
+	private static readonly FieldCodec<PartUpdateInfo> _repeated_partUpdateInfos_codec = FieldCodec.ForMessage<PartUpdateInfo>(50u, PartUpdateInfo.Parser);
 
 	private readonly RepeatedField<PartUpdateInfo> partUpdateInfos_ = new RepeatedField<PartUpdateInfo>();
 
@@ -142,12 +142,12 @@ public sealed class PartUpdateRequest : IMessage<PartUpdateRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		partUpdateInfos_.WriteTo(ref output, _repeated_partUpdateInfos_codec);
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)88);
 			output.WriteInt64(EntityId);
 		}
-		partUpdateInfos_.WriteTo(ref output, _repeated_partUpdateInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class PartUpdateRequest : IMessage<PartUpdateRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				EntityId = input.ReadInt64();
-				break;
-			case 18u:
+			case 50u:
 				partUpdateInfos_.AddEntriesFrom(ref input, _repeated_partUpdateInfos_codec);
+				break;
+			case 88u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

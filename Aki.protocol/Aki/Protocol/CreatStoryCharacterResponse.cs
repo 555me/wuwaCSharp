@@ -11,11 +11,11 @@ public sealed class CreatStoryCharacterResponse : IMessage<CreatStoryCharacterRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
@@ -153,12 +153,12 @@ public sealed class CreatStoryCharacterResponse : IMessage<CreatStoryCharacterRe
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteInt64(EntityId);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class CreatStoryCharacterResponse : IMessage<CreatStoryCharacterRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 96u:
 				EntityId = input.ReadInt64();
 				break;
-			case 72u:
+			case 112u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

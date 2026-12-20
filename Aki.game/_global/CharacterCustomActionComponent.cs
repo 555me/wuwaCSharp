@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Aki.Config;
+using Aki.Game.NewWorld.Character.Role.Mecha.Session;
+using Aki.TDConfigMgr.Action;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
@@ -48,6 +50,8 @@ public class CharacterCustomActionComponent : EntityComponent
 	private BaseTagComponent? TagComp;
 
 	private readonly Queue<CustomActionBase> ActionQueue = new Queue<CustomActionBase>(4);
+
+	private MechEscortFlySession? MechEscortFlySession;
 
 	public override bool NeedStartInternal => true;
 
@@ -111,6 +115,8 @@ public class CharacterCustomActionComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
+		StopMechEscortFly();
+		MechEscortFlySession = null;
 		if (PlayerControlForbidCount > 0)
 		{
 			PlayerControlForbidCount = 0;
@@ -194,6 +200,20 @@ public class CharacterCustomActionComponent : EntityComponent
 		{
 			TagComp?.TagContainer.UpdateExactTag(ETagChannel.Common, playerInputLimitTag, deltaCount);
 		}
+	}
+
+	public bool TryStartMechEscortFly(IMechEscortFly option, Action? stopCallback)
+	{
+		if (MechEscortFlySession == null)
+		{
+			MechEscortFlySession = new MechEscortFlySession((EntityComponent)(object)this);
+		}
+		return MechEscortFlySession.TryStart(option, stopCallback);
+	}
+
+	public void StopMechEscortFly()
+	{
+		MechEscortFlySession?.Stop();
 	}
 
 	public void AddCustomMoveToLocation(Vector loc, Action callback, Action? onStart = null)
@@ -344,6 +364,14 @@ public class CharacterCustomActionComponent : EntityComponent
 			return false;
 		}
 		if (characterCustomActionComponent.ActionQueue != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)ActionQueue), "ActionQueue"))
+		{
+			return false;
+		}
+		if (characterCustomActionComponent.MechEscortFlySession == null)
+		{
+			MechEscortFlySession = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)MechEscortFlySession), "MechEscortFlySession"))
 		{
 			return false;
 		}

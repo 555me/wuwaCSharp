@@ -121,7 +121,7 @@ public class ProjectionPhotoShowItem : UiPanelBase
 		{
 			SetState(State.DragIn);
 			InRange = true;
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)32, "[ProjectionPhotoShowItem] OnPointEnter", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)32, "[ProjectionPhotoShowItem] OnPointEnter", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -131,7 +131,7 @@ public class ProjectionPhotoShowItem : UiPanelBase
 		{
 			SetState(State.Normal);
 			InRange = false;
-			Log.Instance.Info((ELogModule)107, (ELogAuthor)32, "[ProjectionPhotoShowItem] OnPointExit", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)109, (ELogAuthor)32, "[ProjectionPhotoShowItem] OnPointExit", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -207,7 +207,7 @@ public class ProjectionPhotoShowItem : UiPanelBase
 				buffer[1] = ("currentAspect", num2);
 				buffer[2] = ("baselineAspect", num);
 				buffer[3] = ("correction", num3);
-				instance.Info((ELogModule)107, (ELogAuthor)32, "[ProjectionPhotoShowItem] UpdateRootScaleToMatch3D", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)109, (ELogAuthor)32, "[ProjectionPhotoShowItem] UpdateRootScaleToMatch3D", (ReadOnlySpan<(string, object)>)buffer);
 				string value = num2.ToString("F3");
 				string value2 = num3.ToString("F3");
 				string value3 = $"{viewportSize.X}x{viewportSize.Y}";

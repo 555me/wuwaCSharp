@@ -101,7 +101,7 @@ public class BabelTowerController : ActivityControllerBase
 					StarNum = curStarNum,
 					PassDate = MathUtils.Instance.LongToBigInt(response.PassTime),
 					PassTime = response.UseTime,
-					TeamRoleIdList = SceneTeamModel.Instance.GetTeamRoleConfigIdList(),
+					TeamRoleIdList = SceneTeamModel.Instance.GetTeamNormalRoleConfigIdList(),
 					BuffIdList = instData.BuffSelection,
 					DeTermIdList = instData.DeTermIdList,
 					OldLevelRank = _003ColdLevelRank_003E5__4,
@@ -182,7 +182,7 @@ public class BabelTowerController : ActivityControllerBase
 				{
 					BabelTowerRankListRequest val = BabelTowerRankListRequest.Create();
 					val.ActivityId = data.Id;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)29408, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22022, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -288,7 +288,7 @@ public class BabelTowerController : ActivityControllerBase
 					SelectBabelActivityDeTermRequest val = SelectBabelActivityDeTermRequest.Create();
 					val.BabelTowerLevelId = levelId;
 					val.BabelDeTermId.Add((IEnumerable<int>)deTermList);
-					val2 = Net.Instance.CallAsync((ERequestMessageId)17576, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15583, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -310,7 +310,7 @@ public class BabelTowerController : ActivityControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 17683);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15540);
 					result = false;
 				}
 				else
@@ -388,7 +388,7 @@ public class BabelTowerController : ActivityControllerBase
 					BabelTowerShowNameRequest val = BabelTowerShowNameRequest.Create();
 					val.ActivityId = activityId;
 					val.ShowName = showName;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16067, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)19346, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -408,7 +408,7 @@ public class BabelTowerController : ActivityControllerBase
 				{
 					if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28419);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27375);
 					}
 					else
 					{
@@ -565,26 +565,26 @@ public class BabelTowerController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21440, (Action<IMessage, CallbackStatus>)BabelActivityLevelInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)24618, (Action<IMessage, CallbackStatus>)BabelActivityDeTermInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)21577, (Action<IMessage, CallbackStatus>)BabelActivityBuffInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)21420, (Action<IMessage, CallbackStatus>)BabelActivityTaskInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)23786, (Action<IMessage, CallbackStatus>)BabelActivityDailyTaskInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)16355, (Action<IMessage, CallbackStatus>)BabelActivitySettleInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)17488, (Action<IMessage, CallbackStatus>)BabelActivityInstInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)28082, (Action<IMessage, CallbackStatus>)BabelActivityItemNumUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25196, (Action<IMessage, CallbackStatus>)BabelActivityLevelInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)27587, (Action<IMessage, CallbackStatus>)BabelActivityDeTermInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)29416, (Action<IMessage, CallbackStatus>)BabelActivityBuffInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)17704, (Action<IMessage, CallbackStatus>)BabelActivityTaskInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)26213, (Action<IMessage, CallbackStatus>)BabelActivityDailyTaskInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)24155, (Action<IMessage, CallbackStatus>)BabelActivitySettleInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)28583, (Action<IMessage, CallbackStatus>)BabelActivityInstInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)21097, (Action<IMessage, CallbackStatus>)BabelActivityItemNumUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21440);
-		Net.Instance.UnRegister((ENotifyMessageId)24618);
-		Net.Instance.UnRegister((ENotifyMessageId)21577);
-		Net.Instance.UnRegister((ENotifyMessageId)21420);
-		Net.Instance.UnRegister((ENotifyMessageId)23786);
-		Net.Instance.UnRegister((ENotifyMessageId)16355);
-		Net.Instance.UnRegister((ENotifyMessageId)17488);
-		Net.Instance.UnRegister((ENotifyMessageId)28082);
+		Net.Instance.UnRegister((ENotifyMessageId)25196);
+		Net.Instance.UnRegister((ENotifyMessageId)27587);
+		Net.Instance.UnRegister((ENotifyMessageId)29416);
+		Net.Instance.UnRegister((ENotifyMessageId)17704);
+		Net.Instance.UnRegister((ENotifyMessageId)26213);
+		Net.Instance.UnRegister((ENotifyMessageId)24155);
+		Net.Instance.UnRegister((ENotifyMessageId)28583);
+		Net.Instance.UnRegister((ENotifyMessageId)21097);
 	}
 
 	protected override void OnAddEvents()
@@ -962,7 +962,7 @@ public class BabelTowerController : ActivityControllerBase
 	{
 		BabelTowerTaskRewardRequest val = BabelTowerTaskRewardRequest.Create();
 		val.TaskId = taskId;
-		Net.Instance.Call((ERequestMessageId)24223, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29737, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -973,7 +973,7 @@ public class BabelTowerController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16607);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27846);
 				}
 				else
 				{
@@ -992,7 +992,7 @@ public class BabelTowerController : ActivityControllerBase
 		BabelTowerTaskRewardRequest val = BabelTowerTaskRewardRequest.Create();
 		val.TaskIds.Add((IEnumerable<int>)taskIds);
 		val.ActivityId = ActivityId;
-		Net.Instance.Call((ERequestMessageId)24223, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29737, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1003,7 +1003,7 @@ public class BabelTowerController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16607);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27846);
 				}
 				else
 				{
@@ -1017,7 +1017,7 @@ public class BabelTowerController : ActivityControllerBase
 	{
 		BabelTowerDailyTaskRewardRequest val = BabelTowerDailyTaskRewardRequest.Create();
 		val.TaskId = taskId;
-		Net.Instance.Call((ERequestMessageId)25570, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21019, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1028,7 +1028,7 @@ public class BabelTowerController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23540);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29038);
 				}
 				else
 				{
@@ -1042,7 +1042,7 @@ public class BabelTowerController : ActivityControllerBase
 	{
 		ResetBabelTowerLevelRequest val = ResetBabelTowerLevelRequest.Create();
 		val.BabelTowerLevelId = levelId;
-		Net.Instance.Call((ERequestMessageId)22844, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15515, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1053,7 +1053,7 @@ public class BabelTowerController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27850);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27304);
 				}
 				else
 				{
@@ -1067,7 +1067,7 @@ public class BabelTowerController : ActivityControllerBase
 	public void BabelTowerSettlementRequest()
 	{
 		BabelTowerSettlementRequest val = BabelTowerSettlementRequest.Create();
-		Net.Instance.Call((ERequestMessageId)26063, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24603, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1076,7 +1076,7 @@ public class BabelTowerController : ActivityControllerBase
 			BabelTowerSettlementResponse val2 = (BabelTowerSettlementResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22271);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24082);
 			}
 		}), 0);
 	}
@@ -1095,7 +1095,7 @@ public class BabelTowerController : ActivityControllerBase
 
 	public List<int> GetTeamRoleConfigIdListWithFill()
 	{
-		List<int> list = new List<int>(SceneTeamModel.Instance.GetTeamRoleConfigIdList());
+		List<int> list = new List<int>(SceneTeamModel.Instance.GetTeamNormalRoleConfigIdList());
 		for (int i = list.Count; i < 3; i++)
 		{
 			list.Add(0);
@@ -1127,8 +1127,8 @@ public class BabelTowerController : ActivityControllerBase
 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0036: Expected Obj, but got Unknown
-		//IL_00d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
 		BabelTowerData babelTowerData = GetBabelTowerData();
 		UniTaskExtensions.Forget(RequestRankDataList(babelTowerData, cacheMyRank: true));
 		BabelTowerCtx val = new BabelTowerCtx();
@@ -1223,11 +1223,11 @@ public class BabelTowerController : ActivityControllerBase
 		}
 		if (flag4)
 		{
-			List<int> teamRoleConfigIdList = SceneTeamModel.Instance.GetTeamRoleConfigIdList();
-			if (teamRoleConfigIdList != null && teamRoleConfigIdList.Count > 0)
+			List<int> teamNormalRoleConfigIdList = SceneTeamModel.Instance.GetTeamNormalRoleConfigIdList();
+			if (teamNormalRoleConfigIdList != null && teamNormalRoleConfigIdList.Count > 0)
 			{
 				value.MaxPassRoleSelection.Clear();
-				value.MaxPassRoleSelection.Add((IEnumerable<int>)teamRoleConfigIdList);
+				value.MaxPassRoleSelection.Add((IEnumerable<int>)teamNormalRoleConfigIdList);
 			}
 			RepeatedField<int> newBabelBuffIds = response.NewBabelBuffIds;
 			if (newBabelBuffIds.Count > 0)

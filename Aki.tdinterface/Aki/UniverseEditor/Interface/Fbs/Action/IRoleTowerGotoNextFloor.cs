@@ -8,11 +8,6 @@ public struct IRoleTowerGotoNextFloor : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRoleTowerGotoNextFloor GetRootAsIRoleTowerGotoNextFloor(ByteBuffer _bb)
 	{
 		return GetRootAsIRoleTowerGotoNextFloor(_bb, default);
@@ -34,40 +29,5 @@ public struct IRoleTowerGotoNextFloor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIRoleTowerGotoNextFloor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IRoleTowerGotoNextFloor> EndIRoleTowerGotoNextFloor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRoleTowerGotoNextFloor>(builder.EndTable());
-	}
-
-	public IRoleTowerGotoNextFloorT UnPack()
-	{
-		IRoleTowerGotoNextFloorT roleTowerGotoNextFloorT = new IRoleTowerGotoNextFloorT();
-		UnPackTo(roleTowerGotoNextFloorT);
-		return roleTowerGotoNextFloorT;
-	}
-
-	public void UnPackTo(IRoleTowerGotoNextFloorT _o)
-	{
-	}
-
-	public static Offset<IRoleTowerGotoNextFloor> Pack(FlatBufferBuilder builder, IRoleTowerGotoNextFloorT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIRoleTowerGotoNextFloor(builder);
-		return EndIRoleTowerGotoNextFloor(builder);
 	}
 }

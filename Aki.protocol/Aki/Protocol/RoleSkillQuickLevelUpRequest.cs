@@ -11,19 +11,19 @@ public sealed class RoleSkillQuickLevelUpRequest : IMessage<RoleSkillQuickLevelU
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 11;
+	public const int RoleIdFieldNumber = 4;
 
 	private int roleId_;
 
-	public const int SkillIdFieldNumber = 1;
+	public const int SkillIdFieldNumber = 6;
 
 	private int skillId_;
 
-	public const int TargetLevelFieldNumber = 7;
+	public const int TargetLevelFieldNumber = 10;
 
 	private int targetLevel_;
 
-	public const int UseBoxFieldNumber = 5;
+	public const int UseBoxFieldNumber = 11;
 
 	private bool useBox_;
 
@@ -205,25 +205,25 @@ public sealed class RoleSkillQuickLevelUpRequest : IMessage<RoleSkillQuickLevelU
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (RoleId != 0)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteInt32(RoleId);
+		}
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(SkillId);
-		}
-		if (UseBox)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteBool(UseBox);
 		}
 		if (TargetLevel != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(TargetLevel);
 		}
-		if (RoleId != 0)
+		if (UseBox)
 		{
 			output.WriteRawTag((byte)88);
-			output.WriteInt32(RoleId);
+			output.WriteBool(UseBox);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RoleSkillQuickLevelUpRequest : IMessage<RoleSkillQuickLevelU
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 32u:
+				RoleId = input.ReadInt32();
+				break;
+			case 48u:
 				SkillId = input.ReadInt32();
 				break;
-			case 40u:
-				UseBox = input.ReadBool();
-				break;
-			case 56u:
+			case 80u:
 				TargetLevel = input.ReadInt32();
 				break;
 			case 88u:
-				RoleId = input.ReadInt32();
+				UseBox = input.ReadBool();
 				break;
 			}
 		}

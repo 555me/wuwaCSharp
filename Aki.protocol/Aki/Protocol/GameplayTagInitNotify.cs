@@ -13,7 +13,7 @@ public sealed class GameplayTagInitNotify : IMessage<GameplayTagInitNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 10;
+	public const int IdFieldNumber = 6;
 
 	private long id_;
 
@@ -144,7 +144,7 @@ public sealed class GameplayTagInitNotify : IMessage<GameplayTagInitNotify>, IMe
 	{
 		if (Id != 0L)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(Id);
 		}
 		tags_.WriteTo(ref output, _repeated_tags_codec);
@@ -205,7 +205,7 @@ public sealed class GameplayTagInitNotify : IMessage<GameplayTagInitNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 48u:
 				Id = input.ReadInt64();
 				break;
 			case 106u:

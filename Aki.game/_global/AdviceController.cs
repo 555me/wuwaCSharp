@@ -254,18 +254,18 @@ public class AdviceController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16880, (Action<IMessage, CallbackStatus>)OnAdviceContentUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)15493, (Action<IMessage, CallbackStatus>)OnAdviceVoteUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)21702, (Action<IMessage, CallbackStatus>)OnAdviceUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)22745, (Action<IMessage, CallbackStatus>)OnAdviceSettingNotify);
+		Net.Instance.Register((ENotifyMessageId)26807, (Action<IMessage, CallbackStatus>)OnAdviceContentUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24508, (Action<IMessage, CallbackStatus>)OnAdviceVoteUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20844, (Action<IMessage, CallbackStatus>)OnAdviceUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29551, (Action<IMessage, CallbackStatus>)OnAdviceSettingNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16880);
-		Net.Instance.UnRegister((ENotifyMessageId)15493);
-		Net.Instance.UnRegister((ENotifyMessageId)22745);
-		Net.Instance.UnRegister((ENotifyMessageId)21702);
+		Net.Instance.UnRegister((ENotifyMessageId)26807);
+		Net.Instance.UnRegister((ENotifyMessageId)24508);
+		Net.Instance.UnRegister((ENotifyMessageId)29551);
+		Net.Instance.UnRegister((ENotifyMessageId)20844);
 	}
 
 	private void OnWorldLevelUp()
@@ -447,7 +447,7 @@ public class AdviceController : ControllerBase
 	private void RequestAdviceData()
 	{
 		AdviceRequest val = AdviceRequest.Create();
-		Net.Instance.Call((ERequestMessageId)23265, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18888, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -457,7 +457,7 @@ public class AdviceController : ControllerBase
 			AdviceResponse val2 = (AdviceResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28955);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28496);
 			}
 			else if (val2 != null)
 			{
@@ -496,7 +496,7 @@ public class AdviceController : ControllerBase
 		{
 			val.Contents.Add(adviceContentData.ConvertToPb());
 		}
-		Net.Instance.Call((ERequestMessageId)21703, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15651, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -506,7 +506,7 @@ public class AdviceController : ControllerBase
 			AdviceCreateResponse val2 = (AdviceCreateResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19764);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21101);
 			}
 			else
 			{
@@ -530,7 +530,7 @@ public class AdviceController : ControllerBase
 		{
 			val.Contents.Add(adviceContentData.ConvertToPb());
 		}
-		Net.Instance.Call((ERequestMessageId)28074, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28125, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -540,7 +540,7 @@ public class AdviceController : ControllerBase
 			AdviceModifyResponse val2 = (AdviceModifyResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18162);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17723);
 			}
 			else
 			{
@@ -553,7 +553,7 @@ public class AdviceController : ControllerBase
 	{
 		AdviceDeleteRequest val = AdviceDeleteRequest.Create();
 		val.Id = id;
-		Net.Instance.Call((ERequestMessageId)18057, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18590, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -563,7 +563,7 @@ public class AdviceController : ControllerBase
 			AdviceDeleteResponse val2 = (AdviceDeleteResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28966);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16321);
 			}
 			else
 			{
@@ -580,7 +580,7 @@ public class AdviceController : ControllerBase
 		AdviceVoteRequest val = AdviceVoteRequest.Create();
 		val.Id = entityId;
 		val.Type = type;
-		Net.Instance.Call((ERequestMessageId)23765, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25561, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -591,7 +591,7 @@ public class AdviceController : ControllerBase
 			AdviceVoteResponse val2 = (AdviceVoteResponse)msg;
 			if (val2 == null || (int)val2.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18076);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28616);
 				EventSystem.Instance.Emit(EEventName.OnAdviceVoteNotify);
 			}
 			else
@@ -657,7 +657,7 @@ public class AdviceController : ControllerBase
 	{
 		AdviceSetRequest message = AdviceSetRequest.Create();
 		message.IsShow = state;
-		Net.Instance.Call((ERequestMessageId)24164, (IMessage)(object)message, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19398, (IMessage)(object)message, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -667,7 +667,7 @@ public class AdviceController : ControllerBase
 			AdviceSetResponse val = (AdviceSetResponse)msg;
 			if (val == null || (int)val.ErrorCode > 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20925);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 21812);
 			}
 			else
 			{

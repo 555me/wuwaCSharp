@@ -13,9 +13,9 @@ public sealed class GachaResultNotify : IMessage<GachaResultNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GachaResultsFieldNumber = 7;
+	public const int GachaResultsFieldNumber = 6;
 
-	private static readonly FieldCodec<GachaResult> _repeated_gachaResults_codec = FieldCodec.ForMessage<GachaResult>(58u, GachaResult.Parser);
+	private static readonly FieldCodec<GachaResult> _repeated_gachaResults_codec = FieldCodec.ForMessage<GachaResult>(50u, GachaResult.Parser);
 
 	private readonly RepeatedField<GachaResult> gachaResults_ = new RepeatedField<GachaResult>();
 
@@ -160,7 +160,7 @@ public sealed class GachaResultNotify : IMessage<GachaResultNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 58)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

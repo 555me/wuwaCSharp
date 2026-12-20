@@ -38,7 +38,7 @@ public class LevelEventSetRegionConfig : LevelEventBase
 			value = config.Value;
 			reference = ("AreaId", value.RegionId);
 			buffer[1] = ("MpcData", mpcData);
-			instance.Error((ELogModule)119, (ELogAuthor)7, "[SetRegionConfig]未配置对应区域的MPCData", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)7, "[SetRegionConfig]未配置对应区域的MPCData", (ReadOnlySpan<(string, object)>)buffer);
 			FinishExecute(value: true);
 			return;
 		}
@@ -46,7 +46,7 @@ public class LevelEventSetRegionConfig : LevelEventBase
 		{
 			if (data == null || !((UnrealObject)data).IsValid())
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)7, "[SetRegionConfig]: MPCData无效", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)7, "[SetRegionConfig]: MPCData无效", default(ReadOnlySpan<(string, object)>));
 				FinishExecute(value: true);
 			}
 			else

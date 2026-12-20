@@ -13,21 +13,21 @@ public sealed class FriendRecentlyTeamUpdateNotify : IMessage<FriendRecentlyTeam
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddInfosFieldNumber = 5;
+	public const int AddInfosFieldNumber = 7;
 
-	private static readonly FieldCodec<RecentlyTeamInfo> _repeated_addInfos_codec = FieldCodec.ForMessage<RecentlyTeamInfo>(42u, RecentlyTeamInfo.Parser);
+	private static readonly FieldCodec<RecentlyTeamInfo> _repeated_addInfos_codec = FieldCodec.ForMessage<RecentlyTeamInfo>(58u, RecentlyTeamInfo.Parser);
 
 	private readonly RepeatedField<RecentlyTeamInfo> addInfos_ = new RepeatedField<RecentlyTeamInfo>();
 
-	public const int TimeUpdateFieldNumber = 1;
+	public const int TimeUpdateFieldNumber = 13;
 
-	private static readonly Codec<int, long> _map_timeUpdate_codec = new Codec<int, long>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt64(16u, 0L), 10u);
+	private static readonly Codec<int, long> _map_timeUpdate_codec = new Codec<int, long>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt64(16u, 0L), 106u);
 
 	private readonly MapField<int, long> timeUpdate_ = new MapField<int, long>();
 
-	public const int RemoveIdsFieldNumber = 11;
+	public const int RemoveIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_removeIds_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_removeIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> removeIds_ = new RepeatedField<int>();
 
@@ -147,9 +147,9 @@ public sealed class FriendRecentlyTeamUpdateNotify : IMessage<FriendRecentlyTeam
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		timeUpdate_.WriteTo(ref output, _map_timeUpdate_codec);
 		addInfos_.WriteTo(ref output, _repeated_addInfos_codec);
 		removeIds_.WriteTo(ref output, _repeated_removeIds_codec);
+		timeUpdate_.WriteTo(ref output, _map_timeUpdate_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -203,15 +203,15 @@ public sealed class FriendRecentlyTeamUpdateNotify : IMessage<FriendRecentlyTeam
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
-				timeUpdate_.AddEntriesFrom(ref input, _map_timeUpdate_codec);
-				break;
-			case 42u:
+			case 58u:
 				addInfos_.AddEntriesFrom(ref input, _repeated_addInfos_codec);
 				break;
-			case 88u:
-			case 90u:
+			case 96u:
+			case 98u:
 				removeIds_.AddEntriesFrom(ref input, _repeated_removeIds_codec);
+				break;
+			case 106u:
+				timeUpdate_.AddEntriesFrom(ref input, _map_timeUpdate_codec);
 				break;
 			}
 		}

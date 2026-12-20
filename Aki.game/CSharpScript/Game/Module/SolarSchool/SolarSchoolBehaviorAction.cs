@@ -70,7 +70,7 @@ public class SolarSchoolBehaviorAction : SolarSchoolActionBase
 				}
 				if (!val.GetResult() && !solarSchoolBehaviorAction.Settled)
 				{
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 执行行为界面打开失败", new ReadOnlySpan<(string, object)>(("behaviorId", (object)solarSchoolBehaviorAction.BehaviorId)));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 执行行为界面打开失败", new ReadOnlySpan<(string, object)>(("behaviorId", (object)solarSchoolBehaviorAction.BehaviorId)));
 					solarSchoolBehaviorAction.SettleResult();
 					solarSchoolBehaviorAction.Settled = true;
 					solarSchoolBehaviorAction.ViewOpened = false;
@@ -135,11 +135,11 @@ public class SolarSchoolBehaviorAction : SolarSchoolActionBase
 		ResultSettled = false;
 		if (BehaviorId <= 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] BehaviorAction 缺少有效 BehaviorId", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] BehaviorAction 缺少有效 BehaviorId", default(ReadOnlySpan<(string, object)>));
 			MarkFailed();
 			return;
 		}
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] BehaviorAction 开始", new ReadOnlySpan<(string, object)>(("behaviorId", (object)BehaviorId)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] BehaviorAction 开始", new ReadOnlySpan<(string, object)>(("behaviorId", (object)BehaviorId)));
 		SolarSchoolGamePlayModel instance = SolarSchoolGamePlayModel.Instance;
 		Nullable currentLevelRow = instance.PlayerData.GetCurrentLevelRow(BehaviorId);
 		int locationId;

@@ -11,15 +11,15 @@ public sealed class NpcTraceFailedRequest : IMessage<NpcTraceFailedRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 14;
+	public const int TreeOwnerIdFieldNumber = 3;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 4;
+	public const int TreeIncIdFieldNumber = 6;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 11;
+	public const int NodeIdFieldNumber = 4;
 
 	private int nodeId_;
 
@@ -178,20 +178,20 @@ public sealed class NpcTraceFailedRequest : IMessage<NpcTraceFailedRequest>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeIncId != 0L)
+		if (TreeOwnerId != 0)
 		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt64(TreeIncId);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(NodeId);
 		}
-		if (TreeOwnerId != 0)
+		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(TreeOwnerId);
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(TreeIncId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class NpcTraceFailedRequest : IMessage<NpcTraceFailedRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
-				TreeIncId = input.ReadInt64();
+			case 24u:
+				TreeOwnerId = input.ReadInt32();
 				break;
-			case 88u:
+			case 32u:
 				NodeId = input.ReadInt32();
 				break;
-			case 112u:
-				TreeOwnerId = input.ReadInt32();
+			case 48u:
+				TreeIncId = input.ReadInt64();
 				break;
 			}
 		}

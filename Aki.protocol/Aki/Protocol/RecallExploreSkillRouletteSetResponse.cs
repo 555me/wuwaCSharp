@@ -11,7 +11,7 @@ public sealed class RecallExploreSkillRouletteSetResponse : IMessage<RecallExplo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 5;
+	public const int ErrorIdFieldNumber = 2;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class RecallExploreSkillRouletteSetResponse : IMessage<RecallExplo
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RecallExploreSkillRouletteSetResponse : IMessage<RecallExplo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

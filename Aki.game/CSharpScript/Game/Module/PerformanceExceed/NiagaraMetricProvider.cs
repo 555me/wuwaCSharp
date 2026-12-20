@@ -8,7 +8,7 @@ namespace CSharpScript.Game.Module.PerformanceExceed;
 
 public class NiagaraMetricProvider : IPerfExceedMetricProvider
 {
-	private const int ALL_ASSET_CANDIDATES = int.MaxValue;
+	private readonly PerfExceedSample TotalsSample = new PerfExceedSample();
 
 	public string Name => "niagara";
 
@@ -16,51 +16,23 @@ public class NiagaraMetricProvider : IPerfExceedMetricProvider
 
 	public PerfExceedSample? Sample()
 	{
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		FNiagaraGlobalInfoInHUD globalInfo = UNiagaraFunctionLibrary.GetGlobalInfo();
-		TArray<FNiagaraAssetInfoEntry> topNiagaraAssets = UNiagaraFunctionLibrary.GetTopNiagaraAssets(int.MaxValue);
-		PerfExceedSample perfExceedSample = new PerfExceedSample
+		UWorld world = GlobalData.World;
+		if (world == null)
 		{
-			TotalActive = globalInfo.GlobalTotalActive,
-			TotalScalability = globalInfo.GlobalTotalScalability,
-			TotalParticles = globalInfo.GlobalTotalParticles,
-			TotalEmitters = globalInfo.GlobalTotalEmitters
-		};
-		if (topNiagaraAssets != null)
-		{
-			Enumerator<FNiagaraAssetInfoEntry> enumerator = topNiagaraAssets.GetEnumerator();
-			try
-			{
-				while (enumerator.MoveNext())
-				{
-					FNiagaraAssetInfoEntry current = enumerator.Current;
-					if (!((UnrealScriptStructProxy)(object)current == (UnrealScriptStructProxy)null))
-					{
-						perfExceedSample.Assets.Add(new PerfExceedAssetInfo
-						{
-							AssetName = current.AssetName,
-							AssetPath = current.AssetPath,
-							Particles = current.Particles,
-							Emitters = current.Emitters,
-							ActiveInstances = current.ActiveInstances,
-							ScalabilityInstances = current.ScalabilityInstances,
-							TotalInstances = current.TotalInstances
-						});
-					}
-				}
-			}
-			finally
-			{
-				((IDisposable)enumerator/*cast due to constrained. prefix*/).Dispose();
-			}
+			return null;
 		}
-		return perfExceedSample;
+		bool flag = UNiagaraPerfExceedLibrary.CaptureTotals(world, ref TotalsSample.TotalActive, ref TotalsSample.TotalScalability, ref TotalsSample.TotalParticles, ref TotalsSample.TotalEmitters);
+		GC.KeepAlive(world);
+		if (!flag)
+		{
+			return null;
+		}
+		return TotalsSample;
 	}
 
 	public PerfExceedPayload? BuildPayload(PerfExceedSubMetric subMetric)
 	{
-		PerfExceedSample perfExceedSample = Sample();
+		PerfExceedSample perfExceedSample = CaptureDetails();
 		if (perfExceedSample == null)
 		{
 			return null;
@@ -68,10 +40,34 @@ public class NiagaraMetricProvider : IPerfExceedMetricProvider
 		return BuildPayloadFromSample(perfExceedSample, subMetric);
 	}
 
+	public static PerfExceedSample? CaptureDetails()
+	{
+		UWorld world = GlobalData.World;
+		if (world == null)
+		{
+			return null;
+		}
+		string text = UNiagaraPerfExceedLibrary.Capture(world);
+		GC.KeepAlive(world);
+		if (string.IsNullOrEmpty(text))
+		{
+			return null;
+		}
+		return Json.Parse<PerfExceedSample>(text, (JsonSerializerOptions)null) ?? throw new InvalidOperationException("PerfExceed plugin snapshot deserialization failed");
+	}
+
 	public static PerfExceedPayload BuildPayloadFromSample(PerfExceedSample sample, PerfExceedSubMetric subMetric)
 	{
 		List<PerfExceedAssetInfo> topAssets = sample.GetTopAssets(subMetric, 10);
-		string value = Json.Stringify((object)ConvertTopList(topAssets, subMetric), (JsonSerializerOptions)null);
+		List<PerfExceedAssetInfo> list = new List<PerfExceedAssetInfo>(topAssets);
+		HashSet<string> hashSet = new HashSet<string>(StringComparer.Ordinal);
+		foreach (PerfExceedAssetInfo item in topAssets)
+		{
+			hashSet.Add(item.AssetId);
+		}
+		AppendInstancePeakAssets(sample, PerfExceedSubMetric.Particles, list, hashSet);
+		AppendInstancePeakAssets(sample, PerfExceedSubMetric.Emitters, list, hashSet);
+		string value = Json.Stringify((object)ConvertTopList(list, subMetric), (JsonSerializerOptions)null);
 		if (string.IsNullOrEmpty(value))
 		{
 			throw new InvalidOperationException("PerfExceed Top10 JSON serialization failed");
@@ -101,6 +97,32 @@ public class NiagaraMetricProvider : IPerfExceedMetricProvider
 		};
 	}
 
+	private static void AppendInstancePeakAssets(PerfExceedSample sample, PerfExceedSubMetric metric, List<PerfExceedAssetInfo> candidates, HashSet<string> identities)
+	{
+		List<PerfExceedAssetInfo> list = new List<PerfExceedAssetInfo>();
+		foreach (PerfExceedAssetInfo asset in sample.Assets)
+		{
+			int? num = ((metric == PerfExceedSubMetric.Particles) ? asset.MaxInstanceParticles : asset.MaxInstanceEmitters);
+			if (num.HasValue && num.Value > 0)
+			{
+				list.Add(asset);
+			}
+		}
+		list.Sort((PerfExceedAssetInfo a, PerfExceedAssetInfo b) =>
+		{
+			int? num3 = ((metric == PerfExceedSubMetric.Particles) ? a.MaxInstanceParticles : a.MaxInstanceEmitters);
+			int num4 = ((metric == PerfExceedSubMetric.Particles) ? b.MaxInstanceParticles : b.MaxInstanceEmitters).GetValueOrDefault().CompareTo(num3.GetValueOrDefault());
+			return (num4 == 0) ? StringComparer.Ordinal.Compare(a.AssetId, b.AssetId) : num4;
+		});
+		for (int num2 = 0; num2 < Math.Min(10, list.Count); num2++)
+		{
+			if (identities.Add(list[num2].AssetId))
+			{
+				candidates.Add(list[num2]);
+			}
+		}
+	}
+
 	private static List<PerfExceedTopAssetInfo> ConvertTopList(List<PerfExceedAssetInfo> topAssets, PerfExceedSubMetric metric)
 	{
 		List<PerfExceedTopAssetInfo> list = new List<PerfExceedTopAssetInfo>(topAssets.Count);
@@ -114,7 +136,9 @@ public class NiagaraMetricProvider : IPerfExceedMetricProvider
 				i_particles = topAsset.Particles,
 				i_emitters = topAsset.Emitters,
 				i_active = topAsset.ActiveInstances,
-				i_scalability = topAsset.ScalabilityInstances
+				i_scalability = topAsset.ScalabilityInstances,
+				i_max_instance_particles = topAsset.MaxInstanceParticles,
+				i_max_instance_emitters = topAsset.MaxInstanceEmitters
 			});
 		}
 		return list;

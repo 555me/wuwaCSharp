@@ -31,7 +31,7 @@ public class ActivityActionFactory : Singleton
 		{
 			if (Creators.ContainsKey(type))
 			{
-				Log.Instance.Warn((ELogModule)199, (ELogAuthor)79, "ActivityActionFactory 重复注册 ActionType，后者覆盖前者", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+				Log.Instance.Warn((ELogModule)202, (ELogAuthor)79, "ActivityActionFactory 重复注册 ActionType，后者覆盖前者", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 			}
 			Creators[type] = creator;
 		}
@@ -46,13 +46,13 @@ public class ActivityActionFactory : Singleton
 	{
 		if (!Creators.TryGetValue(type, out Func<ActivityActionBase> value))
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)79, "ActivityActionFactory 未注册的 ActionType", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)79, "ActivityActionFactory 未注册的 ActionType", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 			return null;
 		}
 		ActivityActionBase activityActionBase = value();
 		if (activityActionBase == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)79, "ActivityActionFactory 创建委托返回 null", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)79, "ActivityActionFactory 创建委托返回 null", new ReadOnlySpan<(string, object)>(("Type", (object)type)));
 			return null;
 		}
 		activityActionBase.ParseParams(parameters ?? EmptyParams);

@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.LGUIManagerActor")]
-[UnrealStructLayout(1984, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 1984)]
+[UnrealStructLayout(2224, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2224)]
 public class ALGUIManagerActor : AActor, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.LGUIManagerActor";
@@ -16,10 +16,6 @@ public class ALGUIManagerActor : AActor, IUnrealUObject, IUnrealObject
 	private static nint _ClassPtr;
 
 	private static nint _ClassDefaultObjectPtr;
-
-	internal static int __PropertyOffset_AllUIItem;
-
-	private TArray<TWeakObjectPtr<UUIItem>>? _AllUIItem;
 
 	internal static int __PropertyOffset_AllCanvas;
 
@@ -90,19 +86,6 @@ public class ALGUIManagerActor : AActor, IUnrealUObject, IUnrealObject
 	internal static int __PropertyOffset_DirtyRootCanvasSet;
 
 	private TSet<ULGUICanvas>? _DirtyRootCanvasSet;
-
-	public TArray<TWeakObjectPtr<UUIItem>> AllUIItem
-	{
-		get
-		{
-			FastCheckIsValid();
-			return _AllUIItem ?? (_AllUIItem = new TArray<TWeakObjectPtr<UUIItem>>(NativePtr + __PropertyOffset_AllUIItem, this));
-		}
-		set
-		{
-			AllUIItem.CopyAssign(value);
-		}
-	}
 
 	public TArray<ULGUICanvas> AllCanvas
 	{

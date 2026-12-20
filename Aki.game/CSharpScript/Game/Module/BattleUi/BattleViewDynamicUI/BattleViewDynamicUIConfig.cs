@@ -8,5 +8,7 @@ public class BattleViewDynamicUIConfig
 
 	public EBattleViewChildType ChildType;
 
+	public Type UiClass;
+
 	public Func<BattleViewDynamicUiBase> CreateUi;
 }

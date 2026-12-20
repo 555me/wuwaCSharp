@@ -17,25 +17,25 @@ public sealed class UpdateSceneGroupDataRequest : IMessage<UpdateSceneGroupDataR
 
 	private long curEntId_;
 
-	public const int EntityIdsFieldNumber = 9;
+	public const int EntityIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(74u);
+	private static readonly FieldCodec<long> _repeated_entityIds_codec = FieldCodec.ForInt64(106u);
 
 	private readonly RepeatedField<long> entityIds_ = new RepeatedField<long>();
 
-	public const int TargetGroupFieldNumber = 10;
+	public const int TargetGroupFieldNumber = 3;
 
 	private ESceneRolesGroup targetGroup_;
 
-	public const int IsReplaceFieldNumber = 3;
+	public const int IsReplaceFieldNumber = 8;
 
 	private bool isReplace_;
 
-	public const int NeedReserveFieldNumber = 4;
+	public const int NeedReserveFieldNumber = 10;
 
 	private bool needReserve_;
 
-	public const int ShowTipsFieldNumber = 8;
+	public const int ShowTipsFieldNumber = 15;
 
 	private bool showTips_;
 
@@ -250,31 +250,31 @@ public sealed class UpdateSceneGroupDataRequest : IMessage<UpdateSceneGroupDataR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsReplace)
+		if (TargetGroup != ESceneRolesGroup.GroupNone)
 		{
 			output.WriteRawTag((byte)24);
-			output.WriteBool(IsReplace);
-		}
-		if (NeedReserve)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteBool(NeedReserve);
+			output.WriteEnum((int)TargetGroup);
 		}
 		if (CurEntId != 0L)
 		{
 			output.WriteRawTag((byte)48);
 			output.WriteInt64(CurEntId);
 		}
-		if (ShowTips)
+		if (IsReplace)
 		{
 			output.WriteRawTag((byte)64);
-			output.WriteBool(ShowTips);
+			output.WriteBool(IsReplace);
 		}
-		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
-		if (TargetGroup != ESceneRolesGroup.GroupNone)
+		if (NeedReserve)
 		{
 			output.WriteRawTag((byte)80);
-			output.WriteEnum((int)TargetGroup);
+			output.WriteBool(NeedReserve);
+		}
+		entityIds_.WriteTo(ref output, _repeated_entityIds_codec);
+		if (ShowTips)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(ShowTips);
 		}
 		if (_unknownFields != null)
 		{
@@ -366,23 +366,23 @@ public sealed class UpdateSceneGroupDataRequest : IMessage<UpdateSceneGroupDataR
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 24u:
-				IsReplace = input.ReadBool();
-				break;
-			case 32u:
-				NeedReserve = input.ReadBool();
+				TargetGroup = (ESceneRolesGroup)input.ReadEnum();
 				break;
 			case 48u:
 				CurEntId = input.ReadInt64();
 				break;
 			case 64u:
-				ShowTips = input.ReadBool();
-				break;
-			case 72u:
-			case 74u:
-				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
+				IsReplace = input.ReadBool();
 				break;
 			case 80u:
-				TargetGroup = (ESceneRolesGroup)input.ReadEnum();
+				NeedReserve = input.ReadBool();
+				break;
+			case 104u:
+			case 106u:
+				entityIds_.AddEntriesFrom(ref input, _repeated_entityIds_codec);
+				break;
+			case 120u:
+				ShowTips = input.ReadBool();
 				break;
 			}
 		}

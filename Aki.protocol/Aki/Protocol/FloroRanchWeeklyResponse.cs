@@ -11,19 +11,19 @@ public sealed class FloroRanchWeeklyResponse : IMessage<FloroRanchWeeklyResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int SubInsIdFieldNumber = 2;
+	public const int SubInsIdFieldNumber = 1;
 
 	private int subInsId_;
 
-	public const int PlayerInfoFieldNumber = 15;
+	public const int PlayerInfoFieldNumber = 2;
 
 	private FloroRanchPlayerInfo playerInfo_;
 
@@ -207,23 +207,23 @@ public sealed class FloroRanchWeeklyResponse : IMessage<FloroRanchWeeklyResponse
 	{
 		if (SubInsId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(SubInsId);
-		}
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)ErrorCode);
-		}
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ActivityId);
 		}
 		if (playerInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)PlayerInfo);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(ActivityId);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class FloroRanchWeeklyResponse : IMessage<FloroRanchWeeklyResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				SubInsId = input.ReadInt32();
 				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 72u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 122u:
+			case 18u:
 				if (playerInfo_ == null)
 				{
 					PlayerInfo = new FloroRanchPlayerInfo();
 				}
 				input.ReadMessage((IMessage)(object)PlayerInfo);
+				break;
+			case 48u:
+				ActivityId = input.ReadInt32();
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

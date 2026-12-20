@@ -455,7 +455,7 @@ public class MotorcyclePerformComponent : VehiclePerformComponent, IStaticVariab
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("vehicleCreatureDataId", num?.ToString() ?? "null");
 			buffer[1] = ("passengerCreatureDataId", num2?.ToString() ?? "null");
-			instance.Error((ELogModule)243, (ELogAuthor)73, "MotorcyclePerformComponent.SetDitherEnable: 载具或乘客不存在", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)246, (ELogAuthor)73, "MotorcyclePerformComponent.SetDitherEnable: 载具或乘客不存在", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -773,7 +773,7 @@ public class MotorcyclePerformComponent : VehiclePerformComponent, IStaticVariab
 		Nullable trialMotorConfig = MotorConfig.Instance.GetTrialMotorConfig(TrialAttributeId.Value);
 		if (!trialMotorConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)243, (ELogAuthor)86, "无效的试用属性", new ReadOnlySpan<(string, object)>(("Id", (object)TrialAttributeId)));
+			Log.Instance.Error((ELogModule)246, (ELogAuthor)86, "无效的试用属性", new ReadOnlySpan<(string, object)>(("Id", (object)TrialAttributeId)));
 			return;
 		}
 		TrialMotor value = trialMotorConfig.Value;
@@ -796,11 +796,11 @@ public class MotorcyclePerformComponent : VehiclePerformComponent, IStaticVariab
 				Log instance2 = Log.Instance;
 				value = trialMotorConfig.Value;
 				(string, object) reference = ("Level", value.Level);
-				instance2.Error((ELogModule)243, (ELogAuthor)86, "无效的等级", new ReadOnlySpan<(string, object)>(in reference));
+				instance2.Error((ELogModule)246, (ELogAuthor)86, "无效的等级", new ReadOnlySpan<(string, object)>(in reference));
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)243, (ELogAuthor)86, "添加试用属性Modifier", new ReadOnlySpan<(string, object)>(("Level", (object)TrialAttributeId)));
+				Log.Instance.Info((ELogModule)246, (ELogAuthor)86, "添加试用属性Modifier", new ReadOnlySpan<(string, object)>(("Level", (object)TrialAttributeId)));
 				FormationAttributeController instance3 = FormationAttributeController.Instance;
 				string modifierKey = ModifierKey;
 				MotorLvl value2 = motorLevelConfig.Value;
@@ -826,7 +826,7 @@ public class MotorcyclePerformComponent : VehiclePerformComponent, IStaticVariab
 				component?.RemoveTag(GameplayTagDefine.EGameplayTagId["载具.摩托.科技树.战斗相关.科技树3节点7"]);
 			}
 		}
-		Log.Instance.Info((ELogModule)243, (ELogAuthor)86, "移除试用属性Modifier", new ReadOnlySpan<(string, object)>(("Id", (object)TrialAttributeId)));
+		Log.Instance.Info((ELogModule)246, (ELogAuthor)86, "移除试用属性Modifier", new ReadOnlySpan<(string, object)>(("Id", (object)TrialAttributeId)));
 		FormationAttributeController.Instance.RemoveSpeedModifier(ModifierKey, EFormationAttributeId.MotorcycleStrength);
 	}
 

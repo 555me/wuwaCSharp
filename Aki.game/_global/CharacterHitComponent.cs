@@ -7,6 +7,7 @@ using Aki.TDConfigMgr.Component;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using AkiClient.Game.Aki.Character.Vision;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
+using AkiClient.Game.Aki.UI.Manager;
 using CSharpScript.Game;
 using CSharpScript.Game.Camera;
 using CSharpScript.Game.Common.Event;
@@ -259,20 +260,22 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
 		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
 		DEFALUT_SLOT_NAME = new FName("DefaultSlot");
-		forbidHitTagIds = new int[5]
+		forbidHitTagIds = new int[6]
 		{
 			GameplayTagDefine.EGameplayTagId["行为状态.逻辑状态.濒死"],
 			GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪开始"],
 			GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪中"],
 			GameplayTagDefine.EGameplayTagId["行为状态.动作状态.受击.被抓取"],
-			GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]
+			GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"],
+			GameplayTagDefine.EGameplayTagId["角色.机甲通用.状态.水中"]
 		};
-		enterFkForbidHitTagIds = new int[4]
+		enterFkForbidHitTagIds = new int[5]
 		{
 			GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪开始"],
 			GameplayTagDefine.EGameplayTagId["怪物.common.状态标识.瘫痪中"],
 			GameplayTagDefine.EGameplayTagId["行为状态.动作状态.受击.被抓取"],
-			GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"]
+			GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"],
+			GameplayTagDefine.EGameplayTagId["角色.机甲通用.状态.水中"]
 		};
 		lightHits = new HashSet<EHitAnim>
 		{
@@ -1201,9 +1204,9 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 
 	private void ProcessHitEffect()
 	{
-		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
 		Dictionary<FName, EHitEffectType> hitEffects = GetHitEffects();
 		if (hitEffects == null || hitEffects.Count <= 0)
 		{
@@ -1215,11 +1218,11 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 		Vector val = (Vector)((value != null) ? ((object)value.Scale) : ((object)Vector.OneVectorProxy));
 		HitEffectTransform.Set((IVector)(object)hitPosition, (IQuat)(object)HitData.HitEffectRotation.Quaternion((Quat)null), (IVector)(object)val);
 		Entity attacker = HitData.Attacker;
-		CharacterAudioComponent obj = ((attacker != null) ? attacker.GetComponent<CharacterAudioComponent>() : null);
+		CharacterAudioComponent characterAudioComponent = ((attacker != null) ? attacker.GetComponent<CharacterAudioComponent>() : null);
 		ERoleAudioPriorityType fromPrimaryRole = ERoleAudioPriorityType.OtherControl;
-		if (obj is RoleAudioComponent roleAudioComponent)
+		if (characterAudioComponent != null && characterAudioComponent.IsCharacterAudioEnabled())
 		{
-			fromPrimaryRole = roleAudioComponent.CurrentPriority;
+			fromPrimaryRole = characterAudioComponent.CurrentPriority;
 		}
 		EffectContext context = HitStaticFunction.CreateEffectContext(HitData.Attacker, disablePostProcess: true);
 		string audioOnHit = render.AudioOnHit;
@@ -1384,8 +1387,8 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bd: Unknown result type (might be due to invalid IL or missing references)
 		if (IsCooling || CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Widget) || CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Sequence) || !HitData.IsShaking)
 		{
 			return;
@@ -1393,7 +1396,8 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 		BulletDataRender render = HitData.ReBulletData.Render;
 		FName val = (IsHitWeakness ? render.AttackerCameraShakeOnHitWeakPoint : render.AttackerCameraShakeOnHit);
 		FName victimCameraShakeOnHit = render.VictimCameraShakeOnHit;
-		if (!val.IsNone())
+		bool flag = render.AiControlEffective || !CameraUtility.CheckIsAiControlRole(AttackerEntity);
+		if (!val.IsNone() & flag)
 		{
 			if (HitEffectReplaced != null)
 			{
@@ -1634,7 +1638,11 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 		if (CounterAttackType == ECounterAttackType.Vision && !IsTriggerCounterAnimation)
 		{
 			visionCounterAttackId = VisionCounterAttackInfoInternal.对策事件ID;
-			GlobalData.BpEventManager.当触发对策事件时.Broadcast(VisionCounterAttackInfoInternal.对策事件ID, hitData.ToUeHitInformation());
+			当触发对策事件时 当触发对策事件时2 = GlobalData.BpEventManager.当触发对策事件时;
+			if (((FMulticastScriptDelegate)当触发对策事件时2).IsBound())
+			{
+				当触发对策事件时2.Broadcast(VisionCounterAttackInfoInternal.对策事件ID, hitData.ToUeHitInformation());
+			}
 		}
 		BulletInfo bulletInfo = EntitySystem.Instance.Get<BulletEntity>(hitData.BulletEntityId).GetBulletInfo();
 		int skillId = bulletInfo.BulletInitParams.SkillId;
@@ -1673,7 +1681,11 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 			}
 		}
 		SceneTeamController.Instance.EmitEvent(((EntityComponent)this).Entity, EEventName.CharBeHitLocal, hitData, p);
-		GlobalData.BpEventManager.当有角色受击时.Broadcast(ActorComp.Actor, hitData.ToUeHitInformation());
+		当有角色受击时 当有角色受击时2 = GlobalData.BpEventManager.当有角色受击时;
+		if (((FMulticastScriptDelegate)当有角色受击时2).IsBound())
+		{
+			当有角色受击时2.Broadcast(ActorComp.Actor, hitData.ToUeHitInformation());
+		}
 		CharacterStateMachineNewComponent component2 = ((EntityComponent)this).Entity.GetComponent<CharacterStateMachineNewComponent>();
 		if (component2 != null)
 		{
@@ -2293,24 +2305,27 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 
 	private void BeCounterAttackCamera(SCounterAttackEffect counterAttackEffect)
 	{
-		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		if (!CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Widget) && !CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Sequence))
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0062: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0085: Unknown result type (might be due to invalid IL or missing references)
+		if (counterAttackEffect.摄像机设置.摄像机配置.IsAiControlModifier || !CameraUtility.CheckIsAiControlRole(AttackerEntity))
 		{
-			FVectorDouble value = ((AActor)((Entity)CameraModel.Instance.MainModel.FightCamera).GetComponent<FightCameraDisplayComponent>().CameraActor).D_K2_GetActorLocation();
-			CameraController.Instance.PlayWorldCameraShake(TSubclassOf<UCameraShakeBase>.op_Implicit(ClassExtension.ToClass(counterAttackEffect.震屏.Get())), value, 0f, 100f, 1f, shakeTowardsEpicenter: false);
+			if (!CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Widget) && !CameraController.Instance.MainModel.IsModeEnabled(ECustomCameraMode.Sequence))
+			{
+				FVectorDouble value = ((AActor)((Entity)CameraModel.Instance.MainModel.FightCamera).GetComponent<FightCameraDisplayComponent>().CameraActor).D_K2_GetActorLocation();
+				CameraController.Instance.PlayWorldCameraShake(TSubclassOf<UCameraShakeBase>.op_Implicit(ClassExtension.ToClass(counterAttackEffect.震屏.Get())), value, 0f, 100f, 1f, shakeTowardsEpicenter: false);
+			}
+			CameraController.Instance.MainModel.FightCamera.LogicComponent.ApplyCameraModify(counterAttackEffect.摄像机设置.Tag, counterAttackEffect.摄像机设置.持续时间, counterAttackEffect.摄像机设置.淡入时间, counterAttackEffect.摄像机设置.淡出时间, counterAttackEffect.摄像机设置.摄像机配置, null, counterAttackEffect.摄像机设置.打断淡出时间, null, null, default, counterAttackEffect.摄像机设置.CameraAttachSocket);
 		}
-		CameraController.Instance.MainModel.FightCamera.LogicComponent.ApplyCameraModify(counterAttackEffect.摄像机设置.Tag, counterAttackEffect.摄像机设置.持续时间, counterAttackEffect.摄像机设置.淡入时间, counterAttackEffect.摄像机设置.淡出时间, counterAttackEffect.摄像机设置.摄像机配置, null, counterAttackEffect.摄像机设置.打断淡出时间, null, null, default, counterAttackEffect.摄像机设置.CameraAttachSocket);
 	}
 
 	private void BeCounterAttackMontage()
@@ -2340,7 +2355,7 @@ public class CharacterHitComponent : BaseHitComponent, IStaticVariableResetter
 			val.CounterAnIndex = CounterAttackAnsIndex;
 			BeforeHitPush val2 = BeforeHitPush.Create();
 			val2.BeforeHitInformation = val;
-			CombatNet.Instance.Send((EPushMessageId)21161, ((EntityComponent)this).Entity, (IMessage)(object)val2);
+			CombatNet.Instance.Send((EPushMessageId)16410, ((EntityComponent)this).Entity, (IMessage)(object)val2);
 		}
 	}
 

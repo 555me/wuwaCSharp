@@ -158,7 +158,7 @@ public class RenderAssistant : SeqBaseAssistant
 		bool result = true;
 		if (!SequenceRenderSettings.GetTexureStreamingEnable(GameSettingsManager.Instance.GetCurrentValue(EFunction.IMAGEQUALITY).HasValue ? ((EGameQualitySettingLevel)GameSettingsManager.Instance.GetCurrentValue(EFunction.IMAGEQUALITY).Value) : EGameQualitySettingLevel.Middle))
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "当前画质等级不开启纹理流送", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "当前画质等级不开启纹理流送", default(ReadOnlySpan<(string, object)>));
 			return result;
 		}
 		BP_SequenceData_C sequenceData = Model.SequenceData;
@@ -183,7 +183,7 @@ public class RenderAssistant : SeqBaseAssistant
 	{
 		if (!SequenceRenderSettings.GetTexureStreamingEnable(GameSettingsManager.Instance.GetCurrentValue(EFunction.IMAGEQUALITY).HasValue ? ((EGameQualitySettingLevel)GameSettingsManager.Instance.GetCurrentValue(EFunction.IMAGEQUALITY).Value) : EGameQualitySettingLevel.Middle))
 		{
-			Log.Instance.Info((ELogModule)112, (ELogAuthor)7, "当前画质等级不开启纹理流送", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)115, (ELogAuthor)7, "当前画质等级不开启纹理流送", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BP_SequenceData_C sequenceData = Model.SequenceData;

@@ -248,7 +248,7 @@ public class WorldMapController : UiControllerBase
 		{
 			OpenType = (MapOpenType)openType
 		};
-		Net.Instance.Send((EPushMessageId)19992, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)19141, (IMessage)(object)val);
 	}
 
 	public void OpenView(EOpenMapType openType, bool isBattleViewOpen, object? data = null, Action<bool, int>? callback = null)
@@ -414,7 +414,7 @@ public class WorldMapController : UiControllerBase
 		{
 			WorldMapModel.Instance.LastBigSceneMiniMapInfo = null;
 		}
-		else if (WorldMapModel.Instance.InstIsType(instanceId, (InstanceType)1, (EDungeonSubType)12))
+		else if (WorldMapModel.Instance.InstIsType(instanceId, (InstanceType)1, (EDungeonSubType)12) || WorldMapModel.Instance.InstIsType(instanceId, (InstanceType)6, (EDungeonSubType)12))
 		{
 			WorldMapModel.Instance.LastBigSceneMiniMapInfo = null;
 		}
@@ -427,7 +427,7 @@ public class WorldMapController : UiControllerBase
 	private void RequestLastBigSceneMiniMapInfo(int dungeonId)
 	{
 		LastBigSceneMiniMapInfoRequest val = LastBigSceneMiniMapInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)28705, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)19748, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -436,7 +436,7 @@ public class WorldMapController : UiControllerBase
 			LastBigSceneMiniMapInfoResponse val2 = (LastBigSceneMiniMapInfoResponse)msg;
 			if ((int)val2.Code != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 20403);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.Code, 19672);
 			}
 			LastBigSceneMiniMapInfo lastBigSceneMiniMapInfo = new LastBigSceneMiniMapInfo
 			{
@@ -480,7 +480,7 @@ public class WorldMapController : UiControllerBase
 		int? pendingOpenWorldMapQuestId = WorldMapModel.Instance.PendingOpenWorldMapQuestId;
 		if (!pendingOpenWorldMapQuestId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)87, "【疑难杂症】地图聚焦行为->任务id被提前清空了", new ReadOnlySpan<(string, object)>(("questId", (object)pendingOpenWorldMapQuestId)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)87, "【疑难杂症】地图聚焦行为->任务id被提前清空了", new ReadOnlySpan<(string, object)>(("questId", (object)pendingOpenWorldMapQuestId)));
 			EventSystem.Instance.Remove(EEventName.AfterLogicTreeChildQuestNodeStatusChange, (Delegate)new Action<GeneralContext, ChildQuestNodeStatus, ChildQuestNodeStatus>(OnChildQuestNodeStatusChanged));
 		}
 		else
@@ -495,7 +495,7 @@ public class WorldMapController : UiControllerBase
 			QuestMarkCreateInfo markByQuestId = MapModel.Instance.GetMarkByQuestId(questIdValue);
 			if (markByQuestId == null)
 			{
-				Log.Instance.Error((ELogModule)119, (ELogAuthor)87, "地图聚焦行为失败->任务仍没有创建标记", new ReadOnlySpan<(string, object)>(("questId", (object)questIdValue)));
+				Log.Instance.Error((ELogModule)122, (ELogAuthor)87, "地图聚焦行为失败->任务仍没有创建标记", new ReadOnlySpan<(string, object)>(("questId", (object)questIdValue)));
 				return;
 			}
 			WorldMapViewOpenParams data = new WorldMapViewOpenParams
@@ -548,7 +548,7 @@ public class WorldMapController : UiControllerBase
 			Z = (float)endPos.Z
 		};
 		val.MapId = mapId;
-		Net.Instance.Call((ERequestMessageId)27225, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)16057, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -557,7 +557,7 @@ public class WorldMapController : UiControllerBase
 			NavigationFindPathResponse val2 = (NavigationFindPathResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27703);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20196);
 			}
 		}), 0);
 	}

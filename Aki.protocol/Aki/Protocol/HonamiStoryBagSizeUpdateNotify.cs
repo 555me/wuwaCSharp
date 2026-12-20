@@ -13,9 +13,9 @@ public sealed class HonamiStoryBagSizeUpdateNotify : IMessage<HonamiStoryBagSize
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BagSizeFieldNumber = 9;
+	public const int BagSizeFieldNumber = 7;
 
-	private static readonly Codec<int, int> _map_bagSize_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 74u);
+	private static readonly Codec<int, int> _map_bagSize_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 58u);
 
 	private readonly MapField<int, int> bagSize_ = new MapField<int, int>();
 
@@ -160,7 +160,7 @@ public sealed class HonamiStoryBagSizeUpdateNotify : IMessage<HonamiStoryBagSize
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

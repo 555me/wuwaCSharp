@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct MotorDevelopTask : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? TaskRewardCache;
+	private Dictionary<int, int>? TaskRewardCache;
 
-	private FrozenDictionary<int, int>? TaskRewardShowCache;
+	private Dictionary<int, int>? TaskRewardShowCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -199,7 +198,7 @@ public struct MotorDevelopTask : IFlatbufferObject
 	{
 		if (TaskRewardCache == null)
 		{
-			TaskRewardCache = TaskRewardIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			TaskRewardCache = TaskRewardIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -207,19 +206,7 @@ public struct MotorDevelopTask : IFlatbufferObject
 	{
 		if (TaskRewardShowCache == null)
 		{
-			TaskRewardShowCache = TaskRewardShowIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			TaskRewardShowCache = TaskRewardShowIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetTaskRewardFrozenDict()
-	{
-		EnsureTaskRewardCacheIfNeeded();
-		return TaskRewardCache;
-	}
-
-	public FrozenDictionary<int, int> GetTaskRewardShowFrozenDict()
-	{
-		EnsureTaskRewardShowCacheIfNeeded();
-		return TaskRewardShowCache;
 	}
 }

@@ -63,7 +63,7 @@ public class FriendItem : GridProxyAbstract<FriendItemSt>
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__13 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -98,7 +98,7 @@ public class FriendItem : GridProxyAbstract<FriendItemSt>
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__13>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__15>(ref val2, ref this);
 						return;
 					}
 				}
@@ -143,6 +143,10 @@ public class FriendItem : GridProxyAbstract<FriendItemSt>
 
 	private TeamItem? TeamItem;
 
+	private readonly Action<int>? OnInvite;
+
+	private readonly string? InviteBtnTextId;
+
 	protected int FriendInstanceId;
 
 	protected EUiViewName? BelongView;
@@ -159,9 +163,11 @@ public class FriendItem : GridProxyAbstract<FriendItemSt>
 
 	private bool IsInBlackList;
 
-	public FriendItem(EUiViewName belongView, UUIItem? uiItem = null)
+	public FriendItem(EUiViewName belongView, UUIItem? uiItem = null, Action<int>? onInvite = null, string? inviteBtnTextId = null)
 	{
 		BelongView = belongView;
+		OnInvite = onInvite;
+		InviteBtnTextId = inviteBtnTextId;
 		FriendModel.Instance.ShowingView = BelongView;
 		if (uiItem != null)
 		{
@@ -227,17 +233,17 @@ public class FriendItem : GridProxyAbstract<FriendItemSt>
 		BtnBindInfo = list2;
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__13))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__15))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__13 obj = default;
+		_003COnBeforeStartAsync_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__13>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -267,9 +273,16 @@ public class FriendItem : GridProxyAbstract<FriendItemSt>
 
 	private void OnClickConfirmButton()
 	{
-		if (GetPlayerData().PlayerIsOnline && IfCanEnterOtherWorld())
+		if (GetPlayerData().PlayerIsOnline)
 		{
-			OnlineController.Instance.ApplyJoinWorldRequest(GetPlayerData().PlayerId, (WorldEnterWay)0);
+			if (OnInvite != null)
+			{
+				OnInvite(GetPlayerData().PlayerId);
+			}
+			else if (IfCanEnterOtherWorld())
+			{
+				OnlineController.Instance.ApplyJoinWorldRequest(GetPlayerData().PlayerId, (WorldEnterWay)0);
+			}
 		}
 	}
 
@@ -483,7 +496,7 @@ public class FriendItem : GridProxyAbstract<FriendItemSt>
 		}
 		else
 		{
-			ConfirmBtn.RefreshText("FriendApplyJoin");
+			ConfirmBtn.RefreshText(InviteBtnTextId ?? "FriendApplyJoin");
 		}
 	}
 

@@ -11,7 +11,7 @@ public sealed class TowerApplyFloorDataRequest : IMessage<TowerApplyFloorDataReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ApplyFieldNumber = 3;
+	public const int ApplyFieldNumber = 13;
 
 	private bool apply_;
 
@@ -126,7 +126,7 @@ public sealed class TowerApplyFloorDataRequest : IMessage<TowerApplyFloorDataReq
 	{
 		if (Apply)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)104);
 			output.WriteBool(Apply);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class TowerApplyFloorDataRequest : IMessage<TowerApplyFloorDataReq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

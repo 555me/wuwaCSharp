@@ -21,11 +21,6 @@ public struct IReignsCallCard : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IReignsCallCard GetRootAsIReignsCallCard(ByteBuffer _bb)
 	{
 		return GetRootAsIReignsCallCard(_bb, default);
@@ -47,53 +42,5 @@ public struct IReignsCallCard : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IReignsCallCard> CreateIReignsCallCard(FlatBufferBuilder builder, int CardId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddCardId(builder, CardId);
-		return EndIReignsCallCard(builder);
-	}
-
-	public static void StartIReignsCallCard(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddCardId(FlatBufferBuilder builder, int cardId)
-	{
-		builder.AddInt(0, cardId, 0);
-	}
-
-	public static Offset<IReignsCallCard> EndIReignsCallCard(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IReignsCallCard>(builder.EndTable());
-	}
-
-	public IReignsCallCardT UnPack()
-	{
-		IReignsCallCardT reignsCallCardT = new IReignsCallCardT();
-		UnPackTo(reignsCallCardT);
-		return reignsCallCardT;
-	}
-
-	public void UnPackTo(IReignsCallCardT _o)
-	{
-		_o.CardId = CardId;
-	}
-
-	public static Offset<IReignsCallCard> Pack(FlatBufferBuilder builder, IReignsCallCardT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIReignsCallCard(builder, _o.CardId);
 	}
 }

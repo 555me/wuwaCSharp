@@ -87,6 +87,22 @@ public class IAfterTeleportConfig
 		}
 	}
 
+	public virtual bool? IsResetCameraRotation
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.IsResetCameraRotation;
+			}
+			return PocoInterface?.IsResetCameraRotation;
+		}
+		set
+		{
+			GetOrCreatePoco().IsResetCameraRotation = value;
+		}
+	}
+
 	public virtual int? RailEntityId
 	{
 		get
@@ -123,7 +139,7 @@ public class IAfterTeleportConfig
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IAfterTeleportConfig 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IAfterTeleportConfig_SetValue());
 	}
@@ -159,6 +175,7 @@ public class IAfterTeleportConfig
 			Direction = Direction,
 			BuffEffectIds = BuffEffectIds,
 			TeleportToSelfPos = TeleportToSelfPos,
+			IsResetCameraRotation = IsResetCameraRotation,
 			RailEntityId = RailEntityId,
 			SlidePerformDaPath = SlidePerformDaPath
 		};

@@ -414,7 +414,7 @@ public class Blackboard : BehaviorTreeTagContainer
 			buffer[0] = ("行为树类型", GeneralLogicTreeDefine.btTypeLogString[BtType]);
 			buffer[1] = ("行为树Id", TreeConfigId);
 			buffer[2] = ("节点Id", nodeId);
-			instance.Error((ELogModule)154, (ELogAuthor)19, "找不到节点配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)157, (ELogAuthor)19, "找不到节点配置", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return nodeConfig;
 	}
@@ -749,7 +749,7 @@ public class Blackboard : BehaviorTreeTagContainer
 			buffer[0] = ("触发行为", instigatorName);
 			buffer[1] = ("ActionInfo", targetActionInfo);
 			buffer[2] = ("treeConfigId", TreeConfigId);
-			instance.Info((ELogModule)154, (ELogAuthor)19, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)157, (ELogAuthor)19, text, (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -803,17 +803,17 @@ public class Blackboard : BehaviorTreeTagContainer
 				buffer[0] = ("触发行为", instigatorName);
 				buffer[1] = ("ActionInfo", targetActionInfo);
 				buffer[2] = ("treeConfigId", TreeConfigId);
-				instance.Info((ELogModule)154, (ELogAuthor)19, text, (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)157, (ELogAuthor)19, text, (ReadOnlySpan<(string, object)>)buffer);
 				return item;
 			}
 		}
 		return null;
 	}
 
-	private void GuaranteeActionOnClear(GuaranteeActionInfo guaranteeAction)
+	private void UnregisterGuaranteeAction(GuaranteeActionInfo guaranteeAction)
 	{
 		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		GuaranteeActionCenter.Instance.GetGuaranteeAction(guaranteeAction.Name)?.Clear(guaranteeAction.Params, GeneralLogicTreeContext.Create(BtType, TreeIncId, TreeConfigId));
+		GuaranteeActionCenter.Instance.GetGuaranteeAction(guaranteeAction.Name)?.Unregister(guaranteeAction.Params, GeneralLogicTreeContext.Create(BtType, TreeIncId, TreeConfigId));
 	}
 
 	public void ClearGuaranteeActions(int nodeId = 0)
@@ -830,7 +830,7 @@ public class Blackboard : BehaviorTreeTagContainer
 			}
 			for (int num = value.Count - 1; num >= 0; num--)
 			{
-				GuaranteeActionOnClear(value[num].Value.Item2);
+				UnregisterGuaranteeAction(value[num].Value.Item2);
 			}
 			return;
 		}
@@ -839,7 +839,7 @@ public class Blackboard : BehaviorTreeTagContainer
 		GuaranteeActionsGroupByNodeId.Clear();
 		foreach (GuaranteeActionInfo item2 in guaranteeActions)
 		{
-			GuaranteeActionOnClear(item2);
+			UnregisterGuaranteeAction(item2);
 		}
 	}
 

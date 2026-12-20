@@ -4,5 +4,6 @@ using System;
 public enum ESuppressClearRollFlag
 {
 	CameraModify = 1,
-	SplineMove = 2
+	SplineMove = 2,
+	OffsetSoftAreaRollFix = 4
 }

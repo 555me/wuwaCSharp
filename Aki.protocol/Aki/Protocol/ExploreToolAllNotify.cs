@@ -13,19 +13,19 @@ public sealed class ExploreToolAllNotify : IMessage<ExploreToolAllNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillListFieldNumber = 6;
+	public const int SkillListFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_skillList_codec = FieldCodec.ForInt32(50u);
+	private static readonly FieldCodec<int> _repeated_skillList_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> skillList_ = new RepeatedField<int>();
 
-	public const int ExploreSkillFieldNumber = 14;
+	public const int ExploreSkillFieldNumber = 13;
 
 	private int exploreSkill_;
 
-	public const int NewUnlockFieldNumber = 12;
+	public const int NewUnlockFieldNumber = 6;
 
-	private static readonly FieldCodec<int> _repeated_newUnlock_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_newUnlock_codec = FieldCodec.ForInt32(50u);
 
 	private readonly RepeatedField<int> newUnlock_ = new RepeatedField<int>();
 
@@ -158,11 +158,11 @@ public sealed class ExploreToolAllNotify : IMessage<ExploreToolAllNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		skillList_.WriteTo(ref output, _repeated_skillList_codec);
 		newUnlock_.WriteTo(ref output, _repeated_newUnlock_codec);
+		skillList_.WriteTo(ref output, _repeated_skillList_codec);
 		if (ExploreSkill != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ExploreSkill);
 		}
 		if (_unknownFields != null)
@@ -226,13 +226,13 @@ public sealed class ExploreToolAllNotify : IMessage<ExploreToolAllNotify>, IMess
 				break;
 			case 48u:
 			case 50u:
-				skillList_.AddEntriesFrom(ref input, _repeated_skillList_codec);
-				break;
-			case 96u:
-			case 98u:
 				newUnlock_.AddEntriesFrom(ref input, _repeated_newUnlock_codec);
 				break;
-			case 112u:
+			case 80u:
+			case 82u:
+				skillList_.AddEntriesFrom(ref input, _repeated_skillList_codec);
+				break;
+			case 104u:
 				ExploreSkill = input.ReadInt32();
 				break;
 			}

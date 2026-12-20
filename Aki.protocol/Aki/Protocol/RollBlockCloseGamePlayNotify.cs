@@ -11,7 +11,7 @@ public sealed class RollBlockCloseGamePlayNotify : IMessage<RollBlockCloseGamePl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 11;
+	public const int IncIdFieldNumber = 6;
 
 	private int incId_;
 
@@ -126,7 +126,7 @@ public sealed class RollBlockCloseGamePlayNotify : IMessage<RollBlockCloseGamePl
 	{
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RollBlockCloseGamePlayNotify : IMessage<RollBlockCloseGamePl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 88)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

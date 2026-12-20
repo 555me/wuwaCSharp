@@ -21,11 +21,6 @@ public struct IPasserbyNpcMoveBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IPasserbyNpcMoveBase GetRootAsIPasserbyNpcMoveBase(ByteBuffer _bb)
 	{
 		return GetRootAsIPasserbyNpcMoveBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IPasserbyNpcMoveBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IPasserbyNpcMoveBase> CreateIPasserbyNpcMoveBase(FlatBufferBuilder builder, EPasserbyNpcMoveType Type = EPasserbyNpcMoveType.Spline)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIPasserbyNpcMoveBase(builder);
-	}
-
-	public static void StartIPasserbyNpcMoveBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPasserbyNpcMoveType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IPasserbyNpcMoveBase> EndIPasserbyNpcMoveBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IPasserbyNpcMoveBase>(builder.EndTable());
-	}
-
-	public IPasserbyNpcMoveBaseT UnPack()
-	{
-		IPasserbyNpcMoveBaseT passerbyNpcMoveBaseT = new IPasserbyNpcMoveBaseT();
-		UnPackTo(passerbyNpcMoveBaseT);
-		return passerbyNpcMoveBaseT;
-	}
-
-	public void UnPackTo(IPasserbyNpcMoveBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IPasserbyNpcMoveBase> Pack(FlatBufferBuilder builder, IPasserbyNpcMoveBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIPasserbyNpcMoveBase(builder, _o.Type);
 	}
 }

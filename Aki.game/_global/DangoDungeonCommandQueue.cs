@@ -78,7 +78,7 @@ public class DangoDungeonCommandQueue
 				}
 				catch (Exception ex)
 				{
-					Log.Instance.ErrorWithStack((ELogModule)240, (ELogAuthor)59, "DangoDungeonCommandQueue Execute异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+					Log.Instance.ErrorWithStack((ELogModule)243, (ELogAuthor)59, "DangoDungeonCommandQueue Execute异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 				}
 				goto IL_0125;
 				IL_0125:

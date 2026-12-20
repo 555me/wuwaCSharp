@@ -233,7 +233,7 @@ public class BatchedCommitStrategy : ICommitStrategy
 					{
 						RollbackCtrl?.RestoreToServerAnchor(_003Cinvolved_003E5__2);
 					}
-					Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[Flush] RequestBagOperate 失败，涉事道具已还原至服务器锚点", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[Flush] RequestBagOperate 失败，涉事道具已还原至服务器锚点", default(ReadOnlySpan<(string, object)>));
 					RollbackCtrl?.Audit("flush-failed");
 					result = false;
 				}
@@ -396,7 +396,7 @@ public class BatchedCommitStrategy : ICommitStrategy
 		}
 		if (!(adapter is BagSourceAdapter bagSourceAdapter))
 		{
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, "[CommitToBagBestEffort] adapter 不是 BagSourceAdapter，降级为常规落地", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, "[CommitToBagBestEffort] adapter 不是 BagSourceAdapter，降级为常规落地", default(ReadOnlySpan<(string, object)>));
 			return CommitToBag(adapter, visual, target, anchor);
 		}
 		(OpSnapshot, List<int>)? tuple = bagSourceAdapter.ApplyLocalBagToBagBestEffort(visual, target, anchor);
@@ -504,7 +504,7 @@ public class BatchedCommitStrategy : ICommitStrategy
 			return new DangoBrawlBagOpInfo[1] { val };
 		}
 		default:
-			Log.Instance.Warn((ELogModule)345, (ELogAuthor)107, $"[BatchedCommit] uid={uid} 终态不在两区，跳过 op 构建（serverZone={eItemZone}）", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)348, (ELogAuthor)107, $"[BatchedCommit] uid={uid} 终态不在两区，跳过 op 构建（serverZone={eItemZone}）", default(ReadOnlySpan<(string, object)>));
 			return Array.Empty<DangoBrawlBagOpInfo>();
 		}
 	}

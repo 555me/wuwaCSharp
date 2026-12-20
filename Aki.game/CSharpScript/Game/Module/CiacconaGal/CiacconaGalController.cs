@@ -404,7 +404,7 @@ public class CiacconaGalController : ControllerBase
 					val.ActivityId = activityId;
 					val.ChapterId = chapterId;
 					val.ResultId = subEndingId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)28807, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28422, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -422,7 +422,7 @@ public class CiacconaGalController : ControllerBase
 				AddChapterResultResponse val3 = (AddChapterResultResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 19681);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16305);
 				}
 			}
 			catch (Exception exception)
@@ -492,7 +492,7 @@ public class CiacconaGalController : ControllerBase
 					ActivityResultRewardRequest val = ActivityResultRewardRequest.Create();
 					val.ActivityId = activityId;
 					val.ResultId = endingId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19569, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26158, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -510,7 +510,7 @@ public class CiacconaGalController : ControllerBase
 				ActivityResultRewardResponse val3 = (ActivityResultRewardResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18003);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 27124);
 				}
 			}
 			catch (Exception exception)
@@ -580,7 +580,7 @@ public class CiacconaGalController : ControllerBase
 					ScheduleRewardRequest val = ScheduleRewardRequest.Create();
 					val.ActivityId = activityId;
 					val.RewardId = rewardId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)15291, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22325, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -598,7 +598,7 @@ public class CiacconaGalController : ControllerBase
 				ScheduleRewardResponse val3 = (ScheduleRewardResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24763);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15899);
 				}
 			}
 			catch (Exception exception)
@@ -671,7 +671,7 @@ public class CiacconaGalController : ControllerBase
 					val.ActivityId = activityId;
 					val.ChapterId = chapterId;
 					val.ResultId = subEndingId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24597, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)26968, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -689,7 +689,7 @@ public class CiacconaGalController : ControllerBase
 				ChapterResultRewardResponse val3 = (ChapterResultRewardResponse)val2.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15304);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24017);
 				}
 			}
 			catch (Exception exception)
@@ -770,7 +770,7 @@ public class CiacconaGalController : ControllerBase
 					val2.ActivityId = activityId;
 					val2.ChapterId = chapterId;
 					val2.ChoiceId = choiceId;
-					val = Net.Instance.CallAsync((ERequestMessageId)19608, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)24495, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -785,7 +785,7 @@ public class CiacconaGalController : ControllerBase
 				InspirationUnlockChoiceResponse val3 = (InspirationUnlockChoiceResponse)val.GetResult();
 				if (val3 != null && (int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 23610);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16369);
 				}
 				end_IL_0007:;
 			}
@@ -879,20 +879,20 @@ public class CiacconaGalController : ControllerBase
 
 	private void AddNetListeners()
 	{
-		Net.Instance.Register((ENotifyMessageId)25234, (Action<IMessage, CallbackStatus>)OnProtoChapterUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20356, (Action<IMessage, CallbackStatus>)OnInspirationDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18703, (Action<IMessage, CallbackStatus>)OnProgressRewardUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)22938, (Action<IMessage, CallbackStatus>)OnActivityResultUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)17332, (Action<IMessage, CallbackStatus>)OnActivityStateUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22891, (Action<IMessage, CallbackStatus>)OnProtoChapterUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)20097, (Action<IMessage, CallbackStatus>)OnInspirationDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28472, (Action<IMessage, CallbackStatus>)OnProgressRewardUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22538, (Action<IMessage, CallbackStatus>)OnActivityResultUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22183, (Action<IMessage, CallbackStatus>)OnActivityStateUpdateNotify);
 	}
 
 	private void RemoveNetListeners()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25234);
-		Net.Instance.UnRegister((ENotifyMessageId)20356);
-		Net.Instance.UnRegister((ENotifyMessageId)18703);
-		Net.Instance.UnRegister((ENotifyMessageId)22938);
-		Net.Instance.UnRegister((ENotifyMessageId)17332);
+		Net.Instance.UnRegister((ENotifyMessageId)22891);
+		Net.Instance.UnRegister((ENotifyMessageId)20097);
+		Net.Instance.UnRegister((ENotifyMessageId)28472);
+		Net.Instance.UnRegister((ENotifyMessageId)22538);
+		Net.Instance.UnRegister((ENotifyMessageId)22183);
 	}
 
 	private void NotifyActivityDataUpdate(int mask)

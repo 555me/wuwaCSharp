@@ -70,26 +70,26 @@ public class FreeRunningQteView(UiViewInfo viewInfo) : PanelQteView(viewInfo)
 					string iconPath = ((val != null) ? ((FSoftObjectPtr)val).ToAssetPathName() : null);
 					if (!string.IsNullOrEmpty(iconPath))
 					{
-						ResourceSystem.Instance.LoadAsync<ULGUITexturePackerSpriteData>(iconPath, (Action<ULGUITexturePackerSpriteData, string>)((ULGUITexturePackerSpriteData? sprite, string _) =>
+						LguiSpriteManager.Instance.LoadAsync(iconPath, (ULGUISpriteData_BaseObject? sprite) =>
 						{
 							if (sprite == null)
 							{
-								Log.Instance.Error((ELogModule)196, (ELogAuthor)68, "QTE加载图标失败, iconPath[" + iconPath + "]", default(ReadOnlySpan<(string, object)>));
+								Log.Instance.Error((ELogModule)199, (ELogAuthor)68, "QTE加载图标失败, iconPath[" + iconPath + "]", default(ReadOnlySpan<(string, object)>));
 							}
 							else
 							{
 								UUISprite? iconItem = freeRunningQteView2.IconItem;
 								if (iconItem != null)
 								{
-									((UUISpriteBase)iconItem).SetSprite((ULGUISpriteData_BaseObject)(object)sprite, false);
+									((UUISpriteBase)iconItem).SetSprite(sprite, false);
 								}
 								promise.TrySetResult();
 							}
-						}), 100, freeRunningQteView.MemoryTag);
+						}, 100, freeRunningQteView.MemoryTag);
 					}
 					else
 					{
-						Log.Instance.Error((ELogModule)196, (ELogAuthor)68, "QTE图标路径不存在", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)199, (ELogAuthor)68, "QTE图标路径不存在", default(ReadOnlySpan<(string, object)>));
 						promise.TrySetResult();
 					}
 					UniTask task = promise.Task;
@@ -435,7 +435,7 @@ public class FreeRunningQteView(UiViewInfo viewInfo) : PanelQteView(viewInfo)
 		base.OnBeforeShow();
 		if (PanelQteModel.Instance.IsInQte != true)
 		{
-			Log.Instance.Info((ELogModule)196, (ELogAuthor)68, "界面打开时qte已经结束了", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)199, (ELogAuthor)68, "界面打开时qte已经结束了", default(ReadOnlySpan<(string, object)>));
 			UiManager.Instance.CloseView(EUiViewName.FreeRunningQteView);
 		}
 	}
@@ -501,14 +501,14 @@ public class FreeRunningQteView(UiViewInfo viewInfo) : PanelQteView(viewInfo)
 		int num = (int)(OpenParam ?? ((object)0));
 		if (PanelQteModel.Instance.IsInQte != true)
 		{
-			Log.Instance.Info((ELogModule)196, (ELogAuthor)68, "界面打开时qte已经结束了", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)199, (ELogAuthor)68, "界面打开时qte已经结束了", default(ReadOnlySpan<(string, object)>));
 			UiManager.Instance.CloseView(EUiViewName.FreeRunningQteView);
 			return;
 		}
 		PanelQteContext context = PanelQteModel.Instance.GetContext();
 		if (num != context.QteHandleId)
 		{
-			Log.Instance.Error((ELogModule)196, (ELogAuthor)68, "qte handleId 不匹配", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)199, (ELogAuthor)68, "qte handleId 不匹配", default(ReadOnlySpan<(string, object)>));
 			UiManager.Instance.CloseView(EUiViewName.FreeRunningQteView);
 			return;
 		}

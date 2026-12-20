@@ -16,7 +16,7 @@ public class GuideModel : ModelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CShowTutorialViewUponMultipleQueued_003Ed__27 : IAsyncStateMachine
+	private struct _003CShowTutorialViewUponMultipleQueued_003Ed__29 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -49,7 +49,7 @@ public class GuideModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CShowTutorialViewUponMultipleQueued_003Ed__27>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003CShowTutorialViewUponMultipleQueued_003Ed__29>(ref val, ref this);
 						return;
 					}
 				}
@@ -111,6 +111,10 @@ public class GuideModel : ModelBase
 
 	public Dictionary<int, GuideGroupInfo>? CurrentGroupMap;
 
+	private readonly List<GuideGroupInfo> StandaloneGroupList = new List<GuideGroupInfo>();
+
+	private int NextStandaloneGroupId = -1;
+
 	public Dictionary<EUiViewName, List<GuideGroupInfo>> FocusGroupMapByView;
 
 	private List<TutorialListInfo>? TutorialList;
@@ -170,6 +174,8 @@ public class GuideModel : ModelBase
 			}
 		}
 		CurrentGroupMap = new Dictionary<int, GuideGroupInfo>();
+		StandaloneGroupList.Clear();
+		NextStandaloneGroupId = -1;
 		TypeViewSingletonMap = new Dictionary<EGuideViewType, GuideStepInfo>
 		{
 			{
@@ -280,17 +286,17 @@ public class GuideModel : ModelBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CShowTutorialViewUponMultipleQueued_003Ed__27))]
+	[AsyncStateMachine(typeof(_003CShowTutorialViewUponMultipleQueued_003Ed__29))]
 	private UniTask ShowTutorialViewUponMultipleQueued()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CShowTutorialViewUponMultipleQueued_003Ed__27 obj = default;
+		_003CShowTutorialViewUponMultipleQueued_003Ed__29 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CShowTutorialViewUponMultipleQueued_003Ed__27>(ref obj);
+		obj._003C_003Et__builder.Start<_003CShowTutorialViewUponMultipleQueued_003Ed__29>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -495,6 +501,116 @@ public class GuideModel : ModelBase
 			value.Reset();
 		}
 		CurrentGroupMap.Clear();
+		ClearStandaloneGroups();
+	}
+
+	internal GuideGroupInfo? CreateStandaloneStepGroup(int stepId, Action<bool>? onCompleted)
+	{
+		if (IsLocked())
+		{
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "引导当前处于屏蔽状态, 无法创建临时步骤引导", new ReadOnlySpan<(string, object)>(("stepId", (object)stepId)));
+			return null;
+		}
+		if (!GuideConfig.Instance.TryGetStep(stepId).HasValue)
+		{
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "临时步骤引导配置不存在", new ReadOnlySpan<(string, object)>(("stepId", (object)stepId)));
+			return null;
+		}
+		int groupId = NextStandaloneGroupId--;
+		GuideGroupInfo group = null;
+		group = new GuideGroupInfo(groupId, new int[1] { stepId }, (bool finished) =>
+		{
+			if (group != null)
+			{
+				StandaloneGroupList.Remove(group);
+			}
+			onCompleted?.Invoke(finished);
+		});
+		group.IsFake = true;
+		StandaloneGroupList.Add(group);
+		return group;
+	}
+
+	internal void CancelStandaloneGroupById(int standaloneGroupId)
+	{
+		for (int i = 0; i < StandaloneGroupList.Count; i++)
+		{
+			if (StandaloneGroupList[i].Id == standaloneGroupId)
+			{
+				CancelStandaloneGroup(StandaloneGroupList[i]);
+				break;
+			}
+		}
+	}
+
+	internal void CancelStandaloneGroup(GuideGroupInfo group)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		if (group == null)
+		{
+			return;
+		}
+		StandaloneGroupList.Remove(group);
+		GuideStepInfo currentGuideStep = group.CurrentGuideStep;
+		if (currentGuideStep != null)
+		{
+			GuideStep config = currentGuideStep.Config;
+			if (config.ContentType == 3)
+			{
+				RemoveTutorialInfoForStep(currentGuideStep);
+			}
+		}
+		group.Reset();
+	}
+
+	private void RemoveTutorialInfoForStep(GuideStepInfo step)
+	{
+		if (TutorialList == null)
+		{
+			return;
+		}
+		if (CurrentShowTutorial?.OwnerStep == step)
+		{
+			if (UiManager.Instance.IsViewOpen(EUiViewName.GuideTutorialPopView))
+			{
+				UiManager.Instance.CloseView(EUiViewName.GuideTutorialPopView);
+			}
+			if (UiManager.Instance.IsViewOpen(EUiViewName.GuideTutorialView))
+			{
+				UiManager.Instance.CloseView(EUiViewName.GuideTutorialView);
+			}
+			if (UiManager.Instance.IsViewOpen(EUiViewName.GuideTutorialTipsView))
+			{
+				UiManager.Instance.CloseView(EUiViewName.GuideTutorialTipsView);
+			}
+		}
+		for (int num = TutorialList.Count - 1; num >= 0; num--)
+		{
+			if (TutorialList[num].OwnerStep == step)
+			{
+				if (TutorialList[num] == CurrentShowTutorial)
+				{
+					CurrentShowTutorial = null;
+				}
+				TutorialList[num].OwnerStep = null;
+				TutorialList.RemoveAt(num);
+			}
+		}
+		TryPauseTimer();
+	}
+
+	private void ClearStandaloneGroups()
+	{
+		if (StandaloneGroupList.Count != 0)
+		{
+			List<GuideGroupInfo> list = new List<GuideGroupInfo>(StandaloneGroupList);
+			StandaloneGroupList.Clear();
+			for (int i = 0; i < list.Count; i++)
+			{
+				CancelStandaloneGroup(list[i]);
+			}
+		}
 	}
 
 	public void FinishGroup(int groupId)
@@ -560,18 +676,18 @@ public class GuideModel : ModelBase
 		}
 		if (IsLocked())
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "引导当前处于屏蔽状态, 无法创建", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "引导当前处于屏蔽状态, 无法创建", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		Nullable val = GuideConfig.Instance.GetGroup(groupId);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "引导组的客户端配置不存在, 无法创建", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "引导组的客户端配置不存在, 无法创建", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
 			return null;
 		}
 		if (!CanGroupInvoke(groupId))
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)16, "引导组服务端已记录完成且未配置为可重复完成, 不能重复执行", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)16, "引导组服务端已记录完成且未配置为可重复完成, 不能重复执行", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
 			return null;
 		}
 		List<int> list = new List<int>();
@@ -583,7 +699,7 @@ public class GuideModel : ModelBase
 			Nullable val2 = GuideConfig.Instance.GetGroup(key);
 			if (!val2.HasValue)
 			{
-				Log.Instance.Error((ELogModule)50, (ELogAuthor)65, "当前引导组缓存不存在客户端配置", new ReadOnlySpan<(string, object)>(("组Id", (object)key)));
+				Log.Instance.Error((ELogModule)52, (ELogAuthor)65, "当前引导组缓存不存在客户端配置", new ReadOnlySpan<(string, object)>(("组Id", (object)key)));
 				return null;
 			}
 			value2 = val2.Value;
@@ -595,7 +711,7 @@ public class GuideModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("当前组Id", groupId);
 				buffer[1] = ("高优先级组Id", key);
-				instance.Warn((ELogModule)50, (ELogAuthor)16, "引导组当前缓存中存在更高优先级的引导, 不能触发新引导", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)52, (ELogAuthor)16, "引导组当前缓存中存在更高优先级的引导, 不能触发新引导", (ReadOnlySpan<(string, object)>)buffer);
 				return null;
 			}
 			int num = value.CurrentGuideStep?.Id ?? 0;
@@ -606,7 +722,7 @@ public class GuideModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("当前组Id", key);
 				buffer2[1] = ("第一个步骤Id", num);
-				instance2.Info((ELogModule)50, (ELogAuthor)96, "[TryGetGuideGroup.优先级校验] 当前引导步骤为0，使用第一个步骤Id", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)52, (ELogAuthor)96, "[TryGetGuideGroup.优先级校验] 当前引导步骤为0，使用第一个步骤Id", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 			HashSet<int>? breakExcludeStepIdSet = value.BreakExcludeStepIdSet;
 			if (breakExcludeStepIdSet != null && breakExcludeStepIdSet.Contains(num))
@@ -623,7 +739,7 @@ public class GuideModel : ModelBase
 			buffer3[0] = ("组Id", groupId);
 			buffer3[1] = ("OnlineMode", onlineMode);
 			buffer3[2] = ("是否处于联机", GameModeModel.Instance.IsMulti);
-			instance3.Warn((ELogModule)50, (ELogAuthor)65, "引导组用于是否联机的情况不匹配", (ReadOnlySpan<(string, object)>)buffer3);
+			instance3.Warn((ELogModule)52, (ELogAuthor)65, "引导组用于是否联机的情况不匹配", (ReadOnlySpan<(string, object)>)buffer3);
 			return null;
 		}
 		value2 = val.Value;
@@ -634,7 +750,7 @@ public class GuideModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 			buffer4[0] = ("组Id", groupId);
 			buffer4[1] = ("conditionGroupId", openLimitCondition);
-			instance4.Warn((ELogModule)50, (ELogAuthor)16, "引导组的入队条件组不通过", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Warn((ELogModule)52, (ELogAuthor)16, "引导组的入队条件组不通过", (ReadOnlySpan<(string, object)>)buffer4);
 			return null;
 		}
 		int instanceId = CreatureModel.Instance.GetInstanceId();
@@ -644,7 +760,7 @@ public class GuideModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 			buffer5[0] = ("组Id", groupId);
 			buffer5[1] = ("当前所在副本Id", instanceId);
-			instance5.Warn((ELogModule)50, (ELogAuthor)16, "引导组的副本Id与当前所在副本不匹配", (ReadOnlySpan<(string, object)>)buffer5);
+			instance5.Warn((ELogModule)52, (ELogAuthor)16, "引导组的副本Id与当前所在副本不匹配", (ReadOnlySpan<(string, object)>)buffer5);
 			return null;
 		}
 		if (list.Count > 0)
@@ -657,7 +773,7 @@ public class GuideModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer6 = default;
 				buffer6[0] = ("当前组Id", item2);
 				buffer6[1] = ("新组Id", groupId);
-				instance6.Info((ELogModule)50, (ELogAuthor)96, "当前引导组优先级低于新引导组，且配置了BreakExcludeStepId，当前引导组被重置", (ReadOnlySpan<(string, object)>)buffer6);
+				instance6.Info((ELogModule)52, (ELogAuthor)96, "当前引导组优先级低于新引导组，且配置了BreakExcludeStepId，当前引导组被重置", (ReadOnlySpan<(string, object)>)buffer6);
 			}
 		}
 		GuideGroupInfo guideGroupInfo = new GuideGroupInfo(groupId);
@@ -669,7 +785,7 @@ public class GuideModel : ModelBase
 	{
 		if (!CurrentGroupMap.TryGetValue(groupId, out GuideGroupInfo value))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "引导组数据未创建", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "引导组数据未创建", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
 		}
 		else
 		{
@@ -686,12 +802,12 @@ public class GuideModel : ModelBase
 			buffer[0] = ("groupId", groupId);
 			buffer[1] = ("status", targetState);
 			buffer[2] = ("operator", operatorStr);
-			instance.Error((ELogModule)50, (ELogAuthor)16, "无法判定引导组状态, 引导数据尚未初始化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)52, (ELogAuthor)16, "无法判定引导组状态, 引导数据尚未初始化", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (!GuideConfig.Instance.GetGroup(groupId).HasValue)
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)16, "不存在ID的引导组数据, 请策划检查配置是否有误！", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)16, "不存在ID的引导组数据, 请策划检查配置是否有误！", new ReadOnlySpan<(string, object)>(("组Id", (object)groupId)));
 			return false;
 		}
 		EGuideGroupState left = EGuideGroupState.Init;
@@ -725,6 +841,7 @@ public class GuideModel : ModelBase
 	{
 		FinishedGroupIdSet.Clear();
 		CurrentGroupMap.Clear();
+		ClearStandaloneGroups();
 		DungeonResetIdList.Clear();
 		FocusGroupMapByView.Clear();
 		if (TutorialList != null)
@@ -804,7 +921,7 @@ public class GuideModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("组Id", group.Id);
 				buffer[1] = ("View", guideFocusTargetViewName);
-				instance.Warn((ELogModule)50, (ELogAuthor)75, "尝试添加已存在的引导组到View", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)52, (ELogAuthor)75, "尝试添加已存在的引导组到View", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -852,7 +969,7 @@ public class GuideModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("组Id", group.Id);
 			buffer[1] = ("View", guideFocusTargetViewName);
-			instance.Warn((ELogModule)50, (ELogAuthor)75, "尝试从View中移除不存在的引导组", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)52, (ELogAuthor)75, "尝试从View中移除不存在的引导组", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -860,7 +977,7 @@ public class GuideModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("组Id", group.Id);
 			buffer2[1] = ("View", guideFocusTargetViewName);
-			instance2.Warn((ELogModule)50, (ELogAuthor)75, "尝试从不存在的View中移除引导组", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)52, (ELogAuthor)75, "尝试从不存在的View中移除引导组", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 
@@ -868,7 +985,7 @@ public class GuideModel : ModelBase
 	{
 		if (!FocusGroupMapByView.TryGetValue(viewName, out List<GuideGroupInfo> value) || value.Count == 0)
 		{
-			Log.Instance.Warn((ELogModule)50, (ELogAuthor)75, "尝试结束不存在的引导组", new ReadOnlySpan<(string, object)>(("View", (object)viewName)));
+			Log.Instance.Warn((ELogModule)52, (ELogAuthor)75, "尝试结束不存在的引导组", new ReadOnlySpan<(string, object)>(("View", (object)viewName)));
 			return;
 		}
 		for (int i = 0; i < value.Count; i++)

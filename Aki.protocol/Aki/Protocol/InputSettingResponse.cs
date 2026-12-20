@@ -11,7 +11,7 @@ public sealed class InputSettingResponse : IMessage<InputSettingResponse>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InputSettingDataFieldNumber = 13;
+	public const int InputSettingDataFieldNumber = 14;
 
 	private InputSettingData inputSettingData_;
 
@@ -126,7 +126,7 @@ public sealed class InputSettingResponse : IMessage<InputSettingResponse>, IMess
 	{
 		if (inputSettingData_ != null)
 		{
-			output.WriteRawTag((byte)106);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)InputSettingData);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class InputSettingResponse : IMessage<InputSettingResponse>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 114)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

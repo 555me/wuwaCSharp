@@ -176,7 +176,7 @@ public class ChairSummonEvaluator
 		//IL_0064: Expected Obj, but got Unknown
 		if (chairConfig.MaxWaterDepth <= 0f)
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)80, "[ChairSummonEvaluator] MaxWaterDepth 小于等于 0,跳过水深检测", new ReadOnlySpan<(string, object)>(("MaxWaterDepth", (object)chairConfig.MaxWaterDepth)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)80, "[ChairSummonEvaluator] MaxWaterDepth 小于等于 0,跳过水深检测", new ReadOnlySpan<(string, object)>(("MaxWaterDepth", (object)chairConfig.MaxWaterDepth)));
 			return null;
 		}
 		FKuroPerfSightHelper.BeginExtTag("ChairSummon.Trace.Water");
@@ -452,7 +452,7 @@ public class ChairSummonEvaluator
 		}
 		if (chairConfig.BlockCheckObjectTypes.Length == 0)
 		{
-			Log.Instance.Error((ELogModule)74, (ELogAuthor)80, "[ChairSummonEvaluator] 已开启ObjectType检测,但BlockCheckObjectTypes为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)76, (ELogAuthor)80, "[ChairSummonEvaluator] 已开启ObjectType检测,但BlockCheckObjectTypes为空", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		FKuroPerfSightHelper.BeginExtTag("ChairSummon.Trace.BlockObject");
@@ -635,7 +635,7 @@ public class ChairSummonEvaluator
 		buffer[9] = ("BlockChannels", string.Join(",", list));
 		buffer[10] = ("OverlapChannels", string.Join(",", list2));
 		buffer[11] = ("IgnoreChannels", string.Join(",", list3));
-		instance.Info((ELogModule)74, (ELogAuthor)80, "[ChairSummonEvaluator] 椅子占用空间检测命中Actor", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)76, (ELogAuthor)80, "[ChairSummonEvaluator] 椅子占用空间检测命中Actor", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void StopDebugDraw()

@@ -71,11 +71,23 @@ public class IAfterTeleportConfig
 		}
 	}
 
-	public virtual int? RailEntityId
+	public virtual bool? IsResetCameraRotation
 	{
 		get
 		{
 			if ((Instance.NullMask & 2) == 0)
+			{
+				return null;
+			}
+			return Instance.IsResetCameraRotation;
+		}
+	}
+
+	public virtual int? RailEntityId
+	{
+		get
+		{
+			if ((Instance.NullMask & 4) == 0)
 			{
 				return null;
 			}

@@ -733,7 +733,7 @@ public class BaseDamageComponent : EntityComponent
 			buffer[3] = ("BulletId", partialRequirements.BulletId.GetValueOrDefault());
 			instance.Info(CombatLog.EDebugModule.Damage, entity, "发起结算请求", buffer);
 		}
-		CombatNet.Instance.Call((ERequestMessageId)18654, ((EntityComponent)this).Entity, (IMessage)(object)request, (IMessage? msg) =>
+		CombatNet.Instance.Call((ERequestMessageId)27391, ((EntityComponent)this).Entity, (IMessage)(object)request, (IMessage? msg) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -938,7 +938,6 @@ public class BaseDamageComponent : EntityComponent
 	{
 		if (!snapshots.HasDamageTransfer)
 		{
-			_ = snapshots.TargetSnapshot.CurrentValues;
 			ExecToughReduce(inputParam, snapshots.TargetSnapshot.GetCurrentValue((EAttributeType)133), snapshots.TargetSnapshot.GetCurrentValue((EAttributeType)98), (float)toughResult);
 			return;
 		}
@@ -1020,7 +1019,7 @@ public class BaseDamageComponent : EntityComponent
 		FragileChangeRequest val = FragileChangeRequest.Create();
 		val.EntityId = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>().GetCreatureDataId();
 		val.Flag = isStart;
-		CombatNet.Instance.Call((ERequestMessageId)22818, ((EntityComponent)this).Entity, (IMessage)(object)val, Response);
+		CombatNet.Instance.Call((ERequestMessageId)15973, ((EntityComponent)this).Entity, (IMessage)(object)val, Response);
 		void Response(IMessage? msg)
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)

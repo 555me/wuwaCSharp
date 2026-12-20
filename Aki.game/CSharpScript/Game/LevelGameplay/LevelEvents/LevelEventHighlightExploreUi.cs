@@ -17,8 +17,8 @@ public class LevelEventHighlightExploreUi : LevelEventBase
 		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_003b: Expected I4, but got Unknown
-		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
 		if (inParams == null)
 		{
 			FinishExecute(value: false);
@@ -35,21 +35,23 @@ public class LevelEventHighlightExploreUi : LevelEventBase
 		case 0:
 		{
 			IShowHighlightExploreSkillIcon val3 = (IShowHighlightExploreSkillIcon)(object)((val is IShowHighlightExploreSkillIcon) ? val : null);
-			int skillType2 = val3.SkillType;
+			ExploreHighlightRequestSourceContext sourceContext = ExploreHighlightRequestSourceContext.BehaviorTreeEvent();
+			int skillType = val3.SkillType;
 			float duration = val3.Duration;
-			bool? isSwitchBack = val3.IsSwitchBack;
+			bool valueOrDefault = val3.IsSwitchBack == true;
 			Nullable highlightType = ((ToggleHighlightExploreUi)val3).HighlightType;
-			activeExploreComponent.ShowHighlightExploreSkill(skillType2, duration, isSwitchBack, highlightType.HasValue ? EHighlightTypeExtensions.ToEnumString(highlightType.GetValueOrDefault()) : null);
+			activeExploreComponent.RequestExploreSkillHighlight(sourceContext, skillType, duration, valueOrDefault, highlightType.HasValue ? EHighlightTypeExtensions.ToEnumString(highlightType.GetValueOrDefault()) : null);
 			break;
 		}
 		case 2:
 		{
-			IToggleAndHighlightItem val2 = (IToggleAndHighlightItem)(object)((val is IToggleAndHighlightItem) ? val : null);
-			int skillType = val2.SkillType;
-			bool? needRevertSkill = val2.IsSwitchBack == true;
-			Nullable highlightType = ((ToggleHighlightExploreUi)val2).HighlightType;
-			activeExploreComponent.ShowHighlightExploreSkill(skillType, -1f, needRevertSkill, highlightType.HasValue ? EHighlightTypeExtensions.ToEnumString(highlightType.GetValueOrDefault()) : null, val2.ItemId, val2.IsShowTips);
-			ILeaveAreaItem leaveAreaItem = LeaveAreaItemInfoIds.Get(val2.ItemId);
+			IToggleAndHighlightItem val4 = (IToggleAndHighlightItem)(object)((val is IToggleAndHighlightItem) ? val : null);
+			ExploreHighlightRequestSourceContext sourceContext2 = ExploreHighlightRequestSourceContext.BehaviorTreeEvent();
+			int itemId = val4.ItemId;
+			bool valueOrDefault2 = val4.IsSwitchBack == true;
+			Nullable highlightType = ((ToggleHighlightExploreUi)val4).HighlightType;
+			activeExploreComponent.RequestExploreItemHighlight(sourceContext2, itemId, -1f, valueOrDefault2, highlightType.HasValue ? EHighlightTypeExtensions.ToEnumString(highlightType.GetValueOrDefault()) : null, completeAfterSkillUse: true, val4.IsShowTips == true);
+			ILeaveAreaItem leaveAreaItem = LeaveAreaItemInfoIds.Get(val4.ItemId);
 			if (leaveAreaItem != null)
 			{
 				LeaveAreaItemInfo.TryLeave(leaveAreaItem);
@@ -57,8 +59,22 @@ public class LevelEventHighlightExploreUi : LevelEventBase
 			break;
 		}
 		case 1:
-			activeExploreComponent.HideHighlightExploreSkill();
+		{
+			IHideHighlightExploreSkillIcon val2 = (IHideHighlightExploreSkillIcon)(object)((val is IHideHighlightExploreSkillIcon) ? val : null);
+			if (val2 == null || val2.TargetConfig == null)
+			{
+				activeExploreComponent.CancelAllExploreHighlightRequests();
+			}
+			else if (val2.TargetConfig.SkillType != 3001)
+			{
+				activeExploreComponent.CancelExploreSkillHighlightRequests(val2.TargetConfig.SkillType);
+			}
+			else
+			{
+				activeExploreComponent.CancelExploreItemHighlightRequests(val2.TargetConfig.ItemId);
+			}
 			break;
+		}
 		}
 	}
 }

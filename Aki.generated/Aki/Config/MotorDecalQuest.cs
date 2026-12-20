@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct MotorDecalQuest : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? RewardInfoCache;
+	private Dictionary<int, int>? RewardInfoCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -172,13 +171,7 @@ public struct MotorDecalQuest : IFlatbufferObject
 	{
 		if (RewardInfoCache == null)
 		{
-			RewardInfoCache = RewardInfoIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RewardInfoCache = RewardInfoIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetRewardInfoFrozenDict()
-	{
-		EnsureRewardInfoCacheIfNeeded();
-		return RewardInfoCache;
 	}
 }

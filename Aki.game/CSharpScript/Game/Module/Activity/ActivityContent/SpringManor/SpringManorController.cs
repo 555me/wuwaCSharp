@@ -75,14 +75,14 @@ public class SpringManorController : ActivityControllerBase
 				FormationData currentFormationData = instance.CurrentFormationData;
 				if (currentFormationData == null)
 				{
-					Log.Instance.Error((ELogModule)321, (ELogAuthor)91, "尝试切换角色，但没有当前编队数据！", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)324, (ELogAuthor)91, "尝试切换角色，但没有当前编队数据！", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
 					int? currentFormationId = instance.CurrentFormationId;
 					if (!currentFormationId.HasValue)
 					{
-						Log.Instance.Error((ELogModule)321, (ELogAuthor)91, "尝试切换角色，但没有当前角色ID！", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)324, (ELogAuthor)91, "尝试切换角色，但没有当前角色ID！", default(ReadOnlySpan<(string, object)>));
 					}
 					else if (currentFormationId != targetRoleId)
 					{
@@ -217,7 +217,7 @@ public class SpringManorController : ActivityControllerBase
 	{
 		ExhibitionItemSaveRequest val = ExhibitionItemSaveRequest.Create();
 		val.EntityItemBundleInfos.AddRange((IEnumerable<EntityItemBundleInfo>)bundleInfos);
-		Net.Instance.Call((ERequestMessageId)24520, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22718, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -226,23 +226,23 @@ public class SpringManorController : ActivityControllerBase
 			ExhibitionItemSaveResponse val2 = (ExhibitionItemSaveResponse)msg;
 			if (val2 != null && (int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)18661);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)28946);
 			}
 		}), 0);
 	}
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16164, (Action<IMessage, CallbackStatus>)OnSpringFestivalUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26608, (Action<IMessage, CallbackStatus>)OnAtmosphereUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)27626, (Action<IMessage, CallbackStatus>)OnBookItemUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25774, (Action<IMessage, CallbackStatus>)OnSpringFestivalUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)28217, (Action<IMessage, CallbackStatus>)OnAtmosphereUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22064, (Action<IMessage, CallbackStatus>)OnBookItemUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16164);
-		Net.Instance.UnRegister((ENotifyMessageId)26608);
-		Net.Instance.UnRegister((ENotifyMessageId)27626);
+		Net.Instance.UnRegister((ENotifyMessageId)25774);
+		Net.Instance.UnRegister((ENotifyMessageId)28217);
+		Net.Instance.UnRegister((ENotifyMessageId)22064);
 	}
 
 	private void OnAtmosphereUpdateNotify(IMessage? msg, CallbackStatus? status)
@@ -356,7 +356,7 @@ public class SpringManorController : ActivityControllerBase
 		val.ActivityId = SpringManorModel.Instance.ActivityData.Id;
 		List<int> canClaimedTaskIdList = SpringManorModel.Instance.ActivityData.GetTabCanClaimableTaskId(tabId);
 		val.TaskIds.AddRange((IEnumerable<int>)canClaimedTaskIdList);
-		Net.Instance.Call((ERequestMessageId)27247, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23999, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -367,7 +367,7 @@ public class SpringManorController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)19632);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)18988);
 				}
 				else
 				{
@@ -384,7 +384,7 @@ public class SpringManorController : ActivityControllerBase
 		val.ActivityId = SpringManorModel.Instance.ActivityData.Id;
 		List<int> canClaimedScoreIdList = SpringManorModel.Instance.ActivityData.GetCanClaimedScoreRewardList();
 		val.ScoreIds.AddRange((IEnumerable<int>)canClaimedScoreIdList);
-		Net.Instance.Call((ERequestMessageId)17619, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15809, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -395,7 +395,7 @@ public class SpringManorController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)20918);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)18104);
 				}
 				else
 				{
@@ -412,7 +412,7 @@ public class SpringManorController : ActivityControllerBase
 		val.ActivityId = SpringManorModel.Instance.ActivityData.Id;
 		List<int> levelIdList = SpringManorModel.Instance.GetCanClaimedLevelIdList();
 		val.LevelIds.AddRange((IEnumerable<int>)levelIdList);
-		Net.Instance.Call((ERequestMessageId)24192, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20961, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -423,7 +423,7 @@ public class SpringManorController : ActivityControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)17452);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)24522);
 				}
 				else
 				{
@@ -512,7 +512,7 @@ public class SpringManorController : ActivityControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PlayerId", playerId);
 			buffer[1] = ("TagName", GameplayTagUtils.GetNameByTagId(tagId));
-			instance.Error((ELogModule)119, (ELogAuthor)91, "找不到当前玩家", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)122, (ELogAuthor)91, "找不到当前玩家", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else if (enable)
 		{
@@ -547,7 +547,7 @@ public class SpringManorController : ActivityControllerBase
 		val2.SpringFestivalCtx = SpringFestivalCtx.Create();
 		val2.SpringFestivalCtx.ActivityId = SpringManorModel.Instance.ActivityData.Id;
 		val.EnterBigWorldInstContext = val2;
-		Net.Instance.Call((ERequestMessageId)17063, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22261, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -556,7 +556,7 @@ public class SpringManorController : ActivityControllerBase
 			EnterBigWorldInstResponse val3 = (EnterBigWorldInstResponse)msg;
 			if (val3 != null && (int)val3.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)15876);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)23288);
 			}
 		}), 0);
 	}
@@ -735,7 +735,7 @@ public class SpringManorController : ActivityControllerBase
 			bookItemIds.Add(bookItemId);
 		}
 		val2.BookItems.AddRange((IEnumerable<int>)bookItemIds);
-		Net.Instance.Call((ERequestMessageId)20771, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23093, (IMessage)(object)val2, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -759,7 +759,7 @@ public class SpringManorController : ActivityControllerBase
 				}
 				else
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrCode, (EResponseMessageId)18649);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrCode, (EResponseMessageId)17463);
 				}
 			}
 		}), 0);

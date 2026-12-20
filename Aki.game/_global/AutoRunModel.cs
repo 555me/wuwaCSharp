@@ -60,7 +60,7 @@ public class AutoRunModel : ModelBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("原AutoRunState", AutoRunState);
 		buffer[1] = ("新AutoRunState", autoRunState);
-		instance.Info((ELogModule)49, (ELogAuthor)40, "[Gm一键推进] AutoRunState改变", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)51, (ELogAuthor)40, "[Gm一键推进] AutoRunState改变", (ReadOnlySpan<(string, object)>)buffer);
 		if (AutoRunState != autoRunState)
 		{
 			AutoRunState = autoRunState;

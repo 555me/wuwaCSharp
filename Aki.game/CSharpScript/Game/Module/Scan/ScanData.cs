@@ -89,7 +89,7 @@ internal class ScanData : IStaticVariableResetter
 		BaseActorComponent baseActorComponent = ((entity != null) ? ((Entity)entity).GetComponent<BaseActorComponent>() : null);
 		if (baseActorComponent == null)
 		{
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)32, "ScanController.FindNearbyEntities:当前角色组件为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)32, "ScanController.FindNearbyEntities:当前角色组件为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		foreach (EntityHandle item in list)

@@ -114,7 +114,7 @@ public class CharacterSplineMoveTask : SplineMoveTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("PbDataId", EntityHandle.PbDataId);
 			buffer[1] = ("Name", component2.Owner);
-			instance.Warn((ELogModule)119, (ELogAuthor)7, "当前实体正在由AI行为树驱动，请检查需求设计是否合理（沿着样条移动）", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)122, (ELogAuthor)7, "当前实体正在由AI行为树驱动，请检查需求设计是否合理（沿着样条移动）", (ReadOnlySpan<(string, object)>)buffer);
 			component.DisableAi("LevelEventMoveWithSpline");
 		}
 		CreatureDataComponent component3 = ((Entity)EntityHandle.Entity).GetComponent<CreatureDataComponent>();
@@ -142,7 +142,7 @@ public class CharacterSplineMoveTask : SplineMoveTaskBase
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)83, (ELogAuthor)83, "[CharacterSplineMoveTask] 样条跑墙失败，无SplineClimbComponent", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)85, (ELogAuthor)83, "[CharacterSplineMoveTask] 样条跑墙失败，无SplineClimbComponent", default(ReadOnlySpan<(string, object)>));
 				EndTask(success: false);
 			}
 		}
@@ -158,6 +158,8 @@ public class CharacterSplineMoveTask : SplineMoveTaskBase
 		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
 		//IL_00ec: Invalid comparison between Unknown and I4
+		//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Invalid comparison between Unknown and I4
 		CharacterActorComponent component = ((Entity)EntityHandle.Entity).GetComponent<CharacterActorComponent>();
 		if (component != null)
 		{
@@ -178,35 +180,42 @@ public class CharacterSplineMoveTask : SplineMoveTaskBase
 		}
 		component?.ClearInput();
 		MoveWithSpline? eventParam2 = EventParam;
-		if (eventParam2 != null && (int)eventParam2.MoveTarget.Type == 1)
+		if (eventParam2 == null || (int)eventParam2.MoveTarget.Type != 1)
 		{
-			BaseMoveComponent component2 = ((Entity)EntityHandle.Entity).GetComponent<BaseMoveComponent>();
-			BaseUnifiedStateComponent component3 = ((Entity)EntityHandle.Entity).GetComponent<BaseUnifiedStateComponent>();
-			if (component2 != null)
-			{
-				component2.StopMove(isStop: false, "CharacterSplineMoveTask.EndPatrolSplineMoveTask");
-				ECharMoveState? newMoveState = component3?.MoveState;
-				component2.ResetMaxSpeed(newMoveState);
-			}
 			MoveWithSpline? eventParam3 = EventParam;
-			if (((eventParam3 != null) ? eventParam3.CheckClimb : null) != null)
+			if (eventParam3 == null || (int)eventParam3.MoveTarget.Type != 2)
 			{
-				CharacterClimbComponent component4 = ((Entity)EntityHandle.Entity).GetComponent<CharacterClimbComponent>();
-				if (component4 != null && component3 != null && component3.PositionState == ECharPositionState.Climb)
-				{
-					component4.KickWallExit();
-				}
+				goto IL_01c8;
 			}
-			CharacterInputComponent component5 = ((Entity)EntityHandle.Entity).GetComponent<CharacterInputComponent>();
-			component5?.ClearMoveVectorCache();
-			component5?.SetActive(value: true);
 		}
+		BaseMoveComponent component2 = ((Entity)EntityHandle.Entity).GetComponent<BaseMoveComponent>();
+		BaseUnifiedStateComponent component3 = ((Entity)EntityHandle.Entity).GetComponent<BaseUnifiedStateComponent>();
+		if (component2 != null)
+		{
+			component2.StopMove(isStop: false, "CharacterSplineMoveTask.EndPatrolSplineMoveTask");
+			ECharMoveState? newMoveState = component3?.MoveState;
+			component2.ResetMaxSpeed(newMoveState);
+		}
+		MoveWithSpline? eventParam4 = EventParam;
+		if (((eventParam4 != null) ? eventParam4.CheckClimb : null) != null)
+		{
+			CharacterClimbComponent component4 = ((Entity)EntityHandle.Entity).GetComponent<CharacterClimbComponent>();
+			if (component4 != null && component3 != null && component3.PositionState == ECharPositionState.Climb)
+			{
+				component4.KickWallExit();
+			}
+		}
+		CharacterInputComponent component5 = ((Entity)EntityHandle.Entity).GetComponent<CharacterInputComponent>();
+		component5?.ClearMoveVectorCache();
+		component5?.SetActive(value: true, EDisableInputReason.SpecialMove);
+		goto IL_01c8;
+		IL_01c8:
 		((Entity)EntityHandle.Entity).GetComponent<BaseMoveComponent>().IsSpecialMove = false;
 		CreatureDataComponent component6 = ((Entity)EntityHandle.Entity).GetComponent<CreatureDataComponent>();
 		if (component6 != null && component6.IsNpc())
 		{
-			MoveWithSpline? eventParam4 = EventParam;
-			if (((eventParam4 != null) ? eventParam4.NpcFollow : null) != null)
+			MoveWithSpline? eventParam5 = EventParam;
+			if (((eventParam5 != null) ? eventParam5.NpcFollow : null) != null)
 			{
 				((Entity)EntityHandle.Entity).GetComponent<CommonNpcPerformComponent>()?.ResumeAi("StartMoveWithSpline");
 			}
@@ -250,7 +259,7 @@ public class CharacterSplineMoveTask : SplineMoveTaskBase
 		(bool, UKuroHitResult) tuple = CheckDetectClimb(location, component.Owner);
 		if (!tuple.Item1)
 		{
-			Log.Instance.Warn((ELogModule)95, (ELogAuthor)43, "MoveWithSpline上墙失败,射线检测不到墙面", new ReadOnlySpan<(string, object)>(("loc", (object)location)));
+			Log.Instance.Warn((ELogModule)97, (ELogAuthor)43, "MoveWithSpline上墙失败,射线检测不到墙面", new ReadOnlySpan<(string, object)>(("loc", (object)location)));
 			return false;
 		}
 		UKuroHitResult item = tuple.Item2;
@@ -322,14 +331,14 @@ public class CharacterSplineMoveTask : SplineMoveTaskBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("CurrentLoc", component.ActorLocationProxy);
 						buffer[1] = ("DefaultLoc", val2);
-						instance.Warn((ELogModule)95, (ELogAuthor)43, "MoveWithSpline当前位置上墙失败，启用保底检测", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Warn((ELogModule)97, (ELogAuthor)43, "MoveWithSpline当前位置上墙失败，启用保底检测", (ReadOnlySpan<(string, object)>)buffer);
 						flag = DetectClimbWithDirect((IVector)(object)val2);
 					}
 				}
 			}
 			if (!flag)
 			{
-				Log.Instance.Warn((ELogModule)95, (ELogAuthor)43, "MoveWithSpline上墙失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)97, (ELogAuthor)43, "MoveWithSpline上墙失败", default(ReadOnlySpan<(string, object)>));
 				EndTask(success: false);
 				return;
 			}

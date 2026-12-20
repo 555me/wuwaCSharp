@@ -9,5 +9,6 @@ public enum EReconnectProcessStep
 	ReconvCancel,
 	ReconvSuccess,
 	ReconvFail,
-	Max
+	Max,
+	KcpTimeoutFallback
 }

@@ -262,7 +262,7 @@ public class SeekTraceContentPanel : UiPanelBase
 		int panelWidth = SeekTraceModel.Instance.PanelWidth;
 		if (panelWidth == 0)
 		{
-			Log.Instance.Error((ELogModule)107, (ELogAuthor)49, "SeekTrace初始化时面板大小为0", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)109, (ELogAuthor)49, "SeekTrace初始化时面板大小为0", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		double num = ((ULGUIBehaviour)GetGridLayout(0)).RootUIComp.Get().Width;

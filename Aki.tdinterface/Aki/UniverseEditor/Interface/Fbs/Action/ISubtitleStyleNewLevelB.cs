@@ -21,11 +21,6 @@ public struct ISubtitleStyleNewLevelB : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISubtitleStyleNewLevelB GetRootAsISubtitleStyleNewLevelB(ByteBuffer _bb)
 	{
 		return GetRootAsISubtitleStyleNewLevelB(_bb, default);
@@ -47,53 +42,5 @@ public struct ISubtitleStyleNewLevelB : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISubtitleStyleNewLevelB> CreateISubtitleStyleNewLevelB(FlatBufferBuilder builder, ESubtitleStyle Type = ESubtitleStyle.LevelA)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISubtitleStyleNewLevelB(builder);
-	}
-
-	public static void StartISubtitleStyleNewLevelB(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESubtitleStyle type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISubtitleStyleNewLevelB> EndISubtitleStyleNewLevelB(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISubtitleStyleNewLevelB>(builder.EndTable());
-	}
-
-	public ISubtitleStyleNewLevelBT UnPack()
-	{
-		ISubtitleStyleNewLevelBT subtitleStyleNewLevelBT = new ISubtitleStyleNewLevelBT();
-		UnPackTo(subtitleStyleNewLevelBT);
-		return subtitleStyleNewLevelBT;
-	}
-
-	public void UnPackTo(ISubtitleStyleNewLevelBT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISubtitleStyleNewLevelB> Pack(FlatBufferBuilder builder, ISubtitleStyleNewLevelBT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISubtitleStyleNewLevelB(builder, _o.Type);
 	}
 }

@@ -21,11 +21,6 @@ public struct IKurotatoConditionStepUpgradeReward : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IKurotatoConditionStepUpgradeReward GetRootAsIKurotatoConditionStepUpgradeReward(ByteBuffer _bb)
 	{
 		return GetRootAsIKurotatoConditionStepUpgradeReward(_bb, default);
@@ -47,53 +42,5 @@ public struct IKurotatoConditionStepUpgradeReward : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IKurotatoConditionStepUpgradeReward> CreateIKurotatoConditionStepUpgradeReward(FlatBufferBuilder builder, EKurotatoConditionStep Type = EKurotatoConditionStep.Prepare)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIKurotatoConditionStepUpgradeReward(builder);
-	}
-
-	public static void StartIKurotatoConditionStepUpgradeReward(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EKurotatoConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IKurotatoConditionStepUpgradeReward> EndIKurotatoConditionStepUpgradeReward(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IKurotatoConditionStepUpgradeReward>(builder.EndTable());
-	}
-
-	public IKurotatoConditionStepUpgradeRewardT UnPack()
-	{
-		IKurotatoConditionStepUpgradeRewardT kurotatoConditionStepUpgradeRewardT = new IKurotatoConditionStepUpgradeRewardT();
-		UnPackTo(kurotatoConditionStepUpgradeRewardT);
-		return kurotatoConditionStepUpgradeRewardT;
-	}
-
-	public void UnPackTo(IKurotatoConditionStepUpgradeRewardT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IKurotatoConditionStepUpgradeReward> Pack(FlatBufferBuilder builder, IKurotatoConditionStepUpgradeRewardT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIKurotatoConditionStepUpgradeReward(builder, _o.Type);
 	}
 }

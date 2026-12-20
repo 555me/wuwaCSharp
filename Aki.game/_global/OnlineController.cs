@@ -100,7 +100,7 @@ public class OnlineController : UiControllerBase
 					}
 					LobbyListRequest val2 = LobbyListRequest.Create();
 					val2.IsFriend = isFriend;
-					val3 = Net.Instance.CallAsync((ERequestMessageId)28398, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)15481, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -135,7 +135,7 @@ public class OnlineController : UiControllerBase
 						}
 						goto IL_0132;
 					}
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 18705);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 16465);
 					result = false;
 				}
 				goto end_IL_000e;
@@ -411,7 +411,7 @@ public class OnlineController : UiControllerBase
 					goto IL_00eb;
 				}
 				Instance.WorldEnterPermissionsRequest((WorldEnterPermission)2);
-				Log.Instance.Info((ELogModule)103, (ELogAuthor)28, "通信受限，禁止加入联机", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)105, (ELogAuthor)28, "通信受限，禁止加入联机", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0202:
 				Dictionary<string, bool> result = val2.GetResult();
@@ -690,7 +690,7 @@ public class OnlineController : UiControllerBase
 				Dictionary<string, bool> result = val.GetResult();
 				if ((int)response.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 18705);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 16465);
 				}
 				else
 				{
@@ -927,7 +927,7 @@ public class OnlineController : UiControllerBase
 					}
 					else
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 25999);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 18620);
 					}
 				}
 				else
@@ -1345,21 +1345,21 @@ public class OnlineController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("userId:", userId);
 		buffer[1] = ("playerSession", playerSession);
-		instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 ", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 ", (ReadOnlySpan<(string, object)>)buffer);
 		UKuroStaticPS5Library.ClearJoinSessionHandle();
 		if (UiManager.Instance.IsViewShow(EUiViewName.LoginView) || LoadingModel.Instance.IsLoadingView || LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.Init))
 		{
 			LoginModel.Instance.ThirdGameAutoLoginId = playerSession;
 			EventSystem.Instance.Emit(EEventName.PlayStationJoinSessionEvent);
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 登录或加载界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 登录或加载界面", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (GameModeController.Instance.IsInInstance())
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 副本中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 副本中", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 大世界申请联机", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 大世界申请联机", default(ReadOnlySpan<(string, object)>));
 			UniTaskExtensions.Forget(TryApplyJoinWorldRequest(playerSession));
 		}
 	}
@@ -1371,20 +1371,20 @@ public class OnlineController : UiControllerBase
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("userId:", userId);
 		buffer[1] = ("playerSession", playerSession);
-		instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 ", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 ", (ReadOnlySpan<(string, object)>)buffer);
 		if (UiManager.Instance.IsViewShow(EUiViewName.LoginView) || LoadingModel.Instance.IsLoadingView || LoginModel.Instance.IsLoginStatus(LoginDefine.ELoginStatus.Init))
 		{
 			LoginModel.Instance.ThirdGameAutoLoginId = playerSession;
 			EventSystem.Instance.Emit(EEventName.PlayStationJoinSessionEvent);
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 登录或加载界面", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 登录或加载界面", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (GameModeController.Instance.IsInInstance())
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 副本中", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 副本中", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			Log.Instance.Info((ELogModule)55, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 大世界申请联机", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)57, (ELogAuthor)5, "PS5 PlaySession 点击加入事件触发 大世界申请联机", default(ReadOnlySpan<(string, object)>));
 			UniTaskExtensions.Forget(Instance.TryApplyJoinWorldRequest(playerSession));
 		}
 	}
@@ -1443,48 +1443,48 @@ public class OnlineController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)27800, (Action<IMessage, CallbackStatus>)ApplyJoinWorldNotify);
-		Net.Instance.Register((ENotifyMessageId)21974, (Action<IMessage, CallbackStatus>)AgreeJoinResultNotify);
-		Net.Instance.Register((ENotifyMessageId)16708, (Action<IMessage, CallbackStatus>)AllApplyJoinNotify);
-		Net.Instance.Register((ENotifyMessageId)17115, (Action<IMessage, CallbackStatus>)JoinWorldTeamNotify);
-		Net.Instance.Register((ENotifyMessageId)21585, (Action<IMessage, CallbackStatus>)PlayerLeaveWorldTeamNotify);
-		Net.Instance.Register((ENotifyMessageId)21617, (Action<IMessage, CallbackStatus>)PlayerEnterWorldTeamNotify);
-		Net.Instance.Register((ENotifyMessageId)27539, (Action<IMessage, CallbackStatus>)WorldTeamPlayerInfoChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)29770, (Action<IMessage, CallbackStatus>)ReceiveRechallengeNotify);
-		Net.Instance.Register((ENotifyMessageId)28944, (Action<IMessage, CallbackStatus>)InviteRechallengeNotify);
-		Net.Instance.Register((ENotifyMessageId)29063, (Action<IMessage, CallbackStatus>)ReceiveRechallengePlayerIdsNotify);
-		Net.Instance.Register((ENotifyMessageId)25067, (Action<IMessage, CallbackStatus>)PlayerNetStateNotify);
-		Net.Instance.Register((ENotifyMessageId)16156, (Action<IMessage, CallbackStatus>)MatchChangePlayerUiStateNotify);
-		Net.Instance.Register((ENotifyMessageId)27864, (Action<IMessage, CallbackStatus>)PlayerTeleportStateNotify);
-		Net.Instance.Register((ENotifyMessageId)24262, (Action<IMessage, CallbackStatus>)ApplyerEnterSceneNotify);
-		Net.Instance.Register((ENotifyMessageId)15107, (Action<IMessage, CallbackStatus>)PlayerPsnSessionNotify);
-		Net.Instance.Register((ENotifyMessageId)24978, (Action<IMessage, CallbackStatus>)SyncPlayerLocationNotify);
-		Net.Instance.Register((ENotifyMessageId)16267, (Action<IMessage, CallbackStatus>)ClientVersionNoMatchNotify);
-		Net.Instance.Register((ENotifyMessageId)23394, (Action<IMessage, CallbackStatus>)PlayerGravityUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)25696, (Action<IMessage, CallbackStatus>)OnTeamTeleportStartNotify);
-		Net.Instance.Register((ENotifyMessageId)18103, (Action<IMessage, CallbackStatus>)PlayerNetStateS2cNotify);
+		Net.Instance.Register((ENotifyMessageId)28857, (Action<IMessage, CallbackStatus>)ApplyJoinWorldNotify);
+		Net.Instance.Register((ENotifyMessageId)17007, (Action<IMessage, CallbackStatus>)AgreeJoinResultNotify);
+		Net.Instance.Register((ENotifyMessageId)27361, (Action<IMessage, CallbackStatus>)AllApplyJoinNotify);
+		Net.Instance.Register((ENotifyMessageId)25978, (Action<IMessage, CallbackStatus>)JoinWorldTeamNotify);
+		Net.Instance.Register((ENotifyMessageId)18683, (Action<IMessage, CallbackStatus>)PlayerLeaveWorldTeamNotify);
+		Net.Instance.Register((ENotifyMessageId)29367, (Action<IMessage, CallbackStatus>)PlayerEnterWorldTeamNotify);
+		Net.Instance.Register((ENotifyMessageId)15385, (Action<IMessage, CallbackStatus>)WorldTeamPlayerInfoChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)18093, (Action<IMessage, CallbackStatus>)ReceiveRechallengeNotify);
+		Net.Instance.Register((ENotifyMessageId)27033, (Action<IMessage, CallbackStatus>)InviteRechallengeNotify);
+		Net.Instance.Register((ENotifyMessageId)23565, (Action<IMessage, CallbackStatus>)ReceiveRechallengePlayerIdsNotify);
+		Net.Instance.Register((ENotifyMessageId)16584, (Action<IMessage, CallbackStatus>)PlayerNetStateNotify);
+		Net.Instance.Register((ENotifyMessageId)29312, (Action<IMessage, CallbackStatus>)MatchChangePlayerUiStateNotify);
+		Net.Instance.Register((ENotifyMessageId)27517, (Action<IMessage, CallbackStatus>)PlayerTeleportStateNotify);
+		Net.Instance.Register((ENotifyMessageId)16314, (Action<IMessage, CallbackStatus>)ApplyerEnterSceneNotify);
+		Net.Instance.Register((ENotifyMessageId)21411, (Action<IMessage, CallbackStatus>)PlayerPsnSessionNotify);
+		Net.Instance.Register((ENotifyMessageId)28028, (Action<IMessage, CallbackStatus>)SyncPlayerLocationNotify);
+		Net.Instance.Register((ENotifyMessageId)26538, (Action<IMessage, CallbackStatus>)ClientVersionNoMatchNotify);
+		Net.Instance.Register((ENotifyMessageId)29317, (Action<IMessage, CallbackStatus>)PlayerGravityUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19967, (Action<IMessage, CallbackStatus>)OnTeamTeleportStartNotify);
+		Net.Instance.Register((ENotifyMessageId)20300, (Action<IMessage, CallbackStatus>)PlayerNetStateS2cNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)27800);
-		Net.Instance.UnRegister((ENotifyMessageId)21974);
-		Net.Instance.UnRegister((ENotifyMessageId)21585);
-		Net.Instance.UnRegister((ENotifyMessageId)17115);
-		Net.Instance.UnRegister((ENotifyMessageId)16708);
-		Net.Instance.UnRegister((ENotifyMessageId)21617);
-		Net.Instance.UnRegister((ENotifyMessageId)27539);
-		Net.Instance.UnRegister((ENotifyMessageId)29770);
-		Net.Instance.UnRegister((ENotifyMessageId)28944);
-		Net.Instance.UnRegister((ENotifyMessageId)29063);
-		Net.Instance.UnRegister((ENotifyMessageId)25067);
-		Net.Instance.UnRegister((ENotifyMessageId)16156);
-		Net.Instance.UnRegister((ENotifyMessageId)27864);
-		Net.Instance.UnRegister((ENotifyMessageId)24262);
-		Net.Instance.UnRegister((ENotifyMessageId)24978);
-		Net.Instance.UnRegister((ENotifyMessageId)16267);
-		Net.Instance.UnRegister((ENotifyMessageId)23394);
-		Net.Instance.UnRegister((ENotifyMessageId)25696);
+		Net.Instance.UnRegister((ENotifyMessageId)28857);
+		Net.Instance.UnRegister((ENotifyMessageId)17007);
+		Net.Instance.UnRegister((ENotifyMessageId)18683);
+		Net.Instance.UnRegister((ENotifyMessageId)25978);
+		Net.Instance.UnRegister((ENotifyMessageId)27361);
+		Net.Instance.UnRegister((ENotifyMessageId)29367);
+		Net.Instance.UnRegister((ENotifyMessageId)15385);
+		Net.Instance.UnRegister((ENotifyMessageId)18093);
+		Net.Instance.UnRegister((ENotifyMessageId)27033);
+		Net.Instance.UnRegister((ENotifyMessageId)23565);
+		Net.Instance.UnRegister((ENotifyMessageId)16584);
+		Net.Instance.UnRegister((ENotifyMessageId)29312);
+		Net.Instance.UnRegister((ENotifyMessageId)27517);
+		Net.Instance.UnRegister((ENotifyMessageId)16314);
+		Net.Instance.UnRegister((ENotifyMessageId)28028);
+		Net.Instance.UnRegister((ENotifyMessageId)26538);
+		Net.Instance.UnRegister((ENotifyMessageId)29317);
+		Net.Instance.UnRegister((ENotifyMessageId)19967);
 	}
 
 	private void WorldDone()
@@ -1499,7 +1499,7 @@ public class OnlineController : UiControllerBase
 		if (!KuroSdkController.Instance.CheckPrivilege(ESdkPrivilege.Multiplayer))
 		{
 			Instance.WorldEnterPermissionsRequest((WorldEnterPermission)2);
-			Log.Instance.Info((ELogModule)103, (ELogAuthor)28, "通信受限，禁止加入联机", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)105, (ELogAuthor)28, "通信受限，禁止加入联机", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		KuroSdkController.Instance.GetCommunicationRestricted(PlayerInfoModel.Instance.GetThirdPartyAccountId(), (ESdkCommunicationRestricted state) =>
@@ -1509,7 +1509,7 @@ public class OnlineController : UiControllerBase
 			if ((int)state == 1)
 			{
 				Instance.WorldEnterPermissionsRequest((WorldEnterPermission)2);
-				Log.Instance.Info((ELogModule)103, (ELogAuthor)28, "通信受限，禁止加入联机", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)105, (ELogAuthor)28, "通信受限，禁止加入联机", default(ReadOnlySpan<(string, object)>));
 			}
 		});
 	}
@@ -1677,7 +1677,7 @@ public class OnlineController : UiControllerBase
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		WorldEnterPermissionsRequest val = WorldEnterPermissionsRequest.Create();
 		val.Type = type;
-		Net.Instance.Call((ERequestMessageId)20021, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28161, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1687,7 +1687,7 @@ public class OnlineController : UiControllerBase
 			WorldEnterPermissionsResponse val2 = (WorldEnterPermissionsResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24472);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26186);
 			}
 			else
 			{
@@ -1707,7 +1707,7 @@ public class OnlineController : UiControllerBase
 		ApplyJoinWorldRequest val = ApplyJoinWorldRequest.Create();
 		val.PlayerId = worldId;
 		val.Ways = entryWay;
-		Net.Instance.Call((ERequestMessageId)17687, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25856, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1716,7 +1716,7 @@ public class OnlineController : UiControllerBase
 			ApplyJoinWorldResponse val2 = (ApplyJoinWorldResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15396, (IReadOnlyList<string>?)val2.ErrorParams);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15311, (IReadOnlyList<string>?)val2.ErrorParams);
 			}
 		}), 0);
 	}
@@ -1802,7 +1802,7 @@ public class OnlineController : UiControllerBase
 	{
 		LobbyQueryPlayersRequest val = LobbyQueryPlayersRequest.Create();
 		val.PlayerId = playerId;
-		Net.Instance.Call((ERequestMessageId)27890, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19387, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1836,7 +1836,7 @@ public class OnlineController : UiControllerBase
 		AgreeJoinResultRequest val = AgreeJoinResultRequest.Create();
 		val.PlayerId = applyPlayerId;
 		val.Result = result;
-		Net.Instance.Call((ERequestMessageId)16876, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23200, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1845,7 +1845,7 @@ public class OnlineController : UiControllerBase
 			AgreeJoinResultResponse val2 = (AgreeJoinResultResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24721);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17635);
 			}
 			else
 			{
@@ -1862,7 +1862,7 @@ public class OnlineController : UiControllerBase
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		MatchChangePlayerUiStateRequest val = MatchChangePlayerUiStateRequest.Create();
 		val.MatchUiState = matchUiState;
-		Net.Instance.Call((ERequestMessageId)29714, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20367, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1872,7 +1872,7 @@ public class OnlineController : UiControllerBase
 			MatchChangePlayerUiStateResponse val2 = (MatchChangePlayerUiStateResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24721);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 17635);
 			}
 			else
 			{
@@ -2279,7 +2279,7 @@ public class OnlineController : UiControllerBase
 		PlayerNetStateS2cNotify val = (PlayerNetStateS2cNotify)msg;
 		PlayerNetStateBackServerPush val2 = PlayerNetStateBackServerPush.Create();
 		val2.Uid = val.Uid;
-		Net.Instance.Send((EPushMessageId)19999, (IMessage)(object)val2);
+		Net.Instance.Send((EPushMessageId)24320, (IMessage)(object)val2);
 	}
 
 	public void ApplyRechallengeRequest(ApplyRechallengeReason reson)
@@ -2289,7 +2289,7 @@ public class OnlineController : UiControllerBase
 		ApplyRechallengeRequest val = ApplyRechallengeRequest.Create();
 		val.Reason = reson;
 		EventSystem.Instance.Emit(EEventName.OnRefreshOnlineChallengePlayer);
-		Net.Instance.Call((ERequestMessageId)24437, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19508, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2298,7 +2298,7 @@ public class OnlineController : UiControllerBase
 			ApplyRechallengeResponse val2 = (ApplyRechallengeResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29801);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28858);
 			}
 			if (!OnlineModel.Instance.GetIsMyTeam())
 			{
@@ -2326,7 +2326,7 @@ public class OnlineController : UiControllerBase
 		{
 			val.Result = (ERechallengeResultResult)2;
 		}
-		Net.Instance.Call((ERequestMessageId)25942, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21086, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2335,7 +2335,7 @@ public class OnlineController : UiControllerBase
 			ReceiveRechallengeResponse val2 = (ReceiveRechallengeResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21241);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19576);
 			}
 		}), 0);
 	}
@@ -2344,7 +2344,7 @@ public class OnlineController : UiControllerBase
 	{
 		OnlineModel.Instance.RefreshInitiateTime();
 		InviteRechallengeRequest val = InviteRechallengeRequest.Create();
-		Net.Instance.Call((ERequestMessageId)27109, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23065, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2353,7 +2353,7 @@ public class OnlineController : UiControllerBase
 			InviteRechallengeResponse val2 = (InviteRechallengeResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15563);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27514);
 			}
 			else
 			{
@@ -2372,7 +2372,7 @@ public class OnlineController : UiControllerBase
 		LeaveWorldTeamRequest val = LeaveWorldTeamRequest.Create();
 		val.PlayerId = playerId;
 		val.Reason = reason.GetValueOrDefault();
-		Net.Instance.Call((ERequestMessageId)16004, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28340, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2381,7 +2381,7 @@ public class OnlineController : UiControllerBase
 			LeaveWorldTeamResponse val2 = (LeaveWorldTeamResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16579);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27438);
 			}
 			else
 			{
@@ -2394,7 +2394,7 @@ public class OnlineController : UiControllerBase
 	{
 		KickWorldTeamRequest val = KickWorldTeamRequest.Create();
 		val.PlayerId = playerId;
-		Net.Instance.Call((ERequestMessageId)27061, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20603, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -2403,7 +2403,7 @@ public class OnlineController : UiControllerBase
 			KickWorldTeamResponse val2 = (KickWorldTeamResponse)msg;
 			if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26682);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19534);
 			}
 		}), 0);
 	}
@@ -2412,7 +2412,7 @@ public class OnlineController : UiControllerBase
 	{
 		PlayerCreatePsnSessionRequest val = PlayerCreatePsnSessionRequest.Create();
 		val.PsnSessionId = playerSessionId;
-		Net.Instance.Call((ERequestMessageId)21404, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29667, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}

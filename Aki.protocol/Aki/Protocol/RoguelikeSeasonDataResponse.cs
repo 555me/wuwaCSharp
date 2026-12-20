@@ -11,11 +11,11 @@ public sealed class RoguelikeSeasonDataResponse : IMessage<RoguelikeSeasonDataRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int SeasonDataFieldNumber = 5;
+	public const int SeasonDataFieldNumber = 3;
 
 	private SeasonData seasonData_;
 
@@ -153,12 +153,12 @@ public sealed class RoguelikeSeasonDataResponse : IMessage<RoguelikeSeasonDataRe
 	{
 		if (seasonData_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)SeasonData);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class RoguelikeSeasonDataResponse : IMessage<RoguelikeSeasonDataRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 26u:
 				if (seasonData_ == null)
 				{
 					SeasonData = new SeasonData();
 				}
 				input.ReadMessage((IMessage)(object)SeasonData);
 				break;
-			case 88u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

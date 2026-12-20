@@ -11,11 +11,11 @@ public sealed class UpdatePlayerSingleFightRoleNotify : IMessage<UpdatePlayerSin
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 5;
+	public const int PlayerIdFieldNumber = 12;
 
 	private int playerId_;
 
-	public const int FightRoleInfoFieldNumber = 2;
+	public const int FightRoleInfoFieldNumber = 7;
 
 	private FightRoleInformation fightRoleInfo_;
 
@@ -153,12 +153,12 @@ public sealed class UpdatePlayerSingleFightRoleNotify : IMessage<UpdatePlayerSin
 	{
 		if (fightRoleInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)FightRoleInfo);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class UpdatePlayerSingleFightRoleNotify : IMessage<UpdatePlayerSin
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 58u:
 				if (fightRoleInfo_ == null)
 				{
 					FightRoleInfo = new FightRoleInformation();
 				}
 				input.ReadMessage((IMessage)(object)FightRoleInfo);
 				break;
-			case 40u:
+			case 96u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

@@ -11,11 +11,11 @@ public sealed class VisionSkillCallNotify : IMessage<VisionSkillCallNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 10;
+	public const int PlayerIdFieldNumber = 13;
 
 	private int playerId_;
 
-	public const int EntityInfoFieldNumber = 7;
+	public const int EntityInfoFieldNumber = 9;
 
 	private DynamicEntityInformation entityInfo_;
 
@@ -153,12 +153,12 @@ public sealed class VisionSkillCallNotify : IMessage<VisionSkillCallNotify>, IMe
 	{
 		if (entityInfo_ != null)
 		{
-			output.WriteRawTag((byte)58);
+			output.WriteRawTag((byte)74);
 			output.WriteMessage((IMessage)(object)EntityInfo);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class VisionSkillCallNotify : IMessage<VisionSkillCallNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 58u:
+			case 74u:
 				if (entityInfo_ == null)
 				{
 					EntityInfo = new DynamicEntityInformation();
 				}
 				input.ReadMessage((IMessage)(object)EntityInfo);
 				break;
-			case 80u:
+			case 104u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

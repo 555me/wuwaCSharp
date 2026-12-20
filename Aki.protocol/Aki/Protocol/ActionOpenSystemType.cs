@@ -21,5 +21,7 @@ public enum ActionOpenSystemType
 	[OriginalName("InfrV2HandIn")]
 	InfrV2HandIn,
 	[OriginalName("GiantSystem")]
-	GiantSystem
+	GiantSystem,
+	[OriginalName("MechaScore")]
+	MechaScore
 }

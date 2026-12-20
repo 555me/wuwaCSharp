@@ -13,13 +13,13 @@ public sealed class EffectiveWeekCardInfoNotify : IMessage<EffectiveWeekCardInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InfosFieldNumber = 15;
+	public const int InfosFieldNumber = 11;
 
 	private WeekCardInfo infos_;
 
-	public const int WeekCardInfosFieldNumber = 4;
+	public const int WeekCardInfosFieldNumber = 1;
 
-	private static readonly FieldCodec<WeekCardInfo> _repeated_weekCardInfos_codec = FieldCodec.ForMessage<WeekCardInfo>(34u, WeekCardInfo.Parser);
+	private static readonly FieldCodec<WeekCardInfo> _repeated_weekCardInfos_codec = FieldCodec.ForMessage<WeekCardInfo>(10u, WeekCardInfo.Parser);
 
 	private readonly RepeatedField<WeekCardInfo> weekCardInfos_ = new RepeatedField<WeekCardInfo>();
 
@@ -145,7 +145,7 @@ public sealed class EffectiveWeekCardInfoNotify : IMessage<EffectiveWeekCardInfo
 		weekCardInfos_.WriteTo(ref output, _repeated_weekCardInfos_codec);
 		if (infos_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)90);
 			output.WriteMessage((IMessage)(object)Infos);
 		}
 		if (_unknownFields != null)
@@ -210,10 +210,10 @@ public sealed class EffectiveWeekCardInfoNotify : IMessage<EffectiveWeekCardInfo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 10u:
 				weekCardInfos_.AddEntriesFrom(ref input, _repeated_weekCardInfos_codec);
 				break;
-			case 122u:
+			case 90u:
 				if (infos_ == null)
 				{
 					Infos = new WeekCardInfo();

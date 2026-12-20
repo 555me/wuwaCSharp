@@ -11,7 +11,7 @@ public sealed class AceAntiDataNotify : IMessage<AceAntiDataNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AntiDataFieldNumber = 2;
+	public const int AntiDataFieldNumber = 9;
 
 	private ByteString antiData_ = ByteString.Empty;
 
@@ -126,7 +126,7 @@ public sealed class AceAntiDataNotify : IMessage<AceAntiDataNotify>, IMessage, I
 	{
 		if (AntiData.Length != 0)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)74);
 			output.WriteBytes(AntiData);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class AceAntiDataNotify : IMessage<AceAntiDataNotify>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

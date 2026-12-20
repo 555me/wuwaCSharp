@@ -43,7 +43,7 @@ public class SolarSchoolExamInProgressState : SolarSchoolInstanceInProgressState
 		Nullable examByInstanceId = SolarSchoolConfig.Instance.GetExamByInstanceId(instanceId);
 		if (!examByInstanceId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考试副本没有对应考试id，检查配置", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考试副本没有对应考试id，检查配置", new ReadOnlySpan<(string, object)>(("instanceId", (object)instanceId)));
 			FinishDay();
 			return;
 		}
@@ -72,14 +72,14 @@ public class SolarSchoolExamInProgressState : SolarSchoolInstanceInProgressState
 		value = examByInstanceId.Value;
 		reference4 = ("scoreMax", value.ScoreMax);
 		buffer[7] = ("baseScore", num);
-		instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考试初始化", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考试初始化", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void AddScore(int value)
 	{
 		if (ExamId == 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考试未初始化", new ReadOnlySpan<(string, object)>(("value", (object)value)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考试未初始化", new ReadOnlySpan<(string, object)>(("value", (object)value)));
 			return;
 		}
 		int num = SolarSchoolGamePlayModel.Instance.PlayerData.AddExamScore(ExamId, value);
@@ -88,7 +88,7 @@ public class SolarSchoolExamInProgressState : SolarSchoolInstanceInProgressState
 		buffer[0] = ("examId", ExamId);
 		buffer[1] = ("value", value);
 		buffer[2] = ("total", num);
-		instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考试加分", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考试加分", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void SettleExam()
@@ -114,7 +114,7 @@ public class SolarSchoolExamInProgressState : SolarSchoolInstanceInProgressState
 			buffer[1] = ("examType", examType);
 			buffer[2] = ("score", examScore);
 			buffer[3] = ("rank", num);
-			instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考试结算", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考试结算", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -125,7 +125,7 @@ public class SolarSchoolExamInProgressState : SolarSchoolInstanceInProgressState
 		IReadOnlyList<SolarSchoolExamScoreRank> examScoreRankListByGroupId = SolarSchoolConfig.Instance.GetExamScoreRankListByGroupId(rankGroupId);
 		if (examScoreRankListByGroupId == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 名次组缺行，名次记 0", new ReadOnlySpan<(string, object)>(("rankGroupId", (object)rankGroupId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 名次组缺行，名次记 0", new ReadOnlySpan<(string, object)>(("rankGroupId", (object)rankGroupId)));
 			return 0;
 		}
 		foreach (SolarSchoolExamScoreRank item in examScoreRankListByGroupId)
@@ -142,7 +142,7 @@ public class SolarSchoolExamInProgressState : SolarSchoolInstanceInProgressState
 				buffer[1] = ("RankGroupId", rankGroupId);
 				buffer[2] = ("Score", score);
 				buffer[3] = ("Rank", num3);
-				instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 考试排名计算", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 考试排名计算", (ReadOnlySpan<(string, object)>)buffer);
 				return num3;
 			}
 		}
@@ -150,7 +150,7 @@ public class SolarSchoolExamInProgressState : SolarSchoolInstanceInProgressState
 		_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 		buffer2[0] = ("rankGroupId", rankGroupId);
 		buffer2[1] = ("score", score);
-		instance2.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Exam] 分数不落在任何名次区间，名次记 0", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Exam] 分数不落在任何名次区间，名次记 0", (ReadOnlySpan<(string, object)>)buffer2);
 		return 0;
 	}
 }

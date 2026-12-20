@@ -132,6 +132,10 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 
 	private readonly RepeatedField<int> enableRoads_ = new RepeatedField<int>();
 
+	public const int SeasonIdFieldNumber = 29;
+
+	private int seasonId_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageDescriptor Descriptor => null;
@@ -356,6 +360,20 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 	[GeneratedCode("protoc", null)]
 	public RepeatedField<int> EnableRoads => enableRoads_;
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public int SeasonId
+	{
+		get
+		{
+			return seasonId_;
+		}
+		set
+		{
+			seasonId_ = value;
+		}
+	}
+
 	public static SceneInformation Create()
 	{
 		return new SceneInformation();
@@ -396,6 +414,7 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 		hideSubLevels_ = other.hideSubLevels_.Clone();
 		lastHighLevelArea_ = other.lastHighLevelArea_;
 		enableRoads_ = other.enableRoads_.Clone();
+		seasonId_ = other.seasonId_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -521,6 +540,10 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 		{
 			return false;
 		}
+		if (SeasonId != other.SeasonId)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -589,6 +612,10 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 			num ^= LastHighLevelArea.GetHashCode();
 		}
 		num ^= ((object)enableRoads_).GetHashCode();
+		if (SeasonId != 0)
+		{
+			num ^= SeasonId.GetHashCode();
+		}
 		if (_unknownFields != null)
 		{
 			num ^= ((object)_unknownFields).GetHashCode();
@@ -686,6 +713,11 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 			output.WriteInt32(LastHighLevelArea);
 		}
 		enableRoads_.WriteTo(ref output, _repeated_enableRoads_codec);
+		if (SeasonId != 0)
+		{
+			output.WriteRawTag((byte)232, (byte)1);
+			output.WriteInt32(SeasonId);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -757,6 +789,10 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 			num += 2 + CodedOutputStream.ComputeInt32Size(LastHighLevelArea);
 		}
 		num += enableRoads_.CalculateSize(_repeated_enableRoads_codec);
+		if (SeasonId != 0)
+		{
+			num += 2 + CodedOutputStream.ComputeInt32Size(SeasonId);
+		}
 		if (_unknownFields != null)
 		{
 			num += _unknownFields.CalculateSize();
@@ -840,6 +876,10 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 			LastHighLevelArea = other.LastHighLevelArea;
 		}
 		enableRoads_.Add((IEnumerable<int>)other.enableRoads_);
+		if (other.SeasonId != 0)
+		{
+			SeasonId = other.SeasonId;
+		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
 
@@ -945,6 +985,9 @@ public sealed class SceneInformation : IMessage<SceneInformation>, IMessage, IEq
 			case 224u:
 			case 226u:
 				enableRoads_.AddEntriesFrom(ref input, _repeated_enableRoads_codec);
+				break;
+			case 232u:
+				SeasonId = input.ReadInt32();
 				break;
 			}
 		}

@@ -13,17 +13,17 @@ public sealed class PhantomBattleCardGroupUpdateRequest : IMessage<PhantomBattle
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 10;
+	public const int ActivityIdFieldNumber = 9;
 
 	private int activityId_;
 
-	public const int EquipCardIdsFieldNumber = 4;
+	public const int EquipCardIdsFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_equipCardIds_codec = FieldCodec.ForInt32(34u);
+	private static readonly FieldCodec<int> _repeated_equipCardIds_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> equipCardIds_ = new RepeatedField<int>();
 
-	public const int IndexFieldNumber = 14;
+	public const int IndexFieldNumber = 4;
 
 	private int index_;
 
@@ -169,17 +169,17 @@ public sealed class PhantomBattleCardGroupUpdateRequest : IMessage<PhantomBattle
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		equipCardIds_.WriteTo(ref output, _repeated_equipCardIds_codec);
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(ActivityId);
-		}
 		if (Index != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(Index);
 		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteInt32(ActivityId);
+		}
+		equipCardIds_.WriteTo(ref output, _repeated_equipCardIds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -246,14 +246,14 @@ public sealed class PhantomBattleCardGroupUpdateRequest : IMessage<PhantomBattle
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 32u:
-			case 34u:
-				equipCardIds_.AddEntriesFrom(ref input, _repeated_equipCardIds_codec);
+				Index = input.ReadInt32();
 				break;
-			case 80u:
+			case 72u:
 				ActivityId = input.ReadInt32();
 				break;
-			case 112u:
-				Index = input.ReadInt32();
+			case 96u:
+			case 98u:
+				equipCardIds_.AddEntriesFrom(ref input, _repeated_equipCardIds_codec);
 				break;
 			}
 		}

@@ -33,7 +33,8 @@ public class BattleUiRoleData
 		[GameplayTagDefine.EGameplayTagId["功能.逻辑状态标识.弱点机制.新手教程.屏蔽弱点"]] = ERoleSpecialState.ForbidWeakness,
 		[GameplayTagDefine.EGameplayTagId["角色.Common.载具驾驶.摩托.功能开关.禁用第一人称"]] = ERoleSpecialState.MotorcycleFirstPersonDisabled,
 		[GameplayTagDefine.EGameplayTagId["功能.功能制作.隐藏状态功能.隐藏战斗UI仅允许战斗输入"]] = ERoleSpecialState.OnlyAllowFightInput,
-		[GameplayTagDefine.EGameplayTagId["关卡.副本.3_8花瓣玩法"]] = ERoleSpecialState.PetalMechanic
+		[GameplayTagDefine.EGameplayTagId["关卡.副本.3_8花瓣玩法"]] = ERoleSpecialState.PetalMechanic,
+		[GameplayTagDefine.EGameplayTagId["行为状态.位置状态.花苞抓握"]] = ERoleSpecialState.HuntBulbs
 	};
 
 	[StaticVariableRuleIgnore]
@@ -73,6 +74,14 @@ public class BattleUiRoleData
 		}
 	};
 
+	private static readonly int SwimTag = GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"];
+
+	private static readonly int AllowDivingTagId = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.准用潜水"];
+
+	private static readonly int DisableDivingTagId = GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.禁用潜水"];
+
+	private static readonly int EnableDivingUiTagId = GameplayTagDefine.EGameplayTagId["UI.角色.技能按钮.准用潜水"];
+
 	public bool IsCurEntity;
 
 	public EntityHandle? EntityHandle;
@@ -86,6 +95,8 @@ public class BattleUiRoleData
 	public CharacterBuffComponent? BuffComponent;
 
 	public CharacterShieldComponent? ShieldComponent;
+
+	public CombatValComponent? CombatValComponent;
 
 	public RoleQteComponent? RoleQteComponent;
 
@@ -133,29 +144,33 @@ public class BattleUiRoleData
 
 	public string? OverrideRoleHeadIcon;
 
+	public bool HasEnableDivingUiTag;
+
+	public bool IsMecha;
+
 	private readonly List<ITagTask> TagSignificantChangedTaskList = new List<ITagTask>();
 
 	private BattleUiSpecialRoleDataBase? SpecialData;
 
 	public void Init(EntityHandle handle, bool isCurEntity)
 	{
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0161: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0248: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0270: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0228: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0172: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0177: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0281: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0239: Unknown result type (might be due to invalid IL or missing references)
 		EntityHandle = handle;
 		IsCurEntity = isCurEntity;
 		AttributeComponent = ((Entity)handle.Entity).GetComponent<BaseAttributeComponent>();
@@ -163,6 +178,7 @@ public class BattleUiRoleData
 		RoleElementComponent = ((Entity)handle.Entity).GetComponent<RoleElementComponent>();
 		BuffComponent = ((Entity)handle.Entity).GetComponent<CharacterBuffComponent>();
 		ShieldComponent = ((Entity)handle.Entity).GetComponent<CharacterShieldComponent>();
+		CombatValComponent = ((Entity)handle.Entity).GetComponent<CombatValComponent>();
 		RoleQteComponent = ((Entity)handle.Entity).GetComponent<RoleQteComponent>();
 		CreatureDataComponent = ((Entity)handle.Entity).GetComponent<CreatureDataComponent>();
 		BaseDeathComponent = ((Entity)handle.Entity).GetComponent<BaseDeathComponent>();
@@ -198,6 +214,11 @@ public class BattleUiRoleData
 				SpecialData.Init(this);
 			}
 		}
+		IsMecha = CreatureDataComponent?.IsMecha() ?? false;
+		if (IsMecha)
+		{
+			HudUnitController.Instance.TryCreateHudWithCount(EHudUnitType.MechaHud);
+		}
 		AddEntityEvents();
 	}
 
@@ -210,6 +231,11 @@ public class BattleUiRoleData
 	public void Clear()
 	{
 		RemoveEntityEvents();
+		CreatureDataComponent? creatureDataComponent = CreatureDataComponent;
+		if (creatureDataComponent != null && creatureDataComponent.IsMecha())
+		{
+			HudUnitController.Instance.TryDestroyHudWithCount(EHudUnitType.MechaHud, () => !MechaController.Instance.IsMechaCreateQueueEmpty());
+		}
 		if (SpecialData != null)
 		{
 			SpecialData.Clear();
@@ -225,6 +251,7 @@ public class BattleUiRoleData
 		RoleElementComponent = null;
 		BuffComponent = null;
 		ShieldComponent = null;
+		CombatValComponent = null;
 		RoleQteComponent = null;
 		CreatureDataComponent = null;
 		BaseDeathComponent = null;
@@ -258,12 +285,17 @@ public class BattleUiRoleData
 		ListenForTagSignificantChanged(GameplayTagDefine.EGameplayTagId["角色.Common.BUFF通用标识.协奏充能完成"], OnConcertoEnableTagChanged);
 		ListenForTagSignificantChanged(GameplayTagDefine.EGameplayTagId["关卡.滑水.专用UI"], OnMigrationTagChanged, checkExistImmediately: true);
 		ListenForTagSignificantChanged(GameplayTagDefine.EGameplayTagId["关卡.圣火追逐.专用ui"], OnFlyRaceTagChanged, checkExistImmediately: true);
+		ListenForTagSignificantChanged(GameplayTagDefine.EGameplayTagId["行为状态.位置状态.水中"], OnSwimTagChanged);
+		ListenForTagSignificantChanged(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.准用潜水"], OnSwimTagChanged);
+		ListenForTagSignificantChanged(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.禁用潜水"], OnSwimTagChanged);
+		RefreshSwimTags();
 		foreach (int key in SpecialStateTagMap.Keys)
 		{
 			ListenForTagSignificantChanged(key, OnRoleSpecialStateTagChanged, checkExistImmediately: true);
 		}
 		EventSystem.Instance.AddWithTarget((object)EntityHandle.Entity, EEventName.CharOnDirectionStateChanged, (Delegate)new Action<ECharDirectionState, ECharDirectionState>(CharOnDirectionStateChanged));
 		EventSystem.Instance.AddWithTarget<float>(EntityHandle.Entity, EEventName.CharShieldChange, OnShieldChanged);
+		CombatValComponent.AddCombatValListener((CombatValType)1, OnVirtualHpChanged);
 		UpdateQteCdTagListen();
 		EventSystem.Instance.AddWithTarget(EntityHandle.Entity, EEventName.CharQteTagRowNameChanged, OnQteTagRowNameChanged);
 		BaseAttributeComponent attributeComponent = AttributeComponent;
@@ -296,6 +328,10 @@ public class BattleUiRoleData
 		{
 			EventSystem.Instance.RemoveWithTarget((object)EntityHandle.Entity, EEventName.CharOnDirectionStateChanged, (Delegate)new Action<ECharDirectionState, ECharDirectionState>(CharOnDirectionStateChanged));
 			EventSystem.Instance.RemoveWithTarget<float>(EntityHandle.Entity, EEventName.CharShieldChange, OnShieldChanged);
+			if (CombatValComponent != null)
+			{
+				CombatValComponent.RemoveCombatValListener((CombatValType)1, OnVirtualHpChanged);
+			}
 			EventSystem.Instance.RemoveWithTarget(EntityHandle.Entity, EEventName.CharQteTagRowNameChanged, OnQteTagRowNameChanged);
 			BaseAttributeComponent attributeComponent = AttributeComponent;
 			if (attributeComponent != null)
@@ -386,6 +422,36 @@ public class BattleUiRoleData
 		}
 	}
 
+	private void OnSwimTagChanged(int TagId, bool tagExist)
+	{
+		RefreshSwimTags();
+	}
+
+	private void RefreshSwimTags(bool bForce = false)
+	{
+		if (GameplayTagComponent == null)
+		{
+			return;
+		}
+		bool flag = GameplayTagComponent.HasTag(SwimTag) && GameplayTagComponent.HasTag(AllowDivingTagId) && !GameplayTagComponent.HasTag(DisableDivingTagId);
+		if (!((flag != HasEnableDivingUiTag) | bForce))
+		{
+			return;
+		}
+		HasEnableDivingUiTag = flag;
+		if (HasEnableDivingUiTag)
+		{
+			if (!GameplayTagComponent.HasTag(EnableDivingUiTagId))
+			{
+				GameplayTagComponent.AddTag(EnableDivingUiTagId);
+			}
+		}
+		else if (GameplayTagComponent.HasTag(EnableDivingUiTagId))
+		{
+			GameplayTagComponent.RemoveTag(EnableDivingUiTagId);
+		}
+	}
+
 	private void OnRoleSpecialStateTagChanged(int tagId, bool tagExist)
 	{
 		if (SpecialStateTagMap.TryGetValue(tagId, out var value))
@@ -409,6 +475,11 @@ public class BattleUiRoleData
 	private void OnShieldChanged(float shield)
 	{
 		EventSystem.Instance.Emit(EEventName.BattleUiShieldChanged, EntityHandle.Id);
+	}
+
+	private void OnVirtualHpChanged(float value, bool isDecaying)
+	{
+		EventSystem.Instance.Emit(EEventName.BattleUiVirtualHpChanged, EntityHandle.Id, value, isDecaying);
 	}
 
 	private void OnQteTagRowNameChanged()

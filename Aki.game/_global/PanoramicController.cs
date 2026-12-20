@@ -155,18 +155,18 @@ public class PanoramicController : ControllerBase
 		}
 		if (!CheckCanEnterCameraGuide())
 		{
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)75, "[环视] InteractPawn 当前无法进入CameraGuide", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)75, "[环视] InteractPawn 当前无法进入CameraGuide", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		PanoramicPointComponent currentPanoramic = PanoramicModel.GetCurrentPanoramic();
 		if (currentPanoramic == null || ((EntityComponent)currentPanoramic).Entity == null)
 		{
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)46, "[环视] InteractPawn 现在的Panoramic为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)46, "[环视] InteractPawn 现在的Panoramic为空", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!currentPanoramic.CheckCondition())
 		{
-			Log.Instance.Info((ELogModule)307, (ELogAuthor)46, "[环视] InteractPawn 检查未通过", new ReadOnlySpan<(string, object)>(("currentPanoramic", (object)currentPanoramic.GetId())));
+			Log.Instance.Info((ELogModule)310, (ELogAuthor)46, "[环视] InteractPawn 检查未通过", new ReadOnlySpan<(string, object)>(("currentPanoramic", (object)currentPanoramic.GetId())));
 			return;
 		}
 		PawnInteractNewComponent component = ((EntityComponent)currentPanoramic).Entity.GetComponent<PawnInteractNewComponent>();
@@ -176,7 +176,7 @@ public class PanoramicController : ControllerBase
 			if (interactController != null && interactController.CurrentInteractOption != null && component.PanoramicInteract(interactController.CurrentInteractOption.InstanceId))
 			{
 				PanoramicUiDeferController.Instance.StartDefer();
-				Log.Instance.Info((ELogModule)307, (ELogAuthor)46, "[环视] InteractPawn成功", new ReadOnlySpan<(string, object)>(("currentPanoramic", (object)currentPanoramic.GetId())));
+				Log.Instance.Info((ELogModule)310, (ELogAuthor)46, "[环视] InteractPawn成功", new ReadOnlySpan<(string, object)>(("currentPanoramic", (object)currentPanoramic.GetId())));
 				currentPanoramic.ChangeSpotHidden(value: true);
 			}
 		}

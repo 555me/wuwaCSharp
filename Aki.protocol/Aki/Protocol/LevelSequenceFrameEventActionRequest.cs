@@ -11,15 +11,15 @@ public sealed class LevelSequenceFrameEventActionRequest : IMessage<LevelSequenc
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int HostPlayerIdFieldNumber = 8;
+	public const int HostPlayerIdFieldNumber = 14;
 
 	private int hostPlayerId_;
 
-	public const int EntityIdFieldNumber = 6;
+	public const int EntityIdFieldNumber = 9;
 
 	private long entityId_;
 
-	public const int KeyFieldNumber = 15;
+	public const int KeyFieldNumber = 7;
 
 	private string key_ = "";
 
@@ -178,20 +178,20 @@ public sealed class LevelSequenceFrameEventActionRequest : IMessage<LevelSequenc
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Key.Length != 0)
+		{
+			output.WriteRawTag((byte)58);
+			output.WriteString(Key);
+		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)72);
 			output.WriteInt64(EntityId);
 		}
 		if (HostPlayerId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(HostPlayerId);
-		}
-		if (Key.Length != 0)
-		{
-			output.WriteRawTag((byte)122);
-			output.WriteString(Key);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class LevelSequenceFrameEventActionRequest : IMessage<LevelSequenc
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 48u:
+			case 58u:
+				Key = input.ReadString();
+				break;
+			case 72u:
 				EntityId = input.ReadInt64();
 				break;
-			case 64u:
+			case 112u:
 				HostPlayerId = input.ReadInt32();
-				break;
-			case 122u:
-				Key = input.ReadString();
 				break;
 			}
 		}

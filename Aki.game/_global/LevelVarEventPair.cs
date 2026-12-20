@@ -77,7 +77,7 @@ public class LevelVarEventPair
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", LevelVar.VarName);
 			buffer[1] = ("QuestId", LevelVar.Id);
-			instance.Error((ELogModule)95, (ELogAuthor)32, "添加监听的变量未找到", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)32, "添加监听的变量未找到", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		if (BoolEventBinder != null)
@@ -88,7 +88,7 @@ public class LevelVarEventPair
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Key", LevelVar.VarName);
 				buffer2[1] = ("QuestId", LevelVar.Id);
-				instance2.Error((ELogModule)95, (ELogAuthor)32, "添加监听的变量类型不正确", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)97, (ELogAuthor)32, "添加监听的变量类型不正确", (ReadOnlySpan<(string, object)>)buffer2);
 				return false;
 			}
 			bool flag = Convert.ToBoolean(treeValue.Boolean);
@@ -110,7 +110,7 @@ public class LevelVarEventPair
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("Key", LevelVar.VarName);
 				buffer3[1] = ("QuestId", LevelVar.Id);
-				instance3.Error((ELogModule)95, (ELogAuthor)32, "添加监听的变量类型不正确", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Error((ELogModule)97, (ELogAuthor)32, "添加监听的变量类型不正确", (ReadOnlySpan<(string, object)>)buffer3);
 				return false;
 			}
 			long num = treeValue.Int;

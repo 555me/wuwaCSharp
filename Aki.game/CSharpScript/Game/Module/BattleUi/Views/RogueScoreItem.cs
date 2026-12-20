@@ -9,7 +9,6 @@ using CSharpScript.Game.Module.Battle;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 namespace CSharpScript.Game.Module.BattleUi.Views;
 
@@ -974,7 +973,7 @@ public class RogueScoreItem : BaseScoreItem
 		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
 		if (GlobalShaderCollection != null)
 		{
-			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), GlobalShaderCollection, rgbSplitProgress, param);
+			UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), GlobalShaderCollection, rgbSplitProgress, param);
 		}
 	}
 

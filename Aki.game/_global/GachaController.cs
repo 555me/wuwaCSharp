@@ -61,7 +61,7 @@ public class GachaController : UiControllerBase
 				if (!(num2 < 1.0))
 				{
 					GachaInfoRequest val2 = GachaInfoRequest.Create();
-					val = Net.Instance.CallAsync((ERequestMessageId)25069, (IMessage)(object)val2, 0).GetAwaiter();
+					val = Net.Instance.CallAsync((ERequestMessageId)24769, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -76,15 +76,15 @@ public class GachaController : UiControllerBase
 				GachaInfoResponse val3 = (GachaInfoResponse)val.GetResult();
 				if (val3 == null)
 				{
-					Log.Instance.Error((ELogModule)157, (ELogAuthor)8, "请求抽奖数据失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)160, (ELogAuthor)8, "请求抽奖数据失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 22256);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24599);
 				}
 				else if (LoadingModel.Instance.IsLoading)
 				{
-					Log.Instance.Info((ELogModule)157, (ELogAuthor)35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)160, (ELogAuthor)35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -161,7 +161,7 @@ public class GachaController : UiControllerBase
 				{
 					GachaPoolDetailRequest val = GachaPoolDetailRequest.Create();
 					val.PoolId = poolId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)21264, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)22753, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -179,7 +179,7 @@ public class GachaController : UiControllerBase
 				GachaPoolDetailResponse val3 = (GachaPoolDetailResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 18488);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 29972);
 					result = val3;
 				}
 				else
@@ -269,7 +269,7 @@ public class GachaController : UiControllerBase
 							gachaController.GachaRoleRecord.Add(roleInstance.GetDataId());
 						}
 					}
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19232, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15674, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -295,7 +295,7 @@ public class GachaController : UiControllerBase
 					}
 					else if ((int)val3.ErrorCode != 0)
 					{
-						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 28271);
+						ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 24377);
 					}
 					else
 					{
@@ -400,16 +400,16 @@ public class GachaController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)20485, (Action<IMessage, CallbackStatus>)OnGachaResultNotify);
-		Net.Instance.Register((ENotifyMessageId)15278, (Action<IMessage, CallbackStatus>)OnGachaNewNotify);
-		Net.Instance.Register((ENotifyMessageId)15918, (Action<IMessage, CallbackStatus>)OnGachaDiscountNotify);
+		Net.Instance.Register((ENotifyMessageId)28624, (Action<IMessage, CallbackStatus>)OnGachaResultNotify);
+		Net.Instance.Register((ENotifyMessageId)19691, (Action<IMessage, CallbackStatus>)OnGachaNewNotify);
+		Net.Instance.Register((ENotifyMessageId)17962, (Action<IMessage, CallbackStatus>)OnGachaDiscountNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)20485);
-		Net.Instance.UnRegister((ENotifyMessageId)15278);
-		Net.Instance.UnRegister((ENotifyMessageId)15918);
+		Net.Instance.UnRegister((ENotifyMessageId)28624);
+		Net.Instance.UnRegister((ENotifyMessageId)19691);
+		Net.Instance.UnRegister((ENotifyMessageId)17962);
 	}
 
 	private void OnWorldDone()
@@ -482,7 +482,7 @@ public class GachaController : UiControllerBase
 		ProtoGachaInfo gachaInfo = GachaModel.Instance.GetGachaInfo(val.GachaId);
 		if (gachaInfo == null)
 		{
-			Log.Instance.Error((ELogModule)157, (ELogAuthor)35, $"OnGachaDiscountNotify: GachaInfo not found, gachaId={val.GachaId}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)160, (ELogAuthor)35, $"OnGachaDiscountNotify: GachaInfo not found, gachaId={val.GachaId}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		GachaDiscountInfo[] array = new GachaDiscountInfo[val.GachaDiscountInfos.Count];
@@ -600,7 +600,7 @@ public class GachaController : UiControllerBase
 			return;
 		}
 		GachaInfoRequest val = GachaInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)25069, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24769, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -609,15 +609,15 @@ public class GachaController : UiControllerBase
 			GachaInfoResponse val2 = (GachaInfoResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)157, (ELogAuthor)8, "请求抽奖数据失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)160, (ELogAuthor)8, "请求抽奖数据失败", default(ReadOnlySpan<(string, object)>));
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22256);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24599);
 			}
 			else if (LoadingModel.Instance.IsLoading)
 			{
-				Log.Instance.Info((ELogModule)157, (ELogAuthor)35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)160, (ELogAuthor)35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
@@ -657,7 +657,7 @@ public class GachaController : UiControllerBase
 			callback?.Invoke(obj: true);
 		}
 		GachaInfoRequest val = GachaInfoRequest.Create();
-		Net.Instance.Call((ERequestMessageId)25069, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24769, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -666,17 +666,17 @@ public class GachaController : UiControllerBase
 			GachaInfoResponse val2 = (GachaInfoResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)157, (ELogAuthor)8, "请求抽奖数据失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)160, (ELogAuthor)8, "请求抽奖数据失败", default(ReadOnlySpan<(string, object)>));
 				callback?.Invoke(obj: false);
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22256);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24599);
 				callback?.Invoke(obj: false);
 			}
 			else if (LoadingModel.Instance.IsLoading)
 			{
-				Log.Instance.Info((ELogModule)157, (ELogAuthor)35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)160, (ELogAuthor)35, "[GachaController.GachaInfoRequest] 在Loading中,打开抽卡界面取消", default(ReadOnlySpan<(string, object)>));
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -707,7 +707,7 @@ public class GachaController : UiControllerBase
 		GachaUsePoolRequest val = GachaUsePoolRequest.Create();
 		val.GachaId = gachaId;
 		val.PoolId = poolId;
-		Net.Instance.Call((ERequestMessageId)29160, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18382, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -716,18 +716,18 @@ public class GachaController : UiControllerBase
 			GachaUsePoolResponse val2 = (GachaUsePoolResponse)msg;
 			if (val2 == null)
 			{
-				Log.Instance.Error((ELogModule)157, (ELogAuthor)44, "选择卡池失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)160, (ELogAuthor)44, "选择卡池失败", default(ReadOnlySpan<(string, object)>));
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19735);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26770);
 			}
 			else
 			{
 				ProtoGachaInfo gachaInfo = GachaModel.Instance.GetGachaInfo(gachaId);
 				if (gachaInfo == null)
 				{
-					Log.Instance.Error((ELogModule)157, (ELogAuthor)44, "卡池设置失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)160, (ELogAuthor)44, "卡池设置失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -788,7 +788,7 @@ public class GachaController : UiControllerBase
 		UiModelResourcesManager.Instance.LoadUiModelResources(list, (EUiRoleLoadResult result, Dictionary<string, UObject> _) =>
 		{
 			callback(result);
-		});
+		}, (EResourceLoadPriority)100);
 	}
 
 	public void CommonShowRoleResult(RewardItemPackage itemPackage, bool skipOpenAnime, bool hideExtraReward)

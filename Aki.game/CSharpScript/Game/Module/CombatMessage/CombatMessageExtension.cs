@@ -14,7 +14,7 @@ public static class CombatMessageExtension
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a1: Expected I4, but got Unknown
-		//IL_059c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05dd: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
@@ -91,6 +91,11 @@ public static class CombatMessageExtension
 		//IL_0563: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0570: Unknown result type (might be due to invalid IL or missing references)
 		//IL_057d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_058a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0597: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05b1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05be: Unknown result type (might be due to invalid IL or missing references)
 		MessageOneofCase messageCase = notifyData.MessageCase;
 		switch ((int)messageCase)
 		{
@@ -246,10 +251,20 @@ public static class CombatMessageExtension
 			return new CombatExactNotifyDataPack((IMessage)(object)notifyData.SquadPropChangedNotify, messageCase);
 		case 88:
 			return new CombatExactNotifyDataPack((IMessage)(object)notifyData.DamageShowNotify, messageCase);
+		case 89:
+			return new CombatExactNotifyDataPack((IMessage)(object)notifyData.BuffRecordDamageInfoUpdateNotify, messageCase);
+		case 90:
+			return new CombatExactNotifyDataPack((IMessage)(object)notifyData.BuffRecordTotalInfoNotify, messageCase);
+		case 91:
+			return new CombatExactNotifyDataPack((IMessage)(object)notifyData.AiTakeControlNotify, messageCase);
+		case 92:
+			return new CombatExactNotifyDataPack((IMessage)(object)notifyData.ActivateLimitResourceNotify, messageCase);
+		case 93:
+			return new CombatExactNotifyDataPack((IMessage)(object)notifyData.BattleNetEventNotify, messageCase);
 		case 100:
 			return new CombatExactNotifyDataPack((IMessage)(object)notifyData.CombatDataMaxNotify, messageCase);
 		default:
-			Log.Instance.Error((ELogModule)144, (ELogAuthor)29, "未处理的CombatNotify消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageCase)));
+			Log.Instance.Error((ELogModule)147, (ELogAuthor)29, "未处理的CombatNotify消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageCase)));
 			return null;
 		}
 	}
@@ -260,7 +275,7 @@ public static class CombatMessageExtension
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_019d: Expected I4, but got Unknown
-		//IL_0523: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0530: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01b7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c4: Unknown result type (might be due to invalid IL or missing references)
@@ -328,6 +343,7 @@ public static class CombatMessageExtension
 		//IL_04ea: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04f7: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0504: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0511: Unknown result type (might be due to invalid IL or missing references)
 		MessageOneofCase messageCase = requestData.MessageCase;
 		switch ((int)messageCase)
 		{
@@ -465,10 +481,12 @@ public static class CombatMessageExtension
 			return new CombatExactRequestDataPack((IMessage)(object)requestData.GaSwitchCommonEnemyProCampRequest, messageCase);
 		case 73:
 			return new CombatExactRequestDataPack((IMessage)(object)requestData.ChangeSummonEntityStateRequest, messageCase);
+		case 74:
+			return new CombatExactRequestDataPack((IMessage)(object)requestData.RoleTrialSceneRollbackRequest, messageCase);
 		case 99:
 			return new CombatExactRequestDataPack((IMessage)(object)requestData.CombatMaxCaseMessageRequest, messageCase);
 		default:
-			Log.Instance.Error((ELogModule)144, (ELogAuthor)29, "未处理的CombatRequest消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageCase)));
+			Log.Instance.Error((ELogModule)147, (ELogAuthor)29, "未处理的CombatRequest消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageCase)));
 			return null;
 		}
 	}
@@ -479,7 +497,7 @@ public static class CombatMessageExtension
 		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01a1: Expected I4, but got Unknown
-		//IL_0527: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0534: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
@@ -547,6 +565,7 @@ public static class CombatMessageExtension
 		//IL_04ee: Unknown result type (might be due to invalid IL or missing references)
 		//IL_04fb: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0508: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0515: Unknown result type (might be due to invalid IL or missing references)
 		MessageOneofCase messageCase = responseData.MessageCase;
 		switch ((int)messageCase)
 		{
@@ -684,15 +703,730 @@ public static class CombatMessageExtension
 			return new CombatExactResponseDataPack((IMessage)(object)responseData.GaSwitchCommonEnemyProCampResponse, messageCase);
 		case 73:
 			return new CombatExactResponseDataPack((IMessage)(object)responseData.ChangeSummonEntityStateResponse, messageCase);
+		case 74:
+			return new CombatExactResponseDataPack((IMessage)(object)responseData.RoleTrialSceneRollbackResponse, messageCase);
 		case 100:
 			return new CombatExactResponseDataPack((IMessage)(object)responseData.CombatDataMaxResponse, messageCase);
 		default:
-			Log.Instance.Error((ELogModule)144, (ELogAuthor)29, "未处理的CombatResponse消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageCase)));
+			Log.Instance.Error((ELogModule)147, (ELogAuthor)29, "未处理的CombatResponse消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageCase)));
 			return null;
 		}
 	}
 
 	public static void SetPushDataMessage(CombatPushData pushData, ECombatPushDataMessage messageType, IMessage data)
+	{
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Invalid comparison between Unknown and I4
+		//IL_0268: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026e: Invalid comparison between Unknown and I4
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Invalid comparison between Unknown and I4
+		//IL_039c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03a2: Invalid comparison between Unknown and I4
+		//IL_0273: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0279: Invalid comparison between Unknown and I4
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0145: Invalid comparison between Unknown and I4
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Invalid comparison between Unknown and I4
+		//IL_0436: Unknown result type (might be due to invalid IL or missing references)
+		//IL_043c: Invalid comparison between Unknown and I4
+		//IL_03a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03ad: Invalid comparison between Unknown and I4
+		//IL_030d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0313: Invalid comparison between Unknown and I4
+		//IL_027e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0284: Invalid comparison between Unknown and I4
+		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01df: Invalid comparison between Unknown and I4
+		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Invalid comparison between Unknown and I4
+		//IL_00b0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Invalid comparison between Unknown and I4
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Invalid comparison between Unknown and I4
+		//IL_047c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0482: Invalid comparison between Unknown and I4
+		//IL_043e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0444: Invalid comparison between Unknown and I4
+		//IL_03ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03f3: Invalid comparison between Unknown and I4
+		//IL_03af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03b5: Invalid comparison between Unknown and I4
+		//IL_0353: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0359: Invalid comparison between Unknown and I4
+		//IL_0315: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031b: Invalid comparison between Unknown and I4
+		//IL_02c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ca: Invalid comparison between Unknown and I4
+		//IL_0286: Unknown result type (might be due to invalid IL or missing references)
+		//IL_028c: Invalid comparison between Unknown and I4
+		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0225: Invalid comparison between Unknown and I4
+		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e7: Invalid comparison between Unknown and I4
+		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Invalid comparison between Unknown and I4
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0158: Invalid comparison between Unknown and I4
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fc: Invalid comparison between Unknown and I4
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Invalid comparison between Unknown and I4
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Invalid comparison between Unknown and I4
+		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Invalid comparison between Unknown and I4
+		//IL_049f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04a5: Invalid comparison between Unknown and I4
+		//IL_0484: Unknown result type (might be due to invalid IL or missing references)
+		//IL_048a: Invalid comparison between Unknown and I4
+		//IL_0461: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0467: Invalid comparison between Unknown and I4
+		//IL_0446: Unknown result type (might be due to invalid IL or missing references)
+		//IL_044c: Invalid comparison between Unknown and I4
+		//IL_0410: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0416: Invalid comparison between Unknown and I4
+		//IL_03f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03fb: Invalid comparison between Unknown and I4
+		//IL_03d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03d8: Invalid comparison between Unknown and I4
+		//IL_03b7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03bd: Invalid comparison between Unknown and I4
+		//IL_0376: Unknown result type (might be due to invalid IL or missing references)
+		//IL_037c: Invalid comparison between Unknown and I4
+		//IL_035b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0361: Invalid comparison between Unknown and I4
+		//IL_0338: Unknown result type (might be due to invalid IL or missing references)
+		//IL_033e: Invalid comparison between Unknown and I4
+		//IL_031d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0323: Invalid comparison between Unknown and I4
+		//IL_02e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ed: Invalid comparison between Unknown and I4
+		//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d2: Invalid comparison between Unknown and I4
+		//IL_02a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02af: Invalid comparison between Unknown and I4
+		//IL_028e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0294: Invalid comparison between Unknown and I4
+		//IL_0242: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0248: Invalid comparison between Unknown and I4
+		//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022d: Invalid comparison between Unknown and I4
+		//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+		//IL_020a: Invalid comparison between Unknown and I4
+		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ef: Invalid comparison between Unknown and I4
+		//IL_01b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b9: Invalid comparison between Unknown and I4
+		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
+		//IL_019e: Invalid comparison between Unknown and I4
+		//IL_0175: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017b: Invalid comparison between Unknown and I4
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0160: Invalid comparison between Unknown and I4
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011f: Invalid comparison between Unknown and I4
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0104: Invalid comparison between Unknown and I4
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Invalid comparison between Unknown and I4
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c6: Invalid comparison between Unknown and I4
+		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Invalid comparison between Unknown and I4
+		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Invalid comparison between Unknown and I4
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0052: Invalid comparison between Unknown and I4
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Invalid comparison between Unknown and I4
+		//IL_04aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04b0: Invalid comparison between Unknown and I4
+		//IL_048f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0495: Invalid comparison between Unknown and I4
+		//IL_046c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0472: Invalid comparison between Unknown and I4
+		//IL_0451: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0457: Invalid comparison between Unknown and I4
+		//IL_041b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0421: Invalid comparison between Unknown and I4
+		//IL_0400: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0406: Invalid comparison between Unknown and I4
+		//IL_03dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03e3: Invalid comparison between Unknown and I4
+		//IL_03c2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03c8: Invalid comparison between Unknown and I4
+		//IL_0381: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0387: Invalid comparison between Unknown and I4
+		//IL_0366: Unknown result type (might be due to invalid IL or missing references)
+		//IL_036c: Invalid comparison between Unknown and I4
+		//IL_0343: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0349: Invalid comparison between Unknown and I4
+		//IL_0328: Unknown result type (might be due to invalid IL or missing references)
+		//IL_032e: Invalid comparison between Unknown and I4
+		//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f8: Invalid comparison between Unknown and I4
+		//IL_02d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02dd: Invalid comparison between Unknown and I4
+		//IL_02b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02ba: Invalid comparison between Unknown and I4
+		//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029f: Invalid comparison between Unknown and I4
+		//IL_024d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0253: Invalid comparison between Unknown and I4
+		//IL_0232: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0238: Invalid comparison between Unknown and I4
+		//IL_020f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0215: Invalid comparison between Unknown and I4
+		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fa: Invalid comparison between Unknown and I4
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c4: Invalid comparison between Unknown and I4
+		//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Invalid comparison between Unknown and I4
+		//IL_0180: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0186: Invalid comparison between Unknown and I4
+		//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Invalid comparison between Unknown and I4
+		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012a: Invalid comparison between Unknown and I4
+		//IL_0109: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010f: Invalid comparison between Unknown and I4
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Invalid comparison between Unknown and I4
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Invalid comparison between Unknown and I4
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Invalid comparison between Unknown and I4
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Invalid comparison between Unknown and I4
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Invalid comparison between Unknown and I4
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0042: Invalid comparison between Unknown and I4
+		//IL_04b5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_04bb: Invalid comparison between Unknown and I4
+		//IL_0426: Unknown result type (might be due to invalid IL or missing references)
+		//IL_042c: Invalid comparison between Unknown and I4
+		//IL_038c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0392: Invalid comparison between Unknown and I4
+		//IL_02fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0303: Invalid comparison between Unknown and I4
+		//IL_0258: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025e: Invalid comparison between Unknown and I4
+		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Invalid comparison between Unknown and I4
+		//IL_012f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0135: Invalid comparison between Unknown and I4
+		//IL_00a0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Invalid comparison between Unknown and I4
+		//IL_0885: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)messageType <= 21763)
+		{
+			if ((int)messageType <= 17566)
+			{
+				if ((int)messageType <= 16614)
+				{
+					if ((int)messageType <= 15533)
+					{
+						if ((int)messageType <= 15171)
+						{
+							if ((int)messageType == 15063)
+							{
+								pushData.AnimationGameplayTagPush = (AnimationGameplayTagPush)(object)((data is AnimationGameplayTagPush) ? data : null);
+								return;
+							}
+							if ((int)messageType == 15171)
+							{
+								pushData.VisionTriggerPush = (VisionTriggerPush)(object)((data is VisionTriggerPush) ? data : null);
+								return;
+							}
+						}
+						else
+						{
+							if ((int)messageType == 15491)
+							{
+								pushData.ClientCurrentRoleReportPush = (ClientCurrentRoleReportPush)(object)((data is ClientCurrentRoleReportPush) ? data : null);
+								return;
+							}
+							if ((int)messageType == 15533)
+							{
+								pushData.ActorVisiblePush = (ActorVisiblePush)(object)((data is ActorVisiblePush) ? data : null);
+								return;
+							}
+						}
+					}
+					else if ((int)messageType <= 16264)
+					{
+						if ((int)messageType == 16183)
+						{
+							pushData.RTimeStopInstPush = (RTimeStopInstPush)(object)((data is RTimeStopInstPush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 16264)
+						{
+							pushData.SwitchMechaModePush = (SwitchMechaModePush)(object)((data is SwitchMechaModePush) ? data : null);
+							return;
+						}
+					}
+					else
+					{
+						if ((int)messageType == 16410)
+						{
+							pushData.BeforeHitPush = (BeforeHitPush)(object)((data is BeforeHitPush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 16590)
+						{
+							pushData.ExitViewDirectionPush = (ExitViewDirectionPush)(object)((data is ExitViewDirectionPush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 16614)
+						{
+							pushData.MotorIsEnablePush = (MotorIsEnablePush)(object)((data is MotorIsEnablePush) ? data : null);
+							return;
+						}
+					}
+				}
+				else if ((int)messageType <= 16960)
+				{
+					if ((int)messageType <= 16912)
+					{
+						if ((int)messageType == 16829)
+						{
+							pushData.CaughtPush = (CaughtPush)(object)((data is CaughtPush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 16912)
+						{
+							pushData.RemoveBuffS2CResponsePush = (RemoveBuffS2cResponsePush)(object)((data is RemoveBuffS2cResponsePush) ? data : null);
+							return;
+						}
+					}
+					else
+					{
+						if ((int)messageType == 16935)
+						{
+							pushData.PlayEntityMontagePush = (PlayEntityMontagePush)(object)((data is PlayEntityMontagePush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 16960)
+						{
+							pushData.ModifyBulletParamsPush = (ModifyBulletParamsPush)(object)((data is ModifyBulletParamsPush) ? data : null);
+							return;
+						}
+					}
+				}
+				else if ((int)messageType <= 17131)
+				{
+					if ((int)messageType == 17003)
+					{
+						pushData.AiTakeControlPush = (AiTakeControlPush)(object)((data is AiTakeControlPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 17131)
+					{
+						pushData.FsmConditionPassPush = (FsmConditionPassPush)(object)((data is FsmConditionPassPush) ? data : null);
+						return;
+					}
+				}
+				else
+				{
+					if ((int)messageType == 17201)
+					{
+						pushData.PassiveSkillAddPush = (PassiveSkillAddPush)(object)((data is PassiveSkillAddPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 17489)
+					{
+						pushData.BuffEffectPush = (BuffEffectPush)(object)((data is BuffEffectPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 17566)
+					{
+						pushData.ApplyBuffS2CResponsePush = (ApplyBuffS2cResponsePush)(object)((data is ApplyBuffS2cResponsePush) ? data : null);
+						return;
+					}
+				}
+			}
+			else if ((int)messageType <= 19778)
+			{
+				if ((int)messageType <= 18393)
+				{
+					if ((int)messageType <= 17980)
+					{
+						if ((int)messageType == 17832)
+						{
+							pushData.DestroyBulletPush = (DestroyBulletPush)(object)((data is DestroyBulletPush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 17980)
+						{
+							pushData.SwitchCharacterStatePush = (SwitchCharacterStatePush)(object)((data is SwitchCharacterStatePush) ? data : null);
+							return;
+						}
+					}
+					else
+					{
+						if ((int)messageType == 18207)
+						{
+							pushData.AiBlackboardCdPush = (AiBlackboardCdPush)(object)((data is AiBlackboardCdPush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 18393)
+						{
+							pushData.AnimationStateInitPush = (AnimationStateInitPush)(object)((data is AnimationStateInitPush) ? data : null);
+							return;
+						}
+					}
+				}
+				else if ((int)messageType <= 18601)
+				{
+					if ((int)messageType == 18516)
+					{
+						pushData.RoleGoDownPush = (RoleGoDownPush)(object)((data is RoleGoDownPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 18601)
+					{
+						pushData.DrownPush = (DrownPush)(object)((data is DrownPush) ? data : null);
+						return;
+					}
+				}
+				else
+				{
+					if ((int)messageType == 18852)
+					{
+						pushData.MonsterDrownPush = (MonsterDrownPush)(object)((data is MonsterDrownPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 19365)
+					{
+						pushData.ActivateLimitResourcePush = (ActivateLimitResourcePush)(object)((data is ActivateLimitResourcePush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 19778)
+					{
+						pushData.AiHatePush = (AiHatePush)(object)((data is AiHatePush) ? data : null);
+						return;
+					}
+				}
+			}
+			else if ((int)messageType <= 20960)
+			{
+				if ((int)messageType <= 20279)
+				{
+					if ((int)messageType == 20011)
+					{
+						pushData.EntityIsVisiblePush = (EntityIsVisiblePush)(object)((data is EntityIsVisiblePush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 20279)
+					{
+						pushData.ToughCalcExtraRatioChangePush = (ToughCalcExtraRatioChangePush)(object)((data is ToughCalcExtraRatioChangePush) ? data : null);
+						return;
+					}
+				}
+				else
+				{
+					if ((int)messageType == 20745)
+					{
+						pushData.QuickHackOpenPush = (QuickHackOpenPush)(object)((data is QuickHackOpenPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 20960)
+					{
+						pushData.RemoveGameplayEffectPush = (RemoveGameplayEffectPush)(object)((data is RemoveGameplayEffectPush) ? data : null);
+						return;
+					}
+				}
+			}
+			else if ((int)messageType <= 21370)
+			{
+				if ((int)messageType == 21165)
+				{
+					pushData.EnterViewDirectionPush = (EnterViewDirectionPush)(object)((data is EnterViewDirectionPush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 21370)
+				{
+					pushData.MaterialPush = (MaterialPush)(object)((data is MaterialPush) ? data : null);
+					return;
+				}
+			}
+			else
+			{
+				if ((int)messageType == 21566)
+				{
+					pushData.BoneVisibleChangePush = (BoneVisibleChangePush)(object)((data is BoneVisibleChangePush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 21592)
+				{
+					pushData.FsmPlayMontagePush = (FsmPlayMontagePush)(object)((data is FsmPlayMontagePush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 21763)
+				{
+					pushData.RoleTrialSceneRollbackPush = (RoleTrialSceneRollbackPush)(object)((data is RoleTrialSceneRollbackPush) ? data : null);
+					return;
+				}
+			}
+		}
+		else if ((int)messageType <= 26341)
+		{
+			if ((int)messageType <= 23825)
+			{
+				if ((int)messageType <= 22119)
+				{
+					if ((int)messageType <= 21836)
+					{
+						if ((int)messageType == 21794)
+						{
+							pushData.LogicStateInitPush = (LogicStateInitPush)(object)((data is LogicStateInitPush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 21836)
+						{
+							pushData.MonsterBoomPush = (MonsterBoomPush)(object)((data is MonsterBoomPush) ? data : null);
+							return;
+						}
+					}
+					else
+					{
+						if ((int)messageType == 22007)
+						{
+							pushData.GameplayTagPush = (GameplayTagPush)(object)((data is GameplayTagPush) ? data : null);
+							return;
+						}
+						if ((int)messageType == 22119)
+						{
+							pushData.MotorSummonAndRidePush = (MotorSummonAndRidePush)(object)((data is MotorSummonAndRidePush) ? data : null);
+							return;
+						}
+					}
+				}
+				else if ((int)messageType <= 22857)
+				{
+					if ((int)messageType == 22719)
+					{
+						pushData.EndSkillPush = (EndSkillPush)(object)((data is EndSkillPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 22857)
+					{
+						pushData.BuffEffectExecutePush = (BuffEffectExecutePush)(object)((data is BuffEffectExecutePush) ? data : null);
+						return;
+					}
+				}
+				else
+				{
+					if ((int)messageType == 23122)
+					{
+						pushData.ExecuteQtePush = (ExecuteQtePush)(object)((data is ExecuteQtePush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 23793)
+					{
+						pushData.CreateBulletPush = (CreateBulletPush)(object)((data is CreateBulletPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 23825)
+					{
+						pushData.HitEndPush = (HitEndPush)(object)((data is HitEndPush) ? data : null);
+						return;
+					}
+				}
+			}
+			else if ((int)messageType <= 24352)
+			{
+				if ((int)messageType <= 24034)
+				{
+					if ((int)messageType == 23990)
+					{
+						pushData.RefreshBuffDurationPush = (RefreshBuffDurationPush)(object)((data is RefreshBuffDurationPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 24034)
+					{
+						pushData.ApplyGameplayEffectPush = (ApplyGameplayEffectPush)(object)((data is ApplyGameplayEffectPush) ? data : null);
+						return;
+					}
+				}
+				else
+				{
+					if ((int)messageType == 24327)
+					{
+						pushData.DrownEndTeleportPush = (DrownEndTeleportPush)(object)((data is DrownEndTeleportPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 24352)
+					{
+						pushData.RemoveBuffByIdS2CResponsePush = (RemoveBuffByIdS2cResponsePush)(object)((data is RemoveBuffByIdS2cResponsePush) ? data : null);
+						return;
+					}
+				}
+			}
+			else if ((int)messageType <= 25122)
+			{
+				if ((int)messageType == 24421)
+				{
+					pushData.UseSkillFailPush = (UseSkillFailPush)(object)((data is UseSkillFailPush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 25122)
+				{
+					pushData.BuffStackCountPush = (BuffStackCountPush)(object)((data is BuffStackCountPush) ? data : null);
+					return;
+				}
+			}
+			else
+			{
+				if ((int)messageType == 25995)
+				{
+					pushData.SwitchLogicStatePush = (SwitchLogicStatePush)(object)((data is SwitchLogicStatePush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 26171)
+				{
+					pushData.BattleNetEventPush = (BattleNetEventPush)(object)((data is BattleNetEventPush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 26341)
+				{
+					pushData.InterruptSkillInDelayPush = (InterruptSkillInDelayPush)(object)((data is InterruptSkillInDelayPush) ? data : null);
+					return;
+				}
+			}
+		}
+		else if ((int)messageType <= 27236)
+		{
+			if ((int)messageType <= 26852)
+			{
+				if ((int)messageType <= 26810)
+				{
+					if ((int)messageType == 26804)
+					{
+						pushData.AiBlackboardsPush = (AiBlackboardsPush)(object)((data is AiBlackboardsPush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 26810)
+					{
+						pushData.EntityStaticHookMovePush = (EntityStaticHookMovePush)(object)((data is EntityStaticHookMovePush) ? data : null);
+						return;
+					}
+				}
+				else
+				{
+					if ((int)messageType == 26813)
+					{
+						pushData.PassiveSkillRemovePush = (PassiveSkillRemovePush)(object)((data is PassiveSkillRemovePush) ? data : null);
+						return;
+					}
+					if ((int)messageType == 26852)
+					{
+						pushData.ActivateBuffPush = (ActivateBuffPush)(object)((data is ActivateBuffPush) ? data : null);
+						return;
+					}
+				}
+			}
+			else if ((int)messageType <= 26924)
+			{
+				if ((int)messageType == 26866)
+				{
+					pushData.RTimeStopPush = (RTimeStopPush)(object)((data is RTimeStopPush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 26924)
+				{
+					pushData.AiInformationPush = (AiInformationPush)(object)((data is AiInformationPush) ? data : null);
+					return;
+				}
+			}
+			else
+			{
+				if ((int)messageType == 27175)
+				{
+					pushData.PartUpdatePush = (PartUpdatePush)(object)((data is PartUpdatePush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 27218)
+				{
+					pushData.RTimeStopAnimPush = (RTimeStopAnimPush)(object)((data is RTimeStopAnimPush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 27236)
+				{
+					pushData.ChangeStateConfirmPush = (ChangeStateConfirmPush)(object)((data is ChangeStateConfirmPush) ? data : null);
+					return;
+				}
+			}
+		}
+		else if ((int)messageType <= 28706)
+		{
+			if ((int)messageType <= 28113)
+			{
+				if ((int)messageType == 27376)
+				{
+					pushData.DodgeInfoPush = (DodgeInfoPush)(object)((data is DodgeInfoPush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 28113)
+				{
+					pushData.BattleStateChangePush = (BattleStateChangePush)(object)((data is BattleStateChangePush) ? data : null);
+					return;
+				}
+			}
+			else
+			{
+				if ((int)messageType == 28705)
+				{
+					pushData.GameplayCuePush = (GameplayCuePush)(object)((data is GameplayCuePush) ? data : null);
+					return;
+				}
+				if ((int)messageType == 28706)
+				{
+					pushData.NewLinkBurstPush = (NewLinkBurstPush)(object)((data is NewLinkBurstPush) ? data : null);
+					return;
+				}
+			}
+		}
+		else if ((int)messageType <= 29253)
+		{
+			if ((int)messageType == 28945)
+			{
+				pushData.TriggerExitSkillPush = (TriggerExitSkillPush)(object)((data is TriggerExitSkillPush) ? data : null);
+				return;
+			}
+			if ((int)messageType == 29253)
+			{
+				pushData.ANStartPush = (ANStartPush)(object)((data is ANStartPush) ? data : null);
+				return;
+			}
+		}
+		else
+		{
+			if ((int)messageType == 29346)
+			{
+				pushData.QuickHackRamVerifyPush = (QuickHackRamVerifyPush)(object)((data is QuickHackRamVerifyPush) ? data : null);
+				return;
+			}
+			if ((int)messageType == 29391)
+			{
+				pushData.BulletPatternPush = (BulletPatternPush)(object)((data is BulletPatternPush) ? data : null);
+				return;
+			}
+			if ((int)messageType == 29629)
+			{
+				pushData.AnimationStateChangedPush = (AnimationStateChangedPush)(object)((data is AnimationStateChangedPush) ? data : null);
+				return;
+			}
+		}
+		Log.Instance.Error((ELogModule)146, (ELogAuthor)20, "未处理的推送消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageType)));
+	}
+
+	public static void SetRequestDataMessage(CombatRequestData reqData, ECombatRequestDataMessage messageType, IMessage data)
 	{
 		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0006: Invalid comparison between Unknown and I4
@@ -756,8 +1490,8 @@ public static class CombatMessageExtension
 		//IL_006d: Invalid comparison between Unknown and I4
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_002f: Invalid comparison between Unknown and I4
-		//IL_0473: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0479: Invalid comparison between Unknown and I4
+		//IL_0470: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0476: Invalid comparison between Unknown and I4
 		//IL_0458: Unknown result type (might be due to invalid IL or missing references)
 		//IL_045e: Invalid comparison between Unknown and I4
 		//IL_0435: Unknown result type (might be due to invalid IL or missing references)
@@ -820,8 +1554,8 @@ public static class CombatMessageExtension
 		//IL_0052: Invalid comparison between Unknown and I4
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0037: Invalid comparison between Unknown and I4
-		//IL_047e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0484: Invalid comparison between Unknown and I4
+		//IL_0478: Unknown result type (might be due to invalid IL or missing references)
+		//IL_047e: Invalid comparison between Unknown and I4
 		//IL_0463: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0469: Invalid comparison between Unknown and I4
 		//IL_0440: Unknown result type (might be due to invalid IL or missing references)
@@ -884,828 +1618,150 @@ public static class CombatMessageExtension
 		//IL_005d: Invalid comparison between Unknown and I4
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0042: Invalid comparison between Unknown and I4
-		//IL_0489: Unknown result type (might be due to invalid IL or missing references)
-		//IL_048f: Invalid comparison between Unknown and I4
+		//IL_0483: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0489: Invalid comparison between Unknown and I4
 		//IL_036b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0371: Invalid comparison between Unknown and I4
 		//IL_0242: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0248: Invalid comparison between Unknown and I4
 		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
 		//IL_012a: Invalid comparison between Unknown and I4
-		//IL_0822: Unknown result type (might be due to invalid IL or missing references)
-		if ((int)messageType <= 21080)
+		//IL_081f: Unknown result type (might be due to invalid IL or missing references)
+		if ((int)messageType <= 23495)
 		{
-			if ((int)messageType <= 17009)
+			if ((int)messageType <= 20124)
 			{
-				if ((int)messageType <= 16452)
+				if ((int)messageType <= 17935)
 				{
-					if ((int)messageType <= 15924)
+					if ((int)messageType <= 16588)
 					{
-						if ((int)messageType <= 15749)
+						if ((int)messageType <= 15973)
 						{
-							if ((int)messageType == 15510)
+							if ((int)messageType == 15769)
 							{
-								pushData.AnimationGameplayTagPush = (AnimationGameplayTagPush)(object)((data is AnimationGameplayTagPush) ? data : null);
+								reqData.MonsterDrownRequest = (MonsterDrownRequest)(object)((data is MonsterDrownRequest) ? data : null);
 								return;
 							}
-							if ((int)messageType == 15749)
+							if ((int)messageType == 15973)
 							{
-								pushData.UseSkillFailPush = (UseSkillFailPush)(object)((data is UseSkillFailPush) ? data : null);
-								return;
-							}
-						}
-						else
-						{
-							if ((int)messageType == 15914)
-							{
-								pushData.BulletPatternPush = (BulletPatternPush)(object)((data is BulletPatternPush) ? data : null);
-								return;
-							}
-							if ((int)messageType == 15924)
-							{
-								pushData.HitEndPush = (HitEndPush)(object)((data is HitEndPush) ? data : null);
-								return;
-							}
-						}
-					}
-					else if ((int)messageType <= 16028)
-					{
-						if ((int)messageType == 15939)
-						{
-							pushData.RemoveBuffByIdS2CResponsePush = (RemoveBuffByIdS2cResponsePush)(object)((data is RemoveBuffByIdS2cResponsePush) ? data : null);
-							return;
-						}
-						if ((int)messageType == 16028)
-						{
-							pushData.ActivateBuffPush = (ActivateBuffPush)(object)((data is ActivateBuffPush) ? data : null);
-							return;
-						}
-					}
-					else
-					{
-						if ((int)messageType == 16300)
-						{
-							pushData.RemoveBuffS2CResponsePush = (RemoveBuffS2cResponsePush)(object)((data is RemoveBuffS2cResponsePush) ? data : null);
-							return;
-						}
-						if ((int)messageType == 16452)
-						{
-							pushData.RoleGoDownPush = (RoleGoDownPush)(object)((data is RoleGoDownPush) ? data : null);
-							return;
-						}
-					}
-				}
-				else if ((int)messageType <= 16848)
-				{
-					if ((int)messageType <= 16646)
-					{
-						if ((int)messageType == 16642)
-						{
-							pushData.LogicStateInitPush = (LogicStateInitPush)(object)((data is LogicStateInitPush) ? data : null);
-							return;
-						}
-						if ((int)messageType == 16646)
-						{
-							pushData.ExitViewDirectionPush = (ExitViewDirectionPush)(object)((data is ExitViewDirectionPush) ? data : null);
-							return;
-						}
-					}
-					else
-					{
-						if ((int)messageType == 16697)
-						{
-							pushData.AiBlackboardsPush = (AiBlackboardsPush)(object)((data is AiBlackboardsPush) ? data : null);
-							return;
-						}
-						if ((int)messageType == 16848)
-						{
-							pushData.MotorIsEnablePush = (MotorIsEnablePush)(object)((data is MotorIsEnablePush) ? data : null);
-							return;
-						}
-					}
-				}
-				else if ((int)messageType <= 16870)
-				{
-					if ((int)messageType == 16856)
-					{
-						pushData.ModifyBulletParamsPush = (ModifyBulletParamsPush)(object)((data is ModifyBulletParamsPush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 16870)
-					{
-						pushData.CaughtPush = (CaughtPush)(object)((data is CaughtPush) ? data : null);
-						return;
-					}
-				}
-				else
-				{
-					if ((int)messageType == 16875)
-					{
-						pushData.ActorVisiblePush = (ActorVisiblePush)(object)((data is ActorVisiblePush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 16952)
-					{
-						pushData.ExecuteQtePush = (ExecuteQtePush)(object)((data is ExecuteQtePush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 17009)
-					{
-						pushData.SwitchCharacterStatePush = (SwitchCharacterStatePush)(object)((data is SwitchCharacterStatePush) ? data : null);
-						return;
-					}
-				}
-			}
-			else if ((int)messageType <= 18641)
-			{
-				if ((int)messageType <= 17747)
-				{
-					if ((int)messageType <= 17435)
-					{
-						if ((int)messageType == 17078)
-						{
-							pushData.DodgeInfoPush = (DodgeInfoPush)(object)((data is DodgeInfoPush) ? data : null);
-							return;
-						}
-						if ((int)messageType == 17435)
-						{
-							pushData.ApplyBuffS2CResponsePush = (ApplyBuffS2cResponsePush)(object)((data is ApplyBuffS2cResponsePush) ? data : null);
-							return;
-						}
-					}
-					else
-					{
-						if ((int)messageType == 17445)
-						{
-							pushData.ApplyGameplayEffectPush = (ApplyGameplayEffectPush)(object)((data is ApplyGameplayEffectPush) ? data : null);
-							return;
-						}
-						if ((int)messageType == 17747)
-						{
-							pushData.BuffStackCountPush = (BuffStackCountPush)(object)((data is BuffStackCountPush) ? data : null);
-							return;
-						}
-					}
-				}
-				else if ((int)messageType <= 18461)
-				{
-					if ((int)messageType == 18120)
-					{
-						pushData.EndSkillPush = (EndSkillPush)(object)((data is EndSkillPush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 18461)
-					{
-						pushData.SwitchLogicStatePush = (SwitchLogicStatePush)(object)((data is SwitchLogicStatePush) ? data : null);
-						return;
-					}
-				}
-				else
-				{
-					if ((int)messageType == 18599)
-					{
-						pushData.BuffEffectExecutePush = (BuffEffectExecutePush)(object)((data is BuffEffectExecutePush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 18641)
-					{
-						pushData.AiBlackboardCdPush = (AiBlackboardCdPush)(object)((data is AiBlackboardCdPush) ? data : null);
-						return;
-					}
-				}
-			}
-			else if ((int)messageType <= 19776)
-			{
-				if ((int)messageType <= 19385)
-				{
-					if ((int)messageType == 18805)
-					{
-						pushData.MotorSummonAndRidePush = (MotorSummonAndRidePush)(object)((data is MotorSummonAndRidePush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 19385)
-					{
-						pushData.BattleStateChangePush = (BattleStateChangePush)(object)((data is BattleStateChangePush) ? data : null);
-						return;
-					}
-				}
-				else
-				{
-					if ((int)messageType == 19744)
-					{
-						pushData.PassiveSkillAddPush = (PassiveSkillAddPush)(object)((data is PassiveSkillAddPush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 19776)
-					{
-						pushData.ANStartPush = (ANStartPush)(object)((data is ANStartPush) ? data : null);
-						return;
-					}
-				}
-			}
-			else if ((int)messageType <= 20537)
-			{
-				if ((int)messageType == 19916)
-				{
-					pushData.EnterViewDirectionPush = (EnterViewDirectionPush)(object)((data is EnterViewDirectionPush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 20537)
-				{
-					pushData.EntityStaticHookMovePush = (EntityStaticHookMovePush)(object)((data is EntityStaticHookMovePush) ? data : null);
-					return;
-				}
-			}
-			else
-			{
-				if ((int)messageType == 20838)
-				{
-					pushData.BoneVisibleChangePush = (BoneVisibleChangePush)(object)((data is BoneVisibleChangePush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 20960)
-				{
-					pushData.RTimeStopInstPush = (RTimeStopInstPush)(object)((data is RTimeStopInstPush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 21080)
-				{
-					pushData.RTimeStopPush = (RTimeStopPush)(object)((data is RTimeStopPush) ? data : null);
-					return;
-				}
-			}
-		}
-		else if ((int)messageType <= 24982)
-		{
-			if ((int)messageType <= 22790)
-			{
-				if ((int)messageType <= 22125)
-				{
-					if ((int)messageType <= 21343)
-					{
-						if ((int)messageType == 21161)
-						{
-							pushData.BeforeHitPush = (BeforeHitPush)(object)((data is BeforeHitPush) ? data : null);
-							return;
-						}
-						if ((int)messageType == 21343)
-						{
-							pushData.GameplayCuePush = (GameplayCuePush)(object)((data is GameplayCuePush) ? data : null);
-							return;
-						}
-					}
-					else
-					{
-						if ((int)messageType == 21698)
-						{
-							pushData.PassiveSkillRemovePush = (PassiveSkillRemovePush)(object)((data is PassiveSkillRemovePush) ? data : null);
-							return;
-						}
-						if ((int)messageType == 22125)
-						{
-							pushData.AiInformationPush = (AiInformationPush)(object)((data is AiInformationPush) ? data : null);
-							return;
-						}
-					}
-				}
-				else if ((int)messageType <= 22375)
-				{
-					if ((int)messageType == 22251)
-					{
-						pushData.AnimationStateInitPush = (AnimationStateInitPush)(object)((data is AnimationStateInitPush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 22375)
-					{
-						pushData.QuickHackRamVerifyPush = (QuickHackRamVerifyPush)(object)((data is QuickHackRamVerifyPush) ? data : null);
-						return;
-					}
-				}
-				else
-				{
-					if ((int)messageType == 22440)
-					{
-						pushData.AiHatePush = (AiHatePush)(object)((data is AiHatePush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 22790)
-					{
-						pushData.RoleTrialSceneRollbackPush = (RoleTrialSceneRollbackPush)(object)((data is RoleTrialSceneRollbackPush) ? data : null);
-						return;
-					}
-				}
-			}
-			else if ((int)messageType <= 24591)
-			{
-				if ((int)messageType <= 24241)
-				{
-					if ((int)messageType == 23918)
-					{
-						pushData.DrownEndTeleportPush = (DrownEndTeleportPush)(object)((data is DrownEndTeleportPush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 24241)
-					{
-						pushData.ChangeStateConfirmPush = (ChangeStateConfirmPush)(object)((data is ChangeStateConfirmPush) ? data : null);
-						return;
-					}
-				}
-				else
-				{
-					if ((int)messageType == 24334)
-					{
-						pushData.FsmConditionPassPush = (FsmConditionPassPush)(object)((data is FsmConditionPassPush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 24591)
-					{
-						pushData.PlayEntityMontagePush = (PlayEntityMontagePush)(object)((data is PlayEntityMontagePush) ? data : null);
-						return;
-					}
-				}
-			}
-			else if ((int)messageType <= 24743)
-			{
-				if ((int)messageType == 24735)
-				{
-					pushData.ToughCalcExtraRatioChangePush = (ToughCalcExtraRatioChangePush)(object)((data is ToughCalcExtraRatioChangePush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 24743)
-				{
-					pushData.GameplayTagPush = (GameplayTagPush)(object)((data is GameplayTagPush) ? data : null);
-					return;
-				}
-			}
-			else
-			{
-				if ((int)messageType == 24805)
-				{
-					pushData.TriggerExitSkillPush = (TriggerExitSkillPush)(object)((data is TriggerExitSkillPush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 24970)
-				{
-					pushData.AnimationStateChangedPush = (AnimationStateChangedPush)(object)((data is AnimationStateChangedPush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 24982)
-				{
-					pushData.RefreshBuffDurationPush = (RefreshBuffDurationPush)(object)((data is RefreshBuffDurationPush) ? data : null);
-					return;
-				}
-			}
-		}
-		else if ((int)messageType <= 27552)
-		{
-			if ((int)messageType <= 25808)
-			{
-				if ((int)messageType <= 25432)
-				{
-					if ((int)messageType == 25242)
-					{
-						pushData.MonsterBoomPush = (MonsterBoomPush)(object)((data is MonsterBoomPush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 25432)
-					{
-						pushData.InterruptSkillInDelayPush = (InterruptSkillInDelayPush)(object)((data is InterruptSkillInDelayPush) ? data : null);
-						return;
-					}
-				}
-				else
-				{
-					if ((int)messageType == 25777)
-					{
-						pushData.PartUpdatePush = (PartUpdatePush)(object)((data is PartUpdatePush) ? data : null);
-						return;
-					}
-					if ((int)messageType == 25808)
-					{
-						pushData.QuickHackOpenPush = (QuickHackOpenPush)(object)((data is QuickHackOpenPush) ? data : null);
-						return;
-					}
-				}
-			}
-			else if ((int)messageType <= 26858)
-			{
-				if ((int)messageType == 26677)
-				{
-					pushData.BuffEffectPush = (BuffEffectPush)(object)((data is BuffEffectPush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 26858)
-				{
-					pushData.MonsterDrownPush = (MonsterDrownPush)(object)((data is MonsterDrownPush) ? data : null);
-					return;
-				}
-			}
-			else
-			{
-				if ((int)messageType == 26882)
-				{
-					pushData.CreateBulletPush = (CreateBulletPush)(object)((data is CreateBulletPush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 27552)
-				{
-					pushData.MaterialPush = (MaterialPush)(object)((data is MaterialPush) ? data : null);
-					return;
-				}
-			}
-		}
-		else if ((int)messageType <= 28729)
-		{
-			if ((int)messageType <= 28450)
-			{
-				if ((int)messageType == 28446)
-				{
-					pushData.VisionTriggerPush = (VisionTriggerPush)(object)((data is VisionTriggerPush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 28450)
-				{
-					pushData.NewLinkBurstPush = (NewLinkBurstPush)(object)((data is NewLinkBurstPush) ? data : null);
-					return;
-				}
-			}
-			else
-			{
-				if ((int)messageType == 28662)
-				{
-					pushData.DestroyBulletPush = (DestroyBulletPush)(object)((data is DestroyBulletPush) ? data : null);
-					return;
-				}
-				if ((int)messageType == 28729)
-				{
-					pushData.RTimeStopAnimPush = (RTimeStopAnimPush)(object)((data is RTimeStopAnimPush) ? data : null);
-					return;
-				}
-			}
-		}
-		else if ((int)messageType <= 29058)
-		{
-			if ((int)messageType == 28981)
-			{
-				pushData.FsmPlayMontagePush = (FsmPlayMontagePush)(object)((data is FsmPlayMontagePush) ? data : null);
-				return;
-			}
-			if ((int)messageType == 29058)
-			{
-				pushData.DrownPush = (DrownPush)(object)((data is DrownPush) ? data : null);
-				return;
-			}
-		}
-		else
-		{
-			if ((int)messageType == 29093)
-			{
-				pushData.EntityIsVisiblePush = (EntityIsVisiblePush)(object)((data is EntityIsVisiblePush) ? data : null);
-				return;
-			}
-			if ((int)messageType == 29219)
-			{
-				pushData.ClientCurrentRoleReportPush = (ClientCurrentRoleReportPush)(object)((data is ClientCurrentRoleReportPush) ? data : null);
-				return;
-			}
-			if ((int)messageType == 29542)
-			{
-				pushData.RemoveGameplayEffectPush = (RemoveGameplayEffectPush)(object)((data is RemoveGameplayEffectPush) ? data : null);
-				return;
-			}
-		}
-		Log.Instance.Error((ELogModule)143, (ELogAuthor)20, "未处理的推送消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageType)));
-	}
-
-	public static void SetRequestDataMessage(CombatRequestData reqData, ECombatRequestDataMessage messageType, IMessage data)
-	{
-		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0006: Invalid comparison between Unknown and I4
-		//IL_0247: Unknown result type (might be due to invalid IL or missing references)
-		//IL_024d: Invalid comparison between Unknown and I4
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0011: Invalid comparison between Unknown and I4
-		//IL_0370: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0376: Invalid comparison between Unknown and I4
-		//IL_0252: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0258: Invalid comparison between Unknown and I4
-		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
-		//IL_012f: Invalid comparison between Unknown and I4
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Invalid comparison between Unknown and I4
-		//IL_03ff: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0405: Invalid comparison between Unknown and I4
-		//IL_037b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0381: Invalid comparison between Unknown and I4
-		//IL_02e1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02e7: Invalid comparison between Unknown and I4
-		//IL_025d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0263: Invalid comparison between Unknown and I4
-		//IL_01b8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01be: Invalid comparison between Unknown and I4
-		//IL_0134: Unknown result type (might be due to invalid IL or missing references)
-		//IL_013a: Invalid comparison between Unknown and I4
-		//IL_00a5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00ab: Invalid comparison between Unknown and I4
-		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0027: Invalid comparison between Unknown and I4
-		//IL_0445: Unknown result type (might be due to invalid IL or missing references)
-		//IL_044b: Invalid comparison between Unknown and I4
-		//IL_0407: Unknown result type (might be due to invalid IL or missing references)
-		//IL_040d: Invalid comparison between Unknown and I4
-		//IL_03c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03c7: Invalid comparison between Unknown and I4
-		//IL_0383: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0389: Invalid comparison between Unknown and I4
-		//IL_0327: Unknown result type (might be due to invalid IL or missing references)
-		//IL_032d: Invalid comparison between Unknown and I4
-		//IL_02e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02ef: Invalid comparison between Unknown and I4
-		//IL_02a3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02a9: Invalid comparison between Unknown and I4
-		//IL_0265: Unknown result type (might be due to invalid IL or missing references)
-		//IL_026b: Invalid comparison between Unknown and I4
-		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0204: Invalid comparison between Unknown and I4
-		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c6: Invalid comparison between Unknown and I4
-		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0180: Invalid comparison between Unknown and I4
-		//IL_013c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0142: Invalid comparison between Unknown and I4
-		//IL_00eb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f1: Invalid comparison between Unknown and I4
-		//IL_00ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00b3: Invalid comparison between Unknown and I4
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Invalid comparison between Unknown and I4
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002f: Invalid comparison between Unknown and I4
-		//IL_0468: Unknown result type (might be due to invalid IL or missing references)
-		//IL_046e: Invalid comparison between Unknown and I4
-		//IL_044d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0453: Invalid comparison between Unknown and I4
-		//IL_042a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0430: Invalid comparison between Unknown and I4
-		//IL_040f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0415: Invalid comparison between Unknown and I4
-		//IL_03e4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ea: Invalid comparison between Unknown and I4
-		//IL_03c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03cf: Invalid comparison between Unknown and I4
-		//IL_03a6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03ac: Invalid comparison between Unknown and I4
-		//IL_038b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0391: Invalid comparison between Unknown and I4
-		//IL_034a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0350: Invalid comparison between Unknown and I4
-		//IL_032f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0335: Invalid comparison between Unknown and I4
-		//IL_030c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0312: Invalid comparison between Unknown and I4
-		//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f7: Invalid comparison between Unknown and I4
-		//IL_02c6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02cc: Invalid comparison between Unknown and I4
-		//IL_02ab: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02b1: Invalid comparison between Unknown and I4
-		//IL_0288: Unknown result type (might be due to invalid IL or missing references)
-		//IL_028e: Invalid comparison between Unknown and I4
-		//IL_026d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0273: Invalid comparison between Unknown and I4
-		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0227: Invalid comparison between Unknown and I4
-		//IL_0206: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020c: Invalid comparison between Unknown and I4
-		//IL_01e3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e9: Invalid comparison between Unknown and I4
-		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ce: Invalid comparison between Unknown and I4
-		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01a3: Invalid comparison between Unknown and I4
-		//IL_0182: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0188: Invalid comparison between Unknown and I4
-		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0165: Invalid comparison between Unknown and I4
-		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014a: Invalid comparison between Unknown and I4
-		//IL_010e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0114: Invalid comparison between Unknown and I4
-		//IL_00f3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f9: Invalid comparison between Unknown and I4
-		//IL_00d0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00d6: Invalid comparison between Unknown and I4
-		//IL_00b5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00bb: Invalid comparison between Unknown and I4
-		//IL_008a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0090: Invalid comparison between Unknown and I4
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0075: Invalid comparison between Unknown and I4
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0052: Invalid comparison between Unknown and I4
-		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0037: Invalid comparison between Unknown and I4
-		//IL_0473: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0479: Invalid comparison between Unknown and I4
-		//IL_0458: Unknown result type (might be due to invalid IL or missing references)
-		//IL_045e: Invalid comparison between Unknown and I4
-		//IL_0435: Unknown result type (might be due to invalid IL or missing references)
-		//IL_043b: Invalid comparison between Unknown and I4
-		//IL_041a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0420: Invalid comparison between Unknown and I4
-		//IL_03ef: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03f5: Invalid comparison between Unknown and I4
-		//IL_03d4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03da: Invalid comparison between Unknown and I4
-		//IL_03b1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_03b7: Invalid comparison between Unknown and I4
-		//IL_0396: Unknown result type (might be due to invalid IL or missing references)
-		//IL_039c: Invalid comparison between Unknown and I4
-		//IL_0355: Unknown result type (might be due to invalid IL or missing references)
-		//IL_035b: Invalid comparison between Unknown and I4
-		//IL_033a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0340: Invalid comparison between Unknown and I4
-		//IL_0317: Unknown result type (might be due to invalid IL or missing references)
-		//IL_031d: Invalid comparison between Unknown and I4
-		//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0302: Invalid comparison between Unknown and I4
-		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02d7: Invalid comparison between Unknown and I4
-		//IL_02b6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02bc: Invalid comparison between Unknown and I4
-		//IL_0293: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0299: Invalid comparison between Unknown and I4
-		//IL_0278: Unknown result type (might be due to invalid IL or missing references)
-		//IL_027e: Invalid comparison between Unknown and I4
-		//IL_022c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0232: Invalid comparison between Unknown and I4
-		//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0217: Invalid comparison between Unknown and I4
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f4: Invalid comparison between Unknown and I4
-		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01d9: Invalid comparison between Unknown and I4
-		//IL_01a8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ae: Invalid comparison between Unknown and I4
-		//IL_018d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0193: Invalid comparison between Unknown and I4
-		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0170: Invalid comparison between Unknown and I4
-		//IL_014f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0155: Invalid comparison between Unknown and I4
-		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Invalid comparison between Unknown and I4
-		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0104: Invalid comparison between Unknown and I4
-		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00e1: Invalid comparison between Unknown and I4
-		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c6: Invalid comparison between Unknown and I4
-		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009b: Invalid comparison between Unknown and I4
-		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Invalid comparison between Unknown and I4
-		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Invalid comparison between Unknown and I4
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0042: Invalid comparison between Unknown and I4
-		//IL_047e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0484: Invalid comparison between Unknown and I4
-		//IL_0360: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0366: Invalid comparison between Unknown and I4
-		//IL_0237: Unknown result type (might be due to invalid IL or missing references)
-		//IL_023d: Invalid comparison between Unknown and I4
-		//IL_080d: Unknown result type (might be due to invalid IL or missing references)
-		if ((int)messageType <= 20977)
-		{
-			if ((int)messageType <= 17706)
-			{
-				if ((int)messageType <= 17062)
-				{
-					if ((int)messageType <= 15998)
-					{
-						if ((int)messageType <= 15861)
-						{
-							if ((int)messageType == 15625)
-							{
-								reqData.AiBlackboardCdRequest = (AiBlackboardCdRequest)(object)((data is AiBlackboardCdRequest) ? data : null);
-								return;
-							}
-							if ((int)messageType == 15861)
-							{
-								reqData.UseSkillFailRequest = (UseSkillFailRequest)(object)((data is UseSkillFailRequest) ? data : null);
+								reqData.FragileChangeRequest = (FragileChangeRequest)(object)((data is FragileChangeRequest) ? data : null);
 								return;
 							}
 						}
 						else
 						{
-							if ((int)messageType == 15873)
+							if ((int)messageType == 16157)
 							{
-								reqData.UseSkillRequest = (UseSkillRequest)(object)((data is UseSkillRequest) ? data : null);
+								reqData.ChangeStateRequest = (ChangeStateRequest)(object)((data is ChangeStateRequest) ? data : null);
 								return;
 							}
-							if ((int)messageType == 15998)
+							if ((int)messageType == 16588)
 							{
 								reqData.RemoveGameplayEffectRequest = (RemoveGameplayEffectRequest)(object)((data is RemoveGameplayEffectRequest) ? data : null);
 								return;
 							}
 						}
 					}
-					else if ((int)messageType <= 16580)
+					else if ((int)messageType <= 17623)
 					{
-						if ((int)messageType == 16245)
+						if ((int)messageType == 16701)
 						{
-							reqData.ExitViewDirectionRequest = (ExitViewDirectionRequest)(object)((data is ExitViewDirectionRequest) ? data : null);
+							reqData.GameplayTagRequest = (GameplayTagRequest)(object)((data is GameplayTagRequest) ? data : null);
 							return;
 						}
-						if ((int)messageType == 16580)
-						{
-							reqData.RTimeStopRequest = (RTimeStopRequest)(object)((data is RTimeStopRequest) ? data : null);
-							return;
-						}
-					}
-					else
-					{
-						if ((int)messageType == 17015)
-						{
-							reqData.AnimationStateChangedRequest = (AnimationStateChangedRequest)(object)((data is AnimationStateChangedRequest) ? data : null);
-							return;
-						}
-						if ((int)messageType == 17062)
-						{
-							reqData.SwitchLogicStateRequest = (SwitchLogicStateRequest)(object)((data is SwitchLogicStateRequest) ? data : null);
-							return;
-						}
-					}
-				}
-				else if ((int)messageType <= 17489)
-				{
-					if ((int)messageType <= 17371)
-					{
-						if ((int)messageType == 17163)
-						{
-							reqData.MonsterBoomRequest = (MonsterBoomRequest)(object)((data is MonsterBoomRequest) ? data : null);
-							return;
-						}
-						if ((int)messageType == 17371)
-						{
-							reqData.ChangeStateConfirmRequest = (ChangeStateConfirmRequest)(object)((data is ChangeStateConfirmRequest) ? data : null);
-							return;
-						}
-					}
-					else
-					{
-						if ((int)messageType == 17475)
+						if ((int)messageType == 17623)
 						{
 							reqData.PassiveSkillAddRequest = (PassiveSkillAddRequest)(object)((data is PassiveSkillAddRequest) ? data : null);
 							return;
 						}
-						if ((int)messageType == 17489)
+					}
+					else
+					{
+						if ((int)messageType == 17908)
 						{
-							reqData.HitRequest = (HitRequest)(object)((data is HitRequest) ? data : null);
+							reqData.ToughCalcExtraRatioChangeRequest = (ToughCalcExtraRatioChangeRequest)(object)((data is ToughCalcExtraRatioChangeRequest) ? data : null);
+							return;
+						}
+						if ((int)messageType == 17935)
+						{
+							reqData.ActorVisibleRequest = (ActorVisibleRequest)(object)((data is ActorVisibleRequest) ? data : null);
 							return;
 						}
 					}
 				}
-				else if ((int)messageType <= 17530)
+				else if ((int)messageType <= 18734)
 				{
-					if ((int)messageType == 17502)
+					if ((int)messageType <= 18235)
 					{
-						reqData.GameplayTagRequest = (GameplayTagRequest)(object)((data is GameplayTagRequest) ? data : null);
+						if ((int)messageType == 18198)
+						{
+							reqData.FsmStateBehaviorRequest = (FsmStateBehaviorRequest)(object)((data is FsmStateBehaviorRequest) ? data : null);
+							return;
+						}
+						if ((int)messageType == 18235)
+						{
+							reqData.SkillRequest = (SkillRequest)(object)((data is SkillRequest) ? data : null);
+							return;
+						}
+					}
+					else
+					{
+						if ((int)messageType == 18480)
+						{
+							reqData.AiHateRequest = (AiHateRequest)(object)((data is AiHateRequest) ? data : null);
+							return;
+						}
+						if ((int)messageType == 18734)
+						{
+							reqData.AiInformationRequest = (AiInformationRequest)(object)((data is AiInformationRequest) ? data : null);
+							return;
+						}
+					}
+				}
+				else if ((int)messageType <= 18901)
+				{
+					if ((int)messageType == 18757)
+					{
+						reqData.InterruptSkillInDelayRequest = (InterruptSkillInDelayRequest)(object)((data is InterruptSkillInDelayRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 17530)
+					if ((int)messageType == 18901)
 					{
-						reqData.MaterialRequest = (MaterialRequest)(object)((data is MaterialRequest) ? data : null);
+						reqData.UseSkillFailRequest = (UseSkillFailRequest)(object)((data is UseSkillFailRequest) ? data : null);
 						return;
 					}
 				}
 				else
 				{
-					if ((int)messageType == 17594)
+					if ((int)messageType == 19017)
 					{
-						reqData.ActorVisibleRequest = (ActorVisibleRequest)(object)((data is ActorVisibleRequest) ? data : null);
+						reqData.PassiveSkillRemoveRequest = (PassiveSkillRemoveRequest)(object)((data is PassiveSkillRemoveRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 17706)
+					if ((int)messageType == 19511)
 					{
-						reqData.CaughtRequest = (CaughtRequest)(object)((data is CaughtRequest) ? data : null);
+						reqData.RTimeStopAnimRequest = (RTimeStopAnimRequest)(object)((data is RTimeStopAnimRequest) ? data : null);
+						return;
+					}
+					if ((int)messageType == 20124)
+					{
+						reqData.BattleStateChangeRequest = (BattleStateChangeRequest)(object)((data is BattleStateChangeRequest) ? data : null);
 						return;
 					}
 				}
 			}
-			else if ((int)messageType <= 19037)
+			else if ((int)messageType <= 22337)
 			{
-				if ((int)messageType <= 18387)
+				if ((int)messageType <= 21351)
 				{
-					if ((int)messageType <= 18246)
+					if ((int)messageType <= 20524)
 					{
-						if ((int)messageType == 18157)
+						if ((int)messageType == 20372)
 						{
-							reqData.RTimeStopInstRequest = (RTimeStopInstRequest)(object)((data is RTimeStopInstRequest) ? data : null);
+							reqData.ChangeSummonEntityStateRequest = (ChangeSummonEntityStateRequest)(object)((data is ChangeSummonEntityStateRequest) ? data : null);
 							return;
 						}
-						if ((int)messageType == 18246)
+						if ((int)messageType == 20524)
 						{
 							reqData.CreateBulletRequest = (CreateBulletRequest)(object)((data is CreateBulletRequest) ? data : null);
 							return;
@@ -1713,266 +1769,266 @@ public static class CombatMessageExtension
 					}
 					else
 					{
-						if ((int)messageType == 18260)
+						if ((int)messageType == 20930)
 						{
-							reqData.LogicStateInitRequest = (LogicStateInitRequest)(object)((data is LogicStateInitRequest) ? data : null);
+							reqData.ExitViewDirectionRequest = (ExitViewDirectionRequest)(object)((data is ExitViewDirectionRequest) ? data : null);
 							return;
 						}
-						if ((int)messageType == 18387)
+						if ((int)messageType == 21351)
 						{
-							reqData.GaSwitchCommonEnemyProCampRequest = (GaSwitchCommonEnemyProCampRequest)(object)((data is GaSwitchCommonEnemyProCampRequest) ? data : null);
+							reqData.AnimationGameplayTagRequest = (AnimationGameplayTagRequest)(object)((data is AnimationGameplayTagRequest) ? data : null);
 							return;
 						}
 					}
 				}
-				else if ((int)messageType <= 18654)
+				else if ((int)messageType <= 21575)
 				{
-					if ((int)messageType == 18467)
+					if ((int)messageType == 21525)
 					{
 						reqData.BoneVisibleChangeRequest = (BoneVisibleChangeRequest)(object)((data is BoneVisibleChangeRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 18654)
+					if ((int)messageType == 21575)
 					{
-						reqData.DamageExecuteRequest = (DamageExecuteRequest)(object)((data is DamageExecuteRequest) ? data : null);
+						reqData.EnterViewDirectionRequest = (EnterViewDirectionRequest)(object)((data is EnterViewDirectionRequest) ? data : null);
 						return;
 					}
 				}
 				else
 				{
-					if ((int)messageType == 18681)
+					if ((int)messageType == 22155)
 					{
-						reqData.AiInformationRequest = (AiInformationRequest)(object)((data is AiInformationRequest) ? data : null);
+						reqData.DissolveCombineRelationRequest = (DissolveCombineRelationRequest)(object)((data is DissolveCombineRelationRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 19037)
+					if ((int)messageType == 22337)
 					{
-						reqData.ClientCurrentRoleReportRequest = (ClientCurrentRoleReportRequest)(object)((data is ClientCurrentRoleReportRequest) ? data : null);
+						reqData.AnimationStateChangedRequest = (AnimationStateChangedRequest)(object)((data is AnimationStateChangedRequest) ? data : null);
 						return;
 					}
 				}
 			}
-			else if ((int)messageType <= 20524)
+			else if ((int)messageType <= 22705)
 			{
-				if ((int)messageType <= 19982)
+				if ((int)messageType <= 22540)
 				{
-					if ((int)messageType == 19130)
+					if ((int)messageType == 22409)
 					{
-						reqData.HitEndRequest = (HitEndRequest)(object)((data is HitEndRequest) ? data : null);
+						reqData.SwitchLogicStateRequest = (SwitchLogicStateRequest)(object)((data is SwitchLogicStateRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 19982)
+					if ((int)messageType == 22540)
 					{
-						reqData.BattleStateChangeRequest = (BattleStateChangeRequest)(object)((data is BattleStateChangeRequest) ? data : null);
+						reqData.BuffEffectRequest = (BuffEffectRequest)(object)((data is BuffEffectRequest) ? data : null);
 						return;
 					}
 				}
 				else
 				{
-					if ((int)messageType == 20210)
+					if ((int)messageType == 22572)
 					{
-						reqData.OrderRemoveBuffByTagsRequest = (OrderRemoveBuffByTagsRequest)(object)((data is OrderRemoveBuffByTagsRequest) ? data : null);
+						reqData.FsmPlayMontageRequest = (FsmPlayMontageRequest)(object)((data is FsmPlayMontageRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 20524)
+					if ((int)messageType == 22705)
 					{
-						reqData.ChangeStateRequest = (ChangeStateRequest)(object)((data is ChangeStateRequest) ? data : null);
+						reqData.ActivateBuffRequest = (ActivateBuffRequest)(object)((data is ActivateBuffRequest) ? data : null);
 						return;
 					}
 				}
 			}
-			else if ((int)messageType <= 20753)
+			else if ((int)messageType <= 22965)
 			{
-				if ((int)messageType == 20585)
+				if ((int)messageType == 22910)
 				{
-					reqData.DissolveCombineRelationRequest = (DissolveCombineRelationRequest)(object)((data is DissolveCombineRelationRequest) ? data : null);
+					reqData.UseSkillRequest = (UseSkillRequest)(object)((data is UseSkillRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 20753)
+				if ((int)messageType == 22965)
 				{
-					reqData.MonsterDrownRequest = (MonsterDrownRequest)(object)((data is MonsterDrownRequest) ? data : null);
+					reqData.OrderRemoveBuffByTagsRequest = (OrderRemoveBuffByTagsRequest)(object)((data is OrderRemoveBuffByTagsRequest) ? data : null);
 					return;
 				}
 			}
 			else
 			{
-				if ((int)messageType == 20782)
+				if ((int)messageType == 23377)
 				{
-					reqData.AnimationGameplayTagRequest = (AnimationGameplayTagRequest)(object)((data is AnimationGameplayTagRequest) ? data : null);
+					reqData.EndSkillRequest = (EndSkillRequest)(object)((data is EndSkillRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 20852)
+				if ((int)messageType == 23465)
 				{
-					reqData.GameplayCueRequest = (GameplayCueRequest)(object)((data is GameplayCueRequest) ? data : null);
+					reqData.FsmConditionPassRequest = (FsmConditionPassRequest)(object)((data is FsmConditionPassRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 20977)
+				if ((int)messageType == 23495)
 				{
-					reqData.PassiveSkillRemoveRequest = (PassiveSkillRemoveRequest)(object)((data is PassiveSkillRemoveRequest) ? data : null);
+					reqData.GaSwitchCommonEnemyProCampRequest = (GaSwitchCommonEnemyProCampRequest)(object)((data is GaSwitchCommonEnemyProCampRequest) ? data : null);
 					return;
 				}
 			}
 		}
-		else if ((int)messageType <= 25509)
+		else if ((int)messageType <= 26651)
 		{
-			if ((int)messageType <= 23005)
+			if ((int)messageType <= 25345)
 			{
-				if ((int)messageType <= 22158)
+				if ((int)messageType <= 24847)
 				{
-					if ((int)messageType <= 21297)
+					if ((int)messageType <= 23817)
 					{
-						if ((int)messageType == 21245)
+						if ((int)messageType == 23588)
 						{
-							reqData.DrownEndTeleportRequest = (DrownEndTeleportRequest)(object)((data is DrownEndTeleportRequest) ? data : null);
+							reqData.PartUpdateRequest = (PartUpdateRequest)(object)((data is PartUpdateRequest) ? data : null);
 							return;
 						}
-						if ((int)messageType == 21297)
+						if ((int)messageType == 23817)
 						{
-							reqData.OrderApplyBuffRequest = (OrderApplyBuffRequest)(object)((data is OrderApplyBuffRequest) ? data : null);
+							reqData.SwitchCharacterStateRequest = (SwitchCharacterStateRequest)(object)((data is SwitchCharacterStateRequest) ? data : null);
 							return;
 						}
 					}
 					else
 					{
-						if ((int)messageType == 21831)
+						if ((int)messageType == 24344)
 						{
-							reqData.FsmConditionPassRequest = (FsmConditionPassRequest)(object)((data is FsmConditionPassRequest) ? data : null);
+							reqData.OrderApplyBuffRequest = (OrderApplyBuffRequest)(object)((data is OrderApplyBuffRequest) ? data : null);
 							return;
 						}
-						if ((int)messageType == 22158)
+						if ((int)messageType == 24847)
 						{
-							reqData.PartUpdateRequest = (PartUpdateRequest)(object)((data is PartUpdateRequest) ? data : null);
+							reqData.DrownRequest = (DrownRequest)(object)((data is DrownRequest) ? data : null);
 							return;
 						}
 					}
 				}
-				else if ((int)messageType <= 22558)
+				else if ((int)messageType <= 24990)
 				{
-					if ((int)messageType == 22402)
+					if ((int)messageType == 24920)
 					{
-						reqData.BuffEffectRequest = (BuffEffectRequest)(object)((data is BuffEffectRequest) ? data : null);
+						reqData.HitEndRequest = (HitEndRequest)(object)((data is HitEndRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 22558)
+					if ((int)messageType == 24990)
 					{
-						reqData.AiBlackboardsRequest = (AiBlackboardsRequest)(object)((data is AiBlackboardsRequest) ? data : null);
+						reqData.AnimationStateInitRequest = (AnimationStateInitRequest)(object)((data is AnimationStateInitRequest) ? data : null);
 						return;
 					}
 				}
 				else
 				{
-					if ((int)messageType == 22818)
+					if ((int)messageType == 25108)
 					{
-						reqData.FragileChangeRequest = (FragileChangeRequest)(object)((data is FragileChangeRequest) ? data : null);
+						reqData.CaughtRequest = (CaughtRequest)(object)((data is CaughtRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 23005)
+					if ((int)messageType == 25345)
 					{
-						reqData.FsmStateBehaviorRequest = (FsmStateBehaviorRequest)(object)((data is FsmStateBehaviorRequest) ? data : null);
+						reqData.BuffStackCountRequest = (BuffStackCountRequest)(object)((data is BuffStackCountRequest) ? data : null);
 						return;
 					}
 				}
 			}
-			else if ((int)messageType <= 24013)
+			else if ((int)messageType <= 26054)
 			{
-				if ((int)messageType <= 23569)
+				if ((int)messageType <= 25955)
 				{
-					if ((int)messageType == 23172)
+					if ((int)messageType == 25444)
 					{
-						reqData.TriggerExitSkillRequest = (TriggerExitSkillRequest)(object)((data is TriggerExitSkillRequest) ? data : null);
+						reqData.RTimeStopInstRequest = (RTimeStopInstRequest)(object)((data is RTimeStopInstRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 23569)
+					if ((int)messageType == 25955)
 					{
-						reqData.ChangeSummonEntityStateRequest = (ChangeSummonEntityStateRequest)(object)((data is ChangeSummonEntityStateRequest) ? data : null);
+						reqData.DrownEndTeleportRequest = (DrownEndTeleportRequest)(object)((data is DrownEndTeleportRequest) ? data : null);
 						return;
 					}
 				}
 				else
 				{
-					if ((int)messageType == 23825)
+					if ((int)messageType == 26051)
 					{
-						reqData.EntityStaticHookMoveRequest = (EntityStaticHookMoveRequest)(object)((data is EntityStaticHookMoveRequest) ? data : null);
+						reqData.MonsterBoomRequest = (MonsterBoomRequest)(object)((data is MonsterBoomRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 24013)
+					if ((int)messageType == 26054)
 					{
-						reqData.InterruptSkillInDelayRequest = (InterruptSkillInDelayRequest)(object)((data is InterruptSkillInDelayRequest) ? data : null);
+						reqData.ChangeStateConfirmRequest = (ChangeStateConfirmRequest)(object)((data is ChangeStateConfirmRequest) ? data : null);
 						return;
 					}
 				}
 			}
-			else if ((int)messageType <= 25151)
+			else if ((int)messageType <= 26344)
 			{
-				if ((int)messageType == 24150)
+				if ((int)messageType == 26339)
 				{
-					reqData.BuffStackCountRequest = (BuffStackCountRequest)(object)((data is BuffStackCountRequest) ? data : null);
+					reqData.EntityIsVisibleRequest = (EntityIsVisibleRequest)(object)((data is EntityIsVisibleRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 25151)
+				if ((int)messageType == 26344)
 				{
-					reqData.EnterViewDirectionRequest = (EnterViewDirectionRequest)(object)((data is EnterViewDirectionRequest) ? data : null);
+					reqData.EntityStaticHookMoveRequest = (EntityStaticHookMoveRequest)(object)((data is EntityStaticHookMoveRequest) ? data : null);
 					return;
 				}
 			}
 			else
 			{
-				if ((int)messageType == 25206)
+				if ((int)messageType == 26434)
 				{
-					reqData.ExecuteQteRequest = (ExecuteQteRequest)(object)((data is ExecuteQteRequest) ? data : null);
+					reqData.GameplayCueRequest = (GameplayCueRequest)(object)((data is GameplayCueRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 25451)
-				{
-					reqData.ToughCalcExtraRatioChangeRequest = (ToughCalcExtraRatioChangeRequest)(object)((data is ToughCalcExtraRatioChangeRequest) ? data : null);
-					return;
-				}
-				if ((int)messageType == 25509)
+				if ((int)messageType == 26572)
 				{
 					reqData.ANStartRequest = (ANStartRequest)(object)((data is ANStartRequest) ? data : null);
 					return;
 				}
+				if ((int)messageType == 26651)
+				{
+					reqData.HitRequest = (HitRequest)(object)((data is HitRequest) ? data : null);
+					return;
+				}
 			}
 		}
-		else if ((int)messageType <= 27103)
+		else if ((int)messageType <= 27600)
 		{
-			if ((int)messageType <= 26500)
+			if ((int)messageType <= 27055)
 			{
-				if ((int)messageType <= 25815)
+				if ((int)messageType <= 26944)
 				{
-					if ((int)messageType == 25778)
+					if ((int)messageType == 26724)
 					{
-						reqData.DrownRequest = (DrownRequest)(object)((data is DrownRequest) ? data : null);
+						reqData.RTimeStopRequest = (RTimeStopRequest)(object)((data is RTimeStopRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 25815)
+					if ((int)messageType == 26944)
 					{
-						reqData.FsmPlayMontageRequest = (FsmPlayMontageRequest)(object)((data is FsmPlayMontageRequest) ? data : null);
+						reqData.LogicStateInitRequest = (LogicStateInitRequest)(object)((data is LogicStateInitRequest) ? data : null);
 						return;
 					}
 				}
 				else
 				{
-					if ((int)messageType == 26359)
+					if ((int)messageType == 27038)
 					{
-						reqData.SwitchCharacterStateRequest = (SwitchCharacterStateRequest)(object)((data is SwitchCharacterStateRequest) ? data : null);
+						reqData.SwitchRoleRequest = (SwitchRoleRequest)(object)((data is SwitchRoleRequest) ? data : null);
 						return;
 					}
-					if ((int)messageType == 26500)
+					if ((int)messageType == 27055)
 					{
-						reqData.EntityIsVisibleRequest = (EntityIsVisibleRequest)(object)((data is EntityIsVisibleRequest) ? data : null);
+						reqData.ExecuteQteRequest = (ExecuteQteRequest)(object)((data is ExecuteQteRequest) ? data : null);
 						return;
 					}
 				}
 			}
-			else if ((int)messageType <= 26903)
+			else if ((int)messageType <= 27441)
 			{
-				if ((int)messageType == 26657)
+				if ((int)messageType == 27391)
 				{
-					reqData.EndSkillRequest = (EndSkillRequest)(object)((data is EndSkillRequest) ? data : null);
+					reqData.DamageExecuteRequest = (DamageExecuteRequest)(object)((data is DamageExecuteRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 26903)
+				if ((int)messageType == 27441)
 				{
 					reqData.OrderRemoveBuffRequest = (OrderRemoveBuffRequest)(object)((data is OrderRemoveBuffRequest) ? data : null);
 					return;
@@ -1980,78 +2036,78 @@ public static class CombatMessageExtension
 			}
 			else
 			{
-				if ((int)messageType == 26992)
+				if ((int)messageType == 27489)
 				{
-					reqData.ApplyGameplayEffectRequest = (ApplyGameplayEffectRequest)(object)((data is ApplyGameplayEffectRequest) ? data : null);
+					reqData.ClientCurrentRoleReportRequest = (ClientCurrentRoleReportRequest)(object)((data is ClientCurrentRoleReportRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 27103)
+				if ((int)messageType == 27600)
 				{
-					reqData.DestroyBulletRequest = (DestroyBulletRequest)(object)((data is DestroyBulletRequest) ? data : null);
+					reqData.MaterialRequest = (MaterialRequest)(object)((data is MaterialRequest) ? data : null);
 					return;
 				}
 			}
 		}
-		else if ((int)messageType <= 28528)
+		else if ((int)messageType <= 28621)
 		{
-			if ((int)messageType <= 27457)
+			if ((int)messageType <= 28038)
 			{
-				if ((int)messageType == 27416)
+				if ((int)messageType == 27965)
 				{
-					reqData.ActivateBuffRequest = (ActivateBuffRequest)(object)((data is ActivateBuffRequest) ? data : null);
+					reqData.RoleTrialSceneRollbackRequest = (RoleTrialSceneRollbackRequest)(object)((data is RoleTrialSceneRollbackRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 27457)
+				if ((int)messageType == 28038)
 				{
-					reqData.SwitchRoleRequest = (SwitchRoleRequest)(object)((data is SwitchRoleRequest) ? data : null);
+					reqData.TriggerExitSkillRequest = (TriggerExitSkillRequest)(object)((data is TriggerExitSkillRequest) ? data : null);
 					return;
 				}
 			}
 			else
 			{
-				if ((int)messageType == 27610)
+				if ((int)messageType == 28357)
 				{
-					reqData.AiHateRequest = (AiHateRequest)(object)((data is AiHateRequest) ? data : null);
+					reqData.AiBlackboardsRequest = (AiBlackboardsRequest)(object)((data is AiBlackboardsRequest) ? data : null);
 					return;
 				}
-				if ((int)messageType == 28528)
+				if ((int)messageType == 28621)
 				{
-					reqData.CombatMaxCaseMessageRequest = (CombatMaxCaseMessageRequest)(object)((data is CombatMaxCaseMessageRequest) ? data : null);
+					reqData.ModifyBulletParamsRequest = (ModifyBulletParamsRequest)(object)((data is ModifyBulletParamsRequest) ? data : null);
 					return;
 				}
 			}
 		}
-		else if ((int)messageType <= 28732)
+		else if ((int)messageType <= 28938)
 		{
-			if ((int)messageType == 28674)
+			if ((int)messageType == 28794)
 			{
-				reqData.RTimeStopAnimRequest = (RTimeStopAnimRequest)(object)((data is RTimeStopAnimRequest) ? data : null);
+				reqData.AiBlackboardCdRequest = (AiBlackboardCdRequest)(object)((data is AiBlackboardCdRequest) ? data : null);
 				return;
 			}
-			if ((int)messageType == 28732)
+			if ((int)messageType == 28938)
 			{
-				reqData.SkillRequest = (SkillRequest)(object)((data is SkillRequest) ? data : null);
+				reqData.ApplyGameplayEffectRequest = (ApplyGameplayEffectRequest)(object)((data is ApplyGameplayEffectRequest) ? data : null);
 				return;
 			}
 		}
 		else
 		{
-			if ((int)messageType == 28910)
+			if ((int)messageType == 29659)
+			{
+				reqData.DestroyBulletRequest = (DestroyBulletRequest)(object)((data is DestroyBulletRequest) ? data : null);
+				return;
+			}
+			if ((int)messageType == 29749)
 			{
 				reqData.CombineEntitiesRequest = (CombineEntitiesRequest)(object)((data is CombineEntitiesRequest) ? data : null);
 				return;
 			}
-			if ((int)messageType == 29414)
+			if ((int)messageType == 29830)
 			{
-				reqData.ModifyBulletParamsRequest = (ModifyBulletParamsRequest)(object)((data is ModifyBulletParamsRequest) ? data : null);
-				return;
-			}
-			if ((int)messageType == 29999)
-			{
-				reqData.AnimationStateInitRequest = (AnimationStateInitRequest)(object)((data is AnimationStateInitRequest) ? data : null);
+				reqData.CombatMaxCaseMessageRequest = (CombatMaxCaseMessageRequest)(object)((data is CombatMaxCaseMessageRequest) ? data : null);
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)143, (ELogAuthor)20, "未处理的请求消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageType)));
+		Log.Instance.Error((ELogModule)146, (ELogAuthor)20, "未处理的请求消息类型", new ReadOnlySpan<(string, object)>(("MessageType", (object)messageType)));
 	}
 }

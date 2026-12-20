@@ -11,11 +11,11 @@ public sealed class FarmGoldResultNotify : IMessage<FarmGoldResultNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SuccFieldNumber = 12;
+	public const int SuccFieldNumber = 14;
 
 	private bool succ_;
 
-	public const int CurPointFieldNumber = 14;
+	public const int CurPointFieldNumber = 3;
 
 	private int curPoint_;
 
@@ -23,7 +23,7 @@ public sealed class FarmGoldResultNotify : IMessage<FarmGoldResultNotify>, IMess
 
 	private int hisPoint_;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
@@ -205,25 +205,25 @@ public sealed class FarmGoldResultNotify : IMessage<FarmGoldResultNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
+		if (CurPoint != 0)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)ErrorCode);
+			output.WriteRawTag((byte)24);
+			output.WriteInt32(CurPoint);
 		}
 		if (HisPoint != 0)
 		{
 			output.WriteRawTag((byte)72);
 			output.WriteInt32(HisPoint);
 		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (Succ)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteBool(Succ);
-		}
-		if (CurPoint != 0)
-		{
 			output.WriteRawTag((byte)112);
-			output.WriteInt32(CurPoint);
+			output.WriteBool(Succ);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class FarmGoldResultNotify : IMessage<FarmGoldResultNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+			case 24u:
+				CurPoint = input.ReadInt32();
 				break;
 			case 72u:
 				HisPoint = input.ReadInt32();
 				break;
-			case 96u:
-				Succ = input.ReadBool();
+			case 104u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			case 112u:
-				CurPoint = input.ReadInt32();
+				Succ = input.ReadBool();
 				break;
 			}
 		}

@@ -1079,7 +1079,7 @@ public class FilterSettingController : UiControllerBase
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)247, (ELogAuthor)72, "未找到当前滤镜id相关的参数值", new ReadOnlySpan<(string, object)>(("filterId", (object)filterId)));
+			Log.Instance.Error((ELogModule)250, (ELogAuthor)72, "未找到当前滤镜id相关的参数值", new ReadOnlySpan<(string, object)>(("filterId", (object)filterId)));
 		}
 	}
 
@@ -1103,7 +1103,7 @@ public class FilterSettingController : UiControllerBase
 		buffer[11] = ("shadowIntensity", shadowIntensity);
 		buffer[12] = ("noiseIntensity", noiseIntensity);
 		buffer[13] = ("halation", halation);
-		instance.Info((ELogModule)247, (ELogAuthor)72, "设置全局滤镜值", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)72, "设置全局滤镜值", (ReadOnlySpan<(string, object)>)buffer);
 		UWorld? world = GlobalData.World;
 		FilterSetting value = ConfigFilterSettingById.GetConfig(filterId, true).Value;
 		UKuroGISystem.SetKuroAdvancedModeScreenFilter(world, value.LogicIndex, horizontalNormalized, verticalNormalized, intensityNormalized, sharpenIntensity, brightness, contrast, colorTemperature, saturation, bloom, gamma, shadowIntensity, noiseIntensity, halation);

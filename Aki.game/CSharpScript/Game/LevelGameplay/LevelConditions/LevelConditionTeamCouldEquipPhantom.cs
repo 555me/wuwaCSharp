@@ -12,10 +12,10 @@ public class LevelConditionTeamCouldEquipPhantom : LevelConditionBase
 		{
 			return false;
 		}
-		List<SceneTeamItem> teamItems = SceneTeamModel.Instance.GetTeamItems(onlyMyRole: true);
-		for (int i = 0; i < teamItems.Count; i++)
+		List<SceneTeamItem> teamNormalRoleItems = SceneTeamModel.Instance.GetTeamNormalRoleItems(onlyMyRole: true);
+		for (int i = 0; i < teamNormalRoleItems.Count; i++)
 		{
-			SceneTeamItem sceneTeamItem = teamItems[i];
+			SceneTeamItem sceneTeamItem = teamNormalRoleItems[i];
 			PhantomRoleEquipmentData battleDataById = PhantomBattleModel.Instance.GetBattleDataById(sceneTeamItem.GetConfigId);
 			if (battleDataById != null && battleDataById.CheckHasEmpty())
 			{

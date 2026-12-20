@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,7 +9,7 @@ public struct PhotoSetup : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, IntArray>? SubOptionsCache;
+	private Dictionary<int, IntArray>? SubOptionsCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -400,13 +399,7 @@ public struct PhotoSetup : IFlatbufferObject
 	{
 		if (SubOptionsCache == null)
 		{
-			SubOptionsCache = SubOptionsIter().ToFrozenDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
+			SubOptionsCache = SubOptionsIter().ToDictionary((DicIntIntArray kvp) => kvp.Key, (DicIntIntArray kvp) => kvp.Value.Value);
 		}
-	}
-
-	public FrozenDictionary<int, IntArray> GetSubOptionsFrozenDict()
-	{
-		EnsureSubOptionsCacheIfNeeded();
-		return SubOptionsCache;
 	}
 }

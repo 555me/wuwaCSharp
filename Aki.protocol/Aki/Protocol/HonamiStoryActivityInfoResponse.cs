@@ -11,11 +11,11 @@ public sealed class HonamiStoryActivityInfoResponse : IMessage<HonamiStoryActivi
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int HonamiStoryActivityInfoFieldNumber = 2;
+	public const int HonamiStoryActivityInfoFieldNumber = 3;
 
 	private HonamiStoryActivityInfo honamiStoryActivityInfo_;
 
@@ -153,12 +153,12 @@ public sealed class HonamiStoryActivityInfoResponse : IMessage<HonamiStoryActivi
 	{
 		if (honamiStoryActivityInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)HonamiStoryActivityInfo);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class HonamiStoryActivityInfoResponse : IMessage<HonamiStoryActivi
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 26u:
 				if (honamiStoryActivityInfo_ == null)
 				{
 					HonamiStoryActivityInfo = new HonamiStoryActivityInfo();
 				}
 				input.ReadMessage((IMessage)(object)HonamiStoryActivityInfo);
 				break;
-			case 64u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

@@ -211,10 +211,9 @@ public class ActivityRegressMainLineActivityInfoPanel : UiPanelBase
 	{
 		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
 		bool receivedVisible = ActivityRegressModel.Instance.IsMainLineTaskFinish(Config.Value);
-		CommonItemSmallItemGrid[] layoutItemList = ActivityRewardListPanel.GetLayoutItemList();
-		for (int i = 0; i < layoutItemList.Length; i++)
+		foreach (CommonItemSmallItemGrid layoutItem in ActivityRewardListPanel.GetLayoutItemList())
 		{
-			layoutItemList[i].SetReceivedVisible(receivedVisible);
+			layoutItem.SetReceivedVisible(receivedVisible);
 		}
 	}
 

@@ -13,7 +13,7 @@ public class UiActorPoolConfig : IStaticVariableResetter
 
 	public static void CreateStaticDefaultValue()
 	{
-		PrepareConfigList = new IPrepareLoadStruct[21]
+		PrepareConfigList = new IPrepareLoadStruct[24]
 		{
 			new PrepareLoadStruct
 			{
@@ -68,7 +68,17 @@ public class UiActorPoolConfig : IStaticVariableResetter
 			new PrepareLoadStruct
 			{
 				ResourceId = "UiItem_WorldMapMark_Prefab",
-				CacheCount = () => 1
+				CacheCount = () => 20
+			},
+			new PrepareLoadStruct
+			{
+				ResourceId = "UiItem_MarkArrow_Prefab",
+				CacheCount = () => 4
+			},
+			new PrepareLoadStruct
+			{
+				ResourceId = "UiItem_MarkChildNode_Prefab",
+				CacheCount = () => 4
 			},
 			new PrepareLoadStruct
 			{
@@ -104,6 +114,11 @@ public class UiActorPoolConfig : IStaticVariableResetter
 			{
 				ResourceId = "UiItem_ItemListB",
 				CacheCount = () => 4
+			},
+			new PrepareLoadStruct
+			{
+				ResourceId = "UiView_NewItemTips_Prefab",
+				CacheCount = () => 1
 			},
 			new PrepareLoadStruct
 			{

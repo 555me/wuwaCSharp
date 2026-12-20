@@ -4,7 +4,9 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
+using Aki.Game.Module.Activity.ActivityContent.RedNameMonster.Views;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Activity.ActivityContent.Geograph;
 using CSharpScript.Game.Module.Map;
 using CSharpScript.Game.Module.Map.Base;
 using CSharpScript.Game.Module.Map.MapDefine;
@@ -49,24 +51,24 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 
 		private void MoveNext()
 		{
-			//IL_0192: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0197: Unknown result type (might be due to invalid IL or missing references)
-			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0154: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0159: Unknown result type (might be due to invalid IL or missing references)
-			//IL_015d: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0162: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0177: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0179: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0222: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0202: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0160: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0165: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0169: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0185: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			WorldMapExtraUiPanelComponent worldMapExtraUiPanelComponent = _003C_003E4__this;
 			try
@@ -77,14 +79,14 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_01ae;
+					goto IL_01ba;
 				}
 				if (num == 1)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_022d;
+					goto IL_0239;
 				}
 				WorldMapExtraUiPanel worldMapExtraUiPanel = ((worldMapExtraUiPanelComponent.ExtraUiPanelStack.Size > 0) ? worldMapExtraUiPanelComponent.ExtraUiPanelStack.Peek() : null);
 				if (worldMapExtraUiPanel == null)
@@ -100,12 +102,13 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 				worldMapExtraUiPanel.OnHandleShowParam(param);
 				goto end_IL_000e;
 				IL_008c:
-				Log.Instance.Info((ELogModule)57, (ELogAuthor)88, "打开地图外部二级界面", new ReadOnlySpan<(string, object)>(("panelName", (object)panelName)));
+				Log.Instance.Info((ELogModule)59, (ELogAuthor)88, "打开地图外部二级界面", new ReadOnlySpan<(string, object)>(("panelName", (object)panelName)));
 				_003CpanelInfo_003E5__2 = ExtraUiPanelInfoMap[panelName];
 				_003Cpanel_003E5__3 = _003CpanelInfo_003E5__2.Item1(panelName, worldMapExtraUiPanelComponent);
 				_003Cpanel_003E5__3.SetOpenParam(param);
 				worldMapExtraUiPanelComponent.ExtraUiPanelStack.Push(_003Cpanel_003E5__3);
 				worldMapExtraUiPanelComponent.OnBeforeOpenUiView();
+				worldMapExtraUiPanelComponent.PlayBackgroundMusic(_003Cpanel_003E5__3);
 				(string, string)? startSequenceInfo = _003Cpanel_003E5__3.GetStartSequenceInfo();
 				UniTask val2;
 				if (startSequenceInfo.HasValue)
@@ -120,10 +123,10 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenUi_003Ed__16>(ref val, ref this);
 						return;
 					}
-					goto IL_01ae;
+					goto IL_01ba;
 				}
-				goto IL_01bb;
-				IL_01bb:
+				goto IL_01c7;
+				IL_01c7:
 				val2 = _003Cpanel_003E5__3.CreateThenShowByResourceIdAsync(_003CpanelInfo_003E5__2.Item2, parent);
 				val = val2.GetAwaiter();
 				if (!val.IsCompleted)
@@ -133,12 +136,12 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COpenUi_003Ed__16>(ref val, ref this);
 					return;
 				}
-				goto IL_022d;
-				IL_01ae:
+				goto IL_0239;
+				IL_01ba:
 				val.GetResult();
 				worldMapExtraUiPanelComponent.RefreshExtraMark();
-				goto IL_01bb;
-				IL_022d:
+				goto IL_01c7;
+				IL_0239:
 				val.GetResult();
 				worldMapExtraUiPanelComponent.OnOpenUiView(_003Cpanel_003E5__3);
 				end_IL_000e:;
@@ -192,7 +195,10 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 	private static readonly Dictionary<EWorldMapExtraUiPanelName, (ExtraUiPanelCtor, string)> ExtraUiPanelInfoMap = new Dictionary<EWorldMapExtraUiPanelName, (ExtraUiPanelCtor, string)>
 	{
 		[EWorldMapExtraUiPanelName.PhantomArenaMapEntrance] = ((EWorldMapExtraUiPanelName panelName, WorldMapExtraUiPanelComponent component) => new PhantomArenaMapEntrancePanel(panelName, component), "UiView_SoundRemnantArenaMap"),
-		[EWorldMapExtraUiPanelName.SheriffMapPanel] = ((EWorldMapExtraUiPanelName panelName, WorldMapExtraUiPanelComponent component) => new SheriffMapPanel(panelName, component), "UiView_SkyEyesMap")
+		[EWorldMapExtraUiPanelName.SheriffMapPanel] = ((EWorldMapExtraUiPanelName panelName, WorldMapExtraUiPanelComponent component) => new SheriffMapPanel(panelName, component), "UiView_SkyEyesMap"),
+		[EWorldMapExtraUiPanelName.RedNameMonsterMap] = ((EWorldMapExtraUiPanelName panelName, WorldMapExtraUiPanelComponent component) => new RedNameMonsterMapPanel(panelName, component), "UiView_HongmingBattleMap"),
+		[EWorldMapExtraUiPanelName.Geograph] = ((EWorldMapExtraUiPanelName panelName, WorldMapExtraUiPanelComponent component) => new GeographMapEntrancePanel(panelName, component), "UiView_PhotoActivityMap"),
+		[EWorldMapExtraUiPanelName.DiceGameMap] = ((EWorldMapExtraUiPanelName panelName, WorldMapExtraUiPanelComponent component) => new DiceGameMapEntrancePanel(panelName, component), "UiView_DiceMap")
 	};
 
 	public override EMapComponent ComponentType => EMapComponent.WorldMapExtraUiPanel;
@@ -214,9 +220,37 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 
 	public bool IsExtraUiViewOpened => ExtraUiPanelStack.Size > 0;
 
+	public WorldMapExtraUiPanel? CurrentPanel
+	{
+		get
+		{
+			if (ExtraUiPanelStack.Size <= 0)
+			{
+				return null;
+			}
+			return ExtraUiPanelStack.Peek();
+		}
+	}
+
+	public bool IsClickOnlyCloseSecondaryUi => CurrentPanel?.GetIsClickOnlyCloseSecondaryUi() ?? false;
+
 	public bool IsEnableMapScale => ((ExtraUiPanelStack.Size > 0) ? ExtraUiPanelStack.Peek() : null)?.GetIsEnableMapScale() ?? true;
 
+	public bool IsEnableDragInertia => ((ExtraUiPanelStack.Size > 0) ? ExtraUiPanelStack.Peek() : null)?.GetIsEnableDragInertia() ?? true;
+
 	public bool IsEnableMapCursorButton => ((ExtraUiPanelStack.Size > 0) ? ExtraUiPanelStack.Peek() : null)?.GetIsEnableMapCursorButton() ?? true;
+
+	public bool IsMapCursorHidden
+	{
+		get
+		{
+			if (ExtraUiPanelStack.Size > 0)
+			{
+				return ExtraUiPanelStack.Peek().GetCursorDisplayStyle() == EWorldMapCursorDisplayStyle.Hidden;
+			}
+			return false;
+		}
+	}
 
 	public float MapDefaultScale => ((ExtraUiPanelStack.Size > 0) ? ExtraUiPanelStack.Peek() : null)?.GetDefaultMapScale() ?? 0f;
 
@@ -295,7 +329,7 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("panelName", panel.PanelName);
 		buffer[1] = ("ComponentId", panel.ComponentId);
-		instance.Info((ELogModule)57, (ELogAuthor)88, "关闭地图外部二级界面", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)59, (ELogAuthor)88, "关闭地图外部二级界面", (ReadOnlySpan<(string, object)>)buffer);
 		WorldMapExtraUiPanel worldMapExtraUiPanel = ((ExtraUiPanelStack.Size > 0) ? ExtraUiPanelStack.Peek() : null);
 		if (worldMapExtraUiPanel != null)
 		{
@@ -360,6 +394,9 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 		RefreshPlayerMark();
 		RefreshDragAndScaleParam();
 		RefreshMapRangeVisible();
+		RefreshTrackedOutOfBoundVisible();
+		RefreshTrackedMarkVisible();
+		RefreshMarkDisplayStyle();
 	}
 
 	private void OnBeforeCloseUiView()
@@ -372,7 +409,6 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 		OnExtraUiViewOpened?.Invoke(panel);
 		RefreshSlider(isOpen: true);
 		RefreshCanAutoPilotTrack(isOpen: true);
-		PlayBackgroundMusic(panel);
 		WorldMapModel.Instance.WorldExtraUiCount++;
 		EventSystem.Instance.Emit(EEventName.OnWorldMapExtraUiOpen, panel.PanelName);
 		UpdateMarkItems();
@@ -388,7 +424,13 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 		RefreshCanAutoPilotTrack(isOpen: false);
 		RefreshMapRangeVisible();
 		RefreshMultiMapVisible();
-		StopBackgroundMusic();
+		RefreshTrackedOutOfBoundVisible();
+		RefreshTrackedMarkVisible();
+		RefreshMarkDisplayStyle();
+		if (!panel.GetIsKeepBackgroundMusicOnClose())
+		{
+			StopBackgroundMusic();
+		}
 		WorldMapModel.Instance.WorldExtraUiCount--;
 		EventSystem.Instance.Emit(EEventName.OnWorldMapExtraUiClose, panel.PanelName);
 		UpdateMarkItems();
@@ -545,6 +587,18 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 		return true;
 	}
 
+	public void NotifyOwnerViewAfterShow()
+	{
+		CurrentPanel?.OnOwnerViewAfterShow();
+	}
+
+	public UniTask NotifyOwnerViewHideSequenceAsync()
+	{
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		return CurrentPanel?.OnOwnerViewHideSequenceAsync() ?? UniTask.CompletedTask;
+	}
+
 	public void RefreshScaleParam()
 	{
 		if (MapDefaultScale == 0f || MapMaxScale == 0f || MapMinScale == 0f)
@@ -685,6 +739,41 @@ public class WorldMapExtraUiPanelComponent(OneOf<MapComponent, MapComponentConta
 		else
 		{
 			WorldMapModel.Instance.IsCanAutoPilotTrack = worldMapExtraUiPanel.GetIsCanAutoPilotTrack();
+		}
+	}
+
+	private void RefreshTrackedOutOfBoundVisible()
+	{
+		WorldMapExtraUiPanel obj = ((ExtraUiPanelStack.Size > 0) ? ExtraUiPanelStack.Peek() : null);
+		WorldMapModel.Instance.CanShowTrackedOutOfBound = obj?.CanShowTrackedOutOfBound() ?? true;
+	}
+
+	private void RefreshTrackedMarkVisible()
+	{
+		WorldMapExtraUiPanel obj = ((ExtraUiPanelStack.Size > 0) ? ExtraUiPanelStack.Peek() : null);
+		WorldMapModel.Instance.CanShowTrackedMark = obj?.CanShowTrackedMark() ?? true;
+	}
+
+	public void RefreshMarkDisplayStyle()
+	{
+		EWorldMapMarkDisplayStyle eWorldMapMarkDisplayStyle = ((ExtraUiPanelStack.Size > 0) ? ExtraUiPanelStack.Peek() : null)?.GetMarkDisplayStyle() ?? EWorldMapMarkDisplayStyle.Normal;
+		WorldMapModel instance = WorldMapModel.Instance;
+		if (instance.MarkDisplayStyle == eWorldMapMarkDisplayStyle)
+		{
+			return;
+		}
+		instance.MarkDisplayStyle = eWorldMapMarkDisplayStyle;
+		Dictionary<EMarkType, Dictionary<int, MarkItem>> dictionary = WorldMapUiComponent?.Map?.GetAllMarkItems();
+		if (dictionary == null)
+		{
+			return;
+		}
+		foreach (Dictionary<int, MarkItem> value in dictionary.Values)
+		{
+			foreach (MarkItem value2 in value.Values)
+			{
+				value2.View?.RefreshDisplayStyle();
+			}
 		}
 	}
 

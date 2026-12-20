@@ -6,11 +6,12 @@ public static class ESceneItemAiPatrolTypeExtensions
 {
 	public static string ToEnumString(this ESceneItemAiPatrolType value)
 	{
-		if (value == ESceneItemAiPatrolType.ByGameTime)
+		return value switch
 		{
-			return "ByGameTime";
-		}
-		return value.ToString();
+			ESceneItemAiPatrolType.ByGameTime => "ByGameTime", 
+			ESceneItemAiPatrolType.BySpline => "BySpline", 
+			_ => value.ToString(), 
+		};
 	}
 
 	public static ESceneItemAiPatrolType FromString(string name)
@@ -29,27 +30,36 @@ public static class ESceneItemAiPatrolTypeExtensions
 			value = ESceneItemAiPatrolType.ByGameTime;
 			return false;
 		}
-		if (name == "ByGameTime")
+		if (!(name == "ByGameTime"))
 		{
+			if (name == "BySpline")
+			{
+				value = ESceneItemAiPatrolType.BySpline;
+				return true;
+			}
 			value = ESceneItemAiPatrolType.ByGameTime;
-			return true;
+			return false;
 		}
 		value = ESceneItemAiPatrolType.ByGameTime;
-		return false;
+		return true;
 	}
 
 	public static string[] GetStringValues()
 	{
-		return new string[1] { "ByGameTime" };
+		return new string[2] { "ByGameTime", "BySpline" };
 	}
 
 	public static ESceneItemAiPatrolType[] GetValues()
 	{
-		return new ESceneItemAiPatrolType[1];
+		return new ESceneItemAiPatrolType[2]
+		{
+			ESceneItemAiPatrolType.ByGameTime,
+			ESceneItemAiPatrolType.BySpline
+		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[1] { "ByGameTime" };
+		return new string[2] { "ByGameTime", "BySpline" };
 	}
 }

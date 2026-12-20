@@ -373,7 +373,7 @@ public class CommonQteController : ControllerBase
 							_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 							buffer[0] = ("HandleId", commonQteController.Context?.HandleId);
 							buffer[1] = ("qteIdList", qteIdList);
-							instance.Info((ELogModule)197, (ELogAuthor)68, "通用Qte预加载开始", (ReadOnlySpan<(string, object)>)buffer);
+							instance.Info((ELogModule)200, (ELogAuthor)68, "通用Qte预加载开始", (ReadOnlySpan<(string, object)>)buffer);
 							commonQteController.IsPreloadingQte = true;
 							HashSet<EUiViewName> hashSet = new HashSet<EUiViewName>();
 							_003CitemNameMap_003E5__2 = new Dictionary<int, string>();
@@ -543,7 +543,7 @@ public class CommonQteController : ControllerBase
 					buffer2 = default;
 					buffer2[0] = ("HandleId", commonQteController.Context?.HandleId);
 					buffer2[1] = ("qteIdList", qteIdList);
-					instance2.Info((ELogModule)197, (ELogAuthor)68, "通用Qte预加载界面完成", (ReadOnlySpan<(string, object)>)buffer2);
+					instance2.Info((ELogModule)200, (ELogAuthor)68, "通用Qte预加载界面完成", (ReadOnlySpan<(string, object)>)buffer2);
 					list4 = new List<UniTask<bool>>();
 					enumerator = qteIdList.GetEnumerator();
 					try
@@ -591,7 +591,7 @@ public class CommonQteController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("HandleId", commonQteController.Context?.HandleId);
 				buffer3[1] = ("qteIdList", qteIdList);
-				instance3.Info((ELogModule)197, (ELogAuthor)68, "通用Qte预加载全部完成", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Info((ELogModule)200, (ELogAuthor)68, "通用Qte预加载全部完成", (ReadOnlySpan<(string, object)>)buffer3);
 				commonQteController.IsPreloadingQte = false;
 				result = true;
 				end_IL_000e:;
@@ -808,7 +808,7 @@ public class CommonQteController : ControllerBase
 				buffer[5] = ("IsQteValid", flag);
 				buffer[6] = ("ViewName", viewName);
 				buffer[7] = ("ItemName", itemName);
-				instance.Info((ELogModule)197, (ELogAuthor)68, "Qte预加载完成后, Qte已结束或已过期", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)200, (ELogAuthor)68, "Qte预加载完成后, Qte已结束或已过期", (ReadOnlySpan<(string, object)>)buffer);
 				if (!string.IsNullOrEmpty(itemName))
 				{
 					if (CommonQteItemMap.TryGetValue(qteId, out CommonQteItemBase value))
@@ -859,7 +859,7 @@ public class CommonQteController : ControllerBase
 				buffer2[2] = ("ViewName", viewName);
 				buffer2[3] = ("ItemName", itemName);
 				buffer2[4] = ("Success", success);
-				instance2.Info((ELogModule)197, (ELogAuthor)68, "Qte加载失败, 停止当前Qte", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)200, (ELogAuthor)68, "Qte加载失败, 停止当前Qte", (ReadOnlySpan<(string, object)>)buffer2);
 				OnQteEnd();
 			}
 		})));

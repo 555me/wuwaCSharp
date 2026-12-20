@@ -18,9 +18,6 @@ public class BattleLogicController : ControllerBase
 	[StaticVariableRuleIgnore]
 	private static readonly Stat ExecuteReviveLogicStat;
 
-	[StaticVariableRuleIgnore]
-	private static readonly Stat ExecuteDyingStat;
-
 	private static BattleLogicController? _Instance;
 
 	public static BattleLogicController Instance => _Instance;
@@ -31,11 +28,11 @@ public class BattleLogicController : ControllerBase
 		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0095: Expected I4, but got Unknown
+		//IL_0091: Expected I4, but got Unknown
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(((ObjectBase)entity).Id);
 		if (entityById == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)20, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)notify.Id)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)20, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)notify.Id)));
 			return;
 		}
 		long value = MathUtils.Instance.LongToBigInt((combatCommon != null) ? combatCommon.MessageId : 0);
@@ -68,9 +65,6 @@ public class BattleLogicController : ControllerBase
 		case 0:
 			ExecuteReviveLogic(entityById);
 			break;
-		case 3:
-			entity.GetComponent<BaseDeathComponent>()?.ExecuteDying(value);
-			break;
 		case 2:
 			break;
 		}
@@ -81,7 +75,7 @@ public class BattleLogicController : ControllerBase
 		EntityHandle entity = CreatureModel.Instance.GetEntity(MathUtils.Instance.LongToNumber(notify.Id));
 		if (entity == null || !entity.Valid || entity.Entity == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)20, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)notify.Id)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)20, "[CreatureController.EntityLivingStatusNotify] EntityLivingStatusNotify失败, Entity无效或不存在。", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)notify.Id)));
 		}
 		else
 		{
@@ -148,7 +142,6 @@ public class BattleLogicController : ControllerBase
 		DisableEntityStat = Stat.Create("BattleLogicController.DisableEntityStat", "", "STATGROUP_KuroBattle");
 		ExecuteDeadLogicStat = Stat.Create("BattleLogicController.ExecuteDeadLogicStat", "", "STATGROUP_KuroBattle");
 		ExecuteReviveLogicStat = Stat.Create("BattleLogicController.ExecuteReviveLogicStat", "", "STATGROUP_KuroBattle");
-		ExecuteDyingStat = Stat.Create("BattleLogicController.ExecuteDyingStat", "", "STATGROUP_KuroBattle");
 		StaticVariableRegister.RegisterAndExecute((Action)CreateStaticDefaultValue, (Action)ResetStaticDefaultValue);
 	}
 }

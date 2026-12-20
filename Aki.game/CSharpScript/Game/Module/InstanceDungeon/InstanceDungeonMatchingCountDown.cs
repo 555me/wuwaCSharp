@@ -226,7 +226,7 @@ public class InstanceDungeonMatchingCountDown : UiPanelBase
 
 	private void RefreshMatchingTime()
 	{
-		if (UiManager.Instance.IsViewShow(EUiViewName.InstanceDungeonEntranceView) || UiManager.Instance.IsViewShow(EUiViewName.OnlineWorldHallView) || UiManager.Instance.IsViewShow(EUiViewName.BattleTeam2DView) || UiManager.Instance.IsViewShow(EUiViewName.DangoAbyssInsSelectView) || UiManager.Instance.IsViewShow(EUiViewName.MultiMotorChoseLevelView) || UiManager.Instance.IsViewShow(EUiViewName.TowerDefenseLevelView))
+		if (UiManager.Instance.IsViewShow(EUiViewName.InstanceDungeonEntranceView) || UiManager.Instance.IsViewShow(EUiViewName.OnlineWorldHallView) || UiManager.Instance.IsViewShow(EUiViewName.BattleTeam2DView) || UiManager.Instance.IsViewShow(EUiViewName.DangoAbyssInsSelectView) || UiManager.Instance.IsViewShow(EUiViewName.MultiMotorChoseLevelView) || UiManager.Instance.IsViewShow(EUiViewName.TowerDefenseLevelView) || UiManager.Instance.IsViewShow(EUiViewName.CommonGameMainView))
 		{
 			UUIText? text = GetText(5);
 			if (text != null)

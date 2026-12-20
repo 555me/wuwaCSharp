@@ -13,9 +13,9 @@ public sealed class KurotatoItemUnlockNotify : IMessage<KurotatoItemUnlockNotify
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int UnlockItemsFieldNumber = 9;
+	public const int UnlockItemsFieldNumber = 10;
 
-	private static readonly FieldCodec<int> _repeated_unlockItems_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_unlockItems_codec = FieldCodec.ForInt32(82u);
 
 	private readonly RepeatedField<int> unlockItems_ = new RepeatedField<int>();
 
@@ -160,7 +160,7 @@ public sealed class KurotatoItemUnlockNotify : IMessage<KurotatoItemUnlockNotify
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 72 && num != 74)
+			if (num != 80 && num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

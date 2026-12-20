@@ -21,11 +21,6 @@ public struct IUnlockDungeonEntry : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IUnlockDungeonEntry GetRootAsIUnlockDungeonEntry(ByteBuffer _bb)
 	{
 		return GetRootAsIUnlockDungeonEntry(_bb, default);
@@ -47,53 +42,5 @@ public struct IUnlockDungeonEntry : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IUnlockDungeonEntry> CreateIUnlockDungeonEntry(FlatBufferBuilder builder, int DungeonEntryId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddDungeonEntryId(builder, DungeonEntryId);
-		return EndIUnlockDungeonEntry(builder);
-	}
-
-	public static void StartIUnlockDungeonEntry(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddDungeonEntryId(FlatBufferBuilder builder, int dungeonEntryId)
-	{
-		builder.AddInt(0, dungeonEntryId, 0);
-	}
-
-	public static Offset<IUnlockDungeonEntry> EndIUnlockDungeonEntry(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IUnlockDungeonEntry>(builder.EndTable());
-	}
-
-	public IUnlockDungeonEntryT UnPack()
-	{
-		IUnlockDungeonEntryT unlockDungeonEntryT = new IUnlockDungeonEntryT();
-		UnPackTo(unlockDungeonEntryT);
-		return unlockDungeonEntryT;
-	}
-
-	public void UnPackTo(IUnlockDungeonEntryT _o)
-	{
-		_o.DungeonEntryId = DungeonEntryId;
-	}
-
-	public static Offset<IUnlockDungeonEntry> Pack(FlatBufferBuilder builder, IUnlockDungeonEntryT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIUnlockDungeonEntry(builder, _o.DungeonEntryId);
 	}
 }

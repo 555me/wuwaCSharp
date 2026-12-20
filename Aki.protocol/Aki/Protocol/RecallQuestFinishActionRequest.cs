@@ -11,19 +11,19 @@ public sealed class RecallQuestFinishActionRequest : IMessage<RecallQuestFinishA
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RecallQuestIdFieldNumber = 2;
+	public const int RecallQuestIdFieldNumber = 15;
 
 	private int recallQuestId_;
 
-	public const int NodeIdFieldNumber = 7;
+	public const int NodeIdFieldNumber = 9;
 
 	private int nodeId_;
 
-	public const int ActionIdFieldNumber = 3;
+	public const int ActionIdFieldNumber = 7;
 
 	private int actionId_;
 
-	public const int ActTimeFieldNumber = 9;
+	public const int ActTimeFieldNumber = 4;
 
 	private ActionTime actTime_;
 
@@ -205,25 +205,25 @@ public sealed class RecallQuestFinishActionRequest : IMessage<RecallQuestFinishA
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (RecallQuestId != 0)
+		if (ActTime != ActionTime.Enter)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt32(RecallQuestId);
+			output.WriteRawTag((byte)32);
+			output.WriteEnum((int)ActTime);
 		}
 		if (ActionId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ActionId);
 		}
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(NodeId);
 		}
-		if (ActTime != ActionTime.Enter)
+		if (RecallQuestId != 0)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteEnum((int)ActTime);
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(RecallQuestId);
 		}
 		if (_unknownFields != null)
 		{
@@ -304,17 +304,17 @@ public sealed class RecallQuestFinishActionRequest : IMessage<RecallQuestFinishA
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				RecallQuestId = input.ReadInt32();
-				break;
-			case 24u:
-				ActionId = input.ReadInt32();
+			case 32u:
+				ActTime = (ActionTime)input.ReadEnum();
 				break;
 			case 56u:
-				NodeId = input.ReadInt32();
+				ActionId = input.ReadInt32();
 				break;
 			case 72u:
-				ActTime = (ActionTime)input.ReadEnum();
+				NodeId = input.ReadInt32();
+				break;
+			case 120u:
+				RecallQuestId = input.ReadInt32();
 				break;
 			}
 		}

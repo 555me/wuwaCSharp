@@ -6,5 +6,6 @@ namespace Aki.TDConfigMgr.Action;
 public enum EShowTalkCameraMotionType
 {
 	Preset,
-	Tween
+	Tween,
+	TweenFromCurrent
 }

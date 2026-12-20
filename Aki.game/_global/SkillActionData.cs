@@ -28,6 +28,8 @@ public class SkillActionData
 
 	public Formula? Formula;
 
+	public bool UsesInstigator;
+
 	public long[] ReduceSkillId = Array.Empty<long>();
 
 	public ESkillCdReduceType[] CdResetType = Array.Empty<ESkillCdReduceType>();

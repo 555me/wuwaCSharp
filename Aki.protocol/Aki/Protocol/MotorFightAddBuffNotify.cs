@@ -13,9 +13,9 @@ public sealed class MotorFightAddBuffNotify : IMessage<MotorFightAddBuffNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BuffsFieldNumber = 4;
+	public const int BuffsFieldNumber = 2;
 
-	private static readonly FieldCodec<MotorFightRoundBuffPb> _repeated_buffs_codec = FieldCodec.ForMessage<MotorFightRoundBuffPb>(34u, MotorFightRoundBuffPb.Parser);
+	private static readonly FieldCodec<MotorFightRoundBuffPb> _repeated_buffs_codec = FieldCodec.ForMessage<MotorFightRoundBuffPb>(18u, MotorFightRoundBuffPb.Parser);
 
 	private readonly RepeatedField<MotorFightRoundBuffPb> buffs_ = new RepeatedField<MotorFightRoundBuffPb>();
 
@@ -160,7 +160,7 @@ public sealed class MotorFightAddBuffNotify : IMessage<MotorFightAddBuffNotify>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 34)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

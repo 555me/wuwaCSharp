@@ -21,11 +21,6 @@ public struct IBvbPlayerHp : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbPlayerHp GetRootAsIBvbPlayerHp(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbPlayerHp(_bb, default);
@@ -47,53 +42,5 @@ public struct IBvbPlayerHp : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbPlayerHp> CreateIBvbPlayerHp(FlatBufferBuilder builder, ESystemVarName Type = ESystemVarName.CommonHotFixVar)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIBvbPlayerHp(builder);
-	}
-
-	public static void StartIBvbPlayerHp(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESystemVarName type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IBvbPlayerHp> EndIBvbPlayerHp(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbPlayerHp>(builder.EndTable());
-	}
-
-	public IBvbPlayerHpT UnPack()
-	{
-		IBvbPlayerHpT bvbPlayerHpT = new IBvbPlayerHpT();
-		UnPackTo(bvbPlayerHpT);
-		return bvbPlayerHpT;
-	}
-
-	public void UnPackTo(IBvbPlayerHpT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IBvbPlayerHp> Pack(FlatBufferBuilder builder, IBvbPlayerHpT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbPlayerHp(builder, _o.Type);
 	}
 }

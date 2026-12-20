@@ -11,11 +11,11 @@ public sealed class LevelPlaySwitchSportModeRequest : IMessage<LevelPlaySwitchSp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OldSportModeFieldNumber = 1;
+	public const int OldSportModeFieldNumber = 11;
 
 	private ELevelPlaySportMode oldSportMode_;
 
-	public const int NewSportModeFieldNumber = 5;
+	public const int NewSportModeFieldNumber = 4;
 
 	private ELevelPlaySportMode newSportMode_;
 
@@ -151,15 +151,15 @@ public sealed class LevelPlaySwitchSportModeRequest : IMessage<LevelPlaySwitchSp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (OldSportMode != ELevelPlaySportMode.None)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteEnum((int)OldSportMode);
-		}
 		if (NewSportMode != ELevelPlaySportMode.None)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)NewSportMode);
+		}
+		if (OldSportMode != ELevelPlaySportMode.None)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteEnum((int)OldSportMode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class LevelPlaySwitchSportModeRequest : IMessage<LevelPlaySwitchSp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				OldSportMode = (ELevelPlaySportMode)input.ReadEnum();
-				break;
-			case 40u:
+			case 32u:
 				NewSportMode = (ELevelPlaySportMode)input.ReadEnum();
+				break;
+			case 88u:
+				OldSportMode = (ELevelPlaySportMode)input.ReadEnum();
 				break;
 			}
 		}

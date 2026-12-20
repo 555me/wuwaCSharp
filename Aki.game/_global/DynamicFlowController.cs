@@ -32,15 +32,15 @@ public class DynamicFlowController : ControllerBase
 	protected override bool OnInit()
 	{
 		SetUpDynamicFlowTypePriority();
-		Net.Instance.Register((ENotifyMessageId)22334, (Action<IMessage, CallbackStatus>)AddDynamicFlowNotify);
-		Net.Instance.Register((ENotifyMessageId)21182, (Action<IMessage, CallbackStatus>)ClearDynamicFlowNotify);
+		Net.Instance.Register((ENotifyMessageId)29114, (Action<IMessage, CallbackStatus>)AddDynamicFlowNotify);
+		Net.Instance.Register((ENotifyMessageId)24398, (Action<IMessage, CallbackStatus>)ClearDynamicFlowNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)22334);
-		Net.Instance.UnRegister((ENotifyMessageId)21182);
+		Net.Instance.UnRegister((ENotifyMessageId)29114);
+		Net.Instance.UnRegister((ENotifyMessageId)24398);
 		return true;
 	}
 
@@ -150,6 +150,41 @@ public class DynamicFlowController : ControllerBase
 		}
 		UpdateDynamicFlowCache(data, isAdd: true);
 		return true;
+	}
+
+	public bool PlayInsertBubble(int pbDataId, string? textKey)
+	{
+		if (pbDataId == 0 || string.IsNullOrEmpty(textKey))
+		{
+			Log instance = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+			buffer[0] = ("PbDataId", pbDataId);
+			buffer[1] = ("TextKey", textKey);
+			instance.Warn((ELogModule)189, (ELogAuthor)27, "[插播冒泡] 参数无效", (ReadOnlySpan<(string, object)>)buffer);
+			return false;
+		}
+		EntityHandle entityByPbDataId = CreatureModel.Instance.GetEntityByPbDataId(pbDataId);
+		if (entityByPbDataId == null || !entityByPbDataId.IsInit)
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
+			buffer2[0] = ("PbDataId", pbDataId);
+			buffer2[1] = ("TextKey", textKey);
+			instance2.Info((ELogModule)189, (ELogAuthor)27, "[插播冒泡] 实体未创建或未初始化，丢弃", (ReadOnlySpan<(string, object)>)buffer2);
+			return false;
+		}
+		WorldEntity? entity = entityByPbDataId.Entity;
+		CharacterFlowComponent characterFlowComponent = ((entity != null) ? ((Entity)entity).GetComponent<CharacterFlowComponent>() : null);
+		if (characterFlowComponent == null)
+		{
+			Log instance3 = Log.Instance;
+			_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
+			buffer3[0] = ("PbDataId", pbDataId);
+			buffer3[1] = ("TextKey", textKey);
+			instance3.Warn((ELogModule)189, (ELogAuthor)27, "[插播冒泡] 实体没有冒泡演出组件，丢弃", (ReadOnlySpan<(string, object)>)buffer3);
+			return false;
+		}
+		return characterFlowComponent.PlayInsertBubble(textKey);
 	}
 
 	public bool RemoveDynamicFlow(DynamicFlowActorInfo actorInfo)

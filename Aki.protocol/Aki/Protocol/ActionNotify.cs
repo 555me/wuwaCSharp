@@ -11,15 +11,15 @@ public sealed class ActionNotify : IMessage<ActionNotify>, IMessage, IEquatable<
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 6;
+	public const int PlayerIdFieldNumber = 7;
 
 	private int playerId_;
 
-	public const int IncIdFieldNumber = 12;
+	public const int IncIdFieldNumber = 13;
 
 	private int incId_;
 
-	public const int GameCtxFieldNumber = 1;
+	public const int GameCtxFieldNumber = 8;
 
 	private GameCtxPb gameCtx_;
 
@@ -27,15 +27,15 @@ public sealed class ActionNotify : IMessage<ActionNotify>, IMessage, IEquatable<
 
 	private int totalCount_;
 
-	public const int StartIndexFieldNumber = 8;
+	public const int StartIndexFieldNumber = 9;
 
 	private int startIndex_;
 
-	public const int EndIndexFieldNumber = 10;
+	public const int EndIndexFieldNumber = 12;
 
 	private int endIndex_;
 
-	public const int NeedFinishReqFieldNumber = 11;
+	public const int NeedFinishReqFieldNumber = 10;
 
 	private bool needFinishReq_;
 
@@ -286,11 +286,6 @@ public sealed class ActionNotify : IMessage<ActionNotify>, IMessage, IEquatable<
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (gameCtx_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)GameCtx);
-		}
 		if (TotalCount != 0)
 		{
 			output.WriteRawTag((byte)16);
@@ -298,27 +293,32 @@ public sealed class ActionNotify : IMessage<ActionNotify>, IMessage, IEquatable<
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(PlayerId);
+		}
+		if (gameCtx_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)GameCtx);
 		}
 		if (StartIndex != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(StartIndex);
-		}
-		if (EndIndex != 0)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt32(EndIndex);
 		}
 		if (NeedFinishReq)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(NeedFinishReq);
+		}
+		if (EndIndex != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(EndIndex);
 		}
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(IncId);
 		}
 		if (_unknownFields != null)
@@ -429,29 +429,29 @@ public sealed class ActionNotify : IMessage<ActionNotify>, IMessage, IEquatable<
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 16u:
+				TotalCount = input.ReadInt32();
+				break;
+			case 56u:
+				PlayerId = input.ReadInt32();
+				break;
+			case 66u:
 				if (gameCtx_ == null)
 				{
 					GameCtx = new GameCtxPb();
 				}
 				input.ReadMessage((IMessage)(object)GameCtx);
 				break;
-			case 16u:
-				TotalCount = input.ReadInt32();
-				break;
-			case 48u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 64u:
+			case 72u:
 				StartIndex = input.ReadInt32();
 				break;
 			case 80u:
-				EndIndex = input.ReadInt32();
-				break;
-			case 88u:
 				NeedFinishReq = input.ReadBool();
 				break;
 			case 96u:
+				EndIndex = input.ReadInt32();
+				break;
+			case 104u:
 				IncId = input.ReadInt32();
 				break;
 			}

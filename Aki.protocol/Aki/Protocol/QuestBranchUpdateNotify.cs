@@ -11,11 +11,11 @@ public sealed class QuestBranchUpdateNotify : IMessage<QuestBranchUpdateNotify>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 11;
+	public const int ErrorCodeFieldNumber = 10;
 
 	private ErrorCode errorCode_;
 
-	public const int QuestBranchInfoFieldNumber = 1;
+	public const int QuestBranchInfoFieldNumber = 14;
 
 	private QuestBranchInfo questBranchInfo_;
 
@@ -151,15 +151,15 @@ public sealed class QuestBranchUpdateNotify : IMessage<QuestBranchUpdateNotify>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (questBranchInfo_ != null)
-		{
-			output.WriteRawTag((byte)10);
-			output.WriteMessage((IMessage)(object)QuestBranchInfo);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteEnum((int)ErrorCode);
+		}
+		if (questBranchInfo_ != null)
+		{
+			output.WriteRawTag((byte)114);
+			output.WriteMessage((IMessage)(object)QuestBranchInfo);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class QuestBranchUpdateNotify : IMessage<QuestBranchUpdateNotify>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 80u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 114u:
 				if (questBranchInfo_ == null)
 				{
 					QuestBranchInfo = new QuestBranchInfo();
 				}
 				input.ReadMessage((IMessage)(object)QuestBranchInfo);
-				break;
-			case 88u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

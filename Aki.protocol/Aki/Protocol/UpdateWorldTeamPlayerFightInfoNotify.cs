@@ -11,11 +11,11 @@ public sealed class UpdateWorldTeamPlayerFightInfoNotify : IMessage<UpdateWorldT
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 13;
+	public const int PlayerIdFieldNumber = 15;
 
 	private int playerId_;
 
-	public const int FightInfoFieldNumber = 15;
+	public const int FightInfoFieldNumber = 14;
 
 	private WorldTeamPlayerFightInfo fightInfo_;
 
@@ -151,15 +151,15 @@ public sealed class UpdateWorldTeamPlayerFightInfoNotify : IMessage<UpdateWorldT
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (PlayerId != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(PlayerId);
-		}
 		if (fightInfo_ != null)
 		{
-			output.WriteRawTag((byte)122);
+			output.WriteRawTag((byte)114);
 			output.WriteMessage((IMessage)(object)FightInfo);
+		}
+		if (PlayerId != 0)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class UpdateWorldTeamPlayerFightInfoNotify : IMessage<UpdateWorldT
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 104u:
-				PlayerId = input.ReadInt32();
-				break;
-			case 122u:
+			case 114u:
 				if (fightInfo_ == null)
 				{
 					FightInfo = new WorldTeamPlayerFightInfo();
 				}
 				input.ReadMessage((IMessage)(object)FightInfo);
+				break;
+			case 120u:
+				PlayerId = input.ReadInt32();
 				break;
 			}
 		}

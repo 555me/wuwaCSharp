@@ -21,11 +21,6 @@ public struct IEnableSubLevelTransitionType : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IEnableSubLevelTransitionType GetRootAsIEnableSubLevelTransitionType(ByteBuffer _bb)
 	{
 		return GetRootAsIEnableSubLevelTransitionType(_bb, default);
@@ -47,53 +42,5 @@ public struct IEnableSubLevelTransitionType : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IEnableSubLevelTransitionType> CreateIEnableSubLevelTransitionType(FlatBufferBuilder builder, EEnableSubLevelTransitionType Type = EEnableSubLevelTransitionType.SceneCapture)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIEnableSubLevelTransitionType(builder);
-	}
-
-	public static void StartIEnableSubLevelTransitionType(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EEnableSubLevelTransitionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IEnableSubLevelTransitionType> EndIEnableSubLevelTransitionType(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IEnableSubLevelTransitionType>(builder.EndTable());
-	}
-
-	public IEnableSubLevelTransitionTypeT UnPack()
-	{
-		IEnableSubLevelTransitionTypeT enableSubLevelTransitionTypeT = new IEnableSubLevelTransitionTypeT();
-		UnPackTo(enableSubLevelTransitionTypeT);
-		return enableSubLevelTransitionTypeT;
-	}
-
-	public void UnPackTo(IEnableSubLevelTransitionTypeT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IEnableSubLevelTransitionType> Pack(FlatBufferBuilder builder, IEnableSubLevelTransitionTypeT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIEnableSubLevelTransitionType(builder, _o.Type);
 	}
 }

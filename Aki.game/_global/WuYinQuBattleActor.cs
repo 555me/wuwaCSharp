@@ -517,7 +517,7 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 		//IL_02aa: Unknown result type (might be due to invalid IL or missing references)
 		if (!IsInit)
 		{
-			Log.Instance.Error((ELogModule)76, (ELogAuthor)11, "没有初始化WuYinQuBattle: key:" + ((object)((AKuroWuYinQuActorBase)this).Key/*cast due to constrained. prefix*/).ToString(), default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)78, (ELogAuthor)11, "没有初始化WuYinQuBattle: key:" + ((object)((AKuroWuYinQuActorBase)this).Key/*cast due to constrained. prefix*/).ToString(), default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -531,7 +531,7 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("fromState", LastBattleState);
 			buffer[1] = ("toState", CurrentBattleState);
-			instance.Info((ELogModule)76, (ELogAuthor)11, "BOSS战切换状态 from:", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)78, (ELogAuthor)11, "BOSS战切换状态 from:", (ReadOnlySpan<(string, object)>)buffer);
 			switch (state)
 			{
 			case EWuYinQuState.StateIdle:
@@ -548,7 +548,7 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 				_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 				buffer4[0] = ("Key", ((AKuroWuYinQuActorBase)this).Key);
 				buffer4[1] = ("Instant", instantTransition);
-				instance4.Info((ELogModule)76, (ELogAuthor)11, "切换Fighting to Idle:", (ReadOnlySpan<(string, object)>)buffer4);
+				instance4.Info((ELogModule)78, (ELogAuthor)11, "切换Fighting to Idle:", (ReadOnlySpan<(string, object)>)buffer4);
 				break;
 			}
 			case EWuYinQuState.StateFighting1:
@@ -565,7 +565,7 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("Key", ((AKuroWuYinQuActorBase)this).Key);
 				buffer3[1] = ("Instant", instantTransition);
-				instance3.Info((ELogModule)76, (ELogAuthor)11, "切换Idle To Fighting1:", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Info((ELogModule)78, (ELogAuthor)11, "切换Idle To Fighting1:", (ReadOnlySpan<(string, object)>)buffer3);
 				break;
 			}
 			case EWuYinQuState.StateFighting2:
@@ -582,7 +582,7 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 				_003C_003Ey__InlineArray2<(string, object)> buffer5 = default;
 				buffer5[0] = ("Key", ((AKuroWuYinQuActorBase)this).Key);
 				buffer5[1] = ("Instant", instantTransition);
-				instance5.Info((ELogModule)76, (ELogAuthor)11, "切换Fighting1 to Fighting2:", (ReadOnlySpan<(string, object)>)buffer5);
+				instance5.Info((ELogModule)78, (ELogAuthor)11, "切换Fighting1 to Fighting2:", (ReadOnlySpan<(string, object)>)buffer5);
 				break;
 			}
 			case EWuYinQuState.StateFighting3:
@@ -599,7 +599,7 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("Key", ((AKuroWuYinQuActorBase)this).Key);
 				buffer2[1] = ("Instant", instantTransition);
-				instance2.Info((ELogModule)76, (ELogAuthor)11, "切换Fighting2 to Fighting3:", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)78, (ELogAuthor)11, "切换Fighting2 to Fighting3:", (ReadOnlySpan<(string, object)>)buffer2);
 				break;
 			}
 			}
@@ -661,7 +661,7 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 	protected virtual void ReceiveEndPlay_Implementation(EEndPlayReason EndPlayReason)
 	{
 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "Receive End Play Battle Actor:", new ReadOnlySpan<(string, object)>(("Key", (object)((AKuroWuYinQuActorBase)this).Key)));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "Receive End Play Battle Actor:", new ReadOnlySpan<(string, object)>(("Key", (object)((AKuroWuYinQuActorBase)this).Key)));
 		RenderModuleController.Instance.RemoveWuYinQuBattleActor(this);
 		IsInit = false;
 		是否已经初始化 = "无";
@@ -759,13 +759,13 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		if (IsInit)
 		{
-			Log.Instance.Error((ELogModule)76, (ELogAuthor)11, $"已经初始化过了 handleId: Key:{((AKuroWuYinQuActorBase)this).Key}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)78, (ELogAuthor)11, $"已经初始化过了 handleId: Key:{((AKuroWuYinQuActorBase)this).Key}", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		PDA_WuYinQuBattleData_C? wuYinQuFightingData = WuYinQuFightingData;
 		if (wuYinQuFightingData == null || !((UnrealObject)wuYinQuFightingData).IsValid())
 		{
-			Log.Instance.Error((ELogModule)76, (ELogAuthor)11, $"无音区战斗数据无效 handleId: Key:{((AKuroWuYinQuActorBase)this).Key}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)78, (ELogAuthor)11, $"无音区战斗数据无效 handleId: Key:{((AKuroWuYinQuActorBase)this).Key}", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CurrentBattleState = EWuYinQuState.StateIdle;
@@ -782,7 +782,7 @@ public class WuYinQuBattleActor : AKuroWuYinQuActorBase, IUnrealUObject, IUnreal
 		StateMachine.Start(EWuYinQuBattleState.Idle);
 		IsInit = true;
 		是否已经初始化 = "已经初始化";
-		Log.Instance.Info((ELogModule)76, (ELogAuthor)11, "初始化无音区状态成功:", new ReadOnlySpan<(string, object)>(("Key", (object)GetKey())));
+		Log.Instance.Info((ELogModule)78, (ELogAuthor)11, "初始化无音区状态成功:", new ReadOnlySpan<(string, object)>(("Key", (object)GetKey())));
 		return true;
 	}
 

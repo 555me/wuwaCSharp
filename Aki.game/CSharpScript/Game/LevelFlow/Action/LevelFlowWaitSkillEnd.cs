@@ -42,6 +42,6 @@ public class LevelFlowWaitSkillEnd : LevelFlowActionBase
 		buffer[1] = ("ActionName", GetType().Name);
 		buffer[2] = ("EntityId", EntityId);
 		buffer[3] = ("SkillId", SkillId);
-		instance.Info((ELogModule)275, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)278, (ELogAuthor)59, "执行行为", (ReadOnlySpan<(string, object)>)buffer);
 	}
 }

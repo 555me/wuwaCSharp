@@ -179,6 +179,10 @@ public class SubPackageDownLoadMobileClearPopView(UiViewInfo info) : UiViewBase(
 		};
 		subPackageDownLoadMobileClearData2.SceneIdList = GetSceneData();
 		list.Add(subPackageDownLoadMobileClearData2);
+		if (!ResourceDiffUpdaterManager.Instance.VoiceModule.IsVoiceClearEnable())
+		{
+			return list;
+		}
 		ISubPackageDownLoadMobileClearData subPackageDownLoadMobileClearData3 = new SubPackageDownLoadMobileClearData
 		{
 			TitleId = 5
@@ -216,9 +220,14 @@ public class SubPackageDownLoadMobileClearPopView(UiViewInfo info) : UiViewBase(
 
 	private List<string> GetVoiceData()
 	{
-		//IL_0076: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007c: Invalid comparison between Unknown and I4
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Invalid comparison between Unknown and I4
 		List<string> list = new List<string>();
+		if (!ResourceDiffUpdaterManager.Instance.VoiceModule.IsVoiceClearEnable())
+		{
+			list.Add("");
+			return list;
+		}
 		string packageAudio = LanguageSystem.Instance.PackageAudio;
 		IReadOnlyList<LaunchLangDefine> allLanguageDefines = LauncherLanguageLib.Instance.GetAllLanguageDefines();
 		HashSet<string> hashSet = new HashSet<string>();

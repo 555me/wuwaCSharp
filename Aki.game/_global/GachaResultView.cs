@@ -436,7 +436,7 @@ public class GachaResultView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 	{
 		if (UiManager.Instance.IsViewHide(EUiViewName.GachaScanView) || UiManager.Instance.IsViewHide(EUiViewName.DrawMainView))
 		{
-			Log.Instance.Info((ELogModule)157, (ELogAuthor)35, "点击过快，之前界面仍未关闭", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)160, (ELogAuthor)35, "点击过快，之前界面仍未关闭", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -547,7 +547,7 @@ public class GachaResultView(UiViewInfo viewInfo) : GachaSceneView(viewInfo)
 			return;
 		}
 		bool flag = ChannelModel.Instance.CouldGetShareReward((EShareActionId)num);
-		Log.Instance.Info((ELogModule)157, (ELogAuthor)28, "刷新分享按钮", new ReadOnlySpan<(string, object)>(("showShareReward", (object)flag)));
+		Log.Instance.Info((ELogModule)160, (ELogAuthor)28, "刷新分享按钮", new ReadOnlySpan<(string, object)>(("showShareReward", (object)flag)));
 		GetItem(7).SetUIActive(flag);
 		if (!flag)
 		{

@@ -13,9 +13,9 @@ public sealed class SilenceNpcNotify : IMessage<SilenceNpcNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SilenceNpcFieldNumber = 2;
+	public const int SilenceNpcFieldNumber = 7;
 
-	private static readonly Codec<int, bool> _map_silenceNpc_codec = new Codec<int, bool>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForBool(16u, false), 18u);
+	private static readonly Codec<int, bool> _map_silenceNpc_codec = new Codec<int, bool>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForBool(16u, false), 58u);
 
 	private readonly MapField<int, bool> silenceNpc_ = new MapField<int, bool>();
 
@@ -160,7 +160,7 @@ public sealed class SilenceNpcNotify : IMessage<SilenceNpcNotify>, IMessage, IEq
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

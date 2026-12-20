@@ -336,7 +336,7 @@ public class BattleWeeklyRogueButton : FormationExtraButton
 		int? num2 = num;
 		if (!num2.HasValue)
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)17, "周常肉鸽获取不到link配置", new ReadOnlySpan<(string, object)>(("cycleId", (object)cycleId)));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)17, "周常肉鸽获取不到link配置", new ReadOnlySpan<(string, object)>(("cycleId", (object)cycleId)));
 			return;
 		}
 		Nullable linkDataConfig = BattleLinkConfig.Instance.GetLinkDataConfig(num2.Value);
@@ -357,7 +357,7 @@ public class BattleWeeklyRogueButton : FormationExtraButton
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("cycleId", cycleId);
 			buffer[1] = ("linkId", num2);
-			instance.Error((ELogModule)262, (ELogAuthor)17, "周常肉鸽获取不到战斗评分配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)265, (ELogAuthor)17, "周常肉鸽获取不到战斗评分配置", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		ScoreId = num4.Value;
@@ -380,7 +380,7 @@ public class BattleWeeklyRogueButton : FormationExtraButton
 			buffer2[0] = ("cycleId", cycleId);
 			buffer2[1] = ("linkId", num2);
 			buffer2[2] = ("scoreId", num4);
-			instance2.Error((ELogModule)262, (ELogAuthor)17, "周常肉鸽获取不到战斗评分等级配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)265, (ELogAuthor)17, "周常肉鸽获取不到战斗评分等级配置", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		else
 		{
@@ -391,7 +391,7 @@ public class BattleWeeklyRogueButton : FormationExtraButton
 			}
 			else
 			{
-				Log.Instance.Error((ELogModule)262, (ELogAuthor)17, "周常肉鸽获取不到战斗评分等级配置", new ReadOnlySpan<(string, object)>(("groupId", (object)num6)));
+				Log.Instance.Error((ELogModule)265, (ELogAuthor)17, "周常肉鸽获取不到战斗评分等级配置", new ReadOnlySpan<(string, object)>(("groupId", (object)num6)));
 			}
 			SetCurScore(0f);
 			RefreshIcon();
@@ -430,7 +430,7 @@ public class BattleWeeklyRogueButton : FormationExtraButton
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)262, (ELogAuthor)17, "[WeeklyRogue]神器图标路径为空", new ReadOnlySpan<(string, object)>(("神器Id", (object)ArtifactId)));
+			Log.Instance.Error((ELogModule)265, (ELogAuthor)17, "[WeeklyRogue]神器图标路径为空", new ReadOnlySpan<(string, object)>(("神器Id", (object)ArtifactId)));
 		}
 	}
 

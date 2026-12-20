@@ -808,7 +808,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 					buffer[0] = ("PrevShowLegId", racingBetsMainView.ShowLegMatchData.Id);
 					buffer[1] = ("ActualLegId", racingBetsMainView.ActualLegMatchData?.Id ?? (-1));
 					buffer[2] = ("ActualLegState", racingBetsMainView.ActualLegMatchData?.GetLegMatchState() ?? ((ERacingBetsLegMatchState)(-1)));
-					instance.Info((ELogModule)239, (ELogAuthor)79, "[SwitchBack] begin", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)242, (ELogAuthor)79, "[SwitchBack] begin", (ReadOnlySpan<(string, object)>)buffer);
 					UiLayer.Instance.SetShowMaskLayer(EUiViewName.RacingBetsMainView, show: true);
 					if (!racingBetsMainView.SeasonData.CheckLegMatchIsCloseSettle(racingBetsMainView.ShowLegMatchData.Id))
 					{
@@ -830,7 +830,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 					}
 					goto IL_01de;
 				}
-				Log.Instance.Info((ELogModule)239, (ELogAuthor)79, "[SwitchBack] abort: not viewing prev", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)242, (ELogAuthor)79, "[SwitchBack] abort: not viewing prev", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_01de:
 				val.GetResult();
@@ -843,7 +843,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("ShowLegId", racingBetsMainView.ShowLegMatchData.Id);
 				buffer2[1] = ("ShowLegState", racingBetsMainView.CurMatchState);
-				instance2.Info((ELogModule)239, (ELogAuthor)79, "[SwitchBack] end", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)242, (ELogAuthor)79, "[SwitchBack] end", (ReadOnlySpan<(string, object)>)buffer2);
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -917,7 +917,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("PrevShowLegId", racingBetsMainView.ShowLegMatchData.Id);
 					buffer[1] = ("endOfMatchLegId", endOfMatchLegMatchData.Id);
-					instance.Info((ELogModule)239, (ELogAuthor)79, "[SwitchToViewPrev] begin", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)242, (ELogAuthor)79, "[SwitchToViewPrev] begin", (ReadOnlySpan<(string, object)>)buffer);
 					UiLayer.Instance.SetShowMaskLayer(EUiViewName.RacingBetsMainView, show: true);
 					racingBetsMainView.ActualLegMatchData = racingBetsMainView.ShowLegMatchData;
 					racingBetsMainView.IsViewingPreviousResult = true;
@@ -936,7 +936,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 					}
 					goto IL_0180;
 				}
-				Log.Instance.Info((ELogModule)239, (ELogAuthor)79, "[SwitchToViewPrev] abort: no endOfMatchLeg", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)242, (ELogAuthor)79, "[SwitchToViewPrev] abort: no endOfMatchLeg", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0180:
 				val.GetResult();
@@ -950,7 +950,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 				buffer2[0] = ("ShowLegId", racingBetsMainView.ShowLegMatchData.Id);
 				buffer2[1] = ("ActualLegId", racingBetsMainView.ActualLegMatchData.Id);
 				buffer2[2] = ("ActualLegState", racingBetsMainView.ActualLegMatchData.GetLegMatchState());
-				instance2.Info((ELogModule)239, (ELogAuthor)79, "[SwitchToViewPrev] end", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)242, (ELogAuthor)79, "[SwitchToViewPrev] end", (ReadOnlySpan<(string, object)>)buffer2);
 				end_IL_000e:;
 			}
 			catch (Exception exception)
@@ -1693,7 +1693,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("endOfMatchLegId", endOfMatchLegMatchData?.Id ?? (-1));
 				buffer[1] = ("ShowLegId", ShowLegMatchData.Id);
-				instance.Info((ELogModule)239, (ELogAuthor)79, "[OnTick] AutoSwitchBack triggered", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)242, (ELogAuthor)79, "[OnTick] AutoSwitchBack triggered", (ReadOnlySpan<(string, object)>)buffer);
 				UniTaskExtensions.Forget(SwitchBackToBettingMode());
 			}
 			return;
@@ -1965,7 +1965,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("IsViewingPrev", IsViewingPreviousResult);
 		buffer[1] = ("ShowLegId", ShowLegMatchData?.Id ?? (-1));
-		instance.Info((ELogModule)239, (ELogAuthor)79, "[OnClickViewPreviousResult]", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)242, (ELogAuthor)79, "[OnClickViewPreviousResult]", (ReadOnlySpan<(string, object)>)buffer);
 		if (!IsViewingPreviousResult)
 		{
 			UniTaskExtensions.Forget(SwitchToViewPreviousResult());
@@ -1981,7 +1981,7 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 		buffer[1] = ("ShowLegId", ShowLegMatchData?.Id ?? (-1));
 		buffer[2] = ("ActualLegId", ActualLegMatchData?.Id ?? (-1));
 		buffer[3] = ("ActualLegState", ActualLegMatchData?.GetLegMatchState() ?? ((ERacingBetsLegMatchState)(-1)));
-		instance.Info((ELogModule)239, (ELogAuthor)79, "[OnClickToBet] enter", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)242, (ELogAuthor)79, "[OnClickToBet] enter", (ReadOnlySpan<(string, object)>)buffer);
 		if (IsViewingPreviousResult)
 		{
 			RacingBetsLegMatchData actualLegMatchData = ActualLegMatchData;
@@ -1993,12 +1993,12 @@ public class RacingBetsMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo),
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("ActualLegState", eRacingBetsLegMatchState);
 				buffer2[1] = ("DangoCount", num);
-				instance2.Info((ELogModule)239, (ELogAuthor)79, "[OnClickToBet] block: data not ready", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)242, (ELogAuthor)79, "[OnClickToBet] block: data not ready", (ReadOnlySpan<(string, object)>)buffer2);
 				ScrollingTipsController.Instance.ShowTipsByTextId("Dango_MainPage_MatchNotOpen");
 			}
 			else
 			{
-				Log.Instance.Info((ELogModule)239, (ELogAuthor)79, "[OnClickToBet] proceed switch back", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)242, (ELogAuthor)79, "[OnClickToBet] proceed switch back", default(ReadOnlySpan<(string, object)>));
 				MarkCurrentOverlapAsEnteredBetting();
 				UniTaskExtensions.Forget(SwitchBackToBettingMode());
 			}

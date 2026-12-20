@@ -15,7 +15,7 @@ public class LevelConditionCheckFishingEntrustState : LevelConditionBase
 		string limitParams2 = inConditionInfo.GetLimitParams("EntrustState");
 		if (!int.TryParse(limitParams, out var result) || !int.TryParse(limitParams2, out var result2))
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)75, "CheckFishingEntrustState条件参数错误, 无法解析为数值", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)75, "CheckFishingEntrustState条件参数错误, 无法解析为数值", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!FishingQuestModel.Instance.CurrentEntrusts.TryGetValue(result, out var value))

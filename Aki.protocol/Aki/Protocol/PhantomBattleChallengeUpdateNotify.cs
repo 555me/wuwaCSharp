@@ -13,15 +13,15 @@ public sealed class PhantomBattleChallengeUpdateNotify : IMessage<PhantomBattleC
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int ChallengeIdFieldNumber = 9;
+	public const int ChallengeIdFieldNumber = 13;
 
 	private int challengeId_;
 
-	public const int FirstWinFieldNumber = 3;
+	public const int FirstWinFieldNumber = 4;
 
 	private bool firstWin_;
 
@@ -29,11 +29,11 @@ public sealed class PhantomBattleChallengeUpdateNotify : IMessage<PhantomBattleC
 
 	private bool unlock_;
 
-	public const int IsUncoverFieldNumber = 10;
+	public const int IsUncoverFieldNumber = 1;
 
 	private bool isUncover_;
 
-	public const int IsShowFieldNumber = 2;
+	public const int IsShowFieldNumber = 10;
 
 	private bool isShow_;
 
@@ -41,9 +41,9 @@ public sealed class PhantomBattleChallengeUpdateNotify : IMessage<PhantomBattleC
 
 	private bool isPassRewarded_;
 
-	public const int ChallengeInfoFieldNumber = 4;
+	public const int ChallengeInfoFieldNumber = 9;
 
-	private static readonly FieldCodec<PhantomBattleChallengeInfo> _repeated_challengeInfo_codec = FieldCodec.ForMessage<PhantomBattleChallengeInfo>(34u, PhantomBattleChallengeInfo.Parser);
+	private static readonly FieldCodec<PhantomBattleChallengeInfo> _repeated_challengeInfo_codec = FieldCodec.ForMessage<PhantomBattleChallengeInfo>(74u, PhantomBattleChallengeInfo.Parser);
 
 	private readonly RepeatedField<PhantomBattleChallengeInfo> challengeInfo_ = new RepeatedField<PhantomBattleChallengeInfo>();
 
@@ -304,36 +304,36 @@ public sealed class PhantomBattleChallengeUpdateNotify : IMessage<PhantomBattleC
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsShow)
+		if (IsUncover)
 		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(IsShow);
+			output.WriteRawTag((byte)8);
+			output.WriteBool(IsUncover);
 		}
 		if (FirstWin)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteBool(FirstWin);
 		}
-		challengeInfo_.WriteTo(ref output, _repeated_challengeInfo_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (ChallengeId != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(ChallengeId);
-		}
-		if (IsUncover)
+		challengeInfo_.WriteTo(ref output, _repeated_challengeInfo_codec);
+		if (IsShow)
 		{
 			output.WriteRawTag((byte)80);
-			output.WriteBool(IsUncover);
+			output.WriteBool(IsShow);
 		}
 		if (Unlock)
 		{
 			output.WriteRawTag((byte)88);
 			output.WriteBool(Unlock);
+		}
+		if (ChallengeId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(ChallengeId);
 		}
 		if (IsPassRewarded)
 		{
@@ -445,26 +445,26 @@ public sealed class PhantomBattleChallengeUpdateNotify : IMessage<PhantomBattleC
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				IsShow = input.ReadBool();
+			case 8u:
+				IsUncover = input.ReadBool();
 				break;
-			case 24u:
+			case 32u:
 				FirstWin = input.ReadBool();
 				break;
-			case 34u:
-				challengeInfo_.AddEntriesFrom(ref input, _repeated_challengeInfo_codec);
-				break;
-			case 40u:
+			case 48u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 72u:
-				ChallengeId = input.ReadInt32();
+			case 74u:
+				challengeInfo_.AddEntriesFrom(ref input, _repeated_challengeInfo_codec);
 				break;
 			case 80u:
-				IsUncover = input.ReadBool();
+				IsShow = input.ReadBool();
 				break;
 			case 88u:
 				Unlock = input.ReadBool();
+				break;
+			case 104u:
+				ChallengeId = input.ReadInt32();
 				break;
 			case 112u:
 				IsPassRewarded = input.ReadBool();

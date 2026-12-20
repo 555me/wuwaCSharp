@@ -11,7 +11,7 @@ public sealed class OnlineMotorStartNotify : IMessage<OnlineMotorStartNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BeginTimeFieldNumber = 15;
+	public const int BeginTimeFieldNumber = 1;
 
 	private long beginTime_;
 
@@ -126,7 +126,7 @@ public sealed class OnlineMotorStartNotify : IMessage<OnlineMotorStartNotify>, I
 	{
 		if (BeginTime != 0L)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(BeginTime);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class OnlineMotorStartNotify : IMessage<OnlineMotorStartNotify>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

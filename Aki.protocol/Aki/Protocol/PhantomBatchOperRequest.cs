@@ -13,13 +13,13 @@ public sealed class PhantomBatchOperRequest : IMessage<PhantomBatchOperRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OperFieldNumber = 1;
+	public const int OperFieldNumber = 9;
 
 	private PhantomBatchOper oper_;
 
-	public const int IncrIdFieldNumber = 10;
+	public const int IncrIdFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_incrId_codec = FieldCodec.ForInt32(82u);
+	private static readonly FieldCodec<int> _repeated_incrId_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> incrId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class PhantomBatchOperRequest : IMessage<PhantomBatchOperRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		incrId_.WriteTo(ref output, _repeated_incrId_codec);
 		if (Oper != PhantomBatchOper.Lock)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)Oper);
 		}
-		incrId_.WriteTo(ref output, _repeated_incrId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class PhantomBatchOperRequest : IMessage<PhantomBatchOperRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				Oper = (PhantomBatchOper)input.ReadEnum();
-				break;
-			case 80u:
-			case 82u:
+			case 32u:
+			case 34u:
 				incrId_.AddEntriesFrom(ref input, _repeated_incrId_codec);
+				break;
+			case 72u:
+				Oper = (PhantomBatchOper)input.ReadEnum();
 				break;
 			}
 		}

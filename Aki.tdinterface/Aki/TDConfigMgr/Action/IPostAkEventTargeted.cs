@@ -69,11 +69,27 @@ public class IPostAkEventTargeted : IPostAkEventType
 		}
 	}
 
+	public virtual bool? PersistWhenEntityDestroyed
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.PersistWhenEntityDestroyed;
+			}
+			return PocoInterface?.PersistWhenEntityDestroyed;
+		}
+		set
+		{
+			GetOrCreatePoco().PersistWhenEntityDestroyed = value;
+		}
+	}
+
 	private IPostAkEventTargeted_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("IPostAkEventTargeted 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new IPostAkEventTargeted_SetValue());
 	}
@@ -108,7 +124,8 @@ public class IPostAkEventTargeted : IPostAkEventType
 		{
 			Type = Type,
 			EntityId = EntityId,
-			AkEvent = AkEvent
+			AkEvent = AkEvent,
+			PersistWhenEntityDestroyed = PersistWhenEntityDestroyed
 		};
 	}
 }

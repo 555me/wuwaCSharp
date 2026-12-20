@@ -11,11 +11,11 @@ public sealed class PlayerNetStateNotify : IMessage<PlayerNetStateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 12;
+	public const int PlayerIdFieldNumber = 10;
 
 	private int playerId_;
 
-	public const int PingStateFieldNumber = 5;
+	public const int PingStateFieldNumber = 7;
 
 	private ENetPingState pingState_;
 
@@ -153,12 +153,12 @@ public sealed class PlayerNetStateNotify : IMessage<PlayerNetStateNotify>, IMess
 	{
 		if (PingState != ENetPingState.Unknown)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)PingState);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class PlayerNetStateNotify : IMessage<PlayerNetStateNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
+			case 56u:
 				PingState = (ENetPingState)input.ReadEnum();
 				break;
-			case 96u:
+			case 80u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

@@ -13,9 +13,9 @@ public sealed class BossPilingLevelInfoUpdateNotify : IMessage<BossPilingLevelIn
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BossPilingLevelInfoFieldNumber = 11;
+	public const int BossPilingLevelInfoFieldNumber = 7;
 
-	private static readonly FieldCodec<BossPilingLevelInfo> _repeated_bossPilingLevelInfo_codec = FieldCodec.ForMessage<BossPilingLevelInfo>(90u, Aki.Protocol.BossPilingLevelInfo.Parser);
+	private static readonly FieldCodec<BossPilingLevelInfo> _repeated_bossPilingLevelInfo_codec = FieldCodec.ForMessage<BossPilingLevelInfo>(58u, Aki.Protocol.BossPilingLevelInfo.Parser);
 
 	private readonly RepeatedField<BossPilingLevelInfo> bossPilingLevelInfo_ = new RepeatedField<BossPilingLevelInfo>();
 
@@ -160,7 +160,7 @@ public sealed class BossPilingLevelInfoUpdateNotify : IMessage<BossPilingLevelIn
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 90)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -53,6 +53,8 @@ public class CommonKeySettingPanel : KeySettingPanelBase
 		public const int PsAndBackBoneGamepadOperationButton = 16;
 
 		public const int ExclusiveTypeTabRootItem = 17;
+
+		public const int MechaTitleItem = 18;
 	}
 
 	[StructLayout(LayoutKind.Auto)]
@@ -188,7 +190,8 @@ public class CommonKeySettingPanel : KeySettingPanelBase
 			(14, typeof(UUIButtonComponent)),
 			(15, typeof(UUIButtonComponent)),
 			(16, typeof(UUIButtonComponent)),
-			(17, typeof(UUIItem))
+			(17, typeof(UUIItem)),
+			(18, typeof(UUIItem))
 		};
 		BtnBindInfo = new List<(int, Delegate)>
 		{
@@ -225,6 +228,11 @@ public class CommonKeySettingPanel : KeySettingPanelBase
 		if (item != null)
 		{
 			item.SetUIActive(false);
+		}
+		UUIItem? item2 = GetItem(18);
+		if (item2 != null)
+		{
+			item2.SetUIActive(false);
 		}
 	}
 

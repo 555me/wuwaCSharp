@@ -375,7 +375,7 @@ public class TsKuroSplineConstrainedDragImpl : IKuroSplineConstrainedDrag
 		case EKuroSplineConstrainedDragMode.Projected:
 			return new ProjectedDragModeStrategy();
 		default:
-			Log.Instance.Warn((ELogModule)107, (ELogAuthor)73, "[TsKuroSplineConstrainedDragImpl] CreateStrategy: unknown mode, fallback to Projected", new ReadOnlySpan<(string, object)>(("mode", (object)mode)));
+			Log.Instance.Warn((ELogModule)109, (ELogAuthor)73, "[TsKuroSplineConstrainedDragImpl] CreateStrategy: unknown mode, fallback to Projected", new ReadOnlySpan<(string, object)>(("mode", (object)mode)));
 			return new MagneticDragModeStrategy();
 		}
 	}

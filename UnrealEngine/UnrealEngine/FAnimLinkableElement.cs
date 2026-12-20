@@ -18,6 +18,10 @@ public class FAnimLinkableElement : UnrealScriptStructProxy, IUnrealScriptStruct
 
 	internal static int __PropertyOffset_SegmentIndex;
 
+	internal static int __PropertyOffset_LinkMethod;
+
+	internal static int __PropertyOffset_CachedLinkMethod;
+
 	internal static int __PropertyOffset_SegmentBeginTime;
 
 	internal static int __PropertyOffset_SegmentLength;
@@ -59,6 +63,30 @@ public class FAnimLinkableElement : UnrealScriptStructProxy, IUnrealScriptStruct
 		set
 		{
 			*(int*)(NativePtr + __PropertyOffset_SegmentIndex) = value;
+		}
+	}
+
+	public unsafe TEnumAsByte<EAnimLinkMethod> LinkMethod
+	{
+		get
+		{
+			return *(TEnumAsByte<EAnimLinkMethod>*)(NativePtr + __PropertyOffset_LinkMethod);
+		}
+		set
+		{
+			*(TEnumAsByte<EAnimLinkMethod>*)(NativePtr + __PropertyOffset_LinkMethod) = value;
+		}
+	}
+
+	public unsafe TEnumAsByte<EAnimLinkMethod> CachedLinkMethod
+	{
+		get
+		{
+			return *(TEnumAsByte<EAnimLinkMethod>*)(NativePtr + __PropertyOffset_CachedLinkMethod);
+		}
+		set
+		{
+			*(TEnumAsByte<EAnimLinkMethod>*)(NativePtr + __PropertyOffset_CachedLinkMethod) = value;
 		}
 	}
 
@@ -110,7 +138,7 @@ public class FAnimLinkableElement : UnrealScriptStructProxy, IUnrealScriptStruct
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/Engine.AnimLinkableElement", ref _ScriptStructPtr);
 	}
@@ -134,12 +162,12 @@ public class FAnimLinkableElement : UnrealScriptStructProxy, IUnrealScriptStruct
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FAnimLinkableElement(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FAnimLinkableElement(Pointer, MemoryOwner);
 	}

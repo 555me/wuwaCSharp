@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/LGUI.UIExtendToggle")]
-[UnrealStructLayout(2272, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2272)]
+[UnrealStructLayout(2280, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2280)]
 public class UUIExtendToggle : UUISelectableComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/LGUI.UIExtendToggle";

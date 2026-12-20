@@ -346,7 +346,7 @@ public class SurvivorsRogueEvolveView(UiViewInfo viewInfo) : UiViewBase(viewInfo
 				UniTask val2;
 				if (survivorsRogueEvolveView.CommandIncId == 0)
 				{
-					Log.Instance.Error((ELogModule)290, (ELogAuthor)38, "[SurvivorsRogue] 界面打开时缺少CommandIncId", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)293, (ELogAuthor)38, "[SurvivorsRogue] 界面打开时缺少CommandIncId", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{

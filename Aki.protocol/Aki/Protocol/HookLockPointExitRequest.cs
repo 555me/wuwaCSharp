@@ -11,11 +11,11 @@ public sealed class HookLockPointExitRequest : IMessage<HookLockPointExitRequest
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 3;
+	public const int EntityIdFieldNumber = 13;
 
 	private long entityId_;
 
-	public const int HookLockPointExitWayFieldNumber = 4;
+	public const int HookLockPointExitWayFieldNumber = 15;
 
 	private HookLockPointExitWay hookLockPointExitWay_;
 
@@ -153,12 +153,12 @@ public sealed class HookLockPointExitRequest : IMessage<HookLockPointExitRequest
 	{
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)104);
 			output.WriteInt64(EntityId);
 		}
 		if (HookLockPointExitWay != HookLockPointExitWay.Midway)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)HookLockPointExitWay);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class HookLockPointExitRequest : IMessage<HookLockPointExitRequest
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 104u:
 				EntityId = input.ReadInt64();
 				break;
-			case 32u:
+			case 120u:
 				HookLockPointExitWay = (HookLockPointExitWay)input.ReadEnum();
 				break;
 			}

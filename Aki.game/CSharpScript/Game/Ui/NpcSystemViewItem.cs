@@ -182,7 +182,7 @@ public class NpcSystemViewItem : CommonPopViewBase
 		Nullable npcSystemBackgroundByViewName = UiCommonConfig.Instance.GetNpcSystemBackgroundByViewName(commonPopBgKey);
 		if (!npcSystemBackgroundByViewName.HasValue)
 		{
-			Log.Instance.Error((ELogModule)84, (ELogAuthor)37, "u.Ui表现表中配置了通用背景面板(CommonPopBg)为5，但是t.通用背景-Npc系统界面通用背景中没有配置对应界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)commonPopBgKey)));
+			Log.Instance.Error((ELogModule)86, (ELogAuthor)37, "u.Ui表现表中配置了通用背景面板(CommonPopBg)为5，但是t.通用背景-Npc系统界面通用背景中没有配置对应界面", new ReadOnlySpan<(string, object)>(("ViewName", (object)commonPopBgKey)));
 			return;
 		}
 		NpcSystemBackgroundConfig = npcSystemBackgroundByViewName;
@@ -271,7 +271,7 @@ public class NpcSystemViewItem : CommonPopViewBase
 	{
 		Log instance = Log.Instance;
 		(string, object) reference = ("viewName", ViewInfo?.Name);
-		instance.Info((ELogModule)84, (ELogAuthor)37, "[CloseCookRootView]当点击关闭按钮时", new ReadOnlySpan<(string, object)>(in reference));
+		instance.Info((ELogModule)86, (ELogAuthor)37, "[CloseCookRootView]当点击关闭按钮时", new ReadOnlySpan<(string, object)>(in reference));
 		if (ViewInfo != null)
 		{
 			UiManager.Instance.CloseView(ViewInfo.Name);

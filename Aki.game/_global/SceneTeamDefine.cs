@@ -2,7 +2,13 @@ using System.Collections.Generic;
 
 public static class SceneTeamDefine
 {
+	public const int SCENE_TEAM_MAX_ROLE_NUM = 4;
+
+	public const int SCENE_TEAM_MAX_MECH_NUM = 3;
+
 	public const int SCENE_TEAM_MAX_NUM = 4;
+
+	public const int SCENE_TEAM_MAX_ENTITY_NUM = 7;
 
 	public const float DATA_LAYER_CHANGE_RADIUS = 20000f;
 
@@ -68,4 +74,16 @@ public static class SceneTeamDefine
 	public const int CHANGING_ROLE_TIMEOUT = 2000;
 
 	public const int SEAMLESS_UPDATE_TEAM_TIMEOUT = 30000;
+
+	public const int AI_ROLE_RANGE_CHECK_INTERVAL = 500;
+
+	public const string AI_ROLE_OUT_OF_RANGE_DISABLE_DISTANCE_KEY = "AiRoleOutOfRangeDisableDistance";
+
+	public const string AI_ROLE_OUT_OF_RANGE_ENABLE_DISTANCE_KEY = "AiRoleOutOfRangeEnableDistance";
+
+	public const float AI_ROLE_OUT_OF_RANGE_DISABLE_DISTANCE = 35f;
+
+	public const float AI_ROLE_OUT_OF_RANGE_ENABLE_DISTANCE = 30f;
+
+	public const float METER_TO_UE_UNIT = 100f;
 }

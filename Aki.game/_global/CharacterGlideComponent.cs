@@ -9,7 +9,7 @@ using CSharpScript.Game.Module.Teleport;
 using CSharpScript.Typing;
 using UnrealEngine;
 
-public class CharacterGlideComponent : EntityComponent
+public class CharacterGlideComponent : EntityComponent, IMoveDebugToggle
 {
 	private enum ESoarUpDownState
 	{
@@ -88,6 +88,10 @@ public class CharacterGlideComponent : EntityComponent
 
 	private bool SoarBoostOnInternal;
 
+	private bool DebugLog;
+
+	private bool DebugDraw;
+
 	public bool SoarBalanceOn;
 
 	private double LastNotHitTime;
@@ -127,6 +131,8 @@ public class CharacterGlideComponent : EntityComponent
 	private static readonly Nullable XaBoostShakeTag = FNameUtil.GetDynamicFName("CharacterGlide.XaBoostShake");
 
 	private UKuroForceFeedbackEffect? XaBoostShakeAsset;
+
+	private bool HasSoarExploreIconTag;
 
 	private bool InSoarSplineMoveInternal;
 
@@ -250,6 +256,12 @@ public class CharacterGlideComponent : EntityComponent
 	public override bool NeedStartInternal => true;
 
 	public override bool NeedEndInternal => true;
+
+	public void SetMoveDebug(bool debugLog, bool debugDraw)
+	{
+		DebugLog = debugLog;
+		DebugDraw = debugDraw;
+	}
 
 	public void RefreshSoarBoost()
 	{
@@ -431,20 +443,20 @@ public class CharacterGlideComponent : EntityComponent
 
 	private void SoarMove(float deltaSeconds)
 	{
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
 		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Invalid comparison between Unknown and I4
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0062: Invalid comparison between Unknown and I4
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Invalid comparison between Unknown and I4
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005d: Invalid comparison between Unknown and I4
 		if (ActorComp == null || MoveComponent == null)
 		{
 			return;
 		}
-		_ = SoarConfigParams.DebugDraw;
+		_ = DebugLog;
 		UCharacterMovementComponent characterMovement = MoveComponent.CharacterMovement;
 		if (characterMovement == null)
 		{
@@ -499,6 +511,7 @@ public class CharacterGlideComponent : EntityComponent
 		AnimComp = ((EntityComponent)this).Entity.GetComponent<CharacterAnimationComponent>();
 		SplineMoveComp = ((EntityComponent)this).Entity.GetComponent<CharacterSplineMoveComponent>();
 		SoarConfigParams = global::SoarConfigParams.SoarConfigBase;
+		MoveComponent?.RegisterDebugToggle(this);
 		EventSystem.Instance.AddWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChanged);
 		EventSystem.Instance.AddWithTarget<ECharPositionState, ECharPositionState>(((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, OnPositionStateChanged);
 		EventSystem.Instance.AddWithTarget<float>(((EntityComponent)this).Entity, EEventName.CustomMoveGlide, ReceiveGlideEvent);
@@ -513,6 +526,7 @@ public class CharacterGlideComponent : EntityComponent
 
 	protected override bool OnEnd()
 	{
+		MoveComponent?.UnregisterDebugToggle(this);
 		EventSystem.Instance.RemoveWithTarget<ECharMoveState, ECharMoveState>(((EntityComponent)this).Entity, EEventName.CharOnUnifiedMoveStateChanged, OnMoveStateChanged);
 		EventSystem.Instance.RemoveWithTarget<ECharPositionState, ECharPositionState>(((EntityComponent)this).Entity, EEventName.CharOnPositionStateChanged, OnPositionStateChanged);
 		EventSystem.Instance.RemoveWithTarget<float>(((EntityComponent)this).Entity, EEventName.CustomMoveGlide, ReceiveGlideEvent);
@@ -563,7 +577,7 @@ public class CharacterGlideComponent : EntityComponent
 	public void EnterSoarState(string context = "CharacterGlideComponent")
 	{
 		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
-		Log.Instance.Info((ELogModule)84, (ELogAuthor)6, "EnterSoarState", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)86, (ELogAuthor)6, "EnterSoarState", new ReadOnlySpan<(string, object)>(("Entity", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		ActorComp.Actor.KuroSetMovementMode(new SetMovementModeInfo
 		{
 			Mode = (EMovementMode)6,
@@ -581,7 +595,7 @@ public class CharacterGlideComponent : EntityComponent
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Entity", ((ObjectBase)((EntityComponent)this).Entity).Id);
 		buffer[1] = ("NewMovementMode", newMovement);
-		instance.Info((ELogModule)84, (ELogAuthor)6, "ExitSoarState", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)86, (ELogAuthor)6, "ExitSoarState", (ReadOnlySpan<(string, object)>)buffer);
 		SwitchCurrentSoarType(ESoarType.Normal);
 		ActorComp.Actor.KuroSetMovementMode(new SetMovementModeInfo
 		{
@@ -621,9 +635,9 @@ public class CharacterGlideComponent : EntityComponent
 	private void SoarTurn(UCharacterMovementComponent characterMovement, float deltaSeconds)
 	{
 		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-		//IL_020e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0219: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0223: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0209: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0214: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021e: Unknown result type (might be due to invalid IL or missing references)
 		if (!MathUtils.Instance.IsNearlyZero((double)OffsetTurnAngle, (double?)null) && ActorComp != null)
 		{
 			float num = OffsetTurnAngle * (1f - (float)Math.Pow(1f - SoarConfigParams.SoarRotateLerp, deltaSeconds));
@@ -640,7 +654,7 @@ public class CharacterGlideComponent : EntityComponent
 			ActorComp.ActorQuatProxy.RotateVector(TmpVector, TmpVector2);
 			ActorComp.SetActorVelocity(TmpVector2);
 			OffsetTurnAngle -= num;
-			if (SoarConfigParams.DebugDraw)
+			if (DebugDraw)
 			{
 				TmpRotator.Set(0f, OffsetTurnAngle, 0f);
 				TmpRotator.Quaternion(TmpQuat);
@@ -662,7 +676,7 @@ public class CharacterGlideComponent : EntityComponent
 			float num2 = (float)Math.Sqrt(num);
 			float num3 = Math.Min(num2 + deltaSeconds * SoarConfigParams.SoarBoostAccel, (InSoarSplineMove && SplineMoveComp.CurrentSplineMoveParams.SoarSprintLimit > 0f) ? SplineMoveComp.CurrentSplineMoveParams.SoarSprintLimit : SoarConfigParams.SoarMaxSpeed);
 			actorVelocityProxy.Multiply((double)(num3 / num2), TmpVector);
-			_ = SoarConfigParams.DebugDraw;
+			_ = DebugLog;
 			ActorComp.SetActorVelocity(TmpVector);
 		}
 	}
@@ -704,7 +718,7 @@ public class CharacterGlideComponent : EntityComponent
 			double num5 = Math.Abs(actorVelocityProxy.Size() - (double)num2);
 			double num6 = MathUtils.Instance.RangeClamp(num5, 0.0, (double)SoarConfigParams.SoarBalanceAccelOffset, (double)SoarConfigParams.SoarBalanceAccelMin, (double)SoarConfigParams.SoarBalanceAccelMax);
 			SoarBalanceOn = true;
-			_ = SoarConfigParams.DebugDraw;
+			_ = DebugLog;
 			if (num4 > num6 * num6 * (double)deltaSeconds * (double)deltaSeconds)
 			{
 				TmpVector.MultiplyEqual(num6 * (double)deltaSeconds / (double)(float)Math.Sqrt(num4));
@@ -740,7 +754,7 @@ public class CharacterGlideComponent : EntityComponent
 			XaBoostShakeAsset = ResourceSystem.Instance.Load<UKuroForceFeedbackEffect>("/Game/Aki/Character/Role/Common/Data/GamePadShake/ABP_GamePlay/FF_BaseAnim_XA_Shake.FF_BaseAnim_XA_Shake", "js_undefined");
 			if (XaBoostShakeAsset == null)
 			{
-				Log.Instance.Warn((ELogModule)83, (ELogAuthor)104, "Failed to load XaBoostShakeAsset", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)85, (ELogAuthor)104, "Failed to load XaBoostShakeAsset", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 		}
@@ -762,7 +776,7 @@ public class CharacterGlideComponent : EntityComponent
 			float num3 = (float)Math.Atan2(y, x) * 57.29578f;
 			float num4 = MathUtils.Instance.Clamp(num2, num3 - SoarConfigParams.SoarInputNormalAngleMax, num3 + SoarConfigParams.SoarInputNormalAngleMax);
 			float num5 = MathUtils.Instance.InterpConstantTo(num4, SoarConfigParams.SoarPitchMin, deltaSeconds, SoarConfigParams.SoarNormalSpeedNoInput);
-			_ = SoarConfigParams.DebugDraw;
+			_ = DebugLog;
 			float num6 = num5 * ((float)Math.PI / 180f);
 			TmpVector.X = (float)Math.Cos(num6);
 			TmpVector.Y = 0.0;
@@ -773,9 +787,9 @@ public class CharacterGlideComponent : EntityComponent
 
 	private void UpdateSoarNormalWithInput(float deltaSeconds, UCharacterMovementComponent characterMovement, float currentSpeed)
 	{
-		//IL_02db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02dc: Unknown result type (might be due to invalid IL or missing references)
 		//IL_02e6: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f0: Unknown result type (might be due to invalid IL or missing references)
 		if (ActorComp != null)
 		{
 			float num = MathUtils.Instance.RangeClamp(currentSpeed, SoarConfigParams.SoarSpeedThresholdMin, SoarConfigParams.SoarSpeedThresholdMax, SoarConfigParams.SoarInputNormalAngleMin, SoarConfigParams.SoarInputNormalAngleMax);
@@ -786,7 +800,7 @@ public class CharacterGlideComponent : EntityComponent
 			TmpQuat.RotateVector(TmpVector2, TmpVector);
 			float num3 = (float)Math.Atan2(TmpVector.Z, TmpVector.X) * 57.29578f;
 			double num4 = (0.0 - TmpInputDirect.X) * (double)num + (double)num3;
-			_ = SoarConfigParams.DebugDraw;
+			_ = DebugLog;
 			double num5 = num4 - (double)(num2 + OffsetNormalAngle);
 			float num6 = (SoarBoostOnNormal ? SoarConfigParams.SoarBoostNormalSpeed : SoarConfigParams.SoarNormalSpeed) * deltaSeconds;
 			if (Math.Abs(num5) < (double)num6)
@@ -805,7 +819,7 @@ public class CharacterGlideComponent : EntityComponent
 			TmpVector.Y = 0.0;
 			TmpVector.Z = (float)Math.Sin(num9);
 			ActorComp.ActorQuatProxy.RotateVector(TmpVector, CurrentSoarNormal);
-			if (SoarConfigParams.DebugDraw)
+			if (DebugDraw)
 			{
 				TmpVector.X = (float)Math.Cos((num8 + OffsetNormalAngle) * ((float)Math.PI / 180f)) * 100f;
 				TmpVector.Y = 0.0;
@@ -819,15 +833,15 @@ public class CharacterGlideComponent : EntityComponent
 
 	private EMoveHitType SoarMoveNormal(float deltaSeconds, UCharacterMovementComponent characterMovement)
 	{
-		//IL_02ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_02f9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0309: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01df: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0249: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0254: Unknown result type (might be due to invalid IL or missing references)
-		//IL_025e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0244: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0259: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_030c: Unknown result type (might be due to invalid IL or missing references)
 		if (ActorComp == null)
 		{
 			return (EMoveHitType)0;
@@ -867,13 +881,16 @@ public class CharacterGlideComponent : EntityComponent
 				BalanceVelocity(characterMovement, deltaSeconds);
 			}
 		}
-		if (SoarConfigParams.DebugDraw)
+		if (DebugDraw)
 		{
 			ActorComp.ActorLocationProxy.Addition(ActorComp.ActorVelocityProxy, TmpVector);
 			UKismetSystemLibrary.D_DrawDebugArrow((UObject)(object)ActorComp.Actor, ActorComp.ActorLocation, TmpVector.ToUeVector(false), 100f, redColor, 0f, 10f);
 			CurrentSoarNormal.Multiply(100.0, TmpVector);
 			TmpVector.AdditionEqual(ActorComp.ActorLocationProxy);
 			UKismetSystemLibrary.D_DrawDebugArrow((UObject)(object)ActorComp.Actor, ActorComp.ActorLocation, TmpVector.ToUeVector(false), 100f, greenColor, 0f, 10f);
+		}
+		if (DebugLog)
+		{
 			_ = ActorComp.ActorVelocityProxy;
 		}
 		MoveComponent.GravityDirect.Multiply((double)SoarConfigParams.SoarGravityValue, TmpVector);
@@ -885,15 +902,15 @@ public class CharacterGlideComponent : EntityComponent
 		//IL_0158: Unknown result type (might be due to invalid IL or missing references)
 		//IL_015d: Unknown result type (might be due to invalid IL or missing references)
 		//IL_03e5: Unknown result type (might be due to invalid IL or missing references)
-		//IL_063e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0643: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05ac: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_05c1: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0607: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0612: Unknown result type (might be due to invalid IL or missing references)
-		//IL_061c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_066e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_05bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0602: Unknown result type (might be due to invalid IL or missing references)
+		//IL_060d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0617: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0648: Unknown result type (might be due to invalid IL or missing references)
+		//IL_064d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0678: Unknown result type (might be due to invalid IL or missing references)
 		CharacterActorComponent actorComp = ActorComp;
 		CharacterSplineMoveComponent splineMoveComp = SplineMoveComp;
 		bool flag = AnimComp?.HasKuroRootMotion ?? false;
@@ -907,7 +924,7 @@ public class CharacterGlideComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", ((ObjectBase)((EntityComponent)this).Entity).Id);
 			buffer[1] = ("SplineId", currentSplineMoveParams.Id);
-			instance.Error((ELogModule)83, (ELogAuthor)51, "[CharGlideComp][Soar] 无法获取风道轨道组件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)85, (ELogAuthor)51, "[CharGlideComp][Soar] 无法获取风道轨道组件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (flag || !flag2)
 		{
@@ -982,7 +999,7 @@ public class CharacterGlideComponent : EntityComponent
 		{
 			SoarBoost(characterMovement, deltaSeconds);
 		}
-		if (SoarConfigParams.DebugDraw)
+		if (DebugDraw)
 		{
 			Vector actorVelocityProxy2 = actorComp.ActorVelocityProxy;
 			actorComp.ActorLocationProxy.Addition(actorVelocityProxy2, TmpVector);
@@ -990,6 +1007,10 @@ public class CharacterGlideComponent : EntityComponent
 			SoarSplineTargetDirect.Multiply(100.0, TmpVector);
 			TmpVector.AdditionEqual(actorComp.ActorLocationProxy);
 			UKismetSystemLibrary.D_DrawDebugArrow((UObject)(object)actorComp.Actor, actorComp.ActorLocation, TmpVector.ToUeVector(false), 100f, blueColor, 0f, 10f);
+		}
+		if (DebugLog)
+		{
+			_ = actorComp.ActorVelocityProxy;
 		}
 		return UKuroMovementBPLibrary.KuroSoar(deltaSeconds, characterMovement, currentSplineMoveParams.SoarFriction, 0f, Vector.ZeroVector, Vector.ZeroVector, (SoarBoostOn && currentSplineMoveParams.SoarSprintLimit > 0f) ? currentSplineMoveParams.SoarSprintLimit : currentSplineMoveParams.MaxSoarSplineSpeed);
 	}
@@ -1050,17 +1071,20 @@ public class CharacterGlideComponent : EntityComponent
 
 	private void RefreshSoarExploreIcon()
 	{
-		bool flag = RouletteModel.Instance.CurrentExploreSkillId == 1015;
 		ECharPositionState positionState = ((EntityComponent)this).Entity.GetComponent<CharacterUnifiedStateComponent>().PositionState;
-		if (!flag || positionState != ECharPositionState.Ground)
+		int num = RouletteModel.Instance.ResolveExploreSkillId(RouletteModel.Instance.CurrentExploreSkillId);
+		bool flag = positionState == ECharPositionState.Ground && num == 1015;
+		if (HasSoarExploreIconTag != flag)
 		{
-			TagComponent?.RemoveTag(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"]);
-			return;
-		}
-		BaseTagComponent? tagComponent = TagComponent;
-		if (tagComponent == null || !tagComponent.HasTag(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"]))
-		{
-			TagComponent?.AddTag(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"]);
+			HasSoarExploreIconTag = flag;
+			if (flag)
+			{
+				TagComponent?.AddTag(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"]);
+			}
+			else
+			{
+				TagComponent?.RemoveTag(GameplayTagDefine.EGameplayTagId["角色.Common.探索技能.弹射翱翔"]);
+			}
 		}
 	}
 
@@ -1138,6 +1162,8 @@ public class CharacterGlideComponent : EntityComponent
 		SoarBoostOnNormal = characterGlideComponent.SoarBoostOnNormal;
 		SoarBoostOnSpec = characterGlideComponent.SoarBoostOnSpec;
 		SoarBoostOnInternal = characterGlideComponent.SoarBoostOnInternal;
+		DebugLog = characterGlideComponent.DebugLog;
+		DebugDraw = characterGlideComponent.DebugDraw;
 		SoarBalanceOn = characterGlideComponent.SoarBalanceOn;
 		LastNotHitTime = characterGlideComponent.LastNotHitTime;
 		if (characterGlideComponent.SoarConfigParams == null)
@@ -1171,6 +1197,7 @@ public class CharacterGlideComponent : EntityComponent
 		{
 			return false;
 		}
+		HasSoarExploreIconTag = characterGlideComponent.HasSoarExploreIconTag;
 		InSoarSplineMoveInternal = characterGlideComponent.InSoarSplineMoveInternal;
 		JustEnterSoarSplineMove = characterGlideComponent.JustEnterSoarSplineMove;
 		if (characterGlideComponent.SoarSplineTargetDirect != null && !((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)SoarSplineTargetDirect), "SoarSplineTargetDirect"))

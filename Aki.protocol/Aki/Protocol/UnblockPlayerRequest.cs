@@ -11,7 +11,7 @@ public sealed class UnblockPlayerRequest : IMessage<UnblockPlayerRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 6;
+	public const int IdFieldNumber = 13;
 
 	private int id_;
 
@@ -126,7 +126,7 @@ public sealed class UnblockPlayerRequest : IMessage<UnblockPlayerRequest>, IMess
 	{
 		if (Id != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(Id);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class UnblockPlayerRequest : IMessage<UnblockPlayerRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 104)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

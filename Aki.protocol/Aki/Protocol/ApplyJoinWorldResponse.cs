@@ -13,13 +13,13 @@ public sealed class ApplyJoinWorldResponse : IMessage<ApplyJoinWorldResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 15;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 3;
+	public const int ErrorParamsFieldNumber = 13;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(26u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(106u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
@@ -145,7 +145,7 @@ public sealed class ApplyJoinWorldResponse : IMessage<ApplyJoinWorldResponse>, I
 		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class ApplyJoinWorldResponse : IMessage<ApplyJoinWorldResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 106u:
 				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
 				break;
-			case 64u:
+			case 120u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}

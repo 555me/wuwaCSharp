@@ -13,7 +13,7 @@ public sealed class GiantMaxLevelDeliveryItemRequest : IMessage<GiantMaxLevelDel
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GiantEcoTypeFieldNumber = 1;
+	public const int GiantEcoTypeFieldNumber = 15;
 
 	private GiantEcoNetType giantEcoType_;
 
@@ -142,12 +142,12 @@ public sealed class GiantMaxLevelDeliveryItemRequest : IMessage<GiantMaxLevelDel
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		itemInfos_.WriteTo(ref output, _map_itemInfos_codec);
 		if (GiantEcoType != GiantEcoNetType.Fire)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)GiantEcoType);
 		}
-		itemInfos_.WriteTo(ref output, _map_itemInfos_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class GiantMaxLevelDeliveryItemRequest : IMessage<GiantMaxLevelDel
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
-				GiantEcoType = (GiantEcoNetType)input.ReadEnum();
-				break;
 			case 74u:
 				itemInfos_.AddEntriesFrom(ref input, _map_itemInfos_codec);
+				break;
+			case 120u:
+				GiantEcoType = (GiantEcoNetType)input.ReadEnum();
 				break;
 			}
 		}

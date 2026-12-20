@@ -14,7 +14,7 @@ public class ActivityScratchTicketConfig : ConfigBase
 		Nullable config = ConfigScratchCardActivityReById.GetConfig(activityId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "ScratchCardActivityRe读表失败", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
+			Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "ScratchCardActivityRe读表失败", new ReadOnlySpan<(string, object)>(("activityId", (object)activityId)));
 		}
 		return config;
 	}
@@ -24,7 +24,7 @@ public class ActivityScratchTicketConfig : ConfigBase
 		Nullable config = ConfigScratchCardRoundReByRoundId.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "ScratchCardRoundRe读表失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "ScratchCardRoundRe读表失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -34,7 +34,7 @@ public class ActivityScratchTicketConfig : ConfigBase
 		Nullable config = ConfigScratchCardRewardReById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "ScratchCardRewardRe读表失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "ScratchCardRewardRe读表失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}
@@ -44,7 +44,7 @@ public class ActivityScratchTicketConfig : ConfigBase
 		IReadOnlyList<ScratchCardRewardRe> configList = ConfigScratchCardRewardReByType.GetConfigList(roundId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "ScratchCardRewardRe读表失败", new ReadOnlySpan<(string, object)>(("roundId", (object)roundId)));
+			Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "ScratchCardRewardRe读表失败", new ReadOnlySpan<(string, object)>(("roundId", (object)roundId)));
 		}
 		return configList;
 	}
@@ -54,7 +54,7 @@ public class ActivityScratchTicketConfig : ConfigBase
 		Nullable config = ConfigScratchCardTimesReByTaskId.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)244, (ELogAuthor)59, "ScratchCardTimesRe读表失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)247, (ELogAuthor)59, "ScratchCardTimesRe读表失败", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config;
 	}

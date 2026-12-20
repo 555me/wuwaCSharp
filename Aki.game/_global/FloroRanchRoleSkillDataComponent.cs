@@ -14,7 +14,7 @@ public class FloroRanchRoleSkillDataComponent : FloroRanchEntityDataBaseComponen
 	{
 		if (entityData.SKillData == null)
 		{
-			Log.Instance.Error((ELogModule)246, (ELogAuthor)59, GetType().Name + " RefreshEntityData failed, SkillData is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)249, (ELogAuthor)59, GetType().Name + " RefreshEntityData failed, SkillData is undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SkillData = FloroRanchModel.Instance.GetFloroRanchSkillData(entityData.SKillData.SkillId);

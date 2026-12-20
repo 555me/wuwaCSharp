@@ -43,7 +43,7 @@ public class PhantomArenaPassiveSkillTriggerLogic : ISkillInteractMainInterface
 				Awaiter<EPhantomArenaSkillInteractExecuteResult> val;
 				if (num != 0)
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "触发被动技能选择", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "触发被动技能选择", default(ReadOnlySpan<(string, object)>));
 					val = PhantomArenaSkillInteractFactory.GetSkillInteract((int)phantomArenaPassiveSkillTriggerLogic.Data.InteractType).Execute(phantomArenaPassiveSkillTriggerLogic.ViewProxy, phantomArenaPassiveSkillTriggerLogic).GetAwaiter();
 					if (!val.IsCompleted)
 					{

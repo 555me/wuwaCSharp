@@ -90,7 +90,7 @@ public class SolarSchoolSaveView : UiViewBase
 					}
 					goto IL_0102;
 				}
-				Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存读档界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存读档界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 				solarSchoolSaveView.CloseSelf();
 				goto end_IL_000e;
 				IL_0102:
@@ -247,7 +247,7 @@ public class SolarSchoolSaveView : UiViewBase
 		SolarSchoolActivityData activityData = SolarSchoolModel.Instance.GetActivityData(ActivityId);
 		if (activityData == null)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存读档界面刷新失败：取不到活动数据", new ReadOnlySpan<(string, object)>(("activityId", (object)ActivityId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存读档界面刷新失败：取不到活动数据", new ReadOnlySpan<(string, object)>(("activityId", (object)ActivityId)));
 			return;
 		}
 		int saveSlotCount = SolarSchoolConfig.Instance.GetSaveSlotCount(ActivityId);
@@ -324,7 +324,7 @@ public class SolarSchoolSaveView : UiViewBase
 		confirmBoxDataNew.FunctionMap[2] = onConfirm;
 		if (!ConfirmBoxController.Instance.ShowConfirmBoxNew(confirmBoxDataNew))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 存读档确认框弹出失败，检查 ConfirmBox 配表", new ReadOnlySpan<(string, object)>(("configId", (object)(int)configId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 存读档确认框弹出失败，检查 ConfirmBox 配表", new ReadOnlySpan<(string, object)>(("configId", (object)(int)configId)));
 		}
 	}
 

@@ -95,7 +95,7 @@ public class HonamiStoryBackpackValueCountItem : UiPanelBase
 	{
 		if (value < 0)
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "Controller value calculate Error", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "Controller value calculate Error", default(ReadOnlySpan<(string, object)>));
 		}
 		UUIText? text = GetText(2);
 		if (text != null)

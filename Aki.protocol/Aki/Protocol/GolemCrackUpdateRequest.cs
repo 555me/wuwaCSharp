@@ -11,11 +11,11 @@ public sealed class GolemCrackUpdateRequest : IMessage<GolemCrackUpdateRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 7;
+	public const int ActivityIdFieldNumber = 13;
 
 	private int activityId_;
 
-	public const int GolemCrackLevelInfoFieldNumber = 11;
+	public const int GolemCrackLevelInfoFieldNumber = 2;
 
 	private GolemCrackLevelInfo golemCrackLevelInfo_;
 
@@ -151,15 +151,15 @@ public sealed class GolemCrackUpdateRequest : IMessage<GolemCrackUpdateRequest>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ActivityId != 0)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteInt32(ActivityId);
-		}
 		if (golemCrackLevelInfo_ != null)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)GolemCrackLevelInfo);
+		}
+		if (ActivityId != 0)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class GolemCrackUpdateRequest : IMessage<GolemCrackUpdateRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 56u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 90u:
+			case 18u:
 				if (golemCrackLevelInfo_ == null)
 				{
 					GolemCrackLevelInfo = new GolemCrackLevelInfo();
 				}
 				input.ReadMessage((IMessage)(object)GolemCrackLevelInfo);
+				break;
+			case 104u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

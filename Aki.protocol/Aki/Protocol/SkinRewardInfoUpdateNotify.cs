@@ -11,7 +11,7 @@ public sealed class SkinRewardInfoUpdateNotify : IMessage<SkinRewardInfoUpdateNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardInfoFieldNumber = 14;
+	public const int RewardInfoFieldNumber = 8;
 
 	private SkinRewardActivityRewardInfo rewardInfo_;
 
@@ -126,7 +126,7 @@ public sealed class SkinRewardInfoUpdateNotify : IMessage<SkinRewardInfoUpdateNo
 	{
 		if (rewardInfo_ != null)
 		{
-			output.WriteRawTag((byte)114);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)RewardInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class SkinRewardInfoUpdateNotify : IMessage<SkinRewardInfoUpdateNo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 114)
+			if (num != 66)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

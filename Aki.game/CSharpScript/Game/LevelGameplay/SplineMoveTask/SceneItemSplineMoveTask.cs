@@ -85,7 +85,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", sceneItemSplineMoveTask.EntityHandle.Id);
 			buffer[1] = ("SplineId", sceneItemSplineMoveTask.SplineId);
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTask.Create] 同时开启样条移动协议同步和移动同步可能会发生冲突，关闭移动同步", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTask.Create] 同时开启样条移动协议同步和移动同步可能会发生冲突，关闭移动同步", (ReadOnlySpan<(string, object)>)buffer);
 			sceneItemSplineMoveTask.EnableMovementSync = false;
 		}
 		if (sceneItemSplineMoveTask.EnableMoveToStartPoint && sceneItemSplineMoveTask.EnableSplineMoveSync)
@@ -94,7 +94,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityId", sceneItemSplineMoveTask.EntityHandle.Id);
 			buffer2[1] = ("SplineId", sceneItemSplineMoveTask.SplineId);
-			instance2.Warn((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTask.Create] 开启缓动到样条起点后无法支持样条移动协议同步，关闭缓动到样条起点", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTask.Create] 开启缓动到样条起点后无法支持样条移动协议同步，关闭缓动到样条起点", (ReadOnlySpan<(string, object)>)buffer2);
 			sceneItemSplineMoveTask.EnableMoveToStartPoint = false;
 		}
 		return sceneItemSplineMoveTask;
@@ -103,7 +103,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 	public bool CheckSplineMoveConfigEqual(ISceneItemSplineMoveConfig otherConfig)
 	{
 		ISceneItemSplineMoveConfig splineMoveConfig = SplineMoveConfig;
-		if (splineMoveConfig.MoveCount != otherConfig.MoveCount || splineMoveConfig.IsClosedLoop != otherConfig.IsClosedLoop || splineMoveConfig.IsLookDir != otherConfig.IsLookDir || !IsSameSegment(splineMoveConfig.GlobalConfig, otherConfig.GlobalConfig) || !IsSameRange(splineMoveConfig.SplineMoveRange, otherConfig.SplineMoveRange))
+		if (splineMoveConfig.MoveCount != otherConfig.MoveCount || splineMoveConfig.IsClosedLoop != otherConfig.IsClosedLoop || splineMoveConfig.IsLookDir != otherConfig.IsLookDir || splineMoveConfig.EnableSplineMoveSmoothing != otherConfig.EnableSplineMoveSmoothing || (splineMoveConfig.EnableSplineMoveSmoothing && !splineMoveConfig.ObjectLength.Equals(otherConfig.ObjectLength)) || !IsSameSegment(splineMoveConfig.GlobalConfig, otherConfig.GlobalConfig) || !IsSameRange(splineMoveConfig.SplineMoveRange, otherConfig.SplineMoveRange))
 		{
 			return false;
 		}
@@ -207,7 +207,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 		SceneItemMoveComponent sceneItemMoveComponent = ((entity != null) ? ((Entity)entity).GetComponent<SceneItemMoveComponent>() : null);
 		if (sceneItemMoveComponent == null || !((EntityComponent)sceneItemMoveComponent).Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[SceneItemSplineMoveTask.OnStartTask] 实体SceneItemMoveComponent not valid", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityHandle.Id)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[SceneItemSplineMoveTask.OnStartTask] 实体SceneItemMoveComponent not valid", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityHandle.Id)));
 			EndTask(success: false);
 			return;
 		}
@@ -397,7 +397,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("EntityId", EntityHandle.Id);
 			buffer[1] = ("SplineId", SplineId);
-			instance.Warn((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTask.InitSplineData] 无法找到Spline EntityData", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTask.InitSplineData] 无法找到Spline EntityData", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		SplineComponent component = TdUtils.GetComponent<SplineComponent>(((IEntityBase)val).ComponentsData, (EConfigComponent)98);
@@ -407,7 +407,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("EntityId", EntityHandle.Id);
 			buffer2[1] = ("SplineId", SplineId);
-			instance2.Warn((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTask.InitSplineData] 无法找到SplineComponent配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTask.InitSplineData] 无法找到SplineComponent配置", (ReadOnlySpan<(string, object)>)buffer2);
 			return false;
 		}
 		ISplineType option = component.Option;
@@ -421,7 +421,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("EntityId", EntityHandle.Id);
 				buffer3[1] = ("SplineId", SplineId);
-				instance3.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTask.InitSplineData] SplineComp配置类型不是Patrol或ContinuesVariableSpeedMovement", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTask.InitSplineData] SplineComp配置类型不是Patrol或ContinuesVariableSpeedMovement", (ReadOnlySpan<(string, object)>)buffer3);
 				return false;
 			}
 			SplineData = OneOf<IContinuesVariableSpeedMovementSpline, IPatrolSpline>.op_Implicit(val3);
@@ -438,7 +438,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer4 = default;
 			buffer4[0] = ("EntityId", EntityHandle.Id);
 			buffer4[1] = ("SplineId", SplineId);
-			instance4.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTask.InitSplineData] 获取的spline actor非法", (ReadOnlySpan<(string, object)>)buffer4);
+			instance4.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTask.InitSplineData] 获取的spline actor非法", (ReadOnlySpan<(string, object)>)buffer4);
 			return false;
 		}
 		ITransform transform = val.Transform;
@@ -519,7 +519,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 		SceneItemMoveComponent sceneItemMoveComponent = moveComp;
 		if (sceneItemMoveComponent == null || !((EntityComponent)sceneItemMoveComponent).Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[SceneItemSplineMoveTask.LoadAssetAndStartMove] 实体SceneItemMoveComponent not valid", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityHandle.Id)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[SceneItemSplineMoveTask.LoadAssetAndStartMove] 实体SceneItemMoveComponent not valid", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityHandle.Id)));
 			EndTask(success: false);
 			return;
 		}
@@ -629,14 +629,14 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 		SceneItemMoveComponent component = ((Entity)EntityHandle.Entity).GetComponent<SceneItemMoveComponent>();
 		if (component == null || !((EntityComponent)component).Valid)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)32, "[SceneItemSplineMoveTask.StartMoveWithSpline] 实体SceneItemMoveComponent not valid", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityHandle.Id)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)32, "[SceneItemSplineMoveTask.StartMoveWithSpline] 实体SceneItemMoveComponent not valid", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityHandle.Id)));
 			EndTask(success: false);
 			return;
 		}
 		SceneItemMoveComponent.SceneItemSplineMoveAtConstantTimeParam sceneItemSplineMoveAtConstantTimeParam = CreateSplineMoveParam(SplineComp, SplineMoveConfig, SplineMoveRuntimeData);
 		if (sceneItemSplineMoveAtConstantTimeParam == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 创建SplineMoveParam失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityHandle.Id)));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 创建SplineMoveParam失败", new ReadOnlySpan<(string, object)>(("EntityId", (object)EntityHandle.Id)));
 			EndTask(success: false);
 			return;
 		}
@@ -653,7 +653,7 @@ public class SceneItemSplineMoveTask : SplineMoveTaskBase
 			buffer[0] = ("EntityId", EntityHandle.Id);
 			buffer[1] = ("PbDataId]", EntityHandle.PbDataId);
 			buffer[2] = ("MoveParam", sceneItemSplineMoveAtConstantTimeParam);
-			instance.Error((ELogModule)74, (ELogAuthor)40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)76, (ELogAuthor)40, "[SceneItemSplineMoveTask.StartMoveWithSpline] 样条移动开始失败", (ReadOnlySpan<(string, object)>)buffer);
 			EndTask(success: false);
 		}
 		else

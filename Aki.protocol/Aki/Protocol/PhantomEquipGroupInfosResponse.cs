@@ -17,13 +17,13 @@ public sealed class PhantomEquipGroupInfosResponse : IMessage<PhantomEquipGroupI
 
 	private ErrorCode errorCode_;
 
-	public const int PhantomEquipGroupInfosFieldNumber = 7;
+	public const int PhantomEquipGroupInfosFieldNumber = 6;
 
-	private static readonly FieldCodec<PhantomEquipGroupInfo> _repeated_phantomEquipGroupInfos_codec = FieldCodec.ForMessage<PhantomEquipGroupInfo>(58u, PhantomEquipGroupInfo.Parser);
+	private static readonly FieldCodec<PhantomEquipGroupInfo> _repeated_phantomEquipGroupInfos_codec = FieldCodec.ForMessage<PhantomEquipGroupInfo>(50u, PhantomEquipGroupInfo.Parser);
 
 	private readonly RepeatedField<PhantomEquipGroupInfo> phantomEquipGroupInfos_ = new RepeatedField<PhantomEquipGroupInfo>();
 
-	public const int IsOldDataFieldNumber = 6;
+	public const int IsOldDataFieldNumber = 3;
 
 	private bool isOldData_;
 
@@ -169,15 +169,15 @@ public sealed class PhantomEquipGroupInfosResponse : IMessage<PhantomEquipGroupI
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (IsOldData)
+		{
+			output.WriteRawTag((byte)24);
+			output.WriteBool(IsOldData);
+		}
 		if (ErrorCode != ErrorCode.Success)
 		{
 			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (IsOldData)
-		{
-			output.WriteRawTag((byte)48);
-			output.WriteBool(IsOldData);
 		}
 		phantomEquipGroupInfos_.WriteTo(ref output, _repeated_phantomEquipGroupInfos_codec);
 		if (_unknownFields != null)
@@ -245,13 +245,13 @@ public sealed class PhantomEquipGroupInfosResponse : IMessage<PhantomEquipGroupI
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 24u:
+				IsOldData = input.ReadBool();
+				break;
 			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 48u:
-				IsOldData = input.ReadBool();
-				break;
-			case 58u:
+			case 50u:
 				phantomEquipGroupInfos_.AddEntriesFrom(ref input, _repeated_phantomEquipGroupInfos_codec);
 				break;
 			}

@@ -101,7 +101,7 @@ public class SolarSchoolLocationData
 				ref(string, object) reference = ref buffer[1];
 				value = location.Value;
 				reference = ("conditionGroupId", value.ConditionGroupId);
-				instance2.Error((ELogModule)352, (ELogAuthor)59, "[SolarSchool] 地点注册解锁监听失败，请检查条件是否可监听及条件构建日志", (ReadOnlySpan<(string, object)>)buffer);
+				instance2.Error((ELogModule)355, (ELogAuthor)59, "[SolarSchool] 地点注册解锁监听失败，请检查条件是否可监听及条件构建日志", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{

@@ -88,6 +88,11 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 		CombatValDecayBeginNotify = 86,
 		SquadPropChangedNotify = 87,
 		DamageShowNotify = 88,
+		BuffRecordDamageInfoUpdateNotify = 89,
+		BuffRecordTotalInfoNotify = 90,
+		AiTakeControlNotify = 91,
+		ActivateLimitResourceNotify = 92,
+		BattleNetEventNotify = 93,
 		CombatDataMaxNotify = 100
 	}
 
@@ -246,6 +251,16 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 	public const int SquadPropChangedNotifyFieldNumber = 87;
 
 	public const int DamageShowNotifyFieldNumber = 88;
+
+	public const int BuffRecordDamageInfoUpdateNotifyFieldNumber = 89;
+
+	public const int BuffRecordTotalInfoNotifyFieldNumber = 90;
+
+	public const int AiTakeControlNotifyFieldNumber = 91;
+
+	public const int ActivateLimitResourceNotifyFieldNumber = 92;
+
+	public const int BattleNetEventNotifyFieldNumber = 93;
 
 	public const int CombatDataMaxNotifyFieldNumber = 100;
 
@@ -1702,6 +1717,101 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
+	public BuffRecordDamageInfoUpdateNotify BuffRecordDamageInfoUpdateNotify
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.BuffRecordDamageInfoUpdateNotify)
+			{
+				return null;
+			}
+			return (BuffRecordDamageInfoUpdateNotify)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.BuffRecordDamageInfoUpdateNotify : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public BuffRecordTotalInfoNotify BuffRecordTotalInfoNotify
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.BuffRecordTotalInfoNotify)
+			{
+				return null;
+			}
+			return (BuffRecordTotalInfoNotify)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.BuffRecordTotalInfoNotify : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public AiTakeControlNotify AiTakeControlNotify
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.AiTakeControlNotify)
+			{
+				return null;
+			}
+			return (AiTakeControlNotify)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.AiTakeControlNotify : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public ActivateLimitResourceNotify ActivateLimitResourceNotify
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.ActivateLimitResourceNotify)
+			{
+				return null;
+			}
+			return (ActivateLimitResourceNotify)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.ActivateLimitResourceNotify : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public BattleNetEventNotify BattleNetEventNotify
+	{
+		get
+		{
+			if (messageCase_ != MessageOneofCase.BattleNetEventNotify)
+			{
+				return null;
+			}
+			return (BattleNetEventNotify)message_;
+		}
+		set
+		{
+			message_ = value;
+			messageCase_ = ((value != null) ? MessageOneofCase.BattleNetEventNotify : MessageOneofCase.None);
+		}
+	}
+
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
 	public CombatDataMaxNotify CombatDataMaxNotify
 	{
 		get
@@ -1966,6 +2076,21 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 			break;
 		case MessageOneofCase.DamageShowNotify:
 			DamageShowNotify = other.DamageShowNotify.Clone();
+			break;
+		case MessageOneofCase.BuffRecordDamageInfoUpdateNotify:
+			BuffRecordDamageInfoUpdateNotify = other.BuffRecordDamageInfoUpdateNotify.Clone();
+			break;
+		case MessageOneofCase.BuffRecordTotalInfoNotify:
+			BuffRecordTotalInfoNotify = other.BuffRecordTotalInfoNotify.Clone();
+			break;
+		case MessageOneofCase.AiTakeControlNotify:
+			AiTakeControlNotify = other.AiTakeControlNotify.Clone();
+			break;
+		case MessageOneofCase.ActivateLimitResourceNotify:
+			ActivateLimitResourceNotify = other.ActivateLimitResourceNotify.Clone();
+			break;
+		case MessageOneofCase.BattleNetEventNotify:
+			BattleNetEventNotify = other.BattleNetEventNotify.Clone();
 			break;
 		case MessageOneofCase.CombatDataMaxNotify:
 			CombatDataMaxNotify = other.CombatDataMaxNotify.Clone();
@@ -2312,6 +2437,26 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 		{
 			return false;
 		}
+		if (!object.Equals(BuffRecordDamageInfoUpdateNotify, other.BuffRecordDamageInfoUpdateNotify))
+		{
+			return false;
+		}
+		if (!object.Equals(BuffRecordTotalInfoNotify, other.BuffRecordTotalInfoNotify))
+		{
+			return false;
+		}
+		if (!object.Equals(AiTakeControlNotify, other.AiTakeControlNotify))
+		{
+			return false;
+		}
+		if (!object.Equals(ActivateLimitResourceNotify, other.ActivateLimitResourceNotify))
+		{
+			return false;
+		}
+		if (!object.Equals(BattleNetEventNotify, other.BattleNetEventNotify))
+		{
+			return false;
+		}
 		if (!object.Equals(CombatDataMaxNotify, other.CombatDataMaxNotify))
 		{
 			return false;
@@ -2631,6 +2776,26 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 		if (messageCase_ == MessageOneofCase.DamageShowNotify)
 		{
 			num ^= DamageShowNotify.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.BuffRecordDamageInfoUpdateNotify)
+		{
+			num ^= BuffRecordDamageInfoUpdateNotify.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.BuffRecordTotalInfoNotify)
+		{
+			num ^= BuffRecordTotalInfoNotify.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.AiTakeControlNotify)
+		{
+			num ^= AiTakeControlNotify.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.ActivateLimitResourceNotify)
+		{
+			num ^= ActivateLimitResourceNotify.GetHashCode();
+		}
+		if (messageCase_ == MessageOneofCase.BattleNetEventNotify)
+		{
+			num ^= BattleNetEventNotify.GetHashCode();
 		}
 		if (messageCase_ == MessageOneofCase.CombatDataMaxNotify)
 		{
@@ -3042,6 +3207,31 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 			output.WriteRawTag((byte)194, (byte)5);
 			output.WriteMessage((IMessage)(object)DamageShowNotify);
 		}
+		if (messageCase_ == MessageOneofCase.BuffRecordDamageInfoUpdateNotify)
+		{
+			output.WriteRawTag((byte)202, (byte)5);
+			output.WriteMessage((IMessage)(object)BuffRecordDamageInfoUpdateNotify);
+		}
+		if (messageCase_ == MessageOneofCase.BuffRecordTotalInfoNotify)
+		{
+			output.WriteRawTag((byte)210, (byte)5);
+			output.WriteMessage((IMessage)(object)BuffRecordTotalInfoNotify);
+		}
+		if (messageCase_ == MessageOneofCase.AiTakeControlNotify)
+		{
+			output.WriteRawTag((byte)218, (byte)5);
+			output.WriteMessage((IMessage)(object)AiTakeControlNotify);
+		}
+		if (messageCase_ == MessageOneofCase.ActivateLimitResourceNotify)
+		{
+			output.WriteRawTag((byte)226, (byte)5);
+			output.WriteMessage((IMessage)(object)ActivateLimitResourceNotify);
+		}
+		if (messageCase_ == MessageOneofCase.BattleNetEventNotify)
+		{
+			output.WriteRawTag((byte)234, (byte)5);
+			output.WriteMessage((IMessage)(object)BattleNetEventNotify);
+		}
 		if (messageCase_ == MessageOneofCase.CombatDataMaxNotify)
 		{
 			output.WriteRawTag((byte)162, (byte)6);
@@ -3361,6 +3551,26 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 		if (messageCase_ == MessageOneofCase.DamageShowNotify)
 		{
 			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)DamageShowNotify);
+		}
+		if (messageCase_ == MessageOneofCase.BuffRecordDamageInfoUpdateNotify)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)BuffRecordDamageInfoUpdateNotify);
+		}
+		if (messageCase_ == MessageOneofCase.BuffRecordTotalInfoNotify)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)BuffRecordTotalInfoNotify);
+		}
+		if (messageCase_ == MessageOneofCase.AiTakeControlNotify)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)AiTakeControlNotify);
+		}
+		if (messageCase_ == MessageOneofCase.ActivateLimitResourceNotify)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)ActivateLimitResourceNotify);
+		}
+		if (messageCase_ == MessageOneofCase.BattleNetEventNotify)
+		{
+			num += 2 + CodedOutputStream.ComputeMessageSize((IMessage)(object)BattleNetEventNotify);
 		}
 		if (messageCase_ == MessageOneofCase.CombatDataMaxNotify)
 		{
@@ -3915,6 +4125,41 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 				DamageShowNotify = new DamageShowNotify();
 			}
 			DamageShowNotify.MergeFrom(other.DamageShowNotify);
+			break;
+		case MessageOneofCase.BuffRecordDamageInfoUpdateNotify:
+			if (BuffRecordDamageInfoUpdateNotify == null)
+			{
+				BuffRecordDamageInfoUpdateNotify = new BuffRecordDamageInfoUpdateNotify();
+			}
+			BuffRecordDamageInfoUpdateNotify.MergeFrom(other.BuffRecordDamageInfoUpdateNotify);
+			break;
+		case MessageOneofCase.BuffRecordTotalInfoNotify:
+			if (BuffRecordTotalInfoNotify == null)
+			{
+				BuffRecordTotalInfoNotify = new BuffRecordTotalInfoNotify();
+			}
+			BuffRecordTotalInfoNotify.MergeFrom(other.BuffRecordTotalInfoNotify);
+			break;
+		case MessageOneofCase.AiTakeControlNotify:
+			if (AiTakeControlNotify == null)
+			{
+				AiTakeControlNotify = new AiTakeControlNotify();
+			}
+			AiTakeControlNotify.MergeFrom(other.AiTakeControlNotify);
+			break;
+		case MessageOneofCase.ActivateLimitResourceNotify:
+			if (ActivateLimitResourceNotify == null)
+			{
+				ActivateLimitResourceNotify = new ActivateLimitResourceNotify();
+			}
+			ActivateLimitResourceNotify.MergeFrom(other.ActivateLimitResourceNotify);
+			break;
+		case MessageOneofCase.BattleNetEventNotify:
+			if (BattleNetEventNotify == null)
+			{
+				BattleNetEventNotify = new BattleNetEventNotify();
+			}
+			BattleNetEventNotify.MergeFrom(other.BattleNetEventNotify);
 			break;
 		case MessageOneofCase.CombatDataMaxNotify:
 			if (CombatDataMaxNotify == null)
@@ -4776,6 +5021,61 @@ public sealed class CombatNotifyData : IMessage<CombatNotifyData>, IMessage, IEq
 				}
 				input.ReadMessage((IMessage)(object)damageShowNotify);
 				DamageShowNotify = damageShowNotify;
+				break;
+			}
+			case 714u:
+			{
+				BuffRecordDamageInfoUpdateNotify buffRecordDamageInfoUpdateNotify = new BuffRecordDamageInfoUpdateNotify();
+				if (messageCase_ == MessageOneofCase.BuffRecordDamageInfoUpdateNotify)
+				{
+					buffRecordDamageInfoUpdateNotify.MergeFrom(BuffRecordDamageInfoUpdateNotify);
+				}
+				input.ReadMessage((IMessage)(object)buffRecordDamageInfoUpdateNotify);
+				BuffRecordDamageInfoUpdateNotify = buffRecordDamageInfoUpdateNotify;
+				break;
+			}
+			case 722u:
+			{
+				BuffRecordTotalInfoNotify buffRecordTotalInfoNotify = new BuffRecordTotalInfoNotify();
+				if (messageCase_ == MessageOneofCase.BuffRecordTotalInfoNotify)
+				{
+					buffRecordTotalInfoNotify.MergeFrom(BuffRecordTotalInfoNotify);
+				}
+				input.ReadMessage((IMessage)(object)buffRecordTotalInfoNotify);
+				BuffRecordTotalInfoNotify = buffRecordTotalInfoNotify;
+				break;
+			}
+			case 730u:
+			{
+				AiTakeControlNotify aiTakeControlNotify = new AiTakeControlNotify();
+				if (messageCase_ == MessageOneofCase.AiTakeControlNotify)
+				{
+					aiTakeControlNotify.MergeFrom(AiTakeControlNotify);
+				}
+				input.ReadMessage((IMessage)(object)aiTakeControlNotify);
+				AiTakeControlNotify = aiTakeControlNotify;
+				break;
+			}
+			case 738u:
+			{
+				ActivateLimitResourceNotify activateLimitResourceNotify = new ActivateLimitResourceNotify();
+				if (messageCase_ == MessageOneofCase.ActivateLimitResourceNotify)
+				{
+					activateLimitResourceNotify.MergeFrom(ActivateLimitResourceNotify);
+				}
+				input.ReadMessage((IMessage)(object)activateLimitResourceNotify);
+				ActivateLimitResourceNotify = activateLimitResourceNotify;
+				break;
+			}
+			case 746u:
+			{
+				BattleNetEventNotify battleNetEventNotify = new BattleNetEventNotify();
+				if (messageCase_ == MessageOneofCase.BattleNetEventNotify)
+				{
+					battleNetEventNotify.MergeFrom(BattleNetEventNotify);
+				}
+				input.ReadMessage((IMessage)(object)battleNetEventNotify);
+				BattleNetEventNotify = battleNetEventNotify;
 				break;
 			}
 			case 802u:

@@ -23,7 +23,7 @@ public readonly struct FString : IEqualityOperators<FString, FString, bool>, IEq
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	public unsafe static extern FString* Alloc(in FCSharpStringView Src);
 
-	public unsafe static FString AllocTemp(string Src)
+	public unsafe static FString AllocTemp(string? Src)
 	{
 		FString result = default;
 		CopyFrom(&result, Src);

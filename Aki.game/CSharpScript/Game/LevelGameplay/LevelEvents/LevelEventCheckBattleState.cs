@@ -37,14 +37,14 @@ public class LevelEventCheckBattleState : LevelEventBase
 		WaitBattleCondition val = (WaitBattleCondition)(object)((inParams is WaitBattleCondition) ? inParams : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)34, "参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)34, "参数不合法", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 			return;
 		}
 		StateOption = val.StateOption;
 		if (StateOption == null || StateOption.TagOption == null)
 		{
-			Log.Instance.Error((ELogModule)119, (ELogAuthor)34, "StateOption不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)122, (ELogAuthor)34, "StateOption不合法", default(ReadOnlySpan<(string, object)>));
 			FinishExecute(value: false);
 		}
 		else
@@ -96,7 +96,7 @@ public class LevelEventCheckBattleState : LevelEventBase
 		EntityHandle? entityHandle = EntityHandle;
 		if (entityHandle == null || !entityHandle.Valid)
 		{
-			Log.Instance.Info((ELogModule)119, (ELogAuthor)34, "目标实体不存在，action视为执行成功", new ReadOnlySpan<(string, object)>(("EntityId", (object)StateOption.EntityId)));
+			Log.Instance.Info((ELogModule)122, (ELogAuthor)34, "目标实体不存在，action视为执行成功", new ReadOnlySpan<(string, object)>(("EntityId", (object)StateOption.EntityId)));
 			return true;
 		}
 		string text = EDetectBattleTagTypeExtensions.ToEnumString(((IDetectBattleTagType)BattleOption).Type);

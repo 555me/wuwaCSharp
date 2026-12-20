@@ -47,11 +47,6 @@ public struct IRedNameMonsterTip : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRedNameMonsterTip GetRootAsIRedNameMonsterTip(ByteBuffer _bb)
 	{
 		return GetRootAsIRedNameMonsterTip(_bb, default);
@@ -73,67 +68,5 @@ public struct IRedNameMonsterTip : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRedNameMonsterTip> CreateIRedNameMonsterTip(FlatBufferBuilder builder, ECommonTipType Type = ECommonTipType.ChallengeCondition, int MonsterId = 0, float Duration = 0f)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddDuration(builder, Duration);
-		AddMonsterId(builder, MonsterId);
-		AddType(builder, Type);
-		return EndIRedNameMonsterTip(builder);
-	}
-
-	public static void StartIRedNameMonsterTip(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ECommonTipType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMonsterId(FlatBufferBuilder builder, int monsterId)
-	{
-		builder.AddInt(1, monsterId, 0);
-	}
-
-	public static void AddDuration(FlatBufferBuilder builder, float duration)
-	{
-		builder.AddFloat(2, duration, 0.0);
-	}
-
-	public static Offset<IRedNameMonsterTip> EndIRedNameMonsterTip(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRedNameMonsterTip>(builder.EndTable());
-	}
-
-	public IRedNameMonsterTipT UnPack()
-	{
-		IRedNameMonsterTipT redNameMonsterTipT = new IRedNameMonsterTipT();
-		UnPackTo(redNameMonsterTipT);
-		return redNameMonsterTipT;
-	}
-
-	public void UnPackTo(IRedNameMonsterTipT _o)
-	{
-		_o.Type = Type;
-		_o.MonsterId = MonsterId;
-		_o.Duration = Duration;
-	}
-
-	public static Offset<IRedNameMonsterTip> Pack(FlatBufferBuilder builder, IRedNameMonsterTipT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRedNameMonsterTip(builder, _o.Type, _o.MonsterId, _o.Duration);
 	}
 }

@@ -44,7 +44,7 @@ public class ModelAssetBulletManager : IStaticVariableResetter
 		}
 		if (assetElement == null)
 		{
-			Log.Instance.Error((ELogModule)81, (ELogAuthor)3, "[预加载] assetElement无效，添加失败", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)83, (ELogAuthor)3, "[预加载] assetElement无效，添加失败", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			return false;
 		}
 		int newKey = ++Key;

@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroInput.BasePlayerController")]
-[UnrealStructLayout(2168, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2168)]
+[UnrealStructLayout(2176, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2176)]
 public class ABasePlayerController : APlayerController, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 8)]

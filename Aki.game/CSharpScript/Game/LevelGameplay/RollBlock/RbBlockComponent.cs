@@ -63,7 +63,7 @@ public class RbBlockComponent : RbBaseComponent
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[RbBlockComponent] OnStart ActorComp is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[RbBlockComponent] OnStart ActorComp is undefined", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CreatureDataComp = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
@@ -107,7 +107,7 @@ public class RbBlockComponent : RbBaseComponent
 		buffer[0] = ("SizeX", SizeX);
 		buffer[1] = ("SizeY", SizeY);
 		buffer[2] = ("location", component?.ActorLocation);
-		instance.Info((ELogModule)304, (ELogAuthor)32, "[RbBlockComponent] OnStart", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)307, (ELogAuthor)32, "[RbBlockComponent] OnStart", (ReadOnlySpan<(string, object)>)buffer);
 		CreatureDataComponent? creatureDataComp = CreatureDataComp;
 		object obj;
 		if (creatureDataComp == null)
@@ -160,7 +160,7 @@ public class RbBlockComponent : RbBaseComponent
 		buffer[0] = ("State", CurMoveState?.StateName);
 		buffer[1] = ("IsFinished", CurMoveState?.IsFinished());
 		buffer[2] = ("CacheStateInfo.Size", CacheStateInfo.Size);
-		instance.Info((ELogModule)304, (ELogAuthor)32, "[OnTick] CurMoveState", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)307, (ELogAuthor)32, "[OnTick] CurMoveState", (ReadOnlySpan<(string, object)>)buffer);
 		if (CurMoveState != null)
 		{
 			RbBaseMoveState? curMoveState = CurMoveState;
@@ -175,7 +175,7 @@ public class RbBlockComponent : RbBaseComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("CacheStateInfo.Size", CacheStateInfo.Size);
 			buffer2[1] = ("State", CacheStateInfo.Peek());
-			instance2.Info((ELogModule)304, (ELogAuthor)32, "[OnTick] CurMoveState is finished, pop state", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)307, (ELogAuthor)32, "[OnTick] CurMoveState is finished, pop state", (ReadOnlySpan<(string, object)>)buffer2);
 			ChangeMoveState(CacheStateInfo.Pop(), force: true);
 		}
 		goto IL_0184;
@@ -276,7 +276,7 @@ public class RbBlockComponent : RbBaseComponent
 		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[PbDirToVector] ActorComp is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[PbDirToVector] ActorComp is undefined", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		Vector val = Vector.Create();
@@ -297,7 +297,7 @@ public class RbBlockComponent : RbBaseComponent
 			val.DeepCopy(OriginRight);
 			break;
 		default:
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[PbDirToVector] 未知的方向", new ReadOnlySpan<(string, object)>(("Dir", (object)pbDir)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[PbDirToVector] 未知的方向", new ReadOnlySpan<(string, object)>(("Dir", (object)pbDir)));
 			return null;
 		}
 		return val;
@@ -310,7 +310,7 @@ public class RbBlockComponent : RbBaseComponent
 		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
 		if (RollState == null || IdleState == null)
 		{
-			Log.Instance.Warn((ELogModule)304, (ELogAuthor)32, "[ChangeMoveState] MoveStates are undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)307, (ELogAuthor)32, "[ChangeMoveState] MoveStates are undefined", default(ReadOnlySpan<(string, object)>));
 			if (!((EntityComponent)this).Entity.IsStart)
 			{
 				CacheNewMoveState(newState);
@@ -328,7 +328,7 @@ public class RbBlockComponent : RbBaseComponent
 				buffer[0] = ("IncId", IncId);
 				buffer[1] = ("Active", ((EntityComponent)this).Active);
 				buffer[2] = ("CacheStateInfo.Size", CacheStateInfo.Size);
-				instance.Info((ELogModule)304, (ELogAuthor)32, "[ChangeMoveState] 当前IncId不是当前IncId，不改变状态, 缓存起来", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)307, (ELogAuthor)32, "[ChangeMoveState] 当前IncId不是当前IncId，不改变状态, 缓存起来", (ReadOnlySpan<(string, object)>)buffer);
 				if (DisableHandle != -1)
 				{
 					((EntityComponent)this).Enable((int?)DisableHandle, "[RollBlock] CurMoveState need update");
@@ -337,7 +337,7 @@ public class RbBlockComponent : RbBaseComponent
 				return;
 			}
 		}
-		Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[ChangeMoveState]", new ReadOnlySpan<(string, object)>(("State", (object)newState)));
+		Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[ChangeMoveState]", new ReadOnlySpan<(string, object)>(("State", (object)newState)));
 		if (newState.IdleState != null)
 		{
 			SetCurMoveState(IdleState, OneOf<RbBlockIdlePbState, RbJumpMovement, RbRollMovement>.op_Implicit(newState.IdleState));
@@ -358,7 +358,7 @@ public class RbBlockComponent : RbBaseComponent
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[ChangeMoveState] 未知的状态", new ReadOnlySpan<(string, object)>(("State", (object)newState)));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[ChangeMoveState] 未知的状态", new ReadOnlySpan<(string, object)>(("State", (object)newState)));
 		}
 	}
 
@@ -395,7 +395,7 @@ public class RbBlockComponent : RbBaseComponent
 			{
 				CacheStateInfo.Clear();
 			}
-			Log.Instance.Info((ELogModule)304, (ELogAuthor)32, "[CacheNewMoveState] RemoveCacheStateInfo", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)307, (ELogAuthor)32, "[CacheNewMoveState] RemoveCacheStateInfo", default(ReadOnlySpan<(string, object)>));
 		}
 		CacheStateInfo.Push(info);
 	}
@@ -406,7 +406,7 @@ public class RbBlockComponent : RbBaseComponent
 		SceneItemActorComponent actorComp = ActorComp;
 		if (actorComp == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[SetActorLocationAndRotation] ActorComp is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[SetActorLocationAndRotation] ActorComp is undefined", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -435,7 +435,7 @@ public class RbBlockComponent : RbBaseComponent
 		SceneItemActorComponent actorComp = ActorComp;
 		if (actorComp == null)
 		{
-			Log.Instance.Error((ELogModule)304, (ELogAuthor)32, "[SetActorLocation] ActorComp is undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)307, (ELogAuthor)32, "[SetActorLocation] ActorComp is undefined", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

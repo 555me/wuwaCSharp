@@ -13,21 +13,21 @@ public sealed class SurvivorsGainDataUpdateNotify : IMessage<SurvivorsGainDataUp
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AddsFieldNumber = 10;
+	public const int AddsFieldNumber = 1;
 
-	private static readonly FieldCodec<SurvivorsGainData> _repeated_adds_codec = FieldCodec.ForMessage<SurvivorsGainData>(82u, SurvivorsGainData.Parser);
+	private static readonly FieldCodec<SurvivorsGainData> _repeated_adds_codec = FieldCodec.ForMessage<SurvivorsGainData>(10u, SurvivorsGainData.Parser);
 
 	private readonly RepeatedField<SurvivorsGainData> adds_ = new RepeatedField<SurvivorsGainData>();
 
-	public const int UpdatesFieldNumber = 4;
+	public const int UpdatesFieldNumber = 10;
 
-	private static readonly FieldCodec<SurvivorsGainData> _repeated_updates_codec = FieldCodec.ForMessage<SurvivorsGainData>(34u, SurvivorsGainData.Parser);
+	private static readonly FieldCodec<SurvivorsGainData> _repeated_updates_codec = FieldCodec.ForMessage<SurvivorsGainData>(82u, SurvivorsGainData.Parser);
 
 	private readonly RepeatedField<SurvivorsGainData> updates_ = new RepeatedField<SurvivorsGainData>();
 
-	public const int RemovesFieldNumber = 8;
+	public const int RemovesFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_removes_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> removes_ = new RepeatedField<int>();
 
@@ -147,9 +147,9 @@ public sealed class SurvivorsGainDataUpdateNotify : IMessage<SurvivorsGainDataUp
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		adds_.WriteTo(ref output, _repeated_adds_codec);
 		updates_.WriteTo(ref output, _repeated_updates_codec);
 		removes_.WriteTo(ref output, _repeated_removes_codec);
-		adds_.WriteTo(ref output, _repeated_adds_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -203,15 +203,15 @@ public sealed class SurvivorsGainDataUpdateNotify : IMessage<SurvivorsGainDataUp
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
-				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
-				break;
-			case 64u:
-			case 66u:
-				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
+			case 10u:
+				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
 				break;
 			case 82u:
-				adds_.AddEntriesFrom(ref input, _repeated_adds_codec);
+				updates_.AddEntriesFrom(ref input, _repeated_updates_codec);
+				break;
+			case 112u:
+			case 114u:
+				removes_.AddEntriesFrom(ref input, _repeated_removes_codec);
 				break;
 			}
 		}

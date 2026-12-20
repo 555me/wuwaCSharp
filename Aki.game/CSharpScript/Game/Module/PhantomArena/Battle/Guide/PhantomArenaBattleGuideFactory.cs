@@ -99,7 +99,7 @@ public class PhantomArenaBattleGuideFactory
 		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
 		if (!GuideDataMap.TryGetValue(type, out Func<EBvbPlayerOperationType, BvbPlayerOperationConstraint, IPhantomArenaTabViewModelBase> value))
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "声骸竞技场定制引导类型不存在!代码未进行注册", new ReadOnlySpan<(string, object)>(("type", (object)type)));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "声骸竞技场定制引导类型不存在!代码未进行注册", new ReadOnlySpan<(string, object)>(("type", (object)type)));
 			throw new Exception($"未注册的声骸竞技场定制类型: {type}");
 		}
 		return value(type, data);

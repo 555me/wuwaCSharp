@@ -11,7 +11,7 @@ public sealed class FishingIllustratedRewardRequest : IMessage<FishingIllustrate
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RewardIdFieldNumber = 6;
+	public const int RewardIdFieldNumber = 10;
 
 	private int rewardId_;
 
@@ -126,7 +126,7 @@ public sealed class FishingIllustratedRewardRequest : IMessage<FishingIllustrate
 	{
 		if (RewardId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(RewardId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FishingIllustratedRewardRequest : IMessage<FishingIllustrate
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 80)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

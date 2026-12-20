@@ -11,15 +11,15 @@ public sealed class EntityCameraAlertResponse : IMessage<EntityCameraAlertRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int EntityIdFieldNumber = 5;
+	public const int EntityIdFieldNumber = 12;
 
 	private long entityId_;
 
-	public const int IsAlertFieldNumber = 14;
+	public const int IsAlertFieldNumber = 8;
 
 	private bool isAlert_;
 
@@ -178,20 +178,20 @@ public sealed class EntityCameraAlertResponse : IMessage<EntityCameraAlertRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
+		if (IsAlert)
 		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(EntityId);
+			output.WriteRawTag((byte)64);
+			output.WriteBool(IsAlert);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
-		if (IsAlert)
+		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)112);
-			output.WriteBool(IsAlert);
+			output.WriteRawTag((byte)96);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class EntityCameraAlertResponse : IMessage<EntityCameraAlertRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				EntityId = input.ReadInt64();
+			case 64u:
+				IsAlert = input.ReadBool();
 				break;
-			case 104u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 112u:
-				IsAlert = input.ReadBool();
+			case 96u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

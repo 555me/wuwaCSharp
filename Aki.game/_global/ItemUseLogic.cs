@@ -26,7 +26,7 @@ public class ItemUseLogic
 		ItemInfo value = itemConfig.Value;
 		if (value.Parameters().Count == 0)
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)38, "使用道具失败,使用参数为空", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)38, "使用道具失败,使用参数为空", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
 			return false;
 		}
 		InventoryController.Instance.RequestItemUse(itemId, num);
@@ -472,7 +472,7 @@ public class ItemUseLogic
 		ItemInfo value = itemConfig.Value;
 		if (value.Parameters().Count == 0)
 		{
-			Log.Instance.Error((ELogModule)51, (ELogAuthor)38, "使用道具失败,使用参数为空", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)53, (ELogAuthor)38, "使用道具失败,使用参数为空", new ReadOnlySpan<(string, object)>(("ItemId", (object)itemId)));
 			return false;
 		}
 		BuffItemConfig instance = BuffItemConfig.Instance;

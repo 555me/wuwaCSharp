@@ -11,11 +11,11 @@ public sealed class AdviceVoteRequest : IMessage<AdviceVoteRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 5;
+	public const int IdFieldNumber = 14;
 
 	private long id_;
 
-	public const int TypeFieldNumber = 8;
+	public const int TypeFieldNumber = 12;
 
 	private PbAdviceVoteType type_;
 
@@ -151,15 +151,15 @@ public sealed class AdviceVoteRequest : IMessage<AdviceVoteRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Id != 0L)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt64(Id);
-		}
 		if (Type != PbAdviceVoteType.Up)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)Type);
+		}
+		if (Id != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(Id);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class AdviceVoteRequest : IMessage<AdviceVoteRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				Id = input.ReadInt64();
-				break;
-			case 64u:
+			case 96u:
 				Type = (PbAdviceVoteType)input.ReadEnum();
+				break;
+			case 112u:
+				Id = input.ReadInt64();
 				break;
 			}
 		}

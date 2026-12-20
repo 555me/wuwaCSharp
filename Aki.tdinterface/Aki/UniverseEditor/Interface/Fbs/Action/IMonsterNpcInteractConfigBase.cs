@@ -21,11 +21,6 @@ public struct IMonsterNpcInteractConfigBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterNpcInteractConfigBase GetRootAsIMonsterNpcInteractConfigBase(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterNpcInteractConfigBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IMonsterNpcInteractConfigBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterNpcInteractConfigBase> CreateIMonsterNpcInteractConfigBase(FlatBufferBuilder builder, EMonsterNpcInteractType Type = EMonsterNpcInteractType.TriggerHook)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIMonsterNpcInteractConfigBase(builder);
-	}
-
-	public static void StartIMonsterNpcInteractConfigBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMonsterNpcInteractType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IMonsterNpcInteractConfigBase> EndIMonsterNpcInteractConfigBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterNpcInteractConfigBase>(builder.EndTable());
-	}
-
-	public IMonsterNpcInteractConfigBaseT UnPack()
-	{
-		IMonsterNpcInteractConfigBaseT monsterNpcInteractConfigBaseT = new IMonsterNpcInteractConfigBaseT();
-		UnPackTo(monsterNpcInteractConfigBaseT);
-		return monsterNpcInteractConfigBaseT;
-	}
-
-	public void UnPackTo(IMonsterNpcInteractConfigBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IMonsterNpcInteractConfigBase> Pack(FlatBufferBuilder builder, IMonsterNpcInteractConfigBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterNpcInteractConfigBase(builder, _o.Type);
 	}
 }

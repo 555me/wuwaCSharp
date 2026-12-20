@@ -128,7 +128,7 @@ public class RenderModuleController : ControllerBase
 		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
 		if (isEnable && !CheckDataLayerDependenciesMatch(dataLayerName))
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)40, "[SetWorldPartitionDataLayerState]激活DataLayer前，发现依赖不满足，停止激活DataLayer，并加进DependenciesNotMatchDataLayerSet中", new ReadOnlySpan<(string, object)>(("dataLayerName", (object)dataLayerName)));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)40, "[SetWorldPartitionDataLayerState]激活DataLayer前，发现依赖不满足，停止激活DataLayer，并加进DependenciesNotMatchDataLayerSet中", new ReadOnlySpan<(string, object)>(("dataLayerName", (object)dataLayerName)));
 			RenderModuleModel.Instance.AddDependenciesNotMatchDataLayer(dataLayerName);
 			return;
 		}
@@ -138,7 +138,7 @@ public class RenderModuleController : ControllerBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("dataLayerName", dataLayerName);
 			buffer[1] = ("isEnable", isEnable);
-			instance.Info((ELogModule)81, (ELogAuthor)40, "[SetWorldPartitionDataLayerState]激活/停用DataLayer时，发现其在DependenciesNotMatchDataLayerSet中，移除", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)83, (ELogAuthor)40, "[SetWorldPartitionDataLayerState]激活/停用DataLayer时，发现其在DependenciesNotMatchDataLayerSet中，移除", (ReadOnlySpan<(string, object)>)buffer);
 			RenderModuleModel.Instance.RemoveDependenciesNotMatchDataLayer(dataLayerName);
 		}
 		EDataLayerState val = (EDataLayerState)(isEnable ? 2 : (bKeepLoadIfDisable ? 1 : 0));
@@ -175,7 +175,7 @@ public class RenderModuleController : ControllerBase
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("dataLayerName", dataLayerName);
 						buffer[1] = ("relatedDataLayer", item);
-						instance.Info((ELogModule)81, (ELogAuthor)40, "[SetWorldPartitionDataLayerState]激活DataLayer后，发现有本该激活的RelatedDataLayer依赖都已满足，激活relatedDataLayer", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)83, (ELogAuthor)40, "[SetWorldPartitionDataLayerState]激活DataLayer后，发现有本该激活的RelatedDataLayer依赖都已满足，激活relatedDataLayer", (ReadOnlySpan<(string, object)>)buffer);
 						RenderModuleModel.Instance.RemoveDependenciesNotMatchDataLayer(item);
 						UKuroRenderingRuntimeBPPluginBPLibrary.SetWorldPartitionDataLayerState2((UObject)(object)GlobalData.World, FNameUtil.GetDynamicFName(item) ?? FName.NAME_None, val);
 					}
@@ -195,7 +195,7 @@ public class RenderModuleController : ControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("dataLayerName", dataLayerName);
 				buffer2[1] = ("relatedDataLayer", item2);
-				instance2.Info((ELogModule)81, (ELogAuthor)40, "[SetWorldPartitionDataLayerState]停用DataLayer后，发现有已激活的RelatedDataLayer依赖当前DataLayer，停用RelatedDataLayer", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)83, (ELogAuthor)40, "[SetWorldPartitionDataLayerState]停用DataLayer后，发现有已激活的RelatedDataLayer依赖当前DataLayer，停用RelatedDataLayer", (ReadOnlySpan<(string, object)>)buffer2);
 				if (ModelManager.Instance.IsInit)
 				{
 					RenderModuleModel.Instance.AddDependenciesNotMatchDataLayer(item2);

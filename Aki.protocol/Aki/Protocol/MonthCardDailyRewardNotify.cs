@@ -11,15 +11,15 @@ public sealed class MonthCardDailyRewardNotify : IMessage<MonthCardDailyRewardNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemIdFieldNumber = 14;
+	public const int ItemIdFieldNumber = 1;
 
 	private int itemId_;
 
-	public const int CountFieldNumber = 15;
+	public const int CountFieldNumber = 9;
 
 	private int count_;
 
-	public const int DaysFieldNumber = 1;
+	public const int DaysFieldNumber = 12;
 
 	private int days_;
 
@@ -178,20 +178,20 @@ public sealed class MonthCardDailyRewardNotify : IMessage<MonthCardDailyRewardNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Days != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(Days);
-		}
 		if (ItemId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(ItemId);
 		}
 		if (Count != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(Count);
+		}
+		if (Days != 0)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteInt32(Days);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class MonthCardDailyRewardNotify : IMessage<MonthCardDailyRewardNo
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				Days = input.ReadInt32();
-				break;
-			case 112u:
 				ItemId = input.ReadInt32();
 				break;
-			case 120u:
+			case 72u:
 				Count = input.ReadInt32();
+				break;
+			case 96u:
+				Days = input.ReadInt32();
 				break;
 			}
 		}

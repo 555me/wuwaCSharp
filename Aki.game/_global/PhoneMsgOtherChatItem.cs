@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
 using Aki.Config;
+using Aki.TDConfigMgr.Action;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Module.Personal;
 using CSharpScript.Game.Module.PhoneMessage;
@@ -311,50 +312,64 @@ public class PhoneMsgOtherChatItem : SyncGridProxyAbstract<PhoneMsgChatData>, IP
 
 		private void MoveNext()
 		{
-			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0049: Expected Obj, but got Unknown
-			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0078: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0081: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0096: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0098: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0173: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010b: Expected Obj, but got Unknown
+			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0134: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0139: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0150: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
-			PhoneMsgOtherChatItem CS_0024_003C_003E8__locals9 = _003C_003E4__this;
+			PhoneMsgOtherChatItem CS_0024_003C_003E8__locals11 = _003C_003E4__this;
 			try
 			{
-				Awaiter<bool> val2;
-				if (num != 0)
+				Awaiter<bool> val;
+				if (num == 0)
 				{
-					CS_0024_003C_003E8__locals9.LevelSequencePlayer.PlaySequencePurely("Voice_Play_Loop");
-					CS_0024_003C_003E8__locals9.VoicePlayPromise = new CustomPromise<bool>();
-					TTimerAction val = (float delta) =>
-					{
-						CS_0024_003C_003E8__locals9.VoicePlayPromise?.SetResult(true);
-						CS_0024_003C_003E8__locals9.VoicePlayPromise = null;
-						CS_0024_003C_003E8__locals9.VoiceHandle = null;
-						CS_0024_003C_003E8__locals9.StopVoicePlayingAnimation();
-					};
-					CS_0024_003C_003E8__locals9.VoiceHandle = TimerSystem.GameplayTimeInstance.Delay(val, CS_0024_003C_003E8__locals9.PhoneMsgChatData.VoiceDuration, (Stat)null, (string)null, true, 1f);
-					val2 = CS_0024_003C_003E8__locals9.VoicePlayPromise.Promise.GetAwaiter();
-					if (!val2.IsCompleted)
-					{
-						num = (_003C_003E1__state = 0);
-						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayVoicePlayingAnimationAsync_003Ed__34>(ref val2, ref this);
-						return;
-					}
-				}
-				else
-				{
-					val2 = _003C_003Eu__1;
+					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
+					goto IL_0182;
 				}
-				val2.GetResult();
+				CS_0024_003C_003E8__locals11.LevelSequencePlayer.PlaySequencePurely("Voice_Play_Loop");
+				float voiceDuration = CS_0024_003C_003E8__locals11.PhoneMsgChatData.VoiceDuration;
+				if (voiceDuration >= 20f && voiceDuration <= 180000f)
+				{
+					CS_0024_003C_003E8__locals11.VoicePlayPromise = new CustomPromise<bool>();
+					TTimerAction val2 = (float delta) =>
+					{
+						CS_0024_003C_003E8__locals11.VoicePlayPromise?.SetResult(true);
+						CS_0024_003C_003E8__locals11.VoicePlayPromise = null;
+						CS_0024_003C_003E8__locals11.VoiceHandle = null;
+						CS_0024_003C_003E8__locals11.StopVoicePlayingAnimation();
+					};
+					CS_0024_003C_003E8__locals11.VoiceHandle = TimerSystem.GameplayTimeInstance.Delay(val2, voiceDuration, (Stat)null, (string)null, true, 1f);
+					val = CS_0024_003C_003E8__locals11.VoicePlayPromise.Promise.GetAwaiter();
+					if (!val.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPlayVoicePlayingAnimationAsync_003Ed__34>(ref val, ref this);
+						return;
+					}
+					goto IL_0182;
+				}
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+				buffer[0] = ("ShortMessageId", CS_0024_003C_003E8__locals11.PhoneMsgChatData.ShortMessageId);
+				ref(string, object) reference = ref buffer[1];
+				ITalkItem? talkItem = CS_0024_003C_003E8__locals11.PhoneMsgChatData.TalkItem;
+				reference = ("TalkItemId", (talkItem != null) ? talkItem.Id : (-1));
+				buffer[2] = ("VoiceDuration", voiceDuration);
+				instance.Error((ELogModule)319, (ELogAuthor)44, "[PhoneMsgOtherChatItem] 语音时长超出定时器合理范围", (ReadOnlySpan<(string, object)>)buffer);
+				goto end_IL_000e;
+				IL_0182:
+				val.GetResult();
+				end_IL_000e:;
 			}
 			catch (Exception exception)
 			{

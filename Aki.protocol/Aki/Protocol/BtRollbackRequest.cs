@@ -11,15 +11,15 @@ public sealed class BtRollbackRequest : IMessage<BtRollbackRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 1;
+	public const int TreeOwnerIdFieldNumber = 6;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 3;
+	public const int TreeIncIdFieldNumber = 1;
 
 	private long treeIncId_;
 
-	public const int SelectFieldNumber = 4;
+	public const int SelectFieldNumber = 7;
 
 	private int select_;
 
@@ -178,19 +178,19 @@ public sealed class BtRollbackRequest : IMessage<BtRollbackRequest>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)8);
-			output.WriteInt32(TreeOwnerId);
-		}
 		if (TreeIncId != 0L)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)8);
 			output.WriteInt64(TreeIncId);
+		}
+		if (TreeOwnerId != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(TreeOwnerId);
 		}
 		if (Select != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Select);
 		}
 		if (_unknownFields != null)
@@ -265,12 +265,12 @@ public sealed class BtRollbackRequest : IMessage<BtRollbackRequest>, IMessage, I
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				TreeOwnerId = input.ReadInt32();
-				break;
-			case 24u:
 				TreeIncId = input.ReadInt64();
 				break;
-			case 32u:
+			case 48u:
+				TreeOwnerId = input.ReadInt32();
+				break;
+			case 56u:
 				Select = input.ReadInt32();
 				break;
 			}

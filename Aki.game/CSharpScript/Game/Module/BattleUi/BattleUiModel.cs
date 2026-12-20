@@ -21,7 +21,7 @@ public class BattleUiModel : ModelBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CPreload_003Ed__65 : IAsyncStateMachine
+	private struct _003CPreload_003Ed__67 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -62,7 +62,7 @@ public class BattleUiModel : ModelBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreload_003Ed__65>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CPreload_003Ed__67>(ref val, ref this);
 						return;
 					}
 					goto IL_007a;
@@ -136,6 +136,8 @@ public class BattleUiModel : ModelBase
 
 	public BattleUiJoystickData JoystickData = new BattleUiJoystickData();
 
+	public BattleUiMonsterExplicitAttrData MonsterExplicitAttrData = new BattleUiMonsterExplicitAttrData();
+
 	private readonly List<LevelUpCacheData> LevelUpCacheDataListInternal = new List<LevelUpCacheData>();
 
 	private readonly List<int> ReviveEntityIdList = new List<int>();
@@ -204,6 +206,8 @@ public class BattleUiModel : ModelBase
 
 	private Dictionary<EMissionItemView, IMissionItemViewShowData>? MissionViewData;
 
+	public bool NeedRestoreMissionViewOnLogin;
+
 	public readonly Dictionary<int, Dictionary<int, ITrackData>> TrackDatas = new Dictionary<int, Dictionary<int, ITrackData>>();
 
 	public long? TreeIncIdHandle;
@@ -226,7 +230,7 @@ public class BattleUiModel : ModelBase
 
 	private readonly Dictionary<int, HeadIconEnergyBar> HeadIconEnergyBarMap = new Dictionary<int, HeadIconEnergyBar>();
 
-	public readonly bool[] BossStateAreaList = new bool[4];
+	public readonly bool[] BossStateAreaList = new bool[5];
 
 	private readonly Dictionary<EBattleUiCountType, int> CountMap = new Dictionary<EBattleUiCountType, int>();
 
@@ -380,26 +384,29 @@ public class BattleUiModel : ModelBase
 		MotorcycleData.Init();
 		IsShowingMissionViewItems = new Dictionary<EMissionItemView, bool>();
 		MissionViewData = new Dictionary<EMissionItemView, IMissionItemViewShowData>();
+		NeedRestoreMissionViewOnLogin = true;
 		CurrentTimeDilationSkillState = ETimeDilationSkillState.Ready;
 		JoystickData.Init();
+		MonsterExplicitAttrData.Init();
 		EventSystem.Instance.Add<long, ETreeTextExpressReason, bool>(EEventName.GeneralLogicTreeEndShowTrackText, BehaviorTreeEndShow);
 		EventSystem.Instance.Add<BehaviorTreeViewShowData, ETreeTextExpressReason, bool>(EEventName.GeneralLogicTreeStartShowTrackText, OnBehaviorTreeStartShow);
+		EventSystem.Instance.Add<BehaviorTreeViewShowData, bool>(EEventName.GeneralLogicTreeUpdateShowTrackText, OnBehaviorTreeUpdateShow);
 		EventSystem.Instance.Add<long, ETreeRemoveReason>(EEventName.OnGeneralLogicTreeRemove, OnGeneralLogicTreeRemove);
 		EventSystem.Instance.Add(EEventName.OnSetBattleUiChildCacheStateNotify, (Delegate)new Action<EBattleUiChildCacheType, bool>(OnSetBattleUiChildCacheStateNotify));
 		return true;
 	}
 
-	[AsyncStateMachine(typeof(_003CPreload_003Ed__65))]
+	[AsyncStateMachine(typeof(_003CPreload_003Ed__67))]
 	public UniTask<bool> Preload()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CPreload_003Ed__65 obj = default;
+		_003CPreload_003Ed__67 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CPreload_003Ed__65>(ref obj);
+		obj._003C_003Et__builder.Start<_003CPreload_003Ed__67>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -427,6 +434,7 @@ public class BattleUiModel : ModelBase
 		TowerMergeHeadStateData.OnLeaveLevel();
 		EnvironmentKeyData.OnLeaveLevel();
 		JoystickData.OnLeaveLevel();
+		MonsterExplicitAttrData.OnLeaveLevel();
 		IsPreload = false;
 		IsInBattleSettlement = false;
 		ExecutionInteractEnable = false;
@@ -466,14 +474,17 @@ public class BattleUiModel : ModelBase
 		MotorcycleData.Clear();
 		MotorcycleData = null;
 		JoystickData.Clear();
+		MonsterExplicitAttrData.Clear();
 		IsShowingMissionViewItems?.Clear();
 		ClearMissionViewData();
+		NeedRestoreMissionViewOnLogin = false;
 		TrackDatas.Clear();
 		HeadIconEnergyBarMap.Clear();
 		RoleSpecialStateMap.Clear();
 		CountMap.Clear();
 		EventSystem.Instance.Remove(EEventName.GeneralLogicTreeEndShowTrackText, (Delegate)new Action<long, ETreeTextExpressReason, bool>(BehaviorTreeEndShow));
 		EventSystem.Instance.Remove(EEventName.GeneralLogicTreeStartShowTrackText, (Delegate)new Action<BehaviorTreeViewShowData, ETreeTextExpressReason, bool>(OnBehaviorTreeStartShow));
+		EventSystem.Instance.Remove<BehaviorTreeViewShowData, bool>(EEventName.GeneralLogicTreeUpdateShowTrackText, OnBehaviorTreeUpdateShow);
 		EventSystem.Instance.Remove(EEventName.OnGeneralLogicTreeRemove, (Delegate)new Action<long, ETreeRemoveReason>(OnGeneralLogicTreeRemove));
 		EventSystem.Instance.Remove(EEventName.OnSetBattleUiChildCacheStateNotify, (Delegate)new Action<EBattleUiChildCacheType, bool>(OnSetBattleUiChildCacheStateNotify));
 		return true;
@@ -931,6 +942,14 @@ public class BattleUiModel : ModelBase
 		}
 	}
 
+	private void OnBehaviorTreeUpdateShow(BehaviorTreeViewShowData showData, bool bSkipAnim)
+	{
+		if (TreeIncIdHandle != showData.Id)
+		{
+			OnBehaviorTreeStartShow(showData, ETreeTextExpressReason.UpdateShow, bSkipAnim);
+		}
+	}
+
 	private void OnGeneralLogicTreeRemove(long treeId, ETreeRemoveReason eTreeRemoveReason)
 	{
 		if (MissionViewData == null)
@@ -989,7 +1008,7 @@ public class BattleUiModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("viewType", viewType.ToString());
 			buffer[1] = ("showData", showData?.ToString());
-			instance.Error((ELogModule)192, (ELogAuthor)19, "BattleUiModel.SetMissionViewData 失败, MissionViewData还未初始化", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)195, (ELogAuthor)19, "BattleUiModel.SetMissionViewData 失败, MissionViewData还未初始化", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (showData != null)
@@ -1031,7 +1050,7 @@ public class BattleUiModel : ModelBase
 			CurrentRuleInternal = ruleById;
 			return;
 		}
-		Log.Instance.Error((ELogModule)192, (ELogAuthor)79, "设置追踪显示规则失败，规则id不存在", new ReadOnlySpan<(string, object)>(("ruleId", (object)ruleId.ToString())));
+		Log.Instance.Error((ELogModule)195, (ELogAuthor)79, "设置追踪显示规则失败，规则id不存在", new ReadOnlySpan<(string, object)>(("ruleId", (object)ruleId.ToString())));
 		CurrentRuleInternal = GetAutoRule();
 	}
 
@@ -1062,7 +1081,7 @@ public class BattleUiModel : ModelBase
 				{
 					return trackingDisplayRuleBase;
 				}
-				Log.Instance.Error((ELogModule)192, (ELogAuthor)79, "追踪显示规则未激活", new ReadOnlySpan<(string, object)>(("ruleId", (object)ruleId)));
+				Log.Instance.Error((ELogModule)195, (ELogAuthor)79, "追踪显示规则未激活", new ReadOnlySpan<(string, object)>(("ruleId", (object)ruleId)));
 			}
 		}
 		return null;
@@ -1092,12 +1111,12 @@ public class BattleUiModel : ModelBase
 		TrackingDisplayRuleBase trackingDisplayRuleBase = (ruleId.HasValue ? GetRuleById(ruleId) : GetAutoRule());
 		if (trackingDisplayRuleBase == null)
 		{
-			Log.Instance.Error((ELogModule)192, (ELogAuthor)79, "追踪显示规则不存在", new ReadOnlySpan<(string, object)>(("ruleId", (object)ruleId)));
+			Log.Instance.Error((ELogModule)195, (ELogAuthor)79, "追踪显示规则不存在", new ReadOnlySpan<(string, object)>(("ruleId", (object)ruleId)));
 			return;
 		}
 		if (trackingDisplayRuleBase.Id == CurrentRuleInternal.Id)
 		{
-			Log.Instance.Error((ELogModule)192, (ELogAuthor)79, "追踪显示规则相同，无需更新", new ReadOnlySpan<(string, object)>(("ruleId", (object)ruleId)));
+			Log.Instance.Error((ELogModule)195, (ELogAuthor)79, "追踪显示规则相同，无需更新", new ReadOnlySpan<(string, object)>(("ruleId", (object)ruleId)));
 			return;
 		}
 		Dictionary<EMissionItemView, IMissionItemViewShowData> allMissionViewData = GetAllMissionViewData();
@@ -1161,7 +1180,7 @@ public class BattleUiModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("guestId", guestId);
 				buffer[1] = ("curGuestId", GuestId);
-				instance.Error((ELogModule)112, (ELogAuthor)27, "GuestId不匹配，移除失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)115, (ELogAuthor)27, "GuestId不匹配，移除失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -1312,6 +1331,18 @@ public class BattleUiModel : ModelBase
 				JoystickData.SetForceWalkRunRate();
 			}
 			break;
+		case ERoleSpecialState.HuntBulbs:
+			if (flag)
+			{
+				UiManager.Instance.OpenView(EUiViewName.HuntBulbsView);
+				JoystickData.SetForceWalkRunRate(0f);
+			}
+			else
+			{
+				UiManager.Instance.CloseView(EUiViewName.HuntBulbsView);
+				JoystickData.SetForceWalkRunRate();
+			}
+			break;
 		}
 	}
 
@@ -1417,7 +1448,7 @@ public class BattleUiModel : ModelBase
 
 	public EBossStateAreaType GetBossStateAreaType()
 	{
-		for (int i = 0; i < 4; i++)
+		for (int i = 0; i < 5; i++)
 		{
 			if (BossStateAreaList[i])
 			{

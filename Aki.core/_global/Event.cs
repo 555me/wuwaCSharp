@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 
-public class Event<TName, TType> : IClear where TName : Enum where TType : Delegate
+public class Event<TName> : IClear where TName : Enum
 {
 	private readonly Dictionary<TName, List<EventHandleEntry>> Handles = new Dictionary<TName, List<EventHandleEntry>>();
 
-	private Dictionary<TName, List<EventHandleEntry>>? PendingAddHandlesInternal;
+	private readonly Dictionary<TName, List<EventHandleEntry>> PendingAddHandles = new Dictionary<TName, List<EventHandleEntry>>();
 
-	private Dictionary<TName, List<Delegate>>? PendingRemoveHandlesInternal;
+	private readonly Dictionary<TName, List<Delegate>> PendingRemoveHandles = new Dictionary<TName, List<Delegate>>();
 
 	private readonly HashSet<TName> EmittingMaskSet = new HashSet<TName>();
 
@@ -15,31 +15,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 
 	private readonly Dictionary<TName, IConditionListener> ConditionHandles = new Dictionary<TName, IConditionListener>();
 
-	private Dictionary<TName, List<EventHandleEntry>> PendingAddHandles
-	{
-		get
-		{
-			if (PendingAddHandlesInternal == null)
-			{
-				PendingAddHandlesInternal = new Dictionary<TName, List<EventHandleEntry>>();
-			}
-			return PendingAddHandlesInternal;
-		}
-	}
-
-	private Dictionary<TName, List<Delegate>> PendingRemoveHandles
-	{
-		get
-		{
-			if (PendingRemoveHandlesInternal == null)
-			{
-				PendingRemoveHandlesInternal = new Dictionary<TName, List<Delegate>>();
-			}
-			return PendingRemoveHandlesInternal;
-		}
-	}
-
-	private void AddHoldKeyValueToMapInternal<T>(TName name, object holdKey, object objectKey, Dictionary<TName, Dictionary<object, object>> keyMap) where T : TName
+	private void AddHoldKeyValueToMapInternal(TName name, object holdKey, object objectKey, Dictionary<TName, Dictionary<object, object>> keyMap)
 	{
 		if (!keyMap.TryGetValue(name, out Dictionary<object, object> value))
 		{
@@ -69,9 +45,9 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return value.GetValueOrDefault(holdKey);
 	}
 
-	public void AddHoldKeyHandle<T>(TName name, object objectKey, object handle) where T : TName
+	public void AddHoldKeyHandle(TName name, object objectKey, object handle)
 	{
-		AddHoldKeyValueToMapInternal<T>(name, handle, objectKey, HoldKeyHandles);
+		AddHoldKeyValueToMapInternal(name, handle, objectKey, HoldKeyHandles);
 	}
 
 	public void RemoveHoldKeyHandle(TName name, object handle)
@@ -84,7 +60,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return GetHoldKeyValueOfMapInternal(name, handle, HoldKeyHandles);
 	}
 
-	public bool Has(TName name, TType handle)
+	public bool Has(TName name, Delegate handle)
 	{
 		if (Handles.TryGetValue(name, out List<EventHandleEntry> value) && value.ContainsHandle(handle))
 		{
@@ -110,17 +86,17 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return true;
 	}
 
-	public bool Add(TName name, TType handle)
+	public bool Add(TName name, Delegate handle)
 	{
 		return AddInternal(name, handle, EHandleType.Forever);
 	}
 
-	public bool Once(TName name, TType handle)
+	public bool Once(TName name, Delegate handle)
 	{
 		return AddInternal(name, handle, EHandleType.Once);
 	}
 
-	public bool Remove(TName name, TType handle)
+	public bool Remove(TName name, Delegate handle)
 	{
 		if (IsRegistered(name, handle))
 		{
@@ -133,7 +109,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 	{
 		if (!Handles.TryGetValue(name, out List<EventHandleEntry> value) || !value.ContainsHandle(handle))
 		{
-			if (PendingAddHandlesInternal != null && PendingAddHandlesInternal.TryGetValue(name, out List<EventHandleEntry> value2))
+			if (PendingAddHandles.TryGetValue(name, out List<EventHandleEntry> value2))
 			{
 				return value2.ContainsHandle(handle);
 			}
@@ -145,8 +121,8 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 	public bool ClearObject()
 	{
 		Handles.Clear();
-		PendingAddHandlesInternal?.Clear();
-		PendingRemoveHandlesInternal?.Clear();
+		PendingAddHandles.Clear();
+		PendingRemoveHandles.Clear();
 		EmittingMaskSet.Clear();
 		HoldKeyHandles.Clear();
 		return true;
@@ -169,45 +145,77 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 
 	public bool Emit(TName name)
 	{
-		return EmitInternal<EventArgs>(name, default(EventArgs), default);
+		if (!HasListener(name))
+		{
+			return false;
+		}
+		return EmitInternal(name, default(EventArgs), null);
 	}
 
 	public bool Emit<T1>(TName name, T1 p1)
 	{
-		return EmitInternal(name, new EventArgs<T1>(p1), p1);
+		if (!HasListener(name))
+		{
+			return false;
+		}
+		return EmitInternal(name, new EventArgs<T1>(p1), HasConditionListener(name) ? ((object)p1) : null);
 	}
 
 	public bool Emit<T1, T2>(TName name, T1 p1, T2 p2)
 	{
-		return EmitInternal(name, new EventArgs<T1, T2>(p1, p2), p1);
+		if (!HasListener(name))
+		{
+			return false;
+		}
+		return EmitInternal(name, new EventArgs<T1, T2>(p1, p2), HasConditionListener(name) ? ((object)p1) : null);
 	}
 
 	public bool Emit<T1, T2, T3>(TName name, T1 p1, T2 p2, T3 p3)
 	{
-		return EmitInternal(name, new EventArgs<T1, T2, T3>(p1, p2, p3), p1);
+		if (!HasListener(name))
+		{
+			return false;
+		}
+		return EmitInternal(name, new EventArgs<T1, T2, T3>(p1, p2, p3), HasConditionListener(name) ? ((object)p1) : null);
 	}
 
 	public bool Emit<T1, T2, T3, T4>(TName name, T1 p1, T2 p2, T3 p3, T4 p4)
 	{
-		return EmitInternal(name, new EventArgs<T1, T2, T3, T4>(p1, p2, p3, p4), p1);
+		if (!HasListener(name))
+		{
+			return false;
+		}
+		return EmitInternal(name, new EventArgs<T1, T2, T3, T4>(p1, p2, p3, p4), HasConditionListener(name) ? ((object)p1) : null);
 	}
 
 	public bool Emit<T1, T2, T3, T4, T5>(TName name, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5)
 	{
-		return EmitInternal(name, new EventArgs<T1, T2, T3, T4, T5>(p1, p2, p3, p4, p5), p1);
+		if (!HasListener(name))
+		{
+			return false;
+		}
+		return EmitInternal(name, new EventArgs<T1, T2, T3, T4, T5>(p1, p2, p3, p4, p5), HasConditionListener(name) ? ((object)p1) : null);
 	}
 
 	public bool Emit<T1, T2, T3, T4, T5, T6>(TName name, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6)
 	{
-		return EmitInternal(name, new EventArgs<T1, T2, T3, T4, T5, T6>(p1, p2, p3, p4, p5, p6), p1);
+		if (!HasListener(name))
+		{
+			return false;
+		}
+		return EmitInternal(name, new EventArgs<T1, T2, T3, T4, T5, T6>(p1, p2, p3, p4, p5, p6), HasConditionListener(name) ? ((object)p1) : null);
 	}
 
 	public bool Emit<T1, T2, T3, T4, T5, T6, T7>(TName name, T1 p1, T2 p2, T3 p3, T4 p4, T5 p5, T6 p6, T7 p7)
 	{
-		return EmitInternal(name, new EventArgs<T1, T2, T3, T4, T5, T6, T7>(p1, p2, p3, p4, p5, p6, p7), p1);
+		if (!HasListener(name))
+		{
+			return false;
+		}
+		return EmitInternal(name, new EventArgs<T1, T2, T3, T4, T5, T6, T7>(p1, p2, p3, p4, p5, p6, p7), HasConditionListener(name) ? ((object)p1) : null);
 	}
 
-	private bool EmitInternal<T1>(TName name, IEventArgs args, T1? conditionParam)
+	private bool EmitInternal(TName name, IEventArgs args, object? conditionParam)
 	{
 		if (IsEmitting(name))
 		{
@@ -219,7 +227,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 			return false;
 		}
 		SetEmitting(name, isEmitting: true);
-		ConditionListener<T1> conditionListener = GetConditionListener<T1>(name);
+		ConditionListener conditionListener = GetConditionListener(name);
 		if (conditionListener != null && conditionParam != null)
 		{
 			List<EventHandleEntry> handlesByParam = conditionListener.GetHandlesByParam(conditionParam);
@@ -234,7 +242,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		}
 		if (Handles.TryGetValue(name, out List<EventHandleEntry> value))
 		{
-			ExecuteHandlesInternal<T1>(name, value, null, args, default);
+			ExecuteHandlesInternal(name, value, null, args, null);
 			if (value.Count == 0)
 			{
 				Handles.Remove(name);
@@ -263,7 +271,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		{
 			if (conditionListener.PendingRemoveHandles != null && conditionListener.PendingRemoveHandles.Count > 0)
 			{
-				foreach (KeyValuePair<T1, List<Delegate>> pendingRemoveHandle in conditionListener.PendingRemoveHandles)
+				foreach (KeyValuePair<object, List<Delegate>> pendingRemoveHandle in conditionListener.PendingRemoveHandles)
 				{
 					foreach (Delegate item3 in pendingRemoveHandle.Value)
 					{
@@ -274,7 +282,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 			}
 			if (conditionListener.PendingAddHandles != null && conditionListener.PendingAddHandles.Count > 0)
 			{
-				foreach (KeyValuePair<T1, List<EventHandleEntry>> pendingAddHandle in conditionListener.PendingAddHandles)
+				foreach (KeyValuePair<object, List<EventHandleEntry>> pendingAddHandle in conditionListener.PendingAddHandles)
 				{
 					foreach (EventHandleEntry item4 in pendingAddHandle.Value)
 					{
@@ -291,7 +299,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return true;
 	}
 
-	private void ExecuteHandlesInternal<T1>(TName name, List<EventHandleEntry> handles, ConditionListener<T1>? conditionListener, IEventArgs args, T1? conditionParam)
+	private void ExecuteHandlesInternal(TName name, List<EventHandleEntry> handles, ConditionListener? conditionListener, IEventArgs args, object? conditionParam)
 	{
 		Stat stat = null;
 		foreach (EventHandleEntry handle2 in handles)
@@ -328,7 +336,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		}
 	}
 
-	private bool AddInternal(TName name, TType handle, EHandleType handleType)
+	private bool AddInternal(TName name, Delegate handle, EHandleType handleType)
 	{
 		SetupHandleStat(handle);
 		if (!IsEmitting(name))
@@ -445,18 +453,36 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return PendingRemoveHandles.GetValueOrDefault(name)?.Contains(handle) ?? false;
 	}
 
-	public ConditionListener<T>? GetConditionListener<T>(TName name)
+	public ConditionListener? GetConditionListener(TName name)
 	{
-		if (ConditionHandles.TryGetValue(name, out IConditionListener value) && value is ConditionListener<T> result)
+		if (ConditionHandles.TryGetValue(name, out IConditionListener value) && value is ConditionListener result)
 		{
 			return result;
 		}
 		return null;
 	}
 
-	public bool HasWithCondition<T1>(TName name, Delegate handle, T1 param)
+	private bool HasConditionListener(TName name)
 	{
-		ConditionListener<T1> conditionListener = GetConditionListener<T1>(name);
+		if (ConditionHandles.Count != 0)
+		{
+			return ConditionHandles.ContainsKey(name);
+		}
+		return false;
+	}
+
+	private bool HasListener(TName name)
+	{
+		if (!HasAny(name))
+		{
+			return HasConditionListener(name);
+		}
+		return true;
+	}
+
+	public bool HasWithCondition(TName name, Delegate handle, object param)
+	{
+		ConditionListener conditionListener = GetConditionListener(name);
 		if (conditionListener == null)
 		{
 			return false;
@@ -468,25 +494,25 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return conditionListener.IsInPendingAdd(param, handle);
 	}
 
-	public bool AddWithCondition<T1>(TName name, Delegate handle, T1 conditionParam)
+	public bool AddWithCondition(TName name, Delegate handle, object conditionParam)
 	{
 		return AddWithConditionInternal(name, handle, EHandleType.Forever, conditionParam);
 	}
 
-	public bool OnceWithCondition<T1>(TName name, Delegate handle, T1 conditionParam)
+	public bool OnceWithCondition(TName name, Delegate handle, object conditionParam)
 	{
 		return AddWithConditionInternal(name, handle, EHandleType.Once, conditionParam);
 	}
 
-	private bool AddWithConditionInternal<T1>(TName name, Delegate handle, EHandleType handleType, T1 param)
+	private bool AddWithConditionInternal(TName name, Delegate handle, EHandleType handleType, object param)
 	{
 		SetupHandleStat(handle);
 		if (!ConditionHandles.TryGetValue(name, out IConditionListener value))
 		{
-			value = new ConditionListener<T1>();
+			value = new ConditionListener();
 			ConditionHandles[name] = value;
 		}
-		ConditionListener<T1> conditionListener = GetConditionListener<T1>(name);
+		ConditionListener conditionListener = GetConditionListener(name);
 		if (!IsEmitting(name))
 		{
 			return DoAddWithCondition(name, conditionListener, handle, handleType, param);
@@ -508,7 +534,7 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return flag2;
 	}
 
-	private bool DoAddWithCondition<T1>(TName name, ConditionListener<T1> conditionListener, Delegate handle, EHandleType handleType, T1 param)
+	private bool DoAddWithCondition(TName name, ConditionListener conditionListener, Delegate handle, EHandleType handleType, object param)
 	{
 		if (conditionListener.Has(param, handle))
 		{
@@ -519,9 +545,9 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return true;
 	}
 
-	public bool RemoveWithCondition<T1>(TName name, Delegate handle, T1 param)
+	public bool RemoveWithCondition(TName name, Delegate handle, object param)
 	{
-		ConditionListener<T1> conditionListener = GetConditionListener<T1>(name);
+		ConditionListener conditionListener = GetConditionListener(name);
 		if (conditionListener == null || (!conditionListener.Has(param, handle) && !conditionListener.IsInPendingAdd(param, handle)))
 		{
 			return false;
@@ -529,13 +555,13 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return RemoveWithConditionInternal(name, handle, param);
 	}
 
-	private bool RemoveWithConditionInternal<T1>(TName name, Delegate handle, T1 param)
+	private bool RemoveWithConditionInternal(TName name, Delegate handle, object param)
 	{
 		if (!IsEmitting(name))
 		{
 			return DoRemoveWithCondition(name, param, handle);
 		}
-		ConditionListener<T1> conditionListener = GetConditionListener<T1>(name);
+		ConditionListener conditionListener = GetConditionListener(name);
 		if (conditionListener == null)
 		{
 			return true;
@@ -557,9 +583,9 @@ public class Event<TName, TType> : IClear where TName : Enum where TType : Deleg
 		return flag2;
 	}
 
-	private bool DoRemoveWithCondition<T1>(TName name, T1 param, Delegate handle)
+	private bool DoRemoveWithCondition(TName name, object param, Delegate handle)
 	{
-		ConditionListener<T1> conditionListener = GetConditionListener<T1>(name);
+		ConditionListener conditionListener = GetConditionListener(name);
 		if (conditionListener == null)
 		{
 			Log.Instance.Error((ELogModule)10, (ELogAuthor)19, "事件不存在，请检查同一个事件名同一个处理函数的移除逻辑", ("name", (object)name));

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,9 +9,9 @@ public struct DreamLinkRoleDungeon : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? WeaponShowCaseCache;
+	private Dictionary<string, string>? WeaponShowCaseCache;
 
-	private FrozenDictionary<string, string>? WeaponShowConfigCache;
+	private Dictionary<string, string>? WeaponShowConfigCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -235,7 +234,7 @@ public struct DreamLinkRoleDungeon : IFlatbufferObject
 	{
 		if (WeaponShowCaseCache == null)
 		{
-			WeaponShowCaseCache = WeaponShowCaseIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			WeaponShowCaseCache = WeaponShowCaseIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -243,19 +242,7 @@ public struct DreamLinkRoleDungeon : IFlatbufferObject
 	{
 		if (WeaponShowConfigCache == null)
 		{
-			WeaponShowConfigCache = WeaponShowConfigIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			WeaponShowConfigCache = WeaponShowConfigIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetWeaponShowCaseFrozenDict()
-	{
-		EnsureWeaponShowCaseCacheIfNeeded();
-		return WeaponShowCaseCache;
-	}
-
-	public FrozenDictionary<string, string> GetWeaponShowConfigFrozenDict()
-	{
-		EnsureWeaponShowConfigCacheIfNeeded();
-		return WeaponShowConfigCache;
 	}
 }

@@ -171,7 +171,7 @@ public class ElementInfoConfig : ConfigBase
 			value = elementInfo.Value;
 			return value.AudioEvent;
 		default:
-			Log.Instance.Error((ELogModule)206, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
+			Log.Instance.Error((ELogModule)209, (ELogAuthor)10, "配置的表格字段查询到的资源路径不是字符串类型", new ReadOnlySpan<(string, object)>(("配置的表格字段", (object)tag)));
 			return null;
 		}
 	}

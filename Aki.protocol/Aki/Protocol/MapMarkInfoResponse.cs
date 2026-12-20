@@ -13,19 +13,19 @@ public sealed class MapMarkInfoResponse : IMessage<MapMarkInfoResponse>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int InfoListFieldNumber = 13;
+	public const int InfoListFieldNumber = 12;
 
-	private static readonly FieldCodec<MarkPointInfo> _repeated_infoList_codec = FieldCodec.ForMessage<MarkPointInfo>(106u, MarkPointInfo.Parser);
+	private static readonly FieldCodec<MarkPointInfo> _repeated_infoList_codec = FieldCodec.ForMessage<MarkPointInfo>(98u, MarkPointInfo.Parser);
 
 	private readonly RepeatedField<MarkPointInfo> infoList_ = new RepeatedField<MarkPointInfo>();
 
-	public const int ShowMarkIdsFieldNumber = 6;
+	public const int ShowMarkIdsFieldNumber = 5;
 
-	private static readonly FieldCodec<MapMarkShowInfo> _repeated_showMarkIds_codec = FieldCodec.ForMessage<MapMarkShowInfo>(50u, MapMarkShowInfo.Parser);
+	private static readonly FieldCodec<MapMarkShowInfo> _repeated_showMarkIds_codec = FieldCodec.ForMessage<MapMarkShowInfo>(42u, MapMarkShowInfo.Parser);
 
 	private readonly RepeatedField<MapMarkShowInfo> showMarkIds_ = new RepeatedField<MapMarkShowInfo>();
 
@@ -158,12 +158,12 @@ public sealed class MapMarkInfoResponse : IMessage<MapMarkInfoResponse>, IMessag
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		showMarkIds_.WriteTo(ref output, _repeated_showMarkIds_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
+		showMarkIds_.WriteTo(ref output, _repeated_showMarkIds_codec);
 		infoList_.WriteTo(ref output, _repeated_infoList_codec);
 		if (_unknownFields != null)
 		{
@@ -224,13 +224,13 @@ public sealed class MapMarkInfoResponse : IMessage<MapMarkInfoResponse>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				showMarkIds_.AddEntriesFrom(ref input, _repeated_showMarkIds_codec);
-				break;
-			case 80u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 106u:
+			case 42u:
+				showMarkIds_.AddEntriesFrom(ref input, _repeated_showMarkIds_codec);
+				break;
+			case 98u:
 				infoList_.AddEntriesFrom(ref input, _repeated_infoList_codec);
 				break;
 			}

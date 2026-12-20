@@ -64,11 +64,26 @@ public class TrialRoleModel : ModelBase
 
 	public List<TrialRoleGroupData> GetDataListByType(ETrialRoleType trialRoleType)
 	{
-		if (TrialRoleTypeMap.TryGetValue(trialRoleType, out List<TrialRoleGroupData> value))
+		if (!TrialRoleTypeMap.TryGetValue(trialRoleType, out List<TrialRoleGroupData> value))
 		{
-			return value;
+			return new List<TrialRoleGroupData>();
 		}
-		return new List<TrialRoleGroupData>();
+		List<TrialRoleGroupData> list = new List<TrialRoleGroupData>(value.Count);
+		foreach (TrialRoleGroupData item in value)
+		{
+			if (item.IsUnlocked())
+			{
+				list.Add(item);
+			}
+		}
+		foreach (TrialRoleGroupData item2 in value)
+		{
+			if (!item2.IsUnlocked())
+			{
+				list.Add(item2);
+			}
+		}
+		return list;
 	}
 
 	public TrialRoleGroupData? GetDataByGroupId(int groupId)

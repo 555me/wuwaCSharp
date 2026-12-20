@@ -11,11 +11,11 @@ public sealed class PolluteGridCellRequest : IMessage<PolluteGridCellRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrapGridPlacementPbInfoFieldNumber = 2;
+	public const int TrapGridPlacementPbInfoFieldNumber = 3;
 
 	private GridPlacementPbInfo trapGridPlacementPbInfo_;
 
-	public const int IsPollutedFieldNumber = 7;
+	public const int IsPollutedFieldNumber = 9;
 
 	private bool isPolluted_;
 
@@ -153,12 +153,12 @@ public sealed class PolluteGridCellRequest : IMessage<PolluteGridCellRequest>, I
 	{
 		if (trapGridPlacementPbInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)TrapGridPlacementPbInfo);
 		}
 		if (IsPolluted)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(IsPolluted);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class PolluteGridCellRequest : IMessage<PolluteGridCellRequest>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 26u:
 				if (trapGridPlacementPbInfo_ == null)
 				{
 					TrapGridPlacementPbInfo = new GridPlacementPbInfo();
 				}
 				input.ReadMessage((IMessage)(object)TrapGridPlacementPbInfo);
 				break;
-			case 56u:
+			case 72u:
 				IsPolluted = input.ReadBool();
 				break;
 			}

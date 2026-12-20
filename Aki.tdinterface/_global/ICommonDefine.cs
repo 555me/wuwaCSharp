@@ -20,8 +20,7 @@ public static class ICommonDefine
 		[EVehicleType.Motorcycle] = "摩托(3.0)",
 		[EVehicleType.Thunderbird] = "雷鸟(3.3)",
 		[EVehicleType.CyberpunkShareEmptyVehicle] = "赛博朋克联动共乘空场景物件载具(3.4)",
-		[EVehicleType.WoodenOxenAndFlowingHorses] = "木牛流马",
-		[EVehicleType.AnnaVehicle] = "安娜飞车(4.0)"
+		[EVehicleType.WoodenOxenAndFlowingHorses] = "木牛流马"
 	};
 
 	public static readonly IReadOnlyDictionary<EElementalType, string> ElementalTypeNameByValue = new Dictionary<EElementalType, string>

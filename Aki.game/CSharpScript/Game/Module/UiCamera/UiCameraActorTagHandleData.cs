@@ -31,7 +31,7 @@ public class UiCameraActorTagHandleData : UiCameraReplaceActorHandleData
 		buffer[0] = ("HandleData", ToString());
 		buffer[1] = ("ReplaceCameraTag", text);
 		buffer[2] = ("CameraActorCount", val.Num());
-		instance.Info((ELogModule)67, (ELogAuthor)59, "查找替换相机Actor", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)69, (ELogAuthor)59, "查找替换相机Actor", (ReadOnlySpan<(string, object)>)buffer);
 		for (int i = 0; i < val.Num(); i++)
 		{
 			AActor val2 = val.Get(i);
@@ -46,7 +46,7 @@ public class UiCameraActorTagHandleData : UiCameraReplaceActorHandleData
 			buffer2[4] = ("FilmbackAspectRatio", (val4 != null) ? new float?(val4.Filmback.SensorAspectRatio) : ((float?)null));
 			buffer2[5] = ("FocalLength", (val4 != null) ? new float?(val4.CurrentFocalLength) : ((float?)null));
 			buffer2[6] = ("Aperture", (val4 != null) ? new float?(val4.CurrentAperture) : ((float?)null));
-			instance2.Info((ELogModule)67, (ELogAuthor)59, "替换相机Actor候选", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)69, (ELogAuthor)59, "替换相机Actor候选", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		if (val.Num() <= 0)
 		{

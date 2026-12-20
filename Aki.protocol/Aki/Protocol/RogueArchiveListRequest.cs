@@ -11,7 +11,7 @@ public sealed class RogueArchiveListRequest : IMessage<RogueArchiveListRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SeasonIdFieldNumber = 10;
+	public const int SeasonIdFieldNumber = 12;
 
 	private int seasonId_;
 
@@ -126,7 +126,7 @@ public sealed class RogueArchiveListRequest : IMessage<RogueArchiveListRequest>,
 	{
 		if (SeasonId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(SeasonId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RogueArchiveListRequest : IMessage<RogueArchiveListRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 80)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

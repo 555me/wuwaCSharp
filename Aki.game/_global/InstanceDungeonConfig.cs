@@ -77,7 +77,7 @@ public class InstanceDungeonConfig : ConfigBase
 		Nullable config = ConfigInstanceDungeonById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "获取副本配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "获取副本配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -88,7 +88,7 @@ public class InstanceDungeonConfig : ConfigBase
 		Nullable config = ConfigInstanceEnterControlById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "获取副本配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "获取副本配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -99,7 +99,7 @@ public class InstanceDungeonConfig : ConfigBase
 		Nullable config = ConfigInstanceDungeonTitleById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "获取副本标题配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "获取副本标题配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -110,7 +110,7 @@ public class InstanceDungeonConfig : ConfigBase
 		Nullable config = ConfigInstanceTrialRoleConfigById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)49, "获取副本试用角色配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)49, "获取副本试用角色配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -121,7 +121,7 @@ public class InstanceDungeonConfig : ConfigBase
 		Nullable config = ConfigInstanceGameplayModeById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)49, "获取副本玩法模式配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)49, "获取副本玩法模式配置错误", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 			return null;
 		}
 		return config;
@@ -280,7 +280,7 @@ public class InstanceDungeonConfig : ConfigBase
 		TWorldLevelToRecommendLevel[] array = TryGetRecommendLevelLookupList(id);
 		if (array == null)
 		{
-			Log.Instance.Error((ELogModule)103, (ELogAuthor)16, "推荐等级区间配置错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)105, (ELogAuthor)16, "推荐等级区间配置错误", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		int num = 0;

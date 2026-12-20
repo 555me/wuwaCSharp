@@ -10,7 +10,7 @@ using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
 using UnrealEngine;
 
-public class HonamiStoryQuestItem : UiPanelBase, IGridProxy<EHonamiStoryQuestType>
+public class HonamiStoryQuestItem : UiPanelBase, IGridProxy<EHonamiStoryQuestType>, IGridProxy
 {
 	private enum EHonamiStoryQuestItemComponent
 	{
@@ -120,7 +120,7 @@ public class HonamiStoryQuestItem : UiPanelBase, IGridProxy<EHonamiStoryQuestTyp
 
 	private Action<HonamiStoryQuestItemChildItem>? OnClickTask;
 
-	public IScrollViewDelegate<IGridProxy<EHonamiStoryQuestType>, EHonamiStoryQuestType>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 
@@ -163,7 +163,7 @@ public class HonamiStoryQuestItem : UiPanelBase, IGridProxy<EHonamiStoryQuestTyp
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)284, (ELogAuthor)79, "HonamiStoryQuestItem do not have callback", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)287, (ELogAuthor)79, "HonamiStoryQuestItem do not have callback", default(ReadOnlySpan<(string, object)>));
 		}
 		TaskChildItemList.Add(honamiStoryQuestItemChildItem);
 		return honamiStoryQuestItemChildItem;

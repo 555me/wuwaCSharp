@@ -67,15 +67,25 @@ public class AutoPilotCirclePathResult
 			return;
 		}
 		int? num = AutoPilotModel.Instance.SplineMoveComp?.CurrentSplineMoveParams?.CurrentRouteIndex;
-		if (num.HasValue)
+		if (!num.HasValue || num.Value >= PathToCircleRoadWays.Count)
 		{
-			if (num == PathToCircleRoadWays.Count - 1 && AutoPilotUtil.CheckReachEnd(PathToCircleRoadWays[num.Value].RoadSpline, actorComp.ActorLocationProxy, EnterCirclePoint))
+			return;
+		}
+		UKuroRoadway val = PathToCircleRoadWays[num.Value];
+		if (!((UnrealObject)val).IsValid())
+		{
+			return;
+		}
+		USplineComponent roadSpline = val.RoadSpline;
+		if (roadSpline != null && ((UnrealObject)roadSpline).IsValid())
+		{
+			if (num == PathToCircleRoadWays.Count - 1 && AutoPilotUtil.CheckReachEnd(val.RoadSpline, actorComp.ActorLocationProxy, EnterCirclePoint))
 			{
 				RefreshIsInCircle(isInCircle: true);
 			}
 			else
 			{
-				AutoPilotUtil.ProcessSplinePointsForAutoPilotRoute(PathToCircleRoadWays[num.Value], PathToCircleSplinePoints, actorComp.ActorLocationProxy, RoadWaySplinePointsMap);
+				AutoPilotUtil.ProcessSplinePointsForAutoPilotRoute(val, PathToCircleSplinePoints, actorComp.ActorLocationProxy, RoadWaySplinePointsMap);
 			}
 		}
 	}
@@ -130,7 +140,6 @@ public class AutoPilotCirclePathResult
 				RoadWaySplinePointsMap[val3.Id] = new List<double>();
 			}
 			AutoPilotUtil.GenerateAllSplinePoints(PathToCircleRoadWays.ToArray(), PathToCircleSplinePoints, actorComp.ActorLocationProxy, EnterCirclePoint, RoadWaySplinePointsMap);
-			AutoPilotController.Instance.AddTick(RefreshPathToCircleDataInAutoPilot);
 		}
 	}
 
@@ -168,5 +177,10 @@ public class AutoPilotCirclePathResult
 	public bool GetIsInCircle()
 	{
 		return IsInCircle;
+	}
+
+	public void Clear()
+	{
+		AutoPilotController.Instance.RemoveTick(RefreshPathToCircleDataInAutoPilot);
 	}
 }

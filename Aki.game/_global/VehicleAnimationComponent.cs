@@ -296,7 +296,7 @@ public class VehicleAnimationComponent : EntityComponent
 		if (HiddenCount >= 0)
 		{
 			ActorComp.EnableActor(TemporaryHiddenHandle.Value);
-			Log.Instance.Info((ELogModule)243, (ELogAuthor)58, "Actor上场隐藏一帧 【组件Disable 隐藏结束】", new ReadOnlySpan<(string, object)>(("Entity:", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)246, (ELogAuthor)58, "Actor上场隐藏一帧 【组件Disable 隐藏结束】", new ReadOnlySpan<(string, object)>(("Entity:", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		}
 		HiddenCount = -1;
 		UAnimInstance? mainAnimInstanceInternal = MainAnimInstanceInternal;
@@ -723,7 +723,7 @@ public class VehicleAnimationComponent : EntityComponent
 		else if (HiddenCount == 0)
 		{
 			ActorComp.EnableActor(TemporaryHiddenHandle.Value);
-			Log.Instance.Info((ELogModule)243, (ELogAuthor)58, "Actor上场隐藏一帧 【隐藏结束】", new ReadOnlySpan<(string, object)>(("Entity:", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)246, (ELogAuthor)58, "Actor上场隐藏一帧 【隐藏结束】", new ReadOnlySpan<(string, object)>(("Entity:", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			TemporaryHiddenHandle = null;
 			((USkinnedMeshComponent)((ACharacter)ActorComp.Actor).Mesh).VisibilityBasedAnimTickOption = DefaultVisibilityBasedAnimTickOption;
 			HiddenCount = -1;

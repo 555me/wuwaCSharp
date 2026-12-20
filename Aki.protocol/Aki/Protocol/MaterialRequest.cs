@@ -11,11 +11,11 @@ public sealed class MaterialRequest : IMessage<MaterialRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int MaterialInfoFieldNumber = 6;
+	public const int MaterialInfoFieldNumber = 5;
 
 	private MaterialInfo materialInfo_;
 
-	public const int CombatCommonFieldNumber = 3;
+	public const int CombatCommonFieldNumber = 6;
 
 	private CombatCommon combatCommon_;
 
@@ -151,15 +151,15 @@ public sealed class MaterialRequest : IMessage<MaterialRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (combatCommon_ != null)
-		{
-			output.WriteRawTag((byte)26);
-			output.WriteMessage((IMessage)(object)CombatCommon);
-		}
 		if (materialInfo_ != null)
 		{
-			output.WriteRawTag((byte)50);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)MaterialInfo);
+		}
+		if (combatCommon_ != null)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteMessage((IMessage)(object)CombatCommon);
 		}
 		if (_unknownFields != null)
 		{
@@ -233,19 +233,19 @@ public sealed class MaterialRequest : IMessage<MaterialRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
-				if (combatCommon_ == null)
-				{
-					CombatCommon = new CombatCommon();
-				}
-				input.ReadMessage((IMessage)(object)CombatCommon);
-				break;
-			case 50u:
+			case 42u:
 				if (materialInfo_ == null)
 				{
 					MaterialInfo = new MaterialInfo();
 				}
 				input.ReadMessage((IMessage)(object)MaterialInfo);
+				break;
+			case 50u:
+				if (combatCommon_ == null)
+				{
+					CombatCommon = new CombatCommon();
+				}
+				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
 			}
 		}

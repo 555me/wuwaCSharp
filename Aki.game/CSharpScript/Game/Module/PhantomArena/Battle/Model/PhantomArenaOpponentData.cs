@@ -266,7 +266,7 @@ public class PhantomArenaOpponentData
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("AfterPos", changeInfos[0].AfterPos);
 			buffer[1] = ("Index", cardDataByFightId.Index);
-			instance.Error((ELogModule)269, (ELogAuthor)10, "卡牌A位置不正确,不满足交换条件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)272, (ELogAuthor)10, "卡牌A位置不正确,不满足交换条件", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (SlotCardMap.ContainsKey(changeInfos[0].AfterPos))
@@ -278,7 +278,7 @@ public class PhantomArenaOpponentData
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("AfterPos", changeInfos[1].AfterPos);
 				buffer2[1] = ("Index", phantomCardData.Index);
-				instance2.Error((ELogModule)269, (ELogAuthor)10, "卡牌B位置不正确,不满足交换条件", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Error((ELogModule)272, (ELogAuthor)10, "卡牌B位置不正确,不满足交换条件", (ReadOnlySpan<(string, object)>)buffer2);
 				return;
 			}
 		}
@@ -426,7 +426,7 @@ public class PhantomArenaOpponentData
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)269, (ELogAuthor)10, "任务数据为空", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)272, (ELogAuthor)10, "任务数据为空", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 

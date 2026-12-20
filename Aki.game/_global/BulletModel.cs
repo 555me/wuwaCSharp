@@ -122,7 +122,7 @@ public class BulletModel : ModelBase
 		}
 		set
 		{
-			Log.Instance.Info((ELogModule)72, (ELogAuthor)21, "Set Bullet Func OpenHitMaterial", new ReadOnlySpan<(string, object)>(("val", (object)value)));
+			Log.Instance.Info((ELogModule)74, (ELogAuthor)21, "Set Bullet Func OpenHitMaterial", new ReadOnlySpan<(string, object)>(("val", (object)value)));
 			OpenHitMaterialInternal = value;
 		}
 	}
@@ -199,6 +199,7 @@ public class BulletModel : ModelBase
 	{
 		BulletActorPool.Preload();
 		BulletConfig.Instance.PreloadCommonWhitelist();
+		OrderedSet<BulletEntity>.WarmUp();
 	}
 
 	public bool IsBulletHit(int entityId)
@@ -278,9 +279,10 @@ public class BulletModel : ModelBase
 		return true;
 	}
 
-	public BulletEntity? CreateBullet(Entity owner, string bulletRowName, Nullable initialTransform, Nullable initTargetLocation, int skillId = 0, int? parentId = null, bool fromRemote = false, int targetId = 0, int? baseTransformId = null, int? baseVelocityId = null, Vector? size = null, BulletDataMain? bulletData = null, EBulletSyncType syncType = EBulletSyncType.Local, long? contextId = null, long? skillContextId = null, EBulletCreateSource source = (EBulletCreateSource)0, Nullable locationOffset = null, Nullable beginRotatorOffset = null, IVector? randomPosOffset = null, IVector? randomInitSpeedOffset = null, ISkillBattleContext? battleContext = null, HashSet<string>? parentIds = null, EBulletCreateSource createSource = EBulletCreateSource.Others)
+	public BulletEntity? CreateBullet(Entity owner, string bulletRowName, Nullable initialTransform, Nullable initTargetLocation, int skillId = 0, int? parentId = null, bool fromRemote = false, int targetId = 0, int? baseTransformId = null, int? baseVelocityId = null, Vector? size = null, BulletDataMain? bulletData = null, EBulletSyncType syncType = EBulletSyncType.Local, long? contextId = null, long? skillContextId = null, EBulletCreateSource source = (EBulletCreateSource)0, Nullable locationOffset = null, Nullable beginRotatorOffset = null, IVector? randomPosOffset = null, IVector? randomInitSpeedOffset = null, ISkillBattleContext? battleContext = null, HashSet<string>? parentIds = null, EBulletCreateSource createSource = EBulletCreateSource.Others, string trackTargetSocket = "")
 	{
-		//IL_019e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c5: Unknown result type (might be due to invalid IL or missing references)
 		bool flag = IsBulletDestroyWhenPlot(bulletRowName);
 		if (PlotPlaying & flag)
 		{
@@ -290,7 +292,7 @@ public class BulletModel : ModelBase
 		{
 			if (BulletConstant.Instance.OpenCreateLog)
 			{
-				Log.Instance.Info((ELogModule)72, (ELogAuthor)5, "BulletModel.InitBullet 中止，攻击者已不存在", new ReadOnlySpan<(string, object)>(("子弹名称:", (object)bulletRowName)));
+				Log.Instance.Info((ELogModule)74, (ELogAuthor)5, "BulletModel.InitBullet 中止，攻击者已不存在", new ReadOnlySpan<(string, object)>(("子弹名称:", (object)bulletRowName)));
 			}
 			return null;
 		}
@@ -335,7 +337,12 @@ public class BulletModel : ModelBase
 				}
 			}
 		}
-		BulletInitParams initParams = new BulletInitParams(owner, bulletRowName, initialTransform, initTargetLocation, skillId, parentId.GetValueOrDefault(), targetId, (bulletDataMain.Base.BornPositionStandard != EPositionStandard.父子弹或外部位置 && bulletDataMain.Base.BornPositionStandard != EPositionStandard.世界位置) ? baseTransformId.GetValueOrDefault() : 0, baseVelocityId.GetValueOrDefault(), size, fromRemote, syncType, contextId, skillContextId, source, locationOffset, beginRotatorOffset, battleContext, createSource);
+		Nullable trackTargetSocketName = FNameUtil.GetDynamicFName(trackTargetSocket);
+		if (trackTargetSocketName.HasValue && FNameUtil.IsNothing(trackTargetSocketName.Value))
+		{
+			trackTargetSocketName = null;
+		}
+		BulletInitParams initParams = new BulletInitParams(owner, bulletRowName, initialTransform, initTargetLocation, skillId, parentId.GetValueOrDefault(), targetId, (bulletDataMain.Base.BornPositionStandard != EPositionStandard.父子弹或外部位置 && bulletDataMain.Base.BornPositionStandard != EPositionStandard.世界位置) ? baseTransformId.GetValueOrDefault() : 0, baseVelocityId.GetValueOrDefault(), size, fromRemote, syncType, contextId, skillContextId, source, locationOffset, beginRotatorOffset, battleContext, createSource, trackTargetSocketName);
 		BulletEntity bulletEntity = BulletPool.CreateBulletEntity();
 		if (bulletEntity == null || !((ObjectBase)bulletEntity).Valid)
 		{
@@ -343,7 +350,7 @@ public class BulletModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("子弹创建者:", owner.GetComponent<BaseActorComponent>()?.Owner);
 			buffer[1] = ("子弹名称:", bulletRowName);
-			instance.Error((ELogModule)72, (ELogAuthor)5, "BulletModel.InitBullet error, 子弹创建 失败!", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)5, "BulletModel.InitBullet error, 子弹创建 失败!", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		BulletInfo bulletInfo = bulletEntity.GetBulletInfo();
@@ -519,7 +526,7 @@ public class BulletModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("子弹创建者Id:", attackerId);
 				buffer[1] = ("子弹:", value);
-				instance.Warn((ELogModule)72, (ELogAuthor)5, "BulletModel.DestroyBullet Warn, 获取被销毁子弹所在集合 失败！ ", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)74, (ELogAuthor)5, "BulletModel.DestroyBullet Warn, 获取被销毁子弹所在集合 失败！ ", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else
 			{
@@ -535,7 +542,7 @@ public class BulletModel : ModelBase
 			{
 				DestroyBulletPush val = DestroyBulletPush.Create();
 				val.Handle = bulletHandleById;
-				CombatNet.Instance.Send((EPushMessageId)28662, bulletInfo.Attacker, (IMessage)(object)val);
+				CombatNet.Instance.Send((EPushMessageId)17832, bulletInfo.Attacker, (IMessage)(object)val);
 				if (BulletConstant.Instance.OpenCreateLog)
 				{
 					BulletLog.Debug(false, (ELogAuthor)21, (Entity?)null, "销毁子弹 发送协议", bulletInfo, default(ReadOnlySpan<(string, object)>));
@@ -578,7 +585,7 @@ public class BulletModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("bulletRowName", bulletRowName);
 			buffer[1] = ("profileName", profileName);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "找不到快速移动对应的检测类型配置", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "找不到快速移动对应的检测类型配置", (ReadOnlySpan<(string, object)>)buffer);
 			return null;
 		}
 		}
@@ -651,7 +658,7 @@ public class BulletModel : ModelBase
 			DodgeInfoPush val = DodgeInfoPush.Create();
 			val.BulletOwnerId = MathUtils.Instance.NumberToLong(bulletOwnerCreatureDataId);
 			val.BulletId = bulletId;
-			CombatNet.Instance.Send((EPushMessageId)17078, dodgeEntity, (IMessage)(object)val, preMessageId);
+			CombatNet.Instance.Send((EPushMessageId)27376, dodgeEntity, (IMessage)(object)val, preMessageId);
 		}
 	}
 
@@ -705,7 +712,7 @@ public class BulletModel : ModelBase
 			buffer[0] = ("Bullet", bulletRowName);
 			buffer[1] = ("Key", text);
 			buffer[2] = ("Entity", value);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "获取自定义目标失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "获取自定义目标失败", (ReadOnlySpan<(string, object)>)buffer);
 			return 0;
 		}
 		return value;
@@ -721,7 +728,7 @@ public class BulletModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", text);
 			buffer[1] = ("Entity", targetId);
-			instance.Error((ELogModule)72, (ELogAuthor)21, "设置自定义目标失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)21, "设置自定义目标失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 
@@ -902,12 +909,12 @@ public class BulletModel : ModelBase
 		long creatureDataId = SceneBulletOwnerId;
 		if (creatureDataId == 0L)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "等待场景子弹owner创建失败, creatureDataId为0", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "等待场景子弹owner创建失败, creatureDataId为0", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		if (PreloadPromise != null)
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)17, "重复调用WaitSceneBulletOwnerInit", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)17, "重复调用WaitSceneBulletOwnerInit", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		PreloadPromise = new CustomPromise<bool>();
@@ -916,12 +923,12 @@ public class BulletModel : ModelBase
 		{
 			if (result != true)
 			{
-				Log.Instance.Warn((ELogModule)72, (ELogAuthor)17, "等待场景子弹owner创建失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)74, (ELogAuthor)17, "等待场景子弹owner创建失败", default(ReadOnlySpan<(string, object)>));
 				PreloadPromise?.SetResult(false);
 			}
 			else if (SceneBulletOwnerId != creatureDataId)
 			{
-				Log.Instance.Warn((ELogModule)72, (ELogAuthor)17, "等待场景子弹owner创建返回时，creatureDataId已改变", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)74, (ELogAuthor)17, "等待场景子弹owner创建返回时，creatureDataId已改变", default(ReadOnlySpan<(string, object)>));
 				PreloadPromise?.SetResult(false);
 			}
 			else
@@ -992,7 +999,7 @@ public class BulletModel : ModelBase
 				}
 				else
 				{
-					Log.Instance.Error((ELogModule)72, (ELogAuthor)73, "[BulletModel] 不存在实体Id", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)item)));
+					Log.Instance.Error((ELogModule)74, (ELogAuthor)73, "[BulletModel] 不存在实体Id", new ReadOnlySpan<(string, object)>(("CreatureDataId", (object)item)));
 				}
 			}
 		}
@@ -1111,7 +1118,7 @@ public class BulletModel : ModelBase
 			buffer[0] = ("弹幕DA", patternData);
 			buffer[1] = ("拥有者实体ID", ((ObjectBase)ownerEntity).Id);
 			buffer[2] = ("拥有者名称", ((UnrealUObject)val).GetName());
-			instance.Error((ELogModule)72, (ELogAuthor)29, "创建弹幕失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)29, "创建弹幕失败", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return num;
 	}
@@ -1122,7 +1129,7 @@ public class BulletModel : ModelBase
 		{
 			if (BulletConstant.Instance.OpenDestroyLog)
 			{
-				Log.Instance.Error((ELogModule)72, (ELogAuthor)29, "销毁弹幕开始", new ReadOnlySpan<(string, object)>(("弹幕Id", (object)patternId)));
+				Log.Instance.Error((ELogModule)74, (ELogAuthor)29, "销毁弹幕开始", new ReadOnlySpan<(string, object)>(("弹幕Id", (object)patternId)));
 			}
 			else
 			{
@@ -1197,11 +1204,11 @@ public class BulletModel : ModelBase
 			KuroBulletWorldInternal.OnBulletCameraShake.Add((Action<string>)OnBulletCameraShake);
 			KuroBulletWorldInternal.SetKFCAlgorithm(algorithm);
 			KuroBulletWorldInternal.RegisterBulletActionClassByTag(GameplayTagUtils.GetGameplayTagById(GameplayTagDefine.EGameplayTagId["子弹.KuroBullet.碰撞平地"]).Value, TSubclassOf<UBulletActionBase>.op_Implicit(UActionFlatGroundCollision.StaticClass()));
-			Log.Instance.Info((ELogModule)72, (ELogAuthor)29, "KuroBulletWorld创建成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)74, (ELogAuthor)29, "KuroBulletWorld创建成功", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
-			Log.Instance.Error((ELogModule)72, (ELogAuthor)29, "KuroBulletWorld创建失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)74, (ELogAuthor)29, "KuroBulletWorld创建失败", default(ReadOnlySpan<(string, object)>));
 		}
 		if (needHitWorldEntity && BulletHitWorldEntityManager == null)
 		{
@@ -1235,7 +1242,7 @@ public class BulletModel : ModelBase
 			UGameInstanceSubsystem gameInstanceSubsystem = USubsystemBlueprintLibrary.GetGameInstanceSubsystem((UObject)(object)GlobalData.GameInstance, TSubclassOf<UGameInstanceSubsystem>.op_Implicit(UKuroBulletCoreSubsystem.StaticClass()));
 			((UKuroBulletCoreSubsystem)((gameInstanceSubsystem is UKuroBulletCoreSubsystem) ? gameInstanceSubsystem : null)).DestroyWorld();
 			KuroBulletWorldInternal = null;
-			Log.Instance.Info((ELogModule)72, (ELogAuthor)29, "KuroBulletWorld销毁成功", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)74, (ELogAuthor)29, "KuroBulletWorld销毁成功", default(ReadOnlySpan<(string, object)>));
 		}
 	}
 
@@ -1268,7 +1275,7 @@ public class BulletModel : ModelBase
 	private void ForceDestroyKuroBulletWorld()
 	{
 		StopKuroBulletWorld();
-		Log.Instance.Info((ELogModule)72, (ELogAuthor)29, "KuroBulletWorld强制销毁完成", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)74, (ELogAuthor)29, "KuroBulletWorld强制销毁完成", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void StartKscBullet()

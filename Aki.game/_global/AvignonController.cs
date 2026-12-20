@@ -13,12 +13,12 @@ public class AvignonController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)21154, (Action<IMessage, CallbackStatus>)AvignonInfoUpdate);
+		Net.Instance.Register((ENotifyMessageId)21064, (Action<IMessage, CallbackStatus>)AvignonInfoUpdate);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)21154);
+		Net.Instance.UnRegister((ENotifyMessageId)21064);
 	}
 
 	protected override bool OnGetIsOpeningActivityRelativeView()
@@ -75,7 +75,7 @@ public class AvignonController : ActivityControllerBase
 		val.TaskId = taskId;
 		int avignonActivityId = AvignonModel.Instance.GetAvignonActivityId();
 		val.ActivityId = avignonActivityId;
-		Net.Instance.Call((ERequestMessageId)16650, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15293, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -86,7 +86,7 @@ public class AvignonController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26226);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25947);
 				}
 				else
 				{

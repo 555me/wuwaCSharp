@@ -45,7 +45,7 @@ public class HomeBtnModel : ModelBase
 				}
 				if (num == 0)
 				{
-					Log.Instance.Info((ELogModule)287, (ELogAuthor)88, "当前有UI界面不支持显示Home键", new ReadOnlySpan<(string, object)>(("ViewName:", (object)item.ViewInfo.Name)));
+					Log.Instance.Info((ELogModule)290, (ELogAuthor)88, "当前有UI界面不支持显示Home键", new ReadOnlySpan<(string, object)>(("ViewName:", (object)item.ViewInfo.Name)));
 					return false;
 				}
 			}
@@ -64,7 +64,7 @@ public class HomeBtnModel : ModelBase
 				}
 				if (num2 == 0)
 				{
-					Log.Instance.Info((ELogModule)287, (ELogAuthor)88, "当前有UI界面不支持返回主界面", new ReadOnlySpan<(string, object)>(("ViewName:", (object)pop.ViewInfo.Name)));
+					Log.Instance.Info((ELogModule)290, (ELogAuthor)88, "当前有UI界面不支持返回主界面", new ReadOnlySpan<(string, object)>(("ViewName:", (object)pop.ViewInfo.Name)));
 					return false;
 				}
 			}
@@ -112,7 +112,7 @@ public class HomeBtnModel : ModelBase
 		Nullable uiShowConfig = UiViewConfig.Instance.GetUiShowConfig(viewName);
 		if (!uiShowConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)287, (ELogAuthor)88, "未找到UI界面配置", new ReadOnlySpan<(string, object)>(("ViewName:", (object)viewName)));
+			Log.Instance.Error((ELogModule)290, (ELogAuthor)88, "未找到UI界面配置", new ReadOnlySpan<(string, object)>(("ViewName:", (object)viewName)));
 			return false;
 		}
 		UiShow value2 = uiShowConfig.Value;

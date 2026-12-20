@@ -11,11 +11,11 @@ public sealed class SolarSchoolBatchSyncResponse : IMessage<SolarSchoolBatchSync
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 4;
 
 	private ErrorCode errorCode_;
 
-	public const int FailedIndexFieldNumber = 8;
+	public const int FailedIndexFieldNumber = 11;
 
 	private int failedIndex_;
 
@@ -153,12 +153,12 @@ public sealed class SolarSchoolBatchSyncResponse : IMessage<SolarSchoolBatchSync
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)32);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (FailedIndex != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(FailedIndex);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class SolarSchoolBatchSyncResponse : IMessage<SolarSchoolBatchSync
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 32u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 64u:
+			case 88u:
 				FailedIndex = input.ReadInt32();
 				break;
 			}

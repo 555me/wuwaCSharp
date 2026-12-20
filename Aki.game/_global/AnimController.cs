@@ -18,13 +18,15 @@ public class AnimController : ControllerBase
 
 	private List<int> DeleteArray = new List<int>();
 
+	public bool EnableQuadrupedDebugLog;
+
 	private static AnimController? _Instance;
 
 	public static AnimController Instance => _Instance;
 
 	protected override bool OnInit()
 	{
-		Log.Instance.Info((ELogModule)145, (ELogAuthor)25, "AnimController.OnInit", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)148, (ELogAuthor)25, "AnimController.OnInit", default(ReadOnlySpan<(string, object)>));
 		FUpdateAnimInfoDelegate val = DelegateUtils.ToManualReleaseDelegate<FUpdateAnimInfoDelegate>((Delegate)new Action<int>(UpdateAnimInfo));
 		FUpdateAnimInfoDelegate val2 = DelegateUtils.ToManualReleaseDelegate<FUpdateAnimInfoDelegate>((Delegate)new Action<int>(UpdateMonsterAnimInfo));
 		FUpdateAnimInfoDelegate val3 = DelegateUtils.ToManualReleaseDelegate<FUpdateAnimInfoDelegate>((Delegate)new Action<int>(UpdateNpcAnimInfo));
@@ -33,14 +35,21 @@ public class AnimController : ControllerBase
 		UKuroAnimJsSubsystemProxy.RegisterUpdateNpcInfoCsFunction((UGameInstance)(object)GlobalData.GameInstance, val3);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "p.KuroHumanIK.CVarExtendClimbTraceRadius 0", (APlayerController)null);
 		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.EnableSoftAnimAssetRelease 1", (APlayerController)null);
-		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.EnableKuroPredictMotion 0", (APlayerController)null);
-		UeTickManageDefine.MovementPredictMode = false;
+		UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.Skel.DeferMovementChildTransforms 2", (APlayerController)null);
+		UeTickManageDefine.MovementPredictMode = true;
+		RegisterAbpUpdateHandlers();
 		return true;
+	}
+
+	private void RegisterAbpUpdateHandlers()
+	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		AnimModel.Instance.RegisterHandler<AbpMechaHandler>(AbpMechaHandler.AbpClassName);
 	}
 
 	protected override bool OnClear()
 	{
-		Log.Instance.Info((ELogModule)145, (ELogAuthor)25, "AnimController.OnClear", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)148, (ELogAuthor)25, "AnimController.OnClear", default(ReadOnlySpan<(string, object)>));
 		UKuroAnimJsSubsystemProxy.UnregisterUpdateAnimInfoFunction((UGameInstance)(object)GlobalData.GameInstance);
 		return true;
 	}
@@ -59,6 +68,7 @@ public class AnimController : ControllerBase
 		{
 			SeatMorphRuntimeMap.Remove(item2);
 		}
+		AnimModel.Instance.ScanInvalidHandlers();
 	}
 
 	public void SetSeatMorph(Entity seatEntity, int charEntityId, double seatMorphValue)
@@ -120,6 +130,11 @@ public class AnimController : ControllerBase
 	{
 		UpdateNpcAnimInfoMove(entityId);
 		UpdateNpcAnimInfoUnifiedState(entityId);
+	}
+
+	public void UpdateAnimInfoByAbp(UAnimInstance abp, int entityId, float deltaTime)
+	{
+		AnimModel.Instance.GetOrCreateHandler(abp, entityId)?.Update(abp, entityId, deltaTime);
 	}
 
 	public void UpdateAnimInfoMove(int entityId)
@@ -356,6 +371,85 @@ public class AnimController : ControllerBase
 				animLogicParamsSetter.UseLandAnimation = flag3;
 				logicParams.bUseLandAnimation = flag3;
 			}
+		}
+		if (component.QuadrupedControl != null)
+		{
+			UpdateQuadrupedAnimInfo(component);
+		}
+	}
+
+	public void UpdateQuadrupedAnimInfo(CharacterAnimationComponent animComp, bool forceUpdate = false)
+	{
+		AnimLogicParamsSetter animLogicParamsSetter = animComp.AnimLogicParamsSetter;
+		if (animLogicParamsSetter == null)
+		{
+			return;
+		}
+		QuadrupedControlLogic quadrupedControl = animComp.QuadrupedControl;
+		if (quadrupedControl == null && !forceUpdate)
+		{
+			return;
+		}
+		UAnimInstance? mainAnimInstance = animComp.MainAnimInstance;
+		UKuroAnimInstanceChar val = (UKuroAnimInstanceChar)(object)((mainAnimInstance is UKuroAnimInstanceChar) ? mainAnimInstance : null);
+		UAbpLogicParams val2 = ((val != null && ((UnrealObject)val).IsValid()) ? val.LogicParams : null);
+		if (val2 == null || !((UnrealObject)val2).IsValid())
+		{
+			val2 = null;
+			if (!forceUpdate)
+			{
+				return;
+			}
+		}
+		bool turnStartChanged = animLogicParamsSetter.QuadrupedTurnStartAngle == 0f != ((quadrupedControl?.TurnStartAngle ?? 0f) == 0f);
+		float num = quadrupedControl?.FrontTurnAngle ?? 0f;
+		if (forceUpdate || animLogicParamsSetter.QuadrupedFrontTurnAngle != num)
+		{
+			animLogicParamsSetter.QuadrupedFrontTurnAngle = num;
+			if (val2 != null)
+			{
+				val2.QuadrupedFrontTurnAngle = num;
+			}
+		}
+		float num2 = quadrupedControl?.TurnStartAngle ?? 0f;
+		if (forceUpdate || animLogicParamsSetter.QuadrupedTurnStartAngle != num2)
+		{
+			animLogicParamsSetter.QuadrupedTurnStartAngle = num2;
+			if (val2 != null)
+			{
+				val2.QuadrupedTurnStartAngle = num2;
+			}
+		}
+		float num3 = quadrupedControl?.LeanAlpha ?? 0f;
+		if (forceUpdate || animLogicParamsSetter.QuadrupedLeanAlpha != num3)
+		{
+			animLogicParamsSetter.QuadrupedLeanAlpha = num3;
+			if (val2 != null)
+			{
+				val2.QuadrupedLeanAlpha = num3;
+			}
+		}
+		float num4 = quadrupedControl?.SmoothedTurnAngle ?? 0f;
+		if (forceUpdate || animLogicParamsSetter.QuadrupedSmoothedTurnAngle != num4)
+		{
+			animLogicParamsSetter.QuadrupedSmoothedTurnAngle = num4;
+			if (val2 != null)
+			{
+				val2.QuadrupedSmoothedTurnAngle = num4;
+			}
+		}
+		float num5 = quadrupedControl?.RawTurnAngleNormalized ?? 0f;
+		if (forceUpdate || animLogicParamsSetter.QuadrupedRawTurnAngleNormalized != num5)
+		{
+			animLogicParamsSetter.QuadrupedRawTurnAngleNormalized = num5;
+			if (val2 != null)
+			{
+				val2.QuadrupedRawTurnAngleNormalized = num5;
+			}
+		}
+		if (EnableQuadrupedDebugLog && quadrupedControl != null && val2 != null)
+		{
+			LogQuadrupedAnimInfo(((ObjectBase)((EntityComponent)animComp).Entity).Id, animComp, quadrupedControl, val2, turnStartChanged);
 		}
 	}
 
@@ -741,8 +835,9 @@ public class AnimController : ControllerBase
 
 	public void UpdateMonsterAnimInfoMove(int entityId)
 	{
-		//IL_00b7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
 		CharacterAnimationComponent component = EntitySystem.Instance.GetComponent<CharacterAnimationComponent>(entityId);
 		if (component == null || !((EntityComponent)component).Valid)
 		{
@@ -751,6 +846,12 @@ public class AnimController : ControllerBase
 		UAnimInstance? mainAnimInstance = component.MainAnimInstance;
 		UAbpLogicParams logicParams = ((UKuroAnimInstanceChar)((mainAnimInstance is UKuroAnimInstanceChar) ? mainAnimInstance : null)).LogicParams;
 		AnimLogicParamsSetter animLogicParamsSetter = component.AnimLogicParamsSetter;
+		Rotator extraBlendSpaceFacingRotation = component.GetExtraBlendSpaceFacingRotation();
+		if (!animLogicParamsSetter.ExtraFaceBSRotator.Equals(extraBlendSpaceFacingRotation, 0.0001f))
+		{
+			animLogicParamsSetter.ExtraFaceBSRotator.DeepCopy(extraBlendSpaceFacingRotation);
+			logicParams.ExtraFaceBSRotatorRef = extraBlendSpaceFacingRotation.ToUeRotator();
+		}
 		CharacterActorComponent component2 = EntitySystem.Instance.GetComponent<CharacterActorComponent>(entityId);
 		if (component2 != null && ((EntityComponent)component2).Valid)
 		{
@@ -946,6 +1047,85 @@ public class AnimController : ControllerBase
 			{
 				animLogicParamsSetter.CharCameraState = directionState;
 				logicParams.CharCameraStateRef = (ECharViewDirectionStateType)(byte)directionState;
+			}
+		}
+	}
+
+	private void LogQuadrupedAnimInfo(int entityId, CharacterAnimationComponent animComp, QuadrupedControlLogic control, UAbpLogicParams @params, bool turnStartChanged)
+	{
+		//IL_00ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_031e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0352: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0503: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0537: Unknown result type (might be due to invalid IL or missing references)
+		if (control == null || !((Time.Instance.Frame % 15 == 0) | turnStartChanged))
+		{
+			return;
+		}
+		CharacterMoveComponent component = EntitySystem.Instance.GetComponent<CharacterMoveComponent>(entityId);
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray14<(string, object)> buffer = default;
+		buffer[0] = ("EntityId", entityId);
+		buffer[1] = ("Frame", Time.Instance.Frame);
+		buffer[2] = ("HasRootMotion", animComp.HasKuroRootMotion);
+		ref(string, object) reference = ref buffer[3];
+		UAnimInstance? shellAnimInstance = animComp.ShellAnimInstance;
+		reference = ("RootRotatable", (shellAnimInstance != null) ? new float?(shellAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines.Instance.ROOT_ROTATABLE, 0f, false, false)) : ((float?)null));
+		buffer[4] = ("CanUpdateMovingRotation", component != null && ((EntityComponent)component).Valid && component.CanUpdateMovingRotation());
+		buffer[5] = ("QuadrupedFrontTurnAngle", @params.QuadrupedFrontTurnAngle);
+		buffer[6] = ("QuadrupedSmoothedTurnAngle", @params.QuadrupedSmoothedTurnAngle);
+		buffer[7] = ("QuadrupedRawTurnAngleNormalized", @params.QuadrupedRawTurnAngleNormalized);
+		buffer[8] = ("QuadrupedTurnStartAngle", @params.QuadrupedTurnStartAngle);
+		buffer[9] = ("QuadrupedLeanAlpha", @params.QuadrupedLeanAlpha);
+		buffer[10] = ("ControlsInputRanges", control.ControlsInputRanges);
+		buffer[11] = ("HasMoveIntent", control.HasMoveIntent);
+		buffer[12] = ("CanTurnAround", control.CanTurnAround);
+		buffer[13] = ("DesiredTurnAngleDeg", control.DesiredTurnAngleDeg);
+		instance.Info((ELogModule)29, (ELogAuthor)43, "[CWZ][四足转身] LogicParams", (ReadOnlySpan<(string, object)>)buffer);
+		UAnimInstance shellAnimInstance2 = animComp.ShellAnimInstance;
+		UAnimInstance mainAnimInstance = animComp.MainAnimInstance;
+		if (shellAnimInstance2 != null && ((UnrealObject)shellAnimInstance2).IsValid())
+		{
+			Log instance2 = Log.Instance;
+			_003C_003Ey__InlineArray5<(string, object)> buffer2 = default;
+			buffer2[0] = ("EntityId", entityId);
+			buffer2[1] = ("Frame", Time.Instance.Frame);
+			buffer2[2] = ("Instance", ((UnrealUObject)shellAnimInstance2).GetName());
+			buffer2[3] = ("MainCurve", shellAnimInstance2.GetMainAnimsCurveValueWithDelta(CharacterNameDefines.Instance.ROOT_ROTATABLE, 0f, false, false));
+			buffer2[4] = ("OutputCurve", shellAnimInstance2.GetCurveValue(CharacterNameDefines.Instance.ROOT_ROTATABLE));
+			instance2.Info((ELogModule)29, (ELogAuthor)43, "[CWZ][四足曲线][Shell]", (ReadOnlySpan<(string, object)>)buffer2);
+			string mainAnimsDebugText = shellAnimInstance2.GetMainAnimsDebugText();
+			for (int i = 0; i < Math.Max(mainAnimsDebugText.Length, 1); i += 160)
+			{
+				Log instance3 = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer3 = default;
+				buffer3[0] = ("EntityId", entityId);
+				buffer3[1] = ("Frame", Time.Instance.Frame);
+				buffer3[2] = ("Part", i / 160);
+				buffer3[3] = ("Name(Weight,Time,Speed)", mainAnimsDebugText.Substring(i, Math.Min(160, mainAnimsDebugText.Length - i)));
+				instance3.Info((ELogModule)29, (ELogAuthor)43, "[CWZ][四足主动画][Shell]", (ReadOnlySpan<(string, object)>)buffer3);
+			}
+		}
+		if (mainAnimInstance != null && ((UnrealObject)mainAnimInstance).IsValid())
+		{
+			Log instance4 = Log.Instance;
+			_003C_003Ey__InlineArray5<(string, object)> buffer4 = default;
+			buffer4[0] = ("EntityId", entityId);
+			buffer4[1] = ("Frame", Time.Instance.Frame);
+			buffer4[2] = ("Instance", ((UnrealUObject)mainAnimInstance).GetName());
+			buffer4[3] = ("MainCurve", mainAnimInstance.GetMainAnimsCurveValueWithDelta(CharacterNameDefines.Instance.ROOT_ROTATABLE, 0f, false, false));
+			buffer4[4] = ("OutputCurve", mainAnimInstance.GetCurveValue(CharacterNameDefines.Instance.ROOT_ROTATABLE));
+			instance4.Info((ELogModule)29, (ELogAuthor)43, "[CWZ][四足曲线][Main]", (ReadOnlySpan<(string, object)>)buffer4);
+			string mainAnimsDebugText2 = mainAnimInstance.GetMainAnimsDebugText();
+			for (int j = 0; j < Math.Max(mainAnimsDebugText2.Length, 1); j += 160)
+			{
+				Log instance5 = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer5 = default;
+				buffer5[0] = ("EntityId", entityId);
+				buffer5[1] = ("Frame", Time.Instance.Frame);
+				buffer5[2] = ("Part", j / 160);
+				buffer5[3] = ("Name(Weight,Time,Speed)", mainAnimsDebugText2.Substring(j, Math.Min(160, mainAnimsDebugText2.Length - j)));
+				instance5.Info((ELogModule)29, (ELogAuthor)43, "[CWZ][四足主动画][Main]", (ReadOnlySpan<(string, object)>)buffer5);
 			}
 		}
 	}

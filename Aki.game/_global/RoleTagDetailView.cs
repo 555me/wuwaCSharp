@@ -41,7 +41,7 @@ public class RoleTagDetailView : UiViewBase
 	{
 		if (!(OpenParam is int[] collection))
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleTagDetailView无效tagList", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleTagDetailView无效tagList", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CaptionItem = new PopupCaptionItem(GetItem(0));

@@ -11,8 +11,6 @@ internal struct ArrayBuilder<T>
 
 	public int Capacity => _array?.Length ?? 0;
 
-	public int Count => _count;
-
 	public void Add(T item)
 	{
 		if (_count == Capacity)
@@ -46,9 +44,9 @@ internal struct ArrayBuilder<T>
 	{
 		int capacity = Capacity;
 		int num = ((capacity == 0) ? 4 : (2 * capacity));
-		if ((uint)num > 2147483591u)
+		if ((uint)num > (uint)Array.MaxLength)
 		{
-			num = Math.Max(capacity + 1, 2147483591);
+			num = Math.Max(capacity + 1, Array.MaxLength);
 		}
 		num = Math.Max(num, minimum);
 		T[] array = new T[num];

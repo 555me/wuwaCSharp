@@ -13,13 +13,13 @@ public sealed class SceneBlockSplitHumanFullNotify : IMessage<SceneBlockSplitHum
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 5;
+	public const int PlayerIdFieldNumber = 15;
 
 	private int playerId_;
 
-	public const int DownloadBlockIdFieldNumber = 3;
+	public const int DownloadBlockIdFieldNumber = 14;
 
-	private static readonly FieldCodec<int> _repeated_downloadBlockId_codec = FieldCodec.ForInt32(26u);
+	private static readonly FieldCodec<int> _repeated_downloadBlockId_codec = FieldCodec.ForInt32(114u);
 
 	private readonly RepeatedField<int> downloadBlockId_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class SceneBlockSplitHumanFullNotify : IMessage<SceneBlockSplitHum
 		downloadBlockId_.WriteTo(ref output, _repeated_downloadBlockId_codec);
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class SceneBlockSplitHumanFullNotify : IMessage<SceneBlockSplitHum
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-			case 26u:
+			case 112u:
+			case 114u:
 				downloadBlockId_.AddEntriesFrom(ref input, _repeated_downloadBlockId_codec);
 				break;
-			case 40u:
+			case 120u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

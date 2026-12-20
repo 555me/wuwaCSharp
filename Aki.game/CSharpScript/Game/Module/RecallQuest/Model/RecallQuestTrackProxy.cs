@@ -28,7 +28,7 @@ public class RecallQuestTrackProxy : IQuestTrackSlot
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("任务Id", quest.Id);
 			buffer[1] = ("Type", quest.Type);
-			instance.Info((ELogModule)106, (ELogAuthor)28, "[Recall] 拒收非 Recall 任务的追踪请求", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)108, (ELogAuthor)28, "[Recall] 拒收非 Recall 任务的追踪请求", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;

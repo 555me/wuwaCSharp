@@ -11,7 +11,7 @@ public sealed class PhantomBattleBoardSettleNotify : IMessage<PhantomBattleBoard
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IsWinFieldNumber = 7;
+	public const int IsWinFieldNumber = 10;
 
 	private bool isWin_;
 
@@ -19,11 +19,11 @@ public sealed class PhantomBattleBoardSettleNotify : IMessage<PhantomBattleBoard
 
 	private PhantomBattleSettleReward reward_;
 
-	public const int ActIdFieldNumber = 14;
+	public const int ActIdFieldNumber = 8;
 
 	private int actId_;
 
-	public const int SettleTypeFieldNumber = 4;
+	public const int SettleTypeFieldNumber = 6;
 
 	private PhantomBattleBoardSettleType settleType_;
 
@@ -207,23 +207,23 @@ public sealed class PhantomBattleBoardSettleNotify : IMessage<PhantomBattleBoard
 	{
 		if (SettleType != PhantomBattleBoardSettleType.CommonSettle)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)SettleType);
+		}
+		if (ActId != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(ActId);
 		}
 		if (IsWin)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteBool(IsWin);
 		}
 		if (reward_ != null)
 		{
 			output.WriteRawTag((byte)106);
 			output.WriteMessage((IMessage)(object)Reward);
-		}
-		if (ActId != 0)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt32(ActId);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,10 +309,13 @@ public sealed class PhantomBattleBoardSettleNotify : IMessage<PhantomBattleBoard
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 48u:
 				SettleType = (PhantomBattleBoardSettleType)input.ReadEnum();
 				break;
-			case 56u:
+			case 64u:
+				ActId = input.ReadInt32();
+				break;
+			case 80u:
 				IsWin = input.ReadBool();
 				break;
 			case 106u:
@@ -321,9 +324,6 @@ public sealed class PhantomBattleBoardSettleNotify : IMessage<PhantomBattleBoard
 					Reward = new PhantomBattleSettleReward();
 				}
 				input.ReadMessage((IMessage)(object)Reward);
-				break;
-			case 112u:
-				ActId = input.ReadInt32();
 				break;
 			}
 		}

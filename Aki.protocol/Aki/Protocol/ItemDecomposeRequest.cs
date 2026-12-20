@@ -13,9 +13,9 @@ public sealed class ItemDecomposeRequest : IMessage<ItemDecomposeRequest>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemListFieldNumber = 13;
+	public const int ItemListFieldNumber = 9;
 
-	private static readonly FieldCodec<DecomposeItemInfo> _repeated_itemList_codec = FieldCodec.ForMessage<DecomposeItemInfo>(106u, DecomposeItemInfo.Parser);
+	private static readonly FieldCodec<DecomposeItemInfo> _repeated_itemList_codec = FieldCodec.ForMessage<DecomposeItemInfo>(74u, DecomposeItemInfo.Parser);
 
 	private readonly RepeatedField<DecomposeItemInfo> itemList_ = new RepeatedField<DecomposeItemInfo>();
 
@@ -160,7 +160,7 @@ public sealed class ItemDecomposeRequest : IMessage<ItemDecomposeRequest>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 74)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

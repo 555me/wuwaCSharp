@@ -66,14 +66,14 @@ public class MusicalInstrumentController : ControllerBase
 				Func<MusicalInstrumentSubController> valueOrDefault;
 				if (musicalInstrumentController.SubControllerMap.ContainsKey(param.Type) || musicalInstrumentController.IsEntering)
 				{
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "乐器玩法已存在", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "乐器玩法已存在", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
 				}
 				else
 				{
 					valueOrDefault = MusicalInstrumentDefine.MusicalInstrumentSubControllerCreators.GetValueOrDefault(param.Type);
 					if (valueOrDefault == null)
 					{
-						Log.Instance.Error((ELogModule)340, (ELogAuthor)88, $"未找到类型{param.Type}对应的SubController", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Error((ELogModule)343, (ELogAuthor)88, $"未找到类型{param.Type}对应的SubController", default(ReadOnlySpan<(string, object)>));
 					}
 					else
 					{
@@ -121,13 +121,13 @@ public class MusicalInstrumentController : ControllerBase
 					if (!val.GetResult())
 					{
 						musicalInstrumentController.ResumeOtherAudio();
-						Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "乐器玩法进入失败", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
+						Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "乐器玩法进入失败", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
 						musicalInstrumentController.SubControllerMap.Remove(param.Type);
 						_003CsubModel_003E5__2?.ClearQteData();
 					}
 					else
 					{
-						Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "乐器玩法进入完成", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
+						Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "乐器玩法进入完成", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
 					}
 				}
 				finally
@@ -213,7 +213,7 @@ public class MusicalInstrumentController : ControllerBase
 				MusicalInstrumentSubController valueOrDefault = default;
 				if (musicalInstrumentController.IsEntering)
 				{
-					Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "乐器玩法进入中，取消进入流程", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
+					Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "乐器玩法进入中，取消进入流程", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
 					musicalInstrumentController.SubControllerMap.GetValueOrDefault(param.Type)?.CancelEnter();
 					result = false;
 				}
@@ -229,7 +229,7 @@ public class MusicalInstrumentController : ControllerBase
 						musicalInstrumentController.IsExiting = true;
 						goto IL_00ee;
 					}
-					Log.Instance.Error((ELogModule)340, (ELogAuthor)88, "乐器玩法不存在", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
+					Log.Instance.Error((ELogModule)343, (ELogAuthor)88, "乐器玩法不存在", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
 					result = false;
 				}
 				goto end_IL_000e;
@@ -264,7 +264,7 @@ public class MusicalInstrumentController : ControllerBase
 					}
 				}
 				musicalInstrumentController.ResumeOtherAudio();
-				Log.Instance.Info((ELogModule)340, (ELogAuthor)88, "乐器玩法退出完成", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
+				Log.Instance.Info((ELogModule)343, (ELogAuthor)88, "乐器玩法退出完成", new ReadOnlySpan<(string, object)>(("Type", (object)param.Type)));
 				musicalInstrumentController.SubControllerMap.Remove(param.Type);
 				result = true;
 				end_IL_000e:;
@@ -319,7 +319,7 @@ public class MusicalInstrumentController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)19034, (Action<IMessage, CallbackStatus>)OnZitherPlayNoteNotify);
+		Net.Instance.Register((ENotifyMessageId)17497, (Action<IMessage, CallbackStatus>)OnZitherPlayNoteNotify);
 		return true;
 	}
 
@@ -357,7 +357,7 @@ public class MusicalInstrumentController : ControllerBase
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)19034);
+		Net.Instance.UnRegister((ENotifyMessageId)17497);
 		SubControllerMap.Clear();
 		IsEntering = false;
 		IsExiting = false;
@@ -372,7 +372,7 @@ public class MusicalInstrumentController : ControllerBase
 		IInstrumentQteConfig val = QteConfigFbLru.Get(qteId);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)340, (ELogAuthor)88, "乐器玩法:读取乐器Qte配置FB数据失败", new ReadOnlySpan<(string, object)>(("QteId", (object)qteId)));
+			Log.Instance.Error((ELogModule)343, (ELogAuthor)88, "乐器玩法:读取乐器Qte配置FB数据失败", new ReadOnlySpan<(string, object)>(("QteId", (object)qteId)));
 			return null;
 		}
 		List<List<int>> qteSequence = val.QteSequence;
@@ -439,7 +439,7 @@ public class MusicalInstrumentController : ControllerBase
 	{
 		ZitherPlayNotePush val = ZitherPlayNotePush.Create();
 		val.Note = @event;
-		Net.Instance.Send((EPushMessageId)16749, (IMessage)(object)val);
+		Net.Instance.Send((EPushMessageId)15323, (IMessage)(object)val);
 	}
 
 	private void MuteOtherAudio()

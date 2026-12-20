@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using CSharpScript.Game.Module.Battle;
 using UnrealEngine;
@@ -29,12 +30,23 @@ public class TsBattleUiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IUn
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static string GetBattleScoreStr()
 	{
-		int num = BattleScoreModel.Instance?.GetCurScoreId() ?? 0;
-		if (num == 0)
+		string text = "";
+		IReadOnlyDictionary<int, bool> readOnlyDictionary = BattleScoreModel.Instance?.GetScoreEnableMap();
+		if (readOnlyDictionary == null)
 		{
-			return "";
+			return text;
 		}
-		return $"Id:{num},Score:{BattleScoreModel.Instance?.GetScore(num) ?? 0}";
+		foreach (KeyValuePair<int, bool> item in readOnlyDictionary)
+		{
+			if (item.Value)
+			{
+				int key = item.Key;
+				int value = BattleScoreModel.Instance?.GetScore(key) ?? 0;
+				int value2 = BattleScoreModel.Instance?.GetScoreLevel(key) ?? 0;
+				text += $"Id:{key}, Score:{value}, Level:{value2} \n";
+			}
+		}
+		return text;
 	}
 
 	public static UClassStackOnlyPtr StaticClass()

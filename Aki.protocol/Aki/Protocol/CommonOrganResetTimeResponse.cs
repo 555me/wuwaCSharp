@@ -11,15 +11,15 @@ public sealed class CommonOrganResetTimeResponse : IMessage<CommonOrganResetTime
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 9;
+	public const int ErrorCodeFieldNumber = 5;
 
 	private ErrorCode errorCode_;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 8;
 
 	private long entityId_;
 
-	public const int ResetTimeFieldNumber = 15;
+	public const int ResetTimeFieldNumber = 7;
 
 	private int resetTime_;
 
@@ -178,20 +178,20 @@ public sealed class CommonOrganResetTimeResponse : IMessage<CommonOrganResetTime
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteInt64(EntityId);
-		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)40);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (ResetTime != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(ResetTime);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class CommonOrganResetTimeResponse : IMessage<CommonOrganResetTime
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				EntityId = input.ReadInt64();
-				break;
-			case 72u:
+			case 40u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 120u:
+			case 56u:
 				ResetTime = input.ReadInt32();
+				break;
+			case 64u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

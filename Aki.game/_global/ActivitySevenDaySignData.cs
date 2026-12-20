@@ -18,7 +18,7 @@ public class ActivitySevenDaySignData : ActivityBaseData
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("ActivityId", Id);
 		buffer[1] = ("SignStateList", DayRewardStateList);
-		instance.Info((ELogModule)199, (ELogAuthor)38, "[ActivitySevenDaySign][Phrase]签到活动签到状态打印", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)202, (ELogAuthor)38, "[ActivitySevenDaySign][Phrase]签到活动签到状态打印", (ReadOnlySpan<(string, object)>)buffer);
 		EventSystem.Instance.Emit(EEventName.ActivityViewRefreshCurrent, Id);
 	}
 
@@ -71,7 +71,7 @@ public class ActivitySevenDaySignData : ActivityBaseData
 		buffer[1] = ("SignIndex", notify.Index);
 		buffer[2] = ("SignState", notify.SignState);
 		buffer[3] = ("SignStateList", DayRewardStateList);
-		instance.Info((ELogModule)199, (ELogAuthor)38, "[ActivitySevenDaySign][UpdateData]签到活动签到状态改变", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)202, (ELogAuthor)38, "[ActivitySevenDaySign][UpdateData]签到活动签到状态改变", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public void CheckGrandRewardRefresh(int day)

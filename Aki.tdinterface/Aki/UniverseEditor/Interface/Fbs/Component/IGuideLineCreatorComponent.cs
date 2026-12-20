@@ -73,11 +73,6 @@ public struct IGuideLineCreatorComponent : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGuideLineCreatorComponent GetRootAsIGuideLineCreatorComponent(ByteBuffer _bb)
 	{
 		return GetRootAsIGuideLineCreatorComponent(_bb, default);
@@ -99,97 +94,5 @@ public struct IGuideLineCreatorComponent : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGuideLineCreatorComponent> CreateIGuideLineCreatorComponent(FlatBufferBuilder builder, bool Disabled = false, Offset<IColorChangeStrategyOfRGB> ColorChangeOptionOffset = default(Offset<IColorChangeStrategyOfRGB>), int SplineEntityId = 0, Offset<IGuideLineCreatorScanOption> ScanOptionOffset = default(Offset<IGuideLineCreatorScanOption>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddScanOption(builder, ScanOptionOffset);
-		AddSplineEntityId(builder, SplineEntityId);
-		AddColorChangeOption(builder, ColorChangeOptionOffset);
-		AddNullMask(builder, NullMask);
-		AddDisabled(builder, Disabled);
-		return EndIGuideLineCreatorComponent(builder);
-	}
-
-	public static void StartIGuideLineCreatorComponent(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddDisabled(FlatBufferBuilder builder, bool disabled)
-	{
-		builder.AddBool(0, disabled, false);
-	}
-
-	public static void AddColorChangeOption(FlatBufferBuilder builder, Offset<IColorChangeStrategyOfRGB> colorChangeOptionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, colorChangeOptionOffset.Value, 0);
-	}
-
-	public static void AddSplineEntityId(FlatBufferBuilder builder, int splineEntityId)
-	{
-		builder.AddInt(2, splineEntityId, 0);
-	}
-
-	public static void AddScanOption(FlatBufferBuilder builder, Offset<IGuideLineCreatorScanOption> scanOptionOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, scanOptionOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(4, nullMask, (byte)0);
-	}
-
-	public static Offset<IGuideLineCreatorComponent> EndIGuideLineCreatorComponent(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGuideLineCreatorComponent>(builder.EndTable());
-	}
-
-	public IGuideLineCreatorComponentT UnPack()
-	{
-		IGuideLineCreatorComponentT guideLineCreatorComponentT = new IGuideLineCreatorComponentT();
-		UnPackTo(guideLineCreatorComponentT);
-		return guideLineCreatorComponentT;
-	}
-
-	public void UnPackTo(IGuideLineCreatorComponentT _o)
-	{
-		_o.Disabled = Disabled;
-		_o.ColorChangeOption = (ColorChangeOption.HasValue ? ColorChangeOption.Value.UnPack() : null);
-		_o.SplineEntityId = SplineEntityId;
-		_o.ScanOption = (ScanOption.HasValue ? ScanOption.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IGuideLineCreatorComponent> Pack(FlatBufferBuilder builder, IGuideLineCreatorComponentT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IColorChangeStrategyOfRGB> colorChangeOptionOffset = ((_o.ColorChangeOption == null) ? default(Offset<IColorChangeStrategyOfRGB>) : IColorChangeStrategyOfRGB.Pack(builder, _o.ColorChangeOption));
-		Offset<IGuideLineCreatorScanOption> scanOptionOffset = ((_o.ScanOption == null) ? default(Offset<IGuideLineCreatorScanOption>) : IGuideLineCreatorScanOption.Pack(builder, _o.ScanOption));
-		return CreateIGuideLineCreatorComponent(builder, _o.Disabled, colorChangeOptionOffset, _o.SplineEntityId, scanOptionOffset, _o.NullMask);
 	}
 }

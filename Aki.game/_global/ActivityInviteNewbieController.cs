@@ -37,12 +37,12 @@ public class ActivityInviteNewbieController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)16402, (Action<IMessage, CallbackStatus>)HandleActivityDataNotify);
+		Net.Instance.Register((ENotifyMessageId)24097, (Action<IMessage, CallbackStatus>)HandleActivityDataNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16402);
+		Net.Instance.UnRegister((ENotifyMessageId)24097);
 	}
 
 	private void HandleActivityDataNotify(IMessage? msg, CallbackStatus? _)
@@ -75,7 +75,7 @@ public class ActivityInviteNewbieController : ActivityControllerBase
 	private void RequestSaveReadState()
 	{
 		H5CircumFluenceActivityReadRequest val = H5CircumFluenceActivityReadRequest.Create();
-		Net.Instance.Call((ERequestMessageId)20511, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28238, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? _) =>
 		{
 		}), 0);
 	}
@@ -86,11 +86,11 @@ public class ActivityInviteNewbieController : ActivityControllerBase
 		string rootUrl = InviteNewbieModel.Instance.RootUrl;
 		if (StringUtils.IsEmpty(rootUrl))
 		{
-			Log.Instance.Info((ELogModule)238, (ELogAuthor)65, "无法获取根链接", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)241, (ELogAuthor)65, "无法获取根链接", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		text = PublicUtil.Instance.GetExternalUrl(rootUrl, PublicUtil.EExternalUrlReason.InviteNewbie);
-		Log.Instance.Info((ELogModule)238, (ELogAuthor)65, "打开外部链接", new ReadOnlySpan<(string, object)>(("url", (object)text)));
+		Log.Instance.Info((ELogModule)241, (ELogAuthor)65, "打开外部链接", new ReadOnlySpan<(string, object)>(("url", (object)text)));
 		if (text == null)
 		{
 			return;
@@ -104,7 +104,7 @@ public class ActivityInviteNewbieController : ActivityControllerBase
 			if (KuroSdkController.Instance.CanUseSdk())
 			{
 				text = PublicUtil.Instance.GetExtendExternalUrl(text);
-				KuroSdkController.Instance.OpenWebView("", text, isLandscape: true, transparent: true);
+				KuroSdkController.Instance.OpenWebView("", text, isLandscape: true, WebViewOpenSource.InviteNewbie);
 			}
 			else
 			{

@@ -13,13 +13,13 @@ public sealed class TrapDefenseCurChallengeInfoResponse : IMessage<TrapDefenseCu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 3;
 
 	private ErrorCode errorCode_;
 
-	public const int TargetFieldNumber = 11;
+	public const int TargetFieldNumber = 4;
 
-	private static readonly FieldCodec<int> _repeated_target_codec = FieldCodec.ForInt32(90u);
+	private static readonly FieldCodec<int> _repeated_target_codec = FieldCodec.ForInt32(34u);
 
 	private readonly RepeatedField<int> target_ = new RepeatedField<int>();
 
@@ -144,7 +144,7 @@ public sealed class TrapDefenseCurChallengeInfoResponse : IMessage<TrapDefenseCu
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)24);
 			output.WriteEnum((int)ErrorCode);
 		}
 		target_.WriteTo(ref output, _repeated_target_codec);
@@ -205,11 +205,11 @@ public sealed class TrapDefenseCurChallengeInfoResponse : IMessage<TrapDefenseCu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 80u:
+			case 24u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 88u:
-			case 90u:
+			case 32u:
+			case 34u:
 				target_.AddEntriesFrom(ref input, _repeated_target_codec);
 				break;
 			}

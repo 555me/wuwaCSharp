@@ -11,15 +11,15 @@ public sealed class RoguelikeChooseDataResultRequest : IMessage<RoguelikeChooseD
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BindIdFieldNumber = 11;
+	public const int BindIdFieldNumber = 3;
 
 	private int bindId_;
 
-	public const int IndexFieldNumber = 15;
+	public const int IndexFieldNumber = 2;
 
 	private int index_;
 
-	public const int LayerFieldNumber = 8;
+	public const int LayerFieldNumber = 11;
 
 	private int layer_;
 
@@ -178,20 +178,20 @@ public sealed class RoguelikeChooseDataResultRequest : IMessage<RoguelikeChooseD
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Layer != 0)
+		if (Index != 0)
 		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(Layer);
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(Index);
 		}
 		if (BindId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(BindId);
 		}
-		if (Index != 0)
+		if (Layer != 0)
 		{
-			output.WriteRawTag((byte)120);
-			output.WriteInt32(Index);
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(Layer);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class RoguelikeChooseDataResultRequest : IMessage<RoguelikeChooseD
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				Layer = input.ReadInt32();
+			case 16u:
+				Index = input.ReadInt32();
 				break;
-			case 88u:
+			case 24u:
 				BindId = input.ReadInt32();
 				break;
-			case 120u:
-				Index = input.ReadInt32();
+			case 88u:
+				Layer = input.ReadInt32();
 				break;
 			}
 		}

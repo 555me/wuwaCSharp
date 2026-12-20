@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,11 +8,11 @@ public struct FloroRanchSkillType : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? Param1Cache;
+	private Dictionary<string, string>? Param1Cache;
 
-	private FrozenDictionary<string, string>? Param2Cache;
+	private Dictionary<string, string>? Param2Cache;
 
-	private FrozenDictionary<string, string>? Param3Cache;
+	private Dictionary<string, string>? Param3Cache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -215,7 +214,7 @@ public struct FloroRanchSkillType : IFlatbufferObject
 	{
 		if (Param1Cache == null)
 		{
-			Param1Cache = Param1Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param1Cache = Param1Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -223,7 +222,7 @@ public struct FloroRanchSkillType : IFlatbufferObject
 	{
 		if (Param2Cache == null)
 		{
-			Param2Cache = Param2Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param2Cache = Param2Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -231,25 +230,7 @@ public struct FloroRanchSkillType : IFlatbufferObject
 	{
 		if (Param3Cache == null)
 		{
-			Param3Cache = Param3Iter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			Param3Cache = Param3Iter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetParam1FrozenDict()
-	{
-		EnsureParam1CacheIfNeeded();
-		return Param1Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam2FrozenDict()
-	{
-		EnsureParam2CacheIfNeeded();
-		return Param2Cache;
-	}
-
-	public FrozenDictionary<string, string> GetParam3FrozenDict()
-	{
-		EnsureParam3CacheIfNeeded();
-		return Param3Cache;
 	}
 }

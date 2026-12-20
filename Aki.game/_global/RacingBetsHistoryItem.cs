@@ -134,7 +134,7 @@ public class RacingBetsHistoryItem : GridProxyAbstract<RacingBetsLegMatchData>
 	{
 		if (LegMatchData == null)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "投注历史界面 item LegMatchData undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "投注历史界面 item LegMatchData undefined", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RacingBetsSeasonData racingBetsSeasonData = RacingBetsModel.Instance.GetRacingBetsSeasonData();

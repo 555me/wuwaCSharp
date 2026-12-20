@@ -24,6 +24,8 @@ public enum EBTNode
 	TsTaskChangeNpcAbpState,
 	TsTaskEnableEntityLookAt,
 	TsTaskDisableEntityLookAt,
+	TsTaskPlayFlow,
+	TsTaskSendBattleTag,
 	TsDecoratorCheck,
 	TsDecoratorActorsLocation,
 	TsDecoratorBlackboardActorsLocation,

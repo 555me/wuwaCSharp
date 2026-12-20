@@ -11,19 +11,19 @@ public sealed class PlaceItemOnBoardNotify : IMessage<PlaceItemOnBoardNotify>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TargetBoardEntityIdFieldNumber = 6;
+	public const int TargetBoardEntityIdFieldNumber = 2;
 
 	private long targetBoardEntityId_;
 
-	public const int PlacementEntityIdFieldNumber = 14;
+	public const int PlacementEntityIdFieldNumber = 15;
 
 	private long placementEntityId_;
 
-	public const int ToPlaceFieldNumber = 15;
+	public const int ToPlaceFieldNumber = 10;
 
 	private int toPlace_;
 
-	public const int PosOnBoardFieldNumber = 5;
+	public const int PosOnBoardFieldNumber = 1;
 
 	private BoardGridPositionInfo posOnBoard_;
 
@@ -207,23 +207,23 @@ public sealed class PlaceItemOnBoardNotify : IMessage<PlaceItemOnBoardNotify>, I
 	{
 		if (posOnBoard_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)10);
 			output.WriteMessage((IMessage)(object)PosOnBoard);
 		}
 		if (TargetBoardEntityId != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(TargetBoardEntityId);
-		}
-		if (PlacementEntityId != 0L)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteInt64(PlacementEntityId);
 		}
 		if (ToPlace != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(ToPlace);
+		}
+		if (PlacementEntityId != 0L)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteInt64(PlacementEntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -309,21 +309,21 @@ public sealed class PlaceItemOnBoardNotify : IMessage<PlaceItemOnBoardNotify>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 10u:
 				if (posOnBoard_ == null)
 				{
 					PosOnBoard = new BoardGridPositionInfo();
 				}
 				input.ReadMessage((IMessage)(object)PosOnBoard);
 				break;
-			case 48u:
+			case 16u:
 				TargetBoardEntityId = input.ReadInt64();
 				break;
-			case 112u:
-				PlacementEntityId = input.ReadInt64();
+			case 80u:
+				ToPlace = input.ReadInt32();
 				break;
 			case 120u:
-				ToPlace = input.ReadInt32();
+				PlacementEntityId = input.ReadInt64();
 				break;
 			}
 		}

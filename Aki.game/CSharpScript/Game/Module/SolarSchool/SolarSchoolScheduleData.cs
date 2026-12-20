@@ -107,7 +107,7 @@ public class SolarSchoolScheduleData : SolarSchoolRecordBase
 		{
 			CurWeekBoard.SetInstanceId(i, CalcInstanceIdByDayIndex(mondayDayIndex + i - 1));
 		}
-		Log.Instance.Info((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 定格本周副本日", new ReadOnlySpan<(string, object)>(("mondayDayIndex", (object)mondayDayIndex)));
+		Log.Instance.Info((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 定格本周副本日", new ReadOnlySpan<(string, object)>(("mondayDayIndex", (object)mondayDayIndex)));
 	}
 
 	public void EnsureWeekInstanceIdsSaved(int mondayDayIndex)

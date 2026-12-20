@@ -77,7 +77,7 @@ public class UseCardSkillOperation : NpcAiOperation
 				{
 				default:
 				{
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "上阵变化卡牌", new ReadOnlySpan<(string, object)>(("CardId", (object)useCardSkillOperation.Info.CardUId)));
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "上阵变化卡牌", new ReadOnlySpan<(string, object)>(("CardId", (object)useCardSkillOperation.Info.CardUId)));
 					_003CopponentData_003E5__2 = PhantomArenaBattleModel.Instance.OpponentData;
 					_003ChandCardNum_003E5__3 = _003CopponentData_003E5__2.HandCardNum - 1;
 					_003CopponentData_003E5__2.RefreshHandCardNum(_003ChandCardNum_003E5__3, fire: false);
@@ -128,7 +128,7 @@ public class UseCardSkillOperation : NpcAiOperation
 						_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 						buffer[0] = ("最终手牌数量", useCardSkillOperation.Info.HandCardNum);
 						buffer[1] = ("当前手牌数量", _003ChandCardNum_003E5__3);
-						instance.Info((ELogModule)269, (ELogAuthor)10, "使用服务器数量", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Info((ELogModule)272, (ELogAuthor)10, "使用服务器数量", (ReadOnlySpan<(string, object)>)buffer);
 						_003CopponentData_003E5__2.RefreshHandCardNum(useCardSkillOperation.Info.HandCardNum, fire: false);
 						val2 = proxy.OpponentArea.HandArea.RefreshHandCardNum(useCardSkillOperation.Info.HandCardNum);
 						val = val2.GetAwaiter();
@@ -147,8 +147,8 @@ public class UseCardSkillOperation : NpcAiOperation
 					goto IL_02c7;
 					IL_02c7:
 					fightId = _003CopponentData_003E5__2.FightId;
-					PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataByNpc(fightId, useCardSkillOperation.Info, (ENotifyMessageId)21331, isWaitEffect: false);
-					Log.Instance.Info((ELogModule)269, (ELogAuthor)10, "执行上阵变化卡牌附带效果", new ReadOnlySpan<(string, object)>(("CardId", (object)useCardSkillOperation.Info.CardUId)));
+					PhantomArenaBattleModel.Instance.BuffEffectData.PushBuffEffectDataByNpc(fightId, useCardSkillOperation.Info, (ENotifyMessageId)18019, isWaitEffect: false);
+					Log.Instance.Info((ELogModule)272, (ELogAuthor)10, "执行上阵变化卡牌附带效果", new ReadOnlySpan<(string, object)>(("CardId", (object)useCardSkillOperation.Info.CardUId)));
 					val2 = proxy.BuffEffectManager.ShowSkillEffect();
 					val = val2.GetAwaiter();
 					if (!val.IsCompleted)

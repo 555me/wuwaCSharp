@@ -88,7 +88,7 @@ public class RogueBattleSelectTokenView : UiViewBase
 					}
 					goto IL_0191;
 				}
-				Log.Instance.Error((ELogModule)218, (ELogAuthor)35, "没有肉鸽界面数据!, RogueBattleSelectTokenView", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)221, (ELogAuthor)35, "没有肉鸽界面数据!, RogueBattleSelectTokenView", default(ReadOnlySpan<(string, object)>));
 				goto end_IL_000e;
 				IL_0191:
 				val.GetResult();

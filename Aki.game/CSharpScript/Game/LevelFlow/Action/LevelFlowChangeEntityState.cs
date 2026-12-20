@@ -50,7 +50,7 @@ public class LevelFlowChangeEntityState : LevelFlowActionBase
 			break;
 		}
 		case (EChangeEntityState)2L:
-			Log.Instance.Error((ELogModule)275, (ELogAuthor)59, "不支持的切换实体状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)278, (ELogAuthor)59, "不支持的切换实体状态", default(ReadOnlySpan<(string, object)>));
 			break;
 		}
 		if (EntityIds != null)

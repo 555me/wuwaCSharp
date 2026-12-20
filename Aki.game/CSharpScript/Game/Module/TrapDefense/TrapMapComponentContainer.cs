@@ -21,7 +21,7 @@ public class TrapMapComponentContainer
 		int componentId = component.ComponentId;
 		if (ComponentIdMap.ContainsKey(componentId))
 		{
-			Log.Instance.Warn((ELogModule)172, (ELogAuthor)87, "[塔防地图]TrapMapComponentContainer.AddInternal->添加组件失败，重复组件Id", new ReadOnlySpan<(string, object)>(("componentId", (object)componentId)));
+			Log.Instance.Warn((ELogModule)175, (ELogAuthor)87, "[塔防地图]TrapMapComponentContainer.AddInternal->添加组件失败，重复组件Id", new ReadOnlySpan<(string, object)>(("componentId", (object)componentId)));
 			return false;
 		}
 		ComponentIdMap[componentId] = component;
@@ -50,7 +50,7 @@ public class TrapMapComponentContainer
 	{
 		if (!ComponentIdMap.ContainsKey(componentId))
 		{
-			Log.Instance.Warn((ELogModule)172, (ELogAuthor)87, "[塔防地图]TrapMapComponentContainer.GetById->获取组件失败，不存在该组件Id", new ReadOnlySpan<(string, object)>(("componentId", (object)componentId)));
+			Log.Instance.Warn((ELogModule)175, (ELogAuthor)87, "[塔防地图]TrapMapComponentContainer.GetById->获取组件失败，不存在该组件Id", new ReadOnlySpan<(string, object)>(("componentId", (object)componentId)));
 			return null;
 		}
 		return ComponentIdMap[componentId];
@@ -94,13 +94,13 @@ public class TrapMapComponentContainer
 	{
 		if (!ComponentTypeMap.ContainsKey(componentType))
 		{
-			Log.Instance.Warn((ELogModule)172, (ELogAuthor)87, "[塔防地图]MapComponentContainer.Get->获取组件失败，不存在该类型组件", new ReadOnlySpan<(string, object)>(("componentType", (object)componentType)));
+			Log.Instance.Warn((ELogModule)175, (ELogAuthor)87, "[塔防地图]MapComponentContainer.Get->获取组件失败，不存在该类型组件", new ReadOnlySpan<(string, object)>(("componentType", (object)componentType)));
 			return null;
 		}
 		List<TrapMapComponentBase> list = ComponentTypeMap[componentType];
 		if (list.Count <= 0 && !ComponentTypeMap.ContainsKey(componentType))
 		{
-			Log.Instance.Warn((ELogModule)172, (ELogAuthor)87, "[塔防地图]MapComponentContainer.Get->获取组件失败，不存在该类型组件", new ReadOnlySpan<(string, object)>(("componentType", (object)componentType)));
+			Log.Instance.Warn((ELogModule)175, (ELogAuthor)87, "[塔防地图]MapComponentContainer.Get->获取组件失败，不存在该类型组件", new ReadOnlySpan<(string, object)>(("componentType", (object)componentType)));
 			return null;
 		}
 		return list;

@@ -111,7 +111,7 @@ public class DeadReviveController : UiControllerBase
 				}
 				else if (deadReviveController.CanRevivePerform(location))
 				{
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)49, "播放剧情并进行无加载传送", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)49, "播放剧情并进行无加载传送", default(ReadOnlySpan<(string, object)>));
 					ref Nullable reviveConfig = ref DeadReviveModel.Instance.ReviveConfig;
 					object obj2;
 					if (!reviveConfig.HasValue)
@@ -157,7 +157,7 @@ public class DeadReviveController : UiControllerBase
 						};
 						goto IL_02f5;
 					}
-					Log.Instance.Info((ELogModule)81, (ELogAuthor)49, "复活执行无加载传送", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)83, (ELogAuthor)49, "复活执行无加载传送", default(ReadOnlySpan<(string, object)>));
 					deadReviveController.NoLoadingTeleport(location, rotator, gravity, "NoLoadingRevive");
 				}
 				goto end_IL_000e;
@@ -188,7 +188,7 @@ public class DeadReviveController : UiControllerBase
 				{
 					if (num < 0)
 					{
-						Log.Instance.Info((ELogModule)81, (ELogAuthor)80, "复活传送完成，复活结束", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)83, (ELogAuthor)80, "复活传送完成，复活结束", default(ReadOnlySpan<(string, object)>));
 						deadReviveController.PlayerReviveEnded(0f);
 					}
 				}
@@ -245,20 +245,20 @@ public class DeadReviveController : UiControllerBase
 
 	protected override void OnAddEvents()
 	{
-		Net.Instance.Register((ENotifyMessageId)23671, (Action<IMessage, CallbackStatus>)NotifyOnPlayerDead);
-		Net.Instance.Register((ENotifyMessageId)22493, (Action<IMessage, CallbackStatus>)NotifyOnPlayerRevive);
-		Net.Instance.Register((ENotifyMessageId)24492, (Action<IMessage, CallbackStatus>)AbyssReviveNotify);
-		Net.Instance.Register((ENotifyMessageId)26847, (Action<IMessage, CallbackStatus>)AbyssReviveTimeNotify);
+		Net.Instance.Register((ENotifyMessageId)29078, (Action<IMessage, CallbackStatus>)NotifyOnPlayerDead);
+		Net.Instance.Register((ENotifyMessageId)16188, (Action<IMessage, CallbackStatus>)NotifyOnPlayerRevive);
+		Net.Instance.Register((ENotifyMessageId)24884, (Action<IMessage, CallbackStatus>)AbyssReviveNotify);
+		Net.Instance.Register((ENotifyMessageId)23457, (Action<IMessage, CallbackStatus>)AbyssReviveTimeNotify);
 		EventSystem.Instance.Add<PlotResultInfo>(EEventName.PlotNetworkEnd, OnPlotNetworkEnd);
 		EventSystem.Instance.Add<Entity>(EEventName.OnRevive, OnRoleRevive);
 	}
 
 	protected override void OnRemoveEvents()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23671);
-		Net.Instance.UnRegister((ENotifyMessageId)22493);
-		Net.Instance.UnRegister((ENotifyMessageId)24492);
-		Net.Instance.UnRegister((ENotifyMessageId)26847);
+		Net.Instance.UnRegister((ENotifyMessageId)29078);
+		Net.Instance.UnRegister((ENotifyMessageId)16188);
+		Net.Instance.UnRegister((ENotifyMessageId)24884);
+		Net.Instance.UnRegister((ENotifyMessageId)23457);
 		EventSystem.Instance.Remove(EEventName.PlotNetworkEnd, (Delegate)new Action<PlotResultInfo>(OnPlotNetworkEnd));
 		EventSystem.Instance.Remove(EEventName.OnRevive, (Delegate)new Action<Entity>(OnRoleRevive));
 	}
@@ -275,8 +275,20 @@ public class DeadReviveController : UiControllerBase
 		{
 			val.CustomParam = customParam.Value;
 		}
+		Quest curTrackedQuest = QuestNewModel.Instance.GetCurTrackedQuest();
+		if (curTrackedQuest != null)
+		{
+			val.QuestId = curTrackedQuest.Id;
+			val.StepId = curTrackedQuest.GetCurrentActiveChildQuestNode()?.NodeId ?? 0;
+		}
+		Log instance = Log.Instance;
+		_003C_003Ey__InlineArray3<(string, object)> buffer = default;
+		buffer[0] = ("useItem", useItem);
+		buffer[1] = ("questId", val.QuestId);
+		buffer[2] = ("stepId", val.StepId);
+		instance.Info((ELogModule)83, (ELogAuthor)120, "请求复活数据上报", (ReadOnlySpan<(string, object)>)buffer);
 		IsReviving = true;
-		Net.Instance.Call((ERequestMessageId)15137, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)27635, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -290,7 +302,7 @@ public class DeadReviveController : UiControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24465);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26463);
 				finishCallback?.Invoke(obj: false);
 			}
 			else
@@ -408,7 +420,7 @@ public class DeadReviveController : UiControllerBase
 		}
 		catch (Exception ex)
 		{
-			Log.Instance.ErrorWithStack((ELogModule)81, (ELogAuthor)49, "玩家死亡异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
+			Log.Instance.ErrorWithStack((ELogModule)83, (ELogAuthor)49, "玩家死亡异常", ex, new ReadOnlySpan<(string, object)>(("error", (object)ex.Message)));
 			DeadReviveModel.Instance.BlockAllInput = false;
 			InputDistributeController.Instance.RefreshInputTag();
 		}
@@ -427,7 +439,7 @@ public class DeadReviveController : UiControllerBase
 		DeadReviveModel.Instance.DeadDelayTimer = null;
 		if (DeadReviveModel.Instance.IsAutoRevive)
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)49, "自动复活", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)49, "自动复活", default(ReadOnlySpan<(string, object)>));
 			DoDeadFinish();
 		}
 		else
@@ -485,7 +497,7 @@ public class DeadReviveController : UiControllerBase
 		buffer[2] = ("Rotator", val3);
 		buffer[3] = ("Gravity", val4);
 		buffer[4] = ("ReviveType", val.ReviveType);
-		instance.Info((ELogModule)81, (ELogAuthor)49, "执行复活流程", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)83, (ELogAuthor)49, "执行复活流程", (ReadOnlySpan<(string, object)>)buffer);
 		if (val.PlayerId == PlayerInfoModel.Instance.GetId())
 		{
 			UniTaskExtensions.Forget(SelfRevive(val, val2, val3, val4));
@@ -542,7 +554,7 @@ public class DeadReviveController : UiControllerBase
 		}
 		if (!TeleportController.Instance.QueryCanTeleportNoLoading(location))
 		{
-			Log.Instance.Info((ELogModule)81, (ELogAuthor)49, "复活位置不可无加载传送，不允许复活表演", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)83, (ELogAuthor)49, "复活位置不可无加载传送，不允许复活表演", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return true;
@@ -762,7 +774,7 @@ public class DeadReviveController : UiControllerBase
 		{
 			SceneTeamController.Instance.ShowControlledRole(PlayerInfoModel.Instance.GetId().Value);
 			TeleportFinishRequest val = TeleportFinishRequest.Create();
-			Net.Instance.Call((ERequestMessageId)28614, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? status) =>
+			Net.Instance.Call((ERequestMessageId)16649, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? response, CallbackStatus? status) =>
 			{
 			}), 0);
 			int changeRoleIdAfterRevive = DeadReviveModel.Instance.ChangeRoleIdAfterRevive;
@@ -835,7 +847,7 @@ public class DeadReviveController : UiControllerBase
 	{
 		AbyssReviveCharacterRequest val = AbyssReviveCharacterRequest.Create();
 		val.RoleId = roleId;
-		Net.Instance.Call((ERequestMessageId)19506, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26793, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? _, CallbackStatus? _) =>
 		{
 		}), 0);
 	}

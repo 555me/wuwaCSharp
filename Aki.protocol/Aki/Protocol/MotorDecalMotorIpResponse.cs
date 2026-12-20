@@ -11,11 +11,11 @@ public sealed class MotorDecalMotorIpResponse : IMessage<MotorDecalMotorIpRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 14;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int MotorIpFieldNumber = 15;
+	public const int MotorIpFieldNumber = 2;
 
 	private int motorIp_;
 
@@ -151,15 +151,15 @@ public sealed class MotorDecalMotorIpResponse : IMessage<MotorDecalMotorIpRespon
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)112);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (MotorIp != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(MotorIp);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class MotorDecalMotorIpResponse : IMessage<MotorDecalMotorIpRespon
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 112u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 120u:
+			case 16u:
 				MotorIp = input.ReadInt32();
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

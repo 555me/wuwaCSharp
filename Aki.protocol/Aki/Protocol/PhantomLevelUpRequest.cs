@@ -13,17 +13,17 @@ public sealed class PhantomLevelUpRequest : IMessage<PhantomLevelUpRequest>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IncIdFieldNumber = 14;
+	public const int IncIdFieldNumber = 5;
 
 	private int incId_;
 
-	public const int ConsumeListFieldNumber = 8;
+	public const int ConsumeListFieldNumber = 15;
 
-	private static readonly FieldCodec<PhantomConsumeItem> _repeated_consumeList_codec = FieldCodec.ForMessage<PhantomConsumeItem>(66u, PhantomConsumeItem.Parser);
+	private static readonly FieldCodec<PhantomConsumeItem> _repeated_consumeList_codec = FieldCodec.ForMessage<PhantomConsumeItem>(122u, PhantomConsumeItem.Parser);
 
 	private readonly RepeatedField<PhantomConsumeItem> consumeList_ = new RepeatedField<PhantomConsumeItem>();
 
-	public const int IdentifyCountFieldNumber = 2;
+	public const int IdentifyCountFieldNumber = 3;
 
 	private int identifyCount_;
 
@@ -171,15 +171,15 @@ public sealed class PhantomLevelUpRequest : IMessage<PhantomLevelUpRequest>, IMe
 	{
 		if (IdentifyCount != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)24);
 			output.WriteInt32(IdentifyCount);
 		}
-		consumeList_.WriteTo(ref output, _repeated_consumeList_codec);
 		if (IncId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(IncId);
 		}
+		consumeList_.WriteTo(ref output, _repeated_consumeList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class PhantomLevelUpRequest : IMessage<PhantomLevelUpRequest>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 24u:
 				IdentifyCount = input.ReadInt32();
 				break;
-			case 66u:
-				consumeList_.AddEntriesFrom(ref input, _repeated_consumeList_codec);
-				break;
-			case 112u:
+			case 40u:
 				IncId = input.ReadInt32();
+				break;
+			case 122u:
+				consumeList_.AddEntriesFrom(ref input, _repeated_consumeList_codec);
 				break;
 			}
 		}

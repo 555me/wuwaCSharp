@@ -45,7 +45,9 @@ public sealed class PbMapMarkType : IMessage<PbMapMarkType>, IMessage, IEquatabl
 			[OriginalName("LahairoHookLock")]
 			LahairoHookLock,
 			[OriginalName("LiangYuanSoundBox")]
-			LiangYuanSoundBox
+			LiangYuanSoundBox,
+			[OriginalName("Collectibles")]
+			Collectibles
 		}
 	}
 

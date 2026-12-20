@@ -46,11 +46,43 @@ public class ISubScreenModeInit : ISubScreenModeConfig
 		}
 	}
 
+	public virtual bool? EnableExtraStreamingSource
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.EnableExtraStreamingSource;
+			}
+			return PocoInterface?.EnableExtraStreamingSource;
+		}
+		set
+		{
+			GetOrCreatePoco().EnableExtraStreamingSource = value;
+		}
+	}
+
+	public virtual int? StreamingSourcePosEntityId
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.StreamingSourcePosEntityId;
+			}
+			return PocoInterface?.StreamingSourcePosEntityId;
+		}
+		set
+		{
+			GetOrCreatePoco().StreamingSourcePosEntityId = value;
+		}
+	}
+
 	private ISubScreenModeInit_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ISubScreenModeInit 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ISubScreenModeInit_SetValue());
 	}
@@ -84,7 +116,9 @@ public class ISubScreenModeInit : ISubScreenModeConfig
 		return new ISubScreenModeInit_SetValue
 		{
 			Type = Type,
-			InitConfigs = InitConfigs
+			InitConfigs = InitConfigs,
+			EnableExtraStreamingSource = EnableExtraStreamingSource,
+			StreamingSourcePosEntityId = StreamingSourcePosEntityId
 		};
 	}
 }

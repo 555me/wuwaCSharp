@@ -11,11 +11,11 @@ public sealed class AdventureManualDataResponse : IMessage<AdventureManualDataRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 8;
+	public const int CodeFieldNumber = 7;
 
 	private ErrorCode code_;
 
-	public const int AdventureManualDataFieldNumber = 6;
+	public const int AdventureManualDataFieldNumber = 8;
 
 	private AdventureManualData adventureManualData_;
 
@@ -151,15 +151,15 @@ public sealed class AdventureManualDataResponse : IMessage<AdventureManualDataRe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (adventureManualData_ != null)
-		{
-			output.WriteRawTag((byte)50);
-			output.WriteMessage((IMessage)(object)AdventureManualData);
-		}
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)Code);
+		}
+		if (adventureManualData_ != null)
+		{
+			output.WriteRawTag((byte)66);
+			output.WriteMessage((IMessage)(object)AdventureManualData);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class AdventureManualDataResponse : IMessage<AdventureManualDataRe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
+			case 56u:
+				Code = (ErrorCode)input.ReadEnum();
+				break;
+			case 66u:
 				if (adventureManualData_ == null)
 				{
 					AdventureManualData = new AdventureManualData();
 				}
 				input.ReadMessage((IMessage)(object)AdventureManualData);
-				break;
-			case 64u:
-				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

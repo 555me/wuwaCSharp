@@ -21,7 +21,7 @@ public class GuessJokerStageBase
 		IsActive = true;
 		OnEnter();
 		OnAddEventListener();
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "Enter " + GetType().Name + " stage", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "Enter " + GetType().Name + " stage", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public void Tick(float deltaTime)
@@ -37,7 +37,7 @@ public class GuessJokerStageBase
 		OnRemoveEventListener();
 		OnExit();
 		IsActive = false;
-		Log.Instance.Info((ELogModule)322, (ELogAuthor)79, "Exit " + GetType().Name + " stage", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)325, (ELogAuthor)79, "Exit " + GetType().Name + " stage", default(ReadOnlySpan<(string, object)>));
 	}
 
 	protected virtual void OnCreate()

@@ -13,19 +13,19 @@ public sealed class SynthesisInfoResponse : IMessage<SynthesisInfoResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 9;
+	public const int CodeFieldNumber = 11;
 
 	private ErrorCode code_;
 
-	public const int SynthesisInfoListFieldNumber = 11;
+	public const int SynthesisInfoListFieldNumber = 3;
 
-	private static readonly FieldCodec<OneSynthesisInfo> _repeated_synthesisInfoList_codec = FieldCodec.ForMessage<OneSynthesisInfo>(90u, OneSynthesisInfo.Parser);
+	private static readonly FieldCodec<OneSynthesisInfo> _repeated_synthesisInfoList_codec = FieldCodec.ForMessage<OneSynthesisInfo>(26u, OneSynthesisInfo.Parser);
 
 	private readonly RepeatedField<OneSynthesisInfo> synthesisInfoList_ = new RepeatedField<OneSynthesisInfo>();
 
-	public const int SynthesisConfigsFieldNumber = 8;
+	public const int SynthesisConfigsFieldNumber = 10;
 
-	private static readonly FieldCodec<OneSynthesisConfig> _repeated_synthesisConfigs_codec = FieldCodec.ForMessage<OneSynthesisConfig>(66u, OneSynthesisConfig.Parser);
+	private static readonly FieldCodec<OneSynthesisConfig> _repeated_synthesisConfigs_codec = FieldCodec.ForMessage<OneSynthesisConfig>(82u, OneSynthesisConfig.Parser);
 
 	private readonly RepeatedField<OneSynthesisConfig> synthesisConfigs_ = new RepeatedField<OneSynthesisConfig>();
 
@@ -33,7 +33,7 @@ public sealed class SynthesisInfoResponse : IMessage<SynthesisInfoResponse>, IMe
 
 	private SynthesisLevelInfo levelInfo_;
 
-	public const int LimitRefreshTimeFieldNumber = 6;
+	public const int LimitRefreshTimeFieldNumber = 7;
 
 	private long limitRefreshTime_;
 
@@ -212,6 +212,7 @@ public sealed class SynthesisInfoResponse : IMessage<SynthesisInfoResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		synthesisInfoList_.WriteTo(ref output, _repeated_synthesisInfoList_codec);
 		if (levelInfo_ != null)
 		{
 			output.WriteRawTag((byte)42);
@@ -219,16 +220,15 @@ public sealed class SynthesisInfoResponse : IMessage<SynthesisInfoResponse>, IMe
 		}
 		if (LimitRefreshTime != 0L)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(LimitRefreshTime);
 		}
 		synthesisConfigs_.WriteTo(ref output, _repeated_synthesisConfigs_codec);
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)Code);
 		}
-		synthesisInfoList_.WriteTo(ref output, _repeated_synthesisInfoList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -309,6 +309,9 @@ public sealed class SynthesisInfoResponse : IMessage<SynthesisInfoResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 26u:
+				synthesisInfoList_.AddEntriesFrom(ref input, _repeated_synthesisInfoList_codec);
+				break;
 			case 42u:
 				if (levelInfo_ == null)
 				{
@@ -316,17 +319,14 @@ public sealed class SynthesisInfoResponse : IMessage<SynthesisInfoResponse>, IMe
 				}
 				input.ReadMessage((IMessage)(object)LevelInfo);
 				break;
-			case 48u:
+			case 56u:
 				LimitRefreshTime = input.ReadInt64();
 				break;
-			case 66u:
+			case 82u:
 				synthesisConfigs_.AddEntriesFrom(ref input, _repeated_synthesisConfigs_codec);
 				break;
-			case 72u:
+			case 88u:
 				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 90u:
-				synthesisInfoList_.AddEntriesFrom(ref input, _repeated_synthesisInfoList_codec);
 				break;
 			}
 		}

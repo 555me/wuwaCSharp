@@ -29,4 +29,10 @@ public class EntityToLoadParam : IEntityToLoadParam
 			LoadingIntervalDebugName = loadingIntervalDebugName ?? LoadingIntervalDebugName;
 		}
 	}
+
+	public void Reset()
+	{
+		MaxLoadingCount = 4L;
+		LoadingInterval = 0L;
+	}
 }

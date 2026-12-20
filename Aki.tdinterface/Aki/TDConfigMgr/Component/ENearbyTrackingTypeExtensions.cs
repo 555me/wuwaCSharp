@@ -11,8 +11,8 @@ public static class ENearbyTrackingTypeExtensions
 			ENearbyTrackingType.Icon => "Icon", 
 			ENearbyTrackingType.AudioPoint => "AudioPoint", 
 			ENearbyTrackingType.Compass => "Compass", 
-			ENearbyTrackingType.DarkTide => "DarkTide", 
 			ENearbyTrackingType.Stealth => "Stealth", 
+			ENearbyTrackingType.MainlineGuide => "MainlineGuide", 
 			_ => value.ToString(), 
 		};
 	}
@@ -44,11 +44,11 @@ public static class ENearbyTrackingTypeExtensions
 		case "Compass":
 			value = ENearbyTrackingType.Compass;
 			return true;
-		case "DarkTide":
-			value = ENearbyTrackingType.DarkTide;
-			return true;
 		case "Stealth":
 			value = ENearbyTrackingType.Stealth;
+			return true;
+		case "MainlineGuide":
+			value = ENearbyTrackingType.MainlineGuide;
 			return true;
 		default:
 			value = ENearbyTrackingType.Icon;
@@ -58,7 +58,7 @@ public static class ENearbyTrackingTypeExtensions
 
 	public static string[] GetStringValues()
 	{
-		return new string[5] { "Icon", "AudioPoint", "Compass", "DarkTide", "Stealth" };
+		return new string[5] { "Icon", "AudioPoint", "Compass", "Stealth", "MainlineGuide" };
 	}
 
 	public static ENearbyTrackingType[] GetValues()
@@ -68,13 +68,13 @@ public static class ENearbyTrackingTypeExtensions
 			ENearbyTrackingType.Icon,
 			ENearbyTrackingType.AudioPoint,
 			ENearbyTrackingType.Compass,
-			ENearbyTrackingType.DarkTide,
-			ENearbyTrackingType.Stealth
+			ENearbyTrackingType.Stealth,
+			ENearbyTrackingType.MainlineGuide
 		};
 	}
 
 	public static string[] GetNames()
 	{
-		return new string[5] { "Icon", "AudioPoint", "Compass", "DarkTide", "Stealth" };
+		return new string[5] { "Icon", "AudioPoint", "Compass", "Stealth", "MainlineGuide" };
 	}
 }

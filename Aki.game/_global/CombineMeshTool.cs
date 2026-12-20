@@ -585,17 +585,22 @@ public class CombineMeshTool
 	public static void SetFace(TsBaseCharacter actor, USkeletalMesh face)
 	{
 		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
 		UKuroMaterialControllerComponent val = UKuroMaterialControllerComponent.AddOrGetMaterialControllerComponentFromActor((AActor)(object)actor);
-		if (val != null)
+		if (val == null)
 		{
-			USkeletalMeshComponent registeredSkeletalMeshComponent = val.GetRegisteredSkeletalMeshComponent(FaceName);
-			if (registeredSkeletalMeshComponent != null && ((UnrealObject)registeredSkeletalMeshComponent).IsValid())
+			return;
+		}
+		USkeletalMeshComponent registeredSkeletalMeshComponent = val.GetRegisteredSkeletalMeshComponent(FaceName);
+		if (registeredSkeletalMeshComponent != null && ((UnrealObject)registeredSkeletalMeshComponent).IsValid())
+		{
+			actor.CharRenderingComponent?.TempRemoveDither();
+			((USkinnedMeshComponent)registeredSkeletalMeshComponent).SetSkeletalMesh(face, true);
+			if (!UKuroNpcLoader.RefreshNpcPartMaterials((AActor)(object)actor, FaceName))
 			{
-				actor.CharRenderingComponent?.TempRemoveDither();
-				((USkinnedMeshComponent)registeredSkeletalMeshComponent).SetSkeletalMesh(face, true);
 				actor.CharRenderingComponent?.UpdateMaterialEffectsOnly();
-				actor.CharRenderingComponent?.TempRecoverDither();
 			}
+			actor.CharRenderingComponent?.TempRecoverDither();
 		}
 	}
 

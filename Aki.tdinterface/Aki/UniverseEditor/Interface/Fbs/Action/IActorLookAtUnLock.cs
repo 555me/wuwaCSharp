@@ -21,11 +21,6 @@ public struct IActorLookAtUnLock : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorLookAtUnLock GetRootAsIActorLookAtUnLock(ByteBuffer _bb)
 	{
 		return GetRootAsIActorLookAtUnLock(_bb, default);
@@ -47,53 +42,5 @@ public struct IActorLookAtUnLock : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IActorLookAtUnLock> CreateIActorLookAtUnLock(FlatBufferBuilder builder, EActorLookAtMode Type = EActorLookAtMode.Talker)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIActorLookAtUnLock(builder);
-	}
-
-	public static void StartIActorLookAtUnLock(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EActorLookAtMode type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IActorLookAtUnLock> EndIActorLookAtUnLock(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorLookAtUnLock>(builder.EndTable());
-	}
-
-	public IActorLookAtUnLockT UnPack()
-	{
-		IActorLookAtUnLockT actorLookAtUnLockT = new IActorLookAtUnLockT();
-		UnPackTo(actorLookAtUnLockT);
-		return actorLookAtUnLockT;
-	}
-
-	public void UnPackTo(IActorLookAtUnLockT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IActorLookAtUnLock> Pack(FlatBufferBuilder builder, IActorLookAtUnLockT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIActorLookAtUnLock(builder, _o.Type);
 	}
 }

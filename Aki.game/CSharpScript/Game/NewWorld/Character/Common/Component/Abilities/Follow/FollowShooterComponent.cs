@@ -15,7 +15,9 @@ using AkiClient.Game.Aki.Data.Fight.Struct;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using CSharpScript.Game.Common.Event;
 using CSharpScript.Game.Input;
+using CSharpScript.Game.LevelEntityAbility;
 using CSharpScript.Game.Module.Area;
+using CSharpScript.Game.NewWorld.Character.Common.Component.Abilities.Follow.Processor;
 using CSharpScript.Game.Utils.Priority;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -27,7 +29,7 @@ public class FollowShooterComponent : EntityComponent, IFollower
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAsyncReloadConfig_003Ed__46 : IAsyncStateMachine
+	private struct _003CAsyncReloadConfig_003Ed__47 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -68,7 +70,7 @@ public class FollowShooterComponent : EntityComponent, IFollower
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BP_FollowShooterConfig_C>, _003CAsyncReloadConfig_003Ed__46>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<BP_FollowShooterConfig_C>, _003CAsyncReloadConfig_003Ed__47>(ref val, ref this);
 						return;
 					}
 				}
@@ -118,8 +120,6 @@ public class FollowShooterComponent : EntityComponent, IFollower
 		}
 	}
 
-	private const int DELAY_DISAPPEAR_MAX_TIME = 5000;
-
 	private static readonly int lockOnTargetTag = GameplayTagDefine.EGameplayTagId["辅助机.自动瞄准.锁定目标"];
 
 	private const string FOLLOW_SHOOTER_DEBUG_KEY = "FollowShooterComponent";
@@ -157,8 +157,6 @@ public class FollowShooterComponent : EntityComponent, IFollower
 
 	private bool UsedSkill;
 
-	private TimerHandle? DelayDisappearTimer;
-
 	private Dictionary<string, double>? LastAutoShootTime;
 
 	public BP_FollowShooterConfig_C? FollowShooterConfig;
@@ -187,6 +185,10 @@ public class FollowShooterComponent : EntityComponent, IFollower
 
 	private CustomPriorityManager<BPEEnableFollowShooter>? EnablePriorityManager;
 
+	private FollowShooterProcessorBase Processor;
+
+	private LevelEntityAbilityContainer? AbilityContainer;
+
 	private int[] ApplyTriggerRoles = Array.Empty<int>();
 
 	public override Type[] Dependencies => new Type[4]
@@ -203,10 +205,12 @@ public class FollowShooterComponent : EntityComponent, IFollower
 
 	public override bool NeedTickInternal => true;
 
+	public override bool NeedAfterTickInternal => true;
+
 	protected override bool OnInitData(IEntityArgs? args = null)
 	{
-		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00f4: Expected Obj, but got Unknown
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014c: Expected Obj, but got Unknown
 		((EntityComponent)this).OnInitData(args);
 		CreatureDataComp = ((EntityComponent)this).Entity.GetComponent<CreatureDataComponent>();
 		PlayerId = CreatureDataComp?.GetPlayerId() ?? 0;
@@ -228,6 +232,14 @@ public class FollowShooterComponent : EntityComponent, IFollower
 			return true;
 		}
 		LockableCategories = component.LockableCategories;
+		AbilityContainer = new LevelEntityAbilityContainer(((EntityComponent)this).Entity);
+		Processor = FollowShooterProcessorFactory.CreateProcessor(component.TypeConfig);
+		EntityHandle entityById = CreatureModel.Instance.GetEntityById(((ObjectBase)((EntityComponent)this).Entity).Id);
+		if (entityById != null)
+		{
+			Processor.SetEntityHandle(entityById);
+		}
+		Processor.Init(AbilityContainer);
 		InputLayer = InputController.Instance.CreateInputLayer(EInputLayer.FollowShooter) as FollowShooterInputLayer;
 		LoadPromise = new CustomPromise();
 		ResourceSystem.Instance.LoadAsync<BP_FollowShooterConfig_C>(component.Config, (Action<BP_FollowShooterConfig_C, string>)((BP_FollowShooterConfig_C? result, string _) =>
@@ -270,17 +282,15 @@ public class FollowShooterComponent : EntityComponent, IFollower
 	protected override bool OnEnd()
 	{
 		UnPossessed();
-		TimerHandle? delayDisappearTimer = DelayDisappearTimer;
-		if (delayDisappearTimer != null)
-		{
-			delayDisappearTimer.Remove();
-		}
-		DelayDisappearTimer = null;
 		UnRegisterInput();
 		InputLayer?.Clear();
 		InputLayer = null;
+		Processor.Clear();
+		Processor = null;
 		LastAutoShootTime?.Clear();
 		LastAutoShootTime = null;
+		AbilityContainer?.Destroy();
+		AbilityContainer = null;
 		ClearTagListeners();
 		UnregisterEventForwardListeners();
 		UnregisterBuffTriggerListener();
@@ -325,6 +335,12 @@ public class FollowShooterComponent : EntityComponent, IFollower
 		float num = CharacterSelfCenterComp?.SelfCenterTimeDilation ?? 1f;
 		RefreshLockOnTarget(num * delta);
 		UpdateTransform(num * delta);
+		AbilityContainer?.Tick(delta);
+	}
+
+	protected override void OnAfterTick(float delta)
+	{
+		AbilityContainer?.AfterTick(delta);
 	}
 
 	public bool GetEnable()
@@ -338,12 +354,10 @@ public class FollowShooterComponent : EntityComponent, IFollower
 		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0132: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0150: Expected Obj, but got Unknown
-		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0216: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0178: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
 		if (FollowShooterConfig == null || !IsAutonomousProxy || GetEnable() == enable)
 		{
 			return false;
@@ -369,31 +383,12 @@ public class FollowShooterComponent : EntityComponent, IFollower
 				TagComponent?.RemoveTag(lockOnTargetTag);
 				IsAddLockOnTargetTag = false;
 			}
-			if (FollowShooterConfig != null && FollowShooterConfig.DelayDisappearMillisecond > 0 && FollowShooterConfig.DelayDisappearMillisecond <= 5000)
-			{
-				if (DelayDisappearTimer == null)
-				{
-					DelayDisappearTimer = TimerSystem.Instance.Delay((TTimerAction)((float _) =>
-					{
-						DelayDisappearTimer = null;
-						CreatureController.Instance.SetEntityEnable(((EntityComponent)this).Entity, enable: false, "FollowShooterComponent.SetEnable");
-					}), (float)FollowShooterConfig.DelayDisappearMillisecond, (Stat)null, (string)null, true, 1f);
-				}
-			}
-			else
-			{
-				CreatureController.Instance.SetEntityEnable(((EntityComponent)this).Entity, enable: false, "FollowShooterComponent.SetEnable");
-			}
+			Processor.FollowShooterDisabled(FollowShooterConfig.DelayDisappearMillisecond);
 			return true;
 		}
 		if (CanEnable())
 		{
-			TimerHandle? delayDisappearTimer = DelayDisappearTimer;
-			if (delayDisappearTimer != null)
-			{
-				delayDisappearTimer.Remove();
-			}
-			DelayDisappearTimer = null;
+			Processor.FollowShooterEnabled();
 			MaterialControllerHandles.Clear();
 			IsEnable = true;
 			if (FollowShooterConfig.SetEntityEnableAfterMaterialController)
@@ -405,9 +400,9 @@ public class FollowShooterComponent : EntityComponent, IFollower
 				CreatureController.Instance.SetEntityEnable(((EntityComponent)this).Entity, enable: true, "FollowShooterComponent.SetEnable");
 			}
 			RefreshInputLayer();
-			for (int num = 0; num < FollowShooterConfig.AddTagsWhenEnable.Num(); num++)
+			for (int j = 0; j < FollowShooterConfig.AddTagsWhenEnable.Num(); j++)
 			{
-				FGameplayTag val2 = FollowShooterConfig.AddTagsWhenEnable.Get(num);
+				FGameplayTag val2 = FollowShooterConfig.AddTagsWhenEnable.Get(j);
 				TagComponent?.AddTag(GameplayTagExtensions.TagId(val2));
 				FormationDataController.Instance.AddPlayerTag(PlayerId, GameplayTagExtensions.TagId(val2));
 			}
@@ -462,12 +457,13 @@ public class FollowShooterComponent : EntityComponent, IFollower
 
 	public void Possessed()
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		if (FollowShooterConfig != null && IsAutonomousProxy && !IsPossessed)
 		{
 			IsPossessed = true;
+			Processor.Process();
 			for (int i = 0; i < FollowShooterConfig.AddTagsToPlayerWhenPossess.Num(); i++)
 			{
 				FGameplayTag val = FollowShooterConfig.AddTagsToPlayerWhenPossess.Get(i);
@@ -498,12 +494,13 @@ public class FollowShooterComponent : EntityComponent, IFollower
 
 	public void UnPossessed()
 	{
-		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
 		if (FollowShooterConfig != null && IsAutonomousProxy && IsPossessed)
 		{
 			IsPossessed = false;
+			Processor.UnProcess();
 			for (int i = 0; i < FollowShooterConfig.AddTagsToPlayerWhenPossess.Num(); i++)
 			{
 				FGameplayTag val = FollowShooterConfig.AddTagsToPlayerWhenPossess.Get(i);
@@ -540,18 +537,18 @@ public class FollowShooterComponent : EntityComponent, IFollower
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CAsyncReloadConfig_003Ed__46))]
+	[AsyncStateMachine(typeof(_003CAsyncReloadConfig_003Ed__47))]
 	public UniTask<BP_FollowShooterConfig_C?> AsyncReloadConfig(string configPath)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CAsyncReloadConfig_003Ed__46 obj = default;
+		_003CAsyncReloadConfig_003Ed__47 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<BP_FollowShooterConfig_C>.Create();
 		obj._003C_003E4__this = this;
 		obj.configPath = configPath;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAsyncReloadConfig_003Ed__46>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAsyncReloadConfig_003Ed__47>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1050,7 +1047,7 @@ public class FollowShooterComponent : EntityComponent, IFollower
 			FName shouldAimAtLockOnTargetName = sLockOnFollowShooterAutoAim.ShouldAimAtLockOnTargetName;
 			if (FNameUtil.IsNothing(shouldAimAtLockOnTargetName))
 			{
-				Log.Instance.Error((ELogModule)107, (ELogAuthor)73, "FollowShooterComponent.RefreshTagListener ShouldAimAtLockOnTargetName为空", new ReadOnlySpan<(string, object)>(("Index", (object)j)));
+				Log.Instance.Error((ELogModule)109, (ELogAuthor)73, "FollowShooterComponent.RefreshTagListener ShouldAimAtLockOnTargetName为空", new ReadOnlySpan<(string, object)>(("Index", (object)j)));
 				continue;
 			}
 			Enumerator<FGameplayTag, SLockOnFollowShooterAttachmentRule> enumerator = sLockOnFollowShooterAutoAim.MapAttachToFollowingWhileHasTag.Keys.GetEnumerator();
@@ -1299,7 +1296,7 @@ public class FollowShooterComponent : EntityComponent, IFollower
 			buffer[1] = ("UserData", userData);
 			buffer[2] = ("Handle", handle);
 			buffer[3] = ("Handles", MaterialControllerHandles);
-			instance.Info((ELogModule)107, (ELogAuthor)73, "FollowShooterComponent.OnAddMaterialController", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)109, (ELogAuthor)73, "FollowShooterComponent.OnAddMaterialController", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (IsWaitingForMaterialController)
 		{
@@ -1315,7 +1312,7 @@ public class FollowShooterComponent : EntityComponent, IFollower
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Handle", handle);
 			buffer[1] = ("Handles", MaterialControllerHandles);
-			instance.Info((ELogModule)107, (ELogAuthor)73, "FollowShooterComponent.OnRemoveMaterialController", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)109, (ELogAuthor)73, "FollowShooterComponent.OnRemoveMaterialController", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (IsWaitingForMaterialController && MaterialControllerHandles.Remove(handle) && MaterialControllerHandles.Count == 0)
 		{
@@ -1434,6 +1431,11 @@ public class FollowShooterComponent : EntityComponent, IFollower
 		}
 	}
 
+	public FollowShooterProcessorBase? GetFollowProcessor()
+	{
+		return Processor;
+	}
+
 	public override bool ClearComponent(EntityComponent componentTemplate)
 	{
 		if (!((EntityComponent)this).ClearComponent(componentTemplate))
@@ -1514,14 +1516,6 @@ public class FollowShooterComponent : EntityComponent, IFollower
 			return false;
 		}
 		UsedSkill = followShooterComponent.UsedSkill;
-		if (followShooterComponent.DelayDisappearTimer == null)
-		{
-			DelayDisappearTimer = null;
-		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)DelayDisappearTimer), "DelayDisappearTimer"))
-		{
-			return false;
-		}
 		if (followShooterComponent.LastAutoShootTime == null)
 		{
 			LastAutoShootTime = null;
@@ -1582,6 +1576,22 @@ public class FollowShooterComponent : EntityComponent, IFollower
 			EnablePriorityManager = null;
 		}
 		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)EnablePriorityManager), "EnablePriorityManager"))
+		{
+			return false;
+		}
+		if (followShooterComponent.Processor == null)
+		{
+			Processor = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)Processor), "Processor"))
+		{
+			return false;
+		}
+		if (followShooterComponent.AbilityContainer == null)
+		{
+			AbilityContainer = null;
+		}
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)AbilityContainer), "AbilityContainer"))
 		{
 			return false;
 		}

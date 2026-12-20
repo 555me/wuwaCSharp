@@ -462,10 +462,10 @@ public class KuroPushController : ControllerBase
 				if (!LauncherStorageLib.Instance.GetGlobal<bool>((ELauncherStorageGlobalKey)4, false))
 				{
 					LauncherStorageLib.Instance.SetGlobal<bool>((ELauncherStorageGlobalKey)4, true);
-					Log.Instance.Info((ELogModule)230, (ELogAuthor)28, "KuroPush:检查安卓初次权限", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)233, (ELogAuthor)28, "KuroPush:检查安卓初次权限", default(ReadOnlySpan<(string, object)>));
 					if (!UAndroidPermissionFunctionLibrary.CheckPermission("android.permission.POST_NOTIFICATIONS"))
 					{
-						Log.Instance.Info((ELogModule)230, (ELogAuthor)28, "KuroPush:安卓没有推送权限，尝试获取", default(ReadOnlySpan<(string, object)>));
+						Log.Instance.Info((ELogModule)233, (ELogAuthor)28, "KuroPush:安卓没有推送权限，尝试获取", default(ReadOnlySpan<(string, object)>));
 						TArray<string> val3 = new TArray<string>();
 						val3.Add("android.permission.POST_NOTIFICATIONS");
 						val = kuroPushController.RequestAndroidPermissions(val3).GetAwaiter();
@@ -483,7 +483,7 @@ public class KuroPushController : ControllerBase
 				IL_00f3:
 				if (val.GetResult().Count <= 0)
 				{
-					Log.Instance.Info((ELogModule)230, (ELogAuthor)28, "KuroPush:安卓推送权限获取成功", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Info((ELogModule)233, (ELogAuthor)28, "KuroPush:安卓推送权限获取成功", default(ReadOnlySpan<(string, object)>));
 					UniTask val4 = kuroPushController.TurnOnPush(checkPermissionState: false);
 					val2 = val4.GetAwaiter();
 					if (!val2.IsCompleted)
@@ -495,7 +495,7 @@ public class KuroPushController : ControllerBase
 					}
 					goto IL_01a1;
 				}
-				Log.Instance.Info((ELogModule)230, (ELogAuthor)28, "KuroPush:安卓推送权限获取失败", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)233, (ELogAuthor)28, "KuroPush:安卓推送权限获取失败", default(ReadOnlySpan<(string, object)>));
 				kuroPushController.TurnOffPush();
 				goto end_IL_000e;
 				IL_01a1:
@@ -646,7 +646,7 @@ public class KuroPushController : ControllerBase
 			FirstLaunchInitPush();
 		}
 		RefreshSettingByPushMode();
-		Log.Instance.Info((ELogModule)230, (ELogAuthor)28, "current push clientId", new ReadOnlySpan<(string, object)>(("clientId", (object)GetClientId())));
+		Log.Instance.Info((ELogModule)233, (ELogAuthor)28, "current push clientId", new ReadOnlySpan<(string, object)>(("clientId", (object)GetClientId())));
 		return true;
 	}
 
@@ -696,14 +696,14 @@ public class KuroPushController : ControllerBase
 	public void BindCurrentLanguageTag()
 	{
 		string packageLanguage = LanguageSystem.Instance.PackageLanguage;
-		Log.Instance.Info((ELogModule)230, (ELogAuthor)28, "current push Language Tag", new ReadOnlySpan<(string, object)>(("Tag", (object)packageLanguage)));
+		Log.Instance.Info((ELogModule)233, (ELogAuthor)28, "current push Language Tag", new ReadOnlySpan<(string, object)>(("Tag", (object)packageLanguage)));
 		UKuroPushSdkStaticLibrary.SetTag(packageLanguage, "push");
 	}
 
 	private void RefreshSettingByPushMode()
 	{
 		int pushState = (GetPushState() ? 1 : 0);
-		Log.Instance.Info((ELogModule)113, (ELogAuthor)28, "刷新推送状态", new ReadOnlySpan<(string, object)>(("result", (object)pushState)));
+		Log.Instance.Info((ELogModule)116, (ELogAuthor)28, "刷新推送状态", new ReadOnlySpan<(string, object)>(("result", (object)pushState)));
 		EventSystem.Instance.Emit(EEventName.RefreshMenuSetting, EFunction.PushMode);
 	}
 

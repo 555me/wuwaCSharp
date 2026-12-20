@@ -34,11 +34,6 @@ public struct IAssistCharacterSplineMoveTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAssistCharacterSplineMoveTarget GetRootAsIAssistCharacterSplineMoveTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIAssistCharacterSplineMoveTarget(_bb, default);
@@ -60,60 +55,5 @@ public struct IAssistCharacterSplineMoveTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAssistCharacterSplineMoveTarget> CreateIAssistCharacterSplineMoveTarget(FlatBufferBuilder builder, ESplineMoveTargetType Type = ESplineMoveTargetType.Entity, int TrailRoleId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddTrailRoleId(builder, TrailRoleId);
-		AddType(builder, Type);
-		return EndIAssistCharacterSplineMoveTarget(builder);
-	}
-
-	public static void StartIAssistCharacterSplineMoveTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESplineMoveTargetType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTrailRoleId(FlatBufferBuilder builder, int trailRoleId)
-	{
-		builder.AddInt(1, trailRoleId, 0);
-	}
-
-	public static Offset<IAssistCharacterSplineMoveTarget> EndIAssistCharacterSplineMoveTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAssistCharacterSplineMoveTarget>(builder.EndTable());
-	}
-
-	public IAssistCharacterSplineMoveTargetT UnPack()
-	{
-		IAssistCharacterSplineMoveTargetT assistCharacterSplineMoveTargetT = new IAssistCharacterSplineMoveTargetT();
-		UnPackTo(assistCharacterSplineMoveTargetT);
-		return assistCharacterSplineMoveTargetT;
-	}
-
-	public void UnPackTo(IAssistCharacterSplineMoveTargetT _o)
-	{
-		_o.Type = Type;
-		_o.TrailRoleId = TrailRoleId;
-	}
-
-	public static Offset<IAssistCharacterSplineMoveTarget> Pack(FlatBufferBuilder builder, IAssistCharacterSplineMoveTargetT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAssistCharacterSplineMoveTarget(builder, _o.Type, _o.TrailRoleId);
 	}
 }

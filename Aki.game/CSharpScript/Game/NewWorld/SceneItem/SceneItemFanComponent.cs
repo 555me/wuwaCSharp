@@ -2085,7 +2085,7 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 	{
 		if (!IsRoot && RootComponent == null)
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)37, "[FanComponent] OnEnterLogicRange RootComponent Is Undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)37, "[FanComponent] OnEnterLogicRange RootComponent Is Undefined", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 			TryToResetRoot();
 		}
 	}
@@ -2121,7 +2121,7 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 			SceneItemFanComponent sceneItemFanComponent = ((entity != null) ? ((Entity)entity).GetComponent<SceneItemFanComponent>() : null);
 			if (sceneItemFanComponent != null)
 			{
-				Log.Instance.Info((ELogModule)74, (ELogAuthor)37, "[FanComponent] TryToResetRoot Successs", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+				Log.Instance.Info((ELogModule)76, (ELogAuthor)37, "[FanComponent] TryToResetRoot Successs", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 				RootComponent = sceneItemFanComponent;
 				sceneItemFanComponent.TryToResetChild(this, num);
 			}
@@ -2140,7 +2140,7 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 			List<int> childEntityIds = component.GetBaseInfo().ChildEntityIds;
 			if (childEntityIds != null && childEntityIds.Contains(pbDataId) && ChildEntityArray.Count < childEntityIds.Count)
 			{
-				Log.Instance.Info((ELogModule)74, (ELogAuthor)37, "[FanComponent] TryToResetChild Successs", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+				Log.Instance.Info((ELogModule)76, (ELogAuthor)37, "[FanComponent] TryToResetChild Successs", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 				ChildEntityArray.Add(((EntityComponent)child).Entity);
 				RefreshTraceState();
 			}
@@ -2149,10 +2149,10 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 
 	public void ExecuteInteract()
 	{
-		Log.Instance.Info((ELogModule)74, (ELogAuthor)37, "[FanComponent] ExecuteInteract", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
+		Log.Instance.Info((ELogModule)76, (ELogAuthor)37, "[FanComponent] ExecuteInteract", new ReadOnlySpan<(string, object)>(("EntityId", (object)((ObjectBase)((EntityComponent)this).Entity).Id)));
 		if (CurrentRotateTime > 0f)
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)37, "[FanComponent.ExecuteInteract] Self Is Rotating", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)37, "[FanComponent.ExecuteInteract] Self Is Rotating", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (IsRoot)
@@ -2161,18 +2161,18 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 			{
 				SetRootFanState(isActive: true);
 			}
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)37, "[FanComponent.ExecuteInteract] Self Is Root", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)37, "[FanComponent.ExecuteInteract] Self Is Root", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (RootComponent == null)
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)37, "[FanComponent.ExecuteInteract] RootComponent Is Undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)37, "[FanComponent.ExecuteInteract] RootComponent Is Undefined", default(ReadOnlySpan<(string, object)>));
 			TryToResetRoot();
 			return;
 		}
 		if (RootComponent.IsRootRotating)
 		{
-			Log.Instance.Info((ELogModule)74, (ELogAuthor)37, "[FanComponent.ExecuteInteract] Root Is Rotating", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)76, (ELogAuthor)37, "[FanComponent.ExecuteInteract] Root Is Rotating", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		CurrentRotateCount %= CirclePerRound;
@@ -3121,7 +3121,7 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 		SetFanNumberOfTurnsRequest val = SetFanNumberOfTurnsRequest.Create();
 		val.EntityId = id;
 		val.NumberOfTurns = count;
-		Net.Instance.Call((ERequestMessageId)22814, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)17809, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Expected Obj, but got Unknown
@@ -3135,7 +3135,7 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 		val.FanEntityId = fanEntityId;
 		val.BaoziEntityId = baoziEntityId;
 		val.IsActive = (isActive ? 1 : 0);
-		Net.Instance.Call((ERequestMessageId)28381, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)16929, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Expected Obj, but got Unknown
@@ -3148,7 +3148,7 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 		SetFanStateRequest val = SetFanStateRequest.Create();
 		val.FanEntityId = fanEntityId;
 		val.IsActive = (isActive ? 1 : 0);
-		Net.Instance.Call((ERequestMessageId)16914, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
+		Net.Instance.Call((ERequestMessageId)18535, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? status) =>
 		{
 			//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0012: Expected Obj, but got Unknown
@@ -3458,7 +3458,7 @@ public class SceneItemFanComponent : EntityComponent, IStaticVariableResetter
 		{
 			MultiSplinePoints = null;
 		}
-		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject<FVectorDouble>(MultiSplinePoints), "MultiSplinePoints"))
+		else if (!((EntityComponent)this).CheckClearObject(EntityComponentSystem.ClearObject((object)MultiSplinePoints), "MultiSplinePoints"))
 		{
 			return false;
 		}

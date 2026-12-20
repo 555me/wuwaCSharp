@@ -11,15 +11,15 @@ public sealed class ExecuteQteRequest : IMessage<ExecuteQteRequest>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DownEntityIdFieldNumber = 1;
+	public const int DownEntityIdFieldNumber = 3;
 
 	private long downEntityId_;
 
-	public const int UpEntityIdFieldNumber = 13;
+	public const int UpEntityIdFieldNumber = 15;
 
 	private long upEntityId_;
 
-	public const int QteIdFieldNumber = 11;
+	public const int QteIdFieldNumber = 12;
 
 	private int qteId_;
 
@@ -180,17 +180,17 @@ public sealed class ExecuteQteRequest : IMessage<ExecuteQteRequest>, IMessage, I
 	{
 		if (DownEntityId != 0L)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)24);
 			output.WriteInt64(DownEntityId);
 		}
 		if (QteId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(QteId);
 		}
 		if (UpEntityId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteInt64(UpEntityId);
 		}
 		if (_unknownFields != null)
@@ -264,13 +264,13 @@ public sealed class ExecuteQteRequest : IMessage<ExecuteQteRequest>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 24u:
 				DownEntityId = input.ReadInt64();
 				break;
-			case 88u:
+			case 96u:
 				QteId = input.ReadInt32();
 				break;
-			case 104u:
+			case 120u:
 				UpEntityId = input.ReadInt64();
 				break;
 			}

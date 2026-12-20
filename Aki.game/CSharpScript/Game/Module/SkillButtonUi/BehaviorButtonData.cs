@@ -4,6 +4,7 @@ using Aki.Config;
 using AkiClient.Game.Aki.Character.BaseCharacter;
 using CSharpScript.Game.Input;
 using CSharpScript.Game.Module.BattleUi;
+using CSharpScript.Game.NewWorld.Character.Role.Mecha.Utils;
 using UnrealEngine;
 
 namespace CSharpScript.Game.Module.SkillButtonUi;
@@ -14,6 +15,13 @@ public class BehaviorButtonData
 	{
 		[EBehaviorType.Aim] = "载具视角切换",
 		[EBehaviorType.LockTarget] = "载具锁定目标"
+	};
+
+	[StaticVariableRuleIgnore]
+	private static readonly IReadOnlyDictionary<EBehaviorType, string> MechaActionNames = new Dictionary<EBehaviorType, string>
+	{
+		[EBehaviorType.ChangePhantom] = "机甲探索工具",
+		[EBehaviorType.MechaStunt] = "机甲特技"
 	};
 
 	public EntityHandle? EntityHandle;
@@ -449,9 +457,13 @@ public class BehaviorButtonData
 
 	public string? GetActionName()
 	{
-		if (BattleUiModel.Instance.MotorcycleData.IsDriving && MotorcycleActionNames.TryGetValue((EBehaviorType)ButtonType, out string value) && !string.IsNullOrEmpty(value))
+		if (MechaFunctionUtils.CurrentIsOnMecha() && MechaActionNames.TryGetValue((EBehaviorType)ButtonType, out string value) && !string.IsNullOrEmpty(value))
 		{
 			return value;
+		}
+		if (BattleUiModel.Instance.MotorcycleData.IsDriving && MotorcycleActionNames.TryGetValue((EBehaviorType)ButtonType, out string value2) && !string.IsNullOrEmpty(value2))
+		{
+			return value2;
 		}
 		return ActionName;
 	}

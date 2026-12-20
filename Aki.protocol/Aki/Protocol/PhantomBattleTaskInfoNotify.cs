@@ -13,9 +13,9 @@ public sealed class PhantomBattleTaskInfoNotify : IMessage<PhantomBattleTaskInfo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityTasksFieldNumber = 6;
+	public const int ActivityTasksFieldNumber = 5;
 
-	private static readonly FieldCodec<ActivityTask> _repeated_activityTasks_codec = FieldCodec.ForMessage<ActivityTask>(50u, ActivityTask.Parser);
+	private static readonly FieldCodec<ActivityTask> _repeated_activityTasks_codec = FieldCodec.ForMessage<ActivityTask>(42u, ActivityTask.Parser);
 
 	private readonly RepeatedField<ActivityTask> activityTasks_ = new RepeatedField<ActivityTask>();
 
@@ -160,7 +160,7 @@ public sealed class PhantomBattleTaskInfoNotify : IMessage<PhantomBattleTaskInfo
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 50)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

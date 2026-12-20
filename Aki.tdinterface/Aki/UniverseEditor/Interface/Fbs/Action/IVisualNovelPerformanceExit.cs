@@ -99,11 +99,6 @@ public struct IVisualNovelPerformanceExit : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelPerformanceExit GetRootAsIVisualNovelPerformanceExit(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelPerformanceExit(_bb, default);
@@ -125,103 +120,5 @@ public struct IVisualNovelPerformanceExit : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelPerformanceExit> CreateIVisualNovelPerformanceExit(FlatBufferBuilder builder, EVisualNovelPerformanceType Type = EVisualNovelPerformanceType.Enter, float StartTime = 0f, int WhoId = 0, bool AllExit = false, float FadeOutTime = 0f, Offset<IVisualNovelRoleConfig> RoleConfigOffset = default(Offset<IVisualNovelRoleConfig>), byte NullMask = 0)
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(7);
-		AddRoleConfig(builder, RoleConfigOffset);
-		AddFadeOutTime(builder, FadeOutTime);
-		AddWhoId(builder, WhoId);
-		AddStartTime(builder, StartTime);
-		AddNullMask(builder, NullMask);
-		AddAllExit(builder, AllExit);
-		AddType(builder, Type);
-		return EndIVisualNovelPerformanceExit(builder);
-	}
-
-	public static void StartIVisualNovelPerformanceExit(FlatBufferBuilder builder)
-	{
-		builder.StartTable(7);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelPerformanceType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddStartTime(FlatBufferBuilder builder, float startTime)
-	{
-		builder.AddFloat(1, startTime, 0.0);
-	}
-
-	public static void AddWhoId(FlatBufferBuilder builder, int whoId)
-	{
-		builder.AddInt(2, whoId, 0);
-	}
-
-	public static void AddAllExit(FlatBufferBuilder builder, bool allExit)
-	{
-		builder.AddBool(3, allExit, false);
-	}
-
-	public static void AddFadeOutTime(FlatBufferBuilder builder, float fadeOutTime)
-	{
-		builder.AddFloat(4, fadeOutTime, 0.0);
-	}
-
-	public static void AddRoleConfig(FlatBufferBuilder builder, Offset<IVisualNovelRoleConfig> roleConfigOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(5, roleConfigOffset.Value, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(6, nullMask, (byte)0);
-	}
-
-	public static Offset<IVisualNovelPerformanceExit> EndIVisualNovelPerformanceExit(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelPerformanceExit>(builder.EndTable());
-	}
-
-	public IVisualNovelPerformanceExitT UnPack()
-	{
-		IVisualNovelPerformanceExitT visualNovelPerformanceExitT = new IVisualNovelPerformanceExitT();
-		UnPackTo(visualNovelPerformanceExitT);
-		return visualNovelPerformanceExitT;
-	}
-
-	public void UnPackTo(IVisualNovelPerformanceExitT _o)
-	{
-		_o.Type = Type;
-		_o.StartTime = StartTime;
-		_o.WhoId = WhoId;
-		_o.AllExit = AllExit;
-		_o.FadeOutTime = FadeOutTime;
-		_o.RoleConfig = (RoleConfig.HasValue ? RoleConfig.Value.UnPack() : null);
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVisualNovelPerformanceExit> Pack(FlatBufferBuilder builder, IVisualNovelPerformanceExitT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IVisualNovelRoleConfig> roleConfigOffset = ((_o.RoleConfig == null) ? default(Offset<IVisualNovelRoleConfig>) : IVisualNovelRoleConfig.Pack(builder, _o.RoleConfig));
-		return CreateIVisualNovelPerformanceExit(builder, _o.Type, _o.StartTime, _o.WhoId, _o.AllExit, _o.FadeOutTime, roleConfigOffset, _o.NullMask);
 	}
 }

@@ -6,11 +6,11 @@ public class EnterOrbitalCamera : ActionParams
 {
 	private IEnterOrbitalCamera Instance;
 
-	private IEnterOrbitalCameraControlByMove? _OptionCache;
+	private Aki.TDConfigMgr.Action.IEnterOrbitalCameraType _OptionCache;
 
 	private bool _OptionInited;
 
-	public virtual IEnterOrbitalCameraControlByMove Option
+	public virtual Aki.TDConfigMgr.Action.IEnterOrbitalCameraType Option
 	{
 		get
 		{
@@ -19,7 +19,7 @@ public class EnterOrbitalCamera : ActionParams
 				return _OptionCache;
 			}
 			_OptionInited = true;
-			_OptionCache = IEnterOrbitalCameraControlByMove.Create(Instance.Option);
+			_OptionCache = ActionReadHelper.ReadEnterOrbitalCamera_Option(Instance);
 			return _OptionCache;
 		}
 	}

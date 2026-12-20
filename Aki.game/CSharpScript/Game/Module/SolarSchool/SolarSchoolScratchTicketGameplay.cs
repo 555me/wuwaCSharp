@@ -79,7 +79,7 @@ public sealed class SolarSchoolScratchTicketGameplay : SolarSchoolGameplayBase, 
 	{
 		if (rewards.Count != 0 && !SolarSchoolRewardCenter.Instance.TryGiveReward(rewards, out string error))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 发奖失败", new ReadOnlySpan<(string, object)>(("error", (object)error)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)113, "[SolarSchool][ScratchTicket] 发奖失败", new ReadOnlySpan<(string, object)>(("error", (object)error)));
 		}
 	}
 

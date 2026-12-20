@@ -7,6 +7,7 @@ using Aki.Config;
 using Aki.Protocol;
 using AkiClient.Game.Aki.Render.RuntimeBP.Character.MaterialController;
 using CSharpScript.Game.Common.Event;
+using CSharpScript.Game.Module.Audio;
 using CSharpScript.Game.Module.InstanceDungeon;
 using CSharpScript.Game.Module.ItemReward;
 using CSharpScript.Game.Ui;
@@ -20,7 +21,7 @@ public class LordGymController : ControllerBase
 {
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CEnterLordGymDungeon_003Ed__20 : IAsyncStateMachine
+	private struct _003CEnterLordGymDungeon_003Ed__21 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -64,7 +65,7 @@ public class LordGymController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEnterLordGymDungeon_003Ed__20>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003CEnterLordGymDungeon_003Ed__21>(ref val, ref this);
 						return;
 					}
 					goto IL_0084;
@@ -111,7 +112,7 @@ public class LordGymController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadLordModelByEntranceId_003Ed__40 : IAsyncStateMachine
+	private struct _003CLoadLordModelByEntranceId_003Ed__43 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -255,7 +256,7 @@ public class LordGymController : ControllerBase
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLordModelByEntranceId_003Ed__40>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLordModelByEntranceId_003Ed__43>(ref val, ref this);
 									return;
 								}
 								goto IL_022d;
@@ -299,7 +300,7 @@ public class LordGymController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CLoadLordModelByEntranceIdThird5_003Ed__42 : IAsyncStateMachine
+	private struct _003CLoadLordModelByEntranceIdInternal_003Ed__45 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -311,33 +312,35 @@ public class LordGymController : ControllerBase
 
 		public int entranceId;
 
+		public string bossAudioEvent;
+
 		public bool playBossAudio;
 
 		private Awaiter _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0211: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0216: Unknown result type (might be due to invalid IL or missing references)
-			//IL_021e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0087: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0120: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0131: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0136: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0147: Unknown result type (might be due to invalid IL or missing references)
-			//IL_014c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01a1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01ab: Expected Obj, but got Unknown
-			//IL_01d6: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01df: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01e4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
-			//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0222: Unknown result type (might be due to invalid IL or missing references)
+			//IL_022a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0113: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+			//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0158: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01b7: Expected Obj, but got Unknown
+			//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01eb: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0205: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0207: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			try
 			{
@@ -347,11 +350,12 @@ public class LordGymController : ControllerBase
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_022d;
+					goto IL_0239;
 				}
 				bool autoPlayMaterialAnimation = this.autoPlayMaterialAnimation;
 				LordGymController lordGymController = _003C_003E4__this;
 				int entranceId = this.entranceId;
+				string bossAudioEvent = this.bossAudioEvent;
 				bool playBossAudio = this.playBossAudio;
 				if (UiSceneManager.Instance.GetLordSkeletalHandle() != null)
 				{
@@ -428,12 +432,12 @@ public class LordGymController : ControllerBase
 									UAnimationAsset val2 = (UAnimationAsset)(object)((obj is UAnimationAsset) ? obj : null);
 									if (val2 == null)
 									{
-										Log.Instance.Error((ELogModule)40, (ELogAuthor)44, "[LordGym] 道馆界面待机动画预加载失败", default(ReadOnlySpan<(string, object)>));
+										Log.Instance.Error((ELogModule)40, (ELogAuthor)121, "[LordGym] 道馆界面待机动画预加载失败", default(ReadOnlySpan<(string, object)>));
 									}
 									animationComponent.PlayAnimation(val2);
 									if (autoPlayMaterialAnimation)
 									{
-										lordGymController.PlayLordModelMaterialAnimationByEntranceIdThird5(entranceId, model, loadComponent, playBossAudio);
+										lordGymController.PlayLordModelMaterialAnimationInternal(entranceId, bossAudioEvent, model, loadComponent, playBossAudio);
 									}
 								};
 								loadComponent?.LoadModelByModelId(meshId, waitMeshStreaming: true, loadFinishCallBack, list);
@@ -443,16 +447,16 @@ public class LordGymController : ControllerBase
 								{
 									num = (_003C_003E1__state = 0);
 									_003C_003Eu__1 = val;
-									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLordModelByEntranceIdThird5_003Ed__42>(ref val, ref this);
+									_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CLoadLordModelByEntranceIdInternal_003Ed__45>(ref val, ref this);
 									return;
 								}
-								goto IL_022d;
+								goto IL_0239;
 							}
 						}
 					}
 				}
 				goto end_IL_0007;
-				IL_022d:
+				IL_0239:
 				val.GetResult();
 				end_IL_0007:;
 			}
@@ -512,9 +516,8 @@ public class LordGymController : ControllerBase
 			//IL_0097: Expected Obj, but got Unknown
 			//IL_0052: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0054: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00b2: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00af: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			LordGymController lordGymController = _003C_003E4__this;
 			bool result;
@@ -525,7 +528,7 @@ public class LordGymController : ControllerBase
 				{
 					LordGymBeginRequest val = LordGymBeginRequest.Create();
 					val.LoadGymId = lordId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)16902, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15943, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -547,18 +550,12 @@ public class LordGymController : ControllerBase
 				}
 				else if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 16902);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, 15943);
 					result = false;
 				}
 				else
 				{
-					LordGymModel instance = LordGymModel.Instance;
-					instance.CurrentChallengeLordGymId = lordId;
-					instance.IsCurrentChallengeFromGuide = instance.LastChallengeEntryFromGuide;
-					if (!LordGymModel.Instance.GetLordGymHasRead(lordId))
-					{
-						UniTaskExtensions.Forget(lordGymController.ReadLordGym(lordId));
-					}
+					lordGymController.OnLordGymBegin(lordId);
 					result = true;
 				}
 			}
@@ -624,7 +621,7 @@ public class LordGymController : ControllerBase
 				if (num != 0)
 				{
 					LordGymInfoRequest val = LordGymInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)24178, (IMessage)(object)val, timeoutMs).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)20473, (IMessage)(object)val, timeoutMs).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -713,7 +710,7 @@ public class LordGymController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenLordGymEntrance_003Ed__14 : IAsyncStateMachine
+	private struct _003COpenLordGymEntrance_003Ed__15 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -770,7 +767,7 @@ public class LordGymController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLordGymEntrance_003Ed__14>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLordGymEntrance_003Ed__15>(ref val2, ref this);
 						return;
 					}
 				}
@@ -788,7 +785,7 @@ public class LordGymController : ControllerBase
 				{
 					num = (_003C_003E1__state = 1);
 					_003C_003Eu__2 = val;
-					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenLordGymEntrance_003Ed__14>(ref val, ref this);
+					_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenLordGymEntrance_003Ed__15>(ref val, ref this);
 					return;
 				}
 				goto IL_010d;
@@ -826,7 +823,7 @@ public class LordGymController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenLordGymLordEntranceSelectView_003Ed__15 : IAsyncStateMachine
+	private struct _003COpenLordGymLordEntranceSelectView_003Ed__16 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -871,7 +868,7 @@ public class LordGymController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenLordGymLordEntranceSelectView_003Ed__15>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<int?>, _003COpenLordGymLordEntranceSelectView_003Ed__16>(ref val, ref this);
 						return;
 					}
 				}
@@ -914,7 +911,7 @@ public class LordGymController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COpenLordGymViaGuide_003Ed__19 : IAsyncStateMachine
+	private struct _003COpenLordGymViaGuide_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -964,7 +961,7 @@ public class LordGymController : ControllerBase
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLordGymViaGuide_003Ed__19>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<bool>, _003COpenLordGymViaGuide_003Ed__20>(ref val, ref this);
 						return;
 					}
 					goto IL_00a5;
@@ -1006,7 +1003,7 @@ public class LordGymController : ControllerBase
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CReadLordGym_003Ed__17 : IAsyncStateMachine
+	private struct _003CReadLordGym_003Ed__18 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -1036,12 +1033,12 @@ public class LordGymController : ControllerBase
 					LordGymModel.Instance.ReadLordGym(lordGymId);
 					LordGymReadRequest val = LordGymReadRequest.Create();
 					val.LoadGymId = lordGymId;
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22064, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)28555, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CReadLordGym_003Ed__17>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IMessage>, _003CReadLordGym_003Ed__18>(ref val2, ref this);
 						return;
 					}
 				}
@@ -1106,16 +1103,16 @@ public class LordGymController : ControllerBase
 
 	protected void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)25755, (Action<IMessage, CallbackStatus>)OnLordGymUnlockNotify);
-		Net.Instance.Register((ENotifyMessageId)17494, (Action<IMessage, CallbackStatus>)OnLordGymLevelPlayResultNotify);
-		Net.Instance.Register((ENotifyMessageId)22195, (Action<IMessage, CallbackStatus>)OnLordGymGroupInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15962, (Action<IMessage, CallbackStatus>)OnLordGymUnlockNotify);
+		Net.Instance.Register((ENotifyMessageId)17021, (Action<IMessage, CallbackStatus>)OnLordGymLevelPlayResultNotify);
+		Net.Instance.Register((ENotifyMessageId)18023, (Action<IMessage, CallbackStatus>)OnLordGymGroupInfoUpdateNotify);
 	}
 
 	protected void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25755);
-		Net.Instance.UnRegister((ENotifyMessageId)17494);
-		Net.Instance.UnRegister((ENotifyMessageId)22195);
+		Net.Instance.UnRegister((ENotifyMessageId)15962);
+		Net.Instance.UnRegister((ENotifyMessageId)17021);
+		Net.Instance.UnRegister((ENotifyMessageId)18023);
 	}
 
 	protected void OnAddEvents()
@@ -1175,6 +1172,18 @@ public class LordGymController : ControllerBase
 		return obj._003C_003Et__builder.Task;
 	}
 
+	public void OnLordGymBegin(int lordId)
+	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		LordGymModel instance = LordGymModel.Instance;
+		instance.CurrentChallengeLordGymId = lordId;
+		instance.IsCurrentChallengeFromGuide = instance.LastChallengeEntryFromGuide;
+		if (!LordGymModel.Instance.GetLordGymHasRead(lordId))
+		{
+			UniTaskExtensions.Forget(ReadLordGym(lordId));
+		}
+	}
+
 	private void OnLordGymUnlockNotify(IMessage? msg, CallbackStatus? _)
 	{
 		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
@@ -1197,35 +1206,35 @@ public class LordGymController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COpenLordGymEntrance_003Ed__14))]
+	[AsyncStateMachine(typeof(_003COpenLordGymEntrance_003Ed__15))]
 	public UniTask<bool> OpenLordGymEntrance(int lordEntranceId, int entranceEntityId = 0)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenLordGymEntrance_003Ed__14 obj = default;
+		_003COpenLordGymEntrance_003Ed__15 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.lordEntranceId = lordEntranceId;
 		obj.entranceEntityId = entranceEntityId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenLordGymEntrance_003Ed__14>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenLordGymEntrance_003Ed__15>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003COpenLordGymLordEntranceSelectView_003Ed__15))]
+	[AsyncStateMachine(typeof(_003COpenLordGymLordEntranceSelectView_003Ed__16))]
 	public UniTask<bool> OpenLordGymLordEntranceSelectView(int lordEntranceSetId, int entranceEntityId = 0, bool isPlaySpecialSequence = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenLordGymLordEntranceSelectView_003Ed__15 obj = default;
+		_003COpenLordGymLordEntranceSelectView_003Ed__16 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj.lordEntranceSetId = lordEntranceSetId;
 		obj.entranceEntityId = entranceEntityId;
 		obj.isPlaySpecialSequence = isPlaySpecialSequence;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenLordGymLordEntranceSelectView_003Ed__15>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenLordGymLordEntranceSelectView_003Ed__16>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1235,17 +1244,17 @@ public class LordGymController : ControllerBase
 		LordGymModel.Instance.FirstUnLockLordGym = new List<int>();
 	}
 
-	[AsyncStateMachine(typeof(_003CReadLordGym_003Ed__17))]
+	[AsyncStateMachine(typeof(_003CReadLordGym_003Ed__18))]
 	public UniTask ReadLordGym(int lordGymId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CReadLordGym_003Ed__17 obj = default;
+		_003CReadLordGym_003Ed__18 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj.lordGymId = lordGymId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CReadLordGym_003Ed__17>(ref obj);
+		obj._003C_003Et__builder.Start<_003CReadLordGym_003Ed__18>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1257,37 +1266,38 @@ public class LordGymController : ControllerBase
 			ELordGymVersion.Second => 3926, 
 			ELordGymVersion.Third => 3924, 
 			ELordGymVersion.Third5 => 3925, 
+			ELordGymVersion.Fourth => 4100, 
 			_ => 0, 
 		};
 	}
 
-	[AsyncStateMachine(typeof(_003COpenLordGymViaGuide_003Ed__19))]
+	[AsyncStateMachine(typeof(_003COpenLordGymViaGuide_003Ed__20))]
 	public UniTask<bool> OpenLordGymViaGuide(ELordGymVersion version, int entranceId)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
-		_003COpenLordGymViaGuide_003Ed__19 obj = default;
+		_003COpenLordGymViaGuide_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj.version = version;
 		obj.entranceId = entranceId;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COpenLordGymViaGuide_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003COpenLordGymViaGuide_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CEnterLordGymDungeon_003Ed__20))]
+	[AsyncStateMachine(typeof(_003CEnterLordGymDungeon_003Ed__21))]
 	public UniTask<bool> EnterLordGymDungeon()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003CEnterLordGymDungeon_003Ed__20 obj = default;
+		_003CEnterLordGymDungeon_003Ed__21 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<bool>.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CEnterLordGymDungeon_003Ed__20>(ref obj);
+		obj._003C_003Et__builder.Start<_003CEnterLordGymDungeon_003Ed__21>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1391,16 +1401,21 @@ public class LordGymController : ControllerBase
 		case ELordGymVersion.Third5:
 			HandleThird5Fail(param, isDeadInChallenge);
 			break;
+		case ELordGymVersion.Fourth:
+			HandleFourthFail(param, isDeadInChallenge);
+			break;
 		}
 	}
 
 	private void HandleFirstGuideFail(LordGymChallengeFailViewParam param, bool isDeadInChallenge)
 	{
+		GameAudioController.Instance.CleanAudioOnSysSettlement();
 		UiManager.Instance.OpenView(EUiViewName.LordGymChallengeFailView, param);
 	}
 
 	private void HandleSecondGuideFail(LordGymChallengeFailViewParam param, bool isDeadInChallenge)
 	{
+		GameAudioController.Instance.CleanAudioOnSysSettlement();
 		UiManager.Instance.OpenView(EUiViewName.LordGymChallengeFailView, param);
 	}
 
@@ -1414,6 +1429,11 @@ public class LordGymController : ControllerBase
 		OpenChallengeFailViewWithReviveDelay(param, isDeadInChallenge);
 	}
 
+	private void HandleFourthFail(LordGymChallengeFailViewParam param, bool isDeadInChallenge)
+	{
+		OpenChallengeFailViewWithReviveDelay(param, isDeadInChallenge);
+	}
+
 	private void OpenChallengeFailViewWithReviveDelay(LordGymChallengeFailViewParam param, bool isDeadInChallenge)
 	{
 		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
@@ -1421,6 +1441,7 @@ public class LordGymController : ControllerBase
 		Action open = () =>
 		{
 			ChallengeFailViewDelayHandle = null;
+			GameAudioController.Instance.CleanAudioOnSysSettlement();
 			UiManager.Instance.OpenView(EUiViewName.LordGymChallengeFailView, param);
 		};
 		if (isDeadInChallenge)
@@ -1438,8 +1459,9 @@ public class LordGymController : ControllerBase
 
 	private void HandlePlayResultSuccess(LordGymLevelPlayResultNotify data, int gymId, bool isFromGuide)
 	{
-		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		GameAudioController.Instance.CleanAudioOnSysSettlement();
 		Nullable lordGymConfig = LordGymConfig.Instance.GetLordGymConfig(gymId);
 		if (!lordGymConfig.HasValue)
 		{
@@ -1500,6 +1522,8 @@ public class LordGymController : ControllerBase
 			return BuildThirdSuccessButtons(nextId);
 		case ELordGymVersion.Third5:
 			return BuildThird5SuccessButtons(nextId);
+		case ELordGymVersion.Fourth:
+			return BuildFourthSuccessButtons(nextId);
 		default:
 			return BuildFirstWorldSuccessButtons();
 		}
@@ -1587,6 +1611,11 @@ public class LordGymController : ControllerBase
 		return BuildThirdLikeSuccessButtons(nextId, 3925, "Text_GymReturnToLordGym3.5_Text");
 	}
 
+	private List<IRewardExploreConfirmButton> BuildFourthSuccessButtons(int? nextId)
+	{
+		return BuildThirdLikeSuccessButtons(nextId, 4100, "Text_GymReturnToLordGym4.0_Text");
+	}
+
 	private List<IRewardExploreConfirmButton> BuildThirdLikeSuccessButtons(int? nextId, int entranceId, string returnTextId)
 	{
 		RewardExploreConfirmButtonData item = new RewardExploreConfirmButtonData
@@ -1658,20 +1687,20 @@ public class LordGymController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadLordModelByEntranceId_003Ed__40))]
+	[AsyncStateMachine(typeof(_003CLoadLordModelByEntranceId_003Ed__43))]
 	public UniTask LoadLordModelByEntranceId(int entranceId, bool autoPlayMaterialAnimation = true, bool playBossAudio = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadLordModelByEntranceId_003Ed__40 obj = default;
+		_003CLoadLordModelByEntranceId_003Ed__43 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.entranceId = entranceId;
 		obj.autoPlayMaterialAnimation = autoPlayMaterialAnimation;
 		obj.playBossAudio = playBossAudio;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadLordModelByEntranceId_003Ed__40>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadLordModelByEntranceId_003Ed__43>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -1746,42 +1775,43 @@ public class LordGymController : ControllerBase
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003CLoadLordModelByEntranceIdThird5_003Ed__42))]
-	public UniTask LoadLordModelByEntranceIdThird5(int entranceId, bool autoPlayMaterialAnimation = true, bool playBossAudio = false)
+	[AsyncStateMachine(typeof(_003CLoadLordModelByEntranceIdInternal_003Ed__45))]
+	private UniTask LoadLordModelByEntranceIdInternal(int entranceId, string bossAudioEvent, bool autoPlayMaterialAnimation = true, bool playBossAudio = false)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		_003CLoadLordModelByEntranceIdThird5_003Ed__42 obj = default;
+		//IL_0052: Unknown result type (might be due to invalid IL or missing references)
+		_003CLoadLordModelByEntranceIdInternal_003Ed__45 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.entranceId = entranceId;
+		obj.bossAudioEvent = bossAudioEvent;
 		obj.autoPlayMaterialAnimation = autoPlayMaterialAnimation;
 		obj.playBossAudio = playBossAudio;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CLoadLordModelByEntranceIdThird5_003Ed__42>(ref obj);
+		obj._003C_003Et__builder.Start<_003CLoadLordModelByEntranceIdInternal_003Ed__45>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	public void PlayLordModelMaterialAnimationByEntranceIdThird5(int entranceId, UiModelBase? model = null, UiModelLoadComponent? loadComponent = null, bool playBossAudio = true, bool isStart = false)
+	private void PlayLordModelMaterialAnimationInternal(int entranceId, string bossAudioEvent, UiModelBase? model = null, UiModelLoadComponent? loadComponent = null, bool playBossAudio = true, bool isStart = false)
 	{
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
-		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0124: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0057: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
 		if (UiSceneManager.Instance.GetLordSkeletalHandle() == null)
 		{
 			return;
 		}
 		if (playBossAudio)
 		{
-			AudioSystem.Instance.PostEvent("play_ui_daoguan_3_5_efx_boss");
+			AudioSystem.Instance.PostEvent(bossAudioEvent);
 		}
 		Nullable lordGymEntranceConfig = LordGymConfig.Instance.GetLordGymEntranceConfig(entranceId);
 		if (!lordGymEntranceConfig.HasValue)
@@ -1832,6 +1862,28 @@ public class LordGymController : ControllerBase
 		{
 			uiModelRenderingMaterialComponent?.AddRenderingMaterialByData(data4);
 		}
+	}
+
+	public UniTask LoadLordModelByEntranceIdThird5(int entranceId, bool autoPlayMaterialAnimation = true, bool playBossAudio = false)
+	{
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		return LoadLordModelByEntranceIdInternal(entranceId, "play_ui_daoguan_3_5_efx_boss", autoPlayMaterialAnimation, playBossAudio);
+	}
+
+	public void PlayLordModelMaterialAnimationByEntranceIdThird5(int entranceId, UiModelBase? model = null, UiModelLoadComponent? loadComponent = null, bool playBossAudio = true, bool isStart = false)
+	{
+		PlayLordModelMaterialAnimationInternal(entranceId, "play_ui_daoguan_3_5_efx_boss", model, loadComponent, playBossAudio, isStart);
+	}
+
+	public UniTask LoadLordModelByEntranceIdFourth(int entranceId, bool autoPlayMaterialAnimation = true, bool playBossAudio = false)
+	{
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		return LoadLordModelByEntranceIdInternal(entranceId, "play_ui_lordgym40_boss", autoPlayMaterialAnimation, playBossAudio);
+	}
+
+	public void PlayLordModelMaterialAnimationByEntranceIdFourth(int entranceId, UiModelBase? model = null, UiModelLoadComponent? loadComponent = null, bool playBossAudio = true, bool isStart = false)
+	{
+		PlayLordModelMaterialAnimationInternal(entranceId, "play_ui_lordgym40_boss", model, loadComponent, playBossAudio, isStart);
 	}
 
 	public bool IsInLordGymDungeon()
@@ -1887,6 +1939,51 @@ public class LordGymController : ControllerBase
 				}
 				LordGymEntranceSet valueOrDefault = val.GetValueOrDefault();
 				return valueOrDefault.Id == 200104;
+			}
+		}
+		return false;
+	}
+
+	public bool IsInLordGymFourthDungeon()
+	{
+		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		Nullable instanceDungeon = GameModeModel.Instance.InstanceDungeon;
+		if (instanceDungeon.HasValue)
+		{
+			InstanceDungeon value = instanceDungeon.Value;
+			if (value.InstSubType == 48)
+			{
+				IReadOnlyList<LordGymEntranceSet> configList = ConfigLordGymEntranceSetAll.GetConfigList(true);
+				if (configList == null)
+				{
+					return false;
+				}
+				Nullable val = null;
+				foreach (LordGymEntranceSet item in configList)
+				{
+					LordGymEntranceSet current = item;
+					int dungeonId = current.DungeonId;
+					value = instanceDungeon.Value;
+					if (dungeonId == value.Id)
+					{
+						val = current;
+						break;
+					}
+				}
+				if (!val.HasValue)
+				{
+					return false;
+				}
+				LordGymEntranceSet valueOrDefault = val.GetValueOrDefault();
+				return valueOrDefault.Id == 200106;
 			}
 		}
 		return false;

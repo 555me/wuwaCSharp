@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using CSharpScript.Game.Common.Event;
 
 namespace CSharpScript.Game.Module.BattleUi;
 
 public class BattleUiChildViewData
 {
-	private static readonly IReadOnlyList<EBattleUiChild> BattleUiChildren = new _003C_003Ez__ReadOnlyArray<EBattleUiChild>(new EBattleUiChild[14]
+	private static readonly IReadOnlyList<EBattleUiChild> BattleUiChildren = new _003C_003Ez__ReadOnlyArray<EBattleUiChild>(new EBattleUiChild[16]
 	{
 		EBattleUiChild.Common,
 		EBattleUiChild.HeadState,
@@ -20,7 +21,9 @@ public class BattleUiChildViewData
 		EBattleUiChild.MotorcycleControlTop,
 		EBattleUiChild.MotorcycleMobileSkillButton,
 		EBattleUiChild.MotorcycleMobileJoystick,
-		EBattleUiChild.MotorcycleControlHud
+		EBattleUiChild.MotorcycleControlHud,
+		EBattleUiChild.MechaMusicPlayer,
+		EBattleUiChild.MechaMobileSkillButton
 	});
 
 	private readonly List<int> VisibleStateList = new List<int>();
@@ -30,6 +33,24 @@ public class BattleUiChildViewData
 	private readonly Dictionary<EBattleUiChild, List<Action>> CallbackMap = new Dictionary<EBattleUiChild, List<Action>>();
 
 	private readonly HashSet<EBattleUiCommonChildVisibleReason> BattleUiCommonChildReasonSet = new HashSet<EBattleUiCommonChildVisibleReason>();
+
+	private bool BattleViewRenderableInternal = true;
+
+	public bool BattleViewRenderable
+	{
+		get
+		{
+			return BattleViewRenderableInternal;
+		}
+		set
+		{
+			if (BattleViewRenderableInternal != value)
+			{
+				BattleViewRenderableInternal = value;
+				EventSystem.Instance.Emit(EEventName.BattleViewRenderableChanged, value);
+			}
+		}
+	}
 
 	public void AddBattleUiCommonChildVisibleReason(EBattleUiCommonChildVisibleReason visibleReason)
 	{
@@ -45,17 +66,18 @@ public class BattleUiChildViewData
 
 	public void Init()
 	{
+		BattleViewRenderable = true;
 		VisibleStateList.Clear();
 		SubVisibleStateList.Clear();
-		for (int i = 0; i < 46; i++)
+		for (int i = 0; i < 48; i++)
 		{
 			VisibleStateList.Add(1);
-			int[] array = new int[21];
+			int[] array = new int[26];
 			array[0] = 1;
 			SubVisibleStateList.Add(array);
 		}
 		VisibleStateList.Add(0);
-		SubVisibleStateList.Add(new int[21]);
+		SubVisibleStateList.Add(new int[26]);
 	}
 
 	public void OnLeaveLevel()
@@ -91,7 +113,7 @@ public class BattleUiChildViewData
 			buffer[1] = ("childType", childType);
 			buffer[2] = ("bVisible", bVisible);
 			buffer[3] = ("subVisibleReason", subVisibleReason);
-			instance.Info((ELogModule)192, (ELogAuthor)94, "SetChildVisible", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)195, (ELogAuthor)94, "SetChildVisible", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return num3 == 0;
 	}
@@ -106,7 +128,7 @@ public class BattleUiChildViewData
 
 	public void HideBattleView(EBattleUiVisibleReason visibleReason, IEnumerable<EBattleUiChild>? excludeChildren = null, int subVisibleReason = 0)
 	{
-		for (int i = 0; i < 46; i++)
+		for (int i = 0; i < 48; i++)
 		{
 			SetChildVisible(visibleReason, (EBattleUiChild)i, bVisible: false, dispatchEvent: false, subVisibleReason);
 		}
@@ -122,7 +144,7 @@ public class BattleUiChildViewData
 
 	public void ShowBattleView(EBattleUiVisibleReason visibleReason, int subVisibleReason = 0)
 	{
-		for (int i = 0; i < 46; i++)
+		for (int i = 0; i < 48; i++)
 		{
 			SetChildVisible(visibleReason, (EBattleUiChild)i, bVisible: true, dispatchEvent: false, subVisibleReason);
 		}
@@ -184,13 +206,13 @@ public class BattleUiChildViewData
 
 	public void DebugLogAllChildState()
 	{
-		for (int i = 0; i < 47; i++)
+		for (int i = 0; i < 49; i++)
 		{
 			if (VisibleStateList[i] == 0)
 			{
 				continue;
 			}
-			for (int j = 0; j < 21; j++)
+			for (int j = 0; j < 26; j++)
 			{
 				if (VisibleStateUtil.GetVisibleByType(VisibleStateList[i], j))
 				{
@@ -207,5 +229,44 @@ public class BattleUiChildViewData
 				}
 			}
 		}
+	}
+
+	public void HideBattleViewRoot(EBattleUiVisibleReason visibleReason, IEnumerable<EBattleUiChild>? excludeChildren = null)
+	{
+		bool flag = true;
+		if (excludeChildren != null)
+		{
+			bool flag2 = true;
+			foreach (EBattleUiChild excludeChild in excludeChildren)
+			{
+				if (excludeChild != EBattleUiChild.DamageView)
+				{
+					flag2 = false;
+					break;
+				}
+				flag = false;
+			}
+			if (!flag2)
+			{
+				HideBattleView(visibleReason, excludeChildren);
+				return;
+			}
+		}
+		BattleViewRenderable = false;
+		SetChildVisible(visibleReason, EBattleUiChild.DamageView, !flag);
+		SetChildVisible(visibleReason, EBattleUiChild.BattleHud, bVisible: false);
+		SetChildVisible(visibleReason, EBattleUiChild.BattleFloat, bVisible: false);
+		SetChildVisible(visibleReason, EBattleUiChild.HeadState, bVisible: false);
+		SetChildVisible(visibleReason, EBattleUiChild.PartState, bVisible: false);
+		SetChildVisible(visibleReason, EBattleUiChild.InteractionHint, bVisible: false);
+		SetChildVisible(visibleReason, EBattleUiChild.PanelQTE, bVisible: false);
+		SetChildVisible(visibleReason, EBattleUiChild.PanelQta, bVisible: false);
+		SetChildVisible(visibleReason, EBattleUiChild.GuideTipsView, bVisible: false);
+	}
+
+	public void ShowBattleViewRoot(EBattleUiVisibleReason visibleReason)
+	{
+		BattleViewRenderable = true;
+		ShowBattleView(visibleReason);
 	}
 }

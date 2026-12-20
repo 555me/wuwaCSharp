@@ -45,13 +45,13 @@ public class DragActorPlayCapability : CSharpScript.Game.Capability.Capability
 		DragActorPlayCameraConfigDataComponent dragActorPlayCameraConfigDataComponent = OwnerGameObject?.GetCapabilityData<DragActorPlayCameraConfigDataComponent>(typeof(DragActorPlayCameraConfigDataComponent));
 		if (dragActorPlayCameraConfigDataComponent?.CameraConfig == null)
 		{
-			Log.Instance.Error((ELogModule)343, (ELogAuthor)73, "[DragActorPlayCapability] OnActivated: CameraConfig 未注入，跳过", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)346, (ELogAuthor)73, "[DragActorPlayCapability] OnActivated: CameraConfig 未注入，跳过", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		SceneCameraPlayerComponent sceneCameraPlayerComponent = CameraModel.Instance.GetSeparateCameraModel()?.SceneCamera?.PlayerComponent;
 		if (sceneCameraPlayerComponent == null)
 		{
-			Log.Instance.Error((ELogModule)343, (ELogAuthor)73, "[DragActorPlayCapability] OnActivated: SceneCamera.PlayerComponent 不存在", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)346, (ELogAuthor)73, "[DragActorPlayCapability] OnActivated: SceneCamera.PlayerComponent 不存在", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Vector val = Vector.Create();
@@ -62,7 +62,7 @@ public class DragActorPlayCapability : CSharpScript.Game.Capability.Capability
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("Fov", dragActorPlayCameraConfigDataComponent.CameraConfig.Fov);
 		buffer[1] = ("FadeIn", dragActorPlayCameraConfigDataComponent.CameraConfig.FadeInTime);
-		instance.Info((ELogModule)343, (ELogAuthor)73, "[DragActorPlayCapability] EnterFixSceneSubCamera", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)346, (ELogAuthor)73, "[DragActorPlayCapability] EnterFixSceneSubCamera", (ReadOnlySpan<(string, object)>)buffer);
 		OperationRestrictUtils.Instance.SetOperationRestrictByOption((SetPlayerOperationRestriction)new IDisableAllPlayerOperation
 		{
 			Type = (EPlayerOperationType)1
@@ -78,12 +78,12 @@ public class DragActorPlayCapability : CSharpScript.Game.Capability.Capability
 			});
 			if (GetState() != CapabilityCommonDefine.ECapabilityState.Active)
 			{
-				Log.Instance.Error((ELogModule)343, (ELogAuthor)73, "[DragActorPlayCapability] Camera Entered, 但状态不是 Active，跳过", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)346, (ELogAuthor)73, "[DragActorPlayCapability] Camera Entered, 但状态不是 Active，跳过", default(ReadOnlySpan<(string, object)>));
 			}
 			else
 			{
 				SplineConstrainedDragController.Instance.OpenSplineConstrainedDragView();
-				Log.Instance.Info((ELogModule)343, (ELogAuthor)73, "[DragActorPlayCapability] Camera Entered, OpenSplineConstrainedDragView", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Info((ELogModule)346, (ELogAuthor)73, "[DragActorPlayCapability] Camera Entered, OpenSplineConstrainedDragView", default(ReadOnlySpan<(string, object)>));
 			}
 		}, (EViewTargetBlendFunction)0, 0f, (EViewTargetBlendFunction)0, 0f, false, null, false, null, "DragActorPlayCapability.OnActivated", null, null, null, enableInPlotMode: false, mustCallback: true);
 	}
@@ -122,7 +122,7 @@ public class DragActorPlayCapability : CSharpScript.Game.Capability.Capability
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("stage", stage);
 			buffer[1] = ("error", ex.Message);
-			instance.ErrorWithStack((ELogModule)343, (ELogAuthor)73, "[DragActorPlayCapability] 异常", ex, (ReadOnlySpan<(string, object)>)buffer);
+			instance.ErrorWithStack((ELogModule)346, (ELogAuthor)73, "[DragActorPlayCapability] 异常", ex, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		else
 		{
@@ -130,7 +130,7 @@ public class DragActorPlayCapability : CSharpScript.Game.Capability.Capability
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("stage", stage);
 			buffer2[1] = ("error", err);
-			instance2.Error((ELogModule)343, (ELogAuthor)73, "[DragActorPlayCapability] 异常", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Error((ELogModule)346, (ELogAuthor)73, "[DragActorPlayCapability] 异常", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 	}
 }

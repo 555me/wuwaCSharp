@@ -102,7 +102,7 @@ public class FloroRanchEatActionData : FloroRanchActionDataBase
 								FRUnitOperateAction current = enumerator.Current;
 								if ((int)current.OpType != 1)
 								{
-									Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "吞噬只能移除实体", new ReadOnlySpan<(string, object)>(("data", (object)current)));
+									Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "吞噬只能移除实体", new ReadOnlySpan<(string, object)>(("data", (object)current)));
 									continue;
 								}
 								FloroRanchEntityBase entity = FloroRanchGamePlayModel.Instance.GetEntity(current.Phantom.PlayIncId);

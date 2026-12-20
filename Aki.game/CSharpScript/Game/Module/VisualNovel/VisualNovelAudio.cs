@@ -29,13 +29,13 @@ public sealed class VisualNovelAudio
 	{
 		if (string.IsNullOrEmpty(audioEvent))
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说音频事件缺少 AudioEvent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说音频事件缺少 AudioEvent", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		string text = AudioSystem.Instance.parseAudioEventPath(audioEvent);
 		if (string.IsNullOrEmpty(text))
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说音频事件的 AudioEvent 路径无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说音频事件的 AudioEvent 路径无效", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		VisualNovelAudioEvent visualNovelAudioEvent = new VisualNovelAudioEvent(text, fadeOutTime, OnEventCompleted, "", "", completeByDuration);
@@ -191,7 +191,7 @@ public sealed class VisualNovelAudio
 	{
 		if (audioState == null)
 		{
-			Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说 SwitchAudioState 缺少 AudioState", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说 SwitchAudioState 缺少 AudioState", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{

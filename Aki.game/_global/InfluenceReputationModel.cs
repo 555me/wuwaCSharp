@@ -38,7 +38,7 @@ public class InfluenceReputationModel : ModelBase
 	{
 		if (!InfluenceInstanceMap.TryGetValue(id, out InfluenceInstance value))
 		{
-			Log.Instance.Error((ELogModule)169, (ELogAuthor)10, "奖励获取有问题,当前客户端没有该势力数据", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
+			Log.Instance.Error((ELogModule)172, (ELogAuthor)10, "奖励获取有问题,当前客户端没有该势力数据", new ReadOnlySpan<(string, object)>(("Id", (object)id)));
 			return false;
 		}
 		value.SetReceiveReward(rewardIndex);
@@ -56,10 +56,10 @@ public class InfluenceReputationModel : ModelBase
 
 	public (bool IsAllReceived, IntPair Reward)? GetCanReceiveReward(int influenceId)
 	{
-		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
 		if (influenceId == 0)
 		{
 			return null;
@@ -72,11 +72,17 @@ public class InfluenceReputationModel : ModelBase
 		}
 		Influence value = influenceConfig.Value;
 		IntPair[] array = value.ReputationReward();
-		if (array.Length == influenceInstance.RewardIndex + 1)
+		int rewardIndex = influenceInstance.RewardIndex;
+		int num = rewardIndex + 1;
+		if (num >= 0 && num < array.Length)
 		{
-			return (true, array[influenceInstance.RewardIndex]);
+			return (false, array[num]);
 		}
-		return (false, array[influenceInstance.RewardIndex + 1]);
+		if (num == array.Length && rewardIndex >= 0)
+		{
+			return (true, array[rewardIndex]);
+		}
+		return null;
 	}
 
 	public List<(int, int)> GetRewardList(int dropId)

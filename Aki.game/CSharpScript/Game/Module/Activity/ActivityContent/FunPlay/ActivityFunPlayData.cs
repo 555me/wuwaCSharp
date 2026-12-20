@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Aki.Protocol;
 using CSharpScript.Game.Common.Event;
 using Google.Protobuf.Collections;
@@ -18,7 +17,7 @@ public class ActivityFunPlayData : ActivityBaseData
 		RepeatedField<FunPlayChallengeInfo> val = ((funPlayActivityInfo != null) ? funPlayActivityInfo.FunPlayChallengeInfos : null);
 		if (val != null)
 		{
-			ActivityFunPlayModel.Instance.CreateChallengeData(((IEnumerable<FunPlayChallengeInfo>)val).ToArray(), Id);
+			ActivityFunPlayModel.Instance.CreateChallengeData(NoLinq.ToArray<FunPlayChallengeInfo>((IEnumerable<FunPlayChallengeInfo>)val), Id);
 		}
 	}
 

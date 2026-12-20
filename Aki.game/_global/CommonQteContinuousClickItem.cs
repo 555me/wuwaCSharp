@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using AkiClient.Game.Aki.Data.Qte;
 using CSharpScript.Core.Common;
+using CSharpScript.Game.Module.Plot.Sequence;
 using CSharpScript.Game.Ui;
 using Cysharp.Threading.Tasks;
 using Cysharp.Threading.Tasks.CompilerServices;
@@ -25,7 +26,7 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003COnBeforeStartAsync_003Ed__8 : IAsyncStateMachine
+	private struct _003COnBeforeStartAsync_003Ed__9 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -70,7 +71,7 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__8>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003COnBeforeStartAsync_003Ed__9>(ref val, ref this);
 							return;
 						}
 						goto IL_0097;
@@ -114,6 +115,8 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 
 	private Number CurrentProgress = Number.op_Implicit(0);
 
+	private SCommonQte_ContinuousClick? ContinuousClickConfig;
+
 	private UUIButtonComponent? BtnMain;
 
 	private UUITexture? ProgressBar;
@@ -140,17 +143,17 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 		}
 	}
 
-	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__8))]
+	[AsyncStateMachine(typeof(_003COnBeforeStartAsync_003Ed__9))]
 	protected override UniTask OnBeforeStartAsync()
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
-		_003COnBeforeStartAsync_003Ed__8 obj = default;
+		_003COnBeforeStartAsync_003Ed__9 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__8>(ref obj);
+		obj._003C_003Et__builder.Start<_003COnBeforeStartAsync_003Ed__9>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -245,12 +248,13 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 
 	protected override void TryApplyQteUiConfig(object? uiConfig)
 	{
-		SCommonQte_ContinuousClick obj = uiConfig as SCommonQte_ContinuousClick;
-		if (obj != null && obj.HideProgressBar)
+		ContinuousClickConfig = uiConfig as SCommonQte_ContinuousClick;
+		SCommonQte_ContinuousClick? continuousClickConfig = ContinuousClickConfig;
+		if (continuousClickConfig != null && continuousClickConfig.HideProgressBar)
 		{
 			GetItem(1).SetUIActive(false);
 		}
-		string text = obj?.UIConfig.TextId;
+		string text = ContinuousClickConfig?.UIConfig.TextId;
 		UUIText text2 = GetText(2);
 		if (!StringUtils.IsEmpty(text))
 		{
@@ -279,8 +283,9 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 
 	private void OnSequenceEndEvent(string sequenceName)
 	{
-		if (sequenceName == "Start")
+		switch (sequenceName)
 		{
+		case "Start":
 			if (!IsQteEnd)
 			{
 				LevelSequencePlayer?.PlayLevelSequenceByName("Tips");
@@ -291,10 +296,11 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 				IsQteStart = true;
 				IsQteInteractive = true;
 			}
-		}
-		else if (sequenceName == "Close")
-		{
+			break;
+		case "Close":
+		case "Fail":
 			Destroy();
+			break;
 		}
 	}
 
@@ -311,11 +317,43 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 	protected override void OnHandleQteEnd()
 	{
 		LevelSequencePlayer?.StopCurrentSequence();
-		LevelSequencePlayer?.PlayLevelSequenceByName("Close");
+		SCommonQte_ContinuousClick? continuousClickConfig = ContinuousClickConfig;
+		if (continuousClickConfig == null || !continuousClickConfig.EnableForceFailMode)
+		{
+			CommonQteContinuousClickContext? commonQteContext = CommonQteContext;
+			if (commonQteContext == null || !commonQteContext.IsFail())
+			{
+				LevelSequencePlayer?.PlayLevelSequenceByName("Close");
+				return;
+			}
+		}
+		LevelSequencePlayer?.PlayLevelSequenceByName("Fail");
 	}
 
 	protected override void OnTickQteItem(float delta)
 	{
+		CommonQteContinuousClickContext commonQteContext = CommonQteContext;
+		SCommonQte_ContinuousClick? continuousClickConfig = ContinuousClickConfig;
+		if (continuousClickConfig != null && continuousClickConfig.EnableForceFailMode && commonQteContext != null && commonQteContext.IsResponsible())
+		{
+			ALevelSequenceActor? curLevelSeqActor = SequenceModel.Instance.CurLevelSeqActor;
+			int? num;
+			if (curLevelSeqActor == null)
+			{
+				num = null;
+			}
+			else
+			{
+				ULevelSequencePlayer sequencePlayer = curLevelSeqActor.SequencePlayer;
+				num = ((sequencePlayer != null) ? new int?(((UMovieSceneSequencePlayer)sequencePlayer).GetCurrentTime().Time.FrameNumber.Value) : ((int?)null));
+			}
+			int? num2 = num;
+			if (num2.HasValue && num2.Value > ContinuousClickConfig.ForceFailUiAnimationTriggerFrame)
+			{
+				commonQteContext.QteFail();
+				return;
+			}
+		}
 		if (!CommonQteContext.IsPermanent)
 		{
 			UUISliderComponent? durationBar = DurationBar;
@@ -345,17 +383,17 @@ public class CommonQteContinuousClickItem : CommonQteItemBase<CommonQteContinuou
 
 	protected override void RefreshUiOffset()
 	{
-		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
 		if (CommonQteContext == null)
 		{
 			return;
 		}
-		SCommonQte_ContinuousClick sCommonQte_ContinuousClick = CommonQteContext.GetUiConfig() as SCommonQte_ContinuousClick;
-		if ((UnrealScriptStructProxy)(object)sCommonQte_ContinuousClick != (UnrealScriptStructProxy)null)
+		SCommonQte_ContinuousClick continuousClickConfig = ContinuousClickConfig;
+		if ((UnrealScriptStructProxy)(object)continuousClickConfig != (UnrealScriptStructProxy)null)
 		{
-			SCommonQteButton uIConfig = sCommonQte_ContinuousClick.UIConfig;
+			SCommonQteButton uIConfig = continuousClickConfig.UIConfig;
 			UUIItem? rootItem = RootItem;
 			if (rootItem != null)
 			{

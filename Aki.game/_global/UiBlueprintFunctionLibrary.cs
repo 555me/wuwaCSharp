@@ -842,6 +842,38 @@ public class UiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStaticVari
 		public nint __WorldContext;
 	}
 
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetGameSettingInt_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int functionId;
+
+		[FieldOffset(4)]
+		public int defaultValue;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public int __Result;
+	}
+
+	[StructLayout(LayoutKind.Explicit, Size = 24)]
+	protected ref struct __GetGameSettingFloat_FunctionParams
+	{
+		[FieldOffset(0)]
+		public int functionId;
+
+		[FieldOffset(4)]
+		public float defaultValue;
+
+		[FieldOffset(8)]
+		public nint __WorldContext;
+
+		[FieldOffset(16)]
+		public float __Result;
+	}
+
 	[CompilerGenerated]
 	private static class _003C_003EO
 	{
@@ -1597,14 +1629,14 @@ public class UiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStaticVari
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static void EnablePhotographTimeDilation(float timeDilation)
 	{
-		Log.Instance.Info((ELogModule)292, (ELogAuthor)58, "EnablePhotographTimeDilation", new ReadOnlySpan<(string, object)>(("timeDilation", (object)timeDilation)));
+		Log.Instance.Info((ELogModule)295, (ELogAuthor)58, "EnablePhotographTimeDilation", new ReadOnlySpan<(string, object)>(("timeDilation", (object)timeDilation)));
 		PhotographModel.Instance?.SetPhotographTimeDilation(timeDilation);
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]
 	public static void DisablePhotographTimeDilation()
 	{
-		Log.Instance.Info((ELogModule)292, (ELogAuthor)58, "DisablePhotographTimeDilation", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)295, (ELogAuthor)58, "DisablePhotographTimeDilation", default(ReadOnlySpan<(string, object)>));
 		PhotographModel.Instance?.SetPhotographTimeDilation(1f);
 	}
 
@@ -1704,6 +1736,18 @@ public class UiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStaticVari
 		TimerId = null;
 	}
 
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static int GetGameSettingInt(int functionId, int defaultValue = 0)
+	{
+		return GameSettingsManager.Instance.GetCurrentValueSafely((EFunction)functionId, defaultValue);
+	}
+
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public static float GetGameSettingFloat(int functionId, float defaultValue = 0f)
+	{
+		return GameSettingsManager.Instance.GetCurrentValueSafelyFloat((EFunction)functionId, defaultValue);
+	}
+
 	public static UClassStackOnlyPtr StaticClass()
 	{
 		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
@@ -1779,12 +1823,10 @@ public class UiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStaticVari
 
 	protected unsafe static void __CPPCALL_GetAllFormationRole_Implementation(__GetAllFormationRole_FunctionParams* __Params)
 	{
-		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
 		TArray<TsBaseCharacter> allFormationRole = GetAllFormationRole();
 		if (allFormationRole != null)
 		{
-			((UnrealProxyObject)allFormationRole).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)allFormationRole).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -1939,23 +1981,19 @@ public class UiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStaticVari
 
 	protected unsafe static void __CPPCALL_GetRoleBaseAttrList_Implementation(__GetRoleBaseAttrList_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TMap<int, float> roleBaseAttrList = GetRoleBaseAttrList(__Params->roleInfoId);
 		if (roleBaseAttrList != null)
 		{
-			((UnrealProxyObject)roleBaseAttrList).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)roleBaseAttrList).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
 	protected unsafe static void __CPPCALL_GetRoleAddAttrList_Implementation(__GetRoleAddAttrList_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TMap<int, float> roleAddAttrList = GetRoleAddAttrList(__Params->roleInfoId);
 		if (roleAddAttrList != null)
 		{
-			((UnrealProxyObject)roleAddAttrList).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)roleAddAttrList).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -1971,12 +2009,10 @@ public class UiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStaticVari
 
 	protected unsafe static void __CPPCALL_GetRoleDamageData_Implementation(__GetRoleDamageData_FunctionParams* __Params)
 	{
-		//IL_0019: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001f: Unknown result type (might be due to invalid IL or missing references)
 		TArray<int> roleDamageData = GetRoleDamageData(__Params->damageId);
 		if (roleDamageData != null)
 		{
-			((UnrealProxyObject)roleDamageData).CopyTo((nint)(&__Params->__Result), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)roleDamageData).CopyTo((nint)(&__Params->__Result));
 		}
 	}
 
@@ -2159,5 +2195,15 @@ public class UiBlueprintFunctionLibrary : UBlueprintFunctionLibrary, IStaticVari
 	protected unsafe static void __CPPCALL_ShowGenericPrompt_Implementation(__ShowGenericPrompt_FunctionParams* __Params)
 	{
 		ShowGenericPrompt(FString.ToString((void*)(&__Params->id)));
+	}
+
+	protected unsafe static void __CPPCALL_GetGameSettingInt_Implementation(__GetGameSettingInt_FunctionParams* __Params)
+	{
+		__Params->__Result = GetGameSettingInt(__Params->functionId, __Params->defaultValue);
+	}
+
+	protected unsafe static void __CPPCALL_GetGameSettingFloat_Implementation(__GetGameSettingFloat_FunctionParams* __Params)
+	{
+		__Params->__Result = GetGameSettingFloat(__Params->functionId, __Params->defaultValue);
 	}
 }

@@ -13,15 +13,15 @@ public sealed class DailyQuestStateNotify : IMessage<DailyQuestStateNotify>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GetRewardFieldNumber = 9;
+	public const int GetRewardFieldNumber = 3;
 
-	private static readonly FieldCodec<int> _repeated_getReward_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_getReward_codec = FieldCodec.ForInt32(26u);
 
 	private readonly RepeatedField<int> getReward_ = new RepeatedField<int>();
 
-	public const int AllQuestFieldNumber = 6;
+	public const int AllQuestFieldNumber = 12;
 
-	private static readonly Codec<int, int> _map_allQuest_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 50u);
+	private static readonly Codec<int, int> _map_allQuest_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
 
 	private readonly MapField<int, int> allQuest_ = new MapField<int, int>();
 
@@ -131,8 +131,8 @@ public sealed class DailyQuestStateNotify : IMessage<DailyQuestStateNotify>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		allQuest_.WriteTo(ref output, _map_allQuest_codec);
 		getReward_.WriteTo(ref output, _repeated_getReward_codec);
+		allQuest_.WriteTo(ref output, _map_allQuest_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,12 +184,12 @@ public sealed class DailyQuestStateNotify : IMessage<DailyQuestStateNotify>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				allQuest_.AddEntriesFrom(ref input, _map_allQuest_codec);
-				break;
-			case 72u:
-			case 74u:
+			case 24u:
+			case 26u:
 				getReward_.AddEntriesFrom(ref input, _repeated_getReward_codec);
+				break;
+			case 98u:
+				allQuest_.AddEntriesFrom(ref input, _map_allQuest_codec);
 				break;
 			}
 		}

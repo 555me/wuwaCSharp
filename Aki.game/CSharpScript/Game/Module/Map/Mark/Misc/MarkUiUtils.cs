@@ -268,7 +268,7 @@ public static class MarkUiUtils
 		Vector playerLocation = GeneralLogicTreeUtil.Instance.GetPlayerLocation();
 		if (playerLocation == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)64, "[地图系统]MarkUiUtils->没有玩家坐标，快速前往失败", new ReadOnlySpan<(string, object)>(("markId", (object)teleportMarkItem.MarkId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)64, "[地图系统]MarkUiUtils->没有玩家坐标，快速前往失败", new ReadOnlySpan<(string, object)>(("markId", (object)teleportMarkItem.MarkId)));
 			return;
 		}
 		bool flag = true;

@@ -72,7 +72,7 @@ public class IdlePerformModel : ModelBase
 	{
 		if (GazeAwarenessDataMap.ContainsKey(entityId))
 		{
-			Log.Instance.Warn((ELogModule)95, (ELogAuthor)104, $"[IdlePerform] 已经存在 EntityId={entityId} 的注视感知数据，无法重复添加", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)97, (ELogAuthor)104, $"[IdlePerform] 已经存在 EntityId={entityId} 的注视感知数据，无法重复添加", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -85,7 +85,7 @@ public class IdlePerformModel : ModelBase
 	{
 		if (!GazeAwarenessDataMap.ContainsKey(entityId))
 		{
-			Log.Instance.Warn((ELogModule)95, (ELogAuthor)104, $"[IdlePerform] 不存在 EntityId={entityId} 的注视感知数据，无法移除", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)97, (ELogAuthor)104, $"[IdlePerform] 不存在 EntityId={entityId} 的注视感知数据，无法移除", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -97,7 +97,7 @@ public class IdlePerformModel : ModelBase
 	{
 		if (!GazeAwarenessDataMap.TryGetValue(entityId, out IdleGazeAwarenessData value))
 		{
-			Log.Instance.Warn((ELogModule)95, (ELogAuthor)104, $"[IdlePerform] 不存在 EntityId={entityId} 的注视感知数据，无法检查", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)97, (ELogAuthor)104, $"[IdlePerform] 不存在 EntityId={entityId} 的注视感知数据，无法检查", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return value.CheckPlayerGazeTime(time);
@@ -154,7 +154,7 @@ public class IdlePerformModel : ModelBase
 	{
 		if (!AiNoMoveDataMap.TryGetValue(entityId, out AiNoMoveData value))
 		{
-			Log.Instance.Warn((ELogModule)95, (ELogAuthor)104, "[IdlePerform] AI无移动数据，无法重置", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Warn((ELogModule)97, (ELogAuthor)104, "[IdlePerform] AI无移动数据，无法重置", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 		}
 		else
 		{
@@ -182,7 +182,7 @@ public class IdlePerformModel : ModelBase
 					list = new List<int>();
 				}
 				list.Add(key);
-				Log.Instance.Warn((ELogModule)95, (ELogAuthor)104, "[IdlePerform] AI搜索漫游点数据，实体已失效，移除数据", new ReadOnlySpan<(string, object)>(("EntityId", (object)key)));
+				Log.Instance.Warn((ELogModule)97, (ELogAuthor)104, "[IdlePerform] AI搜索漫游点数据，实体已失效，移除数据", new ReadOnlySpan<(string, object)>(("EntityId", (object)key)));
 			}
 		}
 		if (list == null)
@@ -209,7 +209,7 @@ public class IdlePerformModel : ModelBase
 	{
 		if (!AiSearchWanderPointDataMap.TryGetValue(entityId, out AiSearchWanderPointData value))
 		{
-			Log.Instance.Warn((ELogModule)95, (ELogAuthor)104, "[IdlePerform] AI搜索漫游点数据，实体不存在，无法清空数据", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
+			Log.Instance.Warn((ELogModule)97, (ELogAuthor)104, "[IdlePerform] AI搜索漫游点数据，实体不存在，无法清空数据", new ReadOnlySpan<(string, object)>(("EntityId", (object)entityId)));
 		}
 		else
 		{

@@ -255,7 +255,7 @@ public class FlySkinModel : ModelBase
 		}
 		if (InventoryConfig.Instance.GetItemDataTypeByConfigId(itemId) != InventoryDefine.EItemDataType.FlySkinItem)
 		{
-			Log.Instance.Error((ELogModule)252, (ELogAuthor)72, "无效的飞行皮肤道具id", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
+			Log.Instance.Error((ELogModule)255, (ELogAuthor)72, "无效的飞行皮肤道具id", new ReadOnlySpan<(string, object)>(("itemId", (object)itemId)));
 			return null;
 		}
 		FlySkinData flySkinData = new FlySkinData(itemId);

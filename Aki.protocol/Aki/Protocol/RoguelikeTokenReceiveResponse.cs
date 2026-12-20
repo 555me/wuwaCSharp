@@ -13,13 +13,13 @@ public sealed class RoguelikeTokenReceiveResponse : IMessage<RoguelikeTokenRecei
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 13;
+	public const int ErrorCodeFieldNumber = 2;
 
 	private ErrorCode errorCode_;
 
-	public const int ItemMapFieldNumber = 5;
+	public const int ItemMapFieldNumber = 12;
 
-	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 42u);
+	private static readonly Codec<int, int> _map_itemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 98u);
 
 	private readonly MapField<int, int> itemMap_ = new MapField<int, int>();
 
@@ -142,12 +142,12 @@ public sealed class RoguelikeTokenReceiveResponse : IMessage<RoguelikeTokenRecei
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrorCode);
 		}
+		itemMap_.WriteTo(ref output, _map_itemMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class RoguelikeTokenReceiveResponse : IMessage<RoguelikeTokenRecei
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
-				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
-				break;
-			case 104u:
+			case 16u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 98u:
+				itemMap_.AddEntriesFrom(ref input, _map_itemMap_codec);
 				break;
 			}
 		}

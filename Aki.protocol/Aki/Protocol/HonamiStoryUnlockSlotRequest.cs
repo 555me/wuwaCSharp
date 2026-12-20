@@ -11,11 +11,11 @@ public sealed class HonamiStoryUnlockSlotRequest : IMessage<HonamiStoryUnlockSlo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SlotIdFieldNumber = 14;
+	public const int SlotIdFieldNumber = 12;
 
 	private int slotId_;
 
-	public const int RackIndexFieldNumber = 4;
+	public const int RackIndexFieldNumber = 7;
 
 	private int rackIndex_;
 
@@ -153,12 +153,12 @@ public sealed class HonamiStoryUnlockSlotRequest : IMessage<HonamiStoryUnlockSlo
 	{
 		if (RackIndex != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(RackIndex);
 		}
 		if (SlotId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(SlotId);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class HonamiStoryUnlockSlotRequest : IMessage<HonamiStoryUnlockSlo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 56u:
 				RackIndex = input.ReadInt32();
 				break;
-			case 112u:
+			case 96u:
 				SlotId = input.ReadInt32();
 				break;
 			}

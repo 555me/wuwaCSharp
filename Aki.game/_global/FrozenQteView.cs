@@ -358,7 +358,7 @@ public class FrozenQteView(UiViewInfo viewInfo) : PanelQteView(viewInfo)
 		base.OnBeforeShow();
 		if (PanelQteModel.Instance.IsInQte != true)
 		{
-			Log.Instance.Info((ELogModule)196, (ELogAuthor)17, "界面打开时qte已经结束了", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)199, (ELogAuthor)17, "界面打开时qte已经结束了", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 		}
 	}
@@ -397,14 +397,14 @@ public class FrozenQteView(UiViewInfo viewInfo) : PanelQteView(viewInfo)
 		int num = (int)(OpenParam ?? ((object)0));
 		if (PanelQteModel.Instance.IsInQte != true)
 		{
-			Log.Instance.Info((ELogModule)196, (ELogAuthor)17, "界面打开时qte已经结束了", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)199, (ELogAuthor)17, "界面打开时qte已经结束了", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 			return;
 		}
 		PanelQteContext context = PanelQteModel.Instance.GetContext();
 		if (num != context.QteHandleId)
 		{
-			Log.Instance.Error((ELogModule)196, (ELogAuthor)17, "qte handleId 不匹配", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)199, (ELogAuthor)17, "qte handleId 不匹配", default(ReadOnlySpan<(string, object)>));
 			CloseMe();
 			return;
 		}

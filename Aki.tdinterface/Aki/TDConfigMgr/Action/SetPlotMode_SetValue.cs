@@ -45,4 +45,6 @@ public class SetPlotMode_SetValue
 	public IPlotModeUiStyleLevelD? UiStyle;
 
 	public IPlotAudioConfig? AudioConfig;
+
+	public IPlotRenderConfig? RenderConfig;
 }

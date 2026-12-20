@@ -11,11 +11,11 @@ public sealed class TeamMatchAcceptInviteNotify : IMessage<TeamMatchAcceptInvite
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AcceptResultFieldNumber = 11;
+	public const int AcceptResultFieldNumber = 14;
 
 	private EMatchAcceptInviteResult acceptResult_;
 
-	public const int PlayerIdFieldNumber = 8;
+	public const int PlayerIdFieldNumber = 12;
 
 	private int playerId_;
 
@@ -153,12 +153,12 @@ public sealed class TeamMatchAcceptInviteNotify : IMessage<TeamMatchAcceptInvite
 	{
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(PlayerId);
 		}
 		if (AcceptResult != EMatchAcceptInviteResult.Accept)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteEnum((int)AcceptResult);
 		}
 		if (_unknownFields != null)
@@ -224,10 +224,10 @@ public sealed class TeamMatchAcceptInviteNotify : IMessage<TeamMatchAcceptInvite
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
+			case 96u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 88u:
+			case 112u:
 				AcceptResult = (EMatchAcceptInviteResult)input.ReadEnum();
 				break;
 			}

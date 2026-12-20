@@ -32,7 +32,7 @@ public class LevelConditionCheckAnimalParts : LevelConditionBase
 		ICheckCollectAnimalParts val = (ICheckCollectAnimalParts)(object)((inConditionInfo is ICheckCollectAnimalParts) ? inConditionInfo : null);
 		if (val == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "参数不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "参数不合法", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		EntityHandle entityHandle = null;
@@ -44,20 +44,20 @@ public class LevelConditionCheckAnimalParts : LevelConditionBase
 		{
 			if (generalContext == null || generalContext.Type != EGeneralContextType.Entity || !(generalContext is EntityContext { EntityId: var entityId } entityContext) || !(entityId > 0))
 			{
-				Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "找不到对应的实体id", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "找不到对应的实体id", default(ReadOnlySpan<(string, object)>));
 				return false;
 			}
 			entityHandle = CreatureModel.Instance.GetEntityById(entityContext.EntityId.GetValueOrDefault());
 		}
 		if (entityHandle == null || !entityHandle.Valid)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "对象Entity不合法", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "对象Entity不合法", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		AnimalPerformComponent component = ((Entity)entityHandle.Entity).GetComponent<AnimalPerformComponent>();
 		if (component == null)
 		{
-			Log.Instance.Error((ELogModule)120, (ELogAuthor)40, "对象Entity缺少AnimalPerformComponent", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)123, (ELogAuthor)40, "对象Entity缺少AnimalPerformComponent", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		bool flag = false;

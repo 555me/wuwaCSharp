@@ -98,7 +98,7 @@ public sealed class SolarSchoolQuestLocatingHelper
 						goto IL_01bd;
 					}
 					solarSchoolQuestLocatingHelper.CancelMove();
-					Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool] 任务树定位 Tween 创建失败", new ReadOnlySpan<(string, object)>(("target", (object)((UnrealUObject)target).GetName())));
+					Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool] 任务树定位 Tween 创建失败", new ReadOnlySpan<(string, object)>(("target", (object)((UnrealUObject)target).GetName())));
 					result = false;
 				}
 				goto end_IL_000e;

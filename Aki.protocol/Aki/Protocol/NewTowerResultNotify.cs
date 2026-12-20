@@ -13,19 +13,19 @@ public sealed class NewTowerResultNotify : IMessage<NewTowerResultNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int LevelIdFieldNumber = 11;
+	public const int LevelIdFieldNumber = 10;
 
 	private int levelId_;
 
-	public const int ScoreFieldNumber = 12;
+	public const int ScoreFieldNumber = 2;
 
 	private int score_;
 
-	public const int TotalScoreFieldNumber = 13;
+	public const int TotalScoreFieldNumber = 12;
 
 	private int totalScore_;
 
-	public const int TeamChallengeInfoFieldNumber = 2;
+	public const int TeamChallengeInfoFieldNumber = 5;
 
 	private TeamChallengeInfo teamChallengeInfo_;
 
@@ -35,25 +35,25 @@ public sealed class NewTowerResultNotify : IMessage<NewTowerResultNotify>, IMess
 
 	private readonly RepeatedField<MonsterInfoPreview> monsterInfoPreviews_ = new RepeatedField<MonsterInfoPreview>();
 
-	public const int BeforeLevelScoreFieldNumber = 3;
+	public const int BeforeLevelScoreFieldNumber = 8;
 
 	private int beforeLevelScore_;
 
-	public const int AfterLevelScoreFieldNumber = 10;
+	public const int AfterLevelScoreFieldNumber = 4;
 
 	private int afterLevelScore_;
 
-	public const int BeforeTeamScoreFieldNumber = 4;
+	public const int BeforeTeamScoreFieldNumber = 11;
 
 	private int beforeTeamScore_;
 
-	public const int AfterTeamScoreFieldNumber = 5;
+	public const int AfterTeamScoreFieldNumber = 14;
 
 	private int afterTeamScore_;
 
-	public const int CompletedSeasonTaskIdsFieldNumber = 9;
+	public const int CompletedSeasonTaskIdsFieldNumber = 1;
 
-	private static readonly FieldCodec<int> _repeated_completedSeasonTaskIds_codec = FieldCodec.ForInt32(74u);
+	private static readonly FieldCodec<int> _repeated_completedSeasonTaskIds_codec = FieldCodec.ForInt32(10u);
 
 	private readonly RepeatedField<int> completedSeasonTaskIds_ = new RepeatedField<int>();
 
@@ -347,47 +347,47 @@ public sealed class NewTowerResultNotify : IMessage<NewTowerResultNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (teamChallengeInfo_ != null)
-		{
-			output.WriteRawTag((byte)18);
-			output.WriteMessage((IMessage)(object)TeamChallengeInfo);
-		}
-		if (BeforeLevelScore != 0)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteInt32(BeforeLevelScore);
-		}
-		if (BeforeTeamScore != 0)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteInt32(BeforeTeamScore);
-		}
-		if (AfterTeamScore != 0)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteInt32(AfterTeamScore);
-		}
-		monsterInfoPreviews_.WriteTo(ref output, _repeated_monsterInfoPreviews_codec);
 		completedSeasonTaskIds_.WriteTo(ref output, _repeated_completedSeasonTaskIds_codec);
+		if (Score != 0)
+		{
+			output.WriteRawTag((byte)16);
+			output.WriteInt32(Score);
+		}
 		if (AfterLevelScore != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(AfterLevelScore);
+		}
+		if (teamChallengeInfo_ != null)
+		{
+			output.WriteRawTag((byte)42);
+			output.WriteMessage((IMessage)(object)TeamChallengeInfo);
+		}
+		monsterInfoPreviews_.WriteTo(ref output, _repeated_monsterInfoPreviews_codec);
+		if (BeforeLevelScore != 0)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteInt32(BeforeLevelScore);
 		}
 		if (LevelId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(LevelId);
 		}
-		if (Score != 0)
+		if (BeforeTeamScore != 0)
 		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(Score);
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(BeforeTeamScore);
 		}
 		if (TotalScore != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TotalScore);
+		}
+		if (AfterTeamScore != 0)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(AfterTeamScore);
 		}
 		if (_unknownFields != null)
 		{
@@ -509,40 +509,40 @@ public sealed class NewTowerResultNotify : IMessage<NewTowerResultNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 18u:
+			case 8u:
+			case 10u:
+				completedSeasonTaskIds_.AddEntriesFrom(ref input, _repeated_completedSeasonTaskIds_codec);
+				break;
+			case 16u:
+				Score = input.ReadInt32();
+				break;
+			case 32u:
+				AfterLevelScore = input.ReadInt32();
+				break;
+			case 42u:
 				if (teamChallengeInfo_ == null)
 				{
 					TeamChallengeInfo = new TeamChallengeInfo();
 				}
 				input.ReadMessage((IMessage)(object)TeamChallengeInfo);
 				break;
-			case 24u:
-				BeforeLevelScore = input.ReadInt32();
-				break;
-			case 32u:
-				BeforeTeamScore = input.ReadInt32();
-				break;
-			case 40u:
-				AfterTeamScore = input.ReadInt32();
-				break;
 			case 50u:
 				monsterInfoPreviews_.AddEntriesFrom(ref input, _repeated_monsterInfoPreviews_codec);
 				break;
-			case 72u:
-			case 74u:
-				completedSeasonTaskIds_.AddEntriesFrom(ref input, _repeated_completedSeasonTaskIds_codec);
+			case 64u:
+				BeforeLevelScore = input.ReadInt32();
 				break;
 			case 80u:
-				AfterLevelScore = input.ReadInt32();
-				break;
-			case 88u:
 				LevelId = input.ReadInt32();
 				break;
-			case 96u:
-				Score = input.ReadInt32();
+			case 88u:
+				BeforeTeamScore = input.ReadInt32();
 				break;
-			case 104u:
+			case 96u:
 				TotalScore = input.ReadInt32();
+				break;
+			case 112u:
+				AfterTeamScore = input.ReadInt32();
 				break;
 			}
 		}

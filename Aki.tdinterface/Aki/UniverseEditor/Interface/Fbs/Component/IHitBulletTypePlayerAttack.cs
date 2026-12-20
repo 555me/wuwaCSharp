@@ -21,11 +21,6 @@ public struct IHitBulletTypePlayerAttack : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHitBulletTypePlayerAttack GetRootAsIHitBulletTypePlayerAttack(ByteBuffer _bb)
 	{
 		return GetRootAsIHitBulletTypePlayerAttack(_bb, default);
@@ -47,53 +42,5 @@ public struct IHitBulletTypePlayerAttack : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHitBulletTypePlayerAttack> CreateIHitBulletTypePlayerAttack(FlatBufferBuilder builder, EHitBulletType Type = EHitBulletType.OnlyDropAttack)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIHitBulletTypePlayerAttack(builder);
-	}
-
-	public static void StartIHitBulletTypePlayerAttack(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EHitBulletType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IHitBulletTypePlayerAttack> EndIHitBulletTypePlayerAttack(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHitBulletTypePlayerAttack>(builder.EndTable());
-	}
-
-	public IHitBulletTypePlayerAttackT UnPack()
-	{
-		IHitBulletTypePlayerAttackT hitBulletTypePlayerAttackT = new IHitBulletTypePlayerAttackT();
-		UnPackTo(hitBulletTypePlayerAttackT);
-		return hitBulletTypePlayerAttackT;
-	}
-
-	public void UnPackTo(IHitBulletTypePlayerAttackT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IHitBulletTypePlayerAttack> Pack(FlatBufferBuilder builder, IHitBulletTypePlayerAttackT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHitBulletTypePlayerAttack(builder, _o.Type);
 	}
 }

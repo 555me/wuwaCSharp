@@ -34,11 +34,6 @@ public struct IHideMapMark : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHideMapMark GetRootAsIHideMapMark(ByteBuffer _bb)
 	{
 		return GetRootAsIHideMapMark(_bb, default);
@@ -60,60 +55,5 @@ public struct IHideMapMark : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHideMapMark> CreateIHideMapMark(FlatBufferBuilder builder, EMapMarkState Type = EMapMarkState.Show, int MarkId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddMarkId(builder, MarkId);
-		AddType(builder, Type);
-		return EndIHideMapMark(builder);
-	}
-
-	public static void StartIHideMapMark(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMapMarkState type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddMarkId(FlatBufferBuilder builder, int markId)
-	{
-		builder.AddInt(1, markId, 0);
-	}
-
-	public static Offset<IHideMapMark> EndIHideMapMark(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHideMapMark>(builder.EndTable());
-	}
-
-	public IHideMapMarkT UnPack()
-	{
-		IHideMapMarkT hideMapMarkT = new IHideMapMarkT();
-		UnPackTo(hideMapMarkT);
-		return hideMapMarkT;
-	}
-
-	public void UnPackTo(IHideMapMarkT _o)
-	{
-		_o.Type = Type;
-		_o.MarkId = MarkId;
-	}
-
-	public static Offset<IHideMapMark> Pack(FlatBufferBuilder builder, IHideMapMarkT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHideMapMark(builder, _o.Type, _o.MarkId);
 	}
 }

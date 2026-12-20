@@ -21,11 +21,6 @@ public struct IVisualNovelTransitionConfigBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelTransitionConfigBase GetRootAsIVisualNovelTransitionConfigBase(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelTransitionConfigBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IVisualNovelTransitionConfigBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelTransitionConfigBase> CreateIVisualNovelTransitionConfigBase(FlatBufferBuilder builder, EVisualNovelTransitionType Type = EVisualNovelTransitionType.Location)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIVisualNovelTransitionConfigBase(builder);
-	}
-
-	public static void StartIVisualNovelTransitionConfigBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelTransitionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IVisualNovelTransitionConfigBase> EndIVisualNovelTransitionConfigBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelTransitionConfigBase>(builder.EndTable());
-	}
-
-	public IVisualNovelTransitionConfigBaseT UnPack()
-	{
-		IVisualNovelTransitionConfigBaseT visualNovelTransitionConfigBaseT = new IVisualNovelTransitionConfigBaseT();
-		UnPackTo(visualNovelTransitionConfigBaseT);
-		return visualNovelTransitionConfigBaseT;
-	}
-
-	public void UnPackTo(IVisualNovelTransitionConfigBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IVisualNovelTransitionConfigBase> Pack(FlatBufferBuilder builder, IVisualNovelTransitionConfigBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisualNovelTransitionConfigBase(builder, _o.Type);
 	}
 }

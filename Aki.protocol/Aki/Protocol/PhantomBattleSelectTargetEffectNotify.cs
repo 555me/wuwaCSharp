@@ -13,21 +13,21 @@ public sealed class PhantomBattleSelectTargetEffectNotify : IMessage<PhantomBatt
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int FighterUIdFieldNumber = 13;
+	public const int FighterUIdFieldNumber = 15;
 
-	private static readonly FieldCodec<int> _repeated_fighterUId_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_fighterUId_codec = FieldCodec.ForInt32(122u);
 
 	private readonly RepeatedField<int> fighterUId_ = new RepeatedField<int>();
 
-	public const int NumFieldNumber = 3;
+	public const int NumFieldNumber = 7;
 
 	private int num_;
 
-	public const int EffectTypeFieldNumber = 5;
+	public const int EffectTypeFieldNumber = 9;
 
 	private int effectType_;
 
-	public const int OwnerUidFieldNumber = 7;
+	public const int OwnerUidFieldNumber = 10;
 
 	private int ownerUid_;
 
@@ -198,17 +198,17 @@ public sealed class PhantomBattleSelectTargetEffectNotify : IMessage<PhantomBatt
 	{
 		if (Num != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(Num);
 		}
 		if (EffectType != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(EffectType);
 		}
 		if (OwnerUid != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)80);
 			output.WriteInt32(OwnerUid);
 		}
 		fighterUId_.WriteTo(ref output, _repeated_fighterUId_codec);
@@ -285,17 +285,17 @@ public sealed class PhantomBattleSelectTargetEffectNotify : IMessage<PhantomBatt
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
+			case 56u:
 				Num = input.ReadInt32();
 				break;
-			case 40u:
+			case 72u:
 				EffectType = input.ReadInt32();
 				break;
-			case 56u:
+			case 80u:
 				OwnerUid = input.ReadInt32();
 				break;
-			case 104u:
-			case 106u:
+			case 120u:
+			case 122u:
 				fighterUId_.AddEntriesFrom(ref input, _repeated_fighterUId_codec);
 				break;
 			}

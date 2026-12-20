@@ -13,23 +13,23 @@ public sealed class ForgeInfoResponse : IMessage<ForgeInfoResponse>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 7;
+	public const int CodeFieldNumber = 8;
 
 	private ErrorCode code_;
 
-	public const int ForgeInfoListFieldNumber = 13;
+	public const int ForgeInfoListFieldNumber = 3;
 
-	private static readonly FieldCodec<OneForgeInfo> _repeated_forgeInfoList_codec = FieldCodec.ForMessage<OneForgeInfo>(106u, OneForgeInfo.Parser);
+	private static readonly FieldCodec<OneForgeInfo> _repeated_forgeInfoList_codec = FieldCodec.ForMessage<OneForgeInfo>(26u, OneForgeInfo.Parser);
 
 	private readonly RepeatedField<OneForgeInfo> forgeInfoList_ = new RepeatedField<OneForgeInfo>();
 
-	public const int ForgeConfigsFieldNumber = 5;
+	public const int ForgeConfigsFieldNumber = 1;
 
-	private static readonly FieldCodec<OneForgeConfig> _repeated_forgeConfigs_codec = FieldCodec.ForMessage<OneForgeConfig>(42u, OneForgeConfig.Parser);
+	private static readonly FieldCodec<OneForgeConfig> _repeated_forgeConfigs_codec = FieldCodec.ForMessage<OneForgeConfig>(10u, OneForgeConfig.Parser);
 
 	private readonly RepeatedField<OneForgeConfig> forgeConfigs_ = new RepeatedField<OneForgeConfig>();
 
-	public const int LimitRefreshTimeFieldNumber = 2;
+	public const int LimitRefreshTimeFieldNumber = 7;
 
 	private long limitRefreshTime_;
 
@@ -185,18 +185,18 @@ public sealed class ForgeInfoResponse : IMessage<ForgeInfoResponse>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		forgeConfigs_.WriteTo(ref output, _repeated_forgeConfigs_codec);
+		forgeInfoList_.WriteTo(ref output, _repeated_forgeInfoList_codec);
 		if (LimitRefreshTime != 0L)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)56);
 			output.WriteInt64(LimitRefreshTime);
 		}
-		forgeConfigs_.WriteTo(ref output, _repeated_forgeConfigs_codec);
 		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)64);
 			output.WriteEnum((int)Code);
 		}
-		forgeInfoList_.WriteTo(ref output, _repeated_forgeInfoList_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -264,17 +264,17 @@ public sealed class ForgeInfoResponse : IMessage<ForgeInfoResponse>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				LimitRefreshTime = input.ReadInt64();
-				break;
-			case 42u:
+			case 10u:
 				forgeConfigs_.AddEntriesFrom(ref input, _repeated_forgeConfigs_codec);
 				break;
-			case 56u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 106u:
+			case 26u:
 				forgeInfoList_.AddEntriesFrom(ref input, _repeated_forgeInfoList_codec);
+				break;
+			case 56u:
+				LimitRefreshTime = input.ReadInt64();
+				break;
+			case 64u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

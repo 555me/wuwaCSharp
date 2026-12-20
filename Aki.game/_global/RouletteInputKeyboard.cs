@@ -1,6 +1,7 @@
+using System;
 using CSharpScript.Game;
 
-public class RouletteInputKeyboard(Vector2D? pos = null, ERouletteViewType? rouletteViewType = null, int? touchId = null, float? limit = null) : RouletteInputBase(pos, rouletteViewType)
+public class RouletteInputKeyboard : RouletteInputBase
 {
 	private readonly Vector SubtractVectorPos = Vector.Create();
 
@@ -9,6 +10,13 @@ public class RouletteInputKeyboard(Vector2D? pos = null, ERouletteViewType? roul
 	private readonly Vector TempVectorPos = Vector.Create();
 
 	private readonly Vector CheckVectorPos = Vector.Create();
+
+	public override EInputControllerMainType ControllerType => (EInputControllerMainType)1;
+
+	public RouletteInputKeyboard(ERouletteType rouletteType, Vector2D? pos = null, ERouletteViewType? rouletteViewType = null, int? touchId = null, float? limit = null)
+		: base(rouletteType, pos, rouletteViewType)
+	{
+	}
 
 	public override void OnInit()
 	{
@@ -48,8 +56,9 @@ public class RouletteInputKeyboard(Vector2D? pos = null, ERouletteViewType? roul
 				return;
 			}
 			TempVectorPos.Set(CheckVectorPos.X, CheckVectorPos.Y, 0.0);
-			Angle = (int)AngleCalculator.GetVectorAngle(ForwardVector, SubtractVectorPos);
-			AreaIndex = AngleCalculator.AngleToAreaIndex(Angle);
+			float vectorAngle = AngleCalculator.GetVectorAngle(ForwardVector, SubtractVectorPos);
+			Angle = (int)MathF.Round(vectorAngle, MidpointRounding.AwayFromZero);
+			AreaIndex = AngleCalculator.AngleToAreaIndex(RouletteType, Angle);
 		}
 	}
 }

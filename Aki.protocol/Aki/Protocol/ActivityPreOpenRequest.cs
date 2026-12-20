@@ -11,7 +11,7 @@ public sealed class ActivityPreOpenRequest : IMessage<ActivityPreOpenRequest>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 3;
+	public const int ActivityIdFieldNumber = 15;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class ActivityPreOpenRequest : IMessage<ActivityPreOpenRequest>, I
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)120);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class ActivityPreOpenRequest : IMessage<ActivityPreOpenRequest>, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 24)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

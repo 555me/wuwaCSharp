@@ -47,11 +47,6 @@ public struct IBvbCardFilterCompareCost : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IBvbCardFilterCompareCost GetRootAsIBvbCardFilterCompareCost(ByteBuffer _bb)
 	{
 		return GetRootAsIBvbCardFilterCompareCost(_bb, default);
@@ -73,67 +68,5 @@ public struct IBvbCardFilterCompareCost : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IBvbCardFilterCompareCost> CreateIBvbCardFilterCompareCost(FlatBufferBuilder builder, EBvbCardFilterType Type = EBvbCardFilterType.CompareCost, EVarCompare CompareType = EVarCompare.Eq, int Cost = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddCost(builder, Cost);
-		AddCompareType(builder, CompareType);
-		AddType(builder, Type);
-		return EndIBvbCardFilterCompareCost(builder);
-	}
-
-	public static void StartIBvbCardFilterCompareCost(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EBvbCardFilterType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddCompareType(FlatBufferBuilder builder, EVarCompare compareType)
-	{
-		builder.AddByte(1, (byte)compareType, (byte)0);
-	}
-
-	public static void AddCost(FlatBufferBuilder builder, int cost)
-	{
-		builder.AddInt(2, cost, 0);
-	}
-
-	public static Offset<IBvbCardFilterCompareCost> EndIBvbCardFilterCompareCost(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IBvbCardFilterCompareCost>(builder.EndTable());
-	}
-
-	public IBvbCardFilterCompareCostT UnPack()
-	{
-		IBvbCardFilterCompareCostT bvbCardFilterCompareCostT = new IBvbCardFilterCompareCostT();
-		UnPackTo(bvbCardFilterCompareCostT);
-		return bvbCardFilterCompareCostT;
-	}
-
-	public void UnPackTo(IBvbCardFilterCompareCostT _o)
-	{
-		_o.Type = Type;
-		_o.CompareType = CompareType;
-		_o.Cost = Cost;
-	}
-
-	public static Offset<IBvbCardFilterCompareCost> Pack(FlatBufferBuilder builder, IBvbCardFilterCompareCostT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIBvbCardFilterCompareCost(builder, _o.Type, _o.CompareType, _o.Cost);
 	}
 }

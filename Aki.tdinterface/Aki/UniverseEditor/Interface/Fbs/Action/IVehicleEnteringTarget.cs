@@ -47,11 +47,6 @@ public struct IVehicleEnteringTarget : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVehicleEnteringTarget GetRootAsIVehicleEnteringTarget(ByteBuffer _bb)
 	{
 		return GetRootAsIVehicleEnteringTarget(_bb, default);
@@ -73,67 +68,5 @@ public struct IVehicleEnteringTarget : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVehicleEnteringTarget> CreateIVehicleEnteringTarget(FlatBufferBuilder builder, EVehicleEnteringTarget Type = EVehicleEnteringTarget.Player, int TargetVehicle = 0, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddTargetVehicle(builder, TargetVehicle);
-		AddNullMask(builder, NullMask);
-		AddType(builder, Type);
-		return EndIVehicleEnteringTarget(builder);
-	}
-
-	public static void StartIVehicleEnteringTarget(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVehicleEnteringTarget type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddTargetVehicle(FlatBufferBuilder builder, int targetVehicle)
-	{
-		builder.AddInt(1, targetVehicle, 0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IVehicleEnteringTarget> EndIVehicleEnteringTarget(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVehicleEnteringTarget>(builder.EndTable());
-	}
-
-	public IVehicleEnteringTargetT UnPack()
-	{
-		IVehicleEnteringTargetT vehicleEnteringTargetT = new IVehicleEnteringTargetT();
-		UnPackTo(vehicleEnteringTargetT);
-		return vehicleEnteringTargetT;
-	}
-
-	public void UnPackTo(IVehicleEnteringTargetT _o)
-	{
-		_o.Type = Type;
-		_o.TargetVehicle = TargetVehicle;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IVehicleEnteringTarget> Pack(FlatBufferBuilder builder, IVehicleEnteringTargetT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVehicleEnteringTarget(builder, _o.Type, _o.TargetVehicle, _o.NullMask);
 	}
 }

@@ -2,9 +2,9 @@ namespace Google.FlatBuffers;
 
 public struct Struct
 {
-	public int bb_pos { get; private set; }
+	public int bb_pos;
 
-	public ByteBuffer bb { get; private set; }
+	public ByteBuffer bb;
 
 	public Struct(int _i, ByteBuffer _bb)
 	{

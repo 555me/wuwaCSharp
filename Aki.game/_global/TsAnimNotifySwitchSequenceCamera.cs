@@ -337,17 +337,11 @@ public class TsAnimNotifySwitchSequenceCamera : TsAnimNotifyBase, IUnrealUObject
 	protected virtual bool K2_Notify_Implementation(USkeletalMeshComponent? meshComp, UAnimSequenceBase? animation)
 	{
 		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01c9: Unknown result type (might be due to invalid IL or missing references)
-		//IL_015e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_016a: Expected Obj, but got Unknown
-		//IL_01f7: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01f0: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0184: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0189: Unknown result type (might be due to invalid IL or missing references)
-		//IL_018f: Expected Obj, but got Unknown
-		//IL_021f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0218: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+		//IL_026e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_027a: Expected Obj, but got Unknown
+		//IL_0294: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0299: Unknown result type (might be due to invalid IL or missing references)
+		//IL_029f: Expected Obj, but got Unknown
 		AActor owner = ((UActorComponent)meshComp).GetOwner();
 		TsBaseCharacter tsBaseCharacter = owner as TsBaseCharacter;
 		if (tsBaseCharacter == null)
@@ -364,21 +358,37 @@ public class TsAnimNotifySwitchSequenceCamera : TsAnimNotifyBase, IUnrealUObject
 			return false;
 		}
 		SSequenceCamera_SpecificConfig specificConfig = null;
-		ESequenceCameraAnsEffectiveClientType sequenceCameraAnsEffectiveClientType = 生效客户端;
+		ESequenceCameraAnsEffectiveClientType eSequenceCameraAnsEffectiveClientType = 生效客户端;
 		if (启用特定功能下的镜头配置)
 		{
 			specificConfig = GetSpecificConfig();
 			if ((UnrealScriptStructProxy)(object)specificConfig != (UnrealScriptStructProxy)null)
 			{
-				sequenceCameraAnsEffectiveClientType = TEnumAsByte<ESequenceCameraAnsEffectiveClientType>.op_Implicit(specificConfig.OverrideCondition);
+				eSequenceCameraAnsEffectiveClientType = TEnumAsByte<ESequenceCameraAnsEffectiveClientType>.op_Implicit(specificConfig.OverrideCondition);
 			}
 		}
-		if (!CameraUtility.CheckCameraSequenceCondition(tsBaseCharacter, sequenceCameraAnsEffectiveClientType))
+		if (!CameraUtility.CheckCameraSequenceCondition(tsBaseCharacter, eSequenceCameraAnsEffectiveClientType))
 		{
 			return false;
 		}
-		WorldEntity? entity = entityById.Entity;
-		Skill skill = ((entity != null) ? ((Entity)entity).GetComponent<BaseSkillComponent>() : null)?.CurrentSkill;
+		if (!BattleLinkController.Instance.TryPrepareAnSequenceCameraHandoff())
+		{
+			if (BattleLinkModel.Instance.CheckInAnLink())
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray4<(string, object)> buffer = default;
+				buffer[0] = ("entityId", tsBaseCharacter.EntityId);
+				ref(string, object) reference = ref buffer[1];
+				WorldEntity? entity = entityById.Entity;
+				reference = ("skillId", (entity == null) ? ((int?)null) : ((Entity)entity).GetComponent<BaseSkillComponent>()?.CurrentSkill?.SkillId);
+				buffer[2] = ("condition", eSequenceCameraAnsEffectiveClientType);
+				buffer[3] = ("shotBeforePlaying", ShotBeforePlaying);
+				instance.Warn((ELogModule)35, (ELogAuthor)18, "[特写镜头][BattleLinkHandoff]AN Link相机交接准备失败，跳过本次特写播放", (ReadOnlySpan<(string, object)>)buffer);
+			}
+			return false;
+		}
+		WorldEntity? entity2 = entityById.Entity;
+		Skill skill = ((entity2 != null) ? ((Entity)entity2).GetComponent<BaseSkillComponent>() : null)?.CurrentSkill;
 		int? skillEntityId = ((skill != null) ? new int?(tsBaseCharacter.EntityId) : ((int?)null));
 		long? skillId = skill?.SkillId;
 		if (ShotBeforePlaying)
@@ -386,15 +396,9 @@ public class TsAnimNotifySwitchSequenceCamera : TsAnimNotifyBase, IUnrealUObject
 			UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "r.GetSceneColorShotBeforeTonemapNow 1", (APlayerController)null);
 			TimerSystem.Instance.Next((TTimerAction)((float _) =>
 			{
-				//IL_0030: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0060: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0098: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0091: Unknown result type (might be due to invalid IL or missing references)
-				//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
-				CameraController.Instance.MainModel.SequenceCamera.PlayerComponent.PlayCameraSequence(特写镜头配置, bResetLockOnCamera, AdditiveRotation, tsBaseCharacter, StringUtils.IsEmpty(CameraAttachSocket) ? FNameUtil.EMPTY : FNameUtil.GetDynamicFName(CameraAttachSocket).Value, StringUtils.IsEmpty(CameraDetectSocket) ? FNameUtil.EMPTY : FNameUtil.GetDynamicFName(CameraDetectSocket).Value, ExtraSphereLocation, ExtraDetectSphereRadius, IsShowExtraSphere, IsIgnoreCharacterCollision, DisableMovementInput, DisableLookAtInput, DisableMotionBlur, 强制播放Sequence, specificConfig, skillEntityId, skillId);
+				TryPlayCameraSequence(tsBaseCharacter, specificConfig, skillEntityId, skillId);
 			}), (Stat)null, (string)null);
-			TimerSystemInstance instance = TimerSystem.Instance;
+			TimerSystemInstance instance2 = TimerSystem.Instance;
 			TTimerAction val = _003C_003Ec._003C_003E9__54_1;
 			if (val == null)
 			{
@@ -405,13 +409,38 @@ public class TsAnimNotifySwitchSequenceCamera : TsAnimNotifyBase, IUnrealUObject
 				_003C_003Ec._003C_003E9__54_1 = val2;
 				val = val2;
 			}
-			instance.Delay(val, ShotDuration, (Stat)null, (string)null, true, 1f);
+			instance2.Delay(val, ShotDuration, (Stat)null, (string)null, true, 1f);
 		}
 		else
 		{
-			CameraController.Instance.MainModel.SequenceCamera.PlayerComponent.PlayCameraSequence(特写镜头配置, bResetLockOnCamera, AdditiveRotation, tsBaseCharacter, StringUtils.IsEmpty(CameraAttachSocket) ? FNameUtil.EMPTY : FNameUtil.GetDynamicFName(CameraAttachSocket).Value, StringUtils.IsEmpty(CameraDetectSocket) ? FNameUtil.EMPTY : FNameUtil.GetDynamicFName(CameraDetectSocket).Value, ExtraSphereLocation, ExtraDetectSphereRadius, IsShowExtraSphere, IsIgnoreCharacterCollision, DisableMovementInput, DisableLookAtInput, DisableMotionBlur, 强制播放Sequence, specificConfig, skillEntityId, skillId);
+			TryPlayCameraSequence(tsBaseCharacter, specificConfig, skillEntityId, skillId);
 		}
 		return true;
+	}
+
+	private bool TryPlayCameraSequence(TsBaseCharacter tsBaseCharacter, SSequenceCamera_SpecificConfig? specificConfig, int? skillEntityId, long? skillId)
+	{
+		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+		BattleLinkController instance = BattleLinkController.Instance;
+		if (!instance.TryPrepareAnSequenceCameraHandoff(prepareForPlayback: true))
+		{
+			return false;
+		}
+		bool flag = false;
+		try
+		{
+			flag = CameraController.Instance.MainModel.SequenceCamera.PlayerComponent.PlayCameraSequence(特写镜头配置, bResetLockOnCamera, AdditiveRotation, tsBaseCharacter, StringUtils.IsEmpty(CameraAttachSocket) ? FNameUtil.EMPTY : FNameUtil.GetDynamicFName(CameraAttachSocket).Value, StringUtils.IsEmpty(CameraDetectSocket) ? FNameUtil.EMPTY : FNameUtil.GetDynamicFName(CameraDetectSocket).Value, ExtraSphereLocation, ExtraDetectSphereRadius, IsShowExtraSphere, IsIgnoreCharacterCollision, DisableMovementInput, DisableLookAtInput, DisableMotionBlur, 强制播放Sequence, specificConfig, skillEntityId, skillId);
+			return flag;
+		}
+		finally
+		{
+			instance.FinishAnSequenceCameraHandoff(flag);
+		}
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]

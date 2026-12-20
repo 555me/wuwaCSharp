@@ -29,6 +29,14 @@ public class InputSettingsController : ControllerBase
 		{
 			EInputBindingType.Motor,
 			(SettingInputType)1
+		},
+		{
+			EInputBindingType.MeleeMecha,
+			(SettingInputType)2
+		},
+		{
+			EInputBindingType.RemoteMecha,
+			(SettingInputType)3
 		}
 	};
 
@@ -38,14 +46,14 @@ public class InputSettingsController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)25153, (Action<IMessage, CallbackStatus>)InputSettingUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)21201, (Action<IMessage, CallbackStatus>)InputSettingUpdateNotify);
 		EventSystem.Instance.Add(EEventName.OnGetPlayerBasicInfo, (Action)OnGetPlayerBasicInfo);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)25153);
+		Net.Instance.UnRegister((ENotifyMessageId)21201);
 		EventSystem.Instance.Remove(EEventName.OnGetPlayerBasicInfo, (Action)OnGetPlayerBasicInfo);
 		return true;
 	}
@@ -65,7 +73,7 @@ public class InputSettingsController : ControllerBase
 		{
 			Log.Instance.Warn((ELogModule)32, (ELogAuthor)96, "输入设置通知缺少InputSettingData，保留当前状态", default(ReadOnlySpan<(string, object)>));
 		}
-		else if (TryApplySparseInputSettingSnapshot(val.InputSettingData))
+		else if (TryApplySparseInputSettingSnapshot(val.InputSettingData, allowStartupDefaults: false, applyLinkedKeys: false))
 		{
 			EventSystem.Instance.Emit(EEventName.OnInputSettingUpdateNotify);
 		}
@@ -74,7 +82,7 @@ public class InputSettingsController : ControllerBase
 	public void InputSettingRequest()
 	{
 		InputSettingRequest val = InputSettingRequest.Create();
-		Net.Instance.Call((ERequestMessageId)28228, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)InputSettingResponse, 0);
+		Net.Instance.Call((ERequestMessageId)29973, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)InputSettingResponse, 0);
 	}
 
 	private void InputSettingResponse(IMessage? msg, CallbackStatus? Status)
@@ -94,8 +102,8 @@ public class InputSettingsController : ControllerBase
 			EventSystem.Instance.Emit(EEventName.OnInputSettingResponse);
 			return;
 		}
-		Log.Instance.Info((ELogModule)32, (ELogAuthor)96, "使用服务端键位数据重建本地输入", default(ReadOnlySpan<(string, object)>));
-		if (TryApplySparseInputSettingSnapshot(inputSettingData))
+		Log.Instance.Info((ELogModule)32, (ELogAuthor)96, "使用服务端键位数据更新本地输入", default(ReadOnlySpan<(string, object)>));
+		if (TryApplySparseInputSettingSnapshot(inputSettingData, allowStartupDefaults: true, applyLinkedKeys: true))
 		{
 			EventSystem.Instance.Emit(EEventName.OnInputSettingResponse);
 		}
@@ -103,19 +111,13 @@ public class InputSettingsController : ControllerBase
 
 	private void ApplyEmptyServerInputSettings()
 	{
-		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
 		SkillButtonUiModel.Instance.GamepadData?.AddChangeKeyReason(EGamepadChangeKeyReason.ProtoInputSetting);
 		try
 		{
-			if (LoginModel.Instance.IsNewAccount)
-			{
-				Log.Instance.Info((ELogModule)32, (ELogAuthor)96, "新号没有服务端键位数据，恢复成配置表默认值", default(ReadOnlySpan<(string, object)>));
-				InputSettingsManager.Instance.ResetDefaultInputKey();
-			}
-			else
-			{
-				Log.Instance.Info((ELogModule)32, (ELogAuthor)96, "老号没有服务端键位数据，沿用本地已存按键", default(ReadOnlySpan<(string, object)>));
-			}
+			PrepareInputWithoutServerRecords();
+			HandleLinkActionKey();
+			InputSettingsManager.Instance.RebuildCurrentCombinationRuntimeMappings();
 		}
 		finally
 		{
@@ -129,11 +131,36 @@ public class InputSettingsController : ControllerBase
 		}
 	}
 
+	private void PrepareInputWithoutServerRecords()
+	{
+		InputSettingsManager instance = InputSettingsManager.Instance;
+		bool flag = instance.TryConsumeStartupDefaultSnapshot();
+		if (LoginModel.Instance.IsNewAccount)
+		{
+			if (!flag)
+			{
+				instance.ResetDefaultInputKey();
+			}
+			else
+			{
+				instance.SwitchKeysByBindingType(instance.CurrentBindingType);
+				InputSettings.Instance.SaveKeyMappings();
+			}
+			Log.Instance.Info((ELogModule)32, (ELogAuthor)96, "新号没有服务端键位数据，使用默认键位", new ReadOnlySpan<(string, object)>(("ReuseStartupDefaults", (object)flag)));
+		}
+		else
+		{
+			instance.MigrateLegacyLocalInputSettings();
+			Log.Instance.Info((ELogModule)32, (ELogAuthor)96, "老号没有服务端键位数据，沿用本地状态并完成旧版本迁移", default(ReadOnlySpan<(string, object)>));
+		}
+	}
+
 	public void InputSettingUpdateRequest()
 	{
+		InputSettingsManager.Instance.TryConsumeStartupDefaultSnapshot();
 		InputSettingUpdateRequest val = InputSettingUpdateRequest.Create();
-		val.InputSettingData = BuildInputSettingsToProtoData();
-		Net.Instance.Call((ERequestMessageId)20344, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)InputSettingUpdateResponse, 0);
+		val.InputSettingData = BuildInputOverridesToProtoData();
+		Net.Instance.Call((ERequestMessageId)25729, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)InputSettingUpdateResponse, 0);
 	}
 
 	private void InputSettingUpdateResponse(IMessage? msg, CallbackStatus? _)
@@ -145,7 +172,7 @@ public class InputSettingsController : ControllerBase
 		InputSettingUpdateResponse val = (InputSettingUpdateResponse)msg;
 		if (val != null && (int)val.ErrorCode != 0)
 		{
-			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 20916);
+			ErrorCodeController.Instance.OpenErrorCodeTipView(val.ErrorCode, 16404);
 		}
 	}
 
@@ -184,36 +211,23 @@ public class InputSettingsController : ControllerBase
 		return false;
 	}
 
-	private bool TryApplySparseInputSettingSnapshot(InputSettingData inputSettingsData)
+	private bool TryApplySparseInputSettingSnapshot(InputSettingData inputSettingsData, bool allowStartupDefaults, bool applyLinkedKeys)
 	{
 		NormalizedInputSettingSnapshot normalizedInputSettingSnapshot = TryNormalizeInputSettingSnapshot(inputSettingsData);
 		if (normalizedInputSettingSnapshot == null)
 		{
 			return false;
 		}
-		string text = InputSettingsManager.Instance.CurrentDeviceLang;
-		string serverDeviceLang = normalizedInputSettingSnapshot.KeyboardStorageLang ?? text;
 		SkillButtonUiModel.Instance.GamepadData?.AddChangeKeyReason(EGamepadChangeKeyReason.ProtoInputSetting);
 		try
 		{
-			InputSettingsManager.Instance.RebuildDefaultInputSnapshot();
-			InputSettingsManager.Instance.ClearAppliedServerOverrides();
+			PrepareDefaultSnapshotForServerRecords(allowStartupDefaults);
 			InputSettingApplyCount inputSettingApplyCount = new InputSettingApplyCount();
-			bool flag = false;
-			foreach (NormalizedOneDeviceInputSetting deviceSetting in normalizedInputSettingSnapshot.DeviceSettings)
-			{
-				flag |= ApplyOneDeviceSparseOverrides(deviceSetting, inputSettingApplyCount, applyEmptyOverrides: false);
-			}
-			foreach (NormalizedOneDeviceInputSetting deviceSetting2 in normalizedInputSettingSnapshot.DeviceSettings)
-			{
-				flag |= ApplyOneDeviceSparseOverrides(deviceSetting2, inputSettingApplyCount, applyEmptyOverrides: true);
-			}
-			bool flag2 = InputSettingsManager.Instance.ConvertAppliedServerKeyboardOverrides(serverDeviceLang, text);
-			HandleLinkActionKey();
-			HandleBothActionSyncAllExclusiveKey();
-			NormalizeActionCombinationActionExclusivity(inputSettingApplyCount);
+			var (flag, flag2) = ApplyServerInputRecords(normalizedInputSettingSnapshot, inputSettingApplyCount);
+			ApplyInputSnapshotDerivedRules(applyLinkedKeys, inputSettingApplyCount);
 			InputSettingsManager.Instance.RebuildCurrentCombinationRuntimeMappings();
-			bool needNormalizeUpload = (flag | flag2) || inputSettingApplyCount.EmptyOverrideRejected > 0;
+			bool flag3 = inputSettingApplyCount.EmptyOverrideRejected > 0;
+			bool needNormalizeUpload = flag | flag2 | flag3;
 			LogInputSettingApplyResult(normalizedInputSettingSnapshot.DeviceSettings.Count, inputSettingApplyCount, flag2, needNormalizeUpload);
 			FinishApplyingInputSnapshot(needNormalizeUpload);
 			return true;
@@ -227,6 +241,54 @@ public class InputSettingsController : ControllerBase
 		{
 			SkillButtonUiModel.Instance.GamepadData?.RemoveChangeKeyReason(EGamepadChangeKeyReason.ProtoInputSetting);
 		}
+	}
+
+	private void PrepareDefaultSnapshotForServerRecords(bool allowStartupDefaults)
+	{
+		InputSettingsManager instance = InputSettingsManager.Instance;
+		if (allowStartupDefaults && instance.TryConsumeStartupDefaultSnapshot())
+		{
+			instance.SwitchKeysByBindingType(instance.CurrentBindingType);
+		}
+		else
+		{
+			instance.RebuildDefaultInputSnapshot();
+		}
+	}
+
+	private (bool VersionChanged, bool DeviceLangChanged) ApplyServerInputRecords(NormalizedInputSettingSnapshot snapshot, InputSettingApplyCount applyCount)
+	{
+		InputSettingsManager instance = InputSettingsManager.Instance;
+		instance.ClearAppliedServerOverrides();
+		bool item = ApplyServerDeviceOverrides(snapshot.DeviceSettings, applyCount);
+		string text = instance.CurrentDeviceLang;
+		string serverDeviceLang = snapshot.KeyboardStorageLang ?? text;
+		bool item2 = instance.ConvertAppliedServerKeyboardOverrides(serverDeviceLang, text);
+		return (VersionChanged: item, DeviceLangChanged: item2);
+	}
+
+	private bool ApplyServerDeviceOverrides(IReadOnlyList<NormalizedOneDeviceInputSetting> deviceSettings, InputSettingApplyCount applyCount)
+	{
+		bool flag = false;
+		foreach (NormalizedOneDeviceInputSetting deviceSetting in deviceSettings)
+		{
+			flag |= ApplyOneDeviceSparseOverrides(deviceSetting, applyCount, applyEmptyOverrides: false);
+		}
+		foreach (NormalizedOneDeviceInputSetting deviceSetting2 in deviceSettings)
+		{
+			flag |= ApplyOneDeviceSparseOverrides(deviceSetting2, applyCount, applyEmptyOverrides: true);
+		}
+		return flag;
+	}
+
+	private void ApplyInputSnapshotDerivedRules(bool applyLinkedKeys, InputSettingApplyCount applyCount)
+	{
+		if (applyLinkedKeys)
+		{
+			HandleLinkActionKey();
+		}
+		HandleBothActionSyncAllExclusiveKey();
+		NormalizeActionCombinationActionExclusivity(applyCount);
 	}
 
 	private void LogInputSettingApplyResult(int deviceCount, InputSettingApplyCount applyCount, bool deviceLangChanged, bool needNormalizeUpload)
@@ -645,21 +707,22 @@ public class InputSettingsController : ControllerBase
 		foreach (KeySetting item in configList)
 		{
 			KeySetting current = item;
-			if (current.CanDisable || current.ActionOrAxis == 1 != isAction || current.ExclusiveType != (int)exclusiveTypeByBindingType || (current.InputControllerType != 0 && current.InputControllerType != (int)inputControllerType))
+			bool flag = current.InputControllerType == 0 || current.InputControllerType == (int)inputControllerType;
+			if (current.CanDisable || !flag || current.ActionOrAxis == 1 != isAction || current.ExclusiveType != (int)exclusiveTypeByBindingType)
 			{
 				continue;
 			}
-			bool flag = current.ActionOrAxisName == name;
+			bool flag2 = current.ActionOrAxisName == name;
 			if (isAction)
 			{
 				int num = 0;
-				while (!flag && num < current.BothActionNameLength)
+				while (!flag2 && num < current.BothActionNameLength)
 				{
-					flag = current.BothActionName(num) == name;
+					flag2 = current.BothActionName(num) == name;
 					num++;
 				}
 			}
-			if (flag && ((!isCombination && !current.CanCombination) || !HasOtherBinding(name, bindingType, inputControllerType, isAction, isCombination)))
+			if (flag2 && ((!isCombination && !current.CanCombination) || !HasOtherBinding(name, bindingType, inputControllerType, isAction, isCombination)))
 			{
 				applyCount.EmptyOverrideRejected++;
 				Log instance = Log.Instance;
@@ -679,13 +742,14 @@ public class InputSettingsController : ControllerBase
 
 	private bool HasOtherBinding(string name, EInputBindingType bindingType, EInputControllerType inputControllerType, bool isAction, bool isCombination)
 	{
+		InputSettingsManager instance = InputSettingsManager.Instance;
 		bool flag = inputControllerType == EInputControllerType.Keyboard;
 		if (!isCombination)
 		{
 			Dictionary<string, string> dictionary = new Dictionary<string, string>();
 			if (isAction)
 			{
-				InputCombinationActionBinding combinationActionBindingByActionName = InputSettingsManager.Instance.GetCombinationActionBindingByActionName(name);
+				InputCombinationActionBinding combinationActionBindingByActionName = instance.GetCombinationActionBindingByActionName(name);
 				if (flag)
 				{
 					combinationActionBindingByActionName?.GetPcKeyNameMap(dictionary, bindingType);
@@ -697,7 +761,7 @@ public class InputSettingsController : ControllerBase
 			}
 			else
 			{
-				InputCombinationAxisBinding combinationAxisBindingByAxisName = InputSettingsManager.Instance.GetCombinationAxisBindingByAxisName(name);
+				InputCombinationAxisBinding combinationAxisBindingByAxisName = instance.GetCombinationAxisBindingByAxisName(name);
 				if (flag)
 				{
 					combinationAxisBindingByAxisName?.GetPcKeyNameMap(dictionary, bindingType);
@@ -712,7 +776,7 @@ public class InputSettingsController : ControllerBase
 		if (isAction)
 		{
 			List<string> list = new List<string>();
-			InputActionBinding actionBinding = InputSettingsManager.Instance.GetActionBinding(name);
+			InputActionBinding actionBinding = instance.GetActionBinding(name);
 			if (flag)
 			{
 				actionBinding?.GetPcKeyNameListByBindingType(list, bindingType);
@@ -724,7 +788,7 @@ public class InputSettingsController : ControllerBase
 			return HasValidBindingKey(list);
 		}
 		Dictionary<string, float> dictionary2 = new Dictionary<string, float>();
-		InputAxisBinding axisBinding = InputSettingsManager.Instance.GetAxisBinding(name);
+		InputAxisBinding axisBinding = instance.GetAxisBinding(name);
 		if (flag)
 		{
 			axisBinding?.GetPcKeyNameMapByBindingType(dictionary2, bindingType);
@@ -947,115 +1011,45 @@ public class InputSettingsController : ControllerBase
 
 	private void ProcessConnectedKeySetting(int connectedKeySettingId, KeySetting keySettingConfig)
 	{
-		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002e: Unknown result type (might be due to invalid IL or missing references)
-		Nullable config = ConfigKeySettingById.GetConfig(connectedKeySettingId, true);
-		if (!config.HasValue)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0003: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005b: Unknown result type (might be due to invalid IL or missing references)
+		Nullable targetConfig = ConfigKeySettingById.GetConfig(connectedKeySettingId, true);
+		KeySettingRowData sourceRow;
+		KeySettingRowData targetRow;
+		if (targetConfig.HasValue)
 		{
-			return;
+			sourceRow = new KeySettingRowData();
+			sourceRow.InitializeKeySetting(keySettingConfig);
+			targetRow = new KeySettingRowData();
+			targetRow.InitializeKeySetting(targetConfig.Value);
+			ApplyLinkedKeys(EInputControllerType.Keyboard);
+			ApplyLinkedKeys(EInputControllerType.Gamepad);
 		}
-		Nullable val = config;
-		string actionOrAxisName = keySettingConfig.ActionOrAxisName;
-		bool flag = keySettingConfig.ActionOrAxis == 1;
-		KeySetting value = val.Value;
-		string actionOrAxisName2 = value.ActionOrAxisName;
-		InputActionBinding actionBinding = InputSettingsManager.Instance.GetActionBinding(actionOrAxisName2);
-		List<string> list = new List<string>();
-		IReadOnlyDictionary<string, string> keyNameMap = null;
-		EInputBindingType bindTypeByExclusiveType = InputSettingsManager.Instance.GetBindTypeByExclusiveType((EKeySettingExclusiveType)keySettingConfig.ExclusiveType);
-		if (flag)
+		void ApplyLinkedKeys(EInputControllerType device)
 		{
-			InputActionBinding actionBinding2 = InputSettingsManager.Instance.GetActionBinding(actionOrAxisName);
-			InputCombinationActionBinding inputCombinationActionBinding = InputSettingsManager.Instance.TryGetCombinationActionBinding(actionOrAxisName);
-			switch ((EInputControllerType)keySettingConfig.InputControllerType)
+			//IL_0012: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+			EInputControllerType inputControllerType = (EInputControllerType)keySettingConfig.InputControllerType;
+			KeySetting value = targetConfig.Value;
+			EInputControllerType inputControllerType2 = (EInputControllerType)value.InputControllerType;
+			if ((inputControllerType == EInputControllerType.None || inputControllerType == device) && (inputControllerType2 == EInputControllerType.None || inputControllerType2 == device) && (!sourceRow.IsActionOrAxis || sourceRow.GetKeyIndex(device) >= 0) && (!targetRow.IsActionOrAxis || targetRow.GetKeyIndex(device) >= 0))
 			{
-			case EInputControllerType.Keyboard:
-				actionBinding2.GetPcKeyNameList(list);
-				keyNameMap = inputCombinationActionBinding.GetPcKeyNameMap(bindTypeByExclusiveType);
-				break;
-			case EInputControllerType.Gamepad:
-				actionBinding2.GetGamepadKeyNameList(list);
-				keyNameMap = inputCombinationActionBinding.GetGamepadKeyNameMapByBindingType(bindTypeByExclusiveType);
-				break;
-			default:
-				actionBinding2.GetKeyNameList(list);
-				break;
-			}
-		}
-		else
-		{
-			InputAxisBinding axisBinding = InputSettingsManager.Instance.GetAxisBinding(actionOrAxisName);
-			if (axisBinding == null)
-			{
-				return;
-			}
-			float pcAxisValue = keySettingConfig.PcAxisValue;
-			float xBoxAxisValue = keySettingConfig.XBoxAxisValue;
-			Dictionary<string, float> dictionary = new Dictionary<string, float>();
-			string key;
-			float value2;
-			switch ((EInputControllerType)keySettingConfig.InputControllerType)
-			{
-			case EInputControllerType.Keyboard:
-				axisBinding.GetPcKeyScaleMap(dictionary, bindTypeByExclusiveType);
-				foreach (KeyValuePair<string, float> item3 in dictionary)
+				List<string> currentKeyName = sourceRow.GetCurrentKeyName(device);
+				if (currentKeyName != null && currentKeyName.Count != 0)
 				{
-					item3.Deconstruct(out key, out value2);
-					string keyName2 = key;
-					float num2 = value2;
-					if (MathUtils.Instance.IsNearlyEqual((double)num2, (double)pcAxisValue, (double?)null))
-					{
-						string item2 = InputKeyUtils.ConvertKeyToActionOrAxis(keyName2, isActionOrAxis: true);
-						list.Add(item2);
-					}
+					targetRow.SetKey(currentKeyName, device);
 				}
-				break;
-			case EInputControllerType.Gamepad:
-				axisBinding.GetGamepadKeyScaleMap(dictionary, bindTypeByExclusiveType);
-				foreach (KeyValuePair<string, float> item4 in dictionary)
-				{
-					item4.Deconstruct(out key, out value2);
-					string keyName = key;
-					float num = value2;
-					if (MathUtils.Instance.IsNearlyEqual((double)num, (double)xBoxAxisValue, (double?)null))
-					{
-						string item = InputKeyUtils.ConvertKeyToActionOrAxis(keyName, isActionOrAxis: true);
-						list.Add(item);
-					}
-				}
-				break;
 			}
 		}
-		switch ((EInputControllerType)keySettingConfig.InputControllerType)
-		{
-		case EInputControllerType.Keyboard:
-			actionBinding?.SetKeyboardKeys(list, bindTypeByExclusiveType);
-			InputSettingsManager.Instance.SetOrAddCombinationActionKeyboardKeys(actionOrAxisName2, keyNameMap, bindTypeByExclusiveType);
-			break;
-		case EInputControllerType.Gamepad:
-			actionBinding?.SetGamepadKeys(list, bindTypeByExclusiveType);
-			InputSettingsManager.Instance.SetOrAddCombinationActionGamepadKeys(actionOrAxisName2, keyNameMap, bindTypeByExclusiveType);
-			break;
-		default:
-			actionBinding?.SetKeys(list, bindTypeByExclusiveType);
-			break;
-		}
-		Log instance = Log.Instance;
-		_003C_003Ey__InlineArray6<(string, object)> buffer = default;
-		buffer[0] = ("ActionOrAxisName", actionOrAxisName);
-		buffer[1] = ("IsAction", flag);
-		buffer[2] = ("Type", keySettingConfig.InputControllerType);
-		buffer[3] = ("LinkActionName", actionOrAxisName2);
-		buffer[4] = ("KeyNames", list);
-		buffer[5] = ("after", actionBinding?.GetKeyNameList());
-		instance.Info((ELogModule)32, (ELogAuthor)10, "处理键位联动问题", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	private void HandleLinkActionKey()
 	{
 		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
 		IReadOnlyList<KeySetting> configList = ConfigKeySettingAll.GetConfigList(true);
 		if (configList == null)
 		{
@@ -1064,15 +1058,9 @@ public class InputSettingsController : ControllerBase
 		foreach (KeySetting item in configList)
 		{
 			KeySetting current = item;
-			Span<int> connectedKeySettingIdListBytes = current.GetConnectedKeySettingIdListBytes();
-			if (connectedKeySettingIdListBytes.Length > 0)
+			foreach (int linkedTarget in InputSettingsManager.Instance.GetLinkedTargets(current.Id))
 			{
-				Span<int> span = connectedKeySettingIdListBytes;
-				for (int i = 0; i < span.Length; i++)
-				{
-					int connectedKeySettingId = span[i];
-					ProcessConnectedKeySetting(connectedKeySettingId, current);
-				}
+				ProcessConnectedKeySetting(linkedTarget, current);
 			}
 		}
 	}
@@ -1158,7 +1146,7 @@ public class InputSettingsController : ControllerBase
 		}
 	}
 
-	private InputSettingData? BuildInputSettingsToProtoData()
+	private InputSettingData BuildInputOverridesToProtoData()
 	{
 		InputSettingData val = InputSettingData.Create();
 		OneDeviceInputSetting val2 = OneDeviceInputSetting.Create();
@@ -1182,7 +1170,7 @@ public class InputSettingsController : ControllerBase
 		buffer[6] = ("GamepadAxis", val3.InputAxis.Count);
 		buffer[7] = ("GamepadCombinationAction", val3.InputCombinationAction.Count);
 		buffer[8] = ("GamepadCombinationAxis", val3.InputCombinationAxis.Count);
-		instance.Info((ELogModule)32, (ELogAuthor)96, "已构建待上传的完整键位数据", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)32, (ELogAuthor)96, "已构建待上传的非默认键位数据", (ReadOnlySpan<(string, object)>)buffer);
 		return val;
 	}
 
@@ -1308,41 +1296,99 @@ public class InputSettingsController : ControllerBase
 
 	private void BuildActionKey(string actionName, OneDeviceInputSetting inputSettings, string[] keyNameList, int version, EInputBindingType bindingType)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-		SettingInputType inputType = InputBindTypeMap[bindingType];
-		InputAction val = InputAction.Create();
-		val.ActionName = actionName;
-		val.Version = version;
-		val.InputType = inputType;
-		val.KeyNameList.AddRange((IEnumerable<string>)keyNameList);
-		inputSettings.InputAction.Add(val);
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Invalid comparison between Unknown and I4
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		InputSettingsManager instance = InputSettingsManager.Instance;
+		EInputControllerType device = (((int)inputSettings.Device != 1) ? EInputControllerType.Keyboard : EInputControllerType.Gamepad);
+		if (!InputSettingsManager.IsSameDefaultKeyList(keyNameList, instance.ReadEffectiveActionDefaults(actionName, bindingType, device, instance.CurrentDeviceLang).NormalKeys))
+		{
+			SettingInputType inputType = InputBindTypeMap[bindingType];
+			InputAction val = InputAction.Create();
+			val.ActionName = actionName;
+			val.Version = version;
+			val.InputType = inputType;
+			val.KeyNameList.AddRange((IEnumerable<string>)keyNameList);
+			inputSettings.InputAction.Add(val);
+		}
 	}
 
 	private void BuildAxisKey(string axisName, OneDeviceInputSetting inputSettings, IReadOnlyDictionary<string, float> keyScaleMap, int version, EInputBindingType bindingType)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Invalid comparison between Unknown and I4
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		EInputControllerType device = (((int)inputSettings.Device != 1) ? EInputControllerType.Keyboard : EInputControllerType.Gamepad);
+		Nullable axisMappingConfigByAxisName = InputSettingsConfig.Instance.GetAxisMappingConfigByAxisName(axisName);
+		if (axisMappingConfigByAxisName.HasValue)
+		{
+			AxisMapping valueOrDefault = axisMappingConfigByAxisName.GetValueOrDefault();
+			Dictionary<string, float> defaults = InputSettingsManager.Instance.ReadAxisDefaultKeys(valueOrDefault, device);
+			if (IsSameDefaultAxisKeyMap(keyScaleMap, defaults))
+			{
+				return;
+			}
+		}
 		SettingInputType inputType = InputBindTypeMap[bindingType];
 		InputAxis val = InputAxis.Create();
 		val.AxisName = axisName;
 		val.Version = version;
 		val.InputType = inputType;
-		foreach (var (text2, num2) in keyScaleMap)
+		foreach (var (text2, scale) in keyScaleMap)
 		{
-			int num3 = (int)Math.Round(num2 * 1000f);
-			val.KeyScaleMap[text2] = num3;
+			int num2 = ConvertAxisScaleToProtocol(scale);
+			val.KeyScaleMap[text2] = num2;
 		}
 		inputSettings.InputAxis.Add(val);
 	}
 
+	private static int ConvertAxisScaleToProtocol(float scale)
+	{
+		return (int)Math.Round(scale * 1000f);
+	}
+
+	private static bool IsSameDefaultAxisKeyMap(IReadOnlyDictionary<string, float> keys, IReadOnlyDictionary<string, float> defaults)
+	{
+		if (keys.Count != defaults.Count)
+		{
+			return false;
+		}
+		foreach (var (key, scale) in keys)
+		{
+			if (!defaults.TryGetValue(key, out var value))
+			{
+				return false;
+			}
+			int num2 = ConvertAxisScaleToProtocol(scale);
+			int num3 = ConvertAxisScaleToProtocol(value);
+			if (num2 != num3)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	private void BuildCombinationActionKey(string actionName, OneDeviceInputSetting inputSettings, Dictionary<string, string> keyMap, int version, EInputBindingType bindingType)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Invalid comparison between Unknown and I4
+		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0041: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005c: Unknown result type (might be due to invalid IL or missing references)
+		InputSettingsManager instance = InputSettingsManager.Instance;
+		EInputControllerType device = (((int)inputSettings.Device != 1) ? EInputControllerType.Keyboard : EInputControllerType.Gamepad);
+		if (InputSettingsManager.IsSameDefaultKeyMap(keyMap, instance.ReadEffectiveActionDefaults(actionName, bindingType, device, instance.CurrentDeviceLang).CombinationKeys))
+		{
+			return;
+		}
 		SettingInputType inputType = InputBindTypeMap[bindingType];
 		CombinationAction val = CombinationAction.Create();
 		val.ActionName = actionName;
@@ -1359,9 +1405,25 @@ public class InputSettingsController : ControllerBase
 
 	private void BuildCombinationAxisKey(string axisName, OneDeviceInputSetting inputSettings, Dictionary<string, string> keyMap, int version, EInputBindingType bindingType)
 	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Invalid comparison between Unknown and I4
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
+		EInputControllerType device = (((int)inputSettings.Device != 1) ? EInputControllerType.Keyboard : EInputControllerType.Gamepad);
+		Nullable combinationAxisConfigByAxisName = InputSettingsConfig.Instance.GetCombinationAxisConfigByAxisName(axisName);
+		if (combinationAxisConfigByAxisName.HasValue)
+		{
+			CombinationAxis valueOrDefault = combinationAxisConfigByAxisName.GetValueOrDefault();
+			Dictionary<string, string> defaults = InputSettingsManager.ReadCombinationAxisDefaultKeys(valueOrDefault, device);
+			if (InputSettingsManager.IsSameDefaultKeyMap(keyMap, defaults))
+			{
+				return;
+			}
+		}
 		SettingInputType inputType = InputBindTypeMap[bindingType];
 		CombinationAxis val = CombinationAxis.Create();
 		val.AxisName = axisName;

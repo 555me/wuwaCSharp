@@ -377,7 +377,7 @@ public class EquipBuffItemDetailView(UiViewInfo viewInfo) : UiViewBase(viewInfo)
 			UCineCameraComponent? cineCameraComponent = camera.CineCameraComponent;
 			if (cineCameraComponent != null && ((UnrealObject)cineCameraComponent).IsValid() && lastHandleData.Refresh(instance) && !((UnrealScriptStructProxy)(object)lastHandleData.GetUiCameraAnimationConfig() == (UnrealScriptStructProxy)null) && !mode.PushCameraHandle(lastHandleData, lastHandleData, blend: true, playSequence: false, "1001"))
 			{
-				Log.Instance.Warn((ELogModule)67, (ELogAuthor)59, "手柄重置装备效果预览Ui镜头失败，当前镜头不可重置", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Warn((ELogModule)69, (ELogAuthor)59, "手柄重置装备效果预览Ui镜头失败，当前镜头不可重置", default(ReadOnlySpan<(string, object)>));
 			}
 		}
 	}

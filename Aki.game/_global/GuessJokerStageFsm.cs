@@ -21,7 +21,7 @@ public class GuessJokerStageFsm : GuessJokerFsmBase<EGuessJokerCardStateType, Gu
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("curStateType", curStateType);
 			buffer[1] = ("nextStateType", nextStateType);
-			instance.Error((ELogModule)322, (ELogAuthor)79, "GuessJokerStageFsm 检查状态转换失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)325, (ELogAuthor)79, "GuessJokerStageFsm 检查状态转换失败", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		return true;

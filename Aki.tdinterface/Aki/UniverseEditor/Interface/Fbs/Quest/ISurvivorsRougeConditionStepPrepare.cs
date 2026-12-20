@@ -21,11 +21,6 @@ public struct ISurvivorsRougeConditionStepPrepare : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISurvivorsRougeConditionStepPrepare GetRootAsISurvivorsRougeConditionStepPrepare(ByteBuffer _bb)
 	{
 		return GetRootAsISurvivorsRougeConditionStepPrepare(_bb, default);
@@ -47,53 +42,5 @@ public struct ISurvivorsRougeConditionStepPrepare : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISurvivorsRougeConditionStepPrepare> CreateISurvivorsRougeConditionStepPrepare(FlatBufferBuilder builder, ESurvivorsRougeConditionStep Type = ESurvivorsRougeConditionStep.Prepare)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISurvivorsRougeConditionStepPrepare(builder);
-	}
-
-	public static void StartISurvivorsRougeConditionStepPrepare(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESurvivorsRougeConditionStep type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISurvivorsRougeConditionStepPrepare> EndISurvivorsRougeConditionStepPrepare(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISurvivorsRougeConditionStepPrepare>(builder.EndTable());
-	}
-
-	public ISurvivorsRougeConditionStepPrepareT UnPack()
-	{
-		ISurvivorsRougeConditionStepPrepareT survivorsRougeConditionStepPrepareT = new ISurvivorsRougeConditionStepPrepareT();
-		UnPackTo(survivorsRougeConditionStepPrepareT);
-		return survivorsRougeConditionStepPrepareT;
-	}
-
-	public void UnPackTo(ISurvivorsRougeConditionStepPrepareT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISurvivorsRougeConditionStepPrepare> Pack(FlatBufferBuilder builder, ISurvivorsRougeConditionStepPrepareT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISurvivorsRougeConditionStepPrepare(builder, _o.Type);
 	}
 }

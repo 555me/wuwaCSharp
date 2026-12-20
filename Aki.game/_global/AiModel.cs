@@ -108,6 +108,7 @@ public class AiModel : ModelBase
 
 	public void RemoveActiveAiController(AiController aiController)
 	{
+		AiModelController.Instance.RemoveFollowingMember(((ObjectBase)((EntityComponent)aiController.CharAiDesignComp).Entity).Id);
 		if (ActiveAiControllers.Remove(((ObjectBase)((EntityComponent)aiController.CharAiDesignComp).Entity).Id) && aiController.HatredGroupId.HasValue && aiController.HatredGroupId != 0 && CampMap.TryGetValue(aiController, out var value) && value != 0)
 		{
 			if (HatredGroups.TryGetValue(value, out Dictionary<long, HashSet<AiController>> value2) && value2.TryGetValue(aiController.HatredGroupId.Value, out var value3))
@@ -158,7 +159,7 @@ public class AiModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Entities", @params.EntityIds);
 			buffer[1] = ("Id", @params.BehaviorTree);
-			instance.Error((ELogModule)95, (ELogAuthor)43, "[AiBehaviorTree] a.AI行为树查询失败", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)97, (ELogAuthor)43, "[AiBehaviorTree] a.AI行为树查询失败", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		if (@params.RemoveCondition != null && LevelGeneralController.Instance.CheckConditionNew(@params.RemoveCondition, null))
@@ -167,7 +168,7 @@ public class AiModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("Entities", @params.EntityIds);
 			buffer2[1] = ("Id", @params.BehaviorTree);
-			instance2.Warn((ELogModule)95, (ELogAuthor)43, "[AiBehaviorTree] 触发覆盖AI行为树时，满足移除条件，不处理", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)97, (ELogAuthor)43, "[AiBehaviorTree] 触发覆盖AI行为树时，满足移除条件，不处理", (ReadOnlySpan<(string, object)>)buffer2);
 			return;
 		}
 		AiBehaviorTreeMap[@params.Key] = @params;
@@ -189,7 +190,7 @@ public class AiModel : ModelBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer3 = default;
 				buffer3[0] = ("Key", @params.Key);
 				buffer3[1] = ("PbDataId", entityId);
-				instance3.Warn((ELogModule)95, (ELogAuthor)43, "[AiBehaviorTree] 触发覆盖AI行为树时，没找到实体", (ReadOnlySpan<(string, object)>)buffer3);
+				instance3.Warn((ELogModule)97, (ELogAuthor)43, "[AiBehaviorTree] 触发覆盖AI行为树时，没找到实体", (ReadOnlySpan<(string, object)>)buffer3);
 			}
 		}
 	}
@@ -213,7 +214,7 @@ public class AiModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Key", val.Key);
 			buffer[1] = ("PbDataId", entityId);
-			instance.Warn((ELogModule)95, (ELogAuthor)43, "[AiBehaviorTree] 触发重置AI行为树时，没找到实体", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Warn((ELogModule)97, (ELogAuthor)43, "[AiBehaviorTree] 触发重置AI行为树时，没找到实体", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		AiBehaviorTreeMap.Remove(key);
 	}
@@ -516,7 +517,7 @@ public class AiModel : ModelBase
 			}
 			else
 			{
-				Log.Instance.Warn((ELogModule)95, (ELogAuthor)43, "[AiEntityLookAt] InvalidEntity", new ReadOnlySpan<(string, object)>(("PbDataId", (object)entityId)));
+				Log.Instance.Warn((ELogModule)97, (ELogAuthor)43, "[AiEntityLookAt] InvalidEntity", new ReadOnlySpan<(string, object)>(("PbDataId", (object)entityId)));
 			}
 		}
 		ICheckFlowLookAt overrideLookAtType = param.OverrideLookAtType;
@@ -560,7 +561,7 @@ public class AiModel : ModelBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("Key", param.Key);
 					buffer[1] = ("RangeId", rangeEntity);
-					instance.Error((ELogModule)95, (ELogAuthor)43, "[AiEntityLookAt] 区域检测MakeRange失败", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)97, (ELogAuthor)43, "[AiEntityLookAt] 区域检测MakeRange失败", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}

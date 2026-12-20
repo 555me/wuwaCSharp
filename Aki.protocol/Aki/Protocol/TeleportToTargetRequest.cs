@@ -11,11 +11,11 @@ public sealed class TeleportToTargetRequest : IMessage<TeleportToTargetRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TemporaryTeleportIdFieldNumber = 11;
+	public const int TemporaryTeleportIdFieldNumber = 14;
 
 	private long temporaryTeleportId_;
 
-	public const int RotFieldNumber = 1;
+	public const int RotFieldNumber = 12;
 
 	private Rotator rot_;
 
@@ -153,12 +153,12 @@ public sealed class TeleportToTargetRequest : IMessage<TeleportToTargetRequest>,
 	{
 		if (rot_ != null)
 		{
-			output.WriteRawTag((byte)10);
+			output.WriteRawTag((byte)98);
 			output.WriteMessage((IMessage)(object)Rot);
 		}
 		if (TemporaryTeleportId != 0L)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)112);
 			output.WriteInt64(TemporaryTeleportId);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class TeleportToTargetRequest : IMessage<TeleportToTargetRequest>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 10u:
+			case 98u:
 				if (rot_ == null)
 				{
 					Rot = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rot);
 				break;
-			case 88u:
+			case 112u:
 				TemporaryTeleportId = input.ReadInt64();
 				break;
 			}

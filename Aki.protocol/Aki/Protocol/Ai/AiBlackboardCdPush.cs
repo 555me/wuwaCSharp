@@ -13,15 +13,15 @@ public sealed class AiBlackboardCdPush : IMessage<AiBlackboardCdPush>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AiBlackboardCdModifyFieldNumber = 11;
+	public const int AiBlackboardCdModifyFieldNumber = 3;
 
-	private static readonly FieldCodec<Int2Long> _repeated_aiBlackboardCdModify_codec = FieldCodec.ForMessage<Int2Long>(90u, Int2Long.Parser);
+	private static readonly FieldCodec<Int2Long> _repeated_aiBlackboardCdModify_codec = FieldCodec.ForMessage<Int2Long>(26u, Int2Long.Parser);
 
 	private readonly RepeatedField<Int2Long> aiBlackboardCdModify_ = new RepeatedField<Int2Long>();
 
-	public const int AiBlackboardCdCompleteFieldNumber = 5;
+	public const int AiBlackboardCdCompleteFieldNumber = 4;
 
-	private static readonly FieldCodec<Int2Bool> _repeated_aiBlackboardCdComplete_codec = FieldCodec.ForMessage<Int2Bool>(42u, Int2Bool.Parser);
+	private static readonly FieldCodec<Int2Bool> _repeated_aiBlackboardCdComplete_codec = FieldCodec.ForMessage<Int2Bool>(34u, Int2Bool.Parser);
 
 	private readonly RepeatedField<Int2Bool> aiBlackboardCdComplete_ = new RepeatedField<Int2Bool>();
 
@@ -131,8 +131,8 @@ public sealed class AiBlackboardCdPush : IMessage<AiBlackboardCdPush>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		aiBlackboardCdComplete_.WriteTo(ref output, _repeated_aiBlackboardCdComplete_codec);
 		aiBlackboardCdModify_.WriteTo(ref output, _repeated_aiBlackboardCdModify_codec);
+		aiBlackboardCdComplete_.WriteTo(ref output, _repeated_aiBlackboardCdComplete_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -184,11 +184,11 @@ public sealed class AiBlackboardCdPush : IMessage<AiBlackboardCdPush>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
-				aiBlackboardCdComplete_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdComplete_codec);
-				break;
-			case 90u:
+			case 26u:
 				aiBlackboardCdModify_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdModify_codec);
+				break;
+			case 34u:
+				aiBlackboardCdComplete_.AddEntriesFrom(ref input, _repeated_aiBlackboardCdComplete_codec);
 				break;
 			}
 		}

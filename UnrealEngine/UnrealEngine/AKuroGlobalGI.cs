@@ -9,7 +9,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroRenderingRuntimeBPPlugin.KuroGlobalGI")]
-[UnrealStructLayout(16176, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 16176)]
+[UnrealStructLayout(19216, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 19216)]
 public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnrealObject
 {
 	[StructLayout(LayoutKind.Explicit, Size = 4)]
@@ -181,6 +181,12 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 
 	internal static int __PropertyOffset_GIMPC;
 
+	internal static int __PropertyOffset_SkyVolumetricCloudMaskBlendRT;
+
+	internal static int __PropertyOffset_SkyVolumetricCloudCurveAtlasBlendRT;
+
+	internal static int __PropertyOffset_bPreviewSkyVolumetricCloudTextureBlendInEditor;
+
 	internal static int __PropertyOffset_FogTime;
 
 	private FKuroCurveFloat? _FogTime;
@@ -214,6 +220,16 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 	internal static int __PropertyOffset_VolumetricLightFunctionMI;
 
 	internal static int __PropertyOffset_LastFrameGlobalFootstepMaterial;
+
+	internal static int __PropertyOffset_FinalSkyEclipseWeight;
+
+	internal static int __PropertyOffset_FinalSkyEclipseCoverage;
+
+	internal static int __PropertyOffset_FinalSkyEclipseSunVisibility;
+
+	internal static int __PropertyOffset_FinalSkyEclipseMoonOffsetX;
+
+	internal static int __PropertyOffset_FinalSkyEclipseMoonOffsetY;
 
 	internal static int __PropertyOffset_FinalRoughnessDensity;
 
@@ -944,6 +960,42 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 		}
 	}
 
+	public unsafe UTextureRenderTarget2D? SkyVolumetricCloudMaskBlendRT
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTextureRenderTarget2D>((void**)(NativePtr + __PropertyOffset_SkyVolumetricCloudMaskBlendRT));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_SkyVolumetricCloudMaskBlendRT), value);
+		}
+	}
+
+	public unsafe UTextureRenderTarget2D? SkyVolumetricCloudCurveAtlasBlendRT
+	{
+		get
+		{
+			return BuiltinUtils.ObjectPropertyGetter<UTextureRenderTarget2D>((void**)(NativePtr + __PropertyOffset_SkyVolumetricCloudCurveAtlasBlendRT));
+		}
+		set
+		{
+			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_SkyVolumetricCloudCurveAtlasBlendRT), value);
+		}
+	}
+
+	public unsafe bool bPreviewSkyVolumetricCloudTextureBlendInEditor
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bPreviewSkyVolumetricCloudTextureBlendInEditor);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bPreviewSkyVolumetricCloudTextureBlendInEditor) = value;
+		}
+	}
+
 	public FKuroCurveFloat FogTime
 	{
 		get
@@ -1134,6 +1186,66 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 		set
 		{
 			BuiltinUtils.ObjectPropertySetter((void**)(NativePtr + __PropertyOffset_LastFrameGlobalFootstepMaterial), value);
+		}
+	}
+
+	public unsafe float FinalSkyEclipseWeight
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseWeight);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseWeight) = value;
+		}
+	}
+
+	public unsafe float FinalSkyEclipseCoverage
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseCoverage);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseCoverage) = value;
+		}
+	}
+
+	public unsafe float FinalSkyEclipseSunVisibility
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseSunVisibility);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseSunVisibility) = value;
+		}
+	}
+
+	public unsafe float FinalSkyEclipseMoonOffsetX
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseMoonOffsetX);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseMoonOffsetX) = value;
+		}
+	}
+
+	public unsafe float FinalSkyEclipseMoonOffsetY
+	{
+		get
+		{
+			return *(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseMoonOffsetY);
+		}
+		set
+		{
+			*(float*)(NativePtr + __PropertyOffset_FinalSkyEclipseMoonOffsetY) = value;
 		}
 	}
 
@@ -1384,9 +1496,19 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 		__TickWeatherTransitionData_Internal(NativePtr, DeltaTime);
 	}
 
+	public void TickSkyEclipseTransition(float DeltaTime)
+	{
+		__TickSkyEclipseTransition_Internal(NativePtr, DeltaTime);
+	}
+
 	public void SetSunLensflareEnabled(bool bEnable)
 	{
 		__SetSunLensflareEnabled_Internal(NativePtr, bEnable);
+	}
+
+	public void SetSkyArtGradient(UMeshComponent? MeshComponentRefObj)
+	{
+		__SetSkyArtGradient_Internal(NativePtr, MeshComponentRefObj?.NativePtr ?? IntPtr.Zero);
 	}
 
 	public void SetGlobalTimeDilation(float TimeDilation)
@@ -1397,6 +1519,11 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 	public void SetGITime(float Time)
 	{
 		__SetGITime_Internal(NativePtr, Time);
+	}
+
+	public void RefreshSkyVolumetricCloudTextureBlendPreview()
+	{
+		__RefreshSkyVolumetricCloudTextureBlendPreview_Internal(NativePtr);
 	}
 
 	public virtual void OnPostProcessCustomTagsUpdated()
@@ -1458,6 +1585,16 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 		return __K2_IsInPersistentLevel_Internal(NativePtr);
 	}
 
+	public UTextureRenderTarget2D? GetSkyVolumetricCloudMaskBlendRT()
+	{
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UTextureRenderTarget2D>(__GetSkyVolumetricCloudMaskBlendRT_Internal(NativePtr));
+	}
+
+	public UTextureRenderTarget2D? GetSkyVolumetricCloudCurveAtlasBlendRT()
+	{
+		return BuiltinUtils.GetOrCreateUObjectByNativePointer<UTextureRenderTarget2D>(__GetSkyVolumetricCloudCurveAtlasBlendRT_Internal(NativePtr));
+	}
+
 	public float GetPostProcessVolumeWeight(AKuroPostProcessVolume? InPostProcessVolume)
 	{
 		return __GetPostProcessVolumeWeight_Internal(NativePtr, InPostProcessVolume?.NativePtr ?? IntPtr.Zero);
@@ -1507,6 +1644,11 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 		__ApplyStarsParameters_Internal(NativePtr, StarMaterial?.NativePtr ?? IntPtr.Zero, StarMeshComponent?.NativePtr ?? IntPtr.Zero, Time, StarMaterial_V2?.NativePtr ?? IntPtr.Zero);
 	}
 
+	public void ApplySkyVolumetricCloudTextureBlend()
+	{
+		__ApplySkyVolumetricCloudTextureBlend_Internal(NativePtr);
+	}
+
 	public void ApplySkyVolumetricCloudMPC(UMaterialParameterCollection? MPC)
 	{
 		__ApplySkyVolumetricCloudMPC_Internal(NativePtr, MPC?.NativePtr ?? IntPtr.Zero);
@@ -1515,6 +1657,11 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 	public void ApplySkyEffectsParameters(UObject? WorldContextObject, UMaterialParameterCollection? Collection)
 	{
 		__ApplySkyEffectsParameters_Internal(NativePtr, WorldContextObject?.NativePtr ?? IntPtr.Zero, Collection?.NativePtr ?? IntPtr.Zero);
+	}
+
+	public void ApplySkyEclipse(UMeshComponent? SkyMesh)
+	{
+		__ApplySkyEclipse_Internal(NativePtr, SkyMesh?.NativePtr ?? IntPtr.Zero);
 	}
 
 	public void ApplySkyBoxSetting(UObject? WorldContextObject, UMaterialParameterCollection? Collection, UMaterialInstance? SkyBoxMaterial, UStaticMeshComponent? SkyBoxMeshComponent, float Time)
@@ -1617,13 +1764,22 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 	private static extern void __TickWeatherTransitionData_Internal(nint @this, float DeltaTime);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __TickSkyEclipseTransition_Internal(nint @this, float DeltaTime);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetSunLensflareEnabled_Internal(nint @this, bool bEnable);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __SetSkyArtGradient_Internal(nint @this, nint MeshComponentRefObj);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetGlobalTimeDilation_Internal(nint @this, float TimeDilation);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __SetGITime_Internal(nint @this, float Time);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __RefreshSkyVolumetricCloudTextureBlendPreview_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __OnPostProcessCustomTagsUpdated_Internal(nint @this);
@@ -1659,6 +1815,12 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 	private static extern bool __K2_IsInPersistentLevel_Internal(nint @this);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetSkyVolumetricCloudMaskBlendRT_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetSkyVolumetricCloudCurveAtlasBlendRT_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern float __GetPostProcessVolumeWeight_Internal(nint @this, nint InPostProcessVolume);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
@@ -1686,10 +1848,16 @@ public class AKuroGlobalGI : AKuroGameBudgetBlueprintActor, IUnrealUObject, IUnr
 	private static extern void __ApplyStarsParameters_Internal(nint @this, nint StarMaterial, nint StarMeshComponent, float Time, nint StarMaterial_V2);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ApplySkyVolumetricCloudTextureBlend_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __ApplySkyVolumetricCloudMPC_Internal(nint @this, nint MPC);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __ApplySkyEffectsParameters_Internal(nint @this, nint WorldContextObject, nint Collection);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __ApplySkyEclipse_Internal(nint @this, nint SkyMesh);
 
 	[MethodImpl(MethodImplOptions.InternalCall)]
 	private static extern void __ApplySkyBoxSetting_Internal(nint @this, nint WorldContextObject, nint Collection, nint SkyBoxMaterial, nint SkyBoxMeshComponent, float Time);

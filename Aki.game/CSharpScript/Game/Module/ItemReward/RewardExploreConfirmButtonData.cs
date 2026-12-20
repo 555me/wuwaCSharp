@@ -7,6 +7,8 @@ public class RewardExploreConfirmButtonData : IRewardExploreConfirmButton
 {
 	public string ButtonTextId { get; set; }
 
+	public string? TopTextId { get; set; }
+
 	public string? DescriptionTextId { get; set; }
 
 	public List<object>? DescriptionArgs { get; set; }

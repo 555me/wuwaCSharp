@@ -255,7 +255,7 @@ public class SolarSchoolSpecialBehaviorAcceptView : SolarSchoolHideHudViewBase
 		ScorePanel?.RefreshAttr();
 		if (!(OpenParam is SolarSchoolSpecialBehaviorAcceptParam solarSchoolSpecialBehaviorAcceptParam))
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批接取界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批接取界面打开参数缺失或类型错误", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BehaviorId = solarSchoolSpecialBehaviorAcceptParam.BehaviorId;
@@ -369,7 +369,7 @@ public class SolarSchoolSpecialBehaviorAcceptView : SolarSchoolHideHudViewBase
 				buffer[1] = ("rewardGroupId", rewardGroupId);
 				buffer[2] = ("rewardId", current.Id);
 				buffer[3] = ("buffId", current.TargetId);
-				instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批完成奖励组配了 Buff，接取界面无法展示", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批完成奖励组配了 Buff，接取界面无法展示", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			else if (current.Value != 0)
 			{
@@ -512,7 +512,7 @@ public class SolarSchoolSpecialBehaviorAcceptView : SolarSchoolHideHudViewBase
 			buffer[1] = ("behaviorId", BehaviorId);
 			buffer[2] = ("进行中数量", SolarSchoolSpecialBehaviorCenter.Instance.GetInProgressCount());
 			buffer[3] = ("上限", SolarSchoolSpecialBehaviorCenter.Instance.GetAcceptMaxInProgress());
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批进行中数量超限确认框弹出失败，直接接取，检查 649 是否已进 ConfirmBox 配表", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批进行中数量超限确认框弹出失败，直接接取，检查 649 是否已进 ConfirmBox 配表", (ReadOnlySpan<(string, object)>)buffer);
 			CheckDeadlineWarningThenAccept();
 		}
 	}
@@ -539,7 +539,7 @@ public class SolarSchoolSpecialBehaviorAcceptView : SolarSchoolHideHudViewBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("configId", 617);
 			buffer[1] = ("behaviorId", BehaviorId);
-			instance.Error((ELogModule)352, (ELogAuthor)79, "[SolarSchool] 特批过期预警确认框弹出失败，直接接取，检查 ConfirmBox 配表", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)355, (ELogAuthor)79, "[SolarSchool] 特批过期预警确认框弹出失败，直接接取，检查 ConfirmBox 配表", (ReadOnlySpan<(string, object)>)buffer);
 			DoAccept();
 		}
 	}

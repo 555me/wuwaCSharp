@@ -43,7 +43,7 @@ public class InputTagModifyUtils : Singleton
 				TagChildrenInfoCache[text] = value;
 				if (string.IsNullOrEmpty(text))
 				{
-					Log.Instance.Warn((ELogModule)119, (ELogAuthor)64, "ParentTag of $" + item.Tag + " is NullOrEmpty, possible overwriting other NullOrEmpty TagChildrenInfoCache!", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Warn((ELogModule)122, (ELogAuthor)64, "ParentTag of $" + item.Tag + " is NullOrEmpty, possible overwriting other NullOrEmpty TagChildrenInfoCache!", default(ReadOnlySpan<(string, object)>));
 				}
 			}
 			value.Add(item.Tag);

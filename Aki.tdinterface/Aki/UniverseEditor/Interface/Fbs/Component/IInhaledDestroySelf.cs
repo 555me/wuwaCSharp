@@ -21,11 +21,6 @@ public struct IInhaledDestroySelf : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IInhaledDestroySelf GetRootAsIInhaledDestroySelf(ByteBuffer _bb)
 	{
 		return GetRootAsIInhaledDestroySelf(_bb, default);
@@ -47,53 +42,5 @@ public struct IInhaledDestroySelf : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IInhaledDestroySelf> CreateIInhaledDestroySelf(FlatBufferBuilder builder, EInhaledPerResultType Type = EInhaledPerResultType.DestroySelf)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIInhaledDestroySelf(builder);
-	}
-
-	public static void StartIInhaledDestroySelf(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInhaledPerResultType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IInhaledDestroySelf> EndIInhaledDestroySelf(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IInhaledDestroySelf>(builder.EndTable());
-	}
-
-	public IInhaledDestroySelfT UnPack()
-	{
-		IInhaledDestroySelfT inhaledDestroySelfT = new IInhaledDestroySelfT();
-		UnPackTo(inhaledDestroySelfT);
-		return inhaledDestroySelfT;
-	}
-
-	public void UnPackTo(IInhaledDestroySelfT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IInhaledDestroySelf> Pack(FlatBufferBuilder builder, IInhaledDestroySelfT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIInhaledDestroySelf(builder, _o.Type);
 	}
 }

@@ -11,7 +11,7 @@ public sealed class BabelTowerRankListRequest : IMessage<BabelTowerRankListReque
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 6;
+	public const int ActivityIdFieldNumber = 11;
 
 	private int activityId_;
 
@@ -126,7 +126,7 @@ public sealed class BabelTowerRankListRequest : IMessage<BabelTowerRankListReque
 	{
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BabelTowerRankListRequest : IMessage<BabelTowerRankListReque
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 48)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

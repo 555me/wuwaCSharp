@@ -37,7 +37,7 @@ public class RacingBetsDungeonDangoInfo
 		int? num = RacingBetsModel.Instance.GetRacingBetsSeasonData()?.Id;
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "无法获取当前赛季ID", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "无法获取当前赛季ID", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		int num2 = RacingBetsConfig.Instance?.GetPointTotal(num.Value) ?? 0;
@@ -99,7 +99,7 @@ public class RacingBetsDungeonDangoInfo
 		int? num = RacingBetsModel.Instance.GetRacingBetsSeasonData()?.Id;
 		if (!num.HasValue)
 		{
-			Log.Instance.Error((ELogModule)239, (ELogAuthor)79, "无法获取当前赛季ID", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)242, (ELogAuthor)79, "无法获取当前赛季ID", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		int num2 = RacingBetsConfig.Instance?.GetPointTotal(num.Value) ?? 0;

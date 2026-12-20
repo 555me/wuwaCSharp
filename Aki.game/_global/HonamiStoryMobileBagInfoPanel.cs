@@ -436,7 +436,7 @@ public class HonamiStoryMobileBagInfoPanel : HonamiStoryBackpackPanelBase
 								}
 								goto IL_00cf;
 							}
-							Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "BackpackItemMap 已存在该位置", new ReadOnlySpan<(string, object)>(("position", (object)_003Cposition_003E5__3)));
+							Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "BackpackItemMap 已存在该位置", new ReadOnlySpan<(string, object)>(("position", (object)_003Cposition_003E5__3)));
 						}
 						goto IL_010b;
 					}
@@ -990,7 +990,7 @@ public class HonamiStoryMobileBagInfoPanel : HonamiStoryBackpackPanelBase
 						}
 						goto IL_00e8;
 					}
-					Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "BackpackItemMap 回收空格子失败", new ReadOnlySpan<(string, object)>(("position", (object)position)));
+					Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "BackpackItemMap 回收空格子失败", new ReadOnlySpan<(string, object)>(("position", (object)position)));
 				}
 				goto end_IL_000e;
 				IL_00e8:
@@ -1281,7 +1281,7 @@ public class HonamiStoryMobileBagInfoPanel : HonamiStoryBackpackPanelBase
 								}
 								else
 								{
-									Log.Instance.Error((ELogModule)284, (ELogAuthor)59, "BackpackData 不存在该实例", new ReadOnlySpan<(string, object)>(("instanceId", (object)current2.ItemIncrId)));
+									Log.Instance.Error((ELogModule)287, (ELogAuthor)59, "BackpackData 不存在该实例", new ReadOnlySpan<(string, object)>(("instanceId", (object)current2.ItemIncrId)));
 								}
 							}
 						}
@@ -2302,7 +2302,7 @@ public class HonamiStoryMobileBagInfoPanel : HonamiStoryBackpackPanelBase
 				}
 				if (fillPosList.Contains(item2))
 				{
-					Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "SwapInfo Error", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "SwapInfo Error", default(ReadOnlySpan<(string, object)>));
 					flag = false;
 					break;
 				}
@@ -2757,7 +2757,7 @@ public class HonamiStoryMobileBagInfoPanel : HonamiStoryBackpackPanelBase
 		{
 			if (value.GetData() != itemData)
 			{
-				Log.Instance.Error((ELogModule)284, (ELogAuthor)78, "Get Error Grid With Data", new ReadOnlySpan<(string, object)>(("pos", (object)position)));
+				Log.Instance.Error((ELogModule)287, (ELogAuthor)78, "Get Error Grid With Data", new ReadOnlySpan<(string, object)>(("pos", (object)position)));
 			}
 			else
 			{

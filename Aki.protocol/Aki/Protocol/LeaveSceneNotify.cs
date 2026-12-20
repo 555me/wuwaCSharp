@@ -11,15 +11,15 @@ public sealed class LeaveSceneNotify : IMessage<LeaveSceneNotify>, IMessage, IEq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 7;
+	public const int PlayerIdFieldNumber = 4;
 
 	private int playerId_;
 
-	public const int SceneIdFieldNumber = 4;
+	public const int SceneIdFieldNumber = 1;
 
 	private string sceneId_ = "";
 
-	public const int TransitionOptionFieldNumber = 12;
+	public const int TransitionOptionFieldNumber = 6;
 
 	private TransitionOptionPb transitionOption_;
 
@@ -180,17 +180,17 @@ public sealed class LeaveSceneNotify : IMessage<LeaveSceneNotify>, IMessage, IEq
 	{
 		if (SceneId.Length != 0)
 		{
-			output.WriteRawTag((byte)34);
+			output.WriteRawTag((byte)10);
 			output.WriteString(SceneId);
 		}
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PlayerId);
 		}
 		if (transitionOption_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)50);
 			output.WriteMessage((IMessage)(object)TransitionOption);
 		}
 		if (_unknownFields != null)
@@ -269,13 +269,13 @@ public sealed class LeaveSceneNotify : IMessage<LeaveSceneNotify>, IMessage, IEq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
+			case 10u:
 				SceneId = input.ReadString();
 				break;
-			case 56u:
+			case 32u:
 				PlayerId = input.ReadInt32();
 				break;
-			case 98u:
+			case 50u:
 				if (transitionOption_ == null)
 				{
 					TransitionOption = new TransitionOptionPb();

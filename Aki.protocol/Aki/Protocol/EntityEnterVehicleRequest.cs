@@ -13,37 +13,37 @@ public sealed class EntityEnterVehicleRequest : IMessage<EntityEnterVehicleReque
 
 	private int _hasBits0;
 
-	public const int EntityIdFieldNumber = 10;
+	public const int EntityIdFieldNumber = 14;
 
 	private long entityId_;
 
-	public const int VehicleIdFieldNumber = 13;
+	public const int VehicleIdFieldNumber = 6;
 
 	private long vehicleId_;
 
-	public const int HostPlayerIdFieldNumber = 14;
+	public const int HostPlayerIdFieldNumber = 11;
 
 	private int hostPlayerId_;
 
-	public const int IsGetOnFieldNumber = 2;
+	public const int IsGetOnFieldNumber = 8;
 
 	private bool isGetOn_;
 
-	public const int SeatIdFieldNumber = 12;
+	public const int SeatIdFieldNumber = 4;
 
 	private int seatId_;
 
-	public const int ExitTypeFieldNumber = 4;
+	public const int ExitTypeFieldNumber = 9;
 
 	private static readonly ExitVehicleType ExitTypeDefaultValue;
 
 	private ExitVehicleType exitType_;
 
-	public const int ClientPredictedFieldNumber = 3;
+	public const int ClientPredictedFieldNumber = 13;
 
 	private bool clientPredicted_;
 
-	public const int ReasonMsgFieldNumber = 11;
+	public const int ReasonMsgFieldNumber = 3;
 
 	private string reasonMsg_ = "";
 
@@ -334,45 +334,45 @@ public sealed class EntityEnterVehicleRequest : IMessage<EntityEnterVehicleReque
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsGetOn)
-		{
-			output.WriteRawTag((byte)16);
-			output.WriteBool(IsGetOn);
-		}
-		if (ClientPredicted)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteBool(ClientPredicted);
-		}
-		if (HasExitType)
-		{
-			output.WriteRawTag((byte)32);
-			output.WriteEnum((int)ExitType);
-		}
-		if (EntityId != 0L)
-		{
-			output.WriteRawTag((byte)80);
-			output.WriteInt64(EntityId);
-		}
 		if (ReasonMsg.Length != 0)
 		{
-			output.WriteRawTag((byte)90);
+			output.WriteRawTag((byte)26);
 			output.WriteString(ReasonMsg);
 		}
 		if (SeatId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(SeatId);
 		}
 		if (VehicleId != 0L)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt64(VehicleId);
+		}
+		if (IsGetOn)
+		{
+			output.WriteRawTag((byte)64);
+			output.WriteBool(IsGetOn);
+		}
+		if (HasExitType)
+		{
+			output.WriteRawTag((byte)72);
+			output.WriteEnum((int)ExitType);
 		}
 		if (HostPlayerId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(HostPlayerId);
+		}
+		if (ClientPredicted)
+		{
+			output.WriteRawTag((byte)104);
+			output.WriteBool(ClientPredicted);
+		}
+		if (EntityId != 0L)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteInt64(EntityId);
 		}
 		if (_unknownFields != null)
 		{
@@ -485,29 +485,29 @@ public sealed class EntityEnterVehicleRequest : IMessage<EntityEnterVehicleReque
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
-				IsGetOn = input.ReadBool();
-				break;
-			case 24u:
-				ClientPredicted = input.ReadBool();
-				break;
-			case 32u:
-				ExitType = (ExitVehicleType)input.ReadEnum();
-				break;
-			case 80u:
-				EntityId = input.ReadInt64();
-				break;
-			case 90u:
+			case 26u:
 				ReasonMsg = input.ReadString();
 				break;
-			case 96u:
+			case 32u:
 				SeatId = input.ReadInt32();
 				break;
-			case 104u:
+			case 48u:
 				VehicleId = input.ReadInt64();
 				break;
-			case 112u:
+			case 64u:
+				IsGetOn = input.ReadBool();
+				break;
+			case 72u:
+				ExitType = (ExitVehicleType)input.ReadEnum();
+				break;
+			case 88u:
 				HostPlayerId = input.ReadInt32();
+				break;
+			case 104u:
+				ClientPredicted = input.ReadBool();
+				break;
+			case 112u:
+				EntityId = input.ReadInt64();
 				break;
 			}
 		}

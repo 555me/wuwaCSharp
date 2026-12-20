@@ -16,6 +16,8 @@ public class WorldEntity : Entity, IStaticVariableResetter
 {
 	private static HashSet<Type> EmptyPriorityComponents;
 
+	private bool HasSetConstantTick;
+
 	public override bool UsePool => true;
 
 	static WorldEntity()
@@ -35,19 +37,19 @@ public class WorldEntity : Entity, IStaticVariableResetter
 		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Expected I4, but got Unknown
-		//IL_011d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014a: Expected I4, but got Unknown
-		//IL_014a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_014e: Invalid comparison between Unknown and I4
-		//IL_018b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0116: Unknown result type (might be due to invalid IL or missing references)
-		//IL_011c: Expected I4, but got Unknown
-		//IL_0198: Unknown result type (might be due to invalid IL or missing references)
-		//IL_019d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01ad: Unknown result type (might be due to invalid IL or missing references)
-		//IL_01b2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Expected I4, but got Unknown
+		//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0156: Expected I4, but got Unknown
+		//IL_0156: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015a: Invalid comparison between Unknown and I4
+		//IL_0197: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0122: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Expected I4, but got Unknown
+		//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
 		int num = -1;
 		int num2 = -1;
 		long num3 = -1L;
@@ -60,13 +62,13 @@ public class WorldEntity : Entity, IStaticVariableResetter
 		if (component.IsHighFrequencyUpdateStrategy())
 		{
 			val = (EEntityType)num;
-			switch (val - 5)
+			switch (val - 2)
 			{
-			case 0:
-			case 1:
+			case 3:
 			case 4:
-			case 5:
 			case 7:
+			case 8:
+			case 10:
 				if (!IsSceneItemNeedAlwaysTick((Entity)(object)this))
 				{
 					return (TsGameBudgetGroupConfig)(object)GameBudgetAllocatorConfigCreator.Instance.TsNormalEntityAlwaysTickWithoutNotRenderedConfig;
@@ -74,6 +76,8 @@ public class WorldEntity : Entity, IStaticVariableResetter
 				return (TsGameBudgetGroupConfig)(object)GameBudgetAllocatorConfigCreator.Instance.TsNormalEntityAlwaysTickConfig;
 			default:
 				return (TsGameBudgetGroupConfig)(object)GameBudgetAllocatorConfigCreator.Instance.TsAlwaysTickHotFixConfig;
+			case 0:
+				break;
 			}
 		}
 		if (component.IsLowFrequencyUpdateStrategy())
@@ -243,6 +247,32 @@ public class WorldEntity : Entity, IStaticVariableResetter
 			}
 		}
 		return true;
+	}
+
+	protected override void AfterRegisterToGameBudget(AActor? actor)
+	{
+		//IL_0030: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Invalid comparison between Unknown and I4
+		//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+		if (!HasSetConstantTick && ((Entity)this).GameBudgetConfig != null && ((Entity)this).GameBudgetManagedToken != 0)
+		{
+			CreatureDataComponent component = ((Entity)this).GetComponent<CreatureDataComponent>();
+			if (component != null && component.IsHighFrequencyUpdateStrategy() && component != null && (int)component.GetEntityType() == 2)
+			{
+				GameBudgetInterfaceController.Instance.SetConstantTick(((Entity)this).GameBudgetConfig.GroupName, ((Entity)this).GameBudgetManagedToken, true, $"怪物配置了恒定高频更新, pbDataId:{component.GetPbDataId()}", false);
+				HasSetConstantTick = true;
+			}
+		}
+	}
+
+	protected override void BeforeUnregisterFromGameBudget()
+	{
+		//IL_0013: Unknown result type (might be due to invalid IL or missing references)
+		if (HasSetConstantTick)
+		{
+			GameBudgetInterfaceController.Instance.SetConstantTick(((Entity)this).GameBudgetConfig.GroupName, ((Entity)this).GameBudgetManagedToken, false, "实体即将从时间预算系统注销", false);
+			HasSetConstantTick = false;
+		}
 	}
 
 	public static void CreateStaticDefaultValue()

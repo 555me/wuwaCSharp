@@ -11,23 +11,23 @@ public sealed class ResetLocationForZRangeNotify : IMessage<ResetLocationForZRan
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 9;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int ResetLocationFieldNumber = 8;
+	public const int ResetLocationFieldNumber = 3;
 
 	private Vector resetLocation_;
 
-	public const int RotationFieldNumber = 4;
+	public const int RotationFieldNumber = 11;
 
 	private Rotator rotation_;
 
-	public const int NotifyRotFieldNumber = 11;
+	public const int NotifyRotFieldNumber = 15;
 
 	private bool notifyRot_;
 
-	public const int ChangeInitPosFieldNumber = 13;
+	public const int ChangeInitPosFieldNumber = 6;
 
 	private bool changeInitPos_;
 
@@ -232,30 +232,30 @@ public sealed class ResetLocationForZRangeNotify : IMessage<ResetLocationForZRan
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (rotation_ != null)
-		{
-			output.WriteRawTag((byte)34);
-			output.WriteMessage((IMessage)(object)Rotation);
-		}
 		if (resetLocation_ != null)
 		{
-			output.WriteRawTag((byte)66);
+			output.WriteRawTag((byte)26);
 			output.WriteMessage((IMessage)(object)ResetLocation);
 		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
-		}
-		if (NotifyRot)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(NotifyRot);
 		}
 		if (ChangeInitPos)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteBool(ChangeInitPos);
+		}
+		if (rotation_ != null)
+		{
+			output.WriteRawTag((byte)90);
+			output.WriteMessage((IMessage)(object)Rotation);
+		}
+		if (NotifyRot)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(NotifyRot);
 		}
 		if (_unknownFields != null)
 		{
@@ -353,28 +353,28 @@ public sealed class ResetLocationForZRangeNotify : IMessage<ResetLocationForZRan
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 34u:
-				if (rotation_ == null)
-				{
-					Rotation = new Rotator();
-				}
-				input.ReadMessage((IMessage)(object)Rotation);
-				break;
-			case 66u:
+			case 26u:
 				if (resetLocation_ == null)
 				{
 					ResetLocation = new Vector();
 				}
 				input.ReadMessage((IMessage)(object)ResetLocation);
 				break;
-			case 72u:
+			case 32u:
 				EntityId = input.ReadInt64();
 				break;
-			case 88u:
-				NotifyRot = input.ReadBool();
-				break;
-			case 104u:
+			case 48u:
 				ChangeInitPos = input.ReadBool();
+				break;
+			case 90u:
+				if (rotation_ == null)
+				{
+					Rotation = new Rotator();
+				}
+				input.ReadMessage((IMessage)(object)Rotation);
+				break;
+			case 120u:
+				NotifyRot = input.ReadBool();
 				break;
 			}
 		}

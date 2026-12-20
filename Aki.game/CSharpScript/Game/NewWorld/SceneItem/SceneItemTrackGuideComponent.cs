@@ -234,7 +234,7 @@ public class SceneItemTrackGuideComponent : EntityComponent
 		ActorComp = ((EntityComponent)this).Entity.GetComponent<SceneItemActorComponent>();
 		if (ActorComp == null)
 		{
-			Log.Instance.Error((ELogModule)101, (ELogAuthor)30, "[SceneItemTrackGuideComponent] SceneItemPatrolComponent初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)103, (ELogAuthor)30, "[SceneItemTrackGuideComponent] SceneItemPatrolComponent初始化失败 Actor Component Undefined", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		CreatureDataComponent creatureData = ActorComp.CreatureData;
@@ -245,7 +245,7 @@ public class SceneItemTrackGuideComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("CreatureGenID:", creatureData.GetOwnerId());
 			buffer[1] = ("PbDataId:", creatureData.GetPbDataId());
-			instance.Error((ELogModule)101, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)103, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] SceneItemPatrolComponent初始化失败 Config Invalid", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		OnlineInteractType = baseInfo.OnlineInteractType;
@@ -255,7 +255,7 @@ public class SceneItemTrackGuideComponent : EntityComponent
 			_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 			buffer2[0] = ("CreatureGenID:", creatureData.GetOwnerId());
 			buffer2[1] = ("PbDataId:", creatureData.GetPbDataId());
-			instance2.Warn((ELogModule)101, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 不支持的联机类型配置", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Warn((ELogModule)103, (ELogAuthor)30, "[PawnAdsorbComponent.OnStart] 不支持的联机类型配置", (ReadOnlySpan<(string, object)>)buffer2);
 			OnlineInteractType = (EOnlineInteractType)0;
 		}
 		PerformanceComp = ((EntityComponent)this).Entity.GetComponent<PerformanceComponent>();

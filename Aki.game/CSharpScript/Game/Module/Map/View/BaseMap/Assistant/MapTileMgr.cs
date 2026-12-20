@@ -1179,7 +1179,7 @@ public class MapTileMgr
 						buffer[1] = ("TileX", x);
 						buffer[2] = ("TileY", y);
 						buffer[3] = ("assetData", assetData);
-						instance.Error((ELogModule)57, (ELogAuthor)87, "[地图系统]->loadCallback 切块贴图为空", (ReadOnlySpan<(string, object)>)buffer);
+						instance.Error((ELogModule)59, (ELogAuthor)87, "[地图系统]->loadCallback 切块贴图为空", (ReadOnlySpan<(string, object)>)buffer);
 					}
 					LoadSingleFogTile(mapTile, assetData["FogTilePath"]);
 				}
@@ -1495,7 +1495,7 @@ public class MapTileMgr
 					buffer[1] = ("y", y);
 					buffer[2] = ("MultiMapId", multiMapId);
 					buffer[3] = ("AreaId", areaId);
-					instance.Error((ELogModule)57, (ELogAuthor)35, "UpdateMinimapTiles 多层地图小地图获取地图块资源为空", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)59, (ELogAuthor)35, "UpdateMinimapTiles 多层地图小地图获取地图块资源为空", (ReadOnlySpan<(string, object)>)buffer);
 					UUITextureBase val4 = tile;
 					if (val4 != null)
 					{
@@ -2200,7 +2200,7 @@ public class MapTileMgr
 		{
 			if (!DataTableUtil.TryGetDataTableRowStruct<S_AreaIDToMaskVal>(DtAreaIDToMaskCode, fogId.ToString(), out S_AreaIDToMaskVal? value))
 			{
-				Log.Instance.Warn((ELogModule)57, (ELogAuthor)87, "fog data not found", new ReadOnlySpan<(string, object)>(("fogId", (object)fogId)));
+				Log.Instance.Warn((ELogModule)59, (ELogAuthor)87, "fog data not found", new ReadOnlySpan<(string, object)>(("fogId", (object)fogId)));
 				return;
 			}
 			int mask = value.Value.Mask;

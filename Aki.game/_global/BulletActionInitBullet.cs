@@ -1,5 +1,6 @@
 using System;
 using AkiClient.Game.Aki.Character.BaseCharacter;
+using AkiClient.Game.Aki.Core.Fight;
 using CSharpScript.Game.Module.CombatMessage;
 using UnrealEngine;
 
@@ -160,7 +161,23 @@ public class BulletActionInitBullet : BulletActionBase
 		BulletController.Instance.AddSimpleAction(bulletInfo, EBulletAction.InitRender);
 		if (bulletDataMain.Logic.DestroyOnFrozen)
 		{
-			BulletController.Instance.AddSimpleAction(bulletInfo, EBulletAction.UpdateAttackerFrozen);
+			Entity? attacker = bulletInfo.Attacker;
+			if (((attacker != null) ? attacker.GetComponent<BaseFrozenComponent>() : null) != null)
+			{
+				BulletController.Instance.AddSimpleAction(bulletInfo, EBulletAction.UpdateAttackerFrozen);
+			}
+			else
+			{
+				Log instance = Log.Instance;
+				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
+				buffer[0] = ("BulletId", bulletInitParams.BulletRowName);
+				buffer[1] = ("AttackerId", bulletInfo.AttackerId);
+				instance.Error((ELogModule)74, (ELogAuthor)17, "子弹勾选了'冰冻时销毁'，但攻击者没有冰冻组件", (ReadOnlySpan<(string, object)>)buffer);
+			}
+		}
+		if (NeedDestroyOnReachDest(bulletDataMain))
+		{
+			BulletController.Instance.AddSimpleAction(bulletInfo, EBulletAction.DestroyOnReachDest);
 		}
 		BulletController.Instance.AddSimpleAction(bulletInfo, EBulletAction.UpdateEffect);
 		if (bulletDataMain.Interact.IsSceneInteract)
@@ -172,6 +189,20 @@ public class BulletActionInitBullet : BulletActionBase
 		BulletController.Instance.AddSimpleAction(bulletInfo, EBulletAction.AfterInit);
 	}
 
+	private static bool NeedDestroyOnReachDest(BulletDataMain data)
+	{
+		BulletDataMove move = data.Move;
+		if (move.Trajectory == EMoveTrajectory.角度限制抛物线子弹 || move.Trajectory == EMoveTrajectory.时间限制抛物线子弹)
+		{
+			return false;
+		}
+		if (!move.DestroyOnReachDest)
+		{
+			return move.TrackTarget == EBulletTarget.外部传入坐标;
+		}
+		return true;
+	}
+
 	private void CheckBulletTag(int tagId, string bulletConfigId, string msg)
 	{
 		string nameByTagId = GameplayTagUtils.GetNameByTagId(tagId);
@@ -181,7 +212,7 @@ public class BulletActionInitBullet : BulletActionBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("BulletId", bulletConfigId);
 			buffer[1] = ("Tag", nameByTagId);
-			instance.Error((ELogModule)72, (ELogAuthor)17, msg, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)74, (ELogAuthor)17, msg, (ReadOnlySpan<(string, object)>)buffer);
 		}
 	}
 }

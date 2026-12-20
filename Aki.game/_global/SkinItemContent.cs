@@ -82,6 +82,8 @@ public class SkinItemContent : GridProxyAbstract<SkinItemContentData>
 		skinBuyDetailViewData.SetIndex(CurrentIndex);
 		skinBuyDetailViewData.SetPreviewTitle("RoleSkinShopTitle_Text");
 		UiManager.Instance.OpenView(EUiViewName.SkinBuyDetailView, skinBuyDetailViewData);
+		PayShopGoods currentGoodsData = list[CurrentIndex].GetCurrentGoodsData();
+		PayShopController.Instance.SendSkinTabGiftClickLogData(currentGoodsData.GetGoodsId(), (int)currentGoodsData.PayShopId, currentGoodsData.GetGoodsData().TabId, currentGoodsData.IfPayGift());
 	}
 
 	public override void Refresh(SkinItemContentData data, bool isSelected, int gridIndex)

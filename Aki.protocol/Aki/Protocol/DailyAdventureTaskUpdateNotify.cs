@@ -13,13 +13,13 @@ public sealed class DailyAdventureTaskUpdateNotify : IMessage<DailyAdventureTask
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int DailyAdventureActivityTasksFieldNumber = 5;
+	public const int DailyAdventureActivityTasksFieldNumber = 1;
 
-	private static readonly FieldCodec<DailyAdventureActivityTask> _repeated_dailyAdventureActivityTasks_codec = FieldCodec.ForMessage<DailyAdventureActivityTask>(42u, DailyAdventureActivityTask.Parser);
+	private static readonly FieldCodec<DailyAdventureActivityTask> _repeated_dailyAdventureActivityTasks_codec = FieldCodec.ForMessage<DailyAdventureActivityTask>(10u, DailyAdventureActivityTask.Parser);
 
 	private readonly RepeatedField<DailyAdventureActivityTask> dailyAdventureActivityTasks_ = new RepeatedField<DailyAdventureActivityTask>();
 
-	public const int ResetDailyFieldNumber = 7;
+	public const int ResetDailyFieldNumber = 9;
 
 	private bool resetDaily_;
 
@@ -145,7 +145,7 @@ public sealed class DailyAdventureTaskUpdateNotify : IMessage<DailyAdventureTask
 		dailyAdventureActivityTasks_.WriteTo(ref output, _repeated_dailyAdventureActivityTasks_codec);
 		if (ResetDaily)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)72);
 			output.WriteBool(ResetDaily);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class DailyAdventureTaskUpdateNotify : IMessage<DailyAdventureTask
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 10u:
 				dailyAdventureActivityTasks_.AddEntriesFrom(ref input, _repeated_dailyAdventureActivityTasks_codec);
 				break;
-			case 56u:
+			case 72u:
 				ResetDaily = input.ReadBool();
 				break;
 			}

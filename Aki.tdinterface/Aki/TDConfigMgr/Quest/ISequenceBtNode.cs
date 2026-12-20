@@ -72,6 +72,10 @@ public class ISequenceBtNode : ILogicBtNode
 
 	private bool _ModifyTrackAreaTextInited;
 
+	private IDisableSceneMusic _DisableSceneMusicCache;
+
+	private bool _DisableSceneMusicInited;
+
 	private List<IAreaNameSystemPrompt>? _DisableSystemPromptCache;
 
 	private bool _DisableSystemPromptInited;
@@ -790,6 +794,32 @@ public class ISequenceBtNode : ILogicBtNode
 		}
 	}
 
+	public override IDisableSceneMusic? DisableSceneMusic
+	{
+		get
+		{
+			if (_DisableSceneMusicInited)
+			{
+				return _DisableSceneMusicCache;
+			}
+			_DisableSceneMusicInited = true;
+			if (FbInstance != null)
+			{
+				_DisableSceneMusicCache = IDisableSceneMusic.Create(FbInstance.DisableSceneMusic);
+			}
+			else
+			{
+				_DisableSceneMusicCache = PocoInterface?.DisableSceneMusic;
+			}
+			return _DisableSceneMusicCache;
+		}
+		set
+		{
+			GetOrCreatePoco().DisableSceneMusic = value;
+			_DisableSceneMusicInited = false;
+		}
+	}
+
 	public override List<IAreaNameSystemPrompt>? DisableSystemPrompt
 	{
 		get
@@ -1008,7 +1038,7 @@ public class ISequenceBtNode : ILogicBtNode
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("ISequenceBtNode 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new ISequenceBtNode_SetValue());
 	}
@@ -1075,6 +1105,7 @@ public class ISequenceBtNode : ILogicBtNode
 			SunSpiritProcess = SunSpiritProcess,
 			ModifyTrackAreaText = ModifyTrackAreaText,
 			DisableGlobalTraffic = DisableGlobalTraffic,
+			DisableSceneMusic = DisableSceneMusic,
 			DisableSystemPrompt = DisableSystemPrompt,
 			TrackCustomBoard = TrackCustomBoard,
 			EdTidQuestAliasName = EdTidQuestAliasName,

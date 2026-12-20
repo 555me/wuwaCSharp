@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Editor;
@@ -35,11 +34,6 @@ public struct IActorDeployConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IActorDeployConfig GetRootAsIActorDeployConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIActorDeployConfig(_bb, default);
@@ -61,96 +55,5 @@ public struct IActorDeployConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetFolderBytes()
-	{
-		return __p.__vector_as_span<byte>(4, 1);
-	}
-
-	public byte[] GetFolderArray()
-	{
-		return __p.__vector_as_array<byte>(4);
-	}
-
-	public Span<byte> GetSubFolderBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetSubFolderArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<IActorDeployConfig> CreateIActorDeployConfig(FlatBufferBuilder builder, StringOffset FolderOffset = default(StringOffset), StringOffset SubFolderOffset = default(StringOffset))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddSubFolder(builder, SubFolderOffset);
-		AddFolder(builder, FolderOffset);
-		return EndIActorDeployConfig(builder);
-	}
-
-	public static void StartIActorDeployConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddFolder(FlatBufferBuilder builder, StringOffset folderOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(0, folderOffset.Value, 0);
-	}
-
-	public static void AddSubFolder(FlatBufferBuilder builder, StringOffset subFolderOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, subFolderOffset.Value, 0);
-	}
-
-	public static Offset<IActorDeployConfig> EndIActorDeployConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IActorDeployConfig>(builder.EndTable());
-	}
-
-	public IActorDeployConfigT UnPack()
-	{
-		IActorDeployConfigT actorDeployConfigT = new IActorDeployConfigT();
-		UnPackTo(actorDeployConfigT);
-		return actorDeployConfigT;
-	}
-
-	public void UnPackTo(IActorDeployConfigT _o)
-	{
-		_o.Folder = Folder;
-		_o.SubFolder = SubFolder;
-	}
-
-	public static Offset<IActorDeployConfig> Pack(FlatBufferBuilder builder, IActorDeployConfigT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset folderOffset = ((_o.Folder == null) ? default(StringOffset) : builder.CreateString(_o.Folder));
-		StringOffset subFolderOffset = ((_o.SubFolder == null) ? default(StringOffset) : builder.CreateString(_o.SubFolder));
-		return CreateIActorDeployConfig(builder, folderOffset, subFolderOffset);
 	}
 }

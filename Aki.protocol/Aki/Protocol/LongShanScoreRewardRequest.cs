@@ -13,13 +13,13 @@ public sealed class LongShanScoreRewardRequest : IMessage<LongShanScoreRewardReq
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdsFieldNumber = 8;
+	public const int IdsFieldNumber = 9;
 
-	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(66u);
+	private static readonly FieldCodec<int> _repeated_ids_codec = FieldCodec.ForInt32(74u);
 
 	private readonly RepeatedField<int> ids_ = new RepeatedField<int>();
 
-	public const int ActivityIdFieldNumber = 9;
+	public const int ActivityIdFieldNumber = 4;
 
 	private int activityId_;
 
@@ -142,12 +142,12 @@ public sealed class LongShanScoreRewardRequest : IMessage<LongShanScoreRewardReq
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)72);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(ActivityId);
 		}
+		ids_.WriteTo(ref output, _repeated_ids_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class LongShanScoreRewardRequest : IMessage<LongShanScoreRewardReq
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-			case 66u:
-				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
+			case 32u:
+				ActivityId = input.ReadInt32();
 				break;
 			case 72u:
-				ActivityId = input.ReadInt32();
+			case 74u:
+				ids_.AddEntriesFrom(ref input, _repeated_ids_codec);
 				break;
 			}
 		}

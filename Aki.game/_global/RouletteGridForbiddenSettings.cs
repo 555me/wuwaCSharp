@@ -23,18 +23,37 @@ public class RouletteGridForbiddenSettings : IStaticVariableResetter
 
 	public static bool CheckForbiddenState(ERouletteGridType gridType, int id)
 	{
-		if (gridType == ERouletteGridType.Explore && ExploreGridForbiddenCheckMap.TryGetValue((ERouletteExploreId)id, out Func<bool> value))
+		switch (gridType)
 		{
-			return value();
+		case ERouletteGridType.Explore:
+		{
+			if (ExploreGridForbiddenCheckMap.TryGetValue((ERouletteExploreId)id, out Func<bool> value))
+			{
+				return value();
+			}
+			break;
+		}
+		case ERouletteGridType.Stunt:
+			return !MechaFunctionHelper.IsMechaFlying();
 		}
 		return false;
 	}
 
 	public static void TipsForbiddenState(ERouletteGridType gridType, int id)
 	{
-		if (gridType == ERouletteGridType.Explore && ExploreGridForbiddenTipsMap.TryGetValue((ERouletteExploreId)id, out Action value))
+		switch (gridType)
 		{
-			value();
+		case ERouletteGridType.Explore:
+		{
+			if (ExploreGridForbiddenTipsMap.TryGetValue((ERouletteExploreId)id, out Action value))
+			{
+				value();
+			}
+			break;
+		}
+		case ERouletteGridType.Stunt:
+			ScrollingTipsController.Instance.ShowTipsByTextId("Mecha_StuntUI_005");
+			break;
 		}
 	}
 
@@ -54,6 +73,8 @@ public class RouletteGridForbiddenSettings : IStaticVariableResetter
 				return true;
 			}
 			break;
+		case ERouletteGridType.Stunt:
+			return !MechaSystemModel.Instance.IsFreeStuntUnlocked(id);
 		}
 		return false;
 	}
@@ -107,6 +128,16 @@ public class RouletteGridForbiddenSettings : IStaticVariableResetter
 			}
 			break;
 		}
+		case ERouletteGridType.Stunt:
+			if (rouletteViewType == ERouletteViewType.Main && CheckForbiddenState(gridType, id))
+			{
+				return EGridBehavior.Forbidden;
+			}
+			if (CheckLockState(gridType, id))
+			{
+				return EGridBehavior.Lock;
+			}
+			break;
 		}
 		return null;
 	}

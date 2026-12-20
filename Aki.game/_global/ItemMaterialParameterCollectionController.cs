@@ -1,7 +1,6 @@
 using System;
 using AkiClient.Game.Aki.Render.RuntimeBP.RenderData;
 using UnrealEngine;
-using UnrealEngine.Extension;
 
 public class ItemMaterialParameterCollectionController
 {
@@ -32,7 +31,7 @@ public class ItemMaterialParameterCollectionController
 				Nullable dynamicFName = FNameUtil.GetDynamicFName(text);
 				if (dynamicFName.HasValue)
 				{
-					UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), Collection, dynamicFName.Value, ref val);
+					UKismetMaterialLibrary.SetVectorParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), Collection, dynamicFName.Value, ref val);
 				}
 			}
 		}
@@ -51,7 +50,7 @@ public class ItemMaterialParameterCollectionController
 				Nullable dynamicFName2 = FNameUtil.GetDynamicFName(text2);
 				if (dynamicFName2.HasValue)
 				{
-					UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance), Collection, dynamicFName2.Value, num);
+					UKismetMaterialLibrary.SetScalarParameterValue((UObject)(object)UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance), Collection, dynamicFName2.Value, num);
 				}
 			}
 		}

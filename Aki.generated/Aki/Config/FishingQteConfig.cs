@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,11 +9,11 @@ public struct FishingQteConfig : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? CursorSpeedCache;
+	private Dictionary<int, int>? CursorSpeedCache;
 
-	private FrozenDictionary<int, int>? PerfectAppearRateCache;
+	private Dictionary<int, int>? PerfectAppearRateCache;
 
-	private FrozenDictionary<int, int>? RouletteRotateSpeedCache;
+	private Dictionary<int, int>? RouletteRotateSpeedCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -504,7 +503,7 @@ public struct FishingQteConfig : IFlatbufferObject
 	{
 		if (CursorSpeedCache == null)
 		{
-			CursorSpeedCache = CursorSpeedIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			CursorSpeedCache = CursorSpeedIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -512,7 +511,7 @@ public struct FishingQteConfig : IFlatbufferObject
 	{
 		if (PerfectAppearRateCache == null)
 		{
-			PerfectAppearRateCache = PerfectAppearRateIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			PerfectAppearRateCache = PerfectAppearRateIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -520,25 +519,7 @@ public struct FishingQteConfig : IFlatbufferObject
 	{
 		if (RouletteRotateSpeedCache == null)
 		{
-			RouletteRotateSpeedCache = RouletteRotateSpeedIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			RouletteRotateSpeedCache = RouletteRotateSpeedIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetCursorSpeedFrozenDict()
-	{
-		EnsureCursorSpeedCacheIfNeeded();
-		return CursorSpeedCache;
-	}
-
-	public FrozenDictionary<int, int> GetPerfectAppearRateFrozenDict()
-	{
-		EnsurePerfectAppearRateCacheIfNeeded();
-		return PerfectAppearRateCache;
-	}
-
-	public FrozenDictionary<int, int> GetRouletteRotateSpeedFrozenDict()
-	{
-		EnsureRouletteRotateSpeedCacheIfNeeded();
-		return RouletteRotateSpeedCache;
 	}
 }

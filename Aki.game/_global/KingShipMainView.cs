@@ -682,7 +682,7 @@ public class KingShipMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		{
 			foreach (ActionInfo item2 in flowStateActions)
 			{
-				if ((int)item2.Name != 85)
+				if ((int)item2.Name != 87)
 				{
 					continue;
 				}
@@ -1165,12 +1165,12 @@ public class KingShipMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_01e2: Invalid comparison between Unknown and I4
 		//IL_01ea: Unknown result type (might be due to invalid IL or missing references)
 		//IL_01f1: Expected Obj, but got Unknown
-		if ((int)action.Name == 326)
+		if ((int)action.Name == 331)
 		{
 			ReignsChangePlayerName val = (ReignsChangePlayerName)action.Params;
 			SetPlayerName(val.PlayerNameId);
 		}
-		if ((int)action.Name == 325)
+		if ((int)action.Name == 330)
 		{
 			ReignsChangeBackground param = (ReignsChangeBackground)action.Params;
 			if ((int)param.ChangeMode == 2)
@@ -1202,22 +1202,22 @@ public class KingShipMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 				})));
 			}
 		}
-		if ((int)action.Name == 329)
+		if ((int)action.Name == 334)
 		{
 			ReignsAddBuff val2 = (ReignsAddBuff)action.Params;
 			return AddBuff(val2.BuffId);
 		}
-		if ((int)action.Name == 324)
+		if ((int)action.Name == 329)
 		{
 			ReignsSetPropertyVisible val3 = (ReignsSetPropertyVisible)action.Params;
 			SetAttributeItemVisible(val3.PropertyId, val3.IsVisible);
 		}
-		if ((int)action.Name == 327)
+		if ((int)action.Name == 332)
 		{
 			ReignsCallCard val4 = (ReignsCallCard)action.Params;
 			OpenCallCard(val4.CardId);
 		}
-		if ((int)action.Name == 328)
+		if ((int)action.Name == 333)
 		{
 			SetGuideItemVisible(isVisible: true);
 		}
@@ -1226,11 +1226,11 @@ public class KingShipMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 			JumpTalk val5 = (JumpTalk)action.Params;
 			JumpTalkId = val5.TalkId;
 		}
-		if ((int)action.Name == 330)
+		if ((int)action.Name == 335)
 		{
 			return CheckEnding(isFormAction: true);
 		}
-		if ((int)action.Name == 204)
+		if ((int)action.Name == 208)
 		{
 			PostAkEvent params_ = (PostAkEvent)action.Params;
 			PostAkEvent(params_);
@@ -1799,7 +1799,7 @@ public class KingShipMainView(UiViewInfo viewInfo) : UiTickViewBase(viewInfo)
 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
-		if ((int)action.Name != 329)
+		if ((int)action.Name != 334)
 		{
 			return;
 		}

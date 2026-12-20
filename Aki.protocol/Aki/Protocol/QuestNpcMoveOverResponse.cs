@@ -11,7 +11,7 @@ public sealed class QuestNpcMoveOverResponse : IMessage<QuestNpcMoveOverResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 13;
+	public const int ErrorIdFieldNumber = 12;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class QuestNpcMoveOverResponse : IMessage<QuestNpcMoveOverResponse
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class QuestNpcMoveOverResponse : IMessage<QuestNpcMoveOverResponse
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -13,25 +13,25 @@ public sealed class AvoidBlockSettlementNotify : IMessage<AvoidBlockSettlementNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int InstIdFieldNumber = 12;
+	public const int InstIdFieldNumber = 5;
 
 	private int instId_;
 
-	public const int WinFieldNumber = 2;
+	public const int WinFieldNumber = 1;
 
 	private bool win_;
 
-	public const int IsFirstPassFieldNumber = 14;
+	public const int IsFirstPassFieldNumber = 11;
 
 	private bool isFirstPass_;
 
-	public const int HistoryScoreFieldNumber = 9;
+	public const int HistoryScoreFieldNumber = 6;
 
 	private int historyScore_;
 
-	public const int RewardItemMapFieldNumber = 8;
+	public const int RewardItemMapFieldNumber = 14;
 
-	private static readonly Codec<int, int> _map_rewardItemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 66u);
+	private static readonly Codec<int, int> _map_rewardItemMap_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 114u);
 
 	private readonly MapField<int, int> rewardItemMap_ = new MapField<int, int>();
 
@@ -225,25 +225,25 @@ public sealed class AvoidBlockSettlementNotify : IMessage<AvoidBlockSettlementNo
 	{
 		if (Win)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)8);
 			output.WriteBool(Win);
-		}
-		rewardItemMap_.WriteTo(ref output, _map_rewardItemMap_codec);
-		if (HistoryScore != 0)
-		{
-			output.WriteRawTag((byte)72);
-			output.WriteInt32(HistoryScore);
 		}
 		if (InstId != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(InstId);
+		}
+		if (HistoryScore != 0)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt32(HistoryScore);
 		}
 		if (IsFirstPass)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)88);
 			output.WriteBool(IsFirstPass);
 		}
+		rewardItemMap_.WriteTo(ref output, _map_rewardItemMap_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -325,20 +325,20 @@ public sealed class AvoidBlockSettlementNotify : IMessage<AvoidBlockSettlementNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
+			case 8u:
 				Win = input.ReadBool();
 				break;
-			case 66u:
-				rewardItemMap_.AddEntriesFrom(ref input, _map_rewardItemMap_codec);
-				break;
-			case 72u:
-				HistoryScore = input.ReadInt32();
-				break;
-			case 96u:
+			case 40u:
 				InstId = input.ReadInt32();
 				break;
-			case 112u:
+			case 48u:
+				HistoryScore = input.ReadInt32();
+				break;
+			case 88u:
 				IsFirstPass = input.ReadBool();
+				break;
+			case 114u:
+				rewardItemMap_.AddEntriesFrom(ref input, _map_rewardItemMap_codec);
 				break;
 			}
 		}

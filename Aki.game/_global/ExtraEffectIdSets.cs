@@ -6,6 +6,7 @@ public static class ExtraEffectIdSets
 	public static readonly HashSet<EExtraEffectId> initExecutionIds = new HashSet<EExtraEffectId>
 	{
 		EExtraEffectId.AddBuffToAdjacentRole,
+		EExtraEffectId.AddBuffToTarget,
 		EExtraEffectId.QteExecution
 	};
 
@@ -30,6 +31,8 @@ public static class ExtraEffectIdSets
 		EExtraEffectId.RemoveBuffByFilter,
 		EExtraEffectId.ModifyTeamMemberBuff,
 		EExtraEffectId.BuffMapper,
-		EExtraEffectId.AdjacentBuffStackToEffect
+		EExtraEffectId.StartCd,
+		EExtraEffectId.AdjacentBuffStackToEffect,
+		EExtraEffectId.ConvertBuffByGroup
 	};
 }

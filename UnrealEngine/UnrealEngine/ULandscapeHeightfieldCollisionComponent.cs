@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/Landscape.LandscapeHeightfieldCollisionComponent")]
-[UnrealStructLayout(2480, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2480)]
+[UnrealStructLayout(2560, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2560)]
 public class ULandscapeHeightfieldCollisionComponent : UPrimitiveComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/Landscape.LandscapeHeightfieldCollisionComponent";

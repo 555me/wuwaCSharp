@@ -11,11 +11,11 @@ public sealed class BuildingUnLockResponse : IMessage<BuildingUnLockResponse>, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 8;
+	public const int ErrorCodeFieldNumber = 6;
 
 	private ErrorCode errorCode_;
 
-	public const int PeopleLikeFieldNumber = 12;
+	public const int PeopleLikeFieldNumber = 4;
 
 	private int peopleLike_;
 
@@ -151,15 +151,15 @@ public sealed class BuildingUnLockResponse : IMessage<BuildingUnLockResponse>, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (PeopleLike != 0)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt32(PeopleLike);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BuildingUnLockResponse : IMessage<BuildingUnLockResponse>, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 96u:
+			case 32u:
 				PeopleLike = input.ReadInt32();
+				break;
+			case 48u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

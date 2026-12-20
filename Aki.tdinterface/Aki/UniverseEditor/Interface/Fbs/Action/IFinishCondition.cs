@@ -8,11 +8,6 @@ public struct IFinishCondition : IFlatbufferObject
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFinishCondition GetRootAsIFinishCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIFinishCondition(_bb, default);
@@ -34,40 +29,5 @@ public struct IFinishCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static void StartIFinishCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(0);
-	}
-
-	public static Offset<IFinishCondition> EndIFinishCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFinishCondition>(builder.EndTable());
-	}
-
-	public IFinishConditionT UnPack()
-	{
-		IFinishConditionT finishConditionT = new IFinishConditionT();
-		UnPackTo(finishConditionT);
-		return finishConditionT;
-	}
-
-	public void UnPackTo(IFinishConditionT _o)
-	{
-	}
-
-	public static Offset<IFinishCondition> Pack(FlatBufferBuilder builder, IFinishConditionT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StartIFinishCondition(builder);
-		return EndIFinishCondition(builder);
 	}
 }

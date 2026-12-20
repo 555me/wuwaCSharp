@@ -74,7 +74,7 @@ public class QuickHackController : ControllerBase
 		QuickHackModel instance = QuickHackModel.Instance;
 		if (instance.IsQuickHacking)
 		{
-			Log.Instance.Warn((ELogModule)336, (ELogAuthor)49, "快速破解重复开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)339, (ELogAuthor)49, "快速破解重复开启", default(ReadOnlySpan<(string, object)>));
 			onCloseQuickHack?.Invoke();
 			return;
 		}
@@ -91,7 +91,7 @@ public class QuickHackController : ControllerBase
 			Log instance2 = Log.Instance;
 			value = config.Value;
 			(string, object) reference = ("type", value.RamResourceType);
-			instance2.Error((ELogModule)336, (ELogAuthor)49, "快速破解Ram资源类型未知", new ReadOnlySpan<(string, object)>(in reference));
+			instance2.Error((ELogModule)339, (ELogAuthor)49, "快速破解Ram资源类型未知", new ReadOnlySpan<(string, object)>(in reference));
 			onCloseQuickHack?.Invoke();
 			return;
 		}
@@ -102,14 +102,14 @@ public class QuickHackController : ControllerBase
 			Log instance3 = Log.Instance;
 			value = config.Value;
 			(string, object) reference2 = ("type", value.TargetSelectType);
-			instance3.Error((ELogModule)336, (ELogAuthor)49, "快速破解目标选择类型未知", new ReadOnlySpan<(string, object)>(in reference2));
+			instance3.Error((ELogModule)339, (ELogAuthor)49, "快速破解目标选择类型未知", new ReadOnlySpan<(string, object)>(in reference2));
 			onCloseQuickHack?.Invoke();
 			return;
 		}
 		EntityHandle entityById = CreatureModel.Instance.GetEntityById(ownerEntityId);
 		if (entityById == null || !entityById.Valid)
 		{
-			Log.Instance.Error((ELogModule)336, (ELogAuthor)49, "快速破解Owner无效", new ReadOnlySpan<(string, object)>(("EntityId", (object)ownerEntityId)));
+			Log.Instance.Error((ELogModule)339, (ELogAuthor)49, "快速破解Owner无效", new ReadOnlySpan<(string, object)>(("EntityId", (object)ownerEntityId)));
 			onCloseQuickHack?.Invoke();
 			return;
 		}
@@ -222,7 +222,7 @@ public class QuickHackController : ControllerBase
 		value = config.Value;
 		val.DeviceId = value.Id;
 		val.OwnerEntityId = entityById.CreatureDataId;
-		CombatNet.Instance.Send((EPushMessageId)25808, (Entity)(object)playerEntity, (IMessage)(object)val, null, instance.CombatMessageId);
+		CombatNet.Instance.Send((EPushMessageId)20745, (Entity)(object)playerEntity, (IMessage)(object)val, null, instance.CombatMessageId);
 	}
 
 	public void CloseQuickHack()
@@ -240,7 +240,7 @@ public class QuickHackController : ControllerBase
 		Nullable deviceConfig = instance.DeviceConfig;
 		if (!deviceConfig.HasValue)
 		{
-			Log.Instance.Error((ELogModule)336, (ELogAuthor)49, "快速破解结束异常", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)339, (ELogAuthor)49, "快速破解结束异常", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		int ownerEntityId = instance.OwnerEntityId;
@@ -302,7 +302,7 @@ public class QuickHackController : ControllerBase
 			}
 		}
 		val.OpenQuickHackPreMessageId = combatMessageId;
-		CombatNet.Instance.Send((EPushMessageId)22375, (Entity)(object)playerEntity, (IMessage)(object)val);
+		CombatNet.Instance.Send((EPushMessageId)29346, (Entity)(object)playerEntity, (IMessage)(object)val);
 		if (instance.PostProcessEffectHandle != 0 && EffectSystem.Instance.IsValid(instance.PostProcessEffectHandle))
 		{
 			EffectSystem.Instance.StopEffectById(instance.PostProcessEffectHandle, "QuickHack.CloseQuickHack", immediately: false);
@@ -890,7 +890,7 @@ public class QuickHackController : ControllerBase
 		//IL_0085: Expected Obj, but got Unknown
 		if (!success)
 		{
-			Log.Instance.Error((ELogModule)336, (ELogAuthor)49, "快速破解界面打开失败", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)339, (ELogAuthor)49, "快速破解界面打开失败", default(ReadOnlySpan<(string, object)>));
 			CloseQuickHack();
 			return;
 		}
@@ -1208,7 +1208,7 @@ public class QuickHackController : ControllerBase
 		}
 		if (num2 < 0)
 		{
-			Log.Instance.Warn((ELogModule)336, (ELogAuthor)49, "骇入相机时，触发实体不在相机列表内", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)339, (ELogAuthor)49, "骇入相机时，触发实体不在相机列表内", default(ReadOnlySpan<(string, object)>));
 			num2 = 0;
 			list.Insert(0, pbDataId);
 		}
@@ -1340,7 +1340,7 @@ public class QuickHackController : ControllerBase
 
 	private void CloseAllQuickHack(string reason)
 	{
-		Log.Instance.Info((ELogModule)336, (ELogAuthor)49, "关闭所有快速破解", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
+		Log.Instance.Info((ELogModule)339, (ELogAuthor)49, "关闭所有快速破解", new ReadOnlySpan<(string, object)>(("reason", (object)reason)));
 		InteractFinish();
 		CloseQuickHack();
 		CloseQuickHackCameraControl();

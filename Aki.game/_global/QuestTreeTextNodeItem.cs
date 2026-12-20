@@ -66,7 +66,7 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAttachNextNodeDown_003Ed__19 : IAsyncStateMachine
+	private struct _003CAttachNextNodeDown_003Ed__23 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -137,7 +137,7 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CAttachNextNodeDown_003Ed__19>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CAttachNextNodeDown_003Ed__23>(ref val, ref this);
 						return;
 					}
 					goto IL_010b;
@@ -179,7 +179,7 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CAttachNextNodeParallel_003Ed__18 : IAsyncStateMachine
+	private struct _003CAttachNextNodeParallel_003Ed__22 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -231,7 +231,7 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CAttachNextNodeParallel_003Ed__18>(ref val, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CAttachNextNodeParallel_003Ed__22>(ref val, ref this);
 						return;
 					}
 					goto IL_00ec;
@@ -273,7 +273,7 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CCreateSelf_003Ed__9 : IAsyncStateMachine
+	private struct _003CCreateSelf_003Ed__12 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
@@ -309,7 +309,7 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 					{
 						num = (_003C_003E1__state = 0);
 						_003C_003Eu__1 = val2;
-						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateSelf_003Ed__9>(ref val2, ref this);
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CCreateSelf_003Ed__12>(ref val2, ref this);
 						return;
 					}
 				}
@@ -352,38 +352,38 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 
 	[StructLayout(LayoutKind.Auto)]
 	[CompilerGenerated]
-	private struct _003CRefreshChildren_003Ed__16 : IAsyncStateMachine
+	private struct _003CRefreshChildren_003Ed__20 : IAsyncStateMachine
 	{
 		public int _003C_003E1__state;
 
 		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
 
-		public QuestTreeNodeData data;
-
 		public QuestTreeTextNodeItem _003C_003E4__this;
+
+		public QuestTreeNodeData data;
 
 		private Awaiter<IQuestTreeNodeItem?> _003C_003Eu__1;
 
 		private void MoveNext()
 		{
-			//IL_0097: Unknown result type (might be due to invalid IL or missing references)
-			//IL_009c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
-			//IL_011e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0123: Unknown result type (might be due to invalid IL or missing references)
-			//IL_012b: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
-			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0062: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
-			//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007c: Unknown result type (might be due to invalid IL or missing references)
-			//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0106: Unknown result type (might be due to invalid IL or missing references)
-			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+			//IL_013d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0063: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0068: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0071: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+			//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0110: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0086: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0088: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0125: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0127: Unknown result type (might be due to invalid IL or missing references)
 			int num = _003C_003E1__state;
 			QuestTreeTextNodeItem questTreeTextNodeItem = _003C_003E4__this;
 			try
@@ -394,15 +394,16 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_00b3;
+					goto IL_00bd;
 				}
 				if (num == 1)
 				{
 					val = _003C_003Eu__1;
 					_003C_003Eu__1 = default;
 					num = (_003C_003E1__state = -1);
-					goto IL_013a;
+					goto IL_0159;
 				}
+				questTreeTextNodeItem.HasChildForCurrentData = false;
 				if (data.State == EQuestTreeNodeState.Finished)
 				{
 					bool flag = data.IsInPredecessorUnion();
@@ -413,10 +414,10 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 						{
 							num = (_003C_003E1__state = 0);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CRefreshChildren_003Ed__16>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CRefreshChildren_003Ed__20>(ref val, ref this);
 							return;
 						}
-						goto IL_00b3;
+						goto IL_00bd;
 					}
 					if (!flag && data.NextQuestNode != null)
 					{
@@ -425,21 +426,109 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 						{
 							num = (_003C_003E1__state = 1);
 							_003C_003Eu__1 = val;
-							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CRefreshChildren_003Ed__16>(ref val, ref this);
+							_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter<IQuestTreeNodeItem>, _003CRefreshChildren_003Ed__20>(ref val, ref this);
 							return;
 						}
-						goto IL_013a;
+						goto IL_0159;
 					}
 				}
 				goto end_IL_000e;
-				IL_013a:
+				IL_0159:
 				IQuestTreeNodeItem result = val.GetResult();
 				questTreeTextNodeItem.Child = result;
+				questTreeTextNodeItem.HasChildForCurrentData = questTreeTextNodeItem.Child != null;
 				goto end_IL_000e;
-				IL_00b3:
+				IL_00bd:
 				result = val.GetResult();
 				questTreeTextNodeItem.Child = result;
+				questTreeTextNodeItem.HasChildForCurrentData = questTreeTextNodeItem.Child != null;
 				end_IL_000e:;
+			}
+			catch (Exception exception)
+			{
+				_003C_003E1__state = -2;
+				_003C_003Et__builder.SetException(exception);
+				return;
+			}
+			_003C_003E1__state = -2;
+			_003C_003Et__builder.SetResult();
+		}
+
+		void IAsyncStateMachine.MoveNext()
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+			this.MoveNext();
+		}
+
+		[DebuggerHidden]
+		private void SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			_003C_003Et__builder.SetStateMachine(stateMachine);
+		}
+
+		void IAsyncStateMachine.SetStateMachine(IAsyncStateMachine stateMachine)
+		{
+			//ILSpy generated this explicit interface implementation from .override directive in SetStateMachine
+			this.SetStateMachine(stateMachine);
+		}
+	}
+
+	[StructLayout(LayoutKind.Auto)]
+	[CompilerGenerated]
+	private struct _003CUpdateDataAsync_003Ed__14 : IAsyncStateMachine
+	{
+		public int _003C_003E1__state;
+
+		public AsyncUniTaskMethodBuilder _003C_003Et__builder;
+
+		public QuestTreeTextNodeItem _003C_003E4__this;
+
+		public QuestTreeNodeData data;
+
+		private Awaiter _003C_003Eu__1;
+
+		private void MoveNext()
+		{
+			//IL_0089: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+			int num = _003C_003E1__state;
+			QuestTreeTextNodeItem questTreeTextNodeItem = _003C_003E4__this;
+			try
+			{
+				Awaiter val2;
+				if (num != 0)
+				{
+					questTreeTextNodeItem.PendingDataUpdates++;
+					questTreeTextNodeItem.HasRefreshedData = false;
+					questTreeTextNodeItem.Data = data;
+					questTreeTextNodeItem.RefreshInfo(data);
+					questTreeTextNodeItem.RefreshLines(data);
+					UniTask val = questTreeTextNodeItem.RefreshChildren(data);
+					val2 = val.GetAwaiter();
+					if (!val2.IsCompleted)
+					{
+						num = (_003C_003E1__state = 0);
+						_003C_003Eu__1 = val2;
+						_003C_003Et__builder.AwaitUnsafeOnCompleted<Awaiter, _003CUpdateDataAsync_003Ed__14>(ref val2, ref this);
+						return;
+					}
+				}
+				else
+				{
+					val2 = _003C_003Eu__1;
+					_003C_003Eu__1 = default;
+					num = (_003C_003E1__state = -1);
+				}
+				val2.GetResult();
+				questTreeTextNodeItem.HasRefreshedData = true;
+				questTreeTextNodeItem.PendingDataUpdates--;
 			}
 			catch (Exception exception)
 			{
@@ -474,9 +563,27 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 
 	private IQuestTreeNodeItem? Child;
 
+	private bool HasChildForCurrentData;
+
 	private LevelSequencePlayer SeqPlayer;
 
 	public override EQuestTreeNodeType Type => EQuestTreeNodeType.Text;
+
+	public override bool IsNodeTreeReady
+	{
+		get
+		{
+			if (base.IsNodeTreeReady)
+			{
+				if (HasChildForCurrentData)
+				{
+					return Child.IsNodeTreeReady;
+				}
+				return true;
+			}
+			return false;
+		}
+	}
 
 	protected override void OnRegisterComponent()
 	{
@@ -562,28 +669,40 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 		QuestTreeModel.Instance.ViewModelChapter.RemoveOnSelectedDataChange(OnSelectedDataChange);
 	}
 
-	[AsyncStateMachine(typeof(_003CCreateSelf_003Ed__9))]
+	[AsyncStateMachine(typeof(_003CCreateSelf_003Ed__12))]
 	public override UniTask CreateSelf(UUIItem parent)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CCreateSelf_003Ed__9 obj = default;
+		_003CCreateSelf_003Ed__12 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.parent = parent;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CCreateSelf_003Ed__9>(ref obj);
+		obj._003C_003Et__builder.Start<_003CCreateSelf_003Ed__12>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
 	public override void UpdateData(QuestTreeNodeData data)
 	{
-		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
-		Data = data;
-		RefreshInfo(data);
-		RefreshLines(data);
-		RefreshChildren(data);
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		UpdateDataAsync(data);
+	}
+
+	[AsyncStateMachine(typeof(_003CUpdateDataAsync_003Ed__14))]
+	private UniTask UpdateDataAsync(QuestTreeNodeData data)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
+		_003CUpdateDataAsync_003Ed__14 obj = default;
+		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
+		obj._003C_003E4__this = this;
+		obj.data = data;
+		obj._003C_003E1__state = -1;
+		obj._003C_003Et__builder.Start<_003CUpdateDataAsync_003Ed__14>(ref obj);
+		return obj._003C_003Et__builder.Task;
 	}
 
 	public override void Refresh(QuestTreeNodeData data, bool isSelected, int gridIndex)
@@ -644,18 +763,18 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 		instance.SetLocalTextNew(text, config.Name);
 	}
 
-	[AsyncStateMachine(typeof(_003CRefreshChildren_003Ed__16))]
+	[AsyncStateMachine(typeof(_003CRefreshChildren_003Ed__20))]
 	private UniTask RefreshChildren(QuestTreeNodeData data)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CRefreshChildren_003Ed__16 obj = default;
+		_003CRefreshChildren_003Ed__20 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder.Create();
 		obj._003C_003E4__this = this;
 		obj.data = data;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CRefreshChildren_003Ed__16>(ref obj);
+		obj._003C_003Et__builder.Start<_003CRefreshChildren_003Ed__20>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
@@ -730,33 +849,33 @@ public class QuestTreeTextNodeItem : QuestTreeNodeItemBase<QuestTreeNodeData>
 		goto IL_012d;
 	}
 
-	[AsyncStateMachine(typeof(_003CAttachNextNodeParallel_003Ed__18))]
+	[AsyncStateMachine(typeof(_003CAttachNextNodeParallel_003Ed__22))]
 	private UniTask<IQuestTreeNodeItem?> AttachNextNodeParallel(QuestTreeNodeData nextNode)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CAttachNextNodeParallel_003Ed__18 obj = default;
+		_003CAttachNextNodeParallel_003Ed__22 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IQuestTreeNodeItem>.Create();
 		obj._003C_003E4__this = this;
 		obj.nextNode = nextNode;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAttachNextNodeParallel_003Ed__18>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAttachNextNodeParallel_003Ed__22>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 
-	[AsyncStateMachine(typeof(_003CAttachNextNodeDown_003Ed__19))]
+	[AsyncStateMachine(typeof(_003CAttachNextNodeDown_003Ed__23))]
 	private UniTask<IQuestTreeNodeItem?> AttachNextNodeDown(QuestTreeNodeData nextNode)
 	{
 		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0039: Unknown result type (might be due to invalid IL or missing references)
-		_003CAttachNextNodeDown_003Ed__19 obj = default;
+		_003CAttachNextNodeDown_003Ed__23 obj = default;
 		obj._003C_003Et__builder = AsyncUniTaskMethodBuilder<IQuestTreeNodeItem>.Create();
 		obj._003C_003E4__this = this;
 		obj.nextNode = nextNode;
 		obj._003C_003E1__state = -1;
-		obj._003C_003Et__builder.Start<_003CAttachNextNodeDown_003Ed__19>(ref obj);
+		obj._003C_003Et__builder.Start<_003CAttachNextNodeDown_003Ed__23>(ref obj);
 		return obj._003C_003Et__builder.Task;
 	}
 

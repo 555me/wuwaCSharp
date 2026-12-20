@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -10,15 +9,15 @@ public struct CombinationAxis : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, string>? GamepadKeyMapCache;
+	private Dictionary<string, string>? GamepadKeyMapCache;
 
-	private FrozenDictionary<int, int>? GamepadVersionMapCache;
+	private Dictionary<int, int>? GamepadVersionMapCache;
 
-	private FrozenDictionary<int, int>? KeyboardVersionMapCache;
+	private Dictionary<int, int>? KeyboardVersionMapCache;
 
-	private FrozenDictionary<string, string>? PcKeyMapCache;
+	private Dictionary<string, string>? PcKeyMapCache;
 
-	private FrozenDictionary<string, float>? SecondaryKeyScaleMapCache;
+	private Dictionary<string, float>? SecondaryKeyScaleMapCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -87,7 +86,7 @@ public struct CombinationAxis : IFlatbufferObject
 		}
 	}
 
-	public int PcKeyMapLength
+	public int ExclusiveTypeListLength
 	{
 		get
 		{
@@ -100,7 +99,7 @@ public struct CombinationAxis : IFlatbufferObject
 		}
 	}
 
-	public int GamepadKeyMapLength
+	public int PcKeyMapLength
 	{
 		get
 		{
@@ -113,7 +112,7 @@ public struct CombinationAxis : IFlatbufferObject
 		}
 	}
 
-	public int SecondaryKeyScaleMapLength
+	public int GamepadKeyMapLength
 	{
 		get
 		{
@@ -126,20 +125,20 @@ public struct CombinationAxis : IFlatbufferObject
 		}
 	}
 
-	public string MobileIconPath
+	public int SecondaryKeyScaleMapLength
 	{
 		get
 		{
 			int num = __p.__offset(20);
 			if (num == 0)
 			{
-				return null;
+				return 0;
 			}
-			return __p.__string(num + __p.bb_pos);
+			return __p.__vector_len(num);
 		}
 	}
 
-	public string DisplayName
+	public string MobileIconPath
 	{
 		get
 		{
@@ -152,20 +151,20 @@ public struct CombinationAxis : IFlatbufferObject
 		}
 	}
 
-	public int KeyboardVersionMapLength
+	public string DisplayName
 	{
 		get
 		{
 			int num = __p.__offset(24);
 			if (num == 0)
 			{
-				return 0;
+				return null;
 			}
-			return __p.__vector_len(num);
+			return __p.__string(num + __p.bb_pos);
 		}
 	}
 
-	public int GamepadVersionMapLength
+	public int KeyboardVersionMapLength
 	{
 		get
 		{
@@ -178,11 +177,24 @@ public struct CombinationAxis : IFlatbufferObject
 		}
 	}
 
-	public int BlockInputLength
+	public int GamepadVersionMapLength
 	{
 		get
 		{
 			int num = __p.__offset(28);
+			if (num == 0)
+			{
+				return 0;
+			}
+			return __p.__vector_len(num);
+		}
+	}
+
+	public int BlockInputLength
+	{
+		get
+		{
+			int num = __p.__offset(30);
 			if (num == 0)
 			{
 				return 0;
@@ -239,17 +251,27 @@ public struct CombinationAxis : IFlatbufferObject
 		return __p.__vector_as_array<byte>(10) ?? Array.Empty<byte>();
 	}
 
-	public DicStringString? PcKeyMap(int j)
+	public int ExclusiveTypeList(int j)
 	{
 		int num = __p.__offset(14);
 		if (num == 0)
 		{
-			return null;
+			return 0;
 		}
-		return default(DicStringString).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+		return __p.bb.GetInt(__p.__vector(num) + j * 4);
 	}
 
-	public DicStringString? GamepadKeyMap(int j)
+	public Span<int> GetExclusiveTypeListBytes()
+	{
+		return __p.__vector_as_span<int>(14, 4);
+	}
+
+	public int[] GetExclusiveTypeListArray()
+	{
+		return __p.__vector_as_array<int>(14) ?? Array.Empty<int>();
+	}
+
+	public DicStringString? PcKeyMap(int j)
 	{
 		int num = __p.__offset(16);
 		if (num == 0)
@@ -259,9 +281,19 @@ public struct CombinationAxis : IFlatbufferObject
 		return default(DicStringString).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
 	}
 
-	public DicStringFloat? SecondaryKeyScaleMap(int j)
+	public DicStringString? GamepadKeyMap(int j)
 	{
 		int num = __p.__offset(18);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(DicStringString).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
+	public DicStringFloat? SecondaryKeyScaleMap(int j)
+	{
+		int num = __p.__offset(20);
 		if (num == 0)
 		{
 			return null;
@@ -271,35 +303,25 @@ public struct CombinationAxis : IFlatbufferObject
 
 	public Span<byte> GetMobileIconPathBytes()
 	{
-		return __p.__vector_as_span<byte>(20, 1);
+		return __p.__vector_as_span<byte>(22, 1);
 	}
 
 	public byte[] GetMobileIconPathArray()
 	{
-		return __p.__vector_as_array<byte>(20) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(22) ?? Array.Empty<byte>();
 	}
 
 	public Span<byte> GetDisplayNameBytes()
 	{
-		return __p.__vector_as_span<byte>(22, 1);
+		return __p.__vector_as_span<byte>(24, 1);
 	}
 
 	public byte[] GetDisplayNameArray()
 	{
-		return __p.__vector_as_array<byte>(22) ?? Array.Empty<byte>();
+		return __p.__vector_as_array<byte>(24) ?? Array.Empty<byte>();
 	}
 
 	public DicIntInt? KeyboardVersionMap(int j)
-	{
-		int num = __p.__offset(24);
-		if (num == 0)
-		{
-			return null;
-		}
-		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
-	}
-
-	public DicIntInt? GamepadVersionMap(int j)
 	{
 		int num = __p.__offset(26);
 		if (num == 0)
@@ -309,9 +331,19 @@ public struct CombinationAxis : IFlatbufferObject
 		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
 	}
 
-	public string BlockInput(int j)
+	public DicIntInt? GamepadVersionMap(int j)
 	{
 		int num = __p.__offset(28);
+		if (num == 0)
+		{
+			return null;
+		}
+		return default(DicIntInt).__assign(__p.__indirect(__p.__vector(num) + j * 4), __p.bb);
+	}
+
+	public string BlockInput(int j)
+	{
+		int num = __p.__offset(30);
 		if (num == 0)
 		{
 			return null;
@@ -334,6 +366,20 @@ public struct CombinationAxis : IFlatbufferObject
 			{
 				yield return text;
 			}
+		}
+	}
+
+	public int[] ExclusiveTypeList()
+	{
+		return GetExclusiveTypeListArray();
+	}
+
+	public IEnumerable<int> ExclusiveTypeListIter()
+	{
+		int length = ExclusiveTypeListLength;
+		for (int i = 0; i < length; i++)
+		{
+			yield return ExclusiveTypeList(i);
 		}
 	}
 
@@ -481,7 +527,7 @@ public struct CombinationAxis : IFlatbufferObject
 	{
 		if (GamepadKeyMapCache == null)
 		{
-			GamepadKeyMapCache = GamepadKeyMapIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			GamepadKeyMapCache = GamepadKeyMapIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -489,7 +535,7 @@ public struct CombinationAxis : IFlatbufferObject
 	{
 		if (GamepadVersionMapCache == null)
 		{
-			GamepadVersionMapCache = GamepadVersionMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			GamepadVersionMapCache = GamepadVersionMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -497,7 +543,7 @@ public struct CombinationAxis : IFlatbufferObject
 	{
 		if (KeyboardVersionMapCache == null)
 		{
-			KeyboardVersionMapCache = KeyboardVersionMapIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			KeyboardVersionMapCache = KeyboardVersionMapIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
 	}
 
@@ -505,7 +551,7 @@ public struct CombinationAxis : IFlatbufferObject
 	{
 		if (PcKeyMapCache == null)
 		{
-			PcKeyMapCache = PcKeyMapIter().ToFrozenDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
+			PcKeyMapCache = PcKeyMapIter().ToDictionary((DicStringString kvp) => kvp.Key, (DicStringString kvp) => kvp.Value);
 		}
 	}
 
@@ -513,37 +559,7 @@ public struct CombinationAxis : IFlatbufferObject
 	{
 		if (SecondaryKeyScaleMapCache == null)
 		{
-			SecondaryKeyScaleMapCache = SecondaryKeyScaleMapIter().ToFrozenDictionary((DicStringFloat kvp) => kvp.Key, (DicStringFloat kvp) => kvp.Value);
+			SecondaryKeyScaleMapCache = SecondaryKeyScaleMapIter().ToDictionary((DicStringFloat kvp) => kvp.Key, (DicStringFloat kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, string> GetGamepadKeyMapFrozenDict()
-	{
-		EnsureGamepadKeyMapCacheIfNeeded();
-		return GamepadKeyMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetGamepadVersionMapFrozenDict()
-	{
-		EnsureGamepadVersionMapCacheIfNeeded();
-		return GamepadVersionMapCache;
-	}
-
-	public FrozenDictionary<int, int> GetKeyboardVersionMapFrozenDict()
-	{
-		EnsureKeyboardVersionMapCacheIfNeeded();
-		return KeyboardVersionMapCache;
-	}
-
-	public FrozenDictionary<string, string> GetPcKeyMapFrozenDict()
-	{
-		EnsurePcKeyMapCacheIfNeeded();
-		return PcKeyMapCache;
-	}
-
-	public FrozenDictionary<string, float> GetSecondaryKeyScaleMapFrozenDict()
-	{
-		EnsureSecondaryKeyScaleMapCacheIfNeeded();
-		return SecondaryKeyScaleMapCache;
 	}
 }

@@ -13,21 +13,21 @@ public sealed class UseSkillRequest : IMessage<UseSkillRequest>, IMessage, IEqua
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CombatCommonFieldNumber = 3;
+	public const int CombatCommonFieldNumber = 2;
 
 	private CombatCommon combatCommon_;
 
-	public const int UseSkillInfoFieldNumber = 7;
+	public const int UseSkillInfoFieldNumber = 6;
 
 	private UseSkillInformation useSkillInfo_;
 
-	public const int SkillSingleIdFieldNumber = 8;
+	public const int SkillSingleIdFieldNumber = 5;
 
 	private int skillSingleId_;
 
-	public const int BattleFlagsFieldNumber = 2;
+	public const int BattleFlagsFieldNumber = 7;
 
-	private static readonly FieldCodec<int> _repeated_battleFlags_codec = FieldCodec.ForInt32(18u);
+	private static readonly FieldCodec<int> _repeated_battleFlags_codec = FieldCodec.ForInt32(58u);
 
 	private readonly RepeatedField<int> battleFlags_ = new RepeatedField<int>();
 
@@ -196,22 +196,22 @@ public sealed class UseSkillRequest : IMessage<UseSkillRequest>, IMessage, IEqua
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		battleFlags_.WriteTo(ref output, _repeated_battleFlags_codec);
 		if (combatCommon_ != null)
 		{
-			output.WriteRawTag((byte)26);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)CombatCommon);
-		}
-		if (useSkillInfo_ != null)
-		{
-			output.WriteRawTag((byte)58);
-			output.WriteMessage((IMessage)(object)UseSkillInfo);
 		}
 		if (SkillSingleId != 0)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)40);
 			output.WriteInt32(SkillSingleId);
 		}
+		if (useSkillInfo_ != null)
+		{
+			output.WriteRawTag((byte)50);
+			output.WriteMessage((IMessage)(object)UseSkillInfo);
+		}
+		battleFlags_.WriteTo(ref output, _repeated_battleFlags_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -294,26 +294,26 @@ public sealed class UseSkillRequest : IMessage<UseSkillRequest>, IMessage, IEqua
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 16u:
 			case 18u:
-				battleFlags_.AddEntriesFrom(ref input, _repeated_battleFlags_codec);
-				break;
-			case 26u:
 				if (combatCommon_ == null)
 				{
 					CombatCommon = new CombatCommon();
 				}
 				input.ReadMessage((IMessage)(object)CombatCommon);
 				break;
-			case 58u:
+			case 40u:
+				SkillSingleId = input.ReadInt32();
+				break;
+			case 50u:
 				if (useSkillInfo_ == null)
 				{
 					UseSkillInfo = new UseSkillInformation();
 				}
 				input.ReadMessage((IMessage)(object)UseSkillInfo);
 				break;
-			case 64u:
-				SkillSingleId = input.ReadInt32();
+			case 56u:
+			case 58u:
+				battleFlags_.AddEntriesFrom(ref input, _repeated_battleFlags_codec);
 				break;
 			}
 		}

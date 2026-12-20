@@ -13,5 +13,7 @@ public enum EStartupTimingStep
 	ServerSelectionViewShown,
 	ConnectGameClicked,
 	EnterGameServer,
-	HotPatchSkippedEnterGame
+	HotPatchSkippedEnterGame,
+	EarlyShaderCompileStart,
+	EarlyShaderCompileEnd
 }

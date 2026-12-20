@@ -11,11 +11,11 @@ public sealed class SyncSceneTimeNotify : IMessage<SyncSceneTimeNotify>, IMessag
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TimeInfoFieldNumber = 5;
+	public const int TimeInfoFieldNumber = 7;
 
 	private SceneTimeInfo timeInfo_;
 
-	public const int ShowUiFieldNumber = 10;
+	public const int ShowUiFieldNumber = 14;
 
 	private bool showUi_;
 
@@ -153,12 +153,12 @@ public sealed class SyncSceneTimeNotify : IMessage<SyncSceneTimeNotify>, IMessag
 	{
 		if (timeInfo_ != null)
 		{
-			output.WriteRawTag((byte)42);
+			output.WriteRawTag((byte)58);
 			output.WriteMessage((IMessage)(object)TimeInfo);
 		}
 		if (ShowUi)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteBool(ShowUi);
 		}
 		if (_unknownFields != null)
@@ -229,14 +229,14 @@ public sealed class SyncSceneTimeNotify : IMessage<SyncSceneTimeNotify>, IMessag
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 42u:
+			case 58u:
 				if (timeInfo_ == null)
 				{
 					TimeInfo = new SceneTimeInfo();
 				}
 				input.ReadMessage((IMessage)(object)TimeInfo);
 				break;
-			case 80u:
+			case 112u:
 				ShowUi = input.ReadBool();
 				break;
 			}

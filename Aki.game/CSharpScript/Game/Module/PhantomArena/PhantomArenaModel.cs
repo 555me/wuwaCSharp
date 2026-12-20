@@ -400,7 +400,7 @@ public class PhantomArenaModel : ModelBase
 				buffer[0] = ("deckConfigId", deckConfigId);
 				buffer[1] = ("cardId", cardId);
 				buffer[2] = ("result", eAddCardResult);
-				instance.Error((ELogModule)269, (ELogAuthor)44, "从配置表中创建卡组时，添加卡牌失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)272, (ELogAuthor)44, "从配置表中创建卡组时，添加卡牌失败", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		return deckInfo;
@@ -710,7 +710,7 @@ public class PhantomArenaModel : ModelBase
 			PhantomBattleGym value = phantomBattleGymConfigByLevel.Value;
 			if (value.IfRepeat && challengeIdListByGymLevel.Count != 2)
 			{
-				Log.Instance.Error((ELogModule)269, (ELogAuthor)76, "错误的复刷道馆难度数量", new ReadOnlySpan<(string, object)>(("配置数量", (object)challengeIdListByGymLevel.Count)));
+				Log.Instance.Error((ELogModule)272, (ELogAuthor)76, "错误的复刷道馆难度数量", new ReadOnlySpan<(string, object)>(("配置数量", (object)challengeIdListByGymLevel.Count)));
 			}
 		}
 		List<GymChallengeData> list = new List<GymChallengeData>();
@@ -811,7 +811,7 @@ public class PhantomArenaModel : ModelBase
 		PhantomBattleActivity value = new Nullable(PhantomArenaConfig.Instance.GetPhantomBattleActivityConfig(phantomBattleChallenge.ActivityId)).Value;
 		if (!value.FuncOpenChallenge().TryGetValue(challengeId, out var value2))
 		{
-			Log.Instance.Info((ELogModule)269, (ELogAuthor)88, "复刷挑战未配置功能开关", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
+			Log.Instance.Info((ELogModule)272, (ELogAuthor)88, "复刷挑战未配置功能开关", new ReadOnlySpan<(string, object)>(("ChallengeId", (object)challengeId)));
 			return false;
 		}
 		return FunctionModel.Instance.IsOpen(value2);

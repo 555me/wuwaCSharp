@@ -21,11 +21,6 @@ public struct IVisualNovelActivityActionConfigBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IVisualNovelActivityActionConfigBase GetRootAsIVisualNovelActivityActionConfigBase(ByteBuffer _bb)
 	{
 		return GetRootAsIVisualNovelActivityActionConfigBase(_bb, default);
@@ -47,53 +42,5 @@ public struct IVisualNovelActivityActionConfigBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IVisualNovelActivityActionConfigBase> CreateIVisualNovelActivityActionConfigBase(FlatBufferBuilder builder, EVisualNovelSubType Type = EVisualNovelSubType.SolarSchool)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIVisualNovelActivityActionConfigBase(builder);
-	}
-
-	public static void StartIVisualNovelActivityActionConfigBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EVisualNovelSubType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IVisualNovelActivityActionConfigBase> EndIVisualNovelActivityActionConfigBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IVisualNovelActivityActionConfigBase>(builder.EndTable());
-	}
-
-	public IVisualNovelActivityActionConfigBaseT UnPack()
-	{
-		IVisualNovelActivityActionConfigBaseT visualNovelActivityActionConfigBaseT = new IVisualNovelActivityActionConfigBaseT();
-		UnPackTo(visualNovelActivityActionConfigBaseT);
-		return visualNovelActivityActionConfigBaseT;
-	}
-
-	public void UnPackTo(IVisualNovelActivityActionConfigBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IVisualNovelActivityActionConfigBase> Pack(FlatBufferBuilder builder, IVisualNovelActivityActionConfigBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIVisualNovelActivityActionConfigBase(builder, _o.Type);
 	}
 }

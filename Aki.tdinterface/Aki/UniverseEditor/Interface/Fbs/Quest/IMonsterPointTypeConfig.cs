@@ -35,11 +35,6 @@ public struct IMonsterPointTypeConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterPointTypeConfig GetRootAsIMonsterPointTypeConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterPointTypeConfig(_bb, default);
@@ -61,60 +56,5 @@ public struct IMonsterPointTypeConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterPointTypeConfig> CreateIMonsterPointTypeConfig(FlatBufferBuilder builder, EMonsterMatchType MonsterType = EMonsterMatchType.Normal, int Point = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddPoint(builder, Point);
-		AddMonsterType(builder, MonsterType);
-		return EndIMonsterPointTypeConfig(builder);
-	}
-
-	public static void StartIMonsterPointTypeConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddMonsterType(FlatBufferBuilder builder, EMonsterMatchType monsterType)
-	{
-		builder.AddByte(0, (byte)monsterType, (byte)0);
-	}
-
-	public static void AddPoint(FlatBufferBuilder builder, int point)
-	{
-		builder.AddInt(1, point, 0);
-	}
-
-	public static Offset<IMonsterPointTypeConfig> EndIMonsterPointTypeConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterPointTypeConfig>(builder.EndTable());
-	}
-
-	public IMonsterPointTypeConfigT UnPack()
-	{
-		IMonsterPointTypeConfigT monsterPointTypeConfigT = new IMonsterPointTypeConfigT();
-		UnPackTo(monsterPointTypeConfigT);
-		return monsterPointTypeConfigT;
-	}
-
-	public void UnPackTo(IMonsterPointTypeConfigT _o)
-	{
-		_o.MonsterType = MonsterType;
-		_o.Point = Point;
-	}
-
-	public static Offset<IMonsterPointTypeConfig> Pack(FlatBufferBuilder builder, IMonsterPointTypeConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterPointTypeConfig(builder, _o.MonsterType, _o.Point);
 	}
 }

@@ -34,11 +34,6 @@ public struct IHonamiStoryCorruptedChestConfirmBox : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IHonamiStoryCorruptedChestConfirmBox GetRootAsIHonamiStoryCorruptedChestConfirmBox(ByteBuffer _bb)
 	{
 		return GetRootAsIHonamiStoryCorruptedChestConfirmBox(_bb, default);
@@ -60,60 +55,5 @@ public struct IHonamiStoryCorruptedChestConfirmBox : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IHonamiStoryCorruptedChestConfirmBox> CreateIHonamiStoryCorruptedChestConfirmBox(FlatBufferBuilder builder, EInteractionConfirmBoxType Type = EInteractionConfirmBoxType.Common, int Id = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddId(builder, Id);
-		AddType(builder, Type);
-		return EndIHonamiStoryCorruptedChestConfirmBox(builder);
-	}
-
-	public static void StartIHonamiStoryCorruptedChestConfirmBox(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EInteractionConfirmBoxType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddId(FlatBufferBuilder builder, int id)
-	{
-		builder.AddInt(1, id, 0);
-	}
-
-	public static Offset<IHonamiStoryCorruptedChestConfirmBox> EndIHonamiStoryCorruptedChestConfirmBox(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IHonamiStoryCorruptedChestConfirmBox>(builder.EndTable());
-	}
-
-	public IHonamiStoryCorruptedChestConfirmBoxT UnPack()
-	{
-		IHonamiStoryCorruptedChestConfirmBoxT honamiStoryCorruptedChestConfirmBoxT = new IHonamiStoryCorruptedChestConfirmBoxT();
-		UnPackTo(honamiStoryCorruptedChestConfirmBoxT);
-		return honamiStoryCorruptedChestConfirmBoxT;
-	}
-
-	public void UnPackTo(IHonamiStoryCorruptedChestConfirmBoxT _o)
-	{
-		_o.Type = Type;
-		_o.Id = Id;
-	}
-
-	public static Offset<IHonamiStoryCorruptedChestConfirmBox> Pack(FlatBufferBuilder builder, IHonamiStoryCorruptedChestConfirmBoxT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIHonamiStoryCorruptedChestConfirmBox(builder, _o.Type, _o.Id);
 	}
 }

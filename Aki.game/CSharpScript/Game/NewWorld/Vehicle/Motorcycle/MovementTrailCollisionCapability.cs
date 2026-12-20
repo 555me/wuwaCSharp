@@ -95,7 +95,7 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 		UKuroTrailCollisionAsset? kuroTrailCollisionAsset = KuroTrailCollisionAsset;
 		if (kuroTrailCollisionAsset == null || !((UnrealObject)kuroTrailCollisionAsset).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision 没有配置KuroTrailCollisionAsset", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision 没有配置KuroTrailCollisionAsset", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		BoxPool = new Pool<BoxComponentProxy>(KuroTrailCollisionAsset.MaxSegments, (Func<BoxComponentProxy>)(() =>
@@ -161,11 +161,11 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 		UKuroTrailCollisionAsset? kuroTrailCollisionAsset = KuroTrailCollisionAsset;
 		if (kuroTrailCollisionAsset == null || !((UnrealObject)kuroTrailCollisionAsset).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision SpawnOrExtendSegment KuroTrailCollisionAsset 无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision SpawnOrExtendSegment KuroTrailCollisionAsset 无效", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (Segments == null || BoxPool == null)
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision SpawnOrExtendSegment Segments 或BoxPool 无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision SpawnOrExtendSegment Segments 或BoxPool 无效", default(ReadOnlySpan<(string, object)>));
 		}
 		else
 		{
@@ -212,19 +212,19 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 		//IL_0189: Unknown result type (might be due to invalid IL or missing references)
 		if (box == null || !((UnrealObject)box).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision UpdateBoxSegment Box无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision UpdateBoxSegment Box无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		end.Subtraction(start, MathUtils.Instance.CommonTempVector);
 		double length = MathUtils.Instance.CommonTempVector.Size();
 		if (!MathUtils.Instance.CommonTempVector.Normalize(9.99999993922529E-09))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision UpdateBoxSegment dir 无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision UpdateBoxSegment dir 无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (!normal.Normalize(9.99999993922529E-09))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision UpdateBoxSegment normal 无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision UpdateBoxSegment normal 无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		start.Addition(end, MathUtils.Instance.CommonTempVector2);
@@ -233,7 +233,7 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 		MathUtils.Instance.CommonTempVector.Subtraction(normal.Multiply(MathUtils.Instance.CommonTempVector.DotProduct(normal), Vector.Create()), val);
 		if (!val.Normalize(9.99999993922529E-09))
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision UpdateBoxSegment 水面法线和移动方向平行", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision UpdateBoxSegment 水面法线和移动方向平行", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		Vector.CrossProduct(normal, val, MathUtils.Instance.CommonTempVector);
@@ -262,7 +262,7 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision UpdateBoxShapeAndCollision Box或者KuroTrailCollisionAsset无效", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision UpdateBoxShapeAndCollision Box或者KuroTrailCollisionAsset无效", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private bool Recycle(TrailSegment segment)
@@ -270,7 +270,7 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 		//IL_00ea: Unknown result type (might be due to invalid IL or missing references)
 		if (SundryModel.Instance.GetModuleDebugLevel("MovementTrailCollision") > 0)
 		{
-			Log.Instance.Info((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision Recycle", new ReadOnlySpan<(string, object)>(("segment", (object)segment)));
+			Log.Instance.Info((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision Recycle", new ReadOnlySpan<(string, object)>(("segment", (object)segment)));
 		}
 		BoxComponentProxy? box = segment.Box;
 		if (box != null)
@@ -315,12 +315,12 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("segment", trailSegment);
 					buffer[1] = ("segments", Segments);
-					instance.Info((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision SpawnSegment", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Info((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision SpawnSegment", (ReadOnlySpan<(string, object)>)buffer);
 				}
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision SpawnSegment BoxComponent无效", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision SpawnSegment BoxComponent无效", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void ApplyCollisionSetup(UBoxComponent box)
@@ -358,7 +358,7 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 				return;
 			}
 		}
-		Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision ApplyCollisionSetup Box或者KuroTrailCollisionAsset无效", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision ApplyCollisionSetup Box或者KuroTrailCollisionAsset无效", default(ReadOnlySpan<(string, object)>));
 	}
 
 	private void TrimByTTL(float nowMilliseconds)
@@ -416,7 +416,7 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 				{
 					if (SundryModel.Instance.GetModuleDebugLevel("MovementTrailCollision") > 0)
 					{
-						Log.Instance.Info((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision TrimByTTL", new ReadOnlySpan<(string, object)>(("segment", (object)segment)));
+						Log.Instance.Info((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision TrimByTTL", new ReadOnlySpan<(string, object)>(("segment", (object)segment)));
 						UKismetSystemLibrary.DrawDebugBox((UObject)(object)Owner, ((USceneComponent)segment.Box.BoxComponent).K2_GetComponentLocation(), segment.Box.BoxComponent.BoxExtent, ColorUtils.LinearGreen, ((USceneComponent)segment.Box.BoxComponent).K2_GetComponentRotation(), 0f, 0f);
 					}
 					MathUtils.Instance.CommonTempVector2.DeepCopy(segment.End);
@@ -449,7 +449,7 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 	{
 		HaveLast = false;
 		DetectingWater = true;
-		Log.Instance.Info((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision OnWaterDetectedStart", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision OnWaterDetectedStart", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public override void OnWaterDetectedEnd()
@@ -460,11 +460,11 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
 		if (!DetectingWater)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)73, "检查BroadcastWaterDetectedTick逻辑，未调用Start就开始End", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)73, "检查BroadcastWaterDetectedTick逻辑，未调用Start就开始End", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		DetectingWater = false;
-		Log.Instance.Info((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision OnWaterDetectedEnd", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision OnWaterDetectedEnd", default(ReadOnlySpan<(string, object)>));
 		AActor? invoker = Invoker;
 		UMaterialParameterCollection? globalShaderParameters = RenderDataManager.Instance.GetGlobalShaderParameters();
 		FName val = iceRiderPositionName;
@@ -477,19 +477,19 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 		//IL_011f: Unknown result type (might be due to invalid IL or missing references)
 		if (!DetectingWater)
 		{
-			Log.Instance.Warn((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision 检查BroadcastWaterDetectedTick逻辑，未调用Start就开始Tick", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision 检查BroadcastWaterDetectedTick逻辑，未调用Start就开始Tick", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		UKuroTrailCollisionAsset? kuroTrailCollisionAsset = KuroTrailCollisionAsset;
 		if (kuroTrailCollisionAsset == null || !((UnrealObject)kuroTrailCollisionAsset).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision HandleWaterDetectedTick KuroTrailCollisionAsset无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision HandleWaterDetectedTick KuroTrailCollisionAsset无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AActor? invoker = Invoker;
 		if (invoker == null || !((UnrealObject)invoker).IsValid())
 		{
-			Log.Instance.Error((ELogModule)83, (ELogAuthor)73, "MovementTrailCollision HandleWaterDetectedTick Invoker无效", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)85, (ELogAuthor)73, "MovementTrailCollision HandleWaterDetectedTick Invoker无效", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (SundryModel.Instance.GetModuleDebugLevel("MovementTrailCollision") > 0)
@@ -498,7 +498,7 @@ public class MovementTrailCollisionCapability : WaterDetectedCapability
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("location", location);
 			buffer[1] = ("normal", normal);
-			instance.Info((ELogModule)83, (ELogAuthor)73, "OnWaterDetectedTick", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)85, (ELogAuthor)73, "OnWaterDetectedTick", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		CurPos.DeepCopy(location);
 		if (!HaveLast)

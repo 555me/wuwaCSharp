@@ -64,7 +64,7 @@ public class MapRogueController : UiControllerBase
 						_003CgameInfo_003E5__2.IsEnd = true;
 					}
 					RogueResInstResultRequest val = RogueResInstResultRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)22518, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)15956, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -82,7 +82,7 @@ public class MapRogueController : UiControllerBase
 				RogueResInstResultResponse val3 = (RogueResInstResultResponse)val2.GetResult();
 				if ((int)val3.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)28357);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrorCode, (EResponseMessageId)29426);
 					if (_003CgameInfo_003E5__2 != null)
 					{
 						_003CgameInfo_003E5__2.IsEnd = false;
@@ -139,24 +139,24 @@ public class MapRogueController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)29300, (Action<IMessage, CallbackStatus>)OnRogueResOpDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)25331, (Action<IMessage, CallbackStatus>)OnRogueResInstGlobalDataNotify);
-		Net.Instance.Register((ENotifyMessageId)28389, (Action<IMessage, CallbackStatus>)OnRogueResGridDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)26318, (Action<IMessage, CallbackStatus>)OnRogueResMoodUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)23230, (Action<IMessage, CallbackStatus>)OnRogueResPlayerStatusUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)18322, (Action<IMessage, CallbackStatus>)OnRogueResTeamLevelUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)19251, (Action<IMessage, CallbackStatus>)OnRogueResMoodRangeUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19351, (Action<IMessage, CallbackStatus>)OnRogueResOpDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22232, (Action<IMessage, CallbackStatus>)OnRogueResInstGlobalDataNotify);
+		Net.Instance.Register((ENotifyMessageId)28926, (Action<IMessage, CallbackStatus>)OnRogueResGridDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)22392, (Action<IMessage, CallbackStatus>)OnRogueResMoodUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)29514, (Action<IMessage, CallbackStatus>)OnRogueResPlayerStatusUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24806, (Action<IMessage, CallbackStatus>)OnRogueResTeamLevelUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)15474, (Action<IMessage, CallbackStatus>)OnRogueResMoodRangeUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)29300);
-		Net.Instance.UnRegister((ENotifyMessageId)25331);
-		Net.Instance.UnRegister((ENotifyMessageId)28389);
-		Net.Instance.UnRegister((ENotifyMessageId)26318);
-		Net.Instance.UnRegister((ENotifyMessageId)23230);
-		Net.Instance.UnRegister((ENotifyMessageId)18322);
-		Net.Instance.UnRegister((ENotifyMessageId)19251);
+		Net.Instance.UnRegister((ENotifyMessageId)19351);
+		Net.Instance.UnRegister((ENotifyMessageId)22232);
+		Net.Instance.UnRegister((ENotifyMessageId)28926);
+		Net.Instance.UnRegister((ENotifyMessageId)22392);
+		Net.Instance.UnRegister((ENotifyMessageId)29514);
+		Net.Instance.UnRegister((ENotifyMessageId)24806);
+		Net.Instance.UnRegister((ENotifyMessageId)15474);
 	}
 
 	protected override void OnAddEvents()
@@ -357,7 +357,7 @@ public class MapRogueController : UiControllerBase
 	public void RequestBackToMap(Action<bool>? callback = null)
 	{
 		RogueResGridEventRequest val = RogueResGridEventRequest.Create();
-		Net.Instance.Call((ERequestMessageId)16464, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21410, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -370,7 +370,7 @@ public class MapRogueController : UiControllerBase
 			}
 			else if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)28230);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)16005);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -418,7 +418,7 @@ public class MapRogueController : UiControllerBase
 		MoveOp val2 = MoveOp.Create();
 		val2.Paths.AddRange((IEnumerable<int>)pathList);
 		val.MoveOp = val2;
-		Net.Instance.Call((ERequestMessageId)26615, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)21898, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -431,7 +431,7 @@ public class MapRogueController : UiControllerBase
 			}
 			else if ((int)val3.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)15952);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val3.ErrCode, (EResponseMessageId)15078);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -446,7 +446,7 @@ public class MapRogueController : UiControllerBase
 		RogueResOpDoneRequest val = RogueResOpDoneRequest.Create();
 		val.IncId = incId;
 		val.ClientSelectId = clientId;
-		Net.Instance.Call((ERequestMessageId)27894, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22248, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -461,7 +461,7 @@ public class MapRogueController : UiControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)16584);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)17798);
 					callback?.Invoke(obj: false);
 				}
 				callback?.Invoke(obj: true);
@@ -475,7 +475,7 @@ public class MapRogueController : UiControllerBase
 		RogueResOpDoneRequest val = RogueResOpDoneRequest.Create();
 		val.IncId = incId;
 		val.ClientSelectIds.AddRange((IEnumerable<int>)clientIds);
-		Net.Instance.Call((ERequestMessageId)27894, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)22248, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -490,7 +490,7 @@ public class MapRogueController : UiControllerBase
 			{
 				if ((int)val2.ErrCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)16584);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, (EResponseMessageId)17798);
 					callback?.Invoke(obj: false);
 				}
 				callback?.Invoke(obj: true);

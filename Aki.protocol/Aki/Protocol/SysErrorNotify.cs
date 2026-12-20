@@ -13,13 +13,13 @@ public sealed class SysErrorNotify : IMessage<SysErrorNotify>, IMessage, IEquata
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 12;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 6;
+	public const int ErrorParamsFieldNumber = 12;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(50u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(98u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
@@ -142,12 +142,12 @@ public sealed class SysErrorNotify : IMessage<SysErrorNotify>, IMessage, IEquata
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
+		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,11 +205,11 @@ public sealed class SysErrorNotify : IMessage<SysErrorNotify>, IMessage, IEquata
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 50u:
-				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
-				break;
-			case 96u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
+				break;
+			case 98u:
+				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
 				break;
 			}
 		}

@@ -9,5 +9,6 @@ public enum ECharPositionState
 	RailSlide,
 	Floating,
 	MechAllTerrain,
-	FlowerAllTerrain
+	FlowerAllTerrain,
+	BudClimbing
 }

@@ -11,7 +11,7 @@ public sealed class PhantomBattleAreaSkillCdNotify : IMessage<PhantomBattleAreaS
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CdFieldNumber = 15;
+	public const int CdFieldNumber = 1;
 
 	private int cd_;
 
@@ -126,7 +126,7 @@ public sealed class PhantomBattleAreaSkillCdNotify : IMessage<PhantomBattleAreaS
 	{
 		if (Cd != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)8);
 			output.WriteInt32(Cd);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class PhantomBattleAreaSkillCdNotify : IMessage<PhantomBattleAreaS
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 8)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

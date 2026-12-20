@@ -15,6 +15,10 @@ public enum ELevelListener
 	ConditionCheckGameplayTag,
 	ConditionCheckEntityPerformanceType,
 	ConditionCheckIsInDollGrabGamePlay,
+	ConditionCheckIsInDartGameplay,
 	ConditionCheckElementalWaterBoxStagnationSeq,
-	ConditionCheckIsTargetHoldElementalBox
+	ConditionCheckIsTargetHoldElementalBox,
+	ConditionCheckIsInFrequencyManifest,
+	ConditionCheckPreloadComplete,
+	ConditionCheckIsInRideFlyingCarGameplay
 }

@@ -11,5 +11,7 @@ public enum LivingStatus
 	[OriginalName("Init")]
 	Init,
 	[OriginalName("Dying")]
-	Dying
+	Dying,
+	[OriginalName("LossDying")]
+	LossDying
 }

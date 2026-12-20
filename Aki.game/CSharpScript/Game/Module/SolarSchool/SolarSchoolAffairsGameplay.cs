@@ -44,7 +44,7 @@ public sealed class SolarSchoolAffairsGameplay : SolarSchoolGameplayBase, ISolar
 					buffer[0] = ("ActionId", ActionId);
 					buffer[1] = ("key", current.Key);
 					buffer[2] = ("value", current.Value);
-					instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Affairs] 政务Action参数违法", (ReadOnlySpan<(string, object)>)buffer);
+					instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Affairs] 政务Action参数违法", (ReadOnlySpan<(string, object)>)buffer);
 				}
 			}
 		}
@@ -99,7 +99,7 @@ public sealed class SolarSchoolAffairsGameplay : SolarSchoolGameplayBase, ISolar
 		Nullable affairs = SolarSchoolConfig.Instance.GetAffairs(num);
 		if (!affairs.HasValue)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Affairs] 政务表缺行，跳过该政务", new ReadOnlySpan<(string, object)>(("affairsId", (object)num)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Affairs] 政务表缺行，跳过该政务", new ReadOnlySpan<(string, object)>(("affairsId", (object)num)));
 			AdvanceOrFinish();
 			return;
 		}
@@ -120,7 +120,7 @@ public sealed class SolarSchoolAffairsGameplay : SolarSchoolGameplayBase, ISolar
 			ref(string, object) reference = ref buffer[1];
 			value = affairs.Value;
 			reference = ("optionGroupId", value.OptionGroupId);
-			instance2.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Affairs] 政务选项组为空，跳过该政务", (ReadOnlySpan<(string, object)>)buffer);
+			instance2.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Affairs] 政务选项组为空，跳过该政务", (ReadOnlySpan<(string, object)>)buffer);
 			AdvanceOrFinish();
 		}
 		else

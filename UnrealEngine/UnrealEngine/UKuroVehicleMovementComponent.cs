@@ -8,7 +8,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroVehicle.KuroVehicleMovementComponent")]
-[UnrealStructLayout(3488, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3488)]
+[UnrealStructLayout(3520, 16, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 3520)]
 public class UKuroVehicleMovementComponent : UPawnMovementComponent, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroVehicle.KuroVehicleMovementComponent";

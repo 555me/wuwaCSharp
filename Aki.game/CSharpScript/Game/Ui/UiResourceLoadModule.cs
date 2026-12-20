@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnrealEngine;
 
@@ -20,11 +21,12 @@ public class UiResourceLoadModule
 		}
 	}
 
-	protected void SetResourceId(UObject obj, int resourceId)
+	protected void SetResourceId(UObject obj, int resourceId, Action<int>? cancelLoad = null)
 	{
 		if (ResourceHandleMap.TryGetValue(obj, out UiResourceHandle value))
 		{
 			value.ResourceId = resourceId;
+			value.CancelLoad = cancelLoad ?? new Action<int>(ResourceSystem.Instance.CancelAsyncLoad);
 		}
 	}
 

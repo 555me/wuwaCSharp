@@ -5,23 +5,13 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.Util;
 
-public abstract class GridProxyAbstract<TData> : UiPanelBase, IGridProxy<TData>
+public abstract class GridProxyAbstract : UiPanelBase, IGridProxy
 {
-	public IScrollViewDelegate<IGridProxy<TData>, TData>? ScrollViewDelegate { get; set; }
+	public IScrollViewDelegate? ScrollViewDelegate { get; set; }
 
 	public int GridIndex { get; set; }
 
 	public int DisplayIndex { get; set; }
-
-	public virtual void Refresh(TData data, bool isSelected, int gridIndex)
-	{
-		throw new NotImplementedException("GridProxyAbstract 必须在子类中实现 Refresh");
-	}
-
-	public virtual UniTask RefreshAsync(TData data, bool isSelected, int gridIndex)
-	{
-		throw new NotImplementedException("GridProxyAbstract 必须在子类中实现 RefreshAsync");
-	}
 
 	public virtual void Clear()
 	{
@@ -50,6 +40,18 @@ public abstract class GridProxyAbstract<TData> : UiPanelBase, IGridProxy<TData>
 	{
 		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
 		return CreateByActorAsync(actor, null, false);
+	}
+}
+public abstract class GridProxyAbstract<TData> : GridProxyAbstract, IGridProxy<TData>, IGridProxy
+{
+	public virtual void Refresh(TData data, bool isSelected, int gridIndex)
+	{
+		throw new NotImplementedException("GridProxyAbstract 必须在子类中实现 Refresh");
+	}
+
+	public virtual UniTask RefreshAsync(TData data, bool isSelected, int gridIndex)
+	{
+		throw new NotImplementedException("GridProxyAbstract 必须在子类中实现 RefreshAsync");
 	}
 
 	public virtual object GetKey(TData data, int displayIndex)

@@ -34,11 +34,6 @@ public struct IAutoConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IAutoConfig GetRootAsIAutoConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIAutoConfig(_bb, default);
@@ -60,60 +55,5 @@ public struct IAutoConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IAutoConfig> CreateIAutoConfig(FlatBufferBuilder builder, bool IsCircle = false, int Interval = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddInterval(builder, Interval);
-		AddIsCircle(builder, IsCircle);
-		return EndIAutoConfig(builder);
-	}
-
-	public static void StartIAutoConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddIsCircle(FlatBufferBuilder builder, bool isCircle)
-	{
-		builder.AddBool(0, isCircle, false);
-	}
-
-	public static void AddInterval(FlatBufferBuilder builder, int interval)
-	{
-		builder.AddInt(1, interval, 0);
-	}
-
-	public static Offset<IAutoConfig> EndIAutoConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IAutoConfig>(builder.EndTable());
-	}
-
-	public IAutoConfigT UnPack()
-	{
-		IAutoConfigT autoConfigT = new IAutoConfigT();
-		UnPackTo(autoConfigT);
-		return autoConfigT;
-	}
-
-	public void UnPackTo(IAutoConfigT _o)
-	{
-		_o.IsCircle = IsCircle;
-		_o.Interval = Interval;
-	}
-
-	public static Offset<IAutoConfig> Pack(FlatBufferBuilder builder, IAutoConfigT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIAutoConfig(builder, _o.IsCircle, _o.Interval);
 	}
 }

@@ -189,7 +189,7 @@ public class DropCatchGameplayDropItem : IDropItemInstance
 					}
 					goto IL_0205;
 				}
-				Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "ItemConfig is null", new ReadOnlySpan<(string, object)>(("ItemId", (object)dropCatchGameplayDropItem.ItemId)));
+				Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "ItemConfig is null", new ReadOnlySpan<(string, object)>(("ItemId", (object)dropCatchGameplayDropItem.ItemId)));
 				goto end_IL_000e;
 				IL_01fe:
 				val.GetResult();
@@ -211,7 +211,7 @@ public class DropCatchGameplayDropItem : IDropItemInstance
 				{
 					Log instance = Log.Instance;
 					value = _003CitemConfig_003E5__2.Value;
-					instance.Error((ELogModule)324, (ELogAuthor)88, "GetDropItemLayer is null", new ReadOnlySpan<(string, object)>(("Priority", (object)value.Priority)));
+					instance.Error((ELogModule)327, (ELogAuthor)88, "GetDropItemLayer is null", new ReadOnlySpan<(string, object)>(("Priority", (object)value.Priority)));
 				}
 				else
 				{
@@ -361,7 +361,7 @@ public class DropCatchGameplayDropItem : IDropItemInstance
 		IRoleInstance role = Context.GetGameplayRoleMgr().GetRole();
 		if (role == null)
 		{
-			Log.Instance.Error((ELogModule)324, (ELogAuthor)88, "Role is null", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "Role is null", default(ReadOnlySpan<(string, object)>));
 		}
 		else if (ItemBounds.Bottom <= role.GetBowlBounds().Top)
 		{
@@ -395,7 +395,7 @@ public class DropCatchGameplayDropItem : IDropItemInstance
 		buffer[0] = ("ItemId", ItemId);
 		buffer[1] = ("InstanceId", InstanceId);
 		buffer[2] = ("RoleId", role.GetRoleId());
-		instance.Info((ELogModule)324, (ELogAuthor)88, "道具与角色碰撞", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)327, (ELogAuthor)88, "道具与角色碰撞", (ReadOnlySpan<(string, object)>)buffer);
 		if (ItemEffectType == EDropCatchDropItemEffectType.Negative)
 		{
 			if (role.IsInShield())

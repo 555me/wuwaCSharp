@@ -20,7 +20,7 @@ public class GenericPromptController : UiControllerBase
 		Nullable promptInfoByRawId = GenericPromptConfig.Instance.GetPromptInfoByRawId(promptId);
 		if (!promptInfoByRawId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)100, (ELogAuthor)10, "配置不存在，请检查\"t.通用提示.xlsx\"", new ReadOnlySpan<(string, object)>(("Id", (object)promptId)));
+			Log.Instance.Error((ELogModule)102, (ELogAuthor)10, "配置不存在，请检查\"t.通用提示.xlsx\"", new ReadOnlySpan<(string, object)>(("Id", (object)promptId)));
 			return;
 		}
 		TableTextArgNew promptMainTextObjByRawId = GenericPromptConfig.Instance.GetPromptMainTextObjByRawId(promptId);
@@ -35,7 +35,7 @@ public class GenericPromptController : UiControllerBase
 		Nullable promptInfoByRawId = GenericPromptConfig.Instance.GetPromptInfoByRawId(promptId);
 		if (!promptInfoByRawId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)100, (ELogAuthor)10, "配置不存在，请检查\"t.通用提示.xlsx\"", new ReadOnlySpan<(string, object)>(("Id", (object)promptId)));
+			Log.Instance.Error((ELogModule)102, (ELogAuthor)10, "配置不存在，请检查\"t.通用提示.xlsx\"", new ReadOnlySpan<(string, object)>(("Id", (object)promptId)));
 			return;
 		}
 		TableTextArgNew promptMainTextObjByRawId = GenericPromptConfig.Instance.GetPromptMainTextObjByRawId(promptId);
@@ -70,7 +70,7 @@ public class GenericPromptController : UiControllerBase
 		}
 		else if (!GenericPromptDefine.genericPromptView.TryGetValue((int)typeId, out value))
 		{
-			Log.Instance.Error((ELogModule)100, (ELogAuthor)75, "genericPromptView 缺少映射", new ReadOnlySpan<(string, object)>(("TypeId", (object)(int)typeId)));
+			Log.Instance.Error((ELogModule)102, (ELogAuthor)75, "genericPromptView 缺少映射", new ReadOnlySpan<(string, object)>(("TypeId", (object)(int)typeId)));
 		}
 		else if (inPlot)
 		{
@@ -91,7 +91,7 @@ public class GenericPromptController : UiControllerBase
 		Nullable promptInfoByRawId = GenericPromptConfig.Instance.GetPromptInfoByRawId(promptId);
 		if (!promptInfoByRawId.HasValue)
 		{
-			Log.Instance.Error((ELogModule)100, (ELogAuthor)10, "配置不存在，请检查\"t.通用提示.xlsx\"", new ReadOnlySpan<(string, object)>(("Id", (object)promptId)));
+			Log.Instance.Error((ELogModule)102, (ELogAuthor)10, "配置不存在，请检查\"t.通用提示.xlsx\"", new ReadOnlySpan<(string, object)>(("Id", (object)promptId)));
 			return null;
 		}
 		IReadOnlyDictionary<int, EUiViewName> genericPromptView = GenericPromptDefine.genericPromptView;
@@ -101,7 +101,7 @@ public class GenericPromptController : UiControllerBase
 			Log instance = Log.Instance;
 			value = promptInfoByRawId.Value;
 			(string, object) reference = ("TypeId", value.TypeId);
-			instance.Error((ELogModule)100, (ELogAuthor)75, "genericPromptView 缺少映射", new ReadOnlySpan<(string, object)>(in reference));
+			instance.Error((ELogModule)102, (ELogAuthor)75, "genericPromptView 缺少映射", new ReadOnlySpan<(string, object)>(in reference));
 			return null;
 		}
 		return value2;

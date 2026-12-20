@@ -293,11 +293,27 @@ public class BeamCastComponent : IComponentBase
 		}
 	}
 
+	public virtual List<int>? SupportPortalDeliver
+	{
+		get
+		{
+			if (FbInstance != null)
+			{
+				return FbInstance.SupportPortalDeliver;
+			}
+			return PocoInterface?.SupportPortalDeliver;
+		}
+		set
+		{
+			GetOrCreatePoco().SupportPortalDeliver = value;
+		}
+	}
+
 	private BeamCastComponent_SetValue GetOrCreatePoco()
 	{
 		if (FbInstance != null)
 		{
-			throw new InvalidOperationException("BeamCastComponent 已绑定 FbInstance（Fb-backed 只读），不允许 set 写入 PocoInterface");
+			throw new InvalidOperationException("已绑定FbInstance，不允许set");
 		}
 		return PocoInterface ?? (PocoInterface = new BeamCastComponent_SetValue());
 	}
@@ -342,7 +358,8 @@ public class BeamCastComponent : IComponentBase
 			IgnoreMonsterCollision = IgnoreMonsterCollision,
 			BeamLayout = BeamLayout,
 			TriggerActions = TriggerActions,
-			DisableDynamicRange = DisableDynamicRange
+			DisableDynamicRange = DisableDynamicRange,
+			SupportPortalDeliver = SupportPortalDeliver
 		};
 	}
 }

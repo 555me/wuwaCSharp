@@ -11,7 +11,7 @@ public sealed class SurvivorsTalentLevelUpRequest : IMessage<SurvivorsTalentLeve
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkillIdFieldNumber = 13;
+	public const int SkillIdFieldNumber = 12;
 
 	private int skillId_;
 
@@ -126,7 +126,7 @@ public sealed class SurvivorsTalentLevelUpRequest : IMessage<SurvivorsTalentLeve
 	{
 		if (SkillId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(SkillId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class SurvivorsTalentLevelUpRequest : IMessage<SurvivorsTalentLeve
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

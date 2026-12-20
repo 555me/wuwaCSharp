@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using Aki.Config;
@@ -303,7 +302,7 @@ public class MotorFightTalentTreeView(UiViewInfo info) : UiViewBase(info)
 					new SingleText
 					{
 						TextId = TalentData.Desc,
-						Params = TalentData.DescParams.ToArray()
+						Params = NoLinq.ToArray<string>((IEnumerable<string>)TalentData.DescParams)
 					}
 				}
 			};

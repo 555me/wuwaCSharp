@@ -6,7 +6,7 @@ using UnrealEngine.Utils;
 namespace UnrealEngine;
 
 [UnrealObjectPath("/Script/KuroGameplay.EffectModelNiagara")]
-[UnrealStructLayout(2600, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2600)]
+[UnrealStructLayout(2640, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 2640)]
 public class UEffectModelNiagara : UEffectModelBase, IUnrealUObject, IUnrealObject
 {
 	public new const string __ObjectPath = "/Script/KuroGameplay.EffectModelNiagara";
@@ -48,6 +48,14 @@ public class UEffectModelNiagara : UEffectModelBase, IUnrealUObject, IUnrealObje
 	internal static int __PropertyOffset_DeactivateOnStop;
 
 	internal static int __PropertyOffset_ReceiveDecal;
+
+	internal static int __PropertyOffset_bRenderCustomDepth;
+
+	internal static int __PropertyOffset_CustomDepthStencilValue;
+
+	internal static int __PropertyOffset_bRenderMobileSceneCustomDepth;
+
+	internal static int __PropertyOffset_MobileSceneCustomDepthStencilValue;
 
 	internal static int __PropertyOffset_TranslucencySortPriority;
 
@@ -201,6 +209,54 @@ public class UEffectModelNiagara : UEffectModelBase, IUnrealUObject, IUnrealObje
 		set
 		{
 			*(bool*)(NativePtr + __PropertyOffset_ReceiveDecal) = value;
+		}
+	}
+
+	public unsafe bool bRenderCustomDepth
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bRenderCustomDepth);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bRenderCustomDepth) = value;
+		}
+	}
+
+	public unsafe int CustomDepthStencilValue
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_CustomDepthStencilValue);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_CustomDepthStencilValue) = value;
+		}
+	}
+
+	public unsafe bool bRenderMobileSceneCustomDepth
+	{
+		get
+		{
+			return *(bool*)(NativePtr + __PropertyOffset_bRenderMobileSceneCustomDepth);
+		}
+		set
+		{
+			*(bool*)(NativePtr + __PropertyOffset_bRenderMobileSceneCustomDepth) = value;
+		}
+	}
+
+	public unsafe int MobileSceneCustomDepthStencilValue
+	{
+		get
+		{
+			return *(int*)(NativePtr + __PropertyOffset_MobileSceneCustomDepthStencilValue);
+		}
+		set
+		{
+			*(int*)(NativePtr + __PropertyOffset_MobileSceneCustomDepthStencilValue) = value;
 		}
 	}
 

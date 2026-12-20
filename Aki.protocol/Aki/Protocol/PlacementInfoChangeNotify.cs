@@ -13,9 +13,9 @@ public sealed class PlacementInfoChangeNotify : IMessage<PlacementInfoChangeNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ChangedListFieldNumber = 13;
+	public const int ChangedListFieldNumber = 7;
 
-	private static readonly FieldCodec<PlacementInfoChangeInfo> _repeated_changedList_codec = FieldCodec.ForMessage<PlacementInfoChangeInfo>(106u, PlacementInfoChangeInfo.Parser);
+	private static readonly FieldCodec<PlacementInfoChangeInfo> _repeated_changedList_codec = FieldCodec.ForMessage<PlacementInfoChangeInfo>(58u, PlacementInfoChangeInfo.Parser);
 
 	private readonly RepeatedField<PlacementInfoChangeInfo> changedList_ = new RepeatedField<PlacementInfoChangeInfo>();
 
@@ -160,7 +160,7 @@ public sealed class PlacementInfoChangeNotify : IMessage<PlacementInfoChangeNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 58)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -482,7 +482,7 @@ public class MapConfig : ConfigBase
 		IReadOnlyList<MapMark> configList = ConfigMapMarkByMapId.GetConfigList(mapId, true);
 		if (configList == null)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "GetConfigMarks-> 找不到MapMark对应MapId的配置", new ReadOnlySpan<(string, object)>(("mapId", (object)mapId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "GetConfigMarks-> 找不到MapMark对应MapId的配置", new ReadOnlySpan<(string, object)>(("mapId", (object)mapId)));
 		}
 		return configList;
 	}
@@ -507,7 +507,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigDynamicMapMarkByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到DynamicMapMark表", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到DynamicMapMark表", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 		}
 		return config;
 	}
@@ -586,7 +586,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigTeleporterById.GetConfig(teleportId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到Teleporter表的配置,Id = ", new ReadOnlySpan<(string, object)>(("teleportId", (object)teleportId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到Teleporter表的配置,Id = ", new ReadOnlySpan<(string, object)>(("teleportId", (object)teleportId)));
 		}
 		return config;
 	}
@@ -596,7 +596,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigInstEntityTeleporterById.GetConfig(instEntityTeleportId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到InstEntityTeleporter表的配置,EntityId = ", new ReadOnlySpan<(string, object)>(("InstEntityTeleportId", (object)instEntityTeleportId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到InstEntityTeleporter表的配置,EntityId = ", new ReadOnlySpan<(string, object)>(("InstEntityTeleportId", (object)instEntityTeleportId)));
 		}
 		return config;
 	}
@@ -611,7 +611,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigTemporaryTeleportMarkByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到TemporaryTeleportMark表的配置,Id = ", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到TemporaryTeleportMark表的配置,Id = ", new ReadOnlySpan<(string, object)>(("markId", (object)markId)));
 		}
 		return config;
 	}
@@ -706,7 +706,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigCustomMarkByMarkId.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到CustomMark表的配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)id)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到CustomMark表的配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)id)));
 		}
 		return config;
 	}
@@ -775,7 +775,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigSoundBoxMarkByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到SoundBoxMark表的配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)markId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到SoundBoxMark表的配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)markId)));
 		}
 		return config;
 	}
@@ -785,7 +785,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigTreasureBoxMarkByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到TreasureBoxMark表的配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)markId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到TreasureBoxMark表的配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)markId)));
 		}
 		return config;
 	}
@@ -795,7 +795,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigTreasureBoxDetectorMarkByMarkId.GetConfig(markId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)50, "找不到TreasureBoxDetectorMark表的配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)markId)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)50, "找不到TreasureBoxDetectorMark表的配置", new ReadOnlySpan<(string, object)>(("MarkId", (object)markId)));
 		}
 		return config;
 	}
@@ -825,7 +825,7 @@ public class MapConfig : ConfigBase
 		Nullable config = ConfigUiResourceById.GetConfig(key, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)57, (ELogAuthor)87, "找不到UiResource表的配置", new ReadOnlySpan<(string, object)>(("key", (object)key)));
+			Log.Instance.Error((ELogModule)59, (ELogAuthor)87, "找不到UiResource表的配置", new ReadOnlySpan<(string, object)>(("key", (object)key)));
 			return "";
 		}
 		UiResource value = config.Value;

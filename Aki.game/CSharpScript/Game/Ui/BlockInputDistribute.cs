@@ -59,6 +59,12 @@ public class BlockInputDistribute : InputDistributeSetup
 			SetInputDistributeTag("BlockAllInputTag");
 			return true;
 		}
+		if (DeadReviveModel.Instance.BlockInputInDarkTideDying)
+		{
+			Log.Instance.Info((ELogModule)31, (ELogAuthor)68, "[InputDistribute]黑潮玩法中濒死, 只允许角色轴向输入和UI界面交互", default(ReadOnlySpan<(string, object)>));
+			SetInputDistributeTags(new string[2] { "FightInputRoot.FightInput.AxisInput", "UiInputRoot" });
+			return true;
+		}
 		if (ResetPlayerModel.Instance.IsReseting)
 		{
 			Log.Instance.Info((ELogModule)31, (ELogAuthor)49, "[InputDistribute]重置玩家位置中设置输入分发tag为 BlockAllInputTag", default(ReadOnlySpan<(string, object)>));

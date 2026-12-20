@@ -13,13 +13,13 @@ public sealed class FarmGoldLevelPlayRepeatedRequest : IMessage<FarmGoldLevelPla
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 15;
+	public const int ActivityIdFieldNumber = 6;
 
 	private int activityId_;
 
-	public const int InstIdListFieldNumber = 12;
+	public const int InstIdListFieldNumber = 2;
 
-	private static readonly FieldCodec<int> _repeated_instIdList_codec = FieldCodec.ForInt32(98u);
+	private static readonly FieldCodec<int> _repeated_instIdList_codec = FieldCodec.ForInt32(18u);
 
 	private readonly RepeatedField<int> instIdList_ = new RepeatedField<int>();
 
@@ -145,7 +145,7 @@ public sealed class FarmGoldLevelPlayRepeatedRequest : IMessage<FarmGoldLevelPla
 		instIdList_.WriteTo(ref output, _repeated_instIdList_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(ActivityId);
 		}
 		if (_unknownFields != null)
@@ -205,11 +205,11 @@ public sealed class FarmGoldLevelPlayRepeatedRequest : IMessage<FarmGoldLevelPla
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 96u:
-			case 98u:
+			case 16u:
+			case 18u:
 				instIdList_.AddEntriesFrom(ref input, _repeated_instIdList_codec);
 				break;
-			case 120u:
+			case 48u:
 				ActivityId = input.ReadInt32();
 				break;
 			}

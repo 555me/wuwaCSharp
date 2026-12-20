@@ -117,8 +117,6 @@ public sealed class 触发NPC脚印事件 : FMulticastScriptDelegate, IUnrealDel
 	[SkipLocalsInit]
 	private unsafe static void OnScriptCallback(nint __Handle, byte* __Parameters)
 	{
-		//IL_0063: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0069: Unknown result type (might be due to invalid IL or missing references)
 		object target = GCHandle.FromIntPtr(__Handle).Target;
 		触发NPC脚印事件_ScriptDelegate obj = (target as 触发NPC脚印事件_ScriptDelegate) ?? throw new ArgumentException(target?.GetType().ToString());
 		BP_SceneBattleInteract_C orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<BP_SceneBattleInteract_C>(((__触发NPC脚印事件_DelegateParams*)__Parameters)->Config);
@@ -126,7 +124,7 @@ public sealed class 触发NPC脚印事件 : FMulticastScriptDelegate, IUnrealDel
 		obj(orCreateUObjectByNativePointer, ref FootprintEventData);
 		if (FootprintEventData != null)
 		{
-			((UnrealProxyObject)FootprintEventData).CopyTo((nint)(&((__触发NPC脚印事件_DelegateParams*)__Parameters)->FootprintEventData), default(UScriptStructStackOnlyPtr));
+			((UnrealProxyObject)FootprintEventData).CopyTo((nint)(&((__触发NPC脚印事件_DelegateParams*)__Parameters)->FootprintEventData));
 		}
 	}
 }

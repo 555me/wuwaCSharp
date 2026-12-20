@@ -13,9 +13,9 @@ public sealed class RoleTowerItemUpdateNotify : IMessage<RoleTowerItemUpdateNoti
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ItemsFieldNumber = 2;
+	public const int ItemsFieldNumber = 4;
 
-	private static readonly Codec<int, int> _map_items_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 18u);
+	private static readonly Codec<int, int> _map_items_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 34u);
 
 	private readonly MapField<int, int> items_ = new MapField<int, int>();
 
@@ -160,7 +160,7 @@ public sealed class RoleTowerItemUpdateNotify : IMessage<RoleTowerItemUpdateNoti
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 34)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

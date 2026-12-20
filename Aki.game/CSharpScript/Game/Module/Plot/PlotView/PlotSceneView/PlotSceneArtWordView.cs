@@ -208,14 +208,14 @@ public class PlotSceneArtWordView : SceneUiView
 				string openParamString = plotSceneArtWordView.GetOpenParamString();
 				if (string.IsNullOrEmpty(openParamString) || !int.TryParse(openParamString, out var result))
 				{
-					Log.Instance.Error((ELogModule)164, (ELogAuthor)75, "[PlotSceneArtWordView]打开参数不是合法的配置id", new ReadOnlySpan<(string, object)>(("param", (object)openParamString)));
+					Log.Instance.Error((ELogModule)167, (ELogAuthor)75, "[PlotSceneArtWordView]打开参数不是合法的配置id", new ReadOnlySpan<(string, object)>(("param", (object)openParamString)));
 				}
 				else
 				{
 					_003C_003E8__1.config = ConfigFloatingSubtitle3DById.GetConfig(result, true);
 					if (!_003C_003E8__1.config.HasValue)
 					{
-						Log.Instance.Error((ELogModule)164, (ELogAuthor)75, "[PlotSceneArtWordView]漂浮字幕配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)result)));
+						Log.Instance.Error((ELogModule)167, (ELogAuthor)75, "[PlotSceneArtWordView]漂浮字幕配置不存在", new ReadOnlySpan<(string, object)>(("id", (object)result)));
 					}
 					else
 					{
@@ -658,7 +658,7 @@ public class PlotSceneArtWordView : SceneUiView
 		UUIHorizontalLayout val = (UUIHorizontalLayout)(object)((obj is UUIHorizontalLayout) ? obj : null);
 		if (val == null)
 		{
-			Log.Instance.Warn((ELogModule)164, (ELogAuthor)75, "[PlotSceneArtWordView]PnlLayout上找不到UIHorizontalLayout, 间距不缩放", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Warn((ELogModule)167, (ELogAuthor)75, "[PlotSceneArtWordView]PnlLayout上找不到UIHorizontalLayout, 间距不缩放", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		float valueOrDefault = BaseLayoutSpacing.GetValueOrDefault();

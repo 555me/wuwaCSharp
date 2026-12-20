@@ -11,7 +11,7 @@ public class CommonBossStateMultiLayerView : CommonBossStateView
 {
 	private enum EChildType
 	{
-		BarHp = 40,
+		BarHp = 41,
 		PnlMultiNum,
 		TextNum,
 		AniNumDown,
@@ -86,19 +86,19 @@ public class CommonBossStateMultiLayerView : CommonBossStateView
 		base.OnRegisterComponent();
 		ComponentRegisterInfos.AddRange(new _003C_003Ez__ReadOnlyArray<(int, Type)>(new (int, Type)[5]
 		{
-			(40, typeof(UUISprite)),
-			(41, typeof(UUIItem)),
-			(42, typeof(UUIText)),
-			(43, typeof(UUIItem)),
-			(44, typeof(UUIItem))
+			(41, typeof(UUISprite)),
+			(42, typeof(UUIItem)),
+			(43, typeof(UUIText)),
+			(44, typeof(UUIItem)),
+			(45, typeof(UUIItem))
 		}));
 	}
 
 	protected override void OnStart()
 	{
 		base.OnStart();
-		BgBar = GetSprite(40);
-		TextNum = GetText(42);
+		BgBar = GetSprite(41);
+		TextNum = GetText(43);
 		SingleFadeDuration = ConfigCommonParamById.GetFloatConfig("BossHpBarMultiLayer_SingleFadeDuration").Value;
 		MinDurationPerSegment = ConfigCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MinDurationPerSegment").Value;
 		MaxFadeDuration = ConfigCommonParamById.GetFloatConfig("BossHpBarMultiLayer_MaxFadeDuration").Value;
@@ -176,7 +176,7 @@ public class CommonBossStateMultiLayerView : CommonBossStateView
 			int localI = i;
 			BarSprites.Add(null);
 			LoadHandles.Add(-1);
-			LoadHandles[localI] = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(hpBarColorConfig[localI], (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+			LoadHandles[localI] = LguiSpriteManager.Instance.LoadAsync(hpBarColorConfig[localI], (ULGUISpriteData_BaseObject? sprite) =>
 			{
 				LoadHandles[localI] = -1;
 				if (sprite != null && ((UnrealObject)sprite).IsValid() && !IsInvalid)
@@ -188,14 +188,14 @@ public class CommonBossStateMultiLayerView : CommonBossStateView
 						ResetCurrentSegment();
 					}
 				}
-			}), 100, "js_undefined");
+			}, 100);
 		}
 		if (!IsColorMode)
 		{
 			return;
 		}
 		BarColors.Reverse();
-		LoadWhiteBarHd = ResourceSystem.Instance.LoadAsync<ULGUISpriteData_BaseObject>(stringConfig, (Action<ULGUISpriteData_BaseObject, string>)((ULGUISpriteData_BaseObject? sprite, string _) =>
+		LoadWhiteBarHd = LguiSpriteManager.Instance.LoadAsync(stringConfig, (ULGUISpriteData_BaseObject? sprite) =>
 		{
 			//IL_0039: Unknown result type (might be due to invalid IL or missing references)
 			LoadWhiteBarHd = 0;
@@ -206,7 +206,7 @@ public class CommonBossStateMultiLayerView : CommonBossStateView
 				SetHpBarSprite(sprite);
 				ResetCurrentSegment();
 			}
-		}), 100, "js_undefined");
+		}, 100);
 	}
 
 	protected override void OnActivate()
@@ -238,13 +238,13 @@ public class CommonBossStateMultiLayerView : CommonBossStateView
 		{
 			if (loadHandle != -1)
 			{
-				ResourceSystem.Instance.CancelAsyncLoad(loadHandle);
+				LguiSpriteManager.Instance.CancelAsyncLoad(loadHandle);
 			}
 		}
 		LoadHandles.Clear();
 		if (LoadWhiteBarHd > 0)
 		{
-			ResourceSystem.Instance.CancelAsyncLoad(LoadWhiteBarHd);
+			LguiSpriteManager.Instance.CancelAsyncLoad(LoadWhiteBarHd);
 		}
 		base.OnBeforeDestroy();
 	}
@@ -257,8 +257,8 @@ public class CommonBossStateMultiLayerView : CommonBossStateView
 	protected override void InitAllTweenAnim()
 	{
 		base.InitAllTweenAnim();
-		InitTweenAnim(43);
 		InitTweenAnim(44);
+		InitTweenAnim(45);
 	}
 
 	private void InitState()
@@ -565,7 +565,7 @@ public class CommonBossStateMultiLayerView : CommonBossStateView
 		{
 			NextNumFx = num;
 			NextNumTime = Time.Instance.Now;
-			PlayTweenAnim((dir == -1) ? 43 : 44);
+			PlayTweenAnim((dir == -1) ? 44 : 45);
 		}
 	}
 

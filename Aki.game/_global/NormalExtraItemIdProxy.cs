@@ -4,9 +4,9 @@ public class NormalExtraItemIdProxy : IExtraItemIdProxy
 {
 	private int CurrentItemId;
 
-	private readonly RouletteListDataExplore Owner;
+	private readonly RouletteListDataBase Owner;
 
-	public NormalExtraItemIdProxy(RouletteListDataExplore Owner)
+	public NormalExtraItemIdProxy(RouletteListDataBase Owner)
 	{
 		this.Owner = Owner;
 	}

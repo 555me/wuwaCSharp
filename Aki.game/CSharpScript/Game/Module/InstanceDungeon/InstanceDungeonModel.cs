@@ -137,7 +137,7 @@ public class InstanceDungeonModel : ModelBase
 				return playerInfo.PlayerName;
 			}
 		}
-		Log.Instance.Error((ELogModule)103, (ELogAuthor)5, "获取匹配副本队伍队员信息失败", new ReadOnlySpan<(string, object)>(("队员Id", (object)playerId)));
+		Log.Instance.Error((ELogModule)105, (ELogAuthor)5, "获取匹配副本队伍队员信息失败", new ReadOnlySpan<(string, object)>(("队员Id", (object)playerId)));
 		return null;
 	}
 
@@ -154,7 +154,7 @@ public class InstanceDungeonModel : ModelBase
 				return playerInfo.XboxOnlineId;
 			}
 		}
-		Log.Instance.Error((ELogModule)103, (ELogAuthor)5, "获取匹配副本队伍队员信息失败", new ReadOnlySpan<(string, object)>(("队员Id", (object)playerId)));
+		Log.Instance.Error((ELogModule)105, (ELogAuthor)5, "获取匹配副本队伍队员信息失败", new ReadOnlySpan<(string, object)>(("队员Id", (object)playerId)));
 		return null;
 	}
 

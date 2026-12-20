@@ -11,7 +11,7 @@ public sealed class BabelTowerDailyTaskRewardRequest : IMessage<BabelTowerDailyT
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TaskIdFieldNumber = 15;
+	public const int TaskIdFieldNumber = 8;
 
 	private int taskId_;
 
@@ -126,7 +126,7 @@ public sealed class BabelTowerDailyTaskRewardRequest : IMessage<BabelTowerDailyT
 	{
 		if (TaskId != 0)
 		{
-			output.WriteRawTag((byte)120);
+			output.WriteRawTag((byte)64);
 			output.WriteInt32(TaskId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class BabelTowerDailyTaskRewardRequest : IMessage<BabelTowerDailyT
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 120)
+			if (num != 64)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

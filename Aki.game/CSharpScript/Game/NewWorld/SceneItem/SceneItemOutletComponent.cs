@@ -18,11 +18,15 @@ public class SceneItemOutletComponent : EntityComponent
 {
 	private static readonly FName SCENE_ITEM_OUTLET_TAG = new FName("SceneItemOutlet");
 
+	private static readonly int AIMING_TAG_ID = GameplayTagDefine.EGameplayTagId["关卡.Common.表现.控物底座.瞄准中"];
+
 	public ItemFoundation2? Config;
 
 	private SceneItemActorComponent? ActorComponent;
 
 	private BaseTagComponent? TagComp;
+
+	private bool IsAiming;
 
 	private SceneItemManipulatableComponent? EntityInSocketCache;
 
@@ -348,6 +352,16 @@ public class SceneItemOutletComponent : EntityComponent
 		return matchConfig.Callback.DischargeSequence;
 	}
 
+	public int? GetDelayDischarge(Entity entity)
+	{
+		ICategoryMatchingConfig matchConfig = GetMatchConfig(entity);
+		if (matchConfig == null)
+		{
+			return null;
+		}
+		return ((ICategoryMatchingSucceedBase)matchConfig.Callback).DelayDischarge;
+	}
+
 	public Vector GetMatchSequenceOffset(Entity entity)
 	{
 		ICategoryMatchingConfig? matchConfig = GetMatchConfig(entity);
@@ -531,7 +545,34 @@ public class SceneItemOutletComponent : EntityComponent
 		{
 			EventSystem.Instance.RemoveWithTarget<bool, EntityHandle>(((EntityComponent)this).Entity, EEventName.OnEntityInOutRangeLocal, OnEntityInOutRangeLocal);
 		}
+		SetAiming(aiming: false);
 		return true;
+	}
+
+	public void SetAiming(bool aiming)
+	{
+		if (IsAiming == aiming)
+		{
+			return;
+		}
+		if (!aiming)
+		{
+			IsAiming = false;
+			BaseTagComponent? tagComp = TagComp;
+			if (tagComp != null && ((EntityComponent)tagComp).Valid)
+			{
+				TagComp.RemoveTag(AIMING_TAG_ID);
+			}
+		}
+		else
+		{
+			BaseTagComponent? tagComp2 = TagComp;
+			if (tagComp2 != null && ((EntityComponent)tagComp2).Valid && AIMING_TAG_ID != 0)
+			{
+				IsAiming = true;
+				TagComp.AddTag(AIMING_TAG_ID);
+			}
+		}
 	}
 
 	public bool CheckMatchManipulatable(Entity? manipulatable)
@@ -889,7 +930,7 @@ public class SceneItemOutletComponent : EntityComponent
 		val3.Yaw = actorRotationProxy.Yaw;
 		val.Pos = val2;
 		val.Rot = val3;
-		Net.Instance.Call((ERequestMessageId)23886, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17734, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -898,7 +939,7 @@ public class SceneItemOutletComponent : EntityComponent
 			FoundationResponse val4 = (FoundationResponse)msg;
 			if ((int)val4.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, (EResponseMessageId)24551);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, (EResponseMessageId)29276);
 			}
 			else
 			{
@@ -935,7 +976,7 @@ public class SceneItemOutletComponent : EntityComponent
 		val.ToPlace = 1;
 		val.PosOnBoard = val2;
 		val.PosRot = val3;
-		Net.Instance.Call((ERequestMessageId)23598, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18028, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -944,7 +985,7 @@ public class SceneItemOutletComponent : EntityComponent
 			PlaceItemOnBoardResponse val6 = (PlaceItemOnBoardResponse)msg;
 			if ((int)val6.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val6.ErrCode, (EResponseMessageId)24551);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val6.ErrCode, (EResponseMessageId)29276);
 			}
 		}), 0);
 	}
@@ -986,6 +1027,7 @@ public class SceneItemOutletComponent : EntityComponent
 		{
 			return false;
 		}
+		IsAiming = sceneItemOutletComponent.IsAiming;
 		if (sceneItemOutletComponent.EntityInSocketCache == null)
 		{
 			EntityInSocketCache = null;

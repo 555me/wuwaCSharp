@@ -11,7 +11,7 @@ public sealed class DropCatchLevelRewardResponse : IMessage<DropCatchLevelReward
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorFieldNumber = 1;
+	public const int ErrorFieldNumber = 7;
 
 	private ErrorCode error_;
 
@@ -126,7 +126,7 @@ public sealed class DropCatchLevelRewardResponse : IMessage<DropCatchLevelReward
 	{
 		if (Error != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)56);
 			output.WriteEnum((int)Error);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DropCatchLevelRewardResponse : IMessage<DropCatchLevelReward
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 56)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

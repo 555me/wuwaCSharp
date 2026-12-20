@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct RoleBreach : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<int, int>? BreachConsumeCache;
+	private Dictionary<int, int>? BreachConsumeCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -174,13 +173,7 @@ public struct RoleBreach : IFlatbufferObject
 	{
 		if (BreachConsumeCache == null)
 		{
-			BreachConsumeCache = BreachConsumeIter().ToFrozenDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
+			BreachConsumeCache = BreachConsumeIter().ToDictionary((DicIntInt kvp) => kvp.Key, (DicIntInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<int, int> GetBreachConsumeFrozenDict()
-	{
-		EnsureBreachConsumeCacheIfNeeded();
-		return BreachConsumeCache;
 	}
 }

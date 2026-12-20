@@ -20,7 +20,7 @@ public class Cursor : IStaticVariableResetter
 
 	private TsUiNavigationBehaviorListener? Listener;
 
-	private int AsyncLoadId = LguiResourceManager.Instance.InvalidId;
+	private int AsyncLoadId = -1;
 
 	private float TotalSpeed;
 
@@ -143,19 +143,19 @@ public class Cursor : IStaticVariableResetter
 
 	private void CreateOriginalItem()
 	{
-		if ((OriginalParentItem == null || !((UnrealObject)OriginalParentItem).IsValid()) && AsyncLoadId == LguiResourceManager.Instance.InvalidId)
+		if ((OriginalParentItem == null || !((UnrealObject)OriginalParentItem).IsValid()) && AsyncLoadId == -1)
 		{
-			AsyncLoadId = LguiResourceManager.Instance.LoadPrefabByResourceId("UiItem_Cursor_Prefab", UiLayer.Instance.GetLayerRootUiItem(ELayerType.Pool), (AActor? actor, string assetPath, ELguiLoadResultType loadResultType) =>
+			AsyncLoadId = LguiPrefabManager.Instance.LoadPrefabByResourceIdAsync("UiItem_Cursor_Prefab", UiLayer.Instance.GetLayerRootUiItem(ELayerType.Pool), (AActor? actor, string assetPath, ELguiLoadResultType loadResultType) =>
 			{
-				//IL_001f: Unknown result type (might be due to invalid IL or missing references)
-				//IL_0024: Unknown result type (might be due to invalid IL or missing references)
-				AsyncLoadId = LguiResourceManager.Instance.InvalidId;
+				//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+				//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+				AsyncLoadId = -1;
 				LguiUtil.Instance.SetActorIsPermanent(actor, isPermanent: true, hasChild: true);
 				UActorComponent componentByClass = actor.GetComponentByClass(TSubclassOf<UActorComponent>.op_Implicit(UUIItem.StaticClass()));
 				OriginalParentItem = (UUIItem?)(object)((componentByClass is UUIItem) ? componentByClass : null);
 				OriginalItem = OriginalParentItem.UIChildren.Get(0);
 				OriginalItem.SetUIActive(false);
-			}, "Ui.CommonUi");
+			}, "Ui.CommonUi", (EResourceLoadPriority)100);
 		}
 	}
 
@@ -175,7 +175,7 @@ public class Cursor : IStaticVariableResetter
 		{
 			if (OriginalItem == null || !((UnrealObject)OriginalItem).IsValid())
 			{
-				Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "光标原始节点出现问题", default(ReadOnlySpan<(string, object)>));
+				Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "光标原始节点出现问题", default(ReadOnlySpan<(string, object)>));
 				return;
 			}
 			UseItem = LguiUtil.Instance.CopyItem(OriginalItem, (USceneComponent?)(object)OriginalParentItem);
@@ -337,7 +337,7 @@ public class Cursor : IStaticVariableResetter
 			UUIItem? followItem = FollowItem;
 			bool value2 = followItem != null && followItem.bIsUIActive;
 			TrySetUseItemUiActive(value2);
-			Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[InputChange]使用鼠标标记发生变更!", new ReadOnlySpan<(string, object)>(("使用鼠标", (object)value)));
+			Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[InputChange]使用鼠标标记发生变更!", new ReadOnlySpan<(string, object)>(("使用鼠标", (object)value)));
 		}
 	}
 
@@ -368,7 +368,7 @@ public class Cursor : IStaticVariableResetter
 		}
 		if (Listener == null)
 		{
-			Log.Instance.Error((ELogModule)149, (ELogAuthor)10, "光标, 找不到导航对象", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)152, (ELogAuthor)10, "光标, 找不到导航对象", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		if (!IsNeedMove)
@@ -468,7 +468,7 @@ public class Cursor : IStaticVariableResetter
 
 	public void Clear()
 	{
-		LguiResourceManager.Instance.CancelLoadPrefab(AsyncLoadId);
+		LguiPrefabManager.Instance.CancelAsyncLoad(AsyncLoadId);
 		if (OriginalParentItem != null && ((UnrealObject)OriginalParentItem).IsValid())
 		{
 			ActorSystem.Instance.Put("Cursor.Clear1", ((UActorComponent)OriginalParentItem).GetOwner(), (TClearFunction)null);
@@ -478,7 +478,7 @@ public class Cursor : IStaticVariableResetter
 			ActorSystem.Instance.Put("Cursor.Clear2", ((UActorComponent)UseItem).GetOwner(), (TClearFunction)null);
 		}
 		RemoveCursorActiveHandle();
-		AsyncLoadId = LguiResourceManager.Instance.InvalidId;
+		AsyncLoadId = -1;
 		CursorActiveDelayTime = 0f;
 		OriginalParentItem = null;
 		OriginalItem = null;
@@ -536,7 +536,7 @@ public class Cursor : IStaticVariableResetter
 	private void SetUseItemUiActive(bool active)
 	{
 		UseItem.SetUIActive(active);
-		Log.Instance.Info((ELogModule)149, (ELogAuthor)10, "[InputChange]鼠标显隐发生变更!", new ReadOnlySpan<(string, object)>(("active", (object)IsUseItemActive)));
+		Log.Instance.Info((ELogModule)152, (ELogAuthor)10, "[InputChange]鼠标显隐发生变更!", new ReadOnlySpan<(string, object)>(("active", (object)IsUseItemActive)));
 	}
 
 	private void AddCursorActiveHandle()

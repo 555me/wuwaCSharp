@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using UnrealEngine.Utils;
 
@@ -23,6 +24,48 @@ public class UnsafeStringBuilder : IDisposable
 		public void AppendLiteral(string value)
 		{
 			StringBuilder.Append(value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public void AppendFormatted(char value)
+		{
+			StringBuilder.Append(value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public void AppendFormatted(int value)
+		{
+			StringBuilder.AppendFormattable(value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public void AppendFormatted(uint value)
+		{
+			StringBuilder.AppendFormattable(value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public void AppendFormatted(long value)
+		{
+			StringBuilder.AppendFormattable(value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public void AppendFormatted(ulong value)
+		{
+			StringBuilder.AppendFormattable(value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public void AppendFormatted(float value)
+		{
+			StringBuilder.AppendFormattable(value);
+		}
+
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		public void AppendFormatted(double value)
+		{
+			StringBuilder.AppendFormattable(value);
 		}
 
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -166,7 +209,6 @@ public class UnsafeStringBuilder : IDisposable
 		return this;
 	}
 
-	[MethodImpl(MethodImplOptions.AggressiveInlining)]
 	public UnsafeStringBuilder Append<T>(T value)
 	{
 		if (value == null)
@@ -174,6 +216,79 @@ public class UnsafeStringBuilder : IDisposable
 			return this;
 		}
 		return Append(value.ToString());
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public UnsafeStringBuilder Append(int value)
+	{
+		return AppendFormattable(value);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public UnsafeStringBuilder Append(uint value)
+	{
+		return AppendFormattable(value);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public UnsafeStringBuilder Append(long value)
+	{
+		return AppendFormattable(value);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public UnsafeStringBuilder Append(ulong value)
+	{
+		return AppendFormattable(value);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public UnsafeStringBuilder Append(float value)
+	{
+		return AppendFormattable(value);
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public UnsafeStringBuilder Append(double value)
+	{
+		return AppendFormattable(value);
+	}
+
+	public unsafe UnsafeStringBuilder AppendFormattable<T>(T value) where T : ISpanFormattable
+	{
+		T val;
+		for (int i = 0; i < 2; i++)
+		{
+			if (_buffer != null)
+			{
+				Span<char> destination = new Span<char>(_buffer + _length, _capacity - _length);
+				ref T reference = ref value;
+				val = default;
+				if (val == null)
+				{
+					val = reference;
+					reference = ref val;
+				}
+				CultureInfo invariantCulture = CultureInfo.InvariantCulture;
+				if (reference.TryFormat(destination, out var charsWritten, default, invariantCulture))
+				{
+					_length += charsWritten;
+					_buffer[_length] = '\0';
+					return this;
+				}
+			}
+			long num = Math.Max((long)_capacity * 2L, 16L);
+			EnsureCapacity((int)((num >= int.MaxValue) ? 2147483646 : num));
+		}
+		ref T reference2 = ref value;
+		val = default;
+		if (val == null)
+		{
+			val = reference2;
+			reference2 = ref val;
+		}
+		CultureInfo invariantCulture2 = CultureInfo.InvariantCulture;
+		return Append(reference2.ToString(null, invariantCulture2));
 	}
 
 	public unsafe UnsafeStringBuilder RemoveLast(int length = 1)

@@ -47,11 +47,6 @@ public struct IClientDisableAllPlayerOperation : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IClientDisableAllPlayerOperation GetRootAsIClientDisableAllPlayerOperation(ByteBuffer _bb)
 	{
 		return GetRootAsIClientDisableAllPlayerOperation(_bb, default);
@@ -73,67 +68,5 @@ public struct IClientDisableAllPlayerOperation : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IClientDisableAllPlayerOperation> CreateIClientDisableAllPlayerOperation(FlatBufferBuilder builder, EPlayerOperationType Type = EPlayerOperationType.EnableAll, EDisplayModeInPlayerOp DisplayMode = EDisplayModeInPlayerOp.ShowUi, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddDisplayMode(builder, DisplayMode);
-		AddType(builder, Type);
-		return EndIClientDisableAllPlayerOperation(builder);
-	}
-
-	public static void StartIClientDisableAllPlayerOperation(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EPlayerOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddDisplayMode(FlatBufferBuilder builder, EDisplayModeInPlayerOp displayMode)
-	{
-		builder.AddByte(1, (byte)displayMode, (byte)0);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IClientDisableAllPlayerOperation> EndIClientDisableAllPlayerOperation(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IClientDisableAllPlayerOperation>(builder.EndTable());
-	}
-
-	public IClientDisableAllPlayerOperationT UnPack()
-	{
-		IClientDisableAllPlayerOperationT clientDisableAllPlayerOperationT = new IClientDisableAllPlayerOperationT();
-		UnPackTo(clientDisableAllPlayerOperationT);
-		return clientDisableAllPlayerOperationT;
-	}
-
-	public void UnPackTo(IClientDisableAllPlayerOperationT _o)
-	{
-		_o.Type = Type;
-		_o.DisplayMode = DisplayMode;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IClientDisableAllPlayerOperation> Pack(FlatBufferBuilder builder, IClientDisableAllPlayerOperationT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIClientDisableAllPlayerOperation(builder, _o.Type, _o.DisplayMode, _o.NullMask);
 	}
 }

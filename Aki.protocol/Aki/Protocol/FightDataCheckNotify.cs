@@ -11,7 +11,7 @@ public sealed class FightDataCheckNotify : IMessage<FightDataCheckNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ResultFieldNumber = 7;
+	public const int ResultFieldNumber = 4;
 
 	private bool result_;
 
@@ -151,15 +151,15 @@ public sealed class FightDataCheckNotify : IMessage<FightDataCheckNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (Result)
+		{
+			output.WriteRawTag((byte)32);
+			output.WriteBool(Result);
+		}
 		if (ChangeList != 0)
 		{
 			output.WriteRawTag((byte)40);
 			output.WriteInt32(ChangeList);
-		}
-		if (Result)
-		{
-			output.WriteRawTag((byte)56);
-			output.WriteBool(Result);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class FightDataCheckNotify : IMessage<FightDataCheckNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
+			case 32u:
+				Result = input.ReadBool();
+				break;
 			case 40u:
 				ChangeList = input.ReadInt32();
-				break;
-			case 56u:
-				Result = input.ReadBool();
 				break;
 			}
 		}

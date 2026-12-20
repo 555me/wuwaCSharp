@@ -20,19 +20,19 @@ public class NpcPerformController : ControllerBase
 
 	protected override bool OnInit()
 	{
-		Net.Instance.Register((ENotifyMessageId)16291, (Action<IMessage, CallbackStatus>)SetPerformStateNotify);
+		Net.Instance.Register((ENotifyMessageId)15641, (Action<IMessage, CallbackStatus>)SetPerformStateNotify);
 		EventSystem.Instance.Add<ITrackData>(EEventName.TrackMark, OnTrackMark);
 		EventSystem.Instance.Add<ITrackData>(EEventName.UnTrackMark, OnUnTrackMark);
-		Net.Instance.Register((ENotifyMessageId)16134, (Action<IMessage, CallbackStatus>)OnShopBuyNotify);
+		Net.Instance.Register((ENotifyMessageId)24404, (Action<IMessage, CallbackStatus>)OnShopBuyNotify);
 		return true;
 	}
 
 	protected override bool OnClear()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)16291);
+		Net.Instance.UnRegister((ENotifyMessageId)15641);
 		EventSystem.Instance.Remove(EEventName.TrackMark, (Delegate)new Action<ITrackData>(OnTrackMark));
 		EventSystem.Instance.Remove(EEventName.UnTrackMark, (Delegate)new Action<ITrackData>(OnUnTrackMark));
-		Net.Instance.UnRegister((ENotifyMessageId)16134);
+		Net.Instance.UnRegister((ENotifyMessageId)24404);
 		return true;
 	}
 

@@ -43,7 +43,7 @@ public class UeTickManageDefine : IStaticVariableResetter
 				MovementPredictModeInternal = value;
 				if (value)
 				{
-					UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.EnableKuroPredictMotion 7", (APlayerController)null);
+					UKismetSystemLibrary.ExecuteConsoleCommand((UObject)(object)GlobalData.World, "a.EnableKuroPredictMotion 15", (APlayerController)null);
 				}
 				else
 				{

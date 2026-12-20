@@ -13,13 +13,13 @@ public sealed class FishingQuickSellPreviewResponse : IMessage<FishingQuickSellP
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int RewardItemsFieldNumber = 8;
+	public const int RewardItemsFieldNumber = 4;
 
-	private static readonly Codec<int, int> _map_rewardItems_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 66u);
+	private static readonly Codec<int, int> _map_rewardItems_codec = new Codec<int, int>(FieldCodec.ForInt32(8u, 0), FieldCodec.ForInt32(16u, 0), 34u);
 
 	private readonly MapField<int, int> rewardItems_ = new MapField<int, int>();
 
@@ -158,13 +158,13 @@ public sealed class FishingQuickSellPreviewResponse : IMessage<FishingQuickSellP
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)40);
-			output.WriteEnum((int)ErrorCode);
-		}
 		rewardItems_.WriteTo(ref output, _map_rewardItems_codec);
 		sellItems_.WriteTo(ref output, _repeated_sellItems_codec);
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)96);
+			output.WriteEnum((int)ErrorCode);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -224,14 +224,14 @@ public sealed class FishingQuickSellPreviewResponse : IMessage<FishingQuickSellP
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 66u:
+			case 34u:
 				rewardItems_.AddEntriesFrom(ref input, _map_rewardItems_codec);
 				break;
 			case 82u:
 				sellItems_.AddEntriesFrom(ref input, _repeated_sellItems_codec);
+				break;
+			case 96u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

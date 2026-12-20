@@ -10,5 +10,5 @@ public class ESceneUiViewName
 
 	public const string PianoSceneUiView = "PianoSceneUiView";
 
-	public const string PianoSceneUiViewCover = "PianoSceneUiViewCover";
+	public const string SceneGuideUiView = "SceneGuideUiView";
 }

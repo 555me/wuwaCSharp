@@ -84,7 +84,7 @@ public class VisualNovelActionCenter
 					VisualNovelAction visualNovelAction = CreatePerformance(context, performance);
 					if (visualNovelAction == null)
 					{
-						Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "视觉小说遇到不支持的表现配置", new ReadOnlySpan<(string, object)>(("type", (object)((object)performance).GetType().Name)));
+						Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "视觉小说遇到不支持的表现配置", new ReadOnlySpan<(string, object)>(("type", (object)((object)performance).GetType().Name)));
 					}
 					else
 					{

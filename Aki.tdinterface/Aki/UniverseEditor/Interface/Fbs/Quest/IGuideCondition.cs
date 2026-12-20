@@ -48,11 +48,6 @@ public struct IGuideCondition : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IGuideCondition GetRootAsIGuideCondition(ByteBuffer _bb)
 	{
 		return GetRootAsIGuideCondition(_bb, default);
@@ -74,75 +69,5 @@ public struct IGuideCondition : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IGuideCondition> CreateIGuideCondition(FlatBufferBuilder builder, EChildQuest Type = EChildQuest.DoInteract, Offset<IConditionGroup> PreConditionsOffset = default(Offset<IConditionGroup>), int GuideGroupId = 0)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddGuideGroupId(builder, GuideGroupId);
-		AddPreConditions(builder, PreConditionsOffset);
-		AddType(builder, Type);
-		return EndIGuideCondition(builder);
-	}
-
-	public static void StartIGuideCondition(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EChildQuest type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddPreConditions(FlatBufferBuilder builder, Offset<IConditionGroup> preConditionsOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, preConditionsOffset.Value, 0);
-	}
-
-	public static void AddGuideGroupId(FlatBufferBuilder builder, int guideGroupId)
-	{
-		builder.AddInt(2, guideGroupId, 0);
-	}
-
-	public static Offset<IGuideCondition> EndIGuideCondition(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IGuideCondition>(builder.EndTable());
-	}
-
-	public IGuideConditionT UnPack()
-	{
-		IGuideConditionT guideConditionT = new IGuideConditionT();
-		UnPackTo(guideConditionT);
-		return guideConditionT;
-	}
-
-	public void UnPackTo(IGuideConditionT _o)
-	{
-		_o.Type = Type;
-		_o.PreConditions = (PreConditions.HasValue ? PreConditions.Value.UnPack() : null);
-		_o.GuideGroupId = GuideGroupId;
-	}
-
-	public static Offset<IGuideCondition> Pack(FlatBufferBuilder builder, IGuideConditionT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0034: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		Offset<IConditionGroup> preConditionsOffset = ((_o.PreConditions == null) ? default(Offset<IConditionGroup>) : IConditionGroup.Pack(builder, _o.PreConditions));
-		return CreateIGuideCondition(builder, _o.Type, preConditionsOffset, _o.GuideGroupId);
 	}
 }

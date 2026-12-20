@@ -11,7 +11,7 @@ public sealed class RecallQuestActionResponse : IMessage<RecallQuestActionRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorIdFieldNumber = 2;
+	public const int ErrorIdFieldNumber = 11;
 
 	private ErrorCode errorId_;
 
@@ -126,7 +126,7 @@ public sealed class RecallQuestActionResponse : IMessage<RecallQuestActionRespon
 	{
 		if (ErrorId != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RecallQuestActionResponse : IMessage<RecallQuestActionRespon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 16)
+			if (num != 88)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

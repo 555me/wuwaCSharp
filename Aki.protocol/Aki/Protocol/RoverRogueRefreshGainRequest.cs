@@ -11,7 +11,7 @@ public sealed class RoverRogueRefreshGainRequest : IMessage<RoverRogueRefreshGai
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int BindIdFieldNumber = 13;
+	public const int BindIdFieldNumber = 9;
 
 	private int bindId_;
 
@@ -126,7 +126,7 @@ public sealed class RoverRogueRefreshGainRequest : IMessage<RoverRogueRefreshGai
 	{
 		if (BindId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(BindId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RoverRogueRefreshGainRequest : IMessage<RoverRogueRefreshGai
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 72)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

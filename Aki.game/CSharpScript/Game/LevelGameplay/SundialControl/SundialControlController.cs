@@ -234,7 +234,7 @@ public class SundialControlController : UiControllerBase
 		UiGamePlayRequest val = UiGamePlayRequest.Create();
 		val.GamePlayKey = key;
 		val.Type = (UiGamePlayType)2;
-		Net.Instance.Call((ERequestMessageId)24744, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)15059, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0006: Unknown result type (might be due to invalid IL or missing references)

@@ -1,6 +1,5 @@
 #define SHARPHEREAL_NATIVE_PTR_ASSERT_ENABLED
 using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -11,20 +10,6 @@ namespace UnrealEngine;
 [UnrealStructLayout(528, 8, UnrealReflectionPropertyTypeCode.UnrealObject, PropertiesSize = 528)]
 public class UMovieSceneDialogueSection : UMovieSceneSection, IUnrealUObject, IUnrealObject
 {
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetTargetBindingNameOptions_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
-	}
-
-	[StructLayout(LayoutKind.Explicit, Size = 16)]
-	protected ref struct __GetEmotionNames_FunctionParams
-	{
-		[FieldOffset(0)]
-		public byte __Result;
-	}
-
 	public new const string __ObjectPath = "/Script/SequenceDialogue.MovieSceneDialogueSection";
 
 	private static nint _ClassPtr;
@@ -76,12 +61,6 @@ public class UMovieSceneDialogueSection : UMovieSceneSection, IUnrealUObject, IU
 	private TArray<int>? _UnisonIdList;
 
 	internal static int __PropertyOffset_Emotion;
-
-	private static nint __GetTargetBindingNameOptions_NativeFunctionPtr;
-
-	private static nint __GetEmotionNames_NativeFunctionPtr;
-
-	private static nint __CreateAutoMouthAnimation_NativeFunctionPtr;
 
 	public unsafe FText DialogueInfo
 	{
@@ -308,33 +287,29 @@ public class UMovieSceneDialogueSection : UMovieSceneSection, IUnrealUObject, IU
 	{
 	}
 
-	[SkipLocalsInit]
-	public unsafe TArray<string> GetTargetBindingNameOptions()
+	public TArray<string> GetTargetBindingNameOptions()
 	{
-		__GetTargetBindingNameOptions_FunctionParams* ptr = (__GetTargetBindingNameOptions_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetTargetBindingNameOptions_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetTargetBindingNameOptions_NativeFunctionPtr, ptr);
-		TArray<string> result = new TArray<string>((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
-		UnrealReflectionUtils.DestroyStruct(__GetTargetBindingNameOptions_NativeFunctionPtr, ptr);
-		return result;
+		return new TArray<string>(__GetTargetBindingNameOptions_Internal(NativePtr), null);
 	}
 
-	[SkipLocalsInit]
-	public unsafe TArray<string> GetEmotionNames()
+	public TArray<string> GetEmotionNames()
 	{
-		__GetEmotionNames_FunctionParams* ptr = (__GetEmotionNames_FunctionParams*)(((long)stackalloc byte[31] + 15L) & -16);
-		UnrealReflectionUtils.InitializeStruct(__GetEmotionNames_NativeFunctionPtr, ptr);
-		UnrealReflectionUtils.CallUFunction(NativePtr, __GetEmotionNames_NativeFunctionPtr, ptr);
-		TArray<string> result = new TArray<string>((nint)(&ptr->__Result), bWithMoveAssign: true, bWithCopyAssignIfCannotMove: true);
-		UnrealReflectionUtils.DestroyStruct(__GetEmotionNames_NativeFunctionPtr, ptr);
-		return result;
+		return new TArray<string>(__GetEmotionNames_Internal(NativePtr), null);
 	}
 
-	[SkipLocalsInit]
-	public unsafe void CreateAutoMouthAnimation()
+	public void CreateAutoMouthAnimation()
 	{
-		UnrealReflectionUtils.CallUFunction(NativePtr, __CreateAutoMouthAnimation_NativeFunctionPtr, null);
+		__CreateAutoMouthAnimation_Internal(NativePtr);
 	}
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetTargetBindingNameOptions_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern nint __GetEmotionNames_Internal(nint @this);
+
+	[MethodImpl(MethodImplOptions.InternalCall)]
+	private static extern void __CreateAutoMouthAnimation_Internal(nint @this);
 
 	static UMovieSceneDialogueSection()
 	{

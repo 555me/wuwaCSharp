@@ -14,5 +14,6 @@ public enum EChatMsgType
 	EmojiOption,
 	Voice,
 	Activity,
-	ActivityMainView
+	ActivityMainView,
+	ActivityMainViewByController
 }

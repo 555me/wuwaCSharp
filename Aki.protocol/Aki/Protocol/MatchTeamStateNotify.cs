@@ -11,7 +11,7 @@ public sealed class MatchTeamStateNotify : IMessage<MatchTeamStateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TeamStateFieldNumber = 8;
+	public const int TeamStateFieldNumber = 6;
 
 	private MatchTeamState teamState_;
 
@@ -126,7 +126,7 @@ public sealed class MatchTeamStateNotify : IMessage<MatchTeamStateNotify>, IMess
 	{
 		if (TeamState != MatchTeamState.WaiteConfirm)
 		{
-			output.WriteRawTag((byte)64);
+			output.WriteRawTag((byte)48);
 			output.WriteEnum((int)TeamState);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class MatchTeamStateNotify : IMessage<MatchTeamStateNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 64)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

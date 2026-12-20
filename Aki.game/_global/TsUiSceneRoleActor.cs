@@ -9,6 +9,13 @@ using UnrealEngine.Utils;
 [UnrealObjectPath("/Game/Aki/TypeScript/Game/Module/UiComponent/TsUiSceneRoleActor.TsUiSceneRoleActor_C")]
 public class TsUiSceneRoleActor : AActor, IUnrealUObject, IUnrealObject
 {
+	[StructLayout(LayoutKind.Explicit, Size = 8)]
+	protected ref struct __NotifyNatureStart_FunctionParams
+	{
+		[FieldOffset(0)]
+		public nint sourceAnimInstance;
+	}
+
 	[StructLayout(LayoutKind.Explicit, Size = 1)]
 	protected ref struct __IsShowUiWepaonEffect_FunctionParams
 	{
@@ -31,6 +38,8 @@ public class TsUiSceneRoleActor : AActor, IUnrealUObject, IUnrealObject
 	private static int __PropertyOffset_DefaultSceneRoot;
 
 	public unsafe USceneComponent? DefaultSceneRoot => BuiltinUtils.ObjectPropertyGetter<USceneComponent>((void**)(((UnrealObject)this).NativePtr + __PropertyOffset_DefaultSceneRoot));
+
+	public event Action<UAnimInstance>? NatureStarted;
 
 	public void Init(int roleActorIndex, EUiModelUseWay useWay)
 	{
@@ -76,8 +85,22 @@ public class TsUiSceneRoleActor : AActor, IUnrealUObject, IUnrealObject
 		return RoleActorIndex;
 	}
 
+	[UFunction(/*Could not decode attribute arguments.*/)]
+	public void NotifyNatureStart(UAnimInstance sourceAnimInstance)
+	{
+		Model?.GetComponent<UiRoleDataComponent>();
+		UiModelActorComponent uiModelActorComponent = Model?.GetComponent<UiModelActorComponent>();
+		USkeletalMeshComponent val = uiModelActorComponent?.MainMeshComponent;
+		if (val != null && ((UnrealObject)val).IsValid())
+		{
+			uiModelActorComponent.GetAnimInstanceFromSkeletalMesh(val);
+		}
+		NatureStarted?.Invoke(sourceAnimInstance);
+	}
+
 	public void Destroy()
 	{
+		NatureStarted = null;
 		Model?.End();
 		Model?.Clear();
 		Model = null;
@@ -166,6 +189,12 @@ public class TsUiSceneRoleActor : AActor, IUnrealUObject, IUnrealObject
 	protected unsafe virtual void __CPPCALL_ReceiveTick_Implementation(__ReceiveTick_FunctionParams* __Params)
 	{
 		ReceiveTick_Implementation(((__ReceiveTick_FunctionParams)__Params).DeltaSeconds);
+	}
+
+	protected unsafe virtual void __CPPCALL_NotifyNatureStart_Implementation(__NotifyNatureStart_FunctionParams* __Params)
+	{
+		UAnimInstance orCreateUObjectByNativePointer = BuiltinUtils.GetOrCreateUObjectByNativePointer<UAnimInstance>(__Params->sourceAnimInstance);
+		NotifyNatureStart(orCreateUObjectByNativePointer);
 	}
 
 	protected unsafe virtual void __CPPCALL_IsShowUiWepaonEffect_Implementation(__IsShowUiWepaonEffect_FunctionParams* __Params)

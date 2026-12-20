@@ -32,7 +32,7 @@ public class BuffModel : ModelBase
 
 	public void ClearAllDefs()
 	{
-		Log.Instance.Info((ELogModule)144, (ELogAuthor)103, "[热更][db_buff.db] 清空解析后缓存", new ReadOnlySpan<(string, object)>(("清空前条数", (object)BuffDefMaps.Count)));
+		Log.Instance.Info((ELogModule)147, (ELogAuthor)103, "[热更][db_buff.db] 清空解析后缓存", new ReadOnlySpan<(string, object)>(("清空前条数", (object)BuffDefMaps.Count)));
 		BuffDefMaps.Clear();
 	}
 

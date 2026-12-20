@@ -13,9 +13,9 @@ public sealed class RoleIllustratedInfoResponse : IMessage<RoleIllustratedInfoRe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIllustratedInfosFieldNumber = 12;
+	public const int RoleIllustratedInfosFieldNumber = 11;
 
-	private static readonly FieldCodec<RoleIllustratedInfo> _repeated_roleIllustratedInfos_codec = FieldCodec.ForMessage<RoleIllustratedInfo>(98u, RoleIllustratedInfo.Parser);
+	private static readonly FieldCodec<RoleIllustratedInfo> _repeated_roleIllustratedInfos_codec = FieldCodec.ForMessage<RoleIllustratedInfo>(90u, RoleIllustratedInfo.Parser);
 
 	private readonly RepeatedField<RoleIllustratedInfo> roleIllustratedInfos_ = new RepeatedField<RoleIllustratedInfo>();
 
@@ -187,7 +187,7 @@ public sealed class RoleIllustratedInfoResponse : IMessage<RoleIllustratedInfoRe
 			case 26u:
 				weaponIllustratedInfos_.AddEntriesFrom(ref input, _repeated_weaponIllustratedInfos_codec);
 				break;
-			case 98u:
+			case 90u:
 				roleIllustratedInfos_.AddEntriesFrom(ref input, _repeated_roleIllustratedInfos_codec);
 				break;
 			}

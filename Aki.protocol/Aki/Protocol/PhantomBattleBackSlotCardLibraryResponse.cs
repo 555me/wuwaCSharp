@@ -11,15 +11,15 @@ public sealed class PhantomBattleBackSlotCardLibraryResponse : IMessage<PhantomB
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 5;
+	public const int ErrorCodeFieldNumber = 12;
 
 	private ErrorCode errorCode_;
 
-	public const int CardUidFieldNumber = 13;
+	public const int CardUidFieldNumber = 10;
 
 	private int cardUid_;
 
-	public const int CurCardLibraryNumFieldNumber = 4;
+	public const int CurCardLibraryNumFieldNumber = 11;
 
 	private int curCardLibraryNum_;
 
@@ -178,20 +178,20 @@ public sealed class PhantomBattleBackSlotCardLibraryResponse : IMessage<PhantomB
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		if (CardUid != 0)
+		{
+			output.WriteRawTag((byte)80);
+			output.WriteInt32(CardUid);
+		}
 		if (CurCardLibraryNum != 0)
 		{
-			output.WriteRawTag((byte)32);
+			output.WriteRawTag((byte)88);
 			output.WriteInt32(CurCardLibraryNum);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)96);
 			output.WriteEnum((int)ErrorCode);
-		}
-		if (CardUid != 0)
-		{
-			output.WriteRawTag((byte)104);
-			output.WriteInt32(CardUid);
 		}
 		if (_unknownFields != null)
 		{
@@ -264,14 +264,14 @@ public sealed class PhantomBattleBackSlotCardLibraryResponse : IMessage<PhantomB
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 32u:
+			case 80u:
+				CardUid = input.ReadInt32();
+				break;
+			case 88u:
 				CurCardLibraryNum = input.ReadInt32();
 				break;
-			case 40u:
+			case 96u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 104u:
-				CardUid = input.ReadInt32();
 				break;
 			}
 		}

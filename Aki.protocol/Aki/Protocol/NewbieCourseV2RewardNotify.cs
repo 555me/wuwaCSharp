@@ -13,13 +13,13 @@ public sealed class NewbieCourseV2RewardNotify : IMessage<NewbieCourseV2RewardNo
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 11;
+	public const int ActivityIdFieldNumber = 12;
 
 	private int activityId_;
 
-	public const int HadTakeRewardFieldNumber = 13;
+	public const int HadTakeRewardFieldNumber = 8;
 
-	private static readonly FieldCodec<int> _repeated_hadTakeReward_codec = FieldCodec.ForInt32(106u);
+	private static readonly FieldCodec<int> _repeated_hadTakeReward_codec = FieldCodec.ForInt32(66u);
 
 	private readonly RepeatedField<int> hadTakeReward_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class NewbieCourseV2RewardNotify : IMessage<NewbieCourseV2RewardNo
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		hadTakeReward_.WriteTo(ref output, _repeated_hadTakeReward_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(ActivityId);
 		}
-		hadTakeReward_.WriteTo(ref output, _repeated_hadTakeReward_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class NewbieCourseV2RewardNotify : IMessage<NewbieCourseV2RewardNo
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 104u:
-			case 106u:
+			case 64u:
+			case 66u:
 				hadTakeReward_.AddEntriesFrom(ref input, _repeated_hadTakeReward_codec);
+				break;
+			case 96u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

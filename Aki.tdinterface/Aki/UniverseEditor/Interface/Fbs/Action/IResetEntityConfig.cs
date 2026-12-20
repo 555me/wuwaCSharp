@@ -21,11 +21,6 @@ public struct IResetEntityConfig : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IResetEntityConfig GetRootAsIResetEntityConfig(ByteBuffer _bb)
 	{
 		return GetRootAsIResetEntityConfig(_bb, default);
@@ -47,53 +42,5 @@ public struct IResetEntityConfig : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IResetEntityConfig> CreateIResetEntityConfig(FlatBufferBuilder builder, EResetEntityType Type = EResetEntityType.TeleControl)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndIResetEntityConfig(builder);
-	}
-
-	public static void StartIResetEntityConfig(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EResetEntityType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<IResetEntityConfig> EndIResetEntityConfig(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IResetEntityConfig>(builder.EndTable());
-	}
-
-	public IResetEntityConfigT UnPack()
-	{
-		IResetEntityConfigT resetEntityConfigT = new IResetEntityConfigT();
-		UnPackTo(resetEntityConfigT);
-		return resetEntityConfigT;
-	}
-
-	public void UnPackTo(IResetEntityConfigT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<IResetEntityConfig> Pack(FlatBufferBuilder builder, IResetEntityConfigT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIResetEntityConfig(builder, _o.Type);
 	}
 }

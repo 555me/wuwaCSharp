@@ -9,6 +9,11 @@ public class RouletteConfig : ConfigBase
 
 	public static RouletteConfig Instance => _Instance;
 
+	public Nullable GetCollectiblesDetectionById(int id)
+	{
+		return ConfigCollectiblesDetectionById.GetConfig(id, true);
+	}
+
 	public Nullable GetExploreConfigById(int id)
 	{
 		return ConfigExploreToolsByPhantomSkillId.GetConfig(id, true);

@@ -39,7 +39,7 @@ public class FXboxUserIdResult : UnrealScriptStructProxy, IUnrealScriptStructPro
 		}
 	}
 
-	public static UScriptStructStackOnlyPtr StaticStruct()
+	public new static UScriptStructStackOnlyPtr StaticStruct()
 	{
 		return (_ScriptStructPtr != 0) ? _ScriptStructPtr : UObjectGlobals.StaticLoadScriptStruct("/Script/KuroUtility.XboxUserIdResult", ref _ScriptStructPtr);
 	}
@@ -63,12 +63,12 @@ public class FXboxUserIdResult : UnrealScriptStructProxy, IUnrealScriptStructPro
 	{
 	}
 
-	public static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
+	public new static IUnrealScriptStructProxy CreateFromPointer(nint Pointer)
 	{
 		return new FXboxUserIdResult(Pointer, bWithMoveAssign: false, bWithCopyAssignIfCannotMove: true);
 	}
 
-	public static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
+	public new static IUnrealScriptStructProxy CreateReferenceFromPointer(nint Pointer, UnrealObject MemoryOwner)
 	{
 		return new FXboxUserIdResult(Pointer, MemoryOwner);
 	}

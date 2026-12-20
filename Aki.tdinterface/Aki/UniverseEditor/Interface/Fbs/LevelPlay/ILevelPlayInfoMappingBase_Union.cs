@@ -6,5 +6,6 @@ public enum ILevelPlayInfoMappingBase_Union : byte
 	ILevelPlayInfoMappingBase,
 	ILevelPlayInfoMappingPunishReport,
 	ILevelPlayInfoMappingSoaringChallenge,
-	ILevelPlayInfoMappingNightmareSpawnPoint
+	ILevelPlayInfoMappingNightmareSpawnPoint,
+	ILevelPlayInfoMappingRedNameMonster
 }

@@ -11,15 +11,15 @@ public sealed class NewPlayerSupportTrialRoleLvUpResponse : IMessage<NewPlayerSu
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int CodeFieldNumber = 9;
+	public const int CodeFieldNumber = 15;
 
 	private ErrorCode code_;
 
-	public const int RoleIdFieldNumber = 10;
+	public const int RoleIdFieldNumber = 14;
 
 	private int roleId_;
 
-	public const int CurUseRoleInfoFieldNumber = 15;
+	public const int CurUseRoleInfoFieldNumber = 13;
 
 	private roleInfo curUseRoleInfo_;
 
@@ -178,20 +178,20 @@ public sealed class NewPlayerSupportTrialRoleLvUpResponse : IMessage<NewPlayerSu
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Code != ErrorCode.Success)
+		if (curUseRoleInfo_ != null)
 		{
-			output.WriteRawTag((byte)72);
-			output.WriteEnum((int)Code);
+			output.WriteRawTag((byte)106);
+			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
 		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(RoleId);
 		}
-		if (curUseRoleInfo_ != null)
+		if (Code != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)122);
-			output.WriteMessage((IMessage)(object)CurUseRoleInfo);
+			output.WriteRawTag((byte)120);
+			output.WriteEnum((int)Code);
 		}
 		if (_unknownFields != null)
 		{
@@ -269,18 +269,18 @@ public sealed class NewPlayerSupportTrialRoleLvUpResponse : IMessage<NewPlayerSu
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 72u:
-				Code = (ErrorCode)input.ReadEnum();
-				break;
-			case 80u:
-				RoleId = input.ReadInt32();
-				break;
-			case 122u:
+			case 106u:
 				if (curUseRoleInfo_ == null)
 				{
 					CurUseRoleInfo = new roleInfo();
 				}
 				input.ReadMessage((IMessage)(object)CurUseRoleInfo);
+				break;
+			case 112u:
+				RoleId = input.ReadInt32();
+				break;
+			case 120u:
+				Code = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

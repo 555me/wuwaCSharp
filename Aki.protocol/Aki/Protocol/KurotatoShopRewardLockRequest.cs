@@ -11,7 +11,7 @@ public sealed class KurotatoShopRewardLockRequest : IMessage<KurotatoShopRewardL
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SelectionIdFieldNumber = 13;
+	public const int SelectionIdFieldNumber = 6;
 
 	private int selectionId_;
 
@@ -126,7 +126,7 @@ public sealed class KurotatoShopRewardLockRequest : IMessage<KurotatoShopRewardL
 	{
 		if (SelectionId != 0)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(SelectionId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class KurotatoShopRewardLockRequest : IMessage<KurotatoShopRewardL
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 48)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

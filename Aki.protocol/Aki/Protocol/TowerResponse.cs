@@ -11,7 +11,7 @@ public sealed class TowerResponse : IMessage<TowerResponse>, IMessage, IEquatabl
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TowerInfoFieldNumber = 2;
+	public const int TowerInfoFieldNumber = 10;
 
 	private TowerInfo towerInfo_;
 
@@ -126,7 +126,7 @@ public sealed class TowerResponse : IMessage<TowerResponse>, IMessage, IEquatabl
 	{
 		if (towerInfo_ != null)
 		{
-			output.WriteRawTag((byte)18);
+			output.WriteRawTag((byte)82);
 			output.WriteMessage((IMessage)(object)TowerInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class TowerResponse : IMessage<TowerResponse>, IMessage, IEquatabl
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 18)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

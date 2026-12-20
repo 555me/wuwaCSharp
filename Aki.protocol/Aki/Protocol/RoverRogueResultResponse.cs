@@ -11,11 +11,11 @@ public sealed class RoverRogueResultResponse : IMessage<RoverRogueResultResponse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 1;
+	public const int ErrorCodeFieldNumber = 9;
 
 	private ErrorCode errorCode_;
 
-	public const int ResultInfoFieldNumber = 10;
+	public const int ResultInfoFieldNumber = 15;
 
 	private RoverRogueResultInfo resultInfo_;
 
@@ -153,12 +153,12 @@ public sealed class RoverRogueResultResponse : IMessage<RoverRogueResultResponse
 	{
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)72);
 			output.WriteEnum((int)ErrorCode);
 		}
 		if (resultInfo_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)122);
 			output.WriteMessage((IMessage)(object)ResultInfo);
 		}
 		if (_unknownFields != null)
@@ -229,10 +229,10 @@ public sealed class RoverRogueResultResponse : IMessage<RoverRogueResultResponse
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 8u:
+			case 72u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 82u:
+			case 122u:
 				if (resultInfo_ == null)
 				{
 					ResultInfo = new RoverRogueResultInfo();

@@ -1243,30 +1243,9 @@ public class DamageUiManager : Singleton
 
 	public void StartUeDamageUiManager()
 	{
-		//IL_0022: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
-		if (UeDamageUiManagerInternal != null)
+		if (UeDamageUiManagerInternal == null)
 		{
-			return;
-		}
-		UeDamageUiManagerInternal = UDamageUiManager.CreateInstance((UObject)(object)GlobalData.World);
-		if (DamageDynamicBatchActor == null)
-		{
-			UniTaskExtensions.ContinueWith(PreloadAsync(), (Action)(() =>
-			{
-				if (UeDamageUiManagerInternal != null)
-				{
-					InitUeDamageUiManager(UeDamageUiManagerInternal);
-				}
-				else
-				{
-					DamageDynamicBatchActor = null;
-					DamageViewActor = null;
-				}
-			}));
-		}
-		else
-		{
+			UeDamageUiManagerInternal = UDamageUiManager.CreateInstance((UObject)(object)GlobalData.World);
 			InitUeDamageUiManager(UeDamageUiManagerInternal);
 		}
 	}

@@ -54,7 +54,7 @@ public class RolePreviewAttributeTabView : UiTabViewBase
 		RoleViewAgent = ExtraParams as RoleViewAgent;
 		if (RoleViewAgent == null)
 		{
-			Log.Instance.Error((ELogModule)63, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RolePreviewAttributeTabView")));
+			Log.Instance.Error((ELogModule)65, (ELogAuthor)59, "RoleViewAgent为空", new ReadOnlySpan<(string, object)>(("界面名称", (object)"RolePreviewAttributeTabView")));
 			return;
 		}
 		AttributeLayout = new GenericLayoutNew<CSharpScript.Game.Module.RoleUi.RoleAttributeItem>((UUILayoutBase)(object)GetVerticalLayout(3), InitRoleAttributeItem);

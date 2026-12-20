@@ -40,16 +40,16 @@ public sealed class DialogueScript
 		{
 			foreach (ActionInfo item in flowStateActions)
 			{
-				if (val == null && (int)item.Name == 79)
+				if (val == null && (int)item.Name == 81)
 				{
 					ActionParams val2 = item.Params;
 					val = (SetPlotMode)(object)((val2 is SetPlotMode) ? val2 : null);
 				}
-				if ((int)item.Name == 85 && item.Params is ShowTalk)
+				if ((int)item.Name == 87 && item.Params is ShowTalk)
 				{
 					list.Add(item);
 				}
-				if ((int)item.Name == 56 && item.Params is PlayMovie)
+				if ((int)item.Name == 57 && item.Params is PlayMovie)
 				{
 					list.Add(item);
 				}

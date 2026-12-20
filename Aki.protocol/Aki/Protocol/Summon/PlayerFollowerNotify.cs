@@ -13,13 +13,13 @@ public sealed class PlayerFollowerNotify : IMessage<PlayerFollowerNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int PlayerIdFieldNumber = 6;
+	public const int PlayerIdFieldNumber = 14;
 
 	private int playerId_;
 
-	public const int ListPlayerFollowerPbFieldNumber = 3;
+	public const int ListPlayerFollowerPbFieldNumber = 13;
 
-	private static readonly FieldCodec<PlayerFollowerPb> _repeated_listPlayerFollowerPb_codec = FieldCodec.ForMessage<PlayerFollowerPb>(26u, PlayerFollowerPb.Parser);
+	private static readonly FieldCodec<PlayerFollowerPb> _repeated_listPlayerFollowerPb_codec = FieldCodec.ForMessage<PlayerFollowerPb>(106u, PlayerFollowerPb.Parser);
 
 	private readonly RepeatedField<PlayerFollowerPb> listPlayerFollowerPb_ = new RepeatedField<PlayerFollowerPb>();
 
@@ -145,7 +145,7 @@ public sealed class PlayerFollowerNotify : IMessage<PlayerFollowerNotify>, IMess
 		listPlayerFollowerPb_.WriteTo(ref output, _repeated_listPlayerFollowerPb_codec);
 		if (PlayerId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(PlayerId);
 		}
 		if (_unknownFields != null)
@@ -205,10 +205,10 @@ public sealed class PlayerFollowerNotify : IMessage<PlayerFollowerNotify>, IMess
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 26u:
+			case 106u:
 				listPlayerFollowerPb_.AddEntriesFrom(ref input, _repeated_listPlayerFollowerPb_codec);
 				break;
-			case 48u:
+			case 112u:
 				PlayerId = input.ReadInt32();
 				break;
 			}

@@ -203,7 +203,7 @@ public class SpringManorSubView : ActivitySubViewBase
 		Nullable val = SpringManorConfig.Instance?.GetLevelConfigById(atmosphereLevel);
 		if (!val.HasValue)
 		{
-			Log.Instance.Error((ELogModule)321, (ELogAuthor)91, $"获取不到等级配置！{atmosphereLevel}", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)324, (ELogAuthor)91, $"获取不到等级配置！{atmosphereLevel}", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		MathUtils instance2 = MathUtils.Instance;

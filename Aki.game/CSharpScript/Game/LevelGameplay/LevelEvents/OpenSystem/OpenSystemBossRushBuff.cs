@@ -55,7 +55,7 @@ public class OpenSystemBossRushBuff : OpenSystemBase
 				int bossRushSelectedBuffId = BossRushController.Instance.GetBossRushSelectedBuffId(instanceId);
 				if (bossRushSelectedBuffId == 0)
 				{
-					Log.Instance.Error((ELogModule)199, (ELogAuthor)28, "找不到当前BOSSRUSH 选择的buff", new ReadOnlySpan<(string, object)>(("currentInstanceLevelId", (object)instanceId)));
+					Log.Instance.Error((ELogModule)202, (ELogAuthor)28, "找不到当前BOSSRUSH 选择的buff", new ReadOnlySpan<(string, object)>(("currentInstanceLevelId", (object)instanceId)));
 					result = false;
 				}
 				else
@@ -79,7 +79,7 @@ public class OpenSystemBossRushBuff : OpenSystemBase
 					_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 					buffer[0] = ("buffId", bossRushSelectedBuffId);
 					buffer[1] = ("classLevel", boardId);
-					instance2.Error((ELogModule)199, (ELogAuthor)28, "找不到当前BOSSRUSH 选择的buff的配置", (ReadOnlySpan<(string, object)>)buffer);
+					instance2.Error((ELogModule)202, (ELogAuthor)28, "找不到当前BOSSRUSH 选择的buff的配置", (ReadOnlySpan<(string, object)>)buffer);
 					result = false;
 				}
 				goto end_IL_0007;

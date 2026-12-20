@@ -11,11 +11,11 @@ public sealed class GachaPoolDetailResponse : IMessage<GachaPoolDetailResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 3;
+	public const int ErrorCodeFieldNumber = 14;
 
 	private ErrorCode errorCode_;
 
-	public const int DetailFieldNumber = 10;
+	public const int DetailFieldNumber = 8;
 
 	private GachaPoolDetail detail_;
 
@@ -151,15 +151,15 @@ public sealed class GachaPoolDetailResponse : IMessage<GachaPoolDetailResponse>,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (ErrorCode != ErrorCode.Success)
-		{
-			output.WriteRawTag((byte)24);
-			output.WriteEnum((int)ErrorCode);
-		}
 		if (detail_ != null)
 		{
-			output.WriteRawTag((byte)82);
+			output.WriteRawTag((byte)66);
 			output.WriteMessage((IMessage)(object)Detail);
+		}
+		if (ErrorCode != ErrorCode.Success)
+		{
+			output.WriteRawTag((byte)112);
+			output.WriteEnum((int)ErrorCode);
 		}
 		if (_unknownFields != null)
 		{
@@ -229,15 +229,15 @@ public sealed class GachaPoolDetailResponse : IMessage<GachaPoolDetailResponse>,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
-				break;
-			case 82u:
+			case 66u:
 				if (detail_ == null)
 				{
 					Detail = new GachaPoolDetail();
 				}
 				input.ReadMessage((IMessage)(object)Detail);
+				break;
+			case 112u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

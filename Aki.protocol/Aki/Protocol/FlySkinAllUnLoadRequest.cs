@@ -11,7 +11,7 @@ public sealed class FlySkinAllUnLoadRequest : IMessage<FlySkinAllUnLoadRequest>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int SkinTypeFieldNumber = 7;
+	public const int SkinTypeFieldNumber = 2;
 
 	private int skinType_;
 
@@ -126,7 +126,7 @@ public sealed class FlySkinAllUnLoadRequest : IMessage<FlySkinAllUnLoadRequest>,
 	{
 		if (SkinType != 0)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(SkinType);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class FlySkinAllUnLoadRequest : IMessage<FlySkinAllUnLoadRequest>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 56)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -98,11 +98,7 @@ public class RangeComponent : EntityComponent
 
 	public List<UShapeComponent> GetShapeComps()
 	{
-		if (!(RuntimeRangeShape is IRangeShapeWithSimpleShape rangeShapeWithSimpleShape))
-		{
-			return new List<UShapeComponent>();
-		}
-		return NoLinq.WhereToList<UShapeComponent>((IEnumerable<UShapeComponent>)rangeShapeWithSimpleShape.GetShapeComps(), (Func<UShapeComponent, bool>)((UShapeComponent comp) => ((UnrealObject)comp).IsValid()));
+		return ((RuntimeRangeShape is IRangeShapeWithSimpleShape rangeShapeWithSimpleShape) ? NoLinq.WhereToList<UShapeComponent>((IEnumerable<UShapeComponent>)rangeShapeWithSimpleShape.GetShapeComps(), (Func<UShapeComponent, bool>)((UShapeComponent comp) => ((UnrealObject)comp).IsValid())) : null) ?? new List<UShapeComponent>();
 	}
 
 	public UMeshComponent? GetMeshComp()
@@ -117,11 +113,7 @@ public class RangeComponent : EntityComponent
 
 	public List<UShapeComponent> GetExpandedExitShapeComps()
 	{
-		if (!(RuntimeRangeShape is IRangeShapeWithSimpleShape rangeShapeWithSimpleShape))
-		{
-			return new List<UShapeComponent>();
-		}
-		return NoLinq.WhereToList<UShapeComponent>((IEnumerable<UShapeComponent>)rangeShapeWithSimpleShape.GetExitShapeComps(), (Func<UShapeComponent, bool>)((UShapeComponent comp) => ((UnrealObject)comp).IsValid()));
+		return ((RuntimeRangeShape is IRangeShapeWithSimpleShape rangeShapeWithSimpleShape) ? NoLinq.WhereToList<UShapeComponent>((IEnumerable<UShapeComponent>)rangeShapeWithSimpleShape.GetExitShapeComps(), (Func<UShapeComponent, bool>)((UShapeComponent comp) => ((UnrealObject)comp).IsValid())) : null) ?? new List<UShapeComponent>();
 	}
 
 	public UMeshComponent? GetExpandedExitMeshComp()
@@ -220,7 +212,7 @@ public class RangeComponent : EntityComponent
 			buffer[0] = ("CreatureDataId", CreatureDataComp.GetCreatureDataId());
 			buffer[1] = ("ConfigId", CreatureDataComp.GetPbDataId());
 			buffer[2] = ("PlayerId", CreatureDataComp.GetPlayerId());
-			instance.Error((ELogModule)101, (ELogAuthor)30, "[RangeComponent] 范围数据出错", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)103, (ELogAuthor)30, "[RangeComponent] 范围数据出错", (ReadOnlySpan<(string, object)>)buffer);
 			return false;
 		}
 		InitNetworkTypeData(val);
@@ -234,7 +226,7 @@ public class RangeComponent : EntityComponent
 			buffer2[1] = ("ConfigId", CreatureDataComp.GetPbDataId());
 			buffer2[2] = ("ReqEntityAccessRange", NeedReqEntityAccessRange);
 			buffer2[3] = ("ReqPlayerAccessRange", NeedReqPlayerAccessRange);
-			instance2.Info((ELogModule)74, (ELogAuthor)40, "[RangeComponent] 初始化网络节省配置完成", (ReadOnlySpan<(string, object)>)buffer2);
+			instance2.Info((ELogModule)76, (ELogAuthor)40, "[RangeComponent] 初始化网络节省配置完成", (ReadOnlySpan<(string, object)>)buffer2);
 		}
 		EntitiesInRangeLocal = new Dictionary<int, EntityHandle>();
 		ActorsInRangeLocal = new HashSet<AActor>();
@@ -503,6 +495,11 @@ public class RangeComponent : EntityComponent
 		{
 			externalRangeActorShape.RegisterExternalRangeActorLifecycleCallbacks(OnExternalRangeActorLost, OnExternalRangeActorRestored);
 		}
+		EntityHandle entityById = CreatureModel.Instance.GetEntityById(((ObjectBase)((EntityComponent)this).Entity).Id);
+		if (entityById != null && !EventSystem.Instance.HasWithTarget<ERemoveEntityType, EntityHandle>(entityById, EEventName.RemoveEntity, OnRemoveEntity))
+		{
+			EventSystem.Instance.AddWithTargetUseHoldKey((object)this, (object)entityById, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
+		}
 		RuntimeRangeShape.InitializeRangeShape(OnRuntimeRangeShapeInitialized);
 		return true;
 	}
@@ -602,7 +599,7 @@ public class RangeComponent : EntityComponent
 				buffer[0] = ("CreatureDataId", CreatureDataComp.GetCreatureDataId());
 				buffer[1] = ("ConfigId", CreatureDataComp.GetPbDataId());
 				buffer[2] = ("PlayerId", CreatureDataComp.GetPlayerId());
-				instance.Error((ELogModule)101, (ELogAuthor)40, "[RangeComponent] 查询自身实体Handle失败", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)103, (ELogAuthor)40, "[RangeComponent] 查询自身实体Handle失败", (ReadOnlySpan<(string, object)>)buffer);
 				return;
 			}
 			if (!EventSystem.Instance.Has<EAddEntityType, EntityHandle, AActor>(EEventName.AddEntity, OnAddEntity))
@@ -633,7 +630,7 @@ public class RangeComponent : EntityComponent
 		reference = ("ShapeType", (shapeConfig != null) ? new Nullable(shapeConfig.Type) : ((Nullable)null));
 		buffer2[4] = ("RuntimeShapeType", RuntimeRangeShape?.GetType().Name);
 		buffer2[5] = ("InitSuccess", initSuccess);
-		instance2.Error((ELogModule)101, (ELogAuthor)30, "[RangeComponent] RangeActor初始化失败", (ReadOnlySpan<(string, object)>)buffer2);
+		instance2.Error((ELogModule)103, (ELogAuthor)30, "[RangeComponent] RangeActor初始化失败", (ReadOnlySpan<(string, object)>)buffer2);
 	}
 
 	private void OnExternalRangeActorLost()
@@ -707,7 +704,7 @@ public class RangeComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("CreatureDataId", CreatureDataComp.GetCreatureDataId());
 				buffer[1] = ("ConfigId", CreatureDataComp.GetPbDataId());
-				instance.Info((ELogModule)74, (ELogAuthor)40, "[RangeComponent] 完成初始化(开始)", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)76, (ELogAuthor)40, "[RangeComponent] 完成初始化(开始)", (ReadOnlySpan<(string, object)>)buffer);
 			}
 			RegisterInOutRangeCallbacks();
 			ForceCheckOverlapAndCallbackEnter(bReqServer: false);
@@ -722,7 +719,7 @@ public class RangeComponent : EntityComponent
 				_003C_003Ey__InlineArray2<(string, object)> buffer2 = default;
 				buffer2[0] = ("CreatureDataId", CreatureDataComp.GetCreatureDataId());
 				buffer2[1] = ("ConfigId", CreatureDataComp.GetPbDataId());
-				instance2.Info((ELogModule)74, (ELogAuthor)40, "[RangeComponent] 完成初始化(结束)", (ReadOnlySpan<(string, object)>)buffer2);
+				instance2.Info((ELogModule)76, (ELogAuthor)40, "[RangeComponent] 完成初始化(结束)", (ReadOnlySpan<(string, object)>)buffer2);
 			}
 		}
 	}
@@ -875,7 +872,7 @@ public class RangeComponent : EntityComponent
 			buffer[0] = ("ShapeType", shapeConfig.Type);
 			buffer[1] = ("ConfigShapeType", ((object)shapeConfig).GetType().Name);
 			buffer[2] = ("ConfigId", CreatureDataComp?.GetPbDataId());
-			instance.Error((ELogModule)101, (ELogAuthor)40, "[RangeComponent] 不支持的配置类型", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)103, (ELogAuthor)40, "[RangeComponent] 不支持的配置类型", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (RequestedParentActor != null || RequestedParentSocket.HasValue || !RequestedParentResetPosition)
 		{
@@ -899,11 +896,6 @@ public class RangeComponent : EntityComponent
 		{
 			EventSystem.Instance.Add<EntityHandle, EntityHandle>(EEventName.OnChangeRole, HandleChangeRole);
 		}
-		EntityHandle entityById = CreatureModel.Instance.GetEntityById(((ObjectBase)((EntityComponent)this).Entity).Id);
-		if (entityById != null && !EventSystem.Instance.HasWithTarget<ERemoveEntityType, EntityHandle>(entityById, EEventName.RemoveEntity, OnRemoveEntity))
-		{
-			EventSystem.Instance.AddWithTargetUseHoldKey((object)this, (object)entityById, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
-		}
 		IsEnableInOutRange = true;
 		if (RuntimeRangeShape is IRangeShapeTick)
 		{
@@ -917,11 +909,6 @@ public class RangeComponent : EntityComponent
 		if (EventSystem.Instance.Has<EntityHandle, EntityHandle>(EEventName.OnChangeRole, HandleChangeRole))
 		{
 			EventSystem.Instance.Remove<EntityHandle, EntityHandle>(EEventName.OnChangeRole, HandleChangeRole);
-		}
-		EntityHandle entityById = CreatureModel.Instance.GetEntityById(((ObjectBase)((EntityComponent)this).Entity).Id);
-		if (entityById != null && EventSystem.Instance.HasWithTarget<ERemoveEntityType, EntityHandle>(entityById, EEventName.RemoveEntity, OnRemoveEntity))
-		{
-			EventSystem.Instance.RemoveWithTargetUseKey((object)this, (object)entityById, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
 		}
 		TryDisableTick("UnregisterInOutRangeCallbacks");
 		IsEnableInOutRange = false;
@@ -955,7 +942,7 @@ public class RangeComponent : EntityComponent
 			buffer[1] = ("ConfigId", CreatureDataComp.GetPbDataId());
 			buffer[2] = ("OtherActorPathName", UKismetSystemLibrary.GetPathName((UObject)(object)otherActor));
 			buffer[3] = ("OtherActorDisplayName", UKismetSystemLibrary.GetDisplayName((UObject)(object)otherActor));
-			instance.Info((ELogModule)101, (ELogAuthor)40, text, (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)103, (ELogAuthor)40, text, (ReadOnlySpan<(string, object)>)buffer);
 		}
 		UpdateAndCallbackOverlap(otherActor, isEnter);
 	}
@@ -992,7 +979,7 @@ public class RangeComponent : EntityComponent
 			buffer[4] = ("BaseCharacterEntityId", Global.BaseCharacter?.EntityId);
 			buffer[5] = ("OldMyRoleTriggerInRange", IsMyRoleTriggerInRangeLocal());
 			buffer[6] = ("OldMyPlayerInRange", IsOverlappingPlayer());
-			instance.Info((ELogModule)101, (ELogAuthor)40, "[RangeComponent] MyRoleTrigger触发UpdateAndCallbackOverlap", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)103, (ELogAuthor)40, "[RangeComponent] MyRoleTrigger触发UpdateAndCallbackOverlap", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		EntityHandle entityHandle = ExtractEntity(otherActor);
 		if (entityHandle != null && entityHandle.Valid)
@@ -1126,7 +1113,7 @@ public class RangeComponent : EntityComponent
 			buffer[0] = ("CreatureDataId", CreatureDataComp?.GetCreatureDataId());
 			buffer[1] = ("ConfigId", CreatureDataComp?.GetPbDataId());
 			buffer[2] = ("bReqServer", bReqServer);
-			instance.Info((ELogModule)101, (ELogAuthor)40, "[RangeComponent] 强制检查当前重叠情况并触发进入范围事件", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Info((ELogModule)103, (ELogAuthor)40, "[RangeComponent] 强制检查当前重叠情况并触发进入范围事件", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		if (RuntimeRangeShape == null)
 		{
@@ -1144,8 +1131,10 @@ public class RangeComponent : EntityComponent
 		bool flag = IsOverlappingPlayer();
 		TsBaseCharacter? baseCharacter = Global.BaseCharacter;
 		EntityHandle playerEntityHandle = ((baseCharacter != null && ((UnrealObject)baseCharacter).IsValid()) ? CreatureModel.Instance.GetEntityById(Global.BaseCharacter.EntityId) : null);
-		List<EntityHandle> list = ((EntitiesInRangeLocal != null) ? NoLinq.ToList<EntityHandle>((IEnumerable<EntityHandle>)EntitiesInRangeLocal.Values) : new List<EntityHandle>());
-		List<AActor> list2 = ((ActorsInRangeLocal != null) ? NoLinq.ToList<AActor>((IEnumerable<AActor>)ActorsInRangeLocal) : new List<AActor>());
+		Dictionary<int, EntityHandle> entitiesInRangeLocal = EntitiesInRangeLocal;
+		List<EntityHandle> list = ((entitiesInRangeLocal != null) ? NoLinq.ToList<EntityHandle>((IEnumerable<EntityHandle>)entitiesInRangeLocal.Values) : null) ?? new List<EntityHandle>();
+		HashSet<AActor> actorsInRangeLocal = ActorsInRangeLocal;
+		List<AActor> list2 = ((actorsInRangeLocal != null) ? NoLinq.ToList<AActor>((IEnumerable<AActor>)actorsInRangeLocal) : null) ?? new List<AActor>();
 		foreach (EntityHandle item in list)
 		{
 			SetEntityInRangeLocal(item, isInRange: false);
@@ -1246,15 +1235,21 @@ public class RangeComponent : EntityComponent
 		if (handle.Id == ((ObjectBase)((EntityComponent)this).Entity).Id)
 		{
 			EventSystem.Instance.RemoveWithTargetUseKey((object)this, (object)handle, EEventName.RemoveEntity, (Delegate)new Action<ERemoveEntityType, EntityHandle>(OnRemoveEntity));
-			ForceClearOverlapAndCallbackLeave(bReqServer: false);
-			UnregisterInOutRangeCallbacks();
-			return;
+			if (GetIsLocalSetupComplete())
+			{
+				ForceClearOverlapAndCallbackLeave(bReqServer: false);
+				UnregisterInOutRangeCallbacks();
+			}
+			(RuntimeRangeShape as IDynamicRangeActorShape)?.DeactivateRangeActors();
 		}
-		bool flag = IsEntityInRange(handle.Id);
-		SetEntityInRangeLocal(handle, isInRange: false);
-		if (flag)
+		else
 		{
-			NotifyEntityRangeChanged(handle, isEnter: false, bReqServer: false);
+			bool flag = IsEntityInRange(handle.Id);
+			SetEntityInRangeLocal(handle, isInRange: false);
+			if (flag)
+			{
+				NotifyEntityRangeChanged(handle, isEnter: false, bReqServer: false);
+			}
 		}
 	}
 

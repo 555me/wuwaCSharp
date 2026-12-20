@@ -42,7 +42,7 @@ public class SolarSchoolLetterGameplay : SolarSchoolGameplayBase, ISolarSchoolLe
 		CalcPageRange(letter.Value);
 		if (TotalPageCount <= 0)
 		{
-			Log.Instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Letter] 书信页序为空", new ReadOnlySpan<(string, object)>(("configId", (object)GameplayId)));
+			Log.Instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Letter] 书信页序为空", new ReadOnlySpan<(string, object)>(("configId", (object)GameplayId)));
 			MarkFailed();
 			return;
 		}
@@ -106,7 +106,7 @@ public class SolarSchoolLetterGameplay : SolarSchoolGameplayBase, ISolarSchoolLe
 		buffer[2] = ("pageNumber", PageNumber);
 		buffer[3] = ("totalPageCount", TotalPageCount);
 		buffer[4] = ("paragraphCount", ParagraphIds.Count);
-		instance.Info((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Letter] 展示书信分页", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Letter] 展示书信分页", (ReadOnlySpan<(string, object)>)buffer);
 		View?.ShowPage(PageNumber, TotalPageCount, IsLastPage(), ParagraphIds);
 	}
 
@@ -160,7 +160,7 @@ public class SolarSchoolLetterGameplay : SolarSchoolGameplayBase, ISolarSchoolLe
 				buffer[0] = ("configId", GameplayId);
 				buffer[1] = ("pageStart", letter.PageStart);
 				buffer[2] = ("pageEnd", letter.PageEnd);
-				instance.Warn((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Letter] 起始页在结束页之后，退化为整段 PageList", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Warn((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Letter] 起始页在结束页之后，退化为整段 PageList", (ReadOnlySpan<(string, object)>)buffer);
 				num = 0;
 				num2 = TotalPageCount - 1;
 			}
@@ -186,7 +186,7 @@ public class SolarSchoolLetterGameplay : SolarSchoolGameplayBase, ISolarSchoolLe
 		_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 		buffer[0] = ("configId", GameplayId);
 		buffer[1] = ("pageId", pageId);
-		instance.Error((ELogModule)352, (ELogAuthor)38, "[SolarSchool][Letter] 起止页不在 PageList 内，检查配置", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Error((ELogModule)355, (ELogAuthor)38, "[SolarSchool][Letter] 起止页不在 PageList 内，检查配置", (ReadOnlySpan<(string, object)>)buffer);
 		return fallbackIndex;
 	}
 

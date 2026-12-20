@@ -1,4 +1,3 @@
-using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Linq;
 using Google.FlatBuffers;
@@ -9,7 +8,7 @@ public struct RogueRandomGood : IFlatbufferObject
 {
 	private Table __p;
 
-	private FrozenDictionary<string, int>? GoodsPoolWeightCache;
+	private Dictionary<string, int>? GoodsPoolWeightCache;
 
 	public ByteBuffer ByteBuffer => __p.bb;
 
@@ -109,13 +108,7 @@ public struct RogueRandomGood : IFlatbufferObject
 	{
 		if (GoodsPoolWeightCache == null)
 		{
-			GoodsPoolWeightCache = GoodsPoolWeightIter().ToFrozenDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
+			GoodsPoolWeightCache = GoodsPoolWeightIter().ToDictionary((DicStringInt kvp) => kvp.Key, (DicStringInt kvp) => kvp.Value);
 		}
-	}
-
-	public FrozenDictionary<string, int> GetGoodsPoolWeightFrozenDict()
-	{
-		EnsureGoodsPoolWeightCacheIfNeeded();
-		return GoodsPoolWeightCache;
 	}
 }

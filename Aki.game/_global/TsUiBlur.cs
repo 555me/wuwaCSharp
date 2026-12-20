@@ -1,7 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
 using UnrealEngine;
-using UnrealEngine.Extension;
 using UnrealEngine.Interface;
 using UnrealEngine.Service;
 using UnrealEngine.Utils;
@@ -82,13 +81,13 @@ public class TsUiBlur : ULGUIBehaviour, IUnrealUObject, IUnrealObject
 	{
 		if (ApplyItem != null)
 		{
-			ULGUIBPLibrary.SetGlobalBlurUIItem(GetUiBlurComponent(), UObjectExtensions.GetWorld((UObject)(object)ApplyItem));
+			ULGUIBPLibrary.SetGlobalBlurUIItem(GetUiBlurComponent(), UObjectGlobals.GetWorld((UObject)(object)ApplyItem));
 		}
 	}
 
 	private void ResetGlobalBlurUiItem()
 	{
-		ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectExtensions.GetWorld((UObject)(object)GlobalData.GameInstance));
+		ULGUIBPLibrary.ResetGlobalBlurUIItem(UObjectGlobals.GetWorld((UObject)(object)GlobalData.GameInstance));
 	}
 
 	[UFunction(/*Could not decode attribute arguments.*/)]

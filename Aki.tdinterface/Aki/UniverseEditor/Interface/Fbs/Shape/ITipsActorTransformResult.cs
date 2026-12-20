@@ -1,4 +1,3 @@
-using System;
 using Google.FlatBuffers;
 
 namespace Aki.UniverseEditor.Interface.Fbs.Shape;
@@ -74,11 +73,6 @@ public struct ITipsActorTransformResult : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ITipsActorTransformResult GetRootAsITipsActorTransformResult(ByteBuffer _bb)
 	{
 		return GetRootAsITipsActorTransformResult(_bb, default);
@@ -100,115 +94,5 @@ public struct ITipsActorTransformResult : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public Span<byte> GetReasonBytes()
-	{
-		return __p.__vector_as_span<byte>(6, 1);
-	}
-
-	public byte[] GetReasonArray()
-	{
-		return __p.__vector_as_array<byte>(6);
-	}
-
-	public static Offset<ITipsActorTransformResult> CreateITipsActorTransformResult(FlatBufferBuilder builder, bool IsSuccess = false, StringOffset ReasonOffset = default(StringOffset), ETipsActorTransformType Type = ETipsActorTransformType.Absolute, Offset<IShapeTransform> TransformWorldOffset = default(Offset<IShapeTransform>), Offset<IHollowTipsActorComponent> HollowTipsActorComponentOffset = default(Offset<IHollowTipsActorComponent>))
-	{
-		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(5);
-		AddHollowTipsActorComponent(builder, HollowTipsActorComponentOffset);
-		AddTransformWorld(builder, TransformWorldOffset);
-		AddReason(builder, ReasonOffset);
-		AddType(builder, Type);
-		AddIsSuccess(builder, IsSuccess);
-		return EndITipsActorTransformResult(builder);
-	}
-
-	public static void StartITipsActorTransformResult(FlatBufferBuilder builder)
-	{
-		builder.StartTable(5);
-	}
-
-	public static void AddIsSuccess(FlatBufferBuilder builder, bool isSuccess)
-	{
-		builder.AddBool(0, isSuccess, false);
-	}
-
-	public static void AddReason(FlatBufferBuilder builder, StringOffset reasonOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(1, reasonOffset.Value, 0);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ETipsActorTransformType type)
-	{
-		builder.AddByte(2, (byte)type, (byte)0);
-	}
-
-	public static void AddTransformWorld(FlatBufferBuilder builder, Offset<IShapeTransform> transformWorldOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(3, transformWorldOffset.Value, 0);
-	}
-
-	public static void AddHollowTipsActorComponent(FlatBufferBuilder builder, Offset<IHollowTipsActorComponent> hollowTipsActorComponentOffset)
-	{
-		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
-		builder.AddOffset(4, hollowTipsActorComponentOffset.Value, 0);
-	}
-
-	public static Offset<ITipsActorTransformResult> EndITipsActorTransformResult(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ITipsActorTransformResult>(builder.EndTable());
-	}
-
-	public ITipsActorTransformResultT UnPack()
-	{
-		ITipsActorTransformResultT tipsActorTransformResultT = new ITipsActorTransformResultT();
-		UnPackTo(tipsActorTransformResultT);
-		return tipsActorTransformResultT;
-	}
-
-	public void UnPackTo(ITipsActorTransformResultT _o)
-	{
-		_o.IsSuccess = IsSuccess;
-		_o.Reason = Reason;
-		_o.Type = Type;
-		_o.TransformWorld = (TransformWorld.HasValue ? TransformWorld.Value.UnPack() : null);
-		_o.HollowTipsActorComponent = (HollowTipsActorComponent.HasValue ? HollowTipsActorComponent.Value.UnPack() : null);
-	}
-
-	public static Offset<ITipsActorTransformResult> Pack(FlatBufferBuilder builder, ITipsActorTransformResultT _o)
-	{
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002b: Unknown result type (might be due to invalid IL or missing references)
-		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
-		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_004e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_006f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0077: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007e: Unknown result type (might be due to invalid IL or missing references)
-		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		StringOffset reasonOffset = ((_o.Reason == null) ? default(StringOffset) : builder.CreateString(_o.Reason));
-		Offset<IShapeTransform> transformWorldOffset = ((_o.TransformWorld == null) ? default(Offset<IShapeTransform>) : IShapeTransform.Pack(builder, _o.TransformWorld));
-		Offset<IHollowTipsActorComponent> hollowTipsActorComponentOffset = ((_o.HollowTipsActorComponent == null) ? default(Offset<IHollowTipsActorComponent>) : IHollowTipsActorComponent.Pack(builder, _o.HollowTipsActorComponent));
-		return CreateITipsActorTransformResult(builder, _o.IsSuccess, reasonOffset, _o.Type, transformWorldOffset, hollowTipsActorComponentOffset);
 	}
 }

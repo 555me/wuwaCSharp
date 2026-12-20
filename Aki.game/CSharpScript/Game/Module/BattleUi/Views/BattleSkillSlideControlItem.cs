@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using CSharpScript.Game.NewWorld.Character.Role.Mecha.Utils;
 using CSharpScript.Game.Ui;
 using UnrealEngine;
 
@@ -55,10 +56,11 @@ public class BattleSkillSlideControlItem : UiPanelBase
 		base.OnBeforeShow();
 		BattleUiSlideControlData slideControlData = BattleUiModel.Instance.SlideControlData;
 		RootItem.SetAnchorOffset(slideControlData.Position.ToUeVector2D(false));
-		BattleUiModel.Instance.ChildViewData.SetChildrenVisible(EBattleUiVisibleReason.SlideControl, new _003C_003Ez__ReadOnlyArray<EBattleUiChild>(new EBattleUiChild[2]
+		BattleUiModel.Instance.ChildViewData.SetChildrenVisible(EBattleUiVisibleReason.SlideControl, new _003C_003Ez__ReadOnlyArray<EBattleUiChild>(new EBattleUiChild[3]
 		{
 			EBattleUiChild.Formation,
-			EBattleUiChild.SkillButton
+			EBattleUiChild.SkillButton,
+			EBattleUiChild.MechaMobileSkillButton
 		}), bVisible: false);
 		tweenAnimPlayer.StopTweenAnim(2);
 		tweenAnimPlayer.PlayTweenAnim(1);
@@ -68,10 +70,11 @@ public class BattleSkillSlideControlItem : UiPanelBase
 	{
 		base.OnBeforeHide();
 		InputAction(null);
-		BattleUiModel.Instance.ChildViewData.SetChildrenVisible(EBattleUiVisibleReason.SlideControl, new _003C_003Ez__ReadOnlyArray<EBattleUiChild>(new EBattleUiChild[2]
+		BattleUiModel.Instance.ChildViewData.SetChildrenVisible(EBattleUiVisibleReason.SlideControl, new _003C_003Ez__ReadOnlyArray<EBattleUiChild>(new EBattleUiChild[3]
 		{
 			EBattleUiChild.Formation,
-			EBattleUiChild.SkillButton
+			EBattleUiChild.SkillButton,
+			EBattleUiChild.MechaMobileSkillButton
 		}), bVisible: true);
 		tweenAnimPlayer.StopTweenAnim(1);
 		tweenAnimPlayer.PlayTweenAnim(2);
@@ -104,11 +107,11 @@ public class BattleSkillSlideControlItem : UiPanelBase
 		Vector2D touchMoveDir = BattleUiModel.Instance.SlideControlData.TouchMoveDir;
 		if (touchMoveDir.Y <= -10.0)
 		{
-			InputAction("跳跃");
+			InputAction(MechaFunctionUtils.CurrentIsOnMecha() ? "机甲跳跃" : "跳跃");
 		}
 		else if (touchMoveDir.Y > 10.0)
 		{
-			InputAction("下降");
+			InputAction(MechaFunctionUtils.CurrentIsOnMecha() ? "机甲下降" : "下降");
 		}
 		else
 		{

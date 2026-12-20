@@ -13,17 +13,17 @@ public sealed class WuWuKujiGachaResponse : IMessage<WuWuKujiGachaResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 7;
+	public const int ErrorCodeFieldNumber = 11;
 
 	private ErrorCode errorCode_;
 
-	public const int TrickTypeFieldNumber = 3;
+	public const int TrickTypeFieldNumber = 7;
 
 	private int trickType_;
 
-	public const int AwardsFieldNumber = 13;
+	public const int AwardsFieldNumber = 1;
 
-	private static readonly FieldCodec<SingleGachaAwardPb> _repeated_awards_codec = FieldCodec.ForMessage<SingleGachaAwardPb>(106u, SingleGachaAwardPb.Parser);
+	private static readonly FieldCodec<SingleGachaAwardPb> _repeated_awards_codec = FieldCodec.ForMessage<SingleGachaAwardPb>(10u, SingleGachaAwardPb.Parser);
 
 	private readonly RepeatedField<SingleGachaAwardPb> awards_ = new RepeatedField<SingleGachaAwardPb>();
 
@@ -169,17 +169,17 @@ public sealed class WuWuKujiGachaResponse : IMessage<WuWuKujiGachaResponse>, IMe
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		awards_.WriteTo(ref output, _repeated_awards_codec);
 		if (TrickType != 0)
 		{
-			output.WriteRawTag((byte)24);
+			output.WriteRawTag((byte)56);
 			output.WriteInt32(TrickType);
 		}
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)56);
+			output.WriteRawTag((byte)88);
 			output.WriteEnum((int)ErrorCode);
 		}
-		awards_.WriteTo(ref output, _repeated_awards_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -245,14 +245,14 @@ public sealed class WuWuKujiGachaResponse : IMessage<WuWuKujiGachaResponse>, IMe
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 24u:
-				TrickType = input.ReadInt32();
+			case 10u:
+				awards_.AddEntriesFrom(ref input, _repeated_awards_codec);
 				break;
 			case 56u:
-				ErrorCode = (ErrorCode)input.ReadEnum();
+				TrickType = input.ReadInt32();
 				break;
-			case 106u:
-				awards_.AddEntriesFrom(ref input, _repeated_awards_codec);
+			case 88u:
+				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
 			}
 		}

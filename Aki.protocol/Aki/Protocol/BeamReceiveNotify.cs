@@ -11,11 +11,11 @@ public sealed class BeamReceiveNotify : IMessage<BeamReceiveNotify>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int EntityIdFieldNumber = 12;
+	public const int EntityIdFieldNumber = 4;
 
 	private long entityId_;
 
-	public const int IsSatisfiedFieldNumber = 11;
+	public const int IsSatisfiedFieldNumber = 15;
 
 	private bool isSatisfied_;
 
@@ -151,15 +151,15 @@ public sealed class BeamReceiveNotify : IMessage<BeamReceiveNotify>, IMessage, I
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (IsSatisfied)
-		{
-			output.WriteRawTag((byte)88);
-			output.WriteBool(IsSatisfied);
-		}
 		if (EntityId != 0L)
 		{
-			output.WriteRawTag((byte)96);
+			output.WriteRawTag((byte)32);
 			output.WriteInt64(EntityId);
+		}
+		if (IsSatisfied)
+		{
+			output.WriteRawTag((byte)120);
+			output.WriteBool(IsSatisfied);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class BeamReceiveNotify : IMessage<BeamReceiveNotify>, IMessage, I
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 88u:
-				IsSatisfied = input.ReadBool();
-				break;
-			case 96u:
+			case 32u:
 				EntityId = input.ReadInt64();
+				break;
+			case 120u:
+				IsSatisfied = input.ReadBool();
 				break;
 			}
 		}

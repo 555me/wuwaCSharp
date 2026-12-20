@@ -7,5 +7,6 @@ public enum EAppPlatform
 	Android,
 	IOS,
 	Mac,
+	WinGDK,
 	OpenHarmony
 }

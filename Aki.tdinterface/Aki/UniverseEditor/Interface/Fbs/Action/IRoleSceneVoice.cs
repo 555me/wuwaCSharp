@@ -34,11 +34,6 @@ public struct IRoleSceneVoice : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IRoleSceneVoice GetRootAsIRoleSceneVoice(ByteBuffer _bb)
 	{
 		return GetRootAsIRoleSceneVoice(_bb, default);
@@ -60,60 +55,5 @@ public struct IRoleSceneVoice : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IRoleSceneVoice> CreateIRoleSceneVoice(FlatBufferBuilder builder, EAudioType Type = EAudioType.RoleSceneVoice, int VoiceGroupData = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddVoiceGroupData(builder, VoiceGroupData);
-		AddType(builder, Type);
-		return EndIRoleSceneVoice(builder);
-	}
-
-	public static void StartIRoleSceneVoice(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EAudioType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddVoiceGroupData(FlatBufferBuilder builder, int voiceGroupData)
-	{
-		builder.AddInt(1, voiceGroupData, 0);
-	}
-
-	public static Offset<IRoleSceneVoice> EndIRoleSceneVoice(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IRoleSceneVoice>(builder.EndTable());
-	}
-
-	public IRoleSceneVoiceT UnPack()
-	{
-		IRoleSceneVoiceT roleSceneVoiceT = new IRoleSceneVoiceT();
-		UnPackTo(roleSceneVoiceT);
-		return roleSceneVoiceT;
-	}
-
-	public void UnPackTo(IRoleSceneVoiceT _o)
-	{
-		_o.Type = Type;
-		_o.VoiceGroupData = VoiceGroupData;
-	}
-
-	public static Offset<IRoleSceneVoice> Pack(FlatBufferBuilder builder, IRoleSceneVoiceT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIRoleSceneVoice(builder, _o.Type, _o.VoiceGroupData);
 	}
 }

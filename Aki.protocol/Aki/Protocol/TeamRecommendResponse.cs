@@ -13,9 +13,9 @@ public sealed class TeamRecommendResponse : IMessage<TeamRecommendResponse>, IMe
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TeamRecommendListFieldNumber = 8;
+	public const int TeamRecommendListFieldNumber = 6;
 
-	private static readonly FieldCodec<TeamRecommendRole> _repeated_teamRecommendList_codec = FieldCodec.ForMessage<TeamRecommendRole>(66u, TeamRecommendRole.Parser);
+	private static readonly FieldCodec<TeamRecommendRole> _repeated_teamRecommendList_codec = FieldCodec.ForMessage<TeamRecommendRole>(50u, TeamRecommendRole.Parser);
 
 	private readonly RepeatedField<TeamRecommendRole> teamRecommendList_ = new RepeatedField<TeamRecommendRole>();
 
@@ -160,7 +160,7 @@ public sealed class TeamRecommendResponse : IMessage<TeamRecommendResponse>, IMe
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 66)
+			if (num != 50)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

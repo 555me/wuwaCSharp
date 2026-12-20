@@ -79,7 +79,7 @@ public class FloroRanchController : ActivityControllerBase
 					val2.ActivityId = activityId;
 					val2.SubInsId = subInstanceId;
 					val2.Settle = true;
-					val3 = Net.Instance.CallAsync((ERequestMessageId)22514, (IMessage)(object)val2, 0).GetAwaiter();
+					val3 = Net.Instance.CallAsync((ERequestMessageId)26792, (IMessage)(object)val2, 0).GetAwaiter();
 					if (!val3.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -97,7 +97,7 @@ public class FloroRanchController : ActivityControllerBase
 				FloroRanchSettleResponse val4 = (FloroRanchSettleResponse)val3.GetResult();
 				if (val4 == null)
 				{
-					Log.Instance.Error((ELogModule)246, (ELogAuthor)59, "SendFloroRanchReStartRequest 失败", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)249, (ELogAuthor)59, "SendFloroRanchReStartRequest 失败", default(ReadOnlySpan<(string, object)>));
 				}
 				else
 				{
@@ -122,7 +122,7 @@ public class FloroRanchController : ActivityControllerBase
 						}
 						goto IL_01c0;
 					}
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 29820);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val4.ErrorCode, 23949);
 				}
 				goto end_IL_000e;
 				IL_01c0:
@@ -197,16 +197,16 @@ public class FloroRanchController : ActivityControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)23957, (Action<IMessage, CallbackStatus>)OnFloroRanchUpdatePlayerInfoNotify);
-		Net.Instance.Register((ENotifyMessageId)26408, (Action<IMessage, CallbackStatus>)OnFloroRanchPlayGmInfoUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)19055, (Action<IMessage, CallbackStatus>)OnFloroRanchPlayWeeklyEndNotify);
+		Net.Instance.Register((ENotifyMessageId)16569, (Action<IMessage, CallbackStatus>)OnFloroRanchUpdatePlayerInfoNotify);
+		Net.Instance.Register((ENotifyMessageId)21736, (Action<IMessage, CallbackStatus>)OnFloroRanchPlayGmInfoUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)24460, (Action<IMessage, CallbackStatus>)OnFloroRanchPlayWeeklyEndNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)23957);
-		Net.Instance.UnRegister((ENotifyMessageId)26408);
-		Net.Instance.UnRegister((ENotifyMessageId)19055);
+		Net.Instance.UnRegister((ENotifyMessageId)16569);
+		Net.Instance.UnRegister((ENotifyMessageId)21736);
+		Net.Instance.UnRegister((ENotifyMessageId)24460);
 	}
 
 	protected override void OnAddEvents()
@@ -274,7 +274,7 @@ public class FloroRanchController : ActivityControllerBase
 			val.Races.AddRange((IEnumerable<int>)races);
 			val.SkillId = skillId.Value;
 		}
-		Net.Instance.Call((ERequestMessageId)25857, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24501, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -287,7 +287,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23655);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22241);
 				callback?.Invoke(null);
 			}
 			else
@@ -299,7 +299,7 @@ public class FloroRanchController : ActivityControllerBase
 				buffer[2] = ("Races", string.Join(",", (IEnumerable<int>)val2.PlayInfo.Races));
 				buffer[3] = ("Stage", val2.PlayInfo.Stage);
 				buffer[4] = ("Day", val2.PlayInfo.Day);
-				instance.Info((ELogModule)246, (ELogAuthor)79, "弗洛洛牧场 游戏开始", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)249, (ELogAuthor)79, "弗洛洛牧场 游戏开始", (ReadOnlySpan<(string, object)>)buffer);
 				FloroRanchGamePlayModel.Instance.InitGame(activityId, new List<int>((IEnumerable<int>)val2.PlayInfo.Races), val2.PlayInfo.Role.SKillData.SkillId, val2.PlayInfo.IsOver);
 				EFloroRanchActivityDataType activityDataType = FloroRanchModel.Instance.GetActivityDataType(activityId);
 				FloroRanchActivityData activityData = FloroRanchModel.Instance.GetActivityData(activityDataType);
@@ -316,7 +316,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchPlayNextDayRequest val = FloroRanchPlayNextDayRequest.Create();
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
-		Net.Instance.Call((ERequestMessageId)20630, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25545, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -329,7 +329,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26348);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15875);
 				callback(null);
 			}
 			else
@@ -347,7 +347,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.SubInsId = subInstanceId;
 		val.CardId = cardId;
 		val.IncId = incId;
-		Net.Instance.Call((ERequestMessageId)18280, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)16669, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0019: Expected Obj, but got Unknown
@@ -362,7 +362,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)response.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 26388);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 24263);
 				callback(null);
 			}
 			else
@@ -381,7 +381,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
 		val.IncId = incId;
-		Net.Instance.Call((ERequestMessageId)17012, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29637, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -394,7 +394,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18822);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27729);
 				callback(null);
 			}
 			else
@@ -414,7 +414,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.Type = (FloroRanchShopItemType)type;
 		val.IncId = taskIncId;
 		val.ItemIncId = goodIncId;
-		Net.Instance.Call((ERequestMessageId)23342, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)18788, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -427,7 +427,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15480);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 21262);
 				callback(null);
 			}
 			else
@@ -444,7 +444,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
 		val.IncId = incId;
-		Net.Instance.Call((ERequestMessageId)28500, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20375, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -457,7 +457,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18191);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24671);
 				callback(null);
 			}
 			else
@@ -474,7 +474,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
 		val.CardId.AddRange((IEnumerable<int>)cardIdList);
-		Net.Instance.Call((ERequestMessageId)20063, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25794, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0019: Expected Obj, but got Unknown
@@ -487,7 +487,7 @@ public class FloroRanchController : ActivityControllerBase
 			{
 				if ((int)response.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 19257);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 17960);
 					callback(null);
 				}
 				else
@@ -506,7 +506,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchExecuteSkillPlayRequest val = FloroRanchExecuteSkillPlayRequest.Create();
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
-		Net.Instance.Call((ERequestMessageId)29254, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)17873, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -519,7 +519,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 28746);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25485);
 				callback(obj: false);
 			}
 			else
@@ -537,7 +537,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.SubInsId = subInstanceId;
 		val.IncId = eventIncId;
 		val.Choice = choiceId;
-		Net.Instance.Call((ERequestMessageId)25648, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27285, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -550,7 +550,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29916);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25461);
 				callback(null);
 			}
 			else
@@ -566,7 +566,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchPlayTributeRequest val = FloroRanchPlayTributeRequest.Create();
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
-		Net.Instance.Call((ERequestMessageId)21163, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28046, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -579,7 +579,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27951);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18169);
 				callback(null);
 			}
 			else
@@ -596,7 +596,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchPlayUnlimitedModeRequest val = FloroRanchPlayUnlimitedModeRequest.Create();
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
-		Net.Instance.Call((ERequestMessageId)25585, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20892, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -609,7 +609,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20504);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23704);
 				callback?.Invoke(null);
 			}
 			else
@@ -629,7 +629,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
 		val.UnitIncId = entityId;
-		Net.Instance.Call((ERequestMessageId)24002, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)29225, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_000f: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0019: Expected Obj, but got Unknown
@@ -644,7 +644,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)response.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 16556);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(response.ErrorCode, 28023);
 				callback(null);
 			}
 			else
@@ -664,7 +664,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchSettleDataRequest val = FloroRanchSettleDataRequest.Create();
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
-		Net.Instance.Call((ERequestMessageId)23504, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23556, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -677,7 +677,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22164);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 26844);
 				callback(null);
 			}
 			else
@@ -693,7 +693,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
 		val.Settle = isSettle;
-		Net.Instance.Call((ERequestMessageId)22514, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26792, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -706,7 +706,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29820);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23949);
 				callback(null);
 			}
 			else
@@ -715,7 +715,7 @@ public class FloroRanchController : ActivityControllerBase
 				_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 				buffer[0] = ("isWin", val2.Win);
 				buffer[1] = ("subInstanceId", subInstanceId);
-				instance.Info((ELogModule)245, (ELogAuthor)72, "副本结算", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Info((ELogModule)248, (ELogAuthor)72, "副本结算", (ReadOnlySpan<(string, object)>)buffer);
 				callback(val2);
 				FloroRanchActivityData currentActivityData = FloroRanchGamePlayModel.Instance.GetCurrentActivityData();
 				if (val2.Win)
@@ -735,7 +735,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
 		val.Settle = true;
-		Net.Instance.Call((ERequestMessageId)22514, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26792, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -748,7 +748,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 29820);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 23949);
 				callback(null);
 			}
 			else
@@ -785,7 +785,7 @@ public class FloroRanchController : ActivityControllerBase
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
 		val.TaskIncId = taskId;
-		Net.Instance.Call((ERequestMessageId)20552, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26034, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -798,7 +798,7 @@ public class FloroRanchController : ActivityControllerBase
 			}
 			else if ((int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 19666);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25883);
 				callback?.Invoke(null);
 			}
 			else
@@ -813,7 +813,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchOutRequest val = FloroRanchOutRequest.Create();
 		val.ActivityId = activityId;
 		val.SubInsId = subInstanceId;
-		Net.Instance.Call((ERequestMessageId)23261, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)27742, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -822,7 +822,7 @@ public class FloroRanchController : ActivityControllerBase
 			FloroRanchOutResponse val2 = (FloroRanchOutResponse)msg;
 			if (val2 != null && (int)val2.ErrorCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25979);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 25821);
 			}
 		}), 0);
 	}
@@ -865,7 +865,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchRewardTaskRequest val = new FloroRanchRewardTaskRequest();
 		val.TaskIds.AddRange((IEnumerable<int>)taskIds);
 		val.ActivityId = activityData.Id;
-		Net.Instance.Call((ERequestMessageId)27434, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)24016, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -876,7 +876,7 @@ public class FloroRanchController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24696);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24371);
 				}
 				else
 				{
@@ -892,7 +892,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchRewardMilestoneRequest val = FloroRanchRewardMilestoneRequest.Create();
 		val.ActivityId = activityData.Id;
 		val.MilestoneIds.AddRange((IEnumerable<int>)rewardIds);
-		Net.Instance.Call((ERequestMessageId)25505, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20598, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -903,7 +903,7 @@ public class FloroRanchController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 24536);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18115);
 				}
 				activityData.UpdateFloroRanchMilestoneDataList(new List<int>(rewardIds));
 			}
@@ -938,7 +938,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchUnlockTechPointRequest val = FloroRanchUnlockTechPointRequest.Create();
 		val.ActivityId = activityData.Id;
 		val.TechPoint = technologyId;
-		Net.Instance.Call((ERequestMessageId)23148, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20703, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -949,7 +949,7 @@ public class FloroRanchController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 18079);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 20874);
 				}
 				else
 				{
@@ -971,7 +971,7 @@ public class FloroRanchController : ActivityControllerBase
 		}
 		FloroRanchAnimationRequest val = new FloroRanchAnimationRequest();
 		val.ActivityId = activityData.Id;
-		Net.Instance.Call((ERequestMessageId)25219, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)26309, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -982,7 +982,7 @@ public class FloroRanchController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 22651);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 16002);
 				}
 				else
 				{
@@ -1000,7 +1000,7 @@ public class FloroRanchController : ActivityControllerBase
 		FloroRanchFirstEnterRequest val = new FloroRanchFirstEnterRequest();
 		val.ActivityId = activityData.Id;
 		val.SubInsId = subDungeonId;
-		Net.Instance.Call((ERequestMessageId)27487, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)25007, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -1011,7 +1011,7 @@ public class FloroRanchController : ActivityControllerBase
 			{
 				if ((int)val2.ErrorCode != 0)
 				{
-					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 27776);
+					ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrorCode, 15389);
 				}
 				else
 				{

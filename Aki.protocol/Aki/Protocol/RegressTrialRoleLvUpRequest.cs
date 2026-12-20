@@ -11,7 +11,7 @@ public sealed class RegressTrialRoleLvUpRequest : IMessage<RegressTrialRoleLvUpR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrialRoleIdFieldNumber = 5;
+	public const int TrialRoleIdFieldNumber = 2;
 
 	private int trialRoleId_;
 
@@ -126,7 +126,7 @@ public sealed class RegressTrialRoleLvUpRequest : IMessage<RegressTrialRoleLvUpR
 	{
 		if (TrialRoleId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)16);
 			output.WriteInt32(TrialRoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RegressTrialRoleLvUpRequest : IMessage<RegressTrialRoleLvUpR
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 40)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

@@ -51,7 +51,7 @@ public class SurvivorsRogueController : UiControllerBase
 				{
 					_003ClevelInfo_003E5__2 = new SurvivorsActivityDefine.SurvivorsLevelInfo();
 					SurvivorsLastInfoRequest val = SurvivorsLastInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)23667, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)17096, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -151,7 +151,7 @@ public class SurvivorsRogueController : UiControllerBase
 				if (num != 0)
 				{
 					SurvivorsWeaponInfoRequest val = SurvivorsWeaponInfoRequest.Create();
-					val2 = Net.Instance.CallAsync((ERequestMessageId)19901, (IMessage)(object)val, 0).GetAwaiter();
+					val2 = Net.Instance.CallAsync((ERequestMessageId)29336, (IMessage)(object)val, 0).GetAwaiter();
 					if (!val2.IsCompleted)
 					{
 						num = (_003C_003E1__state = 0);
@@ -315,24 +315,24 @@ public class SurvivorsRogueController : UiControllerBase
 
 	protected override void OnRegisterNetEvent()
 	{
-		Net.Instance.Register((ENotifyMessageId)28285, (Action<IMessage, CallbackStatus>)OnSurvivorsInstGlobalDataNotify);
-		Net.Instance.Register((ENotifyMessageId)28759, (Action<IMessage, CallbackStatus>)OnSurvivorsGainDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20390, (Action<IMessage, CallbackStatus>)OnSurvivorsOpDataUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20232, (Action<IMessage, CallbackStatus>)OnSurvivorsOpDataForceChangeNotify);
-		Net.Instance.Register((ENotifyMessageId)24499, (Action<IMessage, CallbackStatus>)OnSurvivorsStepUpdateNotify);
-		Net.Instance.Register((ENotifyMessageId)20648, (Action<IMessage, CallbackStatus>)OnSurvivorsVarRecordNotify);
-		Net.Instance.Register((ENotifyMessageId)20928, (Action<IMessage, CallbackStatus>)OnSurvivorsComboParamUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)25400, (Action<IMessage, CallbackStatus>)OnSurvivorsInstGlobalDataNotify);
+		Net.Instance.Register((ENotifyMessageId)17517, (Action<IMessage, CallbackStatus>)OnSurvivorsGainDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)27351, (Action<IMessage, CallbackStatus>)OnSurvivorsOpDataUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)19586, (Action<IMessage, CallbackStatus>)OnSurvivorsOpDataForceChangeNotify);
+		Net.Instance.Register((ENotifyMessageId)20980, (Action<IMessage, CallbackStatus>)OnSurvivorsStepUpdateNotify);
+		Net.Instance.Register((ENotifyMessageId)23522, (Action<IMessage, CallbackStatus>)OnSurvivorsVarRecordNotify);
+		Net.Instance.Register((ENotifyMessageId)19189, (Action<IMessage, CallbackStatus>)OnSurvivorsComboParamUpdateNotify);
 	}
 
 	protected override void OnUnRegisterNetEvent()
 	{
-		Net.Instance.UnRegister((ENotifyMessageId)28285);
-		Net.Instance.UnRegister((ENotifyMessageId)28759);
-		Net.Instance.UnRegister((ENotifyMessageId)20390);
-		Net.Instance.UnRegister((ENotifyMessageId)20232);
-		Net.Instance.UnRegister((ENotifyMessageId)24499);
-		Net.Instance.UnRegister((ENotifyMessageId)20648);
-		Net.Instance.UnRegister((ENotifyMessageId)20928);
+		Net.Instance.UnRegister((ENotifyMessageId)25400);
+		Net.Instance.UnRegister((ENotifyMessageId)17517);
+		Net.Instance.UnRegister((ENotifyMessageId)27351);
+		Net.Instance.UnRegister((ENotifyMessageId)19586);
+		Net.Instance.UnRegister((ENotifyMessageId)20980);
+		Net.Instance.UnRegister((ENotifyMessageId)23522);
+		Net.Instance.UnRegister((ENotifyMessageId)19189);
 	}
 
 	protected override void OnAddEvents()
@@ -543,7 +543,7 @@ public class SurvivorsRogueController : UiControllerBase
 			val.EndStepPbData = SurvivorsEndStepPbData.Create();
 			break;
 		}
-		Net.Instance.Call((ERequestMessageId)28159, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)20825, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -552,7 +552,7 @@ public class SurvivorsRogueController : UiControllerBase
 			SurvivorsStepAdvanceResponse val2 = (SurvivorsStepAdvanceResponse)msg;
 			if (val2 != null && (int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 23962);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 18846);
 			}
 		}), 0);
 	}
@@ -562,7 +562,7 @@ public class SurvivorsRogueController : UiControllerBase
 		SurvivorsOpDoneRequest val = SurvivorsOpDoneRequest.Create();
 		val.IncId = commandIncId;
 		val.ClientSelectIds.AddRange(operationIds);
-		Net.Instance.Call((ERequestMessageId)27513, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)23723, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -575,7 +575,7 @@ public class SurvivorsRogueController : UiControllerBase
 			}
 			else if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 18127);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 26490);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -591,7 +591,7 @@ public class SurvivorsRogueController : UiControllerBase
 		val.IncId = commandIncId;
 		val.IsLock = isLock;
 		val.ClientSelectId = dataIncId;
-		Net.Instance.Call((ERequestMessageId)19978, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)19420, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -604,7 +604,7 @@ public class SurvivorsRogueController : UiControllerBase
 			}
 			else if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 24428);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 25070);
 				callback?.Invoke(obj: false);
 			}
 			else
@@ -620,7 +620,7 @@ public class SurvivorsRogueController : UiControllerBase
 		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0088: Unknown result type (might be due to invalid IL or missing references)
-		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
 		Nullable survivorsLevel = SurvivorsRogueConfig.Instance.GetSurvivorsLevel(levelId);
 		if (survivorsLevel.HasValue)
 		{
@@ -648,7 +648,7 @@ public class SurvivorsRogueController : UiControllerBase
 	public void RequestInstSettle(bool openSettleView)
 	{
 		SurvivorsResultRequest val = SurvivorsResultRequest.Create();
-		Net.Instance.Call((ERequestMessageId)17323, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
+		Net.Instance.Call((ERequestMessageId)28304, (IMessage)(object)val, (Action<IMessage, CallbackStatus>)((IMessage? msg, CallbackStatus? _) =>
 		{
 			//IL_0001: Unknown result type (might be due to invalid IL or missing references)
 			//IL_0007: Expected Obj, but got Unknown
@@ -661,7 +661,7 @@ public class SurvivorsRogueController : UiControllerBase
 			}
 			else if ((int)val2.ErrCode != 0)
 			{
-				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 24240);
+				ErrorCodeController.Instance.OpenErrorCodeTipView(val2.ErrCode, 25581);
 				EventSystem.Instance.Emit(EEventName.SurvivorsInstSettle, p1: false);
 			}
 			else

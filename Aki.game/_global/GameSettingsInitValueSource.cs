@@ -14,7 +14,7 @@ public class GameSettingsInitValueSource
 			//IL_0067: Unknown result type (might be due to invalid IL or missing references)
 			if (GameSettingsDefine.gameSettingsInitSourceTypePriority == null)
 			{
-				Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "gameSettingsInitSourceTypePriority 未初始化", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)FunctionId)));
+				Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "gameSettingsInitSourceTypePriority 未初始化", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)FunctionId)));
 				return null;
 			}
 			EGameSettingsInitSourceType[] gameSettingsInitSourceTypePriority = GameSettingsDefine.gameSettingsInitSourceTypePriority;
@@ -25,7 +25,7 @@ public class GameSettingsInitValueSource
 					return value;
 				}
 			}
-			Log.Instance.Error((ELogModule)247, (ELogAuthor)65, "不能获得有效的数据缓存，返回undefined", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)FunctionId)));
+			Log.Instance.Error((ELogModule)250, (ELogAuthor)65, "不能获得有效的数据缓存，返回undefined", new ReadOnlySpan<(string, object)>(("functionId", (object)(int)FunctionId)));
 			return null;
 		}
 	}
@@ -54,7 +54,7 @@ public class GameSettingsInitValueSource
 				buffer[1] = ("sourceType", sourceType);
 				buffer[2] = ("existValue", val);
 				buffer[3] = ("newValue", value);
-				instance.Error((ELogModule)247, (ELogAuthor)65, "收集设置数据时，出现来源重复且值不一致。当前数据弃置", (ReadOnlySpan<(string, object)>)buffer);
+				instance.Error((ELogModule)250, (ELogAuthor)65, "收集设置数据时，出现来源重复且值不一致。当前数据弃置", (ReadOnlySpan<(string, object)>)buffer);
 			}
 		}
 		else
@@ -73,7 +73,7 @@ public class GameSettingsInitValueSource
 		buffer[0] = ("functionId", (int)FunctionId);
 		buffer[1] = ("sourceType", sourceType);
 		buffer[2] = ("value", value);
-		instance.Info((ELogModule)247, (ELogAuthor)96, "[GameSettingsInitValueSource] 刷新缓存值", (ReadOnlySpan<(string, object)>)buffer);
+		instance.Info((ELogModule)250, (ELogAuthor)96, "[GameSettingsInitValueSource] 刷新缓存值", (ReadOnlySpan<(string, object)>)buffer);
 	}
 
 	public bool HasCachedSource(EGameSettingsInitSourceType sourceType)

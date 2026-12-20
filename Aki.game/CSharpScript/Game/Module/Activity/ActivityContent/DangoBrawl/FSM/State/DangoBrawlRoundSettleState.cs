@@ -16,7 +16,7 @@ public class DangoBrawlRoundSettleState : ActivityGameplayTurnStateBase<EDangoBr
 		DangoBrawlBattleManager battleManager = DangoBrawlModel.Instance.GetBattleManager();
 		if (battleManager == null)
 		{
-			Log.Instance.Error((ELogModule)345, (ELogAuthor)78, "[RoundSettleState] BattleManager 为空，无法决定下一个状态", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)348, (ELogAuthor)78, "[RoundSettleState] BattleManager 为空，无法决定下一个状态", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		bool valueOrDefault = battleManager.IsWin == true;

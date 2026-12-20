@@ -50,7 +50,7 @@ public class ExtraMeshInfo
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("Name", Name);
 			buffer[1] = ("UsageCount", UsageCount);
-			instance.Error((ELogModule)75, (ELogAuthor)26, "ExtraMeshInfo UsageCount计数错误", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)77, (ELogAuthor)26, "ExtraMeshInfo UsageCount计数错误", (ReadOnlySpan<(string, object)>)buffer);
 			return;
 		}
 		UsageCount--;

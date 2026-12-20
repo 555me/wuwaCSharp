@@ -13,25 +13,25 @@ public sealed class AtomicProcessRemoveBuffRequest : IMessage<AtomicProcessRemov
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TreeOwnerIdFieldNumber = 12;
+	public const int TreeOwnerIdFieldNumber = 1;
 
 	private int treeOwnerId_;
 
-	public const int TreeIncIdFieldNumber = 1;
+	public const int TreeIncIdFieldNumber = 2;
 
 	private long treeIncId_;
 
-	public const int NodeIdFieldNumber = 6;
+	public const int NodeIdFieldNumber = 14;
 
 	private int nodeId_;
 
-	public const int EntityIdFieldNumber = 2;
+	public const int EntityIdFieldNumber = 6;
 
 	private int entityId_;
 
-	public const int BuffIdsFieldNumber = 11;
+	public const int BuffIdsFieldNumber = 13;
 
-	private static readonly FieldCodec<long> _repeated_buffIds_codec = FieldCodec.ForInt64(90u);
+	private static readonly FieldCodec<long> _repeated_buffIds_codec = FieldCodec.ForInt64(106u);
 
 	private readonly RepeatedField<long> buffIds_ = new RepeatedField<long>();
 
@@ -223,26 +223,26 @@ public sealed class AtomicProcessRemoveBuffRequest : IMessage<AtomicProcessRemov
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (TreeIncId != 0L)
+		if (TreeOwnerId != 0)
 		{
 			output.WriteRawTag((byte)8);
+			output.WriteInt32(TreeOwnerId);
+		}
+		if (TreeIncId != 0L)
+		{
+			output.WriteRawTag((byte)16);
 			output.WriteInt64(TreeIncId);
 		}
 		if (EntityId != 0)
 		{
-			output.WriteRawTag((byte)16);
+			output.WriteRawTag((byte)48);
 			output.WriteInt32(EntityId);
 		}
+		buffIds_.WriteTo(ref output, _repeated_buffIds_codec);
 		if (NodeId != 0)
 		{
-			output.WriteRawTag((byte)48);
+			output.WriteRawTag((byte)112);
 			output.WriteInt32(NodeId);
-		}
-		buffIds_.WriteTo(ref output, _repeated_buffIds_codec);
-		if (TreeOwnerId != 0)
-		{
-			output.WriteRawTag((byte)96);
-			output.WriteInt32(TreeOwnerId);
 		}
 		if (_unknownFields != null)
 		{
@@ -326,20 +326,20 @@ public sealed class AtomicProcessRemoveBuffRequest : IMessage<AtomicProcessRemov
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 8u:
-				TreeIncId = input.ReadInt64();
+				TreeOwnerId = input.ReadInt32();
 				break;
 			case 16u:
-				EntityId = input.ReadInt32();
+				TreeIncId = input.ReadInt64();
 				break;
 			case 48u:
-				NodeId = input.ReadInt32();
+				EntityId = input.ReadInt32();
 				break;
-			case 88u:
-			case 90u:
+			case 104u:
+			case 106u:
 				buffIds_.AddEntriesFrom(ref input, _repeated_buffIds_codec);
 				break;
-			case 96u:
-				TreeOwnerId = input.ReadInt32();
+			case 112u:
+				NodeId = input.ReadInt32();
 				break;
 			}
 		}

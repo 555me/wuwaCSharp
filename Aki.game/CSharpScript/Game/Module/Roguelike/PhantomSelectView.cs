@@ -351,7 +351,7 @@ public class PhantomSelectView(UiViewInfo info) : RogueSelectBaseView(info)
 	{
 		if (SelectIndex < 0)
 		{
-			Log.Instance.Error((ELogModule)217, (ELogAuthor)8, "当前没有选中的声骸", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)220, (ELogAuthor)8, "当前没有选中的声骸", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		RogueGainEntry currentRogueGainEntry = RoguelikeChooseData.RogueGainEntryList[SelectIndex];
@@ -520,7 +520,7 @@ public class PhantomSelectView(UiViewInfo info) : RogueSelectBaseView(info)
 	{
 		if (configParams.Length != 2 && int.TryParse(configParams[0], out var _))
 		{
-			Log.Instance.Error((ELogModule)50, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
+			Log.Instance.Error((ELogModule)52, (ELogAuthor)54, "聚焦引导extraParam项配置有误", new ReadOnlySpan<(string, object)>(("configParams", (object)configParams)));
 			return null;
 		}
 		PhantomSelectItem phantomSelectItem = PhantomSelectItem;

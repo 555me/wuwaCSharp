@@ -11,7 +11,7 @@ public sealed class AiInformationPush : IMessage<AiInformationPush>, IMessage, I
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int AiInfoFieldNumber = 9;
+	public const int AiInfoFieldNumber = 5;
 
 	private AiInformation aiInfo_;
 
@@ -126,7 +126,7 @@ public sealed class AiInformationPush : IMessage<AiInformationPush>, IMessage, I
 	{
 		if (aiInfo_ != null)
 		{
-			output.WriteRawTag((byte)74);
+			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)AiInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class AiInformationPush : IMessage<AiInformationPush>, IMessage, I
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 74)
+			if (num != 42)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

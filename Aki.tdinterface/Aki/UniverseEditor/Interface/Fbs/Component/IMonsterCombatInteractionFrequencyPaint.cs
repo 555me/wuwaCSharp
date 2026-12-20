@@ -34,11 +34,6 @@ public struct IMonsterCombatInteractionFrequencyPaint : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IMonsterCombatInteractionFrequencyPaint GetRootAsIMonsterCombatInteractionFrequencyPaint(ByteBuffer _bb)
 	{
 		return GetRootAsIMonsterCombatInteractionFrequencyPaint(_bb, default);
@@ -60,60 +55,5 @@ public struct IMonsterCombatInteractionFrequencyPaint : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IMonsterCombatInteractionFrequencyPaint> CreateIMonsterCombatInteractionFrequencyPaint(FlatBufferBuilder builder, EMonsterCombatInteractionType Type = EMonsterCombatInteractionType.WaterBoxStagnation, int FrequencyPaintTableId = 0)
-	{
-		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(2);
-		AddFrequencyPaintTableId(builder, FrequencyPaintTableId);
-		AddType(builder, Type);
-		return EndIMonsterCombatInteractionFrequencyPaint(builder);
-	}
-
-	public static void StartIMonsterCombatInteractionFrequencyPaint(FlatBufferBuilder builder)
-	{
-		builder.StartTable(2);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EMonsterCombatInteractionType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddFrequencyPaintTableId(FlatBufferBuilder builder, int frequencyPaintTableId)
-	{
-		builder.AddInt(1, frequencyPaintTableId, 0);
-	}
-
-	public static Offset<IMonsterCombatInteractionFrequencyPaint> EndIMonsterCombatInteractionFrequencyPaint(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IMonsterCombatInteractionFrequencyPaint>(builder.EndTable());
-	}
-
-	public IMonsterCombatInteractionFrequencyPaintT UnPack()
-	{
-		IMonsterCombatInteractionFrequencyPaintT monsterCombatInteractionFrequencyPaintT = new IMonsterCombatInteractionFrequencyPaintT();
-		UnPackTo(monsterCombatInteractionFrequencyPaintT);
-		return monsterCombatInteractionFrequencyPaintT;
-	}
-
-	public void UnPackTo(IMonsterCombatInteractionFrequencyPaintT _o)
-	{
-		_o.Type = Type;
-		_o.FrequencyPaintTableId = FrequencyPaintTableId;
-	}
-
-	public static Offset<IMonsterCombatInteractionFrequencyPaint> Pack(FlatBufferBuilder builder, IMonsterCombatInteractionFrequencyPaintT _o)
-	{
-		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIMonsterCombatInteractionFrequencyPaint(builder, _o.Type, _o.FrequencyPaintTableId);
 	}
 }

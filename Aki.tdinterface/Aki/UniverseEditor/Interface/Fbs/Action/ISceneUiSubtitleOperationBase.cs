@@ -21,11 +21,6 @@ public struct ISceneUiSubtitleOperationBase : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static ISceneUiSubtitleOperationBase GetRootAsISceneUiSubtitleOperationBase(ByteBuffer _bb)
 	{
 		return GetRootAsISceneUiSubtitleOperationBase(_bb, default);
@@ -47,53 +42,5 @@ public struct ISceneUiSubtitleOperationBase : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<ISceneUiSubtitleOperationBase> CreateISceneUiSubtitleOperationBase(FlatBufferBuilder builder, ESceneUiSubtitleOperationType Type = ESceneUiSubtitleOperationType.Spawn)
-	{
-		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(1);
-		AddType(builder, Type);
-		return EndISceneUiSubtitleOperationBase(builder);
-	}
-
-	public static void StartISceneUiSubtitleOperationBase(FlatBufferBuilder builder)
-	{
-		builder.StartTable(1);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, ESceneUiSubtitleOperationType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static Offset<ISceneUiSubtitleOperationBase> EndISceneUiSubtitleOperationBase(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<ISceneUiSubtitleOperationBase>(builder.EndTable());
-	}
-
-	public ISceneUiSubtitleOperationBaseT UnPack()
-	{
-		ISceneUiSubtitleOperationBaseT sceneUiSubtitleOperationBaseT = new ISceneUiSubtitleOperationBaseT();
-		UnPackTo(sceneUiSubtitleOperationBaseT);
-		return sceneUiSubtitleOperationBaseT;
-	}
-
-	public void UnPackTo(ISceneUiSubtitleOperationBaseT _o)
-	{
-		_o.Type = Type;
-	}
-
-	public static Offset<ISceneUiSubtitleOperationBase> Pack(FlatBufferBuilder builder, ISceneUiSubtitleOperationBaseT _o)
-	{
-		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateISceneUiSubtitleOperationBase(builder, _o.Type);
 	}
 }

@@ -16,7 +16,7 @@ public class SkipTaskCommonView : global::SkipTask
 		EUiViewName name = (EUiViewName)text;
 		if (UiConfig.Instance.TryGetViewInfo(name) == null)
 		{
-			Log.Instance.Error((ELogModule)219, (ELogAuthor)91, "[SkipTaskCommonView.OnRun] 未找到界面信息，检查界面名称拼写：" + text, default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)222, (ELogAuthor)91, "[SkipTaskCommonView.OnRun] 未找到界面信息，检查界面名称拼写：" + text, default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		if (text2 != null)

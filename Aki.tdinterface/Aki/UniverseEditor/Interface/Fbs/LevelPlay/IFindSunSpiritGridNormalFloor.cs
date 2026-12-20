@@ -47,11 +47,6 @@ public struct IFindSunSpiritGridNormalFloor : IFlatbufferObject
 		}
 	}
 
-	public static void ValidateVersion()
-	{
-		FlatBufferConstants.FLATBUFFERS_25_2_10();
-	}
-
 	public static IFindSunSpiritGridNormalFloor GetRootAsIFindSunSpiritGridNormalFloor(ByteBuffer _bb)
 	{
 		return GetRootAsIFindSunSpiritGridNormalFloor(_bb, default);
@@ -73,67 +68,5 @@ public struct IFindSunSpiritGridNormalFloor : IFlatbufferObject
 	{
 		__init(_i, _bb);
 		return this;
-	}
-
-	public static Offset<IFindSunSpiritGridNormalFloor> CreateIFindSunSpiritGridNormalFloor(FlatBufferBuilder builder, EFindSunSpiritGridType Type = EFindSunSpiritGridType.Empty, bool SpreadDevice = false, byte NullMask = 0)
-	{
-		//IL_001d: Unknown result type (might be due to invalid IL or missing references)
-		builder.StartTable(3);
-		AddNullMask(builder, NullMask);
-		AddSpreadDevice(builder, SpreadDevice);
-		AddType(builder, Type);
-		return EndIFindSunSpiritGridNormalFloor(builder);
-	}
-
-	public static void StartIFindSunSpiritGridNormalFloor(FlatBufferBuilder builder)
-	{
-		builder.StartTable(3);
-	}
-
-	public static void AddType(FlatBufferBuilder builder, EFindSunSpiritGridType type)
-	{
-		builder.AddByte(0, (byte)type, (byte)0);
-	}
-
-	public static void AddSpreadDevice(FlatBufferBuilder builder, bool spreadDevice)
-	{
-		builder.AddBool(1, spreadDevice, false);
-	}
-
-	public static void AddNullMask(FlatBufferBuilder builder, byte nullMask)
-	{
-		builder.AddByte(2, nullMask, (byte)0);
-	}
-
-	public static Offset<IFindSunSpiritGridNormalFloor> EndIFindSunSpiritGridNormalFloor(FlatBufferBuilder builder)
-	{
-		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
-		return new Offset<IFindSunSpiritGridNormalFloor>(builder.EndTable());
-	}
-
-	public IFindSunSpiritGridNormalFloorT UnPack()
-	{
-		IFindSunSpiritGridNormalFloorT findSunSpiritGridNormalFloorT = new IFindSunSpiritGridNormalFloorT();
-		UnPackTo(findSunSpiritGridNormalFloorT);
-		return findSunSpiritGridNormalFloorT;
-	}
-
-	public void UnPackTo(IFindSunSpiritGridNormalFloorT _o)
-	{
-		_o.Type = Type;
-		_o.SpreadDevice = SpreadDevice;
-		_o.NullMask = NullMask;
-	}
-
-	public static Offset<IFindSunSpiritGridNormalFloor> Pack(FlatBufferBuilder builder, IFindSunSpiritGridNormalFloorT _o)
-	{
-		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
-		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
-		if (_o == null)
-		{
-			return default;
-		}
-		return CreateIFindSunSpiritGridNormalFloor(builder, _o.Type, _o.SpreadDevice, _o.NullMask);
 	}
 }

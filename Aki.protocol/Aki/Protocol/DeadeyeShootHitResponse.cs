@@ -11,7 +11,7 @@ public sealed class DeadeyeShootHitResponse : IMessage<DeadeyeShootHitResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrCodeFieldNumber = 1;
+	public const int ErrCodeFieldNumber = 2;
 
 	private ErrorCode errCode_;
 
@@ -126,7 +126,7 @@ public sealed class DeadeyeShootHitResponse : IMessage<DeadeyeShootHitResponse>,
 	{
 		if (ErrCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)8);
+			output.WriteRawTag((byte)16);
 			output.WriteEnum((int)ErrCode);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class DeadeyeShootHitResponse : IMessage<DeadeyeShootHitResponse>,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 8)
+			if (num != 16)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

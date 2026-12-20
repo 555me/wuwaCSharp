@@ -11,7 +11,7 @@ public sealed class GiantEcoUnlockNotify : IMessage<GiantEcoUnlockNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int GiantEcoTypeFieldNumber = 13;
+	public const int GiantEcoTypeFieldNumber = 15;
 
 	private GiantEcoNetType giantEcoType_;
 
@@ -126,7 +126,7 @@ public sealed class GiantEcoUnlockNotify : IMessage<GiantEcoUnlockNotify>, IMess
 	{
 		if (GiantEcoType != GiantEcoNetType.Fire)
 		{
-			output.WriteRawTag((byte)104);
+			output.WriteRawTag((byte)120);
 			output.WriteEnum((int)GiantEcoType);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class GiantEcoUnlockNotify : IMessage<GiantEcoUnlockNotify>, IMess
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 104)
+			if (num != 120)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

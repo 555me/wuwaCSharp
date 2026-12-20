@@ -13,9 +13,9 @@ public sealed class NewTowerMedalInfoResponse : IMessage<NewTowerMedalInfoRespon
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int NewTowerMedalInfosFieldNumber = 13;
+	public const int NewTowerMedalInfosFieldNumber = 10;
 
-	private static readonly FieldCodec<NewTowerMedalInfo> _repeated_newTowerMedalInfos_codec = FieldCodec.ForMessage<NewTowerMedalInfo>(106u, NewTowerMedalInfo.Parser);
+	private static readonly FieldCodec<NewTowerMedalInfo> _repeated_newTowerMedalInfos_codec = FieldCodec.ForMessage<NewTowerMedalInfo>(82u, NewTowerMedalInfo.Parser);
 
 	private readonly RepeatedField<NewTowerMedalInfo> newTowerMedalInfos_ = new RepeatedField<NewTowerMedalInfo>();
 
@@ -160,7 +160,7 @@ public sealed class NewTowerMedalInfoResponse : IMessage<NewTowerMedalInfoRespon
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 106)
+			if (num != 82)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

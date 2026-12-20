@@ -11,11 +11,11 @@ public sealed class CharacterDeathPush : IMessage<CharacterDeathPush>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int RoleIdFieldNumber = 11;
+	public const int RoleIdFieldNumber = 9;
 
 	private int roleId_;
 
-	public const int ResultFieldNumber = 8;
+	public const int ResultFieldNumber = 11;
 
 	private int result_;
 
@@ -151,15 +151,15 @@ public sealed class CharacterDeathPush : IMessage<CharacterDeathPush>, IMessage,
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (Result != 0)
-		{
-			output.WriteRawTag((byte)64);
-			output.WriteInt32(Result);
-		}
 		if (RoleId != 0)
 		{
-			output.WriteRawTag((byte)88);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(RoleId);
+		}
+		if (Result != 0)
+		{
+			output.WriteRawTag((byte)88);
+			output.WriteInt32(Result);
 		}
 		if (_unknownFields != null)
 		{
@@ -224,11 +224,11 @@ public sealed class CharacterDeathPush : IMessage<CharacterDeathPush>, IMessage,
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 64u:
-				Result = input.ReadInt32();
+			case 72u:
+				RoleId = input.ReadInt32();
 				break;
 			case 88u:
-				RoleId = input.ReadInt32();
+				Result = input.ReadInt32();
 				break;
 			}
 		}

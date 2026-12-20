@@ -266,41 +266,98 @@ public class RoleDevelopProjectOverviewPhantomInfoPanel : RoleDevelopProjectOver
 			RefreshBranchRecommend(id, config.Value);
 			return;
 		}
-		RoleDevelopRoleBaseData developRoleData = Data.GetDevelopRoleData();
-		List<VisionFetterRecommendInfo>? roleFetterRecommendInfo = VisionRecommendModel.Instance.GetRoleFetterRecommendInfo(id);
-		int recommendPlanId = developRoleData.GetRecommendPlanId();
-		VisionFetterRecommendInfo recommend = FindRecommendByPlanId(roleFetterRecommendInfo, recommendPlanId);
-		ElementLayout.RefreshByData(CreateElementDataList(recommend));
+		List<VisionFetterRecommendInfo> systemRecommendCandidates = GetSystemRecommendCandidates(id, config, 0);
+		ElementLayout.RefreshByData(CreateElementDataList(SelectRecommendByUsage(id, systemRecommendCandidates)));
 	}
 
 	private void RefreshBranchRecommend(int roleId, PhantomRecommend recommendConfig)
 	{
-		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
 		//IL_0065: Unknown result type (might be due to invalid IL or missing references)
-		List<VisionFetterRecommendInfo> roleFetterRecommendInfo = VisionRecommendModel.Instance.GetRoleFetterRecommendInfo(roleId);
 		for (int i = 0; i < BranchToggleItems.Count; i++)
 		{
-			Nullable val = ((i < recommendConfig.PhantomPlanParamIdLength) ? ConfigPhantomPlanParamById.GetConfig(recommendConfig.PhantomPlanParamId(i), true) : ((Nullable)null));
-			int num;
-			if (val.HasValue)
-			{
-				RoleModel instance = RoleModel.Instance;
-				int roleId2 = roleId;
-				PhantomPlanParam value = val.Value;
-				num = instance.GetRoleBranchIndexById(roleId2, value.SkillBranchId);
-			}
-			else
-			{
-				num = -1;
-			}
-			int activeBranchIndex = num;
 			RoleDevelopProjectOverviewSkillBranchItem roleDevelopProjectOverviewSkillBranchItem = BranchToggleItems[i];
-			roleDevelopProjectOverviewSkillBranchItem.SetActiveBranchIndex(activeBranchIndex);
+			roleDevelopProjectOverviewSkillBranchItem.SetActiveBranchIndex(i);
 			roleDevelopProjectOverviewSkillBranchItem.RefreshIcon((int iconIndex) => GetSkillBranchIcon(roleId, iconIndex));
-			int fetterGroupId = ((i < recommendConfig.RecommendFetterGroupsLength) ? recommendConfig.RecommendFetterGroups(i) : 0);
-			VisionFetterRecommendInfo recommend = FindRecommendByFetterGroupId(roleFetterRecommendInfo, fetterGroupId);
-			BranchElementLayouts[i].RefreshByData(CreateElementDataList(recommend));
+			int roleBranchIdByIndex = RoleModel.Instance.GetRoleBranchIdByIndex(roleId, i);
+			List<VisionFetterRecommendInfo> systemRecommendCandidates = GetSystemRecommendCandidates(roleId, recommendConfig, roleBranchIdByIndex);
+			BranchElementLayouts[i].RefreshByData(CreateElementDataList(SelectRecommendByUsage(roleId, systemRecommendCandidates)));
 		}
+	}
+
+	private static List<VisionFetterRecommendInfo> GetSystemRecommendCandidates(int roleId, Nullable recommendConfig, int skillBranchId)
+	{
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		List<VisionFetterRecommendInfo> list = new List<VisionFetterRecommendInfo>();
+		List<VisionFetterRecommendInfo> roleSystemFetterRecommendList = VisionRecommendModel.Instance.GetRoleSystemFetterRecommendList(roleId);
+		if (roleSystemFetterRecommendList == null || roleSystemFetterRecommendList.Count == 0)
+		{
+			return list;
+		}
+		if (!recommendConfig.HasValue)
+		{
+			list.AddRange(roleSystemFetterRecommendList);
+			return list;
+		}
+		PhantomRecommend value = recommendConfig.Value;
+		for (int i = 0; i < value.RecommendFetterGroupsLength; i++)
+		{
+			if (skillBranchId > 0)
+			{
+				Nullable val = ((i < value.PhantomPlanParamIdLength) ? ConfigPhantomPlanParamById.GetConfig(value.PhantomPlanParamId(i), true) : ((Nullable)null));
+				if (!val.HasValue)
+				{
+					continue;
+				}
+				PhantomPlanParam valueOrDefault = val.GetValueOrDefault();
+				if (valueOrDefault.SkillBranchId != skillBranchId)
+				{
+					continue;
+				}
+			}
+			int fetterGroupId = value.RecommendFetterGroups(i);
+			VisionFetterRecommendInfo visionFetterRecommendInfo = roleSystemFetterRecommendList.Find((VisionFetterRecommendInfo info) => info.GetRecommendFetterGroupId() == fetterGroupId);
+			if (visionFetterRecommendInfo != null && !list.Contains(visionFetterRecommendInfo))
+			{
+				list.Add(visionFetterRecommendInfo);
+			}
+		}
+		if (list.Count == 0 && skillBranchId <= 0)
+		{
+			list.AddRange(roleSystemFetterRecommendList);
+		}
+		return list;
+	}
+
+	private static VisionFetterRecommendInfo? SelectRecommendByUsage(int roleId, List<VisionFetterRecommendInfo> candidates)
+	{
+		if (candidates.Count <= 1)
+		{
+			if (candidates.Count != 1)
+			{
+				return null;
+			}
+			return candidates[0];
+		}
+		List<VisionFetterRecommendInfo> roleUsageFetterRecommendList = VisionRecommendModel.Instance.GetRoleUsageFetterRecommendList(roleId);
+		if (roleUsageFetterRecommendList == null || roleUsageFetterRecommendList.Count == 0)
+		{
+			return candidates[0];
+		}
+		VisionFetterRecommendInfo result = candidates[0];
+		int num = 0;
+		foreach (VisionFetterRecommendInfo candidate in candidates)
+		{
+			int num2 = roleUsageFetterRecommendList.Find((VisionFetterRecommendInfo info) => info.GetPlanId() == candidate.GetPlanId())?.GetUsage() ?? 0;
+			if (num2 > num)
+			{
+				num = num2;
+				result = candidate;
+			}
+		}
+		return result;
 	}
 
 	private static string GetSkillBranchIcon(int roleId, int index)
@@ -324,24 +381,6 @@ public class RoleDevelopProjectOverviewPhantomInfoPanel : RoleDevelopProjectOver
 			obj = string.Empty;
 		}
 		return (string)obj;
-	}
-
-	private static VisionFetterRecommendInfo? FindRecommendByPlanId(List<VisionFetterRecommendInfo>? recommendInfoList, int planId)
-	{
-		if (recommendInfoList == null || recommendInfoList.Count == 0)
-		{
-			return null;
-		}
-		return recommendInfoList.Find((VisionFetterRecommendInfo recommend) => recommend.GetPlanId() == planId) ?? recommendInfoList.Find((VisionFetterRecommendInfo recommend) => recommend.GetRecommendFetterGroupId() == planId) ?? recommendInfoList[0];
-	}
-
-	private static VisionFetterRecommendInfo? FindRecommendByFetterGroupId(List<VisionFetterRecommendInfo>? recommendInfoList, int fetterGroupId)
-	{
-		if (recommendInfoList == null || fetterGroupId <= 0)
-		{
-			return null;
-		}
-		return recommendInfoList.Find((VisionFetterRecommendInfo recommend) => recommend.GetRecommendFetterGroupId() == fetterGroupId);
 	}
 
 	private static List<RoleDevelopPhantomElementData> CreateElementDataList(VisionFetterRecommendInfo? recommend)

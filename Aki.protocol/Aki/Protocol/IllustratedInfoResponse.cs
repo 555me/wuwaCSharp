@@ -13,13 +13,13 @@ public sealed class IllustratedInfoResponse : IMessage<IllustratedInfoResponse>,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ErrorCodeFieldNumber = 10;
+	public const int ErrorCodeFieldNumber = 13;
 
 	private ErrorCode errorCode_;
 
-	public const int ErrorParamsFieldNumber = 15;
+	public const int ErrorParamsFieldNumber = 14;
 
-	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(122u);
+	private static readonly FieldCodec<string> _repeated_errorParams_codec = FieldCodec.ForString(114u);
 
 	private readonly RepeatedField<string> errorParams_ = new RepeatedField<string>();
 
@@ -161,7 +161,7 @@ public sealed class IllustratedInfoResponse : IMessage<IllustratedInfoResponse>,
 		illustratedClassList_.WriteTo(ref output, _repeated_illustratedClassList_codec);
 		if (ErrorCode != ErrorCode.Success)
 		{
-			output.WriteRawTag((byte)80);
+			output.WriteRawTag((byte)104);
 			output.WriteEnum((int)ErrorCode);
 		}
 		errorParams_.WriteTo(ref output, _repeated_errorParams_codec);
@@ -227,10 +227,10 @@ public sealed class IllustratedInfoResponse : IMessage<IllustratedInfoResponse>,
 			case 18u:
 				illustratedClassList_.AddEntriesFrom(ref input, _repeated_illustratedClassList_codec);
 				break;
-			case 80u:
+			case 104u:
 				ErrorCode = (ErrorCode)input.ReadEnum();
 				break;
-			case 122u:
+			case 114u:
 				errorParams_.AddEntriesFrom(ref input, _repeated_errorParams_codec);
 				break;
 			}

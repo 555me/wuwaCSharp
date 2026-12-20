@@ -172,7 +172,7 @@ public class DockyardModel : ModelBase
 	public void UpdateDockyardData(CabinInfo dockyardData)
 	{
 		SetDockyardData(dockyardData);
-		Log.Instance.Info((ELogModule)253, (ELogAuthor)10, "船舱数据刷新", default(ReadOnlySpan<(string, object)>));
+		Log.Instance.Info((ELogModule)256, (ELogAuthor)10, "船舱数据刷新", default(ReadOnlySpan<(string, object)>));
 	}
 
 	public DockyardItemBlockOriginalData? GetItemBlockData(int uniqueId)

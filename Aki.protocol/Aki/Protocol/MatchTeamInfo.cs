@@ -34,6 +34,10 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 
 	private Rotator rotation_;
 
+	public const int ReadyDeadlineTimeFieldNumber = 6;
+
+	private long readyDeadlineTime_;
+
 	[DebuggerNonUserCode]
 	[GeneratedCode("protoc", null)]
 	public static MessageDescriptor Descriptor => null;
@@ -102,6 +106,20 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 		}
 	}
 
+	[DebuggerNonUserCode]
+	[GeneratedCode("protoc", null)]
+	public long ReadyDeadlineTime
+	{
+		get
+		{
+			return readyDeadlineTime_;
+		}
+		set
+		{
+			readyDeadlineTime_ = value;
+		}
+	}
+
 	public static MatchTeamInfo Create()
 	{
 		return new MatchTeamInfo();
@@ -123,6 +141,7 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 		teamState_ = other.teamState_;
 		location_ = ((other.location_ != null) ? other.location_.Clone() : null);
 		rotation_ = ((other.rotation_ != null) ? other.rotation_.Clone() : null);
+		readyDeadlineTime_ = other.readyDeadlineTime_;
 		_unknownFields = UnknownFieldSet.Clone(other._unknownFields);
 	}
 
@@ -172,6 +191,10 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 		{
 			return false;
 		}
+		if (ReadyDeadlineTime != other.ReadyDeadlineTime)
+		{
+			return false;
+		}
 		return object.Equals(_unknownFields, other._unknownFields);
 	}
 
@@ -196,6 +219,10 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 		if (rotation_ != null)
 		{
 			num ^= Rotation.GetHashCode();
+		}
+		if (ReadyDeadlineTime != 0L)
+		{
+			num ^= ReadyDeadlineTime.GetHashCode();
 		}
 		if (_unknownFields != null)
 		{
@@ -243,6 +270,11 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 			output.WriteRawTag((byte)42);
 			output.WriteMessage((IMessage)(object)Rotation);
 		}
+		if (ReadyDeadlineTime != 0L)
+		{
+			output.WriteRawTag((byte)48);
+			output.WriteInt64(ReadyDeadlineTime);
+		}
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -270,6 +302,10 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 		if (rotation_ != null)
 		{
 			num += 1 + CodedOutputStream.ComputeMessageSize((IMessage)(object)Rotation);
+		}
+		if (ReadyDeadlineTime != 0L)
+		{
+			num += 1 + CodedOutputStream.ComputeInt64Size(ReadyDeadlineTime);
 		}
 		if (_unknownFields != null)
 		{
@@ -310,6 +346,10 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 				Rotation = new Rotator();
 			}
 			Rotation.MergeFrom(other.Rotation);
+		}
+		if (other.ReadyDeadlineTime != 0L)
+		{
+			ReadyDeadlineTime = other.ReadyDeadlineTime;
 		}
 		_unknownFields = UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
 	}
@@ -355,6 +395,9 @@ public sealed class MatchTeamInfo : IMessage<MatchTeamInfo>, IMessage, IEquatabl
 					Rotation = new Rotator();
 				}
 				input.ReadMessage((IMessage)(object)Rotation);
+				break;
+			case 48u:
+				ReadyDeadlineTime = input.ReadInt64();
 				break;
 			}
 		}

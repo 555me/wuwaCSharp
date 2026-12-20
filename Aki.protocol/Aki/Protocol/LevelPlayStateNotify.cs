@@ -11,15 +11,15 @@ public sealed class LevelPlayStateNotify : IMessage<LevelPlayStateNotify>, IMess
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int IdFieldNumber = 11;
+	public const int IdFieldNumber = 2;
 
 	private int id_;
 
-	public const int StateFieldNumber = 2;
+	public const int StateFieldNumber = 14;
 
 	private int state_;
 
-	public const int CompleteNumberFieldNumber = 5;
+	public const int CompleteNumberFieldNumber = 9;
 
 	private int completeNumber_;
 
@@ -178,20 +178,20 @@ public sealed class LevelPlayStateNotify : IMessage<LevelPlayStateNotify>, IMess
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
-		if (State != 0)
+		if (Id != 0)
 		{
 			output.WriteRawTag((byte)16);
-			output.WriteInt32(State);
+			output.WriteInt32(Id);
 		}
 		if (CompleteNumber != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)72);
 			output.WriteInt32(CompleteNumber);
 		}
-		if (Id != 0)
+		if (State != 0)
 		{
-			output.WriteRawTag((byte)88);
-			output.WriteInt32(Id);
+			output.WriteRawTag((byte)112);
+			output.WriteInt32(State);
 		}
 		if (_unknownFields != null)
 		{
@@ -265,13 +265,13 @@ public sealed class LevelPlayStateNotify : IMessage<LevelPlayStateNotify>, IMess
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
 			case 16u:
-				State = input.ReadInt32();
+				Id = input.ReadInt32();
 				break;
-			case 40u:
+			case 72u:
 				CompleteNumber = input.ReadInt32();
 				break;
-			case 88u:
-				Id = input.ReadInt32();
+			case 112u:
+				State = input.ReadInt32();
 				break;
 			}
 		}

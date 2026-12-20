@@ -47,7 +47,7 @@ public class PinballBattleRoleDetailSkillItem : GridProxyAbstract<int>
 		Nullable pinballSkillDisplayConfigById = PinballConfig.Instance.GetPinballSkillDisplayConfigById(data);
 		if (!pinballSkillDisplayConfigById.HasValue)
 		{
-			Log.Instance.Error((ELogModule)327, (ELogAuthor)88, "技能配置不存在", new ReadOnlySpan<(string, object)>(("skillId", (object)data)));
+			Log.Instance.Error((ELogModule)330, (ELogAuthor)88, "技能配置不存在", new ReadOnlySpan<(string, object)>(("skillId", (object)data)));
 			return;
 		}
 		LguiUtil instance = LguiUtil.Instance;

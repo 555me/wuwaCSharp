@@ -11,7 +11,7 @@ public sealed class OrnamentInfoNotify : IMessage<OrnamentInfoNotify>, IMessage,
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int OrnamentInfoFieldNumber = 12;
+	public const int OrnamentInfoFieldNumber = 2;
 
 	private OrnamentInfo ornamentInfo_;
 
@@ -126,7 +126,7 @@ public sealed class OrnamentInfoNotify : IMessage<OrnamentInfoNotify>, IMessage,
 	{
 		if (ornamentInfo_ != null)
 		{
-			output.WriteRawTag((byte)98);
+			output.WriteRawTag((byte)18);
 			output.WriteMessage((IMessage)(object)OrnamentInfo);
 		}
 		if (_unknownFields != null)
@@ -184,7 +184,7 @@ public sealed class OrnamentInfoNotify : IMessage<OrnamentInfoNotify>, IMessage,
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 98)
+			if (num != 18)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				continue;

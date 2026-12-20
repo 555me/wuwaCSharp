@@ -6,5 +6,6 @@ internal enum _003CWheelTowerRecommendTeam_003EFE01992DE6FCAF75C23855BAE75C7DDFE
 	ItemRole,
 	ItemBuff,
 	ButtonApply,
-	InteractionGroupApplyBtn
+	InteractionGroupApplyBtn,
+	SprBuffBgRed
 }

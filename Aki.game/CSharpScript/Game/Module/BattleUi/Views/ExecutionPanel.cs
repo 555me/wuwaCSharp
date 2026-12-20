@@ -15,7 +15,7 @@ using UnrealEngine;
 
 namespace CSharpScript.Game.Module.BattleUi.Views;
 
-public class ExecutionPanel : UiPanelBase
+public class ExecutionPanel : ExecutionPanelBase
 {
 	private enum EChildType
 	{
@@ -56,7 +56,7 @@ public class ExecutionPanel : UiPanelBase
 				Awaiter val2;
 				if (num != 0)
 				{
-					UniTask val = executionPanel.CreateByResourceIdAsync("UiItem_FightSkillDeath", parentItem, usePool: true);
+					UniTask val = executionPanel.CreateByResourceIdAsync("UiItem_FightSkillDeath", parentItem);
 					val2 = val.GetAwaiter();
 					if (!val2.IsCompleted)
 					{
@@ -73,10 +73,13 @@ public class ExecutionPanel : UiPanelBase
 					num = (_003C_003E1__state = -1);
 				}
 				val2.GetResult();
-				EntityHandle? entityHandle = executionPanel.EntityHandle;
-				if (entityHandle != null && entityHandle.Valid && executionPanel.ChildVisible)
+				if (!executionPanel.IsDestroyOrDestroying)
 				{
-					executionPanel.Show();
+					EntityHandle? entityHandle = executionPanel.EntityHandle;
+					if (entityHandle != null && entityHandle.Valid && executionPanel.ChildVisible)
+					{
+						executionPanel.Show();
+					}
 				}
 			}
 			catch (Exception exception)
@@ -387,7 +390,7 @@ public class ExecutionPanel : UiPanelBase
 
 	private ECustomOptionType? OptionType = ECustomOptionType.Execution;
 
-	public void Init(UUIItem parentItem)
+	public override void Init(UUIItem parentItem)
 	{
 		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
 		ChildViewData = BattleUiModel.Instance.ChildViewData;
@@ -425,7 +428,7 @@ public class ExecutionPanel : UiPanelBase
 		ComponentRegisterInfos = list;
 	}
 
-	public UUIItem? GetExecutionItem()
+	public override UUIItem? GetExecutionItem()
 	{
 		if (!IsShowOrShowing)
 		{
@@ -623,7 +626,7 @@ public class ExecutionPanel : UiPanelBase
 		}
 	}
 
-	public void ShowByEntity(int entityId, ECustomOptionType? optionType)
+	public override void ShowByEntity(int entityId, ECustomOptionType? optionType)
 	{
 		if (OptionType != optionType)
 		{
@@ -652,7 +655,7 @@ public class ExecutionPanel : UiPanelBase
 		}
 	}
 
-	public void HideByEntity(int entityId)
+	public override void HideByEntity(int entityId)
 	{
 		EntityHandle? entityHandle = EntityHandle;
 		if (entityHandle != null && entityHandle.Id == entityId)

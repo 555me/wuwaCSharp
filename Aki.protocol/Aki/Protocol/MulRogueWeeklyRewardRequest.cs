@@ -13,13 +13,13 @@ public sealed class MulRogueWeeklyRewardRequest : IMessage<MulRogueWeeklyRewardR
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int ActivityIdFieldNumber = 5;
+	public const int ActivityIdFieldNumber = 13;
 
 	private int activityId_;
 
-	public const int ConfigIdFieldNumber = 7;
+	public const int ConfigIdFieldNumber = 12;
 
-	private static readonly FieldCodec<int> _repeated_configId_codec = FieldCodec.ForInt32(58u);
+	private static readonly FieldCodec<int> _repeated_configId_codec = FieldCodec.ForInt32(98u);
 
 	private readonly RepeatedField<int> configId_ = new RepeatedField<int>();
 
@@ -142,12 +142,12 @@ public sealed class MulRogueWeeklyRewardRequest : IMessage<MulRogueWeeklyRewardR
 	[GeneratedCode("protoc", null)]
 	void IBufferMessage.InternalWriteTo(ref WriteContext output)
 	{
+		configId_.WriteTo(ref output, _repeated_configId_codec);
 		if (ActivityId != 0)
 		{
-			output.WriteRawTag((byte)40);
+			output.WriteRawTag((byte)104);
 			output.WriteInt32(ActivityId);
 		}
-		configId_.WriteTo(ref output, _repeated_configId_codec);
 		if (_unknownFields != null)
 		{
 			_unknownFields.WriteTo(ref output);
@@ -205,12 +205,12 @@ public sealed class MulRogueWeeklyRewardRequest : IMessage<MulRogueWeeklyRewardR
 			default:
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 				break;
-			case 40u:
-				ActivityId = input.ReadInt32();
-				break;
-			case 56u:
-			case 58u:
+			case 96u:
+			case 98u:
 				configId_.AddEntriesFrom(ref input, _repeated_configId_codec);
+				break;
+			case 104u:
+				ActivityId = input.ReadInt32();
 				break;
 			}
 		}

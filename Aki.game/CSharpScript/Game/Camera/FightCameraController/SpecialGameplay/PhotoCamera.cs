@@ -165,7 +165,7 @@ public class PhotoCamera : ISpecialGameplayCamera, IPhotoCameraHost
 					}
 					goto IL_00cd;
 				}
-				Log.Instance.Error((ELogModule)228, (ELogAuthor)59, "Invalid PhotoCamera mode", new ReadOnlySpan<(string, object)>(("mode", (object)mode.ToString())));
+				Log.Instance.Error((ELogModule)231, (ELogAuthor)59, "Invalid PhotoCamera mode", new ReadOnlySpan<(string, object)>(("mode", (object)mode.ToString())));
 				result = null;
 				goto end_IL_000e;
 				IL_00cd:
@@ -233,13 +233,13 @@ public class PhotoCamera : ISpecialGameplayCamera, IPhotoCameraHost
 				{
 					string path = this.path;
 					CustomPromise<BP_PhotoCameraConfig_C?> promise = new CustomPromise<BP_PhotoCameraConfig_C>();
-					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)12), (Action)(() =>
+					ResourceSystem.Instance.LoadTypeAsync(EBpTypeNameExtensions.ToEnumString((EBpTypeName)15), (Action)(() =>
 					{
 						ResourceSystem.Instance.LoadAsync<BP_PhotoCameraConfig_C>(path, (Action<BP_PhotoCameraConfig_C, string>)((BP_PhotoCameraConfig_C? asset, string _) =>
 						{
 							if (asset == null)
 							{
-								Log.Instance.Error((ELogModule)228, (ELogAuthor)59, "Load PhotoCamera DA failed", new ReadOnlySpan<(string, object)>(("path", (object)path)));
+								Log.Instance.Error((ELogModule)231, (ELogAuthor)59, "Load PhotoCamera DA failed", new ReadOnlySpan<(string, object)>(("path", (object)path)));
 							}
 							promise.SetResult(asset);
 						}), 100, "js_undefined");
@@ -1312,7 +1312,7 @@ public class PhotoCamera : ISpecialGameplayCamera, IPhotoCameraHost
 			buffer[2] = ("Value", value);
 			buffer[3] = ("Min", range.X);
 			buffer[4] = ("Max", range.Y);
-			instance.Error((ELogModule)228, (ELogAuthor)72, "拍照体型增量:初始角度超出可旋转范围,已钳制", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)231, (ELogAuthor)72, "拍照体型增量:初始角度超出可旋转范围,已钳制", (ReadOnlySpan<(string, object)>)buffer);
 		}
 		return num;
 	}

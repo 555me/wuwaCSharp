@@ -7,6 +7,8 @@ public interface IRewardExploreConfirmButton
 {
 	string ButtonTextId { get; set; }
 
+	string? TopTextId { get; set; }
+
 	string? DescriptionTextId { get; set; }
 
 	List<object>? DescriptionArgs { get; set; }

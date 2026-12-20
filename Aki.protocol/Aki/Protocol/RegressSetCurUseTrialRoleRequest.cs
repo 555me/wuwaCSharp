@@ -11,7 +11,7 @@ public sealed class RegressSetCurUseTrialRoleRequest : IMessage<RegressSetCurUse
 {
 	private UnknownFieldSet _unknownFields;
 
-	public const int TrialRoleIdFieldNumber = 14;
+	public const int TrialRoleIdFieldNumber = 12;
 
 	private int trialRoleId_;
 
@@ -126,7 +126,7 @@ public sealed class RegressSetCurUseTrialRoleRequest : IMessage<RegressSetCurUse
 	{
 		if (TrialRoleId != 0)
 		{
-			output.WriteRawTag((byte)112);
+			output.WriteRawTag((byte)96);
 			output.WriteInt32(TrialRoleId);
 		}
 		if (_unknownFields != null)
@@ -179,7 +179,7 @@ public sealed class RegressSetCurUseTrialRoleRequest : IMessage<RegressSetCurUse
 		uint num;
 		while ((num = input.ReadTag()) != 0 && (num & 7) != 4)
 		{
-			if (num != 112)
+			if (num != 96)
 			{
 				_unknownFields = UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
 			}

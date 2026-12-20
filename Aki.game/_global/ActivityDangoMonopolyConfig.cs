@@ -1,5 +1,5 @@
 using System;
-using System.Linq;
+using System.Collections.Generic;
 using Aki.Config;
 
 [Config(0)]
@@ -39,7 +39,7 @@ public class ActivityDangoMonopolyConfig : ConfigBase
 		{
 			return Array.Empty<DangoMonopolyBoard>();
 		}
-		return ConfigDangoMonopolyBoardByGroup.GetConfigList(groupId, true).ToArray();
+		return NoLinq.ToArray<DangoMonopolyBoard>((IEnumerable<DangoMonopolyBoard>)ConfigDangoMonopolyBoardByGroup.GetConfigList(groupId, true));
 	}
 
 	public Nullable GetTask(int id)
@@ -53,7 +53,7 @@ public class ActivityDangoMonopolyConfig : ConfigBase
 		{
 			return Array.Empty<DangoMonopolyTask>();
 		}
-		return ConfigDangoMonopolyTaskByGroup.GetConfigList(groupId, true).ToArray();
+		return NoLinq.ToArray<DangoMonopolyTask>((IEnumerable<DangoMonopolyTask>)ConfigDangoMonopolyTaskByGroup.GetConfigList(groupId, true));
 	}
 
 	public Nullable GetGrid(int id)
@@ -67,7 +67,7 @@ public class ActivityDangoMonopolyConfig : ConfigBase
 		{
 			return Array.Empty<DangoMonopolyGrid>();
 		}
-		return ConfigDangoMonopolyGridByGroup.GetConfigList(groupId, true).ToArray();
+		return NoLinq.ToArray<DangoMonopolyGrid>((IEnumerable<DangoMonopolyGrid>)ConfigDangoMonopolyGridByGroup.GetConfigList(groupId, true));
 	}
 
 	public Nullable GetProperty(int id)
@@ -81,7 +81,7 @@ public class ActivityDangoMonopolyConfig : ConfigBase
 		{
 			return Array.Empty<DangoMonopolyMapPoint>();
 		}
-		return ConfigDangoMonopolyMapPointByActivityId.GetConfigList(id, true).ToArray();
+		return NoLinq.ToArray<DangoMonopolyMapPoint>((IEnumerable<DangoMonopolyMapPoint>)ConfigDangoMonopolyMapPointByActivityId.GetConfigList(id, true));
 	}
 
 	public string GetBattleConfigPath()
@@ -95,7 +95,7 @@ public class ActivityDangoMonopolyConfig : ConfigBase
 		{
 			return Array.Empty<int>();
 		}
-		return ConfigCommonParamById.GetIntArrayConfig("DangoMonopolyActiveDangoAni").ToArray();
+		return NoLinq.ToArray<int>((IEnumerable<int>)ConfigCommonParamById.GetIntArrayConfig("DangoMonopolyActiveDangoAni"));
 	}
 
 	public bool GetIsOpenHintShow()

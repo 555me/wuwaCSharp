@@ -130,13 +130,13 @@ public class DangoAbyssModel : ModelBase
 	{
 		if (CurrentAbyssResultInfo == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)28, "没有结算数据但是收到了喜欢通知", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)28, "没有结算数据但是收到了喜欢通知", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		AbyssChallengeResultPlayerInfo playerInfoByPlayerId = CurrentAbyssResultInfo.GetPlayerInfoByPlayerId(notify.PlayerId);
 		if (playerInfoByPlayerId == null)
 		{
-			Log.Instance.Error((ELogModule)199, (ELogAuthor)28, "没有找到玩家数据", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Error((ELogModule)202, (ELogAuthor)28, "没有找到玩家数据", default(ReadOnlySpan<(string, object)>));
 			return;
 		}
 		playerInfoByPlayerId.SetLikeCount(notify.LikeCount);
@@ -177,7 +177,7 @@ public class DangoAbyssModel : ModelBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return null;
 		}
 		return currentOpenAbyssActivityData.GetRoleDataById(id);
@@ -188,7 +188,7 @@ public class DangoAbyssModel : ModelBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return currentOpenAbyssActivityData.GetAbyssChallengeDataById(id).GetIfUnlock();
@@ -199,7 +199,7 @@ public class DangoAbyssModel : ModelBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return 0;
 		}
 		return currentOpenAbyssActivityData.GetAbyssChallengeDataById(id).GetMaxProgress();
@@ -210,7 +210,7 @@ public class DangoAbyssModel : ModelBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return currentOpenAbyssActivityData.GetAbyssChallengeDataById(id).GetOverUnlockTime();
@@ -221,7 +221,7 @@ public class DangoAbyssModel : ModelBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return currentOpenAbyssActivityData.GetAbyssChallengeDataById(id).GetConditionFinishState();
@@ -232,7 +232,7 @@ public class DangoAbyssModel : ModelBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return "";
 		}
 		return currentOpenAbyssActivityData.GetAbyssChallengeDataById(id).GetLeftTimeText();
@@ -243,7 +243,7 @@ public class DangoAbyssModel : ModelBase
 		DangoAbyssActivityData currentOpenAbyssActivityData = GetCurrentOpenAbyssActivityData();
 		if (currentOpenAbyssActivityData == null)
 		{
-			Log.Instance.Info((ELogModule)199, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
+			Log.Instance.Info((ELogModule)202, (ELogAuthor)28, "当前深渊团子没有开启", default(ReadOnlySpan<(string, object)>));
 			return false;
 		}
 		return currentOpenAbyssActivityData.GetPreChallengeFinishState(id);
@@ -1120,7 +1120,7 @@ public class DangoAbyssModel : ModelBase
 			_003C_003Ey__InlineArray2<(string, object)> buffer = default;
 			buffer[0] = ("dangoId", data.DangoId);
 			buffer[1] = ("state", (int)state);
-			instance.Error((ELogModule)199, (ELogAuthor)76, "非法的插件装备状态", (ReadOnlySpan<(string, object)>)buffer);
+			instance.Error((ELogModule)202, (ELogAuthor)76, "非法的插件装备状态", (ReadOnlySpan<(string, object)>)buffer);
 			break;
 		}
 		}

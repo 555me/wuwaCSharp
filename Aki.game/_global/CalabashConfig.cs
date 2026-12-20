@@ -18,7 +18,7 @@ public class CalabashConfig : ConfigBase
 		Nullable config = ConfigCalabashLevelByLevel.GetConfig(level, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)10, "获取鸣域终端配置失败，请检查配置表", new ReadOnlySpan<(string, object)>(("level", (object)level)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)10, "获取鸣域终端配置失败，请检查配置表", new ReadOnlySpan<(string, object)>(("level", (object)level)));
 			return null;
 		}
 		return config;
@@ -48,7 +48,7 @@ public class CalabashConfig : ConfigBase
 		Nullable config = ConfigCalabashDevelopRewardByMonsterId.GetConfig(monsterId, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)10, "获取鸣域终端养成奖励配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("MonsterId", (object)monsterId)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)10, "获取鸣域终端养成奖励配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("MonsterId", (object)monsterId)));
 		}
 		return config.Value;
 	}
@@ -70,7 +70,7 @@ public class CalabashConfig : ConfigBase
 		Nullable config = ConfigCalabashDevelopConditionById.GetConfig(id, true);
 		if (!config.HasValue)
 		{
-			Log.Instance.Error((ELogModule)158, (ELogAuthor)10, "获取鸣域终端养成条件配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
+			Log.Instance.Error((ELogModule)161, (ELogAuthor)10, "获取鸣域终端养成条件配置失败, 请检查配置表", new ReadOnlySpan<(string, object)>(("id", (object)id)));
 		}
 		return config.Value;
 	}

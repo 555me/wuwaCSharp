@@ -93,7 +93,7 @@ public sealed class SolarSchoolVisualNovelActivityAction : VisualNovelAction
 						solarSchoolVisualNovelActivityAction.Cancellation = _003Ccancellation_003E5__4;
 						goto IL_0112;
 					}
-					Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "第二索拉视觉小说活动行为配置无效", default(ReadOnlySpan<(string, object)>));
+					Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "第二索拉视觉小说活动行为配置无效", default(ReadOnlySpan<(string, object)>));
 				}
 				goto end_IL_000e;
 				IL_0112:
@@ -119,7 +119,7 @@ public sealed class SolarSchoolVisualNovelActivityAction : VisualNovelAction
 					}
 					if (!val3.GetResult() && !_003Ccancellation_003E5__4.IsCancellationRequested)
 					{
-						Log.Instance.Error((ELogModule)353, (ELogAuthor)44, "第二索拉视觉小说活动行为执行失败", new ReadOnlySpan<(string, object)>(("actionId", (object)_003CactionId_003E5__2)));
+						Log.Instance.Error((ELogModule)356, (ELogAuthor)44, "第二索拉视觉小说活动行为执行失败", new ReadOnlySpan<(string, object)>(("actionId", (object)_003CactionId_003E5__2)));
 					}
 				}
 				finally
